@@ -84,3 +84,8 @@ void fn_80104224(void) {
 
 }
 
+void fn_80105570(void) {
+    M2C_UNK fn_8018DBE0();
+    fn_8018DBE0();
+}
+
