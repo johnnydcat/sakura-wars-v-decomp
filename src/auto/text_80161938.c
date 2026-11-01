@@ -1,6 +1,9 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct { s32 f0; s32 f4; s32 count; } Ref77540;
+typedef struct { s32 f0; Ref77540 *ptr; s32 f8; s32 fC; void *f10; } Tmp77540;
+
 typedef struct {
     u8 pad[4];
     void *field;
