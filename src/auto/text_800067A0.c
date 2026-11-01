@@ -88,6 +88,17 @@ s32 fn_800085EC(s32 arg0) {
     return result;
 }
 
+void fn_800086F8(void) {
+    M2C_UNK fn_8000868C(s32, M2C_UNK);
+    s32 var_r31;
+
+    var_r31 = 2;
+    do {
+        fn_8000868C(var_r31, -1);
+        var_r31 += 1;
+    } while (var_r31 <= 6);
+}
+
 void fn_80009B38(void) {
     M2C_UNK fn_80009C68(void);
     M2C_UNK fn_80009CB8(void);
