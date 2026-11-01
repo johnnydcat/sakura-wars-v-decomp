@@ -2479,6 +2479,16 @@ void fn_80059E88(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x30) = (f32) lbl_805715D8;
 }
 
+void fn_80059F80(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80059E94(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x50);
+    if (ptr != NULL) {
+        fn_80059E94(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_80059FE0(void) {
     return 2;
 }
