@@ -1313,6 +1313,11 @@ void fn_80315F20(void) {
 
 }
 
+void fn_80316BA0(s8 *arg0){
+ extern void *__GXData;
+ *arg0=(M2C_FIELD(__GXData,u32 *,0x220)>>2)&1;
+}
+
 void fn_80317BA0(void) {
     extern void *__cpReg;
     M2C_FIELD(__cpReg, s16 *, 4) = 4;
