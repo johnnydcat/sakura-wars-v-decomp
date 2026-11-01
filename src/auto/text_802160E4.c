@@ -226,6 +226,11 @@ void fn_8022CD34(s32 arg0, s32 arg1) {
     fn_80237FF8(arg1);
 }
 
+void fn_8022CD3C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80237FF8(s32);
+    fn_80237FF8(arg1);
+}
+
 s32 fn_8022CD44(void) {
     M2C_UNK fn_8022D148();
     fn_8022D148();
