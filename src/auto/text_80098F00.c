@@ -35,6 +35,11 @@ s32 fn_8009AE4C(void) {
     return lbl_8056FE30;
 }
 
+void fn_8009C748(void *arg0) {
+    M2C_UNK fn_800A55E8(s32);
+    fn_800A55E8(M2C_FIELD(arg0, s32 *, 0x294));
+}
+
 void fn_8009D7EC(void) {
 
 }
