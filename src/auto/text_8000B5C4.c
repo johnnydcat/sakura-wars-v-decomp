@@ -216,6 +216,10 @@ void fn_80012F2C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
 }
 
+s32 fn_80013970(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x6C);
+}
+
 void fn_80014B64(void) {
     M2C_UNK fn_80014C50();
     fn_80014C50();
