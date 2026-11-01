@@ -152,6 +152,12 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x90) = arg1;
 }
 
+void *fn_801FAA24(void) {
+    extern u8 lbl_80409770[720];
+
+    return &lbl_80409770;
+}
+
 void fn_801FAABC(void) {
 
 }
