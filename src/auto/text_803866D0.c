@@ -77,6 +77,17 @@ void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
     lbl_80570B28 = farg2;
 }
 
+void fn_8038D0F4(void) {
+    M2C_UNK fn_80388E20();
+    M2C_UNK fn_80394B80(M2C_UNK);
+    M2C_UNK fn_8039B318();
+    M2C_UNK fn_8039BF84();
+    fn_8039BF84();
+    fn_8039B318();
+    fn_80388E20();
+    fn_80394B80(1);
+}
+
 void fn_8038DA60(void) {
     M2C_UNK fn_803A1B84();
     fn_803A1B84();
