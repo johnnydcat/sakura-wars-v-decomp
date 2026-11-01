@@ -458,6 +458,10 @@ void fn_803A04C4(void) {
 
 }
 
+s32 fn_803A0718(void *arg0) {
+    return (M2C_FIELD(arg0, u16 *, 4) * M2C_FIELD(arg0, u16 *, 6) * 4) + 0x30;
+}
+
 void fn_803A10FC(void) {
     M2C_UNK fn_80346B00();
     fn_80346B00();
