@@ -59,3 +59,7 @@ void fn_80014B64(void) {
     fn_80014C50();
 }
 
+void fn_80015570(void) {
+
+}
+
