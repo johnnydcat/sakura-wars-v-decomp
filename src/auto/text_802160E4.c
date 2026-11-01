@@ -672,6 +672,14 @@ s32 fn_8023C594(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x394);
 }
 
+void fn_8023EFA8(s32 arg0, s32 arg1) {
+    extern s32 lbl_804552BC[1];
+    extern s32 lbl_804552C0[1];
+
+    lbl_804552BC[0] = arg0;
+    lbl_804552C0[0] = arg1;
+}
+
 s32 fn_8023FB7C(void) {
     u32 fn_803039D0();
     return (fn_803039D0() >> 0x1FU) ^ 1;
@@ -1271,6 +1279,11 @@ s32 fn_8026FA84(void) {
 
 void fn_8026FB2C(void) {
 
+}
+
+void fn_80270348(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80270358();
+    fn_80270358(arg0, arg1, arg2, 0);
 }
 
 void fn_80270350(s32 arg0, s32 arg1, s32 arg2) {
