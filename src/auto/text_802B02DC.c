@@ -171,8 +171,8 @@ void *fn_802B19A0(void *arg0, s32 arg1) {
 void fn_802B1D00(M2C_UNK arg0, void *arg1) {
     f32 fn_802B3840(void *);
     f32 temp_f1;
-    f32 temp_f30;
     f32 temp_f31;
+    f32 temp_f30;
     void *temp_r31;
 
     temp_r31 = M2C_FIELD(arg1, void **, 0);
