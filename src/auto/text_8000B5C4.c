@@ -2195,6 +2195,14 @@ s32 fn_80042C20(void) {
     return 0x3E;
 }
 
+void fn_80042C28(s32 *arg0) {
+    M2C_UNK fn_80042D48();
+    if (!(*arg0 & 0x40000000)) {
+        fn_80042D48();
+        *arg0 |= 0x10000000;
+    }
+}
+
 void fn_80042D28(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E2A8(s32, s32, void *);
 
