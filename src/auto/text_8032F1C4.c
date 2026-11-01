@@ -614,7 +614,7 @@ extern M2C_UNK lbl_80425590[24];
 extern M2C_UNK lbl_804E7410[24];
 M2C_UNK fn_80334540();
 Obj80333770 obj;
-s32 v0;
+u64 v0;
 s32 v58;
 s32 v5C;
 s32 v54;
@@ -1439,6 +1439,45 @@ y = fn_80330A80(&obj);
 fn_80330A20(arg0, fn_80330A70(&obj), y);
 fn_8032F9B0(&obj, 0);
 return ret;
+}
+
+f32 fn_803367C0(void *arg0, char *arg1) {
+    f32 fn_80337040();
+    M2C_UNK fn_80220720();
+    Obj80333770 obj;
+    f32 y;
+    f32 ret;
+    s32 len;
+
+    len = fn_80220720(arg1);
+    M2C_FIELD(&obj, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0);
+    M2C_FIELD(&obj, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4);
+    M2C_FIELD(&obj, s32 *, 8) = M2C_FIELD(arg0, s32 *, 8);
+    M2C_FIELD(&obj, s32 *, 12) = M2C_FIELD(arg0, s32 *, 12);
+    M2C_FIELD(&obj, s32 *, 16) = M2C_FIELD(arg0, s32 *, 16);
+    M2C_FIELD(&obj, s32 *, 20) = M2C_FIELD(arg0, s32 *, 20);
+    M2C_FIELD(&obj, s32 *, 24) = M2C_FIELD(arg0, s32 *, 24);
+    M2C_FIELD(&obj, s32 *, 28) = M2C_FIELD(arg0, s32 *, 28);
+    M2C_FIELD(&obj, s32 *, 32) = M2C_FIELD(arg0, s32 *, 32);
+    M2C_FIELD(&obj, Pair80333CA0 *, 36) = M2C_FIELD(arg0, Pair80333CA0 *, 36);
+    M2C_FIELD(&obj, Pair80333CA0 *, 44) = M2C_FIELD(arg0, Pair80333CA0 *, 44);
+    M2C_FIELD(&obj, s32 *, 52) = M2C_FIELD(arg0, s32 *, 52);
+    M2C_FIELD(&obj, Pair80333CA0 *, 56) = M2C_FIELD(arg0, Pair80333CA0 *, 56);
+    M2C_FIELD(&obj, u16 *, 64) = M2C_FIELD(arg0, u16 *, 64);
+    M2C_FIELD(&obj, u8 *, 66) = M2C_FIELD(arg0, u8 *, 66);
+    M2C_FIELD(&obj, u8 *, 67) = M2C_FIELD(arg0, u8 *, 67);
+    M2C_FIELD(&obj, f32 *, 68) = M2C_FIELD(arg0, f32 *, 68);
+    M2C_FIELD(&obj, s32 *, 72) = M2C_FIELD(arg0, s32 *, 72);
+    M2C_FIELD(&obj, f32 *, 76) = M2C_FIELD(arg0, f32 *, 76);
+    M2C_FIELD(&obj, f32 *, 80) = M2C_FIELD(arg0, f32 *, 80);
+    M2C_FIELD(&obj, s32 *, 84) = M2C_FIELD(arg0, s32 *, 84);
+    M2C_FIELD(&obj, s32 *, 88) = M2C_FIELD(arg0, s32 *, 88);
+    M2C_FIELD(&obj, s32 *, 92) = M2C_FIELD(arg0, s32 *, 92);
+    ret = fn_80337040(&obj, arg1, len, M2C_FIELD(arg0, s32 *, 0x38));
+    y = fn_80330A80(&obj);
+    fn_80330A20(arg0, fn_80330A70(&obj), y);
+    fn_8032F9B0(&obj, 0);
+    return ret;
 }
 
 s32 fn_80336930(s32 arg0, s32 arg1) {
