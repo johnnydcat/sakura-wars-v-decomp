@@ -558,6 +558,19 @@ void fn_80371F58(M2C_UNK arg0, void *arg1) {
     fn_80371EB8(M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8));
 }
 
+s32 fn_80372184(void *arg0) {
+    M2C_UNK fn_8039A758(u32 **);
+    M2C_UNK fn_8039A7D8(s32);
+    u32 **temp_r3;
+    u32 *temp_r31;
+
+    temp_r3 = M2C_FIELD(arg0, u32 ***, 8);
+    temp_r31 = *temp_r3;
+    fn_8039A758(temp_r3);
+    fn_8039A7D8(((u32) *temp_r31 >> 0x10U) & 1);
+    return 1;
+}
+
 s32 fn_803723F0(void) {
     extern s32 lbl_80570A30;
     lbl_80570A30 = 0;
