@@ -695,6 +695,11 @@ void fn_8024D4CC(void) {
 
 }
 
+s32 fn_8024DEC8(void) {
+    s32 fn_80240A34();
+    return (fn_80240A34() - 3) == 0;
+}
+
 void fn_8024E550(void) {
     M2C_UNK fn_80245DA8();
     fn_80245DA8();
