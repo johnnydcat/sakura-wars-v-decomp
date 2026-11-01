@@ -1467,30 +1467,28 @@ void fn_80019C60(void *arg0, void *arg1, u32 arg2) {
     M2C_UNK fn_803153E0(void *, s32);
     s32 sp10[4];
     u32 flag;
-u32 __repair_result_flag;
-    
+    u32 var_r5;
     void *temp_r3;
     void *temp_r9;
     void *temp_r6;
     void *temp_r7;
 
-    flag = arg2;
-    if (flag >= M2C_FIELD(arg1, u32 *, 4)) {
-        flag = 0;
+    var_r5 = arg2;
+    if (var_r5 >= M2C_FIELD(arg1, u32 *, 4)) {
+        var_r5 = 0;
     }
-    temp_r3 = fn_802B8B90(arg1, flag);
+    temp_r3 = fn_802B8B90(arg1, var_r5);
     temp_r9 = M2C_FIELD(temp_r3, void **, 0);
-    __repair_result_flag = M2C_FIELD(temp_r9, u8 *, 0x21) != M2C_FIELD(temp_r9, u8 *, 0x22);
+    flag = M2C_FIELD(temp_r9, u8 *, 0x21) != M2C_FIELD(temp_r9, u8 *, 0x22);
     if ((u32) (M2C_FIELD(temp_r9, s32 *, 4) - 8) <= 1U) {
-        fn_80314F80(arg0, M2C_FIELD(temp_r9, s32 *, 8), M2C_FIELD(temp_r9, u16 *, 2), M2C_FIELD(temp_r9, u16 *, 0), M2C_FIELD(temp_r9, s32 *, 4), M2C_FIELD(temp_r9, s32 *, 0xC), M2C_FIELD(temp_r9, s32 *, 0x10), __repair_result_flag, 0);
+        fn_80314F80(arg0, M2C_FIELD(temp_r9, s32 *, 8), M2C_FIELD(temp_r9, u16 *, 2), M2C_FIELD(temp_r9, u16 *, 0), M2C_FIELD(temp_r9, s32 *, 4), M2C_FIELD(temp_r9, s32 *, 0xC), M2C_FIELD(temp_r9, s32 *, 0x10), flag, 0);
         temp_r6 = M2C_FIELD(temp_r3, void **, 4);
         fn_803153B0(sp10, M2C_FIELD(temp_r6, s32 *, 8), M2C_FIELD(temp_r6, s32 *, 4), M2C_FIELD(temp_r6, u16 *, 0));
         fn_803153E0(sp10, 0);
     } else {
-        fn_80314D70(arg0, M2C_FIELD(temp_r9, s32 *, 8), M2C_FIELD(temp_r9, u16 *, 2), M2C_FIELD(temp_r9, u16 *, 0), M2C_FIELD(temp_r9, s32 *, 4), M2C_FIELD(temp_r9, s32 *, 0xC), M2C_FIELD(temp_r9, s32 *, 0x10), __repair_result_flag);
+        fn_80314D70(arg0, M2C_FIELD(temp_r9, s32 *, 8), M2C_FIELD(temp_r9, u16 *, 2), M2C_FIELD(temp_r9, u16 *, 0), M2C_FIELD(temp_r9, s32 *, 4), M2C_FIELD(temp_r9, s32 *, 0xC), M2C_FIELD(temp_r9, s32 *, 0x10), flag);
     }
-    temp_r7 = M2C_FIELD(temp_r3, void **, 0);
-    fn_80314FD0(arg0, M2C_FIELD(temp_r7, s32 *, 0x14), M2C_FIELD(temp_r7, s32 *, 0x18), 0, M2C_FIELD(temp_r7, u8 *, 0x20), 0, (f32) M2C_FIELD(temp_r7, u8 *, 0x21), (f32) M2C_FIELD(temp_r7, u8 *, 0x22), M2C_FIELD(temp_r7, f32 *, 0x1C));
+    fn_80314FD0(arg0, M2C_FIELD(M2C_FIELD(temp_r3, void **, 0), s32 *, 0x14), M2C_FIELD(M2C_FIELD(temp_r3, void **, 0), s32 *, 0x18), 0, M2C_FIELD(M2C_FIELD(temp_r3, void **, 0), u8 *, 0x20), 0, (f32) M2C_FIELD(M2C_FIELD(temp_r3, void **, 0), u8 *, 0x21), (f32) M2C_FIELD(M2C_FIELD(temp_r3, void **, 0), u8 *, 0x22), M2C_FIELD(M2C_FIELD(temp_r3, void **, 0), f32 *, 0x1C));
 }
 
 #pragma dont_inline off
@@ -5800,6 +5798,50 @@ void fn_8004999C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_800499FC(void) {
     return 0x31;
+}
+
+void fn_80049A04(void *arg0) {
+    f32 fn_80022DB8(void *, u32);
+    f64 fn_80224580(f32, f32);
+    extern const f32 lbl_80571414;
+    void *p;
+    void *q;
+    u32 i;
+    u32 raw;
+    u32 count;
+    f32 sum;
+    u32 u0;
+    f32 v0;
+    s32 ok;
+    void *obj;
+
+    q = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(q, u32 *, 8);
+    p = M2C_FIELD(q, void **, 0);
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    M2C_FIELD(arg0, f32 *, 0x70) = fn_80022DB8(arg0, count);
+    sum = lbl_80571414;
+    ok = 1;
+    raw = M2C_FIELD(p, u32 *, 0);
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    for (i = 0; i < count; i++) {
+        obj = M2C_FIELD(((void **) M2C_FIELD(p, void **, 4))[i], void **, 4);
+        u0 = M2C_FIELD(obj, u32 *, 0x30);
+        if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) {
+            ok = 0;
+            break;
+        }
+        v0 = M2C_FIELD(obj, f32 *, 0x20);
+        u0 = __lwbrx(&v0, 0);
+        sum += *(f32 *) &u0;
+    }
+    if (ok != 0) {
+        if (!(M2C_FIELD(arg0, f32 *, 0x70) <= sum)) {
+            v0 = fn_80224580(M2C_FIELD(arg0, f32 *, 0x70), sum);
+            M2C_FIELD(arg0, f32 *, 0x70) = v0 + sum;
+        }
+    }
+    M2C_FIELD(arg0, u32 *, 0) |= 0x10000000;
 }
 
 #pragma dont_inline on
