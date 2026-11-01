@@ -104,6 +104,12 @@ void fn_80392664(void *arg0, f32 farg0) {
     }
 }
 
+void fn_803926AC(void *arg0, f32 farg0) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, f32 *, 0xF0) = farg0;
+    }
+}
+
 void fn_80392870(s32 arg0) {
     extern s32 lbl_80570B68;
     lbl_80570B68 = arg0;
