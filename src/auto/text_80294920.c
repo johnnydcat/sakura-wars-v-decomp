@@ -6,6 +6,10 @@ void fn_80298900(s32 arg0) {
     fn_80298770(arg0 + 4);
 }
 
+void fn_80298910(s32 arg0, s32 arg1, f32 farg0) {
+    M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x34) = farg0;
+}
+
 void fn_80298930(void *arg0, s8 arg1, f32 farg0) {
     M2C_FIELD(arg0, s8 *, 0x1C) = arg1;
     M2C_FIELD(arg0, f32 *, 0x18) = farg0;
