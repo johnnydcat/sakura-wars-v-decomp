@@ -67,3 +67,8 @@ void fn_8039B314(void) {
 
 }
 
+void fn_8039E28C(void) {
+    M2C_UNK fn_80345F00();
+    fn_80345F00();
+}
+
