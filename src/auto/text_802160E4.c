@@ -936,6 +936,13 @@ void fn_80241898(void) {
     fn_80244D04(lbl_803CDBF8);
 }
 
+void fn_802426B8(void) {
+    void fn_80244D04(void *);
+    extern u8 lbl_803CDD58[552];
+
+    fn_80244D04(lbl_803CDD58);
+}
+
 void fn_80244D04(void *arg0) {
     M2C_UNK fn_80244ED8();
     fn_80244ED8();
