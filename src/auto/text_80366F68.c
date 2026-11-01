@@ -375,6 +375,13 @@ void fn_8037CF54(s32 arg0) {
     lbl_80570A88 = arg0;
 }
 
+void fn_8037CF5C(s8 arg0, s8 arg1) {
+    extern s8 lbl_80570A90;
+    extern s8 lbl_80570A91;
+    lbl_80570A90 = arg0;
+    lbl_80570A91 = arg1;
+}
+
 void fn_8037EF34(void) {
 
 }
