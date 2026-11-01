@@ -75,6 +75,11 @@ s32 fn_8034B500(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28);
 }
 
+void fn_8034B510(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = -1;
+}
+
 s32 OSGetMEM1ArenaHi(void) {
     extern s32 __OSArenaHi_80570710;
     return __OSArenaHi_80570710;
