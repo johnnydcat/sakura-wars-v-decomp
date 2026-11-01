@@ -34,9 +34,11 @@ void *fn_80081378(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline on
 void fn_800813E4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
 }
+#pragma dont_inline off
 
 void fn_800814D8(void *arg0) {
     void fn_8009429C(void *, s32 *);
