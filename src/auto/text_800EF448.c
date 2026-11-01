@@ -4026,9 +4026,9 @@ void *fn_8010F444(void *arg0) {
     return arg0;
 }
 
-void fn_8010F8BC(s32 arg0) {
-    M2C_UNK fn_8010F6F4(s32);
-    fn_8010F6F4(arg0 - 0x34);
+void fn_8010F8BC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8010F6F4(void *, s32);
+    fn_8010F6F4((char *)arg0 - 0x34, arg1);
 }
 
 void fn_8010F8C4(s32 arg0) {
