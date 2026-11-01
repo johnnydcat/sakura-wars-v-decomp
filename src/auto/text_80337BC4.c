@@ -124,3 +124,8 @@ void fn_80360E0C(void) {
     fn_8039F210();
 }
 
+void fn_80360E10(void) {
+    M2C_UNK fn_8039F21C();
+    fn_8039F21C();
+}
+
