@@ -208,6 +208,11 @@ void fn_8039316C(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     fn_8039318C(arg0, arg1, arg2, arg3, 0);
 }
 
+void fn_8039317C(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80393404();
+    fn_80393404(arg0, arg1, arg2, 0);
+}
+
 s32 fn_803937F0(void) {
     return 1;
 }
