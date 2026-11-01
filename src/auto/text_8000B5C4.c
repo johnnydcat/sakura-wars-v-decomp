@@ -1960,6 +1960,17 @@ void *fn_80063C50(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800643CC(void *arg0) {
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x38);
+    if ((s32) M2C_FIELD(temp_r4, s32 *, 0x3C) == 0) {
+        M2C_FIELD(temp_r4, s32 *, 0x34) = -1;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x38) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x2C) = 0;
+    }
+}
+
 void *fn_80064B28(void *arg0, s32 arg1) {
     M2C_UNK fn_80063E80(void *, s32);
     M2C_UNK fn_80017884(void *);
