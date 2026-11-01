@@ -896,6 +896,21 @@ void fn_803AD1A8(void) {
 
 }
 
+s32 fn_803AD1AC(void *arg0, u8 *arg1) {
+    u8 temp_r4;
+
+    temp_r4 = *arg1;
+    if ((s8) temp_r4 == 0) {
+        M2C_FIELD(arg0, s32 *, 0x10) = 2;
+        M2C_FIELD(arg0, u8 *, 0xC) = 0U;
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, u8 *, 0xC) = temp_r4;
+    M2C_FIELD(arg0, s8 *, 0xD) = 0;
+    return 1;
+}
+
 void fn_803AD26C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
