@@ -1156,6 +1156,15 @@ void fn_8010A4C8(s32 arg0) {
     fn_8010A444(arg0 - 0x34);
 }
 
+extern u8 lbl_803FB750[];
+void *fn_8010A540(void *arg0) {
+    M2C_UNK fn_801A3E10();
+    fn_801A3E10();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FB750;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FB750 + 0x38;
+    return arg0;
+}
+
 void fn_8010B3AC(s32 arg0) {
     M2C_UNK fn_8010B2C4(s32);
     fn_8010B2C4(arg0 - 0x34);
