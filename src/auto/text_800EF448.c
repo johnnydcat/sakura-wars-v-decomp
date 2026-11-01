@@ -2466,9 +2466,9 @@ void fn_800FD2E4(s32 arg0) {
     fn_800FCB24(arg0 - 0x34);
 }
 
-void fn_800FD2EC(s32 arg0) {
-    M2C_UNK fn_800FD264(s32);
-    fn_800FD264(arg0 - 0x34);
+void fn_800FD2EC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800FD264(void *, s32);
+    fn_800FD264((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_800FD2F4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
