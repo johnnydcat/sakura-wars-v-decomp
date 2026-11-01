@@ -348,6 +348,13 @@ s32 fn_800119B4(void) {
     return lbl_8056FCD4;
 }
 
+void fn_80011A04(void) {
+    extern s32 lbl_8056FCDC;
+    if ((s32) lbl_8056FCDC == 0) {
+        lbl_8056FCDC = 1;
+    }
+}
+
 void fn_80011C3C(s32 arg0) {
     M2C_UNK fn_80012CC4(s32, s32);
     extern s32 lbl_8056FCF0;
