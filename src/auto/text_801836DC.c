@@ -97,3 +97,7 @@ void fn_801A54E8(void) {
 
 }
 
+void fn_801A57C0(void) {
+
+}
+
