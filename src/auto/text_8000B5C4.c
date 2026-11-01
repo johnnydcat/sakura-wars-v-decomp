@@ -480,6 +480,10 @@ s32 fn_8002A678(void) {
     return 0x261;
 }
 
+s32 fn_8002A8A8(void) {
+    return 0x190;
+}
+
 void fn_8002C360(void) {
 
 }
