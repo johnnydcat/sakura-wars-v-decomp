@@ -115,3 +115,8 @@ void fn_8011D750(void) {
     fn_803ABC78();
 }
 
+void fn_8011DB8C(void) {
+    M2C_UNK fn_8018CC3C();
+    fn_8018CC3C();
+}
+
