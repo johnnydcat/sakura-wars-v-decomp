@@ -32,6 +32,21 @@ void fn_8029B410(void *arg0) {
     }
 }
 
+void *fn_8029B4C0(void *arg0, s32 arg1) {
+    M2C_UNK fn_802B1800(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != 0) {
+        if (arg0 != 0) {
+            fn_802B1800(arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_8029B550(void) {
     M2C_UNK fn_802B1960();
     fn_802B1960();
@@ -148,6 +163,10 @@ void fn_8029CF40(void *arg0) {
 void fn_8029D120(void) {
     M2C_UNK fn_802A0210();
     fn_802A0210();
+}
+
+M2C_UNK fn_8029D130(s32 arg0) {
+    return (*(s32 (***)(s32))arg0)[4](arg0);
 }
 
 void fn_8029D140(s32 arg0) {
