@@ -62,3 +62,7 @@ void fn_801A0400(void) {
 
 }
 
+void fn_801A0404(void) {
+
+}
+
