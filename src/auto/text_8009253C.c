@@ -12,12 +12,35 @@ s32 fn_80092B6C(u32 arg0, u32 arg1) {
     extern void *lbl_8056FE18;
     void *obj;
 
-    obj = lbl_8056FE18;
-    if (obj != NULL) {
-        obj = M2C_FIELD(obj, void **, 0x94);
-        return ((M2C_FIELD(obj, u32 *, 0x50) & arg0) | (M2C_FIELD(obj, u32 *, 0x54) & arg1)) != 0;
+    if (lbl_8056FE18 != NULL) {
+        obj = M2C_FIELD(lbl_8056FE18, void **, 0x94);
+        return (M2C_FIELD(obj, u32 *, 0x50) & arg0) | (M2C_FIELD(obj, u32 *, 0x54) & arg1) ? 1 : 0;
     }
     return 0;
+}
+
+s32 fn_80092D54(void) {
+    M2C_UNK fn_8037F958(s32);
+    extern void *lbl_8056FE18;
+    void *p;
+
+    p = lbl_8056FE18;
+    if (p == NULL) {
+        return 0;
+    }
+    return fn_8037F958(M2C_FIELD(p, s32 *, 0x94));
+}
+
+void fn_80092D94(s32 arg0) {
+    M2C_UNK fn_8037F9B8(s32, s32);
+    extern void *lbl_8056FE18;
+    void *p;
+
+    p = lbl_8056FE18;
+    if (p == NULL) {
+        return;
+    }
+    fn_8037F9B8(M2C_FIELD(p, s32 *, 0x94), arg0);
 }
 
 void fn_80092DB0(s32 arg0) {
