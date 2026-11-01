@@ -769,6 +769,13 @@ void fn_80021C54(void) {
 
 }
 
+void fn_80021F2C(void *arg0) {
+    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
+        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+        M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 8);
+    }
+}
+
 s32 fn_80022298(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
