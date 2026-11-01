@@ -265,6 +265,15 @@ void fn_80355780(void) {
     PlayRecordCallback_80355790(0, 0);
 }
 
+s32 fn_80356640(s32 arg0, s32 *arg1) {
+    extern s32 lbl_805707DC;
+    if (arg1 != NULL) {
+        *arg1 = arg0;
+    }
+    lbl_805707DC = 0;
+    return 0;
+}
+
 void fn_803579E0(void) {
     M2C_UNK fn_803578B0();
     fn_803578B0();
