@@ -1904,6 +1904,12 @@ void fn_8004157C(void) {
     fn_803A1018();
 }
 
+void fn_80041580(s32 arg0) {
+    void fn_803A12B0(s32, s32);
+
+    fn_803A12B0(arg0, arg0);
+}
+
 void fn_80041588(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039EBFC(M2C_UNK, M2C_UNK, s32);
     fn_8039EBFC(arg0, arg1, 0x10);
