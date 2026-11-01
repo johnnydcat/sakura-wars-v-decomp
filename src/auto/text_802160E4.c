@@ -986,6 +986,13 @@ void fn_80270988(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+s32 fn_802709A0(s32 arg0, s32 arg1) {
+    if (arg1 == 8) {
+        return 0;
+    }
+    return M2C_FIELD((arg0 + (arg1 * 0x74)), s32 *, 0x13C0);
+}
+
 void fn_802709C0(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 != 8) {
         M2C_FIELD((arg0 + (arg1 * 0x74)), s32 *, 0x13C4) = arg2;
