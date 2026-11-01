@@ -1,6 +1,16 @@
 /* Functions from 0x80076DB4 to 0x80078960, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80077298(void *arg0) {
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 4) | 0x4000;
+    M2C_FIELD(arg0, s32 *, 4) = temp_r4;
+    if (!(temp_r4 & 0x8000)) {
+        M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r4 | 0x2000);
+    }
+}
+
 void fn_800772B8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF9FFF);
 }
