@@ -4511,6 +4511,17 @@ void fn_8005A430(void *arg0) {
         M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
     }
 }
+
+void fn_8005A60C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *fn_8005A500(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x80);
+    if (ptr != NULL) {
+        fn_8005A500(ptr, arg0, arg1, arg2);
+    }
+}
+
 #pragma dont_inline off
 
 s32 fn_8005A66C(void) {
