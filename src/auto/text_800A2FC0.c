@@ -354,6 +354,12 @@ void fn_800E7464(void) {
 
 }
 
+void fn_800E75C4(void *arg0) {
+    M2C_UNK fn_800E74D4();
+    M2C_FIELD(arg0, s32 *, 0x26C) = (s32) (4 - M2C_FIELD(arg0, s32 *, 0x26C));
+    fn_800E74D4();
+}
+
 void fn_800EE540(void) {
 
 }
