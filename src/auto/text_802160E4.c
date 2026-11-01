@@ -60,6 +60,12 @@ s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+M2C_UNK fn_8021E4D0(M2C_UNK arg0, M2C_UNK arg1, u32 arg2) {
+    M2C_UNK memcpy();
+
+    return memcpy(arg0, arg1, arg2 * 2);
+}
+
 s32 fn_80220874(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 OSGetConsoleType();
     M2C_UNK fn_80227FF0(s32, s32, s32 *, s32);
