@@ -601,6 +601,12 @@ void fn_8023A8B8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
 }
 
+void fn_8023A944(void *arg0) {
+    M2C_UNK fn_8023C0FC(s32);
+    fn_8023C0FC(M2C_FIELD(arg0, s32 *, 0));
+    M2C_FIELD(arg0, s8 *, 9) = 0;
+}
+
 s32 fn_8023ACA4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
