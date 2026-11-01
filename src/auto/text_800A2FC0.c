@@ -225,6 +225,10 @@ s32 fn_800B7580(void) {
     return lbl_8056FE70;
 }
 
+s32 fn_800B97B0(s32 arg0, s8 arg1) {
+    return arg0 + (arg1 * 0x2C) + 0x34;
+}
+
 void fn_800BA7A4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x40);
 }
