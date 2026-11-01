@@ -41,3 +41,16 @@ void fn_80202790(void *arg0) {
     }
 }
 
+void fn_80203EC4(void *arg0) {
+    M2C_UNK fn_8009429C(void *, s32 *, s32);
+    M2C_UNK fn_8020244C();
+    s32 sp8;
+    s32 temp_r5;
+
+    fn_8020244C();
+    temp_r5 = M2C_FIELD(arg0, s32 *, 4) & 0xBFFFFFFF;
+    M2C_FIELD(arg0, s32 *, 4) = temp_r5;
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8, temp_r5);
+}
+
