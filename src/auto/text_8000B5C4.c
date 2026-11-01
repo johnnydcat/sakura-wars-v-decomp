@@ -338,6 +338,11 @@ void fn_8001DA38(void) {
     fn_8001BE48();
 }
 
+void fn_8001FEB8(void *arg0) {
+    M2C_UNK fn_8001E134(s32);
+    fn_8001E134(M2C_FIELD(arg0, s32 *, 8));
+}
+
 void fn_80021C54(void) {
 
 }
