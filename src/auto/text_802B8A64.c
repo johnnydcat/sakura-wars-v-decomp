@@ -40,3 +40,8 @@ void fn_802CB6E0(void) {
 
 }
 
+void fn_802D4480(void) {
+    M2C_UNK fn_802D4690();
+    fn_802D4690();
+}
+
