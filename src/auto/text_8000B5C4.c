@@ -138,6 +138,10 @@ s32 fn_8001050C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
 
+s32 fn_8001067C(void) {
+    return 0;
+}
+
 void fn_800106AC(void) {
     M2C_UNK fn_8037C058();
     fn_8037C058();
