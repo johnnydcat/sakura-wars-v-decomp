@@ -30,6 +30,13 @@ s32 fn_802B16F0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0xCC) != 0;
 }
 
+void fn_802B1710(s32 arg0) {
+    void fn_802B16A0();
+
+    fn_802B16A0(arg0 - 0xB4);
+}
+#pragma dont_inline off
+
 void fn_802B1720(s32 arg0) {
     M2C_UNK fn_802B0C30(s32);
     fn_802B0C30(arg0 - 0xB4);
@@ -44,6 +51,14 @@ void fn_802B1740(s32 arg0) {
     M2C_UNK fn_802B1690(s32);
     fn_802B1690(arg0 - 0xC0);
 }
+
+#pragma dont_inline on
+void fn_802B1750(s32 arg0) {
+    void fn_802B1680();
+
+    fn_802B1680(arg0 - 0xC0);
+}
+#pragma dont_inline off
 
 void fn_802B1760(s32 arg0) {
     M2C_UNK fn_802AFF90(s32);
