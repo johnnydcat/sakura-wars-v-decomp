@@ -775,6 +775,17 @@ void fn_802339FC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x20) = arg1;
 }
 
+s32 fn_80233D38(s32 arg0) {
+    M2C_UNK fn_8021864C(void *, void *, s32);
+    extern u8 lbl_803CBCB0[16];
+
+    if ((fn_8021864C((void *) arg0, lbl_803CBCB0, 4) == 0) &&
+        (fn_8021864C((void *) (arg0 + 8), lbl_803CBCB0 + 5, 4) == 0)) {
+        return 1;
+    }
+    return 0;
+}
+
 M2C_UNK *fn_80234DF4(void) {
     extern M2C_UNK lbl_80453AB8[24];
 
