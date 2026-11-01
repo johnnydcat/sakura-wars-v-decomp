@@ -3076,9 +3076,9 @@ void fn_8010ED2C(s32 arg0) {
     fn_8010E7F8(arg0 - 0x14);
 }
 
-void fn_8010ED34(s32 arg0) {
-    M2C_UNK fn_8010EC98(s32);
-    fn_8010EC98(arg0 - 0x34);
+void fn_8010ED34(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8010EC98(s32, s32);
+    fn_8010EC98(arg0 - 0x34, arg1);
 }
 
 void fn_8010ED3C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
