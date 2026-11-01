@@ -1,8 +1,24 @@
 /* Functions from 0x802B2E5C to 0x802B89E0, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
 
 typedef struct {
-    s32 unk00[16];
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
     u16 unk40;
     u8 unk42;
     u8 unk43;
@@ -99,6 +115,26 @@ f32 fn_802B3840(void *arg0) {
     }
     temp = (f32) var_r3 * M2C_FIELD(arg0, f32 *, 0x28);
     return M2C_FIELD(arg0, f32 *, 0x54) + temp;
+}
+
+void fn_802B4920(s32 arg0, char *fmt, ...) {
+    extern void *lbl_80570218;
+    extern s32 lbl_8056F5D8;
+    M2C_UNK fn_802B5340();
+    M2C_UNK vsnprintf();
+    va_list ap;
+    s32 n;
+    char *buf;
+
+    va_start(ap, fmt);
+    if (lbl_80570218 != NULL) {
+        buf = (char *) lbl_80570218;
+    } else {
+        buf = (char *) __alloca(lbl_8056F5D8);
+    }
+    n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
+    fn_802B5340(arg0, buf, (n > lbl_8056F5D8 - 1) ? lbl_8056F5D8 - 1 : n, 1);
+    va_end(ap);
 }
 
 void fn_802B4A30(s32 arg0, char *fmt, void *ap) {
