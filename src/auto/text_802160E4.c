@@ -160,7 +160,7 @@ void fn_802247DC(void) {
 }
 
 void fn_80224880(void) {
-    __sync();
+    __isync();
 }
 
 s32 gdev_cc_shutdown(void) {
@@ -522,8 +522,8 @@ void fn_8022E5F0(void *arg0, s32 arg1) {
 }
 
 void fn_8022E5FC(void *arg0) {
-    M2C_UNK fn_802353B4(s32);
-    fn_802353B4(M2C_FIELD(arg0, s32 *, 4));
+    void fn_802353B4(void *);
+    fn_802353B4((void *) M2C_FIELD(arg0, s32 *, 4));
 }
 
 void fn_8022E604(void *arg0, s32 arg1, s32 arg2) {
