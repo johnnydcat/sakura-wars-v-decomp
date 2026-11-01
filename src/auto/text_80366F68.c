@@ -82,6 +82,11 @@ f32 fn_8036A1C8(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x44);
 }
 
+void fn_8036AF2C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = arg1;
+}
+
 void fn_8036AF68(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x5C) = farg0;
 }
