@@ -463,3 +463,7 @@ void fn_802799C4(void) {
     fn_8027A3B4();
 }
 
+void fn_8027E928(void) {
+
+}
+
