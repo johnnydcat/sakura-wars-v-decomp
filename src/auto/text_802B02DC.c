@@ -198,6 +198,21 @@ void *fn_802B1E50(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_802B21B0(M2C_UNK arg0, void *arg1) {
+    f32 fn_802B61A0(void *);
+    f32 temp_f1;
+    f32 temp_f31;
+    f32 temp_f30;
+    void *temp_r31;
+
+    temp_r31 = M2C_FIELD(arg1, void **, 0);
+    temp_f30 = M2C_FIELD(arg1, f32 *, 8);
+    temp_f31 = M2C_FIELD(temp_r31, f32 *, 0x30);
+    temp_f1 = fn_802B61A0(temp_r31);
+    M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f30;
+    M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f31 + temp_f1);
+}
+
 s32 fn_802B22F0(void) {
     return 0;
 }
