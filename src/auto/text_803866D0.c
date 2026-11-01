@@ -335,6 +335,10 @@ void fn_8039AE54(void) {
     fn_802158B4();
 }
 
+f32 fn_8039AE58(s32 arg0) {
+    return (f32) arg0;
+}
+
 f32 fn_8039AE80(u32 arg0) {
     return (f32) arg0;
 }
