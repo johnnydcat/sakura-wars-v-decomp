@@ -64,6 +64,18 @@ s32 fn_801F0F1C(s32 arg0) {
     return lbl_804094B0[idx];
 }
 
+s32 fn_801F0F54(s32 arg0) {
+    s32 fn_801F083C();
+    extern s32 lbl_80409580[52];
+    s32 idx;
+
+    idx = arg0;
+    if (idx >= 0x64) {
+        idx = fn_801F083C();
+    }
+    return lbl_80409580[idx];
+}
+
 s32 fn_801F0F8C(s32 arg0) {
     extern M2C_UNK lbl_803C6F90[4];
     return lbl_803C6F90[arg0];
