@@ -126,3 +126,8 @@ void fn_80240CA0(void) {
 
 }
 
+void fn_80244D04(void) {
+    M2C_UNK fn_80244ED8();
+    fn_80244ED8();
+}
+
