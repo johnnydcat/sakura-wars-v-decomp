@@ -31,6 +31,11 @@ s32 OSGetMEM2ArenaHi(void) {
     return s_mem2ArenaHi_80570714;
 }
 
+s32 OSGetArenaHi(void) {
+    extern s32 __OSArenaHi_80570710;
+    return __OSArenaHi_80570710;
+}
+
 void OSSetMEM1ArenaHi(s32 arg0) {
     extern s32 __OSArenaHi_80570710;
     __OSArenaHi_80570710 = arg0;
