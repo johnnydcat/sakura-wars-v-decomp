@@ -783,6 +783,13 @@ void fn_80382C50(void) {
     OSGetTime();
 }
 
+void fn_80382E20(void *arg0) {
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, -0xC);
+    M2C_FIELD(temp_r4, s32 *, 4) = (s32) (M2C_FIELD(temp_r4, s32 *, 4) + (M2C_FIELD(arg0, s32 *, -0x10) * 0x10));
+}
+
 void fn_80383F70(void) {
 
 }
