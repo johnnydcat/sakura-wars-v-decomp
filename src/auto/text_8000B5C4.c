@@ -1415,6 +1415,16 @@ s32 fn_8002AB0C(void) {
     return 0x26F;
 }
 
+void fn_8002AD18(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *fn_8002AC78(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x30);
+    if (ptr != NULL) {
+        fn_8002AC78(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_8002AD78(void) {
     return 0x270;
 }
