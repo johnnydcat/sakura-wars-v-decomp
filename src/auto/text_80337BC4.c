@@ -11,6 +11,11 @@ void iosAllocAligned(void) {
     fn_8033D070();
 }
 
+void OSSetMEM1ArenaHi(s32 arg0) {
+    extern s32 __OSArenaHi_80570710;
+    __OSArenaHi_80570710 = arg0;
+}
+
 void fn_8034CB60(void) {
     M2C_UNK vprintf();
     vprintf();
