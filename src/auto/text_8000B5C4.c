@@ -184,3 +184,8 @@ void fn_80040750(void) {
 
 }
 
+void fn_80041558(void) {
+    M2C_UNK fn_803A1240();
+    fn_803A1240();
+}
+
