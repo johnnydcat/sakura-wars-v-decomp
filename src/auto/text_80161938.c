@@ -172,9 +172,9 @@ void fn_8016615C(void) {
     }
 }
 
-void fn_80166784(s32 arg0) {
-    M2C_UNK fn_80165860(s32);
-    fn_80165860(arg0 - 0x34);
+void fn_80166784(s32 arg0, s32 arg1) {
+    void *fn_80165860(void *, s32);
+    fn_80165860((void *) (arg0 - 0x34), arg1);
 }
 
 #pragma dont_inline on
