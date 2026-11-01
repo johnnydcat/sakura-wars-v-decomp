@@ -6,8 +6,16 @@ void fn_802B4AF0(void) {
     vsnprintf();
 }
 
+f32 fn_802B5220(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x50);
+}
+
 void fn_802B7450(void) {
     M2C_UNK fn_80220694();
     fn_80220694();
+}
+
+f32 fn_802B7B80(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x50);
 }
 
