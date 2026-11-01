@@ -313,6 +313,13 @@ void *fn_800C0198(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800C01F0(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
+    M2C_FIELD(arg0, f32 *, 0x80) = farg0;
+    M2C_FIELD(arg0, f32 *, 0x84) = farg1;
+    M2C_FIELD(arg0, f32 *, 0x88) = farg2;
+    M2C_FIELD(arg0, s32 *, 0x90) = arg1;
+}
+
 s32 fn_800C136C(void) {
     extern s32 lbl_8056FE90;
     return lbl_8056FE90;
