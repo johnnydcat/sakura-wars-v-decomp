@@ -64,6 +64,13 @@ void *fn_800A736C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800A8954(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+}
+
 s32 fn_800A8DE0(s32 arg0) {
     extern s32 lbl_8056FE48;
     s32 temp_r3;
