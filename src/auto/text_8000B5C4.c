@@ -953,6 +953,11 @@ s32 fn_8001BA80(void) {
     return lbl_8056FD9C;
 }
 
+s32 fn_8001BAA0(s32 arg0) {
+    extern M2C_UNK lbl_8043B9D8[4];
+    return lbl_8043B9D8[arg0];
+}
+
 #pragma dont_inline on
 void *fn_8001BAD4(void *arg0, s32 arg1) {
     void fn_8001BB1C(void);
