@@ -255,6 +255,10 @@ s32 fn_802D33D0(void) {
     return 0;
 }
 
+void fn_802D33E0(s32 arg0, ...) {
+
+}
+
 s32 fn_802D3430(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
