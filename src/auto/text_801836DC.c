@@ -973,6 +973,12 @@ void fn_801CD99C(void) {
     fn_8021E40C();
 }
 
+void *fn_801CE0D8(void) {
+    extern u8 lbl_803C4CF8[720];
+
+    return &lbl_803C4CF8;
+}
+
 f32 fn_801CE0E4(f32 farg0, f32 farg1) {
     if (!(farg0 < farg1)) {
         return farg1;
