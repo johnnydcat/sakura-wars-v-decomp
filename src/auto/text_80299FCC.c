@@ -527,6 +527,13 @@ void fn_8029FE00(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0xCF) = arg1;
 }
 
+#pragma dont_inline on
+M2C_UNK fn_8029FE10(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0xF8) = arg1;
+    M2C_FIELD(arg0, s32 *, 0xFC) = arg2;
+}
+#pragma dont_inline off
+
 s32 fn_802A0080(s32 arg0, s32 arg1) {
     if (arg1 > 0xF) {
         return 0;
