@@ -1248,6 +1248,11 @@ s32 fn_8026F8D4(void) {
     return 0;
 }
 
+void fn_8026FA54(s32 arg0) {
+    M2C_UNK fn_80272BE8();
+    fn_80272BE8(arg0, 0xFF000A01);
+}
+
 s32 fn_8026FA84(void) {
     return 0;
 }
