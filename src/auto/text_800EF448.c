@@ -9671,6 +9671,60 @@ s32 fn_8012E640(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0x1C) + 0x4CC;
 }
 
+s32 fn_8012FD78(void *arg0, void *arg1) {
+    M2C_UNK fn_80174E00();
+    M2C_UNK fn_80175364();
+    M2C_UNK fn_801C8D28();
+    M2C_UNK fn_8037EDD0();
+    M2C_UNK fn_8006063C();
+    s32 fn_80060E00();
+    M2C_UNK fn_80174E6C();
+    extern s32 lbl_8056FFBC;
+    s32 sp8[5];
+    Blob24 info;
+    Blob24 tmp;
+    s32 work[25];
+    void *obj;
+    void *var;
+
+    if (arg1 == NULL) {
+        return 0;
+    }
+    sp8[4] = 0;
+    sp8[0] = 0;
+    sp8[1] = 0;
+    sp8[2] = 0;
+    sp8[3] = 0;
+    fn_80174E00(&info, 0);
+    fn_80175364(sp8, 6);
+    fn_801C8D28(arg1);
+    fn_8037EDD0(&tmp, (u8 *) arg1 + 0x244, 0x24);
+    M2C_FIELD(&info, s32 *, 0x00) = M2C_FIELD(&tmp, s32 *, 0x00);
+    M2C_FIELD(&info, s32 *, 0x04) = M2C_FIELD(&tmp, s32 *, 0x04);
+    M2C_FIELD(&info, s32 *, 0x08) = M2C_FIELD(&tmp, s32 *, 0x08);
+    M2C_FIELD(&info, s32 *, 0x0C) = M2C_FIELD(&tmp, s32 *, 0x0C);
+    M2C_FIELD(&info, s32 *, 0x10) = M2C_FIELD(&tmp, s32 *, 0x10);
+    M2C_FIELD(&info, s32 *, 0x14) = M2C_FIELD(&tmp, s32 *, 0x14);
+    M2C_FIELD(&info, s32 *, 0x18) = M2C_FIELD(&tmp, s32 *, 0x18);
+    M2C_FIELD(&info, s32 *, 0x1C) = M2C_FIELD(&tmp, s32 *, 0x1C);
+    M2C_FIELD(&info, f32 *, 0x20) = M2C_FIELD(&tmp, f32 *, 0x20);
+    M2C_FIELD(work, s32 *, 0x1C) = 1;
+    fn_8006063C((u8 *) work + 0x28, &info);
+    { s32 limit = M2C_FIELD(work, s16 *, 0x5E); s32 value = M2C_FIELD(arg1, s32 *, 0x90); M2C_FIELD(work, s16 *, 0x5C) = value; value = (s16)value; if (limit < 0) M2C_FIELD(work, s16 *, 0x5E) = value; }
+    M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60), u32 *, 0xF4) &= 0xFFFFFFEF;
+    obj = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60);
+    var = obj;
+    if (obj != NULL) {
+        var = (0x104) + ((u8 *) obj);
+    }
+    if (fn_80060E00((u8 *) obj + 0x48, var, &info, sp8, 0) != 0) {
+        fn_80174E6C(&info, -1);
+        return 1;
+    }
+    fn_80174E6C(&info, -1);
+    return 0;
+}
+
 s32 fn_8012FEDC(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
