@@ -64,6 +64,13 @@ void *fn_800A736C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_800A8688(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x80000000) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x14C);
+}
+
 void fn_800A8954(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
