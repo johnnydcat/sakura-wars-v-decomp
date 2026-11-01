@@ -999,10 +999,12 @@ void fn_80247510(void) {
     fn_80244CD8();
 }
 
+#pragma dont_inline on
 void fn_80247580(void) {
     M2C_UNK fn_80247514();
     fn_80247514();
 }
+#pragma dont_inline off
 
 s32 fn_80248D6C(void) {
     return 0;
