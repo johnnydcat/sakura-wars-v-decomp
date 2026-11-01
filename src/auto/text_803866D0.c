@@ -132,6 +132,15 @@ void fn_80392908(void) {
 
 }
 
+void fn_80392D70(void *arg0, void **arg1) {
+    void *temp_r4;
+
+    temp_r4 = *arg1;
+    M2C_FIELD(temp_r4, s32 *, 0x2C) = (s32) M2C_FIELD(arg0, s32 *, 0);
+    M2C_FIELD(temp_r4, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 4);
+    M2C_FIELD(temp_r4, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);
+}
+
 s32 fn_803937F0(void) {
     return 1;
 }
