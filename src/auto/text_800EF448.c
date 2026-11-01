@@ -3472,6 +3472,21 @@ void fn_8011A4CC(s32 arg0) {
     fn_8011A454(arg0 - 0x34);
 }
 
+void fn_8011B300(void *arg0) {
+    M2C_UNK fn_8011AE58(void *);
+    M2C_UNK fn_801C8D28(void *);
+    void *temp_r31;
+
+    temp_r31 = M2C_FIELD(arg0, void **, 0x4C);
+    M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 1);
+    fn_801C8D28(temp_r31);
+    M2C_FIELD(arg0, f32 *, 0xD0) = (f32) M2C_FIELD(temp_r31, f32 *, 0x29C);
+    M2C_FIELD(arg0, f32 *, 0xD4) = (f32) M2C_FIELD(temp_r31, f32 *, 0x2A0);
+    M2C_FIELD(arg0, f32 *, 0xD8) = (f32) M2C_FIELD(temp_r31, f32 *, 0x2A4);
+    M2C_FIELD(arg0, f32 *, 0xDC) = (f32) M2C_FIELD(temp_r31, f32 *, 0x2A8);
+    fn_8011AE58(arg0);
+}
+
 void fn_8011B3D8(s32 arg0) {
     M2C_UNK fn_8011B370(s32);
     fn_8011B370(arg0 - 0x34);
