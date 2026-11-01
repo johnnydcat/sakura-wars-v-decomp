@@ -81,3 +81,7 @@ void fn_8001DA38(void) {
     fn_8001BE48();
 }
 
+void fn_80021C54(void) {
+
+}
+
