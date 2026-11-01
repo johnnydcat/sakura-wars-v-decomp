@@ -19,3 +19,7 @@ void fn_8029D150(void) {
 
 }
 
+void fn_802A0860(void) {
+
+}
+
