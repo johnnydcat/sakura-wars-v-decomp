@@ -9,3 +9,9 @@ void fn_80082D88(void *arg0) {
 void fn_80082E04(void) {
 
 }
+
+void fn_80083878(s32 arg0) {
+    M2C_UNK fn_8037EEDC(s32, M2C_UNK, M2C_UNK);
+    fn_8037EEDC(arg0 + 0x58, 0, 8);
+}
+
