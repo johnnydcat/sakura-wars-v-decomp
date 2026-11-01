@@ -112,6 +112,10 @@ void fn_8000F084(void) {
 
 }
 
+s32 fn_8000F1A8(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x3C);
+}
+
 void fn_8000F2D4(void) {
 
 }
