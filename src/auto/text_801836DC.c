@@ -704,3 +704,8 @@ f32 fn_801CE0F4(f32 farg0, f32 farg1) {
     return farg0;
 }
 
+void fn_801CFFDC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801CFFEC(s32, s32);
+    fn_801CFFEC(arg1, arg0);
+}
+
