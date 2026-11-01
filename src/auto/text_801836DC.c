@@ -743,6 +743,13 @@ void *fn_801AED48(void *arg0) {
     return arg0;
 }
 
+void fn_801AEE68(s32 arg0) {
+    M2C_UNK fn_801AB3E8(s32);
+    M2C_UNK fn_801AF46C();
+    fn_801AF46C();
+    fn_801AB3E8(arg0);
+}
+
 void fn_801AF6EC(s32 arg0) {
     M2C_UNK fn_801AF4D0(s32);
     fn_801AF4D0(arg0 - 0x34);
