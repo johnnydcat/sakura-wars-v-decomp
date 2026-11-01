@@ -490,6 +490,25 @@ void fn_8036CB44(void) {
 
 }
 
+s32 fn_8036D154(void *arg0, s32 arg1) {
+    M2C_UNK fn_80362D40(s32, s32);
+    M2C_UNK fn_80362DC8(s32, s32, s32);
+    M2C_UNK fn_80374E1C(s32, s32);
+    M2C_UNK fn_8039290C(void *, s32);
+    void *temp_r31;
+
+    temp_r31 = *M2C_FIELD(arg0, void ***, 8);
+    fn_80362D40(arg1, M2C_FIELD(temp_r31, s32 *, 0x48));
+    if (M2C_FIELD(temp_r31, s32 *, 0x50) != 0) {
+        fn_80362DC8(arg1, M2C_FIELD(temp_r31, s32 *, 0x50), 0x3FF);
+    }
+    if (M2C_FIELD(temp_r31, s32 *, 0x4C) != 0) {
+        fn_80374E1C(M2C_FIELD(temp_r31, s32 *, 0x4C), 1);
+    }
+    fn_8039290C(temp_r31, M2C_FIELD(arg0, s32 *, 0xC) + 0x30);
+    return 1;
+}
+
 void fn_8036D4B0(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8036D2D0(s32, M2C_UNK *, s32);
     M2C_UNK fn_80371FB8(M2C_UNK *, s32, s32);
