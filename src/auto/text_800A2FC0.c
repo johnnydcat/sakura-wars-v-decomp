@@ -374,6 +374,20 @@ void fn_800B371C(s32 arg0) {
     lbl_8056FE6C = 1;
 }
 
+void fn_800B3744(s32 arg0) {
+    extern s32 lbl_8056FE64;
+    extern s32 lbl_8056FE68;
+    extern s32 lbl_8056FE6C;
+
+    if (arg0 > 0) {
+        lbl_8056FE68 = arg0;
+        lbl_8056FE64 = 0;
+    } else {
+        lbl_8056FE64 = arg0;
+    }
+    lbl_8056FE6C = 1;
+}
+
 void fn_800B376C(s32 arg0) {
     extern s32 lbl_8056FE64;
     extern s32 lbl_8056FE6C;
