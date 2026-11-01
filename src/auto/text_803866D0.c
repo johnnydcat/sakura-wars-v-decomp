@@ -2211,15 +2211,22 @@ s32 fn_803AA9C0(void) {
 
 typedef struct { s32 x; s32 y; } SwPair;
 
+static inline SwPair SwPair_Swap(SwPair v) {
+    SwPair r;
+    r.y = __lwbrx(&v.x, 0);
+    r.x = __lwbrx(&v.y, 0);
+    return r;
+}
+
 #pragma use_lmw_stmw on
 M2C_UNK fn_803AA9CC(void *arg0) {
     s32 off;
     u32 i;
     u32 j;
-    s32 a[2];
-    s32 sw2[2];
-    s32 sw[2];
-    s32 c[2];
+    SwPair c;
+    SwPair sw;
+    SwPair sw2;
+    SwPair a;
     struct {
         s32 u0;
         s32 base;
@@ -2232,7 +2239,7 @@ M2C_UNK fn_803AA9CC(void *arg0) {
         s32 u20[3];
         u8 u2C[0x34];
         s32 u60;
-        u8 rest[0x290];
+        u8 rest[0x280];
     } ctx;
     s32 base;
     u32 kind;
@@ -2243,7 +2250,6 @@ M2C_UNK fn_803AA9CC(void *arg0) {
     u8 *ent;
     u32 m;
     s32 moff;
-    u8 *e;
     u8 *el;
     u8 *obj;
     void *res;
@@ -2251,6 +2257,7 @@ M2C_UNK fn_803AA9CC(void *arg0) {
     s32 noff;
     u8 *q;
     u8 *ctxe;
+    u8 b;
 
     base = ((s32 (*)(void))fn_803A27C0)();
     kind = *(u32 *)arg0 >> 28;
@@ -2258,7 +2265,7 @@ M2C_UNK fn_803AA9CC(void *arg0) {
         set = *(u8 **)((u8 *)arg0 + 0xC) + off;
         grp = set + 0x20;
         for (j = 0; j < 3; j++, grp += 8) {
-            for (k = 0, koff = 0; k < *(u32 *)grp; k++, koff += 0x10) {
+            for (k = 0, koff = 0; k < *(u32 *)grp; koff += 0x10, k++) {
                 ent = *(u8 **)(grp + 4) + koff;
                 fn_803A7E00(&ctx, *(s32 *)(set + 4), *(s32 *)((u8 *)arg0 + 0x34));
                 ctx.uC = base + 0x57FFA8;
@@ -2267,12 +2274,13 @@ M2C_UNK fn_803AA9CC(void *arg0) {
                 ctx.u1C = base + 0x53FFAC;
                 ctx.u14 = base + 0x59FFA6;
                 ctx.u60 = *(u32 *)ent;
-                for (m = 0, moff = 0; m < *(u32 *)ent; m++, moff += 0x10, ctxe += 0xB4) {
+                for (m = 0, moff = 0; m < *(u32 *)ent; moff += 0x10, ctxe += 0xB4, m++) {
                     el = *(u8 **)(ent + 4) + moff;
                     obj = *(u8 **)(el + 8);
                     if (obj != NULL) {
                         if (*(u16 *)(el + 2) & 0x4000) {
-                            *(u8 *)(ctxe + 0x114) = (obj[0x36] * 0xFF) >> 7;
+                            b = obj[0x36];
+                            *(u8 *)(ctxe + 0x114) = (u32)((b << 8) - b) >> 7;
                         }
                         *(s16 *)(ctxe + 0x68) = obj[0x34];
                     }
@@ -2282,19 +2290,16 @@ M2C_UNK fn_803AA9CC(void *arg0) {
                         *(s16 *)((u8 *)res + 4) = fn_803A3048(ctx.u2C, m);
                         obj = *(u8 **)(el + 8);
                         if (obj != NULL) {
-                            a[0] = *(s32 *)(obj + 0x10);
-                            a[1] = *(s32 *)(obj + 0x14);
-                            c[1] = a[1];
-                            c[0] = a[0];
-                            sw[1] = __lwbrx(&a[0], 0);
-                            sw[0] = __lwbrx(&a[1], 0);
-                            sw2[1] = sw[1];
-                            sw2[0] = sw[0];
-                            fn_803A3764(sw2[0], sw2[1], res);
+                            a = *(SwPair *)(obj + 0x10);
+                            c = a;
+                            sw.y = __lwbrx(&a.x, 0);
+                            sw.x = __lwbrx(&a.y, 0);
+                            sw2 = sw;
+                            fn_803A3764(sw2.x, sw2.y, res);
                         }
                     }
                 }
-                for (n = 0, noff = 0; n < *(u32 *)(ent + 8); n++, noff += 0xC) {
+                for (n = 0, noff = 0; n < *(u32 *)(ent + 8); noff += 0xC, n++) {
                     q = *(u8 **)(ent + 0xC) + noff;
                     *(s32 *)(q + 8) = fn_803AA668(&ctx, kind, *(s32 *)(q + 8));
                 }
