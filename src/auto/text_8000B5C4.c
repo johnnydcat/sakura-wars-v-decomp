@@ -2959,6 +2959,14 @@ s32 fn_8005D814(void) {
     return 7;
 }
 
+void fn_8005D81C(s32 *arg0) {
+    M2C_UNK fn_8005D9A8();
+    M2C_UNK fn_8005DE24(s32 *);
+    fn_8005D9A8();
+    fn_8005DE24(arg0);
+    *arg0 |= 0x10000000;
+}
+
 s32 fn_8005E050(void) {
     return 6;
 }
