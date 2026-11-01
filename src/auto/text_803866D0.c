@@ -54,3 +54,8 @@ void fn_8039AA14(void) {
 
 }
 
+void fn_8039AE54(void) {
+    M2C_UNK fn_802158B4();
+    fn_802158B4();
+}
+
