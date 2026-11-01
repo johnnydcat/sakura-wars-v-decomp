@@ -299,6 +299,10 @@ s32 fn_80018AC8(void) {
     return 0;
 }
 
+void fn_8001B53C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x84) = arg1;
+}
+
 void fn_8001BB1C(void) {
     M2C_UNK fn_8001BA24();
     fn_8001BA24();
