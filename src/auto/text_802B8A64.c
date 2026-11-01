@@ -49,3 +49,7 @@ void fn_802D70A0(void) {
 
 }
 
+void fn_802D70B0(void) {
+
+}
+
