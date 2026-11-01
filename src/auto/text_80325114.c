@@ -13,6 +13,10 @@ void fn_8032A6C0(void) {
 
 }
 
+s32 fn_8032A6D0(void) {
+    return 0xFF;
+}
+
 void fn_8032A6E0(void) {
 
 }
