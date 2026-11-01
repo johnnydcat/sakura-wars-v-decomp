@@ -109,6 +109,10 @@ void fn_8017498C(void) {
 
 }
 
+void fn_80174CD8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFF7F);
+}
+
 void fn_80174D80(void) {
     M2C_UNK fn_8016FB80(M2C_UNK);
     fn_8016FB80(1);
