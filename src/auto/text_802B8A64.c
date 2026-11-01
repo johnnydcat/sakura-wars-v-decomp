@@ -9,6 +9,10 @@ s32 fn_802BFA30(void) {
     return 0;
 }
 
+s32 fn_802BFA40(void) {
+    return 0;
+}
+
 void fn_802C1A00(void) {
     M2C_UNK fn_802D02D0();
     fn_802D02D0();
