@@ -123,10 +123,11 @@ void fn_80188930(s32 arg0) {
     fn_801880A0(arg0 - 0x34);
 }
 
-s32 fn_801892E8(s32 arg0) {
+#pragma exceptions on
+void fn_801892E8(s32 arg0) {
     fn_801BE33C(arg0);
 }
-
+#pragma exceptions off
 void fn_80189FD8(s32 arg0) {
     M2C_UNK fn_80189F6C(s32);
     fn_80189F6C(arg0 - 0x34);
@@ -586,6 +587,12 @@ void *fn_801A277C(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_801A2834(void *arg0) {
+    M2C_UNK fn_801A2B74();
+    fn_801A2B74();
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
 void *fn_801A3140(void *arg0, s32 arg1) {
