@@ -1279,6 +1279,16 @@ void fn_80383D14(void *arg0, M2C_UNK arg1) {
     fn_803855D0(arg0, arg1, temp_r5, temp_r5 + 0x10);
 }
 
+s32 fn_80383ED4(s32 arg0) {
+    u32 var_r4;
+
+    var_r4 = arg0 / 30;
+    if ((arg0 % 30) != 0) {
+        var_r4 += 1;
+    }
+    return ((var_r4 * 0x2C) + 2) * 0x10;
+}
+
 void fn_80383F70(void) {
 
 }
