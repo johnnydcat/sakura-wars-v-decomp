@@ -252,6 +252,17 @@ void *fn_800F0654(void *arg0) {
     return arg0;
 }
 
+void *fn_800F0728(void *arg0) {
+    M2C_UNK fn_8018C9F0();
+    extern u8 lbl_803F7CD8[];
+
+    fn_8018C9F0();
+    *(void **)((char *)arg0 + 0x10) = lbl_803F7CD8;
+    *(void **)((char *)arg0 + 0x34) = lbl_803F7CD8 + 0x38;
+    *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 0x20;
+    return arg0;
+}
+
 void *fn_800F0778(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
