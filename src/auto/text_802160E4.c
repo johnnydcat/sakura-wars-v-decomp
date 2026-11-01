@@ -251,3 +251,7 @@ void fn_8024D4C8(void) {
 
 }
 
+void fn_8024D4CC(void) {
+
+}
+
