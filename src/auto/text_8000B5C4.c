@@ -1826,6 +1826,32 @@ void fn_8002359C(void *arg0) {
     }
 }
 
+f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
+    f64 fn_80224580(f32, f32);
+    f32 temp_f0;
+    f32 var_f29;
+
+    var_f29 = farg0;
+    switch (arg0) {                                 /* irregular */
+    case 1:
+        if (farg0 < farg1) {
+            var_f29 = farg1;
+        } else if (farg0 > farg2) {
+            var_f29 = farg2;
+        }
+        break;
+    case 2:
+        temp_f0 = (f32) fn_80224580(farg0 - farg1, farg2 - farg1);
+        if (var_f29 < farg1) {
+            var_f29 = farg2 - temp_f0;
+        } else if (var_f29 > farg2) {
+            var_f29 = farg1 + temp_f0;
+        }
+        break;
+    }
+    return var_f29;
+}
+
 s32 fn_80023B7C(s32 arg0) {
     extern s32 lbl_8056FDC8;
 
