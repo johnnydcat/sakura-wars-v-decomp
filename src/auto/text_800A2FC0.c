@@ -52,6 +52,12 @@ s32 fn_800B7520(void) {
     return -1;
 }
 
+void fn_800B7528(void) {
+    M2C_UNK fn_800B6620(s32);
+    extern s32 lbl_8056FE70;
+    fn_800B6620(lbl_8056FE70);
+}
+
 s32 fn_800B7580(void) {
     extern s32 lbl_8056FE70;
     return lbl_8056FE70;
