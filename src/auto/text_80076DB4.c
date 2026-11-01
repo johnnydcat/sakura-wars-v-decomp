@@ -19,10 +19,12 @@ s32 fn_800772C8(void *arg0) {
     return ((u32) M2C_FIELD(arg0, u32 *, 4) >> 0xDU) & 1;
 }
 
+#pragma dont_inline on
 f32 fn_800772D4(void) {
     extern f32 lbl_80571894;
     return lbl_80571894;
 }
+#pragma dont_inline off
 
 void *fn_80077424(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
