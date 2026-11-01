@@ -89,3 +89,7 @@ void fn_80105570(void) {
     fn_8018DBE0();
 }
 
+void fn_80106168(void) {
+
+}
+
