@@ -2393,6 +2393,22 @@ void fn_800EE540(void) {
 
 }
 
+void fn_800EE604(void *arg0, s32 arg1) {
+    M2C_UNK fn_800EE55C(void *, s32, M2C_UNK);
+    M2C_UNK var_r5;
+    s32 var_r31;
+
+    var_r31 = 0;
+    do {
+        var_r5 = 0;
+        if ((arg1 != 0) && (var_r31 == (s32) M2C_FIELD(arg0, s32 *, 0x6C0))) {
+            var_r5 = 1;
+        }
+        fn_800EE55C(arg0, var_r31, var_r5);
+        var_r31 += 1;
+    } while (var_r31 < 6);
+}
+
 void fn_800EF38C(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
