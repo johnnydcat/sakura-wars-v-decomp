@@ -1,8 +1,29 @@
 /* Functions from 0x80098F00 to 0x800A253C, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80098F00(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
+void fn_80098FDC(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = arg2;
+}
+
+void fn_80099060(s32 *arg0) {
+    *arg0 = 0;
+}
+
 void fn_8009906C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
+}
+
+void fn_80099200(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80099BC4();
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    fn_80099BC4();
 }
 
 void fn_8009AB04(void) {
@@ -11,6 +32,10 @@ void fn_8009AB04(void) {
 
 void fn_8009AB08(void) {
 
+}
+
+void fn_8009ABAC(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x22C) = 0;
 }
 
 void fn_8009ABB8(void) {
