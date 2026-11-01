@@ -57,3 +57,8 @@ void fn_800D4190(void) {
     fn_800D1E4C();
 }
 
+void fn_800D7A74(void) {
+    M2C_UNK fn_800D7A78();
+    fn_800D7A78();
+}
+
