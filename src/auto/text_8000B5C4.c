@@ -836,6 +836,17 @@ s32 fn_8001BA80(void) {
     return lbl_8056FD9C;
 }
 
+#pragma dont_inline on
+void *fn_8001BAD4(void *arg0, s32 arg1) {
+    void fn_8001BB1C(void);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8001BB1C();
+    }
+    return arg0;
+}
+#pragma dont_inline off
+
 void fn_8001BB1C(void) {
     M2C_UNK fn_8001BA24();
     fn_8001BA24();
