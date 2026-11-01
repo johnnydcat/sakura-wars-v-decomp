@@ -233,6 +233,12 @@ s32 fn_8035A570(void) {
     return lbl_80570838;
 }
 
+void fn_8035A7D0(void *arg0) {
+    extern void *lbl_80570840;
+    M2C_FIELD(arg0, void **, 8) = (void *) lbl_80570840;
+    lbl_80570840 = arg0;
+}
+
 s32 fn_8035B3E0(void) {
     extern s32 lbl_805708A4;
     return lbl_805708A4;
