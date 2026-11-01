@@ -612,6 +612,18 @@ s32 fn_80379B6C(void) {
     return 0;
 }
 
+s32 fn_8037A468(void **arg0) {
+    u32 temp_r4;
+    void *temp_r3;
+
+    temp_r3 = *arg0;
+    if (temp_r3 != NULL) {
+        temp_r4 = M2C_FIELD(temp_r3, u32 *, 0x28);
+        return temp_r4 & ((temp_r4 >> 0x1FU) - 1);
+    }
+    return 0;
+}
+
 s32 fn_8037A748(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x34) != 0;
 }
