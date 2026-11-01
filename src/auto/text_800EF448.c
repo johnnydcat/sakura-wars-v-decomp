@@ -10357,7 +10357,7 @@ void fn_8013E6B8(s32 arg0) {
 }
 
 void fn_8013E6C0(s32 arg0) {
-    M2C_UNK fn_8013E640(s32);
+    M2C_UNK fn_8013E640();
     fn_8013E640(arg0 - 0x34);
 }
 
