@@ -288,3 +288,8 @@ void fn_803629D4(void) {
     fn_80363D3C();
 }
 
+s32 fn_80363EEC(void) {
+    extern s32 lbl_805709B4;
+    return lbl_805709B4;
+}
+
