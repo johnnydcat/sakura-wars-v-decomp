@@ -3268,6 +3268,21 @@ s32 fn_80034CCC(void) {
     return 0x1F4;
 }
 
+void fn_80035230(s32 *arg0) {
+    M2C_UNK fn_80022D84(void *);
+    void fn_80035AAC(s32 *);
+    u32 flags;
+
+    flags = *arg0;
+    if ((flags & 0x40000000) != 0 || (flags & 0x08000000) != 0) {
+        return;
+    }
+    if (fn_80022D84(arg0) == 0) {
+        fn_80035AAC(arg0);
+        *arg0 |= 0x08000000;
+    }
+}
+
 void fn_80036714(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80036608(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
