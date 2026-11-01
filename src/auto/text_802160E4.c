@@ -386,3 +386,7 @@ void fn_80260980(void) {
 
 }
 
+void fn_8026098C(void) {
+
+}
+
