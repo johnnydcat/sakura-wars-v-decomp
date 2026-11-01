@@ -6102,7 +6102,7 @@ void fn_80116D0C(s32 arg0) {
 }
 
 void fn_80116D14(s32 arg0) {
-    M2C_UNK fn_80116C84(s32);
+    M2C_UNK fn_80116C84();
     fn_80116C84(arg0 - 0x34);
 }
 
