@@ -255,3 +255,8 @@ void fn_8024D4CC(void) {
 
 }
 
+void fn_8024E550(void) {
+    M2C_UNK fn_80245DA8();
+    fn_80245DA8();
+}
+
