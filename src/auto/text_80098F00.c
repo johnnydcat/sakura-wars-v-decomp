@@ -4,3 +4,8 @@
 void fn_8009AB04(void) {
 
 }
+
+void fn_8009AB08(void) {
+
+}
+
