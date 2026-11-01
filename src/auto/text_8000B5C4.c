@@ -2096,6 +2096,11 @@ void *fn_8003A98C(void *arg0) {
     return temp_r4;
 }
 
+f32 fn_8003AA50(f32 farg0, f32 farg1) {
+    f32 fn_80023428();
+    return ((farg1 - farg0) * fn_80023428()) + farg0;
+}
+
 s32 fn_8003C928(void) {
     return 0x67;
 }
