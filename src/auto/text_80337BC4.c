@@ -1,6 +1,10 @@
 /* Functions from 0x80337BC4 to 0x80365A94, found by decomp-toolkit. */
 #include "common.h"
 
+s32 fn_8033B530(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 4);
+}
+
 s32 IPCGetBufferHi(void) {
     extern s32 lbl_80570628;
     return lbl_80570628;
