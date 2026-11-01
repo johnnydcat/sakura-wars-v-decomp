@@ -960,6 +960,7 @@ s32 fn_8039FFD8(s32 arg0) {
     return lbl_8056EB30[arg0];
 }
 
+#pragma dont_inline on
 void fn_8039FFEC(void) {
     M2C_UNK fn_8039FEB4();
     M2C_UNK fn_8039FF68();
@@ -971,6 +972,7 @@ void fn_8039FFEC(void) {
     fn_8039FE98();
     fn_8039FF68();
 }
+#pragma dont_inline off
 
 #pragma dont_inline on
 void fn_803A0054(void) {
