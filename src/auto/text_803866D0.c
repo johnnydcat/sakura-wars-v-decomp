@@ -1377,7 +1377,7 @@ void fn_803A4424(s32 arg0, s32 arg1) {
     fn_803A33DC(arg0, arg1, fn_803A42A4);
 }
 
-s32 fn_803A4AD4(void *arg0) {
+s32 fn_803A4AD4(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1D8) = (s32) (M2C_FIELD(arg0, s32 *, 0x1D8) + 1);
     return 1;
 }
@@ -1444,6 +1444,12 @@ s32 fn_803A52C8(void *arg0) {
 
 s32 fn_803A5324(u32 arg0) {
     return (arg0 >> 2U) & 0xF;
+}
+
+f32 fn_803A5770(u32 arg0) {
+    extern f32 lbl_80575C28;
+
+    return (f32) (arg0 & 0xFFFFFFC0) / lbl_80575C28;
 }
 
 u8 fn_803A57EC(u32 arg0) {
