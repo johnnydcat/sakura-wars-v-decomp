@@ -3771,6 +3771,17 @@ void fn_80068874(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     }
 }
 
+void fn_800688B0(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80369BD8(void *, M2C_UNK);
+    void *fn_80067E34();
+    void *obj;
+
+    obj = fn_80067E34();
+    if (obj != NULL) {
+        fn_80369BD8(obj, arg2);
+    }
+}
+
 void *fn_80068F00(void *arg0, s32 arg1) {
     M2C_UNK fn_80063E80(void *, s32);
     M2C_UNK fn_80017884(void *);
