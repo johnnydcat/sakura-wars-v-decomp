@@ -25,6 +25,11 @@ f32 fn_803308D0(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x44);
 }
 
+void fn_80330A20(void *arg0, f32 farg0, f32 farg1) {
+    M2C_FIELD(arg0, f32 *, 0x2C) = farg0;
+    M2C_FIELD(arg0, f32 *, 0x30) = farg1;
+}
+
 void fn_80330A30(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x2C) = farg0;
 }
