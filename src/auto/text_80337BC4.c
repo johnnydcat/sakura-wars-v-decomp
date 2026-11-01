@@ -40,3 +40,7 @@ void fn_8035CA50(void) {
 
 }
 
+void fn_8035DC4C(void) {
+
+}
+
