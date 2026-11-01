@@ -75,3 +75,7 @@ void fn_802DAAA8(void) {
     fn_802E3564();
 }
 
+void fn_802DB88C(void) {
+
+}
+
