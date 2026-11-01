@@ -294,6 +294,11 @@ void fn_802CF8C0(s32 arg0, s32 arg1) {
     fn_8034C680(arg0, arg1, 0, 0, fn_802CF800, lbl_804AB3E0 + 0x1000);
 }
 
+M2C_UNK fn_802CFDF0(void) {
+    M2C_UNK fn_802D7930();
+    return fn_802D7930();
+}
+
 u16 fn_802D2B30(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
