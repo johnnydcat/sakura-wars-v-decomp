@@ -1134,6 +1134,18 @@ void fn_8023B088(s32 *arg0, s32 *arg1) {
     }
 }
 
+void fn_8023B0B4(s32 *arg0, s32 *arg1) {
+    extern s32 lbl_80411E68[];
+    extern s32 lbl_80411E6C[];
+
+    if (arg0 != NULL) {
+        arg0[0] = lbl_80411E68[0];
+    }
+    if (arg1 != NULL) {
+        arg1[0] = lbl_80411E6C[0];
+    }
+}
+
 s32 fn_8023B4D8(void *arg0, s32 arg1) {
     M2C_UNK fn_8023B294();
     if ((s32) M2C_FIELD(arg0, s32 *, 0xC) < arg1) {
