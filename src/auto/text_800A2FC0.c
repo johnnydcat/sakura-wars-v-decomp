@@ -888,6 +888,17 @@ void fn_800CF0F4(void) {
     fn_800CE95C();
 }
 
+void fn_800D17D4(void *arg0) {
+    M2C_UNK fn_80011CA0(s32);
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x6C);
+    if (temp_r0 != -1) {
+        fn_80011CA0(temp_r0);
+        M2C_FIELD(arg0, s32 *, 0x6C) = -1;
+    }
+}
+
 void fn_800D1864(void *arg0) {
     M2C_UNK fn_8001BA3C(M2C_UNK);
 
