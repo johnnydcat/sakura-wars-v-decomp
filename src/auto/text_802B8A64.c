@@ -434,6 +434,10 @@ u16 fn_80315160(void *arg0) {
     return (u16) ((M2C_FIELD(arg0, s32 *, 8) & 0x3FF) + 1);
 }
 
+u16 fn_80315180(void *arg0) {
+    return (u16) ((((u32) M2C_FIELD(arg0, u32 *, 8) >> 0xAU) & 0x3FF) + 1);
+}
+
 s32 fn_803151A0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
