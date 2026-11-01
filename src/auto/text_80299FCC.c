@@ -150,7 +150,7 @@ void fn_8029D120(void) {
     fn_802A0210();
 }
 
-void fn_8029D140(void) {
+void fn_8029D140(s32 arg0) {
 
 }
 
