@@ -387,6 +387,16 @@ void fn_80399D08(void) {
 
 }
 
+M2C_UNK fn_80399ECC(s32 arg0) {
+    void fn_80399D94(void);
+    void fn_80399E34(void);
+    void fn_8038D268(s32);
+
+    fn_80399D94();
+    fn_8038D268(arg0);
+    fn_80399E34();
+}
+
 void fn_80399F04(void *arg0, s32 arg1, s32 arg2) {
     void fn_80399D94(void);
     void fn_80399E34(void);
