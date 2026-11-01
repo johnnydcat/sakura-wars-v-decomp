@@ -1535,6 +1535,11 @@ s32 fn_8027AF68(void *arg0) {
     return 0;
 }
 
+void fn_8027B0F4(void) {
+    extern s32 lbl_80489FD8[];
+    lbl_80489FD8[0] = 0;
+}
+
 void fn_8027B104(void) {
     M2C_UNK fn_80272DCC(M2C_UNK *);
     M2C_UNK fn_80272DD0(M2C_UNK *);
