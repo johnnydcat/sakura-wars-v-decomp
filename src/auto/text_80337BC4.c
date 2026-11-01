@@ -853,6 +853,17 @@ f32 fn_8035F118(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x44);
 }
 
+f32 fn_8035F120(void *arg0) {
+    extern f32 lbl_80575620;
+    f32 temp_f1;
+
+    temp_f1 = lbl_80575620;
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
+        temp_f1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), f32 *, 4);
+    }
+    return temp_f1;
+}
+
 void fn_8035F18C(void) {
     M2C_UNK fn_80383F74();
     fn_80383F74();
