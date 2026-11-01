@@ -472,6 +472,12 @@ void fn_8035BEB0(u16 arg0) {
     lbl_80570892 = arg0;
 }
 
+void fn_8035BEC0(u16 arg0) {
+    extern u16 lbl_80570890;
+
+    lbl_80570890 = arg0;
+}
+
 void fn_8035C1E0(void) {
     extern s32 lbl_805708E0;
     lbl_805708E0 = 1;
