@@ -1,6 +1,21 @@
 /* Functions from 0x802B2E5C to 0x802B89E0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    s32 unk00[16];
+    u16 unk40;
+    u8 unk42;
+    u8 unk43;
+    f32 unk44;
+    void *unk48;
+    f32 unk4C;
+    f32 unk50;
+    f32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    void *unk60;
+} Obj802B42E0;
+
 #pragma dont_inline on
 M2C_UNK fn_802B31E0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
@@ -13,10 +28,10 @@ M2C_UNK fn_802B31E0(void *arg0, s32 arg1) {
 
 f32 fn_802B3220(void *arg0) {
     void *obj = M2C_FIELD(arg0, void **, 0x48);
-    s32 var_r3;
+    s32 (*fn)(void *);
 
-    var_r3 = ((s32 (*)(void *)) M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0xC))(obj);
-    return M2C_FIELD(arg0, f32 *, 0x24) * (f32) var_r3;
+    fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0), s32 (**)(void *), 0xC);
+    return M2C_FIELD(arg0, f32 *, 0x24) * (f32) fn(obj);
 }
 
 f32 fn_802B3280(void *arg0) {
