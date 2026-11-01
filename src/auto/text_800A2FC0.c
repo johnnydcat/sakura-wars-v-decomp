@@ -1585,6 +1585,26 @@ void *fn_800D9AD0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800D9C04(void *arg0) {
+    u32 fn_80017C3C();
+    u32 temp_r3;
+    u32 temp_r3_2;
+    u32 temp_r4;
+
+    temp_r3 = fn_80017C3C();
+    if (temp_r3 < (u32) M2C_FIELD(arg0, u32 *, 0x34)) {
+        M2C_FIELD(arg0, u32 *, 0x34) = temp_r3;
+    }
+    temp_r4 = M2C_FIELD(arg0, u32 *, 0x34) + 0x3C;
+    if (temp_r3 >= temp_r4) {
+        temp_r3_2 = M2C_FIELD(arg0, u32 *, 0x38);
+        M2C_FIELD(arg0, u32 *, 0x34) = temp_r4;
+        if (temp_r3_2 < -1U) {
+            M2C_FIELD(arg0, u32 *, 0x38) = (u32) (temp_r3_2 + 1);
+        }
+    }
+}
+
 s32 fn_800D9CAC(void) {
     extern s32 lbl_8056FEC8;
     return lbl_8056FEC8;
