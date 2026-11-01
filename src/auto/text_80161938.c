@@ -41,3 +41,7 @@ void fn_80175938(void) {
     fn_801757AC();
 }
 
+void fn_80175A30(void) {
+
+}
+
