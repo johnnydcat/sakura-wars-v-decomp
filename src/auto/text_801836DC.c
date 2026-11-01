@@ -640,9 +640,9 @@ s32 fn_8019E7C8(void *arg0, s32 arg1) {
     return 0;
 }
 
-void fn_8019E8A4(s32 arg0) {
-    M2C_UNK fn_8019E148(s32);
-    fn_8019E148(arg0 - 0x34);
+void fn_8019E8A4(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8019E148(s32, s32);
+    fn_8019E148(arg0 - 0x34, arg1);
 }
 
 void fn_8019E91C(void *arg0) {
