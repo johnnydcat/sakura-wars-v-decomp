@@ -287,13 +287,16 @@ u32 fn_802AFB40(void)
 }
 
 s32 fn_802AFB70(s32 arg0, s32 arg1, s32 arg2) {
+    s32 result;
+
     if (arg0 == 1) {
         return arg1 + arg2;
     }
+    result = 0;
     if (arg0 == 0) {
-        return arg1;
+        result = arg1;
     }
-    return 0;
+    return result;
 }
 
 void fn_802AFCB0(void **arg0, void *arg1) {
