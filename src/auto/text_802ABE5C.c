@@ -234,6 +234,7 @@ void fn_802ADC00(void *arg0, s32 arg1) {
     }
 }
 
+#pragma use_lmw_stmw off
 void fn_802ADC90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80294E60(s32, s32, s32);
     void *p;
@@ -247,7 +248,6 @@ void fn_802ADC90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         p = (void *) ((char *) p + 4);
     }
 }
-
 void fn_802ADD10(void *arg0, s32 arg1) {
     M2C_UNK fn_802953A0(s32, s32);
     void *p;
