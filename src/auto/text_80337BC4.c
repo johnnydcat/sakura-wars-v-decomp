@@ -601,6 +601,15 @@ void fn_8035F1A4(s32 arg0) {
     lbl_80570AC4 = arg0;
 }
 
+void fn_8035F48C(s32 arg0) {
+    M2C_UNK fn_8036C640(s32, s32);
+    extern s32 lbl_805709F0;
+
+    if (lbl_805709F0 != 0) {
+        fn_8036C640(lbl_805709F0, arg0);
+    }
+}
+
 void fn_8035F67C(void) {
 
 }
