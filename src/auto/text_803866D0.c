@@ -480,6 +480,7 @@ u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     }
     return arg1;
 }
+#pragma dont_inline off
 
 s32 fn_80396F34(void *arg0, u16 arg1, f32 farg0) {
     void *p;
