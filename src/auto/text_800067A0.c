@@ -27,6 +27,12 @@ s32 fn_800077F8(void) {
     return fn_80007758() > 0;
 }
 
+s32 fn_800078C4(void) {
+    s32 fn_80007824(void);
+
+    return fn_80007824() > 0;
+}
+
 s32 fn_800085EC(s32 arg0) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
