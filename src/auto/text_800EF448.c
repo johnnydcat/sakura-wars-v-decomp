@@ -922,6 +922,21 @@ void fn_800FE414(s32 arg0) {
     fn_800FE38C(arg0 - 0x34);
 }
 
+void *fn_800FE524(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_801C61A4(void *, s32);
+    extern u8 lbl_803F9D28[92];
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x294);
+    if (temp_r3 != NULL) {
+        fn_801C61A4(temp_r3, arg0);
+        M2C_FIELD(temp_r3, u8 **, 0x10) = lbl_803F9D28;
+        M2C_FIELD(temp_r3, u8 **, 0x34) = lbl_803F9D28 + 0x38;
+    }
+    return temp_r3;
+}
+
 void fn_800FED50(void *arg0) {
     M2C_UNK fn_8019F2E8(s32, s32, M2C_UNK, s32);
     extern s32 lbl_8056FFBC;
