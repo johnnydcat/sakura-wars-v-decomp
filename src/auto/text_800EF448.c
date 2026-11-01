@@ -9,6 +9,11 @@ typedef struct {
 } Vec4;
 
 typedef struct {
+    u8 pad[0x4D0];
+    u32 kind;
+} KindView8011641C;
+
+typedef struct {
     s32 f00;
     s32 f04;
     s32 f08;
@@ -6498,6 +6503,74 @@ void fn_80116300(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x54) |= 0x2000;
         M2C_FIELD(arg0, s32 *, 0x54) |= 0x80000;
     }
+}
+
+M2C_UNK fn_8011641C(void *arg0) {
+    M2C_UNK fn_8036B1F4();
+    M2C_UNK fn_8039E750();
+    M2C_UNK fn_8039E28C();
+    void fn_8039E9C0(void *, void *, s32);
+    M2C_UNK fn_801CAC58();
+    extern f32 lbl_8057285C;
+    extern f32 lbl_80572860;
+    extern f32 lbl_80572864;
+    extern f32 lbl_80572868;
+    f32 local[4];
+    void *p;
+    u32 kind;
+
+    p = (void *) fn_8036B1F4(M2C_FIELD(M2C_FIELD(arg0, void **, 0x46C), void **, 0x1A8), 0x48, 0, 0);
+    fn_8039E750(local, p, (char *) arg0 + 0x4D4);
+    if (local[2] < lbl_8057285C) {
+        kind = 0;
+    } else if ((local[2] < lbl_80572860) && (local[0] > lbl_80572864)) {
+        kind = 1;
+    } else if (local[0] > lbl_80572868) {
+        kind = 2;
+    } else if ((local[2] > lbl_80572864) && (local[0] > lbl_80572864)) {
+        kind = 3;
+    } else if (local[2] > lbl_80572868) {
+        kind = 4;
+    } else if ((local[2] > lbl_80572864) && (local[0] < lbl_80572860)) {
+        kind = 5;
+    } else if (local[0] < lbl_8057285C) {
+        kind = 6;
+    } else {
+        kind = 7;
+    }
+    M2C_FIELD(arg0, u32 *, 0x4D0) = kind;
+    if (M2C_FIELD(arg0, void **, 0x184) != 0) {
+        fn_8039E28C();
+        switch (M2C_FIELD(arg0, u32 *, 0x4D0)) {
+        case 0:
+            fn_8039E9C0(M2C_FIELD(arg0, void **, 0x184), M2C_FIELD(arg0, void **, 0x184), 0x8000);
+            break;
+        case 1:
+            fn_8039E9C0(M2C_FIELD(arg0, void **, 0x184), M2C_FIELD(arg0, void **, 0x184), 0x6000);
+            break;
+        case 2:
+            fn_8039E9C0(M2C_FIELD(arg0, void **, 0x184), M2C_FIELD(arg0, void **, 0x184), 0x4000);
+            break;
+        case 3:
+            fn_8039E9C0(M2C_FIELD(arg0, void **, 0x184), M2C_FIELD(arg0, void **, 0x184), 0x2000);
+            break;
+        case 4:
+            fn_8039E9C0(M2C_FIELD(arg0, void **, 0x184), M2C_FIELD(arg0, void **, 0x184), 0);
+            break;
+        case 5:
+            fn_8039E9C0(M2C_FIELD(arg0, void **, 0x184), M2C_FIELD(arg0, void **, 0x184), 0xE000);
+            break;
+        case 6:
+            fn_8039E9C0(M2C_FIELD(arg0, void **, 0x184), M2C_FIELD(arg0, void **, 0x184), 0xC000);
+            break;
+        case 7:
+            fn_8039E9C0(M2C_FIELD(arg0, void **, 0x184), M2C_FIELD(arg0, void **, 0x184), 0xA000);
+            break;
+        }
+        M2C_FIELD(arg0, u32 *, 0xA4) |= 0x2000000;
+        M2C_FIELD(arg0, u32 *, 0xB0) |= 0x40;
+    }
+    fn_801CAC58(arg0);
 }
 
 void *fn_801169AC(void *arg0) {
