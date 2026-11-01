@@ -140,6 +140,15 @@ void fn_801E61BC(void) {
     fn_80095D1C(0x1013);
 }
 
+s32 fn_801E68F8(void) {
+    s32 fn_801E6820();
+    s32 fn_801F50F0();
+    if (fn_801E6820() != 0) {
+        return fn_801F50F0();
+    }
+    return -1;
+}
+
 s32 fn_801E692C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xE4);
 }
