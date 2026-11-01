@@ -271,6 +271,12 @@ void fn_8022D620(void *arg0) {
     fn_80233AB4(M2C_FIELD(arg0, s32 *, 4));
 }
 
+void fn_8022D670(void *arg0) {
+    M2C_UNK fn_80235A74(s32);
+    fn_80235A74(M2C_FIELD(arg0, s32 *, 4));
+    M2C_FIELD(arg0, s8 *, 1) = 0;
+}
+
 s32 fn_8022E5D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x30);
 }
