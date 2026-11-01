@@ -3,22 +3,7 @@
 #include "stdarg.h"
 
 typedef struct {
-    s32 unk00;
-    s32 unk04;
-    s32 unk08;
-    s32 unk0C;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    s32 unk3C;
+    s32 v[16];
 } Head802B42E0;
 
 typedef struct {
@@ -123,6 +108,16 @@ f32 fn_802B3840(void *arg0) {
     }
     temp = (f32) var_r3 * M2C_FIELD(arg0, f32 *, 0x28);
     return M2C_FIELD(arg0, f32 *, 0x54) + temp;
+}
+
+void fn_802B42E0(Obj802B42E0 *arg0) {
+    M2C_UNK fn_802B5230(void *);
+    Obj802B42E0 sp8;
+
+    sp8.head = arg0->head;
+    sp8.tail = arg0->tail;
+    fn_802B5230(&sp8);
+    fn_802B31E0(&sp8, 0);
 }
 
 void fn_802B4920(s32 arg0, char *fmt, ...) {
