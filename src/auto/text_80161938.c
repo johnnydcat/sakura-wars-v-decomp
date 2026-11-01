@@ -24,3 +24,7 @@ void fn_801742D4(void) {
 
 }
 
+void fn_801742D8(void) {
+
+}
+
