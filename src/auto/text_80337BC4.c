@@ -14,6 +14,14 @@ void fn_80337E90(s32 arg0) {
     lbl_804E7498[0] = arg0;
 }
 
+void fn_803396B0(void) {
+    extern s32 lbl_804E7AEC[8];
+    extern s32 lbl_804E7FB0[8];
+
+    lbl_804E7AEC[0] = 0;
+    lbl_804E7FB0[0] = 0;
+}
+
 void fn_8033A290(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0xF) = (u8) M2C_FIELD((M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(arg0, u8 *, 0xC)), u8 *, 0xEC);
 }
