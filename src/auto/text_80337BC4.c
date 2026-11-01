@@ -175,6 +175,11 @@ void fn_803531A0(void) {
 
 }
 
+void OSInitThreadQueue(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+}
+
 s32 fn_80353450(void) {
     return *(s32 *)0x800000E4;
 }
