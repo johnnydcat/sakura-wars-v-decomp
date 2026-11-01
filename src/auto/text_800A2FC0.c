@@ -113,6 +113,16 @@ void *fn_800AC004(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_800AC05C(void *arg0) {
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
+    if ((temp_r4 & 0x80000000) || !(temp_r4 & 0x20000000)) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x3C);
+}
+
 s32 fn_800AC12C(void *arg0) {
     u16 temp_r3;
 
