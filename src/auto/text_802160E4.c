@@ -976,7 +976,7 @@ void fn_80244D04(void *arg0) {
 }
 
 void fn_80245854(s32 arg0, s32 arg1) {
-    extern s32 lbl_80460E48[2];
+    extern s32 lbl_80460E48[];
 
     lbl_80460E48[0] = arg0;
     lbl_80460E48[1] = arg1;
