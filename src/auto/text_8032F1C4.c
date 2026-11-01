@@ -1,6 +1,17 @@
 /* Functions from 0x8032F1C4 to 0x80337B20, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma dont_inline on
+s32 fn_8032F9B0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810(arg0);
+    }
+    return (s32) arg0;
+}
+#pragma dont_inline off
+
 void fn_8032F9F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x48) = arg1;
 }
