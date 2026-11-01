@@ -22,6 +22,10 @@ void fn_80299BB0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
 }
 
+void fn_80299BC0(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+}
+
 void fn_80299BD0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
 }
