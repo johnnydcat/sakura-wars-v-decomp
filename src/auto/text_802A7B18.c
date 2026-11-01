@@ -8,11 +8,13 @@ void fn_802A8310(void *arg0) {
 
 s32 fn_802A8910(void *arg0) {
     M2C_UNK fn_802A8320(void *);
+    s32 *p;
 
-    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
+    p = (s32 *)arg0;
+    if (p[1] == 0) {
         return 0;
     }
-    fn_802A8320((s8 *)arg0 + 4);
+    fn_802A8320(p + 1);
     return 1;
 }
 
