@@ -117,6 +117,16 @@ void fn_80369B24(s32 arg0, s32 arg1) {
     fn_80388220(arg1, arg0 + 0x3C, arg0);
 }
 
+void fn_80369B88(s32 arg0, void *arg1) {
+    M2C_UNK fn_8038822C(f32 *, s32, s32);
+    f32 sp8[3];
+
+    fn_8038822C(sp8, arg0 + 0x3C, arg0);
+    M2C_FIELD(arg1, f32 *, 0) = sp8[0];
+    M2C_FIELD(arg1, f32 *, 4) = sp8[1];
+    M2C_FIELD(arg1, f32 *, 8) = sp8[2];
+}
+
 void fn_80369CFC(s32 arg0, f32 farg0) {
     M2C_UNK fn_80388178(s32, f32);
     extern f32 lbl_805756D8;
