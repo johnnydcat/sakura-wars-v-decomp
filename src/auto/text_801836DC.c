@@ -72,6 +72,15 @@ void fn_80187CE8(s32 arg0) {
     fn_80187768(arg0 - 0x14);
 }
 
+void fn_80188088(void *arg0) {
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x50);
+    if (temp_r4 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x50) = (s32) (temp_r4 - 1);
+    }
+}
+
 void fn_80188928(s32 arg0) {
     M2C_UNK fn_801888C0(s32);
     fn_801888C0(arg0 - 0x34);
