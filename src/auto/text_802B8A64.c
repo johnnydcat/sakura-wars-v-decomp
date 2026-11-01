@@ -1140,6 +1140,13 @@ void fn_8031B940(void) {
     fn_80323C00();
 }
 
+void fn_8031B970(s32 arg0) {
+    s32 fn_8031C140();
+    M2C_UNK fn_80323C20(s32, s32);
+
+    fn_80323C20(fn_8031C140(), arg0);
+}
+
 void fn_8031B9B0(void) {
     M2C_UNK fn_8031C140(void);
     M2C_UNK fn_80323E10(void);
