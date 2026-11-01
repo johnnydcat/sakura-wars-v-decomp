@@ -649,6 +649,15 @@ void fn_800FD2EC(s32 arg0) {
     fn_800FD264(arg0 - 0x34);
 }
 
+extern u8 lbl_803F9A40[];
+void *fn_800FD600(void *arg0) {
+    M2C_UNK fn_8018C9F0();
+    fn_8018C9F0();
+    *(void **)((char *)arg0 + 0x10) = lbl_803F9A40;
+    *(void **)((char *)arg0 + 0x34) = lbl_803F9A40 + 0x38;
+    return arg0;
+}
+
 void fn_800FD760(s32 arg0) {
     M2C_UNK fn_800FD3D0(s32);
     fn_800FD3D0(arg0 - 0x34);
