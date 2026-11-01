@@ -201,17 +201,14 @@ void fn_802ADB00(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma use_lmw_stmw off
 void fn_802ADB80(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_80294C90(s32, s32, s32);
-    void *p;
-    s32 i;
-
-    p = (void *) ((char *) arg0 + arg1 * 16);
-    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
-        if (M2C_FIELD(p, s32 *, 0xC) != 0) {
-            fn_80294C90(M2C_FIELD(p, s32 *, 0xC), arg2, arg3);
-        }
-        p = (void *) ((char *) p + 4);
-    }
+ M2C_UNK fn_80294C90(s32,s32,s32);
+ void *p;
+ s32 i;
+ p=(char *)arg0+arg1*16;
+ for(i=0;i<M2C_FIELD(arg0,s32 *,0x90);i++){
+ if(M2C_FIELD(p,s32 *,0xC)!=0) fn_80294C90(M2C_FIELD(p,s32 *,0xC),arg2,arg3);
+ p=(char *)p+4;
+ }
 }
 
 void fn_802ADC00(void *arg0, s32 arg1) {
@@ -300,13 +297,12 @@ s32 fn_802AFB70(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_802AFCB0(void **arg0, void *arg1) {
-    s32 off = M2C_FIELD(arg1, s32 *, 0x10);
-    s32 temp;
+    void *temp;
 
+    temp = (void *) (M2C_FIELD(arg1, s32 *, 0x10) + (s32) arg1);
     *arg0 = NULL;
-    temp = off + (s32) arg1;
-    if (temp != 0) {
-        *arg0 = (void *) (temp + 8);
+    if (temp != NULL) {
+        *arg0 = (void *) ((char *) temp + 8);
     }
 }
 
