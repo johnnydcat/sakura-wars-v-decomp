@@ -734,6 +734,15 @@ void fn_80011CA0(s32 arg0) {
     fn_80013358(lbl_8056FCF0, arg0);
 }
 
+void fn_80011CAC(s32 arg0, s32 arg1) {
+    void fn_80013384(void *, s32, s32);
+    extern s32 lbl_8056FCF0;
+
+    if (lbl_8056FCF0 != 0) {
+        fn_80013384((void *) lbl_8056FCF0, arg0, arg1);
+    }
+}
+
 void fn_80011CD0(s32 arg0) {
     M2C_UNK fn_800133BC(s32, s32);
     extern s32 lbl_8056FCF0;
