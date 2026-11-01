@@ -36,3 +36,7 @@ void fn_80195C28(void) {
 
 }
 
+void fn_80199E80(void) {
+
+}
+
