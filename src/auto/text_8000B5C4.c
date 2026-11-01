@@ -3853,6 +3853,16 @@ void fn_8006A3A8(s32 arg0) {
     }
 }
 
+void fn_8006A3E8(void *arg0) {
+    M2C_UNK fn_800747B8(void *, void *);
+    void *obj;
+
+    obj = fn_8001787C(0xB4);
+    if (obj != NULL) {
+        fn_800747B8(obj, arg0);
+    }
+}
+
 void fn_8006A428(void *arg0) {
     void *fn_8001787C(s32);
     void *fn_80081320(void *, void *);
