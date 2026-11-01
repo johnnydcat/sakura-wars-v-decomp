@@ -1,6 +1,17 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+} S8029A190Rec;
+
+extern S8029A190Rec lbl_803D4BC8[];
+extern f32 lbl_80575038;
+
 void *fn_8029A2D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
