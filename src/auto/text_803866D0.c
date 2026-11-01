@@ -163,3 +163,7 @@ void fn_803A27C0(void) {
     fn_80388C88();
 }
 
+void fn_803A32C0(void) {
+
+}
+
