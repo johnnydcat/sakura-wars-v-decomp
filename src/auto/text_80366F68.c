@@ -1100,6 +1100,22 @@ void fn_803798E0(s32 *arg0) {
     *arg0 = 1;
 }
 
+s32 fn_80379958(void *arg0) {
+    u32 fn_803798EC();
+    s32 temp_r4;
+    u32 temp_r3;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x3C) - 1;
+    M2C_FIELD(arg0, s32 *, 0x3C) = temp_r4;
+    if (temp_r4 >= 0) {
+        return ((u32) M2C_FIELD(arg0, u32 *, 0x44) >> temp_r4) & 1;
+    }
+    M2C_FIELD(arg0, s32 *, 0x3C) = 7;
+    temp_r3 = fn_803798EC();
+    M2C_FIELD(arg0, u32 *, 0x44) = temp_r3;
+    return (temp_r3 >> 7U) & 1;
+}
+
 void fn_80379B44(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
