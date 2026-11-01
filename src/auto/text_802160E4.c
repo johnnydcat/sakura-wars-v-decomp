@@ -924,6 +924,13 @@ s32 fn_80272E7C(void) {
     return 0;
 }
 
+void fn_802734F8(void *arg0, s32 arg1, s32 arg2) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, s32 *, 0x39A0) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x39A4) = arg2;
+    }
+}
+
 s32 fn_80274308(void) {
     return 1;
 }
