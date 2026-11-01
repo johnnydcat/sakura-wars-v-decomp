@@ -1300,6 +1300,7 @@ void fn_800DB120(void *arg0) {
     fn_8001B480(M2C_FIELD(arg0, s32 *, 0x60), 0xA, 1, 2);
 }
 
+#pragma dont_inline on
 s32 fn_800DB500(void) {
     s32 fn_800DB4EC(void *);
     extern s32 lbl_8056FED8;
@@ -1309,6 +1310,7 @@ s32 fn_800DB500(void) {
     }
     return 0;
 }
+#pragma dont_inline off
 
 void fn_800DB518(void *arg0) {
     M2C_UNK fn_8001BA3C(M2C_UNK);
