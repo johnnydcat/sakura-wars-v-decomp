@@ -357,6 +357,11 @@ void fn_800F9250(s32 arg0) {
     fn_800F90E0(arg0 - 0x34);
 }
 
+void fn_800F9258(s32 arg0) {
+    M2C_UNK fn_800F9150(s32);
+    fn_800F9150(arg0 - 0x34);
+}
+
 void fn_800FCF28(void) {
     M2C_UNK fn_80192CA0();
     fn_80192CA0();
