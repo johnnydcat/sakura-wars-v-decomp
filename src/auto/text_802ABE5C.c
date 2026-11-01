@@ -14,6 +14,12 @@ void *fn_802ABFF0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_802AC5A0(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x318) = 0;
+    M2C_FIELD(arg0, s8 *, 0x31C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x31D) = 0;
+}
+
 void fn_802AEFF0(void) {
 
 }
