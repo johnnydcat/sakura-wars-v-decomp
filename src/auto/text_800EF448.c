@@ -3887,9 +3887,9 @@ void fn_80106E68(s32 arg0) {
     fn_801066FC(arg0 - 0x34);
 }
 
-void fn_80106E70(s32 arg0) {
-    M2C_UNK fn_80106D10(s32);
-    fn_80106D10(arg0 - 0x34);
+void fn_80106E70(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80106D10(void *, s32);
+    fn_80106D10((char *)arg0 - 0x34, arg1);
 }
 
 void fn_80106E78(s32 arg0) {
