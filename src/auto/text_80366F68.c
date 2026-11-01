@@ -420,6 +420,11 @@ void fn_8038155C(void) {
     fn_802158B4();
 }
 
+void fn_803815AC(void) {
+    extern s32 lbl_80570AA0;
+    lbl_80570AA0 = 2;
+}
+
 s32 fn_803817AC(void) {
     return 0;
 }
