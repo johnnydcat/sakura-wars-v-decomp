@@ -101,7 +101,7 @@ void *fn_803696A4(void *arg0) {
         return arg0;
     }
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x20000000);
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, volatile s32 *, 4) | 0x20000000);
     return arg0;
 }
 
@@ -157,7 +157,7 @@ void fn_80369B34(s32 arg0, void *arg1) {
     f32 temp_f0 = M2C_FIELD(arg1, f32 *, 8);
     f32 temp_f1 = M2C_FIELD(arg1, f32 *, 4);
     f32 temp_f2 = M2C_FIELD(arg1, f32 *, 0);
-    f32 sp8[4] = { 0 };
+    f32 sp8[4] = { 0.0f };
 
     sp8[0] = temp_f2;
     sp8[1] = temp_f1;
