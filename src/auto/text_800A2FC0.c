@@ -1198,6 +1198,11 @@ void fn_800C01F0(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
     M2C_FIELD(arg0, s32 *, 0x90) = arg1;
 }
 
+void fn_800C0204(void) {
+    M2C_UNK fn_800BF56C();
+    fn_800BF56C();
+}
+
 s32 fn_800C11A4(void *arg0) {
     M2C_UNK fn_800BF484(void *);
     s32 temp_r3;
