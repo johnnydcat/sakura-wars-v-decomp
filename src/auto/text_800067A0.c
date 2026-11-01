@@ -33,6 +33,11 @@ s32 fn_800078C4(void) {
     return fn_80007824() > 0;
 }
 
+u32 fn_80008058(void) {
+    s32 fn_80007FC0();
+    return fn_80007FC0() / 100;
+}
+
 s32 fn_800081A4(void) {
     s32 fn_800160C8();
     return (fn_800160C8() - 0x44C) == 0;
