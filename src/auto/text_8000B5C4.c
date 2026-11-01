@@ -1478,6 +1478,7 @@ s32 fn_80022D84(void *arg0) {
     return ((u32) *M2C_FIELD(arg0, u32 **, 0xC) >> 1U) & 1;
 }
 
+#pragma dont_inline on
 f32 fn_80022D94(void *arg0) {
     extern f32 lbl_80570FC8;
     f32 var_f1;
