@@ -62,3 +62,7 @@ void fn_800D7A74(void) {
     fn_800D7A78();
 }
 
+void fn_800E0904(void) {
+
+}
+
