@@ -1,5 +1,10 @@
 /* Functions from 0x80337BC4 to 0x80365A94, found by decomp-toolkit. */
 #include "common.h"
+typedef struct ListNode {
+    s32 prev;
+    s32 next;
+} ListNode;
+
 
 void fn_80337E70(void) {
     extern s32 lbl_804E749C[8];
@@ -166,6 +171,31 @@ void fn_80342830(void *arg0, s32 arg1) {
     M2C_FIELD((void *) (temp_r5 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) + 1;
+}
+
+void fn_803428A0(void *arg0, s32 arg1) {
+    u16 offset;
+    s32 prev;
+    s32 next;
+    ListNode *node;
+
+    offset = M2C_FIELD(arg0, u16 *, 0xA);
+    node = (ListNode *) ((s8 *) arg1 + offset);
+    prev = node->prev;
+    if (prev == 0) {
+        M2C_FIELD(arg0, s32 *, 0) = node->next;
+    } else {
+        ((ListNode *) ((s8 *) prev + offset))->next = node->next;
+    }
+    next = node->next;
+    if (next == 0) {
+        M2C_FIELD(arg0, s32 *, 4) = node->prev;
+    } else {
+        M2C_FIELD((void *) next, s32 *, M2C_FIELD(arg0, u16 *, 0xA)) = node->prev;
+    }
+    node->prev = 0;
+    node->next = 0;
+    M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) - 1;
 }
 
 s32 fn_80342910(void *arg0, s32 arg1) {
