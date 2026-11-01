@@ -1668,6 +1668,14 @@ void fn_80289304(void) {
     fn_8028B330();
 }
 
+s32 fn_80289308(void) {
+    s32 fn_8028AE48();
+    s32 temp_r3;
+
+    temp_r3 = fn_8028AE48();
+    return (s32) (-temp_r3 | temp_r3) >> 0x1F;
+}
+
 void fn_80289334(void) {
     M2C_UNK fn_8028BB6C();
     fn_8028BB6C();
