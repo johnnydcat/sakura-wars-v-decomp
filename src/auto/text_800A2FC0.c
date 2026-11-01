@@ -1,6 +1,13 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_800A3438(void *arg0, s32 arg1) {
+    M2C_UNK fn_800A375C(void *, s32 *, s32);
+    extern s32 lbl_803B8C08[12];
+
+    fn_800A375C(arg0, lbl_803B8C08, arg1);
+}
+
 void fn_800A3894(s32 arg0) {
     M2C_UNK fn_80099200(s32);
     fn_80099200(arg0 + 0x44);
@@ -371,6 +378,12 @@ void fn_800B7530(void) {
     M2C_UNK fn_800B66B0(s32);
     extern s32 lbl_8056FE70;
     fn_800B66B0(lbl_8056FE70);
+}
+
+void fn_800B7538(void) {
+    extern s32 lbl_8056FE70;
+
+    fn_800B6764((void *) lbl_8056FE70);
 }
 
 s32 fn_800B7580(void) {
