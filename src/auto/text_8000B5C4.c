@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern f32 lbl_80571374;
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
@@ -2472,8 +2473,8 @@ void *fn_8002A4B8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *temp_r4;
     void *temp_r3;
     void *temp_r8;
-    u32 a;
     u32 b;
+    u32 a;
     u32 c;
 
     fn_80022978(arg0);
@@ -2481,8 +2482,7 @@ void *fn_8002A4B8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     temp_r4 = M2C_FIELD(arg0, void **, 0x28);
     if (M2C_FIELD(temp_r4, s32 *, 0x2C) == 0) {
         a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4);
-        temp_r8 = M2C_FIELD(temp_r4, void **, 0x30);
-        b = M2C_FIELD(temp_r8, u32 *, 0x18);
+        b = M2C_FIELD(temp_r8 = M2C_FIELD(temp_r4, void **, 0x30), u32 *, 0x18);
         if ((((a >> 24) & 0xFF) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) <
             (((b >> 24) & 0xFF) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000)))) {
             c = *((u32 **) M2C_FIELD(temp_r8, void **, 0x1C))[((M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4) >> 24) & 0xFF) | ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4) >> 8) & 0xFF00) | ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4) << 24) | ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4) << 8) & 0xFF0000))];
@@ -6586,7 +6586,7 @@ void fn_8004D754(void *arg0) {
  if((flags&0x40000000)||!(flags&0x10000000)) return;
  data=M2C_FIELD(arg0,void **,0x2C);
  va=M2C_FIELD(data,f32 *,0x1C);
- flags=M2C_FIELD(data,u32 *,0x14);
+ raw=M2C_FIELD(data,u32 *,0x14);
  ua=__lwbrx(&va,0);
  vb=M2C_FIELD(data,f32 *,0x18);
  ub=__lwbrx(&vb,0);
