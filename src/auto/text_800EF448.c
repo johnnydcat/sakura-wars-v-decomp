@@ -1682,9 +1682,9 @@ void *fn_800F8E98(void *arg0) {
     return arg0;
 }
 
-void fn_800F9230(s32 arg0) {
-    M2C_UNK fn_800F8FF8(s32);
-    fn_800F8FF8(arg0 - 0x34);
+void fn_800F9230(s32 arg0, s32 arg1) {
+    s32 fn_800F8FF8(void *, s32);
+    fn_800F8FF8((char *) arg0 - 0x34, arg1);
 }
 
 void fn_800F9238(s32 arg0) {
