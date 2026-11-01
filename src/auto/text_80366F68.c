@@ -226,6 +226,10 @@ void fn_80383F70(void) {
 
 }
 
+s32 fn_80386198(void) {
+    return 1;
+}
+
 void fn_803861A0(void) {
 
 }
