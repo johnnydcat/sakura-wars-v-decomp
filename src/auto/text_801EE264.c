@@ -246,15 +246,16 @@ void fn_801F8D58(void *arg0) {
 
 void fn_801F932C(void *arg0) {
     M2C_UNK fn_80095D1C(s32);
-    M2C_UNK fn_801E5DB8(s32);
+    M2C_UNK fn_801E5DB8(s32, s32);
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
     void *obj;
     s32 count;
     s32 value;
+    s32 param;
 
-    fn_80095D1C(0x1014);
+    param = fn_80095D1C(0x1014);
     if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
         value = M2C_FIELD(arg0, s32 *, 0x14);
     } else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) {
@@ -262,7 +263,7 @@ void fn_801F932C(void *arg0) {
     } else {
         value = 0;
     }
-    fn_801E5DB8(value);
+    fn_801E5DB8(param, value);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
