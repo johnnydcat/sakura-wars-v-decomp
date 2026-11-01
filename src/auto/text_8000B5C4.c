@@ -624,6 +624,10 @@ void fn_8003D178(void) {
     fn_8003C850();
 }
 
+s32 fn_8003FC34(void) {
+    return 0x68;
+}
+
 void fn_80040420(void) {
     M2C_UNK fn_803A1194();
     fn_803A1194();
