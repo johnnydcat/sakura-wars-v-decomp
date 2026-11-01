@@ -480,6 +480,10 @@ void fn_80063A90(void) {
 
 }
 
+s32 fn_80063C24(void) {
+    return 0;
+}
+
 void fn_800696C0(void) {
 
 }
