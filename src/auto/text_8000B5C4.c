@@ -310,6 +310,16 @@ void *fn_8000F2D8(void) {
     return &lbl_803B3AD8;
 }
 
+s32 fn_8000FC10(void) {
+    s32 fn_80010380(void *);
+    extern s32 lbl_8056FC88;
+
+    if (lbl_8056FC88 != 0) {
+        return fn_80010380((void *) lbl_8056FC88);
+    }
+    return 0;
+}
+
 void fn_8000FCF8(void) {
     void fn_800104B8(void *);
     extern s32 lbl_8056FC88;
