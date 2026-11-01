@@ -40,6 +40,10 @@ s32 fn_803937F0(void) {
     return 1;
 }
 
+s32 fn_803937F8(void) {
+    return 1;
+}
+
 void fn_80395928(void) {
 
 }
