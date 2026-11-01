@@ -6,6 +6,20 @@ typedef struct ListNode {
     s32 next;
 } ListNode;
 
+typedef struct ObjData {
+    s32 w[16];
+    u16 x40;
+    u8 x42;
+    u8 x43;
+    f32 x44;
+    s32 x48;
+    f32 x4C;
+    f32 x50;
+    s32 x54;
+    s32 x58;
+    s32 x5C;
+} ObjData;
+
 typedef struct {
     s32 head[16];
     u16 unk40;
