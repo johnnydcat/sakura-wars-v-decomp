@@ -987,8 +987,6 @@ void fn_80238448(s32 *arg0, s32 *arg1) {
 
     if (arg0 != NULL) {
         arg0[0] = lbl_8040E490[0];
-    } else {
-        return;
     }
     if (arg1 != NULL) {
         arg1[0] = lbl_8040E494[0];
