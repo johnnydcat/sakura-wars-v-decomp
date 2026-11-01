@@ -868,6 +868,7 @@ void fn_8039FE80(void) {
 
 }
 
+#pragma dont_inline on
 void fn_8039FE98(void) {
     void fn_8039EBFC();
     extern u8 lbl_8056EA60[48];
@@ -875,6 +876,7 @@ void fn_8039FE98(void) {
 
     fn_8039EBFC(lbl_8056EA60, lbl_803DB7A0, 0x30);
 }
+#pragma dont_inline off
 
 void fn_8039FEB0(void) {
 
