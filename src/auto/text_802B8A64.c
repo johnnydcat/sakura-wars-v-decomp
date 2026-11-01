@@ -104,3 +104,7 @@ void fn_802FB148(void) {
 
 }
 
+void fn_80304560(void) {
+
+}
+
