@@ -710,6 +710,7 @@ f32 fn_8039AE58(s32 arg0) {
 f32 fn_8039AE80(u32 arg0) {
     return (f32) arg0;
 }
+#pragma dont_inline off
 
 s32 fn_8039B1D0(s32 *arg0) {
     return *arg0;
