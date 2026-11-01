@@ -113,6 +113,10 @@ void fn_802A6C10(s32 arg0) {
     fn_8029C5E0(arg0 + 0x1C);
 }
 
+f32 fn_802A6F70(s32 arg0, s32 arg1) {
+    return M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x44);
+}
+
 void fn_802A7530(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
