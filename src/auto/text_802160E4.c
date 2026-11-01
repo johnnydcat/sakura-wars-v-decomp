@@ -78,6 +78,11 @@ s32 fn_80225DF0(void) {
     return 0;
 }
 
+s32 fn_80227004(void) {
+    extern s32 lbl_805700D4;
+    return lbl_805700D4;
+}
+
 void fn_8022CC38(void) {
     M2C_UNK DCInvalidateRange();
     DCInvalidateRange();
