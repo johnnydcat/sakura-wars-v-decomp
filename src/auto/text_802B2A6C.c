@@ -106,6 +106,42 @@ check:
     return ret;
 }
 
+s32 fn_802B2D10(void *arg0, s32 arg1, s32 arg2) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void OSSleepThread(void *);
+    M2C_UNK fn_80351AB0(M2C_UNK *);
+    s32 fn_80351BF0(M2C_UNK *);
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK fn_802B28E0(void *, s32, s32);
+    extern M2C_UNK lbl_804A65A8[6];
+    extern M2C_UNK lbl_80570208;
+    s32 ret = 0;
+    s32 rc;
+
+    rc = OSDisableInterrupts();
+    while (fn_80351BF0(lbl_804A65A8) == 0) {
+        OSSleepThread(&lbl_80570208);
+        if (M2C_FIELD(arg0, u8 *, 0x6F) != 0) {
+            OSRestoreInterrupts(rc);
+            ret = 0;
+            goto check;
+        }
+    }
+    OSRestoreInterrupts(rc);
+    ret = 1;
+check:
+    if (ret == 0) {
+        return -3;
+    }
+    ret = fn_802B28E0(arg0, arg1, arg2);
+    rc = OSDisableInterrupts();
+    fn_80351AB0(lbl_804A65A8);
+    fn_803545C0(&lbl_80570208);
+    OSRestoreInterrupts(rc);
+    return ret;
+}
+
 void fn_802B2DF0(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
