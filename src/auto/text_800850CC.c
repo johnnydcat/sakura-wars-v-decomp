@@ -183,19 +183,19 @@ void fn_8008CA0C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2C0) = 0;
 }
 
-void *fn_8008CA18(void *arg0, s32 arg1) {
+void *fn_8008CA18(Obj *arg0, s32 arg1) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     void fn_8000D810();
     M2C_UNK fn_80215728(void *, void *, s32, s32);
     M2C_UNK fn_80007508();
     void *obj;
     s32 count;
-    void *temp;
+    void **temp;
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            if ((char *) arg0 + 0x2B0) {
-                obj = M2C_FIELD(arg0, void **, 0x2B0);
+            if (&arg0->unk2B0) {
+                obj = arg0->unk2B0;
                 if (obj != NULL) {
                     count = M2C_FIELD(obj, s32 *, 8) - 1;
                     M2C_FIELD(obj, s32 *, 8) = count;
@@ -204,9 +204,9 @@ void *fn_8008CA18(void *arg0, s32 arg1) {
                     }
                 }
             }
-            temp = (char *) arg0 + 0x29C;
-            if (temp && ((char *) temp + 4)) {
-                obj = M2C_FIELD(temp, void **, 4);
+            temp = (void **) ((char *) arg0 + 0x29C);
+            if (temp && temp + 1) {
+                obj = temp[1];
                 if (obj != NULL) {
                     count = M2C_FIELD(obj, s32 *, 8) - 1;
                     M2C_FIELD(obj, s32 *, 8) = count;
