@@ -257,6 +257,12 @@ void fn_802D2D70(u8 arg0, s32 arg1) {
     lbl_804AB240[arg0] = arg1;
 }
 
+void fn_802D2DB0(u8 arg0, u16 arg1) {
+    extern u16 lbl_804AC5E8[16];
+
+    lbl_804AC5E8[arg0] = arg1;
+}
+
 void fn_802D33B0(void) {
     void fn_802D33E0(s32, ...);
     extern u8 lbl_8041A570[18];
