@@ -680,6 +680,13 @@ void fn_803A0730(s32 arg0) {
     fn_803A091C(arg0, arg0);
 }
 
+void fn_803A0C68(void *arg0, const void *arg1) {
+    M2C_FIELD(arg0, f32 *, 0x0) = M2C_FIELD(arg1, f32 *, 0x0);
+    M2C_FIELD(arg0, f32 *, 0x4) = M2C_FIELD(arg1, f32 *, 0x4);
+    M2C_FIELD(arg0, f32 *, 0x8) = M2C_FIELD(arg1, f32 *, 0x8);
+    M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
+}
+
 void fn_803A10FC(void) {
     M2C_UNK fn_80346B00();
     fn_80346B00();
