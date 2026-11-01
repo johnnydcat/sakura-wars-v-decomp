@@ -106,6 +106,12 @@ void fn_80168740(void *arg0, u32 arg1) {
     }
 }
 
+void fn_80168898(void *arg0) {
+    M2C_UNK fn_80168C94();
+    fn_80168C94();
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
+}
+
 void fn_80168D1C(void) {
     M2C_UNK fn_800BE474(s32, M2C_UNK);
     extern void *lbl_8056FF90;
