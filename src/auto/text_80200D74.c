@@ -1,6 +1,17 @@
 /* Functions from 0x80200D74 to 0x802055AC, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80200F34(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_801DF408(void *, s32);
+    void *obj;
+
+    obj = fn_8001787C(0xB0);
+    if (obj != NULL) {
+        fn_801DF408(obj, arg0);
+    }
+}
+
 void fn_80201174(void *arg0) {
     void *fn_8001787C(s32);
     void *fn_80214310(void *, void *);
