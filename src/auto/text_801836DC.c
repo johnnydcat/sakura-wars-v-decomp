@@ -123,6 +123,18 @@ void fn_80188930(s32 arg0) {
     fn_801880A0(arg0 - 0x34);
 }
 
+void fn_80188A04(void *arg0) {
+    M2C_UNK fn_80188A50(void);
+    void *fn_800A6B60(void);
+    M2C_UNK fn_801BE2D0(void *);
+    void *obj;
+
+    fn_80188A50();
+    obj = fn_800A6B60();
+    M2C_FIELD(obj, s32 *, 0x18) = (s32) (M2C_FIELD(obj, s32 *, 0x18) & 0xF10F7FFF);
+    fn_801BE2D0(arg0);
+}
+
 #pragma exceptions on
 void fn_801892E8(s32 arg0) {
     fn_801BE33C(arg0);
