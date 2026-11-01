@@ -62,6 +62,12 @@ void *fn_8000D58C(void) {
     return &lbl_803DE320;
 }
 
+void *fn_8000D598(void) {
+    extern u8 lbl_803DECC8[720];
+
+    return &lbl_803DECC8;
+}
+
 s32 fn_8000D5A4(void) {
     return 1;
 }
