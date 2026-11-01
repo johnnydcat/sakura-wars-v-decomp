@@ -454,6 +454,15 @@ s32 fn_803151D0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x1F) & 1;
 }
 
+s32 fn_803155A0(s32 arg0) {
+    extern void *__GXData;
+    s32 temp_r3;
+
+    temp_r3 = M2C_FIELD(__GXData, s32 *, 0x518);
+    M2C_FIELD(__GXData, s32 *, 0x518) = arg0;
+    return temp_r3;
+}
+
 void fn_80315F20(void) {
 
 }
