@@ -187,3 +187,7 @@ void fn_803ABC6C(void) {
 
 }
 
+void fn_803ABC70(void) {
+
+}
+
