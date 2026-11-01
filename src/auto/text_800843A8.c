@@ -82,6 +82,49 @@ void fn_80084604(void *arg0, s32 arg1, s32 arg2) {
         fn_8007711C(M2C_FIELD(arg0, s32 *, 0xE4), arg2);
     }
 }
+
+void fn_8008462C(void *arg0) {
+    s32 fn_80077060(s32);
+    s16 temp_r4;
+    s32 var_r3;
+    void *temp_r3;
+    void *temp_r3_2;
+    void *temp_r4_2;
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+        temp_r4 = M2C_FIELD(arg0, s16 *, 0xD4);
+        if ((s32) M2C_FIELD(arg0, s32 *, 0xC0) >= temp_r4) {
+            M2C_FIELD(arg0, s32 *, 0xC0) = (s32) (temp_r4 - 1);
+        }
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0xDC), s32 *, 0x11C) = (s32) ((M2C_FIELD(arg0, s32 *, 0xC0) * M2C_FIELD(arg0, s16 *, 0xD6)) + fn_80077060(M2C_FIELD(arg0, s32 *, 0xE4)));
+    }
+    temp_r4_2 = M2C_FIELD(arg0, void **, 0xDC);
+    if (temp_r4_2 != NULL) {
+        var_r3 = 0;
+        if (((s32) M2C_FIELD(arg0, s32 *, 0xAC) != 0) || (M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
+            var_r3 = 1;
+        }
+        if (var_r3 != 0) {
+            M2C_FIELD(temp_r4_2, u8 *, 0x120) = (u8) (M2C_FIELD(temp_r4_2, u8 *, 0x120) | 0x80);
+        } else {
+            M2C_FIELD(temp_r4_2, u8 *, 0x120) = (u8) (M2C_FIELD(temp_r4_2, u8 *, 0x120) & 0x7F);
+        }
+        if (var_r3 != 0) {
+            temp_r3 = M2C_FIELD(arg0, void **, 0xA8);
+            M2C_FIELD(temp_r3, s32 *, 0x74) = (s32) ((M2C_FIELD(temp_r3, s32 *, 0x74) & 0xFFFFFF00) | 0x40);
+            M2C_FIELD(temp_r3, s32 *, 0x78) = (s32) ((M2C_FIELD(temp_r3, s32 *, 0x78) & 0xFFFFFF00) | 0x40);
+            M2C_FIELD(temp_r3, s32 *, 0x7C) = (s32) ((M2C_FIELD(temp_r3, s32 *, 0x7C) & 0xFFFFFF00) | 0x40);
+            M2C_FIELD(temp_r3, s32 *, 0x80) = (s32) ((M2C_FIELD(temp_r3, s32 *, 0x80) & 0xFFFFFF00) | 0x40);
+            return;
+        }
+        temp_r3_2 = M2C_FIELD(arg0, void **, 0xA8);
+        M2C_FIELD(temp_r3_2, s32 *, 0x74) = (s32) ((M2C_FIELD(temp_r3_2, s32 *, 0x74) & 0xFFFFFF00) | 0xFF);
+        M2C_FIELD(temp_r3_2, s32 *, 0x78) = (s32) ((M2C_FIELD(temp_r3_2, s32 *, 0x78) & 0xFFFFFF00) | 0xFF);
+        M2C_FIELD(temp_r3_2, s32 *, 0x7C) = (s32) ((M2C_FIELD(temp_r3_2, s32 *, 0x7C) & 0xFFFFFF00) | 0xFF);
+        M2C_FIELD(temp_r3_2, s32 *, 0x80) = (s32) ((M2C_FIELD(temp_r3_2, s32 *, 0x80) & 0xFFFFFF00) | 0xFF);
+    }
+}
+
 #pragma dont_inline off
 
 void fn_8008477C(void *arg0) {
