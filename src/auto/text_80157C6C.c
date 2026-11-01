@@ -71,6 +71,7 @@ void *fn_8015D190(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline on
 void *fn_8015D730(void *arg0, s32 arg1) {
     M2C_UNK fn_8014B4FC(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -83,6 +84,7 @@ void *fn_8015D730(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma dont_inline off
 
 void fn_8015E364(void) {
 
