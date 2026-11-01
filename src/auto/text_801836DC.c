@@ -11,6 +11,9 @@ typedef struct {
     s32 type;
 } Variant;
 
+void fn_801BE33C();
+void fn_8019EF7C();
+
 
 void fn_801836DC(s32 arg0) {
     M2C_UNK fn_801831A8(s32);
