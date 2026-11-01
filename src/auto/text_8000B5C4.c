@@ -99,6 +99,10 @@ void fn_8000EA88(void) {
 
 }
 
+s32 fn_8000EB9C(void) {
+    return -1;
+}
+
 void fn_8000F084(void) {
 
 }
