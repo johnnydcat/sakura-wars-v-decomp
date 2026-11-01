@@ -136,3 +136,16 @@ void fn_803B27B8(s32 arg0) {
     fn_803B2B24(arg0);
 }
 
+s32 fn_803B302C(void *arg0) {
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x2C);
+    if (temp_r4 == NULL) {
+        return 1;
+    }
+    if (((s32) M2C_FIELD(temp_r4, s32 *, 0x88) != 0) || ((s32) M2C_FIELD(arg0, s32 *, 0x1C) != 0)) {
+        return 1;
+    }
+    return 0;
+}
+
