@@ -423,6 +423,11 @@ void *fn_8039ADC0(void) {
     return &lbl_8056E008;
 }
 
+s32 fn_8039ADCC(void) {
+    extern u8 lbl_8056EAF0[720];
+    return M2C_FIELD(lbl_8056EAF0, s32 *, 0x1C);
+}
+
 s32 fn_8039AE3C(f32 farg0) {
     return (s32) farg0;
 }
