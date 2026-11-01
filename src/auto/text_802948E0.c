@@ -12,3 +12,11 @@ extern void *lbl_8057015C;
 extern void *lbl_80570160;
 extern void *lbl_80570164;
 extern void *lbl_80570168;
+
+void fn_802948E0(void) {
+    lbl_80570158 = lbl_80415970;
+    lbl_8057015C = lbl_80415960;
+    lbl_80570160 = lbl_80415950;
+    lbl_80570164 = lbl_80415940;
+    lbl_80570168 = lbl_80415930;
+}
