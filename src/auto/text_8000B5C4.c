@@ -6942,6 +6942,28 @@ void fn_80057348(void *arg0) {
     fn_80057480(arg0);
 }
 
+s32 fn_80057420(void *arg0) {
+    void *obj;
+    s32 type;
+    s32 result;
+    u32 raw;
+
+    result = 0;
+    obj = M2C_FIELD(arg0, void **, 0x28);
+    type = M2C_FIELD(obj, s32 *, 0x2C);
+    switch (type) {
+    case 8:
+        raw = M2C_FIELD(M2C_FIELD(obj, void **, 0x30), u32 *, 0);
+        result = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
+        break;
+    case 0:
+        raw = M2C_FIELD(M2C_FIELD(obj, void **, 0x30), u32 *, 0x18);
+        result = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
+        break;
+    }
+    return result;
+}
+
 void fn_8005751C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8005735C(void *);
     if ((arg1 >= (s32) M2C_FIELD(arg0, s32 *, 0x34)) || (arg1 < 0)) {
