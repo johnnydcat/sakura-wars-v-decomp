@@ -692,6 +692,16 @@ u8 fn_803A326C(void *arg0) {
     return var_r4;
 }
 
+u8 fn_803A3290(void *arg0) {
+    u8 var_r4;
+
+    var_r4 = 0;
+    if ((arg0 != NULL) && ((s32) M2C_FIELD(arg0, s32 *, 0x18) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x20) != 0)) {
+        var_r4 = M2C_FIELD(arg0, u8 *, 0x1C);
+    }
+    return var_r4;
+}
+
 void fn_803A32C0(void) {
 
 }
