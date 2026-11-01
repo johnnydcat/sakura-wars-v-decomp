@@ -150,6 +150,11 @@ void fn_803049E0(void) {
     fn_8030A0A0();
 }
 
+void fn_80308E30(s32 arg0) {
+    extern s32 lbl_805704E4;
+    lbl_805704E4 = arg0;
+}
+
 s32 fn_803091A0(void) {
     return 1;
 }
