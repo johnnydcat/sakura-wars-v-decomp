@@ -13,6 +13,13 @@ void fn_8029B0D0(void *arg0, s8 arg1, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x54) = farg0;
 }
 
+void fn_8029B410(void *arg0) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, s32 *, 0xC0) = 0;
+        M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+    }
+}
+
 void fn_8029B550(void) {
     M2C_UNK fn_802B1960();
     fn_802B1960();
