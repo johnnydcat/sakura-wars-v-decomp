@@ -1621,6 +1621,12 @@ void fn_8028906C(void) {
     fn_8028909C();
 }
 
+void *fn_80289238(void) {
+    extern u8 lbl_80415630[720];
+
+    return &lbl_80415630;
+}
+
 void fn_80289244(void) {
     M2C_UNK fn_8028B868();
     fn_8028B868();
