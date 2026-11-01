@@ -659,6 +659,10 @@ void fn_80381540(void) {
     fn_803760F0();
 }
 
+s32 fn_80381544(f32 farg0) {
+    return (s32) farg0;
+}
+
 void fn_8038155C(void) {
     M2C_UNK fn_802158B4();
     fn_802158B4();
