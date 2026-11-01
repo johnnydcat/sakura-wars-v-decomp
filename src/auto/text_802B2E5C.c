@@ -1,6 +1,33 @@
 /* Functions from 0x802B2E5C to 0x802B89E0, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma dont_inline on
+M2C_UNK fn_802B31E0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810(arg0);
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+
+void *fn_802B36F0(void *arg0) {
+    M2C_UNK fn_802B2E60();
+    extern M2C_UNK lbl_8057021C;
+    extern f32 lbl_80575240;
+    extern f32 lbl_80575244;
+
+    fn_802B2E60();
+    M2C_FIELD(arg0, f32 *, 0x4C) = (f32) lbl_80575240;
+    M2C_FIELD(arg0, f32 *, 0x50) = (f32) lbl_80575244;
+    M2C_FIELD(arg0, f32 *, 0x54) = (f32) lbl_80575244;
+    M2C_FIELD(arg0, s32 *, 0x58) = 4;
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x60) = &lbl_8057021C;
+    return arg0;
+}
+
 void *fn_802B3750(void *arg0, s32 arg1) {
     M2C_UNK fn_802B31E0(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -12,6 +39,32 @@ void *fn_802B3750(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_802B37B0(void *arg0, f32 value) {
+    void *obj;
+    u32 temp;
+
+    obj = M2C_FIELD(arg0, void **, 0x48);
+    if (obj != NULL) {
+        temp = M2C_FIELD(M2C_FIELD(obj, void ***, 0), M2C_UNK (**)(void *), 0x34)(obj);
+    } else {
+        temp = 0;
+    }
+    M2C_FIELD(arg0, f32 *, 0x54) = value - (f32) temp * M2C_FIELD(arg0, f32 *, 0x28);
+}
+
+f32 fn_802B3840(void *arg0) {
+    void *obj;
+    u32 value;
+
+    obj = M2C_FIELD(arg0, void **, 0x48);
+    if (obj != NULL) {
+        value = M2C_FIELD(M2C_FIELD(obj, void ***, 0), M2C_UNK (**)(void *), 0x34)(obj);
+    } else {
+        value = 0;
+    }
+    return M2C_FIELD(arg0, f32 *, 0x54) + (f32) value * M2C_FIELD(arg0, f32 *, 0x28);
 }
 
 void fn_802B4AE0(s32 arg0, s32 arg1, s32 arg2) {
