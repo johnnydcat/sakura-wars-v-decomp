@@ -1,6 +1,14 @@
 /* Functions from 0x801FB044 to 0x801FE4FC, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_801FB838(void *arg0, s32 arg1, s32 arg2) {
+    if (arg2 != 0) {
+        M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (M2C_FIELD(arg0, s32 *, 0xAC) | (1 << arg1));
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (M2C_FIELD(arg0, s32 *, 0xAC) & ~(1 << arg1));
+}
+
 s32 fn_801FB870(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0xAC) & (1 << arg1);
 }
