@@ -1209,6 +1209,15 @@ void *fn_802519D4(void) {
     return &lbl_8046E740;
 }
 
+s32 fn_80253128(s32 arg0) {
+    s32 fn_802544AC(s32);
+    s32 fn_80254670();
+    if (fn_80254670() == 0) {
+        return 0;
+    }
+    return fn_802544AC(arg0) != 0;
+}
+
 void fn_80253178(void *arg0, s32 arg1) {
     M2C_UNK fn_8027E418(s32, M2C_UNK, s32);
     fn_8027E418(M2C_FIELD(arg0, s32 *, 0x58), 6, arg1);
