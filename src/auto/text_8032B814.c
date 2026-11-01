@@ -4,3 +4,8 @@
 s32 fn_8032B870(void) {
     return 0;
 }
+
+void fn_8032BCD0(s32 *arg0, s32 arg1, s32 arg2) {
+    *arg0 = M2C_FIELD((arg1 + ((arg2 * 2) & 0xFFFFFFFC)), s32 *, 0xD8);
+}
+
