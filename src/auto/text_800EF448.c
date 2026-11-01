@@ -7450,6 +7450,21 @@ void fn_8011F7CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void *fn_8011FA04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_8011FCE4();
+    void *obj;
+
+    if (arg1 == 7) {
+        obj = fn_8001787C(0x64);
+        if (obj != NULL) {
+            return fn_8011FCE4(obj, arg0, arg1, arg2, arg3);
+        }
+        return obj;
+    }
+    return NULL;
+}
+
 extern u8 lbl_803FD970[];
 void *fn_8011FCE4(void *arg0) {
     M2C_UNK fn_801978CC();
