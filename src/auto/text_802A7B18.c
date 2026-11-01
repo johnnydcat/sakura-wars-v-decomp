@@ -68,6 +68,10 @@ void fn_802AB7A0(s32 arg0) {
     fn_802A8E50(arg0 - 0xB4);
 }
 
+s32 fn_802ABDE0(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xE28) != 0;
+}
+
 void fn_802ABE00(void *arg0) {
     M2C_UNK fn_802ABE60(s32);
     fn_802ABE60(M2C_FIELD(arg0, s32 *, 0xE28));
