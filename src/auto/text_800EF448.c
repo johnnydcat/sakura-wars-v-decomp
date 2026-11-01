@@ -648,6 +648,15 @@ void fn_800F6AA4(void) {
     fn_8039E1C8(3);
 }
 
+s32 fn_800F6B1C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801C8284();
+
+    if (arg1 == 0xA) {
+        return 0;
+    }
+    return fn_801C8284();
+}
+
 s32 fn_800F6B98(void) {
     return 1;
 }
