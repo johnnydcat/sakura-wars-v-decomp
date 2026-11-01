@@ -788,6 +788,17 @@ s32 fn_8030C9F0(void) {
     return 0;
 }
 
+s32 fn_8030D120(void) {
+    s32 OSGetConsoleType();
+    extern s32 lbl_8057058C;
+    if (!(OSGetConsoleType() & 0x10000000)) {
+        lbl_8057058C = 0;
+        return 2;
+    }
+    lbl_8057058C = 0xA5FF005A;
+    return 0;
+}
+
 void fn_80310530(void) {
     M2C_UNK fn_8033C110();
     fn_8033C110();
