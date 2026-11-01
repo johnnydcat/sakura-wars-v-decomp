@@ -289,6 +289,12 @@ void *fn_802A0930(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_802A0990(void *arg0) {
+    M2C_UNK fn_80298A90();
+    fn_80298A90();
+    M2C_FIELD(arg0, s32 *, 0x284) = 0;
+}
+
 void fn_802A0DB0(s32 arg0) {
     M2C_UNK fn_8029FE10(s32);
     fn_8029FE10(arg0 + 0x110);
