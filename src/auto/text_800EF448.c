@@ -576,6 +576,11 @@ void fn_80100670(s32 arg0) {
     fn_801005E8(arg0 - 0x34);
 }
 
+void fn_80100FE4(s32 arg0) {
+    M2C_UNK fn_80100EFC(s32);
+    fn_80100EFC(arg0 - 0x34);
+}
+
 void fn_80104200(void) {
 
 }
