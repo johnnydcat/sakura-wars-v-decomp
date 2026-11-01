@@ -871,6 +871,17 @@ s32 fn_80235B18(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x90);
 }
 
+s32 fn_80237044(s32 arg0) {
+    M2C_UNK fn_8021864C(void *, void *, s32);
+    extern u8 lbl_803CC5A8[16];
+
+    if ((fn_8021864C((void *) arg0, lbl_803CC5A8, 4) == 0) &&
+        (fn_8021864C((void *) (arg0 + 8), lbl_803CC5A8 + 5, 4) == 0)) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_80237184(void) {
     extern volatile s32 lbl_80454AC0[];
     extern volatile s32 lbl_80454AC4[];
