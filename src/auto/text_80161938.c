@@ -154,7 +154,7 @@ s32 fn_80167254(void *arg0) {
 }
 
 void fn_801682CC(s32 arg0) {
-    M2C_UNK fn_801668F4(s32);
+    M2C_UNK fn_801668F4();
     fn_801668F4(arg0 - 0x34);
 }
 
