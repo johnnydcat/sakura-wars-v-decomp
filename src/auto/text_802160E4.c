@@ -339,6 +339,10 @@ s32 fn_8023ACA4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
 
+s32 fn_8023ACAC(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x2C) + M2C_FIELD(arg0, s32 *, 0x28);
+}
+
 void fn_8023ACBC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x54) = arg1;
     M2C_FIELD(arg0, s32 *, 0x58) = arg2;
