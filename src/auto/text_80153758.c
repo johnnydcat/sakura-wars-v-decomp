@@ -20,7 +20,7 @@ void fn_80155170(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
-void fn_801552CC(void) {
+void fn_801552CC(void *arg0) {
 
 }
 
