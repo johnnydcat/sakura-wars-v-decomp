@@ -22,6 +22,18 @@ void fn_80214B9C(void) {
 
 }
 
+s32 strlen(u8 *arg0) {
+    u8 *p;
+    s32 len;
+
+    p = arg0 - 1;
+    len = -1;
+    do {
+        len++;
+    } while (*++p != 0);
+    return len;
+}
+
 void __register_global_object(s32 arg0, s32 arg1, void *arg2) {
     extern void *__global_destructor_chain;
     M2C_FIELD(arg2, void **, 0) = (void *) __global_destructor_chain;
