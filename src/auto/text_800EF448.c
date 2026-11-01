@@ -3786,7 +3786,7 @@ void fn_8011B5D4(void *arg0) {
     }
 }
 
-void fn_8011CFD4(M2C_UNK arg0, f32 *arg1) {
+void fn_8011CFD4(M2C_UNK arg0, Vec4 *arg1) {
     M2C_UNK fn_801C8D28(void *);
     M2C_UNK fn_803787CC(void *, void *, void *);
     M2C_UNK fn_803A1240(void *, void *, void *);
@@ -3794,74 +3794,46 @@ void fn_8011CFD4(M2C_UNK arg0, f32 *arg1) {
     extern const f32 lbl_805728E8;
     extern const f32 lbl_805728F0;
     extern const f32 lbl_80572924;
+    f32 v[8];
+    Vec4 m;
+    Vec4 w;
+    Vec4 x;
+    Vec4 t;
+    Vec4 o;
     void *temp_r31;
     void *temp_r30;
-    f32 o0;
-    f32 o1;
-    f32 o2;
-    f32 o3;
-    f32 t0;
-    f32 t1;
-    f32 t2;
-    f32 t3;
-    M2C_UNK x0;
-    M2C_UNK x1;
-    M2C_UNK x2;
-    M2C_UNK x3;
-    M2C_UNK w0;
-    M2C_UNK w1;
-    M2C_UNK w2;
-    M2C_UNK w3;
-    f32 m0;
-    f32 m1;
-    f32 m2;
-    f32 m3;
-    f32 v0;
-    f32 v1;
-    f32 v2;
-    f32 v3;
-    f32 v4;
-    f32 v5;
-    f32 v6;
-    f32 v7;
 
     temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
     temp_r30 = M2C_FIELD(temp_r31, void **, 0x46C);
-    if (temp_r30 == NULL) {
-        arg1[0] = lbl_805728E8;
-        arg1[1] = lbl_805728E8;
-        arg1[2] = lbl_80572924;
-        arg1[3] = lbl_805728F0;
-        return;
+    if (temp_r30 != NULL) {
+        fn_801C8D28(temp_r30);
+        v[0] = M2C_FIELD(temp_r30, f32 *, 0x278);
+        v[1] = M2C_FIELD(temp_r30, f32 *, 0x27C);
+        v[2] = M2C_FIELD(temp_r30, f32 *, 0x280);
+        v[3] = M2C_FIELD(temp_r30, f32 *, 0x284);
+        fn_801C8D28(temp_r30);
+        fn_801C8D28(temp_r30);
+        fn_803A1240(&t, (void *) ((u32) temp_r30 + 0x288), (void *) ((u32) temp_r30 + 0x278));
+        w = t;
+        v[4] = w.x;
+        v[5] = w.y;
+        v[6] = w.z;
+        v[7] = w.w;
+        fn_801C8D28(temp_r31);
+        fn_803787CC(&m, (char *) temp_r31 + 0x29C, v);
+        fn_801C8D28(temp_r31);
+        fn_803A1240(&o, &m, (void *) ((u32) temp_r31 + 0x29C));
+        x = o;
+        arg1->x = x.x;
+        arg1->y = x.y;
+        arg1->z = x.z;
+        arg1->w = x.w;
+    } else {
+        arg1->x = lbl_805728E8;
+        arg1->y = lbl_805728E8;
+        arg1->z = lbl_80572924;
+        arg1->w = lbl_805728F0;
     }
-    fn_801C8D28(temp_r30);
-    v0 = M2C_FIELD(temp_r30, f32 *, 0x278);
-    v1 = M2C_FIELD(temp_r30, f32 *, 0x27C);
-    v2 = M2C_FIELD(temp_r30, f32 *, 0x280);
-    v3 = M2C_FIELD(temp_r30, f32 *, 0x284);
-    fn_801C8D28(temp_r30);
-    fn_801C8D28(temp_r30);
-    fn_803A1240(&t0, (char *) temp_r30 + 0x288, (char *) temp_r30 + 0x278);
-    w0 = M2C_FIELD(&t0, M2C_UNK *, 0);
-    w1 = M2C_FIELD(&t0, M2C_UNK *, 4);
-    w2 = M2C_FIELD(&t0, M2C_UNK *, 8);
-    w3 = M2C_FIELD(&t0, M2C_UNK *, 0xC);
-    v4 = M2C_FIELD(&w0, f32 *, 0);
-    v5 = M2C_FIELD(&w0, f32 *, 4);
-    v6 = M2C_FIELD(&w0, f32 *, 8);
-    v7 = M2C_FIELD(&w0, f32 *, 0xC);
-    fn_801C8D28(temp_r31);
-    fn_803787CC(&m0, (char *) temp_r31 + 0x29C, &v0);
-    fn_801C8D28(temp_r31);
-    fn_803A1240(&o0, &m0, (char *) temp_r31 + 0x29C);
-    x0 = M2C_FIELD(&o0, M2C_UNK *, 0);
-    x1 = M2C_FIELD(&o0, M2C_UNK *, 4);
-    x2 = M2C_FIELD(&o0, M2C_UNK *, 8);
-    x3 = M2C_FIELD(&o0, M2C_UNK *, 0xC);
-    arg1[0] = M2C_FIELD(&x0, f32 *, 0);
-    arg1[1] = M2C_FIELD(&x0, f32 *, 4);
-    arg1[2] = M2C_FIELD(&x0, f32 *, 8);
-    arg1[3] = M2C_FIELD(&x0, f32 *, 0xC);
 }
 
 void fn_8011D1EC(void) {
