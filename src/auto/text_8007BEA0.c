@@ -34,3 +34,14 @@ s32 fn_8007C1E0(void) {
     return M2C_FIELD(temp_r3, s32 *, 8);
 }
 
+s32 fn_8007C7A4(void) {
+    void *fn_8007C214();
+    void *temp_r3;
+
+    temp_r3 = fn_8007C214();
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    return M2C_FIELD(temp_r3, s32 *, 0xC);
+}
+
