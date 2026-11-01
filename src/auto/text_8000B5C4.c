@@ -1505,10 +1505,12 @@ s32 fn_80028C18(void) {
 M2C_UNK fn_80028CB8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
     extern M2C_UNK lbl_803E5320[16];
+    volatile void **slot;
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5320;
-    (*(void (**)(void *)) ((s8 *) M2C_FIELD(arg0, void * volatile *, 4) + 0x3C))(arg0);
+    slot = (volatile void **) ((s8 *) arg0 + 4);
+    (*(void (**)(void *)) ((s8 *) *slot + 0x3C))(arg0);
     return (M2C_UNK) arg0;
 }
 
@@ -3871,6 +3873,16 @@ void fn_8006A428(void *arg0) {
     ptr = (void *) fn_8001787C(0x98);
     if (ptr != NULL) {
         fn_80081320(ptr, arg0);
+    }
+}
+
+void fn_8006A4A8(void *arg0) {
+    M2C_UNK fn_80076490(void *, void *);
+    void *obj;
+
+    obj = fn_8001787C(0xB4);
+    if (obj != NULL) {
+        fn_80076490(obj, arg0);
     }
 }
 
