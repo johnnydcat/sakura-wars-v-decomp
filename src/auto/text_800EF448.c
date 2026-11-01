@@ -875,6 +875,11 @@ void fn_8010A4B0(s32 arg0) {
     fn_8010A35C(arg0 - 0x34);
 }
 
+void fn_8010A4B8(s32 arg0) {
+    M2C_UNK fn_8010A3D4(s32);
+    fn_8010A3D4(arg0 - 0x34);
+}
+
 void fn_8010A4C0(s32 arg0) {
     M2C_UNK fn_80108D5C(s32);
     fn_80108D5C(arg0 - 0x14);
