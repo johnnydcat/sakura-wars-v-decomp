@@ -18,3 +18,8 @@ s32 fn_80096CB8(void) {
 s32 fn_800977A8(void) {
     return 1;
 }
+
+s32 fn_800977E4(s32 arg0) {
+    return arg0 + 0x1C;
+}
+
