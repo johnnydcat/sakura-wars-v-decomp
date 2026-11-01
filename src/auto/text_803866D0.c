@@ -93,3 +93,7 @@ void fn_8039FE44(void) {
 
 }
 
+void fn_8039FE48(void) {
+
+}
+
