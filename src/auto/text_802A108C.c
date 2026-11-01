@@ -211,6 +211,14 @@ void fn_802A6C10(s32 arg0) {
     fn_8029C5E0(arg0 + 0x1C);
 }
 
+void fn_802A6E70(void *arg0) {
+    s32 *p = (s32 *) arg0;
+
+    p[0] = 0;
+    p[1] = (s32) ((char *) arg0 + 4);
+    p[2] = (s32) ((char *) arg0 + 4);
+}
+
 void *fn_802A6E90(void *arg0, s32 arg1) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_8000D810(void *);
