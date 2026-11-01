@@ -303,6 +303,16 @@ void *fn_80332210(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_803325F0(M2C_UNK arg0, void *arg1) {
+    f32 fn_80335280(void *);
+    f32 temp_f30;
+    s32 temp_r31;
+
+    temp_r31 = M2C_FIELD(arg1, s32 *, 0);
+    temp_f30 = M2C_FIELD(arg1, f32 *, 8);
+    fn_80330A20((void *) temp_r31, temp_f30, fn_80330A80((void *) temp_r31) + fn_80335280((void *) temp_r31));
+}
+
 void *fn_80332760(void *arg0) {
     M2C_UNK fn_8032F620();
     extern M2C_UNK lbl_804E7414[24];
