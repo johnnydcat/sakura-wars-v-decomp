@@ -270,6 +270,14 @@ void fn_80174A5C(void *arg0) {
     fn_8016F840(arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x54), s32 *, 4));
     fn_8016F920(arg0, 2);
 }
+
+void fn_80174B6C(void *arg0) {
+    M2C_UNK fn_8016F840(void *, s32);
+
+    fn_8016F840(arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x54), s32 *, 4));
+    fn_8016F920(arg0, 2);
+}
+
 #pragma dont_inline off
 void fn_80174C20(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x60) = 1;
