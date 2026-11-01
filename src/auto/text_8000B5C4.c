@@ -2808,6 +2808,7 @@ void fn_8004B640(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x30) = (f32) lbl_8057144C;
 }
 
+#pragma dont_inline on
 void *fn_8004B64C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
     extern u8 lbl_803E64B8[];
