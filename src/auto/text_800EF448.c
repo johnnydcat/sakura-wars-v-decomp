@@ -2418,6 +2418,15 @@ void fn_8013A8FC(s32 arg0) {
     fn_8013A7BC(arg0 - 0x34);
 }
 
+extern u8 lbl_804004A0[];
+void *fn_8013A974(void *arg0) {
+    M2C_UNK fn_801A3E10();
+    fn_801A3E10();
+    *(void **)((char *)arg0 + 0x10) = lbl_804004A0;
+    *(void **)((char *)arg0 + 0x34) = lbl_804004A0 + 0x38;
+    return arg0;
+}
+
 void fn_8013B448(s32 arg0) {
     M2C_UNK fn_8013B364(s32);
     fn_8013B364(arg0 - 0x34);
