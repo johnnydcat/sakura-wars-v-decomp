@@ -2168,6 +2168,17 @@ void fn_80030A88(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
+#pragma dont_inline on
+M2C_UNK fn_80031164(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern M2C_UNK lbl_803E5860[16];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E5860;
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+
 void fn_800311F8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80031164(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
