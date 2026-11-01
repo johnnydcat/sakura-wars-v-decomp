@@ -119,3 +119,7 @@ void fn_801ADCD4(void) {
     fn_801AB808();
 }
 
+void fn_801ADFA8(void) {
+
+}
+
