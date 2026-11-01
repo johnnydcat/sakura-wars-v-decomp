@@ -431,6 +431,10 @@ s32 fn_803A9750(s32 arg0, s32 arg1) {
     return arg0 - arg1;
 }
 
+s32 fn_803AA9C0(void) {
+    return 0x5BFFC0;
+}
+
 s32 fn_803AB6A4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
