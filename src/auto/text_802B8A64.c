@@ -331,12 +331,12 @@ void fn_802D8690(void) {
     fn_802EE83C();
 }
 
-void fn_802D8780(void) {
-    M2C_UNK fn_802D86C0(void);
+void fn_802D8780(void *arg0) {
+    M2C_UNK fn_802D86C0(void *, ...);
     extern u8 lbl_80570438;
 
     if (lbl_80570438 == 0) {
-        fn_802D86C0();
+        fn_802D86C0(arg0);
     }
 }
 
