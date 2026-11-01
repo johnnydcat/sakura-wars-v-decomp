@@ -423,3 +423,7 @@ void fn_8026C190(void) {
     memcpy();
 }
 
+void fn_8026C194(void) {
+
+}
+
