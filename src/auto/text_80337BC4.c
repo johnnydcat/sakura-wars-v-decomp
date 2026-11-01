@@ -118,6 +118,11 @@ void fn_803579E0(void) {
     fn_803578B0();
 }
 
+s32 fn_8035A570(void) {
+    extern s32 lbl_80570838;
+    return lbl_80570838;
+}
+
 void fn_8035BE30(void) {
 
 }
