@@ -1,2 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+
+void fn_8000C47C(void) {
+    M2C_UNK fn_800D8150();
+    fn_800D8150();
+}
