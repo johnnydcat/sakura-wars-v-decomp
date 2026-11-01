@@ -30,3 +30,14 @@ void fn_8020226C(void) {
     }
 }
 
+void fn_80202790(void *arg0) {
+    M2C_UNK fn_80011CA0(s32);
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x114C);
+    if (temp_r0 != -1) {
+        fn_80011CA0(temp_r0);
+        M2C_FIELD(arg0, s32 *, 0x114C) = -1;
+    }
+}
+
