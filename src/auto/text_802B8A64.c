@@ -270,6 +270,13 @@ void fn_802D33B0(void) {
     fn_802D33E0((s32) lbl_8041A570);
 }
 
+void fn_802D33C0(void) {
+    void fn_802D33E0(s32, ...);
+    extern u8 lbl_8041A584[18];
+
+    fn_802D33E0((s32) lbl_8041A584);
+}
+
 s32 fn_802D33D0(void) {
     return 0;
 }
