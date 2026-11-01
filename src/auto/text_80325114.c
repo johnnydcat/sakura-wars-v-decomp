@@ -1,6 +1,10 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80327390(s32 *arg0) {
+    *arg0 = -1;
+}
+
 void fn_8032A160(s32 arg0) {
     fn_80324BC0(arg0 + 0x18);
 }
