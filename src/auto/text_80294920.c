@@ -31,6 +31,12 @@ f32 fn_80298960(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x40);
 }
 
+void fn_80298BF0(void *arg0) {
+    if ((s32) M2C_FIELD(arg0, u8 *, 0x85) == 0) {
+        M2C_FIELD(arg0, s8 *, 0x84) = 1;
+    }
+}
+
 void fn_80299B90(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
