@@ -125,3 +125,7 @@ void fn_80022D7C(void) {
 
 }
 
+void fn_80022D80(void) {
+
+}
+
