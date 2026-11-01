@@ -3282,6 +3282,19 @@ s32 fn_80061204(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     return 1;
 }
 
+s32 fn_8006127C(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
+    M2C_UNK fn_800629C8(s32, s32);
+    M2C_UNK fn_80061D18(s32, s32, s32);
+
+    if (fn_800629C8(arg1, arg0) == 0) {
+        return 0;
+    }
+    if (arg3 != 0) {
+        fn_80061D18(arg0, arg1, arg3);
+    }
+    return 1;
+}
+
 void fn_800612F4(void) {
     M2C_UNK fn_80062D24();
     fn_80062D24();
