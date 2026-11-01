@@ -18,6 +18,20 @@ void *fn_801D26CC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 *fn_801D2958(void) {
+    s32 *fn_801D2A28();
+    s32 *var_r3;
+
+    var_r3 = fn_801D2A28();
+    if (var_r3 == NULL) {
+        return NULL;
+    }
+    if ((u32) (*var_r3 + 0xB8B80000) != 0x534CU) {
+        var_r3 = NULL;
+    }
+    return var_r3;
+}
+
 void fn_801D363C(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
