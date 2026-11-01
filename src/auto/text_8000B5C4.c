@@ -1559,6 +1559,24 @@ void fn_8001BB1C(void) {
     M2C_UNK fn_8001BA24();
     fn_8001BA24();
 }
+
+void *fn_8001BDDC(void *arg0, s32 arg1) {
+    void *fn_8001BAD4(void *, s32);
+    M2C_UNK fn_8001BE48();
+    void fn_8001BB1C();
+    extern M2C_UNK lbl_803E5138[4];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 4) = lbl_803E5138;
+        fn_8001BE48(arg0, lbl_803E5138);
+        fn_8001BAD4(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
+}
+
 #pragma dont_inline off
 
 void fn_8001DA38(void) {
