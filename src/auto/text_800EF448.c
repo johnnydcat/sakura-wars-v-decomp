@@ -10949,10 +10949,10 @@ void fn_8013D8CC(void *arg0) {
             temp_r3 = fn_801866F0((void *) var_r3, M2C_FIELD(arg0, s32 *, 0x454));
             if (temp_r3 != 0) {
                 fn_80143794(temp_r3, (char *) arg0 + 0x2E0, 0, 1, 0x2000);
+                M2C_FIELD(arg0, s32 *, 0x350) = 0;
+                M2C_FIELD(arg0, s32 *, 0xB4) = M2C_FIELD(arg0, s32 *, 0xB4) & 0xFFFFFFDF;
             }
         }
-        M2C_FIELD(arg0, s32 *, 0x350) = 0;
-        M2C_FIELD(arg0, s32 *, 0xB4) = M2C_FIELD(arg0, s32 *, 0xB4) & 0xFFFFFFDF;
     }
 }
 
