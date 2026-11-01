@@ -26,3 +26,8 @@ void fn_80224584(void) {
     fn_80221248();
 }
 
+void fn_80224588(void) {
+    M2C_UNK fn_802214FC();
+    fn_802214FC();
+}
+
