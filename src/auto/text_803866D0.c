@@ -1133,6 +1133,25 @@ s32 fn_803A5C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 1;
 }
+
+s32 fn_803A6004(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_803A5CBC(s32, s32, s32);
+    M2C_UNK fn_803A5E60(s32, s32, s32);
+
+    if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
+        return 0;
+    }
+    if (fn_803A52A4((s32 *) arg0, arg2, arg3) == 0) {
+        return 0;
+    }
+    if (arg2 != 0) {
+        fn_803A5CBC(arg0 + 4, arg1, arg3);
+    } else {
+        fn_803A5E60(arg0 + 4, arg1, arg3);
+    }
+    return 1;
+}
+
 #pragma dont_inline off
 s32 fn_803A8CBC(void *arg0) {
     s32 var_r0;
