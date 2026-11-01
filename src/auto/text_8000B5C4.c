@@ -5,3 +5,8 @@ void fn_8000C47C(void) {
     M2C_UNK fn_800D8150();
     fn_800D8150();
 }
+
+void fn_8000DFBC(void) {
+
+}
+
