@@ -10,6 +10,10 @@ typedef struct {
 } Vec3f;
 
 typedef struct {
+    s32 f[12];
+} Fields80382E3C;
+
+typedef struct {
     s32 fields[12];
     void *a;
     void *b;
@@ -2167,6 +2171,52 @@ void fn_80382E20(void *arg0) {
 
     temp_r4 = M2C_FIELD(arg0, void **, -0xC);
     M2C_FIELD(temp_r4, s32 *, 4) = (s32) (M2C_FIELD(temp_r4, s32 *, 4) + (M2C_FIELD(arg0, s32 *, -0x10) * 0x10));
+}
+
+void *fn_80382E3C(void *arg0, s32 arg1, void *arg2) {
+    s32 fn_803846C0(s32 *, void **, void *, s32 *, s32 *, s32, s32, s32);
+    extern s32 lbl_8056B740[];
+    extern s32 lbl_80439B38[];
+    extern s32 lbl_8056B760[];
+    s32 count;
+    void *param;
+    s32 zero2;
+    s32 zero1;
+    void *result;
+    Param80382E3C s;
+
+    if (arg1 == 0) {
+        return NULL;
+    }
+    if (arg0 == NULL) {
+        return NULL;
+    }
+    param = arg2;
+    count = arg1;
+    if (param == NULL) {
+        param = lbl_8056B760;
+    }
+    s.fields[0] = M2C_FIELD(arg0, s32 *, 0);
+    s.fields[1] = M2C_FIELD(arg0, s32 *, 4);
+    s.fields[2] = M2C_FIELD(arg0, s32 *, 8);
+    s.fields[3] = M2C_FIELD(arg0, s32 *, 0xC);
+    s.fields[4] = M2C_FIELD(arg0, s32 *, 0x10);
+    s.fields[5] = M2C_FIELD(arg0, s32 *, 0x14);
+    s.fields[6] = M2C_FIELD(arg0, s32 *, 0x18);
+    s.fields[7] = M2C_FIELD(arg0, s32 *, 0x1C);
+    s.fields[8] = M2C_FIELD(arg0, s32 *, 0x20);
+    s.fields[9] = M2C_FIELD(arg0, s32 *, 0x24);
+    s.fields[10] = M2C_FIELD(arg0, s32 *, 0x28);
+    s.fields[11] = M2C_FIELD(arg0, s32 *, 0x2C);
+    s.a = lbl_80439B38;
+    s.b = lbl_8056B740;
+    result = NULL;
+    zero1 = 0;
+    zero2 = 0;
+    if ((fn_803846C0(s.fields, &s.a, param, lbl_8056B740, lbl_80439B38, M2C_FIELD(arg0, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0x24)) != 0) && (result != NULL)) {
+        M2C_FIELD(result, f32 *, 0x24) = fn_8039DF20(M2C_FIELD(result, f32 *, 0x24));
+    }
+    return result;
 }
 
 void fn_80383BF0(void *arg0, M2C_UNK arg1) {
