@@ -2584,6 +2584,12 @@ s32 fn_80051004(void) {
     return 0x272;
 }
 
+void fn_80051060(void *arg0, u32 arg1, f32 farg0) {
+    if (arg1 < 4U) {
+        M2C_FIELD((s8 *) arg0 + arg1 * 4, f32 *, 0x30) += farg0;
+    }
+}
+
 void fn_80051080(void *arg0) {
     extern const f32 lbl_805714E0;
     M2C_FIELD(arg0, f32 *, 0x30) = (f32) lbl_805714E0;
