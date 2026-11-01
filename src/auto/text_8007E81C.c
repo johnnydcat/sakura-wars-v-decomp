@@ -6,6 +6,23 @@ void fn_8007E8AC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC8) = 0;
 }
 
+void *fn_8007E8BC(void *arg0, s32 arg1) {
+    M2C_UNK fn_80093D04(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    void fn_8007E928();
+    extern M2C_UNK lbl_803E8D10[14];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803E8D10;
+        fn_8007E928(arg0, lbl_803E8D10);
+        fn_80093D04(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_8007E928(void) {
     M2C_UNK fn_8007EBE0();
     fn_8007EBE0();
