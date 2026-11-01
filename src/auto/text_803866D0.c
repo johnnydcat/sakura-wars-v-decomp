@@ -73,6 +73,10 @@ void fn_80396D54(void) {
     fn_80396C6C();
 }
 
+s32 fn_803983B0(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xC);
+}
+
 void fn_80398640(s32 arg0) {
     extern s32 lbl_80570B90;
     lbl_80570B90 = arg0;
