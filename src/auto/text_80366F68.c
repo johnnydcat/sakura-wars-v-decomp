@@ -107,6 +107,10 @@ s32 fn_8036AD0C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x118) != 0;
 }
 
+s32 fn_8036AE20(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x114) != 0;
+}
+
 void fn_8036AF2C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
