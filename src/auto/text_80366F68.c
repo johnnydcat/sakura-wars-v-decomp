@@ -194,3 +194,7 @@ void fn_80383F70(void) {
 
 }
 
+void fn_803861A0(void) {
+
+}
+
