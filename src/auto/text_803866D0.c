@@ -201,6 +201,17 @@ s32 fn_803903D4(void *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
+void fn_8039040C(void *arg0, void **arg1) {
+    s16 temp_r0;
+    s32 temp_r5;
+
+    temp_r5 = ((s32) arg0 + 0x1B) & 0xFFFFFFF0;
+    temp_r0 = M2C_FIELD(*arg1, s16 *, 4);
+    M2C_FIELD(arg0, s32 *, 0) = (s32) temp_r0;
+    M2C_FIELD(arg0, s32 *, 4) = temp_r5;
+    M2C_FIELD(arg0, s32 *, 8) = temp_r5 + temp_r0 * 0x30;
+}
+
 s32 fn_803907A8(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 4) + (arg1 * 0x30);
 }
