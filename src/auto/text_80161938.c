@@ -198,6 +198,23 @@ void *fn_80168EF4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80169180(s32 arg0, s32 arg1) {
+    s32 fn_801A21C8(s32);
+    s32 temp_r3;
+    s32 var_r0;
+
+    temp_r3 = fn_801A21C8(arg1);
+    if (temp_r3 < 0) {
+        var_r0 = 0;
+    } else {
+        var_r0 = 0x15;
+        if (temp_r3 <= 0x14) {
+            var_r0 = temp_r3 + 1;
+        }
+    }
+    return arg0 + (var_r0 * 0x10) + 0x258;
+}
+
 s32 fn_801699B4(void) {
     void *fn_801692F4();
     return M2C_FIELD(fn_801692F4(), s32 *, 0x20);
