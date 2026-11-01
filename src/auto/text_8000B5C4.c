@@ -4519,6 +4519,14 @@ void fn_8005D2C0(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
+void fn_8005D3D0(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+
 void fn_8005D7B4(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_8005D6C8(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
