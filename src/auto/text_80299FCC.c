@@ -10,6 +10,10 @@ s32 fn_8029BCE0(void) {
     return 1;
 }
 
+s32 fn_8029BCF0(void) {
+    return 0;
+}
+
 s32 fn_8029BD00(void) {
     return 1;
 }
