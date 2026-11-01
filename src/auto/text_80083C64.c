@@ -26,6 +26,16 @@ void *fn_80083CEC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80083DC4(void *arg0) {
+    M2C_UNK fn_800842A0(void *);
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0xB8);
+    if ((temp_r4 != NULL) && ((M2C_FIELD(temp_r4, u16 *, 0x11C) & 0x8000) == 0)) {
+        fn_800842A0(arg0);
+    }
+}
+
 void fn_80083DE4(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
