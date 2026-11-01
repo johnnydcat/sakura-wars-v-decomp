@@ -175,6 +175,19 @@ void fn_80333FE0(void) {
     strlen();
 }
 
+void *fn_80335180(void *arg0, s32 arg1) {
+    M2C_UNK fn_8032F9B0(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_8032F9B0(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80335310(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x50) = farg0;
 }
