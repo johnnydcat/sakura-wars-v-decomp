@@ -205,6 +205,10 @@ void fn_8038155C(void) {
     fn_802158B4();
 }
 
+s32 fn_803817AC(void) {
+    return 0;
+}
+
 s32 fn_803819A8(void) {
     return 1;
 }
