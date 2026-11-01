@@ -943,9 +943,9 @@ void fn_801A1A10(s32 arg0, s32 arg1) {
     fn_801A1998(arg0 - 0x34, arg1);
 }
 
-void fn_801A21C0(s32 arg0) {
-    M2C_UNK fn_801A1A9C(s32);
-    fn_801A1A9C(arg0 - 0x34);
+void fn_801A21C0(s32 arg0, s32 arg1) {
+    void *fn_801A1A9C(void *, s32);
+    fn_801A1A9C((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_801A21C8(void) {
