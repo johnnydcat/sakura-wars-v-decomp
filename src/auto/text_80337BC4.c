@@ -924,6 +924,28 @@ void fn_8035E06C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (arg2 | (M2C_FIELD(arg0, s32 *, 0x10) & arg1));
 }
 
+void fn_8035E35C(void *arg0) {
+    void *fn_80372FB4();
+    M2C_UNK fn_8039CEC4();
+    M2C_UNK fn_8039CEDC();
+    M2C_UNK fn_8039CEF4(f32, f32, f32, f32);
+    M2C_UNK fn_8039D0B4(u8, u8, u8);
+    u32 temp_r0;
+    void *temp_r3;
+
+    temp_r3 = fn_80372FB4();
+    if (M2C_FIELD(arg0, s32 *, 0x10) & 0x40) {
+        M2C_FIELD(temp_r3, s32 *, 0x20) = 1;
+        fn_8039CEC4();
+        temp_r0 = M2C_FIELD(arg0, u32 *, 0x34);
+        fn_8039D0B4((u8) temp_r0, (u8) (temp_r0 >> 8U), (u8) (temp_r0 >> 0x10U));
+        fn_8039CEF4(M2C_FIELD(arg0, f32 *, 0x28), M2C_FIELD(arg0, f32 *, 0x24), M2C_FIELD(arg0, f32 *, 0x2C), M2C_FIELD(arg0, f32 *, 0x30));
+        return;
+    }
+    M2C_FIELD(temp_r3, s32 *, 0x20) = 0;
+    fn_8039CEDC();
+}
+
 void fn_8035E3D8(void *arg0) {
     M2C_UNK fn_8039D224(u8, u8, u8);
     M2C_UNK fn_8039D260(u8, u8, u8);
