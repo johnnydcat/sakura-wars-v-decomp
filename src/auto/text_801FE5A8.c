@@ -4,3 +4,8 @@
 void fn_801FF160(void) {
 
 }
+
+void fn_801FF164(void) {
+
+}
+
