@@ -1302,6 +1302,13 @@ s32 fn_803155A0(s32 arg0) {
     return temp_r3;
 }
 
+s32 fn_803155C0(s32 arg0){
+ extern void *__GXData;
+ s32 temp=M2C_FIELD(__GXData,s32 *,0x51C);
+ M2C_FIELD(__GXData,s32 *,0x51C)=arg0;
+ return temp;
+}
+
 void fn_80315F20(void) {
 
 }
