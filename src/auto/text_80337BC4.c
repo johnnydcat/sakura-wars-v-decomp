@@ -938,6 +938,12 @@ s32 fn_803634A0(void) {
     return 0;
 }
 
+void fn_80363674(M2C_UNK arg0, M2C_UNK arg1) {
+    M2C_UNK fn_8036367C(M2C_UNK, M2C_UNK, M2C_UNK);
+
+    fn_8036367C(arg0, arg1, 0);
+}
+
 s32 fn_80363A2C(void *arg0) {
     M2C_UNK fn_803861A0(s32, M2C_UNK);
     M2C_UNK fn_803861A4(M2C_UNK);
