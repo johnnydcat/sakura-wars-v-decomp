@@ -102,3 +102,7 @@ void fn_800E7464(void) {
 
 }
 
+void fn_800EE540(void) {
+
+}
+
