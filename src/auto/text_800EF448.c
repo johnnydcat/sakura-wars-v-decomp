@@ -1329,6 +1329,12 @@ void fn_8011D750(void) {
     fn_803ABC78();
 }
 
+void fn_8011DA9C(void *arg0) {
+    M2C_UNK fn_80192A38();
+    M2C_FIELD(arg0, s32 *, 0x48) = (s32) (M2C_FIELD(arg0, s32 *, 0x48) & 0xFFFFFFFD);
+    fn_80192A38();
+}
+
 void fn_8011DB8C(void) {
     M2C_UNK fn_8018CC3C();
     fn_8018CC3C();
