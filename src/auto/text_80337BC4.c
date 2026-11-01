@@ -1222,6 +1222,18 @@ s32 fn_80362484(void) {
     return 1;
 }
 
+void fn_80362498(void) {
+    M2C_UNK fn_803629D8(void *);
+    extern s32 lbl_805709A4;
+    void *var_r31;
+
+    var_r31 = (void *) lbl_805709A4;
+    while (var_r31 != NULL) {
+        fn_803629D8(var_r31);
+        var_r31 = M2C_FIELD(var_r31, void **, 0x18);
+    }
+}
+
 s32 fn_80362950(void *arg0) {
     M2C_UNK fn_8036A358(void *);
     s32 temp_r3;
