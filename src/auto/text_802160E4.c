@@ -972,6 +972,10 @@ void fn_8027F514(void) {
 
 }
 
+void fn_8027F814(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD((arg0 + (arg2 * 4)), s32 *, 0xD98) = arg1;
+}
+
 void fn_802802EC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1048) = arg1;
     M2C_FIELD(arg0, s32 *, 0x104C) = arg2;
