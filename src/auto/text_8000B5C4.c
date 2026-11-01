@@ -1103,6 +1103,10 @@ M2C_UNK fn_80013848(s32 arg0) {
     M2C_FIELD((void *) arg0, s32 *, 0xC4) = 1;
 }
 
+M2C_UNK fn_80013854(s32 arg0) {
+    M2C_FIELD((void *) arg0, s32 *, 0xC4) = 0;
+}
+
 s32 fn_80013970(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x6C);
 }
@@ -4900,7 +4904,7 @@ void fn_80046D0C(void *arg0, f32 farg0) {
     if (M2C_FIELD(arg0, u32 *, 0) & 1) {
         obj = M2C_FIELD(arg0, void **, 0x2C);
         raw = M2C_FIELD(obj, u32 *, 0x40);
-        type = ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw >> 24) | (raw << 24);
+        type = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
         if ((type == 3) && (lbl_805713A8 != farg0)) {
             fn_80046DF0();
         }
