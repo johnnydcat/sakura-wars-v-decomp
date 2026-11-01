@@ -814,6 +814,12 @@ s32 fn_800EC5D0(s32 arg0) {
     }
 }
 
+void *fn_800EC918(void) {
+    extern u8 lbl_803BBC80[720];
+
+    return &lbl_803BBC80;
+}
+
 void *fn_800ED068(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
