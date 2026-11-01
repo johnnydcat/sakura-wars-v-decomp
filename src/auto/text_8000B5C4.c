@@ -873,6 +873,10 @@ s32 fn_8004E170(void) {
     return 0x2C7;
 }
 
+s32 fn_8004EA88(void) {
+    return 0x2C0;
+}
+
 void fn_80052010(void) {
     M2C_UNK fn_800513B0();
     fn_800513B0();
