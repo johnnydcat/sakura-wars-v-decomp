@@ -595,6 +595,22 @@ void fn_8036E95C(void) {
     fn_80393700();
 }
 
+void *fn_8036E988(void *arg0) {
+    M2C_UNK fn_8035F2E4(void *, s32);
+    M2C_UNK fn_8036F064(void *, u8 *);
+    extern u8 lbl_804392A0[32];
+
+    fn_8035F2E4(arg0, 0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804392A0;
+    fn_8036F064(arg0, lbl_804392A0);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+        return arg0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, volatile s32 *, 4) | 0x20000000);
+    return arg0;
+}
+
 void *fn_8036EB2C(void *arg0, s32 arg1) {
     M2C_UNK fn_8035F3D4(void *, s32);
     M2C_UNK fn_8000D810(void *);
