@@ -1674,9 +1674,9 @@ void fn_801AF704(s32 arg0, s32 arg1) {
     fn_801AF5A8((char *) arg0 - 0x34, arg1);
 }
 
-void fn_801AF70C(s32 arg0) {
-    M2C_UNK fn_801AF614(s32);
-    fn_801AF614(arg0 - 0x34);
+void fn_801AF70C(s32 arg0, s32 arg1) {
+    void *fn_801AF614(void *, s32);
+    fn_801AF614((char *) arg0 - 0x34, arg1);
 }
 
 void fn_801AF714(s32 arg0) {
