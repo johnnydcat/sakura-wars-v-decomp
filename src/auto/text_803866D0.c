@@ -762,12 +762,12 @@ void fn_803A0C68(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
 }
 
+#pragma dont_inline on
 void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1) {
     void fn_8039EBFC();
 
     fn_8039EBFC(arg0, arg1, 0x10);
 }
-
 void fn_803A10FC(void) {
     M2C_UNK fn_80346B00();
     fn_80346B00();
