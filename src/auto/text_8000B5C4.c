@@ -298,6 +298,12 @@ void fn_8000F2D4(void) {
 
 }
 
+void *fn_8000F2D8(void) {
+    extern u8 lbl_803B3AD8[720];
+
+    return &lbl_803B3AD8;
+}
+
 s32 fn_80010348(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
