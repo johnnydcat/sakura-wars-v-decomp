@@ -440,6 +440,19 @@ void fn_8035FDF0(s32 arg0) {
     M2C_FIELD(lbl_80570978, s32 *, 0x21C) = arg0;
 }
 
+void *fn_8035FFEC(void *arg0, s32 arg1) {
+    M2C_UNK fn_803625BC(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_803625BC(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80360E08(void) {
     M2C_UNK fn_8039F204();
     fn_8039F204();
