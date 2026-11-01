@@ -15,3 +15,7 @@ void fn_803531A0(void) {
 
 }
 
+void __OSDefaultResetCallback(void) {
+
+}
+
