@@ -194,6 +194,26 @@ void fn_802ADC90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void fn_802ADD10(void *arg0, s32 arg1) {
+    M2C_UNK fn_802953A0(s32, s32);
+    void *p;
+    void *q;
+    s32 j;
+    s32 i;
+
+    p = arg0;
+    for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
+        q = p;
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
+            if (M2C_FIELD(q, s32 *, 0xC) != 0) {
+                fn_802953A0(M2C_FIELD(q, s32 *, 0xC), arg1);
+            }
+            q = (void *) ((char *) q + 4);
+        }
+        p = (void *) ((char *) p + 0x10);
+    }
+}
+
 void fn_802AEFF0(void) {
 
 }
