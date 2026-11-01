@@ -519,6 +519,13 @@ void fn_802D9820(s32 arg0) {
     fn_802E1F6C(arg0 + 8);
 }
 
+void fn_802D9828(void *arg0) {
+    M2C_UNK fn_802E2BAC(u8, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_802E3028(u8, M2C_UNK, M2C_UNK);
+    fn_802E2BAC(M2C_FIELD(arg0, u8 *, 8), 0, 0);
+    fn_802E3028(M2C_FIELD(arg0, u8 *, 9), 0, 0);
+}
+
 void fn_802DAAA8(void) {
     M2C_UNK fn_802E3564();
     fn_802E3564();
