@@ -105,3 +105,7 @@ void fn_80022C48(void) {
 
 }
 
+void fn_80022C4C(void) {
+
+}
+
