@@ -613,6 +613,17 @@ void fn_8036F614(void) {
 
 }
 
+f32 fn_8036F618(void *arg0) {
+    extern f32 lbl_80575758;
+    f32 temp_f1;
+
+    temp_f1 = lbl_80575758;
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
+        temp_f1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), f32 *, 4);
+    }
+    return temp_f1;
+}
+
 void fn_8036F778(void) {
 
 }
