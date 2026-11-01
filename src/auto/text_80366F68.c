@@ -963,6 +963,12 @@ void fn_80383F70(void) {
 
 }
 
+M2C_UNK *fn_80383F80(void) {
+    extern M2C_UNK lbl_8056B740[24];
+
+    return *(M2C_UNK **) lbl_8056B740;
+}
+
 s32 fn_80386198(void) {
     return 1;
 }
