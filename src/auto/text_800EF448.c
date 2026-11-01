@@ -6,6 +6,18 @@ extern u8 lbl_803F7BF0[];
 s32 fn_800F0314(void *arg0, s32 arg1);
 s32 fn_800F038C(void *arg0, s32 arg1);
 
+void fn_800EF600(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8010A2C();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    fn_8010A2C;
+    temp_r3 = fn_8001787C(0x4D8);
+    if (temp_r3 != NULL) {
+        fn_8010A2C(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 void *fn_800EF734(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
