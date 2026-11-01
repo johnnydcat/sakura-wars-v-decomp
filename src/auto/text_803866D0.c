@@ -222,6 +222,11 @@ void fn_803A1454(void) {
 
 }
 
+s32 fn_803A1930(void) {
+    extern s32 lbl_80570C20;
+    return lbl_80570C20;
+}
+
 void fn_803A1938(void) {
 
 }
