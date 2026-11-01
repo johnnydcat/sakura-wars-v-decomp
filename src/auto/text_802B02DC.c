@@ -9,6 +9,19 @@ void fn_802B0C20(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xD0) = arg1;
 }
 
+void fn_802B1610(s32 arg0, s32 arg1, void *arg2) {
+    M2C_UNK fn_8029B410(s32);
+    s32 fn_802A7B20();
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    fn_803519D0(fn_802A7B20() + 0x354);
+    if (arg1 == 2) {
+        fn_8029B410(arg0);
+    }
+    M2C_FIELD(arg2, s32 *, 0x114) = 0;
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
 void fn_802B1680(void) {
     M2C_UNK fn_802B0D90();
     fn_802B0D90();
