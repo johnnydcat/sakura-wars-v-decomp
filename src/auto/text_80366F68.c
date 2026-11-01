@@ -478,6 +478,10 @@ void fn_80382554(s32 arg0) {
     lbl_80570AA8 = arg0;
 }
 
+s32 fn_803827A4(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x68) & 1;
+}
+
 void fn_803827BC(void *arg0) {
     M2C_UNK fn_80354340(s32);
     fn_80354340(M2C_FIELD(arg0, s32 *, 0x54));
