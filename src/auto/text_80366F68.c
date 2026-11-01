@@ -1615,6 +1615,20 @@ void *fn_8038064C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80380F88(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80340DD0(s32);
+    M2C_UNK fn_80340DF0(s32);
+    if (arg1 != 0) {
+        if ((s32) M2C_FIELD(arg0, s32 *, 0x10C) == 0) {
+            fn_80340DF0(arg2);
+            M2C_FIELD(arg0, s32 *, 0x10C) = 1;
+        }
+    } else if ((s32) M2C_FIELD(arg0, s32 *, 0x10C) != 0) {
+        fn_80340DD0(arg2);
+        M2C_FIELD(arg0, s32 *, 0x10C) = 0;
+    }
+}
+
 void fn_80381440(void) {
     M2C_UNK strlen();
     strlen();
