@@ -830,7 +830,12 @@ void fn_80176210(void *arg0) {
 void fn_801773C8(void *arg0) {
     typedef struct {
         s32 f0;
-        void *ptr;
+        s32 f4;
+        s32 count;
+    } Ref;
+    typedef struct {
+        s32 f0;
+        Ref *ptr;
         s32 f8;
         s32 fC;
         void *f10;
@@ -844,11 +849,12 @@ void fn_801773C8(void *arg0) {
     s32 temp_r0;
     s32 temp_r4;
     void *var_r4;
-    void *obj;
+    Ref *obj;
+    Ref *p;
     s32 count;
 
     if (lbl_8056FF88 != NULL) {
-        obj = M2C_FIELD(lbl_8056FF88, void **, 0x98);
+        obj = (Ref *) M2C_FIELD(lbl_8056FF88, void **, 0x98);
     } else {
         obj = NULL;
     }
@@ -857,11 +863,12 @@ void fn_801773C8(void *arg0) {
         tmpB.ptr = NULL;
         tmpB.f0 = 0;
         tmpB.f10 = NULL;
-        if (tmpB.ptr != NULL) {
-            count = M2C_FIELD(tmpB.ptr, s32 *, 8) - 1;
-            M2C_FIELD(tmpB.ptr, s32 *, 8) = count;
+        p = tmpB.ptr;
+        if (p != NULL) {
+            count = p->count - 1;
+            p->count = count;
             if (count == 0) {
-                fn_8037D0E8(NULL, 0);
+                fn_8037D0E8(p, 0);
             }
         }
         tmpB.ptr = NULL;
@@ -869,8 +876,8 @@ void fn_801773C8(void *arg0) {
         fn_8009AE54((char *) arg0 + 0x29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
-            count = M2C_FIELD(obj, s32 *, 8) - 1;
-            M2C_FIELD(obj, s32 *, 8) = count;
+            count = obj->count - 1;
+            obj->count = count;
             if (count == 0) {
                 fn_8037D0E8(obj, 0);
             }
@@ -888,11 +895,12 @@ void fn_801773C8(void *arg0) {
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
-        if (tmpA.ptr != NULL) {
-            count = M2C_FIELD(tmpA.ptr, s32 *, 8) - 1;
-            M2C_FIELD(tmpA.ptr, s32 *, 8) = count;
+        p = tmpA.ptr;
+        if (p != NULL) {
+            count = p->count - 1;
+            p->count = count;
             if (count == 0) {
-                fn_8037D0E8(NULL, 0);
+                fn_8037D0E8(p, 0);
             }
         }
         tmpA.ptr = NULL;
@@ -900,8 +908,8 @@ void fn_801773C8(void *arg0) {
         fn_8009AE54((char *) arg0 + 0x29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
-            count = M2C_FIELD(obj, s32 *, 8) - 1;
-            M2C_FIELD(obj, s32 *, 8) = count;
+            count = obj->count - 1;
+            obj->count = count;
             if (count == 0) {
                 fn_8037D0E8(obj, 0);
             }
