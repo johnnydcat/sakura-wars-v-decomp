@@ -1179,8 +1179,8 @@ void fn_800F6E6C(s32 arg0) {
 }
 
 void fn_800F6E74(s32 arg0, s32 arg1) {
-    M2C_UNK fn_800F6CF8(s32, s32);
-    fn_800F6CF8(arg0 - 0x34, arg1);
+    M2C_UNK fn_800F6CF8(void *, s32);
+    fn_800F6CF8((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_800F6E7C(s32 arg0) {
