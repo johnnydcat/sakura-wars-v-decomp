@@ -98,3 +98,16 @@ void fn_8015E934(void) {
 
 }
 
+void *fn_8015EB88(void *arg0, s32 arg1) {
+    void *fn_8015D730(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != NULL) {
+        fn_8015D730(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
