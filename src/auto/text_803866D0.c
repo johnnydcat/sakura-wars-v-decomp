@@ -773,6 +773,16 @@ s32 fn_803AB474(void *arg0) {
     return 0;
 }
 
+s32 fn_803AB4EC(void *arg0, u32 arg1) {
+    if (arg0 == NULL) {
+        return 0;
+    }
+    if (arg1 > (u32) M2C_FIELD(arg0, u32 *, 0)) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0xC) + (arg1 << 6);
+}
+
 s32 fn_803AB6A4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
