@@ -1,10 +1,12 @@
 /* Functions from 0x80082D1C to 0x80083BC4, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma dont_inline on
 void fn_80082D88(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
 }
+#pragma dont_inline off
 
 void *fn_80082D98(void *arg0, s32 arg1) {
     M2C_UNK fn_80078824(void *, s32);
