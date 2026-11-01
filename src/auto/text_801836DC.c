@@ -127,3 +127,7 @@ void fn_801ADFAC(void) {
 
 }
 
+void fn_801ADFB0(void) {
+
+}
+
