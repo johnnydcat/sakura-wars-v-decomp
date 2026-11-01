@@ -1148,6 +1148,14 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
     fn_80385214(arg0, arg1, temp_r5, temp_r5 + 0x10);
 }
 
+void fn_80383D14(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_803855D0(void *, M2C_UNK, s32, s32);
+    s32 temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x78);
+    fn_803855D0(arg0, arg1, temp_r5, temp_r5 + 0x10);
+}
+
 void fn_80383F70(void) {
 
 }
