@@ -453,3 +453,8 @@ void fn_80271DEC(void) {
     fn_80282764();
 }
 
+void fn_80272BE4(void) {
+    M2C_UNK fn_80272BE8();
+    fn_80272BE8();
+}
+
