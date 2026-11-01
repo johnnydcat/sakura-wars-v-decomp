@@ -866,6 +866,15 @@ s32 fn_8037A748(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x34) != 0;
 }
 
+s32 fn_8037AA3C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037A7E4();
+    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x40000000);
+    fn_8037A7E4();
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    return 1;
+}
+
 s32 fn_8037BF84(void) {
     extern s32 lbl_80570A80;
     return lbl_80570A80;
