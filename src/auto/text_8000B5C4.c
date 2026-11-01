@@ -458,6 +458,15 @@ s32 fn_8000FC40(void) {
     return 0;
 }
 
+void fn_8000FC58(s32 arg0, s32 arg1) {
+    void fn_80010468(void *, s32, s32);
+    extern s32 lbl_8056FC88;
+
+    if (lbl_8056FC88 != 0) {
+        fn_80010468((void *) lbl_8056FC88, arg0, arg1);
+    }
+}
+
 s32 fn_8000FC7C(s32 arg0) {
     s32 fn_8001047C(void *, s32);
     extern s32 lbl_8056FC88;
