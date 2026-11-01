@@ -153,3 +153,7 @@ void fn_801BE0EC(void) {
 
 }
 
+void fn_801BE33C(void) {
+
+}
+
