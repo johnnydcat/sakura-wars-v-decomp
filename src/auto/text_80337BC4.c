@@ -26,6 +26,11 @@ void OSSetArenaHi(s32 arg0) {
     __OSArenaHi_80570710 = arg0;
 }
 
+void OSSetMEM1ArenaLo(s32 arg0) {
+    extern s32 __OSArenaLo_8056F920;
+    __OSArenaLo_8056F920 = arg0;
+}
+
 void fn_8034CB60(void) {
     M2C_UNK vprintf();
     vprintf();
