@@ -4359,6 +4359,16 @@ void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void *fn_8013DD10(void *arg0) {
+    M2C_UNK fn_80192BB8();
+    extern u8 lbl_80400918[];
+    fn_80192BB8();
+    *(void **)((char *)arg0 + 0x10) = lbl_80400918;
+    *(void **)((char *)arg0 + 0x34) = lbl_80400918 + 0x38;
+    *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 8;
+    return arg0;
+}
+
 void fn_8013DE48(s32 arg0) {
     M2C_UNK fn_8013DD60(s32);
     fn_8013DD60(arg0 - 0x34);
