@@ -1356,6 +1356,12 @@ M2C_UNK *fn_80383F80(void) {
     return *(M2C_UNK **) lbl_8056B740;
 }
 
+void fn_80383F8C(s32 arg0) {
+    extern s32 lbl_8056B740[24];
+
+    M2C_FIELD(lbl_8056B740, s32 *, 4) = arg0;
+}
+
 s32 fn_80383F9C(void) {
     extern M2C_UNK lbl_8056B740[24];
     return M2C_FIELD(lbl_8056B740, s32 *, 4);
