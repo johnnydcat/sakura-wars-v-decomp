@@ -10,6 +10,12 @@ void *fn_8032B820(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8032B860(void **arg0) {
+    extern u8 lbl_80424070[20];
+
+    *arg0 = lbl_80424070;
+}
+
 s32 fn_8032B870(void) {
     return 0;
 }
