@@ -1429,6 +1429,16 @@ void fn_800222A0(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+s32 fn_80022944(s32 arg0) {
+    extern s32 lbl_8056FDB8;
+
+    if (lbl_8056FDB8 == 0) {
+        lbl_8056FDB8 = arg0;
+        return 1;
+    }
+    return 0;
+}
+
 void fn_80022964(void) {
     extern s32 lbl_8056FDB8;
     lbl_8056FDB8 = 0;
