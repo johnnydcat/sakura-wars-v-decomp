@@ -70,3 +70,7 @@ void fn_800E2430(void) {
 
 }
 
+void fn_800E2434(void) {
+
+}
+
