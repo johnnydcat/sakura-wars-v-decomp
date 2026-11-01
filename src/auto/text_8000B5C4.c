@@ -14,6 +14,10 @@ s32 fn_8000D5AC(void) {
     return 0;
 }
 
+s32 fn_8000D5B4(void) {
+    return 0;
+}
+
 void fn_8000DFBC(void) {
 
 }
