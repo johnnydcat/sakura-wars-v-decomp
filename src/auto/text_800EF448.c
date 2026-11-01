@@ -2840,6 +2840,15 @@ void fn_8013B8FC(s32 arg0) {
     fn_8013B884(arg0 - 0x34);
 }
 
+s32 fn_8013CAEC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801C8284();
+
+    if (arg1 == 0xA) {
+        return 1;
+    }
+    return fn_801C8284();
+}
+
 void fn_8013CC60(s32 arg0) {
     M2C_UNK fn_8013CB7C(s32);
     fn_8013CB7C(arg0 - 0x34);
