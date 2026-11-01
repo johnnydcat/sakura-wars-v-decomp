@@ -677,8 +677,6 @@ void fn_8039AA14(void) {
 #pragma dont_inline off
 
 void fn_8039AA18(void) {
-    void fn_8039AA14(void);
-
     fn_8039AA14();
 }
 
