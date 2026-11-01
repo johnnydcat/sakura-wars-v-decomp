@@ -76,3 +76,8 @@ void fn_8001BB1C(void) {
     fn_8001BA24();
 }
 
+void fn_8001DA38(void) {
+    M2C_UNK fn_8001BE48();
+    fn_8001BE48();
+}
+
