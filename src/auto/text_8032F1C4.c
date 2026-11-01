@@ -5,3 +5,9 @@ void fn_80333FD0(void) {
     M2C_UNK vsnprintf();
     vsnprintf();
 }
+
+void fn_80333FE0(void) {
+    M2C_UNK strlen();
+    strlen();
+}
+
