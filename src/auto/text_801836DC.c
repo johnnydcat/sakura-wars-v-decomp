@@ -250,6 +250,14 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
+void fn_8019AA9C(void) {
+    M2C_UNK fn_8036C3AC(void);
+    M2C_UNK fn_80373900(void);
+
+    fn_8036C3AC();
+    fn_80373900();
+}
+
 void fn_8019AB28(s32 arg0) {
     M2C_UNK fn_8019AAC0(s32);
     fn_8019AAC0(arg0 - 0x34);
