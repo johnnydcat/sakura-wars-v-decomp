@@ -2,6 +2,18 @@
 #include "common.h"
 
 #pragma dont_inline on
+void fn_80079690(void *arg0) {
+    extern const f32 lbl_805718EC;
+
+    M2C_FIELD(arg0, s32 *, 0x218) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+    M2C_FIELD(arg0, f32 *, 0x210) = lbl_805718EC;
+    M2C_FIELD(arg0, s32 *, 0x20C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x220) = 0;
+    M2C_FIELD(arg0, s32 *, 0x224) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC8) = 0;
+}
+
 void *fn_80079800(void *arg0, s32 arg1) {
     M2C_UNK fn_800B6A00(void *, s32);
     M2C_UNK fn_8000D810(void *);
