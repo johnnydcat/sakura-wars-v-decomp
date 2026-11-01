@@ -72,6 +72,11 @@ void fn_8035BE30(void) {
 
 }
 
+void fn_8035BE40(s32 arg0) {
+    extern s32 lbl_805708A8;
+    lbl_805708A8 = arg0;
+}
+
 void fn_8035C260(void) {
 
 }
