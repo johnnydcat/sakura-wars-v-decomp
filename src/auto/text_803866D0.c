@@ -167,3 +167,7 @@ void fn_803A32C0(void) {
 
 }
 
+void fn_803A580C(void) {
+
+}
+
