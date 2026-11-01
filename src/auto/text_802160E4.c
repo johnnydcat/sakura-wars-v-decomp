@@ -1360,6 +1360,13 @@ void fn_8028FD70(void *arg0) {
     M2C_FIELD(temp_r4, s16 *, 0x14) = (s16) (M2C_FIELD(temp_r4, s16 *, 0x14) + 1);
 }
 
+void fn_8028FD84(void *arg0) {
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x1C);
+    M2C_FIELD(temp_r4, s16 *, 0x14) = (s16) (M2C_FIELD(temp_r4, s16 *, 0x14) - 1);
+}
+
 void fn_8028FE80(void) {
     extern s32 lbl_8057010C;
     lbl_8057010C = 0;
