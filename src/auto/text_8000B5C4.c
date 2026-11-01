@@ -11,6 +11,10 @@ void fn_8000C3FC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x02000000);
 }
 
+void fn_8000C40C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x8000);
+}
+
 void fn_8000C47C(void) {
     M2C_UNK fn_800D8150();
     fn_800D8150();
