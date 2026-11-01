@@ -2527,6 +2527,20 @@ void fn_8004A9C8(void *arg0, s32 arg1) {
     }
 }
 
+void *fn_8004B040(void *arg0) {
+    void fn_80022978();
+    extern M2C_UNK lbl_803E6438[16];
+    extern const f32 lbl_80571438;
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E6438;
+    M2C_FIELD(arg0, f32 *, 0x30) = lbl_80571438;
+    M2C_FIELD(arg0, f32 *, 0x34) = lbl_80571438;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80571438;
+    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80571438;
+    return arg0;
+}
+
 s32 fn_8004B148(void) {
     return 0x2E;
 }
