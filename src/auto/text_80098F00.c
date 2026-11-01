@@ -17,3 +17,8 @@ void fn_8009AC10(void) {
 
 }
 
+void fn_8009AC60(void) {
+    M2C_UNK fn_80360EA0();
+    fn_80360EA0();
+}
+
