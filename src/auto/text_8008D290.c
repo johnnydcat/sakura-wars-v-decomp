@@ -17,3 +17,12 @@ void fn_8008D760(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+s32 fn_8008E124(void) {
+    s32 fn_8008D6FC();
+    s32 fn_80095D1C(M2C_UNK);
+    if (fn_80095D1C(0x115) == 0) {
+        return 0;
+    }
+    return fn_8008D6FC();
+}
+
