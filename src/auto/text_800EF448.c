@@ -730,6 +730,21 @@ void fn_800F4764(s32 arg0) {
     fn_800F46D8(arg0 - 0x34);
 }
 
+s32 fn_800F4E98(void *arg0) {
+    s32 temp_r3;
+    s32 var_r3;
+
+    temp_r3 = fn_800F4C0C();
+    if (temp_r3 < 0) {
+        return 0;
+    }
+    var_r3 = (temp_r3 + 1) * 0x1555;
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x94) == 0x138D) {
+        var_r3 = -var_r3;
+    }
+    return var_r3;
+}
+
 void *fn_800F5614(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
