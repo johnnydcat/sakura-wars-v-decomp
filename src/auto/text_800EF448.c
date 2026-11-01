@@ -2320,6 +2320,15 @@ void fn_80137CA4(s32 arg0) {
     fn_80137C24(arg0 - 0x34);
 }
 
+extern u8 lbl_803FFE48[];
+void *fn_80137D1C(void *arg0) {
+    M2C_UNK fn_801A3E10();
+    fn_801A3E10();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FFE48;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FFE48 + 0x38;
+    return arg0;
+}
+
 void fn_801383B4(s32 arg0) {
     M2C_UNK fn_801382D0(s32);
     fn_801382D0(arg0 - 0x34);
