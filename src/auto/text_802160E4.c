@@ -1076,6 +1076,18 @@ void fn_8023ACE4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x38) = 1;
 }
 
+void fn_8023AD04(s32 *arg0, s32 *arg1) {
+    extern s32 lbl_8040ED58[];
+    extern s32 lbl_8040ED5C[];
+
+    if (arg0 != NULL) {
+        arg0[0] = lbl_8040ED58[0];
+    }
+    if (arg1 != NULL) {
+        arg1[0] = lbl_8040ED5C[0];
+    }
+}
+
 void fn_8023ADBC(void *arg0, void *arg1) {
     s16 temp_r0;
     u8 temp_r0_2;
