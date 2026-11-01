@@ -63,3 +63,7 @@ void fn_8039B1F8(void) {
 
 }
 
+void fn_8039B314(void) {
+
+}
+
