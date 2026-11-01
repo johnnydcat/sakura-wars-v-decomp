@@ -201,6 +201,11 @@ void fn_802DB88C(void) {
 
 }
 
+void fn_802DC8BC(s32 arg0) {
+    M2C_UNK fn_802DC2AC(s32, M2C_UNK);
+    fn_802DC2AC(arg0 + 8, 1);
+}
+
 void fn_802E2BA8(void) {
 
 }
