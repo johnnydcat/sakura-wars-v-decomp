@@ -165,6 +165,15 @@ void fn_8036CB44(void) {
 
 }
 
+void fn_8036E288(void) {
+    extern s32 lbl_80570A00;
+    extern s32 lbl_805709FC;
+    extern s32 lbl_805709F8;
+    lbl_805709F8 = 0;
+    lbl_805709FC = 0;
+    lbl_80570A00 = 0;
+}
+
 void fn_8036E4CC(void) {
     M2C_UNK fn_8036E3F8();
     fn_8036E3F8();
