@@ -208,3 +208,8 @@ void fn_8005F8B8(void) {
 
 }
 
+void fn_80061188(void) {
+    M2C_UNK fn_80062E30();
+    fn_80062E30();
+}
+
