@@ -3400,6 +3400,20 @@ f32 fn_80045774(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     }
 }
 
+#pragma dont_inline on
+M2C_UNK fn_80045810(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern u8 lbl_803E6078[];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, u8 **, 4) = lbl_803E6078;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+
 void fn_800458B4(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80045810(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
