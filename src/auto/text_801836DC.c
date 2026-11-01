@@ -339,6 +339,14 @@ void fn_801A00E8(void) {
     fn_8000FC40();
 }
 
+void fn_801A030C(void) {
+    M2C_UNK fn_80360EA0(void);
+    M2C_UNK fn_8000FC40(void);
+
+    fn_80360EA0();
+    fn_8000FC40();
+}
+
 void fn_801A0400(void) {
 
 }
