@@ -1,6 +1,11 @@
 /* Functions from 0x80337BC4 to 0x80365A94, found by decomp-toolkit. */
 #include "common.h"
 
+s32 IPCGetBufferHi(void) {
+    extern s32 lbl_80570628;
+    return lbl_80570628;
+}
+
 void IPCSetBufferLo(s32 arg0) {
     extern s32 lbl_80570624;
     lbl_80570624 = arg0;
