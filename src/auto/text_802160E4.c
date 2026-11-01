@@ -1070,6 +1070,18 @@ void fn_8023FBB4(s32 arg0, s32 arg1) {
     lbl_8045637C[0] = arg1;
 }
 
+s32 fn_80240154(s32 arg0) {
+    void fn_80240C08(void);
+    void fn_80240C0C(void);
+    M2C_UNK fn_80240194(s32);
+    s32 temp_r31;
+
+    fn_80240C08();
+    temp_r31 = fn_80240194(arg0);
+    fn_80240C0C();
+    return temp_r31;
+}
+
 void fn_80240C08(void) {
 
 }
