@@ -6754,9 +6754,9 @@ void fn_8011A4C4(s32 arg0, s32 arg1) {
     fn_80119E68((void *)(arg0 - 0x34), arg1);
 }
 
-void fn_8011A4CC(s32 arg0) {
-    M2C_UNK fn_8011A454(s32);
-    fn_8011A454(arg0 - 0x34);
+void fn_8011A4CC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8011A454(void *, s32);
+    fn_8011A454((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_8011B300(void *arg0) {
