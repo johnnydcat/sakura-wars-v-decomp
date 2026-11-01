@@ -24,6 +24,15 @@ void fn_8021486C(void) {
     }
 }
 
+void fn_80214890(void) {
+    extern void (*lbl_8057004C)(void);
+
+    *(u32 *) 0xCC003000 = 0x1000;
+    if (lbl_8057004C != NULL) {
+        lbl_8057004C();
+    }
+}
+
 void fn_80214B98(void) {
 
 }
@@ -50,5 +59,15 @@ void __register_global_object(s32 arg0, s32 arg1, void *arg2) {
     M2C_FIELD(arg2, s32 *, 4) = arg1;
     M2C_FIELD(arg2, s32 *, 8) = arg0;
     __global_destructor_chain = arg2;
+}
+
+void __destroy_global_chain(void) {
+    extern void *__global_destructor_chain;
+    void *temp_r3;
+
+    while ((temp_r3 = __global_destructor_chain) != NULL) {
+        __global_destructor_chain = M2C_FIELD(temp_r3, void **, 0);
+        ((void (*)(void *, s32)) M2C_FIELD(temp_r3, void **, 4))(M2C_FIELD(temp_r3, void **, 8), -1);
+    }
 }
 
