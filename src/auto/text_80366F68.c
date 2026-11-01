@@ -685,6 +685,12 @@ void fn_80373B0C(s32 arg0, s32 arg1) {
     fn_8037D0E8(arg1, 0);
 }
 
+void fn_80373B18(s32 arg0, s32 arg1) {
+    void fn_8037D174(void *, s32);
+
+    fn_8037D174((void *) arg1, 0);
+}
+
 s32 fn_803740B8(void) {
     return 0;
 }
