@@ -363,6 +363,18 @@ void fn_802DB88C(void) {
 
 }
 
+void fn_802DB968(void) {
+    s16 *fn_802D5A20(M2C_UNK);
+    M2C_UNK fn_802D92C0();
+    s16 *temp_r3;
+
+    temp_r3 = fn_802D5A20(8);
+    if (temp_r3 != NULL) {
+        *temp_r3 = 0x101;
+        fn_802D92C0();
+    }
+}
+
 void fn_802DC8BC(s32 arg0) {
     M2C_UNK fn_802DC2AC(s32, M2C_UNK);
     fn_802DC2AC(arg0 + 8, 1);
