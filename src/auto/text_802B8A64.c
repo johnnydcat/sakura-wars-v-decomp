@@ -216,6 +216,12 @@ void fn_802CE9E0(s32 arg0, s32 arg1) {
     fn_8034C680(arg0, arg1, 0, 0, fn_802CE890, lbl_804AB3E0 + 0x1000);
 }
 
+M2C_UNK fn_802CF090(s32 arg0) {
+    extern s32 lbl_805703B8;
+    lbl_805703B8 = arg0;
+    return arg0;
+}
+
 void fn_802CF120(void) {
     extern s32 lbl_805703C0;
     extern s8 lbl_805703C4;
