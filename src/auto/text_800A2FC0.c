@@ -1314,6 +1314,19 @@ void fn_800D1A28(void *arg0) {
     fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0x5C));
 }
 
+void fn_800D3DE4(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800D3D50(s32, u32, s32);
+    M2C_UNK fn_800D3D7C(s32, s32);
+    u32 var_r31;
+
+    var_r31 = 0U;
+    do {
+        fn_800D3D50(arg0, var_r31, arg1);
+        var_r31 += 1;
+    } while (var_r31 < 8U);
+    fn_800D3D7C(arg0, arg1);
+}
+
 void fn_800D3E9C(void *arg0) {
     M2C_UNK fn_800D3830(void *);
     M2C_UNK fn_800D3968();
