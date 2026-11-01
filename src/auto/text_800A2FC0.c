@@ -320,6 +320,15 @@ void fn_800C01F0(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
     M2C_FIELD(arg0, s32 *, 0x90) = arg1;
 }
 
+void fn_800C1318(void *arg0, f32 farg0) {
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void **, 0x34);
+    if (temp_r3 != NULL) {
+        M2C_FIELD(temp_r3, f32 *, 0x60) = farg0;
+    }
+}
+
 s32 fn_800C136C(void) {
     extern s32 lbl_8056FE90;
     return lbl_8056FE90;
