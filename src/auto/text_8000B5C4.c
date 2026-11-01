@@ -789,6 +789,10 @@ s32 fn_80047474(void) {
     return 0x1A;
 }
 
+s32 fn_8004792C(void) {
+    return 0x2A;
+}
+
 void fn_80052010(void) {
     M2C_UNK fn_800513B0();
     fn_800513B0();
