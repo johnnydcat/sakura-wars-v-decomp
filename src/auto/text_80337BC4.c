@@ -104,6 +104,14 @@ u8 fn_8034AC30(void) {
     return (u8) *(s32 *)0xCD006024;
 }
 
+u8 fn_8034ACE0(void) {
+    extern s32 __OSInIPL;
+    if ((s32) __OSInIPL != 0) {
+        return 0x40U;
+    }
+    return *(u8 *)0x80003184;
+}
+
 void OSCreateAlarm(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
