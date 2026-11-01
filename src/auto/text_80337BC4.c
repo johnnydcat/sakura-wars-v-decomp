@@ -42,6 +42,13 @@ void fn_8033D5C0(void) {
     IpcNumUnIssuedReqs_8057064C -= 1;
 }
 
+void fn_8033D650(s8 arg0, s8 arg1) {
+    extern s32 lbl_8056F864;
+    extern s32 lbl_8056F868;
+    lbl_8056F864 = (s32) arg0;
+    lbl_8056F868 = (s32) arg1;
+}
+
 void fn_803407C0(void) {
     M2C_UNK fn_803407D0(M2C_UNK, M2C_UNK);
     fn_803407D0(0, 0);
