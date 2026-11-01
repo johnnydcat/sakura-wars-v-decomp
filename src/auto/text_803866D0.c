@@ -222,6 +222,10 @@ s32 fn_80397FA4(void **arg0) {
     return M2C_FIELD(*arg0, s32 *, 0x18);
 }
 
+f32 fn_80397FB0(void **arg0, s32 arg1) {
+    return M2C_FIELD(M2C_FIELD((M2C_FIELD(*arg0, s32 *, 0x1C) + (arg1 << 5)), void **, 0x1C), f32 *, 0xC);
+}
+
 void fn_80398158(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) | arg1);
 }
