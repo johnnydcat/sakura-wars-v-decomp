@@ -472,6 +472,10 @@ s32 fn_80029C5C(void) {
     return 0x26B;
 }
 
+s32 fn_8002A418(void) {
+    return 0x25A;
+}
+
 void fn_8002C360(void) {
 
 }
