@@ -1,6 +1,14 @@
 /* Functions from 0x8006F940 to 0x80070C78, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_8006FF48(void *arg0) {
+    M2C_UNK fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
 void fn_8006FF74(void *arg0) {
     M2C_UNK fn_8006FA9C();
     M2C_UNK fn_8006FA7C(void *);
@@ -47,11 +55,14 @@ void *fn_80070B48(void *arg0, s32 arg1) {
     M2C_UNK fn_800960FC(void *, s32);
     M2C_UNK fn_80017884(void *);
     extern u8 lbl_803E7E00[64];
+    void *obj;
+    void (*fn)(void *);
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803E7E00;
-        if (M2C_FIELD(arg0, void **, 0x38) != NULL) {
-            ((void (*)(void *)) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0x10), void **, 0x34))(M2C_FIELD(arg0, void **, 0x38));
+        if ((obj = M2C_FIELD(arg0, void **, 0x38)) != NULL) {
+            fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0x10), void (**)(void *), 0x34);
+            fn(obj);
             M2C_FIELD(arg0, void **, 0x38) = NULL;
         }
         fn_800960FC(arg0, 0);
