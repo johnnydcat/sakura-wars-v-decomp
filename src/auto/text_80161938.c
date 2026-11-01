@@ -62,7 +62,7 @@ void fn_801644C4(void *arg0, s32 arg1) {
 }
 
 void fn_801645D4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80163FB0(void *, s32);
+    void *fn_80163FB0(void *, s32);
     fn_80163FB0((void *) (arg0 - 0x34), arg1);
 }
 
