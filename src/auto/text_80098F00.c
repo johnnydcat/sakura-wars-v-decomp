@@ -26,6 +26,11 @@ void fn_8009AC60(void) {
     fn_80360EA0();
 }
 
+s32 fn_8009AE4C(void) {
+    extern s32 lbl_8056FE30;
+    return lbl_8056FE30;
+}
+
 void fn_8009D7EC(void) {
 
 }
