@@ -2322,6 +2322,14 @@ s32 fn_800317E8(void) {
     return 0xC9;
 }
 
+void fn_80031A3C(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+
 s32 fn_80031CA0(void) {
     return 0x262;
 }
