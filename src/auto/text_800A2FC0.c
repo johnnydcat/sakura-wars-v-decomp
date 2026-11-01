@@ -82,6 +82,23 @@ void *fn_800A736C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800A7D3C(s32 arg0, void *arg1) {
+    M2C_UNK fn_800A806C(s32, void *);
+    M2C_UNK fn_800A8084(s32, void *, s32);
+    void *fn_800A812C();
+    s32 temp_r5;
+    void *temp_r3;
+
+    temp_r3 = fn_800A812C();
+    if (temp_r3 != NULL) {
+        temp_r5 = M2C_FIELD(temp_r3, s32 *, 4);
+        M2C_FIELD(arg1, s32 *, 0x14C) = (s32) (temp_r5 + M2C_FIELD(temp_r3, s32 *, 8));
+        fn_800A8084(arg0, arg1, temp_r5);
+        return;
+    }
+    fn_800A806C(arg0, arg1);
+}
+
 void fn_800A8010(void *arg0, void *arg1) {
     M2C_UNK fn_800A80CC();
     if (((void *) M2C_FIELD(arg0, void **, 0x44) == NULL) && (arg1 != NULL)) {
