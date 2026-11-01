@@ -2183,6 +2183,16 @@ s32 fn_8002FD20(void) {
 }
 
 #pragma dont_inline on
+void fn_800300D8(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+#pragma dont_inline off
+
+#pragma dont_inline on
 M2C_UNK fn_80030460(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
     extern M2C_UNK lbl_803E57E0[16];
