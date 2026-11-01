@@ -1,6 +1,17 @@
 /* Functions from 0x801D6E34 to 0x801D9B80, found by decomp-toolkit. */
 #include "common.h"
 
+void *fn_801D6E34(void *arg0) {
+    void fn_801D6EE4(void *);
+    M2C_UNK fn_800177E8();
+    extern M2C_UNK lbl_80407A10[14];
+
+    fn_800177E8();
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80407A10;
+    fn_801D6EE4(arg0);
+    return arg0;
+}
+
 void *fn_801D6E78(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -49,6 +60,31 @@ void *fn_801D7408(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_801D7474(void *arg0) {
+    extern f32 lbl_80573BE0;
+    s32 temp_r4;
+
+    temp_r4 = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = temp_r4;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80573BE0;
+    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80573BE0;
+    M2C_FIELD(arg0, s32 *, 0x40) = temp_r4;
+    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80573BE0;
+    M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
+}
+
+void fn_801D76C8(void *arg0) {
+    extern u8 lbl_803C5058[];
+    extern f32 lbl_80573BF8;
+
+    M2C_FIELD(arg0, s32 *, 0x48) = 7;
+    M2C_FIELD(arg0, void **, 0x4C) = lbl_803C5058;
+    M2C_FIELD(arg0, void **, 0x50) = lbl_803C5058 + 0x1C;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0xC0222D34;
+    M2C_FIELD(arg0, void **, 0x58) = lbl_803C5058 + 0x38;
+    M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80573BF8;
 }
 
 void fn_801D77B4(s32 arg0, s32 arg1) {
