@@ -5443,9 +5443,9 @@ void fn_80112528(s32 arg0, s32 arg1) {
     fn_801123D0((char *)arg0 - 0x34, arg1);
 }
 
-void fn_80112530(s32 arg0) {
-    M2C_UNK fn_80112448(s32);
-    fn_80112448(arg0 - 0x34);
+void fn_80112530(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80112448(void *, s32);
+    fn_80112448((char *)arg0 - 0x34, arg1);
 }
 
 void fn_80112538(s32 arg0) {
