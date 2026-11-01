@@ -27,3 +27,27 @@ void fn_80212DBC(void *arg0) {
 s32 fn_80212E2C(void) {
     return 0;
 }
+
+void fn_80212FB0(void *arg0) {
+    s32 fn_8000CD24();
+    M2C_UNK fn_8000CD50(s32);
+    M2C_UNK fn_8009429C(void *, s32 *);
+    s32 sp8;
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x58);
+    switch (temp_r0) {                              /* irregular */
+    case 0:
+        fn_8000CD50(M2C_FIELD(arg0, s32 *, 0x38));
+        M2C_FIELD(arg0, s32 *, 0x58) = (s32) (M2C_FIELD(arg0, s32 *, 0x58) + 1);
+        /* fallthrough */
+    case 1:
+        if (fn_8000CD24() != 0) {
+            M2C_FIELD(arg0, s32 *, 0xD8) = (s32) M2C_FIELD(arg0, s32 *, 0x38);
+            sp8 = 0;
+            fn_8009429C(arg0, &sp8);
+        }
+        return;
+    }
+}
+
