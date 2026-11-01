@@ -2093,6 +2093,11 @@ s32 fn_8006234C(s32 arg0, s32 arg1) {
     return fn_80376CE4(arg1, arg0) != 0;
 }
 
+s32 fn_80062990(s32 arg0, s32 arg1) {
+    s32 fn_80376954(s32, s32);
+    return fn_80376954(arg1, arg0) != 0;
+}
+
 s32 fn_80062B4C(void) {
     return 0;
 }
