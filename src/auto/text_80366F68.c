@@ -38,6 +38,10 @@ void fn_80369D34(s32 arg0) {
     fn_80388280(arg0 + 0x3C);
 }
 
+void fn_80369D3C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x94) = arg1;
+}
+
 s32 fn_80369D44(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x94);
 }
@@ -54,8 +58,24 @@ void fn_8036A16C(void) {
 
 }
 
+void fn_8036A1C0(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x44) = farg0;
+}
+
 f32 fn_8036A1C8(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x44);
+}
+
+void fn_8036AF68(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x5C) = farg0;
+}
+
+void fn_8036B8D0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x50) = arg1;
+}
+
+s32 fn_8036B8D8(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x50);
 }
 
 void fn_8036C1D0(void) {
@@ -81,6 +101,12 @@ void fn_8036CB44(void) {
 void fn_8036E4CC(void) {
     M2C_UNK fn_8036E3F8();
     fn_8036E3F8();
+}
+
+void fn_8036E93C(s32 arg0) {
+    M2C_UNK fn_803935F0(s32, s32);
+    extern s32 lbl_80570A00;
+    fn_803935F0(lbl_80570A00, arg0);
 }
 
 void fn_8036E948(void) {
@@ -117,6 +143,30 @@ void fn_8036EB88(void) {
 
 }
 
+f32 fn_8036EBA0(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x68);
+}
+
+f32 fn_8036EBA8(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x6C);
+}
+
+void fn_8036ED24(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x60) = farg0;
+}
+
+f32 fn_8036ED2C(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x60);
+}
+
+void fn_8036ED34(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x64) = farg0;
+}
+
+f32 fn_8036ED3C(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x64);
+}
+
 void fn_8036F610(void) {
 
 }
@@ -127,6 +177,11 @@ void fn_8036F614(void) {
 
 void fn_8036F778(void) {
 
+}
+
+void fn_8036F7C0(s32 arg0) {
+    M2C_UNK fn_80390094(s32);
+    fn_80390094(arg0 + 0x40);
 }
 
 void fn_8036F910(void) {
@@ -359,6 +414,11 @@ void fn_80382550(void) {
 void fn_80382554(s32 arg0) {
     extern s32 lbl_80570AA8;
     lbl_80570AA8 = arg0;
+}
+
+void fn_803827BC(void *arg0) {
+    M2C_UNK fn_80354340(s32);
+    fn_80354340(M2C_FIELD(arg0, s32 *, 0x54));
 }
 
 void fn_80382968(void) {
