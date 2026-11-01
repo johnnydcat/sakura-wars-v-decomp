@@ -154,3 +154,8 @@ void fn_80381444(void) {
     strcpy();
 }
 
+void fn_80381448(void) {
+    M2C_UNK fn_8021C530();
+    fn_8021C530();
+}
+
