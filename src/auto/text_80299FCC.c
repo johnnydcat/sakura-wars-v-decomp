@@ -46,6 +46,20 @@ void *fn_8029A3D0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8029AE70(void *arg0) {
+    M2C_UNK fn_802AD930(s32, M2C_UNK);
+    s32 temp_r4;
+
+    if ((s32) M2C_FIELD(arg0, s32 *, 0) != 4) {
+        temp_r4 = M2C_FIELD(arg0, s32 *, 0xD0);
+        if ((temp_r4 != 0) && ((s32) M2C_FIELD(arg0, u8 *, 0x39) == 0)) {
+            fn_802AD930(temp_r4, 1);
+        }
+        M2C_FIELD(arg0, s32 *, 0) = 4;
+    }
+    M2C_FIELD(arg0, s8 *, 0x35) = 0;
+}
+
 void fn_8029B090(void *arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r5;
