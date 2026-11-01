@@ -38,6 +38,11 @@ s32 fn_802BFA70(void) {
     return lbl_80570360;
 }
 
+s32 fn_802BFA80(void) {
+    extern s32 lbl_80570364;
+    return lbl_80570364;
+}
+
 void fn_802C1A00(void) {
     M2C_UNK fn_802D02D0();
     fn_802D02D0();
