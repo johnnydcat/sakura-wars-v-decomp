@@ -2198,6 +2198,11 @@ void fn_80281084(s32 arg0) {
     fn_80272BE8(arg0, 0xFF000701);
 }
 
+void fn_80281090(s32 arg0) {
+    M2C_UNK fn_80272BE8();
+    fn_80272BE8(arg0, 0xFF000701);
+}
+
 s32 fn_80281114(void) {
     return 0;
 }
