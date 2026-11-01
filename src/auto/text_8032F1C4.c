@@ -274,6 +274,12 @@ s32 fn_803353B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x5C);
 }
 
+M2C_UNK *fn_80336970(void) {
+    extern M2C_UNK lbl_80425594[24];
+
+    return *(M2C_UNK **) lbl_80425594;
+}
+
 void fn_80336990(void) {
     M2C_UNK fn_80220694();
     fn_80220694();
