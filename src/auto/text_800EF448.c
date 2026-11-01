@@ -2183,6 +2183,19 @@ void fn_80140C60(s32 arg0) {
     fn_80140BE8(arg0 - 0x34);
 }
 
+void *fn_80141AE4(void *arg0, s32 arg1) {
+    M2C_UNK fn_801CD74C(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_801CD74C(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_8014425C(s32 arg0) {
     M2C_UNK fn_801423C4(s32);
     fn_801423C4(arg0 - 0x34);
