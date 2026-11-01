@@ -22,6 +22,10 @@ s32 fn_8029BD10(void) {
     return 1;
 }
 
+s32 fn_8029BD30(void) {
+    return 0;
+}
+
 void fn_8029D120(void) {
     M2C_UNK fn_802A0210();
     fn_802A0210();
