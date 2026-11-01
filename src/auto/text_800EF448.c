@@ -3201,9 +3201,9 @@ void fn_80111034(s32 arg0) {
     fn_80110400(arg0 - 0x14);
 }
 
-void fn_8011103C(s32 arg0) {
-    M2C_UNK fn_80110FB8(s32);
-    fn_80110FB8(arg0 - 0x34);
+void fn_8011103C(s32 arg0, s32 arg1) {
+    void *fn_80110FB8(void *, s32);
+    fn_80110FB8((char *) arg0 - 0x34, arg1);
 }
 
 void fn_80111044(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
