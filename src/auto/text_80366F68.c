@@ -177,3 +177,7 @@ void fn_80381DF8(void) {
 
 }
 
+void fn_80382550(void) {
+
+}
+
