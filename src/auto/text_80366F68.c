@@ -25,3 +25,7 @@ void fn_8036C1D4(void) {
 
 }
 
+void fn_8036C3C4(void) {
+
+}
+
