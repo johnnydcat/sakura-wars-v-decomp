@@ -9590,9 +9590,9 @@ void fn_801373B4(s32 arg0) {
     fn_80137250(arg0 - 0x34);
 }
 
-void fn_801373BC(s32 arg0) {
-    M2C_UNK fn_801372C4(s32);
-    fn_801372C4(arg0 - 0x34);
+void fn_801373BC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801372C4(void *, s32);
+    fn_801372C4((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_801373C4(s32 arg0, s32 arg1) {
