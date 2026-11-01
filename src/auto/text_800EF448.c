@@ -5208,7 +5208,7 @@ void fn_8010F8C4(s32 arg0) {
 }
 
 void fn_8010F8CC(s32 arg0) {
-    M2C_UNK fn_8010F7DC(s32);
+    M2C_UNK fn_8010F7DC();
     fn_8010F7DC(arg0 - 0x34);
 }
 
