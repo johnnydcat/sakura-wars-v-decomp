@@ -1,6 +1,16 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
 
+void *fn_801F0678(void *arg0) {
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void **, 0x38);
+    if ((temp_r3 == NULL) || !(M2C_FIELD(temp_r3, s32 *, 4) & 0x20000000)) {
+        return NULL;
+    }
+    return temp_r3;
+}
+
 s32 fn_801F1B68(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0x1C8) & (1 << arg1);
 }
