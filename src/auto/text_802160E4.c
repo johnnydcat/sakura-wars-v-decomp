@@ -54,3 +54,7 @@ void EnableMetroTRKInterrupts(void) {
     fn_802257E8();
 }
 
+void TRKUARTInterruptHandler(void) {
+
+}
+
