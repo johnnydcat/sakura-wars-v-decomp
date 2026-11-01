@@ -216,9 +216,9 @@ void fn_801892E8(s32 arg0) {
     fn_801BE33C(arg0);
 }
 #pragma exceptions off
-void fn_80189FD8(s32 arg0) {
-    M2C_UNK fn_80189F6C(s32);
-    fn_80189F6C(arg0 - 0x34);
+void fn_80189FD8(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80189F6C(s32, s32);
+    fn_80189F6C(arg0 - 0x34, arg1);
 }
 
 void fn_8018A458(void *arg0) {
