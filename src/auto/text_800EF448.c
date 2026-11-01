@@ -4268,9 +4268,9 @@ void fn_8010786C(s32 arg0) {
     fn_80107370(arg0 - 0x34);
 }
 
-void fn_80107874(s32 arg0) {
-    M2C_UNK fn_801077E4(s32);
-    fn_801077E4(arg0 - 0x34);
+void fn_80107874(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801077E4(void *, s32);
+    fn_801077E4((char *)arg0 - 0x34, arg1);
 }
 
 void fn_8010787C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
