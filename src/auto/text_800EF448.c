@@ -2851,6 +2851,12 @@ void fn_8014425C(s32 arg0) {
     fn_801423C4(arg0 - 0x34);
 }
 
+void fn_801443A0(s32 arg0) {
+    void fn_8001167C(s32, s32);
+
+    fn_8001167C(arg0, 0);
+}
+
 void fn_801443A8(void) {
     M2C_UNK fn_8001169C();
     fn_8001169C();
