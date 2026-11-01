@@ -17,3 +17,9 @@ void fn_8017E9C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2E0) = 0;
 }
 
+void *fn_8017E9DC(void) {
+    extern u8 lbl_80404398[720];
+
+    return &lbl_80404398;
+}
+
