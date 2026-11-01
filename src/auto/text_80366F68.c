@@ -17,3 +17,7 @@ void fn_8036A16C(void) {
 
 }
 
+void fn_8036C1D0(void) {
+
+}
+
