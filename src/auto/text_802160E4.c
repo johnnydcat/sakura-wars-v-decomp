@@ -1268,6 +1268,14 @@ void fn_8026B0B0(void) {
 
 }
 
+void fn_8026C17C(s32 arg0, s32 arg1) {
+    extern s32 lbl_80476160[8];
+    extern s32 lbl_80476164[8];
+
+    lbl_80476160[0] = arg0;
+    lbl_80476164[0] = arg1;
+}
+
 void fn_8026C190(void) {
     M2C_UNK memcpy();
     memcpy();
