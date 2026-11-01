@@ -5,6 +5,10 @@ void fn_803B0344(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x40) = arg1;
 }
 
+s32 fn_803B034C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 4);
+}
+
 void fn_803B0DFC(s32 arg0) {
     extern s32 lbl_80570C34;
     lbl_80570C34 = arg0;
