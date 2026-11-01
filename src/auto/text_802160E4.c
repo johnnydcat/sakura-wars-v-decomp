@@ -864,9 +864,9 @@ void fn_80237F68(void) {
     s32 *p;
 
     p = lbl_80454AC8;
-    memset(p + 2, 0, 0x100);
-    *p = 0;
-    *(p + 1) = 0;
+    memset((u8 *) p + 8, 0, 0x100);
+    p[0] = 0;
+    p[1] = 0;
 }
 
 void fn_80238448(s32 *arg0, s32 *arg1) {
@@ -1006,6 +1006,15 @@ void fn_8023BF7C(void) {
 void fn_8023BF80(void) {
     M2C_UNK fn_8023A218();
     fn_8023A218();
+}
+
+void fn_8023BF84(void) {
+    extern s32 lbl_80454C20[];
+
+    if (lbl_80454C20[0] == 0) {
+        fn_8023A224();
+    }
+    lbl_80454C20[0] = lbl_80454C20[0] + 1;
 }
 
 void fn_8023C0A8(void *arg0) {
