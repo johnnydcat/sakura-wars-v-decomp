@@ -1,6 +1,32 @@
 /* Functions from 0x802007B8 to 0x80200CD4, found by decomp-toolkit. */
 #include "common.h"
 
+s32 fn_802007B8(s32 arg0) {
+    M2C_UNK fn_8000ED4C(void *);
+    extern char lbl_803C9060[];
+    extern s32 lbl_8040A110[];
+
+    if ((u32) (arg0 - 1) > 8U) {
+        fn_8000ED4C(lbl_803C9060);
+        return 0;
+    }
+    return lbl_8040A110[arg0];
+}
+
+void *fn_8020088C(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    void fn_80200950();
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_8040A188[14];
+    extern M2C_UNK lbl_8040A138[20];
+
+    fn_80093C3C(arg0, arg1, 0x1012);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_8040A188;
+    fn_80200950(arg0, lbl_8040A188);
+    fn_8009518C(arg0, lbl_8040A138);
+    return arg0;
+}
+
 void *fn_802008E4(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -22,3 +48,16 @@ void fn_80200950(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
 }
+
+void fn_80200C04(void *arg0, M2C_UNK arg1) {
+    void fn_80200960();
+    void fn_80200950();
+    M2C_UNK fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    fn_80200960(arg0, arg1);
+    fn_80200950(arg0);
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
