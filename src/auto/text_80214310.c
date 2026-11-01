@@ -14,6 +14,16 @@ void *fn_80214384(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8021486C(void) {
+    extern void (*lbl_80570048)(s32);
+    extern u8 lbl_80570050;
+
+    lbl_80570050 = 1;
+    if (lbl_80570048 != NULL) {
+        lbl_80570048(0);
+    }
+}
+
 void fn_80214B98(void) {
 
 }
