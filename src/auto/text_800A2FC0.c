@@ -348,6 +348,12 @@ void fn_800B378C(s32 arg0) {
     lbl_8056FE6C = 1;
 }
 
+void fn_800B3988(void *arg0) {
+    M2C_UNK fn_8037EDD0(s32, s32, s32);
+    fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg0, s32 *, 0x28));
+    M2C_FIELD(arg0, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF) | 0x08000000);
+}
+
 void *fn_800B3FE8(void *arg0, s32 arg1) {
     M2C_UNK fn_800B4350(void *);
     M2C_UNK fn_8000D810(void *);
