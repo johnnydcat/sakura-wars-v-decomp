@@ -110,6 +110,17 @@ void *fn_8000A88C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8000B1DC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    if ((u32) M2C_FIELD(arg0, u32 *, 0x38) == 5U) {
+        M2C_FIELD(arg0, s32 *, 0x6C) = 1;
+        M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x44) = arg2;
+        M2C_FIELD(arg0, s32 *, 0x70) = arg3;
+        M2C_FIELD(arg0, s32 *, 0x74) = arg4;
+        M2C_FIELD(arg0, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s32 *, 4) | 0x80000000) & 0xDFFFFFFF);
+    }
+}
+
 void fn_8000B440(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x78) = arg1;
 }
