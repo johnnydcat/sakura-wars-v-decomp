@@ -108,6 +108,10 @@ void fn_8039AE54(void) {
     fn_802158B4();
 }
 
+s32 fn_8039B1D0(s32 *arg0) {
+    return *arg0;
+}
+
 void fn_8039B1F8(void) {
 
 }
