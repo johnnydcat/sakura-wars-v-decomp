@@ -786,6 +786,15 @@ s32 fn_803ABC88(void) {
     return 0;
 }
 
+void *fn_803AD01C(void *arg0, s32 arg1) {
+    void fn_8000D810(void);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810();
+    }
+    return arg0;
+}
+
 void fn_803AD05C(void *arg0, s32 arg1) {
     M2C_UNK fn_803AD0C0();
     M2C_FIELD(arg0, s32 *, 4) = arg1;
