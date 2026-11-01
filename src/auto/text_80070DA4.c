@@ -14,6 +14,12 @@ void fn_80071CAC(s32 arg0) {
     fn_800B6C20(arg0 + 0x138);
 }
 
+void fn_800735AC(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+}
+
 void fn_80073FFC(s32 *arg0) {
     *arg0 = 0;
 }
