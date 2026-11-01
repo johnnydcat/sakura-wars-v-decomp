@@ -278,6 +278,10 @@ void fn_8039AB58(void) {
     fn_8037D0E8(lbl_80570BB0, 0);
 }
 
+s32 fn_8039AE3C(f32 farg0) {
+    return (s32) farg0;
+}
+
 void fn_8039AE54(void) {
     M2C_UNK fn_802158B4();
     fn_802158B4();
