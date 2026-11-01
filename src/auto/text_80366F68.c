@@ -223,6 +223,11 @@ void fn_8036EB88(void) {
 
 }
 
+void fn_8036EB8C(void *arg0, f32 *arg1, f32 *arg2) {
+    *arg1 = M2C_FIELD(arg0, f32 *, 0x68);
+    *arg2 = M2C_FIELD(arg0, f32 *, 0x6C);
+}
+
 f32 fn_8036EBA0(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x68);
 }
