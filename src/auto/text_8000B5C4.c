@@ -315,6 +315,15 @@ s32 fn_8001067C(void) {
     return 0;
 }
 
+void fn_80010684(void) {
+    M2C_UNK fn_80375DD0();
+    M2C_UNK fn_8037BFF0();
+    M2C_UNK fn_803B0EC8();
+    fn_803B0EC8();
+    fn_8037BFF0();
+    fn_80375DD0();
+}
+
 void fn_800106AC(void) {
     M2C_UNK fn_8037C058();
     fn_8037C058();
