@@ -81,6 +81,13 @@ s32 fn_802BCB70(void) {
     return 1;
 }
 
+void fn_802BE5A0(void) {
+    M2C_UNK fn_802BE440(void *);
+    extern u8 lbl_80416E40[];
+
+    fn_802BE440(lbl_80416E40 + 0x154);
+}
+
 void fn_802BE6C0(void) {
     extern s32 lbl_805702F8;
     lbl_805702F8 |= 0x80;
