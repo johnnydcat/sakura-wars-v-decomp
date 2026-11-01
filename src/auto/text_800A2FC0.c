@@ -406,6 +406,13 @@ s32 fn_800C51C8(void) {
     return 1;
 }
 
+s32 fn_800C9FA4(void *arg0) {
+    if ((s32) M2C_FIELD(arg0, s32 *, 0xB0) != 0) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x78);
+}
+
 void fn_800C9FC0(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xBC) = arg2;
 }
