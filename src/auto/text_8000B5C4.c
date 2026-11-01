@@ -409,6 +409,10 @@ s32 fn_80023BA8(void) {
     return lbl_8056FDC8;
 }
 
+s32 fn_800244E0(void) {
+    return 0x25D;
+}
+
 void fn_8002565C(void) {
     M2C_UNK fn_80024E40();
     fn_80024E40();
