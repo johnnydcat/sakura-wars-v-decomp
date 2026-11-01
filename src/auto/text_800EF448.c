@@ -3379,6 +3379,17 @@ void fn_80130084(s32 arg0) {
     fn_80130000(arg0 - 0x34);
 }
 
+void fn_8013008C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_801300FC();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4D4);
+    if (temp_r3 != NULL) {
+        fn_801300FC(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 void fn_80130874(s32 arg0) {
     M2C_UNK fn_8013078C(s32);
     fn_8013078C(arg0 - 0x34);
