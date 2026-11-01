@@ -126,6 +126,26 @@ void fn_800A8704(s32 arg0) {
     }
 }
 
+void *fn_800A8784(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    void fn_800A8954(void *);
+    extern u8 lbl_803EC0C0[];
+    extern u8 lbl_803DF4E0[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC0C0;
+        fn_800A8954(arg0);
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_800A8954(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
@@ -1271,6 +1291,26 @@ void fn_800C5F60(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFFB);
 }
 
+void fn_800C82A8(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
+    M2C_UNK fn_8001B7E4(s32, s32, s8);
+    s32 var_r31;
+    u32 var_r30;
+    u32 temp_r29;
+    void *temp_r3;
+
+    var_r30 = 0U;
+    var_r31 = 0;
+    temp_r29 = M2C_FIELD(arg0, u32 *, 0x78);
+    while (var_r30 < temp_r29) {
+        temp_r3 = *(void **) (M2C_FIELD(arg0, u8 **, 0x74) + var_r31);
+        if ((temp_r3 != NULL) && (M2C_FIELD(temp_r3, s32 *, 0x1C) != 0)) {
+            fn_8001B7E4(arg1, arg2, arg3);
+        }
+        var_r31 += 4;
+        var_r30 += 1;
+    }
+}
+
 s32 fn_800C9FA4(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0xB0) != 0) {
         return 0;
@@ -1927,6 +1967,26 @@ void fn_800DB770(void) {
 s32 fn_800DB77C(void) {
     extern s32 lbl_8056FEE0;
     return lbl_8056FEE0;
+}
+
+void *fn_800DCAA4(void *arg0, s32 arg1) {
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    extern u8 lbl_803ED8C0[];
+    void *temp_r0;
+
+    if (arg0 != NULL) {
+        temp_r0 = M2C_FIELD(arg0, void **, 0x3C);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ED8C0;
+        if (temp_r0 != NULL) {
+            M2C_FIELD(M2C_FIELD(temp_r0, void ***, 0x10), void (**)(void *, s32), 8)(temp_r0, 1);
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
 }
 
 void fn_800DF8CC(void *arg0) {
