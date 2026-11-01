@@ -1169,6 +1169,12 @@ void fn_802498DC(void) {
 
 }
 
+s32 fn_802498E0(void) {
+    M2C_UNK fn_80248D6C();
+    fn_80248D6C();
+    return 0;
+}
+
 void fn_80249904(void) {
     extern void *lbl_8046C4E8[4];
     extern M2C_UNK lbl_803CE8E0[24];
