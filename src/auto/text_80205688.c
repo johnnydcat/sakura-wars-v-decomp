@@ -6,6 +6,17 @@ void fn_802061C0(void *arg0) {
     fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), void **, 0x38), s32 *, 0x1C));
 }
 
+void fn_8020640C(void *arg0) {
+    M2C_UNK fn_80011CA0(s32);
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0xC8);
+    if (temp_r0 != -1) {
+        fn_80011CA0(temp_r0);
+        M2C_FIELD(arg0, s32 *, 0xC8) = -1;
+    }
+}
+
 void fn_80206C74(void *arg0) {
     M2C_UNK fn_8020596C(void *);
     M2C_UNK fn_8009429C(void *, s32 *);
