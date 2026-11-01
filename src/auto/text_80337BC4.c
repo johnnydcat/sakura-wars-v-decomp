@@ -473,6 +473,11 @@ void fn_8036298C(void *arg0) {
     fn_8039E270(M2C_FIELD(M2C_FIELD(arg0, void **, 0x190), s32 *, 0x1C));
 }
 
+s32 fn_80362998(void *arg0, void *arg1) {
+    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg1, s32 *, 0x3C);
+    return 1;
+}
+
 void fn_803629CC(void) {
     M2C_UNK fn_80363A64();
     fn_80363A64();
