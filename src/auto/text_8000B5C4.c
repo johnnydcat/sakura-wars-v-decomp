@@ -290,6 +290,11 @@ s32 fn_80017BB0(void) {
     return lbl_8056FD58;
 }
 
+s32 fn_80017C3C(void) {
+    extern s32 lbl_8056FD64;
+    return lbl_8056FD64;
+}
+
 s32 fn_80018AC8(void) {
     return 0;
 }
