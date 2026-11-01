@@ -1488,3 +1488,10 @@ void fn_80292FDC(void) {
 
 }
 
+void fn_80293250(void) {
+    extern void *lbl_8057013C;
+    if ((void *) lbl_8057013C != NULL) {
+        M2C_FIELD(lbl_8057013C, s8 *, 0x22) = 0;
+    }
+}
+
