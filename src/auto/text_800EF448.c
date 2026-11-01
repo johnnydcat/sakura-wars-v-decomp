@@ -106,3 +106,7 @@ void fn_80113618(void) {
 
 }
 
+void fn_8011D1EC(void) {
+
+}
+
