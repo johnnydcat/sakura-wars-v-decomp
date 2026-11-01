@@ -440,6 +440,10 @@ void fn_80061648(void) {
     fn_8039E544();
 }
 
+s32 fn_80062B4C(void) {
+    return 0;
+}
+
 void fn_80063A90(void) {
 
 }
