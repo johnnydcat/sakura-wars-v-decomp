@@ -35,8 +35,8 @@ f32 fn_80077330(void *arg0) {
 }
 
 f32 fn_800773EC(void) {
-    extern u32 lbl_8043B210;
-    return (f32) lbl_8043B210 * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
+    extern u32 lbl_8043B210[24];
+    return (f32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
 }
 
 #pragma dont_inline off
