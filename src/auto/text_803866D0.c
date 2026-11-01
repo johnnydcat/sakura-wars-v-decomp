@@ -5,6 +5,10 @@ void fn_80387F70(void) {
 
 }
 
+s32 fn_80387F74(void) {
+    return 1;
+}
+
 void fn_80387F7C(void) {
 
 }
