@@ -938,6 +938,15 @@ void fn_801C8D20(s32 arg0) {
     fn_800EF798(arg0 - 0x34);
 }
 
+void fn_801CCE20(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x4C) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = 1;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x80000000);
+}
+
 void *fn_801CCF5C(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
