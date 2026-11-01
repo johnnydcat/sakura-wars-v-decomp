@@ -103,3 +103,8 @@ void fn_80370F14(void) {
 
 }
 
+void fn_80370F30(void) {
+    M2C_UNK fn_80372400();
+    fn_80372400();
+}
+
