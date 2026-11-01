@@ -272,6 +272,12 @@ void *fn_8000E790(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8000E7E8(void *arg0) {
+    M2C_UNK fn_8000E018(u8, s32, s32);
+    fn_8000E018(M2C_FIELD(arg0, u8 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg0, s32 *, 0x28));
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF);
+}
+
 void *fn_8000E8B4(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D95C(void *, s32);
     M2C_UNK fn_8000D810(void *);
