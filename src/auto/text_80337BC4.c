@@ -600,6 +600,24 @@ void fn_8035B230(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
 }
 
+void fn_8035B2A0(s32 arg0, s32 arg1) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_80570870;
+    extern s32 lbl_8057087C;
+    extern u8 lbl_80570888;
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    lbl_8057087C = arg0;
+    lbl_80570870 = arg1;
+    if (arg0 == 0) {
+        memset(&lbl_80570888, 1, 3);
+    }
+    OSRestoreInterrupts(level);
+}
+
 void fn_8035B380(s32 *arg0, s32 *arg1) {
     extern s32 lbl_80570880;
     extern s32 lbl_80570874;
@@ -1017,6 +1035,17 @@ void fn_8035F1A0(void) {
 void fn_8035F1A4(s32 arg0) {
     extern s32 lbl_80570AC4;
     lbl_80570AC4 = arg0;
+}
+
+void fn_8035F1AC(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_803837CC(s32, s32, s32);
+    M2C_UNK fn_8039FE84(void *);
+    extern u8 lbl_804396A0[48];
+
+    if (arg1 == NULL) {
+        fn_8039FE84(lbl_804396A0);
+    }
+    fn_803837CC(arg0 + 0x40, arg2, arg3);
 }
 
 void fn_8035F48C(s32 arg0) {
