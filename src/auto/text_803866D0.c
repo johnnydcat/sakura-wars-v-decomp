@@ -150,3 +150,7 @@ void fn_803A1938(void) {
 
 }
 
+void fn_803A1BF8(void) {
+
+}
+
