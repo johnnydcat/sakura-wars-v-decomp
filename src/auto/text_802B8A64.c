@@ -107,6 +107,10 @@ s32 fn_802D33D0(void) {
     return 0;
 }
 
+s32 fn_802D3540(void) {
+    return (*(u16 *)0xCC00503A << 5) & 0xFFFE0;
+}
+
 s32 fn_802D3580(void) {
     extern s32 lbl_805703D8;
     return lbl_805703D8;
