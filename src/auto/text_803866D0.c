@@ -937,9 +937,11 @@ void fn_8039FFEC(void) {
     fn_8039FF68();
 }
 
+#pragma dont_inline on
 void fn_803A0054(void) {
 
 }
+#pragma dont_inline off
 
 void fn_803A0058(void) {
     extern s32 lbl_8056EB50[4];
