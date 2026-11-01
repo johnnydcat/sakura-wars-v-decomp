@@ -123,6 +123,25 @@ s32 fn_800F025C(s32 arg0, s32 arg1) {
     return fn_801C8110();
 }
 
+s32 fn_800F0274(void *arg0, s32 arg1) {
+    s32 fn_8000D760(s32);
+    M2C_UNK fn_800F0104(void *, void *, s32);
+    void *temp_r3;
+    void *temp_r4;
+
+    if (arg1 == 0xA) {
+        temp_r3 = (void *) fn_8000D760(0x38);
+        if (temp_r3 != NULL) {
+            temp_r4 = arg0;
+            if (arg0 != NULL) {
+                temp_r4 = (char *) arg0 + 0x34;
+                return fn_800F0104(temp_r3, temp_r4, M2C_FIELD(arg0, s32 *, 0x4C));
+            }
+        }
+    }
+    return 0;
+}
+
 void fn_800F02D4(void) {
 
 }
@@ -661,6 +680,24 @@ void fn_800F2B5C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         fn_800F2BCC(temp_r3, arg0, arg1, arg2, arg3);
     }
+}
+
+void *fn_800F2BCC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_801A3E10(void *);
+    M2C_UNK fn_8039E1C8(M2C_UNK);
+    f32 fn_8039E128(f32);
+    extern u8 lbl_803F86CC[];
+    extern const f32 lbl_805723F4;
+    extern const f32 lbl_805723F0;
+    f32 temp_f1;
+
+    fn_801A3E10(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803F86CC;
+    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803F86CC + 0x38;
+    M2C_FIELD(arg0, s32 *, 0x4CC) = ((s32 (*)(s32, u8 *)) fn_8039E1C8)(0x10000, lbl_803F86CC);
+    temp_f1 = fn_8039E128(lbl_805723F4);
+    M2C_FIELD(arg0, f32 *, 0x4D0) = lbl_805723F0 + temp_f1;
+    return arg0;
 }
 
 void fn_800F2F78(s32 arg0) {
@@ -2129,6 +2166,25 @@ s32 fn_80106184(void *arg0, s32 arg1) {
         return 1;
     }
     return fn_801C8110();
+}
+
+s32 fn_801061B8(void *arg0, s32 arg1) {
+    s32 fn_8000D760(s32);
+    M2C_UNK fn_80105974(void *, void *, s32);
+    void *temp_r3;
+    void *temp_r4;
+
+    if (arg1 == 0xA) {
+        temp_r3 = (void *) fn_8000D760(0x44);
+        if (temp_r3 != NULL) {
+            temp_r4 = arg0;
+            if (arg0 != NULL) {
+                temp_r4 = (char *) arg0 + 0x34;
+                return fn_80105974(temp_r3, temp_r4, M2C_FIELD(arg0, s32 *, 0x4C));
+            }
+        }
+    }
+    return 0;
 }
 
 void fn_801063DC(s32 arg0) {
