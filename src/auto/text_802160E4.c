@@ -439,3 +439,7 @@ void fn_8026D808(void) {
 
 }
 
+void fn_8026FB2C(void) {
+
+}
+
