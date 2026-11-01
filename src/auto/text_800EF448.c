@@ -1300,18 +1300,21 @@ void fn_800FBEE4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void *fn_800FCED0(void *arg0) {
-    M2C_UNK fn_80192BB8();
-    extern u8 lbl_803F98A0[];
-    extern f32 lbl_805724D0;
-    f32 value;
+    M2C_UNK fn_80192BB8(void *);
+    extern u8 lbl_803F98A0[88];
+    extern const f32 lbl_805724D0;
 
-    fn_80192BB8();
-    value = lbl_805724D0;
-    *(void **)((char *)arg0 + 0x10) = lbl_803F98A0;
-    *(void **)((char *)arg0 + 0x34) = lbl_803F98A0 + 0x38;
-    *(f32 *)((char *)arg0 + 0x74) = value;
-    *(s32 *)((char *)arg0 + 0x78) = 0;
-    *(s32 *)((char *)arg0 + 0x7C) = 0;
+    f32 v;
+    u8 *p;
+
+    fn_80192BB8(arg0);
+    p = lbl_803F98A0;
+    v = lbl_805724D0;
+    M2C_FIELD(arg0, u8 **, 0x10) = p;
+    M2C_FIELD(arg0, u8 **, 0x34) = p + 0x38;
+    M2C_FIELD(arg0, f32 *, 0x74) = v;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     return arg0;
 }
 
