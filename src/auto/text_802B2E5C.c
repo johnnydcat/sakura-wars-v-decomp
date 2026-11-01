@@ -15,13 +15,13 @@ M2C_UNK fn_802B31E0(void *arg0, s32 arg1) {
 void *fn_802B36F0(void *arg0) {
     M2C_UNK fn_802B2E60();
     extern M2C_UNK lbl_8057021C;
-    extern f32 lbl_80575240;
-    extern f32 lbl_80575244;
+    extern const f32 lbl_80575240;
+    extern const f32 lbl_80575244;
 
     fn_802B2E60();
-    M2C_FIELD(arg0, f32 *, 0x4C) = (f32) lbl_80575240;
-    M2C_FIELD(arg0, f32 *, 0x50) = (f32) lbl_80575244;
-    M2C_FIELD(arg0, f32 *, 0x54) = (f32) lbl_80575244;
+    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80575240;
+    M2C_FIELD(arg0, f32 *, 0x50) = lbl_80575244;
+    M2C_FIELD(arg0, f32 *, 0x54) = lbl_80575244;
     M2C_FIELD(arg0, s32 *, 0x58) = 4;
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     M2C_FIELD(arg0, M2C_UNK **, 0x60) = &lbl_8057021C;
