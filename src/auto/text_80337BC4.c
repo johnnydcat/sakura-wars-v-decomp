@@ -87,6 +87,14 @@ void fn_803407C0(void) {
     fn_803407D0(0, 0);
 }
 
+void fn_80340D90(s32 arg0, s32 arg1) {
+    extern u8 lbl_8057067D;
+    extern u8 lbl_8057067E;
+
+    lbl_8057067D = arg1 == 0;
+    lbl_8057067E = 0;
+}
+
 void fn_80341670(void) {
     extern s32 lbl_80570658;
     lbl_80570658 = 1;
