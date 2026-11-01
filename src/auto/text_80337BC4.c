@@ -1,2 +1,7 @@
 /* Functions from 0x80337BC4 to 0x80365A94, found by decomp-toolkit. */
 #include "common.h"
+
+void iosAllocAligned(void) {
+    M2C_UNK fn_8033D070();
+    fn_8033D070();
+}
