@@ -43,6 +43,20 @@ s32 fn_802AD590(void *arg0) {
     return 1;
 }
 
+void fn_802AD5B0(void *arg0, f32 farg0) {
+    extern f32 lbl_80575184;
+    f32 var_f1;
+
+    var_f1 = farg0;
+    if (var_f1 < lbl_80575184) {
+        var_f1 = lbl_80575184;
+    }
+    if (var_f1 != M2C_FIELD(arg0, f32 *, 0xE8)) {
+        M2C_FIELD(arg0, f32 *, 0xE8) = var_f1;
+        M2C_FIELD(arg0, u16 *, 0xA2) = (u16) (M2C_FIELD(arg0, u16 *, 0xA2) | 8);
+    }
+}
+
 void fn_802AD660(void *arg0, f32 farg0) {
     if (farg0 != M2C_FIELD(arg0, f32 *, 0xE4)) {
         M2C_FIELD(arg0, f32 *, 0xE4) = farg0;
