@@ -25,10 +25,10 @@ s32 fn_80092D54(void) {
     void *p;
 
     p = lbl_8056FE18;
-    if (p == NULL) {
-        return 0;
+    if (p != NULL) {
+        return fn_8037F958(M2C_FIELD(p, s32 *, 0x94));
     }
-    return fn_8037F958(M2C_FIELD(p, s32 *, 0x94));
+    return 0;
 }
 
 void fn_80092D94(s32 arg0) {
