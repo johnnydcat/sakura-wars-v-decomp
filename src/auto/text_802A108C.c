@@ -244,6 +244,20 @@ void *fn_802A4490(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
+void fn_802A5470(arg0, arg1, arg2, arg3, arg4)
+s32 arg0;
+s32 arg1;
+s32 arg2;
+s32 arg3;
+s32 arg4;
+{
+    M2C_UNK fn_802A5490(s32, s32, s32, s32, s32, s32, s32);
+
+    fn_802A5490(arg0, arg1, arg2, 0, 0, arg3, arg4);
+}
+#pragma dont_inline off
+
+#pragma dont_inline on
 void fn_802A6A80(void *arg0) {
     fn_802A2530((s8 *) arg0 - 0xC);
 }
