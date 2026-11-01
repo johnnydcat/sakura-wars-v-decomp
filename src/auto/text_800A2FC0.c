@@ -43,3 +43,7 @@ void fn_800C9FF4(void) {
     fn_800C9D44();
 }
 
+void fn_800CB8B8(void) {
+
+}
+
