@@ -29,6 +29,11 @@ void fn_80369B04(s32 arg0) {
     fn_803880F4(arg0 + 0x3C);
 }
 
+void fn_80369B0C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80388214(s32, s32, s32);
+    fn_80388214(arg1, arg0 + 0x3C, arg0);
+}
+
 void fn_80369B1C(s32 arg0) {
     M2C_UNK fn_80388100(s32);
     fn_80388100(arg0 + 0x3C);
