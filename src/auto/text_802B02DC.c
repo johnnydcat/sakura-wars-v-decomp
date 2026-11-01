@@ -1,6 +1,18 @@
 /* Functions from 0x802B02DC to 0x802B2310, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_802B02E0(void **arg0) {
+    void *temp_r4;
+
+    temp_r4 = *arg0;
+    if ((temp_r4 != NULL) && (M2C_FIELD(temp_r4, void **, 0x228) == arg0)) {
+        M2C_FIELD(temp_r4, void **, 0x228) = NULL;
+    }
+    if (*arg0 != NULL) {
+        *arg0 = NULL;
+    }
+}
+
 void fn_802B0C10(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xDC) = arg1;
 }
