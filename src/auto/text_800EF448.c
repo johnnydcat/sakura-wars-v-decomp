@@ -10295,7 +10295,7 @@ void fn_8013E104(s32 arg0) {
 }
 
 void fn_8013E10C(s32 arg0) {
-    M2C_UNK fn_8013E094(s32);
+    M2C_UNK fn_8013E094();
     fn_8013E094(arg0 - 0x34);
 }
 
