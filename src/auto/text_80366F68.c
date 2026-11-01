@@ -606,6 +606,20 @@ void fn_8036FED0(s32 arg0) {
     fn_80397FE8(arg0 + 0x3C);
 }
 
+u16 fn_8037047C(s32 arg0) {
+    void *fn_80370348(M2C_UNK);
+    u16 var_r31;
+    void *temp_r3;
+
+    var_r31 = 0;
+    temp_r3 = fn_80370348(1);
+    if (temp_r3 != NULL) {
+        var_r31 = M2C_FIELD(temp_r3, u16 *, 0);
+        M2C_FIELD(temp_r3, s32 *, 4) = arg0;
+    }
+    return var_r31;
+}
+
 void fn_8037059C(void) {
     extern s32 lbl_80570A18;
     lbl_80570A18 = 0;
