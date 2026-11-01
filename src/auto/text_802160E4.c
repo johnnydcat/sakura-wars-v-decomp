@@ -1809,6 +1809,11 @@ void fn_80280F38(s32 arg0) {
     fn_80272BE8(arg0, 0xFF000601);
 }
 
+void fn_80280F44(s32 arg0) {
+    M2C_UNK fn_80272BE8();
+    fn_80272BE8(arg0, 0xFF000601);
+}
+
 s32 fn_80280F50(void) {
     return 0;
 }
