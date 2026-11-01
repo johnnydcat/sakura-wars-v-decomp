@@ -719,6 +719,12 @@ void fn_80257C70(void) {
 
 }
 
+void fn_802581E4(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0xD8C) = arg1;
+    M2C_FIELD(arg0, s32 *, 0xD90) = arg2;
+    M2C_FIELD(arg0, s32 *, 0xD94) = 0;
+}
+
 s32 fn_8025B0B8(void) {
     return 0;
 }
