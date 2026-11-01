@@ -210,6 +210,16 @@ void fn_8029D1C0(s32 arg0) {
     void fn_8029D120();
     fn_8029D120(arg0 - 0xC0);
 }
+
+void *fn_8029E3A0(void *arg0) {
+    M2C_UNK fn_802A10E0();
+    extern u8 lbl_80415C38[];
+
+    fn_802A10E0();
+    M2C_FIELD(arg0, u8 **, 0) = lbl_80415C38;
+    return arg0;
+}
+
 #pragma dont_inline off
 
 void fn_8029E3E0(void *arg0, s32 arg1) {
@@ -331,6 +341,13 @@ void fn_802A0990(void *arg0) {
 void fn_802A0D90(void *arg0, s32 arg1) {
     fn_8029FDF0((char *)arg0 + 0x110, arg1);
 }
+
+#pragma dont_inline on
+void fn_802A0DA0(void *arg0, s8 arg1) {
+    fn_8029FE00((char *) arg0 + 0x110, arg1);
+}
+#pragma dont_inline off
+
 #pragma dont_inline off
 
 void fn_802A0DB0(s32 arg0) {
