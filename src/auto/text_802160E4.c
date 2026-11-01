@@ -77,3 +77,7 @@ void fn_802371E0(void) {
     fn_80244D70();
 }
 
+void fn_802371E4(void) {
+
+}
+
