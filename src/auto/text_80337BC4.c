@@ -100,6 +100,12 @@ s32 nandIsInitialized(void) {
     return (s_libState_805706A8 - 2) == 0;
 }
 
+void *fn_80348DF0(void) {
+    extern u8 s_homeDir_804EDC00[720];
+
+    return &s_homeDir_804EDC00;
+}
+
 u8 fn_8034AC30(void) {
     return (u8) *(s32 *)0xCD006024;
 }
