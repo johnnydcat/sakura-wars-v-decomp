@@ -144,6 +144,10 @@ s32 OSGetPhysicalMem2Size(void) {
     return *(s32 *)0x80003118;
 }
 
+s32 OSGetConsoleSimulatedMem1Size(void) {
+    return *(s32 *)0x80003104;
+}
+
 void fn_803531A0(void) {
 
 }
