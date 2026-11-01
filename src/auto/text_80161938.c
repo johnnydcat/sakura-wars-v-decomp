@@ -78,9 +78,7 @@ void fn_8016719C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x4C) == 9) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-        return;
-    } else {
+    if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
         fn_8014B5B4();
     }
 }
