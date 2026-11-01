@@ -18,6 +18,19 @@ void *fn_8007519C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80075208(void *arg0, s32 arg1) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x98);
+    while (p != NULL) {
+        if (M2C_FIELD(p, s32 *, 0) == arg1) {
+            M2C_FIELD(p, s32 *, 0xC) = M2C_FIELD(p, s32 *, 0xC) - 1;
+            return;
+        }
+        p = M2C_FIELD(p, void **, 0x10);
+    }
+}
+
 #pragma dont_inline on
 void fn_800755C4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
