@@ -500,6 +500,25 @@ s32 fn_80396F34(void *arg0, u32 arg1, f32 farg0) {
     return fn_8039AE3C(t * (fn_8039AE58(M2C_FIELD(p, s32 *, 8)) - a) + a);
 }
 
+s32 fn_80396FF4(void *arg0, u32 arg1, f32 farg0) {
+    void fn_8039AE54();
+    void *p;
+    f32 lo;
+    f32 hi;
+    f32 t;
+    f32 a;
+
+    p = (void *) (M2C_FIELD(arg0, s32 *, 0xC) + fn_80396DC8((u16 *) M2C_FIELD(arg0, s32 *, 8), 0, M2C_FIELD(arg0, s32 *, 4), (u16) arg1) * 16);
+    if (M2C_FIELD(p, u16 *, 0) == 1) {
+        return M2C_FIELD(p, s32 *, 4);
+    }
+    lo = fn_8039AE80(M2C_FIELD(p, u16 *, 2));
+    hi = fn_8039AE80(M2C_FIELD(p, u16 *, 0x12));
+    t = (farg0 - lo) / (hi - lo);
+    a = fn_8039AE80(M2C_FIELD(p, s32 *, 4));
+    return ((s32 (*)(f32)) fn_8039AE54)(t * (fn_8039AE80(M2C_FIELD(p, s32 *, 8)) - a) + a);
+}
+
 void fn_8039740C(void *arg0, s32 arg1) {
     M2C_UNK fn_80396C7C(void *);
     s32 fn_803A0DFC(s32);
@@ -643,6 +662,10 @@ void fn_80398640(s32 arg0) {
 s32 fn_80398648(void) {
     extern s32 lbl_80570B90;
     return lbl_80570B90;
+}
+
+void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
+    ((u8 *) arg0)[arg1] = arg2;
 }
 
 void fn_80399CA8(void *arg0) {
