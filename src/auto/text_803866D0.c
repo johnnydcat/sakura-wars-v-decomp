@@ -85,3 +85,7 @@ void fn_8039F0EC(void) {
 
 }
 
+void fn_8039F200(void) {
+
+}
+
