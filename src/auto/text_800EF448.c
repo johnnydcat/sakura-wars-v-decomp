@@ -1798,6 +1798,18 @@ void *fn_80101DA8(s32 arg0) {
     return temp_r3;
 }
 
+s32 fn_8010261C(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_80101B00();
+    s32 fn_801C7CC8();
+    s32 temp_r3;
+
+    if (arg2 == 0) {
+        temp_r3 = fn_80101B00();
+        return ((s32) ~((temp_r3 - arg1) | (arg1 - temp_r3)) >> 0x1F) & 0x64;
+    }
+    return fn_801C7CC8();
+}
+
 void fn_801027C0(s32 arg0) {
     M2C_UNK fn_8010266C(s32);
     fn_8010266C(arg0 - 0x34);
