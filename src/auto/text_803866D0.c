@@ -1249,9 +1249,11 @@ void *fn_803A1974(void *arg0) {
     return arg0;
 }
 
+#pragma dont_inline on
 void fn_803A1BF8(void) {
 
 }
+#pragma dont_inline off
 
 void *fn_803A1BFC(void *arg0) {
     M2C_UNK fn_803A25A0(void *, s32);
