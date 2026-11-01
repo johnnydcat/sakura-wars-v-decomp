@@ -929,6 +929,18 @@ s32 fn_801C128C(void *arg0) {
     return ((u32) M2C_FIELD(arg0, u32 *, 0x54) >> 8U) & 1;
 }
 
+void fn_801C2F74(void *arg0) {
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x48);
+    if ((s32) M2C_FIELD(temp_r4, s32 *, 4) != 0) {
+        M2C_FIELD(temp_r4, s32 *, 4) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0xCDC) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0xB4C) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0xCE4) = 0;
+    }
+}
+
 void fn_801C5D58(void) {
 
 }
