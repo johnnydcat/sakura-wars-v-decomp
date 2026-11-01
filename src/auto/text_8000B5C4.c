@@ -3057,10 +3057,7 @@ void fn_80033548(s32 *arg0) {
     u32 flags;
 
     flags = *arg0;
-    if ((flags & 0x40000000) != 0) {
-        return;
-    }
-    if ((flags & 0x08000000) != 0) {
+    if ((flags & 0x40000000) != 0 || (flags & 0x08000000) != 0) {
         return;
     }
     if (fn_80022D84(arg0) == 0) {
