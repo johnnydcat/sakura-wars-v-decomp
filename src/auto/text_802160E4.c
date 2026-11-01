@@ -6,6 +6,14 @@ void fn_80218168(void) {
     fn_802180C0();
 }
 
+s32 fn_80218394(s8 *arg0, s8 arg1) {
+    if (arg0 == NULL) {
+        return 0;
+    }
+    *arg0 = arg1;
+    return 1;
+}
+
 s32 fn_80220944(void) {
     return 0;
 }
