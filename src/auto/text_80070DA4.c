@@ -15,6 +15,18 @@ void fn_800711B0(s32 *arg0) {
     *arg0 = 0;
 }
 
+s32 fn_800711FC(void *arg0) {
+    s32 temp_r4;
+    s32 temp_r5;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x9C);
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0xA0);
+    if (temp_r5 >= temp_r4) {
+        return temp_r5 - temp_r4;
+    }
+    return temp_r5 + (M2C_FIELD(arg0, s32 *, 0x98) - temp_r4);
+}
+
 void fn_80071CA8(void) {
 
 }
