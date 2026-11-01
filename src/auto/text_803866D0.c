@@ -179,6 +179,10 @@ void fn_803A27C0(void) {
     fn_80388C88();
 }
 
+s32 fn_803A2C60(void) {
+    return 0;
+}
+
 void fn_803A32C0(void) {
 
 }
