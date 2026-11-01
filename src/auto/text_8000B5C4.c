@@ -844,7 +844,7 @@ void fn_800177A8(void) {
 
 }
 
-void fn_8001787C(s32 arg0) {
+void *fn_8001787C(s32 arg0) {
     void fn_80010E2C(s32, s32);
 
     fn_80010E2C(arg0, 0);
