@@ -4075,4 +4075,6 @@ void *fn_8006ED5C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+M2C_UNK fn_80017884(void *arg0) {
+    fn_80010E90((s32) arg0, 0);
+}
