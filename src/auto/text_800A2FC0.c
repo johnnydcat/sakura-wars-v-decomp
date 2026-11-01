@@ -38,3 +38,8 @@ void fn_800BF59C(void) {
 
 }
 
+void fn_800C9FF4(void) {
+    M2C_UNK fn_800C9D44();
+    fn_800C9D44();
+}
+
