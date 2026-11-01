@@ -940,6 +940,23 @@ void fn_80381D88(void) {
 
 }
 
+void *fn_80381D8C(void *arg0, s32 arg1) {
+    M2C_UNK fn_80381CB4(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+    void fn_80381DF8();
+    extern M2C_UNK lbl_8043974C[14];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_8043974C;
+        fn_80381DF8(arg0, lbl_8043974C);
+        fn_80381CB4(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80381DF8(void) {
 
 }
