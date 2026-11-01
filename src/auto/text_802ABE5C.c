@@ -20,6 +20,12 @@ void fn_802AC5A0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x31D) = 0;
 }
 
+void fn_802AD480(void *arg0) {
+    M2C_FIELD(arg0, s8 *, 0x9D) = 1;
+    M2C_FIELD(arg0, s8 *, 0x9F) = 0;
+    M2C_FIELD(arg0, u16 *, 0xA2) = (u16) (M2C_FIELD(arg0, u16 *, 0xA2) | 1);
+}
+
 s32 fn_802AD590(void *arg0) {
     void *temp_r3;
 
