@@ -72,6 +72,31 @@ void fn_80185074(s32 arg0) {
     fn_80184408(arg0 - 0x34);
 }
 
+s32 fn_80185F50(void *arg0) {
+    s32 fn_80020690(s32, s32, M2C_UNK);
+    s32 temp_r5;
+    s32 var_r4;
+    void *temp_r3;
+    void *temp_r4;
+
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x60);
+    if (temp_r5 != 0) {
+        temp_r3 = *M2C_FIELD(arg0, void ***, 0x48);
+        temp_r4 = M2C_FIELD(temp_r3, void **, 0x5C);
+        if ((temp_r4 == NULL) || ((u32) M2C_FIELD(temp_r3, u32 *, 0x54) <= 1U)) {
+            var_r4 = 0;
+        } else {
+            var_r4 = M2C_FIELD(temp_r4, s32 *, 4);
+        }
+        if (fn_80020690(temp_r5, var_r4, 0) == 0) {
+            return 0;
+        }
+        goto block_7;
+    }
+block_7:
+    return 1;
+}
+
 s32 fn_801867D0(void *arg0, s32 *arg1) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x68);
     return 0x10;
