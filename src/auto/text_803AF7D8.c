@@ -50,19 +50,23 @@ s32 fn_803B034C(void *arg0) {
 void fn_803B0B70(void *arg0) {
     void fn_803B0B20(void *);
 
-    fn_803B0B20((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x160) - 0x50);
+    fn_803B0B20((u8 *) arg0 + ((s32 *) arg0)[0x58] - 0x50);
 }
 
 void fn_803B0D68(void *arg0) {
     void fn_803B0B20(void *);
+    register s32 off;
 
-    fn_803B0B20((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x160) - 0x68);
+    off = 0x160;
+    fn_803B0B20((u8 *) arg0 + *(s32 *) ((u8 *) arg0 + off) - 0x68);
 }
 
 void fn_803B0D7C(void *arg0) {
     void fn_803B1B38(void *);
+    register s32 off;
 
-    fn_803B1B38((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x160) - 0x18);
+    off = 0x160;
+    fn_803B1B38((u8 *) arg0 + *(s32 *) ((u8 *) arg0 + off) - 0x18);
 }
 
 void fn_803B0DF4(s32 arg0) {
@@ -121,5 +125,14 @@ void fn_803B25D8(void *arg0) {
 
 s32 fn_803B27B0(s32 arg0) {
     return arg0 + 0x30;
+}
+
+void fn_803B27B8(s32 arg0) {
+    M2C_UNK fn_803B2B24(s32);
+    M2C_UNK fn_803B2C28(s32);
+    M2C_UNK fn_803B2CF8();
+    fn_803B2CF8();
+    fn_803B2C28(arg0);
+    fn_803B2B24(arg0);
 }
 
