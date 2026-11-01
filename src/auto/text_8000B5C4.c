@@ -2514,6 +2514,19 @@ f32 fn_8002EAE4(f32 farg0, f32 farg1) {
     return farg0 + fn_8039E128(farg1 - farg0);
 }
 
+void *fn_8002F120(void *arg0, s32 arg1) {
+    M2C_UNK fn_80022A28(void *, s32);
+    void fn_8001BB1C();
+
+    if (arg0 != NULL) {
+        fn_80022A28(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
+}
+
 s32 fn_8002F1D8(void) {
     return 0xCC;
 }
