@@ -59,3 +59,7 @@ void fn_8039AE54(void) {
     fn_802158B4();
 }
 
+void fn_8039B1F8(void) {
+
+}
+
