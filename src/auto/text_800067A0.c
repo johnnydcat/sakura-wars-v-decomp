@@ -33,6 +33,11 @@ s32 fn_800078C4(void) {
     return fn_80007824() > 0;
 }
 
+s32 fn_800081A4(void) {
+    s32 fn_800160C8();
+    return (fn_800160C8() - 0x44C) == 0;
+}
+
 s32 fn_800085EC(s32 arg0) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
