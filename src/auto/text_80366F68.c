@@ -1698,6 +1698,40 @@ one:
  return 0;
 }
 
+s32 fn_8037BC18(void *arg0) {
+    typedef struct { s32 a, b, c; } Cmd12;
+    extern Cmd12 lbl_80439560;
+    extern Cmd12 lbl_8043956C;
+    s32 fn_8037A984(void *, void *, s32, s32, s32, s32);
+    Cmd12 cmd1;
+    Cmd12 cmd2;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x38)) {
+    case 0:
+        goto state0;
+    case 1:
+        goto state1;
+    case 2:
+        return 1;
+    default:
+        return fn_8037AA3C(arg0, 1);
+    }
+state0:
+    M2C_FIELD(arg0, s32 *, 0x38)++;
+    cmd1 = lbl_80439560;
+    if (fn_8037A984(arg0, &cmd1, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x54)) == 0) {
+        return fn_8037AA3C(arg0, 3);
+    }
+    return 0;
+state1:
+    M2C_FIELD(arg0, s32 *, 0x38) = 2;
+    cmd2 = lbl_8043956C;
+    if (fn_8037A984(arg0, &cmd2, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x54)) == 0) {
+        return fn_8037AA3C(arg0, 3);
+    }
+    return 0;
+}
+
 #pragma dont_inline off
 s32 fn_8037BF84(void) {
     extern s32 lbl_80570A80;
