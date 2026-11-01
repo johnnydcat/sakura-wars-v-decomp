@@ -123,3 +123,7 @@ void fn_801ADFA8(void) {
 
 }
 
+void fn_801ADFAC(void) {
+
+}
+
