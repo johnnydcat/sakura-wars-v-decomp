@@ -414,6 +414,17 @@ M2C_UNK fn_802305E0(s32 arg0) {
     fn_80230618(arg0);
     fn_802371E8();
 }
+
+M2C_UNK fn_80230BA8(s32 arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    void fn_80230BE0(s32);
+
+    fn_802371E4();
+    fn_80230BE0(arg0);
+    fn_802371E8();
+}
+
 #pragma dont_inline off
 
 void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
