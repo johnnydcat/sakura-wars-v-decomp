@@ -1,6 +1,11 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    s32 a;
+    s32 b;
+} Pair_80570BD0;
+
 void fn_80387F70(void) {
 
 }
