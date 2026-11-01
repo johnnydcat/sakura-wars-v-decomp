@@ -395,6 +395,11 @@ void fn_803A1454(void) {
 
 }
 
+void fn_803A15F8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
 s32 fn_803A1930(void) {
     extern s32 lbl_80570C20;
     return lbl_80570C20;
