@@ -57,6 +57,10 @@ void fn_802247DC(void) {
     fn_80224590();
 }
 
+void fn_80224880(void) {
+    __sync();
+}
+
 s32 gdev_cc_shutdown(void) {
     return 0;
 }
@@ -161,6 +165,18 @@ s32 TRKInitializeSerialHandler(void) {
 }
 
 s32 fn_80225DF0(void) {
+    return 0;
+}
+
+s32 TRKTargetContinue(void) {
+    M2C_UNK ReserveEXI2Port();
+    M2C_UNK TRKSwapAndGo();
+    M2C_UNK TRKTargetSetStopped(M2C_UNK);
+    M2C_UNK UnreserveEXI2Port();
+    TRKTargetSetStopped(0);
+    UnreserveEXI2Port();
+    TRKSwapAndGo();
+    ReserveEXI2Port();
     return 0;
 }
 
