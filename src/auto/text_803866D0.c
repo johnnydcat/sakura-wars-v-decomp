@@ -12,7 +12,7 @@ typedef struct {
     u8 reserved[2];
     void *overflow_arg_area;
     void *reg_save_area;
-} M2C_VA_LIST;
+} M2C_VA_LIST[1];
 
 void fn_803866D0(void *arg0) {
     M2C_UNK fn_803171F0(f32 *);
@@ -2067,6 +2067,14 @@ s32 fn_803ABC80(void) {
 
 s32 fn_803ABC88(void) {
     return 0;
+}
+
+void fn_803AC664(s32 arg0, s32 arg1, ...) {
+    M2C_UNK fn_803AC6F0(s32, s32, void *);
+    M2C_VA_LIST ap;
+
+    __va_start(&ap);
+    fn_803AC6F0(arg0, arg1, &ap);
 }
 
 void *fn_803AD01C(void *arg0, s32 arg1) {
