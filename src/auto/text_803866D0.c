@@ -753,6 +753,11 @@ void fn_803A1354(void) {
 
 }
 
+void fn_803A1358(M2C_UNK arg0) {
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    fn_8039EBF0(arg0, 0x50);
+}
+
 void fn_803A1454(void) {
 
 }
