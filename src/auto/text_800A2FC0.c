@@ -444,6 +444,11 @@ s32 fn_800B1950(void) {
     return 0;
 }
 
+void fn_800B19A8(void *arg0) {
+    M2C_UNK fn_800B3520(void *, s32);
+    fn_800B3520(arg0, 2);
+}
+
 void fn_800B3514(void) {
 
 }
