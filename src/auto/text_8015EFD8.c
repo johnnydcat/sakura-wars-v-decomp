@@ -51,6 +51,23 @@ void *fn_8015FBE0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_801610A8(void *arg0) {
+    extern void *lbl_8056FFBC;
+    s32 var_r3;
+    void *temp_r5;
+
+    if (((s32) M2C_FIELD(lbl_8056FFBC, s32 *, 0x68) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x48) == 2)) {
+        temp_r5 = M2C_FIELD(arg0, void **, 0x194);
+        if ((temp_r5 != NULL) && (M2C_FIELD(arg0, s32 *, 4) & 2)) {
+            var_r3 = 0xFF646464;
+            if ((s32) M2C_FIELD(lbl_8056FFBC, s32 *, 0x2F84) != 0) {
+                var_r3 = -1;
+            }
+            M2C_FIELD(temp_r5, s32 *, 0x74) = var_r3;
+        }
+    }
+}
+
 void fn_801610FC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1A0) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1A4) = arg2;
