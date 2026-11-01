@@ -482,6 +482,10 @@ s32 fn_803827A4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x68) & 1;
 }
 
+s32 fn_803827B0(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x68) & 0x10;
+}
+
 void fn_803827BC(void *arg0) {
     M2C_UNK fn_80354340(s32);
     fn_80354340(M2C_FIELD(arg0, s32 *, 0x54));
