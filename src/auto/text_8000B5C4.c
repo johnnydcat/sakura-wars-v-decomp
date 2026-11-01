@@ -2146,6 +2146,18 @@ void fn_8002C360(void) {
 
 }
 
+#pragma dont_inline on
+void *fn_8002C364(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern M2C_UNK lbl_803E55E0[16];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E55E0;
+    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) | 0x40);
+    return arg0;
+}
+#pragma dont_inline off
+
 void fn_8002C404(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_8002C364(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
@@ -4679,15 +4691,13 @@ void fn_8005A140(void *arg0, void *arg1) {
     u32 raw;
     s32 type;
 
-    if ((M2C_FIELD(arg0, u32 *, 0) & 0x10000000) == 0) {
-        return;
+    if ((M2C_FIELD(arg0, u32 *, 0) & 0x10000000) != 0) {
+        if ((M2C_FIELD(arg0, u32 *, 0) & 1) == 0) {
+            raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x10);
+            type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+            fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
+        }
     }
-    if ((M2C_FIELD(arg0, u32 *, 0) & 1) != 0) {
-        return;
-    }
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x10);
-    type = ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw >> 24) | (raw << 24);
-    fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
 }
 
 #pragma dont_inline off
@@ -4810,15 +4820,13 @@ void fn_8005BCC4(void *arg0, void *arg1) {
     u32 raw;
     s32 type;
 
-    if ((M2C_FIELD(arg0, u32 *, 0) & 0x10000000) == 0) {
-        return;
+    if ((M2C_FIELD(arg0, u32 *, 0) & 0x10000000) != 0) {
+        if ((M2C_FIELD(arg0, u32 *, 0) & 2) == 0) {
+            raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x20);
+            type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+            fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
+        }
     }
-    if ((M2C_FIELD(arg0, u32 *, 0) & 2) != 0) {
-        return;
-    }
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x20);
-    type = ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw >> 24) | (raw << 24);
-    fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
 }
 
 void fn_8005C068(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
