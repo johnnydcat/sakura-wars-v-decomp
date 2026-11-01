@@ -2321,6 +2321,12 @@ s32 fn_80282748(s32 arg0, s32 arg1) {
     return arg1 - arg0;
 }
 
+M2C_UNK fn_80282750(void) {
+    extern s32 lbl_8048A020[];
+
+    return lbl_8048A020[0]++;
+}
+
 M2C_UNK fn_80282764(void) {
     extern s32 lbl_8048A020[];
 
