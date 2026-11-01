@@ -223,6 +223,11 @@ void fn_800F4764(s32 arg0) {
     fn_800F46D8(arg0 - 0x34);
 }
 
+void fn_800F6AA4(void) {
+    M2C_UNK fn_8039E1C8(M2C_UNK);
+    fn_8039E1C8(3);
+}
+
 s32 fn_800F6B98(void) {
     return 1;
 }
