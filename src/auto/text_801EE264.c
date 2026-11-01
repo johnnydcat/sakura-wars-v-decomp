@@ -21,7 +21,7 @@ typedef struct {
 } Variant;
 
 
-s32 fn_801F0184(s32 arg1, s32 arg2) {
+s32 fn_801F0184(s32 arg0, s32 arg1, s32 arg2) {
     return arg2 + ((arg1 + 1) * 0x64);
 }
 
