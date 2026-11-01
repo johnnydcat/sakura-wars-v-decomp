@@ -46,6 +46,11 @@ void fn_801E2990(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x88) = arg1;
 }
 
+void fn_801E29F0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_803A1010(s32, s32, s32);
+    fn_803A1010(arg1, arg0 + 0x60, arg0);
+}
+
 s32 fn_801E2A00(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x9C);
 }
