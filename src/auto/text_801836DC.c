@@ -144,3 +144,8 @@ void fn_801BCD00(void) {
     fn_801BF154();
 }
 
+void fn_801BD144(void) {
+    M2C_UNK fn_801C123C();
+    fn_801C123C();
+}
+
