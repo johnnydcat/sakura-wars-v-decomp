@@ -448,12 +448,10 @@ void fn_80396D54(void) {
 
 u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 mid;
-    u16 *tbl;
 
-    tbl = arg0;
     while (arg2 - arg1 > 1) {
         mid = (arg1 + arg2) >> 1;
-        if (arg3 >= tbl[(arg1 + arg2) >> 1]) {
+        if (arg3 >= arg0[(arg1 + arg2) >> 1]) {
             arg1 = mid;
         }
         if (arg3 < arg0[mid]) {
@@ -1063,12 +1061,14 @@ void fn_803A0058(void) {
 }
 #pragma dont_inline off
 
+#pragma dont_inline on
 void fn_803A0070(void) {
     extern s32 lbl_8056EB50[4];
 
     lbl_8056EB50[0] = 0;
     lbl_8056EB50[1] = 0;
 }
+#pragma dont_inline off
 
 void fn_803A0484(void) {
 
@@ -1091,6 +1091,20 @@ void fn_803A0488(void) {
 
 void fn_803A04C4(void) {
 
+}
+
+void fn_803A04C8(void) {
+    void fn_803A1350();
+    void fn_803A1354();
+
+    fn_803A0070();
+    fn_80383F70();
+    fn_8038ED64();
+    fn_803A1350();
+    fn_803A1354();
+    fn_8039B290();
+    fn_803A0020();
+    fn_8039AB58();
 }
 
 void fn_803A0504(s32 arg0) {
