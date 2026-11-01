@@ -1039,6 +1039,19 @@ void fn_800124F4(s32 *arg0) {
     *arg0 = 0;
 }
 
+s32 fn_80012500(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_802A6B00(s32);
+
+    if (arg0 != 0) {
+        fn_802A6B00(arg0);
+        if (arg1 > 0) {
+            fn_8000D810((void *) arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80012C90(void) {
 
 }
