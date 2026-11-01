@@ -175,3 +175,8 @@ void fn_801C6048(void) {
     fn_801C3E70();
 }
 
+s32 fn_801CD5D4(void) {
+    extern s32 lbl_8056F528;
+    return lbl_8056F528;
+}
+
