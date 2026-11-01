@@ -60,3 +60,7 @@ void fn_8010420C(void) {
 
 }
 
+void fn_80104210(void) {
+
+}
+
