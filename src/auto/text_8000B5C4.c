@@ -1843,6 +1843,16 @@ void fn_80043800(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x30) = (f32) lbl_80571338;
 }
 
+void fn_800438BC(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_8004380C(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x50);
+    if (ptr != NULL) {
+        fn_8004380C(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_8004391C(void) {
     return 0x16;
 }
