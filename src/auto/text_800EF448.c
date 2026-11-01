@@ -1986,6 +1986,15 @@ void *fn_8010FD18(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80110E58(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801C8284();
+
+    if (arg1 == 0xA) {
+        return 0;
+    }
+    return fn_801C8284();
+}
+
 void fn_80111024(s32 arg0) {
     M2C_UNK fn_80110ED0(s32);
     fn_80110ED0(arg0 - 0x34);
