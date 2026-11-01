@@ -717,6 +717,10 @@ s32 fn_80281114(void) {
     return 0;
 }
 
+void fn_8028157C(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+}
+
 void fn_80287CB4(void) {
 
 }
