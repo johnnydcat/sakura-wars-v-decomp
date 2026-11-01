@@ -1689,6 +1689,10 @@ void fn_8012DDE8(s32 arg0) {
     fn_8012DD5C(arg0 - 0x34);
 }
 
+s32 fn_8012E640(s32 arg0, s32 arg1) {
+    return arg0 + (arg1 * 0x1C) + 0x4CC;
+}
+
 void fn_8013006C(s32 arg0) {
     M2C_UNK fn_8012FF88(s32);
     fn_8012FF88(arg0 - 0x34);
