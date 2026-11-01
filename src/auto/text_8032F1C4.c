@@ -84,6 +84,13 @@ u8 fn_80331710(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 *, 0x16);
 }
 
+s32 fn_80331720(void *arg0) {
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x14);
+    return M2C_FIELD(temp_r4, u8 *, 0x14) - M2C_FIELD(temp_r4, u8 *, 0x16);
+}
+
 u8 fn_80331760(void *arg0) {
     return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 8), u8 *, 1);
 }
