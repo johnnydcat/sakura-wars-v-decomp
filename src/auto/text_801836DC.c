@@ -1421,6 +1421,21 @@ void fn_801BA644(void) {
 
 }
 
+M2C_UNK fn_801BAF00(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != 0) {
+        fn_8019A2F0((char *) arg0 + 0x34, 0);
+        fn_80017824((void *) arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884((void *) arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_801BAF68(s32 arg0, s32 arg1) {
     M2C_UNK fn_801BAF00(s32, s32);
     fn_801BAF00(arg0 - 0x34, arg1);
