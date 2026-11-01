@@ -1470,6 +1470,17 @@ s32 fn_80253358(s32 *arg0) {
     return *arg0;
 }
 
+s32 fn_80253370(void *arg0) {
+    s32 fn_802533D8();
+    s32 var_r3;
+
+    var_r3 = fn_802533D8();
+    if (((s32) M2C_FIELD(arg0, s32 *, 0x63C) == 1) && ((s32) M2C_FIELD(arg0, s32 *, 0x640) == 1) && ((u32) (M2C_FIELD(arg0, s32 *, 0x64C) - 2) <= 1U) && ((var_r3 == 1) || (var_r3 == 3))) {
+        var_r3 = 2;
+    }
+    return var_r3;
+}
+
 void fn_8025449C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x7C) = arg1;
 }
