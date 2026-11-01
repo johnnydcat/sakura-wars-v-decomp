@@ -2157,6 +2157,12 @@ void *fn_8011458C(s32 arg0) {
     return temp_r3;
 }
 
+s32 fn_80114858(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
+    fn_8037EDD0(arg1, arg0 + 0x4CC, 4);
+    return 4;
+}
+
 void fn_80114900(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4CC) = arg1;
 }
