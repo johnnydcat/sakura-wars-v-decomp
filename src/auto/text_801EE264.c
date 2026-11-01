@@ -10,6 +10,10 @@ void fn_801F1B7C(void *arg0) {
     fn_801E42BC(M2C_FIELD(arg0, s32 *, 0x6C));
 }
 
+s32 fn_801F4FE8(void *arg0, s32 arg1) {
+    return M2C_FIELD(arg0, s32 *, 0xA8) & (1 << arg1);
+}
+
 s32 fn_801F50DC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x74);
 }
