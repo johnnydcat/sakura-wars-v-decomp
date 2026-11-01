@@ -1339,9 +1339,9 @@ void fn_800FAA58(s32 arg0) {
     fn_800FA94C(arg0 - 0x34);
 }
 
-void fn_800FAA60(s32 arg0) {
-    M2C_UNK fn_800FA9BC(s32);
-    fn_800FA9BC(arg0 - 0x34);
+void fn_800FAA60(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800FA9BC(s32, s32);
+    fn_800FA9BC(arg0 - 0x34, arg1);
 }
 
 void fn_800FAA68(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
