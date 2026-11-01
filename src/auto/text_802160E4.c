@@ -957,6 +957,12 @@ void fn_802498DC(void) {
 
 }
 
+void fn_80249918(void *arg0, s32 arg1, void *arg2) {
+    M2C_UNK strcpy(void *, void *);
+
+    strcpy(arg0, arg2);
+}
+
 void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8021C474(s32, s32, s32);
 
