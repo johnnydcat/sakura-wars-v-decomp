@@ -705,6 +705,12 @@ void fn_802559B0(void) {
     fn_80257BE8(0);
 }
 
+void fn_80256B18(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0xCF4) = 0x400;
+    M2C_FIELD(arg0, s32 *, 0xCF8) = 0x400;
+    M2C_FIELD(arg0, s32 *, 0xCF0) = 0x400;
+}
+
 void fn_80257B20(void) {
 
 }
