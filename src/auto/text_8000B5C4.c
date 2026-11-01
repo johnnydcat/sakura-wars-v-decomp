@@ -678,6 +678,14 @@ s32 fn_800193A4(void) {
     return 0;
 }
 
+s32 fn_80019FEC(void) {
+    extern void *lbl_8056FD88;
+    if ((void *) lbl_8056FD88 != NULL) {
+        return M2C_FIELD(lbl_8056FD88, s32 *, 4);
+    }
+    return 0;
+}
+
 void fn_8001AEA4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x7C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
