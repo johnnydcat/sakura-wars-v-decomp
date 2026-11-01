@@ -430,13 +430,13 @@ void fn_8036E4CC(void) {
 
 s32 fn_8036E624(s32 arg0) {
     M2C_UNK fn_80392710(s32, s32);
-    M2C_UNK fn_80392844(s32);
+    M2C_UNK fn_80392844(s32, s32);
     extern s32 lbl_80570A00;
 
     if (lbl_80570A00 == 0) {
         fn_80392710(arg0, arg0);
     } else {
-        fn_80392844(lbl_80570A00);
+        fn_80392844(lbl_80570A00, arg0);
     }
     return 1;
 }
