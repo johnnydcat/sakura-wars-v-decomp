@@ -1309,6 +1309,21 @@ s32 fn_80017C3C(void) {
     return lbl_8056FD64;
 }
 
+void fn_8001895C(void *arg0) {
+    M2C_UNK fn_80018F30();
+    M2C_UNK fn_8001906C(void *, u8);
+    M2C_UNK fn_8031B910();
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x2F68) != 0) {
+        fn_80018F30();
+        fn_8031B910();
+        return;
+    }
+    if (((s32) M2C_FIELD(arg0, s32 *, 0x2F90) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x2F74) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x2F70) != 0)) {
+        fn_80018F30();
+        fn_8001906C(arg0, M2C_FIELD(arg0, u8 *, 0x2F80));
+    }
+}
+
 s32 fn_80018AC8(void) {
     return 0;
 }
