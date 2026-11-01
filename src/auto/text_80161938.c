@@ -177,7 +177,7 @@ s32 fn_80167254(void *arg0) {
 }
 
 void fn_801682CC(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801668F4(void *, s32);
+    void *fn_801668F4(void *, s32);
     fn_801668F4((void *) (arg0 - 0x34), arg1);
 }
 
