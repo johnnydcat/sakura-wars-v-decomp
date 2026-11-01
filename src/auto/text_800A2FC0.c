@@ -17,3 +17,7 @@ void fn_800B6B1C(void) {
 
 }
 
+void fn_800B7358(void) {
+
+}
+
