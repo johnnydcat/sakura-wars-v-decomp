@@ -289,6 +289,10 @@ void fn_8035E7B4(void) {
 
 }
 
+void fn_8035E8CC(void *arg0, s32 *arg1) {
+    *arg1 = M2C_FIELD(arg0, s32 *, 0xF0);
+}
+
 s32 fn_8035E8D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xF0);
 }
