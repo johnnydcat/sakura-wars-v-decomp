@@ -32,3 +32,7 @@ void fn_8035BE30(void) {
 
 }
 
+void fn_8035C260(void) {
+
+}
+
