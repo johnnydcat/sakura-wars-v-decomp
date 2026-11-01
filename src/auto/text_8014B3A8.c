@@ -1,5 +1,6 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
 
 typedef struct {
     u8 unk00[4];
@@ -32,6 +33,33 @@ s32 fn_8014B7F0(void *arg0) {
     }
     return fn_8000FC40(v);
 }
+
+void fn_8014BD4C(void *arg0) {
+    s32 off;
+    s32 i;
+    void *p;
+
+    for (i = 0, off = 0; i < M2C_FIELD(arg0, s32 *, 0x5C); i++, off += 4) {
+        p = M2C_FIELD((u8 *) M2C_FIELD(arg0, void **, 0x58) + off, void **, 0);
+        M2C_FIELD(p, s32 *, 0xA4) = M2C_FIELD(p, s32 *, 0xA4) | 1;
+    }
+}
+
+s32 fn_8014BF38(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4, M2C_UNK arg5, M2C_UNK arg6, M2C_UNK arg7) {
+    M2C_UNK fn_8000ED4C(M2C_UNK *);
+    M2C_UNK fn_8021AC84(M2C_UNK *, s32 *);
+    M2C_UNK sp78;
+    s32 sp68[3];
+
+    sp68[0] = 0x02000000;
+    sp68[1] = (s32) &arg2;
+    sp68[2] = (s32) &arg0;
+    fn_8021AC84(&sp78, sp68);
+    fn_8000ED4C(&sp78);
+    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) | 0x40000000;
+    return 0;
+}
+
 #pragma dont_inline off
 
 void fn_8014C318(s32 arg0) {
@@ -147,16 +175,18 @@ void *fn_8014F2FC(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_80150E50(void *arg0) {
+s32 fn_80150E50(Obj50E50 *arg0) {
     s32 fn_8014B7F0(void *);
+    s32 v;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+    if (arg0->unk04 & 0x40000000) {
         return (s32) arg0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 3) {
+    v = arg0->unk4C;
+    if (v == 3) {
         return (s32) arg0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 1) {
+    if (arg0->unk4C == 1) {
         return (s32) arg0;
     }
     return fn_8014B7F0(arg0);
@@ -209,6 +239,19 @@ void fn_801515D4(void *arg0) {
         temp_r3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x58), void **, 0x30);
         M2C_FIELD(temp_r3, s32 *, 0xA4) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xA4) | 1);
     }
+}
+
+void fn_8015189C(void *arg0) {
+    M2C_UNK fn_80165394(void *, s32, f32, s32, s32, f32);
+    extern f32 lbl_80572F68;
+    f32 f;
+
+    if (M2C_FIELD(arg0, s32 *, 0x1A8) != 1) {
+        return;
+    }
+    f = lbl_80572F68;
+    M2C_FIELD(arg0, s32 *, 0x1A8) = 0;
+    fn_80165394(M2C_FIELD(arg0, void ***, 0x60)[2], 5, f, 1, -1, f);
 }
 
 void fn_80153518(void) {
