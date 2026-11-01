@@ -57,6 +57,12 @@ void fn_80099B90(s32 arg0) {
     fn_800A41F4(fn_800A6B60(), arg0);
 }
 
+s32 fn_80099BC4(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8037EEDC(s32, s32, s32);
+
+    fn_8037EEDC(arg1, 0, 0x24);
+}
+
 void fn_80099D68(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
