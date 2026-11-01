@@ -89,3 +89,7 @@ void fn_80022AC4(void) {
 
 }
 
+void fn_80022C3C(void) {
+
+}
+
