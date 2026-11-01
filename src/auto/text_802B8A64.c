@@ -565,6 +565,17 @@ void fn_802E5D64(void) {
     fn_802D5CB0();
 }
 
+s32 fn_802E7D6C(void) {
+    void *fn_802E0E18();
+    void *temp_r3;
+
+    temp_r3 = fn_802E0E18();
+    if ((temp_r3 != NULL) && (M2C_FIELD(temp_r3, u8 *, 0x81) & 0x40)) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_802EA38C(void) {
     M2C_UNK fn_802E2A78();
     M2C_UNK fn_802E4644();
