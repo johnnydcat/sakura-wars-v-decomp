@@ -1155,6 +1155,15 @@ void fn_800173B4(void) {
 
 }
 
+void fn_800173D4(void) {
+    extern s32 lbl_8056FD40;
+    extern s32 lbl_8056FD44;
+
+    if (lbl_8056FD44 == 0) {
+        lbl_8056FD40 = 1;
+    }
+}
+
 s32 fn_80017434(void) {
     extern s32 lbl_8056EC78;
     return lbl_8056EC78;
