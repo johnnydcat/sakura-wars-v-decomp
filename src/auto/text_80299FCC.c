@@ -171,7 +171,6 @@ u8 fn_8029D180(void *arg0) {
 }
 
 void fn_8029D190(s32 arg0) {
-    void fn_8029D140();
     fn_8029D140(arg0 - 0xB4);
 }
 #pragma dont_inline off
@@ -260,7 +259,7 @@ s32 fn_8029F080(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0xA8) + 0x38;
 }
 
-void fn_8029FDF0(void *arg0, s8 arg1) {
+void fn_8029FDF0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0xE9) = arg1;
 }
 
@@ -307,6 +306,12 @@ void fn_802A0990(void *arg0) {
     fn_80298A90();
     M2C_FIELD(arg0, s32 *, 0x284) = 0;
 }
+
+#pragma dont_inline on
+void fn_802A0D90(void *arg0, s8 arg1) {
+    fn_8029FDF0((char *)arg0 + 0x110, arg1);
+}
+#pragma dont_inline off
 
 void fn_802A0DB0(s32 arg0) {
     M2C_UNK fn_8029FE10(s32);
