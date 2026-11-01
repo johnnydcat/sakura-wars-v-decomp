@@ -2361,6 +2361,15 @@ void *fn_800ED068(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
+    s32 fn_800ED0C0(s32);
+    s32 fn_800ED670(s32, s32, void *);
+    s32 temp_r31;
+
+    temp_r31 = fn_800ED0C0(M2C_FIELD(arg2, s32 *, 8));
+    return temp_r31 == fn_800ED670(arg0, arg1, arg2);
+}
+
 s32 fn_800EE1A4(arg0)
 s32 arg0;
 {
