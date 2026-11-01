@@ -30,3 +30,7 @@ void fn_800BF2A4(void) {
     fn_800BF56C();
 }
 
+void fn_800BF474(void) {
+
+}
+
