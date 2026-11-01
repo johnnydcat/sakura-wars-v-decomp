@@ -374,9 +374,9 @@ void *fn_80010994(void *arg0, s32 arg1) {
 }
 
 M2C_UNK *fn_80010D10(void) {
-    extern M2C_UNK *lbl_8043B210;
+    extern M2C_UNK lbl_8043B210[24];
 
-    return lbl_8043B210;
+    return *(M2C_UNK **) lbl_8043B210;
 }
 
 s32 fn_80010EB0(void) {
