@@ -674,3 +674,10 @@ s32 fn_801CD5D4(void) {
     return lbl_8056F528;
 }
 
+f32 fn_801CE0E4(f32 farg0, f32 farg1) {
+    if (!(farg0 < farg1)) {
+        return farg1;
+    }
+    return farg0;
+}
+
