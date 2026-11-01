@@ -1986,6 +1986,16 @@ s32 fn_80045EC8(void) {
     return 0x1D;
 }
 
+void fn_800467A8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80046704(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x50);
+    if (ptr != NULL) {
+        fn_80046704(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_80046808(void) {
     return 0x17;
 }
