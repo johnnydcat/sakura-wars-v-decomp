@@ -169,6 +169,19 @@ s32 fn_8036AE20(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x114) != 0;
 }
 
+void fn_8036AEF4(void *arg0, u32 arg1) {
+    u32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, u32 *, 0x48);
+    M2C_FIELD(arg0, u32 *, 0xE0) = temp_r0;
+    M2C_FIELD(arg0, f32 *, 0xE4) = (f32) M2C_FIELD(arg0, f32 *, 0x4C);
+    M2C_FIELD(arg0, u32 *, 0x48) = arg1;
+    if (arg1 != temp_r0) {
+        M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+        M2C_FIELD(arg0, s32 *, 0xF8) = 1;
+    }
+}
+
 void fn_8036AF2C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
