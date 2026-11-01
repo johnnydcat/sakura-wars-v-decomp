@@ -7574,6 +7574,28 @@ void fn_8005C2E4(void *arg0, void *arg1) {
     fn_800230DC(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), type2);
 }
 
+f32 fn_8005C4BC(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 fn_800233F0(s32);
+    f32 fn_8039E128(f32);
+    void *obj;
+    u32 raw;
+    s32 type;
+    f32 diff;
+
+    obj = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(obj, u32 *, 0x18);
+    type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    diff = farg1 - farg0;
+    switch (type) {
+    case 0:
+    case 1:
+        return farg0 + diff * fn_800233F0(arg1);
+    case 2:
+    case 3:
+        return farg0 + fn_8039E128(diff);
+    }
+}
+
 void *fn_8005C608(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
