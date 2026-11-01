@@ -710,10 +710,12 @@ void fn_8039EBA4(void) {
     fn_8039E28C();
 }
 
+#pragma dont_inline on
 void fn_8039EBFC(void) {
     M2C_UNK memcpy();
     memcpy();
 }
+#pragma dont_inline off
 
 void fn_8039F0EC(void) {
 
@@ -782,6 +784,14 @@ void fn_8039FE50(void) {
 void fn_8039FE5C(void) {
     extern s32 lbl_80570BF0;
     lbl_80570BF0 = 0;
+}
+
+void fn_8039FE68(void) {
+    void fn_8039EBFC();
+    extern u8 lbl_8056EA30[48];
+    extern s32 lbl_803DB7A0[12];
+
+    fn_8039EBFC(lbl_8056EA30, lbl_803DB7A0, 0x30);
 }
 
 void fn_8039FE80(void) {
