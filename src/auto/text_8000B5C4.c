@@ -4789,6 +4789,25 @@ M2C_UNK fn_80047A64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_FIELD(arg0, f32 *, 0x3C) = lbl_805713D8;
     return (M2C_UNK) arg0;
 }
+
+#pragma dont_inline on
+M2C_UNK fn_80047AB4(void *arg0, s32 arg1) {
+    M2C_UNK fn_80022A28(void *, s32);
+    void fn_8001BB1C();
+    extern M2C_UNK lbl_803E61F8[16];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x4) = lbl_803E61F8;
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x08000000);
+        fn_80022A28(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+
 #pragma dont_inline off
 
 void fn_80047B24(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
