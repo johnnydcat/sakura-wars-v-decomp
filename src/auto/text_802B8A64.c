@@ -251,6 +251,13 @@ void *fn_802D2C30(void) {
     return &lbl_804AACD8;
 }
 
+void fn_802D33B0(void) {
+    void fn_802D33E0(s32, ...);
+    extern u8 lbl_8041A570[18];
+
+    fn_802D33E0((s32) lbl_8041A570);
+}
+
 s32 fn_802D33D0(void) {
     return 0;
 }
