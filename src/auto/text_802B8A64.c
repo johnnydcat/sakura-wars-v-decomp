@@ -501,6 +501,15 @@ void fn_802D9378(s8 arg0) {
     lbl_80570448 = arg0;
 }
 
+void fn_802D9520(void *arg0) {
+    M2C_UNK fn_802D6C00(u8);
+    M2C_UNK fn_802D6E30();
+    fn_802D6E30();
+    if ((s32) M2C_FIELD(arg0, s32 *, 0) == 0) {
+        fn_802D6C00(M2C_FIELD(arg0, u8 *, 0x10));
+    }
+}
+
 void fn_802D9820(s32 arg0) {
     M2C_UNK fn_802E1F6C(s32);
     fn_802E1F6C(arg0 + 8);
