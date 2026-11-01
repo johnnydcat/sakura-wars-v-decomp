@@ -56,6 +56,17 @@ void fn_80201174(void *arg0) {
     }
 }
 
+void fn_802011B4(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_8020088C(void *, s32);
+    void *obj;
+
+    obj = fn_8001787C(0x9C);
+    if (obj != NULL) {
+        fn_8020088C(obj, arg0);
+    }
+}
+
 void fn_80202258(void) {
     void fn_802020D4(void *);
     extern s32 lbl_80570040;
