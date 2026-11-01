@@ -23,3 +23,8 @@ void __OSDefaultPowerCallback(void) {
 
 }
 
+void fn_803579E0(void) {
+    M2C_UNK fn_803578B0();
+    fn_803578B0();
+}
+
