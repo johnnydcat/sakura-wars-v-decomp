@@ -47,11 +47,11 @@ void fn_8000BE78(void) {
     M2C_UNK fn_800D8064(s32, S *, s32, s32, s32, S *);
     extern S lbl_803DDC30;
     extern s32 lbl_8056FC30;
-    S sp8;
     S sp14;
+    S sp8;
 
     sp14 = lbl_803DDC30;
-    sp8 = lbl_803DDC30;
+    sp8 = sp14;
     fn_800D8064(lbl_8056FC30, &sp8, 0, sp14.y, sp14.x, &lbl_803DDC30);
 }
 
@@ -196,10 +196,9 @@ s32 fn_8000D810(void *arg0) {
     M2C_UNK fn_8037D388(s32, s32, s32);
     extern s32 lbl_8056FCA8;
 
-    if (arg0 == NULL) {
-        return 0;
+    if (arg0 != NULL) {
+        return fn_8037D388(lbl_8056FCA8, (s32) arg0, 0);
     }
-    return fn_8037D388(lbl_8056FCA8, (s32) arg0, 0);
 }
 #pragma dont_inline off
 
