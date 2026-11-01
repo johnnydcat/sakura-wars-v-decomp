@@ -2,7 +2,7 @@
 #include "common.h"
 
 s32 fn_802007B8(s32 arg0) {
-    M2C_UNK fn_8000ED4C(void *);
+    M2C_UNK fn_8000ED4C(void *, ...);
     extern char lbl_803C9060[];
     extern s32 lbl_8040A110[];
 
@@ -14,7 +14,7 @@ s32 fn_802007B8(s32 arg0) {
 }
 
 s32 fn_80200808(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8000ED4C(void *);
+    M2C_UNK fn_8000ED4C(void *, ...);
     extern char lbl_803C9060[];
     extern s32 lbl_803C9050[];
     s32 a;
