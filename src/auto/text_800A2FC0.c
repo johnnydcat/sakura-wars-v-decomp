@@ -326,6 +326,18 @@ void fn_800B84BC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
 }
 
+void fn_800B8900(void *arg0, void *arg1) {
+    void *temp_r5;
+
+    M2C_FIELD(arg1, s32 *, 0x12C) = 0;
+    M2C_FIELD(arg1, void **, 0x130) = (void *) M2C_FIELD(arg0, void **, 0x50);
+    temp_r5 = M2C_FIELD(arg0, void **, 0x50);
+    if (temp_r5 != NULL) {
+        M2C_FIELD(temp_r5, void **, 0x12C) = arg1;
+    }
+    M2C_FIELD(arg0, void **, 0x50) = arg1;
+}
+
 s32 fn_800B97B0(s32 arg0, s8 arg1) {
     return arg0 + (arg1 * 0x2C) + 0x34;
 }
