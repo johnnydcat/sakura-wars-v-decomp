@@ -1610,7 +1610,7 @@ void fn_801ADFB0(void) {
 }
 
 void fn_801AE02C(s32 arg0) {
-    M2C_UNK fn_801ADFB4(s32);
+    M2C_UNK fn_801ADFB4();
     fn_801ADFB4(arg0 - 0x34);
 }
 
