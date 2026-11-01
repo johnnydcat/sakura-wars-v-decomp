@@ -110,3 +110,7 @@ void fn_801AB02C(void) {
     fn_801AA2C8();
 }
 
+void fn_801ACB40(void) {
+
+}
+
