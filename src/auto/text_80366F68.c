@@ -1375,6 +1375,11 @@ s32 fn_803819B0(void) {
     return 1;
 }
 
+f32 fn_803819B8(s32 arg0, s32 arg1) {
+    f64 fn_8022458C(f32, f32);
+    return (f32) fn_8022458C((f32) arg0, (f32) arg1);
+}
+
 s32 fn_80381D14(void) {
     return 0;
 }
