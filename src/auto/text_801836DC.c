@@ -340,9 +340,9 @@ void fn_80190DE8(void) {
     fn_8019EF7C(M2C_FIELD(lbl_8056FFC8, s32 *, 0x64));
 }
 
-void fn_801913D8(s32 arg0) {
-    M2C_UNK fn_8019136C(s32);
-    fn_8019136C(arg0 - 0x34);
+void fn_801913D8(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8019136C(s32, s32);
+    fn_8019136C(arg0 - 0x34, arg1);
 }
 
 void fn_80191700(s32 arg0) {
