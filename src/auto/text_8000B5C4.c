@@ -1051,6 +1051,13 @@ void fn_80022E1C(void *arg0) {
     M2C_FIELD(temp_r3, u16 *, 0x58) = (u16) (M2C_FIELD(temp_r3, u16 *, 0x58) | 4);
 }
 
+s32 fn_80022E30(void *arg0) {
+    if (((s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x98) != 0) && (*M2C_FIELD(arg0, s32 **, 0xC) & 8)) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_80022E60(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) | 0x20);
 }
