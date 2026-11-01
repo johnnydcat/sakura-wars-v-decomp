@@ -615,6 +615,10 @@ void fn_80039774(void) {
     fn_80038CA8();
 }
 
+s32 fn_8003C928(void) {
+    return 0x67;
+}
+
 void fn_8003D178(void) {
     M2C_UNK fn_8003C850();
     fn_8003C850();
