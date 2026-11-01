@@ -18,6 +18,14 @@ void *fn_8007CCD8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8007D044(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
 void fn_8007E5E0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
