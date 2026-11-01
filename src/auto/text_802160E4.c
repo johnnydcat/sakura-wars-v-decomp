@@ -755,6 +755,10 @@ void fn_80289334(void) {
     fn_8028BB6C();
 }
 
+s32 fn_80289338(void) {
+    return 0;
+}
+
 void fn_80289340(void) {
     M2C_UNK fn_8028BAE4();
     fn_8028BAE4();
