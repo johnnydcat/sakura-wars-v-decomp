@@ -102,3 +102,7 @@ void fn_8035F67C(void) {
 
 }
 
+void fn_8035F680(void) {
+
+}
+
