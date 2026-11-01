@@ -25,3 +25,8 @@ void fn_800BD298(void) {
 
 }
 
+void fn_800BF2A4(void) {
+    M2C_UNK fn_800BF56C();
+    fn_800BF56C();
+}
+
