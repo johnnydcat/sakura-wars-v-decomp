@@ -471,3 +471,7 @@ void fn_8027F514(void) {
 
 }
 
+void fn_80280CB0(void) {
+
+}
+
