@@ -687,6 +687,13 @@ void fn_8037C460(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 0x14) = arg1;
 }
 
+void fn_8037CE98(void) {
+    extern u8 lbl_80510680[16];
+    M2C_UNK fn_80351990(s32);
+
+    fn_80351990((s32) &lbl_80510680);
+}
+
 void fn_8037CF54(s32 arg0) {
     extern s32 lbl_80570A88;
     lbl_80570A88 = arg0;
