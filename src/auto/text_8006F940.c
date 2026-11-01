@@ -1,6 +1,19 @@
 /* Functions from 0x8006F940 to 0x80070C78, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma dont_inline on
+M2C_UNK fn_8006FA7C(void *arg0) {
+    void fn_8006FB40(s32, void *);
+
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    M2C_FIELD(arg0, s32 *, 0xB0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xB4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
+    fn_8006FB40((s32) arg0, (char *) arg0 + 0x9C);
+}
+#pragma dont_inline off
+
 void fn_8006FB40(s32 arg0, void *arg1) {
     M2C_FIELD(arg1, s32 *, 0) = 0;
     M2C_FIELD(arg1, s32 *, 4) = 0;
