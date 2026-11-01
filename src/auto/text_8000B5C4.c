@@ -3710,6 +3710,23 @@ f32 fn_80053ED4(f32 farg0, f32 farg1, f32 farg2) {
     return farg0;
 }
 
+void fn_80053EF4(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8039E270();
+    M2C_UNK fn_8039E28C();
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x10), s32 *, 0x18);
+    if (temp_r0 == 1) {
+        fn_8039E270(arg1, M2C_FIELD(arg0, s32 *, 0x20));
+        return;
+    }
+    if (temp_r0 == 2) {
+        fn_8039E270(arg1, arg2);
+        return;
+    }
+    fn_8039E28C(arg1);
+}
+
 void fn_80054440(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80054334(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
