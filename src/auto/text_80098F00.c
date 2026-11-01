@@ -29,6 +29,15 @@ void fn_800991B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+void *fn_800991C0(void *arg0, s32 arg1) {
+    void fn_8000D810(void);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810();
+    }
+    return arg0;
+}
+
 void fn_80099200(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80099BC4();
     M2C_FIELD(arg0, s32 *, 0) = arg1;
