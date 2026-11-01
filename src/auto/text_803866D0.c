@@ -2168,14 +2168,16 @@ s32 fn_803AA9C0(void) {
     return 0x5BFFC0;
 }
 
+typedef struct { s32 x; s32 y; } SwPair;
+
 #pragma use_lmw_stmw on
 M2C_UNK fn_803AA9CC(void *arg0) {
-    u32 i;
     s32 off;
+    u32 i;
     u32 j;
     s32 a[2];
-    s32 sw[2];
     s32 sw2[2];
+    s32 sw[2];
     s32 c[2];
     struct {
         s32 u0;
@@ -2189,7 +2191,7 @@ M2C_UNK fn_803AA9CC(void *arg0) {
         s32 u20[3];
         u8 u2C[0x34];
         s32 u60;
-        u8 rest[0x278];
+        u8 rest[0x290];
     } ctx;
     s32 base;
     u32 kind;
@@ -2211,7 +2213,7 @@ M2C_UNK fn_803AA9CC(void *arg0) {
 
     base = ((s32 (*)(void))fn_803A27C0)();
     kind = *(u32 *)arg0 >> 28;
-    for (i = 0, off = 0; i < *(s16 *)((u8 *)arg0 + 4); i++, off += 0x60) {
+    for (i = 0, off = 0; i < *(s16 *)((u8 *)arg0 + 4); off += 0x60, i++) {
         set = *(u8 **)((u8 *)arg0 + 0xC) + off;
         grp = set + 0x20;
         for (j = 0; j < 3; j++, grp += 8) {
