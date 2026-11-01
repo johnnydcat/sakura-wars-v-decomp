@@ -78,6 +78,10 @@ void fn_8016F948(void *arg0, s32 arg1, f32 farg0) {
     fn_8016FDC8();
 }
 
+void fn_801741D8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xDFFFFFFF);
+}
+
 void fn_80174280(void) {
     M2C_UNK fn_80170408();
     fn_80170408();
