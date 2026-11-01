@@ -558,6 +558,16 @@ void fn_803A580C(void) {
 
 }
 
+s32 fn_803A8CBC(void *arg0) {
+    s32 var_r0;
+
+    var_r0 = 0x9000;
+    if (arg0 != NULL) {
+        var_r0 = M2C_FIELD(arg0, s32 *, 0xC);
+    }
+    return var_r0;
+}
+
 s32 fn_803A9750(s32 arg0, s32 arg1) {
     return arg0 - arg1;
 }
