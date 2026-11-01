@@ -2003,6 +2003,18 @@ s32 fn_80029C5C(void) {
     return 0x26B;
 }
 
+#pragma dont_inline on
+M2C_UNK fn_8002A31C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern M2C_UNK lbl_803E5460[16];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E5460;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+
 void fn_8002A3B8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_8002A31C(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
