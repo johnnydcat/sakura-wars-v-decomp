@@ -80,6 +80,13 @@ void fn_801E2A58(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
 }
 
+s32 fn_801E4294(void *arg0) {
+    if (((s32) M2C_FIELD(arg0, s32 *, 0) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 4) != 0)) {
+        return 1;
+    }
+    return 0;
+}
+
 s32 fn_801E6178(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x494);
 }
