@@ -148,6 +148,13 @@ s32 fn_801E4294(void *arg0) {
     return 0;
 }
 
+#pragma dont_inline on
+s32 fn_801E5A64(void *arg0) {
+    M2C_UNK fn_801E9438(void *, s32);
+    return fn_801E9438(arg0, 8);
+}
+#pragma dont_inline off
+
 s32 fn_801E6178(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x494);
 }
