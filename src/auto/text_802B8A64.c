@@ -797,6 +797,14 @@ s32 fn_8030A080(void) {
     return FatalFunc_80570548 != 0;
 }
 
+s32 fn_8030A0A0() {
+    extern s32 FatalFunc_80570548;
+
+    if (FatalFunc_80570548 != 0) {
+        ((void (*)(void)) FatalFunc_80570548)();
+    }
+}
+
 s32 fn_8030BA40(s32 arg0) {
     extern s32 lbl_80570568;
     lbl_80570568 = arg0;
