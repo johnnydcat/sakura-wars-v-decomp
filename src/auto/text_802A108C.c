@@ -55,6 +55,17 @@ void fn_802A2610(void *arg0) {
     fn_802A3670(M2C_FIELD(arg0, s32 *, 4));
 }
 
+void fn_802A2620(arg0, arg1)
+void *arg0;
+s32 arg1;
+{
+    M2C_UNK fn_802A3920(void *, s32, s32);
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void **, 4);
+    fn_802A3920(temp_r3, M2C_FIELD(temp_r3, s32 *, 0x34), arg1);
+}
+
 void fn_802A2630(void *arg0) {
     M2C_UNK fn_802A2CE0(s32);
     fn_802A2CE0(M2C_FIELD(arg0, s32 *, 4));
