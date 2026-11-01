@@ -877,6 +877,13 @@ void fn_801C6014(void *arg0) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 8) = 0;
 }
 
+void fn_801C602C(void *arg0) {
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x54);
+    M2C_FIELD(temp_r4, s32 *, 0x18) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x18) & 0xF10F7FFF);
+}
+
 void fn_801C6048(void) {
     M2C_UNK fn_801C3E70();
     fn_801C3E70();
