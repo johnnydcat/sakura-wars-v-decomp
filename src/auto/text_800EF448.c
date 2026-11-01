@@ -5059,9 +5059,9 @@ void *fn_80119B14(void *arg0) {
     return arg0;
 }
 
-void fn_80119D88(s32 arg0) {
-    M2C_UNK fn_80119C30(s32);
-    fn_80119C30(arg0 - 0x34);
+void fn_80119D88(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80119C30(void *, s32);
+    fn_80119C30((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_80119D90(s32 arg0) {
