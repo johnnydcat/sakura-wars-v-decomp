@@ -36,10 +36,14 @@ void fn_80155180(void *arg0) {
     void fn_801552CC(void *);
     s32 fn_801C113C(s32);
     s32 temp;
+    s32 flag;
 
     temp = M2C_FIELD(arg0, s32 *, 0x48);
-    if ((temp != 0) && !(fn_801C113C(temp) - 1)) {
-        fn_801552CC(arg0);
+    if (temp != 0) {
+        flag = (fn_801C113C(temp) - 1) == 0;
+        if (flag) {
+            fn_801552CC(arg0);
+        }
     }
 }
 
