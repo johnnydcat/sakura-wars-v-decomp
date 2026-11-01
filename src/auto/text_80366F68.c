@@ -243,6 +243,11 @@ void fn_8036FCFC(void) {
 
 }
 
+void fn_8036FDD4(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, s32 *, 0x74) = 1;
+    M2C_FIELD(arg0, f32 *, 0x6C) = farg0;
+}
+
 void fn_8036FEC8(s32 arg0) {
     M2C_UNK fn_80398004(s32);
     fn_80398004(arg0 + 0x3C);
