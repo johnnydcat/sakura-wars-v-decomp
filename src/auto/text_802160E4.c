@@ -371,6 +371,16 @@ void fn_8022FEF4(void *arg0, s32 arg1, s32 arg2) {
     fn_802371E8();
 }
 
+void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    void fn_80230F34(void *, s32, s32);
+
+    fn_802371E4();
+    fn_80230F34(arg0, arg1, arg2);
+    fn_802371E8();
+}
+
 void fn_80233568(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, s16 *, 0x28) = (s16) M2C_FIELD(arg1, s16 *, 0);
     M2C_FIELD(arg0, s16 *, 0x2A) = (s16) M2C_FIELD(arg2, s16 *, 0);
