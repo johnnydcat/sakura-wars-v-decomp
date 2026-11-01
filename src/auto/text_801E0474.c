@@ -53,6 +53,16 @@ void fn_801E1488(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xE8) = (s32) (M2C_FIELD(arg0, s32 *, 0xE8) & 0xFFFFFFFD);
 }
 
+s32 fn_801E2234(void *arg0) {
+    s32 temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, s32 *, 0xE8);
+    if ((temp_r3 & 0x10) && (temp_r3 & 4) && !(temp_r3 & 0x20)) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_801E2980(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x74) = arg1;
     M2C_FIELD(arg0, s32 *, 0x70) = 1;
