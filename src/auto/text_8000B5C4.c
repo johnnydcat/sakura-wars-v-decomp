@@ -1241,6 +1241,17 @@ s32 fn_8001745C(void) {
     return lbl_8056FD44;
 }
 
+void fn_8001748C(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_800174FC(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4C);
+    if (temp_r3 != 0) {
+        fn_800174FC(temp_r3, arg0);
+    }
+}
+
 void fn_800174CC(void) {
     extern void *lbl_8056FD50;
     if ((void *) lbl_8056FD50 != NULL) {
@@ -2096,6 +2107,14 @@ f32 fn_8002EAE4(f32 farg0, f32 farg1) {
 
 s32 fn_8002F1D8(void) {
     return 0xCC;
+}
+
+void fn_8002F57C(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
 }
 
 #pragma dont_inline on
