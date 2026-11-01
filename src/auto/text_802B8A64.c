@@ -1219,6 +1219,11 @@ s32 fn_80313630(s32 arg0) {
     return old;
 }
 
+void fn_80314430(s32 arg0) {
+    extern void *__GXData;
+    ((struct { u8 pad[0x23C]; u32 a : 23; u32 b : 2; u32 c : 7; } *)__GXData)->b = arg0;
+}
+
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     M2C_FIELD(arg0, f32 *, 0x10) = farg0;
     M2C_FIELD(arg0, f32 *, 0x14) = farg1;
