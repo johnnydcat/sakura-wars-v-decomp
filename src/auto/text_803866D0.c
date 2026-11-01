@@ -223,6 +223,11 @@ void fn_8039F200(void) {
 
 }
 
+void fn_8039F204(void) {
+    extern s32 lbl_80570BE0;
+    lbl_80570BE0 = 0;
+}
+
 void fn_8039F210(void) {
     extern s32 lbl_80570BE0;
     lbl_80570BE0 = 1;
@@ -267,6 +272,16 @@ void fn_8039FE48(void) {
 
 void fn_8039FE4C(void) {
 
+}
+
+void fn_8039FE50(void) {
+    extern s32 lbl_80570BF0;
+    lbl_80570BF0 = 0;
+}
+
+void fn_8039FE5C(void) {
+    extern s32 lbl_80570BF0;
+    lbl_80570BF0 = 0;
 }
 
 void fn_8039FE80(void) {
