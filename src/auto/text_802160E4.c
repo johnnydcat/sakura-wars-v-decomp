@@ -1123,6 +1123,16 @@ void fn_80244C38(void) {
     }
 }
 
+void fn_80244C64(void) {
+    extern volatile s32 lbl_80460E28[];
+    extern volatile s32 lbl_80460E30[];
+
+    lbl_80460E30[0]--;
+    if (lbl_80460E30[0] == 0) {
+        lbl_80460E28[0] = 0;
+    }
+}
+
 void fn_80244D04(void *arg0) {
     M2C_UNK fn_80244ED8();
     fn_80244ED8();
