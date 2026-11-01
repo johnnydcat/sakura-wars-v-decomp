@@ -118,6 +118,12 @@ void fn_803579E0(void) {
     fn_803578B0();
 }
 
+void fn_8035A4B0(void) {
+    M2C_UNK SISetSamplingRate(s32);
+    extern s32 SamplingRate_80570830;
+    SISetSamplingRate(SamplingRate_80570830);
+}
+
 s32 fn_8035A570(void) {
     extern s32 lbl_80570838;
     return lbl_80570838;
