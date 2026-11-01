@@ -253,6 +253,12 @@ void fn_8036C1D4(void) {
 
 }
 
+s32 fn_8036C1D8(void) {
+    extern void *lbl_805709F0;
+    lbl_805709F0 = 0;
+    return 1;
+}
+
 s32 fn_8036C3A0(void) {
     extern void *lbl_805709F0;
     return M2C_FIELD(lbl_805709F0, s32 *, 0x14);
