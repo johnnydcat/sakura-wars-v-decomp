@@ -660,7 +660,7 @@ void *fn_800F13D0(void *arg0) {
     return arg0;
 }
 
-void *fn_800F1494(void *arg0) {
+void *fn_800F1494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8018C9F0();
     extern u8 lbl_803F80A0[];
 
