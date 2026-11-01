@@ -133,6 +133,10 @@ s32 DVDLowUnmaskStatusInterrupts(void) {
     return 1;
 }
 
+s32 DVDLowMaskCoverInterrupt(void) {
+    return 1;
+}
+
 void fn_80310530(void) {
     M2C_UNK fn_8033C110();
     fn_8033C110();
