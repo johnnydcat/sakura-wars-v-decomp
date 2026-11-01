@@ -59,6 +59,12 @@ void fn_80369670(void) {
     fn_8039BB6C(0);
 }
 
+s32 fn_80369678(void) {
+    fn_80369670();
+    return 1;
+}
+#pragma dont_inline off
+
 s32 fn_8036969C(void) {
     return 1;
 }
@@ -623,6 +629,16 @@ f32 fn_8036FD7C(void *arg0, s32 arg1) {
 
     if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
         return fn_80397FB0((void **) ((s8 *) arg0 + 0x3C), arg1);
+    }
+    return lbl_80575768;
+}
+
+f32 fn_8036FD98(void *arg0) {
+    extern f32 lbl_80575768;
+    f32 fn_80397FCC(void **, s32);
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
+        return fn_80397FCC((void **) ((s8 *) arg0 + 0x3C), M2C_FIELD(arg0, s32 *, 0x70));
     }
     return lbl_80575768;
 }
