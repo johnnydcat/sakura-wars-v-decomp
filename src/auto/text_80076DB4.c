@@ -44,6 +44,16 @@ s32 fn_80077FA8(void *arg0) {
     return 0;
 }
 
+s32 fn_800787D8(void *arg0) {
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x94);
+    if (temp_r0 == 0) {
+        return M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), s32 *, 0xA4);
+    }
+    return temp_r0;
+}
+
 void fn_80078818(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
 }
