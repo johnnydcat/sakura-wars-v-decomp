@@ -22,6 +22,16 @@ void fn_801FFA18(void) {
 
 }
 
+void fn_801FFB84(void *arg0) {
+    void fn_801FF910();
+    M2C_UNK fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    fn_801FF910(arg0);
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
 void fn_802006A8(s32 arg0, s32 arg1) {
     M2C_UNK fn_80200490(s32, s32);
     fn_80200490(arg1, arg0);
