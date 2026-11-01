@@ -42,3 +42,8 @@ void fn_8036E4CC(void) {
     fn_8036E3F8();
 }
 
+void fn_8036E950(void) {
+    M2C_UNK fn_803937F0();
+    fn_803937F0();
+}
+
