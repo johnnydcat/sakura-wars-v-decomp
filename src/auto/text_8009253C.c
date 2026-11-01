@@ -60,7 +60,7 @@ s32 fn_800943B0(s32 arg0, s32 arg1, s32 *arg2) {
     M2C_UNK fn_80093A40(s32 *);
     M2C_UNK fn_80093BC4(s32 *, s32);
     s32 fn_800942B4(s32, s32 *);
-    s32 buf[0x14];
+    s32 buf[0x12];
     s32 result;
 
     fn_80093A40(buf);
