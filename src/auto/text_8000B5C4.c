@@ -54,3 +54,8 @@ void fn_80012C90(void) {
 
 }
 
+void fn_80014B64(void) {
+    M2C_UNK fn_80014C50();
+    fn_80014C50();
+}
+
