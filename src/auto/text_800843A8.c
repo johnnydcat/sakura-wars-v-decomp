@@ -30,6 +30,23 @@ void *fn_80084464(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800845B8(void *arg0, s32 arg1, s32 arg2) {
+    s16 temp_r4;
+
+    if ((arg1 == (s32) M2C_FIELD(arg0, s32 *, 0xB4)) || (arg1 == -1)) {
+        if (arg2 < 0) {
+            M2C_FIELD(arg0, s32 *, 0xC0) = (s32) M2C_FIELD(arg0, s32 *, 0xC4);
+            return;
+        }
+        temp_r4 = M2C_FIELD(arg0, s16 *, 0xD4);
+        if ((s32) M2C_FIELD(arg0, s32 *, 0xC0) >= temp_r4) {
+            M2C_FIELD(arg0, s32 *, 0xC0) = (s32) (temp_r4 - 1);
+            return;
+        }
+        M2C_FIELD(arg0, s32 *, 0xC0) = arg2;
+    }
+}
+
 void fn_8008477C(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
