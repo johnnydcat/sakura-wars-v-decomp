@@ -562,6 +562,15 @@ void fn_800BDB70(void) {
     }
 }
 
+void fn_800BDBA0(s32 arg0) {
+    M2C_UNK fn_800BDAA0(s32, s32);
+    extern s32 lbl_8056FE88;
+
+    if (lbl_8056FE88 != 0) {
+        fn_800BDAA0(lbl_8056FE88, arg0);
+    }
+}
+
 void fn_800BF2A4(void) {
     M2C_UNK fn_800BF56C();
     fn_800BF56C();
