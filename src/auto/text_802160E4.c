@@ -378,3 +378,7 @@ void fn_8025DFEC(void) {
 
 }
 
+void fn_8026097C(void) {
+
+}
+
