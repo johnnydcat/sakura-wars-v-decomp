@@ -6,6 +6,10 @@ void fn_8029B550(void) {
     fn_802B1960();
 }
 
+s32 fn_8029BCE0(void) {
+    return 1;
+}
+
 void fn_8029D120(void) {
     M2C_UNK fn_802A0210();
     fn_802A0210();
