@@ -437,6 +437,16 @@ void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
     fn_802371E8();
 }
 
+M2C_UNK fn_80233268(s32 arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    void fn_802332A0(s32);
+
+    fn_802371E4();
+    fn_802332A0(arg0);
+    fn_802371E8();
+}
+
 void fn_80233568(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, s16 *, 0x28) = (s16) M2C_FIELD(arg1, s16 *, 0);
     M2C_FIELD(arg0, s16 *, 0x2A) = (s16) M2C_FIELD(arg2, s16 *, 0);
