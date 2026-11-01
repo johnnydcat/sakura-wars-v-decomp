@@ -4137,6 +4137,16 @@ void fn_8006A568(s32 arg0) {
     }
 }
 
+void fn_8006A5E8(void *arg0) {
+    M2C_UNK fn_8008E224(void *, void *);
+    void *ptr;
+
+    ptr = (void *) fn_8001787C(0xA4);
+    if (ptr != NULL) {
+        fn_8008E224(ptr, arg0);
+    }
+}
+
 void fn_8006A628(void *arg0) {
     void *fn_8001787C(s32);
     void *fn_80091F3C(void *, void *);
