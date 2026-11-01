@@ -5044,6 +5044,25 @@ void fn_8005C2A0(void *arg0, void *arg1) {
     fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
 }
 
+void fn_8005C2E4(void *arg0, void *arg1) {
+    M2C_UNK fn_800230DC(void *, void *, s32, void *, s32);
+    void *obj;
+    u32 raw;
+    u32 raw2;
+    s32 type;
+    s32 type2;
+
+    if ((M2C_FIELD(arg0, u32 *, 0) & 0x10000000) == 0) {
+        return;
+    }
+    obj = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(obj, u32 *, 0x20);
+    type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    raw2 = M2C_FIELD(obj, u32 *, 0x24);
+    type2 = ((raw2 << 24) & 0xFF000000) | ((raw2 << 8) & 0xFF0000) | ((raw2 >> 8) & 0xFF00) | ((raw2 >> 24) & 0xFF);
+    fn_800230DC(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), type2);
+}
+
 s32 fn_8005C6C0(void) {
     return 0xB;
 }
