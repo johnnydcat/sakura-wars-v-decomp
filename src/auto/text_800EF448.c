@@ -4116,7 +4116,7 @@ void fn_8010681C(void *arg0) {
     M2C_UNK fn_8039E270(void *, void *);
     M2C_UNK fn_801B3040(void *, s32, s32);
     extern M2C_UNK lbl_8056FFBC;
-    u8 sp8[0x34];
+    u8 sp8[0x2c];
     void *temp_r3;
 
     fn_8019667C();
