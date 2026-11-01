@@ -550,6 +550,14 @@ s32 fn_80375B8C(void) {
     return 1;
 }
 
+void fn_80375E78(void) {
+    M2C_UNK fn_80248F7C();
+    M2C_UNK fn_80375FD8(s32);
+    extern s32 lbl_80570A60;
+    fn_80375FD8(lbl_80570A60);
+    fn_80248F7C();
+}
+
 s32 fn_80375ED8(void) {
     extern s32 lbl_80570A68;
     return lbl_80570A68;
