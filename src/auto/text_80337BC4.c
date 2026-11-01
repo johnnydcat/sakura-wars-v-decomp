@@ -236,6 +236,7 @@ s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2) {
     return -0x80;
 }
 
+#pragma use_lmw_stmw off
 s32 fn_80347230(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     M2C_UNK fn_803103B0(s32, s32, s32, void *, void *);
     s32 nandConvertErrorCode();
@@ -249,7 +250,6 @@ s32 fn_80347230(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     fn_803103B0(*arg0, arg1, arg2, (void *) fn_80348A00, arg4);
     return nandConvertErrorCode();
 }
-
 s32 fn_803472B0(s32 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80310460(s32, s32, s32);
     s32 nandConvertErrorCode();
@@ -592,6 +592,10 @@ void fn_80353510(void *arg0) {
 
 s32 fn_803547B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
+}
+
+s32 OSGetTick(void) {
+    return M2C_ERROR(/* unknown instruction: mftb $r3, 0x10c */);
 }
 
 s32 fn_80355030(void) {
