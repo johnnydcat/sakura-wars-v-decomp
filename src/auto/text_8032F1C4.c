@@ -65,6 +65,27 @@ f32 fn_80330A80(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x30);
 }
 
+void *fn_80331160(s32 *arg0, void **arg1) {
+    void *temp_r4;
+    void *temp_r5;
+    void *var_r6;
+    void *temp_r7;
+
+    var_r6 = *arg1;
+    temp_r5 = M2C_FIELD(var_r6, void **, 0);
+    while (var_r6 != temp_r5) {
+        temp_r7 = M2C_FIELD(var_r6, void **, 0);
+        temp_r4 = M2C_FIELD(var_r6, void **, 4);
+        M2C_FIELD(temp_r7, void **, 4) = temp_r4;
+        M2C_FIELD(temp_r4, void **, 0) = temp_r7;
+        *arg0 -= 1;
+        M2C_FIELD(var_r6, void **, 0) = NULL;
+        M2C_FIELD(var_r6, void **, 4) = NULL;
+        var_r6 = temp_r7;
+    }
+    return temp_r5;
+}
+
 void *fn_803311B0(s32 *arg0, void *arg1, void *arg2) {
     void *temp_r4;
     void *temp_r6;
