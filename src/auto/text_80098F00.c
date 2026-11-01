@@ -1,6 +1,17 @@
 /* Functions from 0x80098F00 to 0x800A253C, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    union {
+        f32 f;
+        s32 i;
+    } value;
+    void *obj;
+    s32 unk8;
+    s32 unkC;
+    s32 type;
+} Variant;
+
 void fn_80098F00(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
