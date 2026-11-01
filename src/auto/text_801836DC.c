@@ -1635,9 +1635,9 @@ void fn_801C6060(void *arg0) {
     fn_801C3858();
 }
 
-void fn_801C6194(s32 arg0) {
-    M2C_UNK fn_801C612C(s32);
-    fn_801C612C(arg0 - 0x34);
+void fn_801C6194(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801C612C(s32, s32);
+    fn_801C612C(arg0 - 0x34, arg1);
 }
 
 void fn_801C619C(s32 arg0) {
