@@ -1370,10 +1370,12 @@ M2C_UNK fn_8001BB14(s32 arg0) {
 
 #pragma dont_inline off
 
+#pragma dont_inline on
 void fn_8001BB1C(void) {
     M2C_UNK fn_8001BA24();
     fn_8001BA24();
 }
+#pragma dont_inline off
 
 void fn_8001DA38(void) {
     M2C_UNK fn_8001BE48();
