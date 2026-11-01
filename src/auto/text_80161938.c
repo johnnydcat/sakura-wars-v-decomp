@@ -204,3 +204,9 @@ void fn_80179090(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2D4) = 0;
 }
 
+void *fn_8017909C(void) {
+    extern u8 lbl_804038D0[720];
+
+    return &lbl_804038D0;
+}
+
