@@ -388,6 +388,16 @@ void fn_803579E0(void) {
     fn_803578B0();
 }
 
+s32 fn_80358ED0(void) {
+    s32 fn_803585B0(s32 *, M2C_UNK);
+    s32 sp8;
+
+    if (fn_803585B0(&sp8, 0) == 0) {
+        sp8 = 0x0B49D800;
+    }
+    return sp8;
+}
+
 void fn_8035A4B0(void) {
     M2C_UNK SISetSamplingRate(s32);
     extern s32 SamplingRate_80570830;
