@@ -66,3 +66,7 @@ void fn_8036EB84(void) {
 
 }
 
+void fn_8036EB88(void) {
+
+}
+
