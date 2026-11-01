@@ -638,6 +638,12 @@ void fn_801C6048(void) {
     fn_801C3E70();
 }
 
+void fn_801C6050(void *arg0) {
+    M2C_UNK fn_801C355C();
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 1);
+    fn_801C355C();
+}
+
 void fn_801C6194(s32 arg0) {
     M2C_UNK fn_801C612C(s32);
     fn_801C612C(arg0 - 0x34);
