@@ -4,3 +4,9 @@
 void fn_802AB3F0(void) {
 
 }
+
+void fn_802AB710(void) {
+    M2C_UNK fn_802AA220();
+    fn_802AA220();
+}
+
