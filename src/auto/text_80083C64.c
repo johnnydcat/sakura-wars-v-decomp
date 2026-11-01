@@ -34,3 +34,15 @@ void fn_80083DE4(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_80083E10(void *arg0) {
+    void fn_80083D58(void);
+    void fn_80083CD0(void *);
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    fn_80083D58();
+    fn_80083CD0(arg0);
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
