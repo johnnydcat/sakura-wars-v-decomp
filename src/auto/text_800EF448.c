@@ -789,7 +789,7 @@ void *fn_800F1EBC(void *arg0) {
 }
 
 void fn_800F1FA8(s32 arg0) {
-    M2C_UNK fn_800F1F30(s32);
+    M2C_UNK fn_800F1F30();
     fn_800F1F30(arg0 - 0x34);
 }
 
