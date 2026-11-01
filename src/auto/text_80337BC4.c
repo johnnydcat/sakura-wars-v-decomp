@@ -5,6 +5,10 @@ s32 fn_8033B530(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
+void fn_8033B540(s32 arg0) {
+    fn_803399D0(arg0 + 0x14);
+}
+
 s32 IPCGetBufferHi(void) {
     extern s32 lbl_80570628;
     return lbl_80570628;
