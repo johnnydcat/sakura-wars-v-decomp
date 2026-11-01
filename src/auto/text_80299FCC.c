@@ -481,7 +481,7 @@ void *fn_8029F2A0(void *arg0) {
     void *p;
 
     p = M2C_FIELD(arg0, void **, 4);
-    return (char *) p + M2C_FIELD(p, s32 *, 8);
+    return (void *) (M2C_FIELD(p, s32 *, 8) + (s32) p);
 }
 
 void fn_8029FA60(void *arg0, s32 arg1, s32 arg2) {
