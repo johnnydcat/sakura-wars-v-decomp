@@ -99,6 +99,13 @@ void *fn_800AC004(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_800AC12C(void *arg0) {
+    u16 temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, u16 *, 0xC);
+    return ((((s32) temp_r3 >> 8) & ~0xFFFF00) | ((temp_r3 << 8) & 0xFFFF00)) & 0x400;
+}
+
 void fn_800AEBF8(s32 arg0) {
     M2C_UNK fn_800B6C20(s32);
     fn_800B6C20(arg0 + 0x54);
