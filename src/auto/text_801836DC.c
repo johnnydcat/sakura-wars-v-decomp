@@ -734,6 +734,12 @@ void fn_80195B74(s32 arg0) {
     fn_80195B08(arg0 - 0x34);
 }
 
+void fn_80195C24(void) {
+    M2C_UNK fn_801BE2D0();
+
+    fn_801BE2D0();
+}
+
 void fn_80195C28(void) {
 
 }
