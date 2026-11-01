@@ -1252,6 +1252,11 @@ void fn_80314850(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) *arg1;
 }
 
+void fn_803150E0(s32 *arg0,s32 arg1,s32 arg2) {
+ ((GXPairBits *)arg0)->first=arg1;
+ ((GXPairBits *)arg0)->second=arg2;
+}
+
 void fn_80315100(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
