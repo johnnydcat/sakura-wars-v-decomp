@@ -1,6 +1,8 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
+
 #define BSWAP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 8) & 0xFF0000) | ((x) << 24))
 
 void *fn_8000B634(void *arg0, s32 arg1) {
@@ -4431,8 +4433,8 @@ void fn_80044958(void *arg0) {
     extern const f32 lbl_80571360;
     void *p;
     void *q;
-    u32 raw;
     u32 i;
+    u32 raw;
     u32 count;
     f32 sum;
     u32 u0;
@@ -4791,8 +4793,8 @@ void fn_80045ED0(void *arg0) {
     extern const f32 lbl_80571390;
     void *p;
     void *q;
-    u32 raw;
     u32 i;
+    u32 raw;
     u32 count;
     f32 sum;
     u32 u0;
