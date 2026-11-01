@@ -1302,7 +1302,7 @@ void *fn_800FDA28(void *arg0) {
 void *fn_800FE194(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     extern u8 lbl_803F9B88[88];
-    extern f32 lbl_805724F4;
+    extern const f32 lbl_805724F4;
 
     f32 v;
     u8 *p;
