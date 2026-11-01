@@ -29,6 +29,11 @@ void iosAllocAligned(void) {
     fn_8033D070();
 }
 
+void fn_80341670(void) {
+    extern s32 lbl_80570658;
+    lbl_80570658 = 1;
+}
+
 void fn_803427C0(void *arg0) {
     M2C_UNK fn_803421E0(s32);
     fn_803421E0(M2C_FIELD(arg0, s32 *, 4));
@@ -107,6 +112,11 @@ void fn_8034CB60(void) {
     vprintf();
 }
 
+void fn_8034D720(void) {
+    extern s32 lbl_80570728;
+    lbl_80570728 = 1;
+}
+
 void fn_8034D760(s32 arg0) {
     extern s32 lbl_80570720;
     lbl_80570720 = arg0;
@@ -114,6 +124,10 @@ void fn_8034D760(s32 arg0) {
 
 void fn_803531A0(void) {
 
+}
+
+s32 fn_803547B0(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x2D4);
 }
 
 s32 fn_80355030(void) {
@@ -162,6 +176,26 @@ void fn_8035BE30(void) {
 void fn_8035BE40(s32 arg0) {
     extern s32 lbl_805708A8;
     lbl_805708A8 = arg0;
+}
+
+u16 fn_8035BE50(void) {
+    extern u16 lbl_80570894;
+    return lbl_80570894;
+}
+
+u16 fn_8035BE60(void) {
+    extern u16 lbl_80570892;
+    return lbl_80570892;
+}
+
+u16 fn_8035BE70(void) {
+    extern u16 lbl_80570890;
+    return lbl_80570890;
+}
+
+void fn_8035C1E0(void) {
+    extern s32 lbl_805708E0;
+    lbl_805708E0 = 1;
 }
 
 void fn_8035C260(void) {
@@ -216,12 +250,24 @@ void fn_8035E7B4(void) {
 
 }
 
+s32 fn_8035E8D8(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xF0);
+}
+
 void fn_8035F108(void) {
 
 }
 
 void fn_8035F10C(void) {
 
+}
+
+void fn_8035F110(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x44) = farg0;
+}
+
+f32 fn_8035F118(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x44);
 }
 
 void fn_8035F18C(void) {
