@@ -3489,6 +3489,16 @@ void fn_8005B738(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
+void fn_8005BA14(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_8005B918(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x60);
+    if (ptr != NULL) {
+        fn_8005B918(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_8005BA74(void) {
     return 5;
 }
