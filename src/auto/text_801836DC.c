@@ -1,6 +1,16 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_801836DC(s32 arg0) {
+    M2C_UNK fn_801831A8(s32);
+    fn_801831A8(arg0 - 4);
+}
+
+void fn_801836E4(s32 arg0) {
+    M2C_UNK fn_801830B4(s32);
+    fn_801830B4(arg0 - 0x2C0);
+}
+
 void fn_8018506C(s32 arg0) {
     M2C_UNK fn_80185004(s32);
     fn_80185004(arg0 - 0x34);
@@ -123,6 +133,11 @@ void fn_80193AE8(s32 arg0) {
     fn_800F0030(arg0 - 0x34);
 }
 
+void fn_80193BA8(void *arg0) {
+    M2C_UNK fn_801C19FC(s32);
+    fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
+}
+
 void fn_80193EF4(s32 arg0) {
     M2C_UNK fn_80134FBC(s32);
     fn_80134FBC(arg0 - 0x34);
@@ -150,6 +165,11 @@ void fn_80194D90(s32 arg0) {
 void fn_8019505C(s32 arg0) {
     M2C_UNK fn_80194FF0(s32);
     fn_80194FF0(arg0 - 0x34);
+}
+
+void fn_80195B00(void *arg0) {
+    M2C_UNK fn_801BE754(s32);
+    fn_801BE754(M2C_FIELD(arg0, s32 *, 0x68));
 }
 
 void fn_80195B74(s32 arg0) {
@@ -525,6 +545,11 @@ void fn_801BE0EC(void) {
 
 void fn_801BE33C(void) {
 
+}
+
+void fn_801BE378(void *arg0) {
+    M2C_UNK fn_801A5B18(s32);
+    fn_801A5B18(M2C_FIELD(arg0, s32 *, 0x4C));
 }
 
 void fn_801BE380(s32 arg0) {
