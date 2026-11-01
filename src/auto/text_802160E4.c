@@ -166,6 +166,10 @@ void fn_80247580(void) {
     fn_80247514();
 }
 
+s32 fn_80248D6C(void) {
+    return 0;
+}
+
 void fn_80248F78(void) {
     M2C_UNK fn_802BB4A0();
     fn_802BB4A0();
