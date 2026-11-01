@@ -1675,6 +1675,15 @@ void *fn_8011DAAC(void *arg0) {
     return arg0;
 }
 
+extern u8 lbl_803FD780[];
+void *fn_8011DB48(void *arg0) {
+    M2C_UNK fn_8018C9F0();
+    fn_8018C9F0();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FD780;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FD780 + 0x38;
+    return arg0;
+}
+
 void fn_8011DB8C(void) {
     M2C_UNK fn_8018CC3C();
     fn_8018CC3C();
