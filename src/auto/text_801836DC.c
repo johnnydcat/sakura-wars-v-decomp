@@ -1122,9 +1122,9 @@ void fn_801AB02C(void) {
     fn_801AA2C8();
 }
 
-void fn_801AB1DC(s32 arg0) {
-    M2C_UNK fn_801AB174(s32);
-    fn_801AB174(arg0 - 0x34);
+void fn_801AB1DC(s32 arg0, s32 arg1) {
+    void *fn_801AB174(void *, s32);
+    fn_801AB174((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_801AB1E4(s32 arg0) {
