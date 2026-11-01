@@ -345,6 +345,10 @@ s32 fn_803151B0(s32 *arg0) {
     return *arg0 & 3;
 }
 
+s32 fn_803151C0(u32 *arg0) {
+    return ((u32) *arg0 >> 2U) & 3;
+}
+
 void fn_80315F20(void) {
 
 }
