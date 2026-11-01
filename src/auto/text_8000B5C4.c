@@ -1575,6 +1575,11 @@ s32 fn_800447E0(void) {
     return 0x1F;
 }
 
+void fn_800447E8(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8039E29C(s32);
+    fn_8039E29C(arg1);
+}
+
 s32 fn_80044950(void) {
     return 0x1C;
 }
@@ -2150,6 +2155,16 @@ void *fn_8006723C(void *arg0, s32 arg1) {
 
 void fn_800696C0(void) {
 
+}
+
+void fn_8006A2A8(s32 arg0) {
+    M2C_UNK fn_8007E4F0(void *, s32);
+    void *obj;
+
+    obj = fn_8001787C(0x9C);
+    if (obj != NULL) {
+        fn_8007E4F0(obj, arg0);
+    }
 }
 
 void fn_8006A728(s32 arg0) {
