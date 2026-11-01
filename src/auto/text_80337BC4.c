@@ -174,6 +174,20 @@ s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2) {
     return -0x80;
 }
 
+s32 fn_80347230(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    M2C_UNK fn_803103B0(s32, s32, s32, void *, void *);
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized(void);
+    M2C_UNK fn_80348A00();
+
+    if (nandIsInitialized() == 0) {
+        return -0x80;
+    }
+    M2C_FIELD(arg4, s32 *, 4) = arg3;
+    fn_803103B0(*arg0, arg1, arg2, (void *) fn_80348A00, arg4);
+    return nandConvertErrorCode();
+}
+
 s32 nandIsInitialized(void) {
     extern s32 s_libState_805706A8;
     return (s_libState_805706A8 - 2) == 0;
