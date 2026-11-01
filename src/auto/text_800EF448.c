@@ -1625,6 +1625,11 @@ void fn_8012C49C(s32 arg0) {
     fn_8012C424(arg0 - 0x34);
 }
 
+s32 fn_8012C94C(void *arg0, s32 *arg1) {
+    *arg1 = M2C_FIELD(arg0, s32 *, 0x4CC);
+    return 4;
+}
+
 s32 fn_8012CF20(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x70);
 }
