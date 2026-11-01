@@ -3540,8 +3540,9 @@ s32 fn_8028553C(void *arg0, s32 arg1, s32 *arg2) {
 
     out = (s32 *) arg1;
     *out = 0;
-    temp_r5 = M2C_FIELD(arg0, s32 *, 4);
-    *out = fn_802824F0(temp_r5 + 0x12, fn_80282748(0x12, 0x14), temp_r5);
+    *out = fn_802824F0(M2C_FIELD(arg0, s32 *, 4) + 0x12,
+                       fn_80282748(0x12, 0x14),
+                       M2C_FIELD(arg0, s32 *, 4));
     return 1;
 }
 
