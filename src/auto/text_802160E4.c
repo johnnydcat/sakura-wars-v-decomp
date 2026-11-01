@@ -382,6 +382,11 @@ void fn_8022E654(void *arg0) {
     fn_80235698(M2C_FIELD(arg0, void **, 4));
 }
 
+void fn_8022E65C(void *arg0) {
+    M2C_UNK fn_802356A0(void *);
+    fn_802356A0(M2C_FIELD(arg0, void **, 4));
+}
+
 void fn_8022E664(void *arg0) {
     M2C_UNK fn_802356A8(s32);
     fn_802356A8(M2C_FIELD(arg0, s32 *, 4));
