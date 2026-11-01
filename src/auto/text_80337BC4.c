@@ -998,6 +998,17 @@ s32 fn_80362484(void) {
     return 1;
 }
 
+s32 fn_80362950(void *arg0) {
+    M2C_UNK fn_8036A358(void *);
+    s32 temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, s32 *, 0x190);
+    if (temp_r3 != 0) {
+        return fn_8036A358((void *) temp_r3);
+    }
+    return 0;
+}
+
 s32 fn_80362980(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x190), s32 *, 0x1C);
 }
