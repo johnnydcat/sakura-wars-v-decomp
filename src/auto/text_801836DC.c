@@ -384,6 +384,14 @@ void fn_8019B844(void *arg0) {
     fn_8019D298();
 }
 
+void fn_8019C63C(void *arg0) {
+    M2C_UNK fn_8019D2FC();
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20000000)) {
+        return;
+    }
+    fn_8019D2FC();
+}
+
 void fn_8019D038(s32 arg0) {
     M2C_UNK fn_8019CFD0(s32);
     fn_8019CFD0(arg0 - 0x34);
