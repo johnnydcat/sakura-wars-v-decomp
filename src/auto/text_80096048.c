@@ -90,6 +90,14 @@ s32 fn_800977B0(void *arg0, void *arg1) {
     return 1;
 }
 
+void fn_800977C8(void *arg0) {
+    void (*cb)(void *, s32) = M2C_FIELD(arg0, void (**)(void *, s32), 0x110);
+
+    if (cb != NULL) {
+        cb(arg0, M2C_FIELD(arg0, s32 *, 0x114));
+    }
+}
+
 s32 fn_800977E4(s32 arg0) {
     return arg0 + 0x1C;
 }
