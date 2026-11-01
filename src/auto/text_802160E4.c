@@ -1611,6 +1611,12 @@ s32 fn_80287828(void) {
     return 0x11;
 }
 
+M2C_UNK *fn_80287C64(void) {
+    extern M2C_UNK lbl_8048A03C[24];
+
+    return *(M2C_UNK **) lbl_8048A03C;
+}
+
 void fn_80287CB4(void) {
 
 }
