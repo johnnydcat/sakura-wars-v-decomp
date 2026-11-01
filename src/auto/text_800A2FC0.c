@@ -375,6 +375,10 @@ void fn_800CB8B8(void) {
 
 }
 
+s32 fn_800CE9BC(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x80), s32 *, 0x464) > 0;
+}
+
 void fn_800CF0F4(void) {
     M2C_UNK fn_800CE95C();
     fn_800CE95C();
