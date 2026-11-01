@@ -72,6 +72,32 @@ f32 fn_80330A70(void *arg0) {
 f32 fn_80330A80(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x30);
 }
+
+void *fn_803310D0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    void *var_r7;
+    void *temp_r8;
+    void *temp_r5;
+
+    if (arg0 != NULL) {
+        var_r7 = M2C_FIELD(arg0, void **, 4);
+        while (var_r7 != (void *) ((u8 *) arg0 + 4)) {
+            temp_r8 = M2C_FIELD(var_r7, void **, 0);
+            temp_r5 = M2C_FIELD(var_r7, void **, 4);
+            M2C_FIELD(temp_r8, void **, 4) = temp_r5;
+            M2C_FIELD(temp_r5, void **, 0) = temp_r8;
+            M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0) - 1;
+            M2C_FIELD(var_r7, void **, 0) = NULL;
+            M2C_FIELD(var_r7, void **, 4) = NULL;
+            var_r7 = temp_r8;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 #pragma dont_inline off
 
 void *fn_80331160(s32 *arg0, void **arg1) {
