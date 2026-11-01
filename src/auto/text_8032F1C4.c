@@ -61,6 +61,13 @@ void fn_803311E0(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0xA) = arg1;
 }
 
+s32 fn_803312E0(void *arg0, s32 arg1) {
+    if (arg1 == 0) {
+        return M2C_FIELD(arg0, s32 *, 0);
+    }
+    return M2C_FIELD((arg1 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4);
+}
+
 void *fn_80331390(void *arg0, s32 arg1) {
     M2C_UNK fn_803316A0(void *, s32);
     M2C_UNK fn_8000D810(void *);
