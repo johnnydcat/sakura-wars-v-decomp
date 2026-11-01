@@ -9,3 +9,7 @@ void fn_8009AB08(void) {
 
 }
 
+void fn_8009ABB8(void) {
+
+}
+
