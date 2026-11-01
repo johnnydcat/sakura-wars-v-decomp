@@ -1413,6 +1413,11 @@ void fn_80122830(s32 arg0) {
     fn_80120BCC(arg0 - 0x34);
 }
 
+void fn_80122838(s32 arg0) {
+    M2C_UNK fn_80122730(s32);
+    fn_80122730(arg0 - 0x34);
+}
+
 void fn_80122840(s32 arg0) {
     M2C_UNK fn_80121F40(s32);
     fn_80121F40(arg0 - 0x34);
