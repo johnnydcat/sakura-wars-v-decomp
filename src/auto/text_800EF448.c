@@ -660,6 +660,21 @@ void *fn_800F13D0(void *arg0) {
     return arg0;
 }
 
+void *fn_800F1414(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_800F1494(void *, s32, s32, s32, s32);
+    void *obj;
+
+    if (arg1 == 0xE) {
+        obj = fn_8001787C(0x88);
+        if (obj != NULL) {
+            return fn_800F1494(obj, arg0, arg1, arg2, arg3);
+        }
+        return obj;
+    }
+    return NULL;
+}
+
 void *fn_800F1494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8018C9F0();
     extern u8 lbl_803F80A0[];
