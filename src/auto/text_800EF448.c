@@ -487,6 +487,11 @@ void fn_800FD760(s32 arg0) {
     fn_800FD3D0(arg0 - 0x34);
 }
 
+void fn_800FD768(s32 arg0) {
+    M2C_UNK fn_800FD6F0(s32);
+    fn_800FD6F0(arg0 - 0x34);
+}
+
 void fn_800FFA1C(void) {
 
 }
