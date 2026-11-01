@@ -1292,6 +1292,12 @@ void fn_8004157C(void) {
     fn_803A1018();
 }
 
+void fn_800415C4(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
+    M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) + farg0);
+    M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) + farg1);
+    M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) + farg2);
+}
+
 s32 fn_800417C0(void) {
     return 0x3C;
 }
