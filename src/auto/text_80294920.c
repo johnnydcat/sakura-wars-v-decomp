@@ -27,6 +27,10 @@ void fn_80298950(s32 arg0, s32 arg1, f32 farg0) {
     M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x40) = farg0;
 }
 
+f32 fn_80298960(s32 arg0, s32 arg1) {
+    return M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x40);
+}
+
 void fn_80299B90(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
