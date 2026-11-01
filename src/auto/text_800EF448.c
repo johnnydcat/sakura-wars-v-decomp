@@ -2435,6 +2435,7 @@ void fn_80114344(s32 arg0) {
     fn_8011423C(arg0 - 0x34);
 }
 
+#pragma dont_inline on
 void fn_8011434C(s32 arg0) {
     fn_80113618(arg0 - 0x34);
 }
