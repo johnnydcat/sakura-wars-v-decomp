@@ -6,6 +6,10 @@ void fn_8029B550(void) {
     fn_802B1960();
 }
 
+s32 fn_8029BB60(void) {
+    return 0x78;
+}
+
 s32 fn_8029BCE0(void) {
     return 1;
 }
