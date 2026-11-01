@@ -2492,6 +2492,16 @@ void fn_8006A3A8(s32 arg0) {
     }
 }
 
+void fn_8006A568(s32 arg0) {
+    M2C_UNK fn_80080D2C(void *, s32);
+    void *obj;
+
+    obj = fn_8001787C(0x9C);
+    if (obj != NULL) {
+        fn_80080D2C(obj, arg0);
+    }
+}
+
 #pragma dont_inline off
 void fn_8006A728(s32 arg0) {
     M2C_UNK fn_8000EC04(M2C_UNK, s32);
