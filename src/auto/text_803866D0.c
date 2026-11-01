@@ -129,3 +129,8 @@ void fn_803A04C4(void) {
 
 }
 
+void fn_803A10FC(void) {
+    M2C_UNK fn_80346B00();
+    fn_80346B00();
+}
+
