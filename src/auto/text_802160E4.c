@@ -446,6 +446,10 @@ s32 fn_80260998(void) {
     return -1;
 }
 
+s32 fn_802609A0(void) {
+    return -1;
+}
+
 void fn_802609A8(void) {
 
 }
