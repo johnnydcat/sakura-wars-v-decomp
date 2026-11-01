@@ -537,6 +537,13 @@ void fn_8035ADA0(void **arg0) {
     *arg0 = lbl_804F8800 + (lbl_80570850 * 0x600) + 0x480;
 }
 
+void fn_8035ADC0(void **arg0) {
+    extern u8 lbl_804F8800[4608];
+    extern s32 lbl_8057084C;
+
+    *arg0 = lbl_804F8800 + (lbl_8057084C * 0x600) + 0x180;
+}
+
 void fn_8035AE00(void **arg0) {
     extern u8 lbl_804F8800[4608];
     extern s32 lbl_8057084C;
@@ -1155,6 +1162,14 @@ s32 fn_80363A2C(void *arg0) {
 s32 fn_80363EEC(void) {
     extern s32 lbl_805709B4;
     return lbl_805709B4;
+}
+
+u8 fn_80363F64(s32 arg0) {
+    extern u32 lbl_80575680;
+    u32 sp8;
+
+    sp8 = lbl_80575680;
+    return ((u8 *) &sp8)[arg0 & 3];
 }
 
 void *fn_80364104(void *arg0, s32 arg1) {
