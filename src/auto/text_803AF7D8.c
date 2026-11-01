@@ -5,3 +5,9 @@ void fn_803B0DFC(s32 arg0) {
     extern s32 lbl_80570C34;
     lbl_80570C34 = arg0;
 }
+
+s32 fn_803B0E04(void) {
+    extern s32 lbl_80570C34;
+    return lbl_80570C34;
+}
+
