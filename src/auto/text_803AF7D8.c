@@ -1,6 +1,14 @@
 /* Functions from 0x803AF7D8 to 0x803B3068, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_803B00B0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+}
+
+void fn_803B00DC(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+}
+
 void fn_803B0344(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x40) = arg1;
 }
