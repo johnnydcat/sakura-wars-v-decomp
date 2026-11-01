@@ -1772,6 +1772,15 @@ void fn_8027DDD8(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+void fn_8027DE08(void *arg0) {
+    M2C_UNK fn_8027DE48();
+    M2C_UNK fn_8027E224(void *);
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x2670) != 0) {
+        fn_8027DE48();
+        fn_8027E224(arg0);
+    }
+}
+
 s32 fn_8027E748(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xA1C);
 }
