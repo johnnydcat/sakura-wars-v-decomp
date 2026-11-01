@@ -53,8 +53,8 @@ void fn_80076590(void *arg0, f32 farg0, f64 farg1) {
     extern const f32 lbl_80571878;
     extern const f32 lbl_8057187C;
     extern const f32 lbl_80571880;
-    f32 var_f3;
     f32 temp_f2;
+    f32 var_f3;
 
     var_f3 = M2C_FIELD(arg0, f32 *, 0x9C);
     if (var_f3 > lbl_8057187C) {
@@ -95,12 +95,12 @@ void fn_8007660C(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xA8);
         }
         temp_f0 = M2C_FIELD(arg0, f32 *, 0xA0);
-        temp_f1 = M2C_FIELD(arg0, f32 *, 0xA8);
-        temp_f2 = M2C_FIELD(arg0, f32 *, 0xAC);
+        temp_f1 = M2C_FIELD(arg0, f32 *, 0xAC);
+        temp_f2 = M2C_FIELD(arg0, f32 *, 0xA8);
         temp_f3 = M2C_FIELD(arg0, f32 *, 0xA4);
-        temp_f4 = temp_f2 / temp_f1;
+        temp_f4 = temp_f1 / temp_f2;
         M2C_FIELD(arg0, f32 *, 0x9C) = temp_f4 * (temp_f0 - temp_f3) + temp_f3;
-        if (temp_f2 == temp_f1) {
+        if (temp_f1 == temp_f2) {
             M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF;
         }
     }
