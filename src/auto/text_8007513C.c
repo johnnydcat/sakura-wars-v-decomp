@@ -50,6 +50,7 @@ void *fn_80075F44(void *arg0, s32 arg1) {
         }
         p = M2C_FIELD(p, void **, 0x10);
     }
+    return p;
 }
 
 void *fn_80075F80(void *arg0, u32 arg1) {
