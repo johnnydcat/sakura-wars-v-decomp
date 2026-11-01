@@ -114,3 +114,7 @@ void fn_8023FBA4(void) {
 
 }
 
+void fn_80240C08(void) {
+
+}
+
