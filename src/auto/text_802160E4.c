@@ -4367,6 +4367,12 @@ M2C_UNK fn_80292EE8(void) {
     return fn_80244D08();
 }
 
+M2C_UNK fn_80292EEC(void) {
+    M2C_UNK fn_80244D70();
+
+    return fn_80244D70();
+}
+
 s32 fn_80292EF0(void) {
     M2C_UNK fn_80244D08();
     fn_80244D08();
