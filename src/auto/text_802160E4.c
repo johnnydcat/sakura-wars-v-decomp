@@ -673,8 +673,8 @@ s32 fn_8023C594(void *arg0) {
 }
 
 void fn_8023EFA8(s32 arg0, s32 arg1) {
-    extern s32 lbl_804552BC[1];
-    extern s32 lbl_804552C0[1];
+    extern s32 lbl_804552BC[8];
+    extern s32 lbl_804552C0[8];
 
     lbl_804552BC[0] = arg0;
     lbl_804552C0[0] = arg1;
