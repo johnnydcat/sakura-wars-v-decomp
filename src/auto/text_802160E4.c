@@ -604,6 +604,20 @@ void fn_802371E8(void) {
 
 }
 
+void fn_80238448(s32 *arg0, s32 *arg1) {
+    extern s32 lbl_8040E490[];
+    extern s32 lbl_8040E494[];
+
+    if (arg0 != NULL) {
+        arg0[0] = lbl_8040E490[0];
+    } else {
+        return;
+    }
+    if (arg1 != NULL) {
+        arg1[0] = lbl_8040E494[0];
+    }
+}
+
 void fn_80238660(void) {
     M2C_UNK fn_8023ACD0();
     fn_8023ACD0();
@@ -1312,6 +1326,11 @@ void fn_80270348(s32 arg0, s32 arg1, s32 arg2) {
 void fn_80270350(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80270358();
     fn_80270358(arg0, arg1, arg2, 1);
+}
+
+void fn_802704A0(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_802704B0();
+    fn_802704B0(arg0, arg1, arg2, 0);
 }
 
 s32 fn_802707E8(s32 arg0, s32 arg1) {
