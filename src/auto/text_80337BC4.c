@@ -30,6 +30,10 @@ void fn_803427C0(void *arg0) {
     fn_803421E0(M2C_FIELD(arg0, s32 *, 4));
 }
 
+void fn_8034B4F0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+}
+
 s32 fn_8034B500(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28);
 }
