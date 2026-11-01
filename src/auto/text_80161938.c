@@ -36,3 +36,8 @@ void fn_8017498C(void) {
 
 }
 
+void fn_80175938(void) {
+    M2C_UNK fn_801757AC();
+    fn_801757AC();
+}
+
