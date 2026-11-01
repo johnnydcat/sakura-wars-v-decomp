@@ -539,6 +539,12 @@ void *fn_80372FA8(void) {
     return &lbl_8050D480;
 }
 
+void *fn_80372FB4(void) {
+    extern u8 lbl_8050D8F8[720];
+
+    return &lbl_8050D8F8;
+}
+
 s32 fn_803738AC(void) {
     return 0;
 }
