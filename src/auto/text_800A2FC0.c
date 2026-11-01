@@ -1081,6 +1081,23 @@ void *fn_800D8CA8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_800D94D8(void *arg0, s32 arg1) {
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 s32 fn_800D971C(void) {
     extern s32 lbl_8056FEC0;
     return lbl_8056FEC0;
