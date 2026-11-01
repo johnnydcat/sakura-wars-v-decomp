@@ -132,3 +132,8 @@ void fn_80121E30(void) {
 
 }
 
+void fn_80122AAC(void) {
+    M2C_UNK fn_801BC2B8();
+    fn_801BC2B8();
+}
+
