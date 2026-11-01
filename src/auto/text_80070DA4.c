@@ -44,6 +44,27 @@ s32 fn_800711FC(void *arg0) {
     return temp_r5 + (M2C_FIELD(arg0, s32 *, 0x98) - temp_r4);
 }
 
+void *fn_800719DC(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_8037D0E8(void *, s32);
+    void *obj;
+
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            obj = M2C_FIELD(arg0, void **, 0);
+            if (obj != NULL) {
+                if (--M2C_FIELD(obj, s32 *, 8) == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80071CA8(void) {
 
 }
