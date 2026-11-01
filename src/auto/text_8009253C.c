@@ -24,10 +24,12 @@ void *fn_80092E20(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline on
 void fn_8009429C(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, u8 *, 0x90) = (u8) (M2C_FIELD(arg0, u8 *, 0x90) | 0x80);
     M2C_FIELD(arg0, s32 *, 0x80) = (s32) *arg1;
 }
+#pragma dont_inline off
 
 void fn_8009518C(void *arg0, s32 arg1) {
     void *fn_8000D760(M2C_UNK);
