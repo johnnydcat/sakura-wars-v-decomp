@@ -603,9 +603,9 @@ void fn_8019C63C(void *arg0) {
     fn_8019D2FC();
 }
 
-void fn_8019D038(s32 arg0) {
-    M2C_UNK fn_8019CFD0(s32);
-    fn_8019CFD0(arg0 - 0x34);
+void fn_8019D038(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8019CFD0(s32, s32);
+    fn_8019CFD0(arg0 - 0x34, arg1);
 }
 
 void fn_8019D040(s32 arg0) {
