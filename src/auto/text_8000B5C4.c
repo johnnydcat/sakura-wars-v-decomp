@@ -2071,6 +2071,15 @@ s32 fn_80034970(void) {
     return 0x26C;
 }
 
+void fn_800349FC(void *arg0) {
+    M2C_UNK fn_80034AD8(void *);
+
+    if (M2C_FIELD(arg0, s32 *, 0) & 0x40000000) {
+        return;
+    }
+    fn_80034AD8(arg0);
+}
+
 void fn_80034AF8(void *arg0, s32 arg1) {
     M2C_UNK fn_80034A10();
     if ((arg1 >= (s32) M2C_FIELD(arg0, s32 *, 0x34)) || (arg1 < 0)) {
