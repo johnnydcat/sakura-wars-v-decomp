@@ -2015,6 +2015,7 @@ s32 fn_80381DFC(void) {
     return 0;
 }
 
+#pragma dont_inline on
 void *fn_80381E54(void *arg0, s32 arg1) {
     void *fn_80381D8C(void *, s32);
     void *fn_80381CB4(void *, s32);
@@ -2029,6 +2030,7 @@ void *fn_80381E54(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma dont_inline off
 
 void fn_80381ED4(void *arg0) {
     u8 *temp_r12;
