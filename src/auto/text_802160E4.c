@@ -349,6 +349,14 @@ M2C_UNK fn_80228060(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return fn_80228068(arg0, arg1, arg2, arg3, 0xD0);
 }
 
+s32 fn_80228114(void) {
+    return M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
+}
+
+s32 fn_8022811C(void) {
+    return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
+}
+
 M2C_UNK TRKTargetSetStopped(s32 arg0) {
     extern u8 gTRKState[164];
 
@@ -1964,6 +1972,21 @@ void fn_8024ED3C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4DC) = 0;
     M2C_FIELD(arg0, s32 *, 0x4E0) = 0;
     M2C_FIELD(arg0, s32 *, 0x4D4) = -1;
+}
+
+s32 fn_80251760(void *arg0, s32 arg1) {
+    u32 temp_r5;
+    s32 var_r6;
+
+    temp_r5 = (*(u32 *)((char *)(arg0) + 0x54C)) + arg1;
+    if (temp_r5 > (u32) (*(u32 *)((char *)(arg0) + 0x544))) {
+        var_r6 = 0;
+    } else {
+        var_r6 = (*(s32 *)((char *)(arg0) + 0x548));
+        (*(u32 *)((char *)(arg0) + 0x54C)) = temp_r5;
+        (*(s32 *)((char *)(arg0) + 0x548)) = (s32) (var_r6 + arg1);
+    }
+    return var_r6;
 }
 
 void fn_802517D4(void) {
