@@ -1039,6 +1039,11 @@ void fn_802802EC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x104C) = arg2;
 }
 
+void fn_802802F8(void *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = M2C_FIELD(arg0, s32 *, 0x1048);
+    *arg2 = M2C_FIELD(arg0, s32 *, 0x104C);
+}
+
 void fn_802805BC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1390) = arg1;
 }
