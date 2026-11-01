@@ -66,6 +66,7 @@ u32 fn_800787F8(void *arg0) {
     return temp_r0;
 }
 
+#pragma dont_inline on
 void fn_80078818(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
 }
@@ -73,6 +74,7 @@ void fn_80078818(void *arg0) {
 void fn_800788BC(void) {
 
 }
+#pragma dont_inline off
 
 void fn_800788C0(void *arg0) {
     void fn_8009429C(void *, s32 *);
