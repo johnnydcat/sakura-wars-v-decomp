@@ -132,7 +132,7 @@ void fn_802AD790(void *arg0, s32 arg1) {
     if (arg1 > 0x7F) {
         arg1 = 0x7F;
     } else {
-        arg1 = arg1 & ~(arg1 >> 31);
+        arg1 = (arg1 < 0) ? 0 : arg1;
     }
     if (arg1 != (s32) M2C_FIELD(arg0, u8 *, 0xA4)) {
         M2C_FIELD(arg0, u8 *, 0xA4) = (u8) arg1;
@@ -284,6 +284,16 @@ u32 fn_802AFB40(void)
   temp_r0 = lbl_8056F5D0;
   lbl_8056F5D0 = temp_r0;
   return temp_r0 >> 0x10U;
+}
+
+s32 fn_802AFB70(s32 arg0, s32 arg1, s32 arg2) {
+    if (arg0 == 1) {
+        return arg1 + arg2;
+    }
+    if (arg0 == 0) {
+        return arg1;
+    }
+    return 0;
 }
 
 void fn_802AFCB0(void **arg0, void *arg1) {
