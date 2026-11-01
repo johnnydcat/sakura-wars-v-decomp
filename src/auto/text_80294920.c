@@ -1,8 +1,33 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80298900(s32 arg0) {
+    M2C_UNK fn_80298770(s32);
+    fn_80298770(arg0 + 4);
+}
+
+void fn_80298940(void *arg0, s8 arg1) {
+    M2C_FIELD(arg0, s8 *, 0x1D) = arg1;
+}
+
+void fn_80299B90(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+}
+
 void fn_80299BB0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+}
+
+void fn_80299BD0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+}
+
+void fn_80299BE0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+}
+
+u8 fn_80299C00(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x99);
 }
 
 void fn_80299C70(void) {
@@ -16,5 +41,10 @@ void fn_80299EF4(void) {
 void fn_80299F20(void *arg0) {
     M2C_UNK fn_802A6B00(s32);
     fn_802A6B00(M2C_FIELD(arg0, s32 *, 8));
+}
+
+M2C_UNK *fn_80299FB0(void) {
+    extern M2C_UNK lbl_80570178;
+    return &lbl_80570178;
 }
 
