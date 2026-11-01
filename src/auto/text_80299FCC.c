@@ -1,6 +1,11 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_8029B0D0(void *arg0, s8 arg1, f32 farg0) {
+    M2C_FIELD(arg0, s8 *, 0x3B) = arg1;
+    M2C_FIELD(arg0, f32 *, 0x54) = farg0;
+}
+
 void fn_8029B550(void) {
     M2C_UNK fn_802B1960();
     fn_802B1960();
