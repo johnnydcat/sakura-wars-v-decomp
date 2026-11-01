@@ -42,3 +42,10 @@ void *fn_8015598C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80155EC8(void *arg0, s32 arg1) {
+    M2C_UNK fn_80155F00();
+    M2C_FIELD(arg0, s32 *, 0x1B0) = arg1;
+    fn_80155F00();
+    M2C_FIELD(arg0, s32 *, 0x4C) = 2;
+}
+
