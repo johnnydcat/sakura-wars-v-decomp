@@ -149,3 +149,8 @@ void fn_80381440(void) {
     strlen();
 }
 
+void fn_80381444(void) {
+    M2C_UNK strcpy();
+    strcpy();
+}
+
