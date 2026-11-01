@@ -1,12 +1,21 @@
 /* Functions from 0x802932CC to 0x802948E0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+} F32x4;
+
 f32 fn_802932D0(f32 arg0) {
     extern f32 lbl_80574F78;
     extern f32 lbl_80574F7C;
     f32 temp_f0;
+    f64 temp_f1;
 
-    temp_f0 = __frsqrte(arg0);
+    temp_f1 = __frsqrte(arg0);
+    temp_f0 = (f32) temp_f1;
     return (lbl_80574F7C - temp_f0 * temp_f0 * arg0) * (temp_f0 * lbl_80574F78);
 }
 
