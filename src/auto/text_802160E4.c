@@ -880,6 +880,10 @@ s32 fn_80234E54(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     return M2C_FIELD(arg0, s32 *, 0x3C);
 }
 
+void fn_802353B4(void *arg0) {
+    M2C_FIELD(arg0, u16 *, 0x98) = 0;
+}
+
 void fn_802353C0(void *arg0) {
     M2C_UNK fn_802353CC();
     M2C_FIELD(arg0, s16 *, 0x98) = (s16) M2C_FIELD(arg0, s16 *, 0x9A);
