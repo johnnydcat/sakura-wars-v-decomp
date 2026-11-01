@@ -1187,3 +1187,15 @@ f32 fn_801D0C38(void *arg0)
   }
 }
 
+void fn_801D0E9C(void *arg0) {
+    M2C_UNK fn_801D0244();
+    M2C_UNK fn_801D020C(void *);
+    M2C_UNK fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    fn_801D0244();
+    fn_801D020C(arg0);
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
