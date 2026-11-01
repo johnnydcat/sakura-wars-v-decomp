@@ -501,7 +501,7 @@ void fn_800F1A40(s32 arg0) {
 }
 
 void fn_800F1A48(s32 arg0) {
-    M2C_UNK fn_800F19D0(s32);
+    M2C_UNK fn_800F19D0();
     fn_800F19D0(arg0 - 0x34);
 }
 
