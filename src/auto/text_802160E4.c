@@ -967,10 +967,12 @@ void fn_802498D4(void) {
     fn_80248D5C();
 }
 
+#pragma dont_inline on
 void fn_802498D8(void) {
     M2C_UNK fn_80248D74();
     fn_80248D74();
 }
+#pragma dont_inline off
 
 void fn_802498DC(void) {
 
