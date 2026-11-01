@@ -737,6 +737,14 @@ void fn_80240CA0(void) {
 
 }
 
+void fn_80240CA4(s32 arg0, s32 arg1) {
+    extern s32 lbl_8045AB98[8];
+    extern s32 lbl_8045AB9C[8];
+
+    lbl_8045AB98[0] = arg0;
+    lbl_8045AB9C[0] = arg1;
+}
+
 void fn_80244D04(void) {
     M2C_UNK fn_80244ED8();
     fn_80244ED8();
