@@ -201,6 +201,12 @@ M2C_UNK *fn_80333FB0(void) {
     return *(M2C_UNK **) lbl_80425590;
 }
 
+M2C_UNK *fn_80333FC0(void) {
+    extern M2C_UNK lbl_804E7410[24];
+
+    return *(M2C_UNK **) lbl_804E7410;
+}
+
 void fn_80333FD0(void) {
     M2C_UNK vsnprintf();
     vsnprintf();
