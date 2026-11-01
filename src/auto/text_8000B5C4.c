@@ -1553,6 +1553,16 @@ void fn_800233D8(void) {
 
 }
 
+s32 fn_80023B7C(s32 arg0) {
+    extern s32 lbl_8056FDC8;
+
+    if (lbl_8056FDC8 == 0) {
+        lbl_8056FDC8 = arg0;
+        return 1;
+    }
+    return 0;
+}
+
 void fn_80023B9C(void) {
     extern s32 lbl_8056FDC8;
     lbl_8056FDC8 = 0;
