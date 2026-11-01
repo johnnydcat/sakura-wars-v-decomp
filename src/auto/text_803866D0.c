@@ -299,6 +299,15 @@ void fn_8039DF9C(f32 farg0, f32 farg1) {
     fn_8039DF20((farg0 * farg0) + (farg1 * farg1));
 }
 
+s32 fn_8039E0FC(s32 arg0) {
+    extern s32 lbl_80570BC8;
+    s32 temp_r3;
+
+    temp_r3 = lbl_80570BC8;
+    lbl_80570BC8 = arg0;
+    return temp_r3;
+}
+
 void fn_8039E28C(void) {
     M2C_UNK fn_80345F00();
     fn_80345F00();
