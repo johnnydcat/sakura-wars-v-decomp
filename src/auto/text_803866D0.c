@@ -195,3 +195,7 @@ void fn_803ABC74(void) {
 
 }
 
+void fn_803ABC78(void) {
+
+}
+
