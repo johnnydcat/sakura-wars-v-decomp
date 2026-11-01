@@ -8240,7 +8240,7 @@ void fn_8012B38C(s32 arg0) {
 }
 
 void fn_8012B394(s32 arg0) {
-    M2C_UNK fn_8012B23C(s32);
+    M2C_UNK fn_8012B23C();
     fn_8012B23C(arg0 - 0x34);
 }
 
