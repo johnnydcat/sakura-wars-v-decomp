@@ -2650,6 +2650,16 @@ s32 fn_80040708(void) {
     return lbl_805709A0;
 }
 
+#pragma dont_inline on
+void fn_80040710(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+#pragma dont_inline off
+
 void fn_80040750(void) {
 
 }
