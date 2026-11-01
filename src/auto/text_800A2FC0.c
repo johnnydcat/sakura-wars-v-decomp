@@ -1317,6 +1317,12 @@ void fn_800DA1F0(s32 arg0) {
     }
 }
 
+s32 fn_800DA230(void) {
+    extern void *lbl_8056FED0;
+
+    return M2C_FIELD(lbl_8056FED0, s32 *, 4) & 0x80000000;
+}
+
 s32 fn_800DA240(void) {
     extern void *lbl_8056FED0;
     return M2C_FIELD(lbl_8056FED0, s32 *, 0x5C);
