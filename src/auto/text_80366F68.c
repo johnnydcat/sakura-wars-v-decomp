@@ -332,6 +332,11 @@ s32 fn_80375EE0(void) {
     return lbl_80570A64;
 }
 
+void fn_8037771C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80379434(s32, s32);
+    fn_80379434(arg0 + 0x10, arg1 + 0x10);
+}
+
 void fn_80379B44(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
