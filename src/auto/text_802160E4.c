@@ -372,6 +372,10 @@ void fn_8023BF80(void) {
     fn_8023A218();
 }
 
+s32 fn_8023C4B0(void *arg0) {
+    return (M2C_FIELD(arg0, s32 *, 0x34C) - 0xC) == 0;
+}
+
 s32 fn_8023C58C(void) {
     return 0x60;
 }
