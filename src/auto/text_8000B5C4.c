@@ -301,3 +301,7 @@ void fn_800696C0(void) {
 
 }
 
+void fn_8006B61C(void) {
+
+}
+
