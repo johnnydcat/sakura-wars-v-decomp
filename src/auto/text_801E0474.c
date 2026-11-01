@@ -77,6 +77,10 @@ void fn_801E6188(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x518) = arg1;
 }
 
+s32 fn_801E6198(void *arg0) {
+    return (M2C_FIELD(arg0, s32 *, 0x500) - 0x12) == 0;
+}
+
 s32 fn_801E61AC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x47C);
 }
