@@ -253,6 +253,18 @@ s32 fn_80353450(void) {
     return *(s32 *)0x800000E4;
 }
 
+s32 fn_80353460(void *arg0) {
+    s32 var_r3;
+    u16 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, u16 *, 0x2C8);
+    var_r3 = 1;
+    if ((temp_r0 != 8) && ((s32) temp_r0 != 0)) {
+        var_r3 = 0;
+    }
+    return var_r3 != 0;
+}
+
 s32 fn_803547B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
 }
