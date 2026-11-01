@@ -1463,6 +1463,17 @@ void fn_8037D4B4(void *arg0, s32 arg1) {
     fn_8037DE54(M2C_FIELD(arg0, s32 *, 0x14), var_r4);
 }
 
+s32 fn_8037DDEC(s32 arg0, s32 arg1) {
+    void *fn_8037D4C8();
+    void *temp_r3;
+
+    temp_r3 = fn_8037D4C8();
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    return M2C_FIELD(temp_r3, s32 *, 0xC);
+}
+
 f32 fn_8037E0B4(void *arg0, f32 farg0)
 {
   extern f32 lbl_805757D0;
