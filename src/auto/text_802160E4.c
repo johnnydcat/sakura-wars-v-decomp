@@ -1057,9 +1057,11 @@ void fn_80247580(void) {
 }
 #pragma dont_inline off
 
+#pragma dont_inline on
 s32 fn_80248D6C(void) {
     return 0;
 }
+#pragma dont_inline off
 
 s32 fn_80248D74(void) {
     return 0;
