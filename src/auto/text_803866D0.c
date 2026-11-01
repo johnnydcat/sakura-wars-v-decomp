@@ -665,7 +665,7 @@ s32 fn_80398648(void) {
 }
 
 void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
-    ((u8 *) arg0)[arg1] = arg2;
+    ((u8 *) arg1)[arg0] = arg2;
 }
 
 void fn_80399CA8(void *arg0) {
