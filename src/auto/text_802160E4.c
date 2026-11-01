@@ -390,6 +390,12 @@ void fn_802339FC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x20) = arg1;
 }
 
+M2C_UNK *fn_80234DF4(void) {
+    extern M2C_UNK lbl_80453AB8[24];
+
+    return *(M2C_UNK **) lbl_80453AB8;
+}
+
 void fn_802353C0(void *arg0) {
     M2C_UNK fn_802353CC();
     M2C_FIELD(arg0, s16 *, 0x98) = (s16) M2C_FIELD(arg0, s16 *, 0x9A);
