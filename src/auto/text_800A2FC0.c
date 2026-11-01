@@ -1161,6 +1161,12 @@ void *fn_800BFF20(void *arg0, s32 arg1) {
 void fn_800BFF78(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x7C) = farg0;
 }
+
+void fn_800BFF80(void) {
+    M2C_UNK fn_800BF56C();
+    fn_800BF56C();
+}
+
 #pragma dont_inline off
 
 void *fn_800C015C(void *arg0) {
