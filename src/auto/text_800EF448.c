@@ -2760,9 +2760,9 @@ void *fn_80102920(void *arg0) {
     return arg0;
 }
 
-void fn_80102C34(s32 arg0) {
-    M2C_UNK fn_80102B4C(s32);
-    fn_80102B4C(arg0 - 0x34);
+void fn_80102C34(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80102B4C(void *, s32);
+    fn_80102B4C((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_80102C3C(s32 arg0) {
