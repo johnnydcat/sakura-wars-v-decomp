@@ -126,7 +126,9 @@ void fn_802B4920(s32 arg0, char *fmt, ...) {
     s32 n;
     char *buf;
 
-    va_start(ap, fmt);
+    *(u32 *) &ap = 0x02000000;
+    ap->overflow_arg_area = (char *) &ap + 0x30;
+    ap->reg_save_area = (char *) &ap - 0x60;
     if (lbl_80570218 != NULL) {
         buf = (char *) lbl_80570218;
     } else {
@@ -134,7 +136,6 @@ void fn_802B4920(s32 arg0, char *fmt, ...) {
     }
     n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
     fn_802B5340(arg0, buf, (n > lbl_8056F5D8 - 1) ? lbl_8056F5D8 - 1 : n, 1);
-    va_end(ap);
 }
 
 void fn_802B4A30(s32 arg0, char *fmt, void *ap) {
