@@ -218,6 +218,13 @@ void fn_8029FE00(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xCF) = arg1;
 }
 
+s32 fn_802A0080(s32 arg0, s32 arg1) {
+    if (arg1 > 0xF) {
+        return 0;
+    }
+    return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x100);
+}
+
 void fn_802A0860(void) {
 
 }
