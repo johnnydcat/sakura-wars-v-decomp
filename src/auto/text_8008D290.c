@@ -38,6 +38,23 @@ void fn_8008D760(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+#pragma dont_inline on
+s32 fn_8008D6FC(void *arg0) {
+    s32 fn_800A6B60();
+    s32 fn_800A3CB4(s32, s32);
+    s32 v;
+
+    v = fn_800A6B60();
+    if (v == 0) {
+        return 0;
+    }
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x8000)) {
+        return 0;
+    }
+    return fn_800A3CB4(v, M2C_FIELD(arg0, s32 *, 0x94)) != 0;
+}
+#pragma dont_inline off
+
 void fn_8008D78C(void *arg0) {
     void fn_8008D3E8(void);
     void fn_8008D310(void *);
