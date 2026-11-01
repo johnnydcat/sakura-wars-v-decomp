@@ -1036,6 +1036,10 @@ s32 fn_80047B84(void) {
     return 0x29;
 }
 
+void fn_80047B8C(s32 *arg0) {
+    *arg0 |= 0x10000000;
+}
+
 s32 fn_80047E1C(void) {
     return 0x32;
 }
