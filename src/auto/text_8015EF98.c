@@ -13,3 +13,4 @@ sp8=0x534C4B49;
 M2C_FIELD(&lbl_80402D70,u32 *,0x1C)=value;
 M2C_FIELD(&lbl_80402D70,u32 *,0x2C)=__lwbrx(&sp8,0);
 }
+__declspec(section ".ctors") static void (*const lbl_803B3128)(void) = fn_8015EF98;
