@@ -368,6 +368,16 @@ void fn_8000FD0C(void) {
     }
 }
 
+s32 fn_8000FD20(void) {
+    s32 fn_80010500(void *);
+    extern s32 lbl_8056FC88;
+
+    if (lbl_8056FC88 != 0) {
+        return fn_80010500((void *) lbl_8056FC88);
+    }
+    return 0;
+}
+
 s32 fn_80010348(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
