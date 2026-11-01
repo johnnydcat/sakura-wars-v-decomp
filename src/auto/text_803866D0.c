@@ -1000,6 +1000,21 @@ void fn_803A0484(void) {
 
 }
 
+void fn_803A0488(void) {
+    M2C_UNK fn_803A0234();
+    M2C_UNK fn_8039B1FC();
+    M2C_UNK fn_80382C88();
+
+    fn_803A0234();
+    fn_8039B1F8();
+    fn_8039FFEC();
+    fn_8039B1FC();
+    fn_80382C88();
+    fn_803A0058();
+    fn_80399D08();
+    fn_803A0054();
+}
+
 void fn_803A04C4(void) {
 
 }
