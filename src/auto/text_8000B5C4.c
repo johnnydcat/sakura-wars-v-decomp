@@ -191,6 +191,20 @@ void fn_8000D744(s32 arg0) {
     fn_8037D388(lbl_8056FCA8, arg0, 0);
 }
 
+s32 fn_8000D760(s32 arg0) {
+    s32 fn_8037D2CC(s32, s32, s32);
+    M2C_UNK fn_8000ED4C(void *, ...);
+    extern s32 lbl_8056FCA8;
+    extern u8 lbl_803DF418[];
+    s32 temp_r3;
+
+    temp_r3 = fn_8037D2CC(lbl_8056FCA8, arg0, 0);
+    if (temp_r3 == 0) {
+        fn_8000ED4C(lbl_803DF418 + 0x58);
+    }
+    return temp_r3;
+}
+
 #pragma dont_inline on
 s32 fn_8000D810(void *arg0) {
     M2C_UNK fn_8037D388(s32, s32, s32);
