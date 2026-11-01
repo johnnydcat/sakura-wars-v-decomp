@@ -1417,11 +1417,7 @@ s32 fn_8001936C(void) {
     M2C_UNK fn_80017D64();
     extern void *lbl_8056FD70;
 
-    if ((u32) lbl_8056FD70 != 0) {
-        fn_80017D64();
-        return 1;
-    }
-    return 0;
+    return lbl_8056FD70 != NULL ? (fn_80017D64(), 1) : 0;
 }
 
 s32 fn_800193A4(void) {
@@ -2447,9 +2443,9 @@ M2C_UNK fn_8002A794(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void (*fn)(void *);
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, u8 **, 4) = lbl_803E54E0;
-    M2C_FIELD(arg0, u32 *, 0x14) = M2C_FIELD(arg0, u32 *, 0x14) | 0x40;
-    fn = M2C_FIELD(M2C_FIELD(arg0, void ***, 4), void (**)(void *), 0x3C);
+    M2C_FIELD(arg0, u32 *, 4) = (u32) lbl_803E54E0;
+    M2C_FIELD(arg0, u32 *, 0x14) |= 0x40;
+    fn = M2C_FIELD(M2C_FIELD(arg0, void * volatile *, 4), void (**)(void *), 0x3C);
     fn(arg0);
     return (M2C_UNK) arg0;
 }
@@ -6893,12 +6889,15 @@ s32 fn_80056F2C(void *arg0) {
     result = 0;
     obj = M2C_FIELD(arg0, void **, 0x28);
     type = M2C_FIELD(obj, s32 *, 0x2C);
-    if (type == 8) {
+    switch (type) {
+    case 8:
         raw = M2C_FIELD(M2C_FIELD(obj, void **, 0x30), u32 *, 0);
-        result = ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw >> 24) | (raw << 24);
-    } else if (type == 0) {
+        result = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
+        break;
+    case 0:
         raw = M2C_FIELD(M2C_FIELD(obj, void **, 0x30), u32 *, 0x18);
-        result = ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw >> 24) | (raw << 24);
+        result = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
+        break;
     }
     return result;
 }
@@ -7085,8 +7084,8 @@ M2C_UNK fn_80059E94(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     f32 f1;
 
     fn_80022978(arg0);
-    f1 = lbl_805715E0;
     f0 = lbl_805715E4;
+    f1 = lbl_805715E0;
     M2C_FIELD(arg0, u8 **, 4) = lbl_803E6C38;
     M2C_FIELD(arg0, f32 *, 0x38) = f1;
     M2C_FIELD(arg0, f32 *, 0x34) = f1;
