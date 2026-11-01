@@ -783,6 +783,22 @@ s32 fn_80363EEC(void) {
     return lbl_805709B4;
 }
 
+void *fn_80364104(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    extern u8 lbl_803DF4E0[];
+
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 s32 fn_80365460(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xE4C) != 0;
 }
