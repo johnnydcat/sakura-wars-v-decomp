@@ -54,6 +54,7 @@ void *fn_80367D38(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline on
 void fn_80369670(void) {
     M2C_UNK fn_8039BB6C(M2C_UNK);
     fn_8039BB6C(0);
