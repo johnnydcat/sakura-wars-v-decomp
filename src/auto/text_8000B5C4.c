@@ -988,6 +988,10 @@ s32 fn_80045068(void) {
     return 0x14;
 }
 
+void fn_80045070(s32 *arg0) {
+    *arg0 |= 0x10000000;
+}
+
 s32 fn_800452E8(void) {
     return 0x19;
 }
