@@ -448,13 +448,15 @@ void fn_80396D54(void) {
 
 u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 mid;
+    u16 *tbl;
 
+    tbl = arg0;
     while (arg2 - arg1 > 1) {
         mid = (arg1 + arg2) >> 1;
         if (arg3 >= arg0[mid]) {
             arg1 = mid;
         }
-        if (arg3 < arg0[mid]) {
+        if (arg3 < tbl[mid]) {
             arg2 = mid;
         }
     }
@@ -1529,10 +1531,21 @@ void fn_803A4424(s32 arg0, s32 arg1) {
     fn_803A33DC(arg0, arg1, fn_803A42A4);
 }
 
+#pragma dont_inline on
 s32 fn_803A4AD4(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1D8) = (s32) (M2C_FIELD(arg0, s32 *, 0x1D8) + 1);
     return 1;
 }
+
+s32 fn_803A4AE8(void *arg0) {
+    s32 result;
+
+    result = fn_803A4AD4(arg0, M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0x10));
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    return result;
+}
+#pragma dont_inline off
 
 void fn_803A4B68(s32 arg0, s32 arg1) {
     M2C_UNK fn_803A33DC(s32, s32, void (*)());
