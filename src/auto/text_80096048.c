@@ -50,6 +50,8 @@ void *fn_8009695C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline off
+
 s32 fn_80096CB8(void) {
     return 0;
 }
