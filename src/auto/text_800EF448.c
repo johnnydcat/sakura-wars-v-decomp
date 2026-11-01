@@ -4250,9 +4250,9 @@ void fn_80111408(s32 arg0, s32 arg1) {
     }
 }
 
-void fn_80111A88(s32 arg0) {
-    M2C_UNK fn_801119A0(s32);
-    fn_801119A0(arg0 - 0x34);
+void fn_80111A88(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801119A0(void *, s32);
+    fn_801119A0((char *)arg0 - 0x34, arg1);
 }
 
 #pragma dont_inline on
