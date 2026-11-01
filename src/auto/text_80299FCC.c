@@ -124,6 +124,10 @@ void fn_8029E550(s32 arg0) {
     fn_8029CE00(arg0 + 8);
 }
 
+s32 fn_8029E790(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x14);
+}
+
 void fn_8029E7A0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
