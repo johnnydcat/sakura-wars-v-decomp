@@ -240,6 +240,11 @@ void fn_803A1BF8(void) {
 
 }
 
+void fn_803A1CF4(s32 *arg0) {
+    M2C_UNK fn_803AAF30(s32);
+    fn_803AAF30(*arg0);
+}
+
 void fn_803A1DDC(void) {
 
 }
