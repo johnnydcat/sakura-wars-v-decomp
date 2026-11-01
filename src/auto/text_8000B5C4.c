@@ -633,6 +633,11 @@ void fn_80040420(void) {
     fn_803A1194();
 }
 
+s32 fn_80040708(void) {
+    extern s32 lbl_805709A0;
+    return lbl_805709A0;
+}
+
 void fn_80040750(void) {
 
 }
