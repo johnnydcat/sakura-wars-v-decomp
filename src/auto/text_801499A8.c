@@ -27,10 +27,11 @@ void fn_80149E14(void *arg0) {
         return;
     }
     v = M2C_FIELD(arg0, s32 *, 0x4C);
-    if (v == 6) {
+    switch (v) {
+    case 6:
+    case 0:
         return;
-    }
-    if (v != 0) {
+    default:
         fn_8014B6A0(arg0);
     }
 }
@@ -39,6 +40,29 @@ void fn_8014A22C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 1) {
         M2C_FIELD(arg0, s32 *, 0x4C) = 4;
     }
+}
+
+void fn_8014A2C4(void *arg0, f32 farg0) {
+    extern void *lbl_8056FFBC;
+    s32 temp_r0;
+    s32 var_r4;
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 1)) {
+        return;
+    }
+    var_r4 = 0;
+    if ((u32) (M2C_FIELD(arg0, s32 *, 0x4C) - 2) <= 1U) {
+        var_r4 = 1;
+    }
+    if (var_r4 != 0) {
+        return;
+    }
+    temp_r0 = M2C_FIELD(lbl_8056FFBC, s32 *, 0x68);
+    if (temp_r0 == 0) {
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0x194) = temp_r0;
+    M2C_FIELD(arg0, f32 *, 0x198) = farg0;
 }
 
 void fn_8014A30C(void *arg0) {
@@ -53,7 +77,7 @@ void fn_8014A30C(void *arg0) {
         return;
     }
     M2C_FIELD(arg0, s32 *, 0x194) = temp_r5;
-    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) | 4;
+    M2C_FIELD(arg0, u32 *, 4) |= 4;
     M2C_FIELD(arg0, s32 *, 0x4C) = 1;
 }
 
