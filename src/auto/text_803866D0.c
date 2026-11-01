@@ -13,6 +13,11 @@ void fn_80387F7C(void) {
 
 }
 
+void fn_80387F80(M2C_UNK arg0) {
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    fn_8039EBF0(arg0, 0x50);
+}
+
 void fn_803880F0(void) {
 
 }
