@@ -4306,10 +4306,6 @@ void fn_80044504(void *arg0) {
     }
 }
 
-static u32 swap32(u32 v) {
-    return ((v & 0xFF) << 24) | ((v & 0xFF00) << 8) | ((v >> 8) & 0xFF00) | ((v >> 24) & 0xFF);
-}
-
 void fn_800445E4(void *arg0, s32 arg1, u32 arg2) {
     void fn_80044504(void *);
     void *obj;
