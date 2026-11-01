@@ -907,6 +907,10 @@ s32 fn_802355B8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
 
+s32 fn_80235620(void *arg0) {
+    return M2C_FIELD(arg0, s8 *, 0xD);
+}
+
 s32 fn_80235698(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
