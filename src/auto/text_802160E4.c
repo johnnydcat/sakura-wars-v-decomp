@@ -204,6 +204,18 @@ s32 fn_80225DF0(void) {
     return 0;
 }
 
+s32 fn_80225DF8(u8 *arg0) {
+    u8 *p;
+    s32 len;
+
+    p = arg0 - 1;
+    len = -1;
+    do {
+        len++;
+    } while (*++p != 0);
+    return len;
+}
+
 s32 TRKTargetContinue(void) {
     M2C_UNK ReserveEXI2Port();
     M2C_UNK TRKSwapAndGo();
