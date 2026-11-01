@@ -143,6 +143,18 @@ u8 fn_802C5290(void) {
     return temp_r31;
 }
 
+u8 fn_802C5700(void) {
+    M2C_UNK OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts();
+    extern u8 lbl_8057037D;
+    u8 temp_r31;
+
+    OSDisableInterrupts();
+    temp_r31 = lbl_8057037D;
+    OSRestoreInterrupts();
+    return temp_r31;
+}
+
 void fn_802C6C00(void) {
     M2C_UNK fn_802CF090();
     fn_802CF090();
