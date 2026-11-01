@@ -644,6 +644,12 @@ void fn_8022FCBC(void) {
 
 }
 
+#pragma dont_inline on
+M2C_UNK fn_8022FEE8(s32 arg0) {
+    return M2C_FIELD((void *)arg0, s8 *, 0x4D);
+}
+#pragma dont_inline off
+
 void fn_8022FEF4(void *arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
