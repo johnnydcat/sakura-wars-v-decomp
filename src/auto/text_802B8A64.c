@@ -518,6 +518,17 @@ void fn_80317BA0(void) {
     M2C_FIELD(__cpReg, s16 *, 4) = 4;
 }
 
+void fn_80317BF0(void *arg0) {
+    f32 var_f0;
+
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x18) == 1) {
+        var_f0 = M2C_FIELD(arg0, f32 *, 4);
+    } else {
+        var_f0 = M2C_FIELD(arg0, f32 *, 8);
+    }
+    M2C_FIELD(arg0, f32 *, 0xC) = var_f0;
+}
+
 s32 fn_80318250(void) {
     return 1;
 }
