@@ -929,7 +929,7 @@ void fn_80240CA4(s32 arg0, s32 arg1) {
     lbl_8045AB9C[0] = arg1;
 }
 
-void fn_80244D04(void) {
+void fn_80244D04(void *arg0) {
     M2C_UNK fn_80244ED8();
     fn_80244ED8();
 }
