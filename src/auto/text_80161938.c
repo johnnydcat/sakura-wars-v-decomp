@@ -314,6 +314,12 @@ void fn_80175CA0(void *arg0, s32 arg1, s32 arg2) {
     fn_800605AC(M2C_FIELD(arg0, s32 **, 0x108)[arg2]);
 }
 
+void fn_80175CB0(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800605F0(s32);
+
+    fn_800605F0(M2C_FIELD(arg0, s32 **, 0x108)[arg2]);
+}
+
 void fn_80175D84(s32 arg0) {
     M2C_UNK fn_80175D04(s32);
     fn_80175D04(arg0 - 0x34);
