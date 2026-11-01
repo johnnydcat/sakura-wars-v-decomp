@@ -5248,6 +5248,16 @@ void fn_8013A0DC(void *arg0) {
     fn_80192CA0(arg0);
 }
 
+s32 fn_8013A11C(s32 arg0, s32 arg1) {
+    s32 fn_8013A178();
+    s32 fn_801C8110(s32, s32);
+
+    if ((arg1 == 9) && (fn_8013A178() == 0)) {
+        return 0;
+    }
+    return fn_801C8110(arg0, arg1);
+}
+
 void fn_8013A438(void *arg0) {
     M2C_UNK fn_80193BB0();
     fn_80193BB0();
