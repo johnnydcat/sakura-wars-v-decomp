@@ -262,6 +262,14 @@ void fn_800D63CC(s32 arg0) {
     fn_800D61E8(lbl_8056FEB0, arg0);
 }
 
+void fn_800D6588(void) {
+    M2C_UNK fn_800D63D8(void);
+    M2C_UNK fn_8000C4E0(void);
+
+    fn_800D63D8();
+    fn_8000C4E0();
+}
+
 void fn_800D65AC(void) {
     M2C_UNK fn_800D63D8(void);
     M2C_UNK fn_8000C5EC(void);
