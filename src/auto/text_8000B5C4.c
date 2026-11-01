@@ -1015,6 +1015,10 @@ s32 fn_8005E5E0(void) {
     return 9;
 }
 
+s32 fn_8005EAE4(void) {
+    return 0x96;
+}
+
 void fn_8005F8B8(void) {
 
 }
