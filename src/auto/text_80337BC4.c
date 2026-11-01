@@ -273,6 +273,14 @@ void fn_8035C1E0(void) {
     lbl_805708E0 = 1;
 }
 
+void fn_8035C250(void) {
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    extern M2C_UNK lbl_805708D0;
+    extern s32 lbl_805708DC;
+    lbl_805708DC = 1;
+    fn_803545C0(&lbl_805708D0);
+}
+
 void fn_8035C260(void) {
 
 }
