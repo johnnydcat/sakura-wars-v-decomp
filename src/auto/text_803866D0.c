@@ -336,6 +336,11 @@ void fn_8039E28C(void) {
     fn_80345F00();
 }
 
+void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80345F70(s32, s32, s32);
+    fn_80345F70(arg1, arg2, arg0);
+}
+
 void fn_8039EBA4(void) {
     fn_8039E28C();
 }
