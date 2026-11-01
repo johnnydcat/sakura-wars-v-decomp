@@ -364,6 +364,11 @@ void fn_8035FA70(void) {
 
 }
 
+void fn_8035FDD0(f32 farg0) {
+    extern void *lbl_80570978;
+    M2C_FIELD(lbl_80570978, f32 *, 0x220) = farg0;
+}
+
 void fn_80360E08(void) {
     M2C_UNK fn_8039F204();
     fn_8039F204();
