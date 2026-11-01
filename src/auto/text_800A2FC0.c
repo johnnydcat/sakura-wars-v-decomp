@@ -1572,6 +1572,7 @@ s32 fn_800EC4D8(s32 arg0) {
     }
 }
 
+#pragma dont_inline on
 void fn_800EC5AC(void) {
     M2C_UNK fn_800EC560(void);
     M2C_UNK fn_800EE1A4(void);
@@ -1579,6 +1580,7 @@ void fn_800EC5AC(void) {
     fn_800EC560();
     fn_800EE1A4();
 }
+#pragma dont_inline off
 
 s32 fn_800EC5D0(s32 arg0) {
     switch (arg0) {                                 /* irregular */
