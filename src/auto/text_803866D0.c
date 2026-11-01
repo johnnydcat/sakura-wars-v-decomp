@@ -1289,6 +1289,12 @@ s32 fn_803A8CBC(void *arg0) {
     return var_r0;
 }
 
+void fn_803A8EA8(M2C_UNK arg0, M2C_UNK arg1) {
+    M2C_UNK fn_803A8EB0(M2C_UNK, M2C_UNK, M2C_UNK);
+
+    fn_803A8EB0(arg0, arg1, 0);
+}
+
 s32 fn_803A9750(s32 arg0, s32 arg1) {
     return arg0 - arg1;
 }
