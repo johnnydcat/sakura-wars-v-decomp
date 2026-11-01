@@ -202,6 +202,27 @@ void *fn_802B60B0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_802B7280(s32 arg0, char *fmt, ...) {
+    extern void *lbl_80570220;
+    extern s32 lbl_8056F5DC;
+    M2C_UNK fn_802B7CB0();
+    M2C_UNK fn_80220694();
+    va_list ap;
+    s32 n;
+    char *buf;
+
+    *(u32 *) &ap = 0x02000000;
+    ap->overflow_arg_area = (char *) &ap + 0x30;
+    ap->reg_save_area = (char *) &ap - 0x60;
+    if (lbl_80570220 != NULL) {
+        buf = (char *) lbl_80570220;
+    } else {
+        buf = (char *) __alloca(lbl_8056F5DC);
+    }
+    n = fn_80220694(buf, lbl_8056F5DC, fmt, ap);
+    fn_802B7CB0(arg0, buf, (n > lbl_8056F5DC - 1) ? lbl_8056F5DC - 1 : n, 1);
+}
+
 void fn_802B7390(s32 arg0, char *fmt, void *ap) {
     extern void *lbl_80570220;
     extern s32 lbl_8056F5DC;
