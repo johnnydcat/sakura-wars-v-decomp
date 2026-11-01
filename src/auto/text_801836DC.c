@@ -149,3 +149,7 @@ void fn_801BD144(void) {
     fn_801C123C();
 }
 
+void fn_801BE0EC(void) {
+
+}
+
