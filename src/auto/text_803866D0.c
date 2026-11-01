@@ -885,6 +885,13 @@ void fn_803A27C4(s32 arg0) {
     fn_8037CF7C((arg0 + 0x1F) & 0xFFFFFFE0, 0);
 }
 
+#pragma dont_inline on
+void fn_803A27D4(s32 arg0) {
+    M2C_UNK fn_8037D0E8(s32, M2C_UNK);
+    fn_8037D0E8(arg0, 0);
+}
+#pragma dont_inline off
+
 s32 fn_803A2C60(void) {
     return 0;
 }
