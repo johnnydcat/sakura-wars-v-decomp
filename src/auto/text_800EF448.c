@@ -17,6 +17,10 @@ s32 fn_800F02DC(void) {
     return 1;
 }
 
+s32 fn_800F02E4(void) {
+    return 0;
+}
+
 void fn_800F0310(void) {
 
 }
