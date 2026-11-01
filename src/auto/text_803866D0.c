@@ -22,6 +22,11 @@ void fn_80388528(void) {
     fn_8038C190();
 }
 
+void fn_80388B9C(s32 arg0) {
+    extern s32 lbl_80570AE8;
+    lbl_80570AE8 = arg0;
+}
+
 void fn_8038BBF8(void) {
     M2C_UNK fn_8038B8B4();
     fn_8038B8B4();
