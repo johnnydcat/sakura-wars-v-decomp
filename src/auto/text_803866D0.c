@@ -521,6 +521,11 @@ void fn_803A32C0(void) {
 
 }
 
+s32 fn_803A4AD4(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x1D8) = (s32) (M2C_FIELD(arg0, s32 *, 0x1D8) + 1);
+    return 1;
+}
+
 s32 fn_803A5324(u32 arg0) {
     return (arg0 >> 2U) & 0xF;
 }
