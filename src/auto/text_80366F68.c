@@ -773,6 +773,21 @@ u16 fn_8037047C(s32 arg0) {
     return var_r31;
 }
 
+void fn_80370504(void) {
+    extern void *lbl_80570A10;
+    void (*fn)();
+    void *p;
+
+    p = lbl_80570A10;
+    while (p != NULL) {
+        fn = M2C_FIELD(p, void (**)(), 4);
+        if (fn != NULL) {
+            fn();
+        }
+        p = M2C_FIELD(p, void **, 0xC);
+    }
+}
+
 void fn_8037059C(void) {
     extern s32 lbl_80570A18;
     lbl_80570A18 = 0;
