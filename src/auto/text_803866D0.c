@@ -1844,12 +1844,14 @@ void fn_803AB0E0(void *arg0) {
     }
 }
 
+#pragma dont_inline on
 s32 fn_803AB474(void *arg0) {
     if (arg0 != NULL) {
         return M2C_FIELD(arg0, s32 *, 0xC);
     }
     return 0;
 }
+#pragma dont_inline off
 
 void fn_803AB4B8(void *arg0, s32 arg1) {
     M2C_UNK fn_803AB48C(M2C_UNK, s32);
