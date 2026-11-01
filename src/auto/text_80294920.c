@@ -73,6 +73,17 @@ void fn_80299C70(void) {
 
 }
 
+void fn_80299C80(void *arg0, f32 farg0) {
+    extern f32 lbl_80575024;
+    f32 var_f1;
+
+    var_f1 = farg0;
+    if (var_f1 < lbl_80575024) {
+        var_f1 = lbl_80575024;
+    }
+    M2C_FIELD(arg0, f32 *, 0xB0) = var_f1;
+}
+
 void fn_80299EF4(void) {
 
 }
