@@ -2031,6 +2031,15 @@ void fn_8006AADC(void) {
     }
 }
 
+void fn_8006AAF0(void) {
+    void fn_8006A8CC(void *);
+    extern s32 lbl_8056FDE0;
+
+    if (lbl_8056FDE0 != 0) {
+        fn_8006A8CC((void *) lbl_8056FDE0);
+    }
+}
+
 void fn_8006ADF4(s32 *arg0) {
     *arg0 = 0;
 }
