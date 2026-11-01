@@ -157,6 +157,13 @@ s32 fn_803914B0(s32 *arg0) {
     return (*arg0 * 0x90) + 0x114;
 }
 
+void fn_80391A00(void *arg0, s32 arg1) {
+    M2C_UNK fn_80391A10(void *, s32 *, s32);
+    extern s32 lbl_803DB498[12];
+
+    fn_80391A10(arg0, lbl_803DB498, arg1);
+}
+
 void fn_80392650(void *arg0) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0x20) = 0;
