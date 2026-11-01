@@ -266,6 +266,23 @@ void fn_801671C8(void *arg0) {
     }
 }
 
+void fn_801671F4(void *arg0) {
+    M2C_UNK fn_8014B7F0();
+    s32 v;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    v = M2C_FIELD(arg0, s32 *, 0x4C);
+    switch (v) {
+    case 9:
+    case 0:
+        return;
+    default:
+        fn_8014B7F0();
+    }
+}
+
 s32 fn_80167254(void *arg0) {
     s32 temp_r0;
 
