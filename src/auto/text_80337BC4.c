@@ -613,6 +613,12 @@ void fn_80360F2C(void) {
     lbl_80570980 = 0;
 }
 
+s32 fn_80360FF8(void) {
+    M2C_UNK fn_8039F0EC();
+    fn_8039F0EC();
+    return 1;
+}
+
 s32 fn_80362470(void) {
     extern s32 lbl_805709A0;
     extern s32 lbl_805709A4;
