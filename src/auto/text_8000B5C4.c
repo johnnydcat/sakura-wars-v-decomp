@@ -1658,6 +1658,14 @@ s32 fn_80030A80(void) {
     return 0xCB;
 }
 
+void fn_80030A88(s32 *arg0) {
+    M2C_UNK fn_80030C40();
+    M2C_UNK fn_800310B8(s32 *);
+    fn_80030C40();
+    fn_800310B8(arg0);
+    *arg0 |= 0x10000000;
+}
+
 void fn_800311F8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80031164(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
