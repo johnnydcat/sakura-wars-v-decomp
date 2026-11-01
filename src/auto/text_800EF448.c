@@ -696,6 +696,11 @@ void fn_80104398(s32 arg0) {
     fn_80103DB4(arg0 - 0x34);
 }
 
+void fn_801043A0(s32 arg0) {
+    M2C_UNK fn_80104310(s32);
+    fn_80104310(arg0 - 0x34);
+}
+
 void fn_80105570(void) {
     M2C_UNK fn_8018DBE0();
     fn_8018DBE0();
