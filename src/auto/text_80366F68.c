@@ -207,6 +207,16 @@ void fn_8036FED0(s32 arg0) {
     fn_80397FE8(arg0 + 0x3C);
 }
 
+void fn_8037059C(void) {
+    extern s32 lbl_80570A18;
+    lbl_80570A18 = 0;
+}
+
+void fn_803705A8(void) {
+    extern s32 lbl_80570A18;
+    lbl_80570A18 = 0;
+}
+
 void fn_80370F10(void) {
 
 }
