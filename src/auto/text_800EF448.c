@@ -213,9 +213,9 @@ void fn_800F0488(s32 arg0) {
     fn_800F0188(arg0 - 0x14);
 }
 
-void fn_800F0490(s32 arg0) {
-    M2C_UNK fn_800F03FC(s32);
-    fn_800F03FC(arg0 - 0x34);
+void fn_800F0490(s32 arg0, s32 arg1) {
+    void *fn_800F03FC(void *, s32);
+    fn_800F03FC((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_800F0498(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
