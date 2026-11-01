@@ -2011,16 +2011,14 @@ void fn_800477FC(void *arg0, s32 arg1) {
 void *fn_80047824(void *arg0) {
     void fn_80022978();
     extern M2C_UNK lbl_803E61B8[16];
-    extern f32 lbl_805713D0;
-    f32 f;
+    extern const f32 lbl_805713D0;
 
     fn_80022978(arg0);
-    f = lbl_805713D0;
     M2C_FIELD(arg0, void **, 4) = lbl_803E61B8;
-    M2C_FIELD(arg0, f32 *, 0x30) = f;
-    M2C_FIELD(arg0, f32 *, 0x34) = f;
-    M2C_FIELD(arg0, f32 *, 0x38) = f;
-    M2C_FIELD(arg0, f32 *, 0x3C) = f;
+    M2C_FIELD(arg0, f32 *, 0x30) = lbl_805713D0;
+    M2C_FIELD(arg0, f32 *, 0x34) = lbl_805713D0;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_805713D0;
+    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_805713D0;
     return arg0;
 }
 
