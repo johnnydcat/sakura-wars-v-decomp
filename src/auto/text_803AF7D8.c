@@ -1,12 +1,28 @@
 /* Functions from 0x803AF7D8 to 0x803B3068, found by decomp-toolkit. */
 #include "common.h"
 
+s32 fn_803AF7D8(void) {
+    return 0x5000;
+}
+
 void fn_803B00B0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
 }
 
 void fn_803B00DC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+}
+
+void fn_803B0318(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x10) = farg0;
+}
+
+void fn_803B0320(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x14) = farg0;
+}
+
+void fn_803B033C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
 }
 
 void fn_803B0344(void *arg0, s32 arg1) {
@@ -17,6 +33,11 @@ s32 fn_803B034C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
+void fn_803B0DF4(s32 arg0) {
+    M2C_UNK fn_803B0CB4(s32);
+    fn_803B0CB4(arg0 - 0x50);
+}
+
 void fn_803B0DFC(s32 arg0) {
     extern s32 lbl_80570C34;
     lbl_80570C34 = arg0;
@@ -25,5 +46,9 @@ void fn_803B0DFC(s32 arg0) {
 s32 fn_803B0E04(void) {
     extern s32 lbl_80570C34;
     return lbl_80570C34;
+}
+
+s32 fn_803B27B0(s32 arg0) {
+    return arg0 + 0x30;
 }
 
