@@ -1084,6 +1084,21 @@ void *fn_800F2BCC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
+void *fn_800F2D58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_800F2DD8(void *, s32, s32, s32, s32);
+    void *obj;
+
+    if (arg1 == 7) {
+        obj = fn_8001787C(0x64);
+        if (obj != NULL) {
+            return fn_800F2DD8(obj, arg0, arg1, arg2, arg3);
+        }
+        return obj;
+    }
+    return NULL;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_800F2E90(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
