@@ -344,6 +344,12 @@ void fn_802EB264(s32 arg0) {
     fn_802EB080(1, arg0);
 }
 
+void fn_802F10B8(void) {
+    M2C_UNK fn_802F1280(M2C_UNK);
+    fn_802F1280(0x11);
+    fn_802F1280(0x13);
+}
+
 void fn_802F1CAC(void) {
 
 }
