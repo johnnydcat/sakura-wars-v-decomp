@@ -109,3 +109,7 @@ void fn_8039FEB0(void) {
 
 }
 
+void fn_8039FF04(void) {
+
+}
+
