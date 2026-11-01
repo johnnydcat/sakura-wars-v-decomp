@@ -58,3 +58,8 @@ void TRKUARTInterruptHandler(void) {
 
 }
 
+void fn_8022CC38(void) {
+    M2C_UNK DCInvalidateRange();
+    DCInvalidateRange();
+}
+
