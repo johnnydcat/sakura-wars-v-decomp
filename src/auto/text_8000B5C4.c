@@ -2176,6 +2176,16 @@ s32 fn_80050620(void) {
     return 0x25B;
 }
 
+void fn_80050A58(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80050900(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x40);
+    if (ptr != NULL) {
+        fn_80050900(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_80050AB8(void) {
     return 0x25C;
 }
