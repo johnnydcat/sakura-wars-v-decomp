@@ -1692,6 +1692,15 @@ s32 fn_80031FCC(void) {
     return 0x268;
 }
 
+void fn_80032304(void *arg0) {
+    M2C_UNK fn_80032318();
+
+    if (M2C_FIELD(arg0, s32 *, 0) & 0x08000000) {
+        return;
+    }
+    fn_80032318();
+}
+
 void fn_800324F8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void fn_8003242C(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
@@ -2079,6 +2088,29 @@ void fn_800455C0(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
         fn_8039EA48(arg1, arg1, M2C_FIELD(arg0, s32 *, 0x30), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x38));
     }
+}
+
+f32 fn_80045774(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 fn_800233F0(s32);
+    f32 fn_8039E128(f32);
+    void *obj;
+    u32 raw;
+    s32 type;
+    f32 diff;
+
+    obj = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(obj, u32 *, 0x18);
+    type = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
+    diff = farg1 - farg0;
+    switch (type) {
+    case 0:
+    case 1:
+        return farg0 + diff * fn_800233F0(arg1);
+    case 2:
+    case 3:
+        return farg0 + fn_8039E128(diff);
+    }
+    return farg0;
 }
 
 void fn_800458B4(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
