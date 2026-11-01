@@ -1909,6 +1909,17 @@ f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
     return var_f29;
 }
 
+void fn_80023824(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
+    f64 fn_8022457C(f32, f32);
+    s32 fn_80381544(f32);
+    f32 fn_8039DF20(f32);
+    extern const f32 lbl_80570FE8;
+
+    M2C_FIELD(arg0, s32 *, 4) = fn_80381544(lbl_80570FE8 * (f32) fn_8022457C(farg0, farg2));
+    M2C_FIELD(arg0, s32 *, 0) = -fn_80381544(lbl_80570FE8 * (f32) fn_8022457C(farg1, fn_8039DF20(farg0 * farg0 + farg2 * farg2)));
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+
 s32 fn_80023B7C(s32 arg0) {
     extern s32 lbl_8056FDC8;
 
