@@ -19,6 +19,19 @@ void *fn_802A8D90(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_802A8DF0(void *arg0, s32 arg1) {
+    M2C_UNK fn_802ABEA0(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_802ABEA0(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_802AB3F0(void) {
 
 }
