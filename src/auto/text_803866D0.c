@@ -98,6 +98,13 @@ s32 fn_803907A8(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 4) + (arg1 * 0x30);
 }
 
+s32 fn_803914B0(s32 *arg0) {
+    if (arg0 == NULL) {
+        return 0;
+    }
+    return (*arg0 * 0x90) + 0x114;
+}
+
 void fn_80392650(void *arg0) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0x20) = 0;
