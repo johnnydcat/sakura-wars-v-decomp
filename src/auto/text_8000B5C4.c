@@ -642,6 +642,10 @@ void fn_80040750(void) {
 
 }
 
+s32 fn_80041550(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x24);
+}
+
 void fn_80041558(void) {
     M2C_UNK fn_803A1240();
     fn_803A1240();
