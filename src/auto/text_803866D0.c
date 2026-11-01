@@ -784,6 +784,11 @@ void fn_803A04C4(void) {
 
 }
 
+void fn_803A0504(s32 arg0) {
+    extern s32 lbl_8056EB50[];
+    lbl_8056EB50[1] = arg0;
+}
+
 void fn_803A0514(s32 arg0) {
     extern s32 lbl_8056EB50[];
     lbl_8056EB50[0] = arg0;
