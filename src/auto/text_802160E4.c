@@ -86,6 +86,12 @@ s32 gdev_cc_post_stop(void) {
     return 0;
 }
 
+s32 gdev_cc_initinterrupts(void) {
+    M2C_UNK fn_80214910();
+    fn_80214910();
+    return 0;
+}
+
 void fn_80224B18(void) {
 
 }
