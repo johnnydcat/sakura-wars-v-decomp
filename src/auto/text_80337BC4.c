@@ -44,6 +44,10 @@ void fn_8035DC4C(void) {
 
 }
 
+s32 fn_8035DF6C(void) {
+    return 0;
+}
+
 void fn_8035DF84(void) {
 
 }
