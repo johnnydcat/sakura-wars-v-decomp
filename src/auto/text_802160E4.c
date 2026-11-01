@@ -370,3 +370,7 @@ void fn_80257C70(void) {
 
 }
 
+void fn_8025DEB8(void) {
+
+}
+
