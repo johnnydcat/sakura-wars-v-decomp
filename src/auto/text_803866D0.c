@@ -693,6 +693,7 @@ s32 fn_8039ADCC(void) {
     return M2C_FIELD(lbl_8056EAF0, s32 *, 0x1C);
 }
 
+#pragma dont_inline on
 s32 fn_8039AE3C(f32 farg0) {
     return (s32) farg0;
 }
