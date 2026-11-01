@@ -105,3 +105,8 @@ void fn_801A73D8(void) {
 
 }
 
+void fn_801AB02C(void) {
+    M2C_UNK fn_801AA2C8();
+    fn_801AA2C8();
+}
+
