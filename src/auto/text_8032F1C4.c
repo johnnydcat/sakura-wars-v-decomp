@@ -9,6 +9,10 @@ s32 fn_803329A0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x54);
 }
 
+s32 fn_803329C0(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x58);
+}
+
 s32 fn_803329F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x5C);
 }
@@ -25,6 +29,10 @@ void fn_80333FE0(void) {
 
 s32 fn_80335360(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x54);
+}
+
+s32 fn_80335380(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x58);
 }
 
 s32 fn_803353B0(void *arg0) {
