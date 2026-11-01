@@ -69,6 +69,11 @@ void fn_803427C0(void *arg0) {
     fn_803421E0(M2C_FIELD(arg0, s32 *, 4));
 }
 
+s32 nandIsInitialized(void) {
+    extern s32 s_libState_805706A8;
+    return (s_libState_805706A8 - 2) == 0;
+}
+
 u8 fn_8034AC30(void) {
     return (u8) *(s32 *)0xCD006024;
 }
