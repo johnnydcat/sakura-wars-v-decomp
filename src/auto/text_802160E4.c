@@ -1197,6 +1197,10 @@ s32 fn_80280CE4(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x44)), s32 *, 0x1FDC);
 }
 
+s32 fn_80280CF4(s32 arg0, s32 arg1) {
+    return M2C_FIELD((arg0 + (arg1 * 0x44)), s32 *, 0x1FE4) != 0;
+}
+
 s32 fn_80280DD0(void) {
     return 0;
 }
