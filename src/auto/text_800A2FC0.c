@@ -1830,6 +1830,29 @@ void *fn_800D8CA8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_800D8E94(void *arg0) {
+    s32 fn_800116AC(M2C_UNK *);
+    M2C_UNK fn_800D62F4(void *, s32, M2C_UNK);
+    M2C_UNK fn_800D7FE8();
+    struct V3 {
+        s32 a;
+        s32 b;
+        s32 c;
+    };
+    extern struct V3 lbl_803ED490;
+    extern M2C_UNK lbl_803ED4A8[14];
+
+    fn_800D7FE8();
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = lbl_803ED4A8;
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    fn_800D62F4(arg0, fn_800116AC(lbl_803ED4A8), 0);
+    *(struct V3 *) ((char *) arg0 + 0x34) = lbl_803ED490;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x80000000);
+    return arg0;
+}
+
 void *fn_800D94D8(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
