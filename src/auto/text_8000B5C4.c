@@ -1037,6 +1037,7 @@ void fn_80029294(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
+#pragma dont_inline on
 void fn_80029390(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
@@ -1044,7 +1045,7 @@ void fn_80029390(void *arg0) {
         M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
     }
 }
-
+#pragma dont_inline off
 s32 fn_80029C5C(void) {
     return 0x26B;
 }
