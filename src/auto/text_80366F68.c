@@ -140,3 +140,7 @@ void fn_8037EF34(void) {
 
 }
 
+void fn_8037FB80(void) {
+
+}
+
