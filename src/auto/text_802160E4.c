@@ -285,3 +285,7 @@ void fn_8024E8F0(void) {
     fn_8022F074();
 }
 
+void fn_8024E8F4(void) {
+
+}
+
