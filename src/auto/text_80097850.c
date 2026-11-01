@@ -59,10 +59,10 @@ s32 fn_80097D30(void *arg0) {
 }
 
 s32 fn_80097D38(void *arg0) {
-    u32 v;
+    u16 flag;
 
-    v = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), u16 *, 0x11C) & 0x8000;
-    return v == 0;
+    flag = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), u16 *, 0x11C) & 0x8000;
+    return flag == 0;
 }
 
 s32 fn_80097E70(M2C_UNK arg0, s32 arg1) {
