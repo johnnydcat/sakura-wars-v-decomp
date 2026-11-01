@@ -489,6 +489,18 @@ void fn_8037191C(void) {
 
 }
 
+void fn_8037195C(void *arg0) {
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x18);
+    M2C_FIELD(arg0, void **, 0x28) = temp_r4;
+    if (temp_r4 != NULL) {
+        M2C_FIELD(temp_r4, void **, 0x2C) = arg0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x18) = arg0;
+}
+
 void fn_80371EA0(void) {
     M2C_UNK fn_803A1240();
     fn_803A1240();
