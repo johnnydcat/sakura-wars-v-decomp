@@ -1168,6 +1168,16 @@ void fn_8035F680(void) {
 
 }
 
+s32 fn_8035F684(void *arg0) {
+    M2C_UNK fn_80388BA4(s32);
+
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x38) != 1) {
+        fn_8036A57C(3, 0x3F);
+        return 0;
+    }
+    return fn_80388BA4((s32) arg0 + 0x40);
+}
+
 f32 fn_8035F70C(void *arg0) {
     extern f32 lbl_80575628;
     if ((s32) M2C_FIELD(arg0, s32 *, 0x38) != 1) {
