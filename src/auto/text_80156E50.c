@@ -26,3 +26,4 @@ f=0x534C4C48;
 value=__lwbrx(&f,0);
 M2C_FIELD(base,u32 *,0x278)=value;
 }
+__declspec(section ".ctors") void (*const lbl_803B3120)(void) = fn_80156E50;
