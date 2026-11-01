@@ -2051,6 +2051,24 @@ void fn_800E60F4(void) {
 
 }
 
+s32 fn_800E60F8(void *arg0) {
+    s32 n;
+    s32 offset;
+    s32 count;
+    s32 i;
+
+    n = M2C_FIELD(arg0, s32 *, 0xA8);
+    count = 0;
+    offset = 0;
+    for (i = 0; i < n; i++) {
+        if (M2C_FIELD((u8 *) M2C_FIELD(arg0, s32 *, 0xA4) + offset, s32 *, 8) == 0) {
+            count += 1;
+        }
+        offset += 0x10;
+    }
+    return count;
+}
+
 void fn_800E6B6C(void) {
 
 }
@@ -2185,6 +2203,18 @@ s32 fn_800EC5D0(s32 arg0) {
     default:
         return 0;
     }
+}
+
+void fn_800EC6D4(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800EC560();
+    M2C_UNK fn_800EC504(s32, s32, s32, void *);
+    M2C_UNK fn_800ED740(s32, M2C_UNK, void *);
+    u8 sp8[0x1C];
+    M2C_UNK temp_r31;
+
+    temp_r31 = fn_800EC560(arg1);
+    fn_800EC504(arg1, 2, 0, sp8);
+    fn_800ED740(arg0, temp_r31, sp8);
 }
 
 void *fn_800EC918(void) {
