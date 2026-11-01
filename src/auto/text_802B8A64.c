@@ -539,6 +539,11 @@ void fn_80319D70(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 4) = farg0;
 }
 
+void fn_80319E80(void *arg0) {
+    M2C_FIELD(arg0, s8 *, 0x42) = 0;
+    M2C_FIELD(arg0, s8 *, 0x43) = 0;
+}
+
 void fn_8031A0E0(void) {
 
 }
