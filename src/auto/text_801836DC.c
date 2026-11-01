@@ -837,6 +837,10 @@ void fn_801C619C(s32 arg0) {
     fn_801C5D5C(arg0 - 0x34);
 }
 
+s32 fn_801C65F4(void *arg0) {
+    return (M2C_FIELD(arg0, s32 *, 0x48) - 5) == 0;
+}
+
 void fn_801C6608(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x48) = 6;
 }
