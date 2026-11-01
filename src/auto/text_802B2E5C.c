@@ -50,6 +50,15 @@ f32 fn_802B3280(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(*temp_r3, s32 (**)(void **), 0x10)(temp_r3);
 }
 
+f32 fn_802B32E0(void *arg0) {
+    void *obj;
+    s32 (*fn)(void **);
+
+    obj = M2C_FIELD(arg0, void **, 0x48);
+    fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0), s32 (**)(void **), 0x14);
+    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) fn(obj);
+}
+
 #pragma dont_inline off
 
 void *fn_802B36F0(void *arg0) {
@@ -83,12 +92,13 @@ void *fn_802B3750(void *arg0, s32 arg1) {
 
 void fn_802B37B0(void *arg0, f32 value) {
     void *obj;
+    s32 (*fn)(void *);
     s32 var_r3;
-    u32 (*fn)(void *);
     f32 temp;
 
-    if ((obj = M2C_FIELD(arg0, void **, 0x48)) != NULL) {
-        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0), u32 (**)(void *), 0x34);
+    if (M2C_FIELD(arg0, void **, 0x48) != NULL) {
+        obj = M2C_FIELD(arg0, void **, 0x48);
+        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0), s32 (**)(void *), 0x34);
         var_r3 = fn(obj);
     } else {
         var_r3 = 0;
@@ -98,11 +108,14 @@ void fn_802B37B0(void *arg0, f32 value) {
 }
 
 f32 fn_802B3840(void *arg0) {
+    void *obj;
     s32 var_r3;
+    u32 (*fn)(void *);
     f32 temp;
 
-    if (M2C_FIELD(arg0, void **, 0x48) != NULL) {
-        var_r3 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void ***, 0), u32 (**)(void *), 0x34)(M2C_FIELD(arg0, void **, 0x48));
+    if ((obj = M2C_FIELD(arg0, void **, 0x48)) != NULL) {
+        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0), u32 (**)(void *), 0x34);
+        var_r3 = fn(obj);
     } else {
         var_r3 = 0;
     }
@@ -123,7 +136,7 @@ void fn_802B42E0(Obj802B42E0 *arg0) {
 void fn_802B4920(s32 arg0, char *fmt, ...) {
     extern void *lbl_80570218;
     extern s32 lbl_8056F5D8;
-    M2C_UNK fn_802B5340();
+    f32 fn_802B5340();
     M2C_UNK vsnprintf();
     va_list ap;
     s32 n;
@@ -144,7 +157,7 @@ void fn_802B4920(s32 arg0, char *fmt, ...) {
 void fn_802B4A30(s32 arg0, char *fmt, void *ap) {
     extern void *lbl_80570218;
     extern s32 lbl_8056F5D8;
-    M2C_UNK fn_802B5340();
+    f32 fn_802B5340();
     M2C_UNK vsnprintf();
     s32 n;
     char *buf;
@@ -159,7 +172,7 @@ void fn_802B4A30(s32 arg0, char *fmt, void *ap) {
 }
 
 void fn_802B4AE0(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_802B5340();
+    f32 fn_802B5340();
     fn_802B5340(arg0, arg1, arg2, 1);
 }
 
