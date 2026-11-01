@@ -1,5 +1,13 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+static f32 swap_f32(f32 arg0) {
+    u32 u;
+    f32 v;
+
+    v = arg0;
+    u = __lwbrx(&v, 0);
+    return *(f32 *) &u;
+}
 
 typedef struct {
     s32 a;
@@ -1572,28 +1580,28 @@ void fn_803A32C0(void) {
 }
 
 s32 fn_803A3590(void *arg0, void *arg1) {
-    u32 u0;
-    u32 u1;
-    u32 u2;
-    u32 u3;
     f32 v0;
+    u32 u0;
     f32 v1;
+    u32 u1;
     f32 v2;
+    u32 u2;
     f32 v3;
+    u32 u3;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
         return 0;
     }
     v0 = M2C_FIELD(arg1, f32 *, 0);
     u0 = __lwbrx(&v0, 0);
-    M2C_FIELD(arg0, f32 *, 0) = *(f32 *) &u0;
     v1 = M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 0) = *(f32 *) &u0;
     u1 = __lwbrx(&v1, 0);
-    M2C_FIELD(arg0, f32 *, 4) = *(f32 *) &u1;
     v2 = M2C_FIELD(arg1, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 4) = *(f32 *) &u1;
     u2 = __lwbrx(&v2, 0);
-    M2C_FIELD(arg0, f32 *, 8) = *(f32 *) &u2;
     v3 = M2C_FIELD(arg1, f32 *, 0xC);
+    M2C_FIELD(arg0, f32 *, 8) = *(f32 *) &u2;
     u3 = __lwbrx(&v3, 0);
     M2C_FIELD(arg0, f32 *, 0xC) = *(f32 *) &u3;
     return 1;
