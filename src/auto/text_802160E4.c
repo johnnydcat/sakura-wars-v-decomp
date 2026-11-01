@@ -70,6 +70,10 @@ void TRKUARTInterruptHandler(void) {
 
 }
 
+s32 TRKInitializeSerialHandler(void) {
+    return 0;
+}
+
 void fn_8022CC38(void) {
     M2C_UNK DCInvalidateRange();
     DCInvalidateRange();
