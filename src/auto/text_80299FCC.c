@@ -97,6 +97,12 @@ void fn_8029C130(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x14) = arg1;
 }
 
+void fn_8029CF40(void *arg0) {
+    extern f32 lbl_80575098;
+    M2C_FIELD(arg0, f32 *, 0x14) = (f32) lbl_80575098;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+}
+
 void fn_8029D120(void) {
     M2C_UNK fn_802A0210();
     fn_802A0210();
