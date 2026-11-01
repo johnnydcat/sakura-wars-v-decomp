@@ -154,3 +154,7 @@ void fn_803A1BF8(void) {
 
 }
 
+void fn_803A1DDC(void) {
+
+}
+
