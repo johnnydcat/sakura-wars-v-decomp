@@ -153,6 +153,23 @@ f32 fn_8036A1C8(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x44);
 }
 
+void *fn_8036AA5C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8035F3D4(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+    void fn_8036AAC8();
+    extern M2C_UNK lbl_80439240[14];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80439240;
+        fn_8036AAC8(arg0, lbl_80439240);
+        fn_8035F3D4(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 s32 fn_8036ABB4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xF0) != 0;
 }
