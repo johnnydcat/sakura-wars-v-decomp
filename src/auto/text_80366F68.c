@@ -1150,6 +1150,17 @@ s32 fn_8037A420(s32 *arg0) {
     return 0;
 }
 
+s32 fn_8037A444(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_8037BED4(s32, s32, s32, s32);
+    s32 tmp = *arg0;
+
+    if (tmp != 0) {
+        arg0[2] = 0;
+        return fn_8037BED4(tmp, arg1, arg2, arg3);
+    }
+    return 0;
+}
+
 s32 fn_8037A468(void **arg0) {
     u32 temp_r4;
     void *temp_r3;
