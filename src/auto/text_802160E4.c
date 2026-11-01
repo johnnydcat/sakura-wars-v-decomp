@@ -898,6 +898,16 @@ s32 arg0;
     return arg0;
 }
 
+void fn_8023A224(void) {
+    extern s32 lbl_80454BF8[];
+    M2C_UNK fn_8023A264();
+
+    if (lbl_80454BF8[0] == 0) {
+        fn_8023A264();
+    }
+    lbl_80454BF8[0] = lbl_80454BF8[0] + 1;
+}
+
 void fn_8023A4BC(void) {
     extern s32 lbl_80454BF8[];
     lbl_80454BF8[0] = lbl_80454BF8[0] - 1;
