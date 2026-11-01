@@ -68,3 +68,8 @@ void fn_8035F10C(void) {
 
 }
 
+void fn_8035F18C(void) {
+    M2C_UNK fn_80383F74();
+    fn_80383F74();
+}
+
