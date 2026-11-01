@@ -1790,6 +1790,15 @@ void fn_800DF938(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
 }
 
+void *fn_800DF958(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810(arg0);
+    }
+    return arg0;
+}
+
 #pragma dont_inline on
 void fn_800DFD18(void *arg0, s32 arg1) {
     M2C_UNK fn_80169420(M2C_UNK, s32);
