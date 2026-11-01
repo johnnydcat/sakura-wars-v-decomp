@@ -361,7 +361,7 @@ void fn_802A0D90(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-void fn_802A0DA0(void *arg0, u8 arg1) {
+void fn_802A0DA0(void *arg0, s32 arg1) {
     fn_8029FE00((char *) arg0 + 0x110, arg1);
 }
 #pragma dont_inline off
