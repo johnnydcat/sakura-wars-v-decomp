@@ -120,6 +120,13 @@ void fn_8036AF68(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x5C) = farg0;
 }
 
+void fn_8036B2A0(void *arg0, f32 farg0, f32 farg1) {
+    M2C_FIELD(arg0, f32 *, 0x6C) = farg0;
+    M2C_FIELD(arg0, f32 *, 0x74) = farg1;
+    M2C_FIELD(arg0, f32 *, 0x70) = farg0;
+    M2C_FIELD(arg0, f32 *, 0x78) = farg1;
+}
+
 void fn_8036B8D0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x50) = arg1;
 }
