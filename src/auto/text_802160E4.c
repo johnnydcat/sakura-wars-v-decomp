@@ -821,6 +821,7 @@ void fn_8023BF80(void) {
     M2C_UNK fn_8023A218();
     fn_8023A218();
 }
+#pragma dont_inline off
 
 s32 fn_8023C4B0(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x34C) - 0xC) == 0;
