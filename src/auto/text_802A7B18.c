@@ -63,25 +63,33 @@ s32 fn_802AB380(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0x38) + 0xB58;
 }
 
+void fn_802AB3A0(void *arg0) {
+    s32 fn_802A99C0(void *, s32, s32, s32);
+    if (fn_802A99C0(M2C_FIELD(arg0, void **, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C)) == 0) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), s8 *, 0x104) = 1;
+    }
+}
+
 void fn_802AB3F0(void) {
 
 }
 
 void fn_802AB400(void *arg0) {
-    void **vt;
+    M2C_UNK (*fp)(void *);
+    M2C_UNK (*fp2)(void *, s32, s32);
 
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), u8 *, 0x105) = 1;
     if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
-        vt = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0);
-        if (((M2C_UNK (*)(void *))vt[0x15])(M2C_FIELD(arg0, void **, 0x14)) != 0) {
-            vt = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0);
-            if (((M2C_UNK (*)(void *))vt[0xA])(M2C_FIELD(arg0, void **, 0x14)) != 0) {
-                vt = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0);
-                ((M2C_UNK (*)(void *, s32, s32))vt[0x13])(M2C_FIELD(arg0, void **, 0x14), 0, 0);
-                return;
+        fp = (M2C_UNK (*)(void *))M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0), void **, 0x54);
+        if (fp(M2C_FIELD(arg0, void **, 0x14)) != 0) {
+            fp = (M2C_UNK (*)(void *))M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0), void **, 0x28);
+            if (fp(M2C_FIELD(arg0, void **, 0x14)) != 0) {
+                fp2 = (M2C_UNK (*)(void *, s32, s32))M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0), void **, 0x4C);
+                fp2(M2C_FIELD(arg0, void **, 0x14), 0, 0);
+            } else {
+                fp = (M2C_UNK (*)(void *))M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0), void **, 0x48);
+                fp(M2C_FIELD(arg0, void **, 0x14));
             }
-            vt = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0);
-            ((M2C_UNK (*)(void *))vt[0x12])(M2C_FIELD(arg0, void **, 0x14));
         }
     }
 }
