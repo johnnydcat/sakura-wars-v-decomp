@@ -14,6 +14,14 @@ void *fn_80079800(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80079C14(void *arg0, s32 arg1) {
+    void *temp_r3;
+
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xB8), s32 *, 0x94) = arg1;
+    temp_r3 = M2C_FIELD(arg0, void **, 0xB8);
+    M2C_FIELD(temp_r3, s32 *, 0xF0) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xF0) | 0x800);
+}
+
 void fn_80079CEC(void) {
 
 }
