@@ -120,3 +120,7 @@ void fn_8011DB8C(void) {
     fn_8018CC3C();
 }
 
+void fn_8011EEE4(void) {
+
+}
+
