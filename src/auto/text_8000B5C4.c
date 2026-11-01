@@ -6213,6 +6213,16 @@ void *fn_8005AD10(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8005AD68(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_8005AC64(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x74);
+    if (ptr != NULL) {
+        fn_8005AC64(ptr, arg0, arg1, arg2);
+    }
+}
+
 #pragma dont_inline off
 
 s32 fn_8005ADC8(void) {
