@@ -10,6 +10,11 @@ s32 fn_802BC670(void) {
     return lbl_805702EC;
 }
 
+s32 fn_802BF460(void) {
+    extern s32 lbl_80570310;
+    return lbl_80570310;
+}
+
 s32 fn_802BFA30(void) {
     return 0;
 }
