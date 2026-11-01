@@ -2716,6 +2716,16 @@ void fn_80119554(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void fn_80119850(void *arg0) {
+    M2C_UNK fn_8018CC3C();
+    M2C_UNK fn_801C19FC(s32);
+
+    fn_8018CC3C();
+    if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
+        fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
+    }
+}
+
 void fn_80119D88(s32 arg0) {
     M2C_UNK fn_80119C30(s32);
     fn_80119C30(arg0 - 0x34);
