@@ -1,6 +1,8 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+f32 fn_8039DF20(f32 farg0);
+
 typedef struct {
     f32 x;
     f32 y;
