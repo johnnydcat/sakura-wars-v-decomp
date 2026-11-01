@@ -299,6 +299,19 @@ s32 fn_80353460(void *arg0) {
     return var_r3 != 0;
 }
 
+s32 OSDisableScheduler(void) {
+    M2C_UNK OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts();
+    extern s32 Reschedule_80570778;
+    s32 temp_r31;
+
+    OSDisableInterrupts();
+    temp_r31 = Reschedule_80570778;
+    Reschedule_80570778 = temp_r31 + 1;
+    OSRestoreInterrupts();
+    return temp_r31;
+}
+
 s32 fn_803547B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
 }
