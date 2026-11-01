@@ -164,8 +164,8 @@ void fn_802ADC00(void *arg0, s32 arg1) {
     M2C_UNK fn_80294DC0(s32, s32);
     void *p;
     void *q;
-    s32 i;
     s32 j;
+    s32 i;
 
     p = arg0;
     for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
