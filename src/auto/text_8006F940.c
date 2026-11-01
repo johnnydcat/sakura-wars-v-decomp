@@ -73,6 +73,10 @@ void *fn_80070B48(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80070BD8(s32 arg0, s32 arg1) {
+    return (arg1 - 0x101) == 0;
+}
+
 void fn_80070BE8(u32 *arg0) {
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), u32 *, 4) & 0x80000000) {
         arg0[1] = arg0[1] | 0x80000000;
