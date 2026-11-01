@@ -459,6 +459,12 @@ void fn_8035E06C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (arg2 | (M2C_FIELD(arg0, s32 *, 0x10) & arg1));
 }
 
+s32 fn_8035E470(void) {
+    M2C_UNK fn_80388B9C();
+    fn_80388B9C();
+    return 1;
+}
+
 void fn_8035E7B0(void) {
 
 }
