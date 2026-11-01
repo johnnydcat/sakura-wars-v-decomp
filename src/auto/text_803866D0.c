@@ -798,6 +798,14 @@ void fn_8039FE80(void) {
 
 }
 
+void fn_8039FE98(void) {
+    void fn_8039EBFC();
+    extern u8 lbl_8056EA60[48];
+    extern s32 lbl_803DB7A0[12];
+
+    fn_8039EBFC(lbl_8056EA60, lbl_803DB7A0, 0x30);
+}
+
 void fn_8039FEB0(void) {
 
 }
