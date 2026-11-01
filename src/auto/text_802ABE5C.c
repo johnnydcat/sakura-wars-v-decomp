@@ -123,6 +123,20 @@ void fn_802AD7D0(void *arg0, s32 arg1) {
     }
 }
 
+void fn_802ADB00(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_80294B70(s32, s32, s32);
+    void *p;
+    s32 i;
+
+    p = (void *) ((char *) arg0 + arg1 * 16);
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
+        if (M2C_FIELD(p, s32 *, 0xC) != 0) {
+            fn_80294B70(M2C_FIELD(p, s32 *, 0xC), arg2, arg3);
+        }
+        p = (void *) ((char *) p + 4);
+    }
+}
+
 void fn_802AEFF0(void) {
 
 }
