@@ -156,6 +156,10 @@ s32 fn_80375A10(void) {
     return 1;
 }
 
+s32 fn_80375B8C(void) {
+    return 1;
+}
+
 void fn_8037EF34(void) {
 
 }
