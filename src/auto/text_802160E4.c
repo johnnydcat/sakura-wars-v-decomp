@@ -877,6 +877,17 @@ void fn_8023ACE4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x38) = 1;
 }
 
+s32 fn_8023B4D8(void *arg0, s32 arg1) {
+    M2C_UNK fn_8023B294();
+    if ((s32) M2C_FIELD(arg0, s32 *, 0xC) < arg1) {
+        fn_8023B294();
+    }
+    if (arg1 > (s32) M2C_FIELD(arg0, s32 *, 0xC)) {
+        return 0;
+    }
+    return 1;
+}
+
 s32 fn_8023B5D0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
