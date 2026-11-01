@@ -492,6 +492,13 @@ void fn_800BC8F0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
 }
 
+void fn_800BCDB8(void *arg0) {
+    M2C_UNK fn_800BCF68(void *);
+
+    fn_800BCF68(arg0);
+    M2C_FIELD(arg0, u32 *, 0x18) = M2C_FIELD(arg0, u32 *, 0x18) | 0x80000000;
+}
+
 void fn_800BCF58(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x8000);
 }
