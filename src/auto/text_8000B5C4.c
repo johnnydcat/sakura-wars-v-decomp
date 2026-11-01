@@ -4730,6 +4730,17 @@ s32 fn_80060358(void) {
     return 0x26D;
 }
 
+#pragma dont_inline on
+void *fn_8006049C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810();
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810();
+    }
+    return arg0;
+}
+#pragma dont_inline off
+
 s32 fn_80060628(s32 arg0, s32 arg1) {
     return arg0 != arg1;
 }
