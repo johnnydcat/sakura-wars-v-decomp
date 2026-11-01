@@ -573,6 +573,19 @@ s32 fn_80372408(void) {
     return lbl_80570A30;
 }
 
+void fn_803725D0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037D2CC(s32, s32, s32);
+    void fn_8037CF7C(s32, s32);
+    s32 temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, s32 *, 0x14);
+    if (temp_r3 != 0) {
+        fn_8037D2CC(temp_r3, arg1, 0);
+    } else {
+        fn_8037CF7C(arg1, 0);
+    }
+}
+
 void fn_803725F0(s32 arg0, s32 arg1) {
     void fn_8037D0E8(s32, s32);
 
