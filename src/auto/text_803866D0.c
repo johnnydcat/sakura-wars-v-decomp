@@ -604,6 +604,13 @@ void fn_8039E290(void *arg0) {
     extern s32 lbl_803DB7A0[12];
     fn_8039E5AC(arg0, lbl_803DB7A0);
 }
+
+void fn_8039E29C(void *arg0) {
+    M2C_UNK fn_8039E560(void *, void *);
+    extern s32 lbl_803DB7A0[12];
+    fn_8039E560(arg0, lbl_803DB7A0);
+}
+
 #pragma dont_inline off
 
 void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
