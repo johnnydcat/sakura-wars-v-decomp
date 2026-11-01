@@ -40,3 +40,7 @@ void fn_800FCF28(void) {
     fn_80192CA0();
 }
 
+void fn_800FFA1C(void) {
+
+}
+
