@@ -777,6 +777,20 @@ void *fn_800BDEA8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_800BDF8C(void *arg0) {
+    M2C_UNK fn_8000D82C(s32);
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x3C);
+    if (temp_r0 != 0) {
+        fn_8000D82C(temp_r0);
+        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    return 1;
+}
+
 void fn_800BF2A4(void) {
     M2C_UNK fn_800BF56C();
     fn_800BF56C();
