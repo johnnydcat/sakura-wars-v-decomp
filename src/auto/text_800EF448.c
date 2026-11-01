@@ -8368,6 +8368,24 @@ void fn_8012B3B4(s32 arg0, s32 arg1) {
     fn_8012B31C((void *)(arg0 - 0x34), arg1);
 }
 
+M2C_UNK fn_8012B31C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
 void fn_8012B3BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
     M2C_UNK fn_8012B42C(void *, s32, s32, s32, s32);
