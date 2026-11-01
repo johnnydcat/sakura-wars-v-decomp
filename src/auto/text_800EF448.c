@@ -2474,6 +2474,14 @@ void *fn_8010BB70(void *arg0) {
     return arg0;
 }
 
+void fn_8010BBB4(void *arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_8018CC3C();
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A0);
+    fn_8018CC3C(arg0);
+}
+
 s32 fn_8010C41C(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
