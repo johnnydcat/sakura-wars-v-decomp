@@ -1023,6 +1023,10 @@ s32 fn_8005F2DC(void) {
     return 0x12C;
 }
 
+s32 fn_8005F8B0(void) {
+    return 0x12D;
+}
+
 void fn_8005F8B8(void) {
 
 }
