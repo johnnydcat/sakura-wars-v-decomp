@@ -1008,6 +1008,11 @@ void fn_801BE380(s32 arg0) {
     fn_800F009C(arg0 - 0x34);
 }
 
+s32 fn_801BF10C(void *arg0) {
+    s16 fn_801BEDF0();
+    return fn_801BEDF0() < M2C_FIELD(arg0, s16 *, 0x7A);
+}
+
 s32 fn_801C113C(void) {
     s32 *fn_801C116C();
     return *fn_801C116C() != 0;
