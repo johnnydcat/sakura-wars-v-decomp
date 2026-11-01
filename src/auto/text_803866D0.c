@@ -172,6 +172,15 @@ f32 fn_8038F944(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 4);
 }
 
+void fn_8038FA74(void *arg0, s32 arg1, void *arg2) {
+    M2C_UNK fn_8038D328(void *, void *);
+    extern s32 lbl_80570AF4;
+
+    lbl_80570AF4 = arg1;
+    fn_8038D328(arg0, arg2);
+    lbl_80570AF4 = 0;
+}
+
 void fn_803900B8(void *arg0, void **arg1) {
     s16 temp_r0;
     s32 temp_r5;
