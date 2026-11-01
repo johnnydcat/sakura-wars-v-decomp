@@ -13,3 +13,19 @@ void *fn_802B2B90(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_802B2DF0(void *arg0) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_802B29B0(void *);
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    extern M2C_UNK lbl_80570208;
+    s32 temp_r3;
+
+    temp_r3 = OSDisableInterrupts();
+    M2C_FIELD(arg0, s8 *, 0x6F) = 1;
+    fn_803545C0(&lbl_80570208);
+    OSRestoreInterrupts(temp_r3);
+    fn_802B29B0(arg0);
+}
+
