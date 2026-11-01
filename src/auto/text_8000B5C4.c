@@ -2088,6 +2088,11 @@ void fn_800618D8(void) {
     fn_8035F1A0(0);
 }
 
+s32 fn_8006234C(s32 arg0, s32 arg1) {
+    s32 fn_80376CE4(s32, s32);
+    return fn_80376CE4(arg1, arg0) != 0;
+}
+
 s32 fn_80062B4C(void) {
     return 0;
 }
