@@ -1196,6 +1196,15 @@ s32 fn_800244E0(void) {
     return 0x25D;
 }
 
+void *fn_80024C48(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern M2C_UNK lbl_803E5220[16];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E5220;
+    return arg0;
+}
+
 #pragma dont_inline on
 void fn_80024CDC(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_80024C48(void *, void *, M2C_UNK, M2C_UNK);
