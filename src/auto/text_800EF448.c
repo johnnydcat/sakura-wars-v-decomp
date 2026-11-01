@@ -4120,6 +4120,14 @@ void *fn_8012D998(void *arg0) {
     return arg0;
 }
 
+void fn_8012DA58(void *arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_8018CC3C();
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A0);
+    fn_8018CC3C(arg0);
+}
+
 void fn_8012DDC8(s32 arg0) {
     M2C_UNK fn_8012DC04(s32);
     fn_8012DC04(arg0 - 0x34);
