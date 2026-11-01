@@ -3523,6 +3523,19 @@ void fn_80145648(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0xC) = -1;
 }
 
+s32 fn_80145DE0(void *arg0, s16 *arg1, s16 *arg2) {
+    s16 *temp_r6;
+
+    temp_r6 = M2C_FIELD(arg0, s16 **, 0x14);
+    M2C_FIELD(arg0, s16 **, 0x1C) = temp_r6;
+    if (temp_r6 == NULL) {
+        return 0;
+    }
+    *arg1 = *temp_r6;
+    *arg2 = M2C_FIELD(M2C_FIELD(arg0, s16 **, 0x1C), s16 *, 2);
+    return 1;
+}
+
 void fn_80146428(void) {
 
 }
