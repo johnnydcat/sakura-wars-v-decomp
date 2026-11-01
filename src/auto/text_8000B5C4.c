@@ -51,7 +51,7 @@ void fn_8000BE78(void) {
     S sp14;
 
     sp14 = lbl_803DDC30;
-    sp8 = lbl_803DDC30;
+    sp8 = sp14;
     fn_800D8064(lbl_8056FC30, &sp8, 0, sp14.y, sp14.x, &lbl_803DDC30);
 }
 
@@ -5618,6 +5618,28 @@ void fn_8004A504(void *arg0, s32 arg1) {
 
     if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
         fn_8039E3D0(arg1, arg1, (char *) arg0 + 0x30);
+    }
+}
+
+f32 fn_8004A720(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 fn_800233F0(s32);
+    f32 fn_8039E128(f32);
+    void *obj;
+    u32 raw;
+    s32 type;
+    f32 diff;
+
+    obj = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(obj, u32 *, 0x18);
+    type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    diff = farg1 - farg0;
+    switch (type) {
+    case 0:
+    case 1:
+        return farg0 + diff * fn_800233F0(arg1);
+    case 2:
+    case 3:
+        return farg0 + fn_8039E128(diff);
     }
 }
 
