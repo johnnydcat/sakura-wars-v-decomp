@@ -1973,6 +1973,17 @@ void fn_8011103C(s32 arg0) {
     fn_80110FB8(arg0 - 0x34);
 }
 
+void fn_80111044(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80111190();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4CC);
+    if (temp_r3 != NULL) {
+        fn_80111190(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 void fn_80111A88(s32 arg0) {
     M2C_UNK fn_801119A0(s32);
     fn_801119A0(arg0 - 0x34);
