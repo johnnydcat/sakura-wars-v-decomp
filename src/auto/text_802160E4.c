@@ -1369,6 +1369,17 @@ void fn_8027A7BC(s32 *arg0) {
     }
 }
 
+void fn_8027B104(void) {
+    M2C_UNK fn_80272DCC(M2C_UNK *);
+    M2C_UNK fn_80272DD0(M2C_UNK *);
+    M2C_UNK fn_8027EDBC();
+    M2C_UNK sp8;
+
+    fn_80272DCC(&sp8);
+    fn_8027EDBC();
+    fn_80272DD0(&sp8);
+}
+
 void fn_8027D928(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
