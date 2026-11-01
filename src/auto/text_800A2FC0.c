@@ -29,6 +29,10 @@ void fn_800B7358(void) {
 
 }
 
+s32 fn_800B7520(void) {
+    return -1;
+}
+
 void fn_800BD298(void) {
 
 }
