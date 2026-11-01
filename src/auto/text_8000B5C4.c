@@ -67,3 +67,7 @@ void fn_800173B4(void) {
 
 }
 
+void fn_800177A8(void) {
+
+}
+
