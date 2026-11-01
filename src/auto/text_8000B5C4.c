@@ -2037,6 +2037,15 @@ s32 fn_8002B0EC(void) {
     return 0x265;
 }
 
+void fn_8002C320(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+#pragma dont_inline off
+
 void fn_8002C360(void) {
 
 }
@@ -2158,6 +2167,16 @@ void fn_8002F910(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 s32 fn_8002F970(void) {
     return 0xC8;
 }
+
+#pragma dont_inline on
+void fn_8002FA04(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+#pragma dont_inline off
 
 s32 fn_8002FD20(void) {
     return 0xCD;
