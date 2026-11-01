@@ -469,6 +469,12 @@ f32 fn_8039E08C(s32 arg0) {
     return spC / sp8;
 }
 
+s32 fn_8039E0C4(void) {
+    f64 fn_8022457C();
+    extern f32 lbl_80575B60;
+    return (s32) (lbl_80575B60 * (f32) fn_8022457C());
+}
+
 s32 fn_8039E0FC(s32 arg0) {
     extern s32 lbl_80570BC8;
     s32 temp_r3;
