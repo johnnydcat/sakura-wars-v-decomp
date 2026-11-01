@@ -8,11 +8,11 @@ void fn_801D47D4(s32 arg0) {
 }
 
 void fn_801D48D8(void *arg0) {
-    extern f32 lbl_80573B14;
-    extern f32 lbl_80573B18;
-    extern f32 lbl_80573B2C;
-    extern f32 lbl_80573B30;
-    extern f32 lbl_80573B34;
+    extern const f32 lbl_80573B14;
+    extern const f32 lbl_80573B18;
+    extern const f32 lbl_80573B2C;
+    extern const f32 lbl_80573B30;
+    extern const f32 lbl_80573B34;
     M2C_FIELD(arg0, f32 *, 0xC0) = (f32) lbl_80573B2C;
     M2C_FIELD(arg0, f32 *, 0xBC) = (f32) lbl_80573B30;
     M2C_FIELD(arg0, f32 *, 0xA8) = (f32) lbl_80573B34;
@@ -40,8 +40,8 @@ void fn_801D67D0(void *arg0, f32 farg0, f32 farg1) {
 
     temp_r3 = (void *) fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), void **, 0x38), s32 *, 0));
     M2C_FIELD(temp_r3, f32 *, 0x9C) = farg0;
-    M2C_FIELD(temp_r3, f32 *, 0xA0) = farg1;
     M2C_FIELD(temp_r3, s32 *, 0xF0) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xF0) | 0x80000000);
+    M2C_FIELD(temp_r3, f32 *, 0xA0) = farg1;
     temp_r3_2 = (void *) fn_80095D1C(0x1000);
     M2C_FIELD(temp_r3_2, f32 *, 0xF8) = farg0;
     M2C_FIELD(temp_r3_2, f32 *, 0xFC) = farg1;
