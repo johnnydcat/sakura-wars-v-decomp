@@ -834,10 +834,13 @@ void fn_800DF938(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
 }
 
+#pragma dont_inline on
 void fn_800DFD18(void *arg0, s32 arg1) {
     M2C_UNK fn_80169420(M2C_UNK, s32);
+    M2C_UNK tmp;
 
-    fn_80169420(fn_800DA240(), arg1);
+    tmp = fn_800DA240();
+    fn_80169420(tmp, arg1);
 }
 #pragma dont_inline off
 
