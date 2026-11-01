@@ -626,6 +626,22 @@ void *fn_800F9D34(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_800FA2E8(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80017824(arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_800FAA28(s32 arg0) {
     M2C_UNK fn_800FA714(s32);
     fn_800FA714(arg0 - 0x34);
