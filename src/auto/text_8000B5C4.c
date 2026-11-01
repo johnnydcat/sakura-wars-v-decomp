@@ -157,6 +157,15 @@ void *fn_8000DC40(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8000DFA8(void) {
+    void fn_8000DC98(void *);
+    extern s32 lbl_8056FC50;
+
+    if (lbl_8056FC50 != 0) {
+        fn_8000DC98((void *) lbl_8056FC50);
+    }
+}
+
 void fn_8000DFBC(void) {
 
 }
