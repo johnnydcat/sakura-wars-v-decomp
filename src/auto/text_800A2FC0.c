@@ -779,6 +779,13 @@ void fn_800D18D4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
 }
 
+void fn_800D1944(void *arg0) {
+    M2C_UNK fn_8001BA3C(M2C_UNK);
+
+    fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0x70));
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+}
+
 void fn_800D4190(void) {
     M2C_UNK fn_800D1E4C();
     fn_800D1E4C();
