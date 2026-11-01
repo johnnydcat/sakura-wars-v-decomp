@@ -5,6 +5,10 @@ s32 fn_80331790(void) {
     return 2;
 }
 
+s32 fn_803329A0(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x54);
+}
+
 void fn_80333FD0(void) {
     M2C_UNK vsnprintf();
     vsnprintf();
