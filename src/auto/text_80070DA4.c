@@ -20,6 +20,12 @@ void fn_800735AC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
 
+void fn_800737B8(void *arg0, f32 farg0, f32 farg1) {
+    M2C_FIELD(arg0, f32 *, 0) = farg0;
+    M2C_FIELD(arg0, f32 *, 4) = farg1;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+
 void fn_80073FFC(s32 *arg0) {
     *arg0 = 0;
 }
