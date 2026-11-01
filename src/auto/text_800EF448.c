@@ -4104,6 +4104,14 @@ void *fn_80139768(s32 arg0) {
     return temp_r3;
 }
 
+void fn_8013A438(void *arg0) {
+    M2C_UNK fn_80193BB0();
+    fn_80193BB0();
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x60) == 2) {
+        M2C_FIELD(arg0, s32 *, 0x60) = 3;
+    }
+}
+
 void fn_8013A6AC(s32 arg0) {
     M2C_UNK fn_8013A478(s32);
     fn_8013A478(arg0 - 0x34);
