@@ -19,3 +19,7 @@ void __OSDefaultResetCallback(void) {
 
 }
 
+void __OSDefaultPowerCallback(void) {
+
+}
+
