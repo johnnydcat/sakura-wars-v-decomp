@@ -1533,6 +1533,17 @@ s32 fn_800D564C(void *arg0) {
     return 1;
 }
 
+void fn_800D629C(void *arg0) {
+    void *fn_8001787C(s32);
+    void *fn_800D5450(void *, void *);
+    void *ptr;
+
+    ptr = (void *) fn_8001787C(0xA8);
+    if (ptr != NULL) {
+        fn_800D5450(ptr, arg0);
+    }
+}
+
 void fn_800D62DC(void) {
     M2C_UNK fn_80215820(s32);
     extern s32 lbl_8056FEB0;
