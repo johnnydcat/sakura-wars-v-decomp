@@ -870,6 +870,13 @@ s32 fn_803A4AD4(void *arg0) {
     return 1;
 }
 
+void fn_803A4B68(s32 arg0, s32 arg1) {
+    M2C_UNK fn_803A33DC(s32, s32, void (*)());
+    void fn_803A42F4();
+
+    fn_803A33DC(arg0, arg1, fn_803A42F4);
+}
+
 s32 fn_803A52A4(s32 *arg0, s32 arg1, s32 arg2) {
     if ((arg0 == NULL) || (arg2 == 0)) {
         return 0;
