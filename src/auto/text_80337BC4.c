@@ -44,3 +44,7 @@ void fn_8035DC4C(void) {
 
 }
 
+void fn_8035DF84(void) {
+
+}
+
