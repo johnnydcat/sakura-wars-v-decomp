@@ -5,6 +5,10 @@ typedef struct ListNode {
     s32 next;
 } ListNode;
 
+typedef struct OSContext {
+    u8 pad[0x300];
+} OSContext;
+
 
 void fn_80337E70(void) {
     extern s32 lbl_804E749C[8];
@@ -397,8 +401,8 @@ void OSSetArenaLo(s32 arg0) {
     __OSArenaLo_8056F920 = arg0;
 }
 
-void OSSaveFPUContext(s32 arg0, s32 arg1) {
-    M2C_UNK __OSSaveFPUContext(s32, s32, s32);
+void OSSaveFPUContext(void *arg0, s32 arg1) {
+    M2C_UNK __OSSaveFPUContext(void *, s32, void *);
 
     __OSSaveFPUContext(arg0, arg1, arg0);
 }
