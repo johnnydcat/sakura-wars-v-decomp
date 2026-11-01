@@ -3385,6 +3385,23 @@ void fn_80034AF8(void *arg0, s32 arg1) {
     fn_80034A10();
 }
 
+void *fn_80034C00(void *arg0, s32 arg1) {
+    M2C_UNK fn_80022A28(void *, s32);
+    void fn_80035AAC(s32 *);
+    void fn_8001BB1C();
+    extern M2C_UNK lbl_803E5B20[16];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 4) = lbl_803E5B20;
+        fn_80035AAC((s32 *) arg0);
+        fn_80022A28(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80034C6C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80034B20(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
