@@ -483,6 +483,10 @@ void fn_8026D808(void) {
 
 }
 
+s32 fn_8026F408(void) {
+    return 0;
+}
+
 void fn_8026FB2C(void) {
 
 }
