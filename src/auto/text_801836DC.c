@@ -1041,6 +1041,12 @@ void fn_801C619C(s32 arg0) {
     fn_801C5D5C(arg0 - 0x34);
 }
 
+void fn_801C6278(void *arg0) {
+    M2C_UNK fn_801C62B0();
+    fn_801C62B0();
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
+}
+
 void fn_801C6584(void *arg0) {
     M2C_UNK fn_801477F0(s32);
     if (M2C_FIELD(arg0, s32 *, 0x48) != 7) {
