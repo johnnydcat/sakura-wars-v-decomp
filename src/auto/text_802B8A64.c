@@ -651,6 +651,10 @@ void fn_8031A0E0(void) {
 
 }
 
+s32 fn_8031AB50(s32 arg0, s32 arg1) {
+    return M2C_FIELD((arg0 + (arg1 * 0x68)), s32 *, 0x50) != 0;
+}
+
 void fn_8031B3E0(void) {
 
 }
