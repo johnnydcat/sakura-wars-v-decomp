@@ -462,6 +462,7 @@ void fn_80396D54(void) {
     fn_80396C6C();
 }
 
+#pragma dont_inline on
 u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 mid;
 
@@ -478,6 +479,26 @@ u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
         arg1 = arg2;
     }
     return arg1;
+}
+
+s32 fn_80396F34(void *arg0, u16 arg1, f32 farg0) {
+    void *p;
+    f32 lo;
+    f32 hi;
+    f32 t;
+    f32 a;
+    s32 idx;
+
+    idx = fn_80396DC8((u16 *) M2C_FIELD(arg0, s32 *, 8), 0, M2C_FIELD(arg0, s32 *, 4), arg1);
+    p = (void *) (M2C_FIELD(arg0, s32 *, 0xC) + idx * 16);
+    if (M2C_FIELD(p, u16 *, 0) == 1) {
+        return M2C_FIELD(p, s32 *, 4);
+    }
+    lo = fn_8039AE80(M2C_FIELD(p, u16 *, 2));
+    hi = fn_8039AE80(M2C_FIELD(p, u16 *, 0x12));
+    t = (farg0 - lo) / (hi - lo);
+    a = fn_8039AE58(M2C_FIELD(p, s32 *, 4));
+    return fn_8039AE3C(t * (fn_8039AE58(M2C_FIELD(p, s32 *, 8)) - a) + a);
 }
 
 void fn_8039740C(void *arg0, s32 arg1) {
