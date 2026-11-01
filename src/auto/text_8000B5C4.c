@@ -129,3 +129,7 @@ void fn_80022D80(void) {
 
 }
 
+void fn_800233D8(void) {
+
+}
+
