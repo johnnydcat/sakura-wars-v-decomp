@@ -3461,9 +3461,9 @@ void fn_8011564C(s32 arg0) {
     fn_80114FB4(arg0 - 0x14);
 }
 
-void fn_80115654(s32 arg0) {
-    M2C_UNK fn_801155D0(s32);
-    fn_801155D0(arg0 - 0x34);
+void fn_80115654(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801155D0(s32, s32);
+    fn_801155D0(arg0 - 0x34, arg1);
 }
 
 void fn_8011565C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
