@@ -1440,6 +1440,46 @@ void fn_803A219C(s16 *arg0, u32 arg1) {
     }
 }
 
+#pragma optimization_level 3
+#pragma dont_inline on
+M2C_UNK fn_803A21D0(void *arg0, s32 arg1) {
+ void fn_803A1F94();
+ void fn_803A2124(s32, u32);
+ void fn_803A219C(s16 *, u32);
+ s32 a, b, c;
+ f32 f;
+ s16 h4,h6;
+ u16 hu;
+ s16 h14,h16,h18,h1a,h1c,h1e,t0,t1,t2;
+ u8 *p = arg0;
+ u32 i,j,n;
+ u16 *up;
+ s16 *sp;
+ for(i=0;i<(u32)arg1;i++,p+=0x40) {
+ a=M2C_FIELD(p,s32 *,0); M2C_FIELD(p,s32 *,0)=__lwbrx(&a,0);
+ h4=M2C_FIELD(p,s16 *,4); M2C_FIELD(p,s16 *,4)=__lhbrx(&h4,0);
+ h6=M2C_FIELD(p,s16 *,6); M2C_FIELD(p,s16 *,6)=__lhbrx(&h6,0);
+ n=M2C_FIELD(p,s16 *,4); up=M2C_FIELD(p,u16 **,8);
+ for(j=0;j<n;j++,up++){hu=*up;*up=__lhbrx(&hu,0);}
+ fn_803A1F94(M2C_FIELD(p,void **,0xC),M2C_FIELD(p,s16 *,4));
+ fn_803A2124(M2C_FIELD(p,s32 *,0x10),M2C_FIELD(p,s16 *,4));
+h14=M2C_FIELD(p,s16 *,0x14); M2C_FIELD(p,s16 *,0x14)=__lhbrx(&h14,0);
+h16=M2C_FIELD(p,s16 *,0x16); M2C_FIELD(p,s16 *,0x16)=__lhbrx(&h16,0);
+h18=M2C_FIELD(p,s16 *,0x18); M2C_FIELD(p,s16 *,0x18)=__lhbrx(&h18,0);
+h1a=M2C_FIELD(p,s16 *,0x1a); M2C_FIELD(p,s16 *,0x1a)=__lhbrx(&h1a,0);
+h1c=M2C_FIELD(p,s16 *,0x1c); M2C_FIELD(p,s16 *,0x1c)=__lhbrx(&h1c,0);
+h1e=M2C_FIELD(p,s16 *,0x1e); M2C_FIELD(p,s16 *,0x1e)=__lhbrx(&h1e,0);
+n=M2C_FIELD(p,s16 *,0x18); sp=M2C_FIELD(p,s16 **,0x20); for(j=0;j<n;j++,sp++){t0=*sp;*sp=__lhbrx(&t0,0);}
+n=M2C_FIELD(p,s16 *,0x1a); sp=M2C_FIELD(p,s16 **,0x24); for(j=0;j<n;j++,sp++){t1=*sp;*sp=__lhbrx(&t1,0);}
+n=M2C_FIELD(p,s16 *,0x1c); sp=M2C_FIELD(p,s16 **,0x28); for(j=0;j<n;j++,sp++){t2=*sp;*sp=__lhbrx(&t2,0);}
+b=M2C_FIELD(p,s32 *,0x30); M2C_FIELD(p,s32 *,0x30)=__lwbrx(&b,0);
+c=M2C_FIELD(p,s32 *,0x34); M2C_FIELD(p,s32 *,0x34)=__lwbrx(&c,0);
+fn_803A219C(M2C_FIELD(p,void **,0x38),M2C_FIELD(p,s16 *,6));
+f=M2C_FIELD(p,f32 *,0x3C); M2C_FIELD(p,u32 *,0x3C)=__lwbrx(&f,0);
+}
+}
+#pragma dont_inline reset
+#pragma optimization_level reset
 void fn_803A24F4(s32 arg0, u32 arg1) {
     M2C_UNK fn_803A1CFC(s32, s32);
     s32 p;
@@ -2128,6 +2168,142 @@ s32 fn_803AA9C0(void) {
     return 0x5BFFC0;
 }
 
+#pragma use_lmw_stmw on
+M2C_UNK fn_803AA9CC(void *arg0) {
+    u32 i;
+    s32 off;
+    u32 j;
+    s32 a[2];
+    s32 sw[2];
+    s32 sw2[2];
+    s32 c[2];
+    struct {
+        s32 u0;
+        s32 base;
+        s32 u8;
+        s32 uC;
+        s32 u10;
+        s32 u14;
+        s32 u18;
+        s32 u1C;
+        s32 u20[3];
+        u8 u2C[0x34];
+        s32 u60;
+        u8 rest[0x278];
+    } ctx;
+    s32 base;
+    u32 kind;
+    u8 *grp;
+    u8 *set;
+    u32 k;
+    s32 koff;
+    u8 *ent;
+    u32 m;
+    s32 moff;
+    u8 *e;
+    u8 *el;
+    u8 *obj;
+    void *res;
+    u32 n;
+    s32 noff;
+    u8 *q;
+    u8 *ctxe;
+
+    base = ((s32 (*)(void))fn_803A27C0)();
+    kind = *(u32 *)arg0 >> 28;
+    for (i = 0, off = 0; i < *(s16 *)((u8 *)arg0 + 4); i++, off += 0x60) {
+        set = *(u8 **)((u8 *)arg0 + 0xC) + off;
+        grp = set + 0x20;
+        for (j = 0; j < 3; j++, grp += 8) {
+            for (k = 0, koff = 0; k < *(u32 *)grp; k++, koff += 0x10) {
+                ent = *(u8 **)(grp + 4) + koff;
+                fn_803A7E00(&ctx, *(s32 *)(set + 4), *(s32 *)((u8 *)arg0 + 0x34));
+                ctx.uC = base + 0x57FFA8;
+                ctxe = (u8 *)&ctx;
+                ctx.base = base;
+                ctx.u1C = base + 0x53FFAC;
+                ctx.u14 = base + 0x59FFA6;
+                ctx.u60 = *(u32 *)ent;
+                for (m = 0, moff = 0; m < *(u32 *)ent; m++, moff += 0x10, ctxe += 0xB4) {
+                    el = *(u8 **)(ent + 4) + moff;
+                    obj = *(u8 **)(el + 8);
+                    if (obj != NULL) {
+                        if (*(u16 *)(el + 2) & 0x4000) {
+                            *(u8 *)(ctxe + 0x114) = (obj[0x36] * 0xFF) >> 7;
+                        }
+                        *(s16 *)(ctxe + 0x68) = obj[0x34];
+                    }
+                    res = (void *)fn_803AA5C4(&ctx, kind, *(void **)(el + 0xC));
+                    *(void **)(el + 0xC) = res;
+                    if (res != NULL) {
+                        *(s16 *)((u8 *)res + 4) = fn_803A3048(ctx.u2C, m);
+                        obj = *(u8 **)(el + 8);
+                        if (obj != NULL) {
+                            a[0] = *(s32 *)(obj + 0x10);
+                            a[1] = *(s32 *)(obj + 0x14);
+                            c[1] = a[1];
+                            c[0] = a[0];
+                            sw[1] = __lwbrx(&a[0], 0);
+                            sw[0] = __lwbrx(&a[1], 0);
+                            sw2[1] = sw[1];
+                            sw2[0] = sw[0];
+                            fn_803A3764(sw2[0], sw2[1], res);
+                        }
+                    }
+                }
+                for (n = 0, noff = 0; n < *(u32 *)(ent + 8); n++, noff += 0xC) {
+                    q = *(u8 **)(ent + 0xC) + noff;
+                    *(s32 *)(q + 8) = fn_803AA668(&ctx, kind, *(s32 *)(q + 8));
+                }
+            }
+        }
+    }
+}
+
+#pragma use_lmw_stmw on
+void fn_803AABF8(void *arg0) {
+    typedef struct { s32 pad[2]; s32 p; } C;
+    typedef struct { s32 pad[3]; s32 p; } B;
+    typedef struct { u32 nb; B *b; u32 nc; C *c; } A;
+    typedef struct { u32 n; A *a; } L;
+    typedef struct { u8 pad[0x20]; L l[3]; u8 pad2[0x28]; } E;
+    void fn_803A27D4(s32);
+    M2C_UNK fn_803AA978(s32);
+    L *l = 0;
+    u32 i;
+
+    for (i = 0; i < M2C_FIELD(arg0, s16 *, 4); i++) {
+        u32 j;
+        E *e;
+        e = &M2C_FIELD(arg0, E **, 0xC)[i];
+        l = e->l;
+        for (j = 0; j < 3; j++, l++) {
+            u32 k;
+            for (k = 0; k < l->n; k++) {
+                A *a = &l->a[k];
+                { u32 m;
+                for (m = 0; m < a->nb; m++) {
+                    B *b = &a->b[m];
+                    if (b->p != 0) {
+                        fn_803A27D4(b->p);
+                        b->p = 0;
+                    }
+                }
+                }
+                { u32 n;
+                for (n = 0; n < a->nc; n++) {
+                    C *c = &a->c[n];
+                    if (c->p != 0) {
+                        fn_803AA978(c->p);
+                        c->p = 0;
+                    }
+                }
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 void fn_803AB0E0(void *arg0) {
     M2C_UNK fn_803AA978(s32);
     s32 temp_r0;
