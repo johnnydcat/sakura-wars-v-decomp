@@ -287,6 +287,13 @@ void fn_8022E778(void *arg0) {
     fn_8023574C(M2C_FIELD(arg0, s32 *, 4));
 }
 
+s32 fn_8022F04C(void *arg0) {
+    if (((s8) M2C_FIELD(arg0, u8 *, 0x49) == 0) && ((s8) M2C_FIELD(arg0, u8 *, 0x4D) == 0)) {
+        return 0;
+    }
+    return 1;
+}
+
 void fn_8022FCBC(void) {
 
 }
