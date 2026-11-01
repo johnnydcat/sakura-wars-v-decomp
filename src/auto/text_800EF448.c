@@ -9,6 +9,8 @@ typedef struct {
 } Vec4;
 
 extern u8 lbl_803F7BF0[];
+extern u8 lbl_803FBAF0[];
+extern u8 lbl_803BCBA0[];
 
 s32 fn_800F0314(void *arg0, s32 arg1);
 s32 fn_800F038C(void *arg0, s32 arg1);
