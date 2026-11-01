@@ -32,20 +32,17 @@ void fn_803880F4(void *arg0, s32 arg1) {
     fn_8039EBFC((s8 *) arg0 + 0x30, arg1, 0x10);
 }
 
-void fn_8038810C(void *arg0, void *arg1) {
-    f32 f0;
-    f32 f1;
-    f32 f2;
+void fn_8038810C(f32 *arg0, f32 *arg1) {
+    f32 x;
+    f32 y;
+    f32 z;
 
-    f2 = M2C_FIELD(arg1, f32 *, 0);
-    f1 = M2C_FIELD(arg1, f32 *, 4);
-    f0 = M2C_FIELD(arg1, f32 *, 8);
-    f2 = -f2;
-    f1 = -f1;
-    f0 = -f0;
-    M2C_FIELD(arg0, f32 *, 0) = f2;
-    M2C_FIELD(arg0, f32 *, 4) = f1;
-    M2C_FIELD(arg0, f32 *, 8) = f0;
+    x = -arg1[0];
+    y = -arg1[1];
+    z = -arg1[2];
+    arg0[0] = x;
+    arg0[1] = y;
+    arg0[2] = z;
 }
 
 #pragma dont_inline on
