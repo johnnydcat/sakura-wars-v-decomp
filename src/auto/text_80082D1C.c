@@ -37,6 +37,30 @@ void fn_80082E08(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_80082E34(void *arg0) {
+    void fn_80082E04(void);
+    void fn_80082D88(void *);
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    fn_80082E04();
+    fn_80082D88(arg0);
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
+void fn_80082E7C(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+    void *temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, void **, 0x38);
+    M2C_FIELD(arg0, void **, 0xB4) = temp_r5;
+    M2C_FIELD(arg0, s32 *, 0xB8) = M2C_FIELD(temp_r5, s32 *, 0x534);
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
 void fn_80083878(s32 arg0) {
     M2C_UNK fn_8037EEDC(s32, M2C_UNK, M2C_UNK);
     fn_8037EEDC(arg0 + 0x58, 0, 8);
