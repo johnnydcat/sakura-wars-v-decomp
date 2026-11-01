@@ -474,6 +474,12 @@ M2C_UNK *fn_8030C3E0(void) {
     return *(M2C_UNK **) lbl_804E62E0;
 }
 
+M2C_UNK *fn_8030C3F0(void) {
+    extern M2C_UNK lbl_804E6300[24];
+
+    return *(M2C_UNK **) lbl_804E6300;
+}
+
 s32 DVDLowUnmaskStatusInterrupts(void) {
     return 1;
 }
