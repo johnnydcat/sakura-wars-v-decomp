@@ -26,6 +26,14 @@ void fn_801D6EE4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000);
 }
 
+void fn_801D73A4(void *arg0) {
+    M2C_UNK fn_800B6C20(s32);
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x4000) {
+        fn_800B6C20(M2C_FIELD(arg0, s32 *, 0x38));
+    }
+}
+
 void *fn_801D7408(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
