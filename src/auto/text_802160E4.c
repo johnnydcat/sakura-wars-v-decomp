@@ -3542,6 +3542,14 @@ M2C_UNK fn_8028B7AC(void *arg0) {
     fn_8028AE84(arg0);
 }
 
+M2C_UNK fn_8028B7E0(s32 arg0, s32 arg1, s32 arg2) {
+    void fn_8028FE80(void);
+    M2C_UNK fn_8028B088(s32, s32, s32);
+
+    fn_8028FE80();
+    fn_8028B088(arg0, arg1, arg2);
+}
+
 M2C_UNK fn_8028B834(void *arg0) {
     void fn_8028FE80(void);
     M2C_UNK fn_8028B3C0();
