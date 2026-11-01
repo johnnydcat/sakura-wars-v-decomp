@@ -5512,9 +5512,9 @@ void fn_8011FD78(void) {
 
 }
 
-void fn_8011FE64(s32 arg0) {
-    M2C_UNK fn_8011FD7C(s32);
-    fn_8011FD7C(arg0 - 0x34);
+void fn_8011FE64(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8011FD7C(void *, s32);
+    fn_8011FD7C((char *)arg0 - 0x34, arg1);
 }
 
 void fn_8011FE6C(s32 arg0) {
