@@ -45,6 +45,11 @@ void fn_80099200(void *arg0, s32 arg1, s32 arg2) {
     fn_80099BC4();
 }
 
+s32 fn_80099864(s32 *arg0) {
+    s32 fn_80099D4C();
+    return ((fn_80099D4C() - *arg0) + 0x43) & 0xFFFFFFF0;
+}
+
 void fn_80099D68(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
