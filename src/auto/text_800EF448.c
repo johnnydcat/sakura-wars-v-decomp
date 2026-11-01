@@ -5796,9 +5796,9 @@ s32 fn_80144228(void *arg0) {
     return 1;
 }
 
-void fn_8014425C(s32 arg0) {
-    M2C_UNK fn_801423C4(s32);
-    fn_801423C4(arg0 - 0x34);
+void fn_8014425C(s32 arg0, s32 arg1) {
+    void *fn_801423C4(void *, s32);
+    fn_801423C4((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_801443A0(s32 arg0) {
