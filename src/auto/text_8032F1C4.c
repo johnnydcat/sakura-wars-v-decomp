@@ -71,6 +71,10 @@ u8 fn_80331710(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 *, 0x16);
 }
 
+u8 fn_80331760(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 8), u8 *, 1);
+}
+
 s32 fn_80331790(void) {
     return 2;
 }
