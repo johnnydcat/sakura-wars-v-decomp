@@ -28,3 +28,16 @@ void fn_8009429C(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, u8 *, 0x90) = (u8) (M2C_FIELD(arg0, u8 *, 0x90) | 0x80);
     M2C_FIELD(arg0, s32 *, 0x80) = (s32) *arg1;
 }
+
+void fn_8009518C(void *arg0, s32 arg1) {
+    void *fn_8000D760(M2C_UNK);
+    void *temp_r3;
+
+    temp_r3 = fn_8000D760(8);
+    if (temp_r3 != NULL) {
+        M2C_FIELD(temp_r3, s32 *, 0) = arg1;
+        M2C_FIELD(temp_r3, void **, 4) = (void *) M2C_FIELD(arg0, void **, 0x6C);
+        M2C_FIELD(arg0, void **, 0x6C) = temp_r3;
+    }
+}
+
