@@ -1790,6 +1790,16 @@ void fn_80043BDC(void *arg0, s32 arg1) {
     }
 }
 
+void fn_80043CA8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80043C04(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x40);
+    if (ptr != NULL) {
+        fn_80043C04(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_80043D08(void) {
     return 0x15;
 }
