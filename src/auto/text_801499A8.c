@@ -11,6 +11,12 @@ void fn_801499B0(s32 arg0) {
     fn_8014801C(arg0 - 0x34);
 }
 
+void fn_8014A22C(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 4) & 1) {
+        M2C_FIELD(arg0, s32 *, 0x4C) = 4;
+    }
+}
+
 void *fn_8014B2C0(void *arg0, s32 arg1) {
     M2C_UNK fn_8014B4FC(void *, s32);
     M2C_UNK fn_80017884(void *);
