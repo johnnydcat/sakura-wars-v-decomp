@@ -121,6 +121,10 @@ void fn_803049E0(void) {
     fn_8030A0A0();
 }
 
+s32 fn_803091A0(void) {
+    return 1;
+}
+
 void fn_803091B0(void) {
 
 }
