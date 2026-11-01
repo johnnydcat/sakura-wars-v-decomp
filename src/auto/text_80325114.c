@@ -59,6 +59,13 @@ void fn_8032A6E0(void) {
 
 }
 
+void fn_8032AF30(s32 arg0, s32 arg1) {
+    s32 sp8;
+
+    sp8 = arg0 + 0x20;
+    fn_803311B0(arg0 + 0x1C, &sp8, arg1);
+}
+
 s32 fn_8032B2A0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28);
 }
