@@ -817,6 +817,14 @@ s32 fn_8023B5D0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
 
+s32 fn_8023B7A4(arg0)
+s32 arg0;
+{
+    extern s32 lbl_80454C10[];
+    lbl_80454C10[0] = arg0;
+    return arg0;
+}
+
 #pragma dont_inline on
 void fn_8023BF6C(void) {
     M2C_UNK fn_8023B7A4();
