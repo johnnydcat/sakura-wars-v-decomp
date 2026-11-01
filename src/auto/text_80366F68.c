@@ -693,6 +693,11 @@ s32 fn_80375EE0(void) {
     return lbl_80570A64;
 }
 
+s32 fn_803760F0(void) {
+    extern s32 lbl_80570A6C;
+    return lbl_80570A6C;
+}
+
 void fn_803760F8(void) {
     extern s32 lbl_80570A70;
     extern s32 lbl_80570A74;
