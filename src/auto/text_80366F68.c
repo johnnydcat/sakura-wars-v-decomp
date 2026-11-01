@@ -1662,10 +1662,36 @@ s32 fn_8037B410(void *arg0) {
         return 0;
     case 2:
         return 1;
-    default:
-        return fn_8037AA3C(arg0, 1);
     }
+    return fn_8037AA3C(arg0, 1);
 }
+
+s32 fn_8037B51C(s32 *arg0) {
+ s32 fn_8037A984(void *,void *,s32,s32,s32,s32);
+ extern Cmd12 lbl_804394E8;
+ extern Cmd12 lbl_804394F4;
+ Cmd12 cmd1;
+ Cmd12 cmd2;
+ s32 state=M2C_FIELD(arg0,s32 *,0x38);
+ if(state==0) goto zero;
+ if(state==1) goto one;
+ if(state==2) return 1;
+ return fn_8037AA3C(arg0,1);
+zero:
+ if(M2C_FIELD(arg0,s32 *,0x28)>=0) return 1;
+ if(M2C_FIELD(arg0,s16 *,0x16)==0){
+ M2C_FIELD(arg0,s32 *,0x38)=state+1;
+ cmd1=lbl_804394E8;
+ if(fn_8037A984(arg0,&cmd1,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54))==0) return fn_8037AA3C(arg0,3);
+ return 0;
+ }
+one:
+ M2C_FIELD(arg0,s32 *,0x38)=2;
+ cmd2=lbl_804394F4;
+ if(fn_8037A984(arg0,&cmd2,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54))==0) return fn_8037AA3C(arg0,3);
+ return 0;
+}
+
 #pragma dont_inline off
 s32 fn_8037BF84(void) {
     extern s32 lbl_80570A80;
