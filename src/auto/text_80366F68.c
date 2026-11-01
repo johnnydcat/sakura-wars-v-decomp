@@ -441,6 +441,19 @@ s32 fn_8036E624(s32 arg0) {
     return 1;
 }
 
+s32 fn_8036E6B8(s32 arg0) {
+    M2C_UNK fn_80392750(s32, s32);
+    M2C_UNK fn_80392858(s32, s32);
+    extern s32 lbl_80570A00;
+
+    if (lbl_80570A00 == 0) {
+        fn_80392750(arg0, arg0);
+    } else {
+        fn_80392858(lbl_80570A00, arg0);
+    }
+    return 1;
+}
+
 s32 fn_8036E6F8(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8039316C(s32, s32, s32, s32, s32);
     extern s32 lbl_80570A00;
