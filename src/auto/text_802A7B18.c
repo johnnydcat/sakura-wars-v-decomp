@@ -99,11 +99,11 @@ void fn_802AB770(s32 arg0) {
 void fn_802AB780(s32 arg0) {
     fn_802AB720(arg0 - 0xB4);
 }
-#pragma dont_inline off
+#pragma dont_inline on
 void fn_802AB790(s32 arg0) {
     fn_802AB710(arg0 - 0xB4);
 }
-
+#pragma dont_inline off
 void fn_802AB7A0(s32 arg0) {
     M2C_UNK fn_802A8E50(s32);
     fn_802A8E50(arg0 - 0xB4);
