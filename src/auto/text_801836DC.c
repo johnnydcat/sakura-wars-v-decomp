@@ -1396,9 +1396,9 @@ void *fn_801A3198(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801A3E08(s32 arg0) {
-    M2C_UNK fn_801A3D90(s32);
-    fn_801A3D90(arg0 - 0x34);
+void fn_801A3E08(s32 arg0, s32 arg1) {
+    s32 fn_801A3D90(void *, s32);
+    fn_801A3D90((char *) arg0 - 0x34, arg1);
 }
 
 void fn_801A54E8(void) {
