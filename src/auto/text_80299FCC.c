@@ -107,6 +107,13 @@ void *fn_8029BDB0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8029C070(void *arg0, s32 arg1) {
+    s32 temp_r0;
+
+    temp_r0 = arg1 + 1;
+    M2C_FIELD(arg0, s16 *, 0x16) = (s16) ((s32) (temp_r0 * temp_r0) / 4);
+}
+
 void fn_8029C130(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x14) = arg1;
 }
