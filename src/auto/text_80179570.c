@@ -1,2 +1,13 @@
 /* Functions from 0x80179570 to 0x8017A274, found by decomp-toolkit. */
 #include "common.h"
+
+void fn_80179570(s32 arg0) {
+    M2C_UNK fn_801790A8(s32);
+    fn_801790A8(arg0 - 4);
+}
+
+void fn_80179578(s32 arg0) {
+    M2C_UNK fn_80178FB4(s32);
+    fn_80178FB4(arg0 - 0x2C0);
+}
+
