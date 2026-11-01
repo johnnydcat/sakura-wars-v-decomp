@@ -15,22 +15,26 @@ typedef struct {
     Vec800EF3E4 v94;
 } Obj800EF3E4;
 
+static inline void Vec800EF3E4_copy(Vec800EF3E4 *dst, const Vec800EF3E4 *src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
 void fn_800EF3E4(void) {
-    extern u8 lbl_803F7990[];
+    extern Obj800EF3E4 lbl_803F7990;
     extern const Vec800EF3E4 lbl_803C9750;
-    Vec800EF3E4 *a = (Vec800EF3E4 *)(lbl_803F7990 + 0x88);
-    Vec800EF3E4 *b = (Vec800EF3E4 *)(lbl_803F7990 + 0x94);
-    u8 *base = lbl_803F7990;
-    s32 ax = a->x, ay = a->y, az = a->z;
-    s32 bx = b->x, by = b->y, bz = b->z;
-    s32 cx = lbl_803C9750.x, cy = lbl_803C9750.y, cz = lbl_803C9750.z;
-    ((Vec800EF3E4 *)(base + 0x8))->x = ax;
-    ((Vec800EF3E4 *)(base + 0x8))->y = ay;
-    ((Vec800EF3E4 *)(base + 0x8))->z = az;
-    ((Vec800EF3E4 *)(base + 0x1C))->x = bx;
-    ((Vec800EF3E4 *)(base + 0x1C))->y = by;
-    ((Vec800EF3E4 *)(base + 0x1C))->z = bz;
-    ((Vec800EF3E4 *)(base + 0x30))->x = cx;
-    ((Vec800EF3E4 *)(base + 0x30))->y = cy;
-    ((Vec800EF3E4 *)(base + 0x30))->z = cz;
+    Vec800EF3E4 *a = &lbl_803F7990.v88;
+    Vec800EF3E4 *b = &lbl_803F7990.v94;
+    const Vec800EF3E4 *c = &lbl_803C9750;
+    Obj800EF3E4 *p = &lbl_803F7990;
+    p->v8.x = a->x;
+    p->v8.y = a->y;
+    p->v8.z = a->z;
+    p->v1C.x = b->x;
+    p->v1C.y = b->y;
+    p->v1C.z = b->z;
+    p->v30.x = c->x;
+    p->v30.y = c->y;
+    p->v30.z = c->z;
 }
