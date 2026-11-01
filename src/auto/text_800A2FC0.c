@@ -616,6 +616,11 @@ void fn_800D66D8(void) {
     fn_8000C9CC();
 }
 
+s32 fn_800D6724(void) {
+    u16 *fn_800D6420();
+    return (*fn_800D6420() - 0x11) == 0;
+}
+
 void fn_800D7A74(void) {
     M2C_UNK fn_800D7A78();
     fn_800D7A78();
