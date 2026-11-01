@@ -487,3 +487,7 @@ void fn_8031BA70(void) {
     fn_8031B350();
 }
 
+u16 fn_80324310(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), u16 *, 8);
+}
+
