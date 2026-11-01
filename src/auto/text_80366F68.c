@@ -130,6 +130,10 @@ void fn_80371EB4(void) {
     fn_803A1194();
 }
 
+s32 fn_80372400(void) {
+    return 1;
+}
+
 void fn_8037264C(void) {
     M2C_UNK fn_80370550();
     fn_80370550();
