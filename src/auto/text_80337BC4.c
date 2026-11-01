@@ -705,6 +705,49 @@ void *fn_8035C780(void) {
     return &lbl_804FB680;
 }
 
+void fn_8035C9F0(void) {
+    extern s32 lbl_805708F8;
+    extern s32 lbl_805708FC;
+    extern s32 lbl_80570900;
+    extern s32 lbl_80570904;
+    extern s32 lbl_80570908;
+    extern s32 lbl_8057090C;
+    extern s32 lbl_80570910;
+    extern s32 lbl_80570914;
+    extern s32 lbl_80570918;
+    extern s32 lbl_8057091C;
+    extern s32 lbl_80570920;
+    extern s32 lbl_80570924;
+    extern s32 lbl_80570928;
+    extern s32 lbl_8057092C;
+    extern s32 lbl_80570930;
+    extern s32 lbl_80570934;
+    extern s32 lbl_80570938;
+    extern s32 lbl_8057093C;
+    extern s32 lbl_80570940;
+    extern s32 lbl_80570944;
+    lbl_805708F8 = 0;
+    lbl_805708FC = 0;
+    lbl_80570900 = 0;
+    lbl_80570904 = 0;
+    lbl_80570908 = 0;
+    lbl_8057090C = 0;
+    lbl_80570910 = 0;
+    lbl_80570914 = 0;
+    lbl_80570918 = 0;
+    lbl_8057091C = 0;
+    lbl_80570920 = 0;
+    lbl_80570924 = 0;
+    lbl_80570928 = 0;
+    lbl_8057092C = 0;
+    lbl_80570930 = 0;
+    lbl_80570934 = 0;
+    lbl_80570938 = 0;
+    lbl_8057093C = 0;
+    lbl_80570940 = 0;
+    lbl_80570944 = 0;
+}
+
 void fn_8035CA50(void) {
 
 }
@@ -1197,10 +1240,13 @@ s32 fn_80363EEC(void) {
 
 u8 fn_80363F64(s32 arg0) {
     extern u32 lbl_80575680;
-    u32 sp8;
+    union {
+        u32 w;
+        u8 b[4];
+    } u;
 
-    sp8 = lbl_80575680;
-    return ((u8 *) &sp8)[arg0 & 3];
+    u.w = lbl_80575680;
+    return u.b[arg0 & 3];
 }
 
 void *fn_80364104(void *arg0, s32 arg1) {
