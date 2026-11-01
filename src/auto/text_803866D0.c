@@ -101,6 +101,10 @@ void fn_8039F200(void) {
 
 }
 
+s32 fn_8039FE3C(void) {
+    return 1;
+}
+
 void fn_8039FE44(void) {
 
 }
