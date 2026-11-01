@@ -48,6 +48,11 @@ void fn_802C6C00(void) {
     fn_802CF090();
 }
 
+void fn_802C7410(s32 arg0) {
+    extern s32 lbl_80570368;
+    lbl_80570368 = arg0;
+}
+
 void fn_802CB6E0(void) {
 
 }
