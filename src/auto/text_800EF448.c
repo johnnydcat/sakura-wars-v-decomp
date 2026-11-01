@@ -2907,11 +2907,11 @@ s32 fn_800FFA38(void *arg0, s32 arg1) {
     void *temp_r4;
 
     if (arg1 == 0xA) {
-        temp_r3 = (void *)fn_8000D760(0x40);
+        temp_r3 = (void *) fn_8000D760(0x40);
         if (temp_r3 != NULL) {
             temp_r4 = arg0;
             if (arg0 != NULL) {
-                temp_r4 = (char *)arg0 + 0x34;
+                temp_r4 = (char *) arg0 + 0x34;
             }
             return fn_800FF440(temp_r3, temp_r4, M2C_FIELD(arg0, s32 *, 0x4C));
         }
@@ -4539,6 +4539,12 @@ void *fn_80107EBC(void *arg0) {
     return arg0;
 }
 
+void fn_80107F00(void) {
+    M2C_UNK fn_803ABC68();
+
+    fn_803ABC68();
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80108148(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
@@ -5007,7 +5013,6 @@ s32 fn_8010C434(void *arg0, s32 arg1) {
     M2C_UNK fn_8010C1A4(void *, void *, s32);
     void *temp_r3;
     void *temp_r4;
-    s32 ret;
 
     if (arg1 == 0xA) {
         temp_r3 = (void *)fn_8000D760(0x3C);
@@ -11411,8 +11416,8 @@ void fn_8013D7E0(void *arg0) {
     M2C_UNK fn_80143794();
     s32 (*fn)();
     extern M2C_UNK lbl_8056FF88;
-    s32 temp_r3;
     s32 var_r3;
+    s32 temp_r3;
     s32 ret;
 
     if (!(M2C_FIELD(arg0, s32 *, 0xB4) & 0x20)) {
@@ -11424,7 +11429,7 @@ void fn_8013D7E0(void *arg0) {
         if (var_r3 != 0) {
             temp_r3 = fn_801866F0((void *) var_r3, M2C_FIELD(arg0, s32 *, 0x454));
             if (temp_r3 != 0) {
-                fn = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x10), s32 (**)(void *), 0x68);
+                s32 (*fn)(void *) = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x10), s32 (**)(void *), 0x68);
                 if (fn(arg0) != 0) {
                     ret = fn_80143794(temp_r3, (char *) arg0 + 0x2E0, 1, 1, 0x2000);
                     M2C_FIELD(arg0, s32 *, 0x350) = temp_r3;
@@ -12317,12 +12322,10 @@ void fn_80147FB0(void *arg0) {
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
-    case 4:
+    if (M2C_FIELD(arg0, s32 *, 0x4C) == 4) {
         return;
-    default:
+    } else {
         fn_8014B5B4();
-        break;
     }
 }
 
