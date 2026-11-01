@@ -835,6 +835,11 @@ void fn_80291C1C(void) {
     fn_80292EEC();
 }
 
+void fn_80291C20(s32 arg0) {
+    extern s32 lbl_80570120;
+    lbl_80570120 = arg0;
+}
+
 void fn_80292FDC(void) {
 
 }
