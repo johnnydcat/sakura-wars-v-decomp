@@ -1168,14 +1168,14 @@ void fn_80312FB0(void) {
     PPCMtwpar(0x0C008000);
 }
 
-void fn_80313420(u32 arg0, u32 arg1) {
+void fn_80313420(u8 arg0, u8 arg1) {
     extern volatile u16 *__peReg;
-    __peReg[3] = (u16)((arg1 & 0xFF) | (arg0 << 8));
+    __peReg[3] = (u16)(arg1 | (arg0 << 8));
 }
 
 void fn_80313450(s32 arg0) {
     extern volatile u16 *__peReg;
-    __peReg[1] = (u16)((__peReg[1] & ~0x10) | ((arg0 << 4) & 0x10));
+    ((struct { u16 r0; u16 a : 11; u16 b : 1; u16 c : 4; } *)__peReg)->b = arg0;
 }
 
 s32 fn_80313550(s32 arg0) {
