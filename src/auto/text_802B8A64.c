@@ -85,6 +85,10 @@ void fn_802D70D0(void) {
 
 }
 
+s32 fn_802D7190(void) {
+    return 2;
+}
+
 void fn_802D7220(void) {
 
 }
