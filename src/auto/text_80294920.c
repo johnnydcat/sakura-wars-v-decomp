@@ -64,6 +64,20 @@ void fn_80298BF0(void *arg0) {
     }
 }
 
+void fn_80299610(void *arg0) {
+    s32 temp_r4;
+    s32 temp_r4_2;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x70);
+    if (temp_r4 < (s32) M2C_FIELD(arg0, s32 *, 0x6C)) {
+        M2C_FIELD(arg0, s32 *, 0x70) = (s32) (temp_r4 + 1);
+    }
+    temp_r4_2 = M2C_FIELD(arg0, s32 *, 0xAC);
+    if (temp_r4_2 < (s32) M2C_FIELD(arg0, s32 *, 0xA8)) {
+        M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (temp_r4_2 + 1);
+    }
+}
+
 void fn_80299B90(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
