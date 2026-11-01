@@ -425,6 +425,11 @@ void fn_802FB148(void) {
 
 }
 
+void fn_802FB14C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_802D5CB0(s32);
+    fn_802D5CB0(arg1);
+}
+
 s32 __DBIsExceptionMarked(s32 arg0) {
     extern void *__DBInterface;
     return M2C_FIELD(__DBInterface, s32 *, 4) & (1 << arg0);
