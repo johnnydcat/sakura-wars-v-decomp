@@ -43,6 +43,13 @@ s32 fn_802AD590(void *arg0) {
     return 1;
 }
 
+void fn_802AD660(void *arg0, f32 farg0) {
+    if (farg0 != M2C_FIELD(arg0, f32 *, 0xE4)) {
+        M2C_FIELD(arg0, f32 *, 0xE4) = farg0;
+        M2C_FIELD(arg0, u16 *, 0xA2) = (u16) (M2C_FIELD(arg0, u16 *, 0xA2) | 4);
+    }
+}
+
 void fn_802AEFF0(void) {
 
 }
