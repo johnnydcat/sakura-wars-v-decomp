@@ -610,6 +610,11 @@ void fn_8023BF6C(void) {
     fn_8023B7A4();
 }
 
+void fn_8023BF70(s32 arg0) {
+    extern s32 lbl_80454C1C[];
+    lbl_80454C1C[0] = arg0;
+}
+
 void fn_8023BF7C(void) {
     M2C_UNK fn_8023A20C();
     fn_8023A20C();
