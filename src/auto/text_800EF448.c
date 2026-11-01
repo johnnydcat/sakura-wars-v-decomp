@@ -2098,6 +2098,17 @@ void *fn_801078EC(void *arg0) {
     return arg0;
 }
 
+void *fn_80107D2C(void *arg0) {
+    M2C_UNK fn_801963BC(void *);
+    extern u8 lbl_803FB258[96];
+
+    fn_801963BC(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FB258;
+    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FB258 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    return arg0;
+}
+
 extern u8 lbl_803FB1F8[];
 void *fn_80107EBC(void *arg0) {
     M2C_UNK fn_8018C9F0();
