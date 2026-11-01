@@ -32,3 +32,11 @@ void fn_8007ECA8(void) {
 
 }
 
+void fn_8007F1E4(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
