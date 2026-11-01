@@ -341,6 +341,12 @@ M2C_UNK fn_802D0120(s32 arg0) {
     return temp_r31;
 }
 
+M2C_UNK fn_802D02D0(void) {
+    M2C_UNK fn_802D0180();
+
+    return fn_802D0180(1, -1, 0, 1);
+}
+
 u16 fn_802D2B30(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
