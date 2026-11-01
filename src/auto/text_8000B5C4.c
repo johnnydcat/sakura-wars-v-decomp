@@ -1704,6 +1704,12 @@ s32 fn_8004A3AC(void) {
     return 0x2B;
 }
 
+void fn_8004A3B4(s32 *arg0) {
+    M2C_UNK fn_8004A524();
+    fn_8004A524();
+    *arg0 |= 0x10000000;
+}
+
 s32 fn_8004A8C4(void) {
     return 0x2F;
 }
