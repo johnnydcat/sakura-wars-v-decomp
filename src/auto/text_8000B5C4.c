@@ -2485,7 +2485,7 @@ void *fn_8002A4B8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         b = M2C_FIELD(temp_r8, u32 *, 0x18);
         if ((((a >> 24) & 0xFF) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) <
             (((b >> 24) & 0xFF) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000)))) {
-            c = *((u32 **) M2C_FIELD(temp_r8, void **, 0x1C))[((a >> 24) & 0xFF) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))];
+            c = *((u32 **) M2C_FIELD(temp_r8, void **, 0x1C))[((M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4) >> 24) & 0xFF) | ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4) >> 8) & 0xFF00) | ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4) << 24) | ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4) << 8) & 0xFF0000))];
             temp_r3 = fn_8001FE80(M2C_FIELD(arg0, void **, 8), (s32) (((c >> 24) & 0xFF) | ((c >> 8) & 0xFF00) | ((c << 24) | ((c << 8) & 0xFF0000))));
             b = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
             if ((s32) (((b >> 24) & 0xFF) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))) < M2C_FIELD(temp_r3, s32 *, 0x3C)) {
@@ -6252,7 +6252,7 @@ void fn_8004B8E0(void *arg0) {
 
     flags = M2C_FIELD(arg0, u32 *, 0);
     if (flags & 0x40000000) {
-    } else { if (flags & 0x10000000) goto active; return; active:;
+    } else if (flags & 0x10000000) {
         q = M2C_FIELD(arg0, void **, 0x2C);
         vB = M2C_FIELD(q, f32 *, 0x14);
         raw = M2C_FIELD(q, u32 *, 0xC);
@@ -6574,20 +6574,16 @@ void fn_8004D754(void *arg0) {
  u32 ua;
  f32 va;
  f32 value;
- u32 index;
- u32 count;
  s32 offset;
+ u32 count;
+ u32 index;
  void *data;
  void *obj;
  void *entry;
  u32 raw;
-u32 __repair_result_raw;
  u32 flags;
  flags=M2C_FIELD(arg0,u32 *,0);
- if(!(flags&0x40000000)){
- if(flags&0x10000000) goto active;
- goto done;
-active:
+ if((flags&0x40000000)||!(flags&0x10000000)) return;
  data=M2C_FIELD(arg0,void **,0x2C);
  va=M2C_FIELD(data,f32 *,0x1C);
  flags=M2C_FIELD(data,u32 *,0x14);
@@ -6607,9 +6603,6 @@ active:
  offset+=4;
  index++;
  }
- }
-done:
- return;
 }
 void *fn_8004DAB4(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
@@ -9618,3 +9611,4 @@ M2C_UNK fn_80017824(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 #pragma dont_inline off
+extern f32 lbl_80571374;
