@@ -174,6 +174,17 @@ void fn_8000E978(void) {
 
 }
 
+void fn_8000E97C(void) {
+    extern s32 lbl_8056FC58;
+    extern s32 lbl_8056FC5C;
+    extern s32 lbl_8056FC60;
+    extern s32 lbl_8056FC64;
+    lbl_8056FC58 = 0;
+    lbl_8056FC5C = 0;
+    lbl_8056FC60 = 0;
+    lbl_8056FC64 = 3;
+}
+
 void fn_8000EA84(void) {
 
 }
