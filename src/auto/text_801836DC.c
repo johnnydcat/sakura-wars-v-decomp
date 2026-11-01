@@ -504,6 +504,18 @@ void fn_8019DFC4(s32 arg0) {
     fn_8019DBA8(arg0);
 }
 
+s32 fn_8019E7C8(void *arg0, s32 arg1) {
+    if (((s32) M2C_FIELD(arg0, s32 *, 0x4C) != arg1) || ((s32) M2C_FIELD(arg0, s32 *, 0x50) != 2) || ((s32) M2C_FIELD(arg0, s32 *, 0x54) != 2)) {
+        M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x50) = 2;
+        M2C_FIELD(arg0, s32 *, 0x54) = 2;
+        M2C_FIELD(arg0, s32 *, 0x58) = 1;
+        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xDFFFFFFF);
+        return 1;
+    }
+    return 0;
+}
+
 void fn_8019E8A4(s32 arg0) {
     M2C_UNK fn_8019E148(s32);
     fn_8019E148(arg0 - 0x34);
