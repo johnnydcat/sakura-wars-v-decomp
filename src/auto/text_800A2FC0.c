@@ -1785,6 +1785,17 @@ void fn_800DB6EC(void *arg0) {
     fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0x58));
 }
 
+void fn_800DB724(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_800DB784(void *, s32);
+    void *obj;
+
+    obj = fn_8001787C(0x9C);
+    if (obj != NULL) {
+        fn_800DB784(obj, arg0);
+    }
+}
+
 void fn_800DB764(void) {
     extern s32 lbl_8056FEE0;
     lbl_8056FEE0 = 1;
