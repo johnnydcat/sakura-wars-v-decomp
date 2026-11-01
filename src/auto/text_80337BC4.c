@@ -160,6 +160,11 @@ void fn_8035DAD0(s32 arg0) {
     lbl_80570960 = arg0;
 }
 
+s32 fn_8035DB30(void) {
+    extern s32 lbl_80570954;
+    return lbl_80570954;
+}
+
 void fn_8035DC4C(void) {
 
 }
