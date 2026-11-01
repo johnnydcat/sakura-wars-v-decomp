@@ -769,6 +769,16 @@ void fn_8039DFA8(s32 arg0) {
     fn_80293300(lbl_80575B50 * (lbl_80575B4C * temp_f2), temp_f2);
 }
 
+void fn_8039DFF4(s32 arg0) {
+    M2C_UNK fn_80293370(f32, f32);
+    extern const f32 lbl_80575B4C;
+    extern const f32 lbl_80575B50;
+    f32 temp_f2;
+
+    temp_f2 = (f32) arg0;
+    fn_80293370(lbl_80575B50 * (lbl_80575B4C * temp_f2), temp_f2);
+}
+
 f32 fn_8039E08C(s32 arg0) {
     M2C_UNK fn_8039E040(f32 *, f32 *, s32);
     f32 spC;
