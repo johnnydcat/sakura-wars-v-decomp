@@ -3395,6 +3395,17 @@ void fn_801320F0(s32 arg0) {
     fn_80132064(arg0 - 0x34);
 }
 
+void fn_801320F8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80132168();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4D0);
+    if (temp_r3 != NULL) {
+        fn_80132168(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 s32 fn_801324CC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x70);
 }
