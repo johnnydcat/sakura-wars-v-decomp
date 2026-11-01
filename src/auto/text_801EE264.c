@@ -11,6 +11,16 @@ s32 fn_801F0300(void *arg0) {
     return 1;
 }
 
+s32 fn_801F0328(void *arg0) {
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void **, 0x3C);
+    if ((temp_r3 != NULL) && (M2C_FIELD(temp_r3, s32 *, 4) & 0x80000000)) {
+        return 0;
+    }
+    return 1;
+}
+
 void *fn_801F0678(void *arg0) {
     void *temp_r3;
 
