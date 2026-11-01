@@ -128,3 +128,7 @@ void fn_8011FD78(void) {
 
 }
 
+void fn_80121E30(void) {
+
+}
+
