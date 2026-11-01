@@ -13,6 +13,10 @@ void fn_8009ABB8(void) {
 
 }
 
+s32 fn_8009ABBC(void) {
+    return 0;
+}
+
 void fn_8009AC10(void) {
 
 }
