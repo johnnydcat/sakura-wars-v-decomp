@@ -285,6 +285,12 @@ void fn_803091B0(void) {
 
 }
 
+s32 fn_8030BA40(s32 arg0) {
+    extern s32 lbl_80570568;
+    lbl_80570568 = arg0;
+    return 1;
+}
+
 s32 DVDLowUnmaskStatusInterrupts(void) {
     return 1;
 }
