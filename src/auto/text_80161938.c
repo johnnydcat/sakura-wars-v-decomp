@@ -11,6 +11,18 @@ void fn_80161940(s32 arg0) {
     fn_80160178(arg0 - 0x34);
 }
 
+void fn_801621D8(void *arg0) {
+    M2C_UNK fn_80162FC8(void *);
+    M2C_UNK fn_803ABC68(void *);
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x4C);
+    if (((u32) (temp_r4 - 3) <= 1U) || (temp_r4 == 6)) {
+        fn_80162FC8(arg0);
+    }
+    fn_803ABC68(arg0);
+}
+
 void fn_80162228(void) {
     M2C_UNK fn_8014B6A0();
     fn_8014B6A0();
