@@ -96,3 +96,7 @@ void fn_802F1CAC(void) {
 
 }
 
+void fn_802F904C(void) {
+
+}
+
