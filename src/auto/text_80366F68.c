@@ -14,13 +14,6 @@ typedef struct {
 } Fields80382E3C;
 
 typedef struct {
-    Fields80382E3C fields;
-    void *a;
-    void *b;
-    u8 pad[0x60];
-} Param2_80382E3C;
-
-typedef struct {
     s32 fields[12];
     void *a;
     void *b;
