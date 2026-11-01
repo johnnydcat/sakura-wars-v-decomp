@@ -11,3 +11,8 @@ void fn_80333FE0(void) {
     strlen();
 }
 
+void fn_80336990(void) {
+    M2C_UNK fn_80220694();
+    fn_80220694();
+}
+
