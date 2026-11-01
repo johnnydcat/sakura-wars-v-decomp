@@ -197,6 +197,10 @@ s32 fn_803819A8(void) {
     return 1;
 }
 
+s32 fn_803819B0(void) {
+    return 1;
+}
+
 void fn_80381D88(void) {
 
 }
