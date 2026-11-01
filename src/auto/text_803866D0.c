@@ -203,6 +203,11 @@ void fn_80392D70(void *arg0, void **arg1) {
     M2C_FIELD(temp_r4, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);
 }
 
+void fn_8039316C(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    M2C_UNK fn_8039318C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    fn_8039318C(arg0, arg1, arg2, arg3, 0);
+}
+
 s32 fn_803937F0(void) {
     return 1;
 }
