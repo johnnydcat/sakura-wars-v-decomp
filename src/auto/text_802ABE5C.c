@@ -301,12 +301,12 @@ s32 fn_802AFB70(s32 arg0, s32 arg1, s32 arg2) {
 
 void fn_802AFCB0(void **arg0, void *arg1) {
     s32 off = M2C_FIELD(arg1, s32 *, 0x10);
-    void *temp;
+    s32 temp;
 
     *arg0 = NULL;
-    temp = (void *) (off + (s32) arg1);
-    if (temp != NULL) {
-        *arg0 = (void *) ((char *) temp + 8);
+    temp = off + (s32) arg1;
+    if (temp != 0) {
+        *arg0 = (void *) (temp + 8);
     }
 }
 
