@@ -667,6 +667,10 @@ s32 fn_8028106C(void) {
     return 0;
 }
 
+s32 fn_80281074(void) {
+    return 0;
+}
+
 void fn_80287CB4(void) {
 
 }
