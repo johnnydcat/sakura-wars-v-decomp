@@ -9111,7 +9111,7 @@ void fn_801329FC(s32 arg0) {
 }
 
 void fn_80132A04(s32 arg0) {
-    M2C_UNK fn_8013291C(s32);
+    M2C_UNK fn_8013291C();
     fn_8013291C(arg0 - 0x34);
 }
 
