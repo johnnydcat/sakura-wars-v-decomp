@@ -22,6 +22,12 @@ void fn_803880F0(void) {
 
 }
 
+void fn_803880F4(void *arg0, s32 arg1) {
+    void fn_8039EBFC();
+    fn_8039EBFC((s8 *) arg0 + 0x30, arg1, 0x10);
+}
+#pragma dont_inline off
+
 f32 fn_80388270(void *arg0) {
     extern f32 lbl_805758D0;
     return lbl_805758D0 / M2C_FIELD(arg0, f32 *, 0x20);
