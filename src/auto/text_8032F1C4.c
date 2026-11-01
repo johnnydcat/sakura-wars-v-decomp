@@ -142,6 +142,12 @@ u8 fn_80331AB0(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 *, 7);
 }
 
+void fn_80331CA0(void **arg0) {
+    extern u8 lbl_80425550[20];
+
+    *arg0 = lbl_80425550;
+}
+
 void *fn_803327C0(void *arg0, s32 arg1) {
     M2C_UNK fn_8032F9B0(void *, s32);
     M2C_UNK fn_8000D810(void *);
