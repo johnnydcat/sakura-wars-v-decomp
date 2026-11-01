@@ -125,6 +125,15 @@ u16 fn_803317A0(void *arg0) {
     return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 8), u16 *, 0xA);
 }
 
+void fn_803317E0(void *arg0, void *arg1) {
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void **, 0x14);
+    M2C_FIELD(temp_r3, u8 *, 4) = (u8) M2C_FIELD(arg1, u8 *, 0);
+    M2C_FIELD(temp_r3, u8 *, 5) = (u8) M2C_FIELD(arg1, u8 *, 1);
+    M2C_FIELD(temp_r3, u8 *, 6) = (u8) M2C_FIELD(arg1, u8 *, 2);
+}
+
 void fn_803318A0(void *arg0, s8 arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s8 *, 1) = arg1;
 }
