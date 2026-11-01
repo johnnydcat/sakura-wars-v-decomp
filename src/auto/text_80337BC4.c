@@ -560,6 +560,13 @@ void fn_8035FA70(void) {
 
 }
 
+s32 fn_8035FB34(void *arg0) {
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x44) != 0) {
+        return *M2C_FIELD(arg0, s32 **, 0x3C) & 0xF;
+    }
+    return 0;
+}
+
 void fn_8035FDD0(f32 farg0) {
     extern void *lbl_80570978;
     M2C_FIELD(lbl_80570978, f32 *, 0x220) = farg0;
