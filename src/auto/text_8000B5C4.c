@@ -6896,6 +6896,14 @@ s32 fn_8005688C(void) {
     return 0xFE;
 }
 
+void fn_80056894(void *arg0) {
+    M2C_UNK fn_80056CC4();
+    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
+        fn_80056CC4();
+        M2C_FIELD(arg0, f32 *, 0x48) = (f32) (M2C_FIELD(arg0, f32 *, 0x48) - fn_80022D94(arg0));
+    }
+}
+
 s32 fn_80056F2C(void *arg0) {
     void *obj;
     s32 type;
