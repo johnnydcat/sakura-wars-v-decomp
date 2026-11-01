@@ -226,6 +226,12 @@ void fn_803329D0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x5C) = arg1;
 }
 
+void fn_803329E0(void *arg0) {
+    extern M2C_UNK lbl_804E7414[24];
+
+    M2C_FIELD(arg0, M2C_UNK **, 0x5C) = (M2C_UNK *) lbl_804E7414;
+}
+
 s32 fn_803329F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x5C);
 }
