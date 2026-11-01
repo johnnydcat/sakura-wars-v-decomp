@@ -106,6 +106,11 @@ void fn_80395934(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 8) = farg0;
 }
 
+void fn_80395964(void *arg0, f32 farg0, f32 farg1) {
+    M2C_FIELD(arg0, f32 *, 0x14) = farg0;
+    M2C_FIELD(arg0, f32 *, 0x18) = farg1;
+}
+
 void fn_80395970(f32 *arg0, f32 farg0) {
     *arg0 = farg0;
 }
