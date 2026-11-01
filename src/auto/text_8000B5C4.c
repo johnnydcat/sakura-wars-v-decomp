@@ -2291,6 +2291,16 @@ s32 fn_80036774(void) {
     return 0x79;
 }
 
+void fn_80036E14(s32 *arg0, s32 arg1, f32 farg0) {
+    M2C_UNK fn_80036B18();
+    M2C_UNK fn_80036E70(s32 *, s32);
+    extern f32 lbl_80571194;
+    if (!(*arg0 & 0x40000000) && (lbl_80571194 != farg0)) {
+        fn_80036B18();
+        fn_80036E70(arg0, arg1);
+    }
+}
+
 s32 fn_800376BC(void) {
     return 0x64;
 }
