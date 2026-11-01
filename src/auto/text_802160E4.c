@@ -6,6 +6,10 @@ void fn_80218168(void) {
     fn_802180C0();
 }
 
+s32 fn_80220944(void) {
+    return 0;
+}
+
 void fn_80224578(void) {
     M2C_UNK fn_802209A4();
     fn_802209A4();
