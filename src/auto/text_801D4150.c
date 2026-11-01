@@ -1,6 +1,27 @@
 /* Functions from 0x801D4150 to 0x801D6D70, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_801D47D4(s32 arg0) {
+    M2C_UNK fn_80011F78(s32);
+    fn_80011F78(arg0 + 0x1F4);
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFE7FF);
+}
+
+void fn_801D48D8(void *arg0) {
+    extern f32 lbl_80573B14;
+    extern f32 lbl_80573B18;
+    extern f32 lbl_80573B2C;
+    extern f32 lbl_80573B30;
+    extern f32 lbl_80573B34;
+    M2C_FIELD(arg0, f32 *, 0xC0) = (f32) lbl_80573B2C;
+    M2C_FIELD(arg0, f32 *, 0xBC) = (f32) lbl_80573B30;
+    M2C_FIELD(arg0, f32 *, 0xA8) = (f32) lbl_80573B34;
+    M2C_FIELD(arg0, f32 *, 0xAC) = (f32) lbl_80573B18;
+    M2C_FIELD(arg0, s32 *, 0x1D4) = 0;
+    M2C_FIELD(arg0, f32 *, 0x1E8) = (f32) lbl_80573B14;
+    M2C_FIELD(arg0, s32 *, 0x1EC) = 0;
+}
+
 void fn_801D57D8(void *arg0) {
     M2C_UNK fn_801D42DC(void *);
     M2C_UNK fn_8009429C(void *, s32 *);
@@ -9,6 +30,21 @@ void fn_801D57D8(void *arg0) {
     fn_801D42DC(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
+}
+
+void fn_801D67D0(void *arg0, f32 farg0, f32 farg1) {
+    M2C_UNK fn_80096C94(s32);
+    M2C_UNK fn_80095D1C(s32);
+    void *temp_r3;
+    void *temp_r3_2;
+
+    temp_r3 = (void *) fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), void **, 0x38), s32 *, 0));
+    M2C_FIELD(temp_r3, f32 *, 0x9C) = farg0;
+    M2C_FIELD(temp_r3, f32 *, 0xA0) = farg1;
+    M2C_FIELD(temp_r3, s32 *, 0xF0) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xF0) | 0x80000000);
+    temp_r3_2 = (void *) fn_80095D1C(0x1000);
+    M2C_FIELD(temp_r3_2, f32 *, 0xF8) = farg0;
+    M2C_FIELD(temp_r3_2, f32 *, 0xFC) = farg1;
 }
 
 void fn_801D6B84(s32 arg0, s32 arg1) {
