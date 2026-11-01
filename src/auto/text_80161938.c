@@ -272,9 +272,9 @@ void fn_80168D1C(void) {
     fn_800BE474(M2C_FIELD(lbl_8056FF90, s32 *, 8), 2);
 }
 
-void fn_80168DA4(s32 arg0) {
-    M2C_UNK fn_80168D3C(s32);
-    fn_80168D3C(arg0 - 0x34);
+void fn_80168DA4(s32 arg0, s32 arg1) {
+    void *fn_80168D3C(void *, s32);
+    fn_80168D3C((void *) (arg0 - 0x34), arg1);
 }
 
 void *fn_80168EF4(void *arg0, s32 arg1) {
