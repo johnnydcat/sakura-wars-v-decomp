@@ -921,6 +921,18 @@ s32 fn_8039FFD8(s32 arg0) {
     return lbl_8056EB30[arg0];
 }
 
+void fn_8039FFEC(void) {
+    M2C_UNK fn_8039FEB4();
+    M2C_UNK fn_8039FF68();
+
+    fn_8039FE48();
+    fn_8039FE50();
+    fn_8039FE68();
+    fn_8039FEB4();
+    fn_8039FE98();
+    fn_8039FF68();
+}
+
 void fn_803A0054(void) {
 
 }
