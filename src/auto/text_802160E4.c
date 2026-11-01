@@ -74,6 +74,10 @@ s32 TRKInitializeSerialHandler(void) {
     return 0;
 }
 
+s32 fn_80225DF0(void) {
+    return 0;
+}
+
 void fn_8022CC38(void) {
     M2C_UNK DCInvalidateRange();
     DCInvalidateRange();
