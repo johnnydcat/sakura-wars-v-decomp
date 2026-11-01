@@ -66,9 +66,11 @@ f32 fn_80330A70(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x2C);
 }
 
+#pragma dont_inline on
 f32 fn_80330A80(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x30);
 }
+#pragma dont_inline off
 
 void *fn_80331160(s32 *arg0, void **arg1) {
     void *temp_r4;
@@ -113,52 +115,47 @@ void fn_803311E0(void *arg0, s16 arg1) {
 }
 
 void fn_80331200(void *arg0, s32 arg1) {
-    u16 offset;
-    void *node;
-    s32 tail;
+    u16 temp_r6;
 
     if (M2C_FIELD(arg0, s32 *, 0) == 0) {
-        offset = M2C_FIELD(arg0, u16 *, 0xA);
-        node = (void *) (offset + arg1);
-        M2C_FIELD(node, s32 *, 4) = 0;
-        M2C_FIELD(node, s32 *, 0) = 0;
+        temp_r6 = M2C_FIELD(arg0, u16 *, 0xA);
+        M2C_FIELD((void *) (temp_r6 + arg1), s32 *, 4) = 0;
+        M2C_FIELD((void *) (temp_r6 + arg1), s32 *, 0) = 0;
         M2C_FIELD(arg0, s32 *, 0) = arg1;
         M2C_FIELD(arg0, s32 *, 4) = arg1;
         M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) + 1;
         return;
     }
-    offset = M2C_FIELD(arg0, u16 *, 0xA);
-    node = (void *) (offset + arg1);
-    M2C_FIELD(node, s32 *, 0) = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(node, s32 *, 4) = 0;
-    tail = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD((void *) (tail + offset), s32 *, 4) = arg1;
+    temp_r6 = M2C_FIELD(arg0, u16 *, 0xA);
+    M2C_FIELD((void *) (temp_r6 + arg1), s32 *, 0) = M2C_FIELD(arg0, s32 *, 4);
+    M2C_FIELD((void *) (temp_r6 + arg1), s32 *, 4) = 0;
+    M2C_FIELD((void *) (M2C_FIELD(arg0, s32 *, 4) + temp_r6), s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) + 1;
 }
 
 void fn_80331270(void *arg0, s32 arg1) {
     u16 offset;
-    void *node;
+    ListNode *node;
     s32 prev;
     s32 next;
 
     offset = M2C_FIELD(arg0, u16 *, 0xA);
-    node = (void *) ((s8 *) arg1 + offset);
-    prev = M2C_FIELD((void *) arg1, s32 *, offset);
+    node = (ListNode *) ((s8 *) arg1 + offset);
+    prev = node->prev;
     if (prev == 0) {
-        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(node, s32 *, 4);
+        M2C_FIELD(arg0, s32 *, 0) = node->next;
     } else {
-        M2C_FIELD((void *) (prev + offset), s32 *, 4) = M2C_FIELD(node, s32 *, 4);
+        ((ListNode *) ((s8 *) prev + offset))->next = node->next;
     }
-    next = M2C_FIELD(node, s32 *, 4);
+    next = node->next;
     if (next == 0) {
-        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(node, s32 *, 0);
+        M2C_FIELD(arg0, s32 *, 4) = node->prev;
     } else {
-        M2C_FIELD((void *) next, s32 *, M2C_FIELD(arg0, u16 *, 0xA)) = M2C_FIELD(node, s32 *, 0);
+        M2C_FIELD((void *) next, s32 *, M2C_FIELD(arg0, u16 *, 0xA)) = node->prev;
     }
-    M2C_FIELD(node, s32 *, 0) = 0;
-    M2C_FIELD(node, s32 *, 4) = 0;
+    node->prev = 0;
+    node->next = 0;
     M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) - 1;
 }
 
@@ -274,6 +271,18 @@ void *fn_80331CB0(void *arg0, s32 arg1) {
         fn_8000D810(arg0);
     }
     return arg0;
+}
+
+void fn_80332090(M2C_UNK arg0, void *arg1) {
+    f32 fn_803328C0(void *);
+    f32 temp_f30;
+    f32 temp_f31;
+    s32 temp_r31;
+
+    temp_r31 = M2C_FIELD(arg1, s32 *, 0);
+    temp_f30 = M2C_FIELD(arg1, f32 *, 8);
+    temp_f31 = fn_803328C0((void *) temp_r31);
+    fn_80330A20((void *) temp_r31, temp_f30, fn_80330A80((void *) temp_r31) + temp_f31);
 }
 
 void fn_80332200(void **arg0) {
