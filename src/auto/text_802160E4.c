@@ -650,6 +650,13 @@ void fn_8024EAFC(void *arg0) {
     fn_802868F8(M2C_FIELD(arg0, s32 *, 0xC8));
 }
 
+void fn_8024ED3C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x4D8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4DC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4E0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4D4) = -1;
+}
+
 void fn_802517D4(void) {
 
 }
