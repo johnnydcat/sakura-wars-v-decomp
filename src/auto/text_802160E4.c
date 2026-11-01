@@ -1790,8 +1790,9 @@ void fn_80291C20(s32 arg0) {
     lbl_80570120 = arg0;
 }
 
-M2C_UNK *fn_80291C28(void) {
-    extern M2C_UNK lbl_803D2D98;
+void *fn_80291C28(void) {
+    extern u8 lbl_803D2D98[720];
+
     return &lbl_803D2D98;
 }
 
