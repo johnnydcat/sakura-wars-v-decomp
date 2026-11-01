@@ -11,3 +11,9 @@ void fn_8017C108(s32 arg0) {
     fn_8017BCF0(arg0 - 0x2C0);
 }
 
+void fn_8017E9C8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x2D4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2D8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2E0) = 0;
+}
+
