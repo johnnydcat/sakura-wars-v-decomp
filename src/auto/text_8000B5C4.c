@@ -133,3 +133,8 @@ void fn_800233D8(void) {
 
 }
 
+void fn_8002565C(void) {
+    M2C_UNK fn_80024E40();
+    fn_80024E40();
+}
+
