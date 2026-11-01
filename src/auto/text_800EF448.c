@@ -390,6 +390,18 @@ s32 fn_800F2194(void *arg0, s32 *arg1) {
     return 4;
 }
 
+s32 fn_800F21A4(void *arg0, s32 *arg1) {
+    M2C_UNK fn_800F2330();
+    s32 temp_r0;
+
+    temp_r0 = *arg1;
+    M2C_FIELD(arg0, s32 *, 0x4CC) = temp_r0;
+    if (temp_r0 >= 0) {
+        fn_800F2330();
+    }
+    return 4;
+}
+
 void *fn_800F252C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
