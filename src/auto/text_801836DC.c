@@ -161,3 +161,7 @@ void fn_801C5D58(void) {
 
 }
 
+void fn_801C5EE0(void) {
+
+}
+
