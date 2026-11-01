@@ -79,6 +79,10 @@ s32 fn_8000D858(void) {
     return -1;
 }
 
+s32 fn_8000D860(void) {
+    return -1;
+}
+
 void fn_8000DFBC(void) {
 
 }
