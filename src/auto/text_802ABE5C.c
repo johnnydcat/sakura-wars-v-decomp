@@ -96,6 +96,16 @@ void fn_802AEFF0(void) {
 
 }
 
+u32 fn_802AFB40(void)
+{
+  extern u32 lbl_8056F5D0;
+  u32 temp_r0;
+  lbl_8056F5D0 = (lbl_8056F5D0 * 0x19660D) + 0x3C6EF35F;
+  temp_r0 = lbl_8056F5D0;
+  lbl_8056F5D0 = temp_r0;
+  return temp_r0 >> 0x10U;
+}
+
 void fn_802AFCD0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
