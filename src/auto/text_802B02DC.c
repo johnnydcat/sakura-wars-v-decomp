@@ -137,6 +137,24 @@ void *fn_802B1890(s32 *arg0, void **arg1) {
     return temp_r5;
 }
 
+void fn_802B18E0(void *arg0) {
+    void *var_r6;
+    void *temp_r7;
+    void *temp_r4;
+
+    var_r6 = M2C_FIELD(arg0, void **, 4);
+    while (var_r6 != (void *) ((u8 *) arg0 + 4)) {
+        temp_r7 = M2C_FIELD(var_r6, void **, 0);
+        temp_r4 = M2C_FIELD(var_r6, void **, 4);
+        M2C_FIELD(temp_r7, void **, 4) = temp_r4;
+        M2C_FIELD(temp_r4, void **, 0) = temp_r7;
+        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0) - 1;
+        M2C_FIELD(var_r6, void **, 0) = NULL;
+        M2C_FIELD(var_r6, void **, 4) = NULL;
+        var_r6 = temp_r7;
+    }
+}
+
 void *fn_802B1930(s32 *arg0, void *arg1, void *arg2) {
     void *temp_r4;
     void *temp_r6;
