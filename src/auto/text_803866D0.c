@@ -378,6 +378,12 @@ void fn_8039B944(s32 arg0, s32 arg1) {
     lbl_80570BBC = arg1;
 }
 
+void *fn_8039C068(void) {
+    extern u8 lbl_8056E4A0[720];
+
+    return &lbl_8056E4A0;
+}
+
 f32 fn_8039C84C(void) {
     extern f32 lbl_8056FBF8;
     return lbl_8056FBF8;
