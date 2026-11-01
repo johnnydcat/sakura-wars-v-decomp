@@ -5,3 +5,7 @@
 typedef struct { s32 x, y, z; } Triple800954E0;
 extern const Triple800954E0 lbl_803C9750;
 extern u8 lbl_803EAA70[80];
+
+void fn_800954E0(void) {
+ M2C_FIELD(lbl_803EAA70, Triple800954E0 *, 0x44) = lbl_803C9750;
+}
