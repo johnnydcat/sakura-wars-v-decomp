@@ -216,6 +216,18 @@ void fn_80229AB8(void) {
     fn_8023D5C8((s32) &lbl_803CA7C0);
 }
 
+s32 fn_8022C420(s32 arg0, s32 arg1, s32 arg2) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 fn_8022C480(s32, s32, s32);
+    s32 temp_r31;
+
+    fn_802371E4();
+    temp_r31 = fn_8022C480(arg0, arg1, arg2);
+    fn_802371E8();
+    return temp_r31;
+}
+
 void fn_8022CC38(void) {
     M2C_UNK DCInvalidateRange();
     DCInvalidateRange();
