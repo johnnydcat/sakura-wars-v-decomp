@@ -337,6 +337,12 @@ s32 fn_80227104(void) {
     return 0;
 }
 
+M2C_UNK fn_80228058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_80228068();
+
+    return fn_80228068(arg0, arg1, arg2, arg3, 0xD1);
+}
+
 M2C_UNK TRKTargetSetStopped(s32 arg0) {
     extern u8 gTRKState[164];
 
