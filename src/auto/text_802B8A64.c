@@ -45,3 +45,7 @@ void fn_802D4480(void) {
     fn_802D4690();
 }
 
+void fn_802D70A0(void) {
+
+}
+
