@@ -380,12 +380,13 @@ void fn_800B7530(void) {
     fn_800B66B0(lbl_8056FE70);
 }
 
-void fn_800B7538(void) {
+#pragma dont_inline on
+s32 fn_800B7538(void) {
     extern s32 lbl_8056FE70;
 
-    fn_800B6764((void *) lbl_8056FE70);
+    return fn_800B6764((void *) lbl_8056FE70);
 }
-
+#pragma dont_inline off
 s32 fn_800B7580(void) {
     extern s32 lbl_8056FE70;
     return lbl_8056FE70;
