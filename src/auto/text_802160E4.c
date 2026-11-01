@@ -110,3 +110,7 @@ void fn_8023BF80(void) {
     fn_8023A218();
 }
 
+void fn_8023FBA4(void) {
+
+}
+
