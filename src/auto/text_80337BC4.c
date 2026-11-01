@@ -393,6 +393,12 @@ void fn_8035C260(void) {
 
 }
 
+void *fn_8035C780(void) {
+    extern u8 lbl_804FB680[720];
+
+    return &lbl_804FB680;
+}
+
 void fn_8035CA50(void) {
 
 }
