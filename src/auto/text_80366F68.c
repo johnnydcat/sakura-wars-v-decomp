@@ -1077,7 +1077,7 @@ void fn_80371EA0(void) {
 }
 
 void fn_80371EA4(f32 farg0, f32 farg1, f32 farg2) {
-    M2C_UNK fn_8039DF20(f32);
+    f32 fn_8039DF20(f32);
     fn_8039DF20((farg2 * farg2) + ((farg0 * farg0) + (farg1 * farg1)));
 }
 
