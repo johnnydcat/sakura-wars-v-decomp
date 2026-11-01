@@ -9,6 +9,20 @@ s32 fn_802B8EF0(void) {
     return 0;
 }
 
+s32 fn_802BAB90(s32 arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern s32 lbl_805702C0;
+    M2C_UNK level;
+    s32 old;
+
+    old = lbl_805702C0;
+    level = OSDisableInterrupts();
+    lbl_805702C0 = arg0;
+    OSRestoreInterrupts(level);
+    return old;
+}
+
 s32 fn_802BC670(void) {
     extern s32 lbl_805702EC;
     return lbl_805702EC;
