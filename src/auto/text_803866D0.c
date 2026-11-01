@@ -1253,6 +1253,21 @@ void fn_803A1BF8(void) {
 
 }
 
+void *fn_803A1BFC(void *arg0) {
+    M2C_UNK fn_803A25A0(void *, s32);
+    M2C_UNK fn_803AAD04(void *);
+    void fn_803A1BF8();
+    u32 temp_r3;
+
+    fn_803A25A0(arg0, 1);
+    temp_r3 = M2C_FIELD(arg0, u32 *, 0);
+    if ((temp_r3 >> 0x1C) == 3 && (temp_r3 & 0xF) == 3 && ((temp_r3 >> 4) & 0xF) == 0) {
+        fn_803A1BF8(arg0);
+    }
+    fn_803AAD04(arg0);
+    return arg0;
+}
+
 void fn_803A1CF4(s32 *arg0) {
     M2C_UNK fn_803AAF30(s32);
     fn_803AAF30(*arg0);
@@ -1260,6 +1275,20 @@ void fn_803A1CF4(s32 *arg0) {
 
 void fn_803A1DDC(void) {
 
+}
+
+void fn_803A2124(s32 arg0, u32 arg1) {
+    M2C_UNK fn_803A1CFC(s32, s32);
+    s32 p;
+    u32 i;
+
+    p = arg0;
+    for (i = 0; i < arg1; i++) {
+        fn_803A1CFC(p, 1);
+        fn_803A1CFC(p + 0x10, 1);
+        fn_803A1CFC(p + 0x20, 1);
+        p += 0x30;
+    }
 }
 
 void fn_803A219C(s16 *arg0, u32 arg1) {
