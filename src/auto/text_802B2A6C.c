@@ -70,6 +70,7 @@ void fn_802B2BF0(void *arg0) {
     *(u8 *) ((u8 *) arg0 + 0x6F) = 0;
 }
 
+#pragma use_lmw_stmw off
 s32 fn_802B2C30(void *arg0, s32 arg1, s32 arg2) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -105,7 +106,6 @@ check:
     OSRestoreInterrupts(rc);
     return ret;
 }
-
 s32 fn_802B2D10(void *arg0, s32 arg1, s32 arg2) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
