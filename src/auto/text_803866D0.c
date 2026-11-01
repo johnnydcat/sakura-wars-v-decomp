@@ -179,6 +179,11 @@ f32 fn_80395980(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 8);
 }
 
+void fn_803959B8(f32 *arg0, f32 *arg1, void *arg2) {
+    *arg0 = M2C_FIELD(arg2, f32 *, 0x14);
+    *arg1 = M2C_FIELD(arg2, f32 *, 0x18);
+}
+
 f32 fn_803959CC(f32 *arg0) {
     return *arg0;
 }
