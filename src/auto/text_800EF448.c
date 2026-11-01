@@ -163,6 +163,10 @@ void fn_800F292C(void) {
 
 }
 
+s32 fn_800F2930(void *arg0) {
+    return ((u32) M2C_FIELD(arg0, u32 *, 0x4CC) >> 0x1FU) ^ 1;
+}
+
 void fn_800F2B34(s32 arg0) {
     M2C_UNK fn_800F2970(s32);
     fn_800F2970(arg0 - 0x34);
