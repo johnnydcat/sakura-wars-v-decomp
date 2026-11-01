@@ -42,6 +42,11 @@ s32 fn_8000D5E4(void) {
     return 1;
 }
 
+f32 fn_8000D5EC(void) {
+    extern f32 lbl_80570C80;
+    return lbl_80570C80;
+}
+
 s32 fn_8000D5FC(void) {
     return 1;
 }
