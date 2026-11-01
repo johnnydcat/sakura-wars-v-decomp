@@ -701,6 +701,11 @@ s32 fn_80379B6C(void) {
     return 0;
 }
 
+void fn_80379B84(s32 arg0) {
+    extern s32 lbl_80510670[];
+    lbl_80510670[0] = arg0;
+}
+
 s32 fn_8037A468(void **arg0) {
     u32 temp_r4;
     void *temp_r3;
