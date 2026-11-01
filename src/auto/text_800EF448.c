@@ -2418,6 +2418,19 @@ s32 fn_8011403C(s32 arg0, s32 arg1) {
     return fn_801C8284();
 }
 
+s32 fn_80114054(void *arg0, s32 arg1) {
+    M2C_UNK fn_801C8110();
+
+    if (arg1 == 0xA) {
+        if (M2C_FIELD(arg0, s32 *, 0x294) != 0) {
+            return 0;
+        }
+        M2C_FIELD(arg0, s32 *, 0x294) = 1;
+        return 1;
+    }
+    return fn_801C8110();
+}
+
 void fn_8011431C(s32 arg0) {
     M2C_UNK fn_801140E8(s32);
     fn_801140E8(arg0 - 0x34);
