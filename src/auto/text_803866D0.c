@@ -573,6 +573,11 @@ void fn_803A04C4(void) {
 
 }
 
+void fn_803A0514(s32 arg0) {
+    extern s32 lbl_8056EB50[];
+    lbl_8056EB50[0] = arg0;
+}
+
 s32 fn_803A0718(void *arg0) {
     return (M2C_FIELD(arg0, u16 *, 4) * M2C_FIELD(arg0, u16 *, 6) * 4) + 0x30;
 }
