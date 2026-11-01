@@ -1,6 +1,27 @@
 /* Functions from 0x80153758 to 0x80156E50, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80153758(s32 arg0) {
+    M2C_UNK fn_8014F2FC(s32);
+    fn_8014F2FC(arg0 - 0x34);
+}
+
+void fn_80153760(s32 arg0) {
+    M2C_UNK fn_80150858(s32);
+    fn_80150858(arg0 - 0x34);
+}
+
+void fn_801550F4(s32 arg0) {
+    M2C_UNK fn_80153940(s32);
+    fn_80153940(arg0 - 0x34);
+}
+
 void fn_801552CC(void) {
 
 }
+
+void fn_801558AC(s32 arg0) {
+    M2C_UNK fn_80155844(s32);
+    fn_80155844(arg0 - 0x34);
+}
+
