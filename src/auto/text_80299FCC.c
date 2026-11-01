@@ -477,6 +477,13 @@ s32 fn_8029F080(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0xA8) + 0x38;
 }
 
+void *fn_8029F2A0(void *arg0) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 4);
+    return (char *) p + M2C_FIELD(p, s32 *, 8);
+}
+
 void fn_8029FA60(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_802A1420(s32, s32, s32);
     M2C_UNK fn_802A1430(s32);
@@ -573,9 +580,9 @@ void fn_802A0DA0(void *arg0, s32 arg1) {
 
 #pragma dont_inline off
 
-void fn_802A0DB0(s32 arg0) {
-    M2C_UNK fn_8029FE10(s32);
-    fn_8029FE10(arg0 + 0x110);
+void fn_802A0DB0(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8029FE10(void *, s32, s32);
+    fn_8029FE10((char *) arg0 + 0x110, arg1, arg2);
 }
 
 s32 fn_802A0EB0(void *arg0) {
