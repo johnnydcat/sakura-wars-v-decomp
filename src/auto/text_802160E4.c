@@ -1261,6 +1261,11 @@ void fn_80240C10(void) {
     fn_80244D08();
 }
 
+void fn_80240C14(void) {
+    M2C_UNK fn_80244D70();
+    fn_80244D70();
+}
+
 void fn_80240CA0(void) {
 
 }
