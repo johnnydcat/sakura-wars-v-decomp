@@ -1035,6 +1035,19 @@ void fn_8023FBA4(void) {
 
 }
 
+void fn_8023FBB4(s32 arg0, s32 arg1) {
+    extern s32 lbl_80456378[];
+    extern s32 lbl_8045637C[];
+
+    if (arg0 == 0) {
+        lbl_80456378[0] = 0;
+        lbl_8045637C[0] = 0;
+        return;
+    }
+    lbl_80456378[0] = arg0;
+    lbl_8045637C[0] = arg1;
+}
+
 void fn_80240C08(void) {
 
 }
@@ -3392,6 +3405,14 @@ void fn_8028AE84(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x34) = 0;
         M2C_FIELD(arg0, s16 *, 0x36) = 0;
     }
+}
+
+M2C_UNK fn_8028B7AC(void *arg0) {
+    void fn_8028FE80(void);
+    void fn_8028AE84(void *);
+
+    fn_8028FE80();
+    fn_8028AE84(arg0);
 }
 
 void fn_8028F994(s32 arg0, s32 arg1) {
