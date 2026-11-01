@@ -615,3 +615,7 @@ void fn_80291C1C(void) {
     fn_80292EEC();
 }
 
+void fn_80292FDC(void) {
+
+}
+
