@@ -17,6 +17,7 @@ s32 fn_80200808(s32 arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(void *, ...);
     extern char lbl_803C9060[];
     extern s32 lbl_803C9050[];
+    s32 idx;
 
     if (arg0 > arg1) {
         s32 tmp = arg0;
@@ -27,7 +28,8 @@ s32 fn_80200808(s32 arg0, s32 arg1) {
         fn_8000ED4C(&lbl_803C9060[0x13]);
         return -1;
     }
-    return arg1 - arg0 + lbl_803C9050[arg0 - 2] + 0x9F;
+    idx = arg0 - 2;
+    return arg1 - arg0 + lbl_803C9050[idx] + 0x9F;
 }
 
 void *fn_8020088C(void *arg0, M2C_UNK arg1) {
