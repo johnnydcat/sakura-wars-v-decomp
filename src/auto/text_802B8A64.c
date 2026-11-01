@@ -745,6 +745,20 @@ u8 fn_80312100(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x20);
 }
 
+s32 fn_80312110(s32 arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern s32 lbl_805705F4;
+    M2C_UNK level;
+    s32 old;
+
+    old = lbl_805705F4;
+    level = OSDisableInterrupts();
+    lbl_805705F4 = arg0;
+    OSRestoreInterrupts(level);
+    return old;
+}
+
 void fn_80312C40(void) {
     *(s8 *)0xCC008000 = 0x48;
 }
