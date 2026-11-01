@@ -33,6 +33,11 @@ void iosAllocAligned(void) {
     fn_8033D070();
 }
 
+void fn_803407C0(void) {
+    M2C_UNK fn_803407D0(M2C_UNK, M2C_UNK);
+    fn_803407D0(0, 0);
+}
+
 void fn_80341670(void) {
     extern s32 lbl_80570658;
     lbl_80570658 = 1;
