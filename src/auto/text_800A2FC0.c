@@ -1518,6 +1518,16 @@ void fn_800E2434(void) {
 
 }
 
+#pragma dont_inline on
+void fn_800E24F0(void) {
+    M2C_UNK fn_800C136C(void);
+    M2C_UNK fn_800C11D4(void);
+
+    fn_800C136C();
+    fn_800C11D4();
+}
+#pragma dont_inline off
+
 void fn_800E3104(void) {
 
 }
