@@ -17,7 +17,8 @@ void fn_80153D60(void *arg0) {
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4c) == 8) {
+    switch (M2C_FIELD(arg0, s32 *, 0x4c)) {
+    case 8:
         return;
     }
     fn_8014B5B4(arg0);
@@ -43,6 +44,21 @@ void fn_80155180(void *arg0) {
         flag = (fn_801C113C(temp) - 1) == 0;
         if (flag) {
             fn_801552CC(arg0);
+        }
+    }
+}
+
+void fn_80155278(void *arg0) {
+    void fn_80155788(void *);
+    s32 fn_801C113C(s32);
+    s32 temp;
+    s32 flag;
+
+    temp = M2C_FIELD(arg0, s32 *, 0x48);
+    if (temp != 0) {
+        flag = (fn_801C113C(temp) - 1) == 0;
+        if (flag) {
+            fn_80155788(arg0);
         }
     }
 }
@@ -92,7 +108,8 @@ void fn_80155DCC(void *arg0) {
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4c) == 5) {
+    switch (M2C_FIELD(arg0, s32 *, 0x4c)) {
+    case 5:
         return;
     }
     fn_8014B5B4(arg0);
