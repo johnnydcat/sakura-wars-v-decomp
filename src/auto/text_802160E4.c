@@ -406,6 +406,10 @@ void fn_80257C70(void) {
 
 }
 
+s32 fn_8025B0B8(void) {
+    return 0;
+}
+
 void fn_8025DEB8(void) {
 
 }
