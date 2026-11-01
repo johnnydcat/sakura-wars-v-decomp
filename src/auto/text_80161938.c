@@ -937,6 +937,86 @@ void fn_801768EC(void *arg0) {
     }
 }
 
+void fn_80176A30(void *arg0) {
+    typedef struct {
+        s32 f0;
+        s32 f4;
+        s32 count;
+    } Ref;
+    typedef struct {
+        s32 f0;
+        Ref *ptr;
+        s32 f8;
+        s32 fC;
+        void *f10;
+    } Tmp;
+    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK fn_800C4340(s32);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    extern void *lbl_8056FF88;
+    Tmp tmpB;
+    Tmp tmpA;
+    void *temp_r3;
+    Ref *obj;
+    Ref *p;
+    s32 count;
+
+    if (lbl_8056FF88 != NULL) {
+        obj = (Ref *) M2C_FIELD(lbl_8056FF88, void **, 0x98);
+    } else {
+        obj = NULL;
+    }
+    temp_r3 = M2C_FIELD(obj, void **, 0x58);
+    if (temp_r3 == NULL) {
+        tmpB.ptr = NULL;
+        tmpB.f0 = 0;
+        tmpB.f10 = NULL;
+        p = tmpB.ptr;
+        if (p != NULL) {
+            count = p->count - 1;
+            p->count = count;
+            if (count == 0) {
+                fn_8037D0E8(p, 0);
+            }
+        }
+        tmpB.ptr = NULL;
+        M2C_FIELD(arg0, u16 *, 0x2BC) = (u16) (M2C_FIELD(arg0, u16 *, 0x2BC) | 0x80);
+        fn_8009AE54((char *) arg0 + 0x29C, &tmpB);
+        if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
+            obj = tmpB.ptr;
+            count = obj->count - 1;
+            obj->count = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    } else {
+        fn_800C4340(M2C_FIELD(temp_r3, s32 *, 0x7C));
+        tmpA.ptr = NULL;
+        tmpA.f0 = 1;
+        tmpA.f10 = NULL;
+        p = tmpA.ptr;
+        if (p != NULL) {
+            count = p->count - 1;
+            p->count = count;
+            if (count == 0) {
+                fn_8037D0E8(p, 0);
+            }
+        }
+        tmpA.ptr = NULL;
+        M2C_FIELD(arg0, u16 *, 0x2BC) = (u16) (M2C_FIELD(arg0, u16 *, 0x2BC) | 0x80);
+        fn_8009AE54((char *) arg0 + 0x29C, &tmpA);
+        if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
+            obj = tmpA.ptr;
+            count = obj->count - 1;
+            obj->count = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
 void fn_801773C8(void *arg0) {
     typedef struct {
         s32 f0;
