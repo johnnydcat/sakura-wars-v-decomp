@@ -34,6 +34,18 @@ s32 fn_8007C1E0(void) {
     return M2C_FIELD(temp_r3, s32 *, 8);
 }
 
+void fn_8007C324(void *arg0) {
+    f32 fn_80091C8C();
+    void *p = M2C_FIELD(arg0, void **, 0x94);
+
+    while (p != NULL) {
+        if (M2C_FIELD(p, s32 *, 4) != 0) {
+            M2C_FIELD(M2C_FIELD(p, void **, 8), f32 *, 0x48) = fn_80091C8C();
+        }
+        p = M2C_FIELD(p, void **, 0x14);
+    }
+}
+
 s32 fn_8007C7A4(void) {
     void *fn_8007C214();
     void *temp_r3;
