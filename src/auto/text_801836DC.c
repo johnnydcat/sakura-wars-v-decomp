@@ -93,3 +93,7 @@ void fn_801A25E4(void) {
     fn_8019FD04();
 }
 
+void fn_801A54E8(void) {
+
+}
+
