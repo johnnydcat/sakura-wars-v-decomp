@@ -17,10 +17,11 @@ void fn_80153D60(void *arg0) {
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    switch (M2C_FIELD(arg0, s32 *, 0x4c)) {
-    case 8:
-        return;
+    if (M2C_FIELD(arg0, s32 *, 0x4c) != 8) {
+        goto do_call;
     }
+    return;
+do_call:
     fn_8014B5B4(arg0);
 }
 
@@ -108,11 +109,29 @@ void fn_80155DCC(void *arg0) {
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    switch (M2C_FIELD(arg0, s32 *, 0x4c)) {
-    case 5:
+    if (M2C_FIELD(arg0, s32 *, 0x4c) != 5) {
+        goto do_call;
+    }
+    return;
+do_call:
+    fn_8014B5B4(arg0);
+}
+
+void fn_80155E9C(void *arg0) {
+    M2C_UNK fn_8014B7F0();
+    s32 v;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    fn_8014B5B4(arg0);
+    v = M2C_FIELD(arg0, s32 *, 0x4C);
+    switch (v) {
+    case 5:
+    case 0:
+        return;
+    default:
+        fn_8014B7F0();
+    }
 }
 
 void fn_80155EC8(void *arg0, s32 arg1) {
