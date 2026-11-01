@@ -2037,6 +2037,7 @@ s32 fn_8002B0EC(void) {
     return 0x265;
 }
 
+#pragma dont_inline on
 void fn_8002C320(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
