@@ -1384,8 +1384,9 @@ void fn_8035F1AC(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_804396A0[48];
 
     if (arg1 == NULL) {
-        fn_8039FE84(lbl_804396A0);
+        arg1 = lbl_804396A0;
     }
+    fn_8039FE84(arg1);
     fn_803837CC(arg0 + 0x40, arg2, arg3);
 }
 
@@ -1744,9 +1745,11 @@ s32 fn_80363F2C(void) {
 u8 fn_80363F64(s32 arg0) {
     extern u32 lbl_80575680;
     u32 sp8;
+    u32 idx;
 
+    idx = arg0 & 3;
     sp8 = lbl_80575680;
-    return *((u8 *) &sp8 + (arg0 & 3));
+    return ((u8 *) &sp8)[idx];
 }
 
 void *fn_80364104(void *arg0, s32 arg1) {
