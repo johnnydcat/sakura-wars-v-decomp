@@ -598,6 +598,14 @@ void fn_8039E28C(void) {
     fn_80345F00();
 }
 
+#pragma dont_inline on
+void fn_8039E290(void *arg0) {
+    M2C_UNK fn_8039E5AC(void *, void *);
+    extern s32 lbl_803DB7A0[12];
+    fn_8039E5AC(arg0, lbl_803DB7A0);
+}
+#pragma dont_inline off
+
 void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80345F70(s32, s32, s32);
     fn_80345F70(arg1, arg2, arg0);
