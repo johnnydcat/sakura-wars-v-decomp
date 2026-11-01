@@ -306,6 +306,10 @@ s32 fn_80302E20(void) {
     return ((u16) *(u16 *)0xCC005004 >> 0xFU) & 1;
 }
 
+s32 fn_80302E30(void) {
+    return (*(u16 *)0xCC005006 & ~0xFFFF0000) | (*(u16 *)0xCC005004 << 0x10);
+}
+
 s32 fn_80302F30(void) {
     extern s32 lbl_80570458;
     return lbl_80570458;
