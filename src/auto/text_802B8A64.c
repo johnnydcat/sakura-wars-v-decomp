@@ -349,6 +349,10 @@ s32 fn_803151C0(u32 *arg0) {
     return ((u32) *arg0 >> 2U) & 3;
 }
 
+s32 fn_803151D0(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x1F) & 1;
+}
+
 void fn_80315F20(void) {
 
 }
