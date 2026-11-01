@@ -24,6 +24,16 @@ f32 fn_800772D4(void) {
     extern f32 lbl_80571894;
     return lbl_80571894;
 }
+
+f32 fn_800772DC(void *arg0) {
+    return (f32) (M2C_FIELD(arg0, s32 *, 0x40) - 1) * fn_800772D4();
+}
+
+f32 fn_800773EC(void) {
+    extern u32 lbl_8043B210;
+    return (f32) lbl_8043B210 * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
+}
+
 #pragma dont_inline off
 
 void *fn_80077424(void *arg0, s32 arg1) {
