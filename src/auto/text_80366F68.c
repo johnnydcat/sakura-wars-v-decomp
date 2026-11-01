@@ -561,6 +561,20 @@ f32 fn_8036EBA8(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x6C);
 }
 
+s32 fn_8036EC20(void *arg0) {
+    f32 fn_80293440(f32, f32);
+    extern f32 lbl_80575728;
+    extern f32 lbl_80575734;
+    extern f32 lbl_80575738;
+    f32 temp_f2;
+
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x80) == 1) {
+        return 0;
+    }
+    temp_f2 = M2C_FIELD(arg0, f32 *, 0x68);
+    return (s32) (lbl_80575728 * (lbl_80575738 * fn_80293440(lbl_80575734 * (temp_f2 / M2C_FIELD(arg0, f32 *, 0x5C)), temp_f2))) * 2;
+}
+
 f32 fn_8036EC88(void *arg0) {
     extern f32 lbl_8057572C;
     if ((s32) M2C_FIELD(arg0, s32 *, 0x80) == 0) {
