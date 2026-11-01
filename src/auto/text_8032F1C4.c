@@ -189,6 +189,10 @@ void fn_80333FE0(void) {
     strlen();
 }
 
+s32 fn_80335100(void *arg0, s32 arg1, s32 arg2) {
+    return arg2 == (M2C_FIELD(arg0, s32 *, 0x58) & arg1);
+}
+
 void *fn_80335180(void *arg0, s32 arg1) {
     M2C_UNK fn_8032F9B0(void *, s32);
     M2C_UNK fn_8000D810(void *);
