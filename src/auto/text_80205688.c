@@ -33,3 +33,19 @@ void fn_80209200(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10C) = arg1;
 }
 
+s32 fn_8020923C(void) {
+    void *fn_80095D1C(M2C_UNK);
+    void *temp_r3;
+    void *temp_r3_2;
+
+    temp_r3_2 = fn_80095D1C(0x1000);
+    if (temp_r3_2 == NULL) {
+        return 0;
+    }
+    temp_r3 = M2C_FIELD(temp_r3_2, void **, 0xB4);
+    if (temp_r3 != NULL) {
+        return M2C_FIELD(temp_r3, s32 *, 0x37C);
+    }
+    return 0;
+}
+
