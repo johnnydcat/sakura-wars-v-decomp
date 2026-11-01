@@ -4,3 +4,8 @@
 void fn_802AEFF0(void) {
 
 }
+
+void fn_802AFCD0(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+}
+
