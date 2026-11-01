@@ -760,6 +760,14 @@ s32 arg0;
     return arg0;
 }
 
+s32 fn_8023A218(arg0)
+s32 arg0;
+{
+    extern s32 lbl_80454C04[];
+    lbl_80454C04[0] = arg0;
+    return arg0;
+}
+
 void fn_8023A4BC(void) {
     extern s32 lbl_80454BF8[];
     lbl_80454BF8[0] = lbl_80454BF8[0] - 1;
