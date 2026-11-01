@@ -247,6 +247,17 @@ s32 fn_80333F70(s32 arg0, s32 arg1) {
     return temp_r3;
 }
 
+s32 fn_80333F90(s32 arg0) {
+    extern M2C_UNK lbl_80425590[24];
+    extern M2C_UNK lbl_804E7410[24];
+    M2C_UNK temp_r3;
+
+    temp_r3 = lbl_804E7410[0];
+    lbl_80425590[0] = arg0;
+    lbl_804E7410[0] = 0;
+    return temp_r3;
+}
+
 M2C_UNK *fn_80333FB0(void) {
     extern M2C_UNK lbl_80425590[24];
 
