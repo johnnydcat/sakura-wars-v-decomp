@@ -78,3 +78,8 @@ void fn_801A1914(void) {
 
 }
 
+void fn_801A21C8(void) {
+    M2C_UNK fn_8000798C();
+    fn_8000798C();
+}
+
