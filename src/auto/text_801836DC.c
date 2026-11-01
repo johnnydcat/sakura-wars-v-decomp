@@ -931,6 +931,19 @@ void fn_801BD21C(s32 arg0) {
     fn_800EF6C0(arg0 - 0x34);
 }
 
+s32 fn_801BD37C(void *arg0) {
+    void *temp_r3;
+
+    if (!(M2C_FIELD(arg0, s32 *, 0xB4) & 0x10)) {
+        return 0;
+    }
+    temp_r3 = M2C_FIELD(arg0, void **, 0x4BC);
+    if (temp_r3 != NULL) {
+        return ((u32) M2C_FIELD(temp_r3, u32 *, 4) >> 0x1FU) ^ 1;
+    }
+    return 0;
+}
+
 void fn_801BE0EC(void) {
 
 }
