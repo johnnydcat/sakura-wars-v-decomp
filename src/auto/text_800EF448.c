@@ -1034,8 +1034,8 @@ void fn_800F4754(s32 arg0) {
 }
 
 void fn_800F475C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_800F4668(s32, s32);
-    fn_800F4668(arg0 - 0x34, arg1);
+    M2C_UNK fn_800F4668(void *, s32);
+    fn_800F4668((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_800F4764(s32 arg0, s32 arg1) {
