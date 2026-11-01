@@ -1140,6 +1140,20 @@ s32 fn_800163AC(void *arg0, s32 arg1) {
     return 0;
 }
 
+void fn_80016564(void *arg0) {
+    s32 fn_800164CC();
+    s32 temp_r4;
+
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
+        temp_r4 = M2C_FIELD(arg0, s32 *, 0x70);
+        if (temp_r4 == 0) {
+            M2C_FIELD(arg0, s32 *, 0x70) = (s32) (fn_800164CC() - 1);
+            return;
+        }
+        M2C_FIELD(arg0, s32 *, 0x70) = (s32) (temp_r4 - 1);
+    }
+}
+
 void fn_800169C8(void *arg0) {
     if (((s32) M2C_FIELD(arg0, s32 *, 0x34) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x38) != 0)) {
         M2C_FIELD(arg0, s32 *, 0x60) = 1;
