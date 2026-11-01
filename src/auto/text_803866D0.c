@@ -514,6 +514,44 @@ void fn_80398168(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
 }
 
+void fn_803981D4(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s16 *, 4) = 0;
+    M2C_FIELD(arg0, s16 *, 6) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x20) = 0;
+    M2C_FIELD(arg0, s8 *, 0x21) = 0;
+    M2C_FIELD(arg0, s8 *, 0x22) = 0;
+    M2C_FIELD(arg0, s8 *, 0x23) = 0;
+    M2C_FIELD(arg0, s8 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s16 *, 0x4A) = 0;
+    M2C_FIELD(arg0, s8 *, 0x25) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s16 *, 0x4C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x26) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s16 *, 0x4E) = 0;
+    M2C_FIELD(arg0, s8 *, 0x27) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s16 *, 0x50) = 0;
+    M2C_FIELD(arg0, s8 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s16 *, 0x52) = 0;
+    M2C_FIELD(arg0, s8 *, 0x29) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s16 *, 0x54) = 0;
+    M2C_FIELD(arg0, s8 *, 0x2A) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, s16 *, 0x56) = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+}
+
 void fn_80398268(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -2068,7 +2106,7 @@ s32 fn_803ABC88(void) {
 }
 
 void fn_803AC664(s32 arg0, s32 arg1, ...) {
-    M2C_UNK fn_803AC6F0(s32, s32, M2C_VA_STRUCT *);
+    M2C_UNK fn_803AC6F0(s32, s32, void *);
     M2C_VA_STRUCT ap;
 
     ap.gpr = 0x02000000;
