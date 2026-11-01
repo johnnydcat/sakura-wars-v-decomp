@@ -39,19 +39,20 @@ s32 fn_8000B764(void) {
 }
 
 void fn_8000BE78(void) {
-    M2C_UNK fn_800D8064(s32, s32 *, s32, s32, s32, s32 *);
-    extern s32 lbl_803DDC30[3];
+    typedef struct {
+        s32 x;
+        s32 y;
+        s32 z;
+    } S;
+    M2C_UNK fn_800D8064(s32, S *, s32, s32, s32, S *);
+    extern S lbl_803DDC30;
     extern s32 lbl_8056FC30;
-    s32 sp8[3];
-    s32 sp14[3];
+    S sp8;
+    S sp14;
 
-    sp14[0] = lbl_803DDC30[0];
-    sp14[1] = lbl_803DDC30[1];
-    sp14[2] = lbl_803DDC30[2];
-    sp8[0] = lbl_803DDC30[0];
-    sp8[1] = lbl_803DDC30[1];
-    sp8[2] = lbl_803DDC30[2];
-    fn_800D8064(lbl_8056FC30, sp8, 0, sp14[1], sp14[0], lbl_803DDC30);
+    sp14 = lbl_803DDC30;
+    sp8 = lbl_803DDC30;
+    fn_800D8064(lbl_8056FC30, &sp8, 0, sp14.y, sp14.x, &lbl_803DDC30);
 }
 
 void fn_8000C10C(void) {
@@ -3215,6 +3216,15 @@ s32 fn_8004EF9C(void) {
 
 s32 fn_8004F61C(void) {
     return 0x2BF;
+}
+
+void fn_8004FA38(void *arg0, void *arg1, M2C_UNK arg2) {
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x64);
+    if (ptr != NULL) {
+        fn_8004F900(ptr, arg0, (M2C_UNK) arg1, arg2);
+    }
 }
 
 s32 fn_8004FA98(void) {
