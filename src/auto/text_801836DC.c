@@ -40,3 +40,7 @@ void fn_80199E80(void) {
 
 }
 
+void fn_8019D6BC(void) {
+
+}
+
