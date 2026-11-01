@@ -252,6 +252,10 @@ s32 fn_80331720(void *arg0) {
     return M2C_FIELD(temp_r4, u8 *, 0x14) - M2C_FIELD(temp_r4, u8 *, 0x16);
 }
 
+s8 fn_80331740(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 8), u8 *, 2);
+}
+
 u8 fn_80331760(void *arg0) {
     return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 8), u8 *, 1);
 }
@@ -270,6 +274,10 @@ s32 fn_80331790(void) {
 
 u16 fn_803317A0(void *arg0) {
     return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 8), u16 *, 0xA);
+}
+
+s32 fn_803317B0(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s8 *, 1);
 }
 
 void fn_803317E0(void *arg0, void *arg1) {
