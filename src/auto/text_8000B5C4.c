@@ -3083,6 +3083,11 @@ void fn_80052010(void) {
     fn_800513B0();
 }
 
+f32 fn_8005263C(f32 farg0, f32 farg1) {
+    f32 fn_80023428();
+    return ((farg1 - farg0) * fn_80023428()) + farg0;
+}
+
 void *fn_80053884(void *arg0) {
     void *temp_r4;
     void *temp_r5;
