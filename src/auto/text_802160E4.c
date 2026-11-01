@@ -3043,6 +3043,15 @@ void fn_80287E6C(void) {
 
 }
 
+void fn_80287EEC(s32 *arg0) {
+    extern s32 lbl_8048A698[];
+
+    if (arg0 != NULL) {
+        *arg0 = 0;
+        lbl_8048A698[0] -= 1;
+    }
+}
+
 void fn_80287F10(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80287F24();
     M2C_FIELD(arg0, s32 *, 8) = 1;
