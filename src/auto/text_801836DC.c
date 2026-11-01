@@ -1325,6 +1325,23 @@ u32 fn_801C1CD4(void *arg0, void *arg1) {
     return (u32) ((1 - temp_r4) | (temp_r4 - 1)) >> 0x1FU;
 }
 
+void fn_801C21A0(void *arg0) {
+    M2C_UNK fn_801AFA4C(void *);
+    M2C_UNK fn_801B9B68(s32);
+    s32 fn_801C4220();
+    M2C_UNK fn_801C5960(void *);
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
+    if (temp_r4 & 0x20000000) {
+        if ((temp_r4 & 2) && (fn_801C4220() != 0) && !(M2C_FIELD(arg0, s32 *, 4) & 4)) {
+            fn_801C5960(arg0);
+        }
+        fn_801AFA4C(arg0);
+        fn_801B9B68(M2C_FIELD(arg0, s32 *, 0x7C));
+    }
+}
+
 void fn_801C2F74(void *arg0) {
     void *temp_r4;
 
