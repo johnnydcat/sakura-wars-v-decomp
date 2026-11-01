@@ -78,6 +78,11 @@ void fn_80398640(s32 arg0) {
     lbl_80570B90 = arg0;
 }
 
+s32 fn_80398648(void) {
+    extern s32 lbl_80570B90;
+    return lbl_80570B90;
+}
+
 void fn_80399D08(void) {
 
 }
