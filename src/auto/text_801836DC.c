@@ -89,9 +89,9 @@ void fn_801875B8(void) {
     fn_80186E04();
 }
 
-void fn_80187704(s32 arg0) {
-    M2C_UNK fn_8018769C(s32);
-    fn_8018769C(arg0 - 0x34);
+void fn_80187704(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8018769C(s32, s32);
+    fn_8018769C(arg0 - 0x34, arg1);
 }
 
 void fn_8018770C(s32 arg0) {
