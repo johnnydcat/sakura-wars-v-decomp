@@ -193,6 +193,10 @@ s32 fn_80379B54(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
 
+s32 fn_80379B64(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x24);
+}
+
 s32 fn_80379B6C(void) {
     return 0;
 }
