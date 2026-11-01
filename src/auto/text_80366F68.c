@@ -701,6 +701,12 @@ void fn_80381448(void) {
     fn_8021C530();
 }
 
+s32 fn_803814AC(void) {
+    M2C_UNK fn_803A0484();
+    fn_803A0484();
+    return 1;
+}
+
 void fn_80381540(void) {
     M2C_UNK fn_803760F0();
     fn_803760F0();
