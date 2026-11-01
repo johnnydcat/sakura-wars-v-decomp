@@ -644,6 +644,15 @@ s32 fn_800169EC(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x48) - 0xD) == 0;
 }
 
+s32 fn_80016F4C(void) {
+    extern s32 lbl_8056FD30;
+    if ((s32) lbl_8056FD30 != 0) {
+        lbl_8056FD30 = 0;
+        return 1;
+    }
+    return 0;
+}
+
 s32 fn_800173AC(void) {
     return 1;
 }
