@@ -635,6 +635,14 @@ s32 fn_80015954(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x54);
 }
 
+void fn_80015CE4(void) {
+    M2C_UNK fn_8035FD5C();
+    M2C_UNK fn_80372E6C();
+    fn_8035FD5C();
+    fn_800106B0();
+    fn_80372E6C();
+}
+
 void fn_80015D90(void) {
     extern s32 lbl_8056FD18;
     extern s32 lbl_8056FD1C;
