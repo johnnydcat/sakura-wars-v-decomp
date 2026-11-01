@@ -6,6 +6,11 @@ s32 fn_800A6B18(void) {
     return lbl_8056FE3C;
 }
 
+s32 fn_800A6B60(void) {
+    extern s32 lbl_8056FE38;
+    return lbl_8056FE38;
+}
+
 s32 fn_800B1948(void) {
     return 0;
 }
