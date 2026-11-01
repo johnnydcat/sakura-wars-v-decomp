@@ -35,3 +35,8 @@ void fn_800F8668(void) {
     fn_803ABC68();
 }
 
+void fn_800FCF28(void) {
+    M2C_UNK fn_80192CA0();
+    fn_80192CA0();
+}
+
