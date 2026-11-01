@@ -241,6 +241,116 @@ return rect[2] - rect[0];
 }
 }
 
+f32 fn_802B3AD0(Obj802B42E0 *arg0, char *fmt, ...) {
+extern void *lbl_80570218;
+extern s32 lbl_8056F5D8;
+M2C_UNK fn_802B5230(void *);
+M2C_UNK vsnprintf();
+Obj802B42E0 obj;
+f32 rect[4];
+va_list ap;
+extern const f32 lbl_80575244;
+void * v60t;
+s32 v58t;
+s32 v5Ct;
+f32 v54t;
+f32 v50t;
+f32 v4Ct;
+void * v48t;
+f32 v44t;
+u8 v42t;
+u8 v43t;
+u16 v40t;
+s32 v15;
+s32 v14;
+s32 v13;
+s32 v12;
+s32 v11;
+s32 v10;
+s32 v9;
+s32 v8;
+s32 v7;
+s32 v6;
+s32 v5;
+s32 v4;
+s32 v3;
+s32 v2;
+s32 v1;
+s32 n;
+char *buf;
+volatile s32 v0;
+rect[0] = lbl_80575244;
+rect[1] = lbl_80575244;
+rect[2] = lbl_80575244;
+rect[3] = lbl_80575244;
+*(u32 *)&ap = 0x02000000;
+ap->overflow_arg_area = (char *)&ap + 0xE0;
+ap->reg_save_area = (char *)&ap - 0x60;
+if (lbl_80570218 != NULL) buf = (char *)lbl_80570218;
+else buf = (char *)__alloca(lbl_8056F5D8);
+n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
+if (n > lbl_8056F5D8 - 1) n = lbl_8056F5D8 - 1;
+{
+v0 = arg0->head.v[0];
+v1 = arg0->head.v[1];
+v2 = arg0->head.v[2];
+v3 = arg0->head.v[3];
+v4 = arg0->head.v[4];
+v5 = arg0->head.v[5];
+v6 = arg0->head.v[6];
+v7 = arg0->head.v[7];
+v8 = arg0->head.v[8];
+v9 = arg0->head.v[9];
+v10 = arg0->head.v[10];
+v11 = arg0->head.v[11];
+v12 = arg0->head.v[12];
+v13 = arg0->head.v[13];
+v14 = arg0->head.v[14];
+v15 = arg0->head.v[15];
+v40t = arg0->tail.unk40;
+v42t = arg0->tail.unk42;
+v43t = arg0->tail.unk43;
+v44t = arg0->tail.unk44;
+v48t = arg0->tail.unk48;
+v4Ct = arg0->tail.unk4C;
+v50t = arg0->tail.unk50;
+v54t = arg0->tail.unk54;
+v58t = arg0->tail.unk58;
+v5Ct = arg0->tail.unk5C;
+v60t = arg0->tail.unk60;
+obj.head.v[0] = v0;
+obj.head.v[1] = v1;
+obj.head.v[2] = v2;
+obj.head.v[3] = v3;
+obj.head.v[4] = v4;
+obj.head.v[5] = v5;
+obj.head.v[6] = v6;
+obj.head.v[7] = v7;
+obj.head.v[8] = v8;
+obj.head.v[9] = v9;
+obj.head.v[10] = v10;
+obj.head.v[11] = v11;
+obj.head.v[12] = v12;
+obj.head.v[13] = v13;
+obj.head.v[14] = v14;
+obj.head.v[15] = v15;
+obj.tail.unk40 = v40t;
+obj.tail.unk42 = v42t;
+obj.tail.unk43 = v43t;
+obj.tail.unk44 = v44t;
+obj.tail.unk48 = v48t;
+obj.tail.unk4C = v4Ct;
+obj.tail.unk50 = v50t;
+obj.tail.unk54 = v54t;
+obj.tail.unk58 = v58t;
+obj.tail.unk5C = v5Ct;
+obj.tail.unk60 = v60t;
+((M2C_UNK (*)(void *, void *, char *, s32))fn_802B5230)(&obj, rect, buf, n);
+fn_802B31E0(&obj, 0);
+return rect[3] - rect[1];
+}
+}
+
 void fn_802B3CE0(Obj802B42E0 *arg0, void *arg1, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
@@ -993,6 +1103,57 @@ void *fn_802B60B0(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+f32 fn_802B6D60(Obj802B42E0 *arg0, char *fmt, ...) {
+    M2C_UNK fn_802B7CB0();
+    Obj802B42E0 sp8;
+    va_list ap;
+    f32 ret;
+    s32 n;
+    char *buf;
+    extern void *lbl_80570220;
+    extern s32 lbl_8056F5DC;
+    M2C_UNK fn_80220694();
+
+    *(u32 *)&ap = 0x02000000;
+    ap->overflow_arg_area = (char *)&ap + 0xA0;
+    ap->reg_save_area = (char *)&ap - 0x60;
+    if (lbl_80570220 != NULL) buf = lbl_80570220;
+    else buf = __alloca(lbl_8056F5DC);
+    n = fn_80220694(buf, lbl_8056F5DC, fmt, ap);
+    if (n > lbl_8056F5DC - 1) n = lbl_8056F5DC - 1;
+
+    M2C_FIELD(&sp8, s32 *, 0x00) = M2C_FIELD(arg0, s32 *, 0x00);
+    M2C_FIELD(&sp8, s32 *, 0x04) = M2C_FIELD(arg0, s32 *, 0x04);
+    M2C_FIELD(&sp8, s32 *, 0x08) = M2C_FIELD(arg0, s32 *, 0x08);
+    M2C_FIELD(&sp8, s32 *, 0x0C) = M2C_FIELD(arg0, s32 *, 0x0C);
+    M2C_FIELD(&sp8, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0x10);
+    M2C_FIELD(&sp8, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(&sp8, s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x18);
+    M2C_FIELD(&sp8, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0x1C);
+    M2C_FIELD(&sp8, s32 *, 0x20) = M2C_FIELD(arg0, s32 *, 0x20);
+    M2C_FIELD(&sp8, Pair802B47E0 *, 0x24) = M2C_FIELD(arg0, Pair802B47E0 *, 0x24);
+    M2C_FIELD(&sp8, Pair802B47E0 *, 0x2C) = M2C_FIELD(arg0, Pair802B47E0 *, 0x2C);
+    M2C_FIELD(&sp8, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34);
+    M2C_FIELD(&sp8, Pair802B47E0 *, 0x38) = M2C_FIELD(arg0, Pair802B47E0 *, 0x38);
+    M2C_FIELD(&sp8, u16 *, 0x40) = M2C_FIELD(arg0, u16 *, 0x40);
+    M2C_FIELD(&sp8, u8 *, 0x42) = M2C_FIELD(arg0, u8 *, 0x42);
+    M2C_FIELD(&sp8, u8 *, 0x43) = M2C_FIELD(arg0, u8 *, 0x43);
+    M2C_FIELD(&sp8, f32 *, 0x44) = M2C_FIELD(arg0, f32 *, 0x44);
+    M2C_FIELD(&sp8, void **, 0x48) = M2C_FIELD(arg0, void **, 0x48);
+    M2C_FIELD(&sp8, f32 *, 0x4C) = M2C_FIELD(arg0, f32 *, 0x4C);
+    M2C_FIELD(&sp8, f32 *, 0x50) = M2C_FIELD(arg0, f32 *, 0x50);
+    M2C_FIELD(&sp8, f32 *, 0x54) = M2C_FIELD(arg0, f32 *, 0x54);
+    M2C_FIELD(&sp8, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58);
+    M2C_FIELD(&sp8, s32 *, 0x5C) = M2C_FIELD(arg0, s32 *, 0x5C);
+    M2C_FIELD(&sp8, s32 *, 0x60) = M2C_FIELD(arg0, s32 *, 0x60);
+    ret = ((f32 (*)(void *, char *, s32, s32)) fn_802B7CB0)(&sp8, buf, n, 0);
+    { f32 y = M2C_FIELD(&sp8, f32 *, 0x30); f32 x = M2C_FIELD(&sp8, f32 *, 0x2C);
+    M2C_FIELD(arg0, f32 *, 0x2C) = x;
+    M2C_FIELD(arg0, f32 *, 0x30) = y; }
+    fn_802B31E0(&sp8, 0);
+    return ret;
 }
 
 f32 fn_802B6F80(Obj802B42E0 *arg0, char *fmt, void *ap) {
