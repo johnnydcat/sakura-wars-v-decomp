@@ -16,6 +16,20 @@ void fn_8014C318(s32 arg0) {
     fn_8014B4FC(arg0 - 0x34);
 }
 
+s32 fn_8014E7C0(void *arg0) {
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x48);
+    switch (temp_r0) {                              /* irregular */
+    case 0:
+        return 0x10;
+    case 1:
+        return 0xA;
+    default:
+        return 0x10;
+    }
+}
+
 void fn_8014E9F8(s32 arg0) {
     M2C_UNK fn_8014C410(s32);
     fn_8014C410(arg0 - 0x34);
