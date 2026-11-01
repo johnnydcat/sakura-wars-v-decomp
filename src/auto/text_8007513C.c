@@ -36,6 +36,40 @@ void fn_800755C4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
 }
+
+void *fn_80075F44(void *arg0, s32 arg1) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x98);
+    while (p != NULL) {
+        if (M2C_FIELD(p, s32 *, 0) == arg1) {
+            if (M2C_FIELD(M2C_FIELD(p, void **, 4), u32 *, 4) & 0x80000000) {
+                return NULL;
+            }
+            return p;
+        }
+        p = M2C_FIELD(p, void **, 0x10);
+    }
+}
+
+void *fn_80075F80(void *arg0, u32 arg1) {
+    void *outer;
+    void *inner;
+
+    outer = M2C_FIELD(arg0, void **, 0x98);
+    while (outer != NULL) {
+        inner = M2C_FIELD(outer, void **, 8);
+        while (inner != NULL) {
+            if (M2C_FIELD(inner, u32 *, 4) == arg1) {
+                return inner;
+            }
+            inner = M2C_FIELD(inner, void **, 0xC);
+        }
+        outer = M2C_FIELD(outer, void **, 0x10);
+    }
+    return NULL;
+}
+
 #pragma dont_inline off
 
 void fn_80075FBC(void *arg0) {
