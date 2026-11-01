@@ -10,3 +10,7 @@ void fn_802B16A0(void) {
 
 }
 
+s32 fn_802B22F0(void) {
+    return 0;
+}
+
