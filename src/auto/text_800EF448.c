@@ -4894,6 +4894,14 @@ void *fn_80139768(s32 arg0) {
     return temp_r3;
 }
 
+void fn_8013A0DC(void *arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_80192CA0(void *);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A1);
+    fn_80192CA0(arg0);
+}
+
 void fn_8013A438(void *arg0) {
     M2C_UNK fn_80193BB0();
     fn_80193BB0();
