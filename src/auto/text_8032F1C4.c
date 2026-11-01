@@ -42,6 +42,10 @@ void fn_80330A50(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x2C) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C) + farg0);
 }
 
+void fn_80330A60(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x30) = (f32) (M2C_FIELD(arg0, f32 *, 0x30) + farg0);
+}
+
 f32 fn_80330A70(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x2C);
 }
