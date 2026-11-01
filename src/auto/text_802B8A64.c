@@ -442,6 +442,20 @@ void fn_802FB14C(s32 arg0, s32 arg1) {
     fn_802D5CB0(arg1);
 }
 
+void fn_802FD5FC(void *arg0) {
+    u16 temp_r4;
+
+    if ((u8) M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), u8 *, 0x72) == 2) {
+        temp_r4 = M2C_FIELD(arg0, u16 *, 0x98);
+        if ((s32) temp_r4 != 0) {
+            M2C_FIELD(arg0, u16 *, 0x98) = (u16) (temp_r4 - 1);
+        }
+        if ((s32) M2C_FIELD(arg0, u16 *, 0x98) == 0) {
+            M2C_FIELD(arg0, s8 *, 0x24) = 1;
+        }
+    }
+}
+
 s32 __DBIsExceptionMarked(s32 arg0) {
     extern void *__DBInterface;
     return M2C_FIELD(__DBInterface, s32 *, 4) & (1 << arg0);
