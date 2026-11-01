@@ -172,6 +172,11 @@ s32 fn_80379B6C(void) {
     return 0;
 }
 
+void fn_8037CF54(s32 arg0) {
+    extern s32 lbl_80570A88;
+    lbl_80570A88 = arg0;
+}
+
 void fn_8037EF34(void) {
 
 }
