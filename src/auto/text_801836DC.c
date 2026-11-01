@@ -856,6 +856,13 @@ void fn_801BE380(s32 arg0) {
     fn_800F009C(arg0 - 0x34);
 }
 
+s32 fn_801C128C(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0xAC) & 4) {
+        return 1;
+    }
+    return ((u32) M2C_FIELD(arg0, u32 *, 0x54) >> 8U) & 1;
+}
+
 void fn_801C5D58(void) {
 
 }
