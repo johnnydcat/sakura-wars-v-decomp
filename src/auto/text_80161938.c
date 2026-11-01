@@ -69,6 +69,13 @@ void *fn_80168378(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80168720(void *arg0, u32 arg1) {
+    if ((u32) M2C_FIELD(arg0, u32 *, 0xB4) != arg1) {
+        M2C_FIELD(arg0, u32 *, 0xB4) = arg1;
+        M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (M2C_FIELD(arg0, s32 *, 0xA4) | 4);
+    }
+}
+
 void fn_80168D1C(void) {
     M2C_UNK fn_800BE474(s32, M2C_UNK);
     extern void *lbl_8056FF90;
