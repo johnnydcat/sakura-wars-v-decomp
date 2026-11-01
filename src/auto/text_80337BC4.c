@@ -152,6 +152,16 @@ s32 fn_80342910(void *arg0, s32 arg1) {
     return M2C_FIELD((arg1 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4);
 }
 
+void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
+    f64 fn_80224028(f32);
+    f64 fn_80224434();
+    M2C_UNK fn_80346210(s32, s8, f32, f32);
+    f32 temp_f31;
+
+    temp_f31 = (f32) fn_80224434();
+    fn_80346210(arg0, arg1, temp_f31, (f32) fn_80224028(farg0));
+}
+
 s32 nandIsInitialized(void) {
     extern s32 s_libState_805706A8;
     return (s_libState_805706A8 - 2) == 0;
