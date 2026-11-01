@@ -18,13 +18,15 @@ void *fn_8008234C(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800823B8(void) {
+#pragma dont_inline on
+void fn_800823B8(void *arg0) {
 
 }
 
 void fn_800823BC(void) {
 
 }
+#pragma dont_inline off
 
 void fn_800823C0(void *arg0) {
     void fn_8009429C(void *, s32 *);
