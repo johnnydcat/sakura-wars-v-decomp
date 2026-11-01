@@ -2594,9 +2594,9 @@ void *fn_80101884(void *arg0, s32 arg1) {
 }
 #pragma dont_inline off
 
-void fn_801018F0(s32 arg0) {
-    M2C_UNK fn_8010180C(s32);
-    fn_8010180C(arg0 - 0x34);
+void fn_801018F0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8010180C(void *, s32);
+    fn_8010180C((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_801018F8(s32 arg0) {
