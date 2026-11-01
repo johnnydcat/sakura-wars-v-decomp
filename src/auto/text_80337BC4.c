@@ -726,6 +726,15 @@ void fn_8035E06C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (arg2 | (M2C_FIELD(arg0, s32 *, 0x10) & arg1));
 }
 
+void fn_8035E3D8(void *arg0) {
+    M2C_UNK fn_8039D224(u8, u8, u8);
+    M2C_UNK fn_8039D260(u8, u8, u8);
+    M2C_UNK fn_8039D29C(u8, u8);
+    fn_8039D224(M2C_FIELD(arg0, u8 *, 0x44), M2C_FIELD(arg0, u8 *, 0x45), M2C_FIELD(arg0, u8 *, 0x46));
+    fn_8039D260(M2C_FIELD(arg0, u8 *, 0x47), M2C_FIELD(arg0, u8 *, 0x48), M2C_FIELD(arg0, u8 *, 0x49));
+    fn_8039D29C(M2C_FIELD(arg0, u8 *, 0x4B), M2C_FIELD(arg0, u8 *, 0x4A));
+}
+
 s32 fn_8035E470(void) {
     M2C_UNK fn_80388B9C();
     fn_80388B9C();
