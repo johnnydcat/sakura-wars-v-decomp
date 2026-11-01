@@ -529,6 +529,10 @@ s32 fn_8002F1D8(void) {
     return 0xCC;
 }
 
+s32 fn_8002F970(void) {
+    return 0xC8;
+}
+
 void fn_8003828C(void) {
     M2C_UNK fn_80038290();
     fn_80038290();
