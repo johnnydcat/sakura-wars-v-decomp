@@ -1995,6 +1995,14 @@ void fn_80111044(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void fn_801111F8(s32 arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_801A47CC(s32);
+
+    fn_801B3A84(arg0, 0x186A0);
+    fn_801A47CC(arg0);
+}
+
 void fn_80111A88(s32 arg0) {
     M2C_UNK fn_801119A0(s32);
     fn_801119A0(arg0 - 0x34);
