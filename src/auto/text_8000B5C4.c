@@ -33,6 +33,12 @@ void fn_8000C47C(void) {
     fn_800D8150();
 }
 
+void fn_8000CD34(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8000D0AC(s32, s32, s32, s32, s32);
+    extern s32 lbl_8056FC38;
+    fn_8000D0AC(lbl_8056FC38, arg0, arg1, arg2, arg0);
+}
+
 void fn_8000CD50(s32 arg0) {
     M2C_UNK fn_8000D204(s32, s32);
     extern s32 lbl_8056FC38;
