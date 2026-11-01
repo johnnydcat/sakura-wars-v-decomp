@@ -3275,6 +3275,38 @@ void fn_80033548(s32 *arg0) {
     }
 }
 
+void fn_8003362C(void *arg0) {
+    f32 fn_80022D94(void *);
+    s32 fn_8038155C();
+    u8 fn_800233DC(s32);
+    s32 fn_8039E1C8(s32);
+    void *obj;
+    void *other;
+    u32 raw;
+    s32 kind;
+    u16 off;
+
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
+    kind = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    switch (kind) {
+    case 0:
+        obj = M2C_FIELD(arg0, void **, 0x28);
+        off = M2C_FIELD(obj, u16 *, 0x56);
+        fn_80022D94(arg0);
+        M2C_FIELD(arg0, u32 *, 0x30) = fn_800233DC(fn_8038155C() + off) % M2C_FIELD(arg0, u32 *, 0x34);
+        break;
+    case 1:
+        other = M2C_FIELD(arg0, void **, 0x24);
+        obj = M2C_FIELD(arg0, void **, 0x28);
+        off = M2C_FIELD(obj, u16 *, 0x56);
+        M2C_FIELD(arg0, u32 *, 0x30) = fn_800233DC(fn_8038155C(obj, other, M2C_FIELD(other, f32 *, 0x30)) + off) % M2C_FIELD(arg0, u32 *, 0x34);
+        break;
+    case 2:
+        M2C_FIELD(arg0, s32 *, 0x30) = fn_8039E1C8(M2C_FIELD(arg0, s32 *, 0x34));
+        break;
+    }
+}
+
 void fn_80033708(void *arg0) {
     M2C_UNK fn_8036AF3C(s32, void *, f32);
     void *temp_r4;
@@ -5429,6 +5461,33 @@ void fn_8004A3B4(s32 *arg0) {
     M2C_UNK fn_8004A524();
     fn_8004A524();
     *arg0 |= 0x10000000;
+}
+
+void fn_8004A3EC(void *arg0, f32 farg0) {
+    M2C_UNK fn_8004A524(void *);
+    void fn_803A12B0(void *, void *, f32);
+    extern f32 lbl_8057141C;
+    typedef struct {
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 w;
+    } Vec4;
+    Vec4 sp18;
+    Vec4 sp8;
+    u32 raw;
+
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x18);
+    if (((s32) (((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3) && (lbl_8057141C != farg0) && ((M2C_FIELD(arg0, u32 *, 0) & 1) != 0)) {
+        fn_8004A524(arg0);
+    }
+    fn_803A12B0(&sp8, (char *) arg0 + 0x40, farg0);
+    sp18 = sp8;
+    M2C_FIELD(arg0, f32 *, 0x30) = sp18.x;
+    M2C_FIELD(arg0, f32 *, 0x34) = sp18.y;
+    M2C_FIELD(arg0, f32 *, 0x38) = sp18.z;
+    M2C_FIELD(arg0, f32 *, 0x3C) = sp18.w;
+    M2C_FIELD(arg0, u32 *, 0) |= 1;
 }
 
 void fn_8004A4C4(void *arg0) {
