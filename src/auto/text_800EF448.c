@@ -4672,6 +4672,19 @@ void *fn_80132168(void *arg0) {
     return arg0;
 }
 
+void *fn_801322DC(void *arg0) {
+    M2C_UNK fn_801963BC(void *);
+    extern u8 lbl_803FF400[];
+    extern const f32 lbl_80572C88;
+
+    fn_801963BC(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FF400;
+    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FF400 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    M2C_FIELD(arg0, f32 *, 0x74) = lbl_80572C88;
+    return arg0;
+}
+
 s32 fn_801324CC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x70);
 }
