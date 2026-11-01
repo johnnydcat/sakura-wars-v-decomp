@@ -473,6 +473,16 @@ void fn_800F1FB0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void *fn_800F2020(void *arg0) {
+    M2C_UNK fn_801A3E10();
+    extern u8 lbl_803F8594[];
+    fn_801A3E10();
+    *(void **)((char *)arg0 + 0x10) = lbl_803F8594;
+    *(void **)((char *)arg0 + 0x34) = lbl_803F8594 + 0x38;
+    *(s32 *)((char *)arg0 + 0x4CC) = -1;
+    return arg0;
+}
+
 s32 fn_800F2194(void *arg0, s32 *arg1) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x4CC);
     return 4;
