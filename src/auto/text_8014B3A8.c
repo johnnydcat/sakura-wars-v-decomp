@@ -66,10 +66,12 @@ void fn_8014EDA4(void) {
 
 }
 
+#pragma dont_inline on
 void fn_8014EDA8(s32 arg0) {
     M2C_UNK fn_8014EAC8(s32);
     fn_8014EAC8(arg0 - 0x34);
 }
+#pragma dont_inline off
 
 void *fn_8014F2FC(void *arg0, s32 arg1) {
     M2C_UNK fn_8014B4FC();
