@@ -5578,7 +5578,7 @@ s32 fn_8004A8C4(void) {
 
 void fn_8004A8CC(s32 *arg0) {
     M2C_UNK fn_8004A9E8();
-    M2C_UNK fn_8004AF60(s32 *);
+    void fn_8004AF60(s32 *);
     fn_8004A9E8();
     fn_8004AF60(arg0);
     *arg0 |= 0x10000000;
@@ -5622,7 +5622,7 @@ f32 fn_8004AEC4(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     }
 }
 
-M2C_UNK fn_8004AF60(s32 *arg0) {
+void fn_8004AF60(s32 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_8039DFA8(s32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
