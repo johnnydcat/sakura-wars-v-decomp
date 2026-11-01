@@ -205,6 +205,11 @@ void fn_8037EF34(void) {
 
 }
 
+s32 fn_8037F9D0(void) {
+    extern s32 lbl_80570A98;
+    return lbl_80570A98;
+}
+
 void fn_8037FB80(void) {
 
 }
