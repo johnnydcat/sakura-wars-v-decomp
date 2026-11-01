@@ -71,6 +71,15 @@ void fn_800845B8(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+void fn_80084604(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8007711C(s32, s32);
+
+    if ((arg1 == M2C_FIELD(arg0, s32 *, 0xB4)) || (arg1 == -1)) {
+        M2C_FIELD(arg0, s32 *, 0xBC) = arg2;
+        fn_8007711C(M2C_FIELD(arg0, s32 *, 0xE4), arg2);
+    }
+}
+
 void fn_8008477C(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
