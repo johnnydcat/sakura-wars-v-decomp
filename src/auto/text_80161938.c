@@ -234,17 +234,19 @@ void *fn_801668F4(void *arg0, s32 arg1) {
 
 void fn_8016719C(void *arg0) {
     M2C_UNK fn_8014B5B4();
+    s32 v;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 9) {
+    v = M2C_FIELD(arg0, s32 *, 0x4C);
+    switch (v) {
+    case 9:
+    case 0:
         return;
+    default:
+        fn_8014B5B4();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-        return;
-    }
-    fn_8014B5B4();
 }
 
 s32 fn_80167254(void *arg0) {
