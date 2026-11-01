@@ -553,6 +553,16 @@ s32 fn_803A2C60(void) {
     return 0;
 }
 
+s32 fn_803A3028(s32 arg0) {
+    s32 var_r0;
+
+    var_r0 = 0;
+    if ((arg0 > 0) && ((u32) arg0 <= 0x60U)) {
+        var_r0 = 1;
+    }
+    return var_r0;
+}
+
 void fn_803A32C0(void) {
 
 }
