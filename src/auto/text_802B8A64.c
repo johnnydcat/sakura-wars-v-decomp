@@ -819,3 +819,9 @@ void *fn_80324FE0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_803250F0(void) {
+    extern u8 lbl_804E7388[720];
+
+    return &lbl_804E7388;
+}
+
