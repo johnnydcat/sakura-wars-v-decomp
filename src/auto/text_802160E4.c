@@ -402,3 +402,7 @@ void fn_802609A8(void) {
 
 }
 
+void fn_8026B0A4(void) {
+
+}
+
