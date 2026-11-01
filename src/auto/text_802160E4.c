@@ -522,6 +522,10 @@ void fn_80272BE4(void) {
     fn_80272BE8();
 }
 
+s32 fn_80272DD4(void) {
+    return 0;
+}
+
 s32 fn_80274308(void) {
     return 1;
 }
