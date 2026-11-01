@@ -1,6 +1,7 @@
 /* Functions from 0x80079480 to 0x8007BD18, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma dont_inline on
 void *fn_80079800(void *arg0, s32 arg1) {
     M2C_UNK fn_800B6A00(void *, s32);
     M2C_UNK fn_8000D810(void *);
