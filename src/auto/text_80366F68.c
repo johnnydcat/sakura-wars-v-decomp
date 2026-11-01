@@ -1,6 +1,12 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_803677D4(void) {
+    M2C_UNK fn_803677E0(f32, f32);
+    extern f32 lbl_805756A8;
+    fn_803677E0(lbl_805756A8, lbl_805756A8);
+}
+
 void fn_80369670(void) {
     M2C_UNK fn_8039BB6C(M2C_UNK);
     fn_8039BB6C(0);
