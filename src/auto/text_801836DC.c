@@ -40,6 +40,11 @@ void fn_80199E80(void) {
 
 }
 
+void fn_8019AEBC(s32 arg0) {
+    extern s32 lbl_8056FF74;
+    lbl_8056FF74 = arg0;
+}
+
 void fn_8019D6BC(void) {
 
 }
