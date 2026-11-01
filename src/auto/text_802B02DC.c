@@ -5,3 +5,8 @@ void fn_802B1680(void) {
     M2C_UNK fn_802B0D90();
     fn_802B0D90();
 }
+
+void fn_802B16A0(void) {
+
+}
+
