@@ -1723,6 +1723,15 @@ s32 fn_80032558(void) {
     return 0x269;
 }
 
+void fn_800327E8(void *arg0) {
+    M2C_UNK fn_800327FC();
+
+    if (M2C_FIELD(arg0, s32 *, 0) & 0x08000000) {
+        return;
+    }
+    fn_800327FC();
+}
+
 s32 fn_80032AB0(void) {
     return 0x266;
 }
