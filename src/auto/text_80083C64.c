@@ -56,3 +56,15 @@ void fn_80083E10(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_800840B8(void *arg0) {
+    M2C_UNK fn_80084218(void *);
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    if ((M2C_FIELD(arg0, s8 *, 0xBE) != 0) && (M2C_FIELD(arg0, s32 *, 0xB8) == 0)) {
+        fn_80084218(arg0);
+    }
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
