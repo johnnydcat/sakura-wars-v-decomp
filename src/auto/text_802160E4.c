@@ -366,3 +366,7 @@ void fn_80257B20(void) {
 
 }
 
+void fn_80257C70(void) {
+
+}
+
