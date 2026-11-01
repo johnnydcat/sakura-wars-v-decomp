@@ -177,6 +177,11 @@ s32 fn_80011560(void) {
     return lbl_8056FCB8;
 }
 
+s32 fn_800116AC(void) {
+    extern s32 lbl_8056FCC0;
+    return lbl_8056FCC0;
+}
+
 void fn_80011C48(void) {
     M2C_UNK fn_80344310();
     fn_80344310();
