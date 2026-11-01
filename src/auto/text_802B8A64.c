@@ -662,6 +662,15 @@ u8 fn_803187B0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x24);
 }
 
+void fn_803187C0(void *arg0, s32 arg1, void *arg2) {
+    if (arg1 & M2C_FIELD(arg0, s32 *, 0x1C)) {
+        M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg2, f32 *, 0);
+        M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_FIELD(arg2, f32 *, 4);
+        M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_FIELD(arg2, f32 *, 8);
+        M2C_FIELD(arg0, s8 *, 0x18) = 1;
+    }
+}
+
 void fn_80318860(void) {
 
 }
