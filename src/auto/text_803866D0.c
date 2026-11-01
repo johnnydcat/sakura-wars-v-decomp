@@ -875,6 +875,12 @@ void fn_8039CEBC(void) {
     fn_8039B2D0(1);
 }
 
+f32 fn_8039DF18(f32 farg0) {
+    f32 fabs(f32);
+
+    return fabs(farg0);
+}
+
 void fn_8039DF9C(f32 farg0, f32 farg1) {
     M2C_UNK fn_8039DF20(f32);
     fn_8039DF20((farg0 * farg0) + (farg1 * farg1));
@@ -924,15 +930,14 @@ s32 fn_8039E0FC(s32 arg0) {
     return temp_r3;
 }
 
-s32 fn_8039E10C(s32 arg0, s32 arg1) {
+s64 fn_8039E10C(s32 arg0, s32 arg1) {
     extern s32 lbl_80570BD0;
     extern s32 lbl_80570BD4;
-    s32 temp_r3;
+    s64 old = *(volatile s64 *) &lbl_80570BD0;
 
-    temp_r3 = lbl_80570BD0;
     lbl_80570BD0 = arg0;
     lbl_80570BD4 = arg1;
-    return temp_r3;
+    return old;
 }
 
 void fn_8039E28C(void) {
@@ -1453,6 +1458,13 @@ void fn_803A27D4(s32 arg0) {
     M2C_UNK fn_8037D0E8(s32, M2C_UNK);
     fn_8037D0E8(arg0, 0);
 }
+
+void fn_803A2A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    M2C_UNK fn_803A2944(s32, s32, s32, s32, s32, s32, s32, s32);
+
+    fn_803A2944(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 2);
+}
+
 #pragma dont_inline off
 
 s32 fn_803A2C60(void) {
