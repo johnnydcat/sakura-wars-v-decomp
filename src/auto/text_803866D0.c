@@ -76,3 +76,8 @@ void fn_8039EBA4(void) {
     fn_8039E28C();
 }
 
+void fn_8039EBFC(void) {
+    M2C_UNK memcpy();
+    memcpy();
+}
+
