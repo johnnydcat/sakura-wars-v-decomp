@@ -4,3 +4,8 @@
 void fn_801F756C(void) {
 
 }
+
+void fn_801FAABC(void) {
+
+}
+
