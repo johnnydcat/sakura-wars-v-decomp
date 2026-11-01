@@ -118,6 +118,18 @@ void fn_802D4480(void) {
     fn_802D4690();
 }
 
+void fn_802D52C0(s32 arg0) {
+    M2C_UNK fn_8034B680(s32, s32);
+    extern s32 lbl_8056F918;
+    fn_8034B680(lbl_8056F918, arg0);
+}
+
+void fn_802D52D0(s32 arg0) {
+    M2C_UNK fn_8034B780(s32, s32);
+    extern s32 lbl_8056F918;
+    fn_8034B780(lbl_8056F918, arg0);
+}
+
 s32 fn_802D64D0(s32 *arg0) {
     return *arg0;
 }
