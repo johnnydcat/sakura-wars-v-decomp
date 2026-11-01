@@ -9529,7 +9529,7 @@ void fn_80130524(void *arg0) {
     extern M2C_UNK lbl_8056FF88;
     void *temp_r4;
 
-    if (M2C_FIELD(arg0, f32 *, 0x5C) < M2C_FIELD(arg0, f32 *, 0x88)) {
+    if (!(M2C_FIELD(arg0, f32 *, 0x5C) >= M2C_FIELD(arg0, f32 *, 0x88))) {
         return;
     }
     if ((void *) lbl_8056FF88 != NULL) {
@@ -11370,7 +11370,7 @@ void fn_8013D7E0(void *arg0) {
     M2C_UNK fn_80143794();
     s32 (*fn)();
     extern M2C_UNK lbl_8056FF88;
-    s32 var_r3;
+    u32 var_r3;
     s32 temp_r3;
     s32 ret;
 
