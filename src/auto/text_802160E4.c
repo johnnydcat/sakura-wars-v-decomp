@@ -90,3 +90,8 @@ void fn_80238660(void) {
     fn_8023ACD0();
 }
 
+void fn_80238664(void) {
+    M2C_UNK fn_8023ACD8();
+    fn_8023ACD8();
+}
+
