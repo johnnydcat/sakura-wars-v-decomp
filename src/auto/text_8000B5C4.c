@@ -6592,8 +6592,10 @@ s32 fn_80059FE0(void) {
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
+    f32 v;
 
-    u = __lwbrx(&arg0, 0);
+    v = arg0;
+    u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
 
