@@ -79,6 +79,11 @@ void fn_8039B314(void) {
 
 }
 
+f32 fn_8039C84C(void) {
+    extern f32 lbl_8056FBF8;
+    return lbl_8056FBF8;
+}
+
 void fn_8039E28C(void) {
     M2C_UNK fn_80345F00();
     fn_80345F00();
