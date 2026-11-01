@@ -1571,6 +1571,19 @@ s32 fn_803AB6A4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
 
+void fn_803AB6AC(void *arg0) {
+    M2C_UNK fn_803ABDD8(s32);
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x18);
+    if (temp_r4 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x20) = 1;
+        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+        fn_803ABDD8(temp_r4);
+        M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    }
+}
+
 void fn_803ABC60(void) {
 
 }
