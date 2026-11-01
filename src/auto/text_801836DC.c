@@ -676,6 +676,12 @@ void fn_80194D90(s32 arg0) {
     fn_8010FD18(arg0 - 0x34);
 }
 
+void fn_80194EE0(void) {
+    M2C_UNK fn_801BE2D0();
+
+    fn_801BE2D0();
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80194FF0(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
