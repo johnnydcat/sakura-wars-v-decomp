@@ -616,11 +616,13 @@ void fn_8039AA14(void) {
 
 }
 
+#pragma dont_inline on
 void fn_8039AB58(void) {
     M2C_UNK fn_8037D0E8(s32, M2C_UNK);
     extern s32 lbl_80570BB0;
     fn_8037D0E8(lbl_80570BB0, 0);
 }
+#pragma dont_inline off
 
 void *fn_8039ADC0(void) {
     extern u8 lbl_8056E008[720];
