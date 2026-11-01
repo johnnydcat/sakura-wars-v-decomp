@@ -626,6 +626,10 @@ s32 fn_8037F9A0(void *arg0) {
     return M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x14) + (M2C_FIELD(arg0, s32 *, 0x20) * 0x118)), s32 *, 0x124);
 }
 
+void fn_8037F9B8(void *arg0, s32 arg1) {
+    M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x14) + (M2C_FIELD(arg0, s32 *, 0x20) * 0x118)), s32 *, 0x128) = arg1;
+}
+
 s32 fn_8037F9D0(void) {
     extern s32 lbl_80570A98;
     return lbl_80570A98;
