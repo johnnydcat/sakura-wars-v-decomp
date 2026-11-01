@@ -738,6 +738,14 @@ void fn_803A2EFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, fn_803A2B58);
 }
 
+void fn_803A2F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
+    void fn_803A288C();
+    void fn_803A2BC8();
+
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, fn_803A2BC8);
+}
+
 s32 fn_803A3000(s32 arg0, s32 arg1) {
     s32 var_r6;
 
