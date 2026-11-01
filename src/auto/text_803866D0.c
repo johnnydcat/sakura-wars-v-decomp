@@ -156,6 +156,11 @@ void fn_8039F234(s32 arg0) {
     lbl_80570BE8 = arg0;
 }
 
+s32 fn_8039F23C(void) {
+    extern s32 lbl_80570BE8;
+    return lbl_80570BE8;
+}
+
 s32 fn_8039FE3C(void) {
     return 1;
 }
