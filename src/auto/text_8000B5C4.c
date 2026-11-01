@@ -6545,6 +6545,32 @@ s32 fn_80059FE0(void) {
 }
 
 #pragma dont_inline on
+void fn_80059FE8(void *arg0) {
+    extern f32 lbl_805715E4;
+    void *src;
+    f32 z;
+    u32 uz;
+    f32 y;
+    u32 uy;
+    f32 x;
+    u32 ux;
+
+    src = M2C_FIELD(arg0, void **, 0x2C);
+    z = M2C_FIELD(src, f32 *, 8);
+    uz = __lwbrx(&z, 0);
+    y = M2C_FIELD(src, f32 *, 4);
+    uy = __lwbrx(&y, 0);
+    x = M2C_FIELD(src, f32 *, 0);
+    ux = __lwbrx(&x, 0);
+    M2C_FIELD(arg0, f32 *, 0x40) = *(f32 *) &ux;
+    M2C_FIELD(arg0, f32 *, 0x44) = *(f32 *) &uy;
+    M2C_FIELD(arg0, f32 *, 0x48) = *(f32 *) &uz;
+    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_805715E4;
+    M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x10000000);
+}
+#pragma dont_inline off
+
+#pragma dont_inline on
 void fn_8005A100(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
