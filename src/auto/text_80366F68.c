@@ -239,7 +239,7 @@ s32 fn_8036B788(void *arg0) {
         return 0;
     }
     if (M2C_FIELD(temp_r4, s32 *, 0x90) != 0) {
-        return fn_8036BA48(temp_r4, 0, 0, 0);
+        return fn_8036BA48(arg0, 0, 0, 0);
     }
     return 0;
 }
@@ -1245,12 +1245,7 @@ s32 fn_80381DFC(void) {
 }
 
 void fn_80381ED4(void *arg0) {
-    void *temp_r12;
-    M2C_UNK (*temp_r12_2)(void *);
-
-    temp_r12 = M2C_FIELD(arg0, void **, 0x2C);
-    temp_r12_2 = M2C_FIELD(temp_r12, M2C_UNK (**)(void *), 0x10);
-    temp_r12_2((s8 *) arg0 + 0x1C);
+    (*(M2C_UNK (**)(void *)) ((s8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x10))((s8 *) arg0 + 0x1C);
 }
 
 s32 fn_803820EC(void) {
