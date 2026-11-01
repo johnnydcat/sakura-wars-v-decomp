@@ -569,6 +569,12 @@ void fn_801A2734(void *arg0, s32 arg1, f32 farg0) {
     M2C_FIELD(arg0, s32 *, 0x34) = 1;
 }
 
+void fn_801A2748(void *arg0) {
+    M2C_UNK fn_800BDB70();
+    fn_800BDB70();
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+}
+
 void *fn_801A277C(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
