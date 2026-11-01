@@ -2977,9 +2977,11 @@ void fn_802822F0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
 }
 
+#pragma dont_inline on
 s32 fn_80282748(s32 arg0, s32 arg1) {
     return arg1 - arg0;
 }
+#pragma dont_inline off
 
 M2C_UNK fn_80282750(void) {
     extern s32 lbl_8048A020[];
@@ -3529,6 +3531,18 @@ s32 fn_80282ED0(void *arg0, s32 arg1, s32 *arg2) {
         return fn_802863EC(arg0, arg1, arg2);
     }
     return 0;
+}
+
+s32 fn_8028553C(void *arg0, s32 arg1, s32 *arg2) {
+    s32 fn_802824F0(s32, s32, s32);
+    s32 *out;
+    s32 temp_r5;
+
+    out = (s32 *) arg1;
+    *out = 0;
+    temp_r5 = M2C_FIELD(arg0, s32 *, 4);
+    *out = fn_802824F0(temp_r5 + 0x12, fn_80282748(0x12, 0x14), temp_r5);
+    return 1;
 }
 
 s32 fn_802868F8(arg0, arg1)
