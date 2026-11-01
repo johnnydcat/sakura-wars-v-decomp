@@ -33,6 +33,22 @@ s32 fn_800078C4(void) {
     return fn_80007824() > 0;
 }
 
+s32 fn_80007BA4(void) {
+    s32 fn_8000798C();
+    s32 temp_r3;
+    s32 var_r3;
+
+    temp_r3 = fn_8000798C();
+    if (temp_r3 <= -1) {
+        return 0;
+    }
+    var_r3 = 2;
+    if (temp_r3 <= 9) {
+        var_r3 = 1;
+    }
+    return var_r3;
+}
+
 u32 fn_80008058(void) {
     s32 fn_80007FC0();
     return fn_80007FC0() / 100;
