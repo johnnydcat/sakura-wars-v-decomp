@@ -774,6 +774,13 @@ void *fn_801B4B28(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_801B6A84(void *arg0) {
+    if (((s16) M2C_FIELD(arg0, s16 *, 0x60) == 0) && ((s16) M2C_FIELD(arg0, s16 *, 0x78) == 0)) {
+        return 0;
+    }
+    return 1;
+}
+
 void fn_801B6AAC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
 }
