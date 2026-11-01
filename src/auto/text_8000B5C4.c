@@ -3480,6 +3480,16 @@ void fn_80047C90(void *arg0, s32 arg1) {
     }
 }
 
+void fn_80047DBC(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *fn_80047CB0(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x80);
+    if (ptr != NULL) {
+        fn_80047CB0(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_80047E1C(void) {
     return 0x32;
 }
