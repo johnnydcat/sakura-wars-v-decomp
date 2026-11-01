@@ -1852,6 +1852,12 @@ void fn_80041558(void) {
     fn_803A1240();
 }
 
+void fn_8004155C(s32 arg0) {
+    void fn_803A1100(s32, s32);
+
+    fn_803A1100(arg0, arg0);
+}
+
 void fn_8004157C(void) {
     M2C_UNK fn_803A1018();
     fn_803A1018();
