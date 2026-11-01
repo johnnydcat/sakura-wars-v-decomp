@@ -462,6 +462,10 @@ s32 fn_80062D14(void) {
     return 0;
 }
 
+s32 fn_80062D1C(void) {
+    return 0;
+}
+
 void fn_80063A90(void) {
 
 }
