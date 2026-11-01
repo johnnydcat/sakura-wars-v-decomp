@@ -547,6 +547,17 @@ void fn_8019EF80(s32 arg0) {
     fn_80011D78();
 }
 
+s32 fn_8019EF84(void *arg0) {
+    s32 fn_80011D9C();
+    s32 var_r31;
+
+    var_r31 = 0;
+    if ((fn_80011D9C() != 0) || ((s32) M2C_FIELD(arg0, s32 *, 0x34) == 3) || ((s32) M2C_FIELD(arg0, s32 *, 0x44) < 0)) {
+        var_r31 = 1;
+    }
+    return var_r31;
+}
+
 s32 fn_8019EFE4(void *arg0) {
     s32 fn_80011DA4();
     s32 var_r31;
