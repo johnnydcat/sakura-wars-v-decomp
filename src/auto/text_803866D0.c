@@ -609,6 +609,14 @@ s32 fn_803A4AD4(void *arg0) {
     return 1;
 }
 
+s32 fn_803A52A4(s32 *arg0, s32 arg1, s32 arg2) {
+    if ((arg0 == NULL) || (arg2 == 0)) {
+        return 0;
+    }
+    *arg0 = arg1;
+    return 1;
+}
+
 s32 fn_803A5324(u32 arg0) {
     return (arg0 >> 2U) & 0xF;
 }
