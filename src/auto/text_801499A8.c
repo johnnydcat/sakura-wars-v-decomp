@@ -36,6 +36,23 @@ void fn_80149E14(void *arg0) {
     }
 }
 
+void fn_80149E40(void *arg0) {
+    M2C_UNK fn_8014B7F0(void *);
+    s32 v;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    v = M2C_FIELD(arg0, s32 *, 0x4C);
+    switch (v) {
+    case 6:
+    case 0:
+        return;
+    default:
+        fn_8014B7F0(arg0);
+    }
+}
+
 void fn_8014A22C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 1) {
         M2C_FIELD(arg0, s32 *, 0x4C) = 4;
@@ -67,7 +84,7 @@ void fn_8014A2C4(void *arg0, f32 farg0) {
 
 void fn_8014A30C(void *arg0) {
     extern void *lbl_8056FFBC;
-    s32 temp_r5;
+    u32 temp_r5;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 1)) {
         return;
