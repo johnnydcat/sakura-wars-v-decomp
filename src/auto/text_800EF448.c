@@ -5121,6 +5121,24 @@ void fn_8013B468(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+s32 fn_8013B55C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_8013B6CC();
+    void *temp_r3;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return 0;
+    }
+    if (arg1 == 0x15) {
+        temp_r3 = fn_8001787C(0x7C);
+        if (temp_r3 != NULL) {
+            temp_r3 = fn_8013B6CC(temp_r3, arg0, arg1, arg2, arg3);
+        }
+        return (s32) temp_r3;
+    }
+    return 0;
+}
+
 void fn_8013B8F4(s32 arg0) {
     M2C_UNK fn_8013B80C(s32);
     fn_8013B80C(arg0 - 0x34);
