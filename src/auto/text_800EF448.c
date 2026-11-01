@@ -48,3 +48,7 @@ void fn_80104200(void) {
 
 }
 
+void fn_80104204(void) {
+
+}
+
