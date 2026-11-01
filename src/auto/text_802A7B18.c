@@ -1,6 +1,11 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_802A8310(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
 void fn_802AB3F0(void) {
 
 }
@@ -13,5 +18,49 @@ void fn_802AB710(void) {
 void fn_802AB720(void) {
     M2C_UNK fn_802AA710();
     fn_802AA710();
+}
+
+u8 fn_802AB740(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x107);
+}
+
+u8 fn_802AB750(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x102);
+}
+
+u8 fn_802AB760(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x101);
+}
+
+void fn_802AB770(s32 arg0) {
+    M2C_UNK fn_802AB730(s32);
+    fn_802AB730(arg0 - 0xB4);
+}
+
+void fn_802AB7A0(s32 arg0) {
+    M2C_UNK fn_802A8E50(s32);
+    fn_802A8E50(arg0 - 0xB4);
+}
+
+void fn_802ABE00(void *arg0) {
+    M2C_UNK fn_802ABE60(s32);
+    fn_802ABE60(M2C_FIELD(arg0, s32 *, 0xE28));
+}
+
+s32 fn_802ABE10(s32 arg0) {
+    return arg0 + 0x110;
+}
+
+s32 fn_802ABE20(s32 arg0) {
+    return arg0 + 0x110;
+}
+
+u8 fn_802ABE30(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x213);
+}
+
+M2C_UNK *fn_802ABE40(void) {
+    extern M2C_UNK lbl_805701C8;
+    return &lbl_805701C8;
 }
 
