@@ -45,6 +45,11 @@ void *fn_802B60B0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_802B7440(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_802B7CB0();
+    fn_802B7CB0(arg0, arg1, arg2, 1);
+}
+
 void fn_802B7450(void) {
     M2C_UNK fn_80220694();
     fn_80220694();
