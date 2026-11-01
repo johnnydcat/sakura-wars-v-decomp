@@ -90,6 +90,10 @@ s32 fn_801E692C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xE4);
 }
 
+s32 fn_801E6954(s32 arg0, s32 arg1) {
+    return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xA0);
+}
+
 s32 fn_801E69EC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xAC);
 }
