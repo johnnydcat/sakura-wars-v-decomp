@@ -2125,6 +2125,10 @@ void fn_80134164(s32 arg0) {
     fn_801340E4(arg0 - 0x34);
 }
 
+s32 fn_80134B30(void *arg0) {
+    return (M2C_FIELD(arg0, s32 *, 0x70) - 1) == 0;
+}
+
 void fn_80135314(s32 arg0) {
     M2C_UNK fn_8013514C(s32);
     fn_8013514C(arg0 - 0x34);
