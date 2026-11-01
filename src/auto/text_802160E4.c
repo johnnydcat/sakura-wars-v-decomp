@@ -122,3 +122,7 @@ void fn_80240C0C(void) {
 
 }
 
+void fn_80240CA0(void) {
+
+}
+
