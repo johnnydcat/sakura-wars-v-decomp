@@ -813,6 +813,12 @@ void fn_8039B944(s32 arg0, s32 arg1) {
     lbl_80570BBC = arg1;
 }
 
+void fn_8039BA48(void) {
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+
+    fn_8039B2D0(0x10);
+}
+
 void fn_8039BF98(void) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
 
