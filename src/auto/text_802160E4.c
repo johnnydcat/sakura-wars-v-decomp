@@ -74,6 +74,12 @@ s32 gdev_cc_close(void) {
     return 0;
 }
 
+s32 gdev_cc_pre_continue(void) {
+    M2C_UNK fn_80214B9C();
+    fn_80214B9C();
+    return 0;
+}
+
 void fn_80224B18(void) {
 
 }
