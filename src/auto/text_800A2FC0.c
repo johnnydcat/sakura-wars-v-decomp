@@ -1317,6 +1317,10 @@ void fn_800DB120(void *arg0) {
     fn_8001B480(M2C_FIELD(arg0, s32 *, 0x60), 0xA, 1, 2);
 }
 
+s32 fn_800DB4EC(void *arg0) {
+    return (M2C_FIELD(arg0, s32 *, 4) & 0x80000000) == 0;
+}
+
 #pragma dont_inline on
 s32 fn_800DB500(void) {
     s32 fn_800DB4EC(void *);
@@ -1448,6 +1452,15 @@ void fn_800DFDF0(void *arg0) {
 
 void fn_800E0904(void) {
 
+}
+
+void fn_800E2274(void) {
+    void fn_800E21C8(void *);
+    extern s32 *lbl_8056FEF0;
+
+    if (lbl_8056FEF0 != NULL) {
+        fn_800E21C8(lbl_8056FEF0);
+    }
 }
 
 void fn_800E2288(void) {
