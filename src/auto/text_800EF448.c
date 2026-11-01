@@ -77,6 +77,15 @@ s32 fn_800F0244(s32 arg0, s32 arg1) {
     return fn_801C8284();
 }
 
+s32 fn_800F025C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801C8110();
+
+    if (arg1 == 0xA) {
+        return 1;
+    }
+    return fn_801C8110();
+}
+
 void fn_800F02D4(void) {
 
 }
