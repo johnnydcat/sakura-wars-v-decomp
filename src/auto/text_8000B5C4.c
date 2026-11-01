@@ -3069,6 +3069,17 @@ void fn_8006A3A8(s32 arg0) {
     }
 }
 
+void fn_8006A428(void *arg0) {
+    void *fn_8001787C(s32);
+    void *fn_80081320(void *, void *);
+    void *ptr;
+
+    ptr = (void *) fn_8001787C(0x98);
+    if (ptr != NULL) {
+        fn_80081320(ptr, arg0);
+    }
+}
+
 void fn_8006A568(s32 arg0) {
     M2C_UNK fn_80080D2C(void *, s32);
     void *obj;
