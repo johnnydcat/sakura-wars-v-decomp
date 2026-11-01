@@ -467,3 +467,7 @@ void fn_8027E928(void) {
 
 }
 
+void fn_8027F514(void) {
+
+}
+
