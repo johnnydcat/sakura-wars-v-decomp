@@ -128,6 +128,13 @@ f32 fn_801F5400(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0xD8);
 }
 
+void fn_801F552C(s32 arg0) {
+    M2C_UNK fn_801F5194();
+    M2C_UNK fn_801F53B0(s32, M2C_UNK);
+    fn_801F5194();
+    fn_801F53B0(arg0, 1);
+}
+
 void *fn_801F7380(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
