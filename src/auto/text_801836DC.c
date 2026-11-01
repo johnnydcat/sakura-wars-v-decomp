@@ -28,3 +28,7 @@ void fn_80192CDC(void) {
 
 }
 
+void fn_80194C38(void) {
+
+}
+
