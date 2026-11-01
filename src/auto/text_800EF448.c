@@ -2047,16 +2047,19 @@ s32 fn_8010C41C(s32 arg0, s32 arg1) {
 
 s32 fn_8010C434(void *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
-    M2C_UNK fn_8010C1A4(void *, s32);
+    M2C_UNK fn_8010C1A4(void *, void *, s32);
+    void *temp_r3;
     void *temp_r4;
+    s32 ret;
 
     if (arg1 == 0xA) {
-        if (fn_8000D760(0x3C) != 0) {
+        temp_r3 = (void *)fn_8000D760(0x3C);
+        if (temp_r3 != NULL) {
             temp_r4 = arg0;
             if (arg0 != NULL) {
                 temp_r4 = (char *)arg0 + 0x34;
             }
-            return fn_8010C1A4(temp_r4, M2C_FIELD(arg0, s32 *, 0x4C));
+            return fn_8010C1A4(temp_r3, temp_r4, M2C_FIELD(arg0, s32 *, 0x4C));
         }
     }
     return 0;
@@ -2360,7 +2363,7 @@ void fn_80112698(void) {
     fn_801A47CC();
 }
 
-void fn_80113618(void) {
+void fn_80113618(s32 arg0) {
 
 }
 
