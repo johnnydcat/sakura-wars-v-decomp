@@ -17,6 +17,11 @@ void fn_803880F0(void) {
 
 }
 
+f32 fn_80388270(void *arg0) {
+    extern f32 lbl_805758D0;
+    return lbl_805758D0 / M2C_FIELD(arg0, f32 *, 0x20);
+}
+
 void fn_803882CC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
