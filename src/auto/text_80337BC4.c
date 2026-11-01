@@ -337,6 +337,11 @@ void fn_8035E7B4(void) {
 
 }
 
+void fn_8035E8BC(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0xF0) = arg1;
+    M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+}
+
 void fn_8035E8CC(void *arg0, s32 *arg1) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0xF0);
 }
