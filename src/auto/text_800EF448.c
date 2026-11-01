@@ -225,6 +225,15 @@ void fn_800F1358(s32 arg0) {
     fn_800F12D8(arg0 - 0x34);
 }
 
+extern u8 lbl_803F80FC[];
+void *fn_800F13D0(void *arg0) {
+    M2C_UNK fn_801A3E10();
+    fn_801A3E10();
+    *(void **)((char *)arg0 + 0x10) = lbl_803F80FC;
+    *(void **)((char *)arg0 + 0x34) = lbl_803F80FC + 0x38;
+    return arg0;
+}
+
 void fn_800F1A40(s32 arg0) {
     M2C_UNK fn_800F1958(s32);
     fn_800F1958(arg0 - 0x34);
