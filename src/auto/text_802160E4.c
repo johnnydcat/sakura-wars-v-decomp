@@ -3453,6 +3453,14 @@ M2C_UNK fn_8028B884(void *arg0) {
     fn_8028B2B4(arg0);
 }
 
+M2C_UNK fn_8028BC40(void *arg0) {
+    void fn_8028FE80(void);
+    void fn_8028B4C8(void *);
+
+    fn_8028FE80();
+    fn_8028B4C8(arg0);
+}
+
 void fn_8028F994(s32 arg0, s32 arg1) {
     extern void *lbl_80570108;
     if ((void *) lbl_80570108 != NULL) {
