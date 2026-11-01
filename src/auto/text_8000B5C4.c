@@ -2114,6 +2114,18 @@ void fn_8002AC60(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x3C) = (f32) lbl_80571098;
 }
 
+#pragma dont_inline on
+void *fn_8002AC78(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern M2C_UNK lbl_803E5560[16];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E5560;
+    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) | 0x40);
+    return arg0;
+}
+#pragma dont_inline off
+
 void fn_8002AD18(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_8002AC78(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
