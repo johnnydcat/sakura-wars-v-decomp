@@ -16,6 +16,10 @@ void fn_801550F4(s32 arg0) {
     fn_80153940(arg0 - 0x34);
 }
 
+void fn_80155170(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
+}
+
 void fn_801552CC(void) {
 
 }
