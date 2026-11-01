@@ -1325,6 +1325,28 @@ s32 fn_803A52A4(s32 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
+s32 fn_803A52C8(void *arg0) {
+    s32 var_r4;
+
+    if (arg0 == NULL) {
+        return 0;
+    }
+    var_r4 = 3;
+    if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 0) {
+        var_r4 = 2;
+        if ((s32) M2C_FIELD(arg0, s32 *, 8) == 0) {
+            var_r4 = 1;
+            if ((s32) M2C_FIELD(arg0, s32 *, 4) == 0) {
+                var_r4 = 0;
+                if ((s32) M2C_FIELD(arg0, s32 *, 0) == 0) {
+                    var_r4 = -1;
+                }
+            }
+        }
+    }
+    return var_r4 + 1;
+}
+
 s32 fn_803A5324(u32 arg0) {
     return (arg0 >> 2U) & 0xF;
 }
