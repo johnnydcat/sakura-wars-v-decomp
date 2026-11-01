@@ -959,7 +959,7 @@ M2C_UNK fn_800F2AC4(void *arg0, s32 arg1) {
 #pragma dont_inline off
 
 void fn_800F2B34(s32 arg0) {
-    M2C_UNK fn_800F2970(s32);
+    M2C_UNK fn_800F2970();
     fn_800F2970(arg0 - 0x34);
 }
 
