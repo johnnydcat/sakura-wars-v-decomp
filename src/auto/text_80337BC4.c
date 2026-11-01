@@ -759,6 +759,17 @@ void fn_803629D4(void) {
     fn_80363D3C();
 }
 
+s32 fn_803634A0(void) {
+    s32 *fn_803631E4();
+    s32 *temp_r3;
+
+    temp_r3 = fn_803631E4();
+    if (temp_r3 != NULL) {
+        return *temp_r3 & 0x7FFFFFFF;
+    }
+    return 0;
+}
+
 s32 fn_80363EEC(void) {
     extern s32 lbl_805709B4;
     return lbl_805709B4;
