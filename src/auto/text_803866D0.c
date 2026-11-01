@@ -50,6 +50,20 @@ void fn_80388214(s32 arg0, void *arg1) {
     void fn_8039EBFC();
     fn_8039EBFC(arg0, (s8 *) arg1 + 0x30, 0x10);
 }
+
+void fn_8038822C(f32 *arg0, f32 *arg1) {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    x = -arg1[0];
+    y = -arg1[1];
+    z = -arg1[2];
+    arg0[0] = x;
+    arg0[1] = y;
+    arg0[2] = z;
+}
+
 #pragma dont_inline off
 
 #pragma dont_inline off
