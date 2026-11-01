@@ -154,6 +154,11 @@ void fn_800F1FA8(s32 arg0) {
     fn_800F1F30(arg0 - 0x34);
 }
 
+s32 fn_800F2194(void *arg0, s32 *arg1) {
+    *arg1 = M2C_FIELD(arg0, s32 *, 0x4CC);
+    return 4;
+}
+
 void fn_800F292C(void) {
 
 }
