@@ -571,6 +571,11 @@ void fn_8039FF94(s32 arg0, s32 arg1) {
     lbl_80570BF8 = arg1;
 }
 
+s32 fn_8039FFD8(s32 arg0) {
+    extern M2C_UNK lbl_8056EB30[4];
+    return lbl_8056EB30[arg0];
+}
+
 void fn_803A0054(void) {
 
 }
