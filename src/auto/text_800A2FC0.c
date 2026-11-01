@@ -1029,6 +1029,15 @@ s32 fn_800D971C(void) {
     return lbl_8056FEC0;
 }
 
+s32 fn_800D98EC(void) {
+    s32 fn_800D980C();
+    s32 fn_80213DF0();
+    if (fn_800D980C() == 0) {
+        return 0;
+    }
+    return fn_80213DF0() != 0;
+}
+
 s32 fn_800D9CAC(void) {
     extern s32 lbl_8056FEC8;
     return lbl_8056FEC8;
