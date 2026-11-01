@@ -384,6 +384,14 @@ void fn_800E75C4(void *arg0) {
     fn_800E74D4();
 }
 
+void fn_800EC5AC(void) {
+    M2C_UNK fn_800EC560(void);
+    M2C_UNK fn_800EE1A4(void);
+
+    fn_800EC560();
+    fn_800EE1A4();
+}
+
 void fn_800EE540(void) {
 
 }
