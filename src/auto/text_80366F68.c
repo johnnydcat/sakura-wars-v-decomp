@@ -21,6 +21,12 @@ void fn_803677D4(void) {
     fn_803677E0(lbl_805756A8, lbl_805756A8);
 }
 
+void *fn_80367B4C(void) {
+    extern u8 lbl_803D8840[720];
+
+    return &lbl_803D8840;
+}
+
 s32 fn_80367C70(s32 arg0) {
     extern M2C_UNK lbl_8056FAB8;
     if (arg0 != 0) {
