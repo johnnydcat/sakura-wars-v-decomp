@@ -3962,9 +3962,9 @@ M2C_UNK fn_8010EC98(s32 arg0, s32 arg1) {
 }
 #pragma dont_inline off
 
-void fn_8010ED04(s32 arg0) {
-    M2C_UNK fn_8010EB40(s32);
-    fn_8010EB40(arg0 - 0x34);
+void fn_8010ED04(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8010EB40(void *, s32);
+    fn_8010EB40((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_8010ED0C(s32 arg0) {
