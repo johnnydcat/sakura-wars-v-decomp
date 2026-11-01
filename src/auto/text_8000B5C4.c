@@ -2808,6 +2808,7 @@ void fn_8004B640(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x30) = (f32) lbl_8057144C;
 }
 
+#pragma dont_inline on
 void fn_8004B734(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_8004B64C(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
@@ -2817,6 +2818,7 @@ void fn_8004B734(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         fn_8004B64C(ptr, arg0, arg1, arg2);
     }
 }
+#pragma dont_inline off
 
 s32 fn_8004B794(void) {
     return 0x2BE;
