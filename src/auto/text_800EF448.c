@@ -80,3 +80,7 @@ void fn_80104220(void) {
 
 }
 
+void fn_80104224(void) {
+
+}
+
