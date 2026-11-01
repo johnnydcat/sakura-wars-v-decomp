@@ -648,6 +648,12 @@ void fn_80318E50(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
 }
 
+void *fn_80318E60(void) {
+    extern u8 lbl_804E73C0[720];
+
+    return &lbl_804E73C0;
+}
+
 s32 fn_80319230(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
