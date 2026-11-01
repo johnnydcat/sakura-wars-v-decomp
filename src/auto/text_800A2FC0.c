@@ -617,6 +617,18 @@ void fn_800BD5F4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x78) = 1;
 }
 
+void fn_800BD600(void *arg0) {
+    M2C_UNK fn_802C3350(s32, M2C_UNK);
+    s32 var_r31;
+
+    var_r31 = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = 3;
+    do {
+        fn_802C3350(var_r31, 0);
+        var_r31 += 1;
+    } while (var_r31 < 4);
+}
+
 void fn_800BDB50(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x80) = arg1;
 }
