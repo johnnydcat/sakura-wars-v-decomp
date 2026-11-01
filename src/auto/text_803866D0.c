@@ -1301,6 +1301,20 @@ void fn_803A219C(s16 *arg0, u32 arg1) {
     }
 }
 
+void fn_803A24F4(s32 arg0, u32 arg1) {
+    M2C_UNK fn_803A1CFC(s32, s32);
+    s32 p;
+    u32 i;
+
+    p = arg0;
+    for (i = 0; i < arg1; i++) {
+        fn_803A1CFC(p, 1);
+        fn_803A1CFC(p + 0x10, 1);
+        fn_803A1CFC(p + 0x20, 1);
+        p += 0x30;
+    }
+}
+
 void fn_803A27C0(void) {
     M2C_UNK fn_80388C88();
     fn_80388C88();
