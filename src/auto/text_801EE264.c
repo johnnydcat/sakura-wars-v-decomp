@@ -1,0 +1,2 @@
+/* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
+#include "common.h"
