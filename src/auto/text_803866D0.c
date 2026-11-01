@@ -498,6 +498,12 @@ void fn_8039BF98(void) {
     fn_8039B2D0(8);
 }
 
+void fn_8039BFA0(void) {
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+
+    fn_8039B2D0(8);
+}
+
 void *fn_8039C068(void) {
     extern u8 lbl_8056E4A0[720];
 
@@ -756,6 +762,12 @@ void fn_803A0C68(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
 }
 
+void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1) {
+    void fn_8039EBFC();
+
+    fn_8039EBFC(arg0, arg1, 0x10);
+}
+
 void fn_803A10FC(void) {
     M2C_UNK fn_80346B00();
     fn_80346B00();
@@ -776,6 +788,18 @@ void fn_803A1358(M2C_UNK arg0) {
 
 void fn_803A1454(void) {
 
+}
+
+void fn_803A15A0(M2C_UNK arg0, M2C_UNK arg1) {
+    void fn_8039EBFC();
+
+    fn_8039EBFC(arg0, arg1, 0x10);
+}
+
+void fn_803A15CC(M2C_UNK arg0, M2C_UNK arg1) {
+    void fn_8039EBFC();
+
+    fn_8039EBFC(arg0, arg1, 0x10);
 }
 
 void fn_803A15F8(void *arg0) {
