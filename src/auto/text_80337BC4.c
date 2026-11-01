@@ -34,6 +34,11 @@ void fn_80341670(void) {
     lbl_80570658 = 1;
 }
 
+void fn_80341680(void) {
+    extern s32 lbl_80570658;
+    lbl_80570658 = 0;
+}
+
 void fn_803427C0(void *arg0) {
     M2C_UNK fn_803421E0(s32);
     fn_803421E0(M2C_FIELD(arg0, s32 *, 4));
@@ -344,6 +349,11 @@ void fn_80360E14(void) {
 void fn_80360E18(void) {
     M2C_UNK fn_8039F234();
     fn_8039F234();
+}
+
+void fn_80360F2C(void) {
+    extern s32 lbl_80570980;
+    lbl_80570980 = 0;
 }
 
 void fn_803629CC(void) {
