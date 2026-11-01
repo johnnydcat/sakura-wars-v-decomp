@@ -140,6 +140,10 @@ void fn_8034D760(s32 arg0) {
     lbl_80570720 = arg0;
 }
 
+s32 OSGetPhysicalMem2Size(void) {
+    return *(s32 *)0x80003118;
+}
+
 void fn_803531A0(void) {
 
 }
