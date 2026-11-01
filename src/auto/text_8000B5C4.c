@@ -6,6 +6,14 @@ typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
 
+static inline f32 SwapF32p_8004747C(f32 *p) {
+    u32 u;
+    f32 v;
+    v = *p;
+    u = __lwbrx(&v, 0);
+    return *(f32 *)&u;
+}
+
 static inline f32 SwapF32_8004747C(f32 v) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
@@ -5348,52 +5356,18 @@ void fn_8004747C(void *arg0) {
     extern f32 lbl_805713C0;
     extern f32 lbl_805713C4;
     extern f32 lbl_805713C8;
-    void *data;
-    u32 u0; f32 v0;
-    u32 u4; f32 v4;
-    u32 u8; f32 v8;
-    u32 uC; f32 vC;
-    u32 u10; f32 v10;
-    u32 u14; f32 v14;
-    u32 u18; f32 v18;
-    u32 u4s; f32 v4s;
-    u32 u8s; f32 v8s;
-    u32 uCs; f32 vCs;
-    u32 u10s; f32 v10s;
-    u32 u14s; f32 v14s;
-    u32 u18s; f32 v18s;
     f32 res2, res1, res3;
     f32 sumA, sumB, sumC;
     f32 half, z;
+    void *data;
 
     data = M2C_FIELD(arg0, void **, 0x2C);
-    v0 = M2C_FIELD(data, f32 *, 0);
-    u0 = __lwbrx(&v0, 0);
-    v0 = *(f32 *)&u0;
-    M2C_FIELD(arg0, f32 *, 0x40) = lbl_805713C0 / v0;
-    v18 = M2C_FIELD(data, f32 *, 0x18);
-    u18 = __lwbrx(&v18, 0);
-    v18 = *(f32 *)&u18;
-    v14 = M2C_FIELD(data, f32 *, 0x14);
-    u14 = __lwbrx(&v14, 0);
-    v14 = *(f32 *)&u14;
-    res1 = lbl_805713C4 * fn_8039DF18(v14 - v18);
+    M2C_FIELD(arg0, f32 *, 0x40) = lbl_805713C0 / SwapF32_8004747C(M2C_FIELD(data, f32 *, 0));
+    res1 = lbl_805713C4 * fn_8039DF18(SwapF32_8004747C(M2C_FIELD(data, f32 *, 0x14)) - SwapF32_8004747C(M2C_FIELD(data, f32 *, 0x18)));
     data = M2C_FIELD(arg0, void **, 0x2C);
-    v10 = M2C_FIELD(data, f32 *, 0x10);
-    u10 = __lwbrx(&v10, 0);
-    v10 = *(f32 *)&u10;
-    vC = M2C_FIELD(data, f32 *, 0xC);
-    uC = __lwbrx(&vC, 0);
-    vC = *(f32 *)&uC;
-    res2 = lbl_805713C4 * fn_8039DF18(vC - v10);
+    res2 = lbl_805713C4 * fn_8039DF18(SwapF32_8004747C(M2C_FIELD(data, f32 *, 0xC)) - SwapF32_8004747C(M2C_FIELD(data, f32 *, 0x10)));
     data = M2C_FIELD(arg0, void **, 0x2C);
-    v8 = M2C_FIELD(data, f32 *, 0x8);
-    u8 = __lwbrx(&v8, 0);
-    v8 = *(f32 *)&u8;
-    v4 = M2C_FIELD(data, f32 *, 0x4);
-    u4 = __lwbrx(&v4, 0);
-    v4 = *(f32 *)&u4;
-    res3 = lbl_805713C4 * fn_8039DF18(v4 - v8);
+    res3 = lbl_805713C4 * fn_8039DF18(SwapF32_8004747C(M2C_FIELD(data, f32 *, 0x4)) - SwapF32_8004747C(M2C_FIELD(data, f32 *, 0x8)));
     half = lbl_805713C4;
     z = lbl_805713C8;
     M2C_FIELD(arg0, f32 *, 0x58) = res2;
@@ -5401,27 +5375,9 @@ void fn_8004747C(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x5C) = res1;
     M2C_FIELD(arg0, f32 *, 0x60) = z;
     data = M2C_FIELD(arg0, void **, 0x2C);
-    v18s = M2C_FIELD(data, f32 *, 0x18);
-    u18s = __lwbrx(&v18s, 0);
-    v18s = *(f32 *)&u18s;
-    v14s = M2C_FIELD(data, f32 *, 0x14);
-    u14s = __lwbrx(&v14s, 0);
-    v14s = *(f32 *)&u14s;
-    sumA = half * (v14s + v18s);
-    v10s = M2C_FIELD(data, f32 *, 0x10);
-    u10s = __lwbrx(&v10s, 0);
-    v10s = *(f32 *)&u10s;
-    vCs = M2C_FIELD(data, f32 *, 0xC);
-    uCs = __lwbrx(&vCs, 0);
-    vCs = *(f32 *)&uCs;
-    sumB = half * (vCs + v10s);
-    v8s = M2C_FIELD(data, f32 *, 0x8);
-    u8s = __lwbrx(&v8s, 0);
-    v8s = *(f32 *)&u8s;
-    v4s = M2C_FIELD(data, f32 *, 0x4);
-    u4s = __lwbrx(&v4s, 0);
-    v4s = *(f32 *)&u4s;
-    sumC = half * (v4s + v8s);
+    sumA = half * (SwapF32_8004747C(M2C_FIELD(data, f32 *, 0x14)) + SwapF32_8004747C(M2C_FIELD(data, f32 *, 0x18)));
+    sumB = half * (SwapF32_8004747C(M2C_FIELD(data, f32 *, 0xC)) + SwapF32_8004747C(M2C_FIELD(data, f32 *, 0x10)));
+    sumC = half * (SwapF32_8004747C(M2C_FIELD(data, f32 *, 0x4)) + SwapF32_8004747C(M2C_FIELD(data, f32 *, 0x8)));
     M2C_FIELD(arg0, f32 *, 0x48) = sumB;
     M2C_FIELD(arg0, f32 *, 0x4C) = sumA;
     M2C_FIELD(arg0, f32 *, 0x50) = z;
