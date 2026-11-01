@@ -1035,10 +1035,12 @@ void fn_800BF474(void) {
 
 }
 
+#pragma dont_inline on
 s32 fn_800BF478(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = arg1;
     return 1;
 }
+#pragma dont_inline off
 
 s32 fn_800BF544(void *arg0) {
     s32 temp_r3;
