@@ -605,6 +605,12 @@ void fn_801ACB44(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4DC) = 0;
 }
 
+void fn_801ACBC8(void *arg0) {
+    extern f32 lbl_80573600;
+    M2C_FIELD(arg0, f32 *, 0x4D0) = (f32) lbl_80573600;
+    M2C_FIELD(arg0, s32 *, 0x4CC) = 1;
+}
+
 void fn_801ADCD4(void) {
     M2C_UNK fn_801AB808();
     fn_801AB808();
