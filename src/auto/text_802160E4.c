@@ -954,6 +954,13 @@ s32 fn_8025493C(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x28)), s32 *, 0x5FC);
 }
 
+void fn_802551AC(s32 arg0) {
+    M2C_UNK fn_80252AF8();
+    M2C_UNK fn_80254F70(s32);
+    fn_80252AF8();
+    fn_80254F70(arg0 + 0x600);
+}
+
 s32 fn_802551E0(void) {
     return 0x2CEA0;
 }
