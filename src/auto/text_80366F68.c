@@ -713,6 +713,13 @@ void fn_8037CEA4(void) {
     fn_803519D0((s32) &lbl_80510680);
 }
 
+void fn_8037CEB0(void) {
+    extern u8 lbl_80510680[16];
+    M2C_UNK fn_80351AB0(s32);
+
+    fn_80351AB0((s32) &lbl_80510680);
+}
+
 void fn_8037CF54(s32 arg0) {
     extern s32 lbl_80570A88;
     lbl_80570A88 = arg0;
