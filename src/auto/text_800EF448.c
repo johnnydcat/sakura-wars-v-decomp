@@ -10174,9 +10174,9 @@ void fn_8013B8F4(s32 arg0) {
     fn_8013B80C(arg0 - 0x34);
 }
 
-void fn_8013B8FC(s32 arg0) {
-    M2C_UNK fn_8013B884(s32);
-    fn_8013B884(arg0 - 0x34);
+void fn_8013B8FC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8013B884(void *, s32);
+    fn_8013B884((void *)(arg0 - 0x34), arg1);
 }
 
 void *fn_8013BC1C(s32 arg0) {
