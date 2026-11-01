@@ -152,6 +152,13 @@ s32 fn_8036B8D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50);
 }
 
+s32 fn_8036C174(void *arg0, void *arg1) {
+    M2C_FIELD(arg1, void **, 0xBC) = arg0;
+    M2C_FIELD(arg1, void **, 0xC4) = (void *) M2C_FIELD(arg0, void **, 0xC0);
+    M2C_FIELD(arg0, void **, 0xC0) = arg1;
+    return 1;
+}
+
 void fn_8036C1D0(void) {
 
 }
