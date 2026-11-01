@@ -54,6 +54,10 @@ void fn_8036A16C(void) {
 
 }
 
+f32 fn_8036A1C8(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x44);
+}
+
 void fn_8036C1D0(void) {
 
 }
@@ -242,6 +246,10 @@ void fn_80379B4C(void *arg0, s32 arg1) {
 
 s32 fn_80379B54(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
+}
+
+s32 fn_80379B5C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x20);
 }
 
 s32 fn_80379B64(void *arg0) {
