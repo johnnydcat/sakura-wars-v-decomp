@@ -2155,6 +2155,16 @@ void fn_8002CD30(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
 }
 
+void fn_8002D35C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_8002D208(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x94);
+    if (ptr != NULL) {
+        fn_8002D208(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_8002D3BC(void) {
     return 0x66;
 }
