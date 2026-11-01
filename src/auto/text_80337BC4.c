@@ -1408,6 +1408,18 @@ void fn_8035F214(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     fn_80383BFC(arg0 + 0x40, arg2, arg3);
 }
 
+void fn_8035F27C(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_80382E3C(s32, s32, s32);
+    M2C_UNK fn_8039FE84(void *);
+    extern u8 lbl_804396A0[48];
+
+    if (arg1 == NULL) {
+        arg1 = lbl_804396A0;
+    }
+    fn_8039FE84(arg1);
+    fn_80382E3C(arg0 + 0x40, arg2, arg3);
+}
+
 void fn_8035F48C(s32 arg0) {
     M2C_UNK fn_8036C640(s32, s32);
     extern s32 lbl_805709F0;
