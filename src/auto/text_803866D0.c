@@ -336,6 +336,12 @@ void fn_8039AB58(void) {
     fn_8037D0E8(lbl_80570BB0, 0);
 }
 
+void *fn_8039ADC0(void) {
+    extern u8 lbl_8056E008[720];
+
+    return &lbl_8056E008;
+}
+
 s32 fn_8039AE3C(f32 farg0) {
     return (s32) farg0;
 }
