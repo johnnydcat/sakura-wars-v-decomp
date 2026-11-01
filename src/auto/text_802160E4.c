@@ -3002,6 +3002,15 @@ void fn_80287CB4(void) {
 
 }
 
+void fn_80287D44(s32 *arg0) {
+    extern s32 lbl_8048A570;
+
+    if (arg0 != NULL) {
+        *arg0 = 0;
+        lbl_8048A570 -= 1;
+    }
+}
+
 s32 fn_80287E18(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
@@ -3185,6 +3194,13 @@ void fn_80289D68(void) {
 void fn_80289D6C(void) {
     M2C_UNK fn_8023E780();
     fn_8023E780();
+}
+
+void fn_80289D98(void) {
+    M2C_UNK fn_8023E210();
+
+    fn_8023E210();
+    fn_80292FDC();
 }
 
 void fn_80289DBC(void) {
