@@ -191,6 +191,18 @@ void fn_8000D744(s32 arg0) {
     fn_8037D388(lbl_8056FCA8, arg0, 0);
 }
 
+#pragma dont_inline on
+s32 fn_8000D810(void *arg0) {
+    M2C_UNK fn_8037D388(s32, s32, s32);
+    extern s32 lbl_8056FCA8;
+
+    if (arg0 == NULL) {
+        return 0;
+    }
+    return fn_8037D388(lbl_8056FCA8, (s32) arg0, 0);
+}
+#pragma dont_inline off
+
 void fn_8000D82C(s32 arg0) {
     M2C_UNK fn_8037D388(s32, s32, s32);
     extern s32 lbl_8056FCA8;
