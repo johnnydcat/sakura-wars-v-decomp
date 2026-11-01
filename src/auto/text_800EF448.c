@@ -3083,6 +3083,17 @@ void fn_8012B6BC(s32 arg0) {
     fn_8012B5AC(arg0 - 0x34);
 }
 
+void fn_8012B6C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8012B734();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4D0);
+    if (temp_r3 != NULL) {
+        fn_8012B734(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 void fn_8012B8A0(s32 arg0) {
     M2C_UNK fn_801B3A84(s32, s32);
     M2C_UNK fn_801A47CC(s32);
