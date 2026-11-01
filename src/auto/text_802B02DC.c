@@ -50,6 +50,15 @@ void fn_802B1760(s32 arg0) {
     fn_802AFF90(arg0 - 0xC0);
 }
 
+void *fn_802B19A0(void *arg0, s32 arg1) {
+    void fn_8000D810(void);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810();
+    }
+    return arg0;
+}
+
 s32 fn_802B22F0(void) {
     return 0;
 }
