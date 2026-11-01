@@ -3015,11 +3015,11 @@ void fn_80287CB4(void) {
 }
 
 void fn_80287D44(s32 *arg0) {
-    extern s32 lbl_8048A570;
+    extern s32 lbl_8048A570[];
 
     if (arg0 != NULL) {
         *arg0 = 0;
-        lbl_8048A570 -= 1;
+        lbl_8048A570[0] -= 1;
     }
 }
 
