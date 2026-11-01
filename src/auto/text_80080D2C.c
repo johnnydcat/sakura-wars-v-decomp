@@ -1,6 +1,33 @@
 /* Functions from 0x80080D2C to 0x80081BB4, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80080EBC(void *arg0) {
+    M2C_UNK fn_80081260();
+    void *var_r31;
+
+    var_r31 = M2C_FIELD(arg0, void **, 0x94);
+    while (var_r31 != NULL) {
+        fn_80081260(var_r31);
+        var_r31 = M2C_FIELD(var_r31, void **, 0x2C);
+    }
+}
+
+void fn_8008101C(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
+    extern f32 lbl_80571938;
+
+    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+    M2C_FIELD(arg0, s32 *, 0) = arg2;
+    M2C_FIELD(arg0, f32 *, 4) = farg0;
+    M2C_FIELD(arg0, f32 *, 8) = farg1;
+    M2C_FIELD(arg0, f32 *, 0xC) = farg2;
+    M2C_FIELD(arg0, f32 *, 0x10) = farg3;
+    M2C_FIELD(arg0, f32 *, 0x14) = farg4;
+    M2C_FIELD(arg0, f32 *, 0x1C) = lbl_80571938;
+    M2C_FIELD(arg0, f32 *, 0x20) = lbl_80571938;
+    M2C_FIELD(arg0, f32 *, 0x18) = lbl_80571938;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+}
+
 s32 fn_80081054(s32 arg0, s32 arg1) {
     M2C_UNK fn_8000D810(s32);
     M2C_UNK fn_80081260();
