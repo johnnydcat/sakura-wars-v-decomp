@@ -1,6 +1,10 @@
 /* Functions from 0x802B8A64 to 0x80325100, found by decomp-toolkit. */
 #include "common.h"
 
+s32 fn_802B8B90(void *arg0, u32 arg1) {
+    return M2C_FIELD(arg0, s32 *, 8) + ((arg1 % M2C_FIELD(arg0, u32 *, 4)) * 8);
+}
+
 s32 fn_802B8EF0(void) {
     return 0;
 }
