@@ -608,6 +608,13 @@ s32 fn_8001745C(void) {
     return lbl_8056FD44;
 }
 
+void fn_800174CC(void) {
+    extern void *lbl_8056FD50;
+    if ((void *) lbl_8056FD50 != NULL) {
+        M2C_FIELD(lbl_8056FD50, s32 *, 0x3C) = 1;
+    }
+}
+
 void fn_800177A8(void) {
 
 }
