@@ -6,6 +6,11 @@ s32 IPCGetBufferHi(void) {
     return lbl_80570628;
 }
 
+s32 IPCGetBufferLo(void) {
+    extern s32 lbl_80570624;
+    return lbl_80570624;
+}
+
 void IPCSetBufferLo(s32 arg0) {
     extern s32 lbl_80570624;
     lbl_80570624 = arg0;
