@@ -100,6 +100,11 @@ s32 fn_80355030(void) {
     return IpcBufferHi_80570788;
 }
 
+s32 fn_80355040(void) {
+    extern s32 IpcBufferLo_8056F958;
+    return IpcBufferLo_8056F958;
+}
+
 void __OSDefaultResetCallback(void) {
 
 }
