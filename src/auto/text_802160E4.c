@@ -1174,6 +1174,12 @@ s32 fn_80274DEC(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x2024), s32 *, 0x20);
 }
 
+s32 fn_80275074(void) {
+    M2C_UNK fn_80259EE4();
+    fn_80259EE4();
+    return 0;
+}
+
 s32 fn_8027981C(void) {
     return 0;
 }
