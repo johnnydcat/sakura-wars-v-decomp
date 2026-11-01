@@ -214,6 +214,10 @@ void fn_80319610(void) {
 
 }
 
+s32 fn_80319670(void) {
+    return 0;
+}
+
 void fn_80319D60(void) {
 
 }
