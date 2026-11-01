@@ -278,6 +278,13 @@ void fn_8035B380(s32 *arg0, s32 *arg1) {
     *arg1 = lbl_80570874;
 }
 
+void fn_8035B3A0(s32 *arg0, s32 *arg1) {
+    extern s32 lbl_8057087C;
+    extern s32 lbl_80570870;
+    *arg0 = lbl_8057087C;
+    *arg1 = lbl_80570870;
+}
+
 s32 fn_8035B3E0(void) {
     extern s32 lbl_805708A4;
     return lbl_805708A4;
