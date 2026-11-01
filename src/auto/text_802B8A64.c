@@ -31,3 +31,8 @@ void fn_802C1A50(void) {
     fn_802D0020();
 }
 
+void fn_802C6C00(void) {
+    M2C_UNK fn_802CF090();
+    fn_802CF090();
+}
+
