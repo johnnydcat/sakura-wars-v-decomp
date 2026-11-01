@@ -147,6 +147,16 @@ void fn_802AB7A0(s32 arg0) {
     fn_802A8E50(arg0 - 0xB4);
 }
 
+s32 fn_802ABA30(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_802A9170(s32);
+    s32 fn_802A9200(s32, s32, s32, s32, s32);
+    if (fn_802A9200(arg0 + 0x110, arg3, arg1, arg2, arg1) == 0) {
+        fn_802A9170(arg0 + 0x110);
+        return 0;
+    }
+    return 1;
+}
+
 s32 fn_802ABDE0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xE28) != 0;
 }
