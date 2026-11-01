@@ -361,6 +361,10 @@ s32 fn_80318250(void) {
     return 1;
 }
 
+u8 fn_80318260(s32 arg0, s32 arg1) {
+    return M2C_FIELD((arg0 + arg1), u8 *, 4);
+}
+
 void fn_80318270(void) {
 
 }
