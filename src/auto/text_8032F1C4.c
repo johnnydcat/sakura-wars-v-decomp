@@ -19,6 +19,10 @@ void fn_80333FE0(void) {
     strlen();
 }
 
+s32 fn_80335360(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x54);
+}
+
 void fn_80336990(void) {
     M2C_UNK fn_80220694();
     fn_80220694();
