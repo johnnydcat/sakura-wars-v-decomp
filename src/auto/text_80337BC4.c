@@ -1,6 +1,14 @@
 /* Functions from 0x80337BC4 to 0x80365A94, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80337E70(void) {
+    extern s32 lbl_804E749C[8];
+    extern s32 lbl_804E7AE0[8];
+
+    lbl_804E749C[0] = 0;
+    lbl_804E7AE0[0] = 0;
+}
+
 void fn_80337E90(s32 arg0) {
     extern s32 lbl_804E7498[];
     lbl_804E7498[0] = arg0;
