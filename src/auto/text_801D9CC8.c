@@ -5,6 +5,14 @@ void fn_801D9D40(s32 *arg0) {
     *arg0 = 0;
 }
 
+void fn_801D9E48(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    M2C_FIELD(arg0, s32 *, 0xCC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000);
+}
+
 void fn_801DB300(void) {
 
 }
