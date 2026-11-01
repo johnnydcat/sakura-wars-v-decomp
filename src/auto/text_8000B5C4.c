@@ -142,3 +142,8 @@ void fn_80025660(void) {
 
 }
 
+void fn_800273A4(void) {
+    M2C_UNK fn_80026BF8();
+    fn_80026BF8();
+}
+
