@@ -185,10 +185,12 @@ void EnableMetroTRKInterrupts(void) {
     fn_802257E8();
 }
 
+#pragma dont_inline on
 void fn_80225588(void) {
     M2C_UNK OSResetSystem(M2C_UNK, M2C_UNK, M2C_UNK);
     OSResetSystem(0, 0, 0);
 }
+#pragma dont_inline off
 
 void TRKUARTInterruptHandler(void) {
 
@@ -276,6 +278,28 @@ s32 fn_80226928(void *arg0, u32 arg1) {
 s32 fn_80227004(void) {
     extern s32 lbl_805700D4;
     return lbl_805700D4;
+}
+
+s32 fn_80227104(void) {
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
+    extern s32 lbl_805700D0;
+    s32 sp8;
+    s32 sp14;
+    u8 spC;
+    u8 sp10;
+    s32 temp_r6;
+
+    fn_8022502C(&sp8, 0, 0x40);
+    temp_r6 = lbl_805700D0 + 1;
+    spC = 0x80;
+    sp8 = 0x40;
+    sp10 = 0;
+    sp14 = temp_r6;
+    lbl_805700D0 = temp_r6 + 1;
+    fn_80225864(&sp8, 0x40, 0, temp_r6);
+    fn_80225588();
+    return 0;
 }
 
 M2C_UNK TRKTargetSetStopped(s32 arg0) {
