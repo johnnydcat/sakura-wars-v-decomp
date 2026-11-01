@@ -253,6 +253,10 @@ void fn_80058C44(void) {
     fn_80058C48();
 }
 
+s32 fn_8005A31C(void) {
+    return 1;
+}
+
 void fn_8005F8B8(void) {
 
 }
