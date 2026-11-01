@@ -290,6 +290,15 @@ void fn_8029E550(s32 arg0) {
     fn_8029CE00(arg0 + 8);
 }
 
+void *fn_8029E560(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810(arg0);
+    }
+    return arg0;
+}
+
 s32 fn_8029E6A0(void *arg0, s32 arg1, s32 arg2) {
     u32 temp_r0;
     u32 temp_r4;
