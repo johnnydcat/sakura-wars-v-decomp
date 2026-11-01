@@ -454,6 +454,13 @@ s32 fn_803738AC(void) {
     return 0;
 }
 
+void fn_80373900(void) {
+    extern void *lbl_80570A28;
+    if ((void *) lbl_80570A28 != NULL) {
+        M2C_FIELD(lbl_80570A28, s32 *, 0x30) = 1;
+    }
+}
+
 s32 fn_803740B8(void) {
     return 0;
 }
