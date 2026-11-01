@@ -221,6 +221,18 @@ s32 fn_801E6A6C(s32 arg0) {
     return arg0 + 0x45C;
 }
 
+s32 fn_801E6A74(void *arg0) {
+    s32 fn_801EECE8(void *);
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0xB0);
+    if ((temp_r4 == NULL) || !(M2C_FIELD(temp_r4, s32 *, 4) & 0x20000000)) {
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x468) = (s32) ((fn_801EECE8(temp_r4) / 100) - 1);
+    return 1;
+}
+
 s32 fn_801E6AE8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x51C);
 }
