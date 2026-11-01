@@ -241,6 +241,11 @@ void fn_8036ECA4(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x50) = farg1;
 }
 
+void fn_8036ECB0(void *arg0, f32 *arg1, f32 *arg2) {
+    *arg1 = M2C_FIELD(arg0, f32 *, 0x4C);
+    *arg2 = M2C_FIELD(arg0, f32 *, 0x50);
+}
+
 void fn_8036ECC4(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x70) = farg0;
     M2C_FIELD(arg0, f32 *, 0x74) = farg1;
