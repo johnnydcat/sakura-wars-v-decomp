@@ -294,6 +294,18 @@ void fn_8022CC38(void) {
     DCInvalidateRange();
 }
 
+#pragma dont_inline on
+M2C_UNK fn_8022CC3C(void) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    M2C_UNK fn_8022CC64();
+
+    fn_802371E4();
+    fn_8022CC64();
+    fn_802371E8();
+}
+#pragma dont_inline off
+
 void fn_8022CD34(s32 arg0, s32 arg1) {
     M2C_UNK fn_80237FF8(s32);
     fn_80237FF8(arg1);
