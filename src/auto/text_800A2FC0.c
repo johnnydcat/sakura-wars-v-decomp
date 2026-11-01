@@ -1214,6 +1214,12 @@ void *fn_800D88EC(void) {
     return &lbl_803BA4C0;
 }
 
+s32 fn_800D8970(void) {
+    extern s32 lbl_8056FEB8;
+
+    return M2C_FIELD(lbl_8056FEB8, s32 *, 4) & 0x80000000;
+}
+
 s32 fn_800D89B8(void) {
     extern s32 lbl_8056FEB8;
     return lbl_8056FEB8;
