@@ -2432,6 +2432,15 @@ s32 fn_8012E640(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0x1C) + 0x4CC;
 }
 
+s32 fn_8012FEDC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801C8284();
+
+    if (arg1 == 0xA) {
+        return 1;
+    }
+    return fn_801C8284();
+}
+
 void fn_8013006C(s32 arg0) {
     M2C_UNK fn_8012FF88(s32);
     fn_8012FF88(arg0 - 0x34);
