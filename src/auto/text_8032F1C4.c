@@ -256,3 +256,7 @@ void fn_803369A0(void) {
     fn_80220720();
 }
 
+s32 fn_80337B00(void *arg0, s32 arg1, s32 arg2) {
+    return arg2 == (M2C_FIELD(arg0, s32 *, 0x58) & arg1);
+}
+
