@@ -27,6 +27,13 @@ void *fn_80077424(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80077FA8(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
+        return M2C_FIELD(arg0, s32 *, 0x48);
+    }
+    return 0;
+}
+
 void fn_80078818(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
 }
