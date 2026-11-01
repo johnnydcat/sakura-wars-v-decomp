@@ -2965,6 +2965,15 @@ s32 fn_8013FFB8(void) {
     return 0;
 }
 
+s32 fn_80140254(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801C8110();
+
+    if (arg1 == 0xA) {
+        return 1;
+    }
+    return fn_801C8110();
+}
+
 void fn_80140764(s32 arg0) {
     M2C_UNK fn_80140680(s32);
     fn_80140680(arg0 - 0x34);
