@@ -130,6 +130,12 @@ void TRKDestructEvent(void *arg0) {
     fn_802268D8(M2C_FIELD(arg0, s32 *, 8));
 }
 
+s32 TRKTerminateNub(void) {
+    M2C_UNK fn_80225DF0();
+    fn_80225DF0();
+    return 0;
+}
+
 s32 TRKInitializeSerialHandler(void) {
     return 0;
 }
