@@ -1724,6 +1724,17 @@ void fn_80106E88(s32 arg0) {
     fn_80106DF0(arg0 - 0x34);
 }
 
+void fn_80106E90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80106F00();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4D0);
+    if (temp_r3 != NULL) {
+        fn_80106F00(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 extern u8 lbl_803FB0B0[];
 void *fn_80107164(void *arg0) {
     M2C_UNK fn_801963BC();
