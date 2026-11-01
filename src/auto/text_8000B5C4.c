@@ -845,6 +845,17 @@ s32 fn_80022298(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
 
+void fn_800222A0(void *arg0, s32 arg1, s32 arg2) {
+    s32 temp_r3;
+
+    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
+        temp_r3 = M2C_FIELD(arg0, s32 *, 0xC);
+        if (temp_r3 != 0) {
+            M2C_FIELD((temp_r3 + (arg1 * 4)), s32 *, 0x4C) = arg2;
+        }
+    }
+}
+
 void fn_80022964(void) {
     extern s32 lbl_8056FDB8;
     lbl_8056FDB8 = 0;
