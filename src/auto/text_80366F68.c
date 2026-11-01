@@ -5,8 +5,8 @@ void *fn_80366F68(void *arg0) {
     M2C_UNK fn_80366FC0(void *);
     extern u8 lbl_80438B08[16];
 
-    M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_80438B08;
