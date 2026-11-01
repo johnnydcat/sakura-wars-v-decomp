@@ -245,6 +245,10 @@ s32 fn_80381DFC(void) {
     return 0;
 }
 
+s32 fn_803820EC(void) {
+    return 0;
+}
+
 void fn_80382550(void) {
 
 }
