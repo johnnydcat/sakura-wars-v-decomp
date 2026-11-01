@@ -26,6 +26,14 @@ void fn_803880F4(void *arg0, s32 arg1) {
     void fn_8039EBFC();
     fn_8039EBFC((s8 *) arg0 + 0x30, arg1, 0x10);
 }
+
+#pragma dont_inline on
+void fn_80388214(s32 arg0, void *arg1) {
+    void fn_8039EBFC();
+    fn_8039EBFC(arg0, (s8 *) arg1 + 0x30, 0x10);
+}
+#pragma dont_inline off
+
 #pragma dont_inline off
 
 f32 fn_80388270(void *arg0) {
