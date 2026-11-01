@@ -1,6 +1,13 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    u8 unk00[4];
+    u32 unk04;
+    u8 unk08[0x44];
+    s32 unk4C;
+} Obj50E50;
+
 void fn_8014B3A8(s32 arg0) {
     M2C_UNK fn_8014B2C0(s32);
     fn_8014B2C0(arg0 - 0x34);
@@ -140,17 +147,19 @@ void *fn_8014F2FC(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80150E50(void *arg0) {
+s32 fn_80150E50(void *arg0) {
+    s32 fn_8014B7F0(void *);
+
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return;
+        return (s32) arg0;
     }
     if (M2C_FIELD(arg0, s32 *, 0x4C) == 3) {
-        return;
+        return (s32) arg0;
     }
     if (M2C_FIELD(arg0, s32 *, 0x4C) == 1) {
-        return;
+        return (s32) arg0;
     }
-    fn_8014B7F0(arg0);
+    return fn_8014B7F0(arg0);
 }
 
 void fn_801515D4(void *arg0) {
