@@ -56,12 +56,12 @@ s32 fn_8008D6FC(void *arg0) {
 #pragma dont_inline off
 
 void fn_8008D78C(void *arg0) {
-    void fn_8008D3E8(void);
+    void fn_8008D3E8(void *);
     void fn_8008D310(void *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
-    fn_8008D3E8();
+    fn_8008D3E8(arg0);
     fn_8008D310(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
