@@ -2183,7 +2183,7 @@ f32 fn_80045774(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
     obj = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(obj, u32 *, 0x18);
-    type = (((raw >> 8) & 0xFF00) | (raw >> 24)) | (((raw << 8) & 0xFF0000) | (raw << 24));
+    type = ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw >> 24) | (raw << 24);
     diff = farg1 - farg0;
     switch (type) {
     case 0:
@@ -2887,6 +2887,12 @@ void fn_80060048(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_800600A8(void) {
     return 0x12F;
+}
+
+void fn_80060220(void *arg0, u32 arg1, f32 farg0) {
+    if (arg1 < 4U) {
+        M2C_FIELD((s8 *) arg0 + arg1 * 4, f32 *, 0x30) += farg0;
+    }
 }
 
 void fn_80060240(void *arg0) {
