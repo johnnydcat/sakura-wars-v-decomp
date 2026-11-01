@@ -257,6 +257,20 @@ s32 fn_8036B788(void *arg0) {
     return 0;
 }
 
+s32 fn_8036B7C0(void *arg0) {
+    M2C_UNK fn_8036BAF8(void *, s32, s32, s32);
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x40);
+    if (temp_r4 == NULL) {
+        return 0;
+    }
+    if (M2C_FIELD(temp_r4, s32 *, 0x90) != 0) {
+        return fn_8036BAF8(arg0, 0, 0, 0);
+    }
+    return 0;
+}
+
 s32 fn_8036B7F8(void *arg0) {
     M2C_UNK fn_8036BBC0(void *, s32, s32, s32);
     void *temp_r4;
