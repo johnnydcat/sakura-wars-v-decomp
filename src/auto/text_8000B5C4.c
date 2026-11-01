@@ -1525,6 +1525,14 @@ s32 fn_8002AB0C(void) {
     return 0x26F;
 }
 
+void fn_8002AC60(void *arg0) {
+    extern const f32 lbl_80571098;
+    M2C_FIELD(arg0, f32 *, 0x30) = (f32) lbl_80571098;
+    M2C_FIELD(arg0, f32 *, 0x34) = (f32) lbl_80571098;
+    M2C_FIELD(arg0, f32 *, 0x38) = (f32) lbl_80571098;
+    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) lbl_80571098;
+}
+
 void fn_8002AD18(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_8002AC78(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
