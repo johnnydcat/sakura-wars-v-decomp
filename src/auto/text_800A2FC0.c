@@ -21,3 +21,7 @@ void fn_800B7358(void) {
 
 }
 
+void fn_800BD298(void) {
+
+}
+
