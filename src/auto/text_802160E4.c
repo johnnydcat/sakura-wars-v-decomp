@@ -997,6 +997,18 @@ void fn_80241898(void) {
     fn_80244D04(lbl_803CDBF8);
 }
 
+s32 fn_80241950(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80244C90();
+    M2C_UNK fn_80244CD8();
+    M2C_UNK fn_802419A0(s32, s32);
+    s32 temp_r31;
+
+    fn_80244C90();
+    temp_r31 = fn_802419A0(arg0, arg1);
+    fn_80244CD8();
+    return temp_r31;
+}
+
 void fn_802426B8(void) {
     void fn_80244D04(void *);
     extern u8 lbl_803CDD58[552];
