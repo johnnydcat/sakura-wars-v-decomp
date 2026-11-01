@@ -642,6 +642,12 @@ void fn_80175D94(s32 arg0) {
     fn_80175D04(arg0 - 0x48);
 }
 
+void fn_80175D9C(s32 arg0) {
+    M2C_UNK fn_80175D04(s32);
+
+    fn_80175D04(arg0 - 0x104);
+}
+
 s32 fn_80175DA4(s32 arg0, s32 arg1) {
     s32 fn_8037771C();
     f32 fn_80377B68(s32, s32, M2C_UNK);
