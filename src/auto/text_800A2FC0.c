@@ -1329,7 +1329,7 @@ void fn_800DB120(void *arg0) {
 }
 
 s32 fn_800DB4EC(void *arg0) {
-    return (M2C_FIELD(arg0, s32 *, 4) & 0x80000000) == 0;
+    return !(M2C_FIELD(arg0, s32 *, 4) & 0x80000000);
 }
 
 #pragma dont_inline on
