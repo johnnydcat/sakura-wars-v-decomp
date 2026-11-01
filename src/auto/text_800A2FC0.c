@@ -46,6 +46,15 @@ s32 fn_800A6B60(void) {
     return lbl_8056FE38;
 }
 
+s32 fn_800A8DE0(s32 arg0) {
+    extern s32 lbl_8056FE48;
+    s32 temp_r3;
+
+    temp_r3 = lbl_8056FE48;
+    lbl_8056FE48 = arg0;
+    return temp_r3;
+}
+
 void fn_800AEBF8(s32 arg0) {
     M2C_UNK fn_800B6C20(s32);
     fn_800B6C20(arg0 + 0x54);
