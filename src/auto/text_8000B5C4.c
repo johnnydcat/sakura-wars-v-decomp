@@ -1812,6 +1812,23 @@ void fn_80052010(void) {
     fn_800513B0();
 }
 
+void *fn_80053884(void *arg0) {
+    void *temp_r4;
+    void *temp_r5;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x3C);
+    if (temp_r4 != NULL) {
+        temp_r5 = M2C_FIELD(temp_r4, void **, 0x58);
+        if (temp_r5 != NULL) {
+            M2C_FIELD(arg0, void **, 0x3C) = temp_r5;
+            M2C_FIELD(temp_r5, s32 *, 0x54) = 0;
+        } else {
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        }
+    }
+    return temp_r4;
+}
+
 f32 fn_80053ED4(f32 farg0, f32 farg1, f32 farg2) {
     if (farg0 < farg1) {
         return farg1;
