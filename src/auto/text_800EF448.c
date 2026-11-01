@@ -5294,9 +5294,9 @@ void fn_8012DDE0(s32 arg0) {
     fn_8012DCEC(arg0 - 0x34);
 }
 
-void fn_8012DDE8(s32 arg0) {
-    M2C_UNK fn_8012DD5C(s32);
-    fn_8012DD5C(arg0 - 0x34);
+void fn_8012DDE8(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8012DD5C(s32, s32);
+    fn_8012DD5C(arg0 - 0x34, arg1);
 }
 
 void *fn_8012E008(s32 arg0) {
