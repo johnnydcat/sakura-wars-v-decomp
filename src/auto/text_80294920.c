@@ -124,6 +124,15 @@ void fn_80299F20(void *arg0) {
     fn_802A6B00(M2C_FIELD(arg0, s32 *, 8));
 }
 
+void *fn_80299F70(void *arg0, s32 arg1) {
+    void fn_8000D810(void);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810();
+    }
+    return arg0;
+}
+
 M2C_UNK *fn_80299FB0(void) {
     extern M2C_UNK lbl_80570178;
     return &lbl_80570178;
