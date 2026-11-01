@@ -628,6 +628,11 @@ void fn_80238664(void) {
     fn_8023ACD8();
 }
 
+void fn_8023A4BC(void) {
+    extern s32 lbl_80454BF8[];
+    lbl_80454BF8[0] = lbl_80454BF8[0] - 1;
+}
+
 void fn_8023A8B8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
 }
