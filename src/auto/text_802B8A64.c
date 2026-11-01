@@ -1194,9 +1194,9 @@ void fn_8031B6E0(void) {
 
 void fn_8031B6F0(s32 arg0) {
     M2C_UNK fn_803427D0(s32, s32);
-    extern s32 lbl_80422F5C;
+    extern u8 lbl_80422F5C[];
 
-    fn_803427D0(lbl_80422F5C, arg0);
+    fn_803427D0(*(s32 *) lbl_80422F5C, arg0);
 }
 
 void fn_8031B910(void) {
