@@ -3219,6 +3219,12 @@ void *fn_80132B48(s32 arg0) {
     return temp_r3;
 }
 
+s32 fn_80133628(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
+    fn_8037EDD0(arg1, arg0 + 0x4CC, 4);
+    return 4;
+}
+
 void fn_80133B64(s32 arg0) {
     M2C_UNK fn_80133A10(s32);
     fn_80133A10(arg0 - 0x34);
