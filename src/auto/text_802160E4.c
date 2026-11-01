@@ -93,6 +93,10 @@ void fn_8022CC38(void) {
     DCInvalidateRange();
 }
 
+void fn_8022E5E8(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x34) = arg1;
+}
+
 void fn_8022FCBC(void) {
 
 }
