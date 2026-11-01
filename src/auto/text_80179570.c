@@ -11,3 +11,13 @@ void fn_80179578(s32 arg0) {
     fn_80178FB4(arg0 - 0x2C0);
 }
 
+void fn_8017A200(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x2D4) = 0;
+}
+
+void *fn_8017A20C(void) {
+    extern u8 lbl_80403E70[720];
+
+    return &lbl_80403E70;
+}
+
