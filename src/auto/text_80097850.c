@@ -20,6 +20,24 @@ s32 fn_80097D30(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
 
+void fn_80097E80(u32 *arg0) {
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), u32 *, 4) & 0x80000000) {
+        arg0[1] = arg0[1] | 0x80000000;
+    } else {
+        arg0[1] = arg0[1] & 0x7FFFFFFF;
+    }
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), u32 *, 4) & 0x20000000) {
+        arg0[1] = arg0[1] | 0x20000000;
+    } else {
+        arg0[1] = arg0[1] & 0xDFFFFFFF;
+    }
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), u32 *, 4) & 0x40000000) {
+        arg0[1] = arg0[1] | 0x40000000;
+        return;
+    }
+    arg0[1] = arg0[1] & 0xBFFFFFFF;
+}
+
 s32 fn_80097F08(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1C);
 }
