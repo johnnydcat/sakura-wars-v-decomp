@@ -136,6 +136,14 @@ s32 TRKTerminateNub(void) {
     return 0;
 }
 
+void TRKGetInput(void) {
+    s32 fn_80225CB0();
+    M2C_UNK fn_80225DA8();
+    if (fn_80225CB0() != -1) {
+        fn_80225DA8();
+    }
+}
+
 s32 TRKInitializeSerialHandler(void) {
     return 0;
 }
