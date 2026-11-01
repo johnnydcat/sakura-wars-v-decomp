@@ -1476,6 +1476,7 @@ s32 fn_80028C18(void) {
     return 0x1C2;
 }
 
+#pragma dont_inline on
 void fn_80028D60(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80028CB8(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
