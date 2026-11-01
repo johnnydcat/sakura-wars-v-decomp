@@ -861,10 +861,12 @@ void fn_802371E8(void) {
 void fn_80237F68(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern s32 lbl_80454AC8[];
+    s32 *p;
 
-    memset(lbl_80454AC8 + 2, 0, 0x100);
-    lbl_80454AC8[0] = 0;
-    lbl_80454AC8[1] = 0;
+    p = lbl_80454AC8;
+    memset(p + 2, 0, 0x100);
+    p[0] = 0;
+    p[1] = 0;
 }
 
 void fn_80238448(s32 *arg0, s32 *arg1) {
@@ -1137,6 +1139,16 @@ void fn_80241F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     fn_80244C90();
     fn_80241FF0(arg0, arg1, arg2, arg3);
+    fn_80244CD8();
+}
+
+void fn_80242124(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80244C90();
+    M2C_UNK fn_80244CD8();
+    M2C_UNK fn_8024217C(void *, s32, s32);
+
+    fn_80244C90();
+    fn_8024217C(arg0, arg1, arg2);
     fn_80244CD8();
 }
 
