@@ -23,6 +23,10 @@ void fn_80298940(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x1D) = arg1;
 }
 
+void fn_80298950(s32 arg0, s32 arg1, f32 farg0) {
+    M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x40) = farg0;
+}
+
 void fn_80299B90(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
