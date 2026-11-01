@@ -912,6 +912,14 @@ s32 fn_800C136C(void) {
     return lbl_8056FE90;
 }
 
+void fn_800C14B0(void *arg0, f32 farg0) {
+    M2C_UNK fn_8001A7F8(s32, f32);
+    s32 fn_800C15BC();
+    if ((M2C_FIELD(arg0, s32 *, 4) & 0x20000000) || (fn_800C15BC() != 0)) {
+        fn_8001A7F8(M2C_FIELD(arg0, s32 *, 0x1C), farg0);
+    }
+}
+
 void *fn_800C2D74(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
