@@ -204,3 +204,7 @@ void fn_80058C44(void) {
     fn_80058C48();
 }
 
+void fn_8005F8B8(void) {
+
+}
+
