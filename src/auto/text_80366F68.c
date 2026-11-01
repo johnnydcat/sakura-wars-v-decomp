@@ -668,6 +668,17 @@ void fn_8036F910(void) {
     fn_803907A8();
 }
 
+void *fn_8036FBC0(void *arg0) {
+    M2C_UNK fn_8036FAFC(void *, void *);
+    M2C_UNK fn_8035F2E4();
+    extern u8 lbl_80439300[];
+
+    fn_8035F2E4();
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439300;
+    fn_8036FAFC(arg0, lbl_80439300);
+    return arg0;
+}
+
 void fn_8036FCF8(void) {
 
 }
