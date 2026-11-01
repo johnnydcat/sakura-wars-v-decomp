@@ -1,2 +1,7 @@
 /* Functions from 0x8032F1C4 to 0x80337B20, found by decomp-toolkit. */
 #include "common.h"
+
+void fn_80333FD0(void) {
+    M2C_UNK vsnprintf();
+    vsnprintf();
+}
