@@ -482,16 +482,14 @@ u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 #pragma dont_inline off
 
-s32 fn_80396F34(void *arg0, u16 arg1, f32 farg0) {
+s32 fn_80396F34(void *arg0, u32 arg1, f32 farg0) {
     void *p;
     f32 lo;
     f32 hi;
     f32 t;
     f32 a;
-    s32 idx;
 
-    idx = fn_80396DC8((u16 *) M2C_FIELD(arg0, s32 *, 8), 0, M2C_FIELD(arg0, s32 *, 4), arg1);
-    p = (void *) (M2C_FIELD(arg0, s32 *, 0xC) + idx * 16);
+    p = (void *) (M2C_FIELD(arg0, s32 *, 0xC) + fn_80396DC8((u16 *) M2C_FIELD(arg0, s32 *, 8), 0, M2C_FIELD(arg0, s32 *, 4), (u16) arg1) * 16);
     if (M2C_FIELD(p, u16 *, 0) == 1) {
         return M2C_FIELD(p, s32 *, 4);
     }
