@@ -161,6 +161,13 @@ void fn_801E6188(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x518) = arg1;
 }
 
+#pragma dont_inline on
+s32 fn_801E6190(void *arg0) {
+    M2C_UNK fn_801E9438(void *, s32);
+    return fn_801E9438(arg0, 0);
+}
+#pragma dont_inline off
+
 s32 fn_801E6198(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x500) - 0x12) == 0;
 }
