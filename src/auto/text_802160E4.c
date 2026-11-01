@@ -63,3 +63,7 @@ void fn_8022CC38(void) {
     DCInvalidateRange();
 }
 
+void fn_8022FCBC(void) {
+
+}
+
