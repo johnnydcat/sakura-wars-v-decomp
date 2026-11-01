@@ -32,6 +32,52 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
     return 1;
 }
 
+void fn_80219880(u8 *dec, s32 new_length) {
+    char c;
+    u8 *p;
+    s32 carry;
+
+    if (new_length < 0) {
+return_zero:
+        *(s16 *)(dec + 2) = 0;
+        dec[4] = 1;
+        dec[5] = '0';
+        return;
+    }
+    if (new_length >= dec[4]) {
+        return;
+    }
+    p = dec + 5 + new_length + 1;
+    c = *--p - '0';
+    if (c == 5) {
+        char *q = (char *)dec + 5 + dec[4];
+        while (--q > (char *)p && *q == '0');
+        carry = (q == (char *)p) ? p[-1] & 1 : 1;
+    } else {
+        carry = (c > 5);
+    }
+    while (new_length != 0) {
+        c = *--p - '0' + carry;
+        if ((carry = (c > 9)) != 0 || c == 0) {
+            --new_length;
+        } else {
+            *p = c + '0';
+            break;
+        }
+    }
+    if (carry != 0) {
+        *(s16 *)(dec + 2) += 1;
+        dec[4] = 1;
+        dec[5] = '1';
+        return;
+    }
+    if (new_length == 0) {
+        goto return_zero;
+    }
+    dec[4] = new_length;
+}
+#pragma optimize_for_size reset
+
 s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r4;
     u8 temp_r5;
@@ -3129,6 +3175,30 @@ void fn_802805BC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1390) = arg1;
 }
 
+s32 fn_8028072C(void **arg0) {
+    register s32 var_r3;
+    s32 var_r31;
+    void *temp_r4;
+    void **var_r30;
+
+    var_r31 = 0;
+    var_r30 = arg0;
+    var_r3 = 0;
+loop_1:
+    temp_r4 = *var_r30;
+    if (temp_r4 != NULL) {
+        var_r3 = (*(s32 (**)(s32, s32, s32, s32))((char *)(temp_r4) + 4))(0, 0, 0, 0);
+        if (var_r3 == 0) {
+            var_r30 += 4;
+            ++var_r31;
+            if (var_r31 < 0xF) {
+                goto loop_1;
+            }
+        }
+    }
+    return var_r3;
+}
+
 void fn_80280CB0(void) {
 
 }
@@ -4185,6 +4255,7 @@ void *fn_80289DC0(void) {
 
 #pragma opt_prologue on
 #pragma optimization_level 3
+#pragma use_lmw_stmw on
 s32 fn_8028A230(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_80289F34(s32, s32, s32, s32, s32);
     s32 fn_80291BC8();
@@ -4201,7 +4272,9 @@ s32 fn_8028A230(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80291C14();
     return temp_r31;
 }
+#pragma use_lmw_stmw reset
 
+#pragma use_lmw_stmw on
 s32 fn_8028AA5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_8028A7F0(s32, s32, s32, s32, s32);
     s32 fn_80291BC8();
@@ -4218,6 +4291,7 @@ s32 fn_8028AA5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80291C14();
     return temp_r31;
 }
+#pragma use_lmw_stmw reset
 
 void *fn_8028AD0C(void *arg0) {
     M2C_UNK fn_8028ABDC();
