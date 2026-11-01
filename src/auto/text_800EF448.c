@@ -7095,8 +7095,8 @@ void fn_8011CFD4(M2C_UNK arg0, Vec4 *arg1) {
 void fn_8011D138(void) {
     s32 fn_801CC084(s32);
     extern s32 lbl_8056FFBC;
-    extern f32 lbl_80572938;
-    f32 temp_f31;
+    extern const f32 lbl_80572938;
+    f32 temp_f31 = lbl_80572938;
     void **var_r31;
     s32 temp_r3;
     u32 temp_r30;
@@ -7104,7 +7104,6 @@ void fn_8011D138(void) {
     void *temp_r3_2;
     void *temp_r3_3;
 
-    temp_f31 = lbl_80572938;
     var_r29 = 0U;
     temp_r30 = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0xBB0);
     var_r31 = (void **) ((u8 *) lbl_8056FFBC + 0xBB4);
@@ -7374,9 +7373,10 @@ void fn_8011DD50(void *arg0) {
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0xC350);
     p = arg0;
     for (i = 0; i < 5; i++) {
-        obj = M2C_FIELD(p, void **, 0x88);
-        if (obj != NULL) {
-            M2C_FIELD(M2C_FIELD(obj, void ***, 0x10), void (**)(void *), 0x34)(obj);
+        if (M2C_FIELD(p, void **, 0x88) != NULL) {
+            obj = M2C_FIELD(p, void **, 0x88);
+            fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0x10), void (**)(void *), 0x34);
+            fn(obj);
             M2C_FIELD(p, void **, 0x88) = NULL;
         }
         p = (char *) p + 4;
