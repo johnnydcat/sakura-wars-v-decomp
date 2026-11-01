@@ -4931,6 +4931,7 @@ void fn_8004A9C8(void *arg0, s32 arg1) {
     }
 }
 
+#pragma dont_inline on
 void *fn_8004B040(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
     extern M2C_UNK lbl_803E6438[16];
