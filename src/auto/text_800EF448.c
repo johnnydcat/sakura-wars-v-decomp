@@ -1,6 +1,13 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+} Vec4;
+
 extern u8 lbl_803F7BF0[];
 
 s32 fn_800F0314(void *arg0, s32 arg1);
@@ -3777,6 +3784,84 @@ void fn_8011B5D4(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x3B4) == 2) {
         M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (M2C_FIELD(arg0, s32 *, 0xA4) & 0xBFFFFFFF);
     }
+}
+
+void fn_8011CFD4(M2C_UNK arg0, f32 *arg1) {
+    M2C_UNK fn_801C8D28(void *);
+    M2C_UNK fn_803787CC(void *, void *, void *);
+    M2C_UNK fn_803A1240(void *, void *, void *);
+    extern M2C_UNK lbl_8056FFBC;
+    extern const f32 lbl_805728E8;
+    extern const f32 lbl_805728F0;
+    extern const f32 lbl_80572924;
+    void *temp_r31;
+    void *temp_r30;
+    f32 o0;
+    f32 o1;
+    f32 o2;
+    f32 o3;
+    f32 t0;
+    f32 t1;
+    f32 t2;
+    f32 t3;
+    M2C_UNK x0;
+    M2C_UNK x1;
+    M2C_UNK x2;
+    M2C_UNK x3;
+    M2C_UNK w0;
+    M2C_UNK w1;
+    M2C_UNK w2;
+    M2C_UNK w3;
+    f32 m0;
+    f32 m1;
+    f32 m2;
+    f32 m3;
+    f32 v0;
+    f32 v1;
+    f32 v2;
+    f32 v3;
+    f32 v4;
+    f32 v5;
+    f32 v6;
+    f32 v7;
+
+    temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
+    temp_r30 = M2C_FIELD(temp_r31, void **, 0x46C);
+    if (temp_r30 == NULL) {
+        arg1[0] = lbl_805728E8;
+        arg1[1] = lbl_805728E8;
+        arg1[2] = lbl_80572924;
+        arg1[3] = lbl_805728F0;
+        return;
+    }
+    fn_801C8D28(temp_r30);
+    v0 = M2C_FIELD(temp_r30, f32 *, 0x278);
+    v1 = M2C_FIELD(temp_r30, f32 *, 0x27C);
+    v2 = M2C_FIELD(temp_r30, f32 *, 0x280);
+    v3 = M2C_FIELD(temp_r30, f32 *, 0x284);
+    fn_801C8D28(temp_r30);
+    fn_801C8D28(temp_r30);
+    fn_803A1240(&t0, (char *) temp_r30 + 0x288, (char *) temp_r30 + 0x278);
+    w0 = M2C_FIELD(&t0, M2C_UNK *, 0);
+    w1 = M2C_FIELD(&t0, M2C_UNK *, 4);
+    w2 = M2C_FIELD(&t0, M2C_UNK *, 8);
+    w3 = M2C_FIELD(&t0, M2C_UNK *, 0xC);
+    v4 = M2C_FIELD(&w0, f32 *, 0);
+    v5 = M2C_FIELD(&w0, f32 *, 4);
+    v6 = M2C_FIELD(&w0, f32 *, 8);
+    v7 = M2C_FIELD(&w0, f32 *, 0xC);
+    fn_801C8D28(temp_r31);
+    fn_803787CC(&m0, (char *) temp_r31 + 0x29C, &v0);
+    fn_801C8D28(temp_r31);
+    fn_803A1240(&o0, &m0, (char *) temp_r31 + 0x29C);
+    x0 = M2C_FIELD(&o0, M2C_UNK *, 0);
+    x1 = M2C_FIELD(&o0, M2C_UNK *, 4);
+    x2 = M2C_FIELD(&o0, M2C_UNK *, 8);
+    x3 = M2C_FIELD(&o0, M2C_UNK *, 0xC);
+    arg1[0] = M2C_FIELD(&x0, f32 *, 0);
+    arg1[1] = M2C_FIELD(&x0, f32 *, 4);
+    arg1[2] = M2C_FIELD(&x0, f32 *, 8);
+    arg1[3] = M2C_FIELD(&x0, f32 *, 0xC);
 }
 
 void fn_8011D1EC(void) {
