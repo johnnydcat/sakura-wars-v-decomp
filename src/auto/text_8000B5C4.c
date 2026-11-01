@@ -851,6 +851,10 @@ s32 fn_80034164(void) {
     return 0x274;
 }
 
+void fn_8003416C(s32 *arg0) {
+    *arg0 |= 0x10000000;
+}
+
 s32 fn_80034534(void) {
     return 0x275;
 }
