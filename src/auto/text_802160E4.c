@@ -913,6 +913,15 @@ void fn_802581E4(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xD94) = 0;
 }
 
+void fn_802581F8(void *arg0, s32 *arg1, s32 *arg2) {
+    if (arg1 != NULL) {
+        *arg1 = M2C_FIELD(arg0, s32 *, 0xD8C);
+    }
+    if (arg2 != NULL) {
+        *arg2 = M2C_FIELD(arg0, s32 *, 0xD94);
+    }
+}
+
 void fn_8025A174(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0xA10);
     *arg2 = M2C_FIELD(arg0, s32 *, 0xA14);
