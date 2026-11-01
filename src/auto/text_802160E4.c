@@ -752,6 +752,14 @@ void fn_80238664(void) {
     fn_8023ACD8();
 }
 
+s32 fn_8023A20C(arg0)
+s32 arg0;
+{
+    extern s32 lbl_80454C00[];
+    lbl_80454C00[0] = arg0;
+    return arg0;
+}
+
 void fn_8023A4BC(void) {
     extern s32 lbl_80454BF8[];
     lbl_80454BF8[0] = lbl_80454BF8[0] - 1;
