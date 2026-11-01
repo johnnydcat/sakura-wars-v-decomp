@@ -4,3 +4,8 @@
 void fn_80299C70(void) {
 
 }
+
+void fn_80299EF4(void) {
+
+}
+
