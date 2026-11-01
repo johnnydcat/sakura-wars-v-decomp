@@ -144,6 +144,10 @@ void fn_80372EEC(void) {
     fn_803864E0();
 }
 
+s32 fn_803738AC(void) {
+    return 0;
+}
+
 s32 fn_80375474(void) {
     return 1;
 }
