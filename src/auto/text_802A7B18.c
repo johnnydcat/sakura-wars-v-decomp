@@ -32,6 +32,13 @@ void *fn_802A8DF0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_802AB380(s32 arg0, s32 arg1) {
+    if (arg1 > 7) {
+        return 0;
+    }
+    return arg0 + (arg1 * 0x38) + 0xB58;
+}
+
 void fn_802AB3F0(void) {
 
 }
