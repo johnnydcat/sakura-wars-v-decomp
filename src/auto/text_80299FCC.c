@@ -68,6 +68,10 @@ s32 fn_8029BD70(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x74);
 }
 
+s32 fn_8029BD80(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x18) - M2C_FIELD(arg0, s32 *, 0x70);
+}
+
 s32 fn_8029BD90(void) {
     return 0;
 }
