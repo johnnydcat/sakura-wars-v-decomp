@@ -327,3 +327,8 @@ void fn_802552B4(void) {
     fn_802305E0();
 }
 
+void fn_802552B8(void) {
+    M2C_UNK fn_80230AA8();
+    fn_80230AA8();
+}
+
