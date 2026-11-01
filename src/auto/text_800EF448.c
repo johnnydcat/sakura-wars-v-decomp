@@ -2908,6 +2908,15 @@ void fn_80124F90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void fn_801255A0(void *arg0) {
+    M2C_UNK fn_80197A08();
+    void *temp_r3;
+
+    fn_80197A08();
+    temp_r3 = M2C_FIELD(arg0, void **, 0x4C);
+    M2C_FIELD(temp_r3, s32 *, 0xAC) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xAC) & 0xFFFFFBFF);
+}
+
 void fn_80127F6C(void) {
 
 }
