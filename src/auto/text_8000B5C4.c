@@ -5338,6 +5338,34 @@ s32 fn_8004942C(void) {
     return 0x2C;
 }
 
+void fn_800494BC(void *arg0, f32 farg0) {
+    M2C_UNK fn_80049604(void *);
+    void fn_803A12B0(void *, void *, f32);
+    extern f32 lbl_8057140C;
+    typedef struct {
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 w;
+    } Vec4;
+    Vec4 sp18;
+    Vec4 sp8;
+    u32 raw;
+
+    if ((M2C_FIELD(arg0, u32 *, 0) & 1) != 0) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x18);
+        if (((s32) (((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3) && (lbl_8057140C != farg0)) {
+            fn_80049604(arg0);
+        }
+        fn_803A12B0(&sp8, (char *) arg0 + 0x40, farg0);
+        sp18 = sp8;
+        M2C_FIELD(arg0, f32 *, 0x30) = M2C_FIELD(arg0, f32 *, 0x30) + sp18.x;
+        M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x34) + sp18.y;
+        M2C_FIELD(arg0, f32 *, 0x38) = M2C_FIELD(arg0, f32 *, 0x38) + sp18.z;
+    }
+    M2C_FIELD(arg0, u32 *, 0) |= 1;
+}
+
 #pragma dont_inline on
 void fn_800495A4(void *arg0) {
     M2C_UNK fn_80022D84(void *);
