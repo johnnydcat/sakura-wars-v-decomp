@@ -6517,31 +6517,32 @@ M2C_UNK fn_8011641C(void *arg0) {
     extern f32 lbl_80572868;
     f32 local[4];
     void *p;
-    u32 kind;
+    void *h;
+    KindView8011641C *view;
 
+    view = (KindView8011641C *) arg0;
     p = (void *) fn_8036B1F4(M2C_FIELD(M2C_FIELD(arg0, void **, 0x46C), void **, 0x1A8), 0x48, 0, 0);
     fn_8039E750(local, p, (char *) arg0 + 0x4D4);
     if (local[2] < lbl_8057285C) {
-        kind = 0;
+        view->kind = 0;
     } else if ((local[2] < lbl_80572860) && (local[0] > lbl_80572864)) {
-        kind = 1;
+        view->kind = 1;
     } else if (local[0] > lbl_80572868) {
-        kind = 2;
+        view->kind = 2;
     } else if ((local[2] > lbl_80572864) && (local[0] > lbl_80572864)) {
-        kind = 3;
+        view->kind = 3;
     } else if (local[2] > lbl_80572868) {
-        kind = 4;
+        view->kind = 4;
     } else if ((local[2] > lbl_80572864) && (local[0] < lbl_80572860)) {
-        kind = 5;
+        view->kind = 5;
     } else if (local[0] < lbl_8057285C) {
-        kind = 6;
+        view->kind = 6;
     } else {
-        kind = 7;
+        view->kind = 7;
     }
-    M2C_FIELD(arg0, u32 *, 0x4D0) = kind;
     if (M2C_FIELD(arg0, void **, 0x184) != 0) {
-        fn_8039E28C();
-        switch (M2C_FIELD(arg0, u32 *, 0x4D0)) {
+        fn_8039E28C(M2C_FIELD(arg0, void **, 0x184));
+        switch (view->kind) {
         case 0:
             fn_8039E9C0(M2C_FIELD(arg0, void **, 0x184), M2C_FIELD(arg0, void **, 0x184), 0x8000);
             break;
