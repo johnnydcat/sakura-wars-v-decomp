@@ -57,3 +57,15 @@ void fn_80153518(void) {
 
 }
 
+s32 fn_80153604(s32 arg0, void *arg1) {
+    s32 fn_8019F8C0(s32);
+    extern void *lbl_8056FF68;
+    if ((s32) M2C_FIELD(arg1, s32 *, 0x94) != 1) {
+        return 0;
+    }
+    if ((fn_8019F8C0(arg0 + 0x34) > 0x14) && ((s32) M2C_FIELD(lbl_8056FF68, s32 *, 0x30) == 7)) {
+        return 1;
+    }
+    return 0;
+}
+
