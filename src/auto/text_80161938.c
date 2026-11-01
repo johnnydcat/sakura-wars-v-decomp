@@ -11,6 +11,20 @@ void fn_80161940(s32 arg0) {
     fn_80160178(arg0 - 0x34);
 }
 
+#pragma dont_inline on
+void *fn_80161BC0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8014B4FC(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != NULL) {
+        fn_8014B4FC(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_801621D8(void *arg0) {
     M2C_UNK fn_80162FC8(void *);
     M2C_UNK fn_803ABC68(void *);
