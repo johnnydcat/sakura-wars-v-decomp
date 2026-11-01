@@ -375,7 +375,7 @@ void fn_8019E8A4(s32 arg0) {
     fn_8019E148(arg0 - 0x34);
 }
 
-void fn_8019EF7C(void) {
+void fn_8019EF7C(s32 arg0) {
     M2C_UNK fn_80011D94();
     fn_80011D94();
 }
