@@ -33,6 +33,10 @@ s32 fn_800F054C(void) {
     return 0;
 }
 
+s32 fn_800F0554(void) {
+    return 0;
+}
+
 void fn_800F0D20(void) {
 
 }
