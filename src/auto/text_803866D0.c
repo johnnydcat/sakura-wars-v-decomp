@@ -4,3 +4,8 @@
 void fn_80387F70(void) {
 
 }
+
+void fn_80387F7C(void) {
+
+}
+
