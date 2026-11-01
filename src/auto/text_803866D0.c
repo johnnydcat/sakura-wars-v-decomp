@@ -46,3 +46,7 @@ void fn_80396D54(void) {
     fn_80396C6C();
 }
 
+void fn_80399D08(void) {
+
+}
+
