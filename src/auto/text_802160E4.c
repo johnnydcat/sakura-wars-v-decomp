@@ -105,3 +105,8 @@ void fn_8023BF7C(void) {
     fn_8023A20C();
 }
 
+void fn_8023BF80(void) {
+    M2C_UNK fn_8023A218();
+    fn_8023A218();
+}
+
