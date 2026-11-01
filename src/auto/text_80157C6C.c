@@ -4,3 +4,8 @@
 void fn_8015E364(void) {
 
 }
+
+void fn_8015E898(void) {
+
+}
+
