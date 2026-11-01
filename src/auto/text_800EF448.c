@@ -6180,7 +6180,7 @@ void fn_8013B458(s32 arg0) {
 }
 
 void fn_8013B460(s32 arg0) {
-    M2C_UNK fn_8013B3DC(s32);
+    M2C_UNK fn_8013B3DC();
     fn_8013B3DC(arg0 - 0x34);
 }
 
