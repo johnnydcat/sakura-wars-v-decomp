@@ -1303,6 +1303,11 @@ void fn_8026F5DC(s32 arg0) {
     fn_80272BE8(arg0, 0xFF000C03);
 }
 
+void fn_8026F5E8(s32 arg0) {
+    M2C_UNK fn_80272BE8();
+    fn_80272BE8(arg0, 0xFF000C03);
+}
+
 s32 fn_8026F7C4(void) {
     return 0;
 }
