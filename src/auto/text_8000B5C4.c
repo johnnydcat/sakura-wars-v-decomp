@@ -256,6 +256,10 @@ void fn_80010468(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 8) + (arg1 * 0x18)), s32 *, 0x10) = arg2;
 }
 
+s32 fn_8001047C(void *arg0, s32 arg1) {
+    return M2C_FIELD((M2C_FIELD(arg0, s32 *, 8) + (arg1 * 0x18)), s32 *, 0x10);
+}
+
 s32 fn_80010500(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4) - 1;
 }
