@@ -110,3 +110,7 @@ void fn_8035FA6C(void) {
 
 }
 
+void fn_8035FA70(void) {
+
+}
+
