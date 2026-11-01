@@ -1,6 +1,17 @@
 /* Functions from 0x8017C100 to 0x8017EA44, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    union {
+        f32 f;
+        s32 i;
+    } value;
+    void *obj;
+    s32 unk8;
+    s32 unkC;
+    s32 type;
+} Variant;
+
 void fn_8017C100(s32 arg0) {
     M2C_UNK fn_8017BDE4(s32);
     fn_8017BDE4(arg0 - 4);
