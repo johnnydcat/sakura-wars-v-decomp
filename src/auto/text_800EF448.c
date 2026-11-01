@@ -8379,7 +8379,7 @@ M2C_UNK fn_8012B2AC(void *arg0, s32 arg1) {
 #pragma dont_inline off
 
 void fn_8012B38C(s32 arg0) {
-    M2C_UNK fn_8012B1C4(s32);
+    M2C_UNK fn_8012B1C4();
     fn_8012B1C4(arg0 - 0x34);
 }
 
