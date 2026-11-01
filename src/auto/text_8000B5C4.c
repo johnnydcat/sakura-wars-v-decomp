@@ -285,6 +285,11 @@ void fn_80017BA8(s32 arg0) {
     lbl_8056FD58 = arg0;
 }
 
+s32 fn_80017BB0(void) {
+    extern s32 lbl_8056FD58;
+    return lbl_8056FD58;
+}
+
 s32 fn_80018AC8(void) {
     return 0;
 }
