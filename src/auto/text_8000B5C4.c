@@ -1257,6 +1257,15 @@ void *fn_800177AC(void *arg0) {
     return arg0;
 }
 
+M2C_UNK fn_800177E8(void *arg0) {
+    M2C_UNK fn_803AB950();
+    extern u8 lbl_803DFE00[];
+
+    fn_803AB950();
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFE00;
+    return (M2C_UNK) arg0;
+}
+
 void *fn_8001787C(s32 arg0) {
     void fn_80010E2C(s32, s32);
 
