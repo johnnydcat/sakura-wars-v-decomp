@@ -1301,6 +1301,22 @@ void fn_803A4B74(s32 arg0, s32 arg1) {
     fn_803A33DC(arg0, arg1, fn_803A437C);
 }
 
+s32 fn_803A4FF4(void *arg0) {
+    s32 fn_803A4AE8();
+    s32 var_r0;
+
+    var_r0 = 0;
+    if (arg0 != NULL) {
+        if ((s32) M2C_FIELD(arg0, s32 *, 0x10) >= 0xFFF9) {
+            var_r0 = fn_803A4AE8();
+        } else {
+            M2C_FIELD(arg0, s32 *, 0x20) = 1;
+            var_r0 = 1;
+        }
+    }
+    return var_r0;
+}
+
 s32 fn_803A52A4(s32 *arg0, s32 arg1, s32 arg2) {
     if ((arg0 == NULL) || (arg2 == 0)) {
         return 0;
