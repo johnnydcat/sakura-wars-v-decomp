@@ -917,12 +917,12 @@ void *fn_80178FB4(void *arg0, s32 arg1) {
     M2C_UNK fn_80007508();
     void *obj;
     s32 count;
-    void *temp;
+    Inner_80178FB4 *temp;
 
     if (arg0 != NULL) {
         fn_8019A2F0((char *) arg0 + 0x2C0, 0);
         if (arg0 != NULL) {
-            if ((char *) arg0 + 0x2B0) {
+            if (&((Obj_80178FB4 *) arg0)->field2B0 != NULL) {
                 obj = M2C_FIELD(arg0, void **, 0x2B0);
                 if (obj != NULL) {
                     count = M2C_FIELD(obj, s32 *, 8) - 1;
@@ -932,9 +932,9 @@ void *fn_80178FB4(void *arg0, s32 arg1) {
                     }
                 }
             }
-            temp = (char *) arg0 + 0x29C;
-            if (temp && ((char *) temp + 4)) {
-                obj = M2C_FIELD(temp, void **, 4);
+            temp = (Inner_80178FB4 *) ((char *) arg0 + 0x29C);
+            if ((temp != NULL) && (&temp->field)) {
+                obj = temp->field;
                 if (obj != NULL) {
                     count = M2C_FIELD(obj, s32 *, 8) - 1;
                     M2C_FIELD(obj, s32 *, 8) = count;
