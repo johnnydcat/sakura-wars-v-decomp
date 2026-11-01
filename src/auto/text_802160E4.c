@@ -1603,6 +1603,18 @@ M2C_UNK *fn_80291C28(void) {
     return &lbl_803D2D98;
 }
 
+void fn_802929EC(void) {
+    extern s32 lbl_80570128;
+    extern s32 lbl_8057012C;
+    s32 temp_r0;
+
+    temp_r0 = lbl_8057012C - 1;
+    lbl_8057012C = temp_r0;
+    if (temp_r0 == 0) {
+        lbl_80570128 -= 1;
+    }
+}
+
 void fn_80292FDC(void) {
 
 }
