@@ -464,6 +464,10 @@ s32 fn_80029120(void) {
     return 0x271;
 }
 
+s32 fn_8002928C(void) {
+    return 0x264;
+}
+
 void fn_8002C360(void) {
 
 }
