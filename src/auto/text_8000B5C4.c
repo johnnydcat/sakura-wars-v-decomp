@@ -620,6 +620,10 @@ void fn_80022D80(void) {
 
 }
 
+s32 fn_80022D84(void *arg0) {
+    return ((u32) *M2C_FIELD(arg0, u32 **, 0xC) >> 1U) & 1;
+}
+
 s32 fn_80022E70(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14) & 0x20;
 }
