@@ -595,6 +595,10 @@ void fn_802799C4(void) {
     fn_8027A3B4();
 }
 
+s32 fn_80279A54(void) {
+    return 0;
+}
+
 void fn_8027E928(void) {
 
 }
