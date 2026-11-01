@@ -9,3 +9,7 @@ void fn_800B3518(void) {
 
 }
 
+void fn_800B351C(void) {
+
+}
+
