@@ -66,6 +66,11 @@ s32 fn_800F055C(void) {
     return 0;
 }
 
+void fn_800F05DC(s32 arg0) {
+    M2C_UNK fn_800F0564(s32);
+    fn_800F0564(arg0 - 0x34);
+}
+
 void fn_800F0D20(void) {
 
 }
