@@ -1075,6 +1075,15 @@ void fn_8001B53C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x84) = arg1;
 }
 
+s32 fn_8001B764(s32 *arg0) {
+    s32 fn_8001A470();
+    s32 fn_8001DBB4();
+    if (!(*arg0 & 0x40000000) && (fn_8001A470() != 0)) {
+        return fn_8001DBB4();
+    }
+    return 0;
+}
+
 s32 fn_8001B9FC(void) {
     extern s32 lbl_8056FD98;
     return lbl_8056FD98;
