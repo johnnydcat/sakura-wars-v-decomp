@@ -1146,10 +1146,12 @@ void fn_800C132C(s32 arg0) {
     }
 }
 
+#pragma dont_inline on
 s32 fn_800C136C(void) {
     extern s32 lbl_8056FE90;
     return lbl_8056FE90;
 }
+#pragma dont_inline off
 
 void fn_800C14B0(void *arg0, f32 farg0) {
     M2C_UNK fn_8001A7F8(s32, f32);
