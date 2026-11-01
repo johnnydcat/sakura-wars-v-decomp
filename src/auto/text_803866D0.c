@@ -240,6 +240,11 @@ void fn_8039CEBC(void) {
     fn_8039B2D0(1);
 }
 
+void fn_8039DF9C(f32 farg0, f32 farg1) {
+    M2C_UNK fn_8039DF20(f32);
+    fn_8039DF20((farg0 * farg0) + (farg1 * farg1));
+}
+
 void fn_8039E28C(void) {
     M2C_UNK fn_80345F00();
     fn_80345F00();
