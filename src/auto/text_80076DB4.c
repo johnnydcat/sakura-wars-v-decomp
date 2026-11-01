@@ -84,6 +84,18 @@ void fn_800788C0(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_800788EC(void *arg0) {
+    void fn_800788BC(void);
+    void fn_80078818(void *);
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    fn_800788BC();
+    fn_80078818(arg0);
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
 void fn_80078934(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
