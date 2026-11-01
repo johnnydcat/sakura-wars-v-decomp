@@ -1,6 +1,11 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80369670(void) {
+    M2C_UNK fn_8039BB6C(M2C_UNK);
+    fn_8039BB6C(0);
+}
+
 s32 fn_8036969C(void) {
     return 1;
 }
@@ -31,6 +36,14 @@ void fn_80369D14(s32 arg0) {
 void fn_80369D34(s32 arg0) {
     M2C_UNK fn_80388280(s32);
     fn_80388280(arg0 + 0x3C);
+}
+
+s32 fn_80369D44(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x94);
+}
+
+void fn_80369E98(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
 
 void fn_8036A168(void) {
