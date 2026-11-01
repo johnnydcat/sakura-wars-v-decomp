@@ -17,3 +17,12 @@ void *fn_801D26CC(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_801D363C(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
