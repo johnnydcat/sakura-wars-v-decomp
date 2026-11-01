@@ -54,6 +54,10 @@ void fn_800F333C(void) {
     fn_801A5778();
 }
 
+s32 fn_800F453C(void) {
+    return 0;
+}
+
 s32 fn_800F6B98(void) {
     return 1;
 }
