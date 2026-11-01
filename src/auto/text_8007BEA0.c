@@ -1,6 +1,23 @@
 /* Functions from 0x8007BEA0 to 0x8007CB14, found by decomp-toolkit. */
 #include "common.h"
 
+void *fn_8007BEF8(void *arg0, s32 arg1) {
+    M2C_UNK fn_80093D04(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    void fn_8007BF78();
+    extern M2C_UNK lbl_803E8AA0[14];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803E8AA0;
+        fn_8007BF78(arg0, lbl_803E8AA0);
+        fn_80093D04(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_8007BF64(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 1;
