@@ -56,6 +56,12 @@ void fn_801682D4(s32 arg0) {
     fn_80167220(arg0 - 0x34);
 }
 
+void fn_80168D1C(void) {
+    M2C_UNK fn_800BE474(s32, M2C_UNK);
+    extern void *lbl_8056FF90;
+    fn_800BE474(M2C_FIELD(lbl_8056FF90, s32 *, 8), 2);
+}
+
 void fn_80168DA4(s32 arg0) {
     M2C_UNK fn_80168D3C(s32);
     fn_80168D3C(arg0 - 0x34);
