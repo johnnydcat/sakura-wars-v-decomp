@@ -129,6 +129,13 @@ void fn_800B1874(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x34) = arg1;
 }
 
+void fn_800B187C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x1EC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1F0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1E8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1E4) = 1;
+}
+
 u32 fn_800B193C(void *arg0) {
     return (u32) M2C_FIELD(arg0, u32 *, 4) >> 0x1FU;
 }
