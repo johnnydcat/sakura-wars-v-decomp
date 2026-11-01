@@ -74,3 +74,7 @@ void fn_801A187C(void) {
 
 }
 
+void fn_801A1914(void) {
+
+}
+
