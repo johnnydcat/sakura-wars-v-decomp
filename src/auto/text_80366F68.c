@@ -644,6 +644,12 @@ void *fn_80372FB4(void) {
     return &lbl_8050D8F8;
 }
 
+s32 fn_80372FCC(void) {
+    extern u8 lbl_8050D8F8[720];
+
+    return M2C_FIELD(lbl_8050D8F8, s32 *, 4);
+}
+
 s32 fn_80372FFC(void) {
     extern u8 lbl_8050D8F8[720];
     return M2C_FIELD(lbl_8050D8F8, s32 *, 0x1C);
