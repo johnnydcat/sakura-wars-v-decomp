@@ -231,6 +231,10 @@ void fn_803A580C(void) {
 
 }
 
+s32 fn_803AB6A4(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x18);
+}
+
 void fn_803ABC60(void) {
 
 }
