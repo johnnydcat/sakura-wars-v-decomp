@@ -1,2 +1,7 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
+
+void fn_80162228(void) {
+    M2C_UNK fn_8014B6A0();
+    fn_8014B6A0();
+}
