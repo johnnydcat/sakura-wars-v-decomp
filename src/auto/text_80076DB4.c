@@ -71,3 +71,12 @@ void fn_80078818(void *arg0) {
 void fn_800788BC(void) {
 
 }
+
+void fn_800788C0(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
