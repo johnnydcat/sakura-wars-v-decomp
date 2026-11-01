@@ -5,3 +5,9 @@ void iosAllocAligned(void) {
     M2C_UNK fn_8033D070();
     fn_8033D070();
 }
+
+void fn_8034CB60(void) {
+    M2C_UNK vprintf();
+    vprintf();
+}
+
