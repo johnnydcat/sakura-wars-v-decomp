@@ -182,6 +182,11 @@ void __OSDefaultPowerCallback(void) {
 
 }
 
+void fn_80355780(void) {
+    M2C_UNK PlayRecordCallback_80355790(M2C_UNK, M2C_UNK);
+    PlayRecordCallback_80355790(0, 0);
+}
+
 void fn_803579E0(void) {
     M2C_UNK fn_803578B0();
     fn_803578B0();
