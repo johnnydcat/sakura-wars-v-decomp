@@ -91,3 +91,7 @@ void fn_8036FCF8(void) {
 
 }
 
+void fn_8036FCFC(void) {
+
+}
+
