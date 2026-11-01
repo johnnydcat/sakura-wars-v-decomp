@@ -592,6 +592,11 @@ void fn_801BCD00(void) {
     fn_801BF154();
 }
 
+void fn_801BCFC8(void) {
+    extern void *lbl_8056FFBC;
+    M2C_FIELD(lbl_8056FFBC, s32 *, 0x44) = 0;
+}
+
 void fn_801BD144(void) {
     M2C_UNK fn_801C123C();
     fn_801C123C();
