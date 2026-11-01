@@ -2728,6 +2728,16 @@ void *fn_8003F614(void *arg0) {
     return temp_r4;
 }
 
+void fn_8003FBD4(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *fn_8003FA48(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x58);
+    if (ptr != NULL) {
+        fn_8003FA48(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_8003FC34(void) {
     return 0x68;
 }
