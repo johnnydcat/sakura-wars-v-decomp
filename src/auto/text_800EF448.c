@@ -6265,6 +6265,12 @@ void *fn_801169AC(void *arg0) {
     return arg0;
 }
 
+void fn_80116A04(void) {
+    M2C_UNK fn_80192CA0();
+
+    fn_80192CA0();
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80116B9C(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
