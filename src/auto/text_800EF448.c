@@ -8438,7 +8438,7 @@ void fn_8012B3BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_8012B6B4(s32 arg0) {
-    M2C_UNK fn_8012B63C(s32);
+    M2C_UNK fn_8012B63C();
     fn_8012B63C(arg0 - 0x34);
 }
 
