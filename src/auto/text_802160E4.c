@@ -1401,6 +1401,20 @@ void fn_8027DD5C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC) = 1;
 }
 
+void fn_8027DDD8(void *arg0, s32 arg1, s32 arg2) {
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void **, 0x2670);
+    if (temp_r3 != NULL) {
+        if ((s32) M2C_FIELD(temp_r3, s32 *, 0xDB8) < 0) {
+            M2C_FIELD(temp_r3, s32 *, 0xDB8) = arg1;
+        }
+        if ((s32) M2C_FIELD(temp_r3, s32 *, 0xDBC) < 0) {
+            M2C_FIELD(temp_r3, s32 *, 0xDBC) = arg2;
+        }
+    }
+}
+
 s32 fn_8027E748(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xA1C);
 }
