@@ -1698,10 +1698,10 @@ void fn_800D629C(void *arg0) {
     }
 }
 
-void fn_800D62DC(void) {
+s32 fn_800D62DC(void) {
     M2C_UNK fn_80215820(s32);
     extern s32 lbl_8056FEB0;
-    fn_80215820(lbl_8056FEB0 + 0x50);
+    return fn_80215820(lbl_8056FEB0 + 0x50);
 }
 
 void fn_800D63C0(s32 arg0) {
