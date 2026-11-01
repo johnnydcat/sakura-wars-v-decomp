@@ -616,6 +616,17 @@ void fn_800B3E2C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, f32 *, 0xC) = (f32) (-sp8 + (sp18 / sp10));
 }
 
+void fn_800B3EF0(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
+    f64 fn_8022457C(f32, f32);
+    s32 fn_80381544(f32);
+    f32 fn_8039DF20(f32);
+    extern const f32 lbl_80571DC4;
+
+    M2C_FIELD(arg0, s32 *, 4) = fn_80381544(lbl_80571DC4 * (f32) fn_8022457C(farg0, farg2));
+    M2C_FIELD(arg0, s32 *, 0) = -fn_80381544(lbl_80571DC4 * (f32) fn_8022457C(farg1, fn_8039DF20(farg0 * farg0 + farg2 * farg2)));
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+
 void *fn_800B3FE8(void *arg0, s32 arg1) {
     M2C_UNK fn_800B4350(void *);
     M2C_UNK fn_8000D810(void *);
