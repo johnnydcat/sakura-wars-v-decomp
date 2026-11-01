@@ -2119,6 +2119,7 @@ void *fn_80029020(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) | 0x40);
     return arg0;
 }
+#pragma dont_inline off
 
 void *fn_80029068(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
