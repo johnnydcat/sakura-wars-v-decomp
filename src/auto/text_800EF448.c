@@ -3360,9 +3360,9 @@ void fn_80114324(s32 arg0) {
     fn_80113868(arg0 - 0x14);
 }
 
-void fn_8011432C(s32 arg0) {
-    M2C_UNK fn_80114160(s32);
-    fn_80114160(arg0 - 0x34);
+void fn_8011432C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80114160(s32, s32);
+    fn_80114160(arg0 - 0x34, arg1);
 }
 
 void fn_80114334(s32 arg0) {
