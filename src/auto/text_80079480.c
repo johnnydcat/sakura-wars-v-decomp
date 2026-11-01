@@ -118,6 +118,19 @@ void fn_8007B450(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_8007BA4C(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80079A30(void *, s32);
+    M2C_UNK fn_80079A64(void *, s32, s32);
+    M2C_UNK fn_800845B8(s32, s32, s32);
+    s32 var_r31;
+
+    var_r31 = fn_80079A30(arg0, 2);
+    while (var_r31 != 0) {
+        fn_800845B8(var_r31, arg1, arg2);
+        var_r31 = fn_80079A64(arg0, var_r31, 2);
+    }
+}
+
 void fn_8007BB54(void *arg0, void *arg1) {
     M2C_UNK fn_800B6BC4(s32, s32, void *);
     M2C_FIELD(arg1, void **, 0xB0) = (void *) M2C_FIELD(arg0, void **, 0xC4);
