@@ -152,6 +152,10 @@ void fn_802DAAA8(void) {
     fn_802E3564();
 }
 
+s32 fn_802DAD64(void) {
+    return 0xB;
+}
+
 void fn_802DB88C(void) {
 
 }
