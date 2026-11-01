@@ -181,6 +181,7 @@ void fn_8029D1A0(s32 arg0) {
     fn_8029FEC0(arg0 - 0xB4);
 }
 
+#pragma dont_inline on
 void fn_8029D1B0(s32 arg0) {
     M2C_UNK fn_8029D130(s32);
     fn_8029D130(arg0 - 0xC0);
