@@ -1595,9 +1595,9 @@ void fn_801AEE68(s32 arg0) {
     fn_801AB3E8(arg0);
 }
 
-void fn_801AF6EC(s32 arg0) {
-    M2C_UNK fn_801AF4D0(s32);
-    fn_801AF4D0(arg0 - 0x34);
+void fn_801AF6EC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801AF4D0(s32, s32);
+    fn_801AF4D0(arg0 - 0x34, arg1);
 }
 
 void fn_801AF6F4(s32 arg0) {
