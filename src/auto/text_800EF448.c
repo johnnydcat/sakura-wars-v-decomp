@@ -2710,6 +2710,17 @@ void fn_80124F88(s32 arg0) {
     fn_80124ED8(arg0 - 0x34);
 }
 
+void fn_80124F90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80125000();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4CC);
+    if (temp_r3 != NULL) {
+        fn_80125000(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 void fn_80127F6C(void) {
 
 }
