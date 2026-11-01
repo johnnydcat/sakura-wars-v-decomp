@@ -97,6 +97,23 @@ void fn_801E2260(void *arg0, f32 farg0) {
     M2C_FIELD(p, s32 *, 0xF0) = (s32) (M2C_FIELD(p, s32 *, 0xF0) | 0x80000000);
 }
 
+void fn_801E22B4(void *arg0, f32 farg0) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x9C);
+    M2C_FIELD(p, f32 *, 0x9C) = farg0;
+    M2C_FIELD(p, s32 *, 0xF0) = (s32) (M2C_FIELD(p, s32 *, 0xF0) | 0x80000000);
+    p = M2C_FIELD(arg0, void **, 0x98);
+    M2C_FIELD(p, f32 *, 0x9C) = farg0;
+    M2C_FIELD(p, s32 *, 0xF0) = (s32) (M2C_FIELD(p, s32 *, 0xF0) | 0x80000000);
+    p = M2C_FIELD(arg0, void **, 0xA0);
+    M2C_FIELD(p, f32 *, 0x9C) = farg0;
+    M2C_FIELD(p, s32 *, 0xF0) = (s32) (M2C_FIELD(p, s32 *, 0xF0) | 0x80000000);
+    p = M2C_FIELD(arg0, void **, 0xAC);
+    M2C_FIELD(p, f32 *, 0x9C) = farg0;
+    M2C_FIELD(p, s32 *, 0xF0) = (s32) (M2C_FIELD(p, s32 *, 0xF0) | 0x80000000);
+}
+
 void fn_801E2980(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x74) = arg1;
     M2C_FIELD(arg0, s32 *, 0x70) = 1;
