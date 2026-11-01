@@ -13,3 +13,20 @@ void *fn_80076504(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_8007655C(void *arg0, f32 farg0) {
+    extern f32 lbl_80571878;
+    extern f32 lbl_8057187C;
+    f32 var_f1;
+
+    var_f1 = farg0;
+    if (var_f1 > lbl_8057187C) {
+        var_f1 = lbl_8057187C;
+    }
+    if (var_f1 < lbl_80571878) {
+        var_f1 = lbl_80571878;
+    }
+    M2C_FIELD(arg0, f32 *, 0x9C) = var_f1;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF);
+}
+
