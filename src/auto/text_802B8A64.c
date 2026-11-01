@@ -201,6 +201,11 @@ s32 fn_802D82A0(void) {
     return 0;
 }
 
+void fn_802D8680(s32 arg0) {
+    M2C_UNK fn_802D5E70(M2C_UNK, M2C_UNK, s32);
+    fn_802D5E70(2, 0, arg0);
+}
+
 void fn_802D9378(s8 arg0) {
     extern s8 lbl_80570448;
     lbl_80570448 = arg0;
