@@ -754,6 +754,12 @@ void fn_800177A8(void) {
 
 }
 
+void fn_8001787C(s32 arg0) {
+    void fn_80010E2C(s32, s32);
+
+    fn_80010E2C(arg0, 0);
+}
+
 void fn_80017BA8(s32 arg0) {
     extern s32 lbl_8056FD58;
     lbl_8056FD58 = arg0;
