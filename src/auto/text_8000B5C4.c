@@ -1528,6 +1528,19 @@ s32 fn_80063C24(void) {
     return 0;
 }
 
+void *fn_80063C50(void *arg0, s32 arg1) {
+    M2C_UNK fn_80063E80(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != NULL) {
+        fn_80063E80(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_800696C0(void) {
 
 }
