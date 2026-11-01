@@ -41,6 +41,19 @@ void fn_80202790(void *arg0) {
     }
 }
 
+void fn_802029A8(s32 arg0) {
+    M2C_UNK fn_802029FC(s32, s32);
+    M2C_UNK fn_80203324(s32);
+    s32 var_r31;
+
+    var_r31 = 0;
+    do {
+        fn_802029FC(arg0, var_r31);
+        var_r31 += 1;
+    } while (var_r31 < 0xB);
+    fn_80203324(arg0);
+}
+
 void fn_80203EC4(void *arg0) {
     M2C_UNK fn_8009429C(void *, s32 *, s32);
     M2C_UNK fn_8020244C();
