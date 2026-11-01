@@ -173,3 +173,7 @@ void fn_80381D88(void) {
 
 }
 
+void fn_80381DF8(void) {
+
+}
+
