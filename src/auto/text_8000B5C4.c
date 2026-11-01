@@ -1219,6 +1219,16 @@ s32 fn_800193A4(void) {
     return 0;
 }
 
+#pragma dont_inline on
+void fn_80019518(void) {
+    void fn_800192D8(void *);
+    extern void *lbl_8056FD70;
+
+    if (lbl_8056FD70 != NULL) {
+        fn_800192D8(lbl_8056FD70);
+    }
+}
+#pragma dont_inline off
 s32 fn_80019FEC(void) {
     extern void *lbl_8056FD88;
     if ((void *) lbl_8056FD88 != NULL) {
