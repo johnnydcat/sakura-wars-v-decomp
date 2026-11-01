@@ -1251,6 +1251,11 @@ void fn_8026FB2C(void) {
 
 }
 
+void fn_80270350(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80270358();
+    fn_80270358(arg0, arg1, arg2, 1);
+}
+
 s32 fn_802707E8(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x74)), s32 *, 0x13D4);
 }
