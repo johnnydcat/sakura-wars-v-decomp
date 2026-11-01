@@ -1045,6 +1045,19 @@ s32 fn_801C1BB8(void *arg0) {
     return 0;
 }
 
+u32 fn_801C1CD4(void *arg0, void *arg1) {
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg1, s32 *, 0x48);
+    if ((u32) (temp_r4 - 2) <= 1U) {
+        return 0U;
+    }
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x48) == 0) {
+        return (temp_r4 - 1) == 0;
+    }
+    return (u32) ((1 - temp_r4) | (temp_r4 - 1)) >> 0x1FU;
+}
+
 void fn_801C2F74(void *arg0) {
     void *temp_r4;
 
