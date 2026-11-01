@@ -772,6 +772,20 @@ void fn_80312FB0(void) {
     PPCMtwpar(0x0C008000);
 }
 
+s32 fn_80313550(s32 arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern s32 lbl_80570618;
+    M2C_UNK level;
+    s32 old;
+
+    old = lbl_80570618;
+    level = OSDisableInterrupts();
+    lbl_80570618 = arg0;
+    OSRestoreInterrupts(level);
+    return old;
+}
+
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     M2C_FIELD(arg0, f32 *, 0x10) = farg0;
     M2C_FIELD(arg0, f32 *, 0x14) = farg1;
