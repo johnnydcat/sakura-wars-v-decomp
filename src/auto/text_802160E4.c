@@ -205,7 +205,7 @@ s32 fn_802298A0(s32 arg0) {
 }
 
 void fn_80229938(s8 arg0) {
-    extern s8 lbl_805700E0;
+    extern u8 lbl_805700E0;
     lbl_805700E0 = arg0;
 }
 
