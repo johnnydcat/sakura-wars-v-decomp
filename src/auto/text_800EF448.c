@@ -8,6 +8,18 @@ typedef struct {
     f32 w;
 } Vec4;
 
+typedef struct {
+    s32 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    f32 f20;
+} Blob24;
+
 extern u8 lbl_803F7BF0[];
 extern u8 lbl_803FBAF0[];
 extern u8 lbl_803BCBA0[];
@@ -9746,7 +9758,7 @@ void fn_80130524(void *arg0) {
     M2C_FIELD(temp_r4, s32 *, 0xAC) = 1;
 }
 
-#pragma use_lmw_stmw off
+#pragma dont_inline on
 void fn_80130624(void *arg0) {
  M2C_UNK fn_8018D578(void *);
  M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
@@ -9755,19 +9767,20 @@ void fn_80130624(void *arg0) {
  void *fn_801B3700(void *,s32,s32,s32);
  extern s32 lbl_8056FF88;
  extern s32 lbl_8056FFBC;
+ void *owner;
  s32 id;
  u32 count,index;
- void **list;
  void *item;
- void *owner;
  void *result;
  void *table;
  void *entry;
  u32 n;
+ s32 slot;
  owner=M2C_FIELD(arg0,void **,0x4C);
+ slot=M2C_FIELD(arg0,s32 *,0x60)+0x1B;
  if(M2C_FIELD(owner,void **,0x21C)==NULL) id=0;
  else {
- n=fn_801B2D10(owner,M2C_FIELD(arg0,s32 *,0x60)+0x1B);
+ n=fn_801B2D10(owner,slot);
  table=M2C_FIELD(owner,void **,0x21C);
  if(n>=M2C_FIELD(M2C_FIELD(table,void **,0x18),u32 *,8)) entry=NULL;
  else entry=(char *)M2C_FIELD(table,void **,0x1C)+n*12;
@@ -9779,15 +9792,15 @@ void fn_80130624(void *arg0) {
  if(id!=0){
  index=0;
  count=M2C_FIELD((void *)lbl_8056FFBC,u32 *,0xBB0);
- list=(void **)((char *)lbl_8056FFBC+0xBB4);
+ owner=(void *)((char *)lbl_8056FFBC+0xBB4);
  while(index<count){
- item=*list;
+ item=*(void **)owner;
  result=fn_801B3700(M2C_FIELD(arg0,void **,0x4C),id,M2C_FIELD(arg0,s32 *,0x60)+0x2774,0);
  if(result!=NULL){
  M2C_FIELD(result,f32 *,0xFC)=M2C_FIELD(arg0,f32 *,0x88);
  fn_801B3040(result,M2C_FIELD(item,s32 *,0x90),-1);
  }
- list++;index++;
+ owner=(char *)owner+4;index++;
  }
  entry=(char *)M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x238)+(M2C_FIELD(arg0,s32 *,0x60)+15)*12;
  if(M2C_FIELD(entry,s32 *,0x3B0)>=0){
@@ -9798,8 +9811,6 @@ void fn_80130624(void *arg0) {
  }
  fn_8018D578(arg0);
 }
-
-#pragma dont_inline on
 M2C_UNK fn_8013078C(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
