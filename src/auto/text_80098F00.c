@@ -146,6 +146,18 @@ void fn_8009AC10(void) {
 
 }
 
+void fn_8009AC14(void *arg0) {
+    M2C_UNK fn_80360E14(M2C_UNK);
+    M2C_UNK fn_80360E18(M2C_UNK);
+    M2C_UNK fn_80360E3C();
+    fn_80360E3C();
+    fn_80360E18(0xE);
+    fn_80360E14(0);
+    M2C_FIELD(arg0, s32 *, 0x23C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x240) = 0;
+    M2C_FIELD(arg0, s32 *, 0x244) = 0;
+}
+
 void fn_8009AC60(void) {
     M2C_UNK fn_80360EA0();
     fn_80360EA0();
