@@ -310,6 +310,10 @@ s32 fn_80319620(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2C);
 }
 
+void fn_80319660(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+}
+
 s32 fn_80319670(void) {
     return 0;
 }
