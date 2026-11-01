@@ -3225,8 +3225,8 @@ void *fn_80115808(void *arg0) {
     M2C_FIELD(arg0, u8 **, 0x10) = p;
     M2C_FIELD(arg0, u8 **, 0x34) = p + 0x38;
     M2C_FIELD(arg0, f32 *, 0x74) = v;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
     return arg0;
 }
 
@@ -4938,6 +4938,16 @@ void fn_80135DD4(s32 arg0) {
     M2C_UNK fn_80194C38(s32);
     fn_8016FB80(1);
     fn_80194C38(arg0);
+}
+
+s32 fn_80136194(s32 arg0, s32 arg1) {
+    s32 fn_801361F0();
+    s32 fn_801C8110();
+
+    if ((arg1 == 9) && (fn_801361F0() == 0)) {
+        return 0;
+    }
+    return fn_801C8110();
 }
 
 void fn_801373A4(s32 arg0) {
