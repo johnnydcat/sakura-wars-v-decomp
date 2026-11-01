@@ -31,3 +31,8 @@ void fn_800A142C(void) {
     fn_800A1348();
 }
 
+void fn_800A1794(void) {
+    M2C_UNK fn_800A1670();
+    fn_800A1670();
+}
+
