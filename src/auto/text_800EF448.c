@@ -173,6 +173,15 @@ void *fn_800F0BA0(void *arg0) {
     return arg0;
 }
 
+extern u8 lbl_803F7E18[];
+void *fn_800F0C64(void *arg0) {
+    M2C_UNK fn_8018C9F0();
+    fn_8018C9F0();
+    *(void **)((char *)arg0 + 0x10) = lbl_803F7E18;
+    *(void **)((char *)arg0 + 0x34) = lbl_803F7E18 + 0x38;
+    return arg0;
+}
+
 void fn_800F0D20(void) {
 
 }
