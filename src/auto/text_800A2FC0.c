@@ -790,6 +790,17 @@ void fn_800C01F0(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
     M2C_FIELD(arg0, s32 *, 0x90) = arg1;
 }
 
+s32 fn_800C11A4(void *arg0) {
+    M2C_UNK fn_800BF484(void *);
+    s32 temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, s32 *, 0x34);
+    if (temp_r3 != 0) {
+        return fn_800BF484((void *) temp_r3);
+    }
+    return 0;
+}
+
 void fn_800C1318(void *arg0, f32 farg0) {
     void *temp_r3;
 
