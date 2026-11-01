@@ -4143,7 +4143,7 @@ void fn_80106E70(s32 arg0, s32 arg1) {
 }
 
 void fn_80106E78(s32 arg0) {
-    M2C_UNK fn_80106D80(s32);
+    M2C_UNK fn_80106D80();
     fn_80106D80(arg0 - 0x34);
 }
 
