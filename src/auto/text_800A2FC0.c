@@ -778,6 +778,17 @@ void *fn_800EBAC4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_800EC4D8(s32 arg0) {
+    switch (arg0) {                                 /* irregular */
+    case 0:
+        return 0x2A;
+    case 1:
+        return 0x16;
+    default:
+        return 0;
+    }
+}
+
 void fn_800EC5AC(void) {
     M2C_UNK fn_800EC560(void);
     M2C_UNK fn_800EE1A4(void);
