@@ -37,6 +37,11 @@ void fn_8038DA60(void) {
     fn_803A1B84();
 }
 
+void fn_80392870(s32 arg0) {
+    extern s32 lbl_80570B68;
+    lbl_80570B68 = arg0;
+}
+
 void fn_80392908(void) {
 
 }
