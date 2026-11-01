@@ -2100,6 +2100,18 @@ void fn_80043BDC(void *arg0, s32 arg1) {
     }
 }
 
+M2C_UNK fn_80043C04(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern u8 lbl_803E5EF8[];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, u8 **, 4) = lbl_803E5EF8;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    return (M2C_UNK) arg0;
+}
+
 #pragma dont_inline on
 void fn_80043CA8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80043C04(void *, void *, M2C_UNK, M2C_UNK);
