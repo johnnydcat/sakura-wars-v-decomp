@@ -1931,6 +1931,7 @@ void fn_80381D88(void) {
 
 }
 
+#pragma dont_inline on
 void *fn_80381D8C(void *arg0, s32 arg1) {
     void *fn_80381CB4(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -1947,6 +1948,7 @@ void *fn_80381D8C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma dont_inline off
 
 void fn_80381DF8(void) {
 
