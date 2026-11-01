@@ -3223,6 +3223,16 @@ void fn_80034AF8(void *arg0, s32 arg1) {
     fn_80034A10();
 }
 
+void fn_80034C6C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80034B20(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x74);
+    if (ptr != NULL) {
+        fn_80034B20(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_80034CCC(void) {
     return 0x1F4;
 }
