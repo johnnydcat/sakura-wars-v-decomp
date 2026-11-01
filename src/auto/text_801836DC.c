@@ -22,6 +22,15 @@ void fn_801836E4(s32 arg0) {
     fn_801830B4(arg0 - 0x2C0);
 }
 
+void fn_801849A0(void *arg0) {
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void **, 0x58);
+    if (temp_r3 != NULL) {
+        M2C_FIELD(temp_r3, s32 *, 4) = (s32) (M2C_FIELD(temp_r3, s32 *, 4) | 0x80);
+    }
+}
+
 void fn_80184C34(s32 arg0) {
     M2C_UNK fn_8000EC04(M2C_UNK, s32);
     fn_8000EC04(4, arg0);
