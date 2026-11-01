@@ -710,6 +710,10 @@ s32 fn_8002928C(void) {
     return 0x264;
 }
 
+void fn_80029294(s32 *arg0) {
+    *arg0 |= 0x10000000;
+}
+
 s32 fn_80029C5C(void) {
     return 0x26B;
 }
