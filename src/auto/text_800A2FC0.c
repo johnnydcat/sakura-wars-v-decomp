@@ -214,6 +214,13 @@ void fn_800B378C(s32 arg0) {
     lbl_8056FE6C = 1;
 }
 
+s32 fn_800B47BC(void *arg0) {
+    if ((s32) M2C_FIELD(arg0, s32 *, 4) == 3) {
+        return M2C_FIELD(arg0, s32 *, 0);
+    }
+    return 0;
+}
+
 void fn_800B6758(void *arg0) {
     M2C_UNK fn_8036E3A4();
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
