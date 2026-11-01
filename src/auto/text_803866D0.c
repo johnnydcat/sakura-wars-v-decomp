@@ -980,6 +980,16 @@ void fn_8039FFEC(void) {
     fn_8039FE98();
     fn_8039FF68();
 }
+
+void fn_803A0020(void) {
+    fn_8039FF90();
+    fn_8039FEB0();
+    fn_8039FF04();
+    fn_8039FE80();
+    fn_8039FE5C();
+    fn_8039FE4C();
+}
+
 #pragma dont_inline off
 
 #pragma dont_inline on
