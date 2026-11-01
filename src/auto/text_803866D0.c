@@ -158,3 +158,8 @@ void fn_803A1DDC(void) {
 
 }
 
+void fn_803A27C0(void) {
+    M2C_UNK fn_80388C88();
+    fn_80388C88();
+}
+
