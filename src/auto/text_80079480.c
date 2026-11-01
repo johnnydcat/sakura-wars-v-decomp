@@ -14,6 +14,23 @@ void *fn_80079800(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800799D0(void *arg0) {
+    void *temp_r3;
+    void *temp_r3_2;
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x214);
+    if (temp_r4 != NULL) {
+        if (M2C_FIELD(temp_r4, s32 *, 4) & 0x80) {
+            temp_r3 = M2C_FIELD(arg0, void **, 0x228);
+            M2C_FIELD(temp_r3, s32 *, 0xF0) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xF0) | 0x8000);
+            return;
+        }
+        temp_r3_2 = M2C_FIELD(arg0, void **, 0x228);
+        M2C_FIELD(temp_r3_2, s32 *, 0xF0) = (s32) (M2C_FIELD(temp_r3_2, s32 *, 0xF0) & 0xFFFF7FFF);
+    }
+}
+
 void fn_80079C14(void *arg0, s32 arg1) {
     void *temp_r3;
 
