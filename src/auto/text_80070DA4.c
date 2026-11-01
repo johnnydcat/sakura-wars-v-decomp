@@ -1,6 +1,16 @@
 /* Functions from 0x80070DA4 to 0x800746D4, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80070E64(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+}
+
 void fn_800711B0(s32 *arg0) {
     *arg0 = 0;
 }
