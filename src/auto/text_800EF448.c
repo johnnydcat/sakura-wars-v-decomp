@@ -186,6 +186,10 @@ s32 fn_8013FFB8(void) {
     return 0;
 }
 
+s32 fn_8014092C(void) {
+    return 0;
+}
+
 void fn_801443A8(void) {
     M2C_UNK fn_8001169C();
     fn_8001169C();
