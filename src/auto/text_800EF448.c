@@ -1515,7 +1515,7 @@ void fn_800F6E7C(s32 arg0) {
 }
 
 void fn_800F6E84(s32 arg0) {
-    M2C_UNK fn_800F6D68(s32);
+    M2C_UNK fn_800F6D68();
     fn_800F6D68(arg0 - 0x34);
 }
 
