@@ -293,6 +293,14 @@ f32 fn_8036EBA8(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x6C);
 }
 
+f32 fn_8036EC88(void *arg0) {
+    extern f32 lbl_8057572C;
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x80) == 0) {
+        return M2C_FIELD(arg0, f32 *, 0x5C);
+    }
+    return lbl_8057572C;
+}
+
 void fn_8036ECA4(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x4C) = farg0;
     M2C_FIELD(arg0, f32 *, 0x50) = farg1;
