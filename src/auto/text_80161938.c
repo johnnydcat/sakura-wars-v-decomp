@@ -378,6 +378,16 @@ void fn_80175D8C(s32 arg0) {
     fn_80175A34(arg0 - 0x34);
 }
 
+s32 fn_80175DA4(s32 arg0, s32 arg1) {
+    s32 fn_8037771C();
+    f32 fn_80377B68(s32, s32, M2C_UNK);
+    extern f32 lbl_80573288;
+    if ((fn_8037771C() != 0) && (fn_80377B68(arg0, arg1, 0) < lbl_80573288)) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_80179090(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2D4) = 0;
 }
