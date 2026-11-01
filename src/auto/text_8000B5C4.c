@@ -1304,8 +1304,13 @@ s32 fn_80028DC0(void) {
 }
 
 void fn_80028E60(s32 arg0, u32 arg1, f32 farg0) {
+    s32 p;
+    f32 f;
+
     if (arg1 < 1U) {
-        M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x30) = (f32) (farg0 + M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x30));
+        p = arg0 + (arg1 * 4);
+        f = (f32) M2C_FIELD(p, f32 *, 0x30);
+        M2C_FIELD(p, f32 *, 0x30) = (f32) (f + farg0);
     }
 }
 
