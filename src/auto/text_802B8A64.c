@@ -1168,9 +1168,9 @@ void fn_80312FB0(void) {
     PPCMtwpar(0x0C008000);
 }
 
-void fn_80313420(u8 arg0, u8 arg1) {
+void fn_80313420(u32 arg0, u8 arg1) {
     extern volatile u16 *__peReg;
-    __peReg[3] = (u16)(arg1 | (arg0 << 8));
+    __peReg[3] = (u16)(((arg0 << 8) & 0xFFFFFF00) | arg1);
 }
 
 void fn_80313450(s32 arg0) {
