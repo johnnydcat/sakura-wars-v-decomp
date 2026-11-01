@@ -34,6 +34,14 @@ void fn_8033AB50(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 3;
 }
 
+void fn_8033B100(void) {
+    extern s32 lbl_804E7FB8[8];
+    extern s32 lbl_804E7FBC[8];
+
+    lbl_804E7FB8[0] = 0;
+    lbl_804E7FBC[0] = 0;
+}
+
 s32 fn_8033B530(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
