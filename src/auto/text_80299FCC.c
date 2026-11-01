@@ -219,6 +219,32 @@ void fn_8029CF40(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
 
+void fn_8029CF60(void *arg0, s32 arg1) {
+    extern f32 lbl_805750A0;
+    f32 temp_f1;
+    s32 var_r4;
+    u32 temp_r0;
+    u32 temp_r5;
+    u32 temp_r6;
+
+    var_r4 = arg1;
+    temp_r6 = M2C_FIELD(arg0, u32 *, 8);
+    temp_r5 = M2C_FIELD(arg0, u32 *, 0x10);
+    if (temp_r5 < temp_r6) {
+        temp_r0 = temp_r5 + var_r4;
+        if (temp_r0 <= temp_r6) {
+            M2C_FIELD(arg0, u32 *, 0x10) = temp_r0;
+            return;
+        }
+        M2C_FIELD(arg0, u32 *, 0x10) = temp_r6;
+        var_r4 -= temp_r6 - temp_r5;
+        goto block_4;
+    }
+block_4:
+    temp_f1 = M2C_FIELD(arg0, f32 *, 0x14) + ((M2C_FIELD(arg0, f32 *, 4) * (f32) var_r4) / lbl_805750A0);
+    M2C_FIELD(arg0, f32 *, 0x14) = (f32) (temp_f1 - (f32) (s32) temp_f1);
+}
+
 void fn_8029D120(void) {
     M2C_UNK fn_802A0210();
     fn_802A0210();
