@@ -1,6 +1,7 @@
 /* Functions from 0x800843A8 to 0x80085004, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma dont_inline on
 void fn_80084434(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xCC) = -1;
     M2C_FIELD(arg0, s32 *, 0xD0) = 0;
@@ -12,6 +13,7 @@ void fn_80084434(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
 }
+#pragma dont_inline off
 
 void *fn_80084464(void *arg0, s32 arg1) {
     M2C_UNK fn_80078824(void *, s32);
