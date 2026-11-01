@@ -387,6 +387,18 @@ void fn_8022FEF4(void *arg0, s32 arg1, s32 arg2) {
     fn_802371E8();
 }
 
+#pragma dont_inline on
+M2C_UNK fn_802305E0(s32 arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    void fn_80230618(s32);
+
+    fn_802371E4();
+    fn_80230618(arg0);
+    fn_802371E8();
+}
+#pragma dont_inline off
+
 void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
