@@ -1461,6 +1461,129 @@ f32 fn_802B7B80(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x50);
 }
 
+f32 fn_802B84E0(Obj802B42E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
+M2C_UNK fn_802B7B90(void *);
+M2C_UNK fn_802B75C0();
+extern const f32 lbl_80575244;
+extern f32 lbl_80575250;
+Obj802B42E0 objA, objB, objC;
+f32 rectA[4], rectB[4], rectC[4];
+s32 strB, strC;
+f32 width, height, extent;
+s32 flags, pair1, pair0;
+u32 mode;
+flags=arg0->tail.unk5C;
+width=lbl_80575244;
+mode=flags&0x333;
+height=width;
+if (mode!=0x300 && (s32)mode!=0) {
+rectA[0]=width;rectA[1]=width;rectA[2]=width;rectA[3]=width;
+objA.head.v[0]=arg0->head.v[0];
+objA.head.v[1]=arg0->head.v[1];
+objA.head.v[2]=arg0->head.v[2];
+objA.head.v[3]=arg0->head.v[3];
+objA.head.v[4]=arg0->head.v[4];
+objA.head.v[5]=arg0->head.v[5];
+objA.head.v[6]=arg0->head.v[6];
+objA.head.v[7]=arg0->head.v[7];
+objA.head.v[8]=arg0->head.v[8];
+{ s32 first, second; first=arg0->head.v[9]; second=arg0->head.v[10]; objA.head.v[10]=second; objA.head.v[9]=first; }
+{ s32 first, second; first=arg0->head.v[11]; second=arg0->head.v[12]; objA.head.v[12]=second; objA.head.v[11]=first; }
+objA.head.v[13]=arg0->head.v[13];
+{ s32 first, second; first=arg0->head.v[14]; second=arg0->head.v[15]; objA.head.v[15]=second; objA.head.v[14]=first; }
+objA.tail.unk40=arg0->tail.unk40;
+objA.tail.unk42=arg0->tail.unk42;
+objA.tail.unk43=arg0->tail.unk43;
+objA.tail.unk44=arg0->tail.unk44;
+objA.tail.unk48=arg0->tail.unk48;
+objA.tail.unk4C=arg0->tail.unk4C;
+objA.tail.unk50=arg0->tail.unk50;
+objA.tail.unk54=arg0->tail.unk54;
+objA.tail.unk58=arg0->tail.unk58;
+objA.tail.unk5C=flags; objA.tail.unk60=arg0->tail.unk60;
+
+((M2C_UNK (*)(void *,void *,s32,s32))fn_802B7B90)(&objA,rectA,arg3,arg4);
+fn_802B31E0(&objA,0);
+width=rectA[0]+rectA[2];height=rectA[1]+rectA[3];
+}
+mode=arg0->tail.unk5C&0x30;
+if(mode==0x10){ f32 t1=width*lbl_80575250; *arg1-=t1; }
+else if(mode==0x20)*arg1-=width;
+mode=arg0->tail.unk5C&0x300;
+if(mode==0x100){ f32 t2=height*lbl_80575250; *arg2-=t2; }
+else if(mode==0x200)*arg2-=height;
+flags=arg0->tail.unk5C;
+mode=flags&3;
+if(mode==1) {
+strB=arg3;
+rectB[0]=lbl_80575244;rectB[1]=lbl_80575244;rectB[2]=lbl_80575244;rectB[3]=lbl_80575244;
+objB.head.v[0]=arg0->head.v[0];
+objB.head.v[1]=arg0->head.v[1];
+objB.head.v[2]=arg0->head.v[2];
+objB.head.v[3]=arg0->head.v[3];
+objB.head.v[4]=arg0->head.v[4];
+objB.head.v[5]=arg0->head.v[5];
+objB.head.v[6]=arg0->head.v[6];
+objB.head.v[7]=arg0->head.v[7];
+objB.head.v[8]=arg0->head.v[8];
+{ s32 first, second; first=arg0->head.v[9]; second=arg0->head.v[10]; objB.head.v[10]=second; objB.head.v[9]=first; }
+{ s32 first, second; first=arg0->head.v[11]; second=arg0->head.v[12]; objB.head.v[12]=second; objB.head.v[11]=first; }
+objB.head.v[13]=arg0->head.v[13];
+{ s32 first, second; first=arg0->head.v[14]; second=arg0->head.v[15]; objB.head.v[15]=second; objB.head.v[14]=first; }
+objB.tail.unk40=arg0->tail.unk40;
+objB.tail.unk42=arg0->tail.unk42;
+objB.tail.unk43=arg0->tail.unk43;
+objB.tail.unk44=arg0->tail.unk44;
+objB.tail.unk48=arg0->tail.unk48;
+objB.tail.unk4C=arg0->tail.unk4C;
+objB.tail.unk50=arg0->tail.unk50;
+objB.tail.unk54=arg0->tail.unk54;
+objB.tail.unk58=arg0->tail.unk58;
+objB.tail.unk5C=flags; objB.tail.unk60=arg0->tail.unk60;
+
+M2C_FIELD(&objB,f32 *,0x2C)=lbl_80575244;M2C_FIELD(&objB,f32 *,0x30)=lbl_80575244;
+fn_802B75C0(&objB,rectB,&strB,arg4);
+extent=rectB[2]-rectB[0];
+fn_802B31E0(&objB,0);
+{ f32 scale=lbl_80575250; f32 delta=width-extent; f32 prod=delta*scale; M2C_FIELD(arg0,f32 *,0x2C)=*arg1+prod; }
+} else if(mode==2) {
+strC=arg3;
+rectC[0]=lbl_80575244;rectC[1]=lbl_80575244;rectC[2]=lbl_80575244;rectC[3]=lbl_80575244;
+objC.head.v[0]=arg0->head.v[0];
+objC.head.v[1]=arg0->head.v[1];
+objC.head.v[2]=arg0->head.v[2];
+objC.head.v[3]=arg0->head.v[3];
+objC.head.v[4]=arg0->head.v[4];
+objC.head.v[5]=arg0->head.v[5];
+objC.head.v[6]=arg0->head.v[6];
+objC.head.v[7]=arg0->head.v[7];
+objC.head.v[8]=arg0->head.v[8];
+{ s32 first, second; first=arg0->head.v[9]; second=arg0->head.v[10]; objC.head.v[10]=second; objC.head.v[9]=first; }
+{ s32 first, second; first=arg0->head.v[11]; second=arg0->head.v[12]; objC.head.v[12]=second; objC.head.v[11]=first; }
+objC.head.v[13]=arg0->head.v[13];
+{ s32 first, second; first=arg0->head.v[14]; second=arg0->head.v[15]; objC.head.v[15]=second; objC.head.v[14]=first; }
+objC.tail.unk40=arg0->tail.unk40;
+objC.tail.unk42=arg0->tail.unk42;
+objC.tail.unk43=arg0->tail.unk43;
+objC.tail.unk44=arg0->tail.unk44;
+objC.tail.unk48=arg0->tail.unk48;
+objC.tail.unk4C=arg0->tail.unk4C;
+objC.tail.unk50=arg0->tail.unk50;
+objC.tail.unk54=arg0->tail.unk54;
+objC.tail.unk58=arg0->tail.unk58;
+objC.tail.unk5C=flags; objC.tail.unk60=arg0->tail.unk60;
+
+M2C_FIELD(&objC,f32 *,0x2C)=lbl_80575244;M2C_FIELD(&objC,f32 *,0x30)=lbl_80575244;
+fn_802B75C0(&objC,rectC,&strC,arg4);
+extent=rectC[2]-rectC[0];
+fn_802B31E0(&objC,0);
+M2C_FIELD(arg0,f32 *,0x2C)=*arg1+(width-extent);
+} else M2C_FIELD(arg0,f32 *,0x2C)=*arg1;
+if((u32)(arg0->tail.unk5C&0x300)==0x300) M2C_FIELD(arg0,f32 *,0x30)=*arg2;
+else M2C_FIELD(arg0,f32 *,0x30)=*arg2+fn_802B32E0(arg0);
+return width;
+}
+
 s32 fn_802B89C0(void *arg0, s32 arg1, s32 arg2) {
     return arg2 == (M2C_FIELD(arg0, s32 *, 0x5C) & arg1);
 }
