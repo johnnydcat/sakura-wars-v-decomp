@@ -33,6 +33,7 @@ s32 fn_80096920(void) {
     return lbl_8056FE28;
 }
 
+#pragma dont_inline on
 void *fn_8009695C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
@@ -70,6 +71,23 @@ void *fn_800976E4(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         fn_800B6A00(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
+void *fn_8009773C(void *arg0, s32 arg1) {
+    M2C_UNK fn_800B6A00(void *, s32);
+    void *fn_8009695C(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        if ((char *) arg0 + 0x1C != NULL) {
+            fn_800B6A00((char *) arg0 + 0x1C, 0);
+        }
+        fn_8009695C(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }
