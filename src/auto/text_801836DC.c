@@ -165,3 +165,8 @@ void fn_801C5EE0(void) {
 
 }
 
+void fn_801C6048(void) {
+    M2C_UNK fn_801C3E70();
+    fn_801C3E70();
+}
+
