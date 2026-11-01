@@ -4540,7 +4540,7 @@ f32 fn_80045774(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
     obj = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(obj, u32 *, 0x18);
-    type = ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw >> 24) | (raw << 24);
+    type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     diff = farg1 - farg0;
     switch (type) {
     case 0:
