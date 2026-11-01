@@ -128,6 +128,10 @@ s32 fn_802D3580(void) {
     return lbl_805703D8;
 }
 
+s32 fn_802D41F0(void *arg0) {
+    return *M2C_FIELD(arg0, s32 **, 0) + M2C_FIELD(arg0, s32 *, 4);
+}
+
 s32 fn_802D4210(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 8);
 }
