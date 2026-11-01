@@ -88,6 +88,13 @@ void fn_80342810(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0xA) = arg1;
 }
 
+s32 fn_80342910(void *arg0, s32 arg1) {
+    if (arg1 == 0) {
+        return M2C_FIELD(arg0, s32 *, 0);
+    }
+    return M2C_FIELD((arg1 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4);
+}
+
 s32 nandIsInitialized(void) {
     extern s32 s_libState_805706A8;
     return (s_libState_805706A8 - 2) == 0;
