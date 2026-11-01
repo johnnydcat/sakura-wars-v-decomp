@@ -405,6 +405,24 @@ void fn_8035C260(void) {
 
 }
 
+s32 fn_8035C620(void) {
+    extern s32 lbl_805708BC;
+    extern s32 lbl_805708C0;
+    extern s32 lbl_805708C4;
+    s32 temp_r3;
+    s32 var_r3;
+
+    var_r3 = lbl_805708C0 - 0x24;
+    if (var_r3 < 0) {
+        var_r3 += lbl_805708C4;
+    }
+    temp_r3 = var_r3 - lbl_805708BC;
+    if (temp_r3 < 0) {
+        return temp_r3 + lbl_805708C4;
+    }
+    return temp_r3;
+}
+
 void *fn_8035C780(void) {
     extern u8 lbl_804FB680[720];
 
