@@ -1036,6 +1036,11 @@ void fn_80383F70(void) {
 
 }
 
+void fn_80383F74(s32 arg0) {
+    extern s32 lbl_8056B740[];
+    lbl_8056B740[0] = arg0;
+}
+
 M2C_UNK *fn_80383F80(void) {
     extern M2C_UNK lbl_8056B740[24];
 
