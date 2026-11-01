@@ -176,6 +176,17 @@ void fn_802AD820(void *arg0, f32 farg0) {
     }
 }
 
+void fn_802AD860(void *arg0,s32 arg1,f32 farg0){
+ extern f32 lbl_80575184;
+ void *p;
+ if(farg0<lbl_80575184) farg0=lbl_80575184;
+ p=(char *)arg0+arg1*4;
+ if(farg0!=M2C_FIELD(p,f32 *,0xC8)){
+ M2C_FIELD(p,f32 *,0xC8)=farg0;
+ M2C_FIELD(arg0,u16 *,0xA2)|=0x10;
+ }
+}
+
 s32 fn_802ADAE0(void *arg0) {
     M2C_UNK fn_80295100();
 
