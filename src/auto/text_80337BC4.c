@@ -36,3 +36,7 @@ void fn_8035C260(void) {
 
 }
 
+void fn_8035CA50(void) {
+
+}
+
