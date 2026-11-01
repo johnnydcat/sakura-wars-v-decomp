@@ -1,6 +1,20 @@
 /* Functions from 0x801FF814 to 0x802006B8, found by decomp-toolkit. */
 #include "common.h"
 
+void *fn_801FF814(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    void fn_801FF8D8(void *);
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_8040A078[14];
+    extern M2C_UNK lbl_80409FA0[40];
+
+    fn_80093C3C(arg0, arg1, 0x1002);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_8040A078;
+    fn_801FF8D8(arg0);
+    fn_8009518C(arg0, lbl_80409FA0);
+    return arg0;
+}
+
 void *fn_801FF86C(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -30,6 +44,28 @@ void fn_801FF8D8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, s32 *, 0xB0) = 0;
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
+}
+
+void fn_801FF9C4(void *arg0) {
+    M2C_UNK fn_800B6C20(s32);
+    extern const f32 lbl_805746F8;
+    void *p;
+    s32 cond;
+
+    if (M2C_FIELD(arg0, s32 *, 0xB0) == 0) {
+        return;
+    }
+    p = (void *) M2C_FIELD(arg0, s32 *, 0x9C);
+    cond = 0;
+    if (M2C_FIELD(p, u32 *, 4) & 0x40) {
+        if (M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0x98) >= lbl_805746F8) {
+            cond = 1;
+        }
+    }
+    if (!cond) {
+        return;
+    }
+    fn_800B6C20(M2C_FIELD(arg0, s32 *, 0xB0));
 }
 
 void fn_801FFA18(void) {
