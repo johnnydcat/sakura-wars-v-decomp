@@ -242,6 +242,12 @@ s32 fn_802335FC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC);
 }
 
+void fn_802336D8(void *arg0) {
+    if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 3) {
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    }
+}
+
 s32 fn_802336F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
