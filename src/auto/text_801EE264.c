@@ -46,6 +46,11 @@ s32 fn_801F0F8C(s32 arg0) {
     return lbl_803C6F90[arg0];
 }
 
+s32 fn_801F0FA0(s32 arg0) {
+    extern M2C_UNK lbl_803C6FA8[4];
+    return lbl_803C6FA8[arg0];
+}
+
 s32 fn_801F1B68(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0x1C8) & (1 << arg1);
 }
