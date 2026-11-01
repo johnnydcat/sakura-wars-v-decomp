@@ -10,6 +10,15 @@ void *fn_80294970(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_80297E70(void *arg0, s32 arg1) {
+    void fn_8000D810(void);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810();
+    }
+    return arg0;
+}
+
 void fn_80298900(s32 arg0) {
     M2C_UNK fn_80298770(s32);
     fn_80298770(arg0 + 4);
