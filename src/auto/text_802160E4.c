@@ -476,6 +476,18 @@ void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
     fn_802371E8();
 }
 
+s32 fn_8023223C(s32 arg0, s32 arg1, s32 arg2) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 fn_8023229C(s32, s32, s32);
+    s32 temp_r31;
+
+    fn_802371E4();
+    temp_r31 = fn_8023229C(arg0, arg1, arg2);
+    fn_802371E8();
+    return temp_r31;
+}
+
 M2C_UNK fn_80233268(s32 arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
