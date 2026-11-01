@@ -640,6 +640,12 @@ void fn_80373900(void) {
     }
 }
 
+void fn_80373B0C(s32 arg0, s32 arg1) {
+    void fn_8037D0E8(s32, s32);
+
+    fn_8037D0E8(arg1, 0);
+}
+
 s32 fn_803740B8(void) {
     return 0;
 }
