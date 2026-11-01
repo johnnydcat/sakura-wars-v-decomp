@@ -65,6 +65,101 @@ void *fn_801F0698(void *arg0) {
     return temp_r3;
 }
 
+s32 fn_801F083C(s32 arg0) {
+    switch (arg0) {                                 /* irregular */
+    case 0x64:
+        return 1;
+    case 0x65:
+        return 3;
+    case 0x66:
+        return 4;
+    case 0x67:
+        return 5;
+    case 0x68:
+        return 6;
+    case 0x69:
+        return 7;
+    case 0x6A:
+        return 2;
+    case 0xBE:
+        return 8;
+    case 0xBF:
+        return 9;
+    case 0xC0:
+        return 0xA;
+    case 0xC8:
+        return 0xC;
+    case 0xC9:
+        return 0xE;
+    case 0xCA:
+        return 0xF;
+    case 0xCB:
+        return 0x10;
+    case 0xCC:
+        return 0x11;
+    case 0xCD:
+        return 0x12;
+    case 0xCE:
+        return 0xD;
+    case 0x122:
+        return 0x13;
+    case 0x123:
+        return 0x14;
+    case 0x124:
+        return 0x15;
+    case 0x12C:
+        return 0x17;
+    case 0x12D:
+        return 0x18;
+    case 0x12E:
+        return 0x19;
+    case 0x12F:
+        return 0x1A;
+    case 0x130:
+        return 0x1B;
+    case 0x190:
+        return 0x1D;
+    case 0x191:
+        return 0x1E;
+    case 0x192:
+        return 0x1F;
+    case 0x193:
+        return 0x20;
+    case 0x194:
+        return 0x21;
+    case 0x195:
+        return 0x22;
+    case 0x1F4:
+        return 0x24;
+    case 0x1F5:
+        return 0x25;
+    case 0x1F6:
+        return 0x26;
+    case 0x1F7:
+        return 0x27;
+    case 0x1F8:
+        return 0x28;
+    case 0x1F9:
+        return 0x29;
+    case 0x1FA:
+        return 0x2B;
+    case 0x258:
+        return 0x2D;
+    case 0x259:
+        return 0x2E;
+    case 0x25A:
+        return 0x2F;
+    case 0x25B:
+        return 0x30;
+    case 0x25C:
+        return 0x31;
+    case 0x25D:
+        return 0x32;
+    default:
+        return -1;
+    }
+}
+
 s32 fn_801F0F1C(s32 arg0) {
     s32 fn_801F083C();
     extern s32 lbl_804094B0[52];
