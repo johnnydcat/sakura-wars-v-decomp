@@ -1806,6 +1806,13 @@ void fn_80061648(void) {
     fn_8039E544();
 }
 
+void fn_800618D8(void) {
+    M2C_UNK fn_8035F1A0(M2C_UNK);
+    M2C_UNK fn_8035F1A4(M2C_UNK);
+    fn_8035F1A4(0);
+    fn_8035F1A0(0);
+}
+
 s32 fn_80062B4C(void) {
     return 0;
 }
