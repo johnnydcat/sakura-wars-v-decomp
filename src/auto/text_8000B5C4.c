@@ -3742,6 +3742,7 @@ void fn_800696C0(void) {
 
 }
 
+#pragma dont_inline on
 void fn_8006A268(void *arg0) {
     M2C_UNK fn_8008D290(void *, void *);
     void *obj;
@@ -3752,7 +3753,6 @@ void fn_8006A268(void *arg0) {
     }
 }
 
-#pragma dont_inline on
 void fn_8006A2A8(s32 arg0) {
     M2C_UNK fn_8007E4F0(void *, s32);
     void *obj;
