@@ -1610,6 +1610,19 @@ void fn_803AB7BC(void *arg0) {
     }
 }
 
+void fn_803AB814(void *arg0) {
+    M2C_UNK fn_803ABC90(s32);
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x18);
+    if (temp_r4 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x20) = 5;
+        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+        fn_803ABC90(temp_r4);
+        M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    }
+}
+
 void fn_803ABC60(void) {
 
 }
