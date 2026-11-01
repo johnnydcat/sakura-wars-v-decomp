@@ -5,3 +5,9 @@ void fn_8029B550(void) {
     M2C_UNK fn_802B1960();
     fn_802B1960();
 }
+
+void fn_8029D120(void) {
+    M2C_UNK fn_802A0210();
+    fn_802A0210();
+}
+
