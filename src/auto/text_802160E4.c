@@ -556,6 +556,14 @@ void fn_80231EF4(void) {
     fn_802371E8();
 }
 
+void fn_80231F18(void) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+
+    fn_802371E4();
+    fn_802371E8();
+}
+
 s32 fn_8023223C(s32 arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
