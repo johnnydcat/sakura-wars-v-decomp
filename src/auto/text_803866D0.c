@@ -554,6 +554,13 @@ s32 fn_803AA9C0(void) {
     return 0x5BFFC0;
 }
 
+s32 fn_803AB474(void *arg0) {
+    if (arg0 != NULL) {
+        return M2C_FIELD(arg0, s32 *, 0xC);
+    }
+    return 0;
+}
+
 s32 fn_803AB6A4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
