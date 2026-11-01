@@ -1,6 +1,13 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80367774(s32 arg0) {
+    extern void *lbl_805709B8;
+    if (((void *) lbl_805709B8 != NULL) && !(M2C_FIELD(lbl_805709B8, s32 *, 4) & 0x40000000)) {
+        M2C_FIELD(lbl_805709B8, s32 *, 0x204) = arg0;
+    }
+}
+
 void fn_803677D4(void) {
     M2C_UNK fn_803677E0(f32, f32);
     extern f32 lbl_805756A8;
