@@ -18,6 +18,18 @@ s32 fn_80220944(void) {
     return 0;
 }
 
+void fn_80220964(s32 arg0) {
+    M2C_UNK fn_80224240(s32 *);
+    M2C_UNK fn_802242C8(s32);
+    s32 sp8;
+    s32 temp_r3;
+
+    fn_80224240(&sp8);
+    temp_r3 = sp8 + arg0;
+    sp8 = temp_r3;
+    fn_802242C8(temp_r3);
+}
+
 void fn_80224578(void) {
     M2C_UNK fn_802209A4();
     fn_802209A4();
