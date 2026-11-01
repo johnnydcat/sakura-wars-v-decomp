@@ -5356,9 +5356,9 @@ void fn_8013007C(s32 arg0) {
     fn_8012EC8C(arg0 - 0x14);
 }
 
-void fn_80130084(s32 arg0) {
-    M2C_UNK fn_80130000(s32);
-    fn_80130000(arg0 - 0x34);
+void fn_80130084(s32 arg0, s32 arg1) {
+    void *fn_80130000(void *, s32);
+    fn_80130000((char *) arg0 - 0x34, arg1);
 }
 
 void fn_8013008C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
