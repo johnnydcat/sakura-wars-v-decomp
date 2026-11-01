@@ -95,6 +95,14 @@ void fn_80340D90(s32 arg0, s32 arg1) {
     lbl_8057067E = 0;
 }
 
+void fn_80340DB0(s32 arg0, s32 arg1) {
+    extern u8 lbl_8057067A;
+    extern u8 lbl_8057067E;
+
+    lbl_8057067A = arg1 == 0;
+    lbl_8057067E = 0;
+}
+
 void fn_80341670(void) {
     extern s32 lbl_80570658;
     lbl_80570658 = 1;
@@ -762,6 +770,12 @@ void fn_8035E8CC(void *arg0, s32 *arg1) {
 
 s32 fn_8035E8D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xF0);
+}
+
+void fn_8035E924(s32 arg0, void *arg1) {
+    M2C_UNK fn_8035ECF4(s32, s32, s32, f32, f32, f32);
+
+    fn_8035ECF4(arg0, 1, 0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8));
 }
 
 s32 fn_8035EB38(s32 arg0) {
