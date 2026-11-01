@@ -3416,6 +3416,14 @@ void *fn_8013743C(void *arg0) {
     return arg0;
 }
 
+void fn_80137480(s32 arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_801A47CC(s32);
+
+    fn_801B3A84(arg0, 0x186A0);
+    fn_801A47CC(arg0);
+}
+
 void fn_80137608(s32 arg0) {
     M2C_UNK fn_801379A4(s32, M2C_UNK);
     M2C_UNK fn_801C01AC();
