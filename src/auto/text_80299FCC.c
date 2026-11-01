@@ -10,6 +10,14 @@ s32 fn_8029BB60(void) {
     return 0x78;
 }
 
+s32 fn_8029BCB0(void) {
+    return 0x20;
+}
+
+s32 fn_8029BCC0(void) {
+    return 0x20;
+}
+
 s32 fn_8029BCD0(void) {
     return 4;
 }
@@ -30,6 +38,10 @@ s32 fn_8029BD10(void) {
     return 1;
 }
 
+u8 fn_8029BD20(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x6C);
+}
+
 s32 fn_8029BD30(void) {
     return 0;
 }
@@ -42,6 +54,11 @@ s32 fn_8029BD50(void) {
     return 0;
 }
 
+M2C_UNK *fn_8029BD60(void) {
+    extern M2C_UNK lbl_80570200;
+    return &lbl_80570200;
+}
+
 s32 fn_8029BD70(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x74);
 }
@@ -52,6 +69,10 @@ s32 fn_8029BD90(void) {
 
 s32 fn_8029BDA0(void) {
     return 0;
+}
+
+void fn_8029C130(void *arg0, s8 arg1) {
+    M2C_FIELD(arg0, s8 *, 0x14) = arg1;
 }
 
 void fn_8029D120(void) {
@@ -67,7 +88,87 @@ void fn_8029D150(void) {
 
 }
 
+u8 fn_8029D160(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0xCE);
+}
+
+u8 fn_8029D170(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0xCD);
+}
+
+u8 fn_8029D180(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0xCC);
+}
+
+void fn_8029D1A0(s32 arg0) {
+    M2C_UNK fn_8029FEC0(s32);
+    fn_8029FEC0(arg0 - 0xB4);
+}
+
+void fn_8029D1B0(s32 arg0) {
+    M2C_UNK fn_8029D130(s32);
+    fn_8029D130(arg0 - 0xC0);
+}
+
+void fn_8029E550(s32 arg0) {
+    M2C_UNK fn_8029CE00(s32);
+    fn_8029CE00(arg0 + 8);
+}
+
+void fn_8029E7A0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+}
+
+void fn_8029E7B0(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
+void fn_8029FDF0(void *arg0, s8 arg1) {
+    M2C_FIELD(arg0, s8 *, 0xE9) = arg1;
+}
+
+void fn_8029FE00(void *arg0, s8 arg1) {
+    M2C_FIELD(arg0, s8 *, 0xCF) = arg1;
+}
+
 void fn_802A0860(void) {
 
+}
+
+void fn_802A0870(s32 arg0) {
+    M2C_UNK fn_8029F510(s32);
+    fn_8029F510(arg0 - 0xB4);
+}
+
+void fn_802A0880(s32 arg0) {
+    M2C_UNK fn_8029F510(s32);
+    fn_8029F510(arg0 - 0xC0);
+}
+
+void fn_802A0DB0(s32 arg0) {
+    M2C_UNK fn_8029FE10(s32);
+    fn_8029FE10(arg0 + 0x110);
+}
+
+void fn_802A0ED0(void *arg0) {
+    M2C_UNK fn_802A1090(s32);
+    fn_802A1090(M2C_FIELD(arg0, s32 *, 0x274));
+}
+
+s32 fn_802A1040(s32 arg0) {
+    return arg0 + 0x110;
+}
+
+s32 fn_802A1050(s32 arg0) {
+    return arg0 + 0x110;
+}
+
+u8 fn_802A1060(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x289);
+}
+
+M2C_UNK *fn_802A1070(void) {
+    extern M2C_UNK lbl_805701A0;
+    return &lbl_805701A0;
 }
 
