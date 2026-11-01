@@ -76,7 +76,6 @@ return_zero:
     }
     dec[4] = new_length;
 }
-#pragma optimize_for_size off
 
 s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r4;
