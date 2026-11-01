@@ -47,6 +47,10 @@ f32 fn_8000D5EC(void) {
     return lbl_80570C80;
 }
 
+s32 fn_8000D5F4(void) {
+    return 0;
+}
+
 s32 fn_8000D5FC(void) {
     return 1;
 }
