@@ -97,3 +97,8 @@ void fn_8010EAA4(void) {
 
 }
 
+void fn_80112698(void) {
+    M2C_UNK fn_801A47CC();
+    fn_801A47CC();
+}
+
