@@ -110,6 +110,10 @@ s32 fn_801E6AE8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x51C);
 }
 
+s32 fn_801E7994(void *arg0) {
+    return (M2C_FIELD(arg0, s32 *, 0x500) - 0x11) == 0;
+}
+
 void fn_801E7A70(void *arg0) {
     M2C_UNK fn_801F077C(s32);
     fn_801F077C(M2C_FIELD(arg0, s32 *, 0xB4));
