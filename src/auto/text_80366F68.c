@@ -360,6 +360,18 @@ s32 fn_8036AFC8(void *arg0) {
     return M2C_FIELD(temp_r3, s32 *, 0x7C);
 }
 
+s32 fn_8036B10C(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_8036BF48();
+    s32 fn_8036F914(s32, void *, s32, s32);
+    void *temp_r6;
+
+    temp_r6 = M2C_FIELD(arg0, void **, 0x40);
+    if ((temp_r6 != NULL) && (arg1 >= 0) && ((s32) M2C_FIELD(temp_r6, s32 *, 0x7C) > arg1) && (fn_8036BF48() != 0)) {
+        return fn_8036F914(M2C_FIELD(arg0, s32 *, 0xF0), M2C_FIELD(arg0, void **, 0x40), arg1, arg2);
+    }
+    return 0;
+}
+
 void fn_8036B2A0(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x6C) = farg0;
     M2C_FIELD(arg0, f32 *, 0x74) = farg1;
