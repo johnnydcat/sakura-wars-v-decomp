@@ -435,6 +435,10 @@ void fn_80025660(void) {
 
 }
 
+s32 fn_80026DDC(void) {
+    return 0x78;
+}
+
 void fn_800273A4(void) {
     M2C_UNK fn_80026BF8();
     fn_80026BF8();
