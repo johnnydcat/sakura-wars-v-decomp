@@ -258,6 +258,15 @@ s32 OSGetConsoleSimulatedMem2Size(void) {
     return *(s32 *)0x8000311C;
 }
 
+s32 fn_80351220(s32 arg0) {
+    M2C_UNK __OSMaskInterrupts(M2C_UNK);
+    if (arg0 != 0) {
+        *(s16 *)0xCC004010 = 0xFF;
+        __OSMaskInterrupts(0xF0000000);
+    }
+    return 1;
+}
+
 void fn_80351D20(s32 *arg0, s32 *arg1) {
     extern s32 lbl_80570760;
     extern s32 lbl_80570764;
