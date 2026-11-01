@@ -888,6 +888,17 @@ void fn_8037D4B4(void *arg0, s32 arg1) {
     fn_8037DE54(M2C_FIELD(arg0, s32 *, 0x14), var_r4);
 }
 
+f32 fn_8037E0B4(void *arg0, f32 farg0)
+{
+  extern f32 lbl_805757D0;
+  f32 *new_var;
+  extern f32 lbl_805757D8;
+  f32 temp_f5;
+  temp_f5 = lbl_805757D0;
+  temp_f5 = temp_f5 - farg0;
+  return (farg0 * ((*((f32 *) (((char *) arg0) + 8))) * farg0)) + ((temp_f5 * ((*((f32 *) (((char *) arg0) + 0))) * temp_f5)) + (temp_f5 * ((lbl_805757D8 * farg0) * (*(new_var = (f32 *) (((char *) arg0) + (4 ^ 0)))))));
+}
+
 void fn_8037E42C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0x4B495A49;
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
