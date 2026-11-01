@@ -1991,6 +1991,29 @@ void fn_800E2434(void) {
 
 }
 
+void fn_800E2438(void) {
+    M2C_UNK fn_8000FD20(void);
+    M2C_UNK fn_800C124C(void *, void *);
+    M2C_UNK fn_800BF484(void *);
+    void *fn_8001787C(s32);
+    void *fn_800BFEDC(void *, void *, s32, s32);
+    extern f32 lbl_805721E0;
+    void *temp_r30;
+    M2C_UNK temp_r5;
+    void *var_r31;
+
+    temp_r30 = (void *) fn_800C136C();
+    var_r31 = fn_8001787C(0x84);
+    if (var_r31 != NULL) {
+        temp_r5 = fn_8000FD20();
+        var_r31 = fn_800BFEDC(var_r31, temp_r30, temp_r5, 0xFFFF);
+        fn_800BFF78(var_r31, lbl_805721E0);
+        fn_800BF478(var_r31, 1);
+        fn_800BF484(var_r31);
+        fn_800C124C(temp_r30, var_r31);
+    }
+}
+
 #pragma dont_inline on
 void fn_800E24CC(void) {
     s32 fn_800C136C(void);
@@ -2209,7 +2232,7 @@ void fn_800EC6D4(s32 arg0, s32 arg1) {
     M2C_UNK fn_800EC560();
     M2C_UNK fn_800EC504(s32, s32, s32, void *);
     M2C_UNK fn_800ED740(s32, M2C_UNK, void *);
-    u8 sp8[0x1C];
+    u8 sp8[0xC];
     M2C_UNK temp_r31;
 
     temp_r31 = fn_800EC560(arg1);
