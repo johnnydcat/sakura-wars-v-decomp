@@ -251,6 +251,11 @@ s32 fn_80393C0C(s32 arg0, s32 arg1) {
     return arg0 + arg1;
 }
 
+void fn_80394FE8(s32 arg0, s32 arg1) {
+    extern s32 lbl_80439BF8[128];
+    lbl_80439BF8[arg0] = arg1;
+}
+
 void fn_80394FFC(s32 arg0) {
     extern s32 lbl_8056FB90;
     lbl_8056FB90 = arg0;
