@@ -65,6 +65,13 @@ s32 fn_801867E0(void *arg0, s32 *arg1) {
     return 0x10;
 }
 
+void fn_8018754C(s32 arg0) {
+    M2C_UNK fn_801869F4();
+    M2C_UNK fn_80186CA0(s32);
+    fn_801869F4();
+    fn_80186CA0(arg0);
+}
+
 void fn_801875B4(void) {
     M2C_UNK fn_80186EC0();
     fn_80186EC0();
@@ -109,7 +116,7 @@ void fn_80188930(s32 arg0) {
     fn_801880A0(arg0 - 0x34);
 }
 
-void fn_801892E8(s32 arg0) {
+s32 fn_801892E8(s32 arg0) {
     fn_801BE33C(arg0);
 }
 
