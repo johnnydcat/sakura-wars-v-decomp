@@ -223,10 +223,11 @@ void *fn_802A4490(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline on
 void fn_802A6A80(void *arg0) {
     fn_802A2530((s8 *) arg0 - 0xC);
 }
-
+#pragma dont_inline off
 void fn_802A6A90(s32 arg0) {
     M2C_UNK fn_802A5470(s32);
     fn_802A5470(arg0 - 0xC);
