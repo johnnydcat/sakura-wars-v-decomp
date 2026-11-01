@@ -206,6 +206,12 @@ void fn_80396D54(void) {
     fn_80396C6C();
 }
 
+void fn_8039762C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+
 s32 fn_80397FA4(void **arg0) {
     return M2C_FIELD(*arg0, s32 *, 0x18);
 }
