@@ -998,9 +998,9 @@ void fn_800F6E54(s32 arg0) {
     fn_800F5770(arg0 - 0x34);
 }
 
-void fn_800F6E5C(s32 arg0) {
-    M2C_UNK fn_800F6C18(s32);
-    fn_800F6C18(arg0 - 0x34);
+void fn_800F6E5C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800F6C18(s32, s32);
+    fn_800F6C18(arg0 - 0x34, arg1);
 }
 
 void fn_800F6E64(s32 arg0) {
