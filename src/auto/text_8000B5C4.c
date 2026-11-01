@@ -906,6 +906,12 @@ s32 fn_8003FC34(void) {
     return 0x68;
 }
 
+void fn_80040410(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    M2C_FIELD(arg0, s32 *, 8) = arg3;
+}
+
 void fn_80040420(void) {
     M2C_UNK fn_803A1194();
     fn_803A1194();
