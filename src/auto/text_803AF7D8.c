@@ -9,6 +9,13 @@ void fn_803B00B0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
 }
 
+u32 fn_803B00B8(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+        M2C_FIELD(arg0, u32 *, 0x14) = (u32) (M2C_FIELD(arg0, u32 *, 0x14) - 1);
+    }
+    return (u32) M2C_FIELD(arg0, u32 *, 0x14) >> 0x1FU;
+}
+
 void fn_803B00DC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
