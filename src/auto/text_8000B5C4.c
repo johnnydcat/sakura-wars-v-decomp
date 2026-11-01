@@ -2576,6 +2576,18 @@ s32 fn_800417C0(void) {
     return 0x3C;
 }
 
+#pragma dont_inline on
+/* vtable setup for lbl_803E5D18 */
+M2C_UNK fn_80041AA0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern M2C_UNK lbl_803E5D18[16];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, void **, 4) = (void *) lbl_803E5D18;
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+
 void fn_80041B34(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80041AA0(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
