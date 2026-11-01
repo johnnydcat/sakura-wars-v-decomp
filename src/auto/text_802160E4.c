@@ -809,22 +809,22 @@ s32 fn_80235B18(void *arg0) {
 }
 
 void fn_80237184(void) {
-    extern s32 lbl_80454AC0;
-    extern s32 lbl_80454AC4;
+    extern s32 lbl_80454AC0[];
+    extern s32 lbl_80454AC4[];
 
-    lbl_80454AC4 = lbl_80454AC4 + 1;
-    if (lbl_80454AC4 == 1) {
-        lbl_80454AC0 = 0;
+    lbl_80454AC4[0] = lbl_80454AC4[0] + 1;
+    if (lbl_80454AC4[0] == 1) {
+        lbl_80454AC0[0] = 0;
     }
 }
 
 void fn_802371B0(void) {
-    extern s32 lbl_80454AC0;
-    extern s32 lbl_80454AC4;
+    extern s32 lbl_80454AC0[];
+    extern s32 lbl_80454AC4[];
 
-    lbl_80454AC4 = lbl_80454AC4 - 1;
-    if (lbl_80454AC4 == 0) {
-        lbl_80454AC0 = 0;
+    lbl_80454AC4[0] = lbl_80454AC4[0] - 1;
+    if (lbl_80454AC4[0] == 0) {
+        lbl_80454AC0[0] = 0;
     }
 }
 
