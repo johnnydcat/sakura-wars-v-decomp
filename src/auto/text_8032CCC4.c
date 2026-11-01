@@ -12,3 +12,9 @@ s32 fn_8032F160(void *arg0, u32 arg1) {
     return M2C_FIELD((M2C_FIELD(arg0, s32 *, 0xFC) + (arg1 * 8)), s32 *, 4);
 }
 
+void *fn_8032F1A0(void) {
+    extern u8 lbl_804E73D8[720];
+
+    return &lbl_804E73D8;
+}
+
