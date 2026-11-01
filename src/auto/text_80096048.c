@@ -53,6 +53,17 @@ s32 fn_80096CB8(void) {
     return 0;
 }
 
+void fn_80097364(void *arg0) {
+    M2C_UNK fn_800B6C78(void *);
+    M2C_UNK fn_800B6C20(void *);
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        fn_800B6C78((char *) arg0 + 0x50);
+    } else {
+        fn_800B6C20((char *) arg0 + 0x50);
+    }
+}
+
 void *fn_800976E4(void *arg0, s32 arg1) {
     M2C_UNK fn_800B6A00(void *, s32);
     M2C_UNK fn_8000D810(void *);
