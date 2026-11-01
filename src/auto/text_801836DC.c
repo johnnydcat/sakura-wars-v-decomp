@@ -864,6 +864,13 @@ void fn_801C5EE0(void) {
 
 }
 
+void fn_801C5FF8(void) {
+    extern void *lbl_80570010;
+    if ((void *) lbl_80570010 != NULL) {
+        M2C_FIELD(lbl_80570010, s32 *, 0x58) = (s32) (M2C_FIELD(lbl_80570010, s32 *, 0x58) & 0xFFFFFFFD);
+    }
+}
+
 void fn_801C6014(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
