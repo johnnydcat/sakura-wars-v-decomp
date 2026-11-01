@@ -487,6 +487,13 @@ void fn_800E0904(void) {
 
 }
 
+void fn_800E2288(void) {
+    extern s32 *lbl_8056FEF0;
+    if ((s32 *) lbl_8056FEF0 != NULL) {
+        *lbl_8056FEF0 = 6;
+    }
+}
+
 void *fn_800E231C(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
