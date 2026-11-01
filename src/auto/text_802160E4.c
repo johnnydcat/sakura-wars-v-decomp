@@ -1525,6 +1525,11 @@ void fn_80274C9C(s32 arg0) {
     fn_80272BE8(arg0, 0xFF000D0B);
 }
 
+void fn_80274CA8(s32 arg0) {
+    M2C_UNK fn_80272BE8();
+    fn_80272BE8(arg0, 0xFF000D0B);
+}
+
 s32 fn_80274DEC(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x2024), s32 *, 0x20);
 }
