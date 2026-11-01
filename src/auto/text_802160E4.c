@@ -1516,6 +1516,14 @@ void fn_8026C198(void) {
 
 }
 
+void fn_8026C19C(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_8026DDDC();
+    if (fn_8026DDDC() == 0) {
+        M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
+        M2C_FIELD(arg0, s32 *, 0xE8) = arg2;
+    }
+}
+
 void fn_8026D804(void) {
 
 }
