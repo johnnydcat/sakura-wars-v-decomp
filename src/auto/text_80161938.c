@@ -25,6 +25,7 @@ void *fn_80161BC0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline off
 void fn_801621D8(void *arg0) {
     M2C_UNK fn_80162FC8(void *);
     M2C_UNK fn_803ABC68(void *);
