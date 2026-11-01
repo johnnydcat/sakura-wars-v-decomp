@@ -2552,6 +2552,12 @@ s32 fn_80274308(void) {
     return 1;
 }
 
+M2C_UNK fn_80274C18(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80272BE8();
+
+    return fn_80272BE8(arg0, arg1);
+}
+
 s32 fn_80274C70(void) {
     return 0;
 }
