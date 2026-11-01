@@ -1,6 +1,8 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #include "common.h"
 
+extern u8 lbl_803F7BF0[];
+
 void fn_800F0230(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x08000000);
 }
