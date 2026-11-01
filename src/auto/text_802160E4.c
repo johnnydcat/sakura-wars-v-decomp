@@ -1333,6 +1333,11 @@ void fn_802704A0(s32 arg0, s32 arg1, s32 arg2) {
     fn_802704B0(arg0, arg1, arg2, 0);
 }
 
+void fn_802704A8(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_802704B0();
+    fn_802704B0(arg0, arg1, arg2, 1);
+}
+
 s32 fn_802707E8(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x74)), s32 *, 0x13D4);
 }
