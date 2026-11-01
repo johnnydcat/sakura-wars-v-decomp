@@ -1997,6 +1997,19 @@ M2C_UNK fn_80028E8C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     return (M2C_UNK) arg0;
 }
 
+void *fn_80028EC8(void *arg0, s32 arg1) {
+    M2C_UNK fn_80022A28(void *, s32);
+    void fn_8001BB1C();
+
+    if (arg0 != NULL) {
+        fn_80022A28(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80028F20(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80028E8C(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
