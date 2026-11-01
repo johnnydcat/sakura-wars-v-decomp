@@ -1737,6 +1737,12 @@ void fn_80289DBC(void) {
     fn_8023ECFC();
 }
 
+void *fn_80289DC0(void) {
+    extern u8 lbl_803D27F8[720];
+
+    return &lbl_803D27F8;
+}
+
 void fn_8028F994(s32 arg0, s32 arg1) {
     extern void *lbl_80570108;
     if ((void *) lbl_80570108 != NULL) {
