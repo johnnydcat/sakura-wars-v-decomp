@@ -40,6 +40,19 @@ void fn_8007FFAC(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+void fn_80080030(void *arg0, s32 arg1, s32 arg2) {
+    void *fn_8007F9D4(void *, s32);
+    void *fn_8007FA0C(void *, void *, s32);
+    M2C_UNK fn_8007BAD0(void *, s32, s32);
+    void *node;
+
+    node = fn_8007F9D4(arg0, -1);
+    while (node != NULL) {
+        fn_8007BAD0(node, arg1, arg2);
+        node = fn_8007FA0C(arg0, node, -1);
+    }
+}
+
 void fn_800800B4(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
