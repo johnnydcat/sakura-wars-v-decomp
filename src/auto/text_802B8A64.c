@@ -242,6 +242,17 @@ void fn_802D7220(void) {
 
 }
 
+s32 fn_802D7230(void) {
+    s32 fn_802CC9E0();
+    s32 var_r3;
+
+    var_r3 = fn_802CC9E0();
+    if (var_r3 == 0) {
+        var_r3 = 0;
+    }
+    return var_r3;
+}
+
 void fn_802D7260(void) {
     M2C_UNK fn_802CCA30();
     fn_802CCA30();
