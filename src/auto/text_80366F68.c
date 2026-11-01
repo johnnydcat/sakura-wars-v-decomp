@@ -168,6 +168,10 @@ s32 fn_80375B8C(void) {
     return 1;
 }
 
+s32 fn_80379B54(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x18);
+}
+
 s32 fn_80379B6C(void) {
     return 0;
 }
