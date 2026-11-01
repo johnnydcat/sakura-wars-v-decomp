@@ -4479,6 +4479,14 @@ s32 fn_8005C0C8(void) {
     return 4;
 }
 
+void fn_8005C260(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+
 s32 fn_8005C6C0(void) {
     return 0xB;
 }
