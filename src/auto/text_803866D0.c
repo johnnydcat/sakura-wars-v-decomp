@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
 
 s32 fn_8039AE3C(f32 farg0);
 f32 fn_8039AE58(s32 arg0);
@@ -876,9 +877,7 @@ void fn_8039CEBC(void) {
 }
 
 f32 fn_8039DF18(f32 farg0) {
-    f32 fabs(f32);
-
-    return fabs(farg0);
+    return __fabsf(farg0);
 }
 
 void fn_8039DF9C(f32 farg0, f32 farg1) {
@@ -2266,12 +2265,13 @@ s32 fn_803ABC88(void) {
 
 void fn_803AC664(s32 arg0, s32 arg1, ...) {
     M2C_UNK fn_803AC6F0(s32, s32, void *);
-    M2C_VA_STRUCT ap;
+    va_list ap;
 
-    ap.gpr = 0x02000000;
-    ap.overflow_arg_area = (u8 *) &ap + 0x20;
-    ap.reg_save_area = (u8 *) &ap - 0x60;
-    fn_803AC6F0(arg0, arg1, &ap);
+    *(u32 *) &ap = 0x02000000;
+    ap->overflow_arg_area = (char *) &ap + 0x20;
+    ap->reg_save_area = (char *) &ap - 0x60;
+    fn_803AC6F0(arg0, arg1, ap);
+    va_end(ap);
 }
 
 void *fn_803AD01C(void *arg0, s32 arg1) {
