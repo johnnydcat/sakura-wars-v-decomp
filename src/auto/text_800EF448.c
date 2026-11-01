@@ -2366,6 +2366,17 @@ void fn_80115654(s32 arg0) {
     fn_801155D0(arg0 - 0x34);
 }
 
+void fn_8011565C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_801156CC();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4D0);
+    if (temp_r3 != NULL) {
+        fn_801156CC(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 void fn_80115EA0(s32 arg0) {
     M2C_UNK fn_80115DB8(s32);
     fn_80115DB8(arg0 - 0x34);
