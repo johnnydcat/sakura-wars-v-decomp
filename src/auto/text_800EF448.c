@@ -1182,6 +1182,18 @@ void *fn_800FA468(void *arg0) {
     return arg0;
 }
 
+s32 fn_800FA6A8(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_800F92E0();
+    s32 fn_801C7CC8();
+    s32 temp_r3;
+
+    if (arg2 == 0) {
+        temp_r3 = fn_800F92E0();
+        return ((s32) ~((temp_r3 - arg1) | (arg1 - temp_r3)) >> 0x1F) & 0x64;
+    }
+    return fn_801C7CC8();
+}
+
 void fn_800FAA28(s32 arg0) {
     M2C_UNK fn_800FA714(s32);
     fn_800FA714(arg0 - 0x34);
