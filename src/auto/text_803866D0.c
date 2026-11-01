@@ -65,6 +65,10 @@ void fn_8038B89C(s32 arg0, s16 arg1) {
     *(s16 *) 0xCC008000 = arg1;
 }
 
+void fn_8038B8A8(s32 arg0, s16 arg1) {
+    *(s16 *) 0xCC008000 = arg1;
+}
+
 void fn_8038BBF8(void) {
     M2C_UNK fn_8038B8B4();
     fn_8038B8B4();
