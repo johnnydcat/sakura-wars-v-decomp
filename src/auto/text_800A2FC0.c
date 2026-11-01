@@ -1227,6 +1227,12 @@ s32 fn_800DA240(void) {
     return M2C_FIELD(lbl_8056FED0, s32 *, 0x5C);
 }
 
+void fn_800DB120(void *arg0) {
+    M2C_UNK fn_8001B480(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x60), 2, 1, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x60), 0xA, 1, 2);
+}
+
 s32 fn_800DB500(void) {
     s32 fn_800DB4EC(void *);
     extern s32 lbl_8056FED8;
