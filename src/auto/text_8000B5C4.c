@@ -5524,6 +5524,20 @@ s32 fn_8004BB68(void) {
     return 0x2BD;
 }
 
+void fn_8004BB70(void *arg0) {
+    s32 fn_80022E70(void *);
+
+    M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(arg0, void **, 0x1C);
+    while (M2C_FIELD(arg0, void **, 0x30) != NULL && fn_80022E70(M2C_FIELD(arg0, void **, 0x30)) != 0) {
+        M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void **, 0x1C);
+    }
+    if (M2C_FIELD(arg0, void **, 0x30) != NULL) {
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x10000000);
+    } else {
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x40000000);
+    }
+}
+
 #pragma dont_inline on
 void fn_8004BC68(void *arg0) {
     M2C_UNK fn_80022D84(void *);
