@@ -317,6 +317,10 @@ s32 fn_8035DF6C(void) {
     return 0;
 }
 
+s32 fn_8035DF74(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), u16 *, 0xC) & 0xF;
+}
+
 void fn_8035DF84(void) {
 
 }
