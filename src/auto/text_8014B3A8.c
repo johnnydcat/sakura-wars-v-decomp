@@ -4,3 +4,8 @@
 void fn_8014EDA0(void) {
 
 }
+
+void fn_8014EDA4(void) {
+
+}
+
