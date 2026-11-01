@@ -1182,7 +1182,7 @@ void *fn_800F46D8(void *arg0, s32 arg1) {
 #pragma dont_inline off
 
 void fn_800F4744(s32 arg0) {
-    M2C_UNK fn_800F4580(s32);
+    M2C_UNK fn_800F4580();
     fn_800F4580(arg0 - 0x34);
 }
 
