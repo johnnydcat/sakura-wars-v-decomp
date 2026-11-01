@@ -41,3 +41,38 @@ void fn_802A2680(void *arg0) {
     fn_802A3290(M2C_FIELD(arg0, s32 *, 4));
 }
 
+void fn_802A2690(void *arg0) {
+    M2C_UNK fn_802A35A0(s32);
+    fn_802A35A0(M2C_FIELD(arg0, s32 *, 4));
+}
+
+void fn_802A26A0(void *arg0) {
+    M2C_UNK fn_802A31E0(s32);
+    fn_802A31E0(M2C_FIELD(arg0, s32 *, 4));
+}
+
+void fn_802A26B0(void *arg0) {
+    M2C_UNK fn_802A3350(s32);
+    fn_802A3350(M2C_FIELD(arg0, s32 *, 4));
+}
+
+void fn_802A26C0(void *arg0) {
+    M2C_UNK fn_802A3460(s32);
+    fn_802A3460(M2C_FIELD(arg0, s32 *, 4));
+}
+
+void fn_802A26D0(void *arg0) {
+    M2C_UNK fn_802A36C0(s32);
+    fn_802A36C0(M2C_FIELD(arg0, s32 *, 4));
+}
+
+void fn_802A26E0(void *arg0) {
+    M2C_UNK fn_802A3700(s32);
+    fn_802A3700(M2C_FIELD(arg0, s32 *, 4));
+}
+
+void fn_802A26F0(void *arg0) {
+    M2C_UNK fn_802A3800(s32);
+    fn_802A3800(M2C_FIELD(arg0, s32 *, 4));
+}
+
