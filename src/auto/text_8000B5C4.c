@@ -1478,6 +1478,23 @@ void fn_8003D178(void) {
     fn_8003C850();
 }
 
+void *fn_8003F614(void *arg0) {
+    void *temp_r4;
+    void *temp_r5;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0xA0);
+    if (temp_r4 != NULL) {
+        temp_r5 = M2C_FIELD(temp_r4, void **, 0x58);
+        if (temp_r5 != NULL) {
+            M2C_FIELD(arg0, void **, 0xA0) = temp_r5;
+            M2C_FIELD(temp_r5, s32 *, 0x54) = 0;
+        } else {
+            M2C_FIELD(arg0, void **, 0xA0) = NULL;
+        }
+    }
+    return temp_r4;
+}
+
 s32 fn_8003FC34(void) {
     return 0x68;
 }
