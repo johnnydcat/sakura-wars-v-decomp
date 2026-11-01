@@ -208,6 +208,14 @@ s32 fn_801E8A34(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x24)), s32 *, 0x490);
 }
 
+void fn_801E9400(void *arg0, s32 arg1, s32 arg2) {
+    if (arg2 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x488) = (s32) (M2C_FIELD(arg0, s32 *, 0x488) | (1 << arg1));
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0x488) = (s32) (M2C_FIELD(arg0, s32 *, 0x488) & ~(1 << arg1));
+}
+
 s32 fn_801E9438(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0x488) & (1 << arg1);
 }
