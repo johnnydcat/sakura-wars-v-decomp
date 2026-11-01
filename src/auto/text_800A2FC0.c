@@ -42,6 +42,10 @@ s32 fn_800C5074(void) {
     return 1;
 }
 
+s32 fn_800C51C8(void) {
+    return 1;
+}
+
 void fn_800C9FF4(void) {
     M2C_UNK fn_800C9D44();
     fn_800C9D44();
