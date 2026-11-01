@@ -371,6 +371,13 @@ f32 fn_8036ED3C(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x64);
 }
 
+void fn_8036ED78(void *arg0, void *arg1, void *arg2) {
+    M2C_FIELD(arg1, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0x3C);
+    M2C_FIELD(arg1, f32 *, 4) = (f32) M2C_FIELD(arg0, f32 *, 0x40);
+    M2C_FIELD(arg2, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0x44);
+    M2C_FIELD(arg2, f32 *, 4) = (f32) M2C_FIELD(arg0, f32 *, 0x48);
+}
+
 void fn_8036F610(void) {
 
 }
