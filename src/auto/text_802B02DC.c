@@ -50,6 +50,20 @@ void fn_802B1760(s32 arg0) {
     fn_802AFF90(arg0 - 0xC0);
 }
 
+void *fn_802B1960(s32 *arg0, void *arg1) {
+    void **temp_r5;
+    void *temp_r6;
+
+    temp_r6 = M2C_FIELD(arg1, void **, 0);
+    temp_r5 = M2C_FIELD(arg1, void ***, 4);
+    M2C_FIELD(temp_r6, void ***, 4) = temp_r5;
+    *temp_r5 = temp_r6;
+    *arg0 -= 1;
+    M2C_FIELD(arg1, void **, 0) = NULL;
+    M2C_FIELD(arg1, void ***, 4) = NULL;
+    return temp_r6;
+}
+
 void *fn_802B19A0(void *arg0, s32 arg1) {
     void fn_8000D810(void);
 
