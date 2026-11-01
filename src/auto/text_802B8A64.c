@@ -468,6 +468,12 @@ s32 fn_8030BA40(s32 arg0) {
     return 1;
 }
 
+M2C_UNK *fn_8030C3E0(void) {
+    extern M2C_UNK lbl_804E62E0[24];
+
+    return *(M2C_UNK **) lbl_804E62E0;
+}
+
 s32 DVDLowUnmaskStatusInterrupts(void) {
     return 1;
 }
