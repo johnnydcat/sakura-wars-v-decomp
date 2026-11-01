@@ -4720,6 +4720,14 @@ void fn_80137608(s32 arg0) {
     fn_801379A4(arg0, 1);
 }
 
+void fn_80137B6C(void *arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_80192CA0(void *);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A1);
+    fn_80192CA0(arg0);
+}
+
 void fn_80137C94(s32 arg0) {
     M2C_UNK fn_80137BAC(s32);
     fn_80137BAC(arg0 - 0x34);
