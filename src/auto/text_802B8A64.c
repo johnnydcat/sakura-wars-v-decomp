@@ -579,6 +579,12 @@ void fn_802DB2D4(void) {
     M2C_FIELD(lbl_804D8B74, void (**)(s32, s32), 0x50)(1, 0);
 }
 
+void fn_802DB870(void) {
+    extern u8 lbl_804D8B74[];
+
+    M2C_FIELD(lbl_804D8B74, void (**)(s32, s32), 0x50)(1, 0);
+}
+
 void fn_802DB88C(void) {
 
 }
