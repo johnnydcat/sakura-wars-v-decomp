@@ -509,6 +509,11 @@ s32 fn_80018AC8(void) {
     return 0;
 }
 
+void fn_8001AEA4(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x7C) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+}
+
 void fn_8001B53C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x84) = arg1;
 }
