@@ -753,14 +753,11 @@ void fn_8035A650(void) {
     extern M2C_UNK lbl_804F7500[4];
     extern void *lbl_80570840;
     s32 i;
-    s32 j;
 
     lbl_80570840 = NULL;
-    for (i = 0; i < 2; i++) {
-        for (j = 0; j < 16; j++) {
-            lbl_804F7580[i * 16 + j] = 0;
-            lbl_804F7500[i * 16 + j] = 0;
-        }
+    for (i = 0; i < 32; i++) {
+        lbl_804F7580[i] = 0;
+        lbl_804F7500[i] = 0;
     }
 }
 
@@ -1733,14 +1730,10 @@ s32 fn_80363F2C(void) {
 
 u8 fn_80363F64(s32 arg0) {
     extern u32 lbl_80575680;
-    u32 sp8;
-    u8 *p;
-    s32 idx;
+    u8 sp8[4];
 
-    sp8 = lbl_80575680;
-    p = (u8 *) &sp8;
-    idx = arg0 & 3;
-    return p[idx];
+    *(u32 *) sp8 = lbl_80575680;
+    return sp8[arg0 & 3];
 }
 
 void *fn_80364104(void *arg0, s32 arg1) {
