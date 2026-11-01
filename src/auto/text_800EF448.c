@@ -3441,7 +3441,7 @@ void *fn_80107598(void *arg0) {
 }
 
 void fn_80107854(s32 arg0) {
-    M2C_UNK fn_8010768C(s32);
+    M2C_UNK fn_8010768C();
     fn_8010768C(arg0 - 0x34);
 }
 
