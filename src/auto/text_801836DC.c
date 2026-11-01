@@ -11,6 +11,11 @@ void fn_801836E4(s32 arg0) {
     fn_801830B4(arg0 - 0x2C0);
 }
 
+void fn_80184C34(s32 arg0) {
+    M2C_UNK fn_8000EC04(M2C_UNK, s32);
+    fn_8000EC04(4, arg0);
+}
+
 void fn_8018506C(s32 arg0) {
     M2C_UNK fn_80185004(s32);
     fn_80185004(arg0 - 0x34);
@@ -19,6 +24,11 @@ void fn_8018506C(s32 arg0) {
 void fn_80185074(s32 arg0) {
     M2C_UNK fn_80184408(s32);
     fn_80184408(arg0 - 0x34);
+}
+
+s32 fn_801867D0(void *arg0, s32 *arg1) {
+    *arg1 = M2C_FIELD(arg0, s32 *, 0x68);
+    return 0x10;
 }
 
 void fn_801875B4(void) {
@@ -245,6 +255,11 @@ void fn_8019AB30(s32 arg0) {
     fn_8019A9DC(arg0 - 0x34);
 }
 
+void fn_8019AD44(void) {
+    extern s32 lbl_8056FF68;
+    lbl_8056FF68 = 0;
+}
+
 void fn_8019AEBC(s32 arg0) {
     extern s32 lbl_8056FF74;
     lbl_8056FF74 = arg0;
@@ -316,8 +331,16 @@ void fn_801A0470(s32 arg0) {
     fn_801A0408(arg0 - 0x34);
 }
 
+void fn_801A0678(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
 void fn_801A0A54(void) {
 
+}
+
+s32 fn_801A0BFC(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 4) & 0x20000000;
 }
 
 void fn_801A187C(void) {
@@ -376,6 +399,10 @@ void fn_801A57C0(void) {
 
 }
 
+s32 fn_801A6844(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xB4) & 8;
+}
+
 void fn_801A73D8(void) {
 
 }
@@ -417,6 +444,10 @@ void fn_801AC8B8(s32 arg0) {
 
 void fn_801ACB40(void) {
 
+}
+
+void fn_801ACB44(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x4DC) = 0;
 }
 
 void fn_801ADCD4(void) {
@@ -494,6 +525,22 @@ void fn_801AF71C(s32 arg0) {
 void fn_801B3680(s32 arg0) {
     M2C_UNK fn_801B2FA4(s32);
     fn_801B2FA4(arg0 - 0x14);
+}
+
+void fn_801B6AAC(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+}
+
+void fn_801B6AB8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0xB0) = 0;
+}
+
+void fn_801B6AC4(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0xAC) = 1;
+}
+
+void fn_801B6AD0(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0xB0) = 1;
 }
 
 void fn_801B7408(s32 arg0) {
@@ -578,6 +625,10 @@ void fn_801C6194(s32 arg0) {
 void fn_801C619C(s32 arg0) {
     M2C_UNK fn_801C5D5C(s32);
     fn_801C5D5C(arg0 - 0x34);
+}
+
+void fn_801C6608(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x48) = 6;
 }
 
 void fn_801C8D20(s32 arg0) {
