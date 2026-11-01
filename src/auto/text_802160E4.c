@@ -305,6 +305,21 @@ void fn_8022D620(void *arg0) {
     fn_80233AB4(M2C_FIELD(arg0, s32 *, 4));
 }
 
+void fn_8022D628(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0x7FFFFFFF;
+    M2C_FIELD(arg0, s32 *, 0x3C) = -1;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, s8 *, 3) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+    M2C_FIELD(arg0, s8 *, 1) = 1;
+}
+
 void fn_8022D670(void *arg0) {
     M2C_UNK fn_80235A74(s32);
     fn_80235A74(M2C_FIELD(arg0, s32 *, 4));
