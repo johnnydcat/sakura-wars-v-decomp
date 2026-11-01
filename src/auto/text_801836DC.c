@@ -1,5 +1,16 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #include "common.h"
+typedef struct {
+    union {
+        f32 f;
+        s32 i;
+    } value;
+    void *obj;
+    s32 unk8;
+    s32 unkC;
+    s32 type;
+} Variant;
+
 
 void fn_801836DC(s32 arg0) {
     M2C_UNK fn_801831A8(s32);
@@ -434,6 +445,35 @@ void fn_801A21C8(void) {
 void fn_801A21CC(void) {
     M2C_UNK fn_800078F0();
     fn_800078F0();
+}
+
+s32 fn_801A21D0(s32 arg0) {
+    M2C_UNK fn_800A6B68(void *, s32, s32);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    Variant v;
+    void *obj;
+    s32 result;
+    s32 count;
+
+    fn_800A6B68(&v, 1, (arg0 * 16) + 0xF);
+    if (v.type == 0) {
+        result = v.value.i;
+    } else if (v.type == 1) {
+        result = (s32) v.value.f;
+    } else {
+        result = 0;
+    }
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+    return result;
 }
 
 void fn_801A25E4(void) {
