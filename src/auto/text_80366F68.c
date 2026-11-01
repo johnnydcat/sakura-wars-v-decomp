@@ -765,6 +765,16 @@ void fn_8037D4B4(void *arg0, s32 arg1) {
     fn_8037DE54(M2C_FIELD(arg0, s32 *, 0x14), var_r4);
 }
 
+void fn_8037E42C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0x4B495A49;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+}
+
 void fn_8037EF34(void) {
 
 }
