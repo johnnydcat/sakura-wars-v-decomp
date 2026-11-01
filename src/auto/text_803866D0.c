@@ -23,6 +23,19 @@ void fn_80387F80(M2C_UNK arg0) {
     fn_8039EBF0(arg0, 0x50);
 }
 
+s32 fn_80387F88(void *arg0, s32 arg1) {
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    void fn_8039EBFC();
+
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    if (arg1 != 0) {
+        fn_8039EBFC(arg0, arg1, 0x50);
+    } else {
+        fn_8039EBF0((M2C_UNK) arg0, 0x50);
+    }
+    return 1;
+}
+
 void fn_803880F0(void) {
 
 }
