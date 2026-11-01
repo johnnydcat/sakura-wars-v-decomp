@@ -9,3 +9,8 @@ void fn_80299EF4(void) {
 
 }
 
+void fn_80299F20(void *arg0) {
+    M2C_UNK fn_802A6B00(s32);
+    fn_802A6B00(M2C_FIELD(arg0, s32 *, 8));
+}
+
