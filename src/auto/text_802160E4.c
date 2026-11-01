@@ -239,3 +239,7 @@ void fn_802498DC(void) {
 
 }
 
+void fn_8024BC70(void) {
+
+}
+
