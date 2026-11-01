@@ -653,10 +653,10 @@ void fn_803A32C0(void) {
 }
 
 void fn_803A41E8(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A33DC(s32, s32, M2C_UNK *);
-    extern M2C_UNK fn_803A3C7C;
+    M2C_UNK fn_803A33DC(s32, s32, void (*)());
+    void fn_803A3C7C();
 
-    fn_803A33DC(arg0, arg1, &fn_803A3C7C);
+    fn_803A33DC(arg0, arg1, fn_803A3C7C);
 }
 
 s32 fn_803A4AD4(void *arg0) {
