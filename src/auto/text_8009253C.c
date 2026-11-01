@@ -60,18 +60,31 @@ s32 fn_800943B0(s32 arg0, s32 arg1, s32 *arg2) {
     M2C_UNK fn_80093A40(s32 *);
     M2C_UNK fn_80093BC4(s32 *, s32);
     s32 fn_800942B4(s32, s32 *);
-    s32 sp10;
-    s32 spC;
-    s32 sp8;
-    s32 temp_r31;
+    s32 buf[0x14];
+    s32 result;
 
-    fn_80093A40(&sp8);
-    sp8 = arg1;
-    spC = 1;
-    sp10 = *arg2;
-    temp_r31 = fn_800942B4(arg0, &sp8);
-    fn_80093BC4(&sp8, -1);
-    return temp_r31;
+    fn_80093A40(buf);
+    buf[0] = arg1;
+    buf[1] = 1;
+    buf[2] = *arg2;
+    result = fn_800942B4(arg0, buf);
+    fn_80093BC4(buf, -1);
+    return result;
+}
+
+s32 fn_80094DF4(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80093A40(s32 *);
+    M2C_UNK fn_80093BC4(s32 *, s32);
+    s32 fn_80094D50(s32, s32 *);
+    s32 buf[0x14];
+    s32 result;
+
+    fn_80093A40(buf);
+    buf[0] = arg1;
+    buf[1] = 0;
+    result = fn_80094D50(arg0, buf);
+    fn_80093BC4(buf, -1);
+    return result;
 }
 
 void fn_80095118(void *arg0) {
