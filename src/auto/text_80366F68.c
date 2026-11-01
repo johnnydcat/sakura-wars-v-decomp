@@ -510,6 +510,17 @@ void fn_8037D48C(void *arg0, s32 arg1) {
     fn_8037DDEC(M2C_FIELD(arg0, s32 *, 0x14), var_r4);
 }
 
+void fn_8037D4A0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037DE20(s32, s32);
+    s32 var_r4;
+
+    var_r4 = arg1;
+    if (var_r4 == 0) {
+        var_r4 = 0;
+    }
+    fn_8037DE20(M2C_FIELD(arg0, s32 *, 0x14), var_r4);
+}
+
 void fn_8037EF34(void) {
 
 }
