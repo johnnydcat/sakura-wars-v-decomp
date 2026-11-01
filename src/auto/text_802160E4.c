@@ -325,7 +325,7 @@ s32 fn_80227104(void) {
     M2C_FIELD(sp8, s32 *, 0) = 0x40;
     M2C_FIELD(sp8, u8 *, 8) = zero;
     M2C_FIELD(sp8, s32 *, 0xC) = temp_r6;
-    lbl_805700D0 = temp_r6 + 1;
+    lbl_805700D0 = temp_r6; lbl_805700D0 += 1;
     fn_80225864((s32 *) sp8, 0x40, zero, temp_r6);
     fn_80225588();
     return 0;
@@ -2475,6 +2475,12 @@ void fn_80272BC8(void *arg0) {
 void fn_80272BE4(void) {
     M2C_UNK fn_80272BE8();
     fn_80272BE8();
+}
+
+M2C_UNK fn_80272DCC(M2C_UNK *arg0) {
+    M2C_UNK fn_80244D08();
+
+    return fn_80244D08(arg0);
 }
 
 s32 fn_80272DD4(void) {
