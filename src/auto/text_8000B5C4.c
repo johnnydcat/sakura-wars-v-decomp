@@ -236,6 +236,12 @@ void fn_80011D94(void) {
     fn_80013848(lbl_8056FCF0);
 }
 
+void fn_80011D9C(void) {
+    M2C_UNK fn_80013860(s32);
+    extern s32 lbl_8056FCF0;
+    fn_80013860(lbl_8056FCF0);
+}
+
 void fn_80012C90(void) {
 
 }
