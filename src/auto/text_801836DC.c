@@ -976,3 +976,19 @@ void fn_801CFFDC(s32 arg0, s32 arg1) {
     fn_801CFFEC(arg1, arg0);
 }
 
+f32 fn_801D0C38(void *arg0)
+{
+  extern f32 lbl_805739EC;
+  f32 new_var;
+  f32 temp_f3;
+  new_var = *((f32 *) (((char *) arg0) + 0x9C));
+  temp_f3 = *((f32 *) (((char *) arg0) + 0xDC));
+  return lbl_805739EC * ((new_var - temp_f3) / ((*((f32 *) (((char *) arg0) + 0xE0))) - temp_f3));
+  if (arg0)
+  {
+  }
+  if (((!arg0) && (!arg0)) && (!arg0))
+  {
+  }
+}
+
