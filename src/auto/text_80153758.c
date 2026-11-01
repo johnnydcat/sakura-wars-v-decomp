@@ -38,13 +38,28 @@ void fn_80155180(void *arg0) {
     s32 temp;
 
     temp = M2C_FIELD(arg0, s32 *, 0x48);
-    if ((temp != 0) && ((fn_801C113C(temp) - 1) == 0)) {
+    if ((temp != 0) && !(fn_801C113C(temp) - 1)) {
         fn_801552CC(arg0);
     }
 }
 
 void fn_801552CC(void *arg0) {
 
+}
+
+M2C_UNK fn_80155844(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != 0) {
+        fn_8019A2F0((void *) (arg0 + 0x34), 0);
+        fn_80017824((void *) arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884((void *) arg0);
+        }
+    }
+    return arg0;
 }
 
 #pragma dont_inline on
