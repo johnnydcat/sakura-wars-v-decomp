@@ -105,15 +105,14 @@ void *fn_802B1800(void *arg0, s32 arg1) {
 }
 
 void *fn_802B1890(s32 *arg0, void **arg1) {
-    void *var_r6;
+    void *temp_r4;
     void *temp_r5;
+    void *var_r6;
+    void *temp_r7;
 
     var_r6 = *arg1;
     temp_r5 = M2C_FIELD(var_r6, void **, 0);
     while (var_r6 != temp_r5) {
-        void *temp_r7;
-        void *temp_r4;
-
         temp_r7 = M2C_FIELD(var_r6, void **, 0);
         temp_r4 = M2C_FIELD(var_r6, void **, 4);
         M2C_FIELD(temp_r7, void **, 4) = temp_r4;
@@ -167,6 +166,21 @@ void *fn_802B19A0(void *arg0, s32 arg1) {
         fn_8000D810();
     }
     return arg0;
+}
+
+void fn_802B1D00(M2C_UNK arg0, void *arg1) {
+    f32 fn_802B3840(void *);
+    f32 temp_f1;
+    f32 temp_f30;
+    f32 temp_f31;
+    void *temp_r31;
+
+    temp_r31 = M2C_FIELD(arg1, void **, 0);
+    temp_f30 = M2C_FIELD(arg1, f32 *, 8);
+    temp_f31 = M2C_FIELD(temp_r31, f32 *, 0x30);
+    temp_f1 = fn_802B3840(temp_r31);
+    M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f30;
+    M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f31 + temp_f1);
 }
 
 void fn_802B1E40(void **arg0) {
