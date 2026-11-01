@@ -116,6 +116,14 @@ void fn_8016F344(void) {
 
 }
 
+void fn_8016F920(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x80) = arg1;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), s32 *, 0xA0) = arg1;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), s32 *, 0x60) = arg1;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), s32 *, 0xBC) = arg1;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), s32 *, 0xD8) = arg1;
+}
+
 void fn_8016F948(void *arg0, s32 arg1, f32 farg0) {
     M2C_UNK fn_8016FDC8();
     M2C_FIELD(arg0, s32 *, 0x70) = arg1;
