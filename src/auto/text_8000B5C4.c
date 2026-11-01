@@ -5622,6 +5622,39 @@ f32 fn_8004AEC4(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     }
 }
 
+M2C_UNK fn_8004AF60(s32 *arg0) {
+    s32 fn_80381544(f32);
+    M2C_UNK fn_8039DFA8(s32);
+    M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
+    void fn_803A12B0(void *, void *, f32);
+    f32 fn_80022DB8(void *, u32);
+    extern f32 lbl_80571430;
+    typedef struct {
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 w;
+    } Vec4;
+    Vec4 sp8;
+    Vec4 sp18;
+    Vec4 sp28;
+    Vec4 sp38;
+    void *obj;
+    u32 raw;
+
+    obj = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(obj, u32 *, 0x44);
+    fn_8039DFA8(fn_80381544(lbl_80571430 * (M2C_FIELD(arg0, f32 *, 0x40) * fn_80022DB8((void *) (((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw >> 24) | (raw << 24)), raw) + M2C_FIELD(arg0, f32 *, 0x64))));
+    ((void (*)(void *, void *)) fn_803A12B0)(&sp18, (char *) arg0 + 0x54);
+    sp28 = sp18;
+    fn_803A11D0(&sp8, (char *) arg0 + 0x44, &sp28, M2C_FIELD(&sp28, s32 *, 8), M2C_FIELD(&sp28, s32 *, 4), M2C_FIELD(&sp28, s32 *, 0));
+    sp38 = sp8;
+    M2C_FIELD(arg0, f32 *, 0x30) = sp38.x;
+    M2C_FIELD(arg0, f32 *, 0x34) = sp38.y;
+    M2C_FIELD(arg0, f32 *, 0x38) = sp38.z;
+    M2C_FIELD(arg0, f32 *, 0x3C) = sp38.w;
+}
+
 #pragma dont_inline on
 void *fn_8004B040(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
@@ -7299,6 +7332,34 @@ void fn_8005C068(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_8005C0C8(void) {
     return 4;
+}
+
+void fn_8005C178(void *arg0, f32 farg0) {
+    M2C_UNK fn_8005C330(void *);
+    void fn_803A12B0(void *, void *, f32);
+    extern f32 lbl_80571620;
+    typedef struct {
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 w;
+    } Vec4;
+    Vec4 sp18;
+    Vec4 sp8;
+    u32 raw;
+
+    if ((M2C_FIELD(arg0, u32 *, 0) & 1) != 0) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x18);
+        if (((s32) (((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3) && (lbl_80571620 != farg0)) {
+            fn_8005C330(arg0);
+        }
+        fn_803A12B0(&sp8, (char *) arg0 + 0x40, farg0);
+        sp18 = sp8;
+        M2C_FIELD(arg0, f32 *, 0x30) = M2C_FIELD(arg0, f32 *, 0x30) + sp18.x;
+        M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x34) + sp18.y;
+        M2C_FIELD(arg0, f32 *, 0x38) = M2C_FIELD(arg0, f32 *, 0x38) + sp18.z;
+    }
+    M2C_FIELD(arg0, u32 *, 0) |= 1;
 }
 
 void fn_8005C260(void *arg0) {
