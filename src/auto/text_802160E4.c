@@ -1233,6 +1233,14 @@ void fn_80287E6C(void) {
 
 }
 
+void fn_80287F10(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80287F24();
+    M2C_FIELD(arg0, s32 *, 8) = 1;
+    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
+    fn_80287F24();
+}
+
 void fn_80289068(void) {
     M2C_UNK fn_80289070();
     fn_80289070();
