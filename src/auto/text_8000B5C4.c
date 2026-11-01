@@ -1028,6 +1028,10 @@ s32 fn_8004792C(void) {
     return 0x2A;
 }
 
+void fn_80047934(s32 *arg0) {
+    *arg0 |= 0x10000000;
+}
+
 s32 fn_80047B84(void) {
     return 0x29;
 }
