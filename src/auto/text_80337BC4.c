@@ -121,6 +121,10 @@ void OSSetArenaLo(s32 arg0) {
     __OSArenaLo_8056F920 = arg0;
 }
 
+s32 fn_8034C4D0(void) {
+    return *(s32 *)0x800000D4;
+}
+
 void fn_8034CB60(void) {
     M2C_UNK vprintf();
     vprintf();
