@@ -323,6 +323,11 @@ void fn_8001BA78(s32 arg0) {
     lbl_8056FD9C = arg0;
 }
 
+s32 fn_8001BA80(void) {
+    extern s32 lbl_8056FD9C;
+    return lbl_8056FD9C;
+}
+
 void fn_8001BB1C(void) {
     M2C_UNK fn_8001BA24();
     fn_8001BA24();
