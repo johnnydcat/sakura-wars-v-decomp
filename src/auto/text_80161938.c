@@ -138,7 +138,7 @@ void fn_801660D4(s32 arg0) {
     }
     if (var_r0 != 0) {
         if (var_r5 != NULL) {
-            var_r3 = M2C_FIELD(lbl_8056FF88, s32 *, 0x90);
+            var_r3 = M2C_FIELD(*(void * volatile *) &lbl_8056FF88, s32 *, 0x90);
         } else {
             var_r3 = 0;
         }
