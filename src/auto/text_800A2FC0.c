@@ -811,6 +811,17 @@ s32 fn_800C11A4(void *arg0) {
     return 0;
 }
 
+s32 fn_800C11BC(void *arg0) {
+    M2C_UNK fn_800BF4E8(void *);
+    s32 temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, s32 *, 0x34);
+    if (temp_r3 != 0) {
+        return fn_800BF4E8((void *) temp_r3);
+    }
+    return 0;
+}
+
 void fn_800C1318(void *arg0, f32 farg0) {
     void *temp_r3;
 
