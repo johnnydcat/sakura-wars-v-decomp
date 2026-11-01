@@ -3310,6 +3310,19 @@ void fn_800612FC(void) {
     fn_80062D14();
 }
 
+s32 fn_80061300(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
+    M2C_UNK fn_80062B54(s32, s32);
+    M2C_UNK fn_80061D18(s32, s32, s32);
+
+    if (fn_80062B54(arg1, arg0) == 0) {
+        return 0;
+    }
+    if (arg3 != 0) {
+        fn_80061D18(arg0, arg1, arg3);
+    }
+    return 1;
+}
+
 void fn_80061468(void) {
     M2C_UNK fn_80062B5C();
     fn_80062B5C();
