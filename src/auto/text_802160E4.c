@@ -394,6 +394,10 @@ void fn_80255340(void) {
     fn_80231F3C();
 }
 
+s32 fn_80255568(void) {
+    return 0;
+}
+
 void fn_80257B20(void) {
 
 }
