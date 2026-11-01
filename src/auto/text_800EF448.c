@@ -90,6 +90,11 @@ void fn_800F0D20(void) {
 
 }
 
+void fn_800F0E0C(s32 arg0) {
+    M2C_UNK fn_800F0D24(s32);
+    fn_800F0D24(arg0 - 0x34);
+}
+
 void fn_800F292C(void) {
 
 }
