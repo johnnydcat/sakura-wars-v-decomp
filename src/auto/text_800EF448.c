@@ -1850,6 +1850,17 @@ void *fn_801067D8(void *arg0) {
     return arg0;
 }
 
+void *fn_801068A4(void *arg0) {
+    M2C_UNK fn_8018C9F0();
+    extern u8 lbl_803FAE50[];
+
+    fn_8018C9F0();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FAE50;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FAE50 + 0x38;
+    *(s32 *)((char *)arg0 + 0x88) = -1;
+    return arg0;
+}
+
 void fn_801068F0(void *arg0) {
     M2C_UNK fn_8018CC3C();
     M2C_UNK fn_801C19FC(s32);
