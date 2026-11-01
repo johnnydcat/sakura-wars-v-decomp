@@ -317,6 +317,14 @@ void fn_80396D54(void) {
     fn_80396C6C();
 }
 
+void fn_8039740C(void *arg0, s32 arg1) {
+    M2C_UNK fn_80396C7C(void *);
+    s32 fn_803A0DFC(s32);
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, s32 *, 0x90) = fn_803A0DFC(arg1);
+    fn_80396C7C(arg0);
+}
+
 void fn_8039762C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
