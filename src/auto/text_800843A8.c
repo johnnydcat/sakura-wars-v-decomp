@@ -2,6 +2,28 @@
 #include "common.h"
 
 #pragma dont_inline on
+void *fn_800843A8(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80078680(void *, M2C_UNK, s32);
+    void fn_80084434(void *);
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_803E94F0[14];
+    extern M2C_UNK lbl_803E9448[30];
+
+    fn_80078680(arg0, arg1, 0x10D);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803E94F0;
+    fn_80084434(arg0);
+    M2C_FIELD(arg0, s32 *, 0xB4) = -1;
+    M2C_FIELD(arg0, s32 *, 0xB8) = -1;
+    M2C_FIELD(arg0, s32 *, 0xC8) = -1;
+    M2C_FIELD(arg0, s32 *, 0xBC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA0) = 2;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4543464D;
+    fn_8009518C(arg0, lbl_803E9448);
+    return arg0;
+}
+
 void fn_80084434(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xCC) = -1;
     M2C_FIELD(arg0, s32 *, 0xD0) = 0;
