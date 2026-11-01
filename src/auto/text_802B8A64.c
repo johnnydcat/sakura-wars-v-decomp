@@ -157,6 +157,10 @@ s32 DVDLowMaskCoverInterrupt(void) {
     return 1;
 }
 
+s32 fn_8030C9F0(void) {
+    return 0;
+}
+
 void fn_80310530(void) {
     M2C_UNK fn_8033C110();
     fn_8033C110();
