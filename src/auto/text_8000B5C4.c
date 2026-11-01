@@ -1178,7 +1178,7 @@ s32 fn_800244E0(void) {
 
 #pragma dont_inline on
 void fn_80024CDC(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_80024C48(void *, void *, M2C_UNK, M2C_UNK);
+    void *fn_80024C48(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x30);
