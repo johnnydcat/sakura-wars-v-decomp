@@ -9,6 +9,10 @@ void fn_8032A160(s32 arg0) {
     fn_80324BC0(arg0 + 0x18);
 }
 
+void fn_8032A650(s32 *arg0) {
+    *arg0 = -1;
+}
+
 void fn_8032A660(void) {
 
 }
