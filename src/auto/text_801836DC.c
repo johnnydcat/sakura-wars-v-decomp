@@ -463,9 +463,9 @@ void fn_80194068(void *arg0) {
     fn_801BE2D0(arg0);
 }
 
-void fn_80194B68(s32 arg0) {
-    M2C_UNK fn_80194AFC(s32);
-    fn_80194AFC(arg0 - 0x34);
+void fn_80194B68(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80194AFC(s32, s32);
+    fn_80194AFC(arg0 - 0x34, arg1);
 }
 
 void fn_80194C38(void) {
