@@ -203,6 +203,17 @@ s32 fn_801699B4(void) {
     return M2C_FIELD(fn_801692F4(), s32 *, 0x20);
 }
 
+s32 fn_801699D8(void *arg0, s32 arg1) {
+    s32 fn_801CC084(s32);
+    if (arg1 == 1) {
+        return M2C_FIELD(arg0, s32 *, 0x5AC);
+    }
+    if (fn_801CC084(arg1) == 0) {
+        return M2C_FIELD(arg0, s32 *, 0x260);
+    }
+    return 0;
+}
+
 s32 fn_80169FF8(void) {
     void *fn_801692F4();
     return M2C_FIELD(fn_801692F4(), s32 *, 0x24);
