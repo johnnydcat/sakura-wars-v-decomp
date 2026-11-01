@@ -4379,6 +4379,12 @@ s32 fn_80292EF0(void) {
     return 1;
 }
 
+M2C_UNK fn_80292F14(void) {
+    M2C_UNK fn_80244D70();
+
+    return fn_80244D70();
+}
+
 #pragma dont_inline on
 void fn_80292FDC(void) {
 
