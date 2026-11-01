@@ -623,11 +623,11 @@ s32 fn_803A2C68(s32 arg0) {
 }
 
 void fn_803A2EE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A2D3C(s32, s32, s32, s32, M2C_UNK *, M2C_UNK *);
-    extern M2C_UNK fn_803A288C;
-    extern M2C_UNK fn_803A2B38;
+    M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
+    void fn_803A288C();
+    void fn_803A2B38();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, &fn_803A288C, &fn_803A2B38);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, fn_803A2B38);
 }
 
 s32 fn_803A3000(s32 arg0, s32 arg1) {
