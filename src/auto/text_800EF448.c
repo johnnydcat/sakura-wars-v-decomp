@@ -10453,7 +10453,7 @@ M2C_UNK fn_8013B3DC(void *arg0, s32 arg1) {
 #pragma dont_inline off
 
 void fn_8013B448(s32 arg0) {
-    M2C_UNK fn_8013B364(s32);
+    M2C_UNK fn_8013B364();
     fn_8013B364(arg0 - 0x34);
 }
 
