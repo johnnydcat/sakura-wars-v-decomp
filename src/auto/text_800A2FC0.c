@@ -111,6 +111,11 @@ void fn_800D7A74(void) {
     fn_800D7A78();
 }
 
+s32 fn_800D89B8(void) {
+    extern s32 lbl_8056FEB8;
+    return lbl_8056FEB8;
+}
+
 void fn_800E0904(void) {
 
 }
