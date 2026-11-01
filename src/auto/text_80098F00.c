@@ -46,6 +46,16 @@ s32 fn_80099F74(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 8) + 0x27) & 0xFFFFFFF0;
 }
 
+s32 fn_8009A554(void *arg0) {
+    s32 *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, s32 **, 0x34);
+    if (temp_r3 != NULL) {
+        return *temp_r3;
+    }
+    return 0;
+}
+
 void fn_8009AB04(void) {
 
 }
