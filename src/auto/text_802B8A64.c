@@ -146,6 +146,10 @@ void fn_80315F20(void) {
 
 }
 
+s32 fn_80318250(void) {
+    return 1;
+}
+
 void fn_80318270(void) {
 
 }
