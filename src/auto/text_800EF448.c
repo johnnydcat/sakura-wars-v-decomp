@@ -4238,6 +4238,17 @@ s32 fn_80133628(s32 arg0, s32 arg1) {
     return 4;
 }
 
+void *fn_80133930(void *arg0) {
+    M2C_UNK fn_8018C9F0();
+    extern u8 lbl_803FF5CC[];
+
+    fn_8018C9F0();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FF5CC;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FF5CC + 0x38;
+    *(s32 *)((char *)arg0 + 0x88) = 0;
+    return arg0;
+}
+
 void fn_80133B64(s32 arg0) {
     M2C_UNK fn_80133A10(s32);
     fn_80133A10(arg0 - 0x34);
