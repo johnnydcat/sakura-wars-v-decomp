@@ -21,6 +21,11 @@ void fn_800A3B60(void *arg0) {
     fn_8009A498(M2C_FIELD(arg0, s32 *, 0x48));
 }
 
+void fn_800A40AC(void *arg0) {
+    M2C_UNK fn_8009D3C4(s32);
+    fn_8009D3C4(M2C_FIELD(arg0, s32 *, 0x34));
+}
+
 s32 fn_800A6B18(void) {
     extern s32 lbl_8056FE3C;
     return lbl_8056FE3C;
