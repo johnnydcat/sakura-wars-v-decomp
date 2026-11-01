@@ -2488,9 +2488,8 @@ void fn_80048200(void *arg0, s32 arg1) {
     }
     if (flags & 0x10000000) {
         fn_8039E3D0(arg1, arg1, (char *) arg0 + 0x30);
-    } else {
-        return;
     }
+    return;
 }
 
 s32 fn_80048570(void) {
@@ -3411,6 +3410,19 @@ void fn_8006156C(void) {
 void fn_80061570(void) {
     M2C_UNK fn_80062494();
     fn_80062494();
+}
+
+s32 fn_80061574(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
+    M2C_UNK fn_80061F68(s32, s32);
+    M2C_UNK fn_80061D18(s32, s32, s32);
+
+    if (fn_80061F68(arg1, arg0) == 0) {
+        return 0;
+    }
+    if (arg3 != 0) {
+        fn_80061D18(arg0, arg1, arg3);
+    }
+    return 1;
 }
 
 void fn_800615EC(void) {
