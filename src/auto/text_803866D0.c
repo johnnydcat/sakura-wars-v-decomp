@@ -114,6 +114,11 @@ f32 fn_8039C854(void) {
     return lbl_8056FBFC;
 }
 
+void fn_8039CEBC(void) {
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+    fn_8039B2D0(1);
+}
+
 void fn_8039E28C(void) {
     M2C_UNK fn_80345F00();
     fn_80345F00();
