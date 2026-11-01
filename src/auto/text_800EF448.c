@@ -4770,7 +4770,7 @@ void *fn_801169AC(void *arg0) {
 }
 
 void fn_80116CF4(s32 arg0) {
-    M2C_UNK fn_80116B9C(s32);
+    M2C_UNK fn_80116B9C();
     fn_80116B9C(arg0 - 0x34);
 }
 
