@@ -81,3 +81,7 @@ void fn_8039EBFC(void) {
     memcpy();
 }
 
+void fn_8039F0EC(void) {
+
+}
+
