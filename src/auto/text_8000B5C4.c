@@ -545,6 +545,17 @@ s32 fn_80015954(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x54);
 }
 
+void fn_80015D90(void) {
+    extern s32 lbl_8056FD18;
+    extern s32 lbl_8056FD1C;
+    extern s32 lbl_8056FD20;
+    extern s32 lbl_8056FD24;
+    lbl_8056FD1C = 0;
+    lbl_8056FD18 = 0;
+    lbl_8056FD24 = 0;
+    lbl_8056FD20 = 0;
+}
+
 void fn_800160A8(s32 arg0) {
     extern s32 lbl_8056EC68;
     lbl_8056EC68 = arg0;
