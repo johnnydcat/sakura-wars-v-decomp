@@ -18,6 +18,20 @@ void *fn_801FF86C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_801FF8D8(void *arg0) {
+    extern const f32 lbl_805746F4;
+
+    M2C_FIELD(arg0, f32 *, 0x94) = lbl_805746F4;
+    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
+    M2C_FIELD(arg0, f32 *, 0xA0) = lbl_805746F4;
+    M2C_FIELD(arg0, f32 *, 0xA4) = lbl_805746F4;
+    M2C_FIELD(arg0, s32 *, 0xA8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xB0) = 0;
+    M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
+}
+
 void fn_801FFA18(void) {
 
 }
