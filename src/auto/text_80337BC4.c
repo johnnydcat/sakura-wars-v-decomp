@@ -534,6 +534,12 @@ s32 fn_8035E8D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xF0);
 }
 
+s32 fn_8035EB38(s32 arg0) {
+    M2C_UNK fn_8035EE54();
+    fn_8035EE54();
+    return arg0 + 0x90;
+}
+
 void fn_8035F108(void) {
 
 }
