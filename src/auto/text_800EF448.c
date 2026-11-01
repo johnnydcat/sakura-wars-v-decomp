@@ -81,6 +81,11 @@ void fn_800F0B20(s32 arg0) {
     fn_800F0A38(arg0 - 0x34);
 }
 
+void fn_800F0B28(s32 arg0) {
+    M2C_UNK fn_800F0AB0(s32);
+    fn_800F0AB0(arg0 - 0x34);
+}
+
 void fn_800F0D20(void) {
 
 }
