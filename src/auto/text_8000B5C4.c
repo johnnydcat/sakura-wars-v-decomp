@@ -147,3 +147,7 @@ void fn_800273A4(void) {
     fn_80026BF8();
 }
 
+void fn_800273A8(void) {
+
+}
+
