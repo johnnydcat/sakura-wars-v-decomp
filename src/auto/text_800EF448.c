@@ -1968,6 +1968,15 @@ void *fn_80128CFC(void *arg0) {
     return arg0;
 }
 
+extern u8 lbl_803FE4A0[];
+void *fn_80129214(void *arg0) {
+    M2C_UNK fn_8018C9F0();
+    fn_8018C9F0();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FE4A0;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FE4A0 + 0x38;
+    return arg0;
+}
+
 void fn_8012B38C(s32 arg0) {
     M2C_UNK fn_8012B1C4(s32);
     fn_8012B1C4(arg0 - 0x34);
