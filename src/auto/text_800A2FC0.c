@@ -414,6 +414,20 @@ void fn_800BA7A4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x40);
 }
 
+void fn_800BB2C4(void *arg0, s32 arg1) {
+    extern f32 lbl_80571E40;
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 4) | 0x1000;
+    M2C_FIELD(arg0, f32 *, 0x94) = (f32) lbl_80571E40;
+    M2C_FIELD(arg0, s32 *, 4) = temp_r0;
+    if (arg1 == 0) {
+        M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r0 | 0x800);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r0 & 0xFFFFF7FF);
+}
+
 void fn_800BB80C(void *arg0, void *arg1) {
     M2C_FIELD(arg1, f32 *, 4) = (f32) M2C_FIELD(arg0, f32 *, 0x4C);
     M2C_FIELD(arg1, f32 *, 8) = (f32) M2C_FIELD(arg0, f32 *, 0x50);
