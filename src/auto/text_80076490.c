@@ -54,6 +54,7 @@ void fn_80076590(void *arg0, f32 farg0, f64 farg1) {
     extern f32 lbl_8057187C;
     extern f32 lbl_80571880;
     f32 var_f3;
+    f32 temp_f2;
 
     var_f3 = M2C_FIELD(arg0, f32 *, 0x9C);
     if (var_f3 > lbl_8057187C) {
@@ -70,8 +71,9 @@ void fn_80076590(void *arg0, f32 farg0, f64 farg1) {
         farg0 = lbl_80571878;
     }
     M2C_FIELD(arg0, f32 *, 0xA0) = farg0;
-    M2C_FIELD(arg0, f32 *, 0xA8) = (f32) farg1;
-    if ((f32) farg1 < lbl_80571880) {
+    temp_f2 = (f32) farg1;
+    M2C_FIELD(arg0, f32 *, 0xA8) = farg1;
+    if (temp_f2 < lbl_80571880) {
         M2C_FIELD(arg0, f32 *, 0xA8) = lbl_80571880;
     }
     M2C_FIELD(arg0, f32 *, 0xAC) = lbl_80571878;
@@ -80,25 +82,16 @@ void fn_80076590(void *arg0, f32 farg0, f64 farg1) {
 
 void fn_8007660C(void *arg0) {
     extern M2C_UNK lbl_8043B210[24];
-    extern f64 lbl_80571888;
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 temp_f1_2;
     f32 temp_f2;
-    f32 temp_f3;
 
     if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
-        temp_f0 = M2C_FIELD(arg0, f32 *, 0xA8);
-        temp_f1 = M2C_FIELD(arg0, f32 *, 0xAC) + (f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
-        M2C_FIELD(arg0, f32 *, 0xAC) = temp_f1;
-        if (temp_f1 > temp_f0) {
-            M2C_FIELD(arg0, f32 *, 0xAC) = temp_f0;
+        temp_f2 = (f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
+        M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xAC) + temp_f2;
+        if (M2C_FIELD(arg0, f32 *, 0xAC) > M2C_FIELD(arg0, f32 *, 0xA8)) {
+            M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xA8);
         }
-        temp_f2 = M2C_FIELD(arg0, f32 *, 0xAC);
-        temp_f1_2 = M2C_FIELD(arg0, f32 *, 0xA8);
-        temp_f3 = M2C_FIELD(arg0, f32 *, 0xA4);
-        M2C_FIELD(arg0, f32 *, 0x9C) = (temp_f2 / temp_f1_2) * (M2C_FIELD(arg0, f32 *, 0xA0) - temp_f3) + temp_f3;
-        if (temp_f2 == temp_f1_2) {
+        M2C_FIELD(arg0, f32 *, 0x9C) = (M2C_FIELD(arg0, f32 *, 0xAC) / M2C_FIELD(arg0, f32 *, 0xA8)) * (M2C_FIELD(arg0, f32 *, 0xA0) - M2C_FIELD(arg0, f32 *, 0xA4)) + M2C_FIELD(arg0, f32 *, 0xA4);
+        if (M2C_FIELD(arg0, f32 *, 0xAC) == M2C_FIELD(arg0, f32 *, 0xA8)) {
             M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF;
         }
     }
