@@ -2135,6 +2135,15 @@ void fn_80032304(void *arg0) {
     fn_80032318();
 }
 
+void fn_800323B0(void *arg0) {
+    M2C_UNK fn_8036AE90(s32, s32);
+    M2C_UNK fn_8036AF20(s32, s32);
+    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
+        fn_8036AE90(M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), void **, 0x20), s32 *, 0x40));
+        fn_8036AF20(M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), void **, 0x20), s32 *, 0x44));
+    }
+}
+
 void fn_800324F8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void fn_8003242C(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
