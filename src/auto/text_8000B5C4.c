@@ -3002,6 +3002,16 @@ void fn_80058C44(void) {
     fn_80058C48();
 }
 
+void fn_80059DE8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80059D2C(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x34);
+    if (ptr != NULL) {
+        fn_80059D2C(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_80059E48(void) {
     return 0x28A;
 }
