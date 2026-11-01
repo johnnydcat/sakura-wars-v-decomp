@@ -34,6 +34,14 @@ s32 fn_80220944(void) {
     return 0;
 }
 
+void __msl_runtime_constraint_violation_s(void) {
+    extern void (*__msl_constraint_handler_80570080)(void);
+
+    if (__msl_constraint_handler_80570080 != NULL) {
+        __msl_constraint_handler_80570080();
+    }
+}
+
 void fn_80220964(s32 arg0) {
     M2C_UNK fn_80224240(s32 *);
     M2C_UNK fn_802242C8(s32);
