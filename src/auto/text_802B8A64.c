@@ -100,3 +100,7 @@ void fn_802F904C(void) {
 
 }
 
+void fn_802FB148(void) {
+
+}
+
