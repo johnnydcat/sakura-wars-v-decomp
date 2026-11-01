@@ -1,6 +1,8 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct { s32 a, b, c; } Cmd12;
+
 f32 fn_8039DF20(f32 farg0);
 
 typedef struct {
@@ -1606,6 +1608,36 @@ s32 fn_8037AA3C(void *arg0, s32 arg1) {
     fn_8037A7E4();
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     return 1;
+}
+
+s32 fn_8037B410(void *arg0) {
+    typedef struct { s32 a, b, c; } Cmd12;
+    extern Cmd12 lbl_804394D0;
+    extern Cmd12 lbl_804394DC;
+    s32 fn_8037A984(void *, void *, s32, s32, s32, s32);
+    Cmd12 cmd2;
+    Cmd12 cmd1;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x38)) {
+    case 0:
+        M2C_FIELD(arg0, s32 *, 0x38)++;
+        cmd1 = lbl_804394D0;
+        if (fn_8037A984(arg0, &cmd1, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x54)) == 0) {
+            return fn_8037AA3C(arg0, 3);
+        }
+        return 0;
+    case 1:
+        M2C_FIELD(arg0, s32 *, 0x38) = 2;
+        cmd2 = lbl_804394DC;
+        if (fn_8037A984(arg0, &cmd2, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x54)) == 0) {
+            return fn_8037AA3C(arg0, 3);
+        }
+        return 0;
+    case 2:
+        return 1;
+    default:
+        return fn_8037AA3C(arg0, 1);
+    }
 }
 
 s32 fn_8037BF84(void) {
