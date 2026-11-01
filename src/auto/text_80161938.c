@@ -195,9 +195,9 @@ void fn_8016615C(void) {
     }
 }
 
-void fn_80166784(s32 arg0, s32 arg1) {
-    void *fn_80165860(void *, s32);
-    fn_80165860((void *) (arg0 - 0x34), arg1);
+void fn_80166784(s32 arg0) {
+    void *fn_80165860();
+    fn_80165860((void *) (arg0 - 0x34));
 }
 
 #pragma dont_inline on
