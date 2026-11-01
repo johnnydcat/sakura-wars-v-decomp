@@ -87,6 +87,12 @@ s32 fn_800A8DE0(s32 arg0) {
     return temp_r3;
 }
 
+s32 fn_800A9720(s32 arg0) {
+    M2C_UNK fn_800A8E30();
+    fn_800A8E30();
+    return arg0;
+}
+
 void *fn_800AAA60(void *arg0, s32 arg1) {
     M2C_UNK fn_800B6A00(void *, s32);
     M2C_UNK fn_8000D810(void *);
