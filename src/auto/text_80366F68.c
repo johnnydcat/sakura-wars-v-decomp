@@ -144,3 +144,8 @@ void fn_8037FB80(void) {
 
 }
 
+void fn_80381440(void) {
+    M2C_UNK strlen();
+    strlen();
+}
+
