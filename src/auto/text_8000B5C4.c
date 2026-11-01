@@ -130,6 +130,10 @@ void fn_8000F2D4(void) {
 
 }
 
+s32 fn_80010348(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x14);
+}
+
 void fn_800106AC(void) {
     M2C_UNK fn_8037C058();
     fn_8037C058();
