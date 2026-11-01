@@ -367,6 +367,15 @@ void fn_800BBADC(void *arg0, f32 farg0) {
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x18)), f32 *, 8) = farg0;
 }
 
+void fn_800BC71C(void) {
+    void fn_800B9538(void *);
+    extern s32 lbl_8056FE78;
+
+    if (lbl_8056FE78 != 0) {
+        fn_800B9538((void *) lbl_8056FE78);
+    }
+}
+
 void fn_800BC8F0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
