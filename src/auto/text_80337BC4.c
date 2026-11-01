@@ -426,6 +426,13 @@ void fn_8035ACC0(void **arg0) {
     *arg0 = lbl_804F7600 + (lbl_80570850 * 0x600) + 0x480;
 }
 
+void fn_8035AE00(void **arg0) {
+    extern u8 lbl_804F8800[4608];
+    extern s32 lbl_8057084C;
+
+    *arg0 = lbl_804F8800 + (lbl_8057084C * 0x600) + 0x480;
+}
+
 void fn_8035B380(s32 *arg0, s32 *arg1) {
     extern s32 lbl_80570880;
     extern s32 lbl_80570874;
