@@ -100,6 +100,15 @@ u8 fn_802C1AB0(void) {
     return temp_r31;
 }
 
+void fn_802C3420(s32 arg0) {
+    M2C_UNK OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts();
+    extern s32 lbl_80570378;
+    OSDisableInterrupts();
+    lbl_80570378 = arg0;
+    OSRestoreInterrupts();
+}
+
 void fn_802C6C00(void) {
     M2C_UNK fn_802CF090();
     fn_802CF090();
