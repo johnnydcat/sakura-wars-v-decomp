@@ -4,3 +4,8 @@
 void fn_80214B98(void) {
 
 }
+
+void fn_80214B9C(void) {
+
+}
+
