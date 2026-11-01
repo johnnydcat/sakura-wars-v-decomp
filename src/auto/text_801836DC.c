@@ -31,6 +31,11 @@ void fn_8018770C(s32 arg0) {
     fn_80187508(arg0 - 0x34);
 }
 
+void fn_80187CE8(s32 arg0) {
+    M2C_UNK fn_80187768(s32);
+    fn_80187768(arg0 - 0x14);
+}
+
 void fn_80188928(s32 arg0) {
     M2C_UNK fn_801888C0(s32);
     fn_801888C0(arg0 - 0x34);
@@ -466,9 +471,19 @@ void fn_801AF71C(s32 arg0) {
     fn_801AF258(arg0 - 0x34);
 }
 
+void fn_801B3680(s32 arg0) {
+    M2C_UNK fn_801B2FA4(s32);
+    fn_801B2FA4(arg0 - 0x14);
+}
+
 void fn_801B7408(s32 arg0) {
     M2C_UNK fn_801B73A0(s32);
     fn_801B73A0(arg0 - 0x34);
+}
+
+void fn_801B9E30(s32 arg0) {
+    M2C_UNK fn_801B9A90(s32);
+    fn_801B9A90(arg0 - 0x14);
 }
 
 void fn_801BA644(void) {
