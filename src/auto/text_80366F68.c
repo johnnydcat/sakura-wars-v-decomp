@@ -451,6 +451,17 @@ s32 fn_80375EE0(void) {
     return lbl_80570A64;
 }
 
+void fn_803760F8(void) {
+    extern s32 lbl_80570A70;
+    extern s32 lbl_80570A74;
+    extern s32 lbl_80570A78;
+    extern s32 lbl_80570A7C;
+    lbl_80570A74 = 0;
+    lbl_80570A70 = 0;
+    lbl_80570A7C = 0;
+    lbl_80570A78 = 0;
+}
+
 void fn_8037771C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379434(s32, s32);
     fn_80379434(arg0 + 0x10, arg1 + 0x10);
