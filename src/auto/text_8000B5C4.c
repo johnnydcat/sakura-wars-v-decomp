@@ -427,6 +427,16 @@ s32 fn_8000FC7C(s32 arg0) {
     return 0;
 }
 
+s32 fn_8000FCC0(s32 arg0) {
+    s32 fn_800104A4(void *, s32);
+    extern s32 lbl_8056FC88;
+
+    if (lbl_8056FC88 != 0) {
+        return fn_800104A4((void *) lbl_8056FC88, arg0);
+    }
+    return 0;
+}
+
 void fn_8000FCF8(void) {
     void fn_800104B8(void *);
     extern s32 lbl_8056FC88;
