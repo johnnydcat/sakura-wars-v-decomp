@@ -1193,6 +1193,13 @@ s32 fn_80253308(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x5C);
 }
 
+void fn_80253310(void *arg0, s32 arg1) {
+    M2C_UNK fn_8024DEF4(void *, s32);
+    M2C_UNK fn_8024E82C(s32);
+    fn_8024E82C(M2C_FIELD(arg0, s32 *, 0x5C));
+    fn_8024DEF4(arg0, arg1);
+}
+
 s32 fn_80253358(s32 *arg0) {
     if (arg0 == NULL) {
         return 0;
