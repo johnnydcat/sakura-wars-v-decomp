@@ -49,3 +49,8 @@ void fn_80224B18(void) {
 
 }
 
+void EnableMetroTRKInterrupts(void) {
+    M2C_UNK fn_802257E8();
+    fn_802257E8();
+}
+
