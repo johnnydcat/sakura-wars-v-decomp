@@ -10,6 +10,13 @@ void fn_802A1420(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x20) = (s32) (arg1 + arg2);
 }
 
+void fn_802A1430(void *arg0) {
+    M2C_FIELD(arg0, s8 *, 0x4A) = 0;
+    M2C_FIELD(arg0, s8 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, s8 *, 5) = 1;
+}
+
 void fn_802A2530(void *arg0) {
     M2C_UNK fn_802A2620(s32);
     fn_802A2620(M2C_FIELD(arg0, s32 *, 0x10));
