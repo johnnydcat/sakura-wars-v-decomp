@@ -2003,6 +2003,16 @@ void fn_80031CA8(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
+void fn_80031F6C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80031E9C(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x3C);
+    if (ptr != NULL) {
+        fn_80031E9C(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_80031FCC(void) {
     return 0x268;
 }
