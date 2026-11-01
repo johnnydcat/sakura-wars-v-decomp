@@ -585,9 +585,11 @@ s32 fn_8039B1D0(s32 *arg0) {
     return *arg0;
 }
 
+#pragma dont_inline on
 void fn_8039B1F8(void) {
 
 }
+#pragma dont_inline off
 
 void fn_8039B2C0(void) {
     extern s32 lbl_8056E020[];
