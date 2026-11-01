@@ -45,9 +45,9 @@ void fn_80184C34(s32 arg0) {
     fn_8000EC04(4, arg0);
 }
 
-void fn_8018506C(s32 arg0) {
-    M2C_UNK fn_80185004(s32);
-    fn_80185004(arg0 - 0x34);
+void fn_8018506C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80185004(s32, s32);
+    fn_80185004(arg0 - 0x34, arg1);
 }
 
 void fn_80185074(s32 arg0) {
