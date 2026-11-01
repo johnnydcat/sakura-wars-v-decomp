@@ -5505,9 +5505,9 @@ void fn_801320E8(s32 arg0) {
     fn_801311E4(arg0 - 0x14);
 }
 
-void fn_801320F0(s32 arg0) {
-    M2C_UNK fn_80132064(s32);
-    fn_80132064(arg0 - 0x34);
+void fn_801320F0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80132064(s32, s32);
+    fn_80132064(arg0 - 0x34, arg1);
 }
 
 void fn_801320F8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
