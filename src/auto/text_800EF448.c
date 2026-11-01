@@ -3478,6 +3478,15 @@ void *fn_80138804(s32 arg0) {
     return temp_r3;
 }
 
+s32 fn_80138F4C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801C8284();
+
+    if (arg1 == 0xA) {
+        return 0;
+    }
+    return fn_801C8284();
+}
+
 void fn_80139118(s32 arg0) {
     M2C_UNK fn_80138FC4(s32);
     fn_80138FC4(arg0 - 0x34);
