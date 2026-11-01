@@ -1859,6 +1859,18 @@ void fn_8027F514(void) {
 
 }
 
+s32 fn_8027F670(void *arg0, s32 *arg1, s32 *arg2) {
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x54);
+    if ((temp_r0 != 4) && (temp_r0 != -4) && (temp_r0 != 6) && (temp_r0 != -6)) {
+        *arg1 = -1;
+        *arg2 = 1;
+        return 0;
+    }
+    return 1;
+}
+
 void fn_8027F814(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD((arg0 + (arg2 * 4)), s32 *, 0xD98) = arg1;
 }
