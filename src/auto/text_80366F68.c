@@ -728,6 +728,10 @@ void fn_8038155C(void) {
     fn_802158B4();
 }
 
+f32 fn_80381588(u32 arg0) {
+    return (f32) arg0;
+}
+
 void fn_803815AC(void) {
     extern s32 lbl_80570AA0;
     lbl_80570AA0 = 2;
