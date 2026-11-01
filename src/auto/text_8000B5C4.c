@@ -456,6 +456,10 @@ s32 fn_80028DC0(void) {
     return 0x1C4;
 }
 
+s32 fn_80028F80(void) {
+    return 0x1C3;
+}
+
 void fn_8002C360(void) {
 
 }
