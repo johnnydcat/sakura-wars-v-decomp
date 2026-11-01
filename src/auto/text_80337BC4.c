@@ -773,9 +773,9 @@ s32 fn_8035E8D8(void *arg0) {
 }
 
 void fn_8035E924(s32 arg0, void *arg1) {
-    M2C_UNK fn_8035ECF4(s32, s32, s32, f32, f32, f32);
+    M2C_UNK fn_8035ECF4(s32, f32, f32, f32, s32, s32);
 
-    fn_8035ECF4(arg0, 1, 0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8));
+    fn_8035ECF4(arg0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8), 1, 0);
 }
 
 s32 fn_8035EB38(s32 arg0) {
