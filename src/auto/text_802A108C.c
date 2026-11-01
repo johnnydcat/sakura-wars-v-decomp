@@ -1,6 +1,10 @@
 /* Functions from 0x802A108C to 0x802A7AD0, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_802A25D0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+}
+
 void fn_802A2600(void *arg0) {
     M2C_UNK fn_802A3630(s32);
     fn_802A3630(M2C_FIELD(arg0, s32 *, 4));
