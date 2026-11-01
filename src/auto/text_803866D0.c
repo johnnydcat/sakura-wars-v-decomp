@@ -843,6 +843,12 @@ void fn_803A15CC(M2C_UNK arg0, M2C_UNK arg1) {
 
     fn_8039EBFC(arg0, arg1, 0x10);
 }
+
+void fn_803A15EC(s32 arg0, void *arg1) {
+    void fn_8039EBFC();
+    fn_8039EBFC(arg0, (s8 *) arg1 + 0x30, 0x10);
+}
+
 #pragma dont_inline off
 void fn_803A15F8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
