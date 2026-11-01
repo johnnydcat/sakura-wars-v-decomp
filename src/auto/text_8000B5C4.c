@@ -987,6 +987,10 @@ s32 fn_8005B730(void) {
     return 0;
 }
 
+s32 fn_8005BA74(void) {
+    return 5;
+}
+
 void fn_8005F8B8(void) {
 
 }
