@@ -186,6 +186,12 @@ void fn_8034D760(s32 arg0) {
     lbl_80570720 = arg0;
 }
 
+void __OSModuleInit(void) {
+    *(s32 *)0x800030CC = 0;
+    *(s32 *)0x800030C8 = 0;
+    *(s32 *)0x800030D0 = 0;
+}
+
 s32 OSGetPhysicalMem2Size(void) {
     return *(s32 *)0x80003118;
 }
