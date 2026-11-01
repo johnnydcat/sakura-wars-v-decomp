@@ -433,6 +433,13 @@ void fn_8035AD20(void **arg0) {
     *arg0 = lbl_804F7600 + (lbl_8057084C * 0x600) + 0x480;
 }
 
+void fn_8035ADA0(void **arg0) {
+    extern u8 lbl_804F8800[4608];
+    extern s32 lbl_80570850;
+
+    *arg0 = lbl_804F8800 + (lbl_80570850 * 0x600) + 0x480;
+}
+
 void fn_8035AE00(void **arg0) {
     extern u8 lbl_804F8800[4608];
     extern s32 lbl_8057084C;
