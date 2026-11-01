@@ -238,7 +238,7 @@ void fn_802A6A80(void *arg0) {
 }
 #pragma dont_inline off
 void fn_802A6A90(s32 arg0) {
-    M2C_UNK fn_802A5470(s32);
+    M2C_UNK fn_802A5470();
     fn_802A5470(arg0 - 0xC);
 }
 
