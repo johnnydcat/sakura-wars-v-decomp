@@ -1654,6 +1654,17 @@ void fn_80104DCC(s32 arg0) {
     fn_80104D34(arg0 - 0x34);
 }
 
+void fn_80104DD4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80104E44();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4D4);
+    if (temp_r3 != NULL) {
+        fn_80104E44(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 void fn_80105570(void) {
     M2C_UNK fn_8018DBE0();
     fn_8018DBE0();
