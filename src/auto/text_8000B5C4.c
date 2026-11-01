@@ -999,6 +999,10 @@ s32 fn_8005C6C0(void) {
     return 0xB;
 }
 
+s32 fn_8005D2B8(void) {
+    return 3;
+}
+
 void fn_8005F8B8(void) {
 
 }
