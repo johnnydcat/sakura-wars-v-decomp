@@ -82,6 +82,15 @@ s32 fn_803312E0(void *arg0, s32 arg1) {
     return M2C_FIELD((arg1 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4);
 }
 
+void *fn_80331350(void *arg0) {
+    M2C_UNK fn_80331650();
+    extern u8 lbl_80425368[];
+
+    fn_80331650();
+    M2C_FIELD(arg0, u8 **, 0) = lbl_80425368;
+    return arg0;
+}
+
 void *fn_80331390(void *arg0, s32 arg1) {
     M2C_UNK fn_803316A0(void *, s32);
     M2C_UNK fn_8000D810(void *);
