@@ -390,6 +390,12 @@ void *fn_8039C074(void) {
     return &lbl_8056E5B8;
 }
 
+void *fn_8039C840(void) {
+    extern u8 lbl_8056E9F0[720];
+
+    return &lbl_8056E9F0;
+}
+
 f32 fn_8039C84C(void) {
     extern f32 lbl_8056FBF8;
     return lbl_8056FBF8;
