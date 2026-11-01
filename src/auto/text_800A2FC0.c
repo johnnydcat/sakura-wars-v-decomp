@@ -82,6 +82,15 @@ void *fn_800A736C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800A8010(void *arg0, void *arg1) {
+    M2C_UNK fn_800A80CC();
+    if (((void *) M2C_FIELD(arg0, void **, 0x44) == NULL) && (arg1 != NULL)) {
+        fn_800A80CC();
+        M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) | 0x8000);
+        M2C_FIELD(arg0, void **, 0x44) = arg1;
+    }
+}
+
 s32 fn_800A8688(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x80000000) {
         return 0;
