@@ -145,6 +145,29 @@ void fn_80342810(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0xA) = arg1;
 }
 
+void fn_80342830(void *arg0, s32 arg1) {
+    u16 temp_r6;
+    s32 temp_r5;
+
+    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
+        temp_r6 = M2C_FIELD(arg0, u16 *, 0xA);
+        M2C_FIELD((void *) (arg1 + temp_r6), s32 *, 4) = 0;
+        M2C_FIELD((void *) (arg1 + temp_r6), s32 *, 0) = 0;
+        M2C_FIELD(arg0, s32 *, 0) = arg1;
+        M2C_FIELD(arg0, s32 *, 4) = arg1;
+        M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) + 1;
+        return;
+    }
+    temp_r6 = M2C_FIELD(arg0, u16 *, 0xA);
+    temp_r5 = M2C_FIELD(arg0, s32 *, 4);
+    M2C_FIELD((void *) (temp_r6 + arg1), s32 *, 0) = temp_r5;
+    M2C_FIELD((void *) (temp_r6 + arg1), s32 *, 4) = 0;
+    temp_r5 = M2C_FIELD(arg0, s32 *, 4);
+    M2C_FIELD((void *) (temp_r5 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) + 1;
+}
+
 s32 fn_80342910(void *arg0, s32 arg1) {
     if (arg1 == 0) {
         return M2C_FIELD(arg0, s32 *, 0);
