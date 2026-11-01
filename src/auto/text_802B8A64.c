@@ -251,6 +251,12 @@ void *fn_802D2C30(void) {
     return &lbl_804AACD8;
 }
 
+void fn_802D2D70(u8 arg0, s32 arg1) {
+    extern s32 lbl_804AB240[104];
+
+    lbl_804AB240[arg0] = arg1;
+}
+
 void fn_802D33B0(void) {
     void fn_802D33E0(s32, ...);
     extern u8 lbl_8041A570[18];
@@ -1159,6 +1165,13 @@ void fn_8031B3E0(void) {
 void fn_8031B6E0(void) {
     M2C_UNK fn_80337E90();
     fn_80337E90();
+}
+
+void fn_8031B6F0(s32 arg0) {
+    M2C_UNK fn_803427D0(s32, s32);
+    extern s32 lbl_80422F5C;
+
+    fn_803427D0(lbl_80422F5C, arg0);
 }
 
 void fn_8031B910(void) {
