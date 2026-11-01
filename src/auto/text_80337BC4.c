@@ -68,6 +68,12 @@ void fn_80341680(void) {
     lbl_80570658 = 0;
 }
 
+s32 fn_80342100(s32 arg0) {
+    M2C_UNK fn_80341990();
+    fn_80341990();
+    return arg0;
+}
+
 void fn_803427C0(void *arg0) {
     M2C_UNK fn_803421E0(s32);
     fn_803421E0(M2C_FIELD(arg0, s32 *, 4));
