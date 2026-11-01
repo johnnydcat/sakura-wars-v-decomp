@@ -498,6 +498,14 @@ void fn_8031B940(void) {
     fn_80323C00();
 }
 
+void fn_8031B9B0(void) {
+    M2C_UNK fn_8031C140(void);
+    M2C_UNK fn_80323E10(void);
+
+    fn_8031C140();
+    fn_80323E10();
+}
+
 void fn_8031BA70(void) {
     M2C_UNK fn_8031B350();
     fn_8031B350();
