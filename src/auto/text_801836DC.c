@@ -933,6 +933,14 @@ void fn_801C619C(s32 arg0) {
     fn_801C5D5C(arg0 - 0x34);
 }
 
+void fn_801C6584(void *arg0) {
+    M2C_UNK fn_801477F0(s32);
+    if (M2C_FIELD(arg0, s32 *, 0x48) != 7) {
+        return;
+    }
+    fn_801477F0(M2C_FIELD(arg0, s32 *, 0x50));
+}
+
 s32 fn_801C65F4(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x48) - 5) == 0;
 }
