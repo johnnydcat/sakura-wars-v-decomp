@@ -238,6 +238,12 @@ void *fn_8029BDB0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8029BEA0(void *arg0, f32 farg0) {
+    extern f32 lbl_80575070;
+    M2C_FIELD(arg0, u32 *, 0) = 0;
+    M2C_FIELD(arg0, f32 *, 4) = lbl_80575070 * farg0;
+}
+
 f32 fn_8029BEC0(void *arg0) {
     extern f32 lbl_80575070;
     extern f32 lbl_80575074;
@@ -245,6 +251,11 @@ f32 fn_8029BEC0(void *arg0) {
         return M2C_FIELD(arg0, f32 *, 4) / lbl_80575070;
     }
     return lbl_80575074;
+}
+
+void fn_8029C050(void *arg0, s32 arg1) {
+    extern f32 lbl_803D5410[128];
+    M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[arg1];
 }
 
 void fn_8029C070(void *arg0, s32 arg1) {
@@ -328,7 +339,10 @@ void fn_8029D120(void) {
 }
 
 M2C_UNK fn_8029D130(s32 arg0) {
-    return (*(M2C_UNK (**)(s32)) ((char *) *(void **) arg0 + 0x10))(arg0);
+    M2C_UNK (*func)();
+
+    func = M2C_FIELD(M2C_FIELD((void *) arg0, void ***, 0), M2C_UNK (**)(), 0x10);
+    return func(arg0);
 }
 
 void fn_8029D140(s32 arg0) {
