@@ -119,6 +119,15 @@ void *fn_8029BDB0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+f32 fn_8029BEC0(void *arg0) {
+    extern f32 lbl_80575070;
+    extern f32 lbl_80575074;
+    if (((s32) M2C_FIELD(arg0, s32 *, 0) != 0) || (lbl_80575074 != M2C_FIELD(arg0, f32 *, 0x10))) {
+        return M2C_FIELD(arg0, f32 *, 4) / lbl_80575070;
+    }
+    return lbl_80575074;
+}
+
 void fn_8029C070(void *arg0, s32 arg1) {
     s32 temp_r0;
 
