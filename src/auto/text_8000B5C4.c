@@ -6269,6 +6269,19 @@ void fn_8005BD08(void *arg0, void *arg1) {
     fn_800230DC(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), type2);
 }
 
+void *fn_8005C010(void *arg0, s32 arg1) {
+    M2C_UNK fn_80022A28(void *, s32);
+    void fn_8001BB1C();
+
+    if (arg0 != NULL) {
+        fn_80022A28(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_8005C068(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_8005BF7C(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
