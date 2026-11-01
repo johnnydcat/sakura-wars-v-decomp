@@ -108,6 +108,10 @@ void fn_80015570(void) {
 
 }
 
+s32 fn_800173AC(void) {
+    return 1;
+}
+
 void fn_800173B4(void) {
 
 }
