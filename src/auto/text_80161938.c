@@ -146,6 +146,29 @@ void fn_801660D4(s32 arg0) {
     }
 }
 
+void fn_80166118(s32 arg0) {
+    M2C_UNK fn_80165F88(s32, s32);
+    extern void *lbl_8056FF88;
+    void *var_r5;
+    s32 var_r0;
+    s32 var_r3;
+
+    var_r5 = lbl_8056FF88;
+    if (var_r5 != NULL) {
+        var_r0 = M2C_FIELD(var_r5, s32 *, 0x90);
+    } else {
+        var_r0 = 0;
+    }
+    if (var_r0 != 0) {
+        if (var_r5 != NULL) {
+            var_r3 = M2C_FIELD(*(void * volatile *) &lbl_8056FF88, s32 *, 0x90);
+        } else {
+            var_r3 = 0;
+        }
+        fn_80165F88(var_r3, arg0);
+    }
+}
+
 void fn_8016615C(void) {
     M2C_UNK fn_80165F88(s32, s32);
     extern void *lbl_8056FF88;
