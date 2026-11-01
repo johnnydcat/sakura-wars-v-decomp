@@ -163,9 +163,9 @@ void fn_801F756C(void) {
 
 }
 
-void fn_801F7570(s32 arg0) {
-    M2C_UNK fn_803A1010(s32);
-    fn_803A1010(arg0 + 0x3C);
+void fn_801F7570(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_803A1010(s32, s32, s32);
+    fn_803A1010(arg0 + 0x3C, arg1, arg2);
 }
 
 s32 fn_801F7A94(void *arg0) {
