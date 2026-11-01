@@ -404,6 +404,11 @@ void fn_800233D8(void) {
 
 }
 
+s32 fn_80023BA8(void) {
+    extern s32 lbl_8056FDC8;
+    return lbl_8056FDC8;
+}
+
 void fn_8002565C(void) {
     M2C_UNK fn_80024E40();
     fn_80024E40();
