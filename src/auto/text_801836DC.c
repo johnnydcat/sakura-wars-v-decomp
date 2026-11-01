@@ -1068,6 +1068,14 @@ void fn_801C6584(void *arg0) {
     fn_801477F0(M2C_FIELD(arg0, s32 *, 0x50));
 }
 
+void fn_801C659C(void *arg0) {
+    M2C_UNK fn_8014781C(s32);
+    if (M2C_FIELD(arg0, s32 *, 0x48) != 7) {
+        return;
+    }
+    fn_8014781C(M2C_FIELD(arg0, s32 *, 0x50));
+}
+
 s32 fn_801C65F4(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x48) - 5) == 0;
 }
