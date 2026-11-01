@@ -48,3 +48,8 @@ void fn_8019D6C0(void) {
 
 }
 
+void fn_8019EF7C(void) {
+    M2C_UNK fn_80011D94();
+    fn_80011D94();
+}
+
