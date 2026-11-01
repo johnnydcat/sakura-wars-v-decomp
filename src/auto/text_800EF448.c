@@ -2183,7 +2183,7 @@ void fn_800FCF28(void) {
 }
 
 void fn_800FD2D4(s32 arg0) {
-    M2C_UNK fn_800FD17C(s32);
+    M2C_UNK fn_800FD17C();
     fn_800FD17C(arg0 - 0x34);
 }
 
