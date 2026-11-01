@@ -21,6 +21,10 @@ typedef struct {
 } Variant;
 
 
+s32 fn_801F0184(s32 arg1, s32 arg2) {
+    return arg2 + ((arg1 + 1) * 0x64);
+}
+
 s32 fn_801F0300(void *arg0) {
     void *temp_r3;
 
@@ -226,6 +230,47 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x90) = arg1;
 }
 
+void fn_801F8B3C(void *arg0) {
+    M2C_UNK fn_80095D1C(s32);
+    M2C_UNK fn_801E5F5C(void *);
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    extern u32 lbl_8056ED60[2];
+    extern void *lbl_8056FC10;
+    Variant v;
+    void *obj;
+    void *p;
+    s32 count;
+
+    fn_80095D1C(0x1014);
+    if (M2C_FIELD(arg0, s32 *, 0x24) != 2) {
+        p = lbl_8056ED60;
+    } else {
+        p = M2C_FIELD(arg0, void **, 0x18);
+        if (p != NULL) {
+            p = (void *) ((s32) p + 0xC);
+        } else {
+            p = lbl_8056FC10;
+        }
+    }
+    fn_801E5F5C(p);
+    v.obj = NULL;
+    v.value.i = 0;
+    v.type = 0;
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
 void fn_801F8D58(void *arg0) {
     M2C_UNK fn_80095D1C(s32);
     s32 fn_801E6178();
@@ -426,6 +471,34 @@ void fn_801FA3A0(void *arg0) {
 
     fn_80095D1C(0x1013);
     fn_801E0F4C();
+    v.obj = NULL;
+    v.value.i = 0;
+    v.type = 0;
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
+void fn_801FA428(void *arg0) {
+    M2C_UNK fn_80095D1C(s32);
+    void fn_801E0FB0();
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    Variant v;
+    void *obj;
+    s32 count;
+
+    fn_80095D1C(0x1013);
+    fn_801E0FB0();
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
