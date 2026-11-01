@@ -265,6 +265,18 @@ void fn_80193FB8(s32 arg0) {
     fn_80193F4C(arg0 - 0x34);
 }
 
+void fn_80194068(void *arg0) {
+    M2C_UNK fn_801940B4(void);
+    void *fn_800A6B60(void);
+    M2C_UNK fn_801BE2D0(void *);
+    void *obj;
+
+    fn_801940B4();
+    obj = fn_800A6B60();
+    M2C_FIELD(obj, s32 *, 0x18) = (s32) (M2C_FIELD(obj, s32 *, 0x18) & 0xF10F7FFF);
+    fn_801BE2D0(arg0);
+}
+
 void fn_80194B68(s32 arg0) {
     M2C_UNK fn_80194AFC(s32);
     fn_80194AFC(arg0 - 0x34);
