@@ -843,6 +843,10 @@ void fn_80033718(void *arg0) {
     fn_8036AF68(M2C_FIELD(temp_r4, s32 *, 0x20), temp_r4, M2C_FIELD(arg0, f32 *, 0x40));
 }
 
+void fn_80033728(s32 *arg0) {
+    *arg0 &= 0xFFFFFFFB;
+}
+
 s32 fn_80033F14(void) {
     return 0x26A;
 }
