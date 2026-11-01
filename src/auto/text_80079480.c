@@ -26,6 +26,14 @@ void fn_80079CEC(void) {
 
 }
 
+void fn_8007A544(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
 void fn_8007BB54(void *arg0, void *arg1) {
     M2C_UNK fn_800B6BC4(s32, s32, void *);
     M2C_FIELD(arg1, void **, 0xB0) = (void *) M2C_FIELD(arg0, void **, 0xC4);
