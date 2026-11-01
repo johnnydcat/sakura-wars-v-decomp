@@ -815,6 +815,11 @@ void fn_8036F910(void) {
     fn_803907A8();
 }
 
+s32 fn_8036F914(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    s32 fn_803908F0(s32, void *, s32, s32);
+    return fn_803908F0(arg0, (char *) arg1 + 0x40, arg2, arg3);
+}
+
 void fn_8036F91C(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_8039040C(s32, s32);
     M2C_UNK fn_80390434(s32, s32, s32, f32);
