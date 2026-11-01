@@ -741,9 +741,9 @@ void fn_801A0404(void) {
 
 }
 
-void fn_801A0470(s32 arg0) {
-    M2C_UNK fn_801A0408(s32);
-    fn_801A0408(arg0 - 0x34);
+void fn_801A0470(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801A0408(s32, s32);
+    fn_801A0408(arg0 - 0x34, arg1);
 }
 
 void fn_801A0678(void *arg0) {
