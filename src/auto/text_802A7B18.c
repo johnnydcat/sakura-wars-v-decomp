@@ -18,6 +18,17 @@ void fn_802A8310(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+u8 fn_802A88C0(void *arg0) {
+    u8 *fn_802AFB70(u8, s32, void *);
+    void *temp_r4;
+
+    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
+        return 0;
+    }
+    temp_r4 = M2C_FIELD(arg0, void **, 8);
+    return *fn_802AFB70(M2C_FIELD(temp_r4, u8 *, 0x18), M2C_FIELD(temp_r4, s32 *, 0x1C), (char *) temp_r4 + 8);
+}
+
 s32 fn_802A8910(void *arg0) {
     M2C_UNK fn_802A8320(void *);
     s32 *p;
