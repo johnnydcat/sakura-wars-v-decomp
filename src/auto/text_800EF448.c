@@ -3,6 +3,9 @@
 
 extern u8 lbl_803F7BF0[];
 
+s32 fn_800F0314(void *arg0, s32 arg1);
+s32 fn_800F038C(void *arg0, s32 arg1);
+
 void *fn_800F0030(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
