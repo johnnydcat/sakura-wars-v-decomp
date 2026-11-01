@@ -64,6 +64,15 @@ void fn_8038C2A4(void) {
     lbl_8056FB64 = lbl_805758E8;
 }
 
+void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
+    extern f32 lbl_80570B20;
+    extern f32 lbl_80570B24;
+    extern f32 lbl_80570B28;
+    lbl_80570B20 = farg0;
+    lbl_80570B24 = farg1;
+    lbl_80570B28 = farg2;
+}
+
 void fn_8038DA60(void) {
     M2C_UNK fn_803A1B84();
     fn_803A1B84();
