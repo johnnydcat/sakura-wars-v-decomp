@@ -70,6 +70,15 @@ s32 fn_800977A8(void) {
     return 1;
 }
 
+s32 fn_800977B0(void *arg0, void *arg1) {
+    s32 a = M2C_FIELD(arg1, s32 *, 0xC);
+    s32 b = M2C_FIELD(arg1, s32 *, 0x8);
+
+    M2C_FIELD(arg0, s32 *, 0x12C) = b;
+    M2C_FIELD(arg0, s32 *, 0x130) = a;
+    return 1;
+}
+
 s32 fn_800977E4(s32 arg0) {
     return arg0 + 0x1C;
 }
