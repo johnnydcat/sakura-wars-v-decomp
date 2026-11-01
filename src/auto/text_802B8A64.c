@@ -866,6 +866,12 @@ void fn_802FD5FC(void *arg0) {
     }
 }
 
+void __DBExceptionDestination(void) {
+    M2C_UNK fn_80302D40(M2C_UNK);
+    M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
+    fn_80302D40(M2C_ERROR(/* unknown instruction: mtmsr $r3 */));
+}
+
 s32 __DBIsExceptionMarked(s32 arg0) {
     extern void *__DBInterface;
     return M2C_FIELD(__DBInterface, s32 *, 4) & (1 << arg0);
@@ -885,6 +891,11 @@ s32 fn_80302E20(void) {
 
 s32 fn_80302E30(void) {
     return (*(u16 *)0xCC005006 & ~0xFFFF0000) | (*(u16 *)0xCC005004 << 0x10);
+}
+
+void fn_80302E50(u32 arg0) {
+    *(volatile u16 *)0xCC005000 = (u16)(arg0 >> 16);
+    *(volatile u16 *)0xCC005002 = (u16)arg0;
 }
 
 s32 fn_80302F30(void) {
@@ -969,6 +980,13 @@ s32 fn_8030A0A0() {
     if (FatalFunc_80570548 != 0) {
         ((void (*)(void)) FatalFunc_80570548)();
     }
+}
+
+void lowCallback(s32 arg0) {
+    extern s32 lowDone_8056F778;
+    extern s32 lowIntType_80570550;
+    lowIntType_80570550 = arg0;
+    lowDone_8056F778 = 1;
 }
 
 s32 fn_8030BA40(s32 arg0) {
