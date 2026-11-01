@@ -594,6 +594,21 @@ s32 fn_8035D430(void) {
     return lbl_80570948;
 }
 
+void fn_8035D440(void *arg0) {
+    M2C_FIELD(arg0, s16 *, 0x38) = 0;
+    M2C_FIELD(arg0, s16 *, 0x6C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0x18A80024;
+    M2C_FIELD(arg0, s16 *, 0xE2) = 0;
+    M2C_FIELD(arg0, s16 *, 0xEA) = 0;
+    M2C_FIELD(arg0, s16 *, 0xFE) = 0;
+    M2C_FIELD(arg0, s16 *, 0x13C) = 0;
+    M2C_FIELD(arg0, s16 *, 0x132) = 0;
+    M2C_FIELD(arg0, s16 *, 0x134) = 0;
+    M2C_FIELD(arg0, s16 *, 0x136) = 0;
+    M2C_FIELD(arg0, s16 *, 0x138) = 0;
+    M2C_FIELD(arg0, s16 *, 0x13A) = 0;
+}
+
 void fn_8035D740(void) {
     extern s32 lbl_8057094C;
     extern s32 lbl_80570948;
