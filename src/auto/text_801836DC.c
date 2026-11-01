@@ -375,6 +375,12 @@ void *fn_8019F038(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8019F978(void *arg0) {
+    extern s32 lbl_8056FFC0;
+    lbl_8056FFC0 = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
+}
+
 void *fn_8019FCAC(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
