@@ -421,6 +421,16 @@ s32 fn_800BF478(void *arg0, s32 arg1) {
     return 1;
 }
 
+s32 fn_800BF544(void *arg0) {
+    s32 temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, s32 *, 0x64);
+    if (((u32) (temp_r3 - 3) <= 1U) || (temp_r3 == 1)) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_800BF59C(void) {
 
 }
