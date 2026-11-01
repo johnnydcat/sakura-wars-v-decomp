@@ -606,6 +606,11 @@ void fn_80101900(s32 arg0) {
     fn_80101884(arg0 - 0x34);
 }
 
+void fn_801027C0(s32 arg0) {
+    M2C_UNK fn_8010266C(s32);
+    fn_8010266C(arg0 - 0x34);
+}
+
 void fn_80104200(void) {
 
 }
