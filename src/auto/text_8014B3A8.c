@@ -76,6 +76,22 @@ void fn_8014EA00(s32 arg0) {
     fn_8014C4BC(arg0 - 0x34);
 }
 
+M2C_UNK fn_8014EAC8(arg0, arg1)
+void *arg0;
+s32 arg1;
+{
+    M2C_UNK fn_8015D730();
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != NULL) {
+        fn_8015D730(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
 void fn_8014EDA0(void) {
 
 }
