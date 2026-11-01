@@ -983,6 +983,13 @@ void fn_800D65AC(void) {
     fn_8000C5EC();
 }
 
+void fn_800D65FC(s32 arg0) {
+    s32 fn_800D63D8();
+    M2C_UNK fn_8000C6F4(s32, s32);
+
+    fn_8000C6F4(fn_800D63D8(), arg0);
+}
+
 void fn_800D66D8(void) {
     M2C_UNK fn_800D63D8(void);
     M2C_UNK fn_8000C9CC(void);
