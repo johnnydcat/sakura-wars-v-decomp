@@ -553,6 +553,15 @@ void fn_800DF8CC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x34) = 6;
 }
 
+void fn_800DF8D8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+}
+
 void fn_800DFDF0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
 }
