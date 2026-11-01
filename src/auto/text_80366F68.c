@@ -1080,11 +1080,11 @@ s32 fn_8037A3D8(s32 *arg0) {
     M2C_UNK fn_8037BD24(s32);
     s32 tmp = *arg0;
 
-    if (tmp == 0) {
-        return 0;
+    if (tmp != 0) {
+        arg0[2] = 0;
+        return fn_8037BD24(tmp);
     }
-    arg0[2] = 0;
-    return fn_8037BD24(tmp);
+    return 0;
 }
 
 s32 fn_8037A468(void **arg0) {
