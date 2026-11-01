@@ -3934,6 +3934,12 @@ void fn_80105570(void) {
     fn_8018DBE0();
 }
 
+void fn_80105878(void) {
+    M2C_UNK fn_80192CA0();
+
+    fn_80192CA0();
+}
+
 void fn_80106168(void) {
 
 }
