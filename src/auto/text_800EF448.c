@@ -3320,7 +3320,7 @@ void *fn_80106BA4(void *arg0) {
 }
 
 void fn_80106E60(s32 arg0) {
-    M2C_UNK fn_80106C98(s32);
+    M2C_UNK fn_80106C98();
     fn_80106C98(arg0 - 0x34);
 }
 
