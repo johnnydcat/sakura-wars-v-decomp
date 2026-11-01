@@ -8,3 +8,12 @@ void fn_8008D310(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000);
 }
+
+void fn_8008D760(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
