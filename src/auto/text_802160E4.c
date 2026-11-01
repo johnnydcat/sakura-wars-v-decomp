@@ -414,3 +414,7 @@ void fn_8026B0AC(void) {
 
 }
 
+void fn_8026B0B0(void) {
+
+}
+
