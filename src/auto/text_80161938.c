@@ -274,3 +274,16 @@ void *fn_8017909C(void) {
     return &lbl_804038D0;
 }
 
+void *fn_801790A8(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_8019A2F0((char *)arg0 + 4, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
