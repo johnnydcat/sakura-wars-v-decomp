@@ -1204,6 +1204,15 @@ void fn_802559B0(void) {
     fn_80257BE8(0);
 }
 
+void fn_80255FE8(s32 arg0) {
+    M2C_UNK fn_80256028(s32);
+    M2C_UNK fn_8025A3C4(s32);
+    M2C_UNK fn_8025F7F0(s32);
+    fn_8025A3C4(arg0 + 0xA4C);
+    fn_8025F7F0(arg0 + 0xA4C);
+    fn_80256028(arg0);
+}
+
 void fn_802560C0(void *arg0) {
     s32 var_r4;
 
