@@ -359,6 +359,11 @@ void fn_800C9FF4(void) {
     fn_800C9D44();
 }
 
+void fn_800CB04C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    M2C_FIELD(arg0, s32 *, 0x68) = -1;
+}
+
 void fn_800CB8B8(void) {
 
 }
