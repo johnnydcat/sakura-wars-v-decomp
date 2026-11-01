@@ -46,6 +46,11 @@ void fn_8034CB60(void) {
     vprintf();
 }
 
+void fn_8034D760(s32 arg0) {
+    extern s32 lbl_80570720;
+    lbl_80570720 = arg0;
+}
+
 void fn_803531A0(void) {
 
 }
