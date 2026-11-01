@@ -1,6 +1,16 @@
 /* Functions from 0x8006F940 to 0x80070C78, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct VTable {
+    u8 pad[0x34];
+    void (*destroy)(void *);
+} VTable;
+
+typedef struct VObject {
+    u8 pad0[0x10];
+    VTable *vtable;
+} VObject;
+
 #pragma dont_inline on
 M2C_UNK fn_8006FA7C(void *arg0) {
     void fn_8006FB40(s32, void *);
@@ -130,11 +140,13 @@ void *fn_80070B48(void *arg0, s32 arg1) {
     M2C_UNK fn_800960FC(void *, s32);
     M2C_UNK fn_80017884(void *);
     extern u8 lbl_803E7E00[64];
+    void *temp_r0;
 
     if (arg0 != NULL) {
+        temp_r0 = M2C_FIELD(arg0, void **, 0x38);
         M2C_FIELD(arg0, void **, 0x10) = lbl_803E7E00;
-        if (M2C_FIELD(arg0, void **, 0x38) != NULL) {
-            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void ***, 0x38), void ***, 0x10), M2C_UNK (**)(void *), 0x34)(M2C_FIELD(arg0, void **, 0x38));
+        if (temp_r0 != NULL) {
+            M2C_FIELD(M2C_FIELD(temp_r0, void ***, 0x10), M2C_UNK (**)(void *), 0x34)(temp_r0);
             M2C_FIELD(arg0, void **, 0x38) = NULL;
         }
         fn_800960FC(arg0, 0);
