@@ -1134,6 +1134,11 @@ void fn_8031BA80(void) {
     fn_80324000();
 }
 
+M2C_UNK fn_8031C140(void) {
+    extern M2C_UNK lbl_804E7368[24];
+    return (M2C_UNK) *(M2C_UNK **) lbl_804E7368;
+}
+
 void fn_8031F750(void) {
     M2C_UNK fn_8034B500(void);
     M2C_UNK fn_8031A160(void);
