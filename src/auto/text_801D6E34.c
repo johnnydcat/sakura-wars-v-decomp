@@ -1,6 +1,14 @@
 /* Functions from 0x801D6E34 to 0x801D9B80, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_801D6EE4(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000);
+}
+
 void fn_801D77B4(s32 arg0, s32 arg1) {
     M2C_UNK fn_801D77C4(s32, s32);
     fn_801D77C4(arg1, arg0);
