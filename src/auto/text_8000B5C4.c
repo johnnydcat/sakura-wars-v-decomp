@@ -807,6 +807,10 @@ s32 fn_80031CA0(void) {
     return 0x262;
 }
 
+void fn_80031CA8(s32 *arg0) {
+    *arg0 |= 0x10000000;
+}
+
 s32 fn_80031FCC(void) {
     return 0x268;
 }
