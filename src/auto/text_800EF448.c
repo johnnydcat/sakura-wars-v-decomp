@@ -1953,6 +1953,17 @@ void *fn_80107164(void *arg0) {
     return arg0;
 }
 
+void *fn_80107230(void *arg0) {
+    M2C_UNK fn_8018C9F0();
+    extern u8 lbl_803FB050[];
+
+    fn_8018C9F0();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FB050;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FB050 + 0x38;
+    *(s32 *)((char *)arg0 + 0x88) = -1;
+    return arg0;
+}
+
 void fn_8010727C(void *arg0) {
     M2C_UNK fn_8018CC3C();
     M2C_UNK fn_801C19FC(s32);
