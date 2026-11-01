@@ -9951,7 +9951,7 @@ void fn_80137B6C(void *arg0) {
 }
 
 void fn_80137C94(s32 arg0) {
-    M2C_UNK fn_80137BAC(s32);
+    M2C_UNK fn_80137BAC();
     fn_80137BAC(arg0 - 0x34);
 }
 
