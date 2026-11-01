@@ -62,6 +62,15 @@ s32 fn_803B0E04(void) {
     return lbl_80570C34;
 }
 
+void fn_803B0F10(void) {
+    void fn_803B1190(void *);
+    extern s32 lbl_80570C30;
+
+    if (lbl_80570C30 != 0) {
+        fn_803B1190((void *) lbl_80570C30);
+    }
+}
+
 s32 fn_803B27B0(s32 arg0) {
     return arg0 + 0x30;
 }
