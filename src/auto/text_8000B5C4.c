@@ -3054,6 +3054,20 @@ void fn_8003417C(void *arg0) {
         M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
     }
 }
+
+void *fn_8003447C(void *arg0, s32 arg1) {
+    M2C_UNK fn_80022A28(void *, s32);
+    void fn_8001BB1C();
+
+    if (arg0 != NULL) {
+        fn_80022A28(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
+}
+
 #pragma dont_inline off
 
 void fn_800344D4(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
