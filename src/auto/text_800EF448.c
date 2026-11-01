@@ -8150,9 +8150,9 @@ M2C_UNK fn_80128BC4(void *arg0, s32 arg1) {
 
 #pragma dont_inline off
 
-void fn_80128C34(s32 arg0) {
-    M2C_UNK fn_8012890C(s32);
-    fn_8012890C(arg0 - 0x34);
+void fn_80128C34(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8012890C(void *, s32);
+    fn_8012890C((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_80128C3C(s32 arg0, s32 arg1) {
