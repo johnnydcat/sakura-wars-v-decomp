@@ -183,6 +183,10 @@ void fn_802CB6E0(void) {
 
 }
 
+void fn_802CC980(s32 arg0, ...) {
+
+}
+
 s32 fn_802CC9D0(void) {
     extern s32 lbl_8056F638;
     return lbl_8056F638;
