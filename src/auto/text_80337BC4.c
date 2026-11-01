@@ -1,6 +1,11 @@
 /* Functions from 0x80337BC4 to 0x80365A94, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80337E90(s32 arg0) {
+    extern s32 lbl_804E7498[];
+    lbl_804E7498[0] = arg0;
+}
+
 void fn_8033A290(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0xF) = (u8) M2C_FIELD((M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(arg0, u8 *, 0xC)), u8 *, 0xEC);
 }
