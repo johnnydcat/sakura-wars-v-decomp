@@ -2630,10 +2630,12 @@ void fn_80111A88(s32 arg0) {
     fn_801119A0(arg0 - 0x34);
 }
 
+#pragma dont_inline on
 void fn_80111A90(s32 arg0, s32 arg1) {
     void fn_80111408(s32, s32);
     fn_80111408(arg0 - 0x34, arg1);
 }
+#pragma dont_inline off
 
 void fn_80111A98(s32 arg0) {
     M2C_UNK fn_80111A18(s32);
