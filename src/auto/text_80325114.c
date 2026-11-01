@@ -13,3 +13,7 @@ void fn_8032A6C0(void) {
 
 }
 
+void fn_8032A6E0(void) {
+
+}
+
