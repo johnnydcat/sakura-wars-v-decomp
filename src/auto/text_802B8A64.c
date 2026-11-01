@@ -44,6 +44,10 @@ s32 fn_802D4220(void) {
     return 1;
 }
 
+s32 fn_802D43D0(void) {
+    return 1;
+}
+
 void fn_802D4480(void) {
     M2C_UNK fn_802D4690();
     fn_802D4690();
