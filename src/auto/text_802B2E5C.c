@@ -150,6 +150,23 @@ void *fn_802B60B0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_802B7390(s32 arg0, char *fmt, void *ap) {
+    extern void *lbl_80570220;
+    extern s32 lbl_8056F5DC;
+    M2C_UNK fn_802B7CB0();
+    M2C_UNK fn_80220694();
+    s32 n;
+    char *buf;
+
+    if (lbl_80570220 != NULL) {
+        buf = (char *) lbl_80570220;
+    } else {
+        buf = (char *) __alloca(lbl_8056F5DC);
+    }
+    n = fn_80220694(buf, lbl_8056F5DC, fmt, ap);
+    fn_802B7CB0(arg0, buf, (n > lbl_8056F5DC - 1) ? lbl_8056F5DC - 1 : n, 1);
+}
+
 void fn_802B7440(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_802B7CB0();
     fn_802B7CB0(arg0, arg1, arg2, 1);
