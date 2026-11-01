@@ -1,6 +1,15 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
 typedef struct {
+    u8 unk00[0x14];
+    u8 unk14[0x288];
+    void *unk29C;
+    void *unk2A0;
+    u8 unk2A4[0xC];
+    void *unk2B0;
+} Obj;
+
+typedef struct {
     union {
         f32 f;
         s32 i;
@@ -445,6 +454,47 @@ void fn_801FAABC(void) {
 
 void fn_801FAAC0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2C0) = 0;
+}
+
+void *fn_801FAACC(Obj *arg0, s32 arg1) {
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    void fn_8000D810();
+    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK fn_80007508();
+    void *obj;
+    s32 count;
+    void **temp;
+
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (&arg0->unk2B0) {
+                obj = arg0->unk2B0;
+                if (obj != NULL) {
+                    count = M2C_FIELD(obj, s32 *, 8) - 1;
+                    M2C_FIELD(obj, s32 *, 8) = count;
+                    if (count == 0) {
+                        fn_8037D0E8(obj, 0);
+                    }
+                }
+            }
+            temp = (void **) ((char *) arg0 + 0x29C);
+            if (temp && temp + 1) {
+                obj = temp[1];
+                if (obj != NULL) {
+                    count = M2C_FIELD(obj, s32 *, 8) - 1;
+                    M2C_FIELD(obj, s32 *, 8) = count;
+                    if (count == 0) {
+                        fn_8037D0E8(obj, 0);
+                    }
+                }
+            }
+            fn_80215728((char *) arg0 + 0x14, (void *) fn_80007508, 0x14, 0x20);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
 }
 
 void *fn_801FAB98(void *arg0, s32 arg1) {
