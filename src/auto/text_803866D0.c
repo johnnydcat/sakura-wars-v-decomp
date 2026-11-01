@@ -50,3 +50,7 @@ void fn_80399D08(void) {
 
 }
 
+void fn_8039AA14(void) {
+
+}
+
