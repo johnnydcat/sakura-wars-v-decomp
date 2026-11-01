@@ -770,6 +770,14 @@ s32 fn_803634A0(void) {
     return 0;
 }
 
+s32 fn_80363A2C(void *arg0) {
+    M2C_UNK fn_803861A0(s32, M2C_UNK);
+    M2C_UNK fn_803861A4(M2C_UNK);
+    fn_803861A0(*M2C_FIELD(arg0, s32 **, 8), 2);
+    fn_803861A4(2);
+    return 1;
+}
+
 s32 fn_80363EEC(void) {
     extern s32 lbl_805709B4;
     return lbl_805709B4;
