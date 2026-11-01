@@ -376,6 +376,15 @@ void fn_802D8800(void *arg0) {
     }
 }
 
+void fn_802D8820(void *arg0) {
+    M2C_UNK fn_802D86C0(void *, ...);
+    extern u8 lbl_80570438;
+
+    if (lbl_80570438 == 0) {
+        fn_802D86C0(arg0);
+    }
+}
+
 void fn_802D9378(s8 arg0) {
     extern s8 lbl_80570448;
     lbl_80570448 = arg0;
