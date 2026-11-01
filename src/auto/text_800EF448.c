@@ -800,6 +800,11 @@ void fn_80106E78(s32 arg0) {
     fn_80106D80(arg0 - 0x34);
 }
 
+void fn_80106E80(s32 arg0) {
+    M2C_UNK fn_801069BC(s32);
+    fn_801069BC(arg0 - 0x34);
+}
+
 void fn_8010EAA4(void) {
 
 }
