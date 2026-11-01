@@ -8,13 +8,13 @@ s32 fn_800F038C(void *arg0, s32 arg1);
 
 void *fn_800EF734(s32 arg0) {
     void *fn_8001787C(s32);
-    M2C_UNK fn_801C61A4(s32);
+    M2C_UNK fn_801C61A4(void *, s32);
     extern u8 lbl_803F7A30[92];
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x294);
     if (temp_r3 != NULL) {
-        fn_801C61A4(arg0);
+        fn_801C61A4(temp_r3, arg0);
         M2C_FIELD(temp_r3, u8 **, 0x10) = lbl_803F7A30;
         M2C_FIELD(temp_r3, u8 **, 0x34) = lbl_803F7A30 + 0x38;
     }
