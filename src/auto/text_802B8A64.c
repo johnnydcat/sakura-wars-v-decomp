@@ -1202,6 +1202,15 @@ void fn_80324F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80324CE0(arg0 + 4, arg0 + 0x30, arg1, arg2, arg3, arg1);
 }
 
+void *fn_80324FA0(void *arg0) {
+    M2C_UNK fn_8032A2D0();
+    extern u8 lbl_80423D50[];
+
+    fn_8032A2D0();
+    M2C_FIELD(arg0, u8 **, 0) = lbl_80423D50;
+    return arg0;
+}
+
 void *fn_80324FE0(void *arg0, s32 arg1) {
     M2C_UNK fn_8032A3F0(void *, s32);
     M2C_UNK fn_8000D810(void *);
