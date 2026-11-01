@@ -6201,7 +6201,7 @@ void fn_8011803C(s32 arg0, s32 arg1) {
 }
 
 void fn_80118044(s32 arg0) {
-    M2C_UNK fn_80117F58(s32);
+    M2C_UNK fn_80117F58();
     fn_80117F58(arg0 - 0x34);
 }
 
