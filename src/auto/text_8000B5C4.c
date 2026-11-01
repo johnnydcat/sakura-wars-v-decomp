@@ -5852,6 +5852,19 @@ void fn_80057704(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x3C) = fn_80022D94(arg0);
 }
 
+void *fn_80057E08(void *arg0, s32 arg1) {
+    M2C_UNK fn_80022A28(void *, s32);
+    void fn_8001BB1C();
+
+    if (arg0 != NULL) {
+        fn_80022A28(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80057E60(void *arg0, void *arg1, M2C_UNK arg2) {
     M2C_UNK fn_80057B30(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
