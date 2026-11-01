@@ -2271,6 +2271,102 @@ f32 fn_803369B0(void *arg0, s32 arg1, s32 arg2) {
     return ret;
 }
 
+f32 fn_80337610(Obj80333770 *arg0, f32 *x, f32 *y, s32 arg3, s32 arg4) {
+M2C_UNK fn_80336F20();
+M2C_UNK fn_80336B20();
+f32 fn_80330850(void *);
+extern const f32 lbl_803D8520[4];
+extern const f32 lbl_803D8530[];
+Obj80333770 obj1;
+Obj80333770 obj2;
+Obj80333770 obj3;
+f32 r1[4];
+f32 r2[4];
+f32 r3[4];
+f32 w, h, d, t;
+u32 m;
+w = lbl_803D8520[0];
+h = w;
+m = arg0->unk58 & 0x333;
+if (m != 0x300 && m != 0) {
+r1[0] = w; r1[1] = w; r1[2] = w; r1[3] = w;
+obj1.head[0] = arg0->head[0]; obj1.head[1] = arg0->head[1]; obj1.head[2] = arg0->head[2]; obj1.head[3] = arg0->head[3];
+obj1.head[4] = arg0->head[4]; obj1.head[5] = arg0->head[5]; obj1.head[6] = arg0->head[6]; obj1.head[7] = arg0->head[7];
+obj1.head[8] = arg0->head[8];
+*(Pair80333CA0 *)&obj1.head[9] = *(Pair80333CA0 *)&arg0->head[9];
+*(Pair80333CA0 *)&obj1.head[11] = *(Pair80333CA0 *)&arg0->head[11];
+obj1.head[13] = arg0->head[13];
+*(Pair80333CA0 *)&obj1.head[14] = *(Pair80333CA0 *)&arg0->head[14];
+obj1.unk40 = arg0->unk40; obj1.unk42 = arg0->unk42; obj1.unk43 = arg0->unk43; obj1.unk44 = arg0->unk44;
+obj1.unk48 = arg0->unk48; obj1.unk4C = arg0->unk4C; obj1.unk50 = arg0->unk50; obj1.unk54 = arg0->unk54;
+obj1.unk58 = arg0->unk58; obj1.unk5C = arg0->unk5C;
+fn_80336F20(&obj1, r1, arg3, arg4);
+fn_8032F9B0(&obj1, 0);
+w = r1[0] + r1[2];
+h = r1[1] + r1[3];
+}
+m = arg0->unk58 & 0x30;
+if (m == 0x10) {
+t = w * lbl_803D8530[0];
+*x -= t;
+} else if (m == 0x20) {
+*x -= w;
+}
+m = arg0->unk58 & 0x300;
+if (m == 0x100) {
+t = h * lbl_803D8530[0];
+*y -= t;
+} else if (m == 0x200) {
+*y -= h;
+}
+m = arg0->unk58 & 3;
+if (m == 1) {
+r2[0] = lbl_803D8520[0]; r2[1] = lbl_803D8520[0]; r2[2] = lbl_803D8520[0]; r2[3] = lbl_803D8520[0];
+obj2.head[0] = arg0->head[0]; obj2.head[1] = arg0->head[1]; obj2.head[2] = arg0->head[2]; obj2.head[3] = arg0->head[3];
+obj2.head[4] = arg0->head[4]; obj2.head[5] = arg0->head[5]; obj2.head[6] = arg0->head[6]; obj2.head[7] = arg0->head[7];
+obj2.head[8] = arg0->head[8];
+*(Pair80333CA0 *)&obj2.head[9] = *(Pair80333CA0 *)&arg0->head[9];
+*(Pair80333CA0 *)&obj2.head[11] = *(Pair80333CA0 *)&arg0->head[11];
+obj2.head[13] = arg0->head[13];
+*(Pair80333CA0 *)&obj2.head[14] = *(Pair80333CA0 *)&arg0->head[14];
+obj2.unk40 = arg0->unk40; obj2.unk42 = arg0->unk42; obj2.unk43 = arg0->unk43; obj2.unk44 = arg0->unk44;
+obj2.unk48 = arg0->unk48; obj2.unk4C = arg0->unk4C; obj2.unk50 = arg0->unk50; obj2.unk54 = arg0->unk54;
+obj2.unk58 = arg0->unk58; obj2.unk5C = arg0->unk5C;
+fn_80330A20(&obj2, lbl_803D8520[0], lbl_803D8520[0]);
+fn_80336B20(&obj2, r2, arg3, arg4);
+d = r2[2] - r2[0];
+fn_8032F9B0(&obj2, 0);
+d = w - d;
+t = d * lbl_803D8530[0];
+fn_80330A30(arg0, *x + t);
+} else if (m == 2) {
+r3[0] = lbl_803D8520[0]; r3[1] = lbl_803D8520[0]; r3[2] = lbl_803D8520[0]; r3[3] = lbl_803D8520[0];
+obj3.head[0] = arg0->head[0]; obj3.head[1] = arg0->head[1]; obj3.head[2] = arg0->head[2]; obj3.head[3] = arg0->head[3];
+obj3.head[4] = arg0->head[4]; obj3.head[5] = arg0->head[5]; obj3.head[6] = arg0->head[6]; obj3.head[7] = arg0->head[7];
+obj3.head[8] = arg0->head[8];
+*(Pair80333CA0 *)&obj3.head[9] = *(Pair80333CA0 *)&arg0->head[9];
+*(Pair80333CA0 *)&obj3.head[11] = *(Pair80333CA0 *)&arg0->head[11];
+obj3.head[13] = arg0->head[13];
+*(Pair80333CA0 *)&obj3.head[14] = *(Pair80333CA0 *)&arg0->head[14];
+obj3.unk40 = arg0->unk40; obj3.unk42 = arg0->unk42; obj3.unk43 = arg0->unk43; obj3.unk44 = arg0->unk44;
+obj3.unk48 = arg0->unk48; obj3.unk4C = arg0->unk4C; obj3.unk50 = arg0->unk50; obj3.unk54 = arg0->unk54;
+obj3.unk58 = arg0->unk58; obj3.unk5C = arg0->unk5C;
+fn_80330A20(&obj3, lbl_803D8520[0], lbl_803D8520[0]);
+fn_80336B20(&obj3, r3, arg3, arg4);
+d = r3[2] - r3[0];
+fn_8032F9B0(&obj3, 0);
+fn_80330A30(arg0, *x + (w - d));
+} else {
+fn_80330A30(arg0, *x);
+}
+if ((u32)(arg0->unk58 & 0x300) == 0x300) {
+fn_80330A40(arg0, *y);
+} else {
+fn_80330A40(arg0, *y + fn_80330850(arg0));
+}
+return w;
+}
+
 s32 fn_80337B00(void *arg0, s32 arg1, s32 arg2) {
     return arg2 == (M2C_FIELD(arg0, s32 *, 0x58) & arg1);
 }
