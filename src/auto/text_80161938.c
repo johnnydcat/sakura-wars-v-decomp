@@ -1,6 +1,18 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    u8 pad[4];
+    void *field;
+} Inner_80178FB4;
+
+typedef struct {
+    u8 pad0[0x29C];
+    Inner_80178FB4 inner;
+    u8 pad1[0xC];
+    void *field2B0;
+} Obj_80178FB4;
+
 void fn_80161938(s32 arg0) {
     M2C_UNK fn_8015FBE0(s32);
     fn_8015FBE0(arg0 - 0x34);
