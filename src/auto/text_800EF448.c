@@ -2957,9 +2957,9 @@ void *fn_80104AD4(void *arg0) {
     return arg0;
 }
 
-void fn_80104DA4(s32 arg0) {
-    M2C_UNK fn_80104BDC(s32);
-    fn_80104BDC(arg0 - 0x34);
+void fn_80104DA4(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80104BDC(void *, s32);
+    fn_80104BDC((char *)arg0 - 0x34, arg1);
 }
 
 void fn_80104DAC(s32 arg0) {
