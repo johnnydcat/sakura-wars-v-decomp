@@ -2212,9 +2212,11 @@ s32 fn_803AA9C0(void) {
 typedef struct { s32 x; s32 y; } SwPair;
 
 static inline SwPair SwPair_Swap(SwPair v) {
+    SwPair t;
     SwPair r;
-    r.y = __lwbrx(&v.x, 0);
-    r.x = __lwbrx(&v.y, 0);
+    t = v;
+    r.y = __lwbrx(&t.x, 0);
+    r.x = __lwbrx(&t.y, 0);
     return r;
 }
 
