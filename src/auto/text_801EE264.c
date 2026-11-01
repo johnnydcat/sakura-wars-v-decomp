@@ -54,6 +54,18 @@ s32 fn_801F4FE8(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0xA8) & (1 << arg1);
 }
 
+void fn_801F50B4(void *arg0) {
+    s32 temp_r4;
+
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x74) == 5) {
+        temp_r4 = M2C_FIELD(arg0, s32 *, 0x78);
+        if (temp_r4 != -1) {
+            M2C_FIELD(arg0, s32 *, 0x74) = temp_r4;
+            M2C_FIELD(arg0, s32 *, 0x78) = -1;
+        }
+    }
+}
+
 s32 fn_801F50DC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x74);
 }
