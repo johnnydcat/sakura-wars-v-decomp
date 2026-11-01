@@ -2010,6 +2010,15 @@ void fn_8006A728(s32 arg0) {
     fn_8000EC04(4, arg0);
 }
 
+void fn_8006AADC(void) {
+    void fn_8006A878(void *);
+    extern s32 lbl_8056FDE0;
+
+    if (lbl_8056FDE0 != 0) {
+        fn_8006A878((void *) lbl_8056FDE0);
+    }
+}
+
 void fn_8006ADF4(s32 *arg0) {
     *arg0 = 0;
 }
