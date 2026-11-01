@@ -1,6 +1,11 @@
 /* Functions from 0x8032F1C4 to 0x80337B20, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct ListNode {
+    s32 prev;
+    s32 next;
+} ListNode;
+
 #pragma dont_inline on
 s32 fn_8032F9B0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
@@ -105,6 +110,56 @@ void fn_803311E0(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s16 *, 8) = 0;
     M2C_FIELD(arg0, s16 *, 0xA) = arg1;
+}
+
+void fn_80331200(void *arg0, s32 arg1) {
+    u16 offset;
+    void *node;
+    s32 tail;
+
+    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
+        offset = M2C_FIELD(arg0, u16 *, 0xA);
+        node = (void *) (offset + arg1);
+        M2C_FIELD(node, s32 *, 4) = 0;
+        M2C_FIELD(node, s32 *, 0) = 0;
+        M2C_FIELD(arg0, s32 *, 0) = arg1;
+        M2C_FIELD(arg0, s32 *, 4) = arg1;
+        M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) + 1;
+        return;
+    }
+    offset = M2C_FIELD(arg0, u16 *, 0xA);
+    node = (void *) (offset + arg1);
+    M2C_FIELD(node, s32 *, 0) = M2C_FIELD(arg0, s32 *, 4);
+    M2C_FIELD(node, s32 *, 4) = 0;
+    tail = M2C_FIELD(arg0, s32 *, 4);
+    M2C_FIELD((void *) (tail + offset), s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) + 1;
+}
+
+void fn_80331270(void *arg0, s32 arg1) {
+    u16 offset;
+    void *node;
+    s32 prev;
+    s32 next;
+
+    offset = M2C_FIELD(arg0, u16 *, 0xA);
+    node = (void *) ((s8 *) arg1 + offset);
+    prev = M2C_FIELD((void *) arg1, s32 *, offset);
+    if (prev == 0) {
+        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(node, s32 *, 4);
+    } else {
+        M2C_FIELD((void *) (prev + offset), s32 *, 4) = M2C_FIELD(node, s32 *, 4);
+    }
+    next = M2C_FIELD(node, s32 *, 4);
+    if (next == 0) {
+        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(node, s32 *, 0);
+    } else {
+        M2C_FIELD((void *) next, s32 *, M2C_FIELD(arg0, u16 *, 0xA)) = M2C_FIELD(node, s32 *, 0);
+    }
+    M2C_FIELD(node, s32 *, 0) = 0;
+    M2C_FIELD(node, s32 *, 4) = 0;
+    M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) - 1;
 }
 
 s32 fn_803312E0(void *arg0, s32 arg1) {
