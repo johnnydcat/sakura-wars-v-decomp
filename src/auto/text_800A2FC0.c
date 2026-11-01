@@ -5,6 +5,10 @@ s32 fn_800B1948(void) {
     return 0;
 }
 
+s32 fn_800B1950(void) {
+    return 0;
+}
+
 void fn_800B3514(void) {
 
 }
