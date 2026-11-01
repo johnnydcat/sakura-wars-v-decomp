@@ -3990,6 +3990,17 @@ s32 fn_80134B30(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x70) - 1) == 0;
 }
 
+void *fn_80134B8C(void *arg0) {
+    M2C_UNK fn_8018C9F0();
+    extern u8 lbl_803FF8A0[];
+
+    fn_8018C9F0();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FF8A0;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FF8A0 + 0x38;
+    *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 0x20;
+    return arg0;
+}
+
 void *fn_80134FBC(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
