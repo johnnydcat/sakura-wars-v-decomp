@@ -209,6 +209,11 @@ void fn_80229938(s8 arg0) {
     lbl_805700E0 = arg0;
 }
 
+u8 fn_80229940(void) {
+    extern u8 lbl_805700E0;
+    return lbl_805700E0;
+}
+
 void fn_80229AB8(void) {
     extern u8 lbl_803CA7C0[16];
     M2C_UNK fn_8023D5C8(s32);
