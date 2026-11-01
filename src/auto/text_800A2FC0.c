@@ -771,6 +771,24 @@ void fn_800BBADC(void *arg0, f32 farg0) {
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x18)), f32 *, 8) = farg0;
 }
 
+void fn_800BC1CC(void *arg0, void *arg1) {
+    M2C_UNK fn_800BC238();
+    void *temp_r0;
+
+    fn_800BC238();
+    temp_r0 = M2C_FIELD(arg0, void **, 0x110);
+    if (temp_r0 == NULL) {
+        M2C_FIELD(arg0, void **, 0x110) = arg1;
+        M2C_FIELD(arg1, void **, 0x64) = NULL;
+        M2C_FIELD(arg1, s32 *, 0x60) = 0;
+    } else {
+        M2C_FIELD(arg1, void **, 0x64) = temp_r0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), void **, 0x60) = arg1;
+        M2C_FIELD(arg0, void **, 0x110) = arg1;
+    }
+    M2C_FIELD(arg1, void **, 0x68) = arg0;
+}
+
 void fn_800BC71C(void) {
     void fn_800B9538(void *);
     extern s32 lbl_8056FE78;
