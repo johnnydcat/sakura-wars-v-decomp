@@ -576,6 +576,10 @@ s32 fn_80363EEC(void) {
     return lbl_805709B4;
 }
 
+s32 fn_80365460(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xE4C) != 0;
+}
+
 s32 fn_80365758(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 0xE56) & 2;
 }
