@@ -1,6 +1,18 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_8029B090(void *arg0, s32 arg1) {
+    s32 temp_r0;
+    s32 temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x8C);
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x88) + arg1;
+    M2C_FIELD(arg0, s32 *, 0x88) = temp_r0;
+    if (temp_r0 > temp_r5) {
+        M2C_FIELD(arg0, s32 *, 0x88) = temp_r5;
+    }
+}
+
 void fn_8029B0B0(void *arg0, s32 arg1, s8 arg2, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x84) = farg0;
     M2C_FIELD(arg0, s32 *, 0x8C) = arg1;
