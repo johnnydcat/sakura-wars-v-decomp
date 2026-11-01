@@ -12,6 +12,19 @@ typedef struct {
 extern S8029A190Rec lbl_803D4BC8[];
 extern f32 lbl_80575038;
 
+void fn_8029A190(void *arg0, s32 arg1, S8029A190Rec *arg2, f32 farg0) {
+    s32 var_r4;
+    s32 temp_r3;
+
+    var_r4 = 0x5C;
+    temp_r3 = (s32) ((f32) var_r4 * (farg0 * (lbl_80575038 - farg0)));
+    if (temp_r3 > 0x5C) {
+    } else {
+        var_r4 = temp_r3 & ~(temp_r3 >> 31);
+    }
+    *arg2 = lbl_803D4BC8[var_r4];
+}
+
 void *fn_8029A2D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
@@ -55,6 +68,10 @@ void *fn_8029A3D0(void *arg0, s32 arg1) {
         fn_8000D810(arg0);
     }
     return arg0;
+}
+
+s32 fn_8029A4F0(s32 arg0, s32 arg1) {
+    return (arg1 + 1) * 0xE0;
 }
 
 void fn_8029AE70(void *arg0) {
@@ -452,6 +469,24 @@ void fn_8029FA60(void *arg0, s32 arg1, s32 arg2) {
         fn_802A1430(temp_r31);
     }
     fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
+s32 fn_8029FAE0(void *arg0) {
+    M2C_UNK fn_802A7F50(void *);
+    s32 fn_802A7B20();
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    void *var_r31;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    var_r31 = arg0;
+    if (arg0 != NULL) {
+        var_r31 = (char *) arg0 + 0xC0;
+        fn_802A7F50(var_r31);
+        M2C_FIELD(arg0, u8 *, 0xCD) = 1;
+        fn_80351AB0(fn_802A7B20() + 0x354);
+    }
+    return 1;
 }
 
 void fn_8029FDF0(void *arg0, s32 arg1) {
