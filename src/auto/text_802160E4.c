@@ -418,3 +418,8 @@ void fn_8026B0B0(void) {
 
 }
 
+void fn_8026C190(void) {
+    M2C_UNK memcpy();
+    memcpy();
+}
+
