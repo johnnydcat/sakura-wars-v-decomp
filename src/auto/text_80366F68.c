@@ -607,6 +607,16 @@ void fn_8036FCFC(void) {
 
 }
 
+f32 fn_8036FD7C(void *arg0, s32 arg1) {
+    extern f32 lbl_80575768;
+    f32 fn_80397FB0(void **, s32);
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
+        return fn_80397FB0((void **) ((s8 *) arg0 + 0x3C), arg1);
+    }
+    return lbl_80575768;
+}
+
 void fn_8036FDD4(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, s32 *, 0x74) = 1;
     M2C_FIELD(arg0, f32 *, 0x6C) = farg0;
