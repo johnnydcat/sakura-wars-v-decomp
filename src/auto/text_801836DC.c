@@ -396,6 +396,13 @@ void fn_8019D6C0(void) {
 
 }
 
+void fn_8019DFC4(s32 arg0) {
+    M2C_UNK fn_8019DBA8(s32);
+    M2C_UNK fn_8019DEB4();
+    fn_8019DEB4();
+    fn_8019DBA8(arg0);
+}
+
 void fn_8019E8A4(s32 arg0) {
     M2C_UNK fn_8019E148(s32);
     fn_8019E148(arg0 - 0x34);
