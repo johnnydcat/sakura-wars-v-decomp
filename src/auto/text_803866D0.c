@@ -1207,12 +1207,12 @@ void fn_803A1938(void) {
 }
 
 void *fn_803A1974(void *arg0) {
-    M2C_UNK fn_803A21D0(s32);
+    M2C_UNK fn_803A21D0(void *, s32);
     M2C_UNK fn_8038D90C(void *);
     M2C_UNK fn_803AA9CC(void *);
     u32 temp_r3;
 
-    fn_803A21D0(1);
+    fn_803A21D0(arg0, 1);
     temp_r3 = M2C_FIELD(arg0, u32 *, 0);
     if ((temp_r3 >> 0x1C) == 3 && (temp_r3 & 0xF) == 3 && ((temp_r3 >> 4) & 0xF) == 0) {
         fn_8038D90C(arg0);
