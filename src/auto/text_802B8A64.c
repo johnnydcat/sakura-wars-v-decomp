@@ -450,6 +450,12 @@ void fn_80314820(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
     M2C_FIELD(arg0, f32 *, 0x30) = farg2;
 }
 
+void fn_80314830(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
+    M2C_FIELD(arg0, f32 *, 0x34) = (f32) -farg0;
+    M2C_FIELD(arg0, f32 *, 0x38) = (f32) -farg1;
+    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) -farg2;
+}
+
 void fn_80314850(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) *arg1;
 }
