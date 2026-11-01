@@ -411,6 +411,10 @@ void fn_80360F2C(void) {
     lbl_80570980 = 0;
 }
 
+s32 fn_80362980(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x190), s32 *, 0x1C);
+}
+
 void fn_803629CC(void) {
     M2C_UNK fn_80363A64();
     fn_80363A64();
