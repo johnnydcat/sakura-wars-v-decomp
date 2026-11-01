@@ -989,6 +989,10 @@ void fn_80280CB0(void) {
 
 }
 
+void fn_80280CB4(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD((arg0 + (arg1 * 0x44)), s32 *, 0x1FD8) = arg2;
+}
+
 s32 fn_80280DD0(void) {
     return 0;
 }
