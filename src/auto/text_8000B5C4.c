@@ -278,6 +278,19 @@ s32 fn_80010730(void) {
     return lbl_8056FC9C;
 }
 
+void *fn_80010994(void *arg0, s32 arg1) {
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != NULL) {
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 s32 fn_80010EB0(void) {
     extern s32 lbl_8056FCA8;
     return lbl_8056FCA8;
