@@ -96,6 +96,11 @@ void fn_80224B18(void) {
 
 }
 
+void fn_80224B1C(s32 *arg0) {
+    s32 OSDisableInterrupts();
+    *arg0 = OSDisableInterrupts();
+}
+
 void fn_80224B4C(s32 *arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     OSRestoreInterrupts(*arg0);
