@@ -6,6 +6,10 @@ void fn_8000C47C(void) {
     fn_800D8150();
 }
 
+s32 fn_8000D5A4(void) {
+    return 1;
+}
+
 void fn_8000DFBC(void) {
 
 }
