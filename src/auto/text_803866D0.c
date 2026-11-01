@@ -826,6 +826,11 @@ void fn_803A15A0(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8039EBFC(arg0, arg1, 0x10);
 }
 
+void fn_803A15C0(void *arg0, s32 arg1) {
+    void fn_8039EBFC();
+    fn_8039EBFC((s8 *) arg0 + 0x30, arg1, 0x10);
+}
+
 void fn_803A15CC(M2C_UNK arg0, M2C_UNK arg1) {
     void fn_8039EBFC();
 
