@@ -2597,6 +2597,16 @@ s32 fn_8004B794(void) {
     return 0x2BE;
 }
 
+void fn_8004BB08(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void fn_8004BA20(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x38);
+    if (ptr != NULL) {
+        fn_8004BA20(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_8004BB68(void) {
     return 0x2BD;
 }
