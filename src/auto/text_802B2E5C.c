@@ -10,6 +10,22 @@ M2C_UNK fn_802B31E0(void *arg0, s32 arg1) {
     }
     return (M2C_UNK) arg0;
 }
+
+f32 fn_802B3220(void *arg0) {
+    void *obj = M2C_FIELD(arg0, void **, 0x48);
+    s32 var_r3;
+
+    var_r3 = ((s32 (*)(void *)) M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0xC))(obj);
+    return M2C_FIELD(arg0, f32 *, 0x24) * (f32) var_r3;
+}
+
+f32 fn_802B3280(void *arg0) {
+    void **temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void ***, 0x48);
+    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(*temp_r3, s32 (**)(void **), 0x10)(temp_r3);
+}
+
 #pragma dont_inline off
 
 void *fn_802B36F0(void *arg0) {
@@ -43,26 +59,48 @@ void *fn_802B3750(void *arg0, s32 arg1) {
 
 void fn_802B37B0(void *arg0, f32 value) {
     void *obj;
-    u32 var_r3;
+    s32 var_r3;
+    u32 (*fn)(void *);
+    f32 temp;
 
     if ((obj = M2C_FIELD(arg0, void **, 0x48)) != NULL) {
-        var_r3 = M2C_FIELD(M2C_FIELD(obj, void ***, 0), u32 (**)(void *), 0x34)(obj);
+        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0), u32 (**)(void *), 0x34);
+        var_r3 = fn(obj);
     } else {
         var_r3 = 0;
     }
-    M2C_FIELD(arg0, f32 *, 0x54) = value - (f32) var_r3 * M2C_FIELD(arg0, f32 *, 0x28);
+    temp = (f32) var_r3 * M2C_FIELD(arg0, f32 *, 0x28);
+    M2C_FIELD(arg0, f32 *, 0x54) = value - temp;
 }
 
 f32 fn_802B3840(void *arg0) {
-    void *obj;
-    u32 var_r3;
+    s32 var_r3;
+    f32 temp;
 
-    if ((obj = M2C_FIELD(arg0, void **, 0x48)) != NULL) {
-        var_r3 = M2C_FIELD(M2C_FIELD(obj, void ***, 0), u32 (**)(void *), 0x34)(obj);
+    if (M2C_FIELD(arg0, void **, 0x48) != NULL) {
+        var_r3 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void ***, 0), u32 (**)(void *), 0x34)(M2C_FIELD(arg0, void **, 0x48));
     } else {
         var_r3 = 0;
     }
-    return M2C_FIELD(arg0, f32 *, 0x54) + (f32) var_r3 * M2C_FIELD(arg0, f32 *, 0x28);
+    temp = (f32) var_r3 * M2C_FIELD(arg0, f32 *, 0x28);
+    return M2C_FIELD(arg0, f32 *, 0x54) + temp;
+}
+
+void fn_802B4A30(s32 arg0, char *fmt, void *ap) {
+    extern void *lbl_80570218;
+    extern s32 lbl_8056F5D8;
+    M2C_UNK fn_802B5340();
+    M2C_UNK vsnprintf();
+    s32 n;
+    char *buf;
+
+    if (lbl_80570218 != NULL) {
+        buf = (char *) lbl_80570218;
+    } else {
+        buf = (char *) __alloca(lbl_8056F5D8);
+    }
+    n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
+    fn_802B5340(arg0, buf, (n > lbl_8056F5D8 - 1) ? lbl_8056F5D8 - 1 : n, 1);
 }
 
 void fn_802B4AE0(s32 arg0, s32 arg1, s32 arg2) {
