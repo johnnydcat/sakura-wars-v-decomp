@@ -131,6 +131,22 @@ void fn_802A26F0(void *arg0) {
     fn_802A3800(M2C_FIELD(arg0, s32 *, 4));
 }
 
+void fn_802A2B70(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8021C474(s32, s32, s32);
+    s32 strlen(s32);
+    s32 temp_r3;
+    s32 var_r4;
+
+    temp_r3 = strlen(arg1);
+    var_r4 = temp_r3;
+    if ((s32) M2C_FIELD((arg1 + temp_r3), u8 *, -1) != 0x2F) {
+        M2C_FIELD((arg0 + temp_r3), s8 *, 8) = 0x2F;
+        var_r4 = temp_r3 + 1;
+    }
+    M2C_FIELD((arg0 + var_r4), s8 *, 8) = 0;
+    fn_8021C474(arg0 + 8, arg1, temp_r3);
+}
+
 void fn_802A2BF0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
