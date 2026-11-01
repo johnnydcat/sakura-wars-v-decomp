@@ -29,6 +29,15 @@ void *fn_8000B690(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_8000B764(void) {
+    s32 fn_800B193C();
+    s32 fn_800B35FC();
+    if ((fn_800B35FC() != 0) && (fn_800B193C() != 0)) {
+        return 0;
+    }
+    return 1;
+}
+
 void fn_8000C10C(void) {
     M2C_UNK fn_80215820(s32);
     extern s32 lbl_8056FC30;
