@@ -75,6 +75,12 @@ s32 fn_802BC670(void) {
     return lbl_805702EC;
 }
 
+s32 fn_802BCB50(void) {
+    extern s32 lbl_804A6730[];
+    lbl_804A6730[0] = 0;
+    return 1;
+}
+
 s32 fn_802BCB70(void) {
     extern s32 lbl_805702D4;
     lbl_805702D4 = 0;
@@ -1154,6 +1160,16 @@ void fn_80312FB0(void) {
 
     } while (fn_802D5480() & 1);
     PPCMtwpar(0x0C008000);
+}
+
+void fn_80313420(u32 arg0, u32 arg1) {
+    extern volatile u16 *__peReg;
+    __peReg[3] = (u16)((arg1 & 0xFF) | (arg0 << 8));
+}
+
+void fn_80313450(s32 arg0) {
+    extern volatile u16 *__peReg;
+    __peReg[1] = (u16)((__peReg[1] & ~0x10) | ((arg0 << 4) & 0x10));
 }
 
 s32 fn_80313550(s32 arg0) {
