@@ -214,6 +214,30 @@ s32 fn_80347320(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode();
 }
 
+void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+    *arg1 = 0;
+    *arg2 = 0;
+    *arg3 = 0;
+    if (arg0 & 0x10) {
+        *arg1 |= 1;
+    }
+    if (arg0 & 0x20) {
+        *arg1 |= 2;
+    }
+    if (arg0 & 4) {
+        *arg2 |= 1;
+    }
+    if (arg0 & 8) {
+        *arg2 |= 2;
+    }
+    if (arg0 & 1) {
+        *arg3 |= 1;
+    }
+    if (arg0 & 2) {
+        *arg3 |= 2;
+    }
+}
+
 s32 nandIsInitialized(void) {
     extern s32 s_libState_805706A8;
     return (s_libState_805706A8 - 2) == 0;
