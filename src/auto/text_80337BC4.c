@@ -85,6 +85,11 @@ void fn_8035CA50(void) {
 
 }
 
+void fn_8035DAD0(s32 arg0) {
+    extern s32 lbl_80570960;
+    lbl_80570960 = arg0;
+}
+
 void fn_8035DC4C(void) {
 
 }
