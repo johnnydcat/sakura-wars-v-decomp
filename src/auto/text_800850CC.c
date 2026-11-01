@@ -15,3 +15,12 @@ void fn_8008CA0C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2C0) = 0;
 }
 
+void *fn_8008CAE4(void *arg0, s32 arg1) {
+    void fn_8000D810(void);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810();
+    }
+    return arg0;
+}
+
