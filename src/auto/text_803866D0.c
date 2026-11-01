@@ -438,6 +438,11 @@ void fn_8039B1F8(void) {
 
 }
 
+void fn_8039B2C0(void) {
+    extern s32 lbl_8056E020[];
+    lbl_8056E020[0] = 0;
+}
+
 void fn_8039B314(void) {
 
 }
