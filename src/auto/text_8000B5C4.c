@@ -63,6 +63,10 @@ s32 fn_8000D60C(void) {
     return 2;
 }
 
+s32 fn_8000D614(void) {
+    return 0x960;
+}
+
 void fn_8000DFBC(void) {
 
 }
