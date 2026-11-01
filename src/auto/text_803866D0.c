@@ -1,13 +1,5 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
-static f32 swap_f32(f32 arg0) {
-    u32 u;
-    f32 v;
-
-    v = arg0;
-    u = __lwbrx(&v, 0);
-    return *(f32 *) &u;
-}
 
 typedef struct {
     s32 a;
