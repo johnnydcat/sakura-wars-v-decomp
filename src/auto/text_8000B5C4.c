@@ -85,3 +85,7 @@ void fn_80021C54(void) {
 
 }
 
+void fn_80022AC4(void) {
+
+}
+
