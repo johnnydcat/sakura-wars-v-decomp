@@ -806,6 +806,18 @@ void fn_803705A8(void) {
     lbl_80570A18 = 0;
 }
 
+void fn_803705B4(void) {
+    M2C_UNK fn_80370814(void *);
+    extern s32 lbl_80570A18;
+    void *var_r31;
+
+    var_r31 = (void *) lbl_80570A18;
+    while (var_r31 != NULL) {
+        fn_80370814(var_r31);
+        var_r31 = M2C_FIELD(var_r31, void **, 0x18);
+    }
+}
+
 void fn_80370F10(void) {
 
 }
