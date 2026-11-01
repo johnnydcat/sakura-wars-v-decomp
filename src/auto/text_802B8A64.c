@@ -192,6 +192,12 @@ void fn_802D52F0(s32 *arg0, s32 *arg1) {
     *arg1 = lbl_8056F69C;
 }
 
+void PPCDisableSpeculation(void) {
+    s32 PPCMfhid0();
+    M2C_UNK fn_802D5340(s32);
+    fn_802D5340(PPCMfhid0() | 0x200);
+}
+
 void fn_802D5A00(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 0) = 0;
