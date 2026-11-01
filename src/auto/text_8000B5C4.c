@@ -1435,6 +1435,16 @@ void fn_80052010(void) {
     fn_800513B0();
 }
 
+f32 fn_80053ED4(f32 farg0, f32 farg1, f32 farg2) {
+    if (farg0 < farg1) {
+        return farg1;
+    }
+    if (farg0 > farg2) {
+        return farg2;
+    }
+    return farg0;
+}
+
 s32 fn_800544A0(void) {
     return 0x263;
 }
