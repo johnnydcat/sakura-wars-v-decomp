@@ -56,8 +56,8 @@ void fn_8000D2C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
 }
 
-M2C_UNK *fn_8000D58C(void) {
-    extern M2C_UNK lbl_803DE320;
+void *fn_8000D58C(void) {
+    extern u8 lbl_803DE320[720];
 
     return &lbl_803DE320;
 }
@@ -355,6 +355,12 @@ void *fn_80010994(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+M2C_UNK *fn_80010D10(void) {
+    extern M2C_UNK *lbl_8043B210;
+
+    return lbl_8043B210;
 }
 
 s32 fn_80010EB0(void) {
