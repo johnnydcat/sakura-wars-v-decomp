@@ -428,6 +428,14 @@ void fn_8036E4CC(void) {
     fn_8036E3F8();
 }
 
+s32 fn_8036E6F8(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8039316C(s32, s32, s32, s32, s32);
+    extern s32 lbl_80570A00;
+
+    fn_8039316C(lbl_80570A00, arg0, arg1, arg2, arg0);
+    return 1;
+}
+
 void fn_8036E93C(s32 arg0) {
     M2C_UNK fn_803935F0(s32, s32);
     extern s32 lbl_80570A00;
@@ -1084,6 +1092,17 @@ s32 fn_8037A3D8(s32 *arg0) {
     if (tmp != 0) {
         arg0[2] = 0;
         return fn_8037BD24(tmp);
+    }
+    return 0;
+}
+
+s32 fn_8037A3FC(s32 *arg0) {
+    M2C_UNK fn_8037BDA4(s32);
+    s32 tmp = *arg0;
+
+    if (tmp != 0) {
+        arg0[2] = 0;
+        return fn_8037BDA4(tmp);
     }
     return 0;
 }
