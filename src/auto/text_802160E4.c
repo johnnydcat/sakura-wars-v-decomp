@@ -398,3 +398,7 @@ void fn_80260994(void) {
 
 }
 
+void fn_802609A8(void) {
+
+}
+
