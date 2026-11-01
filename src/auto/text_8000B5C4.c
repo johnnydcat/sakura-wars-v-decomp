@@ -1040,6 +1040,17 @@ s32 fn_80013970(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x6C);
 }
 
+void *fn_8001480C(void *arg0) {
+    M2C_UNK fn_800148F4(void *, void *);
+    M2C_UNK fn_8037EF38();
+    extern u8 lbl_803DFCB0[];
+
+    fn_8037EF38();
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFCB0;
+    fn_800148F4(arg0, lbl_803DFCB0);
+    return arg0;
+}
+
 void fn_80014B64(void) {
     M2C_UNK fn_80014C50();
     fn_80014C50();
