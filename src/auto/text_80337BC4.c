@@ -93,3 +93,8 @@ void fn_8035F19C(void) {
     fn_80383FAC();
 }
 
+void fn_8035F1A0(void) {
+    M2C_UNK fn_80383FBC();
+    fn_80383FBC();
+}
+
