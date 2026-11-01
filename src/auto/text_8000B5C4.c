@@ -2109,6 +2109,7 @@ s32 fn_80028F80(void) {
     return 0x1C3;
 }
 
+#pragma dont_inline on
 void *fn_80029020(void *arg0) {
     void fn_80022978();
     extern M2C_UNK lbl_803E53A0[16];
@@ -4245,6 +4246,16 @@ void *fn_80046C0C(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_80046C64(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80046BC0(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x68);
+    if (ptr != NULL) {
+        fn_80046BC0(ptr, arg0, arg1, arg2);
+    }
 }
 
 s32 fn_80046CC4(void) {
