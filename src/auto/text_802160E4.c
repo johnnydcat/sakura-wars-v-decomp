@@ -572,6 +572,16 @@ void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
     fn_802371E8();
 }
 
+M2C_UNK fn_802318F8(void) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    M2C_UNK fn_80231920();
+
+    fn_802371E4();
+    fn_80231920();
+    fn_802371E8();
+}
+
 void fn_80231EF4(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
