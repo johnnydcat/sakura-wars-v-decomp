@@ -297,3 +297,7 @@ void fn_80063A90(void) {
 
 }
 
+void fn_800696C0(void) {
+
+}
+
