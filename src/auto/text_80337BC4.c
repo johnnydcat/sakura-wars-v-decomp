@@ -1239,6 +1239,22 @@ s32 fn_80360074(void *arg0) {
     return 1;
 }
 
+void fn_8036011C(void *arg0) {
+    f32 fn_80215F2C();
+    f32 fn_80372FC0();
+    f32 fn_80381560(s32);
+    M2C_UNK fn_80382C3C();
+    f32 temp_f30;
+    f32 temp_f30_2;
+    f32 temp_f31;
+
+    temp_f30 = fn_80381560(M2C_FIELD(arg0, s32 *, 0x224));
+    temp_f31 = fn_80381560(M2C_FIELD(arg0, s32 *, 0x20C));
+    temp_f30_2 = fn_80372FC0() / temp_f30;
+    fn_80382C3C();
+    M2C_FIELD(arg0, f32 *, 0x22C) = (f32) (fn_80215F2C() / (temp_f31 * temp_f30_2));
+}
+
 void fn_80360E08(void) {
     M2C_UNK fn_8039F204();
     fn_8039F204();
