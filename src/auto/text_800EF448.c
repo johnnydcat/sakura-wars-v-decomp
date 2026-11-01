@@ -4974,12 +4974,12 @@ void fn_80135DD4(s32 arg0) {
 
 s32 fn_80136194(s32 arg0, s32 arg1) {
     s32 fn_801361F0();
-    s32 fn_801C8110();
+    s32 fn_801C8110(s32, s32);
 
     if ((arg1 == 9) && (fn_801361F0() == 0)) {
         return 0;
     }
-    return fn_801C8110();
+    return fn_801C8110(arg0, arg1);
 }
 
 void fn_801373A4(s32 arg0) {
