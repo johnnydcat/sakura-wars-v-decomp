@@ -1069,9 +1069,11 @@ void *fn_800BFF20(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline on
 void fn_800BFF78(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x7C) = farg0;
 }
+#pragma dont_inline off
 
 void *fn_800C015C(void *arg0) {
     M2C_UNK fn_800BF080();
