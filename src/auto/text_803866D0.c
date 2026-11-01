@@ -207,3 +207,7 @@ void fn_803AD10C(void) {
 
 }
 
+void fn_803AD1A8(void) {
+
+}
+
