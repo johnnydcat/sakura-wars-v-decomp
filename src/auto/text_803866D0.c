@@ -605,6 +605,11 @@ void fn_80398398(M2C_UNK arg0) {
     fn_8039EBF0(arg0, 0x5C);
 }
 
+void fn_803983A0(M2C_UNK arg0) {
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    fn_8039EBF0(arg0, 0x18);
+}
+
 s32 fn_803983A8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
