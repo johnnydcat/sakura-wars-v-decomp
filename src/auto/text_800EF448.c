@@ -3320,7 +3320,7 @@ void fn_801027C0(s32 arg0, s32 arg1) {
 }
 
 void fn_801027C8(s32 arg0) {
-    M2C_UNK fn_801026E4(s32);
+    M2C_UNK fn_801026E4();
     fn_801026E4(arg0 - 0x34);
 }
 
