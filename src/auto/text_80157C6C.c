@@ -25,6 +25,16 @@ void fn_8015BD9C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & ~0x88);
 }
 
+void fn_8015BDD8(void *arg0) {
+    M2C_UNK fn_80159F58(void *, f32);
+    s32 fn_8019F284(s32, s32);
+    extern s32 lbl_8056FFBC;
+    extern f32 lbl_805730A8;
+    if (fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)) != 0) {
+        fn_80159F58(arg0, lbl_805730A8);
+    }
+}
+
 void *fn_8015CC40(void *arg0, s32 arg1) {
     M2C_UNK fn_8015D0DC(void *);
     M2C_UNK fn_8000D810(void *);
