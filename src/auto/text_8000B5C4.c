@@ -516,6 +516,10 @@ s32 fn_8002CC7C(void) {
     return 0x15F;
 }
 
+s32 fn_8002D3BC(void) {
+    return 0x66;
+}
+
 void fn_8002DAFC(void) {
     M2C_UNK fn_8002D2E4();
     fn_8002D2E4();
