@@ -1,6 +1,18 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_802ABE60(void **arg0) {
+    void *temp_r4;
+
+    temp_r4 = *arg0;
+    if ((temp_r4 != NULL) && (M2C_FIELD(temp_r4, void **, 0xE28) == arg0)) {
+        M2C_FIELD(temp_r4, void **, 0xE28) = NULL;
+    }
+    if (*arg0 != NULL) {
+        *arg0 = NULL;
+    }
+}
+
 void *fn_802ABEA0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
@@ -113,6 +125,18 @@ void fn_802AD700(void *arg0, f32 farg0) {
     if (farg0 != M2C_FIELD(arg0, f32 *, 0xB4)) {
         M2C_FIELD(arg0, f32 *, 0xB4) = farg0;
         M2C_FIELD(arg0, u16 *, 0xA2) = (u16) (M2C_FIELD(arg0, u16 *, 0xA2) | 0x20);
+    }
+}
+
+void fn_802AD790(void *arg0, s32 arg1) {
+    if (arg1 > 0x7F) {
+        arg1 = 0x7F;
+    } else {
+        arg1 = arg1 & ~(arg1 >> 31);
+    }
+    if (arg1 != (s32) M2C_FIELD(arg0, u8 *, 0xA4)) {
+        M2C_FIELD(arg0, u8 *, 0xA4) = (u8) arg1;
+        M2C_FIELD(arg0, u16 *, 0xA2) = (u16) (M2C_FIELD(arg0, u16 *, 0xA2) | 0x80);
     }
 }
 
@@ -247,10 +271,11 @@ u32 fn_802AFB40(void)
 }
 
 void fn_802AFCB0(void **arg0, void *arg1) {
+    s32 off = M2C_FIELD(arg1, s32 *, 0x10);
     void *temp;
 
     *arg0 = NULL;
-    temp = (void *) (M2C_FIELD(arg1, s32 *, 0x10) + (s32) arg1);
+    temp = (void *) (off + (s32) arg1);
     if (temp != NULL) {
         *arg0 = (void *) ((char *) temp + 8);
     }
