@@ -1,6 +1,12 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
 void *fn_80366F68(void *arg0) {
     M2C_UNK fn_80366FC0(void *);
     extern u8 lbl_80438B08[16];
