@@ -872,6 +872,23 @@ void fn_80370504(void) {
     }
 }
 
+#pragma dont_inline on
+M2C_UNK fn_80370550(void) {
+    extern void *lbl_80570A0C;
+    void (*fn)();
+    void *p;
+
+    p = lbl_80570A0C;
+    while (p != NULL) {
+        fn = M2C_FIELD(p, void (**)(), 4);
+        if (fn != NULL) {
+            fn();
+        }
+        p = M2C_FIELD(p, void **, 0xC);
+    }
+}
+#pragma dont_inline off
+
 void fn_8037059C(void) {
     extern s32 lbl_80570A18;
     lbl_80570A18 = 0;
