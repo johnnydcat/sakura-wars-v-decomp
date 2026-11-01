@@ -11215,7 +11215,7 @@ void *fn_80140A2C(void *arg0) {
 }
 
 void fn_80140C60(s32 arg0) {
-    M2C_UNK fn_80140BE8(s32);
+    M2C_UNK fn_80140BE8();
     fn_80140BE8(arg0 - 0x34);
 }
 
