@@ -3422,6 +3422,14 @@ s32 fn_800576FC(void) {
     return 0xFA;
 }
 
+void fn_80057704(void *arg0) {
+    M2C_UNK fn_80057884(void);
+    f32 fn_80022D94(void *);
+
+    fn_80057884();
+    M2C_FIELD(arg0, f32 *, 0x3C) = fn_80022D94(arg0);
+}
+
 s32 fn_80057EC0(void) {
     return 0xFD;
 }
