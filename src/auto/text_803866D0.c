@@ -815,6 +815,13 @@ void fn_803A0054(void) {
 
 }
 
+void fn_803A0058(void) {
+    extern s32 lbl_8056EB50[4];
+
+    lbl_8056EB50[0] = 0;
+    lbl_8056EB50[1] = 0;
+}
+
 void fn_803A0484(void) {
 
 }
