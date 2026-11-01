@@ -1195,6 +1195,18 @@ void fn_803A0070(void) {
     lbl_8056EB50[0] = 0;
     lbl_8056EB50[1] = 0;
 }
+
+s32 fn_803A0434(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80382C88();
+    M2C_UNK fn_80382DC0(s32, s32);
+    M2C_UNK fn_8039E234();
+    fn_80382C88();
+    fn_80382DC0(arg0, arg1);
+    fn_8039B1F8();
+    fn_8039E234();
+    return 1;
+}
+
 #pragma dont_inline off
 
 void fn_803A0484(void) {
@@ -2266,11 +2278,12 @@ s32 fn_803ABC88(void) {
 void fn_803AC664(s32 arg0, s32 arg1, ...) {
     M2C_UNK fn_803AC6F0(s32, s32, void *);
     va_list ap;
+    __va_list *p = (__va_list *) &ap;
 
     *(u32 *) &ap = 0x02000000;
     ap->overflow_arg_area = (char *) &ap + 0x20;
     ap->reg_save_area = (char *) &ap - 0x60;
-    fn_803AC6F0(arg0, arg1, ap);
+    fn_803AC6F0(arg0, arg1, p);
     va_end(ap);
 }
 
