@@ -596,6 +596,18 @@ void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
     fn_802371E8();
 }
 
+#pragma dont_inline on
+M2C_UNK fn_8023137C(void *arg0, s32 arg1, s32 arg2) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    void fn_802313D4(void *, s32, s32);
+
+    fn_802371E4();
+    fn_802313D4(arg0, arg1, arg2);
+    fn_802371E8();
+}
+#pragma dont_inline off
+
 M2C_UNK fn_802318F8(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -860,13 +872,11 @@ void fn_802371E8(void) {
 
 void fn_80237F68(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80454AC8[];
-    s32 *p;
+    extern s32 lbl_80454AC8[66];
 
-    p = lbl_80454AC8;
-    memset((u8 *) p + 8, 0, 0x100);
-    p[0] = 0;
-    p[1] = 0;
+    memset(lbl_80454AC8 + 2, 0, 0x100);
+    lbl_80454AC8[0] = 0;
+    lbl_80454AC8[1] = 0;
 }
 
 void fn_80238448(s32 *arg0, s32 *arg1) {
