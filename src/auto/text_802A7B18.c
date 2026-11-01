@@ -1,6 +1,18 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_802A7FC0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_802B1960(s32, s32);
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    s32 temp_r31;
+
+    temp_r31 = arg0 + 0x354;
+    fn_803519D0(temp_r31);
+    fn_802B1960(arg0 + 0x384, arg1);
+    fn_80351AB0(temp_r31);
+}
+
 void fn_802A8310(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
