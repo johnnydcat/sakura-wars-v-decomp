@@ -5479,6 +5479,15 @@ void fn_8006A728(s32 arg0) {
     fn_8000EC04(4, arg0);
 }
 
+void *fn_8006AA9C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810(arg0);
+    }
+    return arg0;
+}
+
 void fn_8006AADC(void) {
     void fn_8006A878(void *);
     extern s32 lbl_8056FDE0;
