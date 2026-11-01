@@ -495,6 +495,10 @@ s32 fn_8026F7CC(void) {
     return 0;
 }
 
+s32 fn_8026F8D4(void) {
+    return 0;
+}
+
 void fn_8026FB2C(void) {
 
 }
