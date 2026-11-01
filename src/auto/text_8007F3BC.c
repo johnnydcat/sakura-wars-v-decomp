@@ -8,22 +8,32 @@ typedef struct {
     s32 z;
 } Vec3;
 
+typedef struct {
+    u8 unk00[8];
+    Vec3 v0;
+    u8 unk14[8];
+    Vec3 v1;
+    u8 unk28[8];
+    Vec3 v2;
+    u8 unk3C[8];
+    Vec3 v3;
+} Dest;
+
+typedef struct {
+    u8 unk00[0x90];
+    Vec3 src[3];
+} Src;
+
 void fn_8007F3BC(void) {
     extern u8 lbl_803E8CC0[];
     extern u8 lbl_803C9750[];
-    s32 *a = (s32 *) lbl_803E8CC0;
-    s32 *b = (s32 *) lbl_803C9750;
+    Vec3 *s0 = (Vec3 *) (lbl_803E8CC0 + 0x90);
+    Vec3 *s1 = (Vec3 *) (lbl_803E8CC0 + 0x9C);
+    Vec3 *s2 = (Vec3 *) (lbl_803E8CC0 + 0xA8);
+    Vec3 *s3 = (Vec3 *) lbl_803C9750;
 
-    a[2] = a[36];
-    a[3] = a[37];
-    a[4] = a[38];
-    a[7] = a[39];
-    a[8] = a[40];
-    a[9] = a[41];
-    a[12] = a[42];
-    a[13] = a[43];
-    a[14] = a[44];
-    a[17] = b[0];
-    a[18] = b[1];
-    a[19] = b[2];
+    *(Vec3 *) (lbl_803E8CC0 + 0x8) = *s0;
+    *(Vec3 *) (lbl_803E8CC0 + 0x1C) = *s1;
+    *(Vec3 *) (lbl_803E8CC0 + 0x30) = *s2;
+    *(Vec3 *) (lbl_803E8CC0 + 0x44) = *s3;
 }
