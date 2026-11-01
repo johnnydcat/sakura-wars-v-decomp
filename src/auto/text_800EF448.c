@@ -2201,7 +2201,7 @@ void fn_800FAA50(s32 arg0) {
 }
 
 void fn_800FAA58(s32 arg0) {
-    M2C_UNK fn_800FA94C(s32);
+    M2C_UNK fn_800FA94C();
     fn_800FA94C(arg0 - 0x34);
 }
 
