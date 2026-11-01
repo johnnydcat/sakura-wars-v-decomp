@@ -34,6 +34,17 @@ void fn_80200FF4(s32 arg0) {
     }
 }
 
+void fn_80201134(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_801FF218(void *, s32);
+    void *obj;
+
+    obj = fn_8001787C(0x9C);
+    if (obj != NULL) {
+        fn_801FF218(obj, arg0);
+    }
+}
+
 void fn_80201174(void *arg0) {
     void *fn_8001787C(s32);
     void *fn_80214310(void *, void *);
