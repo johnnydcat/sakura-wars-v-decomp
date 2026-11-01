@@ -4703,13 +4703,12 @@ void fn_8005A140(void *arg0, void *arg1) {
     u32 raw;
     s32 type;
 
-    if ((M2C_FIELD(arg0, u32 *, 0) & 0x10000000) != 0) {
-        if ((M2C_FIELD(arg0, u32 *, 0) & 1) == 0) {
-            raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x10);
-            type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
-            fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
-        }
+    if (((M2C_FIELD(arg0, u32 *, 0) & 0x10000000) == 0) || ((M2C_FIELD(arg0, u32 *, 0) & 1) != 0)) {
+        return;
     }
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x10);
+    type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
 }
 
 #pragma dont_inline off
