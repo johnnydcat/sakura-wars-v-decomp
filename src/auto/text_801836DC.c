@@ -515,6 +515,11 @@ void fn_80192914(s32 arg0, s32 arg1) {
     fn_801928A8((char *) arg0 - 0x34, arg1);
 }
 
+void fn_8019296C(void) {
+    M2C_UNK fn_801BE2D0();
+    fn_801BE2D0();
+}
+
 void fn_80192970(void) {
 
 }
