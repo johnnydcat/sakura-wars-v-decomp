@@ -62,3 +62,7 @@ void fn_8036E95C(void) {
     fn_80393700();
 }
 
+void fn_8036EB84(void) {
+
+}
+
