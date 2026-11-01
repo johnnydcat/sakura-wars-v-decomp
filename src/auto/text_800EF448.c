@@ -1733,6 +1733,15 @@ void fn_8011F7C4(s32 arg0) {
     fn_8011F71C(arg0 - 0x34);
 }
 
+extern u8 lbl_803FD970[];
+void *fn_8011FCE4(void *arg0) {
+    M2C_UNK fn_801978CC();
+    fn_801978CC();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FD970;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FD970 + 0x38;
+    return arg0;
+}
+
 void fn_8011FD78(void) {
 
 }
