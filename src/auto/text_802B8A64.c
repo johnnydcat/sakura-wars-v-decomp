@@ -541,6 +541,15 @@ void fn_80312C40(void) {
     *(s8 *)0xCC008000 = 0x48;
 }
 
+void fn_80312FB0(void) {
+    M2C_UNK PPCMtwpar(M2C_UNK);
+    s32 fn_802D5480();
+    do {
+
+    } while (fn_802D5480() & 1);
+    PPCMtwpar(0x0C008000);
+}
+
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     M2C_FIELD(arg0, f32 *, 0x10) = farg0;
     M2C_FIELD(arg0, f32 *, 0x14) = farg1;
