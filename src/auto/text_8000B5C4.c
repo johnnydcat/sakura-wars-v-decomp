@@ -121,6 +121,11 @@ void fn_8000F1B0(s32 arg0) {
     lbl_8056FC80 = arg0;
 }
 
+s32 fn_8000F1B8(void) {
+    extern s32 lbl_8056FC80;
+    return lbl_8056FC80;
+}
+
 void fn_8000F1C0(s32 arg0) {
     extern s32 lbl_8056FC84;
     lbl_8056FC84 = arg0;
