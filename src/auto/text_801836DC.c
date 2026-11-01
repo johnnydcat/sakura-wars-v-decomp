@@ -20,3 +20,7 @@ void fn_80192970(void) {
 
 }
 
+void fn_80192A74(void) {
+
+}
+
