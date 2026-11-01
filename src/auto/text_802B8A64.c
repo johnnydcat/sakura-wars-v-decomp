@@ -553,6 +553,13 @@ void fn_802E3AF8(void) {
 
 }
 
+void fn_802E4604(void) {
+    M2C_UNK fn_802E44AC(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_802E7508(M2C_UNK, M2C_UNK, M2C_UNK);
+    fn_802E44AC(0, 0, 0, 0x1F);
+    fn_802E7508(0, 0, 0x1F);
+}
+
 void fn_802E5D64(void) {
     M2C_UNK fn_802D5CB0();
     fn_802D5CB0();
