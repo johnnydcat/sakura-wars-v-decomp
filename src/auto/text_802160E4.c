@@ -1111,6 +1111,16 @@ void fn_80243A0C(void) {
     fn_80244D04(lbl_803CDF90);
 }
 
+M2C_UNK fn_80243EB8(s32 arg0) {
+    M2C_UNK fn_80244C90();
+    M2C_UNK fn_80244CD8();
+    void fn_80243EF0(s32);
+
+    fn_80244C90();
+    fn_80243EF0(arg0);
+    fn_80244CD8();
+}
+
 s32 fn_80244008(s32 arg0, s32 arg1) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
