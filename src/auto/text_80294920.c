@@ -35,6 +35,43 @@ s32 fn_80295310(s32 arg0, s32 arg1, s32 arg2) {
     return var_r0;
 }
 
+s32 fn_80295BA0(void *arg0, void *arg1) {
+    if ((u16) M2C_FIELD(arg0, u16 *, 0x1E) != (u16) M2C_FIELD(arg1, u16 *, 0)) {
+        return 1;
+    }
+    if ((u16) M2C_FIELD(arg0, u16 *, 0x20) != (u16) M2C_FIELD(arg1, u16 *, 2)) {
+        return 1;
+    }
+    if ((u16) M2C_FIELD(arg0, u16 *, 0x22) != (u16) M2C_FIELD(arg1, u16 *, 4)) {
+        return 1;
+    }
+    if ((u16) M2C_FIELD(arg0, u16 *, 0x24) != (u16) M2C_FIELD(arg1, u16 *, 6)) {
+        return 1;
+    }
+    if ((u16) M2C_FIELD(arg0, u16 *, 0x26) != (u16) M2C_FIELD(arg1, u16 *, 8)) {
+        return 1;
+    }
+    if ((u16) M2C_FIELD(arg0, u16 *, 0x28) != (u16) M2C_FIELD(arg1, u16 *, 0xA)) {
+        return 1;
+    }
+    if ((u16) M2C_FIELD(arg0, u16 *, 0x2A) != (u16) M2C_FIELD(arg1, u16 *, 0xC)) {
+        return 1;
+    }
+    if ((u16) M2C_FIELD(arg0, u16 *, 0x2C) != (u16) M2C_FIELD(arg1, u16 *, 0xE)) {
+        return 1;
+    }
+    if ((u16) M2C_FIELD(arg0, u16 *, 0x2E) != (u16) M2C_FIELD(arg1, u16 *, 0x10)) {
+        return 1;
+    }
+    if ((u16) M2C_FIELD(arg0, u16 *, 0x30) != (u16) M2C_FIELD(arg1, u16 *, 0x12)) {
+        return 1;
+    }
+    if ((u16) M2C_FIELD(arg0, u16 *, 0x32) != (u16) M2C_FIELD(arg1, u16 *, 0x14)) {
+        return 1;
+    }
+    return M2C_FIELD(arg0, u16 *, 0x34) != M2C_FIELD(arg1, u16 *, 0x16);
+}
+
 void *fn_80297E30(void *arg0) {
     M2C_UNK fn_802980B0();
     fn_802980B0();
