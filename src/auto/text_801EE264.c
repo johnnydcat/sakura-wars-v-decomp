@@ -1,5 +1,16 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
+typedef struct {
+    union {
+        f32 f;
+        s32 i;
+    } value;
+    void *obj;
+    s32 unk8;
+    s32 unkC;
+    s32 type;
+} Variant;
+
 
 s32 fn_801F0300(void *arg0) {
     void *temp_r3;
@@ -175,6 +186,30 @@ void fn_801F7ACC(void *arg0, s32 arg1) {
 
 void fn_801F7AD4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x90) = arg1;
+}
+
+void fn_801F9DA8(void *arg0) {
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    Variant v;
+    void *obj;
+    s32 count;
+
+    v.obj = NULL;
+    v.value.i = 0;
+    v.type = 0;
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
 }
 
 void *fn_801FAA24(void) {
