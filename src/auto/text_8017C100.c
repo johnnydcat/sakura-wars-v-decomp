@@ -1,2 +1,13 @@
 /* Functions from 0x8017C100 to 0x8017EA44, found by decomp-toolkit. */
 #include "common.h"
+
+void fn_8017C100(s32 arg0) {
+    M2C_UNK fn_8017BDE4(s32);
+    fn_8017BDE4(arg0 - 4);
+}
+
+void fn_8017C108(s32 arg0) {
+    M2C_UNK fn_8017BCF0(s32);
+    fn_8017BCF0(arg0 - 0x2C0);
+}
+
