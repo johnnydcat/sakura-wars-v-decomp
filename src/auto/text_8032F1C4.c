@@ -1,20 +1,84 @@
 /* Functions from 0x8032F1C4 to 0x80337B20, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_8032F9F0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
+}
+
+s32 fn_8032FA00(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x48);
+}
+
+f32 fn_80330680(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x24);
+}
+
+f32 fn_80330690(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x28);
+}
+
+u8 fn_803308C0(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x43);
+}
+
+f32 fn_803308D0(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x44);
+}
+
+void fn_80330A30(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x2C) = farg0;
+}
+
+void fn_80330A40(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x30) = farg0;
+}
+
+f32 fn_80330A70(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x2C);
+}
+
+f32 fn_80330A80(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x30);
+}
+
 s32 fn_80331790(void) {
     return 2;
+}
+
+void fn_80332950(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x50) = farg0;
+}
+
+void fn_80332960(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x4C) = farg0;
 }
 
 f32 fn_80332970(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x50);
 }
 
+f32 fn_80332980(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x4C);
+}
+
+void fn_80332990(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x54) = arg1;
+}
+
 s32 fn_803329A0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x54);
 }
 
+void fn_803329B0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x58) = arg1;
+}
+
 s32 fn_803329C0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x58);
+}
+
+void fn_803329D0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x5C) = arg1;
 }
 
 s32 fn_803329F0(void *arg0) {
@@ -31,16 +95,40 @@ void fn_80333FE0(void) {
     strlen();
 }
 
+void fn_80335310(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x50) = farg0;
+}
+
+void fn_80335320(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 0x4C) = farg0;
+}
+
 f32 fn_80335330(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x50);
+}
+
+f32 fn_80335340(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x4C);
+}
+
+void fn_80335350(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x54) = arg1;
 }
 
 s32 fn_80335360(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x54);
 }
 
+void fn_80335370(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x58) = arg1;
+}
+
 s32 fn_80335380(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x58);
+}
+
+void fn_80335390(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x5C) = arg1;
 }
 
 s32 fn_803353B0(void *arg0) {
