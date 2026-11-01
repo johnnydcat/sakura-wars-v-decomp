@@ -94,6 +94,11 @@ void fn_80168DA4(s32 arg0) {
     fn_80168D3C(arg0 - 0x34);
 }
 
+s32 fn_80169FF8(void) {
+    void *fn_801692F4();
+    return M2C_FIELD(fn_801692F4(), s32 *, 0x24);
+}
+
 void fn_8016F344(void) {
 
 }
