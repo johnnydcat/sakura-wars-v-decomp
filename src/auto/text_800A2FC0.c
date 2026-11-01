@@ -346,6 +346,10 @@ void fn_800C9FC0(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xBC) = arg2;
 }
 
+void fn_800C9FD0(s32 arg0, s32 arg1) {
+    M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xBC) = 1;
+}
+
 void fn_800C9FE4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x08000000);
 }
