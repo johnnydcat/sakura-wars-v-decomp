@@ -778,6 +778,12 @@ void fn_8035E924(s32 arg0, void *arg1) {
     fn_8035ECF4(arg0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8), 1, 0);
 }
 
+void fn_8035E93C(s32 arg0, void *arg1) {
+    M2C_UNK fn_8035ED58(s32, f32, f32, f32, s32, s32);
+
+    fn_8035ED58(arg0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8), 1, 0);
+}
+
 s32 fn_8035EB38(s32 arg0) {
     M2C_UNK fn_8035EE54();
     fn_8035EE54();
