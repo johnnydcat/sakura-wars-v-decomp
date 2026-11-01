@@ -4032,6 +4032,22 @@ s32 fn_80130D54(void *arg0, void *arg1) {
     return 0x14;
 }
 
+s32 fn_80130D84(void *arg0, void *arg1) {
+    M2C_UNK fn_80131008();
+    s32 temp_r0;
+
+    M2C_FIELD(arg0, f32 *, 0x4D0) = (f32) M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(arg0, f32 *, 0x4D4) = (f32) M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 0x4D8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0x4DC) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
+    temp_r0 = M2C_FIELD(arg1, s32 *, 0x10);
+    M2C_FIELD(arg0, s32 *, 0x4E0) = temp_r0;
+    if (temp_r0 != 0) {
+        fn_80131008();
+    }
+    return 0x14;
+}
+
 s32 fn_80131EEC(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
