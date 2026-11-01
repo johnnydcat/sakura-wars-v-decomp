@@ -302,6 +302,15 @@ void fn_803049E0(void) {
     fn_8030A0A0();
 }
 
+s32 fn_80308840(s32 arg0) {
+    extern s32 lbl_8056F75C;
+    s32 temp_r3;
+
+    temp_r3 = lbl_8056F75C;
+    lbl_8056F75C = arg0;
+    return temp_r3;
+}
+
 void fn_80308CD0(void) {
     M2C_UNK fn_803545C0(M2C_UNK *);
     extern M2C_UNK __DVDThreadQueue;
