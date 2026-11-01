@@ -1193,6 +1193,12 @@ void fn_8024E8F8(void) {
 
 }
 
+void fn_8024E92C(M2C_UNK arg0, s32 arg1) {
+    M2C_UNK fn_8024E658(s32, ...);
+
+    fn_8024E658(arg1);
+}
+
 void fn_8024E938(void) {
     M2C_UNK fn_802878BC();
     fn_802878BC();
