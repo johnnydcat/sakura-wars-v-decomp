@@ -532,6 +532,17 @@ void fn_80011A04(void) {
     }
 }
 
+void fn_80011AE0(void) {
+    M2C_UNK OSReturnToMenu();
+    M2C_UNK fn_80011B58();
+    extern s32 lbl_8056FCE0;
+    extern s32 lbl_8056FCE8;
+    if (((s32) lbl_8056FCE0 != 0) && ((s32) lbl_8056FCE8 == 0)) {
+        fn_80011B58();
+        OSReturnToMenu();
+    }
+}
+
 void fn_80011C08(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80012EFC(s32, s32, s32, s32, s32);
     extern s32 lbl_8056FCF0;
