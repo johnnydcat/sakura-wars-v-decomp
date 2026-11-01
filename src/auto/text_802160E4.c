@@ -799,6 +799,10 @@ void fn_80289DBC(void) {
     fn_8023ECFC();
 }
 
+s32 fn_80290EFC(void) {
+    return 0;
+}
+
 void fn_80290F04(void) {
 
 }
