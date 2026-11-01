@@ -37,11 +37,14 @@ void fn_801D67D0(void *arg0, f32 farg0, f32 farg1) {
     M2C_UNK fn_80095D1C(s32);
     void *temp_r3;
     void *temp_r3_2;
+    u32 flags;
 
     temp_r3 = (void *) fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), void **, 0x38), s32 *, 0));
     M2C_FIELD(temp_r3, f32 *, 0x9C) = farg0;
-    M2C_FIELD(temp_r3, s32 *, 0xF0) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xF0) | 0x80000000);
+    flags = (u32) M2C_FIELD(temp_r3, s32 *, 0xF0);
     M2C_FIELD(temp_r3, f32 *, 0xA0) = farg1;
+    flags = flags | 0x80000000;
+    M2C_FIELD(temp_r3, s32 *, 0xF0) = (s32) flags;
     temp_r3_2 = (void *) fn_80095D1C(0x1000);
     M2C_FIELD(temp_r3_2, f32 *, 0xF8) = farg0;
     M2C_FIELD(temp_r3_2, f32 *, 0xFC) = farg1;
