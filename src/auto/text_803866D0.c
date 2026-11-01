@@ -1586,6 +1586,7 @@ s32 fn_803A3590(void *arg0, void *arg1) {
     u32 u2;
     f32 v3;
     u32 u3;
+    f32 r;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
         return 0;
@@ -1593,13 +1594,16 @@ s32 fn_803A3590(void *arg0, void *arg1) {
     v0 = M2C_FIELD(arg1, f32 *, 0);
     u0 = __lwbrx(&v0, 0);
     v1 = M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0) = *(f32 *) &u0;
+    r = *(f32 *) &u0;
+    M2C_FIELD(arg0, f32 *, 0) = r;
     u1 = __lwbrx(&v1, 0);
     v2 = M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 4) = *(f32 *) &u1;
+    r = *(f32 *) &u1;
+    M2C_FIELD(arg0, f32 *, 4) = r;
     u2 = __lwbrx(&v2, 0);
     v3 = M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 8) = *(f32 *) &u2;
+    r = *(f32 *) &u2;
+    M2C_FIELD(arg0, f32 *, 8) = r;
     u3 = __lwbrx(&v3, 0);
     M2C_FIELD(arg0, f32 *, 0xC) = *(f32 *) &u3;
     return 1;
