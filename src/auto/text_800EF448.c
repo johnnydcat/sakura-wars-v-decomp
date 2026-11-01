@@ -4859,7 +4859,7 @@ void *fn_80117FC8(void *arg0, s32 arg1) {
 #pragma dont_inline off
 
 void fn_80118034(s32 arg0) {
-    M2C_UNK fn_80117E70(s32);
+    M2C_UNK fn_80117E70();
     fn_80117E70(arg0 - 0x34);
 }
 
