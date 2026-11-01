@@ -36,6 +36,10 @@ void fn_80392908(void) {
 
 }
 
+s32 fn_803937F0(void) {
+    return 1;
+}
+
 void fn_80395928(void) {
 
 }
