@@ -880,6 +880,11 @@ s32 fn_8002C6BC(void) {
     return 0x161;
 }
 
+void fn_8002C6C4(void *arg0) {
+    M2C_FIELD(arg0, f32 *, 0x38) = (f32) M2C_FIELD(arg0, f32 *, 0x30);
+    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) M2C_FIELD(arg0, f32 *, 0x34);
+}
+
 s32 fn_8002C8F4(void) {
     return 0x15E;
 }
