@@ -407,6 +407,10 @@ s32 fn_8034C4D0(void) {
     return *(s32 *)0x800000D4;
 }
 
+void *OSGetStackPointer(void) {
+    return (void *)__builtin_frame_address(0);
+}
+
 void fn_8034CB60(void) {
     M2C_UNK vprintf();
     vprintf();
@@ -1258,6 +1262,16 @@ void fn_8035E7B0(void) {
 
 void fn_8035E7B4(void) {
 
+}
+
+void fn_8035E7B8(void *arg0, void *arg1, void *arg2, s32 arg3) {
+    void fn_8035E834(M2C_UNK, void *);
+    void fn_8035E888(M2C_UNK, void *);
+    void fn_8035E8BC(void *, s32);
+
+    fn_8035E834((M2C_UNK)arg0, arg1);
+    fn_8035E888((M2C_UNK)arg0, arg2);
+    fn_8035E8BC(arg0, arg3);
 }
 
 void fn_8035E834(M2C_UNK arg0, void *arg1) {
