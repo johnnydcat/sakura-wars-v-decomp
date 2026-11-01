@@ -35,6 +35,12 @@ void fn_8015BDD8(void *arg0) {
     }
 }
 
+void fn_8015C388(void) {
+    extern M2C_UNK lbl_80402718[];
+
+    M2C_FIELD(lbl_80402718, s32 *, 0x3C) = 0;
+}
+
 void *fn_8015CC40(void *arg0, s32 arg1) {
     M2C_UNK fn_8015D0DC(void *);
     M2C_UNK fn_8000D810(void *);
