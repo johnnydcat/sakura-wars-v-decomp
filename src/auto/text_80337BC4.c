@@ -187,6 +187,13 @@ s32 OSGetConsoleSimulatedMem2Size(void) {
     return *(s32 *)0x8000311C;
 }
 
+void fn_80351D20(s32 *arg0, s32 *arg1) {
+    extern s32 lbl_80570760;
+    extern s32 lbl_80570764;
+    *arg0 = lbl_80570760;
+    *arg1 = lbl_80570764;
+}
+
 void fn_803531A0(void) {
 
 }
