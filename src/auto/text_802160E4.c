@@ -1115,12 +1115,10 @@ void fn_802498DC(void) {
 }
 
 void fn_80249904(void) {
-    extern void *lbl_8046C4E8[];
+    extern void *lbl_8046C4E8[4];
     extern M2C_UNK lbl_803CE8E0[24];
-    M2C_UNK *temp_r3;
 
-    temp_r3 = lbl_803CE8E0;
-    lbl_8046C4E8[0] = temp_r3;
+    lbl_8046C4E8[0] = (void *) &lbl_803CE8E0[0];
 }
 
 void fn_80249918(void *arg0, s32 arg1, void *arg2) {
@@ -1190,6 +1188,18 @@ M2C_UNK fn_8024DEF4(void *arg0, s32 arg1) {
     }
     return (M2C_UNK) ptr;
 }
+
+M2C_UNK fn_8024DF08(void *arg0, s32 arg1) {
+    M2C_UNK fn_80240948(void *);
+    void *ptr;
+
+    ptr = M2C_FIELD(arg0, void **, 0x64);
+    if (ptr != NULL) {
+        return fn_80240948(ptr);
+    }
+    return (M2C_UNK) ptr;
+}
+
 #pragma dont_inline off
 
 void fn_8024E550(void) {
@@ -2313,8 +2323,10 @@ s32 fn_80282748(s32 arg0, s32 arg1) {
 
 M2C_UNK fn_80282764(void) {
     extern s32 lbl_8048A020[];
+    s32 value;
 
-    lbl_8048A020[0]--;
+    value = lbl_8048A020[0];
+    lbl_8048A020[0] = value - 1;
 }
 
 s32 fn_802829DC(void *arg0, s32 arg1, s32 *arg2) {
