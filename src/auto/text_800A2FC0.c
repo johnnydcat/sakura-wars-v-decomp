@@ -18,6 +18,11 @@ void fn_800A389C(s32 arg0) {
     fn_8009920C(arg0 + 0x44);
 }
 
+void fn_800A38A4(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800994A0(void *, s32, s32, s32);
+    fn_800994A0((char *) arg0 + 0x44, arg1, arg2, 1);
+}
+
 void fn_800A38B0(s32 arg0) {
     M2C_UNK fn_80099690(s32);
     fn_80099690(arg0 + 0x44);
