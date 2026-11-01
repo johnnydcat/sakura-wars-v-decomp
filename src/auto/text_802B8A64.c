@@ -114,6 +114,12 @@ void fn_802CF120(void) {
     lbl_805703C0 += 1;
 }
 
+void *fn_802D2C30(void) {
+    extern u8 lbl_804AACD8[720];
+
+    return &lbl_804AACD8;
+}
+
 s32 fn_802D33D0(void) {
     return 0;
 }
