@@ -388,6 +388,13 @@ void fn_803579E0(void) {
     fn_803578B0();
 }
 
+void fn_803587A0(void) {
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    extern M2C_UNK Control_804EF140[100];
+
+    fn_803545C0(Control_804EF140);
+}
+
 s32 fn_80358ED0(void) {
     s32 fn_803585B0(s32 *, M2C_UNK);
     s32 sp8;
