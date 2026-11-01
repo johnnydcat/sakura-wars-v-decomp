@@ -1300,6 +1300,16 @@ void fn_8027A7A8(s32 *arg0) {
     }
 }
 
+void fn_8027A7BC(s32 *arg0) {
+    if (arg0 != NULL) {
+        if ((s32) *arg0 == 4) {
+            *arg0 = 2;
+            return;
+        }
+        *arg0 = 0;
+    }
+}
+
 void fn_8027D928(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
