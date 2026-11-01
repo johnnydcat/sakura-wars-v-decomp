@@ -189,6 +189,14 @@ void fn_802CF790(s32 arg0, s32 arg1) {
     fn_8034C680(arg0, arg1, 0, 0, fn_802CF670, lbl_804AB3E0 + 0x1000);
 }
 
+void fn_802CF8C0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
+    void fn_802CF800();
+    extern u8 lbl_804AB3E0[4096];
+
+    fn_8034C680(arg0, arg1, 0, 0, fn_802CF800, lbl_804AB3E0 + 0x1000);
+}
+
 void *fn_802D2C30(void) {
     extern u8 lbl_804AACD8[720];
 
