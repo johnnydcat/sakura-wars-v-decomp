@@ -644,6 +644,14 @@ void *fn_8035FFEC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80360044(void *arg0) {
+    M2C_UNK fn_803600DC();
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x1F8) != 0) {
+        fn_803600DC();
+    }
+    return 1;
+}
+
 void fn_80360E08(void) {
     M2C_UNK fn_8039F204();
     fn_8039F204();
