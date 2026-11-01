@@ -1441,6 +1441,10 @@ s32 fn_80060358(void) {
     return 0x26D;
 }
 
+s32 fn_80060628(s32 arg0, s32 arg1) {
+    return arg0 != arg1;
+}
+
 s32 fn_80060A8C(void) {
     return 1;
 }
