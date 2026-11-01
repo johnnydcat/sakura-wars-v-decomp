@@ -7,7 +7,22 @@ typedef struct ListNode {
 } ListNode;
 
 typedef struct SpriteInfo {
-    s32 unk0[16];
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
     u16 unk40;
     u8 unk42;
     u8 unk43;
@@ -527,8 +542,8 @@ M2C_UNK strlen();
 M2C_UNK fn_80334540();
 s32 obj[24];
 s32 len;
-s32 v5C;
 s32 v58;
+s32 v5C;
 s32 v54;
 f32 v50;
 f32 v4C;
