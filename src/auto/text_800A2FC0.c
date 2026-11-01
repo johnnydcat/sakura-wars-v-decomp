@@ -90,3 +90,7 @@ void fn_800E60F4(void) {
 
 }
 
+void fn_800E6B6C(void) {
+
+}
+
