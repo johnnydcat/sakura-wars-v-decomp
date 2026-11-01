@@ -11,19 +11,21 @@ void fn_8014B3B0(s32 arg0) {
     fn_8014A114(arg0 - 0x34);
 }
 
-void fn_8014B7F0(void *arg0) {
-    M2C_UNK fn_8000FC40();
+#pragma dont_inline on
+s32 fn_8014B7F0(void *arg0) {
+    s32 fn_8000FC40(s32);
     u32 v;
 
     v = M2C_FIELD(arg0, u32 *, 4);
     if (v & 0x40000000) {
-        return;
+        return v;
     }
     if (v & 0x80000000) {
-        return;
+        return v;
     }
-    fn_8000FC40();
+    return fn_8000FC40(v);
 }
+#pragma dont_inline off
 
 void fn_8014C318(s32 arg0) {
     M2C_UNK fn_8014B4FC(s32);
