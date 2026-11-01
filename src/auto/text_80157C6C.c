@@ -19,6 +19,12 @@ void fn_8015B60C(void *arg0) {
     M2C_FIELD(temp_r4, s32 *, 0x188) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x188) | 1);
 }
 
+void fn_8015BD9C(void *arg0) {
+    M2C_UNK fn_801583F8();
+    fn_801583F8();
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & ~0x88);
+}
+
 void *fn_8015D190(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
