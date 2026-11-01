@@ -1820,9 +1820,11 @@ void fn_80022E60(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) | 0x20);
 }
 
+#pragma dont_inline on
 s32 fn_80022E70(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14) & 0x20;
 }
+#pragma dont_inline off
 
 void fn_800233A8(void *arg0, f32 farg0) {
     void *temp_r4;
@@ -6548,12 +6550,12 @@ s32 fn_80059FE0(void) {
 void fn_80059FE8(void *arg0) {
     extern f32 lbl_805715E4;
     void *src;
-    f32 z;
-    u32 uz;
-    f32 y;
-    u32 uy;
-    f32 x;
     u32 ux;
+    f32 x;
+    u32 uy;
+    f32 y;
+    u32 uz;
+    f32 z;
 
     src = M2C_FIELD(arg0, void **, 0x2C);
     z = M2C_FIELD(src, f32 *, 8);
