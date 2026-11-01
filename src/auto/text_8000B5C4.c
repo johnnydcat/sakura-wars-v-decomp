@@ -869,6 +869,13 @@ void *fn_8001BAD4(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_8001BB14(s32 arg0) {
+    void fn_8001BA04(s32, s32);
+
+    fn_8001BA04(arg0, 0);
+}
+
 #pragma dont_inline off
 
 void fn_8001BB1C(void) {
