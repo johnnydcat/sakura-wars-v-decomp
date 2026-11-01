@@ -953,10 +953,12 @@ s32 fn_803814AC(void) {
     return 1;
 }
 
+#pragma dont_inline on
 void fn_80381540(void) {
     M2C_UNK fn_803760F0();
     fn_803760F0();
 }
+#pragma dont_inline off
 
 s32 fn_80381544(f32 farg0) {
     return (s32) farg0;
