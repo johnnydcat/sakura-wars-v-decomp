@@ -138,3 +138,7 @@ void fn_803A1350(void) {
 
 }
 
+void fn_803A1354(void) {
+
+}
+
