@@ -600,3 +600,8 @@ void fn_80291BC4(void) {
     fn_80292F18();
 }
 
+void fn_80291C14(void) {
+    M2C_UNK fn_80292F14();
+    fn_80292F14();
+}
+
