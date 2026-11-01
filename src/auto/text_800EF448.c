@@ -1761,6 +1761,15 @@ void fn_8011FE74(s32 arg0) {
     fn_8011FD28(arg0 - 0x34);
 }
 
+extern u8 lbl_803FDC80[];
+void *fn_8011FEEC(void *arg0) {
+    M2C_UNK fn_801A3E10();
+    fn_801A3E10();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FDC80;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FDC80 + 0x38;
+    return arg0;
+}
+
 void fn_80121E30(void) {
 
 }
