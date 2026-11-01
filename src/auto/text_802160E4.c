@@ -416,6 +416,13 @@ M2C_UNK *fn_80234DF4(void) {
     return *(M2C_UNK **) lbl_80453AB8;
 }
 
+s32 fn_80234E54(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+    *arg1 = M2C_FIELD(arg0, s32 *, 0x8C);
+    *arg2 = M2C_FIELD(arg0, s32 *, 0x40) - M2C_FIELD(arg0, s32 *, 0x8C);
+    *arg3 = M2C_FIELD(arg0, s32 *, 0x18) - M2C_FIELD(arg0, s32 *, 0x88);
+    return M2C_FIELD(arg0, s32 *, 0x3C);
+}
+
 void fn_802353C0(void *arg0) {
     M2C_UNK fn_802353CC();
     M2C_FIELD(arg0, s16 *, 0x98) = (s16) M2C_FIELD(arg0, s16 *, 0x9A);
