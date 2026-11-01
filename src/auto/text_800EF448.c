@@ -5217,9 +5217,9 @@ void fn_8010F8D4(s32 arg0) {
     fn_8010F5C4(arg0 - 0x34);
 }
 
-void fn_8010F8DC(s32 arg0) {
-    M2C_UNK fn_8010F84C(s32);
-    fn_8010F84C(arg0 - 0x34);
+void fn_8010F8DC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8010F84C(void *, s32);
+    fn_8010F84C((char *)arg0 - 0x34, arg1);
 }
 
 void fn_8010F8E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
