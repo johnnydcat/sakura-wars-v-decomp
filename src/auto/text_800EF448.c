@@ -44,3 +44,7 @@ void fn_800FFA1C(void) {
 
 }
 
+void fn_80104200(void) {
+
+}
+
