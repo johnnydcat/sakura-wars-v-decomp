@@ -129,6 +129,10 @@ void fn_80191700(s32 arg0) {
     fn_800F40EC(arg0 - 0x34);
 }
 
+s32 fn_80192398(void *arg0) {
+    return (M2C_FIELD(arg0, s32 *, 0x60) - 0xC) == 0;
+}
+
 void fn_80192418(s32 arg0) {
     M2C_UNK fn_801923AC(s32);
     fn_801923AC(arg0 - 0x34);
