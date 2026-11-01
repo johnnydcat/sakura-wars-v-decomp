@@ -1642,6 +1642,12 @@ s32 fn_80046808(void) {
     return 0x17;
 }
 
+void fn_80046810(s32 *arg0) {
+    M2C_UNK fn_80046998();
+    fn_80046998();
+    *arg0 |= 0x10000000;
+}
+
 s32 fn_80046CC4(void) {
     return 0x1B;
 }
