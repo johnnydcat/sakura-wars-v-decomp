@@ -504,6 +504,10 @@ s32 fn_8002C464(void) {
     return 0x160;
 }
 
+s32 fn_8002C6BC(void) {
+    return 0x161;
+}
+
 void fn_8002DAFC(void) {
     M2C_UNK fn_8002D2E4();
     fn_8002D2E4();
