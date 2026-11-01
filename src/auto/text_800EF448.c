@@ -3640,9 +3640,9 @@ void fn_80104DC4(s32 arg0) {
     fn_80104A60(arg0 - 0x34);
 }
 
-void fn_80104DCC(s32 arg0) {
-    M2C_UNK fn_80104D34(s32);
-    fn_80104D34(arg0 - 0x34);
+void fn_80104DCC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80104D34(void *, s32);
+    fn_80104D34((char *)arg0 - 0x34, arg1);
 }
 
 void fn_80104DD4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
