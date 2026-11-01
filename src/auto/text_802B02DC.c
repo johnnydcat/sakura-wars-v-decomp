@@ -14,3 +14,7 @@ s32 fn_802B22F0(void) {
     return 0;
 }
 
+s32 fn_802B2300(void) {
+    return 0;
+}
+
