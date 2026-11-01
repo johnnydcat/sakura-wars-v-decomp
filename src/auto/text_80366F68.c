@@ -479,6 +479,14 @@ s32 fn_8036E734(s32 arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
+s32 fn_8036E770(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_80393184(s32, s32, s32, s32, s32, s32, s32);
+    extern s32 lbl_80570A00;
+
+    fn_80393184(lbl_80570A00, arg0, arg1, arg2, arg3, arg1, arg0);
+    return 1;
+}
+
 void fn_8036E93C(s32 arg0) {
     M2C_UNK fn_803935F0(s32, s32);
     extern s32 lbl_80570A00;
