@@ -758,6 +758,10 @@ void fn_8038155C(void) {
     fn_802158B4();
 }
 
+f32 fn_80381560(s32 arg0) {
+    return (f32) arg0;
+}
+
 f32 fn_80381588(u32 arg0) {
     return (f32) arg0;
 }
