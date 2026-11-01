@@ -23,3 +23,8 @@ void fn_8038BBF8(void) {
     fn_8038B8B4();
 }
 
+void fn_8038DA60(void) {
+    M2C_UNK fn_803A1B84();
+    fn_803A1B84();
+}
+
