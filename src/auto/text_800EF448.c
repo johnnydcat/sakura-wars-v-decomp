@@ -7717,7 +7717,7 @@ void fn_80124F50(s32 arg0) {
 #pragma dont_inline off
 
 void fn_80124F58(s32 arg0) {
-    M2C_UNK fn_80124D18(s32);
+    M2C_UNK fn_80124D18();
     fn_80124D18(arg0 - 0x34);
 }
 
