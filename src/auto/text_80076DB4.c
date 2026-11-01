@@ -29,6 +29,11 @@ f32 fn_800772DC(void *arg0) {
     return (f32) (M2C_FIELD(arg0, s32 *, 0x40) - 1) * fn_800772D4();
 }
 
+f32 fn_80077330(void *arg0) {
+    extern f32 lbl_805718A0;
+    return lbl_805718A0 * ((f32) (M2C_FIELD(arg0, s32 *, 0x40) - 1) * fn_800772D4());
+}
+
 f32 fn_800773EC(void) {
     extern u32 lbl_8043B210;
     return (f32) lbl_8043B210 * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
