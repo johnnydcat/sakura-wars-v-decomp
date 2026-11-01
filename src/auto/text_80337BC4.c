@@ -152,6 +152,11 @@ void fn_8035F1A0(void) {
     fn_80383FBC();
 }
 
+void fn_8035F1A4(s32 arg0) {
+    extern s32 lbl_80570AC4;
+    lbl_80570AC4 = arg0;
+}
+
 void fn_8035F67C(void) {
 
 }
