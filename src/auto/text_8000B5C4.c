@@ -3622,6 +3622,16 @@ s32 fn_8004B148(void) {
     return 0x2E;
 }
 
+#pragma dont_inline on
+void fn_8004B45C(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+#pragma dont_inline off
+
 void fn_8004B49C(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E3D0(s32, s32, void *);
 
