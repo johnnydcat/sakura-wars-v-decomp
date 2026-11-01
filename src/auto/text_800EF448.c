@@ -2631,7 +2631,7 @@ void fn_80111A88(s32 arg0) {
 }
 
 void fn_80111A90(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80111408(s32, s32);
+    void fn_80111408(s32, s32);
     fn_80111408(arg0 - 0x34, arg1);
 }
 
