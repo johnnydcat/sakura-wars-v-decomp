@@ -78,3 +78,7 @@ void fn_8036F614(void) {
 
 }
 
+void fn_8036F778(void) {
+
+}
+
