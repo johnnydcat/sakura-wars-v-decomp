@@ -8,17 +8,6 @@ typedef struct {
 
 typedef struct {
     u32 gpr;
-    u8 fpr;
-    u8 reserved0;
-    u8 reserved1;
-    u8 reserved2;
-    void *overflow_arg_area_unused;
-} M2C_VA_STRUCT_PLACEHOLDER;
-
-typedef struct {
-    u8 gpr;
-    u8 fpr;
-    u8 reserved[2];
     void *overflow_arg_area;
     void *reg_save_area;
 } M2C_VA_STRUCT;
