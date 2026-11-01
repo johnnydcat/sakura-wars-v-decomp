@@ -269,6 +269,10 @@ void fn_8005F8B8(void) {
 
 }
 
+s32 fn_80060A8C(void) {
+    return 1;
+}
+
 void fn_80061188(void) {
     M2C_UNK fn_80062E30();
     fn_80062E30();
