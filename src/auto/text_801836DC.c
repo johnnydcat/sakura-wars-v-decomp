@@ -1357,9 +1357,9 @@ void fn_801B6AD0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB0) = 1;
 }
 
-void fn_801B7408(s32 arg0) {
-    M2C_UNK fn_801B73A0(s32);
-    fn_801B73A0(arg0 - 0x34);
+void fn_801B7408(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801B73A0(s32, s32);
+    fn_801B73A0(arg0 - 0x34, arg1);
 }
 
 void fn_801B9E30(s32 arg0) {
