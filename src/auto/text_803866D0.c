@@ -1545,6 +1545,16 @@ s32 fn_803A4AE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     return result;
 }
+
+s32 fn_803A4B28(void *arg0) {
+    s32 result;
+
+    result = fn_803A444C(arg0, M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0x10));
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    return result;
+}
+
 #pragma dont_inline off
 
 void fn_803A4B68(s32 arg0, s32 arg1) {
