@@ -94,6 +94,10 @@ void fn_802D7260(void) {
     fn_802CCA30();
 }
 
+s32 fn_802D82A0(void) {
+    return 0;
+}
+
 void fn_802DAAA8(void) {
     M2C_UNK fn_802E3564();
     fn_802E3564();
