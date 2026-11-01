@@ -736,6 +736,14 @@ void fn_8036F7C0(s32 arg0) {
     fn_80390094(arg0 + 0x40);
 }
 
+void fn_8036F810(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
+    M2C_UNK fn_803900B8(s32, s32);
+    M2C_UNK fn_80390154(s32, s32, s32, f32);
+
+    fn_803900B8(arg0, arg1 + 0x40);
+    fn_80390154(arg0, arg1 + 0x40, arg2 + 0x3C, farg0);
+}
+
 void fn_8036F910(void) {
     M2C_UNK fn_803907A8();
     fn_803907A8();
