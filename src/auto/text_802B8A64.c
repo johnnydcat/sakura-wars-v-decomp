@@ -65,3 +65,8 @@ void fn_802D7220(void) {
 
 }
 
+void fn_802D7260(void) {
+    M2C_UNK fn_802CCA30();
+    fn_802CCA30();
+}
+
