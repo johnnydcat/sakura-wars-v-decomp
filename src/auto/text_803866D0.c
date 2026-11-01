@@ -713,6 +713,16 @@ void fn_8039DF9C(f32 farg0, f32 farg1) {
     fn_8039DF20((farg0 * farg0) + (farg1 * farg1));
 }
 
+void fn_8039DFA8(s32 arg0) {
+    M2C_UNK fn_80293300(f32, f32);
+    extern f32 lbl_80575B4C;
+    extern f32 lbl_80575B50;
+    f32 temp_f2;
+
+    temp_f2 = (f32) arg0;
+    fn_80293300(lbl_80575B50 * (lbl_80575B4C * temp_f2), temp_f2);
+}
+
 f32 fn_8039E08C(s32 arg0) {
     M2C_UNK fn_8039E040(f32 *, f32 *, s32);
     f32 spC;
@@ -1484,10 +1494,10 @@ s32 fn_803A5324(u32 arg0) {
     return (arg0 >> 2U) & 0xF;
 }
 
-f32 fn_803A5770(u32 arg0) {
+f32 fn_803A5770(s32 arg0) {
     extern f32 lbl_80575C28;
 
-    return (f32) (arg0 & 0xFFFFFFC0) / lbl_80575C28;
+    return (f32) (arg0 & ~0x3F) / lbl_80575C28;
 }
 
 u8 fn_803A57EC(u32 arg0) {
