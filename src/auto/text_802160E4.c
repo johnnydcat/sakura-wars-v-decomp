@@ -562,6 +562,10 @@ s32 fn_80274308(void) {
     return 1;
 }
 
+s32 fn_80274C70(void) {
+    return 0;
+}
+
 void fn_802799C4(void) {
     M2C_UNK fn_8027A3B4();
     fn_8027A3B4();
