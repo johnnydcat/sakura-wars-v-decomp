@@ -126,3 +126,7 @@ void fn_80315F20(void) {
 
 }
 
+void fn_80318270(void) {
+
+}
+
