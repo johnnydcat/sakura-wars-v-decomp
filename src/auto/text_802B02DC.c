@@ -64,6 +64,12 @@ void *fn_802B1960(s32 *arg0, void *arg1) {
     return temp_r6;
 }
 
+void fn_802B1990(void **arg0) {
+    extern u8 lbl_80415FA4[20];
+
+    *arg0 = lbl_80415FA4;
+}
+
 void *fn_802B19A0(void *arg0, s32 arg1) {
     void fn_8000D810(void);
 
