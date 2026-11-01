@@ -1368,6 +1368,17 @@ s32 fn_803AA9C0(void) {
     return 0x5BFFC0;
 }
 
+void fn_803AB0E0(void *arg0) {
+    M2C_UNK fn_803AA978(s32);
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x10);
+    if (temp_r0 != 0) {
+        fn_803AA978(temp_r0);
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    }
+}
+
 s32 fn_803AB474(void *arg0) {
     if (arg0 != NULL) {
         return M2C_FIELD(arg0, s32 *, 0xC);
