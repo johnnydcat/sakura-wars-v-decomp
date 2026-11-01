@@ -787,6 +787,17 @@ void fn_8037CF5C(s8 arg0, s8 arg1) {
     lbl_80570A91 = arg1;
 }
 
+void fn_8037D174(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037DAC4(void *, s32);
+    s32 var_r4;
+
+    var_r4 = arg1;
+    if (var_r4 == 0) {
+        var_r4 = 0;
+    }
+    fn_8037DAC4(arg0, var_r4);
+}
+
 void *fn_8037D26C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
