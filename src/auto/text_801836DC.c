@@ -5,3 +5,9 @@ void fn_801875B4(void) {
     M2C_UNK fn_80186EC0();
     fn_80186EC0();
 }
+
+void fn_801875B8(void) {
+    M2C_UNK fn_80186E04();
+    fn_80186E04();
+}
+
