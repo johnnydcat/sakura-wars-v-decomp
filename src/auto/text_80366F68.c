@@ -2043,6 +2043,21 @@ s32 fn_803820EC(void) {
     return 0;
 }
 
+void *fn_803820F4(void *arg0, s32 arg1) {
+    void *fn_80381E54(void *, s32);
+    void *fn_80381CB4(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_80381E54((char *) arg0 + 0x1C, -1);
+        fn_80381CB4(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80382370(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x58) = 0;
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
