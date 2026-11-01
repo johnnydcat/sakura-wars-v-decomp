@@ -170,6 +170,10 @@ void fn_802D7260(void) {
     fn_802CCA30();
 }
 
+s32 fn_802D7930(void) {
+    return 0x14A78;
+}
+
 s32 fn_802D82A0(void) {
     return 0;
 }
