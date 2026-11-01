@@ -31,6 +31,11 @@ void OSSetMEM1ArenaLo(s32 arg0) {
     __OSArenaLo_8056F920 = arg0;
 }
 
+void OSSetMEM2ArenaLo(s32 arg0) {
+    extern s32 s_mem2ArenaLo_8056F924;
+    s_mem2ArenaLo_8056F924 = arg0;
+}
+
 void fn_8034CB60(void) {
     M2C_UNK vprintf();
     vprintf();
