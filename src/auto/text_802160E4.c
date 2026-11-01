@@ -479,3 +479,7 @@ void fn_80287CB4(void) {
 
 }
 
+void fn_80287E6C(void) {
+
+}
+
