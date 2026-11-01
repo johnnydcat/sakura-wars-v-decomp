@@ -542,6 +542,10 @@ s32 fn_80272E20(void) {
     return 0;
 }
 
+s32 fn_80272E28(void) {
+    return 0;
+}
+
 s32 fn_80274308(void) {
     return 1;
 }
