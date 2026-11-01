@@ -1696,6 +1696,22 @@ s32 fn_800D980C() {
     }
     return M2C_FIELD((void *) lbl_8056FEC0, s32 *, 0x3C) + 0x10;
 }
+
+s32 fn_800D987C(void) {
+    u32 fn_800D9848();
+    s32 fn_80213CA4(s32, u32);
+    u32 fn_80213EA0();
+    s32 temp_r31;
+    u32 temp_r30;
+
+    temp_r31 = fn_800D980C();
+    temp_r30 = fn_800D9848();
+    if ((temp_r31 == 0) || (temp_r30 < fn_80213EA0())) {
+        return 0;
+    }
+    return fn_80213CA4(temp_r31, temp_r30) != 0;
+}
+
 #pragma dont_inline off
 
 s32 fn_800D98EC(void) {
