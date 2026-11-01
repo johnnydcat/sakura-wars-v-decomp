@@ -61,3 +61,7 @@ void fn_802D70D0(void) {
 
 }
 
+void fn_802D7220(void) {
+
+}
+
