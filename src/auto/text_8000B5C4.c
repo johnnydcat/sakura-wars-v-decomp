@@ -1250,6 +1250,10 @@ s32 fn_8005B730(void) {
     return 0;
 }
 
+void fn_8005B738(s32 *arg0) {
+    *arg0 |= 0x10000000;
+}
+
 s32 fn_8005BA74(void) {
     return 5;
 }
