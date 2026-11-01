@@ -1500,6 +1500,12 @@ f32 fn_803A5770(s32 arg0) {
     return (f32) (arg0 & ~0x3F) / lbl_80575C28;
 }
 
+f32 fn_803A57A4(s32 arg0) {
+    extern f32 lbl_80575C2C;
+
+    return (f32) (arg0 & ~0x3F) / lbl_80575C2C;
+}
+
 u8 fn_803A57EC(u32 arg0) {
     return (u8) (arg0 >> 0x10U);
 }
