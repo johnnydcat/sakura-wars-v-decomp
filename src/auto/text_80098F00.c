@@ -114,3 +114,9 @@ void fn_800A1B60(void) {
     fn_800A19D4();
 }
 
+void *fn_800A239C(void) {
+    extern u8 lbl_803EB350[720];
+
+    return &lbl_803EB350;
+}
+
