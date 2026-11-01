@@ -453,10 +453,10 @@ u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     tbl = arg0;
     while (arg2 - arg1 > 1) {
         mid = (arg1 + arg2) >> 1;
-        if (arg3 >= arg0[mid]) {
+        if (arg3 >= tbl[(arg1 + arg2) >> 1]) {
             arg1 = mid;
         }
-        if (arg3 < tbl[mid]) {
+        if (arg3 < arg0[mid]) {
             arg2 = mid;
         }
     }
@@ -761,8 +761,8 @@ void fn_8039DF9C(f32 farg0, f32 farg1) {
 
 void fn_8039DFA8(s32 arg0) {
     M2C_UNK fn_80293300(f32, f32);
-    extern f32 lbl_80575B4C;
-    extern f32 lbl_80575B50;
+    extern const f32 lbl_80575B4C;
+    extern const f32 lbl_80575B50;
     f32 temp_f2;
 
     temp_f2 = (f32) arg0;
