@@ -1498,6 +1498,7 @@ f32 fn_80022D94(void *arg0) {
     }
     return M2C_FIELD(arg0, f32 *, 0x18) - var_f1;
 }
+#pragma dont_inline off
 
 void fn_80022E1C(void *arg0) {
     void *temp_r3;
