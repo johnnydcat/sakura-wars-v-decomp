@@ -818,6 +818,11 @@ void fn_8037EF34(void) {
 
 }
 
+s16 fn_8037F71C(s32 arg0) {
+    s32 fn_8037F7FC();
+    return M2C_FIELD((arg0 + (fn_8037F7FC() * 0x28)), s16 *, 0x88);
+}
+
 s32 fn_8037F864(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (arg1 | 0x80);
     return 1;
