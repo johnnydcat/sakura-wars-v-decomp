@@ -2364,6 +2364,15 @@ void *fn_8010B590(s32 arg0) {
     return temp_r3;
 }
 
+s32 fn_8010B8E8(s32 arg0, s32 arg1) {
+    s32 fn_801A7E28(s32, s32);
+    s32 fn_801BE694();
+    if (fn_801BE694() != 0) {
+        return 0;
+    }
+    return fn_801A7E28(arg0, arg1);
+}
+
 extern u8 lbl_803FB920[];
 void *fn_8010BB70(void *arg0) {
     M2C_UNK fn_8018C9F0();
