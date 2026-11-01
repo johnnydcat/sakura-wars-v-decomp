@@ -1,22 +1,21 @@
 /* Functions from 0x802932CC to 0x802948E0, found by decomp-toolkit. */
 #include "common.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} F32x4;
+void pad_03_802932CC_text(void) {
+}
 
-f32 fn_802932D0(f32 arg0) {
+f32 fn_802932D0(f32 farg0) {
     extern f32 lbl_80574F78;
     extern f32 lbl_80574F7C;
     f32 temp_f0;
-    f64 temp_f1;
 
-    temp_f1 = __frsqrte(arg0);
-    temp_f0 = (f32) temp_f1;
-    return (lbl_80574F7C - temp_f0 * temp_f0 * arg0) * (temp_f0 * lbl_80574F78);
+    temp_f0 = __frsqrte(farg0);
+    return -((temp_f0 * temp_f0 * farg0) - lbl_80574F7C) * (temp_f0 * lbl_80574F78);
+}
+
+f32 fn_80293720(void) {
+    M2C_ERROR(/* unknown instruction: ps_merge01 $f2, $f0, $f1 */);
+    return M2C_ERROR(/* unknown instruction: ps_merge10 $f1, $f1, $f0 */);
 }
 
 void fn_80293970(void *arg0) {
