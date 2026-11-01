@@ -1,6 +1,10 @@
 /* Functions from 0x803AF7D8 to 0x803B3068, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_803B0344(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+}
+
 void fn_803B0DFC(s32 arg0) {
     extern s32 lbl_80570C34;
     lbl_80570C34 = arg0;
