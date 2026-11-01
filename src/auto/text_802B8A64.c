@@ -219,6 +219,11 @@ void fn_802E5D64(void) {
     fn_802D5CB0();
 }
 
+void fn_802EB258(s32 arg0) {
+    M2C_UNK fn_802EB080(M2C_UNK, s32);
+    fn_802EB080(0, arg0);
+}
+
 void fn_802F1CAC(void) {
 
 }
