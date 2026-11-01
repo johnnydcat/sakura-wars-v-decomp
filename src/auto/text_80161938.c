@@ -433,9 +433,9 @@ void fn_80174D80(void) {
     fn_8016FB80(1);
 }
 
-void fn_80174DF0(s32 arg0) {
-    M2C_UNK fn_80174D88(s32);
-    fn_80174D88(arg0 - 0x34);
+void fn_80174DF0(s32 arg0, s32 arg1) {
+    void *fn_80174D88(void *, s32);
+    fn_80174D88((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_80174DF8(s32 arg0) {
