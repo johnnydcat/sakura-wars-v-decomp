@@ -45,3 +45,8 @@ void fn_800106B4(void) {
     fn_8024D4C4();
 }
 
+void fn_80011C48(void) {
+    M2C_UNK fn_80344310();
+    fn_80344310();
+}
+
