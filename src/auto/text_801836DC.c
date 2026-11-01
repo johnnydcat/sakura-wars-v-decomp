@@ -107,6 +107,13 @@ void fn_8018D92C(s32 arg0) {
     fn_800F0778(arg0 - 0x34);
 }
 
+void fn_8018F1B4(void *arg0) {
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void **, 0x4C);
+    M2C_FIELD(temp_r3, s32 *, 0xB0) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xB0) & 0xFFFFFFFE);
+}
+
 void fn_8018F840(s32 arg0) {
     M2C_UNK fn_80103E70(s32);
     fn_80103E70(arg0 - 0x34);
