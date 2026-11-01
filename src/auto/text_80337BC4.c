@@ -162,6 +162,18 @@ void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
     fn_80346210(arg0, arg1, temp_f31, (f32) fn_80224028(farg0));
 }
 
+s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80310390(s32, s32, s32);
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized(void);
+
+    if (nandIsInitialized() != 0) {
+        fn_80310390(*arg0, arg1, arg2);
+        return nandConvertErrorCode();
+    }
+    return -0x80;
+}
+
 s32 nandIsInitialized(void) {
     extern s32 s_libState_805706A8;
     return (s_libState_805706A8 - 2) == 0;
