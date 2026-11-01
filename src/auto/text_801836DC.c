@@ -114,3 +114,8 @@ void fn_801ACB40(void) {
 
 }
 
+void fn_801ADCD4(void) {
+    M2C_UNK fn_801AB808();
+    fn_801AB808();
+}
+
