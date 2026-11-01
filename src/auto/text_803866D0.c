@@ -1465,6 +1465,12 @@ void fn_803A2A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     fn_803A2944(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 2);
 }
 
+void fn_803A2A4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    M2C_UNK fn_803A2944(s32, s32, s32, s32, s32, s32, s32, s32);
+
+    fn_803A2944(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 3);
+}
+
 #pragma dont_inline off
 
 s32 fn_803A2C60(void) {
