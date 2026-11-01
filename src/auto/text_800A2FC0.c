@@ -137,6 +137,28 @@ void *fn_800AA090(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_800AA72C(s32 arg0) {
+    s32 var_r3;
+    s32 var_r4;
+    s32 var_r5;
+
+    var_r4 = 1;
+    var_r5 = 0;
+    if ((u8) (arg0 + 0x7F) <= 0x1EU) {
+        var_r5 = 1;
+    }
+    if (var_r5 == 0) {
+        var_r3 = 0;
+        if ((u8) (arg0 + 0x20) <= 0x1CU) {
+            var_r3 = 1;
+        }
+        if (var_r3 == 0) {
+            var_r4 = 0;
+        }
+    }
+    return var_r4;
+}
+
 void *fn_800AAA60(void *arg0, s32 arg1) {
     M2C_UNK fn_800B6A00(void *, s32);
     M2C_UNK fn_8000D810(void *);
