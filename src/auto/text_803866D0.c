@@ -12,16 +12,6 @@ typedef struct {
     void *reg_save_area;
 } M2C_VA_STRUCT;
 
-typedef M2C_VA_STRUCT M2C_VA_LIST[1];
-
-typedef struct __va_list {
-    u8 gpr;
-    u8 fpr;
-    u8 reserved[2];
-    void *overflow_arg_area;
-    void *reg_save_area;
-} va_list[1];
-
 void fn_803866D0(void *arg0) {
     M2C_UNK fn_803171F0(f32 *);
     f32 sp8[6];
