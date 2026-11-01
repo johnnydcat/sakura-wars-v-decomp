@@ -56,6 +56,20 @@ void fn_80083E10(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_8008405C(void *arg0) {
+    M2C_UNK fn_800842A0(void *);
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x40);
+    if ((temp_r4 < 0) || (temp_r4 == M2C_FIELD(arg0, s32 *, 0xC0))) {
+        fn_800842A0(arg0);
+    }
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
 void fn_800840B8(void *arg0) {
     M2C_UNK fn_80084218(void *);
     void fn_8009429C(void *, s32 *);
