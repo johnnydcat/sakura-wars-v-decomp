@@ -590,6 +590,32 @@ void fn_800B3C3C(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x38) = (f32) M2C_FIELD(arg1, f32 *, 0x2C);
 }
 
+void fn_800B3E2C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8036EB8C(s32, f32 *, f32 *);
+    M2C_UNK fn_8036ECD0(s32, f32 *, f32 *);
+    M2C_UNK fn_8036ED10(s32, f32 *, f32 *);
+    extern void *lbl_805709A0;
+    f32 sp1C;
+    f32 sp18;
+    f32 sp14;
+    f32 sp10;
+    f32 spC;
+    f32 sp8;
+    s32 var_r31;
+
+    var_r31 = arg1;
+    if (arg1 == 0) {
+        var_r31 = M2C_FIELD(lbl_805709A0, s32 *, 0x28);
+    }
+    fn_8036EB8C(var_r31, &sp1C, &sp18);
+    fn_8036ED10(var_r31, &sp14, &sp10);
+    fn_8036ECD0(var_r31, &spC, &sp8);
+    M2C_FIELD(arg0, f32 *, 0) = (f32) -spC;
+    M2C_FIELD(arg0, f32 *, 4) = (f32) -sp8;
+    M2C_FIELD(arg0, f32 *, 8) = (f32) (-spC + (sp1C / sp14));
+    M2C_FIELD(arg0, f32 *, 0xC) = (f32) (-sp8 + (sp18 / sp10));
+}
+
 void *fn_800B3FE8(void *arg0, s32 arg1) {
     M2C_UNK fn_800B4350(void *);
     M2C_UNK fn_8000D810(void *);
