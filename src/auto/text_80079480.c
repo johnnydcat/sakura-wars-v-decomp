@@ -15,6 +15,8 @@ void *fn_80079800(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline off
+
 void fn_800799D0(void *arg0) {
     void *temp_r3;
     void *temp_r3_2;
