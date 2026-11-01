@@ -1405,9 +1405,9 @@ void fn_801BA644(void) {
 
 }
 
-void fn_801BAF68(s32 arg0) {
-    M2C_UNK fn_801BAF00(s32);
-    fn_801BAF00(arg0 - 0x34);
+void fn_801BAF68(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801BAF00(s32, s32);
+    fn_801BAF00(arg0 - 0x34, arg1);
 }
 
 void fn_801BAF70(s32 arg0) {
