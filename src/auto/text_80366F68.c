@@ -1393,6 +1393,19 @@ s32 fn_8037C058(void) {
     return 0;
 }
 
+s32 fn_8037C108(s32 arg0) {
+    s32 fn_8037C8E0(s32, s32);
+    M2C_UNK fn_80379EB8(void *, ...);
+    extern s32 lbl_80570A80;
+    extern u8 lbl_803DA1F8[];
+
+    if (lbl_80570A80 != 0) {
+        return fn_8037C8E0(lbl_80570A80, arg0);
+    }
+    fn_80379EB8(lbl_803DA1F8 + 0x1B);
+    return 0;
+}
+
 void fn_8037C460(void *arg0, void *arg1) {
     void *temp_r5;
 
