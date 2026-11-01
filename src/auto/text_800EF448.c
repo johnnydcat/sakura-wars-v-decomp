@@ -495,6 +495,15 @@ void *fn_800F252C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800F2724(void *arg0) {
+    M2C_UNK fn_801BE2D0();
+    void *temp_r3;
+
+    fn_801BE2D0();
+    temp_r3 = M2C_FIELD(arg0, void **, 0x4C);
+    M2C_FIELD(temp_r3, s32 *, 0xB0) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xB0) | 0x08000000);
+}
+
 void fn_800F292C(void) {
 
 }
