@@ -1724,6 +1724,19 @@ f32 fn_8037E0B4(void *arg0, f32 farg0)
   return (farg0 * ((*((f32 *) (((char *) arg0) + 8))) * farg0)) + ((temp_f5 * ((*((f32 *) (((char *) arg0) + 0))) * temp_f5)) + (temp_f5 * ((lbl_805757D8 * farg0) * (*(new_var = (f32 *) (((char *) arg0) + (4 ^ 0)))))));
 }
 
+void *fn_8037E2BC(void *arg0) {
+    void fn_8037E42C(void *);
+    extern u8 lbl_80439658[16];
+
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439658;
+    fn_8037E42C(arg0);
+    return arg0;
+}
+
 void fn_8037E42C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0x4B495A49;
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
