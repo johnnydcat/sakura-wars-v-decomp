@@ -5,6 +5,21 @@ void fn_8007F504(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
 }
 
+void fn_8007F608(void *arg0) {
+    M2C_UNK fn_8000FB90(s32);
+    M2C_UNK fn_8000FC28();
+    M2C_UNK fn_8000FC40();
+    M2C_UNK fn_8007F658();
+    M2C_UNK fn_800B6C20(s32);
+    fn_8007F658();
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x8000)) {
+        fn_8000FC28();
+        fn_8000FB90(M2C_FIELD(arg0, s32 *, 0x3D0));
+        fn_800B6C20(M2C_FIELD(arg0, s32 *, 0x3D4));
+        fn_8000FC40();
+    }
+}
+
 void fn_8007FCE8(s32 arg0) {
     M2C_UNK fn_80092E80(s32);
     fn_80092E80(arg0 + 0x9C);
