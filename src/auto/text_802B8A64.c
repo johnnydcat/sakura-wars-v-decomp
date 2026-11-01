@@ -1000,6 +1000,26 @@ s32 fn_803103B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return fn_8033C1C0(arg0, arg1, arg2, _isfsFuncCb, temp_r3);
 }
 
+s32 fn_80310480(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 fn_8033C3D0(s32, s32, s32, M2C_UNK *, void *);
+    void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
+    extern M2C_UNK _isfsFuncCb[];
+    extern s32 hId_805705BC;
+    void *temp_r3;
+
+    if ((arg1 == 0) || (arg1 & 0x1F)) {
+        return -0x65;
+    }
+    temp_r3 = iosAllocAligned(hId_805705BC, 0x140, 0x20);
+    if (temp_r3 == NULL) {
+        return -0x76;
+    }
+    M2C_FIELD(temp_r3, s32 *, 0x100) = arg3;
+    M2C_FIELD(temp_r3, s32 *, 0x104) = arg4;
+    M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
+    return fn_8033C3D0(arg0, arg1, arg2, _isfsFuncCb, temp_r3);
+}
+
 void fn_80310530(void) {
     M2C_UNK fn_8033C110();
     fn_8033C110();
