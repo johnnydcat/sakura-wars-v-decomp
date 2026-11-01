@@ -568,6 +568,10 @@ void fn_800160D0(s32 arg0) {
     lbl_8056FD34 = arg0;
 }
 
+s32 fn_800169EC(void *arg0) {
+    return (M2C_FIELD(arg0, s32 *, 0x48) - 0xD) == 0;
+}
+
 s32 fn_800173AC(void) {
     return 1;
 }
