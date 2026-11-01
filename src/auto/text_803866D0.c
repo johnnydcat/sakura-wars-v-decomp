@@ -891,9 +891,11 @@ void fn_8039FE48(void) {
 }
 #pragma dont_inline off
 
+#pragma dont_inline on
 void fn_8039FE4C(void) {
 
 }
+#pragma dont_inline off
 
 #pragma dont_inline on
 void fn_8039FE50(void) {
@@ -1155,6 +1157,16 @@ void fn_803A1CF4(s32 *arg0) {
 
 void fn_803A1DDC(void) {
 
+}
+
+void fn_803A219C(s16 *arg0, u32 arg1) {
+    s16 v;
+    u32 i;
+
+    for (i = 0; i < arg1; i++) {
+        v = arg0[i * 8];
+        arg0[i * 8] = (s16) __lhbrx(&v, 0);
+    }
 }
 
 void fn_803A27C0(void) {
