@@ -4361,6 +4361,12 @@ void fn_80292E84(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg2, s8 *, 7) = (s8) (M2C_FIELD(arg0, u8 *, 5) + M2C_FIELD(arg1, u8 *, 2));
 }
 
+M2C_UNK fn_80292EE8(void) {
+    M2C_UNK fn_80244D08();
+
+    return fn_80244D08();
+}
+
 s32 fn_80292EF0(void) {
     M2C_UNK fn_80244D08();
     fn_80244D08();
