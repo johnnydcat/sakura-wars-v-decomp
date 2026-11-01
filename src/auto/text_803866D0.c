@@ -662,9 +662,11 @@ s32 fn_8039A03C(void *arg0, void *arg1) {
     return temp_r31;
 }
 
+#pragma dont_inline on
 void fn_8039AA14(void) {
 
 }
+#pragma dont_inline off
 
 void fn_8039AA18(void) {
     void fn_8039AA14(void);
