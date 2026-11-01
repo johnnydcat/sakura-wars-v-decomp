@@ -379,6 +379,19 @@ void fn_8019B1C4(void) {
     }
 }
 
+void fn_8019B20C(void) {
+    M2C_UNK fn_80022054();
+    M2C_UNK fn_800222A0(s32, M2C_UNK, M2C_UNK);
+    s32 fn_80022970();
+    s32 temp_r3;
+
+    temp_r3 = fn_80022970();
+    if (temp_r3 != 0) {
+        fn_80022054();
+        fn_800222A0(temp_r3, 0, 0);
+    }
+}
+
 void fn_8019B428(s32 arg0) {
     M2C_UNK fn_8019B3C0(s32);
     fn_8019B3C0(arg0 - 0x34);
