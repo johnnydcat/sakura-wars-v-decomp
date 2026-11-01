@@ -4400,6 +4400,13 @@ s32 fn_80133628(s32 arg0, s32 arg1) {
     return 4;
 }
 
+s32 fn_8013365C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8037EDD0(s32, s32, s32);
+
+    fn_8037EDD0(arg0 + 0x4CC, arg1, 4);
+    return 4;
+}
+
 void *fn_80133930(void *arg0) {
     M2C_UNK fn_8018C9F0();
     extern u8 lbl_803FF5CC[];
