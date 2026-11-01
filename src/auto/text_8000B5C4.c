@@ -2539,6 +2539,14 @@ s32 fn_80051004(void) {
     return 0x272;
 }
 
+void fn_80051080(void *arg0) {
+    extern const f32 lbl_805714E0;
+    M2C_FIELD(arg0, f32 *, 0x30) = (f32) lbl_805714E0;
+    M2C_FIELD(arg0, f32 *, 0x34) = (f32) lbl_805714E0;
+    M2C_FIELD(arg0, f32 *, 0x38) = (f32) lbl_805714E0;
+    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) lbl_805714E0;
+}
+
 void fn_80051138(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_80051098(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
