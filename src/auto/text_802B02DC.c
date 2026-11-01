@@ -30,8 +30,9 @@ s32 fn_802B16F0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0xCC) != 0;
 }
 
+#pragma dont_inline on
 void fn_802B1710(s32 arg0) {
-    void fn_802B16A0();
+    void fn_802B16A0(s32);
 
     fn_802B16A0(arg0 - 0xB4);
 }
