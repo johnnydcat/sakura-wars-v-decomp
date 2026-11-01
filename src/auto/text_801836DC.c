@@ -394,9 +394,9 @@ void fn_80192970(void) {
 
 }
 
-void fn_801929E0(s32 arg0) {
-    M2C_UNK fn_80192974(s32);
-    fn_80192974(arg0 - 0x34);
+void fn_801929E0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80192974(s32, s32);
+    fn_80192974(arg0 - 0x34, arg1);
 }
 
 void fn_80192A74(void) {
