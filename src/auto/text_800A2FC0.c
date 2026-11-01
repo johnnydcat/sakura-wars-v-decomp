@@ -21,6 +21,10 @@ void fn_800B351C(void) {
 
 }
 
+s32 fn_800B6764(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x3C);
+}
+
 void fn_800B6B1C(void) {
 
 }
