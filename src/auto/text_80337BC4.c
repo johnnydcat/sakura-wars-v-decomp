@@ -311,6 +311,23 @@ void *fn_80348DF0(void) {
     return &s_homeDir_804EDC00;
 }
 
+void __OSGetIOSRev(void *arg0)
+{
+  u32 temp_r9;
+  u32 temp_r10;
+  u8 new_var;
+  temp_r9 = *((u32 *) 0xC0003140);
+  temp_r10 = *((u32 *) 0xC0003144);
+  *((s8 *) (((char *) arg0) + 0)) = (s8) (temp_r9 >> 0x18U);
+  new_var = (u8) (temp_r9 >> 0x10U);
+  *((u8 *) (((char *) arg0) + 1)) = new_var;
+  *((u8 *) (((char *) arg0) + 2)) = (u8) (temp_r9 >> 8U);
+  *((s8 *) (((char *) arg0) + 3)) = (s8) temp_r9;
+  *((s8 *) (((char *) arg0) + 4)) = (s8) (((temp_r10 >> 0x10U) & 0xF) + (((temp_r10 >> 0x14U) & 0xF) * 0xA));
+  *((s8 *) (((char *) arg0) + 5)) = (s8) (((temp_r10 >> 8U) & 0xF) + (((temp_r10 >> 0xCU) & 0xF) * 0xA));
+  *((s16 *) (((char *) arg0) + 6)) = (s16) (((temp_r10 & 0xF) + (((temp_r10 >> 4U) & 0xF) * 0xA)) + 0x7D0);
+}
+
 u8 fn_8034AC30(void) {
     return (u8) *(s32 *)0xCD006024;
 }
@@ -401,8 +418,8 @@ void OSSetArenaLo(s32 arg0) {
     __OSArenaLo_8056F920 = arg0;
 }
 
-void OSSaveFPUContext(void *arg0, s32 arg1) {
-    M2C_UNK __OSSaveFPUContext(void *, s32, void *);
+void OSSaveFPUContext(s32 arg0, s32 arg1) {
+    M2C_UNK __OSSaveFPUContext(s32, s32, s32);
 
     __OSSaveFPUContext(arg0, arg1, arg0);
 }
