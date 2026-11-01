@@ -229,6 +229,17 @@ void *fn_800AAA60(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800AB4FC(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_800AA77C(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x60);
+    if (temp_r3 != 0) {
+        fn_800AA77C(temp_r3, arg0);
+    }
+}
+
 void fn_800AB53C(s32 arg0, s32 arg1) {
     M2C_UNK fn_800AADE0(s32, s32, s32);
     M2C_UNK fn_800AB44C(s32);
