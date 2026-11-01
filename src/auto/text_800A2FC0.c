@@ -1667,6 +1667,14 @@ void *fn_800ED068(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_800EE1A4(arg0)
+s32 arg0;
+{
+    extern M2C_UNK lbl_803BC040[18];
+
+    return lbl_803BC040[arg0];
+}
+
 void fn_800EE540(void) {
 
 }
