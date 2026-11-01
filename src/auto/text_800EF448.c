@@ -693,6 +693,12 @@ void fn_800FE414(s32 arg0) {
     fn_800FE38C(arg0 - 0x34);
 }
 
+void fn_800FED50(void *arg0) {
+    M2C_UNK fn_8019F2E8(s32, s32, M2C_UNK, s32);
+    extern s32 lbl_8056FFBC;
+    fn_8019F2E8(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x4CC), 0, lbl_8056FFBC);
+}
+
 void fn_800FFA1C(void) {
 
 }
