@@ -720,6 +720,11 @@ void fn_80249358(void) {
     fn_80245764();
 }
 
+void fn_8024978C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80237FF8(s32);
+    fn_80237FF8(arg1);
+}
+
 void fn_8024985C(void) {
     M2C_UNK fn_80247584();
     fn_80247584();
