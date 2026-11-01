@@ -150,3 +150,7 @@ void fn_803188E0(void) {
 
 }
 
+void fn_803195D0(void) {
+
+}
+
