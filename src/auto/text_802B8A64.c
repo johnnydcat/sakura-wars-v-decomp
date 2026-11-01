@@ -261,6 +261,11 @@ void fn_802F1CAC(void) {
 
 }
 
+void fn_802F6AA0(void *arg0) {
+    M2C_FIELD(arg0, s8 *, 0) = 0;
+    M2C_FIELD(arg0, s16 *, 2) = 0;
+}
+
 void fn_802F904C(void) {
 
 }
