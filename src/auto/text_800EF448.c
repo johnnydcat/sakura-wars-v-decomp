@@ -7201,7 +7201,7 @@ void fn_8011FE64(s32 arg0, s32 arg1) {
 }
 
 void fn_8011FE6C(s32 arg0) {
-    M2C_UNK fn_8011FDF4(s32);
+    M2C_UNK fn_8011FDF4();
     fn_8011FDF4(arg0 - 0x34);
 }
 
