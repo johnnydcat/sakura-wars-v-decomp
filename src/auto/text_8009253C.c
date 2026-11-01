@@ -29,6 +29,15 @@ void fn_8009429C(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, u8 *, 0x90) = (u8) (M2C_FIELD(arg0, u8 *, 0x90) | 0x80);
     M2C_FIELD(arg0, s32 *, 0x80) = (s32) *arg1;
 }
+
+void fn_80095118(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
 #pragma dont_inline off
 
 void fn_8009518C(void *arg0, s32 arg1) {
