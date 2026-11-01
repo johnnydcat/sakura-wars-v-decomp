@@ -710,6 +710,15 @@ void fn_800BFF78(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x7C) = farg0;
 }
 
+void *fn_800C015C(void *arg0) {
+    M2C_UNK fn_800BF080();
+    extern u8 lbl_803EC960[];
+
+    fn_800BF080();
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC960;
+    return arg0;
+}
+
 void *fn_800C0198(void *arg0, s32 arg1) {
     M2C_UNK fn_800BF1D8(void *, s32);
     M2C_UNK fn_80017884(void *);
