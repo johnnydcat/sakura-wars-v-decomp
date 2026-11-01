@@ -170,6 +170,7 @@ u8 fn_8029D180(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0xCC);
 }
 
+#pragma dont_inline on
 void fn_8029D190(s32 arg0) {
     fn_8029D140(arg0 - 0xB4);
 }
