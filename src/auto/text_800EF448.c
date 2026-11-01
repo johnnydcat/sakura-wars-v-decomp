@@ -50,6 +50,11 @@ s32 fn_800F02EC(void) {
     return 0;
 }
 
+s32 fn_800F02F4(void *arg0) {
+    extern void *lbl_8056FF68;
+    return M2C_FIELD(arg0, s32 *, 0x454) == M2C_FIELD(lbl_8056FF68, s32 *, 8);
+}
+
 void fn_800F0310(void) {
 
 }
