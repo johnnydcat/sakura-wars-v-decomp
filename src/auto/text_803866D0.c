@@ -594,6 +594,16 @@ s32 fn_803A2C68(s32 arg0) {
     return var_r0;
 }
 
+s32 fn_803A3000(s32 arg0, s32 arg1) {
+    s32 var_r6;
+
+    var_r6 = 0;
+    if ((arg0 < 0xFFFF) && (arg1 < 0xFFFF)) {
+        var_r6 = 1;
+    }
+    return var_r6;
+}
+
 s32 fn_803A3028(s32 arg0) {
     s32 var_r0;
 
