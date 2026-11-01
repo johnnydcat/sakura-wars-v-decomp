@@ -11,3 +11,7 @@ void fn_8034CB60(void) {
     vprintf();
 }
 
+void fn_803531A0(void) {
+
+}
+
