@@ -123,6 +123,15 @@ void fn_802AD7D0(void *arg0, s32 arg1) {
     }
 }
 
+s32 fn_802ADAE0(void *arg0) {
+    M2C_UNK fn_80295100();
+
+    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+        return fn_80295100(M2C_FIELD(arg0, s32 *, 0xC));
+    }
+    return 0;
+}
+
 void fn_802ADB00(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80294B70(s32, s32, s32);
     void *p;
