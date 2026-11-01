@@ -7,6 +7,19 @@ void fn_803677D4(void) {
     fn_803677E0(lbl_805756A8, lbl_805756A8);
 }
 
+void *fn_80367D38(void *arg0, s32 arg1) {
+    M2C_UNK fn_803625BC(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_803625BC(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80369670(void) {
     M2C_UNK fn_8039BB6C(M2C_UNK);
     fn_8039BB6C(0);
