@@ -52,3 +52,8 @@ void fn_800CF0F4(void) {
     fn_800CE95C();
 }
 
+void fn_800D4190(void) {
+    M2C_UNK fn_800D1E4C();
+    fn_800D1E4C();
+}
+
