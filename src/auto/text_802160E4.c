@@ -287,6 +287,10 @@ s16 fn_802356E8(void *arg0) {
     return M2C_FIELD(arg0, s16 *, 0xD8);
 }
 
+s16 fn_802356F0(s32 arg0, s32 arg1) {
+    return M2C_FIELD((arg0 + (arg1 * 2)), s16 *, 0xDA);
+}
+
 s32 fn_802359E0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
