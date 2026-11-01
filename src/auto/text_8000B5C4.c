@@ -3192,6 +3192,14 @@ void fn_80046810(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
+void fn_80046930(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+
 void fn_80046970(void *arg0, s32 arg1) {
     M2C_UNK fn_8039EA48(s32, s32, M2C_UNK, M2C_UNK, M2C_UNK);
 
