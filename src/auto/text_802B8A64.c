@@ -107,6 +107,10 @@ s32 fn_802D33D0(void) {
     return 0;
 }
 
+void fn_802D3500(void) {
+    *(u16 *)0xCC005036 |= 0x8000;
+}
+
 s32 fn_802D3540(void) {
     return (*(u16 *)0xCC00503A << 5) & 0xFFFE0;
 }
