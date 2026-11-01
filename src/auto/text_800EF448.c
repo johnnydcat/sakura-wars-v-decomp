@@ -2852,6 +2852,14 @@ void *fn_8011B450(void *arg0) {
     return arg0;
 }
 
+void fn_8011B5D4(void *arg0) {
+    M2C_UNK fn_801BF250();
+    fn_801BF250();
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x3B4) == 2) {
+        M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (M2C_FIELD(arg0, s32 *, 0xA4) & 0xBFFFFFFF);
+    }
+}
+
 void fn_8011D1EC(void) {
 
 }
