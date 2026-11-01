@@ -541,9 +541,9 @@ void fn_8019AEBC(s32 arg0) {
     lbl_8056FF74 = arg0;
 }
 
-void fn_8019AFE0(s32 arg0) {
-    M2C_UNK fn_8019AF78(s32);
-    fn_8019AF78(arg0 - 0x34);
+void fn_8019AFE0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8019AF78(s32, s32);
+    fn_8019AF78(arg0 - 0x34, arg1);
 }
 
 void fn_8019AFE8(s32 arg0) {
