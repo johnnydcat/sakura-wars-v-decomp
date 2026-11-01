@@ -665,7 +665,7 @@ void fn_80195C28(void) {
 }
 
 void fn_80195D6C(s32 arg0) {
-    M2C_UNK fn_80195D00(s32);
+    M2C_UNK fn_80195D00();
     fn_80195D00(arg0 - 0x34);
 }
 
