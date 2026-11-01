@@ -1233,10 +1233,12 @@ s32 fn_80363A2C(void *arg0) {
     return 1;
 }
 
+#pragma dont_inline on
 s32 fn_80363EEC(void) {
     extern s32 lbl_805709B4;
     return lbl_805709B4;
 }
+#pragma dont_inline off
 
 u8 fn_80363F64(s32 arg0) {
     extern u32 lbl_80575680;
