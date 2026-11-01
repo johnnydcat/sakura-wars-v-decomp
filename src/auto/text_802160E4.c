@@ -1486,6 +1486,14 @@ void fn_80289DBC(void) {
     fn_8023ECFC();
 }
 
+void fn_8028F994(s32 arg0, s32 arg1) {
+    extern void *lbl_80570108;
+    if ((void *) lbl_80570108 != NULL) {
+        M2C_FIELD(lbl_80570108, s32 *, 0x40) = arg0;
+        M2C_FIELD(lbl_80570108, s32 *, 0x44) = arg1;
+    }
+}
+
 void fn_8028FD70(void *arg0) {
     void *temp_r4;
 
