@@ -81,6 +81,19 @@ void *fn_800AAA60(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_800AC004(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D95C(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_8000D95C(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_800AEBF8(s32 arg0) {
     M2C_UNK fn_800B6C20(s32);
     fn_800B6C20(arg0 + 0x54);
