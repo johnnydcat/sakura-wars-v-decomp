@@ -10256,7 +10256,7 @@ void fn_8013DE50(s32 arg0) {
 }
 
 void fn_8013DE58(s32 arg0) {
-    M2C_UNK fn_8013DDD8(s32);
+    M2C_UNK fn_8013DDD8();
     fn_8013DDD8(arg0 - 0x34);
 }
 
