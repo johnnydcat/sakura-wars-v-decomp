@@ -2517,6 +2517,44 @@ void fn_8027A7BC(s32 *arg0) {
     }
 }
 
+s32 fn_8027AA7C(void *arg0, void *arg1) {
+    s32 temp_r0;
+    s32 temp_r0_2;
+    s32 temp_r0_3;
+    s32 temp_r5;
+    s32 temp_r5_2;
+    s32 temp_r5_3;
+
+    if (arg0 == NULL) {
+        return 1;
+    }
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x54);
+    temp_r5 = M2C_FIELD(arg1, s32 *, 0x54);
+    if (temp_r5 < temp_r0) {
+        return 1;
+    }
+    if (temp_r5 > temp_r0) {
+        return 0;
+    }
+    temp_r0_2 = M2C_FIELD(arg0, s32 *, 0xF0);
+    temp_r5_2 = M2C_FIELD(arg1, s32 *, 0xF0);
+    if (temp_r5_2 < temp_r0_2) {
+        return 1;
+    }
+    if (temp_r5_2 > temp_r0_2) {
+        return 0;
+    }
+    temp_r0_3 = M2C_FIELD(arg0, s32 *, 0xF4);
+    temp_r5_3 = M2C_FIELD(arg1, s32 *, 0xF4);
+    if (temp_r5_3 < temp_r0_3) {
+        return 1;
+    }
+    if (temp_r5_3 > temp_r0_3) {
+        return 0;
+    }
+    return M2C_FIELD(arg1, s32 *, 0xF8) < M2C_FIELD(arg0, s32 *, 0xF8);
+}
+
 s32 fn_8027AF68(void *arg0) {
     M2C_UNK fn_8027CC40();
     fn_8027CC40();
