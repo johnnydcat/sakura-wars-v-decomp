@@ -4192,6 +4192,28 @@ void fn_80046220(void *arg0) {
     }
 }
 
+f32 fn_80046558(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 fn_800233F0(s32);
+    f32 fn_8039E128(f32);
+    void *obj;
+    u32 raw;
+    s32 type;
+    f32 diff;
+
+    obj = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(obj, u32 *, 4);
+    type = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    diff = farg1 - farg0;
+    switch (type) {
+    case 0:
+    case 1:
+        return farg0 + diff * fn_800233F0(arg1);
+    case 2:
+    case 3:
+        return farg0 + fn_8039E128(diff);
+    }
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80046704(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
@@ -4340,6 +4362,28 @@ void fn_80046DC8(void *arg0, s32 arg1) {
 
     if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
         fn_8039EA48(arg1, arg1, M2C_FIELD(arg0, s32 *, 0x30), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x38));
+    }
+}
+
+f32 fn_800471D0(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 fn_800233F0(s32);
+    f32 fn_8039E128(f32);
+    void *obj;
+    u32 raw;
+    s32 type;
+    f32 diff;
+
+    obj = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(obj, u32 *, 0x40);
+    type = ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw >> 24) | (raw << 24);
+    diff = farg1 - farg0;
+    switch (type) {
+    case 0:
+    case 1:
+        return farg0 + diff * fn_800233F0(arg1);
+    case 2:
+    case 3:
+        return farg0 + fn_8039E128(diff);
     }
 }
 
