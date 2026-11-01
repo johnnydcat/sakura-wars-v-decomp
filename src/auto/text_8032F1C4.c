@@ -182,6 +182,15 @@ void fn_80331CA0(void **arg0) {
     *arg0 = lbl_80425550;
 }
 
+void *fn_80331CB0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810(arg0);
+    }
+    return arg0;
+}
+
 void fn_80332200(void **arg0) {
     extern u8 lbl_80425508[20];
 
