@@ -383,6 +383,12 @@ void fn_80371EB4(void) {
     fn_803A1194();
 }
 
+s32 fn_803723F0(void) {
+    extern s32 lbl_80570A30;
+    lbl_80570A30 = 0;
+    return 1;
+}
+
 s32 fn_80372400(void) {
     return 1;
 }
