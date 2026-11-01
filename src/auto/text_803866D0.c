@@ -1601,6 +1601,38 @@ s32 fn_803A3590(void *arg0, void *arg1) {
     return 1;
 }
 
+s32 fn_803A3628(void *arg0, void *arg1) {
+    f32 v0;
+    u32 u0;
+    f32 v1;
+    u32 u1;
+    f32 v2;
+    u32 u2;
+    f32 v3;
+    u32 u3;
+    f32 r;
+
+    if ((arg0 == NULL) || (arg1 == NULL)) {
+        return 0;
+    }
+    v0 = M2C_FIELD(arg1, f32 *, 0);
+    u0 = __lwbrx(&v0, 0);
+    v1 = M2C_FIELD(arg1, f32 *, 4);
+    r = *(f32 *) &u0;
+    M2C_FIELD(arg0, f32 *, 0) = r;
+    u1 = __lwbrx(&v1, 0);
+    v2 = M2C_FIELD(arg1, f32 *, 8);
+    r = *(f32 *) &u1;
+    M2C_FIELD(arg0, f32 *, 4) = r;
+    u2 = __lwbrx(&v2, 0);
+    v3 = M2C_FIELD(arg1, f32 *, 0xC);
+    r = *(f32 *) &u2;
+    M2C_FIELD(arg0, f32 *, 8) = r;
+    u3 = __lwbrx(&v3, 0);
+    M2C_FIELD(arg0, f32 *, 0xC) = *(f32 *) &u3;
+    return 1;
+}
+
 void fn_803A41E8(s32 arg0, s32 arg1) {
     M2C_UNK fn_803A33DC(s32, s32, void (*)());
     void fn_803A3C7C();
