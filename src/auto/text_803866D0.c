@@ -54,6 +54,11 @@ s32 fn_803937F8(void) {
     return 1;
 }
 
+void fn_80394FFC(s32 arg0) {
+    extern s32 lbl_8056FB90;
+    lbl_8056FB90 = arg0;
+}
+
 void fn_80395928(void) {
 
 }
