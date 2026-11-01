@@ -7,6 +7,12 @@ void fn_8020A5D8(s32 arg0) {
     fn_8020A5E8(arg0, 0);
 }
 
+void fn_8020A5E0(s32 arg0) {
+    void fn_8020A5E8();
+
+    fn_8020A5E8(arg0, 1);
+}
+
 void *fn_80211630(void) {
     extern u8 lbl_8040A800[720];
 
