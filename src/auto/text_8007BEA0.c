@@ -23,6 +23,18 @@ void fn_8007BF64(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x98) = 1;
 }
 
+void fn_8007BFE4(s32 arg0, void *arg1) {
+    void *temp_r3;
+
+    if (arg1 != NULL) {
+        temp_r3 = M2C_FIELD(arg1, void **, 8);
+        if (temp_r3 != NULL) {
+            M2C_FIELD(M2C_FIELD(temp_r3, void **, 0x10), M2C_UNK (**)(), 0x34)();
+            M2C_FIELD(arg1, void **, 8) = NULL;
+        }
+    }
+}
+
 s32 fn_8007C1E0(void) {
     void *fn_8007C214();
     void *temp_r3;
@@ -33,6 +45,23 @@ s32 fn_8007C1E0(void) {
     }
     return M2C_FIELD(temp_r3, s32 *, 8);
 }
+
+#pragma dont_inline on
+void *fn_8007C214(void *arg0, u32 arg1) {
+    void *p = M2C_FIELD(arg0, void **, 0x94);
+
+    while (p != NULL) {
+        if (M2C_FIELD(p, u32 *, 0) == arg1) {
+            break;
+        }
+        p = M2C_FIELD(p, void **, 0x14);
+    }
+    if (p == NULL) {
+        return NULL;
+    }
+    return p;
+}
+#pragma dont_inline off
 
 void fn_8007C324(void *arg0) {
     f32 fn_80091C8C();
