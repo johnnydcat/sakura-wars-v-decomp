@@ -655,9 +655,9 @@ void *fn_800F1BF4(void *arg0) {
     return arg0;
 }
 
-void fn_800F1E3C(s32 arg0) {
-    M2C_UNK fn_800F1DC4(s32);
-    fn_800F1DC4(arg0 - 0x34);
+void fn_800F1E3C(s32 arg0, s32 arg1) {
+    s32 fn_800F1DC4(void *, s32);
+    fn_800F1DC4((char *) arg0 - 0x34, arg1);
 }
 
 void fn_800F1E44(s32 arg0) {
