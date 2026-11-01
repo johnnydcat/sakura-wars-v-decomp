@@ -5214,13 +5214,13 @@ void fn_8010ED24(s32 arg0, s32 arg1) {
 
 M2C_UNK fn_8010E414(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(void *, ...);
-    M2C_UNK fn_80147574(s32);
+    M2C_UNK fn_80147574();
     M2C_UNK fn_8000D810(void *);
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
         M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
         fn_8000ECA8(lbl_803BCBA0 + 0x20, lbl_803BCBA0, lbl_803FBAF0);
-        fn_80147574((s32) arg0);
+        fn_80147574((void *)arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }
