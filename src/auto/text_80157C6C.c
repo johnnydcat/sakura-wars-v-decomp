@@ -9,3 +9,7 @@ void fn_8015E898(void) {
 
 }
 
+void fn_8015E934(void) {
+
+}
+
