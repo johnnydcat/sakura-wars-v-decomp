@@ -966,6 +966,22 @@ s32 fn_802359E0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
+void fn_802359E8(void *arg0, s32 arg1, s32 arg2) {
+    if ((s16) (*(s16 *)((char *)(arg0) + 0x98)) == 0) {
+        (*(s32 *)((char *)(arg0) + 0x48)) = arg1;
+        (*(s32 *)((char *)(arg0) + 0x4C)) = (s32) (arg2 / (s8) (*(u8 *)((char *)(arg0) + 0xF)));
+        (*(s32 *)((char *)(arg0) + 0x74)) = 0;
+    } else {
+        (*(s32 *)((char *)((int)arg0) + 0x4C)) = (s32) (arg2 / (s32) (((s8) (*(u8 *)((char *)(arg0) + 0xD)) / 8) * (s8) (*(u8 *)((char *)(arg0) + 0xE))));
+        (*(s32 *)((char *)(arg0) + 0x48)) = arg1;
+        (*(s32 *)((char *)(arg0) + 0x74)) = 0;
+    }
+    (*(s32 *)((char *)(arg0) + 0x90)) = 0;
+    (*(s32 *)((char *)(arg0) + 0x94)) = 0;
+    (*(s32 *)((char *)(arg0) + 0xF4)) = 0;
+    (*(s32 *)((char *)(arg0) + 0xF0)) = 0;
+}
+
 void fn_80235A5C(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 4) == 0) {
         M2C_FIELD(arg0, s32 *, 4) = 1;
