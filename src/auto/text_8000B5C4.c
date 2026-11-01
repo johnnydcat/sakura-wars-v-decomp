@@ -1099,6 +1099,10 @@ void fn_80012F2C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
 }
 
+M2C_UNK fn_80013848(s32 arg0) {
+    M2C_FIELD((void *) arg0, s32 *, 0xC4) = 1;
+}
+
 s32 fn_80013970(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x6C);
 }
