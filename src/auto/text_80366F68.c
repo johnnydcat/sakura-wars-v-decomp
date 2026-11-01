@@ -576,6 +576,17 @@ s32 fn_8037BF84(void) {
     return lbl_80570A80;
 }
 
+void fn_8037C460(void *arg0, void *arg1) {
+    void *temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, void **, 0x14);
+    M2C_FIELD(arg1, void **, 0x18) = temp_r5;
+    if (temp_r5 != NULL) {
+        M2C_FIELD(temp_r5, void **, 0x1C) = arg1;
+    }
+    M2C_FIELD(arg0, void **, 0x14) = arg1;
+}
+
 void fn_8037CF54(s32 arg0) {
     extern s32 lbl_80570A88;
     lbl_80570A88 = arg0;
