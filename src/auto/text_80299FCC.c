@@ -303,6 +303,17 @@ void fn_8029E7B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+void fn_8029EF20(s32 arg0) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_8034B500(s32);
+    s32 temp_r31;
+
+    temp_r31 = OSDisableInterrupts();
+    fn_8034B500(arg0);
+    OSRestoreInterrupts(temp_r31);
+}
+
 s32 fn_8029F080(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0xA8) + 0x38;
 }
