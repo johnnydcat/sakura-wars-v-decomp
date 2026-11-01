@@ -190,3 +190,7 @@ void fn_80382C50(void) {
     OSGetTime();
 }
 
+void fn_80383F70(void) {
+
+}
+
