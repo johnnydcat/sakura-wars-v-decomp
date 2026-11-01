@@ -5,3 +5,9 @@ void fn_802B4AF0(void) {
     M2C_UNK vsnprintf();
     vsnprintf();
 }
+
+void fn_802B7450(void) {
+    M2C_UNK fn_80220694();
+    fn_80220694();
+}
+
