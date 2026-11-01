@@ -1,12 +1,42 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_8014B3A8(s32 arg0) {
+    M2C_UNK fn_8014B2C0(s32);
+    fn_8014B2C0(arg0 - 0x34);
+}
+
+void fn_8014B3B0(s32 arg0) {
+    M2C_UNK fn_8014A114(s32);
+    fn_8014A114(arg0 - 0x34);
+}
+
+void fn_8014C318(s32 arg0) {
+    M2C_UNK fn_8014B4FC(s32);
+    fn_8014B4FC(arg0 - 0x34);
+}
+
+void fn_8014E9F8(s32 arg0) {
+    M2C_UNK fn_8014C410(s32);
+    fn_8014C410(arg0 - 0x34);
+}
+
+void fn_8014EA00(s32 arg0) {
+    M2C_UNK fn_8014C4BC(s32);
+    fn_8014C4BC(arg0 - 0x34);
+}
+
 void fn_8014EDA0(void) {
 
 }
 
 void fn_8014EDA4(void) {
 
+}
+
+void fn_8014EDA8(s32 arg0) {
+    M2C_UNK fn_8014EAC8(s32);
+    fn_8014EAC8(arg0 - 0x34);
 }
 
 void fn_80153518(void) {
