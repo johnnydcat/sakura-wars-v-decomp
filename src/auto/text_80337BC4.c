@@ -411,6 +411,18 @@ void fn_803587A0(void) {
     fn_803545C0(Control_804EF140);
 }
 
+u8 fn_80358E10(void) {
+    s32 fn_803583F0(u8 *, M2C_UNK);
+    u8 sp8;
+
+    if (fn_803583F0(&sp8, 0xF) == 0) {
+        sp8 = 1;
+    } else if (sp8 != 1) {
+        sp8 = 0;
+    }
+    return sp8;
+}
+
 s32 fn_80358ED0(void) {
     s32 fn_803585B0(s32 *, M2C_UNK);
     s32 sp8;
