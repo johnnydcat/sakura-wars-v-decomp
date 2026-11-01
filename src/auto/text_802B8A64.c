@@ -170,3 +170,7 @@ void fn_8031A0E0(void) {
 
 }
 
+void fn_8031B3E0(void) {
+
+}
+
