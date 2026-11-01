@@ -592,6 +592,15 @@ s32 fn_80011DCC(s32 arg0, s32 arg1) {
     return 1;
 }
 
+void fn_80011EB8(s32 arg0) {
+    M2C_UNK fn_80013C0C(s32, s32);
+    extern s32 lbl_8056FCF0;
+
+    if (lbl_8056FCF0 != 0) {
+        fn_80013C0C(lbl_8056FCF0, arg0);
+    }
+}
+
 void fn_80011F10(s32 arg0) {
     M2C_UNK fn_80013C84(s32, s32);
     extern s32 lbl_8056FCF0;
