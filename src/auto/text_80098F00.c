@@ -111,6 +111,17 @@ s32 fn_8009A554(void *arg0) {
     return 0;
 }
 
+void fn_8009AA64(void *arg0) {
+    M2C_UNK fn_8009AAB0();
+    M2C_UNK fn_8009AC64(void *);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+        fn_8009AAB0();
+        if ((s32) M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+            fn_8009AC64(arg0);
+        }
+    }
+}
+
 void fn_8009AB04(void) {
 
 }
