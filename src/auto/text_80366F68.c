@@ -166,6 +166,16 @@ void fn_8036AF68(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x5C) = farg0;
 }
 
+s32 fn_8036AFC8(void *arg0) {
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void **, 0x40);
+    if ((temp_r3 == NULL) || ((s32) M2C_FIELD(temp_r3, s32 *, 0x90) == 0)) {
+        return 0;
+    }
+    return M2C_FIELD(temp_r3, s32 *, 0x7C);
+}
+
 void fn_8036B2A0(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x6C) = farg0;
     M2C_FIELD(arg0, f32 *, 0x74) = farg1;
