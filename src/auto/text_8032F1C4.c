@@ -141,9 +141,9 @@ void fn_80331200(void *arg0, s32 arg1) {
 
 void fn_80331270(void *arg0, s32 arg1) {
     u16 offset;
-    ListNode *node;
     s32 prev;
     s32 next;
+    ListNode *node;
 
     offset = M2C_FIELD(arg0, u16 *, 0xA);
     node = (ListNode *) ((s8 *) arg1 + offset);
