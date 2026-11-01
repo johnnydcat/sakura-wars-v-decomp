@@ -399,6 +399,13 @@ void fn_80360E18(void) {
     fn_8039F234();
 }
 
+void fn_80360E1C(f32 farg0, f32 farg1) {
+    extern f32 lbl_8057098C;
+    extern f32 lbl_80570990;
+    lbl_8057098C = farg0;
+    lbl_80570990 = farg1;
+}
+
 void fn_80360F2C(void) {
     extern s32 lbl_80570980;
     lbl_80570980 = 0;
