@@ -92,3 +92,7 @@ void fn_802E5D64(void) {
     fn_802D5CB0();
 }
 
+void fn_802F1CAC(void) {
+
+}
+
