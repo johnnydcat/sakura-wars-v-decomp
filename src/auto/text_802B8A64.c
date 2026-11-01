@@ -36,20 +36,15 @@ void fn_802B9A60(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
     fn_802B9320(arg0, arg1, arg2, arg3, arg4, arg5, 1);
 }
-#pragma pop
+#pragma use_lmw_stmw off
 void fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    M2C_UNK DCFlushRange(s32, s32);
-    M2C_UNK fn_802B9680(s32, s32, s32, s32, M2C_UNK, s32, s32, M2C_UNK);
-    M2C_UNK fn_802B9320(s32, s32, u32, s32, s32, s32, M2C_UNK);
-
-    DCFlushRange(arg3, arg2);
-    if (arg2 <= 0xFFFFU) {
-        fn_802B9680(arg0, arg1, arg2, arg3, 1, arg4, arg5, 1);
-        return;
-    }
-    fn_802B9320(arg0, arg1, arg2, arg3, arg4, arg5, 1);
+ M2C_UNK DCFlushRange(s32,s32);
+ M2C_UNK fn_802B9680(s32,s32,s32,s32,M2C_UNK,s32,s32,M2C_UNK);
+ M2C_UNK fn_802B9320(s32,s32,u32,s32,s32,s32,M2C_UNK);
+ DCFlushRange(arg3,arg2);
+ if(arg2<=0xFFFFU){fn_802B9680(arg0,arg1,arg2,arg3,1,arg4,arg5,1);return;}
+ fn_802B9320(arg0,arg1,arg2,arg3,arg4,arg5,1);
 }
-
 s32 fn_802BAB90(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
