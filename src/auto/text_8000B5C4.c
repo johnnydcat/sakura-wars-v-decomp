@@ -208,7 +208,7 @@ void fn_8000DF60(void) {
     extern s32 lbl_8056FC50;
     void *obj;
 
-    if (lbl_8056FC50 != 0) {
+    if (lbl_8056FC50) {
         if (lbl_8056FC50 != 0) {
             obj = (void *) lbl_8056FC50;
             M2C_FIELD(M2C_FIELD(obj, void ***, 0x10), void (**)(void *, s32), 8)(obj, 1);
@@ -2860,6 +2860,13 @@ void fn_800615F8(void) {
 void fn_800615FC(void) {
     M2C_UNK fn_80061E10();
     fn_80061E10();
+}
+
+void fn_80061600(void *arg0, const void *arg1) {
+    M2C_FIELD(arg0, f32 *, 0x0) = M2C_FIELD(arg1, f32 *, 0x0);
+    M2C_FIELD(arg0, f32 *, 0x4) = M2C_FIELD(arg1, f32 *, 0x4);
+    M2C_FIELD(arg0, f32 *, 0x8) = M2C_FIELD(arg1, f32 *, 0x8);
+    M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
 }
 
 void fn_80061648(void) {
