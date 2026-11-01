@@ -610,3 +610,8 @@ void fn_80291C18(void) {
     fn_80292EE8();
 }
 
+void fn_80291C1C(void) {
+    M2C_UNK fn_80292EEC();
+    fn_80292EEC();
+}
+
