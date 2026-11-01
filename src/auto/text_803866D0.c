@@ -59,6 +59,11 @@ void fn_8038DA60(void) {
     fn_803A1B84();
 }
 
+void fn_8038DE78(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
 void fn_8038E8AC(s32 arg0, s32 arg1) {
     extern s32 lbl_80570B38;
     extern s32 lbl_80570B3C;
