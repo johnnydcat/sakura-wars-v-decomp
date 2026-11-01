@@ -52,6 +52,10 @@ void fn_802CB6E0(void) {
 
 }
 
+s32 fn_802D33D0(void) {
+    return 0;
+}
+
 s32 fn_802D4220(void) {
     return 1;
 }
