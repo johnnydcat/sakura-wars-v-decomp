@@ -669,6 +669,10 @@ s32 fn_80302F30(void) {
     return lbl_80570458;
 }
 
+void fn_803030B0(s32 arg0, ...) {
+
+}
+
 s32 fn_80304010(void) {
     M2C_UNK fn_80308C10();
     fn_80308C10();
