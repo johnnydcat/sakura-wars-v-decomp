@@ -1077,6 +1077,17 @@ void fn_800CC904(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
 }
 
+void fn_800CD034(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_800CD074(void *, s32);
+    void *obj;
+
+    obj = fn_8001787C(0x9C);
+    if (obj != NULL) {
+        fn_800CD074(obj, arg0);
+    }
+}
+
 s32 fn_800CE9BC(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x80), s32 *, 0x464) > 0;
 }
