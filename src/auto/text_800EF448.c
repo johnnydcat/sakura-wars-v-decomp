@@ -4674,6 +4674,24 @@ void fn_8013008C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void *fn_801300FC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_801A3E10(void *);
+    M2C_UNK fn_8039E1C8(M2C_UNK);
+    f32 fn_8039E128(f32);
+    extern u8 lbl_803FF0D0[];
+    extern const f32 lbl_80572C0C;
+    extern const f32 lbl_80572C08;
+    f32 temp_f1;
+
+    fn_801A3E10(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FF0D0;
+    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FF0D0 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0x4CC) = ((s32 (*)(s32, u8 *)) fn_8039E1C8)(0x10000, lbl_803FF0D0);
+    temp_f1 = fn_8039E128(lbl_80572C0C);
+    M2C_FIELD(arg0, f32 *, 0x4D0) = lbl_80572C08 + temp_f1;
+    return arg0;
+}
+
 void fn_80130874(s32 arg0) {
     M2C_UNK fn_8013078C(s32);
     fn_8013078C(arg0 - 0x34);
