@@ -1100,6 +1100,15 @@ void fn_800177A8(void) {
 
 }
 
+void *fn_800177AC(void *arg0) {
+    M2C_UNK fn_803AB86C();
+    extern u8 lbl_803DFE00[];
+
+    fn_803AB86C();
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFE00;
+    return arg0;
+}
+
 void *fn_8001787C(s32 arg0) {
     void fn_80010E2C(s32, s32);
 
@@ -1491,6 +1500,16 @@ void fn_80028BB8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_80028C18(void) {
     return 0x1C2;
+}
+
+M2C_UNK fn_80028CB8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern M2C_UNK lbl_803E5320[16];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E5320;
+    (*(void (**)(void *)) ((s8 *) M2C_FIELD(arg0, void **, 4) + 0x3C))(arg0);
+    return (M2C_UNK) arg0;
 }
 
 #pragma dont_inline on
