@@ -103,6 +103,11 @@ s32 fn_8000EB9C(void) {
     return -1;
 }
 
+void fn_8000EBFC(s32 arg0) {
+    extern s32 lbl_8056FC68;
+    lbl_8056FC68 = arg0;
+}
+
 void fn_8000F084(void) {
 
 }
