@@ -517,3 +517,7 @@ void fn_80289254(void) {
     fn_8028B7AC();
 }
 
+void fn_80289298(void) {
+
+}
+
