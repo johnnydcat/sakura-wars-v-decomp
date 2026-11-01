@@ -2289,7 +2289,7 @@ void *fn_800FE194(void *arg0) {
 }
 
 void fn_800FE3FC(s32 arg0) {
-    M2C_UNK fn_800FE2A4(s32);
+    M2C_UNK fn_800FE2A4();
     fn_800FE2A4(arg0 - 0x34);
 }
 
