@@ -238,6 +238,16 @@ void fn_802A6AA0(s32 arg0) {
     fn_802A44F0(arg0 - 0xC);
 }
 
+void fn_802A6AB0(void **arg0, void *arg1) {
+    s32 fn_80299F00(void *);
+    M2C_UNK fn_80299F20(void *);
+    *arg0 = arg1;
+    if (fn_80299F00(arg1) != 0) {
+        fn_80299F20(*arg0);
+    }
+    M2C_FIELD(*arg0, void ***, 8) = arg0;
+}
+
 void fn_802A6C10(s32 arg0) {
     M2C_UNK fn_8029C5E0(s32);
     fn_8029C5E0(arg0 + 0x1C);
