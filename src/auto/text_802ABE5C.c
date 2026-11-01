@@ -1,6 +1,15 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
 
+void *fn_802ABEA0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810(arg0);
+    }
+    return arg0;
+}
+
 void *fn_802ABFF0(void *arg0, s32 arg1) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_8000D810(void *);
