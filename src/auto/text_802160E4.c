@@ -999,6 +999,13 @@ void fn_802709C0(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+s32 fn_802709D8(s32 arg0, s32 arg1) {
+    if (arg1 == 8) {
+        return 1;
+    }
+    return M2C_FIELD((arg0 + (arg1 * 0x74)), s32 *, 0x13C4);
+}
+
 void fn_80271DE8(void) {
     M2C_UNK fn_80282750();
     fn_80282750();
