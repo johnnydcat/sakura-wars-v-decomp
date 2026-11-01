@@ -312,6 +312,15 @@ u16 fn_803983C0(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 6);
 }
 
+void fn_803983C8(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8034BE40(s32, s32);
+    void fn_8039EBFC(void);
+
+    fn_8039EBFC();
+    fn_8034BE40(arg0, arg2);
+}
+#pragma dont_inline off
+
 void fn_80398640(s32 arg0) {
     extern s32 lbl_80570B90;
     lbl_80570B90 = arg0;
