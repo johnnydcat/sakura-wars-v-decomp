@@ -1434,6 +1434,15 @@ void fn_800DFD80(void *arg0, s32 arg1) {
     fn_80169618(tmp, arg1);
 }
 
+void fn_800DFDB4(void) {
+    M2C_UNK fn_800DA240(void);
+    M2C_UNK fn_80169F08(void);
+
+    fn_800DA240();
+    fn_80169F08();
+}
+#pragma dont_inline off
+
 #pragma dont_inline off
 
 #pragma dont_inline on
