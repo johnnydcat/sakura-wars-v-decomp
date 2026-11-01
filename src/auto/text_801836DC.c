@@ -384,6 +384,14 @@ void fn_80199EFC(s32 arg0) {
     fn_800F3208(arg0 - 0x34);
 }
 
+void fn_8019A0C4(void *arg0) {
+    M2C_UNK fn_801C123C(s32);
+    M2C_UNK fn_801BE2D0();
+
+    fn_801C123C(M2C_FIELD(arg0, s32 *, 0x4C));
+    fn_801BE2D0(arg0);
+}
+
 void fn_8019A240(s32 arg0) {
     M2C_UNK fn_800FA2E8(s32);
     fn_800FA2E8(arg0 - 0x34);
