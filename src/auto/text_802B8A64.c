@@ -826,6 +826,24 @@ s32 fn_8030C9F0(void) {
     return 0;
 }
 
+s32 ESP_InitLib(void) {
+    s32 IOS_Open(M2C_UNK *, M2C_UNK);
+    extern s32 __esFd_8056F790;
+    extern M2C_UNK lbl_8056F798;
+    s32 temp_r3;
+    s32 var_r31;
+
+    var_r31 = 0;
+    if ((s32) __esFd_8056F790 < 0) {
+        temp_r3 = IOS_Open(&lbl_8056F798, 0);
+        __esFd_8056F790 = temp_r3;
+        if (temp_r3 < 0) {
+            var_r31 = temp_r3;
+        }
+    }
+    return var_r31;
+}
+
 s32 fn_8030D120(void) {
     s32 OSGetConsoleType();
     extern s32 lbl_8057058C;
