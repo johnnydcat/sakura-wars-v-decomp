@@ -116,6 +116,11 @@ s32 fn_8000F1A8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x3C);
 }
 
+void fn_8000F1B0(s32 arg0) {
+    extern s32 lbl_8056FC80;
+    lbl_8056FC80 = arg0;
+}
+
 void fn_8000F2D4(void) {
 
 }
