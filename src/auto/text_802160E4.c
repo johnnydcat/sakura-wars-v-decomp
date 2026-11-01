@@ -84,6 +84,12 @@ void TRKUARTInterruptHandler(void) {
 
 }
 
+void fn_80225B40(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = -1;
+}
+
 void TRKDestructEvent(void *arg0) {
     M2C_UNK fn_802268D8(s32);
     fn_802268D8(M2C_FIELD(arg0, s32 *, 8));
