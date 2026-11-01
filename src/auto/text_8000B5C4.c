@@ -2483,13 +2483,9 @@ void fn_80048200(void *arg0, s32 arg1) {
     u32 flags;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
-    if (flags & 0x40000000) {
-        return;
-    }
-    if (flags & 0x10000000) {
+    if (!(flags & 0x40000000) && (flags & 0x10000000)) {
         fn_8039E3D0(arg1, arg1, (char *) arg0 + 0x30);
     }
-    return;
 }
 
 s32 fn_80048570(void) {
@@ -3700,6 +3696,17 @@ void *fn_8006723C(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_800687F4(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80369D3C(void *, M2C_UNK);
+    void *fn_80067E34();
+    void *obj;
+
+    obj = fn_80067E34();
+    if (obj != NULL) {
+        fn_80369D3C(obj, arg2);
+    }
 }
 
 void *fn_80068F00(void *arg0, s32 arg1) {
