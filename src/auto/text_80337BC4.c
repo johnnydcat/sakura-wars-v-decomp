@@ -1238,6 +1238,17 @@ s32 fn_80363EEC(void) {
     extern s32 lbl_805709B4;
     return lbl_805709B4;
 }
+
+s32 fn_80363EF4(void) {
+    M2C_UNK fn_80364CC4();
+
+    if (fn_80363EEC() == 0) {
+        return 0;
+    }
+    fn_80364CC4();
+    return 1;
+}
+
 #pragma dont_inline off
 
 u8 fn_80363F64(s32 arg0) {
