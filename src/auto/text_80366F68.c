@@ -14,6 +14,13 @@ typedef struct {
 } Fields80382E3C;
 
 typedef struct {
+    Fields80382E3C fields;
+    void *a;
+    void *b;
+    u8 pad[0x60];
+} Param2_80382E3C;
+
+typedef struct {
     s32 fields[12];
     void *a;
     void *b;
@@ -2185,10 +2192,7 @@ void *fn_80382E3C(void *arg0, s32 arg1, void *arg2) {
     void *result;
     Param80382E3C s;
 
-    if (arg1 == 0) {
-        return NULL;
-    }
-    if (arg0 == NULL) {
+    if ((arg1 == 0) || (arg0 == NULL)) {
         return NULL;
     }
     param = arg2;
@@ -2196,18 +2200,7 @@ void *fn_80382E3C(void *arg0, s32 arg1, void *arg2) {
     if (param == NULL) {
         param = lbl_8056B760;
     }
-    s.fields[0] = M2C_FIELD(arg0, s32 *, 0);
-    s.fields[1] = M2C_FIELD(arg0, s32 *, 4);
-    s.fields[2] = M2C_FIELD(arg0, s32 *, 8);
-    s.fields[3] = M2C_FIELD(arg0, s32 *, 0xC);
-    s.fields[4] = M2C_FIELD(arg0, s32 *, 0x10);
-    s.fields[5] = M2C_FIELD(arg0, s32 *, 0x14);
-    s.fields[6] = M2C_FIELD(arg0, s32 *, 0x18);
-    s.fields[7] = M2C_FIELD(arg0, s32 *, 0x1C);
-    s.fields[8] = M2C_FIELD(arg0, s32 *, 0x20);
-    s.fields[9] = M2C_FIELD(arg0, s32 *, 0x24);
-    s.fields[10] = M2C_FIELD(arg0, s32 *, 0x28);
-    s.fields[11] = M2C_FIELD(arg0, s32 *, 0x2C);
+    *(Fields80382E3C *) s.fields = *(Fields80382E3C *) arg0;
     s.a = lbl_80439B38;
     s.b = lbl_8056B740;
     result = NULL;
