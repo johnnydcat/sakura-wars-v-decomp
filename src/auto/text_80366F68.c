@@ -209,6 +209,10 @@ s32 fn_803817AC(void) {
     return 0;
 }
 
+s32 fn_80381850(void) {
+    return 0;
+}
+
 s32 fn_803819A8(void) {
     return 1;
 }
