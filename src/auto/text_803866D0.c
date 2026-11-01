@@ -832,9 +832,11 @@ void fn_8039FE44(void) {
 
 }
 
+#pragma dont_inline on
 void fn_8039FE48(void) {
 
 }
+#pragma dont_inline off
 
 void fn_8039FE4C(void) {
 
