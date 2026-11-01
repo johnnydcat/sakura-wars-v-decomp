@@ -314,6 +314,13 @@ void fn_80168D1C(void) {
     fn_800BE474(M2C_FIELD(lbl_8056FF90, s32 *, 8), 2);
 }
 
+void fn_80168D2C(void) {
+    M2C_UNK fn_800BE474(s32, M2C_UNK);
+    extern void *lbl_8056FF90;
+
+    fn_800BE474(M2C_FIELD(lbl_8056FF90, s32 *, 8), 3);
+}
+
 #pragma dont_inline on
 void *fn_80168D3C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
