@@ -3058,6 +3058,25 @@ void fn_80115EB0(s32 arg0) {
     fn_80115E30(arg0 - 0x34);
 }
 
+void *fn_801169AC(void *arg0) {
+    M2C_UNK fn_80192BB8(void *);
+    extern u8 lbl_803FC9B0[88];
+    extern const f32 lbl_80572850;
+
+    f32 v;
+    u8 *p;
+
+    fn_80192BB8(arg0);
+    p = lbl_803FC9B0;
+    v = lbl_80572850;
+    M2C_FIELD(arg0, u8 **, 0x10) = p;
+    M2C_FIELD(arg0, u8 **, 0x34) = p + 0x38;
+    M2C_FIELD(arg0, f32 *, 0x74) = v;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    return arg0;
+}
+
 void fn_80116CF4(s32 arg0) {
     M2C_UNK fn_80116B9C(s32);
     fn_80116B9C(arg0 - 0x34);
