@@ -74,6 +74,18 @@ void fn_80369D14(s32 arg0) {
     fn_80388270(arg0 + 0x3C);
 }
 
+void fn_80369D1C(s32 arg0, f32 farg0) {
+    M2C_UNK fn_80388190(s32, f32);
+    extern f32 lbl_805756D8;
+    f32 var_f1;
+
+    var_f1 = farg0;
+    if (var_f1 < lbl_805756D8) {
+        var_f1 = lbl_805756D8;
+    }
+    fn_80388190(arg0 + 0x3C, var_f1);
+}
+
 void fn_80369D34(s32 arg0) {
     M2C_UNK fn_80388280(s32);
     fn_80388280(arg0 + 0x3C);
