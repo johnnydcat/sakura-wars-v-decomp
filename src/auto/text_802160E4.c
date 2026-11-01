@@ -979,6 +979,12 @@ void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     fn_8021C474(arg0, arg2, arg3);
 }
 
+void fn_8024992C(void *arg0, s32 arg1, void *arg2) {
+    M2C_UNK fn_8021C4B8(void *, void *);
+
+    fn_8021C4B8(arg0, arg2);
+}
+
 void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8021C4E4(s32, s32, s32);
 
