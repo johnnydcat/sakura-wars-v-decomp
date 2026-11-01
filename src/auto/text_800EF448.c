@@ -29,6 +29,11 @@ void fn_800F0310(void) {
 
 }
 
+void fn_800F0468(s32 arg0) {
+    M2C_UNK fn_800F0314(s32);
+    fn_800F0314(arg0 - 0x34);
+}
+
 s32 fn_800F054C(void) {
     return 0;
 }
