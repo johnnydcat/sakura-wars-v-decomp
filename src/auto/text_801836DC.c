@@ -253,9 +253,9 @@ void fn_8018A458(void *arg0) {
     fn_801BE2D0(arg0);
 }
 
-void fn_8018C8F4(s32 arg0) {
-    M2C_UNK fn_8018C888(s32);
-    fn_8018C888(arg0 - 0x34);
+void fn_8018C8F4(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8018C888(s32, s32);
+    fn_8018C888(arg0 - 0x34, arg1);
 }
 
 void fn_8018C960(void) {
