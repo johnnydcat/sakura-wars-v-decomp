@@ -755,6 +755,11 @@ void fn_801063E4(s32 arg0) {
     fn_801052E4(arg0 - 0x34);
 }
 
+void fn_801063F4(s32 arg0) {
+    M2C_UNK fn_80106290(s32);
+    fn_80106290(arg0 - 0x34);
+}
+
 void fn_8010EAA4(void) {
 
 }
