@@ -3961,6 +3961,14 @@ s32 fn_8004EF9C(void) {
     return 0x2C3;
 }
 
+void fn_8004F0B8(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+
 s32 fn_8004F61C(void) {
     return 0x2BF;
 }
