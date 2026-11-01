@@ -1,6 +1,17 @@
 /* Functions from 0x800850CC to 0x8008CB24, found by decomp-toolkit. */
 #include "common.h"
 
+void *fn_8008C8AC(void) {
+    extern u8 lbl_803E9948[720];
+
+    return &lbl_803E9948;
+}
+
 void fn_8008CA08(void) {
 
 }
+
+void fn_8008CA0C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x2C0) = 0;
+}
+
