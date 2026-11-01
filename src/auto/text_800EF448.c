@@ -9945,7 +9945,7 @@ void fn_8013A6B4(s32 arg0, s32 arg1) {
 }
 
 void fn_8013A6BC(s32 arg0) {
-    M2C_UNK fn_8013A4F0(s32);
+    M2C_UNK fn_8013A4F0();
     fn_8013A4F0(arg0 - 0x34);
 }
 
