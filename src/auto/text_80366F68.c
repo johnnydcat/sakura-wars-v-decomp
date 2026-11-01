@@ -384,6 +384,11 @@ void fn_8036B2D8(void *arg0, f32 *arg1, f32 *arg2) {
     *arg2 = M2C_FIELD(arg0, f32 *, 0x74);
 }
 
+void fn_8036B394(void *arg0) {
+    M2C_UNK fn_8036B320(void *, s32);
+    fn_8036B320(arg0, M2C_FIELD(arg0, s32 *, 0xE0));
+}
+
 s32 fn_8036B788(void *arg0) {
     M2C_UNK fn_8036BA48(void *, s32, s32, s32);
     void *temp_r4;
