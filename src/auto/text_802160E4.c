@@ -1250,6 +1250,12 @@ void *fn_802519D4(void) {
     return &lbl_8046E740;
 }
 
+void fn_802519E0(M2C_UNK arg0, s32 arg1) {
+    M2C_UNK fn_8024E658(s32, ...);
+
+    fn_8024E658(arg1);
+}
+
 s32 fn_80253128(s32 arg0) {
     s32 fn_802544AC(s32);
     s32 fn_80254670();
