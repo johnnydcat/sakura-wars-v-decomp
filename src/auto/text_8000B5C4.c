@@ -1538,6 +1538,11 @@ void fn_8002DAFC(void) {
     fn_8002D2E4();
 }
 
+f32 fn_8002EAE4(f32 farg0, f32 farg1) {
+    f32 fn_8039E128(f32);
+    return farg0 + fn_8039E128(farg1 - farg0);
+}
+
 s32 fn_8002F1D8(void) {
     return 0xCC;
 }
