@@ -999,6 +999,18 @@ void fn_80247510(void) {
     fn_80244CD8();
 }
 
+s32 fn_80247514(arg0, arg1)
+s32 arg0;
+s32 arg1;
+{
+    extern s32 lbl_80461240[];
+    extern s32 lbl_80461244[];
+
+    lbl_80461240[0] = arg0;
+    lbl_80461244[0] = arg1;
+    return arg0;
+}
+
 #pragma dont_inline on
 void fn_80247580(void) {
     M2C_UNK fn_80247514();
