@@ -1104,7 +1104,8 @@ s32 fn_803103B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
     return fn_8033C1C0(arg0, arg1, arg2, _isfsFuncCb, temp_r3);
 }
-#pragma pop
+#pragma push
+#pragma use_lmw_stmw off
 s32 fn_80310480(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_8033C3D0(s32, s32, s32, M2C_UNK *, void *);
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
@@ -1124,7 +1125,7 @@ s32 fn_80310480(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
     return fn_8033C3D0(arg0, arg1, arg2, _isfsFuncCb, temp_r3);
 }
-
+#pragma pop
 void fn_80310530(void) {
     M2C_UNK fn_8033C110();
     fn_8033C110();
