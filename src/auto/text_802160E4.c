@@ -792,6 +792,17 @@ void fn_802559B0(void) {
     fn_80257BE8(0);
 }
 
+void fn_802560C0(void *arg0) {
+    s32 var_r4;
+
+    var_r4 = 4;
+    if ((s32) M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
+        var_r4 = -1;
+    }
+    M2C_FIELD(arg0, s32 *, 0xAD4) = var_r4;
+    M2C_FIELD(arg0, s32 *, 0xAA0) = var_r4;
+}
+
 void fn_80256B00(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
