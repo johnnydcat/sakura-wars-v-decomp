@@ -5690,9 +5690,9 @@ void fn_80133B74(s32 arg0) {
     fn_80133A88(arg0 - 0x34);
 }
 
-void fn_80133B7C(s32 arg0) {
-    M2C_UNK fn_80133AF8(s32);
-    fn_80133AF8(arg0 - 0x34);
+void fn_80133B7C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80133AF8(s32, s32);
+    fn_80133AF8(arg0 - 0x34, arg1);
 }
 
 void fn_80133B84(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
