@@ -198,6 +198,12 @@ s32 fn_80355040(void) {
     return IpcBufferLo_8056F958;
 }
 
+s32 fn_803555F0(void) {
+    extern s32 StmVdInUse_805707A4;
+    StmVdInUse_805707A4 = 0;
+    return 0;
+}
+
 void __OSDefaultResetCallback(void) {
 
 }
