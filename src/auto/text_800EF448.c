@@ -232,6 +232,11 @@ s32 fn_800F6B98(void) {
     return 1;
 }
 
+void fn_800F6E44(s32 arg0) {
+    M2C_UNK fn_800F6BA0(s32);
+    fn_800F6BA0(arg0 - 0x34);
+}
+
 void fn_800F8668(void) {
     M2C_UNK fn_803ABC68();
     fn_803ABC68();
