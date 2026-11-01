@@ -185,3 +185,8 @@ void fn_80382968(void) {
 
 }
 
+void fn_80382C50(void) {
+    M2C_UNK OSGetTime();
+    OSGetTime();
+}
+
