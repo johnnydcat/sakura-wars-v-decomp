@@ -245,6 +245,20 @@ s32 fn_802D33D0(void) {
     return 0;
 }
 
+s32 fn_802D3430(s32 arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern s32 lbl_80570410;
+    M2C_UNK level;
+    s32 old;
+
+    old = lbl_80570410;
+    level = OSDisableInterrupts();
+    lbl_80570410 = arg0;
+    OSRestoreInterrupts(level);
+    return old;
+}
+
 void fn_802D3500(void) {
     *(u16 *)0xCC005036 |= 0x8000;
 }
