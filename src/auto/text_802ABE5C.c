@@ -9,3 +9,35 @@ void fn_802AFCD0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
+void fn_802B0150(s32 arg0) {
+    M2C_UNK fn_802B0C10(s32);
+    fn_802B0C10(arg0 + 0x110);
+}
+
+void fn_802B0160(s32 arg0) {
+    M2C_UNK fn_802B0C20(s32);
+    fn_802B0C20(arg0 + 0x110);
+}
+
+void fn_802B0280(void *arg0) {
+    M2C_UNK fn_802B02E0(s32);
+    fn_802B02E0(M2C_FIELD(arg0, s32 *, 0x228));
+}
+
+s32 fn_802B0290(s32 arg0) {
+    return arg0 + 0x110;
+}
+
+s32 fn_802B02A0(s32 arg0) {
+    return arg0 + 0x110;
+}
+
+u8 fn_802B02B0(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x230);
+}
+
+M2C_UNK *fn_802B02C0(void) {
+    extern M2C_UNK lbl_805701E0;
+    return &lbl_805701E0;
+}
+
