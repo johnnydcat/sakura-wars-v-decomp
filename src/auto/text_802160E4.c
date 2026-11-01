@@ -80,6 +80,12 @@ s32 gdev_cc_pre_continue(void) {
     return 0;
 }
 
+s32 gdev_cc_post_stop(void) {
+    M2C_UNK fn_80214B98();
+    fn_80214B98();
+    return 0;
+}
+
 void fn_80224B18(void) {
 
 }
