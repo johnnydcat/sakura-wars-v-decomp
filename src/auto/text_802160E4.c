@@ -1540,6 +1540,16 @@ void fn_8027B104(void) {
     fn_80272DD0(&sp8);
 }
 
+s32 fn_8027B134(void *arg0) {
+    if ((u32) (M2C_FIELD(arg0, s32 *, 0x54) - 1) > 3U) {
+        return 1;
+    }
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x64) == 1) {
+        return 1;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x50) == 0;
+}
+
 void fn_8027D928(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
