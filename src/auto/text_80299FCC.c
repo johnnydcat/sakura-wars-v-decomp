@@ -203,6 +203,21 @@ void fn_8029E550(s32 arg0) {
     fn_8029CE00(arg0 + 8);
 }
 
+s32 fn_8029E6A0(void *arg0, s32 arg1, s32 arg2) {
+    u32 temp_r0;
+    u32 temp_r4;
+
+    temp_r4 = arg2 + arg1;
+    temp_r0 = (arg1 + 0x1F) & 0xFFFFFFE0;
+    if (temp_r0 > temp_r4) {
+        return 0;
+    }
+    M2C_FIELD(arg0, u32 *, 0xC) = temp_r0;
+    M2C_FIELD(arg0, u32 *, 0x10) = temp_r4;
+    M2C_FIELD(arg0, u32 *, 0x14) = temp_r0;
+    return 1;
+}
+
 s32 fn_8029E790(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x14);
 }
