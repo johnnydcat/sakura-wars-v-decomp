@@ -768,6 +768,11 @@ s32 fn_80359020(s32 arg0) {
     return fn_80358690(arg0, 0x20);
 }
 
+s32 fn_803590F0(s32 arg0) {
+    M2C_UNK fn_80358690(s32, u32);
+    return fn_80358690(arg0, 0x1F);
+}
+
 void fn_8035A4B0(void) {
     M2C_UNK SISetSamplingRate(s32);
     extern s32 SamplingRate_80570830;
