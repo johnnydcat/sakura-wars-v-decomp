@@ -954,6 +954,10 @@ s32 fn_80057EC0(void) {
     return 0xFD;
 }
 
+s32 fn_80058760(void) {
+    return 0x258;
+}
+
 void fn_80058C44(void) {
     M2C_UNK fn_80058C48();
     fn_80058C48();
