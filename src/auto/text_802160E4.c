@@ -3139,6 +3139,23 @@ void fn_80289D0C(void) {
     fn_8023E184();
 }
 
+s32 fn_80289D10(void) {
+    s32 fn_8023E278();
+    s32 temp_r3;
+
+    temp_r3 = fn_8023E278();
+    switch (temp_r3) {                              /* irregular */
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    default:
+        return 3;
+    }
+}
+
 void fn_80289D68(void) {
     M2C_UNK fn_8023E6C0();
     fn_8023E6C0();
