@@ -1024,8 +1024,8 @@ fn_8032F9B0(obj, 0);
 f32 fn_80333CA0(void *arg0, s32 arg1, s32 arg2) {
 f32 fn_80334660();
 Obj80333770 obj;
-f32 ret;
 f32 y;
+f32 ret;
 M2C_FIELD(&obj, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0);
 M2C_FIELD(&obj, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4);
 M2C_FIELD(&obj, s32 *, 8) = M2C_FIELD(arg0, s32 *, 8);
