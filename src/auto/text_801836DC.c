@@ -766,9 +766,9 @@ void fn_80198E70(s32 arg0) {
     fn_80198E04(arg0 - 0x34);
 }
 
-void fn_80199638(s32 arg0) {
-    M2C_UNK fn_801995CC(s32);
-    fn_801995CC(arg0 - 0x34);
+void fn_80199638(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801995CC(s32, s32);
+    fn_801995CC(arg0 - 0x34, arg1);
 }
 
 void fn_80199640(s32 arg0) {
