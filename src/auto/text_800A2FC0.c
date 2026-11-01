@@ -74,6 +74,11 @@ void fn_800BF59C(void) {
 
 }
 
+s32 fn_800C136C(void) {
+    extern s32 lbl_8056FE90;
+    return lbl_8056FE90;
+}
+
 s32 fn_800C5074(void) {
     return 1;
 }
