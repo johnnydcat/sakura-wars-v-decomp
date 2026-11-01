@@ -127,6 +127,10 @@ s32 fn_801E7A78(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x514);
 }
 
+u32 fn_801E7A9C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x514) / 10;
+}
+
 s32 fn_801E7ABC(void *arg0) {
     void *temp_r4;
 
