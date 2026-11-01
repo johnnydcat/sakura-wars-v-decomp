@@ -16,6 +16,8 @@ void fn_802B99E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, M2C
     fn_802B9680(arg0, arg1, arg2, arg3, 2, arg4, arg5, 1);
 }
 
+#pragma push
+#pragma use_lmw_stmw off
 void fn_802B9A60(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK DCInvalidateRange(s32, s32);
     M2C_UNK fn_802B9680(s32, s32, s32, s32, M2C_UNK, s32, s32, M2C_UNK);
@@ -28,7 +30,7 @@ void fn_802B9A60(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
     fn_802B9320(arg0, arg1, arg2, arg3, arg4, arg5, 1);
 }
-
+#pragma pop
 void fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK DCFlushRange(s32, s32);
     M2C_UNK fn_802B9680(s32, s32, s32, s32, M2C_UNK, s32, s32, M2C_UNK);
