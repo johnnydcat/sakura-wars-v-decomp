@@ -241,6 +241,15 @@ s32 fn_800B47BC(void *arg0) {
     return 0;
 }
 
+void fn_800B5054(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
+    M2C_FIELD(arg0, f32 *, 0x40) = farg0;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x8000);
+    M2C_FIELD(arg0, f32 *, 0x3C) = farg0;
+    M2C_FIELD(arg0, f32 *, 0x44) = farg1;
+    M2C_FIELD(arg0, f32 *, 0x48) = farg2;
+    M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
+}
+
 void fn_800B6758(void *arg0) {
     M2C_UNK fn_8036E3A4();
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
