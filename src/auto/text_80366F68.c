@@ -29,3 +29,7 @@ void fn_8036C3C4(void) {
 
 }
 
+void fn_8036CB40(void) {
+
+}
+
