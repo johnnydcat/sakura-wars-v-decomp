@@ -63,3 +63,7 @@ void fn_80015570(void) {
 
 }
 
+void fn_800173B4(void) {
+
+}
+
