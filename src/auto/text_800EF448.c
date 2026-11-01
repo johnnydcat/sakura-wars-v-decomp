@@ -7737,7 +7737,7 @@ void fn_80124F70(s32 arg0) {
 }
 
 void fn_80124F78(s32 arg0) {
-    M2C_UNK fn_80124E68(s32);
+    M2C_UNK fn_80124E68();
     fn_80124E68(arg0 - 0x34);
 }
 
