@@ -2886,6 +2886,27 @@ s32 fn_800FFB10(void *arg0, s32 arg1) {
     }
     return (s32)arg0;
 }
+
+#pragma dont_inline on
+s32 fn_800FFB80(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (s32)arg0;
+}
+#pragma dont_inline off
+
 #pragma dont_inline off
 
 #pragma dont_inline off
