@@ -3396,6 +3396,7 @@ void *fn_8028AD0C(void *arg0) {
     return arg0;
 }
 
+#pragma dont_inline on
 void fn_8028AE84(void *arg0) {
     M2C_UNK fn_8028B3C0();
     if ((arg0 != NULL) && ((s16) M2C_FIELD(arg0, s16 *, 0x34) != 0)) {
@@ -3406,6 +3407,7 @@ void fn_8028AE84(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x36) = 0;
     }
 }
+#pragma dont_inline off
 
 M2C_UNK fn_8028B7AC(void *arg0) {
     void fn_8028FE80(void);
