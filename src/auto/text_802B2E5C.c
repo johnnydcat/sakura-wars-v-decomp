@@ -19,6 +19,9 @@ typedef struct {
     s32 unk34;
     s32 unk38;
     s32 unk3C;
+} Head802B42E0;
+
+typedef struct {
     u16 unk40;
     u8 unk42;
     u8 unk43;
@@ -30,6 +33,11 @@ typedef struct {
     s32 unk58;
     s32 unk5C;
     void *unk60;
+} Tail802B42E0;
+
+typedef struct {
+    Head802B42E0 head;
+    Tail802B42E0 tail;
 } Obj802B42E0;
 
 #pragma dont_inline on
