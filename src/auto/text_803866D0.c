@@ -28,3 +28,7 @@ void fn_8038DA60(void) {
     fn_803A1B84();
 }
 
+void fn_80392908(void) {
+
+}
+
