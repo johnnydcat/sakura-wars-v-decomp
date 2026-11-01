@@ -1707,9 +1707,9 @@ void fn_800FFC84(s32 arg0) {
     fn_800FF4C0(arg0 - 0x14);
 }
 
-void fn_800FFC8C(s32 arg0) {
-    M2C_UNK fn_800FFBF0(s32);
-    fn_800FFBF0(arg0 - 0x34);
+void fn_800FFC8C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800FFBF0(s32, s32);
+    fn_800FFBF0(arg0 - 0x34, arg1);
 }
 
 void fn_800FFC94(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
