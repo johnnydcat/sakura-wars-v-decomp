@@ -8,15 +8,27 @@ void fn_800927F4(s32 arg0) {
     fn_80093E54(arg0);
 }
 
-s32 fn_80092B6C(s32 arg0, s32 arg1) {
+s32 fn_80092B6C(u32 arg0, u32 arg1) {
     extern void *lbl_8056FE18;
     void *obj;
 
-    if (lbl_8056FE18 != NULL) {
-        obj = M2C_FIELD(lbl_8056FE18, void **, 0x94);
+    obj = lbl_8056FE18;
+    if (obj != NULL) {
+        obj = M2C_FIELD(obj, void **, 0x94);
         return ((M2C_FIELD(obj, u32 *, 0x50) & arg0) | (M2C_FIELD(obj, u32 *, 0x54) & arg1)) != 0;
     }
     return 0;
+}
+
+void fn_80092DB0(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_8009253C(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0xCC);
+    if (temp_r3 != 0) {
+        fn_8009253C(temp_r3, arg0);
+    }
 }
 
 void *fn_80092E20(void *arg0, s32 arg1) {
