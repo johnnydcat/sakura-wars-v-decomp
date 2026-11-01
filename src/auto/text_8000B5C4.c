@@ -2488,6 +2488,14 @@ s32 fn_8004A8C4(void) {
     return 0x2F;
 }
 
+void fn_8004A8CC(s32 *arg0) {
+    M2C_UNK fn_8004A9E8();
+    M2C_UNK fn_8004AF60(s32 *);
+    fn_8004A9E8();
+    fn_8004AF60(arg0);
+    *arg0 |= 0x10000000;
+}
+
 void fn_8004A9C8(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E3D0(s32, s32, void *);
 
