@@ -1355,6 +1355,18 @@ void fn_80253188(void *arg0, s32 arg1) {
     fn_8027E418(M2C_FIELD(arg0, s32 *, 0x58), 5, arg1);
 }
 
+void fn_802532D8(void *arg0, M2C_UNK arg1, s32 arg2) {
+    M2C_UNK fn_8027E418(s32, M2C_UNK, s32);
+    s32 var_r3;
+
+    if (arg0 != NULL) {
+        var_r3 = M2C_FIELD(arg0, s32 *, 0x58);
+    } else {
+        var_r3 = 0;
+    }
+    fn_8027E418(var_r3, arg1, arg2);
+}
+
 void fn_802532F0(void *arg0) {
     M2C_UNK fn_8027E6B4(s32);
     s32 var_r3;
