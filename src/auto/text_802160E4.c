@@ -87,6 +87,10 @@ void fn_8022FCBC(void) {
 
 }
 
+s32 fn_802355A8(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x3C);
+}
+
 void fn_802371DC(void) {
     M2C_UNK fn_80244D08();
     fn_80244D08();
