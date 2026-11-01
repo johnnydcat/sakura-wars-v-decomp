@@ -10,3 +10,7 @@ void fn_8000DFBC(void) {
 
 }
 
+void fn_8000E978(void) {
+
+}
+
