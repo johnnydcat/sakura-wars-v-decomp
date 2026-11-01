@@ -14,6 +14,11 @@ void *fn_802B3750(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_802B4AE0(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_802B5340();
+    fn_802B5340(arg0, arg1, arg2, 1);
+}
+
 void fn_802B4AF0(void) {
     M2C_UNK vsnprintf();
     vsnprintf();
