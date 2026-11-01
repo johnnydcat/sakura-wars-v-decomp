@@ -5097,7 +5097,7 @@ void fn_8005F664(void *arg0) {
 #pragma dont_inline off
 
 void fn_8005F850(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    void fn_8005F7B0(void *, void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005F7B0(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x38);
