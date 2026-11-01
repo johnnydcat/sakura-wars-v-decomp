@@ -46,6 +46,11 @@ s32 fn_800A6B60(void) {
     return lbl_8056FE38;
 }
 
+void fn_800AEBF8(s32 arg0) {
+    M2C_UNK fn_800B6C20(s32);
+    fn_800B6C20(arg0 + 0x54);
+}
+
 s32 fn_800B1948(void) {
     return 0;
 }
