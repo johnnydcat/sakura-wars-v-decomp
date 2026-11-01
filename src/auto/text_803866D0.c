@@ -227,6 +227,10 @@ s32 fn_803ABC80(void) {
     return 1;
 }
 
+s32 fn_803ABC88(void) {
+    return 0;
+}
+
 void fn_803AD10C(void) {
 
 }
