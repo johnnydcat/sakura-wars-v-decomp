@@ -683,6 +683,12 @@ void fn_801AF71C(s32 arg0) {
     fn_801AF258(arg0 - 0x34);
 }
 
+void fn_801B3040(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0x144) = 1;
+    M2C_FIELD(arg0, s32 *, 0x148) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x14C) = arg2;
+}
+
 void fn_801B3670(void *arg0) {
     extern void *lbl_8056FFF8;
     extern s32 lbl_8056FFFC;
