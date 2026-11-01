@@ -136,6 +136,13 @@ s32 TRKTerminateNub(void) {
     return 0;
 }
 
+void TRKNubWelcome(void) {
+    extern u8 lbl_803DFB10[16];
+    M2C_UNK TRK_board_display(s32);
+
+    TRK_board_display((s32) &lbl_803DFB10);
+}
+
 void TRKGetInput(void) {
     s32 fn_80225CB0();
     M2C_UNK fn_80225DA8();
