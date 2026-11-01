@@ -518,6 +518,11 @@ void fn_803AD1A8(void) {
 
 }
 
+void fn_803AD26C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
 s32 fn_803AF3A8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
