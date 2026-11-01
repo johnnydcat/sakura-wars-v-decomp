@@ -1112,6 +1112,19 @@ void fn_80021F2C(void *arg0) {
     }
 }
 
+s32 fn_800220F8(void *arg0) {
+    void *temp_r3;
+
+    if (M2C_FIELD(arg0, s32 *, 0) & 0x40000000) {
+        return 0;
+    }
+    temp_r3 = M2C_FIELD(arg0, void **, 0xC);
+    if ((temp_r3 != NULL) && ((s32) M2C_FIELD(temp_r3, s32 *, 0x28) != 0)) {
+        return 0;
+    }
+    return 1;
+}
+
 s32 fn_80022298(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
