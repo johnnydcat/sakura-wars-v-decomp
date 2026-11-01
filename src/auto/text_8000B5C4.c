@@ -60,6 +60,11 @@ void fn_8000C10C(void) {
     fn_80215820(lbl_8056FC30 + 0x50);
 }
 
+s64 fn_8000C3EC(void) {
+    extern s32 lbl_8056FC30;
+    return M2C_FIELD((void *) lbl_8056FC30, s64 *, 0xD8);
+}
+
 void fn_8000C3FC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x02000000);
 }
@@ -4897,13 +4902,11 @@ void fn_80046D0C(void *arg0, f32 farg0) {
     M2C_UNK fn_80046DF0();
     M2C_UNK fn_8004726C(s32 *);
     extern f32 lbl_805713A8;
-    void *obj;
     u32 raw;
     s32 type;
 
     if (M2C_FIELD(arg0, u32 *, 0) & 1) {
-        obj = M2C_FIELD(arg0, void **, 0x2C);
-        raw = M2C_FIELD(obj, u32 *, 0x40);
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x40);
         type = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
         if ((type == 3) && (lbl_805713A8 != farg0)) {
             fn_80046DF0();
