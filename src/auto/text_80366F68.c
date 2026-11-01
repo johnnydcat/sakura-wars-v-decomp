@@ -341,6 +341,16 @@ s32 fn_8036AE20(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x114) != 0;
 }
 
+void fn_8036AE34(void *arg0, void *arg1, u32 arg2, s32 arg3) {
+    M2C_UNK fn_8036AE90(void *, void *);
+    void fn_8036AEF4(void *, u32);
+    void fn_8036AF20(void *, s32);
+
+    fn_8036AE90(arg0, arg1);
+    fn_8036AEF4(arg0, arg2);
+    fn_8036AF20(arg0, arg3);
+}
+
 void fn_8036AEF4(void *arg0, u32 arg1) {
     u32 temp_r0;
 
@@ -1327,10 +1337,7 @@ void fn_80375A18(void *arg0) {
 }
 
 void fn_80375A28(void *arg0) {
-    void (*fn)(void);
-
-    fn = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x10), void (**)(void), 0x28);
-    fn();
+    (*(void (**)(void *))((char *) M2C_FIELD(arg0, void **, 0x10) + 0x28))(arg0);
 }
 
 s32 fn_80375B8C(void) {
