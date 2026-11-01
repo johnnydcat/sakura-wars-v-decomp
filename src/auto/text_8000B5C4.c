@@ -1470,6 +1470,14 @@ s32 fn_80042C20(void) {
     return 0x3E;
 }
 
+void fn_80042D28(void *arg0, s32 arg1) {
+    M2C_UNK fn_8039E2A8(s32, s32, void *);
+
+    if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
+        fn_8039E2A8(arg1, arg1, (char *) arg0 + 0x30);
+    }
+}
+
 s32 fn_800431C4(void) {
     return 0x267;
 }
