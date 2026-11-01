@@ -134,3 +134,7 @@ void fn_803182A0(void) {
 
 }
 
+void fn_803182D0(void) {
+
+}
+
