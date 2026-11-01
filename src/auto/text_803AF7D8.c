@@ -21,6 +21,13 @@ void fn_803B0320(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x14) = farg0;
 }
 
+void fn_803B0328(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x34) = arg1;
+}
+
 void fn_803B033C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;
 }
