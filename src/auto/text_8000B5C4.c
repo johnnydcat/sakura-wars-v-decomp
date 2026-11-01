@@ -634,6 +634,12 @@ void fn_800160D0(s32 arg0) {
     lbl_8056FD34 = arg0;
 }
 
+void fn_800169C8(void *arg0) {
+    if (((s32) M2C_FIELD(arg0, s32 *, 0x34) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x38) != 0)) {
+        M2C_FIELD(arg0, s32 *, 0x60) = 1;
+    }
+}
+
 s32 fn_800169EC(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x48) - 0xD) == 0;
 }
