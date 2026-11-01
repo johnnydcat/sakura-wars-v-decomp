@@ -1390,6 +1390,14 @@ void fn_8031B9B0(void) {
     fn_80323E10();
 }
 
+void fn_8031BA10(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8031C140(void);
+    M2C_UNK fn_8031B150(s32, s32, s32);
+
+    fn_8031C140();
+    fn_8031B150(arg0, arg1, arg2);
+}
+
 void fn_8031BA70(void) {
     M2C_UNK fn_8031B350();
     fn_8031B350();
