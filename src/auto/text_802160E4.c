@@ -298,6 +298,13 @@ void fn_80233568(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, s16 *, 0x2E) = (s16) M2C_FIELD(arg2, s16 *, 2);
 }
 
+void fn_8023358C(void *arg0, void *arg1, void *arg2) {
+    M2C_FIELD(arg1, s16 *, 0) = (s16) M2C_FIELD(arg0, s16 *, 0x28);
+    M2C_FIELD(arg2, s16 *, 0) = (s16) M2C_FIELD(arg0, s16 *, 0x2A);
+    M2C_FIELD(arg1, s16 *, 2) = (s16) M2C_FIELD(arg0, s16 *, 0x2C);
+    M2C_FIELD(arg2, s16 *, 2) = (s16) M2C_FIELD(arg0, s16 *, 0x2E);
+}
+
 void fn_802335B0(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
     M2C_FIELD(arg0, s16 *, 0x34) = arg1;
     M2C_FIELD(arg0, s16 *, 0x36) = arg2;
