@@ -5898,6 +5898,34 @@ void *fn_80147E80(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80147F20(void *arg0) {
+    M2C_UNK fn_8014895C(void *);
+    M2C_UNK fn_80149350();
+    s32 fn_8014BFF0();
+    s32 temp_r0;
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000)) {
+        temp_r0 = M2C_FIELD(arg0, s32 *, 0x4C);
+        switch (temp_r0) {                          /* irregular */
+        case 1:
+            if (fn_8014BFF0() != 0) {
+                fn_8014895C(arg0);
+                M2C_FIELD(arg0, s32 *, 0x4C) = 2;
+                return;
+            }
+            break;
+        case 2:
+            fn_80149350();
+            return;
+        case 3:
+            if (fn_8014BFF0() != 0) {
+                M2C_FIELD(arg0, s32 *, 0x4C) = 4;
+            }
+            break;
+        }
+    }
+}
+
 void fn_80147FB0(void *arg0) {
     M2C_UNK fn_8014B5B4();
 
