@@ -492,6 +492,12 @@ void fn_8039B944(s32 arg0, s32 arg1) {
     lbl_80570BBC = arg1;
 }
 
+void fn_8039BF98(void) {
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+
+    fn_8039B2D0(8);
+}
+
 void *fn_8039C068(void) {
     extern u8 lbl_8056E4A0[720];
 
