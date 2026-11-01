@@ -22,6 +22,11 @@ void fn_803882CC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+void fn_80388408(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
 void fn_803884E8(s32 *arg0) {
     M2C_UNK fn_803A1C64();
     *arg0 = 0;
