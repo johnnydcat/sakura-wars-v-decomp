@@ -448,6 +448,10 @@ void fn_800273A8(void) {
 
 }
 
+s32 fn_80028C18(void) {
+    return 0x1C2;
+}
+
 void fn_8002C360(void) {
 
 }
