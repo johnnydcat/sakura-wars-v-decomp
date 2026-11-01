@@ -847,6 +847,14 @@ s32 fn_800C51C8(void) {
     return 1;
 }
 
+void fn_800C5F60(void *arg0) {
+    M2C_UNK fn_800C5FAC();
+    M2C_UNK fn_800C685C(void *, M2C_UNK, M2C_UNK, M2C_UNK);
+    fn_800C5FAC();
+    fn_800C685C(arg0, 1, 1, 1);
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFFB);
+}
+
 s32 fn_800C9FA4(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0xB0) != 0) {
         return 0;
