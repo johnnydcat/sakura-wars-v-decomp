@@ -642,9 +642,9 @@ void fn_800F2B44(s32 arg0) {
     fn_800F29E8(arg0 - 0x34);
 }
 
-void fn_800F2B4C(s32 arg0) {
-    M2C_UNK fn_800F2A58(s32);
-    fn_800F2A58(arg0 - 0x34);
+void fn_800F2B4C(s32 arg0, s32 arg1) {
+    void *fn_800F2A58(void *, s32);
+    fn_800F2A58((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_800F2B54(s32 arg0) {
