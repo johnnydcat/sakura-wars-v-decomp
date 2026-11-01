@@ -3189,6 +3189,17 @@ void *fn_8028AD0C(void *arg0) {
     return arg0;
 }
 
+void fn_8028AE84(void *arg0) {
+    M2C_UNK fn_8028B3C0();
+    if ((arg0 != NULL) && ((s16) M2C_FIELD(arg0, s16 *, 0x34) != 0)) {
+        if ((s16) M2C_FIELD(arg0, s16 *, 0x38) == 2) {
+            fn_8028B3C0();
+        }
+        M2C_FIELD(arg0, s16 *, 0x34) = 0;
+        M2C_FIELD(arg0, s16 *, 0x36) = 0;
+    }
+}
+
 void fn_8028F994(s32 arg0, s32 arg1) {
     extern void *lbl_80570108;
     if ((void *) lbl_80570108 != NULL) {
