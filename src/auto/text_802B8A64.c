@@ -103,6 +103,13 @@ s32 fn_802CC9D0(void) {
     return lbl_8056F638;
 }
 
+void fn_802CF120(void) {
+    extern s32 lbl_805703C0;
+    extern s8 lbl_805703C4;
+    lbl_805703C4 = 0;
+    lbl_805703C0 += 1;
+}
+
 s32 fn_802D33D0(void) {
     return 0;
 }
