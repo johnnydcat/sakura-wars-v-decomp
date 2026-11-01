@@ -10239,7 +10239,7 @@ M2C_UNK fn_801382D0(void *arg0, s32 arg1) {
 }
 
 void fn_801383BC(s32 arg0) {
-    M2C_UNK fn_80137E30(s32);
+    M2C_UNK fn_80137E30();
     fn_80137E30(arg0 - 0x14);
 }
 
