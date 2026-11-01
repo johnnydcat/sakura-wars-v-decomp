@@ -830,6 +830,16 @@ s32 fn_800DA240(void) {
     return M2C_FIELD(lbl_8056FED0, s32 *, 0x5C);
 }
 
+s32 fn_800DB500(void) {
+    s32 fn_800DB4EC(void *);
+    extern s32 lbl_8056FED8;
+
+    if (lbl_8056FED8 != 0) {
+        return fn_800DB4EC((void *) lbl_8056FED8);
+    }
+    return 0;
+}
+
 void fn_800DB764(void) {
     extern s32 lbl_8056FEE0;
     lbl_8056FEE0 = 1;
