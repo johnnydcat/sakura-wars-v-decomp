@@ -1,6 +1,11 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_800A3894(s32 arg0) {
+    M2C_UNK fn_80099200(s32);
+    fn_80099200(arg0 + 0x44);
+}
+
 s32 fn_800A6B18(void) {
     extern s32 lbl_8056FE3C;
     return lbl_8056FE3C;
