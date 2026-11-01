@@ -99,6 +99,22 @@ void fn_8016719C(void *arg0) {
     fn_8014B5B4();
 }
 
+s32 fn_80167254(void *arg0) {
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x50);
+    switch (temp_r0) {                              /* irregular */
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    default:
+        return 0;
+    }
+}
+
 void fn_801682CC(s32 arg0) {
     M2C_UNK fn_801668F4(s32);
     fn_801668F4(arg0 - 0x34);
