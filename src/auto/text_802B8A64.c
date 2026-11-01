@@ -130,6 +130,13 @@ void fn_802D52D0(s32 arg0) {
     fn_8034B780(lbl_8056F918, arg0);
 }
 
+void fn_802D52E0(s32 arg0, s32 arg1) {
+    extern s32 lbl_8056F698;
+    extern s32 lbl_8056F69C;
+    lbl_8056F698 = arg0;
+    lbl_8056F69C = arg1;
+}
+
 s32 fn_802D64D0(s32 *arg0) {
     return *arg0;
 }
@@ -244,6 +251,11 @@ void fn_80308CD0(void) {
 void fn_80308E30(s32 arg0) {
     extern s32 lbl_805704E4;
     lbl_805704E4 = arg0;
+}
+
+void fn_80309030(void) {
+    extern s32 lbl_805704E8;
+    lbl_805704E8 = 1;
 }
 
 s32 fn_803091A0(void) {
