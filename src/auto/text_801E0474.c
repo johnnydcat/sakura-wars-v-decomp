@@ -1,2 +1,116 @@
 /* Functions from 0x801E0474 to 0x801ED024, found by decomp-toolkit. */
 #include "common.h"
+
+s32 fn_801E0B18(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xC8);
+}
+
+s32 fn_801E0E94(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xB8);
+}
+
+void fn_801E0E9C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0xBC) = arg1;
+}
+
+s32 fn_801E0EA4(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xBC);
+}
+
+s32 fn_801E0EAC(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xE8) & 1;
+}
+
+s32 fn_801E0EB8(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xE8) & 2;
+}
+
+s32 fn_801E0EEC(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xE8) & 4;
+}
+
+s32 fn_801E0F40(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xE8) & 8;
+}
+
+void fn_801E124C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0xBC) = 0;
+}
+
+void fn_801E2980(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x74) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x70) = 1;
+}
+
+void fn_801E2990(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x88) = arg1;
+}
+
+s32 fn_801E2A00(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x9C);
+}
+
+void fn_801E2A58(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+}
+
+s32 fn_801E6178(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x494);
+}
+
+void fn_801E6180(void *arg0) {
+    M2C_UNK fn_801F0420(s32);
+    fn_801F0420(M2C_FIELD(arg0, s32 *, 0xB4));
+}
+
+void fn_801E6188(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x518) = arg1;
+}
+
+s32 fn_801E61AC(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x47C);
+}
+
+void fn_801E61BC(void) {
+    M2C_UNK fn_80095D1C(M2C_UNK);
+    fn_80095D1C(0x1013);
+}
+
+s32 fn_801E692C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xE4);
+}
+
+s32 fn_801E69EC(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xAC);
+}
+
+s32 fn_801E6A6C(s32 arg0) {
+    return arg0 + 0x45C;
+}
+
+s32 fn_801E6AE8(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x51C);
+}
+
+void fn_801E7A70(void *arg0) {
+    M2C_UNK fn_801F077C(s32);
+    fn_801F077C(M2C_FIELD(arg0, s32 *, 0xB4));
+}
+
+s32 fn_801E7A78(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x514);
+}
+
+void fn_801E9698(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x520) = arg1;
+}
+
+void fn_801E9BBC(void *arg0) {
+    M2C_UNK fn_80011CDC(s32);
+    fn_80011CDC(M2C_FIELD(arg0, s32 *, 0xF8));
+}
+
+void fn_801ECC68(void) {
+    M2C_UNK fn_80372D98(M2C_UNK);
+    fn_80372D98(1);
+}
