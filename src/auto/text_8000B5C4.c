@@ -151,3 +151,7 @@ void fn_800273A8(void) {
 
 }
 
+void fn_8002C360(void) {
+
+}
+
