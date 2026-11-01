@@ -281,6 +281,25 @@ void fn_80193BA8(void *arg0) {
     fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
 }
 
+void fn_80193E88(void *arg0) {
+    M2C_UNK fn_801BE340();
+    extern void *lbl_8056FFC8;
+    extern f32 lbl_80573438;
+    f32 v;
+    void *p;
+
+    fn_801BE340();
+    if ((M2C_FIELD(arg0, u32 *, 0x48) & 3) == 0) {
+        p = lbl_8056FFC8;
+        if ((M2C_FIELD(M2C_FIELD(p, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+            v = lbl_80573438;
+        } else {
+            v = M2C_FIELD(p, f32 *, 0x50);
+        }
+        M2C_FIELD(arg0, f32 *, 0x64) = M2C_FIELD(arg0, f32 *, 0x64) + v;
+    }
+}
+
 void fn_80193EF4(s32 arg0) {
     M2C_UNK fn_80134FBC(s32);
     fn_80134FBC(arg0 - 0x34);
