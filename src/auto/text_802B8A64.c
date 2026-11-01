@@ -344,6 +344,12 @@ s32 fn_80302F30(void) {
     return lbl_80570458;
 }
 
+s32 fn_80304010(void) {
+    M2C_UNK fn_80308C10();
+    fn_80308C10();
+    return 1;
+}
+
 void fn_80304430(void) {
     M2C_UNK fn_803545C0(M2C_UNK *);
     extern M2C_UNK __DVDThreadQueue;
