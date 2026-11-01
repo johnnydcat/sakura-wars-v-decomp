@@ -934,6 +934,12 @@ void fn_803049E0(void) {
     fn_8030A0A0();
 }
 
+void fn_80304B00(void) {
+    M2C_UNK fn_8030B5C0(M2C_UNK, M2C_UNK, void *);
+    void fn_803049F0();
+    fn_8030B5C0(0, 0, fn_803049F0);
+}
+
 s32 fn_80308840(s32 arg0) {
     extern s32 lbl_8056F75C;
     s32 temp_r3;
