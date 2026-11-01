@@ -237,7 +237,7 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
 
 void fn_801F8B3C(void *arg0) {
     M2C_UNK fn_80095D1C(s32);
-    M2C_UNK fn_801E5F5C(void *);
+    M2C_UNK fn_801E5F5C(s32, void *);
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     extern u32 lbl_8056ED60[2];
@@ -246,8 +246,9 @@ void fn_801F8B3C(void *arg0) {
     void *obj;
     void *p;
     s32 count;
+    s32 param;
 
-    fn_80095D1C(0x1014);
+    param = fn_80095D1C(0x1014);
     if (M2C_FIELD(arg0, s32 *, 0x24) != 2) {
         p = lbl_8056ED60;
     } else {
@@ -258,7 +259,7 @@ void fn_801F8B3C(void *arg0) {
             p = lbl_8056FC10;
         }
     }
-    fn_801E5F5C(p);
+    fn_801E5F5C(param, p);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
