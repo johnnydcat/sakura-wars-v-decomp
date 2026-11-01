@@ -125,3 +125,7 @@ void fn_803A0484(void) {
 
 }
 
+void fn_803A04C4(void) {
+
+}
+
