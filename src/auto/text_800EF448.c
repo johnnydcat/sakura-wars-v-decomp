@@ -1809,6 +1809,11 @@ void fn_80127F6C(void) {
 
 }
 
+void fn_801288F8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0xA4) = 0x39;
+    M2C_FIELD(arg0, s32 *, 0xA8) = 0x5A;
+}
+
 void fn_80128C34(s32 arg0) {
     M2C_UNK fn_8012890C(s32);
     fn_8012890C(arg0 - 0x34);
