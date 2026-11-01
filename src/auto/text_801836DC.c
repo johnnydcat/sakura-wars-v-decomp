@@ -1132,8 +1132,9 @@ M2C_UNK fn_801C19FC(s32 arg0) {
 
     v = lbl_8056FFD0;
     if (v != 0) {
-        fn_801A2748((void *) v);
+        return fn_801A2748((void *) v);
     }
+    return v;
 }
 #pragma dont_inline off
 s32 fn_801C1BB8(void *arg0) {
