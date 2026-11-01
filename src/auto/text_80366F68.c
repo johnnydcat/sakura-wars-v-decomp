@@ -1139,6 +1139,31 @@ s32 fn_80375EE0(void) {
     return lbl_80570A64;
 }
 
+s32 fn_80376020(void *arg0, s32 arg1) {
+    void *fn_8000D760(M2C_UNK);
+    s32 temp_r0;
+    s32 temp_r0_2;
+    s32 var_r3;
+    void *temp_r3;
+
+    var_r3 = 0;
+    if (arg1 != 0) {
+        temp_r3 = fn_8000D760(0xC);
+        M2C_FIELD(temp_r3, s32 *, 0) = arg1;
+        M2C_FIELD(temp_r3, void **, 8) = (void *) M2C_FIELD(arg0, void **, 0x18);
+        temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
+        M2C_FIELD(temp_r3, s32 *, 4) = temp_r0;
+        temp_r0_2 = temp_r0 + 1;
+        M2C_FIELD(arg0, void **, 0x18) = temp_r3;
+        M2C_FIELD(arg0, s32 *, 0x14) = temp_r0_2;
+        if (temp_r0_2 == 0) {
+            M2C_FIELD(arg0, s32 *, 0x14) = 1;
+        }
+        var_r3 = M2C_FIELD(temp_r3, s32 *, 4);
+    }
+    return var_r3;
+}
+
 s32 fn_803760F0(void) {
     extern s32 lbl_80570A6C;
     return lbl_80570A6C;
