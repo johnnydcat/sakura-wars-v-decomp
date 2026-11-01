@@ -87,6 +87,12 @@ s32 fn_800A8DE0(s32 arg0) {
     return temp_r3;
 }
 
+void fn_800A8FA8(void *arg0) {
+    s32 fn_800A9120();
+    M2C_FIELD(arg0, s32 *, 0) = fn_800A9120();
+    M2C_FIELD(arg0, s16 *, 4) = 0x59EF;
+}
+
 s32 fn_800A9720(s32 arg0) {
     M2C_UNK fn_800A8E30();
     fn_800A8E30();
