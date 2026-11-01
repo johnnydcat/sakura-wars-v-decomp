@@ -1493,6 +1493,14 @@ void fn_800DB6B4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
 }
 
+void fn_800DB6EC(void *arg0) {
+    s32 fn_8001BA34(void);
+    s32 fn_8001BA3C(s32);
+
+    M2C_FIELD(arg0, s32 *, 0xC4) = fn_8001BA34();
+    fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0x58));
+}
+
 void fn_800DB764(void) {
     extern s32 lbl_8056FEE0;
     lbl_8056FEE0 = 1;
