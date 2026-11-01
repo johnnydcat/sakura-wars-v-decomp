@@ -402,6 +402,11 @@ void fn_800FAA50(s32 arg0) {
     fn_800FA8DC(arg0 - 0x34);
 }
 
+void fn_800FAA58(s32 arg0) {
+    M2C_UNK fn_800FA94C(s32);
+    fn_800FA94C(arg0 - 0x34);
+}
+
 void fn_800FCF28(void) {
     M2C_UNK fn_80192CA0();
     fn_80192CA0();
