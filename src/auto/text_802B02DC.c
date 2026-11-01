@@ -14,7 +14,7 @@ void fn_802B1680(void) {
     fn_802B0D90();
 }
 
-void fn_802B16A0(void) {
+void fn_802B16A0(s32 arg0) {
 
 }
 
