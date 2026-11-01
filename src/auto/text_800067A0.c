@@ -9,3 +9,8 @@ void fn_80006958(void *arg0) {
 void fn_80009CB4(void) {
 
 }
+
+void fn_8000B440(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x78) = arg1;
+}
+
