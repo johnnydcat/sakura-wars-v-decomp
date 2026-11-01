@@ -252,7 +252,7 @@ void fn_802CF8C0(s32 arg0, s32 arg1) {
     fn_8034C680(arg0, arg1, 0, 0, fn_802CF800, lbl_804AB3E0 + 0x1000);
 }
 
-u16 fn_802D2B30(u8 arg0) {
+u16 fn_802D2B30(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     extern u16 lbl_804AC5E8[16];
@@ -260,8 +260,8 @@ u16 fn_802D2B30(u8 arg0) {
     M2C_UNK level;
 
     level = OSDisableInterrupts();
-    if (arg0 <= 0xF) {
-        var_r31 = lbl_804AC5E8[arg0];
+    if ((u8) arg0 <= 0xF) {
+        var_r31 = lbl_804AC5E8[(u8) arg0];
     } else {
         var_r31 = 0;
     }
