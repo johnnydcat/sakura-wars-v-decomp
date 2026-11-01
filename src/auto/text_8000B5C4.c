@@ -827,6 +827,14 @@ s32 fn_80033054(void) {
     return 0x1F5;
 }
 
+void fn_80033708(void *arg0) {
+    M2C_UNK fn_8036AF3C(s32, void *, f32);
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x28);
+    fn_8036AF3C(M2C_FIELD(temp_r4, s32 *, 0x20), temp_r4, M2C_FIELD(arg0, f32 *, 0x40));
+}
+
 s32 fn_80033F14(void) {
     return 0x26A;
 }
