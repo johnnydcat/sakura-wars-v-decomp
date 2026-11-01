@@ -6046,7 +6046,7 @@ void fn_801373AC(s32 arg0) {
 }
 
 void fn_801373B4(s32 arg0) {
-    M2C_UNK fn_80137250(s32);
+    M2C_UNK fn_80137250();
     fn_80137250(arg0 - 0x34);
 }
 
