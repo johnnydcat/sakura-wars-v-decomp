@@ -1560,9 +1560,9 @@ void fn_801AE034(s32 arg0) {
     fn_801AC9B4(arg0 - 0x34);
 }
 
-void fn_801AE03C(s32 arg0) {
-    M2C_UNK fn_801ADF3C(s32);
-    fn_801ADF3C(arg0 - 0x34);
+void fn_801AE03C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801ADF3C(s32, s32);
+    fn_801ADF3C(arg0 - 0x34, arg1);
 }
 
 void fn_801AE044(s32 arg0) {
