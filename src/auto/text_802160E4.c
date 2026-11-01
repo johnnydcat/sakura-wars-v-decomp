@@ -431,3 +431,7 @@ void fn_8026C198(void) {
 
 }
 
+void fn_8026D804(void) {
+
+}
+
