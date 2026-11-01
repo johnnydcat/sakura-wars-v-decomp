@@ -260,6 +260,16 @@ s32 fn_800B7580(void) {
     return lbl_8056FE70;
 }
 
+void fn_800B7588(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
+    M2C_FIELD(arg0, f32 *, 0) = farg0;
+    M2C_FIELD(arg0, f32 *, 4) = farg1;
+    M2C_FIELD(arg0, f32 *, 8) = farg2;
+    M2C_FIELD(arg0, f32 *, 0xC) = farg3;
+    M2C_FIELD(arg0, f32 *, 0x10) = farg4;
+    M2C_FIELD(arg0, f32 *, 0x14) = farg5;
+    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+}
+
 s32 fn_800B97B0(s32 arg0, s8 arg1) {
     return arg0 + (arg1 * 0x2C) + 0x34;
 }
