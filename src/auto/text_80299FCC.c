@@ -80,6 +80,19 @@ s32 fn_8029BDA0(void) {
     return 0;
 }
 
+void *fn_8029BDB0(void *arg0, s32 arg1) {
+    M2C_UNK fn_802B2B90(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_802B2B90(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_8029C130(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x14) = arg1;
 }
