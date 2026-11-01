@@ -58,6 +58,12 @@ void fn_80388B9C(s32 arg0) {
     lbl_80570AE8 = arg0;
 }
 
+void fn_80388D3C(s32 arg0) {
+    s32 fn_80388CAC(M2C_UNK);
+    M2C_UNK fn_803AA760(s32, s32, M2C_UNK);
+    fn_803AA760(arg0, fn_80388CAC(0), 0x100000);
+}
+
 void fn_8038B884(s32 arg0, s16 arg1) {
     *(s16 *) 0xCC008000 = arg1;
 }
