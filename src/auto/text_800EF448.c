@@ -1936,9 +1936,9 @@ void fn_800FAA38(s32 arg0, s32 arg1) {
     fn_800FA78C((char *)arg0 - 0x34, arg1);
 }
 
-void fn_800FAA40(s32 arg0) {
-    M2C_UNK fn_800FA7FC(s32);
-    fn_800FA7FC(arg0 - 0x34);
+void fn_800FAA40(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800FA7FC(void *, s32);
+    fn_800FA7FC((char *)arg0 - 0x34, arg1);
 }
 
 void fn_800FAA48(s32 arg0) {
