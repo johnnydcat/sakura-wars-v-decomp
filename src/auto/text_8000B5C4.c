@@ -1837,6 +1837,16 @@ void fn_80044CE8(void *arg0, s32 arg1) {
     }
 }
 
+void fn_80045008(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80044F64(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x40);
+    if (ptr != NULL) {
+        fn_80044F64(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_80045068(void) {
     return 0x14;
 }
