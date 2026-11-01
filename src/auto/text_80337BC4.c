@@ -890,6 +890,18 @@ void fn_8035F48C(s32 arg0) {
     }
 }
 
+s32 fn_8035F4A8(void *arg0) {
+    s32 fn_8036C778(s32);
+    s32 temp_r3;
+
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x20) != 0) {
+        return 0;
+    }
+    temp_r3 = fn_8036C778(M2C_FIELD(arg0, s32 *, 0x24));
+    M2C_FIELD(arg0, s32 *, 0x20) = temp_r3;
+    return temp_r3 != 0;
+}
+
 void fn_8035F67C(void) {
 
 }
