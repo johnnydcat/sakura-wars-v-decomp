@@ -1,6 +1,11 @@
 /* Functions from 0x80337BC4 to 0x80365A94, found by decomp-toolkit. */
 #include "common.h"
 
+void IPCSetBufferLo(s32 arg0) {
+    extern s32 lbl_80570624;
+    lbl_80570624 = arg0;
+}
+
 void iosAllocAligned(void) {
     M2C_UNK fn_8033D070();
     fn_8033D070();
