@@ -3104,6 +3104,13 @@ void fn_80061648(void) {
     fn_8039E544();
 }
 
+void fn_800616FC(void *arg0, const void *arg1) {
+    M2C_FIELD(arg0, f32 *, 0x0) = M2C_FIELD(arg1, f32 *, 0x0);
+    M2C_FIELD(arg0, f32 *, 0x4) = M2C_FIELD(arg1, f32 *, 0x4);
+    M2C_FIELD(arg0, f32 *, 0x8) = M2C_FIELD(arg1, f32 *, 0x8);
+    M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
+}
+
 void fn_800618D8(void) {
     M2C_UNK fn_8035F1A0(M2C_UNK);
     M2C_UNK fn_8035F1A4(M2C_UNK);
