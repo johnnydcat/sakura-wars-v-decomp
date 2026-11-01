@@ -918,6 +918,13 @@ s32 fn_800DB500(void) {
     return 0;
 }
 
+void fn_800DB518(void *arg0) {
+    M2C_UNK fn_8001BA3C(M2C_UNK);
+
+    fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0xC4));
+    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+}
+
 void fn_800DB764(void) {
     extern s32 lbl_8056FEE0;
     lbl_8056FEE0 = 1;
