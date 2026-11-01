@@ -6,6 +6,19 @@ typedef struct {
     s32 b;
 } Pair_80570BD0;
 
+void fn_803866D0(void *arg0) {
+    M2C_UNK fn_803171F0(f32 *);
+    f32 sp8[6];
+
+    fn_803171F0(sp8);
+    M2C_FIELD(arg0, f32 *, 0) = sp8[0];
+    M2C_FIELD(arg0, f32 *, 4) = sp8[1];
+    M2C_FIELD(arg0, f32 *, 8) = sp8[2];
+    M2C_FIELD(arg0, f32 *, 0xC) = sp8[3];
+    M2C_FIELD(arg0, f32 *, 0x10) = sp8[4];
+    M2C_FIELD(arg0, f32 *, 0x14) = sp8[5];
+}
+
 void fn_80387F70(void) {
 
 }
@@ -431,6 +444,24 @@ void fn_80396CB8(void) {
 void fn_80396D54(void) {
     M2C_UNK fn_80396C6C();
     fn_80396C6C();
+}
+
+u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
+    u32 mid;
+
+    while (arg2 - arg1 > 1) {
+        mid = (arg1 + arg2) >> 1;
+        if (arg3 >= arg0[mid]) {
+            arg1 = mid;
+        }
+        if (arg3 < arg0[mid]) {
+            arg2 = mid;
+        }
+    }
+    if (arg3 >= arg0[arg1]) {
+        arg1 = arg2;
+    }
+    return arg1;
 }
 
 void fn_8039740C(void *arg0, s32 arg1) {
