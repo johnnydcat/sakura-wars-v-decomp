@@ -182,6 +182,13 @@ void fn_8018EE88(void) {
     fn_8019EF7C(M2C_FIELD(lbl_8056FFC8, s32 *, 0x64));
 }
 
+void fn_8018F0FC(void) {
+    extern void *lbl_8056FFC8;
+    void fn_8019EF80(s32);
+
+    fn_8019EF80(M2C_FIELD(lbl_8056FFC8, s32 *, 0x64));
+}
+
 void fn_8018F1B4(void *arg0) {
     void *temp_r3;
 
