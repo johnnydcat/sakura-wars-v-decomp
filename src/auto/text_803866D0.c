@@ -816,6 +816,13 @@ void fn_803A43D0(s32 arg0, s32 arg1) {
     fn_803A33DC(arg0, arg1, fn_803A3EA0);
 }
 
+void fn_803A43DC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_803A33DC(s32, s32, void (*)());
+    void fn_803A3F08();
+
+    fn_803A33DC(arg0, arg1, fn_803A3F08);
+}
+
 s32 fn_803A4AD4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1D8) = (s32) (M2C_FIELD(arg0, s32 *, 0x1D8) + 1);
     return 1;
