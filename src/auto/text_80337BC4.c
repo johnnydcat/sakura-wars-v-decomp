@@ -411,6 +411,12 @@ void fn_80358F10(M2C_UNK arg0) {
     fn_803581E0(arg0, 0x461, 0x1C);
 }
 
+void fn_80358F20(M2C_UNK arg0) {
+    M2C_UNK fn_803582C0(M2C_UNK, M2C_UNK, M2C_UNK);
+
+    fn_803582C0(arg0, 0x461, 0x1C);
+}
+
 void fn_80358F30(M2C_UNK arg0) {
     M2C_UNK fn_803581E0(M2C_UNK, M2C_UNK, M2C_UNK);
 
