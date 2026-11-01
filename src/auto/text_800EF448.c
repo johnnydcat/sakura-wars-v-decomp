@@ -7147,7 +7147,7 @@ void fn_8011F7BC(s32 arg0) {
 }
 
 void fn_8011F7C4(s32 arg0) {
-    M2C_UNK fn_8011F71C(s32);
+    M2C_UNK fn_8011F71C();
     fn_8011F71C(arg0 - 0x34);
 }
 
