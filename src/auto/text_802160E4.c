@@ -2483,6 +2483,12 @@ M2C_UNK fn_80272DCC(M2C_UNK *arg0) {
     return fn_80244D08(arg0);
 }
 
+M2C_UNK fn_80272DD0(M2C_UNK *arg0) {
+    M2C_UNK fn_80244D70();
+
+    return fn_80244D70(arg0);
+}
+
 s32 fn_80272DD4(void) {
     return 0;
 }
