@@ -1209,6 +1209,16 @@ s32 fn_80034970(void) {
     return 0x26C;
 }
 
+void fn_80034AF8(void *arg0, s32 arg1) {
+    M2C_UNK fn_80034A10();
+    if ((arg1 >= (s32) M2C_FIELD(arg0, s32 *, 0x34)) || (arg1 < 0)) {
+        M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    }
+    fn_80034A10();
+}
+
 s32 fn_80034CCC(void) {
     return 0x1F4;
 }
