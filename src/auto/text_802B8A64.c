@@ -989,8 +989,8 @@ s32 fn_8030A0A0() {
 }
 
 void lowCallback(s32 arg0) {
-    extern s32 lowDone_8056F778;
-    extern s32 lowIntType_80570550;
+    extern volatile s32 lowDone_8056F778;
+    extern volatile s32 lowIntType_80570550;
     lowIntType_80570550 = arg0;
     lowDone_8056F778 = 1;
 }
