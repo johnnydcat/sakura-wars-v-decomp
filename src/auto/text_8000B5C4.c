@@ -1783,6 +1783,16 @@ void fn_80024D44(void *arg0) {
     fn_80372EEC(M2C_FIELD(arg0, s32 *, 0x28));
 }
 
+void fn_80024F78(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_80024D4C(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x94);
+    if (ptr != NULL) {
+        fn_80024D4C(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_80024FD8(void) {
     return 0x7A;
 }
