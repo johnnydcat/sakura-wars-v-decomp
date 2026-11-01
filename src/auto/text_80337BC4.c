@@ -1267,6 +1267,16 @@ s32 fn_80363EF4(void) {
     return 1;
 }
 
+s32 fn_80363F2C(void) {
+    M2C_UNK fn_8036722C();
+
+    if (fn_80363EEC() == 0) {
+        return 0;
+    }
+    fn_8036722C();
+    return 1;
+}
+
 #pragma dont_inline off
 
 u8 fn_80363F64(s32 arg0) {
