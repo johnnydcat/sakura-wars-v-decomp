@@ -407,20 +407,18 @@ void fn_80190DE8(void) {
 }
 
 #pragma dont_inline on
-M2C_UNK fn_8019136C(s32 arg0, s32 arg1) {
+void *fn_8019136C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    s32 temp_cr0_eq;
 
-    temp_cr0_eq = arg0 == 0;
-    if (temp_cr0_eq == 0) {
-        if (temp_cr0_eq == 0) {
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
             fn_8019A2F0((char *) arg0 + 0x34, 0);
-            fn_80017824((void *) arg0, 0);
+            fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_80017884((void *) arg0);
+            fn_80017884(arg0);
         }
     }
     return arg0;
@@ -428,8 +426,8 @@ M2C_UNK fn_8019136C(s32 arg0, s32 arg1) {
 #pragma dont_inline off
 
 void fn_801913D8(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8019136C(s32, s32);
-    fn_8019136C(arg0 - 0x34, arg1);
+    void *fn_8019136C(void *, s32);
+    fn_8019136C((char *) arg0 - 0x34, arg1);
 }
 
 void fn_80191700(s32 arg0) {
@@ -700,6 +698,25 @@ void fn_80195C28(void) {
 
 }
 
+#pragma dont_inline on
+M2C_UNK fn_80195D00(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != 0) {
+        if (arg0 != 0) {
+            fn_8019A2F0((char *) arg0 + 0x34, 0);
+            fn_80017824((void *) arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_80017884((void *) arg0);
+        }
+    }
+    return arg0;
+}
+#pragma dont_inline off
+
 void fn_80195D6C(s32 arg0) {
     M2C_UNK fn_80195D00();
     fn_80195D00(arg0 - 0x34);
@@ -728,6 +745,25 @@ void fn_80198838(s32 arg0) {
     M2C_UNK fn_800F252C(s32);
     fn_800F252C(arg0 - 0x34);
 }
+
+#pragma dont_inline on
+M2C_UNK fn_80198E04(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != 0) {
+        if (arg0 != 0) {
+            fn_8019A2F0((char *) arg0 + 0x34, 0);
+            fn_80017824((void *) arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_80017884((void *) arg0);
+        }
+    }
+    return arg0;
+}
+#pragma dont_inline off
 
 void fn_80198E70(s32 arg0) {
     M2C_UNK fn_80198E04();
