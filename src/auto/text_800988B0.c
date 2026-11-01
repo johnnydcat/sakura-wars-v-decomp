@@ -1,6 +1,22 @@
 /* Functions from 0x800988B0 to 0x80098DB0, found by decomp-toolkit. */
 #include "common.h"
 
+s32 fn_8009891C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(s32);
+    M2C_UNK fn_8009695C(s32, M2C_UNK);
+    M2C_UNK fn_800B9988(s32, M2C_UNK);
+    M2C_UNK fn_800BBE84(s32, M2C_UNK);
+    if (arg0 != 0) {
+        fn_800B9988(arg0 + 0x130, -1);
+        fn_800BBE84(arg0 + 0x1C, -1);
+        fn_8009695C(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 s32 fn_80098B40(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x134) = (s32) (M2C_FIELD(arg0, s32 *, 0x134) & 0xFFFFEFFF);
     return 0;
