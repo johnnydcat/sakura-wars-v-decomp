@@ -109,6 +109,12 @@ void *fn_802B19A0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_802B1E40(void **arg0) {
+    extern u8 lbl_80415F90[20];
+
+    *arg0 = lbl_80415F90;
+}
+
 void *fn_802B1E50(void *arg0, s32 arg1) {
     void fn_8000D810(void);
 
