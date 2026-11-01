@@ -21,6 +21,11 @@ void iosAllocAligned(void) {
     fn_8033D070();
 }
 
+void fn_803427C0(void *arg0) {
+    M2C_UNK fn_803421E0(s32);
+    fn_803421E0(M2C_FIELD(arg0, s32 *, 4));
+}
+
 s32 fn_8034B500(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28);
 }
