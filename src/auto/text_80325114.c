@@ -4,3 +4,8 @@
 void fn_8032A660(void) {
 
 }
+
+void fn_8032A690(void) {
+
+}
+
