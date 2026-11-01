@@ -114,3 +114,8 @@ void fn_8035FA70(void) {
 
 }
 
+void fn_80360E08(void) {
+    M2C_UNK fn_8039F204();
+    fn_8039F204();
+}
+
