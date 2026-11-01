@@ -1337,6 +1337,20 @@ void fn_803A580C(void) {
 
 }
 
+void fn_803A5854(void *arg0) {
+    extern s32 lbl_80570C28;
+    extern f32 lbl_80575C24;
+    if ((u32) ((u32) M2C_FIELD(arg0, u32 *, 0x38) >> 0x18U) < 0xC8U) {
+        lbl_80570C28 += 1;
+    }
+    if (M2C_FIELD(arg0, f32 *, 0x3C) > lbl_80575C24) {
+        lbl_80570C28 += 1;
+    }
+    if (M2C_FIELD(arg0, f32 *, 0x40) > lbl_80575C24) {
+        lbl_80570C28 += 1;
+    }
+}
+
 #pragma dont_inline on
 s32 fn_803A5C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A5904(s32, s32, s32);
