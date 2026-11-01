@@ -49,6 +49,10 @@ void fn_802247DC(void) {
     fn_80224590();
 }
 
+s32 gdev_cc_shutdown(void) {
+    return 0;
+}
+
 void fn_80224B18(void) {
 
 }
