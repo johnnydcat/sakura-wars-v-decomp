@@ -2843,6 +2843,7 @@ M2C_UNK fn_800316E0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80571138;
     return (M2C_UNK) arg0;
 }
+#pragma dont_inline off
 
 void *fn_80031730(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
