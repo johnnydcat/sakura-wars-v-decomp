@@ -1863,6 +1863,11 @@ s32 fn_8027982C(void) {
     return 0;
 }
 
+void fn_80279834(s32 arg0) {
+    M2C_UNK fn_80272BE8();
+    fn_80272BE8(arg0, 0xFF000F0D);
+}
+
 void fn_802799C4(void) {
     M2C_UNK fn_8027A3B4();
     fn_8027A3B4();
