@@ -7,6 +7,13 @@ typedef struct {
     f32 z;
 } Vec3f;
 
+typedef struct {
+    s32 fields[12];
+    void *a;
+    void *b;
+    u8 pad[0x60];
+} Param80382E3C;
+
 void *fn_80366F68(void *arg0) {
     M2C_UNK fn_80366FC0(void *);
     extern u8 lbl_80438B08[16];
@@ -439,6 +446,31 @@ s32 fn_8036B8D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50);
 }
 
+#pragma opt_prologue on
+#pragma optimization_level 3
+s32 fn_8036BA48(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_803634D8(s32);
+    s32 fn_8036B3F4(void *, s32, s32, s32, s32, s32 *);
+    extern M2C_UNK fn_80361698();
+    extern s32 lbl_805709A0;
+    s32 sp8;
+    void *temp_r31;
+
+    temp_r31 = fn_803634D8(lbl_805709A0);
+    if (temp_r31 == NULL) {
+        return 0;
+    }
+    if (fn_8036B3F4(arg0, arg1, arg2, arg3, 0, &sp8) != 0) {
+        M2C_FIELD(M2C_FIELD(temp_r31, void **, 8), s32 *, 4) = (s32) fn_80361698;
+        M2C_FIELD(M2C_FIELD(temp_r31, void **, 8), s32 *, 0) = sp8;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
+        M2C_FIELD(arg0, s32 *, 0xFC) = 1;
+        M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    }
+    return 1;
+}
+#pragma optimization_level 4
 s32 fn_8036C174(void *arg0, void *arg1) {
     M2C_FIELD(arg1, void **, 0xBC) = arg0;
     M2C_FIELD(arg1, void **, 0xC4) = (void *) M2C_FIELD(arg0, void **, 0xC0);
