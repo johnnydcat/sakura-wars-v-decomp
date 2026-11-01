@@ -1721,6 +1721,12 @@ void fn_802929EC(void) {
     }
 }
 
+s32 fn_80292EF0(void) {
+    M2C_UNK fn_80244D08();
+    fn_80244D08();
+    return 1;
+}
+
 void fn_80292FDC(void) {
 
 }
