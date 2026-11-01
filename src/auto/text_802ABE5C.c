@@ -26,6 +26,13 @@ void fn_802AD480(void *arg0) {
     M2C_FIELD(arg0, u16 *, 0xA2) = (u16) (M2C_FIELD(arg0, u16 *, 0xA2) | 1);
 }
 
+void fn_802AD570(void *arg0, u8 arg1) {
+    if ((u8) M2C_FIELD(arg0, u8 *, 0x9F) != arg1) {
+        M2C_FIELD(arg0, u8 *, 0x9F) = arg1;
+        M2C_FIELD(arg0, u16 *, 0xA2) = (u16) (M2C_FIELD(arg0, u16 *, 0xA2) | 2);
+    }
+}
+
 s32 fn_802AD590(void *arg0) {
     void *temp_r3;
 
