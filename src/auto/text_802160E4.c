@@ -3302,9 +3302,11 @@ s32 fn_80292EF0(void) {
     return 1;
 }
 
+#pragma dont_inline on
 void fn_80292FDC(void) {
 
 }
+#pragma dont_inline off
 
 void fn_80293250(void) {
     extern void *lbl_8057013C;
