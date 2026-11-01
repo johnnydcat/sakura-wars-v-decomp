@@ -2240,6 +2240,18 @@ void fn_800EC6D4(s32 arg0, s32 arg1) {
     fn_800ED740(arg0, temp_r31, sp8);
 }
 
+void fn_800EC740(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800EC560();
+    M2C_UNK fn_800EC504(s32, s32, s32, void *);
+    M2C_UNK fn_800ED7C0(s32, M2C_UNK, void *);
+    u8 sp8[0xC];
+    M2C_UNK temp_r31;
+
+    temp_r31 = fn_800EC560(arg1);
+    fn_800EC504(arg1, 2, 0, sp8);
+    fn_800ED7C0(arg0, temp_r31, sp8);
+}
+
 void *fn_800EC918(void) {
     extern u8 lbl_803BBC80[720];
 
