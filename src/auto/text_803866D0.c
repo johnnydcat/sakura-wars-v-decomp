@@ -1440,7 +1440,7 @@ void fn_803A219C(s16 *arg0, u32 arg1) {
     }
 }
 
-#pragma optimization_level 3
+#pragma optimize_for_size on
 #pragma dont_inline on
 M2C_UNK fn_803A21D0(void *arg0, s32 arg1) {
  void fn_803A1F94();
@@ -1479,7 +1479,7 @@ f=M2C_FIELD(p,f32 *,0x3C); M2C_FIELD(p,u32 *,0x3C)=__lwbrx(&f,0);
 }
 }
 #pragma dont_inline reset
-#pragma optimization_level reset
+#pragma optimize_for_size reset
 void fn_803A24F4(s32 arg0, u32 arg1) {
     M2C_UNK fn_803A1CFC(s32, s32);
     s32 p;
