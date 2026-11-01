@@ -2100,6 +2100,7 @@ void fn_80043BDC(void *arg0, s32 arg1) {
     }
 }
 
+#pragma dont_inline on
 void fn_80043CA8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80043C04(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
@@ -2109,6 +2110,7 @@ void fn_80043CA8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         fn_80043C04(ptr, arg0, arg1, arg2);
     }
 }
+#pragma dont_inline off
 
 s32 fn_80043D08(void) {
     return 0x15;
