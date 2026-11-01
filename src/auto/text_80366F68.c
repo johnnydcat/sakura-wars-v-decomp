@@ -99,3 +99,7 @@ void fn_80370F10(void) {
 
 }
 
+void fn_80370F14(void) {
+
+}
+
