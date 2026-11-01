@@ -1866,6 +1866,21 @@ s32 fn_80282B8C(void *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
+s32 fn_80282BB0(void *arg0, s32 arg1, s32 *arg2) {
+    s32 fn_80283794(void *, s32, s32 *);
+    s32 fn_8028585C(void *, s32, s32 *);
+    s32 state;
+
+    state = M2C_FIELD(arg0, s32 *, 0x10);
+    if (state < 200) {
+        return fn_80283794(arg0, arg1, arg2);
+    }
+    if (state < 300) {
+        return fn_8028585C(arg0, arg1, arg2);
+    }
+    return 0;
+}
+
 void fn_80286900(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 8) = arg1;
     M2C_FIELD(arg0, s32 *, 0xC) = arg2;
