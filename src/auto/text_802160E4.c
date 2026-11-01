@@ -118,3 +118,7 @@ void fn_80240C08(void) {
 
 }
 
+void fn_80240C0C(void) {
+
+}
+
