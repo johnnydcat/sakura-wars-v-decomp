@@ -1871,6 +1871,14 @@ s32 fn_8004B148(void) {
     return 0x2E;
 }
 
+void fn_8004B49C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8039E3D0(s32, s32, void *);
+
+    if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
+        fn_8039E3D0(arg1, arg1, (char *) arg0 + 0x30);
+    }
+}
+
 s32 fn_8004B5C4(void) {
     return 0x226;
 }
