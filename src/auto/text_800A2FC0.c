@@ -1602,6 +1602,16 @@ void fn_800E6B70(void) {
 
 }
 
+#pragma dont_inline on
+void fn_800E6C08(void) {
+    s32 fn_800C136C(void);
+    s32 fn_800C11BC(void *);
+
+    fn_800C11BC((void *) fn_800C136C());
+}
+#pragma dont_inline off
+
+#pragma dont_inline on
 void fn_800E6C2C(void) {
     M2C_UNK fn_800C136C(void);
     M2C_UNK fn_800C11D4(void);
@@ -1609,6 +1619,7 @@ void fn_800E6C2C(void) {
     fn_800C136C();
     fn_800C11D4();
 }
+#pragma dont_inline off
 
 void fn_800E7464(void) {
 
