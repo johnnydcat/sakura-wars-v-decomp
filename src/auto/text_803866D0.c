@@ -517,9 +517,11 @@ s32 fn_80398648(void) {
     return lbl_80570B90;
 }
 
+#pragma dont_inline on
 void fn_80399D08(void) {
 
 }
+#pragma dont_inline off
 
 M2C_UNK fn_80399ECC(s32 arg0) {
     void fn_80399D94(void);
