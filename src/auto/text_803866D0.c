@@ -346,6 +346,16 @@ void fn_80399D08(void) {
 
 }
 
+void fn_80399F04(void *arg0, s32 arg1, s32 arg2) {
+    void fn_80399D94(void);
+    void fn_80399E34(void);
+    void fn_8038D420(void *, s32, s32);
+
+    fn_80399D94();
+    fn_8038D420(arg0, arg1, arg2);
+    fn_80399E34();
+}
+
 void fn_8039AA14(void) {
 
 }
