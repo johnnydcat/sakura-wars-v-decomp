@@ -996,6 +996,12 @@ void fn_8027A794(s32 *arg0) {
     }
 }
 
+void fn_8027A7A8(s32 *arg0) {
+    if (arg0 != NULL) {
+        *arg0 = 4;
+    }
+}
+
 s32 fn_8027E748(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xA1C);
 }
