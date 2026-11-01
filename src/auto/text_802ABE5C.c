@@ -150,6 +150,15 @@ void *fn_802AFF90(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_802B0110(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810(arg0);
+    }
+    return arg0;
+}
+
 void fn_802B0150(s32 arg0) {
     M2C_UNK fn_802B0C10(s32);
     fn_802B0C10(arg0 + 0x110);
