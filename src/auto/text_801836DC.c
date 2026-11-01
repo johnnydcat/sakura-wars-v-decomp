@@ -1743,6 +1743,26 @@ void fn_801C6608(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x48) = 6;
 }
 
+s32 fn_801C8BE8(void *arg0, s32 arg1) {
+    M2C_UNK fn_80142AF8(s32, s32, s16, s16, M2C_UNK);
+    s32 fn_80145DE0(s32, s16 *, s16 *);
+    M2C_UNK fn_801CAD48(s32, s32, M2C_UNK, M2C_UNK, M2C_UNK);
+    s16 spA;
+    s16 sp8;
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x58);
+    if (temp_r0 == 0) {
+        return 0;
+    }
+    if (fn_80145DE0(temp_r0, &spA, &sp8) == 0) {
+        return 0;
+    }
+    fn_80142AF8(M2C_FIELD(arg0, s32 *, 0x54), arg1, spA, sp8, 0);
+    fn_801CAD48(M2C_FIELD(arg0, s32 *, 0x4C), arg1, 0, 0, 0);
+    return 1;
+}
+
 void fn_801C8D20(s32 arg0) {
     M2C_UNK fn_800EF798(s32);
     fn_800EF798(arg0 - 0x34);
