@@ -280,6 +280,12 @@ M2C_UNK *fn_80336970(void) {
     return *(M2C_UNK **) lbl_80425594;
 }
 
+M2C_UNK *fn_80336980(void) {
+    extern M2C_UNK lbl_804E7418[24];
+
+    return *(M2C_UNK **) lbl_804E7418;
+}
+
 void fn_80336990(void) {
     M2C_UNK fn_80220694();
     fn_80220694();
