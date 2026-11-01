@@ -9,3 +9,7 @@ void fn_8014EDA4(void) {
 
 }
 
+void fn_80153518(void) {
+
+}
+
