@@ -66,3 +66,7 @@ void fn_800E0904(void) {
 
 }
 
+void fn_800E2430(void) {
+
+}
+
