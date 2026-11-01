@@ -6572,7 +6572,7 @@ void fn_80140774(s32 arg0) {
 }
 
 void fn_8014077C(s32 arg0) {
-    M2C_UNK fn_801406F8(s32);
+    M2C_UNK fn_801406F8();
     fn_801406F8(arg0 - 0x34);
 }
 
