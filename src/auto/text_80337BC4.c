@@ -53,6 +53,11 @@ void fn_803427C0(void *arg0) {
     fn_803421E0(M2C_FIELD(arg0, s32 *, 4));
 }
 
+void OSCreateAlarm(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
 void fn_8034B4F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
