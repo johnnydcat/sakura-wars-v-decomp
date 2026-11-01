@@ -52,3 +52,7 @@ void fn_8035DF88(void) {
 
 }
 
+void fn_8035E7B0(void) {
+
+}
+
