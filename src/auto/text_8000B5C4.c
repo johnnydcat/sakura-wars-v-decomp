@@ -2739,6 +2739,7 @@ M2C_UNK fn_80047370(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     return (M2C_UNK) arg0;
 }
 
+#pragma dont_inline on
 void fn_80047414(void *arg0, void *arg1, M2C_UNK arg2) {
     void *ptr;
 
@@ -2747,7 +2748,7 @@ void fn_80047414(void *arg0, void *arg1, M2C_UNK arg2) {
         fn_80047370(ptr, arg0, (M2C_UNK) arg1, arg2);
     }
 }
-
+#pragma dont_inline off
 s32 fn_80047474(void) {
     return 0x1A;
 }
