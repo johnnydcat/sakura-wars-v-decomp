@@ -81,3 +81,7 @@ void fn_802371E4(void) {
 
 }
 
+void fn_802371E8(void) {
+
+}
+
