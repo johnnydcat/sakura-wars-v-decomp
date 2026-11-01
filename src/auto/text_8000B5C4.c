@@ -422,6 +422,10 @@ void fn_80024D44(void *arg0) {
     fn_80372EEC(M2C_FIELD(arg0, s32 *, 0x28));
 }
 
+s32 fn_80024FD8(void) {
+    return 0x7A;
+}
+
 void fn_8002565C(void) {
     M2C_UNK fn_80024E40();
     fn_80024E40();
