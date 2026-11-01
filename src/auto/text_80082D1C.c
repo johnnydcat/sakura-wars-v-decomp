@@ -74,14 +74,9 @@ void fn_80083888(s32 arg0, s32 arg1) {
     }
 }
 
-s32 fn_800838CC(s32 arg0, u32 arg1) {
-    u32 temp_r4;
-    u32 temp_r5;
-
+s32 fn_800838CC(s32 arg0, s32 arg1) {
     if (arg1 <= 0x3FU) {
-        temp_r5 = arg1 >> 0x1FU;
-        temp_r4 = (arg1 << 0x1B) - temp_r5;
-        return (1 << (((temp_r4 << 5) | (temp_r4 >> 0x1BU)) + temp_r5)) & M2C_FIELD(arg0 + (((s32) arg1 / 32) * 4), s32 *, 0x58);
+        return (1 << (arg1 % 32)) & M2C_FIELD(arg0 + (arg1 / 32) * 4, s32 *, 0x58);
     }
     return 0;
 }
