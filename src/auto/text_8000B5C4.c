@@ -5483,6 +5483,16 @@ void fn_8006A6A8(void *arg0) {
     }
 }
 
+void fn_8006A6E8(void *arg0) {
+    void *fn_80081C60(void *, void *);
+    void *ptr;
+
+    ptr = (void *) fn_8001787C(0xA8);
+    if (ptr != NULL) {
+        fn_80081C60(ptr, arg0);
+    }
+}
+
 #pragma dont_inline off
 void fn_8006A728(s32 arg0) {
     M2C_UNK fn_8000EC04(M2C_UNK, s32);
