@@ -31,6 +31,11 @@ s32 fn_801867D0(void *arg0, s32 *arg1) {
     return 0x10;
 }
 
+s32 fn_801867E0(void *arg0, s32 *arg1) {
+    M2C_FIELD(arg0, s32 *, 0x68) = (s32) *arg1;
+    return 0x10;
+}
+
 void fn_801875B4(void) {
     M2C_UNK fn_80186EC0();
     fn_80186EC0();
