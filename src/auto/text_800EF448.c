@@ -6,6 +6,17 @@ extern u8 lbl_803F7BF0[];
 s32 fn_800F0314(void *arg0, s32 arg1);
 s32 fn_800F038C(void *arg0, s32 arg1);
 
+void fn_800EF588(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_800E85D8(void *, s32);
+    void *obj;
+
+    obj = fn_8001787C(0x9C);
+    if (obj != NULL) {
+        fn_800E85D8(obj, arg0);
+    }
+}
+
 void fn_800EF600(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_800EF670();
     void *fn_8001787C(s32);
