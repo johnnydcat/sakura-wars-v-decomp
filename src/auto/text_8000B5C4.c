@@ -35,3 +35,8 @@ void fn_800106AC(void) {
     fn_8037C058();
 }
 
+void fn_800106B0(void) {
+    M2C_UNK fn_80375E78();
+    fn_80375E78();
+}
+
