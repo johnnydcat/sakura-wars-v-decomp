@@ -513,6 +513,11 @@ s32 fn_8023C594(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x394);
 }
 
+s32 fn_8023FB7C(void) {
+    u32 fn_803039D0();
+    return (fn_803039D0() >> 0x1FU) ^ 1;
+}
+
 void fn_8023FBA4(void) {
 
 }
