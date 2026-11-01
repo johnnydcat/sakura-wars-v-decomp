@@ -24,9 +24,9 @@ void fn_801552CC(void *arg0) {
 
 }
 
-void fn_801558AC(s32 arg0) {
-    M2C_UNK fn_80155844(s32);
-    fn_80155844(arg0 - 0x34);
+void fn_801558AC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80155844(s32, s32);
+    fn_80155844(arg0 - 0x34, arg1);
 }
 
 void *fn_8015598C(void *arg0, s32 arg1) {
