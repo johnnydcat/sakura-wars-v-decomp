@@ -331,6 +331,19 @@ void fn_8019EF80(void) {
     fn_80011D78();
 }
 
+void *fn_8019F038(void *arg0, s32 arg1) {
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != NULL) {
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_801A00E8(void) {
     M2C_UNK fn_80360EA0(void);
     M2C_UNK fn_8000FC40(void);
