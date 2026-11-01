@@ -187,7 +187,6 @@ void fn_8029D1B0(s32 arg0) {
     fn_8029D130(arg0 - 0xC0);
 }
 
-#pragma dont_inline on
 void fn_8029D1C0(s32 arg0) {
     void fn_8029D120();
     fn_8029D120(arg0 - 0xC0);
