@@ -1921,6 +1921,12 @@ void fn_800415C4(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
     M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) + farg2);
 }
 
+void fn_800415EC(s32 arg0) {
+    void fn_803A1100(s32, s32);
+
+    fn_803A1100(arg0, arg0);
+}
+
 s32 fn_800417C0(void) {
     return 0x3C;
 }
