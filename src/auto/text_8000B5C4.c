@@ -853,6 +853,17 @@ s32 fn_80022D84(void *arg0) {
     return ((u32) *M2C_FIELD(arg0, u32 **, 0xC) >> 1U) & 1;
 }
 
+f32 fn_80022D94(void *arg0) {
+    extern f32 lbl_80570FC8;
+    f32 var_f1;
+
+    var_f1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), f32 *, 0xC);
+    if (var_f1 < lbl_80570FC8) {
+        var_f1 = lbl_80570FC8;
+    }
+    return M2C_FIELD(arg0, f32 *, 0x18) - var_f1;
+}
+
 void fn_80022E1C(void *arg0) {
     void *temp_r3;
 
