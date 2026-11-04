@@ -154,6 +154,18 @@ void fn_800737B8(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+void fn_80073830(void *arg0) {
+    f32 step;
+    s32 i;
+
+    if (M2C_FIELD(arg0, s32 *, 8) > 0) {
+        step = (M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg0, f32 *, 0)) / (f32) M2C_FIELD(arg0, s32 *, 8);
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 8); i++) {
+            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x10)[i], f32 *, 4) = step * (f32) i + M2C_FIELD(arg0, f32 *, 0);
+        }
+    }
+}
+
 void fn_80073DD0(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
