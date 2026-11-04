@@ -853,6 +853,18 @@ void *fn_800A6CB0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_800A6FDC(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
+        ((VTask *) arg0)->v05();
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
+        return 0;
+    }
+    return 1;
+}
+#pragma cplusplus reset
+
 void *fn_800A736C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D95C(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -3881,6 +3893,24 @@ void fn_800BB80C(void *arg0, void *arg1) {
     M2C_FIELD(arg1, u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0x4A);
 }
 
+void fn_800BB828(void *arg0, void *arg1) {
+    typedef struct Entry {
+        u8 a;
+        u8 b;
+    } Entry;
+    s32 i;
+
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x1C); i++) {
+        M2C_FIELD(arg1, Entry **, 0)[i].a = 0;
+        M2C_FIELD(arg1, Entry **, 0)[i].b = 0xFF;
+    }
+    fn_800BB80C(arg0, arg1);
+    M2C_FIELD(arg1, s16 *, 0xE) = 0;
+    M2C_FIELD(arg1, s16 *, 0x10) = 0;
+    M2C_FIELD(arg1, s16 *, 0x12) = 0;
+    M2C_FIELD(arg1, s16 *, 0x14) = 0;
+}
+
 void fn_800BBAA4(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x4C) = farg0;
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x18)), f32 *, 4) = farg0;
@@ -4013,6 +4043,35 @@ void fn_800BC1CC(void *arg0, void *arg1) {
         M2C_FIELD(arg0, void **, 0x110) = arg1;
     }
     M2C_FIELD(arg1, void **, 0x68) = arg0;
+}
+
+void fn_800BC238(void *arg0, void *arg1) {
+    typedef struct Node {
+        u8 pad[0x60];
+        struct Node *prev;
+        struct Node *next;
+        s32 unk68;
+    } Node;
+    Node *node = arg1;
+    Node *next;
+
+    if (M2C_FIELD(arg0, Node **, 0x110) == node) {
+        next = node->next;
+        M2C_FIELD(arg0, Node **, 0x110) = next;
+        if (next != NULL) {
+            next->prev = NULL;
+        }
+    } else {
+        if (node->prev != NULL) {
+            node->prev->next = node->next;
+        }
+        if (node->next != NULL) {
+            node->next->prev = node->prev;
+        }
+    }
+    node->next = NULL;
+    node->prev = NULL;
+    node->unk68 = 0;
 }
 
 M2C_UNK fn_800BC65C(s32 arg0, s32 arg1, s32 arg2) {
@@ -7621,7 +7680,7 @@ void *fn_800DCA10(void *arg0, s32 arg1) {
     extern const f32 lbl_8057211C;
     void *temp_r3;
     void *var_r5;
-    s32 flags;
+    u32 flags;
 
     fn_800177E8(arg0, arg1);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803ED8C0;
@@ -7632,14 +7691,15 @@ void *fn_800DCA10(void *arg0, s32 arg1) {
     if (temp_r3 != NULL) {
         var_r5 = fn_8001480C(temp_r3, 0);
     }
-    flags = 0;
     M2C_FIELD(arg0, void **, 0x3C) = var_r5;
-    M2C_FIELD(arg0, s32 *, 0x40) = flags;
-    M2C_FIELD(arg0, s32 *, 0x44) = flags;
-    M2C_FIELD(arg0, s32 *, 0x48) = flags;
+    flags = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(var_r5, f32 *, 0x30) = lbl_80572118;
     M2C_FIELD(var_r5, f32 *, 0x34) = lbl_8057211C;
-    M2C_FIELD(arg0, s32 *, 4) = flags | 0x80000000;
+    flags |= 0x80000000;
+    M2C_FIELD(arg0, u32 *, 4) = flags;
     return arg0;
 }
 
