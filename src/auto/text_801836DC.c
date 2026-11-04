@@ -2229,6 +2229,36 @@ void fn_801A030C(void) {
     fn_8000FC40();
 }
 
+void fn_801A0330(void *arg0) {
+    s32 fn_8000F1B8();
+    M2C_UNK fn_8000FB90(M2C_UNK);
+    M2C_UNK fn_8000FC28();
+    M2C_UNK fn_80360E18(M2C_UNK);
+    M2C_UNK fn_80360E3C();
+    M2C_UNK fn_80363004(s32);
+    M2C_UNK fn_8039F0F0(const char *, ...);
+    extern const char lbl_803C2A58[];
+    extern s32 lbl_805709A0;
+    extern const f32 lbl_8057353C;
+    extern const f32 lbl_80573540;
+    u32 temp_r0;
+
+    fn_8000FC28();
+    fn_8000FB90(1);
+    fn_80363004(lbl_805709A0);
+    fn_80360E3C();
+    fn_80360E18(0xC);
+    if ((fn_8000F1B8() != 0) && (M2C_FIELD(arg0, s32 *, 0x48) != 0)) {
+        temp_r0 = M2C_FIELD(arg0, u32 *, 0x4C) + 1;
+        M2C_FIELD(arg0, u32 *, 0x4C) = temp_r0;
+        if (temp_r0 < 0x1E) {
+            fn_8039F0F0(lbl_803C2A58 + 0x2E, lbl_8057353C, lbl_80573540);
+        } else if (temp_r0 > 0x3C) {
+            M2C_FIELD(arg0, u32 *, 0x4C) = 0;
+        }
+    }
+}
+
 void fn_801A03D4(void) {
     M2C_UNK fn_8000FC40();
     M2C_UNK fn_80360EA0();
@@ -4112,9 +4142,9 @@ void fn_801CDAA4(void *arg0, s32 *arg1) {
     s32 temp_r30;
 
     fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x55, &sp10, &spC, &sp8);
-    temp_r30 = fn_80381544(lbl_80573924 * sp8);
-    temp_r31 = fn_80381544(lbl_80573924 * spC);
-    arg1[0] = fn_80381544(lbl_80573924 * sp10);
+    temp_r30 = fn_80381544(sp8 * lbl_80573924);
+    temp_r31 = fn_80381544(spC * lbl_80573924);
+    arg1[0] = fn_80381544(sp10 * lbl_80573924);
     arg1[1] = temp_r31;
     arg1[2] = temp_r30;
 }
@@ -4244,6 +4274,25 @@ void *fn_801CE4B4(void *arg0, u32 arg1) {
     p = M2C_FIELD(arg0, void **, 0x34);
     while (p != NULL) {
         if (M2C_FIELD(p, u32 *, 0) == arg1) {
+            return p;
+        }
+        p = M2C_FIELD(p, void **, 0x158);
+    }
+    return NULL;
+}
+
+void *fn_801CE4DC(void *arg0, s32 arg1) {
+    void *fn_8007F8AC(void *, s32);
+    void *fn_80095D1C(M2C_UNK);
+    void *id;
+    void *p;
+    void *temp_r3;
+
+    id = fn_80095D1C(0x105);
+    p = M2C_FIELD(arg0, void **, 0x34);
+    while (p != NULL) {
+        temp_r3 = fn_8007F8AC(id, M2C_FIELD(p, s32 *, 0));
+        if (temp_r3 != NULL && arg1 == M2C_FIELD(temp_r3, s32 *, 0x94)) {
             return p;
         }
         p = M2C_FIELD(p, void **, 0x158);
