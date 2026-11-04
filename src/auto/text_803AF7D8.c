@@ -446,6 +446,29 @@ void *fn_803B14DC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_803B1770(void *arg0) {
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    s32 fn_803B1D20(void *, void **);
+    extern u8 lbl_803DBFA8[];
+    void *p;
+    void *next;
+
+    p = M2C_FIELD(arg0, void **, 4);
+    while (p != NULL) {
+        if (fn_803B1D20(arg0, p) != 0) {
+            fn_80379EB8((const char *) lbl_803DBFA8 + 0x22);
+            return 0;
+        }
+        if (M2C_FIELD(arg0, void **, 4) == p) {
+            M2C_FIELD(arg0, void **, 4) = M2C_FIELD(p, void **, 0x14);
+        }
+        next = M2C_FIELD(p, void **, 0x14);
+        fn_8037D0E8(p, 0);
+        p = next;
+    }
+    return 1;
+}
+
 s32 fn_803B1814(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     s32 fn_803B1D98(void *, void *);
