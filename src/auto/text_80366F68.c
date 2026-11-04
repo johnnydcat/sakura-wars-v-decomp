@@ -1676,12 +1676,16 @@ void fn_8036EEEC(s32 arg0, s32 arg1, s32 arg2, f32 *arg3) {
     M2C_UNK fn_8036ED9C(s32, s32, s32, f32 *, f32 *);
     extern const f32 lbl_8057572C;
     extern const f32 lbl_8057573C;
-    f32 sp8;
     f32 spC;
+    f32 sp8;
+    f32 x;
+    f32 y;
 
     fn_8036ED9C(arg0, arg1, arg2, &spC, &sp8);
-    arg3[0] = spC;
-    arg3[1] = sp8;
+    y = sp8;
+    x = spC;
+    arg3[0] = x;
+    arg3[1] = y;
     arg3[2] = lbl_8057572C;
     arg3[3] = lbl_8057573C;
 }
@@ -2784,11 +2788,27 @@ void fn_803760F8(void) {
 
 void fn_8037638C(void *arg0) {
     M2C_UNK fn_80229C04(s32, s32, s32, s32);
+    typedef struct {
+        u32 pad0;
+        u32 active : 1;
+        u32 failed : 1;
+        u32 done : 1;
+        u32 : 29;
+        u8 pad8[0x18];
+        s32 unk20;
+        s32 unk24;
+        s32 unk28;
+        s32 unk2C;
+        s32 unk30;
+    } Req;
+    Req *req = arg0;
 
-    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20000000)) {
-        M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) | 0x80000000) & ~0x40000000;
-        fn_80229C04(M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0x20), 0, M2C_FIELD(arg0, s32 *, 0x30));
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
+        return;
     }
+    req->active = 1;
+    req->failed = 0;
+    fn_80229C04(req->unk28, req->unk20, 0, req->unk30);
 }
 
 s32 fn_803763C0(void *arg0) {
