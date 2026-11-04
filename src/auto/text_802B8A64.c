@@ -1545,7 +1545,7 @@ void fn_80309440(s32 arg0) {
     void (*cb)(s32, s32) = lbl_80570540[0];
 
     if (cb != NULL) {
-        cb(2 - (arg0 == 0), 0);
+        cb((arg0 == 0) ? 1 : 2, 0);
     }
 }
 
@@ -1713,11 +1713,9 @@ void EXIIntrruptHandler(s32 arg0, void *arg1) {
     u8 context[0x2C8];
     s32 chan;
     void (*callback)(s32, void *);
-    u8 *reg;
 
     chan = (arg0 - 9) / 3;
-    reg = (u8 *) 0xCD000000 + chan * 0x14;
-    M2C_FIELD(reg, volatile u32 *, 0x6800) = (M2C_FIELD(reg, volatile u32 *, 0x6800) & 0x7F5) | 2;
+    ((volatile u32 *) 0xCD006800)[chan * 5] = (((volatile u32 *) 0xCD006800)[chan * 5] & 0x7F5) | 2;
     callback = *(void (**)(s32, void *)) (Ecb_804E6320 + (chan << 6));
     if (callback != NULL) {
         OSClearContext(context);
@@ -2664,16 +2662,17 @@ M2C_UNK fn_80316380(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_
 
 M2C_UNK fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
     extern void *__GXData;
-    void *gx = __GXData;
+    void *gx;
     u32 reg;
 
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    gx = __GXData;
     reg = 0xF3000000;
     reg = __rlwimi(reg, arg1, 0, 24, 31);
     reg = __rlwimi(reg, arg4, 8, 16, 23);
     reg = __rlwimi(reg, arg0, 16, 13, 15);
     reg = __rlwimi(reg, arg3, 19, 10, 12);
     reg = __rlwimi(reg, arg2, 22, 8, 9);
-    *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
@@ -2801,12 +2800,12 @@ void fn_80316E10(s32 arg0, s32 arg1) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_80313B40(void);
-    const void *gx = __GXData;
+    void *gx = *(void *const *)&__GXData;
 
-    if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
+    if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
-    if (M2C_FIELD(gx, const s32 *, 0) == 0) {
+    if (M2C_FIELD(gx, s32 *, 0) == 0) {
         fn_80313B40();
     }
     *(volatile u8 *)0xCC008000 = 0x40;
@@ -3065,16 +3064,16 @@ void fn_803172F0(s32 arg0) {
 
     if (arg0 < 5) {
         *(volatile u8 *) 0xCC008000 = 8;
-        *(volatile u8 *) 0xCC008000 = 0x30;
         gx = __GXData;
+        *(volatile u8 *) 0xCC008000 = 0x30;
         *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x80);
         *(volatile u8 *) 0xCC008000 = 0x10;
         *(volatile u32 *) 0xCC008000 = 0x1018;
         *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x80);
     } else {
         *(volatile u8 *) 0xCC008000 = 8;
-        *(volatile u8 *) 0xCC008000 = 0x40;
         gx = __GXData;
+        *(volatile u8 *) 0xCC008000 = 0x40;
         *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x84);
         *(volatile u8 *) 0xCC008000 = 0x10;
         *(volatile u32 *) 0xCC008000 = 0x1019;
