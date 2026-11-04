@@ -2790,6 +2790,19 @@ void fn_800FB960(void *arg0) {
     M2C_FIELD(temp_r3, s32 *, 0xB0) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xB0) | 0x08000000);
 }
 
+void fn_800FB99C(void *arg0, s32 arg1) {
+    extern M2C_UNK lbl_8056FFBC;
+    void *temp_r3;
+
+    if (arg1 == 0x2C) {
+        temp_r3 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
+        M2C_FIELD(temp_r3, s32 *, 0xEC) = 0;
+        M2C_FIELD(temp_r3, s32 *, 0xA4) |= 0x02000000;
+        M2C_FIELD(temp_r3, s32 *, 0xB0) |= 0x40;
+    }
+}
+#pragma pop
+
 #pragma dont_inline on
 s32 fn_800FB9D0(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
