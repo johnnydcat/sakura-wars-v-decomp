@@ -275,8 +275,6 @@ void *fn_80201D34(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void fn_80201F28(void *arg0) {
-    M2C_UNK fn_80094348(s32, s32);
-    s32 fn_80095D1C(s32);
     extern const u16 lbl_80574830[];
     u32 i;
     const u16 *p;
