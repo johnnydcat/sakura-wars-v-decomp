@@ -311,6 +311,19 @@ void fn_8015AF6C(void *arg0) {
     }
 }
 
+static inline void postFade(void *obj, f32 target, f32 b, f32 c) {
+    M2C_UNK fn_8037EDD0();
+    s32 buf[6];
+
+    M2C_FIELD(buf, f32 *, 0x10) = M2C_FIELD(obj, f32 *, 0xA0);
+    M2C_FIELD(buf, f32 *, 0x4) = b;
+    buf[0] = 1;
+    M2C_FIELD(buf, f32 *, 0x14) = target;
+    M2C_FIELD(buf, f32 *, 0x8) = c;
+    M2C_FIELD(buf, f32 *, 0xC) = b;
+    fn_8037EDD0((u8 *) obj + 0x184, buf, 0x18);
+}
+
 M2C_UNK fn_8015AFBC(void *arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0();
     void fn_8015B62C(void *, f32);
@@ -807,18 +820,18 @@ void fn_8015CEE0(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma dont_inline off
-void fn_8015CF24(void *arg0) {
-    s32 fn_800B8BF4(void *, s32);
-    M2C_UNK fn_8039759C(void *, s32);
-    M2C_UNK fn_8039E2A8(void *, void *, void *);
-    extern const f32 lbl_805730C8;
+#pragma cplusplus on
+extern "C" s32 fn_800B8BF4(void *, s32);
+extern "C" M2C_UNK fn_8039759C(void *, s32);
+extern "C" M2C_UNK fn_8039E2A8(void *, void *, void *);
+extern "C" void fn_8015CF24(void *arg0) {
     u8 mtx[0x30];
-    void *obj;
+    Model *obj;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x40000000)) {
-        obj = M2C_FIELD(arg0, void **, 0x58);
+        obj = M2C_FIELD(arg0, Model **, 0x58);
         if (obj != NULL) {
-            (*(void (***)(void *))((u8 *) obj + 0x10))[6](obj);
+            obj->update();
             fn_8039759C(mtx, fn_800B8BF4(M2C_FIELD(arg0, void **, 0x58), M2C_FIELD(arg0, s32 *, 0x5C)));
             fn_8039E2A8((u8 *) arg0 + 0x20, (u8 *) obj + 0x44, mtx);
             if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x60)) {
@@ -830,6 +843,7 @@ void fn_8015CF24(void *arg0) {
         }
     }
 }
+#pragma cplusplus off
 #pragma pop
 void fn_8015D018(void *arg0, u32 arg1) {
     void *fn_8000D7B8(s32);
