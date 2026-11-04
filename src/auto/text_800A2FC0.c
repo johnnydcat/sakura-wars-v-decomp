@@ -4162,7 +4162,8 @@ u16 fn_800B97C4(void *arg0, u16 *arg1) {
 
     hash = 0;
     for (i = 0; i < 0xE; i++) {
-        hash = (*arg1 + hash * 17) & 0xFFFF;
+        hash = hash + (hash << 4);
+        hash = (hash + *arg1) & 0xFFFF;
         arg1++;
     }
     return hash;
@@ -4900,6 +4901,25 @@ void fn_800BE000(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x14) != 0 && M2C_FIELD(arg0, s32 *, 0x40) != 0) {
         fn_803629CC(M2C_FIELD(arg0, s32 *, 0x14), (u8 *) arg0 + 0x3C);
     }
+}
+
+void *fn_800BE474(void *arg0, u32 arg1) {
+    u32 x;
+    u32 *p;
+    u32 off;
+
+    x = M2C_FIELD(arg0, u32 *, 0x10);
+    if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
+        return NULL;
+    }
+    x = M2C_FIELD(arg0, u32 *, 0x14);
+    p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
+    x = p[arg1];
+    off = (x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24);
+    if (off != 0) {
+        return (u8 *) arg0 + off;
+    }
+    return NULL;
 }
 
 u32 fn_800BE4E4(void *arg0, u32 arg1) {
@@ -6402,6 +6422,7 @@ extern "C" void fn_800CBA58(void *arg0) {
         M2C_FIELD(arg0, VMotion **, 0x54)->v06(i + 0x15);
     }
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800CC594(void *arg0) {
