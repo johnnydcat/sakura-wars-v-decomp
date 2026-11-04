@@ -14,6 +14,11 @@ struct VChild {
     virtual void v01(s32 arg);
     virtual void v02();
 };
+struct DelObjC {
+    u8 pad[0xC];
+    virtual ~DelObjC();
+};
+extern "C" M2C_UNK fn_800C3308(s32, s32);
 #pragma cplusplus reset
 
 typedef struct Elem14 {
