@@ -4259,6 +4259,21 @@ void fn_800415EC(s32 arg0) {
     fn_803A1100(arg0, arg0);
 }
 
+s32 fn_80041670(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_8039E1C8(s32);
+    s32 temp_r0;
+
+    if (arg2 == arg1) {
+        return arg2;
+    }
+    if (arg2 < arg1) {
+        temp_r0 = arg1;
+        arg1 = arg2;
+        arg2 = temp_r0;
+    }
+    return arg1 + fn_8039E1C8(arg2 - arg1);
+}
+
 #pragma dont_inline on
 M2C_UNK fn_800416C4(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
