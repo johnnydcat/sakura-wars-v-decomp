@@ -43,6 +43,12 @@ void *fn_8009802C(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus on
+void fn_8009857C(void *arg0, void *arg1) {
+    M2C_FIELD(arg0, Obj **, 0x1C)->set(M2C_FIELD(arg1, s32 *, 8));
+}
+#pragma cplusplus reset
+
 s32 fn_80098594(void *arg0) {
     void *temp_r3;
 
