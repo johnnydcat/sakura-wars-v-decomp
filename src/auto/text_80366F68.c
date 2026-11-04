@@ -2810,17 +2810,15 @@ s32 fn_8036E2B0(void) {
     extern s32 lbl_805709F8;
     extern s32 lbl_805709FC;
     extern s32 lbl_80570A00;
+    s32 mgr;
     s32 ctx;
     void *obj;
-    s32 mgr;
 
     mgr = lbl_805709A0;
-    obj = fn_80362AA4(mgr, 7, 2);
-    if (obj == NULL) {
+    if ((obj = fn_80362AA4(mgr, 7, 2)) == NULL) {
         return 0;
     }
-    ctx = fn_80372F34(0x18);
-    if (ctx == 0) {
+    if ((ctx = fn_80372F34(0x18)) == 0) {
         M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = NULL;
         M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = 0;
         return 0;
@@ -6122,6 +6120,25 @@ M2C_UNK fn_80379D08(void *fmt, ...) {
     char buf[0x200];
 
     if (lbl_80510670[2] >= 3) {
+        __builtin_va_info(&ap);
+        fn_8021AC84(buf, fmt, ap);
+        fn_80379BA0((s32) buf);
+        fn_80379BA0((s32) (lbl_803DA0B8 + 0xD));
+    }
+}
+
+M2C_UNK fn_80379DBC(void *fmt, ...) {
+    M2C_UNK fn_8021AC84(char *, void *, va_list);
+    M2C_UNK sprintf(char *, const char *, ...);
+    s32 strlen(s32);
+    extern s32 lbl_80510670[];
+    extern const char lbl_803DA0B8[];
+    va_list ap;
+    char buf[0x200];
+
+    if (lbl_80510670[2] >= 1) {
+        sprintf(buf, lbl_803DA0B8 + 0xF, 0);
+        fn_80379BA0((s32) (buf + strlen((s32) buf) - 9));
         __builtin_va_info(&ap);
         fn_8021AC84(buf, fmt, ap);
         fn_80379BA0((s32) buf);
