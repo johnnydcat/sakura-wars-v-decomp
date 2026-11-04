@@ -5598,21 +5598,19 @@ s32 fn_80280E78(void *arg0) {
 
     p = (u8 *) arg0 + 0x2638;
     zero = 0;
-    q = p + 4;
-    i = 0;
     M2C_FIELD(arg0, void **, 0x2200) = p;
     temp_r27 = M2C_FIELD(arg0, s32 *, 0x2208);
     M2C_FIELD(arg0, s32 *, 0x2638) = zero;
-    do {
+    q = p + 4;
+    for (i = 0; i < 3; i++) {
         M2C_FIELD(p, s32 *, 4) = zero;
         M2C_FIELD(p, s32 *, 8) = zero;
         M2C_FIELD(p, s32 *, 0xC) = zero;
         M2C_FIELD(p, s32 *, 0x10) = zero;
         fn_802702E0(arg0, temp_r27, i, q);
-        i++;
-        q += 0x10;
         p += 0x10;
-    } while (i < 3);
+        q += 0x10;
+    }
     return 0;
 }
 #pragma use_lmw_stmw reset
@@ -6502,7 +6500,7 @@ s32 fn_802868B4(void) {
 
     return lbl_8048A030 <= 1;
 }
-
+#pragma pop
 u64 fn_802868E4(void) {
     extern u64 lbl_8048A030;
 
@@ -6524,6 +6522,27 @@ void fn_80286900(void *arg0, s32 arg1, s32 arg2) {
 
 void fn_8028690C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+}
+
+void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
+    void fn_80287F10(void *, s32, s32);
+    extern const u8 lbl_803D2210[16];
+    s32 sp10[2];
+    s32 sp8[2];
+    void *temp_r31;
+
+    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
+    temp_r31 = M2C_FIELD(arg0, void **, 0x24);
+    sp10[0] = arg1;
+    sp10[1] = arg2;
+    if (fn_80244A28(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
+        fn_80287F10(temp_r31, 0, 0);
+    } else {
+        fn_80287F10(temp_r31, sp8[0], sp8[1]);
+    }
+    M2C_FIELD(arg0, s32 *, 0x14) = 1;
 }
 
 void fn_802869A4(void *arg0, s32 *arg1, s32 *arg2) {
@@ -6604,6 +6623,33 @@ void fn_8028790C(void *arg0, s32 arg1) {
     extern u8 lbl_8048A048[];
     M2C_FIELD(lbl_8048A048, void **, 8) = arg0;
     M2C_FIELD(lbl_8048A048, s32 *, 0xC) = arg1;
+}
+
+void fn_80287B1C(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    s32 temp_r6;
+    s32 temp_r5;
+    s32 temp_r4;
+
+    memset(arg0, 0, 0xA0);
+    temp_r6 = (arg1 + 0x1F) & 0xFFFFFFE0;
+    temp_r5 = temp_r6 + 0x400;
+    temp_r4 = temp_r5 + 0x400;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 1;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = temp_r6;
+    M2C_FIELD(arg0, s32 *, 0x3C) = temp_r5;
+    M2C_FIELD(arg0, s32 *, 0x40) = temp_r4;
+    M2C_FIELD(arg0, s32 *, 0x44) = temp_r4 + 0x400;
+    M2C_FIELD(arg0, s32 *, 0x50) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x54) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x58) = -1;
+    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 1;
 }
 
 s32 fn_80287C20(s32 arg0, s32 arg1, s32 arg2) {
