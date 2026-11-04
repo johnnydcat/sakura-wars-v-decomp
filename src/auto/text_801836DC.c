@@ -1921,10 +1921,9 @@ extern "C" void fn_8019A814(void *arg0) {
 
 #pragma push
 #pragma auto_inline off
-void fn_8019A9DC(void *arg0, s32 arg1) {
+extern "C" void fn_8019A9DC(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
-    M2C_UNK fn_8019AA40(void *, s32);
     void *temp;
     void *entry;
 
