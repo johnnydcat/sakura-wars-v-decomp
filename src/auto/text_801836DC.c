@@ -5,6 +5,11 @@ M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
 M2C_UNK fn_801B43D8(void *, s32);
 
+static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    fn_801B3A84((s32) arg0, arg1);
+}
+
 #pragma cplusplus on
 struct ActorVt {
     u8 pad[0x10];
