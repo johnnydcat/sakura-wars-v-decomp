@@ -1981,6 +1981,31 @@ extern "C" s32 fn_8037C364(void *arg0) {
     }
     return 0;
 }
+
+s32 fn_8037C3D0(s32 arg0, s32 arg1) {
+    void fn_8037D0E8(s32, s32);
+    void *fn_8037CF7C(s32, s32);
+    s32 strlen(s32);
+    M2C_UNK strcpy(void *, s32);
+    s32 str;
+
+    str = M2C_FIELD(arg0, s32 *, 0x24);
+    if (str != 0) {
+        fn_8037D0E8(str, 0);
+        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    }
+    if (arg1 != 0) {
+        void *buf = fn_8037CF7C(strlen(arg1) + 1, 0);
+
+        M2C_FIELD(arg0, void **, 0x24) = buf;
+        if (buf == NULL) {
+            return 0;
+        }
+        strcpy(buf, arg1);
+    }
+    return 1;
+}
+
 #pragma cplusplus reset
 
 void fn_8037C460(void *arg0, void *arg1) {
