@@ -19,6 +19,12 @@ struct Obj : ObjBase {
     virtual void slot10();
     virtual void destroy();
 };
+struct DelObj : ObjBase {
+    virtual ~DelObj();
+};
+extern "C" void *fn_8009807C(void *arg0, s32 arg1);
+extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" M2C_UNK fn_8009695C(void *, M2C_UNK);
 extern "C" void fn_8009857C(void *arg0, void *arg1);
 extern "C" void *fn_80098654(void *arg0, s32 arg1);
 extern "C" M2C_UNK fn_800960FC(void *, M2C_UNK);
