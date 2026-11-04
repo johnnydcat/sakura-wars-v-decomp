@@ -720,6 +720,18 @@ extern "C" void fn_80186504(void *arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_801865A8(void *arg0, u32 arg1, s32 arg2) {
+    ClipObj *obj;
+
+    if (arg1 >= M2C_FIELD(arg0, u32 *, 0x5C) || (obj = M2C_FIELD(arg0, ClipObj ***, 0x54)[arg1]) == NULL) {
+        return 0;
+    }
+    obj->v03(arg2, 1);
+    return 1;
+}
+#pragma cplusplus reset
+
 s32 fn_80186608(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     s32 *temp_r6;
@@ -6525,6 +6537,33 @@ void fn_801BD164(void *arg0) {
 void fn_801BD21C(s32 arg0) {
     M2C_UNK fn_800EF6C0(s32);
     fn_800EF6C0(arg0 - 0x34);
+}
+
+s32 fn_801BD224(void *arg0) {
+    s32 fn_800116AC();
+    void *fn_8001787C(s32);
+    void *fn_801CC8E8(void *, void *, const char *, s32);
+    void fn_801CCE20(void *, s32, s32);
+    s32 fn_801CD344(s32, s32);
+    extern const char lbl_803C3618[];
+    s32 temp_r31;
+    void *var_r3;
+
+    if (M2C_FIELD(arg0, s32 *, 0xB4) & 0x10) {
+        return 1;
+    }
+    M2C_FIELD(arg0, s32 *, 0xB4) |= 0x10;
+    temp_r31 = fn_801CD344(M2C_FIELD(arg0, s32 *, 0x21C), 4);
+    var_r3 = fn_8001787C(0x58);
+    if (var_r3 != NULL) {
+        var_r3 = fn_801CC8E8(var_r3, arg0, lbl_803C3618, temp_r31);
+    }
+    M2C_FIELD(arg0, void **, 0x4BC) = var_r3;
+    if (var_r3 == NULL) {
+        return 0;
+    }
+    fn_801CCE20(M2C_FIELD(arg0, void **, 0x4BC), fn_800116AC(), 0);
+    return 1;
 }
 
 s32 fn_801BD37C(void *arg0) {
