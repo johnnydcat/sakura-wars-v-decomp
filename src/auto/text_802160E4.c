@@ -5346,6 +5346,15 @@ s32 fn_802707F8(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x74)), s32 *, 0x13EC);
 }
 
+void fn_802708D4(void *arg0, s32 arg1, s32 arg2) {
+    u8 *entry = (u8 *) arg0 + arg1 * 0x74;
+    s32 value = M2C_FIELD(entry, s32 *, 0x13EC);
+
+    if (value >= 0) {
+        M2C_FIELD(entry, s32 *, 0x13EC) = value + arg2;
+    }
+}
+
 void fn_80270988(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 != 8) {
         M2C_FIELD((arg0 + (arg1 * 0x74)), s32 *, 0x13C0) = arg2;
