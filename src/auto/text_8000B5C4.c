@@ -3073,40 +3073,34 @@ void *fn_8001480C(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_80014AC0(void *arg0, s32 arg1) {
-    typedef struct {
-        u8 pad[0x210];
-        void *prev;
-        void *next;
-    } Node;
+ListNode214 *fn_80014AC0(ListNode214 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void fn_80014B64();
     M2C_UNK fn_8037F1A8(void *, s32);
     extern u8 lbl_803DFCB0[];
-    extern void *lbl_8056FD08;
-    Node *node = arg0;
-    Node *temp_r4;
-    Node *temp_r5;
+    extern ListNode214 *lbl_8056FD08;
+    ListNode214 *temp_r4;
+    ListNode214 *temp_r5;
 
-    if (node != NULL) {
-        temp_r5 = node->prev;
-        M2C_FIELD(node, u8 **, 0x10) = lbl_803DFCB0;
+    if (arg0 != NULL) {
+        temp_r5 = arg0->prev;
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFCB0;
         if (temp_r5 == NULL) {
-            lbl_8056FD08 = node->next;
+            lbl_8056FD08 = arg0->next;
         } else {
-            temp_r5->next = node->next;
+            temp_r5->next = arg0->next;
         }
-        temp_r4 = node->next;
+        temp_r4 = arg0->next;
         if (temp_r4 != NULL) {
-            temp_r4->prev = node->prev;
+            temp_r4->prev = arg0->prev;
         }
-        fn_80014B64(node);
-        fn_8037F1A8(node, 0);
+        fn_80014B64(arg0);
+        fn_8037F1A8(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(node);
+            fn_8000D810(arg0);
         }
     }
-    return node;
+    return arg0;
 }
 
 void fn_80014B64(void) {
