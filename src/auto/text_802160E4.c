@@ -125,12 +125,13 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
     return 1;
 }
 
+#pragma use_lmw_stmw on
 u32 fn_802183B0(u16 *dst, s8 *src, u32 n) {
     extern u8 lbl_8040B970[72];
     u32 strlen(s8 *);
-    s32 len;
-    s32 result;
     u32 i;
+    s32 result;
+    s32 len;
 
     len = strlen(src);
     if (dst != NULL) {
