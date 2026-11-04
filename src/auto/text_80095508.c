@@ -75,10 +75,12 @@ void fn_80095CC8(void *arg0) {
     }
 }
 
-s32 fn_80095D08(void) {
+void *fn_80095D08(void) {
     extern s32 lbl_8056FE20;
-    s32 v = lbl_8056FE20;
-    return v != 0 ? v : 0;
+    if ((void *) lbl_8056FE20 == NULL) {
+        return NULL;
+    }
+    return (void *) lbl_8056FE20;
 }
 
 s32 fn_80095D1C(s32 arg0) {
