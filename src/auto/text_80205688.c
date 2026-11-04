@@ -47,7 +47,7 @@ s32 fn_80206450(void) {
     if (M2C_FIELD(a, s32 *, 4) & 0x1000) {
         return 0;
     }
-    return getFlag200(b) == 0;
+    return !(M2C_FIELD(b, s32 *, 4) & 0x200);
 }
 
 void fn_80206C74(void *arg0) {
