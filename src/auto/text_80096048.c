@@ -77,7 +77,7 @@ extern "C" s32 fn_80096DC8(void *, s32, s32 *, s32 *);
 extern "C" void fn_800973F4(void *, s32);
 extern "C" void fn_800974A4(void *);
 extern "C" void fn_8037EDD0(void *, void *, s32);
-extern "C" Tmp753C fn_8009753C(void *, s32);
+extern "C" void fn_8009753C(void *, s32);
 extern "C" void fn_80096344(void *arg0, s32 arg1);
 extern "C" void fn_800963D8(void *arg0);
 extern "C" void *fn_8000D760(s32);
