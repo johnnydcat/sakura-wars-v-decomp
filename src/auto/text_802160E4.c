@@ -5629,6 +5629,23 @@ void fn_802426B8(void) {
     fn_80244D04(lbl_803CDD58);
 }
 
+void fn_802426C4(void) {
+    void fn_80244C38(void);
+    M2C_UNK fn_80244C90();
+    M2C_UNK fn_80244CD8();
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_8045BA18[];
+    extern u8 lbl_8045BA20[];
+
+    fn_80244C38();
+    fn_80244C90();
+    if (lbl_8045BA18[0] == 0) {
+        memset(lbl_8045BA20, 0, 0x4800);
+    }
+    lbl_8045BA18[0]++;
+    fn_80244CD8();
+}
+
 s32 fn_80242770(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
