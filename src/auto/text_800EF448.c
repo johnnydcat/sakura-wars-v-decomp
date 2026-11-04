@@ -8979,10 +8979,12 @@ s32 fn_8011488C(void *arg0, void *arg1) {
     return 4;
 }
 
+#pragma push
 #pragma auto_inline off
 void fn_80114900(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4CC) = arg1;
 }
+#pragma pop
 
 void *fn_80114B64(void *arg0) {
     M2C_UNK fn_80192BB8();
