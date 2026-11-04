@@ -3607,6 +3607,16 @@ void *fn_801A0684(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_801A06E0(void *arg0) {
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    M2C_UNK fn_801A0730(s32);
+    extern const char lbl_803C2BB0[];
+
+    fn_8000ECA8(lbl_803C2BB0 + 0x26, lbl_803C2BB0);
+    fn_801A0730((s32) arg0);
+    M2C_FIELD(arg0, u32 *, 0x18) = M2C_FIELD(arg0, u32 *, 0x18) | 0x80000000;
+}
+
 void fn_801A0A54(void) {
 
 }
