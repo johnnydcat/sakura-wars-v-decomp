@@ -15629,6 +15629,29 @@ M2C_UNK fn_80145CF0(void *arg0) {
     M2C_FIELD(arg0, void **, 0x18) = NULL;
 }
 
+s32 fn_80145D54(void *arg0, s16 arg1, s16 arg2) {
+    M2C_UNK fn_8000D760(s32);
+    void *temp_r3;
+    void *temp_r4;
+
+    temp_r3 = (void *) fn_8000D760(0xC);
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    temp_r4 = M2C_FIELD(arg0, void **, 0x14);
+    M2C_FIELD(temp_r3, s16 *, 0) = arg1;
+    M2C_FIELD(temp_r3, s16 *, 2) = arg2;
+    M2C_FIELD(temp_r3, void **, 4) = NULL;
+    M2C_FIELD(temp_r3, void **, 8) = temp_r4;
+    if (temp_r4 != NULL) {
+        M2C_FIELD(temp_r4, void **, 4) = temp_r3;
+    } else {
+        M2C_FIELD(arg0, void **, 0x18) = temp_r3;
+    }
+    M2C_FIELD(arg0, void **, 0x14) = temp_r3;
+    return 1;
+}
+
 s32 fn_80145DE0(void *arg0, s16 *arg1, s16 *arg2) {
     s16 *temp_r6;
 
