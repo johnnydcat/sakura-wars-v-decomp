@@ -490,6 +490,15 @@ u8 fn_80299C00(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x99);
 }
 
+static inline f32 fn_lerpCurrent(const u8 *arg0) {
+    s32 max = *(const s32 *)(arg0 + 0xA8);
+    s32 cur = *(const s32 *)(arg0 + 0xAC);
+    if (cur >= max) {
+        return *(const f32 *)(arg0 + 0xA4);
+    }
+    return *(const f32 *)(arg0 + 0xA0) + ((f32)cur * (*(const f32 *)(arg0 + 0xA4) - *(const f32 *)(arg0 + 0xA0))) / (f32)max;
+}
+
 #pragma cplusplus on
 struct V2C {
     virtual void slot0();
