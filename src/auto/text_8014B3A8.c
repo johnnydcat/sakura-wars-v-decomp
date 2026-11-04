@@ -275,7 +275,7 @@ extern "C" void fn_8014C264(void *arg0) {
 #pragma dont_inline off
 
 void fn_8014C318(s32 arg0) {
-    M2C_UNK fn_8014B4FC(s32);
+    M2C_UNK fn_8014B4FC();
     fn_8014B4FC(arg0 - 0x34);
 }
 
