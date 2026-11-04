@@ -2998,6 +2998,17 @@ void *fn_8019FCAC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8019FE9C(void *arg0) {
+    M2C_UNK fn_8019FEE4();
+    M2C_UNK fn_80372EEC(const char *);
+    extern const char lbl_803C4968[];
+
+    fn_8019FEE4();
+    fn_8019AD44();
+    fn_80372EEC(lbl_803C4968);
+    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+}
+
 void fn_801A0048(void *arg0) {
     M2C_UNK fn_8000FB90(M2C_UNK);
     M2C_UNK fn_8000FC28();
