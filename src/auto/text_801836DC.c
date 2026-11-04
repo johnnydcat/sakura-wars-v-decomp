@@ -183,6 +183,14 @@ struct DelObj4 : ObjBase4 {
     virtual ~DelObj4();
 };
 
+struct ObjBaseC {
+    u8 pad[0xC];
+};
+
+struct DelObjC : ObjBaseC {
+    virtual ~DelObjC();
+};
+
 struct StateObj {
     virtual void v00();
     virtual void SetState(s32 state);
