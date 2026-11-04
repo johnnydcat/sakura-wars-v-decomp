@@ -1,7 +1,6 @@
 /* Functions from 0x80157C6C to 0x8015EF98, found by decomp-toolkit. */
 #include "common.h"
 
-#define FLAGSLOT_MOVED
 typedef struct SlotPair {
     s32 a;
     s32 b;
