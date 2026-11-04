@@ -11513,6 +11513,17 @@ void *fn_8012233C(void *arg0) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" void fn_801223C8(void *arg0) {
+    fn_8018DBE0(arg0);
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x19);
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x1A);
+    if (M2C_FIELD(arg0, void **, 0x4C) != NULL) {
+        fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
+    }
+}
+#pragma cplusplus reset
+
 void fn_80122434(void *arg0) {
     M2C_UNK fn_803ABC68();
     M2C_UNK fn_801C19C8();
