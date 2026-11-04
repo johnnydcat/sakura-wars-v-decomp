@@ -5088,6 +5088,17 @@ void fn_800CA2F0(void *arg0) {
     }
 }
 
+void fn_800CAABC(void *arg0) {
+    u16 *fn_800D6420(void);
+    void *temp_r3;
+
+    temp_r3 = fn_800D6420();
+    M2C_FIELD(arg0, s32 *, 0x6C) = M2C_FIELD(temp_r3, s8 *, 5);
+    M2C_FIELD(arg0, s32 *, 0x78) = M2C_FIELD(temp_r3, u8 *, 6);
+    M2C_FIELD(arg0, s32 *, 0x74) = M2C_FIELD(temp_r3, u8 *, 7);
+    M2C_FIELD(arg0, s32 *, 0x70) = M2C_FIELD(temp_r3, s32 *, 8);
+}
+
 void fn_800CAB0C(void *arg0) {
     M2C_UNK fn_800D7EF0(void *, void *, f32);
     M2C_UNK fn_800D7F0C(void *);
