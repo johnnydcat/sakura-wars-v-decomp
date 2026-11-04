@@ -605,7 +605,7 @@ void *fn_8015D690(void *arg0) {
     fn_8037EEDC((u8 *) arg0 + 0x1A8, 0, 0x1C);
     M2C_FIELD(arg0, s32 *, 0x1C4) = zero;
     M2C_FIELD(arg0, s32 *, 0x1C8) = zero;
-    M2C_FIELD(arg0, f32 *, 0x1CC) = lbl_805730D8;
+    M2C_FIELD(arg0, f32 *, 0x1CC) = *(const f32 *) &lbl_805730D8;
     M2C_FIELD(arg0, s32 *, 0x1D0) = zero;
     fn_8000ECA8(lbl_803C0540);
     return arg0;
