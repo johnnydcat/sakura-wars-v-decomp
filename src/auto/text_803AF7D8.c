@@ -38,7 +38,13 @@ struct VChild {
     virtual void v2();
     virtual void destroy();
     virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9(s32);
 };
+extern "C" M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 extern "C" M2C_UNK fn_80251514(s32);
 struct VDel {
     u8 pad[0x10];
@@ -256,7 +262,7 @@ s32 fn_803B0F64(void) {
 }
 
 #pragma use_lmw_stmw on
-void *fn_803B10D4(void *arg0, s32 arg1) {
+ItemList *fn_803B10D4(ItemList *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_80251D28();
     M2C_UNK fn_80379EB8(const char *, ...);
@@ -267,8 +273,8 @@ void *fn_803B10D4(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_8043A088;
-        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
-            if (M2C_FIELD((char *) arg0 + i * 4, s32 *, 0x18) != 0) {
+        for (i = 0; i < arg0->count; i++) {
+            if (arg0->items[i] != 0) {
                 fn_80379EB8(lbl_803DBEC0 + 0x79);
             }
         }
@@ -283,7 +289,7 @@ void *fn_803B10D4(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma use_lmw_stmw reset
 s32 fn_803B13E0(void *arg0) {
     s32 flags;
     u32 i;
