@@ -1519,6 +1519,25 @@ s32 fn_80313550(s32 arg0) {
     return old;
 }
 
+void fn_803135A0(s32 arg0, void *arg1) {
+    M2C_UNK OSClearContext(void *);
+    M2C_UNK OSSetCurrentContext(void *);
+    extern volatile u16 *__peReg;
+    extern s32 lbl_80570618;
+    u8 ctx[0x2C8];
+    u16 token;
+
+    token = __peReg[7];
+    if (lbl_80570618 != 0) {
+        OSClearContext(ctx);
+        OSSetCurrentContext(ctx);
+        ((void (*)(u16)) lbl_80570618)(token);
+        OSClearContext(ctx);
+        OSSetCurrentContext(arg1);
+    }
+    __peReg[5] |= 4;
+}
+
 s32 fn_80313630(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
