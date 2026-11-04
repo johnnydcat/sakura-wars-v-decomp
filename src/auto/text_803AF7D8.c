@@ -623,9 +623,9 @@ extern "C" void fn_803B1190(void *arg0) {
         u32 count;
         VItem *items[1];
     };
-    List *list;
-    VItem *p;
     u32 i;
+    VItem *p;
+    List *list;
     u32 flags;
     s32 one;
 
