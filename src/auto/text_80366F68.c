@@ -111,6 +111,19 @@ typedef struct JBOH {
     f32 unk11C[3][4];
 } JBOH;
 
+typedef struct EsabPool {
+    u32 magic;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 *table;
+    s32 heap;
+    u8 *buf;
+    u8 *cur;
+    s32 count;
+    s32 used;
+} EsabPool;
+
 typedef struct Color4f {
     f32 r;
     f32 g;
