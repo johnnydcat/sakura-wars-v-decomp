@@ -1,6 +1,10 @@
 /* Functions from 0x80205688 to 0x80209288, found by decomp-toolkit. */
 #include "common.h"
 
+static inline u32 getFlag200(void *obj) {
+    return M2C_FIELD(obj, u32 *, 4) & 0x200;
+}
+
 void fn_802061C0(void *arg0) {
     M2C_UNK fn_80096C94(s32);
     fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), void **, 0x38), s32 *, 0x1C));
@@ -21,13 +25,15 @@ s32 fn_80206450(void) {
     void *fn_80095D1C(M2C_UNK);
     void *a;
     void *b;
+    u32 t;
 
     a = fn_80095D1C(0x1006);
     b = fn_80095D1C(0x1009);
     if (M2C_FIELD(a, s32 *, 4) & 0x1000) {
         return 0;
     }
-    return (M2C_FIELD(b, s32 *, 4) & 0x200) == 0;
+    t = M2C_FIELD(b, u32 *, 4) & 0x200;
+    return t == 0;
 }
 
 void fn_80206C74(void *arg0) {
