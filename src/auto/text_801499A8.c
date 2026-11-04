@@ -4,7 +4,7 @@
 #pragma cplusplus on
 struct VObj801499A8 {
     virtual void slot0();
-    virtual void slot1();
+    virtual void slot1(s32);
     virtual void slot2();
     virtual void slot3(s32);
 };
@@ -171,6 +171,32 @@ void fn_8014A30C(void *arg0) {
     ((u32 *) arg0)[1] |= 4;
     M2C_FIELD(arg0, s32 *, 0x4C) = 1;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_8014AF38(void *, s32);
+extern "C" s32 fn_8019F184(void);
+extern "C" void fn_801A1818(s32, s32, s32, s32, f32);
+extern "C" void *lbl_8056FF88;
+extern "C" void fn_8014ADEC(void *arg0) {
+    s32 ret;
+    void *p;
+
+    ret = fn_8014AF38(arg0, 0);
+    ret |= fn_8014AF38(arg0, 1);
+    ret |= fn_8014AF38(arg0, 2);
+    M2C_FIELD(arg0, s32 *, 4) &= ~8;
+    if (ret != 0 && fn_8019F184() != 5) {
+        fn_801A1818(1, 0, 1, -1, 0.0f);
+    }
+    if (lbl_8056FF88 != NULL) {
+        p = M2C_FIELD(lbl_8056FF88, void **, 0x80);
+    } else {
+        p = NULL;
+    }
+    M2C_FIELD(p, s32 *, 0x4C) &= ~8;
+    ((VObj801499A8 *) ((u8 *) arg0 + 0x34))->slot3(0x7B);
+}
+#pragma cplusplus reset
 
 void fn_8014AEB8(void *arg0, s32 arg1) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
