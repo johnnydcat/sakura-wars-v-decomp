@@ -2681,18 +2681,20 @@ void fn_80240420(void *arg0, s32 arg1) {
     fn_80240C0C();
 }
 
-void fn_80240B80(void) {
-    extern struct {
-        void (*func)(s32, s32);
-        s32 arg0;
-        s32 arg1;
-        s32 unkC;
-    } lbl_8045AB88;
-    void *p = &lbl_8045AB88;
-    void (*func)(s32, s32) = M2C_FIELD(p, void (**)(s32, s32), 0);
+typedef struct UnkCallback {
+    /* 0x0 */ void (*func)(s32, s32);
+    /* 0x4 */ s32 arg0;
+    /* 0x8 */ s32 arg1;
+    /* 0xC */ s32 unkC;
+} UnkCallback;
 
-    if (func != NULL) {
-        func(M2C_FIELD(p, s32 *, 4), M2C_FIELD(p, s32 *, 8));
+UnkCallback lbl_8045AB88;
+
+void fn_80240B80(void) {
+    UnkCallback *p = &lbl_8045AB88;
+
+    if (p->func != NULL) {
+        p->func(p->arg0, p->arg1);
     }
 }
 
@@ -4018,6 +4020,25 @@ void fn_802552B8(void) {
 void fn_802552BC(void) {
     M2C_UNK fn_80230C80();
     fn_80230C80();
+}
+
+s32 fn_802552C0(void) {
+    s32 fn_80230D1C();
+
+    switch (fn_80230D1C()) {
+    case 1:
+    case 2:
+        return 1;
+    case 3:
+    case 4:
+        return 2;
+    case 0:
+        return 0;
+    case 5:
+        return 3;
+    default:
+        return 4;
+    }
 }
 
 void fn_80255330(void) {
