@@ -110,17 +110,8 @@ extern "C" void fn_8015FC38(void *arg0) {
 #pragma cplusplus reset
 
 void fn_8015FE0C(void *arg0) {
-    void fn_8014B6A0(void *);
-    void fn_80164E5C(void *);
-
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000)) {
-        if (M2C_FIELD(arg0, s32 *, 0x4C) == 5) {
-        } else {
-            fn_8014B6A0(arg0);
-            if (M2C_FIELD(arg0, void **, 0x194) != NULL) {
-                fn_80164E5C(M2C_FIELD(arg0, void **, 0x194));
-            }
-        }
+        UpdateActive8015(arg0);
     }
 }
 
@@ -136,6 +127,38 @@ s32 fn_8015FE88(void *arg0) {
         return 1;
     }
     return 0;
+}
+
+void fn_801606E4(void *arg0) {
+    void fn_801610FC();
+    void fn_80161108(void *);
+    void fn_8016119C(void *);
+    s32 temp_r0;
+
+    if (M2C_FIELD(arg0, s32 *, 0x48) == 2) {
+        temp_r0 = M2C_FIELD(arg0, s32 *, 0x4C);
+        if (temp_r0 < 3 || temp_r0 > 5) {
+            fn_801610FC(arg0);
+            fn_80161108(arg0);
+            fn_8016119C(arg0);
+        }
+    }
+}
+
+void fn_80161028(void *arg0) {
+    M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
+    extern const f32 lbl_80573114;
+    void *p;
+    s32 v;
+
+    p = *M2C_FIELD(arg0, void ***, 0x60);
+    v = M2C_FIELD(p, s32 *, 0x114);
+    if (v == 0) {
+        fn_80165394(p, 1, 1, -1, lbl_80573114, lbl_80573114);
+    } else if (v == 2) {
+        fn_80165394(p, 3, 1, -1, lbl_80573114, lbl_80573114);
+    }
+    fn_8000ECA8(lbl_803C0628 + 0x133);
 }
 
 void fn_801610A8(void *arg0) {
