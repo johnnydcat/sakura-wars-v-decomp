@@ -344,22 +344,35 @@ f32 fn_80330A80(void *arg0) {
 
 #pragma dont_inline off
 void fn_80331020(void *arg0, s32 arg1) {
-    extern Triple lbl_80425338[4];
-    Triple *tbl;
+    typedef struct {
+        Pair80333CA0 head;
+        s32 c;
+    } Triple2;
+    extern Triple2 lbl_80425338[4];
+    Triple2 *tbl;
+    Triple2 *src;
 
     tbl = lbl_80425338;
     switch (arg1) {
     case 0:
-        Triple_Set((Triple *) ((u8 *) arg0 + 4), &tbl[0]);
+        src = &tbl[0];
+        ((Triple2 *) ((u8 *) arg0 + 4))->head = src->head;
+        ((Triple2 *) ((u8 *) arg0 + 4))->c = src->c;
         return;
     case 1:
-        Triple_Set((Triple *) ((u8 *) arg0 + 4), &tbl[1]);
+        src = &tbl[1];
+        ((Triple2 *) ((u8 *) arg0 + 4))->head = src->head;
+        ((Triple2 *) ((u8 *) arg0 + 4))->c = src->c;
         return;
     case 2:
-        Triple_Set((Triple *) ((u8 *) arg0 + 4), &tbl[2]);
+        src = &tbl[2];
+        ((Triple2 *) ((u8 *) arg0 + 4))->head = src->head;
+        ((Triple2 *) ((u8 *) arg0 + 4))->c = src->c;
         return;
     default:
-        Triple_Set((Triple *) ((u8 *) arg0 + 4), &tbl[3]);
+        src = &tbl[3];
+        ((Triple2 *) ((u8 *) arg0 + 4))->head = src->head;
+        ((Triple2 *) ((u8 *) arg0 + 4))->c = src->c;
         return;
     }
 }
