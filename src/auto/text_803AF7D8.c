@@ -495,6 +495,19 @@ void fn_803B27B8(s32 arg0) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_803B2B24(VChild *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x48) != 0) {
+        arg0->v9(M2C_FIELD(arg0, s32 *, 0x48));
+        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    }
+    if (M2C_FIELD(arg0, void **, 0x28) != NULL) {
+        fn_8037D0E8(M2C_FIELD(arg0, void **, 0x28), 0);
+        M2C_FIELD(arg0, void **, 0x28) = NULL;
+    }
+}
+#pragma cplusplus off
+
+#pragma cplusplus on
 extern "C" void fn_803B2C28(VChild *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x7C) != 0) {
         arg0->v4();
