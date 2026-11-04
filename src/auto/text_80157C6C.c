@@ -816,7 +816,7 @@ void fn_8015EBE0(void *arg0) {
     M2C_UNK fn_8015E774(void *);
     M2C_UNK fn_8019E6A8(void *);
     extern void *lbl_8056FFB0;
-    extern f32 lbl_805730F4;
+    extern const f32 lbl_805730F4;
     void *obj;
     s32 flag;
 
