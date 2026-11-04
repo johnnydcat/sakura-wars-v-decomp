@@ -2941,6 +2941,27 @@ f32 fn_80018CC0(f32 farg0, f32 farg1) {
     }
     return var_f2;
 }
+
+s32 fn_80018CE8(void *arg0, f32 farg0, f32 farg1) {
+    f32 fn_80018CC0(f32, f32);
+    extern const f32 lbl_80570F08;
+    extern const f32 lbl_80570F18;
+    extern const f32 lbl_80570F30;
+    f32 temp_f30;
+    f32 temp_f31;
+
+    farg0 /= lbl_80570F30;
+    temp_f31 = farg1 / lbl_80570F30;
+    temp_f30 = fn_80018CC0(farg0, lbl_80570F18);
+    temp_f31 = fn_80018CC0(temp_f31, lbl_80570F18);
+    if ((lbl_80570F08 == temp_f30) && (lbl_80570F08 == temp_f31)) {
+        return 0;
+    }
+    M2C_FIELD(arg0, f32 *, 0) = fn_80018CC0(M2C_FIELD(arg0, f32 *, 0) + temp_f30, lbl_80570F18);
+    M2C_FIELD(arg0, f32 *, 4) = fn_80018CC0(M2C_FIELD(arg0, f32 *, 4) - temp_f31, lbl_80570F18);
+    return 1;
+}
+
 #pragma pop
 
 M2C_UNK fn_80019290(void *arg0, s32 arg1, s32 arg2) {
