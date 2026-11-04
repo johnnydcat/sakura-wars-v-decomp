@@ -14,6 +14,19 @@ extern "C" const char lbl_803C0628[];
 
 extern u8 lbl_80403330[];
 
+static inline void UpdateActive8015(void *arg0) {
+    void fn_8014B6A0(void *);
+    void fn_80164E5C(void *);
+
+    if (M2C_FIELD(arg0, s32 *, 0x4C) == 5) {
+        return;
+    }
+    fn_8014B6A0(arg0);
+    if (M2C_FIELD(arg0, void **, 0x194) != NULL) {
+        fn_80164E5C(M2C_FIELD(arg0, void **, 0x194));
+    }
+}
+
 void fn_8015EFD8(s32 arg0) {
     M2C_UNK fn_8015D730(s32);
     fn_8015D730(arg0 - 0x34);
