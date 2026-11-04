@@ -4,6 +4,13 @@
 extern M2C_UNK lbl_8043B210[24];
 
 #pragma cplusplus on
+struct StateObj {
+    u8 pad[0x50];
+    void (StateObj::*state)();
+    u8 pad5C[0xC];
+    s32 unk68;
+    s32 unk6C;
+};
 struct VTask {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
