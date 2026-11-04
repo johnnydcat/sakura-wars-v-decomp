@@ -2,18 +2,6 @@
 #include "common.h"
 
 
-static inline void Vec4_copy(f32 *dst, const f32 *src) {
-    f32 x = src[0];
-    f32 y = src[1];
-    f32 z = src[2];
-    f32 w = src[3];
-
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-    dst[3] = w;
-}
-
 typedef struct {
     s32 count;
     void *owner;
@@ -6151,8 +6139,8 @@ f32 *fn_8037E240(f32 *arg0) {
     } Row;
     Row *m = (Row *)arg0;
     const f32 *src;
-    f32 f;
     f32 e;
+    f32 f;
     f32 d;
     f32 c;
     f32 b;
