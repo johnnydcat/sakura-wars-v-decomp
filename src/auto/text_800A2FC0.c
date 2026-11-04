@@ -3299,7 +3299,7 @@ void fn_800E24CC(void) {
 #pragma dont_inline on
 void fn_800E24F0(void) {
     M2C_UNK fn_800C136C(void);
-    M2C_UNK fn_800C11D4(void);
+    M2C_UNK fn_800C11D4();
 
     fn_800C136C();
     fn_800C11D4();
