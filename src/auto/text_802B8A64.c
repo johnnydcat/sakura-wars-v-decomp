@@ -1,6 +1,12 @@
 /* Functions from 0x802B8A64 to 0x80325100, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct FSTEntry {
+    u32 flagsAndName;
+    u32 position;
+    u32 length;
+} FSTEntry;
+
 typedef struct {
     u32 reserved : 28;
     u32 second : 2;
@@ -1024,6 +1030,21 @@ s32 fn_80302F30(void) {
 
 void fn_803030B0(s32 arg0, ...) {
 
+}
+
+s32 fn_80303CE0(s32 arg0, void *arg1) {
+    extern u8 *FstStart_80570490;
+    extern u32 MaxEntryNum_80570488;
+    extern s32 __DVDLayoutFormat;
+
+    if (arg0 < 0 || (u32) arg0 >= MaxEntryNum_80570488 || (*(u32 *) (FstStart_80570490 + arg0 * 0xC) & 0xFF000000) != 0) {
+        return 0;
+    }
+    M2C_FIELD(arg1, u32 *, 0x30) = M2C_FIELD(FstStart_80570490 + arg0 * 0xC, u32 *, 4) >> __DVDLayoutFormat;
+    M2C_FIELD(arg1, s32 *, 0x34) = M2C_FIELD(FstStart_80570490 + arg0 * 0xC, s32 *, 8);
+    M2C_FIELD(arg1, s32 *, 0x38) = 0;
+    M2C_FIELD(arg1, s32 *, 0xC) = 0;
+    return 1;
 }
 
 s32 fn_80304010(void) {
