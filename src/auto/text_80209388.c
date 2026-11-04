@@ -31,7 +31,18 @@ struct VChild {
 struct VInit {
     virtual void v0();
     virtual void init();
+    virtual void uninit();
 };
+typedef struct {
+    u8 pad[4];
+    void *field;
+} Inner_80178FB4;
+typedef struct {
+    u8 pad0[0x29C];
+    Inner_80178FB4 inner;
+    u8 pad1[0xC];
+    void *field2B0;
+} Obj_80178FB4;
 extern "C" void *fn_8001787C(s32);
 extern "C" s32 fn_800A6B60(void);
 extern "C" void *fn_800D4234(void *, s32);
