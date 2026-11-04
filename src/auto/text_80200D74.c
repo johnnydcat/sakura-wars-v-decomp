@@ -1,6 +1,18 @@
 /* Functions from 0x80200D74 to 0x802055AC, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VObj {
+    virtual ~VObj();
+};
+extern "C" void *fn_80201D34(void *arg0, s32 arg1);
+extern "C" M2C_UNK fn_80017824(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+extern "C" M2C_UNK fn_80096914(void);
+#pragma cplusplus reset
+
+extern const char lbl_803C91C8[];
+
 void fn_80200D74(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80205688(void *, s32);
