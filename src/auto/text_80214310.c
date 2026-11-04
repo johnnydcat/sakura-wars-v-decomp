@@ -139,6 +139,7 @@ void fn_80214B9C(void) {
 
 }
 
+#pragma scheduling off
 void fn_80214E88(void) {
     M2C_UNK __OSMaskInterrupts(s32);
     M2C_UNK fn_80214BA0(void *, s32, s32);
