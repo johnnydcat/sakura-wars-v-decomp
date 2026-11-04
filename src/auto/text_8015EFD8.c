@@ -73,3 +73,9 @@ void fn_801610FC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1A4) = arg2;
 }
 
+#pragma dont_inline on
+u32 fn_8016125C(void *arg0, u32 arg1) {
+    return arg1 % 10;
+}
+#pragma dont_inline off
+
