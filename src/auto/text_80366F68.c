@@ -5637,6 +5637,7 @@ void fn_8038256C(s32 arg0, void *arg1) {
         fn_80382048(&sp8, -1);
     }
 }
+#pragma dont_inline reset
 
 #pragma cplusplus on
 extern "C" void fn_80382704(void *arg0) {
