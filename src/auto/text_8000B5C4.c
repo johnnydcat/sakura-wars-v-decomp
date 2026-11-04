@@ -640,6 +640,8 @@ void *fn_8000F24C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_8000F2A4(void) {
     void fn_8000F1B0(s32);
     void fn_800160A8(s32);
@@ -649,7 +651,7 @@ void fn_8000F2A4(void) {
     fn_800160A8(1);
     fn_8001595C();
 }
-
+#pragma pop
 void fn_8000F2D4(void) {
 
 }
