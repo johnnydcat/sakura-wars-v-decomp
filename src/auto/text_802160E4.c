@@ -5612,6 +5612,59 @@ void fn_8023D5C8(s32 arg0) {
     }
 }
 
+M2C_UNK fn_8023E0C4(void *arg0, s32 arg1, s32 arg2) {
+    extern s32 lbl_80454E30[];
+    extern s32 lbl_80454E34[];
+    extern const u8 lbl_803CC7D0[];
+    s32 (*func)(s32, s32, s32);
+    void (*cb)(s32, const u8 *, s32);
+    s32 ret;
+
+    if (arg0 == NULL) {
+        cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
+        if (cb != NULL) {
+            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x21F, 0);
+        }
+        return 0;
+    }
+    func = M2C_FIELD(*(void **) arg0, s32 (**)(s32, s32, s32), 0x20);
+    if (func != NULL) {
+        ret = func(M2C_FIELD(arg0, s32 *, 4), arg1, arg2);
+    } else {
+        ret = 0;
+        cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
+        if (cb != NULL) {
+            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x239, 0);
+        }
+    }
+    return ret;
+}
+
+M2C_UNK fn_8023E184(void *arg0) {
+    extern s32 lbl_80454E30[];
+    extern s32 lbl_80454E34[];
+    extern const u8 lbl_803CC7D0[];
+    void (*func)(s32);
+    void (*cb)(s32, const u8 *, s32);
+
+    if (arg0 == NULL) {
+        cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
+        if (cb != NULL) {
+            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x283, 0);
+        }
+        return;
+    }
+    func = M2C_FIELD(*(void **) arg0, void (**)(s32), 0x28);
+    if (func != NULL) {
+        func(M2C_FIELD(arg0, s32 *, 4));
+    } else {
+        cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
+        if (cb != NULL) {
+            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x29E, 0);
+        }
+    }
+}
+
 M2C_UNK fn_8023E210() {
     extern u8 lbl_80454F80[];
     void (**obj)(void *);
