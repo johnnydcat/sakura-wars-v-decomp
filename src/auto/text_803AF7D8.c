@@ -117,6 +117,24 @@ void *fn_803AFE7C(void *arg0) {
     return NULL;
 }
 
+void fn_803AFE98(void *arg0) {
+    M2C_UNK fn_8037D388(s32, s32, s32);
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x2C);
+    if (temp_r4 != 0) {
+        if (M2C_FIELD(arg0, s32 *, 4) & 1) {
+            if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+                fn_8037D388(M2C_FIELD(arg0, s32 *, 0x34), temp_r4, 0);
+            } else {
+                fn_8037D0E8((void *) temp_r4, 0);
+            }
+            M2C_FIELD(arg0, s32 *, 4) &= ~1;
+        }
+        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_803B0058(VStep *arg0) {
     arg0->prepare();
