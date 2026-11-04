@@ -11902,6 +11902,8 @@ M2C_UNK fn_80060CE8(void *arg0) {
     M2C_FIELD(arg0, void **, 0xA4) = NULL;
 }
 
+#pragma push
+#pragma dont_inline on
 void *fn_80060D60(void *arg0) {
     s32 fn_8000D760(s32);
     M2C_UNK fn_80061720(void *);
@@ -11925,7 +11927,7 @@ void *fn_80060D60(void *arg0) {
     M2C_FIELD(var_r31, s32 *, 0x88) = 0;
     return var_r31;
 }
-
+#pragma pop
 void fn_80060E00(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80060CE8();
     M2C_UNK fn_80060E50(void *);
