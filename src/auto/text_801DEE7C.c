@@ -1,6 +1,14 @@
 /* Functions from 0x801DEE7C to 0x801DF368, found by decomp-toolkit. */
 #include "common.h"
 
+extern u8 lbl_803C5830[];
+extern u8 lbl_804083F0[];
+extern u8 lbl_80408440[];
+extern f32 lbl_80573E4C;
+extern f32 lbl_80573E50;
+extern f32 lbl_80573E54;
+extern f32 lbl_80573E58;
+
 s32 fn_801DEF1C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80017884(s32);
     M2C_UNK fn_80093D04(s32, M2C_UNK);
