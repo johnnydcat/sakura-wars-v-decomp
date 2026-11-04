@@ -1636,6 +1636,19 @@ s32 NANDPrivateOpenAsync(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode(nandOpen(arg0, arg2, arg4, 1, 1));
 }
 
+void nandOpenCallback(s32 arg0, void *arg1) {
+    s32 nandConvertErrorCode();
+
+    if (arg0 >= 0) {
+        *M2C_FIELD(arg1, s32 **, 8) = arg0;
+        M2C_FIELD(M2C_FIELD(arg1, void **, 8), u8 *, 0x89) = 2;
+        M2C_FIELD(M2C_FIELD(arg1, void **, 8), u8 *, 0x8A) = 1;
+        M2C_FIELD(arg1, void (**)(s32, void *), 4)(0, arg1);
+    } else {
+        M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
+    }
+}
+
 s32 fn_80347F90(void *arg0) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
@@ -3093,6 +3106,44 @@ void __OSInitNet(void) {
             OSReport("Failed to synchronize time with network resource managers. %d\n", result);
         }
     }
+}
+
+s32 NWC24iPrepareShutdown(void) {
+    s32 IOS_Open(const char *, s32);
+    void OSRegisterShutdownFunction(void *);
+    M2C_UNK fn_80356450();
+    extern s32 lbl_804EF040[8];
+    extern s32 lbl_8056F968;
+    extern s32 lbl_805707D8;
+    s32 *fd;
+    s32 result;
+
+    result = 0;
+    lbl_804EF040[0] = (s32) fn_80356450;
+    lbl_804EF040[1] = 0x6E;
+    OSRegisterShutdownFunction(lbl_804EF040);
+    if (lbl_8056F968 < 0) {
+        fd = &lbl_8056F968;
+        if (fd == NULL) {
+            result = -3;
+        } else {
+            *fd = IOS_Open("/dev/net/kd/request", 1);
+            if (*fd < 0) {
+                if (*fd == -6) {
+                    result = -0x1D;
+                } else {
+                    result = -0x2A;
+                }
+            } else {
+                result = 0;
+            }
+        }
+    }
+    lbl_805707D8 = 5;
+    if (result == 0) {
+        result = 1;
+    }
+    return result;
 }
 
 s32 fn_80356640(s32 arg0, s32 *arg1) {
