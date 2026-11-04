@@ -1226,6 +1226,14 @@ s32 fn_800104A4(void *arg0, s32 arg1) {
     return M2C_FIELD((M2C_FIELD(arg0, s32 *, 8) + (arg1 * 0x18)), s32 *, 0x14);
 }
 
+void fn_800104B8(void *arg0) {
+    s32 fn_8001030C(void *, s32);
+
+    if (M2C_FIELD(arg0, s32 *, 0) != 0 && M2C_FIELD(arg0, s32 *, 4) != 0) {
+        fn_8001030C(arg0, M2C_FIELD(arg0, s32 *, 4) - 1);
+    }
+}
+
 s32 fn_80010500(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4) - 1;
 }
