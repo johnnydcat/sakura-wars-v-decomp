@@ -2613,6 +2613,20 @@ void fn_800BF59C(void) {
 
 }
 
+void fn_800BF724(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
+    extern const f32 lbl_80571EEC;
+    f64 d = farg2;
+
+    M2C_FIELD(arg0, f32 *, 0x74) = farg0;
+    M2C_FIELD(arg0, f32 *, 0x78) = farg1;
+    M2C_FIELD(arg0, s32 *, 0x80) = arg1;
+    M2C_FIELD(arg0, f32 *, 0x7C) = farg2;
+    if ((f32)d < lbl_80571EEC) {
+        M2C_FIELD(arg0, f32 *, 0x7C) = lbl_80571EEC;
+    }
+    M2C_FIELD(arg0, s32 *, 0x84) = arg2;
+}
+
 void *fn_800BFF20(void *arg0, s32 arg1) {
     M2C_UNK fn_800BF1D8(void *, s32);
     M2C_UNK fn_80017884(void *);
