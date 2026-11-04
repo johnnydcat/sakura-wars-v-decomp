@@ -56,6 +56,7 @@ struct VJob {
 extern "C" {
 VJob *fn_802AC0F0(void *);
 M2C_UNK fn_803545C0(void *);
+M2C_UNK fn_802AC360(void *);
 }
 #pragma cplusplus reset
 
