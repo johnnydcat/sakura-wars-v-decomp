@@ -5076,6 +5076,17 @@ void fn_80020A60(void *arg0, s8 arg1, s8 arg2) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_80020C60(void *arg0) {
+    Obj *child = M2C_FIELD(arg0, Obj **, 0x58);
+
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0x58) = NULL;
+    }
+}
+#pragma cplusplus reset
+
 void fn_80020F64(void *arg0) {
     void fn_800240FC(void *, const void *);
     M2C_UNK fn_80023FAC(void *);
