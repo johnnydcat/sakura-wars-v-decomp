@@ -702,6 +702,15 @@ void InitializeProgramEndTrap(void) {
     DCFlushRange(p + 4, 4);
 }
 
+s32 TRKInitializeEventQueue(void) {
+    extern s32 lbl_8044C578[];
+
+    lbl_8044C578[0] = 0;
+    lbl_8044C578[1] = 0;
+    lbl_8044C578[8] = 0x100;
+    return 0;
+}
+
 void fn_80225B40(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -2391,6 +2400,23 @@ void fn_8023C5B0(void *arg0, const void *arg1) {
 
     memcpy((u8 *) arg0 + 0xBC4, arg1, 8);
 }
+
+s32 fn_8023D288(s8 *arg0, s32 *arg1) {
+    extern void *lbl_80454E28[];
+    void *entry;
+
+    entry = lbl_80454E28[0];
+    if (entry == NULL) {
+        return -1;
+    }
+    entry = inline_8023D288(entry, arg0);
+    if (entry == NULL) {
+        return -3;
+    }
+    *arg1 = M2C_FIELD(entry, s32 *, 0xC);
+    return 0;
+}
+#pragma use_lmw_stmw reset
 
 void fn_8023E840(s32 arg0, s32 arg1) {
     extern s32 lbl_80454E30[];
