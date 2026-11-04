@@ -1055,7 +1055,7 @@ void fn_8019AD9C(u32 arg0, s32 arg1) {
             fn_8000ED4C((char *) lbl_803C2540 + 0x4B);
             return;
         }
-        *(u8 *) (lbl_8056FF68 + arg0 + 0x300) += arg1;
+        ((u8 *) (lbl_8056FF68 + 0x300))[arg0] += arg1;
     }
 }
 
