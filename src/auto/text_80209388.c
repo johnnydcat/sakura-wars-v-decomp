@@ -707,6 +707,31 @@ void *fn_80211630(void) {
     return &lbl_8040A800;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+extern "C" void *fn_8000D760(s32);
+extern "C" M2C_UNK fn_800735AC[];
+extern "C" M2C_UNK fn_80007508[];
+extern "C" M2C_UNK lbl_803EB318[7];
+extern "C" M2C_UNK lbl_8040AF4C[203];
+extern "C" void *fn_8021163C(void) {
+    void *temp_r3;
+
+    temp_r3 = fn_8000D760(0x2E0);
+    if (temp_r3 != NULL) {
+        M2C_FIELD(temp_r3, void **, 0) = lbl_803EB318;
+        fn_80215630((char *) temp_r3 + 0x14, fn_800735AC, fn_80007508, 0x14, 0x20);
+        M2C_FIELD(temp_r3, s32 *, 0x2A0) = 0;
+        M2C_FIELD(temp_r3, s32 *, 0x29C) = 0;
+        M2C_FIELD(temp_r3, s32 *, 0x2AC) = 0;
+        M2C_FIELD(temp_r3, s32 *, 0x2B0) = 0;
+        M2C_FIELD(temp_r3, void **, 0) = lbl_8040AF4C;
+        ((VInit *) temp_r3)->init();
+    }
+    return temp_r3;
+}
+#pragma cplusplus off
+
 void fn_802116D8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2C0) = 0;
     M2C_FIELD(arg0, s32 *, 0x2DC) = 0;
