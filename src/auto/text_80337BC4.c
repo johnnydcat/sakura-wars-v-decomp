@@ -2216,6 +2216,24 @@ void fn_8034B030(void *alarm, u64 start, u64 period, void *handler) {
     OSRestoreInterrupts(level);
 }
 
+s32 fn_8034B460(s32 arg0) {
+    s32 fn_80309180(void *);
+    void fn_8034B0C0(void *);
+    extern OSAlarmQueue AlarmQueue_80570700;
+    void *alarm;
+    void *next;
+
+    if (arg0 != 0) {
+        for (alarm = AlarmQueue_80570700.head, next = alarm ? M2C_FIELD(alarm, void **, 0x14) : NULL; alarm != NULL;
+             alarm = next, next = alarm ? M2C_FIELD(alarm, void **, 0x14) : NULL) {
+            if (fn_80309180(alarm) == 0) {
+                fn_8034B0C0(alarm);
+            }
+        }
+    }
+    return 1;
+}
+
 void fn_8034B4F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
