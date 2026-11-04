@@ -7505,6 +7505,16 @@ void fn_802572E4(u8 *table) {
     }
 }
 
+s32 fn_8025738C(void) {
+    extern const u8 lbl_803D1328[256];
+    u8 buf[256];
+    s32 temp_r3;
+
+    fn_802572E4(buf);
+    temp_r3 = fn_8021864C(buf, (void *) lbl_803D1328, 0x100);
+    return (s32) (-temp_r3 | temp_r3) >> 0x1F;
+}
+
 #pragma push
 #pragma auto_inline off
 s32 fn_802573D0(u8 *arg0) {
