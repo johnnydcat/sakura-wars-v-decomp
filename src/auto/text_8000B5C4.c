@@ -250,13 +250,14 @@ s32 fn_8000B764(void) {
     return 1;
 }
 
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
+} S;
+M2C_UNK fn_800D8064(s32, S *, s32, s32, s32, S *);
+
 void fn_8000BE78(void) {
-    typedef struct {
-        s32 x;
-        s32 y;
-        s32 z;
-    } S;
-    M2C_UNK fn_800D8064(s32, S *, s32, s32, s32, S *);
     extern S lbl_803DDC30;
     extern s32 lbl_8056FC30;
     S sp8[2];
