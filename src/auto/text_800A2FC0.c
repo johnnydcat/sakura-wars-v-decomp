@@ -1407,6 +1407,15 @@ s32 fn_800B6618(s32 arg0, s32 arg1) {
     return arg1 & 0xF;
 }
 
+void fn_800B66B0(void *arg0) {
+    s32 fn_800B6764(void *);
+
+    if (fn_800B6764(arg0) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x34) = -1;
+        M2C_FIELD(arg0, s32 *, 0x38) = 1;
+    }
+}
+
 void fn_800B66F4(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ED4C(char *, ...);
     extern const char lbl_803B94D0[];
