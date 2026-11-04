@@ -354,6 +354,22 @@ u8 *fn_80367B64(u32 arg0) {
     }
 }
 
+u8 *fn_80367C1C(u32 arg0) {
+    extern u8 lbl_803D8840[720];
+    extern u8 lbl_80438BE8[];
+
+    switch (arg0) {
+    case 0:
+        return lbl_80438BE8;
+    case 1:
+        return lbl_80438BE8 + 0xA;
+    case 3:
+        return lbl_80438BE8 + 0x14;
+    default:
+        return lbl_803D8840;
+    }
+}
+
 s32 fn_80367C70(s32 arg0) {
     extern M2C_UNK lbl_8056FAB8;
     if (arg0 != 0) {
