@@ -2171,6 +2171,12 @@ void fn_8035DC4C(void) {
 
 }
 
+void fn_8035DC50(void *arg0, s32 arg1, s32 arg2) {
+    if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x3C) = arg2 + 0x10;
+    }
+}
+
 s32 fn_8035DF6C(void) {
     return 0;
 }
