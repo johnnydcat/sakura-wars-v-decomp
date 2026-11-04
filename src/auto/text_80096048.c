@@ -3,7 +3,7 @@
 
 #pragma function_align 4
 
-typedef M2C_UNK Tmp753C;
+typedef void Tmp753C;
 
 typedef struct FactoryEntry {
     s32 (*create)(s32);
