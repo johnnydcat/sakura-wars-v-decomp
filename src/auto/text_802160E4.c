@@ -9005,7 +9005,7 @@ s32 fn_802863EC(void *arg0, s32 arg1, s32 *arg2) {
 }
 
 s32 fn_80286470(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return (s64) arg1 * arg2 >= (s64) arg0 * arg3;
+    return (s64) arg0 * arg3 <= (s64) arg2 * arg1;
 }
 
 void fn_80286564(void *arg0, s32 arg1, u32 arg2) {
