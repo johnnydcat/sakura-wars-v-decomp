@@ -1,5 +1,12 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
+
+#pragma cplusplus on
+struct SoundIface {
+    virtual void slot0();
+    virtual void play(s32 id);
+};
+#pragma cplusplus off
 #include "stdarg.h"
 
 typedef struct {
