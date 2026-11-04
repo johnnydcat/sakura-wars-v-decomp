@@ -9900,6 +9900,17 @@ void *fn_8011D1F0(void *arg0) {
     return arg0;
 }
 
+void *fn_8011D3D0(void *arg0) {
+    M2C_UNK fn_8018D934();
+    extern u8 lbl_803FD3F0[];
+    extern const u8 lbl_803BD090[];
+    fn_8018D934();
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803FD3F0;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_803FD3F0 + 0x38;
+    M2C_FIELD(arg0, const void **, 0x78) = lbl_803BD090;
+    return arg0;
+}
+
 #pragma dont_inline on
 s32 fn_8011D420(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
