@@ -395,6 +395,23 @@ void fn_80009CB4(void) {
 
 }
 
+M2C_UNK fn_80009CB8(s32 arg0) {
+    extern const IdEntry lbl_803B32F8[];
+    s32 fn_80009C68(s32);
+    M2C_UNK fn_80009A94();
+    s32 i;
+
+    if (arg0 == 0) {
+        arg0 = fn_80009C68(fn_80009A94());
+    }
+    for (i = 0; i < 9; i++) {
+        if (arg0 == lbl_803B32F8[i].b) {
+            return lbl_803B32F8[i].c;
+        }
+    }
+    return fn_80009CB8(1);
+}
+
 #pragma dont_inline reset
 
 void fn_80009D30(void) {
