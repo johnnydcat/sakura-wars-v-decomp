@@ -14,6 +14,12 @@ typedef struct {
 } Variant;
 
 typedef struct {
+    s32 a;
+    s32 b;
+    s32 c;
+} IdEntry;
+
+typedef struct {
     s32 unk0;
     s32 unk4;
 } IdPair;
