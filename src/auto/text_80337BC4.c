@@ -305,6 +305,12 @@ s32 nandIsInitialized(void) {
     return (s_libState_805706A8 - 2) == 0;
 }
 
+M2C_UNK fn_80348A00(s32 arg0, void *arg1) {
+    s32 nandConvertErrorCode();
+
+    M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
+}
+
 void *fn_80348DF0(void) {
     extern u8 s_homeDir_804EDC00[720];
 
@@ -633,11 +639,11 @@ void *fn_80355070(void *arg0) {
     }
     if (StmEhRegistered_805707A0 == 0) {
         temp_r31 = (void *) OSDisableInterrupts();
-        if (IOS_IoctlAsync(StmEhDesc_8057079C, 0x1000, StmEhInBuf_804EED60, 0x20, StmEhOutBuf_804EED80, 0x20, (void *) __OSStateEventHandler, 0) != 0) {
-            StmEhRegistered_805707A0 = 0;
+        if (IOS_IoctlAsync(StmEhDesc_8057079C, 0x1000, StmEhInBuf_804EED60, 0x20, StmEhOutBuf_804EED80, 0x20, (void *) __OSStateEventHandler, 0) == 0) {
+            StmEhRegistered_805707A0 = 1;
         
         OSRestoreInterrupts((s32) temp_r31);} else {
-            StmEhRegistered_805707A0 = 1;
+            StmEhRegistered_805707A0 = 0;
         
         OSRestoreInterrupts((s32) temp_r31);}
     }
@@ -688,7 +694,7 @@ s32 fn_803583F0(u8 *arg0, M2C_UNK arg1) {
     s32 fn_80357C40(void *, u8 *);
     M2C_UNK memcpy(void *, void *, s32);
     extern u8 ConfBuf_804EF2E0[];
-    extern s32 ItemIDOffsetTblOffset_80570818;
+    extern u32 ItemIDOffsetTblOffset_80570818;
     extern u32 lbl_80570814;
     u8 buf[0x20];
     u8 *base;
@@ -700,7 +706,7 @@ s32 fn_803583F0(u8 *arg0, M2C_UNK arg1) {
     found = 0;
     level = OSDisableInterrupts();
     base = ConfBuf_804EF2E0;
-    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = M2C_FIELD(base + ItemIDOffsetTblOffset_80570818, u16 *, -arg1 * 2)) != 0)) {
+    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)(&base[ItemIDOffsetTblOffset_80570818] + (-arg1 << 1))) != 0)) {
         result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
     } else {
         result = 0;
