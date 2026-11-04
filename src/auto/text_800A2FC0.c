@@ -2013,6 +2013,21 @@ void fn_800B8CB0(void *arg0) {
     }
 }
 
+void fn_800B8F0C(void *arg0, void *arg1, s32 arg2) {
+    void fn_8039759C(void *, s32);
+    s32 temp_r3;
+
+    if (arg2 < 0 || arg2 >= fn_800B8C64(arg0)) {
+        M2C_FIELD(arg1, s32 *, 0x34) = 1;
+        return;
+    }
+    temp_r3 = fn_800B8BF4(arg0, arg2);
+    M2C_FIELD(arg1, s32 *, 0x34) = M2C_FIELD(temp_r3, s32 *, 0x94);
+    M2C_FIELD(arg1, s32 *, 0x30) = M2C_FIELD(temp_r3, s32 *, 0x90);
+    fn_8039759C(arg1, temp_r3);
+}
+#pragma dont_inline off
+
 void fn_800B9470(void *arg0, void *arg1) {
     void fn_800B94D8();
     void *temp_r0;
