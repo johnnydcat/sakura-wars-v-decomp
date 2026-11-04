@@ -717,6 +717,21 @@ M2C_UNK fn_801E67EC(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#pragma dont_inline on
+s32 fn_801E6820(s32 arg0) {
+    s32 fn_801F4FE8(void *, s32);
+    SlotOwner *self = (SlotOwner *) arg0;
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        if ((self->unkA0[i] != 0) && (fn_801F4FE8(self->unkA0[i], 7) != 0)) {
+            return (s32) self->unkA0[i];
+        }
+    }
+    return 0;
+}
+#pragma dont_inline off
+
 void fn_801E68A0(s32 arg0, M2C_UNK *arg1) {
     s32 fn_801E6820(s32);
     M2C_UNK fn_801F52EC(s32, M2C_UNK *);
@@ -1135,6 +1150,7 @@ s32 fn_801ECF74(void *arg0, s32 arg1) {
     return (arg1 % 100) == 50;
 }
 
+#pragma dont_inline on
 M2C_UNK fn_801ECFA4(s32 arg0) {
     M2C_UNK fn_801E8040(s32, s32, s32);
 
@@ -1146,6 +1162,7 @@ M2C_UNK fn_801ECFA4(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x550) = 0xFFFFFF;
     return fn_801E8040(arg0, 0x1F5, 0);
 }
+#pragma dont_inline off
 
 void fn_801ECFD0(void *arg0) {
     M2C_UNK fn_800BA7A4(s32);
