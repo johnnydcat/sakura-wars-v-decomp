@@ -4409,15 +4409,17 @@ s32 fn_802355B8(void *arg0) {
 M2C_UNK fn_802355C0(s32 arg0) {
     M2C_UNK fn_80237FF8(s32);
     extern const u8 lbl_803CC4C0[];
+    u8 temp_r4;
 
-    if ((s32) M2C_FIELD(arg0, u8 *, 0xE) == 1 && M2C_FIELD(arg0, s32 *, 0xE0) != 0) {
+    temp_r4 = M2C_FIELD(arg0, u8 *, 0xE);
+    if ((s32) temp_r4 == 1 && M2C_FIELD(arg0, s32 *, 0xE0) != 0) {
         return 2;
     }
     if (arg0 == 0) {
         fn_80237FF8((s32) (lbl_803CC4C0 + 0x81));
         return -1;
     }
-    return M2C_FIELD(arg0, s8 *, 0xE);
+    return (s8) temp_r4;
 }
 
 s32 fn_80235620(void *arg0) {
