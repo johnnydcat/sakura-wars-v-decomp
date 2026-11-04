@@ -15683,6 +15683,21 @@ void *fn_80132B48(s32 arg0) {
     return temp_r3;
 }
 
+void *fn_80132BAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_80133930();
+    void *obj;
+
+    if (arg1 == 0xE) {
+        obj = fn_8001787C(0x8C);
+        if (obj != NULL) {
+            return fn_80133930(obj, arg0, arg1, arg2, arg3);
+        }
+        return obj;
+    }
+    return NULL;
+}
+
 s32 fn_80133628(s32 arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
     fn_8037EDD0(arg1, arg0 + 0x4CC, 4);
