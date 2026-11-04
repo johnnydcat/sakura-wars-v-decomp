@@ -595,8 +595,6 @@ void fn_801F531C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x70) = 3;
 }
 
-extern f32 lbl_80574488;
-extern f32 lbl_80574498;
 void fn_801F5328(void *arg0, s32 arg1) {
     f32 fn_8035FA74(s32);
     s32 prev;
@@ -620,8 +618,8 @@ void fn_801F5328(void *arg0, s32 arg1) {
 M2C_UNK fn_801F53B0(s32 arg0, M2C_UNK arg1) {
     fn_801F5328((void *) arg0, arg1);
     M2C_FIELD(arg0, f32 *, 0xCC) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0xD0) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x94) = -1;
+    M2C_FIELD(arg0, f32 *, 0xD0) = 0.0f;
 }
 #pragma dont_inline reset
 
