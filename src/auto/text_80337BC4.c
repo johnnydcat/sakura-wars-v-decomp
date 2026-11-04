@@ -71,6 +71,17 @@ typedef struct SiPacket {
 
 extern SiPacket Packet_804F72E0[4];
 
+#pragma cplusplus on
+extern "C" void OSRegisterVersion(const char *id);
+extern "C" s32 __OSSetInterruptHandler(s32, s32);
+extern "C" M2C_UNK SISetSamplingRate(s32);
+extern "C" M2C_UNK __OSUnmaskInterrupts(s32);
+extern "C" M2C_UNK SIGetType(s32);
+extern "C" void SIInterruptHandler();
+extern "C" s32 Si_80435820[];
+extern "C" const char *__SIVersion;
+#pragma cplusplus reset
+
 void fn_80338820(void *arg0, s32 arg1);
 void fn_80338860(void *arg0, s32 arg1);
 void fn_803388A0(void *arg0, s32 arg1);
