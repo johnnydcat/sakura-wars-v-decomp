@@ -58,48 +58,46 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
 }
 
 void fn_802188BC(void *dst, const void *src, u32 n) {
-    u8 *cpd = (u8 *) dst + n;
-    const u8 *cps = (const u8 *) src + n;
-    u32 *lpd;
-    const u32 *lps;
+    u8 *d;
+    const u8 *s;
     u32 i;
+    u32 count;
     u32 v1;
     u32 v2;
     s32 src_offset;
     s32 left_shift;
     s32 right_shift;
 
-    i = (u32) cpd & 3;
+    d = (u8 *) dst + n;
+    s = (const u8 *) src + n;
+    i = (u32) d & 3;
     if (i != 0) {
         n -= i;
         do {
-            *--cpd = *--cps;
+            *--d = *--s;
         } while (--i != 0);
     }
-    left_shift = ((u32) cps & 3) << 3;
-    src_offset = (u32) cps & 3;
+    left_shift = ((u32) s & 3) << 3;
+    src_offset = (u32) s & 3;
     right_shift = 32 - left_shift;
-    i = n >> 3;
-    cps += 4 - src_offset;
-    lps = (const u32 *) cps;
-    lpd = (u32 *) cpd;
-    v1 = *--lps;
+    count = n >> 3;
+    s += 4 - src_offset;
+    v1 = *(const u32 *) (s -= 4);
     do {
-        v2 = lps[-1];
-        lpd[-1] = (v2 << left_shift) | (v1 >> right_shift);
-        v1 = *(lps -= 2);
-        *(lpd -= 2) = (v1 << left_shift) | (v2 >> right_shift);
-    } while (--i != 0);
+        v2 = ((const u32 *) s)[-1];
+        ((u32 *) d)[-1] = (v2 << left_shift) | (v1 >> right_shift);
+        v1 = *(const u32 *) (s -= 8);
+        *(u32 *) (d -= 8) = (v1 << left_shift) | (v2 >> right_shift);
+    } while (--count != 0);
     if (n & 4) {
-        v2 = *--lps;
-        *--lpd = (v2 << left_shift) | (v1 >> right_shift);
+        v2 = *(const u32 *) (s -= 4);
+        *(u32 *) (d -= 4) = (v2 << left_shift) | (v1 >> right_shift);
     }
     n &= 3;
     if (n != 0) {
-        cps = (const u8 *) lps + src_offset;
-        cpd = (u8 *) lpd;
+        const u8 *p = s + src_offset;
         do {
-            *--cpd = *--cps;
+            *--d = *--p;
         } while (--n != 0);
     }
 }
@@ -729,7 +727,7 @@ M2C_UNK fn_8022D5FC(s32 arg0) {
 }
 
 void fn_8022D608(void *arg0, s32 arg1) {
-    M2C_UNK fn_80233A04(s32);
+    void fn_80233A04();
     M2C_FIELD(arg0, s32 *, 8) = arg1;
     fn_80233A04(M2C_FIELD(arg0, s32 *, 4));
 }
