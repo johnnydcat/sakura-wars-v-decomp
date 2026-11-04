@@ -883,6 +883,11 @@ void fn_80199E24(s32 arg0) {
     fn_800F9D34(arg0 - 0x34);
 }
 
+void fn_80199E7C(void) {
+    M2C_UNK fn_801BE2D0();
+    fn_801BE2D0();
+}
+
 void fn_80199E80(void) {
 
 }
