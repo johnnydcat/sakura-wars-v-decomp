@@ -2692,6 +2692,26 @@ s32 fn_800D6754(void) {
     return 0;
 }
 
+s32 fn_800D6770(u32 arg0) {
+    M2C_UNK fn_800D6068(s32);
+    s32 fn_800D62DC(void);
+    s32 fn_800D63D8(void);
+    extern s32 lbl_8056FEB0;
+    extern u32 lbl_8056FEB4;
+
+    if (fn_800D62DC() != 0) {
+        return 0;
+    }
+    if (fn_800D63D8() != 0) {
+        fn_800D6068(lbl_8056FEB0);
+        return 0;
+    }
+    if (lbl_8056FEB4 == arg0) {
+        lbl_8056FEB4 = 0;
+    }
+    return 1;
+}
+
 void fn_800D7A74(void) {
     M2C_UNK fn_800D7A78();
     fn_800D7A78();
