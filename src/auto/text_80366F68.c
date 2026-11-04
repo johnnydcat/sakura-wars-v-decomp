@@ -2256,6 +2256,25 @@ void fn_8036FED0(s32 arg0) {
 
 #pragma push
 #pragma dont_inline on
+void fn_80370024(void *arg0, void *arg1, f32 farg0) {
+    s32 fn_8036FDE4(void *);
+    M2C_UNK fn_803967D4(void *, void *, void *, void *, f32, f32);
+    M2C_UNK fn_80396A64(void *, void *, void *, f32);
+
+    if (((LazyMesh *) arg0)->unk78 != NULL && ((LazyMesh *) arg0)->unk74 != 0) {
+        ((LazyMesh *) arg0)->unk74 = 0;
+        fn_8036FDE4(arg0);
+    }
+    if (((LazyMesh *) arg0)->unk78 == NULL) {
+        fn_803967D4(arg1, ((LazyMesh *) arg0)->unk3C, ((LazyMesh *) arg0)->unk70, ((LazyMesh *) arg0)->unk5C, ((LazyMesh *) arg0)->unk6C, farg0);
+    } else {
+        fn_80396A64(arg1, ((LazyMesh *) arg0)->unk3C, ((LazyMesh *) arg0)->unk78, farg0);
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
 void fn_803700CC(void *arg0, void *arg1, s32 arg2, f32 farg0) {
     s32 fn_8036FDE4(void *);
     M2C_UNK fn_803968D4(void *, void *, void *, void *, s32, f32, f32);
@@ -5551,7 +5570,7 @@ extern "C" void fn_80382704(void *arg0) {
     extern s32 lbl_80570AAC;
 
     if (((Stream *)(lbl_80570AAC + 0x8C))->open(-1) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x68) & 8) {
+        if (TestFlag68(arg0, 8)) {
             M2C_FIELD(arg0, s32 *, 0x68) &= ~8;
             ((Stream *)((u8 *)arg0 + 0x6C))->close();
         }
