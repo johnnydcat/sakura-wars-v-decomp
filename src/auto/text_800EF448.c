@@ -84,6 +84,11 @@ static inline void *FindObject(s32 id) {
     return (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, id, 0);
 }
 
+static inline void Actor_CallC8D28(void *arg0) {
+    M2C_UNK fn_801C8D28();
+    fn_801C8D28(arg0);
+}
+
 static inline void Actor_Call19C8(void *arg0, s32 arg1) {
     M2C_UNK fn_801C19C8();
     fn_801C19C8(arg0, arg1);
