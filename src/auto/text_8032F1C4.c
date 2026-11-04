@@ -110,6 +110,11 @@ typedef struct CMapEntry {
     u16 index;
 } CMapEntry;
 
+typedef struct CMapScan {
+    u16 count;
+    CMapEntry entries[1];
+} CMapScan;
+
 typedef struct CMapBlock {
     u16 first;
     u16 last;
@@ -704,6 +709,38 @@ found:
 
 u8 fn_80331AB0(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 *, 7);
+}
+
+s32 fn_80331AC0(void *arg0, void *arg1, u32 code) {
+    CMapBlock *block = arg1;
+    s32 ret = 0xFFFF;
+    CMapEntry *first;
+    CMapEntry *last;
+    CMapEntry *mid;
+
+    switch (block->method) {
+    case 0:
+        ret = (u16) (block->map.direct[0] + (code - block->first));
+        break;
+    case 1:
+        ret = block->map.direct[code - block->first];
+        break;
+    case 2:
+        first = block->map.scan.entries;
+        last = &block->map.scan.entries[block->map.scan.count - 1];
+        while (first <= last) {
+            mid = first + (last - first) / 2;
+            if (mid->code < code) {
+                first = mid + 1;
+            } else if (code < mid->code) {
+                last = mid - 1;
+            } else {
+                return mid->index;
+            }
+        }
+        break;
+    }
+    return ret;
 }
 
 void fn_80331CA0(void **arg0) {
