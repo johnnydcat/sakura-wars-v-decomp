@@ -180,7 +180,6 @@ void *fn_80098C14(void *arg0, void *arg1, void *arg2, s32 arg3) {
     return arg0;
 }
 
-#pragma cplusplus reset
 void *fn_80098CFC(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(s32);
     M2C_UNK fn_8000D82C(s32);
