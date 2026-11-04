@@ -4108,26 +4108,7 @@ void fn_8001DBD8(void *arg0, void *arg1, u32 arg2, s32 arg3, u32 arg4) {
     }
 }
 
-#pragma use_lmw_stmw on
-M2C_UNK fn_8001DC68(void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8001F110(void *, u32);
-    u32 i;
-    s32 off;
 
-    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0xB0) != 0) {
-        off = 0;
-        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xAC); i++) {
-            fn_8001F110(M2C_FIELD(arg0, void **, 0x8C), i);
-            if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0x14), u32 *, 4) == (u32) arg1) {
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, u8 *, 0xA) |= 1;
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, s32 *, 0) = arg1;
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, s32 *, 4) = arg2;
-            }
-            off += 0xC;
-        }
-    }
-}
-#pragma use_lmw_stmw reset
 
 s32 fn_8001E0A4(s32 arg0, u32 arg1) {
     s32 flags;
