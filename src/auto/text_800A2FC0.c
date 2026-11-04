@@ -1891,6 +1891,11 @@ void fn_800D6448(void) {
     fn_800D6480(0);
 }
 
+s32 fn_800D657C(void) {
+    extern s32 lbl_8056FEB0;
+    return M2C_FIELD(lbl_8056FEB0, s32 *, 0x70);
+}
+
 void fn_800D6588(void) {
     M2C_UNK fn_800D63D8(void);
     M2C_UNK fn_8000C4E0(void);
