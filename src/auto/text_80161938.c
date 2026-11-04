@@ -492,6 +492,14 @@ void *fn_8016C2FC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8016F32C(void *arg0) {
+    M2C_UNK fn_800B1034(s32);
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
+        fn_800B1034(M2C_FIELD(arg0, s32 *, 0x50));
+    }
+}
+
 void fn_8016F344(void) {
 
 }
