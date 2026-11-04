@@ -2472,27 +2472,29 @@ void fn_8037CEB0(void) {
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-u32 fn_8037CEBC(void *arg0, u32 arg1, u32 arg2, u8 arg3) {
+u32 fn_8037CEBC(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
     s32 fn_8037D184(void *, s32);
     M2C_UNK fn_8037EEDC(void *, s32, s32);
     s32 fn_80379B6C(void);
+    u32 key = arg1;
+    u32 fill = arg2;
+    u8 mask = arg3;
     s32 count;
-    u8 *dst;
+    u8 *dst = arg0;
 
-    count = fn_8037D184(arg0, 0);
-    if (arg3 == 0) {
-        fn_8037EEDC(arg0, arg2, count);
+    count = fn_8037D184(dst, 0);
+    if (mask == 0) {
+        fn_8037EEDC(dst, fill, count);
     } else {
-        dst = arg0;
-        arg2 &= (u8)~arg3;
+        fill &= (u8)~mask;
         while (count != 0) {
-            arg1 ^= fn_80379B6C();
+            key ^= fn_80379B6C();
             count--;
-            *dst = arg2 | ((u8)arg1 & arg3);
+            *dst = fill | ((u8)key & mask);
             dst++;
         }
     }
-    return arg1;
+    return key;
 }
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -2807,6 +2809,11 @@ s32 fn_8037F958(void *arg0) {
 
 u8 fn_8037F970(void *arg0) {
     return M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x14) + (M2C_FIELD(arg0, s32 *, 0x20) * 0x118)), u8 *, 0xC4);
+}
+
+void fn_8037F988(void *arg0, s32 arg1, s32 arg2) {
+    void fn_80380F88(void *, s32, s32);
+    fn_80380F88(M2C_FIELD(arg0, u8 **, 0x14) + (M2C_FIELD(arg0, s32 *, 0x20) * 0x118) + 0x18, arg1, arg2);
 }
 
 s32 fn_8037F9A0(void *arg0) {
