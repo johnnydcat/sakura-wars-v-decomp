@@ -2086,6 +2086,15 @@ void fn_801A7894(s32 arg0) {
     fn_801A6EDC(arg0 - 0x34);
 }
 
+void fn_801A9494(void *arg0) {
+    extern void *lbl_8056FFBC;
+    extern M2C_UNK fn_801A9504(void *);
+
+    if (M2C_FIELD(lbl_8056FFBC, void **, 0x68) != NULL) {
+        fn_801A9504(arg0);
+    }
+}
+
 void fn_801AB02C(void) {
     M2C_UNK fn_801AA2C8();
     fn_801AA2C8();
@@ -2660,7 +2669,7 @@ void fn_801BE0EC(void) {
 }
 
 void fn_801BE0F0(void *arg0, s32 arg1) {
-    M2C_UNK fn_801A0DC8(void *);
+    void fn_801A0DC8(s32, s32);
     extern void *lbl_8056FF88;
     void *var_r5;
     
