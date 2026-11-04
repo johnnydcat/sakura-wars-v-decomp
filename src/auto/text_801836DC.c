@@ -4537,6 +4537,26 @@ void fn_801A73D8(void) {
 
 }
 
+M2C_UNK fn_801A77C0(void *arg0) {
+    extern void *lbl_8056FFBC;
+    extern void *lbl_8056FFC8;
+    extern const f32 lbl_805735AC;
+    extern const f32 lbl_805735BC;
+    u32 masked;
+    f32 step;
+    f32 value;
+
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x2F84) != 0) {
+        masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
+        step = masked == 0x0ED00000 ? lbl_805735AC : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+        value = lbl_805735BC * step + M2C_FIELD(arg0, f32 *, 0x104);
+        M2C_FIELD(arg0, f32 *, 0x104) = value;
+        if (value >= M2C_FIELD(arg0, f32 *, 0x58)) {
+            M2C_FIELD(arg0, f32 *, 0x104) = lbl_805735AC;
+        }
+    }
+}
+
 #pragma dont_inline on
 void *fn_801A7824(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
