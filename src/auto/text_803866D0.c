@@ -3644,6 +3644,13 @@ void fn_803A10FC(void) {
     fn_80346B00();
 }
 
+f32 fn_803A1194(s32 arg0) {
+    f64 fn_802247DC(f32);
+    const f32 *p = (const f32 *) arg0;
+
+    return fn_802247DC(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]);
+}
+
 void fn_803A11D0(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     f32 x;
     f32 y;
@@ -4377,6 +4384,18 @@ void fn_803A32C0(void *arg0) {
 
 s32 fn_803A33DC(s32 arg0, s32 arg1, void (*arg2)()) {
     return ((s32 (*)(s32, s32)) arg2)(arg1, arg0 + fn_803A3290((void *) (arg0 + 0x2C)) * 0xB4 + 0x64) != 0;
+}
+
+s32 fn_803A351C(void *arg0, u32 arg1) {
+    s32 var_r31;
+
+    var_r31 = 0;
+    if (arg0 != NULL && fn_803A2FEC(arg1) != 0) {
+        if (M2C_FIELD((u8 *)arg0 + arg1 * 4, s32 *, 0x2C) != 0) {
+            var_r31 = M2C_FIELD((u8 *)arg0 + arg1 * 4, s32 *, 0x24);
+        }
+    }
+    return var_r31;
 }
 
 #pragma pop
@@ -5706,8 +5725,8 @@ s32 fn_803ADDD4(u8 **arg0, s32 *out, u8 *p) {
 #pragma use_lmw_stmw on
 s32 fn_803ADE54(u8 **arg0, s32 *out, u8 *p) {
     u8 *fn_803ADFFC(u8 **, u8 *, s32);
-    s32 size;
     u8 header;
+    s32 size;
     u8 *cur;
 
     cur = p + 1;
@@ -5763,6 +5782,31 @@ u8 *fn_803ADFFC(u8 **arg0, u8 *p, s32 size) {
         return (u8 *)(p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24));
     }
     return 0;
+}
+
+s32 fn_803AF1FC(void *arg0, s32 arg1) {
+    M2C_UNK fn_803AEDE8(void *);
+    s32 fn_8021C530(u8 *, s32);
+    extern u8 *lbl_8056FC10;
+    u8 *p;
+    u8 *s;
+    s32 count;
+
+    if (arg1 == 0) {
+        return 0;
+    }
+    count = 0;
+    for (p = M2C_FIELD(arg0, u8 **, 0x24); p != NULL; p = M2C_FIELD(p, u8 **, 0x18)) {
+        s = M2C_FIELD(p, u8 **, 8);
+        if ((s != NULL ? M2C_FIELD(s, s32 *, 4) : 0) == 0) {
+            fn_803AEDE8(p + 8);
+        }
+        s = M2C_FIELD(p, u8 **, 8);
+        if (fn_8021C530(s != NULL ? s + 0xC : lbl_8056FC10, arg1) == 0) {
+            count++;
+        }
+    }
+    return count;
 }
 
 void *fn_803AF2B4(void *arg0, s32 arg1) {
