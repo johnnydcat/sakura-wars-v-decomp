@@ -1903,6 +1903,35 @@ void fn_80012F2C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
 }
 
+s32 fn_80013128(void *arg0, u32 *table, s32 base, s32 count, u32 key) {
+    u32 raw;
+    u32 value;
+    s32 half;
+    s32 mid;
+
+    if (count == 0) {
+        return -1;
+    }
+    if (count == 1) {
+        return key == table[base] ? base : -1;
+    }
+    raw = table[base];
+    if (key == (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) {
+        return base;
+    }
+    half = count / 2;
+    mid = base + half;
+    raw = table[mid];
+    value = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
+    if (key < value) {
+        return fn_80013128(arg0, table, base, half, key);
+    }
+    if (key > value) {
+        return fn_80013128(arg0, table, mid, count - half, key);
+    }
+    return mid;
+}
+
 M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
     s32 fn_80230D1C(s32);
 
@@ -3484,6 +3513,21 @@ void *fn_8001BDDC(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
+    DelObj4 *next;
+
+    while (arg1 != NULL) {
+        if (M2C_FIELD(arg1, DelObj4 **, 0xA4) != NULL) {
+            fn_8001BFA0(arg0, M2C_FIELD(arg1, DelObj4 **, 0xA4), arg2 + 1);
+        }
+        next = M2C_FIELD(arg1, DelObj4 **, 0x9C);
+        delete arg1;
+        arg1 = next;
+    }
+}
+#pragma cplusplus reset
 
 #pragma dont_inline off
 
