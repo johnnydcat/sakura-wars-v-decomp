@@ -6256,9 +6256,7 @@ extern "C" M2C_UNK fn_800C3548(void *arg0) {
     node = M2C_FIELD(arg0, DelObj10 **, 0x50);
     while (node != end) {
         next = M2C_FIELD(node, DelObj10 **, 0x28);
-        if (node != NULL) {
-            delete node;
-        }
+        delete node;
         node = next;
     }
     M2C_FIELD(arg0, void **, 0x50) = end;
