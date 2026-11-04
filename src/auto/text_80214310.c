@@ -90,9 +90,9 @@ void fn_802143DC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_803AC664(void **, const char *, ...);
     extern char lbl_803C9728[];
     extern char *lbl_8056FC10;
-    void *neg;
-    void *pos;
     void *fmt;
+    void *pos;
+    void *neg;
     char *s;
 
     fmt = NULL;
