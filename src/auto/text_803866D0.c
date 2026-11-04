@@ -862,6 +862,9 @@ void fn_8038E8AC(s32 arg0, s32 arg1) {
 }
 
 void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
+    typedef struct {
+        f32 x, y, z, w;
+    } Quat;
     void fn_8039E270();
     void fn_8039E2A8(s32, s32, s32);
     void fn_8039E2BC(s32, s32);
@@ -869,9 +872,9 @@ void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039F7B4(f32 *, const f32 *);
     void fn_8039F828(f32 *, const f32 *);
     extern s32 lbl_803DB7A0[12];
-    f32 q[4];
+    Quat q;
     f32 m[12];
-    f32 x, y, z, w;
+    f32 w, z, y, x;
 
     fn_8039E270(arg0, lbl_803DB7A0);
     if (arg2 & 0x8000) {
@@ -882,12 +885,12 @@ void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
         y = ((f32 *)arg1)[5];
         z = ((f32 *)arg1)[6];
         w = ((f32 *)arg1)[7];
-        q[0] = x;
-        q[1] = y;
-        q[2] = z;
-        q[3] = w;
-        fn_8039F7B4(q, q);
-        fn_8039F828(m, q);
+        q.x = x;
+        q.y = y;
+        q.z = z;
+        q.w = w;
+        fn_8039F7B4((f32 *)&q, (f32 *)&q);
+        fn_8039F828(m, (f32 *)&q);
         fn_8039E2A8(arg0, arg0, (s32) m);
     }
     if (arg2 & 0x2000) {
@@ -1789,6 +1792,51 @@ void fn_80393838(void) {
 
     M2C_FIELD(lbl_8056DE54, s32 *, 0x98) = 1;
 }
+
+#pragma use_lmw_stmw on
+void fn_80393934(s32 arg0) {
+    extern u8 lbl_8056DE54[156];
+    M2C_UNK fn_80315110(u8 *, s32, s32);
+    M2C_UNK fn_80315350(u8 *, M2C_UNK);
+    u8 *base;
+    u8 *p;
+    u8 *q;
+    s32 a;
+    s32 b;
+    u32 i;
+
+    a = 1;
+    b = 1;
+    switch (arg0) {
+    case 0:
+        a = 0;
+        b = 0;
+        break;
+    case 1:
+        a = 1;
+        b = 1;
+        break;
+    case 2:
+        a = 1;
+        b = 1;
+        break;
+    case 3:
+        a = 1;
+        b = 1;
+        break;
+    }
+    base = lbl_8056DE54;
+    i = 0;
+    p = base + 8;
+    q = p;
+    for (; i < M2C_FIELD(base, u32 *, 0x90); i++) {
+        fn_80315110(p, a, b);
+        fn_80315350(q, i);
+        p += 0x20;
+        q += 0x20;
+    }
+}
+#pragma use_lmw_stmw reset
 
 void fn_80393AC4(s32 arg0) {
     M2C_UNK fn_80313CE0(s32);
@@ -7461,6 +7509,43 @@ s32 fn_803ACD98(s32 arg0, const void *data, s32 size, s32 reserve) {
     memmove(rep->data, data, size);
     rep->data[size] = 0;
     return (s32)rep;
+}
+
+s32 fn_803ACE58(s32 arg0, s32 arg1, s32 reserve) {
+    M2C_UNK fn_8037D0E8(s32, M2C_UNK);
+    struct StrRep {
+        s32 capacity;
+        s32 length;
+        s32 refcount;
+        char data[1];
+    };
+    struct StrRep *rep = (struct StrRep *)arg1;
+    s32 res;
+    const char *data;
+    s32 size;
+
+    if (reserve <= 0) {
+        return (s32)rep;
+    }
+    if (rep == NULL) {
+        return fn_803ACD20(arg0, reserve);
+    }
+    if (rep != NULL && reserve + 1 <= rep->capacity) {
+        return (s32)rep;
+    }
+    data = rep->data;
+    size = rep->length;
+    if (data == NULL || size <= 0) {
+        res = 0;
+    } else {
+        res = fn_803ACD98(arg0, data, size, reserve);
+    }
+    if (rep != NULL) {
+        if (--rep->refcount == 0) {
+            fn_8037D0E8((s32)rep, 0);
+        }
+    }
+    return res;
 }
 
 #pragma use_lmw_stmw on
