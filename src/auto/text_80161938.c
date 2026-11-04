@@ -2,6 +2,14 @@
 #include "common.h"
 #pragma function_align 4
 
+typedef struct YsasObj {
+    u8 pad0[0xA8];
+    f32 unkA8;
+    f32 unkAC;
+    f32 unkB0;
+    f32 unkB4;
+} YsasObj;
+
 #pragma cplusplus on
 struct DelBase4 { u8 pad[4]; };
 struct DelObj4 : DelBase4 { virtual ~DelObj4(); };
