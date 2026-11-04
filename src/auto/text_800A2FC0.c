@@ -6648,6 +6648,8 @@ extern "C" void fn_800C802C(void *arg0, s32 arg1) {
         var_r30 += 1;
     }
 }
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -10694,15 +10696,14 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
 M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
     struct Entry { u32 id; u32 size; };
     const struct Entry *p;
-    u32 i;
     s32 total;
 
     p = arg0;
     total = 0;
-    for (i = 0; i < arg1; ) {
+    while ((u32) arg1 > 0) {
+        arg1--;
         total += p->size;
         p++;
-        arg1--;
     }
     return (u32) (total + 7) >> 3;
 }
