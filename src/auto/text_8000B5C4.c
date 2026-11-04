@@ -5698,8 +5698,8 @@ s32 fn_80021C58(void *arg0) {
 M2C_UNK fn_80021DE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8001F8E8(void *, u32, u32);
     void fn_80022A98(void *, s32, s32, s32);
-    s32 i;
     void *p;
+    s32 i;
 
     i = 0;
     for (p = M2C_FIELD(arg0, void **, 0xC8); p != NULL; p = M2C_FIELD(p, void **, 0x1C)) {
