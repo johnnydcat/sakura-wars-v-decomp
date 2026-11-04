@@ -1169,6 +1169,26 @@ s32 fn_800A89D4(void *arg0, u32 arg1) {
     return 0;
 }
 
+s32 fn_800A8A70(const void *arg0, s32 arg1) {
+    void *fn_803AB4B8(s32, s32);
+    void *fn_803AB4EC(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = (void *) M2C_FIELD(arg0, const s32 *, 0x24);
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    temp_r3 = fn_803AB4B8((s32) temp_r3, arg1);
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    temp_r3 = fn_803AB4EC(temp_r3, 0);
+    if (temp_r3 != NULL) {
+        return M2C_FIELD(temp_r3, s32 *, 0xC);
+    }
+    return 0;
+}
+
 void *fn_800A8C9C(u32 *arg0, u32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     extern char lbl_803B8E88[];
