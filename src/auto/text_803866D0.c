@@ -1728,6 +1728,13 @@ void fn_80396CB8(f32 *arg0, f32 farg0, f32 farg1) {
     fn_80396AD8(arg0, farg0, farg1);
 }
 
+void fn_80396CBC(void *arg0, f32 farg0) {
+    void fn_80396B30(void *, f32);
+
+    fn_80396B30(arg0, farg0);
+    fn_80396B30((u8 *) arg0 + 0x30, farg0);
+}
+
 void fn_80396D00(void *arg0, f32 farg0, f32 farg1) {
     void fn_80396BE0(void *, f32, f32);
 
@@ -3234,6 +3241,26 @@ void fn_8039F364(s32 arg0) {
     fn_80314D70(obj, arg0, M2C_FIELD(lbl_80570BEC, u16 *, 0x1E), M2C_FIELD(lbl_80570BEC, u16 *, 0x20), M2C_FIELD(lbl_80570BEC, u16 *, 0x18), 0, 0, 0);
     fn_80314FD0(obj, 1, 1, lbl_80575BB0, lbl_80575BB0, lbl_80575BB0, 0, 0, 0);
     fn_80315350(obj, 0);
+}
+
+void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
+    f32 fn_8039DF20(f32);
+    M2C_UNK fn_8039E040(f32 *, f32 *, s32);
+    f32 s;
+    f32 c;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    x = M2C_FIELD(arg1, f32 *, 0);
+    y = M2C_FIELD(arg1, f32 *, 4);
+    z = M2C_FIELD(arg1, f32 *, 8);
+    fn_8039E040(&s, &c, arg2 >> 1);
+    s = s / fn_8039DF20(x * x + y * y + z * z);
+    M2C_FIELD(arg0, f32 *, 0) = x * s;
+    M2C_FIELD(arg0, f32 *, 4) = y * s;
+    M2C_FIELD(arg0, f32 *, 8) = z * s;
+    M2C_FIELD(arg0, f32 *, 0xC) = c;
 }
 
 s32 fn_8039FE3C(void) {
@@ -5464,6 +5491,29 @@ s64 fn_803AD394(u8 **arg0) {
     fn_803ADC1C(arg0, &ret, b & 3, fn_803ADFFC(arg0, p + 1, ((b >> 2) & 3) + 1));
     return ret.v;
 }
+
+s32 fn_803ADE54(u8 **arg0, s32 *out, u8 *p) {
+    u8 *fn_803ADFFC(u8 **, u8 *, u8);
+    u8 header;
+    s32 size;
+    u8 *cur;
+
+    cur = p + 1;
+    header = *p;
+    if ((header & 0xC0) != 0x40) {
+        return 0;
+    }
+    size = ((header >> 4) & 3) + 1;
+    out[1] = (s32)fn_803ADFFC(arg0, cur, size);
+    cur += size;
+    size = ((header >> 2) & 3) + 1;
+    out[2] = (s32)fn_803ADFFC(arg0, cur, size);
+    cur += size;
+    out[0] = header & 3;
+    out[3] = (s32)cur;
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 void *fn_803ADFC8(void *arg0, u32 arg1) {
     u8 *temp_r5;
