@@ -423,16 +423,8 @@ s32 fn_8000C480(void *arg0) {
     s32 sum = 0;
     s32 i;
 
-    for (i = 0; i < 0xA61E; i++) {
-        sum += p[0];
-        sum += p[1];
-        sum += p[2];
-        sum += p[3];
-        sum += p[4];
-        sum += p[5];
-        sum += p[6];
-        sum += p[7];
-        p += 8;
+    for (i = 0; i < 0x530F0; i++) {
+        sum += *p++;
     }
     return sum;
 }
@@ -473,6 +465,25 @@ s32 fn_8000C684(void *arg0) {
     }
     fn_8000905C(0);
     return 1;
+}
+
+s32 fn_8000C7EC(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000ECA8(const void *, ...);
+    M2C_UNK fn_800D9CB4(s32);
+    s32 fn_80213DF0(void *);
+    extern u8 lbl_803DDD20[];
+    u8 *entry;
+
+    if (arg0 == NULL || arg1 < 0 || arg1 > 0x30) {
+        return 0;
+    }
+    entry = (u8 *) arg0 + arg1 * 0x11CC;
+    fn_8000ECA8(lbl_803DDD20 + 0x1E, arg1, M2C_FIELD(entry, u16 *, 0xD3C4));
+    if (M2C_FIELD(entry, u8 *, 0xD3C8) == 0) {
+        return 0;
+    }
+    fn_800D9CB4(M2C_FIELD(entry, s32 *, 0xD3CC));
+    return fn_80213DF0(entry + 0xD3D0) != 0;
 }
 
 #pragma pop
