@@ -143,14 +143,8 @@ s32 fn_8000812C(void) {
 s32 fn_80008168(void) {
     s32 fn_800160C8();
     s32 x = fn_800160C8();
-    s32 result = 0;
 
-    if (x >= 2000) {
-        if (x <= 2999) {
-            result = 1;
-        }
-    }
-    return result;
+    return 2000 <= x && x <= 2999;
 }
 
 s32 fn_800081A4(void) {
