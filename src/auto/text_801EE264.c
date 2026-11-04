@@ -39,6 +39,16 @@ typedef struct {
 } Variant;
 
 
+u8 fn_801EF138(void *arg0, s32 arg1) {
+    u8 *p;
+
+    p = M2C_FIELD(arg0, u8 **, 0x40);
+    if (p != NULL) {
+        return p[arg1];
+    }
+    return 0;
+}
+
 s32 fn_801F0184(s32 arg0, s32 arg1, s32 arg2) {
     return arg2 + ((arg1 + 1) * 0x64);
 }
