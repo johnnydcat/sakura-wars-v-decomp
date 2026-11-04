@@ -176,10 +176,10 @@ void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, u8 arg2) {
 
     arg0->unk1 = arg0->unk1 < arg2 ? arg2 : arg0->unk1;
     for (i = 0; i < arg2; i++) {
-        arg0->unk4[i].v[0] = arg1->v[0];
-        arg0->unk4[i].v[1] = arg1->v[1];
-        arg0->unk4[i].v[2] = arg1->v[2];
-        arg0->unk4[i].v[3] = arg1->v[3];
+        CopyPair32(&arg0->unk4[i].v[0], &arg1->v[0]);
+        CopyPair32(&arg0->unk4[i].v[1], &arg1->v[1]);
+        CopyPair32(&arg0->unk4[i].v[2], &arg1->v[2]);
+        CopyPair32(&arg0->unk4[i].v[3], &arg1->v[3]);
         arg1++;
     }
 }
@@ -483,6 +483,17 @@ void fn_8032A120(s32 arg0, s32 arg1) {
 void fn_8032A160(s32 arg0) {
     fn_80324BC0(arg0 + 0x18);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8032A170(VNode8032A *arg0, s32 arg1, s32 arg2) {
+    void *p;
+
+    p = arg0->s6(arg1);
+    if (p != NULL) {
+        M2C_FIELD(p, s8 *, 0xE) = (s8) (arg2 == 0);
+    }
+}
+#pragma cplusplus reset
 
 void fn_8032A650(s32 *arg0) {
     *arg0 = -1;
