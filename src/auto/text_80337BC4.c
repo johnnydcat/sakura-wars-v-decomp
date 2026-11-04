@@ -1700,12 +1700,14 @@ void __OSPlayTimeAlarmExpired(void) {
     fn_803540A0(stack);
 }
 
+#pragma push
+#pragma optimization_level 1
 void __init_user(void) {
     void __init_cpp(void);
 
     __init_cpp();
 }
-
+#pragma pop
 void __init_cpp(void) {
     extern void (*_ctors[])(void);
     void (**ctor)(void);
@@ -1930,7 +1932,7 @@ void fn_8035A5A0(void) {
     void fn_8035A7E0(AxVoice *);
     AxVoice *vpb;
 
-    while ((vpb = AxPopCallback()) != NULL) {
+    for (vpb = AxPopCallback(); vpb != NULL; vpb = AxPopCallback()) {
         if (vpb->priority != 0) {
             if (vpb->callback != NULL) {
                 vpb->callback(vpb);
@@ -2953,6 +2955,24 @@ f32 fn_8035FA74(void *arg0) {
         temp_f1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), f32 *, 8);
     }
     return temp_f1;
+}
+
+s32 fn_8035FA90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_8038DFD4(u8 *, s32, u8 *);
+    M2C_UNK fn_8038EA7C(s32, u8 *, u16);
+    u8 sp8[0x38];
+    s32 ret;
+
+    ret = 0;
+    if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
+        if (fn_8038DFD4(sp8, arg2 + 0x40, (u8 *)arg0 + 0x3C) != 0) {
+            fn_8038EA7C(arg1, sp8, M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), u16 **, 0x10)[arg3]);
+            ret = 1;
+        } else {
+            fn_8036A57C(3, 0x4A);
+        }
+    }
+    return ret;
 }
 
 s32 fn_8035FB34(void *arg0) {
