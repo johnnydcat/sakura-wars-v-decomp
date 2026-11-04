@@ -3105,6 +3105,17 @@ void *fn_80375F40(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80375FD8(void *arg0) {
+    void fn_803763D4(void *);
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 0x18); p != NULL; p = M2C_FIELD(p, void **, 8)) {
+        if (M2C_FIELD(p, void **, 0) != NULL) {
+            fn_803763D4(M2C_FIELD(p, void **, 0));
+        }
+    }
+}
+
 s32 fn_80376020(void *arg0, s32 arg1) {
     void *fn_8000D760(M2C_UNK);
     s32 temp_r0;
