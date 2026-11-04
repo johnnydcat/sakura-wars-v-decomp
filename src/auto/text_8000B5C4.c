@@ -320,7 +320,8 @@ static inline void SetAll_800222C8(void *obj, s32 val) {
 static inline void Apply_800222C8(void *self, s32 slot) {
     extern s32 lbl_805709A0;
 
-    if (slot < 0) {
+    if (slot >= 0) {
+    } else {
         return;
     }
     if (slot < 8) {
@@ -5867,17 +5868,8 @@ void fn_800222A0(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_800222C8(void *arg0, s32 arg1) {
-    extern s32 lbl_805709A0;
-
     if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
-        if (arg1 < 0) {
-            return;
-        }
-        if (arg1 < 8) {
-            SetSlot_800222C8((void *) lbl_805709A0, arg1, M2C_FIELD(arg0, s32 **, 0xC)[arg1 + 1]);
-        } else {
-            SetAll_800222C8((void *) lbl_805709A0, *M2C_FIELD(arg0, s32 **, 0xC));
-        }
+        Apply_800222C8(arg0, arg1);
     }
 }
 
