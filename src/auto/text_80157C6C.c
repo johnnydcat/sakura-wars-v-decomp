@@ -82,6 +82,7 @@ void fn_8015AF6C(void *arg0) {
     }
 }
 
+#pragma auto_inline off
 s32 fn_8015B594(const void *arg0) {
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
