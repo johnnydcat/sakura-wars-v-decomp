@@ -2432,6 +2432,16 @@ void fn_80399F5C(void *arg0, void *arg1, f32 farg0) {
     fn_80399E34();
 }
 
+void fn_80399FB4(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1, f32 farg2) {
+    void fn_80399D94(void);
+    void fn_80399E34(void);
+    M2C_UNK fn_8038D6C0(void *, void *, void *, f32, f32, f32);
+
+    fn_80399D94();
+    fn_8038D6C0(arg0, arg1, arg2, farg0, farg1, farg2);
+    fn_80399E34();
+}
+
 s32 fn_8039A03C(void *arg0, void *arg1) {
     void fn_80399D94(void);
     void fn_80399E34(void);
@@ -5716,15 +5726,17 @@ s32 fn_803A8CBC(void *arg0) {
 }
 
 void fn_803A8CD8(void *arg0, const void *arg1) {
+    u16 a;
+    u16 b;
     u16 spA;
     u16 sp8;
-    u16 b;
 
-    spA = M2C_FIELD(arg1, const u16 *, 0);
+    a = M2C_FIELD(arg1, const u16 *, 0);
     M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg1, const s32 *, 4);
     M2C_FIELD(arg0, s32 *, 8) = M2C_FIELD(arg1, const s32 *, 8);
     M2C_FIELD(arg0, s32 *, 0xC) = M2C_FIELD(arg1, const s32 *, 0xC);
     b = M2C_FIELD(arg1, const u16 *, 2);
+    spA = a;
     M2C_FIELD(arg0, s16 *, 0) = __lhbrx(&spA, 0);
     sp8 = b;
     M2C_FIELD(arg0, s16 *, 2) = __lhbrx(&sp8, 0);
