@@ -942,7 +942,7 @@ void fn_802298A8(s32 *arg0, s32 *arg1) {
         return;
     }
     i = 0;
-    while (thread != 0) {
+    while (thread) {
         if (thread == *(u32 *) 0x800000E4) {
             *arg1 = i;
         }
