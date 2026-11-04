@@ -216,6 +216,29 @@ void fn_8014AEB8(void *arg0, s32 arg1) {
     M2C_FIELD(obj, u16 *, 0x128) &= 0xBFFF;
 }
 
+s32 fn_8014AF38(void *arg0, s32 arg1) {
+    M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
+    extern s32 lbl_80401940[];
+    extern const f32 lbl_80572F14;
+    s32 *entry = (s32 *) ((u8 *) lbl_80401940 + arg1 * 0x28);
+    void *obj = M2C_FIELD(arg0, void ***, 0x60)[entry[0]];
+    s32 cur;
+
+    if (!(M2C_FIELD(obj, s32 *, 0xF0) & 0x8000)) {
+        return 0;
+    }
+    cur = M2C_FIELD(obj, s32 *, 0x114);
+    if ((cur == entry[2] || cur == entry[6]) && cur != entry[4]) {
+        fn_80165394(obj, entry[4], 1, -1, lbl_80572F14, lbl_80572F14);
+    } else if ((cur == entry[3] || cur == entry[7]) && cur != entry[5]) {
+        fn_80165394(obj, entry[5], 1, -1, lbl_80572F14, lbl_80572F14);
+    } else {
+        return 0;
+    }
+    M2C_FIELD(obj, u16 *, 0x128) &= 0xBFFF;
+    return 1;
+}
+
 void fn_8014B02C(void *arg0, s32 arg1) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
     extern s32 lbl_80401940[];
