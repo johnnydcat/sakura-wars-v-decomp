@@ -105,6 +105,9 @@ struct VBase4Args {
 extern "C" void fn_80022978(void *);
 extern "C" M2C_UNK fn_8037D388(s32, s32, s32);
 extern "C" s32 lbl_8056FDA0;
+struct PmfObj_8006063C;
+typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
+extern "C" const PmfFn_8006063C lbl_803B7BB8[];
 #pragma cplusplus reset
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
@@ -5640,14 +5643,13 @@ s32 fn_8002F970(void) {
 
 void fn_8002F978(void *arg0) {
     void *p;
-    f32 w, z, y, x;
 
     p = M2C_FIELD(arg0, void **, 0x2C);
-    w = SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0xC));
-    z = SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 8));
-    y = SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 4));
-    x = SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0));
-    SetVec4_80046DF0((f32 *) ((u8 *) arg0 + 0x30), x, y, z, w);
+    SetVec4_80046DF0((f32 *) ((u8 *) arg0 + 0x30),
+                     SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0)),
+                     SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 4)),
+                     SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 8)),
+                     SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0xC)));
     M2C_FIELD(arg0, s32 *, 0) |= 0x10000000;
 }
 
