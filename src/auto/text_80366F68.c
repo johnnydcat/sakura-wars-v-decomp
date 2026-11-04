@@ -22,6 +22,18 @@ static u8 lbl_8050D7E0[208];
 static u8 lbl_8050D530[0x2B0];
 static u8 lbl_8050D480[0xB0];
 
+typedef struct ListObj {
+    s32 unk0;
+    s32 unk4;
+    u8 pad8[8];
+    u8 *unk10;
+    struct ListObj *unk14;
+    struct ListObj *unk18;
+    struct ListObj *unk1C;
+    u8 pad20[0xC];
+    s32 unk2C;
+} ListObj;
+
 typedef struct {
     u8 pad[0xC];
     void *objs[4][2];
