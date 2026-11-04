@@ -1,6 +1,14 @@
 /* Functions from 0x80214310 to 0x80215470, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct VaListStruct {
+    char gpr;
+    char fpr;
+    char reserved[2];
+    char *input_arg_area;
+    char *reg_save_area;
+} VaListStruct;
+
 void *fn_80214310(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void *fn_8001787C(s32);
@@ -163,8 +171,10 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
 
 void fn_80214E88(void) {
     M2C_UNK __OSMaskInterrupts(s32);
+    M2C_UNK fn_80214BA0(void *, s32, s32);
     s32 spC;
     s32 sp8;
+    s32 err;
 
     __OSMaskInterrupts(0x18000);
     while ((*(volatile u32 *)0xCD006834 & 1) == 1) {
@@ -173,8 +183,12 @@ void fn_80214E88(void) {
     spC = 0xB4000000;
     sp8 = 0xD4000000;
     *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
-    Send_80214E88(&spC);
-    Send_80214E88(&sp8);
+    err = fn_80214BA0(&spC, 4, 1) == 0;
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
+    err |= fn_80214BA0(&sp8, 4, 1) == 0;
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
     *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
 }
 
