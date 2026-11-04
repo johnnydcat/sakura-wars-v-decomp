@@ -2211,13 +2211,14 @@ void fn_800B4614(void *arg0, u32 arg1, s32 arg2) {
         u8 padA[2];
     } Group;
     u32 i;
+    Group *g;
     u32 j;
 
     if (arg2 == 0) {
         return;
     }
     for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), u32 *, 8); i++) {
-        Group *g = &M2C_FIELD(arg0, Group **, 0x1C)[i];
+        g = &M2C_FIELD(arg0, Group **, 0x1C)[i];
 
         for (j = 0; j < g->unk9; j++) {
             Entry *e = &g->unk4[j];
