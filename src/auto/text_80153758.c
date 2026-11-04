@@ -8,8 +8,19 @@ struct ObjBase {
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
+struct OwnerObj {
+    u8 pad0[0x194];
+    DelObj *list194[7];
+    u8 pad1[0x1D4 - 0x1B0];
+    DelObj *list1D4[6];
+};
 extern "C" void fn_8000D82C(void *);
+extern "C" void fn_801559E4(void *arg0);
+extern "C" void fn_80156BDC(void *arg0);
+extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 #pragma cplusplus off
+
+extern const char lbl_803C01DC[];
 
 void fn_80153758(s32 arg0) {
     M2C_UNK fn_8014F2FC(s32);
@@ -33,6 +44,31 @@ void fn_80153D60(void *arg0) {
     return;
 do_call:
     fn_8014B5B4(arg0);
+}
+
+void fn_80153D84(void *arg0) {
+    M2C_UNK fn_8014B6A0();
+    M2C_UNK fn_80164E5C(s32);
+    u32 i;
+    s32 off;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x4C) == 8) {
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
+        goto do_call;
+    }
+    return;
+do_call:
+    fn_8014B6A0();
+    for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x1A0); i++, off += 4) {
+        if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0) != 0) {
+            fn_80164E5C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0));
+        }
+    }
 }
 
 void fn_80153E1C(void *arg0) {
@@ -247,6 +283,33 @@ void fn_80155DCC(void *arg0) {
     }
     fn_8014B5B4(arg0);
     return;
+}
+
+void fn_80155DF0(void *arg0) {
+    M2C_UNK fn_8014B6A0();
+    M2C_UNK fn_80164E5C(s32);
+    u32 i;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
+    case 5:
+    case 0:
+        return;
+    default:
+        fn_8014B6A0();
+        for (i = 0; i < 6; i++) {
+            if (M2C_FIELD(arg0, s32 *, 0x1D4 + i * 4) != 0) {
+                fn_80164E5C(M2C_FIELD(arg0, s32 *, 0x1D4 + i * 4));
+            }
+        }
+        for (i = 0; i < 7; i++) {
+            if (M2C_FIELD(arg0, s32 *, 0x194 + i * 4) != 0) {
+                fn_80164E5C(M2C_FIELD(arg0, s32 *, 0x194 + i * 4));
+            }
+        }
+    }
 }
 
 void fn_80155E9C(void *arg0) {
