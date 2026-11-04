@@ -5608,6 +5608,16 @@ s32 fn_80034CCC(void) {
     return 0x1F4;
 }
 
+void fn_80034CD4(void *arg0) {
+    M2C_UNK fn_80035C10(void *, s32);
+
+    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0x54) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x30);
+    fn_80035C10(arg0, 1);
+}
+
 void fn_80035230(s32 *arg0) {
     M2C_UNK fn_80022D84(void *);
     void fn_80035AAC(s32 *);
