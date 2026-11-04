@@ -3426,11 +3426,11 @@ void fn_80249188(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
     void (*func)(s32);
-    s32 *entry;
     volatile s32 *p = lbl_80462198;
+    s32 i;
     s32 tmp;
 
-    entry = (s32 *) &p[0x68 / 4];
+    i = 0;
     while (p[0x9D8 / 4] == 1) {
         fn_802BB4A0();
         tmp = p[0x4C / 4]++;
@@ -3439,7 +3439,7 @@ void fn_80249188(void) {
             fn_803540A0(&p[0x398 / 4]);
             func = (void (*)(s32)) p[0x68 / 4];
             if (func != NULL) {
-                func(entry[1]);
+                func(((volatile s32 (*)[2]) (p + 0x68 / 4))[i][1]);
             }
         }
     }
@@ -5481,6 +5481,18 @@ s32 fn_80279A54(void) {
     return 0;
 }
 
+void fn_80279FD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_80272BE8();
+    M2C_UNK fn_80272D98();
+    M2C_UNK fn_8027A06C(s32, s32, s32, s32);
+
+    if (fn_80272D98() != 0) {
+        fn_80272BE8(0, 0xFF000185);
+    } else {
+        fn_8027A06C(arg0, arg1, arg2, arg3);
+    }
+}
+
 void fn_8027A054(s32 arg0) {
     extern u8 lbl_80489F58[128];
     M2C_UNK fn_8027A06C(s32, s32, s32, s32);
@@ -7081,7 +7093,26 @@ void fn_8028790C(void *arg0, s32 arg1) {
 
 #pragma dont_inline off
 void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
-    inline_80287B1C(arg0, arg1, arg2);
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    u8 *base;
+
+    memset(arg0, 0, 0xA0);
+    base = (u8 *)(((u32)arg1 + 0x1F) & ~0x1F);
+    arg0[0x4 / 4] = 0;
+    arg0[0x8 / 4] = 0;
+    arg0[0xC / 4] = 0;
+    arg0[0x28 / 4] = 1;
+    arg0[0x2C / 4] = 0;
+    arg0[0x34 / 4] = 0;
+    arg0[0x38 / 4] = (s32)base;
+    arg0[0x3C / 4] = arg0[0x38 / 4] + 0x400;
+    arg0[0x40 / 4] = arg0[0x3C / 4] + 0x400;
+    arg0[0x44 / 4] = arg0[0x40 / 4] + 0x400;
+    arg0[0x50 / 4] = (s32)arg1;
+    arg0[0x54 / 4] = arg2;
+    arg0[0x58 / 4] = -1;
+    arg0[0x64 / 4] = 0;
+    arg0[0] = 1;
 }
 s32 fn_80287C20(s32 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8048A048[1320];
