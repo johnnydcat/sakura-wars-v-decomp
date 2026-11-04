@@ -81,6 +81,13 @@ static inline f32 ClampF32(f32 x, f32 lo, f32 hi) {
     return x;
 }
 
+static inline f32 LookupRatio(const f32 *table, f32 x) {
+    f32 half = x * lbl_805751C0;
+    f32 scaled = lbl_805751D4 * half;
+
+    return ClampF32(table[(s32) (lbl_805751C0 + scaled)], lbl_805751D8, lbl_805751BC);
+}
+
 static inline s32 ClampIndex(s32 x) {
     if (x > 0x7F) {
         return 0x7F;
@@ -660,8 +667,8 @@ s32 fn_802AFC20(void *arg0, s32 arg1) {
         u8 a;
         s32 b;
     } e;
-    u8 *p;
     s32 s;
+    u8 *p;
 
     p = M2C_FIELD(arg0, u8 **, 0);
     if (p == NULL) {
@@ -680,7 +687,7 @@ s32 fn_802AFC20(void *arg0, s32 arg1) {
     e = *(struct Entry *) (p + arg1 * 0xC + 0xC);
     return fn_802AFB70(e.a, e.b, s);
 }
-
+#pragma dont_inline reset
 void fn_802AFCB0(void **arg0, void *arg1) {
     void *temp;
 
