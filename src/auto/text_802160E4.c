@@ -822,6 +822,26 @@ s32 gdev_cc_close(void) {
     return 0;
 }
 
+s32 gdev_cc_write(u8 *data, s32 size) {
+    s32 fn_80214A88(void *, s32);
+    extern s32 lbl_80570098;
+    s32 written;
+
+    if (lbl_80570098 == 0) {
+        return -0x2711;
+    } else {
+        while (size > 0) {
+            written = fn_80214A88(data, size);
+            if (written == 0) {
+                break;
+            }
+            data += written;
+            size -= written;
+        }
+    }
+    return 0;
+}
+
 s32 gdev_cc_pre_continue(void) {
     M2C_UNK fn_80214B9C();
     fn_80214B9C();
