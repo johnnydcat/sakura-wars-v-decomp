@@ -265,7 +265,6 @@ void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
     typedef struct { s32 a; s32 b; } Slot;
     s32 fn_80392878(s32);
     void **obj;
-    Slot *cur;
     s32 count;
     u32 i;
     Slot *slot;
@@ -275,17 +274,11 @@ void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
         if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
             slot = (Slot *)(arg0 + 0x20);
             obj = arg2;
-            i = 0;
-            cur = (Slot *)(arg0 + 0x20);
-            do {
-                if (slot->a != 0 && fn_80392878(M2C_FIELD(*obj, s32 *, 0x10)) != 0) {
-                    fn_803886F0(*obj, count, (s32)cur, arg3, i, arg4);
+            for (i = 0; i < 3; i++) {
+                if (slot[i].a != 0 && fn_80392878(M2C_FIELD(obj[i], s32 *, 0x10)) != 0) {
+                    fn_803886F0(obj[i], count, (s32)slot + i * 8, arg3, i, arg4);
                 }
-                i++;
-                slot++;
-                obj++;
-                cur++;
-            } while (i < 3);
+            }
         }
     }
 }
@@ -337,11 +330,16 @@ void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
     fn_8038B430(arg0, 0, arg1, arg2);
 }
 
-void fn_8038B6B8(f32 *arg0, f32 *arg1) {
-    f32 fn_80346AB0(f32 *);
+#pragma push
+#pragma opt_strength_reduction off
+void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
+    f32 fn_80346AB0(f32 (*)[4]);
     extern const f32 lbl_80575908;
     const f32 one = lbl_80575908;
     f32 scale;
+    f32 x;
+    f32 y;
+    f32 z;
     s32 i;
 
     for (i = 0; i < 2; i++) {
@@ -349,13 +347,16 @@ void fn_8038B6B8(f32 *arg0, f32 *arg1) {
         if (i == 1) {
             scale = -scale;
         }
-        arg0[i * 4 + 0] = scale * arg1[i * 4 + 0];
-        arg0[i * 4 + 1] = scale * arg1[i * 4 + 1];
-        arg0[i * 4 + 2] = scale * arg1[i * 4 + 2];
-        arg0[i * 4 + 3] = one;
+        x = scale * arg1[i][0];
+        y = scale * arg1[i][1];
+        z = scale * arg1[i][2];
+        arg0[i][0] = x;
+        arg0[i][1] = y;
+        arg0[i][2] = z;
+        arg0[i][3] = one;
     }
 }
-
+#pragma pop
 void fn_8038B884(s32 arg0, s16 arg1) {
     *(s16 *) 0xCC008000 = arg1;
 }
