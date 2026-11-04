@@ -1126,27 +1126,17 @@ f32 fn_8039227C(f32 farg0) {
     return sum;
 }
 
-void fn_80392618(void *arg0, const void *arg1) {
-    f32 d;
-    f32 c;
-    f32 b;
-    f32 a;
+void fn_80392618(void *arg0, const f32 *arg1) {
+    f32 *dst;
 
-    if (arg0 == NULL) {
+    if ((arg0 == NULL) || (arg1 == NULL)) {
         return;
     }
-    if (arg1 == NULL) {
-        return;
-    } else {
-        a = M2C_FIELD(arg1, f32 *, 0);
-        b = M2C_FIELD(arg1, f32 *, 4);
-        c = M2C_FIELD(arg1, f32 *, 8);
-        d = M2C_FIELD(arg1, f32 *, 0xC);
-        M2C_FIELD(arg0, f32 *, 0x100) = a;
-        M2C_FIELD(arg0, f32 *, 0x104) = b;
-        M2C_FIELD(arg0, f32 *, 0x108) = c;
-        M2C_FIELD(arg0, f32 *, 0x10C) = d;
-    }
+    dst = &M2C_FIELD(arg0, f32 *, 0x100);
+    dst[0] = arg1[0];
+    dst[1] = arg1[1];
+    dst[2] = arg1[2];
+    dst[3] = arg1[3];
 }
 
 void fn_80392650(void *arg0) {
@@ -5533,11 +5523,12 @@ s32 fn_803ADDD4(u8 **arg0, s32 *out, u8 *p) {
     return 1;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_803ADE54(u8 **arg0, s32 *out, u8 *p) {
     u8 *fn_803ADFFC(u8 **, u8 *, u8);
-    u8 header;
-    s32 size;
     u8 *cur;
+    u8 size;
+    u8 header;
 
     cur = p + 1;
     header = *p;
