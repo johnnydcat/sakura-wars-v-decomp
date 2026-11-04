@@ -90,7 +90,9 @@ void fn_80083E10(void *arg0) {
 }
 #pragma dont_inline reset
 
+#pragma dont_inline on
 void fn_80083E58(void *arg0) {
+    struct Flags80083E58 { u32 unk0; u32 pad0 : 16; u32 loaded : 1; };
     void fn_80083D58();
     u32 fn_8001FEB8(s32, s32);
     void fn_8009429C(void *, s32 *);
@@ -98,11 +100,12 @@ void fn_80083E58(void *arg0) {
     extern u8 lbl_805719C0[8];
     s32 sp8;
     u32 idx;
-    u32 hi;
     s32 var_r3;
     void *temp_r3;
-    s8 a;
-    s8 b;
+    u32 hi;
+    u8 b;
+    u8 a;
+    u8 zero;
 
     if (M2C_FIELD(arg0, s32 *, 0x58) == 0) {
         fn_80083D58(arg0);
@@ -118,19 +121,62 @@ void fn_80083E58(void *arg0) {
         hi = idx >> 16;
         a = lbl_805719B8[hi];
         b = lbl_805719C0[hi];
+        zero = 0;
         M2C_FIELD(arg0, u32 *, 0xC4) = idx;
-        M2C_FIELD(arg0, s8 *, 0xBE) = idx;
-        M2C_FIELD(arg0, s8 *, 0xBC) = a;
-        M2C_FIELD(arg0, s8 *, 0xBD) = b;
-        M2C_FIELD(arg0, s32 *, 0x94) = a;
-        M2C_FIELD(arg0, s32 *, 0x98) = b;
-        M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
-        M2C_FIELD(arg0, s8 *, 0xBF) = 0;
+        M2C_FIELD(arg0, u8 *, 0xBC) = a;
+        M2C_FIELD(arg0, u8 *, 0xBD) = b;
+        M2C_FIELD(arg0, u8 *, 0xBE) = idx;
+        M2C_FIELD(arg0, s32 *, 0x94) = (s8)a;
+        M2C_FIELD(arg0, s32 *, 0x98) = (s8)b;
+        M2C_FIELD(arg0, u8 *, 0xBF) = zero;
+        ((struct Flags80083E58 *)arg0)->loaded = 1;
         sp8 = 0;
         fn_8009429C(arg0, &sp8);
     }
 }
 
+void fn_80083F18(void *arg0) {
+    void fn_80083FDC();
+    void fn_8008405C();
+    void fn_800840B8();
+    void fn_80084110();
+    void fn_80084190();
+    void fn_800179FC(void *, ...);
+    void fn_8009429C(void *, s32 *);
+    extern M2C_UNK lbl_803E93C8[4];
+    s32 spC;
+    s32 sp8;
+
+    if (M2C_FIELD(arg0, s32 *, 0x38) != 3) {
+        spC = 0;
+        fn_8009429C(arg0, &spC);
+        return;
+    }
+    switch (M2C_FIELD(arg0, s32 *, 0x3C)) {
+    case 0:
+        fn_80083FDC();
+        return;
+    case 1:
+        fn_8008405C();
+        return;
+    case 2:
+        fn_800840B8();
+        return;
+    case 3:
+        fn_80084110();
+        return;
+    case 4:
+        fn_80084190();
+        return;
+    default:
+        fn_800179FC(arg0, lbl_803E93C8);
+        sp8 = -1;
+        fn_8009429C(arg0, &sp8);
+        return;
+    }
+}
+
+#pragma dont_inline reset
 void fn_80083FDC(void *arg0) {
     void fn_8009429C(void *, s32 *);
     M2C_UNK fn_80084218(void *);
