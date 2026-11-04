@@ -8555,6 +8555,46 @@ u8 *fn_803AB86C(u8 *arg0, u8 *arg1) {
     return arg0;
 }
 
+u8 *fn_803AB950(u8 *arg0, u8 *arg1) {
+    void fn_80379EB8(const char *, ...);
+    extern char lbl_803DBC58[];
+    extern u8 lbl_80439F30[];
+    u8 *owner;
+    u8 *tail;
+    u8 *next;
+
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439F30;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4B534154;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, u8 **, 0x2C) = arg1;
+    if (arg1 == NULL) {
+        fn_80379EB8(lbl_803DBC58 + 0x1C);
+        M2C_FIELD(arg0, s32 *, 0x18) |= 0x0EF08000;
+        return arg0;
+    }
+    owner = M2C_FIELD(arg1, u8 **, 0x30);
+    M2C_FIELD(arg0, u8 **, 0x30) = owner;
+    M2C_FIELD(arg0, s32 *, 0x14) = ++M2C_FIELD(owner, s32 *, 0x14);
+    tail = M2C_FIELD(arg1, u8 **, 0x20);
+    if (tail == NULL) {
+        M2C_FIELD(arg1, u8 **, 0x20) = arg0;
+        M2C_FIELD(arg0, u8 **, 0x28) = arg1;
+    } else {
+        while ((next = M2C_FIELD(tail, u8 **, 0x24)) != NULL) {
+            tail = next;
+        }
+        M2C_FIELD(tail, u8 **, 0x24) = arg0;
+        M2C_FIELD(arg0, u8 **, 0x28) = tail;
+    }
+    return arg0;
+}
+
 #pragma push
 #pragma dont_inline on
 void *fn_803ABB74(void *arg0, u32 arg1) {
