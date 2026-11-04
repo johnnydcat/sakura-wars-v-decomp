@@ -169,6 +169,22 @@ extern "C" void fn_801F077C(void *arg0) {
         M2C_FIELD(arg0, void **, 0x3C) = NULL;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_801F07CC(void *arg0) {
+    s32 zero;
+    s32 i;
+
+    zero = 0;
+    for (i = 0; i < 3; i++) {
+        if (M2C_FIELD((u8 *) arg0 + i * 4, VChild **, 0x40) != NULL) {
+            M2C_FIELD((u8 *) arg0 + i * 4, VChild **, 0x40)->destroy();
+            M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x40) = zero;
+        }
+    }
+}
+#pragma cplusplus off
+
 #pragma cplusplus off
 
 s32 fn_801F083C(s32 arg0) {
