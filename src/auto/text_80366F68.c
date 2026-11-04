@@ -33,6 +33,14 @@ struct SoundHandle {
 };
 #pragma cplusplus reset
 
+static inline s32 Sound_mode(s32 loop) {
+    s32 mode = 0;
+    if (loop != 0) {
+        mode = 2;
+    }
+    return mode;
+}
+
 static u8 lbl_8050D8D8[32];
 static u8 lbl_8050D8B0[40];
 static u8 lbl_8050D7E0[208];
