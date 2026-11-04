@@ -20,8 +20,11 @@ typedef struct {
 extern s32 lbl_804E73B8[];
 
 static inline void CopyPair32(Pair32 *dst, const Pair32 *src) {
-    dst->x = src->x;
-    dst->y = src->y;
+    f32 x = src->x;
+    f32 y = src->y;
+
+    dst->x = x;
+    dst->y = y;
 }
 
 #pragma cplusplus on
