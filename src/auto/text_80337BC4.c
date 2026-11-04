@@ -1719,7 +1719,7 @@ void __OSPlayTimeAlarmExpired(void) {
 }
 
 #pragma push
-#pragma optimization_level 1
+#pragma peephole off
 void __init_user(void) {
     void __init_cpp(void);
 
@@ -3059,6 +3059,23 @@ s32 fn_8035FB34(void *arg0) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_8035FC3C(void) {
+    extern void *lbl_80570978;
+    extern void *lbl_8057097C;
+
+    if (lbl_80570978 != 0) {
+        delete (DelObj *)lbl_80570978;
+        lbl_80570978 = 0;
+    }
+    if (lbl_8057097C != 0) {
+        ((Slot3Obj *)lbl_8057097C)->slot3();
+        lbl_8057097C = 0;
+    }
+    return 1;
+}
+#pragma cplusplus reset
 
 void fn_8035FDD0(f32 farg0) {
     extern void *lbl_80570978;
