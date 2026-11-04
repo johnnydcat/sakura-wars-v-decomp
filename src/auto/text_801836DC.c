@@ -6345,19 +6345,29 @@ void fn_801C01AC(void *arg0) {
 extern "C" M2C_UNK fn_8036B39C(void *, f32);
 extern "C" f32 fn_80381588(u32);
 extern "C" void fn_801C02F0(void *arg0, s32 arg1) {
+    typedef struct {
+        u8 pad0[0xB0];
+        s32 unkB0;
+        u8 pad1[0x1A8 - 0xB4];
+        void *unk1A8;
+        u8 pad2[0x1D4 - 0x1AC];
+        f32 unk1D4;
+        f32 unk1D8;
+        u32 unk1DC;
+    } Timer;
     extern const f32 lbl_80573860;
-    f32 temp_f1;
+    Timer *self;
 
-    if (M2C_FIELD(arg0, u32 *, 0x1DC) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A8), u32 *, 0x40)) {
+    self = (Timer *) arg0;
+    if (self->unk1DC == M2C_FIELD(self->unk1A8, u32 *, 0x40)) {
         if (arg1 == 0) {
-            M2C_FIELD(arg0, f32 *, 0x1D4) = lbl_80573860;
+            self->unk1D4 = lbl_80573860;
         } else {
-            M2C_FIELD(arg0, f32 *, 0x1D4) = lbl_80573860 / fn_80381588(arg1);
+            self->unk1D4 = lbl_80573860 / fn_80381588(arg1);
         }
-        temp_f1 = M2C_FIELD(arg0, f32 *, 0x1D4);
-        M2C_FIELD(arg0, f32 *, 0x1D8) = temp_f1;
-        fn_8036B39C(M2C_FIELD(arg0, void **, 0x1A8), temp_f1);
-        M2C_FIELD(arg0, s32 *, 0xB0) |= 0x10000000;
+        self->unk1D8 = self->unk1D4;
+        fn_8036B39C(self->unk1A8, self->unk1D4);
+        self->unkB0 |= 0x10000000;
     }
 }
 
