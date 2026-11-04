@@ -581,19 +581,23 @@ void *fn_802A44F0(void *arg0, s32 arg1) {
     s32 fn_8029B430();
     M2C_UNK fn_8029B550();
     extern s32 lbl_80415D58[];
+    u8 *p;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 8) = lbl_80415D58;
         M2C_FIELD(arg0, void **, 0xC) = lbl_80415D58 + 5;
         fn_8029B550(fn_8029B430(), arg0);
-        if ((u8 *) arg0 + 0x94 != NULL && (u8 *) arg0 + 0x98 != NULL) {
-            fn_802B1800((u8 *) arg0 + 0x98, 0);
+        p = (u8 *) arg0 + 0x94;
+        if (p != NULL && p + 4 != NULL) {
+            fn_802B1800(p + 4, 0);
         }
-        if ((u8 *) arg0 + 0x6C != NULL && (u8 *) arg0 + 0x70 != NULL) {
-            fn_802B1800((u8 *) arg0 + 0x70, 0);
+        p = (u8 *) arg0 + 0x6C;
+        if (p != NULL && p + 4 != NULL) {
+            fn_802B1800(p + 4, 0);
         }
-        if ((u8 *) arg0 + 0x44 != NULL && (u8 *) arg0 + 0x48 != NULL) {
-            fn_802B1800((u8 *) arg0 + 0x48, 0);
+        p = (u8 *) arg0 + 0x44;
+        if (p != NULL && p + 4 != NULL) {
+            fn_802B1800(p + 4, 0);
         }
         if (arg1 > 0) {
             fn_8000D810(arg0);
