@@ -1895,6 +1895,17 @@ void fn_80014F44(void *arg0) {
     }
 }
 
+s32 fn_80015330(void *arg0, s32 arg1) {
+    s32 fn_8037F914(void *, s32);
+    s16 val;
+
+    val = *(s16 *) ((char *) arg0 + arg1 * 2 + 0x1F0);
+    if (val == 0) {
+        return fn_8037F914(arg0, arg1);
+    }
+    return val;
+}
+
 void *fn_80015504(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
