@@ -59,7 +59,6 @@ typedef struct OSMutexThread {
     OSMutex *mutexTail;
 } OSMutexThread;
 
-#define SI_PACKET_MOVED
 typedef struct SiPacket {
     s32 chan;
     void *output;
