@@ -2068,6 +2068,21 @@ void fn_80012DF4(s32 arg0, s32 arg1, f32 farg0) {
     }
 }
 
+s32 fn_80012E54(s32 arg0, f32 farg0) {
+    extern const f32 lbl_80570E4C;
+    extern const f32 lbl_80570E5C;
+    f32 t;
+    f32 val;
+
+    t = lbl_80570E4C - farg0;
+    if (lbl_80570E5C == farg0) {
+        val = M2C_FIELD(arg0, s32 *, 0x798);
+    } else {
+        val = (s32) (t * (t * (M2C_FIELD(arg0, s32 *, 0x798) - M2C_FIELD(arg0, s32 *, 0x79C))) + M2C_FIELD(arg0, s32 *, 0x79C));
+    }
+    return val;
+}
+
 #pragma pop
 
 void fn_80012F2C(void *arg0, s32 arg1) {
