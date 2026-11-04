@@ -46,6 +46,13 @@ typedef struct Obj638 {
     u8 unk638[8];
 } Obj638;
 
+typedef struct ResKey {
+    u8 pad[0x34];
+    u32 unk34;
+    u32 unk38;
+    char name[1];
+} ResKey;
+
 typedef struct Id12 {
     u16 unk0[6];
 } Id12;
