@@ -636,11 +636,9 @@ void fn_802029A8(s32 arg0) {
 
 f32 fn_80203544(void *arg0, void *arg1, void *arg2);
 f32 fn_80203464(void *arg0, s32 arg1, s32 arg2) {
-    extern f32 lbl_8057485C;
-    f32 sum;
     s32 i;
+    f32 sum = 0.0f;
 
-    sum = lbl_8057485C;
     if (arg1 < arg2) {
         for (i = arg1; i < arg2; i++) {
             sum += M2C_FIELD((u8 *)arg0 + i * 0x28, f32 *, 0xBC) + fn_80203544(arg0, M2C_FIELD((u8 *)arg0 + i * 0x28, void **, 0xA4), M2C_FIELD((u8 *)arg0 + i * 0x28, void **, 0xCC));
