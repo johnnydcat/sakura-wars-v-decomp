@@ -758,6 +758,24 @@ s32 fn_8038F4D8(M2C_UNK arg0) {
     return 1;
 }
 
+void fn_8038F78C(void *arg0) {
+    void fn_8038F290(s32 *);
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    s32 obj;
+    s32 off;
+    u32 i;
+
+    if (M2C_FIELD(arg0, void **, 0x30) != NULL) {
+        for (i = 0, off = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), u32 *, 4); off += 4, i++) {
+            obj = *(s32 *)(M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), u8 **, 8) + off);
+            if (obj != 0) {
+                fn_8038F290(&obj);
+            }
+        }
+    }
+    fn_8039EBF0((M2C_UNK) arg0, 0x110);
+}
+
 f32 fn_8038F944(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 4);
 }
