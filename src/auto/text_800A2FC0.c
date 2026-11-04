@@ -5542,20 +5542,13 @@ void fn_800CE920(void *arg0) {
 
 void fn_800CE95C(void *arg0) {
     s32 fn_8000F1B8();
-    M2C_UNK fn_800ADB50(void *, s32, f32, f32, f32);
+    M2C_UNK fn_800ADB50(s32, s32, f32, f32, f32);
     extern const f32 lbl_8057201C;
     extern const f32 lbl_80572020;
     extern const f32 lbl_80572024;
-    void *temp;
 
-    if (fn_8000F1B8() == 0) {
-        return;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x70) == 0) {
-        return;
-    }
-    if ((temp = M2C_FIELD(arg0, void **, 0x5C)) != NULL) {
-        fn_800ADB50(temp, 0x46, lbl_8057201C, lbl_80572020, lbl_80572024);
+    if ((fn_8000F1B8() != 0) && (M2C_FIELD(arg0, s32 *, 0x70) != 0) && (M2C_FIELD(arg0, s32 *, 0x5C) != 0)) {
+        fn_800ADB50(M2C_FIELD(arg0, s32 *, 0x5C), 0x46, lbl_8057201C, lbl_80572020, lbl_80572024);
     }
 }
 
