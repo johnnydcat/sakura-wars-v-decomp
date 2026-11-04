@@ -4057,11 +4057,15 @@ void fn_8039F728(f32 *arg0, const f32 *arg1, const f32 *arg2) {
 void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
     void fn_80346B60(f32 *, f32 *);
     f32 q[4];
-    f32 w = arg1[3];
-    f32 z = arg1[2];
-    f32 y = arg1[1];
-    f32 x = arg1[0];
+    f32 w;
+    f32 z;
+    f32 y;
+    f32 x;
 
+    x = arg1[0];
+    y = arg1[1];
+    z = arg1[2];
+    w = arg1[3];
     q[0] = x;
     q[1] = y;
     q[2] = z;
