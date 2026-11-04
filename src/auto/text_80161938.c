@@ -547,9 +547,9 @@ void fn_801682CC(s32 arg0, s32 arg1) {
     fn_801668F4((void *) (arg0 - 0x34), arg1);
 }
 
-void fn_801682D4(s32 arg0) {
-    M2C_UNK fn_80167220(s32);
-    fn_80167220(arg0 - 0x34);
+void fn_801682D4(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80167220(s32, s32);
+    fn_80167220(arg0 - 0x34, arg1);
 }
 
 void *fn_80168378(void *arg0, s32 arg1) {
