@@ -37,7 +37,7 @@ typedef struct {
 } Unk74;
 
 typedef struct {
-    s32 unk0;
+    s32 unk0[1];
 } Unk4;
 
 typedef struct {
@@ -9520,6 +9520,33 @@ void fn_80273844(void *arg0, u8 arg1, s64 arg2) {
 
 s32 fn_80274308(void) {
     return 1;
+}
+
+s32 fn_80274A44(u8 *arg0) {
+    M2C_UNK fn_8026DFA8();
+    M2C_UNK fn_80272BE8();
+    M2C_UNK fn_80274B00();
+    M2C_UNK fn_80274C18(s32 arg0, s32 arg1);
+    s32 *temp_r31;
+    void *temp_r30;
+
+    temp_r31 = (s32 *) (arg0 + 0x2240);
+    *(s32 **) (arg0 + 0x2024) = temp_r31;
+    fn_80274B00(temp_r31);
+    temp_r30 = (void *) fn_8026DE10();
+    if (temp_r30 == NULL) {
+        return fn_80272BE8(0, 0xFF000D08);
+    }
+    if (fn_8026DD2C(temp_r30, (void (*)(s32)) fn_80274C18, (s32) arg0) != 0) {
+        fn_8026DFA8(temp_r30);
+        return fn_80272BE8(0, 0xFF000D09);
+    }
+    *temp_r31 = (s32) temp_r30;
+    *(s32 *) (arg0 + 0x39A0) = 0;
+    *(s32 *) (arg0 + 0x39A4) = 0;
+    *(s32 *) (arg0 + 0x39A8) = 0;
+    *(s32 *) (arg0 + 0x39AC) = 0;
+    return 0;
 }
 
 M2C_UNK fn_80274C18(s32 arg0, s32 arg1) {
