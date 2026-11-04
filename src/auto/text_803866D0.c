@@ -1781,11 +1781,15 @@ void fn_80395B10(s32 arg0, void **arg1, f32 farg2) {
 }
 
 void fn_80395B20(f32 *arg0, f32 *arg1) {
-    f32 y = arg0[1];
-    f32 x = arg0[0];
-    f32 tx = arg1[8] + (arg1[0] * x + arg1[4] * y);
-    f32 ty = arg1[9] + (arg1[1] * x + arg1[5] * y);
+    f32 x;
+    f32 y;
+    f32 tx;
+    f32 ty;
 
+    y = arg0[1];
+    x = arg0[0];
+    tx = arg1[8] + (arg1[0] * x + arg1[4] * y);
+    ty = arg1[9] + (arg1[1] * x + arg1[5] * y);
     arg0[0] = tx;
     arg0[1] = ty;
 }
@@ -6396,6 +6400,26 @@ s32 fn_803AD450(s32 *arg0) {
         return (s32) fn_803ADFC8(arg0, info[0]);
     }
     return 0;
+}
+
+s32 fn_803AD4A0(s32 *arg0) {
+    s32 fn_803ADD20(s32 *, s32 *, s32);
+    s32 fn_803ADEE8(s32 *, s32 *, s32);
+    s32 info[4];
+    s32 entry[6];
+    s32 n;
+    s32 next;
+
+    if (fn_803ADD20(arg0, info, *arg0) == 0) {
+        return 0;
+    }
+    next = info[2];
+    n = 0;
+    while (fn_803ADEE8(arg0, entry, next) != 0 && entry[0] != 0xC0) {
+        next = entry[5];
+        n++;
+    }
+    return n;
 }
 
 s32 fn_803ADDD4(u8 **arg0, s32 *out, u8 *p) {
