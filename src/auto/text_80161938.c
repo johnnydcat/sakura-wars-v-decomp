@@ -2704,20 +2704,17 @@ void fn_801763D4(void *arg0) {
     Tmp77540 tmp;
     Ref77540 *obj;
     s32 count;
+    void *target = NULL;
     void *sub;
-    void *mgr;
     s32 flag;
 
     tmp.ptr = NULL;
     tmp.f0 = 0;
     tmp.f10 = NULL;
-    mgr = lbl_8056FF88;
-    if (mgr != NULL) {
-        mgr = M2C_FIELD(mgr, void **, 0x98);
-    } else {
-        mgr = NULL;
+    if (lbl_8056FF88 != NULL) {
+        target = M2C_FIELD(lbl_8056FF88, void **, 0x98);
     }
-    sub = M2C_FIELD(mgr, void **, 0x58);
+    sub = M2C_FIELD(target, void **, 0x58);
     if (sub != NULL) {
         flag = M2C_FIELD(sub, s32 *, 4) & 0x20000000;
     } else {
