@@ -419,19 +419,21 @@ s32 fn_802BCB70(void) {
 
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_802BCB80(M2C_UNK arg0) {
+void fn_802BCB80(s32 arg0) {
     u64 __OSGetSystemTime(void);
     u64 fn_80215B2C(u64, u64);
-    u64 start;
+    s64 start;
+    s64 elapsed;
 
     start = __OSGetSystemTime();
-    while ((s64) fn_80215B2C((__OSGetSystemTime() - start) * 8, 0x1E6) < arg0) {
-    }
+    do {
+        elapsed = fn_80215B2C((__OSGetSystemTime() - start) * 8, 0x1E6);
+    } while (elapsed < arg0);
 }
 #pragma pop
 
 void fn_802BD4A0(u8 arg0) {
-    M2C_UNK fn_802BCB80(M2C_UNK);
+    void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
     extern s32 lbl_8057030C;
     u8 buf[2];
@@ -458,7 +460,7 @@ void fn_802BD4A0(u8 arg0) {
 }
 
 void fn_802BD540(u8 arg0) {
-    M2C_UNK fn_802BCB80(M2C_UNK);
+    void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
     u8 buf[2];
 
@@ -469,7 +471,7 @@ void fn_802BD540(u8 arg0) {
 }
 
 void fn_802BD580(void) {
-    M2C_UNK fn_802BCB80(M2C_UNK);
+    void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
     extern u8 lbl_8056F624;
     extern u8 lbl_8056F625;
@@ -484,7 +486,7 @@ void fn_802BD580(void) {
 }
 
 void fn_802BD5E0(void) {
-    M2C_UNK fn_802BCB80(M2C_UNK);
+    void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
     extern u8 lbl_8056F627;
     extern u8 lbl_8056F628;
@@ -500,7 +502,7 @@ void fn_802BD5E0(void) {
 }
 
 void fn_802BD650(void) {
-    M2C_UNK fn_802BCB80(M2C_UNK);
+    void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
     extern u8 lbl_8056F62B;
     extern u8 lbl_8056F62C;
@@ -533,7 +535,7 @@ void fn_802BE5B0(void) {
 }
 
 void fn_802BE5D0(void) {
-    M2C_UNK fn_802BCB80(M2C_UNK);
+    void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
     extern u8 lbl_8056F62F;
     u8 buf[2];
@@ -549,7 +551,7 @@ void fn_802BE5D0(void) {
 }
 
 void fn_802BE630(void) {
-    M2C_UNK fn_802BCB80(M2C_UNK);
+    void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
     extern s32 lbl_80570300;
     extern s32 lbl_8057030C;
@@ -574,7 +576,7 @@ void fn_802BE6C0(void) {
 }
 
 void __VISetRGBModeImm(void) {
-    M2C_UNK fn_802BCB80(M2C_UNK);
+    void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
     extern s32 lbl_8057030C;
     u8 buf[2];
@@ -727,11 +729,15 @@ s32 fn_802BFA80(void) {
 
 void fn_802C0850(s32 arg0, void *arg1) {
     extern void *lbl_804A6CD0[];
-    void **slot = &lbl_804A6CD0[arg0];
-    void *p = *slot;
-    s32 type = M2C_FIELD(p, s32 *, 0x8B8);
-    s32 inc = 0;
+    void **slot;
+    s32 type;
+    void *p;
+    s32 inc;
 
+    slot = &lbl_804A6CD0[arg0];
+    inc = 0;
+    p = *slot;
+    type = M2C_FIELD(p, s32 *, 0x8B8);
     if ((u32) (type - 3) <= 2 && M2C_FIELD(arg1, u16 *, 0) == 0x1C10) {
         inc = 1;
     }
