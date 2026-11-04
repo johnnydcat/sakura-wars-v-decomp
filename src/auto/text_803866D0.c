@@ -314,7 +314,8 @@ void fn_80388BF0(s32 arg0, u32 arg1) {
     lbl_8056D5F0[2] = temp_r7 >> 1;
     lbl_8056D5F0[1] = arg0 + temp_r3;
     lbl_8056D5F0[5] = 0;
-    lbl_8056D5F0[4] = temp_r7 - lbl_8056D5F0[2];
+    temp_r7 -= lbl_8056D5F0[2];
+    lbl_8056D5F0[4] = temp_r7;
     lbl_8056D5F0[3] = lbl_8056D5F0[1] + lbl_8056D5F0[2];
     lbl_8056D5F0[6] = lbl_8056D5F0[1];
     lbl_8056D5F0[7] = lbl_8056D5F0[3];
