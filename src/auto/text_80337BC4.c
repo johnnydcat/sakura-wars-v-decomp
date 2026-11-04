@@ -5,6 +5,29 @@ volatile u32 __IPCRegs[8] : 0xCD000000;
 
 extern u8 Scb_804EE300[84];
 
+void fn_80338820(void *arg0, s32 arg1);
+void fn_80338860(void *arg0, s32 arg1);
+void fn_803388A0(void *arg0, u8 arg1);
+
+typedef struct SeqParams {
+    u8 pad00[0x68];
+    s32 unk68;
+    s32 unk6C[16];
+    s32 unkAC[16];
+    u8 unkEC[16];
+} SeqParams;
+
+typedef struct SeqTrack {
+    u8 pad00[4];
+    void *unk4;
+    SeqParams *unk8;
+    u8 unkC;
+    u8 padD[0x2C - 0xD];
+    s32 unk2C;
+    u8 pad30[4];
+    s32 unk34;
+} SeqTrack;
+
 extern s32 IpcFdArray_804E8100[];
 extern u32 IpcReqPtrArray_804E8180[];
 
@@ -329,6 +352,18 @@ void fn_8033A300(void *arg0) {
     fn_80338860(M2C_FIELD(arg0, void **, 4), M2C_FIELD(arg0, s32 **, 8)[0xAC / 4 + M2C_FIELD(arg0, u8 *, 0xC)] >> 16);
     fn_80338920(M2C_FIELD(arg0, void **, 4), fn_8033A2D0(arg0));
     fn_803388A0(M2C_FIELD(arg0, void **, 4), M2C_FIELD(arg0, u8 **, 8)[0xEC + M2C_FIELD(arg0, u8 *, 0xC)]);
+}
+
+void fn_8033A4B0(void *arg0) {
+    extern f32 lbl_803D855C;
+    s32 temp_r4;
+    void *temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, void **, 0x10);
+    M2C_FIELD(arg0, f32 *, 0x24) = (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), u16 *, 2) / lbl_803D855C;
+    temp_r4 = (M2C_FIELD(arg0, u8 *, 0xD) - M2C_FIELD(temp_r5, u8 *, 0)) * 100;
+    M2C_FIELD(arg0, s32 *, 0x28) = temp_r4;
+    M2C_FIELD(arg0, s32 *, 0x28) = (temp_r4 + M2C_FIELD(temp_r5, s16 *, 2)) << 16;
 }
 
 void fn_8033AB50(void *arg0) {
@@ -2790,8 +2825,9 @@ void fn_8035E080(void *arg0) {
 void fn_8035E0A0(void *arg0) {
     extern const s32 lbl_803D8738[];
     void fn_8039B674(s32, s32, s32);
-    s8 idx = M2C_FIELD(arg0, s8 *, 0x4C);
-    fn_8039B674((M2C_FIELD(arg0, u32 *, 0x10) >> 2) & 1, lbl_803D8738[(s32)(idx - 1)], idx);
+    s32 flag = (M2C_FIELD(arg0, u32 *, 0x10) >> 2) & 1;
+    u8 idx = M2C_FIELD(arg0, u8 *, 0x4C);
+    fn_8039B674(flag, lbl_803D8738[(s8) idx - 1], (s8) idx);
 }
 
 extern const s32 lbl_803D8738[];
@@ -2827,13 +2863,17 @@ void fn_8035E150(void *arg0) {
     void fn_80392710(s32);
     void fn_80392750(s32);
     void fn_803927B0(s32);
+    struct Obj {
+        u8 pad0[0x4D];
+        u8 pad4d : 2;
+        u8 mode : 3;
+        u8 idx : 3;
+    } *obj = arg0;
     u32 mode;
-    u8 bits;
 
-    fn_80392710(lbl_803D8758[M2C_FIELD(arg0, u8 *, 0x4D) & 7]);
-    bits = M2C_FIELD(arg0, u8 *, 0x4D);
-    mode = (bits >> 3) & 7;
-    if (!((bits >> 3) & 4)) {
+    fn_80392710(lbl_803D8758[obj->idx]);
+    if (!(obj->mode & 4)) {
+        mode = obj->mode;
         if (mode >= 4) {
             mode = 3;
         }
