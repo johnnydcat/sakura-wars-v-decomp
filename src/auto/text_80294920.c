@@ -35,6 +35,17 @@ s32 fn_80295310(s32 arg0, s32 arg1, s32 arg2) {
     return var_r0;
 }
 
+void fn_80295380(void *arg0) {
+    void fn_8035AA80(s32);
+    s32 temp;
+
+    temp = M2C_FIELD(arg0, s32 *, 0);
+    if (temp == 0) {
+        return;
+    }
+    fn_8035AA80(temp);
+}
+
 s32 fn_80295BA0(void *arg0, void *arg1) {
     if ((u16) M2C_FIELD(arg0, u16 *, 0x1E) != (u16) M2C_FIELD(arg1, u16 *, 0)) {
         return 1;
@@ -72,8 +83,62 @@ s32 fn_80295BA0(void *arg0, void *arg1) {
     return M2C_FIELD(arg0, u16 *, 0x34) != M2C_FIELD(arg1, u16 *, 0x16);
 }
 
+void *fn_802976A0(void) {
+    M2C_UNK __register_global_object(void *, void *, void *);
+    void *fn_80297730(void *, s32);
+    extern u8 lbl_8048BEB0[];
+    extern u8 lbl_8048BEBC[];
+    extern s8 lbl_80570170;
+    u8 *self;
+    void *list0;
+    void *list1;
+    void *list2;
+
+    if (lbl_80570170 == 0) {
+        self = lbl_8048BEBC;
+        M2C_FIELD(self, s32 *, 0) = 0;
+        list0 = self + 4;
+        M2C_FIELD(self, void **, 4) = list0;
+        M2C_FIELD(self, void **, 8) = list0;
+        M2C_FIELD(self, s32 *, 0xC) = 0;
+        list1 = self + 0x10;
+        M2C_FIELD(self, void **, 0x10) = list1;
+        M2C_FIELD(self, void **, 0x14) = list1;
+        M2C_FIELD(self, s32 *, 0x18) = 0;
+        list2 = self + 0x1C;
+        M2C_FIELD(self, void **, 0x1C) = list2;
+        M2C_FIELD(self, void **, 0x20) = list2;
+        M2C_FIELD(self, s8 *, 0x24) = 0;
+        __register_global_object(self, fn_80297730, lbl_8048BEB0);
+        lbl_80570170 = 1;
+    }
+    return lbl_8048BEBC;
+}
+
 s32 fn_802977C0(s32 arg0, s32 arg1) {
     return (arg1 + 0x10) * 0x48;
+}
+
+void fn_802977D0(u8 *arg0, u8 *arg1, u32 arg2) {
+    void *fn_80294920(void *);
+    M2C_UNK fn_802B1930(void *, void **, void *);
+    void *sp8;
+    u32 i;
+    void *obj;
+
+    if (arg0[0x24] == 0) {
+        M2C_FIELD(arg0, u32 *, 0x28) = arg2 / 72;
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x28); i++) {
+            obj = arg1;
+            if (obj != NULL) {
+                obj = fn_80294920(obj);
+            }
+            sp8 = arg0 + 0x10;
+            fn_802B1930(arg0 + 0xC, &sp8, (u8 *) obj + 0x40);
+            arg1 += 0x48;
+        }
+        arg0[0x24] = 1;
+    }
 }
 
 void *fn_80297E30(void *arg0) {
