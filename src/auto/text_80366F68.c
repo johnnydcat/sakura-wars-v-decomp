@@ -5209,6 +5209,30 @@ void fn_8037D1A4(void *arg0, s32 arg1) {
     fn_8037DE9C(arg0, var_r4);
 }
 
+void *fn_8037D1B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_8037D510(s32, s32, s32, s32);
+    extern u8 lbl_80439648[];
+    s32 zero = 0;
+
+    M2C_FIELD(arg0, s32 *, 4) = zero;
+    M2C_FIELD(arg0, s32 *, 8) = zero;
+    M2C_FIELD(arg0, s32 *, 0xC) = zero;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439648;
+    M2C_FIELD(arg0, s32 *, 0) = 0x50414548;
+    M2C_FIELD(arg0, s32 *, 0x18) = zero;
+    M2C_FIELD(arg0, s8 *, 0x20) = zero;
+    M2C_FIELD(arg0, s8 *, 0x21) = zero;
+    M2C_FIELD(arg0, s32 *, 0x1C) = zero;
+    if (fn_8037D510(arg1, arg2, arg3, 0) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+        M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x14) = zero;
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+    }
+    return arg0;
+}
+
 void *fn_8037D26C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
