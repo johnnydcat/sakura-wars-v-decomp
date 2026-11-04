@@ -4328,6 +4328,8 @@ void fn_800EE544(void *arg0) {
     fn_800B6C20((s32) arg0 + 0x5A8);
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_800EE55C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800BC29C(s32, s32, s32);
     M2C_UNK fn_800BC65C(s32, s32, s32);
