@@ -16111,7 +16111,7 @@ s32 fn_801385D8(void) {
 #pragma auto_inline off
 void fn_80138630(s32 arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(s32);
-    M2C_UNK fn_801386A0(s32);
+    void fn_801386A0(s32);
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
 
