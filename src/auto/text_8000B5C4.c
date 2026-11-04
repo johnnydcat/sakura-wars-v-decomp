@@ -12106,10 +12106,7 @@ void fn_80056BC8(void *arg0) {
     u32 raw;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
-    if (flags & 0x40000000) {
-        return;
-    }
-    if ((flags & 0x08000000) ? 1 : 0) {
+    if ((flags & 0x40000000) || (flags & 0x08000000)) {
         return;
     }
     if (fn_80022D84(arg0) == 0) {
