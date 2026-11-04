@@ -3289,8 +3289,8 @@ void fn_8001AEA4(void *arg0, s32 arg1) {
 s32 fn_8001B1D0(void *arg0, s32 arg1) {
     s32 fn_8001EA6C(void *, u32);
     s32 fn_8001ED50(void *, u32);
-    s32 result;
     u32 i;
+    s32 result;
     u32 *obj;
 
     result = 0;
