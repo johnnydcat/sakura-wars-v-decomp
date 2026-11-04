@@ -56,7 +56,7 @@ void fn_8007BF64(void *arg0) {
 }
 
 void fn_8007BF78(void *arg0) {
-    void fn_8007BFE4();
+    void fn_8007BFE4(s32, void *);
     M2C_UNK fn_8000D810(void *);
     void *p;
     void *next;
@@ -65,7 +65,7 @@ void fn_8007BF78(void *arg0) {
     M2C_FIELD(arg0, void **, 0x94) = NULL;
     while (p != NULL) {
         next = M2C_FIELD(p, void **, 0x14);
-        fn_8007BFE4(arg0, p);
+        fn_8007BFE4((s32)arg0, p);
         fn_8000D810(p);
         p = next;
     }
