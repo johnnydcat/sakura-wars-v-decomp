@@ -171,6 +171,37 @@ u32 fn_802183B0(u16 *dst, s8 *src, u32 n) {
     }
     return i;
 }
+
+#pragma use_lmw_stmw on
+u32 wcstombs(u8 *dst, u16 *src, u32 n) {
+    extern u8 lbl_8040B970[72];
+    M2C_UNK fn_8021C474(s32, s32, s32);
+    u8 buf[8];
+    s32 num;
+    u32 count;
+    u16 *p;
+
+    count = 0;
+    if (dst == NULL || src == NULL) {
+        return 0;
+    }
+    p = src;
+    while (count <= n) {
+        if (*p == 0) {
+            dst[count] = 0;
+            break;
+        }
+        num = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), s32 (**)(u8 *, u16), 0x24)(buf, *p++);
+        if (count + num > n) {
+            break;
+        }
+        fn_8021C474((s32) (dst + count), (s32) buf, num);
+        count += num;
+    }
+    return count;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma push
