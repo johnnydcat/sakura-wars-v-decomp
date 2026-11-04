@@ -42,6 +42,12 @@ void *fn_80326030(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80326B90(VObj80326 *arg0) {
+    arg0->s4(0);
+}
+#pragma cplusplus reset
+
 void fn_80327390(s32 *arg0) {
     *arg0 = -1;
 }
