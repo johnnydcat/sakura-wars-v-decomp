@@ -1964,16 +1964,18 @@ void fn_802A0A50(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 #pragma dont_inline off
-void fn_802A0AC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#pragma cplusplus on
+extern "C" void fn_802A0AC0(FxObj *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, void **, 0x28C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x27C) = arg2;
     M2C_FIELD(arg0, s32 *, 0x280) = arg3;
     M2C_FIELD(arg0, s32 *, 0x284) = arg4;
     M2C_FIELD(arg0, u8 *, 0x288) = 1;
     if (!startStreamRead(arg0)) {
-        M2C_FIELD(*(void **) arg0, void (**)(void *), 0x10)(arg0);
+        arg0->slot2();
     }
 }
+#pragma cplusplus off
 void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_80298C10(void *, s32);
     M2C_UNK fn_8029FD30(void *, s32, s32);
