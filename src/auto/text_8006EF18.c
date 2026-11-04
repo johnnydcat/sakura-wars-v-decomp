@@ -1,6 +1,8 @@
 /* Functions from 0x8006EF18 to 0x8006F894, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma function_align 4
+
 #pragma cplusplus on
 struct ActorVt {
     u8 pad0[0x10];
@@ -74,6 +76,42 @@ void fn_8006F03C(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_8006F580(void *arg0) {
+    typedef struct Pair {
+        s32 a;
+        s32 b;
+    } Pair;
+    void fn_8009429C(void *, s32 *);
+    M2C_UNK fn_80094E5C(void *, s32, s32 *);
+    u64 fn_803ADAB8(Pair *, s32);
+    s32 fn_803ADB7C(Pair *, s32);
+    extern s32 lbl_8056EF2C;
+    Pair sp20;
+    u64 sp18;
+    s32 sp10;
+    s32 spC;
+    s32 sp8;
+
+    sp20 = *M2C_FIELD(arg0, Pair **, 0x38);
+    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    case 0:
+        if (fn_803ADB7C(&sp20, lbl_8056EF2C) == 0) {
+            sp10 = 0;
+            fn_8009429C(arg0, &sp10);
+            break;
+        }
+        sp18 = fn_803ADAB8(&sp20, lbl_8056EF2C);
+        spC = sp18;
+        fn_80094E5C(arg0, 0x01171000, &spC);
+        M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58) + 1;
+        break;
+    case 1:
+        sp8 = 0;
+        fn_8009429C(arg0, &sp8);
+        break;
+    }
+}
+
 s32 fn_8006F794(u8 **arg0) {
     void fn_8000ED4C(void *, ...);
     extern u8 lbl_803E7C10[23];
@@ -84,5 +122,37 @@ s32 fn_8006F794(u8 **arg0) {
         return 6;
     }
     return (*p >> 5) & 7;
+}
+
+s32 fn_8006F7E4(s32 *arg0, s32 arg1) {
+    void fn_8000ED4C(void *, ...);
+    extern u8 lbl_803E7C10[23];
+    u8 *p;
+    s32 len;
+    u8 v;
+    s32 i;
+
+    if (arg0 == NULL || arg0[0] == 0) {
+        fn_8000ED4C(lbl_803E7C10);
+        return 0;
+    }
+    for (i = 0; i < arg1; i++) {
+        arg0[1]++;
+        while (1) {
+            p = (u8 *) arg0[0];
+            v = *p;
+            len = v & 0x1F;
+            if (((v >> 5) & 7) == 6) {
+                arg0[1] = 0;
+                return 0;
+            }
+            if (arg0[1] < len) {
+                break;
+            }
+            arg0[1] -= len;
+            arg0[0] = (s32) (p + 1);
+        }
+    }
+    return 0;
 }
 
