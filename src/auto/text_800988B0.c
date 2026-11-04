@@ -1,6 +1,8 @@
 /* Functions from 0x800988B0 to 0x80098DB0, found by decomp-toolkit. */
 #include "common.h"
 
+extern u8 lbl_803EB1E8[];
+
 s32 fn_8009891C(s32 arg0, s32 arg1) {
     M2C_UNK fn_8000D810(s32);
     M2C_UNK fn_8009695C(s32, M2C_UNK);
@@ -17,11 +19,42 @@ s32 fn_8009891C(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80098A74(void *arg0, void *arg1) {
+    extern const f32 lbl_80571B44;
+
+    switch (M2C_FIELD(arg1, u32 *, 8)) {
+    case 0:
+    case 1:
+        M2C_FIELD(arg0, s32 *, 0x10C) = M2C_FIELD(arg0, s32 *, 0x10C) | 0x8000;
+        M2C_FIELD(arg0, f32 *, 0x1C4) = lbl_80571B44;
+        M2C_FIELD(arg0, s32 *, 0x134) = M2C_FIELD(arg0, s32 *, 0x134) | 0x1000;
+        break;
+    case 2:
+        M2C_FIELD(arg0, s32 *, 0x134) = M2C_FIELD(arg0, s32 *, 0x134) & ~0x1000;
+        break;
+    case 3:
+    case 4:
+        M2C_FIELD(arg0, s32 *, 0x10C) = M2C_FIELD(arg0, s32 *, 0x10C) & ~0x8000;
+        break;
+    }
+    return 1;
+}
+
 s32 fn_80098AE0(void *arg0) {
     u16 flag;
 
     flag = M2C_FIELD(arg0, s32 *, 0x134) & 0x1000;
     return flag == 0;
+}
+
+s32 fn_80098AF4(void *arg0, void *arg1) {
+    M2C_UNK fn_800BB240(void *, s32);
+    extern const f32 lbl_80571B44;
+
+    fn_800BB240((u8 *) arg0 + 0x130, M2C_FIELD(arg1, s32 *, 8));
+    M2C_FIELD(arg0, f32 *, 0x1C4) = lbl_80571B44;
+    M2C_FIELD(arg0, s32 *, 0x134) = M2C_FIELD(arg0, s32 *, 0x134) | 0x1000;
+    return 0;
 }
 
 s32 fn_80098B40(void *arg0) {
