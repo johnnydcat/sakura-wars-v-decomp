@@ -60,6 +60,18 @@ static inline u64 SwapU64(u64 v) {
     return r.q;
 }
 
+#define SWPAIR_TOP
+typedef struct { s32 x; s32 y; } SwPair;
+
+static inline SwPair SwPair_Swap(SwPair v) {
+    SwPair t;
+    SwPair r;
+    t = v;
+    r.y = __lwbrx(&t.x, 0);
+    r.x = __lwbrx(&t.y, 0);
+    return r;
+}
+
 typedef struct {
     u32 gpr;
     void *overflow_arg_area;
