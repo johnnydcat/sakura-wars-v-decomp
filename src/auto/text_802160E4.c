@@ -9470,6 +9470,29 @@ s32 fn_80280CF4(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x44)), s32 *, 0x1FE4) != 0;
 }
 
+s32 fn_80280D10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_80272BE8();
+    M2C_UNK fn_80272D98();
+    s32 count;
+    u8 *entry;
+
+    if (fn_80272D98() != 0) {
+        return fn_80272BE8(0, 0xFF000191);
+    }
+    count = M2C_FIELD(arg0, s32 *, 0x2208);
+    entry = M2C_FIELD(arg0, u8 **, 0x2200);
+    if (count == 8) {
+        return fn_80272BE8(arg0, 0xFF000602);
+    }
+    entry += arg1 * 0x10;
+    M2C_FIELD(entry, s32 *, 4) = arg2;
+    M2C_FIELD(entry, s32 *, 8) = arg3;
+    M2C_FIELD(entry, s32 *, 0xC) = 0;
+    M2C_FIELD(entry, s32 *, 0x10) = 0;
+    fn_802702E0((void *)arg0, count, arg1, entry + 4);
+    return 0;
+}
+
 s32 fn_80280DD0(void) {
     return 0;
 }
