@@ -6484,6 +6484,7 @@ void fn_801C0258(void *arg0) {
     s32 fn_801C113C();
     void fn_801BD9C4(void *);
     M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
+    s32 check;
 
     switch (M2C_FIELD(arg0, s32 *, 0x3B4)) {
     case 0:
@@ -6493,7 +6494,8 @@ void fn_801C0258(void *arg0) {
         fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x8C) + 0x4EC, M2C_FIELD(arg0, s32 *, 0x238) + 0x188, 0x630);
         break;
     case 1:
-        if (fn_801C113C(arg0) == 0) {
+        check = fn_801C113C(arg0) == 0;
+        if (check) {
             fn_801BD9C4(arg0);
         }
         break;
