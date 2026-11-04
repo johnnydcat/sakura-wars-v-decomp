@@ -4086,11 +4086,14 @@ void __OSReturnToMenu(u8 arg0) {
     LaunchSystemMenu();
 }
 
+#pragma push
+#pragma auto_inline off
 void OSReturnToMenu(void) {
     void OSPanic(const char *, s32, const char *, ...);
     __OSReturnToMenu(0);
     OSPanic("OSReset.c", 0x37F, "OSReturnToMenu(): Falied to boot system menu.\n");
 }
+#pragma pop
 
 void fn_803524D0(void) {
     void OSPanic(const char *, s32, const char *, ...);
@@ -6246,8 +6249,8 @@ void fn_8035C270(void) {
 
     M2C_FIELD(lbl_804FB5E0, s32 *, 4) = 0;
     lbl_805708E0 = 0;
-    M2C_FIELD(lbl_804FB5E0, s32 *, 0x10) = lbl_8056FAAC;
     M2C_FIELD(lbl_804FB5E0, void **, 0xC) = lbl_80436980;
+    M2C_FIELD(lbl_804FB5E0, u32 *, 0x10) = lbl_8056FAAC;
     M2C_FIELD(lbl_804FB5E0, s32 *, 0x14) = 0;
     M2C_FIELD(lbl_804FB5E0, void **, 0x18) = lbl_804FB640;
     M2C_FIELD(lbl_804FB5E0, s32 *, 0x1C) = 0x40;
@@ -7050,6 +7053,7 @@ void *fn_8035E644(void *arg0, s32 arg1) {
         s32 unkF0;
     } *a = arg0;
     f32 sp8[4];
+    f32 z;
 
     fn_8035F2E4(arg0, arg1);
     a->unk10 = lbl_804389C0;
@@ -7066,7 +7070,8 @@ void *fn_8035E644(void *arg0, s32 arg1) {
     fn_803A15D4(a->unkD0, a->mtx);
     fn_803A15E0(a->unkE0, a->mtx);
     fn_803A15EC(sp8, a->mtx);
-    a->unkF0 = lbl_80575600 * -sp8[2];
+    z = -sp8[2];
+    a->unkF0 = lbl_80575600 * z;
     a->unk1C = 0;
     a->flags |= 0x20000000;
     return a;
@@ -7561,6 +7566,45 @@ void fn_8035F27C(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     }
     fn_8039FE84(arg1);
     fn_80382E3C(arg0 + 0x40, arg2, arg3);
+}
+
+M2C_UNK fn_8035F2E4(void *arg0, s32 arg1) {
+    void fn_8036C5EC(s32, void *);
+    s32 fn_8036C6AC(s32, s32);
+    extern u8 lbl_80438A40[];
+    extern s32 lbl_805709F0;
+    s32 ctx;
+    s32 ret;
+
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80438A40;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    ctx = lbl_805709F0;
+    if (ctx == 0) {
+        fn_8036A57C(3, 0x13);
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        return (s32) arg0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x24) = ctx;
+    fn_8036C5EC(ctx, arg0);
+    if (arg1 != 0) {
+        ret = fn_8036C6AC(ctx, arg1);
+        M2C_FIELD(arg0, s32 *, 0x20) = ret;
+        if (ret == 0) {
+            M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        }
+    }
+    return (s32) arg0;
 }
 
 #pragma push
