@@ -174,6 +174,22 @@ M2C_UNK fn_80079A30(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
+#pragma dont_inline on
+s32 fn_80079A64(void *arg0, s32 arg1, s32 arg2) {
+    s32 var_r3;
+
+    for (var_r3 = M2C_FIELD(arg1, s32 *, 0xB0); var_r3 != 0; var_r3 = M2C_FIELD(var_r3, s32 *, 0xB0)) {
+        if (arg2 == -1) {
+            return var_r3;
+        }
+        if (arg2 == M2C_FIELD(var_r3, s32 *, 0xA0)) {
+            return var_r3;
+        }
+    }
+    return 0;
+}
+#pragma dont_inline off
+
 void fn_80079A98(void *arg0, s32 arg1) {
     s32 fn_8000D760(M2C_UNK);
     void fn_80079B64(void *);
