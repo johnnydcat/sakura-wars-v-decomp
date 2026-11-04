@@ -7117,6 +7117,16 @@ end:
     return ret;
 }
 
+s32 fn_803AEB8C(void *arg0, s32 arg1) {
+    if ((u32)(arg1 - 0x80) > -0x101U) {
+        return 1;
+    }
+    if ((u32)(arg1 - 0x8000) > 0xFFFEFFFFU) {
+        return 2;
+    }
+    return ((u32)(arg1 + 0xFF800000) <= 0xFEFFFFFFU) + 3;
+}
+
 f32 fn_803AED40(void *arg0) {
     f64 fn_8021DA4C(u8 *);
     void fn_803AEE30(void *);
