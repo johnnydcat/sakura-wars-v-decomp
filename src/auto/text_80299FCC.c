@@ -581,6 +581,8 @@ void fn_8029E550(s32 arg0) {
     fn_8029CE00(arg0 + 8);
 }
 
+#pragma dont_inline off
+
 void *fn_8029E560(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
