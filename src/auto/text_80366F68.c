@@ -748,6 +748,14 @@ void fn_8036B394(void *arg0, f32 arg1, f64 arg2) {
     void fn_8036B320(void *, u32, f32, f64);
     fn_8036B320(arg0, M2C_FIELD(arg0, u32 *, 0xE0), arg1, arg2);
 }
+
+void fn_8036B39C(void *arg0, f64 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
+        return;
+    }
+    fn_8036B320(arg0, M2C_FIELD(arg0, u32 *, 0xE0), M2C_FIELD(arg0, f32 *, 0xE4), arg1);
+}
+
 #pragma dont_inline reset
 
 void fn_8036B3BC(void *arg0) {
