@@ -966,6 +966,13 @@ s32 fn_800A8DE0(s32 arg0) {
     return temp_r3;
 }
 
+void fn_800A8F28(void *arg0, s32 arg1) {
+    s32 fn_800A9120();
+
+    M2C_FIELD(arg0, s32 *, 0) = fn_800A9120(arg0, arg1);
+    M2C_FIELD(arg0, u16 *, 4) = 0xE6CD;
+}
+
 void fn_800A8FA8(void *arg0) {
     s32 fn_800A9120();
     M2C_FIELD(arg0, s32 *, 0) = fn_800A9120();
@@ -5849,6 +5856,20 @@ extern "C" void fn_800E486C(void *arg0) {
         call_8001B480(arg0, 0xE, 0, M2C_FIELD(arg0, s32 **, 0xB4)[M2C_FIELD(arg0, s32 *, 0x9C)]);
     }
 }
+
+void fn_800E48F4(void *arg0, s32 arg1, s32 arg2) {
+    call_8001B480(arg0, 1, 0, arg2 + 1);
+    if (fn_800E49F4(arg0, arg1, arg2) == 0) {
+        call_8001B480(arg0, M2C_FIELD(arg0, s32 *, 0x20C) + arg2, 0, 1);
+    }
+}
+
+void fn_800E4990(void *arg0, s32 arg1, s32 arg2) {
+    if (fn_800E49F4(arg0, arg1, arg2) == 0) {
+        call_8001B480(arg0, M2C_FIELD(arg0, s32 *, 0x20C) + arg2, 0, 2);
+    }
+}
+
 #pragma cplusplus reset
 
 s32 fn_800E49F4(void *arg0, s32 arg1, s32 arg2) {
