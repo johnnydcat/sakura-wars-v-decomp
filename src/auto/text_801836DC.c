@@ -104,6 +104,10 @@ struct ClipObj {
 
 extern "C" void fn_801C16CC(ActorVt *arg0, s32 arg1);
 
+static inline s32 ActorHasFlag100(const void *arg0) {
+    return M2C_FIELD(arg0, const s32 *, 0xAC) & 0x100;
+}
+
 static inline s32 Unk0Ready(void) {
     extern void *lbl_8056FFBC;
     s32 var_r3;
@@ -7201,14 +7205,18 @@ extern "C" void fn_801B9DB8(void *arg0, void *arg1) {
     void fn_801A5B68(void *, s32, s32, s32);
     extern void *lbl_8056FFBC;
     void *p;
+    s32 id;
+    s32 cur;
 
-    p = fn_8019F1A4((s32) lbl_8056FFBC + 0x64, M2C_FIELD(arg1, const s32 *, 4));
+    p = fn_8019F1A4((s32) lbl_8056FFBC + 0x64, M2C_FIELD(arg1, s32 *, 4));
     if (p != NULL) {
-        if (M2C_FIELD(p, s32 *, 0x3F8) != M2C_FIELD(arg1, const s32 *, 8)) {
-            fn_801A5B68(p, M2C_FIELD(arg1, const s32 *, 8), M2C_FIELD(arg1, const s32 *, 0xC), M2C_FIELD(arg1, const s32 *, 0x10));
+        cur = M2C_FIELD(p, s32 *, 0x3F8);
+        id = M2C_FIELD(arg1, s32 *, 8);
+        if (cur != id) {
+            fn_801A5B68(p, id, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10));
         } else {
-            M2C_FIELD(M2C_FIELD(p, void **, 0x400), s32 *, 0x54) = M2C_FIELD(arg1, const s32 *, 0xC);
-            M2C_FIELD(M2C_FIELD(p, void **, 0x400), s32 *, 0x58) = M2C_FIELD(arg1, const s32 *, 0x10);
+            M2C_FIELD(M2C_FIELD(p, void **, 0x400), s32 *, 0x54) = M2C_FIELD(arg1, s32 *, 0xC);
+            M2C_FIELD(M2C_FIELD(p, void **, 0x400), s32 *, 0x58) = M2C_FIELD(arg1, s32 *, 0x10);
         }
     }
 }
