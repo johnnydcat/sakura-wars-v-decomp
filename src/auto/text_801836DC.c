@@ -11347,13 +11347,13 @@ void *fn_801CCF5C(void *arg0, s32 arg1) {
 
 s32 fn_801CCFB4(void *arg0, u32 arg1) {
     void *fn_800BE474(void *, u32);
-    u32 i;
-    s32 result;
-    u32 a;
     u32 b;
     u8 *p;
+    u32 a;
+    u32 i;
+    s32 result;
 
-    a = M2C_FIELD(arg0, u32 *, 8);
+    a = M2C_FIELD((unsigned)arg0, u32 *, 8);
     i = 0;
     result = ((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000));
     for (; i <= arg1; i++) {
