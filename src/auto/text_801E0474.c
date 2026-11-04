@@ -1191,6 +1191,30 @@ s32 fn_801E944C(void *arg0) {
     }
     return result;
 }
+
+s32 fn_801E9508(void *arg0) {
+    s32 fn_801F50DC(s32);
+    s32 fn_801F52FC(s32);
+    f32 fn_80377728(void *, s32);
+    extern f32 lbl_805742D8;
+    s32 sp8[6];
+    f32 limit;
+    u8 *p;
+    s32 i;
+
+    fn_801E68A0((s32) arg0, sp8);
+    limit = lbl_805742D8;
+    p = arg0;
+    for (i = 0; i < 3; i++) {
+        if (M2C_FIELD(p, s32 *, 0xA0) != 0 && fn_801F50DC(M2C_FIELD(p, s32 *, 0xA0)) == 6 &&
+            fn_80377728(sp8, fn_801F52FC(M2C_FIELD(p, s32 *, 0xA0))) < limit && fn_801E9438(arg0, 0x10) != 0) {
+            return M2C_FIELD((u8 *) arg0 + i * 0x24, s32 *, 0x494);
+        }
+        p += 4;
+    }
+    return 0;
+}
+
 #pragma dont_inline off
 void fn_801E9698(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x520) = arg1;
