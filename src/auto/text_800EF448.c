@@ -10798,6 +10798,20 @@ void fn_8012B8A0(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+void fn_8012B8DC(s32 arg0) {
+    s32 fn_8012BADC();
+    M2C_UNK fn_801B41DC(s32, s32);
+    M2C_UNK fn_801B4214(s32, s32);
+    M2C_UNK fn_803ABC68();
+
+    if (fn_8012BADC(arg0) != 0) {
+        fn_801B4214(arg0, 0x186A0);
+    } else {
+        fn_801B41DC(arg0, 0x186A0);
+    }
+    fn_803ABC68(arg0);
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8012BBB4(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
