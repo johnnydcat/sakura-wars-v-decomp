@@ -106,7 +106,7 @@ s32 fn_80098AE0(void *arg0) {
     return flag == 0;
 }
 
-s32 fn_80098AF4(Obj800988B0 *arg0, Msg800988B0 *arg1) {
+s32 fn_80098AF4(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
     M2C_UNK fn_800BB240(void *, s32);
     extern const f32 lbl_80571B44;
 
