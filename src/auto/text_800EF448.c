@@ -19892,10 +19892,12 @@ void fn_801474A4(s32 arg0, s32 arg1) {
     fn_80146CF4((void *)(arg0 - 0x14), arg1);
 }
 
+#pragma dont_inline on
 void fn_801474AC(s32 arg0, s32 arg1) {
     void *fn_80146E88(void *, s32);
     fn_80146E88((void *)(arg0 - 0x14), arg1);
 }
+#pragma dont_inline off
 
 void fn_801474B4(s32 arg0) {
     void *fn_8014701C();
