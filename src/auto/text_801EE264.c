@@ -327,19 +327,17 @@ s32 fn_801F0328(void *arg0) {
 }
 
 s32 fn_801F0350(void *arg0) {
-    void *p;
+    typedef struct {
+        u8 pad[0x40];
+        void *child[3];
+    } Obj;
+    Obj *self = arg0;
+    s32 i;
 
-    p = M2C_FIELD(arg0, void **, 0x40);
-    if ((p != NULL) && (M2C_FIELD(p, s32 *, 4) & 0x80000000)) {
-        return 0;
-    }
-    p = M2C_FIELD(arg0, void **, 0x44);
-    if ((p != NULL) && (M2C_FIELD(p, s32 *, 4) & 0x80000000)) {
-        return 0;
-    }
-    p = M2C_FIELD(arg0, void **, 0x48);
-    if ((p != NULL) && (M2C_FIELD(p, s32 *, 4) & 0x80000000)) {
-        return 0;
+    for (i = 0; i < 3; i++) {
+        if ((self->child[i] != NULL) && (M2C_FIELD(self->child[i], s32 *, 4) & 0x80000000)) {
+            return 0;
+        }
     }
     return 1;
 }
