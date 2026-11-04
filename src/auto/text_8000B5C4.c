@@ -1451,6 +1451,19 @@ void fn_80013BF8(void *arg0, s32 arg1) {
     fn_80012D08(arg0, arg1);
 }
 
+s32 fn_80013C5C(void *arg0, s32 arg1) {
+    s32 fn_80231E98(s32);
+    s32 temp;
+
+    if (arg1 == 0) {
+        temp = M2C_FIELD((char *) arg0 + arg1 * 0x118, s32 *, 0x680);
+        if (temp != 0) {
+            return fn_80231E98(temp);
+        }
+    }
+    return 0;
+}
+
 s32 fn_80013F1C(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_802A6530(s32, s32, s32, s32);
     s32 fn_802A66A0(s32);
