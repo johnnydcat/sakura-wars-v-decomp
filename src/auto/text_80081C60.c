@@ -81,8 +81,8 @@ void fn_80081DEC(void *arg0) {
     extern s32 lbl_805709A0;
     extern const f32 lbl_80571970;
     extern const f32 lbl_80571974;
-    f32 sp8[2];
-    f32 sp10[2];
+    struct { f32 x; f32 y; } sp10;
+    struct { f32 x; f32 y; } sp8;
     f32 temp_f1;
 
     if (M2C_FIELD(arg0, f32 *, 0x94) <= lbl_80571970) {
@@ -90,10 +90,10 @@ void fn_80081DEC(void *arg0) {
     }
     fn_8000FB90(M2C_FIELD(fn_80095D1C(0x105), s32 *, 0x3D0));
     temp_f1 = M2C_FIELD(arg0, f32 *, 0x94);
-    sp10[0] = temp_f1;
-    sp8[0] = temp_f1;
-    sp10[1] = lbl_80571974;
-    sp8[1] = lbl_80571974;
-    fn_803629D4(lbl_805709A0, sp8);
+    sp10.x = temp_f1;
+    sp8.x = sp10.x;
+    sp10.y = lbl_80571974;
+    sp8.y = sp10.y;
+    fn_803629D4(lbl_805709A0, &sp8);
 }
 
