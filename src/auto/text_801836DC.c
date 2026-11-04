@@ -1044,6 +1044,12 @@ void fn_8019ADDC(void) {
     fn_8037EDD0(lbl_8056FF68 + 0x4C0, lbl_8056FF68, 0x4C0);
 }
 
+void fn_8019ADEC(void) {
+    M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
+    extern s32 lbl_8056FF68;
+    fn_8037EDD0(lbl_8056FF68, lbl_8056FF68 + 0x4C0, 0x4C0);
+}
+
 void fn_8019AEBC(s32 arg0) {
     extern s32 lbl_8056FF74;
     lbl_8056FF74 = arg0;
