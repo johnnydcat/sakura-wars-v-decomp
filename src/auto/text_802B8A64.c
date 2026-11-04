@@ -308,29 +308,24 @@ void fn_802BD4A0(u8 arg0) {
     M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
     extern s32 lbl_8057030C;
     u8 buf[2];
-    s32 mode;
 
     switch (*(u32 *) 0x800000CC) {
     case 1:
     case 5:
-        mode = 2;
-        lbl_8057030C = mode;
+        lbl_8057030C = 2;
         break;
     case 2:
-        mode = 1;
-        lbl_8057030C = mode;
+        lbl_8057030C = 1;
         break;
     case 0:
-        mode = 0;
-        lbl_8057030C = mode;
+        lbl_8057030C = 0;
         break;
     default:
-        mode = 0;
-        lbl_8057030C = mode;
+        lbl_8057030C = 0;
         break;
     }
     buf[0] = 1;
-    buf[1] = mode | (arg0 << 5);
+    buf[1] = (arg0 << 5) | lbl_8057030C;
     fn_802BCF60(0xE0, buf, 2);
     fn_802BCB80(2);
 }
@@ -2144,6 +2139,29 @@ s32 ESP_CloseLib(void) {
     return rc;
 }
 
+s32 fn_8030CAB0(u64 titleId, u32 arg2) {
+    extern s32 __esFd_8056F790;
+    M2C_UNK fn_8033CC40(s32, s32, s32, s32, void *);
+    u64 args[26] __attribute__((aligned(32)));
+    u32 vec[4] __attribute__((aligned(32)));
+    s32 rc;
+
+    if (__esFd_8056F790 < 0) {
+        return -0x3F9;
+    }
+    if (arg2 & 0x1F) {
+        return -0x3F9;
+    }
+    args[0] = titleId;
+    vec[2] = arg2;
+    vec[0] = (u32)args;
+    vec[1] = 8;
+    vec[3] = 0xD8;
+    rc = fn_8033CC40(__esFd_8056F790, 8, 2, 0, vec);
+    __esFd_8056F790 = -1;
+    return rc;
+}
+
 s32 fn_8030D120(void) {
     s32 OSGetConsoleType();
     extern s32 lbl_8057058C;
@@ -3409,6 +3427,30 @@ void fn_80315F90(s32 arg0, s32 arg1) {
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(regs, u32 *, 0x1C0) = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+void fn_803161D0(s32 arg0, const u32 *arg1) {
+    extern void *__GXData;
+    u32 w0 = arg1[0];
+    u32 w1 = arg1[1];
+    u32 reg0;
+    u32 reg1;
+
+    reg0 = (arg0 * 2 + 0xE0) << 24;
+    reg0 = __rlwimi(reg0, w0, 16, 21, 31);
+    reg0 = __rlwimi(reg0, w1, 12, 9, 19);
+    reg1 = (arg0 * 2 + 0xE1) << 24;
+    reg1 = __rlwimi(reg1, w1, 16, 21, 31);
+    reg1 = __rlwimi(reg1, w0, 12, 9, 19);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg0;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg1;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg1;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg1;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 void fn_803162A0(u32 arg0, u32 arg1) {
