@@ -8265,10 +8265,11 @@ void fn_803AB584(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
 }
 
-void *fn_803AB5C0(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    extern u8 lbl_80439F68[];
-    extern u8 lbl_803DF4E0[];
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" u8 lbl_80439F68[];
+extern "C" u8 lbl_803DF4E0[];
+extern "C" void *fn_803AB5C0(void *arg0, s32 arg1) {
     s32 next;
     s32 node;
 
@@ -8277,12 +8278,10 @@ void *fn_803AB5C0(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_80439F68;
         while (node != 0) {
             next = M2C_FIELD(node, s32 *, 0x24);
-            if (!(M2C_FIELD(node, u32 *, 0x18) & 0x80000000)) {
-                (*(void (**)(s32))(M2C_FIELD(node, u8 **, 0x10) + 0x34))(node);
+            if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
+                ((VNode *) node)->onRemove();
             }
-            if (node != 0) {
-                (*(void (**)(s32, s32))(M2C_FIELD(node, u8 **, 0x10) + 8))(node, 1);
-            }
+            delete (VNode *) node;
             node = next;
         }
         if (arg0 != NULL) {
@@ -8295,7 +8294,7 @@ void *fn_803AB5C0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma cplusplus reset
 s32 fn_803AB6A4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
