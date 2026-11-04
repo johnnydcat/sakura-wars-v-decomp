@@ -9202,14 +9202,16 @@ s64 fn_802910DC(s32 arg0) {
     extern const char lbl_803D2DD8[];
     s32 (*cb)(s32);
     s32 ret;
+    s64 pos;
 
     if (lbl_80570120 != 0 && (cb = M2C_FIELD(lbl_80570120, s32 (**)(s32), 0x38)) != NULL) {
         ret = cb(arg0);
     } else {
         ret = fn_8028FD98(lbl_803D2DD8, 0x104, lbl_803D2DD8 + 0x3C, 0, -0xCB);
     }
-    if ((s64)ret >= 0) {
-        return ret;
+    pos = ret;
+    if (pos >= 0) {
+        return pos;
     }
     return fn_8028FD98(lbl_803D2DD8, 0x123, lbl_803D2DD8 + 0x48, 0, -0xCB);
 }
