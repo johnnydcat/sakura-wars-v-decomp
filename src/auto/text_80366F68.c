@@ -4141,25 +4141,27 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_8037204C(s32 *arg0, u32 *arg1, u8 arg2) {
+s32 fn_8037204C(s32 *arg0, u32 *arg1, u32 arg2) {
     M2C_UNK fn_802158B4();
     f32 fn_80372FDC(void);
     f32 fn_80372FEC(void);
     s32 fn_80372FFC(void);
     u32 width;
     u32 height;
-    u32 align;
+    u8 fmt;
     u32 size;
+    u32 align;
 
     width = fn_802158B4(fn_80372FDC());
     height = fn_802158B4(fn_80372FEC());
     if (fn_80372FFC() == 0) {
         height >>= 1;
     }
-    if (arg2 == 0x13) {
+    fmt = arg2;
+    if (fmt == 0x13) {
         align = 4;
         size = width * ((height + 0x1F) & ~0x1F) * 4;
-    } else if (arg2 == 0x11) {
+    } else if (fmt == 0x11) {
         align = 2;
         size = width * ((height + 0x3F) & ~0x3F) * 2;
     } else {
@@ -4168,7 +4170,7 @@ s32 fn_8037204C(s32 *arg0, u32 *arg1, u8 arg2) {
         return 0;
     }
     *arg0 = 0x400;
-    size += (((width + 0x3F) >> 6) + 1) << 13;
+    size += ((((width + 0x3F) >> 6) + 1) << 13);
     *arg1 = (size / align) >> 10;
     return 1;
 }
@@ -7860,6 +7862,40 @@ s32 fn_8037FD54(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x480) = 0;
     return (s32) arg0;
 }
+
+void *fn_8037FE2C(void *arg0, s32 arg1) {
+    extern u8 lbl_80439680[];
+    extern u8 lbl_803DF4E0[];
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    extern u8 fn_8038064C[];
+    u8 *entry;
+    s32 i;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439680;
+        entry = arg0;
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x478); i++) {
+            if (M2C_FIELD(entry, u8 *, 0x1A) & 0x80) {
+                M2C_FIELD(entry, u8 *, 0x1A) &= 0x7F;
+            }
+            entry += 0x118;
+        }
+        if (M2C_FIELD(arg0, u32 *, 0x47C) & 0x80000000) {
+            M2C_FIELD(arg0, u32 *, 0x47C) &= 0x7FFFFFFF;
+        }
+        fn_80215728((u8 *)arg0 + 0x18, fn_8038064C, 0x118, 4);
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 #pragma use_lmw_stmw reset
 
 void *fn_8038059C(void *arg0) {
@@ -8814,6 +8850,28 @@ u64 fn_80382C54(u64 arg0) {
     return (arg0 * 8) / ((*(u32 *) 0x800000F8 >> 2) / 125000);
 }
 
+void fn_80382C88(void) {
+    extern u8 lbl_804397C8[];
+    extern void *lbl_8056B6B0[32];
+    extern s32 lbl_80570AB0;
+    extern s32 lbl_80570AB4;
+    extern void (*lbl_80570AB8)(s32, s32, void *);
+    u8 *p;
+    s32 i;
+
+    for (i = 0; i < 32; i++) {
+        lbl_8056B6B0[i] = NULL;
+    }
+    for (p = lbl_804397C8; M2C_FIELD(p, s32 *, 0) != 0x49; p += 0xC) {
+        i = M2C_FIELD(p, s32 *, 0) % 32;
+        M2C_FIELD(p, void **, 8) = lbl_8056B6B0[i];
+        lbl_8056B6B0[i] = p;
+    }
+    lbl_80570AB0 = 3;
+    lbl_80570AB4 = 0;
+    lbl_80570AB8 = NULL;
+}
+
 void fn_80382D68(s32 arg0, s32 arg1) {
     extern void *lbl_8056B6B0[32];
     extern void (*lbl_80570AB8)(s32, s32, void *);
@@ -9196,5 +9254,39 @@ void fn_803864E0(const Color4f *arg0) {
 
 void fn_80386590(Color4f *arg0) {
     *arg0 = lbl_8056D5E0;
+}
+
+void fn_803865B8(void) {
+    extern s32 lbl_8056EAF0[];
+    extern u8 lbl_8056D580[];
+    extern void *lbl_8056D570[];
+    extern f32 lbl_80570AC8;
+    f32 fn_8039C84C(void);
+    f32 fn_8039C854(void);
+    M2C_UNK fn_80313F20(s32, u16, u16, u16);
+    M2C_UNK fn_80313F90(u16, u16, s32, s32);
+    M2C_UNK fn_80314590(s32, s32);
+    M2C_UNK fn_803133F0(void);
+    M2C_UNK fn_8039EBF0(void *, s32);
+    s32 width;
+    s32 height;
+    s32 a;
+    s32 b;
+
+    width = fn_8039C84C();
+    height = fn_8039C854();
+    a = lbl_8056EAF0[2];
+    b = lbl_8056EAF0[5];
+    fn_80313F20(0, lbl_80570AC8, width, height);
+    fn_80313F90(width, height, a, 0);
+    fn_80314590(b, 1);
+    fn_803133F0();
+    fn_8039EBF0(lbl_8056D580, 0x5C);
+    fn_8039EBF0(lbl_8056D570, 0x10);
+    M2C_FIELD(lbl_8056D580, s16 *, 4) = width;
+    M2C_FIELD(lbl_8056D580, s16 *, 6) = height;
+    M2C_FIELD(lbl_8056D580, s32 *, 0x14) = lbl_8056EAF0[2];
+    M2C_FIELD(lbl_8056D580, s32 *, 0x2C) = lbl_8056EAF0[5];
+    lbl_8056D570[0] = lbl_8056D580;
 }
 
