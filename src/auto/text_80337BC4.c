@@ -2785,9 +2785,12 @@ M2C_UNK __OSLaunchMenu(void) {
     if (count != 1) {
         goto end;
     }
-    while (rc != 0) {
+    if (rc == 0) {
+        goto ok;
+    } else {
         goto end;
     }
+ok:
     views = ((void *(*)(u32, u32)) OSAllocFromMEM1ArenaLo)(((count * 0xD8) + 0x1F) & ~0x1F, 0x20);
     rc = fn_8030CB50(0x100000002ULL, views, &count);
     if (rc != 0) {
@@ -2797,9 +2800,9 @@ M2C_UNK __OSLaunchMenu(void) {
     if (rc != 0) {
         goto end;
     }
-    __nop();
-    while (1) {
-    }
+wait:
+    ;
+    goto wait;
 end:
     return;
 }
@@ -6477,7 +6480,7 @@ void *fn_8035FF34(void *arg0, s32 arg1) {
 }
 
 void *fn_8035FFEC(void *arg0, s32 arg1) {
-    M2C_UNK fn_803625BC(void *, s32);
+    M2C_UNK fn_803625BC();
     M2C_UNK fn_8000D810(void *);
 
     if (arg0 != NULL) {
