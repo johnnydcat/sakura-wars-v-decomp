@@ -4979,7 +4979,7 @@ s32 fn_80023DD8(void *arg0, u32 arg1) {
         return 0;
     }
     x = M2C_FIELD(arg0, u32 *, 0x14);
-    if (arg1 >= (((x >> 8) & 0xFF00) | (x >> 24) | (((x << 8) & 0xFF0000) | (x << 24)))) {
+    if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
         return 0;
     }
     val = M2C_FIELD((u8 *) arg0 + arg1 * 8, s32 *, 0x20);
