@@ -62,8 +62,8 @@ extern "C" M2C_UNK fn_80164F2C(Model *, void *, s32);
 void fn_8015C6F0(void *);
 void fn_8015D2A8(void *, s32);
 extern const f32 lbl_805730C8;
-extern f32 lbl_805730D8;
-extern f32 lbl_80573100;
+extern const f32 lbl_805730D8;
+extern const f32 lbl_80573100;
 
 void fn_80157C6C(s32 arg0) {
     M2C_UNK fn_8015709C(s32);
