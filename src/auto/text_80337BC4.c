@@ -890,6 +890,31 @@ s32 fn_803507B0(s32 arg0) {
     return InterruptHandlerTable_80570750[arg0];
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK __OSMaskInterrupts(M2C_UNK global) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    u32 SetInterruptMask(u32, u32);
+    s32 enabled;
+    u32 prev;
+    u32 current;
+    u32 mask;
+
+    enabled = OSDisableInterrupts();
+    prev = *(u32 *) 0x800000C4;
+    current = *(u32 *) 0x800000C8;
+    mask = global & ~(prev | current);
+    global |= prev;
+    *(u32 *) 0x800000C4 = global;
+    while (mask != 0) {
+        mask = SetInterruptMask(mask, global | current);
+    }
+    OSRestoreInterrupts(enabled);
+    return prev;
+}
+#pragma pop
+
 M2C_UNK __OSUnmaskInterrupts(M2C_UNK global) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
