@@ -9179,6 +9179,20 @@ f32 fn_801CDCD0(void *arg0) {
     return ret;
 }
 
+void fn_801CDF04(s32 arg0, f32 arg1) {
+    M2C_UNK fn_80362BB0();
+    u32 fn_803A0C8C(f32, s32, u32);
+    u32 temp;
+
+    if (arg1 != M2C_FIELD(M2C_FIELD(arg0, void **, 0x120), f32 *, 0x3C)) {
+        fn_80362BB0(arg0);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x120), f32 *, 0x3C) = arg1;
+        temp = fn_803A0C8C(arg1, 0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x120), u32 *, 0x34));
+        fn_80362BB0(arg0);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x120), u32 *, 0x34) = temp;
+    }
+}
+
 void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     M2C_UNK fn_8039EBD0(s32, s32, s32);
     M2C_UNK fn_8039E544(s32, void *);
