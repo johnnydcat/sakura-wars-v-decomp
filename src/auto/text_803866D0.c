@@ -621,6 +621,13 @@ void fn_803926AC(void *arg0, f32 farg0) {
     }
 }
 
+void fn_803926FC(s32 arg0) {
+    extern s32 lbl_8056E020[];
+    extern s32 lbl_80570B54;
+    lbl_80570B54 = arg0;
+    lbl_8056E020[0x44 / 4] = arg0;
+}
+
 void fn_80392870(s32 arg0) {
     extern s32 lbl_80570B68;
     lbl_80570B68 = arg0;
