@@ -31,6 +31,15 @@ struct FxHandler {
 extern "C" void fn_8029CEC0(s32, void *);
 #pragma cplusplus off
 
+s32 fn_803039D0(s32);
+
+static inline s32 fn_803039D0_checked(s32 arg0) {
+    s32 result;
+
+    result = fn_803039D0(arg0);
+    return result;
+}
+
 typedef struct ListHead {
     s32 count;
     void *next;
