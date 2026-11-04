@@ -272,6 +272,7 @@ void *fn_80201D34(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma cplusplus reset
 
 void fn_80201F28(void *arg0) {
     M2C_UNK fn_80094348(s32, s32);
@@ -298,8 +299,6 @@ void fn_80201F28(void *arg0) {
         break;
     }
 }
-
-#pragma cplusplus reset
 
 void fn_802020D4(void *arg0) {
     void fn_8006AADC(void);
