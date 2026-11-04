@@ -1110,6 +1110,20 @@ s32 fn_80392878(s32 arg0) {
     return arg0 == lbl_80570B68;
 }
 
+void fn_8039289C(void *arg0, s32 arg1, s32 arg2) {
+    extern void fn_803A1938(void);
+
+    if (arg0 != NULL) {
+        fn_803A1938();
+        M2C_FIELD(arg0, s32 *, 0x0) = 0;
+        M2C_FIELD(arg0, s32 *, 0x4) = 0;
+        M2C_FIELD(arg0, s32 *, 0x8) = arg1;
+        M2C_FIELD(arg0, s32 *, 0xC) = 1;
+        M2C_FIELD(arg0, s32 *, 0x14) = 1;
+        M2C_FIELD(arg0, s32 *, 0x10) = arg2;
+    }
+}
+
 void fn_80392908(void) {
 
 }
