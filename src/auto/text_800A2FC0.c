@@ -1842,6 +1842,17 @@ void fn_800B3584(void *arg0, s32 arg1) {
     fn_800B18EC();
 }
 
+void fn_800B35BC(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_800B1700(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x200);
+    if (temp_r3 != 0) {
+        fn_800B1700(temp_r3, arg0);
+    }
+}
+
 s32 fn_800B35FC(void) {
     extern s32 lbl_8056FE60;
     return lbl_8056FE60;
