@@ -6841,6 +6841,7 @@ void *fn_80364104(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_80364318(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_803643B4(s32);
     M2C_UNK fn_803647B0(s32);
