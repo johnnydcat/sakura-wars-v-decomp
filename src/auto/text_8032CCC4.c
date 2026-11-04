@@ -39,6 +39,20 @@ void fn_8032D2F0(void *arg0, u32 arg1, u8 arg2) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8032D450(void *arg0, s32 arg1) {
+    s32 ofs;
+    s32 i;
+
+    fn_8032AD00(arg0, arg1);
+    if ((M2C_FIELD(arg0, u8 *, 0xCF) & 1) || !(arg1 & 1)) {
+        for (i = 0, ofs = 0; i < M2C_FIELD(arg0, u8 *, 0x100); ofs += 8, i++) {
+            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xFC) + ofs, VObj8032 **, 4)->slot5();
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8032D4E0(void *arg0, s32 arg1) {
     s32 ofs;
     s32 i;
