@@ -303,6 +303,34 @@ s32 fn_802BCB70(void) {
     return 1;
 }
 
+void fn_802BD4A0(u8 arg0) {
+    M2C_UNK fn_802BCB80(M2C_UNK);
+    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    extern s32 lbl_8057030C;
+    u8 buf[2];
+    s32 mode;
+
+    switch (*(u32 *) 0x800000CC) {
+    case 1:
+    case 5:
+        lbl_8057030C = mode = 2;
+        break;
+    case 2:
+        lbl_8057030C = mode = 1;
+        break;
+    case 0:
+        lbl_8057030C = mode = 0;
+        break;
+    default:
+        lbl_8057030C = mode = 0;
+        break;
+    }
+    buf[0] = 1;
+    buf[1] = (arg0 << 5) | mode;
+    fn_802BCF60(0xE0, buf, 2);
+    fn_802BCB80(2);
+}
+
 void fn_802BD540(u8 arg0) {
     M2C_UNK fn_802BCB80(M2C_UNK);
     M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
@@ -311,6 +339,37 @@ void fn_802BD540(u8 arg0) {
     buf[0] = 0x6E;
     buf[1] = arg0;
     fn_802BCF60(0xE0, buf, 2);
+    fn_802BCB80(2);
+}
+
+void fn_802BD580(void) {
+    M2C_UNK fn_802BCB80(M2C_UNK);
+    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    extern u8 lbl_8056F624;
+    extern u8 lbl_8056F625;
+    extern u8 lbl_8056F626;
+    u8 buf[3];
+
+    buf[0] = 5;
+    buf[1] = ((lbl_8056F625 & 0xF) << 2) | (lbl_8056F624 & 3);
+    buf[2] = lbl_8056F626;
+    fn_802BCF60(0xE0, buf, 3);
+    fn_802BCB80(2);
+}
+
+void fn_802BD5E0(void) {
+    M2C_UNK fn_802BCB80(M2C_UNK);
+    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    extern u8 lbl_8056F627;
+    extern u8 lbl_8056F628;
+    extern u8 lbl_8056F629;
+    extern u8 lbl_8056F62A;
+    u8 buf[3];
+
+    buf[0] = 8;
+    buf[1] = (lbl_8056F627 & 0xF) | ((lbl_8056F628 & 0xF) << 4);
+    buf[2] = (lbl_8056F629 & 7) | ((lbl_8056F62A & 7) << 3);
+    fn_802BCF60(0xE0, buf, 3);
     fn_802BCB80(2);
 }
 
