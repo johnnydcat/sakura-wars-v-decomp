@@ -118,7 +118,6 @@ s32 fn_802B2750(void *arg0, void *arg1, u32 arg2) {
     }
     return ret;
 }
-
 s32 fn_802B28E0(void *arg0, void *arg1, u32 arg2) {
     s32 fn_80304300(void *, void *, u32, u32, s32);
     u32 offset;
