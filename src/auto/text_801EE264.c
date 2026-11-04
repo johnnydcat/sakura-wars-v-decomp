@@ -90,16 +90,19 @@ u32 fn_801EEAF0(void *arg0, void **arg1) {
     Word t1;
     Word t2;
     void *ref;
+    void *p;
 
-    ref = *arg1;
-    if (ref != NULL) {
-        M2C_FIELD(ref, s32 *, 8) += 1;
+    p = *arg1;
+    if (p != NULL) {
+        M2C_FIELD(p, s32 *, 8) += 1;
     }
+    ref = p;
     t1.v = fn_801EFA84(arg0, &ref);
     x = t1;
-    if (ref != NULL) {
-        if ((M2C_FIELD(ref, s32 *, 8) -= 1) == 0) {
-            fn_8037D0E8(ref, 0);
+    p = ref;
+    if (p != NULL) {
+        if ((M2C_FIELD(p, s32 *, 8) -= 1) == 0) {
+            fn_8037D0E8(p, 0);
         }
     }
     t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xA0);
@@ -282,6 +285,24 @@ s32 fn_801F0328(void *arg0) {
 
     temp_r3 = M2C_FIELD(arg0, void **, 0x3C);
     if ((temp_r3 != NULL) && (M2C_FIELD(temp_r3, s32 *, 4) & 0x80000000)) {
+        return 0;
+    }
+    return 1;
+}
+
+s32 fn_801F0350(void *arg0) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x40);
+    if ((p != NULL) && (M2C_FIELD(p, s32 *, 4) & 0x80000000)) {
+        return 0;
+    }
+    p = M2C_FIELD(arg0, void **, 0x44);
+    if ((p != NULL) && (M2C_FIELD(p, s32 *, 4) & 0x80000000)) {
+        return 0;
+    }
+    p = M2C_FIELD(arg0, void **, 0x48);
+    if ((p != NULL) && (M2C_FIELD(p, s32 *, 4) & 0x80000000)) {
         return 0;
     }
     return 1;
