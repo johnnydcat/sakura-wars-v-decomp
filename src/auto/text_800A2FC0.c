@@ -7727,6 +7727,34 @@ void fn_800D4194(void *arg0, void *arg1) {
     fn_800D1D80(arg0, ((Scale *) lbl_8043B210)->count * ((Scale *) lbl_8043B210)->scale);
 }
 
+void fn_800D4A24(void *arg0) {
+    M2C_UNK fn_800D80E4(void *, M2C_UNK);
+    void fn_800C9F20(void *, s32, s32);
+    s32 fn_800C9FA4(void *);
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x6C);
+    switch (temp_r4) {
+    case 0:
+        if (M2C_FIELD(arg0, s32 *, 0x78) != 0) {
+            fn_800D80E4(arg0, 0);
+            break;
+        }
+        M2C_FIELD(arg0, s32 *, 0x78) = 1;
+        M2C_FIELD(arg0, s32 *, 0x6C) = temp_r4 + 1;
+        break;
+    case 1:
+        fn_800C9F20(M2C_FIELD(arg0, void **, 0x70), 0, 3);
+        M2C_FIELD(arg0, s32 *, 0x6C) = M2C_FIELD(arg0, s32 *, 0x6C) + 1;
+        break;
+    case 2:
+        if (fn_800C9FA4(M2C_FIELD(arg0, void **, 0x70)) != 0) {
+            fn_800D80E4(arg0, 0);
+        }
+        break;
+    }
+}
+
 void fn_800D4C6C(void *arg0) {
     M2C_UNK fn_800C9F70(s32);
     M2C_UNK fn_8001743C();
