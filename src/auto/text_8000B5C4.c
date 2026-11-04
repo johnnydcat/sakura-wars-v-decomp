@@ -9217,6 +9217,20 @@ f32 fn_8003AA50(f32 farg0, f32 farg1) {
     return ((farg1 - farg0) * fn_80023428()) + farg0;
 }
 
+void fn_8003ABE4(void *arg0, void *arg1) {
+    extern const f32 lbl_805711CC;
+    u32 raw;
+
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xD8);
+    if (ABDA_SWAP32(raw) != 0 && M2C_FIELD(arg0, f32 *, 0xAC) > lbl_805711CC) {
+        while (M2C_FIELD(arg1, f32 *, 0x54) >= M2C_FIELD(arg0, f32 *, 0xAC)) {
+            M2C_FIELD(arg1, f32 *, 0x54) -= M2C_FIELD(arg0, f32 *, 0xAC);
+        }
+    } else if (M2C_FIELD(arg1, f32 *, 0x54) >= M2C_FIELD(arg0, f32 *, 0xAC)) {
+        M2C_FIELD(arg1, f32 *, 0x54) = M2C_FIELD(arg0, f32 *, 0xAC);
+    }
+}
+
 void fn_8003BE84(void *arg0) {
     s32 off;
     s32 i;
