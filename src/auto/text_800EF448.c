@@ -16728,6 +16728,16 @@ void *fn_801423C4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8014242C(void *arg0) {
+    M2C_UNK fn_8000ECA8(void *, ...);
+    void fn_801424EC(void *);
+    extern char lbl_803BF788[];
+
+    fn_801424EC(arg0);
+    fn_8000ECA8(lbl_803BF788 + 0x19);
+    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_80142478(void *arg0) {
     DelObj0 *child = M2C_FIELD(arg0, DelObj0 **, 0x50);
