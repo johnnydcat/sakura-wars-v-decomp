@@ -110,6 +110,7 @@ s32 fn_801E0F40(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xE8) & 8;
 }
 
+#pragma dont_inline on
 void fn_801E0F4C(void *arg0) {
     void fn_801E1488(void *, s32);
     void fn_801E2010();
@@ -124,7 +125,7 @@ void fn_801E0F4C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
     fn_801E1018(arg0);
 }
-
+#pragma dont_inline reset
 void fn_801E0FB0(void *arg0) {
     M2C_UNK fn_80095D1C(M2C_UNK);
     s32 fn_801E9438(void *, s32);
