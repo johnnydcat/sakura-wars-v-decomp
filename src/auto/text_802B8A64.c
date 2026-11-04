@@ -58,6 +58,15 @@ typedef struct ErrorInfo {
     ErrorEntry entries[5];
 } ErrorInfo;
 
+typedef struct DSPTask {
+    u32 state;
+    u32 priority;
+    u32 flags;
+    u8 pad_0C[0x2C];
+    struct DSPTask *next;
+    struct DSPTask *prev;
+} DSPTask;
+
 typedef struct FSTEntry {
     u32 flagsAndName;
     u32 position;
