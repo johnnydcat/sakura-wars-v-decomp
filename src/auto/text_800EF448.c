@@ -15538,11 +15538,11 @@ s32 fn_80145B7C(void *const *arg0, s32 arg1, s32 arg2, u32 arg3) {
 void fn_80145C34(void *arg0, s32 arg1) {
     extern u8 lbl_80401228[];
 
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80401228;
-    M2C_FIELD(arg0, s32 *, 0) = 0x4C4D4753;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80401228;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4C4D4753;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
