@@ -4915,7 +4915,10 @@ void *fn_800BE474(void *arg0, u32 arg1) {
     x = M2C_FIELD(arg0, u32 *, 0x14);
     p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
     x = p[arg1];
-    off = (x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24);
+    off = x << 24;
+    off = (off & ~0xFF0000) | ((x << 8) & 0xFF0000);
+    off = (off & ~0xFF00) | ((x >> 8) & 0xFF00);
+    off = (off & ~0xFF) | (x >> 24);
     if (off != 0) {
         return (u8 *) arg0 + off;
     }
@@ -6469,8 +6472,6 @@ void fn_800CC7B0(void *arg0) {
         p += 4;
     }
 }
-
-#pragma cplusplus reset
 
 void *fn_800CC898(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
