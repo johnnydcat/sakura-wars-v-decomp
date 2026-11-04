@@ -307,12 +307,12 @@ void fn_801FCEDC(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
 }
 
 void fn_801FDD8C(void *arg0) {
-    void fn_801FCC5C(void);
+    void fn_801FCC5C(void *);
     void fn_801FCBDC(void *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
-    fn_801FCC5C();
+    fn_801FCC5C(arg0);
     fn_801FCBDC(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
