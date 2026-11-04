@@ -1422,6 +1422,16 @@ s32 fn_80302F30(void) {
     return lbl_80570458;
 }
 
+void *fn_80302FB0(void *arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK level = OSDisableInterrupts();
+
+    M2C_FIELD(arg0, s32 *, 8) |= 2;
+    OSRestoreInterrupts(level);
+    return arg0;
+}
+
 void *fn_80302FF0(void *arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -5064,18 +5074,20 @@ void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
     s32 fn_80325150(void *);
     M2C_UNK fn_8032A120(void *, void *);
     void *hdr;
+    void *p;
     s32 *table;
     u16 i;
 
     i = 0;
     hdr = M2C_FIELD(arg0, void **, 0xC);
     table = (s32 *)((u8 *)hdr + M2C_FIELD(hdr, s32 *, 0x10));
-    for (; i < M2C_FIELD(hdr = M2C_FIELD(arg0, void **, 0xC), u16 *, 0xE); i++) {
-        if (M2C_FIELD((u8 *)hdr + table[i], u8 *, 0x15) == 1 && fn_80325150(&arg1->list) != 0) {
+    for (; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), u16 *, 0xE); i++) {
+        p = (u8 *)M2C_FIELD(arg0, void **, 0xC) + table[i];
+        if (M2C_FIELD(p, u8 *, 0x15) == 1 && fn_80325150(&arg1->list) != 0) {
             s32 off = i * 16;
-            hdr = (u8 *)M2C_FIELD(arg0, void **, 0x18) + off;
-            M2C_FIELD(hdr, void **, 8) = arg0;
-            M2C_FIELD(hdr, u16 *, 0xC) = i;
+            p = (u8 *)M2C_FIELD(arg0, void **, 0x18) + off;
+            M2C_FIELD(p, void **, 8) = arg0;
+            M2C_FIELD(p, u16 *, 0xC) = i;
             fn_8032A120(arg1, (u8 *)M2C_FIELD(arg0, void **, 0x18) + off);
         }
     }
