@@ -2673,6 +2673,19 @@ void fn_80229B9C(s32 arg0) {
     }
 }
 
+s32 fn_80229C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 fn_80229CAC(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+    extern u8 lbl_8044ED78[8320];
+    s32 var_r31;
+
+    fn_802371E4();
+    var_r31 = fn_80229CAC(arg0, 0, 0, arg1, arg2, 0, 0xFFFFF, arg3, ((s32) lbl_8044ED78 + 0x1F) & ~0x1F, 0x800, 0);
+    fn_802371E8();
+    return var_r31;
+}
+
 s32 fn_8022A338(s32 arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
