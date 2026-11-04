@@ -374,7 +374,7 @@ void *fn_800A3CB4(void *arg0, u32 arg1) {
 void fn_800A3E7C(void *arg0) {
     M2C_UNK fn_800A3CDC(void *, s32);
     s32 fn_800A3F18(void *, void *);
-    M2C_UNK fn_800A60B4(void *);
+    void fn_800A60B4(void *);
     void *var_r31;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x8000)) {
@@ -2697,9 +2697,12 @@ void *fn_800C1374(void *arg0, void *arg1, void *arg2, s32 arg3) {
     M2C_FIELD(arg0, void **, 0x18) = arg2;
     temp_r7 = M2C_FIELD(M2C_FIELD(arg2, void **, 0x14), u32 *, 0x10);
     if (temp_r7 < M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u32 *, 0x10)) {
-        var_r9 = M2C_FIELD(arg1, s32 **, 0x18)[temp_r7];
-    } else {
+        goto found;
     }
+    goto done;
+found:
+    var_r9 = M2C_FIELD(arg1, s32 **, 0x18)[temp_r7];
+done:
     M2C_FIELD(arg0, s32 *, 0x14) = var_r9;
     M2C_FIELD(arg0, s32 *, 0x20) = arg3;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
