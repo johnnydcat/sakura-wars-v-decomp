@@ -2068,6 +2068,15 @@ void fn_800F7408(void *arg0) {
     }
 }
 
+void fn_800F7700(void *arg0) {
+    M2C_UNK fn_80196500(void *);
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x7918);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x7919);
+    fn_80196500(arg0);
+}
+
 extern u8 lbl_803F8D20[];
 void *fn_800F7748(void *arg0) {
     M2C_UNK fn_8018C9F0();
