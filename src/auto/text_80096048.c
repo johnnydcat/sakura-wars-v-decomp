@@ -560,6 +560,28 @@ void fn_800973F4(void *arg0, s32 arg1) {
     }
 }
 
+void fn_800974A4(void *arg0) {
+    s32 fn_80096C94(void *);
+    s32 ofs = 0;
+    s32 i = 0;
+    s32 value = M2C_FIELD(arg0, s32 *, 0x48);
+    s32 item;
+    s32 start;
+
+    for (; i < M2C_FIELD(arg0, s32 *, 0x3C); i++) {
+        item = fn_80096C94(*(void **) (M2C_FIELD(arg0, u8 **, 0x38) + ofs));
+        start = M2C_FIELD(*(void **) (M2C_FIELD(arg0, u8 **, 0x38) + ofs), s32 *, 0x20);
+        if (start >= 0) {
+            value = start;
+        }
+        if (item != 0) {
+            M2C_FIELD(item, s32 *, 0xE8) = value;
+        }
+        value++;
+        ofs += 4;
+    }
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80097670(void *arg0, s32 arg1) {
     M2C_UNK fn_800B694C(void *);
