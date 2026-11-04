@@ -504,7 +504,7 @@ s32 fn_80188810(void) {
 s32 fn_801888A0(void) {
     extern void *lbl_8056FF40;
 
-    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & 0x41000) > 0U;
+    return (M2C_FIELD(lbl_8056FF40, u64 *, 0x80) & 0x41000) != 0;
 }
 
 #pragma dont_inline on
