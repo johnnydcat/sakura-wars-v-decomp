@@ -257,15 +257,17 @@ void fn_803399D0(void *arg0, s32 arg1) {
 
 M2C_UNK fn_80339E10(void *arg0) {
     M2C_UNK fn_80339CF0(void *, u8 *);
+    Obj80339 *o;
     u8 *p;
 
-    p = (u8 *) arg0 + 0xFC;
-    while (M2C_FIELD(arg0, s32 *, 0x400) != 0) {
-        fn_80339CF0(arg0, p);
+    o = arg0;
+    p = o->unkFC;
+    while (o->unk400 != 0) {
+        fn_80339CF0(o, p);
         p += 3;
-        M2C_FIELD(arg0, s32 *, 0x400) -= 1;
+        o->unk400 -= 1;
     }
-    M2C_FIELD(arg0, void **, 0x3FC) = (u8 *) arg0 + 0xFC;
+    o->unk3FC = o->unkFC;
 }
 
 #pragma pop
@@ -2888,7 +2890,10 @@ s32 fn_80365460(void *arg0) {
 }
 
 s32 fn_80365744(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    return arg1 + ((u32)(arg3 * (arg4 * arg2)) >> 4);
+    u32 size = arg4 * arg2;
+
+    size *= arg3;
+    return arg1 + (size >> 4);
 }
 
 s32 fn_80365758(void *arg0) {
