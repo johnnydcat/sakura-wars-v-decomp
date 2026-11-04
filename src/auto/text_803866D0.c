@@ -1881,6 +1881,22 @@ s32 fn_80397FE8(void **arg0, s32 arg1) {
     return M2C_FIELD(M2C_FIELD((M2C_FIELD(*arg0, s32 *, 0x1C) + (arg1 << 5)), void **, 0x14), s32 *, 8);
 }
 
+s32 fn_80398004(void **arg0, s32 arg1, u32 arg2) {
+    s32 i;
+    s32 ret = -1;
+    u8 *p = M2C_FIELD(M2C_FIELD(*arg0, u8 **, 0x1C) + (arg1 << 5), u8 **, 0x14);
+    s32 n = M2C_FIELD(p, s32 *, 8);
+
+    p = M2C_FIELD(p, u8 **, 0x20);
+    for (i = 0; i < n; i++, p += 0x20) {
+        if (M2C_FIELD(p, u32 *, 4) == arg2) {
+            ret = i;
+            break;
+        }
+    }
+    return ret;
+}
+
 s32 fn_80398058(void *arg0) {
     s32 i;
     s32 max = 0;
