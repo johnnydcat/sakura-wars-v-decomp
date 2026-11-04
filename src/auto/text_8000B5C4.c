@@ -5691,6 +5691,23 @@ void fn_800349FC(void *arg0) {
     fn_80034AD8(arg0);
 }
 
+#pragma push
+#pragma dont_inline on
+M2C_UNK fn_80034A10(void *arg0) {
+    void *fn_8001FE80(void *, s32);
+    void *data;
+    u32 raw;
+
+    data = M2C_FIELD(arg0, void **, 0x28);
+    if (M2C_FIELD(data, s32 *, 0x2C) == 0) {
+        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 4)[M2C_FIELD(arg0, s32 *, 0x38)];
+        M2C_FIELD(arg0, void **, 0x30) = fn_8001FE80(M2C_FIELD(arg0, void **, 8), (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+    } else {
+        M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
+    }
+}
+#pragma pop
+
 s32 fn_80034A90(void *arg0) {
     void *data;
     u32 raw;
