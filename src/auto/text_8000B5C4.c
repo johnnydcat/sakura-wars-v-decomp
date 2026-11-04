@@ -14770,21 +14770,18 @@ void *fn_80068F00(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80068F5C(void *arg0) {
-    M2C_UNK fn_80063770(void *);
-    void fn_8006965C(void *);
-    void fn_8006905C(void *);
-    s32 fn_800B4718(void *);
+#pragma cplusplus on
+extern "C" void fn_80068F5C(void *arg0) {
     void *p;
-    void *obj;
+    VValue *obj;
     u64 val;
     s32 flag;
 
     fn_80063770(arg0);
     p = M2C_FIELD(arg0, void **, 0x38);
     if (M2C_FIELD(p, void **, 8) != arg0) {
-        obj = M2C_FIELD(arg0, void **, 0xF4);
-        val = (*(u64 (***)(void *)) ((u8 *) obj + 0x10))[15](obj);
+        obj = M2C_FIELD(arg0, VValue **, 0xF4);
+        val = obj->v13();
         if (fn_800B4718(&val) != 0) {
             fn_8006965C(arg0);
         }
@@ -14799,7 +14796,7 @@ void fn_80068F5C(void *arg0) {
         fn_8006965C(arg0);
     }
 }
-
+#pragma cplusplus reset
 void fn_80069018(void *arg0) {
     M2C_UNK fn_80063884(void *);
     void *p;
