@@ -4152,8 +4152,8 @@ void fn_800FD644(void *arg0, s32 arg1) {
     extern const Vec4 lbl_803BC830;
     Vec4 q;
     void *p;
-    s32 b;
     s32 a;
+    s32 b;
 
     if (arg1 == 0x2C) {
         q = lbl_803BC830;
@@ -18877,7 +18877,7 @@ extern "C" s32 fn_80142478(void *arg0) {
 #pragma cplusplus reset
 
 void fn_801424EC(void *arg0) {
-    M2C_UNK fn_801455D0(s32);
+    void fn_801455D0(void **);
     M2C_UNK fn_8037D388(s32, s32, M2C_UNK);
     s32 p;
     s32 i;
@@ -18887,7 +18887,7 @@ void fn_801424EC(void *arg0) {
     if (p != 0) {
         n = M2C_FIELD(arg0, s32 *, 0x48);
         for (i = 0; i < n; i++, p += 0x10) {
-            fn_801455D0(p);
+            fn_801455D0((void **) p);
         }
         fn_8037D388(M2C_FIELD(arg0, s32 *, 0x64), M2C_FIELD(arg0, s32 *, 0x4C), 0);
         M2C_FIELD(arg0, s32 *, 0x4C) = 0;
