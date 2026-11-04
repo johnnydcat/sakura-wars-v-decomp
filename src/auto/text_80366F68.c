@@ -1273,6 +1273,7 @@ s32 fn_80372E6C(void) {
     fn_80372F94();
     return 1;
 }
+#pragma dont_inline off
 
 s32 fn_80372EC8(void) {
     M2C_UNK fn_8039ABF8();
