@@ -546,14 +546,14 @@ s32 fn_801532AC(void *arg0) {
     return fn_80153568(arg0, M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x344) * 4, s32 *, 0x1B8)) >= 0;
 }
 
-s32 fn_801532E4(void *arg0) {
+s32 fn_801532E4(const struct { u8 pad[0x1B8]; void *items[0x63]; s32 index; } *arg0) {
     void *obj;
 
-    obj = M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x344) * 4, void **, 0x1B8);
+    obj = arg0->items[arg0->index];
     if (obj == NULL) {
         return 0;
     }
-    if (!isUnset(M2C_FIELD(obj, s32 *, 0x94))) {
+    if (isUnset(M2C_FIELD(obj, s32 *, 0x94)) == 0) {
         return 0;
     }
     return ((u32) M2C_FIELD(obj, s32 *, 0x60) >> 3) & 1;
