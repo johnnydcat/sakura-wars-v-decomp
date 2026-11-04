@@ -4637,7 +4637,29 @@ s32 fn_8024587C(void) {
 
 #pragma use_lmw_stmw on
 s32 fn_80245900(void) {
-    return RunCallbacks(1);
+    struct HookSlot *slot;
+    s32 i;
+    s32 result;
+    HookState *state;
+    s32 type;
+    s32 (*fn)(s32);
+    s32 arg;
+
+    type = 1;
+    state = &lbl_80460E38;
+    result = 0;
+    slot = state->slots[type];
+    for (i = 0; i < 6; i++, slot++) {
+        fn = slot->fn;
+        arg = slot->arg;
+        if (fn != NULL) {
+            state->running[type] = 1;
+            result |= fn(arg);
+            state->running[type] = 0;
+        }
+    }
+    state->counts[type]++;
+    return result;
 }
 
 M2C_UNK fn_80245990(s32 arg0, s32 arg1) {
@@ -5158,11 +5180,11 @@ void fn_80249940(s32 buf, s32 size, s32 fmt, ...) {
     va_list ap;
 
     __builtin_va_info(&ap);
-    ((M2C_UNK (*)(s32, s32, s32)) fn_8021AC84)(buf, fmt, (s32) ap);
+    fn_8021AC84((char *) buf, (const char *) fmt, ap);
 }
 
 void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    ((M2C_UNK (*)(s32, s32, s32)) fn_8021AC84)(arg0, arg2, arg3);
+    fn_8021AC84((char *) arg0, (const char *) arg2, (void *) arg3);
 }
 
 void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2) {
@@ -8906,8 +8928,9 @@ void fn_8028678C(s32 arg0) {
 
 M2C_UNK fn_80286844(void) {
     extern volatile s32 lbl_8048A028[];
+    s32 count = --lbl_8048A028[0];
 
-    if (--lbl_8048A028[0] < 0) {
+    if (lbl_8048A028[0] < 0) {
         lbl_8048A028[0] = 0;
     }
 }
