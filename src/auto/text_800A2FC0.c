@@ -926,28 +926,29 @@ void *fn_800A812C(void *arg0, ResKey *arg1) {
     }
 }
 
-s32 fn_800A84D0(void *arg0, s32 arg1, s32 arg2) {
+s32 fn_800A84D0(s32 *arg0, s32 arg1, s32 arg2) {
     void fn_800A809C(void *, void *);
     extern void *lbl_8056FE40;
 
-    if (M2C_FIELD(arg0, u32 *, 4) >> 31 << 31) {
+    if (arg0[1] & 0x80000000) {
         return 0;
     }
     if (lbl_8056FE40 == NULL) {
-        M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
+        arg0[1] |= 0x40000000;
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x148) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 4) | 0x80000000) & ~0x60000000;
-    M2C_FIELD(arg0, s32 *, 0x14C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x13C) = 3;
-    M2C_FIELD(arg0, s32 *, 0x140) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    arg0[0x52] = arg1;
+    arg0[1] |= 0x80000000;
+    arg0[1] &= ~0x60000000;
+    arg0[0x53] = arg2;
+    arg0[0x4F] = 3;
+    arg0[0x50] = 0;
+    arg0[0xD] = 0;
     M2C_FIELD(arg0, s8 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x144) = 0;
-    M2C_FIELD(arg0, s32 *, 0x150) = 0;
-    M2C_FIELD(arg0, s32 *, 0x154) = 0;
+    arg0[0xE] = arg2;
+    arg0[0x51] = 0;
+    arg0[0x54] = 0;
+    arg0[0x55] = 0;
     fn_800A809C(lbl_8056FE40, arg0);
     return 1;
 }
@@ -2249,10 +2250,11 @@ void fn_800B469C(void *arg0, u32 arg1) {
         u8 padA[2];
     } Group;
     u32 i;
+    Group *g;
     u32 j;
 
     for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), u32 *, 8); i++) {
-        Group *g = &M2C_FIELD(arg0, Group **, 0x1C)[i];
+        g = &M2C_FIELD(arg0, Group **, 0x1C)[i];
 
         for (j = 0; j < g->unk9; j++) {
             Entry *e = &g->unk4[j];
