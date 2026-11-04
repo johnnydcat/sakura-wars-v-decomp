@@ -12660,10 +12660,10 @@ void fn_80054184(void *arg0) {
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x48) - M2C_FIELD(arg0, s32 *, 0x44);
     M2C_FIELD(arg0, s32 *, 0x50) = temp_r0;
-    if (temp_r0 > 0) {
-        M2C_FIELD(arg0, s32 *, 0) = 1;
-    } else {
+    if (temp_r0 <= 0) {
         M2C_FIELD(arg0, s32 *, 0) = 0;
+    } else {
+        M2C_FIELD(arg0, s32 *, 0) = 1;
     }
     M2C_FIELD(arg0, f32 *, 0x34) = lbl_80571548;
     M2C_FIELD(arg0, f32 *, 0x24) = M2C_FIELD(arg0, f32 *, 4);
