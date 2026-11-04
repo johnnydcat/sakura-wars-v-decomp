@@ -584,7 +584,7 @@ void fn_8009AB08(void) {
 
 void fn_8009AB0C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000ED4C(const char *, ...);
-    M2C_UNK fn_800A5464(void *, s32);
+    M2C_UNK fn_800A5464();
     M2C_UNK fn_800A3228(void *, s32, s32, s32);
     s32 fn_800A6B18();
     extern const char lbl_803B8A70[];
