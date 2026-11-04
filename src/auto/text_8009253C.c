@@ -516,8 +516,8 @@ s32 fn_80094D50(s32 arg0, s32 *arg1) {
     void *fn_8000D760(s32);
     void *fn_80093ACC(void *, s32 *);
     void *var_r3;
-    void *cur;
     void *end;
+    void *cur;
 
     var_r3 = fn_8000D760(0x44);
     if (var_r3 != NULL) {
