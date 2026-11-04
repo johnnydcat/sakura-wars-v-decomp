@@ -64,6 +64,39 @@ void *fn_800978B4(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8000ED4C(const char *, ...);
+extern "C" s32 fn_800AEC00(s32, s32, s32);
+extern "C" s32 fn_8009794C(void *arg0, void *arg1);
+extern u8 lbl_803B8890[];
+s32 fn_8009794C(void *arg0, void *arg1) {
+    Obj *child;
+    s32 res;
+    s32 id;
+    void *obj;
+
+    child = M2C_FIELD(arg0, Obj **, 0x1C);
+    if (child != NULL) {
+        delete child;
+        M2C_FIELD(arg0, void **, 0x1C) = NULL;
+    }
+    res = M2C_FIELD(M2C_FIELD(arg1, void **, 8), s32 *, 0x38);
+    M2C_FIELD(arg0, s32 *, 0x20) = res;
+    if (res == 0) {
+        fn_8000ED4C((const char *) lbl_803B8890);
+        return 0;
+    }
+    id = M2C_FIELD(arg1, s32 *, 0xC);
+    M2C_FIELD(arg0, s32 *, 0x24) = id;
+    obj = (void *) fn_800AEC00(res, id, 0);
+    M2C_FIELD(arg0, void **, 0x1C) = obj;
+    M2C_FIELD(obj, u16 *, 0x11C) &= 0x7FFF;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0xF0) &= ~0x8000;
+    return 1;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 s32 fn_80097A10(void *arg0, void *arg1) {
     M2C_UNK fn_80096D40(s32, M2C_UNK, s32 *);
