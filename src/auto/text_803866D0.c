@@ -1160,6 +1160,22 @@ void fn_80393838(void) {
     M2C_FIELD(lbl_8056DE54, s32 *, 0x98) = 1;
 }
 
+void fn_80393AC4(s32 arg0) {
+    M2C_UNK fn_80313CE0(s32);
+
+    switch (arg0) {
+    case 0:
+        fn_80313CE0(0);
+        return;
+    case 1:
+        fn_80313CE0(0);
+        return;
+    case 2:
+        fn_80313CE0(0);
+        return;
+    }
+}
+
 s32 fn_80393BFC(s32 arg0, s32 arg1) {
     return arg0 + arg1;
 }
