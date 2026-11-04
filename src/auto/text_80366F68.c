@@ -2598,16 +2598,15 @@ s32 fn_8036E3A4(void) {
     return 1;
 }
 
+#pragma dont_inline off
 s32 fn_8036E3F8(s32 arg0, s32 arg1) {
     s32 fn_80372F34(s32);
-    void fn_8039289C(s32, s32, s32);
     void fn_80392908(s32);
     extern s32 lbl_80570A00;
     extern s32 lbl_805709FC;
     s32 temp_r31;
     s32 temp_r3;
     s32 mgr;
-    s32 mode;
 
     temp_r3 = fn_80372F34(0x5C);
     if (temp_r3 == 0) {
@@ -2626,17 +2625,13 @@ s32 fn_8036E3F8(s32 arg0, s32 arg1) {
         M2C_FIELD(temp_r3, s32 *, 0x50) = M2C_FIELD(mgr, s32 *, 0x14);
     }
     lbl_80570A00 = temp_r3;
-    mode = 0;
     M2C_FIELD(temp_r3, s32 *, 0x54) = arg0;
     M2C_FIELD(temp_r3, s32 *, 0x58) = arg1;
     M2C_FIELD(temp_r3, s32 *, 0x48) = 0;
-    if (arg1 != 0) {
-        mode = 2;
-    }
-    fn_8039289C(temp_r3, arg0, mode);
+    Sound_start(temp_r3, arg0, arg1);
     return 1;
 }
-
+#pragma dont_inline reset
 void fn_8036E4CC(void) {
     M2C_UNK fn_8036E3F8();
     fn_8036E3F8();
@@ -2904,7 +2899,7 @@ void fn_8036EBB0(void *arg0, s32 arg1) {
 s32 fn_8036EC20(void *arg0) {
     f32 fn_80293440(f32, f32);
     extern f32 lbl_80575728;
-    extern f32 lbl_80575734;
+    extern const f32 lbl_80575734;
     extern f32 lbl_80575738;
     f32 temp_f2;
 
@@ -3015,7 +3010,7 @@ void fn_8036EEEC(s32 arg0, s32 arg1, s32 arg2, f32 *arg3) {
 
 M2C_UNK fn_8036F064(void *arg0, u8 *arg1) {
     extern const f32 lbl_8057572C;
-    extern f32 lbl_80575734;
+    extern f32 lbl_80575734_;
     extern const f32 lbl_8057573C;
     extern const f32 lbl_80575744;
     void fn_8036EBB0(void *, s32);
@@ -3031,8 +3026,8 @@ M2C_UNK fn_8036F064(void *arg0, u8 *arg1) {
     M2C_FIELD(arg0, f32 *, 0x68) = fn_80372FDC();
     height = fn_80372FEC();
     h = height;
-    hw = lbl_80575734 * M2C_FIELD(arg0, f32 *, 0x68);
-    hh = lbl_80575734 * (f32)h;
+    hw = lbl_80575734_ * M2C_FIELD(arg0, f32 *, 0x68);
+    hh = lbl_80575734_ * (f32)h;
     M2C_FIELD(arg0, f32 *, 0x6C) = height;
     M2C_FIELD(arg0, f32 *, 0x4C) = hw;
     M2C_FIELD(arg0, f32 *, 0x50) = hh;
@@ -8626,27 +8621,43 @@ s32 fn_80383D94(s32 arg0) {
         s32 unk2C;
         u8 data[0x30];
     } Entry60;
+    typedef struct {
+        s32 unk0;
+        u32 unk4;
+        s32 unk8;
+        u8 padC[0x14];
+        s32 unk20;
+        s32 unk24;
+        s32 unk28;
+        s32 unk2C;
+        s32 unk30;
+        s32 unk34;
+        s32 unk38;
+        s32 unk3C;
+        u8 data[1];
+    } Hdr;
     extern Entry60 lbl_8056B770[64];
     extern s32 lbl_80570AC0;
     M2C_UNK fn_8039EBFC(void *, s32, s32);
+    Hdr *hdr = (Hdr *) arg0;
+    Entry60 *src;
     s32 result = 0;
     s32 count = lbl_80570AC0;
-    Entry60 *src;
     u8 *dst;
     s32 i;
 
-    M2C_FIELD(arg0, s32 *, 8) = count;
-    if (((u32) (count * 0x30) >> 4) + 2 < M2C_FIELD(arg0, u32 *, 4)) {
-        M2C_FIELD(arg0, s32 *, 0x30) = count;
-        M2C_FIELD(arg0, s32 *, 0x38) = 2;
-        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    hdr->unk8 = count;
+    if (((u32) (count * 0x30) >> 4) + 2 < hdr->unk4) {
+        hdr->unk30 = count;
+        hdr->unk38 = 2;
+        hdr->unk3C = 0;
         if (count != 0) {
             src = lbl_8056B770;
-            dst = (u8 *) arg0 + 0x40;
-            M2C_FIELD(arg0, s32 *, 0x24) = src->unk2C;
-            M2C_FIELD(arg0, s32 *, 0x20) = 0;
-            M2C_FIELD(arg0, s32 *, 0x2C) = src->unk28;
-            M2C_FIELD(arg0, s32 *, 0x28) = 0;
+            dst = hdr->data;
+            hdr->unk24 = src->unk2C;
+            hdr->unk20 = 0;
+            hdr->unk2C = src->unk28;
+            hdr->unk28 = 0;
             for (i = 0; i < count; i++) {
                 fn_8039EBFC(dst, (s32) src->data, 0x30);
                 dst += 0x30;
