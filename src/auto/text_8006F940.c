@@ -168,6 +168,43 @@ void fn_8006FDD8(s32 *arg0, void *arg1, u16 arg2, u16 arg3, u16 arg4) {
     *arg0 = ret;
 }
 
+#pragma push
+#pragma dont_inline on
+s32 fn_8006FE78(void *arg0, void **arg1) {
+    void fn_8037D0E8(void *, s32);
+    s32 sp8;
+    void *temp_r3;
+    void *temp_r7;
+
+    temp_r7 = M2C_FIELD(arg0, void **, 0xB0);
+    if (temp_r7 == NULL) {
+        return 0;
+    }
+    if (M2C_FIELD(temp_r7, u16 *, 0x10) & 0x1000) {
+        fn_8006FDD8(&sp8, arg0, M2C_FIELD(temp_r7, u16 *, 8), M2C_FIELD(temp_r7, u16 *, 0xA), M2C_FIELD(temp_r7, u16 *, 0xC));
+        temp_r3 = *arg1;
+        if (temp_r3 != NULL) {
+            if (--M2C_FIELD(temp_r3, s32 *, 8) == 0) {
+                fn_8037D0E8(temp_r3, 0);
+            }
+        }
+        temp_r3 = (void *)sp8;
+        if (temp_r3 != NULL) {
+            M2C_FIELD(temp_r3, s32 *, 8)++;
+        }
+        *arg1 = temp_r3;
+        temp_r3 = (void *)sp8;
+        if (temp_r3 != NULL) {
+            if (--M2C_FIELD(temp_r3, s32 *, 8) == 0) {
+                fn_8037D0E8(temp_r3, 0);
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
+#pragma pop
+
 void fn_8006FF48(void *arg0) {
     M2C_UNK fn_8009429C(void *, s32 *);
     s32 sp8;
