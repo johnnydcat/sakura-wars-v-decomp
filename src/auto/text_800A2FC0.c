@@ -2043,13 +2043,15 @@ extern "C" void fn_800AC0A4(void *arg0) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
-            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-            M2C_FIELD(arg0, void **, 0x3C) = NULL;
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
-        }
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x8000)) {
+        return;
     }
+    if (M2C_FIELD(arg0, void **, 0x3C) == NULL) {
+        return;
+    }
+    fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+    M2C_FIELD(arg0, void **, 0x3C) = NULL;
+    M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
 }
 #pragma cplusplus reset
 
@@ -5932,26 +5934,25 @@ void fn_800C22A8(void *arg0, s32 arg1) {
     fn_80379D08((const char *) (lbl_803B97A8 + 0x8B), buf);
 }
 
-void fn_800C23C0(void *arg0, s32 arg1) {
+void fn_800C2338(void *arg0, s32 arg1) {
+    M2C_UNK fn_8001FDAC(s32, s32, s32);
     M2C_UNK fn_80379D08(const char *, ...);
     extern const u8 lbl_803B97A8[];
-    char buf[0x20];
+    char buf[0x28];
+
+    fn_8001FDAC(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 **, 0x1C)[arg1 * 2], 0);
+    M2C_FIELD(arg0, s32 **, 0x1C)[arg1 * 2] = 0;
+    fn_800C1CA4(arg0, (s32) buf, arg1);
+    fn_80379D08((const char *) (lbl_803B97A8 + 0x8B), buf);
+}
+
+void fn_800C23C0(void *arg0, s32 arg1) {
     s32 temp_r0;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x28);
     if (temp_r0 != 0) {
-        if (arg1 != 0) {
-            goto release;
-        }
-        goto end;
-release:
-        fn_800C3308(arg1, temp_r0);
-        M2C_FIELD(arg0, s32 *, 0x28) = 0;
-        fn_800C1C5C(arg0, (s32) buf);
-        fn_80379D08((const char *) (lbl_803B97A8 + 0xAA), buf);
+        ResUnload(arg0, arg1, temp_r0);
     }
-end:
-    ;
 }
 
 void fn_800C2438(void *arg0, s32 arg1, s32 arg2) {
