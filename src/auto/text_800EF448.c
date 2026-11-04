@@ -5164,9 +5164,9 @@ void fn_80104390(s32 arg0) {
     fn_801042A0(arg0 - 0x34);
 }
 
-void fn_80104398(s32 arg0) {
-    M2C_UNK fn_80103DB4(s32);
-    fn_80103DB4(arg0 - 0x34);
+void fn_80104398(s32 arg0, s32 arg1) {
+    void fn_80103DB4(void *, s32);
+    fn_80103DB4((char *) arg0 - 0x34, arg1);
 }
 
 void fn_801043A0(s32 arg0, s32 arg1) {
