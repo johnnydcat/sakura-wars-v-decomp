@@ -5905,6 +5905,13 @@ void fn_80254634(void *arg0) {
     fn_8024E8BC(fn_80253308(arg0));
 }
 
+#pragma push
+#pragma dont_inline on
+s32 fn_80254670(void *arg0) {
+    return fn_8024E83C(fn_80253308(arg0)) != 1;
+}
+#pragma pop
+
 void fn_802546A4(s32 arg0) {
     M2C_FIELD(fn_802519D4(), s32 *, 0x34F0) = arg0;
 }
