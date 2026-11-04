@@ -513,6 +513,7 @@ typedef struct ModHeader {
     u16 unk8;
     u16 unkA;
     s16 unkC;
+    u8 data[1];
 } ModHeader;
 
 extern ModNode *lbl_804E7FB8[];
