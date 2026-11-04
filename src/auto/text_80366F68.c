@@ -5354,7 +5354,8 @@ s32 fn_8037BE24(s32 arg0) {
     if (ret == 0) {
         M2C_FIELD(arg0, s32 *, 4) &= ~0x80000000;
     }
-    return (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) == 0;
+    ret = M2C_FIELD(arg0, s32 *, 4) & 0x40000000;
+    return ret == 0;
 }
 
 s32 fn_8037BED4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -5364,6 +5365,7 @@ s32 fn_8037BED4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_8037A844(void *);
     Cmd12 cmd;
     s32 ret;
+    s32 failed;
 
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
     M2C_FIELD(arg0, s32 *, 4) &= ~0x40000000;
@@ -5375,7 +5377,8 @@ s32 fn_8037BED4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (ret == 0) {
         M2C_FIELD(arg0, s32 *, 4) &= ~0x80000000;
     }
-    return ((M2C_FIELD(arg0, u32 *, 4) >> 30) & 1) == 0;
+    failed = M2C_FIELD(arg0, s32 *, 4) & 0x40000000;
+    return !failed;
 }
 
 #pragma dont_inline off
@@ -6146,18 +6149,31 @@ f32 *fn_8037E240(f32 *arg0) {
         f32 v[4];
     } Row;
     Row *m = (Row *)arg0;
+    const f32 *src;
     f32 f;
     f32 e;
     f32 d;
     f32 c;
     f32 b;
     f32 a;
+    f32 w;
+    f32 z;
+    f32 y;
+    f32 x;
 
     a = m[0].v[0] + m[1].v[0];
     b = m[1].v[0] + m[2].v[0];
     c = m[0].v[1] + m[1].v[1];
     d = m[1].v[1] + m[2].v[1];
-    Vec4_copy(m[3].v, m[0].v);
+    src = m[0].v;
+    x = src[0];
+    y = src[1];
+    z = src[2];
+    w = src[3];
+    m[3].v[0] = x;
+    m[3].v[1] = y;
+    m[3].v[2] = z;
+    m[3].v[3] = w;
     e = m[0].v[2] + m[1].v[2];
     f = m[1].v[2] + m[2].v[2];
     arg0[0] = a;
