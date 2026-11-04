@@ -5547,6 +5547,16 @@ void *fn_8002F120(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8002F178(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8002EFBC(void *, s32, s32, s32);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0xB0);
+    if (ptr != NULL) {
+        fn_8002EFBC(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_8002F1D8(void) {
     return 0xCC;
 }
