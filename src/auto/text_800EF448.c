@@ -7559,6 +7559,15 @@ void fn_8010CE78(void *arg0) {
     }
 }
 
+void fn_8010D5E4(s32 arg0) {
+    extern s32 lbl_8056FFBC;
+
+    if ((u32) M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0x6C) == (u32) arg0) {
+        fn_801B3A84(arg0, 0x186A2);
+        fn_801B3A84(arg0, 0x186A1);
+    }
+}
+
 s32 fn_8010D9A0(s32 arg0, s32 arg1) {
     switch (arg1) {
     case 0x1B5F:
