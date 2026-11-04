@@ -1324,6 +1324,8 @@ extern "C" void fn_80196A94(ActorVt *arg0) {
     }
 }
 
+#pragma cplusplus reset
+
 static void fn_80197728(void *arg0);
 
 void fn_80197718(void *arg0, s32 arg1) {
@@ -1339,8 +1341,6 @@ static void fn_80197728(void *arg0) {
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
 }
 #pragma dont_inline off
-
-#pragma cplusplus reset
 
 s32 fn_8019773C(void *arg0) {
     s32 fn_801C128C(void *);
