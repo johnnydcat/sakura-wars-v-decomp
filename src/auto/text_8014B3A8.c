@@ -15,11 +15,8 @@ static inline void releaseRef(void **slot) {
     }
 }
 
-static inline void setSwappedTag(void *e, s32 tag) {
-    u32 value = __lwbrx(&tag, 0);
-
-    M2C_FIELD(e, s32 *, 0xA4) |= 0x10;
-    M2C_FIELD(e, u32 *, 0xC8) = value;
+static inline u32 swap32(s32 tag) {
+    return __lwbrx(&tag, 0);
 }
 
 #pragma function_align 4
@@ -192,20 +189,24 @@ void fn_8014B5B4(void *arg0) {
     s32 i;
     u32 masked;
 
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x40000000) && !(M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
-        if (M2C_FIELD(arg0, f32 *, 0x18C) >= lbl_80572F28) {
-            masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
-            step = masked == 0x0ED00000 ? lbl_80572F28 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
-            M2C_FIELD(arg0, f32 *, 0x18C) -= step;
-            if (M2C_FIELD(arg0, f32 *, 0x18C) <= lbl_80572F28) {
-                M2C_FIELD(arg0, f32 *, 0x18C) = lbl_80572F2C;
-                M2C_FIELD(arg0, u32 *, 0x188) &= ~1;
-            }
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x80000000) {
+        return;
+    }
+    if (M2C_FIELD(arg0, f32 *, 0x18C) >= lbl_80572F28) {
+        masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
+        step = masked == 0x0ED00000 ? lbl_80572F28 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+        M2C_FIELD(arg0, f32 *, 0x18C) -= step;
+        if (M2C_FIELD(arg0, f32 *, 0x18C) <= lbl_80572F28) {
+            M2C_FIELD(arg0, f32 *, 0x18C) = lbl_80572F2C;
+            M2C_FIELD(arg0, u32 *, 0x188) &= ~1;
         }
-        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
-            if (M2C_FIELD(arg0, void ***, 0x60)[i] != NULL) {
-                fn_801647BC(M2C_FIELD(arg0, void ***, 0x60)[i]);
-            }
+    }
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+        if (M2C_FIELD(arg0, void ***, 0x60)[i] != NULL) {
+            fn_801647BC(M2C_FIELD(arg0, void ***, 0x60)[i]);
         }
     }
 }
