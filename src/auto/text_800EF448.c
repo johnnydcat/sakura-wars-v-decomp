@@ -9465,15 +9465,24 @@ M2C_UNK fn_8012925C(void *arg0, s32 arg1) {
     extern const f32 lbl_80572B04;
     extern const f32 lbl_80572B08;
     void *temp_r31;
-    void *p;
+    void *var_r3;
 
     if (arg1 == 0x30) {
-        p = (void *) lbl_8056FF88;
         temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-        fn_801AF724(p != NULL ? M2C_FIELD(p, void **, 0x88) : NULL,
+        if ((void *) lbl_8056FF88 != NULL) {
+            var_r3 = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
+        } else {
+            var_r3 = NULL;
+        }
+        fn_801AF724(var_r3,
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(temp_r31, s32 *, 0x90), 0, 1,
                     lbl_80572B00, lbl_80572B04, lbl_80572B04);
-        fn_801AF724((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL,
+        if ((void *) lbl_8056FF88 != NULL) {
+            var_r3 = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
+        } else {
+            var_r3 = NULL;
+        }
+        fn_801AF724(var_r3,
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(temp_r31, s32 *, 0x90), 0, 1,
                     lbl_80572B08, lbl_80572B04, lbl_80572B04);
     }
@@ -12901,6 +12910,27 @@ void *fn_8013E79C(s32 arg0) {
         M2C_FIELD(temp_r3, u8 **, 0x34) = lbl_80400CE0 + 0x38;
     }
     return temp_r3;
+}
+
+s32 fn_8013F544(void *arg0, void *arg1) {
+    extern const f32 lbl_80572E80;
+    extern const f32 lbl_80572E84;
+    extern const f32 lbl_80572E88;
+    extern const f32 lbl_80572E8C;
+    extern const f32 lbl_80572E90;
+    f32 r[4];
+
+    if (arg1 == NULL) {
+        return 0;
+    }
+    r[0] = M2C_FIELD(arg1, f32 *, 0xBC);
+    r[1] = M2C_FIELD(arg1, f32 *, 0xC0);
+    r[2] = M2C_FIELD(arg1, f32 *, 0xC4);
+    r[3] = M2C_FIELD(arg1, f32 *, 0xC8);
+    if (r[1] > lbl_80572E80 && ((r[0] > lbl_80572E84 && r[2] > lbl_80572E88) || (r[0] < lbl_80572E8C && r[2] < lbl_80572E90))) {
+        return 1;
+    }
+    return 0;
 }
 
 s32 fn_8013F5D0(s32 arg0, s32 arg1) {
