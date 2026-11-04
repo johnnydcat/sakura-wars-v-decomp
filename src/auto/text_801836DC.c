@@ -7263,6 +7263,40 @@ void fn_801AE8A8(void *arg0) {
     fn_801AB3E8((s32) arg0);
 }
 
+M2C_UNK fn_801AEB78(void *arg0) {
+    s32 fn_8019F284(void *, s32);
+    s32 fn_801C113C();
+    M2C_UNK fn_801AB8CC(void *, s32, s32, s32);
+    extern void *lbl_8056FFBC;
+    s32 a;
+    s32 b;
+    s32 check;
+    void *temp;
+
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x2F84) != 0 &&
+        (temp = M2C_FIELD(lbl_8056FFBC, void **, 0x50),
+         M2C_FIELD(fn_8019F284((s8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8)), s16 *, 0x74) >= M2C_FIELD(temp, s16 *, 0xBE))) {
+        check = fn_801C113C(fn_8019F284((s8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8))) == 0;
+        if (check) {
+            a = 1;
+            b = 2;
+        } else {
+            a = 4;
+            b = -1;
+        }
+    } else {
+        check = fn_801C113C(fn_8019F284((s8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8))) == 0;
+        if (check) {
+            a = 0;
+            b = 2;
+        } else {
+            a = 4;
+            b = -1;
+        }
+    }
+    fn_801AB8CC(arg0, a, b, 1);
+}
+
 extern u8 lbl_80406940[];
 void *fn_801AED48(void *arg0) {
     M2C_UNK fn_801AB1EC();
@@ -8333,9 +8367,9 @@ extern "C" void fn_801B9DB8(void *arg0, void *arg1) {
 
 #pragma cplusplus reset
 
-void fn_801B9E30(s32 arg0) {
-    M2C_UNK fn_801B9A90(s32);
-    fn_801B9A90(arg0 - 0x14);
+void fn_801B9E30(s32 arg0, s32 arg1) {
+    void *fn_801B9A90(void *, s32);
+    fn_801B9A90((void *) (arg0 - 0x14), arg1);
 }
 
 #pragma cplusplus on
@@ -9570,6 +9604,37 @@ s32 fn_801C1BB8(void *arg0) {
         return M2C_FIELD(temp_r3, s32 *, 0x30);
     }
     return 0;
+}
+
+f32 fn_801C1BFC(void *arg0) {
+    extern void *lbl_8056FFBC;
+    extern const f32 lbl_80573850;
+    u32 fn_801C1CD4(void *, void *);
+    f32 fn_80377728(void *, void *);
+    void *other;
+    void **list;
+    u32 i;
+    u32 count;
+    f32 best;
+    f32 radius;
+    f32 dist;
+    s32 ge;
+
+    best = lbl_80573850;
+    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
+    list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
+    for (i = 0; i < count; i++, list++) {
+        other = *list;
+        if (other != arg0 && M2C_FIELD(arg0, u32 *, 0x454) == M2C_FIELD(other, u32 *, 0x454) && fn_801C1CD4(arg0, other) != 0) {
+            radius = M2C_FIELD(other, f32 *, 0x264);
+            dist = fn_80377728((u8 *) arg0 + 0xBC, (u8 *) other + 0xBC) - radius;
+            ge = dist >= best;
+            if (!ge) {
+                best = dist;
+            }
+        }
+    }
+    return best;
 }
 
 u32 fn_801C1CD4(void *arg0, void *arg1) {
