@@ -631,10 +631,8 @@ void fn_8038DE78(void *arg0) {
 }
 
 void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2) {
-    if (arg2 > 0) {
-        while (arg2-- != 0) {
-            *arg0++ = *arg1++;
-        }
+    while (arg2-- > 0) {
+        *arg0++ = *arg1++;
     }
 }
 
