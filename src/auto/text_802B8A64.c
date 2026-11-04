@@ -3895,6 +3895,18 @@ void fn_8031A0F0(void *arg0) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_8031A160(void *arg0) {
+    M2C_UNK fn_802C3350(s32, s32);
+
+    if (M2C_FIELD(arg0, s32 *, 0) < 4 && M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
+        M2C_FIELD(arg0, u8 *, 0x1C) = 0;
+        fn_802C3350(M2C_FIELD(arg0, s32 *, 0), 0);
+    }
+}
+#pragma pop
+
 s32 fn_8031A190(void *arg0, s32 arg1) {
     s32 fn_802C3130(s32, s32, void *);
     s32 fn_8031AB50(s32, s32);
