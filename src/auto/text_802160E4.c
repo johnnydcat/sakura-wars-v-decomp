@@ -5688,6 +5688,20 @@ s32 fn_80244730(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return temp_r31;
 }
 
+void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest) {
+    *out = *src;
+    rest->size = out->size;
+    if (out->size > max) {
+        out->size = max;
+    }
+    rest->size -= out->size;
+    if (rest->size == 0) {
+        rest->start = 0;
+    } else {
+        rest->start = out->start + out->size;
+    }
+}
+
 void fn_80244C38(void) {
     extern volatile s32 lbl_80460E28[];
     extern volatile s32 lbl_80460E30[];
