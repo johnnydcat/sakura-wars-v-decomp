@@ -2396,6 +2396,16 @@ void fn_8023BF84(void) {
     lbl_80454C20[0] = lbl_80454C20[0] + 1;
 }
 
+void fn_8023BFC4(void) {
+    extern s32 lbl_80454C20[];
+    s32 temp_r0;
+
+    temp_r0 = lbl_80454C20[0] - 1;
+    lbl_80454C20[0] = temp_r0;
+    if (temp_r0 == 0) {
+        fn_8023A4BC();
+    }
+}
 
 void fn_8023C0A8(void *arg0) {
     M2C_UNK fn_8023A534(s32);
