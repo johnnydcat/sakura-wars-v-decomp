@@ -98,6 +98,11 @@ void fn_8015B60C(void *arg0) {
     M2C_FIELD(temp_r4, s32 *, 0x188) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x188) | 1);
 }
 
+void fn_8015B62C(void *arg0, f64 farg0) {
+    setScale18C(arg0, farg0);
+    setScale18C(M2C_FIELD(arg0, void **, 0x224), farg0);
+}
+
 void fn_8015BD9C(void *arg0) {
     M2C_UNK fn_801583F8();
     fn_801583F8();
@@ -284,7 +289,7 @@ void fn_8015CCC0(void *arg0) {
 
     flags = M2C_FIELD(arg0, s32 *, 4);
     if (!(flags & 0x40000000) && !(flags & 1)) {
-        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x54); i++, off += 4) {
+        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x54); off += 4, i++) {
             void *child = *(void **)(M2C_FIELD(arg0, u8 **, 0x50) + off);
             if (child != NULL) {
                 fn_8015C6F0(child);
