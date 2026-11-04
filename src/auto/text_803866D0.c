@@ -5295,9 +5295,9 @@ void fn_803A43D0(s32 arg0, s32 arg1) {
 
 void fn_803A43DC(s32 arg0, s32 arg1) {
     M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    void fn_803A3F08();
+    s32 fn_803A3F08(u16 *, void *);
 
-    fn_803A33DC(arg0, arg1, fn_803A3F08);
+    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A3F08);
 }
 
 void fn_803A43E8(s32 arg0, s32 arg1) {
@@ -6795,6 +6795,23 @@ u8 *fn_803ADFFC(u8 **arg0, u8 *p, s32 size) {
         return (u8 *)(p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24));
     }
     return 0;
+}
+
+s32 fn_803AE2F0(s32 arg0, s32 arg1, u8 *arg2) {
+    s32 fn_803AE6B4(s32, s32, u8 *);
+    s32 fn_803AE7C4(s32, s32, u8 *);
+    s32 ret = 0;
+
+    switch (*(s32 *)(arg2 + 4)) {
+    case 0:
+        ret = fn_803AE6B4(arg0, arg1, arg2 + 8);
+        break;
+    case 1:
+    case 2:
+        ret = fn_803AE7C4(arg0, arg1, arg2);
+        break;
+    }
+    return ret;
 }
 
 f32 fn_803AED40(void *arg0) {
