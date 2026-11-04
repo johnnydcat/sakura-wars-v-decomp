@@ -7268,10 +7268,12 @@ M2C_UNK fn_801AEB78(void *arg0) {
     s32 b;
     s32 check;
     void *temp;
+    void *list;
 
+    list = (s8 *) lbl_8056FFBC + 0x64;
     if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x2F84) != 0 &&
         (temp = M2C_FIELD(lbl_8056FFBC, void **, 0x50),
-         M2C_FIELD(fn_8019F284((s8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8)), s16 *, 0x74) >= M2C_FIELD(temp, s16 *, 0xBE))) {
+         M2C_FIELD(fn_8019F284(list, M2C_FIELD(arg0, s32 *, 0xD8)), s16 *, 0x74) >= M2C_FIELD(temp, s16 *, 0xBE))) {
         check = fn_801C113C(fn_8019F284((s8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8))) == 0;
         if (check) {
             a = 1;
@@ -8286,6 +8288,41 @@ void *fn_801B99F0(void *arg0, s32 arg1) {
     lbl_80570008 = (s32) arg0;
     fn_8037EEDC((u8 *) arg0 + 0x28, 0, 0x20);
     fn_8000ECA8(lbl_803C3518);
+    return arg0;
+}
+
+void *fn_801B9A90(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    M2C_UNK fn_8019A2F0(void *, s32);
+    extern s32 lbl_80570008;
+    extern const char lbl_803C3518[];
+    extern u8 lbl_80406B90[];
+    extern u8 lbl_803DF4E0[];
+    void *next;
+    void *node;
+
+    if (arg0 != NULL) {
+        node = M2C_FIELD(arg0, void **, 0x44);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_80406B90;
+        M2C_FIELD(arg0, u8 **, 0x14) = lbl_80406B90 + 0xC;
+        while (node != NULL) {
+            next = M2C_FIELD(node, void **, 0x1C);
+            fn_8000D810(node);
+            node = next;
+        }
+        lbl_80570008 = 0;
+        M2C_FIELD(arg0, void **, 0x44) = NULL;
+        fn_8000ECA8(lbl_803C3518 + 0x1E);
+        fn_8019A2F0((char *) arg0 + 0x14, 0);
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
     return arg0;
 }
 
@@ -9607,23 +9644,34 @@ f32 fn_801C1BFC(void *arg0) {
     extern const f32 lbl_80573850;
     u32 fn_801C1CD4(void *, void *);
     f32 fn_80377728(void *, void *);
-    void *other;
+    typedef struct {
+        u8 pad[0xBC];
+        u8 pos[12];
+        u8 pad2[0x264 - 0xC8];
+        f32 radius;
+        u8 pad3[0x454 - 0x268];
+        u32 group;
+    } Obj;
     void **list;
-    u32 i;
     u32 count;
-    f32 best;
+    u32 i;
+    Obj *other;
+    Obj *self;
     f32 radius;
+    f32 best;
     f32 dist;
     s32 ge;
 
+    self = arg0;
     best = lbl_80573850;
+    i = 0;
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
-    for (i = 0; i < count; i++, list++) {
+    for (; i < count; i++, list++) {
         other = *list;
-        if (other != arg0 && M2C_FIELD(arg0, u32 *, 0x454) == M2C_FIELD(other, u32 *, 0x454) && fn_801C1CD4(arg0, other) != 0) {
-            radius = M2C_FIELD(other, f32 *, 0x264);
-            dist = fn_80377728((u8 *) arg0 + 0xBC, (u8 *) other + 0xBC) - radius;
+        if (other != self && self->group == other->group && fn_801C1CD4(self, other) != 0) {
+            radius = other->radius;
+            dist = fn_80377728(self->pos, other->pos) - radius;
             ge = dist >= best;
             if (!ge) {
                 best = dist;
