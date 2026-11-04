@@ -113,6 +113,7 @@ s32 fn_8015B594(const void *arg0) {
         return 2;
     }
 }
+#pragma auto_inline reset
 
 void fn_8015B60C(void *arg0) {
     void *temp_r4;
