@@ -5605,7 +5605,7 @@ s32 fn_803767F0(void *arg0, void *arg1) {
     return fn_80377D60(0, 0, sp28, sp8) <= M2C_FIELD(arg0, f32 *, 0x20) + M2C_FIELD(arg1, f32 *, 0x20);
 }
 
-s32 fn_8037686C(f32 *arg0, f32 *arg1) {
+s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
     f32 fn_80377728(const void *, const void *);
     f32 fn_80377790(void *, void *, f32 *);
     f32 fn_8037872C(const void *, const void *);
@@ -5615,20 +5615,18 @@ s32 fn_8037686C(f32 *arg0, f32 *arg1) {
     f32 sp18[8];
     f32 sp8[4];
     f32 temp_f1;
-    f32 radius = arg0[4] + arg1[8];
-    f32 *sphere = arg0;
-    f32 *capsule = arg1;
+    f32 radius = arg0->radius + arg1->radius;
 
-    fn_80378884(sp18, capsule);
-    if (fn_80377790(sphere, sp18, sp8) <= radius) {
+    fn_80378884(sp18, arg1);
+    if (fn_80377790(arg0, sp18, sp8) <= radius) {
         temp_f1 = fn_8037872C(sp8, sp18);
         if (temp_f1 < lbl_805757B0) {
-            if (fn_80377728(sphere, capsule) <= radius) {
+            if (fn_80377728(arg0, &arg1->start) <= radius) {
                 return 1;
             }
         } else if (temp_f1 <= lbl_805757B4) {
             return 1;
-        } else if (fn_80377728(sphere, capsule + 4) <= radius) {
+        } else if (fn_80377728(arg0, &arg1->end) <= radius) {
             return 1;
         }
     }
@@ -9424,14 +9422,14 @@ void fn_80383FCC(void *arg0) {
 #pragma dont_inline on
 s32 fn_80384414(void *arg0, TagTable *arg1, s32 arg2) {
     s32 fn_80383FE0(void *, TagSub *, s32);
-    s32 result;
-    u32 i;
+    u32 mask;
+    u32 match;
     TagItem *item;
     u32 j;
     u32 tag;
     u32 key;
-    u32 mask;
-    u32 match;
+    s32 result;
+    u32 i;
 
     if (arg0 == NULL) {
         return 0;
