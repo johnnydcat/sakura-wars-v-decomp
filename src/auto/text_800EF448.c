@@ -10683,6 +10683,14 @@ void fn_8012B3BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void fn_8012B4AC(s32 arg0) {
+    M2C_UNK fn_801A1880(s32);
+    M2C_UNK fn_801A47CC(s32);
+
+    fn_801A1880(M2C_FIELD(arg0, s32 *, 0x4CC));
+    fn_801A47CC(arg0);
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8012B63C(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
