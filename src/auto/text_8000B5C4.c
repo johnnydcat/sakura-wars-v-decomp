@@ -1387,6 +1387,23 @@ M2C_UNK fn_80013854(s32 arg0) {
     M2C_FIELD((void *) arg0, s32 *, 0xC4) = 0;
 }
 
+s32 fn_80013860(s32 arg0) {
+    s32 fn_803B302C(s32);
+    u32 state;
+
+    state = M2C_FIELD(arg0, u32 *, 0xB8);
+    if (state == 4) {
+        return 1;
+    }
+    if (state == 3 && !(M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x6C), u32 *, 4) & 0x80000000)) {
+        return 1;
+    }
+    if (state == 5 && fn_803B302C(*M2C_FIELD(arg0, s32 **, 0x6C)) != 0) {
+        return 1;
+    }
+    return 0;
+}
+
 s32 fn_800138DC(s32 arg0) {
     return M2C_FIELD(arg0, s32 *, 0xB8) == 5 ? 1 : 0;
 }
