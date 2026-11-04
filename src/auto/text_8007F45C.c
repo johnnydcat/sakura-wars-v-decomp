@@ -80,6 +80,26 @@ void fn_8007F608(void *arg0) {
     }
 }
 
+#pragma use_lmw_stmw on
+s32 fn_8007F764(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_80079480(void *, void *, s32, s32, s32, s32);
+    M2C_UNK fn_80079978(void *, void *);
+    M2C_UNK fn_800B6BC4(s32, s32);
+    void *node;
+
+    node = fn_8001787C(0x22C);
+    if (node != NULL) {
+        node = fn_80079480(node, arg0, arg1, arg2, arg3, M2C_FIELD(arg0, s32 *, 0x98)++);
+    }
+    fn_80079978(node, arg0);
+    fn_800B6BC4(M2C_FIELD(node, s32 *, 0xBC), M2C_FIELD(arg0, s32 *, 0x3D4));
+    M2C_FIELD(node, void **, 0x21C) = M2C_FIELD(arg0, void **, 0x94);
+    M2C_FIELD(arg0, void **, 0x94) = node;
+    return M2C_FIELD(node, s32 *, 0xA0);
+}
+#pragma use_lmw_stmw reset
+
 void *fn_8007F8AC(void *arg0, u32 arg1) {
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);
