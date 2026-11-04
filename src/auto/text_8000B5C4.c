@@ -5107,7 +5107,7 @@ s32 fn_80034534(void) {
 }
 
 void fn_8003453C(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x30) = SwapF32_8004747C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x20));
+    M2C_FIELD(arg0, f32 *, 0x30) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x20));
     M2C_FIELD(arg0, u32 *, 0) |= 0x10000000;
 }
 
