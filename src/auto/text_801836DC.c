@@ -5365,27 +5365,15 @@ void fn_801A1230(s32 arg0, u32 arg1) {
 
 s32 fn_801A1360(void *arg0, s32 arg1) {
     s32 fn_80012194(s32);
+    s32 i;
 
     arg1 += fn_80012194(M2C_FIELD(arg0, s32 *, 0x118));
-    if (arg1 == M2C_FIELD(arg0, s32 *, 0x5C)) {
-        return 0;
-    } else if (arg1 == M2C_FIELD(arg0, s32 *, 0x74)) {
-        return 1;
-    } else if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {
-        return 2;
-    } else if (arg1 == M2C_FIELD(arg0, s32 *, 0xA4)) {
-        return 3;
-    } else if (arg1 == M2C_FIELD(arg0, s32 *, 0xBC)) {
-        return 4;
-    } else if (arg1 == M2C_FIELD(arg0, s32 *, 0xD4)) {
-        return 5;
-    } else if (arg1 == M2C_FIELD(arg0, s32 *, 0xEC)) {
-        return 6;
-    } else if (arg1 == M2C_FIELD(arg0, s32 *, 0x104)) {
-        return 7;
-    } else {
-        return -1;
+    for (i = 0; i < 8; i++) {
+        if (arg1 == M2C_FIELD(arg0, s32 *, 0x5C + i * 0x18)) {
+            return i;
+        }
     }
+    return -1;
 }
 
 s32 fn_801A1444(void *arg0, s32 arg1) {
