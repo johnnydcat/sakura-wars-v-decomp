@@ -4252,6 +4252,16 @@ s32 fn_803A317C(s32 arg0) {
     return var_r31;
 }
 
+void fn_803A3230(void *arg0, u16 *arg1) {
+    u32 temp;
+
+    if (arg0 != NULL && arg1 != NULL) {
+        temp = SwapU16(*arg1);
+        M2C_FIELD(arg0, s32 *, 4) = 1;
+        M2C_FIELD(arg0, u8 *, 0) = (temp >> 2) & 0xFF;
+    }
+}
+
 u8 fn_803A326C(void *arg0) {
     u8 var_r4;
 
