@@ -1060,6 +1060,26 @@ M2C_UNK fn_8029FE10(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xF8) = arg1;
     M2C_FIELD(arg0, s32 *, 0xFC) = arg2;
 }
+
+void fn_8029FE20(void *arg0, s32 arg1, void *arg2) {
+    s32 fn_802A2100(void *, s32);
+    struct {
+        void *a;
+        void *b;
+        s32 c;
+        u8 d;
+    } s;
+
+    if (M2C_FIELD(arg0, void **, 0xF8) != NULL) {
+        s.a = (u8 *) arg0 + 0x140;
+        s.b = lbl_8048C208;
+        s.c = fn_802A2100(arg2, 0);
+        s.d = M2C_FIELD(arg2, u8 *, 0x24);
+        M2C_FIELD(arg0, void (**)(s32, void *, s32), 0xF8)(arg1, &s, M2C_FIELD(arg0, s32 *, 0xFC));
+        M2C_FIELD(arg2, u8 *, 0x24) = s.d;
+    }
+}
+
 #pragma dont_inline off
 
 s32 fn_802A0080(s32 arg0, s32 arg1) {
