@@ -153,7 +153,7 @@ u16 fn_8032F580(u16 **arg0) {
 u8 fn_8032F5A0(u8 **arg0) {
     u8 c = **arg0;
 
-    *(s32 *) arg0 += 1;
+    (*arg0)++;
     return c;
 }
 
@@ -194,6 +194,17 @@ s32 fn_8032FA00(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x48);
 }
 
+void fn_80330360(u8 *arg0, const u8 *arg1, const u8 *arg2) {
+    arg0[0] = arg1[0];
+    arg0[1] = arg1[1];
+    arg0[2] = arg1[2];
+    arg0[3] = arg1[3];
+    arg0[4] = arg2[0];
+    arg0[5] = arg2[1];
+    arg0[6] = arg2[2];
+    arg0[7] = arg2[3];
+}
+
 f32 fn_80330680(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x24);
 }
@@ -202,6 +213,7 @@ f32 fn_80330690(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x28);
 }
 
+#pragma section R ".rodata" ".rodata"
 #pragma cplusplus on
 extern "C" f32 fn_80330770(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x24) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
