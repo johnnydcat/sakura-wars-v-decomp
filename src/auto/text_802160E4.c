@@ -22,6 +22,8 @@ static inline void subAddTime(s32 *sub, s32 value, s32 *out) {
     }
 }
 
+#define E210_RET M2C_UNK
+
 typedef struct U64Pair {
     u64 a;
     u64 b;
@@ -15170,6 +15172,32 @@ s32 fn_8028AA5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     temp_r31 = fn_8028A7F0(arg0, arg1, arg2, arg3, arg4);
     fn_80291C14();
     return temp_r31;
+}
+
+M2C_UNK fn_8028ABDC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    void fn_80290094(s32, s32, s32 *, s32 *);
+    s32 spC;
+    s32 sp8;
+
+    fn_80290094(arg4, arg5, &spC, &sp8);
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, s16 *, 0x34) = 1;
+        M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x10) = arg2;
+        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+        M2C_FIELD(arg0, s32 *, 0) = sp8;
+        M2C_FIELD(arg0, s32 *, 4) = spC;
+        M2C_FIELD(arg0, u32 *, 0x18) = (u32) (sp8 + 0x7FF) >> 11;
+        M2C_FIELD(arg0, s32 *, 0x1C) = arg6;
+        M2C_FIELD(arg0, s32 *, 0x20) = 0;
+        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        M2C_FIELD(arg0, s32 *, 0x28) = 0;
+        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+        M2C_FIELD(arg0, s16 *, 0x36) = 0;
+        M2C_FIELD(arg0, s16 *, 0x38) = 0;
+        M2C_FIELD(arg0, s16 *, 0x3A) = 0;
+    }
 }
 
 void *fn_8028AC9C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6) {
