@@ -72,7 +72,6 @@ void *fn_801D1C10(void *arg0, M2C_UNK arg1) {
 void *fn_801D1C68(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void fn_801D1CF8();
     extern M2C_UNK lbl_80407608[14];
 
     if (arg0 != NULL) {
