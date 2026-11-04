@@ -2360,6 +2360,17 @@ s32 fn_80360EA0(void) {
     return 1;
 }
 
+s32 fn_80360EF0(void) {
+    extern s32 lbl_80570980;
+    s32 result = 1;
+
+    if (lbl_80570980 != 0) {
+        fn_8036A57C(3, 0x56);
+        result = 0;
+    }
+    return result;
+}
+
 void fn_80360F2C(void) {
     extern s32 lbl_80570980;
     lbl_80570980 = 0;
