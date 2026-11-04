@@ -2207,11 +2207,16 @@ void fn_8039D200(s32 arg0, s32 arg1) {
 
 void fn_8039D224(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056E020[];
-    s32 *temp_r8 = lbl_8056E020;
+    s32 a;
+    s32 b;
+    s32 c;
 
-    temp_r8[1] = arg0 != 0;
-    temp_r8[2] = arg1 != 0;
-    temp_r8[3] = arg2 != 0;
+    a = arg0 != 0;
+    b = arg1 != 0;
+    c = arg2 != 0;
+    lbl_8056E020[1] = a;
+    lbl_8056E020[2] = b;
+    lbl_8056E020[3] = c;
 }
 
 void fn_8039D260(s32 arg0, s32 arg1, s32 arg2) {
