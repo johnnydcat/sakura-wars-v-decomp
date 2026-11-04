@@ -753,6 +753,21 @@ u8 *fn_8021C6BC(u8 *str, u8 *pat) {
     return NULL;
 }
 
+void fn_8021DA4C(s32 str) {
+    M2C_UNK fn_8021C728(s32, void *, s32 *, s32 *, s32 *);
+    extern s32 lbl_80570068;
+    s32 info[2];
+    s32 overflow;
+    s32 count;
+
+    info[0] = str;
+    info[1] = 0;
+    fn_8021C728(0x7FFFFFFF, fn_8021C1FC, info, &count, &overflow);
+    if (overflow != 0) {
+        lbl_80570068 = 0x22;
+    }
+}
+
 s32 fn_8021E364(s32 str, s32 *end, s32 base) {
     M2C_UNK fn_8021DAA8(s32, s32, void *, s32 *, s32 *, s32 *, s32 *);
     extern s32 lbl_80570068;
