@@ -8346,7 +8346,7 @@ void *fn_801B9A90(void *arg0, s32 arg1) {
         lbl_80570008 = 0;
         M2C_FIELD(arg0, void **, 0x44) = NULL;
         fn_8000ECA8(lbl_803C3518 + 0x1E);
-        fn_8019A2F0((char *) arg0 + 0x14, 0);
+        fn_8019A2F0((void *) ((s32) arg0 + 0x14), 0);
         if (arg0 != NULL) {
             M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
             M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
