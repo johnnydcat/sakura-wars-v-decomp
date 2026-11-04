@@ -415,6 +415,12 @@ s32 fn_8022811C(void) {
     return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
 }
 
+s32 fn_80229258(void) {
+    extern u8 gTRKCPUState[1072];
+
+    return M2C_FIELD(gTRKCPUState, s32 *, 0x80);
+}
+
 M2C_UNK TRKTargetSetStopped(s32 arg0) {
     extern u8 gTRKState[164];
 
