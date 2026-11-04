@@ -2616,7 +2616,8 @@ s32 fn_80379958(void *arg0) {
 }
 
 s32 fn_80379A14(s32 *arg0, s32 *arg1) {
-    *arg0 = ((u8 *)arg1[0])[arg1[1]];
+    u8 *data = (u8 *)arg1[0];
+    *arg0 = data[arg1[1]];
     arg1[1]++;
     return 1;
 }
