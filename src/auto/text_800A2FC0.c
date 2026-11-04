@@ -3099,6 +3099,25 @@ void fn_800C7844(void *arg0, s32 arg1) {
     }
 }
 
+s32 fn_800C78C0(void *arg0, s32 arg1) {
+    M2C_UNK fn_800C5FAC();
+    s32 fn_800C7E30();
+    M2C_UNK fn_800C6094();
+    M2C_UNK fn_800C7DA8();
+    s32 temp_r3;
+
+    fn_800C5FAC();
+    temp_r3 = fn_800C7E30(arg0, arg1);
+    M2C_FIELD(arg0, s32 *, 0x48) = temp_r3;
+    M2C_FIELD(arg0, s32 *, 0x4C) = temp_r3;
+    fn_800C6094(arg0);
+    fn_800C7DA8(arg0);
+    M2C_FIELD(arg0, s32 *, 0x50) = -1;
+    M2C_FIELD(arg0, s32 *, 0x54) = -1;
+    M2C_FIELD(arg0, s32 *, 4) &= 0xF7FFFFFF;
+    return 1;
+}
+
 #pragma use_lmw_stmw on
 void fn_800C82A8(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
     M2C_UNK fn_8001B7E4(s32, s32, s32, s8);
