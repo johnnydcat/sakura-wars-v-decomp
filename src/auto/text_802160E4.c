@@ -6429,11 +6429,9 @@ s32 fn_802833AC(void *arg0, s32 *arg1, s32 *arg2) {
 
 s32 fn_802833C0(void *arg0, s32 *arg1) {
     u32 fn_80282404(void *, s32);
-    u8 *entry;
 
     *arg1 = 0;
-    entry = M2C_FIELD(arg0, u8 **, 4);
-    *arg1 = fn_80282404(entry + 0x80, fn_80282748(0x80, 0x84));
+    *arg1 = fn_80282404(M2C_FIELD(arg0, u8 **, 4) + 0x80, fn_80282748(0x80, 0x84));
     return 1;
 }
 
