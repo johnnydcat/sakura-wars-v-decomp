@@ -1160,6 +1160,16 @@ void fn_8039CC5C(s32 arg0) {
     lbl_8056E500[0] = arg0;
 }
 
+void fn_8039CC90(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    extern s32 lbl_8056E500[];
+    s32 *p = lbl_8056E500;
+
+    M2C_FIELD(p, f32 *, 0x18) = farg0;
+    M2C_FIELD(p, f32 *, 0x1C) = farg1;
+    M2C_FIELD(p, f32 *, 0x20) = farg2;
+    M2C_FIELD(p, f32 *, 0x24) = farg3;
+}
+
 void fn_8039CCAC(f32 farg0) {
     extern s32 lbl_8056E500[];
     s32 *p = lbl_8056E500;
