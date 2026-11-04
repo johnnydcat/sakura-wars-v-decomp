@@ -1,6 +1,13 @@
 /* Functions from 0x8009253C to 0x800954E0, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VObj80092720 {
+    u8 pad[0x10];
+    virtual void destroy(s32);
+};
+#pragma cplusplus reset
+
 typedef struct { s32 x, y; } Pair8009;
 typedef struct { s16 v[4]; Pair8009 a; Pair8009 b; } Elem8009;
 typedef struct { Elem8009 e; s32 idx; u8 pad[4]; } Init8009;
@@ -70,6 +77,41 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
     }
     M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
     return (M2C_UNK) arg0;
+}
+
+void *fn_80092720(void *arg0, s32 arg1) {
+    extern void *lbl_8056FE18;
+    extern u8 lbl_803EAA08[];
+    void *fn_80093D04(u8 *, s32);
+    M2C_UNK fn_80017884(void *);
+    typedef struct { void (*pad[2])(void); void (*destroy)(void *, s32); } VT;
+    void *p;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803EAA08;
+        if (lbl_8056FE18 == arg0) {
+            lbl_8056FE18 = NULL;
+        }
+        p = M2C_FIELD(arg0, void **, 0x94);
+        if (p != NULL) {
+            if (p != NULL) {
+                M2C_FIELD(p, VT **, 0x10)->destroy(p, 1);
+            }
+            M2C_FIELD(arg0, void **, 0x94) = NULL;
+        }
+        p = M2C_FIELD(arg0, void **, 0xB0);
+        if (p != NULL) {
+            if (p != NULL) {
+                M2C_FIELD(p, VT **, 0x10)->destroy(p, 1);
+            }
+            M2C_FIELD(arg0, void **, 0xB0) = NULL;
+        }
+        fn_80093D04(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
 }
 
 void fn_800927F4(s32 arg0) {
@@ -386,6 +428,37 @@ M2C_UNK fn_80093BC4(s32 *arg0, s32 arg1) {
     }
     return (M2C_UNK) arg0;
 }
+
+void *fn_80093C3C(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800177E8(void *, s32);
+    M2C_UNK fn_803AD26C(void *);
+    void fn_80095324(void *);
+    void fn_8009518C(void *, s32);
+    extern u8 lbl_803EAB08[];
+    extern u8 lbl_803EAA70[];
+    u32 p;
+    u32 end;
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EAB08;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    p = (u32)arg0 + 0x3C;
+    end = (u32)arg0 + 0x58;
+    while (p < end) {
+        *(s32 *)p = 0;
+        p += 4;
+    }
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    fn_803AD26C((u8 *)arg0 + 0x88);
+    M2C_FIELD(arg0, s32 *, 0) = 0x544E554D;
+    fn_80095324(arg0);
+    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+    M2C_FIELD(arg0, u16 *, 0x84) = arg2;
+    fn_8009518C(arg0, (s32)lbl_803EAA70);
+    return arg0;
+}
+
 #pragma dont_inline off
 
 void *fn_80093D04(u8 *arg0, s32 arg1) {
