@@ -101,8 +101,8 @@ void fn_803398D0(void *arg0) {
     M2C_UNK fn_80339510(void *);
     M2C_UNK fn_8035A870(void *);
     M2C_UNK fn_80339540(void *);
-    s32 level;
     s32 i;
+    s32 level;
     u8 *entry;
 
     level = OSDisableInterrupts();
