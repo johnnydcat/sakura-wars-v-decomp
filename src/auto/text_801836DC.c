@@ -2387,6 +2387,25 @@ void fn_8019D040(s32 arg0) {
     fn_8019CB10(arg0 - 0x34);
 }
 
+void fn_8019D298(void *arg0) {
+    s32 fn_80188764(void);
+    void fn_8019D3C4(void *);
+    M2C_UNK fn_8016F398(s32);
+    void fn_8019D67C(void *);
+    M2C_UNK fn_801C1FEC(s32);
+
+    if (fn_80188764() != 0) {
+        fn_8019D3C4(arg0);
+        if (M2C_FIELD(arg0, s32 *, 0x8C) != 0) {
+            fn_8016F398(M2C_FIELD(arg0, s32 *, 0x8C));
+        }
+        fn_8019D67C(arg0);
+        if (M2C_FIELD(arg0, s32 *, 0x88) != 0) {
+            fn_801C1FEC(M2C_FIELD(arg0, s32 *, 0x88));
+        }
+    }
+}
+
 void fn_8019D67C(void *arg0) {
     extern void *lbl_80570010;
 
