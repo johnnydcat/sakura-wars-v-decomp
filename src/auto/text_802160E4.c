@@ -5147,7 +5147,6 @@ s32 fn_802728D4(M2C_UNK arg0, s32 arg1) {
 #pragma dont_inline on
 s32 fn_80272AA0(void) {
     M2C_UNK fn_80242720(void);
-    M2C_UNK fn_80270B68(void);
     s32 fn_8027C940(s32);
     void fn_8027E928(void *);
     s32 fn_8028072C(void **);
