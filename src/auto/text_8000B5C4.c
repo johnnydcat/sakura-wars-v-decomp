@@ -3030,7 +3030,7 @@ void fn_8002C758(void *arg0) {
 }
 
 void fn_8002C894(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_8002C768(void *, void *, M2C_UNK, M2C_UNK);
+    void *fn_8002C768(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x3C);
