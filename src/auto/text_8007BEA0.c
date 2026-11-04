@@ -1,6 +1,8 @@
 /* Functions from 0x8007BEA0 to 0x8007CB14, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma function_align 4
+
 #pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
@@ -195,7 +197,6 @@ void fn_8007C244(void *arg0, u32 arg1) {
 }
 
 void fn_8007C2A8(void *arg0, u32 arg1) {
-    void fn_8007BFE4();
     M2C_UNK fn_8000D810(void *);
     void *prev = NULL;
     void *p = M2C_FIELD(arg0, void **, 0x94);
@@ -207,9 +208,9 @@ void fn_8007C2A8(void *arg0, u32 arg1) {
             } else {
                 M2C_FIELD(prev, void **, 0x14) = M2C_FIELD(p, void **, 0x14);
             }
-            fn_8007BFE4(arg0, p);
+            fn_8007BFE4((s32)arg0, p);
             fn_8000D810(p);
-            break;
+            return;
         }
         prev = p;
         p = M2C_FIELD(p, void **, 0x14);
