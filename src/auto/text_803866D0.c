@@ -5468,6 +5468,34 @@ void *fn_803ADFC8(void *arg0, u32 arg1) {
     return temp_r5 + M2C_FIELD(temp_r5 + arg1 * 4, s32 *, 4);
 }
 
+u8 *fn_803ADFFC(u8 **arg0, u8 *p, u8 size) {
+    u32 v;
+
+    switch (size) {
+    case 1:
+        v = p[0];
+        if (v >= 0x80) {
+            v |= 0xFFFFFF00;
+        }
+        return (u8 *)v;
+    case 2:
+        v = p[0] | (p[1] << 8);
+        if (v >= 0x8000) {
+            v |= 0xFFFF0000;
+        }
+        return (u8 *)v;
+    case 3:
+        v = p[0] | (p[1] << 8) | (p[2] << 16);
+        if (v >= 0x800000) {
+            v |= 0xFF000000;
+        }
+        return (u8 *)v;
+    case 4:
+        return (u8 *)(p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24));
+    }
+    return 0;
+}
+
 s32 fn_803AF3A8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
