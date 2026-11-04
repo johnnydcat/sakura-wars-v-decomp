@@ -385,6 +385,10 @@ void fn_800A8010(void *arg0, void *arg1) {
     }
 }
 
+M2C_UNK fn_800A806C(s32 arg0, void *arg1) {
+    M2C_FIELD(arg1, s32 *, 4) = (s32) (((M2C_FIELD(arg1, s32 *, 4) & 0x7FFFFFFF) | 0x40000000) & 0xFFFF7FFF);
+}
+
 void fn_800A809C(void *arg0, void *arg1) {
     void *next;
     void *node;
