@@ -3300,6 +3300,7 @@ s32 fn_8001B1D0(void *arg0, s32 arg1) {
 }
 #pragma use_lmw_stmw reset
 
+#pragma use_lmw_stmw on
 void fn_8001B480(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_8001EA6C(void *, u32);
     s32 fn_8001ED50(void *, u32);
@@ -11804,6 +11805,25 @@ void *fn_80060C20(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+M2C_UNK fn_80060CE8(void *arg0) {
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_800617C8(void *, s32);
+    void *next;
+    void *e;
+
+    e = M2C_FIELD(arg0, void **, 0xA0);
+    while (e != NULL) {
+        next = M2C_FIELD(e, void **, 0x88);
+        if (e != NULL) {
+            fn_800617C8(e, 0);
+            fn_8000D810(e);
+        }
+        e = next;
+    }
+    M2C_FIELD(arg0, void **, 0xA0) = NULL;
+    M2C_FIELD(arg0, void **, 0xA4) = NULL;
 }
 
 void *fn_80060D60(void *arg0) {
