@@ -1729,10 +1729,10 @@ void fn_80011F10(s32 arg0) {
     fn_80013C84(lbl_8056FCF0, arg0);
 }
 
-void fn_80011F1C(s32 arg0) {
-    M2C_UNK fn_80013D00(s32, s32);
+void fn_80011F1C(s32 arg0, f32 farg0) {
+    M2C_UNK fn_80013D00(s32, s32, f32);
     extern s32 lbl_8056FCF0;
-    fn_80013D00(lbl_8056FCF0, arg0);
+    fn_80013D00(lbl_8056FCF0, arg0, farg0);
 }
 
 void fn_80011F28(s32 arg0) {
