@@ -676,6 +676,33 @@ void fn_8014F55C(Obj50E50 *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_801ADCD8(s32);
+extern "C" s32 fn_801A18C8(s32);
+extern "C" M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
+extern "C" M2C_UNK fn_80150158(void *arg0) {
+    extern s32 lbl_8056FFE8;
+    extern void *lbl_8056FFBC;
+    extern f32 lbl_80572F68;
+    void *obj;
+
+    if ((lbl_8056FFE8 != 0 ? fn_801ADCD8(lbl_8056FFE8) : 0) == 0) {
+        return 0;
+    }
+    obj = M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x344) * 4, void **, 0x1B8);
+    if ((M2C_FIELD(obj, s32 *, 0xAC) & 0x901) || M2C_FIELD(obj, s32 *, 0x94) == 0x271E) {
+        if (fn_801A18C8(4) == 0) {
+            fn_801A1818(4, 0, 1, -1, lbl_80572F68);
+        }
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x4C) = 4;
+    M2C_FIELD(lbl_8056FFBC, s32 *, 0x90) = 1;
+    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x77);
+    return 1;
+}
+#pragma cplusplus off
+
 void fn_80150858(s32 arg0, s32 arg1) {
     M2C_UNK fn_801525B4(s32);
     M2C_UNK fn_801528EC(s32);
