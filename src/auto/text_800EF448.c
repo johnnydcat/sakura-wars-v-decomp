@@ -13415,6 +13415,20 @@ s32 fn_8013DF20(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
+void *fn_8013DFB4(void *arg0) {
+    M2C_UNK fn_80192BB8();
+    M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
+    extern u8 lbl_80400A50[];
+    extern const f32 lbl_80572E30;
+
+    fn_80192BB8();
+    *(void **)((char *)arg0 + 0x10) = lbl_80400A50;
+    *(void **)((char *)arg0 + 0x34) = lbl_80400A50 + 0x38;
+    *(s32 *)((char *)arg0 + 0x48) |= 0x10;
+    fn_801A1818(0x4D, 0, 1, -1, lbl_80572E30);
+    return arg0;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8013E01C(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
