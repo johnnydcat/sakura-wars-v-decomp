@@ -1372,17 +1372,16 @@ void *fn_800AA090(void *arg0, s32 arg1) {
 M2C_UNK fn_800AA45C(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp_r0;
-    s32 result;
+    u32 flags;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x18);
     if (temp_r0 != 0) {
         fn_8000D82C(temp_r0);
         M2C_FIELD(arg0, s32 *, 0x18) = 0;
     }
-    result = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = result;
-    M2C_FIELD(arg0, u32 *, 4) &= 0x9FFFFFFF;
-    return result;
+    flags = M2C_FIELD(arg0, u32 *, 4);
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, u32 *, 4) = flags & 0x9FFFFFFF;
 }
 
 void fn_800AA680(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -3043,6 +3042,19 @@ void fn_800B84BC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
+}
+
+void fn_800B88B4(void *arg0) {
+    void fn_800B8CB0(void *);
+    void *var_r31;
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
+        var_r31 = M2C_FIELD(arg0, void **, 0x50);
+        while (var_r31 != NULL) {
+            fn_800B8CB0(var_r31);
+            var_r31 = M2C_FIELD(var_r31, void **, 0x130);
+        }
+    }
 }
 
 void fn_800B8900(void *arg0, void *arg1) {
@@ -7798,7 +7810,7 @@ s32 fn_800ED0C0(u32 arg0) {
     s32 mask;
 
     mask = 0;
-    for (i = 0; i < arg0; i++) {
+    for (i = arg0; i > 0; i--) {
         mask = (mask << 1) | 1;
     }
     return mask;
@@ -7844,6 +7856,7 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     u32 value;
     u32 width;
     s32 shift;
+    u32 mask;
 
     pos = arg2[0];
     arg0 += pos;
@@ -7859,13 +7872,15 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     if (++pos < arg1) {
         value |= arg0[2];
     }
+    pos++;
     value <<= 8;
-    if (++pos < arg1) {
+    if (pos < arg1) {
         value |= arg0[3];
     }
     width = arg2[2];
     shift = arg2[1] + 0x18 - (width - 1);
-    return fn_800ED0C0(width) & (value >> shift);
+    mask = fn_800ED0C0(width);
+    return mask & (value >> shift);
 }
 
 s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
