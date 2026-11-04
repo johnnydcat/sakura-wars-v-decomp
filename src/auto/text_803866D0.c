@@ -4380,6 +4380,8 @@ s32 fn_803A317C(s32 arg0) {
     return var_r31;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_803A31D4(void *arg0) {
     s32 fn_803A3000(s32, s32);
     s32 var_r31;
@@ -4390,7 +4392,7 @@ s32 fn_803A31D4(void *arg0) {
     }
     return var_r31;
 }
-
+#pragma pop
 void fn_803A3230(void *arg0, u16 *arg1) {
     u32 temp;
 
