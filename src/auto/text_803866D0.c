@@ -2508,9 +2508,9 @@ void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
 void fn_80398658(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
     u16 sp8;
     u32 v;
-    u32 r;
     u32 b;
     u32 g;
+    u32 r;
     u8 a;
     u16 out;
 
@@ -7451,10 +7451,14 @@ s32 fn_803AD1AC(void *arg0, u8 *arg1) {
     return 1;
 }
 
-void fn_803AD26C(void *arg0) {
+#pragma push
+#pragma auto_inline off
+void *fn_803AD26C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
+    return arg0;
 }
+#pragma pop
 
 s32 fn_803AD27C(s32 arg0, const u8 *arg1) {
     u32 sp10;
