@@ -444,6 +444,17 @@ void fn_8033A4B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = (temp_r4 + M2C_FIELD(temp_r5, s16 *, 2)) << 16;
 }
 
+void fn_8033A5C0(void *arg0) {
+    u32 fn_802158B4(f32);
+    f32 fn_8033A3A0(void *);
+    extern f32 lbl_803D8568;
+    u8 *temp_r3;
+
+    M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u32 *, 0xCE) = fn_802158B4(lbl_803D8568 * (M2C_FIELD(arg0, f32 *, 0x24) * fn_8033A3A0(arg0)));
+    temp_r3 = M2C_FIELD(arg0, u8 **, 4);
+    M2C_FIELD(temp_r3, s32 *, 0x1C) |= 0x20000;
+}
+
 void fn_8033AA60(void *arg0) {
     void fn_8033A620(void *);
     void fn_8033A840(void *);
@@ -509,8 +520,9 @@ void fn_8033B040(ModNode *node, ModHeader *hdr) {
 
     data = (u8 *) hdr + 0xE;
     type = hdr->unk8;
+    data += hdr->unk4;
     node->unk8 = hdr->unkA;
-    data = data + hdr->unk4 - 6;
+    data -= 6;
     node->unkA = hdr->unkC;
     switch (type) {
     case 0:
@@ -951,6 +963,24 @@ void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
     fn_80346210(arg0, arg1, temp_f31, (f32) fn_80224028(farg0));
 }
 
+void fn_803462C0(f32 (*m)[4], f32 x, f32 y, f32 z) {
+    extern const f32 lbl_80575520;
+    extern const f32 lbl_80575524;
+    f32 zero = lbl_80575524;
+    f32 one = lbl_80575520;
+    __vec2x32float__ v = (__vec2x32float__)zero;
+    m[0][3] = x;
+    m[1][3] = y;
+    *(__vec2x32float__ *)&m[0][1] = v;
+    *(__vec2x32float__ *)&m[2][0] = v;
+    m[1][0] = zero;
+    m[1][1] = one;
+    m[1][2] = zero;
+    m[2][2] = one;
+    m[2][3] = z;
+    m[0][0] = one;
+}
+
 void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z) {
     extern const f32 lbl_80575524;
     f32 zero = lbl_80575524;
@@ -986,6 +1016,35 @@ void fn_80346480(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT
     m[2][2] = 0.0f;
     m[2][3] = 1.0f;
 }
+
+void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
+    f32 tmp;
+
+    tmp = 1.0f / (r - l);
+    m[0][0] = 2.0f * tmp;
+    m[0][1] = 0.0f;
+    m[0][2] = 0.0f;
+    m[0][3] = -(r + l) * tmp;
+
+    tmp = 1.0f / (t - b);
+    m[1][0] = 0.0f;
+    m[1][1] = 2.0f * tmp;
+    m[1][2] = 0.0f;
+    m[1][3] = -(t + b) * tmp;
+
+    m[2][0] = 0.0f;
+    m[2][1] = 0.0f;
+
+    tmp = 1.0f / (f - n);
+    m[2][2] = -1.0f * tmp;
+    m[2][3] = -f * tmp;
+
+    m[3][0] = 0.0f;
+    m[3][1] = 0.0f;
+    m[3][2] = 0.0f;
+    m[3][3] = 1.0f;
+}
+
 #pragma fp_contract reset
 s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80310390(s32, s32, s32);
@@ -3059,6 +3118,23 @@ void fn_8035D820(void *arg0, u16 arg1) {
     if (arg1 == 0) {
         M2C_FIELD(arg0, s32 *, 0x20) = 1;
     }
+    OSRestoreInterrupts(level);
+}
+
+void fn_8035D980(void *arg0, const u16 *arg1) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    M2C_FIELD(arg0, u16 *, 0xCE) = arg1[0];
+    M2C_FIELD(arg0, u16 *, 0xD0) = arg1[1];
+    M2C_FIELD(arg0, u16 *, 0xD2) = arg1[2];
+    M2C_FIELD(arg0, u16 *, 0xD4) = arg1[3];
+    M2C_FIELD(arg0, u16 *, 0xD6) = arg1[4];
+    M2C_FIELD(arg0, u16 *, 0xD8) = arg1[5];
+    M2C_FIELD(arg0, u16 *, 0xDA) = arg1[6];
+    M2C_FIELD(arg0, u32 *, 0x1C) = (M2C_FIELD(arg0, u32 *, 0x1C) & ~0x20000) | 0x10000;
     OSRestoreInterrupts(level);
 }
 
