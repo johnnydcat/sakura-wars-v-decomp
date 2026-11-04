@@ -829,12 +829,12 @@ s32 fn_8009D7F0(s32 arg0, ScrKey *arg1, s32 arg2) {
     s32 fn_8009D604(s32, u16, s32, M2C_UNK);
     u64 fn_803ADAB8(ScrKey *, const char *);
     extern const char lbl_803B8AD8[];
-    ScrHash hash;
+    u64 hash;
     ScrKey key;
     s32 result;
 
-    hash.value = fn_803ADAB8(arg1, lbl_803B8AD8 + 0x23);
-    result = fn_8009D604(arg0, (u16) hash.value, arg2, 0);
+    hash = fn_803ADAB8(arg1, lbl_803B8AD8 + 0x23);
+    result = fn_8009D604(arg0, (u16) ((u32 *) &hash)[1], arg2, 0);
     if (result != 0) {
         key = *arg1;
         fn_8009D0A4(result, &key);
