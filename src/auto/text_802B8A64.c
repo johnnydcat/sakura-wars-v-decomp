@@ -2846,15 +2846,17 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     extern u8 lbl_804E6AA8[];
     extern void *__GXData;
     void *gx;
-    void *fifo;
+    GXFifoSave *save;
+    u8 *fifo;
 
     gx = __GXData;
-    fifo = ((GXFifoSave *) lbl_804E6AA8)->fifo;
+    save = (GXFifoSave *) lbl_804E6AA8;
+    fifo = (u8 *) save + 0;
     if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
     if (M2C_FIELD(gx, u8 *, 0x5F9) != 0) {
-        memcpy(((GXFifoSave *) lbl_804E6AA8)->state, gx, 0x600);
+        memcpy(save->state, gx, 0x600);
     }
     M2C_FIELD(fifo, s32 *, 0) = arg0;
     M2C_FIELD(fifo, s32 *, 4) = arg0 + arg1 - 4;
@@ -2864,8 +2866,8 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     M2C_FIELD(fifo, s32 *, 0x18) = arg0;
     M2C_FIELD(gx, u8 *, 0x5F8) = 1;
     fn_80312F50();
-    fn_80312060(((GXFifoSave *) lbl_804E6AA8)->cpuFifo);
-    GXSetCPUFifo(((GXFifoSave *) lbl_804E6AA8)->fifo);
+    fn_80312060(save->cpuFifo);
+    GXSetCPUFifo(fifo);
     fn_80312FB0();
 }
 #pragma pop
@@ -3517,6 +3519,22 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2) {
         OSCreateAlarm(lbl_804E71B0 + 8 + arg1 * 0x30);
         OSCreateAlarm(lbl_804E71B0 + 0xC8 + arg1 * 0x30);
         ((void **)(lbl_804E71B0 + 0x188))[arg1] = arg0;
+    }
+    return arg0;
+}
+
+void *fn_803199E0(void *arg0, s32 arg1) {
+    extern u8 lbl_804E71B8[];
+    extern u8 lbl_804E7278[];
+    M2C_UNK fn_8034B0C0(void *);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_8034B0C0(lbl_804E71B8 + M2C_FIELD(arg0, s32 *, 0) * 0x30);
+        fn_8034B0C0(lbl_804E7278 + M2C_FIELD(arg0, s32 *, 0) * 0x30);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
     }
     return arg0;
 }
