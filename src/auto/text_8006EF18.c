@@ -81,18 +81,25 @@ void fn_8006F580(void *arg0) {
         s32 a;
         s32 b;
     } Pair;
+    typedef union Wide {
+        u64 v;
+        s32 w[2];
+    } Wide;
     void fn_8009429C(void *, s32 *);
     M2C_UNK fn_80094E5C(void *, s32, s32 *);
     u64 fn_803ADAB8(Pair *, s32);
     s32 fn_803ADB7C(Pair *, s32);
     extern s32 lbl_8056EF2C;
     Pair sp20;
-    u64 sp18;
+    Wide sp18;
     s32 sp10;
     s32 spC;
     s32 sp8;
+    Pair *src;
 
-    sp20 = *M2C_FIELD(arg0, Pair **, 0x38);
+    src = M2C_FIELD(arg0, Pair **, 0x38);
+    sp20.a = src->a;
+    sp20.b = src->b;
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case 0:
         if (fn_803ADB7C(&sp20, lbl_8056EF2C) == 0) {
@@ -100,8 +107,8 @@ void fn_8006F580(void *arg0) {
             fn_8009429C(arg0, &sp10);
             break;
         }
-        sp18 = fn_803ADAB8(&sp20, lbl_8056EF2C);
-        spC = sp18;
+        sp18.v = fn_803ADAB8(&sp20, lbl_8056EF2C);
+        spC = sp18.w[1];
         fn_80094E5C(arg0, 0x01171000, &spC);
         M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58) + 1;
         break;
@@ -127,10 +134,10 @@ s32 fn_8006F794(u8 **arg0) {
 s32 fn_8006F7E4(s32 *arg0, s32 arg1) {
     void fn_8000ED4C(void *, ...);
     extern u8 lbl_803E7C10[23];
-    u8 *p;
-    s32 len;
-    u8 v;
+    struct Bits { u8 type : 3; u8 len : 5; } *p, b;
     s32 i;
+    s32 type;
+    s32 len;
 
     if (arg0 == NULL || arg0[0] == 0) {
         fn_8000ED4C(lbl_803E7C10);
@@ -139,10 +146,11 @@ s32 fn_8006F7E4(s32 *arg0, s32 arg1) {
     for (i = 0; i < arg1; i++) {
         arg0[1]++;
         while (1) {
-            p = (u8 *) arg0[0];
-            v = *p;
-            len = v & 0x1F;
-            if (((v >> 5) & 7) == 6) {
+            p = (struct Bits *) arg0[0];
+            b = *p;
+            type = b.type;
+            len = b.len;
+            if (type == 6) {
                 arg0[1] = 0;
                 return 0;
             }
