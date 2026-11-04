@@ -410,6 +410,51 @@ M2C_UNK fn_8021E4D0(M2C_UNK arg0, M2C_UNK arg1, u32 arg2) {
     return memcpy(arg0, arg1, arg2 * 2);
 }
 
+void fn_8021F3E4(u8 *dec, s32 new_length) {
+    char c;
+    u8 *p;
+    s32 carry;
+
+    if (new_length < 0) {
+return_zero:
+        *(s16 *)(dec + 2) = 0;
+        dec[4] = 1;
+        dec[5] = '0';
+        return;
+    }
+    if (new_length >= dec[4]) {
+        return;
+    }
+    p = dec + 5 + new_length + 1;
+    c = *--p - '0';
+    if (c == 5) {
+        char *q = (char *)dec + 5 + dec[4];
+        while (--q > (char *)p && *q == '0');
+        carry = (q == (char *)p) ? p[-1] & 1 : 1;
+    } else {
+        carry = (c > 5);
+    }
+    while (new_length != 0) {
+        c = *--p - '0' + carry;
+        if ((carry = (c > 9)) != 0 || c == 0) {
+            --new_length;
+        } else {
+            *p = c + '0';
+            break;
+        }
+    }
+    if (carry != 0) {
+        *(s16 *)(dec + 2) += 1;
+        dec[4] = 1;
+        dec[5] = '1';
+        return;
+    }
+    if (new_length == 0) {
+        goto return_zero;
+    }
+    dec[4] = new_length;
+}
+
 s32 fn_80220874(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 OSGetConsoleType();
     M2C_UNK fn_80227FF0(s32, s32, s32 *, s32);
@@ -614,12 +659,13 @@ M2C_UNK UnreserveEXI2Port(void) {
     return ((M2C_UNK (*)(void)) gDBCommTable.unk18[2])();
 }
 
+#pragma push
+#pragma sdata_threshold 0
 M2C_UNK TRK_board_display(s32 arg0) {
     M2C_UNK OSReport(const char *, ...);
 
     return OSReport("%s\n", arg0);
 }
-
 #pragma pop
 
 #pragma pop
