@@ -12290,6 +12290,20 @@ void *fn_80061750(void *arg0, void *arg1) {
     return arg0;
 }
 
+M2C_UNK fn_800617C8(void *arg0, s32 arg1) {
+    void fn_80061830(void *);
+
+    if (arg0 != NULL) {
+        if (M2C_FIELD(arg0, s32 *, 0x7C) == 0) {
+            fn_80061830(arg0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
 M2C_UNK fn_80061828(void *arg0, void *arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     return fn_8037EDD0(arg0, arg1, 0x60);
