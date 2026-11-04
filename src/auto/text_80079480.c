@@ -173,6 +173,19 @@ void fn_80079A98(void *arg0, s32 arg1) {
     fn_80079B64(arg0);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80079B04(void *arg0) {
+    DelObj *owned;
+
+    owned = M2C_FIELD(arg0, DelObj **, 0xB4);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0xB4) = NULL;
+    }
+    fn_80079B64(arg0);
+}
+#pragma cplusplus reset
+
 void fn_80079B64(void *arg0) {
     M2C_UNK fn_800930F8(void *, void *);
     M2C_UNK fn_8036CDEC(void *, void *);
