@@ -3005,6 +3005,29 @@ void fn_80355780(void) {
     PlayRecordCallback_80355790(0, 0);
 }
 
+void __OSStartPlayRecord(void) {
+    s32 NANDInit(void);
+    M2C_UNK PlayRecordCallback_80355790(M2C_UNK, M2C_UNK);
+    extern s32 PlayRecordError_805707BC;
+    extern s32 PlayRecordGet_805707B8;
+    extern s32 PlayRecordLastError_805707CC;
+    extern s32 PlayRecordRetry_805707C8;
+    extern s32 PlayRecordState_8056F960;
+    extern s32 PlayRecordTerminate_805707C0;
+    extern s32 PlayRecordTerminated_805707C4;
+
+    if (NANDInit() == 0) {
+        PlayRecordTerminate_805707C0 = 0;
+        PlayRecordGet_805707B8 = 0;
+        PlayRecordState_8056F960 = 0;
+        PlayRecordError_805707BC = 0;
+        PlayRecordRetry_805707C8 = 0;
+        PlayRecordTerminated_805707C4 = 0;
+        PlayRecordLastError_805707CC = 0;
+        PlayRecordCallback_80355790(0, 0);
+    }
+}
+
 s32 fn_80356640(s32 arg0, s32 *arg1) {
     extern s32 lbl_805707DC;
     if (arg1 != NULL) {
