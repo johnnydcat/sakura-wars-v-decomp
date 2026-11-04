@@ -930,14 +930,17 @@ extern "C" void fn_800AB44C(s32 arg0) {
     }
 }
 #pragma cplusplus reset
-void fn_800AB470(s32 arg0) {
-    void *child;
 
-    child = M2C_FIELD(arg0, void **, 0x5C);
+#pragma cplusplus on
+extern "C" void fn_800AB470(s32 arg0) {
+    VChild *child;
+
+    child = M2C_FIELD(arg0, VChild **, 0x5C);
     if (child != NULL) {
-        M2C_FIELD(M2C_FIELD(child, void **, 0x10), void (**)(void *), 0x10)(child);
+        child->v02();
     }
 }
+#pragma cplusplus reset
 
 void fn_800AB490(void *arg0) {
     void fn_800AB44C(s32);
