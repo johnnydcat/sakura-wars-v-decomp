@@ -4128,6 +4128,23 @@ s32 fn_803A3628(void *arg0, void *arg1) {
     return 1;
 }
 
+s32 fn_803A4160(void *arg0, void *arg1) {
+    f32 sp8[4];
+
+    if (arg0 == NULL || arg1 == NULL) {
+        return 0;
+    }
+    if (fn_803A3590(sp8, arg0) == 0) {
+        return 0;
+    }
+    M2C_FIELD(arg1, f32 *, 0x4C) = sp8[0];
+    M2C_FIELD(arg1, f32 *, 0x50) = sp8[1];
+    M2C_FIELD(arg1, f32 *, 0x54) = sp8[2];
+    M2C_FIELD(arg1, f32 *, 0x58) = sp8[3];
+    fn_803A32C0(sp8);
+    return 1;
+}
+
 void fn_803A41E8(s32 arg0, s32 arg1) {
     M2C_UNK fn_803A33DC(s32, s32, void (*)());
     void fn_803A3C7C();
