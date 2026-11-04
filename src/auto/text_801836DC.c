@@ -8848,8 +8848,8 @@ void fn_801D1A60(void *arg0) {
     extern f32 lbl_805739F8;
     extern f32 lbl_805739FC;
     extern f32 lbl_80573A58;
-    s32 sp8;
     s32 spC;
+    s32 sp8;
     f32 v;
     f32 t;
 
