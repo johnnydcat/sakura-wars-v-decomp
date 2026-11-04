@@ -362,16 +362,18 @@ void fn_80388408(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-void fn_80388418(s32 arg0, void **arg1, f32 farg2) {
+void fn_80388418(void *arg0, void **arg1, f32 farg2) {
     M2C_UNK fn_8039EF84(s32, s32, f32, f32);
     M2C_UNK fn_803A1100(f32 *, f32 *);
     void *temp_r5 = *arg1;
     u32 type;
     f32 a;
+    f32 aa;
+    f32 bb;
     f32 b;
     f32 v[3];
 
-    fn_8039EF84(arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
+    fn_8039EF84((s32)arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
     type = M2C_FIELD(arg0, u32 *, 0xC) & 0xFF;
     if (type == 1) {
         v[0] = -M2C_FIELD(arg0, f32 *, 0);
@@ -384,10 +386,12 @@ void fn_80388418(s32 arg0, void **arg1, f32 farg2) {
     } else if (type == 2 || type == 0x12) {
         a = M2C_FIELD(arg0, f32 *, 0x20);
         b = M2C_FIELD(arg0, f32 *, 0x24);
-        M2C_FIELD(arg0, f32 *, 0x28) = a * a;
+        aa = a * a;
+        bb = b * b;
+        M2C_FIELD(arg0, f32 *, 0x28) = aa;
         M2C_FIELD(arg0, f32 *, 0x20) = 1.0f / a;
         M2C_FIELD(arg0, f32 *, 0x24) = 1.0f / b;
-        M2C_FIELD(arg0, f32 *, 0x2C) = b * b;
+        M2C_FIELD(arg0, f32 *, 0x2C) = bb;
     }
 }
 
@@ -4235,6 +4239,31 @@ void fn_8039E6D0(f32 (*arg0)[4], s32 arg1, f32 (*arg2)[4], s32 arg3) {
     }
 }
 
+void fn_8039E750(f32 *arg0, f32 *arg1, f32 *arg2) {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 x2;
+    f32 y2;
+    f32 z2;
+
+    if (arg0 == arg2) {
+        x = arg2[0] * arg1[0] + arg2[1] * arg1[1] + arg2[2] * arg1[2];
+        y = arg2[0] * arg1[4] + arg2[1] * arg1[5] + arg2[2] * arg1[6];
+        z = arg2[0] * arg1[8] + arg2[1] * arg1[9] + arg2[2] * arg1[10];
+        arg0[0] = x;
+        arg0[1] = y;
+        arg0[2] = z;
+    } else {
+        x2 = arg2[0] * arg1[0] + arg2[1] * arg1[1] + arg2[2] * arg1[2];
+        y2 = arg2[0] * arg1[4] + arg2[1] * arg1[5] + arg2[2] * arg1[6];
+        z2 = arg2[0] * arg1[8] + arg2[1] * arg1[9] + arg2[2] * arg1[10];
+        arg0[0] = x2;
+        arg0[1] = y2;
+        arg0[2] = z2;
+    }
+}
+
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_8039E820(s32 arg0, s32 arg1) {
@@ -7682,6 +7711,65 @@ extern "C" s32 fn_803ABD60(void *arg0) {
     }
     return 1;
 }
+
+M2C_UNK fn_803ABDD8(s32 arg0) {
+    typedef struct Node {
+        u8 pad0[0x10];
+        void (**vtbl)(struct Node *);
+        u8 pad14[4];
+        u32 flags;
+        u8 pad1C[4];
+        s32 child;
+        struct Node *next;
+        u8 pad28[8];
+        s32 *counters;
+    } Node;
+    Node *root = (Node *) arg0;
+    Node *node;
+    s32 run;
+
+    for (node = root; node != NULL; node = node->next) {
+        root->counters[7]++;
+        if (!(node->flags & 0x80000000)) {
+            run = (node->flags & 0x08000000) == 0;
+            if (run) {
+                node->vtbl[3](node);
+            }
+            if (node->child != 0 && !(node->flags & 0x80800000)) {
+                fn_803ABDD8(node->child);
+            }
+            if (run && !(node->flags & 0x80000000)) {
+                node->vtbl[4](node);
+            }
+        }
+    }
+}
+
+void fn_803ABEA8(void *arg0) {
+    void *node;
+    s32 visible;
+    u32 flags;
+    s32 *counter;
+
+    for (node = arg0; node != NULL; node = M2C_FIELD(node, void **, 0x24)) {
+        counter = M2C_FIELD(arg0, s32 **, 0x30);
+        counter[7]++;
+        flags = M2C_FIELD(node, u32 *, 0x18);
+        if ((flags & 0x80000000) == 0) {
+            visible = (flags & 0x04000000) == 0;
+            if (visible) {
+                ((void (*)(void *)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0x14))(node);
+            }
+            if (M2C_FIELD(node, void **, 0x20) != NULL && (M2C_FIELD(node, u32 *, 0x18) & 0x80400000) == 0) {
+                fn_803ABEA8(M2C_FIELD(node, void **, 0x20));
+            }
+            if (visible && (M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
+                ((void (*)(void *)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0x18))(node);
+            }
+        }
+    }
+}
+
 #pragma cplusplus reset
 #pragma pop
 
