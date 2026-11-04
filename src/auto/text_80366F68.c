@@ -15,6 +15,8 @@ typedef struct { s32 a, b, c; } Cmd12;
 
 f32 fn_8039DF20(f32 farg0);
 
+extern f32 lbl_805757D0;
+
 typedef struct {
     f32 x;
     f32 y;
