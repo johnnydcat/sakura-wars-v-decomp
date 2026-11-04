@@ -1757,13 +1757,13 @@ void fn_8019A240(s32 arg0) {
 
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
-    extern M2C_UNK lbl_80405DD8;
+    extern M2C_UNK lbl_80405DD8[6];
     extern struct UpdateObj *lbl_8056FF60;
     void *var_r3;
     void *temp_r0;
 
     fn_8019F090((void *) arg0);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &lbl_80405DD8;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     if (arg1 == 0) {
@@ -4021,11 +4021,11 @@ void *fn_801B437C(void *arg0) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801B43D8(void *arg0, s32 arg1) {
-    void *p;
+    SubNode *p;
 
-    for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
-        ((SubObj *)((u8 *)p + 0x14))->v06(arg1);
-        ((SubObj *)((u8 *)p + 0x14))->v01(arg1 + 0x3E8);
+    for (p = M2C_FIELD(arg0, SubNode **, 0x3E0); p != NULL; p = p->next) {
+        p->sub.v06(arg1);
+        p->sub.v01(arg1 + 0x3E8);
     }
 }
 #pragma cplusplus reset
