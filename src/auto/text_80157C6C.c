@@ -1,6 +1,12 @@
 /* Functions from 0x80157C6C to 0x8015EF98, found by decomp-toolkit. */
 #include "common.h"
 
+static inline BOOL isUnset(s32 arg0) {
+    s32 fn_801CC084(s32);
+
+    return fn_801CC084(arg0) == 0;
+}
+
 #pragma cplusplus on
 struct DelObj8015 {
     u8 pad[0x10];
