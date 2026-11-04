@@ -3394,6 +3394,7 @@ void fn_8024BC70(void) {
 
 }
 
+#pragma use_lmw_stmw on
 void fn_8024C39C(void *arg0, void *arg1, void *arg2) {
     s32 fn_80251D08();
     s32 *temp_r4;
