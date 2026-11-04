@@ -909,6 +909,19 @@ void fn_8038FB08(s32 arg0, const void *arg1) {
     }
 }
 
+void fn_8038FB6C(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1) {
+    s32 fn_8038FD28();
+    extern s32 lbl_80570B48;
+    u8 sp10[0x110];
+    s32 sp8[2];
+
+    if (fn_8038FD28(sp10, M2C_FIELD(arg2, s32 *, 0x30), M2C_FIELD(arg2, s32 *, 0x34), sp8, farg1) != 0) {
+        lbl_80570B48 = 1;
+        fn_8038FA74(arg0, (s32) sp10, arg1, farg0);
+        lbl_80570B48 = 0;
+    }
+}
+
 s32 fn_8039006C(s32 *arg0, s32 arg1) {
     s32 *var_r5 = arg0;
 
@@ -1088,8 +1101,8 @@ f32 fn_8039227C(f32 farg0) {
     extern const f32 lbl_80575984;
     extern const f32 lbl_80575988;
     s32 neg;
-    f32 pow;
     f32 sum;
+    f32 pow;
 
     neg = farg0 < lbl_80575984;
     if (neg) {
