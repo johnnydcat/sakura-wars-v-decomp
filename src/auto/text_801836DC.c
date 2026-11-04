@@ -292,8 +292,8 @@ s32 fn_80184A00(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void fn_80184AB8(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000D810(void *);
-    void *prev;
     void *e;
+    void *prev;
     void *next;
 
     e = M2C_FIELD(arg0, void **, 0x60);
@@ -1344,8 +1344,10 @@ extern "C" void fn_80196A94(ActorVt *arg0) {
 static void fn_80197728(void *arg0);
 
 void fn_80197718(void *arg0, s32 arg1) {
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
     if (arg1 == 0x1E) {
-        fn_80197728(arg0);
+        M2C_FIELD(arg0, s32 *, 0x60) = 1;
+        fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
     }
 }
 
@@ -2492,10 +2494,24 @@ void *fn_801A1A9C(void *arg0, s32 arg1) {
 #pragma push
 #pragma dont_inline off
 s32 fn_801A216C(void) {
-    if (GetUnk68() == NULL) {
+    extern void *lbl_8056FFC8;
+    void *var_r0;
+    void *var_r3;
+
+    if (lbl_8056FFC8 != NULL) {
+        var_r0 = M2C_FIELD(lbl_8056FFC8, void **, 0x68);
+    } else {
+        var_r0 = NULL;
+    }
+    if (var_r0 == NULL) {
         return 0;
     }
-    return M2C_FIELD(GetUnk68(), s32 *, 0x48) != 0;
+    if (lbl_8056FFC8 != NULL) {
+        var_r3 = M2C_FIELD(lbl_8056FFC8, void **, 0x68);
+    } else {
+        var_r3 = NULL;
+    }
+    return M2C_FIELD(var_r3, s32 *, 0x48) != 0;
 }
 #pragma pop
 
@@ -4058,12 +4074,38 @@ void fn_801CDA38(void *arg0, f32 *arg1) {
     f32 sp10;
     f32 spC;
     f32 sp8;
+    f32 x;
+    f32 y;
+    f32 z;
 
     fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x55, &sp10, &spC, &sp8);
-    arg1[0] = sp10;
-    arg1[1] = spC;
-    arg1[2] = sp8;
+    z = sp8;
+    y = spC;
+    x = sp10;
+    arg1[0] = x;
+    arg1[1] = y;
+    arg1[2] = z;
     arg1[3] = lbl_80573920;
+}
+
+void fn_801CDAA4(void *arg0, s32 *arg1) {
+    M2C_UNK fn_801CD7AC();
+    M2C_UNK fn_8021C284(s32, const char *, ...);
+    s32 fn_80381544(f32);
+    extern const char lbl_803C4C58[];
+    extern const f32 lbl_80573924;
+    f32 sp10;
+    f32 spC;
+    f32 sp8;
+    s32 temp_r31;
+    s32 temp_r30;
+
+    fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x55, &sp10, &spC, &sp8);
+    temp_r30 = fn_80381544(lbl_80573924 * sp8);
+    temp_r31 = fn_80381544(lbl_80573924 * spC);
+    arg1[0] = fn_80381544(lbl_80573924 * sp10);
+    arg1[1] = temp_r31;
+    arg1[2] = temp_r30;
 }
 
 void fn_801CE010(void *arg0, s32 arg1) {
