@@ -18,7 +18,7 @@ void *fn_801D26CC(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 *fn_801D2958(void) {
+s32 *fn_801D2958() {
     s32 *fn_801D2A28();
     s32 *var_r3;
 
