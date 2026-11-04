@@ -74,15 +74,6 @@ typedef struct StreamCmd {
     s32 next;
 } StreamCmd;
 
-static inline void StreamCmd_copy(StreamCmd *dst, const StreamCmd *src) {
-    dst->head = src->head;
-    dst->unkC = src->unkC;
-    dst->unk10 = src->unk10;
-    dst->unk14 = src->unk14;
-    dst->unk18 = src->unk18;
-    dst->next = src->next;
-}
-
 typedef struct DisplayObj {
     u8 pad0[0x38];
     s32 unk38;
