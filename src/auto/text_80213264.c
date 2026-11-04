@@ -92,7 +92,7 @@ void fn_802133B4(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-s32 fn_80213DF0(s32 *arg0) {
+s32 fn_80213DF0(const s32 *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_800A34AC(s32, u8 *);
     s32 fn_800A6B18();
@@ -189,7 +189,6 @@ s32 fn_8021419C(u8 *arg0) {
 #pragma optimization_level 4
 #pragma opt_prologue reset
 s32 fn_802141F4(u8 *arg0) {
-    u8 *fn_800A8C9C(u8 *, s32, s32);
     s32 fn_800A6B18();
     s32 fn_800A34C0(s32, u8 *);
     u32 size;
@@ -200,8 +199,7 @@ s32 fn_802141F4(u8 *arg0) {
     size = M2C_FIELD(arg0, u32 *, 8);
     lo = (size >> 24) | ((size >> 8) & 0xFF00);
     hi = (size << 24) | ((size << 8) & 0xFF0000);
-    size = lo | hi;
-    temp_r31 = fn_800A8C9C(arg0 + size + 0x10, 0x53504552, 0);
+    temp_r31 = findSpeChunk(arg0 + (lo | hi) + 0x10);
     return fn_800A34C0(fn_800A6B18(), temp_r31) != 0;
 }
 
