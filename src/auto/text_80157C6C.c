@@ -82,6 +82,7 @@ extern "C" M2C_UNK fn_80164F2C(Model *, void *, s32);
 #pragma cplusplus off
 
 void fn_8015C6F0(void *);
+void fn_8015D018(void *, u32);
 void fn_8015D2A8(void *, s32);
 extern const f32 lbl_805730C8;
 extern const f32 lbl_805730D8;
