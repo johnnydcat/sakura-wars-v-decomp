@@ -138,6 +138,24 @@ void *fn_80081378(void *arg0, s32 arg1) {
 void fn_800813E4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
 }
+
+#pragma cplusplus on
+void fn_80081468(void *arg0, void *arg1) {
+    Obj *obj;
+
+    obj = M2C_FIELD(arg1, Obj **, 8);
+    if (obj != NULL) {
+        obj->destroy();
+        M2C_FIELD(arg1, void **, 8) = NULL;
+    }
+    obj = M2C_FIELD(arg1, Obj **, 0xC);
+    if (obj != NULL) {
+        obj->destroy();
+        M2C_FIELD(arg1, void **, 0xC) = NULL;
+    }
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 void fn_800814D8(void *arg0) {
