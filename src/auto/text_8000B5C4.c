@@ -100,9 +100,9 @@ void fn_8000BE78(void) {
 }
 
 void fn_8000C10C(void) {
-    M2C_UNK fn_80215820(s32);
+    M2C_UNK __ptmf_test(s32);
     extern s32 lbl_8056FC30;
-    fn_80215820(lbl_8056FC30 + 0x50);
+    __ptmf_test(lbl_8056FC30 + 0x50);
 }
 
 s64 fn_8000C3EC(void) {
