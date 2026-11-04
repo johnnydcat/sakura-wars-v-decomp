@@ -29,6 +29,7 @@ void fn_802061D0(void *arg0) {
     void *p;
     void *q;
     s32 id;
+    s32 val;
 
     mgr = fn_80095D1C(0x105);
     p = M2C_FIELD(arg0, void **, 0xB0);
@@ -44,8 +45,9 @@ void fn_802061D0(void *arg0) {
         }
         if (id != -2) {
             q = M2C_FIELD(arg0, void **, 0xB4);
-            M2C_FIELD(q, s32 *, 0x38C) = M2C_FIELD(q, s32 *, 0x388);
-            fn_8007FFAC(mgr, id, M2C_FIELD(q, s32 *, 0x388));
+            val = M2C_FIELD(q, s32 *, 0x388);
+            M2C_FIELD(q, s32 *, 0x38C) = val;
+            fn_8007FFAC(mgr, id, val);
         }
     }
 }
