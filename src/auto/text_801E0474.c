@@ -84,6 +84,18 @@ void fn_801E124C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xBC) = 0;
 }
 
+void fn_801E1318(void *arg0, s32 arg1) {
+    M2C_UNK fn_801E1018(void *);
+
+    M2C_FIELD(arg0, s32 *, 0xD0) = arg1;
+    M2C_FIELD(arg0, s32 *, 0xD4) = arg1 + 1;
+    M2C_FIELD(arg0, s32 *, 0xD8) = arg1 + 2;
+    M2C_FIELD(arg0, s32 *, 0xDC) = arg1 + 3;
+    M2C_FIELD(arg0, s32 *, 0xE0) = arg1 + 4;
+    M2C_FIELD(arg0, s32 *, 0xE4) = arg1 + 5;
+    fn_801E1018(arg0);
+}
+
 void fn_801E1488(void *arg0, s32 arg1) {
     if (arg1 != 0) {
         M2C_FIELD(arg0, s32 *, 0xE8) = (s32) (M2C_FIELD(arg0, s32 *, 0xE8) | 2);
