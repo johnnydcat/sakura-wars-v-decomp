@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+#pragma function_align 4
 extern f32 lbl_80571374;
 
 #pragma cplusplus on
