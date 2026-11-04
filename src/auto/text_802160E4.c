@@ -24,14 +24,15 @@ typedef struct TRKBufferBody {
 } TRKBufferBody;
 
 static inline s32 TRKAppendByte(TRKBufferBody *buffer, u8 value) {
-    u32 pos = buffer->position;
+    s32 err = 0;
 
-    if (pos >= 0x880) {
-        return 0x301;
+    if (buffer->position >= 0x880) {
+        err = 0x301;
+    } else {
+        buffer->data[buffer->position++] = value;
+        buffer->length++;
     }
-    buffer->data[pos] = value;
-    buffer->position = pos + 1;
-    buffer->length++;
+    return err;
     return 0;
 }
 
@@ -1590,7 +1591,6 @@ s32 fn_8022700C(void) {
 
 s32 fn_8022707C(void) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
     M2C_UNK fn_80225A74(void *);
     void fn_80225B40(void *, s32);
     extern s32 lbl_805700D0;
@@ -1607,7 +1607,7 @@ s32 fn_8022707C(void) {
     *(u8 *) &buf[2] = 0;
     buf[3] = id;
     lbl_805700D0 = id; lbl_805700D0 += 1;
-    fn_80225864(buf, 0x40, 0, id);
+    ((s32 (*)(void *, s32)) fn_80225864)(buf, 0x40);
     fn_80225B40(sp8, 1);
     fn_80225A74(sp8);
     return 0;
