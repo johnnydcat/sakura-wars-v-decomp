@@ -1103,6 +1103,17 @@ void fn_80175BA8(void *arg0, u32 arg1) {
         fn_80175CA0(arg0, M2C_FIELD(p, s32 **, 0)[i] + 4, 1, arg1);
     }
 }
+
+void fn_80175C1C(void *arg0, u32 arg1) {
+    u8 *p;
+    u32 i;
+
+    p = M2C_FIELD(arg0, u8 **, 0x114) + arg1 * 8;
+    for (i = 0; i < M2C_FIELD(p, u32 *, 4); i++) {
+        fn_80175CB0(arg0, M2C_FIELD(p, s32 **, 0)[i] + 4, 1);
+    }
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_80175CA0(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
