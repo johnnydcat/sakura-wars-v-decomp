@@ -166,6 +166,11 @@ void fn_80340DD0(s32 arg0) {
     (lbl_804E8200 + arg0 * 0x578)[0x556] = 0;
 }
 
+void fn_80340DF0(s32 arg0) {
+    extern u8 lbl_804E8200[5600];
+    (lbl_804E8200 + arg0 * 0x578)[0x556] = 1;
+}
+
 void fn_80341670(void) {
     extern s32 lbl_80570658;
     lbl_80570658 = 1;
