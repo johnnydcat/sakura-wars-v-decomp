@@ -7954,7 +7954,6 @@ extern "C" void *fn_800D8DDC(void *arg0, s32 arg1) {
     extern u8 lbl_803ED3B8[];
     extern s32 lbl_8056FEB8;
     VTask *child;
-    s32 *member;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, VTask **, 0x38);
@@ -7963,14 +7962,11 @@ extern "C" void *fn_800D8DDC(void *arg0, s32 arg1) {
             child->v11();
             M2C_FIELD(arg0, void **, 0x38) = NULL;
         }
-        fn_800121FC((u8 *) arg0 + 0x3C);
+        ((Owner3C *) arg0)->member.clear();
         if ((u32) lbl_8056FEB8 == (u32) arg0) {
             lbl_8056FEB8 = 0;
         }
-        member = (s32 *) arg0 + 15;
-        if (member != NULL) {
-            fn_802A6B00(member);
-        }
+        ((Owner3C *) arg0)->member.~Member3C();
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -10017,6 +10013,23 @@ void fn_800EC740(s32 arg0, s32 arg1) {
     temp_r31 = fn_800EC560(arg1);
     fn_800EC504(arg1, 2, 0, sp8);
     fn_800ED7C0(arg0, temp_r31, sp8);
+}
+
+s32 fn_800EC7AC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800EC560();
+    s32 fn_800ED5C4(s32, s32, const void *, s32, s32, u32);
+    s32 fn_800ED4A4(const void *, s32, s32);
+    s32 fn_800ED0C0();
+    const void *temp_r31;
+    s32 temp_r30;
+    M2C_UNK temp_r29;
+
+    temp_r31 = fn_800EC4A4(arg1);
+    temp_r30 = fn_800EC4D8(arg1);
+    temp_r29 = fn_800EC560(arg1);
+    fn_800ED5C4(arg0, temp_r29, temp_r31, temp_r30, 3, 0);
+    fn_800ED5C4(arg0, temp_r29, temp_r31, temp_r30, 4, fn_800ED0C0(fn_800ED4A4(temp_r31, temp_r30, 4)));
+    return 1;
 }
 
 s32 fn_800EC864(s32 arg0, s32 arg1) {
