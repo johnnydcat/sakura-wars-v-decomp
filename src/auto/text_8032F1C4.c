@@ -1,5 +1,12 @@
 /* Functions from 0x8032F1C4 to 0x80337B20, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct {
+    f32 a;
+    f32 b;
+    f32 c;
+    f32 d;
+} SinEntry;
 #include "stdarg.h"
 extern const f64 lbl_803D8518;
 
@@ -612,10 +619,15 @@ void fn_803318A0(void *arg0, s8 arg1) {
 
 #pragma cplusplus on
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
-    Pack803318B0 s;
+    u8 s[3];
+    u32 v;
+    u8 b;
 
-    UnpackPack803318B0(&s, arg0->slot17());
-    return s.unk2;
+    v = arg0->slot17();
+    *(u16 *) s = v >> 16;
+    b = v >> 8;
+    s[2] = b;
+    return (s8) b;
 }
 #pragma cplusplus reset
 void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
