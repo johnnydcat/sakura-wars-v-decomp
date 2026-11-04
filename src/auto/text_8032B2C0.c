@@ -40,14 +40,15 @@ typedef struct Obj8032B2C0 {
     Color8032B2C0 colors[1];
 } Obj8032B2C0;
 
-void fn_8032B4C0(void (***arg0)(void *, s32 *), s32 arg1) {
-    M2C_UNK fn_80325E70(s32 *, s32, s32);
+#pragma cplusplus on
+extern "C" void fn_80325E70(s32 *, s32, s32);
+extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
     s32 sp8[8];
 
     fn_80325E70(sp8, arg1, 0);
-    (*arg0)[0x1A](arg0, sp8);
+    arg0->fn68(sp8);
 }
-
+#pragma cplusplus off
 void fn_8032B680(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + (arg2 * 4)), s32 *, 0xD4);
 }
