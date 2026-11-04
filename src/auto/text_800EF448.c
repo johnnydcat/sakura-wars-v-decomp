@@ -12740,6 +12740,27 @@ void *fn_801308FC(void *arg0) {
     return arg0;
 }
 
+s32 fn_80130964(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_80131B0C();
+    M2C_UNK fn_801B3A84(s32, s32);
+    void *temp_r3;
+
+    switch (arg1) {
+    case 14:
+        temp_r3 = fn_8001787C(0x8C);
+        if (temp_r3 != NULL) {
+            temp_r3 = fn_80131B0C(temp_r3, arg0, arg1, arg2, arg3);
+        }
+        return (s32) temp_r3;
+    case 21:
+        fn_801B3A84((s32) arg0, 0x2BC0);
+        M2C_FIELD(arg0, s32 *, 0x4E0) = 0;
+        break;
+    }
+    return 0;
+}
+
 void *fn_80130A00(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
