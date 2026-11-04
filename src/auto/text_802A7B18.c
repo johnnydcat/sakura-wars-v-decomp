@@ -251,6 +251,7 @@ s32 fn_802ABA30(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
+#pragma dont_inline on
 void fn_802ABA90(u8 *arg0) {
     M2C_UNK fn_80299610(void *);
     u8 *p;
@@ -267,7 +268,7 @@ void fn_802ABA90(u8 *arg0) {
         p += 0x10;
     }
 }
-
+#pragma dont_inline reset
 void *fn_802ABC90(void *arg0, s32 arg1) {
     M2C_UNK fn_802A8E50();
     M2C_UNK fn_8000D810(void *);
