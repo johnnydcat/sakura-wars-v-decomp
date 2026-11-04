@@ -7187,7 +7187,7 @@ void fn_8010FAB0(s32 arg0) {
 
 s32 fn_8010FB2C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
-    void *fn_8010FC64();
+    void *fn_8010FC64(void *, void *, s32, s32, s32);
     void *temp_r3;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
