@@ -234,6 +234,37 @@ void fn_80093988(s32 arg0, s32 arg1) {
     fn_80092E80(arg0, buf);
 }
 
+M2C_UNK fn_80093A40(s32 *arg0) {
+    struct {
+        s32 id;
+        s32 count;
+        s32 args[8];
+    } *msg = (void *) arg0;
+    s32 *p;
+
+    msg->args[0] = 0;
+    for (p = msg->args + 1; p < msg->args + 8; p++) {
+        *p = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0) = 0xFFFF;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, u8 *, 0x40) = 0;
+}
+
 void fn_80093B40(void *arg0, void *arg1) {
     if (arg0 != arg1) {
         M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0);
@@ -704,6 +735,23 @@ u32 *fn_800952F8(void *arg0, u32 *arg1, u32 arg2) {
         arg1 += 5;
     }
     return NULL;
+}
+
+void fn_80095324(void *arg0) {
+    typedef struct Pair80095324 { s32 x, y; } Pair80095324;
+    typedef struct Vec80095324 { Pair80095324 p; s32 z; } Vec80095324;
+    extern Vec80095324 lbl_803C9750;
+    M2C_FIELD(arg0, s16 *, 0x84) = 0;
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    M2C_FIELD(arg0, s32 *, 0x68) = 0;
+    M2C_FIELD(arg0, Pair80095324 *, 0x70) = lbl_803C9750.p;
+    M2C_FIELD(arg0, s32 *, 0x78) = lbl_803C9750.z;
+    M2C_FIELD(arg0, s8 *, 0x90) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
 }
 
 void fn_8009536C(void *arg0) {
