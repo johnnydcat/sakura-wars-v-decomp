@@ -2232,7 +2232,6 @@ extern "C" void *fn_800B0E2C(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void fn_800B167C(void *arg0, const void *arg1) {
-    extern f32 lbl_80571DA8;
     if ((M2C_FIELD(arg0, f32 *, 0x90) != M2C_FIELD(arg1, f32 *, 0)) || (M2C_FIELD(arg0, f32 *, 0x94) != M2C_FIELD(arg1, f32 *, 4)) || (M2C_FIELD(arg0, f32 *, 0x98) != M2C_FIELD(arg1, f32 *, 8))) {
         f32 k, h, g, f, e, d, c, b, a;
         a = M2C_FIELD(arg0, f32 *, 0x70);
@@ -2243,7 +2242,7 @@ void fn_800B167C(void *arg0, const void *arg1) {
         f = M2C_FIELD(arg1, f32 *, 4);
         g = M2C_FIELD(arg1, f32 *, 8);
         h = M2C_FIELD(arg1, f32 *, 0xC);
-        k = lbl_80571DA8;
+        k = 0.0f;
         M2C_FIELD(arg0, f32 *, 0x80) = a;
         M2C_FIELD(arg0, f32 *, 0x84) = b;
         M2C_FIELD(arg0, f32 *, 0x88) = c;
