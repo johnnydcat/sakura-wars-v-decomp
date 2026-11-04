@@ -1742,7 +1742,7 @@ void fn_800BD5F4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x78) = 1;
 }
 
-void fn_800BD600(void *arg0) {
+void fn_800BD600(void *arg0, s32 arg1) {
     M2C_UNK fn_802C3350(s32, M2C_UNK);
     s32 var_r31;
 
