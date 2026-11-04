@@ -1956,6 +1956,21 @@ s64 fn_8039E10C(s32 arg0, s32 arg1) {
     return old;
 }
 
+s32 fn_8039E1C8(u32 arg0) {
+    extern u64 lbl_80570BD8;
+    union {
+        u64 full;
+        struct {
+            u32 hi;
+            u32 lo;
+        } part;
+    } seed;
+
+    seed.full = lbl_80570BD8 * 0x5851F42D4C957F2DULL + 1;
+    lbl_80570BD8 = seed.full;
+    return (seed.part.hi & 0x7FFFFFFF) % arg0;
+}
+
 void fn_8039E28C(void) {
     M2C_UNK fn_80345F00();
     fn_80345F00();
@@ -1995,6 +2010,12 @@ void fn_8039E3D0(s32 arg0, s32 arg1, s32 arg2) {
 
     fn_8039E270();
     fn_8039E37C(arg0, arg2);
+}
+
+void fn_8039E528(void *arg0, const void *arg1) {
+    M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0xC);
+    M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(arg1, f32 *, 0x1C);
+    M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg1, f32 *, 0x2C);
 }
 
 void fn_8039E97C(s32 arg0, s32 arg1, s32 arg2) {
