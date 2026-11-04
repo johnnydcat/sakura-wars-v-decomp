@@ -2514,6 +2514,22 @@ void fn_8039D260(s32 arg0, s32 arg1, s32 arg2) {
     lbl_8056E020[28] = (u32) (-arg2 | arg2) >> 31;
 }
 
+void fn_8039D29C(s32 arg0, s32 arg1) {
+    extern s32 lbl_8056E020[];
+    s32 *p;
+    s32 var_r0;
+
+    p = lbl_8056E020;
+    var_r0 = 0;
+    if (arg0 != 0) {
+        var_r0 |= 0xFF000000;
+    }
+    if (arg1 != 0) {
+        var_r0 |= 0xFFFFFF;
+    }
+    p[0x74 / 4] = var_r0;
+}
+
 void fn_8039D2CC(s32 arg0, f32 farg0, f32 farg1) {
     extern u8 lbl_8056E4A0[720];
     M2C_UNK fn_8039B2D0(M2C_UNK);
@@ -2949,6 +2965,16 @@ void fn_8039EA04(s32 arg0, s32 arg1, s32 arg2) {
 
     fn_8039E270();
     fn_8039E908(arg0, arg2);
+}
+
+void fn_8039EA48(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void fn_8039EA04(s32, s32, s32);
+    M2C_UNK fn_8039E894(s32, s32);
+    M2C_UNK fn_8039E820(s32, s32);
+
+    fn_8039EA04(arg0, arg1, arg4);
+    fn_8039E894(arg0, arg3);
+    fn_8039E820(arg0, arg2);
 }
 
 void fn_8039EBA4(void) {
