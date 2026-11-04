@@ -192,6 +192,14 @@ void *fn_8029B4C0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8029B520(s32 arg0, void *arg1) {
+    M2C_UNK fn_802B1930(s32, s32 *, void *);
+    s32 sp8;
+
+    sp8 = arg0 + 4;
+    fn_802B1930(arg0, &sp8, arg1);
+}
+
 void fn_8029B550(void) {
     M2C_UNK fn_802B1960();
     fn_802B1960();
