@@ -1045,6 +1045,21 @@ void fn_80340E10(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
 }
 
+void fn_80340E60(s32 arg0, s32 arg1) {
+    s8 fn_802C5740(s32);
+    extern u8 lbl_804E8200[];
+    u8 *p;
+
+    p = lbl_804E8200 + arg0 * 0x578;
+    if (arg1 == 0 && M2C_FIELD(p, void **, 0x50C) != NULL && M2C_FIELD(p, u8 *, 0x55B) == 0) {
+        M2C_FIELD(p, u8 *, 0x55B) = 1;
+        M2C_FIELD(p, void (**)(s32, s32), 0x50C)(arg0, 1);
+        M2C_FIELD(p, u8 *, 0x55A) = 0;
+    }
+    M2C_FIELD(p, s8 *, 0x557) = fn_802C5740(arg0);
+    M2C_FIELD(p, u8 *, 0x558) = 0;
+}
+
 void fn_80341670(void) {
     extern s32 lbl_80570658;
     lbl_80570658 = 1;
