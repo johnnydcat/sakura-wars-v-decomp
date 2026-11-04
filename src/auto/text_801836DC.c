@@ -4665,6 +4665,24 @@ void fn_801A1FB8(void) {
     M2C_FIELD(fn_800A6B60(), u32 *, 0x18) &= 0xF10F7FFF;
 }
 
+s32 fn_801A2034(void) {
+    s32 fn_800160C8();
+    extern void *lbl_8056FFBC;
+    s32 busy;
+
+    if (fn_800160C8() / 1000 != 2) {
+        return 0;
+    }
+    if (lbl_8056FFBC == NULL) {
+        return 0;
+    }
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0) == 0) {
+        return 0;
+    }
+    busy = M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0;
+    return busy != 0;
+}
+
 #pragma cplusplus reset
 
 s32 fn_801A20D0(void) {
@@ -7085,9 +7103,6 @@ void fn_801BD8C8(void *arg0) {
 }
 
 void fn_801BD908(void *arg0, s32 arg1) {
-    struct V4 {
-        f32 x, y, z, w;
-    };
     struct Owner {
         u8 pad0[0x4EC];
         struct V4 arr[15];
