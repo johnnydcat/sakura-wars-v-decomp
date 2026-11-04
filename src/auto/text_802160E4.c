@@ -10192,8 +10192,11 @@ s32 fn_8026DE10(void) {
 }
 
 s32 fn_8026DFA8(s32 *arg0) {
+    s32 err;
+
     if (fn_8026DDDC(arg0) != 0) {
-        return fn_8026DCA4(NULL, 0xFF020103);
+        err = 0xFF020103;
+        return fn_8026DCA4(NULL, err);
     }
     *arg0 = 1;
     return 0;
@@ -10486,16 +10489,16 @@ s32 fn_8026FA84(void) {
 void fn_8026FA8C(void) {
     s32 fn_80241950(s32, s32);
     s32 fn_80242770(s32, s32, s32);
-    extern s32 lbl_804761A8;
-    extern s32 lbl_804761AC;
+    extern s32 lbl_804761A8[];
+    extern s32 lbl_804761AC[];
     u8 sp8[8];
     void **p;
 
     p = (void **) fn_80242770((s32) sp8, 8, 0);
-    lbl_804761A8 = M2C_FIELD(*p, s32 (**)(void *), 0x10)(p);
+    lbl_804761A8[0] = M2C_FIELD(*p, s32 (**)(void *), 0x10)(p);
     M2C_FIELD(*p, void (**)(void *), 0xC)(p);
     p = (void **) fn_80241950((s32) sp8, 8);
-    lbl_804761AC = M2C_FIELD(*p, s32 (**)(void *), 0x10)(p);
+    lbl_804761AC[0] = M2C_FIELD(*p, s32 (**)(void *), 0x10)(p);
     M2C_FIELD(*p, void (**)(void *), 0xC)(p);
 }
 
