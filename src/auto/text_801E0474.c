@@ -1140,7 +1140,13 @@ s32 fn_801E8A34(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x24)), s32 *, 0x490);
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_801E8F64(void *arg0, f32 *arg1) {
+    typedef struct {
+        u8 pad0[0xA0];
+        s32 unkA0[3];
+    } Self;
     void fn_801E68A0(s32, M2C_UNK *);
     s32 fn_801F50DC(s32);
     M2C_UNK fn_801F52EC(s32, M2C_UNK *);
@@ -1162,8 +1168,8 @@ void fn_801E8F64(void *arg0, f32 *arg1) {
     arg1[0] = lbl_80574234;
     arg1[3] = lbl_80574238;
     for (i = 0; i < 3; i++) {
-        if (M2C_FIELD(arg0, s32 *, 0xA0 + i * 4) != 0 && fn_801F50DC(M2C_FIELD(arg0, s32 *, 0xA0 + i * 4)) == 6) {
-            fn_801F52EC(M2C_FIELD(arg0, s32 *, 0xA0 + i * 4), other);
+        if (((Self *) arg0)->unkA0[i] != 0 && fn_801F50DC(((Self *) arg0)->unkA0[i]) == 6) {
+            fn_801F52EC(((Self *) arg0)->unkA0[i], other);
             dist = fn_80377728(pos, (s32) other);
             if (dist < best) {
                 best = dist;
@@ -1172,7 +1178,7 @@ void fn_801E8F64(void *arg0, f32 *arg1) {
         }
     }
 }
-
+#pragma pop
 void fn_801E9400(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         M2C_FIELD(arg0, s32 *, 0x488) = (s32) (M2C_FIELD(arg0, s32 *, 0x488) | (1 << arg1));
