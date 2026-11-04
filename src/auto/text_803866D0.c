@@ -1309,7 +1309,7 @@ void fn_80392908(void) {
 }
 
 void fn_80392BF0(s32 arg0) {
-    void fn_803A1888(s32, s32);
+    void *fn_803A1888(s32, s32);
 
     fn_803A1888(arg0, 0);
 }
