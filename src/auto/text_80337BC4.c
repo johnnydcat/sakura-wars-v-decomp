@@ -27,12 +27,14 @@ static inline u8 *HeapAlloc(Heap *heap, u32 size) {
     u8 *cur = heap->cur;
     u8 *block = (u8 *) (((u32) cur + 3) & ~3);
     u8 *next = block + size;
+    u32 fill;
 
     if (next > heap->end) {
         return NULL;
     }
+    fill = next - cur;
     if (heap->flags & 1) {
-        memset(cur, 0, next - cur);
+        memset(cur, 0, fill);
     }
     heap->cur = next;
     return block;
@@ -1491,6 +1493,34 @@ void fn_80342570(void *arg0, s32 arg1) {
     }
 }
 
+s32 fn_80342610(Heap *heap, s32 tag) {
+    M2C_UNK fn_803519D0(void *);
+    M2C_UNK fn_80351AB0(void *);
+    u8 *start;
+    HeapBlock *block;
+    s32 result;
+
+    if (heap->flags & 4) {
+        fn_803519D0(heap->mutex);
+    }
+    start = heap->cur;
+    block = (HeapBlock *) HeapAlloc(heap, sizeof(HeapBlock));
+    if (block == NULL) {
+        result = 0;
+    } else {
+        block->tag = tag;
+        result = 1;
+        block->start = start;
+        block->end = heap->end;
+        block->next = heap->blocks;
+        heap->blocks = block;
+    }
+    if (heap->flags & 4) {
+        fn_80351AB0(heap->mutex);
+    }
+    return result;
+}
+
 s32 fn_803426F0(void *arg0, s32 arg1) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
@@ -2246,6 +2276,34 @@ void fn_803480F0(char *dst, const char *path) {
             }
             dst[0] = '/';
             dst[1] = '\0';
+            return;
+        }
+    }
+}
+
+void fn_803481D0(char *dir, char *rest, char *path) {
+    void fn_8021C474(char *, const char *, s32);
+    u32 strlen(const char *);
+    char *strcpy(char *, const char *);
+    u32 i;
+    char *p;
+
+    p = path;
+    for (i = 0; i <= strlen(path); i++, p++) {
+        if (*p == '/') {
+            fn_8021C474(dir, path, i);
+            dir[i] = 0;
+            if (path[i + 1] == 0) {
+                *rest = 0;
+            } else {
+                strcpy(rest, path + i + 1);
+            }
+            return;
+        }
+        if (*p == 0) {
+            fn_8021C474(dir, path, i);
+            dir[i] = 0;
+            *rest = 0;
             return;
         }
     }
@@ -3379,6 +3437,46 @@ s32 fn_80351DD0(s32 final, u32 event) {
     }
     err |= !__OSSyncSram();
     return err == 0;
+}
+
+void fn_80352120(s32 arg0) {
+    extern s32 __OSInNandBoot;
+    extern s32 __OSInReboot;
+    extern s32 lbl_80570768;
+    u8 fn_8034ACE0(void);
+    M2C_UNK __OSStopPlayRecord(void);
+    s32 __OSUnRegisterStateEvent(void);
+    s32 OSDisableScheduler(void);
+    s32 OSEnableScheduler(void);
+    M2C_UNK __OSShutdownDevices(s32);
+    M2C_UNK fn_80357050(s32);
+    void fn_80351CB0(s32, s32);
+    M2C_UNK __OSInitSTM(void);
+    M2C_UNK __OSHotReset(void);
+    void OSPanic(const char *, s32, const char *, ...);
+    u8 type;
+
+    type = fn_8034ACE0();
+    __OSStopPlayRecord();
+    __OSUnRegisterStateEvent();
+    if (type == 0x81) {
+        OSDisableScheduler();
+        __OSShutdownDevices(4);
+        OSEnableScheduler();
+        fn_80357050(arg0);
+    } else if (type == 0x80) {
+        OSDisableScheduler();
+        __OSShutdownDevices(4);
+        OSEnableScheduler();
+        fn_80351CB0(arg0, lbl_80570768);
+    }
+    OSDisableScheduler();
+    __OSShutdownDevices(1);
+    if (__OSInNandBoot != 0 || __OSInReboot != 0) {
+        __OSInitSTM();
+    }
+    __OSHotReset();
+    OSPanic("OSReset.c", 0x40A, "__OSHotReset(): Falied to reset system.\n");
 }
 
 void __OSReturnToMenu(u8 arg0) {
@@ -6242,35 +6340,21 @@ M2C_UNK fn_8035EF20(void *arg0, u8 *arg1) {
     static const f32 pos[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     static const f32 dir[4] = {0.0f, 0.0f, -1.0f, 0.0f};
     static const f32 up[4] = {0.0f, 1.0f, 0.0f, 0.0f};
-    f32 c3, c2, c1, c0, b3, b2, b1, b0, a3, a2, a1, a0;
-
-    a0 = pos[0];
-    a1 = pos[1];
-    a2 = pos[2];
-    a3 = pos[3];
-    b0 = dir[0];
-    b1 = dir[1];
-    b2 = dir[2];
-    b3 = dir[3];
-    c0 = up[0];
-    c1 = up[1];
-    c2 = up[2];
-    c3 = up[3];
 
     M2C_FIELD(arg0, s32 *, 0x0) = 0x4D414348;
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
-    M2C_FIELD(arg0, f32 *, 0xC0) = a0;
-    M2C_FIELD(arg0, f32 *, 0xC4) = a1;
-    M2C_FIELD(arg0, f32 *, 0xC8) = a2;
-    M2C_FIELD(arg0, f32 *, 0xCC) = a3;
-    M2C_FIELD(arg0, f32 *, 0xD0) = b0;
-    M2C_FIELD(arg0, f32 *, 0xD4) = b1;
-    M2C_FIELD(arg0, f32 *, 0xD8) = b2;
-    M2C_FIELD(arg0, f32 *, 0xDC) = b3;
-    M2C_FIELD(arg0, f32 *, 0xE0) = c0;
-    M2C_FIELD(arg0, f32 *, 0xE4) = c1;
-    M2C_FIELD(arg0, f32 *, 0xE8) = c2;
-    M2C_FIELD(arg0, f32 *, 0xEC) = c3;
+    M2C_FIELD(arg0, f32 *, 0xC0) = pos[0];
+    M2C_FIELD(arg0, f32 *, 0xC4) = pos[1];
+    M2C_FIELD(arg0, f32 *, 0xC8) = pos[2];
+    M2C_FIELD(arg0, f32 *, 0xCC) = pos[3];
+    M2C_FIELD(arg0, f32 *, 0xD0) = dir[0];
+    M2C_FIELD(arg0, f32 *, 0xD4) = dir[1];
+    M2C_FIELD(arg0, f32 *, 0xD8) = dir[2];
+    M2C_FIELD(arg0, f32 *, 0xDC) = dir[3];
+    M2C_FIELD(arg0, f32 *, 0xE0) = up[0];
+    M2C_FIELD(arg0, f32 *, 0xE4) = up[1];
+    M2C_FIELD(arg0, f32 *, 0xE8) = up[2];
+    M2C_FIELD(arg0, f32 *, 0xEC) = up[3];
     M2C_FIELD(arg0, s32 *, 0xF0) = 0;
     fn_803A1358((u8 *) arg0 + 0x3C);
     M2C_FIELD(arg0, s32 *, 0x4) &= ~0x20000000;
