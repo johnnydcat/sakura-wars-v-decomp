@@ -25,3 +25,4 @@ void fn_802B89E0(void) {
         lbl_80570229 = 1;
     }
 }
+__declspec(section ".ctors") static void (*const lbl_803B31CC)(void) = fn_802B89E0;
