@@ -1881,6 +1881,19 @@ M2C_UNK fn_80010EF4(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+M2C_UNK fn_80010F94(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8037D388(s32, s32, s32);
+    s32 next;
+
+    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+        while (arg1 != 0) {
+            next = M2C_FIELD(arg1, s32 *, 0x10);
+            fn_8037D388(M2C_FIELD(arg0, s32 *, 4), arg1, 0);
+            arg1 = next;
+        }
+    }
+}
+
 void fn_80010FF0(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_8037D2CC(s32, s32, s32);
     s32 node;
