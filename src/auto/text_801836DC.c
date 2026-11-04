@@ -3536,6 +3536,20 @@ fail:
     return 0;
 }
 
+void fn_801B2E58(void *arg0) {
+    M2C_UNK fn_8037D0E8(void *, s32);
+    void *next;
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x1EC);
+    while (p != NULL) {
+        next = M2C_FIELD(p, void **, 0);
+        fn_8037D0E8(p, 0);
+        p = next;
+    }
+    M2C_FIELD(arg0, void **, 0x1EC) = NULL;
+}
+
 void fn_801B3040(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x144) = 1;
     M2C_FIELD(arg0, s32 *, 0x148) = arg1;
