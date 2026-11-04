@@ -933,6 +933,43 @@ void fn_802ADD10(void *arg0, s32 arg1) {
     }
 }
 
+s32 fn_802ADE90(void *arg0) {
+    M2C_UNK fn_802AE2F0(void *, s32, s32, void *, void *);
+    s32 fn_80295DB0(s32, void *);
+    M2C_UNK fn_80295400(s32, s32);
+    M2C_UNK fn_802963D0(s32, void *);
+    s32 sp8[4];
+    s32 sp18[4];
+    void *p;
+    void *q;
+    s32 result;
+    s32 j;
+    s32 i;
+    s32 obj;
+
+    result = 0;
+    p = arg0;
+    for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
+        q = p;
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
+            obj = M2C_FIELD(q, s32 *, 0xC);
+            if (obj != 0) {
+                fn_802AE2F0(arg0, j, i, sp18, sp8);
+                result = (result | fn_80295DB0(obj, sp18)) != 0;
+                if (M2C_FIELD(arg0, u32 *, 0xBC) <= 1) {
+                    fn_80295400(obj, 0);
+                } else {
+                    fn_80295400(obj, 1);
+                    fn_802963D0(obj, sp8);
+                }
+            }
+            q = (void *) ((char *) q + 4);
+        }
+        p = (void *) ((char *) p + 0x10);
+    }
+    return result;
+}
+
 #pragma dont_inline on
 void fn_802ADF80(void *arg0) {
     typedef struct {
@@ -1156,7 +1193,8 @@ f32 fn_802AF8D0(void *arg0, f32 arg1) {
     extern const f32 lbl_805751D0;
     f32 x = ClampF32(arg1, lbl_805751D0, lbl_805751B8);
     const f32 *table = lbl_80415EE8[*(s32 *)arg0];
-    f32 scaled = lbl_805751D4 * (lbl_805751C0 * (lbl_805751B8 + x));
+    f32 sum = lbl_805751B8 + x;
+    f32 scaled = lbl_805751D4 * (sum * lbl_805751C0);
     f32 value = table[(s32) (lbl_805751C0 + scaled)];
 
     if (M2C_FIELD(arg0, u8 *, 4) != 0) {
@@ -1377,12 +1415,11 @@ void fn_802B0160(s32 arg0) {
 
 void fn_802B0170(void *arg0) {
     M2C_UNK fn_802B1930(void *, void **, void *);
-    s32 prio;
-    u8 *mgr;
     s32 lock;
+    u8 *mgr;
+    s32 prio;
     u8 *node;
     ListNode *it;
-    ListNode *end;
     void *pos;
 
     prio = ClampIndex(M2C_FIELD(arg0, u8 *, 0x98) + M2C_FIELD(arg0, s32 *, 0x50));
@@ -1391,8 +1428,7 @@ void fn_802B0170(void *arg0) {
     fn_803519D0(lock);
     node = (u8 *) arg0 + 0xF0;
     fn_802B1960((s32) (mgr + 4), (s32) node);
-    end = (ListNode *) (mgr + 8);
-    for (it = end->next; it != end; it = it->next) {
+    for (it = ((ListNode *) (mgr + 8))->next; it != (ListNode *) (mgr + 8); it = it->next) {
         if (prio < ClampIndex(M2C_FIELD(it, u8 *, -0x58) + M2C_FIELD(it, s32 *, -0xA0))) {
             break;
         }
