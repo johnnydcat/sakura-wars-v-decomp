@@ -474,7 +474,10 @@ void *fn_800A5A90(void *arg0, s32 arg1) {
 }
 
 void *fn_800A5B0C(void *arg0) {
-    return fn_800A414C((void *) fn_800A6B60(), M2C_FIELD(arg0, s32 *, 0x14));
+    s32 mgr;
+
+    mgr = fn_800A6B60();
+    return fn_800A414C((void *) mgr, M2C_FIELD(arg0, s32 *, 0x14));
 }
 
 s32 fn_800A6B18(void) {
