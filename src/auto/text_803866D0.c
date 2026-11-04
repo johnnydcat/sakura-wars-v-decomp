@@ -4777,6 +4777,22 @@ s32 fn_803A3D7C(u16 *arg0, void *arg1) {
     return 1;
 }
 
+s32 fn_803A3DBC(void *arg0, void *arg1) {
+    f32 sp8[4];
+
+    if (arg0 == NULL || arg1 == NULL) {
+        return 0;
+    }
+    if (fn_803A3628(sp8, arg0) == 0) {
+        return 0;
+    }
+    M2C_FIELD(arg1, f32 *, 0x8C) = sp8[0];
+    M2C_FIELD(arg1, f32 *, 0x90) = sp8[1];
+    M2C_FIELD(arg1, f32 *, 0x94) = sp8[2] - sp8[0];
+    M2C_FIELD(arg1, f32 *, 0x98) = sp8[3] - sp8[1];
+    return 1;
+}
+
 s32 fn_803A40D8(void *arg0, void *arg1) {
     f32 sp8[4];
 
