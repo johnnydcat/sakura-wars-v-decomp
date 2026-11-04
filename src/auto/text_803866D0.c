@@ -1841,6 +1841,25 @@ void fn_80395B20(f32 *arg0, f32 *arg1) {
     arg0[1] = ty;
 }
 
+#pragma use_lmw_stmw on
+void fn_803969DC(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
+    M2C_UNK fn_8039722C(s32, s32, void *);
+    M2C_UNK fn_80397450(s32, s32, s32, s32, s32, s32);
+    void *entry;
+    void *p;
+    s32 count;
+
+    entry = M2C_FIELD(*arg1, u8 **, 0x1C) + (arg2 << 5);
+    p = M2C_FIELD(entry, void **, 0x14);
+    count = M2C_FIELD(p, s32 *, 8);
+    fn_8039722C(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x10), entry);
+    fn_80397450(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(p, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x10), count, arg3);
+    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
+    M2C_FIELD(arg0, f32 *, 0x18) = farg0;
+    M2C_FIELD(arg0, s32 *, 4) = count;
+}
+#pragma use_lmw_stmw reset
+
 void fn_80396A64(void *arg0, void **arg1, void *arg2) {
     void fn_80395B64(void *, void **, s32, s32, s32, s32);
     fn_80395B64(arg0, arg1, M2C_FIELD(arg2, s32 *, 8), M2C_FIELD(arg2, s32 *, 0x10), M2C_FIELD(M2C_FIELD((M2C_FIELD(*arg1, s32 *, 0x1C) + (M2C_FIELD(arg2, s32 *, 0x14) << 5)), void **, 0x14), s32 *, 0x28), M2C_FIELD(arg2, s32 *, 4));
