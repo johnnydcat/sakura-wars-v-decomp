@@ -257,6 +257,14 @@ void fn_8007A490(void *arg0) {
     }
 }
 
+void fn_8007A4F0(void *arg0) {
+    extern const f32 lbl_805718EC;
+    extern const f32 lbl_805718F8;
+
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFEF);
+    SetScale8007(arg0, lbl_805718F8, lbl_805718EC);
+}
+
 void fn_8007A544(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
@@ -353,4 +361,27 @@ void fn_8007BB54(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 0xC4) = arg1;
     fn_800B6BC4(M2C_FIELD(arg1, s32 *, 0xA8), M2C_FIELD(arg0, s32 *, 0xC0), arg0);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8007BB70(void *arg0, VNode8007 *arg1) {
+    VNode8007 *cur;
+    VNode8007 *prev;
+
+    cur = M2C_FIELD(arg0, VNode8007 **, 0xC4);
+    prev = 0;
+    while (cur != 0) {
+        if (cur == arg1) {
+            if (prev == 0) {
+                M2C_FIELD(arg0, VNode8007 **, 0xC4) = M2C_FIELD(cur, VNode8007 **, 0xB0);
+            } else {
+                M2C_FIELD(prev, VNode8007 **, 0xB0) = M2C_FIELD(cur, VNode8007 **, 0xB0);
+            }
+            cur->destroy();
+            return;
+        }
+        prev = cur;
+        cur = M2C_FIELD(cur, VNode8007 **, 0xB0);
+    }
+}
+#pragma cplusplus reset
 
