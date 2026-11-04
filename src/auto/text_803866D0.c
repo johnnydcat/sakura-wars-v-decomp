@@ -589,28 +589,28 @@ M2C_UNK fn_8038D85C(void *arg0, void *arg1) {
     extern u8 lbl_8056EA30[48];
     M2C_UNK fn_8038D124(void *, void *, void *, s32);
     void fn_8039E2A8(s32, s32, s32);
-    u8 *temp_r25;
-    s32 temp_r26;
-    u8 *temp_r3;
-    u8 *end;
-    u8 *var_r29;
-    s32 var_r28;
     s32 i;
+    u8 *dst;
+    s32 src;
+    u8 *buf;
+    u8 *end;
+    s32 n;
+    u8 *p;
 
-    temp_r25 = *(u8 **) arg0;
-    fn_80388C98();
-    temp_r26 = M2C_FIELD(temp_r25, s16 *, 4) + M2C_FIELD(temp_r25, s16 *, 0x14);
-    temp_r3 = (u8 *) fn_80388CAC(temp_r26 * 0x60);
-    end = temp_r3 + temp_r26 * 0x30;
-    var_r28 = M2C_FIELD(arg1, s32 *, 4);
-    var_r29 = temp_r3;
-    for (i = M2C_FIELD(temp_r25, s16 *, 4); i > 0; i--) {
-        fn_8039E2A8((s32) var_r29, (s32) lbl_8056EA30, var_r28);
-        var_r29 += 0x30;
-        var_r28 += 0x30;
+    p = *(u8 **) arg0;
+    ((void (*)(void)) fn_80388C98)();
+    n = M2C_FIELD(p, s16 *, 4) + M2C_FIELD(p, s16 *, 0x14);
+    buf = (u8 *) fn_80388CAC(n * 0x60);
+    end = buf + n * 0x30;
+    src = M2C_FIELD(arg1, s32 *, 4);
+    dst = buf;
+    for (i = M2C_FIELD(p, s16 *, 4); i > 0; i--) {
+        fn_8039E2A8((s32) dst, (s32) lbl_8056EA30, src);
+        dst += 0x30;
+        src += 0x30;
     }
-    ((void (*)(void *)) fn_8038D0F4)(temp_r3 + M2C_FIELD(temp_r25, s16 *, 0x16) * 0x30);
-    fn_8038D124(temp_r25, temp_r3, end, M2C_FIELD(arg1, s32 *, 8));
+    ((void (*)(void *)) fn_8038D0F4)(buf + M2C_FIELD(p, s16 *, 0x16) * 0x30);
+    fn_8038D124(p, buf, end, M2C_FIELD(arg1, s32 *, 8));
     return 1;
 }
 #pragma use_lmw_stmw reset
