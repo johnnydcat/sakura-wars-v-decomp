@@ -19715,6 +19715,25 @@ void *fn_80146E14(void *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+void *fn_80146E88(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000ECA8(void *, ...);
+    M2C_UNK fn_80147574();
+    M2C_UNK fn_8000D810(void *);
+    extern u8 lbl_804012DC[];
+    extern const u8 lbl_803BF8B0[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_804012DC;
+        M2C_FIELD(arg0, void **, 0x14) = lbl_804012DC + 0xC;
+        fn_8000ECA8((void *) (lbl_803BF8B0 + 0x173));
+        fn_80147574(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80146F0C(void *arg0) {
     M2C_UNK fn_801A5B18(void *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32);
     extern f32 lbl_80572EE0;
