@@ -4752,7 +4752,7 @@ void fn_80100FE4(s32 arg0, s32 arg1) {
 }
 
 void fn_80100FEC(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801008E8(void *, s32);
+    void fn_801008E8(void *, s32);
     fn_801008E8((void *)(arg0 - 0x34), arg1);
 }
 
