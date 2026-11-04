@@ -545,6 +545,24 @@ void fn_80095118(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_80095144(void *arg0, void *arg1, s32 arg2) {
+    void *next;
+    void *node;
+
+    node = M2C_FIELD(arg0, void **, 0x68);
+    if (node == NULL) {
+        M2C_FIELD(arg0, void **, 0x68) = arg1;
+    } else {
+        for (; (next = M2C_FIELD(node, void **, 0x38)) != NULL; node = next) {
+        }
+        M2C_FIELD(node, void **, 0x38) = arg1;
+    }
+    if (arg2 != 0) {
+        M2C_FIELD(arg1, u8 *, 0x40) |= 0x40;
+    }
+    M2C_FIELD(arg1, void **, 0x30) = arg0;
+}
+
 #pragma dont_inline off
 
 void fn_8009518C(void *arg0, s32 arg1) {
