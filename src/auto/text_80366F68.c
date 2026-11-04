@@ -3493,6 +3493,7 @@ void *fn_80381E04(void *arg0) {
     fn_80381D1C((u8 *) arg0 + 0x1C, 1, 1);
     return arg0;
 }
+#pragma dont_inline reset
 
 #pragma dont_inline on
 void *fn_80381E54(void *arg0, s32 arg1) {
