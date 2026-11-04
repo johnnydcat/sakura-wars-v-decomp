@@ -2661,7 +2661,7 @@ s64 fn_803AD394(u8 **arg0) {
         fn_80379EB8(lbl_803DBE00);
         ret.s.hi = 3;
         ret.s.lo = 0;
-        return 0x300000000LL;
+        return ret.v;
     }
     p = *arg0;
     b = *p;
