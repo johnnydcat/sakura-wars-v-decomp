@@ -2535,6 +2535,17 @@ extern "C" void fn_8019A9DC(void *arg0, s32 arg1) {
         return;
     }
 }
+
+extern "C" void fn_8019AA40(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000FC58(s32, s32);
+    extern const s32 lbl_803C24D0[][4];
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        fn_8000FC58(i, lbl_803C24D0[arg1][i]);
+    }
+}
+
 #pragma pop
 
 #pragma cplusplus reset
@@ -6513,36 +6524,28 @@ s32 fn_801BF10C(void *arg0) {
     return fn_801BEDF0() < M2C_FIELD(arg0, s16 *, 0x7A);
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline off
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801BFED8(void *arg0, s32 arg1) {
-    s16 n;
-    s16 cur;
-    s16 t;
-    s16 rem;
+    FrameActor *self;
+    s16 unit;
+    s16 limit;
 
-    n = M2C_FIELD(arg0, s16 *, 0x7E);
-    cur = M2C_FIELD(arg0, s16 *, 0x7C);
-    t = n;
-    rem = cur % n;
-    if (rem != 0) {
-        t = rem;
-    }
-    cur = cur + (n - t);
-    if (arg1 >= cur) {
-        M2C_FIELD(arg0, s16 *, 0x7A) = 0;
+    self = (FrameActor *) arg0;
+    unit = self->unk7E;
+    limit = RoundUpToMultiple(self->unk7C, unit);
+    if (arg1 >= limit) {
+        self->unk7A = 0;
     } else {
-        cur = cur - arg1;
-        t = n;
-        rem = cur % n;
-        if (rem != 0) {
-            t = rem;
-        }
-        M2C_FIELD(arg0, s16 *, 0x7A) = cur + (n - t);
+        self->unk7A = RoundUpToMultiple(limit - arg1, unit);
     }
-    M2C_FIELD(arg0, s16 *, 0x7C) = M2C_FIELD(arg0, s16 *, 0x7A);
-    ((ActorVt *) arg0)->v18(0x54);
+    self->unk7C = self->unk7A;
+    self->v18(0x54);
 }
 #pragma cplusplus reset
+#pragma pop
 
 #pragma cplusplus on
 extern "C" s32 fn_801BFF68(void *arg0, s32 arg1) {
