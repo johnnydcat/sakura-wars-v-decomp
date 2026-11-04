@@ -510,6 +510,29 @@ void fn_8033AA60(void *arg0) {
     }
 }
 
+void fn_8033AAA0(void *arg0) {
+    s32 fn_803394C0(s32);
+    void fn_803394E0(s32);
+    void fn_803387F0(void *);
+    extern s32 lbl_804E7AEC[8];
+    u8 *temp_r30;
+    s32 temp_r29;
+    u8 *temp_r31;
+    u8 *temp_r3;
+
+    temp_r30 = M2C_FIELD(arg0, u8 **, 0x14);
+    temp_r29 = fn_803394C0(M2C_FIELD(arg0, s32 *, 0x18));
+    fn_803394E0(temp_r29);
+    temp_r31 = (u8 *)lbl_804E7AEC[0] + temp_r29 * 0x4C;
+    fn_803387F0(arg0);
+    temp_r3 = temp_r30 + (temp_r31[0xC] << 9) + (temp_r31[0xD] << 2);
+    if (M2C_FIELD(temp_r3, u8 **, 0x408) == temp_r31) {
+        M2C_FIELD(temp_r3, u8 **, 0x408) = NULL;
+    }
+    M2C_FIELD(temp_r31, s32 *, 0x8) = 0;
+    M2C_FIELD(temp_r30, s32 *, 0x404) = M2C_FIELD(temp_r30, s32 *, 0x404) - 1;
+}
+
 #pragma pop
 typedef struct ModNode {
     struct ModNode *next;
@@ -1672,6 +1695,14 @@ void fn_80351870(u32 arg0) {
     fn_80351730(fn_803512B0);
     do {
     } while (arg0 != 0xBA2CF);
+}
+
+void fn_80351990(OSMutex *mutex) {
+    void OSInitThreadQueue(void *);
+
+    OSInitThreadQueue(mutex);
+    mutex->thread = NULL;
+    mutex->count = 0;
 }
 
 void fn_80351D20(s32 *arg0, s32 *arg1) {
