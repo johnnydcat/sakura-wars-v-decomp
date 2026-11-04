@@ -303,6 +303,17 @@ s32 fn_802BCB70(void) {
     return 1;
 }
 
+void fn_802BD540(u8 arg0) {
+    M2C_UNK fn_802BCB80(M2C_UNK);
+    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    u8 buf[2];
+
+    buf[0] = 0x6E;
+    buf[1] = arg0;
+    fn_802BCF60(0xE0, buf, 2);
+    fn_802BCB80(2);
+}
+
 void fn_802BE5A0(void) {
     M2C_UNK fn_802BE440(void *);
     extern u8 lbl_80416E40[];
