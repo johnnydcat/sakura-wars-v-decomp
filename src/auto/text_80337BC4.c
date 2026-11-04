@@ -5197,6 +5197,8 @@ void fn_80362FC4(void *arg0, void *arg1) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_80363004(void *arg0) {
     s32 fn_80362E6C(void *, void *, s32);
     void fn_803764B0(void *, const char *, ...);
@@ -5210,7 +5212,6 @@ s32 fn_80363004(void *arg0) {
     fn_80362BB0(arg0);
     return 1;
 }
-
 s32 fn_80363074(void *arg0) {
     void fn_803764B0(void *, const char *, ...);
     void fn_8037EDD0(s32, s32, s32);
