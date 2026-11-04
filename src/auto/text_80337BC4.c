@@ -6141,6 +6141,7 @@ void fn_8035C260(void) {
 
 }
 
+#pragma dont_inline on
 void fn_8035C270(void) {
     extern u8 lbl_804FB5E0[96];
     extern u8 lbl_804FB640[64];
