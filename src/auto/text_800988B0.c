@@ -17,6 +17,13 @@ s32 fn_8009891C(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80098AE0(void *arg0) {
+    u16 flag;
+
+    flag = M2C_FIELD(arg0, s32 *, 0x134) & 0x1000;
+    return flag == 0;
+}
+
 s32 fn_80098B40(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x134) = (s32) (M2C_FIELD(arg0, s32 *, 0x134) & 0xFFFFEFFF);
     return 0;
@@ -25,6 +32,18 @@ s32 fn_80098B40(void *arg0) {
 s32 fn_80098B54(s32 arg0) {
     M2C_UNK fn_800B9C4C(s32);
     fn_800B9C4C(arg0 + 0x130);
+    return 1;
+}
+
+s32 fn_80098B7C(s32 arg0, void *arg1) {
+    M2C_UNK fn_800BB284(s32, s32, f32, f32);
+    fn_800BB284(arg0 + 0x130, 1, (f32) M2C_FIELD(arg1, s32 *, 8), (f32) M2C_FIELD(arg1, s32 *, 0xC));
+    return 1;
+}
+
+s32 fn_80098BE0(s32 arg0, void *arg1) {
+    M2C_UNK fn_800BC29C(s32, s32, s32);
+    fn_800BC29C(arg0 + 0x130, M2C_FIELD(arg0, s32 *, 0x1D0), M2C_FIELD(arg1, s32 *, 8));
     return 1;
 }
 
