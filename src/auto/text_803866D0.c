@@ -23,10 +23,6 @@ typedef struct {
     s32 b;
 } Pair_80570BD0;
 
-typedef struct Vec3Raw {
-    s32 v[3];
-} Vec3Raw;
-
 typedef struct Color4f {
     f32 r;
     f32 g;
