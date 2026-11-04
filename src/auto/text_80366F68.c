@@ -1847,9 +1847,11 @@ void fn_8037C47C(void *arg0, void *arg1) {
     }
 }
 
+#pragma dont_inline on
 void fn_8037C520(void *arg0, u8 *dst, char *src) {
     fn_8037C4C8(dst, src);
 }
+#pragma dont_inline reset
 
 void fn_8037CE98(void) {
     extern u8 lbl_80510680[16];
