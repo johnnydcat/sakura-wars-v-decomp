@@ -88,6 +88,20 @@ f32 fn_80092C14(s32 arg0) {
     return v;
 }
 
+void fn_80092CA4(f32 *arg0, f32 *arg1, s32 arg2) {
+    extern void *lbl_8056FE18;
+    u8 *p;
+
+    if (lbl_8056FE18 != NULL) {
+        p = (u8 *) lbl_8056FE18 + arg2 * 0x1C;
+        *arg0 = M2C_FIELD(p, f32 *, 0xA0);
+        *arg1 = M2C_FIELD(p, f32 *, 0xA4);
+    } else {
+        *arg1 = 0.0f;
+        *arg0 = 0.0f;
+    }
+}
+
 void fn_80092CDC(f32 *arg0, f32 *arg1, s32 arg2) {
     extern void *lbl_8056FE18;
     u8 *p;
