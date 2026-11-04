@@ -72,6 +72,20 @@ void fn_802133B4(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+s32 fn_80213EA0(void) {
+    s32 fn_80095D1C(s32);
+    s32 fn_800A3484();
+    s32 fn_800A6B18();
+    s32 fn_801D3580(s32, s32);
+    s32 temp_r30;
+    s32 temp_r31;
+
+    temp_r30 = fn_80095D1C(0x100D);
+    fn_800A6B18();
+    temp_r31 = (0, fn_800A3484() + 0x10);
+    return temp_r31 + fn_801D3580(temp_r30, 2);
+}
+
 s32 fn_802140F0(void)
 {
   s32 fn_80095D1C(s32);
