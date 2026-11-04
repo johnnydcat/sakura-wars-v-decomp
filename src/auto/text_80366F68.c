@@ -915,6 +915,7 @@ s32 fn_8036AC24(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x100) != 0;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_8036AC38(void *arg0) {
     typedef struct {
         s32 id;
