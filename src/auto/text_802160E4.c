@@ -6740,6 +6740,37 @@ void fn_80248F84(void) {
     fn_80244D70();
 }
 
+void fn_80248F88(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK OSDisableScheduler();
+    M2C_UNK OSEnableScheduler();
+    s32 fn_80353450();
+    s32 fn_803547B0();
+    M2C_UNK fn_803546C0(s32, s32);
+    M2C_UNK fn_803540A0(volatile void *);
+    extern volatile s32 lbl_80462198[];
+    s32 priority;
+    s32 *base = (s32 *) lbl_80462198;
+    M2C_UNK level;
+    s32 thread;
+
+    if (base[0x10] == 0) {
+        level = OSDisableInterrupts();
+        OSDisableScheduler();
+        base[0x1C] = 1;
+        thread = fn_80353450();
+        priority = fn_803547B0();
+        fn_803546C0(thread, base[4]);
+        base[0x1D] = priority;
+        base[0x1C] = 0;
+        OSEnableScheduler();
+        OSRestoreInterrupts(level);
+        fn_803540A0(base + 0x1E);
+    }
+    base[0x10]++;
+}
+
 void fn_80249034(void) {
     s32 fn_80353450();
     M2C_UNK fn_80354340(void *);
@@ -7799,8 +7830,10 @@ void fn_80252938(void *arg0, s32 arg1) {
 
 void fn_80252F08(void *arg0) {
     void fn_80253310(void *, s32);
+    s32 temp_r5;
 
-    fn_80253310(arg0, 0.8 * M2C_FIELD(arg0, s32 *, 0x50C));
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x50C);
+    fn_80253310(arg0, 0.8 * (f64) temp_r5);
 }
 
 void fn_80252FCC(void *arg0, s8 *arg1) {
@@ -10265,6 +10298,15 @@ void fn_802799C4(void) {
 
 s32 fn_80279A54(void) {
     return 0;
+}
+
+void fn_80279B8C(void) {
+    extern SavedState lbl_80489F58;
+    M2C_UNK memset();
+
+    memset(&lbl_80489F58.info, 0, 0x24);
+    memset(lbl_80489F58.unk28, 0, 8);
+    memset(lbl_80489F58.unk30, 0, 0x40);
 }
 
 void fn_802799C8_placeholder_unused(void);
@@ -12817,6 +12859,19 @@ u8 *fn_80287CB8(void) {
         M2C_FIELD(e, s32 *, 0) = 1;
     }
     return e;
+}
+
+static inline u8 *fn_80287E70_FindFree(void) {
+    extern s32 lbl_8048A698[];
+    s32 i;
+    u8 *e = (u8 *) lbl_8048A698 + 0xC;
+
+    for (i = 0; i < lbl_8048A698[2]; i++, e += 0x4C) {
+        if (M2C_FIELD(e, s32 *, 0) == 0) {
+            return e;
+        }
+    }
+    return NULL;
 }
 
 void fn_80287D44(s32 *arg0) {
