@@ -661,12 +661,20 @@ s32 fn_8009AE4C(void) {
 M2C_UNK fn_8009AE54(s32 arg0, Variant *arg1) {
     Variant *self = (Variant *) arg0;
     void *obj;
+    s32 count;
 
     if (self != arg1) {
         self->value.i = arg1->value.i;
         self->type = arg1->type;
         if (self->type == 2) {
-            StrRef_release(self->obj);
+            obj = self->obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
             obj = arg1->obj;
             if (obj != NULL) {
                 M2C_FIELD(obj, s32 *, 8) = M2C_FIELD(obj, s32 *, 8) + 1;
