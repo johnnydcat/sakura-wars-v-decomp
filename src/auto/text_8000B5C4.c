@@ -44,15 +44,6 @@ extern "C" void fn_80022978(void *);
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
-extern s32 lbl_805709A0;
-
-static inline s32 OrDefault_805709A0(s32 value) {
-    if (value != 0) {
-        return value;
-    }
-    return lbl_805709A0;
-}
-
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
 
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
@@ -10670,6 +10661,22 @@ void *fn_8006049C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma push
+#pragma dont_inline on
+void *fn_800604DC(void *arg0) {
+    extern u8 lbl_803E70B8[];
+
+    M2C_FIELD(arg0, u8 **, 0xE0) = lbl_803E70B8;
+    fn_80060480(arg0);
+    fn_80060480((char *) arg0 + 0x70);
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, void **, 0x48) = (char *) arg0 + 0x70;
+    M2C_FIELD(arg0, void **, 0xB4) = arg0;
+    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
+    return arg0;
+}
+#pragma pop
 
 void *fn_80060538(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
