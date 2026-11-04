@@ -18,7 +18,7 @@ typedef struct TRKMessageBuffer {
 
 typedef struct TRKBufferBody {
     /* 0x000 */ s32 isInUse;
-    /* 0x004 */ u32 length;
+    /* 0x004 */ s32 length;
     /* 0x008 */ u32 position;
     /* 0x00C */ u8 data[0x880];
 } TRKBufferBody;
@@ -2382,6 +2382,26 @@ void fn_8022E7CC(void) {
         memset(lbl_804525F0, 0, 0x1040);
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_8022ECA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
+    void fn_802371DC(void);
+    void fn_802371E0(void);
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+
+    fn_802371E4();
+    fn_802371DC();
+    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
+    M2C_FIELD(arg0, s64 *, 0x10) = arg4;
+    M2C_FIELD(arg0, s32 *, 0x18) = (arg4 + 0x7FF) / 0x800;
+    M2C_FIELD(arg0, s32 *, 0x54) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x58) = arg2;
+    M2C_FIELD(arg0, s8 *, 0x49) = 1;
+    fn_802371E0();
+    fn_802371E8();
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
