@@ -2210,8 +2210,8 @@ void *fn_800B8218(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *var_r4;
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, s32 *, 0) = 0x5250534D;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC4F8;
+    M2C_FIELD(arg0, s32 *, 0) = 0x5250534D;
     fn_800B84BC(arg0);
     temp_r3 = fn_8001787C(0x168);
     var_r4 = temp_r3;
@@ -4956,6 +4956,34 @@ void *fn_800D8670(void *arg0, void *arg1) {
     M2C_FIELD(arg1, void **, 0x38) = arg0;
     M2C_FIELD(arg1, s32 *, 0x3C) = 0;
     return arg1;
+}
+
+M2C_UNK fn_800D8848(M2C_UNK arg0) {
+    s32 fn_800A6B18(void);
+    s32 fn_800A31C0(s32, s32);
+    void fn_800A6BDC(s32, s32, void *);
+    struct {
+        s32 unk0;
+        void *unk4;
+        s32 pad8[2];
+        s32 unk10;
+        s32 pad14[3];
+    } entry;
+    s32 count;
+    s32 i;
+
+    count = fn_800A31C0(fn_800A6B18(), arg0);
+    i = 0;
+    if (count > 0) {
+        while (i < count) {
+            entry.unk4 = NULL;
+            entry.unk0 = 0;
+            entry.unk10 = 0;
+            fn_800A6BDC(arg0, i, &entry);
+            fn_800A3FE8_release(&entry.unk4);
+            i++;
+        }
+    }
 }
 
 void *fn_800D88EC(void) {
