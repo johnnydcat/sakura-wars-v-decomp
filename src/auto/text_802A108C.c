@@ -654,6 +654,20 @@ s32 fn_802A6C20(struct { u8 pad[4]; u8 unk4; u8 pad5[0x17]; u8 unk1C; } *arg0, s
     return ret;
 }
 
+s32 fn_802A6C90(struct { u8 pad[4]; u8 unk4; u8 pad5[0x17]; u8 unk1C; } *arg0) {
+    s32 fn_8029C920(void *);
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    s32 lock;
+    s32 ret;
+
+    lock = (s32) &arg0->unk4;
+    fn_803519D0(lock);
+    ret = fn_8029C920(&arg0->unk1C);
+    fn_80351AB0(lock);
+    return ret;
+}
+
 void fn_802A6CF0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8029C9F0(s32, s32);
     s32 fn_802A7B20();
