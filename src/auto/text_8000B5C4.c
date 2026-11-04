@@ -8,6 +8,8 @@ struct VTask {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16();
 };
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
@@ -1418,9 +1420,13 @@ M2C_UNK fn_800141A4(s32 arg0, s32 arg1) {
 
 M2C_UNK fn_800141C4(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80299CA0(void *, s32);
+    void *temp;
 
-    if ((void **) arg1 != NULL && *(void **) arg1 != NULL) {
-        fn_80299CA0(*(void **) arg1, arg2);
+    if (arg1 != 0) {
+        temp = *(void **) arg1;
+        if (temp != NULL) {
+            fn_80299CA0(temp, arg2);
+        }
     }
 }
 
