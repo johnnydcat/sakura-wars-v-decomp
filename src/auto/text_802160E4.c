@@ -107,6 +107,41 @@ static inline s32 inline_8025A390(void *arg0) {
     return 0;
 }
 
+s32 fn_802180C0(void *file) {
+    extern s32 lbl_80570068;
+    u8 *p;
+    u32 state;
+    s32 pending;
+    s32 pos;
+    s32 undo;
+    s32 i;
+
+    undo = 0;
+    if ((u8) (((M2C_FIELD(file, u32 *, 4) >> 22) & 7) - 1) > 1 || M2C_FIELD(file, u8 *, 0xA) != 0) {
+        lbl_80570068 = 0x28;
+        return -1;
+    }
+    state = M2C_FIELD(file, u32 *, 8) >> 29;
+    if (state == 0) {
+        return M2C_FIELD(file, s32 *, 0x18);
+    }
+    p = M2C_FIELD(file, u8 **, 0x1C);
+    pending = M2C_FIELD(file, u8 **, 0x24) - p;
+    pos = M2C_FIELD(file, s32 *, 0x34) + pending;
+    if (state >= 3) {
+        undo = state - 2;
+        pos -= undo;
+    }
+    if (((M2C_FIELD(file, u32 *, 4) >> 19) & 1) == 0) {
+        for (i = pending - undo; i != 0; i--) {
+            if (*p++ == 0xA) {
+                pos++;
+            }
+        }
+    }
+    return pos;
+}
+
 void fn_80218168(void) {
     M2C_UNK fn_802180C0();
     fn_802180C0();
@@ -4340,6 +4375,13 @@ void fn_80257C70(void) {
 
 }
 
+void fn_802581CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    u8 *p = (u8 *)arg0 + (arg1 * 0xC);
+    M2C_FIELD(p, s32 *, 0xD5C) = arg2;
+    M2C_FIELD(p, s32 *, 0xD60) = arg3;
+    M2C_FIELD(p, s32 *, 0xD64) = arg4;
+}
+
 void fn_802581E4(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xD8C) = arg1;
     M2C_FIELD(arg0, s32 *, 0xD90) = arg2;
@@ -4443,6 +4485,31 @@ void fn_8025A3C4(s32 *arg0) {
 
 s32 fn_8025B0B8(void) {
     return 0;
+}
+
+void fn_8025BE20(void) {
+    extern u16 lbl_804729F8[32];
+    int i;
+
+    lbl_804729F8[0] = 0x1106;
+    lbl_804729F8[1] = 0x1205;
+    lbl_804729F8[2] = 0x1A05;
+    lbl_804729F8[3] = 0x105;
+    lbl_804729F8[4] = 0x803;
+    lbl_804729F8[5] = 0x803;
+    lbl_804729F8[6] = 0x803;
+    lbl_804729F8[7] = 0x803;
+    lbl_804729F8[8] = 0x202;
+    lbl_804729F8[9] = 0x202;
+    lbl_804729F8[10] = 0x202;
+    lbl_804729F8[11] = 0x202;
+    lbl_804729F8[12] = 0x202;
+    lbl_804729F8[13] = 0x202;
+    lbl_804729F8[14] = 0x202;
+    lbl_804729F8[15] = 0x202;
+    for (i = 16; i < 32; i++) {
+        lbl_804729F8[i] = 0xA01;
+    }
 }
 
 void fn_8025DE08(void) {
