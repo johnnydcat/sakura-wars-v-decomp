@@ -257,14 +257,14 @@ extern "C" void *fn_8000CDFC(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma cplusplus reset
 
-void fn_8000D204(void *arg0, s32 arg1) {
+void fn_8000D204(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x38) = 1;
     M2C_FIELD(arg0, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s32 *, 4) | 0x80000000) & 0xDFFFFFFF);
     M2C_FIELD(arg0, s32 *, 0x44) = arg1;
 }
 
-#pragma cplusplus reset
 void fn_8000D2C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
@@ -2100,6 +2100,20 @@ void fn_80016564(void *arg0) {
         }
         M2C_FIELD(arg0, s32 *, 0x70) = (s32) (temp_r4 - 1);
     }
+}
+
+s32 fn_800165BC(void *arg0) {
+    s32 temp_r5;
+    s32 temp_r4;
+
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x3C);
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x74) + M2C_FIELD(arg0, s32 *, 0x70) * 0x17;
+    if (temp_r5 != 0 && temp_r4 <= M2C_FIELD(arg0, s32 *, 0x40)) {
+        if (M2C_FIELD(temp_r5 + temp_r4 * 0x1C, s32 *, 0x8) != 0) {
+            return M2C_FIELD(temp_r5 + temp_r4 * 0x1C, s32 *, 0);
+        }
+    }
+    return -1;
 }
 
 void fn_800169C8(void *arg0) {
