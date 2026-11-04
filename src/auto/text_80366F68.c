@@ -1335,6 +1335,16 @@ void fn_80373044(f64 arg0) {
     fn_8039C9B0();
 }
 
+void fn_8037307C(s32 arg0) {
+    M2C_UNK fn_8039CC5C(s32, void *);
+    M2C_UNK fn_8039C9B0();
+    extern u8 lbl_8050D8F8[720];
+
+    M2C_FIELD(lbl_8050D8F8, s32 *, 0x1C) = arg0;
+    fn_8039CC5C(arg0 != 0, lbl_8050D8F8);
+    fn_8039C9B0();
+}
+
 void fn_803730B8(s32 arg0) {
     extern u8 lbl_8050D8F8[720];
 
