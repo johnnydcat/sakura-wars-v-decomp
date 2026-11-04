@@ -3818,6 +3818,16 @@ void fn_800222A0(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+s32 fn_8002246C(s32 arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0) & 0x40000000) {
+        return 0;
+    }
+    if (arg1 < 8) {
+        return M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC) + (arg1 * 4), s32 *, 4);
+    }
+    return *M2C_FIELD(arg0, s32 **, 0xC);
+}
+
 s32 fn_80022944(s32 arg0) {
     extern s32 lbl_8056FDB8;
 
