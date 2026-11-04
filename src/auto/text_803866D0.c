@@ -101,10 +101,10 @@ static inline void fn_803926BC_set(void *arg0, const void *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    a = M2C_FIELD(arg1, f32 *, 0);
-    b = M2C_FIELD(arg1, f32 *, 4);
-    c = M2C_FIELD(arg1, f32 *, 8);
     d = M2C_FIELD(arg1, f32 *, 0xC);
+    c = M2C_FIELD(arg1, f32 *, 8);
+    b = M2C_FIELD(arg1, f32 *, 4);
+    a = M2C_FIELD(arg1, f32 *, 0);
     M2C_FIELD(arg0, f32 *, 0xC4) = a;
     M2C_FIELD(arg0, f32 *, 0xC8) = b;
     M2C_FIELD(arg0, f32 *, 0xCC) = c;
