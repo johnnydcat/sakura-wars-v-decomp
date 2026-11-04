@@ -90,6 +90,37 @@ void fn_80153E1C(void *arg0) {
     }
 }
 
+extern const f32 lbl_80572F98;
+extern const f32 lbl_80572FB4;
+void fn_80154EF4(void *arg0) {
+    s32 i;
+    s32 type;
+
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+        switch (i) {
+        case 0:
+        case 1:
+            type = 0x28;
+            break;
+        case 2:
+        case 3:
+            type = 0x2A;
+            break;
+        case 4:
+            type = 0x2B;
+            break;
+        default:
+            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], f32 *, 0x1F0) = lbl_80572FB4;
+            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], f32 *, 0x1F4) = lbl_80572F98;
+            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], s32 *, 0x13C) |= 0x20;
+            type = 0x29 - ((i - 5) % 6 == 0);
+            break;
+        }
+        M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], s32 *, 0xE8) = type;
+        M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], s32 *, 0xF0) |= 0x1000;
+    }
+}
+
 void fn_80155084(void *arg0) {
     M2C_UNK fn_80164FE4(M2C_UNK, M2C_UNK);
     s32 off;
@@ -106,9 +137,9 @@ void fn_80155084(void *arg0) {
     }
 }
 
-void fn_801550F4(s32 arg0) {
-    M2C_UNK fn_80153940(s32);
-    fn_80153940(arg0 - 0x34);
+void fn_801550F4(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80153940(s32, s32);
+    fn_80153940(arg0 - 0x34, arg1);
 }
 
 void *fn_801550FC(void *arg0, s32 arg1, s32 arg2) {
