@@ -3802,8 +3802,6 @@ s32 fn_800D8640(void *arg0, s32 arg1) {
     return -1;
 }
 
-#pragma push
-#pragma opt_common_subs off
 void *fn_800D8670(void *arg0, void *arg1) {
     void *fn_800D85C8(void *, s32);
 
