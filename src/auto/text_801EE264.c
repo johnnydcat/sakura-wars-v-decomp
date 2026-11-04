@@ -986,6 +986,30 @@ void fn_801F552C(s32 arg0) {
     fn_801F53B0(arg0, 1);
 }
 
+void fn_801F5FDC(void *arg0) {
+    extern void *lbl_8043B948[4];
+    extern const f32 lbl_80574488;
+    extern const f32 lbl_8057448C;
+    extern const f32 lbl_805744B8;
+    extern const f32 lbl_805744EC;
+
+    if (M2C_FIELD(arg0, f32 *, 0xCC) > lbl_80574488) {
+        if (fn_801F4FE8(arg0, 4) == 0) {
+            M2C_FIELD(arg0, f32 *, 0xCC) -= lbl_8057448C;
+        }
+    } else if (M2C_FIELD(lbl_8043B948[0], u64 *, 0x48) & 0x200020) {
+        if (fn_801F4FE8(arg0, 8) == 0) {
+            M2C_FIELD(arg0, f32 *, 0xCC) = lbl_805744EC;
+        }
+        fn_801F4F70(arg0, 8, 1);
+    } else {
+        if (fn_801F4FE8(arg0, 8) != 0) {
+            M2C_FIELD(arg0, f32 *, 0xCC) = lbl_805744B8;
+        }
+        fn_801F4F70(arg0, 8, 0);
+    }
+}
+
 void fn_801F60A8(void *arg0, f32 *arg1, f32 *arg2) {
     typedef struct {
         f32 v[4];
