@@ -5526,6 +5526,26 @@ void fn_801AC8B8(s32 arg0, s32 arg1) {
     fn_801AB88C((void *) (arg0 - 0x34), arg1);
 }
 
+void fn_801ACACC(void *arg0) {
+    M2C_UNK fn_801ACE48(void *);
+    extern void *lbl_8056FFC8;
+    extern f32 lbl_80573600;
+    f32 v;
+    void *p;
+
+    if (M2C_FIELD(arg0, s32 *, 0x4CC) == 1) {
+        fn_801ACE48(arg0);
+    }
+    M2C_FIELD(arg0, s32 *, 0x4D8) = 0;
+    p = lbl_8056FFC8;
+    if ((M2C_FIELD(M2C_FIELD(p, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+        v = lbl_80573600;
+    } else {
+        v = M2C_FIELD(p, f32 *, 0x50);
+    }
+    M2C_FIELD(arg0, f32 *, 0x4D0) = M2C_FIELD(arg0, f32 *, 0x4D0) + v;
+}
+
 void fn_801ACB40(void) {
 
 }
