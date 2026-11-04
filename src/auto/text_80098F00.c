@@ -83,6 +83,16 @@ s32 fn_80099BC4(s32 arg0, s32 arg1) {
     fn_8037EEDC(arg1, 0, 0x24);
 }
 
+s32 fn_80099D4C(void **arg0) {
+    void *p;
+
+    p = *arg0;
+    while (M2C_FIELD(p, s32 *, 0x20) != 0) {
+        p = (u8 *)p + M2C_FIELD(p, s32 *, 0x20);
+    }
+    return (s32)p;
+}
+
 void fn_80099D68(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
