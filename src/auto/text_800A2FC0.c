@@ -61,6 +61,7 @@ struct VEntry {
 extern "C" void fn_800C3308(s32, s32);
 extern "C" M2C_UNK fn_80093D04(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
+extern "C" M2C_UNK fn_8001B480(s32, s32, s32, s32);
 #pragma cplusplus reset
 
 
@@ -1365,6 +1366,19 @@ void fn_800AA680(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_r3 = fn_800AA4B4(arg0, arg2, arg3);
     if (temp_r3 != 0) {
         fn_8039E270(arg1, temp_r3);
+    }
+}
+
+void fn_800AA6C8(void *arg0) {
+    M2C_UNK fn_8039E270();
+    u32 i;
+    s32 offset;
+
+    fn_8039E270((u8 *) arg0 + 0x20);
+    offset = 0;
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
+        M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x18) + offset, s32 *, 0x6C) |= 8;
+        offset += 0x80;
     }
 }
 
@@ -4556,6 +4570,31 @@ s32 fn_800C5DE0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800C5FAC(void *arg0);
+extern "C" void fn_800C5F60(void *arg0);
+extern "C" M2C_UNK fn_800C3548(void *);
+extern "C" M2C_UNK fn_800C7DA8(void *arg0);
+extern "C" M2C_UNK fn_80379D08(const char *, ...);
+extern "C" const char lbl_803B9A80[];
+extern "C" void fn_800C5EA0(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x4C) = -1;
+    M2C_FIELD(arg0, s32 *, 0x48) = -1;
+    fn_800C5FAC(arg0);
+    if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
+        fn_800C5F60(arg0);
+        delete M2C_FIELD(arg0, DelObj10 **, 0x14);
+        M2C_FIELD(arg0, void **, 0x14) = NULL;
+        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & ~0x20000000 & ~2;
+    }
+    fn_800C3548(M2C_FIELD(arg0, void **, 0x7C));
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x7C), void **, 0x24) = NULL;
+    fn_800C7DA8(arg0);
+    M2C_FIELD(arg0, s32 *, 4) &= ~4;
+    fn_80379D08(lbl_803B9A80 + 0x8D);
+}
+#pragma cplusplus reset
 
 void fn_800C5F60(void *arg0) {
     M2C_UNK fn_800C5FAC();
