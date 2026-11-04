@@ -24,6 +24,12 @@ void fn_803B1DF0(VStream *, void *);
 void fn_803B1E60(VStream *, void *);
 }
 #pragma cplusplus off
+typedef struct {
+    u8 pad[0x14];
+    u32 count;
+    s32 items[1];
+} ItemList;
+
 #pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
