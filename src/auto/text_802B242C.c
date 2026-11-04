@@ -135,14 +135,14 @@ s32 fn_802B28E0(void *arg0, void *arg1, u32 arg2) {
 s32 fn_802B2920(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
     s32 fn_80304210(void *, void *, u32, u32, void *, s32);
     void fn_802B2430();
-    u32 offset;
     u32 size;
+    u32 offset;
 
-    offset = M2C_FIELD(arg0, u32 *, 0x18);
-    size = M2C_FIELD(arg0, u32 *, 0x14);
     M2C_FIELD(arg0, s32 *, 0xC) = arg3;
     M2C_FIELD(arg0, s32 *, 0x10) = arg4;
     M2C_FIELD(arg0, u8 *, 0x6C) = 1;
+    offset = M2C_FIELD(arg0, u32 *, 0x18);
+    size = M2C_FIELD(arg0, u32 *, 0x14);
     if (((offset + arg2 + 0x1F) & ~0x1F) > ((size + 0x1F) & ~0x1F)) {
         arg2 = ((size - offset) + 0x1F) & ~0x1F;
     }
