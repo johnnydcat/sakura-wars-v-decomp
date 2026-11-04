@@ -12351,12 +12351,14 @@ M2C_UNK fn_8005D16C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern u8 lbl_803E6E38[];
     u32 raw;
     s32 type;
+    f32 zero;
 
     fn_80022978(arg0);
+    zero = lbl_80571630;
     M2C_FIELD(arg0, void **, 4) = lbl_803E6E38;
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80571630;
-    M2C_FIELD(arg0, f32 *, 0x34) = lbl_80571630;
-    M2C_FIELD(arg0, f32 *, 0x30) = lbl_80571630;
+    M2C_FIELD(arg0, f32 *, 0x38) = zero;
+    M2C_FIELD(arg0, f32 *, 0x34) = zero;
+    M2C_FIELD(arg0, f32 *, 0x30) = zero;
     M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80571634;
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x1C);
     type = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
