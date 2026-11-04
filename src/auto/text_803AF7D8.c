@@ -450,8 +450,8 @@ s32 fn_803B1814(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     s32 fn_803B1D98(void *, void *);
     extern u8 lbl_803DBFA8[];
-    void *next;
     void *p;
+    void *next;
 
     p = M2C_FIELD(arg0, void **, 8);
     while (p != NULL) {
