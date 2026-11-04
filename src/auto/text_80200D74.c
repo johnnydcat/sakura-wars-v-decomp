@@ -290,21 +290,22 @@ void *fn_80201D34(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void fn_80201F28(void *arg0) {
-    extern const u16 lbl_80574830[];
+    M2C_UNK fn_80094348(s32, s32);
+    s32 fn_80095D1C(s32);
+    extern const u16 lbl_80574830[4];
     u32 i;
-    const u16 *p;
 
     switch (M2C_FIELD(arg0, s32 *, 0x40)) {
     case 0:
-        for (i = 0, p = lbl_80574830; i < 2; i++, p++) {
-            fn_80094348(fn_80095D1C(*p), 1);
+        for (i = 0; i < 2; i++) {
+            fn_80094348(fn_80095D1C(lbl_80574830[i]), 1);
         }
         M2C_FIELD(arg0, s32 *, 0x40) += 1;
         break;
     case 1:
-        for (i = 0, p = lbl_80574830; i < 2; i++, p++) {
-            if (M2C_FIELD(fn_80095D1C(*p), s32 *, 4) & 0x80000000) {
-                return;
+        for (i = 0; i < 2; i++) {
+            if (M2C_FIELD(fn_80095D1C(lbl_80574830[i]), s32 *, 4) & 0x80000000) {
+                break;
             }
         }
         M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF) | 0x20000000;
