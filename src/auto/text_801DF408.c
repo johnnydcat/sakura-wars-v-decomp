@@ -1,6 +1,24 @@
 /* Functions from 0x801DF408 to 0x801E0300, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VChild {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void destroy();
+};
+#pragma cplusplus off
+
 #pragma dont_inline on
 #pragma dont_inline on
 M2C_UNK fn_801DF4EC(void *arg0) {
@@ -13,22 +31,30 @@ M2C_UNK fn_801DF4EC(void *arg0) {
 }
 #pragma dont_inline reset
 
+#pragma dont_inline on
 M2C_UNK fn_801DF508(void *arg0) {
     void fn_801DF810(s32);
     M2C_UNK fn_800121FC(void *);
     void *temp_r0;
+    void *fn;
 
     temp_r0 = M2C_FIELD(arg0, void **, 0x94);
     if (temp_r0 != NULL) {
-        M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x10), void (**)(void *), 0x34)(temp_r0);
+        fn = M2C_FIELD(temp_r0, void **, 0x10);
+        fn = M2C_FIELD(fn, void **, 0x34);
+        ((void (*)(void *))fn)(temp_r0);
         M2C_FIELD(arg0, void **, 0x94) = NULL;
     }
     if (M2C_FIELD(arg0, void **, 0xA0) != NULL) {
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xA0), void **, 0x10), void (**)(void *), 0x34)(M2C_FIELD(arg0, void **, 0xA0));
+        fn = M2C_FIELD(M2C_FIELD(arg0, void **, 0xA0), void **, 0x10);
+        fn = M2C_FIELD(fn, void **, 0x34);
+        ((void (*)(void *))fn)(M2C_FIELD(arg0, void **, 0xA0));
         M2C_FIELD(arg0, void **, 0xA0) = NULL;
     }
     if (M2C_FIELD(arg0, void **, 0xA4) != NULL) {
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), void **, 0x10), void (**)(void *), 0x34)(M2C_FIELD(arg0, void **, 0xA4));
+        fn = M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), void **, 0x10);
+        fn = M2C_FIELD(fn, void **, 0x34);
+        ((void (*)(void *))fn)(M2C_FIELD(arg0, void **, 0xA4));
         M2C_FIELD(arg0, void **, 0xA4) = NULL;
     }
     fn_801DF810((s32)arg0);
