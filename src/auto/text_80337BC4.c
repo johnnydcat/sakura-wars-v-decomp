@@ -1244,28 +1244,27 @@ void fn_80341680(void) {
 
 s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80341B00(void *, void *, u32, u32, s32);
-    u8 *list;
+    struct {
+        u8 pad[0x12];
+        u16 rsv : 15;
+        u16 mode : 1;
+    } *list;
     u8 *blk;
     u8 *found;
     u32 best;
     u32 addr;
-    u32 mask;
-    u32 size;
-    u32 data;
     s32 firstFit;
 
-    list = (u8 *) arg0 + 0x3C;
-    mask = ~(arg2 - 1);
+    list = (void *) ((u8 *) arg0 + 0x3C);
     found = NULL;
     best = -1;
     addr = 0;
-    firstFit = (M2C_FIELD(list, u16 *, 0x12) & 1) == 0;
+    firstFit = list->mode == 0;
     for (blk = M2C_FIELD(list, u8 **, 4); blk != NULL; blk = M2C_FIELD(blk, u8 **, 8)) {
-        u32 candidate;
+        u32 size = M2C_FIELD(blk, u32 *, 4);
+        u32 data = (u32) (blk + 0x10);
+        u32 candidate = (size + data - arg1) & ~(arg2 - 1);
 
-        size = M2C_FIELD(blk, u32 *, 4);
-        data = (u32) (blk + 0x10);
-        candidate = mask & (size + data - arg1);
         if ((s32) (candidate - data) >= 0 && best > size) {
             found = blk;
             best = size;
@@ -2203,10 +2202,7 @@ s32 nandIsInitialized(void) {
 }
 
 static inline s32 nandIsRelativePath(const char *path) {
-    if (*path == '/') {
-        return 0;
-    }
-    return 1;
+    return (*path == '/') ? 0 : 1;
 }
 
 void nandGenerateAbsPath(char *absPath, const char *path) {
@@ -2214,26 +2210,20 @@ void nandGenerateAbsPath(char *absPath, const char *path) {
     u32 strlen(const char *);
     char *strcpy(char *, const char *);
     void nandConvertPath(char *, const char *, const char *);
-    s32 relative;
     s32 len;
 
     if (strlen(path) == 0) {
         strcpy(absPath, "");
         return;
     }
-    if (*path == '/') {
-        relative = 0;
-    } else {
-        relative = 1;
-    }
-    if (relative != 0) {
+    if (nandIsRelativePath(path)) {
         nandConvertPath(absPath, s_currentDir_80427780, path);
         return;
     }
     strcpy(absPath, path);
     len = strlen(absPath);
-    if (len != 0 && absPath[len - 1] == '/' && len - 1 != 0) {
-        absPath[len - 1] = 0;
+    if (len != 0 && *(len + absPath - 1) == '/' && len - 1 != 0) {
+        *(len + absPath - 1) = 0;
     }
 }
 
