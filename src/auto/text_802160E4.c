@@ -5436,9 +5436,11 @@ s32 fn_802708F4(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
 
 s32 fn_80270924(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_80280C78(void *, M2C_UNK, M2C_UNK, s32 *, M2C_UNK);
-    s32 result = 0;
-    u8 *entry = (u8 *) arg0 + arg1 * 0x74;
+    u8 *entry;
+    s32 result;
 
+    result = 0;
+    entry = (u8 *) arg0 + arg1 * 0x74;
     if (M2C_FIELD(entry, s32 *, 0x13BC) == 0) {
         result = fn_80280C78(arg0, M2C_FIELD(entry, s32 *, 0x1404), 0xC, (s32 *) arg2, arg3);
     }
