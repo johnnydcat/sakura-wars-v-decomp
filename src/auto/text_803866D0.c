@@ -3692,9 +3692,12 @@ void fn_8039BA50(s32 arg0, s8 *arg1) {
     void fn_8039EBFC();
     void fn_803A0C68();
     void fn_803A1010();
-    s32 offset;
-    u32 index;
+    struct Pair {
+        u8 a[0x10];
+        u8 b[0x10];
+    };
     s8 *base = (s8 *)lbl_8056E020;
+    u32 index;
 
     if (arg0 == 2) {
         fn_803A0C68(base + 0xE8, arg1 + 0x30);
@@ -3703,9 +3706,8 @@ void fn_8039BA50(s32 arg0, s8 *arg1) {
     } else {
         index = arg0 - 4;
         if (index <= 2) {
-            offset = index << 5;
-            fn_803A1010(base + offset + 0x108, arg1);
-            fn_803A0C68(base + offset + 0x118, arg1 + 0x30);
+            fn_803A1010(((struct Pair *)(base + 0x108))[index].a, arg1);
+            fn_803A0C68(((struct Pair *)(base + 0x108))[index].b, arg1 + 0x30);
         } else {
             fn_8039EBFC(base + (arg0 - 7) * 0x50 + 0x168, arg1, 0x50);
         }
