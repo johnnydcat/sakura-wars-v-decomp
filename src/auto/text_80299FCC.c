@@ -15,8 +15,9 @@ static inline void initListNode(void *node) {
         M2C_FIELD(node, s32 *, 0xC) = 0;
         M2C_FIELD(node, s32 *, 0x10) = 0;
         M2C_FIELD(node, s32 *, 8) = 0;
-        M2C_FIELD(node, void **, 0xC) = (u8 *) node + 0xC;
-        M2C_FIELD(node, void **, 0x10) = (u8 *) node + 0xC;
+        head = (u8 *) node + 0xC;
+        M2C_FIELD(node, void **, 0xC) = head;
+        M2C_FIELD(node, void **, 0x10) = head;
     }
 }
 
