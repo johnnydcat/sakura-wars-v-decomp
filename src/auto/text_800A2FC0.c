@@ -3734,7 +3734,7 @@ extern "C" void fn_800D3BC8(void *arg0, s32 arg1) {
 
 void fn_800D3DE4(s32 arg0, s32 arg1) {
     void fn_800D3D50(s32, u32, s32);
-    M2C_UNK fn_800D3D7C(s32, s32);
+    void fn_800D3D7C(s32, s32);
     u32 var_r31;
 
     var_r31 = 0U;
