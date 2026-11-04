@@ -1704,14 +1704,14 @@ void fn_80240C0C(void) {
 
 }
 
-void fn_80240C10(void) {
+void fn_80240C10(void *arg0) {
     M2C_UNK fn_80244D08();
-    fn_80244D08();
+    fn_80244D08(arg0);
 }
 
-void fn_80240C14(void) {
+void fn_80240C14(void *arg0) {
     M2C_UNK fn_80244D70();
-    fn_80244D70();
+    fn_80244D70(arg0);
 }
 
 void fn_80240CA0(void) {
