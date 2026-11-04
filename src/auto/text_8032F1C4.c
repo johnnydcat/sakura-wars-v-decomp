@@ -218,6 +218,14 @@ f32 fn_80330690(void *arg0) {
 extern "C" f32 fn_80330770(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x24) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
 }
+
+#pragma sdata2_threshold 0
+#pragma cplusplus on
+extern "C" f32 fn_803307E0(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot2();
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_803308C0(void *arg0) {
@@ -534,16 +542,17 @@ void fn_803318A0(void *arg0, s8 arg1) {
 
 #pragma cplusplus on
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
-    struct {
+    struct S {
         u16 a;
         s8 b;
     } s;
+    struct S *p = &s;
     u32 v;
 
     v = arg0->slot17();
     s.a = v >> 16;
     s.b = v >> 8;
-    return s.b;
+    return p->b;
 }
 #pragma cplusplus reset
 
