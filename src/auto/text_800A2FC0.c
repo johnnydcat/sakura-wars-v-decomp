@@ -3736,6 +3736,47 @@ void fn_800BBADC(void *arg0, f32 farg0) {
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x18)), f32 *, 8) = farg0;
 }
 
+s32 fn_800BBBC0(void *arg0, u8 **arg1) {
+    u8 *p;
+    s32 result;
+    u32 digit;
+    u8 c;
+
+    result = 0;
+    p = *arg1;
+    while (1) {
+        c = *p;
+        digit = c - 0x30;
+        if (digit <= 9) {
+        } else if ((u32) (c - 0x61) <= 5) {
+            digit = c - 0x57;
+        } else if ((u32) (c - 0x41) <= 5) {
+            digit = c - 0x37;
+        } else {
+            break;
+        }
+        result = digit + (result << 4);
+        p++;
+    }
+    *arg1 = p;
+    return result;
+}
+
+s32 fn_800BBC18(void *arg0, u8 **arg1, f32 *arg2) {
+    f32 fn_800BBAF8(void *, u8 **);
+    u8 *sp8;
+    u8 *var_r3;
+
+    sp8 = *arg1;
+    *arg2 = fn_800BBAF8(arg0, &sp8);
+    var_r3 = sp8;
+    if ((s32) *var_r3 == 0x3A) {
+        var_r3 += 1;
+    }
+    *arg1 = var_r3;
+    return 1;
+}
+
 s32 fn_800BBC7C(void *arg0, u8 **arg1, s32 *arg2) {
     s32 fn_800BBBC0(void *, u8 **);
     u8 *sp8;
