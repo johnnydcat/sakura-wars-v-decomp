@@ -2758,6 +2758,17 @@ void fn_8035FA70(void) {
 
 }
 
+f32 fn_8035FA74(void *arg0) {
+    extern f32 lbl_80575628;
+    f32 temp_f1;
+
+    temp_f1 = lbl_80575628;
+    if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
+        temp_f1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), f32 *, 8);
+    }
+    return temp_f1;
+}
+
 s32 fn_8035FB34(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x44) != 0) {
         return *M2C_FIELD(arg0, s32 **, 0x3C) & 0xF;
