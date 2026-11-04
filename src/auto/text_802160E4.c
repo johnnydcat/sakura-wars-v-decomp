@@ -745,11 +745,11 @@ s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
 
 u8 *fn_8021C6BC(u8 *str, u8 *pat) {
     u8 *s1 = str - 1;
+    u32 c1;
     u32 c2;
     u32 first;
     u8 *s2;
     u8 *p2;
-    u32 c1;
 
     if (pat == NULL || (first = *pat) == 0) {
         return str;
