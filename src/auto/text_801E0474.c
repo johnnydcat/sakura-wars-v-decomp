@@ -690,24 +690,24 @@ s32 fn_801E69F4(s32 arg0) {
     return 0;
 }
 
-s32 fn_801E6A28(void *arg0, s32 arg1) {
-    s32 temp;
+void *fn_801E6A28(void *arg0, s32 arg1) {
+    void *temp;
 
     if (arg1 != 0) {
-        temp = M2C_FIELD(arg0, s32 *, 0x98);
-        if (temp != 0) {
+        temp = M2C_FIELD(arg0, void **, 0x98);
+        if (temp != NULL) {
             return temp;
         }
     }
-    temp = M2C_FIELD(arg0, s32 *, 0x9C);
-    if (temp != 0) {
+    temp = M2C_FIELD(arg0, void **, 0x9C);
+    if (temp != NULL) {
         return temp;
     }
-    temp = M2C_FIELD(arg0, s32 *, 0x98);
-    if (temp != 0) {
+    temp = M2C_FIELD(arg0, void **, 0x98);
+    if (temp != NULL) {
         return temp;
     }
-    return 0;
+    return NULL;
 }
 
 s32 fn_801E6A6C(s32 arg0) {
