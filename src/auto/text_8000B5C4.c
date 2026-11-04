@@ -15579,6 +15579,19 @@ void *fn_8006343C(void *arg0, u32 arg1) {
     }
     return arg0;
 }
+
+void fn_800639E0(void *arg0) {
+    M2C_UNK fn_800635A4(u32, f32, f32, f32, f32);
+    M2C_UNK fn_80360EA0();
+    void *temp_r5;
+
+    if (M2C_FIELD(arg0, s32 *, 0x34) == 0) {
+        temp_r5 = M2C_FIELD(arg0, void **, 0x38);
+        fn_800635A4(0xA0000000, (f32) M2C_FIELD(temp_r5, s32 *, 0x10), (f32) M2C_FIELD(temp_r5, s32 *, 0x14), (f32) M2C_FIELD(temp_r5, s32 *, 0x20), (f32) M2C_FIELD(temp_r5, s32 *, 0x24));
+        fn_80360EA0();
+    }
+}
+
 #pragma pop
 
 #pragma cplusplus on
