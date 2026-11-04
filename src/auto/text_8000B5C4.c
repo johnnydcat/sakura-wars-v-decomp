@@ -77,6 +77,10 @@ struct DelObj4 {
     u8 pad[4];
     virtual ~DelObj4();
 };
+struct VSlot4 {
+    u8 pad[4];
+    virtual void v00(s32);
+};
 struct DelObj10 {
     u8 pad[0x10];
     virtual ~DelObj10();
