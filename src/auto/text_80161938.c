@@ -9,6 +9,14 @@ struct DelObj10 : DelBase10 { virtual ~DelObj10(); };
 extern "C" M2C_UNK fn_8000ED4C(const char *, ...);
 extern "C" M2C_UNK fn_8001FB40(void *, void *, s32);
 extern "C" s32 fn_800AF6DC(void *, void *, s32);
+extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
+extern "C" void fn_80166118(s32);
+struct VChild : DelBase10 {
+    virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
+    virtual void slot4(); virtual void slot5(); virtual void slot6(); virtual void slot7();
+    virtual void slot8(); virtual void slot9(); virtual void slot10();
+    virtual void destroy();
+};
 #pragma cplusplus reset
 
 typedef struct { s32 f0; s32 f4; s32 count; } Ref77540;
