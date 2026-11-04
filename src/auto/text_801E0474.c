@@ -86,8 +86,11 @@ void fn_801E124C(void *arg0) {
 
 #pragma dont_inline on
 void fn_801E1258(void *arg0, s32 arg1) {
+    u32 inactive;
+
     if (fn_801E0EEC(arg0) != 0) {
-        if ((M2C_FIELD(arg0, s32 *, 0xB4) == 0) == 1) {
+        inactive = M2C_FIELD(arg0, s32 *, 0xB4) == 0;
+        if (inactive == 1) {
             return;
         }
         switch (arg1) {
@@ -393,11 +396,16 @@ s32 fn_801E42BC(s32 *arg0, void *arg1) {
     extern const f32 lbl_805741E0;
     s32 out[4];
     f32 ray[8];
-    f32 x;
-    f32 y;
-    f32 z;
     void *hit;
+    f32 height;
+    f32 w;
+    f32 y;
+    f32 x;
+    f32 low;
+    f32 z;
 
+    height = lbl_805741E0;
+    w = lbl_805741DC;
     out[0] = 0;
     out[1] = 0;
     out[2] = 0;
@@ -405,14 +413,16 @@ s32 fn_801E42BC(s32 *arg0, void *arg1) {
     y = M2C_FIELD(arg1, f32 *, 4);
     z = M2C_FIELD(arg1, f32 *, 8);
     x = M2C_FIELD(arg1, f32 *, 0);
+    low = y - height;
+    height = height + y;
     ray[0] = x;
-    ray[1] = y - lbl_805741E0;
+    ray[1] = low;
     ray[2] = z;
-    ray[3] = lbl_805741DC;
+    ray[3] = w;
     ray[4] = x;
-    ray[5] = lbl_805741E0 + y;
+    ray[5] = height;
     ray[6] = z;
-    ray[7] = lbl_805741DC;
+    ray[7] = w;
     hit = fn_8035F1AC(*arg0, 0, ray, out);
     if (hit != NULL) {
         M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(hit, f32 *, 4);
@@ -651,6 +661,26 @@ s32 fn_801E69F4(s32 arg0) {
     return 0;
 }
 
+s32 fn_801E6A28(void *arg0, s32 arg1) {
+    s32 temp;
+
+    if (arg1 != 0) {
+        temp = M2C_FIELD(arg0, s32 *, 0x98);
+        if (temp != 0) {
+            return temp;
+        }
+    }
+    temp = M2C_FIELD(arg0, s32 *, 0x9C);
+    if (temp != 0) {
+        return temp;
+    }
+    temp = M2C_FIELD(arg0, s32 *, 0x98);
+    if (temp != 0) {
+        return temp;
+    }
+    return 0;
+}
+
 s32 fn_801E6A6C(s32 arg0) {
     return arg0 + 0x45C;
 }
@@ -832,6 +862,7 @@ void fn_801E9698(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x520) = arg1;
 }
 
+#pragma dont_inline on
 s32 fn_801E96A0(void *arg0) {
     s32 fn_801E2A00(void *);
     void *p;
