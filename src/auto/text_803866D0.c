@@ -1656,6 +1656,27 @@ void fn_80395004(s32 *arg0) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_80395050(f32 *arg0, f32 *arg1) {
+    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    f32 z;
+    f64 clamped;
+
+    fn_8039E5C8(arg0, lbl_80570B74, arg1);
+    if (lbl_805759B0 == arg0[2] || lbl_805759C8 == arg0[2] || lbl_805759CC == arg0[2] || lbl_805759D0 == arg0[2]) {
+        arg0[2] = lbl_8056FBC0;
+        return;
+    }
+    arg0[2] = arg0[2] + lbl_80570B84;
+    z = arg0[2];
+    clamped = lbl_8056FBB0 >= z ? z : lbl_8056FBB0;
+    arg0[2] = clamped;
+    arg0[2] = lbl_80570B88 + (f32)clamped;
+    arg0[2] = arg0[2] * lbl_8056FBB4;
+}
+#pragma pop
+
 void fn_8039544C(void *arg0, f32 *arg1, u32 arg2) {
     f32 v[3];
     u32 i;
@@ -5321,9 +5342,12 @@ f32 fn_803A57D8(s32 arg0) {
     return u.f;
 }
 
+#pragma push
+#pragma auto_inline off
 u8 fn_803A57EC(u32 arg0) {
     return (u8) (arg0 >> 0x10U);
 }
+#pragma pop
 
 void fn_803A57F4(void *arg0) {
     extern const f32 lbl_80575C20;
