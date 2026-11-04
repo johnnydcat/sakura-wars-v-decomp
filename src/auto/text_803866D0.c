@@ -8109,7 +8109,7 @@ s32 fn_803ADB7C(s32 *arg0, s32 arg1) {
     }
 }
 
-void fn_803ADC1C(u8 **arg0, void *arg1, ADC1C_TYPE type, u8 *value) {
+void fn_803ADC1C(u8 **arg0, void *arg1, s32 type, u8 *value) {
     void *fn_803ADFC8(void *, u32);
     s32 *out = arg1;
 
