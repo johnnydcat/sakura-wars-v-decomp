@@ -5356,6 +5356,17 @@ void fn_80382370(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA8) = 0;
 }
 
+void fn_8038239C(void *arg0) {
+    s32 fn_803827B0(void *);
+    void fn_80382880(void *);
+    void fn_80382550(void *);
+
+    if (fn_803827B0(arg0) == 0) {
+        fn_80382880(arg0);
+    }
+    fn_80382550(arg0);
+}
+
 void fn_80382550(void *arg0) {
 
 }
