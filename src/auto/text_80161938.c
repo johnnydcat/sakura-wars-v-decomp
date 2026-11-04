@@ -400,11 +400,17 @@ void fn_801666F4(void) {
     extern const f32 lbl_80573178;
     extern const f32 lbl_80573184;
     void *sub;
+    f32 b;
+    f32 a;
 
     if (Mgr_getSub() != NULL) {
         sub = Mgr_getSub();
-        Ramp_set((u8 *) sub + 0x78, M2C_FIELD(sub, f32 *, 0xA8), M2C_FIELD(sub, f32 *, 0xB0), lbl_80573178, lbl_80573184);
-        Ramp_set((u8 *) sub + 0x90, M2C_FIELD(sub, f32 *, 0xAC), M2C_FIELD(sub, f32 *, 0xB4), lbl_80573178, lbl_80573184);
+        a = M2C_FIELD(sub, f32 *, 0xA8);
+        b = M2C_FIELD(sub, f32 *, 0xB0);
+        Ramp_set((u8 *) sub + 0x78, a, b, lbl_80573178, lbl_80573184);
+        a = M2C_FIELD(sub, f32 *, 0xAC);
+        b = M2C_FIELD(sub, f32 *, 0xB4);
+        Ramp_set((u8 *) sub + 0x90, a, b, lbl_80573178, lbl_80573184);
     }
 }
 
@@ -805,13 +811,13 @@ extern "C" void fn_8016F290(void *arg0) {
 
 #pragma cplusplus reset
 
-extern "C" M2C_UNK fn_8016FDC8();
+extern "C" M2C_UNK fn_8016FDC8(void *);
 extern "C" void fn_8016F310(void *arg0) {
     s32 flags = M2C_FIELD(arg0, s32 *, 4);
 
     if (flags & 0x20000000) {
         if (!(flags & 1)) {
-            fn_8016FDC8();
+            fn_8016FDC8(arg0);
         }
     }
 }
