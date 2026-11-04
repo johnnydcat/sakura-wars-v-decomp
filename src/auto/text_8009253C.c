@@ -29,7 +29,7 @@ static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
 }
 
 M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
-    M2C_UNK fn_80093C3C(void *, s32, s32);
+    void *fn_80093C3C(void *, s32, s32);
     void *fn_8000D760(s32);
     void *fn_8001480C(void *, s32);
     extern void *lbl_8056FE18;
