@@ -143,19 +143,17 @@ f32 fn_80388280(void *arg0) {
 }
 
 s32 fn_80388290(void *arg0) {
-    u8 temp_r0;
     s32 result;
+    u8 temp_r0;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0xC);
     result = 0;
     if (temp_r0 == 1) {
-        return 3;
-    }
-    if (temp_r0 == 2) {
-        return 4;
-    }
-    if (temp_r0 == 0x12) {
-        return 7;
+        result = 3;
+    } else if (temp_r0 == 2) {
+        result = 4;
+    } else if (temp_r0 == 0x12) {
+        result = 7;
     }
     return result;
 }
