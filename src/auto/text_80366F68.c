@@ -1415,10 +1415,10 @@ void fn_8036FDD4(void *arg0, f32 farg0) {
 }
 
 s32 fn_8036FE6C(void *arg0, s32 arg1) {
-    M2C_UNK fn_8036FDE4();
+    s32 fn_8036FDE4(void *);
     if ((s32) M2C_FIELD(arg0, s32 *, 0x74) != 0) {
         M2C_FIELD(arg0, s32 *, 0x74) = 0;
-        fn_8036FDE4();
+        fn_8036FDE4(arg0);
     }
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x78), s32 *, 8) + (arg1 * 0xA0);
 }
