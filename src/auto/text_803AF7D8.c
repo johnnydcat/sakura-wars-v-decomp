@@ -51,6 +51,22 @@ struct VDtor {
 extern "C" s32 fn_803AFB88(void *);
 extern "C" s32 fn_803AFC18(void *);
 extern "C" s32 fn_803B27F4(void *);
+struct VStep {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void update();
+    virtual void v3();
+    virtual void prepare();
+};
+struct VInit {
+    u8 pad[0x48];
+    virtual void v0();
+    virtual void v1();
+    virtual void init();
+};
+extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" M2C_UNK fn_803B1F90(void *, s32);
 extern "C" void *fn_8000D760(s32);
 extern "C" void *fn_803B0F7C(void *, s32, f32);
 #pragma cplusplus off
