@@ -2049,8 +2049,8 @@ void fn_8035A870(void *arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void fn_8035D440(void *);
-    AxVoice *vpb = arg0;
     M2C_UNK level;
+    AxVoice *vpb = arg0;
 
     level = OSDisableInterrupts();
     fn_8035A7E0(vpb);
