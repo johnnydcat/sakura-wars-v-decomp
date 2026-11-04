@@ -535,10 +535,22 @@ s32 fn_802A3100(const FileView *arg0, s32 arg1, void *arg2) {
         u8 kind;
         s32 id;
     } Key;
+    typedef struct {
+        s32 unk0;
+        u8 pad4[4];
+        u8 unk8;
+        u8 unk9;
+    } Entry;
+    typedef struct {
+        s32 unk0;
+        s32 unk4;
+        u8 unk8;
+    } Info;
     M2C_UNK fn_802A2CE0();
     s32 fn_802A3A70(const FileView *, s32, void *);
     Key key;
-    void *entry;
+    Entry *entry;
+    Info *info;
 
     if (fn_802A2CE0(arg0) != 3) {
         entry = NULL;
@@ -550,12 +562,13 @@ s32 fn_802A3100(const FileView *arg0, s32 arg1, void *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    M2C_FIELD(arg2, s32 *, 0) = M2C_FIELD(entry, s32 *, 0);
-    M2C_FIELD(arg2, s32 *, 4) = M2C_FIELD(entry, u8 *, 8);
+    info = arg2;
+    info->unk0 = entry->unk0;
+    info->unk4 = entry->unk8;
     if (M2C_FIELD(arg0, u16 *, 6) >= 0x103) {
-        M2C_FIELD(arg2, u8 *, 8) = M2C_FIELD(entry, u8 *, 9) != 0;
+        info->unk8 = entry->unk9 != 0;
     } else {
-        M2C_FIELD(arg2, u8 *, 8) = 0;
+        info->unk8 = 0;
     }
     return 1;
 }
@@ -892,6 +905,40 @@ void fn_802A67A0(RangeOwner *arg0, u32 arg1, u32 arg2) {
     }
 }
 
+s32 fn_802A6980(void *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    s32 fn_802A52E0(void *, s32);
+    void fn_802B0320(void *, s32);
+    s32 fn_802B03B0(void *, s32, s32);
+    s32 fn_802B04D0(void *, s32 *, s32, s32);
+    s32 fn_802B05F0(void *, s32, s32, s32);
+    u8 sp8[0x18];
+    s32 temp;
+    void *inner;
+    s32 result;
+
+    inner = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void **, 0x10);
+    if (inner == NULL) {
+        result = 0;
+    } else {
+        result = fn_802A25B0(inner);
+    }
+    if (result == 0) {
+        return 0;
+    }
+    temp = fn_802A52E0(M2C_FIELD(arg0, void **, 4), arg7);
+    if (temp == 0) {
+        return 0;
+    }
+    fn_802B0320(sp8, arg4);
+    if (fn_802B03B0(sp8, arg1, arg5) == 0) {
+        return 0;
+    }
+    if (fn_802B04D0(sp8, arg2, arg5, arg6) == 0) {
+        return 0;
+    }
+    return fn_802B05F0(sp8, *arg2, arg3, temp);
+}
+
 #pragma dont_inline off
 
 #pragma dont_inline on
@@ -1105,6 +1152,37 @@ void fn_802A6EF0(void *arg0) {
 
 f32 fn_802A6F70(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x44);
+}
+
+void fn_802A6F80(s32 arg0, void *arg1) {
+    s32 fn_802A7B20();
+    M2C_UNK fn_802B1930(s32, s32 *, s32);
+    M2C_UNK fn_802B1960(s32, s32);
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    s32 pos;
+    s32 node;
+    char *it;
+    char *end;
+    s32 a;
+    s32 b;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    node = (s32) arg1 + 0x100;
+    fn_802B1960(arg0 + 0xC, node);
+    fn_80351AB0(fn_802A7B20() + 0x354);
+    fn_803519D0(fn_802A7B20() + 0x354);
+    end = (char *) arg0 + 0x10;
+    for (it = M2C_FIELD(arg0, char **, 0x10); it != end; it = *(char **) it) {
+        a = GetPriority(it - 0x100);
+        b = GetPriority(arg1);
+        if (b < a) {
+            break;
+        }
+    }
+    pos = (s32) it;
+    fn_802B1930(arg0 + 0xC, &pos, node);
+    fn_80351AB0(fn_802A7B20() + 0x354);
 }
 
 void fn_802A7210(void) {
