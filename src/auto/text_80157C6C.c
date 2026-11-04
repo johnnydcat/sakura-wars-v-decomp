@@ -18,15 +18,16 @@ static inline void setScale18C(void *arg0, f32 value) {
     }
 }
 
-static inline BOOL isSet84(s32 value) {
-    return value & 1;
-}
+typedef struct Flags84 {
+    u32 pad : 31;
+    u32 bit : 1;
+} Flags84;
 
 static inline s32 isFlagged84(void) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
     }
-    return isSet84(M2C_FIELD(lbl_8056FF40, s32 *, 0x84)) ? 1 : 0;
+    return ((Flags84 *) ((u8 *) lbl_8056FF40 + 0x84))->bit != 0;
 }
 
 static inline BOOL isUnset(s32 arg0) {
@@ -747,12 +748,12 @@ extern "C" void fn_8015E89C(void *arg0) {
     extern f32 lbl_80573100;
     void *temp;
 
-    fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14), 0x15, 0, -1, lbl_805730D8, lbl_805730D8);
+    fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14), 0x15, 0, -1, *(const f32 *) &lbl_805730D8, *(const f32 *) &lbl_805730D8);
     temp = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14);
     M2C_FIELD(temp, u16 *, 0x128) &= 0xBFFF;
     M2C_FIELD(arg0, s32 *, 0x4C) = 8;
-    M2C_FIELD(arg0, f32 *, 0x54) = lbl_80573100;
-    fn_801A1818(2, 0, 1, -1, lbl_805730D8);
+    M2C_FIELD(arg0, f32 *, 0x54) = *(const f32 *) &lbl_80573100;
+    fn_801A1818(2, 0, 1, -1, *(const f32 *) &lbl_805730D8);
     ((Actor *) arg0)->slot20();
 }
 #pragma cplusplus off
