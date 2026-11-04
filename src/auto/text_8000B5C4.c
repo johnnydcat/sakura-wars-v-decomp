@@ -4258,8 +4258,7 @@ void fn_8001DC68(void *arg0, s32 arg1, s32 arg2) {
     u32 i;
 
     if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0xB0) != 0) {
-        off = 0;
-        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xAC); i++) {
+        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0xAC); i++) {
             fn_8001F110(M2C_FIELD(arg0, void **, 0x8C), i);
             if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0x14), u32 *, 4) == (u32) arg1) {
                 M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, u8 *, 0xA) |= 1;
