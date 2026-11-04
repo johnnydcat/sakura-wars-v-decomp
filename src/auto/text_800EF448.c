@@ -332,7 +332,7 @@ void *fn_800F03FC(void *arg0, s32 arg1) {
 #pragma dont_inline off
 
 void fn_800F0488(s32 arg0) {
-    M2C_UNK fn_800F0188(s32);
+    void *fn_800F0188();
     fn_800F0188(arg0 - 0x14);
 }
 
