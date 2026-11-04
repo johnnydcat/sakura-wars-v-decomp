@@ -39,6 +39,52 @@ typedef struct {
 } Variant;
 
 
+u32 fn_801EEE80(s32 arg0) {
+    u64 fn_803AD5E0(s32, s32);
+    u64 fn_803ADAB8(u64 *, void *);
+    extern u8 lbl_803C6B18[];
+    u64 ret;
+    u64 a;
+    u64 b;
+
+    a = fn_803AD5E0(arg0 + 0x48, 0);
+    b = a;
+    ret = fn_803ADAB8(&b, lbl_803C6B18 + 0xF1);
+    return ret;
+}
+
+s32 fn_801EEED8(s32 arg0) {
+    u64 fn_803AD5E0(s32, s32);
+    u64 fn_803ADAB8(u64 *, void *);
+    extern u8 lbl_803C6B18[];
+    u64 ret;
+    u64 a;
+    u64 b;
+
+    a = fn_803AD5E0(arg0 + 0x48, 0);
+    b = a;
+    ret = fn_803ADAB8(&b, lbl_803C6B18 + 0xFB);
+    return (u32) ret != 0;
+}
+
+u32 fn_801EEF38(s32 arg0) {
+    typedef union {
+        u64 v;
+        struct { s32 hi; s32 lo; } i;
+    } Word;
+    u64 fn_803AD5E0(s32, s32);
+    u64 fn_803ADAB8(u64 *, void *);
+    extern u8 lbl_803C6B18[];
+    Word x;
+    Word t1;
+    Word t2;
+
+    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    x = t1;
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0x102);
+    return t2.i.lo;
+}
+
 u8 fn_801EF138(void *arg0, s32 arg1) {
     u8 *p;
 
