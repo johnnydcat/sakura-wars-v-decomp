@@ -379,6 +379,16 @@ void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return data;
 }
 
+void fn_8029CF10(void *arg0) {
+    extern f32 lbl_80575098;
+    extern f32 lbl_8057509C;
+
+    M2C_FIELD(arg0, f32 *, 0) = lbl_80575098;
+    M2C_FIELD(arg0, s8 *, 0xC) = 1;
+    M2C_FIELD(arg0, f32 *, 4) = lbl_8057509C;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+
 void fn_8029CF40(void *arg0) {
     extern f32 lbl_80575098;
     M2C_FIELD(arg0, f32 *, 0x14) = (f32) lbl_80575098;
@@ -471,15 +481,21 @@ void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     fn_802A2120(arg1, arg2, arg3, arg4, arg5);
 }
 
-s32 fn_8029E360(u8 *arg0, s32 arg1, s32 *arg2) {
+s32 fn_8029E360(s32 arg0, s32 arg1, s32 *arg2) {
     u8 *p;
+    s32 hi;
+    s32 lo;
 
-    p = arg0 + arg1;
+    p = (u8 *) (arg1 + arg0);
     if (*p != 0xFE) {
         *arg2 = 1;
         return arg1;
     }
-    *arg2 = (p[1] << 8) | p[2];
+    hi = p[1];
+    lo = p[2];
+    hi <<= 8;
+    hi |= lo;
+    *arg2 = hi;
     return arg1 + 3;
 }
 
