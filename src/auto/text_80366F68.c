@@ -847,16 +847,19 @@ s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
     s32 fn_80372F34(s32);
     extern f32 lbl_80575708;
     f32 *buf;
-    f32 t;
     f32 w;
+    f32 t;
 
     buf = (f32 *) fn_80372F34(0x20);
     if (buf == NULL) {
         return 0;
     }
-    buf[0] = M2C_FIELD(arg0, f32 *, 0);
-    buf[1] = M2C_FIELD(arg0, f32 *, 4);
-    buf[2] = M2C_FIELD(arg0, f32 *, 8);
+    t = M2C_FIELD(arg0, f32 *, 0);
+    buf[0] = t;
+    t = M2C_FIELD(arg0, f32 *, 4);
+    buf[1] = t;
+    t = M2C_FIELD(arg0, f32 *, 8);
+    buf[2] = t;
     w = lbl_80575708;
     buf[3] = w;
     t = M2C_FIELD(arg1, f32 *, 0);
@@ -3409,7 +3412,7 @@ s32 fn_80381D14(void) {
     return 0;
 }
 
-void fn_80381D88(void) {
+void fn_80381D88(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 }
 
