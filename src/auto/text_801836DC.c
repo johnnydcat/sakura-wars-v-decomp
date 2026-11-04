@@ -252,6 +252,20 @@ struct TrackObj {
 
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 
+struct Vt10Obj {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+};
+
+struct FlagObj {
+    u8 pad[4];
+    u32 flag31 : 1;
+    u32 flag30 : 1;
+    u32 flag29 : 1;
+};
+
 struct SubNode {
     u8 pad[0x14];
     SubObj sub;
@@ -1375,6 +1389,27 @@ extern "C" void fn_80187F24(void *arg0) {
     fn_8000ECA8(lbl_803C21B0 + 0x48);
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
+
+void fn_80187FA8(void *arg0) {
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x4C);
+    M2C_FIELD(arg0, u64 *, 0x78) = M2C_FIELD(temp_r4, u64 *, 0x48);
+    M2C_FIELD(arg0, u64 *, 0x80) = M2C_FIELD(temp_r4, u64 *, 0x50);
+    M2C_FIELD(arg0, u64 *, 0x88) = M2C_FIELD(temp_r4, u64 *, 0x58);
+    M2C_FIELD(arg0, u64 *, 0x90) = M2C_FIELD(temp_r4, u64 *, 0x60);
+    if (M2C_FIELD(arg0, s32 *, 0x50) != 0) {
+        M2C_FIELD(arg0, u64 *, 0x78) &= ~0x300130ULL;
+        M2C_FIELD(arg0, u64 *, 0x80) &= ~0x300130ULL;
+        M2C_FIELD(arg0, u64 *, 0x88) &= ~0x300130ULL;
+        M2C_FIELD(arg0, u64 *, 0x90) &= ~0x300130ULL;
+    }
+    if (fn_80188764() != 0) {
+        fn_801882C0(arg0);
+        fn_80188148(arg0);
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_80188088(void *arg0) {
@@ -5094,25 +5129,26 @@ void fn_801A0A58(void *arg0, s32 arg1) {
     }
 }
 
-s32 fn_801A0B1C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801A0730();
-    void *fn_8000D224(s32, s32, const char *, s32);
-    s32 fn_80012054(s32);
-    s32 fn_800121E8();
-    void *fn_8001787C(s32);
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801A0730(s32);
+extern "C" void *fn_8000D224(s32, s32, const char *, s32);
+extern "C" s32 fn_80012054(s32);
+extern "C" s32 fn_800121E8();
+extern "C" void *fn_8001787C(s32);
+extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     extern const char lbl_803C2BB0[];
-    void *child;
+    ActorVt *child;
     void *obj;
 
-    fn_801A0730();
+    fn_801A0730(arg0);
     if (!(M2C_FIELD(arg0, u32 *, 4) & 1)) {
-        M2C_FIELD(arg0, s32 *, 0x48) = 0;
         M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
+        M2C_FIELD(arg0, s32 *, 0x48) = 0;
         return 0;
     }
-    child = M2C_FIELD(arg0, void **, 0x50);
+    child = M2C_FIELD(arg0, ActorVt **, 0x50);
     if (child != NULL) {
-        M2C_FIELD(M2C_FIELD(child, void **, 0x10), void (**)(void *), 0x34)(child);
+        child->v11();
         M2C_FIELD(arg0, void **, 0x50) = NULL;
     }
     M2C_FIELD(arg0, s32 *, 0x11C) = fn_800121E8();
@@ -5123,12 +5159,11 @@ s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, void **, 0x50) = obj;
     M2C_FIELD(arg0, s32 *, 0x114) = arg1;
     M2C_FIELD(arg0, s32 *, 0x118) = fn_80012054(arg1);
-    M2C_FIELD(arg0, s32 *, 0x48) = 1;
     M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+    M2C_FIELD(arg0, s32 *, 0x48) = 1;
     return 1;
 }
-
-#pragma pop
+#pragma cplusplus reset
 
 s32 fn_801A0BFC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4) & 0x20000000;
@@ -5325,6 +5360,37 @@ void fn_801A1230(s32 arg0, u32 arg1) {
         M2C_FIELD(temp_r3, s32 *, 0x64) = 0;
         M2C_FIELD(temp_r3, s32 *, 0x68) = 0;
     }
+}
+
+s32 fn_801A1360(void *arg0, s32 arg1) {
+    s32 fn_80012194(s32);
+
+    arg1 += fn_80012194(M2C_FIELD(arg0, s32 *, 0x118));
+    if (arg1 == M2C_FIELD(arg0, s32 *, 0x5C)) {
+        return 0;
+    }
+    if (arg1 == M2C_FIELD(arg0, s32 *, 0x74)) {
+        return 1;
+    }
+    if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {
+        return 2;
+    }
+    if (arg1 == M2C_FIELD(arg0, s32 *, 0xA4)) {
+        return 3;
+    }
+    if (arg1 == M2C_FIELD(arg0, s32 *, 0xBC)) {
+        return 4;
+    }
+    if (arg1 == M2C_FIELD(arg0, s32 *, 0xD4)) {
+        return 5;
+    }
+    if (arg1 == M2C_FIELD(arg0, s32 *, 0xEC)) {
+        return 6;
+    }
+    if (arg1 == M2C_FIELD(arg0, s32 *, 0x104)) {
+        return 7;
+    }
+    return -1;
 }
 
 s32 fn_801A1444(void *arg0, s32 arg1) {
@@ -10194,16 +10260,17 @@ extern "C" void fn_801C4258(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 fn_801C42F8(void *arg0, u8 *arg1) {
     extern void *lbl_8056FFBC;
-    u32 i;
-    u32 count;
+    ActorVt *obj;
     s32 offset;
     s32 pos;
-    ActorVt *obj;
+    u32 i;
+    u32 count;
     void *list;
 
+    pos = 0;
     i = 0;
     offset = 0;
-    *arg1 = 0;
+    *arg1 = pos;
     pos = 0x10;
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x224);
     for (; i < count; i++) {
