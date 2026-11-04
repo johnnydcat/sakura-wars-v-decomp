@@ -856,7 +856,7 @@ void *fn_800A6CB0(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" s32 fn_800A6FDC(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
-        ((VTask *) arg0)->v05();
+        ((VTask *) arg0)->v03();
     }
     if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
         return 0;
