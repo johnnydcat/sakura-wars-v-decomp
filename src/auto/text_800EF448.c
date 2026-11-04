@@ -155,6 +155,17 @@ extern u8 lbl_803BF418[];
 s32 fn_800F0314(void *arg0, s32 arg1);
 s32 fn_800F038C(void *arg0, s32 arg1);
 
+void fn_800EF448(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_800E57D4(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x5A8);
+    if (temp_r3 != 0) {
+        fn_800E57D4(temp_r3, arg0);
+    }
+}
+
 void fn_800EF508(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_800EE378(void *, s32);
