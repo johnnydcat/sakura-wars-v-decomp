@@ -51,10 +51,10 @@ void *fn_801E0474(void *arg0, s32 arg1) {
     extern f32 lbl_80573EDC;
     s32 zero;
     s32 flag;
-    f32 a;
-    f32 b;
-    f32 c;
     f32 d;
+    f32 c;
+    f32 b;
+    f32 a;
 
     fn_80093C3C(arg0, arg1, 0x1013);
     zero = 0;
@@ -62,8 +62,7 @@ void *fn_801E0474(void *arg0, s32 arg1) {
     b = lbl_80573ED4;
     c = lbl_80573ED8;
     d = lbl_80573EDC;
-    flag = zero;
-    flag |= 4;
+    flag = (zero & ~4) | 4;
     M2C_FIELD(arg0, void **, 0x10) = lbl_804087E0;
     M2C_FIELD(arg0, s32 *, 0x0) = 0x54434D41;
     M2C_FIELD(arg0, s32 *, 0x94) = zero;
@@ -599,19 +598,19 @@ void fn_801E3F30(void *arg0, M2C_UNK *arg1) {
 
 M2C_UNK fn_801E3FBC(void *arg0, M2C_UNK *arg1) {
     extern const f32 lbl_80573F0C;
-    extern f32 lbl_80573F14;
-    extern f32 lbl_80573F1C;
+    extern const f32 lbl_80573F14;
+    extern const f32 lbl_80573F1C;
     extern f32 lbl_80573F54;
-    extern f32 lbl_80573F60;
-    extern f32 lbl_80573FF8;
-    extern f32 lbl_8057410C;
-    extern f32 lbl_80574114;
-    extern f32 lbl_80574118;
-    extern f32 lbl_80574124;
-    extern f32 lbl_80574148;
-    extern f32 lbl_80574194;
-    extern f32 lbl_805741A8;
-    extern f32 lbl_805741D0;
+    extern const f32 lbl_80573F60;
+    extern const f32 lbl_80573FF8;
+    extern const f32 lbl_8057410C;
+    extern const f32 lbl_80574114;
+    extern const f32 lbl_80574118;
+    extern const f32 lbl_80574124;
+    extern const f32 lbl_80574148;
+    extern const f32 lbl_80574194;
+    extern const f32 lbl_805741A8;
+    extern const f32 lbl_805741D0;
     f32 temp_f3;
     f32 temp_f4;
     f32 temp_f4_2;
