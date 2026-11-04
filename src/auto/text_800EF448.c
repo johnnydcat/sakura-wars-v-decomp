@@ -364,6 +364,20 @@ s32 fn_800EF894(void *arg0) {
     return 0;
 }
 
+void fn_800EFD40(void *arg0) {
+    M2C_UNK fn_801A5778(void *);
+    M2C_UNK fn_8036AF3C(s32, f32);
+    s32 off;
+    u32 i;
+
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x40000000)) {
+        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x1B0); off += 0xC, i++) {
+            fn_8036AF3C(*(s32 *) (M2C_FIELD(arg0, u8 **, 0x1AC) + off), M2C_FIELD(arg0, f32 *, 0x1C8));
+        }
+        fn_801A5778(arg0);
+    }
+}
+
 void *fn_800EFFD0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80192BB8();
     extern u8 lbl_803F7AB8[];
