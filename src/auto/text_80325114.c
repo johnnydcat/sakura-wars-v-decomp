@@ -714,7 +714,7 @@ extern "C" void fn_8032AB60(VNode8032A *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" u64 fn_8032B1C0(void *, s32);
+extern "C" u64 fn_8032B1C0(void *);
 extern "C" void fn_80325CD0(u64 *, void *, s32 *);
 extern "C" void fn_8032ABF0(VNode8032A *arg0, void *arg1) {
     s32 color;
@@ -723,7 +723,7 @@ extern "C" void fn_8032ABF0(VNode8032A *arg0, void *arg1) {
     if (M2C_FIELD(arg0, s32 *, 0xC) != 0 && ((M2C_FIELD(arg1, u8 *, 0x50) >> 3) & 1)) {
         arg0->s22(arg1);
         color = 0xFF00FF;
-        ret = fn_8032B1C0(arg0, 0xFF0000);
+        ret = fn_8032B1C0(arg0);
         fn_80325CD0(&ret, (u8 *) arg0 + 0x4C, &color);
     }
 }
