@@ -6,6 +6,10 @@
 
 void fn_80292FDC(void);
 
+static inline s32 callback_get_arg(volatile s32 *entry) {
+    return entry[1];
+}
+
 typedef struct MslFile {
     /* 0x00 */ u32 handle;
     /* 0x04 */ u32 open_mode : 2;
@@ -5035,11 +5039,8 @@ s32 fn_802709D8(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x74)), s32 *, 0x13C4);
 }
 
-s32 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s64 temp;
-
-    temp = (s64) arg0 + (s32) (arg1 > arg2);
-    return temp;
+s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
+    return (((s64) arg0 + (s32) (arg1 > arg2)) << 32) | arg2;
 }
 
 M2C_UNK fn_80270B50(void) {
@@ -7054,6 +7055,8 @@ s32 fn_80287828(void) {
     return 0x11;
 }
 
+#pragma push
+#pragma optimization_level 3
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
@@ -7078,7 +7081,7 @@ void fn_80287830(void) {
         p->unk0 += 1;
     }
 }
-
+#pragma pop
 void fn_802878BC(void) {
     extern u8 lbl_8048A038[];
     void fn_80287E6C(void);
