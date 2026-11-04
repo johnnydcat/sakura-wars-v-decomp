@@ -6132,6 +6132,16 @@ void fn_800DB588(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
 }
 
+void fn_800DB5C0(void *arg0) {
+    s32 fn_8001BA34(void);
+    s32 fn_8001BA3C(s32);
+    M2C_UNK fn_800DB058(void *);
+
+    M2C_FIELD(arg0, s32 *, 0xC4) = fn_8001BA34();
+    fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0x58));
+    fn_800DB058(arg0);
+}
+
 void fn_800DB600(void *arg0) {
     M2C_UNK fn_8001BA3C(M2C_UNK);
 
