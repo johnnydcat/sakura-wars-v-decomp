@@ -113,7 +113,6 @@ void *fn_801550FC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8();
     M2C_UNK fn_8019A248(s32, s32);
     extern M2C_UNK lbl_804023C0[20];
-    extern f32 lbl_80572FF0;
 
     fn_800177E8();
     fn_8019A248((s32) arg0 + 0x34, arg2);
