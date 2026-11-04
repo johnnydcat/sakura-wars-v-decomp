@@ -3,6 +3,23 @@
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
+extern u8 Scb_804EE300[84];
+
+static inline u8 *LockSramEx(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK level = OSDisableInterrupts();
+    u8 *scb = Scb_804EE300;
+
+    if (M2C_FIELD(scb, s32 *, 0x48) != 0) {
+        OSRestoreInterrupts(level);
+        return NULL;
+    }
+    M2C_FIELD(scb, s32 *, 0x44) = level;
+    M2C_FIELD(scb, s32 *, 0x48) = 1;
+    return scb + 0x14;
+}
+
 #pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
@@ -620,12 +637,53 @@ void OSRegisterVersion(const char *id) {
     OSReport("%s\n", id);
 }
 
+char *fn_8034AC50(void) {
+    extern s32 __OSInIPL;
+    extern char *lbl_8056F910;
+    extern char lbl_805706E0[8];
+    char *code = (char *)0x80003194;
+    char c;
+
+    if (__OSInIPL != 0) {
+        code = lbl_8056F910;
+    } else {
+        c = *(char *)0x80003194;
+        if (c < '0' || (c > '9' && c < 'A') || c > 'Z') {
+            code = (char *)0x80003180;
+        }
+    }
+    lbl_805706E0[0] = code[0];
+    lbl_805706E0[1] = code[1];
+    lbl_805706E0[2] = code[2];
+    lbl_805706E0[3] = code[3];
+    lbl_805706E0[4] = 0;
+    return lbl_805706E0;
+}
+
 u8 fn_8034ACE0(void) {
     extern s32 __OSInIPL;
     if ((s32) __OSInIPL != 0) {
         return 0x40U;
     }
     return *(u8 *)0x80003184;
+}
+
+void __OSInitAlarm(void) {
+    typedef struct {
+        void *head;
+        void *tail;
+    } OSAlarmQueue;
+    extern void DecrementerExceptionHandler(u8, void *);
+    extern OSAlarmQueue AlarmQueue_80570700;
+    extern u8 ShutdownFunctionInfo_80427E48[];
+    void OSRegisterShutdownFunction(void *);
+
+    if (__OSGetExceptionHandler(8) != DecrementerExceptionHandler) {
+        AlarmQueue_80570700.tail = NULL;
+        AlarmQueue_80570700.head = NULL;
+        __OSSetExceptionHandler(8, DecrementerExceptionHandler);
+        OSRegisterShutdownFunction(ShutdownFunctionInfo_80427E48);
+    }
 }
 
 void OSCreateAlarm(void *arg0) {
