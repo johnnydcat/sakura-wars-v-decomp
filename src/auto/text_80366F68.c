@@ -1,6 +1,18 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_8039289C(s32, s32, s32);
+
+static inline void Sound_start(s32 handle, s32 id, s32 loop) {
+    s32 mode;
+
+    mode = 0;
+    if (loop != 0) {
+        mode = 2;
+    }
+    fn_8039289C(handle, id, mode);
+}
+
 static u8 lbl_8050D8D8[32];
 static u8 lbl_8050D8B0[40];
 static u8 lbl_8050D7E0[208];
@@ -435,14 +447,8 @@ static inline void fn_803677E0_quad(QuadVertex *v, f32 x0, f32 y0, f32 x1, f32 y
 }
 
 void fn_803677E0(s32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5, f32 farg0, f32 farg1) {
-    typedef struct Vertex {
-        f32 x;
-        f32 y;
-        f32 z;
-        s32 color;
-    } Vertex;
     M2C_UNK fn_80362410(void *, s32, s32);
-    Vertex v[4];
+    QuadVertex v[4];
     f32 z;
     f32 y1;
     f32 x1;
@@ -454,22 +460,7 @@ void fn_803677E0(s32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5, f32
     x1 = x0 + arg3 * farg0;
     y1 = y0 + arg4 * farg1;
     z = arg2;
-    v[0].x = x0;
-    v[0].y = y0;
-    v[3].x = x1;
-    v[3].y = y1;
-    v[1].x = x0;
-    v[2].x = x1;
-    v[1].y = y1;
-    v[2].y = y0;
-    v[3].z = z;
-    v[2].z = z;
-    v[1].z = z;
-    v[0].z = z;
-    v[3].color = arg5;
-    v[2].color = arg5;
-    v[1].color = arg5;
-    v[0].color = arg5;
+    fn_803677E0_quad(v, x0, y0, x1, y1, z, arg5);
     fn_80362410(v, 4, 1);
 }
 
