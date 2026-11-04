@@ -2967,6 +2967,16 @@ void *fn_80382E3C(void *arg0, s32 arg1, void *arg2) {
     return result;
 }
 
+s32 fn_80383AD8(void *arg0) {
+    s32 result;
+
+    result = 0;
+    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
+        result = 1;
+    }
+    return result;
+}
+
 void fn_80383BF0(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80385214(void *, M2C_UNK, s32, s32);
     s32 temp_r5;
