@@ -1,6 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
-#define B9C4C_RET M2C_UNK
+#define B9C4C_RET void
 
 #pragma cplusplus on
 struct VTask {
@@ -4011,16 +4011,14 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
-    s32 none;
-    s32 one;
+    u32 flags;
 
-    none = -1;
-    one = 1;
-    M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
-    M2C_FIELD(arg0, s32 *, 0xB0) = one;
-    M2C_FIELD(arg0, s32 *, 0xB4) = none;
-    M2C_FIELD(arg0, s32 *, 0xB8) = none;
-    return fn_8001788C(arg0, (void *) (lbl_803B9B58 + 0x12B), one, M2C_FIELD(arg0, u32 *, 4));
+    flags = M2C_FIELD(arg0, u32 *, 4) | 0x80000000;
+    M2C_FIELD(arg0, u32 *, 4) = flags;
+    M2C_FIELD(arg0, s32 *, 0xB0) = 1;
+    M2C_FIELD(arg0, s32 *, 0xB4) = -1;
+    M2C_FIELD(arg0, s32 *, 0xB8) = -1;
+    return fn_8001788C(arg0, (void *) (lbl_803B9B58 + 0x12B), 1, flags);
 }
 
 s32 fn_800C9FA4(void *arg0) {
@@ -5010,15 +5008,16 @@ s32 fn_800D89B8(void) {
 
 void fn_800D8B10(void *arg0) {
     M2C_UNK fn_8001BA88(s32, s32, s32);
+    struct V { u8 pad[0x14]; void (*f)(void *); };
+    struct O { u8 pad[0x10]; struct V *v; } *p;
     s32 zero;
     s32 i;
-    void *p;
 
     zero = 0;
     for (i = 0; i < 3; i++) {
-        p = M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x34);
+        p = M2C_FIELD((u8 *)arg0 + i * 4, struct O **, 0x34);
         if (p != NULL) {
-            M2C_FIELD(M2C_FIELD(p, u8 **, 0x10), void (**)(void *), 0x14)(p);
+            p->v->f(p);
             M2C_FIELD((u8 *)arg0 + i * 4, s32 *, 0x34) = zero;
         }
     }
