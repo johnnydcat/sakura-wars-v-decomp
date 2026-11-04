@@ -4174,12 +4174,15 @@ static inline s32 fn_80373770_init(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-void fn_80373770(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_80373770(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_80372410(s32, s32);
+    s32 result;
 
-    if (fn_80373770_init(arg0, arg1, arg2 + 4, arg3 - 4) != 0) {
-        fn_80372410(arg0, arg2);
+    result = fn_80373770_init(arg0, arg1, arg2 + 4, arg3 - 4);
+    if (result != 0) {
+        result = fn_80372410(arg0, arg2);
     }
+    return result;
 }
 
 #pragma cplusplus on
@@ -4345,6 +4348,30 @@ s32 fn_803740C0(ChainObj *arg0) {
     arg0->flags &= ~0x20000000;
     arg0->flags &= ~0x10F0;
     fn_8037404C(arg0);
+    return 1;
+}
+
+s32 fn_8037413C(void *arg0, s32 arg1, s32 arg2) {
+    s32 *p;
+
+    if ((M2C_FIELD(arg0, u32 *, 0x40) & 0xFF000000) != 0xF4000000) {
+        return 0;
+    }
+    fn_803740C0(arg0);
+    p = M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x44) * 4, s32 **, 0x48);
+    if (p == NULL) {
+        goto error;
+    }
+    *p = arg1;
+    if ((M2C_FIELD(arg0, u32 *, 0x40) & 0xF0000) == 0x10000) {
+        p = M2C_FIELD((u8 *) arg0 + (1 - M2C_FIELD(arg0, s32 *, 0x44)) * 4, s32 **, 0x48);
+        if (p == NULL) {
+error:
+            fn_8036A57C(3, 0x32);
+            return 0;
+        }
+        *p = arg2;
+    }
     return 1;
 }
 
