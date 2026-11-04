@@ -90,24 +90,21 @@ void fn_80070ED4(void *arg0, s32 arg1, u32 arg2) {
     M2C_UNK fn_8001788C(void *, char *, ...);
     M2C_UNK fn_800179FC(void *, char *, ...);
     void fn_80070E88(void *);
-    extern Strs80070ED4 lbl_803E7F10;
     s32 n;
-    Strs80070ED4 *str;
 
-    str = &lbl_803E7F10;
     n = arg2 >> 4;
     M2C_FIELD(arg0, s32 *, 0x98) = n;
     if (arg1 == 0 || n <= 1) {
         fn_80070E88(arg0);
         fn_80070E64(arg0);
-        fn_800179FC(arg0, str->a);
+        fn_800179FC(arg0, "MARS:Mes Log:Init Fail");
         return;
     }
     M2C_FIELD(arg0, s32 *, 0x94) = arg1;
     M2C_FIELD(arg0, s32 *, 0x9C) = 0;
     M2C_FIELD(arg0, s32 *, 0xA0) = 0;
-    fn_8001788C(arg0, str->b, arg2);
-    fn_8001788C(arg0, str->c, M2C_FIELD(arg0, s32 *, 0x98));
+    fn_8001788C(arg0, "MARS:MesLog Initialized", arg2);
+    fn_8001788C(arg0, "MARS:MesLog Max = %d", M2C_FIELD(arg0, s32 *, 0x98));
 }
 
 #pragma dont_inline off
