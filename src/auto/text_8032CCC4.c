@@ -1,6 +1,35 @@
 /* Functions from 0x8032CCC4 to 0x8032F1B0, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VObj8032 {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3(s32);
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void slot13();
+    virtual void slot14();
+    virtual void slot15();
+    virtual void slot16();
+    virtual void slot17();
+    virtual void slot18();
+    virtual void slot19();
+    virtual void slot20();
+    virtual void slot21();
+};
+extern "C" M2C_UNK fn_8032AD00(void *, s32);
+extern "C" M2C_UNK fn_8032AE90(void *, s32);
+#pragma cplusplus reset
+
 void fn_8032D280(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + (arg2 * 4)), s32 *, 0xE4);
 }
