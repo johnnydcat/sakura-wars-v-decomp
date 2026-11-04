@@ -91,6 +91,42 @@ s32 fn_8007CF30(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+#pragma push
+#pragma dont_inline on
+void fn_8007CF80(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8000D810(void *);
+    void *e;
+    void *prev;
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
+        e = M2C_FIELD(arg0, void **, 0xD4);
+        prev = NULL;
+        while (e != NULL) {
+            if (M2C_FIELD(e, s32 *, 0) == arg1 && M2C_FIELD(e, s32 *, 4) == arg2) {
+                if (--M2C_FIELD(e, s32 *, 0xC) <= 0) {
+                    if (prev == NULL) {
+                        M2C_FIELD(arg0, void **, 0xD4) = M2C_FIELD(e, void **, 0x10);
+                        fn_8007CEE4(arg0, e);
+                        if (e != NULL) {
+                            fn_8000D810(e);
+                        }
+                    } else {
+                        M2C_FIELD(prev, void **, 0x10) = M2C_FIELD(e, void **, 0x10);
+                        fn_8007CEE4(arg0, e);
+                        if (e != NULL) {
+                            fn_8000D810(e);
+                        }
+                    }
+                }
+                return;
+            }
+            prev = e;
+            e = M2C_FIELD(e, void **, 0x10);
+        }
+    }
+}
+#pragma pop
+
 void fn_8007D044(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
@@ -147,6 +183,31 @@ void *fn_8007E540(void *arg0, s32 arg1) {
 void fn_8007E5E0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
+
+#pragma cplusplus on
+void fn_8007E6CC(void *arg0, Node8007E *arg1) {
+    Node8007E *cur;
+    Node8007E *prev;
+
+    if (--arg1->refcount > 0) {
+        return;
+    }
+    prev = 0;
+    for (cur = M2C_FIELD(arg0, Node8007E **, 0x94); cur != 0; cur = cur->next) {
+        if (cur == arg1) {
+            if (prev == 0) {
+                M2C_FIELD(arg0, Node8007E **, 0x94) = cur->next;
+                cur->destroy();
+                return;
+            }
+            prev->next = cur->next;
+            cur->destroy();
+            return;
+        }
+        prev = cur;
+    }
+}
+#pragma cplusplus reset
 
 s32 fn_8007E744(void *arg0, void *arg1) {
     void *p;
