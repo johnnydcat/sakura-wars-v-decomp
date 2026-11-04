@@ -3801,7 +3801,7 @@ s32 fn_8001B1D0(void *arg0, s32 arg1) {
 void fn_8001B480(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_8001EA6C(void *, u32);
     s32 fn_8001ED50(void *, u32);
-    M2C_UNK fn_8001DC68(void *, s32, s32);
+    void fn_8001DC68(void *, s32, s32);
     u32 i;
     void *obj;
 
