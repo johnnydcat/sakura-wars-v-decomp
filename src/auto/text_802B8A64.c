@@ -26,6 +26,18 @@ typedef struct {
     u32 first : 2;
 } GXPairBits;
 
+#pragma cplusplus on
+extern "C" void *fn_80331300(void *, u16);
+struct VNode {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(s32); virtual void v19();
+    virtual void v20(); virtual void v21(u8 *); virtual void v22(u8 *);
+};
+#pragma cplusplus reset
+
 s32 fn_802B8B90(void *arg0, u32 arg1) {
     return M2C_FIELD(arg0, s32 *, 8) + ((arg1 % M2C_FIELD(arg0, u32 *, 4)) * 8);
 }
