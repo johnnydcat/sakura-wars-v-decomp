@@ -1171,6 +1171,34 @@ s32 fn_80342100(s32 arg0) {
     return arg0;
 }
 
+#pragma push
+#pragma auto_inline off
+s32 fn_80342130(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_803519D0(void *);
+    M2C_UNK fn_80351AB0(void *);
+    s32 fn_80341D30(s32, s32, s32);
+    s32 fn_80341E10(s32, s32, s32);
+    s32 ret;
+
+    if (arg1 == 0) {
+        arg1 = 1;
+    }
+    arg1 = (arg1 + 3) & ~3;
+    if (M2C_FIELD(arg0, u32 *, 0x38) & 4) {
+        fn_803519D0((u8 *) arg0 + 0x20);
+    }
+    if (arg2 >= 0) {
+        ret = fn_80341D30(arg0, arg1, arg2);
+    } else {
+        ret = fn_80341E10(arg0, arg1, -arg2);
+    }
+    if (M2C_FIELD(arg0, u32 *, 0x38) & 4) {
+        fn_80351AB0((u8 *) arg0 + 0x20);
+    }
+    return ret;
+}
+#pragma pop
+
 u32 fn_80342390(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_803417D0(u32, s32, u32, u32, s32);
     u32 base;
@@ -2264,6 +2292,42 @@ void fn_8034B520(u32 tag) {
         }
     }
     OSRestoreInterrupts(level);
+}
+
+s32 fn_8034B5D0(s32 list, HeapCell *cell) {
+    HeapCell *next = (HeapCell *) list;
+    HeapCell *prev = NULL;
+
+    for (; next != NULL; prev = next, next = next->prev) {
+        if ((u32) cell <= (u32) next) {
+            break;
+        }
+    }
+    cell->prev = next;
+    cell->next = prev;
+    if (next != NULL) {
+        next->next = cell;
+        if ((u8 *) cell + M2C_FIELD(cell, s32 *, 8) == (u8 *) next) {
+            M2C_FIELD(cell, s32 *, 8) += M2C_FIELD(next, s32 *, 8);
+            next = next->prev;
+            cell->prev = next;
+            if (next != NULL) {
+                next->next = cell;
+            }
+        }
+    }
+    if (prev != NULL) {
+        prev->prev = cell;
+        if ((u8 *) prev + M2C_FIELD(prev, s32 *, 8) == (u8 *) cell) {
+            M2C_FIELD(prev, s32 *, 8) += M2C_FIELD(cell, s32 *, 8);
+            prev->prev = next;
+            if (next != NULL) {
+                next->next = prev;
+            }
+        }
+        return list;
+    }
+    return (s32) cell;
 }
 
 void fn_8034B780(s32 arg0, void *arg1) {
