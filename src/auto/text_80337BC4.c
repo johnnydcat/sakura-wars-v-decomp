@@ -363,6 +363,8 @@ void fn_803396D0(void) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_803398D0(void *arg0) {
     extern s32 lbl_804E7AEC[8];
     M2C_UNK OSDisableInterrupts(void);
@@ -390,6 +392,7 @@ void fn_803398D0(void *arg0) {
     fn_80339540(arg0);
     OSRestoreInterrupts(level);
 }
+#pragma pop
 
 void fn_80339980(void *arg0, u8 *arg1) {
     u8 *p;
@@ -1423,12 +1426,14 @@ void InquiryCallback(s32 result, void *block) {
 
     switch (M2C_FIELD(block, s32 *, 0xC)) {
     case 0:
-        *(u16 *) 0x800030E6 = M2C_FIELD(lbl_804EDF60, u16 *, 2) | 0x8000;
-        return;
+        break;
     default:
-        *(u16 *) 0x800030E6 = 1;
-        return;
+        goto fail;
     }
+    *(u16 *) 0x800030E6 = M2C_FIELD(lbl_804EDF60, u16 *, 2) | 0x8000;
+    return;
+fail:
+    *(u16 *) 0x800030E6 = 1;
 }
 
 void *__OSSetExceptionHandler(u8 exception, void *handler) {
