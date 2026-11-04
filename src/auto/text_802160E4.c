@@ -1515,7 +1515,7 @@ s32 fn_8023B4D8(void *arg0, s32 arg1) {
 s32 fn_8023B534(void *arg0, s32 count) {
     M2C_UNK fn_8023B294();
     extern const s32 lbl_803CC730[];
-    s32 ret;
+    s32 val;
 
     if (M2C_FIELD(arg0, s32 *, 0xC) < count) {
         fn_8023B294(arg0);
@@ -1526,9 +1526,11 @@ s32 fn_8023B534(void *arg0, s32 count) {
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0xC) -= count;
-    ret = (M2C_FIELD(arg0, s32 *, 8) >> M2C_FIELD(arg0, s32 *, 0xC)) & lbl_803CC730[count];
+    val = M2C_FIELD(arg0, s32 *, 8);
+    val >>= M2C_FIELD(arg0, s32 *, 0xC);
+    val &= lbl_803CC730[count];
     M2C_FIELD(arg0, s32 *, 0x10) += count;
-    return ret;
+    return val;
 }
 
 s32 fn_8023B5D0(void *arg0) {
