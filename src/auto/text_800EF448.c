@@ -18642,6 +18642,26 @@ void fn_801424EC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) &= 0x9FFFFFFF;
 }
 
+s32 fn_80142D30(void *arg0, s16 arg1, s32 arg2) {
+    s16 temp_r6;
+
+    if (M2C_FIELD(arg0, s32 *, 0x7C) == 0) {
+        if (arg1 < 0 || arg2 < 0) {
+            return -1;
+        }
+    } else {
+        if (arg2 < 0) {
+            return -1;
+        }
+        temp_r6 = M2C_FIELD(arg0, s16 *, 0x78);
+        arg1 %= temp_r6;
+        if (arg1 < 0) {
+            arg1 += temp_r6;
+        }
+    }
+    return arg1 + arg2 * M2C_FIELD(arg0, s16 *, 0x78);
+}
+
 void fn_80143FE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     s32 count = M2C_FIELD(arg0, s32 *, 0x48);
