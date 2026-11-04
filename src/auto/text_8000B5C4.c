@@ -1843,7 +1843,7 @@ extern "C" void fn_80012C40(void *arg0) {
         temp_r4 = M2C_FIELD(arg0, VBase48 **, 0x6C);
         if (temp_r4 != NULL && M2C_FIELD(arg0, s32 *, 0xC4) == 0) {
             if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 0), s32 *, 4) & 0x20000000) {
-                temp_r4->v06();
+                temp_r4->v04();
             }
         }
     }
