@@ -92,6 +92,10 @@ struct VEntry {
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02(s32 arg);
+    virtual void v03(s32 arg, s32 arg2);
+    virtual void v04();
+    virtual void v05();
+    virtual void v06(s32 arg);
 };
 extern "C" void fn_800C3308(s32, s32);
 extern "C" M2C_UNK fn_8001169C(void *);
