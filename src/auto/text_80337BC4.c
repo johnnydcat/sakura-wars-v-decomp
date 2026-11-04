@@ -1115,13 +1115,12 @@ void fn_8033DA00(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     M2C_FIELD(arg0, u32 *, 8) = changed & old;
     if (arg1 == 2 || arg1 - 0x10 <= 1) {
         u16 oldb;
-        u16 curb;
 
+        cur = (u16)(M2C_FIELD(arg0, u8 *, 0x555) ? 0 : arg5);
         oldb = M2C_FIELD(arg0, u32 *, 0x60);
-        curb = M2C_FIELD(arg0, u8 *, 0x555) ? 0 : arg5;
-        M2C_FIELD(arg0, u32 *, 0x60) = curb;
-        changed = curb ^ oldb;
-        M2C_FIELD(arg0, u32 *, 0x64) = changed & curb;
+        M2C_FIELD(arg0, u32 *, 0x60) = cur;
+        changed = cur ^ oldb;
+        M2C_FIELD(arg0, u32 *, 0x64) = changed & cur;
         M2C_FIELD(arg0, u32 *, 0x68) = changed & oldb;
     }
     fn_8033D860(arg0, arg1, arg2);
@@ -2723,8 +2722,8 @@ void __OSInterruptInit(void) {
     void *__OSSetExceptionHandler(u8 exception, void *handler);
     extern void ExternalInterruptHandler();
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    s32 enabled;
     u32 global;
+    s32 enabled;
     u32 prev;
     u32 current;
     u32 mask;
