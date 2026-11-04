@@ -1836,6 +1836,15 @@ s32 fn_803151D0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x1F) & 1;
 }
 
+void GXInitTlutRegion(u32 *arg0, u32 arg1, u32 arg2) {
+    u32 reg = 0;
+
+    reg = __rlwimi(reg, arg1 - 0x80000, 23, 22, 31);
+    reg = __rlwimi(reg, arg2, 10, 11, 21);
+    reg = __rlwimi(reg, 0x65, 24, 0, 7);
+    *arg0 = reg;
+}
+
 s32 fn_803155A0(s32 arg0) {
     extern void *__GXData;
     s32 temp_r3;
