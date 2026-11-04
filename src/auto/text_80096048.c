@@ -792,7 +792,7 @@ void fn_800974A4(void *arg0) {
     }
 }
 
-Tmp753C fn_8009753C(void *arg0, s32 arg1) {
+void fn_8009753C(void *arg0, s32 arg1) {
     s32 i;
 
     if (M2C_FIELD(arg0, void ***, 0x38) != NULL) {
