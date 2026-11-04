@@ -5234,6 +5234,27 @@ extern "C" void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
         arg1 = next;
     }
 }
+#pragma cplusplus reset
+
+void fn_8001C25C(void *arg0) {
+    s32 fn_8035EB38(s32);
+    s32 fn_8036EF40(s32, s32, f32 *, f32);
+    M2C_UNK fn_8039E528(f32 *, void *);
+    extern s32 lbl_805709A0;
+    f32 sp8[4];
+    s32 temp_r31;
+    s32 temp_r30;
+
+    M2C_FIELD(arg0, s32 *, 0x9C) &= ~1;
+    if (*M2C_FIELD(arg0, s32 **, 0x90) & 0x18) {
+        temp_r31 = lbl_805709A0;
+        fn_8039E528(sp8, (u8 *) arg0 + 0x38);
+        temp_r30 = M2C_FIELD(temp_r31, s32 *, 0x28);
+        if (fn_8036EF40(temp_r30, fn_8035EB38(M2C_FIELD(temp_r31, s32 *, 0x24)), sp8, M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), f32 *, 8)) == 0) {
+            M2C_FIELD(arg0, s32 *, 0x9C) |= 1;
+        }
+    }
+}
 
 #pragma cplusplus reset
 
