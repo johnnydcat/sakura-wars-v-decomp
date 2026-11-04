@@ -2154,8 +2154,8 @@ s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
     extern s32 lbl_805709A0;
     extern const f32 lbl_80575718;
     s32 saved;
-    s32 ret;
     Obj *obj = (Obj *) lbl_805709A0;
+    s32 ret;
 
     saved = obj->unk120->unk20;
     ret = fn_8036DB68(arg0, arg1, 0, arg0[5] + 1, 0, lbl_80575718);
