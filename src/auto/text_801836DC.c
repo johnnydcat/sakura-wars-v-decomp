@@ -5153,9 +5153,9 @@ extern "C" M2C_UNK fn_801A0730(s32 arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x11C) = -1;
     memset((u8 *) arg0 + 0x114, 0, 8);
-    M2C_FIELD(arg0, u32 *, 4) &= 0x7FFFFFFF;
+    M2C_FIELD(arg0, s32 *, 4) &= ~0x80000000;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, u32 *, 4) &= 0xDFFFFFFF;
+    M2C_FIELD(arg0, s32 *, 4) &= ~0x20000000;
 }
 #pragma cplusplus reset
 void fn_801A0A54(void) {
@@ -7558,7 +7558,7 @@ static inline BOOL isState34(void *arg0) {
 }
 
 #pragma push
-#pragma dont_inline on
+#pragma auto_inline off
 s32 fn_801AE55C(void *arg0) {
     extern void *lbl_8056FFBC;
     s32 fn_801887C4();
