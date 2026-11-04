@@ -1948,6 +1948,10 @@ f32 fn_800F8154(s32 arg0) {
     return lbl_803BC480[arg0].b;
 }
 
+f32 fn_800F816C(s32 arg0) {
+    return lbl_803BC480[arg0].a;
+}
+
 void *fn_800F8378(void *arg0) {
     M2C_UNK fn_801A3E10();
     extern u8 lbl_803F9084[];
@@ -8228,6 +8232,23 @@ void *fn_8011FCE4(void *arg0) {
     *(void **)((char *)arg0 + 0x34) = lbl_803FD970 + 0x38;
     return arg0;
 }
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
+    switch (arg1) {
+    case 0x2A:
+        M2C_FIELD(arg0, s32 *, 0x48) &= ~0x10;
+        break;
+    case 0x2B:
+        M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
+        break;
+    }
+}
+#pragma cplusplus reset
+#pragma pop
 
 void fn_8011FD78(void) {
 
