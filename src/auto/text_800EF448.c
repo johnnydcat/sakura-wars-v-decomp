@@ -18985,6 +18985,30 @@ void fn_801475F0(s32 arg0) {
     fn_80147574(arg0 - 0x14);
 }
 
+void *fn_801475F8(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A248(s32, s32);
+    extern u8 lbl_803DF4E0[];
+    extern u8 lbl_804013E8[];
+    s32 var_r6;
+
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+    var_r6 = arg1;
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    if (arg1 != 0) {
+        var_r6 = arg1 + 0x34;
+    }
+    fn_8019A248((s32) arg0 + 0x14, var_r6);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804013E8;
+    M2C_FIELD(arg0, u8 **, 0x14) = lbl_804013E8 + 0xC;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4D414E53;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+    return arg0;
+}
+
 #pragma cplusplus on
 extern "C" void fn_80147734(void *arg0) {
     ListTask *task;
