@@ -276,6 +276,44 @@ void *fn_80297E70(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_80298840(void *arg0) {
+    M2C_UNK fn_80298770(s32);
+    extern M2C_UNK lbl_804158D0;
+    extern f32 lbl_80575018;
+    extern f32 lbl_8057501C;
+    struct Elem {
+        f32 a;
+        f32 b;
+        f32 c;
+        f32 d;
+        f32 e;
+        f32 f;
+    };
+    struct Elem *p;
+    struct Elem *end;
+
+    M2C_FIELD(arg0, void **, 0) = &lbl_804158D0;
+    M2C_FIELD(arg0, f32 *, 0x50) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x54) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x58) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x5C) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x60) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x64) = lbl_8057501C;
+    end = (struct Elem *) ((u8 *) arg0 + 0xB0);
+    for (p = (struct Elem *) ((u8 *) arg0 + 0x68); p < end; p++) {
+        p->a = lbl_80575018;
+        p->b = lbl_80575018;
+        p->c = lbl_8057501C;
+        p->d = lbl_8057501C;
+        p->e = lbl_8057501C;
+        p->f = lbl_8057501C;
+    }
+    fn_80298770((s32) arg0 + 4);
+    M2C_FIELD(arg0, s32 *, 0xB0) = -1;
+    fn_80298770((s32) arg0 + 4);
+    return arg0;
+}
+
 void fn_80298900(s32 arg0) {
     M2C_UNK fn_80298770(s32);
     fn_80298770(arg0 + 4);
@@ -394,6 +432,14 @@ struct V2C {
 };
 extern "C" M2C_UNK fn_802A6F80(s32, void *);
 extern "C" void fn_80299C10(V2C *arg0, s8 arg1) {
+    s32 temp;
+
+    temp = M2C_FIELD(arg0, s32 *, 0x10);
+    M2C_FIELD(arg0, s8 *, 0x98) = arg1;
+    if (temp != 0) {
+        fn_802A6F80(temp, arg0);
+    }
+    arg0->update();
 }
 #pragma cplusplus reset
 
