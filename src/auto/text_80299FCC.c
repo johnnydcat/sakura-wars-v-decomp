@@ -27,6 +27,15 @@ typedef struct GroupList {
     GroupLink head;
 } GroupList;
 
+static inline GroupLink *groupListHead(GroupList *list) {
+    return &list->head;
+}
+
+static inline CallbackGroup *groupListFront(GroupList *list) {
+    GroupLink *link = groupListHead(list);
+    return link->next;
+}
+
 static inline s32 GetPriority(void *obj) {
     s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
@@ -1638,9 +1647,9 @@ void fn_8029F130(void) {
     void fn_8035C650(s32, void *, s32);
     void fn_8035C720(s32);
     u8 buf[0x58];
+    s32 i;
     u8 *timers;
     AlarmOwner *entry;
-    s32 i;
 
     timers = fn_8029EFE0();
     if (fn_8035C620() >= 0x28) {
