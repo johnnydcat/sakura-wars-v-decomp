@@ -1297,7 +1297,7 @@ DVDQueue *fn_80309270(void) {
 
     level = OSDisableInterrupts();
     q = WaitingQueue_804E5EB0;
-    for (i = 0; i < 4; i++, q++) {
+    for (i = 0; i < 4; q++, i++) {
         if (q->next != q) {
             OSRestoreInterrupts(level);
             level = OSDisableInterrupts();
