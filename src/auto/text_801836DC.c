@@ -4677,7 +4677,7 @@ extern "C" void fn_801A1B04(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
 
-void fn_801A1F48(void) {
+extern "C" void fn_801A1F48(void) {
     void *fn_800A6B60(void);
     extern void *lbl_8056FFC8;
     void *p;
@@ -8554,6 +8554,37 @@ M2C_UNK fn_801CD74C(void *arg0, s32 arg1) {
     }
     return (M2C_UNK) arg0;
 }
+
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_801CD7AC(void *arg0) {
+    struct Self {
+        u8 pad[0x14];
+        u32 time[2];
+    };
+    union Time {
+        u64 v;
+        u32 w[2];
+    };
+    u64 fn_803AD394(void *);
+    u64 fn_801CD824(void *, void *);
+    struct Self *self;
+    union Time old;
+    union Time cur;
+    char *p;
+
+    self = (struct Self *) arg0;
+    old.v = fn_803AD394(self->time);
+    p = (char *) old.w[1];
+    cur.v = fn_801CD824(self, self->time);
+    self->time[0] = cur.w[0];
+    self->time[1] = cur.w[1];
+    while (*p != '=') {
+        p++;
+    }
+    return (M2C_UNK) (p + 1);
+}
+#pragma pop
 
 u64 fn_801CD824(void *arg0, void *arg1) {
     union Time {
