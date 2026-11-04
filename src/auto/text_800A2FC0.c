@@ -152,9 +152,6 @@ typedef struct Pair {
     s32 unk4;
 } Pair;
 
-static inline void DebugNop(void) {
-}
-
 typedef struct Triple {
     s32 unk0;
     s32 unk4;
