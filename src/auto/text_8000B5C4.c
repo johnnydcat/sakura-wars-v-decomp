@@ -1459,6 +1459,21 @@ void fn_8000EBFC(s32 arg0) {
     lbl_8056FC68 = arg0;
 }
 
+M2C_UNK fn_8000ECA8(const void *arg0, ...) {
+    typedef struct {
+        char gpr;
+        char fpr;
+        char reserved[2];
+        char *input_arg_area;
+        char *reg_save_area;
+    } va_list_t[1];
+    M2C_UNK fn_8000EDF0(s32, s32, void *, void *);
+    va_list_t list;
+
+    __builtin_va_info(&list);
+    fn_8000EDF0(1, 0, (void *) arg0, list);
+}
+
 M2C_UNK fn_8000ED4C(void *arg0, ...) {
     typedef struct {
         char gpr;
