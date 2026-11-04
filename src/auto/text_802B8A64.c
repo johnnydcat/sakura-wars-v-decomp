@@ -65,6 +65,16 @@ extern "C" { static inline void CallSlot01(void *p) { ((VSlots *) p)->s01(); } }
 extern "C" { static inline void CallSlot20(void *p, void *a, s32 b, s32 c) { ((VSlots *) p)->s20(a, b, c); } }
 #pragma cplusplus reset
 
+static inline s32 ChanGet8BC(void *p) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK level = OSDisableInterrupts();
+    s32 v = M2C_FIELD(p, s32 *, 0x8BC);
+
+    OSRestoreInterrupts(level);
+    return v;
+}
+
 static inline void *ListBegin(void *list) {
     return M2C_FIELD(list, void **, 0x10);
 }
