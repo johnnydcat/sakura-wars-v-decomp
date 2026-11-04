@@ -240,6 +240,7 @@ s32 fn_800998A0(s32 *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_8037EEDC(s32, s32, s32);
     s32 size;
     u32 len;
+    u32 off;
 
     size = fn_80099864(arg0);
     if (arg2 < size) {
@@ -252,7 +253,8 @@ s32 fn_800998A0(s32 *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg1, u32 *, 8) = 0x10000000;
     M2C_FIELD(arg1, u16 *, 0xE) = 0;
     M2C_FIELD(arg1, u16 *, 0xC) = 0;
-    fn_8037EDD0((s32) ((u8 *) arg1 + (((M2C_FIELD(arg1, u32 *, 8) >> 24) | ((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0xFF00)) | ((M2C_FIELD(arg1, u32 *, 8) << 24) | ((M2C_FIELD(arg1, u32 *, 8) << 8) & 0xFF0000)))), (void *) *arg0, len);
+    off = M2C_FIELD(arg1, u32 *, 8);
+    fn_8037EDD0((s32) ((u8 *) arg1 + (((off >> 24) | ((off & 0xFF0000) >> 8)) | ((off << 24) | ((off & 0xFF00) << 8)))), (void *) *arg0, len);
     return size;
 }
 #pragma pop
@@ -1908,8 +1910,9 @@ void fn_800A1124(void *arg0) {
     }
 }
 
-M2C_UNK fn_800A1348(void *arg0) {
+void fn_800A1348(void *arg0) {
     extern const char lbl_803B8BCC[];
+    void fn_80379EB8(const char *, ...);
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
@@ -1949,7 +1952,7 @@ M2C_UNK fn_800A1348(void *arg0) {
 }
 
 void fn_800A142C(void) {
-    M2C_UNK fn_800A1348();
+    void fn_800A1348();
     fn_800A1348();
 }
 
