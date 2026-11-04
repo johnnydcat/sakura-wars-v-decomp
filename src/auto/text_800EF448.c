@@ -2101,9 +2101,9 @@ void fn_800F6E74(s32 arg0, s32 arg1) {
     fn_800F6CF8((void *)(arg0 - 0x34), arg1);
 }
 
-void fn_800F6E7C(s32 arg0) {
-    M2C_UNK fn_800F5ED8(s32);
-    fn_800F5ED8(arg0 - 0x34);
+void fn_800F6E7C(s32 arg0, s32 arg1) {
+    void fn_800F5ED8(s32, s32);
+    fn_800F5ED8(arg0 - 0x34, arg1);
 }
 
 void fn_800F6E84(s32 arg0) {
