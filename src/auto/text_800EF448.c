@@ -4226,6 +4226,20 @@ s32 fn_800FED50(void *arg0) {
     return fn_8019F2E8(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x4CC), 0, lbl_8056FFBC);
 }
 
+void *fn_800FEF04(void *arg0) {
+    M2C_UNK fn_8018C9F0();
+    extern u8 lbl_803F9E08[];
+    extern const f32 lbl_80572528;
+
+    fn_8018C9F0(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803F9E08;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_803F9E08 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x90) = lbl_80572528;
+    M2C_FIELD(arg0, s32 *, 0x48) |= 0x30;
+    return arg0;
+}
+
 #pragma push
 #pragma auto_inline off
 void fn_800FF144(s32 arg0, s32 arg1) {
