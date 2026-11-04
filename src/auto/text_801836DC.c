@@ -2319,6 +2319,12 @@ void fn_801C6048(void) {
     fn_801C3E70();
 }
 
+void fn_801C604C(void) {
+    M2C_UNK fn_801C3E70();
+
+    fn_801C3E70();
+}
+
 void fn_801C6050(void *arg0) {
     M2C_UNK fn_801C355C();
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 1);
