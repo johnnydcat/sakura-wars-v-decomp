@@ -850,6 +850,16 @@ s32 fn_8000FCC0(s32 arg0) {
     return 0;
 }
 
+s32 fn_8000FCE0(void) {
+    s32 fn_80010348(void *);
+    extern s32 lbl_8056FC88;
+
+    if (lbl_8056FC88 != 0) {
+        return fn_80010348((void *) lbl_8056FC88);
+    }
+    return -1;
+}
+
 void fn_8000FCF8(void) {
     void fn_800104B8(void *);
     extern s32 lbl_8056FC88;
@@ -3788,6 +3798,45 @@ void fn_80031A3C(void *arg0) {
         M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
     }
 }
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80031B38(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    extern M2C_UNK lbl_803E58E0[16];
+    extern const f32 lbl_80571148;
+    void *src;
+    f32 vz;
+    u32 uz;
+    f32 vy;
+    u32 uy;
+    f32 vx;
+    u32 ux;
+    f32 z;
+    f32 y;
+    f32 x;
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E58E0;
+    ((VBase4 *) arg0)->v13();
+    src = M2C_FIELD(arg0, void **, 0x2C);
+    vz = M2C_FIELD(src, f32 *, 0x10);
+    uz = __lwbrx(&vz, 0);
+    z = *(f32 *) &uz;
+    vy = M2C_FIELD(src, f32 *, 0xC);
+    uy = __lwbrx(&vy, 0);
+    y = *(f32 *) &uy;
+    vx = M2C_FIELD(src, f32 *, 8);
+    ux = __lwbrx(&vx, 0);
+    x = *(f32 *) &ux;
+    M2C_FIELD(arg0, f32 *, 0x3C) = x;
+    M2C_FIELD(arg0, f32 *, 0x40) = y;
+    M2C_FIELD(arg0, f32 *, 0x44) = z;
+    M2C_FIELD(arg0, f32 *, 0x48) = lbl_80571148;
+    return (M2C_UNK) arg0;
+}
+#pragma cplusplus reset
+#pragma pop
 
 void *fn_80031BE8(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
