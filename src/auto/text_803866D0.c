@@ -7411,12 +7411,11 @@ void fn_803AD10C(void) {
 #pragma cplusplus on
 extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
     VReader *reader = (VReader *) arg0;
-    s32 i;
 
     if (reader->unk4 == NULL) {
         return 0;
     }
-    for (i = arg1; i != 0; i--) {
+    while (arg1 != 0) {
         switch (M2C_FIELD(reader, s32 *, 0x10)) {
         case 0:
             reader->unk8 += 1;
@@ -7427,6 +7426,7 @@ extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
         default:
             return 0;
         }
+        arg1--;
     }
     return VReader_readCurrent(reader);
 }
@@ -7614,6 +7614,29 @@ s32 fn_803AD524(s32 *arg0, u8 *arg1) {
             }
         }
         next = entry[5];
+    }
+    return n;
+}
+
+s32 fn_803ADA40(s32 *arg0) {
+    s32 fn_803ADD20(s32 *, s32 *, s32);
+    s32 fn_803ADE54(u8 **, s32 *, u8 *);
+    s32 info[4];
+    s32 entry[4];
+    s32 n;
+    u8 *next;
+
+    if (fn_803ADD20(arg0, info, *arg0) == 0) {
+        return 0;
+    }
+    next = (u8 *) info[1];
+    n = 0;
+    for (;;) {
+        if (fn_803ADE54((u8 **) arg0, entry, next) == 0) {
+            break;
+        }
+        next = (u8 *) entry[3];
+        n++;
     }
     return n;
 }
