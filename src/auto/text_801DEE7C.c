@@ -22,3 +22,22 @@ void fn_801DF0E8(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
+
+extern u8 lbl_80408440[];
+extern u8 lbl_803C5830[];
+extern u8 lbl_804083F0[];
+extern f32 lbl_80573E4C;
+extern f32 lbl_80573E50;
+extern f32 lbl_80573E54;
+extern f32 lbl_80573E58;
+void fn_801DF114(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    M2C_UNK fn_800B9C4C(s32);
+    s32 sp8;
+
+    fn_800B9C4C((s32)arg0 + 0x98);
+    M2C_FIELD(arg0, s32 *, 4) &= 0xFFFF7FFF;
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
