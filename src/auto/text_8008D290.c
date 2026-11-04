@@ -74,7 +74,7 @@ void fn_8008D760(void *arg0) {
 
 #pragma dont_inline on
 s32 fn_8008D6FC(void *arg0) {
-    s32 fn_800A6B60();
+    s32 fn_800A6B60(void);
     s32 fn_800A3CB4(s32, s32);
     s32 v;
 
