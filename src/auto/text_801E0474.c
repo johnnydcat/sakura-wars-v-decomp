@@ -77,16 +77,16 @@ s32 fn_801E0EEC(void *arg0) {
 }
 
 void fn_801E0EF8(void *arg0, s32 arg1) {
-    extern void *lbl_8043B948;
+    extern void *lbl_8043B948[];
     extern const f32 lbl_80573ED0;
     extern const f32 lbl_80573ED8;
     extern const f32 lbl_80573EE4;
 
     if (arg1 != 0) {
         M2C_FIELD(arg0, s32 *, 0xE8) |= 8;
-        M2C_FIELD(lbl_8043B948, f32 *, 0x2C) = lbl_80573ED0;
-        M2C_FIELD(lbl_8043B948, f32 *, 0x30) = lbl_80573ED8;
-        M2C_FIELD(lbl_8043B948, f32 *, 0x34) = lbl_80573EE4;
+        M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = lbl_80573ED0;
+        M2C_FIELD(lbl_8043B948[0], f32 *, 0x30) = lbl_80573ED8;
+        M2C_FIELD(lbl_8043B948[0], f32 *, 0x34) = lbl_80573EE4;
         return;
     }
     M2C_FIELD(arg0, s32 *, 0xE8) &= ~8;
