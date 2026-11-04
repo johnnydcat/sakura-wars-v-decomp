@@ -6727,15 +6727,15 @@ s32 fn_8028567C(void *arg0, s32 *arg1) {
 }
 
 s32 fn_802868B4(void) {
-    extern u64 lbl_8048A030;
+    extern u64 lbl_8048A030[];
 
-    return lbl_8048A030 <= 1;
+    return lbl_8048A030[0] <= 1;
 }
-#pragma pop
-u64 fn_802868E4(void) {
-    extern u64 lbl_8048A030;
 
-    return lbl_8048A030;
+u64 fn_802868E4(void) {
+    extern u64 lbl_8048A030[];
+
+    return lbl_8048A030[0];
 }
 
 s32 fn_802868F8(arg0, arg1)
