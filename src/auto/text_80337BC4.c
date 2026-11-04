@@ -7514,6 +7514,17 @@ s32 fn_80363164(void *arg0) {
     return 1;
 }
 
+s32 *fn_803631E4(IdTable_803631E4 *table, u32 id) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if ((table->entries[i].flags & 0x80000000) && table->entries[i].id == id) {
+            return (s32 *) &table->entries[i];
+        }
+    }
+    return NULL;
+}
+
 #pragma pop
 void *fn_803632B4(Obj80362 *arg0) {
     s32 i;
