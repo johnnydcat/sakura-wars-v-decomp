@@ -4162,7 +4162,7 @@ u16 fn_800B97C4(void *arg0, u16 *arg1) {
 
     hash = 0;
     for (i = 0; i < 0xE; i++) {
-        hash = hash + (hash << 4);
+        hash *= 17;
         hash = (hash + *arg1) & 0xFFFF;
         arg1++;
     }
