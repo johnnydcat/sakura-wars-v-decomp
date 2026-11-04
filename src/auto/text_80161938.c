@@ -1209,10 +1209,12 @@ void fn_80175A34(void *arg0, s32 arg1) {
     void fn_80175A60(void *, u32);
     extern void *lbl_8056FF68;
 
-    if (arg1 == 0xB) {
+    switch (arg1) {
+    case 0xB:
         if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
             fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
         }
+        break;
     }
 }
 
@@ -1280,7 +1282,7 @@ s32 fn_80175CC0(void *arg0, s32 arg1, u32 arg2) {
         return 0;
     }
     t = &t[arg1];
-    if (arg2 >= t->count) {
+    if (t->count <= arg2) {
         return 0;
     }
     return t->items[arg2] + 4;
