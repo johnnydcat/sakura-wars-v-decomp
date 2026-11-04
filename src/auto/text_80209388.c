@@ -1,6 +1,17 @@
 /* Functions from 0x80209388 to 0x80211860, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    union {
+        f32 f;
+        s32 i;
+    } value;
+    void *obj;
+    s32 unk8;
+    s32 unkC;
+    s32 type;
+} Variant;
+
 #pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
