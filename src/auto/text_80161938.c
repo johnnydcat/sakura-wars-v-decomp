@@ -854,6 +854,23 @@ void fn_80168898(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80168C94(void *arg0) {
+    DelObj10 *owned;
+
+    owned = *M2C_FIELD(arg0, DelObj10 ***, 0x48);
+    if (owned != NULL) {
+        delete owned;
+        *M2C_FIELD(arg0, void ***, 0x48) = NULL;
+    }
+    owned = M2C_FIELD(arg0, DelObj10 **, 0x4C);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x4C) = NULL;
+    }
+}
+#pragma cplusplus reset
+
 void fn_80168D1C(void) {
     M2C_UNK fn_800BE474(s32, M2C_UNK);
     extern void *lbl_8056FF90;
