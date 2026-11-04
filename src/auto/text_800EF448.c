@@ -31,6 +31,7 @@ static inline void UnkVec3_Set(UnkVec3 *v, f32 x, f32 y, f32 z) {
 
 M2C_UNK fn_8018CC3C();
 M2C_UNK fn_801978CC();
+M2C_UNK fn_8018CEA4();
 
 #pragma cplusplus on
 struct ActorVt {
