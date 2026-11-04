@@ -170,10 +170,10 @@ void fn_80218698(void *dst, const void *src, u32 n) {
 void fn_80218754(void *dst, const void *src, u32 n) {
     u8 *d = (u8 *) dst + n;
     const u8 *s = (const u8 *) src + n;
-    u32 i;
+    unsigned int i;
 
     i = (u32) d & 3;
-    if (i != 0) {
+    if (i) {
         n -= i;
         do {
             *--d = *--s;
