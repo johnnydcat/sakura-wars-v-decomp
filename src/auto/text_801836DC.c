@@ -212,6 +212,17 @@ void fn_80184870(void *arg0) {
     M2C_FIELD(arg0, void **, 0x5C) = NULL;
 }
 
+s32 fn_80184964(void *arg0, s32 arg1, s32 arg2) {
+    void *e;
+
+    for (e = M2C_FIELD(arg0, void **, 0x5C); e != NULL; e = M2C_FIELD(e, void **, 0)) {
+        if (M2C_FIELD(e, s32 *, 0xC) == arg1 && M2C_FIELD(e, s32 *, 0x10) == arg2) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 void fn_801849A0(void *arg0) {
     void *temp_r3;
 
@@ -405,10 +416,12 @@ void fn_80188088(void *arg0) {
 #pragma auto_inline off
 s32 fn_80188764(void) {
     extern void *lbl_8056FFBC;
+    s32 ready;
     s32 var_r3;
 
     var_r3 = 0;
-    if (Unk0Ready() != 0 && M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 2) {
+    ready = Unk0Ready();
+    if (ready != 0 && M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 2) {
         var_r3 = 1;
     }
     return var_r3;
