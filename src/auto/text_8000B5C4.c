@@ -1992,6 +1992,16 @@ void fn_800173D4(void) {
     }
 }
 
+void fn_800173EC(void) {
+    if (lbl_8056FD48 != 0) {
+        lbl_8056FD48 -= 1;
+    }
+    if (lbl_8056FD48 == 0) {
+        lbl_8056EC78 = 1;
+        lbl_8056FD44 = 0;
+    }
+}
+
 void fn_8001741C(void) {
     lbl_8056EC78 = 0;
     lbl_8056FD48 += 1;
