@@ -27,8 +27,8 @@ static inline s32 TRKAppendByte(TRKBufferBody *buffer, u8 value) {
     if (buffer->position >= 0x880) {
         return 0x301;
     }
-    buffer->data[buffer->position++] = value;
     buffer->length++;
+    buffer->data[buffer->position++] = value;
     return 0;
 }
 
