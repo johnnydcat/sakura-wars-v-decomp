@@ -1527,11 +1527,11 @@ s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) {
 #pragma use_lmw_stmw on
 s32 fn_80226E84(void *arg0, u8 *arg1, s32 arg2) {
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
-    s32 i;
+    u32 size;
     s32 err;
     s32 pos;
     u32 avail;
-    u32 size;
+    s32 i;
 
     i = 0;
     err = 0;
