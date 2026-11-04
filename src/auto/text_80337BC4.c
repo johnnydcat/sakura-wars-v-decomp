@@ -1153,6 +1153,15 @@ void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     }
 }
 
+void fn_80348090(s32 arg0, void *arg1) {
+    s32 nandConvertErrorCode();
+    if (arg0 == 0) {
+        M2C_FIELD(M2C_FIELD(arg1, void **, 8), s8 *, 0x89) = 7;
+        M2C_FIELD(M2C_FIELD(arg1, void **, 8), s8 *, 0x8A) = 2;
+    }
+    M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
+}
+
 void fn_803482B0(char *dst, const char *path) {
     s32 fn_8021C530(const char *, const char *);
     u32 strlen(const char *);
