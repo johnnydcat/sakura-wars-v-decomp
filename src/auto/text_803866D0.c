@@ -1643,6 +1643,8 @@ void fn_80396AD8(f32 *arg0, f32 farg0, f32 farg1) {
 }
 #pragma pop
 
+#pragma push
+#pragma auto_inline off
 void fn_80396BE0(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) * farg0);
     M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) * farg0);
