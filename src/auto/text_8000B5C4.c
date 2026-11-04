@@ -175,10 +175,9 @@ extern "C" { static inline void CallVTask11(void *p) { ((VTask *) p)->v11(); } }
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
-typedef struct ObjFlags {
-    u32 unk0_0 : 1;
-    u32 dead : 1;
-} ObjFlags;
+static inline s32 Obj_IsDead(void *p) {
+    return (M2C_FIELD(p, u32 *, 0) & 0x40000000) != 0;
+}
 
 static inline void SetRot_8002CC84(void *arg0, void *arg1) {
     s32 fn_8002246C(s32, s32);
