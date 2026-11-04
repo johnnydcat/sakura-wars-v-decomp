@@ -1128,6 +1128,13 @@ void fn_802FD5FC(void *arg0) {
     }
 }
 
+void fn_80301DC8(ConnEntry *conn) {
+    M2C_UNK fn_802D8E00(void *);
+
+    fn_802D8E00((u8 *) conn + 8);
+    conn->state = 0;
+}
+
 u8 fn_80302C24(void *arg0, void *arg1) {
     s32 fn_8021864C(void *, void *, s32);
     u16 type;
