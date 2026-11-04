@@ -73,6 +73,22 @@ static inline void StrIter_Set(StrIter *it, s8 c) {
 
 typedef struct { f32 f[9]; s32 i[3]; } Params;
 
+static inline void Params_Set(Params *q, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8,
+                              s32 i0, s32 i1, s32 i2) {
+    q->f[0] = f0;
+    q->f[1] = f1;
+    q->f[2] = f2;
+    q->f[3] = f3;
+    q->f[4] = f4;
+    q->f[5] = f5;
+    q->f[6] = f6;
+    q->f[7] = f7;
+    q->f[8] = f8;
+    q->i[0] = i0;
+    q->i[1] = i1;
+    q->i[2] = i2;
+}
+
 extern s32 lbl_80570B74;
 extern f32 lbl_8056FBB0;
 extern f32 lbl_8056FBB4;
@@ -4349,29 +4365,21 @@ void fn_8039B944(s32 arg0, s32 arg1) {
 }
 
 void fn_8039B950(void) {
-    typedef struct {
-        f32 a[4];
-        f32 b[4];
-        u8 c[0x20];
-        u8 d[0x50];
-    } Defaults;
-    extern const Defaults lbl_803DB7D0;
+    static const f32 a[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+    static const f32 b[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    static const f32 c[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    static const f32 e[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
     extern s32 lbl_8056E020[];
     void fn_8039EBFC();
-    const Defaults *src = &lbl_803DB7D0;
     u8 *d;
     u8 *p = (u8 *) lbl_8056E020;
     s32 i;
     s32 j;
     f32 *q;
-    const f32 *a;
-    const f32 *b;
 
     M2C_FIELD(p, s32 *, 0xAC) = 0;
     M2C_FIELD(p, s32 *, 0xB0) = 0;
     q = (f32 *) (p + 0xE8);
-    a = src->a;
-    b = src->b;
     q[0] = a[0];
     q[1] = a[1];
     q[2] = a[2];
@@ -4382,12 +4390,12 @@ void fn_8039B950(void) {
     q[7] = b[3];
     d = p + 0x108;
     for (i = 0; i < 3; i++) {
-        fn_8039EBFC(d, src->c, 0x20);
+        fn_8039EBFC(d, c, 0x20);
         d += 0x20;
     }
     d = p + 0x168;
     for (j = 0; j < 8; j++) {
-        fn_8039EBFC(d, src->d, 0x50);
+        fn_8039EBFC(d, e, 0x50);
         d += 0x50;
     }
     fn_8039B2D0(0x10);
