@@ -20,6 +20,51 @@ typedef struct {
     s32 type;
 } Variant;
 
+void fn_800856A4(void *arg0) {
+    s32 fn_80095D1C(s32);
+    s32 fn_8007FA44();
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    Variant v;
+    Variant v2;
+    void *obj;
+    s32 count;
+
+    if (fn_80095D1C(0x105) == 0) {
+        v.obj = NULL;
+        v.value.i = 0;
+        v.type = 0;
+        M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+        fn_8009AE54((s32) arg0 + 0x29C, &v);
+        if (&v.obj != NULL) {
+            obj = v.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+    } else {
+        v2.value.i = fn_8007FA44();
+        v2.obj = NULL;
+        v2.type = 0;
+        M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+        fn_8009AE54((s32) arg0 + 0x29C, &v2);
+        if (&v2.obj != NULL) {
+            obj = v2.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+    }
+}
+
 void fn_8008822C(void *arg0) {
     M2C_UNK fn_80095D1C(s32);
     M2C_UNK fn_80075484(s32, s32);
