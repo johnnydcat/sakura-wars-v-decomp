@@ -555,6 +555,7 @@ extern "C" s32 fn_80096EF0(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4
 
 extern "C" void fn_8000ED4C(const char *, ...);
 extern const char lbl_803B8850[];
+#pragma cplusplus on
 extern "C" s32 fn_80096F90(s32 arg0, Msg *msg) {
     MsgEntry *e;
 
@@ -564,7 +565,7 @@ extern "C" s32 fn_80096F90(s32 arg0, Msg *msg) {
         }
     }
     if ((u32) msg->id >= 0x100) {
-        fn_8000ED4C(lbl_803B8850);
+        fn_8000ED4C(lbl_803B8850, msg->id);
     }
     return 0;
 }
@@ -579,6 +580,30 @@ extern "C" s32 fn_80096F90(s32 arg0, Msg *msg) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+s32 fn_800972B8(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_80096AF8(void *, s32, void *, s32);
+    void fn_800973F4(void *, s32);
+    void fn_800974A4(void *);
+    s32 i;
+    s32 ofs;
+
+    M2C_FIELD(arg0, s32 *, 0x48) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x4C) = arg4;
+    M2C_FIELD(arg0, s32 *, 0x134) = arg4;
+    M2C_FIELD(arg0, s32 *, 0x140) |= 0x2000;
+    for (i = 0, ofs = 0; i < arg1; i++, ofs += 4) {
+        fn_80096AF8(*(void **) (M2C_FIELD(arg0, u8 **, 0x38) + ofs), (s32) arg0, arg2, -1);
+        arg2 = (u8 *) arg2 + 0x1C;
+    }
+    for (i = 0; i < arg1; i++) {
+        fn_800973F4(arg0, i);
+    }
+    fn_800974A4(arg0);
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 void fn_80097364(void *arg0) {
     M2C_UNK fn_800B6C78(void *);
