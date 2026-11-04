@@ -5774,18 +5774,27 @@ s32 fn_8010EAA8(void *arg0, s32 arg1) {
     s32 fn_8010E278(s32, void *, s32);
     s32 fn_8010E650(s32, void *, s32);
     s32 p;
+    void *q;
 
     switch (arg1) {
     case 10:
         p = fn_8000D760(0x3C);
         if (p != 0) {
-            p = fn_8010E278(p, arg0 != NULL ? (u8 *) arg0 + 0x34 : arg0, M2C_FIELD(arg0, s32 *, 0x4C));
+            q = arg0;
+            if (arg0 != NULL) {
+                q = (u8 *) arg0 + 0x34;
+            }
+            p = fn_8010E278(p, q, M2C_FIELD(arg0, s32 *, 0x4C));
         }
         return p;
     case 11:
         p = fn_8000D760(0x3C);
         if (p != 0) {
-            p = fn_8010E650(p, arg0 != NULL ? (u8 *) arg0 + 0x34 : arg0, M2C_FIELD(arg0, s32 *, 0x4C));
+            q = arg0;
+            if (arg0 != NULL) {
+                q = (u8 *) arg0 + 0x34;
+            }
+            p = fn_8010E650(p, q, M2C_FIELD(arg0, s32 *, 0x4C));
         }
         return p;
     }
