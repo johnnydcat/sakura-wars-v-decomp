@@ -2569,10 +2569,10 @@ void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, 
     u32 i;
     s32 n;
 
-    count = (u32) (arg3 * arg2) >> 1;
-    p = arg1;
     i = 0;
     n = 0;
+    p = arg1;
+    count = (u32) (arg3 * arg2) >> 1;
     while (i < count) {
         arg4(arg0, n, *p & 0xF);
         arg4(arg0, n + 1, (*p >> 4) & 0xF);
@@ -4055,13 +4055,13 @@ void fn_8039F728(f32 *arg0, f32 *arg1, f32 *arg2) {
     arg0[3] = tmp[3];
 }
 
-void fn_8039F7B4(f32 *arg0, f32 *arg1) {
+void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
     void fn_80346B60(f32 *, f32 *);
     f32 q[4];
-    f32 x = arg1[0];
-    f32 y = arg1[1];
-    f32 z = arg1[2];
     f32 w = arg1[3];
+    f32 z = arg1[2];
+    f32 y = arg1[1];
+    f32 x = arg1[0];
 
     q[0] = x;
     q[1] = y;
@@ -4156,8 +4156,8 @@ void fn_8039FB14(s32 *out, void *q) {
     scale = lbl_80575BE8;
     out[0] = scale * angles[0];
     out[1] = scale * angles[1];
-    out[3] = 0;
     out[2] = scale * angles[2];
+    out[3] = 0;
 }
 #pragma dont_inline reset
 s32 fn_8039FE3C(void) {
@@ -4458,7 +4458,15 @@ void fn_803A0C68(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
 }
 
+s32 fn_803A0DFC(const f32 *arg0) {
+    extern const f32 lbl_80575C04;
+    s32 r = lbl_80575C04 * arg0[0];
+    s32 g = lbl_80575C04 * arg0[1];
+    s32 b = lbl_80575C04 * arg0[2];
+    s32 a = lbl_80575C04 * arg0[3];
 
+    return (r & 0xFF) | ((g << 8) & 0xFF00) | (((b << 16) & 0xFF0000) | ((a << 24) & 0xFF000000));
+}
 
 u32 fn_803A0E70(u32 arg0, u32 arg1) {
     u32 r = (((arg0 & 0xFF) * (arg1 & 0xFF)) + 0xFF) >> 8;
@@ -7373,14 +7381,10 @@ void fn_803AD10C(void) {
 
 #pragma cplusplus on
 extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
-    extern u8 *lbl_8056FC10;
     VReader *reader = (VReader *) arg0;
-    void *node;
-    u8 *data;
     s32 i;
 
-    node = reader->unk4;
-    if (node == NULL) {
+    if (reader->unk4 == NULL) {
         return 0;
     }
     for (i = arg1; i != 0; i--) {
@@ -7395,13 +7399,7 @@ extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
             return 0;
         }
     }
-    node = M2C_FIELD(reader->unk4, void **, 0);
-    if (node != NULL) {
-        data = (u8 *) node + 0xC;
-    } else {
-        data = lbl_8056FC10;
-    }
-    return reader->read(data + reader->unk8);
+    return VReader_readCurrent(reader);
 }
 #pragma cplusplus reset
 
