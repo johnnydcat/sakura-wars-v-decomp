@@ -23,6 +23,13 @@ typedef struct {
     s32 b;
 } Pair_80570BD0;
 
+typedef struct AttrSet {
+    u8 pad0[6];
+    u8 count;
+    u8 used;
+    u8 *entries;
+} AttrSet;
+
 typedef struct Color4f {
     f32 r;
     f32 g;
