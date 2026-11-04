@@ -247,6 +247,28 @@ extern "C" void fn_8014C0FC(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8014C1B0(void *arg0) {
+    s32 zero;
+    s32 off;
+    s32 i;
+
+    zero = 0;
+    for (i = 0, off = 0; i < M2C_FIELD(arg0, s32 *, 0x6C); off += 4, i++) {
+        if (*(DelObj8014 **)(M2C_FIELD(arg0, u8 **, 0x68) + off) != NULL) {
+            delete *(DelObj8014 **)(M2C_FIELD(arg0, u8 **, 0x68) + off);
+            *(s32 *)(M2C_FIELD(arg0, u8 **, 0x68) + off) = zero;
+        }
+    }
+    if (M2C_FIELD(arg0, void **, 0x68) != NULL) {
+        fn_8000D82C(M2C_FIELD(arg0, void **, 0x68));
+        M2C_FIELD(arg0, void **, 0x68) = NULL;
+    }
+    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+}
+#pragma cplusplus off
+
 #pragma cplusplus off
 
 #pragma cplusplus off
