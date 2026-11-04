@@ -1,6 +1,17 @@
 /* Functions from 0x80079480 to 0x8007BD18, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Rect8007 {
+    f32 x, y, w, h;
+} Rect8007;
+
+typedef struct View8007 {
+    u8 pad[0xC];
+    s16 w, h;
+    u8 pad2[8];
+    f32 l, t, r, b;
+} View8007;
+
 #pragma cplusplus on
 struct VNode8007 {
     u8 pad[0x10];
