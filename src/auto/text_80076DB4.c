@@ -203,6 +203,53 @@ s32 fn_80077FA8(void *arg0) {
     return 0;
 }
 
+s32 fn_80078364(void *arg0, u16 *arg1, s32 arg2, u32 arg3, u32 arg4) {
+    *arg1 = 0;
+    switch (arg2) {
+    case 0:
+        if (arg3 - 1000 > 9000 - 1 || arg4 != 0) {
+            return 0;
+        }
+        *arg1 = (arg2 << 14) | arg3;
+        return 1;
+    case 1:
+    case 2:
+        if (arg3 > 99 || arg4 > 99) {
+            return 0;
+        }
+        *arg1 = arg4 | (arg2 << 14) | (arg3 << 7);
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+void fn_800783EC(void) {
+    M2C_UNK fn_800A6BDC(s32, s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    Variant v;
+    void *obj;
+    s32 count;
+    s32 i;
+
+    for (i = 0xC0; i <= 0xFF; i++) {
+        v.obj = NULL;
+        v.value.i = 0;
+        v.type = 0;
+        fn_800A6BDC(0, i, &v);
+        if (&v.obj != NULL) {
+            obj = v.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+    }
+}
+
 s32 fn_800787D8(void *arg0) {
     s32 temp_r0;
 
