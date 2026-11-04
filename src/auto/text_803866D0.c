@@ -2830,9 +2830,9 @@ s32 fn_803A3048(void *arg0, u32 arg1) {
 #pragma auto_inline off
 s32 fn_803A30BC(s32 arg0) {
     void *p = (void *)arg0;
-    s32 var_r5;
     u32 temp_r4;
     u32 temp_r0;
+    s32 var_r5;
 
     var_r5 = 0;
     if (p != NULL && M2C_FIELD(p, s32 *, 4) != 0) {
