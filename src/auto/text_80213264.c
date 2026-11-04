@@ -129,7 +129,7 @@ s32 fn_80213EA0(void) {
     return temp_r31 + fn_801D3580(temp_r30, 2);
 }
 
-s32 fn_80214040(s32 *arg0) {
+s32 fn_80214040(const s32 *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_800A3470(s32, u8 *);
     s32 fn_800A6B18();
