@@ -1416,6 +1416,26 @@ s32 fn_80346ED0(const char *arg0) {
     return nandConvertErrorCode(ret);
 }
 
+#pragma push
+#pragma auto_inline off
+s32 fn_80346F80(void *arg0) {
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized(void);
+    void nandGenerateAbsPath(char *, const char *);
+    s32 fn_8030FA70(const char *);
+
+    if (nandIsInitialized() == 0) {
+        return -0x80;
+    }
+    {
+        char path[64] = "";
+
+        nandGenerateAbsPath(path, arg0);
+        return nandConvertErrorCode(fn_8030FA70(path));
+    }
+}
+#pragma pop
+
 s32 fn_80347100(const char *arg0, s32 arg1, void *arg2) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
