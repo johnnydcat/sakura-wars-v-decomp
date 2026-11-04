@@ -1021,7 +1021,7 @@ s32 fn_8036B194(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 u8 *fn_8036B1F4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_8036AC38(void *);
+    s32 fn_8036AC38(void *);
     void fn_8039E28C(u8 *);
     s32 temp_r5;
     u8 *var_r31;
