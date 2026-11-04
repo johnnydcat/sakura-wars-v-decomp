@@ -96,6 +96,10 @@ M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
 void *fn_802ABFF0(void *, s32);
 void fn_802AC050(void *);
 
+static inline void *Sched_list(void *self, s32 i) {
+    return (u8 *) self + i * 0xC;
+}
+
 static inline void *Sched_ctor(u8 *self) {
     fn_80215630(self, fn_802AC050, fn_802ABFF0, 0xC, 3);
     M2C_FIELD(self, s32 *, 0x24) = 0;
@@ -299,6 +303,56 @@ s32 fn_802AC360(void *arg0) {
     fn_803545C0((u8 *) arg0 + 0x34);
     return (s32) temp_r3;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_802B1890(void *, void **);
+extern "C" M2C_UNK OSSleepThread(void *);
+extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
+    typedef struct {
+        u32 count;
+        ListNode head;
+    } JobList;
+    typedef struct {
+        JobList lists[3];
+        VJob *current;
+        u8 unk28;
+        u8 unk2C[8];
+        u8 unk34[8];
+    } Self;
+    Self *self = (Self *) arg0;
+    void *sp8;
+    s32 i;
+    s32 level;
+    VJob *job;
+    ListNode *it;
+    ListNode *cur;
+
+    level = OSDisableInterrupts();
+    if (arg1 == self->current) {
+        arg1->slot3();
+        while (arg1 == self->current) {
+            OSSleepThread(self->unk34);
+        }
+    } else {
+        for (i = 0; i < 3; i++) {
+            for (it = self->lists[i].head.next; it != &self->lists[i].head;) {
+                cur = it;
+                it = it->next;
+                job = (VJob *) ((u8 *) cur - 4);
+                if (job == arg1) {
+                    sp8 = cur;
+                    fn_802B1890(&self->lists[i], &sp8);
+                    job->unkC = 0;
+                    job->slot2();
+                    break;
+                }
+            }
+        }
+    }
+    OSRestoreInterrupts(level);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 void fn_802AC4E0(void *arg0) {
     typedef struct {
