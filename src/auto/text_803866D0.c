@@ -3477,9 +3477,9 @@ void fn_803A4B68(s32 arg0, s32 arg1) {
 
 void fn_803A4B74(s32 arg0, s32 arg1) {
     M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    void fn_803A437C();
+    s32 fn_803A437C();
 
-    fn_803A33DC(arg0, arg1, fn_803A437C);
+    fn_803A33DC(arg0, arg1, (void (*)()) fn_803A437C);
 }
 
 s32 fn_803A4FF4(void *arg0) {
