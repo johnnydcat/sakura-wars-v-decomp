@@ -989,6 +989,21 @@ s32 fn_8022079C(const u16 *s1, const u16 *s2) {
     return c1 - c2;
 }
 
+u16 *fn_802207D0(u16 *str, u32 c) {
+    u16 *p = str - 1;
+    u32 ch;
+
+    while ((ch = *++p) != 0) {
+        if (ch == c) {
+            return p;
+        }
+    }
+    if (c != 0) {
+        return NULL;
+    }
+    return p;
+}
+
 s32 fn_80220874(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 OSGetConsoleType();
     M2C_UNK fn_80227FF0(s32, s32, s32 *, s32);
@@ -9186,17 +9201,17 @@ s64 fn_802910DC(s32 arg0) {
     extern s32 lbl_80570120;
     extern const char lbl_803D2DD8[];
     s32 (*cb)(s32);
-    s64 ret;
+    s32 ret;
 
     if (lbl_80570120 != 0 && (cb = M2C_FIELD(lbl_80570120, s32 (**)(s32), 0x38)) != NULL) {
         ret = cb(arg0);
     } else {
         ret = fn_8028FD98(lbl_803D2DD8, 0x104, lbl_803D2DD8 + 0x3C, 0, -0xCB);
     }
-    if (ret < 0) {
-        return fn_8028FD98(lbl_803D2DD8, 0x123, lbl_803D2DD8 + 0x48, 0, -0xCB);
+    if ((s64)ret >= 0) {
+        return ret;
     }
-    return ret;
+    return fn_8028FD98(lbl_803D2DD8, 0x123, lbl_803D2DD8 + 0x48, 0, -0xCB);
 }
 
 s32 fn_80291B9C(s32 arg0) {
