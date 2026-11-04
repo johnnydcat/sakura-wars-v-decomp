@@ -990,6 +990,38 @@ s32 fn_8033C050(s32 arg0, s32 arg1, s32 arg2) {
     return ret;
 }
 
+s32 fn_8033C110(s32 arg0) {
+    extern s32 hid_8056F814;
+    void *iosAllocAligned(s32, u32, u32);
+    s32 __ios_Ipc2(void *, s32);
+    void *req;
+    void **rp;
+    void *r;
+    s32 ret;
+
+    rp = &req;
+    ret = 0;
+    if (rp == NULL) {
+        ret = -4;
+    } else {
+        r = iosAllocAligned(hid_8056F814, 0x40, 0x20);
+        *rp = r;
+        if (r == NULL) {
+            ret = -0x16;
+        } else {
+            M2C_FIELD(r, s32 *, 0x20) = 0;
+            M2C_FIELD(*rp, s32 *, 0x24) = 0;
+            M2C_FIELD(*rp, s32 *, 0x28) = 0;
+            M2C_FIELD(r, s32 *, 0) = 2;
+            M2C_FIELD(r, s32 *, 8) = arg0;
+        }
+    }
+    if (ret == 0) {
+        ret = __ios_Ipc2(req, 0);
+    }
+    return ret;
+}
+
 void *iosAllocAligned(s32 heap, u32 size, u32 align) {
     void *fn_8033D070(s32, u32, u32);
     return fn_8033D070(heap, size, align);
@@ -1061,16 +1093,12 @@ void fn_8033DA00(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     u16 old;
     u32 cur;
     u32 changed;
-    u8 flag;
-    u32 bits;
 
     old = M2C_FIELD(arg0, u32 *, 0);
     masked = arg3 & 0x9FFF;
     M2C_FIELD(arg0, u32 *, 0) = masked;
     if (arg1 == 1) {
-        flag = M2C_FIELD(arg0, u8 *, 0x555);
-        bits = arg4 & ~((s32)(-(s32)flag | flag) >> 31);
-        M2C_FIELD(arg0, u32 *, 0) = masked | (bits & 0x6000);
+        M2C_FIELD(arg0, u32 *, 0) = masked | ((M2C_FIELD(arg0, u8 *, 0x555) ? 0 : arg4) & 0x6000);
     }
     cur = M2C_FIELD(arg0, u32 *, 0);
     changed = cur ^ old;
@@ -1080,10 +1108,8 @@ void fn_8033DA00(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5) {
         u16 oldb;
         u16 curb;
 
-        flag = M2C_FIELD(arg0, u8 *, 0x555);
-        bits = M2C_FIELD(arg0, u32 *, 0x60);
-        oldb = bits;
-        curb = arg5 & ~((s32)(-(s32)flag | flag) >> 31);
+        oldb = M2C_FIELD(arg0, u32 *, 0x60);
+        curb = M2C_FIELD(arg0, u8 *, 0x555) ? 0 : arg5;
         M2C_FIELD(arg0, u32 *, 0x60) = curb;
         changed = curb ^ oldb;
         M2C_FIELD(arg0, u32 *, 0x64) = changed & curb;
