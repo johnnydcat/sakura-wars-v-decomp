@@ -95,6 +95,47 @@ s32 fn_80096314(void *arg0, s32 arg1) {
     return 0;
 }
 
+#pragma cplusplus on
+void fn_80096344(void *arg0, s32 arg1) {
+    AttachEntry *prev = 0;
+    AttachEntry *e = M2C_FIELD(arg0, AttachEntry **, 0x34);
+
+    while (e != 0) {
+        if (e->id == arg1) {
+            if (prev == 0) {
+                M2C_FIELD(arg0, AttachEntry **, 0x34) = e->next;
+            } else {
+                prev->next = e->next;
+            }
+            fn_8009753C(M2C_FIELD(arg0, void **, 0x38), e->id);
+            e->obj->destroy();
+            fn_8000D810(e);
+            return;
+        }
+        prev = e;
+        e = e->next;
+    }
+}
+
+#pragma cplusplus on
+void fn_800963D8(void *arg0) {
+    AttachEntry *e;
+    AttachEntry *next;
+
+    e = M2C_FIELD(arg0, AttachEntry **, 0x34);
+    while (e != 0) {
+        next = e->next;
+        fn_8009753C(M2C_FIELD(arg0, void **, 0x38), e->id);
+        e->obj->destroy();
+        fn_8000D810(e);
+        e = next;
+    }
+    M2C_FIELD(arg0, void **, 0x34) = 0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 void fn_8009690C(s32 arg0) {
     extern s32 lbl_8056FE28;
     lbl_8056FE28 = arg0;
