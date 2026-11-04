@@ -1128,6 +1128,22 @@ void fn_802FD5FC(void *arg0) {
     }
 }
 
+void fn_80300F2C(ConnEntry *conn) {
+    M2C_UNK fn_802F185C(u16);
+    void fn_80301DC8(ConnEntry *);
+    extern u8 lbl_804DCBA0[];
+    extern u8 lbl_8041FE88[];
+
+    if (lbl_804DCBA0[0x4630] >= 4) {
+        fn_802D87C0((void *) 0xA0003, lbl_8041FE88, conn->state, conn->handle);
+    }
+    fn_802F185C(conn->handle);
+    if (conn->callback != NULL) {
+        conn->callback(0xFFF1);
+    }
+    fn_80301DC8(conn);
+}
+
 ConnEntry *fn_80301CC4(u32 arg0) {
     extern u8 lbl_804DCBA0[];
     ConnEntry *conn = (ConnEntry *) (lbl_804DCBA0 + 0x3C);
@@ -2150,11 +2166,15 @@ void fn_803127D0(void) {
 
 void fn_80312B80(void) {
     extern void *__GXData;
-    void *gx = __GXData;
-    u32 dirty = M2C_FIELD(gx, u8 *, 0x5FB);
-    void *p = gx;
-    u32 i = 0;
+    void *p;
+    void *gx;
+    u32 i;
+    u32 dirty;
 
+    i = 0;
+    gx = __GXData;
+    dirty = M2C_FIELD(gx, u8 *, 0x5FB);
+    p = gx;
     do {
         if (dirty & 1) {
             *(volatile u8 *) 0xCC008000 = 8;
