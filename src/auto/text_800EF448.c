@@ -1986,7 +1986,7 @@ void fn_800F8668(void) {
 }
 
 void fn_800F8CA8(void *arg0) {
-    M2C_UNK fn_800F832C(s32);
+    void fn_800F832C(s32);
     M2C_UNK fn_8018CC3C();
 
     fn_800F832C(M2C_FIELD(arg0, s32 *, 0x4C));
