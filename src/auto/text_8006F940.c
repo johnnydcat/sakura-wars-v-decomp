@@ -256,6 +256,7 @@ extern "C" void fn_800704E4(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
+#pragma dont_inline off
 #pragma cplusplus reset
 
 void *fn_800708C8(void *arg0) {
