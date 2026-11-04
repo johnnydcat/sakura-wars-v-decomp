@@ -7917,12 +7917,12 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = tbl->a;
+        M2C_FIELD(arg0, const void **, 0x68) = &tbl->a[0];
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
-        M2C_FIELD(arg0, const void **, 0x70) = tbl->b;
+        M2C_FIELD(arg0, const void **, 0x70) = &tbl->b[0];
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
-        M2C_FIELD(arg0, const void **, 0x78) = tbl->c;
-        M2C_FIELD(arg0, const void **, 0x7C) = tbl->d;
+        M2C_FIELD(arg0, const void **, 0x78) = &tbl->c[0];
+        M2C_FIELD(arg0, const void **, 0x7C) = &tbl->d[0];
     }
     return arg0;
 }
@@ -9398,6 +9398,11 @@ void *fn_80129214(void *arg0) {
     *(void **)((char *)arg0 + 0x10) = lbl_803FE4A0;
     *(void **)((char *)arg0 + 0x34) = lbl_803FE4A0 + 0x38;
     return arg0;
+}
+
+void fn_80129258(void) {
+    M2C_UNK fn_8018CC3C();
+    fn_8018CC3C();
 }
 
 void *fn_80129314(void *arg0) {
