@@ -56,8 +56,8 @@ typedef struct HookState {
         s32 unk8;
     } slots[3][6];
     /* 0x200 */ u8 pad200[0x1A8];
-    /* 0x3A8 */ s32 running[8];
-    /* 0x3C8 */ s32 counts[8];
+    /* 0x3A8 */ volatile s32 running[8];
+    /* 0x3C8 */ volatile s32 counts[8];
 } HookState;
 
 extern HookState lbl_80460E38;
@@ -8946,6 +8946,27 @@ s32 fn_8028567C(void *arg0, s32 *arg1) {
 
     *arg1 = 0;
     *arg1 = fn_802824F0(M2C_FIELD(arg0, s32 *, 4) + 0xC1, fn_80282748(0xC1, 0xC2), M2C_FIELD(arg0, s32 *, 4));
+    return 1;
+}
+
+s32 fn_802863EC(void *arg0, s32 arg1, s32 *arg2) {
+    void *fn_8028507C(void *, s32);
+    s32 fn_802824F0();
+    u8 *entry;
+    u32 value;
+    s32 result;
+
+    *arg2 = 0;
+    entry = fn_8028507C(arg0, arg1);
+    if (entry == NULL) {
+        return 0;
+    }
+    value = fn_802824F0(entry + 0x2A, fn_80282748(0x2A, 0x2C));
+    result = (value & 0x7F) | ((value >> 1) & 0x3F80);
+    if (result == 0) {
+        return 0;
+    }
+    *arg2 = result;
     return 1;
 }
 
