@@ -58,6 +58,14 @@ struct VObj80326 {
 };
 
 extern "C" M2C_UNK fn_80331160(void *, void **);
+
+struct ListOwner8032 {
+    u8 pad[0x1C];
+    u32 size;
+    void *head;
+    u8 pad24[4];
+    VObj80326 *child;
+};
 struct ChildList {
     void **head;
     void **tail;
@@ -163,8 +171,8 @@ extern "C" void fn_80326C40(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u8 *, 0x20) == 1) {
         f32 x0;
         f32 y0;
-        f32 w;
         f32 y1;
+        f32 w;
         f32 h;
         f32 x1;
 
@@ -179,15 +187,13 @@ extern "C" void fn_80326C40(void *arg0, void *arg1) {
         M2C_FIELD(arg0, f32 *, 0) = x0;
         M2C_FIELD(arg0, f32 *, 0xC) = y1;
     } else {
-        f32 zero;
         f32 w;
         f32 h;
 
         h = M2C_FIELD(arg1, f32 *, 0x1C);
-        zero = lbl_803D8440[0];
         w = M2C_FIELD(arg1, f32 *, 0x18);
-        M2C_FIELD(arg0, f32 *, 0) = zero;
-        M2C_FIELD(arg0, f32 *, 4) = zero;
+        M2C_FIELD(arg0, f32 *, 0) = lbl_803D8440[0];
+        M2C_FIELD(arg0, f32 *, 4) = lbl_803D8440[0];
         M2C_FIELD(arg0, f32 *, 8) = w;
         M2C_FIELD(arg0, f32 *, 0xC) = h;
     }
@@ -261,18 +267,21 @@ extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
 
 void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, void *arg1) {
     M2C_UNK fn_80331160(void *, void **);
-    struct It { void *p; } it, end, cur, pos;
+    struct It { void *p; } it, end, pos;
+    void *cur;
+    void *zero;
 
     it.p = arg0->head;
     end.p = &arg0->head;
     while (it.p != end.p) {
-        cur.p = it.p;
+        cur = it.p;
         it.p = M2C_FIELD(it.p, void **, 0);
-        if (arg1 == NULL || M2C_FIELD(cur.p, void **, 8) == arg1) {
-            pos.p = cur.p;
+        if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
+            pos.p = cur;
             fn_80331160(&arg0->size, &pos.p);
-            M2C_FIELD(cur.p, void **, 8) = NULL;
-            M2C_FIELD(cur.p, u16 *, 0xC) = 0;
+            zero = NULL;
+            M2C_FIELD(cur, void **, 8) = zero;
+            M2C_FIELD(cur, u16 *, 0xC) = (u16) (u32) zero;
         }
     }
 }
