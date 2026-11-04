@@ -12968,6 +12968,23 @@ void fn_80287E6C(void) {
 
 }
 
+u8 *fn_80287E70(void) {
+    extern s32 lbl_8048A698[];
+    extern const f32 lbl_803D2500[];
+    u8 *e = fn_80287E70_FindFree();
+
+    if (e != NULL) {
+        M2C_FIELD(e, f32 *, 0x3C) = lbl_803D2500[0];
+        M2C_FIELD(e, f32 *, 0x40) = lbl_803D2500[0];
+        M2C_FIELD(e, s32 *, 0x44) = 0;
+        M2C_FIELD(e, s32 *, 0x48) = 0;
+        M2C_FIELD(e, s32 *, 0x4) = 0;
+        lbl_8048A698[0]++;
+        M2C_FIELD(e, s32 *, 0) = 1;
+    }
+    return e;
+}
+
 void fn_80287EEC(s32 *arg0) {
     extern s32 lbl_8048A698[];
 
