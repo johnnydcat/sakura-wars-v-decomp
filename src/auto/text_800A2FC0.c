@@ -6267,6 +6267,22 @@ extern "C" void fn_800CBA58(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_800CC724(void *arg0) {
+    u8 *p;
+    u32 i;
+
+    p = (u8 *) arg0;
+    for (i = 0; i < 5; i++) {
+        M2C_FIELD(arg0, VMotion **, 0x54)->v03(i + 0xB, 1);
+        if (M2C_FIELD(p, s32 *, 0x6C) == 0) {
+            fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), i + 0xB, 1, 3);
+        }
+        p += 4;
+    }
+}
+#pragma cplusplus reset
+
 void fn_800CC7B0(void *arg0) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
     u8 *p;
