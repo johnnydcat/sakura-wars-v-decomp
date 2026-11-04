@@ -1253,11 +1253,12 @@ s32 fn_80010404(void *arg0) {
 
     if (M2C_FIELD(arg0, s32 *, 0x10) <= 0) {
         fn_8000ED4C(lbl_803B3E68 + 0x9A);
-        return 0;
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x10) -= 1;
+        fn_8001030C(arg0, M2C_FIELD(arg0, s32 **, 0xC)[M2C_FIELD(arg0, s32 *, 0x10)]);
+        return 1;
     }
-    M2C_FIELD(arg0, s32 *, 0x10) -= 1;
-    fn_8001030C(arg0, M2C_FIELD(arg0, s32 **, 0xC)[M2C_FIELD(arg0, s32 *, 0x10)]);
-    return 1;
+    return 0;
 }
 
 void fn_80010468(void *arg0, s32 arg1, s32 arg2) {
