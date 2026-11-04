@@ -71,6 +71,12 @@ typedef struct Id12 {
     u16 unk0[6];
 } Id12;
 
+typedef struct Vec12 {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec12;
+
 typedef struct Pair {
     s32 unk0;
     s32 unk4;
