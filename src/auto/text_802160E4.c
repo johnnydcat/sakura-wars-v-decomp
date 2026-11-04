@@ -12367,7 +12367,7 @@ s32 fn_80282AD8(void *arg0, s32 arg1, s32 *arg2) {
 }
 
 s32 fn_80282AFC(void *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802835A0(void *, s32, s32 *);
+    s32 fn_802835A0();
     s32 fn_8028567C();
     s32 state;
 
