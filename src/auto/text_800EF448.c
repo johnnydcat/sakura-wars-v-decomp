@@ -1598,6 +1598,14 @@ void *fn_800F40EC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800F41A0(void *arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_80191470(void *);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2711);
+    fn_80191470(arg0);
+}
+
 s32 fn_800F453C(void) {
     return 0;
 }
@@ -2002,18 +2010,16 @@ s32 fn_800F6F0C(void *arg0) {
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x94);
     temp_r3 = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
     if (temp_r0 == 0x138A) {
-        switch (temp_r3) {
-        case 4:
-        case 5:
-        case 6:
-            return temp_r3 - 4;
+        if (temp_r3 >= 4) {
+            if (temp_r3 <= 6) {
+                return temp_r3 - 4;
+            }
         }
     } else if (temp_r0 == 0x138B) {
-        switch (temp_r3) {
-        case 1:
-        case 2:
-        case 3:
-            return temp_r3 - 1;
+        if (temp_r3 >= 1) {
+            if (temp_r3 <= 3) {
+                return temp_r3 - 1;
+            }
         }
     }
     return -1;
