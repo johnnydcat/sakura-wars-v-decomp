@@ -1011,25 +1011,22 @@ void *fn_80168378(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801683D0(void *arg0) {
-    s32 fn_800B8BF4(void *, s32);
-    M2C_UNK fn_8039759C(void *, s32);
-    M2C_UNK fn_8039E2A8(void *, void *, void *);
-    M2C_UNK fn_8039E528(void *, void *);
+#pragma cplusplus on
+extern "C" void fn_801683D0(void *arg0) {
     u8 sp48[0x30];
     u8 sp18[0x30];
     f32 sp8[4];
-    u8 *model;
+    VModel *model;
     u8 *mtx;
     s32 bone;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x40000000)) {
-        model = M2C_FIELD(arg0, u8 **, 0xBC);
+        model = M2C_FIELD(arg0, VModel **, 0xBC);
         if (model != NULL) {
-            ((void (*)(void *)) M2C_FIELD(M2C_FIELD(model, void **, 0x10), void **, 0x18))(model);
-            mtx = model + 0x44;
+            model->slot4();
+            mtx = (u8 *) model + 0x44;
             if (M2C_FIELD(arg0, u32 *, 0xA4) & 0x10) {
-                bone = ((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xBC), void **, 0x10), void **, 0x14))(M2C_FIELD(arg0, void **, 0xBC), M2C_FIELD(arg0, s32 *, 0xC8));
+                bone = M2C_FIELD(arg0, VModel **, 0xBC)->slot3(M2C_FIELD(arg0, s32 *, 0xC8));
             } else {
                 bone = M2C_FIELD(arg0, s32 *, 0xC4);
             }
@@ -1041,7 +1038,7 @@ void fn_801683D0(void *arg0) {
         }
     }
 }
-
+#pragma cplusplus reset
 void fn_80168720(void *arg0, u32 arg1) {
     if ((u32) M2C_FIELD(arg0, u32 *, 0xB4) != arg1) {
         M2C_FIELD(arg0, u32 *, 0xB4) = arg1;
