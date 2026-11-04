@@ -6750,9 +6750,6 @@ void fn_800C8220(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-
 #pragma use_lmw_stmw on
 void fn_800C82A8(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
     M2C_UNK fn_8001B7E4(s32, s32, s32, s8);
