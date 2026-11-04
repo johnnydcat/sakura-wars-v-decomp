@@ -2200,7 +2200,7 @@ void fn_803480F0(char *dst, const char *path) {
     u32 strlen(const char *);
     s32 i;
 
-    if ((u8) path[0] == '/' && path[1] == '\0') {
+    if ((s32) *(const u8 *) path == '/' && path[1] == '\0') {
         dst[0] = '/';
         dst[1] = '\0';
         return;
