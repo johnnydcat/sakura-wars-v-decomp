@@ -7760,7 +7760,7 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
 }
 
 s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
-    s32 fn_800ED0C0(s32);
+    s32 fn_800ED0C0();
     s32 fn_800ED670(s32, s32, void *);
     s32 temp_r31;
 
