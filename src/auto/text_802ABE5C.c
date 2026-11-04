@@ -177,6 +177,23 @@ void fn_802AC050(void *arg0) {
     p[2] = (s32) ((char *) arg0 + 4);
 }
 
+void fn_802AC070(void *arg0, void *arg1, s32 arg2) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_802B1930(void *, void **, void *);
+    void *sp8;
+    s32 level;
+    u8 *temp;
+
+    level = OSDisableInterrupts();
+    M2C_FIELD(arg1, u8 *, 0xC) = 1;
+    temp = (u8 *) arg0 + arg2 * 0xC;
+    sp8 = temp + 4;
+    fn_802B1930(temp, &sp8, (u8 *) arg1 + 4);
+    fn_803545C0((u8 *) arg0 + 0x2C);
+    OSRestoreInterrupts(level);
+}
+
 void fn_802AC4E0(void *arg0) {
     typedef struct {
         u8 pad0[0x28];
