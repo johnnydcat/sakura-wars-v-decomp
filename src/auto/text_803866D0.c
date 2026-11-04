@@ -3648,6 +3648,28 @@ void fn_803A11D0(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     arg0[2] = z;
 }
 
+void fn_803A1240(f32 *arg0, const f32 *arg1, const f32 *arg2) {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    if (arg2 == NULL) {
+        x = arg0[0] - arg1[0];
+        y = arg0[1] - arg1[1];
+        z = arg0[2] - arg1[2];
+        arg0[0] = x;
+        arg0[1] = y;
+        arg0[2] = z;
+        return;
+    }
+    x = arg1[0] - arg2[0];
+    y = arg1[1] - arg2[1];
+    z = arg1[2] - arg2[2];
+    arg0[0] = x;
+    arg0[1] = y;
+    arg0[2] = z;
+}
+
 void fn_803A1350(void) {
 
 }
