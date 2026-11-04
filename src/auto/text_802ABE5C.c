@@ -609,19 +609,13 @@ u16 fn_802AFA50(f32 arg0) {
 }
 
 void fn_802AFAE0(s32 arg0, u16 *arg1, u16 *arg2, u16 *arg3, u16 *arg4, u16 *arg5) {
-    const Row803D75B0 *row;
+    s32 i = ClampIndex(arg0);
 
-    if (arg0 > 0x7F) {
-        arg0 = 0x7F;
-    } else {
-        arg0 = arg0 & ~(arg0 >> 31);
-    }
-    row = &lbl_803D75B0[arg0];
-    *arg1 = row->unk0;
-    *arg2 = row->unk2;
-    *arg3 = row->unk4;
-    *arg4 = row->unk6;
-    *arg5 = row->unk8;
+    *arg1 = lbl_803D75B0[i].unk0;
+    *arg2 = lbl_803D75B0[i].unk2;
+    *arg3 = lbl_803D75B0[i].unk4;
+    *arg4 = lbl_803D75B0[i].unk6;
+    *arg5 = lbl_803D75B0[i].unk8;
 }
 
 u32 fn_802AFB40(void)
