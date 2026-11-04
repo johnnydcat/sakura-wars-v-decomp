@@ -8529,6 +8529,17 @@ void fn_80117844(void *arg0) {
     fn_80194C34(arg0);
 }
 
+s32 fn_80117E00(void *arg0, s32 arg1) {
+    u32 fn_800B4718(void *);
+    s32 fn_801C8110(void *, s32);
+    extern s32 lbl_8056FFBC;
+
+    if (arg1 == 9 && M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4) > fn_800B4718((u8 *) M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238) + 0x7AC)) {
+        return 0;
+    }
+    return fn_801C8110(arg0, arg1);
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80117E70(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
