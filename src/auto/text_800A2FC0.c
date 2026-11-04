@@ -2069,6 +2069,7 @@ extern "C" void *fn_800B0E2C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma cplusplus reset
 
 void fn_800B167C(void *arg0, const void *arg1) {
     extern f32 lbl_80571DA8;
