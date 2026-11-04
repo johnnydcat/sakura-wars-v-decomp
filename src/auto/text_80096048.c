@@ -44,6 +44,12 @@ struct Msg {
 };
 extern "C" s32 fn_80096F90(s32, Msg *);
 struct MsgTarget;
+#pragma cplusplus reset
+typedef struct RefHolder {
+    u8 pad[0x34];
+    void *ref;
+} RefHolder;
+#pragma cplusplus on
 struct MsgEntry {
     u32 id;
     s32 unk4;
@@ -557,12 +563,13 @@ extern "C" void fn_8000ED4C(const char *, ...);
 extern const char lbl_803B8850[];
 #pragma cplusplus on
 extern "C" s32 fn_80096F90(s32 arg0, Msg *msg) {
-    MsgEntry *e;
+    MsgEntry *e = M2C_FIELD(arg0, MsgEntry **, 0x18);
 
-    for (e = M2C_FIELD(arg0, MsgEntry **, 0x18); e->unk4 != 0; e++) {
+    while (e->unk4 != 0) {
         if (e->id == msg->id) {
             return (((MsgTarget *) arg0)->*e->handler)(msg);
         }
+        e++;
     }
     if ((u32) msg->id >= 0x100) {
         fn_8000ED4C(lbl_803B8850, msg->id);
