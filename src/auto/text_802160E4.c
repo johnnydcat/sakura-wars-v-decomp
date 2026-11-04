@@ -5451,6 +5451,32 @@ void fn_80240420(void *arg0, s32 arg1) {
     fn_80240C0C();
 }
 
+void fn_802409C0(void) {
+    void fn_80240C08(void);
+    void fn_80240C0C(void);
+    void fn_80240C10(void *);
+    void fn_80240C14(void *);
+    void fn_80240038(u8 *);
+    extern u8 lbl_80456488[18176];
+    u8 sp8[16];
+    s32 var_r31;
+    u8 *var_r30;
+
+    fn_80240C08();
+    fn_80240C10(sp8);
+    var_r31 = 0;
+    var_r30 = lbl_80456488;
+    do {
+        if ((s32) *var_r30 == 1) {
+            fn_80240038(var_r30);
+        }
+        var_r31 += 1;
+        var_r30 += 0x238;
+    } while (var_r31 < 0x20);
+    fn_80240C14(sp8);
+    fn_80240C0C();
+}
+
 s32 fn_80240A34(void *arg0) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
