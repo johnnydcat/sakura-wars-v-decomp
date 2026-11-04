@@ -23,6 +23,7 @@ struct StreamRef {
 
 #pragma cplusplus on
 struct ObjBase { u8 pad[0x10]; };
+struct DelObj10 : ObjBase { virtual ~DelObj10(); };
 struct Obj : ObjBase {
     virtual void slot0();
     virtual s32 slot1();
@@ -2482,6 +2483,7 @@ void *fn_8037CF7C(s32 arg0, s32 arg1) {
     extern s32 lbl_80570A94;
     void *var_r31;
     s32 var_r30;
+    s32 align = 0x20;
 
     var_r30 = arg1;
     if (var_r30 == 0) {
@@ -2490,7 +2492,7 @@ void *fn_8037CF7C(s32 arg0, s32 arg1) {
     if (lbl_80570A94 != 0) {
         var_r31 = (void *)fn_8037D2CC(lbl_80570A94, arg0, var_r30);
     } else {
-        var_r31 = fn_8037DF48(arg0, 0x20, var_r30);
+        var_r31 = fn_8037DF48(arg0, align, var_r30);
         if (var_r31 == NULL) {
             fn_80379D08(lbl_803DA3D0, var_r30);
         } else if (lbl_80570A88 & 1) {
