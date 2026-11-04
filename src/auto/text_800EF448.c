@@ -1994,6 +1994,22 @@ void fn_800F476C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void fn_800F4BA8(void *arg0) {
+    M2C_UNK fn_801B2D40(void *);
+    M2C_UNK fn_801CAC58(void *);
+    M2C_UNK fn_8039E28C(void *);
+
+    if (arg0 != NULL) {
+        fn_801B2D40(arg0);
+        if (M2C_FIELD(arg0, void **, 0x184) != NULL) {
+            fn_8039E28C(M2C_FIELD(arg0, void **, 0x184));
+            M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
+            M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
+            fn_801CAC58(arg0);
+        }
+    }
+}
+
 #pragma push
 #pragma auto_inline off
 s32 fn_800F4C0C(void *arg0) {
