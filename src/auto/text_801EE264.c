@@ -17,6 +17,17 @@ struct VChild {
     virtual void v10();
     virtual void destroy();
 };
+
+struct VSlot {
+    u8 pad[0x4];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void set(s32 arg);
+};
 #pragma cplusplus off
 typedef struct {
     u8 unk00[0x14];
