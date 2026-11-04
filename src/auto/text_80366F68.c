@@ -2,6 +2,23 @@
 #include "common.h"
 #pragma function_align 4
 
+typedef struct Color4f {
+    f32 r;
+    f32 g;
+    f32 b;
+    f32 a;
+} Color4f;
+
+typedef struct Color4b {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} Color4b;
+
+extern Color4f lbl_8056D5E0;
+extern const f32 lbl_80575898;
+
 extern u8 lbl_804392E0[];
 extern f32 lbl_80575760;
 
