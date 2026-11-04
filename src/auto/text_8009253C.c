@@ -371,6 +371,22 @@ s32 fn_800945D0(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, 
     return result;
 }
 
+s32 fn_8009497C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+    M2C_UNK fn_80093A40(s32 *);
+    M2C_UNK fn_80093BC4(s32 *, s32);
+    s32 fn_80094888(s32, s32, s32 *);
+    s32 buf[0x12];
+    s32 result;
+
+    fn_80093A40(buf);
+    buf[0] = arg2;
+    buf[1] = 1;
+    buf[2] = *arg3;
+    result = fn_80094888(arg0, arg1, buf);
+    fn_80093BC4(buf, -1);
+    return result;
+}
+
 s32 fn_80094A08(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     M2C_UNK fn_80093A40(s32 *);
     M2C_UNK fn_80093BC4(s32 *, s32);
@@ -691,15 +707,14 @@ u32 *fn_800952F8(void *arg0, u32 *arg1, u32 arg2) {
 
 void fn_8009536C(void *arg0) {
     M2C_UNK fn_80093BC4(s32 *, s32);
-    s32 flag = 0;
     void *p;
 
     while ((p = M2C_FIELD(arg0, void **, 0x60)) != NULL) {
         M2C_FIELD(arg0, void **, 0x60) = M2C_FIELD(p, void **, 0x3C);
-        M2C_FIELD(p, s32 *, 0x34) = flag;
-        M2C_FIELD(p, s32 *, 0x3C) = flag;
+        M2C_FIELD(p, s32 *, 0x34) = 0;
+        M2C_FIELD(p, s32 *, 0x3C) = 0;
         M2C_FIELD(p, u8 *, 0x40) &= 0xEF;
-        if (flag == 0 && !(M2C_FIELD(p, u8 *, 0x40) & 0x80) && !(M2C_FIELD(p, u8 *, 0x40) & 0x10)) {
+        if (M2C_FIELD(p, s32 *, 0x34) == 0 && !(M2C_FIELD(p, u8 *, 0x40) & 0x80) && !(M2C_FIELD(p, u8 *, 0x40) & 0x10)) {
             fn_80093BC4(p, 1);
         }
     }
