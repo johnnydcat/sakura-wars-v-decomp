@@ -108,6 +108,22 @@ void fn_80099D68(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+s32 *fn_80099D7C(s32 *arg0, s32 arg1) {
+    M2C_UNK fn_8000D82C(s32);
+    void fn_8000D810();
+
+    if (arg0 != NULL) {
+        if (*arg0 != 0) {
+            fn_8000D82C(*arg0);
+            *arg0 = 0;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_80099DE4(s32 *arg0, s32 arg1) {
     M2C_UNK fn_8000D82C(s32);
     s32 fn_8000D7B8(s32);
