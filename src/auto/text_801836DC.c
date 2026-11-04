@@ -2831,6 +2831,32 @@ void fn_80198E70(s32 arg0) {
     fn_80198E04(arg0 - 0x34);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800B4568(void *, u32);
+extern "C" void fn_800B469C(void *, u32);
+extern "C" void fn_801BD2D4(void *);
+extern "C" void fn_801991B0(void *arg0) {
+    DelObj *owned;
+    DelObj4 *owned4;
+
+    Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), M2C_FIELD(arg0, s32 *, 0x64));
+    fn_800B4568(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x21C), 4);
+    fn_800B469C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x21C), 4);
+    owned = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), DelObj **, 0x228);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x228) = NULL;
+    }
+    owned4 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), DelObj4 **, 0x234);
+    if (owned4 != NULL) {
+        delete owned4;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x234) = NULL;
+    }
+    fn_801BD2D4(M2C_FIELD(arg0, void **, 0x4C));
+    ((void (*)(void *)) fn_801BE2D0)(arg0);
+}
+#pragma cplusplus reset
+
 void fn_80199368(void *arg0) {
     M2C_UNK fn_803ABC68();
     void *src;
