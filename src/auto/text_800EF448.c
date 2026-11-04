@@ -8851,6 +8851,23 @@ void *fn_801156CC(void *arg0) {
 
 #pragma push
 #pragma auto_inline off
+void fn_801157AC(void *arg0, s32 arg1) {
+    M2C_UNK fn_801BC2B8();
+    void *temp_r3;
+
+    fn_801BC2B8();
+    if (arg1 == 9) {
+        temp_r3 = M2C_FIELD(arg0, void **, 0x4CC);
+        if (temp_r3 != NULL) {
+            M2C_FIELD(temp_r3, s16 *, 0x84) = 0x32;
+            M2C_FIELD(arg0, void **, 0x4CC) = NULL;
+        }
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
 
 #pragma pop
 
