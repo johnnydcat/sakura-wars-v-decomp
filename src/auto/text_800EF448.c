@@ -7716,6 +7716,16 @@ void fn_8011D750(void) {
     fn_803ABC78();
 }
 
+void *fn_8011D8B0(void *arg0) {
+    M2C_UNK fn_801929E8();
+    extern u8 lbl_803FD834[];
+    fn_801929E8();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FD834;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FD834 + 0x38;
+    *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 2;
+    return arg0;
+}
+
 void *fn_8011D900(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
