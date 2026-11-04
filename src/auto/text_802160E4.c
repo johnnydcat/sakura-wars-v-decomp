@@ -220,15 +220,14 @@ void fn_802188BC(void *dst, const void *src, u32 n) {
     u32 count;
     u32 v1;
     u32 v2;
-    s32 src_offset;
     const u8 *s;
+    s32 src_offset;
     s32 left_shift;
     s32 right_shift;
     u8 *d;
 
     d = (u8 *) dst + n;
-    s = (const u8 *) src;
-    s += n;
+    s = (const u8 *) src + n;
     i = (u32) d & 3;
     if (i != 0) {
         n -= i;
@@ -3371,6 +3370,14 @@ void fn_802536D4(void *arg0, f32 arg1) {
 void fn_80253774(s32 arg0) {
     M2C_UNK fn_8027E418(s32, M2C_UNK, s32);
     fn_8027E418(0, 0x3D, arg0);
+}
+
+s32 fn_80253784(void) {
+    M2C_UNK fn_8027E6B4(s32, M2C_UNK, s32 *);
+    s32 sp8;
+
+    fn_8027E6B4(0, 0x3D, &sp8);
+    return sp8;
 }
 
 s32 fn_802537B4(void *arg0) {
