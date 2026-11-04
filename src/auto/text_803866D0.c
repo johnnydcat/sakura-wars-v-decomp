@@ -3113,6 +3113,14 @@ u8 fn_803A57EC(u32 arg0) {
     return (u8) (arg0 >> 0x10U);
 }
 
+void fn_803A57F4(void *arg0) {
+    extern const f32 lbl_80575C20;
+    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) lbl_80575C20;
+    M2C_FIELD(arg0, f32 *, 0x40) = (f32) lbl_80575C20;
+    M2C_FIELD(arg0, f32 *, 0x44) = (f32) lbl_80575C20;
+    M2C_FIELD(arg0, f32 *, 0x48) = (f32) lbl_80575C20;
+}
+
 void fn_803A580C(void) {
 
 }
