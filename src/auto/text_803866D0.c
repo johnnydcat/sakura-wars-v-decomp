@@ -390,10 +390,6 @@ static inline void fn_80388418_set(s32 arg0, void *temp_r5, f32 farg2) {
     fn_8039EF84(arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
 }
 
-static inline void fn_80388418_set2(s32 arg0, void **arg1, f32 farg2) {
-    fn_80388418_set(arg0, *arg1, farg2);
-}
-
 void fn_80388418(void *arg0, void **arg1, f32 farg2) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
     u32 type;
@@ -7773,17 +7769,13 @@ extern "C" s32 fn_803ABD60(void *arg0) {
 extern "C" void fn_803ABEA8(s32 arg0) {
     s32 node;
     s32 visible;
-    s32 flags;
     s32 *counter;
 
     for (node = arg0; node != 0; node = M2C_FIELD(node, s32 *, 0x24)) {
         counter = M2C_FIELD(arg0, s32 **, 0x30);
         counter[7]++;
-        flags = M2C_FIELD(node, s32 *, 0x18);
-        if ((flags & 0x80000000) == 0) {
-            s32 bit = flags & 0x04000000;
-
-            visible = bit == 0;
+        if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
+            visible = VNode_isHidden(node) == 0;
             if (visible) {
                 ((VNode *) node)->vfunc3();
             }
