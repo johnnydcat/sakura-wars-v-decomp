@@ -1133,7 +1133,7 @@ void *fn_8000D9F0(void *arg0) {
 #pragma pop
 
 void *fn_8000DA24(void *arg0, s32 arg1) {
-#define DB98_T M2C_UNK
+#define DB98_T void
     DB98_T fn_8000DB98(void *);
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4C4[];
