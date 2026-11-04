@@ -14070,6 +14070,17 @@ void fn_80148020(void *arg0, void *arg1) {
     }
 }
 
+void fn_80148040(void *arg0) {
+    M2C_UNK fn_80148220(void *);
+    extern s32 lbl_8056FFBC;
+
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x68) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x48) = 2;
+        M2C_FIELD(arg0, s32 *, 0x194) = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x90);
+        fn_80148220(arg0);
+    }
+}
+
 s32 fn_80148070(void *arg0) {
     return *M2C_FIELD(arg0, s32 **, 0x60);
 }
