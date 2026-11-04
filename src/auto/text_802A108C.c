@@ -327,6 +327,28 @@ void fn_802A2CD0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = (s32) (arg1 + 8);
 }
 
+s32 fn_802A3290(const FileView *arg0, u32 arg1, s32 *arg2) {
+    const FileHeader *h;
+    u32 *table;
+    void *e;
+
+    h = arg0->header;
+    table = fn_802AFB70(h->unk10, h->unk14, h);
+    if (table == NULL) {
+        e = NULL;
+    } else if (arg1 >= *table) {
+        e = NULL;
+    } else {
+        e = fn_802AFB70(M2C_FIELD(table + arg1 * 2, u8 *, 4), M2C_FIELD(table + arg1 * 2, s32 *, 8), arg0->header);
+    }
+    if (e == NULL) {
+        return 0;
+    }
+    arg2[0] = M2C_FIELD(e, u8 *, 4);
+    arg2[1] = M2C_FIELD(e, s32 *, 8);
+    return 1;
+}
+
 void *fn_802A3B70(void *arg0, s32 arg1) {
     M2C_UNK fn_80351990();
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
