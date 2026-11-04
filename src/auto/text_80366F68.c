@@ -1198,11 +1198,12 @@ void fn_8036F77C(void *arg0, s32 arg1, s32 arg2) {
 
 f32 fn_8036F7A4(void *arg0) {
     f32 fn_8038F944(void *);
+    f32 ret = lbl_80575760;
 
     if (M2C_FIELD(arg0, s32 *, 0x14C) != 0) {
         return fn_8038F944((u8 *)arg0 + 0x3C);
     }
-    return lbl_80575760;
+    return ret;
 }
 
 void fn_8036F7C0(s32 arg0) {
