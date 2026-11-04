@@ -31,8 +31,8 @@ static inline u32 Obj802B2490_ClampSize(Obj802B2490 *arg0, u32 arg1) {
 }
 
 static inline s32 Obj802B2490_ReadAsync(Obj802B2490 *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
-    u32 size;
     u32 offset;
+    u32 size;
 
     M2C_FIELD(arg0, s32 *, 0xC) = arg3;
     M2C_FIELD(arg0, s32 *, 0x10) = arg4;
