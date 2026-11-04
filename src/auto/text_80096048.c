@@ -587,15 +587,13 @@ s32 fn_800972B8(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     void fn_800973F4(void *, s32);
     void fn_800974A4(void *);
     s32 i;
-    s32 ofs;
 
     M2C_FIELD(arg0, s32 *, 0x48) = arg3;
     M2C_FIELD(arg0, s32 *, 0x4C) = arg4;
     M2C_FIELD(arg0, s32 *, 0x134) = arg4;
     M2C_FIELD(arg0, s32 *, 0x140) |= 0x2000;
-    for (i = 0, ofs = 0; i < arg1; i++, ofs += 4) {
-        fn_80096AF8(*(void **) (M2C_FIELD(arg0, u8 **, 0x38) + ofs), (s32) arg0, arg2, -1);
-        arg2 = (u8 *) arg2 + 0x1C;
+    for (i = 0; i < arg1; i++) {
+        fn_80096AF8(M2C_FIELD(arg0, void ***, 0x38)[i], (s32) arg0, (u8 *) arg2 + i * 0x1C, -1);
     }
     for (i = 0; i < arg1; i++) {
         fn_800973F4(arg0, i);
