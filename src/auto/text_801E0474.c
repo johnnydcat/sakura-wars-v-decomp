@@ -185,6 +185,14 @@ s32 fn_801E13CC(void *arg0) {
     }
     return M2C_FIELD(arg0, s32 *, 0xBC) != 0;
 }
+
+s32 fn_801E1450(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0xB8) != 6) {
+        return 0;
+    }
+    return (u32)(M2C_FIELD(arg0, s32 *, 0xB4) - 1) <= 1;
+}
+
 #pragma dont_inline reset
 
 #pragma dont_inline reset
