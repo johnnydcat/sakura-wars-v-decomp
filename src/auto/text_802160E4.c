@@ -7803,6 +7803,20 @@ M2C_UNK fn_8028B884(void *arg0) {
     fn_8028B2B4(arg0);
 }
 
+void fn_8028BBD8(s32 arg0) {
+    void fn_8028FE80(void);
+    s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
+    extern const void *lbl_80570100;
+    extern const char lbl_803D2958[];
+
+    fn_8028FE80();
+    if (lbl_80570100 != NULL) {
+        M2C_FIELD(lbl_80570100, void (**)(s32), 0x4C)(arg0);
+        return;
+    }
+    fn_8028FD98(lbl_803D2958, 0x1E6, lbl_803D2958 + 0xF4, 0, -0xCB);
+}
+
 M2C_UNK fn_8028BC40(void *arg0) {
     void fn_8028FE80(void);
     s32 fn_8028B4C8(void *);
