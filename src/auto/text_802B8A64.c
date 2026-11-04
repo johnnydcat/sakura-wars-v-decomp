@@ -2815,15 +2815,16 @@ void fn_80316A90(u32 arg0) {
 void fn_80316AC0(s32 arg0, s32 arg1) {
     extern void *__GXData;
     extern u32 lbl_804227A8[8];
-    u32 old;
-    u32 reg;
     void *gx = __GXData;
+    u32 reg;
+    u32 old;
 
     old = M2C_FIELD(gx, u32 *, 0x22C);
-    reg = __rlwimi(old, lbl_804227A8[arg0], 0, 29, 31);
+    reg = old;
+    reg = __rlwimi(reg, lbl_804227A8[arg0], 0, 29, 31);
     reg = __rlwimi(reg, arg1, 3, 26, 28);
     M2C_FIELD(gx, u32 *, 0x22C) = reg;
-    if (old != reg) {
+    if (old != M2C_FIELD(gx, u32 *, 0x22C)) {
         *(volatile u8 *) 0xCC008000 = 0x61;
         *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x22C);
         M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0 == 2, 9, 22, 22);
@@ -3541,7 +3542,7 @@ s32 fn_80319620(void *arg0) {
 void fn_80319630(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 4) = arg1;
     if (arg1 != NULL) {
-        CallSlot03Arg(arg1, arg0);
+        CallSlot01Arg(arg1, arg0);
     }
 }
 
