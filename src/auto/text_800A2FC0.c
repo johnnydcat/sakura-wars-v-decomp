@@ -109,6 +109,8 @@ extern "C" M2C_UNK fn_8001B480(s32, s32, s32, s32);
 extern "C" M2C_UNK fn_80010E90(s32, s32);
 extern "C" M2C_UNK fn_80011F34(s32, f32, f32);
 extern "C" M2C_UNK fn_800DF138(void *);
+extern "C" s32 fn_8000B214(s32, s32);
+extern "C" M2C_UNK fn_8001B8D0(s32, s32, s32, s8);
 #pragma cplusplus reset
 
 
