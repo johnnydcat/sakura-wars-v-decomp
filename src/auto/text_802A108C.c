@@ -30,6 +30,12 @@ typedef struct FileView {
 
 void *fn_802AFB70(u8, s32, const FileHeader *);
 
+static inline BOOL isPendingClear(void) {
+    void *fn_802939F0();
+
+    return M2C_FIELD(fn_802939F0(), s32 *, 0x50) == 0;
+}
+
 typedef struct RangeEntry {
     u32 a;
     u32 b;
