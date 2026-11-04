@@ -1272,6 +1272,23 @@ s32 fn_80308840(s32 arg0) {
     return temp_r3;
 }
 
+void fn_80308850(void) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_80307250(void);
+    extern s32 lbl_805704A4;
+    extern s32 lbl_805704A8;
+    s32 level;
+
+    level = OSDisableInterrupts();
+    lbl_805704A4 = 0;
+    if (lbl_805704A8 != 0) {
+        lbl_805704A8 = 0;
+        fn_80307250();
+    }
+    OSRestoreInterrupts(level);
+}
+
 void fn_80308CD0(void) {
     M2C_UNK fn_803545C0(M2C_UNK *);
     extern M2C_UNK __DVDThreadQueue;
@@ -1501,6 +1518,23 @@ u32 fn_8030ECA0(s32 arg0, s32 arg1, s32 *arg2) {
     return *arg2 != -1;
 }
 
+s32 fn_80310300(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 fn_8033C5E0(s32, s32, s32, M2C_UNK *, void *);
+    void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
+    extern M2C_UNK _isfsFuncCb[];
+    extern s32 hId_805705BC;
+    void *temp_r3;
+
+    temp_r3 = iosAllocAligned(hId_805705BC, 0x140, 0x20);
+    if (temp_r3 == NULL) {
+        return -0x76;
+    }
+    M2C_FIELD(temp_r3, s32 *, 0x100) = arg3;
+    M2C_FIELD(temp_r3, s32 *, 0x104) = arg4;
+    M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
+    return fn_8033C5E0(arg0, arg1, arg2, _isfsFuncCb, temp_r3);
+}
+
 s32 fn_80310390(s32 arg0, u32 arg1) {
     s32 fn_8033C2C0(s32);
 
@@ -1648,6 +1682,25 @@ void GXSetMisc(s32 arg0, u32 arg1) {
         M2C_FIELD(__GXData, u8 *, 0x5FA) = arg1 != 0;
         break;
     }
+}
+
+void fn_80312F50(void) {
+    extern void *__GXData;
+    void fn_80313770(void);
+    void fn_802D5380(void);
+
+    if (M2C_FIELD(__GXData, s32 *, 0x5FC) != 0) {
+        fn_80313770();
+    }
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    fn_802D5380();
 }
 
 void fn_80312FB0(void) {
