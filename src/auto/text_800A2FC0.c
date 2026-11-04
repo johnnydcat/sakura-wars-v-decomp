@@ -1913,8 +1913,8 @@ void fn_800B6590(void *arg0, void *arg1) {
     void *p;
     void *prev;
 
-    prev = NULL;
     slot = (u8 *) arg0 + fn_800B6618(arg0, M2C_FIELD(arg1, s32 *, 0x108)) * 4;
+    prev = NULL;
     p = M2C_FIELD(slot, void **, 0x44);
     while (p != NULL) {
         if (p == arg1) {
@@ -3853,6 +3853,27 @@ extern "C" void fn_800D591C(void *arg0) {
         fn_800D80E4(arg0, 0);
     }
 }
+
+M2C_UNK fn_800D6134(s32 arg0, s32 arg1) {
+    struct Unk803ED234 { s32 a, b, c; };
+    M2C_UNK fn_80215820(s32);
+    M2C_UNK fn_800179FC(s32, void *, ...);
+    M2C_UNK fn_8001788C(s32, void *, ...);
+    M2C_UNK fn_800D8064(s32, void *, s32);
+    extern const u8 lbl_803BA020[];
+    extern struct Unk803ED234 lbl_803ED234;
+    struct Unk803ED234 tmp;
+
+    if (fn_80215820(arg0 + 0x50) != 0 || M2C_FIELD(arg0, s32 *, 0x84) == 0) {
+        fn_800179FC(arg0, (void *) (lbl_803BA020 + 0xC0));
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0x94) = arg1;
+    tmp = lbl_803ED234;
+    fn_800D8064(arg0, &tmp, 0);
+    fn_8001788C(arg0, (void *) (lbl_803BA020 + 0xD5));
+}
+
 #pragma cplusplus reset
 #pragma pop
 
