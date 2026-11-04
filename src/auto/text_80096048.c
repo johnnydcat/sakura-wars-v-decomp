@@ -41,6 +41,7 @@ struct AttachEntry {
 extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" M2C_UNK fn_8009753C(void *, s32);
 extern "C" void fn_80096344(void *arg0, s32 arg1);
+extern "C" void fn_800963D8(void *arg0);
 #pragma cplusplus reset
 
 void *fn_800961F0(void *arg0, s32 arg1) {
