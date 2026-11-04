@@ -2911,6 +2911,20 @@ M2C_UNK fn_8039E894(s32 arg0, s32 arg1) {
     fn_80345F70(arg0, (M2C_UNK) sp8, arg0);
 }
 
+M2C_UNK fn_8039E908(s32 arg0, s32 arg1) {
+    M2C_UNK fn_802935B0(void *, f32, f32, f32, f32);
+    M2C_UNK fn_80345F70(M2C_UNK, M2C_UNK, M2C_UNK);
+    extern const f32 lbl_80575B78;
+    extern const f32 lbl_80575B7C;
+    extern const f32 lbl_80575B80;
+    u8 sp8[0x30];
+    f32 temp_f4;
+
+    temp_f4 = (f32) arg1;
+    fn_802935B0(sp8, lbl_80575B80, lbl_80575B80, lbl_80575B78 * (lbl_80575B7C * temp_f4), temp_f4);
+    fn_80345F70(arg0, (M2C_UNK) sp8, arg0);
+}
+
 #pragma pop
 
 void fn_8039E97C(s32 arg0, s32 arg1, s32 arg2) {
