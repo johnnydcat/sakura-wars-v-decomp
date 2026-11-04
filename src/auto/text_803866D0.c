@@ -229,15 +229,15 @@ void fn_8038852C(u8 *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     for (; arg0 != arg1; arg0 += 0x60) {
         if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
             slot = (Slot *)(arg0 + 0x20);
+            cur = slot;
             obj = arg2;
             i = 0;
-            cur = slot;
             do {
                 if (slot->a != 0 && fn_80392878(*obj) != 0) {
                     fn_80388528((void *)*obj, cur, arg3, i);
                 }
-                i++;
                 obj++;
+                i++;
                 cur++;
                 slot++;
             } while (i < 3);
@@ -779,6 +779,13 @@ void fn_80396C50(void *arg0) {
     M2C_FIELD(arg0, f32 *, 4) = lbl_805759F0;
     M2C_FIELD(arg0, f32 *, 0x10) = lbl_805759F0;
     M2C_FIELD(arg0, f32 *, 0x14) = lbl_805759EC;
+}
+
+void fn_80396C6C(void *arg0) {
+    extern const f32 lbl_805759F0;
+
+    M2C_FIELD(arg0, f32 *, 0x24) = lbl_805759F0;
+    M2C_FIELD(arg0, f32 *, 0x20) = lbl_805759F0;
 }
 
 #pragma dont_inline on
