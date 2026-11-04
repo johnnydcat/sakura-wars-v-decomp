@@ -8443,6 +8443,53 @@ void fn_8027ECB0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = 1;
 }
 
+void fn_8027ECEC(void *arg0, s32 arg1) {
+    s32 prev = M2C_FIELD(arg0, s32 *, 0x298);
+    s32 oldMax;
+    s32 max;
+    s32 min;
+    s32 cur;
+    s32 delta;
+    s32 oldMin;
+    s32 step;
+
+    if (prev == -5) {
+        M2C_FIELD(arg0, s32 *, 0x298) = arg1;
+        return;
+    }
+    delta = arg1 - prev;
+    if (delta != 0) {
+        oldMax = M2C_FIELD(arg0, s32 *, 0x2A0);
+        max = delta;
+        M2C_FIELD(arg0, s32 *, 0x298) = arg1;
+        if (oldMax > delta) {
+            max = oldMax;
+        }
+        oldMin = M2C_FIELD(arg0, s32 *, 0x2A4);
+        min = delta;
+        M2C_FIELD(arg0, s32 *, 0x2A0) = max;
+        if (oldMin < delta) {
+            min = oldMin;
+        }
+        cur = M2C_FIELD(arg0, s32 *, 0x29C);
+        M2C_FIELD(arg0, s32 *, 0x2A4) = min;
+        if (cur == 0x7FFFFFFF) {
+            M2C_FIELD(arg0, s32 *, 0x29C) = delta;
+            return;
+        }
+        if (cur <= delta) {
+            M2C_FIELD(arg0, s32 *, 0x29C) = delta;
+            return;
+        }
+        step = (cur - delta) / 8;
+        if (step != 0) {
+            M2C_FIELD(arg0, s32 *, 0x29C) = cur - step;
+            return;
+        }
+        M2C_FIELD(arg0, s32 *, 0x29C) = delta;
+    }
+}
+
 s32 fn_8027ED88(void *arg0, s32 arg1) {
     s32 base = M2C_FIELD(arg0, s32 *, 0x298);
     s32 next = base + M2C_FIELD(arg0, s32 *, 0x29C);
