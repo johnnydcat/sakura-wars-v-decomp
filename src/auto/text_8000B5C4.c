@@ -2860,17 +2860,15 @@ void fn_80024060(void *arg0, s32 arg1, s32 arg2) {
     f32 fn_8036FDB8(s32, s32);
     f32 end;
 
-    if ((arg1 != 0) && (arg2 >= 0)) {
-        if (arg2 >= fn_8036FD00(arg1)) {
-        } else {
-            M2C_FIELD(arg0, s32 *, 8) = arg1;
-            M2C_FIELD(arg0, s32 *, 0xC) = arg2;
-            M2C_FIELD(arg0, f32 *, 0x2C) = fn_8036FD7C(arg1, arg2);
-            end = fn_8036FDB8(arg1, M2C_FIELD(arg0, s32 *, 0xC));
-            M2C_FIELD(arg0, f32 *, 0x30) = end;
-            M2C_FIELD(arg0, f32 *, 0x28) = (f32) (f64) end - M2C_FIELD(arg0, f32 *, 0x2C);
-        }
+    if (arg1 == 0 || arg2 < 0 || arg2 >= fn_8036FD00(arg1)) {
+        return;
     }
+    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    M2C_FIELD(arg0, s32 *, 0xC) = arg2;
+    M2C_FIELD(arg0, f32 *, 0x2C) = fn_8036FD7C(arg1, arg2);
+    end = fn_8036FDB8(arg1, M2C_FIELD(arg0, s32 *, 0xC));
+    M2C_FIELD(arg0, f32 *, 0x30) = end;
+    M2C_FIELD(arg0, f32 *, 0x28) = (f32) (f64) end - M2C_FIELD(arg0, f32 *, 0x2C);
 }
 
 void fn_800240FC(void *arg0, const void *arg1) {
