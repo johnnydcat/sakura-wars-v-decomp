@@ -25,6 +25,29 @@ void *fn_8006EF18(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80093D04(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+extern "C" void *fn_8006EF80(void *arg0, s32 arg1) {
+    extern u8 lbl_803E7C28[112];
+    ActorVt *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, ActorVt **, 0x98);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803E7C28;
+        if (child != NULL) {
+            child->v11();
+            M2C_FIELD(arg0, void **, 0x98) = NULL;
+        }
+        fn_80093D04(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_8006F010(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
