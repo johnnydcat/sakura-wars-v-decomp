@@ -1734,6 +1734,17 @@ void fn_80198E70(s32 arg0) {
     fn_80198E04(arg0 - 0x34);
 }
 
+void fn_8019958C(void *arg0) {
+    s32 fn_8019F284(void *, s32);
+    extern void *lbl_8056FFBC;
+    s32 temp_r3;
+
+    temp_r3 = fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xF0));
+    if (temp_r3 != 0) {
+        M2C_FIELD((void *) temp_r3, s32 *, 0xB0) &= ~2;
+    }
+}
+
 #pragma dont_inline on
 M2C_UNK fn_801995CC(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
