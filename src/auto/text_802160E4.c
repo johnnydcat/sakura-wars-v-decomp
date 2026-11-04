@@ -56,7 +56,7 @@ static inline s32 inline_80272890(void *arg0) {
 }
 
 static inline s32 inline_80272D28(void *arg0) {
-    extern void *lbl_80477594;
+    extern void *lbl_80477594[];
 
     if (arg0 == NULL) {
         return -1;
@@ -64,7 +64,7 @@ static inline s32 inline_80272D28(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x54) == 0) {
         return -1;
     }
-    lbl_80477594 = arg0;
+    lbl_80477594[0] = arg0;
     return 0;
 }
 
