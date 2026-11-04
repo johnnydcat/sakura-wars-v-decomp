@@ -4823,6 +4823,7 @@ M2C_UNK fn_803A1CFC(s32 arg0, s32 arg1) {
         M2C_FIELD(arg0, u32 *, 0xC) = __lwbrx(&sp8, 0);
         arg0 += 0x10;
     }
+    return arg0;
 }
 #pragma pop
 
