@@ -1334,6 +1334,20 @@ u64 fn_80354A50(u64 time) {
     return result;
 }
 
+u16 fn_80354FF0(u32 arg0) {
+    extern u16 *lbl_80434E98[256];
+    u16 *table;
+
+    if (arg0 >= 0x10000) {
+        return 0;
+    }
+    table = lbl_80434E98[(arg0 >> 8) & 0xFF];
+    if (table != NULL) {
+        return table[arg0 & 0xFF];
+    }
+    return 0;
+}
+
 s32 fn_80355030(void) {
     extern s32 IpcBufferHi_80570788;
     return IpcBufferHi_80570788;
