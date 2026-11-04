@@ -1,6 +1,12 @@
 /* Functions from 0x800988B0 to 0x80098DB0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    u8 pad[0x130];
+    u8 sub[0xA0];
+    s32 unk1D0;
+} Obj800988B0;
+
 extern u8 lbl_803EB1E8[];
 
 s32 fn_8009891C(s32 arg0, s32 arg1) {
@@ -81,13 +87,16 @@ s32 fn_80098B54(s32 arg0) {
 
 s32 fn_80098B7C(s32 arg0, void *arg1) {
     M2C_UNK fn_800BB284(s32, s32, f32, f32);
-    fn_800BB284(arg0 + 0x130, 1, (f32) M2C_FIELD(arg1, s32 *, 8), (f32) M2C_FIELD(arg1, s32 *, 0xC));
+    s32 x = M2C_FIELD(arg1, s32 *, 8);
+    s32 y = M2C_FIELD(arg1, s32 *, 0xC);
+    fn_800BB284(arg0 + 0x130, 1, (f32) x, (f32) y);
     return 1;
 }
 
 s32 fn_80098BE0(s32 arg0, void *arg1) {
     M2C_UNK fn_800BC29C(s32, s32, s32);
-    fn_800BC29C(arg0 + 0x130, M2C_FIELD(arg0, s32 *, 0x1D0), M2C_FIELD(arg1, s32 *, 8));
+    s32 x = M2C_FIELD(arg1, s32 *, 8);
+    fn_800BC29C(arg0 + 0x130, M2C_FIELD(arg0, s32 *, 0x1D0), x);
     return 1;
 }
 
