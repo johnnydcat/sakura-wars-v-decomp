@@ -217,6 +217,30 @@ void fn_802A9810(void *arg0, s32 arg1) {
     fn_80351AB0(fn_802A7B20() + 0x354);
 }
 
+void fn_802AB250(s32 arg0, u32 arg1, void *arg2) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_802AD1B0(s32);
+    s32 level;
+
+    level = OSDisableInterrupts();
+    switch (arg1) {
+    case 0:
+    case 1:
+        fn_802AD1B0(arg0);
+        M2C_FIELD(arg2, s32 *, 4) = 0;
+        break;
+    case 2:
+    case 3:
+        M2C_FIELD(arg2, s32 *, 4) = 0;
+        break;
+    default:
+        OSRestoreInterrupts(level);
+        return;
+    }
+    OSRestoreInterrupts(level);
+}
+
 s32 fn_802AB380(s32 arg0, s32 arg1) {
     if (arg1 > 7) {
         return 0;
