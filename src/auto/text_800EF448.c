@@ -12682,6 +12682,18 @@ void fn_8013E114(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void *fn_8013E184(void *arg0) {
+    M2C_UNK fn_801A3E10();
+    extern u8 lbl_80400BFC[];
+    fn_801A3E10();
+    *(void **)((char *)arg0 + 0x10) = lbl_80400BFC;
+    *(void **)((char *)arg0 + 0x34) = lbl_80400BFC + 0x38;
+    if (*(s32 *)((char *)arg0 + 0x94) >= 0x4E44) {
+        *(s32 *)((char *)arg0 + 0xB0) |= 4;
+    }
+    return arg0;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8013E1E0(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
