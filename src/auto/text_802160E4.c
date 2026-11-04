@@ -52,44 +52,45 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
     return 1;
 }
 
-void fn_802188BC(void *dst, const u8 *src, u32 n) {
+void fn_802188BC(void *dst, const void *src, u32 n) {
     u32 i;
     u32 count;
     u32 v1;
     u32 v2;
+    const u8 *s;
     s32 src_offset;
     s32 left_shift;
     s32 right_shift;
     u8 *d;
 
     d = (u8 *) dst + n;
-    src += n;
+    s = (const u8 *) src + n;
     i = (u32) d & 3;
     if (i != 0) {
         n -= i;
         do {
-            *--d = *--src;
+            *--d = *--s;
         } while (--i != 0);
     }
-    left_shift = ((u32) src & 3) << 3;
-    src_offset = (u32) src & 3;
+    left_shift = ((u32) s & 3) << 3;
+    src_offset = (u32) s & 3;
     right_shift = 32 - left_shift;
     count = n >> 3;
-    src += 4 - src_offset;
-    v1 = *(const u32 *) (src -= 4);
+    s += 4 - src_offset;
+    v1 = *(const u32 *) (s -= 4);
     do {
-        v2 = ((const u32 *) src)[-1];
+        v2 = ((const u32 *) s)[-1];
         ((u32 *) d)[-1] = (v2 << left_shift) | (v1 >> right_shift);
-        v1 = *(const u32 *) (src -= 8);
+        v1 = *(const u32 *) (s -= 8);
         *(u32 *) (d -= 8) = (v1 << left_shift) | (v2 >> right_shift);
     } while (--count != 0);
     if (n & 4) {
-        v2 = *(const u32 *) (src -= 4);
+        v2 = *(const u32 *) (s -= 4);
         *(u32 *) (d -= 4) = (v2 << left_shift) | (v1 >> right_shift);
     }
     n &= 3;
     if (n != 0) {
-        const u8 *p = src + src_offset;
+        const u8 *p = s + src_offset;
         do {
             *--d = *--p;
         } while (--n != 0);
@@ -1110,6 +1111,15 @@ void fn_802339F0(void *arg0) {
 
 void fn_802339FC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+}
+
+void fn_80233A04(void *arg0, s32 arg1) {
+    extern void (*lbl_80453A90[])(s32, s32);
+    s32 temp = M2C_FIELD(arg0, s32 *, 0xB8);
+
+    if (temp != 0) {
+        lbl_80453A90[0](temp, arg1);
+    }
 }
 
 void fn_80233A24(void *arg0, s32 arg1) {
