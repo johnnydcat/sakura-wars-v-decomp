@@ -562,6 +562,13 @@ void fn_8016615C(void) {
     }
 }
 
+s32 fn_80166244(s32 arg0) {
+    if (Mgr_getSub() == NULL) {
+        return 0;
+    }
+    return *(s32 *) ((u8 *) Mgr_getSub() + arg0 * 4 + 0x5C);
+}
+
 void fn_801666F4(void) {
     extern const f32 lbl_80573178;
     extern const f32 lbl_80573184;
@@ -728,7 +735,6 @@ void fn_801682CC(s32 arg0, s32 arg1) {
 
 #pragma dont_inline on
 void fn_801682D4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80167220(s32, s32);
     fn_80167220(arg0 - 0x34, arg1);
 }
 #pragma dont_inline off
