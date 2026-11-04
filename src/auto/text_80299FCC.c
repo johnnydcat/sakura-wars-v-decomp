@@ -348,6 +348,35 @@ void fn_8029C4B0(void *arg0) {
     p[3] = (s32) ((char *) arg0 + 8);
 }
 
+void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_802B1930(s32, s32 *, void *);
+    void *fn_80342450(s32, s32, s32);
+    s32 sp8;
+    s32 list;
+    u8 *data;
+    s32 *node;
+    s32 size;
+
+    size = (arg1 + 0x1F) & ~0x1F;
+    node = fn_80342450(M2C_FIELD(arg0, s32 *, 0), size + 0x20, 0x20);
+    if (node == NULL) {
+        return NULL;
+    }
+    data = (u8 *) node + 0x20;
+    if (node != NULL) {
+        node[0] = 0;
+        node[1] = 0;
+        node[2] = (s32) data;
+        node[3] = arg1;
+        node[4] = arg2;
+        node[5] = arg3;
+    }
+    list = M2C_FIELD(arg0, s32 *, 0xC);
+    sp8 = list + 0xC;
+    fn_802B1930(list + 8, &sp8, node);
+    return data;
+}
+
 void fn_8029CF40(void *arg0) {
     extern f32 lbl_80575098;
     M2C_FIELD(arg0, f32 *, 0x14) = (f32) lbl_80575098;
@@ -432,6 +461,12 @@ void fn_8029D1B0(s32 arg0) {
 void fn_8029D1C0(s32 arg0) {
     void fn_8029D120();
     fn_8029D120(arg0 - 0xC0);
+}
+
+void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    M2C_UNK fn_802A2120(s32, s32, s32, s32, s32);
+
+    fn_802A2120(arg1, arg2, arg3, arg4, arg5);
 }
 
 void *fn_8029E3A0(void *arg0) {
