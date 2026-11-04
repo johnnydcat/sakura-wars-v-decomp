@@ -185,6 +185,20 @@ void fn_80338820(void *arg0, s32 arg1) {
     M2C_FIELD(p, s32 *, 8) = arg1;
     M2C_FIELD(p, u32 *, 4) |= 0x10000000;
 }
+
+#pragma push
+#pragma auto_inline off
+void fn_80338860(void *arg0, s32 arg1) {
+    extern s8 lbl_804E7438[96];
+    extern s32 lbl_804E749C[8];
+    void *p;
+
+    p = (u8 *) lbl_804E749C[0] + lbl_804E7438[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
+    M2C_FIELD(p, s32 *, 0xC) = arg1;
+    M2C_FIELD(p, u32 *, 4) |= 0x40000000;
+}
+#pragma pop
+
 #pragma pop
 
 void fn_80338920(void *arg0, s32 arg1) {
