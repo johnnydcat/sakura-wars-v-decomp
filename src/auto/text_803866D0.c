@@ -726,8 +726,8 @@ void fn_80392750(s32 arg0) {
     } else {
         return;
     }
-    lbl_80570B60 = var_r4;
     lbl_8056E020[0x48 / 4] = var_r4;
+    lbl_80570B60 = var_r4;
 }
 
 void fn_80393074(s32 arg0, s32 arg1, s64 arg2);
