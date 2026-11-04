@@ -73,6 +73,18 @@ static inline void SetPalette8007(void *arg0, void *arg1) {
     fn_8036CDEC(M2C_FIELD(arg0, void **, 0x3C), arg1);
 }
 
+static inline void ApplyPalette8007(void *arg0, void *obj, void *src, void *dflt, s32 count) {
+    M2C_UNK fn_800930F8(void *, void *);
+    u8 buf[0x400];
+
+    if (src != NULL && count > 0) {
+        fn_800930F8(src, buf);
+        SetPalette8007(M2C_FIELD(arg0, void **, 0x218), buf);
+    } else {
+        SetPalette8007(obj, dflt);
+    }
+}
+
 #pragma dont_inline on
 void *fn_80079480(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_80093C3C(void *, void *, s32);
