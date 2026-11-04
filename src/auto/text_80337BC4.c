@@ -5335,6 +5335,7 @@ s32 NWC24iSynchronizeRtcCounter(s32 arg0) {
     return fn_80356510(bias, arg0 != 0);
 }
 
+#pragma global_optimizer off
 s32 NWC24SuspendScheduler(void) {
     s32 IOS_Open(const char *, s32);
     s32 fn_8033C110(s32);
