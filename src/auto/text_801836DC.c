@@ -18,6 +18,35 @@ typedef struct PosVelObj {
     void *owner;
 } PosVelObj;
 
+typedef struct ReqA {
+    s32 a, b, c, d, e, f, g, h;
+} ReqA;
+
+typedef struct ReqB {
+    s32 a, b, c, d, e, f, g, h;
+    f32 i;
+} ReqB;
+
+typedef struct Req {
+    ReqA a;
+    u8 pad[0x20];
+    s32 type;
+    ReqB b;
+    u8 pad2[0x1C];
+    s32 one;
+} Req;
+
+static inline s32 postReq(ReqA a, ReqB b) {
+    s32 fn_800629C8(void *, void *, s32);
+    Req req;
+
+    req.a = a;
+    req.type = 4;
+    req.b = b;
+    req.one = 1;
+    return fn_800629C8(&req.b, &req.a, 0);
+}
+
 s32 fn_801BFF68(void *, s32);
 s32 fn_80188764(void);
 void fn_801882C0(void *);
