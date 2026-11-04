@@ -306,10 +306,6 @@ void fn_80202154(void *arg0) {
 }
 #pragma dont_inline off
 
-#pragma dont_inline off
-
-#pragma cplusplus reset
-
 void fn_802021D8(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80201274(void *, s32);
