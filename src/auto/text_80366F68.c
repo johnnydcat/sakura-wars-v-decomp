@@ -21,18 +21,6 @@ static inline void Sound_start(s32 handle, s32 id, s32 loop) {
     fn_8039289C(handle, id, mode);
 }
 
-#pragma cplusplus on
-struct SoundHandle {
-    void start(s32 id, s32 loop) {
-        s32 mode = 0;
-        if (loop != 0) {
-            mode = 2;
-        }
-        fn_8039289C((s32) this, id, mode);
-    }
-};
-#pragma cplusplus reset
-
 static inline s32 Sound_mode(s32 loop) {
     s32 mode = 0;
     if (loop != 0) {
@@ -2708,7 +2696,7 @@ extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     if (temp_r30 == 0) {
         return 0;
     }
-    ((SoundHandle *) temp_r30)->start(0x13, arg1);
+    fn_8039289C(temp_r30, 0x13, Sound_mode(arg1));
     fn_803914A0(temp_r30, arg0);
     fn_80392908(temp_r30);
     M2C_FIELD(temp_r31, s32 *, 0x124) = 1;
