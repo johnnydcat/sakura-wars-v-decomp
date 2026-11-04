@@ -5,6 +5,27 @@
 
 void fn_80292FDC(void);
 
+typedef struct MslFile {
+    /* 0x00 */ u32 handle;
+    /* 0x04 */ u32 open_mode : 2;
+    u32 io_mode : 3;
+    u32 buffer_mode : 2;
+    u32 file_kind : 3;
+    u32 file_orientation : 2;
+    u32 binary_io : 1;
+    /* 0x08 */ u32 io_state : 3;
+    u32 free_buffer : 3;
+    u8 eof;
+    u8 error;
+    /* 0x0C */ u8 unkC[0xC];
+    /* 0x18 */ s32 position;
+    /* 0x1C */ u8 *buffer;
+    /* 0x20 */ u32 buffer_size;
+    /* 0x24 */ u8 *buffer_ptr;
+    /* 0x28 */ u8 unk28[0xC];
+    /* 0x34 */ s32 buffer_pos;
+} MslFile;
+
 typedef struct DBCommTable {
     /* 0x00 */ void *unk0;
     /* 0x04 */ void (*unk4)(void);
@@ -4373,6 +4394,18 @@ void fn_80257B24(void *arg0) {
 
 void fn_80257C70(void) {
 
+}
+
+s32 fn_80258054(void *arg0, s32 *arg1, s32 *arg2) {
+    M2C_UNK fn_80257BE8();
+    s32 fn_8025A390();
+
+    if (fn_8025A390(arg0) != 0) {
+        return fn_80257BE8(0, 0xFF03020E);
+    }
+    *arg1 = M2C_FIELD(arg0, s32 *, 0xC54);
+    *arg2 = M2C_FIELD(arg0, s32 *, 0xC58);
+    return 0;
 }
 
 void fn_802581CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
