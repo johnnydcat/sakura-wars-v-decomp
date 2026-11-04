@@ -3658,8 +3658,8 @@ s32 fn_80373B24(s32 arg0, s32 arg1) {
     M2C_UNK fn_8036A57C(s32, s32);
     M2C_UNK fn_80374E8C(s32, s32);
     M2C_UNK fn_8039FF94(void *, s32);
-    s32 *p;
     s32 i;
+    s32 *p;
 
     if (M2C_FIELD(arg0, s32 *, 0x40) == 0) {
         fn_8036A57C(3, 0x30);
