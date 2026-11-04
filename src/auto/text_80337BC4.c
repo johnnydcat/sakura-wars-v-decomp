@@ -5,6 +5,21 @@ volatile u32 __IPCRegs[8] : 0xCD000000;
 
 extern u8 Scb_804EE300[84];
 
+extern s32 IpcFdArray_804E8100[];
+extern u32 IpcReqPtrArray_804E8180[];
+
+static inline void AddReqInfo(u32 req, s32 fd) {
+    s32 i;
+
+    for (i = 0; i < 32; i++) {
+        if (IpcReqPtrArray_804E8180[i] == 0 && IpcFdArray_804E8100[i] == -1) {
+            IpcReqPtrArray_804E8180[i] = req;
+            IpcFdArray_804E8100[i] = fd;
+            return;
+        }
+    }
+}
+
 static inline u8 *LockSramEx(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -2269,10 +2284,12 @@ void *fn_8035DB40(void) {
     extern u32 lbl_80570970;
     extern Entry *lbl_80570974;
     Entry *entry;
+    u32 index;
 
     if (lbl_80570968 != 0) {
-        entry = &lbl_80570974[lbl_8057096C];
-        lbl_8057096C = (lbl_8057096C + 1) % lbl_80570970;
+        index = lbl_8057096C;
+        entry = &lbl_80570974[index];
+        lbl_8057096C = (index + 1) % lbl_80570970;
         return entry;
     }
     return NULL;
@@ -3273,9 +3290,8 @@ M2C_UNK fn_80364CC4(void *arg0) {
     void *temp;
 
     if (M2C_FIELD(arg0, s32 *, 0xD94) != 0) {
-        temp = M2C_FIELD(arg0, void **, 0xE44);
-        if (temp != NULL) {
-            fn_80374204(M2C_FIELD(temp, s32 *, 0x3C), M2C_FIELD(arg0, s32 *, 0xE3C), M2C_FIELD(arg0, s32 *, 0xE48));
+        if (M2C_FIELD(arg0, void **, 0xE44) != NULL) {
+            fn_80374204(M2C_FIELD(M2C_FIELD(arg0, void **, 0xE44), s32 *, 0x3C), M2C_FIELD(arg0, s32 *, 0xE3C), M2C_FIELD(arg0, s32 *, 0xE48));
         }
     }
 }
