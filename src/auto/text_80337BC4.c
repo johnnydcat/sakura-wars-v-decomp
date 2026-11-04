@@ -1599,6 +1599,26 @@ s32 fn_80347A50(void *arg0, void *arg1) {
     }
     return -0x80;
 }
+
+s32 fn_80347F90(void *arg0) {
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized(void);
+    s32 fn_80310530(s32);
+    s32 ret;
+
+    if (nandIsInitialized() == 0) {
+        return -0x80;
+    }
+    if (M2C_FIELD(arg0, u8 *, 0x8A) != 1) {
+        return -8;
+    }
+    ret = fn_80310530(M2C_FIELD(arg0, s32 *, 0));
+    if (ret == 0) {
+        M2C_FIELD(arg0, u8 *, 0x8A) = 2;
+    }
+    return nandConvertErrorCode(ret);
+}
+
 #pragma pop
 
 void fn_80348090(s32 arg0, void *arg1) {
