@@ -152,7 +152,7 @@ extern "C" void fn_80326C20(void *arg0) {
     }
 }
 
-void fn_80326C40(void *arg0, void *arg1) {
+extern "C" void fn_80326C40(void *arg0, void *arg1) {
     extern const f32 lbl_803D8440[];
     extern const f32 lbl_803D8444[];
     f32 temp_f1;
@@ -192,7 +192,7 @@ s32 fn_80328C80(void *arg0) {
 }
 
 u8 *fn_80328CA0(BitObj *arg0) {
-    return arg0->unk58 + arg0->unk4C_0 * 0x20 + arg0->unk4C_4 * 0x14;
+    return arg0->unk58 + arg0->unk4C_4 * 0x14 + arg0->unk4C_0 * 0x20;
 }
 
 void fn_80328D20(BitObj *arg0, u32 arg1) {
@@ -297,8 +297,9 @@ void fn_8032A660(void) {
 extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
     if (arg1 == 0x10) {
         return M2C_FIELD(arg0, u8 *, 0xCD);
+    } else {
+        return arg0->s11(arg1);
     }
-    return arg0->s11(arg1);
 }
 #pragma cplusplus reset
 
@@ -310,9 +311,9 @@ void fn_8032A690(void) {
 extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
     if (arg1 == 0x10) {
         M2C_FIELD(arg0, u8 *, 0xCD) = arg2;
-        return;
+    } else {
+        arg0->s12(arg1, arg2);
     }
-    arg0->s12(arg1, arg2);
 }
 #pragma cplusplus reset
 
