@@ -26,16 +26,26 @@ u32 strlen(const char *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 
 static inline void StrRef_init(void **self, const char *s) {
-    void *obj;
+    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
+    u32 flag;
+    s32 len;
+    s32 ret;
 
-    obj = (void *)s;
-    if (obj != NULL) {
-        strlen(s);
-        obj = NULL;
-    } else {
-        obj = NULL;
+    flag = s != NULL;
+    if (flag != 0) {
+        flag = *(s8 *) s != 0;
     }
-    *self = obj;
+    if (flag != 0) {
+        len = strlen(s);
+        if (s == NULL || len <= 0) {
+            ret = 0;
+        } else {
+            ret = fn_803ACD98(self, s, len, 0);
+        }
+    } else {
+        ret = 0;
+    }
+    *self = (void *)ret;
 }
 
 static inline void StrRef_release(void **self) {
@@ -795,6 +805,90 @@ void fn_8009DDF8(void *arg0) {
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
+void fn_8009E2AC(void *arg0) {
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    Variant v;
+    void *obj;
+    s32 count;
+
+    fn_8009C740(&v, arg0, 1, M2C_FIELD(arg0, s32 *, 0x298));
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
+void fn_8009E32C(void *arg0) {
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    Variant v;
+    void *obj;
+    s32 count;
+
+    fn_8009C740(&v, arg0, 4, M2C_FIELD(arg0, s32 *, 0x298));
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
+void fn_8009E3AC(void *arg0) {
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    Variant v;
+    void *obj;
+    s32 count;
+
+    fn_8009C740(&v, arg0, 5, M2C_FIELD(arg0, s32 *, 0x298));
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
+void fn_8009E42C(void *arg0) {
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    Variant v;
+    void *obj;
+    s32 count;
+
+    fn_8009C740(&v, arg0, 6, M2C_FIELD(arg0, s32 *, 0x298));
     M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
     fn_8009AE54((s32) arg0 + 0x29C, &v);
     if (&v.obj != NULL) {
