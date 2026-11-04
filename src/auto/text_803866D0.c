@@ -4773,16 +4773,16 @@ s32 fn_803AB520(void *arg0, const void *arg1) {
         return 0;
     }
     one = lbl_80575C40;
-    x = M2C_FIELD(arg1, f32 *, 0x10);
-    y = M2C_FIELD(arg1, f32 *, 0x14);
     z = M2C_FIELD(arg1, f32 *, 0x18);
+    y = M2C_FIELD(arg1, f32 *, 0x14);
+    x = M2C_FIELD(arg1, f32 *, 0x10);
     M2C_FIELD(arg0, f32 *, 0) = x;
     M2C_FIELD(arg0, f32 *, 4) = y;
     M2C_FIELD(arg0, f32 *, 8) = z;
     M2C_FIELD(arg0, f32 *, 0xC) = one;
-    x2 = M2C_FIELD(arg1, f32 *, 0x1C);
-    y2 = M2C_FIELD(arg1, f32 *, 0x20);
     z2 = M2C_FIELD(arg1, f32 *, 0x24);
+    y2 = M2C_FIELD(arg1, f32 *, 0x20);
+    x2 = M2C_FIELD(arg1, f32 *, 0x1C);
     M2C_FIELD(arg0, f32 *, 0x10) = x2;
     M2C_FIELD(arg0, f32 *, 0x14) = y2;
     M2C_FIELD(arg0, f32 *, 0x18) = z2;
