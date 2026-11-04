@@ -2290,15 +2290,15 @@ void fn_80194068(void *arg0) {
     fn_801BE2D0(arg0);
 }
 
-void fn_801942DC(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_801A5B18(void *, s32, s32, s32, s32, f32);
+extern "C" void fn_8019CE94(void *, f32, f32);
+extern "C" void fn_801942DC(void *arg0) {
     extern f32 lbl_80573440;
     extern f32 lbl_80573444;
     extern void *lbl_8056FF88;
     extern void *lbl_8056FFBC;
-    void fn_801A5B18(void *, s32, s32, s32, s32, f32);
-    void fn_8019CE94(void *, f32, f32);
     void *obj;
-    void *temp;
 
     obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     if (isUnset(M2C_FIELD(obj, s32 *, 0x94))) {
@@ -2307,12 +2307,10 @@ void fn_801942DC(void *arg0) {
         fn_801A5B18(obj, 5, 0, 0, 1, lbl_80573440);
     }
     fn_8019CE94(lbl_8056FF88, lbl_80573444, lbl_80573440);
-    temp = M2C_FIELD(arg0, void **, 0x4C);
-    M2C_FIELD(M2C_FIELD(temp, void **, 0x10), void (**)(void *, s32), 0x50)(temp, 0x53);
-    temp = M2C_FIELD(arg0, void **, 0x4C);
-    M2C_FIELD(M2C_FIELD(temp, void **, 0x10), void (**)(void *, s32), 0x50)(temp, 0xD);
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x53);
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0xD);
 }
-
+#pragma cplusplus reset
 void fn_80194A90(void *arg0) {
     M2C_UNK fn_801BE340();
     extern void *lbl_8056FFC8;
@@ -3706,6 +3704,33 @@ void fn_8019D298(void *arg0) {
         fn_8019D67C(arg0);
         if (M2C_FIELD(arg0, s32 *, 0x88) != 0) {
             fn_801C1FEC(M2C_FIELD(arg0, s32 *, 0x88));
+        }
+    }
+}
+
+M2C_UNK fn_8019D2FC(void *arg0) {
+    extern void *lbl_8056FFBC;
+    void *obj;
+    void *sub;
+    s32 state;
+
+    obj = M2C_FIELD(arg0, void **, 0x88);
+    if (obj != NULL && !(M2C_FIELD(obj, s32 *, 4) & 0x40000000)) {
+        obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+        if (obj != NULL) {
+            if (M2C_FIELD(M2C_FIELD(obj, void **, 0x10), s32 (**)(void *), 0x84)(obj) == 0) {
+                sub = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54);
+                M2C_FIELD(sub, s32 *, 0x18) |= 0x8000;
+            } else {
+                state = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x3F8);
+                if (state >= 6 && state <= 9) {
+                    sub = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54);
+                    M2C_FIELD(sub, s32 *, 0x18) &= ~0x8000;
+                } else {
+                    sub = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54);
+                    M2C_FIELD(sub, s32 *, 0x18) |= 0x8000;
+                }
+            }
         }
     }
 }
