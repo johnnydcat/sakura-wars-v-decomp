@@ -9501,13 +9501,19 @@ void fn_8011AB38(void *arg0) {
     M2C_UNK fn_8036B730(s32);
     extern s32 lbl_805709A0;
     s32 temp_r4;
+    BOOL ret;
 
     temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-    if ((temp_r4 & 0x20000000) && ((temp_r4 & 0x08000000) ? 0 : 1) && M2C_FIELD(arg0, s32 *, 0x98) == 1 && M2C_FIELD(arg0, s32 *, 0x110) != 0 && M2C_FIELD(arg0, s32 *, 0x11C) == 0) {
-        fn_80362950(lbl_805709A0);
-        fn_8036298C(lbl_805709A0, (s32) arg0 + 0x54);
-        fn_8036B730(M2C_FIELD(arg0, s32 *, 0x110));
-        fn_80362968(lbl_805709A0);
+    ret = FALSE;
+    if (temp_r4 & 0x20000000) {
+        if (temp_r4 & 0x08000000) {
+            ret = FALSE;
+        } else if (M2C_FIELD(arg0, s32 *, 0x98) == 1 && M2C_FIELD(arg0, s32 *, 0x110) != 0 && M2C_FIELD(arg0, s32 *, 0x11C) == 0) {
+            fn_80362950(lbl_805709A0);
+            fn_8036298C(lbl_805709A0, (s32) arg0 + 0x54);
+            fn_8036B730(M2C_FIELD(arg0, s32 *, 0x110));
+            fn_80362968(lbl_805709A0);
+        }
     }
 }
 
@@ -17623,16 +17629,20 @@ M2C_UNK fn_8014895C(void *arg0) {
     s32 buf[6];
     s32 i;
     void *obj;
+    f32 b;
+    f32 a;
 
     if (M2C_FIELD(arg0, s32 *, 0x48) == 2) {
+        a = lbl_80572EF0;
+        b = lbl_80572EFC;
         for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
             obj = M2C_FIELD(arg0, void ***, 0x60)[i];
             buf[4] = M2C_FIELD(obj, s32 *, 0x74);
-            M2C_FIELD(buf, f32 *, 0x4) = lbl_80572EF0;
+            M2C_FIELD(buf, f32 *, 0x4) = a;
             buf[0] = 1;
             buf[5] = -1;
-            M2C_FIELD(buf, f32 *, 0x8) = lbl_80572EFC;
-            M2C_FIELD(buf, f32 *, 0xC) = lbl_80572EF0;
+            M2C_FIELD(buf, f32 *, 0x8) = b;
+            M2C_FIELD(buf, f32 *, 0xC) = a;
             fn_8037EDD0((u8 *) obj + 0x1B4, buf, 0x18);
         }
     }
