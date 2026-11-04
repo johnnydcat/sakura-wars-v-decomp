@@ -168,33 +168,58 @@ static inline s32 ClampIndex(s32 value, s32 max) {
 
 void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2);
 
-s32 fn_802ABEE0(void);
-void fn_802AC070(s32, void *, s32);
+#pragma cplusplus on
+extern "C" s32 fn_802ABEE0();
+extern "C" void fn_802AC070(s32, void *, s32);
+
+struct StreamAllocator {
+    virtual void slot0();
+    virtual s32 alloc(s32);
+};
+
+struct ReadStream {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void slot13();
+    virtual s32 getSize();
+};
 
 static inline BOOL startStreamRead(void *self) {
-    void *allocator;
-    void *stream;
+    StreamAllocator *allocator;
+    ReadStream *stream;
     s32 size;
     s32 buffer;
 
-    allocator = M2C_FIELD(self, void **, 4);
+    allocator = M2C_FIELD(self, StreamAllocator **, 4);
     if (allocator == NULL) {
         return 0;
     }
-    stream = M2C_FIELD(self, void **, 0x28C);
-    size = M2C_FIELD(*(void **) stream, s32 (**)(void *), 0x40)(stream);
-    buffer = M2C_FIELD(*(void **) allocator, s32 (**)(void *, s32), 0xC)(allocator, size);
+    stream = M2C_FIELD(self, ReadStream **, 0x28C);
+    size = stream->getSize();
+    buffer = allocator->alloc(size);
     if (buffer == 0) {
         return 0;
     }
-    M2C_FIELD(self, void **, 0x4A0) = M2C_FIELD(self, void **, 0x28C);
+    M2C_FIELD(self, ReadStream **, 0x4A0) = M2C_FIELD(self, ReadStream **, 0x28C);
     M2C_FIELD(self, s32 *, 0x4A4) = buffer;
     M2C_FIELD(self, s32 *, 0x4A8) = size;
-    M2C_FIELD(self, void **, 0x4AC) = fn_802A0BC0;
+    M2C_FIELD(self, void **, 0x4AC) = (void *) fn_802A0BC0;
     M2C_FIELD(self, void **, 0x4B0) = self;
     fn_802AC070(fn_802ABEE0(), (u8 *) self + 0x490, 1);
     return 1;
 }
+#pragma cplusplus off
 
 typedef struct AlarmOwner {
     u8 flags[6];
