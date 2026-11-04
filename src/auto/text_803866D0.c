@@ -228,6 +228,18 @@ void fn_80388C98(void) {
     lbl_8056D5F0[0] = lbl_8056D5F0[1];
 }
 
+#pragma push
+#pragma auto_inline off
+s32 fn_80388CAC(s32 arg0) {
+    extern s32 lbl_8056D5F0[];
+    s32 old;
+
+    old = lbl_8056D5F0[0];
+    lbl_8056D5F0[0] = old + ((arg0 + 0x1F) & ~0x1F);
+    return old;
+}
+#pragma pop
+
 void fn_80388CC8(void) {
     extern s32 lbl_8056D5F0[];
     lbl_8056D5F0[10] = lbl_8056D5F0[0];
