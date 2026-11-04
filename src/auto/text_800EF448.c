@@ -14216,6 +14216,20 @@ extern "C" void fn_801477F0(void *arg0) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8014781C(void *arg0) {
+    ListTask *task;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x10000000) {
+        task = M2C_FIELD(arg0, ListTask **, 0x2C);
+        if (task != NULL) {
+            task->v08();
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_80147848(void *arg0) {
