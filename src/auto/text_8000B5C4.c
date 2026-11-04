@@ -607,7 +607,7 @@ s32 fn_8000F1C8(void) {
     return lbl_8056FC84;
 }
 
-void *fn_8000F210(void *arg0) {
+void *fn_8000F210(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8();
     extern u8 lbl_803DFB58[];
 
