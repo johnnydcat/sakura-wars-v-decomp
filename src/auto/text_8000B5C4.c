@@ -125,6 +125,14 @@ static inline f32 EvalKey_80046DF0(void *arg0, s32 idx, s32 ofs) {
     return fn_800471D0(arg0, idx, SwapF32p_8004747C(&M2C_FIELD(data, f32 *, ofs)), SwapF32p_8004747C(&M2C_FIELD(data, f32 *, ofs + 4)));
 }
 
+static inline void Release_800140C0(void *p) {
+    M2C_UNK fn_80298C10(void *, s32);
+
+    if (p != NULL) {
+        fn_80298C10(p, 1);
+    }
+}
+
 static inline f32 SwapF32_8004747C(f32 v) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
@@ -3247,6 +3255,28 @@ void fn_8001AEA4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x7C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
 }
+
+void fn_8001B480(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_8001EA6C(void *, u32);
+    s32 fn_8001ED50(void *, u32);
+    M2C_UNK fn_8001DC68(void *, s32, s32);
+    u32 i;
+    void *obj;
+
+    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0xAC) != 0) {
+        fn_8001EA6C(M2C_FIELD(arg0, void **, 0x70), M2C_FIELD(arg0, u32 *, 0x8));
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xB0); i++) {
+            fn_8001ED50(M2C_FIELD(arg0, void **, 0x70), i);
+            if (arg1 == M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), void **, 0x10), s32 *, 4) || arg1 == -1) {
+                obj = M2C_FIELD(arg0, void ***, 0xAC)[i];
+                if (obj != NULL) {
+                    fn_8001DC68(obj, arg2, arg3);
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 void fn_8001B53C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x84) = arg1;
