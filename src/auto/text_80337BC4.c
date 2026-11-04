@@ -404,15 +404,47 @@ void fn_8033A4B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = (temp_r4 + M2C_FIELD(temp_r5, s16 *, 2)) << 16;
 }
 #pragma pop
+typedef struct ModNode {
+    struct ModNode *next;
+    s32 unk4;
+    u16 unk8;
+    s16 unkA;
+    u32 unkC;
+    u8 pad10[4];
+    u8 unk14[4];
+} ModNode;
+
+typedef struct ModHeader {
+    u8 pad0[4];
+    s32 unk4;
+    u16 unk8;
+    u16 unkA;
+    s16 unkC;
+} ModHeader;
+
+extern ModNode *lbl_804E7FB8[];
+extern s32 lbl_804E7FBC[];
+
+static inline void ModPush(ModNode *node) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK level = OSDisableInterrupts();
+
+    if (lbl_804E7FB8[0] != NULL) {
+        node->next = lbl_804E7FB8[0];
+    } else {
+        node->next = NULL;
+    }
+    lbl_804E7FB8[0] = node;
+    OSRestoreInterrupts(level);
+}
+
 void fn_8033AB50(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 3;
 }
 
 void fn_8033B100(void) {
-    extern s32 lbl_804E7FB8[8];
-    extern s32 lbl_804E7FBC[8];
-
-    lbl_804E7FB8[0] = 0;
+    lbl_804E7FB8[0] = NULL;
     lbl_804E7FBC[0] = 0;
 }
 
@@ -1155,6 +1187,17 @@ void DCInvalidateRange(void *arg0, u32 arg1) {
     }
 }
 
+void DCZeroRange(u8 *addr, u32 nBytes) {
+    u32 n;
+
+    if (nBytes > 0) {
+        n = (nBytes + ((u32) addr & 0x1F) + 0x1F) >> 5;
+        do {
+            __dcbz(addr, 0);
+            addr += 0x20;
+        } while (--n != 0);
+    }
+}
 
 s32 ICFlashInvalidate(void) {
     M2C_ERROR(/* unknown instruction: mtspr HID0, $r3 */);
@@ -1194,6 +1237,13 @@ void OSReport(const char *fmt, ...) {
 void fn_8034CB60(void) {
     M2C_UNK vprintf();
     vprintf();
+}
+
+void fn_8034D6E0(void (*entry)(void)) {
+    ICFlashInvalidate();
+    __sync();
+    __isync();
+    entry();
 }
 
 void fn_8034D720(void) {
