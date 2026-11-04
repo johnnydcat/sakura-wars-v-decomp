@@ -86,11 +86,13 @@ void fn_800074F8(void *arg0) {
 void *fn_80007508(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    void **p;
     void *obj;
 
     if (arg0 != NULL) {
-        if (&M2C_FIELD(arg0, void **, 4) != NULL) {
-            obj = M2C_FIELD(arg0, void **, 4);
+        p = (void **) ((char *) arg0 + 4);
+        if (p != NULL) {
+            obj = *p;
             if (obj != NULL) {
                 if (--M2C_FIELD(obj, s32 *, 8) == 0) {
                     fn_8037D0E8(obj, 0);
@@ -304,7 +306,7 @@ void fn_80009360(s32 arg0) {
     }
     fn_800091A8();
 }
-#pragma dont_inline reset
+#pragma dont_inline on
 s32 fn_800093DC(void) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
