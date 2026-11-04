@@ -3922,7 +3922,6 @@ s32 fn_80372650(const s32 *arg0) {
 }
 
 void fn_80372D98(s32 arg0) {
-    extern u8 lbl_8050D7E0[208];
     M2C_FIELD(lbl_8050D7E0, s32 *, 0x40) = arg0;
 }
 
