@@ -122,9 +122,15 @@ void fn_803398D0(void *arg0) {
 }
 
 void fn_80339980(void *arg0, u8 *arg1) {
+    u8 *p;
+
     *M2C_FIELD(arg0, u8 **, 0x3FC) = arg1[0];
-    *++M2C_FIELD(arg0, u8 **, 0x3FC) = arg1[1];
-    *++M2C_FIELD(arg0, u8 **, 0x3FC) = arg1[2];
+    p = M2C_FIELD(arg0, u8 **, 0x3FC) + 1;
+    M2C_FIELD(arg0, u8 **, 0x3FC) = p;
+    *p = arg1[1];
+    p = M2C_FIELD(arg0, u8 **, 0x3FC) + 1;
+    M2C_FIELD(arg0, u8 **, 0x3FC) = p;
+    *p = arg1[2];
     M2C_FIELD(arg0, u8 **, 0x3FC)++;
     M2C_FIELD(arg0, s32 *, 0x400)++;
 }
@@ -198,6 +204,14 @@ s32 IPCGetBufferLo(void) {
 void IPCSetBufferLo(s32 arg0) {
     extern s32 lbl_80570624;
     lbl_80570624 = arg0;
+}
+
+s32 strnlen(const char *s, s32 n) {
+    const char *p;
+
+    for (p = s; *p != 0 && n-- != 0; p++) {
+    }
+    return p - s;
 }
 
 void iosAllocAligned(void) {
