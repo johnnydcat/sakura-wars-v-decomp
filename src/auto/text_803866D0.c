@@ -69,9 +69,9 @@ void fn_803880F4(void *arg0, s32 arg1) {
     fn_8039EBFC((s8 *) arg0 + 0x30, arg1, 0x10);
 }
 
-void fn_80388100(void *arg0) {
+void fn_80388100(void *arg0, void *arg1) {
     void fn_8039EBFC();
-    fn_8039EBFC((u8 *)arg0 + 0x40, 0x10);
+    fn_8039EBFC((u8 *)arg0 + 0x40, arg1, 0x10);
 }
 
 void fn_8038810C(f32 *arg0, f32 *arg1) {
