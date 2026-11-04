@@ -74,6 +74,12 @@ struct ChildList {
 };
 #pragma cplusplus reset
 
+#pragma dont_inline on
+s32 fn_80325120(void *arg0, s32 arg1) {
+    s32 fn_8021C64C(void *, s32, s32);
+    return fn_8021C64C(arg0, arg1, 0x10) == 0;
+}
+
 s32 fn_80325150(void *arg0, s32 arg1) {
     s32 fn_8021C64C(void *, s32, s32);
     return fn_8021C64C(arg0, arg1, 0x14) == 0;
@@ -275,7 +281,6 @@ void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, void *arg
     M2C_UNK fn_80331160(void *, void **);
     struct It { void *p; } it, end, pos;
     void *cur;
-    void *zero;
 
     it.p = arg0->head;
     end.p = &arg0->head;
@@ -285,9 +290,8 @@ void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, void *arg
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
             pos.p = cur;
             fn_80331160(&arg0->size, &pos.p);
-            zero = NULL;
-            M2C_FIELD(cur, void **, 8) = zero;
-            M2C_FIELD(cur, u16 *, 0xC) = (u16) (u32) zero;
+            M2C_FIELD(cur, void **, 8) = NULL;
+            M2C_FIELD(cur, u16 *, 0xC) = 0;
         }
     }
 }
@@ -456,8 +460,7 @@ extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
             pos.p = cur;
             fn_80331160(&arg0->size, &pos.p);
-            M2C_FIELD(cur, void **, 8) = NULL;
-            M2C_FIELD(cur, u16 *, 0xC) = 0;
+            M2C_FIELD(cur, u16 *, 0xC) = (u32) (M2C_FIELD(cur, void **, 8) = NULL);
         }
     }
 }
