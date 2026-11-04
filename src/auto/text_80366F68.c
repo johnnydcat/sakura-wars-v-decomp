@@ -4148,7 +4148,7 @@ void fn_803787CC(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_803A11D0(f32 *, void *, void *);
     extern const f32 lbl_805757B0;
     extern const f32 lbl_805757B4;
-    f32 sp8[7];
+    f32 sp8[3];
     f32 temp_f1;
 
     fn_80377790(arg1, arg2, sp8);
