@@ -1498,6 +1498,28 @@ DVDQueue *fn_80309270(void) {
     return NULL;
 }
 
+s32 fn_80309370(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern DVDQueue WaitingQueue_804E5EB0[4];
+    M2C_UNK level;
+    u32 i;
+    DVDQueue *q;
+    DVDQueue *block;
+
+    level = OSDisableInterrupts();
+    q = WaitingQueue_804E5EB0;
+    for (i = 0; i < 4; q++, i++) {
+        block = q->next;
+        if (block != q) {
+            OSRestoreInterrupts(level);
+            return (s32) block;
+        }
+    }
+    OSRestoreInterrupts(level);
+    return 0;
+}
+
 s32 fn_803093E0(DVDQueue *block) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -1694,7 +1716,7 @@ void EXIIntrruptHandler(s32 arg0, void *arg1) {
     u8 *reg;
 
     chan = (arg0 - 9) / 3;
-    reg = (u8 *) (chan * 0x14 + 0xCD000000);
+    reg = (u8 *) 0xCD000000 + chan * 0x14;
     M2C_FIELD(reg, volatile u32 *, 0x6800) = (M2C_FIELD(reg, volatile u32 *, 0x6800) & 0x7F5) | 2;
     callback = *(void (**)(s32, void *)) (Ecb_804E6320 + (chan << 6));
     if (callback != NULL) {
@@ -3027,10 +3049,12 @@ void fn_80317280(s32 arg0, s32 arg1) {
 void fn_803172C0(s32 arg0) {
     extern void *__GXData;
     void *gx;
+    u32 reg;
 
     *(volatile u8 *) 0xCC008000 = 0x10;
+    reg = 0x1005;
     gx = __GXData;
-    *(volatile u32 *) 0xCC008000 = 0x1005;
+    *(volatile u32 *) 0xCC008000 = reg;
     *(volatile u32 *) 0xCC008000 = arg0;
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
