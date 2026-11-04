@@ -2617,13 +2617,15 @@ void fn_802551FC(void) {
     fn_8022CEE0();
 }
 
-s32 fn_80255200(s32 *arg0, s32 *arg1, s32 *arg2) {
+u32 fn_80255200(u32 *arg0, u32 *arg1, u32 *arg2) {
     *arg0 = 0x291E4;
     *arg1 = 0x34BC;
     *arg2 = 0x800;
     return *arg0 + 0x800 + *arg1;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_80255230(s32 arg0, s32 arg1) {
     M2C_UNK fn_8024E658(s32, ...);
     M2C_UNK fn_80238474(s32, s32, s32);
@@ -2637,6 +2639,7 @@ s32 fn_80255230(s32 arg0, s32 arg1) {
     fn_80238474(temp_r3, arg1 + arg0 - 0x2000, 0x2000);
     return temp_r3;
 }
+#pragma pop
 
 void fn_802552B4(void) {
     M2C_UNK fn_802305E0();
