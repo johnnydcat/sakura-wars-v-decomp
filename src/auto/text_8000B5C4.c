@@ -2381,6 +2381,14 @@ void fn_800233D8(void) {
 
 }
 
+#pragma push
+#pragma auto_inline off
+u8 fn_800233DC(s32 arg0) {
+    extern const u8 lbl_803B7918[256];
+    return lbl_803B7918[(u8) arg0];
+}
+#pragma pop
+
 void fn_8002359C(void *arg0) {
     extern f32 lbl_80570FD8;
     extern f32 lbl_80570FE0;
