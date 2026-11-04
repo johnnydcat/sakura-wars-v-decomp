@@ -15,6 +15,14 @@ extern "C" { static inline void CallSlot01(void *p) { ((VSlots *) p)->s01(); } }
 extern "C" { static inline void CallSlot20(void *p, void *a, s32 b, s32 c) { ((VSlots *) p)->s20(a, b, c); } }
 #pragma cplusplus reset
 
+static inline void *ListBegin(void *list) {
+    return M2C_FIELD(list, void **, 0x10);
+}
+
+static inline void *ListEnd(void *list) {
+    return (u8 *) list + 0x10;
+}
+
 typedef struct ErrorEntry {
     s32 unk0;
     s32 unk4;
@@ -1762,8 +1770,8 @@ void fn_80317DC0(void *arg0) {
         flag = 0;
     }
     list = M2C_FIELD(arg0, void **, 0x20);
-    it.p = M2C_FIELD(list, void **, 0x10);
     end.p = (u8 *) list + 0x10;
+    it.p = M2C_FIELD(list, void **, 0x10);
     while (it.p != end.p) {
         CallSlot20(M2C_FIELD(it.p, void **, 8), M2C_FIELD(arg0, void **, 0x24), flag, 0);
         it.p = M2C_FIELD(it.p, void **, 0);
@@ -1848,11 +1856,11 @@ void fn_803188E0(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_803188F0(void *arg0, s32 arg1) {
-    u32 i;
+extern "C" void fn_803188F0(VGroup *arg0, s32 arg1) {
+    u16 i;
 
-    for (i = 0; i < M2C_FIELD(arg0, u16 *, 0x10); i++) {
-        M2C_FIELD(fn_80331300((u8 *) arg0 + 8, i), VNode **, 4)->v18(arg1);
+    for (i = 0; i < arg0->count; i++) {
+        M2C_FIELD(fn_80331300(&arg0->list, i), VNode **, 4)->v18(arg1);
     }
 }
 #pragma cplusplus reset
