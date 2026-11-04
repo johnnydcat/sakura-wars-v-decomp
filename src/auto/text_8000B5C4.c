@@ -4267,6 +4267,12 @@ void fn_80041588(s32 arg0, s32 arg1) {
     fn_8039EBFC(arg0, arg1, 0x10);
 }
 
+void fn_80041590(void *arg0, const void *arg1) {
+    M2C_FIELD(arg0, f32 *, 0) += M2C_FIELD(arg1, const f32 *, 0);
+    M2C_FIELD(arg0, f32 *, 4) += M2C_FIELD(arg1, const f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 8) += M2C_FIELD(arg1, const f32 *, 8);
+}
+
 void fn_800415C4(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
     M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) + farg0);
     M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) + farg1);
