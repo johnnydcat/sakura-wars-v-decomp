@@ -262,6 +262,7 @@ void fn_801E5EA8(void *arg0, s8 *arg1) {
     void *fn_803ACD98(void *, s8 *, s32, s32);
     s32 strlen(s8 *);
     void *obj;
+    void *res;
     s32 len;
 
     obj = M2C_FIELD(arg0, void **, 0x4F8);
@@ -272,9 +273,12 @@ void fn_801E5EA8(void *arg0, s8 *arg1) {
     }
     if (arg1 != NULL && *arg1 != 0) {
         len = strlen(arg1);
-        M2C_FIELD(arg0, void **, 0x4F8) = (arg1 == NULL || len <= 0)
-            ? NULL
-            : fn_803ACD98((u8 *) arg0 + 0x4F8, arg1, len, 0);
+        if (arg1 == NULL || len <= 0) {
+            res = NULL;
+        } else {
+            res = fn_803ACD98((u8 *) arg0 + 0x4F8, arg1, len, 0);
+        }
+        M2C_FIELD(arg0, void **, 0x4F8) = res;
     } else {
         M2C_FIELD(arg0, void **, 0x4F8) = NULL;
     }
@@ -284,10 +288,15 @@ void fn_801E5F5C(void *arg0, s8 *arg1) {
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, s8 *, s32, s32);
     s32 strlen(s8 *);
+    struct Holder {
+        u8 pad[0x4FC];
+        void *str;
+    } *self = arg0;
     void *obj;
+    void *res;
     s32 len;
 
-    obj = M2C_FIELD(arg0, void **, 0x4FC);
+    obj = self->str;
     if (obj != NULL) {
         if (--M2C_FIELD(obj, s32 *, 8) == 0) {
             fn_8037D0E8(obj, 0);
@@ -295,11 +304,14 @@ void fn_801E5F5C(void *arg0, s8 *arg1) {
     }
     if (arg1 != NULL && *arg1 != 0) {
         len = strlen(arg1);
-        M2C_FIELD(arg0, void **, 0x4FC) = (arg1 == NULL || len <= 0)
-            ? NULL
-            : fn_803ACD98((u8 *) arg0 + 0x4FC, arg1, len, 0);
+        if (arg1 == NULL || len <= 0) {
+            res = NULL;
+        } else {
+            res = fn_803ACD98(&self->str, arg1, len, 0);
+        }
+        self->str = res;
     } else {
-        M2C_FIELD(arg0, void **, 0x4FC) = NULL;
+        self->str = NULL;
     }
 }
 
