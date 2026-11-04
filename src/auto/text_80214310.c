@@ -51,20 +51,22 @@ void fn_80214890(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma scheduling off
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_80214E88();
     extern void (*lbl_80570048)(s32);
     extern u8 lbl_80570050;
-    s32 level = OSDisableInterrupts();
+    s32 level;
 
+    level = OSDisableInterrupts();
     *arg0 = &lbl_80570050;
     lbl_80570048 = arg1;
     fn_80214E88();
     OSRestoreInterrupts(level);
 }
-
+#pragma scheduling reset
 void fn_80214910(void) {
     M2C_UNK __OSMaskInterrupts(M2C_UNK);
     M2C_UNK __OSSetInterruptHandler(M2C_UNK, void (*)());
@@ -128,8 +130,34 @@ void fn_80214B98(void) {
 
 }
 
+static inline BOOL SiBusy_80214E88(void) {
+    return *(volatile u32 *)0xCD006834 & 1;
+}
+
 void fn_80214B9C(void) {
 
+}
+
+M2C_UNK fn_80214E88() {
+    M2C_UNK __OSMaskInterrupts(s32);
+    void fn_80214BA0(void *, s32, s32);
+    s32 spC;
+    s32 sp8;
+
+    __OSMaskInterrupts(0x18000);
+    do {
+    } while ((*(volatile u32 *)0xCD006834 & 1) == 1);
+    *(volatile u32 *)0xCD006828 = 0;
+    spC = 0xB4000000;
+    sp8 = 0xD4000000;
+    *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
+    fn_80214BA0(&spC, 4, 1);
+    do {
+    } while (*(volatile u32 *)0xCD006834 & 1);
+    fn_80214BA0(&sp8, 4, 1);
+    do {
+    } while (*(volatile u32 *)0xCD006834 & 1);
+    *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
 }
 
 s32 strlen(u8 *arg0) {
