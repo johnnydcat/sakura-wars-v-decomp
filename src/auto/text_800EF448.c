@@ -1806,6 +1806,20 @@ void fn_800F5154(s32 arg0) {
     fn_801B3A84(arg0, 0x55F2);
 }
 
+void *fn_800F5190(void *arg0) {
+    M2C_UNK fn_801A3E10();
+    M2C_UNK fn_8039E28C();
+    M2C_UNK fn_801C1B48();
+    extern u8 lbl_803F8B8C[];
+
+    fn_801A3E10();
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803F8B8C;
+    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803F8B8C + 0x38;
+    fn_8039E28C((u8 *) arg0 + 0x4CC);
+    fn_801C1B48(arg0);
+    return arg0;
+}
+
 void *fn_800F5614(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
