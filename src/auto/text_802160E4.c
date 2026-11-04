@@ -3114,6 +3114,17 @@ void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     fn_8021AC84(arg0, arg2, arg3);
 }
 
+void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2) {
+    void fn_80249E70(s32, s32, s32 *);
+    void fn_8024A2D8(s32, s32, s32 *);
+
+    if (*arg2 == 0) {
+        fn_80249E70(arg0, arg1, arg2);
+        return;
+    }
+    fn_8024A2D8(arg0, arg1, arg2);
+}
+
 void fn_8024BC70(void) {
 
 }
