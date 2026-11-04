@@ -1427,9 +1427,9 @@ void fn_8036F878(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f
     fn_80390234(arg0, arg1 + 0x40, arg2 + 0x3C, arg3 + 0x3C, farg0, farg1, farg2);
 }
 
-void fn_8036F910(void) {
-    M2C_UNK fn_803907A8();
-    fn_803907A8();
+s32 fn_8036F910(s32 arg0, s32 arg1) {
+    s32 fn_803907A8(s32, s32);
+    return fn_803907A8(arg0, arg1);
 }
 
 s32 fn_8036F914(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
