@@ -1883,7 +1883,7 @@ f32 fn_8039DF18(f32 farg0) {
 }
 
 void fn_8039DF9C(f32 farg0, f32 farg1) {
-    M2C_UNK fn_8039DF20(f32);
+    f32 fn_8039DF20(f32);
     fn_8039DF20((farg0 * farg0) + (farg1 * farg1));
 }
 
