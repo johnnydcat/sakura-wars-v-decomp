@@ -2911,7 +2911,6 @@ void fn_801C5D58(void) {
 }
 
 void fn_801C5E74(void *arg0) {
-    M2C_UNK fn_8019F588(s32, s32);
     extern s32 lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     extern void *lbl_8056FFBC;
