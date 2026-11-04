@@ -1767,6 +1767,19 @@ void fn_80234E84(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x88) += arg2;
 }
 
+void fn_80235044(void *arg0) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    s32 *temp_r3;
+
+    if (arg0 != NULL) {
+        temp_r3 = M2C_FIELD(arg0, s32 **, 0x8);
+        M2C_FIELD(arg0, s32 **, 0x8) = 0;
+        fn_802335DC(temp_r3);
+        memset(arg0, 0, 0x100);
+        M2C_FIELD(arg0, s16 *, 0x0) = 0;
+    }
+}
+
 void fn_802353B4(void *arg0) {
     M2C_FIELD(arg0, u16 *, 0x98) = 0;
 }
