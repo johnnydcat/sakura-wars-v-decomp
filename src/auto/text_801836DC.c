@@ -1917,7 +1917,9 @@ void fn_801913D8(s32 arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801B1148(s32, s32, s32, s32);
-extern "C" M2C_UNK fn_801BE204(void *);
+#pragma cplusplus reset
+M2C_UNK fn_801BE204();
+#pragma cplusplus on
 extern "C" void *fn_800A6B60(void);
 extern "C" void *fn_801913E0(void *arg0) {
     extern u8 lbl_80405648[];
@@ -8289,6 +8291,90 @@ f32 fn_801BC04C(const void *arg0) {
     }
     scale = M2C_FIELD(lbl_8056FFBC, f32 *, 0x40);
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), f32 *, 0xC) * scale;
+}
+
+M2C_UNK fn_801BC2B8(void *arg0, s32 arg1) {
+    void fn_801BC3E8(void);
+    void fn_801BC3EC(void *);
+    void fn_801BC4F8(void *);
+    void fn_801BCCA0(void *);
+    void fn_801BCD00(void);
+    void fn_801BCD04(void *);
+    void fn_801BCD70(void *);
+    void fn_801BCFD8(struct ActorVt *);
+    void fn_801BD03C(void *);
+    void fn_801BD0B4(void *);
+    void fn_801BD0D4(void *);
+    void fn_801BD144(void *);
+    void fn_801BD148(void *);
+    void fn_801BD164(void *);
+    void fn_801CBE8C(void *);
+    void fn_801CBD98(void *);
+    void fn_801A5B18(void *, s32, s32, s32, s32, f32);
+    extern f32 lbl_80573798;
+
+    switch (arg1) {
+    case 0:
+        fn_801BC3E8();
+        break;
+    case 8:
+        fn_801BC3EC(arg0);
+        break;
+    case 0x10:
+        fn_801BC4F8(arg0);
+        break;
+    case 0x11:
+        fn_801BCCA0(arg0);
+        break;
+    case 2:
+        if (M2C_FIELD(arg0, s32 *, 0x3F8) == 9) {
+            fn_801A5B18(arg0, 6, 0, 0, 1, lbl_80573798);
+        }
+        break;
+    case 3:
+        fn_801BCD00();
+        break;
+    case 0x20:
+        fn_801BCD04(arg0);
+        break;
+    case 0x21:
+        fn_801BCD70(arg0);
+        break;
+    case 0x12:
+        M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
+        break;
+    case 0xB:
+        fn_801BCFD8((struct ActorVt *) arg0);
+        break;
+    case 0xC:
+        fn_801BD03C(arg0);
+        break;
+    case 0xD:
+        fn_801BD0B4(arg0);
+        break;
+    case 0xF:
+        fn_801BD0D4(arg0);
+        break;
+    case 0x22:
+        fn_801BD144(arg0);
+        break;
+    case 0x23:
+        fn_801BD148(arg0);
+        break;
+    case 0x24:
+        fn_801BD164(arg0);
+        break;
+    case 0x25:
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) != arg0 && (M2C_FIELD(arg0, s32 *, 0x54) & 2)) {
+            fn_801CBE8C(arg0);
+        }
+        break;
+    case 0x61:
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) != arg0 && (M2C_FIELD(arg0, s32 *, 0x54) & 2)) {
+            fn_801CBD98(arg0);
+        }
+        break;
+    }
 }
 
 void fn_801BC388(void *arg0, s32 arg1) {
