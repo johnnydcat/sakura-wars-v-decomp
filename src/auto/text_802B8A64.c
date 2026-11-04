@@ -486,6 +486,24 @@ void fn_802BD5E0(void) {
     fn_802BCB80(2);
 }
 
+void fn_802BD650(void) {
+    M2C_UNK fn_802BCB80(M2C_UNK);
+    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    extern u8 lbl_8056F62B;
+    extern u8 lbl_8056F62C;
+    extern u8 lbl_8056F62D;
+    extern u8 lbl_8056F62E;
+    u8 buf[5];
+
+    buf[0] = 0x7A;
+    buf[1] = lbl_8056F62B & 0x7F;
+    buf[2] = lbl_8056F62C & 0x7F;
+    buf[3] = lbl_8056F62D & 0x7F;
+    buf[4] = lbl_8056F62E & 0x7F;
+    fn_802BCF60(0xE0, buf, 5);
+    fn_802BCB80(2);
+}
+
 void fn_802BE5A0(void) {
     M2C_UNK fn_802BE440(void *);
     extern u8 lbl_80416E40[];
