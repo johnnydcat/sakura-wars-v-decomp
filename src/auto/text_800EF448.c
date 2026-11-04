@@ -4057,6 +4057,24 @@ s32 fn_80103784(s32 arg0, s32 arg1) {
     return 0x20;
 }
 
+s32 fn_80103A4C(void *arg0, void *arg1) {
+    extern const f32 lbl_805725E4;
+    extern const f32 lbl_805725F0;
+    f32 r[4];
+
+    if (arg1 == NULL) {
+        return 0;
+    }
+    r[0] = M2C_FIELD(arg1, f32 *, 0xBC);
+    r[1] = M2C_FIELD(arg1, f32 *, 0xC0);
+    r[2] = M2C_FIELD(arg1, f32 *, 0xC4);
+    r[3] = M2C_FIELD(arg1, f32 *, 0xC8);
+    if (r[0] > lbl_805725E4 || r[0] < lbl_805725F0 || r[2] > lbl_805725E4 || r[2] < lbl_805725F0) {
+        return 0;
+    }
+    return 1;
+}
+
 void *fn_80103E70(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
