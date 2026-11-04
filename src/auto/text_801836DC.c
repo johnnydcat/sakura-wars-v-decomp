@@ -2,16 +2,6 @@
 #pragma function_align 4
 #include "common.h"
 
-static inline s32 SameNibbles(u32 a, u32 b) {
-    s32 same;
-
-    same = 0;
-    if ((a & 0xF) == (b & 0xF) && ((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
-        same = 1;
-    }
-    return same;
-}
-
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
