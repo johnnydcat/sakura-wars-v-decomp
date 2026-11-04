@@ -2790,6 +2790,11 @@ s32 fn_8024E7F8(void) {
     return 0;
 }
 
+s32 fn_8024E800(void) {
+    s32 fn_8022F074();
+    return (fn_8022F074() - 4) == 0;
+}
+
 void fn_8024E83C(void) {
     M2C_UNK fn_8022FEE8();
     fn_8022FEE8();
