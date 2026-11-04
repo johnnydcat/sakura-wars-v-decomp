@@ -188,9 +188,9 @@ void fn_8036989C(void) {
 
 }
 
-void fn_80369B04(s32 arg0) {
-    M2C_UNK fn_803880F4(s32);
-    fn_803880F4(arg0 + 0x3C);
+void fn_80369B04(s32 arg0, s32 arg1) {
+    M2C_UNK fn_803880F4(s32, s32);
+    fn_803880F4(arg0 + 0x3C, arg1);
 }
 
 void fn_80369B0C(s32 arg0, s32 arg1) {
@@ -2945,8 +2945,8 @@ static inline s32 fn_80382880_flag(void *arg0, s32 mask) {
 void fn_80382880(void *arg0) {
     M2C_UNK fn_803540A0(s32);
 
-    if ((M2C_FIELD(arg0, s32 *, 0x68) & 4) && !(M2C_FIELD(arg0, s32 *, 0x68) & 0x10)) {
-        M2C_FIELD(arg0, s32 *, 0x68) = M2C_FIELD(arg0, s32 *, 0x68) | 0x10;
+    if (fn_80382880_flag(arg0, 4) && !fn_80382880_flag(arg0, 0x10)) {
+        M2C_FIELD(arg0, s32 *, 0x68) |= 0x10;
         fn_803540A0(M2C_FIELD(arg0, s32 *, 0x54));
     }
 }
