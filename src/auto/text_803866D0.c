@@ -2104,8 +2104,8 @@ void fn_8039762C(void *arg0) {
 }
 
 void fn_80397718(s32 *arg0) {
-    s16 h3, h2, h1, h0;
-    s32 w2, w1, w0;
+    s32 w0, w1, w2;
+    s16 h0, h1, h2, h3;
 
     w0 = arg0[0];
     arg0[0] = __lwbrx(&w0, 0);
