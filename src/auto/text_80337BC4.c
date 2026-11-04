@@ -370,6 +370,10 @@ s32 nandIsInitialized(void) {
     return (s_libState_805706A8 - 2) == 0;
 }
 
+void fn_80348990(s32 arg0, s32 *arg1) {
+    *arg1 = 1;
+}
+
 M2C_UNK fn_80348A00(s32 arg0, void *arg1) {
     s32 nandConvertErrorCode();
 
