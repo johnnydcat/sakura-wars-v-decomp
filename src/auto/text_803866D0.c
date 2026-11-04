@@ -659,6 +659,12 @@ void fn_80395B10(s32 arg0, void **arg1, f32 farg2) {
     fn_8039EF84(arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
 }
 
+void fn_80396AC8(void *arg0) {
+    void fn_8039EBFC();
+    extern const u8 lbl_803DB5C8[];
+    fn_8039EBFC(arg0, lbl_803DB5C8, 0x30);
+}
+
 void fn_80396BE0(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) * farg0);
     M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) * farg0);
