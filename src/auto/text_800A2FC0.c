@@ -1372,17 +1372,14 @@ void *fn_800AA090(void *arg0, s32 arg1) {
 void fn_800AA45C(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp_r0;
-    struct { u32 hi : 1; u32 mid : 2; u32 rest : 29; } flags;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x18);
     if (temp_r0 != 0) {
         fn_8000D82C(temp_r0);
         M2C_FIELD(arg0, s32 *, 0x18) = 0;
     }
-    *(u32 *) &flags = M2C_FIELD(arg0, u32 *, 4);
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    flags.mid = 0;
-    M2C_FIELD(arg0, u32 *, 4) = *(u32 *) &flags;
+    M2C_FIELD(arg0, u32 *, 4) &= 0x9FFFFFFF;
 }
 
 void fn_800AA680(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
