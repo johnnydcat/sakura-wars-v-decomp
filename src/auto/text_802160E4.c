@@ -160,10 +160,12 @@ void fn_80218754(void *dst, const void *src, u32 n) {
 }
 
 void fn_802187FC(void *dst, const void *src, u32 n) {
+    u8 *d2;
     u8 *cpd;
     u32 *lpd;
     u32 i;
     u32 count;
+    const u8 *s2;
     const u8 *cps;
     const u32 *lps;
     u32 v1;
@@ -200,12 +202,12 @@ void fn_802187FC(void *dst, const void *src, u32 n) {
         *++lpd = (v1 << left_shift) | (v2 >> right_shift);
     }
     n &= 3;
-    cps = (const u8 *) lps + 3;
-    cpd = (u8 *) lpd + 3;
+    s2 = (const u8 *) lps + 3;
+    d2 = (u8 *) lpd + 3;
     if (n != 0) {
-        cps -= 4 - src_offset;
+        s2 -= 4 - src_offset;
         do {
-            *++cpd = *++cps;
+            *++d2 = *++s2;
         } while (--n != 0);
     }
 }
@@ -3234,8 +3236,7 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
     M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
-    M2C_FIELD(p, s32 *, 0x34F0) = 0;
+    M2C_FIELD(p, s32 *, 0x34F0) = M2C_FIELD(p, s32 *, 0x3C) = 0;
 }
 
 extern u8 lbl_8046E740[];
@@ -3473,7 +3474,7 @@ void fn_802559B0(void) {
 
 void fn_80255FE8(s32 arg0) {
     M2C_UNK fn_80256028(s32);
-    M2C_UNK fn_8025A3C4(s32);
+    void fn_8025A3C4();
     M2C_UNK fn_8025F7F0(s32);
     fn_8025A3C4(arg0 + 0xA4C);
     fn_8025F7F0(arg0 + 0xA4C);
