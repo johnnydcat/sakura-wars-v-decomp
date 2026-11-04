@@ -2640,7 +2640,7 @@ void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-M2C_UNK fn_80316630(M2C_UNK arg0) {
+void fn_80316630(s32 arg0) {
     extern void *__GXData;
     void *gx = __GXData;
 
