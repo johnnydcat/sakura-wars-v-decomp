@@ -89,6 +89,7 @@ extern "C" void fn_801D6F08(void *arg0) {
 
 #pragma cplusplus reset
 
+#pragma dont_inline on
 void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
     typedef struct Vec801D6F6C {
         f32 x;
@@ -114,21 +115,21 @@ void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, void **, 0x38) = p;
     M2C_FIELD(arg0, s32 *, 0x40) = arg2;
     M2C_FIELD(arg0, s32 *, 0x3C) = fn_802061C0(arg2);
-    x = lbl_80573BA8.x;
-    y = lbl_80573BA8.y;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0xE8) = 0x60;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), u32 *, 0xF0) |= 0x1000;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0xE4) = 3;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), u32 *, 0xF0) |= 0x2000;
+    x = lbl_80573BA8.x;
     p = M2C_FIELD(arg0, void **, 0x38);
     M2C_FIELD(p, f32 *, 0xAC) = x;
     M2C_FIELD(p, u32 *, 0xF0) |= 0x80000000;
+    y = lbl_80573BA8.y;
     p = M2C_FIELD(arg0, void **, 0x38);
     M2C_FIELD(p, f32 *, 0xB0) = y;
     M2C_FIELD(p, u32 *, 0xF0) |= 0x80000000;
     M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
 }
-
+#pragma dont_inline reset
 void fn_801D73A4(void *arg0) {
     M2C_UNK fn_800B6C20(s32);
 
@@ -368,8 +369,8 @@ extern "C" M2C_UNK fn_801D7ACC(void *arg0) {
         p->destroy();
         M2C_FIELD(arg0, void **, 0xEC) = NULL;
     }
-    fn_80011F78(&M2C_FIELD(arg0, u8 *, 0xF0));
-    fn_800121FC(&M2C_FIELD(arg0, u8 *, 0xF0));
+    fn_80011F78(((VOwner *)arg0)->sub);
+    fn_800121FC(((VOwner *)arg0)->sub);
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
 #pragma cplusplus reset
