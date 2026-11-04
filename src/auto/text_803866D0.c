@@ -41,6 +41,13 @@ static inline s32 Flag_clear(s32 flags, s32 mask) {
     return (flags & mask) == 0;
 }
 
+typedef struct NodeFlags {
+    u32 dead : 1;
+    u32 pad1 : 5;
+    u32 skip : 1;
+    u32 pad7 : 25;
+} NodeFlags;
+
 typedef struct StrIter {
     void *vtable;
     u8 **str;
