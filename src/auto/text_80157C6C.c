@@ -152,6 +152,16 @@ void fn_8015BDD8(void *arg0) {
     }
 }
 
+void fn_8015BE24(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x214) == 0) {
+        if (isFlagged84() != 0) {
+            M2C_FIELD(arg0, s32 *, 0x21C) = 5;
+        } else {
+            M2C_FIELD(arg0, s32 *, 0x21C) = -5;
+        }
+    }
+}
+
 f32 fn_8015BF14(void *arg0) {
     f32 fn_8015A540(void *, f32);
     extern f32 lbl_805730A0;
@@ -493,6 +503,17 @@ s32 fn_8015D1F0(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_FIELD(c, f32 *, 0x18) = 0.0f;
     M2C_FIELD(c, f32 *, 0x1C) = 0.0f;
     return 3;
+}
+
+s32 fn_8015D630(void *arg0, void *arg1) {
+    s32 fn_801CC084(s32);
+    s32 none;
+
+    none = fn_801CC084(M2C_FIELD(arg1, s32 *, 0x94)) == 0;
+    if (none || M2C_FIELD(arg1, s32 *, 0x48) == 0 || M2C_FIELD(arg1, s32 *, 0x94) == 0x4E26) {
+        return 1;
+    }
+    return 0;
 }
 
 void *fn_8015D690(void *arg0) {
