@@ -4265,6 +4265,26 @@ struct VReader {
 };
 #pragma cplusplus reset
 
+s32 fn_803ACD20();
+s32 fn_803ACD98();
+
+static inline s32 fn_803ACF94_alloc(void *arg0, s32 size) {
+    if (size <= 0) {
+        return 0;
+    }
+    return fn_803ACD20(arg0, size);
+}
+
+static inline s32 fn_803ACF94_copy(void *arg0, void *data, s32 size) {
+    if (data == NULL) {
+        return 0;
+    }
+    if (size <= 0) {
+        return 0;
+    }
+    return fn_803ACD98(arg0, data, size);
+}
+
 s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
     s32 fn_803ACD20();
     s32 fn_803ACD98();
