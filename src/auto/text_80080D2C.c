@@ -37,6 +37,7 @@ void *fn_8008101C(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg
     M2C_FIELD(arg0, f32 *, 0x20) = lbl_80571938;
     M2C_FIELD(arg0, f32 *, 0x18) = lbl_80571938;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    return arg0;
 }
 
 s32 fn_80081054(s32 arg0, s32 arg1) {
