@@ -2735,6 +2735,26 @@ void fn_800FAEF0(s32 arg0) {
     fn_800FAE70(arg0 - 0x34);
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_800FB878(void *arg0, s32 arg1) {
+    M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
+    M2C_UNK fn_801A1880(s32);
+    M2C_UNK fn_801BC2B8();
+    extern f32 lbl_80572480;
+
+    switch (arg1) {
+    case 12:
+        fn_801A1880(0x3C);
+        break;
+    case 0:
+    case 13:
+        fn_801A1818(0x3C, 1, 1, -1, lbl_80572480);
+        break;
+    }
+    fn_801BC2B8(arg0, arg1);
+}
+
 void fn_800FB8F8(void *arg0) {
     extern f32 lbl_80572480;
     extern f32 lbl_80572484;
