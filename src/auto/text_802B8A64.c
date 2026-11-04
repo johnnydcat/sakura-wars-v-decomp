@@ -605,6 +605,24 @@ s32 fn_802BF470(f64 *arg0, u32 arg1) {
     return 0;
 }
 
+s32 fn_802BF600(u8 arg0) {
+    s32 x = arg0 * 2;
+
+    if (x >= 0x104) {
+        return 4;
+    }
+    if ((u32) (x - 0xFA) <= 9) {
+        return 3;
+    }
+    if ((u32) (x - 0xF0) <= 9) {
+        return 2;
+    }
+    if ((u32) (x - 0xD4) <= 0x1B) {
+        return 1;
+    }
+    return x < 0xD4 ? -1 : 0;
+}
+
 s32 fn_802BFA30(void) {
     return 0;
 }
@@ -631,6 +649,30 @@ s32 fn_802BFA70(void) {
 s32 fn_802BFA80(void) {
     extern s32 lbl_80570364;
     return lbl_80570364;
+}
+
+void fn_802C0850(s32 arg0, void *arg1) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern void *lbl_804A6CD0[];
+    void *p = lbl_804A6CD0[arg0];
+    s32 type = M2C_FIELD(p, s32 *, 0x8B8);
+    s32 inc = 0;
+
+    if ((u32) (type - 3) <= 2 && M2C_FIELD(arg1, u16 *, 0) == 0x1C10) {
+        inc = 1;
+    }
+    if ((u32) (type - 6) <= 2 && (M2C_FIELD(arg1, u16 *, 0) == 0x1C10 || (M2C_FIELD(arg1, u16 *, 0x2A) == 0x1450 && M2C_FIELD(arg1, s8 *, 0x29) == 0))) {
+        inc = 1;
+    }
+    if ((M2C_FIELD(p, u16 *, 0x912) += inc) > 0x258) {
+        void *q = lbl_804A6CD0[arg0];
+        M2C_UNK level = OSDisableInterrupts();
+
+        M2C_FIELD(q, u8 *, 0x911) = 0;
+        M2C_FIELD(q, u16 *, 0x912) = 0;
+        OSRestoreInterrupts(level);
+    }
 }
 
 void fn_802C1490(s32 arg0, s32 arg1) {
@@ -2289,6 +2331,36 @@ void fn_803098E0(s32 arg0) {
     }
 }
 
+void fn_80309BA0(s32 arg0) {
+    s32 NANDPrivateOpenAsync(void *, void *, s32, void *, void *);
+    void fn_80309A80();
+    extern void (*lbl_80570540[2])(s32, s32);
+    extern u8 lbl_80420740[];
+    extern u8 lbl_804E5EE0[];
+    extern u8 lbl_804E5F6C[];
+    extern s32 lbl_80570538;
+    void (*cb)(s32, s32);
+
+    switch (arg0) {
+    case -6:
+        lbl_80570538 = 1;
+    case 0:
+        if (NANDPrivateOpenAsync(lbl_80420740, lbl_804E5EE0, 3, fn_80309A80, lbl_804E5F6C) != 0) {
+            cb = lbl_80570540[0];
+            if (cb != NULL) {
+                cb(2, 0);
+            }
+        }
+        break;
+    default:
+        cb = lbl_80570540[0];
+        if (cb != NULL) {
+            cb(2, 0);
+        }
+        break;
+    }
+}
+
 s32 DVDSetAutoFatalMessaging(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -3911,26 +3983,26 @@ void fn_80316110(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 void fn_80316170(s32 arg0, u32 *arg1) {
     extern void *__GXData;
+    void *gx;
     u32 color = *arg1;
     u32 reg;
-    u32 reg2;
-    void *gx;
 
-    reg = (arg0 * 2 + 0xE0) << 24;
+    arg0 *= 2;
+    reg = (arg0 + 0xE0) << 24;
     reg = __rlwimi(reg, color, 8, 24, 31);
     reg = __rlwimi(reg, color, 12, 12, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    reg2 = (arg0 * 2 + 0xE1) << 24;
+    reg = (arg0 + 0xE1) << 24;
     gx = __GXData;
-    reg2 = __rlwimi(reg2, color, 24, 24, 31);
-    reg2 = __rlwimi(reg2, color, 28, 12, 19);
+    reg = __rlwimi(reg, color, 24, 24, 31);
+    reg = __rlwimi(reg, color, 28, 12, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg2;
+    *(volatile u32 *) 0xCC008000 = reg;
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg2;
+    *(volatile u32 *) 0xCC008000 = reg;
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg2;
+    *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
@@ -5888,20 +5960,21 @@ void *fn_80324FE0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80325040(void *arg0, void *arg1) {
-    M2C_UNK fn_80325CD0(u64 *, void *, s32 *);
-    u64 fn_8032B1C0(void *);
+#pragma cplusplus on
+extern "C" void fn_80325CD0(u64 *, void *, s32 *);
+extern "C" u64 fn_8032B1C0(VNode80325 *);
+extern "C" void fn_80325040(VNode80325 *arg0, void *arg1) {
     s32 color;
     u64 ret;
 
     if ((M2C_FIELD(arg1, u8 *, 0x50) >> 3) & 1) {
-        (*(void (***)(void *, void *)) arg0)[0x18](arg0, arg1);
+        arg0->s22(arg1);
         color = 0xFF00FF;
         ret = fn_8032B1C0(arg0);
         fn_80325CD0(&ret, (u8 *) arg0 + 0x4C, &color);
     }
 }
-
+#pragma cplusplus reset
 void *fn_803250B0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
