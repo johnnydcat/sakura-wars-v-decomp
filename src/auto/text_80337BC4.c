@@ -3899,6 +3899,16 @@ u8 fn_80363F64(s32 arg0) {
     return ((u8 *) &sp8)[idx];
 }
 
+u8 fn_80363FA4(s32 arg0) {
+    extern const s32 lbl_80575688;
+    extern const s32 lbl_8057568C;
+    s32 table[2];
+
+    table[0] = lbl_80575688;
+    table[1] = lbl_8057568C;
+    return ((u8 *)table)[arg0 & 7];
+}
+
 void *fn_80364104(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
