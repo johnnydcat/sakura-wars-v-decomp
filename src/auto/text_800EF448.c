@@ -19203,8 +19203,8 @@ void fn_801455D0(void **arg0) {
     M2C_UNK fn_8017515C(s32, void **);
     M2C_UNK fn_8037D388(s32, s32, M2C_UNK);
     extern s32 lbl_8056FF9C;
-    void *e;
     void *next;
+    void *e;
 
     e = *arg0;
     while (e != NULL) {
