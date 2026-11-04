@@ -10191,8 +10191,7 @@ extern "C" void fn_801C7EB0(ActorVt *arg0, s32 arg1) {
     }
 }
 
-s16 fn_801C8284(void *arg0, s32 arg1) {
-    s32 fn_801C0B18(void *);
+extern "C" s16 fn_801C8284(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     void *temp;
     s32 idx;
