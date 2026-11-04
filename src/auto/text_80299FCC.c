@@ -295,21 +295,40 @@ void *fn_8029B810(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    u32 result;
+void *fn_8029B9F0(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_802B2B00(void *, void *, s32);
+    void fn_802B29A0(void *, s32, s32);
+    extern u8 lbl_80415980[];
 
+    if (M2C_FIELD(arg0, u8 *, 0x188) == 0) {
+        return NULL;
+    }
+    if (arg2 < 0x78) {
+        return NULL;
+    }
+    if (arg1 != NULL) {
+        fn_802B2B00(arg1, (u8 *) arg0 + 0x14C, 0);
+        M2C_FIELD(arg1, s32 *, 0x70) = arg3;
+        M2C_FIELD(arg1, u8 **, 0) = lbl_80415980;
+        M2C_FIELD(arg1, s32 *, 0x74) = arg4;
+        fn_802B29A0(arg1, arg3, 0);
+    }
+    return arg1;
+}
+
+void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (M2C_FIELD(arg0, const u8 *, 0x188) == 0) {
         return NULL;
     }
     if (arg2 < 0x78) {
         return NULL;
     }
-    result = fn_803039D0(arg3);
-    if ((s32)result < 0) {
+    arg3 = fn_803039D0(arg3);
+    if (arg3 < 0) {
         return NULL;
     }
     if (arg1 != NULL) {
-        MemStream_ctor(arg1, result, arg4, arg5);
+        MemStream_ctor(arg1, arg3, arg4, arg5);
     }
     return arg1;
 }
