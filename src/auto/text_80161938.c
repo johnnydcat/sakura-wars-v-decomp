@@ -33,6 +33,11 @@ struct VSlot1 {
     virtual void slot0();
     virtual void slot1(s32);
 };
+struct VModel : DelBase10 {
+    virtual void slot0(); virtual void slot1(); virtual void slot2();
+    virtual s32 slot3(s32);
+    virtual void slot4();
+};
 #pragma cplusplus reset
 
 extern void *lbl_8056FF88;
