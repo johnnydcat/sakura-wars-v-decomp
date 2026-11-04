@@ -872,6 +872,35 @@ s32 fn_8036AC24(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x100) != 0;
 }
 
+s32 fn_8036AC38(void *arg0) {
+    typedef struct {
+        s32 id;
+        u8 unk4[0x30];
+    } Entry;
+    void fn_8036ACC8(void *);
+    s32 fn_80372F00();
+    void fn_8039E28C(u8 *);
+    void *p;
+    s32 count;
+    s32 i;
+
+    p = M2C_FIELD(arg0, void **, 0x40);
+    if (p != NULL) {
+        count = M2C_FIELD(p, s32 *, 0x7C);
+        fn_8036ACC8(arg0);
+        M2C_FIELD(arg0, s32 *, 0x118) = fn_80372F00(count * sizeof(Entry));
+        if (M2C_FIELD(arg0, s32 *, 0x118) != 0) {
+            for (i = 0; i < count; i++) {
+                M2C_FIELD(arg0, Entry **, 0x118)[i].id = -1;
+                fn_8039E28C(M2C_FIELD(arg0, Entry **, 0x118)[i].unk4);
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_8036AD0C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x118) != 0;
 }
@@ -1263,11 +1292,13 @@ s32 fn_8036BA48(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_8036BE20(void *arg0) {
     M2C_UNK fn_8035F684(void *, s32, void *);
-    u8 *p;
-    s32 i;
     s32 n;
+    s32 i;
+    u8 *p;
     void *temp;
 
     temp = M2C_FIELD(arg0, void **, 0x40);
@@ -1275,15 +1306,14 @@ void fn_8036BE20(void *arg0) {
     fn_8035F684(temp, 0, NULL);
     if (fn_8036AD0C(arg0) != 0) {
         p = M2C_FIELD(arg0, u8 **, 0x118);
-        for (i = 0; i < n; i++) {
+        for (i = 0; i < n; i++, p += 0x34) {
             if (*(s32 *) p != -1) {
                 fn_8035F684(M2C_FIELD(arg0, void **, 0x40), i, p);
             }
-            p += 0x34;
         }
     }
 }
-
+#pragma pop
 void fn_8036BEC0(void *arg0) {
     M2C_UNK fn_8035F6C8(void *, s32);
     u8 *p;
