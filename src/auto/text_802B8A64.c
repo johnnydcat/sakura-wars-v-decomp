@@ -1126,6 +1126,21 @@ void DBInit(void) {
     DBVerbose = 1;
 }
 
+M2C_UNK fn_80302D40(M2C_UNK arg0) {
+    M2C_UNK OSDumpContext(s32);
+    M2C_UNK OSReport(const void *, ...);
+    M2C_UNK PPCHalt();
+    extern u8 lbl_8041FFF0[];
+    s32 phys;
+    s32 ctx;
+
+    phys = *(s32 *) 0xC0;
+    ctx = phys + 0x80000000;
+    OSReport(lbl_8041FFF0, phys);
+    OSDumpContext(ctx);
+    PPCHalt();
+}
+
 void __DBExceptionDestination(void) {
     M2C_UNK fn_80302D40(M2C_UNK);
     M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
@@ -1584,13 +1599,15 @@ s32 fn_8030DB40(s32 arg0, s32 arg1) {
     return prev;
 }
 
+#pragma push
+#pragma scheduling off
 void UnlockedHandler(s32 arg0, void *arg1) {
     s32 EXIGetID(s32, s32, u32 *);
     u32 id;
 
     EXIGetID(arg0, 0, &id);
 }
-
+#pragma pop
 u32 fn_8030ECA0(s32 arg0, s32 arg1, s32 *arg2) {
     s32 EXIDeselect(s32);
     s32 EXIImm(s32, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
