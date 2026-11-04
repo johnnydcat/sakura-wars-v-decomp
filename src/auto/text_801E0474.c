@@ -583,8 +583,8 @@ s32 fn_801E5A6C(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_801E5DB8(SlotOwner *arg0, s32 arg1) {
-    s32 zero;
     VChild **slot;
+    s32 zero;
 
     zero = 0;
     arg0->recs[arg1].unk10 = zero;
@@ -714,9 +714,9 @@ M2C_UNK fn_801E61B4(void *arg0) {
     return fn_801E9438(arg0, 0xE);
 }
 
-void fn_801E61BC(void) {
+void *fn_801E61BC(void *arg0) {
     M2C_UNK fn_80095D1C(M2C_UNK);
-    fn_80095D1C(0x1013);
+    return (void *) fn_80095D1C(0x1013);
 }
 
 M2C_UNK fn_801E67EC(void *arg0, s32 arg1, s32 arg2) {
@@ -983,15 +983,18 @@ s32 fn_801E7FD8(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_801E8040(s32 arg0, s32 arg1, s32 arg2) {
-    typedef struct { u8 pad[0x53C]; u32 flags[6]; } FlagOwner;
-    FlagOwner *self = (FlagOwner *) arg0;
+    s32 quot;
+    s32 rem;
     s32 idx;
 
     idx = arg1 / 100 - 1;
     if (arg2 != 0) {
-        self->flags[idx] |= 1 << (arg1 % 100);
+        rem = arg1 % 100;
+        M2C_FIELD((u8 *) arg0 + idx * 4, s32 *, 0x53C) |= 1 << rem;
     } else {
-        self->flags[idx] &= ~(1 << (arg1 % 100));
+        rem = arg1 % 100;
+        quot = 1 << rem;
+        M2C_FIELD((u8 *) arg0 + idx * 4, s32 *, 0x53C) &= ~quot;
     }
 }
 
@@ -1173,11 +1176,11 @@ void fn_801EB190(void *arg0) {
     s32 fn_8001787C(s32);
     s32 fn_801F06B8(s32, s32);
     s32 fn_801F3EF4(s32, void *, s32, void *, s32);
+    s32 obj;
     u8 *child;
     u8 *entry;
     u8 *info;
     s32 i;
-    s32 obj;
 
     info = (u8 *) arg0 + 0x48C;
     i = 0;
