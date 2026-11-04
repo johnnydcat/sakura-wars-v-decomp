@@ -2093,7 +2093,7 @@ extern "C" void fn_800AF4F4(void *arg0) {
 #pragma cplusplus reset
 
 void *fn_800AF65C(void *arg0, s32 arg1) {
-    M2C_UNK fn_800AF8A8(void *);
+    void fn_800AF8A8(void *);
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803EC328[];
     extern u8 lbl_803DF4E0[];
