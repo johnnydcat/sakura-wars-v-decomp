@@ -36,6 +36,19 @@ typedef struct {
     u8 data[0x74];
 } Unk74;
 
+static inline s8 ctypeLower(u8 *table, s8 c) {
+    s32 out;
+
+    out = 1;
+    if ((u32) (s32) c <= 0xFF) {
+        out = 0;
+    }
+    if (out != 0) {
+        return c;
+    }
+    return M2C_FIELD(table, u8 **, 0x10)[c];
+}
+
 typedef struct TRKMessageBuffer {
     /* 0x000 */ s32 isInUse;
     /* 0x004 */ u8 data[0x888];
