@@ -14076,6 +14076,18 @@ void *fn_80147A28(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80147A80(void *arg0) {
+    DelObj *child = M2C_FIELD(arg0, DelObj **, 0x34);
+
+    if (child != NULL) {
+        delete child;
+        M2C_FIELD(arg0, DelObj **, 0x34) = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
+}
+#pragma cplusplus reset
+
 s32 fn_80147AE4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_8001AC78(void *, s32, s32, s32, s32, s32);
     void *p = M2C_FIELD(arg0, void **, 0x34);
