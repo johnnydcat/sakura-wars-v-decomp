@@ -20,9 +20,21 @@ extern "C" void fn_8000D82C(void *);
 extern "C" void fn_801559E4(void *arg0);
 extern "C" void fn_80156BDC(void *arg0);
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
+extern "C" M2C_UNK fn_8014B6A0(void);
+extern "C" M2C_UNK fn_80164E5C(s32);
 #pragma cplusplus off
 
 extern const char lbl_803C01DC[];
+
+static inline BOOL fn_isActive(void *obj) {
+    if (M2C_FIELD(obj, u32 *, 4) & 0x40000000) {
+        return 0;
+    }
+    if (M2C_FIELD(obj, s32 *, 0x4C) == 8) {
+        return 0;
+    }
+    return 1;
+}
 
 void fn_80153758(s32 arg0) {
     M2C_UNK fn_8014F2FC(s32);
