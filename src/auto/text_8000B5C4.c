@@ -11464,10 +11464,8 @@ void fn_80048C38(s32 *arg0) {
 
 void fn_80048C48(void *arg0, f32 farg0) {
     extern const f32 lbl_805713F0;
-    f32 *p;
 
-    p = M2C_FIELD(arg0, f32 **, 0x2C);
-    SetVec4_80031B38((char *) arg0 + 0x30, farg0 * SwapF32p_8004747C(&p[0]), farg0 * SwapF32p_8004747C(&p[1]), farg0 * SwapF32p_8004747C(&p[2]), lbl_805713F0);
+    SetVec4_80031B38((char *) arg0 + 0x30, farg0 * SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[0]), farg0 * SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[1]), farg0 * SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[2]), lbl_805713F0);
 }
 
 #pragma dont_inline on
