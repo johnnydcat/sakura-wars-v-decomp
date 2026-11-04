@@ -118,6 +118,13 @@ void fn_803251F0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+void fn_80325500(void *arg0, void *arg1, u8 arg2) {
+    M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg1, s32 *, 0);
+    if (arg2 != 0xFF) {
+        M2C_FIELD(arg0, u8 *, 3) = (M2C_FIELD(arg1, u8 *, 3) * arg2) / 255;
+    }
+}
+
 void *fn_80326030(void *arg0, s32 arg1) {
     void fn_8000D810(void);
 
@@ -149,6 +156,26 @@ void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
     }
     return NULL;
 }
+
+#pragma cplusplus off
+void fn_80326560(void *arg0) {
+    extern const f32 lbl_803D8440[];
+    extern u8 lbl_80423E90[];
+    void *p;
+
+    p = (u8 *) arg0 + 8;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, u8 **, 0) = lbl_80423E90;
+    M2C_FIELD(arg0, void **, 8) = p;
+    M2C_FIELD(arg0, void **, 0xC) = p;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, f32 *, 0x18) = lbl_803D8440[0];
+    M2C_FIELD(arg0, f32 *, 0x1C) = lbl_803D8440[0];
+    M2C_FIELD(arg0, u8 *, 0x20) = 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
