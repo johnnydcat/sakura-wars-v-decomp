@@ -343,6 +343,29 @@ void fn_8038BBF8(void) {
     fn_8038B8B4();
 }
 
+u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
+    void fn_8039EBFC();
+    extern u8 lbl_8056D908[];
+    u16 spA;
+    u16 sp8;
+    s32 i;
+    u16 *p;
+
+    i = M2C_FIELD(arg0, s16 *, 0);
+    if (i != 0) {
+        p = M2C_FIELD(arg0, u16 **, 4);
+        while (i > 0) {
+            spA = p[1];
+            sp8 = p[0];
+            fn_8039EBFC(lbl_8056D908 + (u16)__lhbrx(&spA, 0) * 0x30, arg1 + (u16)__lhbrx(&sp8, 0) * 0x30, 0x30);
+            i--;
+            p += 2;
+        }
+    }
+    return lbl_8056D908;
+}
+#pragma use_lmw_stmw reset
+
 void fn_8038C2A4(void) {
     extern f32 lbl_8056FB64;
     extern f32 lbl_805758E8;
@@ -1715,6 +1738,16 @@ void fn_803A24F4(s32 arg0, u32 arg1) {
         fn_803A1CFC(p + 0x10, 1);
         fn_803A1CFC(p + 0x20, 1);
         p += 0x30;
+    }
+}
+
+void fn_803A256C(s16 *arg0, u32 arg1) {
+    s16 v;
+    u32 i;
+
+    for (i = 0; i < arg1; i++) {
+        v = arg0[i * 8];
+        arg0[i * 8] = (s16) __lhbrx(&v, 0);
     }
 }
 
