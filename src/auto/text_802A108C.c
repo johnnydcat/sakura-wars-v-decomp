@@ -195,6 +195,17 @@ void fn_802A1810(void *arg0, u8 arg1) {
     fn_80351AB0(fn_802A7B20() + 0x354);
 }
 
+void fn_802A1E30(void *arg0) {
+    void *var_r31;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    for (var_r31 = M2C_FIELD(arg0, void **, 0xC8); var_r31 != NULL; var_r31 = M2C_FIELD(var_r31, void **, 0xD4)) {
+        fn_8029B410(var_r31);
+    }
+    M2C_FIELD(arg0, void **, 0xC8) = NULL;
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
 s16 *fn_802A2100(struct { u8 pad[0xA4]; s16 unkA4[16]; } *arg0, s32 arg1) {
     if (arg1 < 0x10) {
         return &arg0->unkA4[arg1];
