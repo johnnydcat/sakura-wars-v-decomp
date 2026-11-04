@@ -145,6 +145,17 @@ void fn_80201034(s32 arg0) {
     }
 }
 
+void fn_80201074(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_801D0128(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0xEC);
+    if (temp_r3 != 0) {
+        fn_801D0128(temp_r3, arg0);
+    }
+}
+
 void fn_802010B4(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801D1C10(void *, s32);
@@ -294,6 +305,58 @@ void *fn_80202344(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_802023F0(void *arg0) {
+    u8 *var_r3;
+    u8 *var_r6;
+    u8 *var_r7;
+    s32 i;
+
+    var_r3 = arg0;
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1180) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1140) = 0;
+    M2C_FIELD(arg0, s32 *, 0x114C) = -1;
+    var_r6 = var_r3 + 0x370;
+    var_r7 = var_r3 + 0xA50;
+    for (i = 0; i < 0xB; i++) {
+        M2C_FIELD(var_r3, u8 **, 0xA8) = var_r6;
+        M2C_FIELD(var_r3, u8 **, 0xAC) = var_r7;
+        M2C_FIELD(var_r3, s32 *, 0xB0) = 0;
+        M2C_FIELD(var_r3, s32 *, 0xB4) = 0;
+        M2C_FIELD(var_r3, s32 *, 0xB8) = 0;
+        var_r3 += 0x28;
+        var_r6 += 0xA0;
+        var_r7 += 0xA0;
+    }
+}
+
+void fn_802025B8(void *arg0, u32 arg1, u16 arg2) {
+    typedef struct Slot { u16 id; u16 val; } Slot;
+    M2C_UNK fn_800179FC(void *, const char *, ...);
+    extern const char lbl_803C9200[];
+    Slot *slots = (Slot *) ((u8 *) arg0 + 0x1158);
+    s32 count = M2C_FIELD(arg0, s32 *, 0x1170);
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        if (arg1 == slots[i].id) {
+            break;
+        }
+    }
+    if (i == count) {
+        if (count >= 6) {
+            fn_800179FC(arg0, lbl_803C9200);
+            return;
+        }
+        M2C_FIELD(arg0, s32 *, 0x1170)++;
+    }
+    slots[i].id = arg1;
+    slots[i].val = arg2;
 }
 
 void fn_802026A8(void *arg0, void *arg1) {
