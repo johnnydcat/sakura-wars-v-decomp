@@ -479,39 +479,27 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
 
 void fn_802AAD60(void *arg0, s32 arg1) {
     M2C_UNK fn_802ADC90(void *, s32, s32, s32);
-    s32 *p;
-    s32 i;
-    void *obj;
-    s32 j;
-    char *entry;
     s32 level;
-    void *a0;
-    s32 a1;
+    char *entry;
+    s32 j;
+    void *obj;
+    s32 i;
 
-    a0 = arg0;
-    a1 = arg1;
     level = OSDisableInterrupts();
-    entry = (char *) a0 + 0xB58;
-    for (j = 0; j < M2C_FIELD(a0, s32 *, 0x80C); j++) {
+    entry = (char *) arg0 + 0xB58;
+    for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x80C); j++) {
         if (*(u8 *) entry != 0) {
             obj = M2C_FIELD(entry, void **, 4);
             if (obj != NULL) {
                 for (i = 0; i < M2C_FIELD(entry, s32 *, 0xC); i++) {
-                    if (i >= 2) {
-                        p = NULL;
-                    } else if (*(u8 *) (entry + i + 0x10) >= 0x10) {
-                        p = NULL;
-                    } else {
-                        p = (s32 *) ((char *) a0 + *(u8 *) (entry + i + 0x10) * 0x34 + 0x818);
-                    }
-                    fn_802ADC90(obj, i, *p, M2C_FIELD(a0, s32 *, 0xF0) + a1 * M2C_FIELD(a0, s32 *, 0xE8));
+                    fn_802ADC90(obj, i, *GetChannelSlot(arg0, entry, i), M2C_FIELD(arg0, s32 *, 0xF0) + arg1 * M2C_FIELD(arg0, s32 *, 0xE8));
                 }
             }
         }
         entry += 0x38;
     }
     OSRestoreInterrupts(level);
-    M2C_FIELD(a0, u8 *, 0x10D) = 1;
+    M2C_FIELD(arg0, u8 *, 0x10D) = 1;
 }
 
 M2C_UNK fn_802AB080(void *arg0) {
@@ -860,27 +848,32 @@ void fn_802ABCF0(void *arg0) {
     typedef struct {
         char *p;
     } Iter;
+    typedef struct {
+        u8 pad[4];
+        s32 list;
+        Iter head;
+    } Queue;
     M2C_UNK fn_802B1930(s32, s32 *, s32);
     Iter pos;
     s32 lock;
-    s32 list;
+    Queue *list;
     s32 prio;
     s32 node;
     Iter it;
 
     prio = GetPriority(arg0);
-    list = M2C_FIELD(arg0, s32 *, 0xE2C);
-    lock = list + 0x10;
+    list = M2C_FIELD(arg0, Queue **, 0xE2C);
+    lock = (s32) list + 0x10;
     fn_803519D0(lock);
     node = (s32) arg0 + 0xF0;
-    fn_802B1960(list + 4, node);
-    for (it.p = *(char **) (list + 8); it.p != (char *) list + 8; it.p = *(char **) it.p) {
+    fn_802B1960((s32) &list->list, node);
+    for (it = list->head; (Iter *) it.p != &list->head; it.p = *(char **) it.p) {
         if (prio < GetPriority(it.p - 0xF0)) {
             break;
         }
     }
     pos = it;
-    fn_802B1930(list + 4, (s32 *) &pos, node);
+    fn_802B1930((s32) &list->list, (s32 *) &pos, node);
     fn_80351AB0(lock);
 }
 
