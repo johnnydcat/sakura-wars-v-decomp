@@ -2932,9 +2932,9 @@ void fn_8037F57C(void *arg0) {
 
 u64 fn_8037F598(void *arg0) {
     u64 result = 0;
-    s32 diff;
-    s16 center = M2C_FIELD(arg0, s16 *, 0);
     s16 range = M2C_FIELD(arg0, s16 *, 2);
+    s16 center = M2C_FIELD(arg0, s16 *, 0);
+    s32 diff;
 
     diff = M2C_FIELD(arg0, s16 *, 0x18) - center;
     if (diff <= range && diff >= -range) {
