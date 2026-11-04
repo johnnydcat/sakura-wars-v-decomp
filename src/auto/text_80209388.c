@@ -297,9 +297,11 @@ void fn_8020E84C(void *arg0) {
     Variant v;
     void *obj;
     s32 count;
+    f32 value;
 
-    v.value.f = fn_801D0C38(fn_80095D1C(0x1009));
+    value = fn_801D0C38(fn_80095D1C(0x1009));
     v.obj = NULL;
+    v.value.f = value;
     v.type = 1;
     M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
     fn_8009AE54((s32) arg0 + 0x29C, &v);
