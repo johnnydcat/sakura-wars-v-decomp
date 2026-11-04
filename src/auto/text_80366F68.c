@@ -84,6 +84,7 @@ struct StreamBase {
 struct Stream : StreamBase {
     virtual void slot0();
     virtual s32 open(s32);
+    virtual void close();
 };
 struct StreamRef {
     s32 magic;
@@ -2730,7 +2731,7 @@ s32 fn_80372650(const s32 *arg0) {
     s32 fn_8039AA1C(s32 *);
     extern u8 lbl_8050D7E0[208];
     s32 sp8[6];
-    s32 temp;
+    s32 size;
 
     sp8[0] = arg0[0x24 / 4];
     sp8[1] = arg0[0x34 / 4];
@@ -2738,9 +2739,10 @@ s32 fn_80372650(const s32 *arg0) {
     sp8[3] = arg0[0x18 / 4];
     sp8[4] = arg0[0x1C / 4];
     sp8[5] = arg0[0x20 / 4];
-    temp = (fn_8039AA1C(sp8) + 0x3F) & ~0x3F;
-    M2C_FIELD(lbl_8050D7E0, s32 *, 0xC0) = temp;
-    return temp + arg0[0x30 / 4] + ((arg0[0x3C / 4] + 0x3F) & ~0x3F);
+    M2C_FIELD(lbl_8050D7E0, s32 *, 0xC0) = size = (fn_8039AA1C(sp8) + 0x3F) & ~0x3F;
+    size += arg0[0x30 / 4];
+    size += (arg0[0x3C / 4] + 0x3F) & ~0x3F;
+    return size;
 }
 
 void fn_80372D98(s32 arg0) {
