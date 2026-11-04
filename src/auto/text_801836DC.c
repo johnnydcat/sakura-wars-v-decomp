@@ -3708,7 +3708,7 @@ void fn_8019D298(void *arg0) {
     }
 }
 
-M2C_UNK fn_8019D2FC(void *arg0) {
+void fn_8019D2FC_tmp(void *arg0) {
     extern void *lbl_8056FFBC;
     void *obj;
 
