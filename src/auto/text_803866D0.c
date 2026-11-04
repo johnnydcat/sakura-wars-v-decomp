@@ -2851,7 +2851,6 @@ s32 fn_803A30BC(s32 arg0) {
 #pragma push
 #pragma auto_inline off
 s32 fn_803A310C(void *arg0) {
-    s32 fn_803A3028(s32);
     s32 var_r31;
 
     var_r31 = 0;
