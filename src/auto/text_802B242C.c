@@ -13,6 +13,16 @@ void fn_802B2430(s32 arg0, void *arg1) {
     }
 }
 
+void fn_802B2460(s32 arg0, void *arg1) {
+    void *p = M2C_FIELD(arg1, void **, 0x3C);
+    void (*cb)(s32, void *, s32);
+    M2C_FIELD(p, u8 *, 0x24) = 0;
+    cb = M2C_FIELD(p, void (**)(s32, void *, s32), 0x1C);
+    if (cb != NULL) {
+        cb(arg0, p, M2C_FIELD(p, s32 *, 0x20));
+    }
+}
+
 void fn_802B29A0(s32 arg0) {
     M2C_UNK fn_802B2390(s32);
     fn_802B2390(arg0 + 0x14);
