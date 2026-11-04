@@ -3691,10 +3691,13 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2) {
     extern const f32 lbl_803D8060[];
     extern u8 lbl_804E71B0[];
     M2C_UNK OSCreateAlarm(void *);
+    struct Alarm {
+        u8 x[0x30];
+    };
     struct AlarmTable {
         u8 a[8];
-        u8 b[4][0x30];
-        u8 c[4][0x30];
+        struct Alarm b[4];
+        struct Alarm c[4];
         void *d[4];
     };
     struct AlarmTable *t = (struct AlarmTable *)lbl_804E71B0;
@@ -3710,8 +3713,8 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 *, 0x44) = 1;
     if (arg1 < 4) {
         t->a[arg1] = 0;
-        OSCreateAlarm(t->b[arg1]);
-        OSCreateAlarm(t->c[arg1]);
+        OSCreateAlarm(&t->b[arg1]);
+        OSCreateAlarm(&t->c[arg1]);
         t->d[arg1] = arg0;
     }
     return arg0;
@@ -4021,7 +4024,6 @@ void fn_8031BAB0(void) {
     M2C_UNK fn_80316070(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_803160B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316110(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316340(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316400(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_803164D0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     void fn_803169A0(s32, s32, s32, s32);
