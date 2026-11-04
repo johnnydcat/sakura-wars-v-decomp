@@ -4428,6 +4428,17 @@ void fn_801BE33C(s32 arg0) {
 
 }
 
+M2C_UNK fn_801BE340(void *arg0) {
+    extern void *lbl_8056FFC8;
+    extern const f32 lbl_80573820;
+    u32 masked;
+    f32 v;
+
+    masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
+    v = masked == 0x0ED00000 ? lbl_80573820 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+    M2C_FIELD(arg0, f32 *, 0x5C) = M2C_FIELD(arg0, f32 *, 0x5C) + v;
+}
+
 void fn_801BE378(void *arg0) {
     M2C_UNK fn_801A5B18(s32);
     fn_801A5B18(M2C_FIELD(arg0, s32 *, 0x4C));
