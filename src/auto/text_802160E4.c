@@ -8409,6 +8409,15 @@ s32 fn_8028D954(void) {
     return p + 0x16;
 }
 
+void fn_8028E498(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_8048AA10[];
+    extern void *lbl_80570108;
+
+    memset(lbl_8048AA10, 0, 0x10);
+    lbl_8048AA10[2] = M2C_FIELD(lbl_80570108, s32 *, 0x14);
+}
+
 s64 fn_8028E6AC(s32 arg0, s32 arg1) {
     s32 fn_8028E734(s32, s32, u32 **);
     u32 *p;
