@@ -93,6 +93,23 @@ s32 fn_803AF7D8(void) {
     return 0x5000;
 }
 
+void fn_803AFB14(void *arg0) {
+    M2C_UNK fn_8037EEDC(void *, s32, s32);
+
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = -1;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    fn_8037EEDC((char *) arg0 + 0x40, 0, 0x48);
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+}
+
 void *fn_803AFE7C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x08000000) {
         return (char *) arg0 + 0x40;
@@ -215,7 +232,7 @@ void *fn_803B0CB4(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u8 **, 0x48) = lbl_8043A020;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0), u8 **, 0x10) = lbl_8043A020 + 0x34;
         M2C_FIELD(arg0, u8 **, 0x60) = lbl_8043A020 + 0x1C;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x160) = (char *) arg0 + 0x68 - (char *) M2C_FIELD(arg0, void **, 0);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x160) = (s32) arg0 + 0x68 - M2C_FIELD(arg0, s32 *, 0);
         fn_803B27B8(M2C_FIELD(arg0, s32 *, 0));
         fn_803B14DC((char *) arg0 + 0x50, 0);
         fn_803B01F0((struct VInit *) arg0, 0);
