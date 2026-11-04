@@ -224,9 +224,11 @@ void fn_802BB4A0(void) {
     M2C_UNK OSSleepThread(void *);
     extern s32 lbl_805702EC;
     extern u8 lbl_805702C8[8];
-    M2C_UNK level = OSDisableInterrupts();
-    u32 count = lbl_805702EC;
+    M2C_UNK level;
+    u32 count;
 
+    level = OSDisableInterrupts();
+    count = lbl_805702EC;
     do {
         OSSleepThread(lbl_805702C8);
     } while (count == lbl_805702EC);
@@ -2180,11 +2182,13 @@ s32 DVDSetAutoFatalMessaging(s32 arg0) {
     extern s32 FatalFunc_80570548;
     M2C_UNK level;
     s32 func;
+    s32 prev;
     s32 old;
 
     level = OSDisableInterrupts();
     func = 0;
-    old = FatalFunc_80570548 != 0;
+    prev = FatalFunc_80570548;
+    old = prev != 0;
     if (arg0 != 0) {
         func = (s32) __DVDShowFatalMessage;
     }
@@ -3769,10 +3773,12 @@ void fn_803160B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 void fn_80316110(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     extern void *__GXData;
+    u32 *p;
     void *gx = __GXData;
-    u32 *p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x1C0);
-    u32 reg = *p;
+    u32 reg;
 
+    p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x1C0);
+    reg = *p;
     reg = __rlwimi(reg, arg1, 18, 13, 13);
     if (arg1 <= 1) {
         reg = __rlwimi(reg, arg3, 20, 10, 11);
@@ -5703,15 +5709,13 @@ void *fn_80324BC0(struct { u8 pad0[4]; void *next; } *arg0, u32 arg1) {
 void *fn_80324E30(void *arg0) {
     M2C_UNK fn_8032B860(void *);
     extern M2C_UNK lbl_80423CD8[5];
-    void *list;
 
     fn_8032B860(arg0);
-    list = (u8 *) arg0 + 0x28;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, void **, 0) = lbl_80423CD8;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, void **, 0x28) = list;
-    M2C_FIELD(arg0, void **, 0x2C) = list;
+    M2C_FIELD(arg0, void **, 0x28) = (u8 *) arg0 + 0x28;
+    M2C_FIELD(arg0, void **, 0x2C) = (u8 *) arg0 + 0x28;
     return arg0;
 }
 
@@ -5731,6 +5735,21 @@ s32 fn_80324E90(void *arg0, s32 arg1, void *arg2) {
 void fn_80324F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80324CE0(s32, s32, s32, s32, s32, s32);
     fn_80324CE0(arg0 + 4, arg0 + 0x30, arg1, arg2, arg3, arg1);
+}
+
+s32 fn_80324F30(void *arg0, void *arg1) {
+    s32 fn_8021C530(void *, s32);
+    struct It { void *p; } it, end;
+
+    it.p = M2C_FIELD(arg0, void **, 0x28);
+    end.p = (u8 *) arg0 + 0x28;
+    while (it.p != end.p) {
+        if (fn_8021C530(arg1, (s32) it.p + 8) == 0) {
+            return M2C_FIELD(it.p, s32 *, 0x88);
+        }
+        it.p = M2C_FIELD(it.p, void **, 0);
+    }
+    return 0;
 }
 
 void *fn_80324FA0(void *arg0) {
@@ -5753,6 +5772,20 @@ void *fn_80324FE0(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_80325040(void *arg0, void *arg1) {
+    M2C_UNK fn_80325CD0(u64 *, void *, s32 *);
+    u64 fn_8032B1C0(void *);
+    s32 color;
+    u64 ret;
+
+    if ((M2C_FIELD(arg1, u8 *, 0x50) >> 3) & 1) {
+        (*(void (***)(void *, void *)) arg0)[0x18](arg0, arg1);
+        color = 0xFF00FF;
+        ret = fn_8032B1C0(arg0);
+        fn_80325CD0(&ret, (u8 *) arg0 + 0x4C, &color);
+    }
 }
 
 void *fn_803250B0(void *arg0, s32 arg1) {
