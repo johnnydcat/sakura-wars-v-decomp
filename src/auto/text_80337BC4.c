@@ -1600,6 +1600,19 @@ s32 fn_80347A50(void *arg0, void *arg1) {
     return -0x80;
 }
 
+s32 NANDPrivateOpenAsync(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized(void);
+    s32 nandOpen(s32, s32, void *, s32, s32);
+
+    if (nandIsInitialized() == 0) {
+        return -0x80;
+    }
+    M2C_FIELD(arg4, s32 *, 4) = arg3;
+    M2C_FIELD(arg4, s32 *, 8) = arg1;
+    return nandConvertErrorCode(nandOpen(arg0, arg2, arg4, 1, 1));
+}
+
 s32 fn_80347F90(void *arg0) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
