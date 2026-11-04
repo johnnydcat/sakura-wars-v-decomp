@@ -5951,6 +5951,20 @@ extern "C" void fn_800C23C0(void *arg0, s32 arg1) {
     fn_80379D08((const char *) (lbl_803B97A8 + 0xAA), buf);
 }
 #pragma cplusplus reset
+static inline void fn_800C26B8_release(void *arg0, s32 arg1, s32 arg2, s32 value) {
+    M2C_UNK fn_80379D08(const char *, ...);
+    extern const u8 lbl_803B97A8[];
+    char buf[0x28];
+
+    if (arg1 == 0) {
+        return;
+    }
+    fn_800C3308(arg1, value);
+    M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2] = 0;
+    fn_800C1CA4(arg0, (s32) buf, arg2);
+    fn_80379D08((const char *) (lbl_803B97A8 + 0xCA), buf);
+}
+
 void fn_800C2438(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800C26B8(void *, s32, s32);
     M2C_UNK fn_80379D08(const char *, ...);
@@ -6031,10 +6045,11 @@ M2C_UNK fn_800C26B8(void *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 **, 0x2C) != NULL) {
         temp_r0 = M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2];
         if (temp_r0 != 0) {
-            if (arg1 == 0) {
-                temp_r0 = 0;
-                return;
+            if (arg1 != 0) {
+                goto release;
             }
+            return;
+release:
             fn_800C3308(arg1, temp_r0);
             M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2] = 0;
             fn_800C1CA4(arg0, (s32) buf, arg2);
