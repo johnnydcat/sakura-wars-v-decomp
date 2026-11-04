@@ -20,6 +20,18 @@ static inline void AddReqInfo(u32 req, s32 fd) {
     }
 }
 
+typedef struct AxVoice {
+    struct AxVoice *next;
+    struct AxVoice *prev;
+    struct AxVoice *next1;
+    s32 priority;
+    void (*callback)(struct AxVoice *);
+    u8 pad14[0xC];
+    s32 unk20;
+    u8 pad24[0x14];
+    u16 unk38;
+} AxVoice;
+
 static inline u8 *LockSramEx(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -1650,6 +1662,8 @@ s32 __OSWriteExpiredFlagIfSet(void) {
     return 0;
 }
 
+#pragma push
+#pragma dont_inline on
 void __OSPlayTimeAlarmExpired(void) {
     extern void (*__OSExpireCallback)(void);
     void fn_80354340(s32);
@@ -1657,8 +1671,8 @@ void __OSPlayTimeAlarmExpired(void) {
     s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
     void fn_803540A0(void *);
     void fn_80356B90(void);
-    struct { u8 pad[0x1320]; } *stack;
     s32 thread;
+    void *stack;
 
     if (__OSExpireCallback != NULL) {
         __OSExpireCallback();
@@ -1668,12 +1682,12 @@ void __OSPlayTimeAlarmExpired(void) {
         fn_80354340(thread);
     }
     stack = (void *)(*(s32 *)0x80003128 - 0x1320);
-    if (fn_80353A10(stack, fn_80356B90, NULL, stack + 1, 0x1000, 0, 0) == 0) {
+    if (fn_80353A10(stack, fn_80356B90, NULL, (u8 *)stack + 0x1320, 0x1000, 0, 0) == 0) {
         fn_803525C0();
     }
     fn_803540A0(stack);
 }
-
+#pragma pop
 void fn_803579E0(void) {
     M2C_UNK fn_803578B0();
     fn_803578B0();
