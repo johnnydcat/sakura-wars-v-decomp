@@ -74,7 +74,7 @@ void fn_801FF2DC(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801FF2E8(void *arg0, void *) {
+extern "C" void fn_801FF2E8(void *arg0) {
     VChild *child;
 
     child = M2C_FIELD(arg0, VChild **, 0x94);
