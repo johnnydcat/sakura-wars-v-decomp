@@ -734,10 +734,11 @@ void fn_8038F950(void *arg0, f32 farg0) {
 }
 
 f32 fn_8038F9DC(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
-    f32 *p = (f32 *)((u8 *)arg0 + arg1 * 0x24 + arg2 * 4 + 0x38);
-    f32 old = *p;
+    typedef struct { u8 pad[0x38]; f32 m[6][9]; } Grid;
+    Grid *grid = arg0;
+    f32 old = grid->m[arg1][arg2];
 
-    *p = farg0;
+    grid->m[arg1][arg2] = farg0;
     return old;
 }
 
