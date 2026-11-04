@@ -3078,6 +3078,13 @@ void fn_801BD908(void *arg0, s32 arg1) {
     }
 }
 
+void fn_801BD9C4(void *arg0) {
+    M2C_UNK fn_8037EDD0(s32, s32, s32);
+    extern const u8 lbl_803C4438[240];
+
+    fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x8C) + 0x4EC, (s32) lbl_803C4438, 0xF0);
+}
+
 void fn_801BE0EC(void) {
 
 }
