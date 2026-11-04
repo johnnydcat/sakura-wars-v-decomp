@@ -7,6 +7,13 @@ s32 fn_8039AE3C(f32 farg0);
 f32 fn_8039AE58(s32 arg0);
 f32 fn_8039AE80(u32 arg0);
 
+static inline void Quat_Set(f32 *q, f32 x, f32 y, f32 z, f32 w) {
+    q[0] = x;
+    q[1] = y;
+    q[2] = z;
+    q[3] = w;
+}
+
 #pragma cplusplus on
 struct VNodeBase {
     u8 pad0[0x10];
