@@ -1652,6 +1652,31 @@ void fn_8036EEEC(s32 arg0, s32 arg1, s32 arg2, f32 *arg3) {
     arg3[3] = lbl_8057573C;
 }
 
+void fn_8036F130(void *arg0, f32 *arg1) {
+    f32 fn_80372FDC(void);
+    f32 fn_80372FEC(void);
+    extern const f32 lbl_8057572C;
+    extern const f32 lbl_8057573C;
+    f32 sp8[4];
+
+    sp8[2] = lbl_8057572C;
+    sp8[3] = lbl_8057572C;
+    sp8[0] = fn_80372FDC() - lbl_8057573C;
+    sp8[1] = fn_80372FEC() - lbl_8057573C;
+    if (arg1[0] < sp8[2]) {
+        arg1[0] = sp8[2];
+    }
+    if (arg1[1] < sp8[3]) {
+        arg1[1] = sp8[3];
+    }
+    if (arg1[2] > sp8[0]) {
+        arg1[2] = sp8[0];
+    }
+    if (arg1[3] > sp8[1]) {
+        arg1[3] = sp8[1];
+    }
+}
+
 void *fn_8036F594(void *arg0, s32 arg1) {
     M2C_UNK fn_80395B04(void *);
     M2C_UNK fn_8035F3D4(void *, s32);
