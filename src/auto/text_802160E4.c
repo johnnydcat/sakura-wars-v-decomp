@@ -721,20 +721,19 @@ s32 fn_8022947C(void) {
 }
 
 void fn_80229570(s32 arg0, s32 arg1, s32 arg2) {
-    struct Code {
-        u32 m[10];
-    };
     s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
-    extern const struct Code lbl_803CA718;
-    struct Code code = lbl_803CA718;
+    u32 code[10] = {
+        0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000,
+        0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000,
+    };
     u32 base = (u32) arg1 << 21;
     u32 insn = base | 0xE0030000;
 
     if (arg2 != 0) {
         insn = base | 0xF0030000;
     }
-    code.m[0] = insn;
-    fn_80229828(arg0, (M2C_UNK (*)(s32, M2C_UNK *)) &code);
+    code[0] = insn;
+    fn_80229828(arg0, (M2C_UNK (*)(s32, M2C_UNK *)) code);
 }
 
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
@@ -826,6 +825,27 @@ void fn_80229948(void) {
         p->j = 1;
     }
     p->count++;
+}
+
+void fn_802299FC(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022B988();
+    extern S8044E4F0 lbl_8044E4F0;
+    S8044E4F0 *p = &lbl_8044E4F0;
+
+    if (--p->count == 0) {
+        fn_8022B988();
+        p->j = 1;
+        p->i = -1;
+        p->h = 0;
+        p->g = 0;
+        p->f = 0;
+        p->e = 0;
+        memset(p->d, 0, 0x20);
+        memset(p->c, 0xFF, 0x100);
+        memset(p->b, 0, 0x400);
+        memset(p->a, 0, 0x340);
+    }
 }
 
 void fn_80229AA0(void) {
@@ -3190,6 +3210,11 @@ s32 fn_80251D08(void) {
 
 s32 fn_80251D18(void) {
     return M2C_FIELD(lbl_8046E740, s32 *, 0x3C);
+}
+
+s32 fn_80251E60(s32 arg0) {
+    M2C_FIELD(lbl_8046E740, s32 *, 0x68) = arg0;
+    return arg0 == 0 ? 0 : arg0;
 }
 
 s32 fn_80253128(s32 arg0) {
