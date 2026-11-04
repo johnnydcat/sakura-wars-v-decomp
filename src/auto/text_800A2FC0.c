@@ -6369,7 +6369,7 @@ void fn_800EE604(void *arg0, s32 arg1) {
 void fn_800EE678(void *arg0) {
     M2C_UNK fn_803AC664(void *, ...);
     M2C_UNK fn_803ACA8C(void *);
-    B9C4C_RET fn_800B9C4C();
+    void fn_800B9C4C();
     M2C_UNK fn_800BB240(void *, void *);
     void fn_8037D0E8(void *, s32);
     extern const char lbl_803BC1A8[];
