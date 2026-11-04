@@ -2416,7 +2416,7 @@ s32 fn_80013C84(s32 arg0, s32 arg1) {
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_80013D00(s32 arg0, s32 arg1, f32 farg0) {
-    TMP_DECL;
+    void fn_80012DF4(s32, s32, f32);
     s32 *p;
 
     if (arg1 == 0) {
