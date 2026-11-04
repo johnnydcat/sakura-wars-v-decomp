@@ -1204,6 +1204,46 @@ s32 fn_8036BA48(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 1;
 }
+
+void fn_8036BE20(void *arg0) {
+    M2C_UNK fn_8035F684(void *, s32, void *);
+    u8 *p;
+    s32 i;
+    s32 n;
+    void *temp;
+
+    temp = M2C_FIELD(arg0, void **, 0x40);
+    n = M2C_FIELD(temp, s32 *, 0x7C);
+    fn_8035F684(temp, 0, NULL);
+    if (fn_8036AD0C(arg0) != 0) {
+        p = M2C_FIELD(arg0, u8 **, 0x118);
+        for (i = 0; i < n; i++) {
+            if (*(s32 *) p != -1) {
+                fn_8035F684(M2C_FIELD(arg0, void **, 0x40), i, p);
+            }
+            p += 0x34;
+        }
+    }
+}
+
+void fn_8036BEC0(void *arg0) {
+    M2C_UNK fn_8035F6C8(void *, s32);
+    u8 *p;
+    s32 i;
+    s32 n;
+
+    n = M2C_FIELD(M2C_FIELD(arg0, void **, 0x40), s32 *, 0x7C);
+    if (fn_8036AD0C(arg0) != 0) {
+        p = M2C_FIELD(arg0, u8 **, 0x118);
+        for (i = 0; i < n; i++) {
+            if (*(s32 *) p != -1) {
+                fn_8035F6C8(M2C_FIELD(arg0, void **, 0x40), i);
+            }
+            p += 0x34;
+        }
+    }
+}
+
 #pragma optimization_level 4
 s32 fn_8036C174(void *arg0, void *arg1) {
     M2C_FIELD(arg1, void **, 0xBC) = arg0;
@@ -5785,6 +5825,30 @@ extern "C" StreamRef *fn_80381FAC(StreamRef *arg0, Stream *arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_80382048(StreamRef *arg0, s32 arg1) {
+    extern u8 lbl_80439718[];
+    extern u8 lbl_803DF4E0[];
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        arg0->table = lbl_80439718;
+        if (arg0->handle != 0 && arg0->stream != NULL) {
+            arg0->stream->close();
+        }
+        if (arg0 != NULL) {
+            arg0->table = lbl_803DF4E0;
+            arg0->magic = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (s32)arg0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
