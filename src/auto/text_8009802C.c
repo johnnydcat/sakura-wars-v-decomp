@@ -44,6 +44,27 @@ void *fn_8009802C(void *arg0) {
 }
 
 #pragma cplusplus on
+void *fn_8009807C(void *arg0, s32 arg1) {
+    extern u8 lbl_803EB0B0[];
+    DelObj *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, DelObj **, 0x1C);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EB0B0;
+        if (child != NULL) {
+            delete child;
+            M2C_FIELD(arg0, void **, 0x1C) = NULL;
+        }
+        fn_8009695C(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 void fn_8009857C(void *arg0, void *arg1) {
     M2C_FIELD(arg0, Obj **, 0x1C)->set(M2C_FIELD(arg1, s32 *, 8));
 }
