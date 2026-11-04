@@ -5936,9 +5936,9 @@ void fn_80254798(void *arg0, s32 arg1) {
 
 void fn_80254834(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80272E84(void *, u32, s32, s32, s32);
+    void *temp_r31;
     s32 temp_r30;
     s32 temp_r4;
-    void *temp_r31;
 
     temp_r31 = (char *)arg0 + (arg1 * 0x28);
     temp_r30 = M2C_FIELD(temp_r31, s32 *, 0x5EC);
