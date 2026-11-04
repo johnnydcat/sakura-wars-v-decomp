@@ -4041,6 +4041,19 @@ void fn_801A263C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
+void fn_801A267C(void *arg0) {
+    M2C_UNK fn_800BDB70();
+    M2C_UNK fn_800BDB64(s32);
+    extern const f32 lbl_80573560;
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0x34) == 1
+        && !(M2C_FIELD(arg0, f32 *, 0x3C) > lbl_80573560)) {
+        fn_800BDB70();
+        fn_800BDB64(M2C_FIELD(arg0, s32 *, 0x38));
+        M2C_FIELD(arg0, s32 *, 0x34) += 1;
+    }
+}
+
 void fn_801A26E4(void *arg0) {
     extern void *lbl_8056FFC8;
     extern const f32 lbl_80573560;
