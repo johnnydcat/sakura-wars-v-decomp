@@ -438,6 +438,67 @@ s32 fn_802AF0F0(s32 arg0, s32 arg1) {
     return arg1 * 0x104;
 }
 
+void fn_802AF4C0(void *arg0) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_802ADF80(void *);
+    s32 level;
+    u8 *next;
+    u8 *cur;
+    u8 *end;
+
+    end = (u8 *) arg0 + 8;
+    level = OSDisableInterrupts();
+    next = *(u8 **) end;
+    while (next != end) {
+        cur = next;
+        next = *(u8 **) next;
+        fn_802ADF80(cur - 0xFC);
+    }
+    OSRestoreInterrupts(level);
+}
+
+void fn_802AF640(void *arg0, u32 arg1) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+    u8 *cur;
+    u8 *next;
+
+    level = OSDisableInterrupts();
+    next = M2C_FIELD(arg0, u8 **, 8);
+    while (next != (u8 *) arg0 + 8) {
+        cur = next;
+        next = *(u8 **) next;
+        if (cur[-0x60] != 0) {
+            *(u16 *) (cur - 0x5A) |= arg1;
+        }
+    }
+    OSRestoreInterrupts(level);
+}
+
+f32 fn_802AF870(f32 farg0) {
+    extern const f32 lbl_803D5A90[];
+    extern const f32 lbl_805751C4;
+    extern const f32 lbl_805751C8;
+    extern const f32 lbl_805751CC;
+    f32 v;
+    s32 idx;
+
+    v = farg0 > lbl_805751C4 ? lbl_805751C4 : (farg0 < lbl_805751C8 ? lbl_805751C8 : farg0);
+    idx = (s32) (lbl_805751CC * v) + 0x388;
+    return lbl_803D5A90[idx];
+}
+
+f32 fn_802AF9B0(s32 *arg0, f32 arg1) {
+    f32 x = ClampF32(arg1, lbl_805751D8, lbl_805751BC);
+    f32 half = x * lbl_805751C0;
+    f32 scaled = lbl_805751D4 * half;
+    f32 value = ClampF32(lbl_80415EE8[*arg0][(s32) (lbl_805751C0 + scaled)], lbl_805751D8, lbl_805751BC);
+
+    return value;
+}
+
 u16 fn_802AFA50(f32 arg0) {
     f32 x = ClampF32(arg0, lbl_805751D8, lbl_805751B8);
 
@@ -487,6 +548,15 @@ s32 fn_802AFB70(s32 arg0, s32 arg1, s32 arg2) {
         result = arg1;
     }
     return result;
+}
+
+void fn_802AFBA0(ArchiveReader *arg0, ArchiveHeader *arg1) {
+    arg0->unk0 = NULL;
+    arg0->unk4 = NULL;
+    if (IsValidArchiveHeader(arg1)) {
+        arg0->unk0 = (void *) (arg1->unk10 + (u32) arg1);
+        arg0->unk4 = (void *) (arg1->unk18 + (u32) arg1);
+    }
 }
 
 void fn_802AFCB0(void **arg0, void *arg1) {
