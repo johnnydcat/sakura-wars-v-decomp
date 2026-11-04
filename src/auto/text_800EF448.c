@@ -7869,7 +7869,7 @@ extern "C" M2C_UNK fn_8010C1A4(void *arg0, void *arg1, s32 arg2) {
 }
 
 #pragma dont_inline on
-M2C_UNK fn_8010C250(void *arg0, s32 arg1) {
+extern "C" M2C_UNK fn_8010C250(void *arg0, s32 arg1) {
     extern u8 lbl_803FB894[];
 
     if (arg0 != NULL) {
