@@ -1966,6 +1966,19 @@ void fn_800F5E9C(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
+void *fn_800F5F50(void *arg0) {
+    M2C_UNK fn_80192BB8(void *);
+    extern u8 lbl_803F8A20[];
+
+    fn_80192BB8(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803F8A20;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_803F8A20 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = fn_800F4C0C(M2C_FIELD(arg0, void **, 0x4C));
+    M2C_FIELD(arg0, s32 *, 0x48) |= 8;
+    return arg0;
+}
+
 void fn_800F6AA4(void) {
     M2C_UNK fn_8039E1C8(M2C_UNK);
     fn_8039E1C8(3);
