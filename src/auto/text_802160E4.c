@@ -39,6 +39,10 @@ typedef struct HookCallback {
     /* 0x04 */ s32 arg;
 } HookCallback;
 
+static inline void HookCallback_Invoke(HookCallback *cb) {
+    cb->fn(cb->arg);
+}
+
 typedef struct HookState {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ volatile s32 depth;
