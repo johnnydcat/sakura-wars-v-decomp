@@ -104,8 +104,9 @@ void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
 
 void fn_80388178(void *arg0, f32 farg0) {
     extern f32 lbl_805758D0;
+    f32 one = lbl_805758D0;
     M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
-    M2C_FIELD(arg0, f32 *, 0x20) = lbl_805758D0 / farg0;
+    M2C_FIELD(arg0, f32 *, 0x20) = one / farg0;
 }
 
 void fn_803881A8(void *arg0, s32 arg1) {
@@ -1097,6 +1098,35 @@ void fn_8039EBFC(void) {
     M2C_UNK memcpy();
     memcpy();
 }
+
+void fn_8039EC00(s32 *arg0, const s32 *arg1, s32 arg2) {
+    u32 i;
+
+    if (arg2 > 0) {
+        i = (u32) arg2 >> 3;
+        if (i != 0) {
+            do {
+                arg0[0] = arg1[0];
+                arg0[1] = arg1[1];
+                arg0[2] = arg1[2];
+                arg0[3] = arg1[3];
+                arg0[4] = arg1[4];
+                arg0[5] = arg1[5];
+                arg0[6] = arg1[6];
+                arg0[7] = arg1[7];
+                arg1 += 8;
+                arg0 += 8;
+            } while (--i != 0);
+        }
+        arg2 &= 7;
+        if (arg2 != 0) {
+            do {
+                *arg0++ = *arg1++;
+            } while (--arg2 != 0);
+        }
+    }
+}
+
 #pragma dont_inline off
 
 void fn_8039F0EC(void) {
@@ -1713,14 +1743,19 @@ s32 fn_803A2B58(s32 arg0, u16 **arg1) {
 
 s32 fn_803A2BC8(s32 arg0, u8 **arg1) {
     s32 out;
+    u8 *p;
     s32 ret;
 
     ret = 0;
     if (arg1 != NULL) {
         if (arg0 != 0) {
-            ret = *(*arg1)++;
+            p = *arg1;
+            ret = *p;
+            *arg1 = p + 1;
         } else {
-            ret = (s8) *(*arg1)++;
+            p = *arg1;
+            ret = *(s8 *) p;
+            *arg1 = p + 1;
         }
     }
     out = ret;
