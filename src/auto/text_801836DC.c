@@ -94,6 +94,11 @@ struct StateObj {
     virtual void SetState(s32 state);
 };
 
+struct StateHolder {
+    u8 pad[0x34];
+    StateObj state;
+};
+
 struct SubObj {
     u8 pad[4];
     virtual void v00(); virtual void v01(s32 arg); virtual void v02(); virtual void v03();
@@ -4406,16 +4411,23 @@ void fn_801BD9C4(void *arg0) {
 
 s32 fn_801BE074(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_801A0C20(s32, s32, s32, s32, s32, f32);
+    extern void *lbl_8056FF88;
     void *temp_r8;
+    void *var_r0;
+    void *var_r3;
+    s32 id;
 
     temp_r8 = (u8 *) M2C_FIELD(arg0, void **, 0x238) + arg1 * 0xC;
-    if (M2C_FIELD(temp_r8, s32 *, 0x3B0) < 0) {
+    id = M2C_FIELD(temp_r8, s32 *, 0x3B0);
+    if (id < 0) {
         return -1;
     }
-    if (GetUnk9C() == NULL) {
+    var_r0 = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL;
+    if (var_r0 == NULL) {
         return -1;
     }
-    return fn_801A0C20(M2C_FIELD(GetUnk9C(), s32 *, 0x4C), M2C_FIELD(temp_r8, s32 *, 0x3B0), M2C_FIELD(temp_r8, s32 *, 0x3B8), arg2, arg3, M2C_FIELD(temp_r8, f32 *, 0x3B4));
+    var_r3 = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL;
+    return fn_801A0C20(M2C_FIELD(var_r3, s32 *, 0x4C), id, M2C_FIELD(temp_r8, s32 *, 0x3B8), arg2, arg3, M2C_FIELD(temp_r8, f32 *, 0x3B4));
 }
 
 void fn_801BE0EC(void) {
