@@ -3238,8 +3238,7 @@ void fn_80251C54(void *arg0) {
 }
 
 extern u8 lbl_8046E740[];
-extern f32 lbl_803CFFAC;
-M2C_UNK fn_8025446C(s32);
+
 s32 fn_80251D08(void) {
     return M2C_FIELD(lbl_8046E740, s32 *, 0x38);
 }
