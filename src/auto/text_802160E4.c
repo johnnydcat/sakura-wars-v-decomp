@@ -1018,19 +1018,31 @@ u16 *fn_802207D0(u16 *str, u32 c) {
 }
 
 s32 fwide(void *file, s32 mode) {
-    u32 word;
+    typedef struct FileMode {
+        u32 pad0 : 7;
+        u32 file_kind : 3;
+        u32 file_orientation : 2;
+        u32 pad1 : 20;
+    } FileMode;
+    FileMode m;
     s32 orientation;
 
-    if (file == NULL || ((word = M2C_FIELD(file, u32 *, 4)) >> 22 & 7) == 0) {
+    if (file == NULL) {
         return 0;
     }
-    orientation = (word >> 20) & 3;
+    m = M2C_FIELD(file, FileMode *, 4);
+    if (m.file_kind == 0) {
+        return 0;
+    }
+    orientation = m.file_orientation;
     switch (orientation) {
     case 0:
         if (mode > 0) {
-            M2C_FIELD(file, u32 *, 4) = (word & ~0x300000) | 0x200000;
+            m.file_orientation = 2;
+            M2C_FIELD(file, FileMode *, 4) = m;
         } else if (mode < 0) {
-            M2C_FIELD(file, u32 *, 4) = (word & ~0x300000) | 0x100000;
+            m.file_orientation = 1;
+            M2C_FIELD(file, FileMode *, 4) = m;
         }
         break;
     case 2:
@@ -2275,6 +2287,32 @@ void fn_8022E7CC(void) {
         memset(lbl_804525F0, 0, 0x1040);
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
+    void fn_802371DC(void);
+    void fn_802371E0(void);
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    M2C_UNK fn_8022CC3C();
+
+    fn_802371E4();
+    fn_802371E4();
+    fn_802371DC();
+    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
+    M2C_FIELD(arg0, s64 *, 0x10) = arg4;
+    M2C_FIELD(arg0, s32 *, 0x18) = (arg4 + 0x7FF) / 0x800;
+    M2C_FIELD(arg0, s32 *, 0x54) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x58) = arg2;
+    M2C_FIELD(arg0, s8 *, 0x49) = 1;
+    fn_802371E0();
+    fn_802371E8();
+    do {
+        fn_8022CC3C();
+    } while (M2C_FIELD(arg0, s8 *, 0x49) != 0);
+    fn_802371E8();
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_8022F00C(void *arg0) {
     if ((s8) M2C_FIELD(arg0, u8 *, 0x4A) != 0) {
