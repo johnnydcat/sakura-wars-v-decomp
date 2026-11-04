@@ -1415,6 +1415,19 @@ void fn_80394FFC(s32 arg0) {
     lbl_8056FB90 = arg0;
 }
 
+s32 fn_80395830(void *arg0, void *arg1) {
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    void fn_8039EBFC();
+
+    if (arg1 != NULL) {
+        fn_8039EBFC(arg0, arg1, 0x20);
+    } else {
+        fn_8039EBF0((M2C_UNK) arg0, 0x20);
+    }
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    return 1;
+}
+
 s32 fn_80395880(void *arg0, u8 *arg1) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
     void fn_8039EBFC();
