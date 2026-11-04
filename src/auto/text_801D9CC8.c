@@ -1,6 +1,15 @@
 /* Functions from 0x801D9CC8 to 0x801DB304, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ActorVt {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+};
+#pragma cplusplus reset
+
 void *fn_801D9CC8(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
@@ -70,6 +79,32 @@ void fn_801D9E48(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xCC) = 0;
     M2C_FIELD(arg0, s32 *, 0xD0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000);
+}
+
+M2C_UNK fn_801D9E6C(void *arg0) {
+    void *child;
+
+    child = M2C_FIELD(arg0, void **, 0x94);
+    if (child != NULL) {
+        M2C_FIELD(M2C_FIELD(child, void **, 0x10), void (**)(void *), 0x34)(child);
+        M2C_FIELD(arg0, void **, 0x94) = NULL;
+    }
+    child = M2C_FIELD(arg0, void **, 0x98);
+    if (child != NULL) {
+        M2C_FIELD(M2C_FIELD(child, void **, 0x10), void (**)(void *), 0x34)(child);
+        M2C_FIELD(arg0, void **, 0x98) = NULL;
+    }
+    child = M2C_FIELD(arg0, void **, 0xCC);
+    if (child != NULL) {
+        M2C_FIELD(M2C_FIELD(child, void **, 0x10), void (**)(void *), 0x34)(child);
+        M2C_FIELD(arg0, void **, 0xCC) = NULL;
+    }
+    child = M2C_FIELD(arg0, void **, 0xD0);
+    if (child != NULL) {
+        M2C_FIELD(M2C_FIELD(child, void **, 0x10), void (**)(void *), 0x34)(child);
+        M2C_FIELD(arg0, void **, 0xD0) = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
 
 void fn_801D9F34(void *arg0, s32 *arr, s32 n) {
