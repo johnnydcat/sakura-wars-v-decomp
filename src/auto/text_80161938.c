@@ -212,6 +212,7 @@ s32 fn_801644F4(void *arg0, u32 arg1) {
     return 0;
 }
 
+#pragma dont_inline on
 void fn_801645AC(void *arg0, s32 arg1) {
     switch (arg1) {
     case 2:
