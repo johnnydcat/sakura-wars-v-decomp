@@ -3871,6 +3871,32 @@ s32 fn_8037DE54(s32 arg0, s32 arg1) {
     return 0;
 }
 
+s32 fn_8037DE9C(void *arg0, s32 arg1) {
+    M2C_UNK fn_80379EB8(void *, ...);
+    u32 fn_8037EF34(u32);
+    extern u8 lbl_803DA3E8[];
+    u32 temp_r31;
+    s32 temp_r3;
+
+    if (arg0 != NULL) {
+        temp_r31 = M2C_FIELD(arg0, u32 *, -0x30);
+        if (temp_r31 == fn_8037EF34(0x21555345)) {
+            return 0;
+        }
+        if ((temp_r31 & 0xFFFFFF) == 0x485A49) {
+            goto ok;
+        }
+    }
+    fn_80379EB8(lbl_803DA3E8 + 0x7E, arg1);
+    return 0;
+ok:
+    temp_r3 = M2C_FIELD(arg0, s32 *, -0x24);
+    if (temp_r3 != 0) {
+        return temp_r3 + 0x30;
+    }
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 void *fn_8037DF48(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D6E4(s32);
@@ -4893,6 +4919,16 @@ void fn_803827BC(void *arg0) {
     M2C_UNK fn_80354340(s32);
     fn_80354340(M2C_FIELD(arg0, s32 *, 0x54));
 }
+
+#pragma dont_inline on
+void fn_80382800(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80382048(struct StreamRef *, s32);
+    struct StreamRef sp8;
+
+    fn_80381F10(&sp8, (struct Stream *)(arg0 + 0x6C), arg1);
+    fn_80382048(&sp8, -1);
+}
+#pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_8038283C(void *arg0) {
