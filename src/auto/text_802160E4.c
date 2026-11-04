@@ -4725,10 +4725,17 @@ s32 fn_8027B134(void *arg0) {
 }
 
 void fn_8027C8E0(void *arg0, s32 arg1, s32 arg2) {
-    void (*cb)(s32, s32, void *) = M2C_FIELD(arg0, void (**)(s32, s32, void *), 0xD6C);
-    M2C_FIELD(arg0, s32 *, 0x960) += arg1;
+    struct Obj {
+        u8 pad0[0x960];
+        s32 unk960;
+        u8 pad964[0xD6C - 0x964];
+        void (*cb)(s32, s32, void *);
+        s32 unkD70;
+    } *obj = arg0;
+    void (*cb)(s32, s32, void *) = obj->cb;
+    obj->unk960 += arg1;
     if (cb != NULL) {
-        cb(M2C_FIELD(arg0, s32 *, 0xD70), arg2, (u8 *)arg0 + 0x960);
+        cb(obj->unkD70, arg2, &obj->unk960);
     }
 }
 
@@ -5943,19 +5950,8 @@ static inline u8 *fn_80287CB8_FindFree(void) {
 
 void fn_80287CB8(void) {
     extern s32 lbl_8048A570[];
-    u8 *e;
-    s32 i;
-    s32 n;
+    u8 *e = fn_80287CB8_FindFree();
 
-    n = lbl_8048A570[1];
-    e = (u8 *) lbl_8048A570 + 8;
-    for (i = 0; i < n; i++, e += 0x24) {
-        if (M2C_FIELD(e, s32 *, 0) == 0) {
-            goto found;
-        }
-    }
-    e = NULL;
-found:
     if (e != NULL) {
         M2C_FIELD(e, s32 *, 8) = 0;
         M2C_FIELD(e, s32 *, 0xC) = 0x1F;
