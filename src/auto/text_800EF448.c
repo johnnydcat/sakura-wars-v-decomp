@@ -2702,6 +2702,17 @@ void fn_800FAEF0(s32 arg0) {
     fn_800FAE70(arg0 - 0x34);
 }
 
+void fn_800FB8F8(void *arg0) {
+    extern f32 lbl_80572480;
+    extern f32 lbl_80572484;
+    extern f32 lbl_80572488;
+
+    M2C_FIELD(arg0, f32 *, 0x4D0) = lbl_80572480;
+    M2C_FIELD(arg0, f32 *, 0x4D4) = lbl_80572484;
+    M2C_FIELD(arg0, f32 *, 0x4D8) = lbl_80572488;
+    M2C_FIELD(arg0, s32 *, 0x4E4) = 0;
+}
+
 extern u8 lbl_803F9588[];
 void *fn_800FB91C(void *arg0) {
     M2C_UNK fn_8018C9F0();
@@ -9029,6 +9040,13 @@ void *fn_80122BE0(void *arg0) {
     *(s32 *)((char *)arg0 + 0x88) = 0;
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80122C2C(void *arg0) {
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x13);
+    fn_8018CC3C(arg0);
+}
+#pragma cplusplus reset
 
 void fn_80123058(void) {
     M2C_UNK fn_8018CEA4();
