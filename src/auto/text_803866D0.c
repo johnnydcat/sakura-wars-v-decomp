@@ -1638,6 +1638,14 @@ void fn_8039CEC4(void) {
     fn_8039B2D0(1);
 }
 
+void fn_8039CEDC(void) {
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+    extern u8 lbl_8056E4A0[720];
+
+    M2C_FIELD(lbl_8056E4A0, s32 *, 8) = 0;
+    fn_8039B2D0(1);
+}
+
 void fn_8039D024(f32 *arg0) {
     M2C_UNK fn_802158B4();
     M2C_UNK fn_8039B2D0(M2C_UNK);
