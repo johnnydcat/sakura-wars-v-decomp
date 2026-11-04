@@ -39,6 +39,22 @@ typedef struct TRKMessageBuffer {
     /* 0x004 */ u8 data[0x888];
 } TRKMessageBuffer;
 
+typedef struct TRKBufferBody {
+    /* 0x000 */ s32 isInUse;
+    /* 0x004 */ u32 length;
+    /* 0x008 */ u32 position;
+    /* 0x00C */ u8 data[0x880];
+} TRKBufferBody;
+
+static inline s32 TRKAppendByte(TRKBufferBody *buffer, u8 value) {
+    if (buffer->position >= 0x880) {
+        return 0x301;
+    }
+    buffer->data[buffer->position++] = value;
+    buffer->length++;
+    return 0;
+}
+
 TRKMessageBuffer *TRKGetBuffer(u32 index);
 
 typedef struct SavedInfo {
