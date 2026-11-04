@@ -1065,7 +1065,7 @@ s32 fn_800A8DE0(s32 arg0) {
     return temp_r3;
 }
 
-void fn_800A8E78(void *arg0, s16 arg1) {
+void fn_800A8E78(void *arg0, u16 arg1) {
     s32 fn_800A9120();
     u32 fn_802158B4(f32);
     f32 fn_8039E128(f32);
