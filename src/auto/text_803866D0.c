@@ -5460,6 +5460,30 @@ s32 fn_803A9750(s32 arg0, s32 arg1) {
     return arg0 - arg1;
 }
 
+s32 fn_803AA360(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) {
+    s32 fn_803A9C20(s32, s32, s32, const u8 *, s32);
+    u32 kind;
+    u32 v;
+
+    if (size > 0) {
+        if ((u32)size < 4) {
+            return 0;
+        }
+        if (data == NULL) {
+            return 0;
+        }
+        v = *(const u32 *)data;
+        kind = __lwbrx(&v, 0) & 0x70000000;
+        if (kind == 0x30000000 || kind == 0x40000000 || kind == 0) {
+            return 0;
+        }
+        if (fn_803A9C20(arg0, arg1, arg2, data + 0x10, size - 4) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 s32 fn_803AA9C0(void) {
     return 0x5BFFC0;
 }
