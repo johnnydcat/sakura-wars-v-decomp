@@ -138,6 +138,10 @@ typedef struct Pair {
     s32 unk4;
 } Pair;
 
+static inline s32 Task_IsFlag10000000Set(void *task) {
+    return (M2C_FIELD(task, u32 *, 4) & 0x10000000) != 0;
+}
+
 typedef struct Triple {
     s32 unk0;
     s32 unk4;
