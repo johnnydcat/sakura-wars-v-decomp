@@ -115,6 +115,23 @@ extern "C" void fn_801FFA1C(void *arg0) {
         M2C_FIELD(arg0, void **, 0xB0) = NULL;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_801FFAA0(void *arg0) {
+    void *p;
+    Obj *child;
+
+    fn_80093DC0(arg0);
+    p = M2C_FIELD(arg0, void **, 0x98);
+    if (p != NULL) {
+        child = M2C_FIELD(p, Obj **, 0x38);
+        if (child != NULL) {
+            child->load(lbl_803C9024);
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_801FFAFC(void *arg0) {
