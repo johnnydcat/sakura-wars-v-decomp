@@ -2109,6 +2109,26 @@ DVDQueue *fn_80309270(void) {
     return NULL;
 }
 
+s32 fn_80309310(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern DVDQueue WaitingQueue_804E5EB0[4];
+    M2C_UNK level;
+    u32 i;
+    DVDQueue *q;
+
+    level = OSDisableInterrupts();
+    q = WaitingQueue_804E5EB0;
+    for (i = 0; i < 4; q++, i++) {
+        if (q->next != q) {
+            OSRestoreInterrupts(level);
+            return 1;
+        }
+    }
+    OSRestoreInterrupts(level);
+    return 0;
+}
+
 s32 fn_80309370(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
