@@ -338,6 +338,8 @@ retry:
     return id;
 }
 
+#pragma push
+#pragma auto_inline off
 void *fn_800A414C(void *arg0, s32 arg1) {
     void *fn_800A4198(void *, s32);
     void *temp_r3;
