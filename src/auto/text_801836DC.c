@@ -7191,6 +7191,14 @@ void fn_801CDB44(void *arg0, f32 *arg1) {
     fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x60, arg1, arg1 + 1, arg1 + 2, arg1 + 4);
 }
 
+void fn_801CDB94(void *arg0, f32 *arg1) {
+    M2C_UNK fn_801CD7AC();
+    M2C_UNK fn_8021C284(s32, const char *, ...);
+    extern const char lbl_803C4C58[];
+
+    fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x70, arg1, arg1 + 1, arg1 + 2, arg1 + 4, arg1 + 5, arg1 + 6, arg1 + 8);
+}
+
 void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     M2C_UNK fn_8039EBD0(s32, s32, s32);
     M2C_UNK fn_8039E544(s32, void *);
