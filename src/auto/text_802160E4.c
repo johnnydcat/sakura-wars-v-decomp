@@ -5900,10 +5900,12 @@ void fn_802546A4(s32 arg0) {
 void fn_80254798(void *arg0, s32 arg1) {
     s32 fn_80272E84(void *, u32, s32, s32, s32);
     s32 temp_r31;
+    s32 temp_r4;
 
     temp_r31 = M2C_FIELD(arg0, s32 *, 0x5EC);
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x5F4);
     if (M2C_FIELD(arg0, s32 *, 0x5F8) != -1) {
-        fn_80272E84(M2C_FIELD(arg0, void **, 0x58), M2C_FIELD(arg0, s32 *, 0x5F4) + 0xC0, 0, 0, 0);
+        fn_80272E84(M2C_FIELD(arg0, void **, 0x58), temp_r4 + 0xC0, 0, 0, 0);
         M2C_FIELD(arg0, s32 *, 0x5F8) = -1;
     }
     if (M2C_FIELD(arg0, s32 *, 0x5F0) == 1) {
