@@ -2163,6 +2163,25 @@ void fn_800AFC38(void *arg0) {
 }
 
 void fn_800AFCCC(void *arg0) {
+    M2C_UNK fn_8000D82C(s32);
+
+    if (M2C_FIELD(arg0, s32 *, 0x70) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x70));
+        M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x6C) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x6C));
+        M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x74) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x74));
+        M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x78) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x78));
+        M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x68) = 0;
 }
 
 s32 fn_800B065C(void *arg0) {
