@@ -983,18 +983,13 @@ s32 fn_801E7FD8(void *arg0, s32 arg1) {
 }
 
 void fn_801E8040(s32 arg0, s32 arg1, s32 arg2) {
-    s32 quot;
-    s32 rem;
     s32 idx;
 
     idx = arg1 / 100 - 1;
     if (arg2 != 0) {
-        rem = arg1 % 100;
-        M2C_FIELD((u8 *) arg0 + idx * 4, s32 *, 0x53C) |= 1 << rem;
+        M2C_FIELD(arg0 + idx * 4, s32 *, 0x53C) |= 1 << (arg1 % 100);
     } else {
-        rem = arg1 % 100;
-        quot = 1 << rem;
-        M2C_FIELD((u8 *) arg0 + idx * 4, s32 *, 0x53C) &= ~quot;
+        M2C_FIELD(arg0 + idx * 4, s32 *, 0x53C) &= ~(1 << (arg1 % 100));
     }
 }
 
