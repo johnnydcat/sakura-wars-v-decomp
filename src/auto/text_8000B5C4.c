@@ -10121,6 +10121,25 @@ M2C_UNK fn_80063E80(void *arg0, s32 arg1) {
     }
     return (M2C_UNK) arg0;
 }
+
+void *fn_8006418C(void *arg0, s32 arg1) {
+    void *temp_r3;
+    void *var_r31;
+
+    if (M2C_FIELD(arg0, s32 *, 0x34) == arg1) {
+        return arg0;
+    }
+    var_r31 = M2C_FIELD(arg0, void **, 0xE4);
+    while (var_r31 != NULL) {
+        temp_r3 = fn_8006418C(var_r31, arg1);
+        if (temp_r3 != NULL) {
+            return temp_r3;
+        }
+        var_r31 = M2C_FIELD(var_r31, void **, 0xEC);
+    }
+    return NULL;
+}
+
 #pragma pop
 
 void fn_800643CC(void *arg0) {
