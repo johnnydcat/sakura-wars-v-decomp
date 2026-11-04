@@ -2710,8 +2710,8 @@ s32 fn_80376020(void *arg0, s32 arg1) {
 
 void fn_80376098(void *arg0, void *arg1) {
     M2C_UNK fn_8000D810(void *);
-    void *var_r6;
     void *var_r5;
+    void *var_r6;
 
     if (arg1 != NULL) {
         var_r6 = M2C_FIELD(arg0, void **, 0x18);
