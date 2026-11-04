@@ -1476,10 +1476,11 @@ extern "C" s32 fn_8016F07C(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u32 *, 0) == 0x41524D53 && M2C_FIELD(arg0, DelObj10 **, 0x78) != 0) {
         raw = M2C_FIELD(arg1, u32 *, 8);
         if (fn_800AF6DC(M2C_FIELD(arg0, DelObj10 **, 0x78), (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0) != 0) {
-            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x78), u32 *, 0x68) == 0xB) {
+            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x78), u32 *, 0x68) != 0xB) {
+                fn_8000ED4C((const char *)lbl_803C0D70 + 0x3C9, M2C_FIELD(M2C_FIELD(arg0, void **, 0x78), u32 *, 0x68), 0xB);
+            } else {
                 return 1;
             }
-            fn_8000ED4C((const char *)lbl_803C0D70 + 0x3C9, M2C_FIELD(M2C_FIELD(arg0, void **, 0x78), u32 *, 0x68), 0xB);
         }
     }
     fn_8000ED4C((const char *)lbl_803C0D70 + 0x41B);
