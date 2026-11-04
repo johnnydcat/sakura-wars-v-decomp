@@ -1171,7 +1171,7 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
 }
 
 void fn_800AB390(void *arg0) {
-    B9C4C_RET fn_800B9C4C();
+    void fn_800B9C4C();
     M2C_UNK fn_800BB240();
     M2C_UNK fn_800BBD30(s32);
     u8 *e;
@@ -2221,6 +2221,16 @@ void *fn_800B8218(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, void **, 0x34) = var_r4;
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
     return arg0;
+}
+
+M2C_UNK fn_800B8394(void *arg0, s32 arg1) {
+    M2C_UNK fn_8036FD1C();
+    M2C_UNK fn_8036FDD4(s32, f32);
+    if ((arg1 != (s32) M2C_FIELD(arg0, s32 *, 0x54)) && ((s32) M2C_FIELD(arg0, s32 *, 0x48) != 0)) {
+        fn_8036FD1C();
+        fn_8036FDD4(M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, f32 *, 0x58));
+        M2C_FIELD(arg0, s32 *, 0x54) = arg1;
+    }
 }
 
 void *fn_800B8450(void *arg0, s32 arg1) {
