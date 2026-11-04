@@ -1656,6 +1656,15 @@ void fn_8039D398(f32 farg0) {
     fn_8039B2D0(1);
 }
 
+void fn_8039D3AC(s32 arg0) {
+    extern u8 lbl_8056E4A0[720];
+    extern s32 lbl_8056E020[];
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_FIELD(lbl_8056E4A0, s32 *, 0x58) = arg0;
+    M2C_FIELD(lbl_8056E020, s32 *, 0xA8) = arg0;
+    fn_8039B2D0(1);
+}
+
 f32 fn_8039DF18(f32 farg0) {
     return __fabsf(farg0);
 }
