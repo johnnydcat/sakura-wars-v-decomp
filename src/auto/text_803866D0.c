@@ -871,16 +871,21 @@ void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_803DB7A0[12];
     f32 q[4];
     f32 m[12];
+    f32 x, y, z, w;
 
     fn_8039E270(arg0, lbl_803DB7A0);
     if (arg2 & 0x8000) {
         fn_8039E2BC(arg0, arg1);
     }
     if (arg2 & 0x4000) {
-        q[0] = ((f32 *)arg1)[4];
-        q[1] = ((f32 *)arg1)[5];
-        q[2] = ((f32 *)arg1)[6];
-        q[3] = ((f32 *)arg1)[7];
+        x = ((f32 *)arg1)[4];
+        y = ((f32 *)arg1)[5];
+        z = ((f32 *)arg1)[6];
+        w = ((f32 *)arg1)[7];
+        q[0] = x;
+        q[1] = y;
+        q[2] = z;
+        q[3] = w;
         fn_8039F7B4(q, q);
         fn_8039F828(m, q);
         fn_8039E2A8(arg0, arg0, (s32) m);
@@ -8115,6 +8120,15 @@ s32 fn_803AEB8C(void *arg0, s32 arg1) {
         return 2;
     }
     return ((u32)(arg1 + 0xFF800000) <= 0xFEFFFFFFU) + 3;
+}
+
+void fn_803AEBE8(void *arg0, u8 *arg1, u32 arg2, s32 arg3) {
+    s32 i;
+
+    for (i = 0; i < arg3; i++) {
+        arg1[i] = arg2;
+        arg2 >>= 8;
+    }
 }
 
 s32 fn_803AECAC(void *arg0) {
