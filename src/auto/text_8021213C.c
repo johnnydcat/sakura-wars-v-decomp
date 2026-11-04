@@ -1,6 +1,16 @@
 /* Functions from 0x8021213C to 0x802131C4, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Slot8021213C {
+    void *p;
+    s32 unk4;
+} Slot8021213C;
+
+typedef struct Obj8021213C {
+    u8 pad0[0x98];
+    Slot8021213C slots[8];
+} Obj8021213C;
+
 void fn_80212768(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_8021213C(void *, s32);
@@ -95,6 +105,18 @@ void fn_8021291C(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0xD4) = 0;
     fn_80212DBC(arg0);
+}
+
+s32 fn_80212CD8(void *arg0, s32 arg1) {
+    s32 fn_80011FA0(s32);
+    s32 i;
+
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0xD4); i++) {
+        if (arg1 == M2C_FIELD((u8 *)arg0 + i * 8, s32 *, 0x94)) {
+            return fn_80011FA0(M2C_FIELD((u8 *)arg0 + i * 8, s32 *, 0x98)) == 0;
+        }
+    }
+    return 0;
 }
 
 s32 fn_80212D44(void *arg0, s32 arg1, s32 arg2) {
