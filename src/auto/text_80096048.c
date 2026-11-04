@@ -686,6 +686,38 @@ extern "C" s32 fn_80096F90(s32 arg0, Msg *msg) {
 }
 
 #pragma cplusplus off
+#pragma dont_inline on
+void *fn_80097004(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800177E8(void *, s32);
+    void *fn_8001787C(s32);
+    M2C_UNK fn_800B694C(void *);
+    void *fn_80215470(s32, void *, void *, s32, s32);
+    extern u8 lbl_803EADA0[];
+    struct Slot { u8 pad[0x28]; };
+    s32 i;
+    void *p;
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EADA0;
+    fn_800B694C((char *) arg0 + 0x50);
+    M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
+    M2C_FIELD(arg0, void **, 0x34) = fn_80215470(fn_8000D7B8(arg2 * 0x28 + 0x10), fn_800969BC, fn_800969F4, 0x28, arg2);
+    M2C_FIELD(arg0, s32 *, 0x38) = fn_8000D7B8(arg2 * 4);
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    p = fn_8001787C(0x3C);
+    if (p != NULL) {
+        p = fn_80096184(p, (s32) arg0);
+    }
+    M2C_FIELD(arg0, void **, 0x40) = p;
+    for (i = 0; i < arg2; i++) {
+        M2C_FIELD(arg0, struct Slot ***, 0x38)[i] = &M2C_FIELD(arg0, struct Slot **, 0x34)[i];
+    }
+    return arg0;
+}
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+#pragma cplusplus off
 void *fn_80097208(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
