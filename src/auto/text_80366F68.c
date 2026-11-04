@@ -3052,14 +3052,14 @@ void fn_80383D14(void *arg0, M2C_UNK arg1) {
     fn_803855D0(arg0, arg1, temp_r5, temp_r5 + 0x10);
 }
 
-void fn_80383D20(void *arg0) {
-    M2C_UNK fn_8039EBFC(void *, s32);
+void fn_80383D20(void *arg0, s32 arg1) {
+    M2C_UNK fn_8039EBFC(void *, s32, s32);
     extern const f32 lbl_80575868;
 
     M2C_FIELD(arg0, s32 *, 0) = 3;
     M2C_FIELD(arg0, f32 *, 0xC) = lbl_80575868;
     M2C_FIELD(arg0, s32 *, 8) = 0;
-    fn_8039EBFC((u8 *) arg0 + 0x10, 0x10);
+    fn_8039EBFC((u8 *) arg0 + 0x10, arg1, 0x10);
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
