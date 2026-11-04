@@ -209,6 +209,25 @@ void fn_803698A0(void *arg0, u8 *arg1) {
     fn_80369C7C(arg0, lbl_805756DC, lbl_805756E0);
 }
 
+void fn_803699FC(void *arg0, const f32 *arg1) {
+    typedef struct { u8 unk0[0x30]; f32 unk30[4]; u8 unk40[0x10]; } Params;
+    M2C_UNK fn_803880F0(void *);
+    M2C_UNK fn_80387F88(void *, Params *);
+    void fn_80369D3C(void *, s32);
+    extern const Params lbl_803D8E18;
+    Params params = lbl_803D8E18;
+
+    params.unk30[0] = arg1[0];
+    params.unk30[1] = arg1[1];
+    params.unk30[2] = arg1[2];
+    params.unk30[3] = arg1[3];
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
+        fn_803880F0((u8 *) arg0 + 0x3C);
+    }
+    fn_80387F88((u8 *) arg0 + 0x3C, &params);
+    fn_80369D3C(arg0, 0);
+}
+
 void fn_80369B04(s32 arg0, s32 arg1) {
     M2C_UNK fn_803880F4(s32, s32);
     fn_803880F4(arg0 + 0x3C, arg1);
