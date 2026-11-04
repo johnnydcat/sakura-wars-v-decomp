@@ -4475,11 +4475,11 @@ void fn_8031B6E0(void) {
     fn_80337E90();
 }
 
-void fn_8031B6F0(s32 arg0) {
-    M2C_UNK fn_803427D0(s32, s32);
+void *fn_8031B6F0(s32 arg0) {
+    void *fn_803427D0(s32, s32);
     extern u8 lbl_80422F5C[];
 
-    fn_803427D0(*(s32 *) lbl_80422F5C, arg0);
+    return fn_803427D0(*(s32 *) lbl_80422F5C, arg0);
 }
 
 void fn_8031B700(s32 arg0) {
