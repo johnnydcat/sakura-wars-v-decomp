@@ -3697,6 +3697,24 @@ extern "C" void fn_801A2C50(void *arg0) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_801A2FA0(void *arg0, s32 arg1) {
+    u32 i;
+    ActorVt *p;
+
+    for (i = 0; i < 2; i++) {
+        p = ((ActorVt **) arg0)[i + 0x34 / 4];
+        if (p != NULL && arg1 == M2C_FIELD(p, s32 *, 0x40)) {
+            if (p != NULL) {
+                p->v11();
+                ((ActorVt **) arg0)[i + 0x34 / 4] = 0;
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void *fn_801A3140(void *arg0, s32 arg1) {
@@ -3868,6 +3886,20 @@ extern "C" void fn_801A6E38(void *arg0, s32 arg1) {
         p += 4;
     }
 }
+
+s32 fn_801A6F24(void) {
+    extern void *lbl_8056FFBC;
+    void *temp_r31;
+
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x2F84) != 0) {
+        temp_r31 = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+        if (M2C_FIELD(fn_8019F630((u8 *) lbl_8056FFBC + 0x64, 0), s16 *, 0x74) >= M2C_FIELD(temp_r31, s16 *, 0xBE)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
