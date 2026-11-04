@@ -218,6 +218,53 @@ void fn_803AFE98(void *arg0) {
     }
 }
 
+void *fn_803AFF10(void *arg0) {
+    u32 fn_8037EF34(u32);
+    s32 fn_803B0F24(s32);
+    extern u8 lbl_80439FB0[];
+    s32 zero;
+    u32 x;
+
+    zero = 0;
+    M2C_FIELD(arg0, s32 *, 4) = zero;
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 8) = zero;
+    M2C_FIELD(arg0, s32 *, 0xC) = zero;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439FB0;
+    x = fn_8037EF34(0x53464442);
+    M2C_FIELD(arg0, s32 *, 0x14) = zero;
+    M2C_FIELD(arg0, u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    M2C_FIELD(arg0, s32 *, 0x18) = -1;
+    M2C_FIELD(arg0, s32 *, 0x1C) = zero;
+    if (fn_803B0F24((s32) arg0) == 0) {
+        M2C_FIELD(arg0, s32 *, 0x1C) = 1;
+    }
+    return arg0;
+}
+
+void *fn_803AFFB8(void *arg0, s32 arg1) {
+    void fn_803B0F48(s32);
+    extern u8 lbl_80439FB0[];
+    extern const char lbl_803DBE70[];
+    extern u8 lbl_803DF4E0[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439FB0;
+        if (M2C_FIELD(arg0, s32 *, 0x14) >= 0) {
+            fn_80379EB8(lbl_803DBE70);
+        }
+        fn_803B0F48((s32) arg0);
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 #pragma cplusplus on
 extern "C" void fn_803B0058(VStep *arg0) {
     arg0->prepare();
@@ -789,6 +836,27 @@ extern "C" void fn_803B2B24(VChild *arg0) {
         M2C_FIELD(arg0, void **, 0x28) = NULL;
     }
 }
+
+s32 fn_803B2B8C(void *arg0) {
+    s32 fn_8024F868(void *);
+    s32 fn_80250A2C(void *);
+    M2C_UNK fn_80251710(void *, void *, void *);
+    s32 result;
+
+    if (M2C_FIELD(arg0, s32 *, 0x7C) != 0) {
+        return 0;
+    }
+    if (((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x24))(arg0, fn_8024F868((char *) arg0 + 0x30)) != 0) {
+        fn_80251710(fn_803B1DF0, fn_803B1E60, arg0);
+    }
+    result = fn_80250A2C((char *) arg0 + 0x30);
+    M2C_FIELD(arg0, s32 *, 0x7C) = result;
+    if (result == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 #pragma cplusplus off
 
 #pragma cplusplus on
