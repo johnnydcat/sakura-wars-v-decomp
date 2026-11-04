@@ -68,6 +68,10 @@ struct Obj : ObjBase {
     virtual void bind(s32);
 };
 extern "C" M2C_UNK fn_8000ECA8(char *, ...);
+extern "C" M2C_UNK fn_8000ED4C(char *, ...);
+extern "C" void *fn_8000D760(s32);
+extern "C" void *fn_8000D7B8(s32);
+extern "C" char lbl_803EABAC[];
 extern "C" M2C_UNK fn_8000D82C(void *);
 extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" char lbl_803EAB98[];
@@ -92,6 +96,44 @@ extern "C" void fn_8009560C(void *arg0) {
     }
 }
 
+#pragma use_lmw_stmw on
+s32 fn_800956C0(void *arg0, void *arg1, s32 arg2) {
+    extern char lbl_803EABAC[];
+    void *fn_8000D760(s32);
+    void *fn_8000D7B8(s32);
+    M2C_UNK fn_8000ED4C(char *, ...);
+    void *node;
+    s32 i;
+    void *p;
+    void *next;
+
+    if (arg1 == NULL || arg2 < 0) {
+        fn_8000ED4C(lbl_803EABAC);
+        return 0;
+    }
+    node = fn_8000D760(0x10);
+    M2C_FIELD(node, void **, 0) = arg1;
+    M2C_FIELD(node, s32 *, 4) = arg2;
+    M2C_FIELD(node, void **, 8) = fn_8000D7B8(arg2 * 4);
+    M2C_FIELD(node, void **, 0xC) = NULL;
+    for (i = 0; i < arg2; i++) {
+        M2C_FIELD(node, s32 **, 8)[i] = M2C_FIELD(arg1, s32 (**)(void *), 4)(arg0);
+        arg1 = (u8 *)arg1 + 0xC;
+    }
+    p = M2C_FIELD(arg0, void **, 0x94);
+    if (p == NULL) {
+        M2C_FIELD(arg0, void **, 0x94) = node;
+    } else {
+        while ((next = M2C_FIELD(p, void **, 0xC)) != NULL) {
+            p = next;
+        }
+        M2C_FIELD(p, void **, 0xC) = node;
+    }
+    M2C_FIELD(arg0, s32 *, 0x98) = M2C_FIELD(arg0, s32 *, 0x98) + arg2;
+    return 1;
+}
+#pragma use_lmw_stmw reset
+
 extern "C" M2C_UNK fn_800957B4(void *arg0) {
     s32 ofs;
     void *node;
@@ -113,6 +155,37 @@ extern "C" M2C_UNK fn_800957B4(void *arg0) {
     M2C_FIELD(arg0, void **, 0x94) = NULL;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
 }
+
+extern "C" M2C_UNK fn_8000ED4C(char *, ...);
+extern "C" char lbl_803EABC8[];
+#pragma push
+#pragma auto_inline off
+extern "C" s32 fn_80095848(void *arg0, u32 arg1) {
+    typedef struct Key {
+        u16 id;
+        u8 pad[0xA];
+    } Key;
+    typedef struct Table {
+        Key *keys;
+        s32 count;
+        s32 *values;
+        struct Table *next;
+    } Table;
+    Table *t;
+    s32 i;
+
+    for (t = M2C_FIELD(arg0, Table **, 0x94); t != NULL; t = t->next) {
+        for (i = 0; i < t->count; i++) {
+            if (t->keys[i].id == arg1) {
+                return t->values[i];
+            }
+        }
+    }
+    fn_8000ED4C(lbl_803EABC8);
+    return 0;
+}
+#pragma pop
+
 #pragma cplusplus reset
 
 s32 fn_800958D0(void *arg0, s32 arg1) {
