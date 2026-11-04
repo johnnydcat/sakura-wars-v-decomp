@@ -614,6 +614,12 @@ u8 fn_8034AC30(void) {
     return (u8) *(s32 *)0xCD006024;
 }
 
+void OSRegisterVersion(const char *id) {
+    void OSReport(const char *, ...);
+
+    OSReport("%s\n", id);
+}
+
 u8 fn_8034ACE0(void) {
     extern s32 __OSInIPL;
     if ((s32) __OSInIPL != 0) {
