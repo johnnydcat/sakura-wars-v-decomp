@@ -1160,7 +1160,7 @@ void fn_8015E934(void) {
 
 }
 
-void fn_8015E938(void *arg0, s32 arg1) {
+void fn_8015E938(CycleList *arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0();
     f32 fn_80381588(u32);
     M2C_UNK fn_8015E5FC(void *);
@@ -1176,19 +1176,19 @@ void fn_8015E938(void *arg0, s32 arg1) {
     f32 v;
     f32 w;
 
-    count = M2C_FIELD(arg0, u32 *, 0x1C4);
+    count = arg0->count;
     if (count > 1) {
         if (arg1 != 0) {
-            ((s32 *) arg0)[0x72] += 1;
-            if (count <= ((s32 *) arg0)[0x72]) {
-                ((s32 *) arg0)[0x72] = 0;
+            arg0->index += 1;
+            if (count <= arg0->index) {
+                arg0->index = 0;
             }
-        } else if (((s32 *) arg0)[0x72] == 0) {
-            ((s32 *) arg0)[0x72] = count - 1;
+        } else if (arg0->index == 0) {
+            arg0->index = count - 1;
         } else {
-            ((s32 *) arg0)[0x72] -= 1;
+            arg0->index -= 1;
         }
-        v = lbl_805730FC + (lbl_805730EC * fn_80381588(((s32 *) arg0)[0x72]) + lbl_805730F4);
+        v = lbl_805730FC + (lbl_805730EC * fn_80381588(arg0->index) + lbl_805730F4);
         obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14);
         w = M2C_FIELD(obj, f32 *, 0x9C);
         M2C_FIELD(buf, f32 *, 0x4) = lbl_805730D8;
