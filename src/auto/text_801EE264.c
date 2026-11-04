@@ -385,6 +385,13 @@ void fn_801F552C(s32 arg0) {
     fn_801F53B0(arg0, 1);
 }
 
+void fn_801F7280(void *arg0) {
+    M2C_UNK fn_80011F78(s32);
+
+    fn_80011F78((s32) arg0 + 0x84);
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+}
+
 void *fn_801F7380(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
