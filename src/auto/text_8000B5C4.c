@@ -17,6 +17,10 @@ extern s32 lbl_8056FD44;
 extern s32 lbl_8056FD48;
 
 #pragma cplusplus on
+struct DelObj10 {
+    u8 pad[0x10];
+    virtual ~DelObj10();
+};
 struct VTask {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -11144,9 +11148,15 @@ void fn_80069CFC(void *arg0) {
     s32 temp4;
 
     temp5 = M2C_FIELD(arg0, s32 *, 0x40);
-    temp5 = temp5 != 0 ? temp5 : lbl_805709A0;
+    if (temp5 != 0) {
+    } else {
+        temp5 = lbl_805709A0;
+    }
     temp4 = M2C_FIELD(arg0, s32 *, 0x3C);
-    temp4 = temp4 != 0 ? temp4 : lbl_805709A0;
+    if (temp4 != 0) {
+    } else {
+        temp4 = lbl_805709A0;
+    }
     fn_80069D28(arg0, temp4, temp5);
 }
 
