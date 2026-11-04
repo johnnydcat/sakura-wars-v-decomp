@@ -51,6 +51,24 @@ void *fn_8015F164(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_8015FB5C(void *arg0) {
+    void fn_8014B41C(void *);
+
+    fn_8014B41C(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80403330;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_80403330 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0) = 0x57534153;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 5;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 0x194) = 0;
+    M2C_FIELD(arg0, s32 *, 0x198) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1A0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1A4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x19C) = 0;
+    fn_8000ECA8(lbl_803C0628);
+    return arg0;
+}
+
 void *fn_8015FBE0(void *arg0, s32 arg1) {
     M2C_UNK fn_8014B4FC(void *, s32);
     M2C_UNK fn_80017884(void *);
