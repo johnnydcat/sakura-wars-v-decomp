@@ -20,6 +20,25 @@ struct VChild : DelBase10 {
 };
 #pragma cplusplus reset
 
+extern void *lbl_8056FF88;
+
+static inline void *Mgr_getSub(void) {
+    if (lbl_8056FF88 != NULL) {
+        return M2C_FIELD(lbl_8056FF88, void **, 0x90);
+    }
+    return NULL;
+}
+
+static inline void Ramp_set(void *arg0, f32 start, f32 end, f32 zero, f32 one) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, f32 *, 4) = zero;
+    M2C_FIELD(arg0, s32 *, 0) = 1;
+    M2C_FIELD(arg0, f32 *, 0x10) = start;
+    M2C_FIELD(arg0, f32 *, 0x14) = end;
+    M2C_FIELD(arg0, f32 *, 8) = one;
+    M2C_FIELD(arg0, f32 *, 0xC) = zero;
+}
+
 typedef struct { s32 f0; s32 f4; s32 count; } Ref77540;
 typedef struct { s32 f0; Ref77540 *ptr; s32 f8; s32 fC; void *f10; } Tmp77540;
 
