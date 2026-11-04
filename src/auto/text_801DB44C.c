@@ -101,6 +101,44 @@ void fn_801DBBC8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000);
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801DBBF0(void *arg0) {
+    Obj *a;
+    Obj *b;
+    Obj *c;
+    Obj *d;
+    Obj *e;
+
+    a = M2C_FIELD(arg0, Obj **, 0x94);
+    if (a != NULL) {
+        a->destroy();
+        M2C_FIELD(arg0, void **, 0x94) = NULL;
+    }
+    b = M2C_FIELD(arg0, Obj **, 0x98);
+    if (b != NULL) {
+        b->destroy();
+        M2C_FIELD(arg0, void **, 0x98) = NULL;
+    }
+    c = M2C_FIELD(arg0, Obj **, 0x9C);
+    if (c != NULL) {
+        c->destroy();
+        M2C_FIELD(arg0, void **, 0x9C) = NULL;
+    }
+    d = M2C_FIELD(arg0, Obj **, 0xA0);
+    if (d != NULL) {
+        d->destroy();
+        M2C_FIELD(arg0, void **, 0xA0) = NULL;
+    }
+    e = M2C_FIELD(arg0, Obj **, 0xA4);
+    if (e != NULL) {
+        e->destroy();
+        M2C_FIELD(arg0, void **, 0xA4) = NULL;
+    }
+    fn_80011F78((u8 *) arg0 + 0x1B4);
+    fn_800121FC((void *) ((s32) arg0 + 0x1B4));
+}
+#pragma cplusplus reset
+
 void fn_801DBCE0(void *arg0, f32 farg0, f32 farg1) {
     M2C_UNK fn_80096C94(s32);
     M2C_UNK fn_80095D1C(s32);
