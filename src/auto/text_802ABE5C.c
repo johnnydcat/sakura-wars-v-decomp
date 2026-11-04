@@ -163,6 +163,17 @@ static inline s32 GetPriority(void *obj) {
     return ClampIndex(M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50));
 }
 
+static inline ListNode *FindByPriority(ListNode *end, s32 prio) {
+    ListNode *it;
+
+    for (it = end->next; it != end; it = it->next) {
+        if (prio < GetPriority((u8 *) it - 0xF0)) {
+            break;
+        }
+    }
+    return it;
+}
+
 static inline s32 IsValidArchiveHeader(ArchiveHeader *header) {
     if (header->signature != 0x52574152) {
         return 0;
@@ -931,8 +942,6 @@ void fn_802ADDA0(void *arg0) {
     M2C_UNK fn_802939F0();
     f32 fn_80293C10();
     M2C_UNK fn_80296630(void *, f32, f32);
-    void *p;
-    s32 off;
     void *q;
     s32 i;
     s32 j;
@@ -941,14 +950,13 @@ void fn_802ADDA0(void *arg0) {
     f32 a;
     f32 b;
 
-    volume = lbl_80575180 * M2C_FIELD(arg0, f32 *, 0xE8);
+    volume = lbl_80575180;
+    volume *= M2C_FIELD(arg0, f32 *, 0xE8);
     fn_802939F0();
-    volume = volume * fn_80293C10();
-    p = arg0;
-    off = 0;
+    volume *= fn_80293C10();
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
-        q = (char *) arg0 + off;
-        scaled = volume * M2C_FIELD(p, f32 *, 0x2C);
+        q = (char *) arg0 + i * 4;
+        scaled = volume * M2C_FIELD((char *) arg0 + i * 0x18, f32 *, 0x2C);
         a = scaled * M2C_FIELD(arg0, f32 *, 0xF0);
         b = scaled * M2C_FIELD(arg0, f32 *, 0xEC);
         for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
@@ -957,8 +965,6 @@ void fn_802ADDA0(void *arg0) {
             }
             q = (void *) ((char *) q + 0x10);
         }
-        p = (void *) ((char *) p + 0x18);
-        off += 4;
     }
 }
 
