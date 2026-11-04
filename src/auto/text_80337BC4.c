@@ -2707,7 +2707,6 @@ void *OSAllocFromMEM1ArenaLo(u32 size, u32 align) {
 
 void __OSStopAudioSystem(void) {
     s32 OSGetTick(void);
-    u32 mbox;
     u16 reg;
     s32 tick;
 
@@ -2726,9 +2725,8 @@ void __OSStopAudioSystem(void) {
     }
     *(volatile u16 *) 0xCC00500A = 0x8AC;
     *(volatile u16 *) 0xCC005000 = 0;
-    do {
-        mbox = (*(volatile u16 *) 0xCC005004 << 16) | *(volatile u16 *) 0xCC005006;
-    } while (mbox & 0x80000000);
+    while (((*(volatile u16 *) 0xCC005004 << 16) | *(volatile u16 *) 0xCC005006) & 0x80000000) {
+    }
     tick = OSGetTick();
     while ((s32) (OSGetTick() - tick) < 0x2C) {
     }
