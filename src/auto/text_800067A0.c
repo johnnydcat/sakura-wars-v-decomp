@@ -240,6 +240,21 @@ s32 fn_800081D0(void) {
     return result;
 }
 
+s32 fn_800084E8(void) {
+    s32 fn_80007FC0();
+    s32 fn_80008168(void);
+    s32 a = fn_80007FC0() / 100;
+    s32 b = fn_80007FC0() % 100;
+
+    if (fn_80008168() != 0) {
+        return 3;
+    }
+    if (a == 1 && b == 1) {
+        return 1;
+    }
+    return 2;
+}
+
 void fn_80008580(void) {
     M2C_UNK fn_800A6BDC(s32, s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -301,6 +316,19 @@ void fn_800086F8(void) {
         fn_8000868C(var_r31, -1);
         var_r31 += 1;
     } while (var_r31 <= 6);
+}
+
+void fn_80008738(void) {
+    s32 fn_800078F0(s32);
+    s32 fn_800085EC(s32);
+    M2C_UNK fn_8000868C(s32, M2C_UNK);
+    s32 temp;
+    s32 i;
+
+    for (i = 2; i <= 6; i++) {
+        temp = fn_800085EC(i);
+        fn_8000868C(i, fn_800078F0(i) > temp ? fn_800078F0(i) : fn_800085EC(i));
+    }
 }
 
 s32 fn_80009128(const IdPair *arg0, s32 arg1) {
