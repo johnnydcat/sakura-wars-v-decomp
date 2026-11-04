@@ -1688,6 +1688,22 @@ s32 fn_80379958(void *arg0) {
     return (temp_r3 >> 7U) & 1;
 }
 
+void fn_80379AF8(void *arg0) {
+    extern u8 lbl_80439408[16];
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80439408;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0x800;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+}
+
 void fn_80379B44(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
@@ -1726,6 +1742,18 @@ void fn_80379B90(s32 arg0) {
     extern s32 lbl_80510670[];
 
     M2C_FIELD(lbl_80510670, s32 *, 4) = arg0;
+}
+
+void fn_80379BA0(void) {
+    extern s32 lbl_80510670[4];
+    void (*func)(void);
+
+    if (lbl_80510670[0] & 0x10) {
+        func = (void (*)(void)) lbl_80510670[1];
+        if (func != NULL) {
+            func();
+        }
+    }
 }
 
 s32 fn_8037A088(void *arg0) {
