@@ -3519,7 +3519,7 @@ s32 fn_803A42A4(u16 *arg0, void *arg1) {
 }
 
 s32 fn_803A42F4(void *arg0, void *arg1) {
-    f32 sp8[6];
+    f32 sp8[4];
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
