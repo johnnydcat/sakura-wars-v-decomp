@@ -310,6 +310,27 @@ void fn_8015DCB0(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_8015DCDC(void *arg0) {
+    s32 zero;
+    u32 i;
+
+    zero = 0;
+    if (M2C_FIELD(arg0, DelObj8015 ***, 0x1A4) != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x1C4); i++) {
+            if (M2C_FIELD(arg0, DelObj8015 ***, 0x1A4)[i] != NULL) {
+                delete M2C_FIELD(arg0, DelObj8015 ***, 0x1A4)[i];
+                M2C_FIELD(arg0, s32 **, 0x1A4)[i] = zero;
+            }
+        }
+        if (M2C_FIELD(arg0, void **, 0x1A4) != NULL) {
+            fn_8000D82C(M2C_FIELD(arg0, void **, 0x1A4));
+            M2C_FIELD(arg0, void **, 0x1A4) = NULL;
+        }
+    }
+}
+#pragma cplusplus off
+
 #pragma dont_inline off
 
 void fn_8015E364(void) {
