@@ -1204,6 +1204,32 @@ extern "C" s32 fn_8016EB3C(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
+extern "C" s32 fn_8016EBF0(void *arg0, void *arg1) {
+    extern const u8 lbl_803C0D70[];
+    u32 raw;
+    void *mem;
+
+    if (M2C_FIELD(arg1, u32 *, 0) == 0x55435552) {
+        mem = fn_8001BB14(0x3C);
+        if (mem != NULL) {
+            raw = M2C_FIELD(arg1, u32 *, 8);
+            mem = fn_8001E1F0(mem, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)));
+        }
+        M2C_FIELD(arg0, DelObj4 **, 0x74) = (DelObj4 *)mem;
+        if (mem != NULL) {
+            return 1;
+        }
+    }
+    fn_8000ED4C((const char *)lbl_803C0D70 + 0x313);
+    if (M2C_FIELD(arg0, DelObj4 **, 0x74) != 0) {
+        delete M2C_FIELD(arg0, DelObj4 **, 0x74);
+        M2C_FIELD(arg0, DelObj4 **, 0x74) = 0;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" s32 fn_8016ECBC(void *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
     u32 raw;
