@@ -64,6 +64,20 @@ void *fn_8015FBE0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8015FC38(void *arg0) {
+    DelObj *owned;
+
+    fn_8000ECA8(lbl_803C0628 + 0x28);
+    owned = M2C_FIELD(arg0, DelObj **, 0x194);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x194) = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+}
+#pragma cplusplus reset
+
 void fn_801610A8(void *arg0) {
     extern void *lbl_8056FFBC;
     s32 var_r3;
