@@ -48,6 +48,24 @@ void fn_802B02E0(void **arg0) {
     }
 }
 
+void fn_802B0320(void *arg0, void *arg1) {
+    WsdReader *self = arg0;
+    WsdHeader *header = arg1;
+
+    self->unk0 = NULL;
+    self->unk4 = NULL;
+    self->unk8 = NULL;
+    if (IsValidWsdHeader(header)) {
+        self->unk0 = header;
+        if (header->unk10 != 0) {
+            self->unk4 = (void *) (header->unk10 + (u32) header);
+        }
+        if (self->unk0->unk18 != 0) {
+            self->unk8 = (void *) (self->unk0->unk18 + (u32) self->unk0);
+        }
+    }
+}
+
 void *fn_802B06F0(void *arg0) {
     M2C_UNK fn_80298840();
     M2C_UNK fn_8029CF10(void *, void *, void *);
