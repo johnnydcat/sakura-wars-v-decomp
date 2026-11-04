@@ -82,6 +82,19 @@ void fn_8009625C(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     }
 }
 
+s32 fn_80096314(void *arg0, s32 arg1) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x34);
+    while (p != NULL) {
+        if (M2C_FIELD(p, s32 *, 8) == arg1) {
+            return M2C_FIELD(p, s32 *, 0);
+        }
+        p = M2C_FIELD(p, void **, 0xC);
+    }
+    return 0;
+}
+
 void fn_8009690C(s32 arg0) {
     extern s32 lbl_8056FE28;
     lbl_8056FE28 = arg0;
