@@ -115,29 +115,20 @@ void *fn_800067E4(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_8000688C(void *arg0, s32 arg1) {
-    typedef void (*DtorFn)(void *, s32);
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80022964();
+extern "C" M2C_UNK fn_80023B9C();
+extern "C" M2C_UNK fn_8001B9E0();
+extern "C" void *fn_8000688C(void *arg0, s32 arg1) {
     extern u8 lbl_803DC9E0[];
-    M2C_UNK fn_80022964();
-    M2C_UNK fn_80023B9C();
-    M2C_UNK fn_8001BA44();
-    M2C_UNK fn_8001B9E0();
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    void *obj;
 
     if (arg0 != NULL) {
-        obj = M2C_FIELD(arg0, void **, 0x38);
+        DelObj4 *obj = M2C_FIELD(arg0, DelObj4 **, 0x38);
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DC9E0;
-        if (obj != NULL) {
-            (*(DtorFn *) (*(char **) ((char *) obj + 4) + 8))(obj, 1);
-        }
+        delete obj;
         M2C_FIELD(arg0, void **, 0x38) = NULL;
         fn_80022964();
-        obj = M2C_FIELD(arg0, void **, 0x34);
-        if (obj != NULL) {
-            (*(DtorFn *) (*(char **) ((char *) obj + 4) + 8))(obj, 1);
-        }
+        delete M2C_FIELD(arg0, DelObj4 **, 0x34);
         M2C_FIELD(arg0, void **, 0x34) = NULL;
         fn_80023B9C();
         fn_8001BA44();
@@ -149,7 +140,7 @@ void *fn_8000688C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma cplusplus reset
 void fn_80006958(void *arg0) {
     M2C_UNK fn_80021F2C(s32);
     fn_80021F2C(M2C_FIELD(arg0, s32 *, 0x38));
