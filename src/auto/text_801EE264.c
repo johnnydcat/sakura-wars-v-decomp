@@ -641,7 +641,7 @@ void fn_801F5408(void *arg0, s32 arg1) {
         fn_801F5304(arg0, angle);
     }
 }
-#pragma dont_inline reset
+#pragma dont_inline on
 void fn_801F54A4(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_803A1010(s32, s32, s32);
     M2C_UNK fn_803A1240(f32 *, f32 *, s32);
@@ -656,7 +656,7 @@ void fn_801F54A4(s32 arg0, s32 arg1, s32 arg2) {
     fn_803A1100(v, v);
     angle = fn_801F0FB4(v);
     if (arg2 != 0) {
-        angle = angle + fn_8039E1C8(0xE38) - 0x71C;
+        angle = (fn_8039E1C8(0xE38) - 0x71C) + angle;
     }
     fn_801F5304((void *) arg0, angle);
 }
