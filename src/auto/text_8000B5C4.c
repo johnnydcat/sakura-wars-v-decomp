@@ -299,6 +299,36 @@ s32 fn_8000C1C8(void) {
     return 0;
 }
 
+s32 fn_8000C21C(void) {
+    s32 fn_8000C10C(void);
+    extern s32 lbl_8056FC30;
+    s32 temp_r0;
+
+    if (fn_8000C10C() != 0) {
+        return 0;
+    }
+    temp_r0 = M2C_FIELD((void *) lbl_8056FC30, s32 *, 0x78);
+    if (temp_r0 == 0 || temp_r0 == 3) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 fn_8000C270(void) {
+    s32 fn_8000C10C(void);
+    extern s32 lbl_8056FC30;
+    u32 temp_r0;
+
+    if (fn_8000C10C() != 0) {
+        return 0;
+    }
+    temp_r0 = M2C_FIELD((void *) lbl_8056FC30, u32 *, 0x78);
+    if (temp_r0 <= 1 || temp_r0 == 3) {
+        return 1;
+    }
+    return 0;
+}
+
 s32 fn_8000C2C4(void) {
     s32 fn_8000C10C(void);
     extern s32 lbl_8056FC30;
