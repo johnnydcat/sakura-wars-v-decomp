@@ -438,15 +438,6 @@ void *fn_802A8D90(void *arg0, s32 arg1) {
     return arg0;
 }
 
-static inline void set_vtables_802A8CA0(void *arg0) {
-    extern void *lbl_80415E00[];
-
-    M2C_FIELD(arg0, void ***, 0) = lbl_80415E00;
-    M2C_FIELD(arg0, s32 *, 0xB4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
-    M2C_FIELD(arg0, void ***, 0xBC) = lbl_80415E00 + 9;
-}
-
 void *fn_802A8DF0(void *arg0, s32 arg1) {
     M2C_UNK fn_802ABEA0(void *, s32);
     M2C_UNK fn_8000D810(void *);
