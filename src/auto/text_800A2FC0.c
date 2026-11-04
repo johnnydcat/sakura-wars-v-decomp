@@ -2291,32 +2291,36 @@ void fn_800B3584(void *, s32);
 void fn_800B1AF8(void *arg0) {
     switch (M2C_FIELD(arg0, u32 *, 0x38)) {
     case 0:
-        break;
+        goto done;
     case 1:
-        fn_800B3584(arg0, 1);
-        break;
+        goto one;
     case 2:
         fn_800B1B50(arg0);
-        break;
+        return;
     case 3:
         fn_800B24E8(arg0);
-        break;
+        return;
     case 4:
         fn_800B2EC4(arg0);
-        break;
+        return;
     case 5:
         fn_800B329C(arg0);
-        break;
+        return;
     case 6:
         fn_800B3514();
-        break;
+        return;
     case 7:
         fn_800B3518();
-        break;
+        return;
     case 8:
         fn_800B351C();
-        break;
+        return;
     }
+    return;
+done:
+    return;
+one:
+    fn_800B3584(arg0, 1);
 }
 
 void fn_800B3514(void) {
@@ -7682,7 +7686,6 @@ void *fn_800DCA10(void *arg0, s32 arg1) {
     extern const f32 lbl_8057211C;
     void *temp_r3;
     void *var_r5;
-    u32 flags;
 
     fn_800177E8(arg0, arg1);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803ED8C0;
@@ -7694,14 +7697,13 @@ void *fn_800DCA10(void *arg0, s32 arg1) {
         var_r5 = fn_8001480C(temp_r3, 0);
     }
     M2C_FIELD(arg0, void **, 0x3C) = var_r5;
-    flags = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(var_r5, f32 *, 0x30) = lbl_80572118;
     M2C_FIELD(var_r5, f32 *, 0x34) = lbl_8057211C;
-    flags |= 0x80000000;
-    M2C_FIELD(arg0, u32 *, 4) = flags;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
     return arg0;
 }
 
