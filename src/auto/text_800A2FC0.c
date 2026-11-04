@@ -900,9 +900,9 @@ void fn_800AB390(void *arg0) {
     M2C_UNK fn_800B9C4C();
     M2C_UNK fn_800BB240();
     M2C_UNK fn_800BBD30(s32);
-    s32 i;
-    s32 j;
     u8 *e;
+    s32 j;
+    s32 i;
 
     fn_800B9C4C(M2C_FIELD(arg0, s32 *, 0x34));
     e = M2C_FIELD(arg0, u8 **, 0x40) + M2C_FIELD(arg0, s32 *, 0x58) * 0x1C;
