@@ -44,6 +44,8 @@ struct ListTask {
 };
 
 extern "C" M2C_UNK fn_801A47CC(s32);
+extern "C" s32 fn_801699B4(s32);
+extern "C" M2C_UNK fn_801B2C3C(s32, s32, s32);
 
 extern "C" s32 fn_801C113C(void *);
 extern "C" M2C_UNK fn_8018DC50(void *);
@@ -1049,6 +1051,19 @@ void *fn_800F1EBC(void *arg0) {
     *(void **)((char *)arg0 + 0x10) = lbl_803F83B0;
     *(void **)((char *)arg0 + 0x34) = lbl_803F83B0 + 0x38;
     return arg0;
+}
+
+s32 fn_800F1F00(s32 arg0, s32 arg1) {
+    s32 fn_801A7E28(s32, s32);
+    s32 temp_r0;
+
+    if (M2C_FIELD(arg0, s32 *, 0x94) == 0x73) {
+        temp_r0 = M2C_FIELD(arg1, s32 *, 0x94);
+        if (temp_r0 >= 0x4E3B && temp_r0 <= 0x4E3E) {
+            return 0;
+        }
+    }
+    return fn_801A7E28(arg0, arg1);
 }
 
 #pragma dont_inline on
@@ -2724,10 +2739,13 @@ void fn_800FB8F8(void *arg0) {
     extern f32 lbl_80572480;
     extern f32 lbl_80572484;
     extern f32 lbl_80572488;
-    f32 a = lbl_80572480;
-    f32 b = lbl_80572484;
-    f32 c = lbl_80572488;
+    f32 c;
+    f32 b;
+    f32 a;
 
+    a = lbl_80572480;
+    b = lbl_80572484;
+    c = lbl_80572488;
     M2C_FIELD(arg0, f32 *, 0x4D0) = a;
     M2C_FIELD(arg0, f32 *, 0x4D4) = b;
     M2C_FIELD(arg0, f32 *, 0x4D8) = c;
@@ -14217,27 +14235,24 @@ extern "C" void fn_80147734(void *arg0) {
     ListTask *task;
     ListTask *next;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x10000000) {
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x10000000)) {
     } else {
-        return;
-    }
-    task = M2C_FIELD(arg0, ListTask **, 0x2C);
-    while (task != NULL) {
-        task->v06();
-        task = M2C_FIELD(arg0, ListTask **, 0x2C);
-        if (!(M2C_FIELD(task, u32 *, 4) & 0x08000000)) {
-            break;
+        while ((task = M2C_FIELD(arg0, ListTask **, 0x2C)) != NULL) {
+            task->v06();
+            task = M2C_FIELD(arg0, ListTask **, 0x2C);
+            if (!(M2C_FIELD(task, u32 *, 4) & 0x08000000)) {
+                break;
+            }
+            next = M2C_FIELD(task, ListTask **, 0x28);
+            if (task != NULL) {
+                delete task;
+                M2C_FIELD(arg0, void **, 0x2C) = NULL;
+            }
+            M2C_FIELD(arg0, ListTask **, 0x2C) = next;
         }
-        next = M2C_FIELD(task, ListTask **, 0x28);
-        if (task != NULL) {
-            delete task;
-            M2C_FIELD(arg0, void **, 0x2C) = NULL;
+        if (task == NULL) {
+            M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
         }
-        M2C_FIELD(arg0, ListTask **, 0x2C) = next;
-        task = M2C_FIELD(arg0, ListTask **, 0x2C);
-    }
-    if (task == NULL) {
-        M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
     }
 }
 #pragma cplusplus reset
