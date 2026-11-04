@@ -3295,6 +3295,20 @@ void fn_80358F40(M2C_UNK arg0) {
     fn_803582C0(arg0, 0x205, 0x1D);
 }
 
+u32 fn_80358F50(void) {
+    s32 fn_803585B0(s32 *, M2C_UNK);
+    u32 sp8;
+
+    if (fn_803585B0((s32 *) &sp8, 0x1E) == 0) {
+        sp8 = 2;
+    } else if (sp8 < 1) {
+        sp8 = 1;
+    } else if (sp8 > 5) {
+        sp8 = 5;
+    }
+    return sp8;
+}
+
 u8 fn_80358FC0(void) {
     s32 fn_803583F0(u8 *, M2C_UNK);
     u8 sp8;
