@@ -6867,6 +6867,17 @@ s32 fn_8002C464(void) {
     return 0x160;
 }
 
+M2C_UNK fn_8002C5A8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern u8 lbl_803E5620[];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, u8 **, 4) = lbl_803E5620;
+    (*(void (**)(void *)) (M2C_FIELD(arg0, u8 **, 4) + 0x3C))(arg0);
+    M2C_FIELD(arg0, s32 *, 0x14) |= 0x40;
+    return (M2C_UNK) arg0;
+}
+
 void *fn_8002C604(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
@@ -6946,6 +6957,28 @@ void *fn_8002C768(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     }
     return arg0;
 }
+
+void *fn_8002C7FC(void *arg0, s32 arg1) {
+    M2C_UNK fn_80022370(s32, s32, s32, s32);
+    M2C_UNK fn_80022A28(void *, s32);
+    void fn_8001BB1C();
+    extern u8 lbl_803E5660[];
+    s32 n;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 4) = lbl_803E5660;
+        n = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x4C);
+        if (n >= 0 && M2C_FIELD(arg0, s32 *, 0x34) == 0) {
+            fn_80022370(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x64), M2C_FIELD(arg0, s32 *, 0x30), n, M2C_FIELD(arg0, s32 *, 0x38));
+        }
+        fn_80022A28(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
+}
+
 #pragma pop
 
 void fn_8002C894(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
@@ -16525,6 +16558,29 @@ extern "C" void fn_800696C4(void *arg0) {
         fn_8036EBB0(target, (s32) (182.04445f * fn_800B4758(&val)));
     }
 }
+
+void fn_80069C8C(void *arg0) {
+    extern u8 lbl_803E7560[];
+
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E7560;
+    M2C_FIELD(arg0, s32 *, 0) = 0x53564447;
+    M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x14) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x20) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x2C) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x28) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x24) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x30) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x38) = 20.0f;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0xFF0000FF;
+}
+
 #pragma cplusplus reset
 #pragma pop
 
