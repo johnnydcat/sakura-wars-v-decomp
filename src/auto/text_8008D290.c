@@ -1,6 +1,15 @@
 /* Functions from 0x8008D290 to 0x8008E15C, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ActorVt {
+    u8 pad0[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+};
+#pragma cplusplus reset
+
 void *fn_8008D290(void *arg0, void *arg1) {
     M2C_UNK fn_80093C3C(void *, void *, M2C_UNK);
     M2C_UNK fn_803AD26C(void *, M2C_UNK *);
