@@ -1,6 +1,13 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void setSwappedTag(void *e, s32 tag) {
+    u32 value = __lwbrx(&tag, 0);
+
+    M2C_FIELD(e, s32 *, 0xA4) |= 0x10;
+    M2C_FIELD(e, u32 *, 0xC8) = value;
+}
+
 #pragma function_align 4
 
 static inline BOOL isUnset(s32 arg0) {
@@ -161,6 +168,34 @@ s32 fn_8014B4FC(struct VObjB4FC *arg0, s32 arg1) {
     }
     return (s32) arg0;
 }
+
+void fn_8014B5B4(void *arg0) {
+    M2C_UNK fn_801647BC(void *);
+    extern void *lbl_8056FFC8;
+    extern const f32 lbl_80572F28;
+    extern const f32 lbl_80572F2C;
+    f32 step;
+    s32 i;
+    u32 masked;
+
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x40000000) && !(M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
+        if (M2C_FIELD(arg0, f32 *, 0x18C) >= lbl_80572F28) {
+            masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
+            step = masked == 0x0ED00000 ? lbl_80572F28 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+            M2C_FIELD(arg0, f32 *, 0x18C) -= step;
+            if (M2C_FIELD(arg0, f32 *, 0x18C) <= lbl_80572F28) {
+                M2C_FIELD(arg0, f32 *, 0x18C) = lbl_80572F2C;
+                M2C_FIELD(arg0, u32 *, 0x188) &= ~1;
+            }
+        }
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+            if (M2C_FIELD(arg0, void ***, 0x60)[i] != NULL) {
+                fn_801647BC(M2C_FIELD(arg0, void ***, 0x60)[i]);
+            }
+        }
+    }
+}
+
 #pragma auto_inline reset
 
 #pragma dont_inline on
@@ -600,6 +635,47 @@ s32 fn_8014E7C0(void *arg0) {
         return 0xA;
     default:
         return 0x10;
+    }
+}
+
+M2C_UNK fn_8014E918(void *arg0) {
+    s32 fn_800A6BDC(s32, s32, void *);
+    M2C_UNK fn_8037D0E8(void *, s32);
+    struct {
+        s32 value;
+        void *ref;
+        s32 pad[2];
+        s32 unk10;
+    } a, b;
+    void *ref;
+    void *ref2;
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 4) {
+        a.value = M2C_FIELD(arg0, s32 *, 0x1EC);
+        a.ref = NULL;
+        a.unk10 = 0;
+        fn_800A6BDC(2, 6, &a);
+        if (&a.ref != NULL) {
+            ref = a.ref;
+            if (ref != NULL) {
+                if (--M2C_FIELD(ref, s32 *, 8) == 0) {
+                    fn_8037D0E8(ref, 0);
+                }
+            }
+        }
+        b.value = M2C_FIELD(arg0, s32 *, 0x1F0);
+        b.ref = NULL;
+        b.unk10 = 0;
+        fn_800A6BDC(2, 7, &b);
+        if (&b.ref != NULL) {
+            ref2 = b.ref;
+            if (ref2 != NULL) {
+                if (--M2C_FIELD(ref2, s32 *, 8) == 0) {
+                    fn_8037D0E8(ref2, 0);
+                }
+            }
+        }
+        M2C_FIELD(arg0, s32 *, 4) &= ~4;
     }
 }
 
