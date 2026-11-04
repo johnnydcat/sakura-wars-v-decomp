@@ -5838,6 +5838,18 @@ s32 fn_800EC5D0(s32 arg0) {
     }
 }
 
+void fn_800EC5FC(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800EC560();
+    M2C_UNK fn_800ED510(s32, M2C_UNK, const void *, s32, s32);
+    const void *temp_r31;
+    s32 temp_r30;
+
+    temp_r31 = fn_800EC4A4(arg1);
+    temp_r30 = fn_800EC4D8(arg1);
+    fn_800ED510(arg0, fn_800EC560(arg1), temp_r31, temp_r30, arg2);
+}
+#pragma use_lmw_stmw reset
+
 void fn_800EC6D4(s32 arg0, s32 arg1) {
     M2C_UNK fn_800EC560();
     M2C_UNK fn_800EC504(s32, s32, s32, void *);
