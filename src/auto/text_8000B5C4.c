@@ -14413,6 +14413,7 @@ void fn_80068678(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, void **, 0x13C) = var_r3;
 }
 
+#pragma use_lmw_stmw on
 void fn_80068738(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_80067E34();
     M2C_UNK fn_80067C34(void *, void *);
@@ -14440,7 +14441,6 @@ void fn_80068738(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 #pragma use_lmw_stmw reset
-#pragma pop
 
 #pragma pop
 void fn_800687F4(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
