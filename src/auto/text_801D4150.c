@@ -165,6 +165,24 @@ void fn_801D67D0(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(temp_r3_2, f32 *, 0xFC) = farg1;
 }
 
+f32 fn_801D6AFC(Obj801D4150 *arg0) {
+    f32 fn_801D6A84(Obj801D4150 *);
+    extern const f32 lbl_80573B2C;
+    extern const f32 lbl_80573B90;
+    extern const f32 lbl_80573B94;
+    f32 val;
+    f32 lo;
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x200) {
+        val = lbl_80573B2C;
+    } else {
+        val = fn_801D6A84(arg0);
+        lo = arg0->unkBC;
+        val = (val - lo) / (arg0->unkC0 - lo);
+    }
+    return (s32) (lbl_80573B90 - lbl_80573B94 * val);
+}
+
 void fn_801D6B84(s32 arg0, s32 arg1) {
     M2C_UNK fn_801D6B94(s32, s32);
     fn_801D6B94(arg1, arg0);
