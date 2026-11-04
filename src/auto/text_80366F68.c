@@ -3238,15 +3238,11 @@ void fn_80382D68(s32 arg0, s32 arg1) {
 }
 
 void fn_80382DC0(s32 arg0, s32 arg1) {
-    extern u8 lbl_8056B730[16];
-    s32 temp_r4;
-    s32 temp_r6;
+    extern s32 lbl_8056B730[4];
 
-    temp_r6 = (arg0 + 0x3F) & 0xFFFFFFC0;
-    temp_r4 = (arg0 + arg1) & 0xFFFFFFC0;
-    M2C_FIELD(lbl_8056B730, s32 *, 0) = temp_r6;
-    M2C_FIELD(lbl_8056B730, s32 *, 4) = temp_r4;
-    M2C_FIELD(lbl_8056B730, s32 *, 8) = temp_r4 - temp_r6;
+    lbl_8056B730[0] = (arg0 + 0x3F) & 0xFFFFFFC0;
+    lbl_8056B730[1] = (arg0 + arg1) & 0xFFFFFFC0;
+    lbl_8056B730[2] = lbl_8056B730[1] - lbl_8056B730[0];
 }
 
 void fn_80382E20(void *arg0) {
