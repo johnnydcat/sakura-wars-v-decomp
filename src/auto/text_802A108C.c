@@ -556,6 +556,24 @@ void fn_802A6AB0(void **arg0, void *arg1) {
     M2C_FIELD(*arg0, void ***, 8) = arg0;
 }
 
+void fn_802A6B00(void **arg0) {
+    void *temp;
+
+    temp = *arg0;
+    if (temp != NULL) {
+        if (M2C_FIELD(temp, void **, 8) == arg0) {
+            M2C_FIELD(temp, void **, 8) = NULL;
+        }
+        temp = *arg0;
+        if (M2C_FIELD(temp, void **, 0xC) == arg0) {
+            M2C_FIELD(temp, void **, 0xC) = NULL;
+        }
+    }
+    if (*arg0 != NULL) {
+        *arg0 = NULL;
+    }
+}
+
 void *fn_802A6B50(void *arg0) {
     extern u8 lbl_80415DA8[];
     M2C_UNK fn_8029C4B0(void *);
