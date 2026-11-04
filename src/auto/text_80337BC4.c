@@ -3776,6 +3776,17 @@ void fn_8035DAD0(s32 arg0) {
     lbl_80570960 = arg0;
 }
 
+void fn_8035DAE0(void *arg0, s16 arg1) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+
+    level = OSDisableInterrupts();
+    M2C_FIELD(arg0, s16 *, 0xFE) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x1C) |= 0x800000;
+    OSRestoreInterrupts(level);
+}
+
 s32 fn_8035DB30(void) {
     extern s32 lbl_80570954;
     return lbl_80570954;
