@@ -7587,6 +7587,17 @@ void fn_80253188(void *arg0, s32 arg1) {
     fn_8027E418(M2C_FIELD(arg0, s32 *, 0x58), 5, arg1);
 }
 
+s32 fn_80253198(void *arg0) {
+    M2C_UNK fn_8024E658(s32, ...);
+    extern const char lbl_803D0998[1720];
+
+    if ((arg0 == NULL ? 0 : M2C_FIELD(arg0, s32 *, 0)) != 1) {
+        fn_8024E658((s32) (lbl_803D0998 + 0x5A));
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x58);
+}
+
 void fn_802532D8(void *arg0, M2C_UNK arg1, s32 arg2) {
     M2C_UNK fn_8027E418(s32, M2C_UNK, s32);
     s32 var_r3;
