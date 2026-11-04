@@ -54,8 +54,8 @@ typedef struct HookState {
         s32 (*fn)(s32);
         s32 arg;
         s32 unk8;
-    } slots[3][6];
-    /* 0x200 */ u8 pad200[0x1A8];
+    } slots[8][6];
+    /* 0x368 */ u8 pad368[0x40];
     /* 0x3A8 */ s32 running[8];
     /* 0x3C8 */ s32 counts[8];
 } HookState;
