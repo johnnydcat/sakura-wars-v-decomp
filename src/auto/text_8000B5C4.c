@@ -2375,9 +2375,9 @@ s32 fn_80011F48(s32 arg0, s32 arg1) {
 }
 
 void fn_80011F5C(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80013F94(s32, s32, s32, s32, s32);
+    M2C_UNK fn_80013F94(s32, s32, s32, s32);
     extern s32 lbl_8056FCF0;
-    fn_80013F94(lbl_8056FCF0, arg0, arg1, arg2, arg0);
+    fn_80013F94(lbl_8056FCF0, arg0, arg1, arg2);
 }
 
 void fn_80011F78(s32 arg0) {
@@ -4251,13 +4251,15 @@ void fn_8001A298(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 fn_8001ED50(void *, u32);
 extern "C" M2C_UNK fn_8001A3EC(void *arg0, u32 arg1) {
-    DelObj4 *p;
+    VSlot4 *p;
 
-    if (M2C_FIELD(arg0, DelObj4 ***, 0xAC) != NULL && M2C_FIELD(arg0, DelObj4 ***, 0xAC)[arg1] != NULL) {
+    if (M2C_FIELD(arg0, VSlot4 ***, 0xAC) != NULL && M2C_FIELD(arg0, VSlot4 ***, 0xAC)[arg1] != NULL) {
         fn_8001ED50(M2C_FIELD(arg0, void **, 0x70), arg1);
-        p = M2C_FIELD(arg0, DelObj4 ***, 0xAC)[arg1];
-        delete p;
-        M2C_FIELD(arg0, DelObj4 ***, 0xAC)[arg1] = 0;
+        p = M2C_FIELD(arg0, VSlot4 ***, 0xAC)[arg1];
+        if (p != NULL) {
+            p->v00(1);
+        }
+        M2C_FIELD(arg0, VSlot4 ***, 0xAC)[arg1] = 0;
     }
 }
 #pragma cplusplus reset
