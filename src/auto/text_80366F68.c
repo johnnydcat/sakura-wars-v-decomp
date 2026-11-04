@@ -4763,3 +4763,7 @@ void fn_80386258(void) {
     fn_80316A50(1, 3, 1);
 }
 
+void fn_80386590(Color4f *arg0) {
+    *arg0 = lbl_8056D5E0;
+}
+
