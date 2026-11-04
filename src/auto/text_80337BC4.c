@@ -374,6 +374,24 @@ void fn_80348990(s32 arg0, s32 *arg1) {
     *arg1 = 1;
 }
 
+s32 fn_803489A0(char *arg0) {
+    char *strcpy(char *, const char *);
+    extern s32 s_libState_805706A8;
+    extern u8 s_homeDir_804EDC00[720];
+    s32 var_r0;
+
+    if (s_libState_805706A8 == 2) {
+        var_r0 = 1;
+    } else {
+        var_r0 = 0;
+    }
+    if (var_r0 == 0) {
+        return -0x80;
+    }
+    strcpy(arg0, (char *) s_homeDir_804EDC00);
+    return 0;
+}
+
 M2C_UNK fn_80348A00(s32 arg0, void *arg1) {
     s32 nandConvertErrorCode();
 
@@ -1480,6 +1498,11 @@ void fn_8035E93C(s32 arg0, void *arg1) {
     M2C_UNK fn_8035ED58(s32, f32, f32, f32, s32, s32);
 
     fn_8035ED58(arg0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8), 1, 0);
+}
+
+void fn_8035E954(s32 arg0, void *arg1) {
+    M2C_UNK fn_8035ECF4(s32, f32, f32, f32, s32, s32);
+    fn_8035ECF4(arg0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8), 0, 1);
 }
 
 s32 fn_8035EB38(s32 arg0) {
