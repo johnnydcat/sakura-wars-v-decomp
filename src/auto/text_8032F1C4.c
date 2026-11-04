@@ -3,6 +3,39 @@
 #include "stdarg.h"
 extern const f64 lbl_803D8518;
 
+#pragma cplusplus on
+struct VObj80331 {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void slot13();
+    virtual void slot14();
+    virtual void slot15();
+    virtual void slot16();
+    virtual u32 slot17();
+};
+#pragma cplusplus reset
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} Triple80425448;
+
+extern Triple80425448 lbl_80425448;
+extern u8 lbl_80425458[];
+extern u8 lbl_804254B0[];
+
 typedef struct ListNode {
     s32 prev;
     s32 next;
