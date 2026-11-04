@@ -2050,6 +2050,8 @@ void fn_8019C650(void *arg0) {
     fn_8035E06C(M2C_FIELD(temp_r31, s32 *, 0x120), -1, 0x400000);
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_8019C6E4(void) {
     void fn_8019B20C(void);
     M2C_UNK fn_80363074(s32);
@@ -2061,7 +2063,7 @@ void fn_8019C6E4(void) {
     }
     fn_80363074(lbl_805709A0);
 }
-
+#pragma pop
 void fn_8019C71C(void *arg0) {
     M2C_UNK fn_8001AAF0(s32);
     extern s32 lbl_8056FF70;
