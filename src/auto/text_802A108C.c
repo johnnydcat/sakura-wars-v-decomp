@@ -19,6 +19,22 @@ typedef struct FileView {
 
 void *fn_802AFB70(u8, s32, const FileHeader *);
 
+typedef struct RangeEntry {
+    u32 a;
+    u32 b;
+} RangeEntry;
+
+typedef struct RangeTable {
+    u32 count;
+    RangeEntry entries[1];
+} RangeTable;
+
+typedef struct RangeOwner {
+    u8 pad00[0x14];
+    RangeTable *table14;
+    RangeTable *table18;
+} RangeOwner;
+
 #pragma cplusplus on
 struct TaskObj {
     virtual void slot0();
