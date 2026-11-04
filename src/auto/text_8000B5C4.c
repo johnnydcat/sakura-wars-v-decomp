@@ -277,8 +277,10 @@ s32 fn_8000CE9C(void) {
 }
 
 void fn_8000D204(s32 arg0, s32 arg1) {
+    s32 temp_r5 = M2C_FIELD(arg0, s32 *, 4);
+
     M2C_FIELD(arg0, s32 *, 0x38) = 1;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s32 *, 4) | 0x80000000) & 0xDFFFFFFF);
+    M2C_FIELD(arg0, s32 *, 4) = (s32) ((temp_r5 | 0x80000000) & 0xDFFFFFFF);
     M2C_FIELD(arg0, s32 *, 0x44) = arg1;
 }
 
