@@ -735,9 +735,10 @@ M2C_UNK fn_801E67EC(void *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline on
 s32 fn_801E6820(s32 arg0) {
     s32 fn_801F4FE8(void *, s32);
-    SlotOwner *self = (SlotOwner *) arg0;
     s32 i;
+    SlotOwner *self;
 
+    self = (SlotOwner *) arg0;
     for (i = 0; i < 3; i++) {
         if ((self->unkA0[i] != 0) && (fn_801F4FE8(self->unkA0[i], 7) != 0)) {
             return (s32) self->unkA0[i];
@@ -982,13 +983,15 @@ s32 fn_801E7FD8(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_801E8040(s32 arg0, s32 arg1, s32 arg2) {
+    typedef struct { u8 pad[0x53C]; u32 flags[6]; } FlagOwner;
+    FlagOwner *self = (FlagOwner *) arg0;
     s32 idx;
 
     idx = arg1 / 100 - 1;
     if (arg2 != 0) {
-        M2C_FIELD(arg0 + idx * 4, s32 *, 0x53C) |= 1 << (arg1 % 100);
+        self->flags[idx] |= 1 << (arg1 % 100);
     } else {
-        M2C_FIELD(arg0 + idx * 4, s32 *, 0x53C) &= ~(1 << (arg1 % 100));
+        self->flags[idx] &= ~(1 << (arg1 % 100));
     }
 }
 
@@ -1164,6 +1167,37 @@ void fn_801EAC8C(void *arg0) {
         fn_801E9400(arg0, 0xE, 0);
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_801EB190(void *arg0) {
+    s32 fn_8001787C(s32);
+    s32 fn_801F06B8(s32, s32);
+    s32 fn_801F3EF4(s32, void *, s32, void *, s32);
+    u8 *child;
+    u8 *entry;
+    u8 *info;
+    s32 i;
+    s32 obj;
+
+    info = (u8 *) arg0 + 0x48C;
+    i = 0;
+    child = arg0;
+    entry = arg0;
+    do {
+        if (M2C_FIELD(child, s32 *, 0xA0) == 0 && M2C_FIELD(entry, s32 *, 0x48C) != -1) {
+            obj = fn_8001787C(0x118);
+            if (obj != 0) {
+                obj = fn_801F3EF4(obj, arg0, fn_801F06B8(M2C_FIELD(arg0, s32 *, 0xB4), i), info, i);
+            }
+            M2C_FIELD(child, s32 *, 0xA0) = obj;
+        }
+        i++;
+        entry += 0x24;
+        info += 0x24;
+        child += 4;
+    } while (i < 3);
+}
+#pragma use_lmw_stmw reset
 
 void fn_801EB34C(void *arg0) {
     M2C_UNK fn_801EC764(void *, s32, s32);
