@@ -38,6 +38,25 @@ void fn_802A1430(void *arg0) {
     M2C_FIELD(arg0, s8 *, 5) = 1;
 }
 
+void fn_802A1810(void *arg0, u8 arg1) {
+    s32 fn_802A7B20();
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    M2C_UNK fn_802AD570(s32, u8);
+    void *node;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    node = M2C_FIELD(arg0, void **, 0xC8);
+    while (node != NULL) {
+        if (M2C_FIELD(node, u8 *, 0x36) != 0 && arg1 != (u32) (M2C_FIELD(node, u8 *, 0x35) != 0)) {
+            M2C_FIELD(node, u8 *, 0x35) = arg1;
+            fn_802AD570(M2C_FIELD(node, s32 *, 0xD0), arg1);
+        }
+        node = M2C_FIELD(node, void **, 0xD4);
+    }
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
 s16 *fn_802A2100(struct { u8 pad[0xA4]; s16 unkA4[16]; } *arg0, s32 arg1) {
     if (arg1 < 0x10) {
         return &arg0->unkA4[arg1];
