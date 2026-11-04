@@ -667,7 +667,7 @@ void fn_80299CA0(void *arg0, s32 arg1, f32 arg2) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void fn_80299D30(VObj *arg0, s8 arg1) {
+extern "C" void fn_80299D30(VObj *arg0, s32 arg1) {
     fn_80298940(arg0->slot7(), arg1);
 }
 #pragma dont_inline reset
