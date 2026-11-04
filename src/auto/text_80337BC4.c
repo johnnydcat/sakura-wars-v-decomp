@@ -3306,14 +3306,14 @@ s32 fn_803590F0(s32 arg0) {
     return fn_80358690(arg0, 0x1F);
 }
 
-u8 fn_80359300(void) {
+s32 fn_80359300(void) {
     s32 fn_80359100(char *, char *, s32);
     s32 fn_8021C530(const char *, const char *);
     extern u8 lbl_804357C0[];
-    extern char lbl_8056FA90[];
+    extern char lbl_8056FA90[5];
     char buf[16];
-    u8 *p;
     u8 c;
+    u8 *p;
 
     p = lbl_804357C0;
     if (fn_80359100(lbl_8056FA90, buf, 3) != 0) {
