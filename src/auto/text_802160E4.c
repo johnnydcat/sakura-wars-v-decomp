@@ -3238,6 +3238,10 @@ void fn_80272E40(s32 arg0, s32 arg1) {
     fn_80270348(arg0, M2C_FIELD(arg0, s32 *, 0x1FEC), arg1);
 }
 
+void fn_80272E4C(s32 arg0, s32 *arg1, s32 *arg2) {
+    fn_802704A0(arg0, M2C_FIELD(arg0, s32 *, 0x1FEC), *arg1, *arg2);
+}
+
 void fn_80272E64(s32 arg0) {
     M2C_UNK fn_80272BE8();
     fn_80272BE8(arg0, 0xFF000501);
