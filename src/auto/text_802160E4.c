@@ -951,6 +951,22 @@ s32 fn_8021C4E4(s32 dst, s32 src, s32 n) {
     return dst;
 }
 
+char *strchr(const char *str, int chr) {
+    const u8 *p = (const u8 *) str - 1;
+    u32 c = chr & 0xFF;
+    u32 ch;
+
+    while ((ch = *++p) != 0) {
+        if (ch == c) {
+            return (char *) p;
+        }
+    }
+    if (c != 0) {
+        return NULL;
+    }
+    return (char *) p;
+}
+
 #pragma pop
 
 u8 *fn_8021C6BC(u8 *str, u8 *pat) {
@@ -8703,10 +8719,15 @@ s32 fn_8028567C(void *arg0, s32 *arg1) {
 }
 
 s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
+    s32 result;
+    s32 limit = 0x80000000;
+
     if (arg2 == 0) {
-        return ((u32)(arg0 ^ arg1) >> 31) - 1 + 0x80000000;
+        result = ((u32)(arg0 ^ arg1) >> 31) - 1 + limit;
+    } else {
+        result = (s64)arg0 * arg1 / arg2;
     }
-    return (s64)arg0 * arg1 / arg2;
+    return result;
 }
 
 void fn_8028678C(s32 arg0) {
