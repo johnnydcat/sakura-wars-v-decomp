@@ -20,6 +20,24 @@ static inline void VObject_destroy(VObject *obj) {
     obj->vtable->destroy(obj);
 }
 
+#pragma cplusplus on
+struct VChild {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void destroy();
+};
+#pragma cplusplus off
+
 void *fn_801FF218(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801FF2DC();
@@ -57,7 +75,7 @@ void fn_801FF2DC(void *arg0) {
 
 void fn_801FF2E8(VOwner *arg0) {
     if (arg0->child != NULL) {
-        arg0->child->vtable->destroy(arg0->child);
+        VObject_destroy(arg0->child);
         arg0->child = NULL;
     }
 }
