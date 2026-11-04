@@ -333,23 +333,22 @@ void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
     fn_8038B430(arg0, 0, arg1, arg2);
 }
 
-void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
-    f32 fn_80346AB0(f32 (*)[4]);
-    extern f32 lbl_80575908;
-    f32 one;
+void fn_8038B6B8(f32 *arg0, f32 *arg1) {
+    f32 fn_80346AB0(f32 *);
+    extern const f32 lbl_80575908;
+    const f32 one = lbl_80575908;
     f32 scale;
     s32 i;
 
-    one = lbl_80575908;
     for (i = 0; i < 2; i++) {
         scale = one / fn_80346AB0(arg1);
         if (i == 1) {
             scale = -scale;
         }
-        arg0[i][0] = scale * arg1[i][0];
-        arg0[i][1] = scale * arg1[i][1];
-        arg0[i][2] = scale * arg1[i][2];
-        arg0[i][3] = one;
+        arg0[i * 4 + 0] = scale * arg1[i * 4 + 0];
+        arg0[i * 4 + 1] = scale * arg1[i * 4 + 1];
+        arg0[i * 4 + 2] = scale * arg1[i * 4 + 2];
+        arg0[i * 4 + 3] = one;
     }
 }
 
@@ -1262,6 +1261,16 @@ f32 fn_8039CD60(void) {
     s32 *p = lbl_8056E500;
 
     return M2C_FIELD(p, f32 *, 0x38);
+}
+
+void fn_8039CD70(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    extern s32 lbl_8056E500[];
+    s32 *p = lbl_8056E500;
+
+    M2C_FIELD(p, f32 *, 0x44) = farg0;
+    M2C_FIELD(p, f32 *, 0x48) = farg1;
+    M2C_FIELD(p, f32 *, 0x4C) = farg2;
+    M2C_FIELD(p, f32 *, 0x50) = farg3;
 }
 
 void fn_8039CD8C(s32 arg0) {
