@@ -11268,6 +11268,12 @@ void *fn_8012E008(s32 arg0) {
     return temp_r3;
 }
 
+s32 fn_8012E454(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
+    fn_8037EDD0(arg1, arg0 + 0x4CC, 0x60);
+    return 0x60;
+}
+
 s32 fn_8012E640(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0x1C) + 0x4CC;
 }
@@ -14502,8 +14508,8 @@ extern "C" void fn_80147734(void *arg0) {
     ListTask *task;
     ListTask *next;
 
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x10000000)) {
-        task = 0;
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x10000000) == 0) {
+        return;
     } else {
         while ((task = M2C_FIELD(arg0, ListTask **, 0x2C)) != NULL) {
             task->v06();
