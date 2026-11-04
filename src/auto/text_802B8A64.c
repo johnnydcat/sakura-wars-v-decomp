@@ -1100,8 +1100,10 @@ void fn_803044A0(s32 arg0, s32 arg1, s32 arg2) {
     s32 OSGetTick(void);
     extern volatile u32 lbl_805704A0;
     extern u8 __ErrorInfo[];
-    s32 level;
     u8 *info;
+    s32 level;
+    s32 tick;
+    s32 index;
 
     level = OSDisableInterrupts();
     if (lbl_805704A0 >= 5) {
@@ -1111,7 +1113,10 @@ void fn_803044A0(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = arg0;
     M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = arg1;
     M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = arg2;
-    M2C_FIELD(info + lbl_805704A0++ * 0x14, s32 *, 0x2C) = OSGetTick();
+    tick = OSGetTick();
+    index = lbl_805704A0;
+    lbl_805704A0 = lbl_805704A0 + 1;
+    M2C_FIELD(info + index * 0x14, s32 *, 0x2C) = tick;
     OSRestoreInterrupts(level);
 }
 
@@ -1402,6 +1407,14 @@ void fn_80312FB0(void) {
     PPCMtwpar(0x0C008000);
 }
 
+void fn_803133F0(void) {
+    extern void *__GXData;
+
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(__GXData, u32 *, 0x22C);
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
+}
+
 void fn_80313420(u32 arg0, u8 arg1) {
     extern volatile u16 *__peReg;
     __peReg[3] = (u16)(((arg0 << 8) & 0xFFFFFF00) | arg1);
@@ -1419,6 +1432,21 @@ void fn_80313430(u32 arg0) {
 void fn_80313450(s32 arg0) {
     extern volatile u16 *__peReg;
     ((struct { u16 r0; u16 a : 11; u16 b : 1; u16 c : 4; } *)__peReg)->b = arg0;
+}
+
+void fn_80313470(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+    extern volatile u16 *__peReg;
+    u32 reg;
+
+    reg = __peReg[1];
+    reg = __rlwimi(reg, (arg0 == 1 || arg0 == 3) ? 1 : 0, 0, 31, 31);
+    reg = __rlwimi(reg, arg0 == 3, 11, 20, 20);
+    reg = __rlwimi(reg, arg0 == 2, 1, 30, 30);
+    reg = __rlwimi(reg, arg3, 12, 16, 19);
+    reg = __rlwimi(reg, arg1, 8, 21, 23);
+    reg = __rlwimi(reg, arg2, 5, 24, 26);
+    reg = __rlwimi(reg, 0x41, 24, 0, 7);
+    __peReg[1] = reg;
 }
 
 void fn_803134D0(s32 arg0) {
