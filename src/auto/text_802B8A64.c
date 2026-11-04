@@ -2765,6 +2765,20 @@ void fn_80316A20(s32 arg0) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+void fn_80316A50(s32 arg0, s32 arg1, s32 arg2) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 reg = M2C_FIELD(gx, u32 *, 0x228);
+
+    reg = __rlwimi(reg, arg0, 0, 31, 31);
+    reg = __rlwimi(reg, arg1, 1, 28, 30);
+    reg = __rlwimi(reg, arg2, 4, 27, 27);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(gx, u32 *, 0x228) = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80316AC0(s32 arg0, s32 arg1) {
     extern void *__GXData;
     extern u32 lbl_804227A8[8];
@@ -2822,16 +2836,14 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern void *__GXData;
-    void *gx;
     u32 reg = 0;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
     reg = __rlwimi(reg, arg1, 0, 31, 31);
     reg = __rlwimi(reg, arg0, 1, 30, 30);
-    gx = __GXData;
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(gx, u16 *, 2) = 0;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 #pragma push
