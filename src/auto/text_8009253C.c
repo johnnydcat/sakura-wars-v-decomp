@@ -22,6 +22,15 @@ s32 fn_80092AF8(void *arg0, s32 arg1, s32 arg2) {
     return i;
 }
 
+s32 fn_80092B34(u64 arg0) {
+    extern void *lbl_8056FE18;
+
+    if (lbl_8056FE18 != NULL) {
+        return (M2C_FIELD(M2C_FIELD(lbl_8056FE18, void **, 0x94), u64 *, 0x48) & arg0) != 0;
+    }
+    return 0;
+}
+
 s32 fn_80092B6C(u32 arg0, u32 arg1) {
     extern void *lbl_8056FE18;
     void *obj;
