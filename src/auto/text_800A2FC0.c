@@ -6149,6 +6149,21 @@ void fn_800DB600(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
 }
 
+void fn_800DB638(void *arg0) {
+    s32 fn_8001BA34(void);
+    s32 fn_8001BA3C(s32);
+    M2C_UNK fn_800D7EF0(void *, void *, f32);
+    M2C_UNK fn_800D7F0C(void *);
+    M2C_UNK fn_800DAFC4(void *);
+    extern M2C_UNK lbl_8043B210[24];
+
+    M2C_FIELD(arg0, s32 *, 0xC4) = fn_8001BA34();
+    fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0x58));
+    fn_800D7EF0(arg0, lbl_8043B210, (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44));
+    fn_800D7F0C(arg0);
+    fn_800DAFC4(arg0);
+}
+
 void fn_800DB6B4(void *arg0) {
     M2C_UNK fn_8001BA3C(M2C_UNK);
 
