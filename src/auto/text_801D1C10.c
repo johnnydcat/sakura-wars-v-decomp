@@ -36,6 +36,32 @@ void fn_801D1ED0(void *arg0) {
     }
 }
 
+void fn_801D1F3C(void *arg0) {
+    void *fn_8001787C(s32);
+    void fn_8009429C(void *, s32 *);
+    void *fn_800AE494(void *, void *, char *, char *, s32);
+    extern const char lbl_803C4EE0[];
+    s32 sp8;
+    void *p;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    case 0:
+        p = fn_8001787C(0x164);
+        if (p != NULL) {
+            p = fn_800AE494(p, arg0, (char *)lbl_803C4EE0, (char *)lbl_803C4EE0 + 0xF, 1);
+        }
+        M2C_FIELD(arg0, void **, 0x94) = p;
+        M2C_FIELD(arg0, s32 *, 0x58) += 1;
+        break;
+    case 1:
+        if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), u32 *, 4) & 0x80000000)) {
+            sp8 = 0;
+            fn_8009429C(arg0, &sp8);
+        }
+        break;
+    }
+}
+
 void fn_801D1FD8(void *arg0) {
     void fn_801D1CF8(void);
     void fn_801D1CD4(void *);
