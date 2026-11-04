@@ -2164,6 +2164,22 @@ void fn_800B7588(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
 
+s32 fn_800B81E0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
+    s32 fn_803A0C8C(s32, s32, f32);
+    extern f32 lbl_80571E00;
+    extern f32 lbl_80571E18;
+    f32 var_f1;
+
+    var_f1 = (farg2 - farg0) / (farg1 - farg0);
+    if (var_f1 > lbl_80571E18) {
+        var_f1 = lbl_80571E18;
+    }
+    if (var_f1 < lbl_80571E00) {
+        var_f1 = lbl_80571E00;
+    }
+    return fn_803A0C8C(arg1, arg2, var_f1);
+}
+
 void *fn_800B8450(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
