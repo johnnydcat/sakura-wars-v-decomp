@@ -66,7 +66,6 @@ struct Model : ModelBase {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
-    virtual void slot3();
     virtual s32 find(u32 tag);
 };
 
