@@ -274,9 +274,9 @@ void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
     for (; arg0 != arg1; arg0 += 0x60) {
         if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
             slot = (Slot *)(arg0 + 0x20);
-            i = 0;
             obj = arg2;
-            cur = slot;
+            i = 0;
+            cur = (Slot *)(arg0 + 0x20);
             do {
                 if (slot->a != 0 && fn_80392878(M2C_FIELD(*obj, s32 *, 0x10)) != 0) {
                     fn_803886F0(*obj, count, (s32)cur, arg3, i, arg4);
@@ -530,16 +530,23 @@ s32 fn_803907A8(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_803908F0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+s32 fn_803908F0(void *arg0, const void *arg1, s32 arg2, s32 arg3) {
     void fn_8039E270(void);
     void fn_803907B8(u8 *, s32, u8 *, s32, u8 *);
     extern s32 lbl_80570AE8;
-    u8 *base = M2C_FIELD(arg0, u8 **, 4);
-    u8 *hdr = M2C_FIELD(arg1, u8 **, 0);
-    u8 *entry = M2C_FIELD(hdr, u8 **, 0xC) + arg2 * 0x60;
-    s32 idx = *(s32 *)entry;
-    u8 *p2 = M2C_FIELD(hdr, u8 **, 0x10) + idx * 0x30;
-    u8 *p = base + idx * 0x30;
+    u8 *base;
+    u8 *p;
+    u8 *p2;
+    u8 *entry;
+    s32 idx;
+    u8 *hdr;
+
+    hdr = M2C_FIELD(arg1, u8 **, 0);
+    base = M2C_FIELD(arg0, u8 **, 4);
+    entry = M2C_FIELD(hdr, u8 **, 0xC) + arg2 * 0x60;
+    idx = *(s32 *)entry;
+    p2 = M2C_FIELD(hdr, u8 **, 0x10) + idx * 0x30;
+    p = base + idx * 0x30;
 
     ((void (*)(u8 *, s32))fn_8039E270)(p, arg3);
     if ((M2C_FIELD(entry, u32 *, 4) & 0xC0000) && lbl_80570AE8 != 0) {
