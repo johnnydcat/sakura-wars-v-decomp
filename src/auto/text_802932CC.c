@@ -54,6 +54,15 @@ u8 *fn_802939F0(void) {
     return lbl_8048BDB0;
 }
 
+f32 fn_80293C10(const u8 *arg0) {
+    s32 max = *(const s32 *)(arg0 + 0x24);
+    s32 cur = *(const s32 *)(arg0 + 0x28);
+    if (cur >= max) {
+        return *(const f32 *)(arg0 + 0x20);
+    }
+    return *(const f32 *)(arg0 + 0x1C) + ((f32)cur * (*(const f32 *)(arg0 + 0x20) - *(const f32 *)(arg0 + 0x1C))) / (f32)max;
+}
+
 s32 fn_80294050(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
