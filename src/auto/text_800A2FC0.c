@@ -2129,6 +2129,15 @@ void fn_800BDFE0(void *arg0) {
     }
 }
 
+void fn_800BE000(void *arg0) {
+    M2C_UNK fn_803629CC();
+
+    if (M2C_FIELD(arg0, s32 *, 0x18) == 0 && M2C_FIELD(arg0, s32 *, 0x1C) == 0 &&
+        M2C_FIELD(arg0, s32 *, 0x14) != 0 && M2C_FIELD(arg0, s32 *, 0x40) != 0) {
+        fn_803629CC(M2C_FIELD(arg0, s32 *, 0x14), (u8 *) arg0 + 0x3C);
+    }
+}
+
 void fn_800BF2A4(void) {
     M2C_UNK fn_800BF56C();
     fn_800BF56C();
