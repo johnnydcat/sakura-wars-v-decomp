@@ -311,7 +311,7 @@ void fn_802A1EA0(void *arg0, s32 arg1, void *arg2) {
     }
     child = M2C_FIELD(arg2, void **, 0xC4);
     if (child != NULL) {
-        M2C_FIELD(M2C_FIELD(child, u8 **, 0), void (**)(void *, void *), 0x58)(child, arg0);
+        VRemoveNotify(child, arg0);
     }
     if (M2C_FIELD(arg2, void **, 0xC8) == arg0) {
         M2C_FIELD(arg2, void **, 0xC8) = M2C_FIELD(arg0, void **, 0xD4);
