@@ -2,6 +2,7 @@
 #include "common.h"
 
 M2C_UNK fn_801BE2D0();
+M2C_UNK fn_801BE340();
 
 #pragma cplusplus on
 struct ActorVt {
