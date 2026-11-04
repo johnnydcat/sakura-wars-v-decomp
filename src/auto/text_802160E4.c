@@ -4450,7 +4450,7 @@ void fn_802559B0(void) {
 void fn_80255FE8(s32 arg0) {
     M2C_UNK fn_80256028(s32);
     void fn_8025A3C4();
-    M2C_UNK fn_8025F7F0(s32);
+    M2C_UNK fn_8025F7F0();
     fn_8025A3C4(arg0 + 0xA4C);
     fn_8025F7F0(arg0 + 0xA4C);
     fn_80256028(arg0);
@@ -5041,7 +5041,7 @@ s32 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
 M2C_UNK fn_80270B50(void) {
     extern volatile s32 lbl_804761B0[];
 
-    ++lbl_804761B0[0];
+    return lbl_804761B0[0]++;
 }
 
 M2C_UNK fn_80270B68(void) {
@@ -7053,14 +7053,19 @@ s32 fn_80287828(void) {
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_80289068(void);
     M2C_UNK fn_80287E20(void);
     void fn_80287C70(void);
     Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
+    UnkInner8048A048 *q;
 
     if (p->unk0 < 1) {
         p->unk8 = lbl_803D2460;
-        inline_80287830(&p->unk10);
+        memset(&p->unk10, 0, 0x528);
+        q = &p->unk10;
+        q->unk4 = 8;
+        q->unk14 = 1;
         fn_8024BC5C();
         fn_80289068();
         fn_80287E20();
