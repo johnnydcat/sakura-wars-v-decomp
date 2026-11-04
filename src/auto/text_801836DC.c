@@ -67,6 +67,23 @@ struct ActorVt {
     virtual void v50(); virtual void v51();
 };
 
+struct FrameActor : ActorVt {
+    u8 pad14[0x7A - 0x14];
+    s16 unk7A;
+    s16 unk7C;
+    s16 unk7E;
+};
+
+static inline s16 RoundUpToMultiple(s16 value, s16 unit) {
+    s16 step = unit;
+    s16 rem = value % unit;
+
+    if (rem != 0) {
+        step = rem;
+    }
+    return value + (unit - step);
+}
+
 struct ClipObj {
     u8 pad[4];
     virtual void v00(); virtual void v01(); virtual void v02();
@@ -6489,6 +6506,8 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     s32 var_r3;
     u32 a;
     u32 b;
+    u32 lo;
+    u32 hi;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
@@ -6496,7 +6515,9 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     var_r3 = 0;
     a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
     b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
-    if ((a & 0xF) == (b & 0xF) && ((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
+    lo = a & 0xF;
+    hi = (a >> 4) & 0xF;
+    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
         var_r3 = 1;
     }
     return var_r3;
