@@ -1824,6 +1824,11 @@ s32 fn_800D62DC(void) {
     return fn_80215820(lbl_8056FEB0 + 0x50);
 }
 
+s32 fn_800D62E8(void) {
+    extern s32 lbl_8056FEB0;
+    return M2C_FIELD(lbl_8056FEB0, s32 *, 0x64);
+}
+
 void fn_800D63C0(s32 arg0) {
     M2C_UNK fn_800D6134(s32, s32);
     extern s32 lbl_8056FEB0;
