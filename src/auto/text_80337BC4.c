@@ -1829,6 +1829,22 @@ s32 fn_80351220(s32 arg0) {
     return 1;
 }
 
+void MEMIntrruptHandler(s16 exception, void *context) {
+    extern void (*__OSErrorTable[])();
+    void __OSUnhandledException(s16, void *, u32, u32);
+    u32 cause;
+    u32 addr;
+
+    cause = *(volatile u16 *)0xCC00401E;
+    addr = ((*(volatile u16 *)0xCC004024 & 0x3FF) << 16) | *(volatile u16 *)0xCC004022;
+    *(volatile u16 *)0xCC004020 = 0;
+    if (__OSErrorTable[15] != NULL) {
+        __OSErrorTable[15](15, context, cause, addr);
+        return;
+    }
+    __OSUnhandledException(15, context, cause, addr);
+}
+
 void fn_80351870(u32 arg0) {
     void fn_80351730(void *);
     void fn_803512B0();
@@ -3631,6 +3647,23 @@ void *fn_8035DD74(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     return arg0;
 }
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+extern "C" void fn_8035F48C(s32);
+extern "C" void fn_8035DE44(void *arg0) {
+    Slot3Obj *child;
+
+    child = M2C_FIELD(arg0, Slot3Obj **, 0x3C);
+    if (child != NULL) {
+        child->slot3();
+        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+    }
+    fn_8035F48C((s32) arg0);
+}
+#pragma cplusplus reset
+#pragma pop
 
 s32 fn_8035DF6C(void) {
     return 0;
