@@ -2023,6 +2023,23 @@ void fn_8035A7E0(AxVoice *vpb) {
     tail->prev = head;
 }
 
+void fn_8035A870(void *arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void fn_8035D440(void *);
+    AxVoice *vpb = arg0;
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    fn_8035A7E0(vpb);
+    if (vpb->unk38 == 1) {
+        vpb->unk20 = 1;
+    }
+    fn_8035D440(vpb);
+    AxPushFree(vpb);
+    OSRestoreInterrupts(level);
+}
+
 void fn_8035AA80(AxVoice *vpb, s32 priority) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -2614,6 +2631,31 @@ void fn_8035DF88(void) {
 
 void fn_8035E06C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (arg2 | (M2C_FIELD(arg0, s32 *, 0x10) & arg1));
+}
+
+extern const s32 lbl_803D8738[];
+extern const s32 lbl_803D8758[];
+extern const s32 lbl_803D8768[];
+void fn_803926FC(s32, s32);
+void fn_8039B674(s32, s32, s32);
+void fn_8039B610(s32, s32);
+void fn_8039D30C(f32);
+void fn_80392710(s32);
+void fn_80392750(s32);
+void fn_803927B0(s32);
+void fn_8035E0C8(const void *arg0) {
+    s32 flags = M2C_FIELD(arg0, const s32 *, 0x10);
+
+    if (flags & 8) {
+        fn_8039B610(1, 2);
+    } else if (flags & 0x02000000) {
+        fn_8039B610(1, 1);
+    } else if (flags & 0x08000000) {
+        fn_8039B610(1, 0);
+    } else {
+        fn_8039B610(0, 0);
+    }
+    fn_8039D30C(M2C_FIELD(arg0, const f32 *, 0x38));
 }
 
 void fn_8035E35C(void *arg0) {
