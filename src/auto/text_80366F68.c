@@ -5130,17 +5130,22 @@ M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2) {
     fn_8037CEB0();
 }
 #pragma pop
-void fn_8037D40C(void *arg0, void *arg1, s32 arg2) {
+void fn_8037D40C(void *arg0, s32 *arg1, s32 arg2) {
     M2C_UNK fn_8037DD20(s32, void *, s32);
-    struct Words8 {
-        s32 w[8];
-    } tmp;
+    s32 tmp[8];
 
     if (arg2 == 0) {
         arg2 = 0;
     }
-    fn_8037DD20(M2C_FIELD(arg0, s32 *, 0x14), &tmp, arg2);
-    *(struct Words8 *) arg1 = tmp;
+    fn_8037DD20(M2C_FIELD(arg0, s32 *, 0x14), tmp, arg2);
+    arg1[0] = tmp[0];
+    arg1[1] = tmp[1];
+    arg1[2] = tmp[2];
+    arg1[3] = tmp[3];
+    arg1[4] = tmp[4];
+    arg1[5] = tmp[5];
+    arg1[6] = tmp[6];
+    arg1[7] = tmp[7];
 }
 
 void fn_8037D48C(void *arg0, s32 arg1) {
