@@ -521,11 +521,9 @@ f32 fn_803B25EC(void *arg0, s32 arg1) {
 
 void fn_803B269C(void *arg0, s32 arg1) {
     M2C_UNK fn_802535F0(s32, s32);
-    s32 value;
 
     if (M2C_FIELD(arg0, s32 *, 0x7C) != 0) {
-        value = arg1 > 0 ? 0 : (arg1 < -0x3C0 ? -0x3C0 : arg1);
-        fn_802535F0(M2C_FIELD(arg0, s32 *, 0x7C), value);
+        fn_802535F0(M2C_FIELD(arg0, s32 *, 0x7C), ClampS32(arg1, -0x3C0, 0));
     }
 }
 
