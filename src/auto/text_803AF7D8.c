@@ -345,6 +345,16 @@ void fn_803B1DF0(VStream *arg0, void *arg1) {
     }
     arg0->slot28(arg1, 0x20);
 }
+
+#pragma cplusplus on
+void fn_803B1E60(VStream *arg0, void *arg1) {
+    if (arg0 == NULL || arg1 == NULL) {
+        fn_80379EB8(lbl_803DC210);
+    }
+    arg0->slot2C(arg1);
+}
+#pragma cplusplus off
+
 #pragma cplusplus off
 
 #pragma use_lmw_stmw reset
