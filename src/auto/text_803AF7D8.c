@@ -282,12 +282,15 @@ s32 fn_803AFB88(void *arg0) {
 #pragma dont_inline reset
 #pragma auto_inline reset
 
+#pragma push
+#pragma auto_inline off
 void *fn_803AFE7C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x08000000) {
         return (char *) arg0 + 0x40;
     }
     return NULL;
 }
+#pragma pop
 
 void fn_803AFE98(void *arg0) {
     M2C_UNK fn_8037D388(s32, s32, s32);
@@ -978,12 +981,12 @@ void fn_803B26D4(FlagObj *arg0) {
     M2C_UNK fn_803B2ED4(void *);
     s32 state;
 
-    if (arg0->unk4_1) {
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
         return;
     }
     if (M2C_FIELD(arg0, void **, 0x2C) != NULL) {
         fn_803AFD60(M2C_FIELD(arg0, void **, 0x2C));
-        if (arg0->unk4_0 && !arg0->unk4_3 && M2C_FIELD(arg0, FlagObj **, 0x2C)->unk4_4) {
+        if ((M2C_FIELD(arg0, s32 *, 4) & 0x80000000) && !(M2C_FIELD(arg0, s32 *, 4) & 0x10000000) && (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 4) & 0x08000000)) {
             arg0->unk4_0 = 0;
         }
     }
