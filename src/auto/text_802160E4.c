@@ -145,6 +145,52 @@ void fn_80218754(void *dst, const void *src, u32 n) {
 }
 
 void fn_802187FC(void *dst, const void *src, u32 n) {
+    const u8 *cps = (const u8 *) src - 1;
+    u8 *cpd = (u8 *) dst - 1;
+    u32 *lpd;
+    const u32 *lps;
+    u32 i;
+    u32 v1;
+    u32 v2;
+    u32 count;
+    u32 src_offset;
+    u32 left_shift;
+    u32 right_shift;
+
+    i = -(u32) dst & 3;
+    if (i != 0) {
+        n -= i;
+        do {
+            *++cpd = *++cps;
+        } while (--i != 0);
+    }
+    src_offset = (u32) (cps + 1) & 3;
+    lpd = (u32 *) (cpd - 3);
+    left_shift = src_offset << 3;
+    right_shift = 32 - left_shift;
+    count = n >> 3;
+    cps -= src_offset;
+    lps = (const u32 *) (cps + 1);
+    v1 = *lps;
+    do {
+        v2 = lps[1];
+        lpd[1] = (v1 << left_shift) | (v2 >> right_shift);
+        v1 = *(lps += 2);
+        *(lpd += 2) = (v2 << left_shift) | (v1 >> right_shift);
+    } while (--count != 0);
+    if (n & 4) {
+        v2 = *++lps;
+        *++lpd = (v1 << left_shift) | (v2 >> right_shift);
+    }
+    n &= 3;
+    cps = (const u8 *) lps + 3;
+    cpd = (u8 *) lpd + 3;
+    if (n != 0) {
+        cps -= 4 - src_offset;
+        do {
+            *++cpd = *++cps;
+        } while (--n != 0);
+    }
 }
 
 void fn_802188BC(void *dst, const void *src, u32 n) {
@@ -641,6 +687,13 @@ M2C_UNK TRKTargetSetStopped(s32 arg0) {
     extern u8 gTRKState[164];
 
     M2C_FIELD(gTRKState, s32 *, 0x98) = arg0;
+}
+
+s32 fn_8022947C(void) {
+    extern u8 gTRKState[164];
+
+    M2C_FIELD(gTRKState, s32 *, 0x98) = 1;
+    return 0;
 }
 
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
