@@ -4680,6 +4680,34 @@ void fn_80373900(void) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void *fn_80373A10(void *arg0, s32 arg1) {
+    extern u8 lbl_80439380[];
+    extern u8 lbl_803DF4E0[];
+    DelObj10 *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, DelObj10 **, 0x34);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439380;
+        if (child != NULL) {
+            delete child;
+            M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x1C) != 0 || M2C_FIELD(arg0, s32 *, 0x24) != 0 || M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+            fn_8036A57C(3, 0x19);
+        }
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_80373AEC(void *arg0, s32 arg1) {
     M2C_UNK fn_8037D2CC(s32, s32, s32);
     void *fn_8037CF7C(s32, s32);
