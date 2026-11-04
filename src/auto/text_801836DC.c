@@ -45,9 +45,9 @@ static inline s32 postReq(ReqA a, ReqB b) {
     s32 fn_800629C8(void *, void *, s32);
     Req req;
 
-    req.b = b;
-    req.type = 4;
     req.a = a;
+    req.type = 4;
+    req.b = b;
     req.one = 1;
     return fn_800629C8(&req.b, &req.a, 0);
 }
@@ -7036,6 +7036,52 @@ s32 fn_801A7D74(void *arg0, void *arg1) {
     return 0;
 }
 
+s32 fn_801A8000(void *arg0, s32 arg1, s32 arg2) {
+    extern void *lbl_8056FFBC;
+    s16 size;
+    s16 val;
+    s16 pad;
+    s16 rem;
+    s32 state;
+
+    if (arg2 != 0) {
+        if (!(M2C_FIELD(arg0, s32 *, 0xA8) & 1)) {
+            return 0;
+        }
+        state = M2C_FIELD(lbl_8056FFBC, s32 *, 0x10);
+        if (state != 0 && state != 1) {
+            return 0;
+        }
+    }
+    if (!(M2C_FIELD(arg0, s32 *, 0x60) & 1)) {
+        return 0;
+    }
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) == arg0) {
+        size = M2C_FIELD(arg0, s16 *, 0x7E);
+        val = M2C_FIELD(arg0, s16 *, 0x7A);
+        pad = size;
+        rem = val % size;
+        if (rem != 0) {
+            pad = rem;
+        }
+        if ((s16) ((s16) (val + (size - pad)) / size) <= 0) {
+            return 0;
+        }
+        if (arg1 != 0) {
+            val = M2C_FIELD(arg0, s16 *, 0x7C);
+            pad = size;
+            rem = val % size;
+            if (rem != 0) {
+                pad = rem;
+            }
+            if ((s16) ((s16) (val + (size - pad)) / size) <= 0) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_801C128C(void *);
 extern "C" s32 fn_801699B4(s32);
@@ -11276,6 +11322,36 @@ s32 fn_801C8C84(void *arg0, s32 arg1) {
 void fn_801C8D20(s32 arg0) {
     M2C_UNK fn_800EF798(s32);
     fn_800EF798(arg0 - 0x34);
+}
+
+M2C_UNK fn_801CAC58(void *arg0) {
+    M2C_UNK fn_801C8D28(void *);
+    M2C_UNK fn_801CAD48(s32, s32, M2C_UNK, M2C_UNK, M2C_UNK);
+    struct V4 v;
+    s32 temp;
+
+    if (M2C_FIELD(arg0, s32 *, 0x46C) != 0) {
+        fn_801C8D28(arg0);
+        v.x = M2C_FIELD(arg0, f32 *, 0x4AC);
+        v.y = M2C_FIELD(arg0, f32 *, 0x4B0);
+        v.z = M2C_FIELD(arg0, f32 *, 0x4B4);
+        v.w = M2C_FIELD(arg0, f32 *, 0x4B8);
+    } else {
+        v.x = M2C_FIELD(arg0, f32 *, 0xBC);
+        v.y = M2C_FIELD(arg0, f32 *, 0xC0);
+        v.z = M2C_FIELD(arg0, f32 *, 0xC4);
+        v.w = M2C_FIELD(arg0, f32 *, 0xC8);
+    }
+    fn_801CAD48((s32) arg0, (s32) &v, (s32) arg0 + 0x444, (s32) arg0 + 0x434, (s32) arg0 + 0x404);
+    temp = ((s32 (*)(void *)) fn_801C113C)(arg0) == 1;
+    if (!temp || M2C_FIELD(arg0, s32 *, 0x45C) != 0) {
+        M2C_FIELD(arg0, f32 *, 0xBC) = v.x;
+        M2C_FIELD(arg0, f32 *, 0xC0) = v.y;
+        M2C_FIELD(arg0, f32 *, 0xC4) = v.z;
+        M2C_FIELD(arg0, f32 *, 0xC8) = v.w;
+    }
+    M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
 }
 
 #pragma opt_common_subs off
