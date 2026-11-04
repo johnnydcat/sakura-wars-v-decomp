@@ -48,17 +48,19 @@ void fn_800A311C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     M2C_UNK fn_8009BBE4(void *);
     M2C_UNK fn_80099DE4(void *, s32);
     extern const s32 lbl_803B8C38[10];
+    const s32 *t;
     s32 sp8[10];
 
-    sp8[0] = lbl_803B8C38[0];
+    t = lbl_803B8C38;
+    sp8[0] = t[0];
     sp8[1] = arg1;
-    sp8[2] = lbl_803B8C38[2];
+    sp8[2] = t[2];
     sp8[3] = arg2;
-    sp8[4] = lbl_803B8C38[4];
+    sp8[4] = t[4];
     sp8[5] = arg4;
-    sp8[6] = lbl_803B8C38[6];
+    sp8[6] = t[6];
     sp8[7] = arg3;
-    sp8[8] = lbl_803B8C38[8];
+    sp8[8] = t[8];
     sp8[9] = arg3;
     fn_800A9274((char *) arg0 + 0x34, sp8, 5, 0x10000);
     fn_8009BBE4((char *) arg0 + 0x34);
@@ -172,7 +174,7 @@ void fn_800A3B60(void *arg0) {
 
 void fn_800A3FE8(void) {
     s32 fn_800A6B18(void);
-    s32 fn_800A31C0(s32, s32);
+    s32 fn_800A31C0();
     void fn_800A3304(s32, s32, s32, void *);
     void fn_8037D0E8(void *, s32);
     struct {
