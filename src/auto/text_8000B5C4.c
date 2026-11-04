@@ -4744,7 +4744,7 @@ void *fn_80031EF4(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 4) = lbl_803E5920;
         if (!(M2C_FIELD(arg0, u32 *, 0) & 0x08000000)) {
-            fn_80032318();
+            fn_80032318(arg0);
         }
         fn_80022A28(arg0, 0);
         if (arg1 > 0) {
