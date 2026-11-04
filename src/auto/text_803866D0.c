@@ -2585,6 +2585,25 @@ void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, 
         n += 2;
     }
 }
+
+void fn_80398B74(s32 arg0, s32 arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, s32, s32)) {
+    u32 y;
+    u32 x;
+    s32 n;
+    s32 src;
+
+    n = 0;
+    src = 0;
+    for (y = 0; y < arg3; y++) {
+        for (x = 0; x < arg2; x++) {
+            arg4(arg0, n, arg1, src);
+            n++;
+            src++;
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
