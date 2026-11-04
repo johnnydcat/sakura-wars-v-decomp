@@ -39,6 +39,11 @@ static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
     fn_801B3A84((s32) arg0, arg1);
 }
 
+static inline u32 GroupEntry(s32 id) {
+    extern s32 lbl_8056FF68;
+    return ((u32 *) lbl_8056FF68)[id + 0xB0];
+}
+
 #pragma cplusplus on
 struct ActorVt {
     u8 pad[0x10];
@@ -911,6 +916,19 @@ void fn_801892E8(s32 arg0) {
     v = arg0;
     fn_801BE33C(v);
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801BE14C(void *, s32, f32);
+extern "C" void fn_80189BD0(void *arg0) {
+    extern f32 lbl_80573334;
+
+    fn_801BE14C(M2C_FIELD(arg0, void **, 0x4C), 0x17, lbl_80573334);
+    if (M2C_FIELD(arg0, s32 *, 0x64) == 1) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x17);
+    }
+    Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), M2C_FIELD(arg0, s32 *, 0x6C));
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80189EBC(void *arg0) {
@@ -6297,6 +6315,37 @@ s32 fn_801BF10C(void *arg0) {
     s16 fn_801BEDF0();
     return fn_801BEDF0() < M2C_FIELD(arg0, s16 *, 0x7A);
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801BFED8(void *arg0, s32 arg1) {
+    s16 n;
+    s16 cur;
+    s16 t;
+    s16 rem;
+
+    n = M2C_FIELD(arg0, s16 *, 0x7E);
+    cur = M2C_FIELD(arg0, s16 *, 0x7C);
+    t = n;
+    rem = cur % n;
+    if (rem != 0) {
+        t = rem;
+    }
+    cur = cur + (n - t);
+    if (arg1 >= cur) {
+        M2C_FIELD(arg0, s16 *, 0x7A) = 0;
+    } else {
+        cur = cur - arg1;
+        t = n;
+        rem = cur % n;
+        if (rem != 0) {
+            t = rem;
+        }
+        M2C_FIELD(arg0, s16 *, 0x7A) = cur + (n - t);
+    }
+    M2C_FIELD(arg0, s16 *, 0x7C) = M2C_FIELD(arg0, s16 *, 0x7A);
+    ((ActorVt *) arg0)->v18(0x54);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 fn_801BFF68(void *arg0, s32 arg1) {
