@@ -249,18 +249,6 @@ static inline s32 inline_8026DDDC(void *arg0) {
     return 0;
 }
 
-static inline s32 inline_8026DD2C(s32 err) {
-    extern void *lbl_80476174[];
-    void (*callback)(s32);
-
-    M2C_FIELD(lbl_80476174[0], s32 *, 8) = err;
-    callback = M2C_FIELD(lbl_80476174[0], void (**)(s32), 0);
-    if (callback != NULL) {
-        callback(M2C_FIELD(lbl_80476174[0], s32 *, 4));
-    }
-    return err;
-}
-
 static inline void *inline_8026DE10(void) {
     extern void *lbl_80476174[];
     u8 *base = lbl_80476174[0];
@@ -2534,17 +2522,17 @@ void fn_8022D148(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     M2C_UNK fn_802409C0();
-    extern s32 lbl_80451A70[4];
-    s32 *callbacks;
+    extern CallbackPair lbl_80451A70;
+    CallbackPair *pair;
 
-    callbacks = lbl_80451A70;
+    pair = &lbl_80451A70;
     fn_802371E4();
-    if (callbacks[0] != 0) {
-        ((void (*)(s32))callbacks[0])(callbacks[1]);
+    if (pair->func0 != NULL) {
+        pair->func0(pair->arg0);
     }
     fn_802409C0();
-    if (callbacks[2] != 0) {
-        ((void (*)(s32))callbacks[2])(callbacks[3]);
+    if (pair->func1 != NULL) {
+        pair->func1(pair->arg1);
     }
     fn_802371E8();
 }
@@ -4883,33 +4871,35 @@ M2C_UNK fn_80245AB0(s32 arg0) {
     return RunCallbacks(4);
 }
 
+#pragma use_lmw_stmw on
+s32 fn_80245B40(void) {
+    return RunSlots(lbl_80460E38.slots[0], lbl_80460E38.running, lbl_80460E38.counts, 5);
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_80245C60(void) {
     struct HookSlot *slot;
     s32 i;
     s32 result;
     HookState *state;
-    s32 *running;
+    s32 type;
     s32 (*fn)(s32);
     s32 arg;
-    struct HookSlot (*slots)[6];
-    s32 *counts;
 
+    type = 7;
     state = &lbl_80460E38;
     result = 0;
-    slots = state->slots;
-    running = state->running;
-    slot = slots[7];
+    slot = state->slots[type];
     for (i = 0; i < 6; i++, slot++) {
         fn = slot->fn;
         arg = slot->arg;
         if (fn != NULL) {
-            running[7] = 1;
+            state->running[type] = 1;
             result |= fn(arg);
-            running[7] = 0;
+            state->running[type] = 0;
         }
     }
-    counts = state->counts;
-    counts[7]++;
+    state->counts[type]++;
     return result;
 }
 
@@ -9425,9 +9415,10 @@ void fn_80286564(void *arg0, s32 arg1, u32 arg2) {
 
 s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
     s64 product;
+    const s32 limit = -2147483647 - 1;
 
     if (arg2 == 0) {
-        return inline_add(((u32)(arg0 ^ arg1) >> 31) - 1, 0x80000000);
+        return limit + (s32)(((u32)(arg0 ^ arg1) >> 31) - 1);
     }
     product = (s64)arg0 * arg1;
     product /= arg2;
