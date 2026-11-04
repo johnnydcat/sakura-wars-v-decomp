@@ -60,6 +60,28 @@ void *fn_800961F0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8009625C(void *arg0, s32 arg1, void *arg2, s32 arg3) {
+    void *fn_8000D760(s32);
+    M2C_UNK fn_800179FC(void *, const char *, ...);
+    extern const char lbl_803B8838[];
+    struct { void *a; s32 b; s32 c; void *d; } *e;
+
+    fn_80096344(arg0, arg1);
+    e = fn_8000D760(0x10);
+    e->a = arg2;
+    e->b = arg3;
+    e->c = arg1;
+    e->d = M2C_FIELD(arg0, void **, 0x34);
+    M2C_FIELD(arg0, void **, 0x34) = e;
+    if (M2C_FIELD(arg2, u32 *, 4) & 0x80000000) {
+        M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & 0xDFFFFFFF) | 0x80000000;
+    }
+    if (M2C_FIELD(arg2, u32 *, 4) & 0x40000000) {
+        fn_800179FC(arg0, lbl_803B8838);
+        fn_80096344(arg0, arg1);
+    }
+}
+
 void fn_8009690C(s32 arg0) {
     extern s32 lbl_8056FE28;
     lbl_8056FE28 = arg0;
