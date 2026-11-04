@@ -756,6 +756,17 @@ void *__FileWrite(void *file, const void *buf, u32 size) {
     return size == __fwrite(buf, 1, size, file) ? file : NULL;
 }
 
+s32 vprintf(const char *format, va_list args) {
+    s32 fwide(void *, s32);
+    s32 __pformatter_8021A144(void *, void *, const char *, va_list, s32);
+    extern MslFile __files[4];
+
+    if (fwide(&__files[1], -1) >= 0) {
+        return -1;
+    }
+    return __pformatter_8021A144(__FileWrite, &__files[1], format, args, 0);
+}
+
 s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r4;
     u8 temp_r5;
