@@ -2694,14 +2694,14 @@ void fn_800189D0(void *arg0) {
     M2C_UNK fn_80019290(void *, s32, s32);
     M2C_UNK fn_8031B8A0();
     M2C_UNK fn_8031B970(s32);
-    u8 *temp_r6;
+    s32 temp_r6;
 
     memset((u8 *) arg0 + 0x80, 0, 0x2C0);
-    temp_r6 = (u8 *) arg0 + 0x80;
-    M2C_FIELD(arg0, u8 **, 0x40) = temp_r6;
-    M2C_FIELD(arg0, u8 **, 0x50) = temp_r6 + 0xB0;
-    M2C_FIELD(arg0, u8 **, 0x60) = temp_r6 + 0x160;
-    M2C_FIELD(arg0, u8 **, 0x70) = temp_r6 + 0x210;
+    temp_r6 = (s32) arg0 + 0x80;
+    M2C_FIELD(arg0, s32 *, 0x40) = temp_r6;
+    M2C_FIELD(arg0, s32 *, 0x50) = temp_r6 + 0xB0;
+    M2C_FIELD(arg0, s32 *, 0x60) = temp_r6 + 0x160;
+    M2C_FIELD(arg0, s32 *, 0x70) = temp_r6 + 0x210;
     fn_80018B24(arg0);
     fn_80019290(arg0, M2C_FIELD(arg0, s32 *, 0x2F84), M2C_FIELD(arg0, s32 *, 0x2F88));
     fn_8031B8A0();
