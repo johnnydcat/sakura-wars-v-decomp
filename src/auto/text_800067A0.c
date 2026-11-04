@@ -49,6 +49,7 @@ typedef struct {
 } IdPair;
 
 extern const IdPair lbl_803B3238[];
+extern const IdPair lbl_803B3258[];
 extern const s8 lbl_80570C40[8];
 
 static inline s32 InRange(s32 x, s32 lo, s32 hi) {
