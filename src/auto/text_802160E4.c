@@ -5959,7 +5959,7 @@ s32 fn_802551E0(void) {
 }
 
 void fn_802551EC(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80254834(s32, s32, s32);
+    void fn_80254834(s32, s32, s32);
 
     fn_80254834(arg0, 1, arg1);
 }
