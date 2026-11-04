@@ -7268,7 +7268,7 @@ void fn_8027078C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80272DCC(M2C_UNK *);
     M2C_UNK fn_80272DD0(M2C_UNK *);
     void *entry = (u8 *)arg0 + arg1 * 0x74;
-    M2C_UNK sp8[3];
+    M2C_UNK sp8[2];
 
     fn_80272DCC(sp8);
     M2C_FIELD(entry, s32 *, 0x13E0) = arg2;
