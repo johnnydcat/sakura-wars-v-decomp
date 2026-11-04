@@ -2485,7 +2485,6 @@ void fn_80248CA4(void *arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8041240C[];
     s32 v;
     s32 temp;
-    s32 offs;
 
     if (arg0 != NULL && arg1 < M2C_FIELD(arg0, s8 *, 2)) {
         temp = 0xF;
@@ -2496,12 +2495,11 @@ void fn_80248CA4(void *arg0, s32 arg1, s32 arg2) {
         if (temp > -0xF) {
             v = temp;
         }
-        offs = arg1 * 4;
-        if (v != M2C_FIELD((u8 *) arg0 + offs, s32 *, 0x80)) {
-            M2C_FIELD((u8 *) arg0 + offs, s32 *, 0x80) = v;
+        if (v != ((struct { u8 pad[0x80]; s32 pan[8]; } *) arg0)->pan[arg1]) {
+            ((struct { u8 pad[0x80]; s32 pan[8]; } *) arg0)->pan[arg1] = v;
             fn_8024750C();
-            if (M2C_FIELD((u8 *) arg0 + offs, s32 *, 8) != 0) {
-                fn_80344270(M2C_FIELD((u8 *) arg0 + offs, s32 *, 8), M2C_FIELD(lbl_8041240C + v * 4, s32 *, 0x3C));
+            if (((struct { u8 pad[8]; s32 voice[8]; } *) arg0)->voice[arg1] != 0) {
+                fn_80344270(((struct { u8 pad[8]; s32 voice[8]; } *) arg0)->voice[arg1], ((struct { u8 pad[0x3C]; s32 tab[1]; } *) lbl_8041240C)->tab[v]);
             }
             fn_80247510();
         }
@@ -2763,6 +2761,13 @@ void fn_8024E5F4(void) {
     extern s32 lbl_8046E570[];
 
     fn_802451B4(6, lbl_8046E570[0]);
+}
+
+void fn_8024E644(void) {
+    M2C_UNK fn_802451B4(M2C_UNK, s32);
+    extern s32 lbl_8046E574[];
+
+    fn_802451B4(5, lbl_8046E574[0]);
 }
 
 void fn_8024E654(void) {
