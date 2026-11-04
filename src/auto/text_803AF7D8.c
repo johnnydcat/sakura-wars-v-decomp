@@ -9,6 +9,12 @@ struct VChild {
     virtual void v2();
     virtual void destroy();
 };
+struct VDel {
+    u8 pad[0x10];
+    virtual void release(s32);
+};
+extern "C" void *fn_8000D760(s32);
+extern "C" void *fn_803B0F7C(void *, s32, f32);
 #pragma cplusplus off
 
 s32 fn_803AF7D8(void) {
