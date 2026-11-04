@@ -2132,13 +2132,15 @@ void *fn_8036C6AC(void *arg0, void *arg1) {
     s32 size;
     u32 a;
     u32 b;
+    s32 heap;
 
     a = M2C_FIELD(arg1, u32 *, 4);
     b = M2C_FIELD(arg1, u32 *, 8);
     size = (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
          + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)));
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        p = (void *)fn_8037D2CC(M2C_FIELD(arg0, s32 *, 0x14), size, 0);
+    heap = M2C_FIELD(arg0, s32 *, 0x14);
+    if (heap != 0) {
+        p = (void *)fn_8037D2CC(heap, size, 0);
     } else {
         p = fn_8037CF7C(size, 0);
     }
@@ -6463,6 +6465,37 @@ void *fn_8037DF48(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(var_r30, s32 *, -0x4) = 0;
     return (void *)var_r30;
 }
+
+void fn_8037DFEC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80379DBC(void *, ...);
+    M2C_UNK fn_8037D88C(s32, s32);
+    u32 fn_8037EF34(u32);
+    M2C_UNK fn_8000D744(s32);
+    extern u8 lbl_803DA3E8[];
+
+    if (arg1 == 0) {
+        arg1 = 0;
+    }
+    if (arg0 == 0) {
+        goto error;
+    }
+    if (M2C_FIELD(arg0, s32 *, -0x18) != 0) {
+        fn_8037D88C(arg0, arg1);
+        return;
+    }
+    if (M2C_FIELD(arg0, u32 *, -0x30) != fn_8037EF34(0x21555345)) {
+error:
+        fn_80379DBC(lbl_803DA3E8 + 0x66, arg1);
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, -0x8) != 0) {
+        M2C_FIELD(arg0, s32 *, -0x8)--;
+        return;
+    }
+    M2C_FIELD(arg0, u32 *, -0x30) = fn_8037EF34(0x46524545);
+    fn_8000D744(M2C_FIELD(arg0, s32 *, -0x20));
+}
+
 #pragma use_lmw_stmw reset
 
 f32 fn_8037E0B4(void *arg0, f32 farg0)
