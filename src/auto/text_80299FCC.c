@@ -4,6 +4,17 @@
 #pragma cplusplus on
 struct FxObj {
     virtual void destroy(s32 flag);
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+};
+
+struct FxHandler {
+    virtual void slot0();
+    virtual void handle(void *owner, s32 arg1, s32 arg2);
 };
 
 extern "C" M2C_UNK fn_8029CEC0(s32, FxObj *);
