@@ -795,7 +795,7 @@ s32 fn_8015D1F0(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
 }
 
 s32 fn_8015D498(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
-    M2C_UNK fn_8015D550(void *, s32);
+    void fn_8015D550(void *, s32);
     extern const f32 lbl_805730C8;
     void **p;
     void *a;
