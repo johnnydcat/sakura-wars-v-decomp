@@ -7522,6 +7522,21 @@ void fn_8010C698(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_8010CA98(void *arg0) {
+    ActorVt *child;
+
+    fn_801B3A84((s32) arg0, 0x186A3);
+    fn_801B3A84((s32) arg0, 0x186A0);
+    child = M2C_FIELD(arg0, ActorVt **, 0x4CC);
+    if (child != NULL) {
+        child->v03();
+        M2C_FIELD(arg0, void **, 0x4CC) = NULL;
+    }
+    fn_801A47CC((s32) arg0);
+}
+#pragma cplusplus reset
+
 void *fn_8010CE14(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
@@ -12003,17 +12018,20 @@ void *fn_801247D4(void *arg0) {
     s32 fn_801C113C(void *);
     extern u8 lbl_803FDD68[];
     extern u8 lbl_803BDAA0[];
+    u8 *tbl = lbl_803BDAA0;
+    BOOL one;
 
     fn_8018D934(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FDD68;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FDD68 + 0x38;
-    if (fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 1) {
-        M2C_FIELD(arg0, void **, 0x68) = lbl_803BDAA0;
+    one = fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 1;
+    if (one) {
+        M2C_FIELD(arg0, void **, 0x68) = tbl;
         M2C_FIELD(arg0, s32 *, 0x6C) = 5;
-        M2C_FIELD(arg0, void **, 0x70) = lbl_803BDAA0 + 0x90;
+        M2C_FIELD(arg0, void **, 0x70) = tbl + 0x90;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x34;
-        M2C_FIELD(arg0, void **, 0x78) = lbl_803BDAA0 + 0x640;
-        M2C_FIELD(arg0, void **, 0x7C) = lbl_803BDAA0 + 0x65C;
+        M2C_FIELD(arg0, void **, 0x78) = tbl + 0x640;
+        M2C_FIELD(arg0, void **, 0x7C) = tbl + 0x65C;
     }
     return arg0;
 }
@@ -16345,11 +16363,11 @@ extern "C" void fn_801395CC(ActorVt *arg0) {
     s32 y;
 
     if (arg0->v25() != 0 && M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0x44) == 0) {
-        y = M2C_FIELD(arg0, s32 *, 0xF4);
         x = M2C_FIELD(arg0, s32 *, 0xF0) + 0xB6;
         M2C_FIELD(arg0, s32 *, 0xF0) = x;
         M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(arg0, u32 *, 0xB0) |= 0x40;
+        y = M2C_FIELD(arg0, s32 *, 0xF4);
         if (x >= 0x10000) {
             M2C_FIELD(arg0, s32 *, 0xF0) = x - 0x10000;
             M2C_FIELD(arg0, s32 *, 0xF4) = y;
