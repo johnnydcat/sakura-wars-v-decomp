@@ -2766,6 +2766,14 @@ void fn_801BD144(void) {
     fn_801C123C();
 }
 
+void fn_801BD148(void *arg0) {
+    M2C_UNK fn_801B43D8(void *, s32);
+
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) == arg0) {
+        fn_801B43D8(arg0, 0x258);
+    }
+}
+
 void fn_801BD21C(s32 arg0) {
     M2C_UNK fn_800EF6C0(s32);
     fn_800EF6C0(arg0 - 0x34);
@@ -2782,6 +2790,32 @@ s32 fn_801BD37C(void *arg0) {
         return ((u32) M2C_FIELD(temp_r3, u32 *, 4) >> 0x1FU) ^ 1;
     }
     return 0;
+}
+
+void fn_801BD908(void *arg0, s32 arg1) {
+    struct V4 {
+        f32 x, y, z, w;
+    };
+    struct Owner {
+        u8 pad0[0x4EC];
+        struct V4 arr[15];
+        u8 pad1[0xB4C - 0x5DC];
+        s32 n;
+    };
+    struct V4 fn_803A11D0(const struct V4 *, s32);
+    extern const struct V4 lbl_803C3628[][15];
+    struct Owner *owner;
+    struct V4 t;
+    s32 i;
+
+    for (i = 0; i < 15; i++) {
+        owner = M2C_FIELD(arg0, struct Owner **, 0x8C);
+        t = fn_803A11D0(&lbl_803C3628[owner->n - 1][i], arg1);
+        owner->arr[i].x = t.x;
+        owner->arr[i].y = t.y;
+        owner->arr[i].z = t.z;
+        owner->arr[i].w = t.w;
+    }
 }
 
 void fn_801BE0EC(void) {
