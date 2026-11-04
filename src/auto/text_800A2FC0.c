@@ -3948,7 +3948,7 @@ void fn_800C9C98(void *arg0) {
 
     fn_8000CD34(7, 0, 0);
     p = arg0;
-    for (i = 0; i < (0 < M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x34) ? M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x34) : 0); i++) {
+    for (i = 0; i < (M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x34) <= 0 ? 0 : M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x34)); i++) {
         if (M2C_FIELD(p, s32 *, 0x6C) >= 0) {
             fn_8001B480(M2C_FIELD(arg0, s32 *, 0x8C), M2C_FIELD(p, s32 *, 0x6C), 1, i == M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x1C) ? 2 : 3);
         }
