@@ -7,6 +7,18 @@ void fn_800B469C(void *, u32);
 void fn_801A67E0(void *);
 void fn_801B417C(void *, s32);
 
+static inline s16 RoundUpDiv(s16 val, s16 size) {
+    s16 pad;
+    s16 rem;
+
+    pad = size;
+    rem = val % size;
+    if (rem != 0) {
+        pad = rem;
+    }
+    return (s16) (val + (size - pad)) / size;
+}
+
 typedef struct EmbeddedAt14 {
     u8 pad[0x14];
     struct {
