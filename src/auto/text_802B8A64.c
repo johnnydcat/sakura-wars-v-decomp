@@ -1125,21 +1125,23 @@ void fn_803044A0(s32 arg0, s32 arg1, s32 arg2) {
     s32 OSGetTick(void);
     extern volatile u32 lbl_805704A0;
     extern u8 __ErrorInfo[];
-    s32 level;
-    s32 tick;
     s32 offset;
+    s32 tick;
+    u8 *info;
+    s32 level;
 
     level = OSDisableInterrupts();
     if (lbl_805704A0 >= 5) {
         lbl_805704A0 = 0;
     }
-    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x1C) = arg0;
-    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x20) = arg1;
-    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x24) = arg2;
+    info = __ErrorInfo;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = arg0;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = arg1;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = arg2;
     tick = OSGetTick();
     offset = lbl_805704A0 * 0x14;
     lbl_805704A0 = lbl_805704A0 + 1;
-    M2C_FIELD(__ErrorInfo + offset, s32 *, 0x2C) = tick;
+    M2C_FIELD(info + offset, s32 *, 0x2C) = tick;
     OSRestoreInterrupts(level);
 }
 
