@@ -54,6 +54,12 @@ struct ObjBase {
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
+struct Slot3Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+};
 extern "C" void fn_80362FC4(void *, void *);
 extern "C" void fn_80372F2C(void *);
 #pragma cplusplus reset
@@ -1687,6 +1693,13 @@ void __OSPlayTimeAlarmExpired(void) {
     }
     fn_803540A0(stack);
 }
+
+void __init_user(void) {
+    void __init_cpp(void);
+
+    __init_cpp();
+}
+
 #pragma pop
 void fn_803579E0(void) {
     M2C_UNK fn_803578B0();
