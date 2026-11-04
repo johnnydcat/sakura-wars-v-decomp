@@ -29,6 +29,11 @@ struct ActorVt {
     virtual void v45(s32 arg);
 };
 
+struct DelObj {
+    u8 pad[4];
+    virtual ~DelObj();
+};
+
 extern "C" M2C_UNK fn_801A47CC(s32);
 
 extern "C" s32 fn_801C113C(void *);
