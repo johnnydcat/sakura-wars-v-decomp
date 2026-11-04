@@ -901,8 +901,8 @@ s32 fn_801E7B80(void *arg0) {
 }
 
 s32 fn_801E7FD8(void *arg0, s32 arg1) {
-    s32 idx;
     s32 bit;
+    s32 idx;
 
     idx = arg1 / 100 - 1;
     bit = arg1 % 100;
