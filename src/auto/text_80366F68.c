@@ -4227,6 +4227,11 @@ s16 fn_8037F71C(s32 arg0) {
     return M2C_FIELD((arg0 + (fn_8037F7FC() * 0x28)), s16 *, 0x88);
 }
 
+s16 fn_8037F754(s32 arg0) {
+    s32 fn_8037F7FC();
+    return M2C_FIELD((arg0 + (fn_8037F7FC() * 0x28)), s16 *, 0x8A);
+}
+
 f32 fn_8037F78C(s32 arg0) {
     s32 fn_8037F7FC();
     return M2C_FIELD((arg0 + (fn_8037F7FC() * 0x28)), f32 *, 0x8C);
