@@ -4894,6 +4894,18 @@ void fn_803827BC(void *arg0) {
     fn_80354340(M2C_FIELD(arg0, s32 *, 0x54));
 }
 
+#pragma dont_inline on
+void fn_8038283C(void *arg0) {
+    void fn_8038255C(void *);
+    void fn_80382550(void *);
+
+    fn_8038255C(arg0);
+    fn_80382794(arg0);
+    fn_80382550(arg0);
+    fn_80382704(arg0);
+}
+#pragma dont_inline reset
+
 static inline s32 fn_80382880_flag(void *arg0, s32 mask) {
     return M2C_FIELD(arg0, s32 *, 0x68) & mask;
 }
