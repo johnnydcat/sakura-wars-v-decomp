@@ -1528,22 +1528,22 @@ s32 fn_80302F30(void) {
     return lbl_80570458;
 }
 
-void *fn_80302F40(void *arg0) {
+DSPTask *fn_80302F40(DSPTask *task) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    extern void fn_80303870(void *);
+    void fn_80303870(void *);
     extern void fn_803036E0(void *);
     extern void *lbl_80570470;
     M2C_UNK level = OSDisableInterrupts();
 
-    fn_80303870(arg0);
-    M2C_FIELD(arg0, void **, 0) = NULL;
-    M2C_FIELD(arg0, s32 *, 8) = 1;
+    fn_80303870(task);
+    task->state = 0;
+    task->flags = 1;
     OSRestoreInterrupts(level);
-    if (arg0 == lbl_80570470) {
-        fn_803036E0(arg0);
+    if (task == lbl_80570470) {
+        fn_803036E0(task);
     }
-    return arg0;
+    return task;
 }
 
 void *fn_80302FB0(void *arg0) {
@@ -3515,6 +3515,28 @@ M2C_UNK fn_803160B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+M2C_UNK fn_80316110(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 *p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x1C0);
+    u32 reg = *p;
+
+    reg = __rlwimi(reg, arg1, 18, 13, 13);
+    if (arg1 <= 1) {
+        reg = __rlwimi(reg, arg3, 20, 10, 11);
+        reg = __rlwimi(reg, arg2, 16, 14, 15);
+    } else {
+        reg = __rlwimi(reg, arg1, 19, 10, 11);
+        reg |= 0x30000;
+    }
+    reg = __rlwimi(reg, arg4, 19, 12, 12);
+    reg = __rlwimi(reg, arg5, 22, 8, 9);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+    *p = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80316170(s32 arg0, u32 *arg1) {
     extern void *__GXData;
     u32 color = *arg1;
@@ -3563,22 +3585,22 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
-void fn_80316240(s32 arg0, const u32 *arg1) {
+void fn_80316240(s32 arg0, u32 *arg1) {
     extern void *__GXData;
-    u32 color = *arg1;
     u32 reg0;
     u32 reg1;
+    u32 color = *arg1;
 
     reg0 = (arg0 * 2 + 0xE0) << 24;
     reg0 = __rlwimi(reg0, color, 8, 24, 31);
     reg0 = __rlwimi(reg0, color, 12, 12, 19);
     reg0 = __rlwimi(reg0, 8, 20, 8, 11);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg0;
     reg1 = (arg0 * 2 + 0xE1) << 24;
     reg1 = __rlwimi(reg1, color, 24, 24, 31);
     reg1 = __rlwimi(reg1, color, 28, 12, 19);
     reg1 = __rlwimi(reg1, 8, 20, 8, 11);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg0;
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg1;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
