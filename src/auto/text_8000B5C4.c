@@ -2923,6 +2923,25 @@ s32 fn_80018AC8(void) {
     return 0;
 }
 
+#pragma push
+#pragma auto_inline off
+f32 fn_80018CC0(f32 farg0, f32 farg1) {
+    f32 var_f2;
+
+    if (farg0 > farg1) {
+        var_f2 = farg1;
+    } else {
+        farg1 = -farg1;
+        if (farg0 < farg1) {
+            var_f2 = farg1;
+        } else {
+            var_f2 = farg0;
+        }
+    }
+    return var_f2;
+}
+#pragma pop
+
 M2C_UNK fn_80019290(void *arg0, s32 arg1, s32 arg2) {
     extern const f32 lbl_80570F18;
     extern const f32 lbl_80570F54;
