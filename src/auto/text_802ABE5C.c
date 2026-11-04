@@ -10,6 +10,15 @@ typedef struct UnkElem18 {
     f32 f;
 } UnkElem18;
 
+static inline void UnkElem18_set(UnkElem18 *self, f32 one, f32 zero) {
+    self->a = one;
+    self->b = one;
+    self->c = zero;
+    self->d = zero;
+    self->e = zero;
+    self->f = zero;
+}
+
 static inline void UnkElem18_init(UnkElem18 *self) {
     self->a = 1.0f;
     self->b = 1.0f;
@@ -989,9 +998,11 @@ s32 fn_802ADE90(void *arg0) {
         for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
             obj = M2C_FIELD(q, s32 *, 0xC);
             if (obj != 0) {
+                u32 mode;
                 fn_802AE2F0(arg0, j, i, sp18, sp8);
                 result = (fn_80295DB0(obj, sp18) | result) != 0;
-                if (M2C_FIELD(arg0, u32 *, 0xBC) <= 1) {
+                mode = M2C_FIELD(arg0, u32 *, 0xBC);
+                if (mode <= 1) {
                     fn_80295400(obj, 0);
                 } else {
                     fn_80295400(obj, 1);
@@ -1454,7 +1465,6 @@ void fn_802B0170(void *arg0) {
     u8 *mgr;
     s32 prio;
     u8 *node;
-    ListNode *it;
     void *pos;
 
     prio = GetPriority(arg0);
@@ -1463,12 +1473,7 @@ void fn_802B0170(void *arg0) {
     fn_803519D0(lock);
     node = (u8 *) arg0 + 0xF0;
     fn_802B1960((s32) (mgr + 4), (s32) node);
-    for (it = ((ListNode *) (mgr + 8))->next; it != (ListNode *) (mgr + 8); it = it->next) {
-        if (prio < GetPriority((u8 *) it - 0xF0)) {
-            break;
-        }
-    }
-    pos = it;
+    pos = FindByPriority((ListNode *) (mgr + 8), prio);
     fn_802B1930(mgr + 4, &pos, node);
     fn_80351AB0(lock);
 }
