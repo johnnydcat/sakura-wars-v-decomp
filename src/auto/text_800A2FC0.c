@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+#define CE95C_RET M2C_UNK
 
 #pragma cplusplus on
 struct VTask {
@@ -3537,6 +3538,14 @@ void fn_800BBAC0(void *arg0, s16 arg1) {
 void fn_800BBADC(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x50) = farg0;
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x18)), f32 *, 8) = farg0;
+}
+
+M2C_UNK fn_800BBCE0(void *arg0) {
+    extern M2C_UNK lbl_8043B210[24];
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x1800) {
+        M2C_FIELD(arg0, f32 *, 0x94) += (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+    }
 }
 
 M2C_UNK fn_800BBE38(void *arg0) {
