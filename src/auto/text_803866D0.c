@@ -3761,6 +3761,24 @@ void fn_803A0C68(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
 }
 
+void fn_803A0ED0(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
+    extern const f32 lbl_80575BF8;
+    f32 inv = lbl_80575BF8 - t;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+
+    x = arg1[0] * inv + arg2[0] * t;
+    y = arg1[1] * inv + arg2[1] * t;
+    z = arg1[2] * inv + arg2[2] * t;
+    w = arg1[3] * inv + arg2[3] * t;
+    arg0[0] = x;
+    arg0[1] = y;
+    arg0[2] = z;
+    arg0[3] = w;
+}
+
 #pragma dont_inline on
 void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1) {
     void fn_8039EBFC();
