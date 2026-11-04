@@ -1400,6 +1400,24 @@ s32 fn_803547B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
 }
 
+void *fn_803547C0(void *arg0, void *arg1, void *arg2, u32 arg3) {
+    void OSCancelThread(void *);
+    s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
+    void fn_803540A0(void *);
+    extern u8 lbl_804EEA38[];
+
+    if (arg0 != NULL) {
+        if (M2C_FIELD(lbl_804EEA38, u16 *, 0x2C8) == 0) {
+            fn_80353A10(lbl_804EEA38, arg0, arg1, arg2, arg3, 0x1F, 1);
+            fn_803540A0(lbl_804EEA38);
+            return lbl_804EEA38;
+        }
+    } else if (M2C_FIELD(lbl_804EEA38, u16 *, 0x2C8) != 0) {
+        OSCancelThread(lbl_804EEA38);
+    }
+    return NULL;
+}
+
 void *fn_80354860(void) {
     extern u8 lbl_804EEA38[];
 
