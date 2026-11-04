@@ -2828,7 +2828,7 @@ s32 fn_8019F648(void *arg0, u32 arg1) {
     return -1;
 }
 
-s32 fn_8019F8C0(void) {
+s32 fn_8019F8C0(void *arg0) {
     extern const s32 lbl_803C2988[26][2];
     extern s32 lbl_8056FF68;
     const s32 *p;
