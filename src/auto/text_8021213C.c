@@ -148,12 +148,12 @@ void fn_80212DBC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF);
 }
 
-void fn_80212E0C(void *arg0, f64 arg1) {
+void fn_80212E0C(void *arg0, f32 arg1) {
     M2C_UNK fn_80011CE8(s32, f32);
 
     M2C_FIELD(arg0, f32 *, 0xE0) = arg1;
     if (M2C_FIELD(arg0, s32 *, 0xDC) != -1) {
-        fn_80011CE8(M2C_FIELD(arg0, s32 *, 0xDC), arg1);
+        fn_80011CE8(M2C_FIELD(arg0, s32 *, 0xDC), (f32)(f64)arg1);
     }
 }
 
