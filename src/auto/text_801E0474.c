@@ -214,7 +214,6 @@ void fn_801E0FB0(void *arg0) {
     M2C_UNK fn_80095D1C(M2C_UNK);
     s32 fn_801E9438(void *, s32);
     void fn_801E1488(void *, s32);
-    void fn_801E2010();
 
     if (fn_801E9438((void *)fn_80095D1C(0x1014), 1) == 0) {
         fn_801E2010(arg0);
