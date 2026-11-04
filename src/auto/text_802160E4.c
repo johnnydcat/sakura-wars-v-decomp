@@ -245,7 +245,8 @@ static inline s32 inline_8025A390(void *arg0) {
 }
 
 static inline s32 inline_decrement(volatile s32 *count) {
-    return --*count;
+    --*count;
+    return *count;
 }
 
 static inline void inline_set_period(volatile s32 *timer, s32 period) {
