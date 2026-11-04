@@ -1988,6 +1988,13 @@ void fn_8035AE00(void **arg0) {
     *arg0 = lbl_804F8800 + (lbl_8057084C * 0x600) + 0x480;
 }
 
+void fn_8035AE60(void **arg0) {
+    extern u8 lbl_804F9A00[3456];
+    extern s32 lbl_8057084C;
+
+    *arg0 = lbl_804F9A00 + (lbl_8057084C * 0x480);
+}
+
 void fn_8035B230(s32 arg0, s32 arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
