@@ -5043,11 +5043,11 @@ void fn_80270B50(void) {
     lbl_804761B0[0];
 }
 
-M2C_UNK fn_80270B68(void) {
+void fn_80270B68(void) {
     extern volatile s32 lbl_804761B0[];
 
     --lbl_804761B0[0];
-    return lbl_804761B0[0];
+    lbl_804761B0[0];
 }
 
 s32 fn_80270B80(s32 arg0) {
