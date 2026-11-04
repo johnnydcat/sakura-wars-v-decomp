@@ -645,8 +645,11 @@ void fn_802AFBA0(ArchiveReader *arg0, ArchiveHeader *arg1) {
     arg0->unk0 = NULL;
     arg0->unk4 = NULL;
     if (IsValidArchiveHeader(arg1)) {
-        arg0->unk0 = (void *) (arg1->unk10 + (u32) arg1);
-        arg0->unk4 = (void *) (arg1->unk18 + (u32) arg1);
+        u32 second = arg1->unk18 + (u32) arg1;
+        u32 first = arg1->unk10 + (u32) arg1;
+
+        arg0->unk0 = (void *) first;
+        arg0->unk4 = (void *) second;
     }
 }
 
