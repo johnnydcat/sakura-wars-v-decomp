@@ -25,6 +25,19 @@ typedef struct {
     void *unk4;
 } ArchiveReader;
 
+#pragma cplusplus on
+struct VJob {
+    virtual void slot0();
+    virtual void run();
+    u8 pad4[8];
+    u8 unkC;
+};
+extern "C" {
+VJob *fn_802AC0F0(void *);
+M2C_UNK fn_803545C0(void *);
+}
+#pragma cplusplus reset
+
 extern const Row803D75B0 lbl_803D75B0[];
 extern const u16 lbl_803D7AB0[];
 extern const f32 *lbl_80415EE8[];
@@ -471,10 +484,12 @@ void fn_802AF640(void *arg0, u32 arg1) {
     s32 level;
     u8 *cur;
     u8 *next;
+    u8 *end;
 
     level = OSDisableInterrupts();
     next = M2C_FIELD(arg0, u8 **, 8);
-    while (next != (u8 *) arg0 + 8) {
+    end = (u8 *) arg0 + 8;
+    while (next != end) {
         cur = next;
         next = *(u8 **) next;
         if (cur[-0x60] != 0) {
