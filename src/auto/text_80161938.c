@@ -28,6 +28,10 @@ struct VChild : DelBase10 {
 };
 extern "C" M2C_UNK fn_8019C7D0(void *, s32, s32);
 extern "C" void fn_8016FB80(s32);
+struct VSlot1 {
+    virtual void slot0();
+    virtual void slot1(s32);
+};
 #pragma cplusplus reset
 
 extern void *lbl_8056FF88;
