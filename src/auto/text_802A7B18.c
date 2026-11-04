@@ -617,7 +617,7 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         s32 d;
     } Item;
     M2C_UNK fn_802989B0(void *, s32, s32);
-    M2C_UNK fn_802A8CA0(void *);
+    void *fn_802A8CA0(void *);
     extern u8 lbl_80415E78[];
     Item *p;
     Item *end;
