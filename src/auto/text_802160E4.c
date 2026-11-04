@@ -3341,6 +3341,7 @@ s32 fn_8028030C(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+#pragma dont_inline on
 s32 fn_80280398(void *arg0) {
     M2C_UNK fn_80272DCC(M2C_UNK *);
     M2C_UNK fn_80272DD0(M2C_UNK *);
@@ -3365,7 +3366,7 @@ s32 fn_80280398(void *arg0) {
     }
     return var_r31;
 }
-
+#pragma dont_inline reset
 void fn_802805BC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1390) = arg1;
 }
