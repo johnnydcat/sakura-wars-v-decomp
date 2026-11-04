@@ -57,6 +57,16 @@ s32 fn_80092D54(void) {
     return 0;
 }
 
+s32 fn_80092D70(s32 arg0) {
+    s32 fn_8037F970(s32);
+    extern void *lbl_8056FE18;
+
+    if (lbl_8056FE18 != NULL) {
+        return fn_8037F970(M2C_FIELD((u8 *) lbl_8056FE18 + arg0 * 0x1C, s32 *, 0x94));
+    }
+    return 0xFD;
+}
+
 void fn_80092D94(s32 arg0) {
     M2C_UNK fn_8037F9B8(s32, s32);
     extern void *lbl_8056FE18;
