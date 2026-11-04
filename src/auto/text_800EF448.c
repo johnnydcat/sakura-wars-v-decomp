@@ -6179,6 +6179,14 @@ void *fn_8010A540(void *arg0) {
     return arg0;
 }
 
+void fn_8010A584(s32 arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_801A47CC(s32);
+
+    fn_801B3A84(arg0, 0x186A6);
+    fn_801A47CC(arg0);
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8010B2C4(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
