@@ -1,6 +1,15 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase { u8 pad[0x10]; };
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual s32 slot1();
+};
+extern "C" s32 fn_8037C364(void *arg0);
+#pragma cplusplus reset
+
 typedef struct { s32 a, b, c; } Cmd12;
 
 f32 fn_8039DF20(f32 farg0);
