@@ -711,10 +711,11 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
     *arg3 = self->b[arg1 - 1];
 }
 
-void fn_8036B394(void *arg0) {
-    M2C_UNK fn_8036B320(void *, s32);
-    fn_8036B320(arg0, M2C_FIELD(arg0, s32 *, 0xE0));
+void fn_8036B394(void *arg0, f32 arg1, f64 arg2) {
+    void fn_8036B320(void *, u32, f32, f64);
+    fn_8036B320(arg0, M2C_FIELD(arg0, u32 *, 0xE0), arg1, arg2);
 }
+#pragma dont_inline reset
 
 void fn_8036B3BC(void *arg0) {
     s32 old;
