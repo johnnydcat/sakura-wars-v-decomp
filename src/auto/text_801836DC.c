@@ -1417,6 +1417,14 @@ void fn_8019EEA4(void *arg0) {
     }
 }
 
+void fn_8019EEBC(void *arg0) {
+    extern M2C_UNK fn_80011D88(M2C_UNK);
+
+    if (M2C_FIELD(arg0, s32 *, 0x34) == 4) {
+        fn_80011D88(0);
+    }
+}
+
 void fn_8019EF7C(s32 arg0) {
     M2C_UNK fn_80011D94();
     fn_80011D94();
@@ -1487,6 +1495,27 @@ s32 fn_8019F184(void) {
         return M2C_FIELD(temp_r3, s32 *, 0x3F8);
     }
     return 0;
+}
+
+s32 fn_8019F4F0(void *arg0) {
+    s32 fn_8019F284(void *, s32);
+    s32 count;
+    u32 i;
+    char *p;
+    s32 elem;
+
+    count = 0;
+    i = 0;
+    p = arg0;
+    while (i < M2C_FIELD(arg0, u32 *, 0x4E0)) {
+        elem = fn_8019F284(arg0, M2C_FIELD(p, s32 *, 0x354));
+        if (elem != 0 && (M2C_FIELD(elem, s32 *, 0x54) & 0x80000) && !(M2C_FIELD(elem, s32 *, 0xAC) & 0x800)) {
+            count++;
+        }
+        p += 4;
+        i++;
+    }
+    return count;
 }
 
 M2C_UNK fn_8019F588(s32 arg0, s32 arg1) {
