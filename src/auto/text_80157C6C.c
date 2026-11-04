@@ -37,6 +37,15 @@ typedef struct Flags84 {
     u32 bit : 1;
 } Flags84;
 
+static inline BOOL isBusy(void *mgr) {
+    BOOL busy = 0;
+
+    if (M2C_FIELD(mgr, s32 *, 4) != 0 || M2C_FIELD(mgr, s32 *, 8) != 0) {
+        busy = 1;
+    }
+    return busy;
+}
+
 static inline s32 isFlagged84(void) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
