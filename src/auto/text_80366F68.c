@@ -266,6 +266,31 @@ void *fn_80367D38(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80367D90(void *arg0, s32 *arg1, s32 arg2) {
+    s32 fn_80370F34(void);
+    s32 fn_80370F80(s32);
+    s32 fn_803983B8(void *);
+    s32 fn_803983C0(void *);
+    s32 fn_80374FE0(void *);
+    s32 fn_80374F9C(void *);
+    void *obj;
+
+    arg1[1] = arg2;
+    arg1[0] = fn_80370F34();
+    obj = (void *)fn_80370F80(arg2);
+    arg1[9] = (s32)obj;
+    if (obj == NULL) {
+        return 0;
+    }
+    arg1[2] = M2C_FIELD(obj, s32 *, 0x38);
+    arg1[3] = fn_803983B8((u8 *)obj + 0x68);
+    arg1[4] = fn_803983C0((u8 *)obj + 0x68);
+    arg1[5] = fn_80374FE0(obj);
+    arg1[6] = fn_80374F9C(obj);
+    arg1[7] = 0;
+    return 1;
+}
+
 s32 fn_8036965C(void *arg0) {
     s32 flag;
 
@@ -3077,6 +3102,7 @@ void fn_80379BCC(char *arg0, s32 arg1) {
     sprintf(arg0, lbl_803DA0B8 + 3, arg1);
 }
 
+#pragma dont_inline on
 M2C_UNK fn_80379C6C(void *fmt, ...) {
     M2C_UNK fn_8021AC84(char *, void *, va_list);
     va_list ap;
