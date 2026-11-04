@@ -13074,6 +13074,29 @@ s32 fn_80138B2C(void *arg0, s32 arg1) {
     return fn_801C8110(arg0, arg1);
 }
 
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+extern "C" void *fn_80138CF4(void *arg0, s32 arg1) {
+    extern u8 lbl_803FFF8C[];
+    extern u8 lbl_803BF468[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803FFF8C;
+        M2C_FIELD(arg0, void **, 0x14) = lbl_803FFF8C + 0xC;
+        M2C_FIELD(arg0, ActorVt **, 0x2C)->v45(0x19);
+        M2C_FIELD(arg0, ActorVt **, 0x2C)->v45(0x1A);
+        fn_8000ECA8(lbl_803BF468 + 0x20);
+        fn_80147574(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+#pragma pop
+
 s32 fn_80138F4C(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
