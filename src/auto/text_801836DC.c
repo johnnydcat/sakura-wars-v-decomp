@@ -211,6 +211,23 @@ struct ClipObj {
 extern "C" void fn_801C16CC(ActorVt *arg0, s32 arg1);
 extern "C" M2C_UNK fn_80175CA0(s32, void *, s32, s32);
 extern "C" M2C_UNK fn_80143794(void *, u8 *, s32, s32, s32);
+extern "C" s32 fn_801866F0(void *, s32);
+
+static inline void *GetUnk80(void) {
+    extern void *lbl_8056FF88;
+
+    return lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
+}
+
+static inline void *FindInUnk80(void) {
+    extern s32 lbl_8056FF68;
+    void *mgr = GetUnk80();
+
+    if (mgr != NULL) {
+        return (void *) fn_801866F0(mgr, ((s32 *) lbl_8056FF68)[2]);
+    }
+    return NULL;
+}
 
 static inline s32 ActorHasFlag100(const void *arg0) {
     return M2C_FIELD(arg0, const s32 *, 0xAC) & 0x100;
