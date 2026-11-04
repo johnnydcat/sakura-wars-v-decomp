@@ -4193,6 +4193,7 @@ s32 fn_800BE65C(s32 *arg0) {
     s32 count;
     u32 x;
     u32 y;
+    u32 len;
     u32 size;
     u8 *cur;
     u8 *end;
@@ -4200,11 +4201,12 @@ s32 fn_800BE65C(s32 *arg0) {
     count = 0;
     x = arg0[1];
     y = arg0[2];
+    len = (x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24);
     size = ((y << 8) & 0xFF0000) | (y << 24);
     size = (size & ~0xFF00) | ((y >> 8) & 0xFF00);
     size = (size & ~0xFF) | (y >> 24);
     cur = (u8 *) arg0 + size;
-    end = ((x >> 24) | ((x >> 8) & 0xFF00) | (x << 24) | ((x << 8) & 0xFF0000)) + cur;
+    end = (u8 *) (len + (u32) cur);
     while (cur != NULL && (u32) cur < (u32) end) {
         count++;
         cur = (u8 *) fn_800BE5A4((s32 *) cur);
