@@ -1312,7 +1312,7 @@ s32 fn_80169420(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-#pragma dont_inline reset
+#pragma dont_inline on
 s32 fn_8016951C(s32 arg0, s32 arg1) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -1353,7 +1353,7 @@ s32 fn_8016951C(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-
+#pragma dont_inline reset
 s32 fn_80169618(s32 arg0, s32 arg1) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
