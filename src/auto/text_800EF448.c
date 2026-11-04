@@ -6784,10 +6784,16 @@ void fn_8010ED3C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+typedef struct {
+    s32 id;
+    u8 data[0x10];
+    s32 val;
+} Entry_803BCC20;
+
 const void *fn_8010EDAC(s32 arg0) {
-    extern const struct { s32 id; u8 data[0x14]; } lbl_803BCC20[6];
+    extern const Entry_803BCC20 lbl_803BCC20[6];
     extern const u8 lbl_803C4918[];
-    const struct { s32 id; u8 data[0x14]; } *p = (const void *) lbl_803BCC20;
+    const Entry_803BCC20 *p = (const void *) lbl_803BCC20;
 
     if (p[0].id == arg0) {
         return p[0].data;
