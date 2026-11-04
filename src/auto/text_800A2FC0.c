@@ -16,6 +16,14 @@ struct VChild {
 };
 #pragma cplusplus reset
 
+static inline u32 Flags_Test(void *arg0, u32 mask) {
+    return M2C_FIELD(arg0, u32 *, 4) & mask;
+}
+
+static inline void Flags_Clear(void *arg0, u32 mask) {
+    M2C_FIELD(arg0, u32 *, 4) &= ~mask;
+}
+
 typedef struct Elem14 {
     u8 pad[0x14];
 } Elem14;
@@ -3238,7 +3246,8 @@ M2C_UNK fn_800D7FE8(void *arg0, s32 arg1) {
     fn_800D7E74(arg0, arg1);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803ED400;
     M2C_FIELD(arg0, s32 *, 0) = 0x424C5353;
-    M2C_FIELD(arg0, Triple *, 0x50) = lbl_803C9750;
+    M2C_FIELD(arg0, u64 *, 0x50) = M2C_FIELD(&lbl_803C9750, u64 *, 0);
+    M2C_FIELD(arg0, s32 *, 0x58) = lbl_803C9750.unk8;
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
