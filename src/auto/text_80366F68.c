@@ -1546,6 +1546,16 @@ void fn_80375EB0(void) {
     lbl_80570A68 += 1;
 }
 
+void fn_80375EC0(void) {
+    extern s32 lbl_80570A68;
+    s32 temp_r3;
+
+    temp_r3 = lbl_80570A68;
+    if (temp_r3 != 0) {
+        lbl_80570A68 = temp_r3 - 1;
+    }
+}
+
 s32 fn_80375ED8(void) {
     extern s32 lbl_80570A68;
     return lbl_80570A68;
