@@ -470,7 +470,7 @@ void fn_80096AD8(void *arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" M2C_UNK fn_80096AF8(void *arg0, s32 arg1, void *arg2, s32 arg3) {
+extern "C" Af8Ret fn_80096AF8(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 spC;
     s32 sp8;
     Obj *obj;
