@@ -750,10 +750,10 @@ s32 fn_800A7DA8(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
 }
 
 s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, u8 *arg3) {
-    u32 end = arg1 + arg2;
-    u32 hdrEnd = (u32) (arg3 + M2C_FIELD(arg3, s32 *, 4) + 0x118);
-    u32 start;
     u32 dataEnd;
+    u32 start;
+    u32 hdrEnd = (u32) (arg3 + M2C_FIELD(arg3, s32 *, 4) + 0x118);
+    u32 end = arg1 + arg2;
 
     if ((u32) arg3 < arg1) {
         return 0;
@@ -3735,7 +3735,7 @@ extern "C" void fn_800D3BC8(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void fn_800D3DE4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_800D3D50(s32, u32, s32);
+    void fn_800D3D50(s32, u32, s32);
     M2C_UNK fn_800D3D7C(s32, s32);
     u32 var_r31;
 
