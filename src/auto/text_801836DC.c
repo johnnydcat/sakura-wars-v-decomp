@@ -1238,7 +1238,7 @@ extern "C" M2C_UNK fn_80187980(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-void fn_80187B08(void *arg0) {
+extern "C" void fn_80187B08(void *arg0) {
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
     extern void *lbl_8056FF88;
@@ -2948,6 +2948,7 @@ extern "C" void *fn_80198840(void *arg0) {
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x41);
     return arg0;
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 void fn_80198910(void *arg0) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
