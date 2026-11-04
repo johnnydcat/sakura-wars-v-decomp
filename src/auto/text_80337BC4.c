@@ -5385,6 +5385,8 @@ s32 NWC24SuspendScheduler(void) {
     return ret;
 }
 
+#pragma pop
+
 #pragma push
 #pragma auto_inline off
 s32 fn_803563E0(s32 arg0, s32 arg1) {
