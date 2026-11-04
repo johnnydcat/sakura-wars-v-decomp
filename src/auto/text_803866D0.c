@@ -1628,6 +1628,24 @@ M2C_UNK fn_80391A10(void *arg0, s32 *arg1, s32 arg2, f32 farg0) {
         } while (var_r30 != 0);
     }
 }
+
+void fn_80391F84(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, void *arg4, void *arg5, f32 farg0) {
+    extern const f32 lbl_80575984;
+    f32 temp_f2;
+    u32 idx;
+
+    temp_f2 = M2C_FIELD(arg5, f32 *, 0x98);
+    if (temp_f2 > lbl_80575984) {
+        idx = (u32) fn_8039AE3C(farg0 * temp_f2) % M2C_FIELD(arg5, u32 *, 0x94);
+    } else {
+        idx = fn_8039AE3C((farg0 * fn_8039AE58(M2C_FIELD(arg5, s32 *, 0x94))) / M2C_FIELD(arg4, f32 *, 0x50));
+    }
+    *arg0 = M2C_FIELD(arg5, f32 **, 0x9C)[idx * 4];
+    *arg1 = M2C_FIELD(arg5, f32 **, 0x9C)[idx * 4 + 1];
+    *arg2 = M2C_FIELD(arg5, f32 **, 0x9C)[idx * 4 + 2];
+    *arg3 = M2C_FIELD(arg5, f32 **, 0x9C)[idx * 4 + 3];
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_80392070(f32 *arg0, f32 *arg1, void *arg2, void *arg3, f32 farg0) {
@@ -3857,27 +3875,28 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
 }
 
 void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
+    struct Sub1 { u8 pad[0xC]; u32 flags; };
+    struct Sub2 { u8 pad[0x38]; u32 mode; };
+    struct All { u8 pad0[0x5C]; s32 enabled; u8 pad1[0x480 - 0x60]; struct Sub1 s1; u8 pad2[0x538 - 0x490]; struct Sub2 s2; };
     extern s32 lbl_8056EB40[];
     extern s32 lbl_8056E020[];
-    u8 *p = (u8 *) lbl_8056E020;
-    s32 *a = (s32 *) (p + 0);
-    s32 *b;
+    struct All *p = (struct All *) lbl_8056E020;
+    struct Sub1 *s1;
+    struct Sub2 *s2;
     s32 v;
-    u32 mode;
 
     *arg0 = lbl_8056EB40[0];
     *arg1 = lbl_8056EB40[1];
     v = lbl_8056EB40[2];
     *arg2 = v;
-    if (a[0x17] != 0) {
-        b = (s32 *) (p + 0x480);
-        if (b[3] & 1) {
-            b = (s32 *) (p + 0x538);
-            mode = b[0xE];
-            if (mode == 2) {
+    if (p->enabled != 0) {
+        s1 = &p->s1;
+        if (s1->flags & 1) {
+            s2 = &p->s2;
+            if (s2->mode == 2) {
                 *arg1 = v;
                 *arg0 = v;
-            } else if (mode == 1) {
+            } else if (s2->mode == 1) {
                 v = *arg1;
                 *arg2 = v;
                 *arg0 = v;
@@ -3892,14 +3911,13 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
             *arg1 = v;
         }
     } else {
-        b = (s32 *) (p + 0x480);
-        if (b[3] & 1) {
-            b = (s32 *) (p + 0x538);
-            mode = b[0xE];
-            if (mode == 2) {
+        s1 = &p->s1;
+        if (s1->flags & 1) {
+            s2 = &p->s2;
+            if (s2->mode == 2) {
                 *arg1 = v;
                 *arg0 = v;
-            } else if (mode == 0) {
+            } else if (s2->mode == 0) {
                 *arg2 = *arg0;
             } else {
                 *arg2 = *arg1;
@@ -7958,7 +7976,7 @@ static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g,
 }
 
 #pragma push
-#pragma auto_inline off
+#pragma dont_inline on
 void fn_803A966C(void *arg0, void *arg1) {
     void fn_803A580C();
     void fn_803A57F4();
@@ -8925,11 +8943,13 @@ void fn_803AC57C(s32 *out, s32 *src, s32 *other) {
         s32 refcount;
         char data[1];
     } *rep, *rhs;
+    s32 *self;
     u8 *data;
     s32 length;
     s32 res;
 
     rep = (struct StrRep *)*src;
+    self = out;
     if (rep != NULL) {
         rep->refcount++;
     }
@@ -8949,11 +8969,11 @@ void fn_803AC57C(s32 *out, s32 *src, s32 *other) {
         if (data == NULL || length <= 0) {
             res = (s32)rep;
         } else if (rep == NULL) {
-            res = fn_803ACD98(out, data, length, 0);
+            res = fn_803ACD98(self, data, length, 0);
         } else {
-            res = fn_803ACF1C(out, rep, data, length);
+            res = fn_803ACF1C(self, rep, data, length);
         }
-        *out = res;
+        *self = res;
     } else {
         rhs = (struct StrRep *)*other;
         if (rhs != NULL) {
