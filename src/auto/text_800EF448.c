@@ -11724,17 +11724,19 @@ s32 fn_8012CF28(void *arg0) {
 }
 
 s32 fn_8012D50C(s32 arg0, s32 arg1) {
-    s32 fn_801C8110(s32, s32);
+    M2C_UNK fn_801C8110();
+    void *p;
     s32 r;
 
     if (arg1 == 3) {
         r = 0;
-        if (M2C_FIELD(arg0, s32 *, 0x6C) == 0 && M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x4D0) != 0) {
+        p = M2C_FIELD(arg0, void **, 0x4C);
+        if (M2C_FIELD(arg0, s32 *, 0x6C) == 0 && M2C_FIELD(p, s32 *, 0x4D0) != 0) {
             r = 1;
         }
         return r;
     }
-    return fn_801C8110(arg0, arg1);
+    return fn_801C8110();
 }
 
 #pragma dont_inline on
@@ -15395,6 +15397,35 @@ void fn_80145648(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s16 *, 0xC) = -1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80145B7C(void **arg0, s32 arg1, s32 arg2, u32 arg3) {
+    void *fn_8019F1A4(s32, s32);
+    M2C_UNK fn_801C8D28(void *);
+    s32 fn_803767F0(void *, s32);
+    extern s32 lbl_8056FFBC;
+    void *obj;
+    void *found;
+    void *node;
+
+    for (node = *arg0; node != NULL; node = M2C_FIELD(node, void **, 4)) {
+        obj = *(void **) node;
+        if (arg3 != M2C_FIELD(obj, u32 *, 0x7C)) {
+            M2C_FIELD(obj, u32 *, 0x7C) = arg3;
+            if (M2C_FIELD(obj, s8 *, 0x84) == 0 && M2C_FIELD(obj, s16 *, 0x82) >= 0) {
+                found = fn_8019F1A4(lbl_8056FFBC + 0x64, M2C_FIELD(obj, s16 *, 0x82));
+                if (found != NULL && arg1 == M2C_FIELD(found, s32 *, 0x45C)) {
+                    fn_801C8D28(found);
+                    if (fn_803767F0((char *) found + 0x244, arg2) != 0) {
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+#pragma use_lmw_stmw reset
 
 void fn_80145C34(void *arg0, s32 arg1) {
     extern u8 lbl_80401228[];
