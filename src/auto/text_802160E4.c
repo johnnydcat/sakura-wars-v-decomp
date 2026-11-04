@@ -7393,18 +7393,20 @@ void fn_80289160(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     M2C_UNK fn_8021864C(void *, void *, s32);
     extern s8 lbl_803D2764[];
     s32 i;
+    s32 p;
 
+    p = arg0;
     *arg2 = 0;
     *arg3 = 0;
     if (arg0 == 0 || arg1 <= 0) {
         return;
     }
     for (i = 0; i < arg1; i++) {
-        if (fn_8021864C((void *)arg0, lbl_803D2764 + 0x1F, 1) == 0 && fn_8021864C((void *)arg0, lbl_803D2764, 8) == 0) {
-            *arg2 = arg0;
-            *arg3 = arg0 == 0 ? 0 : 0x23;
+        if (fn_8021864C((void *)p, lbl_803D2764 + 0x1F, 1) == 0 && fn_8021864C((void *)p, lbl_803D2764, 8) == 0) {
+            *arg2 = p;
+            *arg3 = p == 0 ? 0 : 0x23;
         }
-        arg0++;
+        p++;
     }
 }
 #pragma use_lmw_stmw reset
