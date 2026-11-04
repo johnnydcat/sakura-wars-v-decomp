@@ -16633,12 +16633,14 @@ void *fn_801423C4(void *arg0, s32 arg1) {
 extern "C" s32 fn_80142478(void *arg0) {
     DelObj0 *child = M2C_FIELD(arg0, DelObj0 **, 0x50);
 
-    if (child != NULL && !(M2C_FIELD(child, s32 *, 0x18) & 0x08000000)) {
-        return 0;
-    }
     if (child != NULL) {
-        delete child;
-        M2C_FIELD(arg0, void **, 0x50) = NULL;
+        if (!(M2C_FIELD(child, s32 *, 0x18) & 0x08000000)) {
+            return 0;
+        }
+        if (child != NULL) {
+            delete child;
+            M2C_FIELD(arg0, void **, 0x50) = NULL;
+        }
     }
     return 1;
 }
