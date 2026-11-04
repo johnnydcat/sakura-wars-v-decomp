@@ -1,4 +1,5 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
+#pragma function_align 4
 #include "common.h"
 
 typedef struct UnkTblEntry {
@@ -4230,6 +4231,30 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
         M2C_FIELD(arg1, u32 *, 0xB0) = b0;
         M2C_FIELD(arg1, s32 *, 0x3D4) = arg0 + 0x50C;
         fn_801CBE8C(arg1);
+    }
+}
+
+void fn_80103B20(void *arg0, void *arg1) {
+    extern void *lbl_8056FF68;
+    extern s32 lbl_8056FF6C;
+    s16 v;
+    s32 mask;
+    s32 cur;
+    void *p;
+
+    if (arg1 != NULL) {
+        M2C_FIELD(arg1, u32 *, 0xAC) &= ~0x200;
+        v = M2C_FIELD(arg1, s16 *, 0x78);
+        M2C_FIELD(arg1, s16 *, 0x7A) = v;
+        mask = 1 << M2C_FIELD(arg1, s32 *, 0x94);
+        M2C_FIELD(arg1, s16 *, 0x7C) = v;
+        p = lbl_8056FF68;
+        cur = M2C_FIELD(p, s32 *, 0x248);
+        if (cur & mask) {
+            if (lbl_8056FF6C == 0 && lbl_8056FF6C == 0) {
+                M2C_FIELD(p, s32 *, 0x248) = -mask + cur;
+            }
+        }
     }
 }
 
