@@ -465,6 +465,36 @@ __repair_addr = (char *)(0x160 + (u8 *) arg0);
 }
 
 #pragma dont_inline on
+void *fn_803B0BC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_803B00E4(void *, s32);
+    M2C_UNK fn_803B1ECC(void *);
+    void *fn_803B1438(void *, s32);
+    s32 fn_803B20BC(void *, s32, s32);
+    u32 fn_8037EF34(u32);
+    extern u8 lbl_8043A020[];
+    u32 x;
+
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, void **, 0) = (u8 *) arg0 + 0x68;
+        M2C_FIELD(arg0, void **, 0x50) = (u8 *) arg0 + 0x68;
+        fn_803B1ECC((u8 *) arg0 + 0x68);
+    }
+    fn_803B00E4(arg0, 0);
+    fn_803B1438((u8 *) arg0 + 0x50, 0);
+    M2C_FIELD(arg0, void **, 0x48) = lbl_8043A020;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x10) = lbl_8043A020 + 0x34;
+    M2C_FIELD(arg0, void **, 0x60) = lbl_8043A020 + 0x1C;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x160) = (u8 *) arg0 + 0x68 - M2C_FIELD(arg0, u8 **, 0);
+    x = fn_8037EF34(0x53464457);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    if (fn_803B20BC(M2C_FIELD(arg0, void **, 0), arg2, arg3) == 0) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x1C) = 1;
+    }
+    return arg0;
+}
+#pragma dont_inline reset
+
+#pragma dont_inline on
 void *fn_803B0CB4(void *arg0, s32 arg1) {
     void fn_803B27B8(s32);
     void *fn_803B14DC(void *, s32);
