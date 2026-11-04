@@ -35,6 +35,12 @@ extern "C" M2C_UNK fn_8018E600(void *);
 extern "C" M2C_UNK fn_8018CD3C(void *);
 #pragma cplusplus reset
 
+extern M2C_UNK lbl_8056FF88;
+
+static inline void *GetField88(void) {
+    return (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL;
+}
+
 static inline BOOL Actor_IsKind(void *arg0, s32 kind) {
     return fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == kind;
 }
