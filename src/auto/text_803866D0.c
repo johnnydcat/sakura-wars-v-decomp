@@ -1931,6 +1931,22 @@ void fn_8039AB58(void) {
     fn_8037D0E8(lbl_80570BB0, 0);
 }
 
+void fn_8039AC5C(u32 arg0) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_802BB4A0();
+    u32 fn_802BC670();
+    s32 level;
+
+    if (fn_802BC670() < arg0) {
+        level = OSDisableInterrupts();
+        while (fn_802BC670() < arg0) {
+            fn_802BB4A0();
+        }
+        OSRestoreInterrupts(level);
+    }
+}
+
 void fn_8039AD90(void) {
     extern u8 lbl_8056E008[720];
     void fn_80382D68(s32, s32);
