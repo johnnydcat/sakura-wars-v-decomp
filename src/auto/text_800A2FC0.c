@@ -672,6 +672,20 @@ s32 fn_800A9720(s32 arg0) {
     return arg0;
 }
 
+u16 fn_800A9910(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    void *fn_800A99EC(void *, s32);
+    extern char lbl_803B8E98[];
+    void *entry;
+
+    entry = fn_800A99EC(arg0, arg1);
+    if (entry == NULL || arg2 < 0 || arg2 >= M2C_FIELD(entry, s32 *, 4)) {
+        fn_8000ED4C(lbl_803B8E98, arg1, arg2);
+        return 0x7516;
+    }
+    return M2C_FIELD(M2C_FIELD(entry, u8 **, 0xC) + arg2 * 8, u16 *, 4);
+}
+
 void *fn_800A9994(void *arg0, s32 arg1) {
     s32 *base;
     s32 n;
