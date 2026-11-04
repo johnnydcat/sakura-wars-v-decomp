@@ -5845,7 +5845,7 @@ s32 fn_803A52C8(void *arg0) {
     return var_r4 + 1;
 }
 
-s32 fn_803A5324(u32 arg0) {
+u8 fn_803A5324(u32 arg0) {
     return (arg0 >> 2U) & 0xF;
 }
 
