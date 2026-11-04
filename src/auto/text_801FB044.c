@@ -32,6 +32,12 @@ typedef struct Entry801FCCDC {
     s32 extra;
 } Entry801FCCDC;
 
+typedef struct Table801FCCDC {
+    u8 pad[0xE8];
+    s32 count;
+    Entry801FCCDC entries[64];
+} Table801FCCDC;
+
 void fn_801FB838(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (M2C_FIELD(arg0, s32 *, 0xAC) | (1 << arg1));
