@@ -616,12 +616,12 @@ void fn_80202838(void *arg0) {
     s32 fn_80096C94(s32);
     void fn_80096D40(s32, s32, s32 *);
     void fn_800B6BC4(void *, s32);
-    s32 sp8;
-    s32 spC;
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
     s32 sp1C;
+    s32 sp18;
+    s32 sp14;
+    s32 sp10;
+    s32 spC;
+    s32 sp8;
 
     sp1C = 3;
     fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), void **, 0x38), s32 *, 4), 3, &sp1C);
