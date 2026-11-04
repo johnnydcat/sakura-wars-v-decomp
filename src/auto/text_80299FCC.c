@@ -1072,7 +1072,7 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 extern u16 lbl_8048C208[];
 u16 *fn_802A01D0(void *arg0, s32 arg1) {
     if (arg1 < 0x10) {
-        return &M2C_FIELD(arg0, u16 *, 0x140 + arg1 * 2);
+        return (u16 *) ((u8 *) arg0 + arg1 * 2 + 0x140);
     }
     if (arg1 < 0x20) {
         return &lbl_8048C208[arg1 - 0x10];
