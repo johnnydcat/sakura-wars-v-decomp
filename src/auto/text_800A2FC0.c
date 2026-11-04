@@ -179,6 +179,20 @@ u32 fn_800A40E0(void *arg0) {
     return id;
 }
 
+void *fn_800A4198(void *arg0) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    s32 *fn_8009A3D0(s32);
+    extern const char lbl_803B8C60[];
+    s32 *temp_r3;
+
+    temp_r3 = fn_8009A3D0(M2C_FIELD(arg0, s32 *, 0x48));
+    if (temp_r3 == NULL || *temp_r3 != 0x4D534352) {
+        fn_8000ED4C((char *) (lbl_803B8C60 + 0x89));
+        return NULL;
+    }
+    return temp_r3;
+}
+
 void fn_800A41EC(void *arg0) {
     M2C_UNK fn_8009A400(s32);
     fn_8009A400(M2C_FIELD(arg0, s32 *, 0x48));
