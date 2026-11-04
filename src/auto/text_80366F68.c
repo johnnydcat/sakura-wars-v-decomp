@@ -3639,6 +3639,23 @@ s32 fn_803744B8(void *arg0) {
     return M2C_FIELD(arg0, u32 *, 0x78) <= 1;
 }
 
+s32 fn_80374E1C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80374E8C(s32, s32);
+    M2C_UNK fn_8036A57C(s32, s32);
+    M2C_UNK fn_8039FF94(void *, s32);
+    s32 flags = M2C_FIELD(arg0, s32 *, 4);
+
+    if ((flags & 0x8000) || (flags & 0x4000)) {
+        fn_8036A57C(3, 0x1F);
+        return 0;
+    }
+    fn_80374E8C(arg0, arg1);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x1000) {
+        fn_8039FF94((u8 *)arg0 + 0x24, 1);
+    }
+    return 1;
+}
+
 s32 fn_80374F9C(void *arg0) {
     M2C_UNK fn_8036A57C(M2C_UNK, M2C_UNK);
     const s32 *obj = arg0;
