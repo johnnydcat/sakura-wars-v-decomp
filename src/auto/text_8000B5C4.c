@@ -3552,6 +3552,24 @@ void fn_80014718(void) {
     fn_8037FA3C();
 }
 
+M2C_UNK fn_800147A0() {
+    M2C_UNK fn_80014E60(void *);
+    void fn_80014F44(void *);
+    M2C_UNK fn_8037FAA4();
+    extern ListNode214 *lbl_8056FD08;
+    ListNode214 *p;
+
+    for (p = lbl_8056FD08; p != NULL; p = M2C_FIELD(p, ListNode214 **, 0x214)) {
+        if (M2C_FIELD(p, s32 *, 0x1C0) != 0) {
+            fn_80014E60(p);
+        }
+    }
+    fn_8037FAA4();
+    for (p = lbl_8056FD08; p != NULL; p = M2C_FIELD(p, ListNode214 **, 0x214)) {
+        fn_80014F44(p);
+    }
+}
+
 void *fn_8001480C(void *arg0, s32 arg1) {
     M2C_UNK fn_800148F4(void *, void *);
     M2C_UNK fn_8037EF38();
@@ -10972,15 +10990,16 @@ void fn_80047944(void *arg0) {
     f32 fn_80022DB8(void *, u32);
     extern const f32 lbl_805713D0;
     extern const f32 lbl_805713D4;
-    f32 *src;
     u32 raw;
+    f32 *src;
     f32 t;
 
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+    t = t * t;
     src = M2C_FIELD(arg0, f32 **, 0x2C);
-    t = lbl_805713D4 * (t * t);
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), Madd_80047944(t, SwapF32p_8004747C(&src[0]), lbl_805713D0), Madd_80047944(t, SwapF32p_8004747C(&src[1]), lbl_805713D0), Madd_80047944(t, SwapF32p_8004747C(&src[2]), lbl_805713D0), lbl_805713D0);
+    t = lbl_805713D4 * t;
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), t * SwapF32p_8004747C(&src[0]) + lbl_805713D0, t * SwapF32p_8004747C(&src[1]) + lbl_805713D0, t * SwapF32p_8004747C(&src[2]) + lbl_805713D0, lbl_805713D0);
 }
 
 #pragma dont_inline on
@@ -11350,14 +11369,14 @@ void fn_80048C38(s32 *arg0) {
 void fn_80048C48(void *arg0, f32 farg0) {
     extern const f32 lbl_805713F0;
     f32 *p;
-    f32 x;
-    f32 y;
     f32 z;
+    f32 y;
+    f32 x;
 
     p = M2C_FIELD(arg0, f32 **, 0x2C);
-    z = farg0 * SwapF32p_8004747C(&p[2]);
-    y = farg0 * SwapF32p_8004747C(&p[1]);
-    x = farg0 * SwapF32p_8004747C(&p[0]);
+    z = farg0 * ReadSwapF32(&p[2]);
+    y = farg0 * ReadSwapF32(&p[1]);
+    x = farg0 * ReadSwapF32(&p[0]);
     M2C_FIELD(arg0, f32 *, 0x34) = y;
     M2C_FIELD(arg0, f32 *, 0x38) = z;
     M2C_FIELD(arg0, f32 *, 0x30) = x;
