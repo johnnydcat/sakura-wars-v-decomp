@@ -2812,12 +2812,14 @@ s32 fn_800BF544(void *arg0) {
 }
 
 M2C_UNK fn_800BF56C(void *arg0) {
-    s32 temp_r4 = M2C_FIELD(arg0, s32 *, 0x64);
-
-    if ((u32) (temp_r4 - 3) <= 1U) {
-        M2C_FIELD(arg0, s32 *, 0x64) = 5;
-    } else if (temp_r4 == 1) {
+    switch (M2C_FIELD(arg0, s32 *, 0x64)) {
+    case 1:
         M2C_FIELD(arg0, s32 *, 0x64) = 2;
+        break;
+    case 3:
+    case 4:
+        M2C_FIELD(arg0, s32 *, 0x64) = 5;
+        break;
     }
 }
 
