@@ -140,6 +140,19 @@ void fn_801E2308(void *arg0, f32 farg0, f32 farg1) {
     fn_801E2260(arg0, farg0);
     fn_801E22B4(arg0, farg1);
 }
+
+void fn_801E2960(void *arg0) {
+    M2C_UNK fn_800B1034(void *);
+    void *temp;
+
+    if (M2C_FIELD(arg0, s32 *, 0x88) != 0) {
+        temp = M2C_FIELD(arg0, void **, 0x38);
+        if (temp != NULL) {
+            fn_800B1034(temp);
+        }
+    }
+}
+
 #pragma dont_inline reset
 
 void fn_801E2980(void *arg0, s32 arg1) {
