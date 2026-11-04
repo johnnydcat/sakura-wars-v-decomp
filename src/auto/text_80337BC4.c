@@ -2210,7 +2210,7 @@ void nandGenerateAbsPath(char *absPath, const char *path) {
     u32 strlen(const char *);
     char *strcpy(char *, const char *);
     void nandConvertPath(char *, const char *, const char *);
-    s32 len;
+    u32 len;
 
     if (strlen(path) == 0) {
         strcpy(absPath, "");
@@ -2222,8 +2222,12 @@ void nandGenerateAbsPath(char *absPath, const char *path) {
     }
     strcpy(absPath, path);
     len = strlen(absPath);
-    if (len != 0 && *(len + absPath - 1) == '/' && len - 1 != 0) {
-        *(len + absPath - 1) = 0;
+    if (len != 0) {
+        char *end = len + absPath;
+
+        if (end[-1] == '/' && len - 1 != 0) {
+            end[-1] = 0;
+        }
     }
 }
 
@@ -4995,6 +4999,8 @@ s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
     DCInvalidateRange(lbl_804FA8C0[channel], lbl_805708C4 * 2);
     return space;
 }
+
+#pragma opt_common_subs reset
 
 #pragma push
 #pragma auto_inline off
