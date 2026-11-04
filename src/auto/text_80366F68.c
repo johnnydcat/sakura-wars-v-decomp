@@ -632,6 +632,22 @@ s32 fn_8036C1D8(void) {
     return 1;
 }
 
+s32 fn_8036C318(void) {
+    extern void *lbl_805709F0;
+    s32 fn_8036C51C();
+    s32 var_r0;
+
+    var_r0 = 0;
+    if (lbl_805709F0 != NULL) {
+        fn_8036C51C(lbl_805709F0);
+        if (M2C_FIELD(lbl_805709F0, s32 *, 0x20) != 0) {
+            M2C_FIELD(lbl_805709F0, s32 *, 0x20) = 0;
+        }
+        var_r0 = 1;
+    }
+    return var_r0;
+}
+
 s32 fn_8036C368(void) {
     extern void *lbl_805709F0;
     s32 fn_8036C840(void *);
@@ -2315,22 +2331,23 @@ void fn_8037CEB0(void) {
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-u32 fn_8037CEBC(u8 *arg0, u32 arg1, u8 arg2, u8 arg3) {
+u32 fn_8037CEBC(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
     s32 fn_8037D184(void *, s32);
     M2C_UNK fn_8037EEDC(void *, s32, s32);
     s32 fn_80379B6C(void);
     s32 count;
+    u8 *dst = arg0;
 
-    count = fn_8037D184(arg0, 0);
+    count = fn_8037D184(dst, 0);
     if (arg3 == 0) {
-        fn_8037EEDC(arg0, arg2, count);
+        fn_8037EEDC(dst, arg2, count);
     } else {
-        arg2 &= ~arg3;
+        arg2 &= (u8)~arg3;
         while (count != 0) {
             arg1 ^= fn_80379B6C();
             count--;
-            *arg0 = arg2 | ((u8)arg1 & arg3);
-            arg0++;
+            *dst = arg2 | ((u8)arg1 & arg3);
+            dst++;
         }
     }
     return arg1;
