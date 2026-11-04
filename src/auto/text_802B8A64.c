@@ -1100,12 +1100,17 @@ u8 fn_80302C24(void *arg0, void *arg1) {
 
 void fn_80302CB4(u32 arg0, void *arg1) {
     u16 i;
+    s32 n;
+    u16 *p;
+    u16 a;
+    u16 b;
 
     if (arg0 > 1) {
-        for (i = 0; (s32) i < (s32) (arg0 - 1); i++) {
-            u16 *p = (u16 *) ((u8 *) arg1 + (i * 2));
-            u16 b = M2C_FIELD(p, u16 *, 0x50);
-            u16 a = M2C_FIELD(p, u16 *, 0x4E);
+        n = arg0 - 1;
+        for (i = 0; (s32) i < n; i++) {
+            p = (u16 *) ((u8 *) arg1 + (i * 2));
+            b = M2C_FIELD(p, u16 *, 0x50);
+            a = M2C_FIELD(p, u16 *, 0x4E);
 
             if (a > b) {
                 M2C_FIELD(p, u16 *, 0x4E) = b;
@@ -2306,7 +2311,7 @@ void fn_80315100(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_80315110(u32 *arg0, s32 arg1, s32 arg2) {
-    extern u8 lbl_8056F808[];
+    extern u8 lbl_8056F808[8];
     u32 reg = *arg0;
 
     reg = __rlwimi(reg, (arg2 - 1) == 0, 4, 27, 27);
@@ -2827,6 +2832,36 @@ void fn_80317280(s32 arg0, s32 arg1) {
     reg = (reg & ~0xFF000000) | 0x59000000;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
+}
+
+void fn_803172C0(s32 arg0) {
+    extern void *__GXData;
+
+    *(volatile u8 *) 0xCC008000 = 0x10;
+    *(volatile u32 *) 0xCC008000 = 0x1005;
+    *(volatile u32 *) 0xCC008000 = arg0;
+    M2C_FIELD(__GXData, u16 *, 2) = 1;
+}
+
+void fn_803172F0(s32 arg0) {
+    extern void *__GXData;
+
+    if (arg0 < 5) {
+        *(volatile u8 *) 0xCC008000 = 8;
+        *(volatile u8 *) 0xCC008000 = 0x30;
+        *(volatile u32 *) 0xCC008000 = M2C_FIELD(__GXData, u32 *, 0x80);
+        *(volatile u8 *) 0xCC008000 = 0x10;
+        *(volatile u32 *) 0xCC008000 = 0x1018;
+        *(volatile u32 *) 0xCC008000 = M2C_FIELD(__GXData, u32 *, 0x80);
+    } else {
+        *(volatile u8 *) 0xCC008000 = 8;
+        *(volatile u8 *) 0xCC008000 = 0x40;
+        *(volatile u32 *) 0xCC008000 = M2C_FIELD(__GXData, u32 *, 0x84);
+        *(volatile u8 *) 0xCC008000 = 0x10;
+        *(volatile u32 *) 0xCC008000 = 0x1019;
+        *(volatile u32 *) 0xCC008000 = M2C_FIELD(__GXData, u32 *, 0x84);
+    }
+    M2C_FIELD(__GXData, u16 *, 2) = 1;
 }
 
 void fn_80317BA0(void) {
