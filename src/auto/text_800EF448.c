@@ -14649,6 +14649,29 @@ void fn_8012E7EC(s32 arg0) {
         q += 4;
     } while (i < 3);
 }
+
+#pragma push
+#pragma auto_inline off
+void *fn_8012EC8C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000ECA8(void *, ...);
+    M2C_UNK fn_80147574();
+    M2C_UNK fn_8000D810(void *);
+    extern u8 lbl_803FEF5C[];
+    extern const u8 lbl_803BF1D8[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803FEF5C;
+        M2C_FIELD(arg0, void **, 0x14) = lbl_803FEF5C + 0xC;
+        fn_8000ECA8((void *) (lbl_803BF1D8 + 0x68));
+        fn_80147574(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma pop
+
 #pragma use_lmw_stmw reset
 
 s32 fn_8012FD78(void *arg0, void *arg1) {
