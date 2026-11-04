@@ -476,6 +476,16 @@ M2C_UNK TRKTargetSetStopped(s32 arg0) {
     M2C_FIELD(gTRKState, s32 *, 0x98) = arg0;
 }
 
+s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
+    M2C_UNK fn_80224D90(void *, M2C_UNK);
+    extern M2C_UNK lbl_8044E008[4];
+
+    M2C_FIELD(arg1, s32 *, 0x24) = 0x4E800020;
+    fn_80224D90(arg1, 0x28);
+    arg1(arg0, lbl_8044E008);
+    return 0;
+}
+
 void TRKTargetSetInputPendingPtr(s32 arg0) {
     extern u8 gTRKState[164];
 
