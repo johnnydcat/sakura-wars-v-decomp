@@ -24,6 +24,19 @@ static inline s32 InRange(s32 x, s32 lo, s32 hi) {
     return x >= lo && x <= hi;
 }
 
+void fn_800067A0(s32 arg0) {
+    void *fn_800067E4(void *, s32);
+    void *fn_8001787C(s32);
+    extern void *lbl_8056FC20;
+    void *var_r3;
+
+    var_r3 = fn_8001787C(0x3C);
+    if (var_r3 != NULL) {
+        var_r3 = fn_800067E4(var_r3, arg0);
+    }
+    lbl_8056FC20 = var_r3;
+}
+
 void fn_80006958(void *arg0) {
     M2C_UNK fn_80021F2C(s32);
     fn_80021F2C(M2C_FIELD(arg0, s32 *, 0x38));
@@ -82,12 +95,28 @@ s32 fn_80008090(void) {
 
 s32 fn_8000812C(void) {
     s32 fn_800160C8();
-    return InRange(fn_800160C8(), 1000, 1999);
+    s32 x = fn_800160C8();
+    s32 result = 0;
+
+    if (x >= 1000) {
+        if (x <= 1999) {
+            result = 1;
+        }
+    }
+    return result;
 }
 
 s32 fn_80008168(void) {
     s32 fn_800160C8();
-    return InRange(fn_800160C8(), 2000, 2999);
+    s32 x = fn_800160C8();
+    s32 result = 0;
+
+    if (x >= 2000) {
+        if (x <= 2999) {
+            result = 1;
+        }
+    }
+    return result;
 }
 
 s32 fn_800081A4(void) {
