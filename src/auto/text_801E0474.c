@@ -493,18 +493,13 @@ s32 fn_801E6954(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xA0);
 }
 
-s32 fn_801E6964(void *arg0, s32 arg1) {
+s32 fn_801E6964(struct { u8 pad[0xA0]; void *unkA0[3]; } *arg0, s32 arg1) {
     s32 fn_801F50F0(void *);
-    typedef struct {
-        u8 pad[0xA0];
-        void *unkA0[3];
-    } Obj;
-    Obj *self = arg0;
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        if ((self->unkA0[i] != 0) && (arg1 == fn_801F50F0(self->unkA0[i]))) {
-            return (s32)self->unkA0[i];
+        if ((arg0->unkA0[i] != 0) && (arg1 == fn_801F50F0(arg0->unkA0[i]))) {
+            return (s32)arg0->unkA0[i];
         }
     }
     return 0;
@@ -554,8 +549,10 @@ s32 fn_801E79A8(void *arg0) {
     s32 temp_r0;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x500);
-    if ((temp_r0 >= 0x13) && (temp_r0 <= 0x16)) {
-        return 1;
+    if (temp_r0 >= 0x13) {
+        if (temp_r0 <= 0x16) {
+            return 1;
+        }
     }
     return 0;
 }
