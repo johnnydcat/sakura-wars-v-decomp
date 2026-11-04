@@ -1232,6 +1232,11 @@ void fn_8039B2C0(void) {
     lbl_8056E020[0] = 0;
 }
 
+void fn_8039B2E4(s32 arg0) {
+    extern s32 lbl_8056E020[];
+    lbl_8056E020[0] |= arg0;
+}
+
 void fn_8039B314(void) {
 
 }
