@@ -61,7 +61,6 @@ void *fn_801D1C68(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma dont_inline on
 void fn_801D1CF8(VOwner *arg0) {
     VObject *obj;
 
