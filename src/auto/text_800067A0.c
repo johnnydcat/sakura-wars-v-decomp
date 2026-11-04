@@ -149,6 +149,7 @@ u32 fn_80008058(void) {
 }
 
 s32 fn_80008090(void) {
+    static const s8 table[8] = {4, 6, 6, 4, 5, 4, 7, 3};
     s32 fn_80007FC0();
     s32 a = fn_80007FC0() / 100;
     s32 b = fn_80007FC0() % 100;
@@ -156,7 +157,7 @@ s32 fn_80008090(void) {
     if (1 > a || a > 8) {
         return 0;
     }
-    return (a - 1)[lbl_80570C40] == b;
+    return table[a - 1] == b;
 }
 
 s32 fn_8000812C(void) {
@@ -385,6 +386,19 @@ void fn_80009D30(void) {
             }
         }
     }
+}
+
+void fn_80009D9C(s32 arg0) {
+    void *fn_80009DE0(void *, s32);
+    void *fn_8001787C(s32);
+    extern void *lbl_8056FC28;
+    void *var_r3;
+
+    var_r3 = fn_8001787C(0x50);
+    if (var_r3 != NULL) {
+        var_r3 = fn_80009DE0(var_r3, arg0);
+    }
+    lbl_8056FC28 = var_r3;
 }
 
 void *fn_8000A578(void *arg0, s32 arg1) {
