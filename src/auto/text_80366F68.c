@@ -1293,6 +1293,11 @@ s32 fn_80372FCC(void) {
     return M2C_FIELD(lbl_8050D8F8, s32 *, 4);
 }
 
+f32 fn_80372FDC(void) {
+    extern u8 lbl_8050D8F8[720];
+    return M2C_FIELD(lbl_8050D8F8, f32 *, 0xC);
+}
+
 s32 fn_80372FFC(void) {
     extern u8 lbl_8050D8F8[720];
     return M2C_FIELD(lbl_8050D8F8, s32 *, 0x1C);
@@ -1302,6 +1307,28 @@ void fn_803730B8(s32 arg0) {
     extern u8 lbl_8050D8F8[720];
 
     M2C_FIELD(lbl_8050D8F8, s32 *, 4) = arg0;
+}
+
+void fn_80373368(s32 arg0, s32 arg1) {
+    typedef struct {
+        s32 active;
+        s32 pad[2];
+        s32 a;
+        s32 b;
+    } Entry;
+    extern Entry lbl_8050D938[0x200];
+    extern const char lbl_803D9DB8[];
+    s32 i;
+
+    for (i = 0; i < 0x200; i++) {
+        if (lbl_8050D938[i].active == 0) {
+            lbl_8050D938[i].a = arg0;
+            lbl_8050D938[i].b = arg1;
+            lbl_8050D938[i].active = 1;
+            return;
+        }
+    }
+    OSReport(lbl_803D9DB8, i);
 }
 
 s32 fn_803738AC(void) {
