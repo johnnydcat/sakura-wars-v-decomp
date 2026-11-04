@@ -9437,10 +9437,12 @@ M2C_UNK fn_8012925C(void *arg0, s32 arg1) {
     extern const f32 lbl_80572B04;
     extern const f32 lbl_80572B08;
     void *temp_r31;
+    void *p;
 
     if (arg1 == 0x30) {
+        p = (void *) lbl_8056FF88;
         temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-        fn_801AF724((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL,
+        fn_801AF724(p != NULL ? M2C_FIELD(p, void **, 0x88) : NULL,
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(temp_r31, s32 *, 0x90), 0, 1,
                     lbl_80572B00, lbl_80572B04, lbl_80572B04);
         fn_801AF724((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL,
@@ -12953,6 +12955,17 @@ void fn_8013F75C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         fn_8013FA10(temp_r3, arg0, arg1, arg2, arg3);
     }
+}
+
+void fn_8013FC1C(s32 arg0) {
+    M2C_UNK fn_801A1880(s32);
+    M2C_UNK fn_801A47CC(s32);
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+
+    fn_801A1880(0x4A);
+    fn_801B3A84(arg0, 100000);
+    fn_801B3A84(arg0, 100001);
+    fn_801A47CC(arg0);
 }
 
 void fn_8013FC78(void) {
