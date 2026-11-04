@@ -2771,10 +2771,10 @@ s32 fn_80365758(void *arg0) {
 
 s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80365934(s32, s32, s32, s32);
-    s32 fn_803674B8(s32, s32);
+    s32 fn_803674B8(s32, s32, s32);
     s32 temp_r3;
 
-    temp_r3 = fn_803674B8(arg2, 0);
+    temp_r3 = fn_803674B8(arg0, arg2, 0);
     if (temp_r3 == -1) {
         return 0;
     }
