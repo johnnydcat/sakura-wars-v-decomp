@@ -164,7 +164,8 @@ void fn_80388190(void *arg0, f32 farg0) {
     f32 one = lbl_805758D0;
 
     M2C_FIELD(arg0, f32 *, 0x2C) = farg0 * farg0;
-    M2C_FIELD(arg0, f32 *, 0x24) = one / farg0;
+    farg0 = one / farg0;
+    M2C_FIELD(arg0, f32 *, 0x24) = farg0;
 }
 
 void fn_803881A8(void *arg0, s32 arg1) {
