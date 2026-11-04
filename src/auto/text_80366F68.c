@@ -3001,11 +3001,13 @@ u64 fn_8037F598(void *arg0) {
     return result;
 }
 
+#pragma dont_inline on
 void fn_8037F6C8(void *arg0, s32 arg1) {
     f32 fn_8037F63C(s32, s16);
     M2C_FIELD(arg0, f32 *, 0x1C) = fn_8037F63C(arg1, M2C_FIELD(arg0, s16 *, 0x18));
     M2C_FIELD(arg0, f32 *, 0x20) = fn_8037F63C(arg1, M2C_FIELD(arg0, s16 *, 0x1A));
 }
+#pragma dont_inline reset
 
 s16 fn_8037F71C(s32 arg0) {
     s32 fn_8037F7FC();
