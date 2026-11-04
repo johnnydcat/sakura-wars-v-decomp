@@ -63,6 +63,14 @@ static inline void fn_800A3FE8_release(void **ref) {
     }
 }
 
+static inline void fn_800C3374_init(void *arg0, s32 *arg1) {
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 **, 0x10) = arg1;
+}
+
 static inline s32 fn_800D82F8_last(void *arg0) {
     s32 n = M2C_FIELD(arg0, s32 *, 0x34);
 
