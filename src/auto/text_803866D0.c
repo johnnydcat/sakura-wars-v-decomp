@@ -32,8 +32,8 @@ struct VNode : VNodeBase {
     virtual void vfunc10();
     virtual void onRemove();
 };
-inline s32 VNode_isHidden(s32 node) {
-    return M2C_FIELD(node, u32 *, 0x18) & 0x04000000;
+inline bool VNode_isVisible(s32 node) {
+    return (M2C_FIELD(node, u64 *, 0x14) & 0x04000000) == 0;
 }
 #pragma cplusplus reset
 
