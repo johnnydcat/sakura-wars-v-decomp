@@ -2223,16 +2223,14 @@ void fn_8039E5AC(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x2C) = M2C_FIELD(arg1, f32 *, 0x2C);
 }
 
-void fn_8039E6D0(f32 *arg0, s32 arg1, f32 *arg2, s32 arg3) {
+void fn_8039E6D0(f32 (*arg0)[4], s32 arg1, f32 (*arg2)[4], s32 arg3) {
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
 
     if (arg2 == NULL) {
         return;
     }
     while (arg3 != 0) {
-        fn_8039E5C8(arg0, arg1, arg2);
-        arg2 += 4;
-        arg0 += 4;
+        fn_8039E5C8(*arg0++, arg1, *arg2++);
         arg3--;
     }
 }
