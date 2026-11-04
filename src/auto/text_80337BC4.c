@@ -1889,28 +1889,28 @@ void fn_80362684(Obj80362 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80362898(void *arg0) {
+extern "C" s32 fn_80362898(Obj80362 *arg0) {
     DelObj *owned;
 
-    if (M2C_FIELD(arg0, s32 *, 0x194) != 0) {
-        fn_80362FC4(arg0, (char *) arg0 + 0x194);
-        M2C_FIELD(arg0, s32 *, 0x194) = 0;
+    if (arg0->unk194 != 0) {
+        fn_80362FC4(arg0, &arg0->unk194);
+        arg0->unk194 = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x198) != 0) {
-        fn_80362FC4(arg0, (char *) arg0 + 0x198);
-        M2C_FIELD(arg0, s32 *, 0x198) = 0;
+    if (arg0->unk198 != 0) {
+        fn_80362FC4(arg0, &arg0->unk198);
+        arg0->unk198 = 0;
     }
-    owned = M2C_FIELD(arg0, DelObj **, 0x190);
+    owned = (DelObj *) arg0->unk190;
     if (owned != NULL) {
         delete owned;
-        M2C_FIELD(arg0, void **, 0x190) = NULL;
+        arg0->unk190 = NULL;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x19C) != 0) {
-        fn_80372F2C(M2C_FIELD(arg0, void **, 0x19C));
-        M2C_FIELD(arg0, s32 *, 0x19C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x1A0) = 0;
-        M2C_FIELD(arg0, s32 *, 0x1A4) = 0;
-        M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
+    if (arg0->unk19C != 0) {
+        fn_80372F2C(arg0->unk19C);
+        arg0->unk19C = 0;
+        arg0->unk1A0 = 0;
+        arg0->unk1A4 = 0;
+        arg0->unk1AC = 0;
     }
     return 1;
 }
