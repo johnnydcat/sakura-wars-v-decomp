@@ -1667,11 +1667,13 @@ s32 fn_8023FB1C(void *arg0) {
     extern s32 lbl_804552C0[8];
     extern u8 lbl_803CD380[];
     void (*cb)(s32, u8 *, s32);
+    u8 *msg;
 
     if (arg0 == NULL) {
         cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        msg = lbl_803CD380 + 0x118;
         if (cb != NULL) {
-            cb(lbl_804552C0[0], lbl_803CD380 + 0x118, 0);
+            cb(lbl_804552C0[0], msg, 0);
         }
         return 0;
     }
@@ -2910,6 +2912,18 @@ void fn_8026E0D0(void *arg0) {
 void fn_8026E0DC(void *arg0) {
     M2C_UNK fn_80231638(s32);
     fn_80231638(*M2C_FIELD(arg0, s32 **, 0x20AC));
+}
+
+void fn_8026E270(s32 *arg0) {
+    extern s32 lbl_80476180[];
+
+    lbl_80476180[0] = arg0[0];
+    lbl_80476180[1] = arg0[1];
+    lbl_80476180[2] = (arg0[2] + 0x1F) & ~0x1F;
+    lbl_80476180[3] = arg0[3];
+    lbl_80476180[4] = arg0[4];
+    lbl_80476180[5] = arg0[5];
+    lbl_80476180[6] = (arg0[6] + 0x1F) & ~0x1F;
 }
 
 void fn_8026E328(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
