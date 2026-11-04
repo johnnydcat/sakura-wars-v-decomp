@@ -2395,6 +2395,8 @@ extern "C" void *fn_80192BB8(void *arg0) {
     extern f32 lbl_80573420;
     u8 *vtbl;
     s32 zero;
+    void *obj;
+    ActorVt *child;
 
     fn_801BE204(arg0);
     vtbl = lbl_80405854;
@@ -6049,9 +6051,12 @@ s32 fn_801A29C0(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
 }
 
 s32 fn_801A2A88(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
+    struct Name {
+        char s[0x100];
+    };
     struct Named {
         u8 pad[0x44];
-        char name[0x100];
+        struct Name name;
     };
     extern const u8 lbl_803C2D68[];
     u32 fn_80381440(const char *);
@@ -6068,10 +6073,10 @@ s32 fn_801A2A88(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
     M2C_FIELD(arg0, s32 *, 0x148) = arg2;
     M2C_FIELD(arg0, s32 *, 0x144) = fn_80011C60(lbl_803C2D68, (void *) arg1, 1, 0);
     M2C_FIELD(arg0, f32 *, 0x3C) = farg0;
-    fn_80381444(((struct Named *) arg0)->name, arg1);
+    fn_80381444(&((struct Named *) arg0)->name, arg1);
     M2C_FIELD(arg0, s32 *, 0x34) = 1;
     M2C_FIELD(arg0, s32 *, 0x38) = 1;
-    fn_8000ECA8((const char *) lbl_803C2D68 + 0x39, ((struct Named *) arg0)->name, farg0);
+    fn_8000ECA8((const char *) lbl_803C2D68 + 0x39, &((struct Named *) arg0)->name, farg0);
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
     return M2C_FIELD(arg0, s32 *, 0x144);
 }
@@ -7167,6 +7172,65 @@ M2C_UNK fn_801AB88C(void *arg0, s32 arg1) {
         fn_801AC52C(arg0);
         M2C_FIELD(arg0, s32 *, 0xD4) = (s32) (M2C_FIELD(arg0, s32 *, 0xD4) | 4);
     }
+}
+
+s32 fn_801AC2D0(void *arg0, s32 *arg1, s32 *arg2) {
+    s32 fn_800629C8(void *, void *, s32);
+    struct {
+        s32 a[8];
+        u8 pad[0x20];
+        s32 type;
+        s32 b[8];
+        f32 f;
+        u8 pad2[0x1C];
+        s32 one;
+    } req;
+    s32 a0, a1, a2, a3, a4, a5, a6, a7;
+    s32 b0, b1, b2, b3, b4, b5, b6, b7;
+    s32 type;
+    f32 f;
+
+    if (arg1 == NULL || arg2 == NULL) {
+        return 0;
+    }
+    a0 = arg1[0];
+    type = 4;
+    a1 = arg1[1];
+    a2 = arg1[2];
+    a3 = arg1[3];
+    a4 = arg1[4];
+    a5 = arg1[5];
+    a6 = arg1[6];
+    a7 = arg1[7];
+    b0 = arg2[0];
+    b1 = arg2[1];
+    b2 = arg2[2];
+    b3 = arg2[3];
+    b4 = arg2[4];
+    b5 = arg2[5];
+    b6 = arg2[6];
+    b7 = arg2[7];
+    f = ((f32 *) arg2)[8];
+    req.a[0] = a0;
+    req.a[1] = a1;
+    req.a[2] = a2;
+    req.a[3] = a3;
+    req.a[4] = a4;
+    req.a[5] = a5;
+    req.a[6] = a6;
+    req.a[7] = a7;
+    req.type = type;
+    req.b[0] = b0;
+    req.b[1] = b1;
+    req.b[2] = b2;
+    req.b[3] = b3;
+    req.b[4] = b4;
+    req.b[5] = b5;
+    req.b[6] = b6;
+    req.b[7] = b7;
+    req.f = f;
+    req.one = 1;
+    return fn_800629C8(req.b, req.a, 0);
 }
 
 void fn_801AC3BC(void *arg0, struct V4 *arg1, void *arg2) {
