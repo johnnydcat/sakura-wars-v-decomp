@@ -2890,6 +2890,13 @@ s32 fn_8037F864(void *arg0, s32 arg1) {
     return 1;
 }
 
+s32 fn_8037F8BC(void *arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, Elem118 **, 0x14)[M2C_FIELD(arg0, s32 *, 0x20)].unk48[arg1] != 0;
+}
+
 s64 fn_8037F8F8(void *arg0) {
     return M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x14) + (M2C_FIELD(arg0, s32 *, 0x20) * 0x118)), s64 *, 0x28);
 }
