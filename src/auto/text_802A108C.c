@@ -270,9 +270,9 @@ void fn_802A2680(void *arg0) {
     fn_802A3290(M2C_FIELD(arg0, s32 *, 4));
 }
 
-void fn_802A2690(void *arg0) {
+s32 fn_802A2690(void *arg0, void *arg1) {
     s32 fn_802A35A0();
-    fn_802A35A0(M2C_FIELD(arg0, s32 *, 4));
+    return fn_802A35A0(M2C_FIELD(arg0, s32 *, 4), arg1);
 }
 
 void fn_802A26A0(void *arg0) {
