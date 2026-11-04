@@ -740,8 +740,8 @@ void fn_80210344(void *arg0) {
         fn_80094348(p, 1);
         M2C_FIELD(arg0, s32 *, 0x2C0)++;
     case 1:
-        if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
-            fn_80210344_setDone(p);
+        if (!(M2C_FIELD(p, volatile u32 *, 4) & 0x80000000)) {
+            M2C_FIELD(p, volatile u32 *, 4) |= 0x8000;
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
