@@ -231,7 +231,7 @@ void fn_8038852C(u8 *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
             obj = arg2;
             for (i = 0; i < 3; i++) {
                 if (slot[i].a != 0 && fn_80392878(obj[i]) != 0) {
-                    fn_80388528((void *)obj[i], slot + i, arg3, i);
+                    fn_80388528((void *)obj[i], &slot[i].a, arg3, i);
                 }
             }
         }
@@ -264,7 +264,7 @@ void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
             slot = (Slot *)(arg0 + 0x20);
             obj = arg2;
             for (i = 0; i < 3; i++) {
-                if (slot[i].a != 0 && fn_80392878(M2C_FIELD(obj[i], s32 *, 0x10)) != 0) {
+                if (*(s32 *)(slot + i) != 0 && fn_80392878(M2C_FIELD(obj[i], s32 *, 0x10)) != 0) {
                     fn_803886F0(obj[i], count, (s32)&slot[i], arg3, i, arg4);
                 }
             }
@@ -754,7 +754,7 @@ void fn_80396CB8(f32 *arg0, f32 farg0, f32 farg1) {
 }
 
 void fn_80396D54(void) {
-    M2C_UNK fn_80396C6C();
+    void fn_80396C6C();
     fn_80396C6C();
 }
 
