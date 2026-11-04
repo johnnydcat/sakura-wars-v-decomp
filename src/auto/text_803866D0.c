@@ -2378,8 +2378,9 @@ s32 fn_80397160(void *arg0, void *arg1, u32 arg2, f32 farg0) {
     void *p;
     f32 lo;
     f32 hi;
+    s32 count = M2C_FIELD(arg1, s32 *, 4);
 
-    p = (void *) (M2C_FIELD(arg1, s32 *, 0xC) + fn_80396DC8((u16 *) M2C_FIELD(arg1, s32 *, 8), 0, M2C_FIELD(arg1, s32 *, 4), (u16) arg2) * 16);
+    p = (void *) (M2C_FIELD(arg1, s32 *, 0xC) + fn_80396DC8((u16 *) M2C_FIELD(arg1, s32 *, 8), 0, count, (u16) arg2) * 16);
     M2C_FIELD(arg0, u16 *, 0x1C) = M2C_FIELD(p, s32 *, 4);
     M2C_FIELD(arg0, u16 *, 0x1E) = M2C_FIELD(p, s32 *, 8);
     if (M2C_FIELD(p, u16 *, 0) != 1) {
