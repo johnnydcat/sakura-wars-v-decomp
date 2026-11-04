@@ -15606,6 +15606,22 @@ void *fn_8006343C(void *arg0, u32 arg1) {
     return arg0;
 }
 
+void *fn_800636FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void fn_80063CA8(void *, s32, s32, s32, char *);
+    void fn_80063A78(struct VTask *);
+    extern char lbl_803B7D60[];
+    extern u8 lbl_803E70F0[];
+
+    fn_80063CA8(arg0, arg1, arg2, arg3, lbl_803B7D60);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E70F0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4E4D4447;
+    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
+    if (arg2 == 0) {
+        fn_80063A78(arg0);
+    }
+    return arg0;
+}
+
 void fn_800639E0(void *arg0) {
     M2C_UNK fn_800635A4(u32, f32, f32, f32, f32);
     M2C_UNK fn_80360EA0();
@@ -16958,6 +16974,19 @@ void fn_8006ADF4(s32 *arg0) {
 
 void fn_8006B61C(void) {
 
+}
+
+void *fn_8006B620(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void fn_80063CA8(void *, s32, s32, s32, char *);
+    extern u8 lbl_803E7A40[];
+    extern char lbl_8056EDA0[];
+
+    fn_80063CA8(arg0, arg1, arg2, arg3, lbl_8056EDA0);
+    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E7A40;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4C50444D;
+    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
+    return arg0;
 }
 
 void *fn_8006BE90(void *arg0, s32 arg1) {
