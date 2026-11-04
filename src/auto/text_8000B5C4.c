@@ -2315,7 +2315,7 @@ s32 fn_800163AC(void *arg0, s32 arg1) {
 }
 
 void fn_80016508(void *arg0) {
-    s32 fn_800164CC();
+    s32 fn_800164CC(void *);
     s32 temp_r3;
 
     if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
