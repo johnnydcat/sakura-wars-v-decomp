@@ -7045,13 +7045,13 @@ void fn_8024909C(void) {
     M2C_UNK fn_80244ED8();
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
-    volatile s32 *base = lbl_80462198;
+    s32 *base = (s32 *) lbl_80462198;
     s32 *sub;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (s32 *) (base + 4);
+        sub = base + 4;
         old = sub[6];
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), base[4]);
@@ -11317,6 +11317,25 @@ s32 fn_8027E03C(void *arg0, s32 arg1) {
         return 0;
     }
     M2C_FIELD(p, s32 *, 0xDC4) = arg1;
+    fn_8027E31C(arg0);
+    return 0;
+}
+
+s32 fn_8027E0B4(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    s32 fn_80272D98();
+    void fn_8027E31C(void *);
+    u8 *p;
+
+    if (fn_80272D98() != 0) {
+        return fn_80272BE8(0, 0xFF00015A);
+    }
+    p = M2C_FIELD(arg0, u8 **, 0x2670);
+    if (p == NULL) {
+        return 0;
+    }
+    M2C_FIELD(p, s32 *, 0xDC8) = arg1;
+    M2C_FIELD(p, s32 *, 0xDCC) = arg2;
     fn_8027E31C(arg0);
     return 0;
 }
