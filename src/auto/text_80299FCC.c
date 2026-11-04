@@ -24,17 +24,8 @@ typedef struct GroupLink {
 typedef struct GroupList {
     s32 handle;
     s32 count;
-    GroupLink head[1];
+    GroupLink head;
 } GroupList;
-
-static inline GroupLink *groupListHead(GroupList *list) {
-    return list->head;
-}
-
-static inline CallbackGroup *groupListFront(GroupList *list) {
-    GroupLink *link = groupListHead(list);
-    return link->next;
-}
 
 static inline s32 GetPriority(void *obj) {
     s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
