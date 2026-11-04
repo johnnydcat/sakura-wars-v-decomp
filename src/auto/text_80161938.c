@@ -595,7 +595,7 @@ void fn_80165724(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x13C) = (s32) (M2C_FIELD(arg0, s32 *, 0x13C) | 1);
 }
 
-void *fn_80165764(void *arg0, s32 arg1, s32 arg2) {
+void *fn_80165764(YsasObj *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *);
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
@@ -626,9 +626,9 @@ void *fn_80165764(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, f32 *, 0x9C) = lbl_80573178;
     M2C_FIELD(arg0, f32 *, 0xA0) = lbl_80573178;
     M2C_FIELD(arg0, f32 *, 0xA4) = lbl_80573178;
-    fn_8036ECB0(M2C_FIELD(fn_8000FBB0(1), void **, 0x28), (u8 *)arg0 + 0xA8, (u8 *)arg0 + 0xAC);
-    M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xA8);
-    M2C_FIELD(arg0, f32 *, 0xB4) = M2C_FIELD(arg0, f32 *, 0xAC);
+    fn_8036ECB0(M2C_FIELD(fn_8000FBB0(1), void **, 0x28), &arg0->unkA8, &arg0->unkAC);
+    arg0->unkB0 = arg0->unkA8;
+    arg0->unkB4 = arg0->unkAC;
     fn_8000ECA8(lbl_803C0978);
     return arg0;
 }
