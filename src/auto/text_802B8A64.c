@@ -411,12 +411,10 @@ void fn_802BCB80(s32 arg0) {
     u64 __OSGetSystemTime(void);
     u64 fn_80215B2C(u64, u64);
     s64 start;
-    s64 elapsed;
 
     start = __OSGetSystemTime();
-    do {
-        elapsed = fn_80215B2C((__OSGetSystemTime() - start) * 8, 0x1E6);
-    } while (elapsed < arg0);
+    while ((s64) fn_80215B2C((__OSGetSystemTime() - start) * 8, 0x1E6) < arg0) {
+    }
 }
 #pragma pop
 
