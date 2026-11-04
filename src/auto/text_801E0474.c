@@ -135,6 +135,13 @@ void fn_801E22B4(void *arg0, f32 farg0) {
     M2C_FIELD(p, s32 *, 0xF0) = (s32) (M2C_FIELD(p, s32 *, 0xF0) | 0x80000000);
 }
 
+#pragma dont_inline on
+void fn_801E2308(void *arg0, f32 farg0, f32 farg1) {
+    fn_801E2260(arg0, farg0);
+    fn_801E22B4(arg0, farg1);
+}
+#pragma dont_inline reset
+
 void fn_801E2980(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x74) = arg1;
     M2C_FIELD(arg0, s32 *, 0x70) = 1;
