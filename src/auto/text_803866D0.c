@@ -4111,9 +4111,11 @@ void fn_803A1CF4(s32 *arg0) {
     fn_803AAF30(*arg0);
 }
 
-void fn_803A1DDC(void) {
-
+#pragma push
+#pragma auto_inline off
+void fn_803A1DDC(void *arg0, s32 arg1) {
 }
+#pragma pop
 
 void fn_803A2124(s32 arg0, u32 arg1) {
     M2C_UNK fn_803A1CFC(s32, s32);
