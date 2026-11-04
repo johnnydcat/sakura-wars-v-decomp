@@ -29,15 +29,16 @@ static Vec3f lbl_803EA5CC = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
 
-#pragma use_lmw_stmw on
+#pragma push
+#pragma scheduling 7450
 void fn_8008ED1C(void) {
     extern const Vec3f lbl_803C9750;
-    lbl_803EA4A0.entries[0].v = lbl_803EA5A8;
-    lbl_803EA4A0.entries[1].v = lbl_803EA5B4;
-    lbl_803EA4A0.entries[2].v = lbl_803EA5C0;
-    lbl_803EA4A0.entries[3].v = lbl_803EA5CC;
-    lbl_803EA4A0.entries[4].v = lbl_803EA5D8;
-    lbl_803EA4A0.entries[5].v = lbl_803EA5E4;
-    lbl_803EA4A0.entries[6].v = lbl_803C9750;
+    Entry_setVec(&lbl_803EA4A0.entries[0], &lbl_803EA5A8);
+    Entry_setVec(&lbl_803EA4A0.entries[1], &lbl_803EA5B4);
+    Entry_setVec(&lbl_803EA4A0.entries[2], &lbl_803EA5C0);
+    Entry_setVec(&lbl_803EA4A0.entries[3], &lbl_803EA5CC);
+    Entry_setVec(&lbl_803EA4A0.entries[4], &lbl_803EA5D8);
+    Entry_setVec(&lbl_803EA4A0.entries[5], &lbl_803EA5E4);
+    Entry_setVec(&lbl_803EA4A0.entries[6], &lbl_803C9750);
 }
 #pragma use_lmw_stmw reset
