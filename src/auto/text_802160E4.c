@@ -3329,6 +3329,22 @@ void fn_80231690(s32 arg0) {
     fn_802371E8();
 }
 
+s32 fn_802317CC(void *arg0) {
+    M2C_UNK fn_80237FF8(s32);
+    extern const u8 lbl_803CB488[];
+    void *obj;
+
+    if (arg0 == NULL) {
+        fn_80237FF8((s32) (lbl_803CB488 + 0x45A));
+        return -1;
+    }
+    obj = M2C_FIELD(arg0, void **, 0x14);
+    if (obj != NULL) {
+        return ((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD(obj, void **, 0), void **, 0x24))(obj, 1) / 2048;
+    }
+    return 0;
+}
+
 #pragma dont_inline off
 
 M2C_UNK fn_802318F8(void) {
