@@ -536,6 +536,7 @@ void fn_80097380(void *arg0) {
     }
 }
 
+#pragma dont_inline on
 M2C_UNK fn_80097670(void *arg0, s32 arg1) {
     M2C_UNK fn_800B694C(void *);
     extern u8 lbl_803EAE18[];
@@ -553,7 +554,7 @@ M2C_UNK fn_80097670(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, void **, 0x18) = lbl_803EADD8;
     return (M2C_UNK) arg0;
 }
-
+#pragma dont_inline off
 void *fn_800976E4(void *arg0, s32 arg1) {
     M2C_UNK fn_800B6A00(void *, s32);
     M2C_UNK fn_8000D810(void *);
