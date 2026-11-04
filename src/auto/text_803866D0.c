@@ -6082,6 +6082,30 @@ s32 fn_803A715C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_803A7484(s32 arg0, s32 arg1, s32 arg2) {
+    void fn_8039EBFC();
+    M2C_UNK fn_803A7214(s32, u32 *, s32);
+    u32 x;
+    u32 t[24];
+    u32 *p;
+    s32 i;
+
+    if (arg0 != 0 && arg1 != 0 && arg2 != 0) {
+        fn_8039EBFC(t, arg1, 0x60);
+        p = t;
+        for (i = 0; i < 24; i++) {
+            x = *p;
+            *p = __lwbrx(&x, 0);
+            p++;
+        }
+        fn_803A7214(arg0, t, arg2);
+        fn_803A5824((void *) arg0, fn_803A57EC(t[3]));
+    }
+}
+#pragma pop
+
 s32 fn_803A752C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A73D0(s32, s32, s32);
     M2C_UNK fn_803A7484(s32, s32, s32);
