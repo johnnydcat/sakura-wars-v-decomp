@@ -364,3 +364,17 @@ void fn_80155EC8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 2;
 }
 
+#pragma cplusplus on
+void fn_80156BDC(void *arg0) {
+    OwnerObj *self = (OwnerObj *) arg0;
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        if (self->list194[i] != 0) {
+            delete self->list194[i];
+            self->list194[i] = 0;
+        }
+    }
+}
+#pragma cplusplus reset
+
