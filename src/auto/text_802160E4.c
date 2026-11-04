@@ -15353,7 +15353,7 @@ s32 fn_8028AA5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return temp_r31;
 }
 
-M2C_UNK fn_8028ABDC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+void fn_8028ABDC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6) {
     void fn_80290094(s32, s32, s32 *, s32 *);
     s32 spC;
     s32 sp8;
@@ -15369,7 +15369,7 @@ M2C_UNK fn_8028ABDC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         M2C_FIELD(arg0, u32 *, 0) = size;
         M2C_FIELD(arg0, s32 *, 4) = spC;
         M2C_FIELD(arg0, u32 *, 0x18) = (size + 0x7FF) >> 11;
-        M2C_FIELD(arg0, s32 *, 0x1C) = arg6;
+        M2C_FIELD(arg0, s32 **, 0x1C) = arg6;
         M2C_FIELD(arg0, s32 *, 0x20) = 0;
         M2C_FIELD(arg0, s32 *, 0x24) = 0;
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
@@ -15382,7 +15382,7 @@ M2C_UNK fn_8028ABDC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 }
 
 void *fn_8028AC9C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6) {
-    M2C_UNK fn_8028ABDC();
+    void fn_8028ABDC();
 
     if (arg0 == NULL || arg6 == NULL) {
         return NULL;
@@ -15400,7 +15400,7 @@ void *fn_8028AC9C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
 #pragma use_lmw_stmw reset
 
 void *fn_8028AD0C(void *arg0) {
-    M2C_UNK fn_8028ABDC();
+    void fn_8028ABDC();
     if (arg0 == NULL) {
         return NULL;
     }
