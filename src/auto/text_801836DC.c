@@ -3959,6 +3959,21 @@ void *fn_801A1A9C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_801A1B04(void *arg0) {
+    extern const char lbl_803C2CC0[];
+    ActorVt *owned;
+
+    fn_8000ECA8(lbl_803C2CC0 + 0x1E, lbl_803C2CC0);
+    owned = M2C_FIELD(arg0, ActorVt **, 0x4C);
+    if (owned != NULL) {
+        owned->v11();
+        M2C_FIELD(arg0, void **, 0x4C) = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+}
+#pragma cplusplus reset
+
 s32 fn_801A20D0(void) {
     s32 fn_800160C8();
     extern void *lbl_8056FFBC;
