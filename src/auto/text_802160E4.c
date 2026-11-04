@@ -106,6 +106,42 @@ void fn_80218698(void *dst, const void *src, u32 n) {
 }
 
 void fn_80218754(void *dst, const void *src, u32 n) {
+    u8 *d = (u8 *) dst + n;
+    const u8 *s = (const u8 *) src + n;
+    u32 i;
+
+    i = (u32) d & 3;
+    if (i != 0) {
+        n -= i;
+        do {
+            *--d = *--s;
+        } while (--i != 0);
+    }
+    i = n >> 5;
+    if (i != 0) {
+        do {
+            ((u32 *) d)[-1] = ((const u32 *) s)[-1];
+            ((u32 *) d)[-2] = ((const u32 *) s)[-2];
+            ((u32 *) d)[-3] = ((const u32 *) s)[-3];
+            ((u32 *) d)[-4] = ((const u32 *) s)[-4];
+            ((u32 *) d)[-5] = ((const u32 *) s)[-5];
+            ((u32 *) d)[-6] = ((const u32 *) s)[-6];
+            ((u32 *) d)[-7] = ((const u32 *) s)[-7];
+            *(u32 *) (d -= 32) = *(const u32 *) (s -= 32);
+        } while (--i != 0);
+    }
+    i = (n & 31) >> 2;
+    if (i != 0) {
+        do {
+            *(u32 *) (d -= 4) = *(const u32 *) (s -= 4);
+        } while (--i != 0);
+    }
+    n &= 3;
+    if (n != 0) {
+        do {
+            *--d = *--s;
+        } while (--n != 0);
+    }
 }
 
 void fn_802187FC(void *dst, const void *src, u32 n) {
@@ -2798,12 +2834,13 @@ M2C_UNK fn_8024DF08(void *arg0, s32 arg1) {
 void fn_8024E50C(void) {
     M2C_UNK fn_80245CF0();
     extern s32 lbl_8046E568[];
+    s32 *p = lbl_8046E568;
 
     fn_80245CF0();
-    lbl_8046E568[0] = 0;
-    lbl_8046E568[1] = 0;
-    lbl_8046E568[2] = 0;
-    lbl_8046E568[3] = 0;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
 }
 
 #pragma dont_inline off
@@ -2890,6 +2927,17 @@ s32 fn_8024E800(void) {
     s32 fn_8022F074();
     return (fn_8022F074() - 4) == 0;
 }
+
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_8024E82C(s32 arg0) {
+    M2C_UNK fn_8022FCC0(s32);
+    if (arg0 == 0) {
+        return;
+    }
+    fn_8022FCC0(arg0);
+}
+#pragma pop
 
 void fn_8024E83C(void) {
     M2C_UNK fn_8022FEE8();
