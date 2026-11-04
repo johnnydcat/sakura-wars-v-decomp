@@ -146,9 +146,6 @@ typedef struct {
     char message[0x100];
 } Struct_80461240;
 
-static inline void inline_register_version(const char *version) {
-}
-
 static inline s32 inline_check_ctx(void *arg0) {
     s32 fn_8025A390();
     return fn_8025A390(arg0);
@@ -8362,6 +8359,17 @@ void fn_8028C410(s32 arg0) {
     lbl_8057011C = lbl_803D2A98;
     lbl_8057010C = 0;
     fn_8028B55C(arg0);
+}
+
+s32 fn_8028D954(void) {
+    extern void *lbl_80570108;
+    s32 p;
+
+    p = M2C_FIELD(lbl_80570108, s32 *, 0x2C);
+    if (p == 0) {
+        return 0;
+    }
+    return p + 0x16;
 }
 
 s64 fn_8028E6AC(s32 arg0, s32 arg1) {
