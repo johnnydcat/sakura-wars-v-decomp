@@ -9,6 +9,46 @@ typedef struct VaListStruct {
     char *reg_save_area;
 } VaListStruct;
 
+s32 strlen(u8 *);
+s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
+M2C_UNK fn_8037D0E8(void *, s32);
+
+static inline void StrRef_init(void **self, const char *s) {
+    u32 flag;
+    s32 len;
+    s32 ret;
+
+    flag = s != NULL;
+    if (flag != 0) {
+        flag = *(s8 *) s != 0;
+    }
+    if (flag != 0) {
+        len = strlen((u8 *) s);
+        if (s == NULL || len <= 0) {
+            ret = 0;
+        } else {
+            ret = fn_803ACD98(self, s, len, 0);
+        }
+    } else {
+        ret = 0;
+    }
+    *self = (void *) ret;
+}
+
+static inline void StrRef_release(void **self) {
+    s32 count;
+    void *obj;
+
+    obj = *self;
+    if (obj != NULL) {
+        count = M2C_FIELD(obj, s32 *, 8) - 1;
+        M2C_FIELD(obj, s32 *, 8) = count;
+        if (count == 0) {
+            fn_8037D0E8(obj, 0);
+        }
+    }
+}
+
 s32 fn_80214BA0(void *arg0, s32 len, s32 dir);
 
 
@@ -42,6 +82,42 @@ void *fn_80214384(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_802143DC(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8006AE00(void *, void **, s32);
+    s32 fn_802007B8(s32);
+    M2C_UNK fn_803AC664(void **, const char *, ...);
+    extern char lbl_803C9728[];
+    extern char *lbl_8056FC10;
+    void *neg;
+    void *pos;
+    void *fmt;
+    char *s;
+
+    fmt = NULL;
+    if (arg2 >= 0) {
+        fn_803AC664(&fmt, lbl_803C9728, fn_802007B8(arg1), arg2);
+        if (fmt != NULL) {
+            s = (char *) fmt + 0xC;
+        } else {
+            s = lbl_8056FC10;
+        }
+        StrRef_init(&pos, s);
+        fn_8006AE00(M2C_FIELD(arg0, void **, 0x94), &pos, -1);
+        StrRef_release(&pos);
+    } else {
+        fn_803AC664(&fmt, lbl_803C9728 + 7, fn_802007B8(arg1), -arg2);
+        if (fmt != NULL) {
+            s = (char *) fmt + 0xC;
+        } else {
+            s = lbl_8056FC10;
+        }
+        StrRef_init(&neg, s);
+        fn_8006AE00(M2C_FIELD(arg0, void **, 0x94), &neg, 0xFF8080FF);
+        StrRef_release(&neg);
+    }
+    StrRef_release(&fmt);
 }
 
 void fn_8021486C(void) {
@@ -200,6 +276,7 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
     s32 cmd;
     s32 err;
     s32 *dst = arg1;
+    u32 val;
     s32 ret;
 
     cmd = arg0;
@@ -216,11 +293,12 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
         dst++;
     }
     ret = err == 0;
-    *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
+    val = *(volatile u32 *)0xCD006828;
+    *(volatile u32 *)0xCD006828 = val & 0x405;
     return ret;
 }
 
-s32 fn_8021524C(s32 arg0, u8 *arg1, s32 arg2) {
+s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     s32 data;
     s32 cmd;
     s32 err;
@@ -230,13 +308,11 @@ s32 fn_8021524C(s32 arg0, u8 *arg1, s32 arg2) {
     err = fn_80214BA0(&cmd, 4, 1) == 0;
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
-    while (arg2 > 0) {
-        data = *(s32 *)arg1;
-        arg1 += 4;
+    for (; arg2 > 0; arg2 -= 4) {
+        data = *arg1++;
         err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
-        arg2 -= 4;
     }
     *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
     return err == 0;
