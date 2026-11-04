@@ -1076,6 +1076,12 @@ void fn_8039EBA4(void) {
     fn_8039E28C();
 }
 
+void fn_8039EBD0(f32 (*arg0)[4], s32 arg1, const f32 *arg2) {
+    arg0[0][arg1] = arg2[0];
+    arg0[1][arg1] = arg2[1];
+    arg0[2][arg1] = arg2[2];
+}
+
 #pragma dont_inline on
 void fn_8039EBFC(void) {
     M2C_UNK memcpy();
@@ -1392,6 +1398,11 @@ void fn_803A15A0(M2C_UNK arg0, M2C_UNK arg1) {
 void fn_803A15A8(void *arg0, void *arg1) {
     void fn_8039EBFC();
     fn_8039EBFC((s8 *) arg0 + 0x10, arg1, 0x10);
+}
+
+void fn_803A15B4(void *arg0, void *arg1) {
+    void fn_8039EBFC();
+    fn_8039EBFC((s8 *) arg0 + 0x20, arg1, 0x10);
 }
 
 void fn_803A15C0(void *arg0, s32 arg1) {
