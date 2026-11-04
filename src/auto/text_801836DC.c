@@ -6474,7 +6474,7 @@ void fn_801AB0F0(void *arg0) {
     M2C_UNK fn_801A9A14(void *, s32, s32);
     M2C_UNK fn_801AA2C8(void *);
     void fn_801AA21C(void *);
-    M2C_UNK fn_801AA14C(void *);
+    void fn_801AA14C(void *);
     extern void *lbl_8056FFBC;
     s32 *p;
     s32 v;
