@@ -4,6 +4,14 @@
 
 #pragma function_align 4
 
+#pragma push
+#pragma sdata_threshold 0
+#pragma sbss_threshold 0
+static u32 s_savedInfo[9];
+static u8 s_saved28[8];
+static u8 s_saved30[0x40];
+#pragma pop
+
 void fn_80292FDC(void);
 
 typedef struct U64Pair {
