@@ -591,6 +591,7 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return arg0;
 }
+#pragma opt_unroll_loops reset
 
 #pragma cplusplus on
 extern "C" void fn_802AB9B0(VObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
