@@ -10447,6 +10447,20 @@ void fn_80273844(void *arg0, u8 arg1, s64 arg2) {
     }
 }
 
+s32 fn_802740B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_80271E20(s32, s32, s32, s32, s32 *);
+    s32 fn_8027414C(s32, s32, s32, s32);
+    s32 sp8;
+
+    if (fn_80271E20(arg0, arg1, arg2, arg3, &sp8) != 0) {
+        if (sp8 != 0) {
+            fn_8027414C(arg0, 0, arg2 - 0x12, arg3 + 0x12);
+        }
+        return 1;
+    }
+    return fn_8027414C(arg0, arg1, arg2, arg3);
+}
+
 s32 fn_80274308(void) {
     return 1;
 }
