@@ -1573,9 +1573,9 @@ void fn_802247DC(void) {
 
 s32 fn_802247E0(s8 *arg0, s8 *arg1) {
     extern u8 lbl_8040B970[72];
-    u8 *table;
     s32 a;
     s32 b;
+    u8 *table;
 
     table = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
     do {
@@ -8730,19 +8730,18 @@ s32 fn_8027A650(void *arg0) {
 
 void *fn_8027A6F0(void *arg0) {
     s32 lock[4];
+    s32 i;
     s32 count;
     s32 *entry;
-    s32 i;
 
     fn_80272DCC(lock);
     count = M2C_FIELD(arg0, s32 *, 0x27EC);
     entry = (s32 *) ((u8 *) arg0 + 0x27F8);
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < count; i++, entry += 0x44) {
         if (entry[0] == 0 && entry[1] == 0) {
             entry[0] = 1;
             break;
         }
-        entry += 0x44;
     }
     if (i == count) {
         entry = NULL;
