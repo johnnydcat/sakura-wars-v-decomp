@@ -4027,6 +4027,14 @@ void fn_8031A790(void *arg0) {
     }
 }
 
+void fn_8031A7F0(void) {
+    s32 fn_8034B500(void);
+    M2C_UNK fn_802C3C90(s32, M2C_UNK, M2C_UNK);
+    extern u8 fn_8031A820[];
+
+    fn_802C3C90(fn_8034B500(), 1, (M2C_UNK) fn_8031A820);
+}
+
 s32 fn_8031AB50(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x68)), s32 *, 0x50) != 0;
 }
