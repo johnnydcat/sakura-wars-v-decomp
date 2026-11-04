@@ -279,7 +279,7 @@ void *fn_803AFFB8(void *arg0, s32 arg1) {
         state = M2C_FIELD(arg0, s32 *, 0x14);
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439FB0;
         if (state >= 0) {
-            fn_80379EB8(lbl_803DBE70);
+            fn_80379EB8(lbl_803DBE70, state);
         }
         fn_803B0F48((s32) arg0);
         if (arg0 != NULL) {
