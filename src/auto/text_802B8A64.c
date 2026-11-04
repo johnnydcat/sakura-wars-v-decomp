@@ -417,6 +417,19 @@ s32 fn_802BCB70(void) {
     return 1;
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_802BCB80(M2C_UNK arg0) {
+    u64 __OSGetSystemTime(void);
+    u64 fn_80215B2C(u64, u64);
+    u64 start;
+
+    start = __OSGetSystemTime();
+    while ((s64) fn_80215B2C((__OSGetSystemTime() - start) * 8, 0x1E6) < arg0) {
+    }
+}
+#pragma pop
+
 void fn_802BD4A0(u8 arg0) {
     M2C_UNK fn_802BCB80(M2C_UNK);
     M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
@@ -714,7 +727,8 @@ s32 fn_802BFA80(void) {
 
 void fn_802C0850(s32 arg0, void *arg1) {
     extern void *lbl_804A6CD0[];
-    void *p = lbl_804A6CD0[arg0];
+    void **slot = &lbl_804A6CD0[arg0];
+    void *p = *slot;
     s32 type = M2C_FIELD(p, s32 *, 0x8B8);
     s32 inc = 0;
 
@@ -725,7 +739,14 @@ void fn_802C0850(s32 arg0, void *arg1) {
         inc = 1;
     }
     if ((M2C_FIELD(p, u16 *, 0x912) += inc) > 0x258) {
-        ResetStallCounter(arg0);
+        void *q = *slot;
+        M2C_UNK OSDisableInterrupts(void);
+        M2C_UNK OSRestoreInterrupts(M2C_UNK);
+        M2C_UNK level = OSDisableInterrupts();
+
+        M2C_FIELD(q, u8 *, 0x911) = 0;
+        M2C_FIELD(q, u16 *, 0x912) = 0;
+        OSRestoreInterrupts(level);
     }
 }
 
@@ -739,7 +760,7 @@ void fn_802C1490(s32 arg0, s32 arg1) {
 
 void fn_802C1990(void) {
     void OSRegisterShutdownFunction(void *);
-    M2C_UNK fn_802C1730(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_802C1730(void);
     s32 fn_802CFC80();
     extern M2C_UNK lbl_80417548[4];
     extern s32 lbl_8056F644;
@@ -758,7 +779,7 @@ void fn_802C1990(void) {
         lbl_8057036C = 0;
         lbl_8056F644 = -1;
         lbl_80570344 = 0x32;
-        fn_802C1730(-1, 0);
+        fn_802C1730();
     }
 }
 
@@ -2381,10 +2402,12 @@ void fn_80309730(u32 arg0) {
     extern u8 lbl_804E5EE0[];
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
+    s32 i = 0;
+    s32 next = 1;
 
     if (arg0 == 0x80) {
-        work->bufs[1].index = (work->bufs[1].index + 1) % 7;
-        if (fn_80347320(&work->file[0], &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
+        work->bufs[next].index = (work->bufs[next].index + 1) % 7;
+        if (fn_80347320(&work[i], &work[i].bufs[next], 0x80, fn_803095D0, work[i].block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
@@ -2406,11 +2429,12 @@ void fn_803098E0(s32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
+    s32 i = 0;
 
     if (arg0 == 0) {
-        lbl_8057053C = 0;
-        work->bufs[0].index = 1;
-        if (fn_80347320(&work->file[0], &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
+        lbl_8057053C = i;
+        work->bufs[i].index = 1;
+        if (fn_80347320(&work[i], &work[i].bufs[1], 0x80, fn_803095D0, work[i].block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
