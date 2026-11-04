@@ -291,13 +291,6 @@ s32 fn_800965E8(FactoryTable *arg0, s32 arg1, u32 arg2) {
 }
 
 void fn_80096738(void *arg0) {
-    void fn_8009663C(void *, s32, void *);
-    void fn_800967C0();
-    void fn_80096800();
-    void fn_80096840();
-    void fn_80096880();
-    void fn_800968C0();
-
     fn_8009663C(arg0, 1, fn_800967C0);
     fn_8009663C(arg0, 2, fn_80096800);
     fn_8009663C(arg0, 5, fn_80096840);
