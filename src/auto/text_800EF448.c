@@ -5898,11 +5898,12 @@ M2C_UNK fn_8010E414(void *arg0, s32 arg1) {
 
 void fn_8010EA5C(void *arg0) {
     M2C_UNK fn_8010C708(void *);
+    struct { u32 pad0; u32 pad4 : 31; u32 flag : 1; } *p = arg0;
 
-    if (M2C_FIELD(arg0, s32 *, 4) & 1) {
+    if (p->flag) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 4) |= 1;
+    p->flag = 1;
     fn_8010C708(arg0);
 }
 
@@ -9461,6 +9462,20 @@ void fn_801255A0(void *arg0) {
     temp_r3 = M2C_FIELD(arg0, void **, 0x4C);
     M2C_FIELD(temp_r3, s32 *, 0xAC) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xAC) & 0xFFFFFBFF);
 }
+
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_80125830(void *arg0, s32 arg1) {
+    switch (arg1) {
+    case 0x60:
+        M2C_FIELD(arg0, s32 *, 0x70) = 1;
+        break;
+    case 0x61:
+        M2C_FIELD(arg0, s32 *, 0x70) = 0;
+        break;
+    }
+}
+#pragma pop
 
 void *fn_8012585C(void *arg0) {
     M2C_UNK fn_80195D74();
@@ -14090,6 +14105,37 @@ void *fn_801478F4(void *arg0, s32 arg1) {
 void fn_80147964(s32 arg0) {
     M2C_UNK fn_801476A0(s32);
     fn_801476A0(arg0 - 0x14);
+}
+
+void *fn_8014796C(void *arg0) {
+    M2C_UNK fn_800177E8(void *);
+    void *fn_8001BB14(s32);
+    void *fn_8001A024(void *, f32);
+    extern u8 lbl_80401408[56];
+    extern f32 lbl_80572EE8;
+    extern f32 lbl_80572EEC;
+    void *p;
+
+    fn_800177E8(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80401408;
+    M2C_FIELD(arg0, s32 *, 0) = 0x43414153;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572EE8;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x40) = lbl_80572EEC;
+    M2C_FIELD(arg0, s32 *, 0x44) = 1;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0x1B58;
+    M2C_FIELD(arg0, void **, 0x34) = NULL;
+    p = fn_8001BB14(0xD0);
+    if (p != NULL) {
+        p = fn_8001A024(p, lbl_80572EEC);
+    }
+    M2C_FIELD(arg0, void **, 0x34) = p;
+    if (p != NULL) {
+        M2C_FIELD(arg0, u32 *, 0x18) |= 0x0EF08000;
+    } else {
+        M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
+    }
+    return arg0;
 }
 
 void *fn_80147A28(void *arg0, s32 arg1) {
