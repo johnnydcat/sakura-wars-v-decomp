@@ -1275,6 +1275,7 @@ s32 fn_80169180(s32 arg0, s32 arg1) {
 s32 fn_80169420(s32 arg0, s32 arg1) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK fn_80169180(s32, s32);
     void *fn_801692F4();
     s32 fn_801CC084(s32);
     Variant v;
@@ -2603,12 +2604,14 @@ void fn_80175A60(void *arg0, u32 arg1) {
 
 #pragma push
 #pragma dont_inline on
+#pragma use_lmw_stmw on
 s32 fn_80175AB8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 fn_80060E00(s32, void *, s32, s32, s32);
     M2C_UNK fn_801C4258(void *);
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     extern void *lbl_8056FF88;
+    s32 result;
     u32 prev;
     void *p;
 
@@ -2624,7 +2627,7 @@ s32 fn_80175AB8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (arg0 != NULL) {
         p = (u8 *) arg0 + 0x104;
     }
-    arg5 = fn_80060E00(arg3, p, arg2, arg4, arg5);
+    result = fn_80060E00(arg3, p, arg2, arg4, arg5);
     if (arg1 != prev) {
         fn_80175A60(arg0, prev);
         if (lbl_8056FF6C == 0) {
@@ -2632,7 +2635,7 @@ s32 fn_80175AB8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         }
         fn_801C4258(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL);
     }
-    return arg5;
+    return result;
 }
 #pragma pop
 
