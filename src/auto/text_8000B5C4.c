@@ -1402,7 +1402,8 @@ s32 fn_80014194(s32 arg0, s32 arg1) {
     return *(s32 *) arg1 == 0;
 }
 
-//PLACEHOLDER_A4
+void fn_800141A4(s32 arg0, s32 arg1) {
+}
 
 //PLACEHOLDER_C4
 
