@@ -388,6 +388,20 @@ void fn_801F1B84(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_801F1BCC(void *arg0, s32 arg1, s32 arg2) {
+    VSlot *child;
+
+    if (arg1 >= M2C_FIELD(arg0, s32 *, 0x1B8)) {
+        return;
+    }
+    child = M2C_FIELD((u8 *) arg0 + arg1 * 4, VSlot **, 0x5C);
+    if (child != NULL) {
+        child->v3(arg2, 1);
+    }
+}
+#pragma cplusplus off
+
 void fn_801F1C40(void *arg0) {
     f32 zero = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
