@@ -120,6 +120,18 @@ s32 arg1;
     return (M2C_UNK) arg0;
 }
 
+void fn_8014C468(void *arg0) {
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    M2C_UNK fn_8014E5D0(void *);
+    M2C_UNK fn_8014E918(void *);
+    extern const char lbl_803BFDF0[];
+
+    fn_8014E918(arg0);
+    fn_8014E5D0(arg0);
+    fn_8000ECA8(lbl_803BFDF0 + 0x24);
+    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+}
+
 void fn_8014D420(void *arg0) {
     M2C_UNK fn_8014B6A0(void *);
     s32 flag;
