@@ -421,6 +421,30 @@ void *fn_8015D190(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_8015D1F0(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
+    void **list;
+    void *a;
+    void *b;
+    void *c;
+
+    M2C_FIELD(arg0, s32 *, 0x18) = 1;
+    M2C_FIELD(arg0, s32 *, 0x68) = arg2;
+    fn_8015CEE0(arg0, 3);
+    list = M2C_FIELD(arg0, void ***, 0x50);
+    a = list[0];
+    b = list[1];
+    c = list[2];
+    fn_8015D2A8(arg0, arg2);
+    M2C_FIELD(a, s32 *, 0x14) = arg1;
+    M2C_FIELD(b, s32 *, 0x14) = arg1 + 1;
+    M2C_FIELD(c, s32 *, 0x14) = arg1 + 2;
+    M2C_FIELD(b, f32 *, 0x18) = 0.0f;
+    M2C_FIELD(b, f32 *, 0x1C) = farg0;
+    M2C_FIELD(c, f32 *, 0x18) = 0.0f;
+    M2C_FIELD(c, f32 *, 0x1C) = 0.0f;
+    return 3;
+}
+
 void *fn_8015D690(void *arg0) {
     M2C_UNK fn_8014B41C(void *);
     M2C_UNK fn_8037EEDC(void *, s32, s32);
