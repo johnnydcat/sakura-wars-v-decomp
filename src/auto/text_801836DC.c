@@ -4196,6 +4196,16 @@ void fn_801CDAA4(void *arg0, s32 *arg1) {
     arg1[2] = temp_r30;
 }
 
+void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    M2C_UNK fn_8039EBD0(s32, s32, s32);
+    M2C_UNK fn_8039E544(s32, void *);
+
+    fn_8039EBD0(arg0, 0, arg1);
+    fn_8039EBD0(arg0, 1, arg2);
+    fn_8039EBD0(arg0, 2, arg3);
+    fn_8039E544(arg0, arg4);
+}
+
 void fn_801CE010(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E28C(s32);
     M2C_UNK fn_8039E544(s32, void *);
