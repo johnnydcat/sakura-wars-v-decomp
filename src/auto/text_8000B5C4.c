@@ -1725,10 +1725,10 @@ void fn_80011CDC(s32 arg0) {
 #define TMP_ARGS lbl_8056FCF0, arg0, farg0
 #define TMP_DECL void fn_80012DF4(s32, s32, f32)
 #define TMP_F , farg0
-void fn_80011CE8(TMP_PARAMS) {
-    M2C_UNK fn_8001345C(TMP_SIG);
+void fn_80011CE8(s32 arg0, f32 farg0) {
+    M2C_UNK fn_8001345C(s32, s32, f32);
     extern s32 lbl_8056FCF0;
-    fn_8001345C(TMP_ARGS);
+    fn_8001345C(lbl_8056FCF0, arg0, farg0);
 }
 
 s32 fn_80011CF4(s32 arg0) {
