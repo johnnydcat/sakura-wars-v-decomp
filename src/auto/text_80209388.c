@@ -1101,10 +1101,10 @@ extern "C" void fn_802116E8(void *arg0) {
 #pragma cplusplus off
 
 void *fn_80211820(void *arg0, s32 arg1) {
-    void fn_8000D810(void);
+    void fn_8000D810(void *);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810();
+        fn_8000D810(arg0);
     }
     return arg0;
 }
