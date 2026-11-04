@@ -47,7 +47,18 @@ static inline void SetExtent_80046DF0(void *arg0, Vec4_80048EF0 *lo, Vec4_80048E
     f32 z = lbl_805713B0 * fn_8039DF18(hi->z - lo->z);
     f32 y = lbl_805713B0 * fn_8039DF18(hi->y - lo->y);
     f32 x = lbl_805713B0 * fn_8039DF18(hi->x - lo->x);
+    M2C_UNK fn_803A11D0();
+    void fn_803A12B0(void *, void *, f32);
+    Vec4_80048EF0 b, a, s, d;
     SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x54), x, y, z, lbl_805713B4);
+    fn_803A11D0(&s, hi, lo);
+    a = s;
+    fn_803A12B0(&d, &a, lbl_805713B0);
+    b = d;
+    M2C_FIELD(arg0, f32 *, 0x44) = b.x;
+    M2C_FIELD(arg0, f32 *, 0x48) = b.y;
+    M2C_FIELD(arg0, f32 *, 0x4C) = b.z;
+    M2C_FIELD(arg0, f32 *, 0x50) = b.w;
 }
 
 static inline f32 EvalKey_80046DF0(void *arg0, s32 idx, s32 ofs) {
@@ -5221,20 +5232,16 @@ void fn_80046DC8(void *arg0, s32 arg1) {
 M2C_UNK fn_80046DF0(void *arg0) {
     f32 fn_80022D94(void *);
     s32 fn_8038155C();
-    f32 fn_8039DF18(f32);
     M2C_UNK fn_803A11D0();
     void fn_803A12B0(void *, void *, f32);
     extern f32 lbl_805713AC;
     extern f32 lbl_805713B0;
-    extern f32 lbl_805713B4;
     Vec4_80048EF0 spD8;
     Vec4_80048EF0 spC8;
     Vec4_80048EF0 spB8;
     Vec4_80048EF0 spA8;
     Vec4_80048EF0 sp98;
     Vec4_80048EF0 sp88;
-    f32 temp_f31, temp_f30, half, c;
-    f32 t6;
     s32 tmp;
     s32 off;
     u32 raw;
@@ -5272,21 +5279,8 @@ M2C_UNK fn_80046DF0(void *arg0) {
     M2C_FIELD(&spC8, s32 *, 12) = tmp;
     spC8.x = EvalKey_80046DF0(arg0, off + 4, 0x8);
     spC8.y = EvalKey_80046DF0(arg0, off + 5, 0x18);
-    t6 = EvalKey_80046DF0(arg0, off + 6, 0x28);
-    spC8.z = t6;
-    temp_f30 = lbl_805713B0 * fn_8039DF18((f32)(f64)t6 - spD8.z);
-    temp_f31 = lbl_805713B0 * fn_8039DF18(spC8.y - spD8.y);
-    c = fn_8039DF18(spC8.x - spD8.x);
-    {
-        f32 z, w;
-        w = lbl_805713B0;
-        z = lbl_805713B4;
-        half = w * c;
-        M2C_FIELD(arg0, f32 *, 0x58) = temp_f31;
-        M2C_FIELD(arg0, f32 *, 0x54) = half;
-        M2C_FIELD(arg0, f32 *, 0x5C) = temp_f30;
-        M2C_FIELD(arg0, f32 *, 0x60) = z;
-    }
+    spC8.z = EvalKey_80046DF0(arg0, off + 6, 0x28);
+    SetExtent_80046DF0(arg0, &spD8, &spC8);
     fn_803A11D0(&sp98, &spC8, &spD8);
     spA8 = sp98;
     fn_803A12B0(&sp88, &spA8, lbl_805713B0);
