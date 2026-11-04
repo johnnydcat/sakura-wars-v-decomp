@@ -8292,6 +8292,24 @@ void *fn_800E9368(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800E93C0(void *arg0) {
+    if (M2C_FIELD(arg0, DelObj10 **, 0x4C) != NULL) {
+        delete M2C_FIELD(arg0, DelObj10 **, 0x4C);
+        M2C_FIELD(arg0, void **, 0x4C) = NULL;
+    }
+    if (M2C_FIELD(arg0, DelObj4 **, 0x48) != NULL) {
+        delete M2C_FIELD(arg0, DelObj4 **, 0x48);
+        M2C_FIELD(arg0, void **, 0x48) = NULL;
+    }
+    if (M2C_FIELD(arg0, DelObj10 **, 0x64) != NULL) {
+        delete M2C_FIELD(arg0, DelObj10 **, 0x64);
+        M2C_FIELD(arg0, void **, 0x64) = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+}
+#pragma cplusplus reset
+
 void fn_800E9990(void *arg0) {
     extern void *lbl_805709A0;
     M2C_UNK fn_8000FC28();
