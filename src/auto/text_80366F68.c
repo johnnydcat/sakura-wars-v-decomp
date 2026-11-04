@@ -2890,6 +2890,7 @@ s32 fn_80379A14(s32 *arg0, s32 *arg1) {
     return 1;
 }
 
+#pragma dont_inline on
 void fn_80379A38(s32 *arg0, s32 arg1) {
     extern u8 lbl_803DF4E0[];
     void fn_80379AF8(void *);
