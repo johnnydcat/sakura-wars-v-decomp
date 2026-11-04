@@ -4370,6 +4370,8 @@ s32 fn_803A2C60(void) {
     return 0;
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_803A2C68(s32 arg0) {
     s32 var_r0;
 
@@ -4382,6 +4384,7 @@ s32 fn_803A2C68(s32 arg0) {
     }
     return var_r0;
 }
+#pragma pop
 
 void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void (*arg6)(s32, s32, s32, s32, s32, s32, s32), s32 arg7) {
     s32 temp_r3;
