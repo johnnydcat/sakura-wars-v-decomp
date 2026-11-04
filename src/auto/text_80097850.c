@@ -8,6 +8,23 @@ struct ObjBase {
 struct Obj : ObjBase {
     virtual ~Obj();
 };
+struct VObj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void destroy();
+};
+extern "C" void *fn_80097DE0(void *arg0, s32 arg1);
+extern "C" M2C_UNK fn_800960FC(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
 extern "C" void *fn_800978B4(void *arg0, s32 arg1);
 extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" M2C_UNK fn_8009695C(void *, M2C_UNK);
