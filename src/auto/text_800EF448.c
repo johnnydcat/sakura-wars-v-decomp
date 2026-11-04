@@ -14791,11 +14791,12 @@ void *fn_8012FF28(void *arg0, s32 arg1) {
             if (arg0 != NULL) {
                 base = (u8 *) arg0 + 0x34;
             }
-            return fn_8012EAAC(obj, base, M2C_FIELD(arg0, s32 *, 0x4C));
+            obj = fn_8012EAAC(obj, base, M2C_FIELD(arg0, s32 *, 0x4C));
         }
-        return obj;
+    } else {
+        obj = NULL;
     }
-    return NULL;
+    return obj;
 }
 
 #pragma dont_inline on
