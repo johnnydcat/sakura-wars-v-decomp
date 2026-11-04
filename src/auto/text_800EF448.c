@@ -34,6 +34,13 @@ struct DelObj {
     virtual ~DelObj();
 };
 
+struct ListTask {
+    u8 pad[0x10];
+    virtual ~ListTask();
+    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+};
+
 extern "C" M2C_UNK fn_801A47CC(s32);
 
 extern "C" s32 fn_801C113C(void *);
