@@ -74,6 +74,12 @@ struct ChildList {
 };
 #pragma cplusplus reset
 
+s32 fn_80325150(void *arg0, s32 arg1) {
+    s32 fn_8021C64C(void *, s32, s32);
+    return fn_8021C64C(arg0, arg1, 0x14) == 0;
+}
+#pragma dont_inline reset
+
 s32 fn_80325180(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 4) == 0xFEFF && M2C_FIELD(arg0, u16 *, 6) == 8;
 }
