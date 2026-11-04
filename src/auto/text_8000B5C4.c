@@ -9404,6 +9404,19 @@ f32 fn_8003E13C(f32 farg0, f32 farg1) {
     return ((farg1 - farg0) * fn_80023428()) + farg0;
 }
 
+void fn_8003E804(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
+    f32 fn_80381560(s32);
+    f32 a;
+    f32 b;
+
+    a = fn_80381560(arg1 % M2C_FIELD(arg0, s32 *, 0x8C));
+    b = fn_80381560(arg1 / M2C_FIELD(arg0, s32 *, 0x8C));
+    arg2[0] = a * M2C_FIELD(arg0, f32 *, 0x68);
+    arg3[0] = b * M2C_FIELD(arg0, f32 *, 0x6C);
+    arg2[1] = arg2[0] + M2C_FIELD(arg0, f32 *, 0x68);
+    arg3[1] = arg3[0] + M2C_FIELD(arg0, f32 *, 0x6C);
+}
+
 void *fn_8003F614(void *arg0) {
     void *temp_r4;
     void *temp_r5;
