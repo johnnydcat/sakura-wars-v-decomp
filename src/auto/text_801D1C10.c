@@ -1,6 +1,20 @@
 /* Functions from 0x801D1C10 to 0x801D25BC, found by decomp-toolkit. */
 #include "common.h"
 
+void *fn_801D1C10(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    void fn_801D1CD4();
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_80407608[14];
+    extern M2C_UNK lbl_80407520[25];
+
+    fn_80093C3C(arg0, arg1, 0x100E);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80407608;
+    fn_801D1CD4(arg0, lbl_80407608);
+    fn_8009518C(arg0, lbl_80407520);
+    return arg0;
+}
+
 void *fn_801D1C68(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
