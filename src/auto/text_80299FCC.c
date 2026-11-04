@@ -24,11 +24,11 @@ typedef struct GroupLink {
 typedef struct GroupList {
     s32 handle;
     s32 count;
-    GroupLink head;
+    GroupLink head[1];
 } GroupList;
 
 static inline GroupLink *groupListHead(GroupList *list) {
-    return &list->head;
+    return list->head;
 }
 
 static inline CallbackGroup *groupListFront(GroupList *list) {
@@ -1659,8 +1659,8 @@ void fn_8029F130(void) {
                 fn_8029E920(entry, buf);
             }
             fn_8029E840(entry);
-            entry++;
             timers += 0xA8;
+            entry++;
         }
         fn_8035C720(0x28);
     }
