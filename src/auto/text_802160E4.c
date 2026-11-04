@@ -6121,6 +6121,15 @@ void fn_8024E948(void) {
     fn_80287BC4();
 }
 
+s32 fn_8024E9D0(void *arg0, s32 arg1) {
+    u8 *entry = (u8 *)arg0 + (arg1 % 8) * 0x38;
+
+    if (M2C_FIELD(entry, s32 *, 0xE0) != 1) {
+        return 0;
+    }
+    return M2C_FIELD(entry, s32 *, 0xFC);
+}
+
 void fn_8024EAFC(void *arg0) {
     M2C_UNK fn_802868F8(s32);
     fn_802868F8(M2C_FIELD(arg0, s32 *, 0xC8));
