@@ -63,7 +63,7 @@ void fn_801D1F3C(void *arg0) {
 }
 
 void fn_801D1FD8(void *arg0) {
-    void fn_801D1CF8(void);
+    void fn_801D1CF8();
     void fn_801D1CD4(void *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
