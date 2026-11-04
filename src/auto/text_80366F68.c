@@ -64,6 +64,38 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
+typedef struct JBOH {
+    u32 magic;
+    u8 pad4[0x38];
+    u32 unk3C[16];
+    u32 unk7C[16];
+    s32 unkBC;
+    s32 unkC0;
+    s32 unkC4;
+    s32 unkC8;
+    s32 unkCC;
+    s32 unkD0;
+    s32 unkD4;
+    s32 unkD8;
+    f32 unkDC;
+    s32 unkE0;
+    f32 unkE4;
+    s32 unkE8;
+    s32 unkEC;
+    s32 unkF0;
+    s32 unkF4;
+    s32 unkF8;
+    s32 unkFC;
+    s32 unk100;
+    s32 unk104;
+    s32 unk108;
+    s32 unk10C;
+    s32 unk110;
+    s32 unk114;
+    s32 unk118;
+    f32 unk11C[3][4];
+} JBOH;
+
 typedef struct Color4f {
     f32 r;
     f32 g;
@@ -5588,6 +5620,48 @@ M2C_UNK fn_80379D08(void *fmt, ...) {
         fn_80379BA0((s32) (lbl_803DA0B8 + 0xD));
     }
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80379FB4(void *arg0, u8 *arg1, u32 arg2) {
+    M2C_UNK fn_8037EDD0(void *, void *, s32);
+    s32 flag;
+    s32 total;
+    u32 head;
+    u32 tail;
+    u32 n;
+
+    total = 0;
+    flag = M2C_FIELD(arg0, s32 *, 0x24);
+    while (arg2 != 0) {
+        tail = M2C_FIELD(arg0, u32 *, 0x20);
+        head = M2C_FIELD(arg0, u32 *, 0x1C);
+        if (head == tail) {
+            if (flag == 0) {
+                break;
+            }
+            n = M2C_FIELD(arg0, u32 *, 0x18) - head;
+        } else if (tail > head) {
+            n = tail - head;
+        } else {
+            n = M2C_FIELD(arg0, u32 *, 0x18) - head;
+        }
+        flag = 0;
+        if (n >= arg2) {
+            n = arg2;
+        }
+        fn_8037EDD0(M2C_FIELD(arg0, u8 **, 0x14) + head, arg1 + total, n);
+        total += n;
+        arg2 -= n;
+        M2C_FIELD(arg0, u32 *, 0x1C) += n;
+        if (M2C_FIELD(arg0, u32 *, 0x1C) == M2C_FIELD(arg0, u32 *, 0x18)) {
+            M2C_FIELD(arg0, u32 *, 0x1C) = 0;
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0x24) = flag;
+    return total;
+}
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline reset
 
 #pragma dont_inline reset
@@ -8516,6 +8590,45 @@ void fn_80383D20(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+}
+
+s32 fn_80383D94(s32 arg0) {
+    typedef struct {
+        u8 pad0[0x28];
+        s32 unk28;
+        s32 unk2C;
+        u8 data[0x30];
+    } Entry60;
+    extern Entry60 lbl_8056B770[64];
+    extern s32 lbl_80570AC0;
+    M2C_UNK fn_8039EBFC(void *, s32, s32);
+    s32 result = 0;
+    s32 count = lbl_80570AC0;
+    Entry60 *src;
+    u8 *dst;
+    s32 i;
+
+    M2C_FIELD(arg0, s32 *, 8) = count;
+    if (((u32) (count * 0x30) >> 4) + 2 < M2C_FIELD(arg0, u32 *, 4)) {
+        M2C_FIELD(arg0, s32 *, 0x30) = count;
+        M2C_FIELD(arg0, s32 *, 0x38) = 2;
+        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+        if (count != 0) {
+            src = lbl_8056B770;
+            dst = (u8 *) arg0 + 0x40;
+            M2C_FIELD(arg0, s32 *, 0x24) = src->unk2C;
+            M2C_FIELD(arg0, s32 *, 0x20) = 0;
+            M2C_FIELD(arg0, s32 *, 0x2C) = src->unk28;
+            M2C_FIELD(arg0, s32 *, 0x28) = 0;
+            for (i = 0; i < count; i++) {
+                fn_8039EBFC(dst, (s32) src->data, 0x30);
+                dst += 0x30;
+                src++;
+            }
+            result = 1;
+        }
+    }
+    return result;
 }
 
 #pragma dont_inline on
