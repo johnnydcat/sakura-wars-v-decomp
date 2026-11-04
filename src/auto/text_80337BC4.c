@@ -188,14 +188,7 @@ static inline BOOL IsSjisLeadByte(u8 c) {
 }
 
 static inline BOOL IsSjisTrailByte(u32 c) {
-    BOOL ret = FALSE;
-
-    if (c >= 0x40) {
-        if (c <= 0xFC && c != 0x7F) {
-            ret = TRUE;
-        }
-    }
-    return ret;
+    return c >= 0x40 && (c <= 0xFC && c != 0x7F);
 }
 
 typedef struct OSMutexThread {
@@ -5135,11 +5128,15 @@ s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
     lbl_804EEDE0[5] = -1;
     lbl_804EEDE0[6] = 0xFFFF0000;
     lbl_804EEDE0[7] = 0;
-    if (IOS_IoctlAsync(StmImDesc_80570798, 0x5001, lbl_804EEDE0, 0x20, lbl_804EEE00, 0x20, (void *) fn_803555F0, 0) == 0) {
-        return 1;
-    } else {
-        return;
+    {
+        s32 ret = IOS_IoctlAsync(StmImDesc_80570798, 0x5001, lbl_804EEDE0, 0x20, lbl_804EEE00, 0x20, (void *) fn_803555F0, 0);
+        if (ret != 0) {
+            goto end;
+        }
     }
+    return 1;
+end:
+    ;
 }
 
 s32 __OSUnRegisterStateEvent(void) {
