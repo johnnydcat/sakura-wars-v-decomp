@@ -1912,6 +1912,24 @@ s32 fn_80398058(void *arg0) {
     return max;
 }
 
+void fn_803980E8(s32 *arg0, void **arg1) {
+    extern const f32 lbl_80575A18;
+    s32 n = fn_80398058(*arg1);
+    s32 a = ((s32) arg0 + 0x2F) & ~0xF;
+    s32 b;
+    s32 c;
+
+    arg0[2] = a;
+    b = a + n * 0xA0;
+    c = b + (n << 6);
+    arg0[3] = b;
+    arg0[4] = c;
+    arg0[0] = n;
+    arg0[5] = -1;
+    M2C_FIELD(arg0, f32 *, 0x18) = lbl_80575A18;
+    arg0[1] = 0;
+}
+
 void fn_80398158(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) | arg1);
 }
@@ -3786,6 +3804,36 @@ void fn_803A1824(void) {
     }
 }
 
+void *fn_803A1888(s32 arg0, s32 arg1) {
+    void *fn_803A1818(void);
+    u32 *heap;
+    u32 *ptr;
+    u32 size;
+    u32 i;
+
+    heap = fn_803A1818();
+    size = (arg0 + 0x1F) & ~0x1F;
+    ptr = (u32 *) heap[6];
+    i = 0;
+    if (heap[9] < size) {
+        i = 1;
+        ptr = (u32 *) heap[7];
+        if (heap[10] < size) {
+            i = 2;
+            ptr = (u32 *) heap[8];
+            if (heap[11] < size) {
+                i = 3;
+            }
+        }
+    }
+    if (i == 3) {
+        return NULL;
+    }
+    heap[9 + i] -= size;
+    heap[6 + i] = (u32) (ptr + size / 4);
+    return ptr;
+}
+
 #pragma pop
 
 s32 fn_803A1930(void) {
@@ -4328,6 +4376,11 @@ u8 fn_803A3290(void *arg0) {
 void fn_803A32C0(void *arg0) {
 
 }
+
+s32 fn_803A33DC(s32 arg0, s32 arg1, void (*arg2)()) {
+    return ((s32 (*)(s32, s32)) arg2)(arg1, arg0 + fn_803A3290((void *) (arg0 + 0x2C)) * 0xB4 + 0x64) != 0;
+}
+
 #pragma pop
 
 s32 fn_803A3590(void *arg0, void *arg1) {
@@ -5727,6 +5780,32 @@ void *fn_803AF2B4(void *arg0, s32 arg1) {
             return NULL;
         }
         p = M2C_FIELD(p, void **, 0x18);
+    }
+    return p;
+}
+
+void *fn_803AF2EC(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_803AEDE8(void *);
+    s32 fn_8021C530(u8 *, s32);
+    extern u8 *lbl_8056FC10;
+    u8 *p;
+    u8 *s;
+
+    p = M2C_FIELD(arg0, u8 **, 0x24);
+    if (arg2 < 0) {
+        return NULL;
+    }
+    for (; p != NULL; p = M2C_FIELD(p, u8 **, 0x18)) {
+        s = M2C_FIELD(p, u8 **, 8);
+        if ((s != NULL ? M2C_FIELD(s, s32 *, 4) : 0) == 0) {
+            fn_803AEDE8(p + 8);
+        }
+        s = M2C_FIELD(p, u8 **, 8);
+        if (fn_8021C530(s != NULL ? s + 0xC : lbl_8056FC10, arg1) == 0) {
+            if (--arg2 < 0) {
+                break;
+            }
+        }
     }
     return p;
 }
