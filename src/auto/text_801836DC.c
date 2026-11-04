@@ -3,6 +3,7 @@
 #include "common.h"
 
 s32 fn_801BFF68(void *, s32);
+void fn_8037EEDC(void *, s32, s32);
 
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
