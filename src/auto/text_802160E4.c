@@ -147,18 +147,20 @@ void fn_80218754(void *dst, const void *src, u32 n) {
 }
 
 void fn_802187FC(void *dst, const void *src, u32 n) {
-    const u8 *cps = (const u8 *) src - 1;
-    u8 *cpd = (u8 *) dst - 1;
+    u8 *cpd;
     u32 *lpd;
-    const u32 *lps;
     u32 i;
+    u32 count;
+    const u8 *cps;
+    const u32 *lps;
     u32 v1;
     u32 v2;
-    u32 count;
     u32 src_offset;
     u32 left_shift;
     u32 right_shift;
 
+    cps = (const u8 *) src - 1;
+    cpd = (u8 *) dst - 1;
     i = -(u32) dst & 3;
     if (i != 0) {
         n -= i;
@@ -643,8 +645,8 @@ void fn_80228F9C(s32 arg0) {
     M2C_UNK fn_80226C50(s32, s32 *, M2C_UNK);
     M2C_UNK fn_802282E8(s32 *, s32, s32 *, M2C_UNK, M2C_UNK);
     extern u8 gTRKExceptionStatus_8040C3D0[16];
-    s32 size;
     s32 value;
+    s32 size;
     s32 buf[0x10];
 
     fn_8022502C(buf, 0, 0x40);
