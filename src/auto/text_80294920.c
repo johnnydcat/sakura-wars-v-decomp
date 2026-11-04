@@ -1,6 +1,33 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    u32 signature;
+    u16 byteOrder;
+    u16 version;
+    u32 fileSize;
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+} BankHeader;
+
+typedef struct {
+    BankHeader *unk0;
+    void *unk4;
+    void *unk8;
+} BankReader;
+
+static inline s32 IsValidBankHeader(BankHeader *header) {
+    if (header->signature != 0x52424E4B) {
+        return 0;
+    }
+    if (header->version < 0x100) {
+        return 0;
+    }
+    return header->version <= 0x102;
+}
+
 #pragma cplusplus on
 struct VObj {
     virtual void slot0();
