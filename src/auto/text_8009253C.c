@@ -8,6 +8,20 @@ void fn_800927F4(s32 arg0) {
     fn_80093E54(arg0);
 }
 
+s32 fn_80092AF8(void *arg0, s32 arg1, s32 arg2) {
+    extern const s32 lbl_803B8678[];
+    extern const s32 lbl_803B868C[];
+    s32 i = arg2;
+
+    if (arg1 < lbl_803B8678[arg2]) {
+        i--;
+    }
+    if (arg1 > lbl_803B868C[arg2]) {
+        i++;
+    }
+    return i;
+}
+
 s32 fn_80092B6C(u32 arg0, u32 arg1) {
     extern void *lbl_8056FE18;
     void *obj;
