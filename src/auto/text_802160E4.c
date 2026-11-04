@@ -2446,6 +2446,17 @@ void fn_8022D264(void) {
     lbl_80451A80[0] = lbl_80451A80[0] - 1;
 }
 
+void fn_8022D2CC(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern volatile s32 lbl_80451A88[];
+    extern u8 lbl_80451AA0[];
+
+    lbl_80451A88[0]--;
+    if (lbl_80451A88[0] == 0) {
+        memset(lbl_80451AA0, 0, 0xB40);
+    }
+}
+
 M2C_UNK fn_8022D5FC(s32 arg0) {
     return M2C_FIELD((void *)arg0, s8 *, 1);
 }
@@ -8951,6 +8962,27 @@ s32 fn_8028567C(void *arg0, s32 *arg1) {
     return 1;
 }
 
+s32 fn_80286368(void *arg0, s32 arg1, s32 *arg2) {
+    void *fn_8028507C(void *, s32);
+    s32 fn_802824F0();
+    u8 *entry;
+    u32 value;
+    s32 result;
+
+    *arg2 = 0;
+    entry = fn_8028507C(arg0, arg1);
+    if (entry == NULL) {
+        return 0;
+    }
+    value = fn_802824F0(entry + 0x28, fn_80282748(0x28, 0x2A));
+    result = (value & 0x7F) | ((value >> 1) & 0x3F80);
+    if (result == 0) {
+        return 0;
+    }
+    *arg2 = result;
+    return 1;
+}
+
 s32 fn_802863EC(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(void *, s32);
     s32 fn_802824F0();
@@ -9045,8 +9077,8 @@ void fn_8028678C(s32 arg0) {
 
 M2C_UNK fn_80286844(void) {
     extern volatile s32 lbl_8048A028[];
-    s32 count = --lbl_8048A028[0];
 
+    inline_decrement(lbl_8048A028);
     if (lbl_8048A028[0] < 0) {
         lbl_8048A028[0] = 0;
     }
