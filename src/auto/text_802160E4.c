@@ -10018,6 +10018,20 @@ void fn_8026C244(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+void fn_8026C298(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+    s32 fn_8026DCA4(void *, s32);
+    s32 fn_8026DDDC();
+
+    *arg3 = 0;
+    *arg4 = 0;
+    if (fn_8026DDDC() != 0) {
+        fn_8026DCA4(NULL, 0xFF020301);
+        return;
+    }
+    M2C_FIELD(arg0, void (**)(void *, s32, s32, s32 *, s32 *), 0xD4)(arg0, arg1, arg2, arg3, arg4);
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_8026D440(u8 *arg0) {
     u8 value;
 
@@ -10174,8 +10188,6 @@ s32 fn_8026DE10(void) {
     return fn_8026DE60(entry);
 }
 
-#pragma push
-#pragma auto_inline off
 s32 fn_8026DFA8(s32 *arg0) {
     if (fn_8026DDDC(arg0) != 0) {
         return fn_8026DCA4(NULL, 0xFF020103);
@@ -10183,7 +10195,6 @@ s32 fn_8026DFA8(s32 *arg0) {
     *arg0 = 1;
     return 0;
 }
-#pragma pop
 
 s32 fn_8026E040(u8 *arg0, s32 arg1, s32 *arg2) {
     s32 fn_8021C64C(void *, s8 *, s32);
@@ -12739,6 +12750,14 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     hours = hours * 3600;
     *arg2 = sub * (ms / 2) + (ticks * (hours + (secs + mins)) + a * ms);
     *arg3 = ticks;
+}
+
+void fn_8027FC4C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+    s32 scale;
+
+    scale = 1000 / arg4;
+    *arg2 = (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18) + (((M2C_FIELD(arg1, s32 *, 0xC) / 10) * 2 + M2C_FIELD(arg1, s32 *, 8) * 216000) + (M2C_FIELD(arg1, s32 *, 0x10) * 60 + M2C_FIELD(arg1, s32 *, 0xC) * 3598))) * scale + M2C_FIELD(arg1, s16 *, 0x1E) * (scale / 2);
+    *arg3 = arg0 / arg4;
 }
 
 void fn_8027FDE8(void *arg0, s32 *arg1, s32 *arg2) {
