@@ -1332,6 +1332,18 @@ s32 fn_800AD4D0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg1 - ((u32) (((arg1 - arg2) * arg3) + 0xFF) >> 8U);
 }
 
+s32 fn_800AD814(f32 arg0, f32 arg1) {
+    s32 table[5][5] = {
+        { 0, 1, 2, 3, 4 },
+        { 4, 5, 6, 7, 8 },
+        { 8, 9, 10, 11, 12 },
+        { 12, 13, 14, 15, 16 },
+        { 16, 17, 18, 19, 20 },
+    };
+
+    return table[(s32) (4.0f * arg1)][(s32) (4.0f * arg0)];
+}
+
 void *fn_800AE494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_800177E8(void *, s32);
     void *fn_8001787C(s32);
@@ -3648,7 +3660,6 @@ static inline void *getElem1C(void *inner, u32 i) {
 }
 
 s32 fn_800C7E30(void *arg0, s32 arg1) {
-    void *elem;
     u32 count;
     u32 i;
 
@@ -3657,12 +3668,7 @@ s32 fn_800C7E30(void *arg0, s32 arg1) {
     }
     count = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), u32 *, 0x18);
     for (i = 0; i < count; i++) {
-        if (i >= M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), u32 *, 0x18)) {
-            elem = NULL;
-        } else {
-            elem = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void ***, 0x1C)[i];
-        }
-        if (arg1 == M2C_FIELD(M2C_FIELD(elem, void **, 0x14), s32 *, 0x10)) {
+        if (arg1 == M2C_FIELD(M2C_FIELD(getElem1C(M2C_FIELD(arg0, void **, 0x14), i), void **, 0x14), s32 *, 0x10)) {
             return i;
         }
     }
