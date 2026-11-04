@@ -6157,8 +6157,8 @@ M2C_UNK fn_801BE340(void *arg0) {
 }
 
 void fn_801BE378(void *arg0) {
-    M2C_UNK fn_801A5B18(s32);
-    fn_801A5B18(M2C_FIELD(arg0, s32 *, 0x4C));
+    void fn_801A5B18(void *, s32, s32, s32, s32, f32);
+    ((void (*)(s32)) fn_801A5B18)(M2C_FIELD(arg0, s32 *, 0x4C));
 }
 
 void fn_801BE380(s32 arg0) {
