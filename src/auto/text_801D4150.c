@@ -79,7 +79,7 @@ void fn_801D4290(void *arg0) {
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
 }
 
-void fn_801D472C(u8 *arg0, s32 *arg1, s32 *arg2, f32 arg3) {
+void fn_801D472C(Obj801D4150 *arg0, s32 *arg1, s32 *arg2, f32 arg3) {
     extern const f32 lbl_80573B24;
     extern const f32 lbl_80573B28;
     s32 i;
@@ -87,13 +87,13 @@ void fn_801D472C(u8 *arg0, s32 *arg1, s32 *arg2, f32 arg3) {
 
     *arg1 = 1;
     for (i = 0; i < 4; i++) {
-        if (arg3 >= ((f32 *) (arg0 + 0xE4))[i]) {
+        if (arg3 >= arg0->unkE4[i]) {
             break;
         }
         *arg1 = *arg1 + 1;
     }
-    lo = M2C_FIELD(arg0, f32 *, 0xBC);
-    *arg2 = lbl_80573B28 * ((arg3 - lo) / (M2C_FIELD(arg0, f32 *, 0xC0) - lo)) + lbl_80573B24;
+    lo = arg0->unkBC;
+    *arg2 = lbl_80573B28 * ((arg3 - lo) / (arg0->unkC0 - lo)) + lbl_80573B24;
 }
 
 void fn_801D47D4(s32 arg0) {
