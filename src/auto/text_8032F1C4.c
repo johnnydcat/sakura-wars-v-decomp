@@ -7,6 +7,23 @@ typedef struct {
     f32 c;
     f32 d;
 } SinEntry;
+
+typedef struct {
+    s32 a;
+    s32 b;
+    s32 c;
+} Triple;
+
+static inline void Triple_Set(Triple *dst, const Triple *src) {
+    s32 a;
+    s32 b;
+
+    a = src->a;
+    b = src->b;
+    dst->b = b;
+    dst->a = a;
+    dst->c = src->c;
+}
 #include "stdarg.h"
 extern const f64 lbl_803D8518;
 
@@ -333,20 +350,25 @@ void fn_80331020(void *arg0, s32 arg1) {
     } Triple;
     extern Triple lbl_80425338[4];
     Triple *tbl;
+    Triple *src;
 
     tbl = lbl_80425338;
     switch (arg1) {
     case 0:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[0];
+        src = &tbl[0];
+        *(Triple *) ((u8 *) arg0 + 4) = *src;
         return;
     case 1:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[1];
+        src = &tbl[1];
+        *(Triple *) ((u8 *) arg0 + 4) = *src;
         return;
     case 2:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[2];
+        src = &tbl[2];
+        *(Triple *) ((u8 *) arg0 + 4) = *src;
         return;
     default:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[3];
+        src = &tbl[3];
+        *(Triple *) ((u8 *) arg0 + 4) = *src;
         return;
     }
 }
@@ -629,15 +651,13 @@ void fn_803318A0(void *arg0, s8 arg1) {
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
     u8 s[3];
     u32 v;
-    s8 r;
     u8 b;
 
     v = arg0->slot17();
     *(u16 *) s = v >> 16;
     b = v >> 8;
-    r = b;
     s[2] = b;
-    return r;
+    return (s8) b;
 }
 #pragma cplusplus reset
 void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
