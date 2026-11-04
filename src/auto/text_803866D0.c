@@ -881,8 +881,8 @@ void fn_8039040C(void *arg0, void **arg1) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_80390434(void *arg0, void **arg1, void **arg2, f32 farg0) {
-    M2C_UNK fn_8038DE88(s32, void **, void **, s32, f32);
+s32 fn_80390434(void *arg0, void *const *arg1, void *const *arg2, f32 farg0) {
+    M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
     M2C_UNK fn_8038E6EC(s32, s32, s32, s32, s32);
     s32 fn_8038E7DC(void *, void *);
     s32 count;
@@ -2221,11 +2221,16 @@ void fn_8039D224(s32 arg0, s32 arg1, s32 arg2) {
 
 void fn_8039D260(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056E020[];
-    s32 *temp_r8 = lbl_8056E020;
+    s32 a;
+    s32 b;
+    s32 c;
 
-    temp_r8[26] = arg0 != 0;
-    temp_r8[27] = arg1 != 0;
-    temp_r8[28] = arg2 != 0;
+    a = arg0 != 0;
+    b = arg1 != 0;
+    c = arg2 != 0;
+    lbl_8056E020[26] = a;
+    lbl_8056E020[27] = b;
+    lbl_8056E020[28] = c;
 }
 
 void fn_8039D2CC(s32 arg0, f32 farg0, f32 farg1) {
