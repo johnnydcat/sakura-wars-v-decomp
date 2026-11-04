@@ -396,6 +396,22 @@ void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return data;
 }
 
+s32 fn_8029CE00(s32 arg0) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+    void *node;
+    s32 count;
+
+    level = OSDisableInterrupts();
+    count = 0;
+    for (node = M2C_FIELD(arg0, void **, 0); node != NULL; node = M2C_FIELD(node, void **, 0)) {
+        count++;
+    }
+    OSRestoreInterrupts(level);
+    return count;
+}
+
 void *fn_8029CE60(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -824,13 +840,12 @@ extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma cplusplus off
 
-#pragma dont_inline on
+#pragma dont_inline off
 void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_8029FD30(void *, s32, s32);
-
-    fn_8029FA60((u8 *) arg0 + 0x110, arg1, arg2);
+    void fn_8029FA60_call(void *, s32, s32);
+    fn_8029FA60_call(arg0, arg1, arg2);
     if (arg4 > 0) {
-        fn_8029FD30((u8 *) arg0 + 0x110, arg3, arg4);
+        fn_802A0A50_load(arg0, arg3, arg4);
     }
     M2C_FIELD(arg0, u8 *, 0x289) = 1;
 }
