@@ -5277,6 +5277,20 @@ s32 fn_8002A418(void) {
     return 0x25A;
 }
 
+void fn_8002A420(void *arg0) {
+    f32 fn_80022DB8(void *, u32);
+    u32 raw;
+    f32 t;
+
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4);
+    t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+    if (t >= SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C)) && M2C_FIELD(arg0, s32 *, 0x30) == 0) {
+        fn_80022E1C(arg0);
+        M2C_FIELD(arg0, s32 *, 0x30) = 1;
+        M2C_FIELD(arg0, s32 *, 0) |= 0x08000000;
+    }
+}
+
 #pragma dont_inline on
 void *fn_8002A4B8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_8001FE80(void *, s32);
