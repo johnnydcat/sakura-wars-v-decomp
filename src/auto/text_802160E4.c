@@ -613,6 +613,13 @@ M2C_UNK ReserveEXI2Port(void) {
 M2C_UNK UnreserveEXI2Port(void) {
     return ((M2C_UNK (*)(void)) gDBCommTable.unk18[2])();
 }
+
+M2C_UNK TRK_board_display(s32 arg0) {
+    M2C_UNK OSReport(const char *, ...);
+
+    return OSReport("%s\n", arg0);
+}
+
 #pragma pop
 
 #pragma pop
