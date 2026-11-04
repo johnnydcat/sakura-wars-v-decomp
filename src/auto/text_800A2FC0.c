@@ -2047,6 +2047,30 @@ f32 fn_800B0ADC(void *arg0, u32 arg1, s32 arg2, f32 arg3) {
     return arg3;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_800B0E2C(void *arg0, s32 arg1) {
+    extern u8 lbl_803EC338[];
+    extern u8 lbl_803DF4E0[];
+    VChild *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, VChild **, 0xE8);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC338;
+        if (child != NULL) {
+            child->v03();
+        }
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void *fn_800B17F4(void *arg0, s32 arg1) {
     M2C_UNK fn_800B18EC();
     extern M2C_UNK lbl_803EC370[14];
@@ -4231,7 +4255,7 @@ s32 *fn_800BE5A4(s32 *arg0) {
     }
     x = arg0[2];
     y = arg0[1];
-    cur = (s32 *) ((u32) (((y << 24) | ((y << 8) & 0xFF0000) | ((y >> 8) & 0xFF00) | (y >> 24)) + (u8 *) (((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) + (u32) arg0) + 0xF) & ~0xF);
+    cur = (s32 *) ((u32) (((y << 24) | ((y << 8) & 0xFF0000) | ((y >> 8) & 0xFF00) | (y >> 24)) + ((u8 *) arg0 + ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24))) + 0xF) & ~0xF);
     while (*cur != 0x454F4643) {
         if (cur[0] == 0 && (x = cur[1], ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) == 0) && (x = cur[2], ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) == 0)) {
             cur += 4;
