@@ -1,6 +1,12 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 
+extern M2C_UNK lbl_8043B210[24];
+
+static inline f32 lbl_8043B210_scaled(void) {
+    return (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+}
+
 #pragma cplusplus on
 struct VTask {
     u8 pad[0x10];
