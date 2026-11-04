@@ -215,6 +215,60 @@ void fn_80325260(void *arg0, u8 arg1) {
 }
 
 #pragma opt_unroll_loops off
+void fn_803252F0(void *arg0, u8 arg1) {
+    typedef struct {
+        f32 x;
+        f32 y;
+    } Pt;
+    typedef struct {
+        Pt p[4];
+    } Quad;
+    typedef struct {
+        u8 cap;
+        u8 count;
+        Quad *quads;
+    } QuadBuf;
+    extern const f32 lbl_803D8428[];
+    extern const f32 lbl_803D842C[];
+    extern s8 lbl_804E7390[];
+    extern f32 lbl_804E7398[];
+    QuadBuf *buf = (QuadBuf *) arg0;
+    f32 v0, v1, v2, v3, v4, v5, v6, v7;
+    s32 i;
+
+    if (buf->quads != NULL && arg1 <= buf->cap) {
+        if (lbl_804E7390[0] == 0) {
+            lbl_804E7398[0] = lbl_803D8428[0];
+            lbl_804E7398[1] = lbl_803D8428[0];
+            lbl_804E7398[2] = lbl_803D842C[0];
+            lbl_804E7398[3] = lbl_803D8428[0];
+            lbl_804E7398[4] = lbl_803D8428[0];
+            lbl_804E7398[5] = lbl_803D842C[0];
+            lbl_804E7398[6] = lbl_803D842C[0];
+            lbl_804E7398[7] = lbl_803D842C[0];
+            lbl_804E7390[0] = 1;
+        }
+        v0 = lbl_804E7398[0];
+        v1 = lbl_804E7398[1];
+        v2 = lbl_804E7398[2];
+        v3 = lbl_804E7398[3];
+        v4 = lbl_804E7398[4];
+        v5 = lbl_804E7398[5];
+        v6 = lbl_804E7398[6];
+        v7 = lbl_804E7398[7];
+        for (i = buf->count; i < arg1; i++) {
+            buf->quads[i].p[0].x = v0;
+            buf->quads[i].p[0].y = v1;
+            buf->quads[i].p[1].x = v2;
+            buf->quads[i].p[1].y = v3;
+            buf->quads[i].p[2].x = v4;
+            buf->quads[i].p[2].y = v5;
+            buf->quads[i].p[3].x = v6;
+            buf->quads[i].p[3].y = v7;
+        }
+        buf->count = arg1;
+    }
+}
 void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, u8 arg2) {
     s32 i;
 
@@ -1007,41 +1061,37 @@ extern "C" void fn_8032AFF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
-    union {
-        struct {
-            f32 x;
-            f32 y;
-        } f;
-        u64 u;
-    } v;
+    f32 v[2];
     u8 mode;
+    f32 zero;
 
+    zero = lbl_803D8478[0];
     mode = M2C_FIELD(arg0, u8 *, 0xCC);
-    v.f.x = lbl_803D8478[0];
-    v.f.y = lbl_803D8478[0];
+    v[0] = zero;
+    v[1] = zero;
     switch (mode % 3) {
     default:
-        v.f.x = lbl_803D8478[0];
+        v[0] = lbl_803D8478[0];
         break;
     case 1:
-        v.f.x = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
+        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
         break;
     case 2:
-        v.f.x = -M2C_FIELD(arg0, f32 *, 0x4C);
+        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C);
         break;
     }
     switch (mode / 3) {
     default:
-        v.f.y = lbl_803D8478[0];
+        v[1] = lbl_803D8478[0];
         break;
     case 1:
-        v.f.y = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
+        v[1] = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
         break;
     case 2:
-        v.f.y = -M2C_FIELD(arg0, f32 *, 0x50);
+        v[1] = -M2C_FIELD(arg0, f32 *, 0x50);
         break;
     }
-    return v.u;
+    return *(u64 *) v;
 }
 
 #pragma cplusplus reset
