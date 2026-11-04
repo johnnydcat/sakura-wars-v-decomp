@@ -844,7 +844,7 @@ M2C_UNK fn_800A80CC(void *arg0, void *arg1) {
     return (M2C_UNK) next;
 }
 
-void *fn_800A812C(void *arg0, void *arg1) {
+void *fn_800A812C(void *arg0, ResKey *arg1) {
     s32 fn_8021C530(void *, void *);
     u8 *var_r30;
     u32 temp_r31;
@@ -857,9 +857,9 @@ void *fn_800A812C(void *arg0, void *arg1) {
     if (var_r30 == NULL) {
         return NULL;
     }
-    temp_r31 = M2C_FIELD(arg1, u32 *, 0x34);
+    temp_r31 = arg1->unk34;
     while (1) {
-        if (M2C_FIELD(var_r30, u32 *, 0x10) == temp_r31 && M2C_FIELD(var_r30, u32 *, 0x14) == M2C_FIELD(arg1, u32 *, 0x38) && fn_8021C530(var_r30 + 0x18, (u8 *) arg1 + 0x3C) == 0) {
+        if (M2C_FIELD(var_r30, u32 *, 0x10) == temp_r31 && M2C_FIELD(var_r30, u32 *, 0x14) == arg1->unk38 && fn_8021C530(var_r30 + 0x18, arg1->name) == 0) {
             return var_r30;
         }
         temp_r0 = M2C_FIELD(var_r30, s32 *, 0);
@@ -2804,16 +2804,18 @@ void *fn_800BF600(void *arg0) {
     extern const f32 lbl_80571EE0;
     extern const f32 lbl_80571EE4;
     extern const f32 lbl_80571EE8;
+    f32 tx;
+    f32 ty;
     f32 dx;
     f32 dy;
     f32 len;
 
     fn_800BF080(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC8D0;
-    dy = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x40);
-    dx = M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x3C);
-    dy *= lbl_80571EE0;
-    dx *= lbl_80571EE0;
+    ty = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x40);
+    tx = M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x3C);
+    dy = ty * lbl_80571EE0;
+    dx = tx * lbl_80571EE0;
     M2C_FIELD(arg0, f32 *, 0x78) = dy;
     M2C_FIELD(arg0, f32 *, 0x74) = dx;
     len = fn_8039DF20(dx * dx + dy * dy) / lbl_80571EE4;
@@ -5223,6 +5225,15 @@ void *fn_800E9368(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+s32 fn_800E9A48(s32 arg0, s32 arg1) {
+    if (arg1 == 5) {
+        arg1 = 0xB;
+    } else if (arg1 < 5 || (u32) (arg1 - 0xB) <= 1U) {
+        arg1 += 1;
+    }
+    return arg1;
 }
 
 s32 fn_800E9BBC(void *arg0) {
