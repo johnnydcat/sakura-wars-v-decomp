@@ -521,6 +521,14 @@ void fn_801E4364(s32 *arg0, void *arg1) {
     }
 }
 
+void fn_801E59C8(void *arg0) {
+    extern u8 lbl_803C6320[];
+    M2C_UNK fn_8001788C(void *, void *, ...);
+
+    fn_801E9400(arg0, 4, 0);
+    fn_8001788C(arg0, lbl_803C6320 + 0xF0);
+}
+
 void fn_801E5A14(void *arg0, s32 arg1) {
     fn_801E9400(arg0, 8, arg1);
     if (arg1 != 0) {
