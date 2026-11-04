@@ -5545,15 +5545,15 @@ s32 fn_803A8CBC(void *arg0) {
     return var_r0;
 }
 
-void fn_803A8CD8(void *arg0, void *arg1) {
+void fn_803A8CD8(void *arg0, const void *arg1) {
     u16 spA;
     u16 sp8;
 
-    spA = M2C_FIELD(arg1, u16 *, 0);
-    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 8) = M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0xC) = M2C_FIELD(arg1, s32 *, 0xC);
-    sp8 = M2C_FIELD(arg1, u16 *, 2);
+    spA = M2C_FIELD(arg1, const u16 *, 0);
+    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg1, const s32 *, 4);
+    M2C_FIELD(arg0, s32 *, 8) = M2C_FIELD(arg1, const s32 *, 8);
+    M2C_FIELD(arg0, s32 *, 0xC) = M2C_FIELD(arg1, const s32 *, 0xC);
+    sp8 = M2C_FIELD(arg1, const u16 *, 2);
     M2C_FIELD(arg0, s16 *, 0) = __lhbrx(&spA, 0);
     M2C_FIELD(arg0, s16 *, 2) = __lhbrx(&sp8, 0);
 }
@@ -5639,6 +5639,35 @@ s32 fn_803AA360(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) {
     return 1;
 }
 
+#pragma push
+#pragma dont_inline on
+s32 fn_803AA5C4(void *arg0, u32 arg1, void *arg2) {
+    void fn_8039EBFC();
+    s32 fn_803A27C4(s32);
+    void fn_803A87C8(void *, void *);
+    s32 temp_r31;
+
+    switch (arg1) {
+    case 2:
+    case 4:
+        M2C_FIELD(arg0, s32 *, 0x70) = 0;
+        arg2 = NULL;
+        M2C_FIELD(arg0, s32 *, 0x74) = 1;
+        M2C_FIELD(arg0, s32 *, 0x78) = 1;
+        break;
+    case 3:
+        arg2 = NULL;
+        break;
+    }
+    if (arg2 != NULL) {
+        fn_803A87C8(arg0, arg2);
+        temp_r31 = fn_803A27C4(0xB4);
+        fn_8039EBFC(temp_r31, (u8 *)arg0 + 0x64, 0xB4);
+        return temp_r31;
+    }
+    return 0;
+}
+#pragma pop
 s32 fn_803AA9C0(void) {
     return 0x5BFFC0;
 }
@@ -6326,6 +6355,37 @@ s32 fn_803AD1AC(void *arg0, u8 *arg1) {
 void fn_803AD26C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
+s32 fn_803AD27C(s32 arg0, u8 *arg1) {
+    u32 sp10;
+    u32 spC;
+    u32 sp8;
+    u32 v;
+    u32 *p;
+    u32 *q;
+    u32 *e;
+    u32 x;
+    u32 i;
+
+    if (*(u32 *) arg1 != 0x4748534C) {
+        return 0;
+    }
+    v = M2C_FIELD(arg1, u32 *, 8);
+    p = (u32 *) (arg1 + ((((v >> 8) & 0xFF00) | (v >> 24)) | (((v << 8) & 0xFF0000) | (v << 24))));
+    sp10 = *p;
+    x = __lwbrx(&sp10, 0);
+    *p = x;
+    q = (u32 *) ((u8 *) p + x);
+    spC = *q;
+    *q = __lwbrx(&spC, 0);
+    e = q + 1;
+    for (i = 1; i <= *q; i++) {
+        sp8 = *e;
+        *e = __lwbrx(&sp8, 0);
+        e++;
+    }
+    return 1;
 }
 
 s32 fn_803AD31C(u32 *arg0, u8 *arg1) {
