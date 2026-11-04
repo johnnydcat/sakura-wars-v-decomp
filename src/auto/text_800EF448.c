@@ -10457,7 +10457,7 @@ extern "C" void fn_8012ADA0(void *arg0) {
     s32 v;
 
     M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u32 *, 0x94) == 0xC351) {
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 0xC351) {
         v = 2;
     } else {
         v = fn_801699B4(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50));
@@ -10467,8 +10467,8 @@ extern "C" void fn_8012ADA0(void *arg0) {
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(v + 0x1D, 1, -1);
     }
     if (v == 3) {
-        M2C_FIELD(arg0, s32 *, 0xA4) = 0;
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x100;
+        M2C_FIELD(arg0, s32 *, 0xA4) = 0;
     }
 }
 #pragma cplusplus reset
@@ -11291,6 +11291,31 @@ s32 fn_8012E488(s32 arg0, s32 arg1) {
 s32 fn_8012E640(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0x1C) + 0x4CC;
 }
+
+#pragma use_lmw_stmw on
+void fn_8012E7EC(s32 arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    s32 i;
+    u8 *q;
+    u8 *p;
+
+    i = 0;
+    p = (u8 *)arg0;
+    q = (u8 *)arg0;
+    do {
+        if (M2C_FIELD(p, s32 *, 0x4E4) >= 0) {
+            if (--M2C_FIELD(p, s32 *, 0x4E4) == 0) {
+                M2C_FIELD(arg0, s32 *, 0x524) |= 1 << M2C_FIELD(p, s32 *, 0x4DC);
+                fn_801B3A84(arg0, i + 0x4E22);
+                M2C_FIELD(q, s32 *, 0x538) = 0;
+            }
+        }
+        i++;
+        q += 4;
+        p += 0x1C;
+    } while (i < 3);
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_8012FD78(void *arg0, void *arg1) {
     M2C_UNK fn_80174E00();
