@@ -371,27 +371,17 @@ s32 fn_802AC710(void *arg0) {
 
 u8 *fn_802AC770(u8 *arg0) {
     extern u8 lbl_80415ED4[];
-    u8 *p;
-    u8 *end;
+    UnkElem18 *p;
+    UnkElem18 *end;
 
-    p = arg0 + 0x44;
-    end = arg0 + 0x8C;
+    p = (UnkElem18 *) (arg0 + 0x44);
+    end = (UnkElem18 *) (arg0 + 0x8C);
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, void **, 8) = lbl_80415ED4;
-    M2C_FIELD(arg0, f32 *, 0x2C) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x30) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x3C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x40) = 0.0f;
-    for (; p < end; p += 0x18) {
-        M2C_FIELD(p, f32 *, 0) = 1.0f;
-        M2C_FIELD(p, f32 *, 4) = 1.0f;
-        M2C_FIELD(p, f32 *, 8) = 0.0f;
-        M2C_FIELD(p, f32 *, 0xC) = 0.0f;
-        M2C_FIELD(p, f32 *, 0x10) = 0.0f;
-        M2C_FIELD(p, f32 *, 0x14) = 0.0f;
+    UnkElem18_init((UnkElem18 *) (arg0 + 0x2C));
+    for (; p < end; p++) {
+        UnkElem18_init(p);
     }
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, u8 *, 0x9C) = 0;
@@ -1220,6 +1210,17 @@ s32 fn_802AFB70(s32 arg0, s32 arg1, s32 arg2) {
         result = arg1;
     }
     return result;
+}
+
+static inline void ReleaseSlot802AD1B0(void *arg0) {
+    s32 fn_802976A0(void);
+    M2C_UNK fn_80297B50(s32, s32);
+    s32 temp = M2C_FIELD(arg0, s32 *, 0xC);
+
+    if (temp != 0) {
+        fn_80297B50(fn_802976A0(), temp);
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    }
 }
 
 void fn_802AFBA0(ArchiveReader *arg0, ArchiveHeader *arg1) {
