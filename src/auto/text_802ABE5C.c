@@ -328,20 +328,6 @@ s32 fn_802AC710(void *arg0) {
     return 0;
 }
 
-static inline void ReleaseVoiceRow(char *row) {
-    s32 fn_802976A0(void);
-    M2C_UNK fn_80297B50(s32, s32);
-    s32 temp;
-    s32 j;
-
-    for (j = 0; j < 4; j++) {
-        temp = M2C_FIELD(row + j * 4, s32 *, 0xC);
-        if (temp != 0) {
-            fn_80297B50(fn_802976A0(), temp);
-        }
-    }
-}
-
 void *fn_802AC840(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     s32 fn_802976A0(void);
