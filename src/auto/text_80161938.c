@@ -73,6 +73,17 @@ static inline void Ramp_set(void *arg0, f32 end, f32 start, f32 zero, f32 one) {
     M2C_FIELD(arg0, f32 *, 0xC) = zero;
 }
 
+typedef struct {
+    union {
+        f32 f;
+        s32 i;
+    } value;
+    void *obj;
+    s32 unk8;
+    s32 unkC;
+    s32 type;
+} Variant;
+
 typedef struct { s32 f0; s32 f4; s32 count; } Ref77540;
 typedef struct { s32 f0; Ref77540 *ptr; s32 f8; s32 fC; void *f10; } Tmp77540;
 
@@ -1307,6 +1318,52 @@ s32 fn_801699D8(void *arg0, s32 arg1) {
         return M2C_FIELD(arg0, s32 *, 0x260);
     }
     return 0;
+}
+
+s32 fn_80169F08(void *arg0) {
+    s32 fn_80169C08();
+    s32 fn_801A21CC(s32);
+    s32 temp_r3;
+    s32 var_r30;
+    s32 var_r31;
+    s32 var_r3;
+
+    if (fn_80169C08() != 0) {
+        return 9;
+    }
+    var_r31 = 0;
+    var_r30 = 2;
+    do {
+        temp_r3 = fn_801A21CC(var_r30);
+        var_r30 += 1;
+        var_r31 += temp_r3;
+    } while (var_r30 < 7);
+    var_r3 = 0;
+    if (var_r31 >= (s32) M2C_FIELD(arg0, s32 *, 0x584)) {
+        var_r3 = 1;
+        if (var_r31 >= (s32) M2C_FIELD(arg0, s32 *, 0x588)) {
+            var_r3 = 2;
+            if (var_r31 >= (s32) M2C_FIELD(arg0, s32 *, 0x58C)) {
+                var_r3 = 3;
+                if (var_r31 >= (s32) M2C_FIELD(arg0, s32 *, 0x590)) {
+                    var_r3 = 4;
+                    if (var_r31 >= (s32) M2C_FIELD(arg0, s32 *, 0x594)) {
+                        var_r3 = 5;
+                        if (var_r31 >= (s32) M2C_FIELD(arg0, s32 *, 0x598)) {
+                            var_r3 = 6;
+                            if (var_r31 >= (s32) M2C_FIELD(arg0, s32 *, 0x59C)) {
+                                var_r3 = 7;
+                                if (var_r31 >= (s32) M2C_FIELD(arg0, s32 *, 0x5A0)) {
+                                    var_r3 = 8;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return var_r3;
 }
 
 s32 fn_80169FF8(void) {
