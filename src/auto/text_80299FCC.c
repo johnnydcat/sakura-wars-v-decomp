@@ -293,7 +293,7 @@ s32 fn_8029BB60(void) {
 }
 
 s32 fn_8029BB70(void *arg0, void *arg1, u32 arg2) {
-    u32 fn_80304300(void *, void *, u32, u32, s32);
+    s32 fn_80304300(void *, void *, u32, u32, s32);
     void fn_802A2CD0(void *, void *, u32);
     u32 size;
     u32 offset;
@@ -303,7 +303,7 @@ s32 fn_8029BB70(void *arg0, void *arg1, u32 arg2) {
     if (arg2 < size) {
         return 0;
     }
-    if (size != fn_80304300((u8 *)arg0 + 0x14C, arg1, size, offset, 2)) {
+    if (fn_80304300((u8 *)arg0 + 0x14C, arg1, size, offset, 2) != size) {
         return 0;
     }
     fn_802A2CD0((u8 *)arg0 + 0x108, arg1, size);
@@ -1073,7 +1073,7 @@ void fn_802A0A50(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     arg0[0x289] = 1;
 }
-#pragma dont_inline off
+#pragma dont_inline on
 void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_80298C10(void *, s32);
     M2C_UNK fn_8029FD30(void *, s32, s32);
