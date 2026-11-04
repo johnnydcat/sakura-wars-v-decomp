@@ -14,6 +14,12 @@ static inline BOOL isUnset(s32 arg0) {
 M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
 M2C_UNK fn_801B43D8(void *, s32);
+struct Quat {
+    s32 v[4];
+};
+struct V4 {
+    f32 x, y, z, w;
+};
 s32 fn_8019F8C0(void *);
 void fn_801A3434(u8 *);
 M2C_UNK fn_80175CB0(s32, u8 *, s32);
