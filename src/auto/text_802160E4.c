@@ -5155,17 +5155,14 @@ void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_80249940(s32 buf, s32 size, s32 fmt, ...) {
-    M2C_UNK fn_8021AC84(s32, s32, s32);
     va_list ap;
 
     __builtin_va_info(&ap);
-    fn_8021AC84(buf, fmt, (s32) ap);
+    ((M2C_UNK (*)(s32, s32, s32)) fn_8021AC84)(buf, fmt, (s32) ap);
 }
 
 void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8021AC84(s32, s32, s32);
-
-    fn_8021AC84(arg0, arg2, arg3);
+    ((M2C_UNK (*)(s32, s32, s32)) fn_8021AC84)(arg0, arg2, arg3);
 }
 
 void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2) {
