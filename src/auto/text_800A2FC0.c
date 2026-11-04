@@ -3216,11 +3216,11 @@ void *fn_800C2D74(void *arg0, s32 arg1) {
 void fn_800C2FD4(void *arg0, s32 arg1) {
     extern u8 lbl_803ECA38[];
 
-    M2C_FIELD(arg0, s32 *, 0) = 0x4D434241;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ECA38;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4D434241;
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
 }
 
