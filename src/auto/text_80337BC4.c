@@ -187,15 +187,13 @@ static inline BOOL IsSjisLeadByte(u8 c) {
     return (c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFC);
 }
 
-static inline BOOL IsSjisTrailByte(u16 c) {
+static inline BOOL IsSjisTrailByte(u32 c) {
     BOOL ret = FALSE;
 
-    if (c >= 0x40) {
-        if (c <= 0xFC) {
-            if (c != 0x7F) {
-                ret = TRUE;
-            }
-        }
+    if (c < 0x40) {
+    } else if (c > 0xFC) {
+    } else if (c != 0x7F) {
+        ret = TRUE;
     }
     return ret;
 }
