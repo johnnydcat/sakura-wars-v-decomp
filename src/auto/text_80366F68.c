@@ -2489,13 +2489,13 @@ void *fn_8036C6AC(void *arg0, void *arg1) {
     void *fn_8037CF7C(s32, s32);
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     void *p;
-    s32 size;
+    register s32 size;
     u32 a;
     u32 b;
 
-    a = M2C_FIELD(arg1, u32 *, 4);
     b = M2C_FIELD(arg1, u32 *, 8);
-    size = (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
+    a = M2C_FIELD(arg1, u32 *, 4);
+    size = (((a >> 24) | ((a >> 8) & (s32)0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
          + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)));
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         p = (void *)fn_8037D2CC(M2C_FIELD(arg0, s32 *, 0x14), size, 0);
@@ -2666,6 +2666,8 @@ void fn_8036D040(s32 arg0) {
     fn_8036D058(arg0, 1, 5);
 }
 
+#pragma push
+#pragma dont_inline off
 s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     void *fn_80362AA4(s32, s32, s32);
     s32 fn_80372F34(s32);
@@ -2679,11 +2681,11 @@ s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
 
     temp_r31 = lbl_805709A0;
     if (arg0 == 0) {
-        return;
+        return 0;
     }
     temp_r30 = fn_80372F34(0x54);
     if (temp_r30 == 0) {
-        return;
+        return 0;
     }
     Sound_start(temp_r30, 0x13, arg1);
     fn_803914A0(temp_r30, arg0);
@@ -2694,12 +2696,13 @@ s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(temp_r30, s32 *, 0x4C) = M2C_FIELD(temp_r31, s32 *, 0x20);
     temp_r3 = fn_80362AA4(temp_r31, 7, 2);
     if (temp_r3 == NULL) {
-        return;
+        return 0;
     }
     M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), void **, 4) = fn_8036D154;
     M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), s32 *, 0) = temp_r30;
+    return 1;
 }
-
+#pragma pop
 s32 fn_8036D154(void *arg0, s32 arg1) {
     M2C_UNK fn_80362D40(s32, s32);
     M2C_UNK fn_80362DC8(s32, s32, s32);
