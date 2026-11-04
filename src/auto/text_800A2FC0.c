@@ -148,6 +148,21 @@ typedef struct Pair {
     s32 unk4;
 } Pair;
 
+static inline void ResUnload(void *arg0, s32 arg1, s32 res) {
+    void fn_800C1C5C(void *, s32);
+    M2C_UNK fn_80379D08(const char *, ...);
+    extern const u8 lbl_803B97A8[];
+    char buf[0x20];
+
+    if (arg1 == 0) {
+        return;
+    }
+    fn_800C3308(arg1, res);
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    fn_800C1C5C(arg0, (s32) buf);
+    fn_80379D08((const char *) (lbl_803B97A8 + 0xAA), buf);
+}
+
 typedef struct Triple {
     s32 unk0;
     s32 unk4;
