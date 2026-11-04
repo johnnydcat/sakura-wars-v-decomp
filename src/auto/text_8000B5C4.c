@@ -2908,6 +2908,7 @@ void fn_80019320(void *arg0, s32 arg1) {
     }
 }
 
+#pragma dont_inline on
 void fn_80019338(void) {
     void *fn_80017C60(s32);
     extern void *lbl_8056FD70;
@@ -2921,8 +2922,7 @@ void fn_80019338(void) {
     }
     lbl_8056FD70 = var_r3;
 }
-
-#pragma pop
+#pragma dont_inline off
 
 s32 fn_8001936C(void) {
     M2C_UNK fn_80017D64();
