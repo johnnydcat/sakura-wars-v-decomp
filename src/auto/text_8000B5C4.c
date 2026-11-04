@@ -10642,6 +10642,23 @@ void *fn_8006049C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+s32 fn_800605AC(void *arg0, void *arg1) {
+    void *var_r5;
+
+    for (var_r5 = M2C_FIELD(arg0, void **, 0x48); var_r5 != NULL; var_r5 = M2C_FIELD(var_r5, void **, 0x48)) {
+        if (var_r5 == arg1) {
+            return 1;
+        }
+    }
+    var_r5 = M2C_FIELD(arg0, void **, 0xB4);
+    M2C_FIELD(var_r5, void **, 0x48) = arg1;
+    M2C_FIELD(arg1, void **, 0x44) = var_r5;
+    M2C_FIELD(arg1, void **, 0x48) = (char *) arg0 + 0x70;
+    M2C_FIELD(arg0, void **, 0xB4) = arg1;
+    return 1;
+}
+
 #pragma dont_inline off
 
 s32 fn_80060628(s32 arg0, s32 arg1) {
