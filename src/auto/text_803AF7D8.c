@@ -88,6 +88,14 @@ void *fn_803AFE7C(void *arg0) {
     return NULL;
 }
 
+#pragma cplusplus on
+extern "C" void fn_803B0058(VStep *arg0) {
+    arg0->prepare();
+    arg0->update();
+    M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
+}
+#pragma cplusplus off
+
 void fn_803B00B0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
 }
