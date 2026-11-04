@@ -1004,7 +1004,11 @@ M2C_UNK fn_8000D868(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4D0;
     M2C_FIELD(arg0, s32 *, 0) = 0x54414247;
-    arg1 != 0 ? (void) 0 : (void) (arg1 = lbl_8056FC50);
+    if (arg1 != 0) {
+        goto over;
+    }
+    arg1 = lbl_8056FC50;
+over:
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, s16 *, 0x1C) = 0;
@@ -7048,6 +7052,34 @@ void fn_8002CC1C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_8002CC7C(void) {
     return 0x15F;
+}
+
+void fn_8002CC84(void *arg0, void *arg1) {
+    M2C_UNK fn_8039E528(f32 *, void *);
+    s32 fn_80369D44(void *);
+    M2C_UNK fn_80369B34(void *, M2C_UNK);
+    M2C_UNK fn_80369BD8(void *, M2C_UNK);
+    f32 sp8[4];
+    void *h;
+    s32 n;
+
+    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
+        n = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x4C);
+        if (n < 0) {
+            return;
+        }
+        h = (void *) fn_8002246C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x64), n);
+        fn_8039E528(sp8, arg1);
+        switch (fn_80369D44(h)) {
+        case 2:
+            fn_80369B34(h, (M2C_UNK) sp8);
+            break;
+        case 4:
+        case 6:
+            fn_80369BD8(h, (M2C_UNK) sp8);
+            break;
+        }
+    }
 }
 
 void fn_8002CD30(void *arg0, void *arg1) {
@@ -16952,7 +16984,7 @@ void fn_8006A878(void *arg0) {
     s32 fn_80095D08();
     extern const u8 lbl_803B83F4[];
 
-    if (!TestFlag_8006A878(arg0)) {
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x8000)) {
         M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
         if (fn_80095D08() != 0) {
             fn_80095BD4(fn_80095D08(), lbl_803B83F4, 0x13);
@@ -16965,7 +16997,7 @@ void fn_8006A8CC(void *arg0) {
     s32 fn_80095D08();
     extern const u8 lbl_803B83F4[];
 
-    if (TestFlag_8006A878(arg0)) {
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
         M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
         if (fn_80095D08() != 0) {
             fn_80095C58(fn_80095D08(), lbl_803B83F4, 0x13);
