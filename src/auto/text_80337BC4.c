@@ -6,6 +6,18 @@ volatile u32 __IPCRegs[8] : 0xCD000000;
 
 extern u8 Scb_804EE300[84];
 
+typedef struct SCControl {
+    u8 threadQueue[8];
+    u8 unk8[0x8C];
+    u8 unk94[0xC5];
+    u8 unk159;
+    u8 unk15A;
+    u8 pad15B[5];
+    s32 unk160;
+    u8 pad164[0x18];
+    s32 unk17C[5];
+} SCControl;
+
 typedef struct HeapCell {
     struct HeapCell *next;
     struct HeapCell *prev;
