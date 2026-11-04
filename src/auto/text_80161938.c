@@ -1751,7 +1751,6 @@ void fn_80174990(void *arg0) {
     fn_8016F920(arg0, 1);
 }
 
-#pragma dont_inline on
 void fn_80174A5C(void *arg0) {
     M2C_UNK fn_8016F840(void *, s32);
 
