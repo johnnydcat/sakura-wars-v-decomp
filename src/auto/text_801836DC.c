@@ -1448,9 +1448,9 @@ extern "C" M2C_UNK fn_80187A18(void *arg0, s32 arg1) {
     u32 i;
     u32 j;
     u32 count;
+    void *obj;
     u32 count2;
     u8 *temp;
-    void *obj;
 
     if (M2C_FIELD(arg0, u8 ***, 0x3C) != NULL) {
         count = M2C_FIELD(arg0, u32 *, 0x30);
@@ -3207,7 +3207,7 @@ void fn_80197A08(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80197A58(void *arg0) {
+extern "C" void *fn_80197A58(void *arg0) {
     extern f32 lbl_805734A0;
     void *temp_r3;
     f32 temp_f31;
@@ -3224,6 +3224,7 @@ extern "C" void fn_80197A58(void *arg0) {
         }
     }
     Actor_ResetMove(arg0);
+    return temp_r3;
 }
 #pragma cplusplus reset
 
