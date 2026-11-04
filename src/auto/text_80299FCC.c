@@ -711,18 +711,9 @@ static inline void initVoice(void *arg0, f32 arg1) {
 }
 
 void fn_8029BE10(void *arg0) {
-    extern const f32 lbl_803D5410[128];
-    extern const f32 lbl_8057506C;
     extern const f32 lbl_80575068;
-    extern const f32 lbl_80575070;
 
-    M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[0x7F];
-    M2C_FIELD(arg0, s16 *, 0x16) = 0;
-    M2C_FIELD(arg0, f32 *, 8) = lbl_8057506C;
-    M2C_FIELD(arg0, u8 *, 0x14) = 0x7F;
-    M2C_FIELD(arg0, f32 *, 0xC) = lbl_8057506C;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_80575068 * lbl_80575070;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    initVoice(arg0, lbl_80575068);
 }
 
 void fn_8029BE60(void *arg0, f32 arg1) {
