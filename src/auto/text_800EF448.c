@@ -13974,6 +13974,16 @@ void *fn_80147A28(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80147AE4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_8001AC78(void *, s32, s32, s32, s32, s32);
+    void *p = M2C_FIELD(arg0, void **, 0x34);
+
+    if (p != NULL) {
+        return fn_8001AC78(p, arg1, arg2, arg3, 0, 0);
+    }
+    return 0;
+}
+
 void fn_80147B04(void *arg0) {
     M2C_UNK fn_8001AE30(s32);
     s32 fn_8001B544(s32);
