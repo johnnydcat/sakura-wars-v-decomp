@@ -1424,6 +1424,41 @@ extern "C" M2C_UNK fn_80187980(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+extern "C" M2C_UNK fn_80187A18(void *arg0, s32 arg1) {
+    extern void *lbl_8056FFBC;
+    extern s32 lbl_8056FF68;
+    extern void *lbl_8056FF88;
+    s32 fn_801866F0(void *, s32);
+    u32 i;
+    u32 j;
+    u32 count;
+    u32 count2;
+    u8 *temp;
+    void *obj;
+    void *result;
+
+    if (M2C_FIELD(arg0, u8 ***, 0x3C) != NULL) {
+        count = M2C_FIELD(arg0, u32 *, 0x30);
+        for (i = 0; i < count; i++) {
+            fn_80175CA0(M2C_FIELD(lbl_8056FFBC, s32 *, 0x60), M2C_FIELD(arg0, u8 ***, 0x3C)[i], 1, arg1);
+        }
+        obj = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
+        if (obj != NULL) {
+            result = (void *) fn_801866F0(obj, ((s32 *) lbl_8056FF68)[2]);
+            if (result != NULL) {
+                count2 = M2C_FIELD(arg0, u32 *, 0x30);
+                for (j = 0; j < count2; j++) {
+                    temp = M2C_FIELD(arg0, u8 ***, 0x3C)[j];
+                    fn_80143794(result, temp, 1, 0, 0);
+                    M2C_FIELD(temp, void **, 0x70) = result;
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 extern "C" void fn_80187B08(void *arg0) {
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
@@ -3158,8 +3193,8 @@ void fn_80197A08(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80197A58(void *arg0) {
     extern f32 lbl_805734A0;
-    void *temp_r3;
     void *temp_r4;
+    void *temp_r3;
     f32 temp_f31;
 
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(3);
@@ -7235,63 +7270,27 @@ M2C_UNK fn_801AB88C(void *arg0, s32 arg1) {
     }
 }
 
-s32 fn_801AC2D0(void *arg0, s32 *arg1, s32 *arg2) {
+s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2) {
     s32 fn_800629C8(void *, void *, s32);
+    typedef struct { s32 v[8]; } A;
+    typedef struct { s32 v[8]; f32 f; } B;
     struct {
-        s32 a[8];
+        A a;
         u8 pad[0x20];
         s32 type;
-        s32 b[8];
-        f32 f;
+        B b;
         u8 pad2[0x1C];
         s32 one;
     } req;
-    f32 f;
-    s32 b7, b6, b5, b4, b3, b2, b1, b0;
-    s32 type;
-    s32 a7, a6, a5, a4, a3, a2, a1, a0;
 
     if (arg1 == NULL || arg2 == NULL) {
         return 0;
     }
-    a0 = arg1[0];
-    a1 = arg1[1];
-    a2 = arg1[2];
-    a3 = arg1[3];
-    a4 = arg1[4];
-    a5 = arg1[5];
-    a6 = arg1[6];
-    a7 = arg1[7];
-    type = 4;
-    b0 = arg2[0];
-    b1 = arg2[1];
-    b2 = arg2[2];
-    b3 = arg2[3];
-    b4 = arg2[4];
-    b5 = arg2[5];
-    b6 = arg2[6];
-    b7 = arg2[7];
-    f = ((f32 *) arg2)[8];
+    req.a = *(A *) arg1;
+    req.type = 4;
+    req.b = *(B *) arg2;
     req.one = 1;
-    req.f = f;
-    req.b[7] = b7;
-    req.b[6] = b6;
-    req.b[5] = b5;
-    req.b[4] = b4;
-    req.b[3] = b3;
-    req.b[2] = b2;
-    req.b[1] = b1;
-    req.b[0] = b0;
-    req.type = type;
-    req.a[7] = a7;
-    req.a[6] = a6;
-    req.a[5] = a5;
-    req.a[4] = a4;
-    req.a[3] = a3;
-    req.a[2] = a2;
-    req.a[1] = a1;
-    req.a[0] = a0;
-    return fn_800629C8(req.b, req.a, 0);
+    return fn_800629C8(&req.b, &req.a, 0);
 }
 
 void fn_801AC3BC(void *arg0, struct V4 *arg1, void *arg2) {
@@ -12189,6 +12188,45 @@ void fn_801D020C(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xE4) = lbl_805739E4;
     M2C_FIELD(arg0, f32 *, 0xE8) = lbl_805739E8;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80011F78(s32);
+extern "C" M2C_UNK fn_801D3028();
+extern "C" void *fn_80095D1C(s32);
+extern "C" M2C_UNK fn_801D0244(void *arg0) {
+    ActorVt *a;
+    ActorVt *b;
+    ActorVt *c;
+    ActorVt *d;
+
+    a = M2C_FIELD(arg0, ActorVt **, 0xC4);
+    if (a != NULL) {
+        a->v11();
+        M2C_FIELD(arg0, void **, 0xC4) = NULL;
+    }
+    b = M2C_FIELD(arg0, ActorVt **, 0xC8);
+    if (b != NULL) {
+        b->v11();
+        M2C_FIELD(arg0, void **, 0xC8) = NULL;
+    }
+    c = M2C_FIELD(arg0, ActorVt **, 0xCC);
+    if (c != NULL) {
+        c->v11();
+        M2C_FIELD(arg0, void **, 0xCC) = NULL;
+    }
+    d = M2C_FIELD(arg0, ActorVt **, 0xD0);
+    if (d != NULL) {
+        d->v11();
+        M2C_FIELD(arg0, void **, 0xD0) = NULL;
+    }
+    fn_80011F78((s32) arg0 + 0xD4);
+    fn_800121FC((u8 *) arg0 + 0xD4);
+    if (fn_80095D1C(0x100D) != NULL) {
+        fn_801D3028();
+    }
+    M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0007;
+}
+#pragma cplusplus reset
 
 void fn_801D062C(void *arg0) {
     s32 fn_801D082C(void *);
