@@ -84,6 +84,18 @@ void *fn_801F0698(void *arg0) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_801F072C(void *arg0) {
+    VChild *child;
+
+    child = M2C_FIELD(arg0, VChild **, 0x38);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0x38) = NULL;
+    }
+}
+#pragma cplusplus off
+
+#pragma cplusplus on
 extern "C" void fn_801F077C(void *arg0) {
     VChild *child;
 
