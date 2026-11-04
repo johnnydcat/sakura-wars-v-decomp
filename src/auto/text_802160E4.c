@@ -1861,6 +1861,15 @@ s32 fn_80240154(s32 arg0) {
     return temp_r31;
 }
 
+void fn_80240420(void *arg0, s32 arg1) {
+    void fn_80240C08(void);
+    void fn_80240C0C(void);
+
+    fn_80240C08();
+    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+    fn_80240C0C();
+}
+
 void fn_80240C08(void) {
 
 }
