@@ -4373,6 +4373,25 @@ void fn_801A57C0(void) {
 
 }
 
+void fn_801A5B18(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
+    M2C_UNK fn_801B9D28(s32, void *);
+    extern s32 lbl_80570008;
+    struct {
+        f32 f;
+        s32 v[7];
+    } msg;
+
+    msg.f = farg0;
+    msg.v[0] = M2C_FIELD(arg0, s32 *, 0x90);
+    msg.v[1] = arg1;
+    msg.v[2] = arg2;
+    msg.v[3] = arg3;
+    msg.v[4] = arg4;
+    if (lbl_80570008 != 0) {
+        fn_801B9D28(lbl_80570008, &msg);
+    }
+}
+
 s32 fn_801A672C(void *arg0) {
     s32 fn_800116AC();
     void *fn_8001787C(s32);
