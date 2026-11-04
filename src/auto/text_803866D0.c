@@ -1812,21 +1812,22 @@ s32 fn_80393630(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e) {
         s32 f;
     } Entry;
     extern s32 lbl_8056DE40[5];
+    s32 *state = lbl_8056DE40;
     Entry *entry;
 
-    if (lbl_8056DE40[1] == 0) {
-        fn_803930D4((void *) lbl_8056DE40[0], NULL, lbl_8056DE40[3], 0x18, 1);
+    if (state[1] == 0) {
+        fn_803930D4((void *) state[0], NULL, state[3], 0x18, 1);
     }
-    entry = (Entry *) *(s32 *) (*(s32 *) (lbl_8056DE40[0] + 4) + 0xC) + lbl_8056DE40[1];
+    entry = (Entry *) *(s32 *) (*(s32 *) (state[0] + 4) + 0xC) + state[1];
     entry->a = a;
     entry->b = b;
     entry->c = c;
     entry->d = d;
     entry->e = e;
     entry->f = arg0;
-    lbl_8056DE40[1]++;
-    if (lbl_8056DE40[1] >= lbl_8056DE40[3]) {
-        lbl_8056DE40[1] = 0;
+    state[1]++;
+    if (state[1] >= state[3]) {
+        state[1] = 0;
     }
     return 1;
 }
