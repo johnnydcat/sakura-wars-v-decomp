@@ -40,6 +40,7 @@ struct ObjBase {
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
+extern "C" void fn_80079B64(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
