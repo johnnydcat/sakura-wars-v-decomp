@@ -31,10 +31,6 @@ typedef struct {
     s32 unk4;
 } ScrKey;
 
-static inline u16 ScrHash_low(const ScrHash *hash) {
-    return (u16) hash->value;
-}
-
 #pragma cplusplus on
 struct ScrObj {
     virtual ~ScrObj();
