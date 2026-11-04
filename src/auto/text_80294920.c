@@ -182,6 +182,26 @@ void *fn_802976A0(void) {
     return lbl_8048BEBC;
 }
 
+void *fn_80297730(void *arg0, s32 arg1) {
+    M2C_UNK fn_802B1800(void *, s32);
+    void fn_8000D810();
+    if (arg0 != NULL) {
+        if ((char *) arg0 + 0x18 != NULL) {
+            fn_802B1800((char *) arg0 + 0x18, 0);
+        }
+        if ((char *) arg0 + 0xC != NULL) {
+            fn_802B1800((char *) arg0 + 0xC, 0);
+        }
+        if (arg0 != NULL) {
+            fn_802B1800(arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 s32 fn_802977C0(s32 arg0, s32 arg1) {
     return (arg1 + 0x10) * 0x48;
 }
