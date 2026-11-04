@@ -3020,7 +3020,7 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(__GXData, u16 *, 2) = 0;
+    M2C_FIELD(__GXData, u16 *, 2) = (u16) (arg0 & 0);
 }
 
 #pragma push
@@ -3927,6 +3927,31 @@ void *fn_8031A540(void *arg0, s32 arg1) {
         M2C_FIELD(p, u8 *, 0x5C) = 1;
         M2C_FIELD(p, u8 *, 0x62) = 1;
         p += 0x68;
+    }
+    return arg0;
+}
+
+void *fn_8031A600(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_8034B0C0(void *);
+    extern u8 lbl_80422B90[];
+    extern void *lbl_804E7348;
+    u8 *p;
+    s32 i;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x1F0) = lbl_80422B90;
+        lbl_804E7348 = NULL;
+        M2C_FIELD(arg0, u8 *, 0x1EC) = 0;
+        fn_8034B0C0((u8 *) arg0 + 0x1A0);
+        p = arg0;
+        for (i = 0; i < 4; i++) {
+            fn_8034B0C0(p);
+            p += 0x68;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
     }
     return arg0;
 }
