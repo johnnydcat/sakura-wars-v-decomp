@@ -8821,19 +8821,7 @@ void fn_80116300(void *arg0) {
 
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_801163AC(void *arg0, s32 arg1) {
-    M2C_UNK fn_801BC2B8();
-    M2C_UNK fn_801C6614(void *);
-    extern s32 lbl_8056FFBC;
 
-    fn_801BC2B8();
-    if (arg1 == 8 && M2C_FIELD(lbl_8056FFBC, void **, 0x68) == arg0) {
-        M2C_FIELD(arg0, s16 *, 0x84) = 0x18;
-        if (*M2C_FIELD(arg0, s32 **, 0x398) != 0) {
-            fn_801C6614(arg0);
-        }
-    }
-}
 #pragma pop
 
 M2C_UNK fn_8011641C(void *arg0) {
