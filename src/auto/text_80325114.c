@@ -363,14 +363,14 @@ void fn_8032A6E0(void) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80325120(void *);
-extern "C" s32 fn_80325150(void *);
+extern "C" s32 fn_80325120(void *, s32);
+extern "C" s32 fn_80325150(void *, s32);
 extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
     void **p;
     void **head;
     void *ret;
 
-    if (fn_80325120((char *) arg0 + 0xB4) != 0) {
+    if (fn_80325120((char *) arg0 + 0xB4, arg1) != 0) {
         return arg0;
     }
     if (arg2 != 0) {
@@ -394,7 +394,7 @@ extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
     void *child;
 
     child = M2C_FIELD(arg0, void **, 0x28);
-    if (child != NULL && fn_80325150((char *) child + 4) != 0) {
+    if (child != NULL && fn_80325150((char *) child + 4, arg1) != 0) {
         return M2C_FIELD(arg0, void **, 0x28);
     }
     if (arg2 != 0) {
@@ -435,24 +435,21 @@ extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8032AE90(void *arg0, void *arg1) {
-    struct It { void *p; } it, end;
+extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
+    struct It { void *p; } it, end, pos;
     void *cur;
-    void *sp8;
-    VObj80326 *child;
 
-    child = M2C_FIELD(arg0, VObj80326 **, 0x28);
-    if (child != NULL) {
-        child->s3();
+    if (arg0->child != NULL) {
+        arg0->child->s3();
     }
-    it.p = M2C_FIELD(arg0, void **, 0x20);
-    end.p = (u8 *) arg0 + 0x20;
+    it.p = arg0->head;
+    end.p = &arg0->head;
     while (it.p != end.p) {
         cur = it.p;
         it.p = M2C_FIELD(it.p, void **, 0);
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
-            sp8 = cur;
-            fn_80331160((u8 *) arg0 + 0x1C, &sp8);
+            pos.p = cur;
+            fn_80331160(&arg0->size, &pos.p);
             M2C_FIELD(cur, void **, 8) = NULL;
             M2C_FIELD(cur, u16 *, 0xC) = 0;
         }
