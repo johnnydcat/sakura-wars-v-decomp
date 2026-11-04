@@ -4402,6 +4402,25 @@ void fn_803AB0E0(void *arg0) {
     }
 }
 
+void *fn_803AB3DC(u8 *arg0, u32 arg1) {
+    u32 x;
+    u32 off;
+
+    if (arg0 == NULL) {
+        return NULL;
+    }
+    if (*(u32 *) arg0 != 0x43434F4C) {
+        return NULL;
+    }
+    x = *(u32 *) (arg0 + 8);
+    off = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    arg0 += off;
+    if (arg1 > *(u32 *) arg0) {
+        return NULL;
+    }
+    return arg0 + (arg1 << 4) + 0x10;
+}
+
 #pragma dont_inline on
 s32 fn_803AB474(void *arg0) {
     if (arg0 != NULL) {
