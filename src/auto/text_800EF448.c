@@ -6085,6 +6085,22 @@ void fn_80112010(void *arg0) {
     fn_80196500(arg0);
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_80112374(void *arg0, s32 arg1) {
+    M2C_UNK fn_801B3040(void *, s32, s32);
+    s32 fn_801B4334(s32, s32);
+    void *fn_801B437C(s32);
+    extern const f32 lbl_805727E0;
+
+    if (arg1 == 0x2C) {
+        fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 0x16);
+        fn_801B3040(fn_801B437C(M2C_FIELD(arg0, s32 *, 0x4C)), M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), -1);
+        M2C_FIELD(arg0, f32 *, 0x8C) = lbl_805727E0;
+    }
+}
+#pragma pop
+
 #pragma dont_inline on
 s32 fn_801123D0(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
