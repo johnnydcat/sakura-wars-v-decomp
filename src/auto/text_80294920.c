@@ -59,7 +59,7 @@ static inline s32 InRangeU32(u32 lo, u32 x, u32 hi) {
 struct VObj {
     virtual void slot0();
     virtual void slot1();
-    virtual s32 slot2(s32, s32);
+    virtual bool slot2(s32, s32);
     virtual void slot3();
     virtual void slot4();
     virtual void slot5();
@@ -73,22 +73,21 @@ extern "C" void fn_80299D30(VObj *arg0, s8 arg1);
 
 
 void *fn_80294920(void *arg0) {
-    s32 zero = 0;
-    u16 v = 0x8000;
+    u32 zero = 0;
 
-    M2C_FIELD(arg0, u16 *, 8) = v;
-    M2C_FIELD(arg0, s32 *, 0) = zero;
-    M2C_FIELD(arg0, s32 *, 4) = zero;
-    M2C_FIELD(arg0, s8 *, 0xC) = zero;
-    M2C_FIELD(arg0, u16 *, 0xE) = v;
-    M2C_FIELD(arg0, s16 *, 0xA) = zero;
-    M2C_FIELD(arg0, s32 *, 0x10) = zero;
-    M2C_FIELD(arg0, s8 *, 0x1C) = zero;
-    M2C_FIELD(arg0, s8 *, 0x1D) = zero;
-    M2C_FIELD(arg0, s32 *, 0x38) = zero;
-    M2C_FIELD(arg0, s32 *, 0x3C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x40) = zero;
-    M2C_FIELD(arg0, s32 *, 0x44) = zero;
+    M2C_FIELD(arg0, u16 *, 8) = 0x8000;
+    M2C_FIELD(arg0, u32 *, 0) = zero;
+    M2C_FIELD(arg0, u32 *, 4) = zero;
+    M2C_FIELD(arg0, u8 *, 0xC) = 0;
+    M2C_FIELD(arg0, u16 *, 0xE) = 0x8000;
+    M2C_FIELD(arg0, u16 *, 0xA) = zero;
+    M2C_FIELD(arg0, u32 *, 0x10) = zero;
+    M2C_FIELD(arg0, u8 *, 0x1C) = 0;
+    M2C_FIELD(arg0, u8 *, 0x1D) = 0;
+    M2C_FIELD(arg0, u32 *, 0x38) = zero;
+    M2C_FIELD(arg0, u32 *, 0x3C) = zero;
+    M2C_FIELD(arg0, u32 *, 0x40) = zero;
+    M2C_FIELD(arg0, u32 *, 0x44) = zero;
     return arg0;
 }
 
@@ -126,6 +125,33 @@ void fn_80294DC0(void *arg0, s16 arg1) {
     }
     SetField96(arg0, arg1);
     OSRestoreInterrupts(level);
+}
+
+s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level = OSDisableInterrupts();
+    u32 value;
+    s32 inRange;
+    s32 result;
+
+    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    value = M2C_FIELD(arg0, u32 *, 0x10);
+    result = 0;
+    if (value != 0) {
+        inRange = 0;
+        if (arg1 <= value && value <= arg2) {
+            inRange = 1;
+        }
+        if (inRange != 0) {
+            result = 1;
+        }
+    }
+    OSRestoreInterrupts(level);
+    return result;
 }
 
 void fn_802952B0(void *arg0) {
@@ -397,16 +423,8 @@ void *fn_80298840(void *arg0) {
     extern M2C_UNK lbl_804158D0;
     extern f32 lbl_80575018;
     extern f32 lbl_8057501C;
-    struct Elem {
-        f32 a;
-        f32 b;
-        f32 c;
-        f32 d;
-        f32 e;
-        f32 f;
-    };
-    struct Elem *p;
-    struct Elem *end;
+    u8 *p;
+    u8 *end;
     f32 one;
     f32 zero;
 
@@ -419,14 +437,18 @@ void *fn_80298840(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x5C) = zero;
     M2C_FIELD(arg0, f32 *, 0x60) = zero;
     M2C_FIELD(arg0, f32 *, 0x64) = zero;
-    end = (struct Elem *) ((u8 *) arg0 + 0xB0);
-    for (p = (struct Elem *) ((u8 *) arg0 + 0x68); p < end; p++) {
-        p->a = one;
-        p->b = one;
-        p->c = zero;
-        p->d = zero;
-        p->e = zero;
-        p->f = zero;
+    p = (u8 *) arg0 + 0x68;
+    end = (u8 *) arg0 + 0xB0;
+    if (p < end) {
+        do {
+            M2C_FIELD(p, f32 *, 0) = one;
+            M2C_FIELD(p, f32 *, 4) = one;
+            M2C_FIELD(p, f32 *, 8) = zero;
+            M2C_FIELD(p, f32 *, 0xC) = zero;
+            M2C_FIELD(p, f32 *, 0x10) = zero;
+            M2C_FIELD(p, f32 *, 0x14) = zero;
+            p += 0x18;
+        } while (p < end);
     }
     fn_80298770((s32) arg0 + 4);
     M2C_FIELD(arg0, s32 *, 0xB0) = -1;
@@ -611,9 +633,15 @@ extern "C" void fn_80299DB0(VObj *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" s32 fn_80299EC0(VObj **arg0, s32 arg1) {
+    s32 ret;
     VObj *obj = *arg0;
 
-    return obj == NULL ? 0 : obj->slot2(M2C_FIELD(arg0, s32 *, 0xC), arg1);
+    if (obj == NULL) {
+        ret = 0;
+    } else {
+        return obj->slot2(M2C_FIELD(arg0, s32 *, 0xC), arg1);
+    }
+    return ret;
 }
 #pragma cplusplus reset
 
