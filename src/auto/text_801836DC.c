@@ -10366,7 +10366,7 @@ s32 fn_801C1074(void *arg0, void *arg1) {
 }
 
 #pragma pop
-s32 fn_801C113C(void) {
+s32 fn_801C113C() {
     s32 *fn_801C116C();
     return *fn_801C116C() != 0;
 }
