@@ -1,5 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
 #pragma function_align 4
 
 typedef struct Color4f {
@@ -1631,6 +1632,15 @@ f32 fn_8036ED3C(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x64);
 }
 
+void fn_8036ED44(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    M2C_FIELD(arg0, f32 *, 0x3C) = farg0;
+    M2C_FIELD(arg0, f32 *, 0x40) = farg1;
+    M2C_FIELD(arg0, f32 *, 0x44) = farg2;
+    M2C_FIELD(arg0, f32 *, 0x48) = farg3;
+    M2C_FIELD(arg0, f32 *, 0x68) = (f32) (f64) farg2 - (f32) (f64) farg0;
+    M2C_FIELD(arg0, f32 *, 0x6C) = (f32) (f64) farg3 - (f32) (f64) farg1;
+}
+
 void fn_8036ED78(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg1, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0x3C);
     M2C_FIELD(arg1, f32 *, 4) = (f32) M2C_FIELD(arg0, f32 *, 0x40);
@@ -3065,6 +3075,16 @@ void fn_80379BCC(char *arg0, s32 arg1) {
         }
     }
     sprintf(arg0, lbl_803DA0B8 + 3, arg1);
+}
+
+M2C_UNK fn_80379C6C(void *fmt, ...) {
+    M2C_UNK fn_8021AC84(char *, void *, va_list);
+    va_list ap;
+    char buf[0x200];
+
+    __builtin_va_info(&ap);
+    fn_8021AC84(buf, fmt, ap);
+    fn_80379BA0((s32) buf);
 }
 
 s32 fn_8037A088(void *arg0) {
