@@ -188,7 +188,10 @@ static inline BOOL IsSjisLeadByte(u8 c) {
 }
 
 static inline BOOL IsSjisTrailByte(u32 c) {
-    return c >= 0x40 && c <= 0xFC && c != 0x7F;
+    if (c < 0x40 || c > 0xFC || c == 0x7F) {
+        return FALSE;
+    }
+    return TRUE;
 }
 
 typedef struct OSMutexThread {
@@ -4936,6 +4939,44 @@ M2C_UNK __OSHotReset(void) {
     }
 }
 
+s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 IOS_IoctlAsync(s32, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK);
+    s32 fn_803555F0(void);
+    extern s32 StmReady_80570794;
+    extern s32 StmImDesc_80570798;
+    extern s32 StmVdInUse_805707A4;
+    extern s32 lbl_804EEDE0[8];
+    extern u8 lbl_804EEE00[0x20];
+    M2C_UNK level;
+    s32 ret;
+
+    if (StmReady_80570794 == 0) {
+        return -10;
+    }
+    level = OSDisableInterrupts();
+    if (StmVdInUse_805707A4 != 0) {
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    StmVdInUse_805707A4 = 1;
+    OSRestoreInterrupts(level);
+    lbl_804EEDE0[0] = (arg0 << 7) | arg2 | (arg1 << 3);
+    lbl_804EEDE0[1] = 0;
+    lbl_804EEDE0[2] = 0;
+    lbl_804EEDE0[3] = 0;
+    lbl_804EEDE0[4] = 0;
+    lbl_804EEDE0[5] = -1;
+    lbl_804EEDE0[6] = 0xFFFF0000;
+    lbl_804EEDE0[7] = 0;
+    ret = IOS_IoctlAsync(StmImDesc_80570798, 0x5001, lbl_804EEDE0, 0x20, lbl_804EEE00, 0x20, (void *) fn_803555F0, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    return 1;
+}
+
 s32 __OSUnRegisterStateEvent(void) {
     s32 fn_8033C800(s32, u32, void *, u32, void *, u32);
     extern s32 StmEhRegistered_805707A0;
@@ -6414,23 +6455,21 @@ void fn_8035C270(void) {
     s32 fn_80302F30(void);
     void fn_80302E70(void);
     void *fn_80302F40(void *);
-    u8 *task = lbl_804FB5E0;
-    u8 *ucode = lbl_80436980;
 
-    M2C_FIELD(task, s32 *, 4) = 0;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 4) = 0;
     lbl_805708E0 = 0;
-    M2C_FIELD(task, void **, 0xC) = ucode;
-    M2C_FIELD(task, u32 *, 0x10) = lbl_8056FAAC;
-    M2C_FIELD(task, s32 *, 0x14) = 0;
-    M2C_FIELD(task, void **, 0x18) = lbl_804FB640;
-    M2C_FIELD(task, s32 *, 0x1C) = 0x40;
-    M2C_FIELD(task, s32 *, 0x20) = 0xCD2;
-    M2C_FIELD(task, u16 *, 0x24) = lbl_8056FAA8;
-    M2C_FIELD(task, u16 *, 0x26) = lbl_8056FAAA;
-    M2C_FIELD(task, void **, 0x28) = fn_8035C1E0;
-    M2C_FIELD(task, void **, 0x2C) = fn_8035C1F0;
-    M2C_FIELD(task, void **, 0x30) = fn_8035C250;
-    M2C_FIELD(task, void **, 0x34) = fn_8035C260;
+    M2C_FIELD(lbl_804FB5E0, void **, 0xC) = lbl_80436980;
+    M2C_FIELD(lbl_804FB5E0, u32 *, 0x10) = lbl_8056FAAC;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 0x14) = 0;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x18) = lbl_804FB640;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 0x1C) = 0x40;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 0x20) = 0xCD2;
+    M2C_FIELD(lbl_804FB5E0, u16 *, 0x24) = lbl_8056FAA8;
+    M2C_FIELD(lbl_804FB5E0, u16 *, 0x26) = lbl_8056FAAA;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x28) = fn_8035C1E0;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x2C) = fn_8035C1F0;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x30) = fn_8035C250;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x34) = fn_8035C260;
     lbl_805708DC = 0;
     OSInitThreadQueue(&lbl_805708D0);
     if (fn_80302F30() == 0) {
@@ -7512,6 +7551,31 @@ M2C_UNK fn_8035ECF4(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
         v[1] = vy;
         v[2] = vz;
     }
+    M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+}
+
+M2C_UNK fn_8035ED58(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
+    extern const f32 lbl_80575604;
+    extern u8 lbl_804396A0[48];
+    M2C_UNK fn_80371F68(void *, s32, s32);
+    M2C_UNK fn_8039E270();
+    M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
+    M2C_UNK fn_8039E750(void *, void *, void *);
+    M2C_UNK fn_8035ECF4(s32, f32, f32, f32, s32, s32);
+    f32 out[4];
+    f32 v[4];
+    s32 t[4];
+    u8 m[48];
+
+    fn_80371F68(t, arg0 + 0xC0, arg0 + 0xD0);
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+    v[3] = lbl_80575604;
+    fn_8039E270(lbl_804396A0, m);
+    fn_8039EA48(m, m, t[0], t[1], t[2]);
+    fn_8039E750(out, m, v);
+    fn_8035ECF4(arg0, out[0], out[1], out[2], arg1, arg2);
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
 }
 
