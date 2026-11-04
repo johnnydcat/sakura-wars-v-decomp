@@ -3037,9 +3037,9 @@ M2C_UNK fn_800140C0(s32 arg0, s32 arg1) {
 M2C_UNK fn_800140E4(s32 arg0, s32 arg1) {
     M2C_UNK fn_80298E00(void *, s32, s32);
     M2C_UNK fn_802A4D90(s32);
+    s32 p;
     s32 flag;
     s32 i;
-    s32 p;
     void *q;
 
     flag = arg1 != 0;
