@@ -5774,12 +5774,12 @@ s32 fn_803ADDD4(u8 **arg0, s32 *out, u8 *p) {
 #pragma use_lmw_stmw on
 s32 fn_803ADE54(u8 **arg0, s32 *out, u8 *p) {
     u8 *fn_803ADFFC(u8 **, u8 *, s32);
-    u8 header;
-    s32 size;
     u8 *cur;
+    s32 size;
+    s32 header;
 
-    cur = p + 1;
-    header = *p;
+    cur = p;
+    header = *cur++;
     if ((header & 0xC0) != 0x40) {
         return 0;
     }
