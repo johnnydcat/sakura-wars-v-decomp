@@ -45,6 +45,24 @@ void fn_80095BD4(void *arg0, u16 *arg1, s32 arg2) {
     }
 }
 
+#pragma use_lmw_stmw on
+void fn_80095C58(void *arg0, u16 *arg1, s32 arg2) {
+    s32 fn_80095848(void *, s32);
+    u32 mask;
+    u16 *p;
+    s32 i;
+    void *obj;
+
+    mask = 0xF10F7FFF;
+    p = arg1;
+    for (i = 0; i < arg2; i++) {
+        obj = (void *) fn_80095848(arg0, *p);
+        if (obj != NULL) {
+            M2C_FIELD(obj, u32 *, 0x18) &= mask;
+        }
+        p++;
+    }
+}
 #pragma use_lmw_stmw reset
 
 void fn_80095CC8(void *arg0) {
