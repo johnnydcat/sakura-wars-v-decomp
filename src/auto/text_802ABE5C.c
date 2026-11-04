@@ -47,7 +47,14 @@ static inline f32 ClampF32(f32 x, f32 lo, f32 hi) {
     return x;
 }
 
-static inline s32 IsValidArchiveHeader(const ArchiveHeader *header) {
+static inline s32 ClampIndex(s32 x) {
+    if (x > 0x7F) {
+        return 0x7F;
+    }
+    return x < 0 ? 0 : x;
+}
+
+static inline s32 IsValidArchiveHeader(ArchiveHeader *header) {
     if (header->signature != 0x52574152) {
         return 0;
     }
