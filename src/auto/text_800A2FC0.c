@@ -1482,6 +1482,25 @@ s32 fn_800A9720(s32 arg0) {
     return arg0;
 }
 
+M2C_UNK fn_800A9750(void *arg0) {
+    M2C_UNK fn_8000D82C(s32);
+    s32 temp;
+
+    temp = M2C_FIELD(arg0, s32 *, 0);
+    if (temp != 0) {
+        fn_8000D82C(temp);
+        M2C_FIELD(arg0, s32 *, 0) = 0;
+    }
+    temp = M2C_FIELD(arg0, s32 *, 8);
+    if (temp != 0) {
+        if ((u32) temp != 0) {
+            fn_8000D82C(temp - 0x10);
+        }
+        M2C_FIELD(arg0, s32 *, 8) = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
 void *fn_800A97BC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ED4C(char *, ...);
     void *fn_800A99EC(void *, s32);
@@ -4863,7 +4882,7 @@ s32 fn_800BDDB8(s32 arg0) {
 }
 
 void *fn_800BDDF8(void *arg0, s32 arg1) {
-    M2C_UNK fn_800BE2D4();
+    void fn_800BE2D4(void *arg0, u32 arg1, u32 arg2, u32 arg3);
     extern u8 lbl_803EC830[];
     extern const f32 lbl_80571E88;
     extern const f32 lbl_80571E8C;
@@ -7920,6 +7939,7 @@ extern "C" void *fn_800D8DDC(void *arg0, s32 arg1) {
     extern u8 lbl_803ED3B8[];
     extern s32 lbl_8056FEB8;
     VTask *child;
+    s32 *member;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, VTask **, 0x38);
@@ -7932,8 +7952,9 @@ extern "C" void *fn_800D8DDC(void *arg0, s32 arg1) {
         if ((u32) lbl_8056FEB8 == (u32) arg0) {
             lbl_8056FEB8 = 0;
         }
-        if ((u8 *) arg0 + 0x3C != NULL) {
-            fn_802A6B00((u8 *) arg0 + 0x3C);
+        member = (s32 *) arg0 + 15;
+        if (member != NULL) {
+            fn_802A6B00(member);
         }
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
