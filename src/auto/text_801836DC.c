@@ -4712,7 +4712,7 @@ extern "C" void fn_801A1F48(void) {
     M2C_FIELD(fn_800A6B60(), u32 *, 0x18) |= 0x0EF08000;
 }
 
-void fn_801A1FB8(void) {
+extern "C" void fn_801A1FB8(void) {
     void *fn_800A6B60(void);
     extern void *lbl_8056FFC8;
     void *p;
