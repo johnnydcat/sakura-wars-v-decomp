@@ -2119,6 +2119,15 @@ s32 fn_800193A4(void) {
     return 0;
 }
 
+s32 fn_800194D0(void) {
+    extern void *lbl_8056FD70;
+    if (lbl_8056FD70 != NULL) {
+        M2C_FIELD(lbl_8056FD70, s32 *, 0x2F8C) = 1;
+        return 1;
+    }
+    return 0;
+}
+
 s32 fn_800194F4(void) {
     extern void *lbl_8056FD70;
     if (lbl_8056FD70 != NULL) {
