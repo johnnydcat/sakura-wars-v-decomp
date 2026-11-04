@@ -165,7 +165,7 @@ extern "C" s32 fn_80095848(void *arg0, u32 arg1) {
     } Key;
     typedef struct Table {
         Key *keys;
-        s32 count;
+        int count;
         s32 *values;
         struct Table *next;
     } Table;
