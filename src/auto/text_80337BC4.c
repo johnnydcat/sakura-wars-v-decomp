@@ -4641,6 +4641,7 @@ void __OSStartPlayRecord(void) {
     }
 }
 
+#pragma dont_inline on
 M2C_UNK __OSWriteStateFlags(void *arg0) {
     extern u32 lbl_804EF020[8];
     extern char lbl_804353A8[];
@@ -7414,7 +7415,6 @@ extern "C" s32 fn_8035FB58(s32 arg0) {
     extern void *lbl_80570978;
     extern void *lbl_8057097C;
     void *p;
-    s32 err;
 
     if (lbl_80570978 != NULL || lbl_8057097C != NULL) {
         return 0;
@@ -7440,8 +7440,7 @@ extern "C" s32 fn_8035FB58(s32 arg0) {
         return 0;
     }
     M2C_FIELD(lbl_80570978, void **, 0x28) = p;
-    err = M2C_FIELD(lbl_80570978, u32 *, 4) & 0x40000000;
-    return err == 0;
+    return M2C_FIELD(lbl_80570978, s32 *, 4) >> 30 & 1 ? 0 : 1;
 }
 #pragma cplusplus reset
 
