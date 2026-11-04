@@ -890,6 +890,15 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
+void fn_800AB470(s32 arg0) {
+    void *child;
+
+    child = M2C_FIELD(arg0, void **, 0x5C);
+    if (child != NULL) {
+        M2C_FIELD(M2C_FIELD(child, void **, 0x10), void (**)(void *), 0x10)(child);
+    }
+}
+
 void fn_800AB4FC(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_800AA77C(void *, s32);
@@ -3691,17 +3700,18 @@ void *fn_800E6A88(void *arg0) {
     return arg0;
 }
 
-void *fn_800E6AD4(void *arg0, s32 arg1) {
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80093D04(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+extern "C" void *fn_800E6AD4(void *arg0, s32 arg1) {
     extern u8 lbl_803F7508[];
-    void *child;
+    VTask *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, void **, 0x31C);
+        child = M2C_FIELD(arg0, VTask **, 0x31C);
         M2C_FIELD(arg0, void **, 0x10) = lbl_803F7508;
         if (child != NULL) {
-            (*(void (**)(void *)) (M2C_FIELD(child, u8 **, 0x10) + 0x34))(child);
+            child->v11();
             M2C_FIELD(arg0, void **, 0x31C) = NULL;
         }
         if (arg0 != NULL) {
@@ -3713,7 +3723,7 @@ void *fn_800E6AD4(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma cplusplus reset
 void fn_800E6B6C(void) {
 
 }
