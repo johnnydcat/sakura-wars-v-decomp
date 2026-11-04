@@ -6,19 +6,19 @@ static inline s32 GetPriority(void *obj) {
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
 }
 
-static inline void initListNode(void *node) {
-    void *head;
+static inline void *initListNode(void *node) {
+    s32 *p = (s32 *) node;
 
-    if (node != NULL) {
-        M2C_FIELD(node, s32 *, 0) = 0;
-        M2C_FIELD(node, s32 *, 4) = 0;
-        M2C_FIELD(node, s32 *, 0xC) = 0;
-        M2C_FIELD(node, s32 *, 0x10) = 0;
-        M2C_FIELD(node, s32 *, 8) = 0;
-        head = (u8 *) node + 0xC;
-        M2C_FIELD(node, void **, 0xC) = head;
-        M2C_FIELD(node, void **, 0x10) = head;
+    if (p != NULL) {
+        p[0] = 0;
+        p[1] = 0;
+        p[3] = 0;
+        p[4] = 0;
+        p[2] = 0;
+        p[3] = (s32) (p + 3);
+        p[4] = (s32) (p + 3);
     }
+    return node;
 }
 
 static inline BOOL appendListNode(void *arg0) {
@@ -1558,6 +1558,32 @@ void fn_8029F090(u8 *arg0) {
         OSCreateAlarm(arg0 + 8);
         fn_8034B030(arg0 + 8, OSGetTime(), (*(u32 *) 0x800000F8 / 4 / 125000 * 6666667) / 8000, fn_8029F130);
         *arg0 = 1;
+    }
+}
+
+void fn_8029F130(void) {
+    void fn_8029E920(AlarmOwner *, void *);
+    s32 fn_8035C620(void);
+    void fn_8035C650(s32, void *, s32);
+    void fn_8035C720(s32);
+    u8 buf[0x58];
+    u8 *timers;
+    AlarmOwner *entry;
+    s32 i;
+
+    timers = fn_8029EFE0();
+    if (fn_8035C620() >= 0x28) {
+        entry = (AlarmOwner *) (timers + 0x38);
+        for (i = 0; i < 4; i++) {
+            if (M2C_FIELD(timers, s32 *, 0x40) == 4) {
+                fn_8035C650(i, buf, 0x28);
+                fn_8029E920(entry, buf);
+            }
+            fn_8029E840(entry);
+            entry++;
+            timers += 0xA8;
+        }
+        fn_8035C720(0x28);
     }
 }
 
