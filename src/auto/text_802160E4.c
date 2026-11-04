@@ -6777,6 +6777,20 @@ M2C_UNK fn_80244D70(void) {
     }
 }
 
+void fn_80244ED8(s32 arg0) {
+    void fn_80249920(s32, M2C_UNK, s32, s32);
+    extern MsgHook lbl_80460F58[];
+    extern u8 lbl_80460E58[];
+
+    if (arg0 == 0) {
+        lbl_80460F58->func(lbl_80460F58->arg, NULL);
+    } else {
+        fn_80249920((s32) lbl_80460E58, 0x100, arg0, 0xFF);
+        if (lbl_80460F58->func != NULL) {
+            lbl_80460F58->func(lbl_80460F58->arg, lbl_80460E58);
+        }
+    }
+}
 
 M2C_UNK fn_802451B4(M2C_UNK arg0, s32 arg1) {
     extern const u8 lbl_803CE0E0[440];
@@ -12787,11 +12801,11 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 void fn_8027FC4C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 scale;
     s32 half;
-    s32 mins;
-    s32 frames;
-    s32 hours;
-    s32 secs;
     s32 sub;
+    s32 frames;
+    s32 secs;
+    s32 hours;
+    s32 mins;
     s32 total;
 
     scale = 1000 / arg4;
