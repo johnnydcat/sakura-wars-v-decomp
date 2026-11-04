@@ -51,7 +51,7 @@ typedef struct StrIter {
     u8 pad[0xC];
 } StrIter;
 
-typedef void *ObjRef;
+typedef void *const *ObjRef;
 
 static inline void Str_Copy(s32 *out, s32 *src) {
     s32 rep = *src;
@@ -2846,6 +2846,35 @@ void fn_80395B20(f32 *arg0, f32 *arg1) {
     arg0[0] = tx;
     arg0[1] = ty;
 }
+
+#pragma use_lmw_stmw on
+void fn_803967D4(void *arg0, void **arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
+    s32 fn_80382DEC(u32);
+    void fn_80382E20(s32);
+    M2C_UNK fn_8039722C(s32, s32, void *, f32);
+    M2C_UNK fn_80397450(s32, s32, s32, s32, s32, s32);
+    void fn_80395B64(void *, void **, s32, s32, s32, s32, f32);
+    void *entry;
+    void *p;
+    s32 count;
+    s32 a;
+    s32 b;
+    s32 c;
+
+    entry = M2C_FIELD(*arg1, u8 **, 0x1C) + (arg2 << 5);
+    p = M2C_FIELD(entry, void **, 0x14);
+    count = M2C_FIELD(p, s32 *, 8);
+    a = fn_80382DEC((u32) (count * 0xA0 + 0xF) >> 4);
+    b = fn_80382DEC((u32) ((count << 2) + 0xF) >> 4);
+    c = fn_80382DEC((u32) ((count << 6) + 0xF) >> 4);
+    fn_8039722C(c, b, entry, farg0);
+    fn_80397450(a, c, M2C_FIELD(p, s32 *, 0x20), b, count, arg3);
+    fn_80395B64(arg0, arg1, a, b, M2C_FIELD(p, s32 *, 0x28), count, farg1);
+    fn_80382E20(c);
+    fn_80382E20(b);
+    fn_80382E20(a);
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 void fn_803969DC(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
