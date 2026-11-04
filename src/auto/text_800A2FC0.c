@@ -1734,6 +1734,18 @@ s32 fn_800AD814(f32 arg0, f32 arg1) {
     return table[y][x];
 }
 
+#pragma cplusplus on
+extern "C" void fn_800AE0E4(void *arg0) {
+    DelObj4 *owned = M2C_FIELD(arg0, DelObj4 **, 0x120);
+
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x120) = NULL;
+    }
+    M2C_FIELD(arg0, s32 *, 0x124) = -1;
+}
+#pragma cplusplus reset
+
 void *fn_800AE494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_800177E8(void *, s32);
     void *fn_8001787C(s32);
