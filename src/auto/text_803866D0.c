@@ -5834,6 +5834,27 @@ s32 fn_803A9750(s32 arg0, s32 arg1) {
     return arg0 - arg1;
 }
 
+s32 fn_803A9758(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_803A4F18(void *, s32, s32, s32);
+    s32 stride;
+
+    if (arg3 == 0) {
+        stride = M2C_FIELD(arg0, s32 *, 0x1D0);
+    } else {
+        stride = M2C_FIELD(arg0, s32 *, 0x1D4);
+    }
+    stride *= 4;
+    while (arg2 > 0) {
+        if (fn_803A4F18(arg0, arg1, 0, arg3) == 0) {
+            return 0;
+        }
+        arg1 += stride;
+        arg2--;
+    }
+    return 1;
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_803A9B84(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 fn_803A97E0(s32, void *, s32, u8 *, s32);
     s32 fn_803A9AE4(s32, s32, void *, u8 *);
@@ -6763,6 +6784,27 @@ s32 fn_803AD524(s32 *arg0, u8 *arg1) {
         next = entry[5];
     }
     return n;
+}
+
+void fn_803ADC1C(u8 **arg0, void *arg1, u8 type, u8 *value) {
+    void *fn_803ADFC8(void *, u32);
+    s32 *out = arg1;
+
+    out[0] = type;
+    switch (type) {
+    case 0:
+        out[1] = (s32)value;
+        break;
+    case 1:
+        *(f32 *)&out[1] = *(f32 *)&value;
+        break;
+    case 2:
+        out[1] = (s32)fn_803ADFC8(arg0, (u32)value);
+        break;
+    default:
+        out[1] = 0;
+        break;
+    }
 }
 
 s32 fn_803ADC94(u8 **arg0, s32 *out, u8 *p) {
