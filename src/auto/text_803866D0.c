@@ -5846,10 +5846,14 @@ void fn_803A95B0(void *arg0, void *arg1) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_803A9750(s32 arg0, s32 arg1) {
     return arg0 - arg1;
 }
+#pragma pop
 
+#pragma use_lmw_stmw on
 s32 fn_803A9758(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_803A4F18(void *, s32, s32, s32);
     s32 stride;
@@ -6842,6 +6846,32 @@ s32 fn_803ADC94(u8 **arg0, s32 *out, u8 *p) {
     out[2] = (s32)cur;
     return 1;
 }
+
+s32 fn_803ADD20(s32 *arg0, s32 *out, s32 arg2) {
+    u8 *fn_803ADFFC(u8 **, u8 *, s32);
+    u8 *p = (u8 *)arg2;
+    s32 header;
+    u8 *cur;
+    s32 size;
+
+    cur = p + 1;
+    header = *p;
+    if (header & 0xC0) {
+        return 0;
+    }
+    size = ((header >> 4) & 3) + 1;
+    out[0] = (s32)fn_803ADFFC((u8 **)arg0, cur, size);
+    cur += size;
+    size = ((header >> 2) & 3) + 1;
+    out[2] = arg2 + (s32)fn_803ADFFC((u8 **)arg0, cur, size);
+    cur += size;
+    size = (header & 3) + 1;
+    out[3] = arg2 + (s32)fn_803ADFFC((u8 **)arg0, cur, size);
+    cur += size;
+    out[1] = (s32)cur;
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_803ADDD4(u8 **arg0, s32 *out, u8 *p) {
     u8 *fn_803ADFFC(u8 **, u8 *, s32);
