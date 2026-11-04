@@ -22,6 +22,16 @@ struct Obj : ObjBase {
     virtual void slot10();
     virtual void destroy();
 };
+struct GetObj : ObjBase {
+    virtual void v0();
+    virtual s32 get();
+};
+struct Msg {
+    s32 id;
+    s32 count;
+    s32 args[8];
+};
+extern "C" s32 fn_80096F90(s32, Msg *);
 struct AttachEntry {
     Obj *obj;
     s32 unk4;
