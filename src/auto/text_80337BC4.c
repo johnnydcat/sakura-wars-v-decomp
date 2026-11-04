@@ -2121,6 +2121,7 @@ s32 fn_8035FE84(s32 *arg0, s32 *arg1) {
     s32 temp_r31;
     s32 temp_r3;
     s32 temp_r3_2;
+    s32 v;
 
     temp_r31 = lbl_805709A0;
     if (temp_r31 == 0) {
@@ -2136,8 +2137,9 @@ s32 fn_8035FE84(s32 *arg0, s32 *arg1) {
     if (temp_r3_2 == 0) {
         return 0;
     }
+    v = *arg1;
     M2C_FIELD(M2C_FIELD(temp_r3_2, void **, 8), void **, 4) = (void *) fn_8035FE1C;
-    M2C_FIELD(M2C_FIELD(temp_r3_2, void **, 8), s32 *, 0) = *arg1;
+    M2C_FIELD(M2C_FIELD(temp_r3_2, void **, 8), s32 *, 0) = v;
     return 1;
 }
 
