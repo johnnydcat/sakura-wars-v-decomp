@@ -7916,6 +7916,37 @@ void fn_802900A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80292B24(arg1, arg2 << 0xB, 0x800, arg3, arg0 + 0x24, 8);
 }
 
+s32 fn_80290738(s32 arg0, s32 arg1, s32 *arg2) {
+    extern void *lbl_80570108;
+
+    switch (arg1) {
+    case 0:
+        if ((M2C_FIELD(lbl_80570108, u32 *, 0x18) & 0x400) == 0x400) {
+            *arg2 = 1;
+        } else {
+            *arg2 = 0;
+        }
+        break;
+    case 1:
+        if ((M2C_FIELD(lbl_80570108, u32 *, 0x18) & 1) == 1) {
+            *arg2 = 1;
+        } else {
+            *arg2 = 0;
+        }
+        break;
+    case 2:
+        if ((M2C_FIELD(lbl_80570108, u32 *, 0x18) & 2) == 2) {
+            *arg2 = 1;
+        } else {
+            *arg2 = 0;
+        }
+        break;
+    default:
+        return -100;
+    }
+    return 0;
+}
+
 s32 fn_80290EFC(void) {
     return 0;
 }
