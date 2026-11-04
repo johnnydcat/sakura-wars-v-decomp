@@ -390,6 +390,17 @@ void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return data;
 }
 
+void fn_8029CEC0(s32 arg0, void *arg1) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+
+    level = OSDisableInterrupts();
+    M2C_FIELD(arg1, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0);
+    M2C_FIELD(arg0, void **, 0) = arg1;
+    OSRestoreInterrupts(level);
+}
+
 void fn_8029CF10(void *arg0) {
     extern f32 lbl_80575098;
     extern f32 lbl_8057509C;
