@@ -18,14 +18,16 @@ static inline void initListNode(void *node) {
 static inline BOOL appendListNode(void *arg0) {
     void *fn_80342450(s32, s32, s32);
     M2C_UNK fn_802B1930(s32, s32 *, void *);
+    void *block;
     void *node;
     s32 end;
 
-    node = fn_80342450(M2C_FIELD(arg0, s32 *, 0), 0x14, 4);
-    if (node == NULL) {
+    block = fn_80342450(M2C_FIELD(arg0, s32 *, 0), 0x14, 4);
+    if (block == NULL) {
         return 0;
     }
-    initListNode(node);
+    node = block;
+    initListNode(block);
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
     return 1;
@@ -866,12 +868,12 @@ void fn_8029C390(s32 arg0, s32 arg1) {
 }
 
 s32 fn_8029C3E0(void *arg0, s32 arg1) {
-    u8 *node;
     u8 *end;
+    u8 *node;
     u8 *best;
     s32 bestPriority;
-    s32 priority;
     s32 value;
+    s32 priority;
     s32 limit;
 
     limit = M2C_FIELD(arg0, s32 *, 0xC);
@@ -879,22 +881,19 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
         return 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0) >= limit) {
-        node = M2C_FIELD(arg0, u8 **, 4);
         end = (u8 *) arg0 + 4;
+        node = M2C_FIELD(arg0, u8 **, 4);
         bestPriority = 0x80;
         best = NULL;
-        for (; node != end; node = *(u8 **) node) {
+        while (node != end) {
             u8 *obj = node - 0x108;
             value = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
-            if (value > 0x7F) {
-                priority = 0x7F;
-            } else {
-                priority = value < 0 ? 0 : value;
-            }
+            priority = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
             if (bestPriority > priority) {
                 best = obj;
                 bestPriority = priority;
             }
+            node = *(u8 **) node;
         }
         if (best == NULL) {
             return 0;
