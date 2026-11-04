@@ -4187,6 +4187,41 @@ s32 fn_80370FD8(void *arg0, s32 arg1) {
     return (s32) var_r3;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_803717DC(void *arg0, s32 arg1) {
+    extern u8 lbl_80439350[32];
+    s32 i;
+    DelObj10 **p;
+    s32 count;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80439350;
+        if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
+            p = M2C_FIELD(arg0, DelObj10 ***, 0x44);
+            for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x3C); i++) {
+                if (*p != NULL) {
+                    count = M2C_FIELD(*p, s32 *, 0x38) - 1;
+                    M2C_FIELD(*p, s32 *, 0x38) = count;
+                    if (count <= 0) {
+                        delete *p;
+                    }
+                }
+                p++;
+            }
+            fn_8037D0E8(M2C_FIELD(arg0, s32 *, 0x40), 0);
+        }
+        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+        M2C_FIELD(arg0, s32 *, 0x40) = 0;
+        M2C_FIELD(arg0, void **, 0x44) = NULL;
+        fn_8035F3D4(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 s32 fn_803718D8(void *arg0) {
     s32 i;
 
