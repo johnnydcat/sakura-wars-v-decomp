@@ -1338,6 +1338,26 @@ void fn_802FD5FC(void *arg0) {
     }
 }
 
+void fn_80300DD4(ConnEntry *conn, u16 status) {
+    M2C_UNK fn_802F185C(u16);
+    void fn_80301DC8(ConnEntry *);
+    extern u8 lbl_804DCBA0[];
+    extern u8 lbl_8041FD14[];
+
+    if (lbl_804DCBA0[0x4630] >= 4) {
+        fn_802D87A0((void *) 0xA0003, lbl_8041FD14, conn->handle);
+    }
+    if (conn->state != 1) {
+        fn_802F185C(conn->handle);
+        conn->status = status;
+        return;
+    }
+    if (conn->callback != NULL) {
+        conn->callback(status);
+    }
+    fn_80301DC8(conn);
+}
+
 void fn_80300F2C(ConnEntry *conn) {
     M2C_UNK fn_802F185C(u16);
     void fn_80301DC8(ConnEntry *);
