@@ -6742,29 +6742,11 @@ void fn_801AFCEC(void *arg0) {
 }
 
 void fn_801B28A4(void *arg0) {
-    M2C_UNK fn_8036AEF4(void *, s32);
-    M2C_UNK fn_8036AF3C(s32, f32);
-    extern const f32 lbl_80573674;
     s32 temp_r4;
-    void *temp_r5;
-    s32 flags;
 
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x1E0);
     if (temp_r4 != 0) {
-        temp_r5 = M2C_FIELD(arg0, void **, 0x1A8);
-        if (temp_r5 == NULL) {
-            fn_801A54E8();
-            return;
-        }
-        M2C_FIELD(arg0, s32 *, 0xB0) = M2C_FIELD(arg0, s32 *, 0x1E8) & 0x2C000000;
-        fn_8036AEF4(temp_r5, temp_r4);
-        M2C_FIELD(arg0, s32 *, 0x1E0) = 0;
-        fn_8036AF3C(M2C_FIELD(arg0, s32 *, 0x1A8), lbl_80573674);
-        flags = M2C_FIELD(arg0, s32 *, 0xB0);
-        M2C_FIELD(arg0, f32 *, 0x1C8) = lbl_80573674;
-        M2C_FIELD(arg0, f32 *, 0x1D0) = lbl_80573674;
-        M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(arg0, s32 *, 0xB0) = flags | 0xC0;
+        stopMotion(arg0, temp_r4);
     }
 }
 
@@ -9024,6 +9006,46 @@ void fn_801C8D20(s32 arg0) {
     M2C_UNK fn_800EF798(s32);
     fn_800EF798(arg0 - 0x34);
 }
+
+void fn_801CBC9C(void *arg0, const void *arg1) {
+    typedef struct {
+        u8 pad[0x434];
+        f32 pos[4];
+    } Obj;
+    extern f32 lbl_805738BC;
+    extern f32 lbl_805738C0;
+    extern f32 lbl_805738C4;
+    f32 fn_803A10FC(f32 *, void *);
+    f64 fn_80224578(f64);
+    M2C_UNK fn_803A1018(f32 *, void *, void *);
+    M2C_UNK fn_800B3EF0(s32 *, f32, f32, f32);
+    f32 dir[4];
+    s32 out[4];
+    f32 tmp[4];
+    f32 dz;
+    f32 dx;
+    s32 isOne;
+
+    dz = M2C_FIELD(arg1, const f32 *, 8) - M2C_FIELD(arg0, f32 *, 0xC4);
+    dx = M2C_FIELD(arg1, const f32 *, 0) - M2C_FIELD(arg0, f32 *, 0xBC);
+    dir[1] = lbl_805738BC;
+    dir[0] = dx;
+    dir[2] = dz;
+    dir[3] = lbl_805738C0;
+    isOne = fn_801C113C() == 1;
+    if (isOne && M2C_FIELD(arg0, s32 *, 0x45C) == 2) {
+        if ((s32) (lbl_805738C4 * (f32) fn_80224578(fn_803A10FC(dir, ((Obj *) arg0)->pos))) < 0x12) {
+            return;
+        }
+        fn_803A1018(tmp, dir, ((Obj *) arg0)->pos);
+        fn_803A1018(dir, ((Obj *) arg0)->pos, tmp);
+    }
+    fn_800B3EF0(out, dir[0], dir[1], dir[2]);
+    M2C_FIELD(arg0, s32 *, 0xF0) = out[1];
+    M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(arg0, u32 *, 0xB0) |= 0x40;
+}
+#pragma opt_common_subs reset
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801BFED8(void *, s32);
