@@ -2286,7 +2286,7 @@ void fn_8031BA70(void) {
 
 void fn_8031BA80(void) {
     M2C_UNK fn_8031C140(void);
-    M2C_UNK fn_80324000(void);
+    M2C_UNK fn_80324000();
 
     fn_8031C140();
     fn_80324000();
