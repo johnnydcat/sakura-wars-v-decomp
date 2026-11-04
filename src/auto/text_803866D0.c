@@ -4073,8 +4073,8 @@ void fn_8039FAA4(f32 *out, void *m) {
     } Order;
     extern const Order lbl_803DB870;
     void fn_8039F8DC(f32 *, void *, Order *);
-    Order order = lbl_803DB870;
     f32 angles[3];
+    Order order = lbl_803DB870;
 
     fn_8039F8DC(angles, m, &order);
     out[0] = angles[2];
