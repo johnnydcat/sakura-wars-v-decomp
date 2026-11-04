@@ -1,6 +1,8 @@
 /* Functions from 0x803AF7D8 to 0x803B3068, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma function_align 4
+
 static inline s32 ClampS32(s32 x, s32 lo, s32 hi) {
     if (x > hi) {
         return hi;
@@ -202,6 +204,31 @@ __repair_addr = (char *)(0x160 + (u8 *) arg0);
 
     fn_803B0B20((u8 *) arg0 + *(s32 *) (__repair_addr) - 0x50);
 }
+
+#pragma dont_inline on
+void *fn_803B0CB4(void *arg0, s32 arg1) {
+    void fn_803B27B8(s32);
+    void *fn_803B14DC(void *, s32);
+    extern u8 lbl_8043A020[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x48) = lbl_8043A020;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u8 **, 0x10) = lbl_8043A020 + 0x34;
+        M2C_FIELD(arg0, u8 **, 0x60) = lbl_8043A020 + 0x1C;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x160) = (char *) arg0 + 0x68 - (char *) M2C_FIELD(arg0, void **, 0);
+        fn_803B27B8(M2C_FIELD(arg0, s32 *, 0));
+        fn_803B14DC((char *) arg0 + 0x50, 0);
+        fn_803B01F0((struct VInit *) arg0, 0);
+        if (arg1 != 0) {
+            fn_803B1F90((char *) arg0 + 0x68, 0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma dont_inline off
 
 void fn_803B0D68(void *arg0) {
     void fn_803B0B20(void *);
