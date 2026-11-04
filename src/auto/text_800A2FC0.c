@@ -659,6 +659,24 @@ void *fn_800A9994(void *arg0, s32 arg1) {
     return NULL;
 }
 
+void *fn_800A99EC(void *arg0, s32 arg1) {
+    s32 *base;
+    s32 n;
+    s32 i;
+
+    base = M2C_FIELD(arg0, s32 **, 0);
+    if (base == NULL) {
+        return NULL;
+    }
+    n = M2C_FIELD(arg0, s32 *, 4);
+    for (i = 0; i < n; i++) {
+        if (base[i * 4] == arg1) {
+            return &base[i * 4];
+        }
+    }
+    return NULL;
+}
+
 s32 fn_800A9A44(void) {
     void *fn_800A99EC();
     void *temp_r3;
