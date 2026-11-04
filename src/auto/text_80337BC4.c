@@ -1398,17 +1398,20 @@ s32 fn_80346ED0(const char *arg0) {
     void nandGenerateAbsPath(char *, const char *);
     s32 nandIsPrivatePath(const char *);
     s32 fn_8030FA70(const char *);
-    char path[64] = "";
     s32 ret;
 
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    nandGenerateAbsPath(path, arg0);
-    if (nandIsPrivatePath(path) != 0) {
-        ret = -0x66;
-    } else {
-        ret = fn_8030FA70(path);
+    {
+        char path[64] = "";
+
+        nandGenerateAbsPath(path, arg0);
+        if (nandIsPrivatePath(path) != 0) {
+            ret = -0x66;
+        } else {
+            ret = fn_8030FA70(path);
+        }
     }
     return nandConvertErrorCode(ret);
 }
