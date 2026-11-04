@@ -331,6 +331,33 @@ void *fn_801668F4(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8016694C(void *arg0) {
+    extern char lbl_803C0B38[];
+    VChild *child;
+
+    fn_8000ECA8(lbl_803C0B38 + 0x23);
+    child = M2C_FIELD(arg0, VChild **, 0x194);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0x194) = NULL;
+    }
+    child = M2C_FIELD(arg0, VChild **, 0x198);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0x198) = NULL;
+    }
+    child = M2C_FIELD(arg0, VChild **, 0x19C);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0x19C) = NULL;
+    }
+    fn_80166118(4);
+    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 void fn_8016719C(void *arg0) {
