@@ -1357,6 +1357,17 @@ void *fn_800AA090(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800AA680(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_800AA4B4(void *, s32, s32);
+    M2C_UNK fn_8039E270(s32, s32);
+    s32 temp_r3;
+
+    temp_r3 = fn_800AA4B4(arg0, arg2, arg3);
+    if (temp_r3 != 0) {
+        fn_8039E270(arg1, temp_r3);
+    }
+}
+
 s32 fn_800AA72C(s32 arg0) {
     s32 var_r3;
     s32 var_r4;
@@ -3489,12 +3500,12 @@ void fn_800BCF58(void *arg0) {
 #pragma push
 #pragma opt_common_subs off
 M2C_UNK fn_800BCF68(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x4000) {
-        M2C_FIELD(arg0, s32 *, 4) &= ~0x4000;
+    if (testFlag(arg0, 0x4000)) {
+        clearFlag(arg0, 0x4000);
         fn_800BDB70();
     }
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x2000) {
-        M2C_FIELD(arg0, s32 *, 4) &= ~0x2000;
+    if (testFlag(arg0, 0x2000)) {
+        clearFlag(arg0, 0x2000);
         fn_800B9C4C(M2C_FIELD(arg0, void **, 0x108));
     }
 }
