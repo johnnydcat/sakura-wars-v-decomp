@@ -2982,6 +2982,21 @@ s32 fn_8022F074(void *arg0) {
     return result;
 }
 
+s32 fn_8022F0B0(void *arg0, s32 arg1) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 result;
+
+    fn_802371E4();
+    M2C_FIELD(arg0, s32 *, 0x5C) = arg1;
+    if (arg1 > M2C_FIELD(arg0, s32 *, 0x18)) {
+        M2C_FIELD(arg0, s32 *, 0x5C) = M2C_FIELD(arg0, s32 *, 0x18);
+    }
+    result = M2C_FIELD(arg0, s32 *, 0x5C);
+    fn_802371E8();
+    return result;
+}
+
 void fn_8022FC94(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
