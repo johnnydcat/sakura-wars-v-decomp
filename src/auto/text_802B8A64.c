@@ -343,10 +343,13 @@ void fn_802C6C00(void) {
     fn_802CF090();
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_802C7410(s32 arg0) {
     extern s32 lbl_80570368;
     lbl_80570368 = arg0;
 }
+#pragma pop
 
 void fn_802CB6E0(void) {
 
@@ -1686,6 +1689,16 @@ void __GXPEInit(void) {
     __OSUnmaskInterrupts(0x2000);
     __OSUnmaskInterrupts(0x1000);
     __peReg[5] |= 0xF;
+}
+
+void fn_80313F60(u32 arg0) {
+    extern void *__GXData;
+    u32 reg;
+
+    reg = 0;
+    reg = __rlwimi(reg, (s32) ((arg0 & 0x7FFF) << 1) >> 5, 0, 22, 31);
+    reg = __rlwimi(reg, 0x4D, 24, 0, 7);
+    M2C_FIELD(__GXData, u32 *, 0x238) = reg;
 }
 
 void fn_803140A0(u32 arg0) {
