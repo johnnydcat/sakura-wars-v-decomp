@@ -5630,6 +5630,24 @@ s32 fn_80363CF0(void *arg0) {
     return 1;
 }
 
+s32 fn_80363D3C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80362AA4(s32, s32, s32);
+    s32 fn_80372F34(s32);
+    void fn_8037EDD0(s32, s32, s32);
+    s32 buf;
+    void *obj;
+
+    buf = fn_80372F34(0x10);
+    obj = (void *) fn_80362AA4(arg0, 8, 0xE);
+    if (buf == 0 || obj == NULL) {
+        return 0;
+    }
+    fn_8037EDD0(buf, arg1, 0x10);
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = fn_80363CF0;
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = buf;
+    return 1;
+}
+
 s32 fn_80363DDC(s32 arg0) {
     s32 shift = 0;
     s32 value = arg0;
