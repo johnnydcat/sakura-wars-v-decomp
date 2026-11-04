@@ -11,6 +11,17 @@ typedef struct {
     void *field2B0;
 } Obj_80178FB4;
 
+typedef struct {
+    union {
+        f32 f;
+        s32 i;
+    } value;
+    void *obj;
+    s32 unk8;
+    s32 unkC;
+    s32 type;
+} Variant;
+
 
 void fn_8017EEB0(s32 arg0) {
     M2C_UNK fn_8017E9E8(s32);
@@ -48,6 +59,50 @@ void *fn_8017EEC0(s32 arg0) {
         M2C_FIELD(temp_r3, void **, 0x2C0) = (char *) lbl_80404D28 + 0x1C;
     }
     return temp_r3;
+}
+
+void fn_8017FFF8(void *arg0) {
+    typedef struct {
+        s32 f0;
+        void *ptr;
+        s32 f8;
+        s32 fC;
+        void *f10;
+    } Tmp;
+    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    extern void *lbl_8056FFBC;
+    Tmp v;
+    void *obj;
+    s32 count;
+    s32 total;
+    u32 i;
+
+    total = 0;
+    for (i = 0; i < M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4); i++) {
+        if (M2C_FIELD(((void **) ((char *) lbl_8056FFBC + 0x228))[i], s32 *, 0x48) == 1) {
+            total++;
+        }
+    }
+    v.ptr = NULL;
+    v.f0 = total;
+    v.f10 = NULL;
+    if (v.ptr != NULL) {
+        if (--M2C_FIELD(v.ptr, s32 *, 8) == 0) {
+            fn_8037D0E8(NULL, 0);
+        }
+    }
+    v.ptr = NULL;
+    M2C_FIELD(arg0, u16 *, 0x2BC) = (u16) (M2C_FIELD(arg0, u16 *, 0x2BC) | 0x80);
+    fn_8009AE54((char *) arg0 + 0x29C, &v);
+    if (((char *) &v + 4 != NULL) && (v.ptr != NULL)) {
+        obj = v.ptr;
+        count = M2C_FIELD(obj, s32 *, 8) - 1;
+        M2C_FIELD(obj, s32 *, 8) = count;
+        if (count == 0) {
+            fn_8037D0E8(obj, 0);
+        }
+    }
 }
 
 void fn_80181490(void *arg0) {
