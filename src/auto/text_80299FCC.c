@@ -96,6 +96,7 @@ typedef struct {
 } S8029A190Rec;
 
 extern S8029A190Rec lbl_803D4BC8[];
+extern u16 lbl_8048C208[];
 extern f32 lbl_80575038;
 
 void fn_8029A190(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
@@ -295,7 +296,7 @@ void *fn_8029B810(void *arg0, s32 arg1) {
 }
 
 void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 result;
+    u32 result;
 
     if (M2C_FIELD(arg0, const u8 *, 0x188) == 0) {
         return NULL;
@@ -304,7 +305,7 @@ void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s3
         return NULL;
     }
     result = fn_803039D0(arg3);
-    if (result < 0) {
+    if ((s32)result < 0) {
         return NULL;
     }
     if (arg1 != NULL) {
@@ -991,6 +992,23 @@ s32 fn_8029FAE0(void *arg0) {
     return 1;
 }
 
+void fn_8029FCA0(void *arg0, u8 arg1) {
+    M2C_UNK fn_802A1810(s32, u8);
+    s32 fn_802A7B20();
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    s32 i;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    M2C_FIELD(arg0, u8 *, 0xCE) = arg1;
+    for (i = 0; i < 0x10; i++) {
+        if (M2C_FIELD(arg0, s32 *, 0x100 + i * 4) != 0) {
+            fn_802A1810(M2C_FIELD(arg0, s32 *, 0x100 + i * 4), arg1);
+        }
+    }
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
 void fn_8029FDF0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0xE9) = arg1;
 }
@@ -1011,6 +1029,17 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
         return 0;
     }
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x100);
+}
+
+extern u16 lbl_8048C208[];
+u16 *fn_802A01D0(void *arg0, s32 arg1) {
+    if (arg1 < 0x10) {
+        return &M2C_FIELD(arg0, u16 *, 0x140 + arg1 * 2);
+    }
+    if (arg1 < 0x20) {
+        return &lbl_8048C208[arg1 - 0x10];
+    }
+    return NULL;
 }
 
 #pragma cplusplus on
