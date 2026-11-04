@@ -719,6 +719,61 @@ extern "C" void fn_80186504(void *arg0, s32 arg1) {
         }
     }
 }
+
+s32 fn_80186608(void *arg0, s32 arg1) {
+    extern void *lbl_8056FFBC;
+    s32 *temp_r6;
+    void *temp_r5;
+    void *var_r4;
+    s32 temp_r4;
+
+    temp_r6 = M2C_FIELD(arg0, s32 **, 0xD4);
+    if (temp_r6 == NULL) {
+        return 0;
+    }
+    temp_r5 = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    if (temp_r5 != NULL) {
+        var_r4 = (void *) (M2C_FIELD(temp_r5, s32 *, 0x20) + arg1 * 0x17C);
+    } else {
+        var_r4 = NULL;
+    }
+    if (var_r4 == NULL) {
+        return 0;
+    }
+    temp_r4 = M2C_FIELD(var_r4, s32 *, 0x148);
+    if (temp_r4 < 0 || (u32) temp_r4 >= M2C_FIELD(arg0, u32 *, 0xD0)) {
+        return 0;
+    }
+    return temp_r6[temp_r4];
+}
+
+s32 fn_8018667C(void *arg0, s32 arg1) {
+    extern void *lbl_8056FFBC;
+    s32 *temp_r6;
+    void *temp_r5;
+    void *var_r4;
+    s32 temp_r4;
+
+    temp_r6 = M2C_FIELD(arg0, s32 **, 0xE0);
+    if (temp_r6 == NULL) {
+        return 0;
+    }
+    temp_r5 = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    if (temp_r5 != NULL) {
+        var_r4 = (void *) (M2C_FIELD(temp_r5, s32 *, 0x20) + arg1 * 0x17C);
+    } else {
+        var_r4 = NULL;
+    }
+    if (var_r4 == NULL) {
+        return 0;
+    }
+    temp_r4 = M2C_FIELD(var_r4, s32 *, 0x14C);
+    if (temp_r4 < 0 || (u32) temp_r4 >= M2C_FIELD(arg0, u32 *, 0xDC)) {
+        return 0;
+    }
+    return temp_r6[temp_r4];
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -4565,6 +4620,26 @@ void *fn_801A3198(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80174E6C(void *, s32);
+extern "C" void *fn_801A3328(void *arg0, s32 arg1) {
+    ActorVt *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, ActorVt **, 0x24);
+        if (child != NULL) {
+            child->v03();
+            M2C_FIELD(arg0, void **, 0x24) = NULL;
+        }
+        fn_80174E6C((u8 *) arg0 + 0x5C, -1);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 s32 fn_801A3CE0(void *arg0, s32 arg1) {
