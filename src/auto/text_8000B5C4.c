@@ -14277,6 +14277,20 @@ void fn_80057EC8(void *arg0) {
     }
 }
 
+void fn_800580C4(void *arg0) {
+    M2C_UNK fn_80022D84(void *);
+    void *p;
+    u32 raw;
+
+    if (fn_80022D84(arg0) == 0) {
+        p = M2C_FIELD(arg0, void **, 0x2C);
+        raw = M2C_FIELD(p, u32 *, 4);
+        M2C_FIELD(arg0, u32 *, 0x38) = ABDA_SWAP32(raw);
+        raw = M2C_FIELD(p, u32 *, 8);
+        M2C_FIELD(arg0, u32 *, 0x40) = ABDA_SWAP32(raw);
+    }
+}
+
 s32 fn_8005828C(void *arg0) {
     void *obj;
     s32 type;
