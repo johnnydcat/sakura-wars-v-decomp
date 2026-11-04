@@ -1071,6 +1071,37 @@ void fn_801924D4(void) {
     fn_801BE2D0();
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80192608(void *);
+extern "C" void fn_801924D8(void *arg0) {
+    fn_80192608(arg0);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xB4) &= ~2;
+    ((StateObj *) ((u8 *) arg0 + 0x34))->SetState(0x48);
+}
+#pragma cplusplus reset
+
+void fn_8019252C(void *arg0) {
+    M2C_UNK fn_803ABC60();
+    M2C_UNK fn_801B1148(s32, s32, s32, s32);
+    extern void *lbl_8056FFC8;
+    extern f32 lbl_80573414;
+    f32 step;
+    u32 masked;
+
+    fn_803ABC60(arg0);
+    if ((M2C_FIELD(arg0, u32 *, 0x48) & 3) == 0 && M2C_FIELD(arg0, s32 *, 0x60) == 0) {
+        if (M2C_FIELD(arg0, f32 *, 0x64) > lbl_80573414) {
+            masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
+            step = masked == 0x0ED00000 ? lbl_80573414 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+            M2C_FIELD(arg0, f32 *, 0x64) -= step;
+        } else {
+            fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x47, 0, -1);
+            M2C_FIELD(arg0, f32 *, 0x64) = lbl_80573414;
+            M2C_FIELD(arg0, s32 *, 0x60)++;
+        }
+    }
+}
+
 #pragma dont_inline on
 void *fn_801928A8(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
