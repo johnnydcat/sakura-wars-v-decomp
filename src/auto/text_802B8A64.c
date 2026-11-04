@@ -2418,6 +2418,22 @@ void fn_8031A0E0(void) {
 
 }
 
+s32 fn_8031A190(void *arg0, s32 arg1) {
+    s32 fn_802C3130(s32, s32, void *);
+    s32 fn_8031AB50(s32, s32);
+    void fn_8031A220(s32, s32);
+    s32 chan;
+
+    chan = M2C_FIELD(arg0, s32 *, 0);
+    if (chan >= 4) {
+        return -2;
+    }
+    if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), chan) != 0 || M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
+        return -2;
+    }
+    return fn_802C3130(M2C_FIELD(arg0, s32 *, 0), arg1, fn_8031A220);
+}
+
 void fn_8031A220(s32 arg0, s32 arg1) {
     extern u8 lbl_804E71B0[];
 
