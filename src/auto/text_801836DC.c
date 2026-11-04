@@ -1130,7 +1130,7 @@ extern "C" void fn_8019A0FC(void *arg0) {
 
 void fn_8019A17C(void *arg0) {
     M2C_UNK fn_803ABC60();
-    s32 fn_801B3688(s32, s32);
+    s32 fn_801B3688();
     M2C_UNK fn_801BFC14(s32);
     s32 fn_801C113C();
     s32 var_r0;
@@ -2514,15 +2514,17 @@ void fn_801B354C(void *arg0) {
         return;
     }
     if (temp_r4 & 0x20000000) {
-        temp_f1 = M2C_FIELD(arg0, f32 *, 0x100);
-        var_r0 = 0;
-        if (temp_f1 > 0.0f && temp_f2 >= temp_f1) {
-            var_r0 = 1;
-        }
-        if (var_r0 == 0 && !(M2C_FIELD(arg0, s32 *, 0xE8) & 8)) {
-            fn_801B3670(arg0);
-            fn_8001AAF0((s32) arg0 + 0x14);
-        }
+    } else {
+        return;
+    }
+    temp_f1 = M2C_FIELD(arg0, f32 *, 0x100);
+    var_r0 = 0;
+    if (temp_f1 > 0.0f && temp_f2 >= temp_f1) {
+        var_r0 = 1;
+    }
+    if (var_r0 == 0 && !(M2C_FIELD(arg0, s32 *, 0xE8) & 8)) {
+        fn_801B3670(arg0);
+        fn_8001AAF0((s32) arg0 + 0x14);
     }
 }
 
