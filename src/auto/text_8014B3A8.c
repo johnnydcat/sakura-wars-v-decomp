@@ -92,16 +92,6 @@ void fn_8014B3B0(s32 arg0) {
     fn_8014A114(arg0 - 0x34);
 }
 
-static inline BOOL isStopped(void *arg0) {
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return TRUE;
-    }
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x80000000) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
 s32 fn_8014B3B8(void *arg0) {
     extern void *lbl_8056FFC8;
     extern const f32 lbl_80572F28;
