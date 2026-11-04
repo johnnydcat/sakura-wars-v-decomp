@@ -2678,9 +2678,10 @@ void fn_8036D040(s32 arg0) {
     fn_8036D058(arg0, 1, 5);
 }
 
+#pragma cplusplus on
 #pragma push
 #pragma dont_inline off
-s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     void *fn_80362AA4(s32, s32, s32);
     s32 fn_80372F34(s32);
     void fn_803914A0(s32, s32);
@@ -2699,7 +2700,7 @@ s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     if (temp_r30 == 0) {
         return 0;
     }
-    Sound_start(temp_r30, 0x13, arg1);
+    ((SoundHandle *) temp_r30)->start(0x13, arg1);
     fn_803914A0(temp_r30, arg0);
     fn_80392908(temp_r30);
     M2C_FIELD(temp_r31, s32 *, 0x124) = 1;
@@ -2715,6 +2716,7 @@ s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 #pragma pop
+#pragma cplusplus reset
 s32 fn_8036D154(void *arg0, s32 arg1) {
     M2C_UNK fn_80362D40(s32, s32);
     M2C_UNK fn_80362DC8(s32, s32, s32);
@@ -9424,6 +9426,12 @@ s32 fn_80383AD8(void *arg0) {
     return result;
 }
 #pragma pop
+
+static inline s32 *fn_80383AF0_next(s32 *entry) {
+    s32 next = entry[5];
+
+    return (next != 0) ? entry + next * 4 : NULL;
+}
 
 s32 fn_80383AF0(void *arg0, void *arg1, void *arg2) {
     s32 fn_803838E4(void *, void *);
