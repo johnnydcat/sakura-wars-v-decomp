@@ -7682,6 +7682,58 @@ extern "C" s32 fn_803ABD60(void *arg0) {
 #pragma cplusplus reset
 #pragma pop
 
+void fn_803AC2D4(s32 *out, s32 *src, s32 size) {
+    s32 fn_803ACD98();
+    extern u8 *lbl_8056FC10;
+    struct StrRep {
+        s32 capacity;
+        s32 length;
+        s32 refcount;
+        char data[1];
+    } *rep;
+    u8 *data;
+    s32 length;
+    s32 total;
+    s32 pos;
+    s32 res;
+
+    if (size <= 0 || (rep = (struct StrRep *)*src) == NULL) {
+        *out = 0;
+        return;
+    }
+    if (rep != NULL) {
+        length = rep->length;
+    } else {
+        length = 0;
+    }
+    pos = length - size;
+    if (pos > 0) {
+        if (rep != NULL) {
+            total = rep->length;
+        } else {
+            total = 0;
+        }
+        if (rep != NULL) {
+            data = (u8 *)rep->data;
+        } else {
+            data = lbl_8056FC10;
+        }
+        data += pos;
+        total -= pos;
+        if (data == NULL || total <= 0) {
+            res = 0;
+        } else {
+            res = fn_803ACD98(out, data, total, 0);
+        }
+        *out = res;
+    } else {
+        if (rep != NULL) {
+            rep->refcount++;
+        }
+        *out = (s32)rep;
+    }
+}
+
 void fn_803AC3A0(s32 *out, s32 *src, s32 size) {
     s32 fn_803ACD98();
     extern u8 *lbl_8056FC10;
