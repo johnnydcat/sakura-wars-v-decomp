@@ -1,10 +1,28 @@
 /* Functions from 0x80213264 to 0x80214264, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VChild {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void destroy();
+};
+#pragma cplusplus off
+
 void *fn_802132BC(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void fn_80213334();
+    void fn_80213334(void *, void *);
     extern M2C_UNK lbl_8040B458[14];
 
     if (arg0 != NULL) {
