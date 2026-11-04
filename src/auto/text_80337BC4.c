@@ -5385,6 +5385,7 @@ s32 NWC24SuspendScheduler(void) {
     }
     return ret;
 }
+#pragma global_optimizer reset
 
 #pragma pop
 
