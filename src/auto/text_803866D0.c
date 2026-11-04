@@ -3274,7 +3274,6 @@ s32 fn_8039AA1C(void *arg0) {
     f32 fn_8039C854(void);
     s32 fn_80314B80(u16, u16, s32, u8, s32);
     extern u8 lbl_8056EAF0[720];
-    u16 height;
     u8 *base;
     void *rmode;
     s32 size;
@@ -3282,17 +3281,15 @@ s32 fn_8039AA1C(void *arg0) {
     rmode = fn_8039C840();
     base = lbl_8056EAF0;
     M2C_FIELD(base, s32 *, 8) = 6;
-    height = fn_8039C854();
-    size = fn_80314B80(fn_8039C84C(), height, M2C_FIELD(base, s32 *, 8), 0, 0);
-    M2C_FIELD(base, s32 *, 0xC) = size;
+    M2C_FIELD(base, s32 *, 0xC) = fn_80314B80(fn_8039C84C(), fn_8039C854(), M2C_FIELD(base, s32 *, 8), 0, 0);
+    size = M2C_FIELD(base, s32 *, 0xC);
     size += ((M2C_FIELD(rmode, u16 *, 4) + 0xF) & 0xFFF0) * M2C_FIELD(rmode, u16 *, 8) * 4;
     size += M2C_FIELD(arg0, s32 *, 4);
     size += M2C_FIELD(arg0, s32 *, 8);
     size += M2C_FIELD(arg0, s32 *, 0xC);
     size += M2C_FIELD(arg0, s32 *, 0x10);
     size += M2C_FIELD(arg0, s32 *, 0x14);
-    size += 0x7400;
-    return size;
+    return size + 0x7400;
 }
 
 void fn_8039AAF8(void) {
@@ -6885,17 +6882,19 @@ s32 fn_803A4B80(u32 arg0, const u16 *arg1, s32 arg2) {
 #pragma auto_inline off
 s32 fn_803A4F18(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_803A31D4();
-    s32 *self = arg0;
+    s32 n;
 
-    if (fn_803A31D4(self) == 0 || arg1 == 0) {
+    if (fn_803A31D4(arg0) == 0 || arg1 == 0) {
         return 0;
     }
-    if (((s32 (*)(s32, s32, s32, void *))self[0x73])(self[1] + self[2] * 0x54, arg1, arg3, self + 0xB) == 0) {
+    if (M2C_FIELD(arg0, s32 (**)(s32, s32, s32, void *), 0x1CC)(M2C_FIELD(arg0, s32 *, 4) + M2C_FIELD(arg0, s32 *, 8) * 0x54, arg1, arg3, (u8 *)arg0 + 0x2C) == 0) {
         return 0;
     }
-    *(s16 *)(self[3] + (self[4] * 2)) = self[2]++;
-    *(s32 *)(self[7] + (self[4] * 4)) = arg2;
-    self[4]++;
+    n = M2C_FIELD(arg0, s32 *, 8);
+    M2C_FIELD(arg0, s32 *, 8) = n + 1;
+    *(s16 *)(M2C_FIELD(arg0, s32 *, 0xC) + M2C_FIELD(arg0, s32 *, 0x10) * 2) = n;
+    *(s32 *)(M2C_FIELD(arg0, s32 *, 0x1C) + M2C_FIELD(arg0, s32 *, 0x10) * 4) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x10)++;
     return 1;
 }
 #pragma pop
