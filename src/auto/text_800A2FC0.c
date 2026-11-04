@@ -99,6 +99,7 @@ struct VEntry {
 };
 extern "C" void fn_800C3308(s32, s32);
 extern "C" M2C_UNK fn_8001169C(void *);
+extern "C" void fn_800BB2C4(void *, s32);
 extern "C" M2C_UNK fn_800179FC(s32, void *, ...);
 extern "C" M2C_UNK fn_80093D04(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
