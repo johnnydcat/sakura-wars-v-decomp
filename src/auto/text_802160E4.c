@@ -82,6 +82,28 @@ typedef struct HookState {
 
 extern HookState lbl_80460E38;
 
+static inline s32 RunSlots(struct HookSlot *row, s32 *running, s32 *counts, s32 type) {
+    struct HookSlot *slot;
+    s32 i;
+    s32 result;
+    s32 (*fn)(s32);
+    s32 arg;
+
+    result = 0;
+    slot = row + type * 6;
+    for (i = 0; i < 6; i++, slot++) {
+        fn = slot->fn;
+        arg = slot->arg;
+        if (fn != NULL) {
+            running[type] = 1;
+            result |= fn(arg);
+            running[type] = 0;
+        }
+    }
+    counts[type]++;
+    return result;
+}
+
 static inline s32 RunCallbacks(s32 type) {
     struct HookSlot *slot;
     s32 i;
@@ -4894,7 +4916,6 @@ s32 fn_80245C60(void) {
 M2C_UNK fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
-    s32 *counts;
 
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
@@ -4902,13 +4923,7 @@ M2C_UNK fn_80245CF0(void) {
         memset(&state->callbacks[1], 0, 8);
         memset(&state->extra[0], 0, 8);
         memset(&state->extra[1], 0, 8);
-        counts = state->counts;
-        counts[0] = 0;
-        counts[1] = 0;
-        counts[2] = 0;
-        counts[3] = 0;
-        counts[4] = 0;
-        counts[5] = 0;
+        HookCounts_Clear(state->counts);
         state->unk3F8 = 0;
     }
     state->unk0++;
