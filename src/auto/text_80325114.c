@@ -698,6 +698,24 @@ extern "C" void fn_8032ABF0(VNode8032A *arg0, void *arg1) {
         fn_80325CD0(&ret, (u8 *) arg0 + 0x4C, &color);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8032AC70(VNode8032A *arg0, s32 arg1) {
+    void *node;
+    void *end;
+
+    arg0->s6(arg1);
+    if ((M2C_FIELD(arg0, u8 *, 0xCF) & 1) || !(arg1 & 1)) {
+        end = (u8 *) arg0 + 0x14;
+        node = *(void **) end;
+        while (node != end) {
+            ((VNode8032A *) ((u8 *) node - 4))->s5(arg1);
+            node = M2C_FIELD(node, void **, 0);
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
