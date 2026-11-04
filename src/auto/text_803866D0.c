@@ -8363,6 +8363,12 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     return 1;
 }
 
+s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
+
+static inline s32 fn_803A922C_inl(void *info, s32 a, s32 b, s32 c) {
+    return fn_803A922C(info, &a, &b, &c);
+}
+
 #pragma push
 #pragma dont_inline on
 s32 fn_803A942C(s32 *arg0, s32 arg1) {
