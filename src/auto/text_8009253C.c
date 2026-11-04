@@ -1,6 +1,16 @@
 /* Functions from 0x8009253C to 0x800954E0, found by decomp-toolkit. */
 #include "common.h"
 
+static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
+    if (v > max) {
+        v = max;
+    }
+    if (v < min) {
+        v = min;
+    }
+    return v;
+}
+
 void fn_800927F4(s32 arg0) {
     M2C_UNK fn_80092828();
     M2C_UNK fn_80093E54(s32);
@@ -49,6 +59,36 @@ s32 fn_80092BDC(u64 arg0) {
         return (M2C_FIELD(M2C_FIELD(lbl_8056FE18, void **, 0x94), u64 *, 0x60) & arg0) != 0;
     }
     return 0;
+}
+
+f32 fn_80092C14(s32 arg0) {
+    f32 fn_8037F7C4(void *, s32);
+    extern void *lbl_8056FE18;
+    extern const f32 lbl_80571A50;
+    extern const f32 lbl_80571A70;
+    extern const f32 lbl_80571A74;
+    f32 v;
+    s32 neg;
+
+    if (lbl_8056FE18 == NULL) {
+        return lbl_80571A50;
+    }
+    v = fn_8037F7C4(M2C_FIELD(lbl_8056FE18, void **, 0x94), arg0);
+    neg = v < lbl_80571A50;
+    if (neg) {
+        v = -v;
+    }
+    if (v > lbl_80571A74) {
+        v = lbl_80571A74;
+    }
+    if (v < lbl_80571A70) {
+        v = lbl_80571A70;
+    }
+    v = (v - lbl_80571A70) / (lbl_80571A74 - lbl_80571A70);
+    if (neg) {
+        v = -v;
+    }
+    return v;
 }
 
 void fn_80092CDC(f32 *arg0, f32 *arg1, s32 arg2) {
