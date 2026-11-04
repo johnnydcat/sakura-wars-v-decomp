@@ -52,6 +52,30 @@ void fn_802061D0(void *arg0) {
     }
 }
 
+#pragma dont_inline on
+void fn_802063A0(void *arg0) {
+    void *fn_80095D1C(M2C_UNK);
+    M2C_UNK fn_8007FFAC(void *, s32, s32);
+    void *mgr;
+    void *q;
+    s32 id;
+
+    mgr = fn_80095D1C(0x105);
+    id = M2C_FIELD(arg0, s32 *, 0x10C);
+    if (id == 0) {
+        q = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xB0), void **, 0x38), void **, 0xB0);
+        if (q != NULL) {
+            id = M2C_FIELD(q, u16 *, 8);
+        } else {
+            id = 0;
+        }
+    }
+    if (id != -2) {
+        fn_8007FFAC(mgr, id, -1);
+    }
+}
+#pragma dont_inline off
+
 void fn_8020640C(void *arg0) {
     M2C_UNK fn_80011CA0(s32);
     s32 temp_r0;
