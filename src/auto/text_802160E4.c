@@ -45,7 +45,34 @@ typedef struct HookState {
     /* 0x08 */ volatile s32 state;
     /* 0x0C */ s32 unkC;
     /* 0x10 */ HookCallback callbacks[2];
+    /* 0x020 */ u8 pad20[0x108];
+    /* 0x128 */ struct {
+        s32 (*fn)(s32);
+        s32 arg;
+        s32 unk8;
+    } slots[3][6];
+    /* 0x200 */ u8 pad200[0x1A8];
+    /* 0x3A8 */ s32 running[8];
+    /* 0x3C8 */ s32 counts[8];
 } HookState;
+
+extern HookState lbl_80460E38;
+
+static inline s32 RunCallbacks(s32 type) {
+    s32 i;
+    s32 result;
+
+    result = 0;
+    for (i = 0; i < 6; i++) {
+        if (lbl_80460E38.slots[type][i].fn != NULL) {
+            lbl_80460E38.running[type] = 1;
+            result |= lbl_80460E38.slots[type][i].fn(lbl_80460E38.slots[type][i].arg);
+            lbl_80460E38.running[type] = 0;
+        }
+    }
+    lbl_80460E38.counts[type]++;
+    return result;
+}
 
 typedef struct SavedInfo {
     u32 words[9];
