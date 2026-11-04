@@ -8396,7 +8396,7 @@ void fn_801B2E58(void *arg0) {
     M2C_FIELD(arg0, void **, 0x1EC) = NULL;
 }
 
-void *fn_801B2EB4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+EmbeddedAt14 *fn_801B2EB4(EmbeddedAt14 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8019A248(s32, s32);
     void fn_8001A024(void *, f32);
     M2C_UNK fn_8039E28C(s32);
@@ -8405,9 +8405,14 @@ void *fn_801B2EB4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const f32 lbl_80573690;
     extern const f32 lbl_80573694;
     extern const f32 lbl_80573698;
+    s32 base;
 
-    fn_8019A248((s32) arg0, arg1 != NULL ? (s32) arg1 + 0x34 : (s32) arg1);
-    fn_8001A024((u8 *) arg0 + 0x14, lbl_80573690);
+    base = (s32) arg1;
+    if (arg1 != NULL) {
+        base = (s32) arg1 + 0x34;
+    }
+    fn_8019A248((s32) arg0, base);
+    fn_8001A024(&arg0->sub, lbl_80573690);
     M2C_FIELD(arg0, void **, 0) = lbl_80406AA8;
     M2C_FIELD(arg0, void **, 0x18) = lbl_80406AA8 + 0x14;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
@@ -8424,7 +8429,7 @@ void *fn_801B2EB4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x110) = 0x1B58;
     M2C_FIELD(arg0, s32 *, 0x144) = 0;
     fn_8039E28C((s32) arg0 + 0x114);
-    fn_8001AC78((u8 *) arg0 + 0x14, arg2, arg3, 0, 0, 0);
+    fn_8001AC78(&arg0->sub, arg2, arg3, 0, 0, 0);
     return arg0;
 }
 
