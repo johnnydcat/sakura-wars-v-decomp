@@ -1236,6 +1236,33 @@ void fn_80307220(void) {
     }
 }
 
+s32 fn_803087A0(void) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 fn_803086D0(s32);
+    extern s32 lbl_805704AC;
+    extern s32 lbl_805704A8;
+    extern s32 lbl_80570530;
+    extern u8 lbl_804E5D20[];
+    s32 level;
+    s32 result;
+
+    level = OSDisableInterrupts();
+    if (lbl_805704AC != 0) {
+        result = -1;
+    } else if (lbl_805704A8 != 0) {
+        result = 8;
+    } else if (lbl_80570530 == 0) {
+        result = 0;
+    } else if ((u8 *) lbl_80570530 == lbl_804E5D20) {
+        result = 0;
+    } else {
+        result = fn_803086D0(lbl_80570530);
+    }
+    OSRestoreInterrupts(level);
+    return result;
+}
+
 s32 fn_80308840(s32 arg0) {
     extern s32 lbl_8056F75C;
     s32 temp_r3;
