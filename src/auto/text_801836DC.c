@@ -1440,6 +1440,18 @@ void fn_8019A240(s32 arg0) {
 }
 
 #pragma cplusplus on
+extern "C" UpdateObj *fn_8019A3A0(void *, UpdateObj *);
+extern UpdateObj *lbl_8056FF60;
+extern "C" void fn_8019A3D0(void *arg0, s32 arg1) {
+    UpdateObj *obj;
+
+    for (obj = lbl_8056FF60; obj != NULL; obj = fn_8019A3A0(arg0, obj)) {
+        obj->v02(arg1);
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8019A814(void *);
 extern "C" M2C_UNK fn_8019AA40(void *, s32);
 extern "C" void fn_8019A5D8(void *arg0) {
