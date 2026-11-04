@@ -1170,6 +1170,34 @@ void *fn_80168EF4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80168F60(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_8016A260(s32, void *, void *);
+    M2C_UNK fn_803AD26C(void *);
+    M2C_UNK fn_803AD27C(void *, s32);
+    s32 fn_803AD31C(void *, s32);
+    extern char lbl_803C0C78[];
+    u8 sp10[8];
+    u8 sp8[8];
+
+    fn_803AD26C(sp10);
+    fn_803AD26C(sp8);
+    fn_803AD27C(sp10, arg1);
+    if (fn_803AD31C(sp10, arg1) != 0) {
+        if (arg2 == 0) {
+            if (fn_8016A260(arg0, sp10, NULL) != 0) {
+                return 1;
+            }
+        } else {
+            fn_803AD27C(sp8, arg2);
+            if (fn_803AD31C(sp8, arg2) != 0 && fn_8016A260(arg0, sp10, sp8) != 0) {
+                return 1;
+            }
+        }
+    }
+    fn_8000ED4C(lbl_803C0C78);
+    return 0;
+}
+
 s32 fn_80169180(s32 arg0, s32 arg1) {
     s32 fn_801A21C8(s32);
     s32 temp_r3;
