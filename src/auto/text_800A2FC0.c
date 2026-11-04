@@ -55,6 +55,10 @@ typedef struct Obj638 {
     u8 unk638[8];
 } Obj638;
 
+typedef struct Id12 {
+    u16 unk0[6];
+} Id12;
+
 typedef struct Pair {
     s32 unk0;
     s32 unk4;
