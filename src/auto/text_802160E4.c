@@ -9612,6 +9612,30 @@ void fn_8027FDE8(void *arg0, s32 *arg1, s32 *arg2) {
     *arg2 = lbl_803D1EE0[index];
 }
 
+s32 fn_8027FE28(void *arg0, s32 *arg1) {
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    s32 fn_80272D98();
+    extern const s32 lbl_803D1EE0[];
+    s32 value;
+
+    *arg1 = -1;
+    if (fn_80272D98() != 0) {
+        return fn_80272BE8(0, 0xFF00011B);
+    }
+    value = M2C_FIELD(arg0, s32 *, 0x930);
+    if (value == 0) {
+        return 0;
+    }
+    *arg1 = lbl_803D1EE0[value];
+    if (M2C_FIELD(arg0, s32 *, 0x88) != 0) {
+        value = M2C_FIELD(arg0, s32 *, 0xF4);
+        if (value != -1) {
+            *arg1 = value;
+        }
+    }
+    return 0;
+}
+
 void fn_802802EC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1048) = arg1;
     M2C_FIELD(arg0, s32 *, 0x104C) = arg2;
