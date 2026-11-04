@@ -1124,16 +1124,24 @@ f32 fn_8039227C(f32 farg0) {
 }
 
 void fn_80392618(void *arg0, const void *arg1) {
-    if (arg0 == NULL) {
-        return;
+    f32 a;
+    f32 b;
+    f32 c;
+    f32 d;
+
+    if (arg0 != NULL) {
+        if (arg1 == NULL) {
+            return;
+        }
+        a = M2C_FIELD(arg1, f32 *, 0);
+        b = M2C_FIELD(arg1, f32 *, 4);
+        c = M2C_FIELD(arg1, f32 *, 8);
+        d = M2C_FIELD(arg1, f32 *, 0xC);
+        M2C_FIELD(arg0, f32 *, 0x100) = a;
+        M2C_FIELD(arg0, f32 *, 0x104) = b;
+        M2C_FIELD(arg0, f32 *, 0x108) = c;
+        M2C_FIELD(arg0, f32 *, 0x10C) = d;
     }
-    if (arg1 == NULL) {
-        return;
-    }
-    M2C_FIELD(arg0, f32 *, 0x100) = M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x104) = M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x108) = M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x10C) = M2C_FIELD(arg1, f32 *, 0xC);
 }
 
 void fn_80392650(void *arg0) {
@@ -4111,6 +4119,7 @@ u8 fn_803A326C(void *arg0) {
     return var_r4;
 }
 
+#pragma auto_inline off
 u8 fn_803A3290(void *arg0) {
     u8 var_r4;
 
