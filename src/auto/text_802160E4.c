@@ -1819,9 +1819,10 @@ u32 fn_802253A4(u32 arg0) {
     }
     if (arg0 < 0x03000000) {
         return (arg0 & 0x3FFFFFFF) | 0x80000000;
-    }
-    if (arg0 >= 0x10000000 && arg0 < 0x1C000000) {
-        return (arg0 & 0x3FFFFFFF) | 0x90000000;
+    } else if (arg0 >= 0x10000000) {
+        if (arg0 < 0x1C000000) {
+            return (arg0 & 0x3FFFFFFF) | 0x90000000;
+        }
     }
     return arg0;
 }
@@ -9209,6 +9210,33 @@ void fn_80257B24(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
 
+#pragma push
+#pragma auto_inline off
+s32 fn_80257BE8(void *arg0, s32 arg1) {
+    extern void *lbl_80471E10[];
+    void (*temp_r12)(s32);
+
+    if (arg0 == NULL) {
+        lbl_80471E10[2] = (void *) arg1;
+        if (arg1 != 0) {
+            temp_r12 = (void (*)(s32)) lbl_80471E10[0];
+            if (temp_r12 != NULL) {
+                temp_r12((s32) lbl_80471E10[1]);
+            }
+        }
+    } else {
+        M2C_FIELD(arg0, s32 *, 0xBE4) = arg1;
+        if (arg1 != 0) {
+            temp_r12 = M2C_FIELD(arg0, void (**)(s32), 0xBDC);
+            if (temp_r12 != NULL) {
+                temp_r12(M2C_FIELD(arg0, s32 *, 0xBE0));
+            }
+        }
+    }
+    return arg1;
+}
+#pragma pop
+
 void fn_80257C70(void) {
 
 }
@@ -10188,18 +10216,22 @@ M2C_UNK fn_80270D38(s32 arg0, s32 arg1, s32 arg2) {
     u8 sp8[8];
     u8 *base;
     s32 count;
+    s32 tail;
 
     base = (u8 *) arg0 + 0xD98;
     fn_80272DCC(sp8);
     count = M2C_FIELD(base, s32 *, 0x1F8);
-    if (count - M2C_FIELD(base, s32 *, 0x1FC) >= 0x20) {
+    tail = M2C_FIELD(base, s32 *, 0x1FC);
+    if (count - tail >= 0x20) {
         arg2 = 0;
     } else {
         M2C_FIELD(base, s32 *, 0x1EC) = arg2;
         arg2 = 1;
         ((s32 *) (base + 0x200))[count % 32] = arg1;
-        M2C_FIELD(base, s32 *, 0x1F8) = M2C_FIELD(base, s32 *, 0x1F8) + 1;
-        M2C_FIELD(base, s32 *, 0x1F0) = M2C_FIELD(base, s32 *, 0x1F0) + arg1;
+        count = M2C_FIELD(base, s32 *, 0x1F8);
+        count += 1;
+        M2C_FIELD(base, s32 *, 0x1F8) = count;
+        M2C_FIELD(base, s32 *, 0x1F0) += arg1;
     }
     fn_80272DD0(sp8);
     return arg2;
