@@ -96,13 +96,6 @@ typedef struct NandState {
     } bufs[2];
 } NandState;
 
-typedef struct NandWork {
-    u8 file[0x8C];
-    u8 block[0xD4];
-    u8 buf0[0x80];
-    u8 buf1[0x80];
-} NandWork;
-
 typedef struct ConnEntry {
     u8 state;
     u8 pad_01[0x17];
