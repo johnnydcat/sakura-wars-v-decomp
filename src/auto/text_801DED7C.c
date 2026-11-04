@@ -22,3 +22,18 @@ static Vec3 lbl_804083E0 = { 1, 1, 1 };
 static inline u32 swap32(u32 value) {
     return __lwbrx(&value, 0);
 }
+
+#pragma use_lmw_stmw on
+void fn_801DED7C(void) {
+    *(u32 *) (lbl_80408070 + 0x9C) = swap32('SLPL');
+    *(u32 *) (lbl_80408070 + 0xB8) = swap32('SLPR');
+    *(u32 *) (lbl_80408070 + 0xD4) = swap32('SLPL');
+    *(u32 *) (lbl_80408070 + 0xF0) = swap32('SLPR');
+    *(u32 *) (lbl_80408070 + 0x160) = swap32('SLPL');
+    *(u32 *) (lbl_80408070 + 0x17C) = swap32('SLPR');
+    lbl_80408288[0].pos = lbl_804083C8;
+    lbl_80408288[1].pos = lbl_804083D4;
+    lbl_80408288[2].pos = lbl_804083E0;
+    lbl_80408288[3].pos = lbl_803C9750;
+}
+#pragma use_lmw_stmw reset
