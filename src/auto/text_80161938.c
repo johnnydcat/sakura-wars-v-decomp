@@ -196,6 +196,16 @@ void *fn_80164720(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80164EF0(void *arg0) {
+    extern void *lbl_8056FFC8;
+    extern f32 lbl_80573158;
+    u32 masked;
+
+    M2C_FIELD(arg0, s32 *, 0xF0) &= ~0x2000;
+    masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
+    M2C_FIELD(arg0, f32 *, 0x11C) = masked == 0x0ED00000 ? lbl_80573158 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+}
+
 void fn_80165224(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1CC) = 0;
     M2C_FIELD(arg0, s32 *, 0x1D0) = 0;
