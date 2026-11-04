@@ -1534,6 +1534,24 @@ void fn_80310530(void) {
     fn_8033C110();
 }
 
+s32 fn_803105D0(s32 arg0, s32 arg1) {
+    s32 IOS_IoctlAsync(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, void *);
+    void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
+    extern s32 __fsFd_8056F7A8;
+    extern M2C_UNK _isfsFuncCb[];
+    extern s32 hId_805705BC;
+    void *temp_r3;
+
+    temp_r3 = iosAllocAligned(hId_805705BC, 0x140, 0x20);
+    if (__fsFd_8056F7A8 < 0) {
+        return -0x65;
+    }
+    M2C_FIELD(temp_r3, s32 *, 0x100) = arg0;
+    M2C_FIELD(temp_r3, s32 *, 0x104) = arg1;
+    M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
+    return IOS_IoctlAsync(__fsFd_8056F7A8, 0xD, 0, 0, 0, 0, _isfsFuncCb, temp_r3);
+}
+
 u8 fn_80312050(void) {
     extern u8 lbl_805705E9;
     return lbl_805705E9;
