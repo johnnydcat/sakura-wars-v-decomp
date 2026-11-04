@@ -3975,6 +3975,47 @@ void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
     M2C_FIELD(arg0, f32 *, 0xC) = c;
 }
 
+void fn_8039F828(f32 *m, f32 *q) {
+    extern f32 lbl_80575BC8;
+    extern f32 lbl_80575BCC;
+    extern f32 lbl_80575BD0;
+    f32 x = q[0];
+    f32 y = q[1];
+    f32 z = q[2];
+    f32 x2 = lbl_80575BD0 * x;
+    f32 y2 = lbl_80575BD0 * y;
+    f32 z2 = lbl_80575BD0 * z;
+    f32 w2 = lbl_80575BD0 * q[3];
+    f32 yy = y2 * y;
+    f32 xx = x2 * x;
+    f32 zz = z2 * z;
+    f32 xy;
+    f32 wz;
+    f32 yz;
+    f32 wx;
+    f32 xz;
+    f32 wy;
+
+    m[3] = lbl_80575BCC;
+    m[7] = lbl_80575BCC;
+    m[11] = lbl_80575BCC;
+    m[0] = lbl_80575BC8 - yy - zz;
+    m[5] = lbl_80575BC8 - zz - xx;
+    m[10] = lbl_80575BC8 - xx - yy;
+    xy = x2 * y;
+    wz = w2 * z;
+    m[4] = xy + wz;
+    m[1] = xy - wz;
+    yz = y2 * z;
+    wx = w2 * x;
+    m[6] = yz - wx;
+    m[9] = yz + wx;
+    xz = z2 * x;
+    wy = w2 * y;
+    m[2] = xz + wy;
+    m[8] = xz - wy;
+}
+
 void fn_8039FAA4(f32 *out, void *m) {
     typedef struct {
         s32 v[4];
@@ -4686,6 +4727,8 @@ void *fn_803A1BFC(void *arg0) {
     return arg0;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_803A1C64(s32 *arg0, u8 *arg1) {
     void fn_8039AFEC(u8 *, s32);
     s32 fn_8039B1D0(s32 *);
@@ -4703,7 +4746,7 @@ s32 fn_803A1C64(s32 *arg0, u8 *arg1) {
     }
     return 1;
 }
-
+#pragma pop
 void fn_803A1CF4(s32 *arg0) {
     M2C_UNK fn_803AAF30(s32);
     fn_803AAF30(*arg0);
