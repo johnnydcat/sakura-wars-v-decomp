@@ -1251,9 +1251,8 @@ void __DVDClearWaitingQueue(void) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        DVDQueue *q = &WaitingQueue_804E5EB0[i];
-        q->next = q;
-        q->prev = q;
+        WaitingQueue_804E5EB0[i].next = &WaitingQueue_804E5EB0[i];
+        WaitingQueue_804E5EB0[i].prev = &WaitingQueue_804E5EB0[i];
     }
 }
 
