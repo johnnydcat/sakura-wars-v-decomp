@@ -787,7 +787,7 @@ extern "C" s32 fn_8018667C(void *arg0, s32 arg1) {
     return temp_r6[temp_r4];
 }
 
-s32 fn_801866F0(void *arg0, s32 arg1) {
+extern "C" s32 fn_801866F0(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     s32 *temp_r6;
     void *temp_r5;
@@ -6553,12 +6553,13 @@ void fn_801BAF70(s32 arg0) {
     fn_801BADA4(arg0 - 0x34);
 }
 
-f32 fn_801BC04C(void *arg0) {
+f32 fn_801BC04C(const void *arg0) {
     s32 fn_801CC084(s32);
     extern void *lbl_8056FFBC;
     extern const f32 lbl_8057377C;
     s32 flags;
     s32 check;
+    f32 scale;
 
     flags = M2C_FIELD(arg0, s32 *, 0xB4);
     if (flags & 2) {
@@ -6569,9 +6570,11 @@ f32 fn_801BC04C(void *arg0) {
     }
     check = fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) == 6;
     if (check) {
-        return M2C_FIELD(lbl_8056FFBC, f32 *, 0x5C) * M2C_FIELD(lbl_8056FFBC, f32 *, 0x40);
+        scale = M2C_FIELD(lbl_8056FFBC, f32 *, 0x40);
+        return M2C_FIELD(lbl_8056FFBC, f32 *, 0x5C) * scale;
     }
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), f32 *, 0xC) * M2C_FIELD(lbl_8056FFBC, f32 *, 0x40);
+    scale = M2C_FIELD(lbl_8056FFBC, f32 *, 0x40);
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), f32 *, 0xC) * scale;
 }
 
 void fn_801BC388(void *arg0, s32 arg1) {
