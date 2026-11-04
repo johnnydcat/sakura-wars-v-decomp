@@ -3373,20 +3373,12 @@ void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2) {
 void fn_8024B788(s32 arg0) {
     M2C_UNK fn_8024B7D4();
     M2C_UNK fn_8024B954(void *, void *, void *);
-    extern struct {
-        u8 a[0x400];
-        u8 b[0x400];
-        u8 c[0x400];
-        u8 pad[0x48];
-        s32 d;
-        s32 e;
-        s32 f;
-    } lbl_8046D908;
+    extern u8 lbl_8046D908[3][0x400];
 
-    lbl_8046D908.d = arg0;
-    lbl_8046D908.e = arg0 + 0x1000;
-    lbl_8046D908.f = arg0 + 0x2000;
-    fn_8024B954(lbl_8046D908.a, lbl_8046D908.b, lbl_8046D908.c);
+    *(s32 *) (lbl_8046D908[3] + 0x48) = arg0;
+    *(s32 *) (lbl_8046D908[3] + 0x4C) = arg0 + 0x1000;
+    *(s32 *) (lbl_8046D908[3] + 0x50) = arg0 + 0x2000;
+    fn_8024B954(lbl_8046D908[0], lbl_8046D908[1], lbl_8046D908[2]);
     fn_8024B7D4();
 }
 
