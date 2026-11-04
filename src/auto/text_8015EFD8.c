@@ -125,8 +125,6 @@ s32 fn_8015FE88(void *arg0) {
     return 0;
 }
 
-#pragma cplusplus reset
-
 void fn_801610A8(void *arg0) {
     extern void *lbl_8056FFBC;
     s32 var_r3;
