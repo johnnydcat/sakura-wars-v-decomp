@@ -102,13 +102,10 @@ void *fn_80077424(void *arg0, s32 arg1) {
     return arg0;
 }
 
-static inline void fn_8007747C_setFlag(void *arg0, s32 on) {
-    if (on != 0) {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x8000);
-    } else {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF);
-    }
-}
+typedef struct ObjFlags {
+    u32 unk0;
+    u32 flags;
+} ObjFlags;
 
 #pragma use_lmw_stmw on
 void *fn_8007747C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -126,12 +123,8 @@ void *fn_8007747C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     M2C_FIELD(arg0, s32 *, 0x40) = arg4;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    if (arg5 != 0) {
-        ((u32 *) arg0)[1] |= 0x8000;
-    } else {
-        ((u32 *) arg0)[1] &= ~0x8000;
-    }
-    ((u32 *) arg0)[1] |= 0x80000000;
+    fn_8007747C_setFlag(arg0, arg5);
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x80000000);
     return arg0;
 }
 #pragma use_lmw_stmw reset
