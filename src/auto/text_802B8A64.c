@@ -1202,6 +1202,20 @@ void fn_803030B0(s32 arg0, ...) {
 
 }
 
+void __DVDFSInit(void) {
+    extern void *BootInfo_80570494;
+    extern FSTEntry *FstStart_80570490;
+    extern u32 MaxEntryNum_80570488;
+    extern char *FstStringStart_8057048C;
+
+    BootInfo_80570494 = (void *) 0x80000000;
+    FstStart_80570490 = M2C_FIELD(BootInfo_80570494, FSTEntry **, 0x38);
+    if (FstStart_80570490 != NULL) {
+        MaxEntryNum_80570488 = FstStart_80570490[0].length;
+        FstStringStart_8057048C = (char *) &FstStart_80570490[MaxEntryNum_80570488];
+    }
+}
+
 s32 fn_80303CE0(s32 arg0, void *arg1) {
     extern FSTEntry *FstStart_80570490;
     extern u32 MaxEntryNum_80570488;
