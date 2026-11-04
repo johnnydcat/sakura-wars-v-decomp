@@ -326,6 +326,22 @@ s32 fn_801F0350(void *arg0) {
     return 1;
 }
 
+void fn_801F03B8(void *arg0) {
+    s32 fn_8001787C(s32);
+    s32 fn_800AEEC0(s32, void *, void *, s32, s32, s32, s32);
+    extern u8 lbl_803C6EC8[];
+    extern s32 lbl_8056F560;
+    s32 var_r3;
+
+    if (M2C_FIELD(arg0, s32 *, 0x38) == 0) {
+        var_r3 = fn_8001787C(0x168);
+        if (var_r3 != 0) {
+            var_r3 = fn_800AEEC0(var_r3, arg0, lbl_803C6EC8, lbl_8056F560, 0, 0, 0);
+        }
+        M2C_FIELD(arg0, s32 *, 0x38) = var_r3;
+    }
+}
+
 void *fn_801F0678(void *arg0) {
     void *temp_r3;
 
