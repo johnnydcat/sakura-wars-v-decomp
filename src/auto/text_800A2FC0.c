@@ -1872,8 +1872,10 @@ s32 fn_800D63D8(void) {
 }
 
 s32 fn_800D63E4(s32 arg0) {
+    struct Elem { u8 pad[0x11CC]; };
+    struct Owner { u8 pad[0xD3C4]; struct Elem e[1]; };
     s32 fn_800D63D8(void);
-    return fn_800D63D8() + arg0 * 0x11CC + 0xD3C4;
+    return (s32) &((struct Owner *) fn_800D63D8())->e[arg0];
 }
 
 #pragma pop
