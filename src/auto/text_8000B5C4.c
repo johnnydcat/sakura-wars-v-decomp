@@ -1584,8 +1584,12 @@ M2C_UNK *fn_80010D10(void) {
 #pragma cplusplus on
 extern "C" s32 lbl_8056FCA8;
 extern "C" void fn_80010DE8(void) {
-    delete (DelObj10 *) lbl_8056FCA8;
-    lbl_8056FCA8 = 0;
+    DelObj10 *p = (DelObj10 *) lbl_8056FCA8;
+
+    if (p != NULL) {
+        p->~DelObj10();
+        lbl_8056FCA8 = 0;
+    }
 }
 #pragma cplusplus reset
 
