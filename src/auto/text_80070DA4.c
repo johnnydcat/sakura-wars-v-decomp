@@ -18,6 +18,7 @@ void *fn_80070DF8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline on
 void fn_80070E64(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
@@ -27,6 +28,7 @@ void fn_80070E64(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA8) = 0;
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
 }
+#pragma dont_inline off
 
 void fn_80070F78(void *arg0, void *arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
