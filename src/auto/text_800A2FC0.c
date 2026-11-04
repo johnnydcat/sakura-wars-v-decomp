@@ -2795,6 +2795,16 @@ s32 fn_800BF544(void *arg0) {
     return 0;
 }
 
+M2C_UNK fn_800BF56C(void *arg0) {
+    s32 temp_r4 = M2C_FIELD(arg0, s32 *, 0x64);
+
+    if ((u32) (temp_r4 - 3) <= 1U) {
+        M2C_FIELD(arg0, s32 *, 0x64) = 5;
+    } else if (temp_r4 == 1) {
+        M2C_FIELD(arg0, s32 *, 0x64) = 2;
+    }
+}
+
 void fn_800BF59C(void) {
 
 }
@@ -3164,11 +3174,11 @@ s32 fn_800C2CF0(void *arg0, s32 arg1) {
 void fn_800C2D44(void *arg0, s32 arg1) {
     extern u8 lbl_803ECA50[];
 
-    M2C_FIELD(arg0, s32 *, 0) = 0x52544241;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ECA50;
+    M2C_FIELD(arg0, s32 *, 0) = 0x52544241;
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
 }
 
@@ -3797,7 +3807,7 @@ extern "C" void fn_800D3BC8(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_800D3D50(s32 arg0, u32 arg1, s32 arg2) {
-    M2C_FIELD(arg0 + M2C_FIELD(arg0, s32 *, 0x58) * 0x20 + arg1 * 4, VMotion **, 0x90)->v06(-1);
+    M2C_FIELD((s32 *) (arg0 + M2C_FIELD(arg0, s32 *, 0x58) * 0x20) + arg1, VMotion **, 0x90)->v06(-1);
 }
 
 #pragma cplusplus on
