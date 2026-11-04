@@ -4314,6 +4314,30 @@ void fn_8024EC90(void *arg0) {
     }
 }
 
+s32 fn_8024ECB0(void *arg0) {
+    s32 fn_80280D10(s32, s32, s32, s32);
+    s32 temp_r0;
+    s32 temp_r5;
+    s32 temp_r3;
+    s32 var_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp_r0 == 2 || temp_r0 == 6 || temp_r0 == 8 || temp_r0 == 0xA) {
+        var_r0 = 1;
+    } else {
+        var_r0 = 0;
+    }
+    if (var_r0 == 1) {
+        return 0;
+    }
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x4C0);
+    if (temp_r5 == 0) {
+        return 0;
+    }
+    temp_r3 = fn_80280D10(M2C_FIELD(arg0, s32 *, 0x58), 2, temp_r5, 0);
+    return (-temp_r3 | temp_r3) >> 0x1F;
+}
+
 void fn_8024ED3C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4D8) = 0;
     M2C_FIELD(arg0, s32 *, 0x4DC) = 0;
