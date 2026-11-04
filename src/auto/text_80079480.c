@@ -1,6 +1,15 @@
 /* Functions from 0x80079480 to 0x8007BD18, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct DelObj : ObjBase {
+    virtual ~DelObj();
+};
+#pragma cplusplus reset
+
 #pragma dont_inline on
 void fn_80079690(void *arg0) {
     extern const f32 lbl_805718EC;
