@@ -476,25 +476,24 @@ void fn_80369D4C(const u32 *arg0, s32 arg1, u32 arg2) {
         arg0++;
     }
 }
-#pragma use_lmw_stmw reset
-#pragma dont_inline reset
-void fn_80369DF8(void *arg0, u32 arg1) {
+#pragma dont_inline on
+void fn_80369DF8(const u32 *arg0, u32 arg1) {
     M2C_UNK fn_8039BB28(s32, s32);
     s32 var_r31;
     u32 var_r30;
 
-    var_r30 = M2C_FIELD(arg0, u32 *, 0) & arg1;
+    var_r30 = arg0[0] & arg1;
     fn_80369670();
-    if (M2C_FIELD(arg0, s32 *, 4) != 0 && (var_r30 & 1)) {
+    if (arg0[1] != 0 && (var_r30 & 1)) {
         fn_8039BB28(2, 1);
     }
     var_r30 >>= 2;
     for (var_r31 = 0; var_r31 < 8; var_r31++) {
-        if (M2C_FIELD(arg0, s32 *, 0xC) != 0 && (var_r30 & 1)) {
-            fn_8039BB28(M2C_FIELD(arg0, s32 *, 0x2C), 1);
+        if (arg0[3] != 0 && (var_r30 & 1)) {
+            fn_8039BB28(arg0[11], 1);
         }
         var_r30 >>= 1;
-        arg0 = (u8 *)arg0 + 4;
+        arg0++;
     }
 }
 #pragma dont_inline reset
