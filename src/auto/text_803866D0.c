@@ -3857,6 +3857,21 @@ void fn_8039EA48(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_8039E820(arg0, arg2);
 }
 
+void fn_8039EAA8(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    extern const f32 lbl_80575B90;
+    extern const f32 lbl_80575B94;
+    s32 a;
+    s32 b;
+    s32 c;
+
+    a = (s32) (lbl_80575B90 * (arg1 / lbl_80575B94));
+    b = (s32) (lbl_80575B90 * (arg2 / lbl_80575B94));
+    c = (s32) (lbl_80575B90 * (arg3 / lbl_80575B94));
+    fn_8039E908(arg0, c);
+    fn_8039E894(arg0, b);
+    fn_8039E820(arg0, a);
+}
+
 void fn_8039EB40(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0);
     M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(arg1, f32 *, 4);
