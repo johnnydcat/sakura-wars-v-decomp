@@ -7046,15 +7046,15 @@ void fn_8024909C(void) {
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     s32 *base = (s32 *) lbl_80462198;
-    s32 *sub;
     s32 old;
+    s32 *sub;
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = base + 4;
-        old = sub[6];
-        base[0x11] = 1;
-        fn_803546C0((s32) (base + 0xE6), base[4]);
+        sub = &base[4];
+        old = *(sub + 6);
+        *(base + 0x11) = 1;
+        fn_803546C0((s32) (base + 0xE6), *sub);
         i = 0;
         do {
             fn_803540A0(base + 0xE6);
@@ -12492,7 +12492,7 @@ s32 fn_80282BD4(void *arg0, s32 arg1, s32 *arg2) {
 
 s32 fn_80282BF8(void *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80283854(void *, s32, s32 *);
-    s32 fn_8028591C(void *, s32, s32 *);
+    s32 fn_8028591C();
     s32 state;
 
     state = M2C_FIELD(arg0, s32 *, 0x10);
