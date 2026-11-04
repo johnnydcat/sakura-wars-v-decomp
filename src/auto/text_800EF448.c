@@ -14635,7 +14635,9 @@ extern "C" void fn_80147880(void *arg0) {
     node = M2C_FIELD(arg0, ListTask **, 0x2C);
     while (node != NULL) {
         next = M2C_FIELD(node, ListTask **, 0x28);
-        delete node;
+        if (node != NULL) {
+            delete node;
+        }
         node = next;
     }
     M2C_FIELD(arg0, void **, 0x2C) = NULL;
