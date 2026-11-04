@@ -874,6 +874,51 @@ void fn_80369E98(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
 
+void fn_80369F88(u8 *arg0) {
+    s32 a = 4;
+    s32 b = 7;
+    s32 max = 6;
+    s32 i;
+    void *obj;
+    s32 type;
+
+    for (i = 0; i < 4; i++) {
+        obj = M2C_FIELD(arg0, void **, 0xC);
+        if (obj != NULL) {
+            type = M2C_FIELD(obj, s32 *, 0x94);
+            if (type >= 3 && type <= 6) {
+                M2C_FIELD(arg0, s32 *, 0x2C) = b;
+                b++;
+            } else if (type == 2) {
+                if (a <= max) {
+                    M2C_FIELD(arg0, s32 *, 0x2C) = a;
+                    a++;
+                } else {
+                    M2C_FIELD(arg0, s32 *, 0x2C) = b;
+                    b++;
+                }
+            }
+        }
+        obj = M2C_FIELD(arg0, void **, 0x10);
+        if (obj != NULL) {
+            type = M2C_FIELD(obj, s32 *, 0x94);
+            if (type >= 3 && type <= 6) {
+                M2C_FIELD(arg0, s32 *, 0x30) = b;
+                b++;
+            } else if (type == 2) {
+                if (a <= max) {
+                    M2C_FIELD(arg0, s32 *, 0x30) = a;
+                    a++;
+                } else {
+                    M2C_FIELD(arg0, s32 *, 0x30) = b;
+                    b++;
+                }
+            }
+        }
+        arg0 += 8;
+    }
+}
+
 void *fn_8036A04C(void *arg0, s32 arg1) {
     M2C_UNK fn_8035F2E4(void *, s32);
     void fn_8036A170(void *);
@@ -2026,6 +2071,32 @@ s32 fn_8036C840(void *arg0) {
         count++;
     }
     return count;
+}
+
+void *fn_8036C9D0(void *arg0, void *arg1) {
+    M2C_UNK fn_8035F2E4(void *, s32);
+    M2C_UNK fn_8036A57C(s32, s32);
+    extern u8 lbl_80439270[];
+    void *temp_r6;
+
+    fn_8035F2E4(arg0, 0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439270;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4C415048;
+    M2C_FIELD(arg0, void **, 0x3C) = NULL;
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+        return arg0;
+    }
+    temp_r6 = M2C_FIELD(arg1, void **, 0x3C);
+    if (temp_r6 == NULL) {
+        fn_8036A57C(3, 0x3D);
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        return arg0;
+    }
+    M2C_FIELD(arg0, void **, 0x3C) = temp_r6;
+    M2C_FIELD(temp_r6, s32 *, 0x20) += 1;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 1;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    return arg0;
 }
 
 #pragma cplusplus on
