@@ -10169,7 +10169,21 @@ s32 fn_8027E3D0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x54);
 }
 
+void fn_8027E608(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_80280CF4(s32, s32);
+    s32 var_r0;
 
+    if (arg1 == 6 && arg2 == 1 && fn_80280CF4(arg0, 3) == 0) {
+        var_r0 = 0;
+    } else if (arg1 == 5 && arg2 == 1 && fn_80280CF4(arg0, 2) == 0) {
+        var_r0 = 0;
+    } else {
+        var_r0 = 1;
+    }
+    if (var_r0 != 0) {
+        M2C_FIELD(arg0 + arg1 * 4, s32 *, 0xA1C) = arg2;
+    }
+}
 
 s32 fn_8027E748(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xA1C);
