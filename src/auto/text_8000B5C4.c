@@ -3225,12 +3225,12 @@ M2C_UNK fn_800137A0(s32 arg0) {
 
     slot = M2C_FIELD(arg0, void ***, 0x6C);
     if (slot != NULL) {
-        DestroyObj(*slot);
+        CallObjV01(*slot);
         M2C_FIELD(arg0, void **, 0x6C) = NULL;
     }
     p = M2C_FIELD(arg0, void **, 0xB0);
     if (p != NULL) {
-        CallVTask13(p);
+        CallVTask11(p);
         M2C_FIELD(arg0, void **, 0xB0) = NULL;
     }
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
