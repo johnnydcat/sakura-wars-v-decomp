@@ -1851,6 +1851,32 @@ f32 fn_8036F618(void *arg0) {
     return temp_f1;
 }
 
+void *fn_8036F634(void *arg0, s32 arg1) {
+    M2C_UNK fn_8035F2E4(void *, s32);
+    s32 fn_8038F500(void *, s32);
+    M2C_UNK fn_8036A57C(s32, s32);
+    s32 state = 0;
+
+    fn_8035F2E4(arg0, arg1);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804392E0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x544D4D48;
+    M2C_FIELD(arg0, s32 *, 0x14C) = state;
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+        return arg0;
+    }
+    if (fn_8038F500((u8 *) arg0 + 0x3C, M2C_FIELD(arg0, s32 *, 0x20)) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x14C) = 1;
+    } else {
+        fn_8036A57C(3, 0x45);
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        return arg0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x14C);
+    M2C_FIELD(arg0, s32 *, 0x1C) = state;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    return arg0;
+}
+
 void *fn_8036F6F4(void *arg0, s32 arg1) {
     M2C_UNK fn_8038F78C(void *);
     M2C_UNK fn_8035F3D4(void *, s32);
