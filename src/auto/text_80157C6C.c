@@ -10,8 +10,10 @@ static inline BOOL isZeroScale(f64 value) {
 }
 
 static inline void setScale18C(void *arg0, f32 value) {
+    f64 scale = value;
+
     M2C_FIELD(arg0, f32 *, 0x18C) = value;
-    if (isZeroScale(value)) {
+    if (lbl_80573054 == (f32) scale) {
         M2C_FIELD(arg0, s32 *, 0x188) &= ~1;
     }
 }
