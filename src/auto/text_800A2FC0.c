@@ -1756,6 +1756,33 @@ void fn_800B9470(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 0x1610) = arg1;
 }
 
+void fn_800B94D8(void *arg0, void *arg1) {
+    typedef struct Node {
+        u8 pad[0x58];
+        struct Node *prev;
+        struct Node *next;
+    } Node;
+    Node *node = arg1;
+    Node *next;
+
+    if (M2C_FIELD(arg0, Node **, 0x1610) == node) {
+        next = node->next;
+        M2C_FIELD(arg0, Node **, 0x1610) = next;
+        if (next != NULL) {
+            next->prev = NULL;
+        }
+    } else {
+        if (node->prev != NULL) {
+            node->prev->next = node->next;
+        }
+        if (node->next != NULL) {
+            node->next->prev = node->prev;
+        }
+    }
+    node->next = NULL;
+    node->prev = NULL;
+}
+
 void fn_800B9538(void *arg0) {
     M2C_UNK fn_800BB8A8(void *);
     M2C_UNK fn_800BBCE0(void *);
