@@ -2504,6 +2504,21 @@ s32 fn_80372408(void) {
     return lbl_80570A30;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8036A57C(s32, s32);
+extern "C" s32 fn_803724A4(void) {
+    extern s32 lbl_80570A30;
+
+    if (lbl_80570A30 != 0) {
+        delete (DelObj10 *)lbl_80570A30;
+        lbl_80570A30 = 0;
+        return 1;
+    }
+    fn_8036A57C(3, 0x36);
+    return 0;
+}
+#pragma cplusplus reset
+
 void *fn_80372504(void *arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_80439370[];
 
