@@ -783,7 +783,6 @@ void fn_8015351C(void *arg0, void *arg1) {
     }
 }
 
-#pragma function_align 4
 s32 fn_80153568(void *arg0, s32 arg1) {
     u32 i;
     void *elem;
