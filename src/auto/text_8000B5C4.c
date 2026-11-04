@@ -12820,6 +12820,24 @@ void *fn_8006723C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80067BC4(void *arg0) {
+    s32 zero;
+    u8 *p;
+    u32 i;
+
+    zero = 0;
+    p = (u8 *) arg0 + 8;
+    for (i = 2; i < 0x13; i++) {
+        if (M2C_FIELD(p, VTask **, 0xF4) != NULL) {
+            M2C_FIELD(p, VTask **, 0xF4)->v11();
+            M2C_FIELD(p, s32 *, 0xF4) = zero;
+        }
+        p += 4;
+    }
+}
+#pragma cplusplus reset
+
 void *fn_80067E34(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x140), void **, 0x180), void **, 4);
