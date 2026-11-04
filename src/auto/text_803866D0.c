@@ -1864,10 +1864,9 @@ M2C_UNK fn_8039B1FC(void) {
     void fn_8039B5E8(void);
     void fn_8039BF98(void);
     void fn_8039B950(void);
-    s32 off = 0;
     u8 *p = (u8 *) lbl_8056E020;
 
-    fn_8039EBF0((M2C_UNK) (p + off), 0x400);
+    fn_8039EBF0((M2C_UNK) (p + 0), 0x400);
     fn_8039EBF0((M2C_UNK) (p + 0x400), 0x80);
     fn_8039EBF0((M2C_UNK) (p + 0x480), 0x60);
     fn_8039EBF0((M2C_UNK) (p + 0x4E0), 0x54);
@@ -4531,6 +4530,42 @@ s32 fn_803ABC88(void) {
     return 0;
 }
 
+void fn_803AC3A0(s32 *out, s32 *src, s32 size) {
+    s32 fn_803ACD98();
+    extern u8 *lbl_8056FC10;
+    struct StrRep {
+        s32 capacity;
+        s32 length;
+        s32 refcount;
+        char data[1];
+    } *rep;
+    u8 *data;
+    s32 length;
+
+    if (size <= 0 || (rep = (struct StrRep *)*src) == NULL) {
+        *out = 0;
+        return;
+    }
+    if (rep != NULL) {
+        length = rep->length;
+    } else {
+        length = 0;
+    }
+    if (size < length) {
+        if (rep != NULL) {
+            data = (u8 *)rep->data;
+        } else {
+            data = lbl_8056FC10;
+        }
+        *out = (data == NULL || size <= 0) ? 0 : fn_803ACD98(out, data, size, 0);
+    } else {
+        if (rep != NULL) {
+            rep->refcount++;
+        }
+        *out = (s32)rep;
+    }
+}
+
 void fn_803AC664(s32 arg0, s32 arg1, ...) {
     M2C_UNK fn_803AC6F0(s32, s32, void *);
     va_list ap;
@@ -4546,8 +4581,36 @@ void fn_803AC664(s32 arg0, s32 arg1, ...) {
 void fn_803AC888(s32 arg0, char *buf, s32 size, const char *fmt, va_list args) {
     s32 vsnprintf(char *, s32, const char *, va_list);
 
-    buf[size - 1] = 0;
+    (size + buf)[-1] = 0;
     vsnprintf(buf, size - 1, fmt, args);
+}
+
+s32 fn_803ACD20(s32 arg0, s32 size) {
+    M2C_UNK fn_8037CF7C(s32, M2C_UNK);
+    void fn_80379EB8(const char *, ...);
+    extern const char *lbl_8056FC14;
+    struct StrRep {
+        s32 capacity;
+        s32 length;
+        s32 refcount;
+        char data[1];
+    } *rep;
+    s32 capacity;
+
+    capacity = 0x10;
+    while (capacity <= size) {
+        capacity *= 2;
+    }
+    rep = (struct StrRep *)fn_8037CF7C(capacity + 0xC, 0);
+    if (rep == NULL) {
+        fn_80379EB8(lbl_8056FC14);
+        return 0;
+    }
+    rep->capacity = capacity;
+    rep->length = 0;
+    rep->refcount = 1;
+    rep->data[0] = 0;
+    return (s32)rep;
 }
 
 #pragma cplusplus on
