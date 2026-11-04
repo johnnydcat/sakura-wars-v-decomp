@@ -1825,6 +1825,14 @@ void fn_80012C90(void) {
 
 }
 
+s32 fn_80012C94(s32 arg0, s32 arg1) {
+    void fn_8037D40C(s32, void *, s32);
+    u8 sp8[0x28];
+
+    fn_8037D40C(arg1, sp8, 0);
+    return M2C_FIELD(sp8, s32 *, 0x18);
+}
+
 void fn_80012F2C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
 }
