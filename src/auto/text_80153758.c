@@ -18,6 +18,7 @@ struct OwnerObj {
 };
 extern "C" void fn_8000D82C(void *);
 extern "C" void fn_801559E4(void *arg0);
+extern "C" void fn_80155DF0(void *arg0);
 extern "C" void fn_80156BDC(void *arg0);
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 extern "C" M2C_UNK fn_8014B6A0(void);
@@ -313,9 +314,9 @@ void fn_80155DCC(void *arg0) {
     return;
 }
 
+#pragma cplusplus on
 void fn_80155DF0(void *arg0) {
-    M2C_UNK fn_8014B6A0();
-    M2C_UNK fn_80164E5C(s32);
+    OwnerObj *self = (OwnerObj *) arg0;
     u32 i;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
@@ -328,18 +329,18 @@ void fn_80155DF0(void *arg0) {
     default:
         fn_8014B6A0();
         for (i = 0; i < 6; i++) {
-            if (M2C_FIELD(arg0, s32 *, 0x1D4 + i * 4) != 0) {
-                fn_80164E5C(M2C_FIELD(arg0, s32 *, 0x1D4 + i * 4));
+            if (self->list1D4[i] != 0) {
+                fn_80164E5C((s32) self->list1D4[i]);
             }
         }
         for (i = 0; i < 7; i++) {
-            if (M2C_FIELD(arg0, s32 *, 0x194 + i * 4) != 0) {
-                fn_80164E5C(M2C_FIELD(arg0, s32 *, 0x194 + i * 4));
+            if (self->list194[i] != 0) {
+                fn_80164E5C((s32) self->list194[i]);
             }
         }
     }
 }
-
+#pragma cplusplus reset
 void fn_80155E9C(void *arg0) {
     M2C_UNK fn_8014B7F0();
     s32 v;
