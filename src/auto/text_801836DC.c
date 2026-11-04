@@ -1547,6 +1547,19 @@ void fn_8018E600(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_801B41DC(void *arg0, s32 arg1);
+extern "C" void fn_8018EE18(void *arg0) {
+    extern const f32 lbl_805733B8;
+
+    M2C_FIELD(arg0, f32 *, 0x64) = lbl_805733B8;
+    ((ActorVt *) arg0)->v21();
+    fn_801B41DC(M2C_FIELD(arg0, void **, 0x4C), 0x283C);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u32 *, 0xB0) |= 1;
+    ((ActorVt *) arg0)->v22();
+}
+#pragma cplusplus reset
+
 void fn_8018EE88(void) {
     extern void *lbl_8056FFC8;
     fn_8019EF7C(M2C_FIELD(lbl_8056FFC8, s32 *, 0x64));
@@ -8412,6 +8425,30 @@ u32 fn_801CDC78(void *arg0) {
     self->time[0] = cur.w[0];
     self->time[1] = cur.w[1];
     return old.w[1];
+}
+
+f32 fn_801CDCD0(void *arg0) {
+    struct Self {
+        u8 pad[0x14];
+        u32 time[2];
+    };
+    union Time {
+        u64 v;
+        u32 w[2];
+        f32 f[2];
+    };
+    u64 fn_803AD394(void *);
+    u64 fn_801CD824(void *, void *);
+    struct Self *self;
+    union Time old;
+    union Time cur;
+
+    self = (struct Self *) arg0;
+    old.v = fn_803AD394(self->time);
+    cur.v = fn_801CD824(self, self->time);
+    self->time[0] = cur.w[0];
+    self->time[1] = cur.w[1];
+    return old.f[1];
 }
 
 void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
