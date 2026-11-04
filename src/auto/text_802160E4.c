@@ -31,6 +31,19 @@ static inline void TRKDoStep(void) {
     TRKTargetSetStopped(0);
 }
 
+static inline s32 inline_8025A390(void *arg0) {
+    extern void *lbl_80472384[];
+
+    if (arg0 == NULL) {
+        return -1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xB08) != 2) {
+        return -1;
+    }
+    lbl_80472384[0] = arg0;
+    return 0;
+}
+
 void fn_80218168(void) {
     M2C_UNK fn_802180C0();
     fn_802180C0();
