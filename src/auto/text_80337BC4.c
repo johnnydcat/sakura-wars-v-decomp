@@ -4324,6 +4324,50 @@ void fn_80353C80(s32 val) {
     OSRestoreInterrupts(enabled);
 }
 
+M2C_UNK OSSleepThread(void *queue) {
+    extern volatile s32 RunQueueHint_8057077C;
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void *SelectThread(s32);
+    u8 *current;
+    M2C_UNK enabled;
+    u8 *next;
+    u8 *prev;
+
+    enabled = OSDisableInterrupts();
+    current = *(u8 **)0x800000E4;
+    *(u16 *)(current + 0x2C8) = 4;
+    *(void **)(current + 0x2DC) = queue;
+    for (next = *(u8 **)queue; next != NULL && *(s32 *)(next + 0x2D0) <= *(s32 *)(current + 0x2D0); next = *(u8 **)(next + 0x2E0)) {
+    }
+    if (next == NULL) {
+        prev = M2C_FIELD(queue, u8 **, 4);
+        if (prev == NULL) {
+            *(u8 **)queue = current;
+        } else {
+            *(u8 **)(prev + 0x2E0) = current;
+        }
+        *(u8 **)(current + 0x2E4) = prev;
+        *(u8 **)(current + 0x2E0) = NULL;
+        M2C_FIELD(queue, u8 **, 4) = current;
+    } else {
+        *(u8 **)(current + 0x2E0) = next;
+        prev = *(u8 **)(next + 0x2E4);
+        *(u8 **)(next + 0x2E4) = current;
+        *(u8 **)(current + 0x2E4) = prev;
+        if (prev == NULL) {
+            *(u8 **)queue = current;
+        } else {
+            *(u8 **)(prev + 0x2E0) = current;
+        }
+    }
+    RunQueueHint_8057077C = 1;
+    if (RunQueueHint_8057077C != 0) {
+        SelectThread(0);
+    }
+    OSRestoreInterrupts(enabled);
+}
+
 s32 fn_803546C0(void *thread, s32 priority) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
