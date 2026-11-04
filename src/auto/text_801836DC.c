@@ -20,6 +20,12 @@ struct ActorVt {
     virtual void v42();
 };
 
+static inline void *GetUnk9C(void) {
+    extern void *lbl_8056FF88;
+
+    return lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL;
+}
+
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -1038,6 +1044,21 @@ void fn_8019AD44(void) {
     lbl_8056FF68 = 0;
 }
 
+void fn_8019AD9C(u32 arg0, s32 arg1) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    extern s32 lbl_8056FF68;
+    extern s32 lbl_8056FF6C;
+    extern const char lbl_803C2540[120];
+
+    if (lbl_8056FF6C == 0) {
+        if (arg0 > 0xFF) {
+            fn_8000ED4C((char *) lbl_803C2540 + 0x4B);
+            return;
+        }
+        *(u8 *) (lbl_8056FF68 + arg0 + 0x300) += arg1;
+    }
+}
+
 void fn_8019ADDC(void) {
     M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
     extern s32 lbl_8056FF68;
@@ -1048,6 +1069,22 @@ void fn_8019ADEC(void) {
     M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
     extern s32 lbl_8056FF68;
     fn_8037EDD0(lbl_8056FF68, lbl_8056FF68 + 0x4C0, 0x4C0);
+}
+
+void *fn_8019ADFC(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800177E8(void *, s32);
+    M2C_UNK fn_8019A248(void *, s32);
+    void fn_8019AEBC(s32);
+    extern u8 lbl_80405E40[80];
+    extern s32 lbl_8056FF70;
+
+    fn_800177E8(arg0, arg1);
+    fn_8019A248((u8 *) arg0 + 0x34, arg2);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80405E40;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_80405E40 + 0x38;
+    lbl_8056FF70 = 0;
+    fn_8019AEBC(0);
+    return arg0;
 }
 
 void fn_8019AEBC(s32 arg0) {
