@@ -6669,6 +6669,13 @@ void fn_802517D4(void) {
 
 }
 
+M2C_UNK fn_802517D8(s32 arg0) {
+    void *fn_802519D4();
+    void *p = fn_802519D4();
+
+    M2C_FIELD(p, void (**)(s32, s32), 0x2C)(M2C_FIELD(p, s32 *, 0x30), arg0);
+}
+
 void *fn_802519D4(void) {
     extern u8 lbl_8046E740[720];
 
