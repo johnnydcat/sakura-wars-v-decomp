@@ -29,7 +29,7 @@ struct VObj80326 {
     virtual void s12();
     virtual void s13();
     virtual void s14();
-    virtual void s15();
+    virtual void s15(s32, s32);
     virtual void s16(s32, s32);
     virtual void s17();
     virtual void s18();
