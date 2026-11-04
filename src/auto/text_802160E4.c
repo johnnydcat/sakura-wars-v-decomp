@@ -7056,8 +7056,9 @@ void fn_80255330(void) {
     fn_80231B9C();
 }
 
+M2C_UNK fn_802315AC();
+
 void fn_80255334(void) {
-    M2C_UNK fn_802315AC();
     fn_802315AC();
 }
 
