@@ -3213,6 +3213,32 @@ void fn_802370B4(void *arg0) {
     }
 }
 
+#pragma use_lmw_stmw on
+s32 fn_802370E0(u8 *arg0, s32 arg1, s16 *arg2) {
+    M2C_UNK fn_8021864C(void *, void *, s32);
+    extern u8 lbl_803CC5A8[16];
+    s32 i;
+    s32 best;
+
+    best = 0x7FFFFFFF;
+    for (i = 0; i < arg1 - 3; i++) {
+        if (fn_8021864C(arg0 + i, lbl_803CC5A8, 4) == 0) {
+            best = 0x7FFFFFFF;
+            if (i < best) {
+                best = i;
+            }
+            break;
+        }
+    }
+    if (best != 0x7FFFFFFF) {
+        *arg2 = best;
+        return 0;
+    }
+    *arg2 = 0;
+    return -1;
+}
+#pragma use_lmw_stmw reset
+
 void fn_80237184(void) {
     extern volatile s32 lbl_80454AC0[];
     extern volatile s32 lbl_80454AC4[];
