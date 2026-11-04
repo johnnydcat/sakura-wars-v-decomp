@@ -1988,6 +1988,18 @@ void fn_8035AE00(void **arg0) {
     *arg0 = lbl_804F8800 + (lbl_8057084C * 0x600) + 0x480;
 }
 
+void fn_8035AE20(void **arg0) {
+    extern u8 lbl_804F9A00[3456];
+    extern s32 lbl_80570850;
+    extern s32 lbl_80570878;
+
+    if (lbl_80570878 != 0) {
+        *arg0 = lbl_804F9A00 + (lbl_80570850 * 0x480);
+    } else {
+        *arg0 = NULL;
+    }
+}
+
 void fn_8035AE60(void **arg0) {
     extern u8 lbl_804F9A00[3456];
     extern s32 lbl_8057084C;
