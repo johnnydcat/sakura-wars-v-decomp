@@ -215,6 +215,20 @@ void fn_80339980(void *arg0, u8 *arg1) {
 void fn_803399D0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = arg1 << 16;
 }
+
+M2C_UNK fn_80339E10(void *arg0) {
+    M2C_UNK fn_80339CF0(void *, u8 *);
+    u8 *p;
+
+    p = (u8 *) arg0 + 0xFC;
+    while (M2C_FIELD(arg0, s32 *, 0x400) != 0) {
+        fn_80339CF0(arg0, p);
+        p += 3;
+        M2C_FIELD(arg0, s32 *, 0x400) -= 1;
+    }
+    M2C_FIELD(arg0, void **, 0x3FC) = (u8 *) arg0 + 0xFC;
+}
+
 #pragma pop
 
 void fn_8033A290(void *arg0) {
@@ -1166,6 +1180,21 @@ void fn_80353510(void *arg0) {
         RunQueueBits_80570780 &= ~(1 << (0x1F - M2C_FIELD(arg0, s32 *, 0x2D0)));
     }
     M2C_FIELD(arg0, void **, 0x2DC) = NULL;
+}
+
+s32 fn_80353580(void *arg0) {
+    s32 priority;
+    void *mutex;
+    void *owner;
+
+    priority = M2C_FIELD(arg0, s32 *, 0x2D4);
+    for (mutex = M2C_FIELD(arg0, void **, 0x2F4); mutex != NULL; mutex = M2C_FIELD(mutex, void **, 0x10)) {
+        owner = M2C_FIELD(mutex, void **, 0);
+        if (owner != NULL && M2C_FIELD(owner, s32 *, 0x2D0) < priority) {
+            priority = M2C_FIELD(owner, s32 *, 0x2D0);
+        }
+    }
+    return priority;
 }
 
 void fn_80353770(void *arg0, s32 arg1) {
