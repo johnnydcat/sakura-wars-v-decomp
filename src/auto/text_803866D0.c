@@ -7988,7 +7988,7 @@ void fn_803ACC50(void **arg0) {
         fn_803AD05C(&it, (s32) arg0);
         while (it.state != 2) {
             if (it.state == 0 && (u32) (it.ch - 'A') <= 'Z' - 'A') {
-                StrIter_Set(&it, (u8) (it.ch + 0x20));
+                StrIter_Set(&it, (s8) (u8) (it.ch + 0x20));
             }
             fn_803AD110(&it, 1);
         }
