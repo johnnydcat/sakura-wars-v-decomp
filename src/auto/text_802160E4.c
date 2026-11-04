@@ -1059,8 +1059,7 @@ s32 fn_80226794(void *arg0) {
     if (seq == 0) {
         seq = 1;
     }
-    M2C_FIELD(arg0, u16 *, 0x12) = seq;
-    lbl_805700C8 = (u16) seq + 1;
+    lbl_805700C8 = (M2C_FIELD(arg0, u16 *, 0x12) = seq) + 1;
     err = ((s32 (*)(void *, s32)) fn_80225864)((u8 *) arg0 + 0xC, M2C_FIELD(arg0, s32 *, 4));
     if (err != 0) {
         ((s32 (*)(const char *, s32)) OSReport)((const char *) lbl_8040C318, err);
@@ -2109,20 +2108,13 @@ M2C_UNK *fn_80234DF4(void) {
 
 void fn_80234E00(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    typedef struct {
-        s32 unk0;
-        u8 pad4[0x14];
-        s32 unk18;
-        u8 pad1C[4];
-        u8 buf[0x1000];
-    } Pool;
-    extern Pool lbl_80453AA0[];
-    Pool *p = &lbl_80453AA0[0];
+    extern s32 lbl_80453AA0[];
+    s32 *p = lbl_80453AA0;
 
     fn_80233404();
-    p->unk0 += 1;
-    memset(p->buf, 0, sizeof(p->buf));
-    p->unk18 = 0;
+    p[0]++;
+    memset(p + 8, 0, 0x1000);
+    p[6] = 0;
 }
 
 s32 fn_80234E54(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
@@ -5656,6 +5648,31 @@ void fn_80274FBC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(temp_r8, s32 *, 0xD84) = arg2;
     fn_8025A380(arg0, arg1, arg2, arg3);
 }
+
+#pragma dont_inline on
+s32 fn_80274FD8(void) {
+    s32 fn_80257B40(M2C_UNK, void *, M2C_UNK);
+    s32 fn_802598CC(M2C_UNK, void *);
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80279B8C();
+    void fn_80279728(void *, u32);
+    extern u8 lbl_80477F30[];
+    extern s32 lbl_80489F50[];
+    s32 temp_r3;
+
+    if (fn_80257B40(0, fn_80279728, 0) != 0) {
+        return fn_80272BE8(0, 0xFF000F0B);
+    }
+    temp_r3 = fn_802598CC(8, lbl_80477F30);
+    if (temp_r3 != 0) {
+        return fn_80272BE4(0, temp_r3 == 0xFF03FF05 ? 0xFF000F13 : 0xFF000F01);
+    }
+    fn_80279B8C();
+    lbl_80489F50[0] = 0;
+    return 0;
+}
+#pragma dont_inline off
+
 #pragma dont_inline off
 s32 fn_80275074(void) {
     M2C_UNK fn_80259EE4();
