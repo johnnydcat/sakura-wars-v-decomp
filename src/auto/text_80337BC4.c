@@ -4469,6 +4469,32 @@ M2C_UNK fn_8035ECF4(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
     }
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
 }
+
+#pragma push
+#pragma auto_inline off
+void *fn_8035EFEC(void *arg0, s32 arg1) {
+    M2C_UNK fn_8035F2E4(void *, s32);
+    void fn_8035F13C(void *);
+    s32 fn_803A1608(void *, s32);
+    extern u8 lbl_804389E0[32];
+
+    fn_8035F2E4(arg0, arg1);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804389E0;
+    fn_8035F13C(arg0);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+        return arg0;
+    }
+    if (fn_803A1608((u8 *) arg0 + 0x3C, M2C_FIELD(arg0, s32 *, 0x20)) == 0) {
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        fn_8036A57C(3, 0x4C);
+        return arg0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    return arg0;
+}
+#pragma pop
+
 #pragma pop
 
 #pragma pop
