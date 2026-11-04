@@ -1669,6 +1669,37 @@ u8 *fn_800162C8(void *arg0) {
     return found;
 }
 
+void fn_80016300(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+    u8 *p;
+    s32 i;
+    s32 found;
+
+    p = M2C_FIELD(arg0, u8 **, 0x3C);
+    i = 0;
+    found = 0;
+    if (arg2 != NULL && arg3 != NULL) {
+        while (*(s32 *) p != -1) {
+            if (*(s32 *) p == arg1) {
+                found = 1;
+                break;
+            }
+            p += 0x1C;
+            i++;
+        }
+        if (found) {
+            *arg2 = i / 23;
+            *arg3 = i % 23;
+            return;
+        }
+    }
+    if (arg2 != NULL) {
+        *arg2 = -1;
+    }
+    if (arg3 != NULL) {
+        *arg3 = -1;
+    }
+}
+
 s32 fn_800163AC(void *arg0, s32 arg1) {
     s32 temp_r5;
     u32 temp_r4;
