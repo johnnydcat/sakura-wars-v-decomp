@@ -117,6 +117,21 @@ void *fn_8007C214(void *arg0, u32 arg1) {
     }
     return p;
 }
+
+void fn_8007C244(void *arg0, u32 arg1) {
+    void fn_8007C2A8();
+    void *p;
+
+    p = fn_8007C214(arg0, arg1);
+    if (p != NULL) {
+        if (M2C_FIELD(p, s32 *, 0xC) != 0) {
+            M2C_FIELD(p, s32 *, 0x10) = 1;
+        } else {
+            fn_8007C2A8(arg0, arg1);
+        }
+    }
+}
+
 #pragma dont_inline off
 
 void fn_8007C324(void *arg0) {
