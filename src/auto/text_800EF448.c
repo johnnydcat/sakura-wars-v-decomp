@@ -9229,6 +9229,25 @@ void fn_80118AEC(void *arg0) {
     }
 }
 
+s32 fn_80119164(void *arg0, s32 arg1) {
+    s32 fn_801C8110(void *, s32);
+    s32 count;
+    s32 i;
+
+    if (arg1 == 9) {
+        count = 0;
+        for (i = 0; i < 8; i++) {
+            if (FindObject(i + 0xFA6) == NULL) {
+                count++;
+            }
+        }
+        if (count < 2) {
+            return 0;
+        }
+    }
+    return fn_801C8110(arg0, arg1);
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80119200(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
