@@ -760,17 +760,16 @@ M2C_UNK fn_8038CCEC(s32 arg0, s32 arg1, s32 arg2) {
     void *fn_8038EE04(const u8 *, s32);
     s32 fn_80389E04(s32, s32, const u8 *, void *);
     M2C_UNK fn_8038BE18(s32, s32, s32, s32);
-    u32 *hdr = (u32 *) arg1;
     u32 i;
-    u32 j;
     Entry *e;
     s32 id;
+    u32 j;
     void *found;
 
-    if (hdr[0] != 0) {
+    if (M2C_FIELD(arg1, u32 *, 0) != 0) {
         fn_80393AFC(arg0);
-        for (i = 0; i < hdr[0]; i++) {
-            e = (Entry *) hdr[1] + i;
+        for (i = 0; i < M2C_FIELD(arg1, u32 *, 0); i++) {
+            e = (Entry *) M2C_FIELD(arg1, u32 *, 4) + i;
             id = -1;
             if (e->a != 0) {
                 found = fn_8038EE04(e->b, lbl_8056E020[0x3E8 / 4]);
@@ -1222,6 +1221,44 @@ void *fn_8038EE04(const u8 *arg0, s32 arg1) {
     }
     lbl_80570B40 = var_r31;
     return var_r31;
+}
+
+s32 fn_8038F19C(u8 *arg0, u8 *arg1) {
+    s32 fn_8039B1D0(s32 *);
+    u8 *fn_8039B1D8(u8 *);
+    void fn_8039AFEC(u8 *, s32);
+    void fn_80382D68(s32, s32);
+    u8 *var_r30;
+    u32 **slot;
+    u32 *data;
+    u32 x;
+    u32 y;
+    u32 z;
+
+    slot = (u32 **) arg0;
+    *slot = NULL;
+    if (fn_8039B1D0((s32 *) arg1) == 0x48534850) {
+        var_r30 = fn_8039B1D8(arg1);
+        if (fn_8039B1D0((s32 *) var_r30) == 0x4B465348) {
+            if (!(M2C_FIELD(var_r30, u16 *, 0xC) & 0x100)) {
+                fn_8039AFEC(var_r30, 1);
+            }
+            data = (u32 *) fn_8039B1D8(var_r30);
+            *slot = data;
+            x = data[0];
+            data[0] = __lwbrx(&x, 0);
+            data = *slot;
+            y = data[1];
+            data[1] = __lwbrx(&y, 0);
+            data = *slot;
+            z = data[3];
+            data[3] = __lwbrx(&z, 0);
+            fn_8038EE90(arg0);
+            return 1;
+        }
+    }
+    fn_80382D68(3, 0x3A);
+    return 0;
 }
 
 #pragma use_lmw_stmw on
@@ -1690,11 +1727,10 @@ void fn_80391F84(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, void *arg4, void *a
     } else {
         idx = fn_8039AE3C((farg0 * fn_8039AE58(M2C_FIELD(arg5, s32 *, 0x94))) / M2C_FIELD(arg4, f32 *, 0x50));
     }
-    idx *= 4;
-    *arg0 = M2C_FIELD(arg5, f32 **, 0x9C)[idx];
-    *arg1 = M2C_FIELD(arg5, f32 **, 0x9C)[idx + 1];
-    *arg2 = M2C_FIELD(arg5, f32 **, 0x9C)[idx + 2];
-    *arg3 = M2C_FIELD(arg5, f32 **, 0x9C)[idx + 3];
+    *arg0 = M2C_FIELD(arg5, f32 **, 0x9C)[(idx << 2) + 0];
+    *arg1 = M2C_FIELD(arg5, f32 **, 0x9C)[(idx << 2) + 1];
+    *arg2 = M2C_FIELD(arg5, f32 **, 0x9C)[(idx << 2) + 2];
+    *arg3 = M2C_FIELD(arg5, f32 **, 0x9C)[(idx << 2) + 3];
 }
 
 #pragma use_lmw_stmw reset
