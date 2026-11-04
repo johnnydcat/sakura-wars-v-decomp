@@ -797,24 +797,26 @@ void *fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8029F3C0(void *);
     extern u8 lbl_80415CD8[];
     extern u8 lbl_80415D10[];
+    s32 zero;
 
     fn_802989B0(arg0, arg2, arg3);
     M2C_FIELD(arg0, u8 **, 0) = lbl_80415CD8;
     fn_8029F3C0((u8 *) arg0 + 0x110);
-    M2C_FIELD(arg0, u8 *, 0x288) = 0;
-    M2C_FIELD(arg0, u8 *, 0x289) = 0;
-    M2C_FIELD(arg0, s32 *, 0x274) = 0;
+    zero = 0;
+    M2C_FIELD(arg0, u8 *, 0x288) = zero;
+    M2C_FIELD(arg0, u8 *, 0x289) = zero;
+    M2C_FIELD(arg0, s32 *, 0x274) = zero;
     M2C_FIELD(arg0, s32 *, 0x278) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x284) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x494) = 0;
-    M2C_FIELD(arg0, s32 *, 0x498) = 0;
-    M2C_FIELD(arg0, u8 *, 0x49C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x284) = zero;
+    M2C_FIELD(arg0, s32 *, 0x28C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x494) = zero;
+    M2C_FIELD(arg0, s32 *, 0x498) = zero;
+    M2C_FIELD(arg0, u8 *, 0x49C) = zero;
     M2C_FIELD(arg0, u8 **, 0x490) = lbl_80415D10;
-    M2C_FIELD(arg0, s32 *, 0x4A0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4A4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4B0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4A0) = zero;
+    M2C_FIELD(arg0, s32 *, 0x4A4) = zero;
+    M2C_FIELD(arg0, s32 *, 0x4AC) = zero;
+    M2C_FIELD(arg0, s32 *, 0x4B0) = zero;
     return arg0;
 }
 
@@ -872,6 +874,23 @@ void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2) {
         fn_8029FD30((char *) arg2 + 0x110, M2C_FIELD(arg2, s32 *, 0x280), M2C_FIELD(arg2, s32 *, 0x284));
     }
     M2C_FIELD(arg2, u8 *, 0x289) = 1;
+}
+
+void *fn_802A0D20(void *arg0, s32 arg1) {
+    M2C_UNK fn_802ABEA0(void *, s32);
+    M2C_UNK fn_8029F510(s32, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        if ((char *) arg0 + 0x490 != NULL) {
+            fn_802ABEA0((char *) arg0 + 0x490, 0);
+        }
+        fn_8029F510((s32) arg0 + 0x110, -1);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
 }
 
 #pragma dont_inline on
