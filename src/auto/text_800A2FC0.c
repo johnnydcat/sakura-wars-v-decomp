@@ -1939,9 +1939,12 @@ void fn_800D6630(s32 arg0) {
 void fn_800D6664(s32 arg0) {
     s32 fn_800D63D8(void);
     s32 fn_800D63E4(s32);
+    s32 temp_r3;
 
-    M2C_FIELD(fn_800D63E4(arg0), s8 *, 4) = 0;
-    M2C_FIELD(fn_800D63D8(), s8 *, 0x530F4) = 0;
+    temp_r3 = fn_800D63E4(arg0);
+    M2C_FIELD(temp_r3, s8 *, 4) = 0;
+    temp_r3 = fn_800D63D8();
+    M2C_FIELD(temp_r3, s8 *, 0x530F4) = 0;
 }
 
 void fn_800D66A0(void) {
@@ -2227,6 +2230,18 @@ u32 fn_800D9CD8(u32 arg0) {
         return 0x63U;
     }
     return temp_r3;
+}
+
+u32 fn_800D9D00(u32 arg0) {
+    u32 ret;
+    u32 hours;
+
+    ret = (arg0 / 60) % 60;
+    hours = (arg0 / 60) / 60;
+    if (hours > 0x63U) {
+        return 0x3B;
+    }
+    return ret;
 }
 
 void fn_800DA1F0(s32 arg0) {
