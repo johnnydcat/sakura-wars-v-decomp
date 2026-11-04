@@ -2140,13 +2140,11 @@ s32 fn_8039E0FC(s32 arg0) {
     return temp_r3;
 }
 
-s64 fn_8039E10C(s32 arg0, s32 arg1) {
+u64 fn_8039E10C(u64 arg0) {
     extern s32 lbl_80570BD0;
-    extern s32 lbl_80570BD4;
-    s64 old = *(volatile s64 *) &lbl_80570BD0;
+    u64 old = *(u64 *) &lbl_80570BD0;
 
-    lbl_80570BD0 = arg0;
-    lbl_80570BD4 = arg1;
+    *(u64 *) &lbl_80570BD0 = arg0;
     return old;
 }
 
@@ -2177,10 +2175,13 @@ s32 fn_8039E1C8(u32 arg0) {
 
 #pragma dont_inline on
 void fn_8039E234(void) {
+    M2C_UNK fn_8039E1AC(u64);
+
     fn_8039E0FC(0);
-    fn_8039E10C(0, 0);
-    fn_8039E1AC(0, 0);
+    fn_8039E10C(0);
+    fn_8039E1AC(0);
 }
+#pragma dont_inline off
 
 #pragma push
 #pragma auto_inline off
@@ -4362,25 +4363,27 @@ void fn_803AD064(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg1, s32 *, 0x10);
 }
 
-s32 fn_803AD0C0(void *arg0) {
+#pragma cplusplus on
+extern "C" s32 fn_803AD0C0(void *arg0) {
     extern u8 *lbl_8056FC10;
+    VReader *reader = (VReader *) arg0;
     void *node;
     u8 *data;
 
-    node = M2C_FIELD(arg0, void **, 4);
+    node = reader->unk4;
     if (node == NULL) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    reader->unk8 = 0;
     node = M2C_FIELD(node, void **, 0);
     if (node != NULL) {
         data = (u8 *) node + 0xC;
     } else {
         data = lbl_8056FC10;
     }
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(void *, u8 *), 8)(arg0, data + M2C_FIELD(arg0, s32 *, 8));
+    return reader->read(data + reader->unk8);
 }
-
+#pragma cplusplus reset
 void fn_803AD10C(void) {
 
 }
