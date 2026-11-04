@@ -6753,6 +6753,21 @@ void fn_800CF910(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8000B2C0(s32, s32);
+extern "C" void fn_800D02A8(void *arg0) {
+    DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x50);
+
+    if (child != NULL) {
+        delete child;
+        M2C_FIELD(arg0, void **, 0x50) = NULL;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
+        fn_8000B2C0(M2C_FIELD(arg0, s32 *, 0x60), 0);
+    }
+}
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 
 void fn_800D17D4(void *arg0) {
