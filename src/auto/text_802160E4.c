@@ -7400,6 +7400,17 @@ void fn_8028906C(void) {
     fn_8028909C();
 }
 
+void fn_80289070(void) {
+    extern s32 lbl_8048A908[];
+    extern u8 lbl_803D2730[];
+    extern u8 *lbl_8048A90C[];
+
+    if (lbl_8048A908[0] < 1) {
+        lbl_8048A90C[0] = lbl_803D2730;
+        lbl_8048A908[0] += 1;
+    }
+}
+
 void fn_8028909C(void) {
     extern s32 lbl_8048A908[];
 
