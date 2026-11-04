@@ -218,10 +218,13 @@ void fn_803884F4(s32 *arg0) {
     *arg0 = 0;
 }
 
-void fn_80388528(void) {
-    M2C_UNK fn_8038C190();
-    fn_8038C190();
+#pragma push
+#pragma auto_inline off
+void fn_80388528(void *arg0, void *arg1, s32 arg2, u32 arg3) {
+    M2C_UNK fn_8038C190(void *, void *, s32, u32);
+    fn_8038C190(arg0, arg1, arg2, arg3);
 }
+#pragma pop
 
 void fn_803886F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5) {
     M2C_UNK fn_8038CCEC(s32, s32, s32);
