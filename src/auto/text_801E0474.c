@@ -626,3 +626,18 @@ void fn_801ECC68(void) {
     M2C_UNK fn_80372D98(M2C_UNK);
     fn_80372D98(1);
 }
+
+void fn_801ECFD0(void *arg0) {
+    M2C_UNK fn_800BA7A4(s32);
+    u8 *p;
+    s32 i;
+
+    p = arg0;
+    for (i = 0; i < 0x36; i++) {
+        if (M2C_FIELD(p, s32 *, 0xFC) != 0) {
+            fn_800BA7A4(M2C_FIELD(p, s32 *, 0xFC));
+        }
+        p += 0x10;
+    }
+}
+
