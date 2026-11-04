@@ -4512,7 +4512,7 @@ s32 OSEnableScheduler(void) {
 }
 
 void fn_80353510(void *arg0) {
-    extern s32 RunQueueBits_80570780;
+    extern volatile s32 RunQueueBits_80570780;
     void *temp_r4;
     void *temp_r5;
     void *temp_r6;
