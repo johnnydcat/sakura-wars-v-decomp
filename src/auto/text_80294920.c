@@ -1,6 +1,10 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
 
+static inline s32 GetHandle(void *obj) {
+    return M2C_FIELD(obj, s32 *, 0);
+}
+
 typedef struct Color6 {
     f32 a;
     f32 b;
@@ -319,6 +323,47 @@ s32 fn_80295BA0(void *arg0, void *arg1) {
     return M2C_FIELD(arg0, u16 *, 0x34) != M2C_FIELD(arg1, u16 *, 0x16);
 }
 
+void fn_80295CD0(void *arg0, u16 *arg1) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void *memcpy(void *, const void *, u32);
+    u16 buf[3];
+    s32 level;
+    s32 level2;
+    u8 *obj;
+
+    level = OSDisableInterrupts();
+    if (M2C_FIELD(arg0, void **, 0) == NULL) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x14) == 3) {
+        u16 c;
+        u16 b;
+        u16 a;
+        a = arg1[0];
+        b = arg1[1];
+        c = arg1[2];
+        buf[0] = a;
+        buf[1] = b;
+        buf[2] = c;
+    } else {
+        buf[0] = 0;
+        buf[1] = 0;
+        buf[2] = 0;
+    }
+    level2 = OSDisableInterrupts();
+    obj = M2C_FIELD(arg0, u8 **, 0);
+    if (obj == NULL) {
+        OSRestoreInterrupts(level2);
+    } else {
+        memcpy(obj + 0xDC, buf, 6);
+        M2C_FIELD(arg0, u32 *, 4) |= 0x40000;
+        OSRestoreInterrupts(level2);
+    }
+    OSRestoreInterrupts(level);
+}
+
 void fn_802963D0(void *arg0, u16 *arg1) {
     typedef struct {
         u16 value;
@@ -449,6 +494,36 @@ void fn_802977D0(u8 *arg0, u8 *arg1, u32 arg2) {
         }
         arg0[0x24] = 1;
     }
+}
+
+void fn_80297B50(void *arg0, void *arg1) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_802B1960(void *, void *);
+    M2C_UNK fn_802B1930(void *, void **, void *);
+    M2C_UNK fn_8035A870(s32);
+    void *sp8;
+    s32 level;
+    s32 level2;
+    u8 *node;
+
+    level = OSDisableInterrupts();
+    if (M2C_FIELD(arg1, void **, 0) != NULL) {
+        fn_8035A870(M2C_FIELD(arg1, s32 *, 0));
+    }
+    fn_80294970(arg1, -1);
+    level2 = OSDisableInterrupts();
+    if (M2C_FIELD(arg1, u8 *, 0x1D) != 0) {
+        node = (u8 *) arg1 + 0x40;
+        fn_802B1960((u8 *) arg0 + 0x18, node);
+    } else {
+        node = (u8 *) arg1 + 0x40;
+        fn_802B1960(arg0, node);
+    }
+    sp8 = (u8 *) arg0 + 0x10;
+    fn_802B1930((u8 *) arg0 + 0xC, &sp8, node);
+    OSRestoreInterrupts(level2);
+    OSRestoreInterrupts(level);
 }
 
 M2C_UNK fn_80297C20(void *arg0, void *arg1) {
@@ -716,6 +791,41 @@ extern "C" void fn_80299D70(VObj *arg0, s32 arg1) {
 extern "C" void fn_80299DB0(VObj *arg0, s32 arg1) {
     M2C_FIELD(arg0->slot7(), s32 *, 0x30) = arg1;
 }
+
+#pragma cplusplus on
+extern "C" void *memcpy(void *, const void *, u32);
+extern "C" void fn_80299DF0(void *arg0, void *arg1) {
+    void *buf;
+    s32 result;
+    VAlloc *a;
+    s32 d;
+    s32 c;
+    s32 b;
+    s32 z;
+
+    buf = M2C_FIELD(arg1, VAlloc **, 8)->alloc(M2C_FIELD(arg1, s32 *, 0x10));
+    if (buf != NULL) {
+        memcpy(buf, M2C_FIELD(arg1, void **, 0xC), M2C_FIELD(arg1, u32 *, 0x10));
+        z = M2C_FIELD(arg1, s32 *, 0);
+        a = M2C_FIELD(arg1, VAlloc **, 0);
+        b = M2C_FIELD(arg1, s32 *, 4);
+        c = M2C_FIELD(arg1, s32 *, 8);
+        d = M2C_FIELD(arg1, s32 *, 0x10);
+        M2C_FIELD(arg0, VAlloc **, 0x1C) = a;
+        M2C_FIELD(arg0, s32 *, 0x20) = b;
+        M2C_FIELD(arg0, s32 *, 0x24) = c;
+        M2C_FIELD(arg0, s32 *, 0x2C) = d;
+        M2C_FIELD(arg0, void **, 0x28) = buf;
+        if (z != 0) {
+            result = a->align(buf, M2C_FIELD(arg0, s32 *, 0x9C));
+            if (result > 4) {
+                result = 4;
+            }
+            M2C_FIELD(arg0, s8 *, 0x99) = result;
+        }
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" bool fn_80299EC0(VObj **arg0, s32 arg1) {
