@@ -415,6 +415,28 @@ void fn_802AB4B0(void *arg0) {
 }
 
 #pragma cplusplus on
+extern "C" s32 fn_802A9CC0(s32, s32, s32, s32, s32, s32, u8);
+
+extern "C" void fn_802AB500(VDtorObj *arg0) {
+    s32 level;
+    s32 temp;
+
+    if (fn_802A9CC0(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x1C),
+                    M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24),
+                    M2C_FIELD(arg0, u8 *, 0x28)) == 0) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), u8 *, 0x104) = 1;
+    }
+    level = OSDisableInterrupts();
+    fn_802B1960(M2C_FIELD(arg0, s32 *, 0x10) + 0x174, (s32) arg0 + 0x2C);
+    temp = M2C_FIELD(arg0, s32 *, 0x10) + 0x180;
+    if (arg0 != NULL) {
+        arg0->destroy(-1);
+        fn_8029CEC0((void *) temp, arg0);
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), s32 *, 0x148) -= 1;
+    OSRestoreInterrupts(level);
+}
+
 extern "C" void fn_802AB5D0(VDtorObj *arg0) {
     s32 level;
     s32 temp;
@@ -469,6 +491,39 @@ void fn_802AB790(s32 arg0) {
 void fn_802AB7A0(s32 arg0) {
     M2C_UNK fn_802A8E50(s32);
     fn_802A8E50(arg0 - 0xB4);
+}
+
+void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    typedef struct {
+        f32 a;
+        f32 b;
+        s32 c;
+        s32 d;
+    } Item;
+    M2C_UNK fn_802989B0(void *, s32, s32);
+    M2C_UNK fn_802A8CA0(void *);
+    extern u8 lbl_80415E78[];
+    extern f32 lbl_80575170;
+    Item *p;
+    Item *end;
+
+    fn_802989B0(arg0, arg2, arg3);
+    M2C_FIELD(arg0, void **, 0) = lbl_80415E78;
+    fn_802A8CA0((char *) arg0 + 0x110);
+    M2C_FIELD(arg0, s32 *, 0xE28) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE2C) = arg1;
+    M2C_FIELD(arg0, f32 *, 0xE30) = lbl_80575170;
+    M2C_FIELD(arg0, f32 *, 0xE34) = lbl_80575170;
+    M2C_FIELD(arg0, s32 *, 0xE38) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE3C) = 0;
+    end = (Item *) ((char *) arg0 + 0xEB0);
+    for (p = (Item *) ((char *) arg0 + 0xE40); p < end; p++) {
+        p->a = lbl_80575170;
+        p->b = lbl_80575170;
+        p->c = 0;
+        p->d = 0;
+    }
+    return arg0;
 }
 
 #pragma cplusplus on
