@@ -72,6 +72,7 @@ typedef struct AlarmOwner {
     u8 pad3C[4];
     u8 alarm0[0x30];
     u8 alarm1[0x30];
+    u8 padA0[8];
 } AlarmOwner;
 
 typedef struct ListHead {
