@@ -545,16 +545,16 @@ void fn_80185554(void *arg0) {
     M2C_UNK fn_80363074();
     extern s32 lbl_805709A0;
     extern const f32 lbl_805732FC;
-    void *temp_r30;
-    u64 temp_r31;
+    u64 value;
+    void *obj;
 
     if ((M2C_FIELD(arg0, s32 *, 4) & 0x20000000) && !(M2C_FIELD(arg0, s32 *, 0x4C) & 2)
         && (lbl_805732FC != M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 8))) {
         fn_8019B20C();
-        temp_r30 = (void *) lbl_805709A0;
-        temp_r31 = M2C_FIELD(arg0, u32 *, 0x50);
-        fn_80362BB0(temp_r30);
-        M2C_FIELD(M2C_FIELD(temp_r30, void **, 0x120), u16 *, 0x42) = temp_r31 & 0xFFFF;
+        obj = (void *) lbl_805709A0;
+        value = M2C_FIELD(arg0, u32 *, 0x50);
+        fn_80362BB0(obj);
+        M2C_FIELD(M2C_FIELD(obj, void **, 0x120), u16 *, 0x42) = value & 0xFFFF;
         fn_80363074(lbl_805709A0);
     }
 }
@@ -3491,12 +3491,17 @@ s32 fn_801A16F8(s32 arg0, s32 arg1, s32 arg2) {
 #pragma push
 #pragma dont_inline off
 s32 fn_801A1818(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
-    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
+    s32 fn_801A0C20(s32, s32, s32, s32, s32, f32);
+    extern void *lbl_8056FF88;
+    void *p;
+    void *q;
 
-    if (GetUnk9C() == NULL) {
+    p = lbl_8056FF88;
+    q = p != NULL ? M2C_FIELD(p, void **, 0x9C) : NULL;
+    if (q == NULL) {
         return -1;
     }
-    return fn_801A0C20(M2C_FIELD(GetUnk9C(), s32 *, 0x48), arg0, arg1, arg2, arg3, farg0);
+    return fn_801A0C20(M2C_FIELD(p != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0, arg1, arg2, arg3, farg0);
 }
 #pragma pop
 
@@ -3508,9 +3513,14 @@ void fn_801A187C(void) {
 #pragma dont_inline off
 void fn_801A1880(s32 arg0) {
     void fn_801A0DC8(s32, s32);
+    extern void *lbl_8056FF88;
+    void *p;
+    void *q;
 
-    if (GetUnk9C() != NULL) {
-        fn_801A0DC8(M2C_FIELD(GetUnk9C(), s32 *, 0x48), arg0);
+    p = lbl_8056FF88;
+    q = p != NULL ? M2C_FIELD(p, void **, 0x9C) : NULL;
+    if (q != NULL) {
+        fn_801A0DC8(M2C_FIELD(p != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0);
     }
 }
 #pragma pop
@@ -4220,10 +4230,11 @@ void fn_801AAA58(void *arg0, void *arg1) {
             return;
         }
         if (M2C_FIELD(M2C_FIELD(arg1, void **, 0x8C), void **, 4) == arg1) {
-            fn_801A9764(arg0, arg1);
-        } else {
-            return;
+            goto call;
         }
+        return;
+call:
+        fn_801A9764(arg0, arg1);
     }
 }
 #pragma pop
