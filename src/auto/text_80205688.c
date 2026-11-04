@@ -112,7 +112,7 @@ void fn_80209170(void *arg0) {
 }
 
 void fn_80209200(void *arg0, s32 arg1) {
-    M2C_UNK fn_802063A0();
+    void fn_802063A0();
     fn_802063A0();
     M2C_FIELD(arg0, s32 *, 0x10C) = arg1;
 }
