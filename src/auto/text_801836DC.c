@@ -4002,7 +4002,7 @@ void *fn_801CE1C4(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_80407208;
-        fn_801CE254(arg0, lbl_80407208);
+        fn_801CE254(arg0);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
