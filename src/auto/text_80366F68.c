@@ -1183,7 +1183,7 @@ s32 fn_80372408(void) {
 
 void fn_803725D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8037D2CC(s32, s32, s32);
-    void fn_8037CF7C(s32, s32);
+    void *fn_8037CF7C(s32, s32);
     s32 temp_r3;
 
     temp_r3 = M2C_FIELD(arg0, s32 *, 0x14);
@@ -1274,7 +1274,7 @@ void fn_80373900(void) {
 
 void fn_80373AEC(void *arg0, s32 arg1) {
     M2C_UNK fn_8037D2CC(s32, s32, s32);
-    void fn_8037CF7C(s32, s32);
+    void *fn_8037CF7C(s32, s32);
     s32 temp_r3;
 
     temp_r3 = M2C_FIELD(arg0, s32 *, 0x14);
