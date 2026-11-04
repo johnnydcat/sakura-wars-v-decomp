@@ -12780,6 +12780,14 @@ void *fn_8013A74C(void *arg0) {
     return arg0;
 }
 
+void fn_8013A810(void *arg0);
+s32 fn_8013A790(void *arg0, s32 arg1) {
+    if (arg1 == 0x15) {
+        fn_8013A810(arg0);
+    }
+    return 0;
+}
+
 void fn_8013A8F4(s32 arg0, s32 arg1) {
     M2C_UNK fn_8013A87C(void *, s32);
     fn_8013A87C((void *)(arg0 - 0x34), arg1);
