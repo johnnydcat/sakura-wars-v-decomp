@@ -1972,7 +1972,7 @@ M2C_UNK fn_80013358(s32 arg0, s32 arg1) {
     if (arg1 >= 2) {
         return;
     }
-    temp = M2C_FIELD(arg0 + arg1 * 0x118, void **, 0x450);
+    temp = M2C_FIELD((u8 *) arg0 + arg1 * 0x118, void **, 0x450);
     if (temp != NULL) {
         fn_80230C80(temp);
         return;
@@ -12537,7 +12537,7 @@ s64 fn_8006588C(void *arg0) {
     return M2C_FIELD(fn_8006583C(arg0), s64 *, 0x44);
 }
 
-s32 fn_800658B8(void *arg0, s32 arg1) {
+s32 fn_800658B8(const void *arg0, s32 arg1) {
     s32 fn_800B48AC(void *, s32);
     void *node;
     s32 i;
