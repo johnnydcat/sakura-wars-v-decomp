@@ -6339,6 +6339,25 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     return ret;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801C548C(void *);
+extern "C" void fn_801C06D0(ActorVt *arg0, s32 arg1) {
+    extern void *lbl_8056FF88;
+
+    M2C_FIELD(arg0, s32 *, 0x3B4) = arg1;
+    if (arg1 == 1) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x2F14) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x2F58) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x2F10) = 0;
+        fn_801C548C(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL);
+    }
+    arg0->v22();
+    fn_801B8538((s32) arg0);
+    arg0->v42();
+    fn_801B7C8C((s32) arg0);
+}
+#pragma cplusplus reset
+
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline off
