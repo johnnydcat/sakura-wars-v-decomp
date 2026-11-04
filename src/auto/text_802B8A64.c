@@ -4461,7 +4461,7 @@ void fn_8031BA80(void) {
 #pragma dont_inline on
 void fn_8031BAB0(void) {
     M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
-    M2C_UNK fn_803127D0();
+    void fn_803127D0(void);
     M2C_UNK fn_80312810(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80312EA0(M2C_UNK);
     M2C_UNK fn_80314AA0(M2C_UNK);
