@@ -11154,6 +11154,22 @@ void *fn_8028AD0C(void *arg0) {
     return arg0;
 }
 
+void *fn_8028AD60(void *arg0, s32 arg1) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+
+    if (arg0 == NULL) {
+        return NULL;
+    }
+    if (arg1 < 0) {
+        return NULL;
+    }
+    memset(arg0, 0, 0x48);
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    return arg0;
+}
+
 s32 fn_8028ADD4(void *arg0, u32 arg1) {
     u8 *owner;
     u8 *entry;
