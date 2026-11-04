@@ -5354,7 +5354,7 @@ void fn_803A43E8(s32 arg0, s32 arg1) {
 
 void fn_803A43F4(s32 arg0, s32 arg1) {
     M2C_UNK fn_803A33DC(s32, s32, void (*)());
-    void fn_803A3FC8();
+    s32 fn_803A3FC8();
 
     fn_803A33DC(arg0, arg1, (void (*)()) fn_803A3FC8);
 }
