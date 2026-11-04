@@ -147,7 +147,7 @@ s32 fn_8036969C(void) {
 
 void *fn_803696A4(void *arg0) {
     M2C_UNK fn_8035F2E4(void *, s32);
-    M2C_UNK fn_803698A0(void *, u8 *);
+    void fn_803698A0(void *, u8 *);
     extern u8 lbl_80438C20[32];
 
     fn_8035F2E4(arg0, 0);
