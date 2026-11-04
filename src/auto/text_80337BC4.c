@@ -966,6 +966,40 @@ void fn_8033AB50(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 3;
 }
 
+M2C_UNK fn_8033AB60(s32 arg0) {
+    extern s32 lbl_804E7AEC[8];
+    void fn_803387F0(void *);
+    void fn_80339510(void *);
+    void fn_8035A870(void *);
+    void fn_8033A150(void *);
+    u8 *entry;
+    u8 *owner;
+    u8 *slot;
+
+    entry = (u8 *) lbl_804E7AEC[0] + arg0 * 0x4C;
+    owner = M2C_FIELD(entry, u8 **, 8);
+    if (owner != NULL) {
+        if (M2C_FIELD(entry, s32 *, 0x20) == 0 && M2C_FIELD(M2C_FIELD(entry, void **, 4), u16 *, 0x38) == 0) {
+            slot = owner + (M2C_FIELD(entry, u8 *, 0xC) << 9) + (M2C_FIELD(entry, u8 *, 0xD) * 4);
+            if (M2C_FIELD(slot, u8 **, 0x408) == entry) {
+                M2C_FIELD(slot, u8 **, 0x408) = NULL;
+            }
+            M2C_FIELD(entry, u32 *, 0x30) = 4;
+        }
+        fn_8033A150(entry);
+        if (M2C_FIELD(entry, u32 *, 0x30) == 4) {
+            M2C_FIELD(entry, void **, 8) = NULL;
+            fn_803387F0(M2C_FIELD(entry, void **, 4));
+            fn_80339510(M2C_FIELD(M2C_FIELD(entry, void **, 4), void **, 0x18));
+            fn_8035A870(M2C_FIELD(entry, void **, 4));
+            M2C_FIELD(owner, s32 *, 0x404) -= 1;
+            return;
+        }
+        fn_8033A300((SeqTrack *) entry);
+        fn_8033A5C0(entry);
+    }
+}
+
 #pragma push
 #pragma auto_inline off
 void fn_8033B040(ModNode *node, ModHeader *hdr) {
@@ -4734,7 +4768,7 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
 fail:
     return 0;
 }
-#pragma auto_inline reset
+#pragma dont_inline reset
 
 #pragma push
 #pragma dont_inline on
