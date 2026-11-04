@@ -1923,6 +1923,18 @@ void *fn_800F5CA0(void *arg0) {
     return arg0;
 }
 
+void fn_800F5E58(void *arg0) {
+    M2C_UNK fn_8018CD3C();
+    M2C_UNK fn_800F47DC();
+    M2C_UNK fn_801B28A4(s32);
+
+    fn_8018CD3C();
+    fn_800F47DC();
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C) != 0) {
+        fn_801B28A4(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C));
+    }
+}
+
 void fn_800F6AA4(void) {
     M2C_UNK fn_8039E1C8(M2C_UNK);
     fn_8039E1C8(3);
