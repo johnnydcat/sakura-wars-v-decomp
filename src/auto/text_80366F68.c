@@ -1414,6 +1414,35 @@ void fn_8036FDD4(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x6C) = farg0;
 }
 
+s32 fn_8036FDE4(void *arg0) {
+    s32 fn_80398094(void *);
+    void *fn_8037CF7C(s32, s32);
+    M2C_UNK fn_8036A57C(s32, s32);
+    M2C_UNK fn_803980E8(void *, void *);
+    M2C_UNK fn_803969DC(void *, void *, s32, void *, f32);
+    typedef struct {
+        u8 pad[0x3C];
+        u8 unk3C[0x20];
+        u8 unk5C[0x10];
+        f32 unk6C;
+        s32 unk70;
+        s32 unk74;
+        void *unk78;
+    } S;
+    S *obj = arg0;
+
+    if (obj->unk78 == NULL) {
+        obj->unk78 = fn_8037CF7C(fn_80398094(obj->unk3C), 0);
+        if (obj->unk78 == NULL) {
+            fn_8036A57C(3, 0x71);
+            return 0;
+        }
+        fn_803980E8(obj->unk78, obj->unk3C);
+    }
+    fn_803969DC(obj->unk78, obj->unk3C, obj->unk70, obj->unk5C, obj->unk6C);
+    return 1;
+}
+
 #pragma push
 #pragma dont_inline on
 s32 fn_8036FE6C(void *arg0, s32 arg1) {
