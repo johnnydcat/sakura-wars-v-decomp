@@ -39,13 +39,9 @@ static inline u64 SwapU64(u64 v) {
         u64 q;
         u32 w[2];
     } r;
-    u32 a;
-    u32 b;
 
-    a = ((u32 *)&v)[0];
-    b = ((u32 *)&v)[1];
-    r.w[1] = __lwbrx(&a, 0);
-    r.w[0] = __lwbrx(&b, 0);
+    r.w[0] = SwapU32(((u32 *)&v)[1]);
+    r.w[1] = SwapU32(((u32 *)&v)[0]);
     return r.q;
 }
 
@@ -5458,6 +5454,22 @@ void fn_803A8EA8(M2C_UNK arg0, M2C_UNK arg1) {
 
 s32 fn_803A9750(s32 arg0, s32 arg1) {
     return arg0 - arg1;
+}
+
+s32 fn_803A9B84(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    s32 fn_803A97E0(s32, void *, s32, u8 *, s32);
+    s32 fn_803A9AE4(s32, s32, void *, u8 *);
+    u8 sp8[0x2C];
+    s32 temp_r3;
+
+    temp_r3 = fn_803A9AE4(arg1, arg2, arg3, sp8);
+    if (temp_r3 < 0) {
+        return 0;
+    }
+    if (temp_r3 == M2C_FIELD(arg3, u8 *, 6)) {
+        return 1;
+    }
+    return fn_803A97E0(arg0, arg3, arg1, sp8, temp_r3) != 0;
 }
 
 s32 fn_803AA360(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) {
