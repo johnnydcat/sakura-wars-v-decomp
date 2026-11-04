@@ -1852,6 +1852,12 @@ s32 fn_803155C0(s32 arg0){
  return temp;
 }
 
+void fn_80315ED0(s32 arg0) {
+    M2C_UNK fn_80315B30(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+    fn_80315B30(arg0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+}
+
 void fn_80315F20(void) {
 
 }
@@ -2367,10 +2373,10 @@ s32 fn_80323B50(void *arg0, void *arg1) {
     s32 fn_8021C530(void *, s32);
     extern s32 lbl_80422FF8[];
     extern s32 lbl_804238F8[];
-    s32 i;
-    void *key;
-    s32 result;
     s32 n;
+    s32 result;
+    void *key;
+    s32 i;
     s32 *p;
 
     n = M2C_FIELD(arg0, s32 *, 0xC);
