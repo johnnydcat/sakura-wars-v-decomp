@@ -1562,6 +1562,14 @@ extern "C" void *fn_800F2DD8(void *arg0) {
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(2, 1, -1);
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800F2E48(void *arg0) {
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(2);
+    fn_80197A08(arg0);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma dont_inline on
