@@ -505,6 +505,18 @@ void fn_8036AF68(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x5C) = farg0;
 }
 
+f32 fn_8036AF70(void *arg0) {
+    extern const f32 lbl_805756F0;
+    f32 fn_8035FA74(void *);
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void **, 0x48);
+    if (temp_r3 == NULL) {
+        return lbl_805756F0;
+    }
+    return fn_8035FA74(temp_r3);
+}
+
 s32 fn_8036AFC8(void *arg0) {
     void *temp_r3;
 
