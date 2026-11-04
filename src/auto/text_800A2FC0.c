@@ -7461,6 +7461,24 @@ void *fn_800DCAA4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800DD110(void *arg0) {
+    extern Triple lbl_803ED910;
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x4C);
+    switch (temp_r4) {
+    case 0:
+        if (M2C_FIELD(arg0, s32 *, 4) & 0x10000000) {
+            M2C_FIELD(arg0, s32 *, 0x4C) = temp_r4 + 1;
+        }
+        break;
+    case 1:
+        M2C_FIELD(arg0, Triple *, 0x34) = lbl_803ED910;
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        break;
+    }
+}
+
 void fn_800DF8CC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x34) = 6;
 }
