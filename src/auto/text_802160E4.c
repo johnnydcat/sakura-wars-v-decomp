@@ -10045,6 +10045,25 @@ void fn_80271E0C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x90) = 0;
 }
 
+s32 fn_80272050(s32 arg0, s32 arg1) {
+    void *fn_80282778(s32, s32, void *);
+    void fn_8028280C(void *);
+    s32 fn_80282818(void *, s32 *);
+    u8 buffer[0x18];
+    s32 sp8;
+    void *temp_r3;
+
+    temp_r3 = fn_80282778(arg0, arg1, buffer);
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    if (fn_80282818(temp_r3, &sp8) == 0) {
+        sp8 = 0;
+    }
+    fn_8028280C(temp_r3);
+    return sp8;
+}
+
 void fn_802721A0(void *arg0) {
     void *fn_80282778(s32, s32, void *);
     void fn_80272210(void *, void *);
