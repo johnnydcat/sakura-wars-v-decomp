@@ -2229,6 +2229,17 @@ void fn_801A030C(void) {
     fn_8000FC40();
 }
 
+void fn_801A03D4(void) {
+    M2C_UNK fn_8000FC40();
+    M2C_UNK fn_80360EA0();
+    M2C_UNK fn_80363074(s32);
+    extern s32 lbl_805709A0;
+
+    fn_80360EA0();
+    fn_80363074(lbl_805709A0);
+    fn_8000FC40();
+}
+
 void fn_801A0400(void) {
 
 }
@@ -4226,6 +4237,20 @@ extern "C" void fn_801CE254(void *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
+
+void *fn_801CE4B4(void *arg0, u32 arg1) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x34);
+    while (p != NULL) {
+        if (M2C_FIELD(p, u32 *, 0) == arg1) {
+            return p;
+        }
+        p = M2C_FIELD(p, void **, 0x158);
+    }
+    return NULL;
+}
+
 #pragma cplusplus reset
 
 void *fn_801CF410(void *arg0, s32 arg1) {
