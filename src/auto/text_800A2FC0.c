@@ -1068,6 +1068,33 @@ s32 fn_800A89D4(void *arg0, u32 arg1) {
     return 0;
 }
 
+void *fn_800A8C9C(u32 *arg0, u32 arg1) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    extern char lbl_803B8E88[];
+    u32 raw;
+    u32 size;
+    u32 tag;
+
+    if (arg0 == NULL) {
+        return NULL;
+    }
+    do {
+        raw = arg0[2];
+        size = ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24));
+        if (size < 0x10) {
+            fn_8000ED4C(lbl_803B8E88);
+            break;
+        }
+        tag = arg0[0];
+        if (tag == arg1) {
+            return arg0;
+        }
+        raw = arg0[1];
+        arg0 = (u32 *) ((((raw >> 8) & 0xFF00) | (raw >> 24)) + (((raw << 8) & 0xFF0000) | (raw << 24)) + ((u8 *) arg0 + size));
+    } while (tag != 0x454F4643);
+    return NULL;
+}
+
 void *fn_800A8D38(u32 *arg0, u32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000ED4C(char *, ...);
     extern char lbl_803B8E88[];
@@ -1847,6 +1874,25 @@ void fn_800B351C(void) {
 
 }
 
+M2C_UNK fn_800B3520(void *arg0, s32 arg1) {
+    typedef struct Flags {
+        u32 active : 1;
+        u32 state : 2;
+    } Flags;
+
+    if (M2C_FIELD(arg0, Flags *, 4).active) {
+        return 0;
+    }
+    if (arg1 == 0) {
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    M2C_FIELD(arg0, Flags *, 4).active = 1;
+    M2C_FIELD(arg0, Flags *, 4).state = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    return 1;
+}
+
 void fn_800B3568(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1EC) = 0;
     M2C_FIELD(arg0, s32 *, 0x1F0) = 0;
@@ -2152,6 +2198,21 @@ s32 fn_800B47BC(void *arg0) {
 s32 fn_800B48AC(void) {
     s32 fn_800B47D8();
     return fn_800B47D8() == 0;
+}
+
+void *fn_800B48D4(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg1) {
+    s32 fn_800B4718(s32);
+    f32 fn_800B4758(s32);
+
+    if (arg0->type == 2) {
+        arg0->v.f += fn_800B4758(arg1);
+        return arg0;
+    }
+    if (arg0->type == 1) {
+        arg0->v.i += fn_800B4718(arg1);
+        return arg0;
+    }
+    return arg0;
 }
 
 void *fn_800B4944(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg1) {
