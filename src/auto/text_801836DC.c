@@ -64,6 +64,12 @@ static inline void *GetUnk9C(void) {
     return lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL;
 }
 
+static inline void *GetUnk68(void) {
+    extern void *lbl_8056FFC8;
+
+    return lbl_8056FFC8 != NULL ? M2C_FIELD(lbl_8056FFC8, void **, 0x68) : NULL;
+}
+
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -2882,14 +2888,10 @@ static inline void *fn_801AF46C_inner(void) {
 }
 
 void fn_801AF46C(void) {
-    extern void *lbl_8056FF88;
-    void *a;
     void *b;
 
-    a = lbl_8056FF88;
-    if ((a != NULL ? M2C_FIELD(a, void **, 0x88) : NULL) != NULL) {
-        b = a != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
-        b = M2C_FIELD(b, void **, 0x90);
+    if (fn_801AF46C_inner() != NULL) {
+        b = M2C_FIELD(fn_801AF46C_inner(), void **, 0x90);
         if (b != NULL && M2C_FIELD(b, s32 *, 0x4C) != 4 && M2C_FIELD(b, s32 *, 0x4C) != 5) {
             M2C_FIELD(b, s32 *, 0x4C) = 3;
         }
