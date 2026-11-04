@@ -44,6 +44,34 @@ extern "C" void fn_80079B64(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
+void *fn_80079480(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    void fn_80093C3C(void *, void *, s32);
+    void fn_80079690(void *);
+    void fn_80079524(void *);
+    extern u8 lbl_803E8960[];
+    extern f32 lbl_805718E8;
+    s32 var_r0;
+    void *temp_r4;
+
+    fn_80093C3C(arg0, arg1, 0x106);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803E8960;
+    fn_80079690(arg0);
+    fn_80079524(arg0);
+    M2C_FIELD(arg0, s32 *, 0xA0) = arg5;
+    var_r0 = 4;
+    M2C_FIELD(arg0, s32 *, 0x94) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x98) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x9C) = arg4;
+    if (arg4 == 0) {
+        var_r0 = 2;
+    }
+    M2C_FIELD(arg0, s32 *, 0xA4) = var_r0;
+    temp_r4 = M2C_FIELD(arg0, void **, 0xC0);
+    M2C_FIELD(temp_r4, f32 *, 0xAC) = lbl_805718E8;
+    M2C_FIELD(temp_r4, s32 *, 0xF0) = (s32) (M2C_FIELD(temp_r4, s32 *, 0xF0) | 0x80000000);
+    return arg0;
+}
+
 void fn_80079690(void *arg0) {
     extern const f32 lbl_805718EC;
 
