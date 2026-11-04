@@ -2658,7 +2658,7 @@ M2C_UNK fn_8036CD14(ListObj *arg0, s32 arg1) {
 }
 
 void fn_8036D040(s32 arg0) {
-    void fn_8036D058(s32, s32, s32);
+    s32 fn_8036D058(s32, s32, s32);
 
     if (arg0 == 0) {
         return;
@@ -2666,7 +2666,7 @@ void fn_8036D040(s32 arg0) {
     fn_8036D058(arg0, 1, 5);
 }
 
-void fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
+s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     void *fn_80362AA4(s32, s32, s32);
     s32 fn_80372F34(s32);
     void fn_803914A0(s32, s32);
