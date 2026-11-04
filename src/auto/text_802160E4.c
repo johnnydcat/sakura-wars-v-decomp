@@ -4468,6 +4468,14 @@ M2C_UNK fn_80244D70(void) {
     }
 }
 
+M2C_UNK fn_80245738(M2C_UNK arg0) {
+    extern HookCallback lbl_804611A0[];
+
+    if (lbl_804611A0[arg0].fn != NULL) {
+        lbl_804611A0[arg0].fn(lbl_804611A0[arg0].arg);
+    }
+}
+
 void fn_80245854(s32 arg0, s32 arg1) {
     extern s32 lbl_80460E48[];
 
