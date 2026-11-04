@@ -2158,6 +2158,7 @@ extern "C" void fn_8018FAF8(void *arg0) {
     M2C_FIELD(fn_800A6B60(), u32 *, 0x18) &= 0xF10F7FFF;
     ((void (*)(void *)) fn_801BE2D0)(arg0);
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_8019ECE0(void *, s32, s32, f32);
