@@ -4584,10 +4584,10 @@ void fn_803AC664(s32 arg0, s32 arg1, ...) {
     va_end(ap);
 }
 
-void fn_803AC888(s32 arg0, char *buf, s32 size, const char *fmt, va_list args) {
-    s32 vsnprintf(char *, s32, const char *, va_list);
+void fn_803AC888(s32 arg0, s32 buf, s32 size, const char *fmt, va_list args) {
+    s32 vsnprintf(s32, s32, const char *, va_list);
 
-    (size + buf)[-1] = 0;
+    *(s8 *)(size + buf - 1) = 0;
     vsnprintf(buf, size - 1, fmt, args);
 }
 
@@ -4616,6 +4616,39 @@ s32 fn_803ACD20(s32 arg0, s32 size) {
     rep->length = 0;
     rep->refcount = 1;
     rep->data[0] = 0;
+    return (s32)rep;
+}
+
+s32 fn_803ACD98(s32 arg0, const void *data, s32 size, s32 reserve) {
+    M2C_UNK fn_8037CF7C(s32, M2C_UNK);
+    void fn_80379EB8(const char *, ...);
+    void *memmove(void *, const void *, u32);
+    extern const char *lbl_8056FC14;
+    struct StrRep {
+        s32 capacity;
+        s32 length;
+        s32 refcount;
+        char data[1];
+    } *rep;
+    s32 capacity;
+
+    if (reserve < size) {
+        reserve = size;
+    }
+    capacity = 0x10;
+    while (capacity <= reserve) {
+        capacity *= 2;
+    }
+    rep = (struct StrRep *)fn_8037CF7C(capacity + 0xC, 0);
+    if (rep == NULL) {
+        fn_80379EB8(lbl_8056FC14);
+        return 0;
+    }
+    rep->capacity = capacity;
+    rep->length = size;
+    rep->refcount = 1;
+    memmove(rep->data, data, size);
+    rep->data[size] = 0;
     return (s32)rep;
 }
 
