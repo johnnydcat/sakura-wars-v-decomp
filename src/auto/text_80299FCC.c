@@ -295,9 +295,6 @@ void *fn_8029B810(void *arg0, s32 arg1) {
 }
 
 void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    void fn_802B29A0(void *, s32, s32);
-    void fn_802B2A70(void *);
-    extern u8 lbl_80415980[];
     s32 result;
 
     if (M2C_FIELD(arg0, const u8 *, 0x188) == 0) {
@@ -306,16 +303,12 @@ void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s3
     if (arg2 < 0x78) {
         return NULL;
     }
-    result = fn_803039D0_checked(arg3);
+    result = fn_803039D0(arg3);
     if (result < 0) {
         return NULL;
     }
     if (arg1 != NULL) {
-        fn_802B2A70(arg1);
-        M2C_FIELD(arg1, s32 *, 0x70) = arg4;
-        M2C_FIELD(arg1, u8 **, 0) = lbl_80415980;
-        M2C_FIELD(arg1, s32 *, 0x74) = arg5;
-        fn_802B29A0(arg1, arg4, 0);
+        MemStream_ctor(arg1, result, arg4, arg5);
     }
     return arg1;
 }
@@ -902,24 +895,24 @@ void fn_8029E7B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-void *fn_8029E7C0(void *arg0) {
+AlarmOwner *fn_8029E7C0(AlarmOwner *arg0) {
     M2C_UNK OSCreateAlarm(void *);
     M2C_UNK fn_8034B4F0(void *, void *);
 
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 1) = 0;
-    M2C_FIELD(arg0, s8 *, 2) = 0;
-    M2C_FIELD(arg0, s8 *, 3) = 0;
-    M2C_FIELD(arg0, s8 *, 4) = 0;
-    M2C_FIELD(arg0, s8 *, 5) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    OSCreateAlarm(&M2C_FIELD(arg0, u8 *, 0x40));
-    fn_8034B4F0(&M2C_FIELD(arg0, u8 *, 0x40), arg0);
-    OSCreateAlarm(&M2C_FIELD(arg0, u8 *, 0x70));
-    fn_8034B4F0(&M2C_FIELD(arg0, u8 *, 0x70), arg0);
+    arg0->flags[0] = 0;
+    arg0->flags[1] = 0;
+    arg0->flags[2] = 0;
+    arg0->flags[3] = 0;
+    arg0->flags[4] = 0;
+    arg0->flags[5] = 0;
+    arg0->unk8 = 0;
+    arg0->unkC = 0;
+    arg0->unk10 = 0;
+    arg0->unk38 = 0;
+    OSCreateAlarm(arg0->alarm0);
+    fn_8034B4F0(arg0->alarm0, arg0);
+    OSCreateAlarm(arg0->alarm1);
+    fn_8034B4F0(arg0->alarm1, arg0);
     return arg0;
 }
 
