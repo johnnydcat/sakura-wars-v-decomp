@@ -1,6 +1,12 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void fn_802A0A50_load(void *arg0, s32 arg3, s32 arg4) {
+    M2C_UNK fn_8029FD30(void *, s32, s32);
+
+    fn_8029FD30((u8 *) arg0 + 0x110, arg3, arg4);
+}
+
 #pragma cplusplus on
 struct FxObj {
     virtual void destroy(s32 flag);
