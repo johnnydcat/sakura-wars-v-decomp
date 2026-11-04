@@ -6055,6 +6055,15 @@ s32 fn_80111D70(void *arg0, void *arg1) {
     return 0;
 }
 
+void fn_80112010(void *arg0) {
+    M2C_UNK fn_80196500(void *);
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2710);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2711);
+    fn_80196500(arg0);
+}
+
 #pragma dont_inline on
 s32 fn_801123D0(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
