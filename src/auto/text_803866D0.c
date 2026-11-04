@@ -2040,7 +2040,7 @@ void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8039E338(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8039E2BC(s32, s32);
+    void fn_8039E2BC(s32, s32);
     void fn_8039E270(void);
 
     fn_8039E270();
