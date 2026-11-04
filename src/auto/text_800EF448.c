@@ -17141,14 +17141,13 @@ void *fn_80146690(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     extern u8 lbl_80401334[];
     extern const u8 lbl_803BF8B0[];
-    extern f32 lbl_80572EE0;
 
     fn_801474CC(arg0, arg1, 3, arg2);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80401334;
     M2C_FIELD(arg0, void **, 0x14) = lbl_80401334 + 0xC;
     M2C_FIELD(arg0, s32 *, 0) = 0x4E41414E;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, f32 *, 0x40) = *(const f32 *) &lbl_80572EE0;
+    M2C_FIELD(arg0, f32 *, 0x40) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     fn_8000ECA8((void *) (lbl_803BF8B0 + 0x6C));
