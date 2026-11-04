@@ -1444,9 +1444,9 @@ void fn_8019EED4(void *arg0, f32 farg0) {
         M2C_FIELD(arg0, s32 *, 0x38) = -1;
         return;
     }
+    M2C_FIELD(arg0, f32 *, 0x50) = lbl_80573510 / farg0;
     M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80573514;
     M2C_FIELD(arg0, s32 *, 0x38) = 0xFFFFFF;
-    M2C_FIELD(arg0, f32 *, 0x50) = lbl_80573510 / farg0;
 }
 
 void fn_8019EF2C(void *arg0, s32 arg1, f32 farg0) {
