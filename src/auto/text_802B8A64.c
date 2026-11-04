@@ -1207,6 +1207,36 @@ s32 fn_80302F30(void) {
     return lbl_80570458;
 }
 
+void *fn_80302FF0(void *arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern void *lbl_80570474;
+    extern void *lbl_80570464;
+    extern s32 lbl_80570460;
+    M2C_UNK level = OSDisableInterrupts();
+    M2C_UNK level2;
+
+    if (lbl_80570474 == arg0) {
+        lbl_80570464 = arg0;
+        lbl_80570460 = 1;
+        OSRestoreInterrupts(level);
+        return arg0;
+    }
+    if (M2C_FIELD(arg0, u32 *, 4) < M2C_FIELD(lbl_80570474, u32 *, 4)) {
+        lbl_80570464 = arg0;
+        lbl_80570460 = 1;
+        if (M2C_FIELD(lbl_80570474, u32 *, 0) == 1) {
+            level2 = OSDisableInterrupts();
+            *(volatile u16 *) 0xCC00500A = (*(volatile u16 *) 0xCC00500A & ~0xA8) | 2;
+            OSRestoreInterrupts(level2);
+        }
+        OSRestoreInterrupts(level);
+        return arg0;
+    }
+    OSRestoreInterrupts(level);
+    return NULL;
+}
+
 void fn_803030B0(s32 arg0, ...) {
 
 }
