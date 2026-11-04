@@ -3648,19 +3648,19 @@ void fn_8001A204(void *arg0) {
 }
 
 void fn_8001A298(void *arg0) {
-    struct Flags { u32 pad : 4; u32 done : 1; };
     M2C_UNK fn_8001A3EC(void *, u32);
     M2C_UNK fn_8001A768(void *);
     M2C_UNK fn_8001A7B0(void *);
     s32 fn_8001EA6C(void *, u32);
     void *temp_r5;
+    u32 *flags = (u32 *) arg0;
     u32 i;
 
-    if (M2C_FIELD(arg0, u32 *, 0) & 0x08000000) {
+    if (*flags & 0x08000000) {
         return;
     }
     temp_r5 = M2C_FIELD(arg0, void **, 0x70);
-    M2C_FIELD(arg0, struct Flags *, 0).done = 1;
+    *(u32 *) arg0 = *(u32 *) arg0 | 0x08000000;
     if (temp_r5 != 0) {
         fn_8001EA6C(temp_r5, M2C_FIELD(arg0, u32 *, 8));
         for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xB0); i++) {
