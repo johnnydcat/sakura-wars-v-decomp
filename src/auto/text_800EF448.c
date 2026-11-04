@@ -16118,6 +16118,19 @@ void fn_80146428(void) {
 
 }
 
+void fn_80146C3C(void *arg0) {
+    extern void *lbl_8056FFC8;
+    extern f32 lbl_80572EE0;
+    f32 step;
+    u32 masked;
+
+    if (M2C_FIELD(arg0, s32 *, 0x34) == 4) {
+        masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
+        step = masked == 0x0ED00000 ? lbl_80572EE0 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+        M2C_FIELD(arg0, f32 *, 0x40) += step;
+    }
+}
+
 void fn_801470A0(void *arg0) {
     M2C_UNK fn_801A5B18(void *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32);
     extern f32 lbl_80572EE0;
