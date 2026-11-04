@@ -2,6 +2,25 @@
 #include "common.h"
 
 #pragma cplusplus on
+struct VNodeBase {
+    u8 pad[8];
+};
+struct VNode : VNodeBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void destroy();
+};
+extern "C" {
+void *fn_802939F0(void);
+void fn_80294060(void *, void *, void *);
+void fn_802940D0(void *, void *);
+void fn_802A8020(void *);
+void fn_80351040(void *, u32 *, s32);
+void fn_802A7D80();
+}
+#pragma cplusplus reset
+#pragma cplusplus on
 struct VObj {
     virtual void slot0();
     virtual void slot1(s32);
