@@ -636,6 +636,26 @@ s32 fn_8022811C(void) {
     return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
 }
 
+void fn_80228F9C(s32 arg0) {
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80226C50(s32, s32 *, M2C_UNK);
+    M2C_UNK fn_802282E8(s32 *, s32, s32 *, M2C_UNK, M2C_UNK);
+    extern u8 gTRKExceptionStatus_8040C3D0[16];
+    s32 size;
+    s32 value;
+    s32 buf[0x10];
+
+    fn_8022502C(buf, 0, 0x40);
+    buf[0] = 0x40;
+    *(u8 *) &buf[1] = 0x91;
+    buf[2] = M2C_FIELD(gTRKExceptionStatus_8040C3D0, s32 *, 0);
+    size = 4;
+    fn_802282E8(&value, M2C_FIELD(gTRKExceptionStatus_8040C3D0, s32 *, 0), &size, 0, 1);
+    buf[3] = value;
+    buf[4] = M2C_FIELD(gTRKExceptionStatus_8040C3D0, u16 *, 8);
+    fn_80226C50(arg0, buf, 0x40);
+}
+
 s32 fn_8022915C(s32 arg0, s32 arg1) {
     extern u8 lbl_8044DF58[24];
     M2C_UNK TRKTargetSetStopped(M2C_UNK);
@@ -696,6 +716,23 @@ s32 fn_8022947C(void) {
     return 0;
 }
 
+void fn_80229570(s32 arg0, s32 arg1, s32 arg2) {
+    struct Code {
+        u32 m[10];
+    };
+    s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
+    extern const struct Code lbl_803CA718;
+    struct Code code = lbl_803CA718;
+    u32 base = (u32) arg1 << 21;
+    u32 insn = base | 0xE0030000;
+
+    if (arg2 != 0) {
+        insn = base | 0xF0030000;
+    }
+    code.m[0] = insn;
+    fn_80229828(arg0, (M2C_UNK (*)(s32, M2C_UNK *)) &code);
+}
+
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
     M2C_UNK fn_80224D90(void *, M2C_UNK);
     extern M2C_UNK lbl_8044E008[4];
@@ -749,6 +786,21 @@ u8 fn_80229940(void) {
     extern u8 lbl_805700E0;
     return lbl_805700E0;
 }
+
+typedef struct {
+    s32 count;
+    void *name;
+    u8 a[0x340];
+    u8 b[0x400];
+    u8 c[0x100];
+    u8 d[0x20];
+    s32 e;
+    s32 f;
+    s32 g;
+    s32 h;
+    s32 i;
+    s32 j;
+} S8044E4F0;
 
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -2895,13 +2947,14 @@ M2C_UNK fn_8024DF08(void *arg0, s32 arg1) {
 void fn_8024E50C(void) {
     M2C_UNK fn_80245CF0();
     extern s32 lbl_8046E568[];
-    s32 *p = lbl_8046E568;
+    s32 *p;
+    s32 i;
 
+    p = lbl_8046E568;
     fn_80245CF0();
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0;
+    for (i = 0; i < 4; i++) {
+        p[i] = 0;
+    }
 }
 
 #pragma dont_inline off
