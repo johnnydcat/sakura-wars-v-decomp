@@ -2268,6 +2268,25 @@ void fn_80017C44(void) {
     lbl_8056FD6C += 1;
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_80017D64(void *arg0) {
+    M2C_UNK fn_80017DB8();
+    M2C_UNK fn_800182E4();
+    void fn_8001895C(void *);
+
+    switch (M2C_FIELD(arg0, u32 *, 0x2F60)) {
+    case 0:
+        fn_80017DB8();
+        break;
+    case 1:
+        fn_800182E4();
+        fn_8001895C(arg0);
+        break;
+    }
+}
+#pragma pop
+
 void fn_8001895C(void *arg0) {
     M2C_UNK fn_80018F30();
     M2C_UNK fn_8001906C(void *, u8);
