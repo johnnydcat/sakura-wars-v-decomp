@@ -2009,6 +2009,15 @@ void fn_800B19A8(void *arg0) {
     fn_800B3520(arg0, 2);
 }
 
+void fn_800B1A98(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800B3520(void *, s32);
+
+    if (fn_800B3520(arg0, 4) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x1B8) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x1E0) = arg2;
+    }
+}
+
 void fn_800B1AF0(void *arg0) {
     M2C_UNK fn_800B3520(void *, s32);
     fn_800B3520(arg0, 5);
