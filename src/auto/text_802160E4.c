@@ -106,6 +106,15 @@ static inline s32 RunCallbacks(s32 type) {
     return result;
 }
 
+static inline void HookCounts_Clear(s32 *counts) {
+    counts[0] = 0;
+    counts[1] = 0;
+    counts[2] = 0;
+    counts[3] = 0;
+    counts[4] = 0;
+    counts[5] = 0;
+}
+
 typedef struct SavedInfo {
     u32 words[9];
 } SavedInfo;
@@ -9411,26 +9420,32 @@ s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8028678C(s32 arg0) {
+    struct Timer {
+        volatile s32 value;
+        volatile s32 period;
+    };
+    struct Counter {
+        volatile s32 count;
+        volatile s32 mode;
+        struct Timer timer;
+    };
     extern volatile s32 lbl_8048A028[];
     extern const s8 lbl_803D2208[];
-    volatile s32 *s = lbl_8048A028;
+    struct Counter *s = (struct Counter *)lbl_8048A028;
     s32 sp8;
-    void *t;
 
     if (fn_8023D288((s8 *)lbl_803D2208, &sp8) == 0) {
         arg0 = sp8;
     }
-    s[0]++;
-    if (s[0] <= 1 || s[1] != arg0) {
-        s[1] = arg0;
+    s->count++;
+    if (s->count <= 1 || s->mode != arg0) {
+        s->mode = arg0;
         if (arg0 == -1) {
-            t = (void *)(s + 2);
-            M2C_FIELD(t, volatile s32 *, 4) = 1;
-            s[2] = 0;
+            inline_set_period((volatile s32 *)&s->timer, 1);
+            s->timer.value = 0;
         } else {
-            t = (void *)(s + 2);
-            M2C_FIELD(t, volatile s32 *, 4) = *(u32 *)0x800000F8 >> 2;
-            s[2] = 0;
+            inline_set_period((volatile s32 *)&s->timer, *(u32 *)0x800000F8 >> 2);
+            s->timer.value = 0;
         }
     }
 }
