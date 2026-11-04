@@ -398,6 +398,7 @@ void fn_801FCEDC(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     M2C_FIELD(arg0, f32 *, 0xBC) = farg3;
 }
 
+#pragma dont_inline on
 void fn_801FDCA0(void *arg0) {
     void *fn_8001787C(s32);
     void fn_8009429C(void *, s32 *);
@@ -438,7 +439,7 @@ void fn_801FDCA0(void *arg0) {
         break;
     }
 }
-
+#pragma dont_inline off
 void fn_801FDD8C(void *arg0) {
     void fn_801FCC5C(void *);
     void fn_801FCBDC(void *);
