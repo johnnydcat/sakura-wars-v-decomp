@@ -111,6 +111,8 @@ static inline void fn_800A3FE8_release(void **ref) {
     }
 }
 
+s32 fn_800E49F4(void *arg0, s32 arg1, s32 arg2);
+
 static inline void call_8001B480(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
     s32 temp_r3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), s32 *, 0x120);
