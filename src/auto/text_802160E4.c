@@ -10033,6 +10033,20 @@ s32 fn_8026D930(void *arg0, void *arg1) {
     return 0;
 }
 
+s32 fn_8026D9C8(void *arg0, void *arg1) {
+    typedef struct Info {
+        u32 words[10];
+    } Info;
+    s32 fn_8026DDDC(void *);
+    s32 fn_8026DCA4(void *, s32);
+
+    if (fn_8026DDDC(arg0) != 0) {
+        return fn_8026DCA4(NULL, 0xFF020203);
+    }
+    *(Info *) arg1 = *(Info *) ((u8 *) arg0 + 0xA8);
+    return 0;
+}
+
 s32 fn_8026DCA4(void *arg0, s32 arg1) {
     extern void *lbl_80476174[];
     void (*temp_r12)(s32);
