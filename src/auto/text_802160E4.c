@@ -6742,7 +6742,7 @@ M2C_UNK fn_80244CD8(void) {
 }
 
 void fn_80244D04(void *arg0) {
-    M2C_UNK fn_80244ED8();
+    ED8_RET fn_80244ED8();
     fn_80244ED8();
 }
 
