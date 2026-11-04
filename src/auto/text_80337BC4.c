@@ -1344,6 +1344,14 @@ s32 fn_80355040(void) {
     return IpcBufferLo_8056F958;
 }
 
+void __OSInitIPCBuffer(void) {
+    extern s32 IpcBufferLo_8056F958;
+    extern s32 IpcBufferHi_80570788;
+
+    IpcBufferLo_8056F958 = *(s32 *) 0x80003130;
+    IpcBufferHi_80570788 = *(s32 *) 0x80003134;
+}
+
 void *fn_80355070(void *arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
