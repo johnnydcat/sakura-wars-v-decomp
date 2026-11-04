@@ -18,6 +18,11 @@ static inline f32 FrameStep_801D7708(void) {
     return (f32) *(volatile u32 *) lbl_8043B210 * M2C_FIELD(frame, volatile f32 *, 0x44);
 }
 
+typedef struct {
+    u8 pad[0x48];
+    s32 unk48;
+} Obj801D7628;
+
 void *fn_801D6E34(void *arg0) {
     void fn_801D6EE4(void *);
     M2C_UNK fn_800177E8();
