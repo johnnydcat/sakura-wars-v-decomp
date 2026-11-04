@@ -7,6 +7,8 @@ typedef struct { Elem8009 e; s32 idx; u8 pad[4]; } Init8009;
 typedef struct { Elem8009 e; u8 pad[0x10]; } Slot8009;
 typedef struct { u8 pad[0x70]; Slot8009 slots[1]; } Obj8009;
 
+typedef struct { u8 pad[0x94]; Obj8009 *obj; s32 unk98; s32 unk9C; f32 unkA0; f32 unkA4; f32 unkA8; f32 unkAC; } Sub8009;
+
 static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
     if (v > max) {
         v = max;
