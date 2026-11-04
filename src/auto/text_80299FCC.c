@@ -354,22 +354,24 @@ void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp8;
     s32 list;
     u8 *data;
-    s32 *node;
+    void *node;
+    s32 *block;
     s32 size;
 
     size = (arg1 + 0x1F) & ~0x1F;
-    node = fn_80342450(M2C_FIELD(arg0, s32 *, 0), size + 0x20, 0x20);
-    if (node == NULL) {
+    block = fn_80342450(M2C_FIELD(arg0, s32 *, 0), size + 0x20, 0x20);
+    if (block == NULL) {
         return NULL;
     }
-    data = (u8 *) node + 0x20;
-    if (node != NULL) {
-        node[0] = 0;
-        node[1] = 0;
-        node[2] = (s32) data;
-        node[3] = arg1;
-        node[4] = arg2;
-        node[5] = arg3;
+    node = block;
+    data = (u8 *) block + 0x20;
+    if (block != NULL) {
+        block[0] = 0;
+        block[1] = 0;
+        block[2] = (s32) data;
+        block[3] = arg1;
+        block[4] = arg2;
+        block[5] = arg3;
     }
     list = M2C_FIELD(arg0, s32 *, 0xC);
     sp8 = list + 0xC;
