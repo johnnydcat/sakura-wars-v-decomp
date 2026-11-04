@@ -549,10 +549,11 @@ s32 fn_8014D518(void *arg0, s32 arg1) {
     return 1;
 }
 
+#pragma push
+#pragma dont_inline off
 void fn_8014D564(void *arg0) {
-    u32 value;
     void *e;
-    s32 tag;
+    u32 value;
     s32 j;
     s32 i;
 
@@ -563,14 +564,13 @@ void fn_8014D564(void *arg0) {
     }
     fn_8014BCB0(arg0);
     for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x5C); j++) {
-        tag = 0x534C4341;
-        value = __lwbrx(&tag, 0);
+        value = swap32(0x534C4341);
         e = M2C_FIELD(arg0, void ***, 0x58)[j];
         M2C_FIELD(e, s32 *, 0xA4) |= 0x10;
         M2C_FIELD(e, u32 *, 0xC8) = value;
     }
 }
-
+#pragma pop
 void fn_8014E4EC(void *arg0, s32 arg1) {
     M2C_UNK fn_80165394(void *, s32, f32, s32, s32, f32);
     M2C_UNK fn_8014E918(void *);
