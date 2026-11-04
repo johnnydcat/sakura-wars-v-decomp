@@ -470,7 +470,7 @@ void fn_80096AD8(void *arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" Af8Ret fn_80096AF8(void *arg0, s32 arg1, void *arg2, s32 arg3) {
+extern "C" void fn_80096AF8(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 spC;
     s32 sp8;
     Obj *obj;
@@ -513,17 +513,15 @@ extern "C" Af8Ret fn_80096AF8(void *arg0, s32 arg1, void *arg2, s32 arg3) {
             fn_800973F4((void *) arg1, arg3);
         }
         fn_800974A4((void *) arg1);
-        goto end;
+        return;
 fail:
-        ret = 0;
-        M2C_FIELD(arg0, s32 *, 0xC) = ret;
-        M2C_FIELD(arg0, s32 *, 0x10) = ret;
-        M2C_FIELD(arg0, s32 *, 0x14) = ret;
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        M2C_FIELD(arg0, s32 *, 0x14) = 0;
         M2C_FIELD(arg0, s32 *, 0x18) = -1;
-        M2C_FIELD(arg0, s32 *, 0x24) = ret;
+        M2C_FIELD(arg0, s32 *, 0x24) = 0;
         M2C_FIELD(arg0, s32 *, 0x1C) = -1;
     }
-end:;
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
