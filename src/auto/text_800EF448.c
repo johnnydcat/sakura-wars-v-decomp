@@ -9817,6 +9817,11 @@ void fn_8012C130(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+void fn_8012C3A0(void) {
+    M2C_UNK fn_801A5778();
+    fn_801A5778();
+}
+
 void fn_8012C49C(s32 arg0, s32 arg1) {
     M2C_UNK fn_8012C424(void *, s32);
     fn_8012C424((void *)(arg0 - 0x34), arg1);
