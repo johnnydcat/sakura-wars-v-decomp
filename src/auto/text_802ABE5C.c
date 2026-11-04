@@ -119,6 +119,43 @@ void *fn_802ABEA0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_802ABEE0(void) {
+    M2C_UNK __register_global_object(void *, void *, void *);
+    M2C_UNK OSInitThreadQueue(void *);
+    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    void *fn_802ABF80(void *, s32);
+    void *fn_802ABFF0(void *, s32);
+    void fn_802AC050(void *);
+    extern u8 lbl_804A6538[12];
+    extern u8 lbl_804A6544[60];
+    extern s8 lbl_805701D0;
+
+    if (lbl_805701D0 == 0) {
+        fn_80215630(lbl_804A6544, fn_802AC050, fn_802ABFF0, 0xC, 3);
+        M2C_FIELD(lbl_804A6544, s32 *, 0x24) = 0;
+        M2C_FIELD(lbl_804A6544, u8 *, 0x28) = 0;
+        OSInitThreadQueue(lbl_804A6544 + 0x2C);
+        OSInitThreadQueue(lbl_804A6544 + 0x34);
+        __register_global_object(lbl_804A6544, fn_802ABF80, lbl_804A6538);
+        lbl_805701D0 = 1;
+    }
+    return lbl_804A6544;
+}
+
+void *fn_802ABF80(void *arg0, s32 arg1) {
+    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK fn_8000D810(void *);
+    void *fn_802ABFF0(void *, s32);
+
+    if (arg0 != NULL) {
+        fn_80215728(arg0, fn_802ABFF0, 0xC, 3);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void *fn_802ABFF0(void *arg0, s32 arg1) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_8000D810(void *);
