@@ -209,6 +209,35 @@ s32 fn_802BABE0(s32 arg0) {
     return old;
 }
 
+void fn_802BB4A0(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK OSSleepThread(void *);
+    extern s32 lbl_805702EC;
+    extern u8 lbl_805702C8[8];
+    M2C_UNK level = OSDisableInterrupts();
+    u32 count = lbl_805702EC;
+
+    do {
+        OSSleepThread(lbl_805702C8);
+    } while (count == lbl_805702EC);
+    OSRestoreInterrupts(level);
+}
+
+void fn_802BC580(s32 arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern void fn_802BB500(void *, void *, void *, void *, void *);
+    extern u8 lbl_804A66D8[];
+    extern s32 lbl_80570290;
+    M2C_UNK level = OSDisableInterrupts();
+
+    M2C_FIELD(lbl_804A66D8, s32 *, 0x30) = arg0;
+    lbl_80570290 = 1;
+    fn_802BB500(lbl_804A66D8, lbl_804A66D8 + 0x34, lbl_804A66D8 + 0x38, lbl_804A66D8 + 0x4C, lbl_804A66D8 + 0x50);
+    OSRestoreInterrupts(level);
+}
+
 s32 fn_802BC670(void) {
     extern s32 lbl_805702EC;
     return lbl_805702EC;
@@ -5638,6 +5667,21 @@ void *fn_80324BC0(struct { u8 pad0[4]; void *next; } *arg0, u32 arg1) {
         }
     }
     return NULL;
+}
+
+void *fn_80324E30(void *arg0) {
+    M2C_UNK fn_8032B860(void *);
+    extern M2C_UNK lbl_80423CD8[5];
+    void *list;
+
+    fn_8032B860(arg0);
+    list = (u8 *) arg0 + 0x28;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, void **, 0) = lbl_80423CD8;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, void **, 0x28) = list;
+    M2C_FIELD(arg0, void **, 0x2C) = list;
+    return arg0;
 }
 
 void fn_80324F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
