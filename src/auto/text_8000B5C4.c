@@ -4,6 +4,11 @@
 void *memset(void *, int, unsigned long);
 s32 fn_800160C8(void);
 
+typedef struct Unk8001D20CEntry {
+    s32 unk0;
+    f32 unk4;
+} Unk8001D20CEntry;
+
 typedef struct Unk80065930Pair {
     s32 unk0;
     s32 unk4;
@@ -5344,6 +5349,11 @@ s32 fn_8002B0EC(void) {
     return 0x265;
 }
 
+f32 fn_8002B0F4(f32 farg0, f32 farg1) {
+    f32 fn_8039E128(f32);
+    return farg0 + fn_8039E128(farg1 - farg0);
+}
+
 #pragma dont_inline on
 void fn_8002C320(void *arg0) {
     M2C_UNK fn_80022D84(void *);
@@ -5627,10 +5637,12 @@ void fn_8002F57C(void *arg0) {
 s32 fn_8002F684(void *arg0, s32 arg1) {
     extern const f32 lbl_80571104;
     void *entry;
+    void *list;
 
     entry = (u8 *) arg0 + arg1 * 0x1C;
+    list = ((void **) M2C_FIELD(arg0, void **, 0x2C))[arg1];
     M2C_FIELD(entry, f32 *, 0x48) = M2C_FIELD(entry, f32 *, 0x4C);
-    M2C_FIELD(entry, void **, 0x40) = M2C_FIELD(((void **) M2C_FIELD(((void **) M2C_FIELD(arg0, void **, 0x2C))[arg1], void **, 4))[M2C_FIELD(entry, s32 *, 0x50)], void **, 4);
+    M2C_FIELD(entry, void **, 0x40) = M2C_FIELD(M2C_FIELD(list, void ***, 4)[M2C_FIELD(entry, s32 *, 0x50)], void **, 4);
     M2C_FIELD(entry, f32 *, 0x54) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(entry, void **, 0x40), f32 *, 8));
     M2C_FIELD(entry, f32 *, 0x4C) = SwapF32p_8004747C(M2C_FIELD(entry, f32 **, 0x40));
     if (lbl_80571104 == M2C_FIELD(entry, f32 *, 0x54)) {
@@ -13020,6 +13032,13 @@ s32 fn_80061904(void *arg0) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80061D94(PmfObj *arg0, PmfObj *arg1) {
+    extern const PmfFn lbl_803B7BF8[][5];
+    (arg0->*lbl_803B7BF8[arg0->id][arg1->id])(arg1);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80061DD8(PmfObj *arg0, void *arg1) {
