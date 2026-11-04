@@ -1962,11 +1962,14 @@ void fn_80313CA0(u32 arg0, u32 arg1, u32 arg2) {
     gx->bpSentNot = 0;
 }
 
-M2C_UNK fn_80313CE0(M2C_UNK arg0) {
+void fn_80313CE0(u32 arg0) {
     extern void *__GXData;
     void *gx = __GXData;
+    u32 v;
 
-    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), __rlwimi(((u32) arg0 >> 1) & 1, arg0, 1, 30, 30), 14, 16, 17);
+    v = (arg0 >> 1) & 1;
+    v = __rlwimi(v, arg0, 1, 30, 30);
+    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), v, 14, 16, 17);
     M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
 }
 
@@ -2090,6 +2093,37 @@ M2C_UNK fn_80314AA0(M2C_UNK arg0) {
 
     M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0, 4, 25, 27);
     M2C_FIELD(gx, u32 *, 0x5FC) |= 0x01000004;
+}
+
+M2C_UNK fn_80314AD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    extern void *__GXData;
+    u32 reg;
+    u32 idx;
+    void *gx;
+
+    reg = 0;
+    idx = arg0 & 3;
+    reg = __rlwimi(reg, arg1, 1, 30, 30);
+    reg = __rlwimi(reg, arg3, 0, 31, 31);
+    reg = __rlwimi(reg, arg2, 6, 25, 25);
+    if (arg6 == 0) {
+        arg5 = 0;
+    }
+    reg = __rlwimi(reg, arg5, 7, 23, 24);
+    reg = __rlwimi(reg, arg6 != 2, 9, 22, 22);
+    reg = __rlwimi(reg, arg6 != 0, 10, 21, 21);
+    reg = __rlwimi(reg, arg4, 2, 26, 29);
+    reg = __rlwimi(reg, arg4, 7, 17, 20);
+    gx = __GXData;
+    M2C_FIELD((u8 *) gx + idx * 4, u32 *, 0xB8) = reg;
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 0x1000 << idx;
+    if (arg0 == 4) {
+        M2C_FIELD(gx, u32 *, 0xC0) = reg;
+        M2C_FIELD(gx, u32 *, 0x5FC) |= 0x5000;
+    } else if (arg0 == 5) {
+        M2C_FIELD(gx, u32 *, 0xC4) = reg;
+        M2C_FIELD(gx, u32 *, 0x5FC) |= 0xA000;
+    }
 }
 
 void fn_803150E0(s32 *arg0,s32 arg1,s32 arg2) {
