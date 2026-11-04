@@ -3856,6 +3856,50 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
+void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
+    extern s32 lbl_8056EB40[];
+    extern s32 lbl_8056E020[];
+    u8 *p = (u8 *) lbl_8056E020;
+    s32 v;
+    u32 mode;
+
+    *arg0 = lbl_8056EB40[0];
+    *arg1 = lbl_8056EB40[1];
+    v = lbl_8056EB40[2];
+    *arg2 = v;
+    if (M2C_FIELD(p, s32 *, 0x5C) != 0) {
+        if (M2C_FIELD(p + 0x480, u32 *, 0xC) & 1) {
+            mode = M2C_FIELD(p + 0x538, u32 *, 0x38);
+            if (mode == 2) {
+                *arg1 = v;
+                *arg0 = v;
+            } else if (mode == 1) {
+                v = *arg1;
+                *arg2 = v;
+                *arg0 = v;
+            } else {
+                v = *arg0;
+                *arg2 = v;
+                *arg1 = v;
+            }
+        } else {
+            v = *arg0;
+            *arg2 = v;
+            *arg1 = v;
+        }
+    } else if (M2C_FIELD(p + 0x480, u32 *, 0xC) & 1) {
+        mode = M2C_FIELD(p + 0x538, u32 *, 0x38);
+        if (mode == 2) {
+            *arg1 = v;
+            *arg0 = v;
+        } else if (mode == 0) {
+            *arg2 = *arg0;
+        } else {
+            *arg2 = *arg1;
+        }
+    }
+}
+
 void fn_8039B5E8(void) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     extern s32 lbl_80570BB8;
@@ -7861,6 +7905,16 @@ void fn_803A9610(s32 arg0, s32 arg1) {
         fn_803A966C((void *)arg0, (void *)arg1);
         fn_803A5594(arg0, arg1 + 0x20, fn_803A57D8);
     }
+}
+
+static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g, f32 b) {
+    M2C_FIELD(obj, f32 *, 0) = x;
+    M2C_FIELD(obj, f32 *, 4) = y;
+    M2C_FIELD(obj, f32 *, 8) = z;
+    M2C_FIELD(obj, f32 *, 0x10) = r;
+    M2C_FIELD(obj, s32 *, 0x38) = -1;
+    M2C_FIELD(obj, f32 *, 0x14) = g;
+    M2C_FIELD(obj, f32 *, 0x18) = b;
 }
 
 #pragma push
