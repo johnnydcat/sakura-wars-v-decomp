@@ -290,6 +290,21 @@ s32 fn_80367D90(void *arg0, s32 *arg1, s32 arg2) {
     return 1;
 }
 
+void fn_8036858C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
+    void *fn_80372FA8(void);
+    M2C_UNK fn_8039F0F0(void *, ...);
+    extern u8 lbl_803D89E0[];
+    s32 scale;
+
+    scale = M2C_FIELD(arg0, s32 *, 0x204);
+    arg3[0] = arg1;
+    arg3[1] = arg2;
+    arg3[2] = scale * 0x2F;
+    arg3[3] = scale * 6;
+    fn_80372FA8();
+    fn_8039F0F0(lbl_803D89E0 + 0x11F, (f32)arg1, (f32)arg2);
+}
+
 s32 fn_8036965C(void *arg0) {
     s32 flag;
 
