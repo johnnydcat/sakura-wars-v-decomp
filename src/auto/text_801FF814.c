@@ -24,6 +24,8 @@ struct Obj : ObjBase {
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
+extern "C" void fn_80093DC0(void *);
+extern "C" const char lbl_803C9024[];
 #pragma cplusplus reset
 
 void *fn_801FF814(void *arg0, M2C_UNK arg1) {
