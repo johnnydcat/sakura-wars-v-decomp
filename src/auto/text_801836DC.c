@@ -1110,6 +1110,7 @@ void fn_8019252C(void *arg0) {
     extern f32 lbl_80573414;
     f32 step;
     u32 masked;
+    s32 state;
 
     fn_803ABC60(arg0);
     if ((M2C_FIELD(arg0, u32 *, 0x48) & 3) == 0 && M2C_FIELD(arg0, s32 *, 0x60) == 0) {
@@ -1119,8 +1120,9 @@ void fn_8019252C(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x64) -= step;
         } else {
             fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x47, 0, -1);
+            state = M2C_FIELD(arg0, s32 *, 0x60) + 1;
             M2C_FIELD(arg0, f32 *, 0x64) = lbl_80573414;
-            M2C_FIELD(arg0, s32 *, 0x60)++;
+            M2C_FIELD(arg0, s32 *, 0x60) = state;
         }
     }
 }
