@@ -30,3 +30,11 @@ void fn_80092000(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = temp & 0xFFFF0000;
 }
 
+void fn_80092018(void *arg0) {
+    M2C_UNK fn_80011D80();
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
+        return;
+    }
+    fn_80011D80();
+}
+
