@@ -17,7 +17,7 @@ typedef struct {
     Quad32 *unk4;
 } QuadBuf;
 
-extern s32 lbl_804E73B8[2];
+extern s32 lbl_804E73B8[];
 
 #pragma cplusplus on
 struct VNode8032A {
