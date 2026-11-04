@@ -3953,6 +3953,21 @@ void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
     M2C_FIELD(arg0, f32 *, 0xC) = c;
 }
 
+void fn_8039FAA4(f32 *out, void *m) {
+    typedef struct {
+        s32 v[4];
+    } Order;
+    extern const Order lbl_803DB870;
+    void fn_8039F8DC(f32 *, void *, Order *);
+    Order order = lbl_803DB870;
+    f32 angles[3];
+
+    fn_8039F8DC(angles, m, &order);
+    out[0] = angles[2];
+    out[1] = angles[1];
+    out[2] = angles[0];
+}
+
 s32 fn_8039FE3C(void) {
     return 1;
 }
@@ -6105,7 +6120,6 @@ M2C_UNK fn_803A73D0(s32 arg0, s32 arg1, s32 arg2) {
     u32 t[24];
     u32 *p;
     s32 i;
-    u8 n;
 
     if (arg0 != 0 && arg1 != 0 && arg2 != 0) {
         fn_8039EBFC(t, arg1, 0x60);
@@ -6116,8 +6130,7 @@ M2C_UNK fn_803A73D0(s32 arg0, s32 arg1, s32 arg2) {
             p++;
         }
         fn_803A7214(arg0, t, arg2);
-        n = fn_803A5324(t[8]);
-        fn_803A5454(arg0, &t[8], n, fn_803A5770);
+        fn_803A5454(arg0, &t[8], fn_803A5324(t[8]), fn_803A5770);
     }
 }
 #pragma pop
