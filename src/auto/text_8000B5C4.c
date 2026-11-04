@@ -259,6 +259,7 @@ extern "C" void *fn_8000CDFC(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma cplusplus reset
 
 s32 fn_8000CE9C(void) {
     s32 temp_r3;
@@ -274,8 +275,6 @@ s32 fn_8000CE9C(void) {
     }
     return var_r31;
 }
-
-#pragma cplusplus reset
 
 void fn_8000D204(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x38) = 1;
@@ -4789,6 +4788,20 @@ void fn_8003240C(void *arg0) {
     }
     fn_8036B878(M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x30));
 }
+
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_8003242C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    extern M2C_UNK lbl_803E5960[16];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, void **, 4) = lbl_803E5960;
+    M2C_FIELD(arg0, s32 *, 0x14) |= 0x40;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    return (M2C_UNK) arg0;
+}
+#pragma pop
 
 void *fn_80032480(void *arg0, s32 arg1) {
     M2C_UNK fn_800327FC();
