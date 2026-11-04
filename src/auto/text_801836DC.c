@@ -9667,7 +9667,7 @@ f32 fn_801C1BFC(void *arg0) {
     i = 0;
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
-    for (; i < count; i++, list++) {
+    for (; i < count; list++, i++) {
         other = *list;
         if (other != self && self->group == other->group && fn_801C1CD4(self, other) != 0) {
             radius = other->radius;
@@ -10158,6 +10158,35 @@ extern "C" void fn_801C7EB0(ActorVt *arg0, s32 arg1) {
         fn_801C7F0C(arg0, arg1);
     }
 }
+
+s16 fn_801C8284(void *arg0, s32 arg1) {
+    s32 fn_801C0B18(void *);
+    extern void *lbl_8056FFBC;
+    void *temp;
+    s32 idx;
+
+    switch (arg1) {
+    case 3:
+    case 4:
+    case 6:
+        return 1;
+    case 5:
+        temp = M2C_FIELD(arg0, void **, 0x4C);
+        idx = fn_801C0B18(temp);
+        return M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + idx * 0x10, s16 *, 0x222) / M2C_FIELD(temp, s16 *, 0x7E);
+    case 7:
+        temp = M2C_FIELD(arg0, void **, 0x4C);
+        idx = fn_801C0B18(temp);
+        return M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + idx * 0x10, s16 *, 0x220) / M2C_FIELD(temp, s16 *, 0x7E);
+    case 9:
+        return 1;
+    case 15:
+        return 1;
+    default:
+        return 0;
+    }
+}
+
 #pragma cplusplus reset
 extern "C" M2C_UNK fn_801C8B90(void *arg0) {
     DelObj *child = M2C_FIELD(arg0, DelObj **, 0x58);
