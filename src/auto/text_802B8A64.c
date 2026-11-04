@@ -1277,30 +1277,30 @@ void fn_80303870(void *arg0) {
     }
 }
 
-void fn_80303910(void *arg0) {
+void fn_80303910(DSPTask *task) {
     extern void *lbl_8057046C;
     extern void *lbl_80570470;
     extern void *lbl_80570474;
 
-    M2C_FIELD(arg0, u32 *, 8) = 0;
-    M2C_FIELD(arg0, u32 *, 0) = 3;
-    if (lbl_80570470 == arg0) {
-        if (M2C_FIELD(arg0, void **, 0x38) != NULL) {
-            lbl_80570470 = M2C_FIELD(arg0, void **, 0x38);
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0x3C) = NULL;
+    task->flags = 0;
+    task->state = 3;
+    if (lbl_80570470 == task) {
+        if (task->next != NULL) {
+            lbl_80570470 = task->next;
+            task->next->prev = NULL;
         } else {
             lbl_80570474 = NULL;
             lbl_8057046C = NULL;
             lbl_80570470 = NULL;
         }
-    } else if (lbl_8057046C == arg0) {
-        lbl_8057046C = M2C_FIELD(arg0, void **, 0x3C);
-        M2C_FIELD(lbl_8057046C, void **, 0x38) = NULL;
+    } else if (lbl_8057046C == task) {
+        lbl_8057046C = task->prev;
+        ((DSPTask *) lbl_8057046C)->next = NULL;
         lbl_80570474 = lbl_80570470;
     } else {
-        lbl_80570474 = M2C_FIELD(arg0, void **, 0x38);
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x38) = M2C_FIELD(arg0, void **, 0x38);
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0x3C) = M2C_FIELD(arg0, void **, 0x3C);
+        lbl_80570474 = task->next;
+        task->prev->next = task->next;
+        task->next->prev = task->prev;
     }
 }
 
@@ -3013,14 +3013,14 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern void *__GXData;
-    void *gx = __GXData;
-    u32 reg;
+    void *gx;
+    u32 reg = 0;
 
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    reg = 0;
     reg = __rlwimi(reg, arg1, 0, 31, 31);
     reg = __rlwimi(reg, arg0, 1, 30, 30);
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
@@ -3081,9 +3081,7 @@ s32 fn_80316D60(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void *memcpy(void *, const void *, u32);
-    extern u8 lbl_804E6AA8[];
     extern void *__GXData;
-    GXFifoSave *save = (GXFifoSave *) lbl_804E6AA8;
     void *gx;
     void *gx2;
     u8 empty;
@@ -3091,21 +3089,21 @@ s32 fn_80316D60(void) {
     s32 fifo;
 
     fn_80312F50();
-    fn_80312060(save->fifo);
-    empty = fn_80312100(save->fifo);
-    GXSetCPUFifo(save->cpuFifo);
+    fn_80312060(lbl_804E6AA8);
+    empty = fn_80312100(lbl_804E6AA8);
+    GXSetCPUFifo(lbl_804E7128);
     gx = __GXData;
     if (M2C_FIELD(gx, u8 *, 0x5F9) != 0) {
         level = OSDisableInterrupts();
         gx2 = __GXData;
         fifo = M2C_FIELD(gx2, s32 *, 8);
-        memcpy(gx2, save->state, 0x600);
+        memcpy(gx2, lbl_804E6B28, 0x600);
         M2C_FIELD(gx2, s32 *, 8) = fifo;
         OSRestoreInterrupts(level);
     }
     M2C_FIELD(gx, u8 *, 0x5F8) = 0;
     if (empty == 0) {
-        return fn_803120F0(save->fifo);
+        return fn_803120F0(lbl_804E6AA8);
     }
     return 0;
 }
