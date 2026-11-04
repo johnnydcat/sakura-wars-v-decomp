@@ -1143,6 +1143,7 @@ u32 fn_80342050(s32 arg0, s32 arg1, s32 arg2) {
     u32 base;
     u32 end;
     u8 *block;
+    s32 limit;
 
     end = (arg1 + arg0) & 0xFFFFFFFC;
     base = (arg0 + 3) & 0xFFFFFFFC;
@@ -1153,9 +1154,10 @@ u32 fn_80342050(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(base, u16 *, 0x4C) = 0;
     M2C_FIELD(base, u16 *, 0x4E) = 0;
     block = M2C_FIELD(base, u8 **, 0x18);
+    limit = M2C_FIELD(base, s32 *, 0x1C);
     M2C_FIELD(block, u16 *, 0) = 0x4652;
     M2C_FIELD(block, u16 *, 2) = 0;
-    M2C_FIELD(block, s32 *, 4) = M2C_FIELD(base, s32 *, 0x1C) - (s32)(block + 0x10);
+    M2C_FIELD(block, s32 *, 4) = limit - (s32)(block + 0x10);
     M2C_FIELD(block, s32 *, 8) = 0;
     M2C_FIELD(block, s32 *, 0xC) = 0;
     M2C_FIELD(base, u8 **, 0x3C) = block;
@@ -2570,6 +2572,40 @@ s32 fn_803507B0(s32 arg0) {
     extern s32 *InterruptHandlerTable_80570750;
 
     return InterruptHandlerTable_80570750[arg0];
+}
+
+void __OSInterruptInit(void) {
+    extern s32 *InterruptHandlerTable_80570750;
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    u32 SetInterruptMask(u32, u32);
+    void *__OSSetExceptionHandler(u8 exception, void *handler);
+    extern void ExternalInterruptHandler();
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    s32 enabled;
+    u32 global;
+    u32 prev;
+    u32 current;
+    u32 mask;
+
+    InterruptHandlerTable_80570750 = (s32 *) 0x80003040;
+    memset((void *) 0x80003040, 0, 0x80);
+    *(u32 *) 0x800000C4 = 0;
+    *(u32 *) 0x800000C8 = 0;
+    *(volatile u32 *) 0xCC003004 = 0xF0;
+    *(volatile u32 *) 0xCD000034 = 0x40000000;
+    global = 0xFFFFFFF0;
+    enabled = OSDisableInterrupts();
+    prev = *(u32 *) 0x800000C4;
+    current = *(u32 *) 0x800000C8;
+    mask = global & ~(prev | current);
+    global |= prev;
+    *(u32 *) 0x800000C4 = global;
+    while (mask != 0) {
+        mask = SetInterruptMask(mask, global | current);
+    }
+    OSRestoreInterrupts(enabled);
+    __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
 
 #pragma push
