@@ -411,19 +411,18 @@ void fn_8038C740(void) {
     s32 fn_800160C8();
     extern f32 lbl_80570B20;
     extern u8 lbl_80570B6C;
-    union {
-        f32 f;
-        u32 u;
-    } v;
+    f32 f;
     u32 val;
-    s32 ret;
+    u32 flags;
+    BOOL match;
 
-    v.f = lbl_80570B20;
-    val = v.u;
-    ret = fn_800160C8();
-    lbl_80570B6C &= 1;
-    if (ret == 0x7D2 && val == 0x43A50000) {
-        lbl_80570B6C |= 0x10;
+    f = lbl_80570B20;
+    val = *(u32 *)&f;
+    match = fn_800160C8() == 0x7D2;
+    flags = lbl_80570B6C & 1;
+    lbl_80570B6C = flags;
+    if (match && val == 0x43A50000) {
+        lbl_80570B6C = flags | 0x10;
     }
 }
 
@@ -797,10 +796,12 @@ void fn_80396CB8(f32 *arg0, f32 farg0, f32 farg1) {
     fn_80396AD8(arg0, farg0, farg1);
 }
 
-void fn_80396D54(void) {
-    void fn_80396C6C();
-    fn_80396C6C();
+#pragma dont_inline on
+void fn_80396D54(void *arg0) {
+    void fn_80396C6C(void *);
+    fn_80396C6C(arg0);
 }
+#pragma dont_inline reset
 
 #pragma dont_inline on
 u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
