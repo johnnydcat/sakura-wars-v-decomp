@@ -476,6 +476,30 @@ s32 fn_802298A0(s32 arg0) {
     return arg0 | 0x80000000;
 }
 
+void fn_802298A8(s32 *arg0, s32 *arg1) {
+    u32 thread;
+    s32 i;
+
+    *arg0 = 1;
+    *arg1 = 0;
+    thread = *(u32 *) 0x800000DC;
+    if (thread == 0xFFFFFFFF || thread == 0 || thread == 0x80000000) {
+        return;
+    }
+    i = 0;
+    while (thread != 0) {
+        if (thread == *(u32 *) 0x800000E4) {
+            *arg1 = i;
+        }
+        i++;
+        thread = M2C_FIELD(thread, u32 *, 0x2FC) | 0x80000000;
+        if (thread == 0xFFFFFFFF || thread == 0 || thread == 0x80000000) {
+            break;
+        }
+    }
+    *arg0 = i;
+}
+
 void fn_80229938(s8 arg0) {
     extern u8 lbl_805700E0;
     lbl_805700E0 = arg0;
@@ -4811,13 +4835,15 @@ s32 fn_80282FA8(void *arg0, u32 arg1, s32 *arg2) {
     void *found;
     u8 *entry;
     s32 i;
+    u32 id;
 
     *arg2 = 0;
     found = NULL;
     i = 0;
     entry = (u8 *) M2C_FIELD(arg0, void **, 4) + 0x180;
     do {
-        if (fn_80282404(entry + 0x18, fn_80282748(0x18, 0x19)) == arg1) {
+        id = fn_80282404(entry + 0x18, fn_80282748(0x18, 0x19));
+        if (id == arg1) {
             found = entry;
             break;
         }
