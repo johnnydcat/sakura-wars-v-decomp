@@ -26,6 +26,10 @@ extern "C" void fn_80022978(void *);
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
+static inline s32 IsLooping_80033C74(void *arg0) {
+    return M2C_FIELD(arg0, u32 *, 0) & 1;
+}
+
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
 
 static inline u32 SwapU32p_8004747C(void *p) {
