@@ -245,16 +245,15 @@ extern "C" void fn_8032A080(Handler *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_8032A0A0(void *arg0) {
-    void *node;
-    void *end;
+    struct It { void *p; } it, end;
 
-    end = (u8 *) arg0 + 0x1C;
-    node = M2C_FIELD(arg0, void **, 0x1C);
-    while (node != end) {
-        if (M2C_FIELD(node, u8 *, 0xE) == 0) {
-            M2C_FIELD(node, Handler **, 8)->onEvent(M2C_FIELD(node, u16 *, 0xC), arg0);
+    it.p = M2C_FIELD(arg0, void **, 0x1C);
+    end.p = (u8 *) arg0 + 0x1C;
+    while (it.p != end.p) {
+        if (M2C_FIELD(it.p, u8 *, 0xE) == 0) {
+            M2C_FIELD(it.p, Handler **, 8)->onEvent(M2C_FIELD(it.p, u16 *, 0xC), arg0);
         }
-        node = M2C_FIELD(node, void **, 0);
+        it.p = M2C_FIELD(it.p, void **, 0);
     }
 }
 #pragma cplusplus off
