@@ -10,28 +10,6 @@ static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
     fn_801B3A84((s32) arg0, arg1);
 }
 
-static inline void Actor_applyList(void *arg0, u8 *p, s32 value) {
-    s32 fn_801C113C();
-    M2C_UNK fn_801A9A14(void *, s32, s32);
-    u8 *q;
-    u32 i;
-    s32 check;
-
-    if (p == NULL) {
-        return;
-    }
-    check = fn_801C113C(value) == 0;
-    if (!check) {
-        q = p;
-        for (i = 0; i < M2C_FIELD(p, u32 *, 0xCE4); i++) {
-            if (M2C_FIELD(q, s32 **, 0xCE8) != NULL) {
-                fn_801A9A14(arg0, *M2C_FIELD(q, s32 **, 0xCE8), 1);
-            }
-            q += 4;
-        }
-    }
-}
-
 #pragma cplusplus on
 struct ActorVt {
     u8 pad[0x10];
