@@ -2252,11 +2252,14 @@ s32 fn_80346BC0(void *arg0, s32 arg1, s32 arg2) {
         return -0x80;
     } else {
         char path[64] = "";
-        s32 owner = 0;
-        s32 group = 0;
-        s32 other = 0;
+        s32 other;
+        s32 group;
+        s32 owner;
         s32 rc;
 
+        owner = 0;
+        group = 0;
+        other = 0;
         nandGenerateAbsPath(path, arg0);
         if (!(arg1 & 0x10)) {
             rc = -0x65;
@@ -4808,29 +4811,28 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     M2C_UNK memcpy(void *, void *, s32);
     u8 file[0x8C];
     u32 sum;
-    s32 i;
-    u32 *p;
 
     memcpy(lbl_804EF020, arg0, 0x20);
-    p = lbl_804EF020 + 1;
-    sum = 0;
-    for (i = 0; i < 7; i++) {
-        sum += *p++;
-    }
+    sum = lbl_804EF020[1] + lbl_804EF020[2];
+    sum = sum + lbl_804EF020[3];
+    sum = sum + lbl_804EF020[4];
+    sum = sum + lbl_804EF020[5];
+    sum = sum + lbl_804EF020[6];
+    sum = sum + lbl_804EF020[7];
     lbl_804EF020[0] = sum;
-    if (fn_80347CF0((s32) lbl_804353A8, file, 2) != 0) {
-        goto fail;
-    }
-    if ((u32) fn_803472B0((s32 *) file, (s32) lbl_804EF020, 0x20) != 0x20) {
-        fn_80347F90(file);
-        return 0;
-    }
-    if (fn_80347F90(file) == 0) {
-        return 1;
+    if (fn_80347CF0((s32) lbl_804353A8, file, 2) == 0) {
+        if ((u32) fn_803472B0((s32 *) file, (s32) lbl_804EF020, 0x20) != 0x20) {
+            fn_80347F90(file);
+            return 0;
+        }
+        if (fn_80347F90(file) != 0) {
+            return 0;
+        }
+        goto done;
     }
     return 0;
-fail:
-    return 0;
+done:
+    return 1;
 }
 #pragma dont_inline reset
 
@@ -6198,6 +6200,7 @@ void fn_8035C270(void) {
     }
     fn_80302F40(lbl_804FB5E0);
     while (lbl_805708E0 == 0) {
+        __nop();
     }
 }
 #pragma dont_inline reset
@@ -6956,6 +6959,55 @@ void *fn_8035E494(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
     return arg0;
 }
+
+void *fn_8035E644(void *arg0, s32 arg1) {
+    extern f32 lbl_80575600;
+    extern u8 lbl_804389C0[32];
+    M2C_UNK fn_8035F2E4(void *, s32);
+    M2C_UNK fn_8035EF20(void *, u8 *);
+    s32 fn_803A13A4(void *, s32);
+    M2C_UNK fn_803A15CC(void *, void *);
+    M2C_UNK fn_803A15D4(void *, void *);
+    M2C_UNK fn_803A15E0(void *, void *);
+    M2C_UNK fn_803A15EC(void *, void *);
+    struct Cam {
+        u8 pad0[4];
+        u32 flags;
+        u8 pad8[8];
+        u8 *unk10;
+        u8 pad14[8];
+        s32 unk1C;
+        s32 unk20;
+        u8 pad24[0x18];
+        f32 mtx[0x21];
+        f32 unkC0[4];
+        f32 unkD0[4];
+        f32 unkE0[4];
+        s32 unkF0;
+    } *a = arg0;
+    f32 sp8[4];
+
+    fn_8035F2E4(arg0, arg1);
+    a->unk10 = lbl_804389C0;
+    fn_8035EF20(a, lbl_804389C0);
+    if (a->flags & 0x40000000) {
+        return a;
+    }
+    if (fn_803A13A4(a->mtx, a->unk20) == 0) {
+        a->flags |= 0x40000000;
+        fn_8036A57C(3, 0x4B);
+        return a;
+    }
+    fn_803A15CC(a->unkC0, a->mtx);
+    fn_803A15D4(a->unkD0, a->mtx);
+    fn_803A15E0(a->unkE0, a->mtx);
+    fn_803A15EC(sp8, a->mtx);
+    a->flags |= 0x20000000;
+    a->unk1C = 0;
+    a->unkF0 = lbl_80575600 * -sp8[2];
+    return a;
+}
+
 #pragma pop
 
 void *fn_8035E734(void *arg0, s32 arg1) {
