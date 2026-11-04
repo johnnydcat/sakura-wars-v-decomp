@@ -7806,9 +7806,9 @@ s32 fn_8037FD54(void *arg0) {
     void *fn_8038059C(void *);
     void *fn_8038064C(void *, s32);
     extern u8 lbl_80439680[];
-    s32 i;
-    u8 *buf;
     u8 *entry;
+    u8 *buf;
+    s32 i;
 
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 4) = 0;
