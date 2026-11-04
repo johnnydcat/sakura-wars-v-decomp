@@ -1922,17 +1922,9 @@ void fn_8016FB9C(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x110) = var_r5[2];
     M2C_FIELD(arg0, f32 *, 0x114) = var_r5[3];
     temp = M2C_FIELD(arg0, void **, 0x50);
-    if (M2C_FIELD(temp, s32 *, 0xE8) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x128) = M2C_FIELD(temp, s32 *, 0x120);
-    } else {
-        M2C_FIELD(arg0, s32 *, 0x128) = M2C_FIELD(temp, s32 *, 0xB8);
-    }
+    M2C_FIELD(arg0, s32 *, 0x128) = M2C_FIELD(temp, s32 *, 0xE8) != 0 ? M2C_FIELD(temp, s32 *, 0x120) : M2C_FIELD(temp, s32 *, 0xB8);
     temp = M2C_FIELD(arg0, void **, 0x50);
-    if (M2C_FIELD(temp, s32 *, 0xE8) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x12C) = M2C_FIELD(temp, s32 *, 0x124);
-    } else {
-        M2C_FIELD(arg0, s32 *, 0x12C) = M2C_FIELD(temp, s32 *, 0xD4);
-    }
+    M2C_FIELD(arg0, s32 *, 0x12C) = M2C_FIELD(temp, s32 *, 0xE8) != 0 ? M2C_FIELD(temp, s32 *, 0x124) : M2C_FIELD(temp, s32 *, 0xD4);
     M2C_FIELD(arg0, s32 *, 0xF0) += 1;
 }
 
