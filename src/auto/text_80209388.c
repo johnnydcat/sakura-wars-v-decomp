@@ -28,6 +28,10 @@ struct VChild {
     virtual void v10();
     virtual void destroy();
 };
+struct VInit {
+    virtual void v0();
+    virtual void init();
+};
 #pragma cplusplus off
 
 void fn_80209FC4(void *arg0) {
