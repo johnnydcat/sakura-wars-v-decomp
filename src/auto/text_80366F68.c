@@ -1218,7 +1218,7 @@ void fn_8036C3C4(void) {
 extern u8 lbl_80439260[];
 s32 fn_8036C51C();
 s32 fn_8036C840(void *);
-void fn_8036C3C8(void *arg0, s32 arg1) {
+void *fn_8036C3C8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -2698,13 +2698,15 @@ void fn_80371F68(void *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline on
 void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
+    const f32 *pos = (const f32 *)arg1;
+    f32 *out = (f32 *)arg0;
     f32 sp8[3];
 
     fn_80371EA0(sp8, arg2, arg1);
     fn_803A1100(sp8, sp8);
-    ((f32 *)arg0)[0] = (sp8[0] * farg0) + ((const f32 *)arg1)[0];
-    ((f32 *)arg0)[1] = (sp8[1] * farg0) + ((const f32 *)arg1)[1];
-    ((f32 *)arg0)[2] = (sp8[2] * farg0) + ((const f32 *)arg1)[2];
+    out[0] = (sp8[0] * farg0) + pos[0];
+    out[1] = (sp8[1] * farg0) + pos[1];
+    out[2] = (sp8[2] * farg0) + pos[2];
 }
 #pragma dont_inline reset
 
