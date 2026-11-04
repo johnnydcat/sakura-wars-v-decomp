@@ -1034,8 +1034,8 @@ void fn_8009CB30(void *arg0) {
     M2C_UNK fn_8009AFF8(void **, s32);
     M2C_UNK fn_803AC664(void **, const char *, ...);
     extern const char lbl_803B8AD8[];
-    void *name;
     void *msg;
+    void *name;
     void *obj;
     s32 len;
     s32 count;
