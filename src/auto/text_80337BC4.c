@@ -1891,6 +1891,10 @@ void fn_8035A700(void) {
     }
 }
 
+void fn_8035A7B0(AxVoice *vpb) {
+    AxPushFree(vpb);
+}
+
 void fn_8035A7D0(AxVoice *arg0) {
     arg0->next1 = lbl_80570840;
     lbl_80570840 = arg0;
