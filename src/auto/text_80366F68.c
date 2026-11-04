@@ -1171,6 +1171,16 @@ void fn_8036F7C0(s32 arg0) {
     fn_80390094(arg0 + 0x40);
 }
 
+extern u8 lbl_804392E0[];
+extern f32 lbl_80575760;
+void fn_8036F7C8(s32 arg0, s32 arg1) {
+    M2C_UNK fn_803900B8(s32, s32);
+    M2C_UNK fn_803900E0(s32, s32);
+
+    fn_803900B8(arg0, arg1 + 0x40);
+    fn_803900E0(arg0, arg1 + 0x40);
+}
+
 void fn_8036F810(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_803900B8(s32, s32);
     M2C_UNK fn_80390154(s32, s32, s32, f32);
