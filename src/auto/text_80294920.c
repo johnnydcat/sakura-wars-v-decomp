@@ -101,6 +101,20 @@ void *fn_80294970(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_802949B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void *memset(void *, s32, u32);
+    s32 level = OSDisableInterrupts();
+
+    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x18) = arg3;
+    memset((char *) arg0 + 0x1E, 0, 0x18);
+    M2C_FIELD(arg0, u8 *, 0x1C) = 1;
+    OSRestoreInterrupts(level);
+}
+
 void fn_80294DC0(void *arg0, s16 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
