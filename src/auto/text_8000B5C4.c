@@ -380,13 +380,12 @@ s32 fn_8000C3A8(void) {
     s32 fn_8000C190(void);
     M2C_UNK fn_8000BECC();
 
-    if (fn_8000C10C() != 0) {
-        return 0;
+    if (fn_8000C10C() == 0) {
+        if (fn_8000C190() != 0) {
+            return 1;
+        }
+        fn_8000BECC();
     }
-    if (fn_8000C190() != 0) {
-        return 1;
-    }
-    fn_8000BECC();
     return 0;
 }
 
@@ -4929,6 +4928,27 @@ s32 fn_80023D54(void *arg0, u32 arg1) {
         return 0;
     }
     return M2C_FIELD((u8 *) arg0 + arg1 * 8, s32 *, 0x1C);
+}
+
+s32 fn_80023DD8(void *arg0, u32 arg1) {
+    u32 x;
+    s32 val;
+
+    if (arg0 == NULL) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, u32 *, 0) != 0x41425253) {
+        return 0;
+    }
+    if (!ABDA_SWAP16(M2C_FIELD(arg0, u16 *, 0xC)) & 0x100) {
+        return 0;
+    }
+    x = M2C_FIELD(arg0, u32 *, 0x14);
+    if (arg1 >= (((x >> 8) & 0xFF00) | (x >> 24) | (((x << 8) & 0xFF0000) | (x << 24)))) {
+        return 0;
+    }
+    val = M2C_FIELD((u8 *) arg0 + arg1 * 8, s32 *, 0x20);
+    return __lwbrx(&val, 0);
 }
 
 void *fn_80023F54(void *arg0, s32 arg1) {
