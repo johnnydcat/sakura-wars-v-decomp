@@ -4804,7 +4804,7 @@ s32 fn_801012B8(void *arg0, void *arg1) {
     void *p;
     s32 h;
 
-    fn_8037EDD0((u8 *) arg0 + 0x4CC, arg1, 4);
+    fn_8037EDD0((s32 *) arg0 + 0x133, arg1, 4);
     p = M2C_FIELD(arg0, void **, 0x46C);
     if (p != NULL) {
         h = fn_8036B1F4(M2C_FIELD(p, s32 *, 0x1A8), 7, 0, 0);
@@ -4819,8 +4819,8 @@ void *fn_8010131C(void *arg0, void *arg1, s32 arg2) {
     void *fn_800A6B60();
     extern u8 lbl_803FA28C[];
     extern u8 lbl_803BC8F8[];
-    extern f32 lbl_80572580;
-    extern f32 lbl_80572584;
+    extern const f32 lbl_80572580;
+    extern const f32 lbl_80572584;
     s32 zero;
     void *temp_r3;
 
