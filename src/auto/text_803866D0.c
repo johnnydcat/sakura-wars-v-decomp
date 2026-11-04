@@ -92,7 +92,7 @@ void fn_8038810C(f32 *arg0, f32 *arg1) {
     arg0[2] = z;
 }
 
-static inline void fn_803926BC_store(void *arg0, f32 a, f32 b, f32 c, f32 d) {
+static inline void fn_803926BC_store(void *arg0, f32 d, f32 c, f32 b, f32 a) {
     M2C_FIELD(arg0, f32 *, 0xC4) = a;
     M2C_FIELD(arg0, f32 *, 0xC8) = b;
     M2C_FIELD(arg0, f32 *, 0xCC) = c;
