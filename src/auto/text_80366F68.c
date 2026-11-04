@@ -2015,6 +2015,44 @@ s32 fn_8036BAF8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
+M2C_UNK fn_8036BC70(void *arg0, M2C_UNK *arg1) {
+    M2C_UNK fn_8039EBF0(void *, s32);
+    void fn_8039E28C(u8 *);
+    extern const f32 lbl_805756F0;
+    JBOH *self = arg0;
+
+    self->magic = 0x4A424F48;
+    fn_8039EBF0(self->unk3C, 0x40);
+    fn_8039EBF0(self->unk7C, 0x40);
+    self->unk3C[0] = 0x3FF;
+    self->unk3C[5] = -1;
+    self->unkBC = 0;
+    self->unkC0 = 0;
+    self->unkC4 = 0;
+    self->unkC8 = 0;
+    self->unkE0 = 0;
+    self->unkE4 = lbl_805756F0;
+    self->unkD8 = 0;
+    self->unkDC = lbl_805756F0;
+    self->unkD4 = 0;
+    self->unkE8 = 0;
+    self->unkEC = 0;
+    self->unkF0 = 0;
+    self->unkF4 = 1;
+    self->unkF8 = 1;
+    self->unkFC = 0;
+    self->unk100 = 0;
+    self->unk104 = 0;
+    self->unk108 = 0;
+    self->unk10C = 0;
+    self->unk118 = 0;
+    fn_8039E28C((u8 *)self->unk11C);
+    self->unk110 = 0;
+    self->unk114 = 0;
+    self->unkCC = 0;
+    self->unkD0 = 0;
+}
+
 #pragma push
 #pragma dont_inline on
 s32 fn_8036BD48(void *arg0, s32 arg1, s32 arg2) {
@@ -2436,37 +2474,49 @@ void fn_8036CB44(void) {
 }
 
 M2C_UNK fn_8036CD14(void *arg0, s32 arg1) {
+    typedef struct Node {
+        s32 unk0;
+        s32 unk4;
+        u8 pad8[8];
+        u8 *unk10;
+        struct Node *unk14;
+        struct Node *unk18;
+        struct Node *unk1C;
+        u8 pad20[0xC];
+        s32 unk2C;
+    } Node;
     M2C_UNK fn_8000D810(void *);
     void fn_803725F0(s32, s32);
     s32 fn_803725FC(void *);
     extern u8 lbl_80439290[];
     extern u8 lbl_803DF4E0[];
+    Node *node = arg0;
 
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439290;
-        if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
-            fn_803725FC(arg0);
+    if (node != NULL) {
+        node->unk10 = lbl_80439290;
+        if (node->unk4 & 0x20000000) {
+            fn_803725FC(node);
         }
-        if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-            fn_803725F0(M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD(arg0, s32 *, 0x2C));
+        if (node->unk2C != 0) {
+            fn_803725F0((s32) node->unk1C, node->unk2C);
         }
-        if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x18);
+        if (node->unk14 != NULL) {
+            node->unk14->unk18 = node->unk18;
         } else {
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x18);
+            node->unk1C->unk18 = node->unk18;
         }
-        if (M2C_FIELD(arg0, void **, 0x18) != NULL) {
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x14);
+        if (node->unk18 != NULL) {
+            node->unk18->unk14 = node->unk14;
         }
-        if (arg0 != NULL) {
-            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
-            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        if (node != NULL) {
+            node->unk10 = lbl_803DF4E0;
+            node->unk0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            fn_8000D810(node);
         }
     }
-    return (M2C_UNK) arg0;
+    return (M2C_UNK) node;
 }
 
 void fn_8036D040(s32 arg0) {
