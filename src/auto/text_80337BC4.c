@@ -1585,6 +1585,30 @@ s32 __OSWriteExpiredFlagIfSet(void) {
     return 0;
 }
 
+void __OSPlayTimeAlarmExpired(void) {
+    extern void (*__OSExpireCallback)(void);
+    void fn_80354340(s32);
+    void fn_803525C0(void);
+    s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
+    void fn_803540A0(void *);
+    void fn_80356B90(void);
+    s32 thread;
+    u8 *stack;
+
+    if (__OSExpireCallback != NULL) {
+        __OSExpireCallback();
+        return;
+    }
+    for (thread = *(s32 *)0x800000DC; thread != 0; thread = *(s32 *)(thread + 0x2FC)) {
+        fn_80354340(thread);
+    }
+    stack = (u8 *)(*(s32 *)0x80003128 - 0x1320);
+    if (fn_80353A10(stack, fn_80356B90, NULL, stack + 0x1320, 0x1000, 0, 0) == 0) {
+        fn_803525C0();
+    }
+    fn_803540A0(stack);
+}
+
 void fn_803579E0(void) {
     M2C_UNK fn_803578B0();
     fn_803578B0();
@@ -2238,19 +2262,20 @@ s32 fn_8035DB30(void) {
     return lbl_80570954;
 }
 
-s32 fn_8035DB40(void) {
+void *fn_8035DB40(void) {
+    typedef struct { u8 pad[0x38]; } Entry;
     extern s32 lbl_80570968;
     extern u32 lbl_8057096C;
     extern u32 lbl_80570970;
-    extern s32 lbl_80570974;
-    u32 index;
+    extern Entry *lbl_80570974;
+    Entry *entry;
 
     if (lbl_80570968 != 0) {
-        index = lbl_8057096C;
-        lbl_8057096C = (index + 1) % lbl_80570970;
-        return lbl_80570974 + index * 0x38;
+        entry = &lbl_80570974[lbl_8057096C];
+        lbl_8057096C = (lbl_8057096C + 1) % lbl_80570970;
+        return entry;
     }
-    return 0;
+    return NULL;
 }
 
 void *fn_8035DB80(void *arg0) {
@@ -3235,10 +3260,11 @@ void fn_803648C0(void *arg0) {
 
 void fn_80364C90(void *arg0, s32 arg1) {
     s32 fn_8036734C(void *, s32, s32);
-    s32 ok;
 
     if (M2C_FIELD(arg0, s32 *, 0xDA0) != 0) {
-        ok = fn_8036734C(arg0, arg1, 0) != 0;
+        if (fn_8036734C(arg0, arg1, 0) == 0) {
+            return;
+        }
     }
 }
 
