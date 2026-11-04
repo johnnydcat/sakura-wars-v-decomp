@@ -10697,6 +10697,20 @@ s32 fn_8027AF68(void *arg0) {
     return 0;
 }
 
+s32 fn_8027AFA0(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80272D98();
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    void fn_802802EC(void *, s32, s32);
+    void fn_8026F750(s32, s32, s32);
+
+    if (fn_80272D98() != 0) {
+        return fn_80272BE8(0, 0xFF000144);
+    }
+    fn_802802EC((void *) arg0, arg1, arg2);
+    fn_8026F750(arg0, arg1, arg2);
+    return 0;
+}
+
 void fn_8027B0F4(void) {
     extern s32 lbl_80489FD8[];
     lbl_80489FD8[0] = 0;
