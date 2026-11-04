@@ -2149,6 +2149,34 @@ void fn_80346480(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT
     m[2][3] = 1.0f;
 }
 
+void fn_80346570(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    f64 fn_80224500(f64);
+    f32 angle;
+    f32 cot;
+    f32 tmp;
+
+    angle = 0.5f * farg0;
+    angle = 0.017453292f * angle;
+    cot = 1.0f / (f32) fn_80224500(angle);
+    M2C_FIELD(arg0, f32 *, 0) = cot / farg1;
+    M2C_FIELD(arg0, f32 *, 4) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 8) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x10) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x14) = cot;
+    M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x20) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x24) = 0.0f;
+    tmp = 1.0f / (farg3 - farg2);
+    M2C_FIELD(arg0, f32 *, 0x28) = -farg2 * tmp;
+    M2C_FIELD(arg0, f32 *, 0x2C) = -(farg3 * farg2) * tmp;
+    M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x38) = -1.0f;
+    M2C_FIELD(arg0, f32 *, 0x3C) = 0.0f;
+}
+
 void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
     f32 tmp;
 
@@ -4261,6 +4289,36 @@ void fn_80353C80(s32 val) {
     }
     OSRestoreInterrupts(enabled);
 }
+
+s32 fn_803546C0(void *thread, s32 priority) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void *fn_803535C0(void *, s32);
+    M2C_UNK enabled;
+    s32 effective;
+
+    if (priority < 0 || priority > 0x1F) {
+        return 0;
+    }
+    enabled = OSDisableInterrupts();
+    if (M2C_FIELD(thread, s32 *, 0x2D4) != priority) {
+        M2C_FIELD(thread, s32 *, 0x2D4) = priority;
+        do {
+            if (M2C_FIELD(thread, s32 *, 0x2CC) > 0) {
+                break;
+            }
+            effective = fn_80353580(thread);
+            if (M2C_FIELD(thread, s32 *, 0x2D0) == effective) {
+                break;
+            }
+            thread = fn_803535C0(thread, effective);
+        } while (thread != NULL);
+        __OSReschedule();
+    }
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 #pragma pop
 s32 fn_803547B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
@@ -4630,28 +4688,29 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     M2C_UNK memcpy(void *, void *, s32);
     u8 file[0x8C];
     u32 sum;
+    s32 i;
+    u32 *p;
 
     memcpy(lbl_804EF020, arg0, 0x20);
-    sum = lbl_804EF020[1];
-    sum += lbl_804EF020[2];
-    sum += lbl_804EF020[3];
-    sum += lbl_804EF020[4];
-    sum += lbl_804EF020[5];
-    sum += lbl_804EF020[6];
-    sum += lbl_804EF020[7];
+    p = lbl_804EF020 + 1;
+    sum = 0;
+    for (i = 0; i < 7; i++) {
+        sum += *p++;
+    }
     lbl_804EF020[0] = sum;
-    if (fn_80347CF0((s32) lbl_804353A8, file, 2) == 0) {
-        if ((u32) fn_803472B0((s32 *) file, (s32) lbl_804EF020, 0x20) != 0x20) {
-            fn_80347F90(file);
-            return 0;
-        }
-        if (fn_80347F90(file) != 0) {
-            return 0;
-        }
-    } else {
+    if (fn_80347CF0((s32) lbl_804353A8, file, 2) != 0) {
+        goto fail;
+    }
+    if ((u32) fn_803472B0((s32 *) file, (s32) lbl_804EF020, 0x20) != 0x20) {
+        fn_80347F90(file);
         return 0;
     }
-    return 1;
+    if (fn_80347F90(file) == 0) {
+        return 1;
+    }
+    return 0;
+fail:
+    return 0;
 }
 #pragma dont_inline reset
 
