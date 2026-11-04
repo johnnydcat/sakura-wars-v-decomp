@@ -65,17 +65,15 @@ void fn_8009560C(void *arg0) {
     s32 ofs;
     void *node;
     s32 i;
-    void *obj;
-    s32 name;
+    Obj_80095508 *obj;
 
     node = M2C_FIELD(arg0, void **, 0x94);
     fn_8000ECA8(lbl_803EAB98);
     while (node != NULL) {
         for (i = 0, ofs4 = 0, ofs = 0; i < M2C_FIELD(node, s32 *, 0x4); ofs4 += 4, ofs += 0xC, i++) {
-            obj = *(void **) (M2C_FIELD(node, u8 **, 0x8) + ofs4);
+            obj = *(Obj_80095508 **) (M2C_FIELD(node, u8 **, 0x8) + ofs4);
             if (obj != NULL) {
-                name = M2C_FIELD(M2C_FIELD(node, u8 **, 0x0) + ofs, s32 *, 0x8);
-                ((void (*)(void *, s32)) M2C_FIELD(M2C_FIELD(obj, void **, 0x10), void **, 0x3C))(obj, name);
+                obj->vtbl->fn3C(obj, M2C_FIELD(M2C_FIELD(node, u8 **, 0x0) + ofs, s32 *, 0x8));
             }
         }
         node = M2C_FIELD(node, void **, 0xC);
@@ -89,14 +87,14 @@ M2C_UNK fn_800957B4(void *arg0) {
     void *node;
     void *next;
     s32 i;
-    void *obj;
+    Obj_80095508 *obj;
 
     node = M2C_FIELD(arg0, void **, 0x94);
     while (node != NULL) {
         next = M2C_FIELD(node, void **, 0xC);
         for (i = 0, ofs = 0; i < M2C_FIELD(node, s32 *, 0x4); ofs += 4, i++) {
-            obj = *(void **) (M2C_FIELD(node, u8 **, 0x8) + ofs);
-            ((void (*)(void *)) M2C_FIELD(M2C_FIELD(obj, void **, 0x10), void **, 0x34))(obj);
+            obj = *(Obj_80095508 **) (M2C_FIELD(node, u8 **, 0x8) + ofs);
+            obj->vtbl->fn34(obj);
         }
         fn_8000D82C(M2C_FIELD(node, void **, 0x8));
         fn_8000D810(node);
@@ -105,6 +103,7 @@ M2C_UNK fn_800957B4(void *arg0) {
     M2C_FIELD(arg0, void **, 0x94) = NULL;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
 }
+#pragma cplusplus reset
 
 s32 fn_800958D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
