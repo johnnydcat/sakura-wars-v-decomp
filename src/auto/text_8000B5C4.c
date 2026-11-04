@@ -2208,15 +2208,19 @@ void fn_80016564(void *arg0) {
 }
 
 s32 fn_800165BC(void *arg0) {
-    s32 temp_r5;
+    struct Entry {
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;
+        u8 padC[0x10];
+    } *temp_r5;
     s32 temp_r4;
 
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0x3C);
+    temp_r5 = M2C_FIELD(arg0, struct Entry **, 0x3C);
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x74) + M2C_FIELD(arg0, s32 *, 0x70) * 0x17;
-    if (temp_r5 != 0 && temp_r4 <= M2C_FIELD(arg0, s32 *, 0x40)) {
-        temp_r4 *= 0x1C;
-        if (M2C_FIELD(temp_r5 + temp_r4, s32 *, 0x8) != 0) {
-            return *(s32 *) (temp_r5 + temp_r4);
+    if (temp_r5 != NULL && temp_r4 <= M2C_FIELD(arg0, s32 *, 0x40)) {
+        if (temp_r5[temp_r4].unk8 != 0) {
+            return temp_r5[temp_r4].unk0;
         }
     }
     return -1;
