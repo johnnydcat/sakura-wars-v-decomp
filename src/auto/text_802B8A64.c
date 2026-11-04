@@ -716,10 +716,10 @@ s32 fn_802BFA80(void) {
     return lbl_80570364;
 }
 
-void fn_802C0850(s32 arg0, void *arg1) {
+void fn_802C0850(u32 arg0, void *arg1) {
     extern void *lbl_804A6CD0[];
-    void **slot;
     s32 type;
+    void **slot;
     void *p;
     s32 inc;
 
@@ -831,6 +831,16 @@ u8 fn_802C1AB0(void) {
     temp_r31 = lbl_8057037C;
     OSRestoreInterrupts();
     return temp_r31;
+}
+
+void fn_802C2CC0(s32 arg0, s32 arg1) {
+    extern void *lbl_804A6CD0[];
+    void fn_802DE0D0(u8);
+    void *p = lbl_804A6CD0[arg0];
+
+    if (arg1 != -1) {
+        fn_802DE0D0(M2C_FIELD(p, u8 *, 0x8C3));
+    }
 }
 
 void fn_802C3420(s32 arg0) {
