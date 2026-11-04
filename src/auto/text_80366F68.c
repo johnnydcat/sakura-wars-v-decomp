@@ -2911,7 +2911,7 @@ u64 fn_8037F52C(void *arg0, s32 arg1, u64 mask) {
 
     if (entry != NULL) {
         while (entry[0] != 0) {
-            if (entry[0] & mask) {
+            if (mask & entry[0]) {
                 result |= entry[1];
             }
             entry += 2;
