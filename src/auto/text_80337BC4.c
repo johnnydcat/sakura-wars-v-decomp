@@ -4918,7 +4918,7 @@ s32 fn_80356A50(void);
 void fn_803525C0(void);
 s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
 void fn_803540A0(void *);
-void fn_80356B90(void);
+s32 fn_80356B90(void);
 BOOL OSPlayTimeIsLimited(void) {
     return __OSExpireTime != 0;
 }
