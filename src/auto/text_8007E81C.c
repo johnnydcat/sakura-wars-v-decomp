@@ -1,6 +1,13 @@
 /* Functions from 0x8007E81C to 0x8007F3BC, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void clearFlagAndDecA8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) &= ~0x40;
+    if (M2C_FIELD(arg0, s32 *, 0xA8) != 0) {
+        M2C_FIELD(arg0, s32 *, 0xA8) -= 1;
+    }
+}
+
 void fn_8007E8AC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
     M2C_FIELD(arg0, s32 *, 0xC8) = 0;
