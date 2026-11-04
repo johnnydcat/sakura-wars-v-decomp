@@ -2855,6 +2855,20 @@ void fn_800B5078(void *arg0) {
     }
 }
 
+void *fn_800B5224(void *arg0, u32 arg1) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    extern char lbl_803B9430[];
+    void *var_r3;
+
+    for (var_r3 = M2C_FIELD(arg0, void **, 0x34); var_r3 != NULL; var_r3 = M2C_FIELD(var_r3, void **, 0x24)) {
+        if (M2C_FIELD(var_r3, u32 *, 0x20) == arg1) {
+            return var_r3;
+        }
+    }
+    fn_8000ED4C(lbl_803B9430 + 0x38);
+    return NULL;
+}
+
 void *fn_800B63DC(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
