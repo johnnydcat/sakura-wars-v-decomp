@@ -1,6 +1,23 @@
 /* Functions from 0x802B8A64 to 0x80325100, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void WriteMTXPS4x3(const __vec2x32float__ *src, volatile __vec2x32float__ *dst) {
+    __vec2x32float__ f, e, d, c, b, a;
+
+    a = src[0];
+    b = src[1];
+    c = src[2];
+    d = src[3];
+    e = src[4];
+    f = src[5];
+    *dst = a;
+    *dst = b;
+    *dst = c;
+    *dst = d;
+    *dst = e;
+    *dst = f;
+}
+
 #pragma cplusplus on
 struct VSlots {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
