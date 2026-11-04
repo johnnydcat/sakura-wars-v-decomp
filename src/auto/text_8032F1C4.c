@@ -4,6 +4,15 @@
 extern const f64 lbl_803D8518;
 
 #pragma cplusplus on
+struct VObj {
+    virtual void slot0();
+    virtual s32 slot1();
+    virtual s32 slot2();
+    virtual s32 slot3();
+};
+#pragma cplusplus reset
+
+#pragma cplusplus on
 struct VObj80331 {
     virtual void slot0();
     virtual void slot1();
@@ -458,6 +467,21 @@ void fn_803317E0(void *arg0, void *arg1) {
 void fn_803318A0(void *arg0, s8 arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s8 *, 1) = arg1;
 }
+
+#pragma cplusplus on
+extern "C" s8 fn_803318B0(VObj80331 *arg0) {
+    struct {
+        u16 a;
+        s8 b;
+    } s;
+    u32 v;
+
+    v = arg0->slot17();
+    s.a = v >> 16;
+    s.b = v >> 8;
+    return s.b;
+}
+#pragma cplusplus reset
 
 u8 fn_80331AB0(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 *, 7);
