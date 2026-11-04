@@ -82,6 +82,22 @@ void fn_8038810C(f32 *arg0, f32 *arg1) {
     arg0[2] = z;
 }
 
+void fn_803881A8(void *arg0, s32 arg1) {
+    if (arg1 == 3 || arg1 == 6) {
+        M2C_FIELD(arg0, s32 *, 0xC) = (M2C_FIELD(arg0, s32 *, 0xC) & 0xFFFFFF00) | 1;
+        return;
+    }
+    if (arg1 == 4) {
+        M2C_FIELD(arg0, s32 *, 0xC) = (M2C_FIELD(arg0, s32 *, 0xC) & 0xFFFFFF00) | 2;
+        return;
+    }
+    if (arg1 == 7) {
+        M2C_FIELD(arg0, s32 *, 0xC) = (M2C_FIELD(arg0, s32 *, 0xC) & 0xFFFFFF00) | 0x12;
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0xC) &= 0xFFFFFF00;
+}
+
 #pragma dont_inline on
 void fn_80388214(s32 arg0, void *arg1) {
     void fn_8039EBFC();
