@@ -187,6 +187,30 @@ static inline s32 ScaleToInt(f32 value) {
     return fn_80381544(lbl_80573924 * value);
 }
 
+static inline void *GetUnk88(void) {
+    extern void *lbl_8056FF88;
+
+    if (lbl_8056FF88 != NULL) {
+        return M2C_FIELD(lbl_8056FF88, void **, 0x88);
+    }
+    return NULL;
+}
+
+s32 fn_80161720(void *, s32);
+
+static inline s32 IsAtIndex(void *arg0, s32 arg1) {
+    s32 state;
+
+    if (M2C_FIELD(arg0, s32 *, 0x198) == 0) {
+        return 0;
+    }
+    state = M2C_FIELD(arg0, s32 *, 0x4C);
+    if (state < 0 || state > 2) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x48) == fn_80161720(arg0, arg1);
+}
+
 static inline void *GetUnk9C(void) {
     extern void *lbl_8056FF88;
 
