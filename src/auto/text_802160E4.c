@@ -6166,6 +6166,24 @@ void fn_8024E948(void) {
     fn_80287BC4();
 }
 
+s32 fn_8024E94C(void *arg0, void *arg1) {
+    s32 fn_8028910C(void *, s32);
+    u8 *entry = (u8 *)arg0 + (M2C_FIELD(arg1, s32 *, 0x38) % 8) * 0x38;
+    s32 count;
+    s32 result;
+
+    if (M2C_FIELD(entry, s32 *, 0xE0) != 1) {
+        count = 0;
+    } else {
+        count = M2C_FIELD(entry, s32 *, 0xF8);
+    }
+    result = count == 1;
+    if (M2C_FIELD(arg1, void **, 0xA0) != NULL) {
+        result = fn_8028910C(M2C_FIELD(arg1, void **, 0xA0), M2C_FIELD(arg1, s32 *, 0xA4)) == 1;
+    }
+    return result;
+}
+
 s32 fn_8024E9D0(void *arg0, s32 arg1) {
     u8 *entry = (u8 *)arg0 + (arg1 % 8) * 0x38;
 
@@ -6182,6 +6200,33 @@ s32 fn_8024EA08(void *arg0, s32 arg1) {
         return 0x11;
     }
     return M2C_FIELD(entry, s32 *, 0x104);
+}
+
+void fn_8024EA40(void *arg0, s32 *arg1, s32 *arg2) {
+    s32 tmp[6];
+    s32 width;
+    s32 height;
+
+    width = arg1[3];
+    height = arg1[4];
+    arg2[0x12] = height;
+    arg2[0x11] = width;
+    if (arg1[2] != 3) {
+        arg2[1] = arg1[0];
+        arg2[2] = width;
+        arg2[3] = height;
+        return;
+    }
+    fn_8024C4BC(arg1[0], width, height, tmp);
+    arg2[1] = tmp[0];
+    arg2[2] = tmp[3];
+    arg2[3] = height;
+    arg2[6] = tmp[4];
+    arg2[5] = tmp[1];
+    arg2[7] = height / 2;
+    arg2[9] = tmp[2];
+    arg2[10] = tmp[5];
+    arg2[11] = height / 2;
 }
 
 void fn_8024EAFC(void *arg0) {
@@ -8639,6 +8684,34 @@ void fn_8027D944(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
+}
+
+s32 fn_8027DC7C(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
+    s32 count = M2C_FIELD(arg0, s32 *, 8);
+    u32 end = arg2 + arg3;
+    s32 cap = M2C_FIELD(arg0, s32 *, 4);
+    s32 i = 0;
+    s32 idx = M2C_FIELD(arg0, s32 *, 0x10);
+    u8 *entry;
+    u32 start;
+    u32 stop;
+    s32 next;
+
+    for (; i < count; i++) {
+        entry = M2C_FIELD(arg0, u8 **, 0) + idx * 0x10;
+        start = M2C_FIELD(entry, u32 *, 8);
+        stop = start + M2C_FIELD(entry, u32 *, 0xC);
+        if (stop <= end) {
+            if (start <= arg1 && arg1 < stop) {
+                return i;
+            }
+        } else if ((start <= arg1 && arg1 < end) || (arg2 <= arg1 && arg1 < stop - arg3)) {
+            return i;
+        }
+        next = idx + 1;
+        idx = next < cap ? next : next - cap;
+    }
+    return -1;
 }
 
 s32 fn_8027DD24(s32 arg0, s32 arg1) {
