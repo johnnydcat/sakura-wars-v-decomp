@@ -3193,10 +3193,11 @@ void *fn_8019F2E8(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x350); i++) {
         elem = M2C_FIELD((char *) arg0 + i * 4, void **, 0x1C4);
         if (elem != NULL && arg1 == M2C_FIELD(elem, s32 *, 0x94)) {
-            if (arg2 == 0) {
+            if (arg2 != 0) {
+                arg2--;
+            } else {
                 return M2C_FIELD((char *) arg0 + i * 4, void **, 0x1C4);
             }
-            arg2--;
         }
     }
     return NULL;
