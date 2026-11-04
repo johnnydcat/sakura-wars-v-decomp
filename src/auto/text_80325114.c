@@ -233,22 +233,22 @@ void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
     }
     return NULL;
 }
-#pragma cplusplus reset
-void fn_80326560(void *arg0) {
+#pragma cplusplus off
+void fn_80326560(struct { u8 *vtbl; s32 unk4; void *next; void *prev; s32 unk10; s32 unk14; f32 unk18; f32 unk1C; u8 unk20; } *arg0) {
     extern const f32 lbl_803D8440[];
     extern u8 lbl_80423E90[];
     void *p;
 
-    p = (u8 *) arg0 + 8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, u8 **, 0) = lbl_80423E90;
-    M2C_FIELD(arg0, void **, 8) = p;
-    M2C_FIELD(arg0, void **, 0xC) = p;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, f32 *, 0x18) = lbl_803D8440[0];
-    M2C_FIELD(arg0, f32 *, 0x1C) = lbl_803D8440[0];
-    M2C_FIELD(arg0, u8 *, 0x20) = 0;
+    p = &arg0->next;
+    arg0->unk4 = 0;
+    arg0->vtbl = lbl_80423E90;
+    arg0->next = p;
+    arg0->prev = p;
+    arg0->unk10 = 0;
+    arg0->unk14 = 0;
+    arg0->unk18 = lbl_803D8440[0];
+    arg0->unk1C = lbl_803D8440[0];
+    arg0->unk20 = 0;
 }
 #pragma cplusplus reset
 
@@ -507,12 +507,12 @@ void fn_8032A690(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
+extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, u8 arg2) {
     if (arg1 == 0x10) {
         M2C_FIELD(arg0, u8 *, 0xCD) = arg2;
-    } else {
-        arg0->s12(arg1, arg2);
+        return;
     }
+    arg0->s12(arg1, arg2);
 }
 #pragma cplusplus reset
 
@@ -555,7 +555,7 @@ extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus on
 extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
-    void **p;
+    struct It { void **p; } it, end;
     void *ret;
     void *child;
 
@@ -564,11 +564,14 @@ extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
         return M2C_FIELD(arg0, void **, 0x28);
     }
     if (arg2 != 0) {
-        for (p = M2C_FIELD(arg0, void ***, 0x14); p != (void **) ((char *) arg0 + 0x14); p = (void **) *p) {
-            ret = ((VObj80326 *) ((char *) p - 4))->s14(arg1, 1);
+        end.p = (void **) ((char *) arg0 + 0x14);
+        it.p = (void **) *end.p;
+        while (it.p != end.p) {
+            ret = ((VObj80326 *) ((char *) it.p - 4))->s14(arg1, 1);
             if (ret != NULL) {
                 return ret;
             }
+            it.p = (void **) *it.p;
         }
     }
     return NULL;
