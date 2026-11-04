@@ -142,10 +142,11 @@ void fn_80339510(void *arg0) {
     s32 v;
 
     v = lbl_804E7438[(s32) arg0];
-    if (v >= 0) {
-        lbl_804E7438[(s32) arg0] = -1;
-        lbl_804E7428[v] = -1;
+    if (v < 0) {
+        return;
     }
+    lbl_804E7438[(s32) arg0] = -1;
+    lbl_804E7428[v] = -1;
 }
 
 M2C_UNK fn_80339540(void *arg0) {
@@ -779,9 +780,6 @@ void OSRegisterVersion(const char *id) {
     OSReport("%s\n", id);
 }
 
-#pragma push
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
 char *fn_8034AC50(void) {
     extern s32 __OSInIPL;
     extern char *lbl_8056F910;
@@ -804,7 +802,6 @@ char *fn_8034AC50(void) {
     lbl_805706E0[4] = 0;
     return lbl_805706E0;
 }
-#pragma pop
 u8 fn_8034ACE0(void) {
     extern s32 __OSInIPL;
     if ((s32) __OSInIPL != 0) {
