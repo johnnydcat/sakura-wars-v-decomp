@@ -6,6 +6,12 @@ volatile u32 __IPCRegs[8] : 0xCD000000;
 
 extern u8 Scb_804EE300[84];
 
+typedef struct AlarmEntry {
+    u8 pad0[8];
+    s32 unk8;
+    u8 padC[0x40];
+} AlarmEntry;
+
 typedef struct HeapBlock {
     s32 tag;
     u8 *start;
@@ -2283,22 +2289,24 @@ void fn_803480F0(char *dst, const char *path) {
     }
 }
 
-void fn_803481D0(char *dir, char *rest, char *path) {
+void fn_803481D0(char *dir, char *rest, const char *path) {
     void fn_8021C474(char *, const char *, s32);
     u32 strlen(const char *);
     char *strcpy(char *, const char *);
+    const char *p;
     u32 i;
-    char *p;
+    const char *q;
 
     p = path;
     for (i = 0; i <= strlen(path); i++, p++) {
         if (*p == '/') {
             fn_8021C474(dir, path, i);
+            q = i + path;
             dir[i] = 0;
-            if (path[i + 1] == 0) {
+            if (q[1] == 0) {
                 *rest = 0;
             } else {
-                strcpy(rest, path + i + 1);
+                strcpy(rest, q + 1);
             }
             return;
         }
@@ -4558,12 +4566,13 @@ s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     u32 level;
     s32 found;
     s32 result;
+    u32 table;
     u16 offset;
 
     found = 0;
     level = OSDisableInterrupts();
     base = ConfBuf_804EF2E0;
-    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = ((u16 *)(base + ItemIDOffsetTblOffset_80570818))[-arg1]) != 0)) {
+    if ((arg1 < lbl_80570814) && ((table = ItemIDOffsetTblOffset_80570818) != 0) && ((offset = *(u16 *)(base + table + (-arg1 << 1))) != 0)) {
         result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
     } else {
         result = 0;
