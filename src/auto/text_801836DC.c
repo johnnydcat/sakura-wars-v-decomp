@@ -2594,7 +2594,7 @@ void fn_80195B74(s32 arg0) {
 
 void *fn_80195B7C(void *arg0) {
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
-    M2C_UNK fn_801BE204(void *);
+    M2C_UNK fn_801BE204();
     s32 fn_8036AF70(s32);
     s32 fn_8036AF8C(s32);
     f32 fn_8039E128(s32);
@@ -2857,6 +2857,7 @@ extern "C" void *fn_80198840(void *arg0) {
     extern u8 lbl_80405C20[];
     extern s32 lbl_8056FF58;
     ActorVt *obj;
+    s32 kind;
 
     fn_801BE204(arg0);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_80405C20;
@@ -2867,16 +2868,16 @@ extern "C" void *fn_80198840(void *arg0) {
     obj = M2C_FIELD(arg0, ActorVt **, 0x4C);
     M2C_FIELD(obj, s32 *, 0xB0) = M2C_FIELD(obj, s32 *, 0xB0) | 0x08000000;
     obj = M2C_FIELD(arg0, ActorVt **, 0x4C);
-    switch (M2C_FIELD(obj, s32 *, 0x3FC)) {
-    case 0x13:
-    case 0x18:
-    case 0xE:
-    case 0xF:
-    case 0x10:
-    case 0x11:
+    kind = M2C_FIELD(obj, s32 *, 0x3FC);
+    if (kind >= 0xE) {
+        if (kind <= 0x11) {
+            goto clear;
+        }
+    }
+    if (kind == 0x13 || kind == 0x18) {
+    clear:
         M2C_FIELD(obj, s32 *, 0xB0) &= ~0x10000000;
-        break;
-    default:
+    } else {
         fn_801C02F0(obj, 5);
     }
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x41);
