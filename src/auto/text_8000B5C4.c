@@ -2002,6 +2002,12 @@ s32 fn_80017434(void) {
     return lbl_8056EC78;
 }
 
+void fn_8001743C(void) {
+    lbl_8056EC78 = 0;
+    lbl_8056FD48 += 1;
+    lbl_8056FD44 = 1;
+}
+
 s32 fn_8001745C(void) {
     extern s32 lbl_8056FD44;
     return lbl_8056FD44;
@@ -2169,6 +2175,35 @@ s32 fn_8001952C(void) {
         result = M2C_FIELD(lbl_8056FD70, s32 *, 0x2F60);
     }
     return result;
+}
+
+void *fn_80019544(void *arg0) {
+    s8 SCGetLanguage();
+    extern M2C_UNK lbl_803DFE60[];
+    extern M2C_UNK lbl_803E2BE0[];
+    extern M2C_UNK *lbl_8056FD78[2];
+    extern s32 lbl_8056FD80[2];
+    extern const f32 lbl_80570F60;
+
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 2;
+    M2C_FIELD(arg0, s8 *, 0xC) = SCGetLanguage();
+    M2C_FIELD(arg0, s8 *, 0xD) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, f32 *, 0x14) = lbl_80570F60;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    lbl_8056FD78[0] = lbl_803DFE60;
+    lbl_8056FD78[1] = lbl_803E2BE0;
+    lbl_8056FD80[0] = 0x3000;
+    lbl_8056FD80[1] = 0x2800;
+    return arg0;
 }
 
 void fn_80019C60(void *arg0, void *arg1, u32 arg2) {
