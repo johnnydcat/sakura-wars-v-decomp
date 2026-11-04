@@ -32,6 +32,7 @@ struct Obj : ObjBase {
     virtual void slot9();
     virtual void slot10();
     virtual void destroy();
+    virtual s32 accepts(s32);
 };
 struct GetObj : ObjBase {
     virtual void v0();
