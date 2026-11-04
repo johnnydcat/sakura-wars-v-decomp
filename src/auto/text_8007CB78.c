@@ -45,6 +45,22 @@ void *fn_8007CCD8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_8007CF30(void *arg0, s32 arg1, s32 arg2) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0xD4);
+    while (p != NULL) {
+        if (M2C_FIELD(arg0, s32 *, 4) & 0x4000) {
+            return M2C_FIELD(p, s32 *, 8);
+        }
+        if (M2C_FIELD(p, s32 *, 0) == arg1 && M2C_FIELD(p, s32 *, 4) == arg2) {
+            return M2C_FIELD(p, s32 *, 8);
+        }
+        p = M2C_FIELD(p, void **, 0x10);
+    }
+    return 0;
+}
+
 void fn_8007D044(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
