@@ -1566,6 +1566,28 @@ s32 fn_80313630(s32 arg0) {
     return old;
 }
 
+void fn_80313680(s32 arg0, void *arg1) {
+    M2C_UNK OSClearContext(void *);
+    M2C_UNK OSSetCurrentContext(void *);
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    extern volatile u16 *__peReg;
+    extern s32 lbl_80570614;
+    extern u8 lbl_80570610;
+    extern M2C_UNK lbl_80570608;
+    u8 ctx[0x2C8];
+
+    __peReg[5] |= 8;
+    lbl_80570610 = 1;
+    if (lbl_80570614 != 0) {
+        OSClearContext(ctx);
+        OSSetCurrentContext(ctx);
+        ((void (*)(void)) lbl_80570614)();
+        OSClearContext(ctx);
+        OSSetCurrentContext(arg1);
+    }
+    fn_803545C0(&lbl_80570608);
+}
+
 void fn_80314430(s32 arg0) {
     extern void *__GXData;
     ((struct { u8 pad[0x23C]; u32 a : 23; u32 b : 2; u32 c : 7; } *)__GXData)->b = arg0;
