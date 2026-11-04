@@ -14,9 +14,11 @@ typedef struct MslFile {
     u32 file_kind : 3;
     u32 file_orientation : 2;
     u32 binary_io : 1;
+    u32 pad4 : 19;
     /* 0x08 */ u32 io_state : 3;
     u32 free_buffer : 3;
-    u8 eof;
+    u32 pad8 : 2;
+    /* 0x09 */ u8 eof;
     u8 error;
     /* 0x0C */ u8 unkC[0xC];
     /* 0x18 */ s32 position;
@@ -3374,6 +3376,30 @@ void fn_80248F84(void) {
     M2C_UNK fn_80244D70();
 
     fn_80244D70();
+}
+
+void fn_80249188(void) {
+    M2C_UNK fn_802BB4A0(void);
+    M2C_UNK fn_80245990(s32, s32);
+    M2C_UNK fn_803540A0(volatile void *);
+    extern volatile s32 lbl_80462198[];
+    extern s32 lbl_80450E24[];
+    void (*func)(s32);
+    volatile s32 *entry;
+
+    entry = &lbl_80462198[0x68 / 4];
+    while (lbl_80462198[0x9D8 / 4] == 1) {
+        fn_802BB4A0();
+        fn_80245990(lbl_80450E24[0]++, lbl_80462198[0x4C / 4]++);
+        if (lbl_80462198[0x390 / 4] == 0) {
+            fn_803540A0(&lbl_80462198[0x398 / 4]);
+            func = (void (*)(s32)) lbl_80462198[0x68 / 4];
+            if (func != NULL) {
+                func(entry[1]);
+            }
+        }
+    }
+    lbl_80462198[0x9DC / 4] = 1;
 }
 
 void fn_80249230(void) {
