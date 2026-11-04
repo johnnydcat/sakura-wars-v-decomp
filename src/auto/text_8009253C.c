@@ -9,6 +9,26 @@ typedef struct { u8 pad[0x70]; Slot8009 slots[1]; } Obj8009;
 
 typedef struct { u8 pad[0x94]; Obj8009 *obj; s32 unk98; s32 unk9C; f32 unkA0; f32 unkA4; f32 unkA8; f32 unkAC; } Sub8009;
 
+static inline void SetElem8009(Elem8009 *d, Init8009 *s) {
+    s16 v0 = s->e.v[0];
+    s16 v1 = s->e.v[1];
+    s16 v2 = s->e.v[2];
+    s16 v3 = s->e.v[3];
+    s32 ay = s->e.a.y;
+    s32 ax = s->e.a.x;
+    s32 by = s->e.b.y;
+    s32 bx = s->e.b.x;
+
+    d->v[0] = v0;
+    d->v[1] = v1;
+    d->v[2] = v2;
+    d->v[3] = v3;
+    d->a.y = ay;
+    d->a.x = ax;
+    d->b.y = by;
+    d->b.x = bx;
+}
+
 static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
     if (v > max) {
         v = max;
