@@ -9581,7 +9581,7 @@ void fn_80119850(void *arg0) {
     }
 }
 
-M2C_UNK fn_8011988C(void *arg0) {
+void fn_8011988C(void *arg0) {
     M2C_UNK fn_803ABC68(void *);
     s32 count;
     void *p;
