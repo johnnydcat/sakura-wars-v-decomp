@@ -4334,6 +4334,15 @@ void *fn_800C19F8(void *arg0, s32 arg1) {
     return NULL;
 }
 
+void fn_800C1C5C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8021C4B8(s32, void *);
+    M2C_UNK strcpy(s32, s32);
+    extern const u8 lbl_803B97A8[];
+
+    strcpy(arg1, M2C_FIELD(arg0, s32 *, 0x14) + 0x10);
+    fn_8021C4B8(arg1, (void *) lbl_803B97A8);
+}
+
 s32 fn_800C2CF0(void *arg0, s32 arg1) {
     u32 i;
 
