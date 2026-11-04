@@ -79,41 +79,41 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-void *fn_80092720(void *arg0, s32 arg1) {
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80017884(void *);
+extern "C" void *fn_80093D04(u8 *, s32);
+extern "C" void *fn_80092720(void *arg0, s32 arg1) {
     extern void *lbl_8056FE18;
     extern u8 lbl_803EAA08[];
-    void *fn_80093D04(u8 *, s32);
-    M2C_UNK fn_80017884(void *);
-    typedef struct { void (*pad[2])(void); void (*destroy)(void *, s32); } VT;
-    void *p;
+    VObj80092720 *p;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EAA08;
         if (lbl_8056FE18 == arg0) {
             lbl_8056FE18 = NULL;
         }
-        p = M2C_FIELD(arg0, void **, 0x94);
+        p = M2C_FIELD(arg0, VObj80092720 **, 0x94);
         if (p != NULL) {
             if (p != NULL) {
-                M2C_FIELD(p, VT **, 0x10)->destroy(p, 1);
+                p->destroy(1);
             }
             M2C_FIELD(arg0, void **, 0x94) = NULL;
         }
-        p = M2C_FIELD(arg0, void **, 0xB0);
+        p = M2C_FIELD(arg0, VObj80092720 **, 0xB0);
         if (p != NULL) {
             if (p != NULL) {
-                M2C_FIELD(p, VT **, 0x10)->destroy(p, 1);
+                p->destroy(1);
             }
             M2C_FIELD(arg0, void **, 0xB0) = NULL;
         }
-        fn_80093D04(arg0, 0);
+        fn_80093D04((u8 *) arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
         }
     }
     return arg0;
 }
-
+#pragma cplusplus reset
 void fn_800927F4(s32 arg0) {
     M2C_UNK fn_80092828();
     M2C_UNK fn_80093E54(s32);
