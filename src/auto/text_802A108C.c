@@ -47,6 +47,18 @@ typedef struct RsarHeader {
 
 extern u8 lbl_80415D38[];
 
+void fn_802A1090(void **arg0) {
+    void *temp_r4;
+
+    temp_r4 = *arg0;
+    if ((temp_r4 != NULL) && (M2C_FIELD(temp_r4, void **, 0x274) == arg0)) {
+        M2C_FIELD(temp_r4, void **, 0x274) = NULL;
+    }
+    if (*arg0 != NULL) {
+        *arg0 = NULL;
+    }
+}
+
 void fn_802A10D0(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 4) = arg1;
 }
