@@ -6858,8 +6858,6 @@ void *fn_800D8B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return fn_800D89C0(obj, arg1, arg2, arg3);
 }
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus reset
 void *fn_800D8CA8(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -8562,6 +8560,17 @@ s32 fn_800ED5C4(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4, u32 ar
     }
     return 1;
 }
+
+M2C_UNK fn_800ED740(s32 arg0, M2C_UNK arg1, void *arg2) {
+    M2C_UNK fn_800ED274(s32, s32, void *, u32);
+    s32 fn_800ED670(s32, s32, void *);
+    s32 fn_800ED7C0(s32, s32, void *);
+
+    fn_800ED274(arg0, arg1, arg2, 0);
+    fn_800ED274(arg0, arg1, arg2, fn_800ED670(arg0, arg1, arg2) ^ 0xFF);
+    return fn_800ED7C0(arg0, arg1, arg2);
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
