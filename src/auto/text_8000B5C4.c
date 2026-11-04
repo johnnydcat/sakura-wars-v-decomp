@@ -1298,7 +1298,6 @@ void fn_8000E67C(u8 arg0, void *arg1) {
     }
 }
 
-#pragma cplusplus reset
 void *fn_8000E708(void *arg0, s8 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000D868(void *, s32);
     extern M2C_UNK lbl_803DFB00[4];
