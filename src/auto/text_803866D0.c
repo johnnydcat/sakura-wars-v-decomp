@@ -706,6 +706,16 @@ void fn_80396BE0(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x18) = (f32) (M2C_FIELD(arg0, f32 *, 0x18) * farg1);
 }
 
+void fn_80396C50(void *arg0) {
+    extern const f32 lbl_805759EC;
+    extern const f32 lbl_805759F0;
+
+    M2C_FIELD(arg0, f32 *, 0) = lbl_805759EC;
+    M2C_FIELD(arg0, f32 *, 4) = lbl_805759F0;
+    M2C_FIELD(arg0, f32 *, 0x10) = lbl_805759F0;
+    M2C_FIELD(arg0, f32 *, 0x14) = lbl_805759EC;
+}
+
 void fn_80396CB8(void) {
     M2C_UNK fn_80396AD8();
     fn_80396AD8();
