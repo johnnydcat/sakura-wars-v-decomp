@@ -1893,10 +1893,11 @@ void *fn_80318E60(void) {
     return &lbl_804E73C0;
 }
 
-void fn_80318E70(void *arg0, void *arg1) {
-    M2C_FIELD(*(u8 **) arg0, void (**)(void *, u8 *), 0x60)(arg0, M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
+#pragma cplusplus on
+extern "C" void fn_80318E70(VNode *arg0, void *arg1) {
+    arg0->v22(M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
-
+#pragma cplusplus reset
 s32 fn_80319230(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
