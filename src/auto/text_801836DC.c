@@ -2565,11 +2565,11 @@ void fn_801B3680(s32 arg0) {
     fn_801B2FA4(arg0 - 0x14);
 }
 
-s32 fn_801B3688(s32 arg0, s32 arg1) {
+s32 fn_801B3688(const void *arg0, s32 arg1) {
     s32 fn_8001B544(void *);
     void *var_r31;
 
-    var_r31 = *(void *const *) ((u8 *) arg0 + 0x3E0);
+    var_r31 = *(void *const *) ((const u8 *) arg0 + 0x3E0);
     while (var_r31 != NULL) {
         if (arg1 == M2C_FIELD(var_r31, s32 *, 0xEC) && !(M2C_FIELD(var_r31, s32 *, 0xE8) & 0x80) && fn_8001B544((u8 *) var_r31 + 0x14) == 0) {
             return 0;
