@@ -4629,8 +4629,9 @@ s32 fn_803ACD98(s32 arg0, const void *data, s32 size, s32 reserve) {
         s32 length;
         s32 refcount;
         char data[1];
-    } *rep;
+    };
     s32 capacity;
+    struct StrRep *rep;
 
     if (reserve < size) {
         reserve = size;
