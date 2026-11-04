@@ -1,10 +1,6 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
 
-static inline s32 GetHandle(void *obj) {
-    return M2C_FIELD(obj, s32 *, 0);
-}
-
 typedef struct Color6 {
     f32 a;
     f32 b;
@@ -338,12 +334,12 @@ void fn_80295CD0(void *arg0, u16 *arg1) {
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0x14) == 3) {
-        u16 c;
-        u16 b;
         u16 a;
-        a = arg1[0];
-        b = arg1[1];
+        u16 b;
+        u16 c;
         c = arg1[2];
+        b = arg1[1];
+        a = arg1[0];
         buf[0] = a;
         buf[1] = b;
         buf[2] = c;
@@ -581,6 +577,56 @@ M2C_UNK fn_802980B0(void *arg0, void *arg1) {
             self->unk8 = (void *) (self->unk0->unk18 + (u32) self->unk0);
         }
     }
+}
+
+M2C_UNK fn_80298770(s32 arg0) {
+    extern f32 lbl_80575018;
+    extern f32 lbl_8057501C;
+
+    M2C_FIELD(arg0, f32 *, 0x0) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x4) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x8) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0xC) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x10) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x14) = lbl_8057501C;
+    M2C_FIELD(arg0, u8 *, 0x18) = 0;
+    M2C_FIELD(arg0, u8 *, 0x19) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 1;
+    M2C_FIELD(arg0, f32 *, 0x20) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x24) = lbl_8057501C;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x30) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x34) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x40) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x48) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x50) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x54) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x58) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x5C) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x60) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x64) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x68) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x6C) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x70) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x74) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x78) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x7C) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x80) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x84) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x88) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x8C) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x90) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0x94) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x98) = lbl_80575018;
+    M2C_FIELD(arg0, f32 *, 0x9C) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0xA0) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0xA4) = lbl_8057501C;
+    M2C_FIELD(arg0, f32 *, 0xA8) = lbl_8057501C;
 }
 
 #pragma opt_unroll_loops off
