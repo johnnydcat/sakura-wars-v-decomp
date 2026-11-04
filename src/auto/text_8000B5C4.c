@@ -2267,6 +2267,38 @@ s32 fn_80016F4C(void) {
     return 0;
 }
 
+#pragma dont_inline on
+s32 fn_80017184(void) {
+    M2C_UNK fn_8000ECA8(const void *, ...);
+    M2C_UNK fn_803819A8();
+    M2C_UNK fn_80382B34();
+    M2C_UNK fn_8037CF68(s32);
+    M2C_UNK fn_803814AC();
+    void fn_80017370(void);
+    void fn_800173B4(void);
+    void fn_80017C04(void);
+    extern char lbl_803B74B8[];
+    fn_803819A8();
+    fn_8000DF60();
+    fn_80382B34();
+    fn_80010684();
+    fn_80017C04();
+    fn_80014718();
+    fn_80017370();
+    fn_80011780();
+    fn_80011518();
+    fn_80011780();
+    fn_80011634();
+    fn_800113E4();
+    fn_8037CF68(0);
+    fn_803814AC();
+    fn_800173B4();
+    fn_8000ECA8(lbl_803B74B8);
+    fn_80010DE8();
+    return 1;
+}
+#pragma dont_inline off
+
 #pragma push
 #pragma dont_inline on
 void fn_80017370(void) {
