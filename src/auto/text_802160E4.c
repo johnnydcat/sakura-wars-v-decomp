@@ -82,9 +82,9 @@ typedef struct HookState {
 
 extern HookState lbl_80460E38;
 
-static u8 s_hookHead[0x118];
+static s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];
-static u8 s_hookMid[0x40];
+static HookCallback lbl_804611A0[8];
 static s32 s_running[8];
 static s32 s_counts[8];
 
@@ -7235,6 +7235,29 @@ s32 fn_802707E8(s32 arg0, s32 arg1) {
 
 s32 fn_802707F8(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x74)), s32 *, 0x13EC);
+}
+
+s32 fn_80270808(void *arg0, s32 arg1) {
+    M2C_UNK fn_80272DCC(M2C_UNK *);
+    M2C_UNK fn_80272DD0(M2C_UNK *);
+    void *entry = (u8 *)arg0 + arg1 * 0x74;
+    M2C_UNK sp8[3];
+    void *obj;
+    s32 result;
+    s32 base;
+
+    fn_80272DCC(sp8);
+    result = M2C_FIELD(entry, s32 *, 0x13E8);
+    base = M2C_FIELD(entry, s32 *, 0x13EC);
+    if (result == 0 && base != 0) {
+        obj = M2C_FIELD(entry, void **, 0x13CC);
+        result = base + M2C_FIELD(*(void **)obj, s32 (**)(void *, s32), 0x24)(obj, 1);
+    }
+    if (result < 0) {
+        result = 0x7FFFFFFF;
+    }
+    fn_80272DD0(sp8);
+    return result;
 }
 
 s32 fn_8027089C(void *arg0, s32 arg1, s32 *arg2) {
