@@ -2,6 +2,12 @@
 #include "common.h"
 
 typedef struct {
+    s8 left;
+    u8 glyph;
+    s8 advance;
+} CharWidths;
+
+typedef struct {
     f32 a;
     f32 b;
     f32 c;
