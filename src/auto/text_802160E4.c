@@ -5641,6 +5641,23 @@ void fn_80281090(s32 arg0) {
     fn_80272BE8(arg0, 0xFF000701);
 }
 
+s32 fn_8028109C(void *arg0, s32 *arg1, s32 arg2) {
+    s32 fn_802708F4(void *, s32, s32 *, s32);
+    s32 temp_r0;
+    s32 temp_r3;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x54);
+    if ((temp_r0 != 3) && (temp_r0 != 4)) {
+        *arg1 = 0;
+        return 0;
+    }
+    temp_r3 = fn_802708F4(arg0, M2C_FIELD(arg0, s32 *, 0x2180), arg1, arg2);
+    if (temp_r3 != 0) {
+        return temp_r3;
+    }
+    return 0;
+}
+
 void fn_80281100(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80270924(void *, s32, s32, s32);
     fn_80270924(arg0, M2C_FIELD(arg0, s32 *, 0x2180), arg1, arg2);
