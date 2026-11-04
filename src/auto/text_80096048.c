@@ -260,9 +260,7 @@ extern "C" void fn_80096458(void *arg0) {
 #pragma cplusplus reset
 
 void *fn_80096570(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D82C(s32);
-    M2C_UNK fn_8000D810(void *);
-    extern M2C_UNK lbl_803EAD70[];
+    extern u8 lbl_803EAD70[];
     s32 temp_r0;
 
     if (arg0 != NULL) {
