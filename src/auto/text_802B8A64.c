@@ -1981,7 +1981,7 @@ void __GXSetIndirectMask(u32 arg0) {
     extern void *__GXData;
     void *gx = __GXData;
 
-    M2C_FIELD(gx, u32 *, 0x174) = (M2C_FIELD(gx, u32 *, 0x174) & 0xFFFFFF00) | ((u32) arg0 << 0);
+    M2C_FIELD(gx, u32 *, 0x174) = __rlwimi(M2C_FIELD(gx, u32 *, 0x174), arg0, 0, 24, 31);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x174);
     M2C_FIELD(gx, u16 *, 2) = 0;
