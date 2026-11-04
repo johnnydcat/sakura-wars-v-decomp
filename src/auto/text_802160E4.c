@@ -8440,7 +8440,9 @@ s64 fn_8028E6AC(s32 arg0, s32 arg1) {
     if (ret != 0) {
         return ret;
     }
-    val = ((s64)p[1] << 32) + (u64)p[0];
+    val = p[1];
+    val <<= 32;
+    val += p[0];
     if (val < 0) {
         val = 0x7FFFFFFFFFFFFFFFLL;
     }
