@@ -7701,6 +7701,11 @@ void fn_8011D744(void) {
     fn_801A47CC();
 }
 
+void fn_8011D748(void) {
+    M2C_UNK fn_803ABC68();
+    fn_803ABC68();
+}
+
 void fn_8011D750(void) {
     M2C_UNK fn_803ABC78();
     fn_803ABC78();
