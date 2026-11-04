@@ -19914,9 +19914,9 @@ void fn_801474BC(s32 arg0) {
     fn_801471AC(arg0 - 0x14);
 }
 
-void fn_801474C4(s32 arg0) {
-    M2C_UNK fn_80147340(s32);
-    fn_80147340(arg0 - 0x14);
+void fn_801474C4(s32 arg0, s32 arg1) {
+    void *fn_80147340(void *, s32);
+    fn_80147340((void *)(arg0 - 0x14), arg1);
 }
 
 M2C_UNK fn_801474CC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
