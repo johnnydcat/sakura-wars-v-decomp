@@ -2350,6 +2350,19 @@ void fn_80399CA8(void *arg0) {
 void fn_80399D08(void) {
 
 }
+
+void fn_80399D94(void) {
+    extern u8 lbl_8056DF70[];
+    extern u8 lbl_8056EA30[48];
+    extern s32 lbl_8056FB10;
+    struct Mat {
+        s32 m[12];
+    };
+
+    lbl_8056FB10 = M2C_FIELD(lbl_8056DF70, s32 *, 0xC);
+    *(struct Mat *)(lbl_8056DF70 + 0x38) = *(struct Mat *)lbl_8056EA30;
+}
+
 #pragma dont_inline off
 
 M2C_UNK fn_80399ECC(s32 arg0) {
