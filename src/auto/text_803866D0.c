@@ -62,6 +62,8 @@ static inline void StrIter_Set(StrIter *it, s8 c) {
     data[it->pos] = c;
 }
 
+typedef struct { f32 f[9]; s32 i[3]; } Params;
+
 extern s32 lbl_80570B74;
 extern f32 lbl_8056FBB0;
 extern f32 lbl_8056FBB4;
