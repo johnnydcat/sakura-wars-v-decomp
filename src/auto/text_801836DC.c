@@ -6173,6 +6173,28 @@ void fn_801C8D20(s32 arg0) {
     fn_800EF798(arg0 - 0x34);
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801BFED8(void *, s32);
+extern "C" void fn_801CBE8C(void *arg0) {
+    M2C_FIELD(arg0, f32 *, 0xCC) = M2C_FIELD(arg0, f32 *, 0xBC);
+    M2C_FIELD(arg0, f32 *, 0xD0) = M2C_FIELD(arg0, f32 *, 0xC0);
+    M2C_FIELD(arg0, f32 *, 0xD4) = M2C_FIELD(arg0, f32 *, 0xC4);
+    M2C_FIELD(arg0, f32 *, 0xD8) = M2C_FIELD(arg0, f32 *, 0xC8);
+    M2C_FIELD(arg0, s32 *, 0xFC) = M2C_FIELD(arg0, s32 *, 0xEC);
+    M2C_FIELD(arg0, s32 *, 0x100) = M2C_FIELD(arg0, s32 *, 0xF0);
+    M2C_FIELD(arg0, s32 *, 0x104) = M2C_FIELD(arg0, s32 *, 0xF4);
+    M2C_FIELD(arg0, s32 *, 0x108) = M2C_FIELD(arg0, s32 *, 0xF8);
+    M2C_FIELD(arg0, f32 *, 0x12C) = M2C_FIELD(arg0, f32 *, 0x11C);
+    M2C_FIELD(arg0, f32 *, 0x130) = M2C_FIELD(arg0, f32 *, 0x120);
+    M2C_FIELD(arg0, f32 *, 0x134) = M2C_FIELD(arg0, f32 *, 0x124);
+    M2C_FIELD(arg0, f32 *, 0x138) = M2C_FIELD(arg0, f32 *, 0x128);
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) == arg0) {
+        fn_801BFED8(arg0, 0);
+        ((ActorVt *) arg0)->v18(0x45);
+    }
+}
+#pragma cplusplus reset
+
 void fn_801CBF44(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14C) = (s32) (M2C_FIELD(arg0, s32 *, 0x14C) + 1);
     M2C_FIELD(arg0, f32 *, 0xDC) = (f32) M2C_FIELD(arg0, f32 *, 0xBC);
