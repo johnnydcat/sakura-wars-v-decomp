@@ -21,6 +21,8 @@ s32 fn_8008F6C4(const void *arg0) {
     return -1;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_80090578(s32 arg0) {
     typedef struct {
         void *vtable;
@@ -41,13 +43,13 @@ s32 fn_80090578(s32 arg0) {
     it.vtable = lbl_80439F78;
     fn_803AD05C(&it, arg0);
     while (it.state != 2) {
-        if (it.ch == 0x3C) {
+        if ((s32) it.ch == 0x3C) {
             fn_803AD110(&it, 1);
             if (fn_8008F6C4(&it) != -1) {
                 fn_803AD01C(&it, 0);
                 return 1;
             }
-            while (it.state != 2 && it.ch != 0x3E) {
+            while (it.state != 2 && (s32) it.ch != 0x3E) {
                 fn_803AD110(&it, 1);
             }
         }
@@ -56,7 +58,7 @@ s32 fn_80090578(s32 arg0) {
     fn_803AD01C(&it, 0);
     return 0;
 }
-
+#pragma pop
 s32 fn_80090650(s32 arg0) {
     s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
     s32 fn_803AC458(s32 *, u8 *, s32);
