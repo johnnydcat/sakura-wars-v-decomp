@@ -195,6 +195,24 @@ s32 fn_80096CB8(void) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_80096CC0(void *arg0, s32 arg1) {
+    Msg msg;
+    s32 *p;
+
+    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
+        return 0;
+    }
+    msg.args[0] = 0;
+    for (p = msg.args + 1; p < msg.args + 8; p++) {
+        *p = 0;
+    }
+    msg.id = arg1;
+    msg.count = 0;
+    return fn_80096F90(M2C_FIELD(arg0, s32 *, 4), &msg);
+}
+#pragma cplusplus reset
+
 void fn_80097364(void *arg0) {
     M2C_UNK fn_800B6C78(void *);
     M2C_UNK fn_800B6C20(void *);
