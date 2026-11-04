@@ -1377,6 +1377,31 @@ s32 fn_8036B8D8(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+s32 fn_8036B8E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80362AA4(s32, s32, s32);
+    s32 fn_8036B3F4(void *, s32, s32, s32, s32, s32 *);
+    M2C_UNK fn_803610E8();
+    extern s32 lbl_805709A0;
+    void *obj;
+    s32 sp8;
+
+    obj = fn_80362AA4(lbl_805709A0, 7, 2);
+    if (obj == NULL) {
+        return 0;
+    }
+    if (fn_8036B3F4(arg0, arg1, arg2, arg3, 0, &sp8) != 0) {
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = fn_803610E8;
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = sp8;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
+        M2C_FIELD(arg0, s32 *, 0xFC) = 1;
+        M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    }
+    return 1;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 s32 fn_8036B998(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_80362AA4(s32, s32, s32);
     void *fn_8036B608(void *, void *, s32, s32, s32);
@@ -4068,6 +4093,20 @@ void fn_803786D4(void *arg0, s32 arg1, s32 arg2) {
     fn_803A1240((u8 *)arg0 + 0x10, arg2, arg1);
 }
 
+f32 fn_8037872C(const void *arg0, const void *arg1) {
+    f32 temp_f2;
+
+    temp_f2 = M2C_FIELD(arg1, f32 *, 0x10);
+    if (__fabsf(temp_f2) >= __fabsf(M2C_FIELD(arg1, f32 *, 0x14)) && __fabsf(temp_f2) >= __fabsf(M2C_FIELD(arg1, f32 *, 0x18))) {
+        return (M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0)) / temp_f2;
+    }
+    temp_f2 = M2C_FIELD(arg1, f32 *, 0x14);
+    if (__fabsf(temp_f2) >= __fabsf(M2C_FIELD(arg1, f32 *, 0x10)) && __fabsf(temp_f2) >= __fabsf(M2C_FIELD(arg1, f32 *, 0x18))) {
+        return (M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4)) / temp_f2;
+    }
+    return (M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8)) / M2C_FIELD(arg1, f32 *, 0x18);
+}
+
 void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg3) {
     extern const f32 lbl_805757B4;
 
@@ -4965,6 +5004,19 @@ void *fn_8037D26C(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_8037D40C(void *arg0, void *arg1, s32 arg2) {
+    M2C_UNK fn_8037DD20(s32, void *, s32);
+    struct Words8 {
+        s32 w[8];
+    } tmp;
+
+    if (arg2 == 0) {
+        arg2 = 0;
+    }
+    fn_8037DD20(M2C_FIELD(arg0, s32 *, 0x14), &tmp, arg2);
+    *(struct Words8 *) arg1 = tmp;
 }
 
 void fn_8037D48C(void *arg0, s32 arg1) {
