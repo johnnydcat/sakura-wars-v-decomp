@@ -5582,6 +5582,37 @@ void fn_80240CA4(s32 arg0, s32 arg1) {
     lbl_8045AB9C[0] = arg1;
 }
 
+void fn_80240F8C(void *arg0) {
+    extern s32 lbl_8045AB98[];
+    extern s32 lbl_8045AB9C[];
+    extern u8 lbl_803CD9D4[];
+    M2C_UNK fn_80244D08();
+    M2C_UNK fn_80244D70();
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    void (*cb)(s32, u8 *, s32);
+    u8 *base;
+    u8 *msg;
+
+    if (arg0 != NULL) {
+        if (arg0 == NULL) {
+            base = lbl_803CD9D4;
+            msg = base + 0xB4;
+            cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
+            if (cb != NULL) {
+                cb(lbl_8045AB9C[0], msg, 0);
+            }
+        } else {
+            fn_80244D08();
+            M2C_FIELD(arg0, u8 *, 1) = 0;
+            fn_80244D70();
+        }
+        if (M2C_FIELD(arg0, u8 *, 0) == 1) {
+            M2C_FIELD(arg0, u8 *, 0) = 0;
+            memset(arg0, 0, 0x38);
+        }
+    }
+}
+
 s32 fn_80241118(void *arg0) {
     extern s32 lbl_8045AB98[];
     extern s32 lbl_8045AB9C[];
@@ -6131,12 +6162,12 @@ M2C_UNK fn_80244ED8(s32 arg0) {
     extern u8 lbl_80460E58[];
 
     if (arg0 == 0) {
-        (*lbl_80460F58->func)(lbl_80460F58->arg, NULL);
-        return;
-    }
-    fn_80249920((s32) lbl_80460E58, 0x100, arg0, 0xFF);
-    if (lbl_80460F58->func) {
-        (*lbl_80460F58->func)((lbl_80460F58 + 0)->arg, lbl_80460E58 + 0);
+        lbl_80460F58->func(lbl_80460F58->arg, NULL);
+    } else {
+        fn_80249920((s32) lbl_80460E58, 0x100, arg0, 0xFF);
+        if (lbl_80460F58->func != NULL) {
+            lbl_80460F58->func(lbl_80460F58->arg, lbl_80460E58);
+        }
     }
 }
 
@@ -10445,6 +10476,19 @@ s32 fn_8027AD7C(void *arg0, s32 arg1) {
         break;
     }
     return var_r31;
+}
+
+s32 fn_8027AF0C(void *arg0) {
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    s32 fn_80272D98();
+    M2C_UNK fn_8027CC40(void *);
+
+    if (fn_80272D98() != 0) {
+        return fn_80272BE8(0, 0xFF000143);
+    }
+    fn_8027CC40(arg0);
+    M2C_FIELD(arg0, s32 *, 0x58) = 3;
+    return 0;
 }
 
 s32 fn_8027AF68(void *arg0) {
