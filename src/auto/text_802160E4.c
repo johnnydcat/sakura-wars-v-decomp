@@ -13115,6 +13115,17 @@ s32 fn_8028591C(void *arg0, s32 *arg1) {
     return 1;
 }
 
+s32 fn_8028597C(void *arg0, u64 *arg1) {
+    u64 fn_802825C0(void *, s32);
+
+    *arg1 = 0;
+    if (M2C_FIELD(arg0, s32 *, 0x10) < 0xCB) {
+        return 0;
+    }
+    *arg1 = fn_802825C0(M2C_FIELD(arg0, u8 **, 4) + 0xE0, fn_80282748(0xE0, 0xE8));
+    return 1;
+}
+
 s32 fn_80286190(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(void *, s32);
     s32 fn_802824F0();
