@@ -12510,6 +12510,26 @@ void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+s32 fn_8013DB50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_8013DD10();
+    void *temp_r3;
+
+    switch (arg1) {
+    case 2:
+    case 20:
+        M2C_FIELD(arg0, s32 *, 0xB0) |= 0x08000000;
+        break;
+    case 21:
+        temp_r3 = fn_8001787C(0x74);
+        if (temp_r3 != NULL) {
+            temp_r3 = fn_8013DD10(temp_r3, arg0, arg1, arg2, arg3);
+        }
+        return (s32) temp_r3;
+    }
+    return 0;
+}
+
 void fn_8013DBF4(void) {
     M2C_UNK fn_803ABC68();
     fn_803ABC68();
