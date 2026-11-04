@@ -180,15 +180,14 @@ u32 fn_80008058(void) {
 }
 
 s32 fn_80008090(void) {
-    static const s8 table[8] = {4, 6, 6, 4, 5, 4, 7, 3};
     s32 fn_80007FC0();
-    s32 a = fn_80007FC0() / 100;
+    int a = fn_80007FC0() / 100;
     s32 b = fn_80007FC0() % 100;
 
     if (1 > a || a > 8) {
         return 0;
     }
-    return table[a - 1] == b;
+    return lbl_80570C40[a - 1] == b;
 }
 
 s32 fn_8000812C(void) {
