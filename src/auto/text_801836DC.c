@@ -106,6 +106,15 @@ struct SubObj {
     virtual void v04(); virtual void v05(); virtual void v06(s32 arg);
 };
 
+struct TrackObj {
+    u8 pad[4];
+    virtual ~TrackObj();
+    virtual void v01(); virtual void v02();
+    virtual void v03(s32 arg0, s32 arg1);
+    virtual void v04(); virtual void v05();
+    virtual void v06(s32 arg);
+};
+
 struct SubNode {
     u8 pad[0x14];
     SubObj sub;
