@@ -12905,7 +12905,7 @@ void fn_80064C28(void *arg0) {
     void *temp_r4 = M2C_FIELD(arg0, void **, 0x38);
 
     if (M2C_FIELD(temp_r4, s32 *, 0x38) == 0) {
-        if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x28), u32 *, 0x54) & 0x100010) {
+        if ((M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x28), u64 *, 0x50) & 0x100010) != 0) {
             fn_800643FC(arg0, 1);
         }
     }
