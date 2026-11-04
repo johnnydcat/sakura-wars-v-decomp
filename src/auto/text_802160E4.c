@@ -6008,9 +6008,9 @@ void fn_802498C8(void) {
     fn_80248B08();
 }
 
-void fn_802498CC(void) {
+void fn_802498CC(s32 arg0, s32 arg1) {
     void fn_80248BF4();
-    fn_80248BF4();
+    fn_80248BF4(arg0, arg1);
 }
 
 void fn_802498D0(void) {
