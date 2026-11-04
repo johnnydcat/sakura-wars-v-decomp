@@ -104,6 +104,42 @@ extern "C" void fn_8008D3E8(void *arg0) {
         }
     }
 }
+
+#pragma cplusplus reset
+
+s32 fn_8008D4A8(void *arg0, void *arg1) {
+    M2C_UNK fn_80010E90(void *, s32);
+    s32 fn_80010E2C(u32, s32);
+    void fn_800179FC(void *, const char *, ...);
+    void fn_8037EDD0(void *, void *, u32);
+    extern char lbl_803EA2A8[];
+    s32 buf;
+    u32 size;
+    u32 a;
+    u32 b;
+
+    buf = M2C_FIELD(arg0, s32 *, 0xA0);
+    if (buf != 0) {
+        fn_80010E90((void *) buf, 0);
+        M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+    }
+    if (arg1 == NULL) {
+        return 0;
+    }
+    a = M2C_FIELD(arg1, u32 *, 4);
+    b = M2C_FIELD(arg1, u32 *, 8);
+    size = (((a >> 24) | ((a >> 8) & 0xFF00)) | (((a << 8) & 0xFF0000) | (a << 24)))
+         + (((b >> 24) | ((b >> 8) & 0xFF00)) | (((b << 8) & 0xFF0000) | (b << 24)));
+    buf = fn_80010E2C(size, 0);
+    M2C_FIELD(arg0, s32 *, 0xA0) = buf;
+    if (buf == 0) {
+        fn_800179FC(arg0, lbl_803EA2A8);
+        return 0;
+    }
+    fn_8037EDD0((void *) buf, arg1, size);
+    return 1;
+}
+
 #pragma cplusplus reset
 
 #pragma dont_inline off
