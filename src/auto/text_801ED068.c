@@ -44,19 +44,17 @@ static inline u64 VObject_get(VObject *obj) {
     return obj->vtable->get(obj);
 }
 
-void *fn_801ED4F0(void *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, M2C_UNK);
-    M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_8001788C(void *, const char *, ...);
+#pragma cplusplus on
+extern "C" void *fn_801ED4F0(void *arg0, s32 arg1) {
     extern const char lbl_803C66C8[];
     extern u8 lbl_80408950[];
-    VObject *temp_r0;
+    VChild *child;
 
     if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, VChild **, 0x34);
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_80408950;
-        temp_r0 = M2C_FIELD(arg0, VObject **, 0x34);
-        if (temp_r0 != NULL) {
-            ((void (**)(void *))temp_r0->vtable)[13](temp_r0);
+        if (child != NULL) {
+            child->destroy();
             M2C_FIELD(arg0, void **, 0x34) = NULL;
         }
         fn_8001788C(arg0, lbl_803C66C8 + 0x100);
@@ -67,8 +65,6 @@ void *fn_801ED4F0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
-#pragma cplusplus on
 extern "C" VChild *fn_8006418C(void *, s32);
 extern "C" s32 fn_800B4718(u64 *);
 extern "C" s32 fn_801EDA78(void *arg0) {
