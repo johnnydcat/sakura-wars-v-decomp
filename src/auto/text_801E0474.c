@@ -331,6 +331,35 @@ void fn_801E1F7C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8001788C(void *, void *, ...);
+extern "C" void fn_801E2010(void *arg0) {
+    extern u8 lbl_803C5B50[];
+    VDel **slots;
+    s32 i;
+    VChild *child;
+
+    if (M2C_FIELD(arg0, VDel **, 0xB0) != NULL) {
+        delete M2C_FIELD(arg0, VDel **, 0xB0);
+        M2C_FIELD(arg0, void **, 0xB0) = NULL;
+    }
+    slots = (VDel **)arg0;
+    for (i = 0; i < 6; i++) {
+        if (M2C_FIELD(slots, VDel **, 0x98) != NULL) {
+            delete M2C_FIELD(slots, VDel **, 0x98);
+            M2C_FIELD(slots, void **, 0x98) = NULL;
+        }
+        slots++;
+    }
+    child = M2C_FIELD(arg0, VChild **, 0x94);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0x94) = NULL;
+    }
+    fn_8001788C(arg0, lbl_803C5B50 + 0xE3);
+}
+#pragma cplusplus off
+
 s32 fn_801E2234(void *arg0) {
     s32 temp_r3;
 
