@@ -4554,6 +4554,13 @@ void fn_800C5F60(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFFB);
 }
 
+void fn_800C6050(void *arg0) {
+    M2C_UNK fn_800C685C(void *, M2C_UNK, M2C_UNK, M2C_UNK);
+
+    fn_800C685C(arg0, 0, 1, 0);
+    M2C_FIELD(arg0, s32 *, 4) &= ~4;
+}
+
 void fn_800C7790(s32 arg0, s32 arg1, s32 arg2) {
     extern void (*lbl_8056FE98)(s32, s32, s32);
     extern s32 lbl_8056FE9C;
