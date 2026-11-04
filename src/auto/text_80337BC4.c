@@ -733,6 +733,8 @@ u32 IPCReadReg(u32 reg) {
     return __IPCRegs[reg];
 }
 
+#pragma push
+#pragma auto_inline off
 void IPCWriteReg(u32 reg, u32 val) {
     __IPCRegs[reg] = val;
 }
@@ -751,6 +753,7 @@ void IPCSetBufferLo(s32 arg0) {
     extern s32 lbl_80570624;
     lbl_80570624 = arg0;
 }
+#pragma pop
 
 s32 strnlen(const u8 *s, s32 n) {
     const u8 *p;
