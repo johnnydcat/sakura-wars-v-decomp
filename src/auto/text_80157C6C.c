@@ -139,6 +139,25 @@ s32 fn_801581B0(void *arg0) {
     return 1;
 }
 
+#pragma use_lmw_stmw on
+void fn_801595B4(void *arg0) {
+    s32 fn_8015D630(void *, void *);
+    s32 fn_8019F284(s32, s32);
+    extern s32 lbl_8056FFBC;
+    void *obj;
+    s32 i;
+
+    obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 8);
+    for (i = 0; i < 5; i++) {
+        if (fn_8015D630(obj, (void *) fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198))) != 0) {
+            *(SlotPair *) ((char *) M2C_FIELD(obj, void ***, 0x50)[i] + 0x38) = lbl_80402718[i].on;
+        } else {
+            *(SlotPair *) ((char *) M2C_FIELD(obj, void ***, 0x50)[i] + 0x38) = lbl_80402718[i].off;
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_8015AE78(void *arg0) {
     extern const f32 lbl_80573054;
     void *temp_r3;
@@ -450,7 +469,7 @@ void fn_8015C538(void *arg0) {
 }
 
 void fn_8015C5D8(void *arg0) {
-    M2C_UNK fn_80159EE8(void *, f32);
+    void fn_80159EE8(void *, f32);
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
     extern f32 lbl_805730A4;
