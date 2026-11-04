@@ -809,24 +809,10 @@ typedef struct {
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
-    extern struct S80229948 {
-        s32 count;
-        void *name;
-        u8 a[0x340];
-        u8 b[0x400];
-        u8 c[0x100];
-        u8 d[0x20];
-        s32 e;
-        s32 f;
-        s32 g;
-        s32 h;
-        s32 i;
-        s32 j;
-    } lbl_8044E4F0[];
-    struct S80229948 *p = lbl_8044E4F0;
-    void *name = lbl_803CA768;
+    extern S8044E4F0 lbl_8044E4F0;
+    S8044E4F0 *p = &lbl_8044E4F0;
 
-    p->name = name;
+    p->name = lbl_803CA768;
     if (p->count == 0) {
         memset(p->a, 0, 0x340);
         memset(p->b, 0, 0x400);
@@ -3200,6 +3186,10 @@ extern f32 lbl_803CFFAC;
 M2C_UNK fn_8025446C(s32);
 s32 fn_80251D08(void) {
     return M2C_FIELD(lbl_8046E740, s32 *, 0x38);
+}
+
+s32 fn_80251D18(void) {
+    return M2C_FIELD(lbl_8046E740, s32 *, 0x3C);
 }
 
 s32 fn_80253128(s32 arg0) {
