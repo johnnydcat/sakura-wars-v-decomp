@@ -2076,10 +2076,6 @@ u8 fn_8034ACE0(void) {
 
 #pragma dont_inline on
 void __OSInitAlarm(void) {
-    typedef struct {
-        void *head;
-        void *tail;
-    } OSAlarmQueue;
     extern void DecrementerExceptionHandler(u8, void *);
     extern OSAlarmQueue AlarmQueue_80570700;
     extern u8 ShutdownFunctionInfo_80427E48[];
