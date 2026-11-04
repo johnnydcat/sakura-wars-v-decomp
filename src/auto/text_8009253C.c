@@ -1,6 +1,11 @@
 /* Functions from 0x8009253C to 0x800954E0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct { s32 x, y; } Pair8009;
+typedef struct { s16 v[4]; Pair8009 a; Pair8009 b; } Elem8009;
+typedef struct { Elem8009 e; s32 idx; u8 pad[4]; } Init8009;
+typedef struct { u8 pad[0x70]; Elem8009 e; u8 pad2[0x10]; } Slot8009;
+
 static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
     if (v > max) {
         v = max;
@@ -922,19 +927,20 @@ void fn_80095428(void *arg0, void *arg1) {
     void *node;
     void *prev;
 
-    node = M2C_FIELD(arg0, void **, 0x68);
     prev = NULL;
+    node = M2C_FIELD(arg0, void **, 0x68);
     while (node != NULL) {
         if (node == arg1) {
             if (prev == NULL) {
                 M2C_FIELD(arg0, void **, 0x68) = M2C_FIELD(node, void **, 0x38);
-            } else {
-                M2C_FIELD(prev, void **, 0x38) = M2C_FIELD(node, void **, 0x38);
+                break;
             }
+            M2C_FIELD(prev, void **, 0x38) = M2C_FIELD(node, void **, 0x38);
             break;
+        } else {
+            prev = node;
+            node = M2C_FIELD(node, void **, 0x38);
         }
-        prev = node;
-        node = M2C_FIELD(node, void **, 0x38);
     }
     if (node != NULL) {
         M2C_FIELD(arg1, void **, 0x30) = NULL;
