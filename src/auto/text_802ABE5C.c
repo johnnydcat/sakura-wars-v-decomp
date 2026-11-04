@@ -139,12 +139,14 @@ void *fn_802ABEE0(void) {
     extern s8 lbl_805701D0;
 
     if (lbl_805701D0 == 0) {
-        fn_80215630(lbl_804A6544, fn_802AC050, fn_802ABFF0, 0xC, 3);
-        M2C_FIELD(lbl_804A6544, s32 *, 0x24) = 0;
-        M2C_FIELD(lbl_804A6544, u8 *, 0x28) = 0;
-        OSInitThreadQueue(lbl_804A6544 + 0x2C);
-        OSInitThreadQueue(lbl_804A6544 + 0x34);
-        __register_global_object(lbl_804A6544, fn_802ABF80, lbl_804A6538);
+        u8 *self = lbl_804A6544;
+
+        fn_80215630(self, fn_802AC050, fn_802ABFF0, 0xC, 3);
+        M2C_FIELD(self, s32 *, 0x24) = 0;
+        M2C_FIELD(self, u8 *, 0x28) = 0;
+        OSInitThreadQueue(self + 0x2C);
+        OSInitThreadQueue(self + 0x34);
+        __register_global_object(self, fn_802ABF80, lbl_804A6538);
         lbl_805701D0 = 1;
     }
     return lbl_804A6544;
@@ -550,8 +552,8 @@ void fn_802AF4C0(void *arg0) {
     u8 *cur;
     u8 *end;
 
-    end = (u8 *) arg0 + 8;
     level = OSDisableInterrupts();
+    end = (u8 *) arg0 + 8;
     next = *(u8 **) end;
     while (next != end) {
         cur = next;
@@ -564,9 +566,10 @@ void fn_802AF4C0(void *arg0) {
 void fn_802AF640(void *arg0, u32 arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    u8 *end;
     u8 *next;
+    s32 v;
     u8 *cur;
+    u8 *end;
     s32 level;
 
     level = OSDisableInterrupts();
@@ -575,7 +578,8 @@ void fn_802AF640(void *arg0, u32 arg1) {
     while (next != end) {
         cur = next;
         next = *(u8 **) next;
-        if (cur[-0x60] != 0) {
+        v = cur[-0x60];
+        if (v != 0) {
             *(u16 *) (cur - 0x5A) |= arg1;
         }
     }
@@ -596,7 +600,12 @@ f32 fn_802AF870(f32 farg0) {
 }
 
 f32 fn_802AF9B0(s32 *arg0, f32 arg1) {
-    return LookupRatio(lbl_80415EE8[*arg0], ClampF32(arg1, lbl_805751D8, lbl_805751BC));
+    f32 x = ClampF32(arg1, lbl_805751D8, lbl_805751BC);
+    f32 half = x * lbl_805751C0;
+    f32 scaled = lbl_805751D4 * half;
+    f32 value = ClampF32(lbl_80415EE8[*arg0][(s32) (lbl_805751C0 + scaled)], lbl_805751D8, lbl_805751BC);
+
+    return value;
 }
 
 u16 fn_802AFA50(f32 arg0) {
