@@ -38,6 +38,13 @@ struct VDel {
     u8 pad[0x10];
     virtual void release(s32);
 };
+struct VDtor {
+    u8 pad[0x10];
+    virtual ~VDtor();
+};
+extern "C" s32 fn_803AFB88(void *);
+extern "C" s32 fn_803AFC18(void *);
+extern "C" s32 fn_803B27F4(void *);
 extern "C" void *fn_8000D760(s32);
 extern "C" void *fn_803B0F7C(void *, s32, f32);
 #pragma cplusplus off
@@ -268,6 +275,21 @@ s32 fn_803B1D20(void *arg0, void **arg1) {
     end = start + fn_8037D48C(temp_r5, 0);
     for (; var_r31 != NULL; var_r31 = M2C_FIELD(var_r31, void **, 0x14)) {
         u32 addr = M2C_FIELD(var_r31, u32 *, 0xC);
+
+        if (start <= addr && addr < end) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+s32 fn_803B1D98(void *arg0, void *arg1) {
+    u32 start = M2C_FIELD(arg1, u32 *, 0);
+    u32 end = start + M2C_FIELD(arg1, u32 *, 4);
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 0xC); p != NULL; p = M2C_FIELD(p, void **, 0x14)) {
+        u32 addr = M2C_FIELD(p, u32 *, 0xC);
 
         if (start <= addr && addr < end) {
             return 1;
