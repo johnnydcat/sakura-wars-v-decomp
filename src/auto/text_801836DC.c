@@ -4287,9 +4287,9 @@ extern "C" void fn_801C16CC(ActorVt *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x458) = M2C_FIELD(arg0, s32 *, 0x454);
     M2C_FIELD(arg0, s32 *, 0x454) = arg1;
     if (fn_801BFF68(arg0, 1) != 0) {
-        arg0->v50();
+        arg0->v48();
     } else {
-        arg0->v51();
+        arg0->v49();
     }
 }
 #pragma cplusplus reset
