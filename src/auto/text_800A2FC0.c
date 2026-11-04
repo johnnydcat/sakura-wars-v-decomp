@@ -30,27 +30,6 @@ struct DelObj10 {
 extern "C" void fn_800C3308(s32, s32);
 #pragma cplusplus reset
 
-static inline s32 fn_800C1508_ready(void *arg0) {
-    u32 flags = M2C_FIELD(arg0, u32 *, 4);
-
-    if (flags & 0x40000000) {
-        return 0;
-    }
-    if (flags & 0x20000000) {
-        return 1;
-    }
-    return 0;
-}
-
-static inline s32 fn_800C1374_slot(void *arg0, void *arg1) {
-    u32 i = M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u32 *, 0x10);
-
-    if (i < M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u32 *, 0x10)) {
-        return M2C_FIELD(arg0, s32 **, 0x18)[i];
-    }
-    return 0;
-}
-
 typedef struct Elem14 {
     u8 pad[0x14];
 } Elem14;
