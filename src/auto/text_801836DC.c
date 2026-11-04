@@ -2048,6 +2048,14 @@ void fn_801B3068(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x14C) = -1;
 }
 
+void fn_801B3608(void *arg0, s32 arg1) {
+    void fn_8001FFA0(s32, s32, s32, s32, s32, s32);
+
+    if (arg1 != 0) {
+        fn_8001FFA0(M2C_FIELD(arg0, s32 *, 0xE4), arg1, 0x48544558, 0, 0, 0);
+    }
+}
+
 void fn_801B3644(s32 arg0, s32 arg1, s32 arg2) {
     extern void *lbl_8056FFF8;
     extern s32 lbl_8056FFFC;
