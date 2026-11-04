@@ -62,17 +62,13 @@ extern "C" char fn_803250B0[];
 extern "C" char lbl_80423FD0[];
 extern "C" void *lbl_804E73B8[];
 extern "C" void *fn_8032B3F0(void *arg0, s32 arg1) {
-    typedef struct VTable {
-        u8 pad[8];
-        void (*dtor)(void *, s32);
-    } VTable;
-    void *child;
+    Pooled8032B2C0 *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, void **, 0x28);
+        child = M2C_FIELD(arg0, Pooled8032B2C0 **, 0x28);
         M2C_FIELD(arg0, void **, 0) = lbl_80423FD0;
         if (child != NULL && M2C_FIELD(child, u8 *, 0x54) == 0) {
-            M2C_FIELD(child, VTable **, 0)->dtor(child, -1);
+            child->~Pooled8032B2C0();
             fn_803427E0(lbl_804E73B8[0], M2C_FIELD(arg0, void **, 0x28));
             M2C_FIELD(arg0, void **, 0x28) = NULL;
         }
@@ -122,7 +118,7 @@ extern "C" void fn_8032B710(Base8032B2C0 *arg0) {
     if (M2C_FIELD(arg0, Sub8032B710 **, 0x28) != NULL) {
         arg0->v58();
         tmp = M2C_FIELD(arg0, u8 *, 0xCE);
-        tmp = M2C_FIELD(arg0, Sub8032B710 **, 0x28)->v04(fn_80325490((u8 *)arg0 + 0xD4, tmp), tmp);
+        tmp = M2C_FIELD(arg0, Sub8032B710 **, 0x28)->v04(fn_80325490((void *)((s32)arg0 + 0xD4), tmp), tmp);
         fn_80325540(tmp, M2C_FIELD(arg0, u8 *, 0xE5));
         p = tmp != 0 ? (u8 *)arg0 + 0xD4 : NULL;
         tmp = M2C_FIELD(arg0, s32 *, 0xE8);
