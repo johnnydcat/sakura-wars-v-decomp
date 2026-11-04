@@ -5091,6 +5091,55 @@ void fn_801A2834(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
+void fn_801A286C(void *arg0) {
+    extern const u8 lbl_803C2D68[];
+    extern void *lbl_8056FFC8;
+    extern const f32 lbl_80573568;
+    s32 fn_80011C60(const void *, void *, s32, s32);
+    s32 fn_80011C84(s32, s32, s32);
+    M2C_UNK fn_80011CAC(s32, s32);
+    s32 fn_80011CD0(s32);
+    s32 fn_80011CDC(s32);
+    void fn_801A2B74();
+    f32 dt;
+
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) == 0) {
+        switch (M2C_FIELD(arg0, s32 *, 0x34)) {
+        case 1:
+            if (M2C_FIELD(arg0, s32 *, 0x144) == -1) {
+                if (M2C_FIELD(arg0, s32 *, 0x38) == 0) {
+                    M2C_FIELD(arg0, s32 *, 0x144) = fn_80011C84(M2C_FIELD(arg0, s32 *, 0x40), 1, 0);
+                } else if (M2C_FIELD(arg0, s32 *, 0x38) == 1) {
+                    M2C_FIELD(arg0, s32 *, 0x144) = fn_80011C60(lbl_803C2D68, (u8 *) arg0 + 0x44, 1, 0);
+                }
+            }
+            if (M2C_FIELD(arg0, f32 *, 0x3C) > lbl_80573568) {
+                dt = (M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000
+                         ? lbl_80573568
+                         : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+                M2C_FIELD(arg0, f32 *, 0x3C) -= dt;
+                break;
+            }
+            if (M2C_FIELD(arg0, s32 *, 0x144) == -1) {
+                break;
+            }
+            M2C_FIELD(arg0, s32 *, 0x34)++;
+        case 2:
+            if (fn_80011CD0(M2C_FIELD(arg0, s32 *, 0x144)) == 0) {
+                break;
+            }
+            fn_80011CAC(M2C_FIELD(arg0, s32 *, 0x144), M2C_FIELD(arg0, s32 *, 0x148));
+            M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF) | 0x10000000;
+            M2C_FIELD(arg0, s32 *, 0x34)++;
+        case 3:
+            if (fn_80011CDC(M2C_FIELD(arg0, s32 *, 0x144)) != 0) {
+                fn_801A2B74(arg0);
+            }
+            break;
+        }
+    }
+}
+
 void fn_801A2B74(void *arg0) {
     M2C_UNK fn_80011CA0(s32);
     s32 temp;
