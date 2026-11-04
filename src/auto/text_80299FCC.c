@@ -1749,6 +1749,9 @@ extern "C" M2C_UNK fn_80299A20(void *);
 extern "C" M2C_UNK fn_803519D0(s32);
 extern "C" M2C_UNK fn_80351AB0(s32);
 extern "C" M2C_UNK fn_802B1960(s32, s32);
+#pragma cplusplus on
+#pragma push
+#pragma dont_inline on
 extern "C" void fn_802A0C40(LiveObj *arg0) {
     FxObj *fx;
     s32 temp_r31;
@@ -1775,6 +1778,7 @@ extern "C" void fn_802A0C40(LiveObj *arg0) {
     fn_8029CEC0(temp_r30, arg0);
     fn_80351AB0(temp_r31);
 }
+#pragma pop
 #pragma cplusplus off
 
 #pragma dont_inline off
