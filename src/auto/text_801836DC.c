@@ -9007,6 +9007,7 @@ void fn_801C8D20(s32 arg0) {
     fn_800EF798(arg0 - 0x34);
 }
 
+#pragma opt_common_subs off
 void fn_801CBC9C(void *arg0, const void *arg1) {
     typedef struct {
         u8 pad[0x434];
