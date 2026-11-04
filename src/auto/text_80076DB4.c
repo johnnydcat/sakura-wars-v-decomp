@@ -172,6 +172,51 @@ void *fn_8007747C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     ((ObjBits *) arg0)->flag31 = 1;
     return arg0;
 }
+
+void *fn_8007752C(u8 *arg0, s32 arg1) {
+    void fn_8007761C(void *);
+    M2C_UNK fn_8037D0E8(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    extern u8 lbl_803E8698[];
+    s32 temp_r0;
+    void *temp_r3;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E8698;
+        fn_8007761C(arg0);
+        if ((arg0 + 0x54 != NULL) && (M2C_FIELD(arg0, void **, 0x54) != NULL)) {
+            temp_r3 = M2C_FIELD(arg0, void **, 0x54);
+            temp_r0 = M2C_FIELD(temp_r3, s32 *, 8) - 1;
+            M2C_FIELD(temp_r3, s32 *, 8) = temp_r0;
+            if (temp_r0 == 0) {
+                fn_8037D0E8(temp_r3, 0);
+            }
+        }
+        if ((arg0 + 0x50 != NULL) && (M2C_FIELD(arg0, void **, 0x50) != NULL)) {
+            temp_r3 = M2C_FIELD(arg0, void **, 0x50);
+            temp_r0 = M2C_FIELD(temp_r3, s32 *, 8) - 1;
+            M2C_FIELD(temp_r3, s32 *, 8) = temp_r0;
+            if (temp_r0 == 0) {
+                fn_8037D0E8(temp_r3, 0);
+            }
+        }
+        if ((arg0 + 0x4C != NULL) && (M2C_FIELD(arg0, void **, 0x4C) != NULL)) {
+            temp_r3 = M2C_FIELD(arg0, void **, 0x4C);
+            temp_r0 = M2C_FIELD(temp_r3, s32 *, 8) - 1;
+            M2C_FIELD(temp_r3, s32 *, 8) = temp_r0;
+            if (temp_r0 == 0) {
+                fn_8037D0E8(temp_r3, 0);
+            }
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
