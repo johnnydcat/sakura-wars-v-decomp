@@ -2637,11 +2637,12 @@ s32 fn_80347450(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
 
     if (nandIsInitialized() == 0) {
         return -0x80;
-    } else {
+    }
+    M2C_FIELD(arg4, void **, 4) = arg3;
+    {
         char path[64] = "";
         s32 rc;
 
-        M2C_FIELD(arg4, void **, 4) = arg3;
         nandGenerateAbsPath(path, arg0);
         if (!(arg1 & 0x10)) {
             rc = -0x65;
