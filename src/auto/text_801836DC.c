@@ -42,10 +42,6 @@ static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
     fn_801B3A84((s32) arg0, arg1);
 }
 
-static inline BOOL Actor_IsFlagClear(void *arg0) {
-    return (M2C_FIELD(arg0, s32 *, 0xAC) & 0x901) == 0;
-}
-
 static inline u32 GroupEntry(s32 id) {
     extern s32 lbl_8056FF68;
     return ((u32 *) lbl_8056FF68)[id + 0xB0];
@@ -5707,10 +5703,10 @@ s32 fn_801ACB50(void *arg0, void *arg1) {
     if (fn_801C0458(arg0, arg1) == 0) {
         return 0;
     }
-    if (!(M2C_FIELD(arg1, u32 *, 0x54) & 0x2000)) {
+    if (!(M2C_FIELD(arg1, s32 *, 0x54) & 0x2000)) {
         return 0;
     }
-    return !(M2C_FIELD(arg1, u32 *, 0xAC) & 0x901);
+    return Actor_IsFlagClear(arg1);
 }
 
 void fn_801ACBC8(void *arg0) {
