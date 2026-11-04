@@ -290,6 +290,19 @@ s32 fn_80073678(void *arg0) {
     }
     return count;
 }
+
+void *fn_80073700(void *arg0, s32 arg1) {
+    s32 fn_8000D7B8(s32);
+    extern const f32 lbl_80571838;
+
+    M2C_FIELD(arg0, f32 *, 4) = lbl_80571838;
+    M2C_FIELD(arg0, f32 *, 0) = lbl_80571838;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x10) = fn_8000D7B8(arg1 * 4);
+    return arg0;
+}
+
 #pragma use_lmw_stmw reset
 
 void *fn_80073750(void *arg0, s32 arg1) {
