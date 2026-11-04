@@ -236,6 +236,10 @@ static inline s32 inline_8025A390(void *arg0) {
     return 0;
 }
 
+static inline void inline_set_period(volatile s32 *timer, s32 period) {
+    timer[1] = period;
+}
+
 s32 __register_fragment(s32 exception_info, s32 toc) {
     extern FragmentInfo fragmentinfo_8044BBB0[32];
     FragmentInfo *info;
