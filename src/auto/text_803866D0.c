@@ -2848,7 +2848,7 @@ void fn_80395B20(f32 *arg0, f32 *arg1) {
 
 #pragma use_lmw_stmw on
 void fn_803969DC(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
-    M2C_UNK fn_8039722C(s32, s32, void *);
+    M2C_UNK fn_8039722C(s32, s32, void *, f32);
     M2C_UNK fn_80397450(s32, s32, s32, s32, s32, s32);
     void *entry;
     void *p;
@@ -2857,7 +2857,7 @@ void fn_803969DC(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
     entry = M2C_FIELD(*arg1, u8 **, 0x1C) + (arg2 << 5);
     p = M2C_FIELD(entry, void **, 0x14);
     count = M2C_FIELD(p, s32 *, 8);
-    fn_8039722C(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x10), entry);
+    fn_8039722C(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x10), entry, farg0);
     fn_80397450(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(p, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x10), count, arg3);
     M2C_FIELD(arg0, s32 *, 0x14) = arg2;
     M2C_FIELD(arg0, f32 *, 0x18) = farg0;
