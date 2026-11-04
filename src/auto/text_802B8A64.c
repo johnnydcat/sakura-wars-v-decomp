@@ -1967,6 +1967,14 @@ void fn_80319D10(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
 }
 
+void fn_80319D30(void *arg0) {
+    extern const f32 lbl_803D8064[];
+    extern const f32 lbl_803D8068[];
+
+    M2C_FIELD(arg0, f32 *, 8) = lbl_803D8064[0];
+    M2C_FIELD(arg0, f32 *, 0xC) = lbl_803D8068[0];
+}
+
 void fn_80319D50(void *arg0) {
     M2C_UNK fn_8031AA20(s32, s32);
     fn_8031AA20(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0));
