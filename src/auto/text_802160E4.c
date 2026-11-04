@@ -7050,8 +7050,6 @@ s32 fn_80287828(void) {
     return 0x11;
 }
 
-#pragma push
-#pragma optimization_level 3
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
