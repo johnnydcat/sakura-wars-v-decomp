@@ -1048,6 +1048,15 @@ s32 TRKTargetContinue(void) {
     return 0;
 }
 
+s32 TRKInitializeMessageBuffers(void) {
+    extern TRKMessageBuffer lbl_8044C5A0[3];
+
+    lbl_8044C5A0[0].isInUse = 0;
+    lbl_8044C5A0[1].isInUse = 0;
+    lbl_8044C5A0[2].isInUse = 0;
+    return 0;
+}
+
 s32 fn_80226928(void *arg0, u32 arg1) {
     s32 var_r5;
 
