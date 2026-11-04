@@ -6408,6 +6408,21 @@ void fn_800E0904(void) {
 
 }
 
+void fn_800E2234(void) {
+    void *fn_8000D760(s32);
+    s32 *fn_800E1BD0(void *);
+    extern s32 *lbl_8056FEF0;
+    s32 *var_r3;
+
+    if (lbl_8056FEF0 == NULL) {
+        var_r3 = fn_8000D760(0x30);
+        if (var_r3 != NULL) {
+            var_r3 = fn_800E1BD0(var_r3);
+        }
+        lbl_8056FEF0 = var_r3;
+    }
+}
+
 void fn_800E2274(void) {
     void fn_800E21C8(void *);
     extern s32 *lbl_8056FEF0;
