@@ -1296,6 +1296,8 @@ void fn_80392870(s32 arg0) {
     lbl_80570B68 = arg0;
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_80392878(s32 arg0) {
     extern s32 lbl_80570B68;
 
@@ -1304,6 +1306,7 @@ s32 fn_80392878(s32 arg0) {
     }
     return arg0 == lbl_80570B68;
 }
+#pragma pop
 
 void fn_8039289C(void *arg0, s32 arg1, s32 arg2) {
     extern void fn_803A1938(void);
