@@ -1197,7 +1197,7 @@ void fn_80011DA4(void) {
 }
 
 void fn_80011DAC(s32 arg0) {
-    M2C_UNK fn_800138F0(s32, s32);
+    void fn_800138F0(s32, s32);
     extern s32 lbl_8056FCF0;
     fn_800138F0(lbl_8056FCF0, arg0);
 }
