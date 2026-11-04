@@ -9127,6 +9127,17 @@ void fn_80291BC4(void) {
     fn_80292F18();
 }
 
+s32 fn_80291BC8(void) {
+    s32 fn_80292EF0();
+    s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
+    extern const char lbl_803D2DD8[];
+
+    if (fn_80292EF0() != 1) {
+        return fn_8028FD98(lbl_803D2DD8, 0x1BC, lbl_803D2DD8 + 0x88, 0, -0xCA);
+    }
+    return 0;
+}
+
 void fn_80291C14(void) {
     M2C_UNK fn_80292F14();
     fn_80292F14();
