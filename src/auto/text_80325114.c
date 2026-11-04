@@ -60,6 +60,10 @@ extern "C" s32 fn_80325120(void *);
 extern "C" s32 fn_80325150(void *);
 #pragma cplusplus reset
 
+s32 fn_80325180(void *arg0) {
+    return M2C_FIELD(arg0, u16 *, 4) == 0xFEFF && M2C_FIELD(arg0, u16 *, 6) == 8;
+}
+
 void fn_803251F0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0) = 0;
     M2C_FIELD(arg0, s8 *, 1) = 0;
