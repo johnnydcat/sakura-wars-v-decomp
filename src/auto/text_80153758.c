@@ -38,6 +38,29 @@ void fn_80153760(s32 arg0) {
     fn_80150858(arg0 - 0x34);
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_80153940(s32 arg0, s32 arg1) {
+    void fn_80154FC4(void *);
+    M2C_UNK fn_8014B4FC(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    extern u8 lbl_80402370[];
+    extern const char lbl_803C00D0[];
+
+    if (arg0 != 0) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80402370;
+        M2C_FIELD(arg0, void **, 0x34) = lbl_80402370 + 0x38;
+        fn_80154FC4((void *) arg0);
+        fn_8000ECA8(lbl_803C00D0 + 0x2B);
+        fn_8014B4FC((void *) arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884((void *) arg0);
+        }
+    }
+    return arg0;
+}
+#pragma pop
+
 void fn_80153D60(void *arg0) {
     void fn_8014B5B4(void *);
 
@@ -95,6 +118,8 @@ extern const f32 lbl_80572FB4;
 void fn_80154EF4(void *arg0) {
     s32 i;
     s32 type;
+    void *obj;
+    s32 rem;
 
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
         switch (i) {
@@ -110,10 +135,12 @@ void fn_80154EF4(void *arg0) {
             type = 0x2B;
             break;
         default:
-            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], f32 *, 0x1F0) = lbl_80572FB4;
-            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], f32 *, 0x1F4) = lbl_80572F98;
-            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], s32 *, 0x13C) |= 0x20;
-            type = 0x29 - ((i - 5) % 6 == 0);
+            obj = M2C_FIELD(arg0, void ***, 0x60)[i];
+            M2C_FIELD(obj, f32 *, 0x1F0) = lbl_80572FB4;
+            M2C_FIELD(obj, f32 *, 0x1F4) = lbl_80572F98;
+            M2C_FIELD(obj, s32 *, 0x13C) |= 0x20;
+            rem = (i - 5) % 6;
+            type = rem == 0 ? 0x28 : 0x29;
             break;
         }
         M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], s32 *, 0xE8) = type;
@@ -396,5 +423,32 @@ void fn_80156BDC(void *arg0) {
         }
     }
 }
+
+s32 fn_80156D7C(void *arg0, s32 arg1) {
+    extern const s32 lbl_803C01C8[5];
+    s32 a = lbl_803C01C8[0];
+    s32 b = lbl_803C01C8[1];
+    s32 c = lbl_803C01C8[2];
+    s32 d = lbl_803C01C8[3];
+    s32 e = lbl_803C01C8[4];
+
+    if (M2C_FIELD(arg0, s32 **, 0x60)[a] != 0 && --arg1 < 0) {
+        return a;
+    }
+    if (M2C_FIELD(arg0, s32 **, 0x60)[b] != 0 && --arg1 < 0) {
+        return b;
+    }
+    if (M2C_FIELD(arg0, s32 **, 0x60)[c] != 0 && --arg1 < 0) {
+        return c;
+    }
+    if (M2C_FIELD(arg0, s32 **, 0x60)[d] != 0 && --arg1 < 0) {
+        return d;
+    }
+    if (M2C_FIELD(arg0, s32 **, 0x60)[e] != 0 && --arg1 < 0) {
+        return e;
+    }
+    return -1;
+}
+
 #pragma cplusplus reset
 
