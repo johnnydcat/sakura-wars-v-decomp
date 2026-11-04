@@ -953,7 +953,7 @@ s32 fn_801E7AD8(void *arg0) {
 
 s32 fn_801E7B1C(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801E5A74(s32, s32, M2C_UNK, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_801E8040(s32, s32, M2C_UNK);
+    void fn_801E8040(s32, s32, s32);
 
     fn_801E5A74(arg0, arg1, 6, arg2, 0, -1, 0, -1);
     fn_801E8040(arg0, arg2, 0);
@@ -982,7 +982,7 @@ s32 fn_801E7FD8(void *arg0, s32 arg1) {
     return (M2C_FIELD((u8 *) arg0 + idx * 4, s32 *, 0x53C) & (1 << bit)) != 0;
 }
 
-M2C_UNK fn_801E8040(s32 arg0, s32 arg1, s32 arg2) {
+void fn_801E8040(s32 arg0, s32 arg1, s32 arg2) {
     s32 quot;
     s32 rem;
     s32 idx;
