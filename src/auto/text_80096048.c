@@ -483,6 +483,29 @@ extern "C" s32 fn_80096E58(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4
     msg.args[2] = *arg4;
     return fn_80096F90(M2C_FIELD(arg0, s32 *, 4), &msg);
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_80096EF0(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
+    Msg msg;
+    s32 *p;
+
+    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
+        return 0;
+    }
+    msg.args[0] = 0;
+    for (p = msg.args + 1; p < msg.args + 8; p++) {
+        *p = 0;
+    }
+    msg.id = arg1;
+    msg.count = 4;
+    msg.args[0] = *arg2;
+    msg.args[1] = *arg3;
+    msg.args[2] = *arg4;
+    msg.args[3] = *arg5;
+    return fn_80096F90(M2C_FIELD(arg0, s32 *, 4), &msg);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
