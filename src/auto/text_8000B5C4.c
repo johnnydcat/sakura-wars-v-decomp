@@ -11346,7 +11346,7 @@ void fn_80048E44(void *arg0) {
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x1C);
     if (ABDA_SWAP32(raw) != 0) {
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
-        t = lbl_80571400 * t * t;
+        t = 0.5f * t * t;
         z = M2C_FIELD(arg0, f32 *, 0x58) * t + lbl_805713F8;
         y = M2C_FIELD(arg0, f32 *, 0x54) * t + lbl_805713F8;
         x = M2C_FIELD(arg0, f32 *, 0x50) * t + lbl_805713F8;
