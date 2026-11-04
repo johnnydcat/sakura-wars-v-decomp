@@ -620,14 +620,53 @@ void fn_8036B2A0(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x78) = farg1;
 }
 
+void fn_8036B2B4(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
+    void fn_8036B2A0(void *, f32, f32);
+
+    if (arg1 == 0) {
+        fn_8036B2A0(arg0, arg2, arg3);
+        return;
+    }
+    M2C_FIELD((u8 *)arg0 + (arg1 - 1) * 4, f32 *, 0x6C) = arg2;
+    M2C_FIELD((u8 *)arg0 + (arg1 - 1) * 4, f32 *, 0x74) = arg3;
+}
+
 void fn_8036B2D8(void *arg0, f32 *arg1, f32 *arg2) {
     *arg1 = M2C_FIELD(arg0, f32 *, 0x6C);
     *arg2 = M2C_FIELD(arg0, f32 *, 0x74);
 }
 
+void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
+    void fn_8036B2D8(void *, f32 *, f32 *);
+    struct Params {
+        u8 pad[0x6C];
+        f32 a[2];
+        f32 b[2];
+    } *self = arg0;
+
+    if (arg1 == 0) {
+        fn_8036B2D8(arg0, arg2, arg3);
+        return;
+    }
+    *arg2 = self->a[arg1 - 1];
+    *arg3 = self->b[arg1 - 1];
+}
+
 void fn_8036B394(void *arg0) {
     M2C_UNK fn_8036B320(void *, s32);
     fn_8036B320(arg0, M2C_FIELD(arg0, s32 *, 0xE0));
+}
+
+void fn_8036B3BC(void *arg0) {
+    s32 old;
+
+    old = M2C_FIELD(arg0, s32 *, 0x60);
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    if (old != 0 || M2C_FIELD(arg0, s32 *, 0xFC) != 0) {
+        M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+        M2C_FIELD(arg0, s32 *, 0xF8) = 1;
+        M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+    }
 }
 
 s32 fn_8036B788(void *arg0) {
@@ -3026,6 +3065,22 @@ u64 fn_8037F598(void *arg0) {
         result = M2C_FIELD(arg0, u64 *, 0x10);
     }
     return result;
+}
+
+f32 fn_8037F63C(s32 arg0, s16 arg1) {
+    extern f32 lbl_805757FC;
+    f32 fn_80381560(s32);
+    f32 temp_f31;
+    s16 temp_r31;
+    f32 temp_f1;
+
+    if (arg1 == 0) {
+        return lbl_805757FC;
+    }
+    temp_r31 = M2C_FIELD(arg0, s16 *, 0);
+    temp_f31 = fn_80381560(M2C_FIELD(arg0, s16 *, 2) - temp_r31);
+    temp_f1 = fn_80381560(arg1 - temp_r31) / temp_f31;
+    return temp_f1 * (M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg0, f32 *, 4)) + M2C_FIELD(arg0, f32 *, 4);
 }
 
 #pragma dont_inline on
