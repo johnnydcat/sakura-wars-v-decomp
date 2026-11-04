@@ -5499,13 +5499,15 @@ void fn_80279E98(void *arg0) {
     } Info;
     extern u8 lbl_80489F58[128];
     M2C_UNK memcpy();
+    u8 *saved = lbl_80489F58;
+    Info *info = (Info *) saved;
 
-    *(Info *) lbl_80489F58 = *(Info *) ((u8 *) arg0 + 0x2780);
-    memcpy(lbl_80489F58 + 0x28, (u8 *) arg0 + 0x27A4, 8);
-    memcpy(lbl_80489F58 + 0x30, (u8 *) arg0 + 0x27AC, 0x40);
-    M2C_FIELD(lbl_80489F58, s32 *, 0x70) = M2C_FIELD(arg0, s32 *, 0x38F8);
-    M2C_FIELD(lbl_80489F58, s32 *, 0x74) = M2C_FIELD(arg0, s32 *, 0x38FC);
-    M2C_FIELD(lbl_80489F58, s32 *, 0x78) = M2C_FIELD(arg0, s32 *, 0x3900);
+    *info = *(Info *) ((u8 *) arg0 + 0x2780);
+    memcpy(saved + 0x28, (u8 *) arg0 + 0x27A4, 8);
+    memcpy(saved + 0x30, (u8 *) arg0 + 0x27AC, 0x40);
+    M2C_FIELD(saved, s32 *, 0x70) = M2C_FIELD(arg0, s32 *, 0x38F8);
+    M2C_FIELD(saved, s32 *, 0x74) = M2C_FIELD(arg0, s32 *, 0x38FC);
+    M2C_FIELD(saved, s32 *, 0x78) = M2C_FIELD(arg0, s32 *, 0x3900);
 }
 
 void fn_80279F54(s32 base, s32 width, s32 height, void *arg3) {
@@ -7324,21 +7326,23 @@ void fn_80289254(void) {
 
 s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_8028AEDC(s32, s32, s32);
+    s32 var_r5;
 
     switch (arg2) {
     case 0:
-        arg2 = 0;
-        break;
+        var_r5 = 0;
+        goto call;
     case 1:
-        arg2 = 1;
-        break;
+        var_r5 = 1;
+        goto call;
     case 2:
-        arg2 = 2;
-        break;
+        var_r5 = 2;
+        goto call;
     default:
         return -0xCD;
+    call:
+        return fn_8028AEDC(arg0, arg1, var_r5);
     }
-    return fn_8028AEDC(arg0, arg1, arg2);
 }
 
 void fn_80289298(void) {
@@ -7597,7 +7601,7 @@ M2C_UNK fn_8028B884(void *arg0) {
 
 M2C_UNK fn_8028BC40(void *arg0) {
     void fn_8028FE80(void);
-    void fn_8028B4C8(void *);
+    s32 fn_8028B4C8(void *);
 
     fn_8028FE80();
     fn_8028B4C8(arg0);
