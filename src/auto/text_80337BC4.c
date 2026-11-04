@@ -4649,7 +4649,7 @@ f32 fn_8035F118(void *arg0) {
 }
 
 f32 fn_8035F120(void *arg0) {
-    extern f32 lbl_80575620;
+    extern const f32 lbl_80575620;
     f32 temp_f1;
 
     temp_f1 = lbl_80575620;
@@ -4663,7 +4663,7 @@ f32 fn_8035F120(void *arg0) {
 #pragma auto_inline off
 void fn_8035F13C(void *arg0) {
     M2C_UNK fn_803A15F8(void *);
-    extern f32 lbl_80575620;
+    extern const f32 lbl_80575620;
 
     M2C_FIELD(arg0, s32 *, 0) = 0x544D4348;
     fn_803A15F8((u8 *) arg0 + 0x3C);
