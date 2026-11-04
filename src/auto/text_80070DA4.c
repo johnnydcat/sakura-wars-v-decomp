@@ -90,24 +90,24 @@ void fn_80070ED4(void *arg0, s32 arg1, u32 arg2) {
     M2C_UNK fn_8001788C(void *, char *, ...);
     M2C_UNK fn_800179FC(void *, char *, ...);
     void fn_80070E88(void *);
-    extern char lbl_803E7F10[3][0x18];
+    extern Strs80070ED4 lbl_803E7F10;
     s32 n;
-    char (*str)[0x18];
+    Strs80070ED4 *str;
 
-    str = lbl_803E7F10;
+    str = &lbl_803E7F10;
     n = arg2 >> 4;
     M2C_FIELD(arg0, s32 *, 0x98) = n;
     if (arg1 == 0 || n <= 1) {
         fn_80070E88(arg0);
         fn_80070E64(arg0);
-        fn_800179FC(arg0, str[0]);
+        fn_800179FC(arg0, str->a);
         return;
     }
     M2C_FIELD(arg0, s32 *, 0x94) = arg1;
     M2C_FIELD(arg0, s32 *, 0x9C) = 0;
     M2C_FIELD(arg0, s32 *, 0xA0) = 0;
-    fn_8001788C(arg0, str[1], arg2);
-    fn_8001788C(arg0, str[2], M2C_FIELD(arg0, s32 *, 0x98));
+    fn_8001788C(arg0, str->b, arg2);
+    fn_8001788C(arg0, str->c, M2C_FIELD(arg0, s32 *, 0x98));
 }
 
 #pragma dont_inline off
@@ -458,7 +458,7 @@ void fn_80073DD0(void *arg0) {
 }
 
 void fn_80073DFC(void *arg0) {
-    void fn_80071974(void);
+    void fn_80071974();
     void fn_80071880(void *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
