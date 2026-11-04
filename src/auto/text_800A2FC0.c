@@ -215,7 +215,7 @@ s32 fn_800A3F6C(void *arg0, void *arg1) {
 #pragma use_lmw_stmw on
 void fn_800A3FE8(void) {
     s32 fn_800A6B18(void);
-    s32 fn_800A31C0(s32, s32);
+    s32 fn_800A31C0();
     void fn_800A3304(s32, s32, s32, void *);
     void fn_8037D0E8(void *, s32);
     struct {
