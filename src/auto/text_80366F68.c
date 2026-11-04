@@ -3099,6 +3099,13 @@ s32 fn_80383F9C(void) {
     return M2C_FIELD(lbl_8056B740, s32 *, 4);
 }
 
+void fn_80383FAC(f32 farg0) {
+    extern s32 lbl_8056B740[24];
+    s32 *p = lbl_8056B740;
+
+    M2C_FIELD(p, f32 *, 0x1C) = farg0;
+}
+
 void fn_80383FCC(void *arg0) {
     extern s32 lbl_80570AC0;
     extern void (*lbl_80570AC4)(void *);
