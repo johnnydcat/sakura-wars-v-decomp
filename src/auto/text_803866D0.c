@@ -260,21 +260,28 @@ void fn_803886F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5) {
 void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
     typedef struct { s32 a; s32 b; } Slot;
     s32 fn_80392878(s32);
-    s32 count;
     void **obj;
-    Slot *slot;
+    Slot *cur;
+    s32 count;
     u32 i;
+    Slot *slot;
 
     count = M2C_FIELD(arg2, s32 *, 0xC);
     for (; arg0 != arg1; arg0 += 0x60) {
         if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
             slot = (Slot *)(arg0 + 0x20);
             obj = arg2;
-            for (i = 0; i < 3; i++) {
-                if (*(s32 *)(slot + i) != 0 && fn_80392878(M2C_FIELD(obj[i], s32 *, 0x10)) != 0) {
-                    fn_803886F0(obj[i], count, (s32)&slot[i], arg3, i, arg4);
+            i = 0;
+            cur = slot;
+            do {
+                if (slot->a != 0 && fn_80392878(M2C_FIELD(*obj, s32 *, 0x10)) != 0) {
+                    fn_803886F0(*obj, count, (s32)cur, arg3, i, arg4);
                 }
-            }
+                i++;
+                obj++;
+                cur++;
+                slot++;
+            } while (i < 3);
         }
     }
 }
@@ -533,6 +540,27 @@ void fn_80391A00(void *arg0, s32 arg1, f32 farg0) {
 
     fn_80391A10(arg0, lbl_803DB498, arg1, farg0);
 }
+
+M2C_UNK fn_80391A10(void *arg0, s32 *arg1, s32 arg2, f32 farg0) {
+    void fn_80391A9C(u8 *, void *, s32 *, s32, f32);
+    u8 *var_r31;
+    s32 var_r30;
+
+    var_r31 = M2C_FIELD(arg0, u8 **, 0);
+    var_r30 = M2C_FIELD(arg0, s32 *, 4);
+    if (arg0 == NULL || arg1 == NULL) {
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    if (var_r30 > 0) {
+        do {
+            fn_80391A9C(var_r31, arg0, arg1, arg2, farg0);
+            var_r30 -= 1;
+            var_r31 += 0x60;
+        } while (var_r30 != 0);
+    }
+}
+#pragma use_lmw_stmw reset
 
 void fn_80392070(f32 *arg0, f32 *arg1, void *arg2, void *arg3, f32 farg0) {
     extern f32 lbl_80575984;
@@ -1227,6 +1255,13 @@ void fn_8039CCBC(f32 farg0) {
     }
     p = lbl_8056E500;
     M2C_FIELD(p, f32 *, 0x40) = farg0;
+}
+
+f32 fn_8039CD60(void) {
+    extern s32 lbl_8056E500[];
+    s32 *p = lbl_8056E500;
+
+    return M2C_FIELD(p, f32 *, 0x38);
 }
 
 void fn_8039CD8C(s32 arg0) {
