@@ -318,6 +318,30 @@ void *fn_80367B58(void) {
     return &lbl_803D8840;
 }
 
+u8 *fn_80367B64(u32 arg0) {
+    extern u8 lbl_803D8840[720];
+    extern u8 lbl_80438B68[];
+
+    switch (arg0) {
+    case 1:
+        return lbl_80438B68 + 0x10;
+    case 2:
+        return lbl_80438B68 + 0x20;
+    case 3:
+        return lbl_80438B68 + 0x30;
+    case 4:
+        return lbl_80438B68 + 0x40;
+    case 5:
+        return lbl_80438B68 + 0x50;
+    case 6:
+        return lbl_80438B68 + 0x60;
+    case 7:
+        return lbl_80438B68 + 0x70;
+    default:
+        return lbl_803D8840;
+    }
+}
+
 s32 fn_80367C70(s32 arg0) {
     extern M2C_UNK lbl_8056FAB8;
     if (arg0 != 0) {
