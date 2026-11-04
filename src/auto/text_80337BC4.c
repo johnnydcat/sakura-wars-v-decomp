@@ -1773,14 +1773,12 @@ void exit(s32 status) {
 s32 __PADDisableRecalibration(s32 disable) {
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
-    u8 flags;
     s32 enabled;
     s32 prev;
 
     enabled = OSDisableInterrupts();
-    flags = *(u8 *) 0x800030E3;
-    *(u8 *) 0x800030E3 = flags & ~0x40;
-    prev = (flags & 0x40) ? 1 : 0;
+    prev = (*(u8 *) 0x800030E3 & 0x40) ? 1 : 0;
+    *(u8 *) 0x800030E3 &= ~0x40;
     if (disable != 0) {
         *(u8 *) 0x800030E3 |= 0x40;
     }
