@@ -340,14 +340,7 @@ extern "C" M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
 extern "C" M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
 #pragma cplusplus off
 
-#ifndef FLAGSLOT_MOVED
-typedef struct FlagSlot {
-    u8 pad00[0x1C];
-    s32 flag;
-} FlagSlot;
 
-extern FlagSlot lbl_80402718[5];
-#endif
 
 void fn_8015C388(void) {
     lbl_80402718[1].flag = 0;
@@ -860,6 +853,21 @@ void fn_8015EBE0(void *arg0) {
         break;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8015ED9C(void *arg0) {
+    u32 tag;
+    Model *model;
+    void *temp;
+
+    tag = 0x534C4B43;
+    model = M2C_FIELD(arg0, Model ***, 0x60)[M2C_FIELD(arg0, s32 *, 0x1C8) * 3 + 7];
+    fn_80164F2C(model, M2C_FIELD(arg0, void ***, 0x60)[6], model->find(__lwbrx(&tag, 0)));
+    fn_80165394(M2C_FIELD(arg0, void ***, 0x60)[6], 0x16, 0, -1, 0.0f, 0.0f);
+    temp = M2C_FIELD(arg0, void ***, 0x60)[6];
+    M2C_FIELD(temp, u16 *, 0x128) |= 0x4000;
+}
+#pragma cplusplus off
 
 M2C_UNK fn_8015EE58(void *arg0) {
     void (*fn)(void *, s32);
