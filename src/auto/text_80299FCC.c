@@ -1,6 +1,32 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct CallbackNode {
+    struct CallbackNode *prev;
+    struct CallbackNode *next;
+    s32 arg0;
+    s32 arg1;
+    void (*func)(s32, s32, s32);
+    s32 arg2;
+} CallbackNode;
+
+typedef struct CallbackGroup {
+    u8 pad0[8];
+    s32 count;
+    CallbackNode head;
+} CallbackGroup;
+
+typedef struct GroupLink {
+    void *prev;
+    CallbackGroup *next;
+} GroupLink;
+
+typedef struct GroupList {
+    s32 handle;
+    s32 count;
+    GroupLink head;
+} GroupList;
+
 static inline s32 GetPriority(void *obj) {
     s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
