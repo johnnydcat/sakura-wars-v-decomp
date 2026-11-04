@@ -3146,6 +3146,22 @@ s32 NWC24iPrepareShutdown(void) {
     return result;
 }
 
+s32 fn_803563E0(s32 arg0, s32 arg1) {
+    s32 IOS_IoctlAsync(s32, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK);
+    s32 fn_80356640(s32 arg0, s32 *arg1);
+    extern s32 lbl_804EF080[8];
+    extern s32 lbl_804EF0A0[8];
+    extern s32 lbl_8056F968;
+    extern s32 lbl_805707DC;
+
+    lbl_804EF080[0] = arg0;
+    if (IOS_IoctlAsync(lbl_8056F968, 0x28, lbl_804EF080, 0x20, lbl_804EF0A0, 0x20, (void *) fn_80356640, arg1) < 0) {
+        return -0x2A;
+    }
+    lbl_805707DC = 1;
+    return 0;
+}
+
 s32 fn_80356640(s32 arg0, s32 *arg1) {
     extern s32 lbl_805707DC;
     if (arg1 != NULL) {
