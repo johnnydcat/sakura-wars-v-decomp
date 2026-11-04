@@ -43,6 +43,14 @@ struct VChild {
     virtual void v01(s32 arg);
     virtual void v02();
     virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v0A();
+    virtual void v0B();
 };
 struct DelObjC {
     u8 pad[0xC];
@@ -7218,6 +7226,38 @@ void *fn_800E85D8(void *arg0) {
     M2C_FIELD(arg0, void **, 0x10) = lbl_803F7668;
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    return arg0;
+}
+
+void *fn_800E8938(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800177E8(void *, s32);
+    void *fn_8000D760(s32);
+    void *fn_8001480C(void *, s32);
+    extern M2C_UNK lbl_803F76B0[14];
+    extern f32 lbl_805722B8;
+    extern f32 lbl_805722BC;
+    void *temp_r3;
+    void *var_r4;
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803F76B0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 1;
+    M2C_FIELD(arg0, s32 *, 0x38) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    temp_r3 = fn_8000D760(0x218);
+    var_r4 = temp_r3;
+    if (temp_r3 != NULL) {
+        var_r4 = fn_8001480C(temp_r3, 0);
+    }
+    M2C_FIELD(arg0, void **, 0x44) = var_r4;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    M2C_FIELD(var_r4, f32 *, 0x30) = lbl_805722B8;
+    M2C_FIELD(var_r4, f32 *, 0x34) = lbl_805722BC;
     return arg0;
 }
 
