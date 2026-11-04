@@ -102,6 +102,47 @@ s32 fn_80328C80(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x58) + (((u32) M2C_FIELD(arg0, u32 *, 0x4C) >> 0x17U) & 0x1E0);
 }
 
+void fn_8032A000(void *arg0, s32 arg1) {
+    M2C_UNK fn_80331160(void *, void **);
+    void *node;
+    void *end;
+    void *cur;
+    s32 zero;
+    void *sp8;
+
+    node = M2C_FIELD(arg0, void **, 0x1C);
+    end = (u8 *) arg0 + 0x1C;
+    zero = 0;
+    while (node != end) {
+        cur = node;
+        node = M2C_FIELD(node, void **, 0);
+        if (arg1 == 0 || M2C_FIELD(cur, s32 *, 8) == arg1) {
+            sp8 = cur;
+            fn_80331160((u8 *) arg0 + 0x18, &sp8);
+            M2C_FIELD(cur, s32 *, 8) = zero;
+            M2C_FIELD(cur, u16 *, 0xC) = zero;
+        }
+    }
+}
+
+#pragma cplusplus on
+extern "C" void fn_8032A080(Handler *arg0) {
+    arg0->onNotify(0);
+}
+#pragma cplusplus off
+
+#pragma cplusplus on
+extern "C" void fn_8032A0A0(void *arg0) {
+    void *node;
+
+    for (node = M2C_FIELD(arg0, void **, 0x1C); node != (u8 *) arg0 + 0x1C; node = M2C_FIELD(node, void **, 0)) {
+        if (M2C_FIELD(node, u8 *, 0xE) == 0) {
+            M2C_FIELD(node, Handler **, 8)->onEvent(M2C_FIELD(node, u16 *, 0xC), arg0);
+        }
+    }
+}
+#pragma cplusplus off
+
 void fn_8032A120(s32 arg0, s32 arg1) {
     s32 sp8;
 
