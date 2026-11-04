@@ -1587,15 +1587,14 @@ void fn_802247DC(void) {
 }
 
 s32 fn_802247E0(s8 *arg0, s8 *arg1) {
-    extern u8 lbl_8040B970[72];
     s32 a;
     s32 b;
     u8 *table;
 
     table = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
     do {
-        a = (s8) ctypeLower(table, *arg0++);
-        b = (s8) ctypeLower(table, *arg1++);
+        a = (s8) ctypeLower2(*arg0++, table);
+        b = (s8) ctypeLower2(*arg1++, table);
         if (a < b) {
             return -1;
         }
@@ -3331,6 +3330,27 @@ M2C_UNK fn_8023137C(void *arg0, s32 arg1, s32 arg2) {
     fn_802313D4(arg0, arg1, arg2);
     fn_802371E8();
 }
+
+#pragma push
+#pragma auto_inline off
+s32 fn_80231540(void *arg0, s32 arg1) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    M2C_UNK fn_80237FF8(s32);
+    extern const u8 lbl_803CB488[];
+    s32 var_r31;
+
+    fn_802371E4();
+    if (arg0 == NULL) {
+        fn_80237FF8((s32) (lbl_803CB488 + 0x2CA));
+        var_r31 = 0;
+    } else {
+        var_r31 = ((s16 *) ((u8 *) arg0 + 0x42))[arg1];
+    }
+    fn_802371E8();
+    return var_r31;
+}
+#pragma pop
 
 s32 fn_80231638(s32 arg0) {
     void fn_802371E4(void);
@@ -9495,9 +9515,13 @@ loop_1:
 }
 
 s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
-    u8 *table = M2C_FIELD((u8 *)arg0 + arg1 * 0x44, u8 **, 0x1FE4);
+    s32 (**table)(void *, s32 *, s32, s32);
 
-    return table == NULL ? 0 : (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
+    table = M2C_FIELD((u8 *)arg0 + arg1 * 0x44, s32 (***)(void *, s32 *, s32, s32), 0x1FE4);
+    if (table == NULL) {
+        return 0;
+    }
+    return table[arg2](arg0, arg3, arg4, 0);
 }
 
 void fn_80280CB0(void) {
