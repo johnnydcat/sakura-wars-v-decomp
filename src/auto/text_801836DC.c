@@ -1834,24 +1834,24 @@ void fn_8019A240(s32 arg0) {
 
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
-    extern M2C_UNK lbl_80405DD8[6];
+    extern void *lbl_80405DD8[6];
     extern struct UpdateObj *lbl_8056FF60;
     void *var_r3;
     void *temp_r0;
 
     fn_8019F090((void *) arg0);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
+    *(void ***) arg0 = lbl_80405DD8;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     if (arg1 == 0) {
-        M2C_FIELD(arg0, void **, 0xC) = NULL;
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
         var_r3 = M2C_FIELD(arg1, void **, 8);
         if (var_r3 == NULL) {
             M2C_FIELD(arg1, s32 *, 8) = arg0;
-            M2C_FIELD(arg0, void **, 0xC) = NULL;
+            M2C_FIELD(arg0, s32 *, 0xC) = 0;
         } else {
             while ((temp_r0 = M2C_FIELD(var_r3, void **, 0x10)) != NULL) {
                 var_r3 = temp_r0;
@@ -4453,35 +4453,36 @@ void fn_801BE380(s32 arg0) {
 void fn_801BE388(void *arg0, s32 arg1) {
     extern s32 lbl_8056FF68;
     extern s32 lbl_8056FF6C;
-    void *temp_r5;
     s32 index;
+    void *temp_r5;
 
     temp_r5 = M2C_FIELD(arg0, void **, 0x46C);
     if (temp_r5 != NULL && (M2C_FIELD(arg0, s32 *, 0xAC) & 2)) {
         if (!(M2C_FIELD(temp_r5, s32 *, 0xAC) & 4)) {
             return;
-        }
-        switch (M2C_FIELD(temp_r5, s32 *, 0x94)) {
-        case 2:
-            index = 0;
-            break;
-        case 3:
-            index = 1;
-            break;
-        case 4:
-            index = 2;
-            break;
-        case 5:
-            index = 3;
-            break;
-        case 6:
-            index = 4;
-            break;
-        default:
-            return;
+        } else {
+            switch (M2C_FIELD(temp_r5, s32 *, 0x94)) {
+            case 2:
+                index = 0;
+                break;
+            case 3:
+                index = 1;
+                break;
+            case 4:
+                index = 2;
+                break;
+            case 5:
+                index = 3;
+                break;
+            case 6:
+                index = 4;
+                break;
+            default:
+                return;
+            }
         }
         if (lbl_8056FF6C == 0) {
-            ((s32 *) lbl_8056FF68)[index + 0x90] = arg1 != 0;
+            *(s32 *) (lbl_8056FF68 + (index + 0x90) * 4) = arg1 != 0;
         }
     }
 }
