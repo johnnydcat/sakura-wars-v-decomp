@@ -4138,6 +4138,33 @@ f32 fn_8037872C(const void *arg0, const void *arg1) {
     return (M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8)) / M2C_FIELD(arg1, f32 *, 0x18);
 }
 
+#pragma dont_inline on
+void fn_803787CC(void *arg0, void *arg1, void *arg2) {
+    f32 fn_80377728(const void *, const void *);
+    M2C_UNK fn_80377790(void *, void *, f32 *);
+    f32 fn_8037872C(const void *, const void *);
+    M2C_UNK fn_8039EBFC(void *, s32, s32);
+    M2C_UNK fn_803A1010(void *, void *);
+    M2C_UNK fn_803A11D0(f32 *, void *, void *);
+    extern const f32 lbl_805757B0;
+    extern const f32 lbl_805757B4;
+    f32 sp8[7];
+    f32 temp_f1;
+
+    fn_80377790(arg1, arg2, sp8);
+    temp_f1 = fn_8037872C(sp8, arg2);
+    if (temp_f1 < lbl_805757B0) {
+        fn_8039EBFC(sp8, (s32)arg2, 0x10);
+    } else if (temp_f1 > lbl_805757B4) {
+        fn_803A11D0(sp8, arg2, (u8 *)arg2 + 0x10);
+    }
+    if (arg0 != NULL) {
+        fn_803A1010(arg0, sp8);
+    }
+    fn_80377728(arg1, sp8);
+}
+#pragma dont_inline reset
+
 M2C_UNK fn_80378884(void *arg0, void *arg1) {
     M2C_UNK fn_803A1010(void *, void *);
     M2C_UNK fn_803A1240(void *, s32, s32);
@@ -5045,9 +5072,11 @@ void *fn_8037D26C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma dont_inline on
 M2C_UNK fn_8037D2CC(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80379D08(void *, ...);
-    void *fn_8037D63C(s32, s32);
+    void *fn_8037D63C(s32, s32, s32);
     extern u8 lbl_803DA3D0[];
     void *obj = (void *) arg0;
     void *result;
@@ -5061,7 +5090,7 @@ M2C_UNK fn_8037D2CC(s32 arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(obj, s32 *, 0x14) == 0) {
         return 0;
     }
-    result = fn_8037D63C(M2C_FIELD(obj, s32 *, 0x14), arg1);
+    result = fn_8037D63C(M2C_FIELD(obj, s32 *, 0x14), arg1, var_r30);
     if (result == NULL) {
         fn_80379D08(lbl_803DA3D0, var_r30);
     } else if (M2C_FIELD(obj, s32 *, 0x18) & 1) {
@@ -5070,7 +5099,7 @@ M2C_UNK fn_8037D2CC(s32 arg0, s32 arg1, s32 arg2) {
     fn_8037CEB0();
     return (s32) result;
 }
-
+#pragma pop
 M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8037D88C(s32, s32);
     void *obj = (void *) arg0;
