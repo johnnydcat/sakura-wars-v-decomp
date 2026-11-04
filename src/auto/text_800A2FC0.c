@@ -4597,6 +4597,24 @@ void fn_800C5F60(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFFB);
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8000D82C(s32);
+extern "C" M2C_UNK fn_800C5FAC(void *arg0) {
+    u32 i;
+
+    if (M2C_FIELD(arg0, DelObj10 ***, 0x74) != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x78); i++) {
+            if (M2C_FIELD(arg0, DelObj10 ***, 0x74)[i] != NULL) {
+                delete M2C_FIELD(arg0, DelObj10 ***, 0x74)[i];
+            }
+        }
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x74));
+        M2C_FIELD(arg0, void **, 0x74) = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 0x78) = 0;
+}
+#pragma cplusplus reset
+
 void fn_800C6050(void *arg0) {
     M2C_UNK fn_800C685C(void *, M2C_UNK, M2C_UNK, M2C_UNK);
 
