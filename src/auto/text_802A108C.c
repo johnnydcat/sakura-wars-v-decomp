@@ -47,6 +47,30 @@ void fn_802A1430(void *arg0) {
     M2C_FIELD(arg0, s8 *, 5) = 1;
 }
 
+void fn_802A1780(void *arg0, s32 arg1) {
+    s32 fn_802A7B20();
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    M2C_UNK fn_802A18B0(void *);
+    M2C_UNK fn_8029C140(void *, u8);
+    M2C_UNK fn_8029AE70(void *);
+    void *node;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    fn_802A18B0(arg0);
+    node = M2C_FIELD(arg0, void **, 0xC8);
+    while (node != NULL) {
+        if (M2C_FIELD(node, u8 *, 0x36) != 0) {
+            if (arg1 >= 0) {
+                fn_8029C140(node, arg1);
+            }
+            fn_8029AE70(node);
+        }
+        node = M2C_FIELD(node, void **, 0xD4);
+    }
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
 void fn_802A1810(void *arg0, u8 arg1) {
     s32 fn_802A7B20();
     M2C_UNK fn_803519D0(s32);
