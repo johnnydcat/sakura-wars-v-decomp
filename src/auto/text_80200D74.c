@@ -151,6 +151,14 @@ void fn_80202730(void *arg0) {
     fn_800712C0(temp);
 }
 
+void fn_80202744(void *arg0, s32 arg1) {
+    s32 fn_80011C84(s32, s32, s32);
+    void fn_80202790(void *);
+
+    fn_80202790(arg0);
+    M2C_FIELD(arg0, s32 *, 0x114C) = fn_80011C84(arg1, 0, 0);
+}
+
 void fn_80202790(void *arg0) {
     M2C_UNK fn_80011CA0(s32);
     s32 temp_r0;
