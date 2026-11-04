@@ -750,6 +750,23 @@ s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, u8 *arg3) {
     return (u32) (temp_r3 + M2C_FIELD(arg3, s32 *, 8)) <= end;
 }
 
+void *fn_800A7F5C(void *arg0, void *arg1, s32 arg2, void *arg3) {
+    s32 fn_8021C530(void *, void *);
+
+    while (arg1 != NULL) {
+        if (M2C_FIELD(arg1, s32 *, 0x13C) == arg2 || arg2 == 0) {
+            if (arg3 == NULL) {
+                return arg1;
+            }
+            if (M2C_FIELD(arg1, u32 *, 0x34) == M2C_FIELD(arg3, u32 *, 0x34) && M2C_FIELD(arg1, u32 *, 0x38) == M2C_FIELD(arg3, u32 *, 0x38) && fn_8021C530((u8 *) arg1 + 0x3C, (u8 *) arg3 + 0x3C) == 0) {
+                return arg1;
+            }
+        }
+        arg1 = M2C_FIELD(arg1, void **, 0x144);
+    }
+    return NULL;
+}
+
 void fn_800A8010(void *arg0, void *arg1) {
     M2C_UNK fn_800A80CC();
     if (((void *) M2C_FIELD(arg0, void **, 0x44) == NULL) && (arg1 != NULL)) {
@@ -1384,6 +1401,22 @@ s32 fn_800B098C(void *arg0, u32 arg1) {
     }
     return var_r31;
 }
+
+#pragma dont_inline on
+void *fn_800B09F4(void *arg0, u32 arg1) {
+    extern const char lbl_803B91D8[];
+    void *def = (void *) lbl_803B91D8;
+    u32 *p;
+    u32 x;
+
+    p = (u32 *) fn_800B098C(arg0, arg1);
+    if (p != NULL) {
+        x = *p;
+        return p + ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))) + 1;
+    }
+    return def;
+}
+#pragma dont_inline off
 
 void fn_800B1874(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x34) = arg1;
@@ -3610,6 +3643,31 @@ s32 fn_800D564C(void *arg0) {
     }
     return 1;
 }
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800D80E4(void *, s32);
+extern "C" M2C_UNK fn_8037D388(s32, s32, s32);
+extern "C" void fn_800D591C(void *arg0) {
+    VTask *temp_r3;
+
+    if (M2C_FIELD(arg0, s32 *, 0x6C) == 0) {
+        temp_r3 = M2C_FIELD(arg0, VTask **, 0xA4);
+        if (temp_r3 != NULL) {
+            temp_r3->v11();
+            M2C_FIELD(arg0, void **, 0xA4) = NULL;
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x84) != 0 && M2C_FIELD(arg0, s32 *, 0x88) != 0) {
+            fn_8037D388(M2C_FIELD(arg0, s32 *, 0x84), M2C_FIELD(arg0, s32 *, 0x88), 0);
+            M2C_FIELD(arg0, s32 *, 0x88) = 0;
+        }
+        M2C_FIELD(arg0, s32 *, 0x84) = 0;
+        fn_800D80E4(arg0, 0);
+    }
+}
+#pragma cplusplus reset
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
