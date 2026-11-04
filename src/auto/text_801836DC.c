@@ -5031,7 +5031,7 @@ void fn_801A54E8(void) {
 void fn_801A5778(void *arg0) {
     M2C_UNK fn_801B3DF0(void *);
     f32 fn_801BC04C();
-    M2C_UNK fn_801CDF04(s32);
+    M2C_UNK fn_801CDF04();
     extern s32 lbl_805709A0;
     if (M2C_FIELD(arg0, s32 *, 0xB0) & 0x800) {
         fn_801BC04C();
