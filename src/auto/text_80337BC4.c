@@ -2247,6 +2247,25 @@ void fn_8034B510(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = -1;
 }
 
+void fn_8034B520(u32 tag) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void fn_8034B0C0(void *);
+    extern OSAlarmQueue AlarmQueue_80570700;
+    s32 level;
+    void *alarm;
+    void *next;
+
+    level = OSDisableInterrupts();
+    for (alarm = AlarmQueue_80570700.head, next = alarm ? M2C_FIELD(alarm, void **, 0x14) : NULL; alarm != NULL;
+         alarm = next, next = alarm ? M2C_FIELD(alarm, void **, 0x14) : NULL) {
+        if (M2C_FIELD(alarm, u32 *, 4) == 0xFFFFFFFF && M2C_FIELD(alarm, u32 *, 0x28) == tag) {
+            fn_8034B0C0(alarm);
+        }
+    }
+    OSRestoreInterrupts(level);
+}
+
 void fn_8034B780(s32 arg0, void *arg1) {
     extern HeapDesc *lbl_80570708;
     s32 fn_8034B5D0(s32, HeapCell *);
