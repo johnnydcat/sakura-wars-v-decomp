@@ -2123,6 +2123,19 @@ s32 fn_800AF6DC(void *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
+void fn_800AF8A8(void *arg0) {
+}
+
+void fn_800AFC38(void *arg0) {
+}
+
+void fn_800AFCCC(void *arg0) {
+}
+
+s32 fn_800B065C(void *arg0) {
+    return 0;
+}
+
 #pragma push
 #pragma auto_inline off
 u32 fn_800B0960(void *arg0) {
