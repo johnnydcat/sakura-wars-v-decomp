@@ -265,7 +265,12 @@ extern "C" s32 fn_80360074(void *);
 #pragma cplusplus reset
 
 typedef struct Obj80362 {
-    u8 pad0[0x24];
+    u32 unk0;
+    u8 pad4[0xC];
+    void *unk10;
+    struct Obj80362 *unk14;
+    struct Obj80362 *unk18;
+    u8 pad1C[8];
     s32 unk24;
     s32 unk28;
     u8 unk2C[0x40];
@@ -1252,15 +1257,14 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
         u16 rsv : 15;
         u16 mode : 1;
     } *list;
-    u32 data;
-    u32 mask;
+    u8 *data;
     u32 size;
     s32 firstFit;
     u8 *blk;
     u8 *found;
     u32 best;
     u32 addr;
-    u32 candidate;
+    u8 *candidate;
 
     list = (void *) ((u8 *) arg0 + 0x3C);
     found = NULL;
@@ -1269,14 +1273,13 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
     firstFit = list->mode == 0;
     for (blk = M2C_FIELD(list, u8 **, 4); blk != NULL; blk = M2C_FIELD(blk, u8 **, 8)) {
         size = M2C_FIELD(blk, u32 *, 4);
-        data = (u32) (blk + 0x10);
-        mask = ~(arg2 - 1);
-        candidate = (size + data - arg1) & mask;
+        data = blk + 0x10;
+        candidate = (u8 *) ((size + (u32) data - arg1) & ~(arg2 - 1));
 
-        if ((s32) (candidate - data) >= 0 && best > size) {
+        if (candidate - data >= 0 && best > size) {
             found = blk;
             best = size;
-            addr = candidate;
+            addr = (u32) candidate;
             if (firstFit || size == arg1) {
                 break;
             }
@@ -2225,23 +2228,25 @@ void nandGenerateAbsPath(char *absPath, const char *path) {
     u32 strlen(const char *);
     char *strcpy(char *, const char *);
     void nandConvertPath(char *, const char *, const char *);
+    s32 relative;
     u32 len;
 
     if (strlen(path) == 0) {
         strcpy(absPath, "");
         return;
     }
-    if (nandIsRelativePath(path)) {
+    relative = nandIsRelativePath(path);
+    if (relative != 0) {
         nandConvertPath(absPath, s_currentDir_80427780, path);
-        return;
-    }
-    strcpy(absPath, path);
-    len = strlen(absPath);
-    if (len != 0) {
-        char *end = len + absPath;
+    } else {
+        strcpy(absPath, path);
+        len = strlen(absPath);
+        if (len != 0) {
+            char *end = len + absPath;
 
-        if (end[-1] == '/' && len - 1 != 0) {
-            end[-1] = 0;
+            if (end[-1] == '/' && len - 1 != 0) {
+                end[-1] = 0;
+            }
         }
     }
 }
@@ -2752,6 +2757,45 @@ void fn_8034D760(s32 arg0) {
     lbl_80570720 = arg0;
 }
 
+M2C_UNK __OSLaunchMenu(void) {
+    s32 ESP_InitLib(void);
+    s32 fn_8030CAB0(u64, void *);
+    s32 fn_8030CB50(u64, void *, u32 *);
+    u32 count;
+    s32 rc;
+    void *views;
+
+    count = 1;
+    ((void (*)(s32)) OSSetArenaLo)(0x81280000);
+    ((void (*)(s32)) OSSetArenaHi)(0x812F0000);
+    rc = ESP_InitLib();
+    if (rc != 0) {
+        goto end;
+    }
+    rc = fn_8030CB50(0x100000002ULL, NULL, &count);
+    if (count != 1) {
+        goto end;
+    }
+    if (rc == 0) {
+        goto ok;
+    }
+    goto end;
+ok:
+    views = ((void *(*)(u32, u32)) OSAllocFromMEM1ArenaLo)(((count * 0xD8) + 0x1F) & ~0x1F, 0x20);
+    rc = fn_8030CB50(0x100000002ULL, views, &count);
+    if (rc != 0) {
+        goto end;
+    }
+    rc = fn_8030CAB0(0x100000002ULL, views);
+    if (rc != 0) {
+        goto end;
+    }
+    while (1) {
+    }
+end:
+    return;
+}
+
 u16 fn_8034F730(void) {
     extern M2C_UNK fn_8034FC30();
     extern u16 lbl_8056F948;
@@ -2900,6 +2944,34 @@ void fn_80350F10(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x14) = arg2;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+}
+
+s32 fn_80350F70(void *mq, void *msg, s32 flags) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK OSSleepThread(void *);
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK enabled;
+    s32 lastIndex;
+
+    enabled = OSDisableInterrupts();
+
+    while (M2C_FIELD(mq, s32 *, 0x14) <= M2C_FIELD(mq, s32 *, 0x1C)) {
+        if (!(flags & 1)) {
+            OSRestoreInterrupts(enabled);
+            return 0;
+        }
+        OSSleepThread(mq);
+    }
+
+    lastIndex = (M2C_FIELD(mq, s32 *, 0x18) + M2C_FIELD(mq, s32 *, 0x1C)) % M2C_FIELD(mq, s32 *, 0x14);
+    M2C_FIELD(mq, void ***, 0x10)[lastIndex] = msg;
+    M2C_FIELD(mq, s32 *, 0x1C)++;
+
+    fn_803545C0((M2C_UNK *) ((u8 *)mq + 8));
+
+    OSRestoreInterrupts(enabled);
+    return 1;
 }
 
 s32 OSGetPhysicalMem2Size(void) {
