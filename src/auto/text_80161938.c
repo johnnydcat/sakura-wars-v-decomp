@@ -716,6 +716,24 @@ extern "C" s32 fn_8016ECBC(void *arg0, void *arg1) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8016F290(void *arg0) {
+    extern void *lbl_8056FF30;
+    extern const u8 lbl_803C11B8[];
+    DelObj10 *owned;
+
+    owned = M2C_FIELD(arg0, DelObj10 **, 0x50);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x50) = NULL;
+    }
+    lbl_8056FF30 = NULL;
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+    fn_8000ECA8((const char *)lbl_803C11B8 + 0x4E);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_8016F310(void *arg0) {
@@ -1075,6 +1093,17 @@ void fn_80175A60(void *arg0, u32 arg1) {
         M2C_FIELD(arg0, u32 *, 0x120) = arg1;
     }
 }
+
+void fn_80175BA8(void *arg0, u32 arg1) {
+    u8 *p;
+    u32 i;
+
+    p = M2C_FIELD(arg0, u8 **, 0x114) + arg1 * 8;
+    for (i = 0; i < M2C_FIELD(p, u32 *, 4); i++) {
+        fn_80175CA0(arg0, M2C_FIELD(p, s32 **, 0)[i] + 4, 1, arg1);
+    }
+}
+#pragma use_lmw_stmw reset
 
 void fn_80175CA0(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     M2C_UNK fn_800605AC(s32);
