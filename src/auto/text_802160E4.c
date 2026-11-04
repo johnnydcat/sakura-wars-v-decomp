@@ -3345,6 +3345,15 @@ s32 fn_802317CC(void *arg0) {
     return 0;
 }
 
+void fn_802318B8(void *arg0, u8 arg1) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+
+    fn_802371E4();
+    M2C_FIELD(arg0, u8 *, 0x6D) = arg1;
+    fn_802371E8();
+}
+
 #pragma dont_inline off
 
 M2C_UNK fn_802318F8(void) {
