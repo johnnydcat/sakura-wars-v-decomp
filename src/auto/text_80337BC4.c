@@ -2181,8 +2181,8 @@ void *fn_803632B4(Obj80362 *arg0) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if (!(M2C_FIELD(arg0, u32 *, 0x1B4 + i * 8) & 0x80000000)) {
-            return (u8 *) arg0 + 0x1B4 + i * 8;
+        if (!(arg0->unk1B4[i].unk0 & 0x80000000)) {
+            return &arg0->unk1B4[i];
         }
     }
     return NULL;
