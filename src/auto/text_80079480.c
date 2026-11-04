@@ -2,6 +2,38 @@
 #include "common.h"
 
 #pragma cplusplus on
+struct VNode8007 {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void destroy();
+};
+#pragma cplusplus reset
+
+static inline void SetScale8007(void *arg0, f32 xy, f32 z) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0xC0);
+    M2C_FIELD(p, f32 *, 0xBC) = xy;
+    M2C_FIELD(p, s32 *, 0xF0) = (s32) (M2C_FIELD(p, s32 *, 0xF0) | 0x80000000);
+    p = M2C_FIELD(arg0, void **, 0xC0);
+    M2C_FIELD(p, f32 *, 0xC0) = xy;
+    M2C_FIELD(p, s32 *, 0xF0) = (s32) (M2C_FIELD(p, s32 *, 0xF0) | 0x80000000);
+    p = M2C_FIELD(arg0, void **, 0xC0);
+    M2C_FIELD(p, f32 *, 0xA0) = z;
+    M2C_FIELD(p, s32 *, 0xF0) = (s32) (M2C_FIELD(p, s32 *, 0xF0) | 0x80000000);
+}
+
+#pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
 };
