@@ -70,6 +70,30 @@ void fn_8009560C(void *arg0) {
     }
 }
 
+M2C_UNK fn_800957B4(void *arg0) {
+    M2C_UNK fn_8000D82C(void *);
+    M2C_UNK fn_8000D810(void *);
+    s32 ofs;
+    void *node;
+    void *next;
+    s32 i;
+    void *obj;
+
+    node = M2C_FIELD(arg0, void **, 0x94);
+    while (node != NULL) {
+        next = M2C_FIELD(node, void **, 0xC);
+        for (i = 0, ofs = 0; i < M2C_FIELD(node, s32 *, 0x4); ofs += 4, i++) {
+            obj = *(void **) (M2C_FIELD(node, u8 **, 0x8) + ofs);
+            ((void (*)(void *)) M2C_FIELD(M2C_FIELD(obj, void **, 0x10), void **, 0x34))(obj);
+        }
+        fn_8000D82C(M2C_FIELD(node, void **, 0x8));
+        fn_8000D810(node);
+        node = next;
+    }
+    M2C_FIELD(arg0, void **, 0x94) = NULL;
+    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+}
+
 s32 fn_800958D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_8021C530(s32, s32);
