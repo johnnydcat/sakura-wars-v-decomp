@@ -61,6 +61,20 @@ void *fn_8007FA0C(void *arg0, void *arg1, s32 arg2) {
     }
     return NULL;
 }
+
+s32 fn_8007FAB4(void *arg0) {
+    void *fn_8007F9D4(void *, s32);
+    void *fn_8007FA0C(void *, void *, s32);
+    s32 count;
+    void *node;
+
+    count = 0;
+    for (node = fn_8007F9D4(arg0, -1); node != NULL; node = fn_8007FA0C(arg0, node, -1)) {
+        count += 1;
+    }
+    return count;
+}
+
 #pragma dont_inline off
 
 void fn_8007FFAC(void *arg0, s32 arg1, s32 arg2) {
