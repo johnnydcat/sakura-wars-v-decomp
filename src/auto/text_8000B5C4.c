@@ -2238,6 +2238,26 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
     return lbl_80570E5C;
 }
 
+M2C_UNK fn_800136A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    extern s32 lbl_8056FCF4;
+    extern s32 lbl_8056FCF8;
+    s32 fn_80013520(s32, s32, s32, s32, s32, s32);
+    s32 *entry;
+
+    entry = (s32 *) lbl_8056FCF4;
+    if (entry == NULL || lbl_8056FCF8 == 0) {
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0xB4) = arg1;
+    while (*entry != -1) {
+        if (*entry == arg1) {
+            return fn_80013520(arg0, lbl_8056FCF8, entry[1], entry[2], arg2, arg3);
+        }
+        entry += 3;
+    }
+    return 0;
+}
+
 void fn_8001382C(s32 arg0, s32 arg1) {
     M2C_UNK fn_803B25D8(s32, s32);
     s32 *p = M2C_FIELD(arg0, s32 **, 0x6C);
