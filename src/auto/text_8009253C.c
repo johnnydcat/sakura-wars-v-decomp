@@ -200,6 +200,7 @@ void *fn_80092E20(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80093B40(void *, void *);
 void fn_80093988(s32 arg0, s32 arg1) {
     typedef union {
         u64 v;
@@ -210,7 +211,7 @@ void fn_80093988(s32 arg0, s32 arg1) {
     u64 fn_803AD394(Word *);
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803AD7F8(Word *);
-    s32 buf[12];
+    s32 buf[8];
     Word x;
     Word t1;
     Word t2;
@@ -731,9 +732,8 @@ void fn_80095428(void *arg0, void *arg1) {
     void *node;
     void *prev;
 
-    node = M2C_FIELD(arg0, void **, 0x68);
     prev = NULL;
-    while (node != NULL) {
+    for (node = M2C_FIELD(arg0, void **, 0x68); node != NULL; node = M2C_FIELD(node, void **, 0x38)) {
         if (node == arg1) {
             if (prev == NULL) {
                 M2C_FIELD(arg0, void **, 0x68) = M2C_FIELD(node, void **, 0x38);
@@ -743,7 +743,6 @@ void fn_80095428(void *arg0, void *arg1) {
             break;
         }
         prev = node;
-        node = M2C_FIELD(node, void **, 0x38);
     }
     if (node != NULL) {
         M2C_FIELD(arg1, void **, 0x30) = NULL;
