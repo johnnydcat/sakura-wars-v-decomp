@@ -23,10 +23,6 @@ typedef struct {
 } Variant;
 
 typedef struct {
-    u64 value;
-} ScrHash;
-
-typedef struct {
     s32 unk0;
     s32 unk4;
 } ScrKey;
