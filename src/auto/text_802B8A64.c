@@ -2535,18 +2535,15 @@ M2C_UNK fn_80323C00(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xB8);
 }
 
-void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
-    M2C_UNK fn_80320D60(s32, s32, void *);
-    M2C_UNK fn_80321BB0(s32, s32);
-    M2C_UNK fn_80322680(s32, s32);
-    void *a;
-    void *b;
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80320D60(s32, s32, void *);
+extern "C" M2C_UNK fn_80321BB0(s32, s32);
+extern "C" M2C_UNK fn_80322680(s32, s32);
+extern "C" void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
     s32 c;
     s32 d;
 
-    a = M2C_FIELD(arg0, void **, 4);
-    b = M2C_FIELD(*(void **) a, void *(**)(void *), 0x28)(a);
-    c = M2C_FIELD(*(void **) b, s32 (**)(void *), 0x64)(b);
+    c = M2C_FIELD(arg0, VHolder **, 4)->getValue()->getValue();
     d = M2C_FIELD(arg0, s32 *, 8);
     switch (arg2) {
     case 1:
