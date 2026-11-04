@@ -102,6 +102,12 @@ s32 fn_80328C80(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x58) + (((u32) M2C_FIELD(arg0, u32 *, 0x4C) >> 0x17U) & 0x1E0);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
+    arg1->onNotify(arg0);
+}
+#pragma cplusplus off
+
 void fn_8032A000(void *arg0, s32 arg1) {
     M2C_UNK fn_80331160(void *, void **);
     void *node;
