@@ -179,6 +179,33 @@ void *fn_803AF8BC(void *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+#pragma dont_inline on
+void *fn_803AF980(void *arg0, s32 arg1, u32 arg2) {
+    u32 fn_8037EF34(u32);
+    void fn_803AFB14(void *);
+    extern u8 lbl_80439FA0[];
+    u32 x;
+
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80439FA0;
+    x = fn_8037EF34(0x53464441);
+    M2C_FIELD(arg0, u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    fn_803AFB14(arg0);
+    if (arg1 == 0 || arg2 < (u32) fn_803AF7D8()) {
+        M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
+        return arg0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x14) = 2;
+    M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
+    M2C_FIELD(arg0, u32 *, 0x30) = arg2;
+    M2C_FIELD(arg0, u32 *, 4) |= 0x20000002;
+    return arg0;
+}
+#pragma dont_inline reset
+
 #pragma cplusplus on
 extern "C" void fn_803AFE98(void *);
 extern "C" void *fn_803AFA60(void *arg0, s32 arg1) {
@@ -589,25 +616,32 @@ ItemList *fn_803B10D4(ItemList *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void fn_803B1190(void *arg0) {
-    VItem **list;
+    struct List {
+        u8 pad[0x4];
+        u32 flags;
+        u8 pad8[0xC];
+        u32 count;
+        VItem *items[1];
+    };
+    List *list;
     VItem *p;
     u32 i;
     u32 flags;
     s32 one;
 
-    flags = M2C_FIELD(arg0, u32 *, 4);
+    list = (List *)arg0;
+    flags = list->flags;
     if (!(flags & 0x40000000) && (flags & 0x20000000)) {
-        list = (VItem **)((u8 *)arg0 + 0x18);
         one = 1;
-        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
-            if (list[i] != NULL) {
-                if (fn_803B00B8(list[i]) != 0) {
-                    p = list[i];
+        for (i = 0; i < list->count; i++) {
+            if (list->items[i] != NULL) {
+                if (fn_803B00B8(list->items[i]) != 0) {
+                    p = list->items[i];
                     if (p != NULL) {
                         p->release(1);
                     }
                 } else {
-                    p = list[i];
+                    p = list->items[i];
                     if (!(M2C_FIELD(p, u32 *, 4) & 0x40000000)) {
                         p->stop();
                     } else {
@@ -937,33 +971,30 @@ void fn_803B269C(void *arg0, s32 arg1) {
     }
 }
 
-void fn_803B26D4(void *arg0) {
+void fn_803B26D4(FlagObj *arg0) {
     s32 fn_80253370(s32);
     M2C_UNK fn_803AFD60(void *);
     M2C_UNK fn_803B2CF8(void *);
     M2C_UNK fn_803B2ED4(void *);
-    u32 flags;
-    u32 state;
+    s32 state;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+    if (arg0->unk4_1) {
         return;
     }
     if (M2C_FIELD(arg0, void **, 0x2C) != NULL) {
         fn_803AFD60(M2C_FIELD(arg0, void **, 0x2C));
-        flags = M2C_FIELD(arg0, u32 *, 4);
-        if ((flags & 0x80000000) && !(flags & 0x10000000) && (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4) & 0x08000000)) {
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x80000000;
+        if (arg0->unk4_0 && !arg0->unk4_3 && M2C_FIELD(arg0, FlagObj **, 0x2C)->unk4_4) {
+            arg0->unk4_0 = 0;
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x7C) != 0) {
         state = fn_80253370(M2C_FIELD(arg0, s32 *, 0x7C));
-        if (state > 2) {
+        if ((u32) state > 2) {
             if (state == 3) {
                 fn_803B2CF8(arg0);
-                flags = M2C_FIELD(arg0, u32 *, 4) | 0x08000000;
-                flags &= ~0x10000000;
-                flags &= ~0x4000;
-                M2C_FIELD(arg0, u32 *, 4) = flags;
+                arg0->unk4_4 = 1;
+                arg0->unk4_3 = 0;
+                arg0->unk4_17 = 0;
             } else {
                 fn_80379EB8(lbl_803DC210 + 0x24);
                 M2C_FIELD(arg0, s32 *, 0x1C) = 1;
