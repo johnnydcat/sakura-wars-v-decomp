@@ -6948,6 +6948,37 @@ void fn_801ADCD4(void) {
     fn_801AB808();
 }
 
+s32 fn_801ADCD8(void *arg0) {
+    f32 fn_800B4758(s32);
+    extern void *lbl_8056FFBC;
+    extern s32 lbl_8056FF68;
+    extern f32 lbl_80573600;
+    f32 limit;
+    s32 *entry;
+    void *temp;
+    void *table;
+    u32 index;
+    s32 obj;
+
+    if (M2C_FIELD(arg0, f32 *, 0x144) > lbl_80573600) {
+        return 0;
+    }
+    temp = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    limit = M2C_FIELD(lbl_8056FFBC, f32 *, 0x30A4);
+    entry = temp != NULL ? (s32 *) (M2C_FIELD(temp, s32 *, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C) : NULL;
+    table = M2C_FIELD(lbl_8056FFBC, void **, 0x64);
+    index = M2C_FIELD((u8 *) arg0 + (*entry != 0) * 4, u32 *, 0xF0);
+    if (M2C_FIELD(table, s32 **, 0x38) == NULL || index >= M2C_FIELD(table, u32 *, 0x3C)) {
+        obj = 0;
+    } else {
+        obj = M2C_FIELD(table, s32 **, 0x38)[index];
+    }
+    if (limit < fn_800B4758(obj + 0x7AC)) {
+        return 0;
+    }
+    return 1;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_801ADF3C(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
