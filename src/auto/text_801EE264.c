@@ -23,7 +23,7 @@ struct VSlot {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void v3();
+    virtual void v3(s32 arg0, s32 arg1);
     virtual void v4();
     virtual void v5();
     virtual void set(s32 arg);
@@ -373,6 +373,49 @@ void fn_801F1B7C(void *arg0) {
     fn_801E42BC(M2C_FIELD(arg0, s32 *, 0x6C));
 }
 
+void fn_801F1C40(void *arg0) {
+    f32 zero = 0.0f;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x80) = zero;
+    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x90) = zero;
+    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
+    M2C_FIELD(arg0, f32 *, 0xA0) = zero;
+    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+    M2C_FIELD(arg0, f32 *, 0xB0) = zero;
+    M2C_FIELD(arg0, s32 *, 0xBC) = 0;
+    M2C_FIELD(arg0, f32 *, 0xC0) = zero;
+    M2C_FIELD(arg0, s32 *, 0xCC) = 0;
+    M2C_FIELD(arg0, f32 *, 0xD0) = zero;
+    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
+    M2C_FIELD(arg0, f32 *, 0xE0) = zero;
+    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
+    M2C_FIELD(arg0, f32 *, 0xF0) = zero;
+    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+    M2C_FIELD(arg0, f32 *, 0x100) = zero;
+    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x110) = zero;
+    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x120) = zero;
+    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x130) = zero;
+    M2C_FIELD(arg0, s32 *, 0x13C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x140) = zero;
+    M2C_FIELD(arg0, s32 *, 0x14C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x150) = zero;
+    M2C_FIELD(arg0, s32 *, 0x15C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x160) = zero;
+    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x170) = zero;
+    M2C_FIELD(arg0, s32 *, 0x17C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x180) = zero;
+    M2C_FIELD(arg0, s32 *, 0x18C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x190) = zero;
+    M2C_FIELD(arg0, s32 *, 0x19C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x1A0) = zero;
+    M2C_FIELD(arg0, s32 *, 0x1BC) = -1;
+}
+
 #pragma dont_inline on
 void fn_801F4F70(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
@@ -510,6 +553,27 @@ void fn_801F53F8(void *arg0, s32 arg1) {
 
 f32 fn_801F5400(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0xD8);
+}
+
+void fn_801F5408(void *arg0, s32 arg1) {
+    M2C_UNK fn_801E68A0(s32, f32 *);
+    M2C_UNK fn_803A1240(f32 *, f32 *, s32);
+    M2C_UNK fn_803A1100(f32 *, f32 *);
+    s32 fn_801F0FB4(f32 *);
+    s32 fn_8039E1C8(s32);
+    f32 v[3];
+    s32 angle;
+
+    if (fn_801F4FE8(arg0, 7) == 0) {
+        fn_801E68A0(M2C_FIELD(arg0, s32 *, 0x34), v);
+        fn_803A1240(v, v, (s32) arg0 + 0xE0);
+        fn_803A1100(v, v);
+        angle = fn_801F0FB4(v);
+        if (arg1 != 0) {
+            angle = fn_8039E1C8(0xE38) + angle - 0x71C;
+        }
+        fn_801F5304(arg0, angle);
+    }
 }
 
 void fn_801F552C(s32 arg0) {
