@@ -313,16 +313,20 @@ void fn_802BD4A0(u8 arg0) {
     switch (*(u32 *) 0x800000CC) {
     case 1:
     case 5:
-        lbl_8057030C = mode = 2;
+        mode = 2;
+        lbl_8057030C = mode;
         break;
     case 2:
-        lbl_8057030C = mode = 1;
+        mode = 1;
+        lbl_8057030C = mode;
         break;
     case 0:
-        lbl_8057030C = mode = 0;
+        mode = 0;
+        lbl_8057030C = mode;
         break;
     default:
-        lbl_8057030C = mode = 0;
+        mode = 0;
+        lbl_8057030C = mode;
         break;
     }
     buf[0] = 1;
@@ -367,8 +371,8 @@ void fn_802BD5E0(void) {
     u8 buf[3];
 
     buf[0] = 8;
-    buf[1] = (lbl_8056F627 & 0xF) | ((lbl_8056F628 & 0xF) << 4);
-    buf[2] = (lbl_8056F629 & 7) | ((lbl_8056F62A & 7) << 3);
+    buf[1] = ((lbl_8056F628 & 0xF) << 4) | (lbl_8056F627 & 0xF);
+    buf[2] = ((lbl_8056F62A & 7) << 3) | (lbl_8056F629 & 7);
     fn_802BCF60(0xE0, buf, 3);
     fn_802BCB80(2);
 }
@@ -1499,7 +1503,7 @@ void *fn_80302F40(void *arg0) {
     M2C_UNK level = OSDisableInterrupts();
 
     fn_80303870(arg0);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, void **, 0) = NULL;
     M2C_FIELD(arg0, s32 *, 8) = 1;
     OSRestoreInterrupts(level);
     if (arg0 == lbl_80570470) {
