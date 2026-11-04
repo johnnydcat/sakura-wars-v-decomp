@@ -141,7 +141,7 @@ void fn_8006FB64(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-void fn_8006FDD8(s32 *arg0) {
+void fn_8006FDD8(s32 *arg0, void *arg1, u16 arg2, u16 arg3, u16 arg4) {
     s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
     s32 strlen(s32);
     extern u8 lbl_8056EF64;
