@@ -2994,14 +2994,14 @@ void fn_8019F978(void *arg0) {
 }
 
 void fn_8019F990(void *arg0) {
-    u32 fn_803A0C8C(s32, u32, f32);
+    u32 fn_803A0C8C(f32, s32, u32);
     u8 *p;
     s32 i;
 
     p = (u8 *) arg0 + 0x34;
     for (i = 0; i < 4; i++) {
         if (M2C_FIELD(p, u32 *, 0xC) != M2C_FIELD(p, u32 *, 0x10)) {
-            M2C_FIELD(p, u32 *, 0x10) = fn_803A0C8C(M2C_FIELD(p, s32 *, 8), M2C_FIELD(p, u32 *, 0xC), M2C_FIELD(p, f32 *, 0));
+            M2C_FIELD(p, u32 *, 0x10) = fn_803A0C8C(M2C_FIELD(p, f32 *, 0), M2C_FIELD(p, s32 *, 8), M2C_FIELD(p, u32 *, 0xC));
         }
         p += 0x14;
     }
@@ -4063,6 +4063,7 @@ extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 extern "C" void fn_801AB3E8(s32 arg0) {
     extern const char lbl_803C3328[];
     DelObj4 *owned;
+    u32 *flags;
 
     fn_8000ECA8(lbl_803C3328 + 0x26);
     owned = M2C_FIELD(arg0, DelObj4 **, 0xD0);
@@ -4070,8 +4071,9 @@ extern "C" void fn_801AB3E8(s32 arg0) {
         delete owned;
         M2C_FIELD(arg0, void **, 0xD0) = NULL;
     }
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x08000000);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
+    flags = (u32 *) arg0;
+    flags[1] |= 0x08000000;
+    flags[6] |= 0x80000000;
 }
 #pragma pop
 #pragma cplusplus reset
