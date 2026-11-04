@@ -4776,25 +4776,17 @@ extern "C" void fn_800CEFAC(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void fn_800CF050(void *arg0) {
-    s32 var_r31;
-    void *temp_r3;
+    s32 i;
 
-    var_r31 = 0;
-    do {
-        if (var_r31 != M2C_FIELD(arg0, s32 *, 0x68)) {
-            temp_r3 = M2C_FIELD(arg0, void **, 0x64);
-            M2C_FIELD(M2C_FIELD(temp_r3, void **, 4), void (**)(void *, s32), 0x1C)(temp_r3, var_r31 + 1);
+    for (i = 0; i < 6; i++) {
+        if (i != M2C_FIELD(arg0, s32 *, 0x68)) {
+            M2C_FIELD(arg0, VSwitch **, 0x64)->v05(i + 1);
         }
-        var_r31 += 1;
-    } while (var_r31 < 6);
-    var_r31 = 0;
-    do {
-        temp_r3 = M2C_FIELD(arg0, void **, 0x64);
-        M2C_FIELD(M2C_FIELD(temp_r3, void **, 4), void (**)(void *, s32), 0x1C)(temp_r3, var_r31 + 0x15);
-        var_r31 += 1;
-    } while (var_r31 < 6);
-    temp_r3 = M2C_FIELD(arg0, void **, 0x64);
-    M2C_FIELD(M2C_FIELD(temp_r3, void **, 4), void (**)(void *, s32), 0x10)(temp_r3, 0x1F);
+    }
+    for (i = 0; i < 6; i++) {
+        M2C_FIELD(arg0, VSwitch **, 0x64)->v05(i + 0x15);
+    }
+    M2C_FIELD(arg0, VSwitch **, 0x64)->v02(0x1F);
 }
 #pragma cplusplus reset
 
