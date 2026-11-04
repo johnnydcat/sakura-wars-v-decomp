@@ -3791,13 +3791,11 @@ void fn_803A1824(void) {
     void DCInvalidateRange(void *, u32);
     void fn_8039EBFC();
     void *fn_803A1818(void);
-    s32 *p;
-    s32 *heap;
     s32 i;
+    s32 *p;
 
-    heap = fn_803A1818();
-    p = heap;
-    fn_8039EBFC(heap + 6, p, 0x18);
+    p = fn_803A1818();
+    fn_8039EBFC(p + 6, p, 0x18);
     for (i = 0; i < 3; i++) {
         DCInvalidateRange((void *) p[0], p[3]);
         p++;
