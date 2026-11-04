@@ -3701,8 +3701,8 @@ void fn_801A2B74(void *arg0) {
     if (temp != -1) {
         fn_80011CA0(temp);
     }
-    *(u32 *) &flags = M2C_FIELD(arg0, u32 *, 4);
     M2C_FIELD(arg0, s32 *, 0x144) = -1;
+    *(u32 *) &flags = M2C_FIELD(arg0, u32 *, 4);
     flags.bit3 = 0;
     flags.hi = 0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
