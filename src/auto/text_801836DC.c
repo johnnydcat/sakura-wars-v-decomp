@@ -3021,8 +3021,9 @@ void fn_801BD164(void *arg0) {
         check = fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) == 3;
         if (!check && M2C_FIELD(arg0, s32 *, 0x3B4) == 3) {
             fn_801B3A84(arg0, 0x27D8);
+            check = fn_801C113C(arg0) == 0;
             obj = fn_801B3780(arg0, M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x64), s32 *, 0x70),
-                              fn_801C113C(arg0) == 0 ? 0xC : 0xD, 0x27D8, 0);
+                              check ? 0xC : 0xD, 0x27D8, 0);
             if (obj != NULL) {
                 fn_801B3040(obj, M2C_FIELD(arg0, s32 *, 0x90), -1);
             }
