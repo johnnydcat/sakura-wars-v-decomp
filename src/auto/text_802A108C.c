@@ -768,6 +768,29 @@ void fn_802A7530(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
 
+void fn_802A7740(s32 arg0, void *arg1) {
+    M2C_UNK fn_80299BA0(void *, s32);
+    M2C_UNK fn_8029E7B0(s32, void *);
+    s32 fn_802A7B20();
+    M2C_UNK fn_802B1930(s32, s32 *, s32);
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    s32 sp8;
+    s32 temp_r31;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    temp_r31 = M2C_FIELD(arg1, s32 *, 4);
+    if (temp_r31 == 0) {
+        fn_80351AB0(fn_802A7B20() + 0x354);
+        return;
+    }
+    fn_8029E7B0(temp_r31, arg1);
+    fn_80299BA0(arg1, temp_r31);
+    sp8 = arg0 + 0x1C;
+    fn_802B1930(arg0 + 0x18, &sp8, temp_r31 + 0x18);
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
 void fn_802A7840(s32 arg0, s32 arg1) {
     M2C_UNK fn_802A7890(s32 *, u8 *, s32);
     extern u8 lbl_8048CB80[];
