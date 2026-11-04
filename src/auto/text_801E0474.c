@@ -326,6 +326,16 @@ s32 fn_801E7ABC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x468);
 }
 
+s32 fn_801E7B80(void *arg0) {
+    s32 fn_801F1B7C(void *);
+    void *temp = M2C_FIELD(arg0, void **, 0x98);
+
+    if (temp != NULL) {
+        return fn_801F1B7C(temp);
+    }
+    return -1;
+}
+
 s32 fn_801E8A24(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0x24) + 0x48C;
 }
