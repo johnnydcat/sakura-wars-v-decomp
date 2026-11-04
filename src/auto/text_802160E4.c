@@ -3739,6 +3739,37 @@ M2C_UNK fn_80230BA8(s32 arg0) {
     fn_802371E8();
 }
 
+void fn_80230BE0(s32 arg0) {
+    void fn_802371DC(void);
+    void fn_802371E0(void);
+    void fn_802498B0();
+    void fn_802498B4();
+    void fn_8022D670(void *);
+    void fn_802339F0(void *);
+    void *obj;
+    void *temp;
+
+    fn_802371DC();
+    fn_802498B0(M2C_FIELD(arg0, s32 *, 0xC), 0);
+    fn_802498B4(M2C_FIELD(arg0, s32 *, 0xC), 0);
+    fn_8022D670(M2C_FIELD(arg0, void **, 4));
+    if ((s32) M2C_FIELD(arg0, u8 *, 2) == 2) {
+        obj = M2C_FIELD(arg0, void **, 0x14);
+        if (obj != NULL) {
+            M2C_FIELD(arg0, void **, 0x14) = NULL;
+            M2C_FIELD(*(void **)obj, void (**)(void *), 0xC)(obj);
+        }
+    }
+    temp = M2C_FIELD(arg0, void **, 0x74);
+    if (temp != NULL) {
+        fn_802339F0(temp);
+    }
+    M2C_FIELD(arg0, void **, 0x14) = NULL;
+    M2C_FIELD(arg0, u8 *, 1) = 0;
+    M2C_FIELD(arg0, u8 *, 0xA8) = 0;
+    fn_802371E0();
+}
+
 M2C_UNK fn_80230C80(void *arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
