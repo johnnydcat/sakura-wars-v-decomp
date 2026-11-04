@@ -10584,6 +10584,30 @@ s32 fn_8027B134(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50) == 0;
 }
 
+s32 fn_8027B170(s32 arg0) {
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    s32 fn_80272D98();
+    M2C_UNK fn_8027B220(s32);
+    extern u8 lbl_80414CE0[];
+    extern void *lbl_8047726C[];
+    void *p;
+
+    if (fn_80272D98() != 0) {
+        return fn_80272BE8(0, 0xFF000138);
+    }
+    p = lbl_8047726C[0];
+    if (p != NULL) {
+        M2C_FIELD(lbl_80414CE0, s32 *, 0xC) = arg0;
+        M2C_FIELD(*(void **)p, void (**)(void *, u8 *), 0x24)(p, lbl_80414CE0 + 4);
+    }
+    fn_8027B220(arg0);
+    p = lbl_8047726C[0];
+    if (p != NULL) {
+        M2C_FIELD(*(void **)p, void (**)(void *, u8 *), 0x24)(p, lbl_80414CE0 + 0x6C);
+    }
+    return 0;
+}
+
 void fn_8027C8E0(void *arg0, s32 arg1, s32 arg2) {
     struct Obj {
         u8 pad0[0x960];
