@@ -4954,7 +4954,7 @@ void fn_80248F78(void) {
 }
 
 void fn_80248F7C(void) {
-    M2C_UNK fn_8022D1BC();
+    s32 fn_8022D1BC(void);
     fn_8022D1BC();
 }
 
