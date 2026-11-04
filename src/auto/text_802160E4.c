@@ -2622,6 +2622,21 @@ s32 fn_8022C420(s32 arg0, s32 arg1, s32 arg2) {
     return temp_r31;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_8022C920(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 fn_8022C98C(s32, s32, s32, s32, s32, s32, s32 *);
+    s32 sp8[4];
+    s32 temp_r31;
+
+    fn_802371E4();
+    temp_r31 = fn_8022C98C(arg0, arg1, arg2, arg3, arg4, arg5, sp8);
+    fn_802371E8();
+    return temp_r31;
+}
+#pragma use_lmw_stmw reset
+
 void fn_8022CC38(void) {
     M2C_UNK DCInvalidateRange();
     DCInvalidateRange();
