@@ -241,6 +241,16 @@ void fn_802AB7A0(s32 arg0) {
     fn_802A8E50(arg0 - 0xB4);
 }
 
+#pragma cplusplus on
+extern "C" void fn_802AB9B0(VObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 temp;
+
+    arg0->slot6();
+    temp = fn_80299C00(arg0);
+    fn_802A8F50((u8 *) arg0 + 0x110, arg1, arg2, arg3, temp);
+}
+#pragma cplusplus reset
+
 s32 fn_802ABA30(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_802A9170(s32);
     s32 fn_802A9200(s32, s32, s32, s32, s32);
