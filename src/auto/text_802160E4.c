@@ -8365,6 +8365,22 @@ void fn_8027ECB0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = 1;
 }
 
+s32 fn_8027ED88(void *arg0, s32 arg1) {
+    s32 base = M2C_FIELD(arg0, s32 *, 0x298);
+    s32 next = base + M2C_FIELD(arg0, s32 *, 0x29C);
+    s32 last = base + M2C_FIELD(arg0, s32 *, 0x2A0);
+    s32 ret;
+
+    if (arg1 < next) {
+        return next;
+    }
+    ret = 0x7FFFFFFF;
+    if (arg1 < last) {
+        ret = last;
+    }
+    return ret;
+}
+
 void fn_8027F1F8(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x144) = arg1;
     M2C_FIELD(arg0, s32 *, 0x148) = arg2;
