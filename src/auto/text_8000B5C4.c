@@ -2709,6 +2709,32 @@ void fn_80022E60(void *arg0) {
 s32 fn_80022E70(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14) & 0x20;
 }
+
+f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
+    f64 fn_8022458C(f32, f32);
+    s32 fn_80381544(f32);
+    f32 fn_8039DFF4(s32);
+    extern const f32 lbl_80570FCC;
+    extern const f32 lbl_80570FD0;
+    extern const f32 lbl_80570FD4;
+    f32 temp_f2;
+
+    if (arg1 == 0) {
+        return farg0 / farg1;
+    }
+    if (arg1 == 1) {
+        temp_f2 = farg0 / farg1;
+        if (arg2 != 0) {
+            return lbl_80570FD4 - fn_8039DFF4(fn_80381544(lbl_80570FCC * (lbl_80570FD0 * temp_f2)));
+        }
+        return fn_8039DFA8(fn_80381544(lbl_80570FCC * (lbl_80570FD0 * temp_f2)));
+    }
+    if (arg2 != 0) {
+        return (f32) fn_8022458C(farg0 / farg1, farg2);
+    }
+    return lbl_80570FD4 - (f32) fn_8022458C((farg1 - farg0) / farg1, farg2);
+}
+
 #pragma dont_inline off
 
 void fn_800233A8(void *arg0, f32 farg0) {
