@@ -1784,6 +1784,11 @@ void fn_80362428(s32 arg0, s32 arg1, s32 arg2) {
     fn_803622B0(arg0, arg1, arg1, arg2, 9);
 }
 
+void fn_80362438(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_80361BE4(s32, s32, s32, s32, s32);
+    fn_80361BE4(arg0, arg1, arg2, arg3, 0xA);
+}
+
 void fn_80362440(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80361BE4(s32, s32, s32, s32, s32);
     fn_80361BE4(arg0, arg1, arg1, arg2, 0xB);
