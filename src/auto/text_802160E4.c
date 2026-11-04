@@ -3357,9 +3357,11 @@ s32 fn_80253370(void *arg0) {
 void fn_802536D4(void *arg0, f32 arg1) {
     s32 var_r31;
     s32 temp_r5;
+    f32 temp_f0;
 
+    temp_f0 = M2C_FIELD(arg0, s32 *, 0xC) / 8 / 2048 * 2048;
+    var_r31 = temp_f0 * arg1;
     temp_r5 = M2C_FIELD(arg0, s32 *, 0x50C);
-    var_r31 = arg1 * (f32) (M2C_FIELD(arg0, s32 *, 0xC) / 8 / 2048 * 2048);
     if (var_r31 > temp_r5) {
         var_r31 = temp_r5;
     }
@@ -3725,6 +3727,13 @@ void fn_8026B0AC(void) {
 
 void fn_8026B0B0(void) {
 
+}
+
+void fn_8026B920(void *arg0) {
+    M2C_UNK memcpy();
+    extern u8 lbl_80474060[];
+
+    memcpy(arg0, lbl_80474060, 0x80);
 }
 
 void fn_8026C17C(s32 arg0, s32 arg1) {
