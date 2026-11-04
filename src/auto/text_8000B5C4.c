@@ -3249,6 +3249,20 @@ s32 fn_8001B7A4(s32 *arg0) {
     return 0;
 }
 
+void fn_8001B9B8(s32 arg0) {
+    extern s32 lbl_8056FD90;
+    extern s32 lbl_8056FD94;
+    extern s32 lbl_8056FD98;
+    extern s32 lbl_8056FD9C;
+
+    if (lbl_8056FD90 == 0) {
+        lbl_8056FD94 = arg0;
+        lbl_8056FD90 = 1;
+        lbl_8056FD98 = 0;
+        lbl_8056FD9C = 0;
+    }
+}
+
 void fn_8001B9E0(void) {
     extern s32 lbl_8056FD90;
     extern s32 lbl_8056FD94;
