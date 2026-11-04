@@ -67,28 +67,22 @@ static inline s32 RunCallbacks(s32 type) {
     s32 i;
     s32 result;
     HookState *state;
-    s32 *running;
-    s32 *counts;
-    struct HookSlot (*slots)[6];
     s32 (*fn)(s32);
     s32 arg;
 
     state = &lbl_80460E38;
     result = 0;
-    slots = state->slots;
-    running = state->running;
-    slot = slots[type];
+    slot = state->slots[type];
     for (i = 0; i < 6; i++, slot++) {
         fn = slot->fn;
         arg = slot->arg;
         if (fn != NULL) {
-            running[type] = 1;
+            state->running[type] = 1;
             result |= fn(arg);
-            running[type] = 0;
+            state->running[type] = 0;
         }
     }
-    counts = state->counts;
-    counts[type]++;
+    state->counts[type]++;
     return result;
 }
 
