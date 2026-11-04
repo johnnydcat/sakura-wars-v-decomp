@@ -1098,18 +1098,20 @@ void fn_803044A0(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     s32 OSGetTick(void);
-    extern u32 lbl_805704A0;
+    extern volatile u32 lbl_805704A0;
     extern u8 __ErrorInfo[];
     s32 level;
+    u8 *info;
 
     level = OSDisableInterrupts();
     if (lbl_805704A0 >= 5) {
         lbl_805704A0 = 0;
     }
-    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x1C) = arg0;
-    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x20) = arg1;
-    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x24) = arg2;
-    M2C_FIELD(__ErrorInfo + lbl_805704A0++ * 0x14, s32 *, 0x2C) = OSGetTick();
+    info = __ErrorInfo;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = arg0;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = arg1;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = arg2;
+    M2C_FIELD(info + lbl_805704A0++ * 0x14, s32 *, 0x2C) = OSGetTick();
     OSRestoreInterrupts(level);
 }
 
@@ -1403,6 +1405,15 @@ void fn_80312FB0(void) {
 void fn_80313420(u32 arg0, u8 arg1) {
     extern volatile u16 *__peReg;
     __peReg[3] = (u16)(((arg0 << 8) & 0xFFFFFF00) | arg1);
+}
+
+void fn_80313430(u32 arg0) {
+    extern volatile u16 *__peReg;
+    u32 reg = 0;
+
+    reg = __rlwimi(reg, arg0, 0, 30, 31);
+    reg |= 4;
+    __peReg[4] = reg;
 }
 
 void fn_80313450(s32 arg0) {
