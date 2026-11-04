@@ -9956,6 +9956,24 @@ s32 fn_8026D80C(void *arg0, void *arg1) {
     *(Info *) arg1 = *(Info *) ((u8 *) arg0 + 0x18);
     return 0;
 }
+
+#pragma push
+#pragma dont_inline on
+s32 fn_8026D884(void *arg0, void *arg1, s32 arg2) {
+    typedef struct Info {
+        u32 words[8];
+    } Info;
+    s32 fn_8026DDDC(void *);
+    s32 fn_8026DCA4(void *, s32);
+
+    if (fn_8026DDDC(arg0) != 0) {
+        return fn_8026DCA4(NULL, 0xFF020202);
+    }
+    *(Info *) arg1 = ((Info *) ((u8 *) arg0 + 0x48))[arg2];
+    return 0;
+}
+#pragma pop
+
 #pragma pop
 
 s32 fn_8026D930(void *arg0, void *arg1) {
