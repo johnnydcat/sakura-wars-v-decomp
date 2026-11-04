@@ -18,13 +18,10 @@ static inline BOOL isSet84(s32 value) {
 }
 
 static inline s32 isFlagged84(void) {
-    if (lbl_8056FF40 == NULL) {
+    if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
     }
-    if (fn_80188764() == 0) {
-        return 0;
-    }
-    return isSet84(M2C_FIELD(lbl_8056FF40, s32 *, 0x84));
+    return isSet84(M2C_FIELD(lbl_8056FF40, s32 *, 0x84)) != 0;
 }
 
 static inline BOOL isUnset(s32 arg0) {
