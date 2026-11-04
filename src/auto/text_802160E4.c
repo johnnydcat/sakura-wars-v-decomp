@@ -5467,6 +5467,22 @@ s32 fn_80274DEC(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x2024), s32 *, 0x20);
 }
 
+void fn_80274F40(void *arg0, s32 *arg1, s32 arg2) {
+    M2C_UNK fn_8025A244(s32, s32, s32);
+    s32 *var_r31;
+    s32 temp_r30;
+    s32 var_r29;
+
+    temp_r30 = *M2C_FIELD(arg0, s32 **, 0x2068);
+    if (temp_r30 != 0) {
+        var_r31 = arg1;
+        for (var_r29 = 0; var_r29 < arg2; var_r29++) {
+            fn_8025A244(temp_r30, var_r29, *var_r31);
+            var_r31 += 1;
+        }
+    }
+}
+
 s32 fn_80275074(void) {
     M2C_UNK fn_80259EE4();
     fn_80259EE4();
