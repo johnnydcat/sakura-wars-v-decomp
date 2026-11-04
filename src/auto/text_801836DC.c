@@ -1003,9 +1003,9 @@ void fn_80188928(s32 arg0, s32 arg1) {
     fn_801888C0(arg0 - 0x34, arg1);
 }
 
-void fn_80188930(s32 arg0) {
-    M2C_UNK fn_801880A0(s32);
-    fn_801880A0(arg0 - 0x34);
+void fn_80188930(s32 arg0, u32 arg1) {
+    M2C_UNK fn_801880A0(void *, u32);
+    fn_801880A0((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_80188A04(void *arg0) {
