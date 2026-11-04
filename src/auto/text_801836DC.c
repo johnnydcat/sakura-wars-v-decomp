@@ -2479,17 +2479,19 @@ void fn_8019DB58(void *arg0) {
     M2C_UNK fn_8019DEB4(void *);
     extern void *lbl_8056FF90;
     void *p;
-    void *q;
+    s32 q;
+    s32 zero;
 
     fn_8019DEB4(arg0);
     p = lbl_8056FF90;
-    q = M2C_FIELD(p, void **, 0);
-    if (q != NULL) {
-        M2C_FIELD(p, void **, 0) = NULL;
+    zero = 0;
+    q = M2C_FIELD(p, s32 *, 0);
+    if (q != 0) {
+        M2C_FIELD(p, s32 *, 0) = zero;
     }
-    q = M2C_FIELD(p, void **, 8);
-    if (q != NULL) {
-        M2C_FIELD(p, void **, 8) = NULL;
+    q = M2C_FIELD(p, s32 *, 8);
+    if (q != 0) {
+        M2C_FIELD(p, s32 *, 8) = zero;
     }
     lbl_8056FF90 = NULL;
 }
@@ -3570,6 +3572,26 @@ extern "C" void fn_801A6D88(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_801A6E38(void *arg0, s32 arg1) {
+    u8 *p;
+    s32 prev;
+    u32 i;
+
+    p = (u8 *) arg0;
+    prev = M2C_FIELD(arg0, s32 *, 0x50);
+    M2C_FIELD(arg0, s32 *, 0x50) = arg1 == 0;
+    for (i = 0; i < 3; i++) {
+        if (M2C_FIELD(p, TrackObj **, 0x5C) != NULL) {
+            M2C_FIELD(p, TrackObj **, 0x5C)->v06(prev);
+            M2C_FIELD(p, TrackObj **, 0x5C)->v03(M2C_FIELD(arg0, s32 *, 0x50), 1);
+        }
+        p += 4;
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_801A73D8(void) {
