@@ -7961,13 +7961,12 @@ extern "C" void fn_8011EFA0(void *arg0) {
 }
 #pragma cplusplus reset
 void fn_8011F404(void *arg0) {
-    M2C_UNK fn_8018E600();
     extern void *lbl_8056FFC8;
     extern const f32 lbl_80572940;
     f32 v;
     void *p;
 
-    fn_8018E600();
+    fn_8018E600(arg0);
     if (Actor_IsKind(arg0, 0) && M2C_FIELD(arg0, s32 *, 0xAC) != 0) {
         p = lbl_8056FFC8;
         if ((M2C_FIELD(M2C_FIELD(p, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
