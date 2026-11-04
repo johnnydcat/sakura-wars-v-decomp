@@ -3387,11 +3387,12 @@ void fn_80248F84(void) {
 
 void fn_80249158(void) {
     extern volatile s32 lbl_80462198[];
+    volatile s32 *p = lbl_80462198;
 
-    while (lbl_80462198[0x9D0 / 4] == 1) {
-        lbl_80462198[0x48 / 4]++;
+    while (p[0x9D0 / 4] == 1) {
+        p[0x48 / 4]++;
     }
-    lbl_80462198[0x9D4 / 4] = 1;
+    p[0x9D4 / 4] = 1;
 }
 
 void fn_80249188(void) {
