@@ -9088,7 +9088,6 @@ s32 fn_80043758(void) {
 }
 
 void fn_80043760(void *arg0) {
-    extern f32 lbl_80571338;
     void *q2;
     void *p2;
     void *q;
