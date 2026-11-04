@@ -912,6 +912,15 @@ void fn_801892E8(s32 arg0) {
     fn_801BE33C(v);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80189EBC(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x68) == 1) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x18);
+    }
+    Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), M2C_FIELD(arg0, s32 *, 0x74));
+}
+#pragma cplusplus reset
+
 #pragma dont_inline on
 M2C_UNK fn_80189F6C(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
@@ -6393,18 +6402,18 @@ s32 fn_801C0458(void *arg0, void *arg1) {
         u32 lo : 4;
     } Bits;
     extern s32 lbl_8056FF68;
-    s32 ret;
-    s32 ib;
-    s32 ia;
-    Bits b;
     Bits a;
+    Bits b;
+    s32 ia;
+    s32 ib;
+    s32 ret;
 
     ret = 0;
     ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
     ia = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
     b = ((Bits *) lbl_8056FF68)[ib];
     a = ((Bits *) lbl_8056FF68)[ia];
-    if (a.lo == b.lo && a.hi == b.hi) {
+    if (b.lo == a.lo && b.hi == a.hi) {
         ret = 1;
     }
     return ret;
