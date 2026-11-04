@@ -4776,8 +4776,6 @@ M2C_UNK fn_80244D70(void) {
 }
 
 M2C_UNK fn_80245738(M2C_UNK arg0) {
-    extern HookCallback lbl_804611A0[];
-
     if (lbl_804611A0[arg0].fn != NULL) {
         lbl_804611A0[arg0].fn(lbl_804611A0[arg0].arg);
     }
@@ -7669,6 +7667,19 @@ s32 fn_80272E84(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     ((s32 *) (temp_r5 + 0x40))[arg1 - 0xBC] = arg2;
     return 0;
 }
+
+s32 fn_80272F0C(void) {
+    s32 fn_8026DA70(s32, void *);
+    extern u8 lbl_80477598[];
+    extern s32 lbl_80477F28[];
+
+    if (fn_8026DA70(8, lbl_80477598) != 0) {
+        return fn_80272BE4(0, 0xFF000D01);
+    }
+    lbl_80477F28[0] = 0;
+    return 0;
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_80272F64(void) {
