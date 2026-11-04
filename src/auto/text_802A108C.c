@@ -768,7 +768,7 @@ s32 fn_802A3A70(FileView *arg0, s32 arg1, void *arg2) {
     void *e;
     FileRef ref;
 
-    table = resolveFileRef((const FileRef *) arg0->header, arg0->header);
+    table = resolveFileRefAt(arg0->header, (const FileRef *) arg0->header);
     if (table == NULL) {
         return 0;
     }
