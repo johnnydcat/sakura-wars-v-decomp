@@ -616,7 +616,6 @@ void *fn_8015D690(void *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern u8 lbl_80402E70[];
     extern const char lbl_803C0540[];
-    extern f32 lbl_805730D8;
     s32 zero;
 
     fn_8014B41C(arg0);
