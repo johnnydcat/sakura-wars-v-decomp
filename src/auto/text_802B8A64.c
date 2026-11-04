@@ -2337,6 +2337,19 @@ M2C_UNK fn_80315350(s32 arg0, s32 arg1) {
     fn_803151E0(arg0, M2C_FIELD(__GXData, s32 (**)(void), 0x518)(), arg1);
 }
 
+M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
+    u32 reg4 = arg0[1];
+    u32 reg0;
+
+    reg4 = __rlwimi(reg4, arg1 >> 5, 0, 8, 31);
+    reg0 = 0;
+    reg0 = __rlwimi(reg0, arg2, 10, 20, 21);
+    M2C_FIELD(arg0, u16 *, 8) = arg3;
+    reg4 = __rlwimi(reg4, 0x64, 24, 0, 7);
+    arg0[0] = reg0;
+    arg0[1] = reg4;
+}
+
 void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5) {
     u32 reg;
 
