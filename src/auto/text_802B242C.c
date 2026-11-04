@@ -15,6 +15,34 @@ typedef struct {
 
 extern u8 lbl_80415FB8[];
 
+s32 fn_80304210(void *, void *, u32, u32, void *, s32);
+void fn_802B2430();
+
+static inline u32 Obj802B2490_ClampSize(Obj802B2490 *arg0, u32 arg1) {
+    u32 offset = M2C_FIELD(arg0, u32 *, 0x18);
+    u32 size = M2C_FIELD(arg0, u32 *, 0x14);
+
+    if (((offset + arg1 + 0x1F) & ~0x1F) > ((size + 0x1F) & ~0x1F)) {
+        arg1 = ((size - offset) + 0x1F) & ~0x1F;
+    }
+    return arg1;
+}
+
+static inline s32 Obj802B2490_ReadAsync(Obj802B2490 *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
+    u32 size;
+    u32 offset;
+
+    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x10) = arg4;
+    M2C_FIELD(arg0, u8 *, 0x6C) = 1;
+    offset = M2C_FIELD(arg0, u32 *, 0x18);
+    size = M2C_FIELD(arg0, u32 *, 0x14);
+    if (((offset + arg2 + 0x1F) & ~0x1F) > ((size + 0x1F) & ~0x1F)) {
+        arg2 = ((size - offset) + 0x1F) & ~0x1F;
+    }
+    return fn_80304210(arg0->sub28, arg1, arg2, offset, fn_802B2430, arg0->unk68) != 0;
+}
+
 #pragma cplusplus on
 struct VObj802B {
     virtual void slot0();
@@ -119,6 +147,39 @@ s32 fn_802B2750(Obj802B2490 *arg0, void *arg1, u32 arg2) {
     }
     return ret;
 }
+
+s32 fn_802B27E0(Obj802B2490 *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
+    s32 fn_80304210(void *, void *, u32, u32, void *, s32);
+    M2C_UNK fn_802B2320(void *, s32);
+    void fn_802B2430();
+    u32 offset;
+    u32 size;
+    u32 len;
+    s32 ret;
+
+    offset = M2C_FIELD(arg0, u32 *, 0x18);
+    size = M2C_FIELD(arg0, u32 *, 0x14);
+    if (((offset + arg2 + 0x1F) & ~0x1F) > ((size + 0x1F) & ~0x1F)) {
+        arg2 = ((size - offset) + 0x1F) & ~0x1F;
+    }
+    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x10) = arg4;
+    M2C_FIELD(arg0, u8 *, 0x6C) = 1;
+    offset = M2C_FIELD(arg0, u32 *, 0x18);
+    size = M2C_FIELD(arg0, u32 *, 0x14);
+    len = arg2;
+    if (((offset + len + 0x1F) & ~0x1F) > ((size + 0x1F) & ~0x1F)) {
+        len = ((size - offset) + 0x1F) & ~0x1F;
+    }
+    ret = fn_80304210(arg0->sub28, arg1, len, offset, fn_802B2430, arg0->unk68) != 0;
+    if (ret != 0) {
+        fn_802B2320(arg0->sub14, arg2);
+    } else {
+        M2C_FIELD(arg0, u8 *, 0x6C) = 0;
+    }
+    return ret;
+}
+
 s32 fn_802B28E0(void *arg0, void *arg1, u32 arg2) {
     s32 fn_80304300(void *, void *, u32, u32, s32);
     u32 offset;
