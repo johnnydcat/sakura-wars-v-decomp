@@ -111,6 +111,26 @@ void fn_803B00DC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_803B01F0(VInit *arg0, s32 arg1) {
+    extern u8 lbl_80439FD0[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x48) = lbl_80439FD0;
+        M2C_FIELD(M2C_FIELD(arg0, char **, 0), u8 **, 0x10) = lbl_80439FD0 + 0x1C;
+        M2C_FIELD(M2C_FIELD(arg0, char **, 0), s32 *, 0x160) = ((char *) arg0 + 0x50) - M2C_FIELD(arg0, char **, 0);
+        arg0->init();
+        if (arg1 != 0) {
+            fn_803B1F90((char *) arg0 + 0x50, 0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus off
+
 s32 fn_803B028C(const s32 *arg0) {
     s32 fn_803B27B0(s32);
     return M2C_FIELD(fn_803B27B0(*arg0), s32 *, 8);
@@ -452,7 +472,7 @@ void fn_803B25D8(void *arg0) {
 
 f32 fn_803B25EC(void *arg0, s32 arg1) {
     M2C_UNK fn_80253520(s32, s32 *, s32 *);
-    extern f32 lbl_80575C84;
+    extern const f32 lbl_80575C84;
     s32 num;
     s32 den;
     f32 result;
