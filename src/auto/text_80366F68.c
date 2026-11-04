@@ -9400,6 +9400,8 @@ void *fn_80382E3C(void *arg0, s32 arg1, void *arg2) {
     return result;
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_80383AD8(void *arg0) {
     s32 result;
 
@@ -9409,6 +9411,7 @@ s32 fn_80383AD8(void *arg0) {
     }
     return result;
 }
+#pragma pop
 
 s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2) {
     s32 fn_803838E4(void *, void *);
