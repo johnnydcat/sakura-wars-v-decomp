@@ -578,6 +578,12 @@ typedef struct ModHeader {
     u8 data[1];
 } ModHeader;
 
+static inline u8 *ModHeaderEnd(ModHeader *hdr) {
+    u8 *data = hdr->data;
+
+    return hdr->unk4 + data;
+}
+
 extern ModNode *lbl_804E7FB8[];
 extern s32 lbl_804E7FBC[];
 
