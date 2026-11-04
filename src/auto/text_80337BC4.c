@@ -158,6 +158,25 @@ void fn_8033B540(void *arg0, s32 arg1) {
     fn_803399D0((u8 *) arg0 + 0x14, arg1);
 }
 
+void fn_8033B5A0(void) {
+    M2C_UNK fn_80355030();
+    M2C_UNK fn_80355040();
+    extern u8 lbl_80570620;
+    extern s32 lbl_80570624;
+    extern s32 lbl_80570628;
+    extern s32 lbl_8057062C;
+    extern s32 lbl_80570630;
+    s32 temp;
+
+    lbl_80570620 = 0;
+    lbl_80570630 = fn_80355030();
+    temp = fn_80355040();
+    lbl_8057062C = temp;
+    lbl_80570628 = lbl_80570630;
+    lbl_80570624 = temp;
+    lbl_80570620 = 1;
+}
+
 u32 IPCReadReg(u32 reg) {
     return ((volatile u32 *)0xCD000000)[reg];
 }
