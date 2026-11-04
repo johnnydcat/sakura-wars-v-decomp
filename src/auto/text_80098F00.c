@@ -1253,9 +1253,11 @@ void fn_800A1E98(void *arg0) {
     Variant v;
     void *obj;
     s32 count;
+    s32 value;
 
+    value = (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x294), void **, 0x650), u32 *, 4) >> 13) & 1;
     v.obj = NULL;
-    v.value.i = (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x294), void **, 0x650), u32 *, 4) >> 13) & 1;
+    v.value.i = value;
     v.type = 0;
     M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
     fn_8009AE54((s32) arg0 + 0x29C, &v);
