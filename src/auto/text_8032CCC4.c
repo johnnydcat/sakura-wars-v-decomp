@@ -67,7 +67,7 @@ extern "C" void fn_8032D1E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
 
     for (i = 0, ofs = 0; i < M2C_FIELD(arg0, u8 *, 0x100); ofs += 8, i++) {
-        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xFC) + ofs, VObj8032 **, 4)->slot9(arg1, arg2);
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xFC) + ofs, VObj8032 **, 4)->slot7(arg1, arg2);
     }
     fn_8032AFF0(arg0, arg1, arg2, arg3);
 }
