@@ -343,8 +343,8 @@ void fn_801F1088(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E28C(f32 *);
     M2C_UNK fn_8039E750(void *, f32 *, void *);
     M2C_UNK fn_8039E9C0(f32 *, f32 *, s32);
-    extern f32 lbl_805743C8;
-    extern f32 lbl_805743CC;
+    extern const f32 lbl_805743C8;
+    extern const f32 lbl_805743CC;
     f32 mtx[12];
 
     M2C_FIELD(arg0, f32 *, 0) = lbl_805743CC;
