@@ -144,18 +144,38 @@ void fn_801595B4(void *arg0) {
     s32 fn_8015D630(void *, void *);
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
-    void *obj;
+    FlagSlot *slot;
     s32 i;
+    void *obj;
+    char *dst;
 
     obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 8);
-    for (i = 0; i < 5; i++) {
+    slot = lbl_80402718;
+    for (i = 0; i < 5; i++, slot++) {
         if (fn_8015D630(obj, (void *) fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198))) != 0) {
-            *(SlotPair *) ((char *) M2C_FIELD(obj, void ***, 0x50)[i] + 0x38) = lbl_80402718[i].on;
+            dst = M2C_FIELD(obj, char ***, 0x50)[i];
+            *(SlotPair *) (dst + 0x38) = slot->on;
         } else {
-            *(SlotPair *) ((char *) M2C_FIELD(obj, void ***, 0x50)[i] + 0x38) = lbl_80402718[i].off;
+            dst = M2C_FIELD(obj, char ***, 0x50)[i];
+            *(SlotPair *) (dst + 0x38) = slot->off;
         }
     }
 }
+
+void fn_80159EE8(void *arg0, f32 farg0) {
+    M2C_UNK fn_801590DC(void *, f32);
+    M2C_UNK fn_8015927C(void *, f32);
+    M2C_UNK fn_80159B94(void *, s32, f32);
+    s32 saved;
+
+    saved = lbl_80402718[1].flag;
+    lbl_80402718[1].flag = 0;
+    fn_80159B94(arg0, 1, farg0);
+    lbl_80402718[1].flag = saved;
+    fn_801590DC(arg0, lbl_80573054);
+    fn_8015927C(arg0, lbl_80573054);
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_8015AE78(void *arg0) {
@@ -921,11 +941,13 @@ void fn_8015EBE0(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_8015ED9C(void *arg0) {
     u32 tag;
+    s32 idx;
     Model *model;
     void *temp;
 
+    idx = M2C_FIELD(arg0, s32 *, 0x1C8) * 3 + 7;
+    model = M2C_FIELD(arg0, Model ***, 0x60)[idx];
     tag = 0x534C4B43;
-    model = M2C_FIELD(arg0, Model ***, 0x60)[M2C_FIELD(arg0, s32 *, 0x1C8) * 3 + 7];
     fn_80164F2C(model, M2C_FIELD(arg0, void ***, 0x60)[6], model->find(__lwbrx(&tag, 0)));
     fn_80165394(M2C_FIELD(arg0, void ***, 0x60)[6], 0x16, 0, -1, 0.0f, 0.0f);
     temp = M2C_FIELD(arg0, void ***, 0x60)[6];
