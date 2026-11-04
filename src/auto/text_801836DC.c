@@ -2331,7 +2331,8 @@ void *fn_80194B70(void *arg0) {
     fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x42, 0, -1);
     fn_801BFED8(M2C_FIELD(arg0, void **, 0x4C), M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s16 *, 0x7E));
     fn_801CBE8C(M2C_FIELD(arg0, void **, 0x4C));
-    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x10), void (**)(void *, s32), 0x50)(M2C_FIELD(arg0, void **, 0x4C), 0x50);
+    obj = M2C_FIELD(arg0, void **, 0x4C);
+    M2C_FIELD(M2C_FIELD(obj, void **, 0x10), void (**)(void *, s32), 0x50)(obj, 0x50);
     return arg0;
 }
 
@@ -7082,6 +7083,32 @@ void *fn_801B3700(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 extern "C" u32 fn_8000FCE0(void);
 extern "C" M2C_UNK fn_8000FB90(M2C_UNK);
 extern "C" void fn_801B39C0(void *arg0, s32 arg1) {
+    void *next;
+    u32 level;
+    void *prev;
+    void *e;
+
+    level = fn_8000FCE0();
+    e = M2C_FIELD(arg0, void **, 0x3E0);
+    prev = NULL;
+    while (e != NULL) {
+        if ((M2C_FIELD(e, s32 *, 0xE8) & 1) || (arg1 >= 0 && arg1 != M2C_FIELD(e, s32 *, 0xEC))) {
+            prev = e;
+            e = M2C_FIELD(e, void **, 0xF4);
+        } else {
+            next = M2C_FIELD(e, void **, 0xF4);
+            if (prev != NULL) {
+                M2C_FIELD(prev, void **, 0xF4) = next;
+            } else {
+                M2C_FIELD(arg0, void **, 0x3E0) = next;
+            }
+            delete (ListObj *) e;
+            e = next;
+        }
+    }
+    if (level != fn_8000FCE0()) {
+        fn_8000FB90(level);
+    }
 }
 
 extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
