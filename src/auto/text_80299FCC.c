@@ -457,16 +457,9 @@ void fn_8029CEC0(s32 arg0, void *arg1) {
 }
 
 void fn_8029CF10(void *arg0) {
-    extern f32 lbl_80575098;
-    extern f32 lbl_8057509C;
-    f32 a;
-    f32 b;
-
-    a = lbl_80575098;
-    b = lbl_8057509C;
-    M2C_FIELD(arg0, f32 *, 0) = a;
+    M2C_FIELD(arg0, f32 *, 0) = 0.0f;
     M2C_FIELD(arg0, s8 *, 0xC) = 1;
-    M2C_FIELD(arg0, f32 *, 4) = b;
+    M2C_FIELD(arg0, f32 *, 4) = 6.25f;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
