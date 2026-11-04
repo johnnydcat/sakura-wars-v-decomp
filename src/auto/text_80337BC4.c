@@ -443,6 +443,25 @@ void fn_8033A4B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = temp_r4;
     M2C_FIELD(arg0, s32 *, 0x28) = (temp_r4 + M2C_FIELD(temp_r5, s16 *, 2)) << 16;
 }
+
+void fn_8033AA60(void *arg0) {
+    void fn_8033A620(void *);
+    void fn_8033A840(void *);
+    void fn_8033A950(void *);
+
+    switch (*M2C_FIELD(arg0, u16 **, 0x18)) {
+    case 0:
+        fn_8033A620(arg0);
+        break;
+    case 1:
+        fn_8033A840(arg0);
+        break;
+    case 2:
+        fn_8033A950(arg0);
+        break;
+    }
+}
+
 #pragma pop
 typedef struct ModNode {
     struct ModNode *next;
