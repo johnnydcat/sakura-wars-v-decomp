@@ -1793,12 +1793,16 @@ s32 fn_800F4C0C(void *arg0) {
     id = M2C_FIELD(arg0, s32 *, 0x94);
     v = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
     if (id == 0x138C) {
-        if (v >= 4 && v <= 6) {
-            return v - 4;
+        if (v >= 4) {
+            if (v <= 6) {
+                return v - 4;
+            }
         }
     } else if (id == 0x138D) {
-        if (v >= 1 && v <= 3) {
-            return v - 1;
+        if (v >= 1) {
+            if (v <= 3) {
+                return v - 1;
+            }
         }
     }
     return -1;
@@ -2551,6 +2555,18 @@ void fn_800F8668(void) {
     M2C_UNK fn_803ABC68();
     fn_803ABC68();
 }
+
+#pragma dont_inline on
+void fn_800F8774(void *arg0, s32 arg1) {
+    M2C_UNK fn_801BC2B8();
+    M2C_UNK fn_800F87CC(void *);
+
+    fn_801BC2B8();
+    if (arg1 == 0x3F && M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) == arg0) {
+        fn_800F87CC(arg0);
+    }
+}
+#pragma dont_inline off
 
 void fn_800F8BBC(void *arg0) {
     M2C_UNK fn_801C8D28(void *);
