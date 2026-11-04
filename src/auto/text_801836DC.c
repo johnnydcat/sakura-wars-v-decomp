@@ -35,6 +35,10 @@ struct ObjBase {
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
+
+struct ListObj {
+    virtual ~ListObj();
+};
 #pragma cplusplus reset
 typedef struct {
     union {
@@ -1584,13 +1588,10 @@ M2C_UNK fn_8019F588(s32 arg0, s32 arg1) {
     extern s32 lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     u32 i;
-    s32 p;
-    s32 elem;
 
-    for (i = 0, p = arg0; i < M2C_FIELD(arg0, u32 *, 0x350); i++, p += 4) {
-        elem = M2C_FIELD(p, s32 *, 0x1C4);
-        if (elem != 0 && fn_801BECA8(elem) != 0) {
-            M2C_FIELD(M2C_FIELD(p, s32 *, 0x1C4), s32 *, 0x98) += arg1;
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x350); i++) {
+        if (M2C_FIELD(arg0 + i * 4, s32 *, 0x1C4) != 0 && fn_801BECA8(M2C_FIELD(arg0 + i * 4, s32 *, 0x1C4)) != 0) {
+            M2C_FIELD(M2C_FIELD(arg0 + i * 4, s32 *, 0x1C4), s32 *, 0x98) += arg1;
         }
     }
     if (lbl_8056FF6C == 0) {
