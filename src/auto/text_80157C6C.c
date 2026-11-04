@@ -44,7 +44,7 @@ extern "C" void fn_8015D0DC(void *);
 
 void fn_8015C6F0(void *);
 void fn_8015D2A8(void *, s32);
-extern f32 lbl_805730C8;
+extern const f32 lbl_805730C8;
 
 void fn_80157C6C(s32 arg0) {
     M2C_UNK fn_8015709C(s32);
