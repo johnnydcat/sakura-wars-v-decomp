@@ -1101,7 +1101,7 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 }
 
 #pragma use_lmw_stmw on
-void fn_8038E4B0(u8 *arg0, u8 *arg1, u8 *arg2) {
+void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
     typedef struct { s32 a; s32 b; s32 c; } Link;
     void fn_8038E1F4(void *, s32);
     void fn_8039E2A8(s32, s32, s32);
@@ -1116,10 +1116,10 @@ void fn_8038E4B0(u8 *arg0, u8 *arg1, u8 *arg2) {
     u8 *dst;
     u8 *src;
 
-    node = M2C_FIELD(arg1, u8 **, 0xC);
+    node = *(u8 *const *)(arg1 + 0xC);
     out = arg2;
     cur = arg0;
-    for (i = 0; i < (u32)M2C_FIELD(arg1, s16 *, 0x4); i++) {
+    for (i = 0; i < (u32)*(const s16 *)(arg1 + 0x4); i++) {
         if (M2C_FIELD(node, u32 *, 0x4) & 0x20000000) {
             fn_8039E414(cur, out);
         }
@@ -10640,6 +10640,7 @@ void *fn_803AEEB8(void *arg0) {
     extern u8 lbl_80439F90[];
     extern const char lbl_803DBE28[];
     const char *s = lbl_803DBE28 + 8;
+    Obj803AEEB8 *self = arg0;
     void *obj;
     s32 count;
     s32 len;
@@ -10647,19 +10648,19 @@ void *fn_803AEEB8(void *arg0) {
     s32 zero;
 
     zero = 0;
-    M2C_FIELD(arg0, void **, 0) = lbl_80439F90;
-    M2C_FIELD(arg0, s32 *, 8) = zero;
-    M2C_FIELD(arg0, s32 *, 0xC) = zero;
-    M2C_FIELD(arg0, s32 *, 0x14) = zero;
-    M2C_FIELD(arg0, s32 *, 0x28) = zero;
-    M2C_FIELD(arg0, s32 *, 0x24) = zero;
-    M2C_FIELD(arg0, s32 *, 0x20) = zero;
-    M2C_FIELD(arg0, s32 *, 0x1C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x18) = zero;
-    M2C_FIELD(arg0, s32 *, 0x2C) = zero;
-    M2C_FIELD(arg0, s32 *, 4) = 1;
-    M2C_FIELD(arg0, s32 *, 0x10) = 2;
-    obj = (void *) M2C_FIELD(arg0, s32 *, 8);
+    self->vtable = lbl_80439F90;
+    self->unk8 = zero;
+    self->unkC = zero;
+    self->unk14 = zero;
+    self->unk28 = zero;
+    self->unk24 = zero;
+    self->unk20 = zero;
+    self->unk1C = zero;
+    self->unk18 = zero;
+    self->unk2C = zero;
+    self->unk4 = 1;
+    self->unk10 = 2;
+    obj = (void *) self->unk8;
     if (obj != NULL) {
         count = M2C_FIELD(obj, s32 *, 8) - 1;
         M2C_FIELD(obj, s32 *, 8) = count;
@@ -10672,14 +10673,14 @@ void *fn_803AEEB8(void *arg0) {
         if (s == NULL || len <= 0) {
             ret = 0;
         } else {
-            ret = fn_803ACD98(&M2C_FIELD(arg0, s32 *, 8), s, len, 0);
+            ret = fn_803ACD98(&self->unk8, s, len, 0);
         }
-        M2C_FIELD(arg0, s32 *, 8) = ret;
+        self->unk8 = ret;
     } else {
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        self->unk8 = 0;
     }
-    M2C_FIELD(arg0, s32 *, 4) = 2;
-    return arg0;
+    self->unk4 = 2;
+    return self;
 }
 
 void *fn_803AEFB4(void *arg0, s32 arg1) {
