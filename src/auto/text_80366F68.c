@@ -811,6 +811,21 @@ void fn_8036A4F0(void) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_8036A57C(s32 arg0, s32 arg1) {
+    extern s32 lbl_8050D200[32];
+    void *p;
+
+    for (p = (void *) lbl_8050D200[arg1 % 32]; p != NULL; p = M2C_FIELD(p, void **, 8)) {
+        if (M2C_FIELD(p, s32 *, 0) == arg1) {
+            break;
+        }
+    }
+    return (M2C_UNK) p;
+}
+#pragma pop
+
 void *fn_8036AA5C(void *arg0, s32 arg1) {
     M2C_UNK fn_8035F3D4(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -2774,18 +2789,18 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     const f32 *pos = (const f32 *)arg1;
     f32 *out = (f32 *)arg0;
     f32 sp8[3];
-    f32 x;
-    f32 y;
     f32 z;
+    f32 y;
+    f32 x;
 
     fn_80371EA0(sp8, arg2, arg1);
     fn_803A1100(sp8, sp8);
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    out[0] = (sp8[0] * farg0) + x;
-    out[1] = (sp8[1] * farg0) + y;
-    out[2] = (sp8[2] * farg0) + z;
+    out[0] = (x + (sp8[0] * farg0));
+    out[1] = (y + (sp8[1] * farg0));
+    out[2] = (z + (sp8[2] * farg0));
 }
 #pragma dont_inline reset
 
