@@ -372,13 +372,6 @@ static inline s32 inline_decrement(volatile s32 *count) {
     return *count;
 }
 
-static inline s32 inline_check_format(u32 format, s32 depth) {
-    if (format != 0xDAC) {
-        return -1;
-    }
-    return ((depth - 0x80) | (0x80 - depth)) >> 31;
-}
-
 static inline void inline_set_period(volatile s32 *timer, s32 period) {
     timer[1] = period;
 }
