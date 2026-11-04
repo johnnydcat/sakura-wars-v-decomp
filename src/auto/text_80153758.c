@@ -151,7 +151,7 @@ void fn_801551D4(void *arg0) {
     void *temp_r31;
     void *temp_r4;
     u64 temp_r30;
-    s32 done;
+    s32 flag;
 
     if (M2C_FIELD(arg0, s32 *, 0x48) != 0) {
         temp_r31 = (void *) lbl_805709A0;
@@ -159,7 +159,8 @@ void fn_801551D4(void *arg0) {
         temp_r30 = M2C_FIELD(temp_r4, u16 *, 0x42);
         fn_80362BB0(temp_r31, temp_r4);
         M2C_FIELD(M2C_FIELD(temp_r31, void **, 0x120), u16 *, 0x42) = 0x1B58;
-        if ((fn_801C113C(M2C_FIELD(arg0, s32 *, 0x48)) == 1) != 0) {
+        flag = (fn_801C113C(M2C_FIELD(arg0, s32 *, 0x48)) - 1) == 0;
+        if (flag != 0) {
             fn_801552D0(arg0);
         }
         temp_r31 = (void *) lbl_805709A0;
