@@ -526,6 +526,16 @@ void fn_8029E460(void *arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_8029E4D0(s32 arg0, FxObj *arg1) {
+    M2C_FIELD(arg1, s32 *, 0xC4) = 0;
+    if (arg1 != NULL) {
+        arg1->destroy(-1);
+        fn_8029CEC0(arg0 + 8, arg1);
+    }
+}
+#pragma cplusplus off
+
 void fn_8029E540(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8029CC20(s32, s32, s32, s32);
 
