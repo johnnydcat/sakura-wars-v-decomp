@@ -2366,6 +2366,25 @@ s32 fn_803970B4(void *arg0, u32 arg1, f32 farg0) {
     return fn_803A0C8C(M2C_FIELD(p, s32 *, 4), M2C_FIELD(p, s32 *, 8), (farg0 - lo) / (hi - lo));
 }
 
+s32 fn_80397160(void *arg0, void *arg1, u32 arg2, f32 farg0) {
+    extern f32 lbl_80575A08;
+    void *p;
+    f32 lo;
+    f32 hi;
+
+    p = (void *) (M2C_FIELD(arg1, s32 *, 0xC) + fn_80396DC8((u16 *) M2C_FIELD(arg1, s32 *, 8), 0, M2C_FIELD(arg1, s32 *, 4), (u16) arg2) * 16);
+    M2C_FIELD(arg0, u16 *, 0x1C) = M2C_FIELD(p, s32 *, 4);
+    M2C_FIELD(arg0, u16 *, 0x1E) = M2C_FIELD(p, s32 *, 8);
+    if (M2C_FIELD(p, u16 *, 0) != 1) {
+        lo = fn_8039AE80(M2C_FIELD(p, u16 *, 2));
+        hi = fn_8039AE80(M2C_FIELD(p, u16 *, 0x12));
+        M2C_FIELD(arg0, f32 *, 0x3C) = (farg0 - lo) / (hi - lo);
+        return 1;
+    }
+    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80575A08;
+    return 0;
+}
+
 void fn_8039740C(void *arg0, s32 arg1) {
     void fn_80396C7C(void *);
     s32 fn_803A0DFC(const f32 *);
@@ -7890,7 +7909,8 @@ s64 fn_803AD394(u8 **arg0) {
     s32 fn_803AD38C(void *, s32);
     void fn_80379EB8(const char *, ...);
     u8 *fn_803ADFFC(u8 **, u8 *, s32);
-    void fn_803ADC1C(u8 **, void *, u8, u8 *);
+#define ADC1C_TYPE u8
+    void fn_803ADC1C(u8 **, void *, ADC1C_TYPE, u8 *);
     extern const char lbl_803DBE00[];
     union {
         s64 v;
