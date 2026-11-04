@@ -11977,11 +11977,11 @@ M2C_UNK fn_8004D408(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     raw = *M2C_FIELD(M2C_FIELD(arg0, u32 **, 0x2C), u32 **, 0);
     if (ABDA_SWAP32(raw) < 1) {
         M2C_FIELD(arg0, s32 *, 0) |= 0x40000000;
-    } else {
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        M2C_FIELD(arg0, f32 *, 0x34) = lbl_80571480;
-        M2C_FIELD(arg0, f32 *, 0x38) = lbl_80571480;
+        return (M2C_UNK) arg0;
     }
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, f32 *, 0x34) = lbl_80571480;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80571480;
     return (M2C_UNK) arg0;
 }
 
