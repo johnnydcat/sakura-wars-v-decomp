@@ -330,7 +330,7 @@ void fn_802BD4A0(u8 arg0) {
         break;
     }
     buf[0] = 1;
-    buf[1] = (arg0 << 5) | mode;
+    buf[1] = mode | (arg0 << 5);
     fn_802BCF60(0xE0, buf, 2);
     fn_802BCB80(2);
 }
@@ -1734,6 +1734,19 @@ void fn_80304B00(void) {
     M2C_UNK fn_8030B5C0(M2C_UNK, M2C_UNK, void *);
     void fn_803049F0();
     fn_8030B5C0(0, 0, fn_803049F0);
+}
+
+void fn_80304B20(void) {
+    s32 fn_8030BA40(s32);
+    extern void fn_8030BA50(void *);
+    extern s32 lbl_80570514;
+    extern s32 lbl_805704B4;
+    void fn_803049F0();
+
+    fn_8030BA40(0);
+    fn_8030BA50(fn_803049F0);
+    lbl_80570514 = 0;
+    lbl_805704B4 = 0;
 }
 
 void fn_80307220(void) {
