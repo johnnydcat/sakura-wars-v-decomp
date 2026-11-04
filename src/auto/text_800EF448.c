@@ -1606,6 +1606,20 @@ void fn_800F41A0(void *arg0) {
     fn_80191470(arg0);
 }
 
+s32 fn_800F44E0(s32 arg0, s32 arg1) {
+    s32 fn_8019F8C0(s32);
+    s32 fn_801C8110();
+    extern void *lbl_8056FF68;
+
+    if (arg1 == 1) {
+        if (fn_8019F8C0(arg0 + 0x34) != 0xD) {
+            return 0;
+        }
+        return M2C_FIELD(lbl_8056FF68, s32 *, 0x248) != 0x3F;
+    }
+    return fn_801C8110(arg0, arg1);
+}
+
 s32 fn_800F453C(void) {
     return 0;
 }
