@@ -2477,6 +2477,17 @@ s32 fn_8023D288(s8 *arg0, s32 *arg1) {
     *arg1 = M2C_FIELD(entry, s32 *, 0xC);
     return 0;
 }
+
+void fn_8023D33C(void) {
+    extern s32 lbl_80454E30[];
+    extern s32 lbl_80454E34[];
+    void (*func)(s32) = (void (*)(s32))lbl_80454E30[0];
+
+    if (func != NULL) {
+        func(lbl_80454E34[0]);
+    }
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_8023E840(s32 arg0, s32 arg1) {
