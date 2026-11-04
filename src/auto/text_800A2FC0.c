@@ -985,7 +985,7 @@ void fn_800A8E78(void *arg0, s16 arg1) {
     u32 fn_802158B4(f32);
     f32 fn_8039E128(f32);
     extern s32 lbl_8056FE4C;
-    extern f32 lbl_80571CD0;
+    extern const f32 lbl_80571CD0;
     extern f32 lbl_80571CE4;
     f32 temp_f31;
 
@@ -4292,6 +4292,28 @@ void fn_800CE920(void *arg0) {
 
 s32 fn_800CE9BC(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x80), s32 *, 0x464) > 0;
+}
+
+void fn_800CEFAC(void *arg0) {
+    s32 var_r31;
+    void *temp_r3;
+
+    var_r31 = 0;
+    do {
+        if (var_r31 != M2C_FIELD(arg0, s32 *, 0x68)) {
+            temp_r3 = M2C_FIELD(arg0, void **, 0x64);
+            M2C_FIELD(M2C_FIELD(temp_r3, void **, 4), void (**)(void *, s32), 0x18)(temp_r3, var_r31 + 1);
+        }
+        var_r31 += 1;
+    } while (var_r31 < 6);
+    var_r31 = 0;
+    do {
+        temp_r3 = M2C_FIELD(arg0, void **, 0x64);
+        M2C_FIELD(M2C_FIELD(temp_r3, void **, 4), void (**)(void *, s32), 0x18)(temp_r3, var_r31 + 0x15);
+        var_r31 += 1;
+    } while (var_r31 < 6);
+    temp_r3 = M2C_FIELD(arg0, void **, 0x64);
+    M2C_FIELD(M2C_FIELD(temp_r3, void **, 4), void (**)(void *, s32), 0xC)(temp_r3, 0x1F);
 }
 
 void fn_800CF0F4(void) {
