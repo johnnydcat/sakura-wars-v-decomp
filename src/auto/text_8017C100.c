@@ -12,6 +12,13 @@ typedef struct {
     s32 type;
 } Variant;
 
+#pragma cplusplus on
+struct VSlotObj {
+    virtual void v08();
+    virtual void v0C(s32);
+};
+#pragma cplusplus reset
+
 void fn_8017C100(s32 arg0) {
     M2C_UNK fn_8017BDE4(s32);
     fn_8017BDE4(arg0 - 4);
