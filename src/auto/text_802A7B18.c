@@ -224,6 +224,21 @@ void *fn_802A8DF0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_802A9170(s32 arg0) {
+    ((VObj *) arg0)->slot2();
+    fn_803519D0(fn_802A7B20() + 0x354);
+    if (M2C_FIELD(arg0, u8 *, 0x100) == 0) {
+        fn_80351AB0(fn_802A7B20() + 0x354);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0x804) = 0;
+    fn_8029CD70((u8 *) arg0 + 0x180, (u8 *) arg0 + 0x184, 0x680);
+    M2C_FIELD(arg0, u8 *, 0x100) = 0;
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+#pragma cplusplus reset
+
 void fn_802A9810(void *arg0, s32 arg1) {
     M2C_UNK fn_802AB080(void *);
     fn_803519D0(fn_802A7B20() + 0x354);
