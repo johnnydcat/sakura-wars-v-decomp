@@ -3342,19 +3342,19 @@ void fn_80318520(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
 
-void fn_80318530(void *arg0, u32 arg1) {
+void fn_80318530(struct VGroup *arg0, u32 arg1) {
     void *fn_803312E0(void *, void *);
     void fn_80331270(void *, void *);
     M2C_UNK fn_803427E0(s32, s32);
     M2C_UNK fn_8000D810(void *);
     void *p;
 
-    for (p = fn_803312E0((u8 *) arg0 + 8, NULL); p != NULL; p = fn_803312E0((u8 *) arg0 + 8, p)) {
+    for (p = fn_803312E0(&arg0->list, NULL); p != NULL; p = fn_803312E0(&arg0->list, p)) {
         if (M2C_FIELD(p, u32 *, 4) == arg1) {
             break;
         }
     }
-    fn_80331270((u8 *) arg0 + 8, p);
+    fn_80331270(&arg0->list, p);
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         fn_803427E0(M2C_FIELD(arg0, s32 *, 0x14), (s32) p);
     } else {
