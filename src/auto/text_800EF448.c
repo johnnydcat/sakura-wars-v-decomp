@@ -5029,6 +5029,21 @@ void fn_80103EDC(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_80103F3C(void *arg0) {
+    fn_803ABC68(arg0);
+    if (M2C_FIELD(arg0, s32 *, 0xA8) >= 0) {
+        M2C_FIELD(arg0, s32 *, 0xA8)++;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xB4) != 0 && M2C_FIELD(arg0, s32 *, 0xA8) == 0x6E) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x19, 1, -1);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xB4) == 0 && M2C_FIELD(arg0, s32 *, 0xA8) >= 0x96) {
+        fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x21);
+    }
+}
+#pragma cplusplus reset
+
 void fn_80104200(void) {
 
 }
