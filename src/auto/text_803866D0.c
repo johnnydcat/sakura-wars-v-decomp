@@ -12,6 +12,10 @@ typedef struct {
     s32 b;
 } Pair_80570BD0;
 
+static inline u16 SwapU16(u16 v) {
+    return __lhbrx(&v, 0);
+}
+
 typedef struct {
     u32 gpr;
     void *overflow_arg_area;
