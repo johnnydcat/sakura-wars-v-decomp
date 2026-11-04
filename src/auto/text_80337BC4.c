@@ -3151,13 +3151,11 @@ void __OSInitNet(void) {
 }
 
 s32 NWC24iPrepareShutdown(void) {
-    s32 IOS_Open(const char *, s32);
     void OSRegisterShutdownFunction(void *);
     M2C_UNK fn_80356450();
     extern s32 lbl_804EF040[8];
     extern s32 lbl_8056F968;
     extern s32 lbl_805707D8;
-    s32 *fd;
     s32 result;
 
     result = 0;
@@ -3165,21 +3163,7 @@ s32 NWC24iPrepareShutdown(void) {
     lbl_804EF040[1] = 0x6E;
     OSRegisterShutdownFunction(lbl_804EF040);
     if (lbl_8056F968 < 0) {
-        fd = &lbl_8056F968;
-        if (fd == NULL) {
-            result = -3;
-        } else {
-            *fd = IOS_Open("/dev/net/kd/request", 1);
-            if (*fd < 0) {
-                if (*fd == -6) {
-                    result = -0x1D;
-                } else {
-                    result = -0x2A;
-                }
-            } else {
-                result = 0;
-            }
-        }
+        result = NWC24iOpenResourceManager("/dev/net/kd/request", &lbl_8056F968, 1);
     }
     lbl_805707D8 = 5;
     if (result == 0) {
