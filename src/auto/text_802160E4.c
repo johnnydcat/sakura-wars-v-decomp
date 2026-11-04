@@ -1657,6 +1657,16 @@ void TRKGetInput(void) {
     }
 }
 
+M2C_UNK fn_80225DA8(s32 arg0) {
+    M2C_UNK fn_80225A74(void *);
+    void fn_80225B40(void *, s32);
+    s32 buf[4];
+
+    fn_80225B40(buf, 2);
+    buf[2] = arg0;
+    fn_80225A74(buf);
+}
+
 s32 TRKInitializeSerialHandler(void) {
     return 0;
 }
@@ -2551,9 +2561,9 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     fn_802371E4();
     fn_802371E4();
     fn_802371DC();
-    if (M2C_FIELD(arg0, u8 *, 1) == 2 && M2C_FIELD(arg0, u8 *, 2) == 1) {
+    if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
         M2C_FIELD(arg0, u8 *, 0x4C) = 1;
-        if (M2C_FIELD(arg0, u8 *, 0x4B) == 1) {
+        if ((s32) M2C_FIELD(arg0, u8 *, 0x4B) == 1) {
             M2C_FIELD(arg0, u8 *, 0x4B) = 0;
         }
     } else {
@@ -2562,7 +2572,7 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     fn_802371E0();
     fn_802371E8();
     fn_802371DC();
-    if (M2C_FIELD(arg0, u8 *, 0x4D) == 1) {
+    if ((s32) M2C_FIELD(arg0, u8 *, 0x4D) == 1) {
         M2C_FIELD(arg0, u8 *, 0x4A) = 1;
     }
     M2C_FIELD(arg0, u8 *, 0x49) = 0;
