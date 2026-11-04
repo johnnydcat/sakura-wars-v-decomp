@@ -1848,40 +1848,51 @@ s32 fn_8035A570(void) {
     return lbl_80570838;
 }
 
+extern AxVoice *lbl_804F7500[32];
+extern AxVoice *lbl_804F7580[32];
+extern AxVoice *lbl_80570840;
+
+static inline void AxPushFree(AxVoice *vpb) {
+    vpb->next = lbl_804F7500[0];
+    lbl_804F7500[0] = vpb;
+    vpb->priority = 0;
+}
+
+static inline AxVoice *AxPopCallback(void) {
+    AxVoice *vpb = lbl_80570840;
+
+    if (vpb != NULL) {
+        lbl_80570840 = vpb->next1;
+    }
+    return vpb;
+}
+
 s32 fn_8035A580(s32 arg0) {
-    extern M2C_UNK lbl_804F7500[4];
-    return lbl_804F7500[arg0];
+    return (s32) lbl_804F7500[arg0];
 }
 
 void fn_8035A650(void) {
-    extern s32 lbl_804F7580[4];
-    extern M2C_UNK lbl_804F7500[4];
-    extern void *lbl_80570840;
     s32 i;
 
     lbl_80570840 = NULL;
     for (i = 0; i < 32; i++) {
-        lbl_804F7580[i] = 0;
-        lbl_804F7500[i] = 0;
+        lbl_804F7580[i] = NULL;
+        lbl_804F7500[i] = NULL;
     }
 }
 
 void fn_8035A700(void) {
-    extern s32 lbl_804F7580[4];
-    extern M2C_UNK lbl_804F7500[4];
-    extern void *lbl_80570840;
     s32 i;
 
     lbl_80570840 = NULL;
     for (i = 0; i < 32; i++) {
-        lbl_804F7580[i] = 0;
-        lbl_804F7500[i] = 0;
+        lbl_804F7580[i] = NULL;
+        lbl_804F7500[i] = NULL;
     }
 }
 
-void fn_8035A7D0(void *arg0) {
-    extern void *lbl_80570840;
-    M2C_FIELD(arg0, void **, 8) = (void *) lbl_80570840;
+void fn_8035A7D0(AxVoice *arg0) {
+    arg0->next1 = lbl_80570840;
     lbl_80570840 = arg0;
 }
 
