@@ -2605,6 +2605,15 @@ void *fn_80023F54(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800240FC(void *arg0, const void *arg1) {
+    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
+        M2C_FIELD(arg0, f32 *, 0x14) = M2C_FIELD(arg1, f32 *, 0);
+        M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg1, f32 *, 4);
+        M2C_FIELD(arg0, f32 *, 0x1C) = M2C_FIELD(arg1, f32 *, 8);
+        M2C_FIELD(arg0, f32 *, 0x20) = M2C_FIELD(arg1, f32 *, 0xC);
+    }
+}
+
 s32 fn_8002412C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8036FD1C(s32, s32);
     M2C_UNK fn_8036FDD4(s32, f32);
