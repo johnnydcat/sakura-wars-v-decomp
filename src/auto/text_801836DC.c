@@ -2413,7 +2413,12 @@ extern "C" void *fn_80192BB8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x6C) = zero;
     fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 2, 0, -1);
     Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), 0x283C);
-    Actor_releaseChild(M2C_FIELD(arg0, void **, 0x4C), zero);
+    obj = M2C_FIELD(arg0, void **, 0x4C);
+    child = M2C_FIELD(obj, ActorVt **, 0x468);
+    if (child != 0) {
+        child->v11();
+        M2C_FIELD(obj, s32 *, 0x468) = zero;
+    }
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x43);
     return arg0;
 }
