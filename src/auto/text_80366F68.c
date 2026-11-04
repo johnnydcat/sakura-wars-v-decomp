@@ -3671,14 +3671,13 @@ s32 fn_80374E1C(s32 arg0, s32 arg1) {
     return 1;
 }
 
-s32 fn_80374F9C(void *arg0) {
+s32 fn_80374F9C(const s32 *arg0) {
     M2C_UNK fn_8036A57C(M2C_UNK, M2C_UNK);
-    const s32 *obj = arg0;
 
-    if (obj[0x40 / 4] == 0) {
+    if (arg0[0x40 / 4] == 0) {
         fn_8036A57C(2, 0x23);
     }
-    return obj[0x40 / 4];
+    return arg0[0x40 / 4];
 }
 
 s32 fn_80374FE0(void *arg0) {
