@@ -13,6 +13,26 @@ typedef struct VObject {
     VTable *vtable;
 } VObject;
 
+#pragma cplusplus on
+struct VChild {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void destroy();
+    virtual void v12();
+    virtual u64 get();
+};
+#pragma cplusplus off
+
 static inline void VObject_destroy(VObject *obj) {
     obj->vtable->destroy(obj);
 }
@@ -30,10 +50,10 @@ void *fn_801ED4F0(void *arg0, s32 arg1) {
     VObject *temp_r0;
 
     if (arg0 != NULL) {
-        temp_r0 = M2C_FIELD(arg0, VObject **, 0x34);
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_80408950;
+        temp_r0 = M2C_FIELD(arg0, VObject **, 0x34);
         if (temp_r0 != NULL) {
-            temp_r0->vtable->destroy(temp_r0);
+            ((void (**)(void *))temp_r0->vtable)[13](temp_r0);
             M2C_FIELD(arg0, void **, 0x34) = NULL;
         }
         fn_8001788C(arg0, lbl_803C66C8 + 0x100);
@@ -52,8 +72,7 @@ s32 fn_801EDA78(void *arg0) {
     u64 sp8;
 
     if (temp != NULL) {
-        VObject *obj = fn_8006418C(temp, 3);
-        sp8 = obj->vtable->get(obj);
+        sp8 = VObject_get(fn_8006418C(temp, 3));
         return fn_800B4718(&sp8) != 0;
     }
     return 0;
