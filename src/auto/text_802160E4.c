@@ -1122,6 +1122,15 @@ void fn_80233AA4(s32 arg0) {
     lbl_80453A9C[0](arg0);
 }
 
+void fn_80233AB4(void *arg0) {
+    extern void (*lbl_80453A98[])(s32);
+    s32 temp = M2C_FIELD(arg0, s32 *, 0xB8);
+
+    if (temp != 0) {
+        lbl_80453A98[0](temp);
+    }
+}
+
 s32 fn_80233D38(s32 arg0) {
     M2C_UNK fn_8021864C(void *, void *, s32);
     extern u8 lbl_803CBCB0[16];
