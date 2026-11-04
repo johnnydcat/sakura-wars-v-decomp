@@ -1,6 +1,10 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Elem14 {
+    u8 pad[0x14];
+} Elem14;
+
 #pragma function_align 4
 
 static inline void fn_800A3FE8_release(void **ref) {
