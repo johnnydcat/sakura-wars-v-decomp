@@ -821,22 +821,14 @@ void *fn_800AAA60(void *arg0, s32 arg1) {
 
 void fn_800AAFC8(s32 arg0, void *arg1) {
     void fn_800AB0A8(s32, void *, s32, s32, s32);
-    s32 temp_r3_3;
-    s32 temp_r3_2;
-    s32 temp_r3;
 
     fn_800AB0A8(arg0, arg1, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), 0);
-    temp_r3 = M2C_FIELD(arg1, s32 *, 0x10) + 1;
-    M2C_FIELD(arg1, s32 *, 0x10) = temp_r3;
     M2C_FIELD(arg1, s32 *, 0xC) = 0;
-    if (temp_r3 >= M2C_FIELD(arg1, s32 *, 8)) {
+    if (++M2C_FIELD(arg1, s32 *, 0x10) >= M2C_FIELD(arg1, s32 *, 8)) {
         M2C_FIELD(arg1, s32 *, 0x10) = 0;
     }
-    temp_r3_2 = M2C_FIELD(arg1, s32 *, 0x14);
-    if (temp_r3_2 == M2C_FIELD(arg1, s32 *, 0x10)) {
-        temp_r3_3 = temp_r3_2 + 1;
-        M2C_FIELD(arg1, s32 *, 0x14) = temp_r3_3;
-        if (temp_r3_3 >= M2C_FIELD(arg1, s32 *, 8)) {
+    if (M2C_FIELD(arg1, s32 *, 0x14) == M2C_FIELD(arg1, s32 *, 0x10)) {
+        if (++M2C_FIELD(arg1, s32 *, 0x14) >= M2C_FIELD(arg1, s32 *, 8)) {
             M2C_FIELD(arg1, s32 *, 0x14) = 0;
         }
     }
