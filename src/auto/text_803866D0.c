@@ -1900,8 +1900,8 @@ void fn_80396B30(void *arg0, f32 farg0) {
     M2C_UNK fn_8039E040(f32 *, f32 *, s32);
     f32 spC;
     f32 sp8;
-    f32 s;
     f32 c;
+    f32 s;
     f32 x0;
     f32 x1;
     f32 x2;
@@ -5211,6 +5211,23 @@ s32 fn_803A3F08(u16 *arg0, void *arg1) {
     } else {
         M2C_FIELD(arg1, s32 *, 0x7C) = 1;
     }
+    return 1;
+}
+
+s32 fn_803A4050(void *arg0, void *arg1) {
+    f32 sp8[4];
+
+    if (arg0 == NULL || arg1 == NULL) {
+        return 0;
+    }
+    if (fn_803A3590(sp8, arg0) == 0) {
+        return 0;
+    }
+    M2C_FIELD(arg1, f32 *, 0x2C) = sp8[0];
+    M2C_FIELD(arg1, f32 *, 0x30) = sp8[1];
+    M2C_FIELD(arg1, f32 *, 0x34) = sp8[2];
+    M2C_FIELD(arg1, f32 *, 0x38) = sp8[3];
+    fn_803A32C0(sp8);
     return 1;
 }
 
