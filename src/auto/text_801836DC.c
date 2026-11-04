@@ -7062,6 +7062,25 @@ char *fn_801CD1D4(s32 arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
+char *fn_801CD488(s32 arg0) {
+    M2C_UNK fn_8021AD08(char *, s32, const char *, ...);
+    extern const char lbl_803C4B0C[];
+    extern char lbl_8044B638[256];
+    extern char *lbl_804071C0[];
+    extern s32 lbl_8056FF68;
+
+    switch (arg0) {
+    case 0:
+        fn_8021AD08(lbl_8044B638, 0xFF, lbl_803C4B0C + 0xAB, M2C_FIELD(lbl_8056FF68, s32 *, 0));
+        return lbl_8044B638;
+    case 1:
+        fn_8021AD08(lbl_8044B638, 0xFF, lbl_803C4B0C + 0xC3, M2C_FIELD(lbl_8056FF68, s32 *, 0), M2C_FIELD(lbl_8056FF68, s32 *, 0x200));
+        return lbl_8044B638;
+    default:
+        return lbl_804071C0[arg0];
+    }
+}
+
 char *fn_801CD534(s32 arg0, s32 arg1) {
     M2C_UNK fn_8021AD08(char *, s32, const char *, ...);
     extern const char lbl_803C4B0C[];
