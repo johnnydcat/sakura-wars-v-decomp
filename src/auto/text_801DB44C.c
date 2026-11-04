@@ -38,6 +38,25 @@ void fn_801DC870(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+s32 fn_801DD798(void *arg0) {
+    extern f32 lbl_80573D78;
+    extern f32 lbl_80573D7C;
+    extern f32 lbl_80573D98;
+    f32 value;
+
+    value = M2C_FIELD(arg0, f32 *, 0xB4);
+    if (value <= lbl_80573D78) {
+        return 1;
+    }
+    if (value < lbl_80573D98) {
+        return 2;
+    }
+    if (value < lbl_80573D7C) {
+        return 3;
+    }
+    return 4;
+}
+
 void fn_801DE210(s32 arg0, s32 arg1) {
     M2C_UNK fn_801DE220(s32, s32);
     fn_801DE220(arg1, arg0);
