@@ -1541,12 +1541,15 @@ s32 fn_802269FC(TRKBufferBody *buffer, void *arg1, u32 arg2) {
 
 s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) {
     u8 *p = (u8 *) arg1;
-    s32 err;
     s32 i;
+    s32 err;
 
+    i = 0;
     err = 0;
-    for (i = 0; err == 0 && i < arg2; i++, p++) {
+    while (err == 0 && i < arg2) {
         err = TRKAppendByte((TRKBufferBody *) arg0, *p);
+        i++;
+        p++;
     }
     return err;
 }
@@ -1616,8 +1619,8 @@ s32 fn_8022707C(void) {
     lbl_805700D4 = 0;
     fn_8022502C(buf, 0, 0x40);
     id = lbl_805700D0 + 1;
-    buf[0] = 0x40;
     *(u8 *) &buf[1] = 0x80;
+    buf[0] = 0x40;
     *(u8 *) &buf[2] = 0;
     buf[3] = id;
     lbl_805700D0 = id; lbl_805700D0 += 1;
