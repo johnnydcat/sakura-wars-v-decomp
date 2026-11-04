@@ -1502,20 +1502,13 @@ extern "C" M2C_UNK fn_80187A18(void *arg0, s32 arg1) {
         for (i = 0; i < count; i++) {
             fn_80175CA0(M2C_FIELD(lbl_8056FFBC, s32 *, 0x60), M2C_FIELD(arg0, u8 ***, 0x3C)[i], 1, arg1);
         }
-        if (lbl_8056FF88 != NULL) {
-            mgr = M2C_FIELD(lbl_8056FF88, void **, 0x80);
-        } else {
-            mgr = NULL;
-        }
-        if (mgr != NULL) {
-            obj = (void *) fn_801866F0(mgr, ((s32 *) lbl_8056FF68)[2]);
-            if (obj != NULL) {
-                count2 = M2C_FIELD(arg0, u32 *, 0x30);
-                for (j = 0; j < count2; j++) {
-                    temp = M2C_FIELD(arg0, u8 ***, 0x3C)[j];
-                    fn_80143794(obj, temp, 1, 0, 0);
-                    M2C_FIELD(temp, void **, 0x70) = obj;
-                }
+        mgr = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
+        if (mgr != NULL && (obj = (void *) fn_801866F0(mgr, ((s32 *) lbl_8056FF68)[2])) != NULL) {
+            count2 = M2C_FIELD(arg0, u32 *, 0x30);
+            for (j = 0; j < count2; j++) {
+                temp = M2C_FIELD(arg0, u8 ***, 0x3C)[j];
+                fn_80143794(obj, temp, 1, 0, 0);
+                M2C_FIELD(temp, void **, 0x70) = obj;
             }
         }
     }
@@ -1776,12 +1769,12 @@ void *fn_80188938(void *arg0) {
 }
 
 void fn_80188A04(void *arg0) {
-    M2C_UNK fn_80188A50(void);
+    void fn_80188A50(void *);
     void *fn_800A6B60(void);
     M2C_UNK fn_801BE2D0(void *);
     void *obj;
 
-    fn_80188A50();
+    fn_80188A50(arg0);
     obj = fn_800A6B60();
     M2C_FIELD(obj, s32 *, 0x18) = (s32) (M2C_FIELD(obj, s32 *, 0x18) & 0xF10F7FFF);
     fn_801BE2D0(arg0);
@@ -2601,6 +2594,41 @@ void fn_80192CA0(void *arg0) {
 void fn_80192CDC(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+extern "C" M2C_UNK fn_8001169C(void *);
+extern "C" M2C_UNK fn_80192CE0(void *arg0) {
+    DelObj *owned;
+    DelObj4 *owned4;
+    ActorVt *child;
+
+    Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), 4);
+    owned = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), DelObj **, 0x228);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x228) = NULL;
+    }
+    owned4 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), DelObj4 **, 0x234);
+    if (owned4 != NULL) {
+        delete owned4;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x234) = NULL;
+    }
+    if (M2C_FIELD(arg0, void **, 0x68) != NULL) {
+        fn_8037D0E8(M2C_FIELD(arg0, void **, 0x68), 0);
+        M2C_FIELD(arg0, void **, 0x68) = NULL;
+    }
+    if (M2C_FIELD(arg0, void **, 0x6C) != NULL) {
+        fn_8001169C(M2C_FIELD(arg0, void **, 0x6C));
+        M2C_FIELD(arg0, void **, 0x6C) = NULL;
+    }
+    child = M2C_FIELD(arg0, ActorVt **, 0x64);
+    if (child != NULL) {
+        child->v11();
+        M2C_FIELD(arg0, void **, 0x64) = NULL;
+    }
+}
+#pragma cplusplus reset
 
 void fn_801937C8(void *arg0) {
     M2C_UNK fn_801BE340();
