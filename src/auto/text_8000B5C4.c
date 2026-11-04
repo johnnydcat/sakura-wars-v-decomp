@@ -2950,6 +2950,22 @@ void fn_80018AD0(void *arg0) {
     fn_8031BA10(M2C_FIELD(arg0, s32 *, 0x2FAC), M2C_FIELD(arg0, s32 *, 0x2FA8), size);
 }
 
+void fn_80018B24(void *arg0) {
+    extern const f32 lbl_80570F08;
+    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80570F08;
+    M2C_FIELD(arg0, f32 *, 0x48) = lbl_80570F08;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x54) = lbl_80570F08;
+    M2C_FIELD(arg0, f32 *, 0x58) = lbl_80570F08;
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x64) = lbl_80570F08;
+    M2C_FIELD(arg0, f32 *, 0x68) = lbl_80570F08;
+    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x74) = lbl_80570F08;
+    M2C_FIELD(arg0, f32 *, 0x78) = lbl_80570F08;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+}
+
 #pragma push
 #pragma auto_inline off
 f32 fn_80018CC0(f32 farg0, f32 farg1) {
