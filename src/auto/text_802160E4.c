@@ -741,7 +741,7 @@ void fn_8022D614(void *arg0, s32 arg1) {
 }
 
 void fn_8022D620(void *arg0) {
-    M2C_UNK fn_80233AB4(s32);
+    void fn_80233AB4();
     fn_80233AB4(M2C_FIELD(arg0, s32 *, 4));
 }
 
