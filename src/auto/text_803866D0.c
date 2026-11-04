@@ -1090,6 +1090,22 @@ void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2) {
     }
 }
 
+M2C_UNK fn_8038E6EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void fn_8038E594(s32, s32, s32, s32);
+    u16 *src;
+    u16 *dst;
+    s32 i;
+
+    fn_8038E594(arg0, arg1, arg3, arg4);
+    if (arg2 > arg4) {
+        src = (u16 *) arg1 + arg4;
+        dst = (u16 *) arg0 + arg4;
+        for (i = arg4; i < arg2; i++) {
+            *dst++ = *src++;
+        }
+    }
+}
+
 s32 fn_8038E7DC(void *arg0, void *arg1) {
     u16 result;
     s32 n0 = M2C_FIELD(arg0, s16 *, 6);
@@ -4125,7 +4141,7 @@ void fn_8039B7C8(s32 arg0, u32 arg1) {
         v = ((arg1 & 0x5555) << 1) | ((arg1 & 0xAAAA) >> 1);
         v = ((v & 0x3333) << 2) | ((v & 0xCCCC) >> 2);
         v = ((v & 0x0F0F) << 4) | ((v & 0xF0F0) >> 4);
-        v = ((v >> 8) & 0xFF) | ((v << 8) & 0xFF00);
+        v = ((v << 8) & 0xFF00) | ((v >> 8) & 0xFF);
         fn_8039AE10(&f, &arg1);
         res = fn_8022458C(lbl_80575A60, lbl_80575A58 / f);
         M2C_FIELD(r, u32 *, 0x18) = v;
