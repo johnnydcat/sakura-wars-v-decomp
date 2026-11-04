@@ -942,9 +942,11 @@ void fn_8009E130(void *arg0) {
     Variant v;
     void *obj;
     s32 count;
+    s32 value;
 
+    value = M2C_FIELD(arg0, s32 *, 0x298);
     v.obj = NULL;
-    v.value.i = M2C_FIELD(arg0, s32 *, 0x298);
+    v.value.i = value;
     v.type = 0;
     M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
     fn_8009AE54((s32) arg0 + 0x29C, &v);
