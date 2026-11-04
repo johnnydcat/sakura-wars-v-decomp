@@ -7919,7 +7919,7 @@ s64 fn_803AD394(u8 **arg0) {
     s32 fn_803AD38C(void *, s32);
     void fn_80379EB8(const char *, ...);
     u8 *fn_803ADFFC(u8 **, u8 *, s32);
-#define ADC1C_TYPE u8
+#define ADC1C_TYPE s32
     void fn_803ADC1C(u8 **, void *, ADC1C_TYPE, u8 *);
     extern const char lbl_803DBE00[];
     union {
