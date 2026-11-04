@@ -2704,6 +2704,7 @@ s32 fn_803507B0(s32 arg0) {
     return InterruptHandlerTable_80570750[arg0];
 }
 
+#pragma dont_inline on
 void __OSInterruptInit(void) {
     extern s32 *InterruptHandlerTable_80570750;
     M2C_UNK OSDisableInterrupts(void);
@@ -4887,6 +4888,36 @@ s32 fn_8035C620(void) {
         return temp_r3 + lbl_805708C4;
     }
     return temp_r3;
+}
+
+s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
+    extern s32 lbl_805708BC;
+    extern s32 lbl_805708C0;
+    extern s32 lbl_805708C4;
+    extern s16 lbl_804FA8C0[][180];
+    s32 space;
+    s32 pos;
+    s32 i;
+
+    space = lbl_805708C0 - 0x24;
+    if (space < 0) {
+        space += lbl_805708C4;
+    }
+    space -= lbl_805708BC;
+    if (space < 0) {
+        space += lbl_805708C4;
+    }
+    space = count > space ? space : count;
+    pos = lbl_805708BC;
+    for (i = 0; i < space; i++) {
+        *dst++ = lbl_804FA8C0[channel][pos];
+        pos++;
+        if (pos >= lbl_805708C4) {
+            pos = 0;
+        }
+    }
+    DCInvalidateRange(lbl_804FA8C0[channel], lbl_805708C4 * 2);
+    return space;
 }
 
 #pragma push
