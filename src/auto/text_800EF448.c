@@ -1965,6 +1965,29 @@ void fn_800F5E9C(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_800F5ED8(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800F4EEC(void *);
+    s32 i;
+    void *o;
+
+    if (arg1 == 0x2C) {
+        i = fn_800F4C0C(M2C_FIELD(arg0, void **, 0x4C));
+        if (i > 2) {
+            i = 2;
+        }
+        if (i < 0) {
+            i = 0;
+        }
+        o = M2C_FIELD(arg0, void **, 0x4C);
+        M2C_FIELD(arg0, f32 *, 0x68) = M2C_FIELD(M2C_FIELD(o, u8 **, 0x238) + i * 4, f32 *, 0x32C);
+        fn_800F4EEC(o);
+        M2C_FIELD(arg0, s32 *, 0x88) = 1;
+    }
+}
+#pragma pop
+
 void *fn_800F5F50(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     extern u8 lbl_803F8A20[];
