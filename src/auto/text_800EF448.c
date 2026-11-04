@@ -4071,9 +4071,9 @@ void fn_800FD768(s32 arg0, s32 arg1) {
     fn_800FD6F0((void *)(arg0 - 0x34), arg1);
 }
 
-void fn_800FD770(s32 arg0) {
-    M2C_UNK fn_800FD644(s32);
-    fn_800FD644(arg0 - 0x34);
+void fn_800FD770(s32 arg0, s32 arg1) {
+    void fn_800FD644(void *, s32);
+    fn_800FD644((char *) arg0 - 0x34, arg1);
 }
 
 void fn_800FD778(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
