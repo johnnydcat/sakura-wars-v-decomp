@@ -8001,6 +8001,8 @@ s32 fn_8037FD54(void *arg0) {
     return (s32) arg0;
 }
 
+#pragma push
+#pragma dont_inline off
 void *fn_8037FE2C(void *arg0, s32 arg1) {
     extern u8 lbl_80439680[];
     extern u8 lbl_803DF4E0[];
@@ -8014,12 +8016,12 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439680;
         entry = arg0;
         for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x478); i++) {
-            if (M2C_FIELD(entry, s8 *, 0x1A) & 0x80) {
+            if (EntryOwned(entry)) {
                 M2C_FIELD(entry, u8 *, 0x1A) &= 0x7F;
             }
             entry += 0x118;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x47C) & 0x80000000) {
+        if (PoolOwned(arg0)) {
             M2C_FIELD(arg0, u32 *, 0x47C) &= 0x7FFFFFFF;
         }
         fn_80215728((u8 *)arg0 + 0x18, fn_8038064C, 0x118, 4);
@@ -8033,8 +8035,7 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
-#pragma use_lmw_stmw reset
+#pragma pop
 
 void *fn_8038059C(void *arg0) {
     void *memset(void *, s32, u32);
@@ -8774,6 +8775,42 @@ void *fn_803820F4(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma push
+#pragma dont_inline on
+void *fn_8038215C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    extern u8 lbl_80439724[];
+    extern u8 lbl_8043978C[];
+    extern u8 lbl_804397B0[];
+    void *memset(void *, s32, u32);
+    s32 fn_8000D6E4(s32);
+    M2C_UNK fn_8021AAB4(void *, ...);
+    void fn_80382370(void *);
+    void fn_803823E0(void *, s32);
+    void fn_803828B0(void *);
+    s32 temp_r31;
+
+    fn_80381C84(arg0, 2);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439724;
+    fn_80381E04((u8 *) arg0 + 0x1C);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_8043978C;
+    fn_80381E04((u8 *) arg0 + 0x6C);
+    fn_80382370(arg0);
+    M2C_FIELD(arg0, void **, 0x58) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x60) = arg2;
+    memset(arg1, 0xAA, arg2);
+    temp_r31 = fn_8000D6E4(0x318);
+    fn_8021AAB4(lbl_804397B0, temp_r31);
+    M2C_FIELD(arg0, s32 *, 0x54) = temp_r31;
+    if (temp_r31 == 0) {
+        fn_803828B0(arg0);
+        return arg0;
+    }
+    fn_803823E0(arg0, arg3);
+    return arg0;
+}
+#pragma pop
 
 void fn_80382370(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x58) = 0;
