@@ -1,6 +1,15 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct BitPool {
+    s32 base;
+    s32 unk4;
+    s32 elemSize;
+    s32 capacity;
+    s32 used;
+    u8 bits[1];
+} BitPool;
+
 #pragma cplusplus on
 struct VNodeBase {
     u8 pad[8];
@@ -185,30 +194,30 @@ s32 fn_802A81A0(void *arg0) {
     s32 count;
     s32 i;
     s32 j;
-    u8 mask;
-    u8 *p;
-    s32 result;
+    u32 mask;
+    u8 bits;
+    s32 idx;
 
     level = OSDisableInterrupts();
     if (M2C_FIELD(arg0, s32 *, 0x10) >= M2C_FIELD(arg0, s32 *, 0xC)) {
         OSRestoreInterrupts(level);
         return 0;
     }
-    count = ((M2C_FIELD(arg0, s32 *, 0xC) + 7) & ~7) / 8;
-    for (i = 0; i < count; i++) {
-        p = (u8 *)arg0 + i;
-        if (p[0x14] != 0xFF) {
+    count = (M2C_FIELD(arg0, s32 *, 0xC) + 7) & ~7;
+    for (i = 0; i < count / 8; i++) {
+        bits = ((u8 *)arg0 + i)[0x14];
+        if (bits != 0xFF) {
             mask = 1;
             for (j = 0; j < 8; j++) {
-                if ((p[0x14] & mask) == 0) {
-                    p[0x14] |= mask;
-                    result = M2C_FIELD(arg0, s32 *, 8) * (j + i * 8);
+                if ((bits & mask) == 0) {
+                    ((u8 *)arg0 + i)[0x14] |= mask;
+                    idx = j + i * 8;
                     M2C_FIELD(arg0, s32 *, 0x10) += 1;
-                    result += M2C_FIELD(arg0, s32 *, 0);
+                    arg0 = (void *)(M2C_FIELD(arg0, s32 *, 8) * idx + M2C_FIELD(arg0, s32 *, 0));
                     OSRestoreInterrupts(level);
-                    return result;
+                    return (s32)arg0;
                 }
-                mask <<= 1;
+                mask = (u8)(mask << 1);
             }
         }
     }
@@ -693,14 +702,15 @@ void *fn_802ABC90(void *arg0, s32 arg1) {
 
 void fn_802ABCF0(void *arg0) {
     M2C_UNK fn_802B1930(s32, s32 *, s32);
-    s32 it;
-    s32 lock;
-    s32 list;
-    s32 node;
-    s32 end;
-    s32 prio;
-    s32 sum;
+    s32 pos;
+    char *it;
+    char *end;
     s32 other;
+    s32 sum;
+    s32 node;
+    s32 prio;
+    s32 list;
+    s32 lock;
 
     sum = M2C_FIELD(arg0, u8 *, 0x98) + M2C_FIELD(arg0, s32 *, 0x50);
     prio = sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
@@ -709,16 +719,17 @@ void fn_802ABCF0(void *arg0) {
     fn_803519D0(lock);
     node = (s32) arg0 + 0xF0;
     fn_802B1960(list + 4, node);
-    it = *(s32 *) (list + 8);
-    end = list + 8;
-    for (; it != end; it = *(s32 *) it) {
+    it = *(char **) (list + 8);
+    end = (char *) list + 8;
+    for (; it != end; it = *(char **) it) {
         sum = *(u8 *) (it - 0x58) + *(s32 *) (it - 0xA0);
         other = sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
         if (prio < other) {
             break;
         }
     }
-    fn_802B1930(list + 4, &it, node);
+    pos = (s32) it;
+    fn_802B1930(list + 4, &pos, node);
     fn_80351AB0(lock);
 }
 
