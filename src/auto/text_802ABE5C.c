@@ -60,6 +60,20 @@ M2C_UNK fn_802AC360(void *);
 }
 #pragma cplusplus reset
 
+M2C_UNK OSInitThreadQueue(void *);
+M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+void *fn_802ABFF0(void *, s32);
+void fn_802AC050(void *);
+
+static inline void *Sched_ctor(u8 *self) {
+    fn_80215630(self, fn_802AC050, fn_802ABFF0, 0xC, 3);
+    M2C_FIELD(self, s32 *, 0x24) = 0;
+    M2C_FIELD(self, u8 *, 0x28) = 0;
+    OSInitThreadQueue(self + 0x2C);
+    OSInitThreadQueue(self + 0x34);
+    return self;
+}
+
 extern const Row803D75B0 lbl_803D75B0[];
 extern const u16 lbl_803D7AB0[];
 extern const f32 *lbl_80415EE8[];
@@ -814,6 +828,28 @@ void fn_802AF100(u8 *arg0, u8 *arg1, u32 arg2) {
         }
         *arg0 = 1;
     }
+}
+
+void fn_802AF370(u8 *arg0, u8 *arg1) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 fn_8029B430(void);
+    M2C_UNK fn_8029B550(s32, void *);
+    M2C_UNK fn_802B1930(void *, void **, void *);
+    void *sp8;
+    s32 level;
+    s32 level2;
+    u8 *node;
+
+    level = OSDisableInterrupts();
+    fn_8029B550(fn_8029B430(), arg1);
+    node = arg1 + 0xFC;
+    level2 = OSDisableInterrupts();
+    fn_802B1960((s32) arg0 + 4, (s32) node);
+    sp8 = arg0 + 0x14;
+    fn_802B1930(arg0 + 0x10, &sp8, node);
+    OSRestoreInterrupts(level2);
+    OSRestoreInterrupts(level);
 }
 
 void fn_802AF410(void *arg0) {
