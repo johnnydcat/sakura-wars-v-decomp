@@ -387,6 +387,17 @@ void *fn_80165860(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_801658C8(void *arg0) {
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    M2C_UNK fn_80165FF8();
+    extern const char lbl_803C0978[];
+
+    fn_80165FF8(arg0);
+    fn_8000ECA8(lbl_803C0978 + 0x22);
+    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+}
+
 #pragma dont_inline off
 
 void fn_801660D4(s32 arg0) {
