@@ -169,9 +169,10 @@ M2C_UNK fn_80079A30(void *arg0, s32 arg1) {
         if (arg1 == -1) {
             return (M2C_UNK)var_r3;
         }
-        if (arg1 == M2C_FIELD(var_r3, s32 *, 0xA0)) {
-            return (M2C_UNK)var_r3;
+        if (arg1 != M2C_FIELD(var_r3, s32 *, 0xA0)) {
+            continue;
         }
+        return (M2C_UNK)var_r3;
     }
     return 0;
 }
@@ -210,7 +211,6 @@ extern "C" void fn_80079B04(void *arg0) {
 
 void fn_80079B64(void *arg0) {
     M2C_UNK fn_800930F8(void *, void *);
-    M2C_UNK fn_8036CDEC(void *, void *);
     u8 buf[0x400];
     void *obj;
     void *src;
@@ -226,9 +226,9 @@ void fn_80079B64(void *arg0) {
         dflt = (u8 *)param + 0x128;
         if (src != NULL && count > 0) {
             fn_800930F8(src, buf);
-            fn_8036CDEC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x218), void **, 0x3C), buf);
+            SetPalette8007(M2C_FIELD(arg0, void **, 0x218), buf);
         } else {
-            fn_8036CDEC(M2C_FIELD(obj, void **, 0x3C), dflt);
+            SetPalette8007(obj, dflt);
         }
     }
 }
@@ -245,7 +245,6 @@ s32 fn_80079C30(void *arg0, f32 *arg1, f32 *arg2) {
     extern const f32 lbl_805718EC;
     s32 temp_r0;
     void *temp_r7;
-    f32 zero;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0xC8);
     if (temp_r0 == 0) {
@@ -255,12 +254,10 @@ s32 fn_80079C30(void *arg0, f32 *arg1, f32 *arg2) {
     if (temp_r7 == NULL) {
         return 0;
     }
-    zero = lbl_805718EC;
-    arg1[0] = zero;
-    arg1[1] = zero;
+    arg1[1] = arg1[0] = lbl_805718EC;
     arg1[2] = M2C_FIELD(temp_r7, s16 *, 0xC);
     arg1[3] = M2C_FIELD(temp_r7, s16 *, 0xE);
-    arg2[0] = zero - M2C_FIELD(temp_r7, f32 *, 0x18);
+    arg2[0] = lbl_805718EC - M2C_FIELD(temp_r7, f32 *, 0x18);
     arg2[2] = arg1[2] + M2C_FIELD(temp_r7, f32 *, 0x20);
     arg2[1] = arg1[1] - M2C_FIELD(temp_r7, f32 *, 0x1C);
     arg2[3] = arg1[3] + M2C_FIELD(temp_r7, f32 *, 0x24);
@@ -425,5 +422,6 @@ extern "C" void fn_8007BB70(void *arg0, VNode8007 *arg1) {
         cur = M2C_FIELD(cur, VNode8007 **, 0xB0);
     }
 }
+#pragma optimization_level 4
 #pragma cplusplus reset
 
