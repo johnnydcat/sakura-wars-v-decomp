@@ -819,7 +819,7 @@ void fn_80194EE0(void) {
 
 void fn_80194F2C(void *arg0) {
     M2C_UNK fn_803ABC60();
-    s32 fn_801B3688(s32, s32);
+    s32 fn_801B3688();
     M2C_UNK fn_801BFC14(s32);
     s32 fn_801C113C();
     s32 var_r0;
