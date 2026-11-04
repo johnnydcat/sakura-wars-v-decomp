@@ -3424,6 +3424,7 @@ void fn_8024C39C(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg2, s32 *, 0x4C) = var_r31;
     M2C_FIELD(arg2, s32 *, 0x50) = var_r30;
 }
+#pragma use_lmw_stmw reset
 
 void fn_8024C42C(void *arg0, void *arg1, void *arg2) {
     s32 fn_80289160(s32, s32, s32 *, s32 *);
