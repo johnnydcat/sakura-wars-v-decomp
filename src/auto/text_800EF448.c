@@ -7600,6 +7600,34 @@ void fn_8010D5E4(s32 arg0) {
     }
 }
 
+void fn_8010D63C(void) {
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_80572780;
+    extern const f32 lbl_80572784;
+    const UnkOffsetEntry *entry;
+    void *other;
+    void *obj;
+    s32 i;
+
+    if (M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x68), s32 *, 0x3B4) == 0) {
+        entry = lbl_803BCB28;
+        other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
+        for (i = 0; i < 12; i++, entry++) {
+            if (entry->id == M2C_FIELD(other, s32 *, 0x94)) {
+                obj = M2C_FIELD(other, void **, 0x46C);
+                obj = obj != NULL ? obj : other;
+                M2C_FIELD(obj, f32 *, 0xBC) += lbl_80572780;
+                M2C_FIELD(obj, f32 *, 0xC0) += entry->y;
+                M2C_FIELD(obj, f32 *, 0xC4) += lbl_80572780;
+                M2C_FIELD(obj, f32 *, 0xC8) = lbl_80572784;
+                M2C_FIELD(obj, s32 *, 0xA4) |= 0x02000000;
+                M2C_FIELD(obj, s32 *, 0xB0) |= 0x40;
+                return;
+            }
+        }
+    }
+}
+
 s32 fn_8010D9A0(s32 arg0, s32 arg1) {
     switch (arg1) {
     case 0x1B5F:
@@ -8951,6 +8979,7 @@ s32 fn_8011488C(void *arg0, void *arg1) {
     return 4;
 }
 
+#pragma auto_inline off
 void fn_80114900(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4CC) = arg1;
 }
