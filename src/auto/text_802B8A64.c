@@ -412,11 +412,11 @@ s32 fn_802BCB70(void) {
 #pragma auto_inline off
 void fn_802BCB80(s32 arg0) {
     u64 __OSGetSystemTime(void);
-    u64 fn_80215B2C(u64, u64);
+    u64 __div2i(u64, u64);
     s64 start;
 
     start = __OSGetSystemTime();
-    while ((s64) fn_80215B2C((__OSGetSystemTime() - start) * 8, 0x1E6) < arg0) {
+    while ((s64) __div2i((__OSGetSystemTime() - start) * 8, 0x1E6) < arg0) {
     }
 }
 #pragma pop
@@ -862,26 +862,25 @@ void fn_802C2CF0(s32 arg0) {
     extern void *lbl_804A6CD0[];
     M2C_UNK fn_802D2C40(s32, s32);
     M2C_UNK fn_802C34A0(s32, s32, void (*)(s32, s32));
-    void *p;
-    s32 v;
     M2C_UNK level;
+    void *p1;
+    void *p2;
 
-    v = ChanGet8BC(lbl_804A6CD0[arg0]);
-    if (v == -1) {
+    p1 = lbl_804A6CD0[arg0];
+    if (ChanGet8BC(p1) == -1) {
         return;
     }
     fn_802D2C40(arg0, 0);
-    p = lbl_804A6CD0[arg0];
-    v = ChanGet8BC(p);
-    if (v == -1) {
+    p2 = lbl_804A6CD0[arg0];
+    if (ChanGet8BC(p2) == -1) {
         return;
     }
     level = OSDisableInterrupts();
-    if (M2C_FIELD(p, u8 *, 0x986) != 0) {
+    if (M2C_FIELD(p2, u8 *, 0x986) != 0) {
         OSRestoreInterrupts(level);
         return;
     }
-    M2C_FIELD(p, u8 *, 0x986) = 1;
+    M2C_FIELD(p2, u8 *, 0x986) = 1;
     OSRestoreInterrupts(level);
     fn_802C34A0(arg0, 0, fn_802C2CC0);
 }
@@ -2598,14 +2597,14 @@ void fn_80309D70(u32 arg0) {
 
 void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32)) {
     u64 OSGetTime();
-    u64 fn_80215B2C(u64, u64);
+    u64 __div2i(u64, u64);
     M2C_UNK fn_8030C570(void *);
     void fn_80309D70(u32);
     extern u8 __ErrorInfo[];
     extern void (*lbl_80570540[2])(s32, s32);
 
     M2C_FIELD(__ErrorInfo, s32 *, 8) = arg0;
-    M2C_FIELD(__ErrorInfo, u32 *, 0xC) = fn_80215B2C(OSGetTime(), *(u32 *) 0x800000F8 >> 2);
+    M2C_FIELD(__ErrorInfo, u32 *, 0xC) = __div2i(OSGetTime(), *(u32 *) 0x800000F8 >> 2);
     lbl_80570540[0] = arg1;
     fn_8030C570(fn_80309D70);
 }

@@ -3329,7 +3329,7 @@ s32 NWC24iPrepareShutdown(void) {
 #pragma dont_inline on
 s32 NWC24iSynchronizeRtcCounter(s32 arg0) {
     u32 SCCheckStatus(void);
-    s64 fn_80215B2C(s64, s64);
+    s64 __div2i(s64, s64);
     s32 fn_80356510(s32, s32);
     s32 fn_80358ED0(void);
     u64 OSGetTime(void);
@@ -3345,7 +3345,7 @@ s32 NWC24iSynchronizeRtcCounter(s32 arg0) {
         }
         if (status == 0) {
             bias = fn_80358ED0();
-            bias = fn_80215B2C(OSGetTime(), *(u32 *)0x800000F8 >> 2) - bias;
+            bias = __div2i(OSGetTime(), *(u32 *)0x800000F8 >> 2) - bias;
             err = 0;
             break;
         }
