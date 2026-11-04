@@ -339,6 +339,8 @@ s32 fn_8000C2C4(void) {
     return M2C_FIELD((void *) lbl_8056FC30, s32 *, 0x78) == 3;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_8000C308(void) {
     s32 fn_8000C10C(void);
     s32 fn_8000C190(void);
@@ -353,7 +355,7 @@ s32 fn_8000C308(void) {
     }
     return 0;
 }
-
+#pragma pop
 s32 fn_8000C358(void) {
     s32 fn_8000C10C(void);
     s32 fn_8000C190(void);
@@ -410,6 +412,20 @@ void fn_8000C47C(void) {
     M2C_UNK fn_800D8150();
     fn_800D8150();
 }
+
+#pragma push
+#pragma auto_inline off
+s32 fn_8000C480(void *arg0) {
+    u8 *p = (u8 *) arg0 + 0x10;
+    s32 sum = 0;
+    s32 i;
+
+    for (i = 0; i < 0x530F0; i++) {
+        sum += p[i];
+    }
+    return sum;
+}
+#pragma pop
 
 s32 fn_8000CB44(void *arg0) {
     s32 fn_8000C480();
