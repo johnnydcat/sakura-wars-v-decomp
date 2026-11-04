@@ -16145,9 +16145,9 @@ s32 fn_80145E14(void *arg0, s16 *arg1, s16 *arg2) {
 void fn_80145E5C(void *arg0) {
     s32 fn_80145F0C(void *, s32, s32, s32, s32);
     M2C_UNK fn_80146250(void *, void *);
-    void *next;
-    void *b;
     void *a;
+    void *b;
+    void *next;
     void *n;
 
     a = M2C_FIELD(arg0, void **, 0x14);
