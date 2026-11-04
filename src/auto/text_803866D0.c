@@ -5996,6 +5996,38 @@ s32 fn_803A9758(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma use_lmw_stmw reset
 
+#pragma push
+#pragma auto_inline off
+s32 fn_803A97E0(s32 arg0, void *arg1, s32 arg2, u8 *arg3, s32 arg4) {
+    return fn_803A9758((void *)arg0, arg2 + (fn_803A9750(M2C_FIELD(arg3, s32 *, 0x18), arg4) * 0x10), M2C_FIELD(arg3, s32 *, 0x20), (M2C_FIELD(arg1, u8 *, 7) >> 2) & 1) != 0;
+}
+
+#pragma use_lmw_stmw on
+s32 fn_803A9AE4(s32 arg0, s32 arg1, void *arg2, u8 *arg3) {
+    s32 fn_803A9860(s32, s32, s32, u8 *);
+    s32 i;
+    s32 result;
+    u8 *p;
+    s32 v;
+
+    p = M2C_FIELD(arg2, u8 **, 8);
+    M2C_FIELD(arg2, u8 *, 7) = 0;
+    result = M2C_FIELD(arg2, u8 *, 6);
+    for (i = 0; i < M2C_FIELD(arg2, u8 *, 6); i++, p += 8) {
+        v = M2C_FIELD(p, s32 *, 4);
+        if (v != 0) {
+            result = i;
+            if (fn_803A9860(arg0, arg1, v, arg3) == 0) {
+                return -1;
+            }
+            M2C_FIELD(arg2, u8 *, 7)++;
+        }
+    }
+    return result;
+}
+#pragma use_lmw_stmw reset
+#pragma pop
+
 s32 fn_803A9B84(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 fn_803A97E0(s32, void *, s32, u8 *, s32);
     s32 fn_803A9AE4(s32, s32, void *, u8 *);
