@@ -144,10 +144,11 @@ void fn_80388134(void *arg0, const void *arg1) {
 
 void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
     extern f32 lbl_805758D0;
+    f32 sq1 = farg1 * farg1;
     f32 one = lbl_805758D0;
 
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg1 * farg1;
     M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
+    M2C_FIELD(arg0, f32 *, 0x2C) = sq1;
     farg0 = one / farg0;
     M2C_FIELD(arg0, f32 *, 0x20) = farg0;
     farg1 = one / farg1;
@@ -2395,7 +2396,7 @@ void fn_803A0070(void) {
 s32 fn_803A0434(s32 arg0, s32 arg1) {
     M2C_UNK fn_80382C88();
     M2C_UNK fn_80382DC0(s32, s32);
-    M2C_UNK fn_8039E234();
+    void fn_8039E234(void);
     fn_80382C88();
     fn_80382DC0(arg0, arg1);
     fn_8039B1F8();
