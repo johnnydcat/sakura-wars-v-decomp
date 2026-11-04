@@ -1,5 +1,6 @@
 /* Functions from 0x80098F00 to 0x800A253C, found by decomp-toolkit. */
 #include "common.h"
+#pragma function_align 4
 typedef struct {
     u8 unk00[0x14];
     u8 unk14[0x288];
@@ -517,6 +518,36 @@ void *fn_8009BD7C(void *arg0, s32 arg1, s32 arg2) {
     }
     return NULL;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8009BDB0(void *arg0, s32 *arg1, s32 arg2) {
+    s32 fn_800A9B78(void *, s32);
+    s32 *p;
+    s32 i;
+    s32 size;
+    void *node;
+    void *str;
+    s32 len;
+
+    p = arg1;
+    size = (arg2 * 0x10) + 0x20;
+    for (i = 0; i < arg2; i++) {
+        size += fn_800A9B78(arg0, *p);
+        p++;
+    }
+    for (node = M2C_FIELD(arg0, void **, 0xC); node != NULL; node = M2C_FIELD(node, void **, 0x14)) {
+        str = M2C_FIELD(node, void **, 8);
+        size += 0x10;
+        if (str != NULL) {
+            len = M2C_FIELD(str, s32 *, 4);
+        } else {
+            len = 0;
+        }
+        size += len + 1;
+    }
+    return (size + 0xF) & ~0xF;
+}
+#pragma use_lmw_stmw reset
 
 void fn_8009C740(void *arg0, void *arg1) {
     M2C_UNK fn_800A5464(void *, s32);
