@@ -2135,6 +2135,32 @@ void fn_8036FED0(s32 arg0) {
     fn_80397FE8(arg0 + 0x3C);
 }
 
+void fn_803700CC(void *arg0, void *arg1, s32 arg2, f32 farg0) {
+    s32 fn_8036FDE4(void *);
+    M2C_UNK fn_803968D4(void *, void *, s32, void *, s32, f32, f32);
+    M2C_UNK fn_80396A94(void *, void *, s32, f32);
+    typedef struct {
+        u8 pad[0x3C];
+        u8 unk3C[0x20];
+        u8 unk5C[0x10];
+        f32 unk6C;
+        s32 unk70;
+        s32 unk74;
+        void *unk78;
+    } S;
+    S *obj = arg0;
+
+    if (obj->unk78 != NULL && obj->unk74 != 0) {
+        obj->unk74 = 0;
+        fn_8036FDE4(obj);
+    }
+    if (obj->unk78 == NULL) {
+        fn_803968D4(arg1, obj->unk3C, obj->unk70, obj->unk5C, arg2, obj->unk6C, farg0);
+    } else {
+        fn_80396A94(arg1, obj->unk3C, arg2, farg0);
+    }
+}
+
 PoolNode *fn_80370348(u32 arg0) {
     extern PoolNode *lbl_80570A08;
     extern PoolNode *lbl_80570A0C;
@@ -2458,10 +2484,10 @@ void fn_80371EB4(void) {
     fn_803A1194();
 }
 
-void fn_80371F58(M2C_UNK arg0, void *arg1) {
-    M2C_UNK fn_80371EB8(f32, f32, f32);
+void fn_80371F58(void *arg0, void *arg1) {
+    void fn_80371EB8(void *, f32, f32, f32);
 
-    fn_80371EB8(M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8));
+    fn_80371EB8(arg0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8));
 }
 
 s32 fn_80372128(void *arg0) {
