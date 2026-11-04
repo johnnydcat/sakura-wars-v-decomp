@@ -11,7 +11,7 @@ struct ObjBase {
     u8 pad[0x10];
 };
 struct Obj : ObjBase {
-    virtual void slot0();
+    virtual void slot0(s32);
     virtual void slot1();
     virtual void slot2();
     virtual void slot3();
