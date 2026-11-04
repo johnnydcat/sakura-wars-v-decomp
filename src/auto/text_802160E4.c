@@ -1612,8 +1612,9 @@ s32 fn_8023C4C4(void *arg0, u8 *arg1) {
     }
     fn_8023CD28(M2C_FIELD(arg0, s32 *, 0x350), (u8 *) arg0 + 0x388, (u8 *) arg0 + 0x3C4, (u8 *) arg0 + 0x5C4,
                 M2C_FIELD(arg0, s32 *, 0x34C) >> 2, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 0x344));
-    for (i = 0, offset = 0; i < 3; i++, offset += 0x80, arg1 += 0x40) {
+    for (i = 0, offset = 0; i < 3; i++, offset += 0x80) {
         fn_8023A148(M2C_FIELD(arg0, s32 *, 0x354), M2C_FIELD(arg0, s32 *, 0) + offset, 0, arg1);
+        arg1 += 0x40;
     }
     M2C_FIELD(arg0, s32 *, 0x34C) += 1;
     return 0x60;
