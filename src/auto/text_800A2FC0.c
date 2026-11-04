@@ -25,15 +25,6 @@ extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK fn_800121FC(void *);
 extern "C" M2C_UNK fn_802A6B00(void *);
-struct Member3C {
-    u8 pad[4];
-    void clear() { fn_800121FC(this); }
-    ~Member3C() { fn_802A6B00(this); }
-};
-struct Owner3C {
-    u8 pad[0x3C];
-    Member3C member;
-};
 struct VMotion {
     u8 pad[4];
     virtual void v00();
