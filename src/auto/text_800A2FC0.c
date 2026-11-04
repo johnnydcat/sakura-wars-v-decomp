@@ -3,10 +3,6 @@
 
 extern M2C_UNK lbl_8043B210[24];
 
-static inline f32 lbl_8043B210_scaled(void) {
-    return (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
-}
-
 #pragma cplusplus on
 struct VTask {
     u8 pad[0x10];
@@ -4226,8 +4222,8 @@ s32 *fn_800BE548(s32 *arg0, s32 arg1) {
 }
 
 s32 *fn_800BE5A4(s32 *arg0) {
-    u32 x;
     u32 y;
+    u32 x;
     s32 *cur;
 
     if (arg0 == NULL) {
@@ -4235,7 +4231,7 @@ s32 *fn_800BE5A4(s32 *arg0) {
     }
     x = arg0[2];
     y = arg0[1];
-    cur = (s32 *) ((u32) (((y << 24) | ((y << 8) & 0xFF0000) | ((y >> 8) & 0xFF00) | (y >> 24)) + (((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) + (u8 *) arg0) + 0xF) & ~0xF);
+    cur = (s32 *) ((u32) (((y << 24) | ((y << 8) & 0xFF0000) | ((y >> 8) & 0xFF00) | (y >> 24)) + (u8 *) (((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) + (u32) arg0) + 0xF) & ~0xF);
     while (*cur != 0x454F4643) {
         if (cur[0] == 0 && (x = cur[1], ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) == 0) && (x = cur[2], ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) == 0)) {
             cur += 4;
@@ -6057,15 +6053,18 @@ void fn_800D4190(void) {
 }
 
 void fn_800D4194(void *arg0, void *arg1) {
+    typedef struct Scale {
+        u32 count;
+        u8 pad[0x40];
+        f32 scale;
+    } Scale;
     M2C_UNK fn_800D1D80(void *, f32);
     M2C_UNK fn_800D7EF0(void *, void *, f32);
     M2C_UNK fn_800D7F0C(void *);
-    extern M2C_UNK lbl_8043B210[24];
-    void *tbl = lbl_8043B210;
 
-    fn_800D7EF0(arg0, arg1, (f32) (u32) lbl_8043B210[0] * M2C_FIELD(tbl, f32 *, 0x44));
+    fn_800D7EF0(arg0, arg1, ((Scale *) lbl_8043B210)->count * ((Scale *) lbl_8043B210)->scale);
     fn_800D7F0C(arg0);
-    fn_800D1D80(arg0, (f32) (u32) lbl_8043B210[0] * M2C_FIELD(tbl, f32 *, 0x44));
+    fn_800D1D80(arg0, ((Scale *) lbl_8043B210)->count * ((Scale *) lbl_8043B210)->scale);
 }
 
 void fn_800D4C6C(void *arg0) {
