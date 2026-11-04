@@ -1126,15 +1126,17 @@ f32 fn_8039227C(f32 farg0) {
 }
 
 void fn_80392618(void *arg0, const void *arg1) {
-    f32 a;
-    f32 b;
-    f32 c;
     f32 d;
+    f32 c;
+    f32 b;
+    f32 a;
 
-    if (arg0 != NULL) {
-        if (arg1 == NULL) {
-            return;
-        }
+    if (arg0 == NULL) {
+        return;
+    }
+    if (arg1 == NULL) {
+        return;
+    } else {
         a = M2C_FIELD(arg1, f32 *, 0);
         b = M2C_FIELD(arg1, f32 *, 4);
         c = M2C_FIELD(arg1, f32 *, 8);
@@ -5494,6 +5496,21 @@ s64 fn_803AD394(u8 **arg0) {
     b = *p;
     fn_803ADC1C(arg0, &ret, b & 3, fn_803ADFFC(arg0, p + 1, ((b >> 2) & 3) + 1));
     return ret.v;
+}
+
+s32 fn_803ADDD4(u8 **arg0, s32 *out, u8 *p) {
+    u8 *fn_803ADFFC(u8 **, u8 *, u8);
+    u8 header = *p;
+
+    if ((header & 0xC0) != 0xC0) {
+        return 0;
+    }
+    if (header & 1) {
+        *out = 0;
+    } else {
+        *out = p - fn_803ADFFC(arg0, p + 1, ((header >> 2) & 3) + 1);
+    }
+    return 1;
 }
 
 s32 fn_803ADE54(u8 **arg0, s32 *out, u8 *p) {
