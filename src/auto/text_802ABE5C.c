@@ -210,6 +210,10 @@ void fn_802AC070(void *arg0, void *arg1, s32 arg2) {
     OSRestoreInterrupts(level);
 }
 
+s32 fn_802AC360(void *arg0) {
+    return 0;
+}
+
 void fn_802AC4E0(void *arg0) {
     typedef struct {
         u8 pad0[0x28];
