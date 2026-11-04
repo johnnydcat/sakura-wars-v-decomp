@@ -78,3 +78,15 @@ void *fn_8007E4F0(void *arg0, M2C_UNK arg1) {
 void fn_8007E5E0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
+
+s32 fn_8007E744(void *arg0, void *arg1) {
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 0x94); p != NULL; p = M2C_FIELD(p, void **, 0x54C)) {
+        if (p == arg1) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
