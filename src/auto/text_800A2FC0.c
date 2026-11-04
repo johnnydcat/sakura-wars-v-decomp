@@ -172,6 +172,20 @@ void fn_800A3B60(void *arg0) {
     fn_8009A498(M2C_FIELD(arg0, s32 *, 0x48));
 }
 
+s32 fn_800A3F6C(void *arg0, void *arg1) {
+    s32 fn_800A3F18(void *, void *);
+    void *var_r31;
+
+    var_r31 = M2C_FIELD(arg0, void **, 0x38);
+    while (var_r31 != NULL) {
+        if (M2C_FIELD(var_r31, void **, 0x40) == arg1 && fn_800A3F18(arg0, var_r31) == 0) {
+            return 0;
+        }
+        var_r31 = M2C_FIELD(var_r31, void **, 0x44);
+    }
+    return 1;
+}
+
 #pragma use_lmw_stmw on
 void fn_800A3FE8(void) {
     s32 fn_800A6B18(void);
