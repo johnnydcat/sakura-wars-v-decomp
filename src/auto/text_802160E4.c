@@ -647,6 +647,24 @@ u16 *fn_8022073C(u16 *dst, const u16 *src) {
     return dst;
 }
 
+u16 *fn_80220758(u16 *dst, const u16 *src, u32 n) {
+    const u16 *p;
+    u16 *q;
+
+    p = src - 1;
+    q = dst - 1;
+    n++;
+    while (--n) {
+        if (!(*++q = *++p)) {
+            while (--n) {
+                *++q = 0;
+            }
+            break;
+        }
+    }
+    return dst;
+}
+
 s32 fn_80220874(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 OSGetConsoleType();
     M2C_UNK fn_80227FF0(s32, s32, s32 *, s32);
