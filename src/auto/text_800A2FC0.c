@@ -9123,6 +9123,24 @@ void fn_800E7464(void) {
 
 }
 
+void fn_800E7468(void *arg0) {
+    M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
+    M2C_UNK fn_800AEDE4(void *, s32);
+    M2C_UNK fn_800BA014(void *);
+    M2C_UNK fn_80362980(void *);
+    M2C_UNK fn_8039E28C();
+    extern void *lbl_805709A0;
+    u8 sp8[0x20];
+
+    fn_800AED0C(sp8, 3, 0x64, 1, 1);
+    fn_80362980(lbl_805709A0);
+    fn_8039E28C();
+    if (M2C_FIELD(arg0, u32 *, 0x4) & 0x4000) {
+        fn_800BA014((u8 *) arg0 + 0x1B8);
+    }
+    fn_800AEDE4(sp8, -1);
+}
+
 void fn_800E75C4(void *arg0) {
     M2C_UNK fn_800E74D4();
     M2C_FIELD(arg0, s32 *, 0x26C) = (s32) (4 - M2C_FIELD(arg0, s32 *, 0x26C));
