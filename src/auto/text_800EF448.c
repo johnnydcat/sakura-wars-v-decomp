@@ -7979,8 +7979,6 @@ void fn_8011F404(void *arg0) {
     }
 }
 
-#pragma cplusplus reset
-
 #pragma dont_inline on
 s32 fn_8011F4E4(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
