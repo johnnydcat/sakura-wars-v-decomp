@@ -10289,6 +10289,26 @@ char *fn_801CD1D4(s32 arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
+char *fn_801CD270(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8021AD08(char *, s32, const char *, ...);
+    extern const char lbl_803C4B0C[];
+    extern char lbl_8044B638[256];
+    extern char lbl_8044B738[256];
+
+    switch (arg2) {
+    case 0:
+        fn_8021AD08(lbl_8044B638, 0xFF, lbl_803C4B0C + 0x59, arg0, arg1);
+        return lbl_8044B638;
+    case 1:
+        fn_8021AD08(lbl_8044B738, 0xFF, lbl_803C4B0C + 0x72, arg0, arg1);
+        return lbl_8044B738;
+    case 2:
+        fn_8021AD08(lbl_8044B738, 0xFF, lbl_803C4B0C + 0x8B, arg0, arg1);
+        return lbl_8044B738;
+    }
+    return NULL;
+}
+
 char *fn_801CD488(s32 arg0) {
     M2C_UNK fn_8021AD08(char *, s32, const char *, ...);
     extern const char lbl_803C4B0C[];
