@@ -1722,9 +1722,9 @@ void *fn_80010930(void *arg0, s32 arg1) {
 
     fn_800177E8(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803DFC40;
-    M2C_FIELD(arg0, s32 *, 0) = 0x54533147;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x54533147;
     M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
     M2C_FIELD(arg0, u32 *, 4) &= ~0x20000000;
     return arg0;
