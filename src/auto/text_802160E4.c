@@ -3212,6 +3212,7 @@ s32 fn_80272E7C(void) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_80272E84(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 fn_80272D98();
