@@ -356,6 +356,21 @@ void iosAllocAligned(void) {
     fn_8033D070();
 }
 
+void IPCiProfInit(void) {
+    extern s32 IpcFdArray_804E8100[];
+    extern s32 IpcNumPendingReqs_80570648;
+    extern s32 IpcNumUnIssuedReqs_8057064C;
+    extern u32 IpcReqPtrArray_804E8180[];
+    s32 i;
+
+    IpcNumPendingReqs_80570648 = 0;
+    IpcNumUnIssuedReqs_8057064C = 0;
+    for (i = 0; i < 32; i++) {
+        IpcReqPtrArray_804E8180[i] = 0;
+        IpcFdArray_804E8100[i] = -1;
+    }
+}
+
 void IPCiProfQueueReq(u32 arg0, s32 arg1) {
     extern s32 IpcFdArray_804E8100[];
     extern s32 IpcNumPendingReqs_80570648;
@@ -3224,6 +3239,18 @@ void fn_80364C90(void *arg0, s32 arg1) {
 
     if (M2C_FIELD(arg0, s32 *, 0xDA0) != 0) {
         ok = fn_8036734C(arg0, arg1, 0) != 0;
+    }
+}
+
+M2C_UNK fn_80364CC4(void *arg0) {
+    void fn_80374204(s32, s32, s32);
+    void *temp;
+
+    if (M2C_FIELD(arg0, s32 *, 0xD94) != 0) {
+        temp = M2C_FIELD(arg0, void **, 0xE44);
+        if (temp != NULL) {
+            fn_80374204(M2C_FIELD(temp, s32 *, 0x3C), M2C_FIELD(arg0, s32 *, 0xE3C), M2C_FIELD(arg0, s32 *, 0xE48));
+        }
     }
 }
 
