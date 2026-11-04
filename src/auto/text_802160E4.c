@@ -1560,7 +1560,6 @@ s32 fn_80227004(void) {
 
 s32 fn_8022700C(void) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
     extern s32 lbl_805700D0;
     extern s32 lbl_805700D4;
     s32 buf[0x10];
@@ -1574,7 +1573,7 @@ s32 fn_8022700C(void) {
     *(u8 *) &buf[2] = 0;
     buf[3] = id;
     lbl_805700D0 = id; lbl_805700D0 += 1;
-    fn_80225864(buf, 0x40, 0, id);
+    ((s32 (*)(void *, s32)) fn_80225864)(buf, 0x40);
     return 0;
 }
 
