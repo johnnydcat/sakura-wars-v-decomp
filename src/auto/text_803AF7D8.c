@@ -127,9 +127,9 @@ void fn_803B0D7C(void *arg0) {
     fn_803B1B38((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x160) - 0x18);
 }
 
-void fn_803B0DF4(s32 arg0) {
-    M2C_UNK fn_803B0CB4(s32);
-    fn_803B0CB4(arg0 - 0x50);
+void fn_803B0DF4(void *arg0, s32 arg1) {
+    void *fn_803B0CB4(void *, s32);
+    fn_803B0CB4((char *) arg0 - 0x50, arg1);
 }
 
 void fn_803B0DFC(s32 arg0) {
