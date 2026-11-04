@@ -815,8 +815,6 @@ typedef struct {
     s32 j;
 } S8044E4F0;
 
-S8044E4F0 lbl_8044E4F0;
-
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
@@ -844,21 +842,22 @@ void fn_80229948(void) {
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_8022B988();
-    s32 *p = (s32 *) &lbl_8044E4F0;
+    extern S8044E4F0 lbl_8044E4F0;
+    S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
-    *p = *p - 1;
-    if (*p == 0) {
+    p->count = p->count - 1;
+    if (p->count == 0) {
         fn_8022B988();
-        M2C_FIELD(p, s32 *, 0x87C) = 1;
-        M2C_FIELD(p, s32 *, 0x878) = -1;
-        M2C_FIELD(p, s32 *, 0x874) = 0;
-        M2C_FIELD(p, s32 *, 0x870) = 0;
-        M2C_FIELD(p, s32 *, 0x86C) = 0;
-        M2C_FIELD(p, s32 *, 0x868) = 0;
-        memset((u8 *) p + 0x848, 0, 0x20);
-        memset((u8 *) p + 0x748, 0xFF, 0x100);
-        memset((u8 *) p + 0x348, 0, 0x400);
-        memset((u8 *) p + 8, 0, 0x340);
+        p->j = 1;
+        p->i = -1;
+        p->h = 0;
+        p->g = 0;
+        p->f = 0;
+        p->e = 0;
+        memset(p->d, 0, 0x20);
+        memset(p->c, 0xFF, 0x100);
+        memset(p->b, 0, 0x400);
+        memset(p->a, 0, 0x340);
     }
 }
 #pragma pop
@@ -3235,8 +3234,9 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
+    M2C_FIELD(p, s32 *, 0x3C) = 0;
     M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x34F0) = M2C_FIELD(p, s32 *, 0x3C) = 0;
+    M2C_FIELD(p, s32 *, 0x34F0) = 0;
 }
 
 extern u8 lbl_8046E740[];
@@ -3323,6 +3323,18 @@ s32 fn_80253370(void *arg0) {
         var_r3 = 2;
     }
     return var_r3;
+}
+
+#pragma sdata2_threshold 0
+void fn_802536D4(void *arg0, f32 arg1) {
+    s32 var_r31;
+
+    var_r31 = (f32) (M2C_FIELD(arg0, s32 *, 0xC) / 8 / 2048 * 2048) * arg1;
+    if (var_r31 > M2C_FIELD(arg0, s32 *, 0x50C)) {
+        var_r31 = M2C_FIELD(arg0, s32 *, 0x50C);
+    }
+    fn_8024E82C(M2C_FIELD(arg0, s32 *, 0x5C), var_r31);
+    fn_8024DEF4(arg0, var_r31);
 }
 
 void fn_80253774(s32 arg0) {
@@ -3607,6 +3619,15 @@ s32 fn_8025A390(void *arg0) {
     }
     lbl_80472384[0] = arg0;
     return 0;
+}
+
+void fn_8025A3C4(void *arg0) {
+    typedef struct {
+        s32 a[4];
+    } S;
+    extern const S lbl_803D1540;
+
+    *(S *)arg0 = lbl_803D1540;
 }
 
 s32 fn_8025B0B8(void) {
