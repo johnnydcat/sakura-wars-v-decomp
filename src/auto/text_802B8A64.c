@@ -2761,7 +2761,7 @@ void fn_803162F0(u32 arg0, u32 arg1) {
     gx->bpSentNot = 0;
 }
 
-M2C_UNK fn_80316340(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void fn_80316340(u32 arg0, u32 arg1, u32 arg2) {
     extern void *__GXData;
     struct {
         u8 pad0[2];
