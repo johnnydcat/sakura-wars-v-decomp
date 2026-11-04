@@ -366,6 +366,7 @@ void fn_80165234(void *arg0, void *arg1) {
     }
 }
 
+#pragma use_lmw_stmw on
 void fn_801652EC(void *arg0, void *arg1, s32 arg2) {
     extern char lbl_803C0888[];
     void *p;
@@ -1278,6 +1279,22 @@ void fn_80174C20(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x74) = (s32) M2C_FIELD(arg0, s32 *, 0x120);
     M2C_FIELD(arg0, s32 *, 0x78) = (s32) M2C_FIELD(arg0, s32 *, 0x124);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80174C58(void *arg0) {
+    extern void *lbl_8056FFBC;
+    extern void *lbl_8056FF88;
+    VChild *child;
+
+    M2C_FIELD(arg0, s32 *, 4) |= 0x80;
+    child = M2C_FIELD(lbl_8056FFBC, VChild **, 0x68);
+    if (child->slot25() == 0) {
+        fn_8019C7D0(lbl_8056FF88, M2C_FIELD(child, s32 *, 0x454), 0);
+    }
+    fn_8016FB80(1);
+    M2C_FIELD(arg0, s32 *, 0x70) = M2C_FIELD(child, s32 *, 0xF0);
+}
+#pragma cplusplus reset
 
 void fn_80174CD8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFF7F);
