@@ -12621,6 +12621,24 @@ void *fn_8013DED0(void *arg0) {
     return arg0;
 }
 
+s32 fn_8013DF20(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_8013DFB4();
+    void *temp_r3;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return 0;
+    }
+    if (arg1 == 0x15) {
+        temp_r3 = fn_8001787C(0x74);
+        if (temp_r3 != NULL) {
+            temp_r3 = fn_8013DFB4(temp_r3, arg0, arg1, arg2, arg3);
+        }
+        return (s32) temp_r3;
+    }
+    return 0;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8013E01C(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
