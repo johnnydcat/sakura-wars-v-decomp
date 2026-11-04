@@ -1269,6 +1269,23 @@ s32 fn_8036C228(s32 arg0) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_8036C2AC(void) {
+    extern void *lbl_805709F0;
+    s32 var_r31;
+
+    var_r31 = 0;
+    if (lbl_805709F0 != NULL) {
+        delete (DelObj10 *)lbl_805709F0;
+        lbl_805709F0 = NULL;
+        var_r31 = 1;
+    } else {
+        fn_8036A57C(3, 0x13);
+    }
+    return var_r31;
+}
+#pragma cplusplus reset
+
 s32 fn_8036C318(void) {
     extern void *lbl_805709F0;
     s32 fn_8036C51C();
