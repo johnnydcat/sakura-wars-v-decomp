@@ -3251,6 +3251,18 @@ void fn_802371E8(void) {
 
 }
 
+void fn_80237848(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10) {
+    void fn_80237328(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+    void fn_80237604(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+    extern s32 lbl_80461238[];
+
+    if (lbl_80461238[0] == 0) {
+        fn_80237604(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+    } else {
+        fn_80237328(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+    }
+}
+
 s32 fn_802379C8(u8 *arg0, s32 arg1, s16 *arg2) {
     s32 i;
     s32 best;
