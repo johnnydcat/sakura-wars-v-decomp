@@ -169,8 +169,8 @@ struct PmfObj_8006063C;
 typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
 extern "C" const PmfFn_8006063C lbl_803B7BB8[];
 extern "C" { static inline void DeleteObj10(void *p) { delete (DelObj10 *) p; } }
-extern "C" { static inline void DestroyObj(void *p) { ((Obj *) p)->destroy(); } }
-extern "C" { static inline void CallVTask13(void *p) { ((VTask *) p)->v13(); } }
+extern "C" { static inline void CallObjV01(void *p) { ((Obj *) p)->v01(); } }
+extern "C" { static inline void CallVTask11(void *p) { ((VTask *) p)->v11(); } }
 #pragma cplusplus reset
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
@@ -3196,20 +3196,18 @@ M2C_UNK fn_80013708(s32 arg0, s32 arg1) {
 }
 
 M2C_UNK fn_800137A0(s32 arg0) {
-    typedef void (*Fn)(void *);
     M2C_UNK fn_800194F4();
     void **slot;
     void *p;
 
     slot = M2C_FIELD(arg0, void ***, 0x6C);
     if (slot != NULL) {
-        p = *slot;
-        M2C_FIELD(M2C_FIELD(p, void **, 0x10), Fn *, 0xC)(p);
+        DestroyObj(*slot);
         M2C_FIELD(arg0, void **, 0x6C) = NULL;
     }
     p = M2C_FIELD(arg0, void **, 0xB0);
     if (p != NULL) {
-        M2C_FIELD(M2C_FIELD(p, void **, 0x10), Fn *, 0x34)(p);
+        CallVTask13(p);
         M2C_FIELD(arg0, void **, 0xB0) = NULL;
     }
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
