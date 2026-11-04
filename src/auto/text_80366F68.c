@@ -2649,6 +2649,20 @@ s32 fn_80379958(void *arg0) {
     return (temp_r3 >> 7U) & 1;
 }
 
+#pragma dont_inline on
+s32 fn_803799B4(void *arg0) {
+    s32 fn_80379958(void *);
+    s32 var_r31;
+    u32 var_r30;
+
+    var_r31 = 0;
+    for (var_r30 = 0; var_r30 < 32; var_r30++) {
+        var_r31 |= fn_80379958(arg0) << var_r30;
+    }
+    return var_r31;
+}
+#pragma dont_inline reset
+
 s32 fn_80379A14(s32 *arg0, s32 *arg1) {
     u8 *data = (u8 *)arg1[0];
     *arg0 = data[arg1[1]];
