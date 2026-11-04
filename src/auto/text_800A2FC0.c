@@ -8541,6 +8541,7 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     return mask & (value >> shift);
 }
 
+#pragma use_lmw_stmw on
 s32 fn_800ED5C4(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4, u32 arg5) {
     M2C_UNK fn_800ED274(s32, s32, void *, u32);
     M2C_UNK fn_800ED424(const void *, s32, s32, s32, void *);
