@@ -102,7 +102,6 @@ void fn_8006FDD8(s32 *arg0) {
     *arg0 = ret;
 }
 
-#pragma cplusplus reset
 void fn_8006FF48(void *arg0) {
     M2C_UNK fn_8009429C(void *, s32 *);
     s32 sp8;
