@@ -12953,6 +12953,12 @@ void fn_8013F75C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void fn_8013FC78(void) {
+    M2C_UNK fn_801A5778();
+
+    fn_801A5778();
+}
+
 s32 fn_8013FFB8(void) {
     return 0;
 }
