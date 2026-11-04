@@ -183,6 +183,14 @@ typedef struct IdTable_803631E4 {
     IdEntry_803631E4 entries[8];
 } IdTable_803631E4;
 
+static inline BOOL IsSjisLeadByte(u8 c) {
+    return (c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFC);
+}
+
+static inline BOOL IsSjisTrailByte(u8 c) {
+    return c >= 0x40 && c <= 0xFC && c != 0x7F;
+}
+
 typedef struct OSMutexThread {
     u8 pad00[0x2D0];
     s32 priority;
