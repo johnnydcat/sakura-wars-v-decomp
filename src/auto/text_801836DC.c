@@ -3935,9 +3935,9 @@ M2C_UNK fn_801ADFB4(void *arg0, s32 arg1) {
 }
 #pragma dont_inline off
 
-void fn_801AE02C(s32 arg0) {
-    M2C_UNK fn_801ADFB4();
-    fn_801ADFB4(arg0 - 0x34);
+void fn_801AE02C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801ADFB4(void *, s32);
+    fn_801ADFB4((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_801AE034(s32 arg0) {
