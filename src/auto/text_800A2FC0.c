@@ -940,6 +940,21 @@ void fn_800A8704(s32 arg0) {
     }
 }
 
+void *fn_800A8744(void *arg0) {
+    extern u8 lbl_803EC0C0[];
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC0C0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x53434347;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    return arg0;
+}
+
 void *fn_800A8784(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void fn_800A8954(void *);
