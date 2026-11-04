@@ -7,6 +7,11 @@ s32 fn_8039AE3C(f32 farg0);
 f32 fn_8039AE58(s32 arg0);
 f32 fn_8039AE80(u32 arg0);
 
+typedef struct EntryList {
+    u32 count;
+    u8 *entries;
+} EntryList;
+
 static inline void Quat_Set(f32 *q, f32 x, f32 y, f32 z, f32 w) {
     q[0] = x;
     q[1] = y;
@@ -1097,6 +1102,7 @@ M2C_UNK fn_8038E6EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u16 *src;
     u16 *dst;
     u32 n;
+    u32 i;
 
     fn_8038E594(arg0, arg1, arg3, arg4);
     if (arg2 > arg4) {
@@ -1104,9 +1110,9 @@ M2C_UNK fn_8038E6EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         dst = (u16 *) arg0 + arg4;
         n = arg2 - arg4;
         if (arg4 < arg2) {
-            do {
+            for (i = 0; i < n; i++) {
                 *dst++ = *src++;
-            } while (--n != 0);
+            }
         }
     }
 }
