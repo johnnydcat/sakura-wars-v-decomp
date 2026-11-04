@@ -28,6 +28,33 @@ static inline s32 IsValidBankHeader(BankHeader *header) {
     return header->version <= 0x102;
 }
 
+static inline void SetField96(void *arg0, s16 arg1) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level = OSDisableInterrupts();
+    void *obj = M2C_FIELD(arg0, void **, 0);
+
+    if (obj == NULL) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    M2C_FIELD(obj, s16 *, 0x96) = arg1;
+    obj = M2C_FIELD(arg0, void **, 0);
+    if (!(M2C_FIELD(obj, u32 *, 0x1C) & 0x400)) {
+        M2C_FIELD(obj, u32 *, 0x1C) |= 0x800;
+    }
+    OSRestoreInterrupts(level);
+}
+
+static inline s32 InRangeU32(u32 lo, u32 x, u32 hi) {
+    s32 result = 0;
+
+    if (lo <= x && x <= hi) {
+        result = 1;
+    }
+    return result;
+}
+
 #pragma cplusplus on
 struct VObj {
     virtual void slot0();
