@@ -1009,7 +1009,7 @@ void fn_8029C780(GroupList *arg0) {
     if (arg0->handle != 0) {
         if (arg0->count != 0) {
             while (arg0->count != 0) {
-                group = groupListFront(arg0);
+                group = arg0->head[arg0->count - arg0->count].next;
                 if (group != NULL) {
                     node = &group->head;
                     while (node != group->head.prev) {
@@ -1646,9 +1646,9 @@ void fn_8029F130(void) {
     void fn_8035C650(s32, void *, s32);
     void fn_8035C720(s32);
     u8 buf[0x58];
-    s32 i;
-    u8 *timers;
     AlarmOwner *entry;
+    u8 *timers;
+    s32 i;
 
     timers = fn_8029EFE0();
     if (fn_8035C620() >= 0x28) {
