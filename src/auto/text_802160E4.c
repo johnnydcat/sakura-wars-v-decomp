@@ -1558,6 +1558,41 @@ void fn_802247DC(void) {
     fn_80224590();
 }
 
+s32 fn_802247E0(s8 *arg0, s8 *arg1) {
+    extern u8 lbl_8040B970[72];
+    u8 *table;
+    s32 var_r5;
+    s32 a;
+    s32 b;
+
+    table = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
+    do {
+        a = *arg0++;
+        var_r5 = 1;
+        if ((u32) a <= 0xFF) {
+            var_r5 = 0;
+        }
+        if (var_r5 == 0) {
+            a = (s8) M2C_FIELD(table, u8 **, 0x10)[a];
+        }
+        b = *arg1++;
+        var_r5 = 1;
+        if ((u32) b <= 0xFF) {
+            var_r5 = 0;
+        }
+        if (var_r5 == 0) {
+            b = (s8) M2C_FIELD(table, u8 **, 0x10)[b];
+        }
+        if (a < b) {
+            return -1;
+        }
+        if (a > b) {
+            return 1;
+        }
+    } while (a != 0);
+    return 0;
+}
+
 void fn_80224880(void) {
     __isync();
 }
@@ -8761,16 +8796,21 @@ void fn_8027D944(void *arg0) {
 }
 
 s32 fn_8027DC7C(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
-    s32 count = M2C_FIELD(arg0, s32 *, 8);
-    u32 end = arg2 + arg3;
-    s32 cap = M2C_FIELD(arg0, s32 *, 4);
-    s32 i = 0;
-    s32 idx = M2C_FIELD(arg0, s32 *, 0x10);
+    s32 idx;
+    s32 i;
+    s32 cap;
+    u32 end;
+    s32 count;
     u8 *entry;
     u32 start;
     u32 stop;
     s32 next;
 
+    count = M2C_FIELD(arg0, s32 *, 8);
+    end = arg2 + arg3;
+    cap = M2C_FIELD(arg0, s32 *, 4);
+    i = 0;
+    idx = M2C_FIELD(arg0, s32 *, 0x10);
     for (; i < count; i++) {
         entry = M2C_FIELD(arg0, u8 **, 0) + idx * 0x10;
         start = M2C_FIELD(entry, u32 *, 8);
