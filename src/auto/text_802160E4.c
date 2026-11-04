@@ -1667,11 +1667,13 @@ s32 fn_8023FB1C(void *arg0) {
     extern s32 lbl_804552C0[8];
     extern u8 lbl_803CD380[];
     void (*cb)(s32, u8 *, s32);
+    u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
+        base = lbl_803CD380;
+        msg = base + 0x118;
         cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
-        msg = lbl_803CD380 + 0x118;
         if (cb != NULL) {
             cb(lbl_804552C0[0], msg, 0);
         }
@@ -3215,6 +3217,10 @@ s32 fn_80272E30(void) {
 
 s32 fn_80272E38(void) {
     return 0;
+}
+
+void fn_80272E40(s32 arg0, s32 arg1) {
+    fn_80270348(arg0, M2C_FIELD(arg0, s32 *, 0x1FEC), arg1);
 }
 
 void fn_80272E64(s32 arg0) {
