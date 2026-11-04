@@ -144,8 +144,13 @@ struct Slot3Obj : ObjBase {
     virtual void slot2();
     virtual void slot3();
 };
+struct Slot1Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1(s32);
+};
 extern "C" void fn_80362FC4(void *, void *);
 extern "C" void fn_80372F2C(void *);
+extern "C" s32 fn_80360074(void *);
 #pragma cplusplus reset
 
 typedef struct Obj80362 {
@@ -542,23 +547,25 @@ void fn_8033AAA0(u8 *arg0) {
     void fn_803394E0(s32);
     void fn_803387F0(void *);
     extern s32 lbl_804E7AEC[8];
+    u8 *entry;
     u8 *temp_r30;
     s32 temp_r29;
     u8 *orig;
     u8 *p;
 
-    temp_r30 = M2C_FIELD(arg0, u8 **, 0x14);
-    temp_r29 = fn_803394C0(M2C_FIELD(arg0, s32 *, 0x18));
+    entry = arg0;
+    temp_r30 = M2C_FIELD(entry, u8 **, 0x14);
+    temp_r29 = fn_803394C0(M2C_FIELD(entry, s32 *, 0x18));
     fn_803394E0(temp_r29);
-    orig = arg0;
-    arg0 = (u8 *)lbl_804E7AEC[0] + temp_r29 * 0x4C;
+    orig = entry;
+    entry = (u8 *)lbl_804E7AEC[0] + temp_r29 * 0x4C;
     fn_803387F0(orig);
-    p = temp_r30 + (arg0[0xC] << 9);
-    p += arg0[0xD] << 2;
-    if (M2C_FIELD(p, u8 **, 0x408) == arg0) {
+    p = temp_r30 + (entry[0xC] << 9);
+    p += entry[0xD] << 2;
+    if (M2C_FIELD(p, u8 **, 0x408) == entry) {
         M2C_FIELD(p, u8 **, 0x408) = NULL;
     }
-    M2C_FIELD(arg0, s32 *, 0x8) = 0;
+    M2C_FIELD(entry, s32 *, 0x8) = 0;
     M2C_FIELD(temp_r30, s32 *, 0x404) = M2C_FIELD(temp_r30, s32 *, 0x404) - 1;
 }
 
