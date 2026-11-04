@@ -38,15 +38,11 @@ void fn_80098F10(void *arg0, s32 arg1, s32 arg2) {
 
 u32 fn_80098F58(void *arg0) {
     u32 result;
-    u8 *data;
-    s32 index;
     u8 *p;
 
-    index = M2C_FIELD(arg0, s32 *, 0);
-    data = M2C_FIELD(arg0, u8 **, 4);
-    p = data + index * 2;
+    p = M2C_FIELD(arg0, u8 **, 4) + M2C_FIELD(arg0, s32 *, 0) * 2;
     result = (p[0] | (p[1] << 8)) | ((p[3] << 24) | (p[2] << 16));
-    M2C_FIELD(arg0, s32 *, 0) = index + 2;
+    M2C_FIELD(arg0, s32 *, 0) += 2;
     return result;
 }
 
