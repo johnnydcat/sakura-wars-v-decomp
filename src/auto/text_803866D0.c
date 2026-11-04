@@ -344,7 +344,8 @@ s32 fn_80388CF0(s32 arg0) {
     s32 temp_r3;
     s32 temp_r6;
 
-    temp_r6 = (arg0 + 0x1F) & ~0x1F;
+    temp_r6 = arg0 + 0x1F;
+    temp_r6 &= ~0x1F;
     if ((u32) (lbl_8056D5F0[5] + temp_r6) > (u32) lbl_8056D5F0[4]) {
         lbl_8056D5F0[5] = 0;
     }
