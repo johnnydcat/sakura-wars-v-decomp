@@ -7356,7 +7356,7 @@ void fn_80249034(void) {
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK fn_803540A0(volatile void *);
-    ED8_RET fn_80244ED8();
+    void fn_80244ED8();
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     s32 *base = (s32 *) lbl_80462198;
