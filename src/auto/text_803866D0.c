@@ -51,6 +51,8 @@ typedef struct StrIter {
     u8 pad[0xC];
 } StrIter;
 
+typedef void *ObjRef;
+
 static inline void Str_Copy(s32 *out, s32 *src) {
     s32 rep = *src;
     if (rep != 0) {
@@ -2217,13 +2219,15 @@ M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
 
     p = arg1;
     sum = 0;
-    for (i = 0; i < arg2; i++) {
+    i = 0;
+    while (i < arg2) {
         Params_Copy(&tmp, p);
         if (arg3 != 0) {
             fn_8039E5C8((f32 *) &tmp, arg3, (f32 *) arg1);
         }
         sum += fn_803930D4((void *) arg0, &tmp, 1, 0x30, 3);
         p++;
+        i++;
     }
     return sum;
 }
@@ -8327,8 +8331,9 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     s32 spC;
     s32 sp8;
     void *info;
-    s32 x;
+    s32 z;
     s32 y;
+    s32 x;
     s32 flags;
 
     info = &sp18;
@@ -8337,9 +8342,10 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     }
     x = M2C_FIELD(arg1, s32 *, 4);
     y = M2C_FIELD(arg1, s32 *, 8);
-    sp8 = M2C_FIELD(arg1, s32 *, 0xC);
+    z = M2C_FIELD(arg1, s32 *, 0xC);
     sp10 = x;
     spC = y;
+    sp8 = z;
     if (fn_803A922C(info, &sp10, &spC, &sp8) == 0) {
         return 0;
     }
