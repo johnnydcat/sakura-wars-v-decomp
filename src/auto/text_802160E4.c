@@ -5451,6 +5451,24 @@ void fn_80240420(void *arg0, s32 arg1) {
     fn_80240C0C();
 }
 
+s32 fn_80240A94(void *arg0) {
+    void fn_80240C08(void);
+    void fn_80240C0C(void);
+    void fn_8023FBE8(const char *, ...);
+    extern const char lbl_803CD608[920];
+    s32 var_r31;
+
+    fn_80240C08();
+    if (arg0 == NULL) {
+        fn_8023FBE8(lbl_803CD608 + 0x17E);
+        var_r31 = -1;
+    } else {
+        var_r31 = M2C_FIELD(arg0, s32 *, 0x24);
+    }
+    fn_80240C0C();
+    return var_r31;
+}
+
 typedef struct UnkCallback {
     /* 0x0 */ void (*func)(s32, s32);
     /* 0x4 */ s32 arg0;
