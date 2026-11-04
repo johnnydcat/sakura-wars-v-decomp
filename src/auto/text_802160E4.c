@@ -5606,7 +5606,7 @@ void fn_80240F8C(void *arg0) {
             M2C_FIELD(arg0, u8 *, 1) = 0;
             fn_80244D70();
         }
-        if (M2C_FIELD(arg0, u8 *, 0) == 1) {
+        if ((s32) M2C_FIELD(arg0, u8 *, 0) == 1) {
             M2C_FIELD(arg0, u8 *, 0) = 0;
             memset(arg0, 0, 0x38);
         }
@@ -11082,6 +11082,27 @@ s32 fn_8027F77C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void fn_8027F814(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD((arg0 + (arg2 * 4)), s32 *, 0xD98) = arg1;
+}
+
+void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    extern void (*const lbl_803D1F08[][2])(s32, s32 *, s32 *, s32 *, s32);
+    extern const s32 lbl_803D1EE0[];
+    void (*cb)(s32, s32 *, s32 *, s32 *, s32);
+    s32 size;
+
+    cb = lbl_803D1F08[arg0[0]][arg0[1]];
+    if (cb == NULL) {
+        fn_80272BE8(0, 0xFF000221);
+        *arg1 = 0;
+        *arg2 = 1;
+        return;
+    }
+    size = 10;
+    if (arg0[0] == 1) {
+        size = 4;
+    }
+    cb(lbl_803D1EE0[arg0[0]], arg0, arg1, arg2, size);
 }
 
 void fn_8027FDE8(void *arg0, s32 *arg1, s32 *arg2) {
