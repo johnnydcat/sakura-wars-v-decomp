@@ -7315,8 +7315,8 @@ M2C_UNK fn_8010C0B4(void *arg0) {
     extern s32 lbl_8056FFBC;
     void *temp_r3;
 
-    if (!M2C_FIELD(arg0, UnkFlags *, 4).bit31) {
-        M2C_FIELD(arg0, UnkFlags *, 4).bit31 = 1;
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 1)) {
+        M2C_FIELD(arg0, s32 *, 4) |= 1;
         fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x45, 0, -1);
         fn_801BE438(M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0xBB4));
         temp_r3 = M2C_FIELD(arg0, void **, 0x4C);
@@ -7555,6 +7555,38 @@ void fn_8010CE78(void *arg0) {
             fn_8036298C(lbl_805709A0, temp_r3);
             fn_8036B730(M2C_FIELD(arg0, s32 *, 0x4CC));
             fn_80362968(lbl_805709A0);
+        }
+    }
+}
+
+void fn_8010D25C(void *arg0) {
+    extern s32 lbl_8056FFBC;
+    extern f32 lbl_80572790;
+    void *other;
+
+    other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x6C);
+    if (other != NULL) {
+        switch (M2C_FIELD(other, s32 *, 0x94)) {
+        case 0x1B5F:
+            M2C_FIELD(arg0, f32 *, 0x4D0) = lbl_80572790;
+            M2C_FIELD(arg0, s32 *, 0x4D4) = 5;
+            M2C_FIELD(arg0, s32 *, 0x4D8) = 6;
+            break;
+        case 0x1B60:
+            M2C_FIELD(arg0, f32 *, 0x4D0) = lbl_80572790;
+            M2C_FIELD(arg0, s32 *, 0x4D4) = 7;
+            M2C_FIELD(arg0, s32 *, 0x4D8) = 8;
+            break;
+        case 0x1B61:
+            M2C_FIELD(arg0, f32 *, 0x4D0) = lbl_80572790;
+            M2C_FIELD(arg0, s32 *, 0x4D4) = 3;
+            M2C_FIELD(arg0, s32 *, 0x4D8) = 4;
+            break;
+        case 0x1B62:
+            M2C_FIELD(arg0, f32 *, 0x4D0) = lbl_80572790;
+            M2C_FIELD(arg0, s32 *, 0x4D4) = 1;
+            M2C_FIELD(arg0, s32 *, 0x4D8) = 2;
+            break;
         }
     }
 }
@@ -8967,7 +8999,7 @@ void fn_801153D8(void *arg0) {
     fn_8039E9C0(temp_r31, temp_r31, temp_r30);
     fn_80114900(M2C_FIELD(arg0, void **, 0x2C), temp_r30);
 }
-
+#pragma dont_inline off
 s32 fn_80115458(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
