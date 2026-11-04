@@ -97,6 +97,17 @@ void fn_803866D0(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x14) = sp8[5];
 }
 
+void fn_803869B0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80316EE0(u8 *, M2C_UNK);
+    M2C_UNK fn_80346660(u8 *, f32, f32, f32, f32, f32, f32);
+    extern const f32 lbl_805758A0;
+    extern const f32 lbl_805758A4;
+    u8 sp8[0x40];
+
+    fn_80346660(sp8, lbl_805758A0, (f32) arg1, lbl_805758A0, (f32) arg0, lbl_805758A0, lbl_805758A4);
+    fn_80316EE0(sp8, 1);
+}
+
 void fn_80386A20(const Color4f *arg0) {
     void fn_803149C0(s32, Color4b);
     extern const f32 lbl_805758B0;
