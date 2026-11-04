@@ -577,12 +577,6 @@ typedef struct ModHeader {
     u8 data[1];
 } ModHeader;
 
-static inline u8 *ModHeaderEnd(ModHeader *hdr) {
-    u8 *data = hdr->data;
-
-    return hdr->unk4 + data;
-}
-
 extern ModNode *lbl_804E7FB8[];
 extern s32 lbl_804E7FBC[];
 
@@ -3921,28 +3915,21 @@ s32 fn_8035EB68(void *arg0, void *arg1) {
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_8035ECF4(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
-    f32 *v;
-    f32 vx;
-    f32 vy;
-    f32 vz;
-
     if (arg1 != 0) {
-        v = (f32 *) (arg0 + 0xC0);
-        vx = v[0] + x;
-        vy = v[1] + y;
-        vz = v[2] + z;
-        v[0] = vx;
-        v[1] = vy;
-        v[2] = vz;
+        f32 ax = M2C_FIELD(arg0, f32 *, 0xC0) + x;
+        f32 ay = M2C_FIELD(arg0, f32 *, 0xC4) + y;
+        f32 az = M2C_FIELD(arg0, f32 *, 0xC8) + z;
+        M2C_FIELD(arg0, f32 *, 0xC0) = ax;
+        M2C_FIELD(arg0, f32 *, 0xC4) = ay;
+        M2C_FIELD(arg0, f32 *, 0xC8) = az;
     }
     if (arg2 != 0) {
-        v = (f32 *) (arg0 + 0xD0);
-        vx = v[0] + x;
-        vy = v[1] + y;
-        vz = v[2] + z;
-        v[0] = vx;
-        v[1] = vy;
-        v[2] = vz;
+        f32 bx = M2C_FIELD(arg0, f32 *, 0xD0) + x;
+        f32 by = M2C_FIELD(arg0, f32 *, 0xD4) + y;
+        f32 bz = M2C_FIELD(arg0, f32 *, 0xD8) + z;
+        M2C_FIELD(arg0, f32 *, 0xD0) = bx;
+        M2C_FIELD(arg0, f32 *, 0xD4) = by;
+        M2C_FIELD(arg0, f32 *, 0xD8) = bz;
     }
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
 }
