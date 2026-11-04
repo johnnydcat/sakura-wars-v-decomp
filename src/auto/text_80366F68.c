@@ -1414,6 +1414,8 @@ void fn_8036FDD4(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x6C) = farg0;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_8036FE6C(void *arg0, s32 arg1) {
     s32 fn_8036FDE4(void *);
     if ((s32) M2C_FIELD(arg0, s32 *, 0x74) != 0) {
@@ -1422,6 +1424,7 @@ s32 fn_8036FE6C(void *arg0, s32 arg1) {
     }
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x78), s32 *, 8) + (arg1 * 0xA0);
 }
+#pragma pop
 
 void fn_8036FEC8(s32 arg0) {
     M2C_UNK fn_80398004(s32);
