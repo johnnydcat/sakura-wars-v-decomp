@@ -4885,3 +4885,23 @@ void fn_801D0E9C(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_801D0EE4(void *arg0) {
+    M2C_UNK fn_8009429C(void *, s32 *);
+    s32 sp8;
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x58);
+    switch (temp_r0) {
+    case 0:
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0xCC), s32 *, 0x60) = M2C_FIELD(arg0, s32 *, 0x38);
+        M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58) + 1;
+        /* fallthrough */
+    case 1:
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xCC), s32 *, 4) & 0x20000000) {
+            sp8 = 0;
+            fn_8009429C(arg0, &sp8);
+        }
+        return;
+    }
+}
+
