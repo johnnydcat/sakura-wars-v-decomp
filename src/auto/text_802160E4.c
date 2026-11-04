@@ -1447,29 +1447,27 @@ s32 fn_80226928(void *arg0, u32 arg1) {
     return var_r5;
 }
 
-s32 fn_80226958(void *arg0, const u8 *arg1, u32 arg2) {
+s32 fn_80226958(TRKBufferBody *buffer, const u8 *arg1, u32 arg2) {
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
     s32 err;
-    s32 pos;
     u32 left;
 
     err = 0;
     if (arg2 == 0) {
         return 0;
     }
-    pos = M2C_FIELD(arg0, s32 *, 0x8);
-    left = 0x880 - pos;
+    left = 0x880 - buffer->position;
     if (left < arg2) {
         err = 0x301;
         arg2 = left;
     }
     if (arg2 == 1) {
-        ((u8 *) arg0 + pos)[0xC] = *arg1;
+        buffer->data[buffer->position] = *arg1;
     } else {
-        fn_80224EF0((u8 *) arg0 + pos + 0xC, arg1, arg2);
+        fn_80224EF0(buffer->data + buffer->position, arg1, arg2);
     }
-    M2C_FIELD(arg0, s32 *, 0x8) += arg2;
-    M2C_FIELD(arg0, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 0x8);
+    buffer->position += arg2;
+    buffer->length = buffer->position;
     return err;
 }
 
@@ -1540,6 +1538,31 @@ s32 fn_8022700C(void) {
     buf[3] = id;
     lbl_805700D0 = id; lbl_805700D0 += 1;
     fn_80225864(buf, 0x40, 0, id);
+    return 0;
+}
+
+s32 fn_8022707C(void) {
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
+    M2C_UNK fn_80225A74(void *);
+    void fn_80225B40(void *, s32);
+    extern s32 lbl_805700D0;
+    extern s32 lbl_805700D4;
+    u8 sp8[0x10];
+    s32 buf[0x10];
+    s32 id;
+
+    lbl_805700D4 = 0;
+    fn_8022502C(buf, 0, 0x40);
+    id = lbl_805700D0 + 1;
+    buf[0] = 0x40;
+    *(u8 *) &buf[1] = 0x80;
+    *(u8 *) &buf[2] = 0;
+    buf[3] = id;
+    lbl_805700D0 = id; lbl_805700D0 += 1;
+    fn_80225864(buf, 0x40, 0, id);
+    fn_80225B40(sp8, 1);
+    fn_80225A74(sp8);
     return 0;
 }
 
