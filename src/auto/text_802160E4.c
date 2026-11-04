@@ -7887,12 +7887,14 @@ void fn_80253A08(void *arg0) {
     s32 fn_8027E3D0(void *);
     s32 fn_8025493C(s32, s32);
     s32 fn_80254A50(void *);
+    void *temp_r3;
     s32 temp_r31;
     s32 var_r30;
     s32 var_r29;
 
+    temp_r3 = M2C_FIELD(arg0, void **, 0x58);
     if (M2C_FIELD(arg0, s32 *, 0x678) == 0) {
-        temp_r31 = fn_8027E3D0(M2C_FIELD(arg0, void **, 0x58));
+        temp_r31 = fn_8027E3D0(temp_r3);
         var_r30 = 4;
         var_r29 = 4;
         if (fn_8025493C((s32) arg0, 0) != 0) {
