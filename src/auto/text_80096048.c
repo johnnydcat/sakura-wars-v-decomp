@@ -178,6 +178,17 @@ void fn_80096AD8(void *arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_80096C94(void *arg0) {
+    GetObj *obj = M2C_FIELD(arg0, GetObj **, 4);
+
+    if (obj != NULL) {
+        return obj->get();
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 s32 fn_80096CB8(void) {
