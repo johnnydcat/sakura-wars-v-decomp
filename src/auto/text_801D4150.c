@@ -117,6 +117,26 @@ void fn_801D48D8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1EC) = 0;
 }
 
+s32 fn_801D5200(Obj801D4150 *arg0, f32 *arg1) {
+    f32 fn_801D6A84(Obj801D4150 *);
+    extern const f32 lbl_80573B14;
+    extern const f32 lbl_80573B2C;
+    extern const f32 lbl_80573B48;
+    f32 val;
+    s32 ret;
+    f32 lo;
+
+    val = lbl_80573B14;
+    ret = 0;
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x20) {
+        val = fn_801D6A84(arg0);
+        ret = 1;
+    }
+    lo = arg0->unkBC;
+    *arg1 = lbl_80573B48 * ((val - lo) / (arg0->unkC0 - lo)) - lbl_80573B2C;
+    return ret;
+}
+
 void fn_801D57D8(void *arg0) {
     M2C_UNK fn_801D42DC(void *);
     M2C_UNK fn_8009429C(void *, s32 *);
