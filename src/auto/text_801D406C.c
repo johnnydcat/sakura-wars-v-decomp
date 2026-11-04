@@ -3,7 +3,7 @@
 #include "common.h"
 
 typedef struct Vec3 {
-    u32 x, y, z;
+    f32 x, y, z;
 } Vec3;
 typedef struct Entry801D406C {
     u32 unk0[2];
@@ -29,7 +29,8 @@ static Vec3 lbl_8040776C = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_801D406C(void) {
-    lbl_8044B838.unk8 = (lbl_8044B838.unk4 = lbl_8044B838.unk0 + 8) + 0x28;
+    lbl_8044B838.unk4 = lbl_8044B838.unk0 + 8;
+    lbl_8044B838.unk8 = lbl_8044B838.unk4 + 0x28;
     lbl_80407678[0].pos = lbl_8040773C;
     lbl_80407678[1].pos = lbl_80407748;
     lbl_80407678[2].pos = lbl_80407754;
