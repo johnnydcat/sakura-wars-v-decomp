@@ -1330,18 +1330,11 @@ u32 fn_800AD3B4(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 u32 fn_800AD438(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     s32 fn_800AD4D0(void *, s32, s32, s32);
-    u32 r;
-    u32 a;
-    u32 g;
-    u32 b;
 
-    r = (fn_800AD4D0(arg0, (arg1 >> 16) & 0xFF, (arg2 >> 16) & 0xFF, arg3) & 0xFF) << 16;
-    a = fn_800AD4D0(arg0, arg1 >> 24, arg2 >> 24, arg3) << 24;
-    r = a | r;
-    g = (fn_800AD4D0(arg0, (arg1 >> 8) & 0xFF, (arg2 >> 8) & 0xFF, arg3) & 0xFF) << 8;
-    r = g | r;
-    b = fn_800AD4D0(arg0, arg1 & 0xFF, arg2 & 0xFF, arg3) & 0xFF;
-    return b | r;
+    return (fn_800AD4D0(arg0, arg1 >> 24, arg2 >> 24, arg3) << 24)
+         | ((fn_800AD4D0(arg0, (arg1 >> 16) & 0xFF, (arg2 >> 16) & 0xFF, arg3) & 0xFF) << 16)
+         | ((fn_800AD4D0(arg0, (arg1 >> 8) & 0xFF, (arg2 >> 8) & 0xFF, arg3) & 0xFF) << 8)
+         | (fn_800AD4D0(arg0, arg1 & 0xFF, arg2 & 0xFF, arg3) & 0xFF);
 }
 #pragma use_lmw_stmw reset
 
