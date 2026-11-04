@@ -10905,6 +10905,17 @@ s32 fn_8027CDE8(void) {
     return M2C_FIELD(lbl_80477270, s32 *, 0x1F0);
 }
 
+s32 fn_8027D8C8(s32 arg0, s32 arg1) {
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    s32 fn_80272D98();
+    s32 fn_80270088(s32, s32);
+
+    if (fn_80272D98() != 0) {
+        return fn_80272BE8(0, 0xFF000139);
+    }
+    return fn_80270088(arg0, arg1);
+}
+
 void fn_8027D928(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
