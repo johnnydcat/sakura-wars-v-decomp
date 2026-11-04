@@ -801,6 +801,24 @@ u8 *fn_8038F81C(u8 *arg0) {
     return fn_8039B1D8(p);
 }
 
+u8 *fn_8038F8D4(u8 *arg0) {
+    void fn_80382D68(s32, s32);
+    void fn_8039AFEC(u8 *, s32);
+    s32 fn_8039B1D0(s32 *);
+    u8 *fn_8039B1D8(u8 *);
+    u8 *p;
+
+    p = fn_8039B1D8(arg0);
+    if (fn_8039B1D0((s32 *)p) == 'KFMI') {
+        if (!(*(u16 *)(p + 0xC) & 0x100)) {
+            fn_8039AFEC(p, 1);
+        }
+        return fn_8039B1D8(p);
+    }
+    fn_80382D68(3, 0x3D);
+    return NULL;
+}
+
 f32 fn_8038F944(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 4);
 }
