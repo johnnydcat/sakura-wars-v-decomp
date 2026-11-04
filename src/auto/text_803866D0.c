@@ -69,6 +69,11 @@ void fn_803880F4(void *arg0, s32 arg1) {
     fn_8039EBFC((s8 *) arg0 + 0x30, arg1, 0x10);
 }
 
+void fn_80388100(void *arg0) {
+    void fn_8039EBFC();
+    fn_8039EBFC((u8 *)arg0 + 0x40, 0x10);
+}
+
 void fn_8038810C(f32 *arg0, f32 *arg1) {
     f32 x;
     f32 y;
@@ -80,6 +85,12 @@ void fn_8038810C(f32 *arg0, f32 *arg1) {
     arg0[0] = x;
     arg0[1] = y;
     arg0[2] = z;
+}
+
+void fn_80388134(void *arg0, const void *arg1) {
+    M2C_FIELD(arg0, f32 *, 0x10) = M2C_FIELD(arg1, f32 *, 0x0);
+    M2C_FIELD(arg0, f32 *, 0x14) = M2C_FIELD(arg1, f32 *, 0x4);
+    M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg1, f32 *, 0x8);
 }
 
 void fn_803881A8(void *arg0, s32 arg1) {
