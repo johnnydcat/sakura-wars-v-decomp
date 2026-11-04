@@ -107,16 +107,8 @@ void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
 }
 
 void fn_80388178(void *arg0, f32 farg0) {
-    extern f32 lbl_805758D0;
-    f32 inv;
-    f32 sq;
-    f32 one;
-
-    one = lbl_805758D0;
-    sq = farg0 * farg0;
-    inv = one / farg0;
-    M2C_FIELD(arg0, f32 *, 0x28) = sq;
-    M2C_FIELD(arg0, f32 *, 0x20) = inv;
+    M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
+    M2C_FIELD(arg0, f32 *, 0x20) = 1.0f / farg0;
 }
 
 void fn_803881A8(void *arg0, s32 arg1) {
@@ -226,12 +218,15 @@ void fn_80388528(void *arg0, void *arg1, s32 arg2, u32 arg3) {
 }
 #pragma pop
 
+#pragma dont_inline on
 void fn_803886F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5) {
     M2C_UNK fn_8038CCEC(s32, s32, s32);
 
     fn_8038CCEC(M2C_FIELD(arg0, s32 *, 0x10), arg2, arg3);
 }
+#pragma dont_inline off
 
+#pragma use_lmw_stmw on
 void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
     typedef struct { s32 a; s32 b; } Slot;
     s32 fn_80392878(s32);
@@ -370,6 +365,28 @@ void fn_8038C2A4(void) {
     extern f32 lbl_8056FB64;
     extern f32 lbl_805758E8;
     lbl_8056FB64 = lbl_805758E8;
+}
+
+void fn_8038C740(void) {
+    s32 fn_800160C8();
+    extern f32 lbl_80570B20;
+    extern u8 lbl_80570B6C;
+    union {
+        f32 f;
+        u32 u;
+    } v;
+    u32 val;
+
+    v.f = lbl_80570B20;
+    val = v.u;
+    if (fn_800160C8() == 0x7D2) {
+        lbl_80570B6C &= 1;
+        if (val == 0x43A50000) {
+            lbl_80570B6C |= 0x10;
+        }
+    } else {
+        lbl_80570B6C &= 1;
+    }
 }
 
 void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
