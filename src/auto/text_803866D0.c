@@ -270,17 +270,17 @@ void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
     for (; arg0 != arg1; arg0 += 0x60) {
         if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
             slot = (Slot *)(arg0 + 0x20);
+            i = 0;
             obj = arg2;
             cur = slot;
-            i = 0;
             do {
                 if (slot->a != 0 && fn_80392878(M2C_FIELD(*obj, s32 *, 0x10)) != 0) {
                     fn_803886F0(*obj, count, (s32)cur, arg3, i, arg4);
                 }
                 i++;
                 slot++;
-                cur++;
                 obj++;
+                cur++;
             } while (i < 3);
         }
     }
@@ -524,6 +524,29 @@ void fn_8039040C(void *arg0, void **arg1) {
 s32 fn_803907A8(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 4) + (arg1 * 0x30);
 }
+
+#pragma use_lmw_stmw on
+s32 fn_803908F0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    void fn_8039E270(void);
+    void fn_803907B8(u8 *, s32, u8 *, s32, u8 *);
+    extern s32 lbl_80570AE8;
+    u8 *base = M2C_FIELD(arg0, u8 **, 4);
+    u8 *hdr = M2C_FIELD(arg1, u8 **, 0);
+    u8 *entry = M2C_FIELD(hdr, u8 **, 0xC) + arg2 * 0x60;
+    s32 idx = *(s32 *)entry;
+    u8 *p2 = M2C_FIELD(hdr, u8 **, 0x10) + idx * 0x30;
+    u8 *p = base + idx * 0x30;
+
+    ((void (*)(u8 *, s32))fn_8039E270)(p, arg3);
+    if ((M2C_FIELD(entry, u32 *, 4) & 0xC0000) && lbl_80570AE8 != 0) {
+        ((void (*)(s32, u8 *, s32))lbl_80570AE8)(idx, p, M2C_FIELD(entry, s32 *, 0x50));
+    }
+    if (M2C_FIELD(entry, s32 *, 0xC) != 0) {
+        fn_803907B8(base, M2C_FIELD(entry, s32 *, 0xC), p2, M2C_FIELD(arg0, s32 *, 8), p);
+    }
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 void fn_8039317C(s32 arg0, s32 arg1, s32 arg2);
 void fn_803914A0(s32 arg0, void *arg1) {
@@ -1331,6 +1354,11 @@ void fn_8039D374(f32 farg0) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     M2C_FIELD(lbl_8056E4A0, f32 *, 0x4C) = farg0;
     fn_8039B2D0(1);
+}
+
+void fn_8039D388(s32 arg0) {
+    extern s32 lbl_8056E020[];
+    lbl_8056E020[0xE4 / 4] = arg0;
 }
 
 f32 fn_8039DF18(f32 farg0) {
