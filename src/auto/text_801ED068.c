@@ -1,6 +1,42 @@
 /* Functions from 0x801ED068 to 0x801EDDF0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct VTable {
+    u8 pad[0x34];
+    void (*destroy)(void *);
+    u8 pad38[4];
+    u64 (*get)(void *);
+} VTable;
+
+typedef struct VObject {
+    u8 pad0[0x10];
+    VTable *vtable;
+} VObject;
+
+void *fn_801ED4F0(void *arg0, s32 arg1) {
+    M2C_UNK fn_80017824(void *, M2C_UNK);
+    M2C_UNK fn_80017884(void *);
+    M2C_UNK fn_8001788C(void *, const char *, ...);
+    extern const char lbl_803C66C8[];
+    extern M2C_UNK lbl_80408950;
+    void *temp_r0;
+
+    if (arg0 != NULL) {
+        temp_r0 = M2C_FIELD(arg0, void **, 0x34);
+        M2C_FIELD(arg0, M2C_UNK **, 0x10) = &lbl_80408950;
+        if (temp_r0 != NULL) {
+            M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x10), M2C_UNK (**)(void *), 0x34)(temp_r0);
+            M2C_FIELD(arg0, void **, 0x34) = NULL;
+        }
+        fn_8001788C(arg0, lbl_803C66C8 + 0x100);
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 s32 fn_801EDA78(void *arg0) {
     void *fn_8006418C(void *, s32);
     s32 fn_800B4718(u64 *);
