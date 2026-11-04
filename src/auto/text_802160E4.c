@@ -1671,6 +1671,12 @@ void fn_8023FBA4(void) {
 
 }
 
+void fn_8023FBA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    extern s32 lbl_80456270[];
+
+    lbl_80456270[0] = arg3;
+}
+
 void fn_8023FBB4(s32 arg0, s32 arg1) {
     extern s32 lbl_80456378[];
     extern s32 lbl_8045637C[];
