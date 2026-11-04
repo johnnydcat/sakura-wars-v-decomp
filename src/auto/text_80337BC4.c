@@ -198,9 +198,7 @@ u32 IPCReadReg(u32 reg) {
 }
 
 void IPCWriteReg(u32 reg, u32 val) {
-    volatile u32 *regs = (volatile u32 *)0xCD000000;
-
-    regs[reg] = val;
+    __IPCRegs[reg] = val;
 }
 
 s32 IPCGetBufferHi(void) {
