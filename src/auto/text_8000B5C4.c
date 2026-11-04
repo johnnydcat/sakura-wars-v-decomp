@@ -1583,6 +1583,26 @@ void fn_80010DE8(void) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
+s32 fn_80010E2C(s32 arg0, s32 arg1) {
+    s32 fn_8037D2CC(s32, s32, s32);
+    M2C_UNK fn_8000ED4C(void *, ...);
+    extern s32 lbl_8056FCA8;
+    extern u8 lbl_803B4088[];
+    s32 temp_r3;
+
+    if (arg1 == 0) {
+        arg1 = 0;
+    }
+    temp_r3 = fn_8037D2CC(lbl_8056FCA8, arg0, arg1);
+    if (temp_r3 == 0) {
+        fn_8000ED4C(lbl_803B4088);
+    }
+    return temp_r3;
+}
+#pragma pop
+
 void fn_80010E90(s32 arg0, s32 arg1) {
     M2C_UNK fn_8037D388(s32, s32, s32);
     extern s32 lbl_8056FCA8;
@@ -3931,6 +3951,23 @@ extern "C" void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
         arg1 = next;
     }
 }
+
+void fn_8001D20C(void *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
+    s32 i;
+    s32 j;
+    Unk8001D20CEntry tmp;
+
+    for (i = lo + 1; i <= hi; i++) {
+        tmp = arr[i];
+        for (j = i - 1; j >= lo && tmp.unk4 > arr[j].unk4; j--) {
+            arr[j + 1].unk0 = arr[j].unk0;
+            arr[j + 1].unk4 = arr[j].unk4;
+        }
+        arr[j + 1].unk0 = tmp.unk0;
+        arr[j + 1].unk4 = tmp.unk4;
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma dont_inline off
@@ -5745,14 +5782,14 @@ s32 fn_8002F970(void) {
 }
 
 void fn_8002F978(void *arg0) {
-    void *p;
+    f32 *p;
 
-    p = M2C_FIELD(arg0, void **, 0x2C);
+    p = M2C_FIELD(arg0, f32 **, 0x2C);
     SetColor_8002F978(arg0,
-                      SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0)),
-                      SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 4)),
-                      SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 8)),
-                      SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0xC)));
+                      SwapF32p_8004747C(&p[0]),
+                      SwapF32p_8004747C(&p[1]),
+                      SwapF32p_8004747C(&p[2]),
+                      SwapF32p_8004747C(&p[3]));
 }
 
 #pragma dont_inline on
