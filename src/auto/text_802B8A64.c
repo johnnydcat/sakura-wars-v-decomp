@@ -1893,6 +1893,18 @@ void __GXPEInit(void) {
     __peReg[5] |= 0xF;
 }
 
+void fn_80313D10(u32 arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0, 19, 12, 12);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = 0xFE080000;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x254);
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80313D50(void) {
     extern void *__GXData;
     void *gx;
