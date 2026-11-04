@@ -2500,11 +2500,15 @@ void fn_8019AEC4(void) {
     s32 p;
 
     if (lbl_8056FF74 == 2) {
-        Vi_SetFlag40();
+        p = lbl_805709A0;
+        fn_80362BB0(p);
+        M2C_FIELD(M2C_FIELD(p, void **, 0x120), s32 *, 0x10) |= 0x40;
     }
     if (lbl_8056FF70 != 0) {
         if (lbl_8056FF74 != 0) {
-            Vi_ClearFlag40();
+            p = lbl_805709A0;
+            fn_80362BB0(p);
+            M2C_FIELD(M2C_FIELD(p, void **, 0x120), s32 *, 0x10) &= ~0x40;
         } else {
             p = lbl_805709A0;
             flags = M2C_FIELD(M2C_FIELD(p, void **, 0x120), s32 *, 0x10);
@@ -3128,9 +3132,28 @@ s32 fn_8019F184(void) {
     return 0;
 }
 
-s32 fn_8019F284(void *arg0, s32 arg1) {
+s32 fn_8019F208(void *arg0, s32 arg1, s32 arg2) {
     u32 i;
     void *elem;
+
+    if ((u8 *) arg0 + 0x34 == NULL || arg1 == 0) {
+        return 0;
+    }
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x1C0); i++) {
+        elem = M2C_FIELD((char *) arg0 + i * 4, void **, 0x34);
+        if (elem != NULL && arg1 == M2C_FIELD(elem, s32 *, 0x94)) {
+            if (arg2 == 0) {
+                return M2C_FIELD((char *) arg0 + i * 4, s32 *, 0x34);
+            }
+            arg2--;
+        }
+    }
+    return 0;
+}
+
+s32 fn_8019F284(void *arg0, s32 arg1) {
+    void *elem;
+    u32 i;
 
     if ((char *) arg0 + 0x1C4 == NULL) {
         return 0;
@@ -3142,6 +3165,25 @@ s32 fn_8019F284(void *arg0, s32 arg1) {
         }
     }
     return 0;
+}
+
+void *fn_8019F2E8(void *arg0, s32 arg1, s32 arg2) {
+    void *elem;
+    u32 i;
+
+    if ((char *) arg0 + 0x1C4 == NULL || arg1 == 0) {
+        return NULL;
+    }
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x350); i++) {
+        elem = M2C_FIELD((char *) arg0 + i * 4, void **, 0x1C4);
+        if (elem != NULL && arg1 == M2C_FIELD(elem, s32 *, 0x94)) {
+            if (arg2 == 0) {
+                return M2C_FIELD((char *) arg0 + i * 4, void **, 0x1C4);
+            }
+            arg2--;
+        }
+    }
+    return NULL;
 }
 
 s32 fn_8019F364(void *arg0, s32 arg1) {
