@@ -4245,8 +4245,8 @@ void fn_80353C80(s32 val) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void *SelectThread(s32);
     M2C_UNK fn_803545C0(M2C_UNK *);
-    M2C_UNK enabled;
     u8 *current;
+    M2C_UNK enabled;
     u8 *next;
     u8 *prev;
 
