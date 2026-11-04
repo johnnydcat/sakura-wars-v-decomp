@@ -1756,6 +1756,24 @@ void fn_80379BA0(s32 arg0) {
     }
 }
 
+void fn_80379BCC(char *arg0, s32 arg1) {
+    M2C_UNK fn_8021C4B8(char *, const char *);
+    M2C_UNK sprintf(char *, const char *, ...);
+    char *strcpy(char *, const char *);
+    extern const struct { s32 id; const char *name; } lbl_803DA090[5];
+    extern const char lbl_803DA0B8[];
+    s32 i;
+
+    for (i = 0; lbl_803DA090[i].id != 5; i++) {
+        if (arg1 == lbl_803DA090[i].id) {
+            strcpy(arg0, lbl_803DA090[i].name);
+            fn_8021C4B8(arg0, lbl_803DA0B8);
+            return;
+        }
+    }
+    sprintf(arg0, lbl_803DA0B8 + 3, arg1);
+}
+
 s32 fn_8037A088(void *arg0) {
     u32 temp_r4;
     u32 temp_r5;
