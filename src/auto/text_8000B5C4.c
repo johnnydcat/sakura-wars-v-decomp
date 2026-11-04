@@ -5815,17 +5815,15 @@ s32 fn_80021FC4(UnkStack80021FC4 *arg0) {
 
 s32 fn_80022054(UnkStack80021FC4 *arg0) {
     void fn_80022728(void *, u8 *, s32);
-    s32 *count;
     s32 n;
 
-    if (arg0->flags & 0x40000000) {
+    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
         return 0;
     }
     if (arg0->count == 0) {
         return 0;
     }
-    count = &arg0->count;
-    n = ++*count;
+    n = ++arg0->count;
     if (n >= arg0->max) {
         UnkStack_Overflow(arg0);
         return 0;
@@ -5864,7 +5862,7 @@ void fn_800222A0(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_800222C8(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
+    if ((M2C_FIELD(arg0, u32 *, 0) & 0x40000000) || arg1 < 0) {
         return;
     }
     Apply_800222C8(arg0, arg1);
