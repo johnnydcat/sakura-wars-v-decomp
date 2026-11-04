@@ -309,6 +309,28 @@ void fn_8029C130(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x14) = arg1;
 }
 
+void fn_8029C140(void *arg0, s32 arg1) {
+    extern f32 lbl_8057506C;
+    extern f32 lbl_80575088;
+    extern f32 lbl_8057508C;
+    extern f32 lbl_80575090;
+    extern f32 lbl_80575094;
+    s32 odd;
+    f32 var_f0;
+
+    if (arg1 == 0x7F) {
+        var_f0 = lbl_8057506C;
+    } else if (arg1 == 0x7E) {
+        var_f0 = lbl_80575088;
+    } else if (arg1 < 0x32) {
+        odd = arg1 * 2;
+        var_f0 = ((f32) (odd + 1) * lbl_8057508C) / lbl_80575090;
+    } else {
+        var_f0 = (lbl_80575094 / (f32) (0x7E - arg1)) / lbl_80575090;
+    }
+    M2C_FIELD(arg0, f32 *, 0xC) = var_f0;
+}
+
 void fn_8029C390(s32 arg0, s32 arg1) {
     M2C_UNK fn_802B1960(s32, s32);
     M2C_UNK fn_80299BF0(s32, s32);
