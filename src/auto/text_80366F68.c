@@ -801,7 +801,7 @@ void fn_8036A16C(void) {
 
 void fn_8036A170(void *arg0) {
     M2C_UNK fn_803882CC(void *);
-    extern f32 lbl_805756E8;
+    extern const f32 lbl_805756E8;
 
     M2C_FIELD(arg0, s32 *, 0) = 0x544D4C48;
     fn_803882CC((u8 *) arg0 + 0x3C);
@@ -3623,6 +3623,27 @@ void fn_80373B18(s32 arg0, s32 arg1) {
     void fn_8037D174(void *, s32);
 
     fn_8037D174((void *) arg1, 0);
+}
+
+s32 fn_80373B24(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8036A57C(s32, s32);
+    M2C_UNK fn_80374E8C(s32, s32);
+    M2C_UNK fn_8039FF94(void *, s32);
+    s32 *p;
+    s32 i;
+
+    if (M2C_FIELD(arg0, s32 *, 0x40) == 0) {
+        fn_8036A57C(3, 0x30);
+        return 0;
+    }
+    p = M2C_FIELD(arg0, s32 **, 0x44);
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x3C); i++, p++) {
+        if (!(M2C_FIELD(*p, s32 *, 4) & 0x20000000)) {
+            fn_80374E8C(*p, arg1);
+        }
+    }
+    fn_8039FF94(M2C_FIELD(arg0, void **, 0x40), M2C_FIELD(arg0, s32 *, 0x3C));
+    return 1;
 }
 
 #pragma auto_inline off
