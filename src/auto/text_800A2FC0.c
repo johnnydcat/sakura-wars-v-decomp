@@ -737,24 +737,24 @@ s32 fn_800A7DA8(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     return end1 > arg1;
 }
 
-s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, u8 *arg3) {
+s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, const u8 *arg3) {
     u32 end = arg1 + arg2;
-    u8 *temp_r3;
+    const u8 *temp_r3;
 
     if ((u32) arg3 < arg1) {
         return 0;
     }
-    if (end < (u32) (arg3 + M2C_FIELD(arg3, s32 *, 4) + 0x118)) {
+    if (end < (u32) (arg3 + *(const s32 *) (arg3 + 4) + 0x118)) {
         return 0;
     }
-    if (M2C_FIELD(arg3, s32 *, 0xC) == 0) {
+    if (*(const s32 *) (arg3 + 0xC) == 0) {
         return 1;
     }
-    temp_r3 = arg3 + M2C_FIELD(arg3, s32 *, 0xC);
+    temp_r3 = arg3 + *(const s32 *) (arg3 + 0xC);
     if ((u32) temp_r3 < arg1) {
         return 0;
     }
-    return (u32) (temp_r3 + M2C_FIELD(arg3, s32 *, 8)) <= end;
+    return (u32) (temp_r3 + *(const s32 *) (arg3 + 8)) <= end;
 }
 
 void *fn_800A7F5C(void *arg0, void *arg1, s32 arg2, void *arg3) {
@@ -3446,6 +3446,20 @@ s32 fn_800C7CFC(void *arg0, s32 arg1) {
     M2C_FIELD(temp_r3, void **, 0x10) = M2C_FIELD(arg0, void **, 0x70);
     M2C_FIELD(arg0, void **, 0x70) = temp_r3;
     return 0;
+}
+
+M2C_UNK fn_800C7DA8(void *arg0) {
+    M2C_UNK fn_8000D810(void *);
+    void *next;
+    void *e;
+
+    e = M2C_FIELD(arg0, void **, 0x70);
+    while (e != NULL) {
+        next = M2C_FIELD(e, void **, 0x10);
+        fn_8000D810(e);
+        e = next;
+    }
+    M2C_FIELD(arg0, void **, 0x70) = NULL;
 }
 
 #pragma use_lmw_stmw on
