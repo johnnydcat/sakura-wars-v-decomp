@@ -4032,10 +4032,9 @@ void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
     M2C_FIELD(arg0, f32 *, 0xC) = c;
 }
 
-void fn_8039F728(f32 *arg0, f32 *arg1, f32 *arg2) {
+void fn_8039F728(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     f32 tmp[4];
-    f32 x1, y1, z1, w1;
-    f32 x2, y2, z2, w2;
+    f32 x1, w1, x2, y1, z2, z1, y2, w2;
 
     x1 = arg1[0];
     x2 = arg2[0];
@@ -4460,12 +4459,12 @@ void fn_803A0C68(void *arg0, const void *arg1) {
 
 s32 fn_803A0DFC(const f32 *arg0) {
     extern const f32 lbl_80575C04;
-    s32 r = lbl_80575C04 * arg0[0];
-    s32 g = lbl_80575C04 * arg0[1];
-    s32 b = lbl_80575C04 * arg0[2];
-    s32 a = lbl_80575C04 * arg0[3];
+    u8 r = (s32)(lbl_80575C04 * arg0[0]);
+    u8 g = (s32)(lbl_80575C04 * arg0[1]);
+    u8 a = (s32)(lbl_80575C04 * arg0[3]);
+    u8 b = (s32)(lbl_80575C04 * arg0[2]);
 
-    return (r & 0xFF) | ((g << 8) & 0xFF00) | (((b << 16) & 0xFF0000) | ((a << 24) & 0xFF000000));
+    return r | (g << 8) | ((a << 24) | (b << 16));
 }
 
 u32 fn_803A0E70(u32 arg0, u32 arg1) {
@@ -7092,6 +7091,8 @@ s32 fn_803ABC88(void) {
     return 0;
 }
 
+#pragma push
+#pragma auto_inline off
 #pragma cplusplus on
 extern "C" s32 fn_803ABD60(void *arg0) {
     void *node;
@@ -7109,6 +7110,7 @@ extern "C" s32 fn_803ABD60(void *arg0) {
     return 1;
 }
 #pragma cplusplus reset
+#pragma pop
 
 void fn_803AC3A0(s32 *out, s32 *src, s32 size) {
     s32 fn_803ACD98();
@@ -7237,8 +7239,8 @@ s32 fn_803ACD98(s32 arg0, const void *data, s32 size, s32 reserve) {
 s32 fn_803ACF1C(void *arg0, void *arg1, void *arg2, s32 arg3) {
     s32 fn_803ACF94(void *, void *, s32);
     void *memmove(void *, const void *, u32);
-    s32 len;
     s32 total;
+    s32 len;
     s32 rep;
 
     len = M2C_FIELD(arg1, s32 *, 4);
@@ -7248,7 +7250,7 @@ s32 fn_803ACF1C(void *arg0, void *arg1, void *arg2, s32 arg3) {
         return 0;
     }
     memmove((u8 *) rep + len + 0xC, arg2, arg3);
-    ((u8 *) rep + total)[0xC] = 0;
+    ((u8 *) rep)[total + 0xC] = 0;
     M2C_FIELD(rep, s32 *, 4) = total;
     return rep;
 }
