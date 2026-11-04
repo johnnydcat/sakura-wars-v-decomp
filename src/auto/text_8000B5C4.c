@@ -11982,6 +11982,20 @@ s32 fn_80051004(void) {
     return 0x272;
 }
 
+void fn_8005100C(void *arg0) {
+    M2C_UNK fn_803629D4(s32, f32 *);
+    extern s32 lbl_805709A0;
+    f32 sp8[4];
+
+    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
+        sp8[0] = M2C_FIELD(arg0, f32 *, 0x30);
+        sp8[1] = M2C_FIELD(arg0, f32 *, 0x34);
+        sp8[2] = M2C_FIELD(arg0, f32 *, 0x38);
+        sp8[3] = M2C_FIELD(arg0, f32 *, 0x3C);
+        fn_803629D4(lbl_805709A0, sp8);
+    }
+}
+
 void fn_80051060(void *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 4U) {
         M2C_FIELD((s8 *) arg0 + arg1 * 4, f32 *, 0x30) += farg0;
