@@ -65,19 +65,20 @@ void *fn_801ED4F0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_801EDA78(void *arg0) {
-    VObject *fn_8006418C(void *, s32);
-    s32 fn_800B4718(u64 *);
+#pragma cplusplus on
+extern "C" VChild *fn_8006418C(void *, s32);
+extern "C" s32 fn_800B4718(u64 *);
+extern "C" s32 fn_801EDA78(void *arg0) {
     void *temp = M2C_FIELD(arg0, void **, 0x34);
     u64 sp8;
 
     if (temp != NULL) {
-        sp8 = VObject_get(fn_8006418C(temp, 3));
+        sp8 = fn_8006418C(temp, 3)->get();
         return fn_800B4718(&sp8) != 0;
     }
     return 0;
 }
-
+#pragma cplusplus off
 void fn_801EDADC(s32 arg0) {
     M2C_UNK fn_801EDB18(s32);
     s32 fn_801EDD38();
