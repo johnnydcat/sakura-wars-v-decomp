@@ -252,6 +252,26 @@ void fn_803677D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     fn_803677E0(arg0, arg1, arg2, arg3, arg4, arg5, lbl_805756A8, lbl_805756A8);
 }
 
+u8 *fn_80367A20(u32 arg0) {
+    extern u8 lbl_803D8840[720];
+    extern u8 lbl_803D8930[];
+
+    switch (arg0 & 0xF000) {
+    case 0x0:
+        return lbl_803D8930;
+    case 0x1000:
+        return lbl_803D8930 + 0x10;
+    case 0x2000:
+        return lbl_803D8930 + 0x20;
+    case 0x3000:
+        return lbl_803D8930 + 0x30;
+    case 0x4000:
+        return lbl_803D8930 + 0x40;
+    default:
+        return lbl_803D8840;
+    }
+}
+
 void *fn_80367B4C(void) {
     extern u8 lbl_803D8840[720];
 
@@ -4426,11 +4446,9 @@ void fn_8037ED84(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 far
 }
 
 M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2) {
-    s8 *p;
-
-    p = arg0;
     while (arg2 != 0) {
-        *p++ = arg1;
+        *(s8 *) arg0 = arg1;
+        arg0 = (s8 *) arg0 + 1;
         arg2--;
     }
 }
