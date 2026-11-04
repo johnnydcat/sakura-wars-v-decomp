@@ -64,6 +64,13 @@ typedef struct Obj80362 {
     } unk1B4[8];
 } Obj80362;
 
+typedef struct Obj80339 {
+    u8 pad0[0xFC];
+    u8 unkFC[0x300];
+    u8 *unk3FC;
+    s32 unk400;
+} Obj80339;
+
 typedef struct ListNode {
     s32 prev;
     s32 next;
