@@ -18,10 +18,6 @@ typedef struct {
 #include "stdarg.h"
 #pragma function_align 4
 
-static inline s32 ReqIsDone(void *req) {
-    return M2C_FIELD(req, u32 *, 4) & 0x20000000;
-}
-
 typedef struct Color4f {
     f32 r;
     f32 g;
