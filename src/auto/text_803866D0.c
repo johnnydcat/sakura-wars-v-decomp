@@ -3655,11 +3655,10 @@ void fn_803A10FC(void) {
     fn_80346B00();
 }
 
-f32 fn_803A1194(s32 arg0) {
+f32 fn_803A1194(const f32 *arg0) {
     f64 fn_802247DC(f32);
-    const f32 *p = (const f32 *) arg0;
 
-    return fn_802247DC(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]);
+    return fn_802247DC(arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2]);
 }
 
 void fn_803A11D0(f32 *arg0, const f32 *arg1, const f32 *arg2) {
