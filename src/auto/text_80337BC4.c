@@ -7072,10 +7072,10 @@ void *fn_8035E644(void *arg0, s32 arg1) {
     fn_803A15D4(a->unkD0, a->mtx);
     fn_803A15E0(a->unkE0, a->mtx);
     fn_803A15EC(sp8, a->mtx);
-    z = -sp8[2];
-    a->unkF0 = lbl_80575600 * z;
+    z = lbl_80575600 * -sp8[2];
     a->unk1C = 0;
     a->flags |= 0x20000000;
+    a->unkF0 = z;
     return a;
 }
 
