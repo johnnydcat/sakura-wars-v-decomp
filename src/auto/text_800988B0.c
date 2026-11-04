@@ -28,6 +28,11 @@ s32 fn_80098B54(s32 arg0) {
     return 1;
 }
 
+extern u8 lbl_803EB1E8[];
+s32 fn_80098D98(M2C_UNK arg0, s32 arg1) {
+    return arg1 == 3;
+}
+
 s32 fn_80098DA8(s32 arg0) {
     return arg0 + 0x1C;
 }
