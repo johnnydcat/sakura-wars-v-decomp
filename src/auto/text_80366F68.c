@@ -1230,6 +1230,7 @@ void *fn_8036C3C8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    return arg0;
 }
 
 void fn_8036C5EC(void *arg0, void *arg1) {
