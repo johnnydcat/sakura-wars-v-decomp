@@ -97,6 +97,12 @@ static inline s32 InRangeU32(u32 lo, u32 x, u32 hi) {
 }
 
 #pragma cplusplus on
+struct VAlloc {
+    virtual void slot0();
+    virtual void *alloc(s32);
+    virtual void slot2();
+    virtual s32 align(void *, s32);
+};
 struct VObj {
     virtual void slot0();
     virtual void slot1();
