@@ -2154,6 +2154,31 @@ void *fn_8036C3C8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8036C51C(void *arg0) {
+    TimedList *list = (TimedList *) arg0;
+    TimedNode *node = list->head;
+    TimedNode *next;
+
+    while (node != NULL) {
+        next = node->next;
+        if (--node->timer < 0) {
+            if (node->prev != NULL) {
+                node->prev->next = node->next;
+            } else {
+                list->head = node->next;
+            }
+            if (node->next != NULL) {
+                node->next->prev = node->prev;
+            }
+            delete node;
+            list->count--;
+        }
+        node = next;
+    }
+}
+#pragma cplusplus reset
+
 void fn_8036C5EC(void *arg0, void *arg1) {
     void *next;
 
@@ -2879,18 +2904,20 @@ M2C_UNK fn_8036F064(void *arg0, u8 *arg1) {
     void fn_8036EBB0(void *, s32);
     f32 fn_80372FDC(void);
     f32 fn_80372FEC(void);
-    f64 height;
+    f32 height;
     f32 half;
     f32 hw;
     f32 hh;
+    f64 h;
 
     M2C_FIELD(arg0, s32 *, 0) = 0x52435348;
     M2C_FIELD(arg0, u32 *, 4) &= ~0x20000000;
     M2C_FIELD(arg0, f32 *, 0x68) = fn_80372FDC();
     height = fn_80372FEC();
+    h = height;
     half = lbl_80575734;
     hw = half * M2C_FIELD(arg0, f32 *, 0x68);
-    hh = half * (f32)height;
+    hh = half * (f32)h;
     M2C_FIELD(arg0, f32 *, 0x6C) = height;
     M2C_FIELD(arg0, f32 *, 0x4C) = hw;
     M2C_FIELD(arg0, f32 *, 0x50) = hh;
