@@ -1161,14 +1161,16 @@ ConnEntry *fn_80301D54(void) {
     extern u8 lbl_804DCBA0[];
     M2C_UNK memset(void *, s32, s32);
     ConnEntry *conn = (ConnEntry *) (lbl_804DCBA0 + 0x3C);
-    s32 i;
+    u8 i = 0;
 
-    for (i = 0; i < 4; i++, conn++) {
+    while (i < 4) {
         if (conn->state == 0) {
             memset(conn, 0, sizeof(ConnEntry));
             conn->self = conn;
             return conn;
         }
+        i++;
+        conn++;
     }
     return NULL;
 }
@@ -2648,15 +2650,34 @@ void fn_80314850(void *arg0, s32 *arg1) {
 
 void fn_80314860(void *arg0, u32 arg1) {
     extern void *__GXData;
-    u32 v = M2C_FIELD(arg0, u32 *, 0xC);
+    volatile u32 *fifo = (volatile u32 *) 0xCC008000;
+    const __vec2x32float__ *src = (const __vec2x32float__ *) ((u8 *) arg0 + 0x10);
+    volatile __vec2x32float__ *dst;
+    __vec2x32float__ a, b, c, d, e, f;
+    u32 color;
+    u32 zero;
 
-    *(volatile u8 *) 0xCC008000 = 0x10;
-    *(volatile u32 *) 0xCC008000 = (((31 - __cntlzw(arg1)) & 7) << 4) + 0x600 | 0xF0000;
-    *(volatile u32 *) 0xCC008000 = 0;
-    *(volatile u32 *) 0xCC008000 = 0;
-    *(volatile u32 *) 0xCC008000 = 0;
-    *(volatile u32 *) 0xCC008000 = v;
-    __psq_st0((void *) 0xCC008000, __psq_l0((u8 *) arg0 + 0x10, 0), 0);
+    *(volatile u8 *) fifo = 0x10;
+    *fifo = (((31 - __cntlzw(arg1)) & 7) << 4) + 0x600 | 0xF0000;
+    dst = (volatile __vec2x32float__ *) fifo;
+    color = M2C_FIELD(arg0, u32 *, 0xC);
+    zero ^= zero;
+    a = src[0];
+    b = src[1];
+    c = src[2];
+    d = src[3];
+    e = src[4];
+    f = src[5];
+    *fifo = zero;
+    *fifo = zero;
+    *fifo = zero;
+    *fifo = color;
+    *dst = a;
+    *dst = b;
+    *dst = c;
+    *dst = d;
+    *dst = e;
+    *dst = f;
     M2C_FIELD(__GXData, u16 *, 2) = 1;
 }
 
@@ -2982,6 +3003,36 @@ void __GXFlushTextureState(void) {
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x174);
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+void fn_80315F90(s32 arg0, s32 arg1) {
+    extern void *__GXData;
+    extern u32 lbl_80422730[];
+    void *gx = __GXData;
+    u8 *regs;
+    u32 *a;
+    u32 *b;
+    u32 reg;
+
+    if (arg0 == 0) {
+        a = &lbl_80422730[arg1];
+        b = &lbl_80422730[10 + arg1];
+    } else {
+        a = &lbl_80422730[5 + arg1];
+        b = &lbl_80422730[15 + arg1];
+    }
+    regs = (u8 *) gx + arg0 * 4;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    reg = M2C_FIELD(regs, u32 *, 0x180) & 0xFF000000;
+    reg = __rlwimi(reg, *a, 0, 8, 31);
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(regs, u32 *, 0x180) = reg;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    reg = M2C_FIELD(regs, u32 *, 0x1C0) & 0xFF00000F;
+    reg = __rlwimi(reg, *b, 0, 8, 27);
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(regs, u32 *, 0x1C0) = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
