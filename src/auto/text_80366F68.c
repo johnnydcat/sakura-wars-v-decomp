@@ -2436,11 +2436,11 @@ s32 fn_80372408(void) {
 void *fn_80372504(void *arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_80439370[];
 
-    M2C_FIELD(arg0, s32 *, 0) = 0x534C5048;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439370;
+    M2C_FIELD(arg0, s32 *, 0) = 0x534C5048;
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
