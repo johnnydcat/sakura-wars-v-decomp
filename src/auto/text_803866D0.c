@@ -1079,7 +1079,8 @@ void fn_803927B0(s64 arg0) {
     } else {
         return;
     }
-    lbl_8056E020[0x48 / 4] = lbl_80570B60 = var_r4;
+    lbl_8056E020[0x48 / 4] = var_r4;
+    lbl_80570B60 = var_r4;
 }
 
 s32 fn_80393074(s32 arg0, s32 arg1, s64 arg2);
@@ -1188,6 +1189,7 @@ void fn_80392D70(void *arg0, void **arg1) {
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     u32 sub;
     u32 tile;
+    u32 bytes;
 
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
@@ -1197,8 +1199,11 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     }
     tile = (arg4 >> 2) * ((arg1 + 3) >> 2);
     tile += arg3 >> 2;
-    sub = (arg3 & 3) + ((arg4 & 3) << 2);
-    return (sub + (tile << 4)) * (arg0 >> 3);
+    sub = arg3 & 3;
+    arg3 = (arg4 & 3) << 2;
+    bytes = arg0 >> 3;
+    sub += arg3;
+    return ((tile << 4) + sub) * bytes;
 }
 
 s32 fn_80393074(s32 arg0, s32 arg1, s64 arg2) {
@@ -2225,30 +2230,18 @@ void fn_8039D200(s32 arg0, s32 arg1) {
 
 void fn_8039D224(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056E020[];
-    s32 a;
-    s32 b;
-    s32 c;
 
-    a = arg0 != 0;
-    b = arg1 != 0;
-    c = arg2 != 0;
-    lbl_8056E020[1] = a;
-    lbl_8056E020[2] = b;
-    lbl_8056E020[3] = c;
+    lbl_8056E020[1] = (u32) (-arg0 | arg0) >> 31;
+    lbl_8056E020[2] = (u32) (-arg1 | arg1) >> 31;
+    lbl_8056E020[3] = (u32) (-arg2 | arg2) >> 31;
 }
 
 void fn_8039D260(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056E020[];
-    s32 a;
-    s32 b;
-    s32 c;
 
-    a = arg0 != 0;
-    b = arg1 != 0;
-    c = arg2 != 0;
-    lbl_8056E020[26] = a;
-    lbl_8056E020[27] = b;
-    lbl_8056E020[28] = c;
+    lbl_8056E020[26] = (u32) (-arg0 | arg0) >> 31;
+    lbl_8056E020[27] = (u32) (-arg1 | arg1) >> 31;
+    lbl_8056E020[28] = (u32) (-arg2 | arg2) >> 31;
 }
 
 void fn_8039D2CC(s32 arg0, f32 farg0, f32 farg1) {
