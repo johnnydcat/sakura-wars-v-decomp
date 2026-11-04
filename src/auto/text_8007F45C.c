@@ -63,6 +63,23 @@ void *fn_8007F45C(void *arg0, void *arg1) {
 void fn_8007F504(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
 }
+
+#pragma cplusplus on
+void *fn_8007F510(void *arg0, s32 arg1) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E8E68;
+        fn_8007F5A8(arg0);
+        delete M2C_FIELD(arg0, DelObj **, 0x3D4);
+        fn_80092E20((u8 *) arg0 + 0x9C, -1);
+        fn_80093D04(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 void fn_8007F608(void *arg0) {
