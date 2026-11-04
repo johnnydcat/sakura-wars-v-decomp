@@ -5598,8 +5598,10 @@ f32 fn_803A58AC(s32 arg0) {
     f32 var_f1;
 
     if (lbl_80570C2C != 0) {
+        var_f1 = (f32)arg0 / lbl_80575C30;
+    } else {
+        var_f1 = (f32)arg0 / lbl_80575C30;
     }
-    var_f1 = (f32)arg0 / lbl_80575C30;
     if (var_f1 > lbl_80575C34) {
         var_f1 = (f32)arg0 / lbl_80575C30;
     }
@@ -5962,19 +5964,6 @@ M2C_UNK fn_803AA978(s32 arg0) {
 s32 fn_803AA9C0(void) {
     return 0x5BFFC0;
 }
-
-#ifndef SWPAIR_TOP
-typedef struct { s32 x; s32 y; } SwPair;
-
-static inline SwPair SwPair_Swap(SwPair v) {
-    SwPair t;
-    SwPair r;
-    t = v;
-    r.y = __lwbrx(&t.x, 0);
-    r.x = __lwbrx(&t.y, 0);
-    return r;
-}
-#endif
 
 #pragma use_lmw_stmw on
 M2C_UNK fn_803AA9CC(void *arg0) {
