@@ -5272,6 +5272,22 @@ void fn_800349FC(void *arg0) {
     fn_80034AD8(arg0);
 }
 
+s32 fn_80034A90(void *arg0) {
+    void *data;
+    u32 raw;
+    s32 result;
+
+    data = M2C_FIELD(arg0, void **, 0x28);
+    result = 0;
+    if (M2C_FIELD(data, s32 *, 0x2C) == 0) {
+        raw = *M2C_FIELD(data, u32 **, 0x30);
+        result = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+    } else {
+        M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
+    }
+    return result;
+}
+
 void fn_80034AF8(void *arg0, s32 arg1) {
     M2C_UNK fn_80034A10();
     if ((arg1 >= (s32) M2C_FIELD(arg0, s32 *, 0x34)) || (arg1 < 0)) {
