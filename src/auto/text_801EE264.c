@@ -443,13 +443,13 @@ s32 fn_801F50F0(void *arg0) {
 }
 
 void fn_801F50F8(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
-    extern f32 lbl_8057448C;
+    void fn_801F5130(void *, void *);
     f32 pos[4];
 
     pos[0] = farg0;
     pos[1] = farg1;
     pos[2] = farg2;
-    pos[3] = lbl_8057448C;
+    pos[3] = 1.0f;
     fn_801F5130(arg0, pos);
 }
 
