@@ -10,6 +10,7 @@ typedef struct UnkTblEntry {
 extern const UnkTblEntry lbl_803BC480[];
 
 M2C_UNK fn_8018CC3C();
+M2C_UNK fn_801978CC();
 
 #pragma cplusplus on
 struct ActorVt {
@@ -14207,11 +14208,13 @@ extern "C" void fn_80147734(void *arg0) {
     ListTask *task;
     ListTask *next;
 
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x10000000)) {
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x10000000) {
+    } else {
         return;
     }
-    while (M2C_FIELD(arg0, ListTask **, 0x2C) != NULL) {
-        M2C_FIELD(arg0, ListTask **, 0x2C)->v06();
+    task = M2C_FIELD(arg0, ListTask **, 0x2C);
+    while (task != NULL) {
+        task->v06();
         task = M2C_FIELD(arg0, ListTask **, 0x2C);
         if (!(M2C_FIELD(task, u32 *, 4) & 0x08000000)) {
             break;
@@ -14222,8 +14225,9 @@ extern "C" void fn_80147734(void *arg0) {
             M2C_FIELD(arg0, void **, 0x2C) = NULL;
         }
         M2C_FIELD(arg0, ListTask **, 0x2C) = next;
+        task = M2C_FIELD(arg0, ListTask **, 0x2C);
     }
-    if (M2C_FIELD(arg0, void **, 0x2C) == NULL) {
+    if (task == NULL) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
     }
 }
