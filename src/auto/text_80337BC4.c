@@ -246,7 +246,7 @@ void fn_803398D0(void *arg0) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK fn_803387F0(void *);
     void fn_80339510(void *);
-    M2C_UNK fn_8035A870(void *);
+    void fn_8035A870(void *);
     M2C_UNK fn_80339540(void *);
     s32 i;
     s32 level;
@@ -1751,15 +1751,17 @@ s32 __PADDisableRecalibration(s32 disable) {
     s32 OSRestoreInterrupts(s32);
     s32 enabled;
     u8 flags;
+    s32 prev;
 
     enabled = OSDisableInterrupts();
     flags = *(u8 *) 0x800030E3;
+    prev = (flags & 0x40) >> 6;
     *(u8 *) 0x800030E3 = flags & ~0x40;
     if (disable != 0) {
         *(u8 *) 0x800030E3 |= 0x40;
     }
     OSRestoreInterrupts(enabled);
-    return (flags >> 6) & 1;
+    return prev;
 }
 
 #pragma pop
