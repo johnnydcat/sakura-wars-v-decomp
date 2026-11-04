@@ -2961,6 +2961,15 @@ void fn_803828B0(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_8038291C(Obj *arg0) {
+    arg0->slot5();
+    fn_80382794(arg0);
+    fn_80382704(arg0);
+    return 0;
+}
+#pragma cplusplus reset
+
 void fn_80382968(void) {
 
 }
@@ -3111,6 +3120,11 @@ void fn_80383FAC(f32 farg0) {
     s32 *p = lbl_8056B740;
 
     M2C_FIELD(p, f32 *, 0x1C) = farg0;
+}
+
+void fn_80383FBC(s32 arg0) {
+    extern s32 lbl_8056B740[24];
+    lbl_8056B740[5] = arg0;
 }
 
 void fn_80383FCC(void *arg0) {
