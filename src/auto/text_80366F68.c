@@ -4186,6 +4186,40 @@ u32 fn_8037EF34(u32 arg0) {
     return arg0;
 }
 
+void *fn_8037F1A8(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    extern u8 lbl_803DF4E0[];
+    void *base;
+    void *temp;
+
+    if (arg0 != NULL) {
+        if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
+            if (M2C_FIELD(arg0, void **, 0x1C) == NULL) {
+                M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x488) = M2C_FIELD(arg0, void **, 0x18);
+                temp = M2C_FIELD(arg0, void **, 0x18);
+                if (temp != NULL) {
+                    M2C_FIELD(temp, void **, 0x1C) = NULL;
+                }
+            } else {
+                M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x18) = M2C_FIELD(arg0, void **, 0x18);
+                temp = M2C_FIELD(arg0, void **, 0x18);
+                if (temp != NULL) {
+                    M2C_FIELD(temp, void **, 0x1C) = M2C_FIELD(arg0, void **, 0x1C);
+                }
+            }
+        }
+        base = arg0;
+        if (base != NULL) {
+            M2C_FIELD(base, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(base, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 u64 fn_8037F52C(void *arg0, s32 arg1, u64 mask) {
     u64 result = 0;
     u64 *entry = M2C_FIELD(arg0, u64 **, 0x1B0);
