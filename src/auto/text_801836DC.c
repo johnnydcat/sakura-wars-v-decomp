@@ -2248,7 +2248,7 @@ void fn_8019B430(s32 arg0) {
 }
 
 void fn_8019B844(void *arg0) {
-    M2C_UNK fn_8019D298();
+    void fn_8019D298();
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20000000)) {
         return;
     }
@@ -4643,13 +4643,10 @@ void fn_801BE388(void *arg0, s32 arg1) {
     void *temp_r5;
 
     temp_r5 = M2C_FIELD(arg0, void **, 0x46C);
-    if (temp_r5 == NULL) {
-        return;
-    }
-    if (!(M2C_FIELD(arg0, s32 *, 0xAC) & 2)) {
-        return;
-    }
-    if (M2C_FIELD(temp_r5, s32 *, 0xAC) & 4) {
+    if (temp_r5 != NULL && (M2C_FIELD(arg0, s32 *, 0xAC) & 2)) {
+        if (!(M2C_FIELD(temp_r5, s32 *, 0xAC) & 4)) {
+            goto end;
+        }
         switch (M2C_FIELD(temp_r5, s32 *, 0x94)) {
         case 2:
             index = 0;
@@ -4673,6 +4670,8 @@ void fn_801BE388(void *arg0, s32 arg1) {
             *(s32 *) (lbl_8056FF68 + (index + 0x90) * 4) = arg1 != 0;
         }
     }
+end:
+    return;
 }
 
 s32 fn_801BE694(void *arg0, void *arg1) {
@@ -4976,17 +4975,16 @@ void fn_801C3994(void *arg0, f32 farg0, f32 farg1) {
 M2C_UNK fn_801C3E70(void *arg0) {
     s32 fn_801C3EDC(void *, s32, void *);
     void *p;
-    s32 zero;
+    s32 ret;
 
     p = M2C_FIELD(arg0, void **, 0x48);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x2F0C) = fn_801C3EDC(arg0, M2C_FIELD(p, s32 *, 4), (u8 *) p + 0x2EF0);
-    zero = 0;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x2F14) = zero;
-    p = M2C_FIELD(arg0, void **, 0x48);
-    if (M2C_FIELD(p, s32 *, 0x2F0C) != 0) {
-        M2C_FIELD(p, s32 *, 0x2F18) = M2C_FIELD(p, s32 *, 0x2EF0);
+    ret = fn_801C3EDC(arg0, M2C_FIELD(p, s32 *, 4), (u8 *) p + 0x2EF0);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x2F0C) = ret;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x2F14) = 0;
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x2F0C) != 0) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x2F18) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x2EF0);
     } else {
-        M2C_FIELD(p, s32 *, 0x2F18) = zero;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x2F18) = 0;
     }
 }
 #pragma pop
