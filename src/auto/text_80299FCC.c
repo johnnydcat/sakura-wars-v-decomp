@@ -17,7 +17,7 @@ struct FxHandler {
     virtual void handle(void *owner, s32 arg1, s32 arg2);
 };
 
-extern "C" M2C_UNK fn_8029CEC0(s32, FxObj *);
+extern "C" void fn_8029CEC0(s32, void *);
 #pragma cplusplus off
 
 typedef struct {
