@@ -2700,6 +2700,25 @@ s32 fn_8022B43C(void *arg0) {
     return var_r31;
 }
 
+s32 fn_8022BEFC(s32 arg0, s32 arg1, s32 arg2) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    M2C_UNK fn_80237FF8(s32);
+    s32 fn_8022BC30(s32, s32, s32);
+    extern const u8 lbl_803CA7C8[];
+    s32 var_r31;
+
+    fn_802371E4();
+    if (arg2 & 0x1F) {
+        fn_80237FF8((s32) (lbl_803CA7C8 + 0x1C9));
+        var_r31 = -3;
+    } else {
+        var_r31 = fn_8022BC30(arg0, arg1, arg2);
+    }
+    fn_802371E8();
+    return var_r31;
+}
+
 s32 fn_8022C420(s32 arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
