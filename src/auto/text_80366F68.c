@@ -1251,6 +1251,11 @@ void fn_80372F2C(s32 arg0) {
     fn_8037D0E8(arg0, 0);
 }
 
+void fn_80372F94(void) {
+    extern u8 lbl_8050D7E0[208];
+    M2C_FIELD(lbl_8050D7E0, s32 *, 0xC4) = 0;
+}
+
 void *fn_80372FA8(void) {
     extern u8 lbl_8050D480[720];
 
@@ -2068,6 +2073,15 @@ void fn_8037E42C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
+}
+
+void fn_8037E968(void *arg0, void *arg1, void *arg2) {
+    f32 temp_f3;
+
+    temp_f3 = lbl_805757D0 - M2C_FIELD(arg2, f32 *, 0x44);
+    M2C_FIELD(arg2, f32 *, 0x18) = (M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8)) * temp_f3;
+    M2C_FIELD(arg2, f32 *, 0x1C) = (M2C_FIELD(arg2, f32 *, 0xC) - M2C_FIELD(arg1, f32 *, 0xC)) * temp_f3;
+    M2C_FIELD(arg2, f32 *, 0x20) = (M2C_FIELD(arg2, f32 *, 0x10) - M2C_FIELD(arg1, f32 *, 0x10)) * temp_f3;
 }
 
 extern f32 lbl_805757E8;
