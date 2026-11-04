@@ -1869,6 +1869,15 @@ void fn_800B4A54(struct { u8 pad[4]; f32 unk4; s32 unk8; s32 unkC; s32 unk10; s3
     }
 }
 
+f32 fn_800B4E48(void *arg0, void *arg1, f32 farg0) {
+    extern f32 lbl_80571DD4;
+    extern f32 lbl_80571DE0;
+    f32 temp_f4;
+
+    temp_f4 = lbl_80571DD4 - farg0;
+    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * (lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4) * farg0)));
+}
+
 void *fn_800B4ED0(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -3833,6 +3842,29 @@ void fn_800C9FF8(void *arg0) {
     fn_800D7EF0(arg0, lbl_8043B210, (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44));
     fn_800D7F0C(arg0);
 }
+
+#pragma cplusplus on
+extern "C" void *fn_800CA170(void *arg0, s32 arg1) {
+    extern u8 lbl_803ECC30[];
+    DelObj10 *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, DelObj10 **, 0x54);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803ECC30;
+        if (child != NULL) {
+            delete child;
+            M2C_FIELD(arg0, void **, 0x54) = NULL;
+        }
+        if (arg0 != NULL) {
+            fn_80017824(arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
 
 void fn_800CA2F0(void *arg0) {
     struct V3 {
