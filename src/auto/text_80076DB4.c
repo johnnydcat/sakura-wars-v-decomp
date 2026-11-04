@@ -217,7 +217,7 @@ s32 fn_80078364(void *arg0, u16 *arg1, s32 arg2, u32 arg3, u32 arg4) {
         if (arg3 > 99 || arg4 > 99) {
             return 0;
         }
-        *arg1 = arg4 | (arg2 << 14) | (arg3 << 7);
+        *arg1 = (arg2 << 14) | (arg3 << 7) | arg4;
         return 1;
     default:
         return 0;
