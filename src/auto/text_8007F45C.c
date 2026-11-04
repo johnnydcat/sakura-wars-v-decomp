@@ -78,6 +78,22 @@ void *fn_8007F510(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+void fn_8007F5A8(void *arg0) {
+    Obj *node;
+    Obj *cur;
+
+    node = M2C_FIELD(arg0, Obj **, 0x94);
+    while (node != NULL) {
+        cur = node;
+        node = M2C_FIELD(node, Obj **, 0x21C);
+        cur->destroy();
+    }
+    M2C_FIELD(arg0, void **, 0x94) = NULL;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma dont_inline off
