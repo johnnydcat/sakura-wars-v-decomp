@@ -245,12 +245,14 @@ void *fn_803B0CB4(void *arg0, s32 arg1) {
     void fn_803B27B8(s32);
     void *fn_803B14DC(void *, s32);
     extern u8 lbl_8043A020[];
+    s32 base;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x48) = lbl_8043A020;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0), u8 **, 0x10) = lbl_8043A020 + 0x34;
         M2C_FIELD(arg0, u8 **, 0x60) = lbl_8043A020 + 0x1C;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x160) = (s32) arg0 + 0x68 - M2C_FIELD(arg0, s32 *, 0);
+        base = M2C_FIELD(arg0, s32 *, 0);
+        M2C_FIELD(base, s32 *, 0x160) = (s32) arg0 + 0x68 - base;
         fn_803B27B8(M2C_FIELD(arg0, s32 *, 0));
         fn_803B14DC((char *) arg0 + 0x50, 0);
         fn_803B01F0((struct VInit *) arg0, 0);
@@ -405,7 +407,7 @@ void fn_803B137C(void *arg0, s32 arg1) {
         return;
     }
     for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
-        if (M2C_FIELD((char *) arg0 + i * 4, u32 *, 0x18) == (u32) arg1) {
+        if ((u32) arg1 == M2C_FIELD((char *) arg0 + i * 4, u32 *, 0x18)) {
             M2C_FIELD((char *) arg0 + i * 4, u32 *, 0x18) = 0;
             return;
         }
