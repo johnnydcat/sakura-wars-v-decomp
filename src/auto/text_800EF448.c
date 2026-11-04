@@ -11274,6 +11274,13 @@ s32 fn_8012E454(s32 arg0, s32 arg1) {
     return 0x60;
 }
 
+s32 fn_8012E488(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
+    fn_8037EDD0(arg0 + 0x4CC, arg1, 0x60);
+    M2C_FIELD(arg0, s32 *, 0x548) = 1;
+    return 0x60;
+}
+
 s32 fn_8012E640(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0x1C) + 0x4CC;
 }
