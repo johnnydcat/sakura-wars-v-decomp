@@ -2244,6 +2244,12 @@ s32 fn_80393C0C(s32 arg0, s32 arg1) {
     return arg0 + arg1;
 }
 
+static inline s32 fn_803940E4_enabled(void) {
+    extern s32 lbl_80570B7C;
+
+    return lbl_80570B7C;
+}
+
 #pragma push
 #pragma dont_inline on
 void fn_803940E4(void) {
@@ -7783,15 +7789,22 @@ void fn_803A966C(void *arg0, void *arg1) {
     void fn_803A580C();
     void fn_803A57F4();
     extern f32 lbl_80575C2C;
+    f32 x, y, z, r, g, b;
 
     if (arg0 != NULL && arg1 != NULL) {
-        M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0);
-        M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(arg1, f32 *, 4);
-        M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg1, f32 *, 8);
-        M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_FIELD(arg1, s32 *, 0x10) / lbl_80575C2C;
-        M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_FIELD(arg1, s32 *, 0x14) / lbl_80575C2C;
-        M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_FIELD(arg1, s32 *, 0x18) / lbl_80575C2C;
+        r = (f32) M2C_FIELD(arg1, s32 *, 0x10) / lbl_80575C2C;
+        g = (f32) M2C_FIELD(arg1, s32 *, 0x14) / lbl_80575C2C;
+        b = (f32) M2C_FIELD(arg1, s32 *, 0x18) / lbl_80575C2C;
+        x = M2C_FIELD(arg1, f32 *, 0);
+        y = M2C_FIELD(arg1, f32 *, 4);
+        z = M2C_FIELD(arg1, f32 *, 8);
+        M2C_FIELD(arg0, f32 *, 0) = x;
+        M2C_FIELD(arg0, f32 *, 4) = y;
+        M2C_FIELD(arg0, f32 *, 8) = z;
+        M2C_FIELD(arg0, f32 *, 0x10) = r;
         M2C_FIELD(arg0, s32 *, 0x38) = -1;
+        M2C_FIELD(arg0, f32 *, 0x14) = g;
+        M2C_FIELD(arg0, f32 *, 0x18) = b;
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(arg1, s32 *, 0xC);
