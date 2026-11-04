@@ -2366,6 +2366,40 @@ s32 fn_8022811C(void) {
     return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
 }
 
+void TRKPostInterruptEvent(void) {
+    extern u8 gTRKState[164];
+    extern u8 gTRKCPUState[1072];
+    M2C_UNK fn_802282E8(s32 *, s32, s32 *, M2C_UNK, M2C_UNK);
+    void fn_80225B40(void *, s32);
+    M2C_UNK fn_80225A74(void *);
+    u8 event[12];
+    s32 value;
+    s32 size;
+    s32 type;
+
+    if (M2C_FIELD(gTRKState, s32 *, 0x9C) != 0) {
+        M2C_FIELD(gTRKState, s32 *, 0x9C) = 0;
+        return;
+    }
+    switch ((u16) M2C_FIELD(gTRKCPUState, s32 *, 0x2F8)) {
+    case 0x700:
+    case 0xD00:
+        size = 4;
+        fn_802282E8(&value, M2C_FIELD(gTRKCPUState, s32 *, 0x80), &size, 0, 1);
+        if (value == 0x0FE00000) {
+            type = 5;
+        } else {
+            type = 3;
+        }
+        break;
+    default:
+        type = 4;
+        break;
+    }
+    fn_80225B40(event, type);
+    fn_80225A74(event);
+}
+
 void fn_80228F9C(s32 arg0) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80226C50(s32, s32 *, M2C_UNK);
