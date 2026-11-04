@@ -870,9 +870,9 @@ void *fn_801E61BC(void *arg0) {
 }
 
 void fn_801E64AC(void *arg0) {
-    extern f32 lbl_80574228;
-    extern f32 lbl_8057422C;
-    extern f32 lbl_80574230;
+    extern const f32 lbl_80574228;
+    extern const f32 lbl_8057422C;
+    extern const f32 lbl_80574230;
     s32 fn_8000FD20();
     s32 fn_8001787C(M2C_UNK);
     M2C_UNK fn_800BF478(s32, M2C_UNK);
