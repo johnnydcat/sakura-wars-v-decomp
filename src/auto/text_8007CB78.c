@@ -121,6 +121,29 @@ void *fn_8007E4F0(void *arg0, M2C_UNK arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+void *fn_8007E540(void *arg0, s32 arg1) {
+    Node8007E *node;
+    Node8007E *cur;
+
+    if (arg0 != 0) {
+        node = M2C_FIELD(arg0, Node8007E **, 0x94);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E8C10;
+        while (node != 0) {
+            cur = node;
+            node = node->next;
+            cur->destroy();
+        }
+        M2C_FIELD(arg0, Node8007E **, 0x94) = 0;
+        fn_80093D04(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_8007E5E0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
