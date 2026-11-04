@@ -2410,6 +2410,14 @@ void fn_800BA7B4(void *arg0) {
     }
 }
 
+M2C_UNK fn_800BB240(void *arg0, void *arg1) {
+    void *fn_800BAA9C(void *);
+
+    while (*(s8 *) arg1 != 0) {
+        arg1 = fn_800BAA9C(arg0);
+    }
+}
+
 void fn_800BB2C4(void *arg0, s32 arg1) {
     extern f32 lbl_80571E40;
     s32 temp_r0;
