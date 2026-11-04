@@ -1062,20 +1062,17 @@ s32 fn_80226818(s32 *arg0, s32 *arg1) {
     M2C_UNK OSReport(const char *, ...);
     M2C_UNK fn_80226900(TRKMessageBuffer *, s32);
     extern u8 lbl_8040C340[40];
-    s32 one;
     s32 err;
     s32 i;
     TRKMessageBuffer *buf;
 
     err = 0x300;
-    i = 0;
-    one = 1;
     *arg1 = 0;
-    for (; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         buf = TRKGetBuffer(i);
         if (buf->isInUse == 0) {
             fn_80226900(buf, 1);
-            buf->isInUse = one;
+            buf->isInUse = 1;
             err = 0;
             *arg1 = (s32) buf;
             *arg0 = i;
@@ -1083,7 +1080,7 @@ s32 fn_80226818(s32 *arg0, s32 *arg1) {
         }
     }
     if (err == 0x300) {
-        OSReport((const char *) lbl_8040C340);
+        ((s32 (*)(const char *)) OSReport)((const char *) lbl_8040C340);
     }
     return err;
 }
