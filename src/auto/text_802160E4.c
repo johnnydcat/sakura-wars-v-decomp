@@ -10,12 +10,10 @@ static inline void TRKDoStep(void) {
 
     M2C_FIELD(lbl_8044DF58, s32 *, 0) = 1;
     M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) = (M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) | 0x400) & ~0x8000;
-    if (M2C_FIELD(lbl_8044DF58, s32 *, 4) == 0 || M2C_FIELD(lbl_8044DF58, s32 *, 4) == 1) {
-        u8 *s = lbl_8044DF58;
-
-        if (M2C_FIELD(s, s32 *, 4) == 0) {
-            M2C_FIELD(s, s32 *, 8)--;
-        }
+    switch (M2C_FIELD(lbl_8044DF58, s32 *, 4)) {
+    case 0:
+        M2C_FIELD(lbl_8044DF58, s32 *, 8)--;
+        break;
     }
     TRKTargetSetStopped(0);
 }
@@ -532,6 +530,28 @@ void fn_80229938(s8 arg0) {
 u8 fn_80229940(void) {
     extern u8 lbl_805700E0;
     return lbl_805700E0;
+}
+
+void fn_80229948(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern u8 lbl_803CA768[];
+    extern u8 lbl_8044E4F0[];
+    s32 *p = (s32 *) lbl_8044E4F0;
+
+    p[1] = (s32) lbl_803CA768;
+    if (p[0] == 0) {
+        memset((u8 *) p + 8, 0, 0x340);
+        memset((u8 *) p + 0x348, 0, 0x400);
+        memset((u8 *) p + 0x748, 0xFF, 0x100);
+        memset((u8 *) p + 0x848, 0, 0x20);
+        M2C_FIELD(p, s32 *, 0x868) = 0;
+        M2C_FIELD(p, s32 *, 0x86C) = 0;
+        M2C_FIELD(p, s32 *, 0x870) = 0;
+        M2C_FIELD(p, s32 *, 0x874) = 0;
+        M2C_FIELD(p, s32 *, 0x878) = -1;
+        M2C_FIELD(p, s32 *, 0x87C) = 1;
+    }
+    p[0] = p[0] + 1;
 }
 
 void fn_80229AB8(void) {
