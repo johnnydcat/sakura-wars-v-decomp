@@ -194,7 +194,6 @@ void fn_80155788(void *arg0) {
     extern f32 lbl_80572FFC;
     f32 v;
     f32 var_f3;
-    f32 zero;
 
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x45C) == 2) {
         var_f3 = ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000)
@@ -207,10 +206,9 @@ void fn_80155788(void *arg0) {
     } else {
         var_f3 = ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000)
                      ? lbl_80572FF0 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
-        zero = lbl_80572FF0;
         v = M2C_FIELD(arg0, f32 *, 0x50) - lbl_80572FFC * var_f3;
         M2C_FIELD(arg0, f32 *, 0x50) = v;
-        if (v <= zero) {
+        if (v <= lbl_80572FF0) {
             M2C_FIELD(arg0, f32 *, 0x50) = v + M2C_FIELD(arg0, f32 *, 0x58);
         }
     }
