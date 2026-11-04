@@ -20,10 +20,10 @@ static inline void WriteMTXPS4x3(const __vec2x32float__ *src, volatile __vec2x32
 
 #pragma cplusplus on
 struct VSlotsArg {
-    virtual void s00(); virtual void s01(); virtual void s02();
-    virtual void s03(void *);
+    virtual void s00();
+    virtual void s01(void *);
 };
-extern "C" { static inline void CallSlot03Arg(void *p, void *a) { ((VSlotsArg *) p)->s03(a); } }
+extern "C" { static inline void CallSlot01Arg(void *p, void *a) { ((VSlotsArg *) p)->s01(a); } }
 struct VSlots {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
@@ -2854,13 +2854,30 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern void *__GXData;
+    void *gx = __GXData;
     u32 reg;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
     reg = 0;
-    reg = __rlwimi(__rlwimi(__rlwimi(reg, arg1, 0, 31, 31), arg0, 1, 30, 30), 0x44, 24, 0, 7);
+    reg = __rlwimi(reg, arg1, 0, 31, 31);
+    reg = __rlwimi(reg, arg0, 1, 30, 30);
+    reg = __rlwimi(reg, 0x44, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(__GXData, u16 *, 2) = 0;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+void fn_80316C30(u32 arg0, u32 arg1) {
+    extern void *__GXData;
+    void __GXFlushTextureState(void);
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, u32 *, 0x7C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x7C), arg1, 22, 9, 9);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x7C);
+    __GXFlushTextureState();
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = arg0 | 0x68000000;
+    __GXFlushTextureState();
 }
 
 #pragma push
