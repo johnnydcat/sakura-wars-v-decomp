@@ -7072,6 +7072,30 @@ extern "C" void fn_801B9C84(void *arg0) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801B9D28(s32 arg0, void *arg1) {
+    void *fn_8000D760(s32);
+    void *p;
+    void *n;
+
+    p = (void *) (arg0 + 0x28);
+    while (M2C_FIELD(p, void **, 0x1C) != NULL) {
+        p = M2C_FIELD(p, void **, 0x1C);
+    }
+    n = fn_8000D760(0x20);
+    M2C_FIELD(p, void **, 0x1C) = n;
+    M2C_FIELD(n, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(n, s32 *, 4) = M2C_FIELD(arg1, s32 *, 4);
+    M2C_FIELD(n, s32 *, 8) = M2C_FIELD(arg1, s32 *, 8);
+    M2C_FIELD(n, s32 *, 0xC) = M2C_FIELD(arg1, s32 *, 0xC);
+    M2C_FIELD(n, s32 *, 0x10) = M2C_FIELD(arg1, s32 *, 0x10);
+    M2C_FIELD(n, s32 *, 0x14) = M2C_FIELD(arg1, s32 *, 0x14);
+    M2C_FIELD(n, s32 *, 0x1C) = 0;
+    M2C_FIELD(n, s32 *, 0x18) = 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_801B9E30(s32 arg0) {
@@ -7327,6 +7351,35 @@ s32 fn_801BD224(void *arg0) {
     fn_801CCE20(M2C_FIELD(arg0, void **, 0x4BC), fn_800116AC(), 0);
     return 1;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801B3B30(void *);
+extern "C" void fn_801BD2D4(void *arg0) {
+    void *info;
+    void *owner;
+    void *mode;
+    ActorVt *child;
+
+    if (M2C_FIELD(arg0, s32 *, 0xB4) & 0x10) {
+        info = M2C_FIELD(arg0, void **, 0x21C);
+        owner = M2C_FIELD(info, void **, 0x20);
+        if (owner == NULL || (mode = M2C_FIELD(info, void **, 0x18)) == NULL || M2C_FIELD(mode, u8 *, 0xC) <= 4) {
+            owner = NULL;
+        } else {
+            owner = M2C_FIELD(owner, void **, 0x10);
+        }
+        if (owner != NULL) {
+            fn_801B3B30(arg0);
+        }
+        child = M2C_FIELD(arg0, ActorVt **, 0x4BC);
+        if (child != NULL) {
+            child->v11();
+            M2C_FIELD(arg0, void **, 0x4BC) = NULL;
+        }
+        M2C_FIELD(arg0, s32 *, 0xB4) &= 0xFFFFFFEF;
+    }
+}
+#pragma cplusplus reset
 
 s32 fn_801BD37C(void *arg0) {
     void *temp_r3;
