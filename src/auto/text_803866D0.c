@@ -218,6 +218,12 @@ void fn_80388528(void) {
     fn_8038C190();
 }
 
+void fn_803886F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5) {
+    M2C_UNK fn_8038CCEC(s32, s32, s32);
+
+    fn_8038CCEC(M2C_FIELD(arg0, s32 *, 0x10), arg2, arg3);
+}
+
 void fn_80388B9C(s32 arg0) {
     extern s32 lbl_80570AE8;
     lbl_80570AE8 = arg0;
