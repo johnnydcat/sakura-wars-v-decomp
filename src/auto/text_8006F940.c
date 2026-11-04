@@ -111,7 +111,7 @@ void fn_8006FF48(void *arg0) {
 }
 
 void fn_8006FF74(void *arg0) {
-    M2C_UNK fn_8006FA9C();
+    void fn_8006FA9C();
     M2C_UNK fn_8006FA7C(void *);
     M2C_UNK fn_8009429C(void *, s32 *);
     s32 sp8;
