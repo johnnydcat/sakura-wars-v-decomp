@@ -1330,6 +1330,25 @@ s32 fn_8036B830(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+s32 fn_8036B878(void *arg0, s32 arg1) {
+    s32 fn_8036B8E0(void *, s32, s32, s32);
+    s32 fn_8036B998(void *, s32, s32, s32);
+    void *temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, void **, 0x40);
+    if (temp_r5 == NULL) {
+        return 0;
+    }
+    if (M2C_FIELD(temp_r5, s32 *, 0x90) == 0) {
+        return 0;
+    }
+    if (M2C_FIELD(temp_r5, s32 *, 0x78) == 1) {
+        return fn_8036B8E0(arg0, 0, 0, arg1);
+    } else {
+        return fn_8036B998(arg0, 0, 0, arg1);
+    }
+}
+
 void fn_8036B8D0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x50) = arg1;
 }
