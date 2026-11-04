@@ -1875,7 +1875,7 @@ M2C_UNK fn_80012CC4(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_80012D08(void *arg0, s32 arg1) {
+void fn_80012D08(void *arg0, s32 arg1) {
     M2C_UNK fn_80230C80(void *);
 
     if (arg1 == 0) {
