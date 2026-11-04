@@ -7339,7 +7339,7 @@ s32 fn_8010C13C(void *arg0, s32 arg1) {
         if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xAC) & 2)) {
             return 0;
         }
-        return Slot60_IsEmpty(arg0, arg1);
+        return M2C_FIELD((u8 *) arg0 + (arg1 << 2), s32 *, 0x60) <= 0;
     }
     return fn_801C8110(arg0, arg1);
 }
@@ -11457,6 +11457,20 @@ void *fn_8012233C(void *arg0) {
     M2C_FIELD(self, const void **, 0x7C) = &tbl[0x578];
     M2C_FIELD(self, s32 *, 0xA4) = -1;
     return self;
+}
+
+void fn_80122434(void *arg0) {
+    M2C_UNK fn_803ABC68();
+    M2C_UNK fn_801C19C8();
+
+    fn_803ABC68(arg0);
+    if (M2C_FIELD(arg0, s32 *, 0xA4) >= 0) {
+        if (--M2C_FIELD(arg0, s32 *, 0xA4) < 0) {
+            if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
+                fn_801C19C8(M2C_FIELD(arg0, s32 *, 0x4C), 0x14);
+            }
+        }
+    }
 }
 
 #pragma dont_inline on
