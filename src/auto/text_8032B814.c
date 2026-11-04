@@ -84,6 +84,26 @@ void fn_8032BD50(Obj8032B814 *arg0, u32 arg1, u8 arg2) {
     arg0->colors[arg1 >> 3].c[arg1 & 3] = arg2;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8032C8E0(Base8032B814 *arg0, s32 arg1) {
+    extern s32 lbl_804E73B8[];
+    void *p;
+    u16 size;
+
+    if (arg1 != 0) {
+        size = (arg1 + 1) * 2;
+        if (size > M2C_FIELD(arg0, u16 *, 0xF8)) {
+            arg0->fn68();
+            p = fn_803427D0(lbl_804E73B8[0], size);
+            M2C_FIELD(arg0, void **, 0xD4) = p;
+            if (p != NULL) {
+                M2C_FIELD(arg0, u16 *, 0xF8) = size;
+            }
+        }
+    }
+}
+#pragma cplusplus off
+
 void fn_8032C960(void *arg0) {
     M2C_UNK fn_803427E0(s32, s32);
     extern s32 lbl_804E73B8[];
