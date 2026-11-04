@@ -285,7 +285,7 @@ s32 fn_80164E5C(void *arg0) {
 
 void fn_80164EF0(void *arg0) {
     extern void *lbl_8056FFC8;
-    extern f32 lbl_80573158;
+    extern const f32 lbl_80573158;
     u32 masked;
 
     M2C_FIELD(arg0, s32 *, 0xF0) &= ~0x2000;
