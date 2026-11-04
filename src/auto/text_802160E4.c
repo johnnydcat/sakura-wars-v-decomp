@@ -12401,7 +12401,7 @@ s32 fn_80282AFC(void *arg0, s32 arg1, s32 *arg2) {
 }
 
 s32 fn_80282B20(void *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80283600(void *, s32, s32 *);
+    s32 fn_80283600();
     s32 fn_802856DC(void *, s32, s32 *);
     s32 state;
 
@@ -12416,7 +12416,7 @@ s32 fn_80282B20(void *arg0, s32 arg1, s32 *arg2) {
 }
 
 s32 fn_80282B44(void *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80283660(void *, s32, s32 *);
+    s32 fn_80283660();
     s32 fn_8028573C(void *, s32, s32 *);
     s32 state;
 
@@ -12431,7 +12431,7 @@ s32 fn_80282B44(void *arg0, s32 arg1, s32 *arg2) {
 }
 
 s32 fn_80282B68(void *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802836C0(void *, s32, s32 *);
+    s32 fn_802836C0();
     s32 fn_8028579C(void *, s32, s32 *);
     s32 state;
 
@@ -12446,7 +12446,7 @@ s32 fn_80282B68(void *arg0, s32 arg1, s32 *arg2) {
 }
 
 s32 fn_80282B8C(void *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80283734(void *, s32, s32 *);
+    s32 fn_80283734();
     s32 fn_802857FC(void *, s32, s32 *);
     s32 state;
 
