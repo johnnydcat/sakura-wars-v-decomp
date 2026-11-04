@@ -676,6 +676,29 @@ s32 fn_8000EF38(void) {
     return fn_8000F1A8(lbl_8056FC78);
 }
 
+#pragma cplusplus on
+extern "C" u8 lbl_803DFB20[];
+extern "C" void *lbl_8056FC78;
+extern "C" void *fn_8000EFE0(void *arg0, s32 arg1) {
+    DelObj10 *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, DelObj10 **, 0x40);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFB20;
+        delete child;
+        M2C_FIELD(arg0, void **, 0x40) = NULL;
+        if (lbl_8056FC78 == arg0) {
+            lbl_8056FC78 = NULL;
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_8000F084(void) {
 
 }
