@@ -9,6 +9,18 @@ typedef struct UnkTblEntry {
 
 extern const UnkTblEntry lbl_803BC480[];
 
+typedef struct UnkVec3 {
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkVec3;
+
+static inline void UnkVec3_Set(UnkVec3 *v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
 M2C_UNK fn_8018CC3C();
 M2C_UNK fn_801978CC();
 
