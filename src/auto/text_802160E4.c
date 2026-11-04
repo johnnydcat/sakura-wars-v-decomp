@@ -9351,6 +9351,19 @@ s32 fn_80280DD8(void) {
     return 0;
 }
 
+#pragma push
+#pragma dont_inline on
+s32 fn_80280DE0(s32 arg0) {
+    if (fn_80280CE4(arg0, 8) != 1 && fn_802709D8(arg0, M2C_FIELD(arg0, s32 *, 0x2208)) == 1) {
+        fn_80280CD4(arg0, 8, 1);
+    }
+    if (fn_80280CC4(arg0, 8) != 1 && fn_802709A0(arg0, M2C_FIELD(arg0, s32 *, 0x2208)) == 1) {
+        fn_80280CB4(arg0, 8, 1);
+    }
+    return 0;
+}
+#pragma pop
+
 #pragma use_lmw_stmw on
 s32 fn_80280E78(void *arg0) {
     void fn_802702E0(void *, s32, s32, void *);
