@@ -5149,6 +5149,23 @@ s32 fn_803A3E4C(u16 *arg0, void *arg1) {
     return 1;
 }
 
+s32 fn_803A3EA0(u16 *arg0, void *arg1) {
+    u32 v;
+
+    if (arg0 == NULL || arg1 == NULL) {
+        return 0;
+    }
+    v = SwapU16(*arg0);
+    if (v == 0) {
+        M2C_FIELD(arg1, s32 *, 8) = 0;
+    } else if (v == 1) {
+        M2C_FIELD(arg1, s32 *, 8) = 2;
+    } else {
+        M2C_FIELD(arg1, s32 *, 8) = 1;
+    }
+    return 1;
+}
+
 s32 fn_803A40D8(void *arg0, void *arg1) {
     f32 sp8[4];
 
