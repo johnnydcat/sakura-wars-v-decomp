@@ -1264,6 +1264,23 @@ s32 OSGetTick(void) {
     return M2C_ERROR(/* unknown instruction: mftb $r3, 0x10c */);
 }
 
+u64 __OSGetSystemTime(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    u64 OSGetTime(void);
+    M2C_UNK level;
+    u64 time;
+    u64 *adjust;
+    u64 result;
+
+    level = OSDisableInterrupts();
+    time = OSGetTime();
+    adjust = (u64 *)0x800030D8;
+    result = *adjust + time;
+    OSRestoreInterrupts(level);
+    return result;
+}
+
 s32 fn_80355030(void) {
     extern s32 IpcBufferHi_80570788;
     return IpcBufferHi_80570788;
@@ -2849,15 +2866,21 @@ u8 *fn_80365348(u8 *arg0, u32 arg1) {
     u8 *base = M2C_FIELD(arg0, u8 **, 0xDAC);
     u8 *ret;
     u32 *entry;
+    u32 key;
 
     if (base == NULL || M2C_FIELD(arg0, s32 *, 0xDB0) == 0) {
         return NULL;
     }
     ret = NULL;
     entry = M2C_FIELD(arg0, u32 **, 0xDB8) + M2C_FIELD(arg0, u32 **, 0xDBC)[arg1 % M2C_FIELD(arg0, u32 *, 0xDD0)] * 2;
-    while (entry[0] != 0 || entry[1] != 0) {
-        if (arg1 == entry[0]) {
-            ret = base + entry[1] + 0x10;
+    for (;;) {
+        key = entry[0];
+        if (key == 0 && entry[1] == 0) {
+            break;
+        }
+        if (arg1 == key) {
+            entry = (u32 *)(base + entry[1]);
+            ret = (u8 *)entry + 0x10;
             break;
         }
         entry += 2;
