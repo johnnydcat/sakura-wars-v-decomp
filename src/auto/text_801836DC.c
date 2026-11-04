@@ -79,6 +79,11 @@ struct ListObj {
     virtual ~ListObj();
 };
 
+struct StateObj {
+    virtual void v00();
+    virtual void SetState(s32 state);
+};
+
 struct UpdateObj {
     virtual void v00();
     virtual void v01();
