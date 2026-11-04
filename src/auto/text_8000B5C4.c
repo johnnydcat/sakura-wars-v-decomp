@@ -5818,6 +5818,7 @@ s32 fn_80021FC4(UnkStack80021FC4 *arg0) {
 
 s32 fn_80022054(UnkStack80021FC4 *arg0) {
     void fn_80022728(void *, u8 *, s32);
+    s32 *count;
     s32 n;
 
     if (arg0->flags & 0x40000000) {
@@ -5826,7 +5827,8 @@ s32 fn_80022054(UnkStack80021FC4 *arg0) {
     if (arg0->count == 0) {
         return 0;
     }
-    n = ++arg0->count;
+    count = &arg0->count;
+    n = ++*count;
     if (n >= arg0->max) {
         UnkStack_Overflow(arg0);
         return 0;
@@ -13383,6 +13385,24 @@ void fn_8004EF3C(void *arg0, void *arg1, M2C_UNK arg2) {
 
 s32 fn_8004EF9C(void) {
     return 0x2C3;
+}
+
+void fn_8004EFA4(void *arg0) {
+    s32 fn_80022E70(void *);
+    M2C_UNK fn_8004F1D0(void *);
+    void fn_8004F454(void *);
+
+    M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(arg0, void **, 0x1C);
+    while (M2C_FIELD(arg0, void **, 0x30) != NULL && fn_80022E70(M2C_FIELD(arg0, void **, 0x30)) != 0) {
+        M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void **, 0x1C);
+    }
+    if (M2C_FIELD(arg0, void **, 0x30) != NULL) {
+        fn_8004F1D0(arg0);
+        fn_8004F454(arg0);
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x10000000);
+    } else {
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x40000000);
+    }
 }
 
 void fn_8004F0B8(void *arg0) {
