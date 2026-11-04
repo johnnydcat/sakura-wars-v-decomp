@@ -2570,6 +2570,8 @@ void *OSAllocFromMEM1ArenaLo(u32 size, u32 align) {
     return (void *) ptr;
 }
 
+#pragma push
+#pragma auto_inline off
 void DCInvalidateRange(void *arg0, u32 arg1) {
     u8 *p;
     u32 n;
@@ -2583,6 +2585,7 @@ void DCInvalidateRange(void *arg0, u32 arg1) {
         } while (--n != 0);
     }
 }
+#pragma pop
 
 void DCZeroRange(u8 *addr, u32 nBytes) {
     u32 n;
@@ -5936,6 +5939,33 @@ s32 fn_8035F4A8(void *arg0) {
     return temp_r3 != 0;
 }
 
+void *fn_8035F4FC(void *arg0, s32 arg1) {
+    M2C_UNK fn_8035F2E4(void *, s32);
+    M2C_UNK fn_80373368(void *, s32);
+    M2C_UNK fn_8037EEDC(void *, s32, s32);
+    extern u8 lbl_80438A20[];
+    extern f32 lbl_80575628;
+
+    fn_8035F2E4(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80438A20;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4C444D48;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x88) = lbl_80575628;
+    M2C_FIELD(arg0, f32 *, 0x80) = lbl_80575628;
+    M2C_FIELD(arg0, f32 *, 0x8C) = lbl_80575628;
+    M2C_FIELD(arg0, f32 *, 0x84) = lbl_80575628;
+    fn_8037EEDC((u8 *) arg0 + 0x40, 0, 0x30);
+    fn_8037EEDC((u8 *) arg0 + 0x3C, 0, 4);
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return arg0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x90) = 0;
+    fn_80373368(arg0, arg1);
+    return arg0;
+}
+
 #pragma push
 #pragma auto_inline off
 void *fn_8035F5C0(void *arg0, s32 arg1) {
@@ -6830,6 +6860,32 @@ s32 fn_80362DC8(s32 arg0, s32 arg1, s32 arg2) {
     }
     return 1;
 }
+
+void *fn_80372F00(s32);
+s32 fn_80362E6C(void *arg0, void *arg1, s32 item) {
+    void **list = arg1;
+    if (*list == NULL) {
+    alloc:
+        *list = fn_80372F00(0x80);
+        if (*list == NULL) {
+            return 0;
+        }
+        M2C_FIELD(*list, void **, 0) = NULL;
+        M2C_FIELD(*list, s32 *, 4) = 0;
+    } else {
+        while (M2C_FIELD(*list, void **, 0) != NULL) {
+            list = *list;
+        }
+        if (M2C_FIELD(*list, s32 *, 4) >= 30) {
+            list = *list;
+            goto alloc;
+        }
+    }
+    ((s32 *)*list)[M2C_FIELD(*list, s32 *, 4) + 2] = item;
+    M2C_FIELD(*list, s32 *, 4) += 1;
+    return 1;
+}
+
 #pragma pop
 
 s32 fn_80362F30(void *arg0, void **arg1) {
