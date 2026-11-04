@@ -601,7 +601,7 @@ M2C_UNK fn_8038D85C(void *arg0, void *arg1) {
     u8 *p;
 
     p = *(u8 **) arg0;
-    ((void (*)(void)) fn_80388C98)();
+    fn_80388C98();
     n = M2C_FIELD(p, s16 *, 4) + M2C_FIELD(p, s16 *, 0x14);
     buf = (u8 *) fn_80388CAC(n * 0x60);
     end = buf + n * 0x30;
