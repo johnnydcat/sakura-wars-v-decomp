@@ -14,15 +14,6 @@ extern "C" const char lbl_803C0628[];
 
 extern u8 lbl_80403330[];
 
-static inline BOOL IsInactive8015(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
-        return TRUE;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 5) {
-        return TRUE;
-    }
-    return FALSE;
-}
 
 void fn_8015EFD8(s32 arg0) {
     M2C_UNK fn_8015D730(s32);
