@@ -13144,7 +13144,7 @@ M2C_UNK fn_8013903C(void *arg0, s32 arg1) {
 }
 
 void fn_80139130(s32 arg0) {
-    M2C_UNK fn_80138CF4(s32);
+    void *fn_80138CF4();
     fn_80138CF4(arg0 - 0x14);
 }
 
