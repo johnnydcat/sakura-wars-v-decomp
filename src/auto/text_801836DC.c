@@ -6711,6 +6711,25 @@ extern "C" void fn_801BCFD8(ActorVt *arg0) {
         arg0->v49();
     }
 }
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus on
+extern "C" void fn_801CBF44(void *);
+extern "C" void fn_801B41DC(void *, s32);
+extern "C" void fn_801BD03C(void *arg0) {
+    fn_801CBF44(arg0);
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) != arg0 && (M2C_FIELD(arg0, s32 *, 0xA4) & 0x01000000)) {
+        fn_801B41DC(arg0, 0x283C);
+    }
+    if (M2C_FIELD(arg0, ActorVt **, 0x464) != NULL) {
+        M2C_FIELD(arg0, ActorVt **, 0x464)->v11();
+        M2C_FIELD(arg0, void **, 0x464) = NULL;
+    }
+}
+#pragma cplusplus reset
+#pragma pop
+
 #pragma cplusplus reset
 
 void fn_801BD0B4(void *arg0) {
