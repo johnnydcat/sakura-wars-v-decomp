@@ -4187,6 +4187,18 @@ M2C_UNK fn_801C19FC(s32 arg0) {
     }
     return v;
 }
+
+s32 fn_801C1A10(void *arg0) {
+    extern s32 lbl_8056FF68;
+    s32 var_r3;
+
+    var_r3 = *fn_801C116C(arg0);
+    if (M2C_FIELD(lbl_8056FF68, s32 *, 0) == 9 && var_r3 == 2) {
+        var_r3 = 1;
+    }
+    return var_r3;
+}
+
 #pragma dont_inline off
 s32 fn_801C1BB8(void *arg0) {
     void *temp_r3;
