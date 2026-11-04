@@ -51,10 +51,6 @@ typedef struct StrIter {
     u8 pad[0xC];
 } StrIter;
 
-static inline void *Handle_Get(void *h) {
-    return *(void **) h;
-}
-
 static inline void Str_Copy(s32 *out, s32 *src) {
     s32 rep = *src;
     if (rep != 0) {
@@ -2206,18 +2202,8 @@ M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
     p = arg1;
     sum = 0;
     for (i = 0; i < arg2; i++) {
-        tmp.f[0] = p->f[0];
-        tmp.f[1] = p->f[1];
-        tmp.f[2] = p->f[2];
-        tmp.f[3] = p->f[3];
-        tmp.f[4] = p->f[4];
-        tmp.f[5] = p->f[5];
-        tmp.f[6] = p->f[6];
-        tmp.f[7] = p->f[7];
-        tmp.f[8] = p->f[8];
-        tmp.i[0] = p->i[0];
-        tmp.i[1] = p->i[1];
-        tmp.i[2] = p->i[2];
+        Params_Set(&tmp, p->f[0], p->f[1], p->f[2], p->f[3], p->f[4], p->f[5], p->f[6], p->f[7], p->f[8],
+                   p->i[0], p->i[1], p->i[2]);
         if (arg3 != 0) {
             fn_8039E5C8((f32 *) &tmp, arg3, (f32 *) arg1);
         }
@@ -2237,15 +2223,23 @@ s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 total;
     s32 i;
     s32 j;
+    f32 x;
+    f32 y;
+    f32 z;
 
     total = 0;
     if (arg3 < 0x100) {
         for (i = 0; i < arg2; i += arg3) {
             q = buf[0];
             for (j = 0; j < arg3; j++) {
-                vec[0] = ((f32 (*)[4]) arg1)[i + j][0];
-                vec[1] = ((f32 (*)[4]) arg1)[i + j][1];
-                vec[2] = ((f32 (*)[4]) arg1)[i + j][2];
+                s32 k = i + j;
+
+                x = ((f32 (*)[4]) arg1)[k][0];
+                y = ((f32 (*)[4]) arg1)[k][1];
+                z = ((f32 (*)[4]) arg1)[k][2];
+                vec[0] = x;
+                vec[1] = y;
+                vec[2] = z;
                 if (arg5 != 0) {
                     fn_8039E5C8(vec, arg5, vec);
                 }
@@ -5114,35 +5108,10 @@ static inline void fn_8039E414_set(f32 *d, f32 a, f32 b, f32 c, f32 e, f32 f, f3
 
 void fn_8039E414(f32 *arg0, f32 *arg1) {
     f32 res[12];
-    struct { f32 m[12]; } tmp;
-    f32 l, k, j, i, h, g, f, e, d, c, b, a;
+    f32 tmp[12];
 
-    a = arg1[0];
-    b = arg1[1];
-    c = arg1[2];
-    d = arg1[3];
-    e = arg1[4];
-    f = arg1[5];
-    g = arg1[6];
-    h = arg1[7];
-    i = arg1[8];
-    j = arg1[9];
-    k = arg1[10];
-    l = arg1[11];
-
-    tmp.m[0] = a;
-    tmp.m[1] = b;
-    tmp.m[2] = c;
-    tmp.m[3] = d;
-    tmp.m[4] = e;
-    tmp.m[5] = f;
-    tmp.m[6] = g;
-    tmp.m[7] = h;
-    tmp.m[8] = i;
-    tmp.m[9] = j;
-    tmp.m[10] = k;
-    tmp.m[11] = l;
-    fn_80346090(tmp.m, res);
+    fn_8039E414_set(tmp, arg1[0], arg1[1], arg1[2], arg1[3], arg1[4], arg1[5], arg1[6], arg1[7], arg1[8], arg1[9], arg1[10], arg1[11]);
+    fn_80346090(tmp, res);
     arg0[0] = res[0];
     arg0[1] = res[1];
     arg0[2] = res[2];
