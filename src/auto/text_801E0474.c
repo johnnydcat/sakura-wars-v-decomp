@@ -58,10 +58,11 @@ s32 fn_801E0B18(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC8);
 }
 
+M2C_UNK fn_801E1F7C(void *, s32, s32, s32);
+
 void fn_801E0DE8(void *arg0, s32 arg1) {
     void fn_801E124C(void *);
     void fn_801E1258(void *, s32);
-    M2C_UNK fn_801E1F7C(void *, s32, s32, s32);
 
     if (arg1 == 6) {
         M2C_FIELD(arg0, s32 *, 0xB8) = 6;
