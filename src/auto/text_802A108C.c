@@ -768,41 +768,41 @@ void fn_802A6D70(s32 arg0, s32 arg1, s32 arg2) {
     fn_8029B690(fn_8029B430(), arg0, arg1, arg2);
 }
 
-void fn_802A6DE0(void *arg0) {
+void fn_802A6DE0(struct { s32 unk0; void *unk4; void *unk8; s32 unkC; void *unk10; void *unk14; s32 unk18; void *unk1C; void *unk20; s32 unk24; s32 unk28; f32 unk2C; f32 unk30; s32 unk34; f32 unk38; s32 unk3C; f32 unk40; f32 unk44; f32 unk48; f32 unk4C; f32 unk50; f32 unk54; f32 unk58; f32 unk5C; f32 unk60; } *arg0) {
     extern const f32 lbl_80575140;
     extern const f32 lbl_80575144;
     void *p4;
     void *p10;
     void *p1C;
 
-    p4 = (u8 *) arg0 + 4;
-    p10 = (u8 *) arg0 + 0x10;
-    p1C = (u8 *) arg0 + 0x1C;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, void **, 4) = p4;
-    M2C_FIELD(arg0, void **, 8) = p4;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, void **, 0x10) = p10;
-    M2C_FIELD(arg0, void **, 0x14) = p10;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, void **, 0x1C) = p1C;
-    M2C_FIELD(arg0, void **, 0x20) = p1C;
-    M2C_FIELD(arg0, s32 *, 0x24) = 1;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0x7FFFFFFF;
-    M2C_FIELD(arg0, f32 *, 0x2C) = lbl_80575140;
-    M2C_FIELD(arg0, f32 *, 0x30) = lbl_80575144;
-    M2C_FIELD(arg0, s32 *, 0x34) = 1;
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80575140;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x40) = lbl_80575144;
-    M2C_FIELD(arg0, f32 *, 0x54) = lbl_80575144;
-    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80575140;
-    M2C_FIELD(arg0, f32 *, 0x48) = lbl_80575140;
-    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80575140;
-    M2C_FIELD(arg0, f32 *, 0x50) = lbl_80575140;
-    M2C_FIELD(arg0, f32 *, 0x58) = lbl_80575144;
-    M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80575144;
-    M2C_FIELD(arg0, f32 *, 0x60) = lbl_80575144;
+    p4 = &arg0->unk4;
+    p10 = &arg0->unk10;
+    p1C = &arg0->unk1C;
+    arg0->unk0 = 0;
+    arg0->unk4 = p4;
+    arg0->unk8 = p4;
+    arg0->unkC = 0;
+    arg0->unk10 = p10;
+    arg0->unk14 = p10;
+    arg0->unk18 = 0;
+    arg0->unk1C = p1C;
+    arg0->unk20 = p1C;
+    arg0->unk24 = 1;
+    arg0->unk28 = 0x7FFFFFFF;
+    arg0->unk2C = lbl_80575140;
+    arg0->unk30 = lbl_80575144;
+    arg0->unk34 = 1;
+    arg0->unk38 = lbl_80575140;
+    arg0->unk3C = 0;
+    arg0->unk40 = lbl_80575144;
+    arg0->unk54 = lbl_80575144;
+    arg0->unk44 = lbl_80575140;
+    arg0->unk48 = lbl_80575140;
+    arg0->unk4C = lbl_80575140;
+    arg0->unk50 = lbl_80575140;
+    arg0->unk58 = lbl_80575144;
+    arg0->unk5C = lbl_80575144;
+    arg0->unk60 = lbl_80575144;
 }
 
 void fn_802A6E70(void *arg0) {
