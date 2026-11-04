@@ -3370,6 +3370,7 @@ void fn_802805BC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1390) = arg1;
 }
 
+#pragma dont_inline on
 void fn_802805C4(s32 arg0, s32 *arg1) {
     s32 result;
     s32 limit;
@@ -3389,7 +3390,7 @@ void fn_802805C4(s32 arg0, s32 *arg1) {
     }
     *arg1 = limit;
 }
-
+#pragma dont_inline reset
 s32 fn_8028072C(void **arg0) {
     register s32 var_r3;
     s32 var_r31;
