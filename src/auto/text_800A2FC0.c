@@ -7565,6 +7565,18 @@ void fn_800D1F78(void *arg0) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800D33B8(void *arg0) {
+    s32 temp;
+
+    temp = fn_8000B214(M2C_FIELD(arg0, s32 *, 0x64), 0);
+    M2C_FIELD(arg0, s32 *, 0x6C) = temp;
+    fn_8001B8D0(temp, 0x13, 0, M2C_FIELD(arg0, s32 *, 0x58) + 1);
+    fn_8001B8D0(M2C_FIELD(arg0, s32 *, 0x6C), 0xA, 0, 6);
+    M2C_FIELD(arg0, VMotion **, 0x6C)->v06(0xE);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" VMotion *fn_8000B3AC(s32, s32);
 extern "C" void fn_800D3784(void *arg0) {
     VMotion *temp_r3;
