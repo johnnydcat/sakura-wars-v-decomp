@@ -3244,7 +3244,7 @@ s32 NWC24iSynchronizeRtcCounter(s32 arg0) {
     s32 fn_80358ED0(void);
     u64 OSGetTime(void);
     u32 status;
-    s32 bias;
+    u32 bias;
     s32 err;
 
     while (1) {
@@ -3255,7 +3255,7 @@ s32 NWC24iSynchronizeRtcCounter(s32 arg0) {
         }
         if (status == 0) {
             bias = fn_80358ED0();
-            bias = (u32) fn_80215B2C(OSGetTime(), *(u32 *)0x800000F8 >> 2) - bias;
+            bias = fn_80215B2C(OSGetTime(), *(u32 *)0x800000F8 >> 2) - bias;
             err = 0;
             break;
         }
@@ -3737,6 +3737,33 @@ s32 fn_80359300(void) {
         }
     }
     return -1;
+}
+
+void SIInit(void) {
+    extern s32 Si_80435820[];
+    extern const char *__SIVersion;
+    M2C_UNK SISetSamplingRate(s32);
+    M2C_UNK __OSUnmaskInterrupts(s32);
+    M2C_UNK SIGetType(s32);
+    extern void SIInterruptHandler();
+    static s32 Initialized;
+
+    if (Initialized == 0) {
+        OSRegisterVersion(__SIVersion);
+        Packet_804F72E0[3].chan = Packet_804F72E0[2].chan = Packet_804F72E0[1].chan = Packet_804F72E0[0].chan = -1;
+        Si_80435820[1] = 0;
+        SISetSamplingRate(0);
+        while (*(volatile u32 *)0xCD006434 & 1) {
+        }
+        *(volatile u32 *)0xCD006434 = 0x80000000;
+        __OSSetInterruptHandler(0x14, (s32)SIInterruptHandler);
+        __OSUnmaskInterrupts(0x800);
+        SIGetType(0);
+        SIGetType(1);
+        SIGetType(2);
+        SIGetType(3);
+        Initialized = 1;
+    }
 }
 
 void fn_80359D50(void *alarm, void *context) {
