@@ -5357,6 +5357,27 @@ s32 fn_8037BE24(s32 arg0) {
     return (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) == 0;
 }
 
+s32 fn_8037BED4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    typedef struct { s32 a, b, c; } Cmd12;
+    extern Cmd12 lbl_804395C0;
+    s32 fn_8037A67C(void *, void *, s32, s32, s32, s32);
+    s32 fn_8037A844(void *);
+    Cmd12 cmd;
+    s32 ret;
+
+    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    M2C_FIELD(arg0, s32 *, 4) &= ~0x40000000;
+    cmd = lbl_804395C0;
+    ret = fn_8037A67C((void *)arg0, &cmd, 0, arg1, arg2, arg3);
+    while (ret != 0 && (M2C_FIELD(arg0, s32 *, 4) & 0x80000000)) {
+        ret = fn_8037A844((void *)arg0);
+    }
+    if (ret == 0) {
+        M2C_FIELD(arg0, s32 *, 4) &= ~0x80000000;
+    }
+    return (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) == 0;
+}
+
 #pragma dont_inline off
 s32 fn_8037BF84(void) {
     extern s32 lbl_80570A80;
@@ -6141,10 +6162,10 @@ void *fn_8037E314(void *arg0, s32 arg1, s32 arg2) {
     void fn_8037E458(void *, s32, s32);
     extern u8 lbl_80439658[];
 
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, void **, 0x10) = lbl_80439658;
     fn_8037E42C(arg0);
     fn_8037E458(arg0, arg1, arg2);
