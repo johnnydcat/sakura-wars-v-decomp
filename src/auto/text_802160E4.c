@@ -7216,6 +7216,12 @@ s32 fn_8027023C(Unk74Owner *arg0) {
     return 1;
 }
 
+void fn_802702E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
+    Unk74Sub *p = &((Unk74Owner *) arg0)->unk13BC[arg1];
+
+    p->unkC[arg2] = *(Unk10 *) arg3;
+}
+
 void fn_80270314(void *arg0, s32 arg1, s32 arg2, U64Pair *arg3) {
     *arg3 = M2C_FIELD((u8 *) arg0 + (arg1 * 0x74) + (arg2 * 0x10), U64Pair *, 0x13C8);
 }
