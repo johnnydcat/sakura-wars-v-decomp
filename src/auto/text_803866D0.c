@@ -1728,6 +1728,13 @@ void fn_80396CB8(f32 *arg0, f32 farg0, f32 farg1) {
     fn_80396AD8(arg0, farg0, farg1);
 }
 
+void fn_80396D00(void *arg0, f32 farg0, f32 farg1) {
+    void fn_80396BE0(void *, f32, f32);
+
+    fn_80396BE0(arg0, farg0, farg1);
+    fn_80396BE0((u8 *) arg0 + 0x60, farg0, farg1);
+}
+
 #pragma dont_inline on
 void fn_80396D54(void *arg0) {
     void fn_80396C6C(void *);
