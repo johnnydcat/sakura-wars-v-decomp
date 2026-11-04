@@ -312,30 +312,39 @@ typedef struct OSContext {
 
 
 void fn_80337BD0(void *arg0) {
-    extern s32 lbl_804E7498[];
-    extern struct {
+    typedef struct {
         u8 pad[0x790];
         s32 a[128];
         s16 b[128];
         s16 c[128];
-    } lbl_80425598;
+    } T;
+    extern s32 lbl_804E7498[];
+    extern T lbl_80425598;
+    T *t;
     s32 i;
     s32 j;
 
+    t = &lbl_80425598;
     i = M2C_FIELD(arg0, s32 *, 0x10);
     j = 0x7F - i;
     if ((u32) lbl_804E7498[0] == 2) {
-        M2C_FIELD(arg0, s32 *, 0x18) = lbl_80425598.b[i];
-        M2C_FIELD(arg0, s32 *, 0x1C) = lbl_80425598.b[j];
-        M2C_FIELD(arg0, s32 *, 0x20) = lbl_80425598.b[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = lbl_80425598.b[127];
-        M2C_FIELD(arg0, s32 *, 0x28) = lbl_80425598.c[j];
-        M2C_FIELD(arg0, s32 *, 0x2C) = lbl_80425598.c[i];
+        s16 *p = t->b;
+        s16 *q;
+
+        M2C_FIELD(arg0, s32 *, 0x18) = p[i];
+        q = t->c;
+        M2C_FIELD(arg0, s32 *, 0x1C) = p[j];
+        M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
+        M2C_FIELD(arg0, s32 *, 0x24) = p[127];
+        M2C_FIELD(arg0, s32 *, 0x28) = q[j];
+        M2C_FIELD(arg0, s32 *, 0x2C) = q[i];
     } else {
-        M2C_FIELD(arg0, s32 *, 0x18) = lbl_80425598.a[i];
-        M2C_FIELD(arg0, s32 *, 0x1C) = lbl_80425598.a[j];
-        M2C_FIELD(arg0, s32 *, 0x20) = lbl_80425598.a[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = lbl_80425598.a[127];
+        s32 *p = t->a;
+
+        M2C_FIELD(arg0, s32 *, 0x18) = p[i];
+        M2C_FIELD(arg0, s32 *, 0x1C) = p[j];
+        M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
+        M2C_FIELD(arg0, s32 *, 0x24) = p[127];
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
@@ -1142,7 +1151,8 @@ void fn_8033DAA0(void *arg0, f32 *arg1, f32 farg0) {
             v *= v;
             v *= v;
         }
-        *arg1 += v * M2C_FIELD(arg0, f32 *, 0xCC) * diff;
+        v *= M2C_FIELD(arg0, f32 *, 0xCC);
+        *arg1 += v * diff;
         return;
     }
     th = M2C_FIELD(arg0, f32 *, 0xC8);
