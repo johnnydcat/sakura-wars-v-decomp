@@ -4630,6 +4630,32 @@ s32 fn_801A789C(void *arg0) {
     return M2C_FIELD(arg0, s16 *, 0x7A) != 0;
 }
 
+s32 fn_801A7D74(void *arg0, void *arg1) {
+    s32 temp_r6;
+    s32 temp_r0;
+    s32 temp_r0_2;
+    s32 temp_r3;
+
+    temp_r6 = M2C_FIELD(arg0, s32 *, 0x94);
+    temp_r0 = M2C_FIELD(arg1, s32 *, 0x94);
+    if (M2C_FIELD(arg0, u32 *, 0x454) == M2C_FIELD(arg1, u32 *, 0x454)) {
+        return 1;
+    }
+    if (temp_r0 == 0x7D0 || temp_r0 == 0x7D1 || temp_r6 == 0x7D0 || temp_r6 == 0x7D1 || temp_r6 == 0x7D4 || temp_r6 == 0x1B65) {
+        return 1;
+    }
+    temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x3B8);
+    if (temp_r0_2 == 2) {
+        temp_r3 = fn_8019F8C0((u8 *) arg0 + 0x34);
+        if (temp_r3 == 4 || temp_r3 == 0x12) {
+            return 1;
+        }
+    } else if (temp_r0_2 == 3) {
+        return 1;
+    }
+    return 0;
+}
+
 s32 fn_801A8D50(void *arg0) {
     extern void *lbl_8056FF88;
     void *p;
