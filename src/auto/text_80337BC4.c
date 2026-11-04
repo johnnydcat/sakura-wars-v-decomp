@@ -87,6 +87,21 @@ void fn_80337E90(s32 arg0) {
     lbl_804E7498[0] = arg0;
 }
 
+s32 fn_80339460(s32 arg0) {
+    extern s8 lbl_804E7428[16];
+    extern s8 lbl_804E7438[96];
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        if (lbl_804E7428[i] < 0) {
+            lbl_804E7428[i] = arg0;
+            lbl_804E7438[arg0] = i;
+            return i;
+        }
+    }
+    return -1;
+}
+
 s32 fn_803394C0(s32 arg0) {
     extern s8 lbl_804E7438[96];
     return lbl_804E7438[arg0];
@@ -781,6 +796,20 @@ void OSSetMEM2ArenaLo(s32 arg0) {
 void OSSetArenaLo(s32 arg0) {
     extern s32 __OSArenaLo_8056F920;
     __OSArenaLo_8056F920 = arg0;
+}
+
+void DCInvalidateRange(void *arg0, u32 arg1) {
+    u8 *p;
+    u32 n;
+
+    if (arg1 != 0) {
+        p = (u8 *) arg0;
+        n = (arg1 + ((u32) arg0 & 0x1F) + 0x1F) >> 5;
+        do {
+            __dcbi(p, 0);
+            p += 0x20;
+        } while (--n != 0);
+    }
 }
 
 void ICInvalidateRange(void *addr, u32 len) {
