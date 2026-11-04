@@ -3884,7 +3884,7 @@ s32 fn_8037DE9C(void *arg0, s32 arg1) {
     u32 fn_8037EF34(u32);
     extern u8 lbl_803DA3E8[];
     u32 temp_r31;
-    s32 temp_r3;
+    void *temp_r3;
 
     if (arg0 != NULL) {
         temp_r31 = M2C_FIELD(arg0, u32 *, -0x30);
@@ -3898,9 +3898,9 @@ s32 fn_8037DE9C(void *arg0, s32 arg1) {
     fn_80379EB8(lbl_803DA3E8 + 0x7E, arg1);
     return 0;
 ok:
-    temp_r3 = M2C_FIELD(arg0, s32 *, -0x24);
-    if (temp_r3 != 0) {
-        return temp_r3 + 0x30;
+    temp_r3 = M2C_FIELD(arg0, void **, -0x24);
+    if (temp_r3 != NULL) {
+        return (s32)temp_r3 + 0x30;
     }
     return 0;
 }
