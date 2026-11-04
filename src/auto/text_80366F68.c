@@ -1721,6 +1721,22 @@ void fn_803705B4(void) {
     }
 }
 
+void fn_80370928(void *arg0) {
+    extern s32 lbl_80570A18;
+    void *temp_r4;
+
+    if (M2C_FIELD(arg0, s32 *, 0x1C) == 0) {
+        M2C_FIELD(arg0, s32 *, 0x1C) = 1;
+        M2C_FIELD(arg0, void **, 0x14) = NULL;
+        temp_r4 = (void *) lbl_80570A18;
+        M2C_FIELD(arg0, void **, 0x18) = temp_r4;
+        if (temp_r4 != NULL) {
+            M2C_FIELD(temp_r4, void **, 0x14) = arg0;
+        }
+        lbl_80570A18 = (s32) arg0;
+    }
+}
+
 void fn_80370960(void *arg0) {
     extern s32 lbl_80570A18;
     void *temp_r4;
