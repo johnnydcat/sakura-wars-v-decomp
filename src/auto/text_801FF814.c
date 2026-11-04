@@ -74,6 +74,32 @@ void fn_801FF8D8(void *arg0) {
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
 }
 
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" void fn_801FF910(void *arg0) {
+    Obj *child;
+    DelObj *owned;
+
+    child = M2C_FIELD(arg0, Obj **, 0xA8);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0xA8) = NULL;
+    }
+    owned = M2C_FIELD(arg0, DelObj **, 0xAC);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0xAC) = NULL;
+    }
+    owned = M2C_FIELD(arg0, DelObj **, 0xB0);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0xB0) = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
+}
+#pragma dont_inline reset
+#pragma cplusplus reset
+
 void fn_801FF9C4(void *arg0) {
     M2C_UNK fn_800B6C20(s32);
     extern const f32 lbl_805746F8;
