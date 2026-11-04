@@ -342,9 +342,9 @@ s32 fn_8033A2B0(void *arg0) {
     return (s32) (M2C_FIELD(arg0, s32 *, 0x2C) + M2C_FIELD(arg0, s32 *, 0x34)) >> 0x10;
 }
 
-s32 fn_8033A2D0(void *arg0) {
-    s32 *temp = M2C_FIELD(arg0, s32 **, 8);
-    return (temp[0x68 / 4] + temp[0x6C / 4 + M2C_FIELD(arg0, u8 *, 0xC)]) >> 16;
+s32 fn_8033A2D0(SeqTrack *arg0) {
+    SeqParams *temp = arg0->unk8;
+    return (temp->unk68 + temp->unk6C[arg0->unkC]) >> 16;
 }
 
 void fn_8033A300(void *arg0) {
@@ -354,18 +354,20 @@ void fn_8033A300(void *arg0) {
     fn_803388A0(M2C_FIELD(arg0, void **, 4), M2C_FIELD(arg0, u8 **, 8)[0xEC + M2C_FIELD(arg0, u8 *, 0xC)]);
 }
 
+#pragma push
+#pragma sdata2_threshold 0
 void fn_8033A4B0(void *arg0) {
     extern f32 lbl_803D855C;
     s32 temp_r4;
     void *temp_r5;
 
-    temp_r5 = M2C_FIELD(arg0, void **, 0x10);
     M2C_FIELD(arg0, f32 *, 0x24) = (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), u16 *, 2) / lbl_803D855C;
+    temp_r5 = M2C_FIELD(arg0, void **, 0x10);
     temp_r4 = (M2C_FIELD(arg0, u8 *, 0xD) - M2C_FIELD(temp_r5, u8 *, 0)) * 100;
     M2C_FIELD(arg0, s32 *, 0x28) = temp_r4;
     M2C_FIELD(arg0, s32 *, 0x28) = (temp_r4 + M2C_FIELD(temp_r5, s16 *, 2)) << 16;
 }
-
+#pragma pop
 void fn_8033AB50(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 3;
 }
@@ -2825,9 +2827,16 @@ void fn_8035E080(void *arg0) {
 void fn_8035E0A0(void *arg0) {
     extern const s32 lbl_803D8738[];
     void fn_8039B674(s32, s32, s32);
-    s32 flag = (M2C_FIELD(arg0, u32 *, 0x10) >> 2) & 1;
-    u8 idx = M2C_FIELD(arg0, u8 *, 0x4C);
-    fn_8039B674(flag, lbl_803D8738[(s8) idx - 1], (s8) idx);
+    struct Obj {
+        u8 pad0[0x10];
+        u32 pad10 : 29;
+        u32 flag : 1;
+        u32 pad10b : 2;
+        u8 pad14[0x38];
+        s8 idx;
+    } *obj = arg0;
+
+    fn_8039B674(obj->flag, lbl_803D8738[obj->idx - 1], obj->idx);
 }
 
 extern const s32 lbl_803D8738[];
@@ -2870,14 +2879,16 @@ void fn_8035E150(void *arg0) {
         u8 idx : 3;
     } *obj = arg0;
     u32 mode;
+    u32 sel;
 
     fn_80392710(lbl_803D8758[obj->idx]);
-    if (!(obj->mode & 4)) {
-        mode = obj->mode;
-        if (mode >= 4) {
-            mode = 3;
+    mode = obj->mode;
+    if (!(mode & 4)) {
+        sel = mode;
+        if (sel >= 4) {
+            sel = 3;
         }
-        fn_80392750(lbl_803D8768[mode]);
+        fn_80392750(lbl_803D8768[sel]);
     } else {
         fn_803927B0(0);
     }
