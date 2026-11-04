@@ -4326,14 +4326,18 @@ void fn_803A420C(s32 arg0, s32 arg1) {
 s32 fn_803A4218(u8 *arg0, const u16 *arg1) {
     u8 t;
     u16 sp8;
+    u32 v;
+    u8 *q;
 
     t = fn_803A3290(arg0 + 0x2C);
     if (fn_803A2FEC(t) == 0) {
         return 0;
     }
     sp8 = *arg1;
-    M2C_FIELD(arg0 + t * 4, s32 *, 0x34) = (u16) __lhbrx(&sp8, 0);
-    M2C_FIELD(arg0 + t * 4, s32 *, 0x3C) = 1;
+    v = __lhbrx(&sp8, 0);
+    q = arg0 + t * 4;
+    M2C_FIELD(q, s32 *, 0x34) = (u16) v;
+    M2C_FIELD(q, s32 *, 0x3C) = 1;
     return 1;
 }
 
