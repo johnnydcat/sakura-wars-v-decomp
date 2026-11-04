@@ -266,6 +266,18 @@ s32 fn_801F083C(s32 arg0) {
     }
 }
 
+void *fn_801F0ED0(s32 arg0, s32 arg1) {
+    s32 fn_801F083C();
+    extern u8 lbl_80408AF0[][0x30];
+    s32 idx;
+
+    idx = arg0;
+    if (idx >= 0x64) {
+        idx = fn_801F083C();
+    }
+    return lbl_80408AF0[idx] + arg1 * 0x10;
+}
+
 s32 fn_801F0F1C(s32 arg0) {
     s32 fn_801F083C();
     extern s32 lbl_804094B0[52];
