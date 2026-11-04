@@ -1661,6 +1661,7 @@ void fn_80395004(s32 *arg0) {
 void fn_80395050(f32 *arg0, f32 *arg1) {
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
     f32 z;
+    f32 m;
     f64 clamped;
 
     fn_8039E5C8(arg0, lbl_80570B74, arg1);
@@ -1668,10 +1669,11 @@ void fn_80395050(f32 *arg0, f32 *arg1) {
         arg0[2] = lbl_8056FBC0;
         return;
     }
-    arg0[2] = arg0[2] + lbl_80570B84;
-    z = arg0[2];
-    clamped = lbl_8056FBB0 >= z ? z : lbl_8056FBB0;
-    arg0[2] = clamped;
+    z = arg0[2] + lbl_80570B84;
+    arg0[2] = z;
+    m = lbl_8056FBB0 < z ? lbl_8056FBB0 : z;
+    arg0[2] = m;
+    clamped = m;
     arg0[2] = lbl_80570B88 + (f32)clamped;
     arg0[2] = arg0[2] * lbl_8056FBB4;
 }
@@ -5622,6 +5624,14 @@ s32 fn_803A94F8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
+void fn_803A95B0(void *arg0, void *arg1) {
+    void fn_803A966C(void *, void *);
+    if ((arg0 != NULL) && (arg1 != NULL)) {
+        fn_803A966C(arg0, arg1);
+        fn_803A5824(arg0, fn_803A57EC(M2C_FIELD(arg1, u32 *, 0xC)));
+    }
+}
+
 s32 fn_803A9750(s32 arg0, s32 arg1) {
     return arg0 - arg1;
 }
@@ -6399,7 +6409,7 @@ void fn_803AD26C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-s32 fn_803AD27C(s32 arg0, u8 *arg1) {
+s32 fn_803AD27C(s32 arg0, const u8 *arg1) {
     u32 sp10;
     u32 spC;
     u32 sp8;
@@ -6407,19 +6417,17 @@ s32 fn_803AD27C(s32 arg0, u8 *arg1) {
     u32 *p;
     u32 *q;
     u32 *e;
-    u32 x;
     u32 i;
 
-    if (*(u32 *) arg1 != 0x4748534C) {
+    if (*(const u32 *) arg1 != 0x4748534C) {
         return 0;
     }
     v = M2C_FIELD(arg1, u32 *, 8);
-    p = (u32 *) (arg1 + ((((v >> 8) & 0xFF00) | (v >> 24)) | (((v << 8) & 0xFF0000) | (v << 24))));
+    p = (u32 *) (arg1 + (((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000))));
     sp10 = *p;
-    x = __lwbrx(&sp10, 0);
-    *p = x;
-    q = (u32 *) ((u8 *) p + x);
-    spC = *q;
+    *p = __lwbrx(&sp10, 0);
+    spC = *(u32 *) ((u8 *) p + *p);
+    q = (u32 *) ((u8 *) p + *p);
     *q = __lwbrx(&spC, 0);
     e = q + 1;
     for (i = 1; i <= *q; i++) {
