@@ -4096,15 +4096,18 @@ void fn_80255344(void *arg0, s32 arg1, s32 arg2) {
 
 void fn_80255404(void *arg0) {
     M2C_UNK fn_802517D8(s32);
+    s32 *slot;
     s32 i;
+    s32 value;
 
     for (i = 0; i < 0x20; i++) {
-        s32 *slot = (s32 *) ((u8 *) arg0 + (0x1F - i) * 4);
-        if (slot[0x558 / 4] != 0) {
+        slot = (s32 *) ((u8 *) arg0 + (0x1F - i) * 4);
+        value = slot[0x558 / 4];
+        if (value != 0) {
             if (M2C_FIELD(arg0, s32 *, 0x540) != 0) {
                 ((void (*)(void *)) fn_802517D4)(arg0);
             } else {
-                fn_802517D8(slot[0x558 / 4]);
+                fn_802517D8(value);
             }
             M2C_FIELD(arg0, s32 *, 0x554) -= 1;
             slot[0x558 / 4] = 0;
@@ -5553,6 +5556,35 @@ s32 fn_80280DD8(void) {
     return 0;
 }
 
+s32 fn_80280E78(void *arg0) {
+    M2C_UNK fn_802702E0(void *, s32, s32, void *);
+    s32 temp_r27;
+    s32 zero;
+    s32 i;
+    u8 *q;
+    u8 *p;
+
+    p = (u8 *) arg0 + 0x2638;
+    zero = 0;
+    q = p + 4;
+    i = 0;
+    M2C_FIELD(arg0, void **, 0x2200) = p;
+    temp_r27 = M2C_FIELD(arg0, s32 *, 0x2208);
+    M2C_FIELD(arg0, s32 *, 0x2638) = zero;
+    do {
+        M2C_FIELD(p, s32 *, 4) = zero;
+        M2C_FIELD(p, s32 *, 8) = zero;
+        M2C_FIELD(p, s32 *, 0xC) = zero;
+        M2C_FIELD(p, s32 *, 0x10) = zero;
+        fn_802702E0(arg0, temp_r27, i, q);
+        i++;
+        q += 0x10;
+        p += 0x10;
+    } while (i < 3);
+    return 0;
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_80280EF8(void) {
     return 0;
 }
@@ -6351,10 +6383,26 @@ s32 fn_80282FA8(void *arg0, u32 arg1, s32 *arg2) {
     return *arg2;
 }
 
+s32 fn_80283394(void *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = 1;
+    *arg2 = 0;
+    return 1;
+}
+
 s32 fn_802833AC(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = 0;
     *arg2 = 0;
     return 0;
+}
+
+s32 fn_802833C0(void *arg0, s32 *arg1) {
+    u32 fn_80282404(void *, s32);
+    u8 *entry;
+
+    *arg1 = 0;
+    entry = M2C_FIELD(arg0, u8 **, 4);
+    *arg1 = fn_80282404(entry + 0x80, fn_80282748(0x80, 0x84));
+    return 1;
 }
 
 #pragma use_lmw_stmw reset
