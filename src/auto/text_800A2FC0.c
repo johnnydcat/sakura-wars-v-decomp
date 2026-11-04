@@ -959,7 +959,7 @@ void fn_800A8954(void *arg0) {
 }
 
 s32 fn_800A896C(void *arg0) {
-    s32 fn_803AB3DC(s32);
+    s32 fn_803AB3DC();
     s32 fn_803AB440();
     s32 temp_r0;
     s32 temp_r3;
@@ -5132,8 +5132,8 @@ M2C_UNK fn_800D8848(M2C_UNK arg0) {
         s32 unk10;
         s32 pad14[3];
     } entry;
-    s32 count;
     s32 i;
+    s32 count;
 
     count = fn_800A31C0(fn_800A6B18(), arg0);
     i = 0;
