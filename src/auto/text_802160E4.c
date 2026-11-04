@@ -5797,6 +5797,11 @@ s32 fn_8028559C(void *arg0, s32 *arg1) {
     return 1;
 }
 
+s32 fn_802855AC(void *arg0, s32 *arg1) {
+    *arg1 = 2;
+    return 1;
+}
+
 s32 fn_802855BC(void *arg0, s32 arg1, s32 *arg2) {
     s32 fn_802824F0(s32, s32, s32);
     s32 *out;
