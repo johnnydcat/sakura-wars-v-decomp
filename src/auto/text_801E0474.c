@@ -1276,10 +1276,10 @@ void fn_801ECA0C(void *arg0) {
     M2C_UNK fn_800944BC(s32, s32, f32 *, s32 *, s32 *);
     M2C_UNK fn_80094348(s32, s32);
     M2C_UNK fn_800943B0(s32, s32, s32 *);
-    s32 sp8;
-    s32 spC;
-    s32 sp10;
     f32 sp14;
+    s32 sp10;
+    s32 spC;
+    s32 sp8;
 
     M2C_FIELD(arg0, s32 *, 0xBC) = fn_80095D1C(0x105);
     spC = 1;
