@@ -445,49 +445,18 @@ extern "C" void fn_801F1C08(void *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus off
 
 void fn_801F1C40(void *arg0) {
-    extern const f32 lbl_805743DC;
-    f32 zero;
+    struct Slot {
+        s32 unk0;
+        f32 unk4;
+        u8 pad8[8];
+    } *slots;
     s32 i;
 
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    zero = lbl_805743DC;
-    M2C_FIELD(arg0, f32 *, 0x80) = zero;
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x90) = zero;
-    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
-    M2C_FIELD(arg0, f32 *, 0xA0) = zero;
-    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
-    M2C_FIELD(arg0, f32 *, 0xB0) = zero;
-    M2C_FIELD(arg0, s32 *, 0xBC) = 0;
-    M2C_FIELD(arg0, f32 *, 0xC0) = zero;
-    M2C_FIELD(arg0, s32 *, 0xCC) = 0;
-    M2C_FIELD(arg0, f32 *, 0xD0) = zero;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, f32 *, 0xE0) = zero;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
-    M2C_FIELD(arg0, f32 *, 0xF0) = zero;
-    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
-    M2C_FIELD(arg0, f32 *, 0x100) = zero;
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x110) = zero;
-    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x120) = zero;
-    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x130) = zero;
-    M2C_FIELD(arg0, s32 *, 0x13C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x140) = zero;
-    M2C_FIELD(arg0, s32 *, 0x14C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x150) = zero;
-    M2C_FIELD(arg0, s32 *, 0x15C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x160) = zero;
-    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x170) = zero;
-    M2C_FIELD(arg0, s32 *, 0x17C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x180) = zero;
-    M2C_FIELD(arg0, s32 *, 0x18C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x190) = zero;
-    M2C_FIELD(arg0, s32 *, 0x19C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x1A0) = zero;
+    slots = (struct Slot *) ((u8 *) arg0 + 0x7C);
+    for (i = 0; i < 19; i++) {
+        slots[i].unk0 = 0;
+        slots[i].unk4 = 0.0f;
+    }
     M2C_FIELD(arg0, s32 *, 0x1BC) = -1;
 }
 
@@ -629,6 +598,15 @@ void fn_801F5328(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, f32 *, 0xBC) = 0.2f;
     }
 }
+
+#pragma dont_inline on
+M2C_UNK fn_801F53B0(s32 arg0, M2C_UNK arg1) {
+    fn_801F5328((void *) arg0, arg1);
+    M2C_FIELD(arg0, s32 *, 0x94) = -1;
+    M2C_FIELD(arg0, f32 *, 0xCC) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0xD0) = 0.0f;
+}
+#pragma dont_inline reset
 
 s32 fn_801F53F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x80);
