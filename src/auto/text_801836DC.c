@@ -4062,7 +4062,6 @@ void *fn_801AEE0C(void *arg0, void *arg1) {
 }
 
 void fn_801AEE68(s32 arg0) {
-    M2C_UNK fn_801AB3E8(s32);
     void fn_801AF46C(void);
     fn_801AF46C();
     fn_801AB3E8(arg0);
