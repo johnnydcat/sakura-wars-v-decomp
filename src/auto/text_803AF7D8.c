@@ -93,6 +93,35 @@ s32 fn_803AF7D8(void) {
     return 0x5000;
 }
 
+#pragma cplusplus on
+extern "C" void fn_803AFE98(void *);
+extern "C" void *fn_803AFA60(void *arg0, s32 arg1) {
+    extern u8 lbl_80439FA0[];
+    extern u8 lbl_803DF4E0[];
+    VDel *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, VDel **, 0x28);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439FA0;
+        if (child != NULL) {
+            if (child != NULL) {
+                child->release(1);
+            }
+            M2C_FIELD(arg0, s32 *, 0x28) = 0;
+        }
+        fn_803AFE98(arg0);
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus off
+
 void fn_803AFB14(void *arg0) {
     M2C_UNK fn_8037EEDC(void *, s32, s32);
 
