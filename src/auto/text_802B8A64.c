@@ -1289,6 +1289,46 @@ void fn_80308850(void) {
     OSRestoreInterrupts(level);
 }
 
+M2C_UNK fn_80308C10(void *arg0) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK OSSleepThread(void *);
+    s32 fn_803088A0(void *, void (*)(void));
+    void fn_80308CD0(void);
+    extern M2C_UNK __DVDThreadQueue;
+    s32 level;
+    s32 state;
+
+    if (fn_803088A0(arg0, fn_80308CD0) == 0) {
+        return -1;
+    }
+    level = OSDisableInterrupts();
+    for (;;) {
+        state = M2C_FIELD(arg0, s32 *, 0xC);
+        if (state == 0 || state == -1 || state == 10) {
+            break;
+        }
+        if (state == 3) {
+            switch (M2C_FIELD(arg0, u32 *, 8)) {
+            case 4:
+            case 5:
+            case 13:
+            case 15:
+            case 33:
+            case 34:
+            case 37:
+            case 41:
+            case 42:
+                goto done;
+            }
+        }
+        OSSleepThread(&__DVDThreadQueue);
+    }
+done:
+    OSRestoreInterrupts(level);
+    return 0;
+}
+
 void fn_80308CD0(void) {
     M2C_UNK fn_803545C0(M2C_UNK *);
     extern M2C_UNK __DVDThreadQueue;
