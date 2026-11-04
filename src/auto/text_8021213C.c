@@ -13,10 +13,6 @@ typedef struct Obj8021213C {
     Slot8021213C slots[8];
 } Obj8021213C;
 
-static inline void **Obj8021213C_slot(Obj8021213C *obj, s32 i) {
-    return &obj->slots[i].p;
-}
-
 #pragma dont_inline on
 M2C_UNK fn_8021213C(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
