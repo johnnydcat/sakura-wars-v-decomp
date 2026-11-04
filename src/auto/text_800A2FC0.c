@@ -61,11 +61,9 @@ struct VEntry {
 extern "C" void fn_800C3308(s32, s32);
 #pragma cplusplus reset
 
-typedef struct TaskFlags {
-    u32 active : 1;
-    u32 pending : 1;
-    u32 bit29 : 1;
-} TaskFlags;
+static inline s32 taskIsActive(void *task) {
+    return M2C_FIELD(task, s32 *, 4) & 0x80000000;
+}
 
 typedef struct Elem14 {
     u8 pad[0x14];
@@ -2064,6 +2062,51 @@ void *fn_800B3FE8(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_800B4568(void *arg0, u32 arg1) {
+    typedef struct {
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;
+        s32 unkC;
+        u8 pad10[0x10];
+        u8 unk20;
+        u8 unk21;
+        u8 unk22;
+        u8 unk23;
+        u8 pad24[4];
+    } Entry;
+    typedef struct {
+        Entry *unk0;
+        s32 unk4;
+        u8 unk8;
+        u8 pad9[3];
+    } Group;
+    u32 i;
+    u32 j;
+
+    for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), u32 *, 8); i++) {
+        Group *g = &M2C_FIELD(arg0, Group **, 0x1C)[i];
+
+        for (j = 0; j < g->unk8; j++) {
+            Entry *e = &g->unk0[j];
+
+            if (arg1 == e->unk20) {
+                e->unk0 = 0;
+            }
+            if (arg1 == e->unk21) {
+                e->unk4 = 0;
+            }
+            if (arg1 == e->unk22) {
+                e->unk8 = 0;
+            }
+            if (arg1 == e->unk23) {
+                e->unkC = 0;
+            }
+        }
+    }
+    M2C_FIELD(arg0, s32 **, 0x24)[(u8) arg1] = 0;
 }
 
 s32 fn_800B4718(s32 arg0) {
