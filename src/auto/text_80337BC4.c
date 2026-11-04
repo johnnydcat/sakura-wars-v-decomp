@@ -257,8 +257,8 @@ void fn_803399D0(void *arg0, s32 arg1) {
 
 void fn_80339E10(void *arg0) {
     M2C_UNK fn_80339CF0(void *, u8 *);
-    Obj80339 *o;
     u8 *p;
+    Obj80339 *o;
 
     o = arg0;
     p = o->unkFC;
@@ -1286,6 +1286,18 @@ void fn_80354900(u64 ticks) {
     fn_8034B0C0(alarm);
     OSRestoreInterrupts(level);
 }
+
+u64 OSGetTime(void) {
+    u32 hi, lo, check;
+
+    do {
+        hi = __mftbu();
+        lo = __mftb();
+        check = __mftbu();
+    } while (hi != check);
+    return ((u64)hi << 32) | lo;
+}
+
 #pragma pop
 s32 OSGetTick(void) {
     return M2C_ERROR(/* unknown instruction: mftb $r3, 0x10c */);
