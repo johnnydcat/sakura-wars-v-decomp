@@ -2255,7 +2255,7 @@ void fn_80193EF4(s32 arg0) {
 }
 
 void *fn_80193EFC(void *arg0) {
-    M2C_UNK fn_801BE204(void *);
+    M2C_UNK fn_801BE204();
     extern u8 lbl_80405900[88];
 
     fn_801BE204(arg0);
@@ -8383,7 +8383,7 @@ M2C_UNK fn_801BC2B8(void *arg0, s32 arg1) {
     void fn_801A5B18(void *, s32, s32, s32, s32, f32);
     extern f32 lbl_80573798;
 
-    switch (arg1) {
+    switch ((u32) arg1) {
     case 0:
         fn_801BC3E8();
         break;
@@ -8445,9 +8445,12 @@ M2C_UNK fn_801BC2B8(void *arg0, s32 arg1) {
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) != arg0) {
             if (M2C_FIELD(arg0, s32 *, 0x54) & 2) {
                 fn_801CBD98(arg0);
-                return;
             }
         }
+        break;
+    case 1: case 4: case 5: case 6: case 7: case 9: case 0xA: case 0xE:
+    case 0x13: case 0x14: case 0x15: case 0x16: case 0x17:
+    case 0x18: case 0x19: case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x1E: case 0x1F:
         break;
     }
 }
