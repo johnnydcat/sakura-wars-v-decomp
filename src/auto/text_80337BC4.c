@@ -731,6 +731,8 @@ void fn_8033B540(void *arg0, s32 arg1) {
     fn_803399D0((u8 *) arg0 + 0x14, arg1);
 }
 
+#pragma push
+#pragma auto_inline off
 void IPCInit(void) {
     M2C_UNK fn_80355030();
     M2C_UNK fn_80355040();
@@ -750,6 +752,7 @@ void IPCInit(void) {
         lbl_80570620 = 1;
     }
 }
+#pragma pop
 
 void fn_8033B5A0(void) {
     M2C_UNK fn_80355030();
