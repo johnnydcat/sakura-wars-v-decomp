@@ -2366,6 +2366,40 @@ void fn_80192BB0(s32 arg0) {
     fn_8011D900(arg0 - 0x34);
 }
 
+#pragma cplusplus on
+extern "C" void *fn_80192BB8(void *arg0) {
+    extern u8 lbl_80405854[];
+    extern s32 lbl_8056FF48;
+    extern f32 lbl_80573420;
+    void *obj;
+    s32 zero;
+    ActorVt *child;
+
+    fn_801BE204(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80405854;
+    M2C_FIELD(arg0, u8 **, 0x34) = lbl_80405854 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0) = 0x59525344;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    zero = 0;
+    lbl_8056FF48 = (s32) arg0;
+    M2C_FIELD(arg0, s32 *, 0x60) = zero;
+    M2C_FIELD(arg0, s32 *, 0x64) = zero;
+    M2C_FIELD(arg0, s32 *, 0x68) = zero;
+    M2C_FIELD(arg0, f32 *, 0x70) = lbl_80573420;
+    M2C_FIELD(arg0, s32 *, 0x6C) = zero;
+    fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 2, 0, -1);
+    Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), 0x283C);
+    obj = M2C_FIELD(arg0, void **, 0x4C);
+    child = M2C_FIELD(obj, ActorVt **, 0x468);
+    if (child != 0) {
+        child->v11();
+        M2C_FIELD(obj, s32 *, 0x468) = zero;
+    }
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x43);
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_80192CA0(void *arg0) {
     M2C_UNK fn_80192CE0(void *);
     M2C_UNK fn_801BE2D0(void *);
@@ -5180,13 +5214,11 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     extern const char lbl_803C2BB0[];
     ActorVt *child;
     void *obj;
-    s32 state;
 
     fn_801A0730(arg0);
     if (!M2C_FIELD(arg0, struct Flags *, 4).ready) {
-        state = 0;
         M2C_FIELD(arg0, struct Flags *, 4).failed = 1;
-        M2C_FIELD(arg0, s32 *, 0x48) = state;
+        M2C_FIELD(arg0, s32 *, 0x48) = 0;
         return 0;
     }
     child = M2C_FIELD(arg0, ActorVt **, 0x50);
@@ -5202,9 +5234,8 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, void **, 0x50) = obj;
     M2C_FIELD(arg0, s32 *, 0x114) = arg1;
     M2C_FIELD(arg0, s32 *, 0x118) = fn_80012054(arg1);
-    state = 1;
     M2C_FIELD(arg0, struct Flags *, 4).busy = 1;
-    M2C_FIELD(arg0, s32 *, 0x48) = state;
+    M2C_FIELD(arg0, s32 *, 0x48) = 1;
     return 1;
 }
 #pragma cplusplus reset
@@ -7520,6 +7551,12 @@ void fn_801AE478(void *arg0, s32 arg1) {
     }
 }
 
+static inline BOOL isState34(void *arg0) {
+    s32 state = M2C_FIELD(arg0, s32 *, 0x48);
+
+    return state > 2 && state < 5;
+}
+
 #pragma push
 #pragma dont_inline on
 s32 fn_801AE55C(void *arg0) {
@@ -7761,6 +7798,20 @@ void fn_801AEE68(s32 arg0) {
     void fn_801AF46C(void);
     fn_801AF46C();
     fn_801AB3E8(arg0);
+}
+
+M2C_UNK fn_801AF384(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801605A4(void *, s32, s32, s32, s32);
+    void *obj;
+
+    if (GetUnk88() != NULL) {
+        obj = M2C_FIELD(GetUnk88(), void **, 0x90);
+        if (obj != NULL) {
+            if (arg1 == 0 || !IsAtIndex(obj, arg0)) {
+                fn_801605A4(obj, arg0, 0, 1, 1);
+            }
+        }
+    }
 }
 
 extern void *lbl_8056FF88;
