@@ -2493,14 +2493,14 @@ void fn_80380F88(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_80381440(void) {
-    M2C_UNK strlen();
-    strlen();
+void fn_80381440(s32 arg0) {
+    s32 strlen(s32);
+    strlen(arg0);
 }
 
-void fn_80381444(void) {
-    M2C_UNK strcpy();
-    strcpy();
+void fn_80381444(void *arg0, s32 arg1) {
+    M2C_UNK strcpy(void *, s32);
+    strcpy(arg0, arg1);
 }
 
 void fn_80381448(void) {
