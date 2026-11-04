@@ -5664,7 +5664,12 @@ extern "C" void fn_8035DE44(void *arg0) {
     }
     fn_8035F48C((s32) arg0);
 }
+#pragma cplusplus reset
+#pragma pop
 
+#pragma push
+#pragma dont_inline on
+#pragma use_lmw_stmw on
 s32 fn_8035DE9C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 fn_8000D760(s32);
     s32 fn_8035DC68(void *, s32, s32, s32, s32, s32);
@@ -6172,21 +6177,23 @@ M2C_UNK fn_8035EE54(void *arg0) {
 M2C_UNK fn_8035EF20(void *arg0, u8 *arg1) {
     M2C_UNK fn_803A1358(void *);
     extern const f32 lbl_803D8788[3][4];
-    const f32 *row0 = lbl_803D8788[0];
-    const f32 *row1 = lbl_803D8788[1];
     const f32 *row2 = lbl_803D8788[2];
-    f32 a0 = row0[0];
-    f32 a1 = row0[1];
-    f32 a2 = row0[2];
-    f32 a3 = row0[3];
-    f32 b0 = row1[0];
-    f32 b1 = row1[1];
-    f32 b2 = row1[2];
-    f32 b3 = row1[3];
-    f32 c0 = row2[0];
-    f32 c1 = row2[1];
-    f32 c2 = row2[2];
-    f32 c3 = row2[3];
+    const f32 *row1 = lbl_803D8788[1];
+    const f32 *row0 = lbl_803D8788[0];
+    f32 c3, c2, c1, c0, b3, b2, b1, b0, a3, a2, a1, a0;
+
+    a0 = lbl_803D8788[0][0];
+    a1 = row0[1];
+    a2 = row0[2];
+    a3 = row0[3];
+    b0 = lbl_803D8788[1][0];
+    b1 = row1[1];
+    b2 = row1[2];
+    b3 = row1[3];
+    c0 = lbl_803D8788[2][0];
+    c1 = row2[1];
+    c2 = row2[2];
+    c3 = row2[3];
 
     M2C_FIELD(arg0, s32 *, 0x0) = 0x4D414348;
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
