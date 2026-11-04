@@ -29,8 +29,7 @@ static Vec3f lbl_803EA5CC = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
 
-#pragma push
-#pragma scheduling 7450
+#pragma use_lmw_stmw on
 void fn_8008ED1C(void) {
     extern const Vec3f lbl_803C9750;
     Entry_setVec(&lbl_803EA4A0.entries[0], &lbl_803EA5A8);
