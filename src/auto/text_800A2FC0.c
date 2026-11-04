@@ -3535,6 +3535,18 @@ s32 fn_800E60F8(void *arg0) {
     return count;
 }
 
+void *fn_800E6A88(void *arg0) {
+    M2C_UNK fn_800EF33C();
+    extern u8 lbl_803F7508[];
+
+    fn_800EF33C(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803F7508;
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, s32 *, 0x320) = 0;
+    M2C_FIELD(arg0, s32 *, 0x31C) = 0;
+    return arg0;
+}
+
 void *fn_800E6AD4(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
