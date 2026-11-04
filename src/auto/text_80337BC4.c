@@ -668,6 +668,7 @@ u8 fn_8034ACE0(void) {
     return *(u8 *)0x80003184;
 }
 
+#pragma dont_inline on
 void __OSInitAlarm(void) {
     typedef struct {
         void *head;
@@ -685,7 +686,7 @@ void __OSInitAlarm(void) {
         OSRegisterShutdownFunction(ShutdownFunctionInfo_80427E48);
     }
 }
-
+#pragma dont_inline reset
 void OSCreateAlarm(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
