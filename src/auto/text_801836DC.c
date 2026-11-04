@@ -3157,6 +3157,19 @@ s32 fn_8019F8C0(void *arg0) {
     return 26;
 }
 
+void *fn_8019F928(void *arg0, s32 arg1) {
+    M2C_UNK fn_800177E8(void *, s32);
+    void fn_8037EEDC(void *, s32, s32);
+    extern u8 lbl_80406188[];
+    extern s32 lbl_8056FFC0;
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80406188;
+    lbl_8056FFC0 = (s32) arg0;
+    fn_8037EEDC((u8 *) arg0 + 0x34, 0, 0x50);
+    return arg0;
+}
+
 void fn_8019F978(void *arg0) {
     extern s32 lbl_8056FFC0;
     lbl_8056FFC0 = 0;
