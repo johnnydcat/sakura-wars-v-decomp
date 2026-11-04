@@ -3097,6 +3097,16 @@ f32 fn_803A57A4(s32 arg0) {
     return (f32) (arg0 & ~0x3F) / lbl_80575C2C;
 }
 
+f32 fn_803A57D8(s32 arg0) {
+    union {
+        s32 i;
+        f32 f;
+    } u;
+
+    u.i = arg0;
+    return u.f;
+}
+
 u8 fn_803A57EC(u32 arg0) {
     return (u8) (arg0 >> 0x10U);
 }
