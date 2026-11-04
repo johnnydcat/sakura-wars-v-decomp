@@ -2925,21 +2925,6 @@ void fn_801AEE68(s32 arg0) {
 
 extern void *lbl_8056FF88;
 
-static inline void *fn_801AF46C_inst(void) {
-    return lbl_8056FF88;
-}
-
-static inline void *fn_801AF46C_inner(void) {
-    void *p;
-
-    if (fn_801AF46C_inst() != NULL) {
-        p = M2C_FIELD(fn_801AF46C_inst(), void **, 0x88);
-    } else {
-        p = NULL;
-    }
-    return p;
-}
-
 void fn_801AF46C(void) {
     void *a;
     void *b;
