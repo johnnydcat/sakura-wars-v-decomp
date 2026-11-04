@@ -2114,6 +2114,15 @@ void fn_801A7894(s32 arg0) {
     fn_801A6EDC(arg0 - 0x34);
 }
 
+s32 fn_801A9228(s32 arg0) {
+    extern void *lbl_80570010;
+
+    if (lbl_80570010 != NULL) {
+        return M2C_FIELD(lbl_80570010, s32 *, 0x58) & arg0;
+    }
+    return 0;
+}
+
 void fn_801A9444(void *arg0) {
     extern M2C_UNK fn_8000ECA8(const char *, ...);
     extern M2C_UNK fn_801AA414(void *, s32);
