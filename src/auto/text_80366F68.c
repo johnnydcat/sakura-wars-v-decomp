@@ -2173,7 +2173,7 @@ void fn_80370504(void) {
 
 #pragma dont_inline on
 M2C_UNK fn_80370550(void) {
-    extern void *lbl_80570A0C;
+    extern PoolNode *lbl_80570A0C;
     void (*fn)();
     void *p;
 
