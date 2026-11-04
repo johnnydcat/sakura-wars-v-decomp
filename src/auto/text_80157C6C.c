@@ -5,9 +5,13 @@ s32 fn_80188764();
 extern void *lbl_8056FF40;
 extern const f32 lbl_80573054;
 
-static inline void setScale18C(void *arg0, f64 value) {
+static inline BOOL isZeroScale(f64 value) {
+    return lbl_80573054 == (f32) value;
+}
+
+static inline void setScale18C(void *arg0, f32 value) {
     M2C_FIELD(arg0, f32 *, 0x18C) = value;
-    if (lbl_80573054 == (f32) value) {
+    if (isZeroScale(value)) {
         M2C_FIELD(arg0, s32 *, 0x188) &= ~1;
     }
 }
