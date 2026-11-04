@@ -141,6 +141,45 @@ s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1) {
     fn_800BC29C((s32) arg0->sub, arg0->unk1D0, arg1->unk8);
     return 1;
 }
+
+#pragma cplusplus reset
+
+void fn_80096048(void *, void *, s32);
+void *fn_8000D7B8(u32);
+void *fn_8000D760(u32);
+void *fn_800B071C(void *, void *);
+void fn_8037EDD0(void *, void *, u32);
+void *fn_80098C14(void *arg0, void *arg1, void *arg2, s32 arg3) {
+    u32 a;
+    u32 b;
+    u32 size;
+    void *mem;
+    void *obj;
+
+    fn_80096048(arg0, arg1, arg3);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EB1E8;
+    b = M2C_FIELD(arg2, u32 *, 8);
+    a = M2C_FIELD(arg2, u32 *, 4);
+    size = (((a >> 24) & 0xFF) | ((a >> 8) & 0xFF00) | ((a << 8) & 0xFF0000) | ((a << 24) & 0xFF000000))
+         + (((b >> 24) & 0xFF) | ((b >> 8) & 0xFF00) | ((b << 8) & 0xFF0000) | ((b << 24) & 0xFF000000));
+    mem = fn_8000D7B8(size);
+    M2C_FIELD(arg0, void **, 0x38) = mem;
+    if (mem != NULL) {
+        fn_8037EDD0(mem, arg2, size);
+        obj = fn_8000D760(8);
+        if (obj != NULL) {
+            M2C_FIELD(arg0, void **, 0x3C) = fn_800B071C(obj, M2C_FIELD(arg0, void **, 0x38));
+        } else {
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        }
+        M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    } else {
+        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+    }
+    return arg0;
+}
+
 #pragma cplusplus reset
 void *fn_80098CFC(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(s32);
