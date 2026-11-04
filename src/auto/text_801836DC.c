@@ -190,10 +190,7 @@ static inline s32 ScaleToInt(f32 value) {
 static inline void *GetUnk88(void) {
     extern void *lbl_8056FF88;
 
-    if (lbl_8056FF88 != NULL) {
-        return M2C_FIELD(lbl_8056FF88, void **, 0x88);
-    }
-    return NULL;
+    return lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
 }
 
 s32 fn_80161720(void *, s32);
@@ -2374,8 +2371,8 @@ extern "C" void *fn_80192BB8(void *arg0) {
     extern u8 lbl_80405854[];
     extern s32 lbl_8056FF48;
     extern f32 lbl_80573420;
-    void *obj;
     s32 zero;
+    void *obj;
     ActorVt *child;
 
     fn_801BE204(arg0);
@@ -2383,8 +2380,8 @@ extern "C" void *fn_80192BB8(void *arg0) {
     M2C_FIELD(arg0, u8 **, 0x34) = lbl_80405854 + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x59525344;
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
-    zero = 0;
     lbl_8056FF48 = (s32) arg0;
+    zero = 0;
     M2C_FIELD(arg0, s32 *, 0x60) = zero;
     M2C_FIELD(arg0, s32 *, 0x64) = zero;
     M2C_FIELD(arg0, s32 *, 0x68) = zero;
