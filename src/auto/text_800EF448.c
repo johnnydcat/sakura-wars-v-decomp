@@ -4903,7 +4903,7 @@ void fn_801018F0(s32 arg0, s32 arg1) {
 }
 
 void fn_801018F8(s32 arg0) {
-    M2C_UNK fn_801013D0(s32);
+    M2C_UNK fn_801013D0();
     fn_801013D0(arg0 - 0x14);
 }
 
@@ -7203,8 +7203,9 @@ s32 fn_8010C13C(void *arg0, s32 arg1) {
     case 10:
         if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xAC) & 2)) {
             return 0;
+        } else {
+            return M2C_FIELD((u8 *) arg0 + (arg1 << 2), s32 *, 0x60) <= 0;
         }
-        return M2C_FIELD((u8 *) arg0 + (arg1 << 2), s32 *, 0x60) <= 0;
     }
     return fn_801C8110(arg0, arg1);
 }
