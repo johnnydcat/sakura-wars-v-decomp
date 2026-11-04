@@ -4156,7 +4156,7 @@ void fn_801BD0B4(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_801B4214(void *, s32);
+extern "C" void fn_801B4214(void *, s32);
 extern "C" void fn_801BD0D4(void *arg0) {
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) != arg0 && (M2C_FIELD(arg0, s32 *, 0xA4) & 0x01000000)) {
         fn_801B4214(arg0, 0x283C);
