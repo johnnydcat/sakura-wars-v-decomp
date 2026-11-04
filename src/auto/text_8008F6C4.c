@@ -21,6 +21,92 @@ s32 fn_8008F6C4(const void *arg0) {
     return -1;
 }
 
+s32 fn_80090578(s32 arg0) {
+    typedef struct {
+        void *vtable;
+        u8 pad4[8];
+        u8 ch;
+        u8 padD[3];
+        s32 state;
+        u8 pad14[0xC];
+    } Iter;
+    M2C_UNK fn_803AD000(void *);
+    M2C_UNK fn_803AD01C(void *, s32);
+    M2C_UNK fn_803AD05C(void *, s32);
+    M2C_UNK fn_803AD110(void *, s32);
+    extern u8 lbl_80439F78[];
+    Iter it;
+
+    fn_803AD000(&it);
+    it.vtable = lbl_80439F78;
+    fn_803AD05C(&it, arg0);
+    while (it.state != 2) {
+        if (it.ch == 0x3C) {
+            fn_803AD110(&it, 1);
+            if (fn_8008F6C4(&it) != -1) {
+                fn_803AD01C(&it, 0);
+                return 1;
+            }
+            while (it.state != 2 && it.ch != 0x3E) {
+                fn_803AD110(&it, 1);
+            }
+        }
+        fn_803AD110(&it, 1);
+    }
+    fn_803AD01C(&it, 0);
+    return 0;
+}
+
+s32 fn_80090650(s32 arg0) {
+    s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+    s32 fn_803AC458(s32 *, u8 *, s32);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    s32 strlen(s32);
+    extern u8 lbl_8056F408[3];
+    s32 sp8;
+    void *obj;
+    s32 count;
+    u32 flag;
+    s32 len;
+    s32 ret;
+
+    flag = arg0 != 0;
+    if (flag != 0) {
+        flag = *(s8 *) arg0 != 0;
+    }
+    if (flag != 0) {
+        len = strlen(arg0);
+        if (arg0 == 0 || len <= 0) {
+            ret = 0;
+        } else {
+            ret = fn_803ACD98(&sp8, arg0, len, 0);
+        }
+    } else {
+        ret = 0;
+    }
+    sp8 = ret;
+    if (fn_803AC458(&sp8, lbl_8056F408, 0) >= 0) {
+        obj = (void *) sp8;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+        return 1;
+    }
+    obj = (void *) sp8;
+    if (obj != NULL) {
+        count = M2C_FIELD(obj, s32 *, 8) - 1;
+        M2C_FIELD(obj, s32 *, 8) = count;
+        if (count == 0) {
+            fn_8037D0E8(obj, 0);
+        }
+    }
+    return 0;
+}
+
 s32 fn_8009094C(void *arg0) {
     M2C_UNK fn_803AD110(void *, s32);
     s32 n;
