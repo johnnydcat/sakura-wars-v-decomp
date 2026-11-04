@@ -1,6 +1,21 @@
 /* Functions from 0x80157C6C to 0x8015EF98, found by decomp-toolkit. */
 #include "common.h"
 
+#define FLAGSLOT_MOVED
+typedef struct SlotPair {
+    s32 a;
+    s32 b;
+} SlotPair;
+
+typedef struct FlagSlot {
+    SlotPair on;
+    SlotPair off;
+    u8 pad10[0xC];
+    s32 flag;
+} FlagSlot;
+
+extern FlagSlot lbl_80402718[5];
+
 s32 fn_80188764();
 extern void *lbl_8056FF40;
 extern const f32 lbl_80573054;
