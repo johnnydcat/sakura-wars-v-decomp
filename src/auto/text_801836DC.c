@@ -43,9 +43,6 @@ static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
 }
 
 static inline BOOL Actor_IsFlagClear(void *arg0) {
-    if (!(M2C_FIELD(arg0, s32 *, 0x54) & 0x2000)) {
-        return 0;
-    }
     return (M2C_FIELD(arg0, s32 *, 0xAC) & 0x901) == 0;
 }
 
@@ -8303,6 +8300,38 @@ M2C_UNK fn_801CD74C(void *arg0, s32 arg1) {
         }
     }
     return (M2C_UNK) arg0;
+}
+
+u64 fn_801CD824(void *arg0, void *arg1) {
+    union Time {
+        u64 v;
+        u32 w[2];
+    };
+    u64 fn_803AD7F8(void *);
+    u64 fn_803AD9B8(void *);
+    s32 fn_803AD36C(void *);
+    union Time cur;
+    union Time ret;
+    union Time tmp;
+    u32 *time = arg1;
+
+    cur.w[0] = time[0];
+    cur.w[1] = time[1];
+    tmp.v = fn_803AD7F8(&cur);
+    ret.w[0] = tmp.w[0];
+    ret.w[1] = tmp.w[1];
+    while (fn_803AD36C(&ret) == 0xC0) {
+        tmp.v = fn_803AD9B8(&cur);
+        cur.w[0] = tmp.w[0];
+        cur.w[1] = tmp.w[1];
+        if (fn_803AD36C(&cur) == 0xC0) {
+            break;
+        }
+        tmp.v = fn_803AD7F8(&cur);
+        ret.w[0] = tmp.w[0];
+        ret.w[1] = tmp.w[1];
+    }
+    return ret.v;
 }
 
 void fn_801CD99C(void) {
