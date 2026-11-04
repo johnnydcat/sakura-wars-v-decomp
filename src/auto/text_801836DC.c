@@ -1544,6 +1544,20 @@ void fn_8018F1B4(void *arg0) {
     M2C_FIELD(temp_r3, s32 *, 0xB0) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xB0) & 0xFFFFFFFE);
 }
 
+#pragma cplusplus on
+extern "C" void fn_801C12AC(void *arg0);
+extern "C" void fn_801C04AC(void *arg0, s32 arg1, s32 arg2);
+extern "C" void fn_801BE378(void *arg0);
+extern "C" void fn_8018F7D4(void *arg0) {
+    extern f32 lbl_805733B8;
+
+    ((ActorVt *) arg0)->v29();
+    fn_801C12AC(M2C_FIELD(arg0, void **, 0x4C));
+    fn_801C04AC(M2C_FIELD(arg0, void **, 0x4C), 0, 0);
+    ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 6, 0, 0, 0, lbl_805733B8);
+}
+#pragma cplusplus reset
+
 void fn_8018F840(s32 arg0) {
     M2C_UNK fn_80103E70(s32);
     fn_80103E70(arg0 - 0x34);
