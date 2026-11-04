@@ -5576,22 +5576,18 @@ void fn_8023D33C(void) {
 
 #pragma use_lmw_stmw on
 void fn_8023D5C8(s32 arg0) {
-    struct Slot {
-        s32 unk0;
-        s8 name[12];
-    };
     struct Table {
         void (*func)(s32, const u8 *, s32);
         s32 ctx;
         u8 pad[0x148];
-        struct Slot slots[32];
+        s8 slots[32][16];
     };
     extern s32 lbl_80454E30[];
     extern const u8 lbl_803CC7D0[];
     u32 strlen(s8 *);
     s32 fn_8021C64C(void *, s8 *, s32);
     struct Table *table = (struct Table *) lbl_80454E30;
-    struct Slot *entry;
+    s8 *entry;
     s32 len;
     u32 i;
 
@@ -5602,15 +5598,35 @@ void fn_8023D5C8(s32 arg0) {
         return;
     }
     len = strlen((s8 *) arg0);
-    entry = table->slots;
-    for (i = 0; i < 0x20; i++, entry++) {
-        if (fn_8021C64C((void *) arg0, entry->name, len) == 0) {
-            entry = table->slots;
-            entry[i].name[0] = 0;
+    entry = table->slots[0];
+    for (i = 0; i < 0x20; i++, entry += 0x10) {
+        if (fn_8021C64C((void *) arg0, entry + 4, len) == 0) {
+            table->slots[i][4] = 0;
             return;
         }
     }
 }
+
+M2C_UNK fn_8023E210() {
+    extern u8 lbl_80454F80[];
+    void (**obj)(void *);
+    void (*cb)(void *);
+    u8 *entry;
+    s32 i;
+
+    entry = lbl_80454F80;
+    for (i = 0; i < 0x20; i++) {
+        obj = *(void (***)(void *)) entry;
+        if (obj != NULL) {
+            cb = *obj;
+            if (cb != NULL) {
+                cb(obj);
+            }
+        }
+        entry += 0x10;
+    }
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -9305,16 +9321,16 @@ void fn_80257C70(void) {
 
 }
 
-void fn_80257DA4(void *arg0, void *arg1) {
+void fn_80257DA4(void *arg0, s32 arg1) {
     M2C_UNK fn_80257BE8();
     s32 fn_8025A390();
-    s32 fn_80259608(void *);
-    s32 fn_80259860(void *, s32, s32);
-    s32 code;
+    s32 fn_80259608(s32);
+    s32 fn_80259860(s32, s32, s32);
     s32 status;
+    s32 code;
 
     if (fn_8025A390() != 0) {
-        fn_80257BE8(NULL, 0xFF03020A);
+        fn_80257BE8(0, 0xFF03020A);
         return;
     }
     code = 0xFF030305;
@@ -12242,6 +12258,18 @@ void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
     cb(lbl_803D1EE0[arg0[0]], arg0, arg1, arg2, arg0[0] == 1 ? 4 : 10);
 }
 
+void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+    s32 ms;
+    s32 ticks;
+
+    ms = 1000 / arg4;
+    ticks = arg0 / arg4;
+    *arg2 = ticks * (M2C_FIELD(arg1, s32 *, 8) * 3600 + (M2C_FIELD(arg1, s32 *, 0x10) + M2C_FIELD(arg1, s32 *, 0xC) * 60))
+          + (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * ms
+          + M2C_FIELD(arg1, s16 *, 0x1E) * (ms / 2);
+    *arg3 = ticks;
+}
+
 void fn_8027FDE8(void *arg0, s32 *arg1, s32 *arg2) {
     extern const s32 lbl_803D1EE0[];
     s32 index = M2C_FIELD(arg0, s32 *, 0x930);
@@ -13692,6 +13720,20 @@ s32 fn_80285FC8(void *arg0, s32 arg1, s32 *arg2) {
         return 0;
     }
     *arg2 = fn_802824F0(entry + 0x21, fn_80282748(0x21, 0x22));
+    return 1;
+}
+
+s32 fn_80286038(void *arg0, s32 arg1, s32 *arg2) {
+    void *fn_8028507C(void *, s32);
+    s32 fn_802824F0();
+    u8 *entry;
+
+    *arg2 = 0;
+    entry = fn_8028507C(arg0, arg1);
+    if (entry == NULL) {
+        return 0;
+    }
+    *arg2 = fn_802824F0(entry + 0x22, fn_80282748(0x22, 0x23));
     return 1;
 }
 
