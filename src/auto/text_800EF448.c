@@ -617,23 +617,30 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     extern M2C_UNK lbl_8056FFBC;
     extern const f32 lbl_805723B8;
     extern const f32 lbl_805723BC;
-    void *obj;
-    void *p;
     void *other;
-    s32 type;
+    void *p;
+    void *obj;
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
-    type = M2C_FIELD(obj, s32 *, 0x94);
-    if (type == 0x66) {
+    switch (M2C_FIELD(obj, s32 *, 0x94)) {
+    case 0x66:
         if (arg1 != 0x2E) {
             return;
         }
-    } else if (type == 0x6E && arg1 != 0x30) {
-        return;
+        break;
+    case 0x6E:
+        if (arg1 != 0x30) {
+            return;
+        }
+        break;
     }
     p = (void *) lbl_8056FF88;
     other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-    p = p != NULL ? M2C_FIELD(p, void **, 0x88) : NULL;
+    if (p != NULL) {
+        p = M2C_FIELD(p, void **, 0x88);
+    } else {
+        p = NULL;
+    }
     if (p != NULL) {
         fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
                     lbl_805723B8, lbl_805723BC, lbl_805723BC);
@@ -2598,6 +2605,13 @@ void fn_800FAA68(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         fn_800FAAD8(temp_r3, arg0, arg1, arg2, arg3);
     }
+}
+
+void fn_800FABB8(s32 arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+
+    fn_801B3A84(arg0, 0xEA60);
+    fn_801A47CC(arg0);
 }
 
 #pragma dont_inline on
@@ -9505,29 +9519,20 @@ M2C_FIELD(obj,s32 *,0xE8) |= 2;
 
 void *fn_80128778(void *arg0) {
     M2C_UNK fn_8018D934(void *);
-    extern const struct {
-        u8 a[0x8C];
-        u8 b[0x63C];
-        u8 c[0x1C];
-        u8 d[0x1C];
-    } lbl_803BE200;
+    extern const s32 lbl_803BE200[];
     extern u8 lbl_803FE050[];
-    const struct {
-        u8 a[0x8C];
-        u8 b[0x63C];
-        u8 c[0x1C];
-        u8 d[0x1C];
-    } *tbl = (void *) &lbl_803BE200;
+    s32 tbl = (s32) lbl_803BE200;
+    s32 first = tbl;
 
     fn_8018D934(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FE050;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FE050 + 0x38;
-    M2C_FIELD(arg0, const void **, 0x68) = tbl->a;
+    M2C_FIELD(arg0, s32 *, 0x68) = first;
     M2C_FIELD(arg0, s32 *, 0x6C) = 5;
-    M2C_FIELD(arg0, const void **, 0x70) = tbl->b;
+    M2C_FIELD(arg0, s32 *, 0x70) = tbl + 0x8C;
     M2C_FIELD(arg0, s32 *, 0x74) = 0x39;
-    M2C_FIELD(arg0, const void **, 0x78) = tbl->c;
-    M2C_FIELD(arg0, const void **, 0x7C) = tbl->d;
+    M2C_FIELD(arg0, s32 *, 0x78) = tbl + 0x6C8;
+    M2C_FIELD(arg0, s32 *, 0x7C) = tbl + 0x6E4;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     M2C_FIELD(arg0, s32 *, 0xA8) = -1;
     return arg0;
