@@ -1,6 +1,24 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct UnkElem18 {
+    f32 a;
+    f32 b;
+    f32 c;
+    f32 d;
+    f32 e;
+    f32 f;
+} UnkElem18;
+
+static inline void UnkElem18_init(UnkElem18 *self) {
+    self->a = 1.0f;
+    self->b = 1.0f;
+    self->c = 0.0f;
+    self->d = 0.0f;
+    self->e = 0.0f;
+    self->f = 0.0f;
+}
+
 #pragma cplusplus on
 struct VObj {
     virtual void slot0();
@@ -349,6 +367,49 @@ s32 fn_802AC710(void *arg0) {
         fn_802AC360(fn_802ABEE0());
     }
     return 0;
+}
+
+u8 *fn_802AC770(u8 *arg0) {
+    extern u8 lbl_80415ED4[];
+    u8 *p;
+    u8 *end;
+
+    p = arg0 + 0x44;
+    end = arg0 + 0x8C;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, void **, 8) = lbl_80415ED4;
+    M2C_FIELD(arg0, f32 *, 0x2C) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x30) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x3C) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x40) = 0.0f;
+    for (; p < end; p += 0x18) {
+        M2C_FIELD(p, f32 *, 0) = 1.0f;
+        M2C_FIELD(p, f32 *, 4) = 1.0f;
+        M2C_FIELD(p, f32 *, 8) = 0.0f;
+        M2C_FIELD(p, f32 *, 0xC) = 0.0f;
+        M2C_FIELD(p, f32 *, 0x10) = 0.0f;
+        M2C_FIELD(p, f32 *, 0x14) = 0.0f;
+    }
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, u8 *, 0x9C) = 0;
+    M2C_FIELD(arg0, u8 *, 0x9D) = 0;
+    M2C_FIELD(arg0, u8 *, 0x9E) = 0;
+    M2C_FIELD(arg0, u8 *, 0x9F) = 0;
+    M2C_FIELD(arg0, u16 *, 0xA2) = 0;
+    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x100) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    return arg0;
 }
 
 void *fn_802AC840(void *arg0, s32 arg1) {
@@ -1088,6 +1149,23 @@ f32 fn_802AF870(f32 farg0) {
     v = farg0 > lbl_805751C4 ? lbl_805751C4 : (farg0 < lbl_805751C8 ? lbl_805751C8 : farg0);
     idx = (s32) (lbl_805751CC * v) + 0x388;
     return lbl_803D5A90[idx];
+}
+
+f32 fn_802AF8D0(void *arg0, f32 arg1) {
+    extern const f32 lbl_805751D0;
+    f32 x = ClampF32(arg1, lbl_805751D0, lbl_805751B8);
+    const f32 *table = lbl_80415EE8[*(s32 *)arg0];
+    f32 half = (lbl_805751B8 + x) * lbl_805751C0;
+    f32 scaled = lbl_805751D4 * half;
+    f32 value = table[(s32) (lbl_805751C0 + scaled)];
+
+    if (M2C_FIELD(arg0, u8 *, 4) != 0) {
+        value /= table[0x80];
+    }
+    if (M2C_FIELD(arg0, u8 *, 5) != 0) {
+        return ClampF32(value, lbl_805751D8, lbl_805751B8);
+    }
+    return ClampF32(value, lbl_805751D8, lbl_805751BC);
 }
 
 f32 fn_802AF9B0(s32 *arg0, f32 arg1) {
