@@ -375,8 +375,6 @@ void fn_8038BBF8(void) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 spA;
-    u16 sp8;
     u16 a;
     u16 b;
     s32 i;
@@ -386,10 +384,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     if (i != 0) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
-            spA = p[1];
-            a = __lhbrx(&spA, 0);
-            sp8 = p[0];
-            b = __lhbrx(&sp8, 0);
+            a = SwapU16(p[1]);
+            b = SwapU16(p[0]);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -1829,7 +1825,7 @@ s32 fn_803A0560(void) {
 
 void fn_803A05A4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     void fn_8039EBFC();
-    fn_8039EBFC(arg0, arg2, arg3 * arg6 * arg4);
+    fn_8039EBFC(arg0, arg2, arg3 * arg4 * arg6);
 }
 
 s32 fn_803A0718(void *arg0) {
