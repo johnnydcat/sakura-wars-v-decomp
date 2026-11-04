@@ -348,9 +348,9 @@ s32 fn_80388CF0(s32 arg0) {
     if ((u32) (lbl_8056D5F0[5] + temp_r6) > (u32) lbl_8056D5F0[4]) {
         lbl_8056D5F0[5] = 0;
     }
-    temp_r3 = lbl_8056D5F0[5];
-    lbl_8056D5F0[5] = temp_r3 + temp_r6;
-    return lbl_8056D5F0[3] + temp_r3;
+    temp_r3 = lbl_8056D5F0[3] + lbl_8056D5F0[5];
+    lbl_8056D5F0[5] += temp_r6;
+    return temp_r3;
 }
 
 void fn_80388D3C(s32 arg0) {
@@ -359,8 +359,8 @@ void fn_80388D3C(s32 arg0) {
     fn_803AA760(arg0, fn_80388CAC(0), 0x100000);
 }
 
-void fn_80388D7C(f32 *arg0, f32 *arg1, s32 arg2) {
-    extern f64 lbl_805758E0;
+void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
+    extern const f64 lbl_805758E0;
     extern f32 lbl_805758E8;
     f32 temp_f1;
 
