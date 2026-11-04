@@ -1709,6 +1709,17 @@ void __init_cpp(void) {
     }
 }
 
+void exit(s32 status) {
+    extern void (*_dtors[])(void);
+    void PPCHalt(void);
+    void (**dtor)(void);
+
+    for (dtor = _dtors; *dtor != NULL; dtor++) {
+        (*dtor)();
+    }
+    PPCHalt();
+}
+
 #pragma pop
 void fn_803579E0(void) {
     M2C_UNK fn_803578B0();
@@ -1891,6 +1902,21 @@ static inline AxVoice *AxPopCallback(void) {
 
 s32 fn_8035A580(s32 arg0) {
     return (s32) lbl_804F7500[arg0];
+}
+
+void fn_8035A5A0(void) {
+    void fn_8035A7E0(AxVoice *);
+    AxVoice *vpb;
+
+    while ((vpb = AxPopCallback()) != NULL) {
+        if (vpb->priority != 0) {
+            if (vpb->callback != NULL) {
+                vpb->callback(vpb);
+            }
+            fn_8035A7E0(vpb);
+            AxPushFree(vpb);
+        }
+    }
 }
 
 void fn_8035A650(void) {
