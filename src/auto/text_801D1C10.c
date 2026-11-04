@@ -164,5 +164,49 @@ void fn_801D1FD8(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
+
+void fn_801D2020(void *arg0) {
+    typedef union {
+        u64 v;
+        struct { s32 hi; s32 lo; } i;
+    } Word;
+    typedef struct { s32 hi; s32 lo; } Pair;
+    u64 fn_803AD394(Word *);
+    u64 fn_803AD5E0(Pair *, s32);
+    u64 fn_803AD7F8(Word *);
+    void fn_80094ED8(void *, s32, s32 *, s32 *);
+    void fn_8009429C(void *, s32 *);
+    Pair src;
+    Word x;
+    Word t1;
+    Word t2;
+    Word t3;
+    s32 lo;
+    s32 one;
+    s32 sp8;
+    Pair *p;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    case 0:
+        p = M2C_FIELD(arg0, Pair **, 0x38);
+        src.hi = p->hi;
+        src.lo = p->lo;
+        t1.v = fn_803AD5E0(&src, 0);
+        x = t1;
+        t2.v = fn_803AD394(&x);
+        t3.v = fn_803AD7F8(&x);
+        x = t3;
+        one = 1;
+        lo = t2.i.lo;
+        fn_80094ED8(arg0, 0x100E1000, &lo, &one);
+        M2C_FIELD(arg0, s32 *, 0x58) += 1;
+        break;
+    case 1:
+        sp8 = 0;
+        fn_8009429C(arg0, &sp8);
+        break;
+    }
+}
+
 #pragma dont_inline reset
 
