@@ -196,6 +196,18 @@ void fn_8015BE24(void *arg0) {
     }
 }
 
+void fn_8015BEA8(void *arg0) {
+    M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
+    extern const f32 lbl_805730A0;
+    extern const f32 lbl_805730AC;
+    void *temp_r3;
+
+    fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x60), 0xD, 0, -1, lbl_805730A0, lbl_805730A0);
+    temp_r3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x60);
+    M2C_FIELD(temp_r3, u16 *, 0x128) |= 0x4000;
+    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x60), f32 *, 0x124) = lbl_805730AC;
+}
+
 f32 fn_8015BF14(void *arg0) {
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_805730A0;
