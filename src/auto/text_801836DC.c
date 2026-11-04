@@ -1443,6 +1443,26 @@ void fn_8019EED4(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x50) = lbl_80573510 / farg0;
 }
 
+void fn_8019EF2C(void *arg0, s32 arg1, f32 farg0) {
+    extern const f32 lbl_80573510;
+    extern const f32 lbl_80573514;
+    extern const f32 lbl_8057351C;
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x38);
+    M2C_FIELD(arg0, s32 *, 0x54) = temp_r0;
+    M2C_FIELD(arg0, s32 *, 0x58) = arg1;
+    if (farg0 <= lbl_8057351C) {
+        M2C_FIELD(arg0, f32 *, 0x50) = lbl_80573514;
+        M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80573510;
+        M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+        return;
+    }
+    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80573514;
+    M2C_FIELD(arg0, s32 *, 0x38) = temp_r0;
+    M2C_FIELD(arg0, f32 *, 0x50) = lbl_80573510 / farg0;
+}
+
 void fn_8019EF7C(s32 arg0) {
     M2C_UNK fn_80011D94();
     fn_80011D94();
@@ -2362,7 +2382,7 @@ s32 fn_801B3688(s32 arg0, s32 arg1) {
     s32 fn_8001B544(void *);
     void *var_r31;
 
-    var_r31 = M2C_FIELD(arg0, void **, 0x3E0);
+    var_r31 = *(void *const *) ((u8 *) arg0 + 0x3E0);
     while (var_r31 != NULL) {
         if (arg1 == M2C_FIELD(var_r31, s32 *, 0xEC) && !(M2C_FIELD(var_r31, s32 *, 0xE8) & 0x80) && fn_8001B544((u8 *) var_r31 + 0x14) == 0) {
             return 0;
@@ -2370,6 +2390,26 @@ s32 fn_801B3688(s32 arg0, s32 arg1) {
         var_r31 = M2C_FIELD(var_r31, void **, 0xF4);
     }
     return 1;
+}
+
+void *fn_801B3700(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    void *fn_801B3780(void *, s32, s32, s32, s32);
+    f32 fn_80381588(u32);
+    s32 temp_r8;
+    u32 temp_r31;
+    void *temp_r3;
+
+    temp_r8 = M2C_FIELD(arg1, s32 *, 0);
+    temp_r31 = M2C_FIELD(arg1, u32 *, 4);
+    if (temp_r8 == 0) {
+        return NULL;
+    }
+    temp_r3 = fn_801B3780(arg0, temp_r8, (s8) M2C_FIELD(arg1, u8 *, 9), arg2, arg3);
+    if (temp_r3 == NULL) {
+        return NULL;
+    }
+    M2C_FIELD(temp_r3, f32 *, 0xFC) = fn_80381588(temp_r31 >> 16);
+    return temp_r3;
 }
 
 void *fn_801B4B28(void *arg0, s32 arg1) {
