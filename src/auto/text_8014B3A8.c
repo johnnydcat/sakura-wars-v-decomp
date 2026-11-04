@@ -91,6 +91,16 @@ void fn_8014B3B0(s32 arg0) {
     fn_8014A114(arg0 - 0x34);
 }
 
+static inline BOOL isStopped(void *arg0) {
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return TRUE;
+    }
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x80000000) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 s32 fn_8014B3B8(void *arg0) {
     extern void *lbl_8056FFC8;
     extern const f32 lbl_80572F28;
@@ -190,23 +200,21 @@ void fn_8014B5B4(void *arg0) {
     u32 masked;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return;
-    }
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x80000000) {
-        return;
-    }
-    if (M2C_FIELD(arg0, f32 *, 0x18C) >= lbl_80572F28) {
-        masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
-        step = masked == 0x0ED00000 ? lbl_80572F28 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
-        M2C_FIELD(arg0, f32 *, 0x18C) -= step;
-        if (M2C_FIELD(arg0, f32 *, 0x18C) <= lbl_80572F28) {
-            M2C_FIELD(arg0, f32 *, 0x18C) = lbl_80572F2C;
-            M2C_FIELD(arg0, u32 *, 0x188) &= ~1;
+    } else if (M2C_FIELD(arg0, u32 *, 4) & 0x80000000) {
+    } else {
+        if (M2C_FIELD(arg0, f32 *, 0x18C) >= lbl_80572F28) {
+            masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
+            step = masked == 0x0ED00000 ? lbl_80572F28 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+            M2C_FIELD(arg0, f32 *, 0x18C) -= step;
+            if (M2C_FIELD(arg0, f32 *, 0x18C) <= lbl_80572F28) {
+                M2C_FIELD(arg0, f32 *, 0x18C) = lbl_80572F2C;
+                M2C_FIELD(arg0, u32 *, 0x188) &= ~1;
+            }
         }
-    }
-    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
-        if (M2C_FIELD(arg0, void ***, 0x60)[i] != NULL) {
-            fn_801647BC(M2C_FIELD(arg0, void ***, 0x60)[i]);
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+            if (M2C_FIELD(arg0, void ***, 0x60)[i] != NULL) {
+                fn_801647BC(M2C_FIELD(arg0, void ***, 0x60)[i]);
+            }
         }
     }
 }
