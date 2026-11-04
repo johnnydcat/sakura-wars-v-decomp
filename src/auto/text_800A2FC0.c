@@ -1743,7 +1743,7 @@ M2C_UNK fn_800AADE0(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056F49C;
     extern s32 *lbl_8056F498;
     extern const f32 lbl_80571D20;
-    M2C_UNK fn_800AAE68(s32, void *);
+    void fn_800AAE68(s32, void *);
     void fn_800AB0C4(void *, s32);
 
     if (arg1 < 0 || arg1 >= lbl_8056F49C) {
@@ -4960,21 +4960,7 @@ void fn_800BE000(void *arg0) {
     }
 }
 
-M2C_UNK fn_800BE2D4(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    M2C_UNK fn_800BDF8C(void *);
-    u8 temp;
 
-    if ((M2C_FIELD(arg0, u8 *, 0x54) != arg1) || (M2C_FIELD(arg0, u8 *, 0x55) != arg2) || (M2C_FIELD(arg0, u8 *, 0x56) != arg3)) {
-        fn_800BDF8C(arg0);
-        temp = arg3 * (arg1 + arg2);
-        M2C_FIELD(arg0, u8 *, 0x54) = arg1;
-        M2C_FIELD(arg0, u8 *, 0x55) = arg2;
-        M2C_FIELD(arg0, u8 *, 0x56) = arg3;
-        M2C_FIELD(arg0, u8 *, 0x57) = temp;
-        M2C_FIELD(arg0, s32 *, 0x40) = temp;
-        M2C_FIELD(arg0, s32 *, 0x1C) = 1;
-    }
-}
 
 void *fn_800BE474(void *arg0, u32 arg1) {
     u32 off;
