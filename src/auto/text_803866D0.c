@@ -6887,6 +6887,23 @@ void fn_803A288C(s32 arg0, s32 arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5, s
         fn_803A27DC((s32 *) arg0, (u8 *) arg1, *arg4, 1, arg5, i, temp_r30);
     }
 }
+
+#pragma use_lmw_stmw on
+M2C_UNK fn_803A2944(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    u32 i;
+
+    if (arg0 == 0 || arg1 == 0 || arg2 == 0 || arg3 == 0 || arg4 == 0 || arg6 == 0) {
+        return;
+    }
+    for (i = 0; (s32) i < arg7; i++, arg4 += 1, arg0 += 4) {
+        fn_803A27DC((s32 *) arg0, (u8 *) arg1, *(u8 *) arg4, 1, arg5, i, ((s32 (*)(s32, s32)) arg6)(M2C_FIELD((void *) arg2, s32 *, 0x14), arg3));
+    }
+    for (; i < 4; i++, arg4 += 1, arg0 += 4) {
+        fn_803A27DC((s32 *) arg0, (u8 *) arg1, *(u8 *) arg4, 1, arg5, i, 0);
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 void fn_803A2A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
