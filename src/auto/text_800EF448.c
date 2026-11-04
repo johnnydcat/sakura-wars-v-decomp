@@ -6038,6 +6038,14 @@ void *fn_80111B10(void *arg0) {
     return arg0;
 }
 
+void fn_80111B54(s32 arg0) {
+    M2C_UNK fn_801A47CC(s32);
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+
+    fn_801B3A84(arg0, 0x2712);
+    fn_801A47CC(arg0);
+}
+
 s32 fn_80111D70(void *arg0, void *arg1) {
     s32 fn_801A7E28();
 
