@@ -3792,6 +3792,17 @@ void *fn_801CE1C4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_801CE230(void *arg0) {
+    extern const f32 lbl_80573930;
+
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, f32 *, 0x50) = lbl_80573930;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+}
+
 void *fn_801CF410(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
