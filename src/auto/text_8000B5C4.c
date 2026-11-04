@@ -11545,9 +11545,11 @@ void fn_8004C330(void *arg0) {
 
 void fn_8004C408(void *arg0) {
     extern const f32 lbl_80571460;
+    void *list;
 
+    list = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 4);
     M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x40);
-    M2C_FIELD(arg0, void **, 0x48) = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 4), void ***, 4)[M2C_FIELD(arg0, s32 *, 0x44)], void **, 4);
+    M2C_FIELD(arg0, void **, 0x48) = M2C_FIELD(M2C_FIELD(list, void ***, 4)[M2C_FIELD(arg0, s32 *, 0x44)], void **, 4);
     M2C_FIELD(arg0, f32 *, 0x4C) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 8));
     M2C_FIELD(arg0, f32 *, 0x40) = SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x48));
     if (lbl_80571460 == M2C_FIELD(arg0, f32 *, 0x4C)) {
