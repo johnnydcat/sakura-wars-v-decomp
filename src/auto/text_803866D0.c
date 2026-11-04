@@ -905,19 +905,25 @@ s32 fn_8038DB3C(void *arg0, f32 arg1) {
     } *s = arg0;
     s32 var_r6;
     s32 i;
+    s32 n;
 
     arg1 *= lbl_80575950 / fn_8039CD60();
     var_r6 = 0;
-    if (!(arg1 >= s->t[0])) {
-        var_r6 = 1;
-        if (!(arg1 >= s->t[1])) {
-            var_r6 = 2;
-            if (!(arg1 >= s->t[2])) {
-                var_r6 = 3;
-            }
-        }
+    if (arg1 >= s->t[0]) {
+        goto found;
     }
-    for (i = 0; i < s->n; i++) {
+    var_r6 = 1;
+    if (arg1 >= s->t[1]) {
+        goto found;
+    }
+    var_r6 = 2;
+    if (arg1 >= s->t[2]) {
+        goto found;
+    }
+    var_r6 = 3;
+found:
+    n = s->n;
+    for (i = 0; i < n; i++) {
         if (M2C_FIELD(s->e[i], s16 *, 0x1E) > var_r6) {
             if (i > 0) {
                 i--;
@@ -3369,16 +3375,14 @@ s32 fn_8039AA1C(void *arg0) {
     u8 *base;
     void *rmode;
     s32 size;
-    s32 first;
 
     rmode = fn_8039C840();
     base = lbl_8056EAF0;
     M2C_FIELD(base, s32 *, 8) = 6;
     M2C_FIELD(base, s32 *, 0xC) = fn_80314B80(fn_8039C84C(), fn_8039C854(), M2C_FIELD(base, s32 *, 8), 0, 0);
     size = M2C_FIELD(base, s32 *, 0xC);
-    first = M2C_FIELD(arg0, s32 *, 4);
     size += ((M2C_FIELD(rmode, u16 *, 4) + 0xF) & 0xFFF0) * M2C_FIELD(rmode, u16 *, 8) * 4;
-    size += first;
+    size += M2C_FIELD(arg0, s32 *, 4);
     size += M2C_FIELD(arg0, s32 *, 8);
     size += M2C_FIELD(arg0, s32 *, 0xC);
     size += M2C_FIELD(arg0, s32 *, 0x10);
@@ -3568,6 +3572,35 @@ f32 fn_8039AE58(s32 arg0) {
 f32 fn_8039AE80(u32 arg0) {
     return (f32) arg0;
 }
+
+#pragma use_lmw_stmw on
+void fn_8039B0F0(void *arg0, s64 arg1, s32 arg2) {
+    void fn_80382D68(s32, s32);
+    void fn_8039AEA4(void *, u8 *, s32, s64, s32);
+    s32 fn_8039B1D0(s32 *);
+    u8 *fn_8039B1D8(u8 *);
+    u32 a;
+    u32 b;
+    u8 *p;
+    s32 *q;
+
+    if (M2C_FIELD(arg0, u16 *, 0xC) & 0x100) {
+        a = M2C_FIELD(arg0, u32 *, 4);
+        b = M2C_FIELD(arg0, u32 *, 8);
+        p = (u8 *) (((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000)))
+                    + (((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) arg0));
+        if (p != NULL && fn_8039B1D0((s32 *) p) == 0x504F4630) {
+            q = (s32 *) fn_8039B1D8(p);
+            fn_8039AEA4(arg0, (u8 *) (q + 1), *q - 4, arg1 - (u32) arg0, arg2);
+        } else {
+            fn_80382D68(2, 0x1D);
+        }
+    } else {
+        fn_80382D68(1, 0x1F);
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline off
 
 s32 fn_8039B1D0(s32 *arg0) {
@@ -4888,6 +4921,33 @@ void fn_8039F364(s32 arg0) {
     fn_80314FD0(obj, 1, 1, lbl_80575BB0, lbl_80575BB0, lbl_80575BB0, 0, 0, 0);
     fn_80315350(obj, 0);
 }
+
+#pragma push
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+s32 fn_8039F59C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 *str) {
+    u8 *fn_803505D0(u8 *, s32 *, s32 *, s32 *, s32 *);
+    M2C_UNK fn_8039F244(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+    void fn_8039F364(s32);
+    M2C_UNK fn_8039F3DC();
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 total;
+
+    total = 0;
+    fn_8039F3DC();
+    while ((s8) *str != 0) {
+        str = fn_803505D0(str, &a, &b, &c, &d);
+        fn_8039F364(a);
+        fn_8039F244(arg0 + total, arg1, arg2, arg3, arg4, arg5, arg6, arg7, b, c);
+        total += (d * arg2) / 24;
+    }
+    return total;
+}
+#pragma use_lmw_stmw reset
+#pragma pop
 
 void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
     f32 fn_8039DF20(f32);
