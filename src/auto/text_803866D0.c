@@ -585,10 +585,10 @@ void fn_8038DA60(void) {
     fn_803A1B84();
 }
 
-s32 fn_8038DAD0(void **arg0, s32 arg1, u16 arg2) {
+s32 fn_8038DAD0(void **arg0, s32 arg1, s32 arg2) {
     u16 *p = M2C_FIELD(*arg0, u16 **, 8);
 
-    p[arg1] &= ~arg2;
+    p[arg1] &= (u16)~arg2;
     return 1;
 }
 
