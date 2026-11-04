@@ -70,6 +70,14 @@ void fn_803396B0(void) {
     lbl_804E7FB0[0] = 0;
 }
 
+void fn_80339980(void *arg0, u8 *arg1) {
+    *M2C_FIELD(arg0, u8 **, 0x3FC) = arg1[0];
+    *++M2C_FIELD(arg0, u8 **, 0x3FC) = arg1[1];
+    *++M2C_FIELD(arg0, u8 **, 0x3FC) = arg1[2];
+    M2C_FIELD(arg0, u8 **, 0x3FC)++;
+    M2C_FIELD(arg0, s32 *, 0x400)++;
+}
+
 void fn_8033A290(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0xF) = (u8) M2C_FIELD((M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(arg0, u8 *, 0xC)), u8 *, 0xEC);
 }
@@ -396,6 +404,18 @@ M2C_UNK fn_80348A00(s32 arg0, void *arg1) {
     s32 nandConvertErrorCode();
 
     M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
+}
+
+s32 fn_80348D20(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    s32 nandConvertErrorCode();
+    s32 fn_80348A40();
+    extern s32 s_libState_805706A8;
+
+    if (s_libState_805706A8 != 2) {
+        return -0x80;
+    }
+    M2C_FIELD(arg3, s32 *, 4) = arg2;
+    return nandConvertErrorCode(fn_80348A40(arg0, arg1, arg3, 1, 1));
 }
 
 void *fn_80348DF0(void) {
