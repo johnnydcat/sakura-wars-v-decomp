@@ -3162,6 +3162,15 @@ void fn_80231F18(void) {
     fn_802371E8();
 }
 
+void fn_8023208C(void *arg0, s32 arg1) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+
+    fn_802371E4();
+    M2C_FIELD(arg0, s32 *, 0x88) = arg1;
+    fn_802371E8();
+}
+
 #pragma push
 #pragma dont_inline on
 void fn_802320CC(void *arg0, s32 arg1) {
