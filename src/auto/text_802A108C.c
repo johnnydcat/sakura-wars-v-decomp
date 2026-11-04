@@ -343,6 +343,22 @@ f32 fn_802A6F70(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x44);
 }
 
+void fn_802A7410(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80299BC0(s32, s32);
+    s32 fn_802A7B20();
+    M2C_UNK fn_802B1960(s32, s32);
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    fn_802B1960(arg0 + 0xC, arg1 + 0x100);
+    fn_80351AB0(fn_802A7B20() + 0x354);
+    fn_803519D0(fn_802A7B20() + 0x354);
+    fn_802B1960(arg0, arg1 + 0xF8);
+    fn_80299BC0(arg1, arg0);
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
 void fn_802A7530(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
