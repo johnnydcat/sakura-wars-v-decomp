@@ -9939,16 +9939,16 @@ void fn_8026D808(void) {
 }
 
 s32 fn_8026D930(void *arg0, void *arg1) {
+    typedef struct Info {
+        u32 words[8];
+    } Info;
     s32 fn_8026DDDC(void *);
     s32 fn_8026DCA4(void *, s32);
 
     if (fn_8026DDDC(arg0) != 0) {
         return fn_8026DCA4(NULL, 0xFF020202);
     }
-    M2C_FIELD(arg1, u64 *, 0) = M2C_FIELD(arg0, u64 *, 0x28);
-    M2C_FIELD(arg1, u64 *, 8) = M2C_FIELD(arg0, u64 *, 0x30);
-    M2C_FIELD(arg1, u64 *, 0x10) = M2C_FIELD(arg0, u64 *, 0x38);
-    M2C_FIELD(arg1, u64 *, 0x18) = M2C_FIELD(arg0, u64 *, 0x40);
+    *(Info *) arg1 = *(Info *) ((u8 *) arg0 + 0x28);
     return 0;
 }
 
