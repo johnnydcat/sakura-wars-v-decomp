@@ -62,7 +62,19 @@ s32 fn_80218968(f64 x) {
 }
 
 s32 fn_80218980(f64 x) {
-    return 0;
+    switch (*(s32 *) &x & 0x7FF00000) {
+    case 0x7FF00000:
+        if ((*(s32 *) &x & 0xFFFFF) || ((s32 *) &x)[1]) {
+            return 1;
+        }
+        return 2;
+    case 0:
+        if ((*(s32 *) &x & 0xFFFFF) || ((s32 *) &x)[1]) {
+            return 5;
+        }
+        return 3;
+    }
+    return 4;
 }
 
 void fn_80219880(u8 *dec, s32 new_length) {
