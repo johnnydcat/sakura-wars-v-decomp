@@ -90,7 +90,8 @@ void fn_801E1258(void *arg0, s32 arg1) {
 
     if (fn_801E0EEC(arg0) != 0) {
         inactive = M2C_FIELD(arg0, s32 *, 0xB4) == 0;
-        if (inactive == 1) {
+        switch (inactive) {
+        case 1:
             return;
         }
         switch (arg1) {
