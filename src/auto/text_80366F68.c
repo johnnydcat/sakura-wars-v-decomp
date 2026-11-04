@@ -2540,6 +2540,15 @@ void fn_80371F58(void *arg0, void *arg1) {
     fn_80371EB8(arg0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8));
 }
 
+#pragma dont_inline on
+void fn_80371F68(void *arg0, s32 arg1, s32 arg2) {
+    f32 sp8[3];
+
+    fn_80371EA0(sp8, arg2, arg1);
+    fn_80371EB8(arg0, sp8[0], sp8[1], sp8[2]);
+}
+#pragma dont_inline reset
+
 s32 fn_80372128(void *arg0) {
     M2C_UNK fn_8039A658(u32, s32, M2C_UNK, s32, s32);
     void *temp_r3;
