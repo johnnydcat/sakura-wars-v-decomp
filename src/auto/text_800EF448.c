@@ -4651,6 +4651,19 @@ void *fn_801006E8(void *arg0) {
     return arg0;
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_801008E8(void *arg0, s32 arg1) {
+    M2C_UNK fn_801BC2B8();
+    extern s32 lbl_8056FFBC;
+
+    fn_801BC2B8(arg0, arg1);
+    if (arg1 == 0x1C && M2C_FIELD(lbl_8056FFBC, void **, 0x68) == arg0) {
+        M2C_FIELD(arg0, u32 *, 0xA4) &= ~0x08000000;
+    }
+}
+#pragma pop
+
 s32 fn_80100D98(void *arg0, void *arg1) {
     M2C_UNK fn_80174E00();
     M2C_UNK fn_80175364();
