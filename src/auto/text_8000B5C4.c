@@ -5643,6 +5643,23 @@ void fn_80020F64(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_800211C4(void *arg0) {
+    DelObj4 *node;
+    DelObj4 *next;
+
+    node = M2C_FIELD(arg0, DelObj4 **, 0xC8);
+    while (node != NULL) {
+        next = M2C_FIELD(node, DelObj4 **, 0x1C);
+        if (node != NULL) {
+            delete node;
+        }
+        node = next;
+    }
+    M2C_FIELD(arg0, void **, 0xC8) = NULL;
+}
+#pragma cplusplus reset
+
 s32 fn_80021234(void *arg0) {
     s32 fn_8037D2CC(s32, M2C_UNK, M2C_UNK);
     M2C_UNK fn_8039E28C();
