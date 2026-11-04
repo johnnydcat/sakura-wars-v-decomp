@@ -1741,22 +1741,26 @@ void fn_80370928(void *arg0) {
 
 void fn_80370960(void *arg0) {
     extern s32 lbl_80570A18;
-    void *temp_r4;
+    typedef struct Node {
+        u8 pad[0x14];
+        struct Node *prev;
+        struct Node *next;
+        s32 linked;
+    } Node;
+    Node *self = arg0;
 
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        temp_r4 = M2C_FIELD(arg0, void **, 0x14);
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-        if (temp_r4 != NULL) {
-            M2C_FIELD(temp_r4, void **, 0x18) = M2C_FIELD(arg0, void **, 0x18);
+    if (self->linked != 0) {
+        self->linked = 0;
+        if (self->prev != NULL) {
+            self->prev->next = self->next;
         } else {
-            lbl_80570A18 = M2C_FIELD(arg0, s32 *, 0x18);
+            lbl_80570A18 = (s32) self->next;
         }
-        temp_r4 = M2C_FIELD(arg0, void **, 0x18);
-        if (temp_r4 != NULL) {
-            M2C_FIELD(temp_r4, void **, 0x14) = M2C_FIELD(arg0, void **, 0x14);
+        if (self->next != NULL) {
+            self->next->prev = self->prev;
         }
-        M2C_FIELD(arg0, void **, 0x18) = NULL;
-        M2C_FIELD(arg0, void **, 0x14) = NULL;
+        self->next = NULL;
+        self->prev = NULL;
     }
 }
 
