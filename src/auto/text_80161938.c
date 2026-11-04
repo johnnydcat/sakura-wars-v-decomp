@@ -12,6 +12,7 @@ extern "C" M2C_UNK fn_8001FB40(void *, void *, s32);
 extern "C" s32 fn_800AF6DC(void *, void *, s32);
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 extern "C" void fn_80166118(s32);
+extern "C" void fn_80168C94(void *);
 struct VChild : DelBase10 {
     virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
     virtual void slot4(); virtual void slot5(); virtual void slot6(); virtual void slot7();
