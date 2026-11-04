@@ -600,7 +600,7 @@ extern "C" void fn_8032A170(VNode8032A *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(p, s8 *, 0xE) = (s8) (arg2 == 0);
     }
 }
-#pragma cplusplus reset
+#pragma cplusplus off
 
 void fn_8032A650(s32 *arg0) {
     *arg0 = -1;
