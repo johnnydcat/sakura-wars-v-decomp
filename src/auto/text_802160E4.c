@@ -600,6 +600,13 @@ s32 fn_80225864(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
     return (s32) (-temp_r3 | temp_r3) >> 0x1F;
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK ReserveEXI2Port(void) {
+    return ((M2C_UNK (*)(void)) gDBCommTable.unk18[3])();
+}
+#pragma pop
+
 void InitializeProgramEndTrap(void) {
     void PPCHalt(void);
     M2C_UNK DCFlushRange(void *, M2C_UNK);
