@@ -1478,6 +1478,16 @@ void fn_802335C0(void *arg0, s16 *arg1, s16 *arg2, s16 *arg3) {
     *arg3 = M2C_FIELD(arg0, s16 *, 0x38);
 }
 
+void fn_802335DC(s32 *arg0) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+
+    if (arg0 == NULL) {
+        return;
+    }
+    *arg0 = 0;
+    memset(arg0, 0, 0x3C);
+}
+
 s32 fn_802335FC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC);
 }
