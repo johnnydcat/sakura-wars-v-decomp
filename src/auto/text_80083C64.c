@@ -82,3 +82,72 @@ void fn_800840B8(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_80084110(void *arg0) {
+    M2C_UNK fn_8001B480(void *, s32, s32, s32);
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+    s32 temp_r4;
+    s32 a, b, c;
+    void *temp_r0;
+    void *temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, void **, 0xB8);
+    if (temp_r5 != NULL) {
+        temp_r4 = M2C_FIELD(arg0, s32 *, 0x40);
+        if (temp_r4 < 0 || temp_r4 == M2C_FIELD(arg0, s32 *, 0xC0)) {
+            c = M2C_FIELD(arg0, s32 *, 0x4C);
+            b = M2C_FIELD(arg0, s32 *, 0x48);
+            a = M2C_FIELD(arg0, s32 *, 0x44);
+            temp_r0 = M2C_FIELD(temp_r5, void **, 0x120);
+            if (temp_r0 != NULL) {
+                fn_8001B480(temp_r0, a, b, c);
+            }
+        }
+    }
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
+void fn_80084190(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+    s32 temp_r4;
+    void *temp_r0;
+    void *temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, void **, 0xB8);
+    if (temp_r5 != NULL) {
+        temp_r4 = M2C_FIELD(arg0, s32 *, 0x40);
+        if (temp_r4 < 0 || temp_r4 == M2C_FIELD(arg0, s32 *, 0xC0)) {
+            temp_r0 = M2C_FIELD(temp_r5, void **, 0x120);
+            if (temp_r0 != NULL) {
+                M2C_FIELD(M2C_FIELD(temp_r0, void **, 4), M2C_UNK (**)(void *, s32, M2C_UNK), 0x14)(temp_r0, M2C_FIELD(arg0, s32 *, 0x44), 1);
+            }
+        }
+    }
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
+s32 fn_80084218(void *arg0) {
+    void *fn_800AEC00(s32, s32, M2C_UNK);
+    M2C_UNK fn_800B6BC4(void *, s32);
+    void *obj;
+    void *ret;
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x8000)) {
+        return 0;
+    }
+    obj = M2C_FIELD(arg0, void **, 0xB8);
+    if (obj != NULL) {
+        if (obj != NULL) {
+            M2C_FIELD(M2C_FIELD(obj, void **, 0x10), M2C_UNK (**)(void *, M2C_UNK), 8)(obj, 1);
+        }
+        M2C_FIELD(arg0, void **, 0xB8) = NULL;
+    }
+    ret = fn_800AEC00(M2C_FIELD(arg0, s32 *, 0xB4), M2C_FIELD(arg0, s32 *, 0xC0), 0);
+    M2C_FIELD(arg0, void **, 0xB8) = ret;
+    fn_800B6BC4(ret, M2C_FIELD(arg0, s32 *, 0xA8));
+    return 1;
+}
+
