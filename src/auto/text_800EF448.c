@@ -5909,14 +5909,20 @@ void fn_8010EA5C(void *arg0) {
 
 s32 fn_8010EA7C(void *arg0, s32 arg1) {
     s32 fn_801C8284(void *, s32);
+    s32 ret;
 
     switch (arg1) {
     case 10:
-        return 0;
+        ret = 0;
+        break;
     case 11:
-        return 0;
+        ret = 0;
+        break;
+    default:
+        ret = fn_801C8284(arg0, arg1);
+        break;
     }
-    return fn_801C8284(arg0, arg1);
+    return ret;
 }
 
 void fn_8010ED2C(s32 arg0) {
@@ -9053,6 +9059,16 @@ void fn_80123058(void) {
     M2C_UNK fn_8018CEA4();
     fn_8018CEA4();
 }
+
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" void fn_8012305C(void *arg0, s32 arg1) {
+    if (arg1 == 0x30) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x13, 1, -1);
+    }
+}
+#pragma dont_inline off
+#pragma cplusplus reset
 
 void *fn_80123088(void *arg0) {
     M2C_UNK fn_8018C9F0(void *);
