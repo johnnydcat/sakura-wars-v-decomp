@@ -82,7 +82,6 @@ void fn_801D1CF8(VOwner *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
-#pragma dont_inline reset
 
 void fn_801D1ED0(void *arg0) {
     M2C_UNK fn_80095D1C(M2C_UNK);
