@@ -5845,6 +5845,11 @@ void fn_80254510(void *arg0, s32 arg1) {
     M2C_FIELD(temp_r3, s32 *, 0x24) = arg1;
 }
 
+void fn_80254634(void *arg0) {
+    fn_8024DF08(arg0, 1);
+    fn_8024E8BC(fn_80253308(arg0));
+}
+
 s32 fn_8025493C(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x28)), s32 *, 0x5FC);
 }
