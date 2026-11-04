@@ -7583,8 +7583,6 @@ s32 fn_803ACD98(s32 arg0, const void *data, s32 size, s32 reserve) {
     return (s32)rep;
 }
 
-#pragma push
-#pragma auto_inline off
 s32 fn_803ACE58(s32 arg0, s32 arg1, s32 reserve) {
     M2C_UNK fn_8037D0E8(s32, M2C_UNK);
     struct StrRep {
@@ -8077,6 +8075,45 @@ s32 fn_803ADA40(s32 *arg0) {
         n++;
     }
     return n;
+}
+
+s64 fn_803ADAB8(s32 *arg0, s32 arg1) {
+    s32 fn_803ADD20(s32 *, s32 *, s32);
+    s32 fn_803ADE54(u8 **, s32 *, u8 *);
+    void *fn_803ADFC8(void *, u32);
+    s32 fn_8021C530(u8 *, s32);
+    void fn_803ADC1C(u8 **, void *, s32, u8 *);
+    union {
+        s64 v;
+        struct {
+            s32 hi;
+            s32 lo;
+        } s;
+    } ret;
+    s32 entry[4];
+    s32 info[4];
+    u8 *next;
+
+    ret.s.hi = 3;
+    ret.s.lo = 0;
+    if (fn_803ADD20(arg0, info, *arg0) == 0) {
+        return ret.v;
+    }
+    next = (u8 *) info[1];
+    for (;;) {
+        if (fn_803ADE54((u8 **) arg0, entry, next) == 0) {
+            return ret.v;
+        }
+        {
+            s32 match = fn_8021C530(fn_803ADFC8(arg0, entry[1]), arg1) == 0;
+
+            if (match) {
+                fn_803ADC1C((u8 **) arg0, &ret, entry[0], (u8 *) entry[2]);
+                return ret.v;
+            }
+        }
+        next = (u8 *) entry[3];
+    }
 }
 
 s32 fn_803ADB7C(s32 *arg0, s32 arg1) {
