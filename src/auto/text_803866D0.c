@@ -6187,10 +6187,12 @@ s32 fn_803A9758(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma auto_inline off
 s32 fn_803A97E0(s32 arg0, void *arg1, s32 arg2, u8 *arg3, s32 arg4) {
-    s32 base;
+    s32 idx;
+    s32 flag;
 
-    base = arg2 + (fn_803A9750(M2C_FIELD(arg3, s32 *, 0x18), arg4) * 0x10);
-    return fn_803A9758((void *)arg0, base, M2C_FIELD(arg3, s32 *, 0x20), (M2C_FIELD(arg1, u8 *, 7) >> 2) & 1) != 0;
+    idx = fn_803A9750(M2C_FIELD(arg3, s32 *, 0x18), arg4);
+    flag = (M2C_FIELD(arg1, u8 *, 7) >> 2) & 1;
+    return fn_803A9758((void *)arg0, arg2 + idx * 0x10, M2C_FIELD(arg3, s32 *, 0x20), flag) != 0;
 }
 
 #pragma use_lmw_stmw on
