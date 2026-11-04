@@ -1700,6 +1700,15 @@ void __init_user(void) {
     __init_cpp();
 }
 
+void __init_cpp(void) {
+    extern void (*_ctors[])(void);
+    void (**ctor)(void);
+
+    for (ctor = _ctors; *ctor != NULL; ctor++) {
+        (*ctor)();
+    }
+}
+
 #pragma pop
 void fn_803579E0(void) {
     M2C_UNK fn_803578B0();
