@@ -2939,9 +2939,9 @@ void fn_8022E634(void *arg0) {
     fn_802355B0(M2C_FIELD(arg0, s32 *, 4));
 }
 
-void fn_8022E63C(void *arg0) {
+s32 fn_8022E63C(void *arg0) {
     M2C_UNK fn_802355B8(void *);
-    fn_802355B8(M2C_FIELD(arg0, void **, 4));
+    return fn_802355B8(M2C_FIELD(arg0, void **, 4));
 }
 
 void fn_8022E644(void *arg0) {
