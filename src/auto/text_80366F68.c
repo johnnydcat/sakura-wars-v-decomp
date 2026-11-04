@@ -4825,6 +4825,43 @@ void fn_80373900(void) {
     }
 }
 
+void *fn_80373918(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void *fn_8000D760(s32);
+    void *fn_80380FF4(void *, s32, s32, s32, s32);
+    M2C_UNK fn_8036A57C(s32, s32);
+    extern u8 lbl_80439380[];
+    void *var_r3;
+
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439380;
+    M2C_FIELD(arg0, s32 *, 0) = 0x53585448;
+    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    var_r3 = fn_8000D760(0x34);
+    if (var_r3 != NULL) {
+        var_r3 = fn_80380FF4(var_r3, arg3, arg4, 1, arg2);
+    }
+    M2C_FIELD(arg0, void **, 0x34) = var_r3;
+    if (var_r3 == NULL) {
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        fn_8036A57C(4, 0x17);
+        return arg0;
+    }
+    return arg0;
+}
+
 #pragma cplusplus on
 extern "C" void *fn_80373A10(void *arg0, s32 arg1) {
     extern u8 lbl_80439380[];
@@ -5557,22 +5594,23 @@ s32 fn_8037686C(f32 *arg0, f32 *arg1) {
     M2C_UNK fn_80378884(void *, void *);
     extern const f32 lbl_805757B0;
     extern const f32 lbl_805757B4;
-    f32 radius;
     f32 sp18[8];
     f32 sp8[4];
     f32 temp_f1;
+    f32 radius = arg0[4] + arg1[8];
+    f32 *sphere = arg0;
+    f32 *capsule = arg1;
 
-    radius = arg0[4] + arg1[8];
-    fn_80378884(sp18, arg1);
-    if (fn_80377790(arg0, sp18, sp8) <= radius) {
+    fn_80378884(sp18, capsule);
+    if (fn_80377790(sphere, sp18, sp8) <= radius) {
         temp_f1 = fn_8037872C(sp8, sp18);
         if (temp_f1 < lbl_805757B0) {
-            if (fn_80377728(arg0, arg1) <= radius) {
+            if (fn_80377728(sphere, capsule) <= radius) {
                 return 1;
             }
         } else if (temp_f1 <= lbl_805757B4) {
             return 1;
-        } else if (fn_80377728(arg0, arg1 + 4) <= radius) {
+        } else if (fn_80377728(sphere, capsule + 4) <= radius) {
             return 1;
         }
     }
@@ -9364,31 +9402,27 @@ void fn_80383FCC(void *arg0) {
     lbl_80570AC4(arg0);
 }
 
-#pragma use_lmw_stmw on
-s32 fn_80384414(void *arg0, void *arg1, s32 arg2) {
-    typedef struct { u8 pad[0xC]; } Sub;
-    typedef struct { s32 f0; u32 key; u32 count; Sub *subs; } Item;
-    typedef struct { u32 count; Item *items; } Table;
-    s32 fn_80383FE0(void *, Sub *, s32);
+#pragma push
+#pragma dont_inline on
+s32 fn_80384414(void *arg0, TagTable *arg1, s32 arg2) {
+    s32 fn_80383FE0(void *, TagSub *, s32);
     s32 result;
     u32 i;
-    u32 mask;
-    u32 match;
-    Item *item;
+    TagItem *item;
     u32 j;
     u32 tag;
     u32 key;
-    Table *table;
+    u32 mask;
+    u32 match;
 
     if (arg0 == NULL) {
         return 0;
     }
-    table = arg1;
     mask = M2C_FIELD(M2C_FIELD(arg0, void **, 0x74), u32 *, 8);
     match = M2C_FIELD(M2C_FIELD(arg0, void **, 0x74), u32 *, 0xC);
     result = 0;
-    for (i = 0; i < table->count; i++) {
-        item = &table->items[i];
+    for (i = 0; i < arg1->count; i++) {
+        item = &arg1->items[i];
         tag = item->key;
         key = __lwbrx(&tag, 0);
         if (match == (key & mask)) {
@@ -9405,7 +9439,7 @@ s32 fn_80384414(void *arg0, void *arg1, s32 arg2) {
     }
     return result;
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 
 #pragma use_lmw_stmw on
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
