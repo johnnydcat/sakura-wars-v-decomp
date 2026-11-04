@@ -9489,8 +9489,8 @@ extern "C" void fn_803ABF78(s32 arg0, s32 arg1) {
     for (node = (void *) arg0; node != NULL; node = M2C_FIELD(node, void **, 0x24)) {
         counter = M2C_FIELD(arg0, s32 **, 0x30);
         counter[7]++;
-        flags = M2C_FIELD(node, s32 *, 0x18);
-        if ((flags & 0x80000000) == 0) {
+        if ((M2C_FIELD(node, s32 *, 0x18) & 0x80000000) == 0) {
+            flags = M2C_FIELD(node, s32 *, 0x18);
             visible = (flags & arg1) == 0;
             if (visible) {
                 M2C_FIELD(node, s32 *, 0x18) = (flags & ~0x8000) | arg1;
@@ -9501,11 +9501,11 @@ extern "C" void fn_803ABF78(s32 arg0, s32 arg1) {
                 fn_803ABF78((s32) M2C_FIELD(node, void **, 0x20), arg1);
             }
             if (visible) {
-                flags = M2C_FIELD(node, s32 *, 0x18);
-                if ((flags & 0x80000000) == 0) {
-                    M2C_FIELD(node, s32 *, 0x18) = (flags & ~0x8000) | arg1;
+                s32 flags2 = M2C_FIELD(node, s32 *, 0x18);
+                if ((flags2 & 0x80000000) == 0) {
+                    M2C_FIELD(node, s32 *, 0x18) = (flags2 & ~0x8000) | arg1;
                     ((VNode *) node)->vfunc6();
-                    M2C_FIELD(node, s32 *, 0x18) = (M2C_FIELD(node, s32 *, 0x18) & ~0x8000) | (flags & 0x8000);
+                    M2C_FIELD(node, s32 *, 0x18) = (M2C_FIELD(node, s32 *, 0x18) & ~0x8000) | (flags2 & 0x8000);
                 }
             }
         }
