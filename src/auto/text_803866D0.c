@@ -1634,97 +1634,97 @@ s32 fn_803A2C68(s32 arg0) {
 void fn_803A2EE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A288C();
-    void fn_803A2B38();
+    s32 fn_803A2B38();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, fn_803A2B38);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, (void (*)()) fn_803A2B38);
 }
 
 void fn_803A2EFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A288C();
-    void fn_803A2B58();
+    s32 fn_803A2B58();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, fn_803A2B58);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, (void (*)()) fn_803A2B58);
 }
 
 void fn_803A2F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A288C();
-    void fn_803A2BC8();
+    s32 fn_803A2BC8();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, fn_803A2BC8);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, (void (*)()) fn_803A2BC8);
 }
 
 void fn_803A2F24(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A2A44();
-    void fn_803A2B38();
+    s32 fn_803A2B38();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A44, fn_803A2B38);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A44, (void (*)()) fn_803A2B38);
 }
 
 void fn_803A2F38(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A2A44();
-    void fn_803A2B58();
+    s32 fn_803A2B58();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A44, fn_803A2B58);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A44, (void (*)()) fn_803A2B58);
 }
 
 void fn_803A2F4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A2A44();
-    void fn_803A2BC8();
+    s32 fn_803A2BC8();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A44, fn_803A2BC8);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A44, (void (*)()) fn_803A2BC8);
 }
 
 void fn_803A2F60(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A2A4C();
-    void fn_803A2B38();
+    s32 fn_803A2B38();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A4C, fn_803A2B38);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A4C, (void (*)()) fn_803A2B38);
 }
 
 void fn_803A2F74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A2A4C();
-    void fn_803A2B58();
+    s32 fn_803A2B58();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A4C, fn_803A2B58);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A4C, (void (*)()) fn_803A2B58);
 }
 
 void fn_803A2F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A2A4C();
-    void fn_803A2BC8();
+    s32 fn_803A2BC8();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A4C, fn_803A2BC8);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A4C, (void (*)()) fn_803A2BC8);
 }
 
 void fn_803A2F9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A2A54();
-    void fn_803A2B38();
+    s32 fn_803A2B38();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A54, fn_803A2B38);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A54, (void (*)()) fn_803A2B38);
 }
 
 void fn_803A2FB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A2A54();
-    void fn_803A2B58();
+    s32 fn_803A2B58();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A54, fn_803A2B58);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A54, (void (*)()) fn_803A2B58);
 }
 
 void fn_803A2FC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A2A54();
-    void fn_803A2BC8();
+    s32 fn_803A2BC8();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A54, fn_803A2BC8);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A54, (void (*)()) fn_803A2BC8);
 }
 
 void fn_803A2FD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
