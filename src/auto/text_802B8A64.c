@@ -1871,6 +1871,16 @@ void fn_80315F20(void) {
 
 }
 
+void __GXSetIndirectMask(u32 arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, u32 *, 0x174) = (M2C_FIELD(gx, u32 *, 0x174) & ~0xFF) | (arg0 & 0xFF);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x174);
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80316BA0(s8 *arg0){
  extern void *__GXData;
  *arg0=(M2C_FIELD(__GXData,u32 *,0x220)>>2)&1;
@@ -1882,6 +1892,31 @@ M2C_UNK fn_80317050(M2C_UNK arg0) {
 
     M2C_FIELD(gx, u32 *, 0x80) = __rlwimi(M2C_FIELD(gx, u32 *, 0x80), arg0, 0, 26, 31);
     M2C_FIELD(gx, u32 *, 0x5FC) |= 0x04000000;
+}
+
+void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+    extern void *__GXData;
+    void *gx;
+    u32 top;
+    u32 left;
+    u32 reg;
+
+    gx = __GXData;
+    top = arg1 + 0x156;
+    left = arg0 + 0x156;
+    reg = M2C_FIELD(gx, u32 *, 0x148);
+    reg = __rlwimi(reg, top, 0, 21, 31);
+    reg = __rlwimi(reg, left, 12, 9, 19);
+    M2C_FIELD(gx, u32 *, 0x148) = reg;
+    reg = M2C_FIELD(gx, u32 *, 0x14C);
+    reg = __rlwimi(reg, top + arg3 - 1, 0, 21, 31);
+    reg = __rlwimi(reg, left + arg2 - 1, 12, 9, 19);
+    M2C_FIELD(gx, u32 *, 0x14C) = reg;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x148);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x14C);
+    M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
 void fn_80317BA0(void) {
