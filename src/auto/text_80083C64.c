@@ -2,6 +2,22 @@
 #include "common.h"
 
 #pragma dont_inline on
+void *fn_80083C64(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80078680(void *, M2C_UNK, s32);
+    void fn_80083CD0(void *);
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_803E93D8[14];
+    extern M2C_UNK lbl_803E9360[26];
+
+    fn_80078680(arg0, arg1, 0x10E);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803E93D8;
+    fn_80083CD0(arg0);
+    M2C_FIELD(arg0, s32 *, 0xA0) = 3;
+    M2C_FIELD(arg0, s32 *, 0) = 0x46454C4D;
+    fn_8009518C(arg0, lbl_803E9360);
+    return arg0;
+}
+
 void fn_80083CD0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
@@ -24,6 +40,22 @@ void *fn_80083CEC(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_80083D58(void *arg0) {
+    s32 temp_cr0_eq;
+    void *temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, void **, 0xB8);
+    temp_cr0_eq = temp_r0 == NULL;
+    if (temp_cr0_eq == 0) {
+        if (temp_cr0_eq == 0) {
+            M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x10), M2C_UNK (**)(void *, M2C_UNK), 8)(temp_r0, 1);
+        }
+        M2C_FIELD(arg0, void **, 0xB8) = NULL;
+    }
+    M2C_FIELD(arg0, s32 *, 0xB4) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF);
 }
 
 void fn_80083DC4(void *arg0) {
@@ -66,6 +98,7 @@ void fn_80083E58(void *arg0) {
     extern u8 lbl_805719C0[8];
     s32 sp8;
     u32 idx;
+    u32 hi;
     s32 var_r3;
     void *temp_r3;
     s8 a;
@@ -82,12 +115,13 @@ void fn_80083E58(void *arg0) {
             var_r3 = 0;
         }
         idx = fn_8001FEB8(var_r3, M2C_FIELD(arg0, s32 *, 0xC0));
+        hi = idx >> 16;
+        a = lbl_805719B8[hi];
+        b = lbl_805719C0[hi];
         M2C_FIELD(arg0, u32 *, 0xC4) = idx;
-        a = lbl_805719B8[idx >> 16];
-        b = lbl_805719C0[idx >> 16];
+        M2C_FIELD(arg0, s8 *, 0xBE) = idx;
         M2C_FIELD(arg0, s8 *, 0xBC) = a;
         M2C_FIELD(arg0, s8 *, 0xBD) = b;
-        M2C_FIELD(arg0, s8 *, 0xBE) = idx;
         M2C_FIELD(arg0, s32 *, 0x94) = a;
         M2C_FIELD(arg0, s32 *, 0x98) = b;
         M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
