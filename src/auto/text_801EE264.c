@@ -97,6 +97,24 @@ u32 fn_801EEB88(s32 arg0) {
     return t2.i.lo;
 }
 
+u32 fn_801EEBE0(s32 arg0) {
+    typedef union {
+        u64 v;
+        struct { s32 hi; s32 lo; } i;
+    } Word;
+    u64 fn_803AD5E0(s32, s32);
+    u64 fn_803ADAB8(u64 *, void *);
+    extern u8 lbl_803C6B18[];
+    Word x;
+    Word t1;
+    Word t2;
+
+    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    x = t1;
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xAE);
+    return t2.i.lo;
+}
+
 u32 fn_801EECE8(s32 arg0) {
     typedef union {
         u64 v;
