@@ -5982,15 +5982,20 @@ s32 fn_800C275C(void *arg0, s32 arg1) {
     void *inner;
     s32 *arr;
     s32 idx;
+    s32 ret;
 
     inner = M2C_FIELD(arg0, void **, 0x14);
     if (M2C_FIELD(inner, s32 *, 0x40) != 0) {
         idx = M2C_FIELD(inner, s32 **, 0x3C)[arg1];
         arr = M2C_FIELD(arg0, s32 **, 0x1C);
-        if (arr[idx * 2] != 0 && arr[idx * 2 + 1] != 0) {
-            return 1;
+        ret = 0;
+        if (arr[idx * 2] != 0) {
+            idx = idx * 2 + 1;
+            if (arr[idx] != 0) {
+                ret = 1;
+            }
         }
-        return 0;
+        return ret;
     }
     return M2C_FIELD(arg0, s32 **, 0x1C)[M2C_FIELD(inner, s32 **, 0x3C)[arg1] * 2] != 0;
 }
