@@ -456,12 +456,10 @@ void fn_80188088(void *arg0) {
 #pragma auto_inline off
 s32 fn_80188764(void) {
     extern void *lbl_8056FFBC;
-    s32 ready;
     s32 var_r3;
 
     var_r3 = 0;
-    ready = Unk0Ready();
-    if (ready != 0 && M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 2) {
+    if (Unk0Ready() != 0 && M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 2) {
         var_r3 = 1;
     }
     return var_r3;
