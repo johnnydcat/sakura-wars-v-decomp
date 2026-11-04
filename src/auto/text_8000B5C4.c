@@ -6611,6 +6611,23 @@ void fn_80025660(void) {
 
 }
 
+void fn_800267E0(void *arg0, void *arg1, void *arg2) {
+    M2C_UNK fn_803A1240();
+    void fn_803A1100(s32, s32);
+    void fn_803A12B0(void *, void *, f32);
+    M2C_UNK fn_803A11D0();
+    f32 sp10[4];
+    u32 spC;
+    f32 sp8;
+
+    fn_803A1240(sp10, arg2, arg1);
+    fn_803A1100((s32) sp10, (s32) sp10);
+    sp8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x54);
+    spC = __lwbrx(&sp8, 0);
+    fn_803A12B0(sp10, sp10, *(f32 *) &spC);
+    fn_803A11D0(arg1, arg1, sp10);
+}
+
 void *fn_80026B8C(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     M2C_UNK fn_80026BF8();
