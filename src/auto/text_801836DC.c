@@ -195,6 +195,10 @@ static inline void *GetUnk88(void) {
 
 s32 fn_80161720(void *, s32);
 
+static inline s32 InRange(s32 value, s32 min, s32 max) {
+    return value >= min && value <= max;
+}
+
 static inline s32 IsAtIndex(void *arg0, s32 arg1) {
     s32 state;
 
