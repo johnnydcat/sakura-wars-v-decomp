@@ -11779,6 +11779,17 @@ s32 fn_8005E5E0(void) {
     return 9;
 }
 
+void fn_8005E7F8(void *arg0) {
+    f32 fn_80022DB8(void *, u32);
+    M2C_UNK fn_8037EAF8(void *, void *, f32);
+    u32 raw;
+
+    if ((M2C_FIELD(arg0, u32 *, 0) & 0x40000000) == 0) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4);
+        fn_8037EAF8((char *) arg0 + 0x30, (char *) arg0 + 0x5C, fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)));
+    }
+}
+
 #pragma dont_inline on
 void fn_8005E858(void *arg0) {
     M2C_UNK fn_80022D84(void *);
