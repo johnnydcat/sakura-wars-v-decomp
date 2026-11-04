@@ -2650,6 +2650,12 @@ s32 fn_800E35D8(void *arg0) {
     return count;
 }
 
+void fn_800E3FA8(void *arg0) {
+    M2C_UNK fn_800B9868(void *, s32, s32);
+
+    fn_800B9868(arg0, 1, 1);
+}
+
 s32 fn_800E49F4(void *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x1000) {
         return (M2C_FIELD((M2C_FIELD(arg0, s32 *, 0xAC) + ((arg2 + (arg1 * 9)) * 0x10)), s32 *, 8) - 2) == 0;
