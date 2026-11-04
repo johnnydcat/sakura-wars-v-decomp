@@ -299,6 +299,14 @@ void fn_8000D2C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
 }
 
+void fn_8000D544(void *arg0) {
+    void fn_80011C4C(void);
+    s32 fn_80011F48(s32, s32);
+
+    fn_80011C4C();
+    M2C_FIELD(arg0, s8 *, 8) = fn_80011F48(M2C_FIELD(arg0, s32 *, 0), 0) != 0;
+}
+
 void *fn_8000D58C(void) {
     extern u8 lbl_803DE320[720];
 
