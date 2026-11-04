@@ -4025,6 +4025,19 @@ s32 fn_8001DA3C(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+void fn_8001DA7C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void fn_8001DAFC(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, u32 arg5);
+    u32 i;
+
+    if (M2C_FIELD(arg0, void ***, 0x98) != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xAC); i++) {
+            fn_8001DAFC(arg0, arg1, arg2, arg3, M2C_FIELD(arg0, void ***, 0x98)[i], 0);
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 void fn_8001DAFC(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, u32 arg5) {
     s32 fn_8001F110(void *, u32);
     M2C_UNK fn_80021DE0(void *, s32, s32, s32);
