@@ -549,7 +549,7 @@ void *fn_80165860(void *arg0, s32 arg1) {
 
 void fn_801658C8(void *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
-    M2C_UNK fn_80165FF8();
+    void fn_80165FF8(void *);
     extern const char lbl_803C0978[];
 
     fn_80165FF8(arg0);
