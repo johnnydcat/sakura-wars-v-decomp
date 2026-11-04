@@ -2239,6 +2239,36 @@ void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
     m[3][3] = 1.0f;
 }
 
+#pragma push
+#pragma auto_inline off
+s32 fn_80346BC0(void *arg0, s32 arg1, s32 arg2) {
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized(void);
+    void nandGenerateAbsPath(char *, const char *);
+    void fn_803477E0(s32, s32 *, s32 *, s32 *);
+    s32 fn_8030FF70(const char *, s32, s32, s32, s32);
+
+    if (nandIsInitialized() == 0) {
+        return -0x80;
+    } else {
+        char path[64] = "";
+        s32 owner = 0;
+        s32 group = 0;
+        s32 other = 0;
+        s32 rc;
+
+        nandGenerateAbsPath(path, arg0);
+        if (!(arg1 & 0x10)) {
+            rc = -0x65;
+        } else {
+            fn_803477E0(arg1, &owner, &group, &other);
+            rc = fn_8030FF70(path, arg2, owner, group, other);
+        }
+        return nandConvertErrorCode(rc);
+    }
+}
+#pragma pop
+
 s32 fn_80346ED0(const char *arg0) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
@@ -6170,6 +6200,7 @@ void fn_8035C270(void) {
     while (lbl_805708E0 == 0) {
     }
 }
+#pragma dont_inline reset
 
 #pragma push
 #pragma auto_inline off
