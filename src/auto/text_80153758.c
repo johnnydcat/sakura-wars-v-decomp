@@ -62,23 +62,20 @@ do_call:
 }
 
 void fn_80153D84(void *arg0) {
-    M2C_UNK fn_8014B6A0();
-    M2C_UNK fn_80164E5C(s32);
     s32 off;
     u32 i;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 8) {
+    if (M2C_FIELD(arg0, s32 *, 0x4C) != 8) {
+        if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
+            goto do_call;
+        }
         return;
-    }
-    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
-    case 0:
-        return;
-    default:
+do_call:
         fn_8014B6A0();
-        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x1A0); i++, off += 4) {
+        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x1A0); off += 4, i++) {
             if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0) != 0) {
                 fn_80164E5C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0));
             }
@@ -316,7 +313,6 @@ void fn_80155DCC(void *arg0) {
 
 #pragma cplusplus on
 void fn_80155DF0(void *arg0) {
-    OwnerObj *self = (OwnerObj *) arg0;
     u32 i;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
@@ -329,13 +325,13 @@ void fn_80155DF0(void *arg0) {
     default:
         fn_8014B6A0();
         for (i = 0; i < 6; i++) {
-            if (self->list1D4[i] != 0) {
-                fn_80164E5C((s32) self->list1D4[i]);
+            if (((OwnerObj *) arg0)->list1D4[i] != 0) {
+                fn_80164E5C((s32) ((OwnerObj *) arg0)->list1D4[i]);
             }
         }
         for (i = 0; i < 7; i++) {
-            if (self->list194[i] != 0) {
-                fn_80164E5C((s32) self->list194[i]);
+            if (((OwnerObj *) arg0)->list194[i] != 0) {
+                fn_80164E5C((s32) ((OwnerObj *) arg0)->list194[i]);
             }
         }
     }
