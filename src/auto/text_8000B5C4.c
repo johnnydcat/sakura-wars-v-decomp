@@ -199,6 +199,12 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
     return *(f32 *)&u;
 }
 
+static inline f32 ReadSwapF32(f32 *p) {
+    f32 v = *p;
+    u32 u = __lwbrx(&v, 0);
+    return *(f32 *)&u;
+}
+
 static inline void LoadColor_8002F978(void *self, f32 *p) {
     SetColor_8002F978(self, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), SwapF32p_8004747C(&p[3]));
 }
@@ -1097,6 +1103,32 @@ void *fn_8000DC40(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+M2C_UNK fn_8000DD0C(s32 arg0, void *arg1) {
+    s32 fn_8000D760(s32);
+    void *node;
+    void *next;
+    s32 *temp_r3;
+
+    node = M2C_FIELD(arg0, void **, 0x14);
+    if (node == NULL) {
+        temp_r3 = (s32 *) fn_8000D760(8);
+        M2C_FIELD(arg0, s32 **, 0x14) = temp_r3;
+        if (temp_r3 != NULL) {
+            *temp_r3 = (s32) arg1;
+            M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s32 *, 4) = 0;
+        }
+    } else {
+        for (; (next = M2C_FIELD(node, void **, 4)) != NULL; node = next) {
+        }
+        temp_r3 = (s32 *) fn_8000D760(8);
+        M2C_FIELD(node, s32 **, 4) = temp_r3;
+        if (temp_r3 != NULL) {
+            *temp_r3 = (s32) arg1;
+            M2C_FIELD(M2C_FIELD(node, void **, 4), s32 *, 4) = 0;
+        }
+    }
 }
 
 void fn_8000DF08(s32 arg0, s32 arg1) {
