@@ -160,7 +160,6 @@ extern "C" void *fn_800969F4(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
 extern "C" void fn_80096A80(void *arg0) {
     DelObj *child = M2C_FIELD(arg0, DelObj **, 4);
 
@@ -169,6 +168,7 @@ extern "C" void fn_80096A80(void *arg0) {
         M2C_FIELD(arg0, void **, 4) = NULL;
     }
 }
+#pragma cplusplus reset
 
 void fn_80096AD8(void *arg0, s32 arg1) {
     M2C_UNK fn_80096AF8(void *, s32, void *, s32);
@@ -177,10 +177,6 @@ void fn_80096AD8(void *arg0, s32 arg1) {
         fn_80096AF8(arg0, M2C_FIELD(arg0, s32 *, 8), (u8 *) arg0 + 0xC, arg1);
     }
 }
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
 
 #pragma dont_inline off
 
