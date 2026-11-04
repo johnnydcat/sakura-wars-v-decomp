@@ -2076,6 +2076,22 @@ void fn_8039BA48(void) {
     fn_8039B2D0(0x10);
 }
 
+void fn_8039BB6C(s32 arg0) {
+    extern s32 lbl_8056E020[];
+    s32 var_r4;
+    s32 *p = lbl_8056E020;
+
+    var_r4 = p[0xAC / 4] & ~0x7FFC;
+    if (arg0 != 0) {
+        var_r4 = p[0xAC / 4] | 0x7FFC;
+    }
+    {
+        s32 old = p[0xAC / 4] & 0x7FFC;
+        p[0xAC / 4] = var_r4;
+        p[0xB0 / 4] |= var_r4 ^ old;
+    }
+}
+
 M2C_UNK fn_8039BF84(s32 arg0) {
     void fn_8039E270(void);
     extern s32 lbl_8056E020[];
