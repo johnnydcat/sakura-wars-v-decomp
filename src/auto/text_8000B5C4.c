@@ -172,13 +172,6 @@ typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
 
-static inline void Start_8003649C(void *p, f32 v) {
-    if (M2C_FIELD(p, s32 *, 0) & 1) {
-        M2C_FIELD(p, f32 *, 0x5C) = v;
-        M2C_FIELD(p, s32 *, 0) |= 2;
-    }
-}
-
 static inline void SetColor_8002F978(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 0x3C) = w;
     M2C_FIELD(p, f32 *, 0x30) = x;
@@ -12734,6 +12727,32 @@ s32 fn_80057420(void *arg0) {
         break;
     }
     return result;
+}
+
+M2C_UNK fn_80057480(void *arg0) {
+    M2C_UNK fn_8036AF20(s32, s32);
+    M2C_UNK fn_8036B8D0(s32, s32);
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x28);
+    switch (M2C_FIELD(p, s32 *, 0x2C)) {
+    case 0:
+        if (M2C_FIELD(p, s32 *, 0x20) != 0) {
+            fn_8036AF20(M2C_FIELD(p, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x30));
+            if (M2C_FIELD(arg0, s32 *, 0x40) > -1) {
+                fn_8036B8D0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x40));
+            }
+        }
+        break;
+    case 8:
+        if (M2C_FIELD(p, s32 *, 0x34) != 0) {
+            M2C_FIELD(p, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x30);
+            if (M2C_FIELD(arg0, s32 *, 0x40) > -1) {
+                M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x40);
+            }
+        }
+        break;
+    }
 }
 
 void fn_8005751C(void *arg0, s32 arg1, s32 arg2) {
