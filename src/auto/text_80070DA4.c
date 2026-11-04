@@ -148,6 +148,22 @@ void fn_800735AC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
 
+void *fn_80073750(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D82C(s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
+            fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x10));
+            M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_800737B8(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0) = farg0;
     M2C_FIELD(arg0, f32 *, 4) = farg1;
