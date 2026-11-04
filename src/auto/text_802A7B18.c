@@ -31,10 +31,10 @@ struct VObj {
     virtual void slot6();
 };
 struct VDtorObj {
-    virtual void slot0();
-    virtual void slot1();
     virtual void destroy(s32);
 };
+extern "C" M2C_UNK fn_802B1800(void *, s32);
+extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" s32 OSDisableInterrupts(void);
 extern "C" M2C_UNK OSRestoreInterrupts(s32);
 extern "C" M2C_UNK fn_80299A20(void *);
@@ -419,6 +419,17 @@ void fn_802AB4B0(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_802AB5D0(VDtorObj *arg0) {
+    s32 level;
+    s32 temp;
+
+    level = OSDisableInterrupts();
+    fn_802B1960(M2C_FIELD(arg0, s32 *, 0x10) + 0x174, (s32) arg0 + 0x2C);
+    temp = M2C_FIELD(arg0, s32 *, 0x10) + 0x180;
+    if (arg0 != NULL) {
+        arg0->destroy(-1);
+        fn_8029CEC0((void *) temp, arg0);
+    }
+    OSRestoreInterrupts(level);
 }
 #pragma cplusplus reset
 
