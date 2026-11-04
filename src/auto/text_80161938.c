@@ -596,8 +596,8 @@ extern "C" M2C_UNK fn_80165F88(s32 arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_80165FF8(void *arg0) {
-    VChild **slots;
     s32 i;
+    VChild **slots;
 
     slots = (VChild **)arg0;
     for (i = 0; i < 5; i++) {
