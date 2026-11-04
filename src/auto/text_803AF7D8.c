@@ -1,6 +1,16 @@
 /* Functions from 0x803AF7D8 to 0x803B3068, found by decomp-toolkit. */
 #include "common.h"
 
+static inline s32 ClampS32(s32 x, s32 lo, s32 hi) {
+    if (x > hi) {
+        return hi;
+    }
+    if (x < lo) {
+        return lo;
+    }
+    return x;
+}
+
 #pragma cplusplus on
 struct VStreamBase {
     u8 pad[0x10];
@@ -297,7 +307,7 @@ ItemList *fn_803B10D4(ItemList *arg0, s32 arg1) {
     extern u8 lbl_8043A088[];
     extern const char lbl_803DBEC0[];
     extern u8 lbl_803DF4E0[];
-    u32 i;
+    s32 i;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_8043A088;
@@ -414,25 +424,26 @@ s32 fn_803B1D20(void *arg0, void **arg1) {
     var_r31 = M2C_FIELD(arg0, void **, 0xC);
     start = M2C_FIELD(temp_r5, u32 *, 0x14);
     end = start + fn_8037D48C(temp_r5, 0);
-    for (; var_r31 != NULL; var_r31 = M2C_FIELD(var_r31, void **, 0x14)) {
+    while (var_r31 != NULL) {
         if (start <= M2C_FIELD(var_r31, u32 *, 0xC) && M2C_FIELD(var_r31, u32 *, 0xC) < end) {
             return 1;
         }
+        var_r31 = M2C_FIELD(var_r31, void **, 0x14);
     }
     return 0;
 }
 
 s32 fn_803B1D98(void *arg0, void *arg1) {
+    void *p;
     u32 start = M2C_FIELD(arg1, u32 *, 0);
     u32 end = start + M2C_FIELD(arg1, u32 *, 4);
-    void *p;
 
-    for (p = M2C_FIELD(arg0, void **, 0xC); p != NULL; p = M2C_FIELD(p, void **, 0x14)) {
-        u32 addr = M2C_FIELD(p, u32 *, 0xC);
-
-        if (start <= addr && addr < end) {
+    p = M2C_FIELD(arg0, void **, 0xC);
+    while (p != NULL) {
+        if (start <= M2C_FIELD(p, u32 *, 0xC) && M2C_FIELD(p, u32 *, 0xC) < end) {
             return 1;
         }
+        p = M2C_FIELD(p, void **, 0x14);
     }
     return 0;
 }
