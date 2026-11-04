@@ -303,27 +303,21 @@ void fn_80388BF0(s32 arg0, u32 arg1) {
     s32 fn_803AA9C0(void);
     extern s32 lbl_8056D5F0[];
     s32 temp_r3;
-    s32 temp_r5;
-    u32 temp_r6;
     u32 temp_r7;
-    s32 temp_r0;
 
     memset((M2C_UNK) lbl_8056D5F0, 0, 0x30);
     lbl_8056D5F0[11] = arg1;
     temp_r3 = fn_803AA9C0();
     temp_r7 = arg1 - temp_r3;
-    temp_r5 = arg0 + temp_r3;
-    temp_r6 = temp_r7 >> 1;
-    temp_r0 = temp_r5 + temp_r6;
     lbl_8056D5F0[9] = temp_r3;
     lbl_8056D5F0[8] = arg0;
-    lbl_8056D5F0[2] = temp_r6;
-    lbl_8056D5F0[1] = temp_r5;
+    lbl_8056D5F0[2] = temp_r7 >> 1;
+    lbl_8056D5F0[1] = arg0 + temp_r3;
     lbl_8056D5F0[5] = 0;
-    lbl_8056D5F0[4] = temp_r7 - temp_r6;
-    lbl_8056D5F0[3] = temp_r0;
-    lbl_8056D5F0[6] = temp_r5;
-    lbl_8056D5F0[7] = temp_r0;
+    lbl_8056D5F0[4] = temp_r7 - lbl_8056D5F0[2];
+    lbl_8056D5F0[3] = lbl_8056D5F0[1] + lbl_8056D5F0[2];
+    lbl_8056D5F0[6] = lbl_8056D5F0[1];
+    lbl_8056D5F0[7] = lbl_8056D5F0[3];
 }
 
 #pragma push
@@ -1989,6 +1983,18 @@ void fn_8039FEB0(void) {
 
 void fn_8039FF04(void) {
 
+}
+
+void fn_8039FF08(s32 arg0) {
+    void fn_8039EBFC();
+    void fn_8039E414();
+    extern u8 lbl_8056EA90[48];
+    extern u8 lbl_8056EAC0[48];
+    extern s32 lbl_8056E020[];
+
+    fn_8039EBFC(lbl_8056EA90, arg0, 0x30);
+    fn_8039E414(lbl_8056EAC0, arg0);
+    lbl_8056E020[0xB0 / 4] |= 2;
 }
 
 void fn_8039FF90(void) {
