@@ -897,6 +897,7 @@ void fn_8038FAD8(void *arg0, s32 arg1, void *arg2) {
     fn_8038D85C(arg0, arg2);
     lbl_80570AF4 = 0;
 }
+#pragma pop
 
 void fn_8038FB08(s32 arg0, const void *arg1) {
     s32 fn_8038FD28();
