@@ -2006,6 +2006,8 @@ void fn_8035A4B0(void) {
     SISetSamplingRate(SamplingRate_80570830);
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_8035A4C0(void) {
     void fn_8035A650(void);
     void fn_8035D480(void);
@@ -2027,7 +2029,7 @@ void fn_8035A4C0(void) {
         lbl_80570838 = 1;
     }
 }
-
+#pragma pop
 void fn_8035A520(void) {
     void fn_8035C560(void);
     void fn_8035A700(void);
