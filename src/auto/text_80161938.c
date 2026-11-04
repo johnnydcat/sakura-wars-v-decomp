@@ -2532,20 +2532,19 @@ void fn_8017593C(void *arg0) {
     s32 fn_800AA4B4(void *, u32, s32);
     void fn_8039E270(void *, s32);
     u8 *list;
+    u8 *tbl;
+    u32 i;
     void *entry;
     u8 *obj;
     void *anim;
-    u8 *tbl;
-    s32 ofs;
-    u32 i;
     u32 idx;
     s32 res;
 
     list = M2C_FIELD(arg0, u8 **, 0x114);
     if (list != NULL) {
         tbl = list + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 8;
-        for (i = 0, ofs = 0; i < M2C_FIELD(tbl, u32 *, 4); i++, ofs += 4) {
-            entry = *(void **)(M2C_FIELD(tbl, u8 **, 0) + ofs);
+        for (i = 0; i < M2C_FIELD(tbl, u32 *, 4); i++) {
+            entry = M2C_FIELD(tbl, void ***, 0)[i];
             obj = (u8 *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(entry, s32 *, 0x90));
             if (obj != NULL) {
                 anim = M2C_FIELD(obj, void **, 0x3EC);
@@ -2602,7 +2601,8 @@ void fn_80175A60(void *arg0, u32 arg1) {
     }
 }
 
-#pragma use_lmw_stmw on
+#pragma push
+#pragma dont_inline on
 s32 fn_80175AB8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 fn_80060E00(s32, void *, s32, s32, s32);
     M2C_UNK fn_801C4258(void *);
@@ -2610,7 +2610,7 @@ s32 fn_80175AB8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     extern s32 lbl_8056FF6C;
     extern void *lbl_8056FF88;
     u32 prev;
-    s32 result;
+    void *p;
 
     prev = M2C_FIELD(lbl_8056FF68, u32 *, 8);
     if (arg1 != prev) {
@@ -2620,7 +2620,11 @@ s32 fn_80175AB8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         }
         fn_801C4258(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL);
     }
-    result = fn_80060E00(arg3, arg0 != NULL ? (u8 *) arg0 + 0x104 : arg0, arg2, arg4, arg5);
+    p = arg0;
+    if (arg0 != NULL) {
+        p = (u8 *) arg0 + 0x104;
+    }
+    arg5 = fn_80060E00(arg3, p, arg2, arg4, arg5);
     if (arg1 != prev) {
         fn_80175A60(arg0, prev);
         if (lbl_8056FF6C == 0) {
@@ -2628,9 +2632,9 @@ s32 fn_80175AB8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         }
         fn_801C4258(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL);
     }
-    return result;
+    return arg5;
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 
 #pragma use_lmw_stmw on
 void fn_80175BA8(void *arg0, u32 arg1) {
