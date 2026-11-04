@@ -6,6 +6,12 @@ s32 fn_800160C8(void);
 s32 fn_8001F110(void *, u32);
 void fn_80021AC0(void *);
 
+typedef struct Unk800282CCEntry {
+    u8 pad0[0x14];
+    u32 unk14_0 : 8;
+    u32 unk14_8 : 24;
+} Unk800282CCEntry;
+
 typedef struct Unk8001D20CEntry {
     s32 unk0;
     f32 unk4;
