@@ -387,10 +387,13 @@ s32 fn_80388C88(void) {
 }
 #pragma pop
 
+#pragma push
+#pragma auto_inline off
 void fn_80388C98(void) {
     extern s32 lbl_8056D5F0[];
     lbl_8056D5F0[0] = lbl_8056D5F0[1];
 }
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
