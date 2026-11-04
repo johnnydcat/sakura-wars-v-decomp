@@ -18,7 +18,7 @@ static inline void SetElem8009(Elem8009 *d, Init8009 *s) {
     d->b = s->e.b;
 }
 
-static inline void SetVals8009(Elem8009 *d, s16 v0, s16 v1, s16 v2, s16 v3, s32 ay, s32 ax, s32 by, s32 bx) {
+static inline void SetVals8009(Elem8009 *d, s32 bx, s32 by, s32 ax, s32 ay, s16 v3, s16 v2, s16 v1, s16 v0) {
     d->v[0] = v0;
     d->v[1] = v1;
     d->v[2] = v2;
