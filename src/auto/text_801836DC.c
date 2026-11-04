@@ -1815,14 +1815,14 @@ s32 fn_8019F648(void *arg0, u32 arg1) {
 s32 fn_8019F8C0(void) {
     extern const s32 lbl_803C2988[26][2];
     extern s32 lbl_8056FF68;
-    s32 x;
     const s32 *p;
+    s32 x;
     s32 y;
     s32 i;
 
+    p = lbl_803C2988[0];
     x = M2C_FIELD(lbl_8056FF68, s32 *, 0);
     y = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
-    p = lbl_803C2988[0];
     i = 0;
     while (i < 26) {
         if (x == p[0] && y == p[1]) {
