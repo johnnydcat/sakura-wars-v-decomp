@@ -8057,6 +8057,24 @@ void fn_8028FE80(void) {
     lbl_8057010C = 0;
 }
 
+void fn_8028FE8C(u8 *arg0) {
+    u32 strlen(s8 *);
+    s32 n;
+    s32 i;
+    u8 c;
+
+    if (arg0 != NULL) {
+        n = strlen((s8 *) arg0) + 1;
+        for (i = 0; i < n; i++) {
+            c = *arg0;
+            if ((u8) (c - 0x61) <= 0x19U) {
+                *arg0 = c - 0x20;
+            }
+            arg0++;
+        }
+    }
+}
+
 void fn_80290094(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     *arg3 = arg1;
     *arg2 = arg0;
