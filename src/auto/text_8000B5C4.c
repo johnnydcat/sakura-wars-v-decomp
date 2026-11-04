@@ -196,19 +196,17 @@ s32 fn_8000CDA0(void *arg0, s32 arg1) {
     return (s32) arg0;
 }
 
-void *fn_8000CDFC(void *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    void fn_800121F0(s32);
+#pragma cplusplus on
+extern "C" void *fn_8000CDFC(void *arg0, s32 arg1) {
     extern u8 lbl_803DDFE0[];
-    void *child;
+    VTask *child;
     s32 handle;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, void **, 0x40);
+        child = M2C_FIELD(arg0, VTask **, 0x40);
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DDFE0;
         if (child != NULL) {
-            M2C_FIELD(M2C_FIELD(child, void **, 0x10), void (**)(void *), 0x34)(child);
+            child->v11();
             M2C_FIELD(arg0, void **, 0x40) = NULL;
         }
         handle = M2C_FIELD(arg0, s32 *, 0x48);
@@ -222,7 +220,7 @@ void *fn_8000CDFC(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma cplusplus reset
 void fn_8000D2C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
