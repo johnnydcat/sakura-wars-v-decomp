@@ -1187,6 +1187,7 @@ void fn_801875B8(void *arg0) {
     fn_80186E04(arg0);
 }
 
+#pragma dont_inline on
 void fn_801875BC(void *arg0) {
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
