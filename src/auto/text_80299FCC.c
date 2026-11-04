@@ -194,21 +194,24 @@ void fn_8029A0F0(void *arg0, s32 arg1, void *out, f32 t) {
         u16 e;
     };
     extern const struct Entry lbl_803D4704[];
-    const struct Entry *entry;
     s32 max;
     s32 i;
+    s32 idx;
     f32 eased;
 
     max = 0x79;
     eased = t * (2.0f - t);
     i = (f32) max * eased;
-    i = i > max ? max : (i & ~(i >> 31));
-    entry = &lbl_803D4704[i];
-    M2C_FIELD(out, u16 *, 0) = entry->a;
-    M2C_FIELD(out, u16 *, 2) = entry->b;
-    M2C_FIELD(out, u16 *, 4) = entry->c;
-    M2C_FIELD(out, u16 *, 6) = entry->d;
-    M2C_FIELD(out, u16 *, 8) = entry->e;
+    if (i > max) {
+        idx = max;
+    } else {
+        idx = i & ~(i >> 31);
+    }
+    M2C_FIELD(out, u16 *, 0) = lbl_803D4704[idx].a;
+    M2C_FIELD(out, u16 *, 2) = lbl_803D4704[idx].b;
+    M2C_FIELD(out, u16 *, 4) = lbl_803D4704[idx].c;
+    M2C_FIELD(out, u16 *, 6) = lbl_803D4704[idx].d;
+    M2C_FIELD(out, u16 *, 8) = lbl_803D4704[idx].e;
 }
 
 void fn_8029A190(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
@@ -357,17 +360,32 @@ void fn_8029A500(s32 arg0, s32 arg1, s32 arg2) {
 
 void fn_8029A5A0(void *arg0) {
     M2C_UNK fn_8029A710(void *, s32);
-    void **node;
     void **head;
-    void **cur;
+    void **node;
 
-    head = (void **) ((u8 *) arg0 + 8);
     node = M2C_FIELD(arg0, void ***, 8);
+    head = (void **) ((u8 *) arg0 + 8);
     while (node != head) {
-        cur = node;
+        void **cur = node;
         node = *node;
         fn_8029A710((u8 *) cur - 0xD8, 1);
     }
+}
+
+void fn_8029ADF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void fn_8029CF40(void *);
+    void fn_8029BEA0(void *, f32);
+    M2C_UNK fn_802AD280(void *, s32, s32);
+    M2C_UNK fn_802AD480(void *);
+    extern f32 lbl_80575068;
+
+    M2C_FIELD(arg0, s32 *, 0xB0) = arg2;
+    fn_8029CF40((u8 *) arg0 + 0x1C);
+    fn_8029BEA0(arg0, lbl_80575068);
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    fn_802AD280(M2C_FIELD(arg0, void **, 0xD0), arg1, arg3);
+    fn_802AD480(M2C_FIELD(arg0, void **, 0xD0));
+    M2C_FIELD(arg0, u8 *, 0x36) = 1;
 }
 
 void fn_8029AE70(void *arg0) {
@@ -1256,8 +1274,8 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_8034B500(s32);
     void fn_8034B0C0(void *);
-    s32 level;
     u8 *obj;
+    s32 level;
 
     level = OSDisableInterrupts();
     obj = (u8 *)fn_8034B500(arg0);
