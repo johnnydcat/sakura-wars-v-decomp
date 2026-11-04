@@ -755,6 +755,28 @@ void fn_803442E0(void *arg0, s32 arg1) {
     M2C_FIELD(p, s32 *, 4) |= 0x40000000;
 }
 
+void fn_80345EA0(s32 arg0) {
+    Entry44 *e = &lbl_805706A0[arg0];
+
+    e->unk0[0] = 0;
+    e->unk0[1] = 0;
+    e->unk0[2] = 0;
+    e->unk0[3] = 0;
+    e->unk0[4] = 0;
+    e->unk14[0] = -0x3C0;
+    e->unk14[1] = -0x3C0;
+    e->unk14[2] = -0x3C0;
+    e->unk14[3] = -0x3C0;
+    e->unk40 = 0;
+    e->unk3C = 0;
+    e->unk38 = 0;
+    e->unk34 = 0;
+    e->unk30 = 0;
+    e->unk2C = 0;
+    e->unk28 = 0;
+    e->unk24 = 0;
+}
+
 void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
     f64 fn_80224028(f32);
     f64 fn_80224434();
