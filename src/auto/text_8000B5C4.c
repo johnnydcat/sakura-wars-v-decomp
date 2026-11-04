@@ -1406,9 +1406,13 @@ s32 fn_80014194(s32 arg0, s32 arg1) {
 
 M2C_UNK fn_800141A4(s32 arg0, s32 arg1) {
     M2C_UNK fn_80299CA0(void *, s32);
+    void *temp;
 
-    if ((void **) arg1 != NULL && *(void **) arg1 != NULL) {
-        fn_80299CA0(*(void **) arg1, 0);
+    if (arg1 != 0) {
+        temp = *(void **) arg1;
+        if (temp != NULL) {
+            fn_80299CA0(temp, 0);
+        }
     }
 }
 
@@ -3055,14 +3059,15 @@ void fn_8002C6D8(void *arg0) {
     M2C_UNK fn_80369C7C(s32, f32, f32);
     s32 idx;
 
-    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
-        idx = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x4C);
-        if (idx >= 0) {
-        } else {
-            return;
-        }
-        fn_80369C7C(fn_8002246C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x64), idx), M2C_FIELD(arg0, f32 *, 0x38), M2C_FIELD(arg0, f32 *, 0x3C));
+    if (M2C_FIELD(arg0, s32 *, 0) & 0x40000000) {
+        return;
     }
+    idx = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x4C);
+    if (idx >= 0) {
+        fn_80369C7C(fn_8002246C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x64), idx), M2C_FIELD(arg0, f32 *, 0x38), M2C_FIELD(arg0, f32 *, 0x3C));
+        return;
+    }
+    return;
 }
 
 void fn_8002C738(void *arg0, u32 arg1, f32 farg0) {
@@ -4331,6 +4336,26 @@ s32 fn_80041B94(void) {
 void fn_80041D54(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039E338(s32, s32, s32);
     fn_8039E338(arg1, arg1, arg0 + 0x30);
+}
+
+void *fn_80041DF0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037D388(s32, s32, s32);
+    M2C_UNK fn_80022A28(void *, s32);
+    void fn_8001BB1C();
+    extern s32 lbl_8056FDA0;
+    extern u8 lbl_803E5D78[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 4) = lbl_803E5D78;
+        if (M2C_FIELD(arg0, s32 *, 0x78) != 0) {
+            fn_8037D388(lbl_8056FDA0, M2C_FIELD(arg0, s32 *, 0x78), 0);
+        }
+        fn_80022A28(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
 }
 
 void fn_80041E70(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
