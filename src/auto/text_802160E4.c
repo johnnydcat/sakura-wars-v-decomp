@@ -596,6 +596,19 @@ s32 fn_80225828(void *arg0, s32 arg1) {
     return (s32) (-temp_r3 | temp_r3) >> 0x1F;
 }
 
+void InitializeProgramEndTrap(void) {
+    void PPCHalt(void);
+    M2C_UNK DCFlushRange(void *, M2C_UNK);
+    M2C_UNK ICInvalidateRange(void *, M2C_UNK);
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
+    extern const u8 lbl_80574F70[8];
+    u8 *p = (u8 *) PPCHalt;
+
+    fn_80224EF0(p + 4, lbl_80574F70, 4);
+    ICInvalidateRange(p + 4, 4);
+    DCFlushRange(p + 4, 4);
+}
+
 void fn_80225B40(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = 0;
