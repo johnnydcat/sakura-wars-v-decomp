@@ -5,17 +5,26 @@ typedef struct Color8032B2C0 {
     u8 c[4];
 } Color8032B2C0;
 
+typedef struct Vtbl8032B2C0 {
+    u8 pad0[0x68];
+    void (*fn68)(void *, s32 *);
+} Vtbl8032B2C0;
+
+typedef struct Base8032B2C0 {
+    Vtbl8032B2C0 *vt;
+} Base8032B2C0;
+
 typedef struct Obj8032B2C0 {
     u8 pad0[0xD4];
     Color8032B2C0 colors[1];
 } Obj8032B2C0;
 
-void fn_8032B4C0(void **arg0, s32 arg1) {
+void fn_8032B4C0(void ***arg0, s32 arg1) {
     M2C_UNK fn_80325E70(s32 *, s32, s32);
     s32 sp8[8];
 
     fn_80325E70(sp8, arg1, 0);
-    M2C_FIELD(*arg0, M2C_UNK (**)(void **, s32 *), 0x68)(arg0, sp8);
+    ((void (*)(void ***, s32 *))(*arg0)[0x1A])(arg0, sp8);
 }
 
 void fn_8032B680(s32 *arg0, s32 arg1, s32 arg2) {
