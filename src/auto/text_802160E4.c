@@ -5672,21 +5672,6 @@ void fn_8023E184(void *arg0) {
     }
 }
 
-M2C_UNK fn_8023E210() {
-    extern u8 lbl_80454F80[];
-    void (**obj)(void *);
-    u8 *entry;
-    s32 i;
-
-    entry = lbl_80454F80;
-    for (i = 0; i < 0x20; i++) {
-        obj = *(void (***)(void *)) entry;
-        if (obj != NULL && *obj != NULL) {
-            (*obj)(obj);
-        }
-        entry += 0x10;
-    }
-}
 
 s32 fn_8023E278(void *arg0) {
     extern s32 lbl_80454E30[];
