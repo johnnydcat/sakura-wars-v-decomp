@@ -5,6 +5,20 @@
 extern u8 lbl_804392E0[];
 extern f32 lbl_80575760;
 
+typedef struct ListNode {
+    u8 pad0[0x14];
+    struct ListNode *prev;
+    struct ListNode *next;
+    u8 pad1C[0xC];
+    s32 state;
+} ListNode;
+
+typedef struct ListOwner {
+    u8 pad0[0x18];
+    ListNode *active;
+    ListNode *done;
+} ListOwner;
+
 #pragma cplusplus on
 struct StreamBase {
     u8 pad[0x10];
