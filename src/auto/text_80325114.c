@@ -25,7 +25,7 @@ typedef struct {
 struct Handler {
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void v2(s32);
     virtual void onNotify(s32);
     virtual void v4();
     virtual void onEvent(u16, void *);
@@ -185,6 +185,10 @@ s32 fn_80328C80(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x58) + (((u32) M2C_FIELD(arg0, u32 *, 0x4C) >> 0x17U) & 0x1E0);
 }
 
+u8 *fn_80328CA0(BitObj *arg0) {
+    return arg0->unk58 + arg0->unk4C_0 * 0x20 + arg0->unk4C_4 * 0x14;
+}
+
 #pragma cplusplus on
 extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
     arg1->onNotify(arg0);
@@ -252,6 +256,15 @@ void fn_8032A650(s32 *arg0) {
 void fn_8032A660(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
+    if (arg1 == 0x10) {
+        return M2C_FIELD(arg0, u8 *, 0xCD);
+    }
+    return arg0->s11(arg1);
+}
+#pragma cplusplus reset
 
 void fn_8032A690(void) {
 
