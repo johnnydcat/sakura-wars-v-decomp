@@ -1,6 +1,21 @@
 /* Functions from 0x8007513C to 0x800763E4, found by decomp-toolkit. */
 #include "common.h"
 
+void *fn_8007513C(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    M2C_UNK fn_8009518C(void *, void *);
+    void fn_800755C4(void *);
+    extern M2C_UNK lbl_803E84A0[14];
+    extern M2C_UNK lbl_803E83F8[25];
+
+    fn_80093C3C(arg0, arg1, 0x11F);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803E84A0;
+    fn_8009518C(arg0, lbl_803E83F8);
+    M2C_FIELD(arg0, s32 *, 0x9C) = 1;
+    fn_800755C4(arg0);
+    return arg0;
+}
+
 void *fn_8007519C(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
