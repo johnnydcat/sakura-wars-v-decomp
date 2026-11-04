@@ -11095,7 +11095,6 @@ void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern void (*const lbl_803D1F08[][2])(s32, s32 *, s32 *, s32 *, s32);
     extern const s32 lbl_803D1EE0[];
     void (*cb)(s32, s32 *, s32 *, s32 *, s32);
-    s32 size;
 
     cb = lbl_803D1F08[arg0[0]][arg0[1]];
     if (cb == NULL) {
@@ -11104,11 +11103,7 @@ void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
         *arg2 = 1;
         return;
     }
-    size = 10;
-    if (arg0[0] == 1) {
-        size = 4;
-    }
-    cb(lbl_803D1EE0[arg0[0]], arg0, arg1, arg2, size);
+    cb(lbl_803D1EE0[arg0[0]], arg0, arg1, arg2, arg0[0] == 1 ? 4 : 10);
 }
 
 void fn_8027FDE8(void *arg0, s32 *arg1, s32 *arg2) {
