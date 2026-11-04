@@ -582,12 +582,11 @@ void fn_8000E90C(void *arg0) {
 
 void fn_8000E950(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     extern u8 lbl_803DFB10[16];
-    f32 *p = (f32 *)lbl_803DFB10;
 
-    p[0] = farg1;
-    p[3] = farg0;
-    p[1] = farg2;
-    p[2] = farg3;
+    *(f32 *)(lbl_803DFB10 + 0) = farg1;
+    *(f32 *)(lbl_803DFB10 + 0xC) = farg0;
+    *(f32 *)(lbl_803DFB10 + 4) = farg2;
+    *(f32 *)(lbl_803DFB10 + 8) = farg3;
 }
 
 void fn_8000E96C(void) {
