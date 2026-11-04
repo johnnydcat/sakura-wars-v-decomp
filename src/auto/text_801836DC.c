@@ -4002,8 +4002,7 @@ extern "C" void fn_801A6E38(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-void fn_801A6EDC(void *arg0, s32 arg1) {
-    void fn_801A6D88(void *);
+extern "C" void fn_801A6EDC(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     void *temp;
 
