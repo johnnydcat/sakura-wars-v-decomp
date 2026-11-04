@@ -688,6 +688,34 @@ void fn_80152358(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_801528EC(void *arg0) {
+    extern void *lbl_8056FF88;
+    extern void *lbl_8056FFC8;
+    ChildA *child;
+    void *p;
+
+    child = M2C_FIELD(arg0, ChildA **, 0x368);
+    M2C_FIELD(arg0, s32 *, 4) &= ~2;
+    if (child != NULL) {
+        child->release();
+        M2C_FIELD(arg0, void **, 0x368) = NULL;
+    }
+    if (lbl_8056FF88 != NULL) {
+        p = M2C_FIELD(lbl_8056FF88, void **, 0x80);
+    } else {
+        p = NULL;
+    }
+    M2C_FIELD(p, s32 *, 0x4C) &= ~4;
+    if (lbl_8056FFC8 != NULL) {
+        p = M2C_FIELD(lbl_8056FFC8, void **, 0x6C);
+    } else {
+        p = NULL;
+    }
+    M2C_FIELD(p, s32 *, 0x48) &= ~8;
+}
+#pragma cplusplus off
+
+#pragma cplusplus on
 extern "C" void fn_80152B84(void *arg0) {
     ChildA *child;
 
