@@ -1578,6 +1578,32 @@ void TRKNubWelcome(void) {
     TRK_board_display((s32) &lbl_803DFB10);
 }
 
+s32 TRKInitializeEndian(void) {
+    extern s32 lbl_805700B8;
+    u8 bytes[4];
+    u32 value;
+    s32 err;
+
+    err = 0;
+    lbl_805700B8 = 1;
+    bytes[0] = 0x12;
+    bytes[1] = 0x34;
+    bytes[2] = 0x56;
+    bytes[3] = 0x78;
+    value = *(u32 *) bytes;
+    if (value == 0x12345678) {
+        lbl_805700B8 = 1;
+    } else {
+        if (value == 0x78563412) {
+            lbl_805700B8 = 0;
+        }
+        if (value != 0x78563412) {
+            err = 1;
+        }
+    }
+    return err;
+}
+
 void TRKGetInput(void) {
     s32 fn_80225CB0();
     M2C_UNK fn_80225DA8();
