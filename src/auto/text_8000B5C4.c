@@ -11350,7 +11350,6 @@ void fn_80048E44(void *arg0) {
     f32 fn_80022DB8(void *, u32);
     M2C_UNK fn_8004908C();
     extern const f32 lbl_805713F8;
-    extern f32 lbl_80571400;
     f32 t;
     u32 raw;
     f32 x;
