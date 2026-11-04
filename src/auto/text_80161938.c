@@ -555,6 +555,18 @@ extern "C" s32 fn_8016EB3C(void *arg0, void *arg1) {
     }
     return 0;
 }
+
+void fn_8016F310(void *arg0) {
+    M2C_UNK fn_8016FDC8();
+    s32 flags = M2C_FIELD(arg0, s32 *, 4);
+
+    if (flags & 0x20000000) {
+        if (!(flags & 1)) {
+            fn_8016FDC8();
+        }
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_8016F32C(void *arg0) {
@@ -567,6 +579,19 @@ void fn_8016F32C(void *arg0) {
 
 void fn_8016F344(void) {
 
+}
+
+void fn_8016F348(void *arg0) {
+    extern void *lbl_8056FFC8;
+    extern f32 lbl_805731F4;
+    f32 step;
+    u32 masked;
+
+    if ((M2C_FIELD(arg0, s32 *, 4) & 0x20000000) && M2C_FIELD(arg0, s32 *, 0x60) == 5) {
+        masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
+        step = masked == 0x0ED00000 ? lbl_805731F4 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+        M2C_FIELD(arg0, f32 *, 0x5C) += step;
+    }
 }
 
 void fn_8016F920(void *arg0, s32 arg1) {
