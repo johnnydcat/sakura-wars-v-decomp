@@ -2149,6 +2149,13 @@ u16 fn_8037047C(s32 arg0) {
     return var_r31;
 }
 
+s32 fn_803704CC(s32 arg0) {
+    extern PoolNode lbl_8050D280[];
+    void fn_803703D0(PoolNode *);
+    fn_803703D0(&lbl_8050D280[arg0 - 1]);
+    return 1;
+}
+
 void fn_80370504(void) {
     extern void *lbl_80570A10;
     void (*fn)();
