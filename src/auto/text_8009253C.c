@@ -241,28 +241,30 @@ M2C_UNK fn_80093A40(s32 *arg0) {
         s32 args[8];
     } *msg = (void *) arg0;
     s32 *p;
+    s32 zero;
 
     msg->args[0] = 0;
     for (p = msg->args + 1; p < msg->args + 8; p++) {
         *p = 0;
     }
+    zero = 0;
     M2C_FIELD(arg0, s32 *, 0) = 0xFFFF;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, u8 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = zero;
+    M2C_FIELD(arg0, s32 *, 8) = zero;
+    M2C_FIELD(arg0, s32 *, 0xC) = zero;
+    M2C_FIELD(arg0, s32 *, 0x10) = zero;
+    M2C_FIELD(arg0, s32 *, 0x14) = zero;
+    M2C_FIELD(arg0, s32 *, 0x18) = zero;
+    M2C_FIELD(arg0, s32 *, 0x1C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x20) = zero;
+    M2C_FIELD(arg0, s32 *, 0x24) = zero;
+    M2C_FIELD(arg0, s32 *, 0x28) = zero;
+    M2C_FIELD(arg0, s32 *, 0x2C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x30) = zero;
+    M2C_FIELD(arg0, s32 *, 0x34) = zero;
+    M2C_FIELD(arg0, s32 *, 0x38) = zero;
+    M2C_FIELD(arg0, s32 *, 0x3C) = zero;
+    M2C_FIELD(arg0, u8 *, 0x40) = zero;
 }
 
 void fn_80093B40(void *arg0, void *arg1) {
@@ -402,6 +404,31 @@ s32 fn_800945D0(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, 
     fn_80093BC4(buf, -1);
     return result;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_800947C8(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8, s32 *arg9) {
+    M2C_UNK fn_80093A40(s32 *);
+    M2C_UNK fn_80093BC4(s32 *, s32);
+    s32 fn_800942B4(s32, s32 *);
+    s32 buf[0x12];
+    s32 result;
+
+    fn_80093A40(buf);
+    buf[0] = arg1;
+    buf[1] = 8;
+    buf[2] = *arg2;
+    buf[3] = *arg3;
+    buf[4] = *arg4;
+    buf[5] = *arg5;
+    buf[6] = *arg6;
+    buf[7] = *arg7;
+    buf[8] = *arg8;
+    buf[9] = *arg9;
+    result = fn_800942B4(arg0, buf);
+    fn_80093BC4(buf, -1);
+    return result;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_80094904(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80093A40(s32 *);
