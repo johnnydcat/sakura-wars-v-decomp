@@ -3119,6 +3119,8 @@ void __OSStartPlayRecord(void) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 void __OSInitNet(void) {
     s32 NWC24SuspendScheduler(void);
     s32 NWC24iPrepareShutdown(void);
@@ -3149,7 +3151,7 @@ void __OSInitNet(void) {
         }
     }
 }
-
+#pragma pop
 s32 NWC24iPrepareShutdown(void) {
     void OSRegisterShutdownFunction(void *);
     M2C_UNK fn_80356450();
@@ -3559,6 +3561,7 @@ s32 fn_80359300(void) {
     return -1;
 }
 
+#ifndef SI_PACKET_MOVED
 typedef struct SiPacket {
     s32 chan;
     void *output;
@@ -3568,8 +3571,7 @@ typedef struct SiPacket {
     void *callback;
     u8 pad18[8];
 } SiPacket;
-
-extern SiPacket Packet_804F72E0[4];
+#endif
 
 void fn_80359D50(void *alarm, void *context) {
     typedef struct SiAlarm {
