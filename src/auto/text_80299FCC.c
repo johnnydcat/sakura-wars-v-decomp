@@ -140,9 +140,10 @@ static inline s32 ClampIndex(s32 value, s32 max) {
 
 void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2);
 
+s32 fn_802ABEE0(void);
+void fn_802AC070(s32, void *, s32);
+
 static inline BOOL startStreamRead(void *self) {
-    s32 fn_802ABEE0(void);
-    void fn_802AC070(s32, void *, s32);
     void *allocator;
     void *stream;
     s32 size;
@@ -969,42 +970,38 @@ void fn_8029C4B0(void *arg0) {
     p[3] = (s32) ((char *) arg0 + 8);
 }
 
-void fn_8029C780(void *arg0) {
+void fn_8029C780(GroupList *arg0) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_802B1960(s32, s32);
     M2C_UNK fn_80342420(s32);
     M2C_UNK fn_80342570(s32, s32);
-    void (*func)(s32, s32, s32);
-    void *list;
-    void *node;
-    void *head;
+    GroupLink *link;
+    CallbackGroup *group;
+    CallbackNode *node;
 
-    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-            head = (u8 *) arg0 + 8;
-            while (M2C_FIELD(arg0, s32 *, 4) != 0) {
-                list = M2C_FIELD(head, void **, 4);
-                if (list != NULL) {
-                    node = (u8 *) list + 0xC;
-                    while (node != M2C_FIELD(list, void **, 0xC)) {
-                        node = M2C_FIELD(node, void **, 4);
-                        if (node != NULL) {
-                            func = M2C_FIELD(node, void (**)(s32, s32, s32), 0x10);
-                            if (func != NULL) {
-                                func(M2C_FIELD(node, s32 *, 8), M2C_FIELD(node, s32 *, 0xC), M2C_FIELD(node, s32 *, 0x14));
-                            }
+    if (arg0->handle != 0) {
+        if (arg0->count != 0) {
+            link = &arg0->head;
+            while (arg0->count != 0) {
+                group = link->next;
+                if (group != NULL) {
+                    node = &group->head;
+                    while (node != group->head.prev) {
+                        node = node->next;
+                        if (node != NULL && node->func != NULL) {
+                            node->func(node->arg0, node->arg1, node->arg2);
                         }
                     }
-                    if ((u8 *) list + 8 != NULL) {
-                        fn_802B1800((u8 *) list + 8, 0);
+                    if (&group->count != NULL) {
+                        fn_802B1800(&group->count, 0);
                     }
                 }
-                fn_802B1960((s32) arg0 + 4, (s32) list);
+                fn_802B1960((s32) &arg0->count, (s32) group);
             }
         }
-        fn_80342570(M2C_FIELD(arg0, s32 *, 0), 3);
-        fn_80342420(M2C_FIELD(arg0, s32 *, 0));
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        fn_80342570(arg0->handle, 3);
+        fn_80342420(arg0->handle);
+        arg0->handle = 0;
     }
 }
 
