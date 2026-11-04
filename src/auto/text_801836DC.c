@@ -201,9 +201,12 @@ struct StateHolder {
     StateObj state;
 };
 
-static inline void Actor_SetState(void *arg0, s32 state) {
-    ((StateHolder *) arg0)->state.SetState(state);
-}
+struct StateBase34 {
+    u8 pad[0x34];
+};
+
+struct StateActor : StateBase34, StateObj {
+};
 
 struct SubObj {
     u8 pad[4];
