@@ -2789,9 +2789,9 @@ void fn_800FBAB8(s32 arg0, s32 arg1) {
     fn_800FB9D0((void *)(arg0 - 0x34), arg1);
 }
 
-void fn_800FBAC0(s32 arg0) {
-    void fn_800FB878();
-    fn_800FB878(arg0 - 0x34);
+void fn_800FBAC0(s32 arg0, s32 arg1) {
+    void fn_800FB878(void *, s32);
+    fn_800FB878((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_800FBAC8(s32 arg0, s32 arg1) {
