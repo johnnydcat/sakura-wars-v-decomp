@@ -5514,18 +5514,23 @@ s32 fn_801C0BD0(void *arg0) {
     return M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + fn_801C0B18(arg0) * 0x10, s32 *, 0x228);
 }
 
+#pragma push
+#pragma dont_inline off
 s32 fn_801C0C48(void *arg0) {
+    typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } Entry;
     extern void *lbl_8056FFBC;
+    s32 index;
 
     if (fn_8019F8C0((u8 *) arg0 + 0x34) <= 2) {
         return 0;
     }
-    if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
+    if (isUnset(M2C_FIELD(arg0, s32 *, 0x94)) == 0) {
         return 0;
     }
-    return M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + fn_801C0B18(arg0) * 0x10, s32 *, 0x22C);
+    index = fn_801C0B18(arg0);
+    return ((Entry *) (M2C_FIELD(lbl_8056FFBC, s32 *, 0x50) + 0x224))[index].unk8;
 }
-
+#pragma pop
 s32 fn_801C113C(void) {
     s32 *fn_801C116C();
     return *fn_801C116C() != 0;
