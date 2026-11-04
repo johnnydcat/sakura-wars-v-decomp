@@ -654,11 +654,37 @@ void fn_80392710(s32 arg0) {
     lbl_80570B58 = arg0;
 }
 
+void fn_80392750(s32 arg0) {
+    extern s32 lbl_8056E020[];
+    extern s64 lbl_80570B60;
+    s32 var_r4;
+
+    if (arg0 == 0) {
+        var_r4 = 0;
+    } else if (arg0 == 1) {
+        var_r4 = 1;
+    } else if (arg0 == 2) {
+        var_r4 = 2;
+    } else if (arg0 == 3) {
+        var_r4 = 3;
+    } else {
+        return;
+    }
+    lbl_80570B60 = var_r4;
+    lbl_8056E020[0x48 / 4] = var_r4;
+}
+
 void fn_80393074(s32 arg0, s32 arg1, s64 arg2);
 void fn_8039281C(s32 arg0, s32 arg1) {
     extern s32 lbl_80570B50;
     lbl_80570B50 = arg1;
     fn_80393074(arg0, 9, arg1);
+}
+
+void fn_80392830(s32 arg0, s32 arg1) {
+    extern s32 lbl_80570B54;
+    lbl_80570B54 = arg1;
+    fn_80393074(arg0, 3, arg1);
 }
 
 void fn_80392870(s32 arg0) {
