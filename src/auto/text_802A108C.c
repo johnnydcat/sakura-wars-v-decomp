@@ -692,6 +692,35 @@ s32 fn_802A36C0(const FileView *arg0) {
     return *temp_r3;
 }
 
+s32 fn_802A3700(const FileView *arg0, u32 arg1, s32 *arg2) {
+    const FileHeader *h;
+    const FileRefTable *table;
+    const u8 *e;
+    const u32 *p;
+
+    h = arg0->header;
+    table = fn_802AFB70(h->unk18, h->unk1C, h);
+    if (table == NULL) {
+        return 0;
+    }
+    if (arg1 >= table->count) {
+        return 0;
+    }
+    e = fn_802AFB70(table->refs[arg1].type, table->refs[arg1].offset, arg0->header);
+    if (e == NULL) {
+        return 0;
+    }
+    p = fn_802AFB70(e[0x14], M2C_FIELD(e, s32 *, 0x18), arg0->header);
+    if (p == NULL) {
+        return 0;
+    }
+    arg2[0] = M2C_FIELD(e, s32 *, 0);
+    arg2[1] = M2C_FIELD(e, s32 *, 4);
+    arg2[2] = (s32) fn_802AFB70(e[0xC], M2C_FIELD(e, s32 *, 0x10), arg0->header);
+    arg2[3] = *p;
+    return 1;
+}
+
 void *fn_802A3B70(void *arg0, s32 arg1) {
     M2C_UNK fn_80351990();
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
