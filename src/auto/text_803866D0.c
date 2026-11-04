@@ -101,6 +101,12 @@ void fn_8038822C(f32 *arg0, f32 *arg1) {
     arg0[2] = z;
 }
 
+void fn_80388254(void *arg0, const void *arg1) {
+    M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0x10);
+    M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(arg1, f32 *, 0x14);
+    M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg1, f32 *, 0x18);
+}
+
 #pragma dont_inline off
 
 #pragma dont_inline off
@@ -2561,6 +2567,44 @@ s32 fn_803AD1AC(void *arg0, u8 *arg1) {
 void fn_803AD26C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
+s32 fn_803AD31C(u32 *arg0, u8 *arg1) {
+    u32 x;
+    u32 off;
+    u8 *p;
+
+    if (*(u32 *) arg1 != 0x4748534C) {
+        return 0;
+    }
+    x = *(u32 *) (arg1 + 8);
+    off = (((x >> 8) & 0xFF00) | (x >> 24)) | (((x << 8) & 0xFF0000) | (x << 24));
+    p = arg1 + off;
+    arg0[1] = (u32) (p + *(s32 *) p);
+    arg0[0] = (u32) (p + 4);
+    return 1;
+}
+
+s32 fn_803AD38C(void *arg0, s32 arg1);
+s64 fn_803AD394(u8 **arg0) {
+    void fn_80379EB8(const char *, ...);
+    u8 *fn_803ADFFC(u8 **, u8 *, u8);
+    void fn_803ADC1C(u8 **, s64 *, u8, u8 *);
+    extern const char lbl_803DBE00[];
+    s64 ret;
+    u8 *p;
+    u8 b;
+
+    ret = 0x300000000LL;
+    if (fn_803AD38C(arg0, **arg0) != 0x80) {
+        fn_80379EB8(lbl_803DBE00);
+        ret = 0x300000000LL;
+        return 0x300000000LL;
+    }
+    p = *arg0;
+    b = *p;
+    fn_803ADC1C(arg0, &ret, b & 3, fn_803ADFFC(arg0, p + 1, ((b >> 2) & 3) + 1));
+    return ret;
 }
 
 s32 fn_803AF3A8(void *arg0) {
