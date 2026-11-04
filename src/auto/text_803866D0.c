@@ -479,7 +479,7 @@ void fn_8038852C(u8 *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
 
 #pragma dont_inline on
 void fn_803886F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5) {
-    M2C_UNK fn_8038CCEC(s32, s32, s32);
+    M2C_UNK fn_8038CCEC();
 
     fn_8038CCEC(M2C_FIELD(arg0, s32 *, 0x10), arg2, arg3);
 }
