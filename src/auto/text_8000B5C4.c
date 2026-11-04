@@ -721,6 +721,20 @@ s32 fn_8000F530(void) {
     return M2C_FIELD(lbl_8043B210, s32 *, 0x54);
 }
 
+s32 fn_8000F60C(u32 arg0) {
+    M2C_UNK fn_8000ED4C(void *, ...);
+    extern char lbl_803B3DD0[];
+    extern s32 lbl_8043B270[];
+    u32 idx;
+
+    if (arg0 >= 0x16U) {
+        fn_8000ED4C(lbl_803B3DD0);
+        return 0;
+    }
+    idx = arg0 * 2 + 1;
+    return lbl_8043B270[idx];
+}
+
 s32 fn_8000FB90(s32 arg0) {
     s32 fn_8001030C(void *, s32);
     extern s32 lbl_8056FC88;
