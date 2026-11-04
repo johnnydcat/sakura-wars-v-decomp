@@ -1,5 +1,8 @@
 /* Functions from 0x80337BC4 to 0x80365A94, found by decomp-toolkit. */
 #include "common.h"
+
+volatile u32 __IPCRegs[8] : 0xCD000000;
+
 #pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
@@ -488,12 +491,10 @@ void fn_80348990(s32 arg0, s32 *arg1) {
 
 s32 fn_803489A0(char *arg0) {
     char *strcpy(char *, const char *);
-    extern s32 s_libState_805706A8;
+    s32 nandIsInitialized(void);
     extern u8 s_homeDir_804EDC00[720];
-    s32 var_r0;
 
-    var_r0 = s_libState_805706A8 == 2 ? 1 : 0;
-    if (!var_r0) {
+    if (nandIsInitialized() == 0) {
         return -0x80;
     }
     strcpy(arg0, (char *) s_homeDir_804EDC00);
