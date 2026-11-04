@@ -698,11 +698,15 @@ extern "C" void fn_8018645C(void *arg0, s32 arg1) {
     s32 off;
     u32 i;
     ClipObj *obj;
+    u8 tag;
 
     for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x5C); off += 4, i++) {
         obj = *(ClipObj **) (M2C_FIELD(arg0, u8 **, 0x54) + off);
-        if (obj != NULL && (u8) *(s32 *) (M2C_FIELD(arg0, u8 **, 0x58) + off) == M2C_FIELD(lbl_8056FF68, u32 *, 0x204)) {
-            obj->v03(arg1, 1);
+        if (obj != NULL) {
+            tag = *(s32 *) (M2C_FIELD(arg0, u8 **, 0x58) + off);
+            if (tag == M2C_FIELD(lbl_8056FF68, u32 *, 0x204)) {
+                obj->v03(arg1, 1);
+            }
         }
     }
 }
