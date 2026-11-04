@@ -1740,7 +1740,7 @@ s32 fn_800B8C64(void *arg0) {
 }
 
 void fn_800B9470(void *arg0, void *arg1) {
-    M2C_UNK fn_800B94D8();
+    void fn_800B94D8();
     void *temp_r0;
 
     fn_800B94D8();
