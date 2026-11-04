@@ -7104,6 +7104,20 @@ s32 fn_801CD5D4(void) {
     return lbl_8056F528;
 }
 
+void *fn_801CD6E4(void *arg0) {
+    M2C_UNK fn_803AD26C(void *);
+    extern u8 lbl_804071F8[16];
+
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804071F8;
+    fn_803AD26C((u8 *)arg0 + 0x14);
+    M2C_FIELD(arg0, s32 *, 0) = 0x4C534853;
+    return arg0;
+}
+
 M2C_UNK fn_801CD74C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
