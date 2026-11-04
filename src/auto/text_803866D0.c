@@ -2041,6 +2041,19 @@ void fn_8039FF08(s32 arg0) {
     lbl_8056E020[0xB0 / 4] |= 2;
 }
 
+void fn_8039FF68(void) {
+    extern s32 lbl_80570BF4;
+    extern s32 lbl_80570BF8;
+    extern M2C_UNK lbl_8056EB30[4];
+
+    lbl_80570BF4 = 0;
+    lbl_80570BF8 = 0;
+    lbl_8056EB30[0] = 0;
+    lbl_8056EB30[1] = 0;
+    lbl_8056EB30[2] = 0;
+    lbl_8056EB30[3] = 0;
+}
+
 void fn_8039FF90(void) {
 
 }
