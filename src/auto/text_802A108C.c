@@ -759,8 +759,7 @@ s32 fn_802A3A70(FileView *arg0, s32 arg1, void *arg2) {
     void *e;
     FileRef ref;
 
-    h = arg0->header;
-    table = fn_802AFB70(M2C_FIELD(h, u8 *, 0), M2C_FIELD(h, s32 *, 4), h);
+    table = fn_802AFB70(M2C_FIELD(arg0->header, u8 *, 0), M2C_FIELD(arg0->header, s32 *, 4), arg0->header);
     if (table == NULL) {
         return 0;
     }
