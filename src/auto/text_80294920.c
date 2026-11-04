@@ -1,24 +1,7 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
 
-typedef struct List8048 {
-    s32 count;
-    void *next;
-    void *prev;
-} List8048;
 
-static inline void InitList8048(List8048 *list) {
-    list->count = 0;
-    list->next = &list->next;
-    list->prev = &list->next;
-}
-
-static inline void InitLists8048(u8 *self) {
-    InitList8048((List8048 *) self);
-    InitList8048((List8048 *) self + 1);
-    InitList8048((List8048 *) self + 2);
-    M2C_FIELD(self, s8 *, 0x24) = 0;
-}
 
 void *fn_80294970(void *arg0, s32 arg1) {
     void fn_8000D810(void);
