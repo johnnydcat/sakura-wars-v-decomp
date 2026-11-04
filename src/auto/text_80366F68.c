@@ -192,23 +192,41 @@ void *fn_80366F68(void *arg0) {
 }
 
 s32 fn_803674B8(u8 *arg0, u32 arg1, u32 arg2) {
-    u16 *node;
+    typedef struct HashNode {
+        u16 unk0;
+        u16 unk2;
+        u16 unk4;
+        struct HashNode *next;
+    } HashNode;
+    HashNode **link = (HashNode **)(arg0 + ((s32)arg1 % 32) * 0xC + 0xC14);
 
-    for (node = *(u16 **)(arg0 + ((s32)arg1 % 32) * 0xC + 0xC14); node != NULL; node = *(u16 **)(node + 4)) {
-        if (node[1] == arg1 && node[2] == arg2) {
-            return node[0];
+    while (*link != NULL) {
+        HashNode *node = *link;
+        if (node->unk2 == arg1 && node->unk4 == arg2) {
+            return node->unk0;
         }
+        link = &node->next;
     }
     return -1;
 }
 
 s32 fn_80367514(void *arg0) {
-    s32 i;
+    typedef struct {
+        void *head;
+        s32 unk4;
+        s32 unk8;
+    } List;
+    typedef struct {
+        u8 pad[0xC18];
+        List lists[32];
+    } Lists;
+    Lists *obj = arg0;
     s32 count = 0;
+    s32 i;
     void *node;
 
     for (i = 0; i < 32; i++) {
-        for (node = M2C_FIELD(arg0, void **, 0xC18 + i * 0xC); node != NULL; node = M2C_FIELD(node, void **, 8)) {
+        for (node = obj->lists[i].head; node != NULL; node = M2C_FIELD(node, void **, 8)) {
             count++;
         }
     }
