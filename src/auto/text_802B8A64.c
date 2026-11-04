@@ -1931,32 +1931,37 @@ s32 fn_803155C0(s32 arg0){
  return temp;
 }
 
-void fn_803155E0(s32 arg0, s32 arg1) {
+void fn_803155E0(u32 arg0, u32 arg1) {
     extern void *__GXData;
-    u8 *coord;
-    u8 *map;
-    u8 *gx;
-    u32 image;
-    u32 mode;
+    struct {
+        u8 pad0[2];
+        u16 bpSentNot;
+        u8 pad4[0x104];
+        u32 suTs0[8];
+        u32 suTs1[8];
+        u8 pad148[0x41C];
+        u32 tImage0[8];
+        u32 tMode0[8];
+    } *gx;
     u32 w;
     u32 h;
+    u32 s_bias;
+    u32 t_bias;
 
     gx = __GXData;
-    map = gx + arg0 * 4;
-    coord = gx + arg1 * 4;
-    image = M2C_FIELD(map, u32 *, 0x564);
-    w = image & 0x3FF;
-    h = (image >> 10) & 0x3FF;
-    M2C_FIELD(coord, u32 *, 0x108) = __rlwimi(M2C_FIELD(coord, u32 *, 0x108), w, 0, 16, 31);
-    M2C_FIELD(coord, u32 *, 0x128) = __rlwimi(M2C_FIELD(coord, u32 *, 0x128), h, 0, 16, 31);
-    mode = M2C_FIELD(map, u32 *, 0x584);
-    M2C_FIELD(coord, u32 *, 0x108) = __rlwimi(M2C_FIELD(coord, u32 *, 0x108), (mode & 3) == 1, 16, 15, 15);
-    M2C_FIELD(coord, u32 *, 0x128) = __rlwimi(M2C_FIELD(coord, u32 *, 0x128), ((mode >> 2) & 3) == 1, 16, 15, 15);
+    w = gx->tImage0[arg0] & 0x3FF;
+    h = (gx->tImage0[arg0] >> 10) & 0x3FF;
+    gx->suTs0[arg1] = __rlwimi(gx->suTs0[arg1], w, 0, 16, 31);
+    gx->suTs1[arg1] = __rlwimi(gx->suTs1[arg1], h, 0, 16, 31);
+    s_bias = (gx->tMode0[arg0] & 3) == 1;
+    t_bias = ((gx->tMode0[arg0] >> 2) & 3) == 1;
+    gx->suTs0[arg1] = __rlwimi(gx->suTs0[arg1], s_bias, 16, 15, 15);
+    gx->suTs1[arg1] = __rlwimi(gx->suTs1[arg1], t_bias, 16, 15, 15);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(coord, u32 *, 0x108);
+    *(volatile u32 *) 0xCC008000 = gx->suTs0[arg1];
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(coord, u32 *, 0x128);
-    M2C_FIELD(gx, u16 *, 2) = 0;
+    *(volatile u32 *) 0xCC008000 = gx->suTs1[arg1];
+    gx->bpSentNot = 0;
 }
 
 M2C_UNK fn_80315EB0(M2C_UNK arg0) {
@@ -2003,25 +2008,25 @@ void fn_80316BA0(s8 *arg0){
 }
 
 M2C_UNK fn_80316FA0(M2C_UNK *arg0, M2C_UNK arg1) {
-    __vec2x32float__ *src = (__vec2x32float__ *)arg0;
-    volatile __vec2x32float__ *wg;
-    __vec2x32float__ a, b, c, d, e, f;
+    register __vec2x32float__ *src = (__vec2x32float__ *)arg0;
+    register volatile __vec2x32float__ *dst;
+    register __vec2x32float__ a, b, c, d, e, f;
 
     *(volatile u8 *)0xCC008000 = 0x10;
     *(volatile u32 *)0xCC008000 = (arg1 * 4) | 0xB0000;
-    wg = (volatile __vec2x32float__ *)0xCC008000;
-    a = src[0];
+    dst = (volatile __vec2x32float__ *)0xCC008000;
+    a = *src;
     b = src[1];
     c = src[2];
     d = src[3];
     e = src[4];
     f = src[5];
-    *wg = a;
-    *wg = b;
-    *wg = c;
-    *wg = d;
-    *wg = e;
-    *wg = f;
+    *dst = a;
+    *dst = b;
+    *dst = c;
+    *dst = d;
+    *dst = e;
+    *dst = f;
 }
 
 M2C_UNK fn_80317050(M2C_UNK arg0) {
@@ -2085,15 +2090,17 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-void fn_80317280(u32 arg0, u32 arg1) {
+void fn_80317280(s32 arg0, s32 arg1) {
     extern void *__GXData;
     u32 reg;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
+    arg1 += 0x156;
+    arg0 += 0x156;
     reg = 0;
-    reg = __rlwimi(reg, arg0 + 0x156, 31, 22, 31);
-    reg = __rlwimi(reg, arg1 + 0x156, 9, 12, 21);
-    reg = __rlwimi(reg, 0x59, 24, 0, 7);
+    reg = (reg & ~0x3FF) | (((u32) arg0 >> 1) & 0x3FF);
+    reg = (reg & ~0xFFC00) | ((arg1 << 9) & 0xFFC00);
+    reg = (reg & ~0xFF000000) | 0x59000000;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
