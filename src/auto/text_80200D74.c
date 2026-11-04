@@ -298,8 +298,8 @@ void fn_80202154(void *arg0) {
     s32 fn_80095D08(void);
     void *child;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+    if (M2C_FIELD(arg0, ObjFlags *, 4).flag8000) {
+        M2C_FIELD(arg0, ObjFlags *, 4).flag8000 = 0;
         if (fn_80095D08() != 0) {
             fn_80095C58(fn_80095D08(), lbl_803C91C8, 0x13);
         }
@@ -555,6 +555,27 @@ void fn_802054BC(s32 arg0) {
     obj = fn_80095D1C(0x114);
     cmd.d = fn_8007100C(obj, arg0);
     cmd.head = lbl_803C91F0.head;
+    fn_80070F78(obj, &cmd);
+}
+
+void fn_8020552C(s16 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80070F78(s32, void *);
+    s32 fn_8007100C(s32, s32);
+    s32 fn_80095D1C(s32);
+    struct Cmd2 {
+        s32 a;
+        s32 b;
+        s32 c;
+        s32 d;
+    } cmd;
+    s32 obj;
+
+    obj = fn_80095D1C(0x114);
+    cmd.d = fn_8007100C(obj, arg1);
+    cmd.a = 0;
+    cmd.c = 0;
+    *(s16 *)&cmd.a = arg0;
+    cmd.b = arg2;
     fn_80070F78(obj, &cmd);
 }
 
