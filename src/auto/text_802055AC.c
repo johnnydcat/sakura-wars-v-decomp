@@ -26,20 +26,23 @@ static Vec3u32 s_vec2 = {1};
 static Vec3u32 s_vec3 = {1};
 extern const Vec3u32 lbl_803C9750;
 
+static inline u32 swap32(u32 v) {
+    return __lwbrx(&v, 0);
+}
+
 #pragma use_lmw_stmw on
 void fn_802055AC(void) {
     u32 spC;
     u32 sp8;
-    u8 *base = lbl_8040A260;
 
     spC = 0x41444B41;
-    *(u32 *)(base + 0xD4) = __lwbrx(&spC, 0);
+    *(u32 *)(lbl_8040A260 + 0xD4) = __lwbrx(&spC, 0);
     sp8 = 0x41444B42;
-    *(u32 *)(base + 0xF0) = __lwbrx(&sp8, 0);
-    *(Vec3u32 *)(base + 0x134 + 0x8) = *(Vec3u32 *)(base + 0x258);
-    *(Vec3u32 *)(base + 0x134 + 0x1C) = *(Vec3u32 *)(base + 0x264);
-    *(Vec3u32 *)(base + 0x134 + 0x30) = *(Vec3u32 *)(base + 0x270);
-    *(Vec3u32 *)(base + 0x134 + 0x44) = *(Vec3u32 *)(base + 0x27C);
-    *(Vec3u32 *)(base + 0x134 + 0x58) = lbl_803C9750;
+    *(u32 *)(lbl_8040A260 + 0xF0) = __lwbrx(&sp8, 0);
+    s_table.entries[0].v = s_vec0;
+    s_table.entries[1].v = s_vec1;
+    s_table.entries[2].v = s_vec2;
+    s_table.entries[3].v = s_vec3;
+    s_table.entries[4].v = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
