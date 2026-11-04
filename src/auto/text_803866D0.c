@@ -1660,13 +1660,17 @@ void fn_8039544C(void *arg0, f32 *arg1, u32 arg2) {
     f32 v[3];
     u32 i;
     u32 color;
+    f32 x, y, z;
 
     fn_803139F0(0x98, 0, (u16)arg2);
     for (i = 0; i < arg2; i++) {
         fn_80395050(v, arg1);
-        *(volatile f32 *)0xCC008000 = v[0];
-        *(volatile f32 *)0xCC008000 = v[1];
-        *(volatile f32 *)0xCC008000 = v[2];
+        z = v[2];
+        y = v[1];
+        x = v[0];
+        *(volatile f32 *)0xCC008000 = x;
+        *(volatile f32 *)0xCC008000 = y;
+        *(volatile f32 *)0xCC008000 = z;
         color = *(u32 *)(arg1 + 3);
         arg1 += 4;
         *(volatile u8 *)0xCC008000 = color;
@@ -4950,17 +4954,13 @@ s32 fn_803A3CF4(u64 *arg0, void *arg1) {
         u64 q;
         u32 w[2];
     } v;
-    s32 a;
-    s32 b;
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
     v.q = SwapU64(*arg0);
-    a = lbl_803DB968[v.w[1] & 3];
-    b = lbl_803DB968[(u32)(v.q >> 2) & 3];
-    M2C_FIELD(arg1, s32 *, 0x80) = a;
-    M2C_FIELD(arg1, s32 *, 0x84) = b;
+    M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[v.q & 3];
+    M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[((u32)(v.w[0] << 30) | (v.w[1] >> 2)) & 3];
     return 1;
 }
 
@@ -6418,6 +6418,34 @@ s32 fn_803AD4A0(s32 *arg0) {
     while (fn_803ADEE8(arg0, entry, next) != 0 && entry[0] != 0xC0) {
         next = entry[5];
         n++;
+    }
+    return n;
+}
+
+s32 fn_803AD524(s32 *arg0, u8 *arg1) {
+    s32 fn_803ADD20(s32 *, s32 *, s32);
+    s32 fn_803ADEE8(s32 *, s32 *, s32);
+    void *fn_803ADFC8(void *, u32);
+    s32 fn_8021C530(u8 *, s32);
+    s32 info[4];
+    s32 entry[6];
+    s32 n;
+    s32 next;
+
+    if (fn_803ADD20(arg0, info, *arg0) == 0) {
+        return 0;
+    }
+    next = info[2];
+    n = 0;
+    while (fn_803ADEE8(arg0, entry, next) != 0 && entry[0] != 0xC0) {
+        if (entry[0] == 0) {
+            s32 match = fn_8021C530(arg1, (s32) fn_803ADFC8(arg0, entry[1])) == 0;
+
+            if (match) {
+                n++;
+            }
+        }
+        next = entry[5];
     }
     return n;
 }
