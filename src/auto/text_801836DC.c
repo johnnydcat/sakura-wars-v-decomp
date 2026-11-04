@@ -252,6 +252,8 @@ struct TrackObj {
 
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 
+extern "C" M2C_UNK fn_800121F0(s32);
+
 struct Vt10Obj {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
