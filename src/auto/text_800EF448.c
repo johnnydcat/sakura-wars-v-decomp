@@ -14267,14 +14267,12 @@ void *fn_8014796C(void *arg0) {
     void *fn_8001BB14(s32);
     void *fn_8001A024(void *, f32);
     extern u8 lbl_80401408[56];
-    extern f32 lbl_80572EE8;
     extern f32 lbl_80572EEC;
     void *p;
 
     fn_800177E8(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80401408;
     M2C_FIELD(arg0, s32 *, 0) = 0x43414153;
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572EE8;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(arg0, f32 *, 0x40) = lbl_80572EEC;
     M2C_FIELD(arg0, s32 *, 0x44) = 1;
