@@ -166,13 +166,9 @@ M2C_UNK fn_80079A30(void *arg0, s32 arg1) {
     void *var_r3;
 
     for (var_r3 = M2C_FIELD(arg0, void **, 0xC4); var_r3 != NULL; var_r3 = M2C_FIELD(var_r3, void **, 0xB0)) {
-        if (arg1 == -1) {
+        if (arg1 == -1 || arg1 == M2C_FIELD(var_r3, s32 *, 0xA0)) {
             return (M2C_UNK)var_r3;
         }
-        if (arg1 != M2C_FIELD(var_r3, s32 *, 0xA0)) {
-            continue;
-        }
-        return (M2C_UNK)var_r3;
     }
     return 0;
 }
