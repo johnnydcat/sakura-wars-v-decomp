@@ -2751,19 +2751,20 @@ void fn_800BE000(void *arg0) {
 }
 
 extern u8 lbl_803B9758[];
-void fn_800BF260(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_800BF260(VTask *arg0) {
     switch (M2C_FIELD(arg0, s32 *, 0x64)) {
+    case 1:
+        arg0->v12();
+        break;
     case 3:
     case 4:
         M2C_FIELD(arg0, s32 *, 0x64) = 4;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(void *), 0x3C)(arg0);
-        break;
-    case 1:
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(void *), 0x38)(arg0);
+        arg0->v13();
         break;
     }
 }
-
+#pragma cplusplus reset
 void fn_800BF2A4(void) {
     M2C_UNK fn_800BF56C();
     fn_800BF56C();
@@ -3822,7 +3823,12 @@ extern "C" void fn_800D3BC8(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_800D3D50(s32 arg0, u32 arg1, s32 arg2) {
-    M2C_FIELD((s32 *) (arg0 + M2C_FIELD(arg0, s32 *, 0x58) * 0x20) + arg1, VMotion **, 0x90)->v06(-1);
+    struct Table {
+        u8 pad[0x90];
+        VMotion *tbl[8][8];
+    };
+
+    ((Table *) arg0)->tbl[M2C_FIELD(arg0, s32 *, 0x58)][arg1]->v06(-1);
 }
 
 #pragma cplusplus on
