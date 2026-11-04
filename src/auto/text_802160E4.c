@@ -9603,6 +9603,32 @@ s32 fn_80274308(void) {
     return 1;
 }
 
+void fn_802747E8(u8 *arg0) {
+    M2C_UNK fn_8026D80C();
+    M2C_UNK fn_8026D884();
+    s32 sp18[10];
+    s32 sp8[4];
+    s32 *temp_r31;
+    s32 temp_r30;
+
+    temp_r31 = *(s32 **) (arg0 + 0x2024);
+    temp_r30 = temp_r31[0];
+    fn_8026D80C(temp_r30, sp8);
+    if (sp8[3] >= 1) {
+        *(s32 *) (arg0 + 0x934) = sp8[3];
+    }
+    fn_8026D884(temp_r30, sp18, 1);
+    if (sp18[4] != -1) {
+        *(s32 *) (arg0 + 0x938) = sp18[4];
+    }
+    if (*(s32 *) (arg0 + 0x940) == -1) {
+        *(s32 *) (arg0 + 0x940) = temp_r31[2];
+    }
+    if (*(s32 *) (arg0 + 0x944) == -1) {
+        *(s32 *) (arg0 + 0x944) = temp_r31[1];
+    }
+}
+
 s32 fn_80274A44(u8 *arg0) {
     M2C_UNK fn_8026DFA8();
     M2C_UNK fn_80272BE8();
