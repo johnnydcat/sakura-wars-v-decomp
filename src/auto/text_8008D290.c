@@ -136,11 +136,9 @@ s32 fn_8008D4A8(void *arg0, void *arg1) {
         fn_800179FC(arg0, lbl_803EA2A8);
         return 0;
     }
-    fn_8037EDD0((void *) buf, arg1, size);
+        fn_8037EDD0((void *) buf, arg1, size);
     return 1;
 }
-
-#pragma cplusplus reset
 
 #pragma dont_inline off
 
