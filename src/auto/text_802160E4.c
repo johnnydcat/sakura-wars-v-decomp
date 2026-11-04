@@ -8644,6 +8644,31 @@ void fn_8027A614(void *arg0) {
     }
 }
 
+s32 fn_8027A650(void *arg0) {
+    s32 lock[4];
+    s32 count;
+    s32 *entry;
+    s32 i;
+    s32 result;
+
+    fn_80272DCC(lock);
+    count = M2C_FIELD(arg0, s32 *, 0x27EC);
+    entry = (s32 *) ((u8 *) arg0 + 0x27F8);
+    result = 0;
+    for (i = 0; i < count; i++) {
+        if ((entry[0] == 2 || entry[0] == 4) && entry[0x19] == -1) {
+            result++;
+        }
+        entry += 0x44;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x27F0) == 1 && result == 0) {
+        result = -1;
+    }
+    fn_80272DD0(lock);
+    return result;
+}
+#pragma pop
+
 void fn_8027A780(s32 *arg0) {
     if (arg0 != NULL) {
         *arg0 = 0;
