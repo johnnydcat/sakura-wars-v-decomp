@@ -249,6 +249,29 @@ void fn_801849BC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x48) = 1;
 }
 
+s32 fn_80184A00(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8000D760(s32);
+    void *temp_r3;
+    void *e;
+
+    for (e = M2C_FIELD(arg0, void **, 0x60); e != NULL; e = M2C_FIELD(e, void **, 0)) {
+        if (M2C_FIELD(e, s32 *, 4) == arg1 && M2C_FIELD(e, s32 *, 8) == arg2) {
+            M2C_FIELD(e, s32 *, 0xC) = arg3;
+            return 1;
+        }
+    }
+    temp_r3 = fn_8000D760(0x10);
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    M2C_FIELD(temp_r3, void **, 0) = M2C_FIELD(arg0, void **, 0x60);
+    M2C_FIELD(arg0, void **, 0x60) = temp_r3;
+    M2C_FIELD(temp_r3, s32 *, 4) = arg1;
+    M2C_FIELD(temp_r3, s32 *, 8) = arg2;
+    M2C_FIELD(temp_r3, s32 *, 0xC) = arg3;
+    return 1;
+}
+
 void fn_80184C18(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801848C8();
     extern s32 lbl_8056FF38;
@@ -1294,6 +1317,16 @@ void fn_80198910(void *arg0) {
     lbl_8056FF58 = 0;
     fn_801BE2D0(arg0);
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801B3FF8(void *, s32, s32);
+extern "C" M2C_UNK fn_801B43D8(void *, s32);
+extern "C" void fn_80198954(void *arg0) {
+    fn_801B3FF8(M2C_FIELD(arg0, void **, 0x4C), 0x2710, -1);
+    fn_801B43D8(M2C_FIELD(arg0, void **, 0x4C), 0x64);
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x42);
+}
+#pragma cplusplus reset
 
 #pragma dont_inline on
 M2C_UNK fn_80198E04(void *arg0, s32 arg1) {
@@ -2814,6 +2847,21 @@ void fn_801AEE68(s32 arg0) {
     M2C_UNK fn_801AF46C();
     fn_801AF46C();
     fn_801AB3E8(arg0);
+}
+
+M2C_UNK fn_801AF46C() {
+    extern void *lbl_8056FF88;
+    void *a;
+    void *b;
+
+    a = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+    if (a != NULL) {
+        b = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+        b = M2C_FIELD(b, void **, 0x90);
+        if (b != NULL && M2C_FIELD(b, s32 *, 0x4C) != 4 && M2C_FIELD(b, s32 *, 0x4C) != 5) {
+            M2C_FIELD(b, s32 *, 0x4C) = 3;
+        }
+    }
 }
 
 #pragma dont_inline on
