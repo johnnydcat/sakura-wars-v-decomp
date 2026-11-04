@@ -382,6 +382,24 @@ extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
 extern "C" void fn_8032ADC0(s32 arg0, Handler *arg1) {
     arg1->v2(arg0);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8032ADE0(VObj80326 *arg0, s32 arg1, s32 arg2) {
+    void *node;
+    void *end;
+
+    arg0->s18(arg1, arg2);
+    if (arg2 != 0) {
+        end = (u8 *) arg0 + 0x14;
+        node = *(void **) end;
+        while (node != end) {
+            ((VObj80326 *) ((u8 *) node - 4))->s16(arg1, arg2);
+            node = M2C_FIELD(node, void **, 0);
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
