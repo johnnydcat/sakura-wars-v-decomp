@@ -1706,6 +1706,15 @@ void TRKUARTInterruptHandler(void) {
 
 }
 
+#pragma push
+#pragma auto_inline off
+s32 TRKInitializeIntDrivenUART(s32 arg0, s32 arg1, s32 *arg2) {
+    ((s32 (*)(s32 *, void *)) gDBCommTable.unk0)(arg2, TRKEXICallBack);
+    ((s32 (*)(void)) gDBCommTable.unk18[0])();
+    return 0;
+}
+#pragma pop
+
 void fn_802257E8(void) {
     if (TRK_Use_BBA == 0) {
         if (gDBCommTable.unk4 != NULL) {
