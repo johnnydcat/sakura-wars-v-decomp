@@ -4902,8 +4902,8 @@ void fn_8001A32C(void *arg0, u32 arg1, s32 arg2) {
     M2C_UNK fn_8001BB14(s32);
     s32 fn_8001BB20(s32, void *, s32, s32);
     s32 fn_8001B9FC(void);
-    void (*cb)(s32, s32, s32, f32);
     void *obj;
+    void (*cb)(s32, s32, s32, f32);
     s32 ptr;
 
     fn_8001ED50(M2C_FIELD(arg0, void **, 0x70), arg1);
@@ -4918,8 +4918,9 @@ void fn_8001A32C(void *arg0, u32 arg1, s32 arg2) {
     cb = M2C_FIELD(arg0, void (**)(s32, s32, s32, f32), 0x84);
     obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), void **, 0x10);
     if (cb != NULL && (M2C_FIELD(obj, s32 *, 0) & 0x20)) {
-        s32 a = 1;
-        cb(a, M2C_FIELD(obj, s32 *, 0x28), M2C_FIELD((char *) obj + 0x28, s32 *, 4), M2C_FIELD(arg0, f32 *, 0xC4));
+        s32 w = M2C_FIELD(obj, s32 *, 0x28);
+        s32 h = M2C_FIELD(obj, s32 *, 0x2C);
+        cb(1, w, h, M2C_FIELD(arg0, f32 *, 0xC4));
     }
 }
 
@@ -5237,8 +5238,6 @@ void fn_8001CD14(void *arg0, void *arg1, void *arg2, u32 arg3) {
         }
     }
 }
-
-#pragma cplusplus reset
 
 void fn_8001CDC8(void *arg0, void *arg1, void *arg2, u32 arg3) {
     for (; arg1 != NULL; arg1 = M2C_FIELD(arg1, void **, 0x9C)) {
