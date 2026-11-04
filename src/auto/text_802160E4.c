@@ -1115,7 +1115,7 @@ f64 fn_80223FFC(f64 x, f64 y) {
 }
 
 f64 fn_80224500(f64 x) {
-    extern f64 lbl_80574F60;
+    extern const f64 lbl_80574F60;
     f64 fn_80223A30(f64, f64, s32);
     s32 fn_80221E24(f64, f64 *);
     f64 y[2];
