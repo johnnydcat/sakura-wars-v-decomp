@@ -222,6 +222,17 @@ void fn_80201234(s32 arg0) {
     }
 }
 
+void fn_80201CF4(s32 arg0) {
+    void *fn_8000D760(s32);
+    M2C_UNK fn_800708C8(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8000D760(0x130);
+    if (temp_r3 != 0) {
+        fn_800708C8(temp_r3, arg0);
+    }
+}
+
 void fn_802021D8(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80201274(void *, s32);
