@@ -2156,28 +2156,17 @@ void fn_803700CC(void *arg0, void *arg1, s32 arg2, f32 farg0) {
     s32 fn_8036FDE4(void *);
     M2C_UNK fn_803968D4(void *, void *, void *, void *, s32, f32, f32);
     M2C_UNK fn_80396A94(void *, void *, void *, s32, f32);
-    typedef struct {
-        u8 pad[0x3C];
-        u8 unk3C[0x20];
-        u8 unk5C[0x10];
-        f32 unk6C;
-        void *unk70;
-        s32 unk74;
-        void *unk78;
-    } S;
-    S *obj = arg0;
 
-    if (obj->unk78 != NULL && obj->unk74 != 0) {
-        obj->unk74 = 0;
-        fn_8036FDE4(obj);
+    if (((LazyMesh *) arg0)->unk78 != NULL && ((LazyMesh *) arg0)->unk74 != 0) {
+        ((LazyMesh *) arg0)->unk74 = 0;
+        fn_8036FDE4(arg0);
     }
-    if (obj->unk78 == NULL) {
-        fn_803968D4(arg1, obj->unk3C, obj->unk70, obj->unk5C, arg2, obj->unk6C, farg0);
+    if (((LazyMesh *) arg0)->unk78 == NULL) {
+        fn_803968D4(arg1, ((LazyMesh *) arg0)->unk3C, ((LazyMesh *) arg0)->unk70, ((LazyMesh *) arg0)->unk5C, arg2, ((LazyMesh *) arg0)->unk6C, farg0);
     } else {
-        fn_80396A94(arg1, obj->unk3C, obj->unk78, arg2, farg0);
+        fn_80396A94(arg1, ((LazyMesh *) arg0)->unk3C, ((LazyMesh *) arg0)->unk78, arg2, farg0);
     }
 }
-#pragma pop
 PoolNode *fn_80370348(u32 arg0) {
     extern PoolNode *lbl_80570A08;
     extern PoolNode *lbl_80570A0C;
