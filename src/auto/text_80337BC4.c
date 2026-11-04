@@ -4294,10 +4294,14 @@ s32 fn_803546C0(void *thread, s32 priority) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void *fn_803535C0(void *, s32);
+    extern volatile s32 RunQueueHint_8057077C;
+    void *SelectThread(s32);
     M2C_UNK enabled;
     s32 effective;
+    void *mutex;
+    void *owner;
 
-    if (priority < 0 || priority > 0x1F) {
+    if (!(0 <= priority && priority <= 0x1F)) {
         return 0;
     }
     enabled = OSDisableInterrupts();
@@ -4307,13 +4311,21 @@ s32 fn_803546C0(void *thread, s32 priority) {
             if (M2C_FIELD(thread, s32 *, 0x2CC) > 0) {
                 break;
             }
-            effective = fn_80353580(thread);
+            effective = M2C_FIELD(thread, s32 *, 0x2D4);
+            for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex != NULL; mutex = M2C_FIELD(mutex, void **, 0x10)) {
+                owner = M2C_FIELD(mutex, void **, 0);
+                if (owner != NULL && M2C_FIELD(owner, s32 *, 0x2D0) < effective) {
+                    effective = M2C_FIELD(owner, s32 *, 0x2D0);
+                }
+            }
             if (M2C_FIELD(thread, s32 *, 0x2D0) == effective) {
                 break;
             }
             thread = fn_803535C0(thread, effective);
         } while (thread != NULL);
-        __OSReschedule();
+        if (RunQueueHint_8057077C != 0) {
+            SelectThread(0);
+        }
     }
     OSRestoreInterrupts(enabled);
     return 1;
