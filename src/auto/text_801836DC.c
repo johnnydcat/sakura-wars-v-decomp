@@ -4739,13 +4739,15 @@ void fn_801B6ADC(void *arg0, s32 arg1, f32 farg0) {
     extern f32 lbl_805736C0;
     extern f32 lbl_805736E4;
     u8 *p;
+    f32 zero;
 
     p = (u8 *) arg0 + (arg1 * 0x18);
     if (M2C_FIELD(p, f32 *, 0x54) != farg0) {
         M2C_FIELD(p, f32 *, 0x50) = M2C_FIELD(p, f32 *, 0x4C);
+        zero = lbl_805736C0;
         M2C_FIELD(p, f32 *, 0x54) = farg0;
-        M2C_FIELD(p, f32 *, 0x58) = lbl_805736C0;
-        if (lbl_805736C0 == M2C_FIELD(p, f32 *, 0x5C)) {
+        M2C_FIELD(p, f32 *, 0x58) = zero;
+        if (zero == M2C_FIELD(p, f32 *, 0x5C)) {
             M2C_FIELD(p, f32 *, 0x5C) = lbl_805736E4;
         }
     }
