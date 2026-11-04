@@ -20,6 +20,7 @@ struct VChild {
 
 extern "C" void fn_801E9400(void *arg0, s32 arg1, s32 arg2);
 extern "C" void fn_801EBB88(void *arg0);
+extern "C" M2C_UNK fn_8000D810(void *);
 #pragma cplusplus off
 
 void *fn_801E0550(void *arg0, s32 arg1) {
@@ -665,6 +666,7 @@ s32 fn_801E9438(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0x488) & (1 << arg1);
 }
 
+#pragma auto_inline off
 s32 fn_801E944C(void *arg0) {
     M2C_UNK fn_80095D1C(M2C_UNK);
     s32 fn_801E8D98(void *);
@@ -672,7 +674,6 @@ s32 fn_801E944C(void *arg0) {
     void *mgr;
     void *p;
     s32 state;
-    s32 val;
     s32 result;
 
     mgr = (void *) fn_80095D1C(0x1003);
@@ -683,22 +684,13 @@ s32 fn_801E944C(void *arg0) {
         result = 0;
     }
     if (M2C_FIELD(mgr, s32 *, 0x5C) == 2 || fn_801E8D98(arg0) != 0 || fn_801E9438(arg0, 3) != 0
-        || M2C_FIELD(arg0, s32 *, 0x47C) != 0) {
+        || M2C_FIELD(arg0, s32 *, 0x47C) != 0
+        || ((p = M2C_FIELD(arg0, void **, 0x4F8)) != NULL ? M2C_FIELD(p, s32 *, 4) : 0) != 0) {
         result = 0;
-    } else {
-        p = M2C_FIELD(arg0, void **, 0x4F8);
-        if (p != NULL) {
-            val = M2C_FIELD(p, s32 *, 4);
-        } else {
-            val = 0;
-        }
-        if (val != 0) {
-            result = 0;
-        }
     }
     return result;
 }
-
+#pragma auto_inline reset
 void fn_801E9698(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x520) = arg1;
 }
