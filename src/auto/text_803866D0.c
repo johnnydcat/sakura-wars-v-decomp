@@ -2793,6 +2793,8 @@ s32 fn_803A3000(s32 arg0, s32 arg1) {
     return var_r6;
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_803A3028(s32 arg0) {
     s32 var_r0;
 
@@ -2802,6 +2804,7 @@ s32 fn_803A3028(s32 arg0) {
     }
     return var_r0;
 }
+#pragma pop
 
 s32 fn_803A3048(void *arg0, u32 arg1) {
     s32 var_r31;
