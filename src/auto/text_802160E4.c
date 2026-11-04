@@ -60,6 +60,15 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
     return 1;
 }
 
+void fn_80218698(void *dst, const void *src, u32 n) {
+}
+
+void fn_80218754(void *dst, const void *src, u32 n) {
+}
+
+void fn_802187FC(void *dst, const void *src, u32 n) {
+}
+
 void fn_802188BC(void *dst, const void *src, u32 n) {
     u32 i;
     u32 count;
