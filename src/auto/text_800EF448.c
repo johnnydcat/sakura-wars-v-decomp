@@ -9398,9 +9398,9 @@ void fn_80124F68(s32 arg0) {
     fn_80124DF8(arg0 - 0x34);
 }
 
-void fn_80124F70(s32 arg0) {
-    M2C_UNK fn_8012305C(s32);
-    fn_8012305C(arg0 - 0x34);
+void fn_80124F70(s32 arg0, s32 arg1) {
+    void fn_8012305C(void *, s32);
+    fn_8012305C((char *) arg0 - 0x34, arg1);
 }
 
 void fn_80124F78(s32 arg0) {
