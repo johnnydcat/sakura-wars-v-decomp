@@ -8,6 +8,10 @@ struct VTask {
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
 };
+struct VRelease {
+    u8 pad[4];
+    virtual void release(s32 arg);
+};
 struct VChild {
     u8 pad[0x10];
     virtual void v00();
@@ -517,6 +521,33 @@ void *fn_800A5B0C(void *arg0) {
 
     mgr = fn_800A6B60();
     return fn_800A414C((void *) mgr, M2C_FIELD(arg0, s32 *, 0x14));
+}
+
+M2C_UNK fn_800A60B4(void *arg0) {
+    M2C_UNK fn_800A5274();
+    M2C_UNK fn_8009AE54();
+    s32 flags;
+    void *temp;
+
+    flags = M2C_FIELD(arg0, s32 *, 4);
+    if (flags & 0x1000) {
+        M2C_FIELD(arg0, s32 *, 0x34) += 1;
+        if (!(flags & 0x20000000) || (flags & 0x08000000)) {
+            return;
+        }
+        temp = M2C_FIELD(arg0, void **, 0x18);
+        if (temp != NULL && !(M2C_FIELD(temp, s32 *, 4) & 0x08000000)) {
+            fn_800A5274(temp, 0);
+        }
+        temp = M2C_FIELD(arg0, void **, 0x18);
+        if (temp == NULL || (M2C_FIELD(temp, s32 *, 4) & 0x08000000)) {
+            temp = M2C_FIELD(arg0, void **, 0x18);
+            M2C_FIELD(arg0, s32 *, 4) |= 0x08000000;
+            if (temp != NULL) {
+                fn_8009AE54((u8 *) arg0 + 0x20, (u8 *) temp + 0x63C);
+            }
+        }
+    }
 }
 
 void *fn_800A6164(void *arg0) {
