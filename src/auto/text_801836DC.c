@@ -4755,6 +4755,20 @@ extern "C" void *fn_801A3328(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_801A3434(u8 *arg0) {
+    ActorVt *child;
+
+    child = M2C_FIELD(arg0, ActorVt **, 0x24);
+    if (child != NULL) {
+        child->v03();
+        M2C_FIELD(arg0, void **, 0x24) = NULL;
+    }
+    M2C_FIELD(arg0, u8 *, 0) = (M2C_FIELD(arg0, u8 *, 0) & 0xFE) | 2;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
