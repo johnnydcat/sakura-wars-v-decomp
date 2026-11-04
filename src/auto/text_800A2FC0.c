@@ -1990,6 +1990,21 @@ void fn_800B3EF0(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+void fn_800B3FA8(void *arg0) {
+    extern u8 lbl_803EC3F8[];
+
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC3F8;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4C444D47;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+}
+
 void *fn_800B3FE8(void *arg0, s32 arg1) {
     M2C_UNK fn_800B4350(void *);
     M2C_UNK fn_8000D810(void *);
