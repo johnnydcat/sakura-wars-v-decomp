@@ -421,6 +421,20 @@ u32 wcstombs(u8 *dst, u16 *src, u32 n) {
     }
     return count;
 }
+
+void *memchr(const void *ptr, s32 ch, u32 count) {
+    const u8 *p;
+    u32 val = (u8)ch;
+    u32 n;
+
+    for (p = (const u8 *)ptr - 1, n = count + 1; --n;) {
+        if (*++p == val) {
+            return (void *)p;
+        }
+    }
+    return NULL;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
