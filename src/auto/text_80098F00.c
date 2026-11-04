@@ -139,6 +139,28 @@ void fn_8009906C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
+#pragma dont_inline on
+s32 fn_80099074(s32 *arg0, s32 arg1) {
+    s32 fn_800A6B60(void);
+    u8 *fn_800A414C(s32, s32);
+    extern const char lbl_803B8960[];
+    u8 *p;
+    u8 *base;
+    s32 count;
+
+    p = fn_800A414C(fn_800A6B60(), *arg0);
+    if (p == NULL) {
+        return (s32) lbl_803B8960;
+    }
+    base = p + M2C_FIELD(p, s32 *, 8);
+    count = M2C_FIELD(p, s32 *, 0xC);
+    if (arg1 < 0 || arg1 >= count) {
+        return 0;
+    }
+    return (s32) (base + ((s32 *) base)[arg1]);
+}
+#pragma dont_inline reset
+
 #pragma use_lmw_stmw on
 s32 fn_800990F8(s32 *arg0, s32 arg1) {
     s32 fn_800A6B60(void);
