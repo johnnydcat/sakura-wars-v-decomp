@@ -15670,7 +15670,7 @@ void fn_8028B868(void) {
 
 M2C_UNK fn_8028B884(void *arg0) {
     void fn_8028FE80(void);
-    void fn_8028B2B4(void *);
+    s32 fn_8028B2B4(void *);
 
     fn_8028FE80();
     fn_8028B2B4(arg0);
