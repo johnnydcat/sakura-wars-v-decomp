@@ -9742,6 +9742,17 @@ s32 fn_8027FECC(void *arg0, void *arg1) {
     return sp8;
 }
 
+s32 fn_8027FF24(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8027FF64(void *, s32, s32, s32 *, s32);
+    s32 sp8;
+
+    if (M2C_FIELD(arg0, s32 *, 0xA54) != 0) {
+        return 1;
+    }
+    fn_8027FF64(arg0, arg1, arg2, &sp8, M2C_FIELD(arg0, s32 *, 0xACC));
+    return sp8;
+}
+
 void fn_802802EC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1048) = arg1;
     M2C_FIELD(arg0, s32 *, 0x104C) = arg2;
