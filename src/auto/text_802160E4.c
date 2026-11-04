@@ -9318,17 +9318,17 @@ loop_1:
 }
 
 s32 fn_80280BE8(s32 arg0, s32 arg1) {
-    register s32 var_r3;
+    s32 temp;
     s32 var_r30;
     void *var_r29;
-    u8 *temp;
+    register s32 var_r3;
 
     var_r30 = 0;
     var_r29 = (void *)(arg0 + 0x1FD8);
     var_r3 = 0;
 loop_1:
-    temp = M2C_FIELD(var_r29, u8 **, 0xC);
-    if (temp == NULL || (var_r3 = (*(s32 (**)(s32, s32, s32, s32))(temp + arg1 * 4))(arg0, 0, 0, 0)) == 0) {
+    temp = M2C_FIELD(var_r29, s32 *, 0xC);
+    if (temp == 0 || (var_r3 = ((s32 (**)(s32, s32, s32, s32))temp)[arg1](arg0, 0, 0, 0)) == 0) {
         var_r30 += 1;
         var_r29 = (u8 *)var_r29 + 0x44;
         if (var_r30 < 9) {
