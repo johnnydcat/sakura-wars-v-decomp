@@ -24,7 +24,8 @@ struct DelObj : ObjBase {
 };
 #pragma cplusplus reset
 
-void fn_801D1CF8();
+struct VOwner;
+void fn_801D1CF8(struct VOwner *);
 
 typedef struct VTable {
     u8 pad[0x8];
