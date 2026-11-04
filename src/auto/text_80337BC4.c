@@ -1,5 +1,6 @@
 /* Functions from 0x80337BC4 to 0x80365A94, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
@@ -787,6 +788,7 @@ void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
     fn_80346210(arg0, arg1, temp_f31, (f32) fn_80224028(farg0));
 }
 
+#pragma fp_contract off
 void fn_80346480(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 transS, f32 transT) {
     extern const f32 lbl_80575520;
     extern const f32 lbl_80575524;
@@ -810,7 +812,7 @@ void fn_80346480(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT
     m[2][2] = lbl_80575524;
     m[2][3] = lbl_80575520;
 }
-
+#pragma fp_contract reset
 s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80310390(s32, s32, s32);
     s32 nandConvertErrorCode();
@@ -1153,6 +1155,14 @@ void OSClearContext(void *arg0) {
     if ((u32) arg0 == *(u32 *) 0x800000D8) {
         *(u32 *) 0x800000D8 = 0;
     }
+}
+
+void OSReport(const char *fmt, ...) {
+    M2C_UNK vprintf();
+    va_list ap;
+
+    __builtin_va_info(&ap);
+    vprintf(fmt, ap);
 }
 
 void fn_8034CB60(void) {
