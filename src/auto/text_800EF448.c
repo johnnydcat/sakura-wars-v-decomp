@@ -86,9 +86,9 @@ static inline void *GetField88(void) {
 static inline void ClearField248Bits(s32 mask) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
+    s32 flag;
     void *p = lbl_8056FF68;
     s32 cur = M2C_FIELD(p, s32 *, 0x248);
-    s32 flag;
     s32 neg;
     s32 sum;
 
