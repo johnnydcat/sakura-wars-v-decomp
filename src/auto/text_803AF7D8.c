@@ -32,6 +32,18 @@ struct VStream : VStreamBase {
 extern "C" {
 M2C_UNK fn_80379EB8(const char *, ...);
 extern const char lbl_803DC210[];
+
+typedef struct {
+    u32 unk0;
+    u32 unk4_0 : 1;
+    u32 unk4_1 : 1;
+    u32 unk4_2 : 1;
+    u32 unk4_3 : 1;
+    u32 unk4_4 : 1;
+    u32 unk4_5 : 12;
+    u32 unk4_17 : 1;
+    u32 unk4_18 : 14;
+} FlagObj;
 void fn_803B1DF0(VStream *, void *);
 void fn_803B1E60(VStream *, void *);
 }
@@ -574,29 +586,30 @@ ItemList *fn_803B10D4(ItemList *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_803B1190(void *arg0) {
-    typedef M2C_UNK (*VFn)(void *, s32);
-    void *p;
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" void fn_803B1190(void *arg0) {
+    VItem **list;
+    VItem *p;
     u32 i;
-    u8 *q;
-    s32 one;
     u32 flags;
+    s32 one;
 
     flags = M2C_FIELD(arg0, u32 *, 4);
     if (!(flags & 0x40000000) && (flags & 0x20000000)) {
-        q = arg0;
+        list = (VItem **)((u8 *)arg0 + 0x18);
         one = 1;
-        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++, q += 4) {
-            if (M2C_FIELD(q, void **, 0x18) != NULL) {
-                if (fn_803B00B8(M2C_FIELD(q, void **, 0x18)) != 0) {
-                    p = M2C_FIELD(q, void **, 0x18);
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
+            if (list[i] != NULL) {
+                if (fn_803B00B8(list[i]) != 0) {
+                    p = list[i];
                     if (p != NULL) {
-                        (*M2C_FIELD(M2C_FIELD(p, void **, 0x10), VFn *, 8))(p, 1);
+                        p->release(1);
                     }
                 } else {
-                    p = M2C_FIELD(q, void **, 0x18);
+                    p = list[i];
                     if (!(M2C_FIELD(p, u32 *, 4) & 0x40000000)) {
-                        (*M2C_FIELD(M2C_FIELD(p, void **, 0x10), void (**)(void *), 0x14))(p);
+                        p->stop();
                     } else {
                         M2C_FIELD(p, s32 *, 0x1C) = one;
                     }
@@ -605,7 +618,8 @@ void fn_803B1190(void *arg0) {
         }
     }
 }
-
+#pragma dont_inline reset
+#pragma cplusplus off
 void fn_803B137C(void *arg0, s32 arg1) {
     s32 flags;
     u32 i;
