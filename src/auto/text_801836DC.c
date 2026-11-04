@@ -2076,7 +2076,19 @@ s32 fn_801A11C0(s32 arg0, s32 arg1) {
     return temp_r3;
 }
 
+void fn_801A1230(s32 arg0, u32 arg1) {
+    extern const f32 lbl_80573548;
+    s32 temp_r3;
 
+    if (arg1 <= 7) {
+        temp_r3 = arg0 + (arg1 * 0x18);
+        M2C_FIELD(temp_r3, s32 *, 0x54) = 0;
+        M2C_FIELD(temp_r3, s32 *, 0x5C) = -1;
+        M2C_FIELD(temp_r3, f32 *, 0x60) = lbl_80573548;
+        M2C_FIELD(temp_r3, s32 *, 0x64) = 0;
+        M2C_FIELD(temp_r3, s32 *, 0x68) = 0;
+    }
+}
 
 s32 fn_801A16F8(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_801A0B1C(s32, s32);
