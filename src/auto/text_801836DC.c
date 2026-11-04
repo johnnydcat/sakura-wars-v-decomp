@@ -2,6 +2,11 @@
 #pragma function_align 4
 #include "common.h"
 
+void fn_800B4568(void *, u32);
+void fn_800B469C(void *, u32);
+void fn_801A67E0(void *);
+void fn_801B417C(void *, s32);
+
 typedef struct EmbeddedAt14 {
     u8 pad[0x14];
     struct {
@@ -6846,6 +6851,56 @@ s32 fn_801A6F24(void) {
         }
     }
     return 0;
+}
+
+void fn_801A7298(void *arg0) {
+    extern s32 lbl_805709A0;
+    M2C_UNK fn_8001A974(s32);
+    M2C_UNK fn_80362BB0();
+    M2C_UNK fn_80362950(s32);
+    M2C_UNK fn_80362968(s32);
+    M2C_UNK fn_8036298C(s32, void *);
+    M2C_UNK fn_8036B788(s32);
+    u32 i;
+    u32 j;
+    s8 *base;
+    s8 *p;
+    s8 *mtx;
+    void *temp_r31;
+    void *temp_r4;
+    u64 temp_r30;
+
+    i = 0;
+    base = arg0;
+    p = base;
+    do {
+        if (M2C_FIELD(p, s32 *, 0x5C) != 0) {
+            fn_8001A974(M2C_FIELD(p, s32 *, 0x5C));
+        }
+        i++;
+        p += 4;
+    } while (i < 3);
+    temp_r31 = (void *) lbl_805709A0;
+    temp_r4 = M2C_FIELD(temp_r31, void **, 0x120);
+    temp_r30 = M2C_FIELD(temp_r4, u16 *, 0x42);
+    fn_80362BB0(temp_r31, temp_r4);
+    M2C_FIELD(M2C_FIELD(temp_r31, void **, 0x120), u16 *, 0x42) = 0x1770;
+    fn_80362950(lbl_805709A0);
+    mtx = base + 0x74;
+    j = 0;
+    do {
+        if (M2C_FIELD(base, s32 *, 0x68) != 0) {
+            fn_8036298C(lbl_805709A0, mtx);
+            fn_8036B788(M2C_FIELD(base, s32 *, 0x68));
+        }
+        j++;
+        mtx += 0x30;
+        base += 4;
+    } while (j < 3);
+    fn_80362968(lbl_805709A0);
+    temp_r31 = (void *) lbl_805709A0;
+    fn_80362BB0(temp_r31);
+    M2C_FIELD(M2C_FIELD(temp_r31, void **, 0x120), u16 *, 0x42) = temp_r30 & 0xFFFF;
 }
 
 M2C_UNK fn_801A738C(void *arg0) {
