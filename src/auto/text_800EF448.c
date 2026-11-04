@@ -6674,6 +6674,26 @@ void fn_8010DC68(void) {
     }
 }
 
+s32 fn_8010E1D8(void *arg0, s32 arg1) {
+    s32 fn_801B4334(s32, s32);
+    s32 fn_801C8110(void *, s32);
+
+    switch (arg1) {
+    case 10:
+        if (fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 0x1ADB2) != 0) {
+            return 0;
+        }
+        return M2C_FIELD(arg0, s32 *, 0x8C) == 0;
+    case 11:
+        if (fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 0x1ADB2) == 0) {
+            return 0;
+        }
+        return M2C_FIELD(arg0, s32 *, 0x88) == 0;
+    default:
+        return fn_801C8110(arg0, arg1);
+    }
+}
+
 void fn_8010EAA4(void) {
 
 }
