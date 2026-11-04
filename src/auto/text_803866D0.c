@@ -2223,14 +2223,15 @@ void fn_8039BA48(void) {
 
 void fn_8039BB28(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
+    s32 *p = lbl_8056E020;
     s32 mask = 1 << arg0;
 
     if (arg1 != 0) {
-        lbl_8056E020[0xAC / 4] |= mask;
+        p[0xAC / 4] |= mask;
     } else {
-        lbl_8056E020[0xAC / 4] &= ~mask;
+        p[0xAC / 4] &= ~mask;
     }
-    lbl_8056E020[0xB0 / 4] |= mask;
+    p[0xB0 / 4] |= mask;
 }
 
 void fn_8039BB6C(s32 arg0) {
