@@ -1364,6 +1364,24 @@ s32 fn_800A8FE0(void *arg0) {
     }
 }
 
+f32 fn_800A904C(void *arg0) {
+    s32 fn_800A91A0();
+    union {
+        f32 f;
+        s32 i;
+    } u;
+
+    u.i = fn_800A91A0(arg0, M2C_FIELD(arg0, s32 *, 0));
+    switch (M2C_FIELD(arg0, u16 *, 4)) {
+    case 0xEFE8:
+        return u.f;
+    case 0xE6CD:
+        return (f32) u.i;
+    default:
+        return 0.0f;
+    }
+}
+
 s32 *fn_800A90C8(s32 *arg0, s32 *arg1) {
     s32 fn_800A9120();
     s32 fn_800A91A0();
@@ -8845,6 +8863,17 @@ void *fn_800EADE4(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_800EB24C(void *arg0) {
+    M2C_UNK fn_8001B8D0(s32, s32, s32, s8);
+    s32 i;
+
+    i = 0;
+    do {
+        fn_8001B8D0(M2C_FIELD(arg0, s32 *, 0x3C), 2, i + 1, M2C_FIELD((u8 *) arg0 + i, s8 *, 0x4C));
+        i++;
+    } while (i < 0x10);
 }
 
 void *fn_800EBAC4(void *arg0, s32 arg1) {
