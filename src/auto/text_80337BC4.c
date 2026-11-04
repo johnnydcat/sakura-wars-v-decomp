@@ -1572,18 +1572,20 @@ s32 fn_80347320(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode();
 }
 
-s32 fn_803473A0(const s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+s32 fn_803473A0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     s32 fn_80310300(s32, s32, s32, void *, void *);
     M2C_UNK fn_80348A00();
     s32 var_r5;
+    s32 temp;
 
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
     M2C_FIELD(arg4, s32 *, 4) = arg3;
     var_r5 = -1;
+    temp = *arg0;
     switch (arg2) {
     case 0:
         var_r5 = 0;
@@ -1595,7 +1597,7 @@ s32 fn_803473A0(const s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
         var_r5 = 2;
         break;
     }
-    return nandConvertErrorCode(fn_80310300(*arg0, arg1, var_r5, (void *) fn_80348A00, arg4));
+    return nandConvertErrorCode(fn_80310300(temp, arg1, var_r5, (void *) fn_80348A00, arg4));
 }
 
 s32 fn_80347700(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
