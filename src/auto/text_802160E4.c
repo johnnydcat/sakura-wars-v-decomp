@@ -1330,21 +1330,22 @@ void fn_8023A8B8(void *arg0, s32 arg1) {
 }
 
 void fn_8023A8C0(void *arg0) {
-    M2C_UNK fn_8023B1D0(s32, s32, s64);
+    M2C_UNK fn_8023B1D0(s32, s32, s32, s32);
     M2C_UNK fn_8023C1D0(s32, s32);
+    s32 zero = 0;
 
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = zero;
+    M2C_FIELD(arg0, s32 *, 0x1C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x20) = zero;
+    M2C_FIELD(arg0, s32 *, 0x24) = zero;
+    M2C_FIELD(arg0, s32 *, 0x28) = zero;
+    M2C_FIELD(arg0, s32 *, 0x2C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x30) = zero;
     M2C_FIELD(arg0, s32 *, 0x34) = 0x7FFFFFFF;
     M2C_FIELD(arg0, s32 *, 0x3C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    fn_8023B1D0(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 0x10), 0x7FFFFFFF00000000LL);
+    M2C_FIELD(arg0, s32 *, 0x40) = zero;
+    M2C_FIELD(arg0, s32 *, 0x44) = zero;
+    fn_8023B1D0(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 0x10), 0x7FFFFFFF, zero);
     fn_8023C1D0(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4));
     M2C_FIELD(arg0, s8 *, 9) = 1;
 }
@@ -1394,6 +1395,12 @@ void fn_8023ACC8(s32 *arg0) {
 
 M2C_UNK fn_8023ACD0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x34) = arg1;
+}
+
+void fn_8023ACD8(arg0)
+void *arg0;
+{
+    M2C_FIELD(arg0, s32 *, 0xC) = 1;
 }
 
 void fn_8023ACE4(void *arg0, s32 arg1) {
