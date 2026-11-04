@@ -59,9 +59,9 @@ typedef struct ErrorInfo {
 } ErrorInfo;
 
 typedef struct DSPTask {
-    u32 state;
-    u32 priority;
-    u32 flags;
+    volatile u32 state;
+    volatile u32 priority;
+    volatile u32 flags;
     u8 pad_0C[0x2C];
     struct DSPTask *next;
     struct DSPTask *prev;
@@ -3013,16 +3013,14 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern void *__GXData;
-    void *gx;
     u32 reg = 0;
 
     reg = __rlwimi(reg, arg1, 0, 31, 31);
     reg = __rlwimi(reg, arg0, 1, 30, 30);
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(gx, u16 *, 2) = 0;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 #pragma push
@@ -3903,6 +3901,34 @@ void fn_8031A510(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x128) = -1;
     M2C_FIELD(arg0, s32 *, 0x188) = 0;
     M2C_FIELD(arg0, s32 *, 0x190) = -1;
+}
+
+void *fn_8031A540(void *arg0, s32 arg1) {
+    M2C_UNK OSCreateAlarm(void *);
+    s32 fn_802D3A00(s32, void *);
+    extern u8 lbl_80422B90[];
+    extern void *lbl_804E7348;
+    u8 *p;
+    s32 i;
+
+    M2C_FIELD(arg0, void **, 0x1F0) = lbl_80422B90;
+    lbl_804E7348 = arg0;
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, u8 *, 0x1EC) = fn_802D3A00(arg1, (u8 *) arg0 + 0x1D0) != 0;
+    } else {
+        M2C_FIELD(arg0, u8 *, 0x1EC) = 0;
+    }
+    OSCreateAlarm((u8 *) arg0 + 0x1A0);
+    p = arg0;
+    for (i = 0; i < 4; i++) {
+        OSCreateAlarm(p);
+        M2C_FIELD(p, s32 *, 0x50) = 0;
+        M2C_FIELD(p, s32 *, 0x58) = -1;
+        M2C_FIELD(p, u8 *, 0x5C) = 1;
+        M2C_FIELD(p, u8 *, 0x62) = 1;
+        p += 0x68;
+    }
+    return arg0;
 }
 
 s32 fn_8031AB50(s32 arg0, s32 arg1) {
