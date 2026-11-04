@@ -1132,7 +1132,7 @@ void fn_8000DC98(void *arg0) {
 }
 #pragma pop
 
-DD0C_T fn_8000DD0C(s32 arg0, void *arg1) {
+void fn_8000DD0C(s32 arg0, void *arg1) {
     s32 fn_8000D760(s32);
     void *node;
     void *next;
