@@ -1878,7 +1878,7 @@ f32 fn_800B4E48(void *arg0, void *arg1, f32 farg0) {
     f32 temp_f4;
 
     temp_f4 = lbl_80571DD4 - farg0;
-    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * (lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4) * farg0)));
+    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * (farg0 * (lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)))));
 }
 
 void *fn_800B4ED0(void *arg0, s32 arg1) {
@@ -3732,12 +3732,15 @@ extern "C" void fn_800C7EB0(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-void fn_800C7F2C(void *arg0, s32 arg1) {
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void fn_800C7F2C(void *arg0, s32 arg1) {
     s32 var_r31;
     u32 var_r30;
     u32 temp_r29;
     void *temp_r3;
-    void *temp_r3_2;
+    VEntry *temp_r3_2;
 
     var_r30 = 0U;
     var_r31 = 0;
@@ -3745,17 +3748,16 @@ void fn_800C7F2C(void *arg0, s32 arg1) {
     while (var_r30 < temp_r29) {
         temp_r3 = *(void **) (M2C_FIELD(arg0, u8 **, 0x74) + var_r31);
         if (temp_r3 != NULL) {
-            temp_r3_2 = M2C_FIELD(temp_r3, void **, 0x1C);
+            temp_r3_2 = M2C_FIELD(temp_r3, VEntry **, 0x1C);
             if (temp_r3_2 != NULL) {
-                (*(void (**)(void *, s32)) (M2C_FIELD(temp_r3_2, u8 **, 4) + 0x10))(temp_r3_2, arg1);
+                temp_r3_2->v02(arg1);
             }
         }
         var_r31 += 4;
         var_r30 += 1;
     }
 }
-#pragma use_lmw_stmw reset
-
+#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
