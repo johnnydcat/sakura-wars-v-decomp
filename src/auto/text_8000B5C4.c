@@ -138,6 +138,12 @@ s32 fn_8000CB44(void *arg0) {
     return 1;
 }
 
+s32 fn_8000CD24(void) {
+    extern s32 lbl_8056FC38;
+
+    return M2C_FIELD(lbl_8056FC38, s32 *, 4) & 0x20000000;
+}
+
 void fn_8000CD34(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000D0AC(s32, s32, s32, s32, s32);
     extern s32 lbl_8056FC38;
