@@ -36,6 +36,16 @@ typedef struct {
     u8 data[0x74];
 } Unk74;
 
+typedef struct {
+    s32 start;
+    s32 size;
+} BufRange;
+
+typedef struct {
+    void (*func)(s32, u8 *);
+    s32 arg;
+} MsgHook;
+
 extern u8 lbl_8040B970[72];
 
 static inline s32 ctypeLower2(s32 c, u8 *table) {
@@ -9930,6 +9940,46 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
     }
     M2C_FIELD(p, s32 *, 0xDD4) = arg1;
     return 0;
+}
+
+void fn_8027E31C(void *arg0) {
+    s32 fn_802865DC(s32, s32, s32);
+    void *temp_r31;
+    s32 temp_r0;
+    s32 var_r3;
+    s32 var_r5;
+    s32 temp_r4;
+
+    temp_r31 = M2C_FIELD(arg0, void **, 0x2670);
+    temp_r0 = M2C_FIELD(temp_r31, s32 *, 0xDD0);
+    if (temp_r0 > 0) {
+        M2C_FIELD(temp_r31, s32 *, 0xDA8) = temp_r0;
+        return;
+    }
+    var_r3 = M2C_FIELD(temp_r31, s32 *, 0xDC4);
+    var_r5 = M2C_FIELD(temp_r31, s32 *, 0xDC8);
+    temp_r4 = M2C_FIELD(temp_r31, s32 *, 0xDCC);
+    if (var_r3 > 0 && var_r5 > 0) {
+        M2C_FIELD(temp_r31, s32 *, 0xDA8) = fn_802865DC(var_r3, temp_r4, var_r5);
+        return;
+    }
+    temp_r0 = M2C_FIELD(temp_r31, s32 *, 4);
+    if (temp_r0 > 0) {
+        M2C_FIELD(temp_r31, s32 *, 0xDA8) = temp_r0;
+        return;
+    }
+    if (var_r3 <= 0) {
+        var_r3 = M2C_FIELD(temp_r31, s32 *, 0xDAC);
+    }
+    if (var_r5 <= 0) {
+        var_r5 = M2C_FIELD(temp_r31, s32 *, 0xDB0);
+    }
+    temp_r4 = M2C_FIELD(temp_r31, s32 *, 0xDB4);
+    if (var_r3 > 0 && var_r5 > 0) {
+        M2C_FIELD(temp_r31, s32 *, 0xDA8) = fn_802865DC(var_r3, temp_r4, var_r5);
+        return;
+    }
+    M2C_FIELD(temp_r31, s32 *, 0xDA8) = temp_r0;
 }
 
 s32 fn_8027E3D0(void *arg0) {
