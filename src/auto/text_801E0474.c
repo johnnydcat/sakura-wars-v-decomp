@@ -110,6 +110,21 @@ s32 fn_801E0F40(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xE8) & 8;
 }
 
+void fn_801E0F4C(void *arg0) {
+    void fn_801E1488(void *, s32);
+    void fn_801E2010();
+    M2C_UNK fn_801E1018(void *);
+
+    if (fn_801E0EB8(arg0) == 0) {
+        fn_801E2010(arg0);
+        M2C_FIELD(arg0, s32 *, 0xB4) = 1;
+        fn_801E1488(arg0, 1);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
+    fn_801E1018(arg0);
+}
+
 void fn_801E124C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xBC) = 0;
 }
@@ -318,7 +333,7 @@ void fn_801E2B7C(void *arg0) {
     M2C_UNK fn_801E3944(void *, M2C_UNK *);
     M2C_UNK fn_801E3BB4(void *, M2C_UNK *);
     M2C_UNK fn_801E3CD0(void *, M2C_UNK *);
-    M2C_UNK fn_801E3F30(void *, M2C_UNK *);
+    void fn_801E3F30(void *, M2C_UNK *);
     M2C_UNK fn_801E3FBC(void *, M2C_UNK *);
     void fn_801E68A0(s32, M2C_UNK *);
     void fn_801E7A54(s32);
@@ -526,19 +541,17 @@ s32 fn_801E5A6C(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801E5DB8(void *arg0, s32 arg1) {
-    u8 *rec;
+extern "C" void fn_801E5DB8(SlotOwner *arg0, s32 arg1) {
     s32 zero;
     VChild **slot;
 
-    rec = (u8 *) arg0 + arg1 * 0x24;
-    slot = (VChild **) ((u8 *) arg0 + arg1 * 4);
     zero = 0;
-    M2C_FIELD(rec, s32 *, 0x49C) = zero;
-    M2C_FIELD(rec, s32 *, 0x48C) = -1;
-    if (M2C_FIELD(slot, VChild **, 0xA0) != NULL) {
-        M2C_FIELD(slot, VChild **, 0xA0)->destroy();
-        M2C_FIELD(slot, s32 *, 0xA0) = zero;
+    arg0->recs[arg1].unk10 = zero;
+    arg0->recs[arg1].unk0 = -1;
+    slot = (VChild **) &arg0->unkA0[arg1];
+    if (*slot != NULL) {
+        (*slot)->destroy();
+        *(s32 *) slot = zero;
     }
 }
 #pragma cplusplus off
