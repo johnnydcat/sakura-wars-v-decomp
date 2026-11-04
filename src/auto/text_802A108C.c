@@ -341,7 +341,7 @@ void fn_802A2BF0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
 }
 
-void fn_802A2C20(RsarHeader *arg0, RsarHeader *arg1) {
+void fn_802A2C20(RsarHeader *arg0, const RsarHeader *arg1) {
     BOOL valid;
     if (arg1->magic != 0x52534152) {
         valid = 0;
