@@ -93,7 +93,7 @@ s32 fn_8014B3B8(void *arg0) {
     return 1;
 }
 
-void *fn_8014B41C(void *arg0, s32 arg1, s32 arg2) {
+void *fn_8014B41C(struct VObjB4FC *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32, s32);
     M2C_UNK fn_8019A248(void *, s32);
     M2C_UNK fn_800B694C(void *);
@@ -104,10 +104,10 @@ void *fn_8014B41C(void *arg0, s32 arg1, s32 arg2) {
     extern const f32 lbl_80572F2C;
 
     fn_800177E8(arg0, arg1, arg2);
-    fn_8019A248((u8 *) arg0 + 0x34, arg2);
-    M2C_FIELD(arg0, s32 **, 0x10) = lbl_80401BF0;
-    M2C_FIELD(arg0, s32 **, 0x34) = lbl_80401BF0 + 0xE;
-    fn_800B694C((u8 *) arg0 + 0x78);
+    fn_8019A248(&arg0->vt34, arg2);
+    arg0->vt10 = lbl_80401BF0;
+    arg0->vt34 = lbl_80401BF0 + 0xE;
+    fn_800B694C(&arg0->unk78);
     M2C_FIELD(arg0, s32 *, 0) = 0x53424153;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
