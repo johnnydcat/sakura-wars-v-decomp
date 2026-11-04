@@ -3845,6 +3845,23 @@ void fn_80373368(s32 arg0, s32 arg1) {
     OSReport(lbl_803D9DB8, i);
 }
 
+void fn_803733D0(s32 arg0, s32 arg1) {
+    void OSReport(const char *, ...);
+    extern PendingEntry lbl_8050D938[0x200];
+    extern const char lbl_803D9DB8[];
+    s32 i;
+
+    for (i = 0; i < 0x200; i++) {
+        if (lbl_8050D938[i].active == 0) {
+            lbl_8050D938[i].c = arg0;
+            lbl_8050D938[i].d = arg1;
+            lbl_8050D938[i].active = 2;
+            return;
+        }
+    }
+    OSReport(lbl_803D9DB8 + 0x1A, i);
+}
+
 void fn_80373558(void) {
     M2C_UNK fn_80353A10(s32, void *, s32, void *, s32, s32, s32);
     M2C_UNK fn_803540A0(s32);
