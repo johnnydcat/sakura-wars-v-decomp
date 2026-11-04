@@ -38,23 +38,27 @@ void fn_80098F10(void *arg0, s32 arg1, s32 arg2) {
 
 u32 fn_80098F58(void *arg0) {
     u32 result;
-    u8 *p;
+    u8 *data;
     s32 index;
+    u8 *p;
 
     index = M2C_FIELD(arg0, s32 *, 0);
-    p = M2C_FIELD(arg0, u8 **, 4) + index * 2;
-    result = (p[0] | (p[1] << 8)) | ((p[2] << 16) | (p[3] << 24));
+    data = M2C_FIELD(arg0, u8 **, 4);
+    p = data + index * 2;
+    result = (p[0] | (p[1] << 8)) | ((p[3] << 24) | (p[2] << 16));
     M2C_FIELD(arg0, s32 *, 0) = index + 2;
     return result;
 }
 
 u16 fn_80098F94(void *arg0) {
     u16 result;
+    u16 *data;
     s32 index;
     u16 value;
 
     index = M2C_FIELD(arg0, s32 *, 0);
-    value = M2C_FIELD(arg0, u16 **, 4)[index];
+    data = M2C_FIELD(arg0, u16 **, 4);
+    value = data[index];
     result = __lhbrx(&value, 0);
     M2C_FIELD(arg0, s32 *, 0) = index + 1;
     return result;
@@ -394,6 +398,7 @@ u32 fn_8009A570(void *arg0, u32 arg1) {
     return result;
 }
 
+#pragma dont_inline on
 s32 fn_8009A5AC(void) {
     void *fn_8009A3D0();
     void *temp_r3;
