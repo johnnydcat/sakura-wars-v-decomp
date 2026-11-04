@@ -2,6 +2,16 @@
 #pragma function_align 4
 #include "common.h"
 
+static inline s32 SameNibbles(u32 a, u32 b) {
+    s32 same;
+
+    same = 0;
+    if ((a & 0xF) == (b & 0xF) && ((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
+        same = 1;
+    }
+    return same;
+}
+
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
@@ -682,6 +692,39 @@ void fn_80186400(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x74) = lbl_805732F8 / farg1;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8018645C(void *arg0, s32 arg1) {
+    extern s32 lbl_8056FF68;
+    s32 off;
+    u32 i;
+    ClipObj *obj;
+
+    for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x5C); off += 4, i++) {
+        obj = *(ClipObj **) (M2C_FIELD(arg0, u8 **, 0x54) + off);
+        if (obj != NULL && (u8) *(s32 *) (M2C_FIELD(arg0, u8 **, 0x58) + off) == M2C_FIELD(lbl_8056FF68, u32 *, 0x204)) {
+            obj->v03(arg1, 1);
+        }
+    }
+}
+
+#pragma cplusplus on
+extern "C" void fn_80186504(void *arg0, s32 arg1) {
+    extern s32 lbl_8056FF68;
+    s32 off;
+    u32 i;
+    ClipObj *obj;
+
+    for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x5C); off += 4, i++) {
+        obj = *(ClipObj **) (M2C_FIELD(arg0, u8 **, 0x54) + off);
+        if (obj != NULL && (u8) *(s32 *) (M2C_FIELD(arg0, u8 **, 0x58) + off) == M2C_FIELD(lbl_8056FF68, u32 *, 0x204)) {
+            obj->v06(arg1);
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 s32 fn_801867D0(void *arg0, s32 *arg1) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x68);
     return 0x10;
@@ -1007,7 +1050,7 @@ extern "C" void fn_80189EBC(void *arg0) {
     Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), M2C_FIELD(arg0, s32 *, 0x74));
 }
 
-void *fn_80189F14(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
+extern "C" void *fn_80189F14(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     extern void *lbl_8056FFBC;
     void *base;
     void *e;
@@ -2934,6 +2977,16 @@ void fn_8019CE94(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x78) = farg0;
     M2C_FIELD(arg0, f32 *, 0x6C) = lbl_805734FC;
     M2C_FIELD(arg0, f32 *, 0x70) = lbl_805734F8 / farg1;
+}
+
+s32 fn_8019CEF0(void *arg0, s32 *arg1) {
+    s32 fn_801867D0(void *, s32 *);
+    s32 fn_801C42F8(s32, void *);
+    s32 size;
+
+    *arg1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x14);
+    size = ((fn_801867D0(M2C_FIELD(arg0, void **, 0x80), arg1 + 4) + 0xF) & ~0xF) + 0x10;
+    return size + ((fn_801C42F8(M2C_FIELD(arg0, s32 *, 0x88), (u8 *)arg1 + size) + 0xF) & ~0xF);
 }
 
 s32 fn_8019CF60(void *arg0, s32 *arg1) {
@@ -6570,9 +6623,9 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
     u32 a;
-    u32 b;
     u32 lo;
     u32 hi;
+    u32 b;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
