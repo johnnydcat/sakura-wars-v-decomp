@@ -4866,6 +4866,13 @@ f32 fn_801D0C38(void *arg0)
   }
 }
 
+s32 fn_801D0C5C(void *arg0) {
+    f32 fn_8039DF18(f32);
+    extern f32 lbl_8056F548;
+
+    return fn_8039DF18(M2C_FIELD(arg0, f32 *, 0xB4)) < lbl_8056F548;
+}
+
 void fn_801D0E9C(void *arg0) {
     M2C_UNK fn_801D0244();
     M2C_UNK fn_801D020C(void *);
