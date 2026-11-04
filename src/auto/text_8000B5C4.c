@@ -2677,7 +2677,6 @@ void fn_80024D44(void *arg0) {
 
 M2C_UNK fn_80024D4C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern M2C_UNK lbl_803E5260[16];
-    extern f32 lbl_80571008;
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5260;
@@ -2693,7 +2692,7 @@ M2C_UNK fn_80024D4C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80571008;
+    M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;
     M2C_FIELD(arg0, s32 *, 0x30) = 3;
     return (M2C_UNK) arg0;
 }
@@ -10269,12 +10268,11 @@ void fn_800642FC(void *arg0) {
     void *p;
 
     max = 0;
-    p = M2C_FIELD(arg0, void **, 0xE4);
-    while (p != NULL) {
-        if (max <= strlen((char *) p + 0x3C)) {
-            max = strlen((char *) p + 0x3C);
+    for (p = M2C_FIELD(arg0, void **, 0xE4); p != NULL; p = M2C_FIELD(p, void **, 0xEC)) {
+        if (max > strlen((char *) p + 0x3C)) {
+            continue;
         }
-        p = M2C_FIELD(p, void **, 0xEC);
+        max = strlen((char *) ((s32) p + 0x3C));
     }
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x44) = max + 2;
 }
