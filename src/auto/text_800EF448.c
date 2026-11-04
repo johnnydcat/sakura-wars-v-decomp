@@ -5019,6 +5019,16 @@ void *fn_80103E70(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80103EDC(void *arg0) {
+    M2C_UNK fn_8018DBE0();
+    u32 i;
+
+    fn_8018DBE0(arg0);
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xAC); i++) {
+        M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], u32 *, 0xB0) &= ~1;
+    }
+}
+
 void fn_80104200(void) {
 
 }
