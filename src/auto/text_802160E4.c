@@ -10877,6 +10877,32 @@ s32 fn_8027B170(s32 arg0) {
     return 0;
 }
 
+s32 fn_8027C098(void *arg0) {
+    s32 fn_80280CE4(s32, s32);
+    s32 fn_80280CF4(s32, s32);
+    s32 var_r31;
+
+    var_r31 = 0;
+    if (fn_80280CF4((s32) arg0, 1) != 0) {
+        switch (M2C_FIELD(arg0, s32 *, 0x54)) {
+        case 2:
+        case 3:
+        case 4:
+            if (fn_80280CE4((s32) arg0, 1) != 0) {
+                var_r31 = 1;
+            }
+            break;
+        case 6:
+            var_r31 = 1;
+            break;
+        default:
+            var_r31 = 0;
+            break;
+        }
+    }
+    return var_r31;
+}
+
 void fn_8027C8E0(void *arg0, s32 arg1, s32 arg2) {
     struct Obj {
         u8 pad0[0x960];
