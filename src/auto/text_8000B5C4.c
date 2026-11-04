@@ -3872,13 +3872,13 @@ M2C_UNK fn_80022A28(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-void fn_80022A98(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma cplusplus on
+extern "C" void fn_80022A98(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), s32 *, 8) == arg1) {
-        M2C_FIELD(arg0, void (***)(void *, s32, s32), 4)[13](arg0, arg2, arg3);
+        ((VBase4Args *) arg0)->v13(arg2, arg3);
     }
 }
-
-#pragma dont_inline off
+#pragma cplusplus reset
 
 void fn_80022AC4(void) {
 
@@ -12258,6 +12258,28 @@ void fn_80061648(void) {
     fn_8039E544();
 }
 
+void fn_8006164C(void *arg0, void *arg1) {
+    M2C_UNK fn_803A1240();
+    typedef struct {
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 w;
+    } Vec4;
+    Vec4 sp18;
+    Vec4 sp8;
+
+    fn_803A1240(&sp8, arg1, arg0);
+    sp18 = sp8;
+    M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg1, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
+    M2C_FIELD(arg0, f32 *, 0x10) = M2C_FIELD(arg0, f32 *, 0x10) + sp18.x;
+    M2C_FIELD(arg0, f32 *, 0x14) = M2C_FIELD(arg0, f32 *, 0x14) + sp18.y;
+    M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg0, f32 *, 0x18) + sp18.z;
+}
+
 void fn_800616FC(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x0) = M2C_FIELD(arg1, f32 *, 0x0);
     M2C_FIELD(arg0, f32 *, 0x4) = M2C_FIELD(arg1, f32 *, 0x4);
@@ -12307,6 +12329,20 @@ M2C_UNK fn_800617C8(void *arg0, s32 arg1) {
 M2C_UNK fn_80061828(void *arg0, void *arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     return fn_8037EDD0(arg0, arg1, 0x60);
+}
+
+void fn_80061830(void *arg0) {
+    M2C_UNK fn_800617C8(void *, s32);
+    void *next;
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x80);
+    while (p != NULL) {
+        next = M2C_FIELD(p, void **, 0x80);
+        fn_800617C8(p, 1);
+        p = next;
+    }
+    M2C_FIELD(arg0, void **, 0x80) = NULL;
 }
 
 void fn_800618D8(void) {
