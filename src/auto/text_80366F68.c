@@ -42,6 +42,14 @@ typedef struct ListNode {
     s32 state;
 } ListNode;
 
+typedef struct PoolNode {
+    u8 pad0[0x2];
+    u16 state;
+    u8 pad4[0x4];
+    struct PoolNode *prev;
+    struct PoolNode *next;
+} PoolNode;
+
 typedef struct ListOwner {
     u8 pad0[0x18];
     ListNode *active;
