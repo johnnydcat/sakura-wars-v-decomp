@@ -3149,8 +3149,8 @@ s32 fn_8019F1A4(void *arg0, u32 arg1) {
 }
 
 s32 fn_8019F208(void *arg0, s32 arg1, s32 arg2) {
-    u32 i;
     void *elem;
+    u32 i;
 
     if ((u8 *) arg0 + 0x34 == NULL || arg1 == 0) {
         return 0;
@@ -3158,10 +3158,11 @@ s32 fn_8019F208(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x1C0); i++) {
         elem = M2C_FIELD((char *) arg0 + i * 4, void **, 0x34);
         if (elem != NULL && arg1 == M2C_FIELD(elem, s32 *, 0x94)) {
-            if (arg2 == 0) {
+            if (arg2 != 0) {
+                arg2--;
+            } else {
                 return M2C_FIELD((char *) arg0 + i * 4, s32 *, 0x34);
             }
-            arg2--;
         }
     }
     return 0;
