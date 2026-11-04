@@ -973,17 +973,19 @@ M2C_UNK fn_8033AB60(s32 arg0) {
     void fn_80339510(void *);
     void fn_8035A870(void *);
     void fn_8033A150(void *);
+    struct Owner {
+        u8 pad[0x404];
+        s32 count;
+        u8 *slots[1][0x80];
+    } *owner;
     u8 *entry;
-    u8 *owner;
-    u8 *slot;
 
     entry = (u8 *) lbl_804E7AEC[0] + arg0 * 0x4C;
-    owner = M2C_FIELD(entry, u8 **, 8);
+    owner = M2C_FIELD(entry, struct Owner **, 8);
     if (owner != NULL) {
         if (M2C_FIELD(entry, s32 *, 0x20) == 0 && M2C_FIELD(M2C_FIELD(entry, void **, 4), u16 *, 0x38) == 0) {
-            slot = owner + (M2C_FIELD(entry, u8 *, 0xC) << 9) + (M2C_FIELD(entry, u8 *, 0xD) * 4);
-            if (M2C_FIELD(slot, u8 **, 0x408) == entry) {
-                M2C_FIELD(slot, u8 **, 0x408) = NULL;
+            if (owner->slots[M2C_FIELD(entry, u8 *, 0xC)][M2C_FIELD(entry, u8 *, 0xD)] == entry) {
+                owner->slots[M2C_FIELD(entry, u8 *, 0xC)][M2C_FIELD(entry, u8 *, 0xD)] = NULL;
             }
             M2C_FIELD(entry, u32 *, 0x30) = 4;
         }
@@ -993,7 +995,7 @@ M2C_UNK fn_8033AB60(s32 arg0) {
             fn_803387F0(M2C_FIELD(entry, void **, 4));
             fn_80339510(M2C_FIELD(M2C_FIELD(entry, void **, 4), void **, 0x18));
             fn_8035A870(M2C_FIELD(entry, void **, 4));
-            M2C_FIELD(owner, s32 *, 0x404) -= 1;
+            owner->count--;
             return;
         }
         fn_8033A300((SeqTrack *) entry);
@@ -2161,6 +2163,28 @@ void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z) {
     *(__vec2x32float__ *)&m[2][0] = v;
     m[2][2] = z;
     m[2][3] = zero;
+}
+
+void fn_80346380(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
+    f64 fn_80224500(f64);
+    f32 angle;
+    f32 cot;
+
+    angle = 0.5f * farg0;
+    angle = 0.017453292f * angle;
+    cot = 1.0f / (f32) fn_80224500(angle);
+    M2C_FIELD(arg0, f32 *, 0) = (cot / farg1) * farg2;
+    M2C_FIELD(arg0, f32 *, 4) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 8) = -farg4;
+    M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x10) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x14) = cot * farg3;
+    M2C_FIELD(arg0, f32 *, 0x18) = -farg5;
+    M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x20) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x24) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x28) = -1.0f;
+    M2C_FIELD(arg0, f32 *, 0x2C) = 0.0f;
 }
 
 #pragma fp_contract off
@@ -7043,8 +7067,8 @@ void *fn_8035E644(void *arg0, s32 arg1) {
     fn_803A15E0(a->unkE0, a->mtx);
     fn_803A15EC(sp8, a->mtx);
     a->unkF0 = lbl_80575600 * -sp8[2];
-    a->flags |= 0x20000000;
     a->unk1C = 0;
+    a->flags |= 0x20000000;
     return a;
 }
 
