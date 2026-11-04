@@ -5446,7 +5446,7 @@ void fn_80279728(void *arg0, u32 arg1) {
 
 s32 fn_8027975C(void *arg0) {
     M2C_UNK fn_80272BE8();
-    M2C_UNK fn_80279E98();
+    void fn_80279E98(void *);
     M2C_UNK fn_8025A188();
     s32 *temp_r31;
     s32 temp_r30;
@@ -5456,7 +5456,7 @@ s32 fn_8027975C(void *arg0) {
     if (temp_r30 == 0) {
         return 0;
     }
-    fn_80279E98();
+    fn_80279E98(arg0);
     if (fn_8025A188(temp_r30) != 0) {
         return fn_80272BE8(arg0, 0xFF000F0C);
     }
