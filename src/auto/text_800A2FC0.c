@@ -5050,12 +5050,12 @@ s32 fn_800D8970(void) {
 void fn_800D8980(u32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056FEB8;
     M2C_UNK fn_8000CD34(s32, s32, s32);
-    M2C_UNK fn_80011F5C(s32, u32);
+    M2C_UNK fn_80011F5C(s32, u32, s32);
     s32 obj = lbl_8056FEB8;
 
     if (arg0 >= 40001) {
         if (M2C_FIELD(obj, s32 *, 4) & 0x20000000) {
-            fn_80011F5C(obj + 0x3C, arg0 - 40000);
+            fn_80011F5C(obj + 0x3C, arg0 - 40000, arg2);
         }
     } else {
         fn_8000CD34(arg0, 0, 0);
