@@ -221,6 +221,11 @@ void fn_80388C98(void) {
     lbl_8056D5F0[0] = lbl_8056D5F0[1];
 }
 
+void fn_80388CC8(void) {
+    extern s32 lbl_8056D5F0[];
+    lbl_8056D5F0[10] = lbl_8056D5F0[0];
+}
+
 void fn_80388D3C(s32 arg0) {
     s32 fn_80388CAC(M2C_UNK);
     M2C_UNK fn_803AA760(s32, s32, M2C_UNK);
@@ -1112,30 +1117,8 @@ void fn_8039EBFC(void) {
 }
 
 void fn_8039EC00(s32 *arg0, const s32 *arg1, s32 arg2) {
-    u32 i;
-
-    if (arg2 > 0) {
-        i = (u32) arg2 >> 3;
-        if (i != 0) {
-            do {
-                arg0[0] = arg1[0];
-                arg0[1] = arg1[1];
-                arg0[2] = arg1[2];
-                arg0[3] = arg1[3];
-                arg0[4] = arg1[4];
-                arg0[5] = arg1[5];
-                arg0[6] = arg1[6];
-                arg0[7] = arg1[7];
-                arg1 += 8;
-                arg0 += 8;
-            } while (--i != 0);
-        }
-        arg2 &= 7;
-        if (arg2 != 0) {
-            do {
-                *arg0++ = *arg1++;
-            } while (--arg2 != 0);
-        }
+    for (; arg2 > 0; arg2--) {
+        *arg0++ = *arg1++;
     }
 }
 
