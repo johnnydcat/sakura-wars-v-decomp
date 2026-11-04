@@ -2461,6 +2461,17 @@ s32 fn_80370FD8(void *arg0, s32 arg1) {
     return (s32) var_r3;
 }
 
+s32 fn_803718D8(void *arg0) {
+    s32 i;
+
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x3C); i++) {
+        if (M2C_FIELD(M2C_FIELD(arg0, void ***, 0x44)[i], s32 *, 0xE4) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 void fn_80371918(void) {
 
 }
