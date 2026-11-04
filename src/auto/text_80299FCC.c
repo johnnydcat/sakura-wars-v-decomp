@@ -2,6 +2,8 @@
 #include "common.h"
 
 static inline void initListNode(void *node) {
+    void *head;
+
     if (node != NULL) {
         M2C_FIELD(node, s32 *, 0) = 0;
         M2C_FIELD(node, s32 *, 4) = 0;
