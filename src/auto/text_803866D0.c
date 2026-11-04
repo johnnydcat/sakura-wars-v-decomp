@@ -12,6 +12,20 @@ typedef struct {
     s32 b;
 } Pair_80570BD0;
 
+typedef struct Color4f {
+    f32 r;
+    f32 g;
+    f32 b;
+    f32 a;
+} Color4f;
+
+typedef struct Color4b {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} Color4b;
+
 static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
