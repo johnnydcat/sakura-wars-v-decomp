@@ -321,6 +321,18 @@ void fn_80298BF0(void *arg0) {
     }
 }
 
+s32 fn_80299060(void *arg0) {
+    s32 temp;
+    s32 ret;
+
+    temp = M2C_FIELD(arg0, s32 *, 0x88);
+    ret = 1;
+    if (temp != 1 && temp != 2) {
+        ret = 0;
+    }
+    return ret;
+}
+
 void fn_80299610(void *arg0) {
     s32 temp_r4;
     s32 temp_r4_2;
