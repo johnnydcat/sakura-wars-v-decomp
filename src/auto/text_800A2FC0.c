@@ -1627,7 +1627,9 @@ void *fn_800B4944(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg
 
     if (arg0->type == 2) {
         arg0->v.f -= fn_800B4758(arg1);
-    } else if (arg0->type == 1) {
+        return arg0;
+    }
+    if (arg0->type == 1) {
         arg0->v.i -= fn_800B4718(arg1);
     }
     return arg0;
@@ -1639,9 +1641,7 @@ void fn_800B49B4(void *arg0) {
 
     M2C_FIELD(arg0, f32 *, 4) = lbl_80571DD0;
     M2C_FIELD(arg0, void **, 0) = lbl_803EC440;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = M2C_FIELD(arg0, s32 *, 0xC) = M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
 
 void *fn_800B49DC(void *arg0, s32 arg1) {
