@@ -2414,6 +2414,30 @@ void fn_80012040(s32 arg0, s32 arg1) {
     fn_800141C4(lbl_8056FCF0, arg0, arg1);
 }
 
+s32 fn_80012054(s32 arg0) {
+    u32 fn_800145BC(char *);
+    char *strcpy(char *, const char *);
+    u32 strlen(const char *);
+    extern const Unk803B5D08 lbl_803B5D08[0x180];
+    extern u32 lbl_8043B348[];
+    char sp8[64];
+    s32 var_r31;
+    s32 i;
+    u32 temp_r3;
+
+    var_r31 = 0x1869F;
+    strcpy(sp8, (const char *) arg0);
+    sp8[strlen(sp8) - 4] = 0;
+    temp_r3 = fn_800145BC(sp8);
+    for (i = 0; i < 0x180; i++) {
+        if (temp_r3 == lbl_8043B348[i]) {
+            var_r31 = lbl_803B5D08[i].b;
+            break;
+        }
+    }
+    return var_r31;
+}
+
 s32 fn_80012194(u32 arg0) {
     extern const Unk803B5D08 lbl_803B5D08[0x180];
     s32 i;
@@ -14836,11 +14860,10 @@ void fn_800696C0(void) {
 
 #pragma push
 #pragma dont_inline on
-void fn_800696C4(void *arg0) {
-    f32 fn_800B4758(void *);
-    void fn_8036EBB0(void *, s32);
+#pragma cplusplus on
+extern "C" void fn_800696C4(void *arg0) {
     void *target;
-    void *obj;
+    VValue *obj;
     u32 count;
     u32 i;
     u64 val;
@@ -14848,11 +14871,11 @@ void fn_800696C4(void *arg0) {
     count = fn_8000FC10();
     for (i = 0; i < count; i++) {
         target = M2C_FIELD(fn_8000FBB0(i), void **, 0x28);
-        obj = M2C_FIELD(arg0, void **, 0x104);
-        val = (*(u64 (***)(void *)) ((u8 *) obj + 0x10))[15](obj);
+        val = M2C_FIELD(arg0, VValue **, 0x104)->v13();
         fn_8036EBB0(target, (s32) (182.04445f * fn_800B4758(&val)));
     }
 }
+#pragma cplusplus reset
 #pragma pop
 
 void fn_80069CFC(void *arg0) {
