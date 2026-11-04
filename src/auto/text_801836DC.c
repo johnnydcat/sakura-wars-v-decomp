@@ -50,10 +50,7 @@ static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
 }
 
 static inline BOOL HasFlag(s32 flags, s32 mask) {
-    if (flags & mask) {
-        return 1;
-    }
-    return 0;
+    return (flags & mask) != 0;
 }
 
 static inline u32 GroupEntry(s32 id) {
