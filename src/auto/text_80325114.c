@@ -81,7 +81,7 @@ struct Handler {
     virtual void v1();
     virtual void v2(s32);
     virtual void onNotify(s32);
-    virtual void v4();
+    virtual void v4(u16, void *);
     virtual void onEvent(u16, void *);
 };
 #pragma cplusplus off
