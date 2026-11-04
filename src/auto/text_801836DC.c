@@ -1403,6 +1403,18 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
+void fn_8019A674(void *arg0) {
+    M2C_UNK fn_800BDFE0(s32);
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    if (!(M2C_FIELD(arg0, u32 *, 0x48) & 4)) {
+        return;
+    }
+    fn_800BDFE0(M2C_FIELD(arg0, s32 *, 0x64));
+}
+
 void fn_8019AA9C(void) {
     M2C_UNK fn_8036C3AC(void);
     M2C_UNK fn_80373900(void);
