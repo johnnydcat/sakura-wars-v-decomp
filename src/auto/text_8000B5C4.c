@@ -2342,7 +2342,7 @@ M2C_UNK fn_80013D00(s32 arg0, s32 arg1, f32 farg0) {
     if (arg1 == 0) {
         p = (s32 *) (arg0 + arg1 * 0x118 + 0x680);
         if (*p != 0) {
-            fn_80012DF4(arg0, (s32) p);
+            fn_80012DF4(arg0, (s32) p TMP_F);
         }
     }
 }
