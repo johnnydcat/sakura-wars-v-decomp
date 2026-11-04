@@ -2130,6 +2130,20 @@ s32 ESP_InitLib(void) {
     return var_r31;
 }
 
+s32 ESP_CloseLib(void) {
+    extern s32 __esFd_8056F790;
+    M2C_UNK fn_8033C110();
+    s32 rc = 0;
+
+    if (__esFd_8056F790 >= 0) {
+        rc = fn_8033C110(__esFd_8056F790);
+        if (rc == 0) {
+            __esFd_8056F790 = -1;
+        }
+    }
+    return rc;
+}
+
 s32 fn_8030D120(void) {
     s32 OSGetConsoleType();
     extern s32 lbl_8057058C;
