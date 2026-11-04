@@ -930,16 +930,15 @@ s32 fn_800A84D0(void *arg0, s32 arg1, s32 arg2) {
     void fn_800A809C(void *, void *);
     extern void *lbl_8056FE40;
 
-    if (taskIsActive(arg0)) {
+    if (M2C_FIELD(arg0, u32 *, 4) >> 31 << 31) {
         return 0;
     }
     if (lbl_8056FE40 == NULL) {
-        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0x148) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
-    M2C_FIELD(arg0, s32 *, 4) &= ~0x60000000;
+    M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 4) | 0x80000000) & ~0x60000000;
     M2C_FIELD(arg0, s32 *, 0x14C) = arg2;
     M2C_FIELD(arg0, s32 *, 0x13C) = 3;
     M2C_FIELD(arg0, s32 *, 0x140) = 0;
@@ -2171,10 +2170,11 @@ void fn_800B4568(void *arg0, u32 arg1) {
         u8 pad9[3];
     } Group;
     u32 i;
+    Group *g;
     u32 j;
 
     for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), u32 *, 8); i++) {
-        Group *g = &M2C_FIELD(arg0, Group **, 0x1C)[i];
+        g = &M2C_FIELD(arg0, Group **, 0x1C)[i];
 
         for (j = 0; j < g->unk8; j++) {
             Entry *e = &g->unk0[j];
