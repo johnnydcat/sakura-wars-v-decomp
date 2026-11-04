@@ -3886,11 +3886,14 @@ s32 fn_800FEBC8(s32 arg0, s32 arg1) {
     return 4;
 }
 
-void fn_800FED50(void *arg0) {
+#pragma push
+#pragma auto_inline off
+s32 fn_800FED50(void *arg0) {
     M2C_UNK fn_8019F2E8(s32, s32, M2C_UNK, s32);
     extern s32 lbl_8056FFBC;
-    fn_8019F2E8(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x4CC), 0, lbl_8056FFBC);
+    return fn_8019F2E8(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x4CC), 0, lbl_8056FFBC);
 }
+#pragma pop
 
 void fn_800FFA1C(void) {
 
