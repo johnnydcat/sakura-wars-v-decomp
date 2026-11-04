@@ -3559,10 +3559,11 @@ s32 arg1;
 void fn_80247528(s32 arg0) {
     M2C_UNK fn_8021C474(s32, s32, s32);
     extern s32 lbl_80461240[];
+    u8 *base = (u8 *)lbl_80461240;
 
-    fn_8021C474((s32)&lbl_80461240[2], arg0, 0xFF);
-    if (lbl_80461240[0] != 0) {
-        ((void (*)(s32, s32 *))lbl_80461240[0])(lbl_80461240[1], &lbl_80461240[2]);
+    fn_8021C474((s32)(base + 8), arg0, 0xFF);
+    if (M2C_FIELD(base, s32 *, 0) != 0) {
+        M2C_FIELD(base, void (**)(s32, u8 *), 0)(M2C_FIELD(base, s32 *, 4), base + 8);
     }
 }
 
