@@ -14,8 +14,8 @@ extern f32 lbl_80575038;
 
 void fn_8029A190(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
     s32 limit;
+    f32 fval;
     s32 idx;
-    u16 *src;
     u16 v0;
     u16 v1;
     u16 v2;
@@ -23,18 +23,18 @@ void fn_8029A190(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
     u16 v4;
 
     limit = 0x5C;
-    idx = (s32) ((f32) limit * (farg0 * (lbl_80575038 - farg0)));
+    fval = (f32) limit * (farg0 * (lbl_80575038 - farg0));
+    idx = (s32) fval;
     if (idx > limit) {
         idx = limit;
     } else {
         idx = (idx < 0) ? 0 : idx;
     }
-    src = (u16 *) ((char *) lbl_803D4BC8 + idx * 0xA);
-    v0 = src[0];
-    v1 = src[1];
-    v2 = src[2];
-    v3 = src[3];
-    v4 = src[4];
+    v0 = M2C_FIELD(lbl_803D4BC8, u16 *, idx * 0xA);
+    v1 = M2C_FIELD(lbl_803D4BC8, u16 *, idx * 0xA + 2);
+    v2 = M2C_FIELD(lbl_803D4BC8, u16 *, idx * 0xA + 4);
+    v3 = M2C_FIELD(lbl_803D4BC8, u16 *, idx * 0xA + 6);
+    v4 = M2C_FIELD(lbl_803D4BC8, u16 *, idx * 0xA + 8);
     arg2[0] = v0;
     arg2[1] = v1;
     arg2[2] = v2;
@@ -240,8 +240,8 @@ void *fn_8029BDB0(void *arg0, s32 arg1) {
 
 void fn_8029BEA0(void *arg0, f32 farg0) {
     extern f32 lbl_80575070;
-    M2C_FIELD(arg0, u32 *, 0) = 0;
     M2C_FIELD(arg0, f32 *, 4) = lbl_80575070 * farg0;
+    M2C_FIELD(arg0, u32 *, 0) = 0;
 }
 
 f32 fn_8029BEC0(void *arg0) {
@@ -299,6 +299,15 @@ void fn_8029C090(void *arg0, s32 arg1)
 
 void fn_8029C130(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x14) = arg1;
+}
+
+void fn_8029C4B0(void *arg0) {
+    s32 *p = (s32 *) arg0;
+
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = (s32) ((char *) arg0 + 8);
+    p[3] = (s32) ((char *) arg0 + 8);
 }
 
 void fn_8029CF40(void *arg0) {
@@ -520,14 +529,16 @@ s32 fn_8029FAE0(void *arg0) {
     s32 fn_802A7B20();
     M2C_UNK fn_803519D0(s32);
     M2C_UNK fn_80351AB0(s32);
-    s32 var_r31;
+    void *temp_r30;
+    u32 var_r31;
 
+    temp_r30 = arg0;
     fn_803519D0(fn_802A7B20() + 0x354);
-    var_r31 = (s32) arg0;
-    if (arg0 != NULL) {
-        var_r31 = (s32) ((char *) arg0 + 0xC0);
+    var_r31 = (s32) temp_r30;
+    if (temp_r30 != NULL) {
+        var_r31 = (s32) ((char *) temp_r30 + 0xC0);
         fn_802A7F50((void *) fn_802A7B20(), (void *) var_r31);
-        M2C_FIELD(arg0, u8 *, 0xCD) = 1;
+        M2C_FIELD(temp_r30, u8 *, 0xCD) = 1;
         fn_80351AB0(fn_802A7B20() + 0x354);
     }
     return 1;
