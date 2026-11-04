@@ -13015,6 +13015,30 @@ void fn_8013F75C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void fn_8013F95C(void) {
+    M2C_UNK fn_8018645C(void *, s32);
+    M2C_UNK fn_80186504(void *, s32);
+    extern s32 lbl_8056FF88;
+    extern void *lbl_8056FF68;
+    void *p;
+    s32 v;
+
+    p = lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
+    if (p != NULL) {
+        v = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
+        fn_80186504(p, 0);
+        fn_80186504(p, 1);
+        fn_80186504(p, 2);
+        if (v > 0) {
+            fn_8018645C(p, 0);
+        } else if (v > -3000) {
+            fn_8018645C(p, 1);
+        } else {
+            fn_8018645C(p, 2);
+        }
+    }
+}
+
 void fn_8013FC1C(s32 arg0) {
     M2C_UNK fn_801A1880(s32);
     M2C_UNK fn_801A47CC(s32);
