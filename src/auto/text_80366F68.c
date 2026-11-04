@@ -4946,6 +4946,28 @@ void fn_8038296C(void) {
     lbl_80570AA8 = 0;
 }
 
+#pragma dont_inline on
+void *fn_80382AAC(void *arg0, s32 arg1) {
+    void *fn_80381E54(void *, s32);
+    void *fn_80381CB4(void *, s32);
+    void *fn_8037D26C(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_80381E54((u8 *)arg0 + 0x8C, -1);
+        fn_8037D26C((u8 *)arg0 + 0x60, -1);
+        if (arg0 != NULL) {
+            fn_80381E54((u8 *)arg0 + 0x1C, -1);
+            fn_80381CB4(arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma dont_inline reset
+
 u64 fn_80382C3C(void) {
     return *(u32 *) 0x800000F8 >> 2;
 }
