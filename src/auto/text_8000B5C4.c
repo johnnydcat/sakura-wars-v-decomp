@@ -188,7 +188,7 @@ static inline void UnkStack_Overflow(UnkStack80021FC4 *self) {
     void fn_80379EB8(u8 *, ...);
     extern u8 lbl_803B78F8[];
 
-    self->flags |= 0x40000000;
+    ((struct { u32 unk0 : 1; u32 dead : 1; } *) self)->dead = 1;
     fn_80379EB8(lbl_803B78F8);
 }
 
