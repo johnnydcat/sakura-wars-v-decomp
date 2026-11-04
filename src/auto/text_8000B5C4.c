@@ -1174,6 +1174,12 @@ void fn_80011C54(s32 arg0) {
     fn_80012F2C((void *) lbl_8056FCF0, arg0);
 }
 
+void fn_80011C60(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void fn_80012F34(s32, s32, s32, s32, s32);
+    extern s32 lbl_8056FCF0;
+    fn_80012F34(lbl_8056FCF0, arg0, arg1, arg2, arg3);
+}
+
 void fn_80011C84(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800131D8(s32, s32, s32, s32, s32);
     extern s32 lbl_8056FCF0;
@@ -1571,16 +1577,19 @@ s32 fn_80013C84(s32 arg0, s32 arg1) {
     s32 temp_r31;
 
     var_r3 = arg0;
-    if (arg1 >= 0) {
-        if (arg1 < 2) {
-            temp_r31 = var_r3 + arg1 * 0x118;
-            var_r3 = M2C_FIELD(temp_r31, s32 *, 0x680);
-            if (var_r3 != 0) {
-                var_r30 = fn_80230D1C(var_r3);
-                var_r3 = fn_80231E98(M2C_FIELD(temp_r31, s32 *, 0x680));
-            }
-        }
+    if (arg1 < 0) {
+        goto end;
     }
+    if (arg1 >= 2) {
+        goto end;
+    }
+    temp_r31 = var_r3 + arg1 * 0x118;
+    var_r3 = M2C_FIELD(temp_r31, s32 *, 0x680);
+    if (var_r3 != 0) {
+        var_r30 = fn_80230D1C(var_r3);
+        var_r3 = fn_80231E98(M2C_FIELD(temp_r31, s32 *, 0x680));
+    }
+end:
     if (var_r3 == 1 && var_r30 == 3) {
         return 1;
     }
@@ -3943,12 +3952,6 @@ void fn_80031A3C(void *arg0) {
 extern "C" M2C_UNK fn_80031B38(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern M2C_UNK lbl_803E58E0[16];
     extern const f32 lbl_80571148;
-    u32 ux;
-    f32 vx;
-    u32 uy;
-    f32 vy;
-    u32 uz;
-    f32 vz;
     f32 z;
     f32 y;
     f32 x;
@@ -3956,15 +3959,9 @@ extern "C" M2C_UNK fn_80031B38(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E58E0;
     ((VBase4 *) arg0)->v13();
-    vz = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10);
-    uz = __lwbrx(&vz, 0);
-    z = *(f32 *) &uz;
-    vy = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC);
-    uy = __lwbrx(&vy, 0);
-    y = *(f32 *) &uy;
-    vx = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 8);
-    ux = __lwbrx(&vx, 0);
-    x = *(f32 *) &ux;
+    z = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10));
+    y = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC));
+    x = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 8));
     M2C_FIELD(arg0, f32 *, 0x3C) = x;
     M2C_FIELD(arg0, f32 *, 0x40) = y;
     M2C_FIELD(arg0, f32 *, 0x44) = z;
