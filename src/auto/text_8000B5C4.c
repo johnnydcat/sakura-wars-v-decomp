@@ -8737,7 +8737,7 @@ f32 fn_80038AB8(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
 void *fn_80038C3C(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
-    M2C_UNK fn_80038CA8(void *, void *);
+    void fn_80038CA8(void *, void *);
     void fn_8001BB1C();
     extern M2C_UNK lbl_803E5BE0[16];
 
@@ -8753,7 +8753,7 @@ void *fn_80038C3C(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_80038CA8(void *arg0, void *arg1) {
+extern "C" void fn_80038CA8(void *arg0, void *arg1) {
     DelObj10 *child;
 
     if (M2C_FIELD(arg0, s32 *, 0xCC) != 0) {
@@ -8787,7 +8787,7 @@ s32 fn_80038D9C(void) {
 }
 
 void fn_80039774(void *arg0, void *arg1) {
-    M2C_UNK fn_80038CA8(void *, void *);
+    void fn_80038CA8(void *, void *);
     fn_80038CA8(arg0, arg1);
 }
 
