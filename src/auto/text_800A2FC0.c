@@ -226,9 +226,8 @@ s32 fn_800A3F6C(void *arg0, void *arg1) {
 #pragma use_lmw_stmw on
 void fn_800A3FE8(void) {
     s32 fn_800A6B18(void);
-    s32 fn_800A31C0();
+    s32 fn_800A31C0(s32, s32);
     void fn_800A3304(s32, s32, s32, void *);
-    void fn_8037D0E8(void *, s32);
     struct {
         s32 unk0;
         void *unk4;
@@ -245,19 +244,13 @@ void fn_800A3FE8(void) {
         count = fn_800A31C0(obj, 4);
         i = 0;
         if (count > 0) {
-            for (; i < count; i++) {
-                void **ref = &entry.unk4;
-                void *ptr;
-
+            while (i < count) {
                 entry.unk4 = NULL;
                 entry.unk0 = 0;
                 entry.unk10 = 0;
                 fn_800A3304(obj, 4, i, &entry);
-                if (ref != NULL && (ptr = *ref) != NULL) {
-                    if (--M2C_FIELD(ptr, s32 *, 8) == 0) {
-                        fn_8037D0E8(ptr, 0);
-                    }
-                }
+                fn_800A3FE8_release(&entry.unk4);
+                i++;
             }
         }
     }
