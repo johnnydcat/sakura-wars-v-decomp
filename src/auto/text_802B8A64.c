@@ -58,6 +58,17 @@ typedef struct ErrorInfo {
     ErrorEntry entries[5];
 } ErrorInfo;
 
+typedef struct ConnEntry {
+    u8 state;
+    u8 pad_01[0x17];
+    struct ConnEntry *self;
+    u8 pad_1C[6];
+    u16 handle;
+    u8 pad_24[0x3F0];
+    void (*callback)(u16);
+    u8 pad_418[0x60];
+} ConnEntry;
+
 typedef struct DSPTask {
     volatile u32 state;
     volatile u32 priority;
