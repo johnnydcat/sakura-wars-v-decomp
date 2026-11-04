@@ -529,6 +529,19 @@ void fn_80391A00(void *arg0, s32 arg1) {
     fn_80391A10(arg0, lbl_803DB498, arg1);
 }
 
+void fn_80392070(f32 *arg0, f32 *arg1, void *arg2, void *arg3, f32 farg0) {
+    extern f32 lbl_80575984;
+
+    *arg0 = *arg1 = (farg0 * M2C_FIELD(arg3, f32 *, 0xEC)) + M2C_FIELD(arg2, f32 *, 0x54);
+    *arg1 *= M2C_FIELD(arg3, f32 *, 0xF0);
+    if (*arg0 < lbl_80575984) {
+        *arg0 = lbl_80575984;
+    }
+    if (*arg1 < lbl_80575984) {
+        *arg1 = lbl_80575984;
+    }
+}
+
 void fn_80392650(void *arg0) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0x20) = 0;
@@ -728,9 +741,9 @@ void fn_80396C50(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x14) = lbl_805759EC;
 }
 
-void fn_80396CB8(void) {
-    M2C_UNK fn_80396AD8();
-    fn_80396AD8();
+void fn_80396CB8(f32 *arg0, f32 farg0, f32 farg1) {
+    void fn_80396AD8(f32 *, f32, f32);
+    fn_80396AD8(arg0, farg0, farg1);
 }
 
 void fn_80396D54(void) {
