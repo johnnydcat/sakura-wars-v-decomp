@@ -1444,19 +1444,15 @@ void fn_80354880(void *arg0) {
     if (M2C_FIELD(thread, u16 *, 0x2C8) == 0) {
         active = 0;
     } else {
-        iter = *(u8 **)0x800000DC;
-        while (1) {
-            if (iter == NULL) {
-                active = 0;
-                break;
-            }
+        for (iter = *(u8 **)0x800000DC; iter != NULL; iter = M2C_FIELD(iter, u8 **, 0x2FC)) {
             if (thread == iter) {
                 active = 1;
-                break;
+                goto done;
             }
-            iter = M2C_FIELD(iter, u8 **, 0x2FC);
         }
+        active = 0;
     }
+done:
     if (active != 0) {
         fn_803540A0((void *)fn_8034B500(arg0));
     }
@@ -2803,6 +2799,32 @@ void fn_8035E0C8(const void *arg0) {
     }
     fn_8039D30C(M2C_FIELD(arg0, const f32 *, 0x38));
 }
+
+#pragma push
+#pragma dont_inline on
+void fn_8035E150(void *arg0) {
+    extern const s32 lbl_803D8758[];
+    extern const s32 lbl_803D8768[];
+    void fn_80392710(s32);
+    void fn_80392750(s32);
+    void fn_803927B0(s32);
+    u32 mode;
+    u8 bits;
+
+    fn_80392710(lbl_803D8758[M2C_FIELD(arg0, u8 *, 0x4D) & 7]);
+    bits = M2C_FIELD(arg0, u8 *, 0x4D);
+    mode = (bits >> 3) & 7;
+    if (!((bits >> 3) & 4)) {
+        if (mode >= 4) {
+            mode = 3;
+        }
+        fn_80392750(lbl_803D8768[mode]);
+    } else {
+        fn_803927B0(0);
+    }
+    fn_8035E0C8(arg0);
+}
+#pragma pop
 
 void fn_8035E35C(void *arg0) {
     void *fn_80372FB4();
