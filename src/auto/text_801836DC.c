@@ -8744,6 +8744,24 @@ void fn_801CFFDC(s32 arg0, s32 arg1) {
     fn_801CFFEC(arg1, arg0);
 }
 
+#pragma cplusplus off
+void *fn_801D0128(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    void fn_801D020C(void *);
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_80407488[];
+    extern M2C_UNK lbl_80407390[];
+
+    fn_80093C3C(arg0, arg1, 0x1009);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80407488;
+    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    fn_801D020C(arg0);
+    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
+    fn_8009518C(arg0, lbl_80407390);
+    return arg0;
+}
+#pragma cplusplus reset
+
 #pragma push
 #pragma auto_inline off
 void fn_801D020C(void *arg0) {
