@@ -1,9 +1,58 @@
 /* Functions from 0x8008F6C4 to 0x800924D8, found by decomp-toolkit. */
 #include "common.h"
 
+s32 fn_8008F6C4(void *arg0) {
+    typedef struct Entry {
+        u8 c;
+        s32 value;
+    } Entry;
+    M2C_UNK fn_803AD110(void *, s32);
+    extern const Entry lbl_803B8640[7];
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        if (M2C_FIELD(arg0, u8 *, 0xC) == lbl_803B8640[i].c) {
+            fn_803AD110(arg0, 1);
+            return lbl_803B8640[i].value;
+        }
+    }
+    return -1;
+}
+
+s32 fn_8009094C(void *arg0) {
+    M2C_UNK fn_803AD110(void *, s32);
+    s32 n;
+    u8 c;
+
+    n = 0;
+    while (M2C_FIELD(arg0, s32 *, 0x10) == 0) {
+        c = M2C_FIELD(arg0, u8 *, 0xC);
+        if ((u8) (c - '0') > 9) {
+            return n;
+        }
+        n = n * 10 + c - '0';
+        fn_803AD110(arg0, 1);
+    }
+    return n;
+}
+
 s32 fn_80091F34(void) {
     extern s32 lbl_8056FE10;
     return lbl_8056FE10;
+}
+
+void *fn_80091F3C(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    void fn_80092000(void *);
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_803EA9B0[14];
+    extern M2C_UNK lbl_803EA948[16];
+
+    fn_80093C3C(arg0, arg1, 0x121);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EA9B0;
+    fn_80092000(arg0);
+    fn_8009518C(arg0, lbl_803EA948);
+    return arg0;
 }
 
 void *fn_80091F94(void *arg0, s32 arg1) {
