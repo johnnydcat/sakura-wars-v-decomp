@@ -2788,6 +2788,26 @@ void *fn_800B78EC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_800B7C78(void *arg0, f32 farg0) {
+    typedef struct Entry {
+        u8 pad0[4];
+        f32 unk4;
+        u8 pad8[0x44];
+    } Entry;
+    extern f32 lbl_80571E00;
+    s32 i;
+    f32 t;
+
+    t = farg0 * M2C_FIELD(arg0, f32 *, 0x20);
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x1C) - 1; i++) {
+        t -= M2C_FIELD(arg0, Entry **, 0x14)[i].unk4;
+        if (t < lbl_80571E00) {
+            break;
+        }
+    }
+    return i;
+}
+
 s32 fn_800B81E0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     s32 fn_803A0C8C(s32, s32, f32);
     extern f32 lbl_80571E00;
@@ -3287,6 +3307,29 @@ void fn_800BC730(void) {
     if (lbl_8056FE78 != 0) {
         fn_800B95D0((void *) lbl_8056FE78);
     }
+}
+
+void *fn_800BC744(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_800177E8(void *, s32);
+    void *fn_8001787C(s32);
+    void *fn_800AEEC0();
+    void fn_800BC8F0(void *);
+    extern M2C_UNK lbl_803EC788[14];
+    void *temp_r3;
+    void *var_r4;
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, s32 *, 0) = 0x5845544D;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC788;
+    fn_800BC8F0(arg0);
+    temp_r3 = fn_8001787C(0x168);
+    var_r4 = temp_r3;
+    if (temp_r3 != NULL) {
+        var_r4 = fn_800AEEC0(temp_r3, arg0, arg2, arg3, arg4, 0, 0);
+    }
+    M2C_FIELD(arg0, void **, 0x34) = var_r4;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    return arg0;
 }
 
 void *fn_800BC884(void *arg0, s32 arg1) {
