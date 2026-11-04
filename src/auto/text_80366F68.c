@@ -2650,6 +2650,22 @@ void fn_803798E0(s32 *arg0) {
     *arg0 = 1;
 }
 
+#pragma dont_inline on
+u32 fn_803798EC(u8 *arg0) {
+    s32 fn_80379B5C(void *);
+    s32 fn_80379B54(void *);
+    void fn_803798E0(s32 *);
+    s32 sp8;
+    s32 temp_r31;
+
+    temp_r31 = fn_80379B5C(arg0 + 4);
+    if (((s32 (*)(s32 *, s32))fn_80379B54(arg0 + 4))(&sp8, temp_r31) == 0) {
+        fn_803798E0((s32 *)arg0);
+    }
+    return sp8;
+}
+#pragma dont_inline reset
+
 s32 fn_80379958(void *arg0) {
     u32 fn_803798EC();
     s32 temp_r4;
