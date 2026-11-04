@@ -2461,6 +2461,19 @@ u32 fn_8001ED38(void *arg0) {
     return 0;
 }
 
+s32 fn_8001ED50(void *arg0, u32 arg1) {
+    void *temp_r6;
+
+    temp_r6 = M2C_FIELD(arg0, void **, 0xC);
+    if (arg1 < M2C_FIELD(temp_r6, u32 *, 0x24)) {
+        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+        M2C_FIELD(arg0, s32 *, 0x18) = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(temp_r6, s32 **, 0x28)[arg1];
+        return 1;
+    }
+    return 0;
+}
+
 void fn_8001FEB8(void *arg0) {
     M2C_UNK fn_8001E134(s32);
     fn_8001E134(M2C_FIELD(arg0, s32 *, 8));
