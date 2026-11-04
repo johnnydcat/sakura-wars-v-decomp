@@ -1685,6 +1685,40 @@ void fn_800A1794(void) {
     fn_800A1670();
 }
 
+void fn_800A1798(void *arg0) {
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8000ED4C(const char *, ...);
+    extern char lbl_803EBF94[];
+    Variant v;
+    void *obj;
+    s32 count;
+    s32 *stack;
+
+    stack = (s32 *) (M2C_FIELD(arg0, s32 *, 0x294) + 0x524);
+    if (*stack == 0) {
+        fn_8000ED4C(lbl_803EBF94);
+        *stack = 0x3F;
+    } else {
+        *stack = *stack - 1;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x294), s32 *, 0x628) = stack[*stack + 1];
+    v.obj = NULL;
+    v.value.i = 0;
+    v.type = 0;
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
 void fn_800A1B60(void) {
     M2C_UNK fn_800A19D4();
     fn_800A19D4();
