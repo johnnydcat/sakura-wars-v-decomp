@@ -7908,7 +7908,7 @@ void *fn_8011EEE8(void *arg0) {
     extern const u8 lbl_803BD190[];
     extern u8 lbl_803FD698[];
     extern const f32 lbl_80572940;
-    const struct { u8 a[0x38]; u8 b[0x2A0]; u8 c[0x1C]; u8 d[0x1C]; } *tbl = (const void *) lbl_803BD190;
+    s32 tbl = (s32) lbl_803BD190;
 
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FD698;
@@ -7918,12 +7918,12 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = &tbl->a[0];
+        M2C_FIELD(arg0, s32 *, 0x68) = tbl + 0;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
-        M2C_FIELD(arg0, const void **, 0x70) = &tbl->b[0];
+        M2C_FIELD(arg0, s32 *, 0x70) = tbl + 0x38;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
-        M2C_FIELD(arg0, const void **, 0x78) = &tbl->c[0];
-        M2C_FIELD(arg0, const void **, 0x7C) = &tbl->d[0];
+        M2C_FIELD(arg0, s32 *, 0x78) = tbl + 0x2D8;
+        M2C_FIELD(arg0, s32 *, 0x7C) = tbl + 0x2F4;
     }
     return arg0;
 }
@@ -9199,6 +9199,27 @@ M2C_UNK fn_80128984(void *arg0, s32 arg1) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
                 fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
+M2C_UNK fn_801289F4(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037E394(void *, s32);
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            fn_8037E394((char *) arg0 + 0x60, -1);
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *) arg0 + 0x34, 0);
                 fn_80017824(arg0, 0);
             }
         }
