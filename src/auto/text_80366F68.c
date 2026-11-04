@@ -1,15 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
-static inline void Vec3_setScaledAdd(f32 *out, f32 x, f32 y, f32 z, const f32 *dir, f32 scale) {
-    out[0] = (dir[0] * scale) + x;
-    out[1] = (dir[1] * scale) + y;
-    out[2] = (dir[2] * scale) + z;
-}
-
-static inline u32 Align64(u32 x) {
-    return (x + 0x3F) & ~0x3F;
-}
 
 typedef struct {
     s32 count;
@@ -1190,6 +1181,31 @@ void fn_8036B8D0(void *arg0, s32 arg1) {
 s32 fn_8036B8D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50);
 }
+
+s32 fn_8036B998(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80362AA4(s32, s32, s32);
+    void *fn_8036B608(void *, void *, s32, s32, s32);
+    M2C_UNK fn_803619AC();
+    extern s32 lbl_805709A0;
+    void *obj;
+    void *result;
+
+    obj = fn_80362AA4(lbl_805709A0, 7, 2);
+    if (obj == NULL) {
+        return 0;
+    }
+    result = fn_8036B608(arg0, obj, arg1, arg2, arg3);
+    if (result != NULL) {
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = fn_803619AC;
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 0) = result;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
+        M2C_FIELD(arg0, s32 *, 0xFC) = 1;
+        M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    }
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 #pragma opt_prologue on
 #pragma optimization_level 3
