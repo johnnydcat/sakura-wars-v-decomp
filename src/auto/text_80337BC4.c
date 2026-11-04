@@ -1479,6 +1479,22 @@ s32 fn_80356640(s32 arg0, s32 *arg1) {
     return 0;
 }
 
+extern s64 __OSExpireTime;
+extern s32 __OSExpireSetExpiredFlag;
+extern void (*__OSExpireCallback)(void);
+extern u8 lbl_80435538[];
+s32 fn_80347A50(void *, void *);
+s32 fn_80346F80(void *);
+s32 fn_80346BC0(void *, s32, s32);
+s32 fn_80356A50(void);
+void fn_803525C0(void);
+s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
+void fn_803540A0(void *);
+void fn_80356B90(void);
+BOOL OSPlayTimeIsLimited(void) {
+    return __OSExpireTime != 0;
+}
+
 void fn_803579E0(void) {
     M2C_UNK fn_803578B0();
     fn_803578B0();
