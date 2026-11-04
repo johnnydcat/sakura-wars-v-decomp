@@ -3576,6 +3576,15 @@ void fn_800EE540(void) {
 
 }
 
+void fn_800EE544(void *arg0) {
+    M2C_UNK fn_800B6C20(s32);
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
+        return;
+    }
+    fn_800B6C20((s32) arg0 + 0x5A8);
+}
+
 void fn_800EE604(void *arg0, s32 arg1) {
     M2C_UNK fn_800EE55C(void *, s32, M2C_UNK);
     M2C_UNK var_r5;
