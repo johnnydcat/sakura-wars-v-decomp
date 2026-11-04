@@ -8483,7 +8483,7 @@ s32 fn_80280DD8(void) {
 
 #pragma use_lmw_stmw on
 s32 fn_80280E78(void *arg0) {
-    M2C_UNK fn_802702E0(void *, s32, s32, void *);
+    void fn_802702E0(void *, s32, s32, void *);
     s32 zero;
     s32 i;
     u8 *p;
