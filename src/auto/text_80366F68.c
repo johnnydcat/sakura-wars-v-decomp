@@ -2129,14 +2129,12 @@ s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
     s32 fn_8036DB68(const s32 *, s32, s32, s32, s32, f32);
     extern s32 lbl_805709A0;
     extern const f32 lbl_80575718;
-    void *temp;
     s32 ret;
-    s32 obj;
     s32 saved;
+    s32 obj;
 
     obj = lbl_805709A0;
-    temp = M2C_FIELD(obj, void **, 0x120);
-    saved = M2C_FIELD(temp, s32 *, 0x20);
+    saved = M2C_FIELD(M2C_FIELD(obj, void **, 0x120), s32 *, 0x20);
     ret = fn_8036DB68(arg0, arg1, 0, arg0[5] + 1, 0, lbl_80575718);
     fn_80362BB0(obj);
     M2C_FIELD(M2C_FIELD(obj, void **, 0x120), s32 *, 0x20) = saved;
@@ -5237,6 +5235,24 @@ state1:
     return 0;
 }
 
+M2C_UNK fn_8037BD24(s32 arg0) {
+    s32 fn_8037A67C(void *, void *, s32, s32, s32, s32);
+    struct Triple {
+        s32 a;
+        s32 b;
+        s32 c;
+    };
+    extern struct Triple lbl_80439578;
+    void *obj = (void *) arg0;
+    struct Triple tmp;
+
+    M2C_FIELD(obj, u32 *, 4) = (M2C_FIELD(obj, u32 *, 4) | 0x80000000) & ~0x40000000;
+    tmp = lbl_80439578;
+    if (fn_8037A67C(obj, &tmp, 0, 0, 0, 0) == 0) {
+        M2C_FIELD(obj, u32 *, 4) &= ~0x80000000;
+    }
+}
+
 #pragma dont_inline off
 s32 fn_8037BF84(void) {
     extern s32 lbl_80570A80;
@@ -5919,6 +5935,29 @@ f32 fn_8037E0B4(void *arg0, f32 farg0)
   return (farg0 * ((*((f32 *) (((char *) arg0) + 8))) * farg0)) + ((temp_f5 * ((*((f32 *) (((char *) arg0) + 0))) * temp_f5)) + (temp_f5 * ((lbl_805757D8 * farg0) * (*(new_var = (f32 *) (((char *) arg0) + (4 ^ 0)))))));
 }
 
+f32 *fn_8037E240(f32 *arg0) {
+    f32 a = arg0[0] + arg0[4];
+    f32 b = arg0[4] + arg0[8];
+    f32 c = arg0[1] + arg0[5];
+    f32 d = arg0[5] + arg0[9];
+    f32 e;
+    f32 f;
+
+    arg0[12] = arg0[0];
+    arg0[13] = arg0[1];
+    arg0[14] = arg0[2];
+    arg0[15] = arg0[3];
+    e = arg0[2] + arg0[6];
+    f = arg0[6] + arg0[10];
+    arg0[0] = a;
+    arg0[4] = b;
+    arg0[1] = c;
+    arg0[5] = d;
+    arg0[2] = e;
+    arg0[6] = f;
+    return arg0 + 12;
+}
+
 void *fn_8037E2BC(void *arg0) {
     void fn_8037E42C(void *);
     extern u8 lbl_80439658[16];
@@ -5929,6 +5968,21 @@ void *fn_8037E2BC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439658;
     fn_8037E42C(arg0);
+    return arg0;
+}
+
+void *fn_8037E314(void *arg0, s32 arg1, s32 arg2) {
+    void fn_8037E42C(void *);
+    void fn_8037E458(void *, s32, s32);
+    extern u8 lbl_80439658[];
+
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80439658;
+    fn_8037E42C(arg0);
+    fn_8037E458(arg0, arg1, arg2);
     return arg0;
 }
 
