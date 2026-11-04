@@ -252,6 +252,35 @@ s32 fn_8000B764(void) {
     return 1;
 }
 
+void fn_8000BDBC(s32 arg0) {
+    s32 fn_800B35FC();
+    M2C_UNK fn_8000ECA8(const void *, ...);
+    M2C_UNK fn_8000ED4C(void *, ...);
+    void *fn_8001787C(s32);
+    M2C_UNK fn_800B1874(s32, void *);
+    M2C_UNK fn_800B187C(s32, s32, s32);
+    extern u8 lbl_803DDBE8[];
+    extern u8 lbl_803DDCB0[];
+    extern s32 lbl_8056F4A0;
+    s32 temp_r3;
+    void *temp;
+
+    temp_r3 = fn_800B35FC();
+    if (temp_r3 == 0) {
+        fn_8000ED4C(lbl_803DDCB0 + 0x27);
+        return;
+    }
+    lbl_8056F4A0 = 0;
+    fn_800B1874(temp_r3, lbl_803DDBE8);
+    fn_800B187C(temp_r3, 0, 0);
+    fn_8000ECA8(lbl_803DDCB0 + 0x44);
+    fn_8000ECA8(lbl_803DDCB0 + 0x56, 0x53100);
+    temp = fn_8001787C(0xE8);
+    if (temp != NULL) {
+        fn_8000B5C4(temp, arg0);
+    }
+}
+
 typedef struct {
     s32 x;
     s32 y;
@@ -13567,14 +13596,8 @@ s32 fn_8005F2DC(void) {
 
 void fn_8005F2E4(void *arg0) {
     f32 *p = M2C_FIELD(arg0, f32 **, 0x2C);
-    f32 z = SwapF32p_8004747C(&p[2]);
-    f32 y = SwapF32p_8004747C(&p[1]);
-    f32 x = SwapF32p_8004747C(&p[0]);
 
-    M2C_FIELD(arg0, f32 *, 0x38) = x;
-    M2C_FIELD(arg0, f32 *, 0x3C) = y;
-    M2C_FIELD(arg0, f32 *, 0x40) = z;
-    M2C_FIELD(arg0, f32 *, 0x44) = 1.0f;
+    SetVec4_80031B38((char *) arg0 + 0x38, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), 1.0f);
     M2C_FIELD(arg0, s32 *, 0) |= 0x10000000;
 }
 
