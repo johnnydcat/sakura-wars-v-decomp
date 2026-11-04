@@ -40,13 +40,8 @@ static inline s32 Unk4Or8Set(void) {
 
 static inline s32 Unk0Ready(void) {
     extern void *lbl_8056FFBC;
-    s32 var_r3;
 
-    var_r3 = 0;
-    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0) != 0 && Unk4Or8Set() == 0) {
-        var_r3 = 1;
-    }
-    return var_r3;
+    return M2C_FIELD(lbl_8056FFBC, s32 *, 0) != 0 && Unk4Or8Set() == 0;
 }
 
 static inline void *GetUnk9C(void) {
@@ -1200,6 +1195,15 @@ extern "C" void fn_80196A94(ActorVt *arg0) {
         M2C_FIELD(arg0, s32 *, 4) |= 0x08000000;
     }
 }
+
+void fn_80197718(void *arg0, s32 arg1) {
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    if (arg1 == 0x1E) {
+        M2C_FIELD(arg0, s32 *, 0x60) = 1;
+        fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
+    }
+}
+
 #pragma cplusplus reset
 
 s32 fn_8019773C(void *arg0) {
