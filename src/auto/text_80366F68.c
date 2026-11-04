@@ -2488,50 +2488,38 @@ void fn_8036CB44(void) {
 
 }
 
-M2C_UNK fn_8036CD14(void *arg0, s32 arg1) {
-    typedef struct Node {
-        s32 unk0;
-        s32 unk4;
-        u8 pad8[8];
-        u8 *unk10;
-        struct Node *unk14;
-        struct Node *unk18;
-        struct Node *unk1C;
-        u8 pad20[0xC];
-        s32 unk2C;
-    } Node;
+M2C_UNK fn_8036CD14(ListObj *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void fn_803725F0(s32, s32);
     s32 fn_803725FC(void *);
     extern u8 lbl_80439290[];
     extern u8 lbl_803DF4E0[];
-    Node *node = arg0;
 
-    if (node != NULL) {
-        node->unk10 = lbl_80439290;
-        if (node->unk4 & 0x20000000) {
-            fn_803725FC(node);
+    if (arg0 != NULL) {
+        arg0->unk10 = lbl_80439290;
+        if (arg0->unk4 & 0x20000000) {
+            fn_803725FC(arg0);
         }
-        if (node->unk2C != 0) {
-            fn_803725F0((s32) node->unk1C, node->unk2C);
+        if (arg0->unk2C != 0) {
+            fn_803725F0((s32) arg0->unk1C, arg0->unk2C);
         }
-        if (node->unk14 != NULL) {
-            node->unk14->unk18 = node->unk18;
+        if (arg0->unk14 != NULL) {
+            arg0->unk14->unk18 = arg0->unk18;
         } else {
-            node->unk1C->unk18 = node->unk18;
+            arg0->unk1C->unk18 = arg0->unk18;
         }
-        if (node->unk18 != NULL) {
-            node->unk18->unk14 = node->unk14;
+        if (arg0->unk18 != NULL) {
+            arg0->unk18->unk14 = arg0->unk14;
         }
-        if (node != NULL) {
-            node->unk10 = lbl_803DF4E0;
-            node->unk0 = 0x44414544;
+        if (arg0 != NULL) {
+            arg0->unk10 = lbl_803DF4E0;
+            arg0->unk0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(node);
+            fn_8000D810(arg0);
         }
     }
-    return (M2C_UNK) node;
+    return (M2C_UNK) arg0;
 }
 
 void fn_8036D040(s32 arg0) {
@@ -6559,6 +6547,38 @@ s32 fn_8037CA3C(void *arg0, s32 arg1) {
         return node->value;
     }
     return 0;
+}
+
+void fn_8037CAE8(char *dst, char *path, char *tail, s32 absolute) {
+    s32 started;
+    char c;
+
+    started = 0;
+    if (absolute != 0 && *path != '/' && *path != '\\') {
+        *dst++ = '/';
+    }
+    while ((c = *path) != 0) {
+        if (absolute == 0 && started == 0) {
+            if (c == '/' || c == '\\') {
+                started = 1;
+                path++;
+            }
+        } else {
+            *dst = c;
+            path++;
+            if (c == '\\') {
+                *dst = '/';
+            }
+            if (*path == 0 && *(u8 *)dst != '/') {
+                *++dst = '/';
+            }
+            dst++;
+        }
+    }
+    while (*tail != 0) {
+        *dst++ = *tail++;
+    }
+    *dst = 0;
 }
 
 #pragma dont_inline reset
