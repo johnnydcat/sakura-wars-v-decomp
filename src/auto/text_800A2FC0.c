@@ -9,6 +9,16 @@ struct VTask {
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
 };
 extern "C" M2C_UNK fn_8000D810(void *);
+struct VMotion {
+    u8 pad[4];
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03(s32 arg1, s32 arg2);
+    virtual void v04();
+    virtual void v05();
+    virtual void v06(s32 arg1);
+};
 struct VRelease {
     u8 pad[4];
     virtual void release(s32 arg);
