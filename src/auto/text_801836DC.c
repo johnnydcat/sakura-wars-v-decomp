@@ -7315,10 +7315,10 @@ extern "C" void fn_801BACF8(void *arg0) {
     state = M2C_FIELD(arg0, s32 *, 0x50);
     if ((u32) (state - 6) > 1) {
         switch (state) {
-        case 0:
-            break;
         case 2:
             fn_801BAA1C(arg0);
+            break;
+        case 0:
             break;
         default:
             M2C_FIELD(arg0, s32 *, 0x50) = 6;
