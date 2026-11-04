@@ -80,6 +80,22 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
     return 1;
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_8021864C(void *arg0, void *arg1, s32 arg2) {
+    const u8 *p1 = (const u8 *) arg0 - 1;
+    const u8 *p2 = (const u8 *) arg1 - 1;
+    u32 n = arg2 + 1;
+
+    while (--n != 0) {
+        if (*++p1 != *++p2) {
+            return *p1 < *p2 ? -1 : 1;
+        }
+    }
+    return 0;
+}
+#pragma pop
+
 void fn_80218698(void *dst, const void *src, u32 n) {
     u8 *d2;
     u8 *cpd;
