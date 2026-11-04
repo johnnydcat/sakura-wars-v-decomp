@@ -16,7 +16,7 @@ typedef struct {
     u8 pad[0x98];
 } Table80083BC4;
 
-static Table80083BC4 lbl_803E9250 = { 0 };
+static Table80083BC4 lbl_803E9250 = { { { { 1 } } } };
 static Vec3i lbl_803E9338 = { 1, 1, 1 };
 static Vec3i lbl_803E9344 = { 1, 1, 1 };
 static Vec3i lbl_803E9350 = { 1, 1, 1 };
