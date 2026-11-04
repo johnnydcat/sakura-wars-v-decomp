@@ -21,6 +21,8 @@ static inline s32 *GetChannelSlot(void *obj, char *entry, s32 ch) {
     return GetBankSlot(obj, *(u8 *) (entry + ch + 0x10));
 }
 
+s32 fn_802AF000();
+
 typedef struct BitPool {
     s32 base;
     s32 unk4;
@@ -484,31 +486,27 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
 
 void fn_802AAD60(void *arg0, s32 arg1) {
     M2C_UNK fn_802ADC90(void *, s32, s32, s32);
-    s32 a1;
-    void *a0;
     s32 level;
     char *entry;
     s32 j;
     void *obj;
     s32 i;
 
-    a0 = arg0;
-    a1 = arg1;
     level = OSDisableInterrupts();
-    entry = (char *) a0 + 0xB58;
-    for (j = 0; j < M2C_FIELD(a0, s32 *, 0x80C); j++) {
+    entry = (char *) arg0 + 0xB58;
+    for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x80C); j++) {
         if (*(u8 *) entry != 0) {
             obj = M2C_FIELD(entry, void **, 4);
             if (obj != NULL) {
                 for (i = 0; i < M2C_FIELD(entry, s32 *, 0xC); i++) {
-                    fn_802ADC90(obj, i, *GetChannelSlot(a0, entry, i), M2C_FIELD(a0, s32 *, 0xF0) + a1 * M2C_FIELD(a0, s32 *, 0xE8));
+                    fn_802ADC90(obj, i, *GetChannelSlot(arg0, entry, i), M2C_FIELD(arg0, s32 *, 0xF0) + arg1 * M2C_FIELD(arg0, s32 *, 0xE8));
                 }
             }
         }
         entry += 0x38;
     }
     OSRestoreInterrupts(level);
-    M2C_FIELD(a0, u8 *, 0x10D) = 1;
+    M2C_FIELD(arg0, u8 *, 0x10D) = 1;
 }
 
 M2C_UNK fn_802AB080(void *arg0) {
