@@ -17,7 +17,22 @@ struct VChild {
     virtual void v10();
     virtual void destroy();
 };
+struct DelObj {
+    u8 pad[0x10];
+    virtual ~DelObj();
+};
 #pragma cplusplus off
+
+typedef struct {
+    union {
+        f32 f;
+        s32 i;
+    } value;
+    void *obj;
+    s32 unk8;
+    s32 unkC;
+    s32 type;
+} Variant;
 
 void *fn_80076DB4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     M2C_UNK fn_800177E8();
