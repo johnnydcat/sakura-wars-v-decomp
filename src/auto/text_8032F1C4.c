@@ -163,7 +163,7 @@ u16 fn_8032F500(u8 **arg0) {
     u16 c = *s;
 
     if (!(c & 0x80)) {
-        (*arg0)++;
+        *arg0 += 1;
     } else if ((c & 0xE0) == 0xC0) {
         c = ((c & 0x1F) << 6) | (s[1] & 0x3F);
         *arg0 += 2;
@@ -493,6 +493,14 @@ void *fn_80331390(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+M2C_UNK fn_80331650(void *arg0) {
+    M2C_FIELD(arg0, void **, 0) = lbl_804254B0;
+    M2C_FIELD(arg0, Triple80425448 *, 4) = lbl_80425448;
+    M2C_FIELD(arg0, void **, 0) = lbl_80425458;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
 }
 
 M2C_UNK fn_803316A0(void *arg0, s32 arg1) {
