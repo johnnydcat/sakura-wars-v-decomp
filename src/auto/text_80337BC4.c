@@ -4563,7 +4563,7 @@ s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     found = 0;
     level = OSDisableInterrupts();
     base = ConfBuf_804EF2E0;
-    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)(&base[ItemIDOffsetTblOffset_80570818] + (-arg1 << 1))) != 0)) {
+    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = ((u16 *)(base + ItemIDOffsetTblOffset_80570818))[-arg1]) != 0)) {
         result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
     } else {
         result = 0;
