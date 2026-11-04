@@ -56,6 +56,18 @@ extern "C" s32 OSDisableInterrupts(void);
 extern "C" M2C_UNK OSRestoreInterrupts(s32);
 #pragma cplusplus off
 
+typedef struct AlarmOwner {
+    u8 flags[6];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u8 pad14[0x24];
+    s32 unk38;
+    u8 pad3C[4];
+    u8 alarm0[0x30];
+    u8 alarm1[0x30];
+} AlarmOwner;
+
 typedef struct ListHead {
     s32 count;
     void *next;
@@ -204,27 +216,16 @@ void fn_8029B410(void *arg0) {
     }
 }
 
-void *fn_8029B430(void) {
-    s32 OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK __register_global_object(void *, void *, void *);
-    void *fn_8029B4C0(void *, s32);
-    extern ListHead lbl_8048BF24;
-    extern u8 lbl_8048BF18[];
-    extern s8 lbl_80570188;
+#pragma cplusplus on
+extern "C" void *fn_8029B430(void) {
     s32 level;
-    ListHead *ret;
 
     level = OSDisableInterrupts();
-    if (lbl_80570188 == 0) {
-        __register_global_object(ListHead_init(&lbl_8048BF24), fn_8029B4C0, lbl_8048BF18);
-        lbl_80570188 = 1;
-    }
-    ret = (ListHead *) ((u8 *) &lbl_8048BF24);
+    static ListObj list;
     OSRestoreInterrupts(level);
-    return ret;
+    return &list;
 }
-
+#pragma cplusplus off
 void *fn_8029B4C0(void *arg0, s32 arg1) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -290,7 +291,6 @@ void *fn_8029B810(void *arg0, s32 arg1) {
 void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_802B29A0(void *, s32, s32);
     void fn_802B2A70(void *);
-    s32 fn_803039D0(s32);
     extern u8 lbl_80415980[];
     s32 result;
 
@@ -300,7 +300,8 @@ void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s3
     if (arg2 < 0x78) {
         return NULL;
     }
-    if ((result = fn_803039D0(arg3)) < 0) {
+    result = fn_803039D0_checked(arg3);
+    if (result < 0) {
         return NULL;
     }
     if (arg1 != NULL) {
