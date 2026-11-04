@@ -740,11 +740,7 @@ void fn_80229570(s32 arg0, s32 arg1, s32 arg2) {
         0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000,
     };
 
-    if (arg2 != 0) {
-        code[0] = ((u32) arg1 << 21) | 0xF0030000;
-    } else {
-        code[0] = ((u32) arg1 << 21) | 0xE0030000;
-    }
+    code[0] = arg2 != 0 ? ((u32) arg1 << 21) | 0xF0030000 : ((u32) arg1 << 21) | 0xE0030000;
     fn_80229828(arg0, (M2C_UNK (*)(s32, M2C_UNK *)) code);
 }
 
@@ -3306,8 +3302,7 @@ s32 fn_80253308(void *arg0) {
 
 void fn_80253310(void *arg0, s32 arg1) {
     M2C_UNK fn_8024DEF4(void *, s32);
-    M2C_UNK fn_8024E82C(s32);
-    fn_8024E82C(M2C_FIELD(arg0, s32 *, 0x5C));
+    ((M2C_UNK (*)(s32, s32)) fn_8024E82C)(M2C_FIELD(arg0, s32 *, 0x5C), arg1);
     fn_8024DEF4(arg0, arg1);
 }
 
