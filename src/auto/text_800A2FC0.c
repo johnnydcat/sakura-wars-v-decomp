@@ -5986,6 +5986,20 @@ void fn_800D3E9C(void *arg0) {
     fn_800D3830(arg0);
 }
 
+void fn_800D3EE8(void *arg0) {
+    M2C_UNK fn_800D3C6C(void *, s32);
+    void fn_800D3DE4(s32, s32);
+    s32 temp_r0;
+
+    fn_800D3DE4((s32) arg0, 1);
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x58) + 1;
+    M2C_FIELD(arg0, s32 *, 0x58) = temp_r0;
+    if (temp_r0 >= 6) {
+        M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    }
+    fn_800D3C6C(arg0, 1);
+}
+
 void fn_800D3F40(void *arg0) {
     M2C_UNK fn_800D3C6C(void *, s32);
     void fn_800D3DE4(s32, s32);
