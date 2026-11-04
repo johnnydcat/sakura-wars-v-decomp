@@ -6954,6 +6954,22 @@ s32 fn_80029C5C(void) {
     return 0x26B;
 }
 
+void fn_80029C64(void *arg0) {
+    f32 fn_80022DB8(void *, u32);
+    u8 *p;
+    s32 i;
+    u32 raw;
+
+    i = 0;
+    p = arg0;
+    do {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x1C);
+        M2C_FIELD(p, f32 *, 0x6C) = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        i++;
+        p += 0x24;
+    } while (i < 3);
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8002A31C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
