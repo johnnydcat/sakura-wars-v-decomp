@@ -11117,6 +11117,44 @@ extern "C" void fn_801CC9F0(void *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_801CCA8C(void *arg0) {
+    M2C_UNK fn_8037D0E8(void *, s32);
+    extern void *lbl_8057001C;
+    DelObjC *owned;
+    void *inner;
+    u32 flag;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x54)) {
+    case 0:
+        owned = M2C_FIELD(arg0, DelObjC **, 0x38);
+        if (owned != NULL) {
+            inner = M2C_FIELD(owned, void **, 0);
+            flag = inner != NULL ? M2C_FIELD(inner, u32 *, 4) & 0x80000000 : 0;
+            if (flag != 0) {
+                break;
+            }
+        }
+        if (owned != NULL) {
+            delete owned;
+            M2C_FIELD(arg0, void **, 0x38) = NULL;
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x50) == 0 && M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+            fn_8037D0E8(M2C_FIELD(arg0, void **, 0x3C), 0);
+        }
+        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        if (arg0 == lbl_8057001C) {
+            lbl_8057001C = NULL;
+        }
+        M2C_FIELD(arg0, s32 *, 0x54) += 1;
+    case 1:
+        return 1;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_801CCE20(void *arg0, s32 arg1, s32 arg2) {
