@@ -4771,17 +4771,7 @@ void __OSStartPlayRecord(void) {
     }
 }
 
-static inline u32 __OSCalcStateChecksum(const u32 *p) {
-    u32 sum = 0;
-    s32 i;
-
-    for (i = 0; i < 7; i++) {
-        sum += p[i + 1];
-    }
-    return sum;
-}
-
-#pragma auto_inline off
+#pragma dont_inline on
 M2C_UNK __OSWriteStateFlags(void *arg0) {
     extern u32 lbl_804EF020[8];
     extern char lbl_804353A8[];
