@@ -62,6 +62,8 @@ extern "C" M2C_UNK fn_80164F2C(Model *, void *, s32);
 void fn_8015C6F0(void *);
 void fn_8015D2A8(void *, s32);
 extern const f32 lbl_805730C8;
+extern f32 lbl_805730D8;
+extern f32 lbl_80573100;
 
 void fn_80157C6C(s32 arg0) {
     M2C_UNK fn_8015709C(s32);
@@ -265,15 +267,14 @@ void fn_8015BFC8(void *arg0) {
     }
 }
 
-void fn_8015C030(void *arg0) {
+f32 fn_8015C030(void *arg0) {
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_805730A0;
 
-    if ((M2C_FIELD(arg0, s32 *, 4) & 0x80) == 0) {
-        fn_8015A540(arg0, lbl_805730A0);
-    } else {
-        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) | 4;
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x80) == 0) {
+        return fn_8015A540(arg0, lbl_805730A0);
     }
+    M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) | 4;
 }
 
 void fn_8015C054(void *arg0) {
