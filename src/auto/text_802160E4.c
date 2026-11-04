@@ -802,6 +802,56 @@ s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK strcpy(void *dst, void *src) {
+    u8 *destb = (u8 *)dst;
+    const u8 *fromb = (const u8 *)src;
+    u32 w;
+    u32 t;
+    u32 align;
+
+    align = (u32)fromb & 3;
+    if (((u32)destb & 3) != align) {
+        goto bytecopy;
+    }
+    if (align != 0) {
+        if ((*destb = *fromb) == 0) {
+            return (M2C_UNK)dst;
+        }
+        for (align = 3 - align; align != 0; align--) {
+            if ((*++destb = *++fromb) == 0) {
+                return (M2C_UNK)dst;
+            }
+        }
+        ++destb;
+        ++fromb;
+    }
+    w = *(const u32 *)fromb;
+    t = w + 0xFEFEFEFF;
+    t &= ~w;
+    t &= 0x80808080;
+    if (t != 0) {
+        goto bytecopy;
+    }
+    destb -= 4;
+    do {
+        *(u32 *)(destb += 4) = w;
+        w = *(const u32 *)(fromb += 4);
+        t = w + 0xFEFEFEFF;
+        t &= ~w;
+        t &= 0x80808080;
+    } while (t == 0);
+    destb += 4;
+bytecopy:
+    if ((*destb = *fromb) == 0) {
+        return (M2C_UNK)dst;
+    }
+    do {
+    } while ((*++destb = *++fromb) != 0);
+    return (M2C_UNK)dst;
+}
+
 u8 *fn_8021C6BC(u8 *str, u8 *pat) {
     u8 *s1 = str - 1;
     u32 c1;
@@ -1047,11 +1097,7 @@ s32 fwide(void *file, s32 mode) {
     FileMode m;
     s32 orientation;
 
-    if (file == NULL) {
-        return 0;
-    }
-    m = M2C_FIELD(file, FileMode *, 4);
-    if (m.file_kind == 0) {
+    if (file == NULL || (m = M2C_FIELD(file, FileMode *, 4), m.file_kind == 0)) {
         return 0;
     }
     orientation = m.file_orientation;
