@@ -604,6 +604,14 @@ s32 fn_8038DAF8(void **arg0, u32 arg1) {
     return -1;
 }
 
+void fn_8038DC1C(void *arg0) {
+    s32 fn_8038DB3C(void *);
+    s32 i = fn_8038DB3C(arg0);
+
+    M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD((s32 *)arg0 + i, s32 *, 0x10);
+    M2C_FIELD(arg0, s16 *, 0xE) = i;
+}
+
 void fn_8038DE78(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
