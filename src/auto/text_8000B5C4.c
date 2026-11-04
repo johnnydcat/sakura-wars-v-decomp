@@ -62,6 +62,11 @@ struct VTask {
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" void fn_800121F0(s32);
+struct VBase48 {
+    u8 pad[0x48];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06();
+};
 struct VBase4 {
     u8 pad[4];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
