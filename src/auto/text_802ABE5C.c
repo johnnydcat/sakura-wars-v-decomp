@@ -43,6 +43,33 @@ void fn_802AC050(void *arg0) {
     p[2] = (s32) ((char *) arg0 + 4);
 }
 
+void fn_802AC4E0(void *arg0) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK OSSleepThread(void *);
+    s32 fn_802AC250(void *);
+    s32 level;
+
+    level = OSDisableInterrupts();
+    M2C_FIELD(arg0, u8 *, 0x28) = 0;
+    while (fn_802AC250(arg0) == 0 && M2C_FIELD(arg0, u8 *, 0x28) == 0) {
+        OSSleepThread((u8 *) arg0 + 0x2C);
+    }
+    OSRestoreInterrupts(level);
+}
+
+void fn_802AC550(void *arg0) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_803545C0(void *);
+    s32 level;
+
+    level = OSDisableInterrupts();
+    M2C_FIELD(arg0, u8 *, 0x28) = 1;
+    fn_803545C0((u8 *) arg0 + 0x2C);
+    OSRestoreInterrupts(level);
+}
+
 void fn_802AC5A0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x318) = 0;
     M2C_FIELD(arg0, s8 *, 0x31C) = 0;
@@ -196,6 +223,24 @@ void fn_802AD8A0(void *arg0,s32 arg1,f32 farg0){
  M2C_FIELD(p,f32 *,0xD4)=farg0;
  M2C_FIELD(arg0,u16 *,0xA2)|=0x10;
  }
+}
+
+void fn_802AD8E0(void *arg0,s32 arg1,volatile void *arg2){
+ void *p=(char *)arg0+arg1*0x18;
+ f32 f,e,d,c,b,a;
+ a=M2C_FIELD(arg2,volatile f32 *,0);
+ b=M2C_FIELD(arg2,f32 *,4);
+ c=M2C_FIELD(arg2,f32 *,8);
+ d=M2C_FIELD(arg2,f32 *,12);
+ M2C_FIELD(p,f32 *,44)=a;
+ e=M2C_FIELD(arg2,f32 *,16);
+ M2C_FIELD(p,f32 *,48)=b;
+ f=M2C_FIELD(arg2,f32 *,20);
+ M2C_FIELD(p,f32 *,52)=c;
+ M2C_FIELD(p,f32 *,56)=d;
+ M2C_FIELD(p,f32 *,60)=e;
+ M2C_FIELD(p,f32 *,64)=f;
+ M2C_FIELD(arg0,u16 *,0xA2)|=0x3C;
 }
 
 s32 fn_802ADAE0(void *arg0) {
