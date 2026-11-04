@@ -1,6 +1,19 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VObj {
+    virtual void slot0();
+    virtual void slot1();
+    virtual s32 slot2(s32, s32);
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void *slot7();
+};
+#pragma cplusplus reset
+
 
 
 void *fn_80294970(void *arg0, s32 arg1) {
