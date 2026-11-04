@@ -4393,6 +4393,23 @@ void fn_80360F2C(void) {
     lbl_80570980 = 0;
 }
 
+s32 fn_80360FBC(void) {
+    M2C_UNK fn_8039F0B8();
+    extern f32 lbl_80570984;
+    extern f32 lbl_80570988;
+    extern f32 lbl_8057098C;
+    extern f32 lbl_80570990;
+    extern const f32 lbl_80575660;
+    extern const f32 lbl_80575664;
+
+    fn_8039F0B8();
+    lbl_80570984 = lbl_80575660;
+    lbl_80570988 = lbl_80575660;
+    lbl_8057098C = lbl_80575664;
+    lbl_80570990 = lbl_80575664;
+    return 1;
+}
+
 s32 fn_80360FF8(void) {
     M2C_UNK fn_8039F0EC();
     fn_8039F0EC();
