@@ -1,6 +1,11 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
 
+static inline s32 GetPriority(void *obj) {
+    s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
+    return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
+}
+
 typedef struct BitPool {
     s32 base;
     s32 unk4;
@@ -277,6 +282,48 @@ s32 fn_802A8950(void *arg0) {
     return 1;
 }
 
+void *fn_802A8CA0(void *arg0) {
+    M2C_UNK fn_80298840(void *);
+    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    M2C_UNK fn_8029CC20(void *, void *, s32, s32);
+    M2C_UNK fn_80351990(void *);
+    extern M2C_UNK fn_802AB4B0[];
+    extern M2C_UNK fn_802A8DF0[];
+    extern u8 lbl_80415E00[];
+    extern u8 lbl_80415E60[];
+    extern u8 lbl_804A6520[];
+    extern u8 lbl_805701C0;
+    s32 zero;
+
+    fn_80298840(arg0);
+    zero = 0;
+    M2C_FIELD(arg0, void **, 0) = lbl_80415E00;
+    M2C_FIELD(arg0, s32 *, 0xB4) = zero;
+    M2C_FIELD(arg0, s32 *, 0xB8) = zero;
+    M2C_FIELD(arg0, void **, 0xBC) = lbl_80415E00 + 0x24;
+    M2C_FIELD(arg0, u8 *, 0x100) = zero;
+    M2C_FIELD(arg0, u8 *, 0x101) = zero;
+    M2C_FIELD(arg0, s32 *, 0x158) = zero;
+    M2C_FIELD(arg0, s32 *, 0x15C) = zero;
+    M2C_FIELD(arg0, u8 *, 0x160) = zero;
+    M2C_FIELD(arg0, void **, 0x154) = lbl_80415E60;
+    M2C_FIELD(arg0, s32 *, 0x164) = zero;
+    M2C_FIELD(arg0, s32 *, 0x168) = zero;
+    M2C_FIELD(arg0, s32 *, 0x170) = zero;
+    M2C_FIELD(arg0, s32 *, 0x174) = zero;
+    M2C_FIELD(arg0, void **, 0x178) = (char *) arg0 + 0x178;
+    M2C_FIELD(arg0, void **, 0x17C) = (char *) arg0 + 0x178;
+    M2C_FIELD(arg0, s32 *, 0x180) = zero;
+    fn_80215630((char *) arg0 + 0x184, fn_802AB4B0, fn_802A8DF0, 0x34, 0x20);
+    M2C_FIELD(arg0, s32 *, 0x808) = zero;
+    if (lbl_805701C0 == 0) {
+        fn_80351990(lbl_804A6520);
+        lbl_805701C0 = 1;
+    }
+    fn_8029CC20((char *) arg0 + 0x180, (char *) arg0 + 0x184, 0x680, 0x34);
+    return arg0;
+}
+
 void *fn_802A8D90(void *arg0, s32 arg1) {
     M2C_UNK fn_802ABEA0(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -321,7 +368,10 @@ extern "C" M2C_UNK fn_802A9170(s32 arg0) {
 extern "C" s32 fn_802ABEE0(void);
 extern "C" M2C_UNK fn_802AC070(s32, s32, s32);
 extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 p;
+    s32 q;
+    s32 a;
+    s32 b;
+    s32 c;
 
     fn_803519D0(fn_802A7B20() + 0x354);
     M2C_FIELD(arg0, s32 *, 0x808) = arg1;
@@ -331,16 +381,20 @@ extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, u8 *, 0x105) = 0;
     M2C_FIELD(arg0, u8 *, 0x106) = 0;
     M2C_FIELD(arg0, u8 *, 0x101) = 1;
-    p = arg0;
+    q = arg0;
     if (arg0 != 0) {
-        p = arg0 + 0xB4;
+        q = arg0 + 0xB4;
     }
-    fn_802A7F50(fn_802A7B20(), p);
+    fn_802A7F50(fn_802A7B20(), q);
+    q = arg0 + 0x154;
+    a = M2C_FIELD(arg0, s32 *, 0x808);
+    b = M2C_FIELD(arg0, s32 *, 0x14C);
+    c = M2C_FIELD(arg0, s32 *, 0x150);
     M2C_FIELD(arg0, s32 *, 0x164) = arg0;
-    M2C_FIELD(arg0, s32 *, 0x168) = M2C_FIELD(arg0, s32 *, 0x808);
-    M2C_FIELD(arg0, s32 *, 0x16C) = M2C_FIELD(arg0, s32 *, 0x14C);
-    M2C_FIELD(arg0, s32 *, 0x170) = M2C_FIELD(arg0, s32 *, 0x150);
-    fn_802AC070(fn_802ABEE0(), arg0 + 0x154, 1);
+    M2C_FIELD(arg0, s32 *, 0x168) = a;
+    M2C_FIELD(arg0, s32 *, 0x16C) = b;
+    M2C_FIELD(arg0, s32 *, 0x170) = c;
+    fn_802AC070(fn_802ABEE0(), q, 1);
     fn_80351AB0(fn_802A7B20() + 0x354);
     return 1;
 }
@@ -750,7 +804,6 @@ void fn_802ABCF0(void *arg0) {
     s32 node;
     s32 sum;
     char *it;
-    char *end;
     s32 other;
     s32 sum2;
 
@@ -761,9 +814,7 @@ void fn_802ABCF0(void *arg0) {
     fn_803519D0(lock);
     node = (s32) arg0 + 0xF0;
     fn_802B1960(list + 4, node);
-    it = *(char **) (list + 8);
-    end = (char *) list + 8;
-    for (; it != end; it = *(char **) it) {
+    for (it = *(char **) (list + 8); it != (char *) list + 8; it = *(char **) it) {
         sum2 = *(u8 *) (it - 0x58) + *(s32 *) (it - 0xA0);
         other = sum2 > 0x7F ? 0x7F : (sum2 < 0 ? 0 : sum2);
         if (prio < other) {
