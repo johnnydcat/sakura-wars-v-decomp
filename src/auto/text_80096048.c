@@ -684,6 +684,35 @@ extern "C" s32 fn_80096F90(s32 arg0, Msg *msg) {
     }
     return 0;
 }
+
+#pragma cplusplus off
+void *fn_80097208(void *arg0, s32 arg1) {
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    M2C_UNK fn_800B6A00(void *, s32);
+    M2C_UNK fn_802157A0(s32, void *);
+    extern u8 lbl_803EADA0[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EADA0;
+        if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
+            fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x38));
+            M2C_FIELD(arg0, s32 *, 0x38) = 0;
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+            fn_802157A0(M2C_FIELD(arg0, s32 *, 0x34), fn_800969F4);
+            M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        }
+        fn_800B6A00((char *) arg0 + 0x50, -1);
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
