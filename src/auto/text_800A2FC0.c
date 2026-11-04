@@ -1340,6 +1340,8 @@ u32 fn_800AD438(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
 #pragma use_lmw_stmw reset
 
 s32 fn_800AD4D0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 temp;
+
     if (arg2 >= arg1) {
         return arg1 + ((u32) ((arg3 * (arg2 - arg1)) + 0xFF) >> 8U);
     }
@@ -1926,13 +1928,17 @@ void *fn_800B4ED0(void *arg0, s32 arg1) {
 void fn_800B4F3C(void *arg0) {
     extern f32 lbl_80571DD0;
     extern f32 lbl_80571DD4;
+    f32 zero;
+    f32 one;
 
+    zero = lbl_80571DD0;
+    one = lbl_80571DD4;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80571DD0;
-    M2C_FIELD(arg0, f32 *, 0x40) = lbl_80571DD0;
-    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80571DD0;
-    M2C_FIELD(arg0, f32 *, 0x48) = lbl_80571DD4;
+    M2C_FIELD(arg0, f32 *, 0x3C) = zero;
+    M2C_FIELD(arg0, f32 *, 0x40) = zero;
+    M2C_FIELD(arg0, f32 *, 0x44) = zero;
+    M2C_FIELD(arg0, f32 *, 0x48) = one;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
@@ -1941,6 +1947,7 @@ void fn_800B4F3C(void *arg0) {
 void fn_800B4F78(void *arg0) {
     void *e;
     void *next;
+    void *e2;
 
     while ((e = M2C_FIELD(arg0, void **, 0x34)) != NULL) {
         next = M2C_FIELD(e, void **, 0x24);
@@ -1950,9 +1957,9 @@ void fn_800B4F78(void *arg0) {
         }
         M2C_FIELD(arg0, void **, 0x34) = next;
     }
-    while ((e = M2C_FIELD(arg0, void **, 0x38)) != NULL) {
-        next = M2C_FIELD(e, void **, 8);
-        fn_8000D810(e);
+    while ((e2 = M2C_FIELD(arg0, void **, 0x38)) != NULL) {
+        next = M2C_FIELD(e2, void **, 8);
+        fn_8000D810(e2);
         M2C_FIELD(arg0, void **, 0x38) = next;
     }
 }
@@ -3968,6 +3975,19 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
     }
     M2C_FIELD(arg0, s32 *, 0xB8) = value;
     fn_8001788C((s32) arg0, (void *) (lbl_803B9B58 + 0x11A));
+}
+
+M2C_UNK fn_800C9F70(s32 arg0) {
+    M2C_UNK fn_8001788C(s32, void *, ...);
+    extern const char lbl_803B9B58[];
+    u32 flags;
+
+    flags = M2C_FIELD(arg0, u32 *, 4) | 0x80000000;
+    M2C_FIELD(arg0, u32 *, 4) = flags;
+    M2C_FIELD(arg0, s32 *, 0xB0) = 1;
+    M2C_FIELD(arg0, s32 *, 0xB4) = -1;
+    M2C_FIELD(arg0, s32 *, 0xB8) = -1;
+    return fn_8001788C(arg0, (void *) (lbl_803B9B58 + 0x12B), 1, flags);
 }
 
 s32 fn_800C9FA4(void *arg0) {
