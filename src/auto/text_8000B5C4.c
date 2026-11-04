@@ -644,6 +644,57 @@ void *fn_8000F2E4(void) {
     return lbl_803B3AD8 + 0xA;
 }
 
+s32 fn_8000F2F4(s32 arg0) {
+    typedef struct Entry {
+        s32 id;
+        u8 pad4[8];
+        s32 unkC;
+        u8 pad10[0xC];
+    } Entry;
+    M2C_UNK fn_8000ED4C(void *, ...);
+    void fn_8000F39C(s32);
+    void fn_800160A8(s32);
+    s32 fn_800160B0(void);
+    s32 fn_80017BB0(void);
+    extern u8 lbl_803B3AE8[];
+    s32 base;
+    Entry *entry;
+    s32 id;
+
+    base = fn_80017BB0();
+    id = fn_800160B0();
+    entry = M2C_FIELD(base, Entry **, 8);
+    if (id == -1) {
+        id = arg0;
+    }
+    fn_800160A8(-1);
+    for (; entry->id != -1; entry++) {
+        if (entry->id == id) {
+            break;
+        }
+    }
+    if (entry->id == id) {
+        fn_8000F39C(entry->unkC);
+        return 1;
+    }
+    fn_8000ED4C(lbl_803B3AE8);
+    return 0;
+}
+
+void fn_8000F4B0(s32 arg0) {
+    s32 fn_8000F60C(u32);
+    s32 fn_8000F660(u32);
+    extern s32 lbl_8043B210[24];
+    s32 temp;
+
+    temp = fn_8000F60C(1);
+    temp = (fn_8000F660(1) + temp) - arg0;
+    M2C_FIELD(lbl_8043B210, s32 *, 0x58) = temp;
+    M2C_FIELD(lbl_8043B210, s32 *, 0x5C) = arg0;
+    M2C_FIELD(lbl_8043B210, s32 *, 0x50) = fn_8000F660(1);
+    M2C_FIELD(lbl_8043B210, s32 *, 0x54) = temp - fn_8000F660(1);
+}
+
 s32 fn_8000F530(void) {
     extern s32 lbl_8043B210[24];
     return M2C_FIELD(lbl_8043B210, s32 *, 0x54);
@@ -2908,6 +2959,13 @@ s32 fn_8002C6BC(void) {
 void fn_8002C6C4(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x38) = (f32) M2C_FIELD(arg0, f32 *, 0x30);
     M2C_FIELD(arg0, f32 *, 0x3C) = (f32) M2C_FIELD(arg0, f32 *, 0x34);
+}
+
+void fn_8002C758(void *arg0) {
+    extern const f32 lbl_805710D0;
+
+    M2C_FIELD(arg0, f32 *, 0x30) = lbl_805710D0;
+    M2C_FIELD(arg0, f32 *, 0x34) = lbl_805710D0;
 }
 
 void fn_8002C894(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
