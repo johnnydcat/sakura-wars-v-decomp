@@ -354,6 +354,22 @@ void *fn_8009A3D0(void *arg0, u32 arg1) {
     return NULL;
 }
 
+void **fn_8009A400(void *arg0, u32 arg1) {
+    void *p;
+    void *tmp;
+
+    p = M2C_FIELD(arg0, void **, 0x34);
+    while (p != NULL) {
+        if (arg1 == M2C_FIELD(p, u32 *, 0)) {
+            return (void **)((u8 *)p + 8);
+        }
+        p = M2C_FIELD(p, void **, 0xC);
+    }
+    tmp = StrRef_create(NULL);
+    StrRef_release(tmp);
+    return &tmp;
+}
+
 void fn_8009A498(void *arg0, u32 arg1) {
     typedef struct Entry {
         u32 key;
@@ -548,6 +564,17 @@ void fn_8009AC14(void *arg0) {
 void fn_8009AC60(void) {
     M2C_UNK fn_80360EA0();
     fn_80360EA0();
+}
+
+void fn_8009AE0C(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_8009A680(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x248);
+    if (temp_r3 != 0) {
+        fn_8009A680(temp_r3, arg0);
+    }
 }
 
 s32 fn_8009AE4C(void) {
