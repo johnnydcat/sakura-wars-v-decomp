@@ -10485,6 +10485,13 @@ M2C_UNK fn_80292F14(void) {
 void fn_80292FDC(void) {
 
 }
+
+void fn_80292FE0(s32 arg0, s32 arg1, ...) {
+    va_list ap;
+
+    __builtin_va_info(&ap);
+}
+
 #pragma dont_inline off
 
 void fn_80293250(void) {
