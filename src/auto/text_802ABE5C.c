@@ -1212,17 +1212,6 @@ s32 fn_802AFB70(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
-static inline void ReleaseSlot802AD1B0(void *arg0) {
-    s32 fn_802976A0(void);
-    M2C_UNK fn_80297B50(s32, s32);
-    s32 temp = M2C_FIELD(arg0, s32 *, 0xC);
-
-    if (temp != 0) {
-        fn_80297B50(fn_802976A0(), temp);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    }
-}
-
 void fn_802AFBA0(ArchiveReader *arg0, ArchiveHeader *arg1) {
     arg0->unk0 = NULL;
     arg0->unk4 = NULL;
@@ -1374,6 +1363,33 @@ void fn_802B0150(s32 arg0) {
 void fn_802B0160(s32 arg0) {
     M2C_UNK fn_802B0C20(s32);
     fn_802B0C20(arg0 + 0x110);
+}
+
+void fn_802B0170(void *arg0) {
+    M2C_UNK fn_802B1930(void *, void **, void *);
+    s32 prio;
+    u8 *mgr;
+    s32 lock;
+    u8 *node;
+    ListNode *it;
+    ListNode *end;
+    void *pos;
+
+    prio = ClampIndex(M2C_FIELD(arg0, u8 *, 0x98) + M2C_FIELD(arg0, s32 *, 0x50));
+    mgr = M2C_FIELD(arg0, u8 **, 0x22C);
+    lock = (s32) (mgr + 0x10);
+    fn_803519D0(lock);
+    node = (u8 *) arg0 + 0xF0;
+    fn_802B1960((s32) (mgr + 4), (s32) node);
+    end = (ListNode *) (mgr + 8);
+    for (it = end->next; it != end; it = it->next) {
+        if (prio < ClampIndex(M2C_FIELD(it, u8 *, -0x58) + M2C_FIELD(it, s32 *, -0xA0))) {
+            break;
+        }
+    }
+    pos = it;
+    fn_802B1930(mgr + 4, &pos, node);
+    fn_80351AB0(lock);
 }
 
 s32 fn_802B0260(void *arg0) {
