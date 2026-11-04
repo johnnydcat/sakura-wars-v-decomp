@@ -1901,23 +1901,13 @@ void *fn_800AF65C(void *arg0, s32 arg1) {
 
 s32 fn_800AF76C(void *, s32 *);
 s32 fn_800AF6DC(void *arg0, s32 *arg1, s32 *arg2) {
-    if (arg1 != NULL) {
-        if (*arg1 != 0x47524F33) {
-            return 0;
-        }
-        if (fn_800AF76C(arg0, arg1) == 0) {
-            return 0;
-        }
+    s32 fn_800AF76C(void *, s32 *);
+
+    if ((arg1 == NULL || (*arg1 == 0x47524F33 && fn_800AF76C(arg0, arg1) != 0))
+        && (arg2 == NULL || (*arg2 == 0x47524F33 && fn_800AF76C(arg0, arg2) != 0))) {
+        return 1;
     }
-    if (arg2 != NULL) {
-        if (*arg2 != 0x47524F33) {
-            return 0;
-        }
-        if (fn_800AF76C(arg0, arg2) == 0) {
-            return 0;
-        }
-    }
-    return 1;
+    return 0;
 }
 
 #pragma push
