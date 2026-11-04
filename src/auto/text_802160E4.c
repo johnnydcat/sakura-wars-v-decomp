@@ -3739,7 +3739,7 @@ void fn_8024E92C(M2C_UNK arg0, s32 arg1) {
 }
 
 void fn_8024E938(void) {
-    M2C_UNK fn_802878BC();
+    void fn_802878BC();
     fn_802878BC();
 }
 
