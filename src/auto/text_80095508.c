@@ -1,6 +1,8 @@
 /* Functions from 0x80095508 to 0x80095D3C, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma function_align 4
+
 
 #pragma dont_inline on
 M2C_UNK fn_80095508(void *arg0, void *arg1) {
@@ -97,11 +99,7 @@ extern "C" void fn_8009560C(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_800956C0(void *arg0, void *arg1, s32 arg2) {
-    extern char lbl_803EABAC[];
-    void *fn_8000D760(s32);
-    void *fn_8000D7B8(s32);
-    M2C_UNK fn_8000ED4C(char *, ...);
+extern "C" s32 fn_800956C0(void *arg0, void *arg1, s32 arg2) {
     void *node;
     s32 i;
     void *p;
