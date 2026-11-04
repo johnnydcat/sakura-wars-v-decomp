@@ -264,6 +264,13 @@ extern "C" void *fn_8000CDFC(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_8000D204(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x38) = 1;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s32 *, 4) | 0x80000000) & 0xDFFFFFFF);
+    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
+}
+
 #pragma cplusplus reset
 void fn_8000D2C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
@@ -2101,6 +2108,21 @@ s32 fn_80016F4C(void) {
     }
     return 0;
 }
+
+#pragma push
+#pragma dont_inline on
+void fn_80017370(void) {
+    M2C_UNK fn_8000ECA8(const void *, ...);
+    void fn_8000FB58();
+    M2C_UNK fn_8035FC3C();
+    M2C_UNK fn_80372BF0();
+    extern char lbl_803B74D0[];
+    fn_8035FC3C();
+    fn_8000FB58();
+    fn_80372BF0();
+    fn_8000ECA8(lbl_803B74D0 + 0xCA);
+}
+#pragma pop
 
 s32 fn_800173AC(void) {
     return 1;
