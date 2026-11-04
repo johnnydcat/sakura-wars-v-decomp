@@ -3922,6 +3922,42 @@ void fn_801AB02C(void) {
     fn_801AA2C8();
 }
 
+void fn_801AB030(void *arg0) {
+    M2C_UNK fn_801A9A14(void *, s32, s32);
+    extern void *lbl_8056FF88;
+    void *mgr;
+    void *obj;
+    void *owner;
+    void *result;
+    void *child;
+
+    if (lbl_8056FF88 != NULL) {
+        mgr = M2C_FIELD(lbl_8056FF88, void **, 0x88);
+    } else {
+        mgr = NULL;
+    }
+    obj = M2C_FIELD(mgr, void **, 0x80);
+    if (obj == NULL) {
+        result = NULL;
+    } else {
+        owner = M2C_FIELD(obj, void **, 0x1D4);
+        if (owner != NULL) {
+            result = M2C_FIELD((u8 *) owner + M2C_FIELD(owner, s32 *, 0x344) * 4, void **, 0x1B8);
+        } else {
+            result = NULL;
+        }
+    }
+    if (result != NULL) {
+        if (M2C_FIELD(arg0, void **, 0x508) == NULL) {
+            fn_801A9A14(arg0, (s32) result, 6);
+        }
+        child = M2C_FIELD(arg0, void **, 0x508);
+        if (child != NULL && result != NULL) {
+            M2C_FIELD(child, s32 *, 0xD8) = M2C_FIELD(result, s32 *, 0x90);
+        }
+    }
+}
+
 void fn_801AB0F0(void *arg0) {
     M2C_UNK fn_801A9A14(void *, s32, s32);
     M2C_UNK fn_801AA2C8(void *);
