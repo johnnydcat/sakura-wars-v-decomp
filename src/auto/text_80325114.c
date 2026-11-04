@@ -19,6 +19,11 @@ typedef struct {
 
 extern s32 lbl_804E73B8[];
 
+static inline void CopyPair32(Pair32 *dst, const Pair32 *src) {
+    dst->x = src->x;
+    dst->y = src->y;
+}
+
 #pragma cplusplus on
 struct VNode8032A {
     virtual void s0();
@@ -588,6 +593,23 @@ extern "C" void fn_8032AB60(VNode8032A *arg0, s32 arg1) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" u64 fn_8032B1C0(void *, s32);
+extern "C" void fn_80325CD0(u64 *, void *, s32 *);
+extern "C" void fn_8032ABF0(VNode8032A *arg0, void *arg1) {
+    s32 color;
+    u64 ret;
+
+    if (M2C_FIELD(arg0, s32 *, 0xC) != 0 && ((M2C_FIELD(arg1, u8 *, 0x50) >> 3) & 1)) {
+        arg0->s22(arg1);
+        color = 0xFF00FF;
+        ret = fn_8032B1C0(arg0, 0xFF0000);
+        fn_80325CD0(&ret, (u8 *) arg0 + 0x4C, &color);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
