@@ -2654,31 +2654,34 @@ void fn_80314850(void *arg0, s32 *arg1) {
 
 void fn_80314860(void *arg0, u32 arg1) {
     extern void *__GXData;
-    register __vec2x32float__ *src = (__vec2x32float__ *) ((u8 *) arg0 + 0x10);
+    register u8 *obj = arg0;
+    register volatile u32 *fifo = (volatile u32 *) 0xCC008000;
     register volatile __vec2x32float__ *dst;
     register __vec2x32float__ a, b, c, d, e, f;
     u32 color;
+    u32 hdr;
 
-    *(volatile u8 *) 0xCC008000 = 0x10;
-    *(volatile u32 *) 0xCC008000 = (((31 - __cntlzw(arg1)) & 7) << 4) + 0x600 | 0xF0000;
-    dst = (volatile __vec2x32float__ *) 0xCC008000;
-    color = M2C_FIELD(arg0, u32 *, 0xC);
-    a = src[0];
-    b = src[1];
-    c = src[2];
-    d = src[3];
-    e = src[4];
-    f = src[5];
-    *(volatile u32 *) 0xCC008000 = 0;
-    *(volatile u32 *) 0xCC008000 = 0;
-    *(volatile u32 *) 0xCC008000 = 0;
-    *(volatile u32 *) 0xCC008000 = color;
-    *dst = a;
-    *dst = b;
-    *dst = c;
-    *dst = d;
-    *dst = e;
+    hdr = ((31 - __cntlzw(arg1)) & 7) << 4;
+    *(volatile u8 *) fifo = 0x10;
+    *fifo = hdr + 0x600 | 0xF0000;
+    dst = (volatile __vec2x32float__ *) fifo;
+    color = M2C_FIELD(obj, u32 *, 0xC);
+    f = *(__vec2x32float__ *) (obj + 0x10);
+    e = *(__vec2x32float__ *) (obj + 0x18);
+    d = *(__vec2x32float__ *) (obj + 0x20);
+    c = *(__vec2x32float__ *) (obj + 0x28);
+    b = *(__vec2x32float__ *) (obj + 0x30);
+    a = *(__vec2x32float__ *) (obj + 0x38);
+    *fifo = 0;
+    *fifo = 0;
+    *fifo = 0;
+    *fifo = color;
     *dst = f;
+    *dst = e;
+    *dst = d;
+    *dst = c;
+    *dst = b;
+    *dst = a;
     M2C_FIELD(__GXData, u16 *, 2) = 1;
 }
 
@@ -4677,6 +4680,19 @@ void *fn_8031C030(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_8031C0A0(s32 arg0) {
+    extern M2C_UNK lbl_804E7368[24];
+    void *fn_8031BC70(void *, s32);
+    void *p = fn_8031B6F0(0x7A0);
+
+    if (p != NULL) {
+        if (p != NULL) {
+            p = fn_8031BC70(p, arg0);
+        }
+        *(void **) lbl_804E7368 = p;
+    }
 }
 
 M2C_UNK fn_8031C0F0(void) {
