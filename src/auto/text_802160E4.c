@@ -446,6 +446,12 @@ s32 fn_80229258(void) {
     return M2C_FIELD(gTRKCPUState, s32 *, 0x80);
 }
 
+s32 TRKTargetStopped(void) {
+    extern u8 gTRKState[164];
+
+    return M2C_FIELD(gTRKState, s32 *, 0x98);
+}
+
 M2C_UNK TRKTargetSetStopped(s32 arg0) {
     extern u8 gTRKState[164];
 
