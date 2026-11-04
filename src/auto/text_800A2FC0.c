@@ -1328,9 +1328,9 @@ u32 fn_800AD3B4(void *arg0, s32 arg1, s32 arg2) {
 
 s32 fn_800AD4D0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 >= arg1) {
-        return arg1 + ((u32) (((arg2 - arg1) * arg3) + 0xFF) >> 8U);
+        return arg1 + ((u32) ((arg3 * (arg2 - arg1)) + 0xFF) >> 8U);
     }
-    return arg1 - ((u32) (((arg1 - arg2) * arg3) + 0xFF) >> 8U);
+    return arg1 - ((u32) ((arg3 * (arg1 - arg2)) + 0xFF) >> 8U);
 }
 
 s32 fn_800AD814(f32 arg0, f32 arg1) {
