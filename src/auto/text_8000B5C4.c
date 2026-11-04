@@ -11712,6 +11712,22 @@ void fn_8004CE70(void *arg0) {
     }
 }
 
+s32 fn_8004CF88(void *arg0) {
+    extern const f32 lbl_80571470;
+    void *list;
+
+    list = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 4);
+    M2C_FIELD(arg0, f32 *, 0x38) = M2C_FIELD(arg0, f32 *, 0x3C);
+    M2C_FIELD(arg0, void **, 0x44) = M2C_FIELD(M2C_FIELD(list, void ***, 4)[M2C_FIELD(arg0, s32 *, 0x40)], void **, 4);
+    M2C_FIELD(arg0, f32 *, 0x48) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), f32 *, 8));
+    M2C_FIELD(arg0, f32 *, 0x3C) = SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x44));
+    if (lbl_80571470 == M2C_FIELD(arg0, f32 *, 0x48)) {
+        M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x3C);
+        return 0;
+    }
+    return 1;
+}
+
 void *fn_8004D178(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
@@ -16550,6 +16566,7 @@ void fn_8006AD34(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_FIELD(arg0, s32 *, 0x4C) = arg4;
     M2C_FIELD(arg0, s32 *, 0x50) = arg5;
 }
+#pragma dont_inline off
 #pragma use_lmw_stmw reset
 
 void fn_8006ADF4(s32 *arg0) {
