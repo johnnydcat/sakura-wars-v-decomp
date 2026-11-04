@@ -4371,6 +4371,14 @@ void fn_8024ED3C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4D4) = -1;
 }
 
+void fn_8024ED58(void *arg0) {
+    void *child = M2C_FIELD(arg0, void **, 0x4C0);
+
+    if (child != NULL) {
+        M2C_FIELD(M2C_FIELD(child, void **, 0), void (**)(void *), 0x14)(child);
+    }
+}
+
 s32 fn_80251760(void *arg0, s32 arg1) {
     u32 temp_r5;
     s32 var_r6;
