@@ -63,18 +63,24 @@ typedef struct HookState {
 extern HookState lbl_80460E38;
 
 static inline s32 RunCallbacks(s32 type) {
+    HookState *state = &lbl_80460E38;
+    struct HookSlot *slot = state->slots[type];
+    s32 (*fn)(s32);
+    s32 arg;
     s32 i;
     s32 result;
 
     result = 0;
-    for (i = 0; i < 6; i++) {
-        if (lbl_80460E38.slots[type][i].fn != NULL) {
-            lbl_80460E38.running[type] = 1;
-            result |= lbl_80460E38.slots[type][i].fn(lbl_80460E38.slots[type][i].arg);
-            lbl_80460E38.running[type] = 0;
+    for (i = 0; i < 6; i++, slot++) {
+        fn = slot->fn;
+        arg = slot->arg;
+        if (fn != NULL) {
+            state->running[type] = 1;
+            result |= fn(arg);
+            state->running[type] = 0;
         }
     }
-    lbl_80460E38.counts[type]++;
+    state->counts[type]++;
     return result;
 }
 
