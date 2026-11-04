@@ -1662,8 +1662,8 @@ void fn_8022E770(void *arg0) {
 }
 
 void fn_8022E778(void *arg0) {
-    M2C_UNK fn_8023574C(s32);
-    fn_8023574C(M2C_FIELD(arg0, s32 *, 4));
+    void fn_8023574C(void *);
+    fn_8023574C(M2C_FIELD(arg0, void **, 4));
 }
 
 s32 fn_8022E780(void) {
