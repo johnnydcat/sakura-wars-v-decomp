@@ -8373,6 +8373,23 @@ s32 fn_800E9BBC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x3C);
 }
 
+s32 fn_800E9C28(void *arg0) {
+    M2C_UNK fn_8000CD34(M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 temp_r0;
+
+    fn_8000CD34(7, 0, 0);
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x3C) + 1;
+    M2C_FIELD(arg0, s32 *, 0x3C) = temp_r0;
+    if (temp_r0 == 6) {
+        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    } else if (temp_r0 == 0xC) {
+        M2C_FIELD(arg0, s32 *, 0x3C) = 6;
+    } else if (temp_r0 == 0xD) {
+        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x3C);
+}
+
 void fn_800EA23C(void *arg0, s32 arg1) {
     M2C_UNK fn_800BC29C(s32, s32, s32);
     M2C_UNK fn_800BC65C(s32, s32, s32);
