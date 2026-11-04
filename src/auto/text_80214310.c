@@ -141,25 +141,26 @@ void fn_80214B9C(void) {
 
 void fn_80214E88(void) {
     M2C_UNK __OSMaskInterrupts(s32);
-    void fn_80214BA0(void *, s32, s32);
+    M2C_UNK fn_80214BA0(void *, s32, s32);
     s32 spC;
     s32 sp8;
 
     __OSMaskInterrupts(0x18000);
-    do {
-    } while ((*(volatile u32 *)0xCD006834 & 1) == 1);
+    while ((*(volatile u32 *)0xCD006834 & 1) == 1) {
+    }
     *(volatile u32 *)0xCD006828 = 0;
     spC = 0xB4000000;
     sp8 = 0xD4000000;
     *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
     fn_80214BA0(&spC, 4, 1);
-    do {
-    } while (*(volatile u32 *)0xCD006834 & 1);
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
     fn_80214BA0(&sp8, 4, 1);
-    do {
-    } while (*(volatile u32 *)0xCD006834 & 1);
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
     *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
 }
+#pragma scheduling reset
 
 s32 strlen(u8 *arg0) {
     u8 *p;
