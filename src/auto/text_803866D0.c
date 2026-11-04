@@ -2156,17 +2156,20 @@ void fn_8039B744(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
     extern u8 lbl_8056E4A0[720];
     extern u8 lbl_8056E558[96];
+    s32 *p = lbl_8056E020;
+    u8 *q = lbl_8056E4A0;
+    u8 *r = lbl_8056E558;
 
-    lbl_8056E020[0x2C / 4] = 0;
+    p[0x2C / 4] = 0;
     if (arg0 != 0) {
-        M2C_FIELD(lbl_8056E558, s32 *, 0x10) = arg1;
-        M2C_FIELD(lbl_8056E4A0, s32 *, 0xC) |= 0x10;
+        M2C_FIELD(r, s32 *, 0x10) = arg1;
+        M2C_FIELD(q, s32 *, 0xC) |= 0x10;
         if (arg1 == 0) {
-            lbl_8056E020[0x2C / 4] = 1;
+            p[0x2C / 4] = 1;
         }
         fn_8039B2D0(4);
     } else {
-        M2C_FIELD(lbl_8056E4A0, s32 *, 0xC) &= ~0x10;
+        M2C_FIELD(q, s32 *, 0xC) &= ~0x10;
     }
     fn_8039B2D0(1);
 }
