@@ -2029,22 +2029,26 @@ s32 fn_800C11BC(void *arg0) {
     return 0;
 }
 
-s32 fn_800C11D4(void *arg0) {
-    void *temp_r4 = M2C_FIELD(arg0, void **, 0x34);
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+extern "C" s32 fn_800C11D4(void *arg0) {
+    VTask *temp_r4 = M2C_FIELD(arg0, VTask **, 0x34);
 
     if (temp_r4 == NULL) {
         return 0;
     }
     if (M2C_FIELD(temp_r4, s32 *, 0x64) == 5) {
         if (temp_r4 != NULL) {
-            M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x10), void (**)(void *), 0x34)(temp_r4);
+            temp_r4->v11();
             M2C_FIELD(arg0, void **, 0x34) = NULL;
         }
         return 0;
     }
     return fn_800BF544(temp_r4);
 }
-
+#pragma cplusplus reset
+#pragma pop
 s32 fn_800C124C(void *arg0, void *arg1) {
     if (M2C_FIELD(arg0, void **, 0x34) != NULL) {
         return 0;
