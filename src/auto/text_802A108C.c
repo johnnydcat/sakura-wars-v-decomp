@@ -15,7 +15,9 @@ typedef struct FileHeader {
     s32 unkC;
     u8 unk10;
     s32 unk14;
-    u8 pad18[0x10];
+    u8 unk18;
+    s32 unk1C;
+    u8 pad20[8];
     u8 unk28;
     s32 unk2C;
 } FileHeader;
@@ -337,6 +339,20 @@ void fn_802A2BF0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
+}
+
+void fn_802A2C20(RsarHeader *arg0, RsarHeader *arg1) {
+    BOOL valid;
+    if (arg1->magic != 0x52534152) {
+        valid = 0;
+    } else if (arg1->version < 0x100) {
+        valid = 0;
+    } else {
+        valid = arg1->version <= 0x104;
+    }
+    if (valid) {
+        *arg0 = *arg1;
+    }
 }
 
 void fn_802A2CD0(void *arg0, s32 arg1) {
