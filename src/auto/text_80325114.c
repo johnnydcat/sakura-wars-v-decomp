@@ -171,14 +171,10 @@ void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, u8 arg2) {
 
     arg0->unk1 = arg0->unk1 < arg2 ? arg2 : arg0->unk1;
     for (i = 0; i < arg2; i++) {
-        arg0->unk4[i].v[0].x = arg1->v[0].x;
-        arg0->unk4[i].v[0].y = arg1->v[0].y;
-        arg0->unk4[i].v[1].x = arg1->v[1].x;
-        arg0->unk4[i].v[1].y = arg1->v[1].y;
-        arg0->unk4[i].v[2].x = arg1->v[2].x;
-        arg0->unk4[i].v[2].y = arg1->v[2].y;
-        arg0->unk4[i].v[3].x = arg1->v[3].x;
-        arg0->unk4[i].v[3].y = arg1->v[3].y;
+        arg0->unk4[i].v[0] = arg1->v[0];
+        arg0->unk4[i].v[1] = arg1->v[1];
+        arg0->unk4[i].v[2] = arg1->v[2];
+        arg0->unk4[i].v[3] = arg1->v[3];
         arg1++;
     }
 }
