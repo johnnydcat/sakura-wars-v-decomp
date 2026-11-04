@@ -676,15 +676,10 @@ s32 fn_801E7994(void *arg0) {
 }
 
 s32 fn_801E79A8(void *arg0) {
-    switch (M2C_FIELD(arg0, s32 *, 0x500)) {
-    case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x16:
-        return 1;
-    default:
-        return 0;
-    }
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x500);
+    return (temp_r0 >= 0x13 && temp_r0 <= 0x16) ? 1 : 0;
 }
 
 s32 fn_801E79CC(void *arg0) {
