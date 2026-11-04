@@ -2017,8 +2017,8 @@ s32 fn_8039E1C8(u32 arg0) {
         } part;
     } seed;
 
-    seed.full = lbl_80570BD8 * 0x5851F42D4C957F2DULL + 1;
-    lbl_80570BD8 = seed.full;
+    lbl_80570BD8 = lbl_80570BD8 * 0x5851F42D4C957F2DULL + 1;
+    seed.full = lbl_80570BD8;
     return (seed.part.hi & 0x7FFFFFFF) % arg0;
 }
 
