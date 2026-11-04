@@ -224,6 +224,14 @@ extern "C" f32 fn_80330770(void *arg0) {
 extern "C" f32 fn_803307E0(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot2();
 }
+
+#pragma sdata2_threshold 0
+#pragma cplusplus on
+extern "C" f32 fn_80330850(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot3();
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
