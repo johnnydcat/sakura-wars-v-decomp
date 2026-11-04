@@ -1299,7 +1299,7 @@ void fn_8000A410(void *arg0) {
 
     if ((M2C_FIELD(arg0, s32 *, 4) & 0x08000000) == 0) {
         input = M2C_FIELD(lbl_8043B948[1], u64 *, 0x48) & 0xFF3FFF;
-        if (input != M2C_FIELD(arg0, u64 *, 0x38)) {
+        if (M2C_FIELD(arg0, u64 *, 0x38) != input) {
             M2C_FIELD(arg0, u64 *, 0x38) = input;
             if (input == lbl_803B3368[M2C_FIELD(arg0, u32 *, 0x34)]) {
                 if (++M2C_FIELD(arg0, u32 *, 0x34) >= 0x27) {
@@ -1504,6 +1504,39 @@ s32 fn_8000B214(void *arg0, u32 arg1) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8001ED38_cpp_dummy_unused();
+extern "C" u32 fn_8001ED38(s32);
+extern "C" void fn_8000B2C0(void *arg0, s32 arg1) {
+    DelObj4 *obj;
+    s32 off;
+    s32 zero;
+
+    if (arg1 < 0) {
+        u32 i;
+        i = 0;
+        off = 0;
+        zero = 0;
+        while (i < fn_8001ED38(M2C_FIELD(arg0, s32 *, 0x64))) {
+            obj = *(DelObj4 **)(M2C_FIELD(arg0, u8 **, 0x68) + off);
+            if (obj != NULL) {
+                delete obj;
+            }
+            i++;
+            *(s32 *)(M2C_FIELD(arg0, u8 **, 0x68) + off) = zero;
+            off += 4;
+        }
+    } else if ((u32)arg1 < fn_8001ED38(M2C_FIELD(arg0, s32 *, 0x64))) {
+        off = arg1 * 4;
+        obj = *(DelObj4 **)(M2C_FIELD(arg0, u8 **, 0x68) + off);
+        if (obj != NULL) {
+            delete obj;
+            *(s32 *)(M2C_FIELD(arg0, u8 **, 0x68) + off) = 0;
+        }
+    }
+}
+#pragma cplusplus reset
 
 s32 fn_8000B3AC(void *arg0, u32 arg1) {
     s32 fn_8001A024(f32);
