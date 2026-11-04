@@ -419,6 +419,40 @@ void fn_8018420C(void *arg0) {
     }
 }
 
+s32 fn_80184268(void *arg0, s32 arg1, s32 arg2) {
+    extern const char lbl_803C1FE0[];
+    void *fn_800A6B60(void);
+    void *fn_800A3CB4(void *, s32);
+    s32 fn_800A3B20(void *, s32, s32, s32);
+    s32 fn_800A3B68(void *, s32, const char *, s32, s32);
+    void *obj;
+    s32 temp;
+    void *entry;
+
+    obj = fn_800A6B60();
+    if (obj != NULL) {
+        M2C_FIELD(arg0, s32 *, 0x9C) = 0;
+        temp = fn_800A3B20(obj, arg1, 0, arg2);
+        M2C_FIELD(arg0, s32 *, 0x9C) = temp;
+        if (temp != 0) {
+            temp = fn_800A3B68(obj, temp, lbl_803C1FE0 + 0x5C, 1, 0);
+            M2C_FIELD(arg0, s32 *, 0xA0) = temp;
+            if (temp != 0) {
+                entry = fn_800A3CB4(obj, temp);
+                if (entry != NULL) {
+                    if (M2C_FIELD(entry, s32 *, 0x38) <= 0) {
+                        M2C_FIELD(entry, s32 *, 0x38) += 1;
+                    }
+                    M2C_FIELD(entry, u32 *, 4) |= 0x1000;
+                    M2C_FIELD(arg0, s32 *, 0x64) = 1;
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 void fn_80184358(void *arg0) {
     void *fn_800A6B60(void);
     void fn_800A3CDC(void *, s32);
@@ -7184,7 +7218,6 @@ s32 fn_801AC2D0(void *arg0, s32 *arg1, s32 *arg2) {
         return 0;
     }
     a0 = arg1[0];
-    type = 4;
     a1 = arg1[1];
     a2 = arg1[2];
     a3 = arg1[3];
@@ -7192,6 +7225,7 @@ s32 fn_801AC2D0(void *arg0, s32 *arg1, s32 *arg2) {
     a5 = arg1[5];
     a6 = arg1[6];
     a7 = arg1[7];
+    type = 4;
     b0 = arg2[0];
     b1 = arg2[1];
     b2 = arg2[2];
@@ -7201,25 +7235,25 @@ s32 fn_801AC2D0(void *arg0, s32 *arg1, s32 *arg2) {
     b6 = arg2[6];
     b7 = arg2[7];
     f = ((f32 *) arg2)[8];
-    req.a[0] = a0;
-    req.a[1] = a1;
-    req.a[2] = a2;
-    req.a[3] = a3;
-    req.a[4] = a4;
-    req.a[5] = a5;
-    req.a[6] = a6;
-    req.a[7] = a7;
-    req.type = type;
-    req.b[0] = b0;
-    req.b[1] = b1;
-    req.b[2] = b2;
-    req.b[3] = b3;
-    req.b[4] = b4;
-    req.b[5] = b5;
-    req.b[6] = b6;
-    req.b[7] = b7;
-    req.f = f;
     req.one = 1;
+    req.f = f;
+    req.b[7] = b7;
+    req.b[6] = b6;
+    req.b[5] = b5;
+    req.b[4] = b4;
+    req.b[3] = b3;
+    req.b[2] = b2;
+    req.b[1] = b1;
+    req.b[0] = b0;
+    req.type = type;
+    req.a[7] = a7;
+    req.a[6] = a6;
+    req.a[5] = a5;
+    req.a[4] = a4;
+    req.a[3] = a3;
+    req.a[2] = a2;
+    req.a[1] = a1;
+    req.a[0] = a0;
     return fn_800629C8(req.b, req.a, 0);
 }
 
