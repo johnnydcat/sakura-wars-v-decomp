@@ -23,7 +23,7 @@ void fn_80080EBC(void *arg0) {
     }
 }
 
-void fn_8008101C(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
+void *fn_8008101C(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
     extern const f32 lbl_80571938;
 
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
