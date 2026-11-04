@@ -1493,6 +1493,15 @@ void fn_8039B8B4(s32 arg0, s32 arg1) {
     fn_8039B2D0(1);
 }
 
+void fn_8039B8D4(f32 farg0, f32 farg1) {
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+    extern u8 lbl_8056E558[96];
+
+    M2C_FIELD(lbl_8056E558, f32 *, 0x30) = farg0;
+    M2C_FIELD(lbl_8056E558, f32 *, 0x34) = farg1;
+    fn_8039B2D0(4);
+}
+
 void fn_8039B944(s32 arg0, s32 arg1) {
     extern s32 lbl_80570BB8;
     extern s32 lbl_80570BBC;
