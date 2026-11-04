@@ -5615,6 +5615,8 @@ void fn_803AB814(void *arg0) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 void *fn_803ABB74(void *arg0, u32 arg1) {
     void *temp_r3;
     void *var_r31;
@@ -5632,7 +5634,7 @@ void *fn_803ABB74(void *arg0, u32 arg1) {
     }
     return NULL;
 }
-
+#pragma pop
 void fn_803ABC60(void) {
 
 }
