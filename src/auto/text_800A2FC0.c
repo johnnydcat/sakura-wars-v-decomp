@@ -3775,6 +3775,14 @@ extern "C" void fn_800D3BC8(void *arg0, s32 arg1) {
 extern "C" void fn_800D3D50(s32 arg0, u32 arg1, s32 arg2) {
     M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x58) * 0x20 + arg1 * 4, VMotion **, 0x90)->v06(-1);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D3D7C(s32 arg0, s32 arg1) {
+    M2C_FIELD((s32 *) arg0 + M2C_FIELD(arg0, s32 *, 0x5C), VMotion **, 0x450)->v06(-1);
+    M2C_FIELD(arg0, s32 *, 0x5C) = (M2C_FIELD(arg0, s32 *, 0x5C) + 1) % 2;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
