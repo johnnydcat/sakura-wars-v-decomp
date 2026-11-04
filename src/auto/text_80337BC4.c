@@ -1902,7 +1902,7 @@ s32 fn_80351220(s32 arg0) {
 }
 
 void MEMIntrruptHandler(s16 exception, void *context) {
-    extern void (*__OSErrorTable[])();
+    extern void (*__OSErrorTable[])(s16, void *, ...);
     void __OSUnhandledException(s16, void *, u32, u32);
     u32 cause;
     u32 addr;
@@ -5129,6 +5129,20 @@ void fn_80362FC4(void *arg0, void *arg1) {
     while ((var_r31 = *(void **)var_r31) != NULL) {
         fn_80372F2C(var_r31);
     }
+}
+
+s32 fn_80363004(void *arg0) {
+    s32 fn_80362E6C(void *, void *, s32);
+    void fn_803764B0(void *, const char *, ...);
+    extern const char lbl_803D87B8[];
+
+    if (fn_80362E6C(arg0, (u8 *)arg0 + 0x194, M2C_FIELD(arg0, s32 *, 0x120)) == 0) {
+        fn_803764B0(arg0, lbl_803D87B8 + 0x3D);
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x124) = 1;
+    fn_80362BB0(arg0);
+    return 1;
 }
 
 void *fn_803632B4(Obj80362 *arg0) {
