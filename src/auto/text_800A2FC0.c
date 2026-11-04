@@ -4004,6 +4004,22 @@ void *fn_800C0554(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800C05D8(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
+    extern const f32 lbl_80571F38;
+    extern const f32 lbl_80571F3C;
+
+    M2C_FIELD(arg0, f32 *, 0x78) = lbl_80571F38;
+    M2C_FIELD(arg0, f32 *, 0x88) = (f32) arg2 / lbl_80571F38;
+    if (M2C_FIELD(arg0, f32 *, 0x88) < lbl_80571F3C) {
+        M2C_FIELD(arg0, f32 *, 0x88) = lbl_80571F3C;
+    }
+    M2C_FIELD(arg0, u32 *, 0x8C) = arg3;
+    if (M2C_FIELD(arg0, u32 *, 0x8C) < 1) {
+        M2C_FIELD(arg0, u32 *, 0x8C) = 1;
+    }
+    M2C_FIELD(arg0, s32 *, 0x74) = (arg1 << 0x10) / 360;
+}
+
 void fn_800C1188(void *arg0, s32 arg1) {
     void *temp = M2C_FIELD(arg0, void **, 0x34);
 
