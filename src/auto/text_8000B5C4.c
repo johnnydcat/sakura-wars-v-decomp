@@ -306,6 +306,27 @@ static inline f32 SwapF32_8004747C(f32 v) {
     return *(f32 *)&u;
 }
 
+#pragma push
+#pragma auto_inline off
+void *fn_8000B5C4(void *arg0, s32 arg1) {
+    M2C_UNK fn_800D7FE8(void *, s32);
+    extern M2C_UNK lbl_803DDC78[14];
+    extern s32 lbl_8056FC30;
+
+    fn_800D7FE8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803DDC78;
+    M2C_FIELD(arg0, s32 *, 0) = 0x20434D53;
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    M2C_FIELD(arg0, s32 *, 0x74) = -10;
+    M2C_FIELD(arg0, s32 *, 0x78) = -10;
+    M2C_FIELD(arg0, s32 *, 0xDC) = -10;
+    M2C_FIELD(arg0, s32 *, 0xD8) = -1;
+    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    lbl_8056FC30 = (s32) arg0;
+    return arg0;
+}
+#pragma pop
+
 void *fn_8000B634(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
