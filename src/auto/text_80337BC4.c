@@ -152,6 +152,10 @@ void fn_8033B540(s32 arg0) {
     fn_803399D0(arg0 + 0x14);
 }
 
+u32 IPCReadReg(u32 reg) {
+    return ((volatile u32 *)0xCD000000)[reg];
+}
+
 s32 IPCGetBufferHi(void) {
     extern s32 lbl_80570628;
     return lbl_80570628;
@@ -434,12 +438,8 @@ s32 fn_803489A0(char *arg0) {
     extern u8 s_homeDir_804EDC00[720];
     s32 var_r0;
 
-    if (s_libState_805706A8 == 2) {
-        var_r0 = 1;
-    } else {
-        var_r0 = 0;
-    }
-    if (var_r0 == 0) {
+    var_r0 = s_libState_805706A8 == 2 ? 1 : 0;
+    if (!var_r0) {
         return -0x80;
     }
     strcpy(arg0, (char *) s_homeDir_804EDC00);
@@ -1564,6 +1564,10 @@ s32 fn_8035E8D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xF0);
 }
 
+void fn_8035E8E0(void *arg0, s32 arg1) {
+    fn_8035E8BC(arg0, M2C_FIELD(arg0, s32 *, 0xF0) + arg1);
+}
+
 void fn_8035E8EC(void *arg0) {
     M2C_UNK fn_803A1010(s32);
     fn_803A1010((s32) arg0 + 0xE0);
@@ -2142,6 +2146,17 @@ void fn_80362BB0(void *arg0) {
         }
         fn_803764B0(arg0, lbl_803D87B8 + 0x2B);
     }
+}
+
+void *fn_803632B4(Obj80362 *arg0) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (!(M2C_FIELD(arg0, u32 *, 0x1B4 + i * 8) & 0x80000000)) {
+            return (u8 *) arg0 + 0x1B4 + i * 8;
+        }
+    }
+    return NULL;
 }
 
 s32 fn_803634A0(void) {
