@@ -128,6 +128,28 @@ void *fn_8007747C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
 }
 #pragma use_lmw_stmw reset
 
+#pragma cplusplus on
+extern "C" void fn_8001169C(s32);
+extern "C" void fn_8007761C(void *arg0) {
+    extern s32 lbl_8056FDFC;
+    VChild *child;
+
+    child = M2C_FIELD(arg0, VChild **, 0x44);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0x44) = NULL;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x48) != 0 && (M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
+        fn_8001169C(M2C_FIELD(arg0, s32 *, 0x48));
+        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x2000) {
+        lbl_8056FDFC -= 1;
+        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFFDFFF;
+    }
+}
+#pragma cplusplus off
+
 s32 fn_80077FA8(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
         return M2C_FIELD(arg0, s32 *, 0x48);
