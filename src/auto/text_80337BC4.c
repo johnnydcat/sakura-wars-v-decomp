@@ -1982,7 +1982,8 @@ void fn_8035C130(void) {
         }
         if (lbl_805708C8 == 1) {
             fn_802D3480(lbl_804FB160 + lbl_805708EC * 0x180, 0x180);
-            next = (lbl_805708EC + 1) % 3;
+            next = lbl_805708EC + 1;
+            next %= 3;
             if (next != lbl_805708F0) {
                 lbl_805708EC = next;
             }
