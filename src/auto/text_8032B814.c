@@ -10,6 +10,13 @@ typedef struct Obj8032B814 {
     Color8032B814 colors[1];
 } Obj8032B814;
 
+static inline void setColor8032B814(Obj8032B814 *obj, u32 index, Color8032B814 color) {
+    obj->colors[index].c[0] = color.c[0];
+    obj->colors[index].c[1] = color.c[1];
+    obj->colors[index].c[2] = color.c[2];
+    obj->colors[index].c[3] = color.c[3];
+}
+
 #pragma cplusplus on
 struct Base8032B814 {
     virtual void v00();
@@ -68,12 +75,14 @@ void fn_8032BCD0(s32 *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8032BCF0(Obj8032B814 *arg0, u32 arg1, Color8032B814 *arg2) {
-    Color8032B814 color = *arg2;
+    Color8032B814 color;
 
-    arg0->colors[arg1 >> 1].c[0] = color.c[0];
-    arg0->colors[arg1 >> 1].c[1] = color.c[1];
-    arg0->colors[arg1 >> 1].c[2] = color.c[2];
-    arg0->colors[arg1 >> 1].c[3] = color.c[3];
+    color = *arg2;
+    arg1 >>= 1;
+    arg0->colors[arg1].c[0] = color.c[0];
+    arg0->colors[arg1].c[1] = color.c[1];
+    arg0->colors[arg1].c[2] = color.c[2];
+    arg0->colors[arg1].c[3] = color.c[3];
 }
 
 u8 fn_8032BD30(Obj8032B814 *arg0, u32 arg1) {
