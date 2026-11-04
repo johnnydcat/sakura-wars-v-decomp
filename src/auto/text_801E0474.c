@@ -444,6 +444,51 @@ void fn_801E2B7C(void *arg0) {
     }
 }
 
+void fn_801E2CC8(void *arg0) {
+    typedef struct {
+        u8 pad0[0x34];
+        void *unk34;
+        u8 pad38[8];
+        void *unk40;
+        void *unk44;
+        u8 pad48[8];
+        f32 unk50;
+        f32 unk54;
+        f32 unk58;
+        u8 pad5C[4];
+        f32 unk60;
+        f32 unk64;
+        f32 unk68;
+        u8 pad6C[8];
+        s32 unk74;
+        s32 unk78;
+        u8 pad7C[4];
+        f32 unk80;
+        f32 unk84;
+    } Self;
+    M2C_UNK fn_8037EB04(void *, void *, void *, void *, f32);
+    void fn_801E80CC(void *);
+    extern f32 lbl_80573F0C;
+    extern f32 lbl_80573F54;
+    extern f32 lbl_80573F70;
+    Self *self = arg0;
+
+    if (self->unk74 == -1 || self->unk74 == 6) {
+        return;
+    }
+    fn_8037EB04(self->unk40, &self->unk50, &self->unk54, &self->unk58, self->unk80);
+    fn_8037EB04(self->unk44, &self->unk60, &self->unk64, &self->unk68, self->unk80);
+    if (self->unk80 > self->unk84 - lbl_80573F70) {
+        fn_801E80CC(self->unk34);
+        if (self->unk80 > self->unk84 - lbl_80573F0C) {
+            self->unk78 = 1;
+        }
+    }
+    if (self->unk54 < lbl_80573F54) {
+        self->unk54 = (f32) lbl_80573F54;
+    }
+}
+
 void fn_801E3F30(void *arg0, M2C_UNK *arg1) {
     M2C_FIELD(arg0, f32 *, 0x50) = 0.4f * M2C_FIELD(arg1, f32 *, 0);
     M2C_FIELD(arg0, f32 *, 0x54) = 20.0f;
