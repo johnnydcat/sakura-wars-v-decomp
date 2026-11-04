@@ -653,7 +653,7 @@ s32 fn_802BF600(u8 arg0) {
     if ((u32) (x - 0xD4) <= 0x1B) {
         return 1;
     }
-    return x < 0xD4 ? -1 : 0;
+    return (u32) (x - 0xD4) < 0x7FFFFF2C ? -1 : 0;
 }
 
 s32 fn_802BFA30(void) {
@@ -2395,6 +2395,29 @@ void fn_80309BA0(s32 arg0) {
     }
 }
 
+void fn_80309CE0(u32 arg0) {
+    M2C_UNK *fn_8030C3F0(void);
+    s32 fn_80347450(void *, s32, s32, void *, void *);
+    void fn_80309C40(s32);
+    extern u8 __ErrorInfo[];
+    extern u8 lbl_8042075C[];
+    extern u8 lbl_804E5F6C[];
+    extern void (*lbl_80570540[2])(s32, s32);
+    void (*cb)(s32, s32);
+
+    if (arg0 == 1) {
+        M2C_FIELD(__ErrorInfo, s32 *, 0x14) = (s32) fn_8030C3F0();
+    } else {
+        M2C_FIELD(__ErrorInfo, s32 *, 0x14) = -1;
+    }
+    if (fn_80347450(lbl_8042075C, 0x3F, 0, fn_80309C40, lbl_804E5F6C) != 0) {
+        cb = lbl_80570540[0];
+        if (cb != NULL) {
+            cb(2, 0);
+        }
+    }
+}
+
 void fn_80309D70(u32 arg0) {
     M2C_UNK *fn_8030C3E0(void);
     s32 fn_8030C6E0(void *);
@@ -4023,12 +4046,10 @@ void fn_803160B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 void fn_80316110(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     extern void *__GXData;
-    u32 *p;
     void *gx = __GXData;
-    u32 reg;
+    u32 *p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x1C0);
+    u32 reg = *p;
 
-    p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x1C0);
-    reg = *p;
     reg = __rlwimi(reg, arg1, 18, 13, 13);
     if (arg1 <= 1) {
         reg = __rlwimi(reg, arg3, 20, 10, 11);
