@@ -965,10 +965,12 @@ void fn_8019A17C(void *arg0) {
     s32 fn_801C113C();
     s32 var_r0;
     void *temp_r4;
+    s32 temp;
 
     fn_803ABC60();
     if (!(M2C_FIELD(arg0, s32 *, 0x48) & 3) && fn_801B3688(M2C_FIELD(arg0, s32 *, 0x4C), 0x15) != 0) {
-        if (fn_801C113C(M2C_FIELD(arg0, s32 *, 0x4C)) != 1) {
+        temp = fn_801C113C(M2C_FIELD(arg0, s32 *, 0x4C)) == 1;
+        if (temp == 0) {
             temp_r4 = M2C_FIELD(arg0, void **, 0x4C);
             if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x1A8), s32 *, 0x48) == 0) {
                 var_r0 = 1;
