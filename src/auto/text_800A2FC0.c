@@ -2010,6 +2010,22 @@ void *fn_800B3FE8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_800B4718(s32 arg0) {
+    s32 fn_80381544(f32);
+    s32 fn_8021E40C(s32);
+
+    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    case 1:
+        return M2C_FIELD(arg0, s32 *, 0);
+    case 2:
+        return fn_80381544(M2C_FIELD(arg0, f32 *, 0));
+    case 3:
+        return fn_8021E40C(M2C_FIELD(arg0, s32 *, 0));
+    default:
+        return 0;
+    }
+}
+
 s32 fn_800B47BC(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 4) == 3) {
         return M2C_FIELD(arg0, s32 *, 0);
