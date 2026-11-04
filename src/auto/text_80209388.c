@@ -12,6 +12,10 @@ typedef struct {
     s32 type;
 } Variant;
 
+static inline void fn_80210344_setDone(s32 p) {
+    M2C_FIELD(p, u32 *, 4) |= 0x8000;
+}
+
 #pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
@@ -220,6 +224,54 @@ void fn_8020CB90(void *arg0) {
     s32 count;
 
     fn_801FCCD0(fn_80095D1C(0x100A));
+    v.obj = NULL;
+    v.value.i = 0;
+    v.type = 0;
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
+void fn_8020CFEC(void *arg0) {
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    s32 fn_80095D1C(s32);
+    M2C_UNK fn_801FCE08(s32, s16, s32);
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    Variant v;
+    void *obj;
+    s32 p;
+    s32 a;
+    s32 b;
+    s32 count;
+    s32 type;
+
+    p = fn_80095D1C(0x100A);
+    type = M2C_FIELD(arg0, s32 *, 0x24);
+    if (type == 0) {
+        a = M2C_FIELD(arg0, s32 *, 0x14);
+    } else if (type == 1) {
+        a = (s32) M2C_FIELD(arg0, f32 *, 0x14);
+    } else {
+        a = 0;
+    }
+    type = M2C_FIELD(arg0, s32 *, 0x38);
+    if (type == 0) {
+        b = M2C_FIELD(arg0, s32 *, 0x28);
+    } else if (type == 1) {
+        b = (s32) M2C_FIELD(arg0, f32 *, 0x28);
+    } else {
+        b = 0;
+    }
+    fn_801FCE08(p, a, b);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
