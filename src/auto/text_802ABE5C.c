@@ -90,6 +90,8 @@ M2C_UNK fn_802AC360(void *);
 #pragma cplusplus reset
 
 M2C_UNK OSInitThreadQueue(void *);
+s32 OSDisableInterrupts();
+M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
 void *fn_802ABFF0(void *, s32);
 void fn_802AC050(void *);
