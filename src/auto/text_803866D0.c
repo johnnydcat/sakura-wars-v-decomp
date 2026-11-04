@@ -37,14 +37,6 @@ inline bool VNode_isVisible(s32 node) {
 }
 #pragma cplusplus reset
 
-typedef struct SampleBuf {
-    u8 unk0;
-    u8 type;
-    s8 fracBits;
-    u8 pad3[9];
-    void *data;
-} SampleBuf;
-
 typedef struct StrIter {
     void *vtable;
     u8 **str;
@@ -793,22 +785,20 @@ void fn_8038D420(void *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     s32 idx;
     s32 n;
-    void *p = *(void **) arg0;
-    s32 i = arg2;
+    u8 *p;
 
+    p = *(u8 **) arg0;
     fn_80388C98();
-    n = M2C_FIELD(p, s16 *, 4) + M2C_FIELD(p, s16 *, 0x14);
+    n = *(s16 *) (p + 4) + *(s16 *) (p + 0x14);
     buf = (u8 *) fn_80388CAC(n * 0x60);
     idx = fn_80388CAC(M2C_FIELD(p, s16 *, 4) * 2);
     fn_8038E668((u16 *) idx, M2C_FIELD(p, u16 **, 8), M2C_FIELD(p, s16 *, 4));
     end = buf + n * 0x30;
     ((void (*)(void *)) fn_8038D0F4)(buf + M2C_FIELD(p, s16 *, 0x16) * 0x30);
-    while (i > 0) {
+    for (; arg2 > 0; arg2--, arg1 += 0x30) {
         fn_8039E2A8((s32) mtx, (s32) lbl_8056EA30, arg1);
         fn_8038E8B8((s32) buf, M2C_FIELD(p, s32 *, 0x10), M2C_FIELD(p, s32 *, 0xC), idx, M2C_FIELD(p, s16 *, 4), mtx);
         fn_8038D124(p, buf, end, idx);
-        i--;
-        arg1 += 0x30;
     }
 }
 #pragma use_lmw_stmw reset
@@ -4649,9 +4639,8 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return arg1;
 }
 
-f32 fn_8039ECE0(void *arg0, s32 arg1) {
+f32 fn_8039ECE0(u8 *arg0, s32 arg1) {
     extern f32 lbl_80575B98;
-    u8 *data;
     u16 raw;
     f32 fv;
     union {
@@ -4659,10 +4648,8 @@ f32 fn_8039ECE0(void *arg0, s32 arg1) {
         f32 f;
     } out;
     s32 v;
-    u8 type;
 
-    type = M2C_FIELD(arg0, u8 *, 1);
-    switch (type) {
+    switch (arg0[1]) {
     case 2:
         raw = M2C_FIELD(arg0, u16 **, 0xC)[arg1];
         v = (u16) __lhbrx(&raw, 0);
@@ -4684,7 +4671,7 @@ f32 fn_8039ECE0(void *arg0, s32 arg1) {
         v = 0;
         break;
     }
-    v <<= 0xF - M2C_FIELD(arg0, s8 *, 2);
+    v <<= 0xF - (s8) arg0[2];
     return lbl_80575B98 * (f32) v;
 }
 
@@ -6893,6 +6880,25 @@ s32 fn_803A4B80(u32 arg0, const u16 *arg1, s32 arg2) {
     }
     return i;
 }
+
+#pragma push
+#pragma auto_inline off
+s32 fn_803A4F18(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_803A31D4();
+    s32 *self = arg0;
+
+    if (fn_803A31D4(self) == 0 || arg1 == 0) {
+        return 0;
+    }
+    if (((s32 (*)(s32, s32, s32, void *))self[0x73])(self[1] + self[2] * 0x54, arg1, arg3, self + 0xB) == 0) {
+        return 0;
+    }
+    *(s16 *)(self[3] + (self[4] * 2)) = self[2]++;
+    *(s32 *)(self[7] + (self[4] * 4)) = arg2;
+    self[4]++;
+    return 1;
+}
+#pragma pop
 
 s32 fn_803A4FF4(void *arg0) {
     s32 fn_803A4AE8();
