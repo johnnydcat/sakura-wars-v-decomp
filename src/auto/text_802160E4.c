@@ -2974,6 +2974,16 @@ void fn_8022FCBC(void) {
 
 }
 
+s32 fn_8022FD14(void *arg0, s32 arg1) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+
+    fn_802371E4();
+    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
+    fn_802371E8();
+    return 1;
+}
+
 s64 fn_8022FD58(void *arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -4881,6 +4891,41 @@ M2C_UNK fn_80244D70(void) {
         }
         arg = (s32 *) ((u8 *) state + 0x18);
         state->callbacks[1].fn(arg[1]);
+    }
+}
+
+M2C_UNK fn_802451B4(M2C_UNK arg0, s32 arg1) {
+    extern const u8 lbl_803CE0E0[440];
+    void fn_80244E00(const u8 *, ...);
+    HookState *state = &lbl_80460E38;
+    struct HookSlot *slot;
+
+    if (state->callbacks[0].fn != NULL) {
+        HookCallback_Invoke(&state->callbacks[0]);
+        if (state->depth == 0) {
+            state->state = 1;
+        }
+        state->depth = state->depth + 1;
+    }
+    if ((u32) arg1 > 5) {
+        HookReport(state, lbl_803CE0E0 + 0xA3);
+    } else if ((u32) arg0 > 7) {
+        HookReport(state, lbl_803CE0E0 + 0xC3);
+    } else {
+        state->slots[arg0][arg1].fn = NULL;
+        slot = &state->slots[arg0][arg1];
+        slot->arg = 0;
+        slot->unk8 = 0;
+    }
+    if (state->callbacks[1].fn != NULL) {
+        state->depth = state->depth - 1;
+        if (state->depth == 0) {
+            if (state->state != 1) {
+                fn_80244E00(lbl_803CE0E0, state->state, 1);
+            }
+            state->state = 0;
+        }
+        HookCallback_Invoke(&state->callbacks[1]);
     }
 }
 
