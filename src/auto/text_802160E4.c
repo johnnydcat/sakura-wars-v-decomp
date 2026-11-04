@@ -8946,9 +8946,9 @@ void fn_80254B6C(void *arg0_, s32 arg1) {
     }
 }
 
-void fn_80254BE4(s32 *arg0) {
+void fn_80254BE4(s32 *arg0, s32 arg1) {
     extern void *lbl_80471D98[];
-    void (*temp_r12)(s32);
+    void (*temp_r12)(s32, s32);
     s32 var_r0;
     s32 temp_r4;
     s32 temp_r0;
@@ -8964,9 +8964,9 @@ void fn_80254BE4(s32 *arg0) {
         temp_r4 = arg0[2];
         temp_r0 = arg0[9];
         if (temp_r4 != 0) {
-            temp_r12 = M2C_FIELD(temp_r4, void (**)(s32), 0x30);
+            temp_r12 = M2C_FIELD(temp_r4, void (**)(s32, s32), 0x30);
             if (temp_r12 != NULL) {
-                temp_r12(temp_r0);
+                temp_r12(temp_r0, arg1);
             }
         }
     }
@@ -10168,6 +10168,17 @@ s32 fn_8026DE10(void) {
     }
     return fn_8026DE60(entry);
 }
+
+#pragma push
+#pragma auto_inline off
+s32 fn_8026DFA8(s32 *arg0) {
+    if (inline_8026DDDC(arg0) != 0) {
+        return fn_8026DCA4(NULL, 0xFF020103);
+    }
+    *arg0 = 1;
+    return 0;
+}
+#pragma pop
 
 s32 fn_8026E040(u8 *arg0, s32 arg1, s32 *arg2) {
     s32 fn_8021C64C(void *, s8 *, s32);
