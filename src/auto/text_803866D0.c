@@ -1958,7 +1958,7 @@ void fn_8039ABF8(void) {
 
     if (p[4] == 0) {
         fn_80382D68(4, 0x22);
-    } else if (fn_803A1930() != -1 && fn_803A1930() != -1) {
+    } else if ((u32) fn_803A1930() != 0xFFFFFFFF && (u32) fn_803A1930() != 0xFFFFFFFF) {
         fn_803A1938();
     }
 }
@@ -4705,10 +4705,10 @@ s32 fn_803AB4EC(void *arg0, u32 arg1) {
 
 s32 fn_803AB520(void *arg0, const void *arg1) {
     extern const f32 lbl_80575C40;
-    f32 z;
-    f32 y;
+    f32 one;
     f32 x;
-    const f32 one = lbl_80575C40;
+    f32 y;
+    f32 z;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
         return 0;
@@ -4716,6 +4716,7 @@ s32 fn_803AB520(void *arg0, const void *arg1) {
     z = M2C_FIELD(arg1, f32 *, 0x18);
     y = M2C_FIELD(arg1, f32 *, 0x14);
     x = M2C_FIELD(arg1, f32 *, 0x10);
+    one = lbl_80575C40;
     M2C_FIELD(arg0, f32 *, 0) = x;
     M2C_FIELD(arg0, f32 *, 4) = y;
     M2C_FIELD(arg0, f32 *, 8) = z;
