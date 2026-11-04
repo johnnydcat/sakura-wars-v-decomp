@@ -5351,6 +5351,26 @@ void fn_80240CA4(s32 arg0, s32 arg1) {
     lbl_8045AB9C[0] = arg1;
 }
 
+s32 fn_802415C0(void *arg0) {
+    extern s32 lbl_8045AB98[];
+    extern s32 lbl_8045AB9C[];
+    extern u8 lbl_803CD9D4[];
+    void (*cb)(s32, u8 *, s32);
+    u8 *base;
+    u8 *msg;
+
+    if (arg0 == NULL) {
+        base = lbl_803CD9D4;
+        msg = base + 0xB4;
+        cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
+        if (cb != NULL) {
+            cb(lbl_8045AB9C[0], msg, 0);
+        }
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x14);
+}
+
 void fn_80241898(void) {
     void fn_80244D04(void *);
     extern u8 lbl_803CDBF8[336];
