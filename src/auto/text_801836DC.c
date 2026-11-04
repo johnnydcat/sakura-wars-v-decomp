@@ -3,6 +3,7 @@
 
 M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
+M2C_UNK fn_801B43D8(void *, s32);
 
 #pragma cplusplus on
 struct ActorVt {
