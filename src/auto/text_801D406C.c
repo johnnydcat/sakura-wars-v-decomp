@@ -17,7 +17,7 @@ typedef struct Heap801D406C {
 } Heap801D406C;
 
 extern Heap801D406C lbl_8044B838;
-extern const Vec3 lbl_803C9750;
+extern Vec3 lbl_803C9750;
 
 static Entry801D406C lbl_80407678[6] = { { { 1 } } };
 static u8 lbl_804076F0[0x4C] = { 1 };
@@ -29,8 +29,7 @@ static Vec3 lbl_8040776C = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_801D406C(void) {
-    lbl_8044B838.unk4 = lbl_8044B838.unk0 + 8;
-    lbl_8044B838.unk8 = lbl_8044B838.unk4 + 0x28;
+    lbl_8044B838.unk8 = (lbl_8044B838.unk4 = lbl_8044B838.unk0 + 8) + 0x28;
     lbl_80407678[0].pos = lbl_8040773C;
     lbl_80407678[1].pos = lbl_80407748;
     lbl_80407678[2].pos = lbl_80407754;
