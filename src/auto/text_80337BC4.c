@@ -4734,7 +4734,7 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
 fail:
     return 0;
 }
-#pragma dont_inline reset
+#pragma auto_inline reset
 
 #pragma push
 #pragma dont_inline on
