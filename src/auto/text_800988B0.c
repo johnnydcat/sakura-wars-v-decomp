@@ -13,13 +13,6 @@ typedef struct {
     s32 unk8;
 } Msg800988B0;
 
-#pragma cplusplus on
-struct Sub800988B0 {
-    void a(s32, s32);
-    void b(s32, s32);
-};
-#pragma cplusplus reset
-
 extern u8 lbl_803EB1E8[];
 
 s32 fn_8009891C(s32 arg0, s32 arg1) {
