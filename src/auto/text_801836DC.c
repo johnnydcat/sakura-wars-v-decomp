@@ -4046,6 +4046,33 @@ void fn_801CE230(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80010E90(s32, s32);
+extern "C" void fn_801CE254(void *arg0) {
+    void *p;
+    void *next;
+    ActorVt *child;
+
+    p = M2C_FIELD(arg0, void **, 0x34);
+    M2C_FIELD(arg0, void **, 0x34) = NULL;
+    while (p != NULL) {
+        next = M2C_FIELD(p, void **, 0x158);
+        fn_8000D810(p);
+        p = next;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
+        fn_80010E90(M2C_FIELD(arg0, s32 *, 0x38), 0);
+        M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    }
+    child = M2C_FIELD(arg0, ActorVt **, 0x4C);
+    if (child != NULL) {
+        child->v11();
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    }
+    M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
+}
+#pragma cplusplus reset
+
 void *fn_801CF410(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
