@@ -61,6 +61,48 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
 }
 
 void fn_80218698(void *dst, const void *src, u32 n) {
+    const u8 *cps = (const u8 *) src - 1;
+    u8 *cpd = (u8 *) dst - 1;
+    u32 *lpd;
+    const u32 *lps;
+    u32 i;
+
+    i = -(u32) dst & 3;
+    if (i != 0) {
+        n -= i;
+        do {
+            *++cpd = *++cps;
+        } while (--i != 0);
+    }
+    lps = (const u32 *) (cps - 3);
+    lpd = (u32 *) (cpd - 3);
+    i = n >> 5;
+    if (i != 0) {
+        do {
+            lpd[1] = lps[1];
+            lpd[2] = lps[2];
+            lpd[3] = lps[3];
+            lpd[4] = lps[4];
+            lpd[5] = lps[5];
+            lpd[6] = lps[6];
+            lpd[7] = lps[7];
+            *(lpd += 8) = *(lps += 8);
+        } while (--i != 0);
+    }
+    i = (n & 31) >> 2;
+    if (i != 0) {
+        do {
+            *++lpd = *++lps;
+        } while (--i != 0);
+    }
+    cps = (const u8 *) lps + 3;
+    cpd = (u8 *) lpd + 3;
+    n &= 3;
+    if (n != 0) {
+        do {
+            *++cpd = *++cps;
+        } while (--n != 0);
+    }
 }
 
 void fn_80218754(void *dst, const void *src, u32 n) {
@@ -514,13 +556,23 @@ s32 fn_8022811C(void) {
 
 s32 fn_8022915C(s32 arg0, s32 arg1) {
     extern u8 lbl_8044DF58[24];
+    M2C_UNK TRKTargetSetStopped(M2C_UNK);
+    s32 err;
 
     if (arg1 != 0) {
         return 0x703;
     }
     M2C_FIELD(lbl_8044DF58, s32 *, 4) = 0;
     M2C_FIELD(lbl_8044DF58, s32 *, 8) = arg0;
-    TRKDoStep();
+    err = TRKEnableTrace();
+    if (err == 0) {
+        u8 *s = lbl_8044DF58;
+
+        if (M2C_FIELD(s, s32 *, 4) == 0 || M2C_FIELD(s, s32 *, 4) == 1) {
+            M2C_FIELD(s, s32 *, 8)--;
+        }
+    }
+    TRKTargetSetStopped(0);
     return 0;
 }
 
@@ -2743,6 +2795,17 @@ M2C_UNK fn_8024DF08(void *arg0, s32 arg1) {
     return (M2C_UNK) ptr;
 }
 
+void fn_8024E50C(void) {
+    M2C_UNK fn_80245CF0();
+    extern s32 lbl_8046E568[];
+
+    fn_80245CF0();
+    lbl_8046E568[0] = 0;
+    lbl_8046E568[1] = 0;
+    lbl_8046E568[2] = 0;
+    lbl_8046E568[3] = 0;
+}
+
 #pragma dont_inline off
 
 void fn_8024E550(void) {
@@ -2843,6 +2906,17 @@ void fn_8024E848(void) {
     M2C_UNK fn_8022EA50();
     fn_8022EA50();
 }
+
+#pragma use_lmw_stmw on
+void fn_8024E84C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_8022EDE4(s32);
+    M2C_UNK fn_8022ECA4(s32, s32, s32, s32, s64);
+    M2C_UNK fn_8022F418(s32, s32);
+    fn_8022EDE4(arg0);
+    fn_8022ECA4(arg0, arg1, arg2, arg3, (s64) arg4 << 11);
+    fn_8022F418(arg0, arg4);
+}
+#pragma use_lmw_stmw reset
 
 void fn_8024E8B8(void) {
     M2C_UNK fn_8022F154();
