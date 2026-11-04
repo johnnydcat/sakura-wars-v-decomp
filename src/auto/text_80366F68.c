@@ -1883,10 +1883,8 @@ void fn_8037C47C(void *arg0, void *arg1) {
 }
 
 void fn_8037C4C8(u8 *dst, const char *src) {
-    char c;
-
-    while ((c = *src) != 0) {
-        *dst = c;
+    while (*src != 0) {
+        *dst = *src;
         if (*++src == 0 && (s32) *dst == '+') {
             break;
         }
