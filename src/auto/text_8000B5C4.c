@@ -1404,17 +1404,7 @@ s32 fn_80014194(s32 arg0, s32 arg1) {
 
 //PLACEHOLDER_A4
 
-M2C_UNK fn_800141C4(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80299CA0(void *, s32);
-    void *temp;
-
-    if (arg1 != 0) {
-        temp = *(void **) arg1;
-        if (temp != NULL) {
-            fn_80299CA0(temp, arg2);
-        }
-    }
-}
+//PLACEHOLDER_C4
 
 M2C_UNK fn_800141E4(s32 arg0) {
     s32 fn_802A6C90(s32);
