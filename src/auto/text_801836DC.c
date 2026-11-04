@@ -27,6 +27,8 @@ struct ActorVt {
     virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
     virtual void v39(); virtual void v40(); virtual void v41();
     virtual void v42();
+    virtual void v43(); virtual void v44();
+    virtual void v45(s32 arg);
 };
 
 static inline s32 Unk0Ready(void) {
@@ -2998,24 +3000,24 @@ void fn_801AA21C(void *arg0) {
     s32 check;
 
     p = (u8 *) lbl_8056FFBC + 0x64;
-    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x68) == 0) {
-        return;
-    }
-    if (p != NULL) {
-        goto found;
-    }
-    return;
-found:
-    check = fn_801C113C(M2C_FIELD(lbl_8056FFBC, s32 *, 0x68)) == 0;
-    if (!check) {
-        q = p;
-        for (i = 0; i < M2C_FIELD(p, u32 *, 0xCE4); i++) {
-            if (M2C_FIELD(q, s32 **, 0xCE8) != NULL) {
-                fn_801A9A14(arg0, *M2C_FIELD(q, s32 **, 0xCE8), 1);
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x68) != 0) {
+        if (p != NULL) {
+            check = fn_801C113C(M2C_FIELD(lbl_8056FFBC, s32 *, 0x68)) == 0;
+        } else {
+            goto end;
+        }
+        if (!check) {
+            q = p;
+            for (i = 0; i < M2C_FIELD(p, u32 *, 0xCE4); i++) {
+                if (M2C_FIELD(q, s32 **, 0xCE8) != NULL) {
+                    fn_801A9A14(arg0, *M2C_FIELD(q, s32 **, 0xCE8), 1);
+                }
+                q += 4;
             }
-            q += 4;
         }
     }
+end:
+    ;
 }
 
 void *fn_801AAA24(void *arg0) {
