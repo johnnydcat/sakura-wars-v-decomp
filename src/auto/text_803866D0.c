@@ -687,6 +687,12 @@ void fn_80392830(s32 arg0, s32 arg1) {
     fn_80393074(arg0, 3, arg1);
 }
 
+void fn_80392844(s32 arg0, s32 arg1) {
+    extern s32 lbl_80570B58;
+    lbl_80570B58 = arg1;
+    fn_80393074(arg0, 5, arg1);
+}
+
 void fn_80392870(s32 arg0) {
     extern s32 lbl_80570B68;
     lbl_80570B68 = arg0;
