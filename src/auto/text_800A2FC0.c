@@ -1965,6 +1965,24 @@ void fn_800AB744(void *arg0) {
 }
 
 void *fn_800ABAC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_800177E8(void *, s32);
+    extern M2C_UNK lbl_803EC190[14];
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC190;
+    M2C_FIELD(arg0, s32 *, 0) = 0x43454453;
+    if (arg2 == 0) {
+        M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x34) = arg2;
+        M2C_FIELD(arg0, s32 *, 0x38) = 0;
+        M2C_FIELD(arg0, s32 *, 0x3C) = arg4;
+        M2C_FIELD(arg0, s32 *, 0x40) = 0;
+        M2C_FIELD(arg0, s32 *, 0x44) = 0x258;
+        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        M2C_FIELD(arg0, s32 *, 0x4C) = arg3;
+        M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+    }
     return arg0;
 }
 
@@ -2083,17 +2101,17 @@ void *fn_800AC524(void *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_800AC5A0(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_800B6A00(void *, s32);
-    extern u8 lbl_803EC1D8[];
-    void *child;
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800B6A00(void *, s32);
+extern "C" u8 lbl_803EC1D8[];
+extern "C" void *fn_800AC5A0(void *arg0, s32 arg1) {
+    VTask *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, void **, 0x114);
+        child = M2C_FIELD(arg0, VTask **, 0x114);
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EC1D8;
         if (child != NULL) {
-            M2C_FIELD(M2C_FIELD(child, u8 **, 0x10), void (**)(void *), 0x14)(child);
+            child->v03();
             M2C_FIELD(arg0, void **, 0x114) = NULL;
         }
         fn_800B6A00(arg0, 0);
@@ -2103,7 +2121,7 @@ void *fn_800AC5A0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma cplusplus reset
 void fn_800AC630(void *arg0) {
     M2C_UNK fn_80392E38(void *, s32);
     s32 off;
@@ -5904,14 +5922,18 @@ void fn_800C23C0(void *arg0, s32 arg1) {
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x28);
     if (temp_r0 != 0) {
-        if (arg1 == 0) {
-            return;
+        if (arg1 != 0) {
+            goto release;
         }
+        goto end;
+release:
         fn_800C3308(arg1, temp_r0);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         fn_800C1C5C(arg0, (s32) buf);
         fn_80379D08((const char *) (lbl_803B97A8 + 0xAA), buf);
     }
+end:
+    ;
 }
 
 void fn_800C2438(void *arg0, s32 arg1, s32 arg2) {
@@ -10622,7 +10644,7 @@ M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
 
     p = arg0;
     total = 0;
-    for (i = 0; i < arg1; i++) {
+    for (i = arg1; i > 0; i--) {
         total += p->size;
         p++;
     }
