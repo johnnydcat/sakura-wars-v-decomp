@@ -415,8 +415,8 @@ s32 fn_80094BAC(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5, s
 #pragma use_lmw_stmw reset
 
 s32 fn_80094D18(void *arg0) {
-    void *p;
     u8 flags;
+    void *p;
 
     for (p = M2C_FIELD(arg0, void **, 0x68); p != NULL; p = M2C_FIELD(p, void **, 0x38)) {
         flags = M2C_FIELD(p, u8 *, 0x40);
