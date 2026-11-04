@@ -103,9 +103,9 @@ void fn_8014BCB0(void *arg0) {
     M2C_UNK fn_80165234(s32, s32);
     s32 off;
     s32 i;
-    s32 scaled;
-    u8 *obj;
     s32 idx;
+    u8 *obj;
+    s32 scaled;
 
     for (off = 0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x5C); off += 4, i++) {
         obj = *(u8 **) (M2C_FIELD(arg0, u8 **, 0x58) + off);
