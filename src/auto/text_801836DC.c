@@ -84,6 +84,15 @@ static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
     fn_801B3A84((s32) arg0, arg1);
 }
 
+static inline BOOL Actor_fn_801C113C_Is1(void *arg0) {
+    s32 fn_801C113C(void *);
+
+    return fn_801C113C(arg0) == 1;
+}
+
+void *fn_801B4334(void *, s32);
+void *fn_801B437C(void *);
+
 static inline u32 GroupEntry(s32 id) {
     extern s32 lbl_8056FF68;
     return ((u32 *) lbl_8056FF68)[id + 0xB0];
