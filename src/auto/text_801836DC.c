@@ -539,6 +539,26 @@ void fn_80185388(void *arg0) {
     }
 }
 
+void fn_80185554(void *arg0) {
+    void fn_8019B20C(void);
+    M2C_UNK fn_80362BB0();
+    M2C_UNK fn_80363074();
+    extern s32 lbl_805709A0;
+    extern const f32 lbl_805732FC;
+    void *temp_r30;
+    u64 temp_r31;
+
+    if ((M2C_FIELD(arg0, s32 *, 4) & 0x20000000) && !(M2C_FIELD(arg0, s32 *, 0x4C) & 2)
+        && (lbl_805732FC != M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 8))) {
+        fn_8019B20C();
+        temp_r30 = (void *) lbl_805709A0;
+        temp_r31 = M2C_FIELD(arg0, u32 *, 0x50);
+        fn_80362BB0(temp_r30);
+        M2C_FIELD(M2C_FIELD(temp_r30, void **, 0x120), u16 *, 0x42) = temp_r31 & 0xFFFF;
+        fn_80363074(lbl_805709A0);
+    }
+}
+
 s32 fn_80185F50(void *arg0) {
     s32 fn_80020690(s32, s32, M2C_UNK);
     s32 temp_r5;
@@ -3508,6 +3528,24 @@ void fn_801A1914(void) {
 
 }
 
+s32 fn_801A1918(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    void *fn_801A0684(void *, s32);
+
+    if (arg0 != 0) {
+        fn_80215728((char *) arg0 + 0x54, fn_801A0684, 0x18, 8);
+        fn_8019A2F0((char *) arg0 + 0x34, 0);
+        fn_80017824((void *) arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884((void *) arg0);
+        }
+    }
+    return arg0;
+}
+
 M2C_UNK fn_801A1998(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
@@ -4177,15 +4215,16 @@ void fn_801AAA58(void *arg0, void *arg1) {
             v = NULL;
         }
         fn_801A9790(arg0, v, 7);
-        return;
+    } else {
+        if (arg1 == NULL) {
+            return;
+        }
+        if (M2C_FIELD(M2C_FIELD(arg1, void **, 0x8C), void **, 4) == arg1) {
+            fn_801A9764(arg0, arg1);
+        } else {
+            return;
+        }
     }
-    if (arg1 == NULL) {
-        return;
-    }
-    if (M2C_FIELD(M2C_FIELD(arg1, void **, 0x8C), void **, 4) != arg1) {
-        return;
-    }
-    fn_801A9764(arg0, arg1);
 }
 #pragma pop
 void fn_801AABD8(void *arg0) {
