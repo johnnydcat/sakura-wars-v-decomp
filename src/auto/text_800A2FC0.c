@@ -3725,6 +3725,7 @@ void fn_800EE678(void *arg0) {
     extern void *lbl_8056FC10;
     void *str;
     void *text;
+    void *obj;
     s32 count;
 
     str = NULL;
@@ -3737,11 +3738,12 @@ void fn_800EE678(void *arg0) {
         text = lbl_8056FC10;
     }
     fn_800BB240((u8 *) arg0 + 0x508, text);
-    if (str != NULL) {
-        count = M2C_FIELD(str, s32 *, 8) - 1;
-        M2C_FIELD(str, s32 *, 8) = count;
+    obj = str;
+    if (obj != NULL) {
+        count = M2C_FIELD(obj, s32 *, 8) - 1;
+        M2C_FIELD(obj, s32 *, 8) = count;
         if (count == 0) {
-            fn_8037D0E8(str, 0);
+            fn_8037D0E8(obj, 0);
         }
     }
 }
