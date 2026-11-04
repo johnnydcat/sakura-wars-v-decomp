@@ -1759,6 +1759,41 @@ void fn_800B95D0(void *arg0) {
     }
 }
 
+void fn_800B972C(void *arg0, s8 arg1) {
+    typedef struct Node {
+        u8 pad[0x1E];
+        s16 unk1E;
+        s32 unk20;
+        struct Node *next;
+        struct Node *prev;
+    } Node;
+    typedef struct Owner {
+        u8 pad[0x34];
+        Node nodes[1];
+    } Owner;
+    Node *node = &((Owner *) arg0)->nodes[arg1];
+    Node *head;
+
+    if (--node->unk20 <= 0) {
+        if (node->prev != NULL) {
+            node->prev->next = node->next;
+        } else {
+            M2C_FIELD(arg0, Node **, 0x1608) = node->next;
+        }
+        if (node->next != NULL) {
+            node->next->prev = node->prev;
+        }
+        node->prev = NULL;
+        node->next = M2C_FIELD(arg0, Node **, 0x160C);
+        head = M2C_FIELD(arg0, Node **, 0x160C);
+        if (head != NULL) {
+            head->prev = node;
+        }
+        M2C_FIELD(arg0, Node **, 0x160C) = node;
+        node->unk1E = 0;
+    }
+}
+
 s32 fn_800B97B0(s32 arg0, s8 arg1) {
     return arg0 + (arg1 * 0x2C) + 0x34;
 }
