@@ -10111,6 +10111,20 @@ void *fn_800EC918(void) {
     return &lbl_803BBC80;
 }
 
+void *fn_800EC924(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_800177E8(void *, s32);
+    void fn_800EC990(void *);
+    extern u8 lbl_803F77B8[];
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803F77B8;
+    fn_800EC990(arg0);
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x40) = arg3;
+    return arg0;
+}
+
 void fn_800EC990(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0x5352444C;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
