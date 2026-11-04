@@ -12086,6 +12086,23 @@ void fn_8012B8DC(s32 arg0) {
     fn_803ABC68(arg0);
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_8012BA7C(void *arg0, s32 arg1) {
+    M2C_UNK fn_801BC2B8();
+
+    fn_801BC2B8(arg0, arg1);
+    switch (arg1) {
+    case 0x49:
+        M2C_FIELD(arg0, s32 *, 0x4CC) = 1;
+        break;
+    case 0x4A:
+        M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
+        break;
+    }
+}
+#pragma pop
+
 #pragma dont_inline on
 M2C_UNK fn_8012BBB4(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
