@@ -15518,6 +15518,21 @@ s32 fn_8028B004(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
 
+s32 fn_8028B2B4(void *arg0) {
+    s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
+    extern const char lbl_803D28B0[];
+
+    if (arg0 == NULL) {
+        fn_8028FD98(lbl_803D28B0, 0x1CF, lbl_803D28B0 + 0xA, 0, -0x65);
+        return 3;
+    }
+    if (M2C_FIELD(arg0, s16 *, 0x34) == 0) {
+        fn_8028FD98(lbl_803D28B0, 0x1D3, lbl_803D28B0 + 0xA, 0, -0x65);
+        return 3;
+    }
+    return M2C_FIELD(arg0, s16 *, 0x38);
+}
+
 s32 fn_8028B330(void *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
