@@ -999,6 +999,7 @@ M2C_UNK fn_8033AB60(s32 arg0) {
         fn_8033A5C0(entry);
     }
 }
+#pragma dont_inline reset
 
 #pragma push
 #pragma auto_inline off
@@ -6199,9 +6200,8 @@ void fn_8035C270(void) {
         fn_80302E70();
     }
     fn_80302F40(lbl_804FB5E0);
-    while (lbl_805708E0 == 0) {
-        __nop();
-    }
+    do {
+    } while (lbl_805708E0 == 0);
 }
 #pragma dont_inline reset
 
@@ -7002,9 +7002,9 @@ void *fn_8035E644(void *arg0, s32 arg1) {
     fn_803A15D4(a->unkD0, a->mtx);
     fn_803A15E0(a->unkE0, a->mtx);
     fn_803A15EC(sp8, a->mtx);
+    a->unkF0 = lbl_80575600 * -sp8[2];
     a->flags |= 0x20000000;
     a->unk1C = 0;
-    a->unkF0 = lbl_80575600 * -sp8[2];
     return a;
 }
 
