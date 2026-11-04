@@ -88,6 +88,12 @@ struct StateObj {
     virtual void SetState(s32 state);
 };
 
+struct SubObj {
+    u8 pad[4];
+    virtual void v00(); virtual void v01(s32 arg); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(s32 arg);
+};
+
 struct UpdateObj {
     virtual void v00();
     virtual void v01();
