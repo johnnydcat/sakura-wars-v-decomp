@@ -4362,6 +4362,17 @@ void fn_800FE414(s32 arg0, s32 arg1) {
     fn_800FE38C((char *)arg0 - 0x34, arg1);
 }
 
+void fn_800FE41C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_800FE48C();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4EC);
+    if (temp_r3 != NULL) {
+        fn_800FE48C(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 void *fn_800FE524(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
