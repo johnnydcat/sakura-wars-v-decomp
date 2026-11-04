@@ -273,10 +273,10 @@ s32 fn_80184A00(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-void fn_80184C18(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_801848C8();
+void fn_80184C18(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
+    M2C_UNK fn_801848C8(s32, s32, s32, s32, s32, f32);
     extern s32 lbl_8056FF38;
-    fn_801848C8(lbl_8056FF38, arg0, arg1, arg2, arg0);
+    fn_801848C8(lbl_8056FF38, arg0, arg1, arg2, arg0, arg3);
 }
 
 void fn_80184C34(s32 arg0) {
@@ -492,7 +492,7 @@ s32 fn_80188810(void) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         var_r0 = 0;
     } else {
-        var_r0 = TestMask(M2C_FIELD(lbl_8056FF40, u32 *, 0x7C), 0x3F3FFF);
+        var_r0 = (void *) (M2C_FIELD(lbl_8056FF40, u32 *, 0x7C) & 0x3F3FFF) != NULL;
     }
     var_r3 = 0;
     if (var_r0 != 0 || lbl_80573310 != M2C_FIELD(lbl_8056FFBC, f32 *, 0x30A4)) {
