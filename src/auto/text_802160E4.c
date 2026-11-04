@@ -1633,8 +1633,8 @@ s32 gdev_cc_read(void *arg0, s32 arg1) {
     extern s32 lbl_80570098;
     extern u8 lbl_8044C530[];
     u8 buf[0x500];
-    s32 size;
     s32 result;
+    s32 size;
 
     result = 0;
     if (lbl_80570098 == 0) {
