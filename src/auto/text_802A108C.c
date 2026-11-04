@@ -15,7 +15,8 @@ extern "C" M2C_UNK fn_80298BF0(s32);
 #pragma cplusplus off
 
 typedef struct FileHeader {
-    u8 pad0[8];
+    u8 unk0;
+    s32 unk4;
     u8 unk8;
     s32 unkC;
     u8 unk10;
