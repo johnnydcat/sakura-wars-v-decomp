@@ -297,25 +297,27 @@ void *fn_8009A1A0(void *arg0, s32 arg1) {
 void fn_8009A20C(void *arg0) {
     void fn_8000D810();
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    void *node;
+    void *p = M2C_FIELD(arg0, void **, 0x34);
     void *next;
-    void *ref;
+    void *obj;
+    s32 count;
 
-    node = M2C_FIELD(arg0, void **, 0x34);
-    while (node != NULL) {
-        next = M2C_FIELD(node, void **, 0xC);
-        if (node != NULL) {
-            if ((u8 *) node + 8 != NULL) {
-                ref = M2C_FIELD(node, void **, 8);
-                if (ref != NULL) {
-                    if ((M2C_FIELD(ref, s32 *, 8) -= 1) == 0) {
-                        fn_8037D0E8(ref, 0);
+    while (p != NULL) {
+        next = M2C_FIELD(p, void **, 0xC);
+        if (p != NULL) {
+            if ((void *)((s32)p + 8) != NULL) {
+                obj = M2C_FIELD(p, void **, 8);
+                if (obj != NULL) {
+                    count = M2C_FIELD(obj, s32 *, 8) - 1;
+                    M2C_FIELD(obj, s32 *, 8) = count;
+                    if (count == 0) {
+                        fn_8037D0E8(obj, 0);
                     }
                 }
             }
-            fn_8000D810(node);
+            fn_8000D810(p);
         }
-        node = next;
+        p = next;
     }
     M2C_FIELD(arg0, void **, 0x34) = NULL;
 }
