@@ -1118,9 +1118,9 @@ void fn_802339FC(void *arg0, s32 arg1) {
 }
 
 void fn_80233AA4(s32 arg0) {
-    extern void (*lbl_80453A9C)(s32);
+    extern void (*lbl_80453A9C[])(s32);
 
-    lbl_80453A9C(arg0);
+    lbl_80453A9C[0](arg0);
 }
 
 s32 fn_80233D38(s32 arg0) {
