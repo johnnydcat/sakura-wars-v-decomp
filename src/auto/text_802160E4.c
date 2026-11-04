@@ -5229,6 +5229,23 @@ u8 *fn_8023ED88(void) {
     return lbl_80411EE8;
 }
 
+void fn_8023EF4C(void) {
+    M2C_UNK fn_8023EDFC(u8 *);
+    extern u8 lbl_804552D0[];
+    u8 *var_r31;
+    s32 var_r30;
+
+    var_r31 = lbl_804552D0;
+    var_r30 = 0;
+    do {
+        if ((s32) *var_r31 == 1) {
+            fn_8023EDFC(var_r31);
+        }
+        var_r30 += 1;
+        var_r31 += 0x64;
+    } while (var_r30 < 0x28);
+}
+
 void fn_8023EFA8(s32 arg0, s32 arg1) {
     extern s32 lbl_804552BC[8];
     extern s32 lbl_804552C0[8];
