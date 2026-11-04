@@ -52,15 +52,6 @@ typedef struct {
     s32 unk8;
 } Triple80425448;
 
-typedef struct {
-    u16 unk0;
-    s8 unk2;
-} Pack803318B0;
-
-static inline void UnpackPack803318B0(Pack803318B0 *out, u32 v) {
-    out->unk0 = v >> 16;
-    out->unk2 = v >> 8;
-}
 
 extern Triple80425448 lbl_80425448;
 extern u8 lbl_80425458[];
@@ -127,6 +118,27 @@ typedef struct SpriteInfo {
 } SpriteInfo;
 
 #pragma dont_inline on
+f32 fn_8032F1D0(f32 arg0) {
+    extern const f32 lbl_803D84D0[];
+    extern const f32 lbl_803D84D4[];
+    extern SinEntry lbl_80424220[];
+    f32 x;
+    f32 limit;
+    u16 i;
+
+    x = __fabsf(arg0);
+    limit = lbl_803D84D0[0];
+    while (x >= limit) {
+        x -= limit;
+    }
+    i = x;
+    x = lbl_80424220[(u8) i].a + (x - (f32) i) * lbl_80424220[(u8) i].c;
+    if (arg0 < lbl_803D84D4[0]) {
+        x = -x;
+    }
+    return x;
+}
+
 f32 fn_8032F250(f32 arg0) {
     extern const f32 lbl_803D84D0[];
     extern SinEntry lbl_80424220[];
@@ -320,19 +332,21 @@ void fn_80331020(void *arg0, s32 arg1) {
         s32 c;
     } Triple;
     extern Triple lbl_80425338[4];
+    Triple *tbl;
 
+    tbl = lbl_80425338;
     switch (arg1) {
     case 0:
-        *(Triple *) ((u8 *) arg0 + 4) = lbl_80425338[0];
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[0];
         return;
     case 1:
-        *(Triple *) ((u8 *) arg0 + 4) = lbl_80425338[1];
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[1];
         return;
     case 2:
-        *(Triple *) ((u8 *) arg0 + 4) = lbl_80425338[2];
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[2];
         return;
     default:
-        *(Triple *) ((u8 *) arg0 + 4) = lbl_80425338[3];
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[3];
         return;
     }
 }
@@ -615,13 +629,15 @@ void fn_803318A0(void *arg0, s8 arg1) {
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
     u8 s[3];
     u32 v;
+    s8 r;
     u8 b;
 
     v = arg0->slot17();
     *(u16 *) s = v >> 16;
     b = v >> 8;
+    r = b;
     s[2] = b;
-    return (s8) b;
+    return r;
 }
 #pragma cplusplus reset
 void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
