@@ -694,11 +694,14 @@ void fn_8038DE78(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2) {
     while (arg2-- > 0) {
         *arg0++ = *arg1++;
     }
 }
+#pragma pop
 
 void fn_8038E8AC(s32 arg0, s32 arg1) {
     extern s32 lbl_80570B38;
