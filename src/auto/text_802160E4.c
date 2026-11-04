@@ -6,6 +6,29 @@
 
 void fn_80292FDC(void);
 
+typedef struct FILE {
+    /* 0x00 */ u32 handle;
+    /* 0x04 */ u32 mode_pad0 : 7;
+    /* 0x04 */ u32 file_kind : 3;
+    /* 0x04 */ u32 mode_pad1 : 22;
+    /* 0x08 */ u32 state_pad0 : 3;
+    /* 0x08 */ u32 free_buffer : 1;
+    /* 0x08 */ u32 state_pad1 : 28;
+    /* 0x0C */ u8 pad0C[0xC];
+    /* 0x18 */ u32 position;
+    /* 0x1C */ u8 *buffer;
+    /* 0x20 */ u32 buffer_size;
+    /* 0x24 */ u8 *buffer_ptr;
+    /* 0x28 */ u32 buffer_len;
+    /* 0x2C */ u32 buffer_alignment;
+    /* 0x30 */ u32 saved_buffer_len;
+    /* 0x34 */ u32 buffer_pos;
+    /* 0x38 */ u8 pad38[8];
+    /* 0x40 */ s32 (*write_fn)(u32, u8 *, u32 *, void *);
+    /* 0x44 */ s32 (*close_fn)(u32);
+    /* 0x48 */ void *ref_con;
+} FILE;
+
 typedef struct U64Pair {
     u64 a;
     u64 b;
@@ -180,6 +203,31 @@ void __unregister_fragment(s32 id) {
         info->exception_info = 0;
         info->toc = 0;
         info->active = 0;
+    }
+}
+
+void __close_all(void) {
+    void fn_8000D744(void *);
+    s32 fn_80217ED0(MslFile *);
+    extern MslFile __files[4];
+    MslFile *file;
+    MslFile *last;
+
+    file = __files;
+    while (file != NULL) {
+        if (file->file_kind != 0) {
+            fn_80217ED0(file);
+        }
+        last = file;
+        file = file->next_file;
+        if (last->unkC[0] != 0) {
+            fn_8000D744(last);
+        } else {
+            last->file_kind = 3;
+            if (file != NULL && file->unkC[0] != 0) {
+                last->next_file = NULL;
+            }
+        }
     }
 }
 
