@@ -1154,7 +1154,7 @@ void *fn_8000DA24(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_8000DB98(void *arg0) {
+extern "C" DB98_T fn_8000DB98(void *arg0) {
     void *node;
     void *entry;
     void *child;
@@ -8786,6 +8786,25 @@ void *fn_8003A98C(void *arg0) {
 f32 fn_8003AA50(f32 farg0, f32 farg1) {
     f32 fn_80023428();
     return ((farg1 - farg0) * fn_80023428()) + farg0;
+}
+
+void fn_8003BE84(void *arg0) {
+    s32 i;
+    s32 off;
+    s32 next;
+    u32 raw;
+
+    for (i = 0, off = 0; raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x6C), i < (s32) ABDA_SWAP32(raw); i++, off += 0x78) {
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xCC) + off, s32 *, 0x60) = i;
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x6C);
+        if (i == (s32) ABDA_SWAP32(raw) - 1) {
+            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xCC) + off, s32 *, 0x74) = 0;
+        } else {
+            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xCC) + off, void **, 0x74) = M2C_FIELD(arg0, u8 **, 0xCC) + (i + 1) * 0x78;
+        }
+    }
+    M2C_FIELD(arg0, void **, 0xD4) = M2C_FIELD(arg0, void **, 0xCC);
+    M2C_FIELD(arg0, s32 *, 0xD0) = 0;
 }
 
 void fn_8003C680(void *arg0, void *arg1, f32 farg0) {
