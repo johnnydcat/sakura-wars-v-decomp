@@ -517,6 +517,15 @@ void fn_8033B100(void) {
     lbl_804E7FBC[0] = 0;
 }
 
+void fn_8033B2B0(ModNode *node, ModHeader *hdr, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_80339740(void *, s32, s32, s32);
+
+    fn_80339740(node->unk14, arg2, arg3, arg4);
+    node->unk4 = 0;
+    fn_8033B040(node, hdr);
+    ModPush(node);
+}
+
 s32 fn_8033B530(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
@@ -1247,7 +1256,9 @@ void *OSAllocFromMEM1ArenaLo(u32 size, u32 align) {
     s32 arenaLo = __OSArenaLo_8056F920;
 
     ptr = (arenaLo + align - 1) & ~(align - 1);
-    arenaLo = (ptr + size + align - 1) & ~(align - 1);
+    arenaLo = ptr;
+    arenaLo += size;
+    arenaLo = (arenaLo + align - 1) & ~(align - 1);
     __OSArenaLo_8056F920 = arenaLo;
     return (void *) ptr;
 }
