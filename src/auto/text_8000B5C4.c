@@ -1522,6 +1522,34 @@ s32 fn_80013970(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x6C);
 }
 
+s32 fn_80013B70(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    extern s32 lbl_8056FCFC;
+    extern s32 lbl_8056FD00;
+    s32 fn_80013A44(s32, s32, s32, s32, s32);
+    s32 *entry;
+    s32 i;
+    s32 found;
+
+    if (lbl_8056FCFC == 0 || lbl_8056FD00 == 0) {
+        return -1;
+    }
+    entry = (s32 *) lbl_8056FCFC;
+    i = 0;
+    found = 0;
+    while (*entry != -1) {
+        if (arg1 == *entry) {
+            found = 1;
+            break;
+        }
+        entry += 4;
+        i++;
+    }
+    if (found == 0) {
+        return -1;
+    }
+    return fn_80013A44(arg0, lbl_8056FD00, ((s32 *) lbl_8056FCFC)[i * 4 + 1], arg2, arg3);
+}
+
 void fn_80013BF8(void *arg0, s32 arg1) {
     M2C_UNK fn_80012D08(void *, s32);
 
