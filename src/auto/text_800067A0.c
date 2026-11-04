@@ -340,6 +340,7 @@ void fn_80009B38(void) {
     fn_80009CB8();
 }
 
+#pragma dont_inline on
 M2C_UNK fn_80009C68(s32 arg0) {
     extern const struct { s32 a; s32 b; s32 c; } lbl_803B32F8[];
     s32 i;
