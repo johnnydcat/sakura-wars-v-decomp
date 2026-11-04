@@ -123,19 +123,6 @@ static inline void fn_800A3FE8_release(void **ref) {
 
 s32 fn_800E49F4(void *arg0, s32 arg1, s32 arg2);
 
-static inline s32 isFlagged(void *arg0) {
-    return M2C_FIELD(arg0, u32 *, 4) & 0x80000000;
-}
-
-static inline void freeSlot(s32 *slot) {
-    M2C_UNK fn_8000D82C(s32);
-    s32 value = *slot;
-
-    if (value != 0) {
-        fn_8000D82C(value);
-        *slot = 0;
-    }
-}
 
 static inline void call_8001B480(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
