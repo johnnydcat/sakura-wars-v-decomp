@@ -3739,6 +3739,8 @@ s32 fn_80359300(void) {
     return -1;
 }
 
+#pragma push
+#pragma dont_inline on
 void SIInit(void) {
     extern s32 Si_80435820[];
     extern const char *__SIVersion;
@@ -3750,7 +3752,7 @@ void SIInit(void) {
 
     if (Initialized == 0) {
         OSRegisterVersion(__SIVersion);
-        Packet_804F72E0[3].chan = Packet_804F72E0[2].chan = Packet_804F72E0[1].chan = Packet_804F72E0[0].chan = -1;
+        Packet_804F72E0[0].chan = Packet_804F72E0[1].chan = Packet_804F72E0[2].chan = Packet_804F72E0[3].chan = -1;
         Si_80435820[1] = 0;
         SISetSamplingRate(0);
         while (*(volatile u32 *)0xCD006434 & 1) {
@@ -3765,7 +3767,7 @@ void SIInit(void) {
         Initialized = 1;
     }
 }
-
+#pragma pop
 void fn_80359D50(void *alarm, void *context) {
     typedef struct SiAlarm {
         u8 pad[0x30];
