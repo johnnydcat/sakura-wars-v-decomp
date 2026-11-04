@@ -1211,8 +1211,8 @@ void fn_803482B0(char *dst, const char *path) {
         strcpy(dst, "");
         return;
     }
-    for (i = strlen(path) - 1; i >= 0; i--) {
-        if ((s32) ((const u8 *) path)[i] == '/') {
+    for (i = (s32) strlen(path) - 1; i >= 0; i--) {
+        if ((s32) *(const u8 *) (path + i) == '/') {
             break;
         }
     }
