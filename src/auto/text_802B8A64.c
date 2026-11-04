@@ -602,6 +602,20 @@ void fn_802BF150(s32 arg0, s32 arg1) {
     }
 }
 
+s32 fn_802BF3F0(void) {
+    M2C_UNK memset(void *, s32, s32);
+    void fn_802BF300();
+    void fn_802BF200(s32, s32);
+    s32 fn_802C6B60(s32, void *, s32, s32, void (*)(s32, s32));
+    extern s32 lbl_80570310;
+    extern u8 lbl_804A6C88[];
+
+    lbl_80570310 = 0;
+    fn_802BF300();
+    memset(lbl_804A6C88, 0, 0x10);
+    return fn_802C6B60(3, lbl_804A6C88, 0x24, 0x10, fn_802BF200) == 0;
+}
+
 s32 fn_802BF460(void) {
     extern s32 lbl_80570310;
     return lbl_80570310;
