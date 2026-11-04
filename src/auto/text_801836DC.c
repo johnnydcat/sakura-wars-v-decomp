@@ -529,6 +529,26 @@ s32 fn_801867E0(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = (s32) *arg1;
     return 0x10;
 }
+
+void fn_8018727C(void *arg0) {
+    M2C_UNK fn_8001AAF0(s32);
+    s32 var_r3;
+
+    if (M2C_FIELD(arg0, s32 *, 0xB8) != 0) {
+        if (M2C_FIELD(arg0, s32 *, 0x68) != 0 && M2C_FIELD(arg0, s32 *, 0xC8) != 0) {
+            fn_8001AAF0(M2C_FIELD(arg0, s32 *, 0xC8));
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x64) == 3) {
+            var_r3 = M2C_FIELD(arg0, s32 *, 0xCC);
+        } else {
+            var_r3 = M2C_FIELD(arg0, s32 *, 0xB8);
+        }
+        if (var_r3 != 0) {
+            fn_8001AAF0(var_r3);
+        }
+    }
+}
+
 #pragma pop
 
 void fn_801873F0(void *arg0) {
@@ -5687,9 +5707,10 @@ void fn_801C6608(void *arg0) {
 extern "C" M2C_UNK fn_801C7F0C(ActorVt *, s32);
 #pragma cplusplus on
 extern "C" void fn_801C7EB0(ActorVt *arg0, s32 arg1) {
-    if (arg0->v17() != 0) {
-    } else {
+    if (arg0->v17() == 0) {
         fn_801C7F0C(arg0, arg1);
+    } else {
+        return;
     }
 }
 #pragma cplusplus reset
