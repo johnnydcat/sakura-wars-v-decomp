@@ -3997,14 +3997,7 @@ void *fn_801AE7A8(void *arg0) {
     return arg0;
 }
 
-static inline s32 ObjFlagsActive(s32 flags) {
-    if (flags & 0x20000000) {
-        if (flags & 0x08000000) {
-            return 0;
-        }
-        return 1;
-    }
-    return 0;
+static inline void ObjNoop(void *arg0) {
 }
 
 void fn_801AE7EC(void *arg0) {
@@ -5122,6 +5115,18 @@ s32 fn_801C0B18(const void *arg0) {
         return M2C_FIELD(lbl_8056FF68, s32 *, 0x18);
     }
     return 1;
+}
+
+s32 fn_801C0B58(void *arg0) {
+    extern void *lbl_8056FFBC;
+
+    if (fn_8019F8C0((u8 *) arg0 + 0x34) <= 2) {
+        return 0;
+    }
+    if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
+        return 0;
+    }
+    return M2C_FIELD(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50) + fn_801C0B18(arg0) * 0x10, s32 *, 0x224);
 }
 
 s32 fn_801C113C(void) {
