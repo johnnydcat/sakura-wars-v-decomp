@@ -1260,6 +1260,33 @@ s32 fn_803547B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
 }
 
+#pragma push
+#pragma dont_inline on
+void fn_80354900(u64 ticks) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void OSSetAlarm(void *, u64, void *);
+    void fn_80354340(s32);
+    void fn_8034B0C0(void *);
+    void fn_80354880(void);
+    u8 alarm[0x30];
+    s32 thread;
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    thread = *(s32 *)0x800000E4;
+    if (thread == 0) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    OSCreateAlarm(alarm);
+    fn_8034B510(alarm, thread);
+    OSSetAlarm(alarm, ticks, fn_80354880);
+    fn_80354340(thread);
+    fn_8034B0C0(alarm);
+    OSRestoreInterrupts(level);
+}
+#pragma pop
 s32 OSGetTick(void) {
     return M2C_ERROR(/* unknown instruction: mftb $r3, 0x10c */);
 }
