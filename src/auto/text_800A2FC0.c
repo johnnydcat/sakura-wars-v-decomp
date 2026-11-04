@@ -1840,7 +1840,7 @@ void *fn_800B4944(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg
 
 void *fn_800B49B4(struct { void *vt; f32 unk4; s32 unk8; s32 unkC; s32 unk10; } *arg0) {
     extern u8 lbl_803EC440[];
-    extern f32 lbl_80571DD0;
+    extern const f32 lbl_80571DD0;
 
     arg0->unk4 = lbl_80571DD0;
     arg0->vt = lbl_803EC440;
@@ -1888,7 +1888,7 @@ void fn_800B4A54(struct { u8 pad[4]; f32 unk4; s32 unk8; s32 unkC; s32 unk10; s3
 }
 
 f32 fn_800B4E48(void *arg0, void *arg1, f32 farg0) {
-    extern f32 lbl_80571DD4;
+    extern const f32 lbl_80571DD4;
     extern f32 lbl_80571DE0;
     f32 temp_f4;
 
@@ -1926,19 +1926,15 @@ void *fn_800B4ED0(void *arg0, s32 arg1) {
 }
 
 void fn_800B4F3C(void *arg0) {
-    extern f32 lbl_80571DD0;
-    extern f32 lbl_80571DD4;
-    f32 one;
-    f32 zero;
+    extern const f32 lbl_80571DD0;
+    extern const f32 lbl_80571DD4;
 
-    zero = lbl_80571DD0;
-    one = lbl_80571DD4;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = zero;
-    M2C_FIELD(arg0, f32 *, 0x40) = zero;
-    M2C_FIELD(arg0, f32 *, 0x44) = zero;
-    M2C_FIELD(arg0, f32 *, 0x48) = one;
+    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80571DD0;
+    M2C_FIELD(arg0, f32 *, 0x40) = lbl_80571DD0;
+    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80571DD0;
+    M2C_FIELD(arg0, f32 *, 0x48) = lbl_80571DD4;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
