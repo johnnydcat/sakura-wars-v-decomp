@@ -1584,6 +1584,17 @@ void fn_800B8900(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 0x50) = arg1;
 }
 
+s32 fn_800B8B4C(void *arg0) {
+    s32 fn_8036FD00(s32);
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x110);
+    if (p == NULL) {
+        return 0;
+    }
+    return fn_8036FD00(M2C_FIELD(p, s32 *, 0x48));
+}
+
 s32 fn_800B8BF4(void *arg0, s32 arg1) {
     M2C_UNK fn_800B8394(void *, s32);
     M2C_UNK fn_800B83F4(void *, f32);
