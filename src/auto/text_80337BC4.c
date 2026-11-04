@@ -4977,6 +4977,31 @@ void OpenCallbackFromReload(s32 arg0) {
     }
 }
 
+void fn_80357730(s32 arg0) {
+    M2C_UNK fn_803578B0();
+    void fn_803579E0(void);
+    void fn_80357820(s32);
+    s32 fn_80348000(void *, s32, void *);
+    extern M2C_UNK Control_804EF140[100];
+    SCControl *ctrl = (SCControl *) Control_804EF140;
+
+    if ((u32) arg0 == ctrl->unk174[ctrl->unk15A]) {
+        ctrl->unk17C[ctrl->unk15A] = arg0;
+        ctrl->unk159 = 0;
+        if (fn_80348000(ctrl->unk8, (s32) fn_80357820, ctrl->unk94) == 0) {
+            return;
+        }
+    }
+    if (((SCControl *) Control_804EF140)->unk15A == 0) {
+        ((SCControl *) Control_804EF140)->unk160 = arg0 != 0 ? arg0 : -0x80;
+    }
+    ctrl = (SCControl *) Control_804EF140;
+    ctrl->unk17C[ctrl->unk15A] = 0;
+    if (ctrl->unk159 == 0 || fn_80348000(ctrl->unk8, (s32) fn_803579E0, ctrl->unk94) != 0) {
+        fn_803578B0();
+    }
+}
+
 void fn_80357820(s32 arg0) {
     M2C_UNK fn_803578B0();
     void fn_803579E0(void);
