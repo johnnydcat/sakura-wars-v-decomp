@@ -3219,6 +3219,45 @@ s32 fn_8034B5D0(s32 list, HeapCell *cell) {
     return (s32) cell;
 }
 
+void *fn_8034B680(s32 arg0, s32 arg1) {
+    extern HeapDesc *lbl_80570708;
+    HeapDesc *desc;
+    HeapCell *cell;
+    HeapCell *split;
+    u32 left;
+
+    desc = &lbl_80570708[arg0];
+    arg1 = (arg1 + 0x3F) & ~0x1F;
+    for (cell = (HeapCell *) desc->unk4; cell != NULL; cell = cell->prev) {
+        if (arg1 <= cell->size) {
+            break;
+        }
+    }
+    if (cell == NULL) {
+        return NULL;
+    }
+    left = cell->size - arg1;
+    if (left < 0x40) {
+        desc->unk4 = (s32) HeapCellExtract((HeapCell *) desc->unk4, cell);
+    } else {
+        cell->size = arg1;
+        split = (HeapCell *) ((u8 *) cell + arg1);
+        split->size = left;
+        split->next = cell->next;
+        split->prev = cell->prev;
+        if (split->prev != NULL) {
+            split->prev->next = split;
+        }
+        if (split->next != NULL) {
+            split->next->prev = split;
+        } else {
+            desc->unk4 = (s32) split;
+        }
+    }
+    desc->unk8 = HeapCellAddFront(desc->unk8, cell);
+    return (u8 *) cell + 0x20;
+}
+
 void fn_8034B780(s32 arg0, void *arg1) {
     extern HeapDesc *lbl_80570708;
     s32 fn_8034B5D0(s32, HeapCell *);
