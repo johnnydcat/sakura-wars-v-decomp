@@ -1405,6 +1405,21 @@ s32 fn_800B6618(s32 arg0, s32 arg1) {
     return arg1 & 0xF;
 }
 
+s32 fn_800B6620(void *arg0, s32 arg1, u32 arg2) {
+    s32 fn_800B6764(void *);
+    s32 fn_8036E4CC(s32, u32);
+
+    if (fn_800B6764(arg0) == 0) {
+        return fn_8036E4CC(arg1, arg2);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x34) == arg1 && M2C_FIELD(arg0, u32 *, 0x38) == arg2) {
+        return 1;
+    }
+    M2C_FIELD(arg0, s32 *, 0x34) = arg1;
+    M2C_FIELD(arg0, u32 *, 0x38) = arg2;
+    return fn_8036E4CC(arg1, arg2);
+}
+
 void fn_800B66B0(void *arg0) {
     s32 fn_800B6764(void *);
 
