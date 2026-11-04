@@ -194,6 +194,22 @@ static inline s32 inline_8025A390(void *arg0) {
     return 0;
 }
 
+s32 __register_fragment(s32 exception_info, s32 toc) {
+    extern FragmentInfo fragmentinfo_8044BBB0[32];
+    FragmentInfo *info;
+    s32 i;
+
+    for (i = 0, info = fragmentinfo_8044BBB0; i < 32; i++, info++) {
+        if (info->active == 0) {
+            info->exception_info = exception_info;
+            info->toc = toc;
+            info->active = 1;
+            return i;
+        }
+    }
+    return -1;
+}
+
 void __unregister_fragment(s32 id) {
     extern FragmentInfo fragmentinfo_8044BBB0[32];
     FragmentInfo *info;
@@ -229,6 +245,13 @@ void __close_all(void) {
             }
         }
     }
+}
+
+void __prep_buffer(FILE *file) {
+    file->buffer_ptr = file->buffer;
+    file->buffer_len = file->buffer_size;
+    file->buffer_len -= file->position & file->buffer_alignment;
+    file->buffer_pos = file->position;
 }
 
 s32 fn_802180C0(MslFile *file) {
@@ -666,6 +689,31 @@ s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
     default:
         return 0;
     }
+}
+
+u8 *fn_8021C6BC(u8 *str, u8 *pat) {
+    u8 *s1 = str - 1;
+    u8 *s2;
+    u8 *p2;
+    u32 first;
+    u32 c1;
+    u32 c2;
+
+    if (pat == NULL || (first = *pat) == 0) {
+        return str;
+    }
+    while ((c1 = *++s1) != 0) {
+        if (c1 == first) {
+            s2 = s1 - 1;
+            p2 = pat - 1;
+            while ((c1 = *++s2) == (c2 = *++p2) && c1 != 0) {
+            }
+            if (c2 == 0) {
+                return s1;
+            }
+        }
+    }
+    return NULL;
 }
 
 M2C_UNK fn_8021E4D0(M2C_UNK arg0, M2C_UNK arg1, u32 arg2) {
@@ -3695,14 +3743,12 @@ void fn_80247660(u32 arg0) {
     extern u8 lbl_80461350[];
     s32 i;
     s32 j;
-    Entry *e;
 
     for (i = 0; i < 0x10; i++) {
         for (j = 0; j < 2; j++) {
             if (arg0 == ((Entry *)lbl_80461350)[i].handle[j]) {
-                e = (Entry *)((u32 *)((Entry *)lbl_80461350 + i) + j);
-                fn_80344220(e->handle[0]);
-                e->handle[0] = 0;
+                fn_80344220(((Entry *)lbl_80461350)[i].handle[j]);
+                ((Entry *)lbl_80461350)[i].handle[j] = 0;
                 return;
             }
         }
