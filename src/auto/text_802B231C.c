@@ -2,7 +2,13 @@
 #include "common.h"
 
 static inline s64 clamp64(s64 value, s64 min, s64 max) {
-    return (value > max) ? max : ((value < min) ? min : value);
+    if (value > max) {
+        return max;
+    }
+    if (value < min) {
+        return min;
+    }
+    return value;
 }
 
 s32 fn_802B2320(void *arg0, s32 arg1) {
