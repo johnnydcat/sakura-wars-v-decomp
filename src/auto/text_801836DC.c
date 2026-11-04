@@ -11,6 +11,10 @@ static inline BOOL isUnset(s32 arg0) {
 M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
 M2C_UNK fn_801B43D8(void *, s32);
+s32 fn_8019F8C0(void *);
+M2C_UNK fn_801A3434(u8 *);
+M2C_UNK fn_80175CB0(s32, u8 *, s32);
+s32 fn_801BDD0C();
 
 static inline void Vi_SetFlag40(void) {
     M2C_UNK fn_80362BB0(s32);
@@ -4386,7 +4390,7 @@ s32 fn_801A672C(void *arg0) {
     s32 temp_r31;
     void *var_r3;
 
-    if (M2C_FIELD(arg0, s32 *, 0xB4) & 8) {
+    if (HasFlag8(arg0)) {
         return 1;
     }
     M2C_FIELD(arg0, s32 *, 0xB4) |= 8;
@@ -6206,6 +6210,21 @@ s32 fn_801BF10C(void *arg0) {
     return fn_801BEDF0() < M2C_FIELD(arg0, s16 *, 0x7A);
 }
 
+s32 fn_801C0458(void *arg0, void *arg1) {
+    extern s32 lbl_8056FF68;
+    s32 ret;
+    u32 b;
+    u32 a;
+
+    ret = 0;
+    b = ((u32 *) lbl_8056FF68)[M2C_FIELD(arg1, s32 *, 0x454) + 0xB0];
+    a = ((u32 *) lbl_8056FF68)[M2C_FIELD(arg0, s32 *, 0x454) + 0xB0];
+    if ((a & 0xF) == (b & 0xF) && ((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
+        ret = 1;
+    }
+    return ret;
+}
+
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline off
@@ -7272,15 +7291,19 @@ void fn_801CDBF4(void *arg0, f32 *arg1) {
 }
 
 u32 fn_801CDC78(void *arg0) {
+    union Time {
+        u64 v;
+        u32 w[2];
+    };
     u64 fn_803AD394(void *);
     u64 fn_801CD824(void *, void *);
-    u64 old;
-    u64 cur;
+    union Time old;
+    union Time cur;
 
-    old = fn_803AD394((u8 *) arg0 + 0x14);
-    cur = fn_801CD824(arg0, (u8 *) arg0 + 0x14);
-    M2C_FIELD(arg0, u64 *, 0x14) = cur;
-    return (u32) old;
+    old.v = fn_803AD394((u8 *) arg0 + 0x14);
+    cur.v = fn_801CD824(arg0, (u8 *) arg0 + 0x14);
+    M2C_FIELD(arg0, u64 *, 0x14) = cur.v;
+    return old.w[1];
 }
 
 void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
