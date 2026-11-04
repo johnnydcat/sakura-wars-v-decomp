@@ -1776,7 +1776,26 @@ M2C_UNK fn_8019A2F0(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" UpdateObj *fn_8019A3A0(void *, UpdateObj *);
+#pragma push
+#pragma auto_inline off
+extern "C" UpdateObj *fn_8019A3A0(void *arg0, UpdateObj *arg1) {
+    UpdateObj *next;
+
+    next = M2C_FIELD(arg1, UpdateObj **, 8);
+    if (next != NULL) {
+        return next;
+    }
+    next = M2C_FIELD(arg1, UpdateObj **, 0x10);
+    while (next == NULL) {
+        arg1 = M2C_FIELD(arg1, UpdateObj **, 4);
+        if (arg1 == NULL) {
+            return next;
+        }
+        next = M2C_FIELD(arg1, UpdateObj **, 0x10);
+    }
+    return next;
+}
+#pragma pop
 extern UpdateObj *lbl_8056FF60;
 extern "C" void fn_8019A3D0(void *arg0, s32 arg1) {
     UpdateObj *obj;
@@ -3877,20 +3896,21 @@ void *fn_801B4334(void *arg0, s32 arg1) {
 }
 
 void *fn_801B437C(void *arg0) {
-    void *cur;
-    void *p;
     s32 id;
+    void *p;
 
-    cur = M2C_FIELD(arg0, void **, 0x3E8);
-    if (cur == NULL) {
+    p = M2C_FIELD(arg0, void **, 0x3E8);
+    if (p == NULL) {
         return NULL;
     }
-    for (p = M2C_FIELD(cur, void **, 0xF4); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+    p = M2C_FIELD(p, void **, 0xF4);
+    while (p != NULL) {
         id = M2C_FIELD(arg0, s32 *, 0x3E4);
         if (id < 0 || id == M2C_FIELD(p, s32 *, 0xEC)) {
             M2C_FIELD(arg0, void **, 0x3E8) = p;
             return p;
         }
+        p = M2C_FIELD(p, void **, 0xF4);
     }
     M2C_FIELD(arg0, void **, 0x3E8) = NULL;
     return NULL;
