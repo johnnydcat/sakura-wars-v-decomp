@@ -82,6 +82,10 @@ typedef struct HookState {
 
 extern HookState lbl_80460E38;
 
+static struct HookSlot s_slots[8][6];
+static s32 s_running[8];
+static s32 s_counts[8];
+
 static inline s32 RunSlots(struct HookSlot *row, s32 *running, s32 *counts, s32 type) {
     struct HookSlot *slot;
     s32 i;
@@ -2524,15 +2528,18 @@ void fn_8022D148(void) {
     M2C_UNK fn_802409C0();
     extern CallbackPair lbl_80451A70;
     CallbackPair *pair;
+    void (*func)(s32);
 
     pair = &lbl_80451A70;
     fn_802371E4();
-    if (pair->func0 != NULL) {
-        pair->func0(pair->arg0);
+    func = pair->func0;
+    if (func != NULL) {
+        func(pair->arg0);
     }
     fn_802409C0();
-    if (pair->func1 != NULL) {
-        pair->func1(pair->arg1);
+    func = pair->func1;
+    if (func != NULL) {
+        func(pair->arg1);
     }
     fn_802371E8();
 }
@@ -6879,7 +6886,7 @@ s32 fn_8026DD2C(void *arg0, void (*arg1)(s32), s32 arg2) {
         M2C_FIELD(lbl_80476174[0], s32 *, 4) = arg2;
     } else {
         if (inline_8026DDDC(arg0) != 0) {
-            return inline_8026DD2C(0xFF020101);
+            return fn_8026DCA4(NULL, 0xFF020101);
         }
         M2C_FIELD(arg0, void (**)(s32), 4) = arg1;
         M2C_FIELD(arg0, s32 *, 8) = arg2;
@@ -7148,6 +7155,26 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     M2C_FIELD(temp_r8, s32 *, 0x34) = 0;
     M2C_FIELD(temp_r8, s32 *, 0x38) = 0;
     M2C_FIELD(temp_r8, s32 *, 0x3C) = 0;
+}
+
+s32 fn_8027023C(Unk74Owner *arg0) {
+    s32 fn_80280CF4(s32, s32);
+    s32 var_r0;
+
+    if (fn_80280CF4((s32) arg0, 1) != 0) {
+        var_r0 = 0;
+    } else if (fn_80280CF4((s32) arg0, 2) != 0) {
+        var_r0 = 1;
+    } else {
+        var_r0 = 0;
+        if (fn_80280CF4((s32) arg0, 3) != 0) {
+            var_r0 = 2;
+        }
+    }
+    if (arg0->unk13BC[var_r0].unk0 == 0 || arg0->unk13BC[var_r0].unkC[0].b == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 void fn_80270314(void *arg0, s32 arg1, s32 arg2, U64Pair *arg3) {
