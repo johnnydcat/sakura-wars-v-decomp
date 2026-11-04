@@ -1956,6 +1956,16 @@ s64 fn_8039E10C(s32 arg0, s32 arg1) {
     return old;
 }
 
+f32 fn_8039E128(f32 farg0) {
+    extern const f32 lbl_80575B70;
+    extern s32 lbl_80570BD0;
+    s64 value;
+
+    value = *(s64 *)&lbl_80570BD0 * 0x5851F42D4C957F2DLL + 1;
+    *(s64 *)&lbl_80570BD0 = value;
+    return ((f32) (u32) (*(u32 *)&value & 0x7FFFFFFF) * farg0) / lbl_80575B70;
+}
+
 s32 fn_8039E1C8(u32 arg0) {
     extern u64 lbl_80570BD8;
     union {
@@ -2016,6 +2026,12 @@ void fn_8039E528(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0xC);
     M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(arg1, f32 *, 0x1C);
     M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg1, f32 *, 0x2C);
+}
+
+void fn_8039E544(void *arg0, const void *arg1) {
+    M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(arg0, f32 *, 0x1C) = M2C_FIELD(arg1, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 0x2C) = M2C_FIELD(arg1, f32 *, 8);
 }
 
 void fn_8039E97C(s32 arg0, s32 arg1, s32 arg2) {
