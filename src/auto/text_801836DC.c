@@ -1664,6 +1664,29 @@ extern "C" void fn_80195100(void *arg0) {
 extern "C" void fn_8019519C(void *arg0) {
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x4F);
 }
+
+#pragma cplusplus off
+void fn_801958C4(void *arg0) {
+    M2C_UNK fn_803ABC68();
+    s32 fn_801C4220();
+    s32 fn_8019F284();
+    extern void *lbl_8056FF88;
+    extern void *lbl_8056FFBC;
+    void *p;
+
+    fn_803ABC68();
+    if ((M2C_FIELD(arg0, u32 *, 0x48) & 3) == 0 && M2C_FIELD(arg0, s32 *, 0x60) == 3
+        && (M2C_FIELD(arg0, u32 *, 4) & 1) != 0) {
+        if (fn_801C4220(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL) != 0) {
+            p = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64,
+                            M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL, s32 *, 0x9C));
+            M2C_FIELD(arg0, void **, 0x68) = p;
+            M2C_FIELD(p, u32 *, 0xB0) |= 1;
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_80195B00(void *arg0) {
@@ -5402,16 +5425,17 @@ s32 fn_801C0B18(const void *arg0) {
 #pragma push
 #pragma dont_inline off
 s32 fn_801C0B58(void *arg0) {
-    typedef struct { s32 unk0[4]; } Entry;
     extern void *lbl_8056FFBC;
+    s32 index;
 
     if (fn_8019F8C0((u8 *) arg0 + 0x34) <= 2) {
         return 0;
     }
-    if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
+    if (isUnset(M2C_FIELD(arg0, s32 *, 0x94)) == 0) {
         return 0;
     }
-    return M2C_FIELD(M2C_FIELD(lbl_8056FFBC, Entry **, 0x50) + fn_801C0B18(arg0), s32 *, 0x224);
+    index = fn_801C0B18(arg0) * 0x10;
+    return M2C_FIELD(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50) + index, s32 *, 0x224);
 }
 #pragma pop
 s32 fn_801C0BD0(void *arg0) {
