@@ -755,6 +755,15 @@ void fn_8038F9FC(void *arg0, s32 arg1, s32 arg2) {
     p[2] = arg2;
 }
 
+void fn_8038FA48(s32 arg0, s32 arg1) {
+    void fn_8038D268(s32);
+    extern s32 lbl_80570AF4;
+
+    lbl_80570AF4 = arg1;
+    fn_8038D268(arg0);
+    lbl_80570AF4 = 0;
+}
+
 void fn_8038FA74(void *arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_8038D328(void *, void *);
     extern s32 lbl_80570AF4;
