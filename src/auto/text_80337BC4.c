@@ -1096,6 +1096,16 @@ void fn_8034D720(void) {
     lbl_80570728 = 1;
 }
 
+void __OSGetExecParams(s32 *params) {
+    M2C_UNK memcpy(void *, void *, s32);
+
+    if (*(u32 *)0x800030F0 >= 0x80000000) {
+        memcpy(params, *(void **)0x800030F0, 0x1C);
+    } else {
+        *params = 0;
+    }
+}
+
 void fn_8034D760(s32 arg0) {
     extern s32 lbl_80570720;
     lbl_80570720 = arg0;
