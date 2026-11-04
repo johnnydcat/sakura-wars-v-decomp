@@ -3778,6 +3778,26 @@ void fn_801AB1E4(s32 arg0) {
     fn_801AAAB8(arg0 - 0x34);
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
+#pragma push
+#pragma auto_inline off
+extern "C" M2C_UNK fn_801AB3E8(s32 arg0) {
+    extern const char lbl_803C3328[];
+    DelObj4 *owned;
+
+    fn_8000ECA8(lbl_803C3328 + 0x26);
+    owned = M2C_FIELD(arg0, DelObj4 **, 0xD0);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0xD0) = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+}
+#pragma pop
+#pragma cplusplus reset
+
 void fn_801AB468(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xD4) = (s32) (M2C_FIELD(arg0, s32 *, 0xD4) & 0xFFFFFFFB);
 }
@@ -3974,6 +3994,21 @@ void *fn_801AE7A8(void *arg0) {
     *(void **)((char *)arg0 + 0x10) = lbl_804069E0;
     *(void **)((char *)arg0 + 0x34) = lbl_804069E0 + 0x38;
     return arg0;
+}
+
+void fn_801AE7EC(void *arg0) {
+    M2C_UNK fn_801AB478(s32);
+    M2C_UNK fn_801ABB94();
+    s32 flags;
+
+    flags = M2C_FIELD(arg0, s32 *, 4);
+    if (flags & 0x20000000) {
+        if (flags & 0x08000000) {
+            return;
+        }
+        fn_801ABB94();
+        fn_801AB478((s32) arg0);
+    }
 }
 
 void *fn_801AE838(void *arg0, void *arg1) {
@@ -4443,6 +4478,31 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
         fn_8000FB90(level);
     }
 }
+
+void fn_801B3F7C(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8039E270(void *, s32);
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+        if (arg1 < 0 || arg1 == M2C_FIELD(p, s32 *, 0xEC)) {
+            fn_8039E270((u8 *) p + 0x114, arg2);
+            M2C_FIELD(p, s32 *, 0xE8) |= 2;
+        }
+    }
+}
+
+#pragma cplusplus on
+extern "C" void fn_801B4074(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+        if (arg1 < 0 || arg1 == M2C_FIELD(p, s32 *, 0xEC)) {
+            ((ChildVt *) ((u8 *) p + 0x14))->s3(arg2, arg3);
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
