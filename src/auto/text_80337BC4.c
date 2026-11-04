@@ -4394,7 +4394,7 @@ void fn_8036011C(void *arg0) {
     f32 fn_80215F2C();
     f32 fn_80372FC0();
     f32 fn_80381560(s32);
-    M2C_UNK fn_80382C3C();
+    u64 fn_80382C3C(void);
     f32 temp_f30;
     f32 temp_f30_2;
     f32 temp_f31;
