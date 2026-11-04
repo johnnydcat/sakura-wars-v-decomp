@@ -7567,7 +7567,7 @@ extern "C" void fn_801BD2D4(void *arg0) {
             owner = M2C_FIELD(owner, void **, 0x10);
         }
         if (owner != NULL) {
-            ((void (*)(void *, void *)) fn_801B3B30)(arg0, owner);
+            fn_801B3B30(arg0, owner);
         }
         child = M2C_FIELD(arg0, ActorVt **, 0x4BC);
         if (child != NULL) {
