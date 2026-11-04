@@ -3764,6 +3764,29 @@ void *fn_803199E0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80319A60(void *arg0) {
+    M2C_UNK fn_802C2ED0(s32, s32);
+    M2C_UNK fn_802C2F60(s32, s32);
+    M2C_UNK fn_802C2DB0(s32, void *);
+    void fn_80319690(void);
+    void fn_803197A0(void);
+    s32 sp8[4];
+
+    fn_802C7410(0);
+    M2C_FIELD(arg0, s32 *, 0x24) = fn_802C2ED0(M2C_FIELD(arg0, s32 *, 0), (s32)fn_80319690);
+    fn_802C7410(1);
+    M2C_FIELD(arg0, s32 *, 0x28) = fn_802C2F60(M2C_FIELD(arg0, s32 *, 0), (s32)fn_803197A0);
+    M2C_FIELD(arg0, u8 *, 0x44) = 1;
+    switch (fn_802C2DB0(M2C_FIELD(arg0, s32 *, 0), sp8)) {
+    case 0:
+        M2C_FIELD(arg0, u8 *, 0x40) = 1;
+        break;
+    case -1:
+        M2C_FIELD(arg0, u8 *, 0x40) = 0;
+        break;
+    }
+}
+
 void fn_80319B00(void *arg0) {
     M2C_UNK fn_802C2ED0(s32, s32);
     M2C_UNK fn_802C2F60(s32, s32);
