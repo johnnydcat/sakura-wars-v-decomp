@@ -6716,6 +6716,24 @@ s32 fn_803AD524(s32 *arg0, u8 *arg1) {
     return n;
 }
 
+s32 fn_803ADC94(u8 **arg0, s32 *out, u8 *p) {
+    u8 *fn_803ADFFC(u8 **, u8 *, s32);
+    u8 header = *p;
+    u8 *cur;
+    u8 size;
+
+    if ((header & 0xC0) != 0x80) {
+        return 0;
+    }
+    cur = p + 1;
+    size = ((header >> 2) & 3) + 1;
+    out[1] = (s32)fn_803ADFFC(arg0, cur, size);
+    cur += size;
+    out[0] = header & 3;
+    out[2] = (s32)cur;
+    return 1;
+}
+
 s32 fn_803ADDD4(u8 **arg0, s32 *out, u8 *p) {
     u8 *fn_803ADFFC(u8 **, u8 *, s32);
     u8 header = *p;
