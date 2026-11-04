@@ -1,10 +1,6 @@
 /* Functions from 0x80205688 to 0x80209288, found by decomp-toolkit. */
 #include "common.h"
 
-static inline u32 getFlag200(void *obj) {
-    return M2C_FIELD(obj, u32 *, 4) & 0x200;
-}
-
 void *fn_80205688(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_802057B0();
@@ -24,6 +20,34 @@ void *fn_80205688(void *arg0, M2C_UNK arg1) {
 void fn_802061C0(void *arg0) {
     M2C_UNK fn_80096C94(s32);
     fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), void **, 0x38), s32 *, 0x1C));
+}
+
+void fn_802061D0(void *arg0) {
+    void *fn_80095D1C(M2C_UNK);
+    M2C_UNK fn_8007FFAC(void *, s32, s32);
+    void *mgr;
+    void *p;
+    void *q;
+    s32 id;
+
+    mgr = fn_80095D1C(0x105);
+    p = M2C_FIELD(arg0, void **, 0xB0);
+    if (p != NULL) {
+        id = M2C_FIELD(arg0, s32 *, 0x10C);
+        if (id == 0) {
+            q = M2C_FIELD(M2C_FIELD(p, void **, 0x38), void **, 0xB0);
+            if (q != NULL) {
+                id = M2C_FIELD(q, u16 *, 8);
+            } else {
+                id = 0;
+            }
+        }
+        if (id != -2) {
+            q = M2C_FIELD(arg0, void **, 0xB4);
+            M2C_FIELD(q, s32 *, 0x38C) = M2C_FIELD(q, s32 *, 0x388);
+            fn_8007FFAC(mgr, id, M2C_FIELD(q, s32 *, 0x388));
+        }
+    }
 }
 
 void fn_8020640C(void *arg0) {
