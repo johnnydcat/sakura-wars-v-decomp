@@ -478,6 +478,28 @@ void fn_802AD930(void *arg0, s32 arg1) {
     }
 }
 
+void fn_802AD9D0(void *arg0) {
+    M2C_UNK fn_80295380(s32, s32);
+    void *p;
+    void *q;
+    s32 j;
+    s32 i;
+
+    if (M2C_FIELD(arg0, s32 *, 0xA8) != 1) {
+        p = arg0;
+        for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
+            q = p;
+            for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
+                if (M2C_FIELD(q, s32 *, 0xC) != 0) {
+                    fn_80295380(M2C_FIELD(q, s32 *, 0xC), 0x10);
+                }
+                q = (void *) ((char *) q + 4);
+            }
+            p = (void *) ((char *) p + 0x10);
+        }
+    }
+}
+
 s32 fn_802ADAE0(void *arg0) {
     M2C_UNK fn_80295100();
 
