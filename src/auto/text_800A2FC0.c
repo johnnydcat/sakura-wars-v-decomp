@@ -105,7 +105,7 @@ s32 fn_800A31C0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     extern const char lbl_803B8C60[];
 
-    switch ((u32) arg1) {
+    switch (arg1) {
     case 0:
     case 1:
     case 2:
