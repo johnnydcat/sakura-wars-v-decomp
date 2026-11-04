@@ -3924,6 +3924,34 @@ void fn_80232460(void *arg0) {
 }
 #pragma pop
 
+void fn_80232680(void *arg0) {
+    M2C_UNK fn_8022F418(s32, s32);
+    s32 temp_r31;
+    void *temp_r3;
+    s32 var;
+
+    temp_r31 = M2C_FIELD(arg0, s32 *, 8);
+    temp_r3 = M2C_FIELD(arg0, void **, 4);
+    if (temp_r31 != 0) {
+        if (temp_r3 == NULL) {
+            return;
+        }
+        var = fn_8022E674(temp_r3);
+        if (M2C_FIELD(arg0, u8 *, 2) == 4) {
+            fn_8022F418(M2C_FIELD(arg0, s32 *, 8), 0x7FFFFFFF);
+            return;
+        }
+        if (M2C_FIELD(arg0, s8 *, 0x6C) == 0) {
+            if (fn_8022E5D8(M2C_FIELD(arg0, void **, 4)) >= M2C_FIELD(arg0, s32 *, 0xC0)) {
+                fn_8022E61C(M2C_FIELD(arg0, void **, 4), -1);
+            }
+            fn_8022F418(M2C_FIELD(arg0, s32 *, 8), 0x7FFFFFFF);
+            return;
+        }
+        fn_8022F0B0((void *) temp_r31, var / 2048);
+    }
+}
+
 #pragma pop
 
 M2C_UNK fn_80233268(s32 arg0) {
