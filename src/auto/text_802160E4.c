@@ -811,8 +811,7 @@ M2C_UNK strcpy(void *dst, void *src) {
     u32 t;
     u32 align;
 
-    align = (u32)fromb & 3;
-    if (((u32)destb & 3) != align) {
+    if (((u32)destb & 3) != (align = (u32)fromb & 3)) {
         goto bytecopy;
     }
     if (align != 0) {
@@ -1174,6 +1173,36 @@ void fn_80220964(s32 arg0) {
     sp8 = temp_r3;
     fn_802242C8(temp_r3);
 }
+
+#pragma push
+#pragma fp_contract off
+f64 fn_80223970(f64 x, f64 y, s32 iy) {
+    extern f64 lbl_80574E68;
+    extern f64 lbl_80574E70;
+    extern f64 lbl_80574E78;
+    extern f64 lbl_80574E80;
+    extern f64 lbl_80574E88;
+    extern f64 lbl_80574E90;
+    extern f64 lbl_80574E98;
+    f64 z, r, v;
+    s32 ix;
+
+    ix = *(s32 *)&x & 0x7FFFFFFF;
+    if (ix < 0x3E400000) {
+        if ((s32)x == 0) {
+            return x;
+        }
+    }
+    z = x * x;
+    v = z * x;
+    r = lbl_80574E68 + z * (lbl_80574E70 + z * (lbl_80574E78 + z * (lbl_80574E80 + z * lbl_80574E88)));
+    if (iy == 0) {
+        return x + v * (lbl_80574E90 + z * r);
+    } else {
+        return x - ((z * (lbl_80574E98 * y - v * r) - y) - v * lbl_80574E90);
+    }
+}
+#pragma pop
 
 f64 fn_80223FFC(f64 x, f64 y) {
     *(s32 *)&x = (*(s32 *)&x & 0x7FFFFFFF) | (*(s32 *)&y & 0x80000000);
@@ -3040,6 +3069,28 @@ void fn_802371E4(void) {
 
 void fn_802371E8(void) {
 
+}
+
+s32 fn_802379C8(u8 *arg0, s32 arg1, s16 *arg2) {
+    s32 best;
+    s32 i;
+
+    best = 0x7FFFFFFF;
+    for (i = 0; i < arg1 - 1; i += 2) {
+        if (*(u16 *) (arg0 + i) == 0x8000) {
+            best = 0x7FFFFFFF;
+            if (i < best) {
+                best = i;
+            }
+            break;
+        }
+    }
+    if (best != 0x7FFFFFFF) {
+        *arg2 = best;
+        return 0;
+    }
+    *arg2 = 0;
+    return -1;
 }
 
 void fn_80237F68(void) {
