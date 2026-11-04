@@ -1107,6 +1107,24 @@ void fn_80187CE8(s32 arg0, s32 arg1) {
     fn_80187768((void *) (arg0 - 0x14), arg1);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80187F24(void *arg0) {
+    extern void *lbl_8056FF40;
+    extern const char lbl_803C21B0[];
+    DelObj *owned;
+
+    owned = M2C_FIELD(arg0, DelObj **, 0x4C);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x4C) = NULL;
+    }
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    lbl_8056FF40 = NULL;
+    fn_8000ECA8(lbl_803C21B0 + 0x48);
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+}
+#pragma cplusplus reset
+
 void fn_80188088(void *arg0) {
     s32 temp_r4;
 
