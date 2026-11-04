@@ -14096,6 +14096,17 @@ void fn_8006A568(s32 arg0) {
     }
 }
 
+void fn_8006A5A8(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_8007513C(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0xA0);
+    if (temp_r3 != 0) {
+        fn_8007513C(temp_r3, arg0);
+    }
+}
+
 void fn_8006A5E8(void *arg0) {
     M2C_UNK fn_8008E224(void *, void *);
     void *ptr;
