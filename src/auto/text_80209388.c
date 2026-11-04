@@ -12,10 +12,6 @@ typedef struct {
     s32 type;
 } Variant;
 
-static inline void fn_80210344_setDone(s32 p) {
-    M2C_FIELD(p, u32 *, 4) |= 0x8000;
-}
-
 #pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
