@@ -390,6 +390,29 @@ void fn_802AC8F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0xF8) = 0;
 }
 
+void fn_802AC980(void *arg0) {
+    s32 fn_80294A30(s32);
+    M2C_UNK (*temp_r12)(void *, M2C_UNK, s32);
+    s32 temp;
+    s32 var_r31;
+
+    if (((s32) M2C_FIELD(arg0, u8 *, 0x9C) != 0) && ((s32) M2C_FIELD(arg0, u8 *, 0x9E) != 0)) {
+        temp = M2C_FIELD(arg0, s32 *, 0xC);
+        var_r31 = 0;
+        if ((temp != 0) && (fn_80294A30(temp) != 0)) {
+            var_r31 = 1;
+        }
+        if (var_r31 != 0) {
+            temp_r12 = M2C_FIELD(arg0, M2C_UNK (**)(void *, M2C_UNK, s32), 0x94);
+            if (temp_r12 != NULL) {
+                temp_r12(arg0, 0, M2C_FIELD(arg0, s32 *, 0x98));
+            }
+            M2C_FIELD(arg0, u8 *, 0x9E) = 0;
+            M2C_FIELD(arg0, u8 *, 0x9D) = 0;
+        }
+    }
+}
+
 #pragma dont_inline reset
 
 void fn_802AD480(void *arg0) {
