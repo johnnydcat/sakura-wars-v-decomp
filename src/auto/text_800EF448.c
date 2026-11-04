@@ -6800,6 +6800,17 @@ void fn_8010BF38(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
+void fn_8010BFAC(void *arg0) {
+    M2C_UNK fn_8010C0B4(void *);
+    M2C_UNK fn_8018CEA4();
+    extern const f32 lbl_80572774;
+
+    fn_8018CEA4();
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000) && !(M2C_FIELD(arg0, f32 *, 0x64) < lbl_80572774)) {
+        fn_8010C0B4(arg0);
+    }
+}
+
 s32 fn_8010C41C(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
