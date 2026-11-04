@@ -1699,6 +1699,19 @@ M2C_UNK fn_800108A8(const u8 *arg0) {
     fn_8000ECA8(lbl_803B3F30 + 0xEF, arg0);
 }
 
+void fn_800108EC(s32 arg0) {
+    void *fn_8001787C(s32);
+    void *fn_80010930(void *, s32);
+    extern void *lbl_8056FCA0;
+    void *var_r3;
+
+    var_r3 = fn_8001787C(0x40);
+    if (var_r3 != NULL) {
+        var_r3 = fn_80010930(var_r3, arg0);
+    }
+    lbl_8056FCA0 = var_r3;
+}
+
 void *fn_80010994(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
