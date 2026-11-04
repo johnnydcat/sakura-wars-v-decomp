@@ -1730,6 +1730,15 @@ void fn_803983C8(s32 arg0, s32 arg1, s32 arg2) {
     fn_8039EBFC();
     fn_8034BE40(arg0, arg2);
 }
+
+s32 fn_80398588(void *arg0, s32 arg1) {
+    M2C_UNK fn_80398D20(void *, s32);
+
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    fn_80398D20(arg0, arg1 & 0xF);
+    return 1;
+}
+
 #pragma dont_inline off
 
 void fn_80398640(s32 arg0) {
