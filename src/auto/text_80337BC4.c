@@ -1522,6 +1522,34 @@ s32 fn_80347700(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     return nandConvertErrorCode(fn_80347550(arg0, arg1, arg3, 1, 0));
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_80347780(u8 *arg0, u32 arg1, u32 arg2, u32 arg3) {
+    s32 var_r7;
+
+    var_r7 = 0;
+    if (arg1 & 1) {
+        var_r7 |= 0x10;
+    }
+    if (arg1 & 2) {
+        var_r7 |= 0x20;
+    }
+    if (arg2 & 1) {
+        var_r7 |= 4;
+    }
+    if (arg2 & 2) {
+        var_r7 |= 8;
+    }
+    if (arg3 & 1) {
+        var_r7 |= 1;
+    }
+    if (arg3 & 2) {
+        var_r7 |= 2;
+    }
+    *arg0 = var_r7;
+}
+#pragma pop
+
 void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     *arg1 = 0;
     *arg2 = 0;
