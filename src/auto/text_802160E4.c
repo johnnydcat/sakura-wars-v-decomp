@@ -1471,7 +1471,7 @@ s32 fn_80226958(TRKBufferBody *buffer, const u8 *arg1, u32 arg2) {
     return err;
 }
 
-s32 fn_802269FC(void *arg0, void *arg1, u32 arg2) {
+s32 fn_802269FC(TRKBufferBody *buffer, void *arg1, u32 arg2) {
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
     s32 err;
     u32 left;
@@ -1480,13 +1480,13 @@ s32 fn_802269FC(void *arg0, void *arg1, u32 arg2) {
     if (arg2 == 0) {
         return 0;
     }
-    left = M2C_FIELD(arg0, s32 *, 0x4) - M2C_FIELD(arg0, s32 *, 0x8);
+    left = buffer->length - buffer->position;
     if (arg2 > left) {
         err = 0x302;
         arg2 = left;
     }
-    fn_80224EF0(arg1, (u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x8) + 0xC, arg2);
-    M2C_FIELD(arg0, s32 *, 0x8) += arg2;
+    fn_80224EF0(arg1, buffer->data + buffer->position, arg2);
+    buffer->position += arg2;
     return err;
 }
 
@@ -1515,6 +1515,34 @@ s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) {
     }
     return err;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80226E84(void *arg0, u8 *arg1, s32 arg2) {
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
+    s32 i;
+    s32 err;
+    s32 pos;
+    u32 avail;
+    u32 size;
+
+    i = 0;
+    err = 0;
+    while (err == 0 && i < arg2) {
+        pos = M2C_FIELD(arg0, s32 *, 8);
+        size = 1;
+        err = 0;
+        avail = M2C_FIELD(arg0, s32 *, 4) - pos;
+        if (avail < 1) {
+            err = 0x302;
+            size = avail;
+        }
+        fn_80224EF0(arg1 + i, (u8 *) arg0 + pos + 0xC, size);
+        i++;
+        M2C_FIELD(arg0, s32 *, 8) += size;
+    }
+    return err;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_80227004(void) {
     extern s32 lbl_805700D4;
