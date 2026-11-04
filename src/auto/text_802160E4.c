@@ -5391,11 +5391,9 @@ s32 fn_802707F8(s32 arg0, s32 arg1) {
 
 s32 fn_8027089C(void *arg0, s32 arg1, s32 *arg2) {
     M2C_UNK fn_80272BE8();
-    u8 *entry;
+    u8 *entry = (u8 *) arg0 + arg1 * 0x74;
 
-    arg1 *= 0x74;
     *arg2 = 0;
-    entry = (u8 *) arg0 + arg1;
     if (M2C_FIELD(entry, s32 *, 0x13BC) == 0) {
         return fn_80272BE8(arg0, 0xFF000401);
     }
