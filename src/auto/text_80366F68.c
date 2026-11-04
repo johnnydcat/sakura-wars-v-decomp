@@ -2884,6 +2884,30 @@ void fn_8037F57C(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x20) = zero;
 }
 
+u64 fn_8037F598(void *arg0) {
+    u64 result = 0;
+    s32 diff;
+    s16 center = M2C_FIELD(arg0, s16 *, 0);
+    s16 range = M2C_FIELD(arg0, s16 *, 2);
+
+    diff = M2C_FIELD(arg0, s16 *, 0x18) - center;
+    if (diff <= range && diff >= -range) {
+        M2C_FIELD(arg0, s16 *, 0x18) = M2C_FIELD(arg0, s16 *, 0x1A) = center;
+    }
+    if (__abs(M2C_FIELD(arg0, s16 *, 0x18) - M2C_FIELD(arg0, s16 *, 0x1A)) > M2C_FIELD(arg0, s16 *, 4)) {
+        M2C_FIELD(arg0, s16 *, 0x1A) = M2C_FIELD(arg0, s16 *, 0x18);
+    }
+    diff = M2C_FIELD(arg0, s16 *, 0x1A) - M2C_FIELD(arg0, s16 *, 0);
+    if (diff > 0) {
+        if (diff >= M2C_FIELD(arg0, s16 *, 6)) {
+            result = M2C_FIELD(arg0, u64 *, 8);
+        }
+    } else if (diff <= -M2C_FIELD(arg0, s16 *, 6)) {
+        result = M2C_FIELD(arg0, u64 *, 0x10);
+    }
+    return result;
+}
+
 void fn_8037F6C8(void *arg0, s32 arg1) {
     f32 fn_8037F63C(s32, s16);
     M2C_FIELD(arg0, f32 *, 0x1C) = fn_8037F63C(arg1, M2C_FIELD(arg0, s16 *, 0x18));
@@ -2893,6 +2917,22 @@ void fn_8037F6C8(void *arg0, s32 arg1) {
 s16 fn_8037F71C(s32 arg0) {
     s32 fn_8037F7FC();
     return M2C_FIELD((arg0 + (fn_8037F7FC() * 0x28)), s16 *, 0x88);
+}
+
+s32 fn_8037F7FC(void *arg0, s32 arg1) {
+    u8 fn_8037F970(void *);
+
+    if (fn_8037F970(arg0) != 2) {
+        return arg1;
+    }
+    switch (arg1) {
+    case 1:
+        return 3;
+    case 0:
+        return 2;
+    default:
+        return arg1;
+    }
 }
 
 s32 fn_8037F864(void *arg0, s32 arg1) {
