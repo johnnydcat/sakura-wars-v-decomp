@@ -94,7 +94,7 @@ static inline void Params_Copy(Params *q, const Params *p) {
     q->f[8] = f8;
     q->i[0] = i0;
     q->i[1] = i1;
-    q->i[2] = p->i[2];
+    q->i[2] = i2;
 }
 
 extern s32 lbl_80570B74;
