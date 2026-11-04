@@ -4291,6 +4291,20 @@ s32 fn_802379C8(u8 *arg0, s32 arg1, s16 *arg2) {
     return -1;
 }
 
+s32 fn_80237B28(u16 *arg0, s32 arg1, s16 *arg2) {
+    if (arg1 < 0x12) {
+        return -1;
+    }
+    if (arg0[0] != 0x8000) {
+        return -2;
+    }
+    if (((s16 *) arg0)[1] < 0xE) {
+        return -1;
+    }
+    *arg2 = ((s16 *) arg0)[8];
+    return 0;
+}
+
 s32 fn_80237B70(u16 *arg0, s32 arg1, u8 *arg2, u8 *arg3) {
     if (arg1 < 0x14) {
         return -1;
@@ -7461,7 +7475,7 @@ s32 fn_802560E0(s32 arg0, u32 arg1, s32 arg2) {
     if (fn_8021C530(lbl_803D1320, arg0) != 0) {
         return -1;
     }
-    return arg1 != 0xDAC ? -1 : ((arg2 - 0x80) | (0x80 - arg2)) >> 31;
+    return inline_check_format(arg1, arg2);
 }
 
 void fn_80256B00(void *arg0) {
