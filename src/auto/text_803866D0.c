@@ -4191,6 +4191,22 @@ void fn_803A1ED4(void *arg0, u32 arg1) {
     }
 }
 
+void fn_803A1F4C(void *arg0, u32 arg1) {
+    s32 spC;
+    s32 sp8;
+    u8 *p;
+    u32 i;
+
+    p = arg0;
+    for (i = 0; i < arg1; i++) {
+        spC = M2C_FIELD(p, s32 *, 4);
+        M2C_FIELD(p, s32 *, 4) = __lwbrx(&spC, 0);
+        sp8 = M2C_FIELD(p, s32 *, 8);
+        M2C_FIELD(p, s32 *, 8) = __lwbrx(&sp8, 0);
+        p += 0xC;
+    }
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
