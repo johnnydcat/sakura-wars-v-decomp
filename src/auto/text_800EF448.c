@@ -4620,6 +4620,20 @@ void *fn_80101DA8(s32 arg0) {
     return temp_r3;
 }
 
+void *fn_80101FCC(void *arg0) {
+    M2C_UNK fn_80199648(void *);
+    extern u8 lbl_803FA46C[];
+
+    fn_80199648(arg0);
+    *(void **)((char *)arg0 + 0x10) = lbl_803FA46C;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FA46C + 0x38;
+    *(s32 *)((char *)arg0 + 0x70) = 0;
+    *(s32 *)((char *)arg0 + 0x74) = 0;
+    *(s32 *)((char *)arg0 + 0x78) = 0;
+    *(s32 *)((char *)arg0 + 0x48) |= 0x22;
+    return arg0;
+}
+
 void fn_8010202C(void *arg0) {
     M2C_UNK fn_801996B0(void *);
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
