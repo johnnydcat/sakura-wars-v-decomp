@@ -5,6 +5,29 @@
 
 extern const s32 lbl_803C4F28[3];
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void destroy();
+};
+struct DelObj : ObjBase {
+    virtual ~DelObj();
+};
+extern "C" s32 *fn_801D2A28(void *, u32, s32);
+extern "C" void fn_801D299C(void *, s32, s32);
+extern "C" void fn_801D3028(void *);
+extern "C" void fn_800179FC(void *, const char *, ...);
+extern "C" u8 *fn_8000A770(s32);
+extern "C" const char lbl_803C4F40[];
+extern "C" s32 lbl_8044B838[];
+extern "C" s32 lbl_8056FDF0;
+#pragma cplusplus reset
+
 void *fn_801D26CC(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
