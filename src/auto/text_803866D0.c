@@ -7777,7 +7777,7 @@ void fn_803ABDD8(s32 arg0) {
         counter[7]++;
         flags = M2C_FIELD(node, s32 *, 0x18);
         if ((flags & 0x80000000) == 0) {
-            visible = (flags & 0x08000000) == 0;
+            visible = !(flags & 0x08000000);
             if (visible) {
                 ((VNode *) node)->vfunc1();
             }
@@ -7792,8 +7792,8 @@ void fn_803ABDD8(s32 arg0) {
 }
 
 extern "C" void fn_803ABEA8(s32 arg0) {
+    bool visible;
     s32 node;
-    s32 visible;
     s32 *counter;
 
     for (node = arg0; node != 0; node = M2C_FIELD(node, s32 *, 0x24)) {
