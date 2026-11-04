@@ -2157,6 +2157,8 @@ extern "C" s32 fn_8037C364(void *arg0) {
     return 0;
 }
 
+#pragma cplusplus reset
+
 s32 fn_8037C3D0(s32 arg0, s32 arg1) {
     void fn_8037D0E8(s32, s32);
     void *fn_8037CF7C(s32, s32);
@@ -2180,8 +2182,6 @@ s32 fn_8037C3D0(s32 arg0, s32 arg1) {
     }
     return 1;
 }
-
-#pragma cplusplus reset
 
 void fn_8037C460(void *arg0, void *arg1) {
     void *temp_r5;
