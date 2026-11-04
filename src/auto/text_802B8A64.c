@@ -1630,6 +1630,15 @@ s32 fn_803105D0(s32 arg0, s32 arg1) {
     return IOS_IoctlAsync(__fsFd_8056F7A8, 0xD, 0, 0, 0, 0, _isfsFuncCb, temp_r3);
 }
 
+void *fn_80310750(u32 arg0) {
+    extern void *__GXData;
+
+    if (arg0 >= 0x14U) {
+        return 0;
+    }
+    return (u8 *) __GXData + (arg0 * 0x10) + 0x3D8;
+}
+
 u8 fn_80312050(void) {
     extern u8 lbl_805705E9;
     return lbl_805705E9;
