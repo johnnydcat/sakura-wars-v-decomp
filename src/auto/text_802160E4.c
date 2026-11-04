@@ -2516,10 +2516,7 @@ s32 fn_8022D1BC(void) {
 
     mode = lbl_8040C3E0[0];
     if (mode == -1) {
-        mode = 1;
-        if (fn_802495F0() == 1) {
-            mode = 2;
-        }
+        mode = fn_802495F0() == 1 ? 2 : 1;
     }
     switch (mode) {
     case 1:
@@ -4793,7 +4790,29 @@ s32 fn_80245900(void) {
 }
 
 M2C_UNK fn_80245990(s32 arg0, s32 arg1) {
-    return RunCallbacks(2);
+    struct HookSlot *slot;
+    s32 i;
+    s32 result;
+    HookState *state;
+    s32 *running;
+    s32 (*fn)(s32);
+    s32 arg;
+
+    state = &lbl_80460E38;
+    result = 0;
+    running = &state->running[0];
+    slot = &state->slots[0][0] + 12;
+    for (i = 0; i < 6; i++, slot++) {
+        fn = slot->fn;
+        arg = slot->arg;
+        if (fn != NULL) {
+            *(running + 2) = 1;
+            result |= fn(arg);
+            *(running + 2) = 0;
+        }
+    }
+    state->counts[2]++;
+    return result;
 }
 
 #pragma use_lmw_stmw on
@@ -6733,6 +6752,48 @@ void fn_8026D804(void) {
 
 void fn_8026D808(void) {
 
+}
+
+s32 fn_8026DCA4(void *arg0, s32 arg1) {
+    extern void *lbl_80476174[];
+    void (*temp_r12)(s32);
+    void *base;
+
+    if (arg0 == NULL) {
+        base = lbl_80476174[0];
+        M2C_FIELD(base, s32 *, 8) = arg1;
+        if (arg1 != 0) {
+            temp_r12 = M2C_FIELD(base, void (**)(s32), 0);
+            if (temp_r12 != NULL) {
+                temp_r12(M2C_FIELD(base, s32 *, 4));
+            }
+        }
+    } else {
+        M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+        if (arg1 != 0) {
+            temp_r12 = M2C_FIELD(arg0, void (**)(s32), 4);
+            if (temp_r12 != NULL) {
+                temp_r12(M2C_FIELD(arg0, s32 *, 8));
+            }
+        }
+    }
+    return arg1;
+}
+
+s32 fn_8026DD2C(void *arg0, void (*arg1)(s32), s32 arg2) {
+    extern void *lbl_80476174[];
+
+    if (arg0 == NULL) {
+        M2C_FIELD(lbl_80476174[0], void (**)(s32), 0) = arg1;
+        M2C_FIELD(lbl_80476174[0], s32 *, 4) = arg2;
+    } else {
+        if (inline_8026DDDC(arg0) != 0) {
+            return inline_8026DD2C(0xFF020101);
+        }
+        M2C_FIELD(arg0, void (**)(s32), 4) = arg1;
+        M2C_FIELD(arg0, s32 *, 8) = arg2;
+    }
+    return 0;
 }
 
 s32 fn_8026DE10(void) {
@@ -9265,7 +9326,7 @@ s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
     s64 product;
 
     if (arg2 == 0) {
-        return ((u32)(arg0 ^ arg1) >> 31) - 1 + (-2147483647 - 1);
+        return inline_add(((u32)(arg0 ^ arg1) >> 31) - 1, 0x80000000);
     }
     product = (s64)arg0 * arg1;
     product /= arg2;
