@@ -98,6 +98,10 @@ typedef struct FileRefTable {
     FileRef refs[1];
 } FileRefTable;
 
+static inline void *resolveFileRefAt(const FileHeader *base, const FileRef *ref) {
+    return fn_802AFB70(ref->type, ref->offset, base);
+}
+
 static inline void *resolveFileRef(const FileRef *ref, const FileHeader *base) {
     return fn_802AFB70(ref->type, ref->offset, base);
 }
