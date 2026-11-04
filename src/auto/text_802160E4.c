@@ -1650,6 +1650,15 @@ void fn_802342D0(void *arg0) {
  M2C_FIELD(arg0,s32 *,4)=3;
  }
 }
+
+void fn_80234650(void *arg0) {
+    if (M2C_FIELD(arg0, s16 *, 0x9C) == 1) {
+        fn_802342D0(arg0);
+        return;
+    }
+    fn_80233FB0(arg0);
+}
+
 M2C_UNK *fn_80234DF4(void) {
     extern M2C_UNK lbl_80453AB8[24];
 
