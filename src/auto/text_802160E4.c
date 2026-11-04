@@ -624,6 +624,18 @@ return_zero:
     dec[4] = new_length;
 }
 
+s32 fn_80220720(const u16 *str) {
+    const u16 *p;
+    s32 len;
+
+    p = str - 1;
+    len = -1;
+    do {
+        len++;
+    } while (*++p != 0);
+    return len;
+}
+
 s32 fn_80220874(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 OSGetConsoleType();
     M2C_UNK fn_80227FF0(s32, s32, s32 *, s32);
@@ -5031,9 +5043,10 @@ s32 fn_802709D8(s32 arg0, s32 arg1) {
 
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
+    s64 temp = carry;
 
     arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    return ((temp + arg0) << 32) | arg1;
 }
 
 void fn_80270B50(void) {
