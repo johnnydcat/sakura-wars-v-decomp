@@ -19126,27 +19126,27 @@ void *fn_801475F8(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_801476A0(void *arg0, s32 arg1) {
+M2C_UNK fn_801476A0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void fn_80147880(void *);
     M2C_UNK fn_8019A2F0(void *, s32);
     extern u8 lbl_804013E8[];
     extern u8 lbl_803DF4E0[];
 
-    if (arg0 != NULL) {
+    if (arg0 != 0) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_804013E8;
         M2C_FIELD(arg0, u8 **, 0x14) = lbl_804013E8 + 0xC;
-        fn_80147880(arg0);
-        fn_8019A2F0((char *) arg0 + 0x14, 0);
-        if (arg0 != NULL) {
+        fn_80147880((void *) arg0);
+        fn_8019A2F0((void *) (arg0 + 0x14), 0);
+        if (arg0 != 0) {
             M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
             M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            fn_8000D810((void *) arg0);
         }
     }
-    return (M2C_UNK) arg0;
+    return arg0;
 }
 #pragma pop
 
