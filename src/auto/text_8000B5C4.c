@@ -11933,34 +11933,24 @@ void fn_8004CE70(void *arg0) {
     }
 }
 
+#pragma push
+#pragma dont_inline off
 s32 fn_8004CF88(void *arg0) {
     extern const f32 lbl_80571470;
     void *list;
-    f32 b;
-    f32 a;
-    u32 u0;
-    f32 v0;
-    u32 u1;
-    f32 v1;
 
     list = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 4);
     M2C_FIELD(arg0, f32 *, 0x38) = M2C_FIELD(arg0, f32 *, 0x3C);
     M2C_FIELD(arg0, void **, 0x44) = M2C_FIELD(M2C_FIELD(list, void ***, 4)[M2C_FIELD(arg0, s32 *, 0x40)], void **, 4);
-    v0 = M2C_FIELD(M2C_FIELD(arg0, f32 **, 0x44), f32 *, 8);
-    u0 = __lwbrx(&v0, 0);
-    a = *(f32 *)&u0;
-    M2C_FIELD(arg0, f32 *, 0x48) = a;
-    v1 = *M2C_FIELD(arg0, f32 **, 0x44);
-    u1 = __lwbrx(&v1, 0);
-    b = *(f32 *)&u1;
-    M2C_FIELD(arg0, f32 *, 0x3C) = b;
-    if (lbl_80571470 == a) {
-        M2C_FIELD(arg0, f32 *, 0x34) = b;
+    M2C_FIELD(arg0, f32 *, 0x48) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), f32 *, 8));
+    M2C_FIELD(arg0, f32 *, 0x3C) = SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x44));
+    if (lbl_80571470 == M2C_FIELD(arg0, f32 *, 0x48)) {
+        M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x3C);
         return 0;
     }
     return 1;
 }
-
+#pragma pop
 void *fn_8004D178(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
