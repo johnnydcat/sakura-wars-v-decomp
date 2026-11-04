@@ -511,6 +511,12 @@ void fn_80299CA0(void *arg0, s32 arg1, f32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80299D70(VObj *arg0, s32 arg1) {
+    M2C_FIELD(arg0->slot7(), s32 *, 0x2C) = arg1;
+}
+#pragma cplusplus reset
+
 void fn_80299EF4(void) {
 
 }
