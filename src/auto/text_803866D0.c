@@ -39,9 +39,13 @@ static inline u64 SwapU64(u64 v) {
         u64 q;
         u32 w[2];
     } r;
+    u32 a;
+    u32 b;
 
-    r.w[1] = SwapU32(((u32 *)&v)[0]);
-    r.w[0] = SwapU32(((u32 *)&v)[1]);
+    a = ((u32 *)&v)[0];
+    b = ((u32 *)&v)[1];
+    r.w[1] = __lwbrx(&a, 0);
+    r.w[0] = __lwbrx(&b, 0);
     return r.q;
 }
 
