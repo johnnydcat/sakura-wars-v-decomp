@@ -929,6 +929,22 @@ return_zero:
     dec[4] = new_length;
 }
 
+void fn_80220628(void *arg0, s32 arg1, u32 arg2) {
+    M2C_UNK fn_8021E4D0(s32, s32, u32);
+    u32 count;
+    u32 max;
+    u32 n;
+
+    count = M2C_FIELD(arg0, u32 *, 8);
+    max = M2C_FIELD(arg0, u32 *, 4);
+    n = max - count;
+    if (count + arg2 <= max) {
+        n = arg2;
+    }
+    ((M2C_UNK (*)(s32, s32, u32)) fn_8021E4D0)((s32) (M2C_FIELD(arg0, u8 **, 0) + count * 2), arg1, n);
+    M2C_FIELD(arg0, u32 *, 8) += n;
+}
+
 s32 fn_80220720(const u16 *str) {
     const u16 *p;
     s32 len;
