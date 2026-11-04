@@ -7372,7 +7372,7 @@ void fn_80287F10(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_80289068(void) {
-    M2C_UNK fn_80289070();
+    void fn_80289070();
     fn_80289070();
 }
 
