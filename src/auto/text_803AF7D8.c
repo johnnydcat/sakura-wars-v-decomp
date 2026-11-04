@@ -105,15 +105,15 @@ void *fn_803AF8BC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, void **, 0x10) = lbl_80439FA0;
     x = fn_8037EF34(0x53464441);
-    M2C_FIELD(arg0, u32 *, 0) = (((x >> 8) & 0xFF00) | (x >> 24)) | (((x << 8) & 0xFF0000) | (x << 24));
+    M2C_FIELD(arg0, u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     fn_803AFB14(arg0);
     if (arg1 == 0) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
-    } else {
-        M2C_FIELD(arg0, s32 *, 0x14) = 1;
-        M2C_FIELD(arg0, s32 *, 0x20) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x24) = arg2;
+        return arg0;
     }
+    M2C_FIELD(arg0, s32 *, 0x14) = 1;
+    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     return arg0;
 }
 
