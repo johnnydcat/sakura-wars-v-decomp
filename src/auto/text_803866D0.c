@@ -49,6 +49,20 @@ void fn_803866D0(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x14) = sp8[5];
 }
 
+void fn_80386A20(const Color4f *arg0) {
+    void fn_803149C0(s32, Color4b);
+    extern const f32 lbl_805758B0;
+    Color4b sp8;
+    Color4b spC;
+
+    spC.r = lbl_805758B0 * arg0->r;
+    spC.g = lbl_805758B0 * arg0->g;
+    spC.b = lbl_805758B0 * arg0->b;
+    spC.a = lbl_805758B0 * arg0->a;
+    sp8 = spC;
+    fn_803149C0(4, sp8);
+}
+
 void fn_80387F70(void) {
 
 }
@@ -143,6 +157,13 @@ void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
 void fn_80388178(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
     M2C_FIELD(arg0, f32 *, 0x20) = 1.0f / farg0;
+}
+
+void fn_80388190(void *arg0, f32 farg0) {
+    extern f32 lbl_805758D0;
+
+    M2C_FIELD(arg0, f32 *, 0x2C) = farg0 * farg0;
+    M2C_FIELD(arg0, f32 *, 0x24) = lbl_805758D0 / farg0;
 }
 
 void fn_803881A8(void *arg0, s32 arg1) {
