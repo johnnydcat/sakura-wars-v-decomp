@@ -1445,7 +1445,7 @@ void *fn_800B09F4(void *arg0, u32 arg1) {
     p = (u32 *) fn_800B098C(arg0, arg1);
     if (p != NULL) {
         x = *p;
-        return p + ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))) + 1;
+        return &p[((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000))) + 1];
     }
     return def;
 }
