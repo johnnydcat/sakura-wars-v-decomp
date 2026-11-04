@@ -9662,6 +9662,16 @@ s32 fn_8027E03C(void *arg0, s32 arg1) {
     return 0;
 }
 
+s32 fn_8027E3D0(void *arg0) {
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    s32 fn_80272D98();
+
+    if (fn_80272D98() != 0) {
+        fn_80272BE8(0, 0xFF000111);
+    }
+    return M2C_FIELD(arg0, s32 *, 0x54);
+}
+
 s32 fn_8027E748(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xA1C);
 }
