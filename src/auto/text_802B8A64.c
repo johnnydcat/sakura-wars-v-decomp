@@ -1202,6 +1202,33 @@ void fn_803030B0(s32 arg0, ...) {
 
 }
 
+void fn_80303910(void *arg0) {
+    extern void *lbl_8057046C;
+    extern void *lbl_80570470;
+    extern void *lbl_80570474;
+
+    M2C_FIELD(arg0, u32 *, 8) = 0;
+    M2C_FIELD(arg0, u32 *, 0) = 3;
+    if (lbl_80570470 == arg0) {
+        if (M2C_FIELD(arg0, void **, 0x38) != NULL) {
+            lbl_80570470 = M2C_FIELD(arg0, void **, 0x38);
+            M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0x3C) = NULL;
+        } else {
+            lbl_80570474 = NULL;
+            lbl_8057046C = NULL;
+            lbl_80570470 = NULL;
+        }
+    } else if (lbl_8057046C == arg0) {
+        lbl_8057046C = M2C_FIELD(arg0, void **, 0x3C);
+        M2C_FIELD(lbl_8057046C, void **, 0x38) = NULL;
+        lbl_80570474 = lbl_80570470;
+    } else {
+        lbl_80570474 = M2C_FIELD(arg0, void **, 0x38);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x38) = M2C_FIELD(arg0, void **, 0x38);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0x3C) = M2C_FIELD(arg0, void **, 0x3C);
+    }
+}
+
 void __DVDFSInit(void) {
     extern void *BootInfo_80570494;
     extern FSTEntry *FstStart_80570490;
@@ -2665,6 +2692,28 @@ void __GXFlushTextureState(void) {
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x174);
     M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+void fn_803162F0(u32 arg0, u32 arg1) {
+    extern void *__GXData;
+    struct {
+        u8 pad0[2];
+        u16 bpSentNot;
+        u8 pad4[0x1FC];
+        u32 tevKsel[8];
+    } *gx;
+    u32 *reg;
+
+    gx = __GXData;
+    reg = &gx->tevKsel[arg0 >> 1];
+    if (arg0 & 1) {
+        *reg = __rlwimi(*reg, arg1, 19, 8, 12);
+    } else {
+        *reg = __rlwimi(*reg, arg1, 9, 18, 22);
+    }
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = *reg;
+    gx->bpSentNot = 0;
 }
 
 void fn_80316380(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
