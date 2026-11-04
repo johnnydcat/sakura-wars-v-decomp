@@ -2828,6 +2828,28 @@ s32 fn_803A3048(void *arg0, u32 arg1) {
 
 #pragma push
 #pragma auto_inline off
+s32 fn_803A30BC(s32 arg0) {
+    void *p = (void *)arg0;
+    s32 var_r5;
+    u32 temp_r4;
+    u32 temp_r0;
+
+    var_r5 = 0;
+    if (p != NULL && M2C_FIELD(p, s32 *, 4) != 0) {
+        temp_r4 = M2C_FIELD(p, u32 *, 8);
+        if (temp_r4 <= 0xFFFF && M2C_FIELD(p, s32 *, 0xC) != 0) {
+            temp_r0 = M2C_FIELD(p, u32 *, 0x10);
+            if (temp_r0 <= 0xFFFF && (s32)temp_r0 >= (s32)temp_r4) {
+                var_r5 = 1;
+            }
+        }
+    }
+    return var_r5;
+}
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
 s32 fn_803A310C(void *arg0) {
     s32 fn_803A3028(s32);
     s32 var_r31;
@@ -3168,7 +3190,7 @@ void fn_803A5810(void *arg0) {
 
 void fn_803A5824(void *arg0, s8 arg1) {
     extern const f32 lbl_80575C20;
-    extern f32 lbl_80575C24;
+    extern const f32 lbl_80575C24;
     M2C_FIELD(arg0, s8 *, 0x30) = arg1;
     M2C_FIELD(arg0, s8 *, 0x31) = 0;
     M2C_FIELD(arg0, s8 *, 0x32) = 0;
@@ -3181,7 +3203,7 @@ void fn_803A5824(void *arg0, s8 arg1) {
 
 void fn_803A5854(void *arg0) {
     extern s32 lbl_80570C28;
-    extern f32 lbl_80575C24;
+    extern const f32 lbl_80575C24;
     if ((u32) ((u32) M2C_FIELD(arg0, u32 *, 0x38) >> 0x18U) < 0xC8U) {
         lbl_80570C28 += 1;
     }
