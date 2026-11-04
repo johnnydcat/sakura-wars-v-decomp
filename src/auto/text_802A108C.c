@@ -92,6 +92,8 @@ typedef struct FileRefTable {
 
 extern u8 lbl_80415D38[];
 
+void fn_8029B410(void *);
+
 void fn_802A1090(void **arg0) {
     void *temp_r4;
 
