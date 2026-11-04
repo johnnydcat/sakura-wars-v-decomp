@@ -1054,7 +1054,7 @@ void fn_8009E32C(void *arg0) {
         }
     }
 }
-#pragma dont_inline reset
+#pragma dont_inline on
 void fn_8009E3AC(void *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     Variant v;
@@ -1075,7 +1075,7 @@ void fn_8009E3AC(void *arg0) {
         }
     }
 }
-
+#pragma dont_inline reset
 void fn_8009E42C(void *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     Variant v;
