@@ -1410,8 +1410,8 @@ void fn_80170358(void *arg0) {
     Vec4f v;
     s32 out[3];
     Vec4f tmp;
-    void *mtx;
     CamObj *cam;
+    void *mtx;
 
     mtx = M2C_FIELD(arg0, void **, 0x48);
     fn_8039E28C(mtx);
