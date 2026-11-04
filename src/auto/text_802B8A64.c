@@ -4277,6 +4277,15 @@ s32 fn_8031AB50(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x68)), s32 *, 0x50) != 0;
 }
 
+int fn_8031AB70(s32 arg0, s32 arg1, s32 arg2) {
+    s32 p = arg0 + arg1 * 0x68;
+
+    if (M2C_FIELD(p, s32 *, 0x50) != 0 && arg2 == M2C_FIELD(p, s32 *, 0x58)) {
+        return 1;
+    }
+    return 0;
+}
+
 s32 fn_8031ABA0(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x68)), u8 *, 0x62) != 0;
 }
