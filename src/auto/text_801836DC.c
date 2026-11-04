@@ -7551,7 +7551,7 @@ s32 fn_801BD224(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_801B3B30(void *);
+extern "C" void fn_801B3B30(void *, void *);
 extern "C" void fn_801BD2D4(void *arg0) {
     void *info;
     void *owner;
