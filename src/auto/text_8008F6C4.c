@@ -1,7 +1,7 @@
 /* Functions from 0x8008F6C4 to 0x800924D8, found by decomp-toolkit. */
 #include "common.h"
 
-s32 fn_8008F6C4(void *arg0) {
+s32 fn_8008F6C4(const void *arg0) {
     typedef struct Entry {
         u8 c;
         s32 value;
@@ -9,10 +9,12 @@ s32 fn_8008F6C4(void *arg0) {
     M2C_UNK fn_803AD110(void *, s32);
     extern const Entry lbl_803B8640[7];
     s32 i;
+    u8 c;
 
+    c = M2C_FIELD(arg0, const u8 *, 0xC);
     for (i = 0; i < 7; i++) {
-        if (M2C_FIELD(arg0, u8 *, 0xC) == lbl_803B8640[i].c) {
-            fn_803AD110(arg0, 1);
+        if (c == lbl_803B8640[i].c) {
+            fn_803AD110((void *) arg0, 1);
             return lbl_803B8640[i].value;
         }
     }
@@ -27,11 +29,14 @@ s32 fn_8009094C(void *arg0) {
     n = 0;
     while (M2C_FIELD(arg0, s32 *, 0x10) == 0) {
         c = M2C_FIELD(arg0, u8 *, 0xC);
-        if ((u8) (c - '0') > 9) {
+        if ((u8) (c + 0xD0) <= 9) {
+            n *= 10;
+            n += c;
+            n -= 0x30;
+            fn_803AD110(arg0, 1);
+        } else {
             return n;
         }
-        n = n * 10 + c - '0';
-        fn_803AD110(arg0, 1);
     }
     return n;
 }
