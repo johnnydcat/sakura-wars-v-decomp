@@ -1709,6 +1709,8 @@ void fn_80011CDC(s32 arg0) {
 #define TMP_SIG s32 arg0, s32 arg1
 #define TMP_PARAMS s32 arg0
 #define TMP_ARGS lbl_8056FCF0, arg0
+#define TMP_DECL M2C_UNK fn_80012DF4(s32, s32)
+#define TMP_F
 void fn_80011CE8(TMP_PARAMS) {
     M2C_UNK fn_8001345C(TMP_SIG);
     extern s32 lbl_8056FCF0;
