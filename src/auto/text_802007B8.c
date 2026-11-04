@@ -116,12 +116,12 @@ void fn_80200960(void *arg0, void *arg1) {
 #pragma dont_inline off
 
 void fn_80200C04(void *arg0, M2C_UNK arg1) {
-    void fn_80200960();
+    void fn_80200960(void *, void *);
     void fn_80200950();
     M2C_UNK fn_8009429C(void *, s32 *);
     s32 sp8;
 
-    fn_80200960(arg0, arg1);
+    fn_80200960(arg0, (void *) arg1);
     fn_80200950(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
