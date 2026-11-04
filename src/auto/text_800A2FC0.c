@@ -3495,6 +3495,16 @@ void fn_800E6C2C(void) {
     fn_800C136C();
     fn_800C11D4();
 }
+
+f32 fn_800E6D20(void *arg0, s32 arg1) {
+    extern f32 lbl_80572290;
+    extern f32 lbl_80572294;
+    if ((u32) (arg1 - 0x3FA) <= 5U) {
+        return lbl_80572294;
+    }
+    return lbl_80572290;
+}
+
 #pragma dont_inline off
 
 void fn_800E7464(void) {
