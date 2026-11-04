@@ -1514,7 +1514,7 @@ s32 fn_8036E7B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 fn_8036E7F8(void *arg0, u32 arg1, f32 arg2) {
     extern s32 lbl_80570A00;
     M2C_UNK fn_8036E3F8();
-    M2C_UNK fn_80370024(void *, void *, f32);
+    void fn_80370024(void *, void *, f32);
     void *p;
 
     p = (void *) lbl_80570A00;
