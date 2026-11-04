@@ -32,8 +32,7 @@ static inline BOOL appendListNode(void *arg0) {
     if (block == NULL) {
         return 0;
     }
-    node = block;
-    initListNode(block);
+    node = initListNode(block);
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
     return 1;
