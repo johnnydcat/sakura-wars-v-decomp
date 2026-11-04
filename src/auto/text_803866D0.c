@@ -1372,6 +1372,17 @@ s32 fn_80392C64(s32 arg0, s32 arg1) {
     return 1;
 }
 
+s32 fn_80392CB4(s32 arg0, s32 arg1, s32 arg2) {
+    void *fn_80392BF8(s32);
+    void *p;
+
+    p = fn_80392BF8(8);
+    M2C_FIELD(p, s32 *, 0xC) = arg1;
+    M2C_FIELD(p, s32 *, 8) = arg2;
+    fn_80392C3C((void *)arg0, p);
+    return 1;
+}
+
 #pragma pop
 
 void fn_80392D14(void *arg0, void **arg1, s32 arg2) {
@@ -1601,6 +1612,23 @@ void fn_80394FE8(s32 arg0, s32 arg1) {
 void fn_80394FFC(s32 arg0) {
     extern s32 lbl_8056FB90;
     lbl_8056FB90 = arg0;
+}
+
+void fn_80395004(s32 *arg0) {
+    switch (arg0[2]) {
+    case 9:
+        fn_80393800(arg0[3]);
+        break;
+    case 3:
+        fn_8039384C(arg0[3]);
+        break;
+    case 5:
+        fn_80393934(arg0[3]);
+        break;
+    case 4:
+        fn_803939FC(arg0[3]);
+        break;
+    }
 }
 
 void fn_8039544C(void *arg0, f32 *arg1, u32 arg2) {
