@@ -172,17 +172,17 @@ void fn_80076350(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
 }
 
-void *fn_80076368(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+#pragma cplusplus on
+extern "C" void *fn_80076368(void *arg0, s32 arg1) {
     s32 temp_cr0_eq;
-    void *temp_r3;
+    VObj80076368 *temp_r3;
 
     if (arg0 != NULL) {
-        temp_r3 = *(void **)arg0;
+        temp_r3 = *(VObj80076368 **)arg0;
         temp_cr0_eq = temp_r3 == NULL;
         if (temp_cr0_eq == 0) {
             if ((temp_r3 == NULL) == 0) {
-                M2C_FIELD(M2C_FIELD(temp_r3, void **, 0x10), M2C_UNK (**)(void *, s32), 8)(temp_r3, 1);
+                temp_r3->destroy(1);
             }
             *(void **)arg0 = NULL;
         }
@@ -192,4 +192,4 @@ void *fn_80076368(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma cplusplus reset
