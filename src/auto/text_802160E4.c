@@ -6,6 +6,11 @@
 
 void fn_80292FDC(void);
 
+typedef struct U64Pair {
+    u64 a;
+    u64 b;
+} U64Pair;
+
 typedef struct TRKMessageBuffer {
     /* 0x000 */ s32 isInUse;
     /* 0x004 */ u8 data[0x888];
