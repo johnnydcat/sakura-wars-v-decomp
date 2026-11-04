@@ -3007,6 +3007,30 @@ void fn_8019F990(void *arg0) {
     }
 }
 
+void fn_8019FC44(s32 arg0, s32 arg1, f32 farg0) {
+    extern s32 lbl_8056FFC0;
+    extern const f32 lbl_8057352C;
+    extern const f32 lbl_80573530;
+    extern const f32 lbl_80573534;
+    u8 *p;
+
+    if (lbl_8056FFC0 != 0) {
+        p = (u8 *) lbl_8056FFC0 + arg1 * 0x14;
+        if (farg0 <= lbl_80573534) {
+            M2C_FIELD(p, f32 *, 0x34) = lbl_80573530;
+            M2C_FIELD(p, f32 *, 0x38) = lbl_8057352C;
+            M2C_FIELD(p, s32 *, 0x3C) = arg0;
+            M2C_FIELD(p, s32 *, 0x40) = arg0;
+            M2C_FIELD(p, s32 *, 0x44) = arg0;
+            return;
+        }
+        M2C_FIELD(p, f32 *, 0x34) = lbl_8057352C;
+        M2C_FIELD(p, f32 *, 0x38) = lbl_80573530 / farg0;
+        M2C_FIELD(p, s32 *, 0x3C) = M2C_FIELD(p, s32 *, 0x44);
+        M2C_FIELD(p, s32 *, 0x40) = arg0;
+    }
+}
+
 void *fn_8019FCAC(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -3962,8 +3986,8 @@ extern "C" void fn_801AB3E8(s32 arg0) {
         delete owned;
         M2C_FIELD(arg0, void **, 0xD0) = NULL;
     }
-    M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
-    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x08000000);
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -5288,8 +5312,11 @@ s32 fn_801C0B18(const void *arg0) {
 }
 #pragma pop
 
+#pragma push
+#pragma dont_inline off
 s32 fn_801C0B58(void *arg0) {
     extern void *lbl_8056FFBC;
+    s32 index;
 
     if (fn_8019F8C0((u8 *) arg0 + 0x34) <= 2) {
         return 0;
@@ -5297,9 +5324,10 @@ s32 fn_801C0B58(void *arg0) {
     if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
         return 0;
     }
-    return M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + fn_801C0B18(arg0) * 0x10, s32 *, 0x224);
+    index = fn_801C0B18(arg0);
+    return M2C_FIELD(lbl_8056FFBC, u8 **, 0x50)[index * 0x10 + 0x224 - 0x224] ? 0 : 0;
 }
-
+#pragma pop
 s32 fn_801C0BD0(void *arg0) {
     extern void *lbl_8056FFBC;
 
