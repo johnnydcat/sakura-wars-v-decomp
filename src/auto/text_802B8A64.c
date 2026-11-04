@@ -4739,16 +4739,16 @@ void fn_8031F750(void) {
     fn_8031A160((void *) fn_8034B500());
 }
 
-void fn_8031F850(s32 arg0) {
+void fn_8031F850(s32 arg0, s32 arg1) {
     extern M2C_UNK lbl_804E7368[24];
-    void (*cb)(void);
+    void (*cb)(s32, s32);
 
     if (arg0 == 1) {
         M2C_FIELD(*(void **) lbl_804E7368, u8 *, 0x92) = 1;
     }
-    cb = M2C_FIELD(*(void **) lbl_804E7368, void (**)(void), 0x20C);
+    cb = M2C_FIELD(*(void **) lbl_804E7368, void (**)(s32, s32), 0x20C);
     if (cb != NULL) {
-        cb();
+        cb(arg0, arg1);
     }
 }
 
