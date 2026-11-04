@@ -13829,22 +13829,18 @@ void *fn_80133EE4(void *arg0) {
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     extern u8 lbl_803FF710[];
     extern const f32 lbl_80572CB0;
-    s32 flags;
     u8 *p;
-    f32 v;
 
     fn_80192BB8(arg0);
     p = lbl_803FF710;
-    v = lbl_80572CB0;
-    flags = M2C_FIELD(arg0, s32 *, 0x48) | 8;
     M2C_FIELD(arg0, u8 **, 0x10) = p;
     M2C_FIELD(arg0, u8 **, 0x34) = p + 0x38;
-    M2C_FIELD(arg0, f32 *, 0x74) = v;
-    M2C_FIELD(arg0, s32 *, 0x48) = flags;
+    M2C_FIELD(arg0, f32 *, 0x74) = lbl_80572CB0;
+    M2C_FIELD(arg0, s32 *, 0x48) |= 8;
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xAC) & 0x40) {
-        M2C_FIELD(arg0, s32 *, 0x48) = flags | 0x10;
+        M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
     } else {
-        fn_801A1818(0x1F, 0, 1, -1, v);
+        fn_801A1818(0x1F, 0, 1, -1, lbl_80572CB0);
     }
     return arg0;
 }
