@@ -22,6 +22,15 @@ extern "C" M2C_UNK fn_803519D0(s32);
 extern "C" M2C_UNK fn_80351AB0(s32);
 #pragma cplusplus reset
 
+typedef struct RsarHeader {
+    u32 magic;
+    u16 bom;
+    u16 version;
+    u32 data[8];
+} RsarHeader;
+
+extern u8 lbl_80415D38[];
+
 void fn_802A10D0(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 4) = arg1;
 }
