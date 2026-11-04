@@ -2480,21 +2480,16 @@ void fn_8019D6C0(void) {
 
 void fn_8019DB58(void *arg0) {
     M2C_UNK fn_8019DEB4(void *);
-    extern void *lbl_8056FF90;
-    void *p;
-    s32 q;
-    s32 zero;
+    extern s32 *lbl_8056FF90;
+    s32 *p;
 
     fn_8019DEB4(arg0);
     p = lbl_8056FF90;
-    zero = 0;
-    q = M2C_FIELD(p, s32 *, 0);
-    if (q != 0) {
-        M2C_FIELD(p, s32 *, 0) = zero;
+    if (p[0] != 0) {
+        p[0] = 0;
     }
-    q = M2C_FIELD(p, s32 *, 8);
-    if (q != 0) {
-        M2C_FIELD(p, s32 *, 8) = zero;
+    if (p[2] != 0) {
+        p[2] = 0;
     }
     lbl_8056FF90 = NULL;
 }
@@ -3833,9 +3828,9 @@ void fn_801AC8B0(s32 arg0, s32 arg1) {
     fn_801AC848((void *) (arg0 - 0x34), arg1);
 }
 
-void fn_801AC8B8(s32 arg0) {
-    M2C_UNK fn_801AB88C(s32);
-    fn_801AB88C(arg0 - 0x34);
+void fn_801AC8B8(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801AB88C(void *, s32);
+    fn_801AB88C((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_801ACB40(void) {
