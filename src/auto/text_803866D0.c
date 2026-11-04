@@ -30,6 +30,21 @@ static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
 
+static inline u32 SwapU32(u32 v) {
+    return __lwbrx(&v, 0);
+}
+
+static inline u64 SwapU64(u64 v) {
+    union {
+        u64 q;
+        u32 w[2];
+    } r;
+
+    r.w[1] = SwapU32(((u32 *)&v)[0]);
+    r.w[0] = SwapU32(((u32 *)&v)[1]);
+    return r.q;
+}
+
 typedef struct {
     u32 gpr;
     void *overflow_arg_area;
