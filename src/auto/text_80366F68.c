@@ -4639,6 +4639,37 @@ s32 fn_803744B8(void *arg0) {
     return M2C_FIELD(arg0, u32 *, 0x78) <= 1;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_803744FC(void *arg0, void *arg1) {
+    Obj *child;
+    void *var_r3;
+
+    if (fn_803744B8(arg0) == 0) {
+        fn_8036A57C(3, 0x26);
+        return 0;
+    }
+    child = M2C_FIELD(arg0, Obj **, 0x64);
+    if (child != NULL) {
+        child->slot3();
+        M2C_FIELD(arg0, void **, 0x64) = NULL;
+    }
+    if (M2C_FIELD(arg1, s32 *, 4) & 0x40000000) {
+        fn_8036A57C(3, 0x27);
+        return 0;
+    }
+    var_r3 = fn_8000D760(0x40);
+    if (var_r3 != NULL) {
+        var_r3 = fn_8036C9D0(var_r3, arg1);
+    }
+    M2C_FIELD(arg0, void **, 0x64) = var_r3;
+    if (var_r3 == NULL) {
+        fn_8036A57C(3, 0x28);
+        return 0;
+    }
+    return 1;
+}
+#pragma cplusplus reset
+
 s32 fn_80374E1C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80374E8C(s32, s32);
     M2C_UNK fn_8036A57C(s32, s32);
@@ -5281,12 +5312,10 @@ void *fn_80379718(void *arg0, void *arg1) {
         struct Inner inner;
     } *self = arg0;
     struct Inner *src = arg1;
-    s32 v11, v10, v9, v8, v7, v6, v5, v4, v3, v2, v1, v0;
-    s32 eight, zero;
+    s32 v1, v0, eight, zero;
+    s32 v11, v10, v9, v8, v7, v6, v5, v4, v3, v2;
 
     fn_80379AF8(&self->inner);
-    zero = 0;
-    eight = 8;
     v0 = src->unk0[0];
     v1 = src->unk0[1];
     v2 = src->unk0[2];
@@ -5299,6 +5328,8 @@ void *fn_80379718(void *arg0, void *arg1) {
     v9 = src->unk14[5];
     v10 = src->unk14[6];
     v11 = src->unk14[7];
+    zero = 0;
+    eight = 8;
     self->inner.unk34 = zero;
     self->inner.unk38 = zero;
     self->inner.unk3C = eight;
