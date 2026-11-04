@@ -29,24 +29,6 @@ static inline void stopMotion(void *arg0, s32 motion) {
     M2C_FIELD(arg0, s32 *, 0xB0) = flags | 0xC0;
 }
 
-static inline void FadeStep(u8 *e) {
-    extern void *lbl_8056FFC8;
-    extern const f32 lbl_8057352C;
-    extern const f32 lbl_80573530;
-    f32 v;
-    f32 var_f3;
-
-    var_f3 = ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000)
-                 ? lbl_8057352C : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
-    v = M2C_FIELD(e, f32 *, 4) * var_f3 + M2C_FIELD(e, f32 *, 0);
-    M2C_FIELD(e, f32 *, 0) = v;
-    if (v > lbl_80573530) {
-        M2C_FIELD(e, f32 *, 0) = lbl_80573530;
-        M2C_FIELD(e, f32 *, 4) = lbl_8057352C;
-        M2C_FIELD(e, s32 *, 0x10) = M2C_FIELD(e, s32 *, 0xC);
-    }
-}
-
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
