@@ -4681,6 +4681,25 @@ s32 fn_801A7D74(void *arg0, void *arg1) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_801C128C(void *);
+extern "C" s32 fn_801699B4(s32);
+extern "C" s32 fn_801A82DC(void *arg0) {
+    extern void *lbl_8056FFBC;
+
+    if (M2C_FIELD(arg0, s32 *, 0x94) != 1) {
+        return 0;
+    }
+    if (((ActorVt *) arg0)->v33() == 0) {
+        return 0;
+    }
+    if (fn_801C128C(arg0) != 0) {
+        return 0;
+    }
+    return fn_801699B4(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50)) == 3;
+}
+#pragma cplusplus reset
+
 s32 fn_801A8D50(void *arg0) {
     extern void *lbl_8056FF88;
     void *p;
@@ -6367,28 +6386,25 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 #pragma cplusplus reset
 
 s32 fn_801C0458(void *arg0, void *arg1) {
+    typedef struct {
+        u32 pad : 24;
+        u32 hi : 4;
+        u32 lo : 4;
+    } Bits;
     extern s32 lbl_8056FF68;
-    u32 b;
-    u32 a;
-    u32 mb;
-    u32 ma;
+    s32 ret;
     s32 ib;
     s32 ia;
-    s32 ret;
+    Bits b;
+    Bits a;
 
     ret = 0;
     ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
     ia = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
-    b = ((u32 *) lbl_8056FF68)[ib];
-    a = ((u32 *) lbl_8056FF68)[ia];
-    mb = b & 0xF;
-    ma = a & 0xF;
-    if (ma == mb) {
-        b = (b >> 4) & 0xF;
-        a = (a >> 4) & 0xF;
-        if (a == b) {
-            ret = 1;
-        }
+    b = ((Bits *) lbl_8056FF68)[ib];
+    a = ((Bits *) lbl_8056FF68)[ia];
+    if (a.lo == b.lo && a.hi == b.hi) {
+        ret = 1;
     }
     return ret;
 }
@@ -6715,6 +6731,7 @@ void fn_801C220C(void *arg0) {
     }
 }
 
+#pragma dont_inline on
 void fn_801C2348(void *arg0) {
     M2C_UNK fn_80363004(s32);
     M2C_UNK fn_80362950(s32);
@@ -6735,7 +6752,7 @@ void fn_801C2348(void *arg0) {
         fn_801CDF04(lbl_805709A0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 0xC) * M2C_FIELD(lbl_8056FFBC, f32 *, 0x40));
     }
 }
-
+#pragma dont_inline off
 s32 fn_801C29B0(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8016CFC0(s32, s32, s32, s32 *);
     s32 *temp_r6;
