@@ -31,3 +31,14 @@ public:
     }
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80215630(u8 *base, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
+    PartialArray pa(base, size, count, dtor);
+    u8 *p;
+    for (pa.done = 0, p = base; pa.done < count; pa.done++) {
+        ctor(p, 1);
+        p += size;
+    }
+}
+#pragma cplusplus reset
