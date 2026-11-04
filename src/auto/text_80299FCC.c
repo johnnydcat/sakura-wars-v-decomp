@@ -1,6 +1,14 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct FxObj {
+    virtual void destroy(s32 flag);
+};
+
+extern "C" M2C_UNK fn_8029CEC0(s32, FxObj *);
+#pragma cplusplus off
+
 typedef struct {
     u16 unk0;
     u16 unk2;
