@@ -1,6 +1,15 @@
 /* Functions from 0x801D6E34 to 0x801D9B80, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct DelObj : ObjBase {
+    virtual ~DelObj();
+};
+#pragma cplusplus reset
+
 void *fn_801D6E34(void *arg0) {
     void fn_801D6EE4(void *);
     M2C_UNK fn_800177E8();
