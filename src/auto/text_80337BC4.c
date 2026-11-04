@@ -3344,12 +3344,11 @@ s32 fn_80356450(s32 arg0, s32 arg1) {
         if (lbl_805707D8 > 0) {
             lbl_805707E0 = 0;
             lbl_805707D8--;
-            return 0;
+        } else {
+            OSReport(lbl_804354EC);
+            return 1;
         }
-        OSReport(lbl_804354EC);
-        return 1;
-    }
-    if (fn_803563E0(arg1, (s32) &lbl_805707E4) >= 0) {
+    } else if (fn_803563E0(arg1, (s32) &lbl_805707E4) >= 0) {
         lbl_805707E0 = 1;
     }
     return 0;
