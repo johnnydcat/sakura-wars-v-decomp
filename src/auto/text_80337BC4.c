@@ -588,9 +588,9 @@ void fn_8033AAA0(u8 *arg0) {
     void fn_803394E0(s32);
     void fn_803387F0(void *);
     extern s32 lbl_804E7AEC[8];
-    u8 *entry;
-    u8 *temp_r30;
     s32 temp_r29;
+    u8 *temp_r30;
+    u8 *entry;
     u8 *orig;
     u8 *p;
 
@@ -1196,6 +1196,40 @@ void fn_803442E0(void *arg0, s32 arg1) {
     p = lbl_80570690 + M2C_FIELD(arg0, s32 *, 0x18) * 0x70;
     M2C_FIELD(p, s32 *, 0x20) = arg1;
     M2C_FIELD(p, s32 *, 4) |= 0x40000000;
+}
+
+void fn_803459B0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+    s32 *e = (s32 *) &lbl_805706A0[M2C_FIELD(arg0, s32 *, 0x18)];
+
+    e[1] = arg2;
+    e[2] = arg3;
+    e[3] = arg4;
+    e[4] = arg5;
+    e[5] = arg6;
+    e[6] = arg7;
+    e[7] = arg8;
+    e[8] = arg9;
+    e[0] = e[0] | (arg1 & 0xF) | 0x40000000;
+}
+
+void fn_80345A00(void *arg0, s32 arg1, s32 arg2) {
+    s32 *e = (s32 *) &lbl_805706A0[M2C_FIELD(arg0, s32 *, 0x18)];
+
+    switch (arg1) {
+    case 0:
+        e[1] = arg2;
+        break;
+    case 1:
+        e[2] = arg2;
+        break;
+    case 2:
+        e[3] = arg2;
+        break;
+    case 3:
+        e[4] = arg2;
+        break;
+    }
+    e[0] |= 0x40000000;
 }
 
 void fn_80345EA0(s32 arg0) {
