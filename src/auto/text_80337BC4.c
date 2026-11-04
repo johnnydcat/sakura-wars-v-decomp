@@ -70,7 +70,7 @@ static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     minOffset = 0xFFFFFFFF;
     for (; block != NULL; block = *(void **)((u8 *)block + 0xC)) {
         u32 start = (u32)block + 0x10;
-        u32 base = RoundUpAddr(start, align);
+        u32 base = (align + start - 1) & mask;
         u32 end = *(u32 *)((u8 *)block + 4) + start;
         if (base < end) {
             u32 size = end - base;
@@ -7398,6 +7398,42 @@ s32 fn_8035FB34(void *arg0) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_8035FF34(void *, s32);
+extern "C" void *fn_8036E988(void *);
+extern "C" s32 fn_8035FB58(s32 arg0) {
+    extern void *lbl_80570978;
+    extern void *lbl_8057097C;
+    void *p;
+
+    if (lbl_80570978 != NULL || lbl_8057097C != NULL) {
+        return 0;
+    }
+    p = (void *) fn_8000D760(0x238);
+    if (p != NULL) {
+        p = fn_8035FF34(p, arg0);
+    }
+    lbl_80570978 = p;
+    if (p == NULL) {
+        return 0;
+    }
+    p = (void *) fn_8000D760(0x88);
+    if (p != NULL) {
+        p = fn_8036E988(p);
+    }
+    lbl_8057097C = p;
+    if (p == NULL) {
+        if (lbl_80570978 != NULL) {
+            delete (DelObj *) lbl_80570978;
+            lbl_80570978 = NULL;
+        }
+        return 0;
+    }
+    M2C_FIELD(lbl_80570978, void **, 0x28) = p;
+    return (M2C_FIELD(lbl_80570978, u32 *, 4) & 0x40000000) == 0;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 fn_8035FC3C(void) {
