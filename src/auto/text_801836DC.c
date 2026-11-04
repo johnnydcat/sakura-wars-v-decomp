@@ -45,24 +45,9 @@ static inline s32 postReq(ReqA a, ReqB b) {
     s32 fn_800629C8(void *, void *, s32);
     Req req;
 
-    req.a.a = a.a;
-    req.a.b = a.b;
-    req.a.c = a.c;
-    req.a.d = a.d;
-    req.a.e = a.e;
-    req.a.f = a.f;
-    req.a.g = a.g;
-    req.a.h = a.h;
+    req.b = b;
     req.type = 4;
-    req.b.a = b.a;
-    req.b.b = b.b;
-    req.b.c = b.c;
-    req.b.d = b.d;
-    req.b.e = b.e;
-    req.b.f = b.f;
-    req.b.g = b.g;
-    req.b.h = b.h;
-    req.b.i = b.i;
+    req.a = a;
     req.one = 1;
     return fn_800629C8(&req.b, &req.a, 0);
 }
