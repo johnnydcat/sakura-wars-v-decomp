@@ -8511,6 +8511,29 @@ s32 fn_80289B00(void *arg0, void *arg1) {
     return 0;
 }
 
+void fn_80289CB0(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8023E004(s32, s32, s32);
+    s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
+    extern const char lbl_803D2868[24];
+    s32 mode;
+
+    switch (arg2) {
+    case 0:
+        mode = 0;
+        break;
+    case 1:
+        mode = 1;
+        break;
+    case 2:
+        mode = 2;
+        break;
+    default:
+        fn_8028FD98(lbl_803D2868, 0x8A, lbl_803D2868 + 0xB, 0, -100);
+        return;
+    }
+    fn_8023E004(arg0, arg1, mode);
+}
+
 #pragma dont_inline reset
 void fn_80289D04(void) {
     M2C_UNK fn_8023DF44();
