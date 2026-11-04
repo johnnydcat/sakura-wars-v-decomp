@@ -794,6 +794,17 @@ void fn_800A6B68(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
 
+void fn_800A6BDC(s32 arg0, s32 arg1, void *arg2) {
+    s32 fn_800A6B18(void);
+    void fn_800A3304(s32, s32, s32, void *);
+    s32 temp_r3;
+
+    temp_r3 = fn_800A6B18();
+    if (temp_r3 != 0) {
+        fn_800A3304(temp_r3, arg0, arg1, arg2);
+    }
+}
+
 void *fn_800A736C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D95C(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -3769,28 +3780,24 @@ void fn_800BBADC(void *arg0, f32 farg0) {
 }
 
 s32 fn_800BBBC0(void *arg0, u8 **arg1) {
-    u32 digit;
     u8 *p;
     s32 result;
+    u32 digit;
     u8 c;
 
     result = 0;
     p = *arg1;
     while (1) {
         c = *p;
-        digit = c - 0x30;
-        if (digit <= 9) {
-            goto add;
-        }
-        if ((u32) (c - 0x61) <= 5) {
+        if ((u32) (c - 0x30) <= 9) {
+            digit = c - 0x30;
+        } else if ((u32) (c - 0x61) <= 5) {
             digit = c - 0x57;
-            goto add;
-        }
-        if ((u32) (c - 0x41) > 5) {
+        } else if ((u32) (c - 0x41) <= 5) {
+            digit = c - 0x37;
+        } else {
             break;
         }
-        digit = c - 0x37;
-add:
         result = digit + (result << 4);
         p++;
     }
