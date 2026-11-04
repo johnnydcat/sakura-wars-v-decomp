@@ -2458,13 +2458,14 @@ void fn_80313F20(u32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     extern void *__GXData;
     void *gx = __GXData;
     u32 reg = 0;
-    u32 reg2 = 0;
+    u32 reg2;
 
     reg = __rlwimi(reg, arg0, 0, 22, 31);
     reg = __rlwimi(reg, arg1, 10, 12, 21);
-    reg2 = __rlwimi(reg2, arg2 - 1, 0, 22, 31);
     reg = __rlwimi(reg, 0x49, 24, 0, 7);
     M2C_FIELD(gx, u32 *, 0x240) = reg;
+    reg2 = 0;
+    reg2 = __rlwimi(reg2, arg2 - 1, 0, 22, 31);
     reg2 = __rlwimi(reg2, arg3 - 1, 10, 12, 21);
     reg2 = __rlwimi(reg2, 0x4A, 24, 0, 7);
     M2C_FIELD(gx, u32 *, 0x244) = reg2;
