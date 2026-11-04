@@ -10296,6 +10296,27 @@ void fn_802799C4(void) {
     fn_8027A3B4();
 }
 
+s32 fn_802799C8(void *arg0) {
+    s32 fn_80279A5C(void *, void *, s32 *);
+    s32 fn_8027E748(s32, s32);
+    s32 sp8;
+    s32 ret;
+    void *state;
+
+    state = M2C_FIELD(arg0, void **, 0x2068);
+    ret = fn_80279A5C(arg0, state, &sp8);
+    if (ret != 0) {
+        return ret;
+    }
+    M2C_FIELD(state, s32 *, 4) = 2;
+    if (sp8 == 0 || fn_8027E748((s32) arg0, 0x30) == 0) {
+        M2C_FIELD(state, s32 *, 8) = 0xC0;
+    } else {
+        M2C_FIELD(state, s32 *, 8) = 0xC8;
+    }
+    return 0;
+}
+
 s32 fn_80279A54(void) {
     return 0;
 }
@@ -10312,7 +10333,8 @@ void fn_80279B8C(void) {
 void fn_802799C8_placeholder_unused(void);
 s32 fn_80279D34(void) {
     extern SavedState lbl_80489F58;
-    SavedInfo *info = &lbl_80489F58.info;
+    SavedState *state = &lbl_80489F58;
+    SavedInfo *info = &state->info;
     s32 count = info->words[7];
     s32 *p;
     s32 i;
@@ -10321,14 +10343,14 @@ s32 fn_80279D34(void) {
         return -1;
     }
     if (info->words[4] == 0 || info->words[8] == 0) {
-        p = (s32 *) lbl_80489F58.unk28;
+        p = (s32 *) state->unk28;
         if (p[0] == 0) {
             return -1;
         }
         if (p[1] == 0) {
             return -1;
         }
-        p = (s32 *) lbl_80489F58.unk30;
+        p = (s32 *) state->unk30;
         for (i = 0; i < count; i++) {
             if (p[i] == 0) {
                 return -1;
