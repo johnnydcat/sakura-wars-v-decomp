@@ -955,8 +955,6 @@ void fn_8036ACC8(void *arg0) {
     }
 }
 
-#pragma use_lmw_stmw reset
-
 s32 fn_8036AD0C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x118) != 0;
 }
