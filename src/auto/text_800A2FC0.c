@@ -2801,18 +2801,22 @@ void *fn_800BF600(void *arg0) {
     extern const f32 lbl_80571EE8;
     f32 dx;
     f32 dy;
+    f32 len;
 
     fn_800BF080(arg0);
-    dy = (M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x40)) * lbl_80571EE0;
-    dx = (M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x3C)) * lbl_80571EE0;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC8D0;
+    dy = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x40);
+    dx = M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x3C);
+    dy *= lbl_80571EE0;
+    dx *= lbl_80571EE0;
     M2C_FIELD(arg0, f32 *, 0x78) = dy;
     M2C_FIELD(arg0, f32 *, 0x74) = dx;
-    M2C_FIELD(arg0, f32 *, 0x7C) = fn_8039DF20(dx * dx + dy * dy) / lbl_80571EE4;
+    len = fn_8039DF20(dx * dx + dy * dy) / lbl_80571EE4;
     M2C_FIELD(arg0, s32 *, 0x80) = 1;
     M2C_FIELD(arg0, s32 *, 0x84) = 0;
     M2C_FIELD(arg0, f32 *, 0x90) = lbl_80571EE8;
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    M2C_FIELD(arg0, f32 *, 0x7C) = len;
     M2C_FIELD(arg0, s32 *, 0x8C) = 0;
     return arg0;
 }
@@ -3929,6 +3933,8 @@ extern "C" void fn_800D591C(void *arg0) {
         fn_800D80E4(arg0, 0);
     }
 }
+#pragma cplusplus reset
+#pragma pop
 
 M2C_UNK fn_800D6134(s32 arg0, s32 arg1) {
     struct Unk803ED234 { s32 a, b, c; };
@@ -3950,8 +3956,6 @@ M2C_UNK fn_800D6134(s32 arg0, s32 arg1) {
     fn_8001788C(arg0, (void *) (lbl_803BA020 + 0xD5));
 }
 
-#pragma cplusplus reset
-#pragma pop
 
 #pragma push
 #pragma auto_inline off
