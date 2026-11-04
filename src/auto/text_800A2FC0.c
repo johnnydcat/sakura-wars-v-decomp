@@ -8566,9 +8566,11 @@ M2C_UNK fn_800ED740(s32 arg0, M2C_UNK arg1, void *arg2) {
     M2C_UNK fn_800ED274(s32, s32, void *, u32);
     s32 fn_800ED670(s32, s32, void *);
     s32 fn_800ED7C0(s32, s32, void *);
+    s32 temp;
 
     fn_800ED274(arg0, arg1, arg2, 0);
-    fn_800ED274(arg0, arg1, arg2, fn_800ED670(arg0, arg1, arg2) ^ 0xFF);
+    temp = fn_800ED670(arg0, arg1, arg2);
+    fn_800ED274(arg0, arg1, arg2, temp ^ 0xFF);
     return fn_800ED7C0(arg0, arg1, arg2);
 }
 
