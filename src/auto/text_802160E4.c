@@ -7805,7 +7805,7 @@ void fn_802531F0(void *arg0) {
 
 void fn_80253264(void *arg0) {
     M2C_UNK fn_8024E658(s32, ...);
-    s32 fn_8027B08C(s32);
+    s32 fn_8027B08C();
     extern const char lbl_803D0998[1720];
 
     if ((arg0 == NULL ? 0 : M2C_FIELD(arg0, s32 *, 0)) != 1) {
