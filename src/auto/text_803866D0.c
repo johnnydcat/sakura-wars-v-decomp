@@ -1962,13 +1962,13 @@ void fn_8039DFF4(s32 arg0) {
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_8039E040(f32 *arg0, f32 *arg1, s32 arg2) {
-    M2C_UNK fn_802933D0(f32, f32);
+    M2C_UNK fn_802933D0(f32 *, f32 *, f32, f32);
     extern const f32 lbl_80575B4C;
     extern const f32 lbl_80575B50;
     f32 temp_f2;
 
     temp_f2 = (f32) arg2;
-    fn_802933D0(lbl_80575B50 * (lbl_80575B4C * temp_f2), temp_f2);
+    fn_802933D0(arg0, arg1, lbl_80575B50 * (lbl_80575B4C * temp_f2), temp_f2);
 }
 #pragma pop
 
