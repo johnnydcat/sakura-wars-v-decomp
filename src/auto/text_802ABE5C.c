@@ -872,7 +872,7 @@ void fn_802AF370(u8 *arg0, u8 *arg1) {
 void fn_802AF410(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_802AC980(void *);
+    void fn_802AC980(void *);
     M2C_UNK fn_802ACA20(void *);
     M2C_UNK fn_802ACCB0(void *);
     void **head = (void **) ((char *) arg0 + 8);
