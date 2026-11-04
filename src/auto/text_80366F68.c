@@ -1,6 +1,11 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+static u8 lbl_8050D480[864];
+static u8 lbl_8050D7E0[208];
+static u8 lbl_8050D8B0[40];
+static u8 lbl_8050D8D8[32];
+
 typedef struct {
     u8 pad[0xC];
     void *objs[4][2];
@@ -8000,6 +8005,39 @@ void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         fn_80384504(arg0, (void *) arg1, arg2, arg3, arg4);
     }
 }
+
+#pragma use_lmw_stmw on
+s32 fn_803846C0(s32 *arg0, void **arg1, void *arg2, s32 *arg3, s32 *arg4, s32 arg5, s32 arg6, s32 arg7) {
+    M2C_UNK fn_80388C98();
+    void *fn_80388CAC(s32);
+    void fn_8038E668(u16 *, u16 *, s32);
+    void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
+    extern u8 lbl_8056EA30[48];
+    extern s32 lbl_80570AC0;
+    void *idx;
+    s32 n;
+    u8 *buf;
+    void *p;
+    void *q;
+
+    p = (void *) *arg0;
+    M2C_FIELD(arg1, void **, 0x68) = NULL;
+    lbl_80570AC0 = 0;
+    fn_80388C98();
+    n = M2C_FIELD(p, s16 *, 4) + M2C_FIELD(p, s16 *, 0x14);
+    buf = fn_80388CAC(n * 0x60);
+    idx = fn_80388CAC(M2C_FIELD(p, s16 *, 4) * 2);
+    fn_8038E668(idx, M2C_FIELD(p, u16 **, 8), M2C_FIELD(p, s16 *, 4));
+    fn_8038E8B8((s32) buf, M2C_FIELD(p, s32 *, 0x10), M2C_FIELD(p, s32 *, 0xC), (s32) idx, M2C_FIELD(p, s16 *, 4), (s32 *) lbl_8056EA30);
+    fn_8038464C((s32) arg1, p, (s32) buf, (s32) (buf + n * 0x30), (s32) idx);
+    q = M2C_FIELD(arg1, void **, 0x68);
+    if (q != NULL) {
+        M2C_FIELD(q, s32 *, 0x20) = lbl_80570AC0;
+    }
+    return lbl_80570AC0;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 s32 fn_80386198(void) {
