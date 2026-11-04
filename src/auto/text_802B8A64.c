@@ -838,14 +838,17 @@ void fn_802D87A0(void *arg0) {
     }
 }
 
-void fn_802D87C0(void *arg0) {
+#pragma push
+#pragma auto_inline off
+void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3) {
     M2C_UNK fn_802D86C0(void *, ...);
     extern u8 lbl_80570438;
 
     if (lbl_80570438 == 0) {
-        fn_802D86C0(arg0);
+        fn_802D86C0(arg0, arg1, arg2, arg3);
     }
 }
+#pragma pop
 
 void fn_802D87E0(void *arg0) {
     M2C_UNK fn_802D86C0(void *, ...);
