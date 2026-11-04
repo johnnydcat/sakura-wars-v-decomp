@@ -409,6 +409,26 @@ void fn_80165600(void *arg0, s32 arg1, f32 farg0) {
     M2C_FIELD(arg0, s32 *, 0x13C) = (M2C_FIELD(arg0, s32 *, 0x13C) | 1) & ~2;
 }
 
+s32 fn_801656AC(void *arg0, void *arg1) {
+    M2C_UNK fn_8000ED4C(const char *, ...);
+    extern char lbl_803C0888[];
+    void *p;
+
+    if (arg1 == NULL) {
+        return 0;
+    }
+    if (arg0 == arg1) {
+        return 0;
+    }
+    for (p = M2C_FIELD(arg0, void **, 0x1CC); p != NULL; p = M2C_FIELD(p, void **, 0x134)) {
+        if (p == arg1) {
+            fn_8000ED4C(lbl_803C0888 + 0xAB);
+            return 0;
+        }
+    }
+    return 1;
+}
+
 void fn_80165724(void *arg0, void *arg1) {
     void *temp_r0;
 
@@ -637,6 +657,19 @@ void fn_801671F4(void *arg0) {
         return;
     default:
         fn_8014B7F0();
+    }
+}
+
+M2C_UNK fn_80167220(s32 arg0, s32 arg1) {
+    extern void *lbl_8056FFBC;
+
+    switch (arg1) {
+    case 0x47:
+        M2C_FIELD(lbl_8056FFBC, s32 *, 0x88) = 1;
+        break;
+    case 0x48:
+        M2C_FIELD(lbl_8056FFBC, s32 *, 0x88) = 0;
+        break;
     }
 }
 
