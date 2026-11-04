@@ -91,6 +91,49 @@ s32 fn_8007C038(void *arg0, s32 arg1) {
     return M2C_FIELD(p, s32 *, 0);
 }
 
+#pragma use_lmw_stmw on
+s32 fn_8007C0D0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80095D1C(M2C_UNK);
+    void *fn_8007F8AC(void *, s32);
+    void *fn_8007C214();
+    M2C_UNK fn_8000ED4C(char *, ...);
+    M2C_UNK fn_800B5000(void *, s32, s32);
+    extern M2C_UNK lbl_803E8A18[20];
+    char *str = (char *)lbl_803E8A18;
+    s32 value;
+    s32 index;
+    void *p;
+
+    p = fn_8007F8AC(fn_80095D1C(0x105), arg2);
+    if (p == NULL) {
+        return 0;
+    }
+    if (arg3 == 0) {
+        value = M2C_FIELD(p, s32 *, 0xB8);
+    } else if (arg3 == 1) {
+        value = M2C_FIELD(p, s32 *, 0xBC);
+    } else {
+        fn_8000ED4C(str + 0x3C);
+        return 0;
+    }
+    p = fn_8007C214(arg0, arg1);
+    if (p == NULL) {
+        fn_8000ED4C(str + 0x50);
+        return 0;
+    }
+    if (M2C_FIELD(p, s32 *, 0x18) >= 8) {
+        fn_8000ED4C(str + 0x68);
+        return 0;
+    }
+    M2C_FIELD((s32 *)p + M2C_FIELD(p, s32 *, 0x18), s32 *, 0x1C) = arg3;
+    M2C_FIELD((s32 *)p + M2C_FIELD(p, s32 *, 0x18), s32 *, 0x3C) = arg2;
+    index = M2C_FIELD(p, s32 *, 0x18);
+    M2C_FIELD(p, s32 *, 0x18) = index + 1;
+    fn_800B5000(M2C_FIELD(p, void **, 8), value, index);
+    return 1;
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_8007C1E0(void) {
     void *fn_8007C214();
     void *temp_r3;
