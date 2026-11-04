@@ -2196,6 +2196,8 @@ M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
     return sum;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
     f32 vec[3];
@@ -2227,7 +2229,6 @@ s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
     return total;
 }
-
 #pragma pop
 
 s32 fn_803935F0(s32 arg0, s32 arg1) {
@@ -5073,6 +5074,21 @@ void fn_8039E3D0(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_80346090(f32 *a, f32 *b);
+static inline void fn_8039E414_set(f32 *d, f32 a, f32 b, f32 c, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l, f32 m) {
+    d[0] = a;
+    d[1] = b;
+    d[2] = c;
+    d[3] = e;
+    d[4] = f;
+    d[5] = g;
+    d[6] = h;
+    d[7] = i;
+    d[8] = j;
+    d[9] = k;
+    d[10] = l;
+    d[11] = m;
+}
+
 void fn_8039E414(f32 *arg0, f32 *arg1) {
     f32 res[12];
     struct { f32 m[12]; } tmp;
