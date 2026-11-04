@@ -1136,6 +1136,36 @@ void fn_80351D20(s32 *arg0, s32 *arg1) {
     *arg1 = lbl_80570764;
 }
 
+void fn_80352510(void) {
+    extern s32 __OSInNandBoot;
+    extern s32 __OSInReboot;
+    s32 __OSClearRTCFlags(void);
+    s32 OSDisableScheduler(void);
+    M2C_UNK __OSReadStateFlags(void *);
+    M2C_UNK __OSWriteStateFlags(void *);
+    M2C_UNK __OSLaunchMenu(void);
+    M2C_UNK __VISetRGBModeImm(void);
+    M2C_UNK __OSInitSTM(void);
+    M2C_UNK __OSHotReset(void);
+    void OSPanic(const char *, s32, const char *, ...);
+    u8 flags[0x20];
+
+    __OSReadStateFlags(flags);
+    flags[6] = 2;
+    flags[5] = 3;
+    __OSClearRTCFlags();
+    __OSWriteStateFlags(flags);
+    __OSLaunchMenu();
+    OSDisableScheduler();
+    __VISetRGBModeImm();
+    if (__OSInNandBoot != 0 || __OSInReboot != 0) {
+        __OSInitSTM();
+    }
+    __OSHotReset();
+    OSPanic("OSReset.c", 0x40A, "__OSHotReset(): Falied to reset system.\n");
+    OSPanic("OSReset.c", 0x3F2, "__OSReturnToMenu(): Falied to boot system menu.\n");
+}
+
 s32 __OSSyncSram(void) {
     return M2C_FIELD(Scb_804EE300, s32 *, 0x4C);
 }
@@ -1398,8 +1428,8 @@ u64 fn_80354A50(u64 time) {
 }
 
 u16 *fn_80354F00(u16 *arg0, u32 *arg1) {
-    u32 c;
-    u32 c2;
+    u16 c;
+    u16 c2;
     u32 out;
 
     c = *arg0;
@@ -1598,8 +1628,8 @@ void __OSPlayTimeAlarmExpired(void) {
     s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
     void fn_803540A0(void *);
     void fn_80356B90(void);
+    struct { u8 pad[0x1320]; } *stack;
     s32 thread;
-    u8 *stack;
 
     if (__OSExpireCallback != NULL) {
         __OSExpireCallback();
@@ -1608,8 +1638,8 @@ void __OSPlayTimeAlarmExpired(void) {
     for (thread = *(s32 *)0x800000DC; thread != 0; thread = *(s32 *)(thread + 0x2FC)) {
         fn_80354340(thread);
     }
-    stack = (u8 *)(*(s32 *)0x80003128 - 0x1320);
-    if (fn_80353A10(stack, fn_80356B90, NULL, stack + 0x1320, 0x1000, 0, 0) == 0) {
+    stack = (void *)(*(s32 *)0x80003128 - 0x1320);
+    if (fn_80353A10(stack, fn_80356B90, NULL, stack + 1, 0x1000, 0, 0) == 0) {
         fn_803525C0();
     }
     fn_803540A0(stack);
@@ -2275,12 +2305,10 @@ void *fn_8035DB40(void) {
     extern u32 lbl_80570970;
     extern Entry *lbl_80570974;
     Entry *entry;
-    u32 index;
 
     if (lbl_80570968 != 0) {
-        index = lbl_8057096C;
-        entry = &lbl_80570974[index];
-        lbl_8057096C = (index + 1) % lbl_80570970;
+        entry = &lbl_80570974[lbl_8057096C];
+        lbl_8057096C = (lbl_8057096C + 1) % lbl_80570970;
         return entry;
     }
     return NULL;
@@ -3276,13 +3304,14 @@ void fn_80364C90(void *arg0, s32 arg1) {
     }
 }
 
-M2C_UNK fn_80364CC4(void *arg0) {
+M2C_UNK fn_80364CC4(const void *arg0) {
     void fn_80374204(s32, s32, s32);
-    void *temp;
+    const void *temp;
 
-    if (M2C_FIELD(arg0, s32 *, 0xD94) != 0) {
-        if (M2C_FIELD(arg0, void **, 0xE44) != NULL) {
-            fn_80374204(M2C_FIELD(M2C_FIELD(arg0, void **, 0xE44), s32 *, 0x3C), M2C_FIELD(arg0, s32 *, 0xE3C), M2C_FIELD(arg0, s32 *, 0xE48));
+    if (M2C_FIELD(arg0, const s32 *, 0xD94) != 0) {
+        temp = M2C_FIELD(arg0, const void *const *, 0xE44);
+        if (temp != NULL) {
+            fn_80374204(M2C_FIELD(temp, const s32 *, 0x3C), M2C_FIELD(arg0, const s32 *, 0xE3C), M2C_FIELD(arg0, const s32 *, 0xE48));
         }
     }
 }
