@@ -6653,6 +6653,19 @@ void fn_800CF0F4(void) {
     fn_800CE95C();
 }
 
+void fn_800CF0F8(void *arg0) {
+    M2C_UNK fn_800CE564(void *);
+    void fn_800CE920(void *);
+    M2C_UNK fn_800D7EF0(void *, void *, f32);
+    M2C_UNK fn_800D7F0C(void *);
+    extern M2C_UNK lbl_8043B210[24];
+
+    fn_800D7EF0(arg0, lbl_8043B210, (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44));
+    fn_800D7F0C(arg0);
+    fn_800CE564(arg0);
+    fn_800CE920(arg0);
+}
+
 void fn_800D17D4(void *arg0) {
     M2C_UNK fn_80011CA0(s32);
     s32 temp_r0;
