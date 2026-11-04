@@ -2501,6 +2501,20 @@ void fn_801C6278(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801C8B90(void *);
+extern "C" void fn_801C62B0(void *arg0) {
+    DelObj *child;
+
+    fn_801C8B90(arg0);
+    child = M2C_FIELD(arg0, DelObj **, 0x50);
+    if (child != NULL) {
+        delete child;
+        M2C_FIELD(arg0, void **, 0x50) = NULL;
+    }
+}
+#pragma cplusplus reset
+
 void fn_801C6584(void *arg0) {
     M2C_UNK fn_801477F0(s32);
     if (M2C_FIELD(arg0, s32 *, 0x48) != 7) {
