@@ -5660,7 +5660,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma auto_inline off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
-    s32 temp_r11;
+    u16 temp_r11;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
         return 0;
@@ -7409,24 +7409,35 @@ void fn_803AD10C(void) {
 
 #pragma cplusplus on
 extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
+    extern u8 *lbl_8056FC10;
     VReader *reader = (VReader *) arg0;
+    void *node;
+    u8 *data;
     s32 i;
 
-    if (reader->unk4 == NULL) {
+    node = reader->unk4;
+    if (node == NULL) {
         return 0;
     }
     for (i = arg1; i != 0; i--) {
         switch (M2C_FIELD(reader, s32 *, 0x10)) {
         case 0:
             reader->unk8 += 1;
-            continue;
+            break;
         case 1:
             reader->unk8 += 2;
-            continue;
+            break;
+        default:
+            return 0;
         }
-        return 0;
     }
-    return VReader_readCurrent(reader);
+    node = M2C_FIELD(reader->unk4, void **, 0);
+    if (node != NULL) {
+        data = (u8 *) node + 0xC;
+    } else {
+        data = lbl_8056FC10;
+    }
+    return reader->read(data + reader->unk8);
 }
 #pragma cplusplus reset
 
@@ -7627,10 +7638,10 @@ u64 fn_803AD7F8(s32 *arg0) {
     s32 entry[6];
 
     if (fn_803ADEE8(arg0, entry, *arg0) == 0) {
-        return *(u64 *) fn_803AD26C(&end);
+        return *(u64 *) fn_803AD26C(&none);
     }
     if (entry[0] == 0xC0) {
-        return *(u64 *) fn_803AD26C(&none);
+        return *(u64 *) fn_803AD26C(&end);
     }
     fn_803AD26C(&ret);
     ret.w[0] = entry[5];
