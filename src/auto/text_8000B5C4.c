@@ -13021,6 +13021,13 @@ s32 fn_80061904(void *arg0) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80061DD8(PmfObj *arg0, void *arg1) {
+    extern const PmfFn lbl_803B7D24[];
+    (arg0->*lbl_803B7D24[arg0->id])(arg1);
+}
+#pragma cplusplus reset
+
 s32 fn_8006234C(s32 arg0, s32 arg1) {
     s32 fn_80376CE4(s32, s32);
     return fn_80376CE4(arg1, arg0) != 0;
