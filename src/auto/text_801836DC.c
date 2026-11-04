@@ -931,7 +931,7 @@ void fn_80188088(void *arg0) {
 
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_801880A0(void *arg0, u32 arg1) {
+void fn_801880A0(void *arg0, u32 arg1) {
     s32 fn_801C128C(void *);
     extern void *lbl_8056FFBC;
     void *obj;
