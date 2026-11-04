@@ -73,6 +73,25 @@ loop_9:
     M2C_FIELD(arg0, f32 *, 0x98) = farg1;
 }
 
+void fn_8007EB34(void *arg0) {
+    void fn_8036ECA4(s32, f32, f32);
+    void fn_8036ECC4(s32, f32, f32);
+    void fn_8036ECE4(s32, f32, f32);
+    void fn_8036ED04(s32, f32, f32);
+    void fn_8036ED44(s32, f32, f32, f32, f32);
+    extern const f32 lbl_80571924;
+    extern const f32 lbl_80571928;
+    extern const f32 lbl_8057192C;
+    extern const f32 lbl_80571930;
+    extern const f32 lbl_80571934;
+
+    fn_8036ECA4(M2C_FIELD(arg0, s32 *, 0xB0), M2C_FIELD(arg0, f32 *, 0x94) * lbl_80571924, M2C_FIELD(arg0, f32 *, 0x98) * lbl_80571924);
+    fn_8036ECC4(M2C_FIELD(arg0, s32 *, 0xB0), lbl_80571928, lbl_80571928);
+    fn_8036ECE4(M2C_FIELD(arg0, s32 *, 0xB0), M2C_FIELD(arg0, f32 *, 0x94) / lbl_8057192C, M2C_FIELD(arg0, f32 *, 0x98) / lbl_80571930);
+    fn_8036ED04(M2C_FIELD(arg0, s32 *, 0xB0), M2C_FIELD(arg0, f32 *, 0x94) / lbl_8057192C, M2C_FIELD(arg0, f32 *, 0x98) / lbl_80571930);
+    fn_8036ED44(M2C_FIELD(arg0, s32 *, 0xB0), lbl_80571928, lbl_80571928, lbl_8057192C, lbl_80571934);
+}
+
 void fn_8007ECA8(void) {
 
 }
