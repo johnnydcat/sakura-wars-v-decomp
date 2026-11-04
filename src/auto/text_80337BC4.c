@@ -3662,10 +3662,10 @@ M2C_UNK fn_803519D0(void *arg0) {
     s32 fn_80353450(void);
     M2C_UNK OSSleepThread(void *);
     void fn_80353770(void *, s32);
-    OSMutex *mutex = arg0;
     M2C_UNK enabled;
     OSMutexThread *current;
     OSMutex *tail;
+    OSMutex *mutex = arg0;
 
     enabled = OSDisableInterrupts();
     current = (OSMutexThread *) fn_80353450();
