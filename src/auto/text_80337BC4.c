@@ -928,9 +928,9 @@ s32 fn_8033BB40(void) {
     return var_r30;
 }
 
-void iosAllocAligned(void) {
-    M2C_UNK fn_8033D070();
-    fn_8033D070();
+void *iosAllocAligned(s32 heap, u32 size, u32 align) {
+    void *fn_8033D070(s32, u32, u32);
+    return fn_8033D070(heap, size, align);
 }
 
 void IPCiProfInit(void) {
@@ -995,18 +995,20 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
 
 void fn_8033DA00(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     M2C_UNK fn_8033D860();
-    u16 old;
     u32 masked;
+    u16 old;
     u32 cur;
     u32 changed;
     u8 flag;
+    u32 bits;
 
     old = M2C_FIELD(arg0, u32 *, 0);
     masked = arg3 & 0x9FFF;
     M2C_FIELD(arg0, u32 *, 0) = masked;
     if (arg1 == 1) {
         flag = M2C_FIELD(arg0, u8 *, 0x555);
-        M2C_FIELD(arg0, u32 *, 0) = masked | (arg4 & ~((s32)(-(s32)flag | flag) >> 31) & 0x6000);
+        bits = arg4 & ~((s32)(-(s32)flag | flag) >> 31);
+        M2C_FIELD(arg0, u32 *, 0) = masked | (bits & 0x6000);
     }
     cur = M2C_FIELD(arg0, u32 *, 0);
     changed = cur ^ old;
@@ -1017,7 +1019,8 @@ void fn_8033DA00(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5) {
         u16 curb;
 
         flag = M2C_FIELD(arg0, u8 *, 0x555);
-        oldb = M2C_FIELD(arg0, u32 *, 0x60);
+        bits = M2C_FIELD(arg0, u32 *, 0x60);
+        oldb = bits;
         curb = arg5 & ~((s32)(-(s32)flag | flag) >> 31);
         M2C_FIELD(arg0, u32 *, 0x60) = curb;
         changed = curb ^ oldb;
