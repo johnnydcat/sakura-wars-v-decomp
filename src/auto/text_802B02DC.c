@@ -46,6 +46,16 @@ static inline s32 HasActiveChild(void *arg0) {
     return flag;
 }
 
+static inline void SetChildFlag(void *arg0, u32 arg1) {
+    M2C_UNK fn_802AD570(s32, u32);
+    void *node = M2C_FIELD(arg0, void **, 0x114);
+
+    if (arg1 != (u32) (M2C_FIELD(node, u8 *, 0x35) != 0)) {
+        M2C_FIELD(node, u8 *, 0x35) = arg1;
+        fn_802AD570(M2C_FIELD(node, s32 *, 0xD0), arg1);
+    }
+}
+
 void fn_802B02E0(void **arg0) {
     void *temp_r4;
 
@@ -76,11 +86,11 @@ void fn_802B0320(void *arg0, void *arg1) {
     }
 }
 
-s32 fn_802B05F0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
+s32 fn_802B05F0(WsdReader *arg0, u32 arg1, s32 arg2, s32 arg3) {
     void fn_802AFBA0(void *, s32);
     s32 fn_802AFC20(void *, u32);
     void fn_802AFCB0(void *, s32);
-    void fn_802AFCD0(void *, s32);
+    void fn_802AFCD0(void *, void *);
     s32 fn_802AFCE0(void *, s32, s32);
     struct {
         void *unk0;
@@ -88,10 +98,11 @@ s32 fn_802B05F0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
     } reader;
     s32 entry;
     s32 file;
-    u8 *table;
+    u32 *table;
+    void *data;
     s32 offset;
 
-    table = M2C_FIELD(arg0, u8 **, 8);
+    table = arg0->unk8;
     if (table == NULL) {
         fn_802AFBA0(&reader, arg3);
         offset = fn_802AFC20(&reader, arg1);
@@ -101,15 +112,15 @@ s32 fn_802B05F0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
         fn_802AFCB0(&entry, offset);
         return fn_802AFCE0(&entry, arg2, 0);
     }
-    if (M2C_FIELD(*(void **) arg0, u16 *, 6) >= 0x101) {
-        if (arg1 >= M2C_FIELD(table, u32 *, 8)) {
+    if (arg0->unk0->version >= 0x101) {
+        if (arg1 >= table[2]) {
             return 0;
         }
-        offset = (s32) table + M2C_FIELD(table + arg1 * 4, s32 *, 0xC);
+        data = (void *) (table[arg1 + 3] + (u32) table);
     } else {
-        offset = (s32) table + M2C_FIELD(table + arg1 * 4, s32 *, 8);
+        data = (void *) (table[arg1 + 2] + (u32) table);
     }
-    fn_802AFCD0(&file, offset);
+    fn_802AFCD0(&file, data);
     return fn_802AFCE0(&file, arg2, arg3);
 }
 
@@ -163,17 +174,12 @@ void fn_802B0B50(void *arg0, u32 arg1) {
     s32 fn_802A7B20();
     M2C_UNK fn_803519D0(s32);
     M2C_UNK fn_80351AB0(s32);
-    M2C_UNK fn_802AD570(s32, u8);
-    s32 flag;
+    M2C_UNK fn_802AD570(s32, u32);
     void *node;
 
     fn_803519D0(fn_802A7B20() + 0x354);
     M2C_FIELD(arg0, u8 *, 0xCE) = (u8) arg1 != 0;
-    flag = 0;
-    if (M2C_FIELD(arg0, void **, 0x114) != NULL && M2C_FIELD(M2C_FIELD(arg0, void **, 0x114), u8 *, 0x36) != 0) {
-        flag = 1;
-    }
-    if (flag != 0) {
+    if (HasActiveChild(arg0)) {
         node = M2C_FIELD(arg0, void **, 0x114);
         if (arg1 != (u32) (M2C_FIELD(node, u8 *, 0x35) != 0)) {
             M2C_FIELD(node, u8 *, 0x35) = arg1;
@@ -262,17 +268,26 @@ void fn_802B1760(s32 arg0) {
 }
 
 s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
-    u16 ps = arg0->ps;
-    s16 sample = arg1 << 12;
-    u16 yn1 = arg0->yn1;
-    s32 idx = ps >> 4;
-    s16 scale = 1 << (ps & 0xF);
-    s32 c0 = arg0->coef[idx][0];
-    s32 c1 = arg0->coef[idx][1];
     s32 result;
+    s32 c1;
+    s32 c0;
+    s32 idx;
+    s16 scale;
+    u16 yn1;
+    s16 sample;
 
-    result = ((s16) yn1 * c0 + arg0->yn2 * c1 + (sample >> 1) * scale) >> 10;
-    result = (result + 1) >> 1;
+    sample = arg1 << 12;
+    yn1 = arg0->yn1;
+    idx = arg0->ps >> 4;
+    scale = 1 << (arg0->ps & 0xF);
+    c0 = arg0->coef[idx][0];
+    c1 = arg0->coef[idx][1];
+    result = (s16) yn1 * c0;
+    result += arg0->yn2 * c1;
+    result += (sample >> 1) * scale;
+    result >>= 10;
+    result += 1;
+    result >>= 1;
     if (result > 0x7FFF) {
         result = 0x7FFF;
     } else if (result < -0x8000) {
