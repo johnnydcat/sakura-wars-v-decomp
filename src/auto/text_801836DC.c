@@ -4491,15 +4491,15 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
     }
 }
 
-void fn_801B3F3C(void *arg0) {
-    void fn_801B354C(void *);
+#pragma cplusplus on
+extern "C" void fn_801B3F3C(void *arg0) {
     void *p;
 
     for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
         fn_801B354C(p);
     }
 }
-
+#pragma cplusplus reset
 void fn_801B3F7C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8039E270(void *, s32);
     void *p;
