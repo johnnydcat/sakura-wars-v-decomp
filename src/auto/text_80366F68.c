@@ -4912,6 +4912,8 @@ s32 fn_803814AC(void) {
     return 1;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_803814D0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80249700(s32, s32);
     M2C_UNK fn_80249794(s32 *);
@@ -4929,6 +4931,7 @@ void fn_803814D0(void *arg0, s32 arg1, s32 arg2) {
         fn_80249700(0, 0);
     }
 }
+#pragma pop
 
 #pragma dont_inline on
 void fn_80381540(void) {
