@@ -191,8 +191,61 @@ void *fn_801FCB70(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_801FCBDC(void *arg0) {
+    extern const f32 lbl_80574614;
+    extern const f32 lbl_80574634;
+    extern const f32 lbl_80574638;
+    extern const f32 lbl_8057463C;
+    extern const f32 lbl_80574640;
+    M2C_FIELD(arg0, s32 *, 0x2F0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
+    M2C_FIELD(arg0, f32 *, 0xA0) = lbl_80574634;
+    M2C_FIELD(arg0, f32 *, 0x98) = lbl_80574634;
+    M2C_FIELD(arg0, f32 *, 0xA4) = lbl_80574638;
+    M2C_FIELD(arg0, f32 *, 0x9C) = lbl_80574638;
+    M2C_FIELD(arg0, s32 *, 0xA8) = 0xFF;
+    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+    M2C_FIELD(arg0, f32 *, 0xB0) = lbl_8057463C;
+    M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80574640;
+    M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80574614;
+    M2C_FIELD(arg0, f32 *, 0xBC) = lbl_80574614;
+    M2C_FIELD(arg0, f32 *, 0xC0) = lbl_80574614;
+    M2C_FIELD(arg0, f32 *, 0xC4) = lbl_80574614;
+    M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80574614;
+    M2C_FIELD(arg0, s32 *, 0xCC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD0) = 1;
+    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, f32 *, 0xD8) = lbl_80574614;
+    M2C_FIELD(arg0, f32 *, 0xDC) = lbl_80574614;
+    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
+}
+
 void fn_801FCCD0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
+}
+
+void fn_801FCCDC(void *arg0, s32 arg1, s16 arg2) {
+    void fn_800179FC(void *, const char *, ...);
+    extern const char lbl_803C8D50[];
+    Entry801FCCDC *entries = (Entry801FCCDC *) ((u8 *) arg0 + 0xEC);
+    s32 i;
+
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0xE8); i++) {
+        if (arg1 == entries[i].id) {
+            entries[i].value = arg2;
+            return;
+        }
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xE8) >= 0x40) {
+        fn_800179FC(arg0, lbl_803C8D50 + 0x47);
+        return;
+    }
+    entries[M2C_FIELD(arg0, s32 *, 0xE8)].id = arg1;
+    entries[M2C_FIELD(arg0, s32 *, 0xE8)].value = arg2;
+    entries[M2C_FIELD(arg0, s32 *, 0xE8)].extra = 0;
+    M2C_FIELD(arg0, s32 *, 0xE8) += 1;
 }
 
 void fn_801FCD78(void *arg0, s32 arg1) {
