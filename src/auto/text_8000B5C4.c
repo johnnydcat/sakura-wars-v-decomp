@@ -9151,6 +9151,33 @@ void fn_80059FE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x10000000);
 }
 
+void fn_8005A060(void *arg0) {
+    void fn_803A12B0(void *, void *, f32);
+    f32 fn_80022DB8(void *, u32);
+    extern f32 lbl_805715E8;
+    typedef struct {
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 w;
+    } Vec4;
+    Vec4 sp18;
+    Vec4 sp8;
+    void *obj;
+    u32 raw;
+    f32 temp_f1;
+
+    obj = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(obj, u32 *, 0xC);
+    temp_f1 = fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
+    fn_803A12B0(&sp8, (char *) arg0 + 0x40, lbl_805715E8 * (temp_f1 * temp_f1));
+    sp18 = sp8;
+    M2C_FIELD(arg0, f32 *, 0x30) = sp18.x;
+    M2C_FIELD(arg0, f32 *, 0x34) = sp18.y;
+    M2C_FIELD(arg0, f32 *, 0x38) = sp18.z;
+    M2C_FIELD(arg0, f32 *, 0x3C) = sp18.w;
+}
+
 #pragma dont_inline on
 void fn_8005A100(void *arg0) {
     M2C_UNK fn_80022D84(void *);
@@ -11021,6 +11048,17 @@ void fn_8006A028(void *arg0, s32 arg1) {
 
     temp = M2C_FIELD(arg0, s32 *, 0x40);
     fn_8006A040(arg0, arg1, temp != 0 ? temp : lbl_805709A0);
+}
+
+void fn_8006A228(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_8008F1B4(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0xC8);
+    if (temp_r3 != 0) {
+        fn_8008F1B4(temp_r3, arg0);
+    }
 }
 
 #pragma dont_inline on
