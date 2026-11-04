@@ -1052,16 +1052,18 @@ void fn_80392C3C(void *arg0, void *arg1) {
 #pragma pop
 
 void fn_80392D14(void *arg0, void **arg1, s32 arg2) {
-    s32 w;
-    s32 h;
+    u16 w;
+    u16 h;
     void *p;
 
     p = *arg1;
     M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(p, s32 *, 0x2C);
     M2C_FIELD(arg0, u16 *, 4) = M2C_FIELD(p, u16 *, 4);
     M2C_FIELD(arg0, u16 *, 6) = M2C_FIELD(p, u16 *, 6);
-    w = M2C_FIELD(p, u16 *, 4) >>= 2;
-    h = M2C_FIELD(p, u16 *, 6) >>= 2;
+    w = (u32)M2C_FIELD(p, u16 *, 4) >> 2;
+    M2C_FIELD(p, u16 *, 4) = w;
+    h = (u32)M2C_FIELD(p, u16 *, 6) >> 2;
+    M2C_FIELD(p, u16 *, 6) = h;
     M2C_FIELD(p, s32 *, 0x2C) += arg2 * (M2C_FIELD(p, u8 *, 0x20) * (w * h) / 8);
 }
 
@@ -4456,16 +4458,15 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
     node = reader->unk4;
     if (node == NULL) {
         return 0;
-    } else {
-        reader->unk8 = 0;
-        node = M2C_FIELD(node, void **, 0);
-        if (node != NULL) {
-            data = (u8 *) node + 0xC;
-        } else {
-            data = lbl_8056FC10;
-        }
-        reader->read(data + reader->unk8);
     }
+    reader->unk8 = 0;
+    node = M2C_FIELD(node, void **, 0);
+    if (node != NULL) {
+        data = (u8 *) node + 0xC;
+    } else {
+        data = lbl_8056FC10;
+    }
+    return reader->read(data + reader->unk8);
 }
 #pragma cplusplus reset
 void fn_803AD10C(void) {
