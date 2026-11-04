@@ -4570,9 +4570,9 @@ void fn_80378670(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     by = arg3[1] - arg1[1];
     az = arg2[2] - arg1[2];
     bz = arg3[2] - arg1[2];
-    arg0[2] = (ax * by) - (ay * bx);
     arg0[0] = (ay * bz) - (az * by);
     arg0[1] = (az * bx) - (ax * bz);
+    arg0[2] = (ax * by) - (ay * bx);
 }
 
 void fn_803786D4(void *arg0, s32 arg1, s32 arg2) {
