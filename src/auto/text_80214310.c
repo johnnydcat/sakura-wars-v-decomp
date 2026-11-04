@@ -55,7 +55,7 @@ void fn_80214890(s32 arg0, s32 arg1) {
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_80214E88();
+    void fn_80214E88(void);
     extern void (*lbl_80570048)(s32);
     extern u8 lbl_80570050;
     s32 level;
