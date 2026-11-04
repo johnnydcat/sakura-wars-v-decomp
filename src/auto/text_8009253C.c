@@ -10,23 +10,12 @@ typedef struct { u8 pad[0x70]; Slot8009 slots[1]; } Obj8009;
 typedef struct { u8 pad[0x94]; Obj8009 *obj; s32 unk98; s32 unk9C; f32 unkA0; f32 unkA4; f32 unkA8; f32 unkAC; } Sub8009;
 
 static inline void SetElem8009(Elem8009 *d, Init8009 *s) {
-    s16 v0 = s->e.v[0];
-    s16 v1 = s->e.v[1];
-    s16 v2 = s->e.v[2];
-    s16 v3 = s->e.v[3];
-    s32 ay = s->e.a.y;
-    s32 ax = s->e.a.x;
-    s32 by = s->e.b.y;
-    s32 bx = s->e.b.x;
-
-    d->v[0] = v0;
-    d->v[1] = v1;
-    d->v[2] = v2;
-    d->v[3] = v3;
-    d->a.y = ay;
-    d->a.x = ax;
-    d->b.y = by;
-    d->b.x = bx;
+    d->v[0] = s->e.v[0];
+    d->v[1] = s->e.v[1];
+    d->v[2] = s->e.v[2];
+    d->v[3] = s->e.v[3];
+    d->a = s->e.a;
+    d->b = s->e.b;
 }
 
 static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
@@ -51,10 +40,8 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
     s32 i;
     s32 j;
     s32 off;
-    u8 *p;
+    Sub8009 *p;
     void *obj;
-    Elem8009 *d;
-    Init8009 *e;
 
     fn_80093C3C(arg0, arg1, 0x101);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EAA08;
@@ -67,29 +54,19 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
         if (obj != NULL) {
             obj = fn_8001480C(obj, 0);
         }
-        p = (u8 *) arg0 + off;
-        M2C_FIELD(p, void **, 0x94) = obj;
+        p = (Sub8009 *) ((u8 *) arg0 + off);
+        *(void **) &p->obj = obj;
         M2C_FIELD(obj, const void **, 0x1B0) = lbl_803B86E8;
-        e = lbl_803B8778;
         for (j = 0; j < 6; j++) {
-            d = &M2C_FIELD(p, Obj8009 **, 0x94)->slots[lbl_803B8778[j].idx].e;
-            d->v[0] = e->e.v[0];
-            d->v[1] = e->e.v[1];
-            d->v[2] = e->e.v[2];
-            d->v[3] = e->e.v[3];
-            d->a.y = e->e.a.y;
-            d->a.x = e->e.a.x;
-            d->b.y = e->e.b.y;
-            d->b.x = e->e.b.x;
-            e++;
+            SetElem8009(&p->obj->slots[lbl_803B8778[j].idx].e, &lbl_803B8778[j]);
         }
+        p->unk98 = 2;
         off += 0x1C;
-        M2C_FIELD(p, s32 *, 0x98) = 2;
-        M2C_FIELD(p, s32 *, 0x9C) = 2;
-        M2C_FIELD(p, f32 *, 0xA0) = lbl_80571A50;
-        M2C_FIELD(p, f32 *, 0xA4) = lbl_80571A50;
-        M2C_FIELD(p, f32 *, 0xA8) = lbl_80571A50;
-        M2C_FIELD(p, f32 *, 0xAC) = lbl_80571A50;
+        p->unk9C = 2;
+        p->unkA0 = lbl_80571A50;
+        p->unkA4 = lbl_80571A50;
+        p->unkA8 = lbl_80571A50;
+        p->unkAC = lbl_80571A50;
     }
     M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
     return (M2C_UNK) arg0;
