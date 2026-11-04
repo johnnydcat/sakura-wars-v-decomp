@@ -1111,6 +1111,20 @@ void fn_802339FC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x20) = arg1;
 }
 
+void fn_80233A24(void *arg0, s32 arg1) {
+    extern void (*lbl_80453A94[])(s32, s32);
+    s32 temp = M2C_FIELD(arg0, s32 *, 0xB8);
+
+    if (temp != 0) {
+        lbl_80453A94[0](temp, arg1);
+    }
+    M2C_FIELD(arg0, s32 *, 0xBC) = arg1;
+    M2C_FIELD(arg0, s32 *, 0xC0) = arg1 / 96;
+    if (M2C_FIELD(arg0, s32 *, 0xC0) <= 0) {
+        M2C_FIELD(arg0, s32 *, 0xC0) = 1;
+    }
+}
+
 void fn_80233AA4(s32 arg0) {
     extern void (*lbl_80453A9C[])(s32);
 
