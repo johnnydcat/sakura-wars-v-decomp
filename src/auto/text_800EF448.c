@@ -2652,6 +2652,14 @@ void *fn_800F974C(void *arg0) {
     return arg0;
 }
 
+void fn_800F9798(s32 arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_801A47CC(s32);
+
+    fn_801B3A84(arg0, 0xC350);
+    fn_801A47CC(arg0);
+}
+
 void *fn_800F9AA8(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
