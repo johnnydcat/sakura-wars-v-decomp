@@ -167,23 +167,20 @@ s32 fn_801DD798(void *arg0) {
 
 void fn_801DE120(void *arg0, s32 *arg1, s32 *arg2, f32 x) {
     s32 fn_803A0C8C(s32, s32, f32);
-    extern f32 lbl_80573D78;
-    extern f32 lbl_80573D7C;
-    extern f32 lbl_80573D98;
     f32 t;
 
-    if (x > lbl_80573D7C) {
-        x = lbl_80573D7C;
+    if (x > 1.0f) {
+        x = 1.0f;
     }
-    if (x < lbl_80573D78) {
-        x = lbl_80573D78;
+    if (x < 0.0f) {
+        x = 0.0f;
     }
-    if (x < lbl_80573D98) {
-        t = x / lbl_80573D98;
+    if (x < 0.5f) {
+        t = x / 0.5f;
         *arg1 = fn_803A0C8C(0xFFE8984B, 0xFFF6D8C1, t);
         *arg2 = fn_803A0C8C(0xFFB23817, 0xFFD7551D, t);
     } else {
-        t = (x - lbl_80573D98) / lbl_80573D98;
+        t = (x - 0.5f) / 0.5f;
         *arg1 = fn_803A0C8C(0xFFBFA4E1, 0xFFCEB9E8, t);
         *arg2 = fn_803A0C8C(0xFF2F137F, 0xFF431B9D, t);
     }
