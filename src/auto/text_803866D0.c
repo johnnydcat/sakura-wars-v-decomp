@@ -37,17 +37,6 @@ inline bool VNode_isVisible(s32 node) {
 }
 #pragma cplusplus reset
 
-static inline s32 Flag_clear(s32 flags, s32 mask) {
-    return (flags & mask) == 0;
-}
-
-typedef struct NodeFlags {
-    u32 dead : 1;
-    u32 pad1 : 5;
-    u32 skip : 1;
-    u32 pad7 : 25;
-} NodeFlags;
-
 typedef struct StrIter {
     void *vtable;
     u8 **str;
@@ -783,6 +772,39 @@ void fn_8038D268(s32 arg0) {
     ((void (*)(void *)) fn_8038D0F4)(buf + M2C_FIELD(p, s16 *, 0x16) * 0x30);
     fn_8038D124(p, buf, buf + n * 0x30, idx);
 }
+
+#pragma use_lmw_stmw on
+void fn_8038D420(void *arg0, s32 arg1, s32 arg2) {
+    void fn_8038E668(u16 *, u16 *, s32);
+    void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
+    M2C_UNK fn_8038D124(void *, void *, void *, s32);
+    void fn_8039E2A8(s32, s32, s32);
+    extern u8 lbl_8056EA30[48];
+    s32 mtx[12];
+    u8 *end;
+    u8 *buf;
+    s32 idx;
+    s32 n;
+    void *p;
+
+    p = *(void **) arg0;
+    fn_80388C98();
+    n = M2C_FIELD(p, s16 *, 4) + M2C_FIELD(p, s16 *, 0x14);
+    buf = (u8 *) fn_80388CAC(n * 0x60);
+    idx = fn_80388CAC(M2C_FIELD(p, s16 *, 4) * 2);
+    fn_8038E668((u16 *) idx, M2C_FIELD(p, u16 **, 8), M2C_FIELD(p, s16 *, 4));
+    end = buf + n * 0x30;
+    ((void (*)(void *)) fn_8038D0F4)(buf + M2C_FIELD(p, s16 *, 0x16) * 0x30);
+    while (arg2 > 0) {
+        fn_8039E2A8((s32) mtx, (s32) lbl_8056EA30, arg1);
+        fn_8038E8B8((s32) buf, M2C_FIELD(p, s32 *, 0x10), M2C_FIELD(p, s32 *, 0xC), idx, M2C_FIELD(p, s16 *, 4), mtx);
+        fn_8038D124(p, buf, end, idx);
+        arg2--;
+        arg1 += 0x30;
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma pop
 
 #pragma use_lmw_stmw on
@@ -930,13 +952,11 @@ void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u16 *b = (u16 *)arg2;
     u16 x;
     u16 y;
-    u16 z;
 
     while (arg3-- > 0) {
         x = *a++;
         y = *b++;
-        z = x | y;
-        *dst++ = z;
+        *dst++ = x | y;
     }
 }
 #pragma pop
@@ -4538,14 +4558,16 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
 f32 fn_8039ECE0(void *arg0, s32 arg1) {
     extern f32 lbl_80575B98;
     u16 raw;
+    f32 fv;
     union {
         u32 i;
         f32 f;
     } out;
-    f32 fv;
     s32 v;
+    s32 type;
 
-    switch (M2C_FIELD(arg0, u8 *, 1)) {
+    type = M2C_FIELD(arg0, u8 *, 1);
+    switch (type) {
     case 2:
         raw = M2C_FIELD(arg0, u16 **, 0xC)[arg1];
         v = (u16) __lhbrx(&raw, 0);
@@ -4567,7 +4589,8 @@ f32 fn_8039ECE0(void *arg0, s32 arg1) {
         v = 0;
         break;
     }
-    return lbl_80575B98 * (f32) (v << (0xF - M2C_FIELD(arg0, s8 *, 2)));
+    v <<= 0xF - M2C_FIELD(arg0, s8 *, 2);
+    return lbl_80575B98 * (f32) v;
 }
 
 void fn_8039F0B8(void) {
@@ -7847,26 +7870,19 @@ static inline void fn_803ABC90_remove(VNode *node) {
 extern "C" void fn_803ABC90(s32 arg0) {
     void *owner;
     s32 next;
-    s32 node;
 
-    node = arg0;
-    owner = M2C_FIELD(node, void **, 0x30);
-    while (node != 0) {
+    owner = M2C_FIELD(arg0, void **, 0x30);
+    while (arg0 != 0) {
         M2C_FIELD(owner, s32 *, 0x1C)++;
-        if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
-            if (M2C_FIELD(node, s32 *, 0x20) != 0) {
-                fn_803ABC90(M2C_FIELD(node, s32 *, 0x20));
+        if ((M2C_FIELD(arg0, u32 *, 0x18) & 0x80000000) == 0) {
+            if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
+                fn_803ABC90(M2C_FIELD(arg0, s32 *, 0x20));
             }
-            node = M2C_FIELD(node, s32 *, 0x24);
+            arg0 = M2C_FIELD(arg0, s32 *, 0x24);
         } else {
-            next = M2C_FIELD(node, s32 *, 0x24);
-            if (fn_803ABD60((void *) node) != 0) {
-                if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
-                    ((VNode *) node)->onRemove();
-                }
-                delete (VNode *) node;
-            }
-            node = next;
+            next = M2C_FIELD(arg0, s32 *, 0x24);
+            fn_803ABC90_remove((VNode *) arg0);
+            arg0 = next;
         }
     }
 }
@@ -7955,7 +7971,9 @@ extern "C" M2C_UNK fn_803AC078(s32 arg0) {
         counter[7]++;
         flags = M2C_FIELD(node, s32 *, 0x18);
         if ((flags & 0x80000000) == 0) {
-            visible = Flag_clear(flags, 0x02000000);
+            s32 bit = flags & 0x02000000;
+
+            visible = bit == 0;
             if (visible) {
                 ((VNode *) node)->vfunc7();
             }
