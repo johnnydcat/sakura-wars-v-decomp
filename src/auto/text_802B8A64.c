@@ -1116,6 +1116,16 @@ void fn_80302CB4(u32 arg0, void *arg1) {
     }
 }
 
+void DBInit(void) {
+    extern void *__DBInterface;
+    extern s32 DBVerbose;
+    extern u8 __DBExceptionDestination[];
+
+    __DBInterface = (void *) 0x80000040;
+    *(u32 *) 0x80000048 = (u32) __DBExceptionDestination + 0x80000000;
+    DBVerbose = 1;
+}
+
 void __DBExceptionDestination(void) {
     M2C_UNK fn_80302D40(M2C_UNK);
     M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
@@ -2318,6 +2328,13 @@ s32 fn_803151C0(u32 *arg0) {
 
 s32 fn_803151D0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x1F) & 1;
+}
+
+M2C_UNK fn_80315350(s32 arg0, s32 arg1) {
+    M2C_UNK fn_803151E0(s32, s32, s32);
+    extern void *__GXData;
+
+    fn_803151E0(arg0, M2C_FIELD(__GXData, s32 (**)(void), 0x518)(), arg1);
 }
 
 void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5) {
