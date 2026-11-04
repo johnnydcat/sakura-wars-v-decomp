@@ -14701,7 +14701,7 @@ void fn_80130074(s32 arg0) {
 }
 
 void fn_8013007C(s32 arg0) {
-    M2C_UNK fn_8012EC8C(s32);
+    void *fn_8012EC8C();
     fn_8012EC8C(arg0 - 0x14);
 }
 
