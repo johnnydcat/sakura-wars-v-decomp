@@ -4295,14 +4295,14 @@ s32 fn_801A3CE0(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     s32 temp_r3;
     s32 var_r30;
+    u8 *var_r29;
     u32 var_r28;
     u8 *temp_r27;
-    u8 *var_r29;
     u8 temp_r3_2;
 
     temp_r3 = fn_801BDD0C();
     var_r29 = (u8 *) arg1 + temp_r3;
-    for (var_r28 = 0, var_r30 = 0; var_r28 < M2C_FIELD(arg0, u32 *, 0x4D0); var_r28++, var_r30 += 4, var_r29++) {
+    for (var_r28 = 0, var_r30 = 0; var_r28 < M2C_FIELD(arg0, u32 *, 0x4D0); var_r30 += 4, var_r28++, var_r29++) {
         temp_r3_2 = *var_r29;
         temp_r27 = *(u8 **) (M2C_FIELD(arg0, u8 **, 0x4CC) + var_r30);
         *temp_r27 = temp_r3_2;
@@ -4383,7 +4383,7 @@ s32 fn_801A672C(void *arg0) {
     s32 temp_r31;
     void *var_r3;
 
-    if (HasFlag8(arg0)) {
+    if (M2C_FIELD(arg0, u32 *, 0xB4) & 8) {
         return 1;
     }
     M2C_FIELD(arg0, s32 *, 0xB4) |= 8;
@@ -6260,12 +6260,16 @@ void fn_801C0370(void *arg0) {
 s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
+    s32 ib;
+    s32 ia;
     u32 b;
     u32 a;
 
     ret = 0;
-    b = ((u32 *) lbl_8056FF68)[M2C_FIELD(arg1, s32 *, 0x454) + 0xB0];
-    a = ((u32 *) lbl_8056FF68)[M2C_FIELD(arg0, s32 *, 0x454) + 0xB0];
+    ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
+    ia = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
+    b = ((u32 *) lbl_8056FF68)[ib];
+    a = ((u32 *) lbl_8056FF68)[ia];
     if ((a & 0xF) == (b & 0xF) && ((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
         ret = 1;
     }
@@ -6573,6 +6577,18 @@ void fn_801C220C(void *arg0) {
             fn_8001A7F8(lbl_8056FF7C, step);
         }
     }
+}
+
+s32 fn_801C29B0(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_8016CFC0(s32, s32, s32, s32 *);
+    s32 *temp_r6;
+
+    temp_r6 = M2C_FIELD(arg0, s32 **, 0x48);
+    if (fn_8016CFC0(*temp_r6, arg1, arg2, temp_r6) != 0) {
+        return 1;
+    }
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x40000000);
+    return 0;
 }
 
 void fn_801C2F74(void *arg0) {
@@ -7338,17 +7354,24 @@ void fn_801CDBF4(void *arg0, f32 *arg1) {
 }
 
 u32 fn_801CDC78(void *arg0) {
+    struct Self {
+        u8 pad[0x14];
+        u64 time;
+    };
     union Time {
         u64 v;
         u32 w[2];
     };
     u64 fn_803AD394(void *);
     u64 fn_801CD824(void *, void *);
+    struct Self *self;
     union Time old;
     union Time cur;
 
-    old.v = fn_803AD394(&M2C_FIELD(arg0, u64 *, 0x14));
-    cur.v = M2C_FIELD(arg0, u64 *, 0x14) = fn_801CD824(arg0, &M2C_FIELD(arg0, u64 *, 0x14));
+    self = (struct Self *) arg0;
+    old.v = fn_803AD394(&self->time);
+    cur.v = fn_801CD824(self, &self->time);
+    self->time = cur.v;
     return old.w[1];
 }
 
