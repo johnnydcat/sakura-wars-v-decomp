@@ -199,7 +199,8 @@ s32 __register_fragment(s32 exception_info, s32 toc) {
     FragmentInfo *info;
     s32 i;
 
-    for (i = 0, info = fragmentinfo_8044BBB0; i < 32; i++, info++) {
+    info = fragmentinfo_8044BBB0;
+    for (i = 0; i < 32; i++, info++) {
         if (info->active == 0) {
             info->exception_info = exception_info;
             info->toc = toc;
@@ -5678,6 +5679,23 @@ s32 fn_8026F8DC(s32 arg0) {
 
     fn_8027E748(arg0, 6);
     return 0;
+}
+
+s32 fn_8026F904(void *arg0) {
+    s32 fn_8027E748(s32, s32);
+    s32 fn_80280C78(void *, s32, s32, s32 *, s32);
+    s32 temp_r3;
+    s32 var_r0;
+
+    if (fn_8027E748((s32)arg0, 6) == 0) {
+        return 0;
+    }
+    temp_r3 = fn_80280C78(arg0, 3, 6, NULL, 0);
+    var_r0 = 0;
+    if (temp_r3 != 0) {
+        var_r0 = temp_r3;
+    }
+    return var_r0;
 }
 
 void fn_8026FA54(s32 arg0) {
