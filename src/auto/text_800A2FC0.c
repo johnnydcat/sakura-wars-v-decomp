@@ -3894,7 +3894,7 @@ void *fn_800BBE84(void *arg0, s32 arg1) {
 }
 
 void fn_800BC1CC(void *arg0, void *arg1) {
-    M2C_UNK fn_800BC238();
+    void fn_800BC238();
     void *temp_r0;
 
     fn_800BC238();
