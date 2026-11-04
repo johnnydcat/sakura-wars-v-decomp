@@ -172,6 +172,33 @@ extern "C" const PmfFn_8006063C lbl_803B7BB8[];
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
+static inline void SetRot_8002CC84(void *arg0, void *arg1) {
+    s32 fn_8002246C(s32, s32);
+    M2C_UNK fn_8039E528(f32 *, void *);
+    s32 fn_80369D44(void *);
+    M2C_UNK fn_80369B34(void *, M2C_UNK);
+    M2C_UNK fn_80369BD8(void *, M2C_UNK);
+    f32 sp8[4];
+    void *h;
+    s32 n;
+
+    n = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x4C);
+    if (n < 0) {
+        return;
+    }
+    h = (void *) fn_8002246C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x64), n);
+    fn_8039E528(sp8, arg1);
+    switch (fn_80369D44(h)) {
+    case 2:
+        fn_80369B34(h, (M2C_UNK) sp8);
+        break;
+    case 4:
+    case 6:
+        fn_80369BD8(h, (M2C_UNK) sp8);
+        break;
+    }
+}
+
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
 
 static inline void SetColor_8002F978(void *p, f32 x, f32 y, f32 z, f32 w) {
