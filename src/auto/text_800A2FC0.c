@@ -3362,6 +3362,19 @@ s32 fn_800C78C0(void *arg0, s32 arg1) {
     return 1;
 }
 
+void *fn_800C7C00(void *arg0, u32 arg1) {
+    void *head;
+    void *p;
+
+    head = M2C_FIELD(arg0, void **, 0x6C);
+    for (p = head; p != NULL; p = M2C_FIELD(p, void **, 0xC)) {
+        if (M2C_FIELD(p, u32 *, 0) == arg1) {
+            return p;
+        }
+    }
+    return head;
+}
+
 #pragma use_lmw_stmw on
 void fn_800C82A8(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
     M2C_UNK fn_8001B7E4(s32, s32, s32, s8);
