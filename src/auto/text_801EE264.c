@@ -31,6 +31,10 @@ struct VSlot {
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK lbl_80408AB8[14];
+struct ChildOwner {
+    u8 pad[0x40];
+    VChild *children[3];
+};
 extern "C" M2C_UNK lbl_80408A00[14];
 extern "C" M2C_UNK fn_8001169C(s32);
 extern "C" M2C_UNK fn_80010E90(s32, s32);
