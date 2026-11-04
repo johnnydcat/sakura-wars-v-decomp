@@ -39,6 +39,14 @@ struct SoundIface {
     virtual void slot0();
     virtual s32 play(s32 id);
 };
+struct VObjB4FC {
+    u8 pad0[0x10];
+    void *vt10;
+    u8 pad14[0x20];
+    void *vt34;
+    u8 pad38[0x40];
+    s32 unk78;
+};
 struct DelObj8014 {
     u8 pad[0x10];
     virtual ~DelObj8014();
@@ -87,6 +95,7 @@ s32 fn_8014B3B8(void *arg0) {
 
 #pragma auto_inline off
 s32 fn_8014B4FC(void *arg0, s32 arg1) {
+    typedef struct { u8 pad0[0x10]; void *vt10; u8 pad14[0x20]; void *vt34; u8 pad38[0x40]; s32 unk78; } Self;
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -98,23 +107,24 @@ s32 fn_8014B4FC(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     extern s32 lbl_80401BF0[];
     extern const char lbl_803BFD28[];
+    Self *self = arg0;
 
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x10) = lbl_80401BF0;
-        ((void **) arg0)[13] = lbl_80401BF0 + 0xE;
-        fn_8014C048(arg0);
-        fn_8014C0FC(arg0);
-        fn_8014C1B0(arg0);
-        fn_8014C264(arg0);
+    if (self != NULL) {
+        self->vt10 = lbl_80401BF0;
+        self->vt34 = lbl_80401BF0 + 0xE;
+        fn_8014C048(self);
+        fn_8014C0FC(self);
+        fn_8014C1B0(self);
+        fn_8014C264(self);
         fn_8000ECA8(lbl_803BFD28 + 0x20);
-        fn_800B6A00((u8 *) arg0 + 0x78, -1);
-        fn_8019A2F0((u8 *) arg0 + 0x34, 0);
-        fn_80017824(arg0, 0);
+        fn_800B6A00(&self->unk78, -1);
+        fn_8019A2F0(&self->vt34, 0);
+        fn_80017824(self, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            fn_80017884(self);
         }
     }
-    return (s32) arg0;
+    return (s32) self;
 }
 #pragma auto_inline reset
 
