@@ -1630,6 +1630,22 @@ void fn_8039CEBC(void) {
     fn_8039B2D0(1);
 }
 
+void fn_8039D024(f32 *arg0) {
+    M2C_UNK fn_802158B4();
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+    extern f32 lbl_80575AC0;
+    extern s32 lbl_8056E020[];
+    s32 r;
+    s32 g;
+    s32 b;
+
+    r = fn_802158B4(lbl_80575AC0 * arg0[0]);
+    g = fn_802158B4(lbl_80575AC0 * arg0[1]);
+    b = fn_802158B4(lbl_80575AC0 * arg0[2]);
+    M2C_FIELD(lbl_8056E020, u32 *, 0xA4) = (r & 0xFF) | ((g & 0xFF) << 8) | ((b & 0xFF) << 16);
+    fn_8039B2D0(1);
+}
+
 void fn_8039D2CC(s32 arg0, f32 farg0, f32 farg1) {
     extern u8 lbl_8056E4A0[720];
     M2C_UNK fn_8039B2D0(M2C_UNK);
@@ -2716,6 +2732,15 @@ void fn_803A2FD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_803A2C1C();
 
     fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A5C, fn_803A2C1C);
+}
+
+s32 fn_803A2FEC(u32 arg0) {
+    s32 var_r3 = 0;
+
+    if (arg0 <= 1) {
+        var_r3 = 1;
+    }
+    return var_r3;
 }
 
 s32 fn_803A3000(s32 arg0, s32 arg1) {
