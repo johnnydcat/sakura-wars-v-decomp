@@ -173,19 +173,26 @@ void fn_802977D0(u8 *arg0, u8 *arg1, u32 arg2) {
     void *fn_80294920(void *);
     M2C_UNK fn_802B1930(void *, void **, void *);
     void *sp8;
+    u8 *p;
     u32 i;
+    u32 n;
     void *obj;
 
     if (arg0[0x24] == 0) {
-        M2C_FIELD(arg0, u32 *, 0x28) = arg2 / 72;
-        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x28); i++) {
-            obj = arg1;
-            if (obj != NULL) {
-                obj = fn_80294920(obj);
+        p = arg1;
+        i = 0;
+        n = arg2 / 72;
+        M2C_FIELD(arg0, u32 *, 0x28) = n;
+        if (n != 0) {
+            for (; i < M2C_FIELD(arg0, u32 *, 0x28); i++) {
+                obj = p;
+                if (obj != NULL) {
+                    obj = fn_80294920(obj);
+                }
+                sp8 = arg0 + 0x10;
+                fn_802B1930(arg0 + 0xC, &sp8, (u8 *) obj + 0x40);
+                p += 0x48;
             }
-            sp8 = arg0 + 0x10;
-            fn_802B1930(arg0 + 0xC, &sp8, (u8 *) obj + 0x40);
-            arg1 += 0x48;
         }
         arg0[0x24] = 1;
     }
