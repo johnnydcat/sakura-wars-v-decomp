@@ -2106,6 +2106,7 @@ void fn_800F56C4(void) {
     fn_801A5778();
 }
 
+#pragma dont_inline on
 void fn_800F56C8(void *arg0) {
     M2C_UNK fn_801B7410(void *);
     M2C_UNK fn_8039E270(void *, void *);
