@@ -4303,9 +4303,9 @@ s32 fn_801A3CE0(void *arg0, s32 arg1) {
     temp_r3 = fn_801BDD0C();
     var_r29 = (u8 *) arg1 + temp_r3;
     for (var_r28 = 0, var_r30 = 0; var_r28 < M2C_FIELD(arg0, u32 *, 0x4D0); var_r30 += 4, var_r28++, var_r29++) {
-        temp_r3_2 = *var_r29;
         temp_r27 = *(u8 **) (M2C_FIELD(arg0, u8 **, 0x4CC) + var_r30);
-        *temp_r27 = temp_r3_2;
+        *temp_r27 = *var_r29;
+        temp_r3_2 = *temp_r27;
         if ((temp_r3_2 & 2) || (temp_r3_2 & 1)) {
             fn_801A3434(temp_r27);
             if (M2C_FIELD(arg0, s32 *, 0xB4) & 1) {
@@ -4393,6 +4393,12 @@ void fn_801A5B18(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) 
 }
 
 s32 fn_801A672C(void *arg0) {
+    typedef struct {
+        u8 pad[0xB4];
+        u32 hi : 28;
+        u32 active : 1;
+        u32 lo : 3;
+    } FlagObj;
     s32 fn_800116AC();
     void *fn_8001787C(s32);
     void *fn_801CC8E8(void *, void *, const char *, s32);
@@ -4405,7 +4411,7 @@ s32 fn_801A672C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xB4) & 8) {
         return 1;
     }
-    M2C_FIELD(arg0, s32 *, 0xB4) = M2C_FIELD(arg0, s32 *, 0xB4) | 8;
+    ((FlagObj *) arg0)->active = 1;
     temp_r31 = fn_801CD344(M2C_FIELD(arg0, s32 *, 0x21C), 8);
     var_r3 = fn_8001787C(0x58);
     if (var_r3 != NULL) {
