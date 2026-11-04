@@ -259,6 +259,36 @@ void fn_802A1E30(void *arg0) {
     fn_80351AB0(fn_802A7B20() + 0x354);
 }
 
+void fn_802A1EA0(void *arg0, s32 arg1, void *arg2) {
+    s32 fn_802A7B20();
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    void *child;
+    void *p;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    if (arg1 == 0 || arg1 == 2) {
+        fn_8029B410(arg0);
+    }
+    child = M2C_FIELD(arg2, void **, 0xC4);
+    if (child != NULL) {
+        M2C_FIELD(M2C_FIELD(child, u8 **, 0), void (**)(void *, void *), 0x58)(child, arg0);
+    }
+    if (M2C_FIELD(arg2, void **, 0xC8) == arg0) {
+        M2C_FIELD(arg2, void **, 0xC8) = M2C_FIELD(arg0, void **, 0xD4);
+        fn_80351AB0(fn_802A7B20() + 0x354);
+    } else {
+        for (p = M2C_FIELD(arg2, void **, 0xC8); M2C_FIELD(p, void **, 0xD4) != NULL; p = M2C_FIELD(p, void **, 0xD4)) {
+            if (M2C_FIELD(p, void **, 0xD4) == arg0) {
+                M2C_FIELD(p, void **, 0xD4) = M2C_FIELD(arg0, void **, 0xD4);
+                fn_80351AB0(fn_802A7B20() + 0x354);
+                return;
+            }
+        }
+        fn_80351AB0(fn_802A7B20() + 0x354);
+    }
+}
+
 s16 *fn_802A2100(struct { u8 pad[0xA4]; s16 unkA4[16]; } *arg0, s32 arg1) {
     if (arg1 < 0x10) {
         return &arg0->unkA4[arg1];
@@ -333,7 +363,7 @@ void fn_802A2640(void *arg0) {
 }
 
 void fn_802A2650(void *arg0) {
-    M2C_UNK fn_802A2F00(s32);
+    s32 fn_802A2F00();
     fn_802A2F00(M2C_FIELD(arg0, s32 *, 4));
 }
 
@@ -432,6 +462,36 @@ void fn_802A2C20(RsarHeader *arg0, const RsarHeader *arg1) {
 
 void fn_802A2CD0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = (s32) (arg1 + 8);
+}
+
+s32 fn_802A3100(const FileView *arg0, s32 arg1, void *arg2) {
+    typedef struct {
+        u8 kind;
+        s32 id;
+    } Key;
+    M2C_UNK fn_802A2CE0();
+    s32 fn_802A3A70(const FileView *, s32, void *);
+    Key key;
+    void *entry;
+
+    if (fn_802A2CE0(arg0) != 3) {
+        entry = NULL;
+    } else if (fn_802A3A70(arg0, arg1, &key) == 0) {
+        entry = NULL;
+    } else {
+        entry = fn_802AFB70(key.kind, key.id, arg0->header);
+    }
+    if (entry == NULL) {
+        return 0;
+    }
+    M2C_FIELD(arg2, s32 *, 0) = M2C_FIELD(entry, s32 *, 0);
+    M2C_FIELD(arg2, s32 *, 4) = M2C_FIELD(entry, u8 *, 8);
+    if (M2C_FIELD(arg0, u16 *, 6) >= 0x103) {
+        M2C_FIELD(arg2, u8 *, 8) = M2C_FIELD(entry, u8 *, 9) != 0;
+    } else {
+        M2C_FIELD(arg2, u8 *, 8) = 0;
+    }
+    return 1;
 }
 
 s32 fn_802A31E0(const FileView *arg0, u32 arg1, s32 *arg2) {
