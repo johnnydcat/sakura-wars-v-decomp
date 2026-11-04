@@ -125,6 +125,11 @@ extern "C" void fn_8032C9B0(Base8032B814 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern "C" void *memcpy(void *, const void *, u32);
+
+template <typename T> inline T Min(T a, T b) {
+    return a > b ? b : a;
+}
+
 extern "C" u16 fn_8032CA20(void *arg0, const u16 *str, u16 dstIdx, u16 strLen) {
     u16 bytes;
     u16 bufLen;
@@ -140,7 +145,10 @@ extern "C" u16 fn_8032CA20(void *arg0, const u16 *str, u16 dstIdx, u16 strLen) {
         return 0;
     }
     remain = bufLen - dstIdx;
-    cpLen = strLen > remain ? remain : strLen;
+    cpLen = strLen;
+    if (cpLen > remain) {
+        cpLen = remain;
+    }
     memcpy(M2C_FIELD(arg0, u16 **, 0xD4) + dstIdx, str, cpLen * 2);
     M2C_FIELD(arg0, u16 *, 0xFA) = dstIdx + cpLen;
     M2C_FIELD(arg0, u16 **, 0xD4)[M2C_FIELD(arg0, u16 *, 0xFA)] = 0;
