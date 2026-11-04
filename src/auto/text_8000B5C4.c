@@ -16356,6 +16356,7 @@ extern "C" void *fn_8006A7D8(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma cplusplus reset
 
 void fn_8006A878(void *arg0) {
     M2C_UNK fn_80095BD4(s32, const void *, s32);
