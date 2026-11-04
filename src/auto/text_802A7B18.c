@@ -10,8 +10,10 @@ static inline s32 *GetBankSlot(void *obj, s32 index) {
     if (index >= 0x10) {
         return NULL;
     }
-    obj = (char *) obj + index * 0x34;
-    return &M2C_FIELD(obj, s32 *, 0x818);
+    {
+        char *bank = (char *) obj + index * 0x34;
+        return (s32 *) (bank + 0x818);
+    }
 }
 
 static inline s32 *GetChannelSlot(void *obj, char *entry, s32 ch) {
@@ -461,11 +463,11 @@ extern "C" M2C_UNK fn_802A9170(s32 arg0) {
 extern "C" s32 fn_802ABEE0(void);
 extern "C" M2C_UNK fn_802AC070(s32, s32, s32);
 extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 p;
     u8 *q;
     s32 c;
     s32 b;
     s32 a;
-    s32 p;
 
     fn_803519D0(fn_802A7B20() + 0x354);
     M2C_FIELD(arg0, s32 *, 0x808) = arg1;
@@ -475,10 +477,7 @@ extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, u8 *, 0x105) = 0;
     M2C_FIELD(arg0, u8 *, 0x106) = 0;
     M2C_FIELD(arg0, u8 *, 0x101) = 1;
-    p = arg0;
-    if (arg0 != 0) {
-        p = arg0 + 0xB4;
-    }
+    p = arg0 != 0 ? arg0 + 0xB4 : arg0;
     fn_802A7F50(fn_802A7B20(), p);
     q = (u8 *)arg0 + 0x154;
     a = M2C_FIELD(arg0, s32 *, 0x808);
@@ -562,7 +561,7 @@ void fn_802AAD60(void *arg0, s32 arg1) {
             obj = M2C_FIELD(entry, void **, 4);
             if (obj != NULL) {
                 for (i = 0; i < M2C_FIELD(entry, s32 *, 0xC); i++) {
-                    fn_802ADC90(obj, i, *GetChannelSlot(arg0, entry, i), M2C_FIELD(arg0, s32 *, 0xF0) + arg1 * M2C_FIELD(arg0, s32 *, 0xE8));
+                    fn_802ADC90(obj, i, *GetChannelSlot(arg0, entry, i), GetVoiceBuffer(arg0, arg1));
                 }
             }
         }
