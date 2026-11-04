@@ -3665,7 +3665,7 @@ extern "C" void *fn_803182F0(VGroup *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0) = lbl_80422A68;
-        while ((p = fn_803312E0(&arg0->list, NULL)) != NULL) {
+        for (p = fn_803312E0(&arg0->list, NULL); p != NULL; p = fn_803312E0(&arg0->list, NULL)) {
             fn_80331270(&arg0->list, p);
             if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
                 fn_803427E0(M2C_FIELD(arg0, s32 *, 0x14), (s32)p);
