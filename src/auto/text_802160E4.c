@@ -4438,10 +4438,9 @@ void fn_80244D04(void *arg0) {
 M2C_UNK fn_80244D08(void) {
     extern HookState lbl_80460E38;
     HookState *state = &lbl_80460E38;
-    HookCallback *cb = &state->callbacks[0];
 
-    if (cb->fn != NULL) {
-        cb->fn(cb->arg);
+    if (state->callbacks[0].fn != NULL) {
+        HookCallback_Invoke(&state->callbacks[0]);
         if (state->depth == 0) {
             state->state = 1;
         }
@@ -6433,6 +6432,22 @@ void fn_8026F5DC(s32 arg0) {
 void fn_8026F5E8(s32 arg0) {
     M2C_UNK fn_80272BE8();
     fn_80272BE8(arg0, 0xFF000C03);
+}
+
+void fn_8026F6D0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80272BE8();
+    M2C_UNK fn_80272D98();
+    s32 fn_8027E748(s32, s32);
+    void *temp_r5;
+
+    if (fn_80272D98() != 0) {
+        fn_80272BE8(0, 0xFF0001A3);
+        return;
+    }
+    if (fn_8027E748(arg0, 6) != 0) {
+        temp_r5 = M2C_FIELD(arg0, void **, 0x21BC);
+        M2C_FIELD(temp_r5, void (**)(s32, s32, void *), 0xC)(arg0, arg1, temp_r5);
+    }
 }
 
 void fn_8026F750(s32 arg0, s32 arg1, s32 arg2) {
