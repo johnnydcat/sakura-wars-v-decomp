@@ -1,6 +1,24 @@
 /* Functions from 0x80076DB4 to 0x80078960, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VChild {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void destroy();
+};
+#pragma cplusplus off
+
 s32 fn_80077060(void *arg0) {
     extern s32 lbl_8056FDF0;
     f32 fn_800772D4();
