@@ -816,7 +816,7 @@ s32 fn_80396FF4(void *arg0, u32 arg1, f32 farg0) {
 }
 
 void fn_8039740C(void *arg0, s32 arg1) {
-    M2C_UNK fn_80396C7C(void *);
+    void fn_80396C7C(void *);
     s32 fn_803A0DFC(s32);
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x90) = fn_803A0DFC(arg1);
