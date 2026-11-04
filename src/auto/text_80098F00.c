@@ -448,6 +448,23 @@ void fn_8009AA64(void *arg0) {
     }
 }
 
+M2C_UNK fn_8009AAB0(void *arg0) {
+    s32 fn_800A6B60();
+    void *fn_800A3CB4(s32, s32);
+    s32 fn_800A6164(void *);
+    s32 mgr;
+    void *obj;
+
+    M2C_FIELD(arg0, s32 *, 0x1E8) = 0;
+    mgr = fn_800A6B60();
+    if (mgr != 0) {
+        obj = fn_800A3CB4(mgr, M2C_FIELD(arg0, s32 *, 0x1E4));
+        if (obj != NULL) {
+            M2C_FIELD(arg0, s32 *, 0x1E8) = fn_800A6164(obj);
+        }
+    }
+}
+
 void fn_8009AB04(void) {
 
 }
