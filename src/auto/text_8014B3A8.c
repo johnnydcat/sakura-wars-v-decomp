@@ -1,6 +1,8 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma function_align 4
+
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
@@ -560,21 +562,23 @@ s32 fn_801532E4(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80153488(void *arg0, s32 arg1) {
     switch (arg1) {
+    default:
+        return;
     case 0:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
-        break;
+        return;
     case 1:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
-        break;
+        return;
     case 2:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
-        break;
+        return;
     case 3:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
-        break;
+        return;
     case 4:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
-        break;
+        return;
     }
 }
 #pragma cplusplus off
