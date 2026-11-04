@@ -860,6 +860,8 @@ void fn_8038F9FC(void *arg0, s32 arg1, s32 arg2) {
     p[2] = arg2;
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_8038FA48(s32 arg0, s32 arg1) {
     void fn_8038D268(s32);
     extern s32 lbl_80570AF4;
