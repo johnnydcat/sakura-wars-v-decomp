@@ -3255,15 +3255,16 @@ void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
     f32 x;
     f32 y;
     f32 z;
+    f32 t;
 
     x = M2C_FIELD(arg1, f32 *, 0);
     y = M2C_FIELD(arg1, f32 *, 4);
     z = M2C_FIELD(arg1, f32 *, 8);
     fn_8039E040(&s, &c, arg2 >> 1);
-    s = s / fn_8039DF20(x * x + y * y + z * z);
-    M2C_FIELD(arg0, f32 *, 0) = x * s;
-    M2C_FIELD(arg0, f32 *, 4) = y * s;
-    M2C_FIELD(arg0, f32 *, 8) = z * s;
+    t = s / fn_8039DF20(x * x + y * y + z * z);
+    M2C_FIELD(arg0, f32 *, 0) = x * t;
+    M2C_FIELD(arg0, f32 *, 4) = y * t;
+    M2C_FIELD(arg0, f32 *, 8) = z * t;
     M2C_FIELD(arg0, f32 *, 0xC) = c;
 }
 
