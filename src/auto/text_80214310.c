@@ -121,14 +121,14 @@ s32 fn_80214964(void) {
 s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_8021516C(u32, s32, u32);
+    s32 fn_8021516C(u32, s32 *, s32);
     extern u8 lbl_80570050;
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
     s32 level;
 
     level = OSDisableInterrupts();
-    fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, arg0, (arg1 + 3) & ~3);
+    fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *) arg0, (arg1 + 3) & ~3);
     lbl_80570058 = 0;
     lbl_80570050 = 0;
     OSRestoreInterrupts(level);
@@ -190,6 +190,31 @@ void fn_80214E88(void) {
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
     *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
+}
+
+s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
+    s32 data;
+    s32 cmd;
+    s32 err;
+    s32 n;
+    s32 *p;
+
+    cmd = arg0;
+    p = arg1;
+    n = arg2;
+    *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
+    err = fn_80214BA0(&cmd, 4, 1) == 0;
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
+    for (; n > 0; n -= 4) {
+        data = *p;
+        p++;
+        err |= fn_80214BA0(&data, 4, 1) == 0;
+        while (*(volatile u32 *)0xCD006834 & 1) {
+        }
+    }
+    *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
+    return err == 0;
 }
 
 s32 strlen(u8 *arg0) {
