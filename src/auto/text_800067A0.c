@@ -235,9 +235,31 @@ void fn_800086F8(void) {
     } while (var_r31 <= 6);
 }
 
+s32 fn_80009128(const IdPair *arg0, s32 arg1) {
+    s32 i;
+
+    for (i = 0; arg0[i].unk0 != -1; i++) {
+        if (arg1 == arg0[i].unk0) {
+            return arg0[i].unk4;
+        }
+    }
+    return arg0[0].unk4;
+}
+
+s32 fn_80009168(const IdPair *arg0, s32 arg1) {
+    s32 i;
+
+    for (i = 0; arg0[i].unk0 != -1; i++) {
+        if (arg1 == arg0[i].unk4) {
+            return arg0[i].unk0;
+        }
+    }
+    return arg0[0].unk0;
+}
+
 void fn_80009B38(void) {
-    M2C_UNK fn_80009C68(void);
-    M2C_UNK fn_80009CB8(void);
+    M2C_UNK fn_80009C68();
+    M2C_UNK fn_80009CB8();
 
     fn_80009C68();
     fn_80009CB8();
