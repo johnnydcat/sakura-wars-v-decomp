@@ -62,6 +62,36 @@ void *fn_8009807C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus reset
+
+s32 fn_80098334(void *arg0, void *arg1) {
+    void fn_8000ED4C(const char *, ...);
+    M2C_UNK fn_800B8B6C(void *, f32);
+    extern const char lbl_803B88D8[];
+    void *p = M2C_FIELD(arg0, void **, 0x1C);
+
+    if (p == NULL) {
+        fn_8000ED4C(lbl_803B88D8 + 0x2A);
+        return 0;
+    }
+    fn_800B8B6C(p, M2C_FIELD(arg1, f32 *, 8));
+    return 1;
+}
+
+s32 fn_80098384(void *arg0, void *arg1) {
+    void fn_8000ED4C(const char *, ...);
+    extern const char lbl_803B88D8[];
+    void *p = M2C_FIELD(arg0, void **, 0x1C);
+
+    if (p == NULL) {
+        fn_8000ED4C(lbl_803B88D8 + 0x2A);
+        return 0;
+    }
+    M2C_FIELD(p, f32 *, 0x11C) = M2C_FIELD(arg1, f32 *, 8);
+    return 1;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
