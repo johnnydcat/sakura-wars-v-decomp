@@ -2934,8 +2934,8 @@ f32 fn_80377728(const void *arg0, const void *arg1) {
 f32 fn_8037775C(const void *arg0, const void *arg1) {
     f32 dx, dy, dz;
 
-    dy = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
     dx = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
+    dy = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
     dz = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
     return dx * dx + dy * dy + dz * dz;
 }
