@@ -3,7 +3,7 @@
 #include "common.h"
 
 typedef struct {
-    s32 x, y, z;
+    f32 x, y, z;
 } Vec3i;
 
 typedef struct {
@@ -21,6 +21,8 @@ static Vec3i lbl_803E9338 = { 1, 1, 1 };
 static Vec3i lbl_803E9344 = { 1, 1, 1 };
 static Vec3i lbl_803E9350 = { 1, 1, 1 };
 
+#pragma push
+#pragma scheduling 750
 void fn_80083BC4(void) {
     extern const Vec3i lbl_803C9750;
     lbl_803E9250.entries[0].v = lbl_803E9338;
@@ -28,3 +30,4 @@ void fn_80083BC4(void) {
     lbl_803E9250.entries[2].v = lbl_803E9350;
     lbl_803E9250.entries[3].v = lbl_803C9750;
 }
+#pragma pop
