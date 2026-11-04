@@ -25,15 +25,13 @@ static Vec3 lbl_8040A7B8 = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_80209288(void) {
-    Entry80209288 *entries = lbl_8040A5E8;
-
-    entries[0].pos = lbl_8040A770;
-    entries[1].pos = lbl_8040A77C;
-    entries[2].pos = lbl_8040A788;
-    entries[3].pos = lbl_8040A794;
-    entries[4].pos = lbl_8040A7A0;
-    entries[5].pos = lbl_8040A7AC;
-    entries[6].pos = lbl_8040A7B8;
-    entries[7].pos = lbl_803C9750;
+    lbl_8040A5E8[0].pos = lbl_8040A770;
+    lbl_8040A5E8[1].pos = lbl_8040A77C;
+    lbl_8040A5E8[2].pos = lbl_8040A788;
+    lbl_8040A5E8[3].pos = lbl_8040A794;
+    lbl_8040A5E8[4].pos = lbl_8040A7A0;
+    lbl_8040A5E8[5].pos = lbl_8040A7AC;
+    lbl_8040A5E8[6].pos = lbl_8040A7B8;
+    lbl_8040A5E8[7].pos = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
