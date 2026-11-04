@@ -907,26 +907,15 @@ s32 fn_8038DB3C(void *arg0, f32 arg1) {
     } *s = arg0;
     s32 var_r6;
     s32 i;
-    s32 n;
 
     arg1 *= lbl_80575950 / fn_8039CD60();
-    var_r6 = 0;
-    if (arg1 >= s->t[0]) {
-        goto found;
+    for (var_r6 = 0; var_r6 < 3; var_r6++) {
+        if (arg1 >= s->t[var_r6]) {
+            break;
+        }
     }
-    var_r6 = 1;
-    if (arg1 >= s->t[1]) {
-        goto found;
-    }
-    var_r6 = 2;
-    if (arg1 >= s->t[2]) {
-        goto found;
-    }
-    var_r6 = 3;
-found:
-    n = s->n;
-    for (i = 0; i < n; i++) {
-        if (M2C_FIELD(s->e[i], s16 *, 0x1E) > var_r6) {
+    for (i = 0; i < s->n; i++) {
+        if (var_r6 < M2C_FIELD(s->e[i], s16 *, 0x1E)) {
             if (i > 0) {
                 i--;
             }
@@ -3589,8 +3578,8 @@ void fn_8039B0F0(void *arg0, s64 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, u16 *, 0xC) & 0x100) {
         a = M2C_FIELD(arg0, u32 *, 4);
         b = M2C_FIELD(arg0, u32 *, 8);
-        p = (u8 *) (((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000)))
-                    + (((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) arg0));
+        p = (u8 *) (((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) arg0
+                    + ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))));
         if (p != NULL && fn_8039B1D0((s32 *) p) == 0x504F4630) {
             q = (s32 *) fn_8039B1D8(p);
             fn_8039AEA4(arg0, (u8 *) (q + 1), *q - 4, arg1 - (u32) arg0, arg2);
@@ -3687,22 +3676,15 @@ void fn_8039B314(void) {
 }
 
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
-    extern s32 lbl_8056E020[];
-    u8 *base;
-    u8 *p;
     u32 mode;
     s32 v;
 
     *arg0 = 0;
     *arg1 = 1;
-    base = (u8 *)lbl_8056E020;
     *arg2 = 2;
-    p = base;
-    if (M2C_FIELD(p, s32 *, 0x5C) != 0) {
-        p = base + 0x480;
-        if (M2C_FIELD(p, u32 *, 0xC) & 1) {
-            p = base + 0x538;
-            mode = M2C_FIELD(p, u32 *, 0x38);
+    if (lbl_8056E020[0x17] != 0) {
+        if (M2C_FIELD(lbl_8056E4A0, u32 *, 0xC) & 1) {
+            mode = M2C_FIELD(lbl_8056E4A0 + 0xB8, u32 *, 0x38);
             if (mode == 2) {
                 *arg1 = 2;
                 *arg0 = 2;
@@ -3724,10 +3706,8 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
         *arg1 = v;
         return;
     }
-    p = base + 0x480;
-    if (M2C_FIELD(p, u32 *, 0xC) & 1) {
-        p = base + 0x538;
-        mode = M2C_FIELD(p, u32 *, 0x38);
+    if (M2C_FIELD(lbl_8056E4A0, u32 *, 0xC) & 1) {
+        mode = M2C_FIELD(lbl_8056E4A0 + 0xB8, u32 *, 0x38);
         if (mode == 2) {
             *arg1 = 2;
             *arg0 = 2;
