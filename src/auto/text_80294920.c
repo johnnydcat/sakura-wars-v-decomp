@@ -145,6 +145,7 @@ s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level = OSDisableInterrupts();
     u32 value;
+    s32 inRange;
     s32 result;
 
     if (M2C_FIELD(arg0, s32 *, 0) == 0) {
@@ -153,8 +154,11 @@ s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
     }
     value = M2C_FIELD(arg0, u32 *, 0x10);
     result = 0;
-    if (value != 0 && InRangeU32(arg1, value, arg2)) {
-        result = 1;
+    if (value != 0) {
+        inRange = (arg1 <= value && value <= arg2) ? 1 : 0;
+        if (inRange != 0) {
+            result = 1;
+        }
     }
     OSRestoreInterrupts(level);
     return result;
