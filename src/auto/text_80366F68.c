@@ -1834,6 +1834,10 @@ void fn_8037C47C(void *arg0, void *arg1) {
     }
 }
 
+void fn_8037C520(void *arg0, u8 *dst, char *src) {
+    fn_8037C4C8(dst, src);
+}
+
 void fn_8037CE98(void) {
     extern u8 lbl_80510680[16];
     M2C_UNK fn_80351990(s32);
