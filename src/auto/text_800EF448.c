@@ -9326,6 +9326,16 @@ M2C_FIELD(obj,s32 *,0xE8) |= 2;
 }
 
 #pragma cplusplus on
+extern "C" void fn_80128808(void *arg0) {
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x19);
+    if (M2C_FIELD(arg0, void **, 0x4C) != NULL) {
+        fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
+    }
+    fn_8018DBE0(arg0);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_80128860(void *arg0) {
     fn_803ABC68(arg0);
     if (M2C_FIELD(arg0, s32 *, 0xA4) >= 0 && --M2C_FIELD(arg0, s32 *, 0xA4) < 0 &&
