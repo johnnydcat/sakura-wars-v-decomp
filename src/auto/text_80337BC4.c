@@ -87,6 +87,16 @@ void fn_80337E90(s32 arg0) {
     lbl_804E7498[0] = arg0;
 }
 
+void fn_80338920(void *arg0, s32 arg1) {
+    extern s8 lbl_804E7438[96];
+    extern s32 lbl_804E749C[8];
+    void *p;
+
+    p = (u8 *) lbl_804E749C[0] + lbl_804E7438[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
+    M2C_FIELD(p, s32 *, 0x14) = arg1;
+    M2C_FIELD(p, u32 *, 4) |= 0x40000000;
+}
+
 s32 fn_80339460(s32 arg0) {
     extern s8 lbl_804E7428[16];
     extern s8 lbl_804E7438[96];
