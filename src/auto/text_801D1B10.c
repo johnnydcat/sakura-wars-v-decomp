@@ -26,4 +26,17 @@ static Vec3u32 s_vec3 = {1};
 static Vec3u32 s_vec4 = {1};
 static Vec3u32 s_vec5 = {1};
 static Vec3u32 s_vec6 = {1};
-extern const Vec3u32 lbl_803C9750;
+extern Vec3u32 lbl_803C9750;
+
+#pragma use_lmw_stmw on
+void fn_801D1B10(void) {
+    lbl_80407390.entries[0].v = s_vec0;
+    lbl_80407390.entries[1].v = s_vec1;
+    lbl_80407390.entries[2].v = s_vec2;
+    lbl_80407390.entries[3].v = s_vec3;
+    lbl_80407390.entries[4].v = s_vec4;
+    lbl_80407390.entries[5].v = s_vec5;
+    lbl_80407390.entries[6].v = s_vec6;
+    lbl_80407390.entries[7].v = lbl_803C9750;
+}
+#pragma use_lmw_stmw reset
