@@ -1350,7 +1350,7 @@ s32 fn_800A9B78(void **arg0, s32 arg1) {
 }
 
 void *fn_800AA090(void *arg0, s32 arg1) {
-    M2C_UNK fn_800AA45C(void *);
+    void fn_800AA45C(void *);
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803EC0D0[];
     extern u8 lbl_803DF4E0[];
@@ -1369,7 +1369,7 @@ void *fn_800AA090(void *arg0, s32 arg1) {
     return arg0;
 }
 
-M2C_UNK fn_800AA45C(void *arg0) {
+void fn_800AA45C(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp_r0;
     struct { u32 hi : 1; u32 mid : 2; u32 rest : 29; } flags;
@@ -7931,11 +7931,11 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     if (++pos < arg1) {
         value |= arg0[2];
     }
-    pos++;
     value <<= 8;
-    if (pos < arg1) {
+    if (++pos < arg1) {
         value |= arg0[3];
     }
+    pos++;
     width = arg2[2];
     shift = arg2[1] + 0x18 - (width - 1);
     mask = fn_800ED0C0(width);
