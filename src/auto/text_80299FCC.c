@@ -293,17 +293,19 @@ s32 fn_8029BB60(void) {
 }
 
 s32 fn_8029BB70(void *arg0, void *arg1, u32 arg2) {
-    s32 fn_80304300(void *, void *, u32, u32, s32);
+    u32 fn_80304300(void *, void *, u32, u32, s32);
     void fn_802A2CD0(void *, void *, u32);
     u32 size;
     u32 offset;
+    u32 result;
 
     size = M2C_FIELD(arg0, u32 *, 0x124);
     offset = M2C_FIELD(arg0, u32 *, 0x120);
     if (arg2 < size) {
         return 0;
     }
-    if (fn_80304300((u8 *)arg0 + 0x14C, arg1, size, offset, 2) != size) {
+    result = fn_80304300((u8 *)arg0 + 0x14C, arg1, size, offset, 2);
+    if (result != size) {
         return 0;
     }
     fn_802A2CD0((u8 *)arg0 + 0x108, arg1, size);
@@ -882,10 +884,10 @@ void *fn_8029E7C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    OSCreateAlarm((u8 *) arg0 + 0x40);
-    fn_8034B4F0((u8 *) arg0 + 0x40, arg0);
-    OSCreateAlarm((u8 *) arg0 + 0x70);
-    fn_8034B4F0((u8 *) arg0 + 0x70, arg0);
+    OSCreateAlarm(&M2C_FIELD(arg0, u8 *, 0x40));
+    fn_8034B4F0(&M2C_FIELD(arg0, u8 *, 0x40), arg0);
+    OSCreateAlarm(&M2C_FIELD(arg0, u8 *, 0x70));
+    fn_8034B4F0(&M2C_FIELD(arg0, u8 *, 0x70), arg0);
     return arg0;
 }
 
