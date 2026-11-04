@@ -1099,11 +1099,11 @@ u8 fn_80302C24(void *arg0, void *arg1) {
 }
 
 void fn_80302CB4(u32 arg0, void *arg1) {
-    u16 i;
     s32 n;
+    u16 b;
     u16 *p;
     u16 a;
-    u16 b;
+    u16 i;
 
     if (arg0 > 1) {
         n = arg0 - 1;
@@ -1132,16 +1132,16 @@ void DBInit(void) {
 }
 
 M2C_UNK fn_80302D40(M2C_UNK arg0) {
-    M2C_UNK OSDumpContext(s32);
+    M2C_UNK OSDumpContext(void *);
     M2C_UNK OSReport(const void *, ...);
     M2C_UNK PPCHalt();
     extern u8 lbl_8041FFF0[];
-    s32 phys;
-    s32 ctx;
+    u32 phys;
+    void *ctx;
 
-    phys = *(s32 *) 0xC0;
-    ctx = phys + 0x80000000;
-    OSReport(lbl_8041FFF0, phys);
+    phys = *(u32 *) 0xC0;
+    ctx = (void *) (phys + 0x80000000);
+    OSReport(lbl_8041FFF0, ctx);
     OSDumpContext(ctx);
     PPCHalt();
 }
@@ -1582,6 +1582,8 @@ s32 fn_8030D120(void) {
     return 0;
 }
 
+#pragma push
+#pragma scheduling off
 s32 fn_8030DB40(s32 arg0, s32 arg1) {
     extern u8 Ecb_804E6320[];
     s32 OSDisableInterrupts();
@@ -1603,6 +1605,7 @@ s32 fn_8030DB40(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
     return prev;
 }
+#pragma pop
 
 #pragma push
 #pragma scheduling off
@@ -2352,11 +2355,12 @@ s32 fn_803151D0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x1F) & 1;
 }
 
-M2C_UNK fn_80315350(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803151E0(s32, s32, s32);
+M2C_UNK fn_80315350(u8 *arg0, s32 arg1) {
+    M2C_UNK fn_803151E0(u8 *, s32, s32);
     extern void *__GXData;
+    s32 tlut = M2C_FIELD(__GXData, s32 (**)(u8 *), 0x518)(arg0);
 
-    fn_803151E0(arg0, M2C_FIELD(__GXData, s32 (**)(void), 0x518)(), arg1);
+    fn_803151E0(arg0, tlut, arg1);
 }
 
 M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
@@ -2543,47 +2547,47 @@ M2C_UNK fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_
     extern void *__GXData;
     u32 reg;
 
-    *(volatile u8 *) 0xCC008000 = 0x61;
     reg = 0xF3000000;
     reg = __rlwimi(reg, arg1, 0, 24, 31);
     reg = __rlwimi(reg, arg4, 8, 16, 23);
     reg = __rlwimi(reg, arg0, 16, 13, 15);
     reg = __rlwimi(reg, arg3, 19, 10, 12);
     reg = __rlwimi(reg, arg2, 22, 8, 9);
+    *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
     extern void *__GXData;
-    u32 reg0;
-    u32 reg1;
+    u32 reg;
+    s32 fmt;
 
-    reg0 = 0;
-    reg0 = __rlwimi(reg0, arg2, 0, 8, 31);
-    reg0 = __rlwimi(reg0, 0xF4, 24, 0, 7);
+    reg = 0;
+    reg = __rlwimi(reg, arg2, 0, 8, 31);
+    reg = __rlwimi(reg, 0xF4, 24, 0, 7);
     switch (arg1) {
     case 17:
-        arg2 = 0;
+        fmt = 0;
         break;
     case 19:
-        arg2 = 1;
+        fmt = 1;
         break;
     case 22:
-        arg2 = 2;
+        fmt = 2;
         break;
     default:
-        arg2 = 2;
+        fmt = 2;
         break;
     }
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg0;
-    reg1 = 0;
-    reg1 = __rlwimi(reg1, arg2, 0, 30, 31);
-    reg1 = __rlwimi(reg1, arg0, 2, 28, 29);
-    reg1 = __rlwimi(reg1, 0xF5, 24, 0, 7);
+    *(volatile u32 *) 0xCC008000 = reg;
+    reg = 0;
+    reg = __rlwimi(reg, fmt, 0, 30, 31);
+    reg = __rlwimi(reg, arg0, 2, 28, 29);
+    reg = __rlwimi(reg, 0xF5, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
+    *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
@@ -2598,6 +2602,23 @@ M2C_UNK fn_80316630(M2C_UNK arg0) {
 void fn_80316BA0(s8 *arg0){
  extern void *__GXData;
  *arg0=(M2C_FIELD(__GXData,u32 *,0x220)>>2)&1;
+}
+
+void fn_80316E10(s32 arg0, s32 arg1) {
+    extern void *__GXData;
+    void fn_80313770(void);
+    void fn_80313B40(void);
+    void *gx = __GXData;
+
+    if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
+        fn_80313770();
+    }
+    if (M2C_FIELD(gx, s32 *, 0) == 0) {
+        fn_80313B40();
+    }
+    *(volatile u8 *)0xCC008000 = 0x40;
+    *(volatile s32 *)0xCC008000 = arg0;
+    *(volatile s32 *)0xCC008000 = arg1;
 }
 
 void fn_80316E90(void) {
