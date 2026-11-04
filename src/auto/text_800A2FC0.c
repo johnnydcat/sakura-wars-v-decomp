@@ -7488,6 +7488,34 @@ void *fn_800E57D4(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_800E5824(void *arg0, s32 arg1) {
+    extern M2C_UNK lbl_803F7328[18];
+    VTask *obj;
+
+    if (arg0 != NULL) {
+        obj = M2C_FIELD(arg0, VTask **, 0x598);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803F7328;
+        if (obj != NULL) {
+            obj->v11();
+            M2C_FIELD(arg0, void **, 0x598) = NULL;
+        }
+        obj = M2C_FIELD(arg0, VTask **, 0x59C);
+        if (obj != NULL) {
+            obj->v11();
+            M2C_FIELD(arg0, void **, 0x59C) = NULL;
+        }
+        if (arg0 != NULL) {
+            fn_80093D04(arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_800E58E0(void) {
 
 }
