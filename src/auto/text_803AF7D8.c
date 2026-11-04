@@ -386,6 +386,23 @@ void *fn_803B14DC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_803B1CC8(void *arg0, u32 arg1) {
+    void *var_r3;
+    void *var_r5;
+
+    for (var_r5 = M2C_FIELD(arg0, void **, 8); var_r5 != NULL; var_r5 = M2C_FIELD(var_r5, void **, 0x14)) {
+        if (M2C_FIELD(var_r5, u32 *, 8) >= arg1) {
+            return 0;
+        }
+    }
+    for (var_r3 = M2C_FIELD(arg0, void **, 4); var_r3 != NULL; var_r3 = M2C_FIELD(var_r3, void **, 0x14)) {
+        if (M2C_FIELD(var_r3, u32 *, 8) >= arg1) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 s32 fn_803B1D20(void *arg0, void **arg1) {
     s32 fn_8037D48C(void *, M2C_UNK);
     void *temp_r5;
