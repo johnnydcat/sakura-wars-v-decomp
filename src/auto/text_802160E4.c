@@ -7375,7 +7375,7 @@ void fn_802572E4(u8 *table) {
     u32 c;
     u8 value;
 
-    for (i = 0; i < 0x100; i++) {
+    for (i = 0; i < 0x100; i++, table++) {
         c = i | 0x100;
         if (c == 0x100) {
             value = 4;
@@ -7397,7 +7397,7 @@ void fn_802572E4(u8 *table) {
                 value = 8;
             }
         }
-        *table++ = value;
+        *table = value;
     }
 }
 
