@@ -181,6 +181,15 @@ void fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  if(arg2<=0xFFFFU){fn_802B9680(arg0,arg1,arg2,arg3,1,arg4,arg5,1);return;}
  fn_802B9320(arg0,arg1,arg2,arg3,arg4,arg5,1);
 }
+
+void fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+    M2C_UNK DCFlushRange(s32, s32);
+    M2C_UNK fn_802B9BA0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+    DCFlushRange(arg6, arg5);
+    fn_802B9BA0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, 1);
+}
+
 s32 fn_802BAB90(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -2169,10 +2178,13 @@ s32 DVDSetAutoFatalMessaging(s32 arg0) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void __DVDShowFatalMessage();
     extern s32 FatalFunc_80570548;
-    M2C_UNK level = OSDisableInterrupts();
-    s32 old = FatalFunc_80570548 != 0;
-    s32 func = 0;
+    M2C_UNK level;
+    s32 func;
+    s32 old;
 
+    level = OSDisableInterrupts();
+    func = 0;
+    old = FatalFunc_80570548 != 0;
     if (arg0 != 0) {
         func = (s32) __DVDShowFatalMessage;
     }
@@ -3733,10 +3745,12 @@ void fn_80316070(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 void fn_803160B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     extern void *__GXData;
+    u32 *p;
     void *gx = __GXData;
-    u32 *p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x180);
-    u32 reg = *p;
+    u32 reg;
 
+    p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x180);
+    reg = *p;
     reg = __rlwimi(reg, arg1, 18, 13, 13);
     if (arg1 <= 1) {
         reg = __rlwimi(reg, arg3, 20, 10, 11);
