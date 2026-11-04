@@ -5682,6 +5682,17 @@ s32 fn_80030568(void) {
     return 0xCA;
 }
 
+void fn_80030570(void *arg0) {
+    M2C_UNK fn_80030700();
+    u32 raw;
+
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x20);
+    if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 3) {
+        fn_80030700(arg0);
+    }
+    M2C_FIELD(arg0, s32 *, 0) |= 0x10000000;
+}
+
 void fn_800305CC(void *arg0, f32 farg0) {
     M2C_UNK fn_80030700();
     extern const f32 lbl_80571114;
