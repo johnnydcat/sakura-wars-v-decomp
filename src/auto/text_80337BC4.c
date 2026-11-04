@@ -1944,6 +1944,26 @@ void fn_8035A4B0(void) {
     SISetSamplingRate(SamplingRate_80570830);
 }
 
+void fn_8035A520(void) {
+    void fn_8035C560(void);
+    void fn_8035A700(void);
+    void fn_8035D740(void);
+    void fn_8035CA50(void);
+    void fn_8035AC40(void);
+    void fn_8035BE30(void);
+    extern s32 lbl_80570838;
+
+    if (lbl_80570838 != 0) {
+        fn_8035C560();
+        fn_8035A700();
+        fn_8035D740();
+        fn_8035CA50();
+        fn_8035AC40();
+        fn_8035BE30();
+        lbl_80570838 = 0;
+    }
+}
+
 s32 fn_8035A570(void) {
     extern s32 lbl_80570838;
     return lbl_80570838;
