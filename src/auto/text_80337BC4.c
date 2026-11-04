@@ -2293,6 +2293,12 @@ void OSReturnToMenu(void) {
     OSPanic("OSReset.c", 0x37F, "OSReturnToMenu(): Falied to boot system menu.\n");
 }
 
+void fn_803524D0(void) {
+    void OSPanic(const char *, s32, const char *, ...);
+    __OSReturnToMenu(1);
+    OSPanic("OSReset.c", 0x391, "OSReturnToDataManager(): Falied to boot system menu.\n");
+}
+
 void fn_80352510(void) {
     extern s32 __OSInNandBoot;
     extern s32 __OSInReboot;
