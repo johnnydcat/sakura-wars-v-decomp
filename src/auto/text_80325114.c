@@ -109,6 +109,7 @@ struct VObj80326 {
 };
 
 extern "C" M2C_UNK fn_80331160(void *, void **);
+extern "C" s32 fn_80324BC0(s32);
 
 struct ListOwner8032 {
     u8 pad[0x1C];
@@ -185,6 +186,7 @@ void fn_80325260(void *arg0, u8 arg1) {
     }
 }
 
+#pragma opt_unroll_loops off
 void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, u8 arg2) {
     s32 i;
 
@@ -197,7 +199,7 @@ void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, u8 arg2) {
         arg1++;
     }
 }
-
+#pragma opt_unroll_loops reset
 s32 fn_80325490(void *arg0, u8 arg1) {
     if (arg1 != 0xFF) {
         return 1;
@@ -243,6 +245,36 @@ void *fn_80326030(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus off
+void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0, s32 arg1) {
+    extern u8 lbl_80423E68[];
+    void fn_8000D810();
+    M2C_UNK fn_803310D0(void *, s32);
+    M2C_UNK fn_803427E0(s32, s32);
+    struct It { void *p; } end, it, pos;
+    void *cur;
+
+    if (arg0 != NULL) {
+        arg0->vtbl = lbl_80423E68;
+        end.p = &arg0->head;
+        for (it.p = arg0->head; it.p != end.p;) {
+            cur = it.p;
+            it.p = M2C_FIELD(it.p, void **, 0);
+            pos.p = cur;
+            fn_80331160(&arg0->size, &pos.p);
+            fn_803427E0(lbl_804E73B8[0], (s32) cur);
+        }
+        if (&arg0->size != NULL) {
+            fn_803310D0(&arg0->size, 0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus off
 void fn_80326300(s32 arg0, s32 arg1) {
@@ -461,6 +493,16 @@ void fn_80328F10(BitObj *arg0, u8 arg1, s32 arg2) {
     fn_803150E0(p, a, b);
 }
 
+void fn_80328FA0(void *arg0, u8 arg1, void *arg2) {
+    typedef struct { s32 w[8]; } Block;
+    M2C_UNK fn_80315140(void *, s32);
+    Block *dst;
+
+    dst = M2C_FIELD(arg0, Block **, 0x58) + arg1;
+    *dst = *(Block *) arg2;
+    fn_80315140(dst, 0);
+}
+
 #pragma cplusplus on
 extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
     arg1->onNotify(arg0);
@@ -553,7 +595,7 @@ void fn_8032A690(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, u8 arg2) {
+extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
     if (arg1 == 0x10) {
         M2C_FIELD(arg0, u8 *, 0xCD) = arg2;
         return;
