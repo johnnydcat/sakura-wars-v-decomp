@@ -1805,7 +1805,7 @@ void fn_803A0514(s32 arg0) {
 
 s32 fn_803A0520(void) {
     extern s32 lbl_8056EB50[];
-    extern u8 lbl_80570C08[];
+    extern u8 lbl_80570C08[8];
     void (*cb)(s32, void *);
 
     cb = (void (*)(s32, void *)) lbl_8056EB50[0];
