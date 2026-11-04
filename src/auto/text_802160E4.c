@@ -2960,6 +2960,17 @@ s32 fn_8022F04C(void *arg0) {
     return 1;
 }
 
+s32 fn_8022F074(void *arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 result;
+
+    fn_802371E4();
+    result = M2C_FIELD(arg0, s8 *, 1);
+    fn_802371E8();
+    return result;
+}
+
 void fn_8022FC94(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -9079,6 +9090,31 @@ loop_1:
                 goto loop_1;
             }
         }
+    }
+    return var_r3;
+}
+
+s32 fn_80280BE8(s32 arg0, s32 arg1) {
+    register s32 var_r3;
+    s32 var_r30;
+    void *var_r29;
+    s32 temp;
+
+    var_r30 = 0;
+    var_r29 = (void *)(arg0 + 0x1FD8);
+    var_r3 = 0;
+loop_1:
+    temp = M2C_FIELD(var_r29, s32 *, 0xC);
+    if (temp != 0) {
+        var_r3 = (*(s32 (**)(s32, s32, s32, s32))(arg1 * 4 + temp))(arg0, 0, 0, 0);
+        if (var_r3 != 0) {
+            return var_r3;
+        }
+    }
+    var_r30 += 1;
+    var_r29 = (u8 *)var_r29 + 0x44;
+    if (var_r30 < 9) {
+        goto loop_1;
     }
     return var_r3;
 }
