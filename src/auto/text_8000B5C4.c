@@ -14478,6 +14478,19 @@ void fn_800688EC(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     }
 }
 
+void fn_80068928(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    void *fn_80067E34();
+    M2C_UNK fn_80369CFC(void *, f32);
+    M2C_UNK fn_80369D1C(void *, f32);
+    void *obj;
+
+    obj = fn_80067E34();
+    if (obj != NULL) {
+        fn_80369CFC(obj, farg0);
+        fn_80369D1C(obj, farg1);
+    }
+}
+
 void *fn_80068F00(void *arg0, s32 arg1) {
     M2C_UNK fn_80063E80(void *, s32);
     M2C_UNK fn_80017884(void *);
