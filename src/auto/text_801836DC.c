@@ -1130,6 +1130,11 @@ void fn_801929E0(s32 arg0, s32 arg1) {
     fn_80192974(arg0 - 0x34, arg1);
 }
 
+void fn_80192A38(void *arg0) {
+    Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), 3);
+    fn_801BE2D0(arg0);
+}
+
 void fn_80192A74(void) {
 
 }
