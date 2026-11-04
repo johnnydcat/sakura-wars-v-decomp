@@ -7374,6 +7374,7 @@ s32 fn_8028910C(void *arg0, s32 arg1) {
     return fn_8021C64C((u8 *)arg0 + 0x13, lbl_803D2764 + 0x17, 1) == 0;
 }
 
+#pragma use_lmw_stmw on
 void fn_80289160(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     M2C_UNK fn_8021864C(void *, void *, s32);
     extern s8 lbl_803D2764[];
