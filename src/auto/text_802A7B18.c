@@ -10,7 +10,7 @@ static inline s32 *GetBankSlot(void *obj, s32 index) {
     if (index >= 0x10) {
         return NULL;
     }
-    return (s32 *) ((char *) obj + 0x818 + index * 0x34);
+    return (s32 *) ((char *) obj + index * 0x34 + 0x818);
 }
 
 static inline s32 *GetChannelSlot(void *obj, char *entry, s32 ch) {
@@ -209,9 +209,8 @@ void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
 
 s32 OSRestoreInterrupts(s32);
 s32 fn_802A81A0(BitPool *arg0) {
-    s32 offset;
-    u8 *p;
-    u8 bits;
+    s32 result;
+    u32 bits;
     s32 level;
     s32 count;
     s32 i;
@@ -225,16 +224,15 @@ s32 fn_802A81A0(BitPool *arg0) {
     }
     count = ((arg0->capacity + 7) & ~7) / 8;
     for (i = 0; i < count; i++) {
-        p = &arg0->bits[i];
-        bits = *p;
+        bits = arg0->bits[i];
         if (bits != 0xFF) {
             mask = 1;
             for (j = 0; j < 8; j++) {
                 if ((bits & mask) == 0) {
-                    *p |= mask;
-                    offset = arg0->elemSize * (j + i * 8);
+                    arg0->bits[i] |= mask;
+                    result = arg0->elemSize * (j + i * 8);
                     arg0->used++;
-                    arg0 = (BitPool *)(offset + arg0->base);
+                    arg0 = (BitPool *)(result + arg0->base);
                     OSRestoreInterrupts(level);
                     return (s32)arg0;
                 }
@@ -337,8 +335,7 @@ void *fn_802A8CA0(void *arg0) {
     M2C_FIELD(self, s32 *, 0x168) = zero;
     M2C_FIELD(self, s32 *, 0x170) = zero;
     M2C_FIELD(self, s32 *, 0x174) = zero;
-    self->head = &self->head;
-    self->tail = &self->head;
+    self->tail = self->head = &self->head;
     self->count = zero;
     fn_80215630(self->pool, fn_802AB4B0, fn_802A8DF0, 0x34, 0x20);
     M2C_FIELD(self, s32 *, 0x808) = zero;
@@ -860,16 +857,16 @@ void *fn_802ABC90(void *arg0, s32 arg1) {
 }
 
 void fn_802ABCF0(void *arg0) {
+    typedef struct {
+        char *p;
+    } Iter;
     M2C_UNK fn_802B1930(s32, s32 *, s32);
-    s32 pos;
+    Iter pos;
     s32 lock;
     s32 list;
     s32 prio;
     s32 node;
-    s32 sum2;
-    s32 other;
-    char *end;
-    char *it;
+    Iter it;
 
     prio = GetPriority(arg0);
     list = M2C_FIELD(arg0, s32 *, 0xE2C);
@@ -877,17 +874,13 @@ void fn_802ABCF0(void *arg0) {
     fn_803519D0(lock);
     node = (s32) arg0 + 0xF0;
     fn_802B1960(list + 4, node);
-    it = *(char **) (list + 8);
-    end = (char *) list + 8;
-    for (; it != end; it = *(char **) it) {
-        sum2 = *(u8 *) (it - 0x58) + *(s32 *) (it - 0xA0);
-        other = sum2 > 0x7F ? 0x7F : (sum2 < 0 ? 0 : sum2);
-        if (prio < other) {
+    for (it.p = *(char **) (list + 8); it.p != (char *) list + 8; it.p = *(char **) it.p) {
+        if (prio < GetPriority(it.p - 0xF0)) {
             break;
         }
     }
-    pos = (s32) it;
-    fn_802B1930(list + 4, &pos, node);
+    pos = it;
+    fn_802B1930(list + 4, (s32 *) &pos, node);
     fn_80351AB0(lock);
 }
 
