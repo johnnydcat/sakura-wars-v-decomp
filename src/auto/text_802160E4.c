@@ -6894,6 +6894,19 @@ s32 fn_8026DD2C(void *arg0, void (*arg1)(s32), s32 arg2) {
     return 0;
 }
 
+s32 fn_8026DDDC(void *arg0) {
+    extern void *lbl_80476178[];
+
+    if (arg0 == NULL) {
+        return -1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0) == 1) {
+        return -1;
+    }
+    lbl_80476178[0] = arg0;
+    return 0;
+}
+
 s32 fn_8026DE10(void) {
     s32 fn_8026DE60(void *);
     void *entry;
@@ -7136,7 +7149,7 @@ void fn_8026FB2C(void *arg0) {
 void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     void *temp_r8;
 
-    temp_r8 = (u8 *) arg0 + (arg3 * 0x74);
+    temp_r8 = (Unk74 *) arg0 + arg3;
     M2C_FIELD(temp_r8, s32 *, 0x0) = 2;
     M2C_FIELD(temp_r8, s32 *, 0x4) = arg2[arg3] != 0;
     M2C_FIELD(temp_r8, s32 *, 0x8) = 0;
