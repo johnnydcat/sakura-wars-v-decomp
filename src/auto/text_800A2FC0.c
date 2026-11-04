@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+#define B9C4C_RET M2C_UNK
 
 #pragma cplusplus on
 struct VTask {
