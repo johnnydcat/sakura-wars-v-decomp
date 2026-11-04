@@ -1196,8 +1196,8 @@ s32 fn_8000FD38(void) {
 void fn_8001026C(void *arg0) {
     M2C_UNK fn_8001003C(s32);
     void fn_80010E90(s32, s32);
-    u32 i;
     s32 ofs;
+    u32 i;
 
     if (M2C_FIELD(arg0, s32 *, 8) != 0) {
         for (i = 0, ofs = 0; i < M2C_FIELD(arg0, u32 *, 4); ofs += 0x18, i++) {
