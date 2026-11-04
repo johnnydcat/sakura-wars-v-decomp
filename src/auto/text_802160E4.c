@@ -7937,8 +7937,8 @@ M2C_UNK fn_8028BC40(void *arg0) {
     fn_8028B4C8(arg0);
 }
 
-void fn_8028C410(void) {
-    M2C_UNK fn_8028B55C();
+void fn_8028C410(s32 arg0) {
+    M2C_UNK fn_8028B55C(s32);
     extern const char lbl_803D2A98[];
     extern const void *lbl_80570118;
     extern const void *lbl_8057011C;
@@ -7947,7 +7947,7 @@ void fn_8028C410(void) {
     lbl_80570118 = lbl_803D2A98;
     lbl_8057011C = lbl_803D2A98;
     lbl_8057010C = 0;
-    fn_8028B55C();
+    fn_8028B55C(arg0);
 }
 
 void fn_8028F994(s32 arg0, s32 arg1) {
