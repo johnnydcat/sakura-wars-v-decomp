@@ -71,7 +71,7 @@ void fn_80212768(s32 arg0) {
     }
 }
 
-void *fn_802127A8(void *arg0, M2C_UNK arg1) {
+void *fn_802127A8(Obj8021213C *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_802128FC(void *);
     s32 *fn_8000D760(s32);
@@ -80,17 +80,16 @@ void *fn_802127A8(void *arg0, M2C_UNK arg1) {
     extern M2C_UNK lbl_8040B308[20];
     s32 *temp_r3;
     s32 i;
-    s32 off;
 
     fn_80093C3C(arg0, arg1, 0x100F);
     M2C_FIELD(arg0, void **, 0x10) = lbl_8040B358;
     fn_802128FC(arg0);
-    for (i = 0, off = 0; i < 8; i++, off += 8) {
+    for (i = 0; i < 8; i++) {
         temp_r3 = fn_8000D760(4);
         if (temp_r3 != NULL) {
             *temp_r3 = 0;
         }
-        M2C_FIELD((u8 *) arg0 + off, s32 **, 0x98) = temp_r3;
+        arg0->slots[i].p = temp_r3;
     }
     fn_8009518C(arg0, lbl_8040B308);
     return arg0;
