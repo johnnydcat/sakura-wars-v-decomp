@@ -214,11 +214,14 @@ void fn_8000BE78(void) {
     fn_800D8064(lbl_8056FC30, &sp8[0], 0, sp8[1].y, sp8[1].x, &lbl_803DDC30);
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_8000C10C(void) {
     s32 __ptmf_test(s32);
     extern s32 lbl_8056FC30;
     return __ptmf_test(lbl_8056FC30 + 0x50);
 }
+#pragma pop
 
 s32 fn_8000C118(void) {
     s32 fn_8000C10C(void);
@@ -4016,6 +4019,24 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
         return 1;
     }
     return 0;
+}
+
+s32 fn_8001F808(void *arg0, s32 arg1) {
+    void *ret = NULL;
+    void *obj;
+    u32 i;
+
+    if (arg1 == -1) {
+        arg1 = M2C_FIELD(*M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void ***, 0xB8), s32 *, 4);
+    }
+    obj = M2C_FIELD(arg0, void **, 0x14);
+    for (i = 0; i < M2C_FIELD(obj, u32 *, 0xB4); i++) {
+        if (arg1 == M2C_FIELD(M2C_FIELD(obj, void ***, 0xB8)[i], s32 *, 4)) {
+            ret = M2C_FIELD(obj, void ***, 0xB8)[i];
+            break;
+        }
+    }
+    return (s32) ret;
 }
 
 s32 fn_8001F874(void *arg0, u32 arg1) {
