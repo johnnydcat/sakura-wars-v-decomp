@@ -1,6 +1,62 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+} Row803D75B0;
+
+typedef struct {
+    u32 signature;
+    u16 byteOrder;
+    u16 version;
+    u32 fileSize;
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+} ArchiveHeader;
+
+typedef struct {
+    void *unk0;
+    void *unk4;
+} ArchiveReader;
+
+extern const Row803D75B0 lbl_803D75B0[];
+extern const u16 lbl_803D7AB0[];
+extern const f32 *lbl_80415EE8[];
+extern const f32 lbl_805751B8;
+extern const f32 lbl_805751BC;
+extern const f32 lbl_805751C0;
+extern const f32 lbl_805751D4;
+extern const f32 lbl_805751D8;
+extern const f32 lbl_805751DC;
+extern const f32 lbl_805751E0;
+extern const f32 lbl_805751E4;
+
+static inline f32 ClampF32(f32 x, f32 lo, f32 hi) {
+    if (x > hi) {
+        return hi;
+    }
+    if (x < lo) {
+        return lo;
+    }
+    return x;
+}
+
+static inline s32 IsValidArchiveHeader(const ArchiveHeader *header) {
+    if (header->signature != 0x52574152) {
+        return 0;
+    }
+    if (header->version < 0x100) {
+        return 0;
+    }
+    return header->version <= 0x100;
+}
+
 void fn_802ABE60(void **arg0) {
     void *temp_r4;
 
