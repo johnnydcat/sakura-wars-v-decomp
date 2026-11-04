@@ -2846,6 +2846,24 @@ void fn_801AF71C(s32 arg0) {
     fn_801AF258(arg0 - 0x34);
 }
 
+void fn_801AFC94(void *arg0) {
+    extern void *lbl_8056FFC8;
+    extern f32 lbl_80573638;
+    void *var_r5;
+    f32 step;
+    u32 masked;
+
+    var_r5 = M2C_FIELD(arg0, void **, 0x88);
+    while (var_r5 != NULL) {
+        if (!(M2C_FIELD(var_r5, u32 *, 0x18) & 1)) {
+            masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
+            step = masked == 0x0ED00000 ? lbl_80573638 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+            M2C_FIELD(var_r5, f32 *, 0xC) -= step;
+        }
+        var_r5 = M2C_FIELD(var_r5, void **, 0x1C);
+    }
+}
+
 void fn_801AFCEC(void *arg0) {
     void *var_r3;
 
