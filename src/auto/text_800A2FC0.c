@@ -1244,6 +1244,24 @@ s32 fn_800A8FE0(void *arg0) {
     }
 }
 
+#pragma dont_inline on
+s32 fn_800A91A0(const void *arg0, s32 arg1) {
+    u32 fn_802158B4(f32);
+    extern s32 lbl_8056FE4C;
+    extern const f32 lbl_80571CD0;
+    u32 temp_r3;
+    s32 temp_r30;
+    s32 temp_r31;
+
+    temp_r3 = M2C_FIELD(arg0, u16 *, 6);
+    temp_r30 = fn_800A8DE0(lbl_8056FE4C + (temp_r3 | (temp_r3 << 16)));
+    temp_r31 = fn_802158B4(fn_800A8DF0(lbl_80571CD0)) & 0xFFFF0000;
+    temp_r31 |= fn_802158B4(fn_800A8DF0(lbl_80571CD0)) >> 16;
+    fn_800A8DE0(temp_r30);
+    return arg1 - temp_r31;
+}
+#pragma dont_inline reset
+
 void fn_800A9220(s32 *arg0, s32 arg1) {
     s32 fn_800A9120();
     s32 fn_800A91A0();
@@ -6537,6 +6555,14 @@ void fn_800D86E4(void *arg0, void *arg1) {
     M2C_FIELD(arg1, s32 *, 0x38) = 0;
     M2C_FIELD(arg1, void **, 0x3C) = NULL;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D8740(void *arg0) {
+    while (M2C_FIELD(arg0, DelObj10 **, 0x30) != NULL) {
+        delete M2C_FIELD(arg0, DelObj10 **, 0x30);
+    }
+}
+#pragma cplusplus reset
 
 s32 fn_800D8794(s32 arg0, s32 arg1) {
     s32 fn_8037D2CC(s32, s32, s32);
