@@ -90,6 +90,17 @@ void fn_80092DB0(s32 arg0) {
     }
 }
 
+void fn_80092DF0(void *arg0) {
+    extern u8 lbl_803EAA64[];
+
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EAA64;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+}
+
 void *fn_80092E20(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
