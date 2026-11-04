@@ -227,7 +227,6 @@ void fn_801645D4(s32 arg0, s32 arg1) {
     fn_80163FB0((void *) (arg0 - 0x34), arg1);
 }
 
-#pragma dont_inline on
 void fn_801645DC(s32 arg0, s32 arg1) {
     void fn_801645AC(void *, s32);
     fn_801645AC((void *) (arg0 - 0x34), arg1);
