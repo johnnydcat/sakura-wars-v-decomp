@@ -3925,6 +3925,23 @@ f32 fn_80022D94(void *arg0) {
     }
     return M2C_FIELD(arg0, f32 *, 0x18) - var_f1;
 }
+
+f32 fn_80022DB8(void *arg0, u32 arg1) {
+    f32 fn_80022D94(void *);
+    s32 mode = arg1;
+
+    if (mode == 0) {
+        return fn_80022D94(arg0);
+    }
+    if (mode == 1) {
+        return M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), f32 *, 0x30);
+    }
+    if (mode == 2) {
+        return M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), f32 *, 0x30) - M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), f32 *, 0x14);
+    }
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), f32 *, 0x30) - M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), f32 *, 0x14) - M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), f32 *, 0xC);
+}
+
 #pragma dont_inline off
 
 void fn_80022E1C(void *arg0) {
