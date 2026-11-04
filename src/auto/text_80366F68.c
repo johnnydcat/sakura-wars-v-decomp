@@ -3140,15 +3140,13 @@ f32 fn_8037F63C(s32 arg0, s16 arg1) {
     f32 fn_80381560(s32);
     f32 temp_f31;
     s16 temp_r31;
-    f32 ratio;
 
     if (arg1 == 0) {
         return lbl_805757FC;
     }
     temp_r31 = M2C_FIELD(arg0, s16 *, 0);
     temp_f31 = fn_80381560(M2C_FIELD(arg0, s16 *, 2) - temp_r31);
-    ratio = fn_80381560(arg1 - temp_r31) / temp_f31;
-    return M2C_FIELD(arg0, f32 *, 4) + (M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg0, f32 *, 4)) * ratio;
+    return (fn_80381560(arg1 - temp_r31) / temp_f31) * (M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg0, f32 *, 4)) + M2C_FIELD(arg0, f32 *, 4);
 }
 
 #pragma dont_inline on
