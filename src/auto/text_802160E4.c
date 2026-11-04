@@ -12958,6 +12958,14 @@ s32 fn_80283600(void *arg0, s32 *arg1) {
     return 1;
 }
 
+s32 fn_80283660(void *arg0, s32 *arg1) {
+    u32 fn_80282404(void *, s32);
+
+    *arg1 = 0;
+    *arg1 = fn_80282404(M2C_FIELD(arg0, u8 **, 4) + 0xB3, fn_80282748(0xB3, 0xB4));
+    return 1;
+}
+
 s32 fn_80284CA4(s32 arg0) {
     switch (arg0) {
     case 1:
