@@ -1,6 +1,18 @@
 /* Functions from 0x802B242C to 0x802B2A60, found by decomp-toolkit. */
 #include "common.h"
 
+extern u8 lbl_80415FB8[];
+void fn_802B2430(s32 arg0, void *arg1) {
+    void *p = M2C_FIELD(arg1, void **, 0x3C);
+    void (*cb)(s32, void *, s32);
+    M2C_FIELD(p, u8 *, 0x6C) = 0;
+    M2C_FIELD(p, s32 *, 8) = arg0;
+    cb = M2C_FIELD(p, void (**)(s32, void *, s32), 0xC);
+    if (cb != NULL) {
+        cb(arg0, p, M2C_FIELD(p, s32 *, 0x10));
+    }
+}
+
 void fn_802B29A0(s32 arg0) {
     M2C_UNK fn_802B2390(s32);
     fn_802B2390(arg0 + 0x14);
