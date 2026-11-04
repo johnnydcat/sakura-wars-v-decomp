@@ -3514,6 +3514,22 @@ void *fn_800D861C(void *arg0, s32 arg1) {
     return p;
 }
 
+s32 fn_800D8640(void *arg0, s32 arg1) {
+    void *p;
+    s32 i;
+
+    p = M2C_FIELD(arg0, void **, 0x30);
+    i = 0;
+    while (p != NULL) {
+        if (M2C_FIELD(p, s32 *, 0x14) == arg1) {
+            return i;
+        }
+        p = M2C_FIELD(p, void **, 0x3C);
+        i++;
+    }
+    return -1;
+}
+
 void *fn_800D88EC(void) {
     extern u8 lbl_803BA4C0[720];
 
