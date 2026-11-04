@@ -25,6 +25,15 @@ extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK fn_800121FC(void *);
 extern "C" M2C_UNK fn_802A6B00(void *);
+struct Member3C {
+    u8 pad[4];
+    void clear() { fn_800121FC(this); }
+    ~Member3C() { fn_802A6B00(this); }
+};
+struct Owner3C {
+    u8 pad[0x3C];
+    Member3C member;
+};
 struct VMotion {
     u8 pad[4];
     virtual void v00();
@@ -1488,16 +1497,17 @@ s32 fn_800A9720(s32 arg0) {
 M2C_UNK fn_800A9750(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp;
+    s32 temp2;
 
     temp = M2C_FIELD(arg0, s32 *, 0);
     if (temp != 0) {
         fn_8000D82C(temp);
         M2C_FIELD(arg0, s32 *, 0) = 0;
     }
-    temp = M2C_FIELD(arg0, s32 *, 8);
-    if (temp != 0) {
-        if ((u32) temp != 0) {
-            fn_8000D82C(temp - 0x10);
+    temp2 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp2 != 0) {
+        if ((u32) temp2 != 0) {
+            fn_8000D82C(temp2 - 0x10);
         }
         M2C_FIELD(arg0, s32 *, 8) = 0;
     }
