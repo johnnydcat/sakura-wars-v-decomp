@@ -3427,8 +3427,8 @@ void fn_8024C39C(void *arg0, void *arg1, void *arg2) {
 
 void fn_8024C42C(void *arg0, void *arg1, void *arg2) {
     s32 fn_80289160(s32, s32, s32 *, s32 *);
-    s32 size;
     s32 ptr;
+    s32 size;
     void *entry;
     s32 data;
     s32 len;
