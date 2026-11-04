@@ -79,6 +79,19 @@ void fn_801D4290(void *arg0) {
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
 }
 
+extern const f32 lbl_80573B2C;
+extern const f32 lbl_80573B30;
+
+static inline f32 clamp801D(f32 val) {
+    if (val > lbl_80573B2C) {
+        val = lbl_80573B2C;
+    }
+    if (val < lbl_80573B30) {
+        val = lbl_80573B30;
+    }
+    return val;
+}
+
 void fn_801D472C(Obj801D4150 *arg0, s32 *arg1, s32 *arg2, f32 arg3) {
     extern const f32 lbl_80573B24;
     extern const f32 lbl_80573B28;
