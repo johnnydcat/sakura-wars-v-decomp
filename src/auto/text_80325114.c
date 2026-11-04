@@ -19,6 +19,34 @@ typedef struct {
 
 extern s32 lbl_804E73B8[2];
 
+#pragma cplusplus on
+struct VNode8032A {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3(s32);
+    virtual void s4(s32);
+    virtual void s5();
+    virtual void *s6(s32);
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+    virtual void s20();
+    virtual void s21();
+    virtual void s22(void *);
+};
+#pragma cplusplus reset
+
 typedef struct {
     u8 pad0[0x4C];
     u32 unk4C_0 : 4;
@@ -116,6 +144,43 @@ void fn_803251F0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0) = 0;
     M2C_FIELD(arg0, s8 *, 1) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
+void fn_80325260(void *arg0, u8 arg1) {
+    s32 fn_803427D0(s32, s32);
+    M2C_UNK fn_803427E0(s32, s32);
+    s32 temp_r3;
+
+    if (M2C_FIELD(arg0, u8 *, 0) < arg1) {
+        if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+            fn_803427E0(lbl_804E73B8[0], M2C_FIELD(arg0, s32 *, 4));
+            M2C_FIELD(arg0, s32 *, 4) = 0;
+            M2C_FIELD(arg0, u8 *, 0) = 0;
+            M2C_FIELD(arg0, u8 *, 1) = 0;
+        }
+        temp_r3 = fn_803427D0(lbl_804E73B8[0], arg1 * 0x20);
+        M2C_FIELD(arg0, s32 *, 4) = temp_r3;
+        if (temp_r3 != 0) {
+            M2C_FIELD(arg0, u8 *, 0) = arg1;
+        }
+    }
+}
+
+void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, u8 arg2) {
+    s32 i;
+
+    arg0->unk1 = arg0->unk1 < arg2 ? arg2 : arg0->unk1;
+    for (i = 0; i < arg2; i++) {
+        arg0->unk4[i].v[0].x = arg1->v[0].x;
+        arg0->unk4[i].v[0].y = arg1->v[0].y;
+        arg0->unk4[i].v[1].x = arg1->v[1].x;
+        arg0->unk4[i].v[1].y = arg1->v[1].y;
+        arg0->unk4[i].v[2].x = arg1->v[2].x;
+        arg0->unk4[i].v[2].y = arg1->v[2].y;
+        arg0->unk4[i].v[3].x = arg1->v[3].x;
+        arg0->unk4[i].v[3].y = arg1->v[3].y;
+        arg1++;
+    }
 }
 
 s32 fn_80325490(void *arg0, u8 arg1) {
