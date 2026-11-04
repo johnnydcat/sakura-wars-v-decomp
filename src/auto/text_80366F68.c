@@ -2857,6 +2857,14 @@ void fn_8037771C(s32 arg0, s32 arg1) {
     fn_80379434(arg0 + 0x10, arg1 + 0x10);
 }
 
+f32 fn_80377728(const void *arg0, const void *arg1) {
+    f32 dy = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
+    f32 dx = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
+    f32 dz = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
+
+    return fn_8039DF20(dx * dx + dy * dy + dz * dz);
+}
+
 void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg3) {
     extern const f32 lbl_805757B4;
 
@@ -3131,6 +3139,7 @@ M2C_UNK fn_80379C6C(void *fmt, ...) {
     fn_8021AC84(buf, fmt, ap);
     fn_80379BA0((s32) buf);
 }
+#pragma dont_inline reset
 
 s32 fn_8037A088(void *arg0) {
     u32 temp_r4;
