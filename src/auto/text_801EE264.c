@@ -398,6 +398,20 @@ void *fn_801F0698(void *arg0) {
     return temp_r3;
 }
 
+void *fn_801F06B8(void *arg0, s32 arg1) {
+    M2C_UNK fn_800179FC(void *, void *, ...);
+    extern u8 lbl_803C6EC8[];
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD((u8 *) arg0 + arg1 * 4, void **, 0x40);
+    if (temp_r3 != NULL && (M2C_FIELD(temp_r3, s32 *, 4) & 0x20000000)) {
+        return temp_r3;
+    }
+    fn_800179FC(arg0, lbl_803C6EC8 + 0xA4);
+    M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+    return NULL;
+}
+
 #pragma cplusplus on
 extern "C" void fn_801F072C(void *arg0) {
     VChild *child;
