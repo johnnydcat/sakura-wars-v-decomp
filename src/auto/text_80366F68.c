@@ -2482,18 +2482,23 @@ void fn_8037191C(void) {
 }
 
 void fn_80371920(void *arg0) {
-    void *temp_r4;
-    void *temp_r4_2;
+    struct Node {
+        u8 pad0[0x18];
+        struct Node *head;
+        u8 pad1[0xC];
+        struct Node *next;
+        struct Node *prev;
+        u8 pad2[0xC];
+        struct Node *owner;
+    } *node = arg0;
 
-    temp_r4 = M2C_FIELD(arg0, void **, 0x2C);
-    if (temp_r4 != NULL) {
-        M2C_FIELD(temp_r4, void **, 0x28) = (void *) M2C_FIELD(arg0, void **, 0x28);
+    if (node->prev != NULL) {
+        node->prev->next = node->next;
     } else {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x18) = (void *) M2C_FIELD(arg0, void **, 0x28);
+        node->owner->head = node->next;
     }
-    temp_r4_2 = M2C_FIELD(arg0, void **, 0x28);
-    if (temp_r4_2 != NULL) {
-        M2C_FIELD(temp_r4_2, void **, 0x2C) = (void *) M2C_FIELD(arg0, void **, 0x2C);
+    if (node->next != NULL) {
+        node->next->prev = node->prev;
     }
 }
 
@@ -3046,6 +3051,39 @@ void fn_80375A28(void *arg0) {
 s32 fn_80375B8C(void) {
     return 1;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8022CEE0(void);
+extern "C" void fn_80249608(void);
+extern "C" void fn_80229AB8(void);
+extern "C" void fn_8028B574(void);
+extern "C" void fn_8037D0E8(s32, s32);
+extern "C" s32 lbl_80570A58;
+extern "C" s32 lbl_8056FAC0;
+extern "C" s32 lbl_80570A5C;
+extern "C" u8 lbl_80510650[32];
+extern "C" void *lbl_80570A60;
+extern "C" void fn_80375DD0(void) {
+    if (lbl_80570A58 != 0) {
+        fn_8022CEE0();
+        if (lbl_8056FAC0 != 0) {
+            fn_80249608();
+        }
+        if (M2C_FIELD(lbl_80510650, s32 *, 0xC) != 0) {
+            fn_80229AB8();
+            fn_8028B574();
+            if (lbl_80570A5C == 0) {
+                fn_8037D0E8(M2C_FIELD(lbl_80510650, s32 *, 0xC), 0);
+            }
+        }
+        lbl_80570A58 = 0;
+        if (lbl_80570A60 != 0) {
+            delete (DelObj10 *)lbl_80570A60;
+        }
+        lbl_80570A60 = 0;
+    }
+}
+#pragma cplusplus reset
 
 void fn_80375E78(void) {
     M2C_UNK fn_80248F7C();
