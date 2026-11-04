@@ -46,7 +46,7 @@ s32 fn_80098A1C(Obj800988B0 *arg0, Msg800988B0 *arg1) {
     fn_800BC65C((s32) arg0->sub, arg0->unk1D0, arg1->unk8);
     return 1;
 }
-#pragma cplusplus reset
+
 s32 fn_80098A74(void *arg0, void *arg1) {
     extern const f32 lbl_80571B44;
 
