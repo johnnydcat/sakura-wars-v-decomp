@@ -602,19 +602,12 @@ void fn_803318A0(void *arg0, s8 arg1) {
 
 #pragma cplusplus on
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
-    struct S {
-        u16 a;
-        s8 b;
-    } s;
-    struct S *p = &s;
-    u32 v;
+    Pack803318B0 s;
 
-    v = arg0->slot17();
-    s.a = v >> 16;
-    s.b = v >> 8;
-    return p->b;
+    UnpackPack803318B0(&s, arg0->slot17());
+    return s.unk2;
 }
-
+#pragma cplusplus reset
 void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
     M2C_UNK fn_80331B90(void *, s32, u32);
     u16 glyph;
@@ -810,6 +803,50 @@ void *fn_80332210(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma sdata2_threshold 0
+#pragma dont_inline on
+s32 fn_80332250(M2C_UNK arg0, s32 arg1, void *arg2) {
+    f32 fn_80330770(void *);
+    f32 fn_80335280(void *);
+    s32 fn_80335360(void *);
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 var_f31;
+    s32 temp_r31;
+    s32 temp_r30;
+    s32 temp_r4;
+
+    switch (arg1) {
+    case 10:
+        temp_r31 = M2C_FIELD(arg2, s32 *, 0);
+        temp_f0 = M2C_FIELD(arg2, f32 *, 8);
+        fn_80330A20((void *) temp_r31, temp_f0, fn_80330A80((void *) temp_r31) + fn_80335280((void *) temp_r31));
+        return 3;
+    case 9:
+        temp_r30 = M2C_FIELD(arg2, s32 *, 0);
+        temp_r31 = fn_80335360((void *) temp_r30);
+        if (temp_r31 > 0) {
+            if (fn_803308C0((void *) temp_r30) != 0) {
+                var_f31 = fn_803308D0((void *) temp_r30);
+            } else {
+                var_f31 = fn_80330770((void *) temp_r30);
+            }
+            temp_f1 = fn_80330A70((void *) temp_r30);
+            temp_f3 = M2C_FIELD(arg2, f32 *, 8);
+            temp_f4 = temp_f1 - temp_f3;
+            temp_f1 = (f32) temp_r31 * var_f31;
+            temp_r4 = (s32) (temp_f4 / temp_f1);
+            temp_f0 = temp_f1 * (f32) (temp_r4 + 1);
+            fn_80330A30((void *) temp_r30, temp_f3 + temp_f0);
+        }
+        return 1;
+    }
+    return 0;
+}
+#pragma dont_inline off
 
 void fn_803325F0(M2C_UNK arg0, void *arg1) {
     f32 fn_80335280(void *);
