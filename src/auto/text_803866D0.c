@@ -613,6 +613,12 @@ void fn_8038DC1C(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0xE) = i;
 }
 
+void fn_8038DC5C(void *arg0, s32 arg1, f32 farg0) {
+    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
+        M2C_FIELD((f32 *)arg0 + arg1, f32 *, 0x20) = farg0;
+    }
+}
+
 void fn_8038DE78(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
