@@ -1649,6 +1649,14 @@ void __GXPEInit(void) {
     __peReg[5] |= 0xF;
 }
 
+void fn_803140A0(u32 arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, u32 *, 0x23C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x23C), arg0, 12, 18, 19);
+    M2C_FIELD(gx, u32 *, 0x24C) &= ~0x3000;
+}
+
 void fn_80314430(s32 arg0) {
     extern void *__GXData;
     ((struct { u8 pad[0x23C]; u32 a : 23; u32 b : 2; u32 c : 7; } *)__GXData)->b = arg0;
