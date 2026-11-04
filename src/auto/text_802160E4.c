@@ -3,6 +3,18 @@
 
 void fn_80292FDC(void);
 
+static inline s32 TRKStepCounted(void) {
+    extern u8 lbl_8044DF58[24];
+
+    return M2C_FIELD(lbl_8044DF58, s32 *, 4) == 0;
+}
+
+static inline void TRKStepDecrement(void) {
+    extern u8 lbl_8044DF58[24];
+
+    M2C_FIELD(lbl_8044DF58, s32 *, 8)--;
+}
+
 static inline void TRKDoStep(void) {
     extern u8 gTRKCPUState[1072];
     extern u8 lbl_8044DF58[24];
@@ -10,10 +22,8 @@ static inline void TRKDoStep(void) {
 
     M2C_FIELD(lbl_8044DF58, s32 *, 0) = 1;
     M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) = (M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) | 0x400) & ~0x8000;
-    switch (M2C_FIELD(lbl_8044DF58, s32 *, 4)) {
-    case 0:
-        M2C_FIELD(lbl_8044DF58, s32 *, 8)--;
-        break;
+    if (TRKStepCounted()) {
+        TRKStepDecrement();
     }
     TRKTargetSetStopped(0);
 }
@@ -591,23 +601,35 @@ u8 fn_80229940(void) {
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
-    extern u8 lbl_8044E4F0[];
-    s32 *p = (s32 *) lbl_8044E4F0;
+    extern struct {
+        s32 count;
+        void *name;
+        u8 a[0x340];
+        u8 b[0x400];
+        u8 c[0x100];
+        u8 d[0x20];
+        s32 e;
+        s32 f;
+        s32 g;
+        s32 h;
+        s32 i;
+        s32 j;
+    } lbl_8044E4F0;
 
-    p[1] = (s32) lbl_803CA768;
-    if (p[0] == 0) {
-        memset((u8 *) p + 8, 0, 0x340);
-        memset((u8 *) p + 0x348, 0, 0x400);
-        memset((u8 *) p + 0x748, 0xFF, 0x100);
-        memset((u8 *) p + 0x848, 0, 0x20);
-        M2C_FIELD(p, s32 *, 0x868) = 0;
-        M2C_FIELD(p, s32 *, 0x86C) = 0;
-        M2C_FIELD(p, s32 *, 0x870) = 0;
-        M2C_FIELD(p, s32 *, 0x874) = 0;
-        M2C_FIELD(p, s32 *, 0x878) = -1;
-        M2C_FIELD(p, s32 *, 0x87C) = 1;
+    lbl_8044E4F0.name = lbl_803CA768;
+    if (lbl_8044E4F0.count == 0) {
+        memset(lbl_8044E4F0.a, 0, 0x340);
+        memset(lbl_8044E4F0.b, 0, 0x400);
+        memset(lbl_8044E4F0.c, 0xFF, 0x100);
+        memset(lbl_8044E4F0.d, 0, 0x20);
+        lbl_8044E4F0.e = 0;
+        lbl_8044E4F0.f = 0;
+        lbl_8044E4F0.g = 0;
+        lbl_8044E4F0.h = 0;
+        lbl_8044E4F0.i = -1;
+        lbl_8044E4F0.j = 1;
     }
-    p[0] = p[0] + 1;
+    lbl_8044E4F0.count++;
 }
 
 void fn_80229AB8(void) {
