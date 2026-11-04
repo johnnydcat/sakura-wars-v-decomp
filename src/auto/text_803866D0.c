@@ -7333,6 +7333,20 @@ void fn_803AD064(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
+static inline s32 VReader_readCurrent(VReader *reader) {
+    extern u8 *lbl_8056FC10;
+    void *node;
+    u8 *data;
+
+    node = M2C_FIELD(reader->unk4, void **, 0);
+    if (node != NULL) {
+        data = (u8 *) node + 0xC;
+    } else {
+        data = lbl_8056FC10;
+    }
+    return reader->read(data + reader->unk8);
+}
+
 extern "C" s32 fn_803AD0C0(void *arg0) {
     extern u8 *lbl_8056FC10;
     VReader *reader = (VReader *) arg0;
