@@ -2192,6 +2192,33 @@ extern "C" void fn_8018FAF8(void *arg0) {
     M2C_FIELD(fn_800A6B60(), u32 *, 0x18) &= 0xF10F7FFF;
     ((void (*)(void *)) fn_801BE2D0)(arg0);
 }
+
+#pragma cplusplus off
+void fn_80190C30(void *arg0, s32 arg1) {
+    void fn_801A0DC8(s32, s32);
+    void fn_80190DE8(void *);
+    void fn_80190DF4(void *);
+    void fn_801912AC(void *);
+    void fn_8019EE44(void *);
+    extern void *lbl_8056FFC8;
+
+    if (arg1 >= 6) {
+        if (M2C_FIELD(arg0, s32 *, 0x60) <= 6) {
+            fn_801A0DC8(M2C_FIELD(GetUnk9C(), s32 *, 0x48), 0x19);
+            fn_80190DE8(arg0);
+            fn_80190DF4(arg0);
+        }
+        if (arg1 >= 8 && M2C_FIELD(arg0, s32 *, 0x60) <= 8) {
+            fn_801A0DC8(M2C_FIELD(GetUnk9C(), s32 *, 0x48), 0x1A);
+            fn_801A0DC8(M2C_FIELD(GetUnk9C(), s32 *, 0x48), 0x1B);
+            fn_801912AC(arg0);
+        }
+    }
+    fn_8019EE44(M2C_FIELD(lbl_8056FFC8, void **, 0x64));
+    M2C_FIELD(arg0, s32 *, 0x60) = arg1;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
