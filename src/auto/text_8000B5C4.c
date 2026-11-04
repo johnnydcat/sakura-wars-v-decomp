@@ -354,6 +354,21 @@ s32 fn_8000C308(void) {
     return 0;
 }
 
+s32 fn_8000C358(void) {
+    s32 fn_8000C10C(void);
+    s32 fn_8000C190(void);
+    s32 fn_8000C1C8(void);
+    M2C_UNK fn_8000BECC();
+
+    if (fn_8000C10C() == 0) {
+        if (fn_8000C1C8() != 0 || fn_8000C190() != 0) {
+            return 1;
+        }
+        fn_8000BECC();
+    }
+    return 0;
+}
+
 s32 fn_8000C3A8(void) {
     s32 fn_8000C10C(void);
     s32 fn_8000C190(void);
@@ -4061,6 +4076,8 @@ extern "C" void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
     }
 }
 
+#pragma cplusplus reset
+
 void fn_8001CDC8(void *arg0, void *arg1, void *arg2, u32 arg3) {
     for (; arg1 != NULL; arg1 = M2C_FIELD(arg1, void **, 0x9C)) {
         fn_8001F110(M2C_FIELD(arg0, void **, 0x8C), arg3);
@@ -4074,8 +4091,6 @@ void fn_8001CDC8(void *arg0, void *arg1, void *arg2, u32 arg3) {
         }
     }
 }
-
-#pragma cplusplus reset
 
 void fn_8001D20C(void *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
     s32 i;
