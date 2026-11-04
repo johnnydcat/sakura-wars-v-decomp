@@ -44,6 +44,23 @@ void fn_80080EBC(void *arg0) {
     }
 }
 
+s32 fn_80080EFC(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
+    void *fn_8000D760(s32);
+    void *fn_8008101C(void *, s32, s32, f32, f32, f32, f32, f32);
+    s32 temp_r31;
+    void *var_r4;
+
+    temp_r31 = M2C_FIELD(arg0, s32 *, 0x98);
+    M2C_FIELD(arg0, s32 *, 0x98) = temp_r31 + 1;
+    var_r4 = fn_8000D760(0x30);
+    if (var_r4 != NULL) {
+        var_r4 = fn_8008101C(var_r4, temp_r31, arg1, farg0, farg1, farg2, farg3, farg4);
+    }
+    M2C_FIELD(var_r4, void **, 0x2C) = M2C_FIELD(arg0, void **, 0x94);
+    M2C_FIELD(arg0, void **, 0x94) = var_r4;
+    return temp_r31;
+}
+
 s32 fn_80080FB0(void *arg0, u32 arg1) {
     s32 fn_800810A8(void *);
     void *var_r31;
