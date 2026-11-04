@@ -236,11 +236,11 @@ void __close_all(void) {
         }
         last = file;
         file = file->next_file;
-        if (last->unkC[0] != 0) {
+        if (last->unkC[1] != 0) {
             fn_8000D744(last);
         } else {
             last->file_kind = 3;
-            if (file != NULL && file->unkC[0] != 0) {
+            if (file != NULL && file->unkC[1] != 0) {
                 last->next_file = NULL;
             }
         }
@@ -1411,6 +1411,25 @@ s32 fn_80226958(void *arg0, const u8 *arg1, u32 arg2) {
     }
     M2C_FIELD(arg0, s32 *, 0x8) += arg2;
     M2C_FIELD(arg0, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 0x8);
+    return err;
+}
+
+s32 fn_802269FC(void *arg0, void *arg1, u32 arg2) {
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
+    s32 err;
+    u32 left;
+
+    err = 0;
+    if (arg2 == 0) {
+        return 0;
+    }
+    left = M2C_FIELD(arg0, s32 *, 0x4) - M2C_FIELD(arg0, s32 *, 0x8);
+    if (arg2 > left) {
+        err = 0x302;
+        arg2 = left;
+    }
+    fn_80224EF0(arg1, (u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x8) + 0xC, arg2);
+    M2C_FIELD(arg0, s32 *, 0x8) += arg2;
     return err;
 }
 
