@@ -43,6 +43,19 @@ struct DelObj : ObjBase {
 extern "C" void fn_80079B64(void *);
 #pragma cplusplus reset
 
+static inline void *GetBlendSource8007(void *arg0) {
+    void *temp;
+
+    if (M2C_FIELD(arg0, void **, 0xB4) != NULL) {
+        return M2C_FIELD(arg0, void **, 0xB4);
+    }
+    temp = M2C_FIELD(arg0, void **, 0x214);
+    if (temp != NULL && M2C_FIELD(arg0, u32 *, 0x9C) == 1) {
+        return (u8 *)temp + 0x9C;
+    }
+    return NULL;
+}
+
 #pragma dont_inline on
 void *fn_80079480(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_80093C3C(void *, void *, s32);
@@ -206,6 +219,7 @@ s32 fn_80079C30(void *arg0, f32 *arg1, f32 *arg2) {
     extern const f32 lbl_805718EC;
     s32 temp_r0;
     void *temp_r7;
+    f32 zero;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0xC8);
     if (temp_r0 == 0) {
@@ -215,11 +229,12 @@ s32 fn_80079C30(void *arg0, f32 *arg1, f32 *arg2) {
     if (temp_r7 == NULL) {
         return 0;
     }
-    arg1[0] = lbl_805718EC;
-    arg1[1] = lbl_805718EC;
+    zero = lbl_805718EC;
+    arg1[0] = zero;
+    arg1[1] = zero;
     arg1[2] = M2C_FIELD(temp_r7, s16 *, 0xC);
     arg1[3] = M2C_FIELD(temp_r7, s16 *, 0xE);
-    arg2[0] = lbl_805718EC - M2C_FIELD(temp_r7, f32 *, 0x18);
+    arg2[0] = zero - M2C_FIELD(temp_r7, f32 *, 0x18);
     arg2[2] = arg1[2] + M2C_FIELD(temp_r7, f32 *, 0x20);
     arg2[1] = arg1[1] - M2C_FIELD(temp_r7, f32 *, 0x1C);
     arg2[3] = arg1[3] + M2C_FIELD(temp_r7, f32 *, 0x24);
