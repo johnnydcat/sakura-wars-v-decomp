@@ -5322,6 +5322,21 @@ void fn_803AABF8(void *arg0) {
         }
     }
 }
+
+void fn_803AB03C(void *arg0, s32 arg1, s32 arg2) {
+    u8 sp8[0x2E8];
+    s32 temp_r31;
+
+    temp_r31 = ((s32 (*)(void)) fn_803A27C0)();
+    fn_803A7E00(sp8, arg1, arg2);
+    M2C_FIELD(sp8, s32 *, 0xC) = temp_r31 + 0x57FFA8;
+    M2C_FIELD(sp8, s32 *, 4) = temp_r31;
+    M2C_FIELD(sp8, s32 *, 0x1C) = temp_r31 + 0x53FFAC;
+    M2C_FIELD(sp8, s32 *, 0x14) = temp_r31 + 0x59FFA6;
+    M2C_FIELD(sp8, s32 *, 0x60) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = fn_803AA668(sp8, -1, arg0);
+}
+
 #pragma use_lmw_stmw reset
 void fn_803AB0E0(void *arg0) {
     M2C_UNK fn_803AA978(s32);
