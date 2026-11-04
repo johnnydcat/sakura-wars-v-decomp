@@ -3085,6 +3085,32 @@ void fn_800B84BC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800B84E4(void *arg0, void *arg1) {
+    VChild *child;
+    u8 *p;
+
+    child = M2C_FIELD(arg0, VChild **, 0x34);
+    if (child != NULL) {
+        child->v0B();
+        M2C_FIELD(arg0, void **, 0x34) = NULL;
+    }
+    if (M2C_FIELD(arg0, VChild **, 0x4C) != NULL) {
+        M2C_FIELD(arg0, VChild **, 0x4C)->v0B();
+        M2C_FIELD(arg0, void **, 0x4C) = NULL;
+    }
+    if (M2C_FIELD(arg0, VChild **, 0x48) != NULL) {
+        M2C_FIELD(arg0, VChild **, 0x48)->v03();
+        M2C_FIELD(arg0, void **, 0x48) = NULL;
+    }
+    p = M2C_FIELD(arg0, u8 **, 0x50);
+    while (p != NULL) {
+        M2C_FIELD(p, s32 *, 0x110) = 0;
+        p = M2C_FIELD(p, u8 **, 0x130);
+    }
+}
+#pragma cplusplus reset
+
 void fn_800B88B4(void *arg0) {
     void fn_800B8CB0(void *);
     void *var_r31;
