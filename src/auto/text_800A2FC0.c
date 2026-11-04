@@ -3501,6 +3501,19 @@ void fn_800BD600(void *arg0, s32 arg1) {
     } while (var_r31 < 4);
 }
 
+M2C_UNK fn_800BD848(s32 arg0, s32 arg1) {
+    u32 fn_8037EF34(u32);
+    u32 temp_r31;
+
+    if (arg1 != 0) {
+        temp_r31 = *(u32 *) arg1;
+        if (temp_r31 == fn_8037EF34(0x41534144)) {
+            M2C_FIELD(arg0, s32 *, 0x74) = arg1;
+        }
+    }
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 s32 fn_800BD9F0(void *arg0, u32 arg1) {
     s32 fn_800BD8AC(void *, u8 *);
