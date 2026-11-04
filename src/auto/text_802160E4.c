@@ -247,6 +247,23 @@ void __close_all(void) {
     }
 }
 
+s32 fn_802161FC(void) {
+    s32 fn_80217F8C(MslFile *);
+    extern MslFile __files[4];
+    s32 result;
+    MslFile *file;
+
+    result = 0;
+    file = __files;
+    while (file != NULL) {
+        if (file->file_kind != 0 && fn_80217F8C(file) != 0) {
+            result = -1;
+        }
+        file = file->next_file;
+    }
+    return result;
+}
+
 void __prep_buffer(FILE *file) {
     file->buffer_ptr = file->buffer;
     file->buffer_len = file->buffer_size;
