@@ -768,6 +768,18 @@ void fn_802A7530(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
 
+void fn_802A7840(s32 arg0, s32 arg1) {
+    M2C_UNK fn_802A7890(s32 *, u8 *, s32);
+    extern u8 lbl_8048CB80[];
+    s32 sp8[4];
+
+    sp8[0] = arg0;
+    sp8[2] = arg1;
+    sp8[1] = 0x4000;
+    sp8[3] = 0x4000;
+    fn_802A7890(sp8, lbl_8048CB80, 0x155E0);
+}
+
 u8 fn_802A7A40(void) {
     extern u8 lbl_805701B0;
     return lbl_805701B0;
