@@ -758,8 +758,6 @@ void fn_8015E898(void) {
 
 #pragma cplusplus on
 extern "C" void fn_8015E89C(void *arg0) {
-    extern f32 lbl_805730D8;
-    extern f32 lbl_80573100;
     void *temp;
 
     fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14), 0x15, 0, -1, *(const f32 *) &lbl_805730D8, *(const f32 *) &lbl_805730D8);
