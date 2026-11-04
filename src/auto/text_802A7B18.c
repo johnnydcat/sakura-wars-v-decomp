@@ -56,11 +56,11 @@ extern "C" s32 fn_802A7E90(void *arg0) {
         u8 unk36C[0x1C];
         VNode *head;
     };
+    VNode *var_r31;
+    VNode *end;
     Self *self = (Self *) arg0;
     u32 sp8;
     VNode *temp_r3;
-    VNode *end;
-    VNode *var_r31;
 
     fn_80294060(fn_802939F0(), self->unk36C, fn_802A7D80);
     for (;;) {
