@@ -3075,6 +3075,29 @@ void fn_8001595C(void) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
+void fn_80015A54(void) {
+    M2C_UNK fn_8000E998();
+    M2C_UNK fn_800147A0();
+    M2C_UNK fn_8035FCAC();
+    M2C_UNK fn_8035FDFC();
+    M2C_UNK fn_8035FE0C();
+    M2C_UNK fn_80372DA8();
+
+    fn_8000E998();
+    fn_80372DA8();
+    if (fn_8000F1C8() != 0) {
+        fn_8035FE0C();
+        fn_8035FCAC();
+    } else {
+        fn_8035FDFC();
+    }
+    fn_800147A0();
+    fn_800106AC();
+}
+#pragma pop
+
 void fn_80015CE4(void) {
     M2C_UNK fn_8035FD5C();
     M2C_UNK fn_80372E6C();
