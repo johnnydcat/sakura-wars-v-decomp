@@ -10745,6 +10745,15 @@ void fn_801247D0(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_80124870(void *arg0) {
+    if (Actor_IsKind(arg0, 1)) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x1C);
+    }
+    fn_8018DC50(arg0);
+}
+#pragma cplusplus reset
+
 void fn_801248D0(void *arg0) {
     s32 fn_801CC084(s32);
     extern s32 lbl_8056FFBC;
