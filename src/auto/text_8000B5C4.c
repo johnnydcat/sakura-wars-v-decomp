@@ -1590,6 +1590,17 @@ void fn_80015D90(void) {
     lbl_8056FD20 = 0;
 }
 
+void fn_80016094(void *arg0) {
+    void fn_800169C8(void *);
+    void *temp;
+
+    temp = M2C_FIELD(arg0, void **, 0x44);
+    if (temp == NULL) {
+        return;
+    }
+    fn_800169C8(temp);
+}
+
 void fn_800160A8(s32 arg0) {
     extern s32 lbl_8056EC68;
     lbl_8056EC68 = arg0;
