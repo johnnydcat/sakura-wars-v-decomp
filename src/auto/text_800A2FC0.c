@@ -2708,6 +2708,30 @@ M2C_UNK fn_800B6C20(s32 arg0) {
     fn_80362968(lbl_805709A0);
 }
 
+M2C_UNK fn_800B72FC(void *arg0) {
+    typedef struct Node {
+        u8 pad[0xF8];
+        struct Node *owner;
+        struct Node *head;
+        struct Node *prev;
+        struct Node *next;
+    } Node;
+    Node *node = arg0;
+
+    if (node->owner != NULL && node->owner->head == node) {
+        node->owner->head = node->next;
+    }
+    if (node->prev != NULL) {
+        node->prev->next = node->next;
+    }
+    if (node->next != NULL) {
+        node->next->prev = node->prev;
+    }
+    node->prev = NULL;
+    node->next = NULL;
+    node->owner = NULL;
+}
+
 void fn_800B7358(void) {
 
 }
@@ -3350,6 +3374,24 @@ void *fn_800BC744(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     M2C_FIELD(arg0, void **, 0x34) = var_r4;
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    return arg0;
+}
+
+void *fn_800BC7FC(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800177E8(void *, s32);
+    void fn_800BC8F0(void *);
+    extern M2C_UNK lbl_803EC788[14];
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, s32 *, 0) = 0x5845544D;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC788;
+    fn_800BC8F0(arg0);
+    M2C_FIELD(arg0, s32 *, 0x40) = arg2;
+    if (arg2 == 0) {
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+    } else {
+        M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    }
     return arg0;
 }
 
@@ -6427,6 +6469,23 @@ void fn_800DFDF0(void *arg0) {
 
 void fn_800E0904(void) {
 
+}
+
+void fn_800E21C8(void *arg0) {
+    s32 fn_800193A4();
+    s32 fn_80019FEC();
+    M2C_UNK fn_800E1D9C(void *);
+    M2C_UNK fn_800E1EC4(void *);
+    M2C_UNK fn_800E2080(void *);
+
+    if (fn_80019FEC() == 0 && fn_800193A4() == 0) {
+        if (M2C_FIELD(arg0, u32 *, 0) < 5) {
+            fn_800E1D9C(arg0);
+        } else {
+            fn_800E1EC4(arg0);
+            fn_800E2080(arg0);
+        }
+    }
 }
 
 void fn_800E2234(void) {
