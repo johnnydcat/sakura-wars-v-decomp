@@ -1661,6 +1661,14 @@ void fn_80225588(void) {
     M2C_UNK OSResetSystem(M2C_UNK, M2C_UNK, M2C_UNK);
     OSResetSystem(0, 0, 0);
 }
+
+void TRKEXICallBack(s16 arg0, void *ctx) {
+    M2C_UNK OSEnableScheduler();
+    void TRKLoadContext(void *, s32);
+    OSEnableScheduler();
+    TRKLoadContext(ctx, 0x500);
+}
+
 #pragma dont_inline off
 
 void TRKUARTInterruptHandler(void) {
