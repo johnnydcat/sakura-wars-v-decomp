@@ -1,13 +1,6 @@
 /* Functions from 0x8007E81C to 0x8007F3BC, found by decomp-toolkit. */
 #include "common.h"
 
-static inline void clearFlagAndDecA8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) &= ~0x40;
-    if (M2C_FIELD(arg0, s32 *, 0xA8) != 0) {
-        M2C_FIELD(arg0, s32 *, 0xA8) -= 1;
-    }
-}
-
 void *fn_8007E81C(void *arg0, void *arg1) {
     void fn_80093C3C();
     void fn_8007E8AC(void *);
@@ -123,6 +116,31 @@ void fn_8007EB34(void *arg0) {
     fn_8036ED44(M2C_FIELD(arg0, s32 *, 0xB0), lbl_80571928, lbl_80571928, lbl_8057192C, lbl_80571934);
 }
 
+void fn_8007EBE0(void *arg0) {
+    void fn_8001003C(void *);
+    void *obj;
+    void (*fn)(void *);
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x80) {
+        fn_8001003C((u8 *)arg0 + 0xAC);
+        obj = M2C_FIELD(arg0, void **, 0xC4);
+        if (obj != NULL) {
+            fn = (void (*)(void *)) M2C_FIELD(obj, void ***, 0x10);
+            fn = (void (*)(void *)) M2C_FIELD((void *) fn, void **, 0x14);
+            fn(obj);
+            M2C_FIELD(arg0, void **, 0xC4) = NULL;
+        }
+        obj = M2C_FIELD(arg0, void **, 0xC8);
+        if (obj != NULL) {
+            fn = (void (*)(void *)) M2C_FIELD(obj, void ***, 0x10);
+            fn = (void (*)(void *)) M2C_FIELD((void *) fn, void **, 0x14);
+            fn(obj);
+            M2C_FIELD(arg0, void **, 0xC8) = NULL;
+        }
+        M2C_FIELD(arg0, s32 *, 0xA8) = 3;
+        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000;
+    }
+}
 
 void fn_8007EC78(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x4000) {
