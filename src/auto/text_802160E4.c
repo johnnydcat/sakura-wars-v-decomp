@@ -77,6 +77,23 @@ static inline void *inline_8023D288(void *table, s8 *name) {
     return NULL;
 }
 
+typedef struct UnkInner8048A048 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+} UnkInner8048A048;
+
+typedef struct Unk8048A038 {
+    s32 unk0;
+    s32 unk4;
+    void *unk8;
+    s32 unkC;
+    UnkInner8048A048 unk10;
+} Unk8048A038;
+
 static inline s32 inline_8025A390(void *arg0) {
     extern void *lbl_80472384[];
 
@@ -4395,6 +4412,36 @@ void fn_8025A3C4(s32 *arg0) {
 
 s32 fn_8025B0B8(void) {
     return 0;
+}
+
+void fn_8025DE08(void) {
+    extern void fn_8025A3F0();
+    extern void fn_8025A8D0();
+    extern void fn_8025AD5C();
+    extern void fn_8025AF9C();
+    extern void fn_8025F81C();
+    extern void fn_8025FE6C();
+    extern void fn_80260324();
+    extern void fn_8026077C();
+    extern void *lbl_80473A00[8];
+    extern void *lbl_80473A20[8];
+
+    lbl_80473A00[0] = fn_8025A3F0;
+    lbl_80473A00[1] = fn_8025AD5C;
+    lbl_80473A00[2] = fn_8025A8D0;
+    lbl_80473A00[3] = fn_8025AF9C;
+    lbl_80473A00[4] = fn_8025A3F0;
+    lbl_80473A00[5] = fn_8025AD5C;
+    lbl_80473A00[6] = fn_8025A8D0;
+    lbl_80473A00[7] = fn_8025A8D0;
+    lbl_80473A20[0] = fn_8025F81C;
+    lbl_80473A20[1] = fn_80260324;
+    lbl_80473A20[2] = fn_8025FE6C;
+    lbl_80473A20[3] = fn_8026077C;
+    lbl_80473A20[4] = fn_8025F81C;
+    lbl_80473A20[5] = fn_80260324;
+    lbl_80473A20[6] = fn_8025FE6C;
+    lbl_80473A20[7] = fn_8025FE6C;
 }
 
 void fn_8025DEB8(void) {
