@@ -42,6 +42,11 @@ typedef struct {
 
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
+struct VGroup {
+    u8 pad0[8];
+    u8 list[8];
+    u16 count;
+};
 struct VNode {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
