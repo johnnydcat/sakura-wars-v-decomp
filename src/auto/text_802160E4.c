@@ -8123,6 +8123,9 @@ void fn_8025494C(s32 *arg0) {
     extern void *lbl_80471D98[];
     void (*temp_r12)(s32, s32);
     s32 var_r0;
+    s32 temp_r5;
+    s32 temp_r0;
+    s32 temp_r4;
 
     if (lbl_80471D98[arg0[1] * 2] == NULL) {
         var_r0 = 0;
@@ -8131,10 +8134,15 @@ void fn_8025494C(s32 *arg0) {
     } else {
         var_r0 = arg0[9] != 0;
     }
-    if (var_r0 == 1 && arg0[2] != 0) {
-        temp_r12 = M2C_FIELD(arg0[2], void (**)(s32, s32), 0x14);
-        if (temp_r12 != NULL) {
-            temp_r12(arg0[9], arg0[5]);
+    if (var_r0 == 1) {
+        temp_r5 = arg0[2];
+        temp_r0 = arg0[9];
+        temp_r4 = arg0[5];
+        if (temp_r5 != 0) {
+            temp_r12 = M2C_FIELD(temp_r5, void (**)(s32, s32), 0x14);
+            if (temp_r12 != NULL) {
+                temp_r12(temp_r0, temp_r4);
+            }
         }
     }
 }
