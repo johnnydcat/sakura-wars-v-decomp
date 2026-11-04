@@ -85,6 +85,19 @@ struct VTask {
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16();
 };
+struct VValue {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual u64 v13();
+};
+extern "C" M2C_UNK fn_80063770(void *);
+extern "C" void fn_8006905C(void *);
+extern "C" void fn_8006965C(void *);
+extern "C" s32 fn_800B4718(void *);
+extern "C" f32 fn_800B4758(void *);
+extern "C" void fn_8036EBB0(void *, s32);
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" void fn_800121F0(s32);
