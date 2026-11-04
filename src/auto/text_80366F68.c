@@ -2,6 +2,18 @@
 #include "common.h"
 
 
+static inline void Vec4_copy(f32 *dst, const f32 *src) {
+    f32 x = src[0];
+    f32 y = src[1];
+    f32 z = src[2];
+    f32 w = src[3];
+
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = w;
+}
+
 typedef struct {
     s32 count;
     void *owner;
