@@ -1193,16 +1193,14 @@ void __msl_runtime_constraint_violation_s(void) {
     }
 }
 
-void fn_80220964(s32 arg0) {
-    M2C_UNK fn_80224240(s32 *);
-    M2C_UNK fn_802242C8(s32);
+f64 fn_80220964(f64 x, s32 arg0) {
+    f64 fn_80224240(f64, s32 *);
+    f64 fn_802242C8(f64, s32);
     s32 sp8;
-    s32 temp_r3;
 
-    fn_80224240(&sp8);
-    temp_r3 = sp8 + arg0;
-    sp8 = temp_r3;
-    fn_802242C8(temp_r3);
+    x = fn_80224240(x, &sp8);
+    sp8 += arg0;
+    return fn_802242C8(x, sp8);
 }
 
 #pragma push
