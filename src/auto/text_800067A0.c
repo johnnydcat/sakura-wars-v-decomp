@@ -1,6 +1,30 @@
 /* Functions from 0x800067A0 to 0x8000B590, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void destroy();
+};
+extern "C" M2C_UNK fn_80017824(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+#pragma cplusplus reset
+
+extern u8 lbl_803DCA40[];
+
 
 typedef struct {
     union {
@@ -353,16 +377,18 @@ void fn_80009B38(void) {
 }
 
 #pragma dont_inline on
-M2C_UNK fn_80009C68(s32 arg0) {
+s32 fn_80009C68(s32 arg0) {
     extern const IdEntry lbl_803B32F8[];
     s32 i;
+    s32 result;
 
     for (i = 0; i < 9; i++) {
         if (arg0 == lbl_803B32F8[i].a) {
             return lbl_803B32F8[i].b;
         }
     }
-    fn_80009C68(0);
+    result = fn_80009C68(0);
+    return result;
 }
 
 void fn_80009CB4(void) {
