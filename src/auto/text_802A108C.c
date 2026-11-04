@@ -722,6 +722,15 @@ void fn_802A6CF0(s32 arg0, s32 arg1) {
     fn_80351AB0(temp_r31);
 }
 
+void fn_802A6D70(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_8029B430();
+    M2C_UNK fn_8029B560(s32, s32, s32, s32);
+    M2C_UNK fn_8029B690(s32, s32, s32, s32);
+
+    fn_8029B560(fn_8029B430(), arg0, arg1, arg2);
+    fn_8029B690(fn_8029B430(), arg0, arg1, arg2);
+}
+
 void fn_802A6E70(void *arg0) {
     s32 *p = (s32 *) arg0;
 
