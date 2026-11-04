@@ -14,6 +14,14 @@ static u8 s_saved30[0x40];
 
 void fn_80292FDC(void);
 
+static inline void subAddTime(s32 *sub, s32 value, s32 *out) {
+    s32 fn_802865DC(s32, s32, s32);
+
+    if (sub[0] != 0) {
+        *out += fn_802865DC(sub[9], value, sub[10]);
+    }
+}
+
 typedef struct U64Pair {
     u64 a;
     u64 b;
