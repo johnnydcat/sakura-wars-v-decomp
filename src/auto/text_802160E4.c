@@ -116,6 +116,14 @@ typedef struct Unk8048A038 {
     UnkInner8048A048 unk10;
 } Unk8048A038;
 
+static inline void inline_80287830(UnkInner8048A048 *q) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+
+    memset(q, 0, 0x528);
+    q->unk4 = 8;
+    q->unk14 = 1;
+}
+
 static inline s32 inline_8025A390(void *arg0) {
     extern void *lbl_80472384[];
 
