@@ -291,7 +291,7 @@ M2C_UNK fn_8015B0A8(void *arg0) {
         M2C_FIELD(buf, f32 *, 0x10) = M2C_FIELD(obj, f32 *, 0xA0);
         M2C_FIELD(buf, f32 *, 0x4) = a;
         buf[0] = 1;
-        M2C_FIELD(buf, f32 *, 0x14) = M2C_FIELD(arg0, f32 *, 0x1A0 + i * 4);
+        M2C_FIELD(buf, f32 *, 0x14) = ((f32 *) arg0)[i + 0x68];
         M2C_FIELD(buf, f32 *, 0x8) = b;
         M2C_FIELD(buf, f32 *, 0xC) = a;
         fn_8037EDD0((u8 *) obj + 0x184, buf, 0x18);
@@ -699,6 +699,36 @@ void fn_8015CCC0(void *arg0) {
 void fn_8015CEE0(void *arg0, s32 arg1) {
     fn_8015D0DC(arg0);
     fn_8015D018(arg0, arg1);
+}
+
+void fn_8015D018(void *arg0, u32 arg1) {
+    void *fn_8000D7B8(s32);
+    void *fn_8000D760(s32);
+    M2C_UNK fn_8000ED4C(const char *, ...);
+    extern const char lbl_803C04D8[];
+    s32 off;
+    u32 i;
+    void *obj;
+
+    M2C_FIELD(arg0, u32 *, 0x54) = arg1;
+    M2C_FIELD(arg0, void **, 0x50) = fn_8000D7B8(arg1 * 4);
+    if (M2C_FIELD(arg0, void **, 0x50) != NULL) {
+        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x54); off += 4, i++) {
+            obj = fn_8000D760(0x9C);
+            if (obj != NULL) {
+                obj = fn_8015C634(obj);
+            }
+            *(void **) (M2C_FIELD(arg0, u8 **, 0x50) + off) = obj;
+            if (*(void **) (M2C_FIELD(arg0, u8 **, 0x50) + off) == NULL) {
+                goto fail;
+            }
+        }
+        return;
+    }
+fail:
+    fn_8015D0DC(arg0);
+    fn_8000ED4C(lbl_803C04D8);
+    M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
 }
 
 #pragma cplusplus on
