@@ -42,6 +42,8 @@ struct VBase4 {
     virtual void v12(); virtual void v13();
 };
 extern "C" void fn_80022978(void *);
+extern "C" M2C_UNK fn_8037D388(s32, s32, s32);
+extern "C" s32 lbl_8056FDA0;
 #pragma cplusplus reset
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
@@ -5277,12 +5279,9 @@ void fn_8003F9D0(void *arg0, void *arg1, f32 farg0) {
     f32 x;
 
     p = M2C_FIELD(*M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x40), void ***, 4), void **, 4);
-    y = M2C_FIELD(arg0, f32 *, 0x74) * farg0 + SwapF32_8004747C(M2C_FIELD(p, f32 *, 8));
-    x = M2C_FIELD(arg0, f32 *, 0x70) * farg0 + SwapF32_8004747C(M2C_FIELD(p, f32 *, 4));
-    M2C_FIELD(arg1, f32 *, 4) = y;
-    M2C_FIELD(arg1, f32 *, 0) = x;
-    M2C_FIELD(arg1, f32 *, 8) = lbl_80571230;
-    M2C_FIELD(arg1, f32 *, 0xC) = lbl_80571234;
+    y = M2C_FIELD(arg0, f32 *, 0x74) * farg0 + SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 8));
+    x = M2C_FIELD(arg0, f32 *, 0x70) * farg0 + SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 4));
+    SetVec4_80046DF0(arg1, x, y, lbl_80571230, lbl_80571234);
 }
 
 f32 fn_8003FB24(const f32 *arg0) {
