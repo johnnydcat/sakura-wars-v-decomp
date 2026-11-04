@@ -855,14 +855,14 @@ void *fn_8036AA5C(void *arg0, s32 arg1) {
 }
 
 void fn_8036AAC8(s32 arg0) {
-    M2C_UNK fn_8036AB70();
-    M2C_UNK fn_8036ABC8(s32);
-    M2C_UNK fn_8036ACC8(s32);
+    void fn_8036AB70(void *);
+    void fn_8036ABC8(void *);
+    void fn_8036ACC8(void *);
     M2C_UNK fn_8036AD20(s32);
     M2C_UNK fn_8036ADDC(s32);
-    fn_8036AB70();
-    fn_8036ABC8(arg0);
-    fn_8036ACC8(arg0);
+    fn_8036AB70((void *)arg0);
+    fn_8036ABC8((void *)arg0);
+    fn_8036ACC8((void *)arg0);
     fn_8036AD20(arg0);
     fn_8036ADDC(arg0);
 }
