@@ -501,13 +501,19 @@ void fn_8029BE10(void *arg0) {
     extern f32 lbl_8057506C;
     extern f32 lbl_80575068;
     extern f32 lbl_80575070;
+    f32 rate;
+    f32 unit;
+    f32 pitch;
 
-    M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[0x7F];
+    rate = lbl_80575070 * lbl_80575068;
+    unit = lbl_8057506C;
+    pitch = lbl_803D5410[0x7F];
+    M2C_FIELD(arg0, f32 *, 0x10) = pitch;
     M2C_FIELD(arg0, s16 *, 0x16) = 0;
-    M2C_FIELD(arg0, f32 *, 8) = lbl_8057506C;
+    M2C_FIELD(arg0, f32 *, 8) = unit;
     M2C_FIELD(arg0, u8 *, 0x14) = 0x7F;
-    M2C_FIELD(arg0, f32 *, 0xC) = lbl_8057506C;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_80575070 * lbl_80575068;
+    M2C_FIELD(arg0, f32 *, 0xC) = unit;
+    M2C_FIELD(arg0, f32 *, 4) = rate;
     M2C_FIELD(arg0, s32 *, 0) = 0;
 }
 
@@ -515,13 +521,19 @@ void fn_8029BE60(void *arg0, f32 arg1) {
     extern f32 lbl_803D5410[128];
     extern f32 lbl_8057506C;
     extern f32 lbl_80575070;
+    f32 rate;
+    f32 unit;
+    f32 pitch;
 
-    M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[0x7F];
+    rate = lbl_80575070 * arg1;
+    unit = lbl_8057506C;
+    pitch = lbl_803D5410[0x7F];
+    M2C_FIELD(arg0, f32 *, 0x10) = pitch;
     M2C_FIELD(arg0, s16 *, 0x16) = 0;
-    M2C_FIELD(arg0, f32 *, 8) = lbl_8057506C;
+    M2C_FIELD(arg0, f32 *, 8) = unit;
     M2C_FIELD(arg0, u8 *, 0x14) = 0x7F;
-    M2C_FIELD(arg0, f32 *, 0xC) = lbl_8057506C;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_80575070 * arg1;
+    M2C_FIELD(arg0, f32 *, 0xC) = unit;
+    M2C_FIELD(arg0, f32 *, 4) = rate;
     M2C_FIELD(arg0, s32 *, 0) = 0;
 }
 
@@ -1039,11 +1051,71 @@ s32 fn_8029F080(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0xA8) + 0x38;
 }
 
+void fn_8029F090(u8 *arg0) {
+    M2C_UNK OSCreateAlarm(void *);
+    u64 OSGetTime();
+    M2C_UNK fn_8034B030(void *, u64, u64, void *);
+    void fn_8029F130();
+
+    if (*arg0 == 0) {
+        OSCreateAlarm(arg0 + 8);
+        fn_8034B030(arg0 + 8, OSGetTime(), (*(u32 *) 0x800000F8 / 4 / 125000 * 6666667) / 8000, fn_8029F130);
+        *arg0 = 1;
+    }
+}
+
+void fn_8029F230(SeqReader *arg0, SeqHeader *arg1) {
+    arg0->unk0 = NULL;
+    arg0->unk4 = NULL;
+    if (IsValidSeqHeader(arg1)) {
+        arg0->unk0 = arg1;
+        arg0->unk4 = (void *) (arg1->unk10 + (u32) arg1);
+    }
+}
+
 void *fn_8029F2A0(void *arg0) {
     void *p;
 
     p = M2C_FIELD(arg0, void **, 4);
     return (void *) (M2C_FIELD(p, s32 *, 8) + (s32) p);
+}
+
+s32 fn_8029F2B0(void **arg0, const char *arg1, s32 *arg2) {
+    s32 fn_8021C64C(const char *, void *, u32);
+    u32 strlen(const char *);
+    u8 *header;
+    u8 *base;
+    u8 *entry;
+    u8 *cursor;
+    u32 count;
+    u32 len;
+    u32 i;
+
+    header = *arg0;
+    base = header + M2C_FIELD(header, u32 *, 0x18);
+    if (base == NULL) {
+        return 0;
+    }
+    count = M2C_FIELD(base, u32 *, 8);
+    len = strlen(arg1);
+    cursor = base;
+    for (i = 0; i < count; i++) {
+        entry = base + M2C_FIELD(cursor, u32 *, 0xC);
+        if (len == M2C_FIELD(entry, u32 *, 0xC) && fn_8021C64C(arg1, entry + 0x10, len) == 0) {
+            *arg2 = M2C_FIELD(entry, s32 *, 8);
+            return 1;
+        }
+        cursor += 4;
+    }
+    return 0;
+}
+
+void fn_8029F370(void) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        lbl_8048C208[i] = 0xFFFF;
+    }
 }
 
 void fn_8029FA60(void *arg0, s32 arg1, s32 arg2) {
@@ -1083,18 +1155,20 @@ s32 fn_8029FAE0(void *arg0) {
     return 1;
 }
 
-void fn_8029FCA0(void *arg0, u8 arg1) {
+void fn_8029FCA0(void *const arg0, u8 arg1) {
     M2C_UNK fn_802A1810(s32, u8);
     s32 fn_802A7B20();
     M2C_UNK fn_803519D0(s32);
     M2C_UNK fn_80351AB0(s32);
     s32 i;
+    s32 obj;
 
     fn_803519D0(fn_802A7B20() + 0x354);
     M2C_FIELD(arg0, u8 *, 0xCE) = arg1;
     for (i = 0; i < 0x10; i++) {
-        if (M2C_FIELD(arg0, s32 *, 0x100 + i * 4) != 0) {
-            fn_802A1810(M2C_FIELD(arg0, s32 *, 0x100 + i * 4), arg1);
+        obj = ((s32 *) ((u8 *) arg0 + 0x100))[i];
+        if (obj != 0) {
+            fn_802A1810(obj, arg1);
         }
     }
     fn_80351AB0(fn_802A7B20() + 0x354);
