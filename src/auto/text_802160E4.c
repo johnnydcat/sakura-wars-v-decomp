@@ -2934,6 +2934,17 @@ void fn_8022FCBC(void) {
 
 }
 
+s32 fn_8022FDA0(void *arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 value;
+
+    fn_802371E4();
+    value = M2C_FIELD(arg0, s32 *, 0x18);
+    fn_802371E8();
+    return value;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8022FEE8(s32 arg0) {
     return M2C_FIELD((void *)arg0, s8 *, 0x4D);
