@@ -7801,7 +7801,9 @@ s32 fn_801BE694(void *arg0, void *arg1) {
     return 0;
 }
 
+#pragma push
 #pragma cplusplus on
+#pragma dont_inline off
 extern "C" void fn_801BE6E0(ActorVt *arg0) {
     if (ActorHasFlag100(arg0) == 0) {
         M2C_FIELD(arg0, s32 *, 0x48) = 2;
@@ -7811,7 +7813,7 @@ extern "C" void fn_801BE6E0(ActorVt *arg0) {
         M2C_FIELD(arg0, s32 *, 0x54) &= 0xFFFEFFFF;
     }
 }
-#pragma cplusplus off
+#pragma pop
 s32 fn_801BEBE8(void *arg0) {
     s32 fn_80169618(s32, s32);
     s32 fn_801C0C48(void *);
