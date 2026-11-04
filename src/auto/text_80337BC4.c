@@ -2868,21 +2868,14 @@ u8 *fn_80365348(u8 *arg0, u32 arg1) {
 u8 fn_803653D4(void *arg0, u32 arg1) {
     s32 fn_80365460(void *);
     s32 fn_80365758(void *);
-    s32 limit;
 
     if (fn_80365460(arg0) == 0) {
         return M2C_FIELD(arg0, u16 *, 0xDDC);
     }
-    if (arg1 >= 0x20) {
-        limit = 0x80;
-        if (fn_80365758(arg0) != 0) {
-            limit = 0x100;
-        }
-        if ((s32)arg1 <= limit) {
-            return (M2C_FIELD(arg0, u8 **, 0xE4C) + arg1)[-0x20];
-        }
+    if (arg1 < 0x20 || (s32)arg1 > (fn_80365758(arg0) ? 0x100 : 0x80)) {
+        return M2C_FIELD(arg0, u16 *, 0xDDC);
     }
-    return M2C_FIELD(arg0, u16 *, 0xDDC);
+    return *(u8 *)(arg1 + M2C_FIELD(arg0, u32 *, 0xE4C) - 0x20);
 }
 
 s32 fn_80365460(void *arg0) {
