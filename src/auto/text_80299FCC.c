@@ -1359,7 +1359,7 @@ void fn_8029E880(void *arg0, s32 arg1) {
     void fn_802C3C90(s32, s32, void *);
     void fn_8029EC30(void);
     void fn_8029ED40(s32, s32);
-    void fn_8029EE30(void);
+    void fn_8029EE30(s32, s32);
 
     switch (arg1) {
     case 1:
