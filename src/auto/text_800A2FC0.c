@@ -1615,7 +1615,7 @@ void *fn_800B4944(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg
     return arg0;
 }
 
-void fn_800B49B4(struct { void *vt; f32 unk4; s32 unk8; s32 unkC; s32 unk10; } *arg0) {
+void *fn_800B49B4(struct { void *vt; f32 unk4; s32 unk8; s32 unkC; s32 unk10; } *arg0) {
     extern u8 lbl_803EC440[];
     extern f32 lbl_80571DD0;
 
@@ -1624,6 +1624,7 @@ void fn_800B49B4(struct { void *vt; f32 unk4; s32 unk8; s32 unkC; s32 unk10; } *
     arg0->unk10 = 0;
     arg0->unkC = 0;
     arg0->unk8 = 0;
+    return arg0;
 }
 
 void *fn_800B49DC(void *arg0, s32 arg1) {
@@ -3016,6 +3017,20 @@ void fn_800C5F60(void *arg0) {
     fn_800C5FAC();
     fn_800C685C(arg0, 1, 1, 1);
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFFB);
+}
+
+void fn_800C7790(s32 arg0, s32 arg1, s32 arg2) {
+    extern void (*lbl_8056FE98)(s32, s32, s32);
+    extern s32 lbl_8056FE9C;
+    extern s32 lbl_8056FEA0;
+    extern s32 lbl_8056FEA4;
+
+    lbl_8056FE9C = arg1;
+    lbl_8056FEA0 = arg2;
+    lbl_8056FEA4 = 1;
+    if (lbl_8056FE98 != NULL) {
+        lbl_8056FE98(arg0, arg1, arg2);
+    }
 }
 
 #pragma use_lmw_stmw on
