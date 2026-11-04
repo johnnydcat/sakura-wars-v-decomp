@@ -101,6 +101,19 @@ void *fn_80294970(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80294DC0(void *arg0, s16 arg1) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level = OSDisableInterrupts();
+
+    if (M2C_FIELD(arg0, void **, 0) == NULL) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    SetField96(arg0, arg1);
+    OSRestoreInterrupts(level);
+}
+
 void fn_802952B0(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -249,6 +262,17 @@ void fn_802963D0(void *arg0, u16 *arg1) {
     buf[7].value = arg1[7];
     buf[7].zero = 0;
     fn_80297320(arg0, buf);
+}
+
+void fn_80296F90(void *arg0, s32 arg1) {
+    u32 x = 0x8000;
+
+    M2C_FIELD(arg0, u16 *, 8) = x;
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s8 *, 0xC) = 1;
+    M2C_FIELD(arg0, u16 *, 0xE) = x;
+    M2C_FIELD(arg0, u16 *, 0xA) = 0;
 }
 
 void *fn_802976A0(void) {
