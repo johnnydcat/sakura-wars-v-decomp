@@ -7108,12 +7108,12 @@ s32 fn_8024DEC8(void) {
 
 #pragma dont_inline on
 M2C_UNK fn_8024DEF4(void *arg0, s32 arg1) {
-    M2C_UNK fn_80240AF0(void *);
+    M2C_UNK fn_80240AF0(void *, s32);
     void *ptr;
 
     ptr = M2C_FIELD(arg0, void **, 0x64);
     if (ptr != NULL) {
-        return fn_80240AF0(ptr);
+        return fn_80240AF0(ptr, arg1);
     }
     return (M2C_UNK) ptr;
 }
