@@ -2752,6 +2752,26 @@ void fn_803162F0(u32 arg0, u32 arg1) {
     gx->bpSentNot = 0;
 }
 
+M2C_UNK fn_80316340(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    extern void *__GXData;
+    struct {
+        u8 pad0[2];
+        u16 bpSentNot;
+        u8 pad4[0x1BC];
+        u32 tevKsel[8];
+    } *gx;
+    u32 reg;
+
+    gx = __GXData;
+    reg = gx->tevKsel[arg0];
+    reg = __rlwimi(reg, arg1, 0, 30, 31);
+    reg = __rlwimi(reg, arg2, 2, 28, 29);
+    gx->tevKsel[arg0] = reg;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = gx->tevKsel[arg0];
+    gx->bpSentNot = 0;
+}
+
 void fn_80316380(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern void *__GXData;
     u32 *kcol;
@@ -2904,12 +2924,12 @@ void fn_80316AC0(s32 arg0, s32 arg1) {
     u32 reg;
     u32 old;
 
-    old = M2C_FIELD(gx, u32 *, 0x22C);
-    reg = old;
+    reg = M2C_FIELD(gx, u32 *, 0x22C);
+    old = reg;
     reg = __rlwimi(reg, lbl_804227A8[arg0], 0, 29, 31);
     reg = __rlwimi(reg, arg1, 3, 26, 28);
     M2C_FIELD(gx, u32 *, 0x22C) = reg;
-    if (old != M2C_FIELD(gx, u32 *, 0x22C)) {
+    if (old != reg) {
         *(volatile u8 *) 0xCC008000 = 0x61;
         *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x22C);
         M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0 == 2, 9, 22, 22);
@@ -3013,7 +3033,6 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     GXSetCPUFifo(lbl_804E6AA8);
     fn_80312FB0();
 }
-#pragma pop
 s32 fn_80316D60(void) {
     void fn_80312F50(void);
     M2C_UNK fn_80312060(void *);
@@ -3669,6 +3688,7 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2) {
         u8 c[4][0x30];
         void *d[4];
     };
+    struct AlarmTable *t = (struct AlarmTable *)lbl_804E71B0;
 
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, u8 *, 0x1C) = 0;
@@ -3680,10 +3700,10 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 *, 0x41) = 0;
     M2C_FIELD(arg0, u8 *, 0x44) = 1;
     if (arg1 < 4) {
-        ((struct AlarmTable *)lbl_804E71B0)->a[arg1] = 0;
-        OSCreateAlarm(((struct AlarmTable *)lbl_804E71B0)->b[arg1]);
-        OSCreateAlarm(((struct AlarmTable *)lbl_804E71B0)->c[arg1]);
-        ((struct AlarmTable *)lbl_804E71B0)->d[arg1] = arg0;
+        t->a[arg1] = 0;
+        OSCreateAlarm(t->b[arg1]);
+        OSCreateAlarm(t->c[arg1]);
+        t->d[arg1] = arg0;
     }
     return arg0;
 }
