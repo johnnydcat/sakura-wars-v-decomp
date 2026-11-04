@@ -2371,7 +2371,6 @@ extern "C" void *fn_80192BB8(void *arg0) {
     extern u8 lbl_80405854[];
     extern s32 lbl_8056FF48;
     extern f32 lbl_80573420;
-    s32 zero;
     void *obj;
     ActorVt *child;
 
@@ -2381,19 +2380,18 @@ extern "C" void *fn_80192BB8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0x59525344;
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
     lbl_8056FF48 = (s32) arg0;
-    zero = 0;
-    M2C_FIELD(arg0, s32 *, 0x60) = zero;
-    M2C_FIELD(arg0, s32 *, 0x64) = zero;
-    M2C_FIELD(arg0, s32 *, 0x68) = zero;
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    M2C_FIELD(arg0, s32 *, 0x68) = 0;
     M2C_FIELD(arg0, f32 *, 0x70) = lbl_80573420;
-    M2C_FIELD(arg0, s32 *, 0x6C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 2, 0, -1);
     Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), 0x283C);
     obj = M2C_FIELD(arg0, void **, 0x4C);
     child = M2C_FIELD(obj, ActorVt **, 0x468);
     if (child != 0) {
         child->v11();
-        M2C_FIELD(obj, s32 *, 0x468) = zero;
+        M2C_FIELD(obj, s32 *, 0x468) = 0;
     }
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x43);
     return arg0;
@@ -7551,14 +7549,8 @@ void fn_801AE478(void *arg0, s32 arg1) {
     }
 }
 
-static inline BOOL isState34(void *arg0) {
-    s32 state = M2C_FIELD(arg0, s32 *, 0x48);
-
-    return state > 2 && state < 5;
-}
-
 #pragma push
-#pragma auto_inline off
+#pragma dont_inline on
 s32 fn_801AE55C(void *arg0) {
     extern void *lbl_8056FFBC;
     s32 fn_801887C4();
