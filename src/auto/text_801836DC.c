@@ -2720,6 +2720,29 @@ extern "C" void fn_80196500(void *arg0) {
     }
     fn_801BE2D0(arg0);
 }
+
+#pragma cplusplus on
+extern "C" void fn_801A0DC8(s32, s32);
+extern "C" void fn_801965AC(void *arg0) {
+    extern void *lbl_8056FF88;
+    extern void *lbl_8056FFBC;
+    void *obj;
+    s32 state;
+
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(6);
+    fn_801A0DC8(M2C_FIELD(GetUnk9C(), s32 *, 0x48), 0x1C);
+    obj = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
+    if (obj != NULL) {
+        M2C_FIELD(obj, u32 *, 0x4C) &= ~4;
+    }
+    state = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x3F8);
+    if ((u32) (state - 0xE) > 3 && state != 0xB) {
+        M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0) = 0;
+    }
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x1D);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
