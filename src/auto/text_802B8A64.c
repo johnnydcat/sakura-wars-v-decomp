@@ -2140,6 +2140,36 @@ void lowCallback(s32 arg0) {
     lowDone_8056F778 = 1;
 }
 
+s32 fn_8030A350(s32 arg0, void *arg1) {
+    M2C_UNK OSReport(const void *, ...);
+    extern char lbl_804210D0[];
+    extern u8 lbl_80570558;
+    extern u8 lbl_80570559;
+    extern s32 lbl_8057056C;
+    extern u8 lbl_80570578;
+
+    if (M2C_FIELD(arg1, u32 *, 0xC) != 0xFEEBDAED) {
+        OSReport(lbl_804210D0);
+        M2C_FIELD(arg1, u32 *, 0xC) = 0xFEEBDAED;
+    } else {
+        lbl_80570558 = 0;
+        if (M2C_FIELD(arg1, void (**)(s32), 0) != NULL) {
+            lbl_80570559 = 1;
+            if (lbl_80570578 == 1) {
+                lbl_80570578 = 0;
+                arg0 |= 8;
+            }
+            if (arg0 & 1) {
+                lbl_8057056C = 0;
+            }
+            M2C_FIELD(arg1, void (**)(s32), 0)(arg0);
+            lbl_80570559 = 0;
+        }
+    }
+    M2C_FIELD(arg1, u8 *, 8) = 0;
+    return 0;
+}
+
 s32 fn_8030A4D0(void) {
     M2C_UNK OSReport(const void *, ...);
     s32 fn_8033C110(s32);
