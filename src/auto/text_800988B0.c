@@ -22,7 +22,7 @@ s32 fn_8009891C(s32 arg0, s32 arg1) {
 s32 fn_80098A74(void *arg0, void *arg1) {
     extern const f32 lbl_80571B44;
 
-    switch (M2C_FIELD(arg1, u32 *, 8)) {
+    switch (M2C_FIELD(arg1, s32 *, 8)) {
     case 0:
     case 1:
         M2C_FIELD(arg0, s32 *, 0x10C) = M2C_FIELD(arg0, s32 *, 0x10C) | 0x8000;
@@ -50,8 +50,10 @@ s32 fn_80098AE0(void *arg0) {
 s32 fn_80098AF4(void *arg0, void *arg1) {
     M2C_UNK fn_800BB240(void *, s32);
     extern const f32 lbl_80571B44;
+    s32 v;
 
-    fn_800BB240((u8 *) arg0 + 0x130, M2C_FIELD(arg1, s32 *, 8));
+    v = M2C_FIELD(arg1, s32 *, 8);
+    fn_800BB240((u8 *) arg0 + 0x130, v);
     M2C_FIELD(arg0, f32 *, 0x1C4) = lbl_80571B44;
     M2C_FIELD(arg0, s32 *, 0x134) = M2C_FIELD(arg0, s32 *, 0x134) | 0x1000;
     return 0;
