@@ -7,6 +7,24 @@ s32 fn_8039AE3C(f32 farg0);
 f32 fn_8039AE58(s32 arg0);
 f32 fn_8039AE80(u32 arg0);
 
+#pragma cplusplus on
+struct VNodeBase {
+    u8 pad0[0x10];
+};
+struct VNode : VNodeBase {
+    virtual void vfunc0();
+    virtual void vfunc1();
+    virtual void vfunc2();
+    virtual void vfunc3();
+    virtual void vfunc4();
+    virtual void vfunc5();
+    virtual void vfunc6();
+    virtual void vfunc7();
+    virtual void vfunc8();
+    virtual s32 check();
+};
+#pragma cplusplus reset
+
 extern s32 lbl_80570B74;
 extern f32 lbl_8056FBB0;
 extern f32 lbl_8056FBB4;
@@ -2466,9 +2484,9 @@ void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
 void fn_80398658(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
     u16 sp8;
     u32 v;
-    u32 g;
-    u32 b;
     u32 r;
+    u32 b;
+    u32 g;
     u8 a;
     u16 out;
 
@@ -2479,9 +2497,9 @@ void fn_80398658(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
     r = ((v >> 7) & 0xF8) | 3;
     b = ((v << 3) & 0xF8) | 3;
     if (a >= 0xE0) {
-        out = (((g << 2) & 0x3E0) | ((b << 7) & 0x7C00)) | (0x8000 | ((r >> 3) & 0x1F));
+        out = ((b << 7) & 0x7C00) | ((g << 2) & 0x3E0) | (0x8000 | ((r >> 3) & 0x1F));
     } else {
-        out = (g & 0xF0) | ((b << 4) & 0xF00) | ((r >> 4) & 0xF) | ((a << 7) & 0x7000);
+        out = ((b << 4) & 0xF00) | (g & 0xF0) | ((r >> 4) & 0xF) | ((a << 7) & 0x7000);
     }
     arg0[arg1] = out;
 }
@@ -3975,6 +3993,21 @@ void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
     M2C_FIELD(arg0, f32 *, 0xC) = c;
 }
 
+void fn_8039F7B4(f32 *arg0, f32 *arg1) {
+    void fn_80346B60(f32 *, f32 *);
+    f32 q[4];
+
+    q[0] = arg1[0];
+    q[1] = arg1[1];
+    q[2] = arg1[2];
+    q[3] = arg1[3];
+    fn_80346B60(q, q);
+    arg0[0] = q[0];
+    arg0[1] = q[1];
+    arg0[2] = q[2];
+    arg0[3] = q[3];
+}
+
 void fn_8039F828(f32 *m, f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
@@ -4759,20 +4792,18 @@ M2C_UNK fn_803A1CFC(s32 arg0, s32 arg1) {
     f32 sp10;
     f32 spC;
     f32 sp8;
-    u8 *p;
     u32 i;
 
-    p = (u8 *)arg0;
     for (i = 0; i < arg1; i++) {
-        sp14 = M2C_FIELD(p, f32 *, 0);
-        M2C_FIELD(p, u32 *, 0) = __lwbrx(&sp14, 0);
-        sp10 = M2C_FIELD(p, f32 *, 4);
-        M2C_FIELD(p, u32 *, 4) = __lwbrx(&sp10, 0);
-        spC = M2C_FIELD(p, f32 *, 8);
-        M2C_FIELD(p, u32 *, 8) = __lwbrx(&spC, 0);
-        sp8 = M2C_FIELD(p, f32 *, 0xC);
-        M2C_FIELD(p, u32 *, 0xC) = __lwbrx(&sp8, 0);
-        p += 0x10;
+        sp14 = M2C_FIELD(arg0, f32 *, 0);
+        M2C_FIELD(arg0, u32 *, 0) = __lwbrx(&sp14, 0);
+        sp10 = M2C_FIELD(arg0, f32 *, 4);
+        M2C_FIELD(arg0, u32 *, 4) = __lwbrx(&sp10, 0);
+        spC = M2C_FIELD(arg0, f32 *, 8);
+        M2C_FIELD(arg0, u32 *, 8) = __lwbrx(&spC, 0);
+        sp8 = M2C_FIELD(arg0, f32 *, 0xC);
+        M2C_FIELD(arg0, u32 *, 0xC) = __lwbrx(&sp8, 0);
+        arg0 += 0x10;
     }
 }
 #pragma pop
