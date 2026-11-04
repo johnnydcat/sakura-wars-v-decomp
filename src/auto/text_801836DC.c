@@ -8499,13 +8499,15 @@ f32 fn_801CDCD0(void *arg0) {
     struct Self *self;
     union Time old;
     union Time cur;
+    f32 ret;
 
     self = (struct Self *) arg0;
     old.v = fn_803AD394(self->time);
+    ret = old.f[1];
     cur.v = fn_801CD824(self, self->time);
     self->time[0] = cur.w[0];
     self->time[1] = cur.w[1];
-    return old.f[1];
+    return ret;
 }
 
 void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
@@ -8839,4 +8841,36 @@ void fn_801D0F50(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
+
+#pragma cplusplus off
+void fn_801D1A60(void *arg0) {
+    M2C_UNK fn_8009429C(void *, s32 *);
+    extern f32 lbl_805739F8;
+    extern f32 lbl_805739FC;
+    extern f32 lbl_80573A58;
+    s32 sp8;
+    s32 spC;
+    f32 v;
+    f32 t;
+
+    v = M2C_FIELD(M2C_FIELD(arg0, void **, 0xCC), f32 *, 0x5C);
+    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
+        t = v - lbl_80573A58;
+        if (t <= lbl_805739F8) {
+            t = lbl_805739F8;
+            spC = 0;
+            fn_8009429C(arg0, &spC);
+        }
+    } else {
+        t = v + lbl_80573A58;
+        if (t >= lbl_805739FC) {
+            t = lbl_805739FC;
+            sp8 = 0;
+            fn_8009429C(arg0, &sp8);
+        }
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xCC), f32 *, 0x5C) = t;
+}
+#pragma cplusplus reset
+
 #pragma pop
