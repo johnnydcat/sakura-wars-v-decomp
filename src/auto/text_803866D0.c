@@ -1682,6 +1682,8 @@ void fn_80395004(s32 *arg0) {
 #pragma auto_inline off
 void fn_80395050(f32 *arg0, f32 *arg1) {
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    f64 m;
+    f32 k;
 
     fn_8039E5C8(arg0, lbl_80570B74, arg1);
     if (lbl_805759B0 == arg0[2] || lbl_805759C8 == arg0[2] || lbl_805759CC == arg0[2] || lbl_805759D0 == arg0[2]) {
@@ -1690,7 +1692,9 @@ void fn_80395050(f32 *arg0, f32 *arg1) {
     }
     arg0[2] += lbl_80570B84;
     arg0[2] = lbl_8056FBB0 < arg0[2] ? lbl_8056FBB0 : arg0[2];
-    arg0[2] = (f32)(f64)arg0[2] + lbl_80570B88;
+    m = arg0[2];
+    k = lbl_80570B88;
+    arg0[2] = k + (f32)m;
     arg0[2] = arg0[2] * lbl_8056FBB4;
 }
 #pragma pop
