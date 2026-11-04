@@ -1242,6 +1242,20 @@ void fn_8023A4BC(void) {
     lbl_80454BF8[0] = lbl_80454BF8[0] - 1;
 }
 
+void *fn_8023A4D0(void *arg0, s32 arg1) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_80454BF0[];
+    extern s32 lbl_80454BF4[];
+
+    memset(arg0, 0, arg1);
+    M2C_FIELD(arg0, s32 *, 0x8) = 0x40;
+    M2C_FIELD(arg0, s32 *, 0x4) = 0x40;
+    M2C_FIELD(arg0, s32 *, 0x10) = lbl_80454BF4[0];
+    M2C_FIELD(arg0, s32 *, 0xC) = lbl_80454BF0[0];
+    M2C_FIELD(arg0, u8 *, 0x0) = 1;
+    return arg0;
+}
+
 void fn_8023A5EC(void) {
     M2C_UNK fn_8023BFC4();
     extern s32 lbl_80454C08;
@@ -1435,6 +1449,26 @@ s32 fn_8023B4D8(void *arg0, s32 arg1) {
         return 0;
     }
     return 1;
+}
+
+s32 fn_8023B534(void *arg0, s32 count) {
+    M2C_UNK fn_8023B294();
+    extern const s32 lbl_803CC730[];
+    s32 bits;
+
+    if (M2C_FIELD(arg0, s32 *, 0xC) < count) {
+        fn_8023B294(arg0);
+    }
+    bits = M2C_FIELD(arg0, s32 *, 0xC);
+    if (count > bits) {
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) += bits;
+        return 0;
+    }
+    bits -= count;
+    M2C_FIELD(arg0, s32 *, 0xC) = bits;
+    M2C_FIELD(arg0, s32 *, 0x10) += count;
+    return (M2C_FIELD(arg0, s32 *, 8) >> bits) & lbl_803CC730[count];
 }
 
 s32 fn_8023B5D0(void *arg0) {
