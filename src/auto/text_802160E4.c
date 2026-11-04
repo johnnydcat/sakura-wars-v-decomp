@@ -2496,6 +2496,34 @@ void fn_80248AF8(void *arg0, s32 arg1) {
     }
 }
 
+void fn_80248BF4(void *arg0, s32 arg1) {
+    M2C_UNK fn_80344240(s32, s32);
+    void *p;
+    s32 vol;
+    s32 i;
+    s32 temp;
+
+    if (arg0 != NULL) {
+        vol = -0x3C0;
+        temp = arg1 & (arg1 >> 31);
+        if (temp > -0x3C0) {
+            vol = temp;
+        }
+        if (vol != M2C_FIELD(arg0, s32 *, 0x7C)) {
+            M2C_FIELD(arg0, s32 *, 0x7C) = vol;
+            p = arg0;
+            for (i = 0; i < M2C_FIELD(arg0, s8 *, 2); i++) {
+                fn_8024750C();
+                if (M2C_FIELD(p, s32 *, 8) != 0) {
+                    fn_80344240(M2C_FIELD(p, s32 *, 8), vol);
+                }
+                fn_80247510();
+                p = (u8 *) p + 4;
+            }
+        }
+    }
+}
+
 #pragma dont_inline off
 
 #pragma dont_inline on
