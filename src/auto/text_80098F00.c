@@ -416,6 +416,20 @@ s32 fn_8009A5FC(s32 arg0, s32 arg1, s32 arg2) {
     return fn_8009A5AC() == arg2;
 }
 
+u32 fn_8009A634(void *arg0) {
+    void *node;
+    u32 id;
+
+    M2C_FIELD(arg0, u32 *, 0x38) += 1;
+    for (node = M2C_FIELD(arg0, void **, 0x34); node != NULL; node = M2C_FIELD(node, void **, 0xC)) {
+        id = M2C_FIELD(node, u32 *, 0);
+        if (id >= 0x80000000U && id >= M2C_FIELD(arg0, u32 *, 0x38)) {
+            M2C_FIELD(arg0, u32 *, 0x38) = id + 1;
+        }
+    }
+    return M2C_FIELD(arg0, u32 *, 0x38);
+}
+
 #pragma dont_inline reset
 
 void fn_8009AA64(void *arg0) {
