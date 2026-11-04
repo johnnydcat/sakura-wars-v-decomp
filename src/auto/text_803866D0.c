@@ -3704,6 +3704,16 @@ void fn_803A1938(void) {
 
 }
 
+s32 fn_803A193C(void *arg0, s32 arg1, void *arg2) {
+    M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg2, s32 *, -8);
+    M2C_FIELD(arg0, u16 *, 4) = M2C_FIELD(arg2, u16 *, 0xC);
+    M2C_FIELD(arg0, u16 *, 6) = M2C_FIELD(arg2, u16 *, 0xE);
+    M2C_FIELD(arg0, void **, 8) = (u8 *) arg2 + 0x10;
+    M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg2, s32 *, 8);
+    M2C_FIELD(arg0, s32 *, 0x18) = M2C_FIELD(arg2, s32 *, -4);
+    return 1;
+}
+
 void *fn_803A1974(void *arg0) {
     M2C_UNK fn_803A21D0(void *, s32);
     M2C_UNK fn_8038D90C(void *);
