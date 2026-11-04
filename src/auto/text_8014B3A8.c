@@ -55,13 +55,6 @@ typedef struct {
     s32 unk4C;
 } Obj50E50;
 
-static inline void stateIdle(Obj50E50 *arg0) {
-}
-
-static inline s32 getState(Obj50E50 *arg0) {
-    return arg0->unk4C;
-}
-
 void fn_8014B3A8(s32 arg0) {
     M2C_UNK fn_8014B2C0(s32);
     fn_8014B2C0(arg0 - 0x34);
@@ -91,6 +84,39 @@ s32 fn_8014B3B8(void *arg0) {
     }
     return 1;
 }
+
+#pragma auto_inline off
+s32 fn_8014B4FC(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    M2C_UNK fn_800B6A00(void *, s32);
+    void fn_8014C048(void *);
+    void fn_8014C0FC(void *);
+    void fn_8014C1B0(void *);
+    void fn_8014C264(void *);
+    M2C_UNK fn_8019A2F0(void *, s32);
+    extern s32 lbl_80401BF0[];
+    extern const char lbl_803BFD28[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80401BF0;
+        M2C_FIELD(arg0, void **, 0x34) = lbl_80401BF0 + 0xE;
+        fn_8014C048(arg0);
+        fn_8014C0FC(arg0);
+        fn_8014C1B0(arg0);
+        fn_8014C264(arg0);
+        fn_8000ECA8(lbl_803BFD28 + 0x20);
+        fn_800B6A00((u8 *) arg0 + 0x78, -1);
+        fn_8019A2F0((u8 *) arg0 + 0x34, 0);
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (s32) arg0;
+}
+#pragma auto_inline reset
 
 #pragma dont_inline on
 s32 fn_8014B7F0(void *arg0) {
