@@ -944,6 +944,8 @@ s32 fn_8036AC38(void *arg0) {
     return 0;
 }
 
+#pragma use_lmw_stmw reset
+
 void fn_8036ACC8(void *arg0) {
     void fn_80372F2C(s32);
     s32 temp_r0;
