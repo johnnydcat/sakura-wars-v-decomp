@@ -6128,7 +6128,6 @@ s32 fn_800C3114(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(node, s32 *, 0x10) = 0;
     return 1;
 }
-#pragma use_lmw_stmw reset
 
 void fn_800C31C8(void *arg0) {
     M2C_UNK fn_8000D810(void *);
