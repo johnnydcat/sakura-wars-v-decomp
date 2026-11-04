@@ -286,15 +286,15 @@ void fn_8015BFC8(void *arg0) {
     }
 }
 
-void fn_8015C030(void *arg0) {
+void fn_8015C030(struct { u8 pad[4]; u32 flags; } *arg0) {
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_805730A0;
 
-    if (!isFlag80(arg0)) {
+    if (!(((const u32 *) &arg0->flags)[0] & 0x80)) {
         fn_8015A540(arg0, lbl_805730A0);
         return;
     }
-    M2C_FIELD(arg0, u32 *, 4) |= 4;
+    arg0->flags |= 4;
 }
 
 void fn_8015C054(void *arg0) {
