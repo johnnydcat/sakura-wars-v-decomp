@@ -6603,6 +6603,25 @@ void fn_8010CE78(void *arg0) {
     }
 }
 
+s32 fn_8010D9A0(s32 arg0, s32 arg1) {
+    switch (arg1) {
+    case 0x1B5F:
+        return 0;
+    case 0x1B60:
+        return 1;
+    case 0x1B61:
+        return 2;
+    case 0x1B62:
+        return 3;
+    case 0x1B63:
+        return 4;
+    case 0x1B64:
+        return 5;
+    default:
+        return -1;
+    }
+}
+
 s32 fn_8010DA0C(void) {
     s32 fn_801C1BB8();
     extern s32 lbl_8056FFBC;
