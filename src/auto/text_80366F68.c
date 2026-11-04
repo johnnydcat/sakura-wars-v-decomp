@@ -2301,6 +2301,37 @@ void fn_8037CF68(s32 arg0) {
     }
 }
 
+s32 fn_8037D034(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80379D08(void *, ...);
+    u32 fn_8037CEBC(u8 *, u32, u8, u8);
+    M2C_UNK fn_8037D2CC(s32, s32, s32);
+    s32 fn_8037DF48(s32, s32, s32);
+    extern u8 lbl_803DA3D0[];
+    extern s32 lbl_80570A88;
+    extern s32 lbl_80570A8C;
+    extern s8 lbl_80570A90;
+    extern s8 lbl_80570A91;
+    extern s32 lbl_80570A94;
+    s32 var_r30;
+    s32 var_r31;
+
+    var_r30 = arg2;
+    if (var_r30 == 0) {
+        var_r30 = 0;
+    }
+    if (lbl_80570A94 != 0) {
+        var_r31 = fn_8037D2CC(lbl_80570A94, arg0, var_r30);
+    } else {
+        var_r31 = fn_8037DF48(arg0, arg1, var_r30);
+        if (var_r31 == 0) {
+            fn_80379D08(lbl_803DA3D0, var_r30);
+        } else if (lbl_80570A88 & 1) {
+            lbl_80570A8C = fn_8037CEBC((u8 *)var_r31, lbl_80570A8C, lbl_80570A90, lbl_80570A91);
+        }
+    }
+    return var_r31;
+}
+
 void fn_8037D174(void *arg0, s32 arg1) {
     M2C_UNK fn_8037DAC4(void *, s32);
     s32 var_r4;
@@ -2874,6 +2905,13 @@ extern "C" void fn_80381958(Obj *arg0) {
 extern "C" void fn_80381988(Obj *arg0) {
     arg0->slot5();
 }
+
+#pragma cplusplus on
+extern "C" void fn_80381998(Obj *arg0) {
+    arg0->slot6();
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
