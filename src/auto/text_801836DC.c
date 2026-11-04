@@ -888,6 +888,30 @@ void *fn_80195064(void *arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 
 #pragma cplusplus on
+extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" void fn_80195100(void *arg0) {
+    s32 zero;
+    u8 *p;
+    u32 i;
+
+    zero = 0;
+    p = (u8 *) arg0;
+    for (i = 0; i < 2; i++) {
+        if (M2C_FIELD(p, ActorVt **, 0x6C) != NULL) {
+            M2C_FIELD(p, ActorVt **, 0x6C)->v11();
+            M2C_FIELD(p, s32 *, 0x6C) = zero;
+        }
+        p += 4;
+    }
+    if (M2C_FIELD(arg0, void **, 0x74) != NULL) {
+        fn_8000D810(M2C_FIELD(arg0, void **, 0x74));
+        M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    }
+    fn_801BE2D0(arg0);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8019519C(void *arg0) {
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x4F);
 }
