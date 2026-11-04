@@ -860,7 +860,7 @@ void fn_8038D268(s32 arg0) {
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_8038D328(void *arg0, void *arg1, f32 farg0) {
+M2C_UNK fn_8038D328(ObjRef arg0, ObjRef arg1, f32 farg0) {
     M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
     M2C_UNK fn_8038E6EC(s32, s32, s32, s32, s32);
     s32 fn_8038E7DC(void *, void *);
@@ -2613,11 +2613,12 @@ void fn_803941C8(void) {
     extern u8 lbl_8056DE54[156];
     extern s32 lbl_8056FBA8;
     extern Color803941C8 lbl_80570B00;
-    Color803941C8 sp8;
-    s32 temp_r30;
     u8 *base;
+    s32 temp_r30;
+    Color803941C8 sp8;
+    s32 enabled = lbl_8056FBA8;
 
-    if (lbl_8056FBA8 != 0) {
+    if (enabled) {
         base = lbl_8056DE54;
         temp_r30 = fn_80393BFC(0, M2C_FIELD(base, s32 *, 0x94));
         sp8 = lbl_80570B00;
