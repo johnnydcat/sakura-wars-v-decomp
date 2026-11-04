@@ -5076,6 +5076,20 @@ void fn_80020A60(void *arg0, s8 arg1, s8 arg2) {
     }
 }
 
+void fn_80020F64(void *arg0) {
+    void fn_800240FC(void *, const void *);
+    M2C_UNK fn_80023FAC(void *);
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x60);
+    if (p != NULL) {
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xB8), s32 *, 0x80) != 0 || (M2C_FIELD(arg0, u16 *, 0x90) & 2)) {
+            fn_800240FC(p, (char *) arg0 + 0x38);
+        }
+        fn_80023FAC(M2C_FIELD(arg0, void **, 0x60));
+    }
+}
+
 s32 fn_80021234(void *arg0) {
     s32 fn_8037D2CC(s32, M2C_UNK, M2C_UNK);
     M2C_UNK fn_8039E28C();
