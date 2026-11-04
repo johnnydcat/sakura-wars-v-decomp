@@ -7227,6 +7227,18 @@ void fn_8024EAFC(void *arg0) {
     fn_802868F8(M2C_FIELD(arg0, s32 *, 0xC8));
 }
 
+s32 fn_8024EB04(s32 arg0) {
+    M2C_UNK fn_8024E658(s32, ...);
+    s32 fn_80253358(s32 *);
+    extern s8 lbl_803CF0A8[];
+
+    if (fn_80253358((s32 *) arg0) != 1) {
+        fn_8024E658((s32) (lbl_803CF0A8 + 0x201));
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x68);
+}
+
 s32 fn_8024EBDC(void *arg0) {
     s32 temp_r0;
 
