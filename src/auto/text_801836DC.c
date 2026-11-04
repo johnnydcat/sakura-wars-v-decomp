@@ -3592,13 +3592,15 @@ s32 fn_8019DFF8(void) {
     extern struct { u32 a; u32 b; u32 c[5]; u32 h; } lbl_804060D0;
     extern s32 *lbl_8056FF90;
     u32 sum;
+    u32 *p;
     s32 i;
 
     lbl_804060D0.a = lbl_8056FF90[0];
     lbl_804060D0.b = lbl_8056FF90[1];
     sum = 0;
+    p = lbl_804060D0.c;
     for (i = 0; i < 5; i++) {
-        sum += lbl_804060D0.c[i];
+        sum += p[i];
     }
     if (sum > lbl_804060D0.b) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
@@ -5229,6 +5231,20 @@ extern "C" void fn_801A3B08(void *arg0) {
         }
         M2C_FIELD(arg0, s32 *, 0xB4) |= 0x21;
     }
+}
+
+extern "C" s32 fn_801BD9DC(void *, u8 *);
+extern "C" s32 fn_801A3C64(void *arg0, u8 *arg1) {
+    s32 base;
+    u8 *dst;
+    u32 i;
+
+    base = fn_801BD9DC(arg0, arg1);
+    dst = arg1 + base;
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x4D0); i++) {
+        *dst++ = *M2C_FIELD(arg0, u8 ***, 0x4CC)[i];
+    }
+    return (base + M2C_FIELD(arg0, u32 *, 0x4D0) + 0xF) & ~0xF;
 }
 
 #pragma cplusplus reset
@@ -7125,16 +7141,14 @@ extern "C" void fn_801B9DB8(void *arg0, void *arg1) {
     void fn_801A5B68(void *, s32, s32, s32);
     extern void *lbl_8056FFBC;
     void *p;
-    s32 cur;
 
-    p = fn_8019F1A4((s32) lbl_8056FFBC + 0x64, M2C_FIELD(arg1, s32 *, 4));
+    p = fn_8019F1A4((s32) lbl_8056FFBC + 0x64, M2C_FIELD(arg1, const s32 *, 4));
     if (p != NULL) {
-        cur = M2C_FIELD(p, s32 *, 0x3F8);
-        if (cur != M2C_FIELD(arg1, s32 *, 8)) {
-            fn_801A5B68(p, M2C_FIELD(arg1, s32 *, 8), M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10));
+        if (M2C_FIELD(p, s32 *, 0x3F8) != M2C_FIELD(arg1, const s32 *, 8)) {
+            fn_801A5B68(p, M2C_FIELD(arg1, const s32 *, 8), M2C_FIELD(arg1, const s32 *, 0xC), M2C_FIELD(arg1, const s32 *, 0x10));
         } else {
-            M2C_FIELD(M2C_FIELD(p, void **, 0x400), s32 *, 0x54) = M2C_FIELD(arg1, s32 *, 0xC);
-            M2C_FIELD(M2C_FIELD(p, void **, 0x400), s32 *, 0x58) = M2C_FIELD(arg1, s32 *, 0x10);
+            M2C_FIELD(M2C_FIELD(p, void **, 0x400), s32 *, 0x54) = M2C_FIELD(arg1, const s32 *, 0xC);
+            M2C_FIELD(M2C_FIELD(p, void **, 0x400), s32 *, 0x58) = M2C_FIELD(arg1, const s32 *, 0x10);
         }
     }
 }
