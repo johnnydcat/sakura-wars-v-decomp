@@ -1024,6 +1024,14 @@ void *OSGetStackPointer(void) {
     return (void *)__builtin_frame_address(0);
 }
 
+void OSClearContext(void *arg0) {
+    M2C_FIELD(arg0, u16 *, 0x1A0) = 0;
+    M2C_FIELD(arg0, u16 *, 0x1A2) = 0;
+    if ((u32) arg0 == *(u32 *) 0x800000D8) {
+        *(u32 *) 0x800000D8 = 0;
+    }
+}
+
 void fn_8034CB60(void) {
     M2C_UNK vprintf();
     vprintf();
