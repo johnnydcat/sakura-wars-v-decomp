@@ -774,6 +774,33 @@ s32 fn_8018667C(void *arg0, s32 arg1) {
     return temp_r6[temp_r4];
 }
 
+s32 fn_801866F0(void *arg0, s32 arg1) {
+    extern void *lbl_8056FFBC;
+    s32 *temp_r6;
+    void *temp_r5;
+    void *var_r4;
+    s32 temp_r4;
+
+    temp_r6 = M2C_FIELD(arg0, s32 **, 0xF0);
+    if (temp_r6 == NULL) {
+        return 0;
+    }
+    temp_r5 = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    if (temp_r5 != NULL) {
+        var_r4 = (void *) (M2C_FIELD(temp_r5, s32 *, 0x20) + arg1 * 0x17C);
+    } else {
+        var_r4 = NULL;
+    }
+    if (var_r4 == NULL) {
+        return 0;
+    }
+    temp_r4 = M2C_FIELD(var_r4, s32 *, 0x150);
+    if (temp_r4 < 0 || (u32) temp_r4 >= M2C_FIELD(arg0, u32 *, 0xEC)) {
+        return 0;
+    }
+    return temp_r6[temp_r4];
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -6331,6 +6358,22 @@ void fn_801BAF68(s32 arg0, s32 arg1) {
 void fn_801BAF70(s32 arg0) {
     M2C_UNK fn_801BADA4(s32);
     fn_801BADA4(arg0 - 0x34);
+}
+
+void fn_801BC388(void *arg0, s32 arg1) {
+    M2C_UNK fn_801BCDCC(void *);
+    void fn_801BCFC8(void);
+    void fn_8019A3D0(void *, s32);
+
+    switch (arg1) {
+    case 0x10:
+        fn_801BCDCC(arg0);
+        break;
+    case 0x11:
+        fn_801BCFC8();
+        break;
+    }
+    fn_8019A3D0((u8 *) arg0 + 0x34, arg1);
 }
 
 void fn_801BC3E8(void) {
