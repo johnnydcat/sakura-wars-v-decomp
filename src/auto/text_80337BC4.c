@@ -596,6 +596,11 @@ void __OSGetIOSRev(void *arg0)
   *((s16 *) (((char *) arg0) + 6)) = (s16) (((temp_r10 & 0xF) + (((temp_r10 >> 4U) & 0xF) * 0xA)) + 0x7D0);
 }
 
+void *__OSGetExceptionHandler(u8 exception) {
+    extern void **OSExceptionTable_805706C8;
+    return OSExceptionTable_805706C8[exception];
+}
+
 u8 fn_8034AC30(void) {
     return (u8) *(s32 *)0xCD006024;
 }
