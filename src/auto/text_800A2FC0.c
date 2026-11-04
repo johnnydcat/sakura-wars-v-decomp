@@ -4532,6 +4532,19 @@ void fn_800EC310(void *arg0) {
     }
 }
 
+void fn_800EC334(void *arg0) {
+    s32 i;
+
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x44), 1, 1, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x44), 2, 1, 9);
+    for (i = 0; i < 4; i++) {
+        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x44), i + 0xA, 1, 1);
+    }
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x44), 0x63, 1, 1);
+    M2C_FIELD(arg0, s32 *, 0x34) = 4;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0x3A;
+}
+
 s32 fn_800EC4D8(s32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 0:
