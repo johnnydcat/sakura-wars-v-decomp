@@ -1,6 +1,41 @@
 /* Functions from 0x801DF408 to 0x801E0300, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma dont_inline on
+#pragma dont_inline on
+M2C_UNK fn_801DF4EC(void *arg0) {
+    extern const f32 lbl_80573EA4;
+
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, f32 *, 0x98) = lbl_80573EA4;
+    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA4) = 0;
+}
+#pragma dont_inline reset
+
+M2C_UNK fn_801DF508(void *arg0) {
+    void fn_801DF810(s32);
+    M2C_UNK fn_800121FC(void *);
+    void *temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, void **, 0x94);
+    if (temp_r0 != NULL) {
+        M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x10), void (**)(void *), 0x34)(temp_r0);
+        M2C_FIELD(arg0, void **, 0x94) = NULL;
+    }
+    if (M2C_FIELD(arg0, void **, 0xA0) != NULL) {
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xA0), void **, 0x10), void (**)(void *), 0x34)(M2C_FIELD(arg0, void **, 0xA0));
+        M2C_FIELD(arg0, void **, 0xA0) = NULL;
+    }
+    if (M2C_FIELD(arg0, void **, 0xA4) != NULL) {
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), void **, 0x10), void (**)(void *), 0x34)(M2C_FIELD(arg0, void **, 0xA4));
+        M2C_FIELD(arg0, void **, 0xA4) = NULL;
+    }
+    fn_801DF810((s32)arg0);
+    fn_800121FC((u8 *)arg0 + 0xAC);
+}
+#pragma dont_inline reset
+
 s32 fn_801DF5B0(void *arg0) {
     u16 flag;
 
