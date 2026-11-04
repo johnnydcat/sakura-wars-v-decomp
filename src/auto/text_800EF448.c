@@ -10795,6 +10795,7 @@ void fn_801248D0(void *arg0) {
         }
     }
 }
+#pragma pop
 
 #pragma cplusplus on
 extern "C" void fn_801249C0(void *arg0) {
