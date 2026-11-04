@@ -163,10 +163,11 @@ extern const f32 lbl_80572F98;
 extern const f32 lbl_80572FB4;
 void fn_80154EF4(void *arg0) {
     void *obj;
-    s32 i;
     s32 type;
+    s32 off;
+    s32 i;
 
-    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+    for (i = 0, off = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++, off += 4) {
         switch (i) {
         case 0:
         case 1:
@@ -181,14 +182,14 @@ void fn_80154EF4(void *arg0) {
             break;
         default:
             type = (i - 5) % 6 == 0 ? 0x28 : 0x29;
-            obj = M2C_FIELD(arg0, void ***, 0x60)[i];
+            obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x60) + off);
             M2C_FIELD(obj, f32 *, 0x1F0) = lbl_80572FB4;
             M2C_FIELD(obj, f32 *, 0x1F4) = lbl_80572F98;
             M2C_FIELD(obj, s32 *, 0x13C) |= 0x20;
             break;
         }
-        M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], s32 *, 0xE8) = type;
-        M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], s32 *, 0xF0) |= 0x1000;
+        M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x60) + off), s32 *, 0xE8) = type;
+        M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x60) + off), s32 *, 0xF0) |= 0x1000;
     }
 }
 
