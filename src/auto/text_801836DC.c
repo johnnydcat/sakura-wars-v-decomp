@@ -67,6 +67,14 @@ struct ActorVt {
     virtual void v50(); virtual void v51();
 };
 
+struct ClipObj {
+    u8 pad[4];
+    virtual void v00(); virtual void v01(); virtual void v02();
+    virtual void v03(s32 arg0, s32 arg1);
+    virtual void v04(); virtual void v05();
+    virtual void v06(s32 arg0);
+};
+
 static inline s32 Unk0Ready(void) {
     extern void *lbl_8056FFBC;
     s32 var_r3;
@@ -6410,6 +6418,27 @@ void fn_801C01AC(void *arg0) {
         }
     }
 }
+
+void fn_801C0258(void *arg0) {
+    s32 fn_801C113C();
+    void fn_801BD9C4(void *);
+    M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
+
+    switch (M2C_FIELD(arg0, s32 *, 0x3B4)) {
+    case 0:
+        fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x8C) + 0x4EC, M2C_FIELD(arg0, s32 *, 0x238) + 0x98, 0x630);
+        break;
+    case 3:
+        fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x8C) + 0x4EC, M2C_FIELD(arg0, s32 *, 0x238) + 0x188, 0x630);
+        break;
+    case 1:
+        if (fn_801C113C(arg0) == 0) {
+            fn_801BD9C4(arg0);
+        }
+        break;
+    }
+}
+
 #pragma cplusplus reset
 extern "C" M2C_UNK fn_8036B39C(void *, f32);
 extern "C" f32 fn_80381588(u32);
