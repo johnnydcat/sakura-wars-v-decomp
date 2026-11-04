@@ -438,6 +438,34 @@ s32 fn_802AF0F0(s32 arg0, s32 arg1) {
     return arg1 * 0x104;
 }
 
+u16 fn_802AFA50(f32 arg0) {
+    f32 x = ClampF32(arg0, lbl_805751D8, lbl_805751B8);
+
+    if (x < lbl_805751DC) {
+        return 0x50;
+    }
+    if (x >= lbl_805751E0) {
+        return 0x3E80;
+    }
+    return lbl_803D7AB0[(s32) ((x - lbl_805751DC) / lbl_805751E4)];
+}
+
+void fn_802AFAE0(s32 arg0, u16 *arg1, u16 *arg2, u16 *arg3, u16 *arg4, u16 *arg5) {
+    const Row803D75B0 *row;
+
+    if (arg0 > 0x7F) {
+        arg0 = 0x7F;
+    } else {
+        arg0 = arg0 & ~(arg0 >> 31);
+    }
+    row = &lbl_803D75B0[arg0];
+    *arg1 = row->unk0;
+    *arg2 = row->unk2;
+    *arg3 = row->unk4;
+    *arg4 = row->unk6;
+    *arg5 = row->unk8;
+}
+
 u32 fn_802AFB40(void)
 {
   extern u32 lbl_8056F5D0;
