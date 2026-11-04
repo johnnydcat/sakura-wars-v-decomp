@@ -8942,6 +8942,28 @@ s32 fn_801CC804(s32 arg0) {
     return var_r4;
 }
 
+#pragma cplusplus on
+extern "C" void fn_801CC9F0(void *arg0) {
+    M2C_UNK fn_8000D810(void *);
+    extern void *lbl_8057001C;
+    DelObjC *owned;
+
+    owned = M2C_FIELD(arg0, DelObjC **, 0x38);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x38) = NULL;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x50) == 0 && M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+        fn_8000D810(M2C_FIELD(arg0, void **, 0x3C));
+        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+    }
+    if (arg0 == lbl_8057001C) {
+        lbl_8057001C = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+}
+#pragma cplusplus reset
+
 void fn_801CCE20(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = arg1;
