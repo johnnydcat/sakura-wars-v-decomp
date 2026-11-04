@@ -1189,7 +1189,7 @@ AlarmOwner *fn_8029E7C0(AlarmOwner *arg0) {
 }
 
 void fn_8029E840(void *arg0) {
-    M2C_UNK fn_8029E880(void *, s32);
+    void fn_8029E880(void *, s32);
     s32 next;
 
     if (M2C_FIELD(arg0, u8 *, 5) == 0) {
