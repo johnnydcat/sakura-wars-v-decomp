@@ -666,7 +666,7 @@ void fn_802AFBA0(ArchiveReader *arg0, ArchiveHeader *arg1) {
 }
 
 #pragma dont_inline on
-s32 fn_802AFC20(void *arg0, s32 arg1) {
+s32 fn_802AFC20(const void *arg0, s32 arg1) {
     s32 fn_802AFB70(s32, s32, s32);
     struct Entry {
         u8 a;
@@ -675,11 +675,11 @@ s32 fn_802AFC20(void *arg0, s32 arg1) {
     s32 s;
     u8 *p;
 
-    p = M2C_FIELD(arg0, u8 **, 0);
+    p = *(u8 *const *) arg0;
     if (p == NULL) {
         return 0;
     }
-    s = M2C_FIELD(arg0, s32 *, 4);
+    s = ((const s32 *) arg0)[1];
     if (s == 0) {
         return 0;
     }
