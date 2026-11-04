@@ -63,6 +63,10 @@ s32 fn_80218968(f64 x) {
     return *(s32 *) &x & 0x80000000;
 }
 
+s32 fn_80218980(f64 x) {
+    return 0;
+}
+
 void fn_80219880(u8 *dec, s32 new_length) {
     char c;
     u8 *p;
