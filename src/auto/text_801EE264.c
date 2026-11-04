@@ -83,6 +83,18 @@ void *fn_801F0698(void *arg0) {
     return temp_r3;
 }
 
+#pragma cplusplus on
+extern "C" void fn_801F077C(void *arg0) {
+    VChild *child;
+
+    child = M2C_FIELD(arg0, VChild **, 0x3C);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+    }
+}
+#pragma cplusplus off
+
 s32 fn_801F083C(s32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 0x64:
