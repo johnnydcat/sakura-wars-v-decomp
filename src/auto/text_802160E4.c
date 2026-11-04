@@ -12802,6 +12802,22 @@ s32 fn_8027FF24(void *arg0, s32 arg1, s32 arg2) {
     return sp8;
 }
 
+s32 fn_80280268(void *arg0) {
+    s32 fn_80286470(s32, s32, s32, s32);
+    s32 temp_r8;
+    s32 temp_r4;
+
+    temp_r8 = M2C_FIELD(arg0, s32 *, 0x1018);
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x101C);
+    if (M2C_FIELD(arg0, s32 *, 0x960) == 0) {
+        return 1;
+    }
+    if (temp_r8 == -5) {
+        return 0;
+    }
+    return fn_80286470(temp_r8 + ((temp_r4 * 2000) / 59940), temp_r4, M2C_FIELD(arg0, s32 *, 0x1028), M2C_FIELD(arg0, s32 *, 0x102C)) != 0;
+}
+
 void fn_802802EC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1048) = arg1;
     M2C_FIELD(arg0, s32 *, 0x104C) = arg2;
