@@ -5354,7 +5354,7 @@ s32 fn_8037BE24(s32 arg0) {
     if (ret == 0) {
         M2C_FIELD(arg0, s32 *, 4) &= ~0x80000000;
     }
-    return (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) == 0;
+    return (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) == 0;
 }
 
 s32 fn_8037BED4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -5375,13 +5375,33 @@ s32 fn_8037BED4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (ret == 0) {
         M2C_FIELD(arg0, s32 *, 4) &= ~0x80000000;
     }
-    return (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) == 0;
+    return ((M2C_FIELD(arg0, u32 *, 4) >> 30) & 1) == 0;
 }
 
 #pragma dont_inline off
 s32 fn_8037BF84(void) {
     extern s32 lbl_80570A80;
     return lbl_80570A80;
+}
+
+s32 fn_8037BF8C(void) {
+    void *fn_8000D760(M2C_UNK);
+    M2C_UNK fn_80379EB8(void *, ...);
+    void *fn_8037C208(void *);
+    extern s32 lbl_80570A80;
+    extern u8 lbl_803DA1F8[];
+    void *var_r3;
+
+    if (lbl_80570A80 != 0) {
+        fn_80379EB8(lbl_803DA1F8);
+        return 0;
+    }
+    var_r3 = fn_8000D760(0x28);
+    if (var_r3 != NULL) {
+        var_r3 = fn_8037C208(var_r3);
+    }
+    lbl_80570A80 = (s32)var_r3;
+    return var_r3 != NULL;
 }
 
 s32 fn_8037BFF0(void) {
@@ -6120,19 +6140,24 @@ f32 fn_8037E0B4(void *arg0, f32 farg0)
   return (farg0 * ((*((f32 *) (((char *) arg0) + 8))) * farg0)) + ((temp_f5 * ((*((f32 *) (((char *) arg0) + 0))) * temp_f5)) + (temp_f5 * ((lbl_805757D8 * farg0) * (*(new_var = (f32 *) (((char *) arg0) + (4 ^ 0)))))));
 }
 
+#pragma dont_inline off
 f32 *fn_8037E240(f32 *arg0) {
     typedef struct {
         f32 v[4];
     } Row;
     Row *m = (Row *)arg0;
-    f32 a = m[0].v[0] + m[1].v[0];
-    f32 b = m[1].v[0] + m[2].v[0];
-    f32 c = m[0].v[1] + m[1].v[1];
-    f32 d = m[1].v[1] + m[2].v[1];
-    f32 e;
     f32 f;
+    f32 e;
+    f32 d;
+    f32 c;
+    f32 b;
+    f32 a;
 
-    m[3] = m[0];
+    a = m[0].v[0] + m[1].v[0];
+    b = m[1].v[0] + m[2].v[0];
+    c = m[0].v[1] + m[1].v[1];
+    d = m[1].v[1] + m[2].v[1];
+    Vec4_copy(m[3].v, m[0].v);
     e = m[0].v[2] + m[1].v[2];
     f = m[1].v[2] + m[2].v[2];
     arg0[0] = a;
@@ -6143,7 +6168,7 @@ f32 *fn_8037E240(f32 *arg0) {
     arg0[6] = f;
     return arg0 + 12;
 }
-
+#pragma dont_inline reset
 void *fn_8037E2BC(void *arg0) {
     void fn_8037E42C(void *);
     extern u8 lbl_80439658[16];
