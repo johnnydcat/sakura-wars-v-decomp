@@ -1275,7 +1275,7 @@ s32 fn_8036AE20(void *arg0) {
 }
 
 void fn_8036AE34(void *arg0, void *arg1, u32 arg2, s32 arg3) {
-    M2C_UNK fn_8036AE90(void *, void *);
+    void fn_8036AE90(void *, void *);
     void fn_8036AEF4(void *, u32);
     void fn_8036AF20(void *, s32);
 
