@@ -1151,20 +1151,23 @@ void fn_801E9BBC(void *arg0) {
     fn_80011CDC(M2C_FIELD(arg0, s32 *, 0xF8));
 }
 
+static inline void setStateFlags(void *arg0, s32 flags) {
+    M2C_FIELD(arg0, s32 *, 0x488) = flags | 0x1000;
+}
+
+#pragma auto_inline off
 void fn_801EAC8C(void *arg0) {
     s32 fn_8000F1B8();
     s32 fn_800160C8();
-    s32 flags;
 
-    flags = 0;
-    flags |= 0x1000;
-    M2C_FIELD(arg0, s32 *, 0x488) = flags;
+    setStateFlags(arg0, 0);
     if (fn_800160C8() == 0xFA0 && fn_8000F1B8() == 0) {
         fn_801E9400(arg0, 0xE, 1);
     } else {
         fn_801E9400(arg0, 0xE, 0);
     }
 }
+#pragma auto_inline reset
 
 #pragma use_lmw_stmw on
 void fn_801EB190(void *arg0) {
@@ -1262,13 +1265,19 @@ void fn_801EC6F0(void *arg0) {
         mgr = fn_801E61BC(arg0);
         if (mgr != NULL) {
             id = M2C_FIELD(arg0, s32 *, 0x468);
-            if (id != -1 && id != 6) {
-                fn_801EF350(M2C_FIELD(arg0, s32 *, 0xB0), M2C_FIELD(arg0, s32 *, 0x468), fn_801E0B18(mgr));
+            if (id != -1) {
+                switch (id) {
+                case 6:
+                    break;
+                default:
+                    fn_801EF350(M2C_FIELD(arg0, s32 *, 0xB0), M2C_FIELD(arg0, s32 *, 0x468), fn_801E0B18(mgr));
+                    break;
+                }
             }
         }
     }
 }
-
+#pragma dont_inline reset
 void fn_801ECA0C(void *arg0) {
     M2C_UNK fn_80095D1C(M2C_UNK);
     M2C_UNK fn_800944BC(s32, s32, f32 *, s32 *, s32 *);
