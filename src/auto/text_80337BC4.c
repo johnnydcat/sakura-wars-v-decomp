@@ -303,6 +303,12 @@ void fn_80339E10(void *arg0) {
     o->unk3FC = o->unkFC;
 }
 
+#pragma sdata2_threshold 0
+void fn_8033A260(void *arg0) {
+    extern s32 lbl_80426328[];
+    M2C_FIELD(arg0, s32 *, 0x2C) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), s32 *, 4) + lbl_80426328[M2C_FIELD(arg0, u8 *, 0xE)];
+}
+
 #pragma pop
 
 void fn_8033A290(void *arg0) {
