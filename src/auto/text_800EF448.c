@@ -2782,7 +2782,7 @@ void fn_800FBAB8(s32 arg0, s32 arg1) {
 }
 
 void fn_800FBAC0(s32 arg0) {
-    M2C_UNK fn_800FB878(s32);
+    void fn_800FB878();
     fn_800FB878(arg0 - 0x34);
 }
 
