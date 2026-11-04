@@ -1826,8 +1826,8 @@ void fn_8023FCAC(void) {
     extern s32 lbl_80456480[];
     extern u8 lbl_80456488[];
     Lock lock;
+    Lock unused = lbl_803CD5A8[0];
 
-    lbl_803CD5A8[0];
     fn_80240C10(&lock);
     if (lbl_80456480[0] == 0) {
         memset(lbl_80456488, 0, 0x4700);
