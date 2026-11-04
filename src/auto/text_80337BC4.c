@@ -149,22 +149,6 @@ typedef struct HeapDesc {
     HeapCell *unk8;
 } HeapDesc;
 
-static inline s32 NWC24iCheckThread(void) {
-    s32 fn_80353450(void);
-
-    if (fn_80353450() == 0) {
-        return -1;
-    }
-    return 0;
-}
-
-static inline s32 NWC24iConvertIosError(s32 result) {
-    if (result < 0) {
-        return -0x2A;
-    }
-    return 0;
-}
-
 static inline s32 NWC24iOpenResourceManager(const char *path, s32 *fd, s32 flags) {
     s32 IOS_Open(const char *, s32);
 
