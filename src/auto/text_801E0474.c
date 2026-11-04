@@ -239,6 +239,24 @@ s32 fn_801E5A6C(void *arg0) {
     return fn_801E9438(arg0, 0xB);
 }
 
+#pragma cplusplus on
+extern "C" void fn_801E5E24(void *arg0) {
+    VChild *child;
+
+    if (M2C_FIELD(arg0, s32 *, 0x500) > 0xD) {
+        fn_801EBB88(arg0);
+        child = M2C_FIELD(arg0, VChild **, 0xB0);
+        if (child != NULL) {
+            child->destroy();
+            M2C_FIELD(arg0, void **, 0xB0) = NULL;
+        }
+        M2C_FIELD(arg0, s32 *, 0x500) = 1;
+        fn_801E9400(arg0, 7, 0);
+        fn_801E9400(arg0, 0, 0);
+    }
+}
+#pragma cplusplus off
+
 void fn_801E5EA8(void *arg0, s8 *arg1) {
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, s8 *, s32, s32);
