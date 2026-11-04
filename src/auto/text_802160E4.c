@@ -4498,6 +4498,11 @@ s32 fn_8024587C(void) {
 s32 fn_80245900(void) {
     return RunCallbacks(1);
 }
+
+M2C_UNK fn_80245990(s32 arg0, s32 arg1) {
+    return RunCallbacks(2);
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -8982,10 +8987,16 @@ void fn_80287D44(s32 *arg0) {
 
 void fn_80287DC0(void *arg0, s32 arg1, s32 arg2) {
     void (*temp_r12)(s32, u8, u8, u8);
+    u8 a;
+    u8 b;
+    u8 c;
 
     temp_r12 = M2C_FIELD(arg0, void (**)(s32, u8, u8, u8), 0x1C);
+    a = M2C_FIELD(arg0, u8 *, 0x14);
+    b = M2C_FIELD(arg0, u8 *, 0x15);
+    c = M2C_FIELD(arg0, u8 *, 0x16);
     if (temp_r12 != NULL) {
-        temp_r12(arg2, M2C_FIELD(arg0, u8 *, 0x14), M2C_FIELD(arg0, u8 *, 0x15), M2C_FIELD(arg0, u8 *, 0x16));
+        temp_r12(arg2, a, b, c);
     }
 }
 
