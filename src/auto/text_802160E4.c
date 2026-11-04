@@ -3321,6 +3321,26 @@ void fn_802802F8(void *arg0, s32 *arg1, s32 *arg2) {
     *arg2 = M2C_FIELD(arg0, s32 *, 0x104C);
 }
 
+s32 fn_8028030C(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80272BE8();
+    M2C_UNK fn_80272D98();
+    M2C_UNK fn_80272DCC(M2C_UNK *);
+    M2C_UNK fn_80272DD0(M2C_UNK *);
+    M2C_UNK sp8[2];
+
+    if (fn_80272D98() != 0) {
+        return fn_80272BE8(0, 0xFF00012B);
+    }
+    fn_80272DCC(sp8);
+    M2C_FIELD(arg0, s32 *, 0x1380) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x1384) = arg2;
+    if (arg2 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x138C) = -1;
+    }
+    fn_80272DD0(sp8);
+    return 0;
+}
+
 s32 fn_80280398(void *arg0) {
     M2C_UNK fn_80272DCC(M2C_UNK *);
     M2C_UNK fn_80272DD0(M2C_UNK *);
