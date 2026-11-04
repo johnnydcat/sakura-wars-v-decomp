@@ -1738,14 +1738,14 @@ void fn_8023FD20(void) {
     extern s32 lbl_80456480[];
     extern u8 lbl_80456488[];
     s32 lock[4];
-    s32 i;
     u8 *p;
+    s32 i;
 
     fn_80240C10(lock);
     if (--lbl_80456480[0] == 0) {
         p = lbl_80456488;
         for (i = 0; i < 0x20; i++) {
-            if (*p == 1) {
+            if ((s32) *p == 1) {
                 fn_80240328(p);
             }
             p += 0x238;
@@ -3208,6 +3208,25 @@ void fn_80272E70(s32 arg0) {
 s32 fn_80272E7C(void) {
     return 0;
 }
+
+s32 fn_80272E84(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    s32 fn_80272D98();
+    u8 *temp_r5;
+
+    if (fn_80272D98() != 0) {
+        return fn_80272BE8(0, 0xFF000171);
+    }
+    if (arg1 - 0xBC > 0x43U) {
+        return 0;
+    }
+    temp_r5 = M2C_FIELD(arg0, u8 **, 0x2024);
+    M2C_FIELD(temp_r5, s32 *, 0x150) = arg3;
+    M2C_FIELD(temp_r5, s32 *, 0x154) = arg4;
+    ((s32 *) (temp_r5 + 0x40))[arg1 - 0xBC] = arg2;
+    return 0;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_80272F64(void) {
     M2C_UNK fn_8026DBE0();
