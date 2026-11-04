@@ -1202,6 +1202,44 @@ s32 fn_80342130(s32 arg0, s32 arg1, s32 arg2) {
     }
     return ret;
 }
+
+void fn_803421E0(void *arg0, void *arg1) {
+    M2C_UNK fn_80341EE0(void *, u32 *);
+    M2C_UNK fn_803519D0(void *);
+    M2C_UNK fn_80351AB0(void *);
+    u32 region[2];
+    u8 *block;
+    u8 *list;
+    u8 *prev;
+    u8 *next;
+
+    if (arg1 != NULL) {
+        if (M2C_FIELD(arg0, u32 *, 0x38) & 4) {
+            fn_803519D0((u8 *) arg0 + 0x20);
+        }
+        block = (u8 *) arg1 - 0x10;
+        list = (u8 *) arg0 + 0x3C;
+        region[0] = (u32) (block - ((M2C_FIELD(block, u16 *, 2) >> 8) & 0x7F));
+        region[1] = (u32) (block + M2C_FIELD(block, u32 *, 4) + 0x10);
+        prev = M2C_FIELD(block, u8 **, 8);
+        next = M2C_FIELD(block, u8 **, 0xC);
+        if (prev != NULL) {
+            M2C_FIELD(prev, u8 **, 0xC) = next;
+        } else {
+            M2C_FIELD(list, u8 **, 8) = next;
+        }
+        if (next != NULL) {
+            M2C_FIELD(next, u8 **, 8) = prev;
+        } else {
+            M2C_FIELD(list, u8 **, 0xC) = prev;
+        }
+        fn_80341EE0(list, region);
+        if (M2C_FIELD(arg0, u32 *, 0x38) & 4) {
+            fn_80351AB0((u8 *) arg0 + 0x20);
+        }
+    }
+}
+
 #pragma pop
 
 u32 fn_80342390(s32 arg0, s32 arg1, s32 arg2) {
@@ -6613,6 +6651,7 @@ s32 fn_80362CB8(void *arg0, void *arg1) {
     }
     return 1;
 }
+#pragma dont_inline reset
 
 #pragma push
 #pragma dont_inline on
