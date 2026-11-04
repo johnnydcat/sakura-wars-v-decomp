@@ -226,3 +226,12 @@ void fn_801FE164(void *arg0) {
     }
 }
 
+void fn_801FE188(void *arg0) {
+    M2C_UNK fn_80083314(void *);
+
+    M2C_FIELD(arg0, u32 *, 4) &= ~0x80;
+    if (M2C_FIELD(arg0, void **, 0x2F0) != NULL) {
+        fn_80083314(M2C_FIELD(arg0, void **, 0x2F0));
+    }
+}
+
