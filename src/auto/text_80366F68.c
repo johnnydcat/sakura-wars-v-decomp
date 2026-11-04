@@ -7,6 +7,8 @@ struct ObjBase { u8 pad[0x10]; };
 struct Obj : ObjBase {
     virtual void slot0();
     virtual s32 slot1();
+    virtual void slot2();
+    virtual void slot3();
 };
 extern "C" s32 fn_8037C364(void *arg0);
 #pragma cplusplus reset
