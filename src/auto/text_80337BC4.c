@@ -1422,14 +1422,17 @@ s32 fn_80347100(const char *arg0, s32 arg1, void *arg2) {
     void nandGenerateAbsPath(char *, const char *);
     s32 fn_8030FB50(const char *, void *, void *);
     M2C_UNK fn_80348A00();
-    char path[64] = "";
 
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
     M2C_FIELD(arg2, s32 *, 4) = arg1;
-    nandGenerateAbsPath(path, arg0);
-    return nandConvertErrorCode(fn_8030FB50(path, (void *) fn_80348A00, arg2));
+    {
+        char path[64] = "";
+
+        nandGenerateAbsPath(path, arg0);
+        return nandConvertErrorCode(fn_8030FB50(path, (void *) fn_80348A00, arg2));
+    }
 }
 
 #pragma fp_contract reset
