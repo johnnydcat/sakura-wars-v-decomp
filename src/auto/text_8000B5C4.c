@@ -1405,7 +1405,8 @@ s32 fn_80014194(s32 arg0, s32 arg1) {
 void fn_800141A4(s32 arg0, s32 arg1) {
 }
 
-//PLACEHOLDER_C4
+void fn_800141C4(s32 arg0, s32 arg1, s32 arg2) {
+}
 
 M2C_UNK fn_800141E4(s32 arg0) {
     s32 fn_802A6C90(s32);
@@ -9708,8 +9709,8 @@ void fn_80063A90(void) {
 }
 
 void fn_80063A94(void *arg0, s32 arg1) {
-    s32 var_r6;
     void *var_r5;
+    s32 var_r6;
     void *temp_r4;
 
     var_r5 = M2C_FIELD(arg0, void **, 0xE4);
