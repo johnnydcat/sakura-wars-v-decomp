@@ -4086,13 +4086,13 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 zz;
     f32 yy;
     f32 xx;
-    f32 z;
-    f32 y;
-    f32 x;
     f32 x2;
     f32 y2;
     f32 z2;
     f32 w2;
+    f32 z;
+    f32 y;
+    f32 x;
     f32 c1;
     f32 c2;
     f32 c3;
@@ -4122,10 +4122,10 @@ void fn_8039F828(f32 *m, const f32 *q) {
     c3 = one - zz;
     m[11] = zero;
     m[0] = c1 - zz;
-    a = x2 * y;
     m[5] = c3 - xx;
-    b = w2 * z;
     m[10] = c2 - yy;
+    a = x2 * y;
+    b = w2 * z;
     m[4] = a + b;
     m[1] = a - b;
     a = y2 * z;
@@ -7684,6 +7684,34 @@ s32 fn_803ADA40(s32 *arg0) {
         n++;
     }
     return n;
+}
+
+s32 fn_803ADB7C(s32 *arg0, s32 arg1) {
+    s32 fn_803ADD20(s32 *, s32 *, s32);
+    s32 fn_803ADE54(u8 **, s32 *, u8 *);
+    void *fn_803ADFC8(void *, u32);
+    s32 fn_8021C530(u8 *, s32);
+    s32 info[4];
+    s32 entry[4];
+    u8 *next;
+
+    if (fn_803ADD20(arg0, info, *arg0) == 0) {
+        return 0;
+    }
+    next = (u8 *) info[1];
+    for (;;) {
+        if (fn_803ADE54((u8 **) arg0, entry, next) == 0) {
+            return 0;
+        }
+        {
+            s32 match = fn_8021C530(fn_803ADFC8(arg0, entry[1]), arg1) == 0;
+
+            if (match) {
+                return 1;
+            }
+        }
+        next = (u8 *) entry[3];
+    }
 }
 
 void fn_803ADC1C(u8 **arg0, void *arg1, u8 type, u8 *value) {
