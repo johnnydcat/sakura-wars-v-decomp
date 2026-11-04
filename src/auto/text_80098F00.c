@@ -318,6 +318,19 @@ void fn_8009A20C(void *arg0) {
     M2C_FIELD(arg0, void **, 0x34) = NULL;
 }
 
+void *fn_8009A3D0(void *arg0, u32 arg1) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x34);
+    while (p != NULL) {
+        if (arg1 == M2C_FIELD(p, u32 *, 0)) {
+            return M2C_FIELD(p, void **, 4);
+        }
+        p = M2C_FIELD(p, void **, 0xC);
+    }
+    return NULL;
+}
+
 void fn_8009A498(void *arg0, u32 arg1) {
     typedef struct Entry {
         u32 key;
