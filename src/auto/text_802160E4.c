@@ -6361,8 +6361,8 @@ void fn_8024EA40(void *arg0, s32 *arg1, s32 *arg2) {
     s32 tmp[6];
     s32 width;
     s32 height;
-    s32 half;
     s32 value;
+    s32 half;
 
     width = arg1[3];
     height = arg1[4];
@@ -6440,7 +6440,7 @@ void fn_8024EC90(void *arg0) {
 }
 
 s32 fn_8024ECB0(void *arg0) {
-    s32 fn_80280D10(s32, s32, s32, s32);
+    extern s32 fn_80280D10(s32, s32, s32, s32);
     s32 temp_r0;
     s32 temp_r5;
     s32 temp_r3;
