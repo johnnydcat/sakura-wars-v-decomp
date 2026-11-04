@@ -11504,7 +11504,7 @@ void fn_8004BBF0(void *arg0) {
     if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
-        M2C_FIELD(arg0, f32 *, 0x34) = t * SwapF32_8004747C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4));
+        M2C_FIELD(arg0, f32 *, 0x34) = t * SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4));
     }
 }
 
