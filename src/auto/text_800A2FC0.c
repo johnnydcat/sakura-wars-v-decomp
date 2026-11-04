@@ -624,7 +624,7 @@ void *fn_800A5B0C(void *arg0) {
     return fn_800A414C((void *) mgr, M2C_FIELD(arg0, s32 *, 0x14));
 }
 
-void fn_800A60B4_tmp(void *arg0) {
+void fn_800A60B4(void *arg0) {
     M2C_UNK fn_800A5274(void *, s32);
     M2C_UNK fn_8009AE54(void *, Elem14 *);
     s32 flags;
