@@ -681,7 +681,7 @@ s32 fn_802BF600(u8 arg0) {
     if ((u32) (x - 0xD4) <= 0x1B) {
         return 1;
     }
-    return (x - 0xD4) >= -0xD4 ? -1 : 0;
+    return x >= 0xD4 ? -1 : 0;
 }
 
 s32 fn_802BFA30(void) {
