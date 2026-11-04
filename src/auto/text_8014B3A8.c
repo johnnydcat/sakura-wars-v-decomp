@@ -505,6 +505,25 @@ void fn_8014EB20(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_8014EB9C(void *arg0) {
+    extern u8 lbl_80401CF0[];
+    s32 idx;
+    void *p;
+
+    fn_8014BCB0(arg0);
+    idx = -1 - M2C_FIELD(arg0, s32 *, 0x190);
+    if (idx >= M2C_FIELD(arg0, s32 *, 0x5C)) {
+        fn_8000ED4C(lbl_80401CF0);
+        p = NULL;
+    } else {
+        p = M2C_FIELD(arg0, void ***, 0x58)[idx];
+    }
+    M2C_FIELD(p, s32 *, 0xA4) &= ~1;
+    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x75);
+}
+#pragma cplusplus off
+
 void fn_8014EC24(s32 arg0) {
     (*(void (**)(s32, s32)) (*(s32 *) (arg0 + 0x34) + 0xC))(arg0 + 0x34, 0x76);
 }
