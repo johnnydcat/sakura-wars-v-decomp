@@ -59,8 +59,8 @@ s32 fn_802A7B20(void) {
     extern u8 lbl_804A2170[];
     extern s8 lbl_805701B8;
     u8 *self;
-    void *list1;
     void *list2;
+    void *list1;
 
     if (lbl_805701B8 == 0) {
         self = lbl_804A2170;
@@ -86,10 +86,7 @@ s32 fn_802A7B20(void) {
     return (s32) lbl_804A2170;
 }
 
-void *fn_802A7BE0(void *arg0, s32 arg1) {
-    M2C_UNK fn_802B1800(void *, s32);
-    M2C_UNK fn_8000D810(void *);
-
+extern "C" void *fn_802A7BE0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if ((char *) arg0 + 0x384 != NULL) {
             fn_802B1800((char *) arg0 + 0x384, 0);
