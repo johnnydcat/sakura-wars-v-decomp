@@ -2461,6 +2461,14 @@ void *fn_800F8378(void *arg0) {
     return arg0;
 }
 
+void fn_800F862C(s32 arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_801A47CC(s32);
+
+    fn_801B3A84(arg0, 0x9C41);
+    fn_801A47CC(arg0);
+}
+
 void fn_800F8668(void) {
     M2C_UNK fn_803ABC68();
     fn_803ABC68();
