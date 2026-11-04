@@ -1796,6 +1796,20 @@ void *fn_800B63DC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_800B64AC(void *arg0, u32 arg1) {
+    s32 fn_800B6618();
+    void *p;
+
+    p = M2C_FIELD((u8 *) arg0 + fn_800B6618(arg0, arg1) * 4, void **, 0x44);
+    while (p != NULL) {
+        if (arg1 == M2C_FIELD(p, u32 *, 0x108)) {
+            return p;
+        }
+        p = M2C_FIELD(p, void **, 0x10C);
+    }
+    return NULL;
+}
+
 s32 fn_800B6514(void *arg0) {
     s32 id;
 
