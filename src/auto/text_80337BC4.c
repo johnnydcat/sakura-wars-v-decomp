@@ -4598,6 +4598,19 @@ extern "C" s32 fn_8035FC3C(void) {
 }
 
 #pragma cplusplus on
+extern "C" s32 fn_80360044(void *);
+extern "C" s32 fn_8035FCAC(void) {
+    extern void *lbl_80570978;
+
+    if (lbl_80570978 != NULL && !(M2C_FIELD(lbl_80570978, s32 *, 4) & 0x40000000)
+        && M2C_FIELD(lbl_80570978, s32 *, 0x1F8) != 0) {
+        fn_80360044(lbl_80570978);
+    }
+    return 1;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" s32 fn_8035FD5C(void) {
     extern void *lbl_80570978;
     extern s32 lbl_805709A0;
