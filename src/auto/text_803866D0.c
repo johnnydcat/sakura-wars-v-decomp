@@ -912,7 +912,7 @@ void fn_8038FB08(s32 arg0, const void *arg1) {
     }
 }
 
-void fn_8038FB6C(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1) {
+void fn_8038FB6C(void *arg0, void *arg1, const void *arg2, f32 farg0, f32 farg1) {
     s32 fn_8038FD28();
     extern s32 lbl_80570B48;
     u8 sp10[0x110];
