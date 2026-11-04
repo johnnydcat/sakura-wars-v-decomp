@@ -1813,6 +1813,22 @@ void EnableMetroTRKInterrupts(void) {
     fn_802257E8();
 }
 
+u32 fn_802253A4(u32 arg0) {
+    extern u8 gTRKCPUState[1072];
+    extern s32 lbl_805700A8;
+
+    if (arg0 >= (u32) lbl_805700A8 && arg0 < (u32) lbl_805700A8 + 0x4000 && (M2C_FIELD(gTRKCPUState, u32 *, 0x238) & 3)) {
+        return arg0;
+    }
+    if (arg0 < 0x03000000) {
+        return (arg0 & 0x3FFFFFFF) | 0x80000000;
+    }
+    if (arg0 >= 0x10000000 && arg0 < 0x1C000000) {
+        return (arg0 & 0x3FFFFFFF) | 0x90000000;
+    }
+    return arg0;
+}
+
 #pragma push
 #pragma auto_inline off
 s32 TRKInitializeTarget(void) {
@@ -2400,6 +2416,16 @@ s32 fn_80227E04(void) {
     lbl_805700D0 = id; lbl_805700D0 += 1;
     ((s32 (*)(void *, s32)) fn_80225864)(buf, 0x40);
     return 0;
+}
+
+s32 fn_80227F88(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    u8 fn_80229940(void);
+    M2C_UNK fn_80228058(s32, s32, s32, s32);
+
+    if (fn_80229940() == 0) {
+        return 1;
+    }
+    return fn_80228058(0, arg1, (s32) arg2, arg3);
 }
 
 M2C_UNK fn_80228058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
