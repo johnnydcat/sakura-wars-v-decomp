@@ -1403,6 +1403,11 @@ s32 fn_80014194(s32 arg0, s32 arg1) {
 }
 
 void fn_800141A4(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80299CA0(void *, s32);
+
+    if ((void **) arg1 != NULL && *(void **) arg1 != NULL) {
+        fn_80299CA0(*(void **) arg1, 0);
+    }
 }
 
 void fn_800141C4(s32 arg0, s32 arg1, s32 arg2) {
