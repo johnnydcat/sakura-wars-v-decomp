@@ -342,37 +342,27 @@ f32 fn_80330A80(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x30);
 }
 
+#pragma dont_inline off
 void fn_80331020(void *arg0, s32 arg1) {
-    typedef struct {
-        s32 a;
-        s32 b;
-        s32 c;
-    } Triple;
     extern Triple lbl_80425338[4];
     Triple *tbl;
-    Triple *src;
 
     tbl = lbl_80425338;
     switch (arg1) {
     case 0:
-        src = &tbl[0];
-        *(Triple *) ((u8 *) arg0 + 4) = *src;
+        Triple_Set((Triple *) ((u8 *) arg0 + 4), &tbl[0]);
         return;
     case 1:
-        src = &tbl[1];
-        *(Triple *) ((u8 *) arg0 + 4) = *src;
+        Triple_Set((Triple *) ((u8 *) arg0 + 4), &tbl[1]);
         return;
     case 2:
-        src = &tbl[2];
-        *(Triple *) ((u8 *) arg0 + 4) = *src;
+        Triple_Set((Triple *) ((u8 *) arg0 + 4), &tbl[2]);
         return;
     default:
-        src = &tbl[3];
-        *(Triple *) ((u8 *) arg0 + 4) = *src;
+        Triple_Set((Triple *) ((u8 *) arg0 + 4), &tbl[3]);
         return;
     }
 }
-
 void *fn_803310D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *var_r7;
@@ -661,14 +651,20 @@ extern "C" s8 fn_803318B0(VObj80331 *arg0) {
 }
 #pragma cplusplus reset
 void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
-    M2C_UNK fn_80331B90(void *, s32, u32);
-    u16 glyph;
+    s32 fn_80331AC0(void *, void *, u32);
+    M2C_UNK fn_80331B90(void *, s32, u16);
+    s32 glyph;
+    void *node;
 
-    glyph = fn_80331800(arg0, arg2);
-    if (glyph == 0xFFFF) {
-        glyph = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2);
+    for (node = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10); node != NULL; node = M2C_FIELD(node, void **, 8)) {
+        if ((M2C_FIELD(node, u16 *, 0) <= arg2) && (arg2 <= M2C_FIELD(node, u16 *, 2))) {
+            glyph = fn_80331AC0(arg0, node, arg2);
+            goto found;
+        }
     }
-    fn_80331B90(arg0, arg1, glyph);
+    glyph = 0xFFFF;
+found:
+    fn_80331B90(arg0, arg1, (u16) glyph != 0xFFFF ? glyph : M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2));
 }
 
 #pragma cplusplus reset
