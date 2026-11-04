@@ -4,7 +4,7 @@
 
 s32 fn_801BFF68(void *, s32);
 void fn_8037EEDC(void *, s32, s32);
-M2C_UNK fn_801CDF04();
+void fn_801CDF04(s32, f32);
 
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
@@ -7153,6 +7153,28 @@ void fn_801B9E30(s32 arg0) {
     M2C_UNK fn_801B9A90(s32);
     fn_801B9A90(arg0 - 0x14);
 }
+
+#pragma cplusplus on
+extern "C" void *fn_801B9E38(void *arg0, s32 arg1) {
+    M2C_UNK fn_800177E8(void *, s32);
+    M2C_UNK fn_8019A248(s32, s32);
+    extern s32 lbl_80406BD0[20];
+    extern const f32 lbl_80573760;
+
+    fn_800177E8(arg0, arg1);
+    fn_8019A248((s32) arg0 + 0x34, arg1 != 0 ? arg1 + 0x34 : arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80406BD0;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_80406BD0 + 14;
+    M2C_FIELD(arg0, s32 *, 0) = 0x434D5553;
+    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, f32 *, 0x58) = lbl_80573760;
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    return arg0;
+}
+#pragma cplusplus reset
 
 void fn_801BA644(void) {
 
