@@ -1,20 +1,6 @@
 /* Functions from 0x800067A0 to 0x8000B590, found by decomp-toolkit. */
 #include "common.h"
 
-M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-
-static inline void RefRelease(void **ref) {
-    void *obj;
-
-    if (ref != NULL) {
-        obj = *ref;
-        if (obj != NULL) {
-            if (--M2C_FIELD(obj, s32 *, 8) == 0) {
-                fn_8037D0E8(obj, 0);
-            }
-        }
-    }
-}
 
 typedef struct {
     union {
@@ -100,20 +86,9 @@ void fn_800074F8(void *arg0) {
 
 void *fn_80007508(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    void **p;
-    void *obj;
 
     if (arg0 != NULL) {
-        p = (void **) ((char *) arg0 + 4);
-        if (p != NULL) {
-            obj = *p;
-            if (obj != NULL) {
-                if (--M2C_FIELD(obj, s32 *, 8) == 0) {
-                    fn_8037D0E8(obj, 0);
-                }
-            }
-        }
+        RefRelease((void **) ((char *) arg0 + 4));
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }
@@ -275,14 +250,19 @@ void fn_800086F8(void) {
 }
 
 s32 fn_80009128(const IdPair *arg0, s32 arg1) {
+    const IdPair *p;
     s32 i;
 
-    for (i = 0; arg0[i].unk0 != -1; i++) {
-        if (arg1 == arg0[i].unk0) {
+    p = arg0;
+    i = 0;
+    while (p->unk0 != -1) {
+        if (arg1 == p->unk0) {
             return arg0[i].unk4;
         }
+        p++;
+        i++;
     }
-    return arg0[0].unk4;
+    return arg0->unk4;
 }
 
 s32 fn_80009168(const IdPair *arg0, s32 arg1) {
