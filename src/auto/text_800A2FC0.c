@@ -720,6 +720,16 @@ void fn_800A7D3C(s32 arg0, void *arg1) {
     fn_800A806C(arg0, arg1);
 }
 
+s32 fn_800A7DA8(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
+    u32 end0 = arg1 + arg2;
+    u32 end1 = arg3 + arg4;
+
+    if (end0 <= arg3) {
+        return 0;
+    }
+    return end1 > arg1;
+}
+
 void fn_800A8010(void *arg0, void *arg1) {
     M2C_UNK fn_800A80CC();
     if (((void *) M2C_FIELD(arg0, void **, 0x44) == NULL) && (arg1 != NULL)) {
