@@ -1894,6 +1894,19 @@ void fn_8039AB58(void) {
     extern s32 lbl_80570BB0;
     fn_8037D0E8(lbl_80570BB0, 0);
 }
+
+void fn_8039AD90(void) {
+    extern u8 lbl_8056E008[720];
+    void fn_80382D68(s32, s32);
+    s32 *p = (s32 *) lbl_8056E008;
+
+    if (p[4] != 0) {
+        fn_80382D68(4, 0x23);
+    } else {
+        p[2] = 1 - p[2];
+    }
+}
+
 #pragma dont_inline off
 
 void *fn_8039ADC0(void) {
