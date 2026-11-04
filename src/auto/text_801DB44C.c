@@ -1,6 +1,28 @@
 /* Functions from 0x801DB44C to 0x801DED7C, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void destroy();
+};
+extern "C" M2C_UNK fn_80011F78(void *);
+extern "C" M2C_UNK fn_800121FC(void *);
+#pragma cplusplus reset
+
 void fn_801DB6C4(void *arg0, s32 arg1) {
     s32 fn_80096CC0(s32, s32);
     void fn_80096D40(s32, s32, f32 *);
@@ -141,6 +163,30 @@ s32 fn_801DD798(void *arg0) {
         return 3;
     }
     return 4;
+}
+
+void fn_801DE120(void *arg0, s32 *arg1, s32 *arg2, f32 x) {
+    s32 fn_803A0C8C(s32, s32, f32);
+    extern f32 lbl_80573D78;
+    extern f32 lbl_80573D7C;
+    extern f32 lbl_80573D98;
+    f32 t;
+
+    if (x > lbl_80573D7C) {
+        x = lbl_80573D7C;
+    }
+    if (x < lbl_80573D78) {
+        x = lbl_80573D78;
+    }
+    if (x < lbl_80573D98) {
+        t = x / lbl_80573D98;
+        *arg1 = fn_803A0C8C(0xFFE8984B, 0xFFF6D8C1, t);
+        *arg2 = fn_803A0C8C(0xFFB23817, 0xFFD7551D, t);
+    } else {
+        t = (x - lbl_80573D98) / lbl_80573D98;
+        *arg1 = fn_803A0C8C(0xFFBFA4E1, 0xFFCEB9E8, t);
+        *arg2 = fn_803A0C8C(0xFF2F137F, 0xFF431B9D, t);
+    }
 }
 
 void fn_801DE210(s32 arg0, s32 arg1) {
