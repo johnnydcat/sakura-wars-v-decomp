@@ -3993,9 +3993,9 @@ void fn_801A788C(s32 arg0, s32 arg1) {
     fn_801A7824((void *) (arg0 - 0x34), arg1);
 }
 
-void fn_801A7894(s32 arg0) {
-    void fn_801A6EDC();
-    fn_801A6EDC(arg0 - 0x34);
+void fn_801A7894(s32 arg0, s32 arg1) {
+    void fn_801A6EDC(void *, s32);
+    fn_801A6EDC((void *) (arg0 - 0x34), arg1);
 }
 
 s32 fn_801A8D50(void *arg0) {
