@@ -976,6 +976,29 @@ extern "C" void fn_80186BEC(void *arg0) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80186E04(void *arg0) {
+    DelObj4 *obj;
+    s32 zero;
+    u32 i;
+
+    zero = 0;
+    if (M2C_FIELD(arg0, DelObj4 ***, 0x54) != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x5C); i++) {
+            if ((M2C_FIELD(arg0, u32 **, 0x58)[i] >> 24) == 0xA) {
+                obj = M2C_FIELD(arg0, DelObj4 ***, 0x54)[i];
+                if (obj != NULL) {
+                    delete obj;
+                    M2C_FIELD(arg0, s32 **, 0x54)[i] = zero;
+                }
+            }
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
