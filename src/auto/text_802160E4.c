@@ -4670,6 +4670,11 @@ s32 fn_8027B134(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50) == 0;
 }
 
+s32 fn_8027CDE8(void) {
+    extern u8 lbl_80477270[804];
+    return M2C_FIELD(lbl_80477270, s32 *, 0x1F0);
+}
+
 void fn_8027D928(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
