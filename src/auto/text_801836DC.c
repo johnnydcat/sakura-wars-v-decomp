@@ -2508,8 +2508,8 @@ void fn_8019E820(void *arg0) {
     p = fn_80095D1C(0x1000);
     sp8 = 0;
     fn_800943B0(p, 0x10001001, &sp8);
-    M2C_FIELD(arg0, s32 *, 0x4C) = -1;
     M2C_FIELD(arg0, s32 *, 4) &= ~1;
+    M2C_FIELD(arg0, s32 *, 0x4C) = -1;
     M2C_FIELD(arg0, s32 *, 0x50) = -1;
     M2C_FIELD(arg0, s32 *, 0x54) = -1;
     M2C_FIELD(arg0, s32 *, 0x58) = 0;
