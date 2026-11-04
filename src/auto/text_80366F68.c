@@ -529,6 +529,40 @@ void fn_803677E0(s32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5, f32
     fn_80362410(v, 4, 1);
 }
 
+u8 *fn_803678B0(s32 arg0) {
+    extern u8 lbl_803D8850[];
+    extern u8 lbl_803D8840[720];
+
+    switch ((u8) arg0) {
+    case 1:
+        return lbl_803D8850;
+    case 2:
+        return lbl_803D8850 + 0xE;
+    case 3:
+        return lbl_803D8850 + 0x1C;
+    case 4:
+        return lbl_803D8850 + 0x2A;
+    case 5:
+        return lbl_803D8850 + 0x38;
+    case 6:
+        return lbl_803D8850 + 0x46;
+    case 7:
+        return lbl_803D8850 + 0x54;
+    case 0x10:
+        return lbl_803D8850 + 0x62;
+    case 0x11:
+        return lbl_803D8850 + 0x70;
+    case 0x12:
+        return lbl_803D8850 + 0x7E;
+    case 0x13:
+        return lbl_803D8850 + 0x8C;
+    case 8:
+        return lbl_803D8850 + 0x9A;
+    default:
+        return lbl_803D8840;
+    }
+}
+
 u8 *fn_8036799C(u32 arg0) {
     extern u8 lbl_803D8840[720];
     extern u8 lbl_803D88F8[];
