@@ -2126,6 +2126,29 @@ s32 fn_80312110(s32 arg0) {
     return old;
 }
 
+void __GXFifoInit(void) {
+    M2C_UNK __OSSetInterruptHandler(M2C_UNK, void *);
+    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
+    M2C_UNK memset(void *, s32, s32);
+    u32 fn_80353450();
+    void fn_803117F0();
+    extern u32 lbl_805705FC;
+    extern u32 lbl_805705F8;
+    extern u8 lbl_804E6A84[];
+    extern u8 lbl_804E6A60[];
+    extern u8 lbl_805705E8;
+    extern u8 lbl_805705E9;
+
+    __OSSetInterruptHandler(0x11, fn_803117F0);
+    __OSUnmaskInterrupts(0x4000);
+    lbl_805705FC = fn_80353450();
+    lbl_805705F8 = 0;
+    memset(lbl_804E6A84, 0, 0x24);
+    memset(lbl_804E6A60, 0, 0x24);
+    lbl_805705E8 = 0;
+    lbl_805705E9 = 0;
+}
+
 void fn_803125F0(void) {
     extern void *__GXData;
     u32 nrm;
