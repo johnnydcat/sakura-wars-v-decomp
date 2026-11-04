@@ -176,6 +176,16 @@ void fn_80337E90(s32 arg0) {
 
 #pragma push
 #pragma auto_inline off
+void fn_803387F0(void *arg0) {
+    extern s8 lbl_804E7438[96];
+    extern s32 lbl_804E749C[8];
+
+    *(s32 *) ((u8 *) lbl_804E749C[0] + lbl_804E7438[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64) = 0;
+}
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
 void fn_80338820(void *arg0, s32 arg1) {
     extern s8 lbl_804E7438[96];
     extern s32 lbl_804E749C[8];
@@ -471,6 +481,28 @@ static inline void ModPush(ModNode *node) {
 
 void fn_8033AB50(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 3;
+}
+
+void fn_8033B040(ModNode *node, ModHeader *hdr) {
+    void fn_8033AF20(ModNode *, u8 *, u32);
+    u8 *data;
+    u32 type;
+
+    data = (u8 *) hdr + 0xE;
+    type = hdr->unk8;
+    node->unk8 = hdr->unkA;
+    data = data + hdr->unk4 - 6;
+    node->unkA = hdr->unkC;
+    switch (type) {
+    case 0:
+        node->unk8 = 1;
+        fn_8033AF20(node, data, 1);
+        break;
+    case 1:
+        fn_8033AF20(node, data, node->unk8);
+        break;
+    }
+    node->unkC = node->unk8;
 }
 
 void fn_8033B0D0(void) {
@@ -873,12 +905,14 @@ void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
 void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z) {
     extern const f32 lbl_80575524;
     f32 zero = lbl_80575524;
+    __vec2x32float__ v;
+    v = __ps_merge00(zero, zero);
     m[0][0] = x;
-    __psq_st0(&m[0][1], zero, 0);
-    __psq_st0(&m[0][3], zero, 0);
+    *(__vec2x32float__ *)&m[0][1] = v;
+    *(__vec2x32float__ *)&m[0][3] = v;
     m[1][1] = y;
-    __psq_st0(&m[1][2], zero, 0);
-    __psq_st0(&m[2][0], zero, 0);
+    *(__vec2x32float__ *)&m[1][2] = v;
+    *(__vec2x32float__ *)&m[2][0] = v;
     m[2][2] = z;
     m[2][3] = zero;
 }
