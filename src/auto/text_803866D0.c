@@ -3596,7 +3596,8 @@ void fn_803A4424(s32 arg0, s32 arg1) {
 
 u32 fn_803A4430(u32 arg0, u32 arg1) {
     if (arg1 != 0) {
-        arg0 = (arg0 + arg1 - 1) / arg1;
+        arg0 = arg0 + arg1 - 1;
+        arg0 /= arg1;
         arg0 *= arg1;
     }
     return arg0;
