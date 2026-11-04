@@ -26,20 +26,6 @@ static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[3] = w;
 }
 
-static inline Vec4_80048EF0 ScaleVec4_80046DF0(Vec4_80048EF0 *a, f32 s) {
-    void fn_803A12B0(void *, void *, f32);
-    Vec4_80048EF0 r;
-    fn_803A12B0(&r, a, s);
-    return r;
-}
-
-static inline Vec4_80048EF0 SubVec4_80046DF0(Vec4_80048EF0 *a, Vec4_80048EF0 *b) {
-    M2C_UNK fn_803A11D0();
-    Vec4_80048EF0 r;
-    fn_803A11D0(&r, a, b);
-    return r;
-}
-
 static inline void SetExtent_80046DF0(void *arg0, Vec4_80048EF0 *lo, Vec4_80048EF0 *hi) {
     f32 fn_8039DF18(f32);
     extern f32 lbl_805713B0;
