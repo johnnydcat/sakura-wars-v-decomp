@@ -135,6 +135,13 @@ void fn_80339980(void *arg0, u8 *arg1) {
     M2C_FIELD(arg0, s32 *, 0x400)++;
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_803399D0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x68) = arg1 << 16;
+}
+#pragma pop
+
 void fn_8033A290(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0xF) = (u8) M2C_FIELD((M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(arg0, u8 *, 0xC)), u8 *, 0xEC);
 }
@@ -190,7 +197,9 @@ u32 IPCReadReg(u32 reg) {
 }
 
 void IPCWriteReg(u32 reg, u32 val) {
-    ((volatile u32 *)0xCD000000)[reg] = val;
+    volatile u32 *regs = (volatile u32 *)0xCD000000;
+
+    regs[reg] = val;
 }
 
 s32 IPCGetBufferHi(void) {
