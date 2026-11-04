@@ -6805,6 +6805,7 @@ extern "C" void fn_800D8B10(void *arg0) {
     }
     fn_8001BA88(0, 0, 0);
 }
+#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 void *fn_800D8B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
