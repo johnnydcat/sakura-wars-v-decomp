@@ -13913,6 +13913,17 @@ s32 fn_80134B30(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x70) - 1) == 0;
 }
 
+s32 fn_80134B44(void *arg0) {
+    s32 fn_8019773C();
+    s32 var_r31;
+
+    var_r31 = 0;
+    if (((s32) M2C_FIELD(arg0, s32 *, 0x74) != 0) && (fn_8019773C() != 0)) {
+        var_r31 = 1;
+    }
+    return var_r31;
+}
+
 void *fn_80134B8C(void *arg0) {
     M2C_UNK fn_8018C9F0();
     extern u8 lbl_803FF8A0[];
