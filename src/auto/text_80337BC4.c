@@ -1004,6 +1004,13 @@ void fn_803462C0(f32 (*m)[4], f32 x, f32 y, f32 z) {
     m[0][0] = one;
 }
 
+f32 fn_80346300(f64 farg0, f64 farg1, f64 farg2) {
+    M2C_ERROR(/* unknown instruction: ps_sum1 $f5, $f1, $f5, $f5 */);
+    M2C_ERROR(/* unknown instruction: ps_sum1 $f7, $f2, $f7, $f7 */);
+    M2C_ERROR(/* unknown instruction: ps_sum1 $f8, $f3, $f8, $f8 */);
+    return (f32) farg0;
+}
+
 void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z) {
     extern const f32 lbl_80575524;
     f32 zero = lbl_80575524;
@@ -3089,6 +3096,23 @@ void fn_8035D440(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x136) = 0;
     M2C_FIELD(arg0, s16 *, 0x138) = 0;
     M2C_FIELD(arg0, s16 *, 0x13A) = 0;
+}
+
+void fn_8035D480(void) {
+    extern u8 lbl_804FB700[30720];
+    extern u8 lbl_80502F00[6144];
+    extern u8 lbl_80504700[34560];
+    extern s32 lbl_80570948;
+    extern s32 lbl_8057094C;
+    extern s32 lbl_80570950;
+    extern s32 lbl_80570954;
+    void fn_8035D4B0(void);
+
+    lbl_80570954 = 0x60;
+    lbl_80570948 = (s32)lbl_804FB700;
+    lbl_8057094C = (s32)lbl_80502F00;
+    lbl_80570950 = (s32)lbl_80504700;
+    fn_8035D4B0();
 }
 
 void fn_8035D740(void) {
