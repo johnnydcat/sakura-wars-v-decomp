@@ -4020,7 +4020,6 @@ s32 fn_80372F34(s32 arg0) {
 }
 
 void fn_80372F94(void) {
-    extern u8 lbl_8050D7E0[208];
     M2C_FIELD(lbl_8050D7E0, s32 *, 0xC4) = 0;
 }
 
