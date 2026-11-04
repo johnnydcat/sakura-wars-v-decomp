@@ -931,6 +931,30 @@ void fn_801676D4(void *arg0) {
     }
 }
 
+#pragma use_lmw_stmw on
+void fn_801677AC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_80167898(void *, s32, s32, s32, s32, s32);
+    s32 fn_801C0B18(s32);
+    extern void *lbl_8056FFBC;
+    s32 a;
+    s32 b;
+    u8 *entry;
+
+    entry = M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + arg1 * 0x10;
+    if (M2C_FIELD(entry, s16 *, 0x220) < M2C_FIELD(entry, s16 *, 0x222)) {
+        b = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[arg3], s32 *, 0xE8);
+        a = b + 1;
+    } else {
+        a = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[arg2], s32 *, 0xE8);
+        b = a + 1;
+    }
+    fn_80167898(arg0, arg1, M2C_FIELD(entry, s16 *, 0x220), arg2,
+                arg1 == fn_801C0B18(M2C_FIELD(lbl_8056FFBC, s32 *, 0x68)) ? 0x10 : 0x11, a);
+    fn_80167898(arg0, arg1, M2C_FIELD(entry, s16 *, 0x222), arg3,
+                arg1 == fn_801C0B18(M2C_FIELD(lbl_8056FFBC, s32 *, 0x68)) ? 0x12 : 0x13, b);
+}
+#pragma use_lmw_stmw reset
+
 void fn_80167D9C(void *arg0) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
     extern const f32 lbl_80573194;
@@ -2621,23 +2645,23 @@ void fn_801762CC(void *arg0) {
 void fn_801763D4(void *arg0) {
     M2C_UNK fn_8009AE54(void *, void *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern void *lbl_8056FF88;
     Tmp77540 tmp;
     Ref77540 *obj;
-    Ref77540 *p;
     s32 count;
     void *sub;
+    void *mgr;
     s32 flag;
 
     tmp.ptr = NULL;
     tmp.f0 = 0;
     tmp.f10 = NULL;
-    if (lbl_8056FF88 != NULL) {
-        obj = (Ref77540 *) M2C_FIELD(lbl_8056FF88, void **, 0x98);
+    mgr = lbl_8056FF88;
+    if (mgr != NULL) {
+        mgr = M2C_FIELD(mgr, void **, 0x98);
     } else {
-        obj = NULL;
+        mgr = NULL;
     }
-    sub = M2C_FIELD(obj, void **, 0x58);
+    sub = M2C_FIELD(mgr, void **, 0x58);
     if (sub != NULL) {
         flag = M2C_FIELD(sub, s32 *, 4) & 0x20000000;
     } else {
@@ -2645,12 +2669,12 @@ void fn_801763D4(void *arg0) {
     }
     tmp.f0 = flag;
     tmp.f10 = NULL;
-    p = tmp.ptr;
-    if (p != NULL) {
-        count = p->count - 1;
-        p->count = count;
+    obj = tmp.ptr;
+    if (obj != NULL) {
+        count = obj->count - 1;
+        obj->count = count;
         if (count == 0) {
-            fn_8037D0E8(p, 0);
+            fn_8037D0E8(obj, 0);
         }
     }
     tmp.ptr = NULL;
