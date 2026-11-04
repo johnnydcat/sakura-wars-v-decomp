@@ -1430,6 +1430,11 @@ void fn_803A15D4(void *arg0, void *arg1) {
     fn_8039EBFC(arg0, (s8 *) arg1 + 0x10, 0x10);
 }
 
+void fn_803A15E0(void *arg0, void *arg1) {
+    void fn_8039EBFC();
+    fn_8039EBFC(arg0, (s8 *) arg1 + 0x20, 0x10);
+}
+
 void fn_803A15EC(s32 arg0, void *arg1) {
     void fn_8039EBFC();
     fn_8039EBFC(arg0, (s8 *) arg1 + 0x30, 0x10);
