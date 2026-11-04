@@ -15,13 +15,6 @@ static inline BOOL isNotReady(s32 arg0) {
     return fn_801C113C(arg0) == 0;
 }
 
-static inline s32 readySlot(s32 arg0) {
-    if (isNotReady(arg0)) {
-        return 4;
-    }
-    return 5;
-}
-
 #pragma cplusplus on
 struct ChildA {
     u8 pad[0x10];
