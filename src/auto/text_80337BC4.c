@@ -35,9 +35,10 @@ typedef struct Heap {
     HeapBlock *blocks;
 } Heap;
 
-static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
+static inline u32 HeapFreeSizeAligned(s32 alignment, void *heap) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
+    u32 align = __abs(alignment);
     u32 maxSize;
     u32 minOffset;
     void *block;
@@ -1518,8 +1519,8 @@ s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
     addr = 0;
     firstFit = list->mode == 0;
     for (blk = M2C_FIELD(list, u8 **, 0); blk != NULL; blk = M2C_FIELD(blk, u8 **, 0xC)) {
-        data = (u32) (blk + 0x10);
         size = M2C_FIELD(blk, u32 *, 4);
+        data = (u32) (blk + 0x10);
         candidate = (arg2 + data - 1) & ~(arg2 - 1);
 
         if (size >= candidate - data + arg1 && best > size) {
@@ -1678,7 +1679,7 @@ void fn_803421E0(void *arg0, void *arg1) {
 }
 
 u32 fn_803422B0(void *arg0, s32 arg1) {
-    return 0;
+    return HeapFreeSizeAligned(__abs(arg1), arg0);
 }
 
 #pragma pop
@@ -3588,6 +3589,46 @@ void fn_80351990(OSMutex *mutex) {
     OSInitThreadQueue(mutex);
     mutex->thread = NULL;
     mutex->count = 0;
+}
+
+M2C_UNK fn_803519D0(void *arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 fn_80353450(void);
+    M2C_UNK OSSleepThread(void *);
+    void fn_80353770(void *, s32);
+    OSMutex *mutex = arg0;
+    M2C_UNK enabled;
+    OSMutexThread *current;
+    OSMutex *tail;
+
+    enabled = OSDisableInterrupts();
+    current = (OSMutexThread *) fn_80353450();
+    while (1) {
+        if (mutex->thread == NULL) {
+            mutex->thread = current;
+            mutex->count++;
+            tail = current->mutexTail;
+            if (tail == NULL) {
+                current->mutexHead = mutex;
+            } else {
+                tail->next = mutex;
+            }
+            mutex->prev = tail;
+            mutex->next = NULL;
+            current->mutexTail = mutex;
+            break;
+        } else if (mutex->thread == current) {
+            mutex->count++;
+            break;
+        } else {
+            current->mutex = mutex;
+            fn_80353770(mutex->thread, current->priority);
+            OSSleepThread(mutex);
+            current->mutex = NULL;
+        }
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 M2C_UNK fn_80351AB0(void *mutex) {
@@ -6262,6 +6303,74 @@ void fn_8035DF84(void) {
 
 void fn_8035DF88(void) {
 
+}
+
+void *fn_8035DF8C(void *arg) {
+    void fn_8035E06C(void *arg0, s32 arg1, s32 arg2);
+    extern f32 lbl_805755E8;
+    extern f32 lbl_805755EC;
+    extern f32 lbl_805755F0;
+    extern f32 lbl_805755F4;
+    extern f32 lbl_805755F8;
+    struct Cfg {
+        u8 pad0[0x10];
+        s32 unk10;
+        s32 unk14;
+        s32 unk18;
+        f32 unk1C;
+        s32 unk20;
+        f32 unk24;
+        f32 unk28;
+        f32 unk2C;
+        f32 unk30;
+        s32 unk34;
+        f32 unk38;
+        f32 unk3C;
+        u16 unk40;
+        u16 unk42;
+        u8 unk44;
+        u8 unk45;
+        u8 unk46;
+        u8 unk47;
+        u8 unk48;
+        u8 unk49;
+        u8 unk4A;
+        u8 unk4B;
+        u8 unk4C;
+        u8 unk4D_0 : 2;
+        u8 unk4D_2 : 3;
+        u8 unk4D_5 : 3;
+    } *p = arg;
+
+    p->unk42 = 0x7F;
+    p->unk4C = 3;
+    p->unk14 = 0;
+    p->unk18 = 0;
+    *(u8 *) &p->unk4C + 1;
+    M2C_FIELD(p, u8 *, 0x4D) = 0;
+    p->unk10 = 0;
+    fn_8035E06C(p, -1, 0);
+    p->unk1C = lbl_805755E8;
+    p->unk20 = -1;
+    p->unk24 = lbl_805755EC;
+    p->unk28 = lbl_805755F0;
+    p->unk2C = lbl_805755F4;
+    p->unk30 = lbl_805755F4;
+    p->unk34 = -1;
+    p->unk40 = 0xF70;
+    p->unk38 = lbl_805755E8;
+    p->unk3C = lbl_805755F8;
+    p->unk44 = 0;
+    p->unk45 = 0;
+    p->unk46 = 1;
+    p->unk47 = 1;
+    p->unk48 = 1;
+    p->unk49 = 1;
+    p->unk4A = 0;
+    p->unk4B = 0;
+    p->unk4D_2 = 3;
+    p->unk4D_5 = 0;
+    return p;
 }
 
 void fn_8035E06C(void *arg0, s32 arg1, s32 arg2) {
