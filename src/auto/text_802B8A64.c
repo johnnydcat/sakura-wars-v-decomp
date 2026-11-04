@@ -4001,6 +4001,17 @@ void *fn_8031A600(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8031A790(void *arg0) {
+    M2C_UNK fn_8034B0C0(void *);
+    s32 i;
+
+    fn_8034B0C0((u8 *)arg0 + 0x1A0);
+    for (i = 0; i < 4; i++) {
+        fn_8034B0C0(arg0);
+        arg0 = (u8 *)arg0 + 0x68;
+    }
+}
+
 s32 fn_8031AB50(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x68)), s32 *, 0x50) != 0;
 }
