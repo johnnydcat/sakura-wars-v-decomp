@@ -553,6 +553,38 @@ ItemList *fn_803B10D4(ItemList *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_803B1190(void *arg0) {
+    typedef M2C_UNK (*VFn)(void *, s32);
+    void *p;
+    u32 i;
+    u8 *q;
+    s32 one;
+    u32 flags;
+
+    flags = M2C_FIELD(arg0, u32 *, 4);
+    if (!(flags & 0x40000000) && (flags & 0x20000000)) {
+        q = arg0;
+        one = 1;
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++, q += 4) {
+            if (M2C_FIELD(q, void **, 0x18) != NULL) {
+                if (fn_803B00B8(M2C_FIELD(q, void **, 0x18)) != 0) {
+                    p = M2C_FIELD(q, void **, 0x18);
+                    if (p != NULL) {
+                        (*M2C_FIELD(M2C_FIELD(p, void **, 0x10), VFn *, 8))(p, 1);
+                    }
+                } else {
+                    p = M2C_FIELD(q, void **, 0x18);
+                    if (!(M2C_FIELD(p, u32 *, 4) & 0x40000000)) {
+                        (*M2C_FIELD(M2C_FIELD(p, void **, 0x10), void (**)(void *), 0x14))(p);
+                    } else {
+                        M2C_FIELD(p, s32 *, 0x1C) = one;
+                    }
+                }
+            }
+        }
+    }
+}
+
 void fn_803B137C(void *arg0, s32 arg1) {
     s32 flags;
     u32 i;
@@ -760,6 +792,7 @@ void fn_803B1E60(VStream *arg0, void *arg1) {
 
 extern "C" u32 fn_8037EF34(u32);
 extern "C" M2C_UNK fn_8037EEDC(void *, s32, s32);
+#pragma dont_inline on
 extern "C" M2C_UNK fn_803B1ECC(void *arg0) {
     extern u8 lbl_8043A0E0[];
     u32 x;
@@ -770,7 +803,7 @@ extern "C" M2C_UNK fn_803B1ECC(void *arg0) {
     x = fn_8037EF34(0x53464443);
     zero = 0;
     M2C_FIELD(arg0, s32 *, 0x20) = zero;
-    M2C_FIELD(arg0, u32 *, 0) = (((x >> 8) & 0xFF00) | (x >> 24)) | (((x << 8) & 0xFF0000) | (x << 24));
+    M2C_FIELD(arg0, u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     M2C_FIELD(arg0, s32 *, 0x24) = zero;
     M2C_FIELD(arg0, s32 *, 0x28) = zero;
     M2C_FIELD(arg0, s32 *, 0x2C) = zero;
@@ -784,8 +817,7 @@ extern "C" M2C_UNK fn_803B1ECC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x154) = fn_803B0E04();
     return (M2C_UNK) arg0;
 }
-
-#pragma cplusplus on
+#pragma dont_inline reset
 extern "C" s32 fn_803B2280(void *arg0) {
     if (fn_803B27F4(arg0) == 0) {
         return 0;
@@ -926,10 +958,7 @@ extern "C" void fn_803B2B24(VChild *arg0) {
     }
 }
 
-s32 fn_803B2B8C(void *arg0) {
-    s32 fn_8024F868(void *);
-    s32 fn_80250A2C(void *);
-    M2C_UNK fn_80251710(void *, void *, void *);
+extern "C" s32 fn_803B2B8C(void *arg0) {
     s32 result;
 
     if (M2C_FIELD(arg0, s32 *, 0x7C) != 0) {
