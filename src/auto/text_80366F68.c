@@ -4006,7 +4006,6 @@ void fn_80372F2C(s32 arg0) {
 
 s32 fn_80372F34(s32 arg0) {
     M2C_UNK fn_8036A57C(s32, s32);
-    extern u8 lbl_8050D7E0[208];
     u32 end;
     u32 used;
 
@@ -4177,31 +4176,9 @@ static inline s32 fn_80373770_init(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_80373770(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_8000D760(s32);
-    M2C_UNK fn_8036A57C(s32, s32);
     s32 fn_80372410(s32, s32);
-    void *fn_80373918(void *, s32, s32, s32, s32);
-    extern void *lbl_80570A28;
-    void *var_r3;
-    s32 ok;
 
-    if (lbl_80570A28 != NULL) {
-        fn_8036A57C(3, 0x16);
-        ok = 0;
-    } else {
-        var_r3 = fn_8000D760(0x44);
-        if (var_r3 != NULL) {
-            var_r3 = fn_80373918(var_r3, arg0, arg1, arg2 + 4, arg3 - 4);
-        }
-        lbl_80570A28 = var_r3;
-        if (var_r3 != NULL) {
-            ok = 1;
-        } else {
-            fn_8036A57C(4, 0x17);
-            ok = 0;
-        }
-    }
-    if (ok != 0) {
+    if (fn_80373770_init(arg0, arg1, arg2 + 4, arg3 - 4) != 0) {
         fn_80372410(arg0, arg2);
     }
 }
