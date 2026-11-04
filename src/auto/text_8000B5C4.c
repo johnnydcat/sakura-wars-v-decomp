@@ -13277,6 +13277,22 @@ s32 fn_8004EA88(void) {
     return 0x2C0;
 }
 
+void fn_8004EB18(void *arg0, f32 farg0) {
+    M2C_UNK fn_8004ECC4();
+    extern const f32 lbl_80571498;
+    s32 flags;
+    u32 raw;
+
+    flags = M2C_FIELD(arg0, s32 *, 0);
+    if (!(flags & 0x40000000)) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
+        if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && lbl_80571498 != farg0 && (flags & 1)) {
+            fn_8004ECC4(arg0);
+        }
+        M2C_FIELD(arg0, s32 *, 0) |= 1;
+    }
+}
+
 void fn_8004EB94(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
