@@ -7976,6 +7976,7 @@ extern "C" void *fn_800D8DDC(void *arg0, s32 arg1) {
     extern u8 lbl_803ED3B8[];
     extern s32 lbl_8056FEB8;
     VTask *child;
+    s32 temp;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, VTask **, 0x38);
@@ -7984,11 +7985,14 @@ extern "C" void *fn_800D8DDC(void *arg0, s32 arg1) {
             child->v11();
             M2C_FIELD(arg0, void **, 0x38) = NULL;
         }
-        ((Owner3C *) arg0)->member.clear();
+        fn_800121FC((u8 *) arg0 + 0x3C);
         if ((u32) lbl_8056FEB8 == (u32) arg0) {
             lbl_8056FEB8 = 0;
         }
-        ((Owner3C *) arg0)->member.~Member3C();
+        temp = (s32) arg0 + 0x3C;
+        if (temp != 0) {
+            fn_802A6B00((void *) temp);
+        }
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
