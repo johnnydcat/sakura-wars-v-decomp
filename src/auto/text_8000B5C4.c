@@ -1491,7 +1491,7 @@ M2C_UNK fn_80011B58() {
     void fn_802BC5F0(s32);
     void fn_802BC460(void);
     void fn_802BB4A0(void);
-    void fn_802939F0(void);
+    s32 fn_802939F0(void);
     void fn_802946E0(void);
     void fn_802A7A50(void);
     void fn_802C3350(s32, s32);
