@@ -14382,16 +14382,16 @@ void *fn_8006A734(void *arg0) {
 extern "C" void *fn_8006A7D8(void *arg0, s32 arg1) {
     extern u8 lbl_803E75E8[];
     extern s32 lbl_8056FDE0;
-    Obj *child;
+    VTask *child;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E75E8;
         if ((void *) lbl_8056FDE0 == arg0) {
             lbl_8056FDE0 = 0;
         }
-        child = M2C_FIELD(arg0, Obj **, 0x34);
+        child = M2C_FIELD(arg0, VTask **, 0x34);
         if (child != NULL) {
-            child->destroy();
+            child->v11();
             M2C_FIELD(arg0, void **, 0x34) = NULL;
         }
         fn_80017824(arg0, 0);
