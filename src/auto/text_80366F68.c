@@ -2291,6 +2291,15 @@ void fn_8037CF5C(s8 arg0, s8 arg1) {
     lbl_80570A91 = arg1;
 }
 
+void fn_8037CF68(s32 arg0) {
+    extern s32 lbl_80570A94;
+
+    lbl_80570A94 = arg0;
+    if (arg0 != 0) {
+        fn_8037CE98();
+    }
+}
+
 void fn_8037D174(void *arg0, s32 arg1) {
     M2C_UNK fn_8037DAC4(void *, s32);
     s32 var_r4;
@@ -2848,6 +2857,12 @@ s32 fn_80381938(void) {
 s32 fn_80381940(void) {
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80381948(Obj *arg0) {
+    arg0->slot2();
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80381958(Obj *arg0) {
