@@ -3503,7 +3503,7 @@ s32 fn_80319620(void *arg0) {
 void fn_80319630(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 4) = arg1;
     if (arg1 != NULL) {
-        ((void (*)(void *, void *))M2C_FIELD(M2C_FIELD(arg1, void **, 0), void **, 0xC))(arg1, arg0);
+        CallSlot03Arg(arg1, arg0);
     }
 }
 
@@ -3517,6 +3517,22 @@ s32 fn_80319670(void) {
 
 void fn_80319680(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = arg1;
+}
+
+void fn_803198B0(void) {
+    extern void *lbl_804E7338[];
+    s32 fn_8034B500(void);
+    s32 fn_802C3C40(s32);
+    M2C_UNK fn_802C3C90(s32, M2C_UNK, M2C_UNK);
+    void *obj;
+    s32 handle;
+
+    obj = lbl_804E7338[fn_8034B500()];
+    handle = M2C_FIELD(obj, s32 *, 0);
+    if (fn_802C3C40(handle) != 0) {
+        fn_802C3C90(handle, 3, 0);
+    }
+    M2C_FIELD(obj, u8 *, 0x41) = 0;
 }
 
 void *fn_80319920(void *arg0, s32 arg1, s32 arg2) {
