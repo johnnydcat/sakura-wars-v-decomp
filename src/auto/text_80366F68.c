@@ -3,6 +3,16 @@
 #pragma function_align 4
 
 #pragma cplusplus on
+struct StreamBase {
+    u8 pad[0x10];
+};
+struct Stream : StreamBase {
+    virtual void slot0();
+    virtual s32 open(s32);
+};
+#pragma cplusplus reset
+
+#pragma cplusplus on
 struct ObjBase { u8 pad[0x10]; };
 struct Obj : ObjBase {
     virtual void slot0();
