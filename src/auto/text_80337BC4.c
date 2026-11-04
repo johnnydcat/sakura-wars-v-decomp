@@ -1977,6 +1977,27 @@ void fn_8035A7E0(AxVoice *vpb) {
     tail->prev = head;
 }
 
+void fn_8035AA80(AxVoice *vpb, s32 priority) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void fn_8035A7E0(AxVoice *);
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    fn_8035A7E0(vpb);
+    vpb->next = lbl_804F7500[priority];
+    vpb->prev = NULL;
+    if (vpb->next != NULL) {
+        lbl_804F7500[priority]->prev = vpb;
+        lbl_804F7500[priority] = vpb;
+    } else {
+        lbl_804F7500[priority] = vpb;
+        lbl_804F7580[priority] = vpb;
+    }
+    vpb->priority = priority;
+    OSRestoreInterrupts(level);
+}
+
 void fn_8035AC40(void) {
     extern s32 lbl_80570878;
     extern s32 lbl_8057087C;
