@@ -4224,6 +4224,24 @@ void fn_8031BAB0(void) {
     fn_80316380(0, 0, 1, 2, 3);
     fn_80316340(0, 0, 0);
 }
+
+void *fn_8031C030(void *arg0, s32 arg1) {
+    M2C_UNK fn_803310D0(void *, s32);
+    M2C_UNK fn_8032B820(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        if ((char *) arg0 + 0x24 != NULL) {
+            fn_803310D0((char *) arg0 + 0x24, 0);
+        }
+        fn_8032B820(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 #pragma dont_inline reset
 
 M2C_UNK fn_8031C140(void) {
