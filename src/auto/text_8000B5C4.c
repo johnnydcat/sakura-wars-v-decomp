@@ -644,6 +644,11 @@ void *fn_8000F2E4(void) {
     return lbl_803B3AD8 + 0xA;
 }
 
+s32 fn_8000F530(void) {
+    extern s32 lbl_8043B210[24];
+    return M2C_FIELD(lbl_8043B210, s32 *, 0x54);
+}
+
 s32 fn_8000FB90(s32 arg0) {
     s32 fn_8001030C(void *, s32);
     extern s32 lbl_8056FC88;
