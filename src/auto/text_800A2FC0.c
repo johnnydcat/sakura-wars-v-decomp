@@ -4868,6 +4868,20 @@ void fn_800BE000(void *arg0) {
     }
 }
 
+u32 fn_800BE4E4(void *arg0, u32 arg1) {
+    u32 x;
+    u32 *p;
+
+    x = M2C_FIELD(arg0, u32 *, 0x10);
+    if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
+        return 0;
+    }
+    x = M2C_FIELD(arg0, u32 *, 0x18);
+    p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
+    x = p[arg1];
+    return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+}
+
 s32 *fn_800BE548(s32 *arg0, s32 arg1) {
     s32 *fn_800BE5A4(s32 *);
 
