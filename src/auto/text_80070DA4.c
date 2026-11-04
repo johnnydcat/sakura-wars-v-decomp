@@ -1,6 +1,12 @@
 /* Functions from 0x80070DA4 to 0x800746D4, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Strs80070ED4 {
+    char a[0x18];
+    char b[0x18];
+    char c[0x18];
+} Strs80070ED4;
+
 typedef struct Obj80071708 {
     u8 pad0[0x10];
     void *vtbl;
@@ -84,9 +90,9 @@ void fn_80070ED4(void *arg0, s32 arg1, u32 arg2) {
     M2C_UNK fn_8001788C(void *, char *, ...);
     M2C_UNK fn_800179FC(void *, char *, ...);
     void fn_80070E88(void *);
-    extern char lbl_803E7F10[72];
+    extern char lbl_803E7F10[3][0x18];
     s32 n;
-    char *str;
+    char (*str)[0x18];
 
     str = lbl_803E7F10;
     n = arg2 >> 4;
@@ -94,14 +100,14 @@ void fn_80070ED4(void *arg0, s32 arg1, u32 arg2) {
     if (arg1 == 0 || n <= 1) {
         fn_80070E88(arg0);
         fn_80070E64(arg0);
-        fn_800179FC(arg0, str);
+        fn_800179FC(arg0, str[0]);
         return;
     }
     M2C_FIELD(arg0, s32 *, 0x94) = arg1;
     M2C_FIELD(arg0, s32 *, 0x9C) = 0;
     M2C_FIELD(arg0, s32 *, 0xA0) = 0;
-    fn_8001788C(arg0, str + 0x18, arg2);
-    fn_8001788C(arg0, str + 0x30, M2C_FIELD(arg0, s32 *, 0x98));
+    fn_8001788C(arg0, str[1], arg2);
+    fn_8001788C(arg0, str[2], M2C_FIELD(arg0, s32 *, 0x98));
 }
 
 #pragma dont_inline off
