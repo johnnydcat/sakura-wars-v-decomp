@@ -4123,7 +4123,10 @@ void *fn_800FD364(void *arg0) {
 #pragma push
 #pragma auto_inline off
 void *fn_800FD3D0(void *arg0, s32 arg1) {
+    M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
+    M2C_UNK fn_80174E6C(void *, s32);
+    M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_801B3A84(s32, s32);
     extern u8 lbl_803F9AA0[];
 
@@ -4131,7 +4134,11 @@ void *fn_800FD3D0(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803F9AA0;
         M2C_FIELD(arg0, void **, 0x34) = lbl_803F9AA0 + 0x38;
         fn_801B3A84((s32) arg0, 0x4E20);
-        Actor_DestroyBase(arg0);
+        if (arg0 != NULL) {
+            fn_80174E6C((char *) arg0 + 0x2E0, -1);
+            fn_8019A2F0((void *) ((s32) arg0 + 0x34), 0);
+            fn_80017824(arg0, 0);
+        }
         if (arg1 > 0) {
             fn_80017884(arg0);
         }
