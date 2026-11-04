@@ -206,6 +206,10 @@ typedef struct SavedState {
     /* 0x7C */ u32 pad7C;
 } SavedState;
 
+static SavedInfo s_savedInfo;
+static u8 s_saved28[8];
+static u8 s_saved30[0x40];
+
 typedef struct MslFile {
     /* 0x00 */ u32 handle;
     /* 0x04 */ u32 open_mode : 2;
