@@ -145,23 +145,27 @@ void fn_801595B4(void *arg0) {
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
     FlagSlot *slot;
-    s32 i;
     void *obj;
-    char *dst;
+    s32 i;
 
     obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 8);
     slot = lbl_80402718;
-    for (i = 0; i < 5; i++, slot++) {
+    for (i = 0; i < 5; i++) {
         if (fn_8015D630(obj, (void *) fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198))) != 0) {
-            dst = M2C_FIELD(obj, char ***, 0x50)[i];
-            *(SlotPair *) (dst + 0x38) = slot->on;
+            s32 b = slot->on.b;
+            void *p = M2C_FIELD(obj, void ***, 0x50)[i];
+            M2C_FIELD(p, s32 *, 0x38) = slot->on.a;
+            M2C_FIELD(p, s32 *, 0x3C) = b;
         } else {
-            dst = M2C_FIELD(obj, char ***, 0x50)[i];
-            *(SlotPair *) (dst + 0x38) = slot->off;
+            s32 b = slot->off.b;
+            void *p = M2C_FIELD(obj, void ***, 0x50)[i];
+            M2C_FIELD(p, s32 *, 0x38) = slot->off.a;
+            M2C_FIELD(p, s32 *, 0x3C) = b;
         }
+        slot++;
     }
 }
-
+#pragma use_lmw_stmw reset
 void fn_80159EE8(void *arg0, f32 farg0) {
     M2C_UNK fn_801590DC(void *, f32);
     M2C_UNK fn_8015927C(void *, f32);
