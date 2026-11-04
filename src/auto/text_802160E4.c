@@ -3335,12 +3335,12 @@ M2C_UNK fn_8023137C(void *arg0, s32 arg1, s32 arg2) {
 void fn_80231690(s32 arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
-    extern s32 lbl_80453660;
-    extern s32 lbl_80453664;
+    extern s32 lbl_80453660[];
+    extern s32 lbl_80453664[];
 
     fn_802371E4();
-    lbl_80453660 = arg0;
-    lbl_80453664 = arg0;
+    lbl_80453660[0] = arg0;
+    lbl_80453664[0] = arg0;
     fn_802371E8();
 }
 
