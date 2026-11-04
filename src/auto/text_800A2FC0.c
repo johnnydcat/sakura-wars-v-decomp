@@ -1953,22 +1953,22 @@ void fn_800B4F3C(void *arg0) {
 }
 
 void fn_800B4F78(void *arg0) {
-    void *next2;
     void *e;
-    void *next;
 
     while ((e = M2C_FIELD(arg0, void **, 0x34)) != NULL) {
-        next = M2C_FIELD(e, void **, 0x24);
+        void *next = M2C_FIELD(e, void **, 0x24);
+
         if (e != NULL) {
             fn_800B49DC(e, -1);
             fn_8000D810(e);
         }
         M2C_FIELD(arg0, void **, 0x34) = next;
     }
-    while ((e = M2C_FIELD(arg0, void **, 0x38)) != NULL) {
-        next2 = M2C_FIELD(e, void **, 8);
-        fn_8000D810(e);
-        M2C_FIELD(arg0, void **, 0x38) = next2;
+    while (M2C_FIELD(arg0, void **, 0x38) != NULL) {
+        void *next = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 8);
+
+        fn_8000D810(M2C_FIELD(arg0, void **, 0x38));
+        M2C_FIELD(arg0, void **, 0x38) = next;
     }
 }
 
@@ -4992,10 +4992,11 @@ void fn_800D8980(u32 arg0) {
     extern s32 lbl_8056FEB8;
     M2C_UNK fn_8000CD34(s32, s32, s32);
     M2C_UNK fn_80011F5C(s32, u32);
+    s32 obj = lbl_8056FEB8;
 
-    if (arg0 > 40000) {
-        if (M2C_FIELD(lbl_8056FEB8, s32 *, 4) & 0x20000000) {
-            fn_80011F5C(lbl_8056FEB8 + 0x3C, arg0 - 40000);
+    if (arg0 >= 40001) {
+        if (M2C_FIELD(obj, s32 *, 4) & 0x20000000) {
+            fn_80011F5C(obj + 0x3C, arg0 - 40000);
         }
     } else {
         fn_8000CD34(arg0, 0, 0);
