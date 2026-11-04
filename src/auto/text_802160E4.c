@@ -3908,25 +3908,18 @@ void fn_80232418(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 void fn_80232460(void *arg0) {
     extern M2C_UNK fn_80232500();
-    s32 temp_r31;
-    void *self;
-    void *temp_r29;
-    s32 temp_r28;
-    s32 temp_r27;
+    void *temp_r29 = M2C_FIELD(arg0, void **, 4);
+    s32 temp_r28 = fn_8022E66C(temp_r29);
+    s32 temp_r27 = fn_8022E674(temp_r29);
+    s32 temp_r31 = fn_8022E690(temp_r29);
 
-    self = arg0;
-    temp_r29 = M2C_FIELD(self, void **, 4);
-    temp_r28 = fn_8022E66C(temp_r29);
-    temp_r27 = fn_8022E674(temp_r29);
-    temp_r31 = fn_8022E690(temp_r29);
     fn_8022E770(temp_r29);
     fn_8022E624(temp_r29, 0);
-    temp_r31 -= temp_r28;
-    M2C_FIELD(self, s32 *, 0x90) = temp_r31;
-    fn_8022E61C(temp_r29, temp_r31);
+    M2C_FIELD(arg0, s32 *, 0x90) = temp_r31 - temp_r28;
+    fn_8022E61C(temp_r29, M2C_FIELD(arg0, s32 *, 0x90));
     fn_8022E62C(temp_r29, temp_r27);
     fn_8022E5E8(temp_r29, temp_r28);
-    fn_8022E610(temp_r29, (s32) fn_80232500, (s32) self);
+    fn_8022E610(temp_r29, (s32) fn_80232500, (s32) arg0);
 }
 #pragma pop
 
@@ -5234,6 +5227,26 @@ void fn_8023F33C(u8 *arg0) {
     }
 }
 
+s32 fn_8023F454(void *arg0) {
+    extern s32 lbl_804552BC[];
+    extern s32 lbl_804552C0[];
+    extern u8 lbl_803CD380[];
+    void (*cb)(s32, u8 *, s32);
+    u8 *base;
+    u8 *msg;
+
+    if (arg0 == NULL) {
+        base = lbl_803CD380;
+        msg = base + 0x118;
+        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        if (cb != NULL) {
+            cb(lbl_804552C0[0], msg, 0);
+        }
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x1C);
+}
+
 s32 fn_8023F994(void *arg0) {
     extern s32 lbl_804552BC[8];
     extern s32 lbl_804552C0[8];
@@ -5988,15 +6001,15 @@ M2C_UNK fn_80244D70(void) {
 
 M2C_UNK fn_80244ED8(s32 arg0) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
-    extern MsgHook lbl_80460F58;
+    extern MsgHook lbl_80460F58[];
     extern u8 lbl_80460E58[];
 
     if (arg0 == 0) {
-        lbl_80460F58.func(lbl_80460F58.arg, NULL);
+        lbl_80460F58->func(lbl_80460F58->arg, NULL);
     } else {
         fn_80249920((s32) lbl_80460E58, 0x100, arg0, 0xFF);
-        if (lbl_80460F58.func != NULL) {
-            lbl_80460F58.func(lbl_80460F58.arg, lbl_80460E58);
+        if (lbl_80460F58->func != NULL) {
+            lbl_80460F58->func(lbl_80460F58->arg, lbl_80460E58);
         }
     }
 }
