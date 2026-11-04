@@ -2217,7 +2217,7 @@ void fn_8037E91C(void *arg0, void *arg1, void *arg2) {
 }
 
 void fn_8037E968(void *arg0, void *arg1, void *arg2) {
-    f32 dx, dy, dz, scale;
+    f32 scale, dx, dy, dz;
 
     dx = M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
     scale = lbl_805757D0 - M2C_FIELD(arg2, f32 *, 0x44);
