@@ -140,6 +140,37 @@ void fn_80339510(void *arg0) {
         lbl_804E7428[v] = -1;
     }
 }
+
+M2C_UNK fn_80339540(void *arg0) {
+    extern void *lbl_804E7AE8[];
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void *head;
+    void *tail;
+    void *p;
+    s32 level;
+
+    level = OSDisableInterrupts();
+    head = NULL;
+    tail = NULL;
+    for (p = lbl_804E7AE8[0]; p != NULL; p = *(void **) p) {
+        if (p != arg0) {
+            if (head != NULL) {
+                *(void **) tail = p;
+                tail = p;
+            } else {
+                tail = p;
+                head = p;
+            }
+        }
+    }
+    if (tail != NULL) {
+        *(void **) tail = NULL;
+    }
+    lbl_804E7AE8[0] = head;
+    OSRestoreInterrupts(level);
+}
+
 #pragma pop
 
 void fn_803396B0(void) {
