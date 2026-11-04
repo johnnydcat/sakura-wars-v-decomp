@@ -1,6 +1,30 @@
 /* Functions from 0x8009802C to 0x80098794, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void set(s32 value);
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void destroy();
+};
+extern "C" void fn_8009857C(void *arg0, void *arg1);
+extern "C" void *fn_80098654(void *arg0, s32 arg1);
+extern "C" M2C_UNK fn_800960FC(void *, M2C_UNK);
+extern "C" M2C_UNK fn_80017884(void *);
+#pragma cplusplus reset
+
 s32 fn_80098594(void *arg0) {
     void *temp_r3;
 
