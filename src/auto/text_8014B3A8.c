@@ -15,6 +15,13 @@ static inline BOOL isNotReady(s32 arg0) {
     return fn_801C113C(arg0) == 0;
 }
 
+static inline s32 readySlot(s32 arg0) {
+    if (isNotReady(arg0)) {
+        return 4;
+    }
+    return 5;
+}
+
 #pragma cplusplus on
 struct ChildA {
     u8 pad[0x10];
@@ -102,6 +109,7 @@ void fn_8014BCB0(void *arg0) {
     M2C_UNK fn_80165234(s32, s32);
     s32 off;
     s32 i;
+    s32 scaled;
     u8 *obj;
     s32 idx;
 
@@ -109,8 +117,9 @@ void fn_8014BCB0(void *arg0) {
         obj = *(u8 **) (M2C_FIELD(arg0, u8 **, 0x58) + off);
         idx = M2C_FIELD(obj, s32 *, 0xC0);
         if (idx >= 0 && M2C_FIELD(arg0, s32 *, 0x64) > idx) {
-            M2C_FIELD(obj, s32 *, 0xBC) = M2C_FIELD(arg0, s32 **, 0x60)[idx];
-            fn_80165234(M2C_FIELD(arg0, s32 **, 0x60)[idx], *(s32 *) (M2C_FIELD(arg0, u8 **, 0x58) + off));
+            scaled = idx * 4;
+            M2C_FIELD(obj, s32 *, 0xBC) = *(s32 *) (M2C_FIELD(arg0, u8 **, 0x60) + scaled);
+            fn_80165234(*(s32 *) (M2C_FIELD(arg0, u8 **, 0x60) + scaled), *(s32 *) (M2C_FIELD(arg0, u8 **, 0x58) + off));
         }
     }
 }
@@ -511,6 +520,35 @@ void *fn_8014F2FC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8014F55C(Obj50E50 *arg0) {
+    s32 fn_8014F5EC();
+    s32 fn_8014FE34(void *);
+    M2C_UNK fn_80150158(void *);
+    M2C_UNK fn_80150234();
+    s32 v;
+
+    if (arg0->unk04 & 0x40000000) {
+        return;
+    }
+    v = arg0->unk4C;
+    if (v == 3) {
+        return;
+    }
+    if (arg0->unk4C == 1) {
+        return;
+    }
+    switch (v) {
+    case 9:
+        if (fn_8014F5EC() == 0 && fn_8014FE34(arg0) == 0) {
+            fn_80150158(arg0);
+        }
+        break;
+    case 5:
+        fn_80150234();
+        break;
+    }
+}
+
 void fn_80150858(s32 arg0, s32 arg1) {
     M2C_UNK fn_801525B4(s32);
     M2C_UNK fn_801528EC(s32);
@@ -759,7 +797,7 @@ void fn_80152358(void *arg0, s32 arg1) {
     s32 fn_801523E0(void *, s32, s32);
     s32 id;
 
-    id = fn_801523E0(arg0, arg1, isNotReady(arg1) ? 4 : 5);
+    id = fn_801523E0(arg0, arg1, isNotReady(arg1) == 0 ? 5 : 4);
     if (id >= 0) {
         fn_80151CFC(arg0, 0xC, id);
     } else {
