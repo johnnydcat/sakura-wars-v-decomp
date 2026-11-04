@@ -1204,16 +1204,18 @@ void fn_801EB190(void *arg0) {
 
 void fn_801EB34C(void *arg0) {
     M2C_UNK fn_801EC764(void *, s32, s32);
-    M2C_UNK fn_803AC664(void *, const char *, ...);
+    M2C_UNK fn_803AC664(void *, void *, ...);
     extern u8 lbl_803C6320[];
+    s32 zero;
 
-    M2C_FIELD(arg0, s32 *, 0x460) = 0;
+    zero = 0;
+    M2C_FIELD(arg0, s32 *, 0x460) = zero;
     M2C_FIELD(arg0, s32 *, 0x45C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x478) = 0;
-    M2C_FIELD(arg0, s32 *, 0x47C) = 0;
-    fn_801EC764(arg0, -1, 0);
-    fn_803AC664((u8 *) arg0 + 0x4FC, (const char *) lbl_803C6320 + 0x22B);
-    fn_803AC664((u8 *) arg0 + 0x4F8, (const char *) lbl_803C6320 + 0x22B);
+    M2C_FIELD(arg0, s32 *, 0x478) = zero;
+    M2C_FIELD(arg0, s32 *, 0x47C) = zero;
+    fn_801EC764(arg0, -1, zero);
+    fn_803AC664((u8 *) arg0 + 0x4FC, &lbl_803C6320[0x22B]);
+    fn_803AC664((u8 *) arg0 + 0x4F8, &lbl_803C6320[0x22B]);
 }
 
 s32 fn_801EBE6C(void *arg0) {
@@ -1239,6 +1241,24 @@ s32 fn_801EBE6C(void *arg0) {
     }
     return 0;
 }
+
+#pragma dont_inline on
+void fn_801EC6F0(void *arg0) {
+    M2C_UNK fn_801EF350(s32, s32, s32);
+    void *mgr;
+    s32 id;
+
+    if (fn_801E9438(arg0, 7) != 0) {
+        mgr = fn_801E61BC(arg0);
+        if (mgr != NULL) {
+            id = M2C_FIELD(arg0, s32 *, 0x468);
+            if (id != -1 && id != 6) {
+                fn_801EF350(M2C_FIELD(arg0, s32 *, 0xB0), M2C_FIELD(arg0, s32 *, 0x468), fn_801E0B18(mgr));
+            }
+        }
+    }
+}
+#pragma dont_inline reset
 
 void fn_801ECC68(void) {
     M2C_UNK fn_80372D98(M2C_UNK);
@@ -1267,16 +1287,14 @@ s32 fn_801ECF74(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-M2C_UNK fn_801ECFA4(s32 arg0) {
-    M2C_UNK fn_801E8040(s32, s32, s32);
-
+void fn_801ECFA4(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x53C) = 0xFFFFFF;
     M2C_FIELD(arg0, s32 *, 0x540) = 0xFFFFFF;
     M2C_FIELD(arg0, s32 *, 0x544) = 0xFFFFFF;
     M2C_FIELD(arg0, s32 *, 0x548) = 0xFFFFFF;
     M2C_FIELD(arg0, s32 *, 0x54C) = 0xFFFFFF;
     M2C_FIELD(arg0, s32 *, 0x550) = 0xFFFFFF;
-    return fn_801E8040(arg0, 0x1F5, 0);
+    fn_801E8040(arg0, 0x1F5, 0);
 }
 #pragma dont_inline off
 
