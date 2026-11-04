@@ -5647,7 +5647,7 @@ M2C_UNK fn_8023E0C4(void *arg0, s32 arg1, s32 arg2) {
     return ret;
 }
 
-M2C_UNK fn_8023E184(void *arg0) {
+void fn_8023E184(void *arg0) {
     extern s32 lbl_80454E30[];
     extern s32 lbl_80454E34[];
     extern const u8 lbl_803CC7D0[];
