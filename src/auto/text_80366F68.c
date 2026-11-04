@@ -2015,6 +2015,8 @@ s32 fn_8036BAF8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_8036BD48(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8036BF48();
     void *p;
@@ -2039,8 +2041,7 @@ s32 fn_8036BD48(void *arg0, s32 arg1, s32 arg2) {
     fn_8036BF48(arg0);
     return 1;
 }
-
-#pragma use_lmw_stmw reset
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
