@@ -1761,7 +1761,7 @@ void fn_80011F34(s32 arg0) {
 }
 
 void fn_80011F40(f32 farg0) {
-    M2C_UNK fn_80013ECC(s32, ECC_ARG);
+    M2C_UNK fn_80013ECC(s32, f32);
     extern s32 lbl_8056FCF0;
     fn_80013ECC(lbl_8056FCF0, farg0);
 }
@@ -1942,7 +1942,7 @@ s32 fn_80013128(void *arg0, u32 *table, s32 base, s32 count, u32 key) {
     half = count / 2;
     mid = base + half;
     raw = table[mid];
-    value = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    value = ((raw << 8) & 0xFF0000) | (raw << 24) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     if (key < value) {
         return fn_80013128(arg0, table, base, half, key);
     }
