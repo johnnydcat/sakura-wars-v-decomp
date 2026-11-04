@@ -11828,7 +11828,7 @@ extern "C" void fn_8005583C(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0) |= 0x08000000;
 }
 
-M2C_UNK fn_800558BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+extern "C" M2C_UNK fn_800558BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern M2C_UNK lbl_803E6A38[16];
     u32 raw;
 
