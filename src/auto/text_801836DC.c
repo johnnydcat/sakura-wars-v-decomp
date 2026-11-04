@@ -6056,13 +6056,6 @@ s32 fn_801A29C0(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
 }
 
 s32 fn_801A2A88(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
-    struct Name {
-        char s[0x100];
-    };
-    struct Named {
-        u8 pad[0x44];
-        struct Name name;
-    };
     extern const u8 lbl_803C2D68[];
     u32 fn_80381440(const char *);
     void fn_80381444(void *, const char *);
@@ -6078,10 +6071,10 @@ s32 fn_801A2A88(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
     M2C_FIELD(arg0, s32 *, 0x148) = arg2;
     M2C_FIELD(arg0, s32 *, 0x144) = fn_80011C60(lbl_803C2D68, (void *) arg1, 1, 0);
     M2C_FIELD(arg0, f32 *, 0x3C) = farg0;
-    fn_80381444(&((struct Named *) arg0)->name, arg1);
+    fn_80381444(&M2C_FIELD(arg0, char *, 0x44), arg1);
     M2C_FIELD(arg0, s32 *, 0x34) = 1;
     M2C_FIELD(arg0, s32 *, 0x38) = 1;
-    fn_8000ECA8((const char *) lbl_803C2D68 + 0x39, &((struct Named *) arg0)->name, farg0);
+    fn_8000ECA8((const char *) lbl_803C2D68 + 0x39, (s32) arg0 + 0x44, farg0);
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
     return M2C_FIELD(arg0, s32 *, 0x144);
 }
@@ -7190,10 +7183,10 @@ s32 fn_801AC2D0(void *arg0, s32 *arg1, s32 *arg2) {
         u8 pad2[0x1C];
         s32 one;
     } req;
-    s32 a0, a1, a2, a3, a4, a5, a6, a7;
-    s32 b0, b1, b2, b3, b4, b5, b6, b7;
-    s32 type;
     f32 f;
+    s32 b7, b6, b5, b4, b3, b2, b1, b0;
+    s32 type;
+    s32 a7, a6, a5, a4, a3, a2, a1, a0;
 
     if (arg1 == NULL || arg2 == NULL) {
         return 0;
