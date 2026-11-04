@@ -17,7 +17,8 @@ typedef struct FileHeader {
     s32 unk14;
     u8 unk18;
     s32 unk1C;
-    u8 pad20[8];
+    u8 unk20;
+    s32 unk24;
     u8 unk28;
     s32 unk2C;
 } FileHeader;
