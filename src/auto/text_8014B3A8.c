@@ -55,6 +55,13 @@ typedef struct {
     s32 unk4C;
 } Obj50E50;
 
+static inline void stateIdle(Obj50E50 *arg0) {
+}
+
+static inline s32 getState(Obj50E50 *arg0) {
+    return arg0->unk4C;
+}
+
 void fn_8014B3A8(s32 arg0) {
     M2C_UNK fn_8014B2C0(s32);
     fn_8014B2C0(arg0 - 0x34);
