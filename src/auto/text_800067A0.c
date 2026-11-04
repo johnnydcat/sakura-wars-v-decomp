@@ -414,6 +414,18 @@ void *fn_8000A578(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_8000A770(u32 arg0) {
+    void fn_8000ED4C(const char *, ...);
+    extern char lbl_803DCD60[];
+    extern s32 lbl_8043A180[];
+
+    if (arg0 >= 9U) {
+        fn_8000ED4C(lbl_803DCD60 + 0x17);
+        return 0;
+    }
+    return lbl_8043A180[arg0 * 2];
+}
+
 void *fn_8000A88C(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
