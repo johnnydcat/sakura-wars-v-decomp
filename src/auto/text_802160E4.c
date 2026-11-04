@@ -37,6 +37,10 @@ typedef struct {
 } Unk74;
 
 typedef struct {
+    s32 unk0;
+} Unk4;
+
+typedef struct {
     s32 start;
     s32 size;
 } BufRange;
@@ -3905,22 +3909,24 @@ void fn_80232418(void *arg0, s32 arg1) {
 void fn_80232460(void *arg0) {
     extern M2C_UNK fn_80232500();
     s32 temp_r31;
+    void *self;
     void *temp_r29;
     s32 temp_r28;
     s32 temp_r27;
 
-    temp_r29 = M2C_FIELD(arg0, void **, 4);
+    self = arg0;
+    temp_r29 = M2C_FIELD(self, void **, 4);
     temp_r28 = fn_8022E66C(temp_r29);
     temp_r27 = fn_8022E674(temp_r29);
     temp_r31 = fn_8022E690(temp_r29);
     fn_8022E770(temp_r29);
     fn_8022E624(temp_r29, 0);
     temp_r31 -= temp_r28;
-    M2C_FIELD(arg0, s32 *, 0x90) = temp_r31;
+    M2C_FIELD(self, s32 *, 0x90) = temp_r31;
     fn_8022E61C(temp_r29, temp_r31);
     fn_8022E62C(temp_r29, temp_r27);
     fn_8022E5E8(temp_r29, temp_r28);
-    fn_8022E610(temp_r29, (s32) fn_80232500, (s32) arg0);
+    fn_8022E610(temp_r29, (s32) fn_80232500, (s32) self);
 }
 #pragma pop
 
@@ -5508,7 +5514,7 @@ s32 fn_802414E8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
-void fn_80241548(u8 *arg0, s32 arg1) {
+void fn_80241548(s32 *arg0, s32 arg1) {
     extern s32 lbl_8045AB98[];
     extern s32 lbl_8045AB9C[];
     extern u8 lbl_803CD9D4[];
@@ -5516,7 +5522,6 @@ void fn_80241548(u8 *arg0, s32 arg1) {
     u8 *base;
     u8 *msg;
     s32 old;
-    s32 count;
 
     if (arg0 == NULL) {
         base = lbl_803CD9D4;
@@ -5527,12 +5532,11 @@ void fn_80241548(u8 *arg0, s32 arg1) {
         }
         return;
     }
-    count = arg1 + *(s32 *) (arg0 + 0x8) - 1;
-    old = *(s32 *) (arg0 + 0x4);
-    *(s32 *) (arg0 + 0x4) = arg1;
-    *(s32 *) (arg0 + 0xC) = count / arg1;
-    *(s32 *) (arg0 + 0x10) = *(s32 *) (arg0 + 0x10) * old / arg1;
-    *(s32 *) (arg0 + 0x14) = *(s32 *) (arg0 + 0x18) * arg1;
+    old = arg0[1];
+    arg0[1] = arg1;
+    arg0[3] = (arg0[2] + arg1 - 1) / arg1;
+    arg0[4] = arg0[4] * old / arg1;
+    arg0[5] = arg0[6] * arg1;
 }
 
 s32 fn_802415C0(void *arg0) {
