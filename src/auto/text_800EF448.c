@@ -111,6 +111,12 @@ typedef struct UnkFlags {
     u32 bit31 : 1;
 } UnkFlags;
 
+static inline void Actor_ClearBit2Call(void *arg0, s32 arg1) {
+    M2C_UNK fn_801BE438(s32, s32);
+    M2C_FIELD(arg0, s32 *, 0xAC) &= ~2;
+    fn_801BE438((s32) arg0, arg1);
+}
+
 static inline void Actor_CallC8D28(void *arg0) {
     M2C_UNK fn_801C8D28();
     fn_801C8D28(arg0);
@@ -7750,6 +7756,28 @@ s32 fn_8010B93C(void *arg0, s32 *arg1) {
         } else {
             fn_8000ED4C((char *) lbl_803BCA90, *arg1);
         }
+    }
+    return 4;
+}
+
+s32 fn_8010B9B8(void *arg0, s32 *arg1) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    s32 fn_8019F284(s32, s32);
+    M2C_UNK fn_801BE438(s32, s32);
+    extern const char lbl_803BCA90[];
+    extern s32 lbl_8056FFBC;
+    s32 temp_r3;
+
+    if (*arg1 >= 0) {
+        temp_r3 = fn_8019F284(lbl_8056FFBC + 0x64, *arg1);
+        if ((M2C_FIELD(arg0, s32 *, 0xAC) & 2) && temp_r3 != 0) {
+            M2C_FIELD(arg0, UnkFlags *, 0xAC).bit30 = 0;
+            fn_801BE438((s32) arg0, temp_r3);
+        } else {
+            fn_8000ED4C((char *) (lbl_803BCA90 + 0x32), *arg1);
+        }
+    } else if (M2C_FIELD(arg0, s32 *, 0xAC) & 2) {
+        fn_8000ED4C((char *) (lbl_803BCA90 + 0x68));
     }
     return 4;
 }
