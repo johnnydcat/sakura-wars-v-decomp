@@ -65,12 +65,7 @@ static inline void SetField96(void *arg0, s16 arg1) {
 }
 
 static inline s32 InRangeU32(u32 lo, u32 x, u32 hi) {
-    s32 result = 0;
-
-    if (lo <= x && x <= hi) {
-        result = 1;
-    }
-    return result;
+    return lo <= x && x <= hi;
 }
 
 #pragma cplusplus on
@@ -461,37 +456,42 @@ void *fn_80297E70(void *arg0, s32 arg1) {
     return arg0;
 }
 
+M2C_UNK fn_802980B0(void *arg0, void *arg1) {
+    BankReader *self = arg0;
+    BankHeader *header = arg1;
+
+    self->unk0 = NULL;
+    self->unk4 = NULL;
+    self->unk8 = NULL;
+    if (IsValidBankHeader(header)) {
+        self->unk0 = header;
+        if (header->unk10 != 0) {
+            self->unk4 = (u8 *) header + header->unk10;
+        }
+        if (self->unk0->unk18 != 0) {
+            self->unk8 = (u8 *) self->unk0 + self->unk0->unk18;
+        }
+    }
+}
+
 void *fn_80298840(void *arg0) {
     M2C_UNK fn_80298770(s32);
-    extern M2C_UNK lbl_804158D0;
+    extern u8 lbl_804158D0[];
     extern f32 lbl_80575018;
     extern f32 lbl_8057501C;
-    u8 *p;
-    u8 *end;
+    Color6 *p;
+    Color6 *end;
     f32 one;
     f32 zero;
 
     one = lbl_80575018;
     zero = lbl_8057501C;
-    M2C_FIELD(arg0, void **, 0) = &lbl_804158D0;
-    M2C_FIELD(arg0, f32 *, 0x50) = one;
-    M2C_FIELD(arg0, f32 *, 0x54) = one;
-    M2C_FIELD(arg0, f32 *, 0x58) = zero;
-    M2C_FIELD(arg0, f32 *, 0x5C) = zero;
-    M2C_FIELD(arg0, f32 *, 0x60) = zero;
-    M2C_FIELD(arg0, f32 *, 0x64) = zero;
-    p = (u8 *) arg0 + 0x68;
-    end = (u8 *) arg0 + 0xB0;
-    if (p < end) {
-        do {
-            M2C_FIELD(p, f32 *, 0) = one;
-            M2C_FIELD(p, f32 *, 4) = one;
-            M2C_FIELD(p, f32 *, 8) = zero;
-            M2C_FIELD(p, f32 *, 0xC) = zero;
-            M2C_FIELD(p, f32 *, 0x10) = zero;
-            M2C_FIELD(p, f32 *, 0x14) = zero;
-            p += 0x18;
-        } while (p < end);
+    M2C_FIELD(arg0, void **, 0) = lbl_804158D0;
+    Color6_Init((Color6 *) ((u8 *) arg0 + 0x50), one, zero);
+    p = (Color6 *) ((u8 *) arg0 + 0x68);
+    end = (Color6 *) ((u8 *) arg0 + 0xB0);
+    for (; p < end; p++) {
+        Color6_Init(p, one, zero);
     }
     fn_80298770((s32) arg0 + 4);
     M2C_FIELD(arg0, s32 *, 0xB0) = -1;
@@ -663,6 +663,12 @@ void fn_80299CA0(void *arg0, s32 arg1, f32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xA8) = arg1;
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80299D30(VObj *arg0, s8 arg1) {
+    fn_80298940(arg0->slot7(), arg1);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80299D70(VObj *arg0, s32 arg1) {
