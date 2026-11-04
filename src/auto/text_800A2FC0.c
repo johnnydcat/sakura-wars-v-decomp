@@ -6767,7 +6767,7 @@ void fn_800CF910(void *arg0) {
         M2C_FIELD(arg0, s32 *, 4) = flags & 0x7FFFFFFF & 0xEFFFFFFF;
         return;
     case 1:
-        if (Task_IsFlag10000000Set(arg0)) {
+        if (M2C_FIELD(arg0, s32 *, 4) & 0x10000000) {
             M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
             M2C_FIELD(arg0, Triple *, 0x34) = lbl_803ECFB8;
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
@@ -8792,19 +8792,15 @@ void fn_800E0904(void) {
 
 }
 
-void *fn_800E09F0(void *arg0, s32 arg1) {
-    M2C_UNK fn_80010E90(s32, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+#pragma cplusplus on
+extern "C" void *fn_800E09F0(void *arg0, s32 arg1) {
     extern M2C_UNK lbl_803EDC10[14];
-    void *child;
+    DelObj10 *child;
 
     if (arg0 != 0) {
-        child = M2C_FIELD(arg0, void **, 0x48);
+        child = M2C_FIELD(arg0, DelObj10 **, 0x48);
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EDC10;
-        if (child != 0) {
-            M2C_FIELD(M2C_FIELD(child, void **, 0x10), M2C_UNK (**)(void *, s32), 8)(child, 1);
-        }
+        delete child;
         fn_80010E90(M2C_FIELD(arg0, s32 *, 0x58), 0);
         fn_80010E90(M2C_FIELD(arg0, s32 *, 0x5C), 0);
         fn_80017824(arg0, 0);
@@ -8814,7 +8810,7 @@ void *fn_800E09F0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma cplusplus reset
 void *fn_800E15CC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
     extern u8 lbl_803EDC48[];
@@ -10021,6 +10017,26 @@ void fn_800EC740(s32 arg0, s32 arg1) {
     temp_r31 = fn_800EC560(arg1);
     fn_800EC504(arg1, 2, 0, sp8);
     fn_800ED7C0(arg0, temp_r31, sp8);
+}
+
+s32 fn_800EC864(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800EC560();
+    M2C_UNK fn_800ED510(s32, M2C_UNK, const void *, s32, s32);
+    s32 fn_800ED4A4(const void *, s32, s32);
+    s32 fn_800ED0C0();
+    s32 temp_r31;
+    const void *temp_r30;
+    s32 temp_r29;
+    M2C_UNK temp_r28;
+
+    temp_r30 = fn_800EC4A4(arg1);
+    temp_r29 = fn_800EC4D8(arg1);
+    temp_r28 = fn_800EC560(arg1);
+    if (fn_800ED510(arg0, temp_r28, temp_r30, temp_r29, 3) != 0) {
+        return 0;
+    }
+    temp_r31 = fn_800ED0C0(fn_800ED4A4(temp_r30, temp_r29, 4));
+    return temp_r31 == fn_800ED510(arg0, temp_r28, temp_r30, temp_r29, 4);
 }
 
 void *fn_800EC918(void) {
