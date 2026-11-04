@@ -160,6 +160,40 @@ void fn_80079A98(void *arg0, s32 arg1) {
     fn_80079B64(arg0);
 }
 
+void fn_80079B64(void *arg0) {
+    M2C_UNK fn_800930F8(void *, void *);
+    M2C_UNK fn_8036CDEC(void *, void *);
+    u8 buf[0x400];
+    void *obj;
+    void *src;
+    void *param;
+    void *dflt;
+    void *temp;
+    s32 count;
+
+    obj = M2C_FIELD(arg0, void **, 0x218);
+    if (obj != NULL) {
+        src = M2C_FIELD(arg0, void **, 0xB4);
+        if (src == NULL) {
+            temp = M2C_FIELD(arg0, void **, 0x214);
+            if (temp != NULL && M2C_FIELD(arg0, u32 *, 0x9C) == 1) {
+                src = (u8 *)temp + 0x9C;
+            } else {
+                src = NULL;
+            }
+        }
+        param = M2C_FIELD(arg0, void **, 0xC8);
+        count = M2C_FIELD(param, s32 *, 0x528);
+        dflt = (u8 *)param + 0x128;
+        if (src != NULL && count > 0) {
+            fn_800930F8(src, buf);
+            fn_8036CDEC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x218), void **, 0x3C), buf);
+        } else {
+            fn_8036CDEC(M2C_FIELD(obj, void **, 0x3C), dflt);
+        }
+    }
+}
+
 void fn_80079C14(void *arg0, s32 arg1) {
     void *temp_r3;
 
@@ -195,6 +229,23 @@ s32 fn_80079C30(void *arg0, f32 *arg1, f32 *arg2) {
 void fn_80079CEC(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" void fn_80079CF0(void *arg0) {
+    DelObj *owned;
+
+    owned = M2C_FIELD(arg0, DelObj **, 0x220);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x220) = NULL;
+    }
+    owned = M2C_FIELD(arg0, DelObj **, 0x224);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x224) = NULL;
+    }
+}
+#pragma cplusplus reset
 
 void fn_8007A490(void *arg0) {
     void *p;
