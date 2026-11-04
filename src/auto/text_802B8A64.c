@@ -1,6 +1,34 @@
 /* Functions from 0x802B8A64 to 0x80325100, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VNode80325 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+    virtual void s20();
+    virtual void s21();
+    virtual void s22(void *);
+};
+#pragma cplusplus reset
+
 static inline void WriteMTXPS4x3(const __vec2x32float__ *src, volatile __vec2x32float__ *dst) {
     __vec2x32float__ f, e, d, c, b, a;
 
@@ -2188,6 +2216,30 @@ void fn_80309470(void) {
     void (*cb)(s32, s32);
 
     if (fn_80348000(lbl_804E5EE0, fn_80309440, lbl_804E5F6C) != 0) {
+        cb = lbl_80570540[0];
+        if (cb != NULL) {
+            cb(2, 0);
+        }
+    }
+}
+
+void fn_80309730(u32 arg0) {
+    s32 fn_80347320(void *, void *, s32, void *, void *);
+    void fn_803095D0();
+    extern void (*lbl_80570540[2])(s32, s32);
+    extern u8 lbl_804E5EE0[];
+    void (*cb)(s32, s32);
+    u8 *buf = lbl_804E5EE0 + 0x1E0;
+
+    if (arg0 == 0x80) {
+        M2C_FIELD(buf, u32 *, 0x18) = (M2C_FIELD(buf, u32 *, 0x18) + 1) % 7;
+        if (fn_80347320(lbl_804E5EE0, buf, 0x80, fn_803095D0, lbl_804E5EE0 + 0x8C) != 0) {
+            cb = lbl_80570540[0];
+            if (cb != NULL) {
+                cb(2, 0);
+            }
+        }
+    } else {
         cb = lbl_80570540[0];
         if (cb != NULL) {
             cb(2, 0);
