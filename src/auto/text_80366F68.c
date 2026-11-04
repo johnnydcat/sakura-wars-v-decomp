@@ -208,27 +208,25 @@ void fn_8036989C(void) {
 }
 
 void fn_803698A0(void *arg0, u8 *arg1) {
+    typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors;
     M2C_UNK fn_80387F80(void *);
     void fn_80369D3C(void *, s32);
     M2C_UNK fn_80369BD8(void *, const void *);
     void fn_80369B04(s32, s32);
     void fn_80369B1C(s32, s32);
     M2C_UNK fn_80369C7C(void *, f32, f32);
-    static const struct { f32 a[4]; f32 b[4]; f32 c[4]; } lbl_803D8D38 = {
-        { 0.0f, 0.0f, -1.0f, 0.0f },
-        { 1.0f, 1.0f, 1.0f, 1.0f },
-        { 1.0f, 1.0f, 1.0f, 1.0f },
-    };
+    extern const Colors lbl_803D8D38;
     extern const f32 lbl_805756DC;
     extern const f32 lbl_805756E0;
+    const Colors *colors = &lbl_803D8D38;
 
     M2C_FIELD(arg0, s32 *, 0) = 0x54494C48;
     M2C_FIELD(arg0, u32 *, 4) &= ~0x20000000;
     fn_80387F80((u8 *) arg0 + 0x3C);
     fn_80369D3C(arg0, 2);
-    fn_80369BD8(arg0, lbl_803D8D38.a);
-    fn_80369B04((s32) arg0, (s32) lbl_803D8D38.b);
-    fn_80369B1C((s32) arg0, (s32) lbl_803D8D38.c);
+    fn_80369BD8(arg0, colors->a);
+    fn_80369B04((s32) arg0, (s32) colors->b);
+    fn_80369B1C((s32) arg0, (s32) colors->c);
     fn_80369C7C(arg0, lbl_805756DC, lbl_805756E0);
 }
 
@@ -3053,27 +3051,26 @@ extern "C" void fn_80381EE8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void *fn_80381F10(void *arg0, Stream *arg1, s32 arg2) {
+extern "C" StreamRef *fn_80381F10(StreamRef *arg0, Stream *arg1, s32 arg2) {
     extern u8 lbl_80439718[];
 
-    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439718;
-    M2C_FIELD(arg0, Stream **, 0x14) = arg1;
+    arg0->magic = 0x45534142;
+    arg0->flags = 0;
+    arg0->unk8 = 0;
+    arg0->unkC = 0;
+    arg0->table = lbl_80439718;
+    arg0->stream = arg1;
     if (arg1 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x18) = arg1->open(arg2);
+        arg0->handle = arg1->open(arg2);
     } else {
-        M2C_FIELD(arg0, s32 *, 0x18) = 0;
+        arg0->handle = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
-        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+    if (arg0->handle == 0) {
+        arg0->flags |= 0x40000000;
     }
     return arg0;
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void *fn_80381FAC(void *arg0, Stream *arg1) {
     extern u8 lbl_80439718[];
 
