@@ -70,6 +70,12 @@ typedef struct DVDQueue {
     struct DVDQueue *prev;
 } DVDQueue;
 
+typedef struct GXFifoSave {
+    u8 fifo[0x80];
+    u8 state[0x600];
+    u8 cpuFifo[0x80];
+} GXFifoSave;
+
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -1490,6 +1496,15 @@ DVDQueue *fn_80309270(void) {
     }
     OSRestoreInterrupts(level);
     return NULL;
+}
+
+void fn_80309440(s32 arg0) {
+    extern void (*lbl_80570540[2])(s32, s32);
+    void (*cb)(s32, s32) = lbl_80570540[0];
+
+    if (cb != NULL) {
+        cb(2 - (arg0 == 0), 0);
+    }
 }
 
 s32 fn_8030A080(void) {
