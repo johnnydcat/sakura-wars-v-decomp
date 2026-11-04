@@ -34,9 +34,9 @@ static inline void *Mgr_get(void) {
 }
 
 static inline void *Mgr_getSub(void) {
-    void *mgr = Mgr_get();
+    void **mgr = &lbl_8056FF88;
 
-    return mgr != NULL ? M2C_FIELD(Mgr_get(), void **, 0x90) : NULL;
+    return *mgr != NULL ? M2C_FIELD(*mgr, void **, 0x90) : NULL;
 }
 
 static inline void Ramp_set(void *arg0, f32 end, f32 start, f32 zero, f32 one) {
