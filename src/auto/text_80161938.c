@@ -873,6 +873,15 @@ s32 fn_801750D8(void *arg0, s32 arg1) {
     return 1;
 }
 
+void fn_80175260(void *arg0) {
+    M2C_UNK fn_80143794(void *, void *, s32, s32, s32);
+
+    M2C_FIELD(arg0, u32 *, 0x78) |= 0x20;
+    if (M2C_FIELD(arg0, void **, 0x70) != NULL) {
+        fn_80143794(M2C_FIELD(arg0, void **, 0x70), arg0, 0, 0, 0);
+    }
+}
+
 void fn_80175938(void) {
     M2C_UNK fn_801757AC();
     fn_801757AC();
