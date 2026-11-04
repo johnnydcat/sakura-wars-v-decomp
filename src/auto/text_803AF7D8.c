@@ -118,7 +118,7 @@ extern "C" void *fn_803B01F0(VInit *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x48) = lbl_80439FD0;
         M2C_FIELD(M2C_FIELD(arg0, char **, 0), u8 **, 0x10) = lbl_80439FD0 + 0x1C;
-        M2C_FIELD(M2C_FIELD(arg0, char **, 0), s32 *, 0x160) = ((char *) arg0 + 0x50) - M2C_FIELD(arg0, char **, 0);
+        M2C_FIELD(M2C_FIELD(arg0, char **, 0), s32 *, 0x160) = (s32) arg0 + 0x50 - (s32) M2C_FIELD(arg0, char **, 0);
         arg0->init();
         if (arg1 != 0) {
             fn_803B1F90((char *) arg0 + 0x50, 0);
