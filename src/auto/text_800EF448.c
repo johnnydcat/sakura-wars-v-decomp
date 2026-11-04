@@ -7982,6 +7982,14 @@ void fn_8011F404(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_8011F484(void *arg0) {
+    if (Actor_IsKind(arg0, 1)) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x19, 1, -1);
+    }
+}
+#pragma cplusplus reset
+
 #pragma dont_inline on
 s32 fn_8011F4E4(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
