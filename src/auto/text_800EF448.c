@@ -21,6 +21,7 @@ struct ActorVt {
 
 extern "C" s32 fn_801C113C(void *);
 extern "C" M2C_UNK fn_8018DC50(void *);
+extern "C" M2C_UNK fn_8018E600(void *);
 #pragma cplusplus reset
 
 static inline BOOL Actor_IsKind(void *arg0, s32 kind) {
