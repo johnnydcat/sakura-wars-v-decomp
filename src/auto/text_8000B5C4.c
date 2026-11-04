@@ -509,10 +509,7 @@ s32 fn_8000C7EC(void *arg0, s32 arg1) {
     extern u8 lbl_803DDD20[];
     struct Entry *entry;
 
-    if (arg0 == NULL || arg1 < 0) {
-        return 0;
-    }
-    if (arg1 > 0x30) {
+    if (arg0 == NULL || arg1 < 0 || 0x30 < arg1) {
         return 0;
     }
     entry = &((struct Big *) arg0)->e[arg1];
