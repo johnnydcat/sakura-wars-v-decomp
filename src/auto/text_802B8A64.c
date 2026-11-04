@@ -98,6 +98,16 @@ typedef struct ErrorInfo {
     ErrorEntry entries[5];
 } ErrorInfo;
 
+typedef struct NandState {
+    u8 file[0x8C];
+    u8 block[0xD4];
+    struct {
+        u8 pad_00[0x18];
+        u32 index;
+        u8 pad_1C[0x64];
+    } bufs[2];
+} NandState;
+
 typedef struct NandWork {
     u8 file[0x8C];
     u8 block[0xD4];
@@ -653,7 +663,7 @@ s32 fn_802BF600(u8 arg0) {
     if ((u32) (x - 0xD4) <= 0x1B) {
         return 1;
     }
-    return (u32) (x - 0xD4) < 0x7FFFFF2C ? -1 : 0;
+    return (x - 0xD4) >= -0xD4 ? -1 : 0;
 }
 
 s32 fn_802BFA30(void) {
