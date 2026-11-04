@@ -327,6 +327,24 @@ u8 fn_80299C00(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x99);
 }
 
+#pragma cplusplus on
+struct V2C {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void update();
+};
+extern "C" M2C_UNK fn_802A6F80(s32, void *);
+extern "C" void fn_80299C10(V2C *arg0, s8 arg1) {
+}
+#pragma cplusplus reset
+
 void fn_80299C70(void) {
 
 }
