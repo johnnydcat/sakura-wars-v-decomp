@@ -45,17 +45,17 @@ void fn_8014BD4C(void *arg0) {
     }
 }
 
-s32 fn_8014BF38(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4, M2C_UNK arg5, M2C_UNK arg6, M2C_UNK arg7) {
-    M2C_UNK fn_8000ED4C(M2C_UNK *);
-    M2C_UNK fn_8021AC84(M2C_UNK *, s32 *);
-    M2C_UNK sp78;
-    s32 sp68[3];
+s32 fn_8014BF38(void *arg0, s32 arg1, ...) {
+    M2C_UNK fn_8021AC84(M2C_UNK *, s32, void *);
+    M2C_UNK fn_8000ED4C(void *, ...);
+    va_list ap;
+    u64 sp78[0x40];
 
-    sp68[0] = 0x02000000;
-    sp68[1] = (s32) &arg2;
-    sp68[2] = (s32) &arg0;
-    fn_8021AC84(&sp78, sp68);
-    fn_8000ED4C(&sp78);
+    *(u32 *) &ap = 0x02000000;
+    ap->overflow_arg_area = (0x220) + ((char *) &ap);
+    ap->reg_save_area = (char *) &ap - 0x60;
+    fn_8021AC84((M2C_UNK *) sp78, arg1, (void *) &ap);
+    fn_8000ED4C((void *) sp78);
     M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) | 0x40000000;
     return 0;
 }
@@ -252,6 +252,12 @@ void fn_8015189C(void *arg0) {
     f = lbl_80572F68;
     M2C_FIELD(arg0, s32 *, 0x1A8) = 0;
     fn_80165394(M2C_FIELD(arg0, void ***, 0x60)[2], 5, f, 1, -1, f);
+}
+
+s32 fn_801532AC(void *arg0) {
+    s32 fn_80153568(void *, s32);
+
+    return fn_80153568(arg0, M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x344) * 4, s32 *, 0x1B8)) >= 0;
 }
 
 void fn_80153518(void) {
