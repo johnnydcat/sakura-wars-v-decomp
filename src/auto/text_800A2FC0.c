@@ -1615,6 +1615,18 @@ s32 fn_800B48AC(void) {
     return fn_800B47D8() == 0;
 }
 
+void *fn_800B4944(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg1) {
+    s32 fn_800B4718(s32);
+    f32 fn_800B4758(s32);
+
+    if (arg0->type == 2) {
+        arg0->v.f -= fn_800B4758(arg1);
+    } else if (arg0->type == 1) {
+        arg0->v.i -= fn_800B4718(arg1);
+    }
+    return arg0;
+}
+
 void fn_800B49B4(void *arg0) {
     extern u8 lbl_803EC440[];
     extern f32 lbl_80571DD0;
@@ -1644,6 +1656,23 @@ void *fn_800B49DC(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_800B4A54(struct { u8 pad[4]; f32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; } *arg0, s32 arg1, s32 arg2, f32 farg0) {
+    s32 fn_8000D7B8(s32);
+    M2C_UNK fn_8000D82C(s32);
+
+    arg0->unk10 = 0;
+    arg0->unk4 = farg0;
+    arg0->unk14 = arg1;
+    arg0->unkC = arg2;
+    if (arg0->unk8 != 0) {
+        fn_8000D82C(arg0->unk8);
+        arg0->unk8 = 0;
+    }
+    if (arg0->unkC > 0) {
+        arg0->unk8 = fn_8000D7B8(arg0->unkC * 0x14);
+    }
 }
 
 void *fn_800B4ED0(void *arg0, s32 arg1) {
@@ -2728,18 +2757,21 @@ void fn_800C152C(void *arg0) {
     u32 flags;
 
     flags = M2C_FIELD(arg0, u32 *, 4);
-    if (!(flags & 0x40000000)) {
-        if (flags & 0x20000000) {
-            fn_8001AAF0(M2C_FIELD(arg0, s32 *, 0x1C));
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x08000000;
-            if (fn_8001B544(M2C_FIELD(arg0, s32 *, 0x1C)) != 0) {
-                if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0x14), s32 *, 0x18) & 1) {
-                    fn_800C15BC(arg0);
-                } else {
-                    M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
-                }
-            }
+    if (flags & 0x40000000) {
+        return;
+    }
+    if (flags & 0x20000000) {
+        goto active;
+    }
+    return;
+active:
+    fn_8001AAF0(M2C_FIELD(arg0, s32 *, 0x1C));
+    M2C_FIELD(arg0, u32 *, 4) &= ~0x08000000;
+    if (fn_8001B544(M2C_FIELD(arg0, s32 *, 0x1C)) != 0) {
+        if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0x14), s32 *, 0x18) & 1) {
+            fn_800C15BC(arg0);
         } else {
+            M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
         }
     }
 }
