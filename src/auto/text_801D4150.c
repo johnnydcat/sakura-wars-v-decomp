@@ -188,13 +188,11 @@ f32 fn_801D6A84(Obj801D4150 *arg0) {
     extern const f32 lbl_80573B88;
     extern const f32 lbl_80573B8C;
     void *p;
-    f32 lo;
     s32 val;
 
     p = M2C_FIELD(arg0, void **, 0x94);
     val = M2C_FIELD((void *) fn_80096C94(M2C_FIELD(M2C_FIELD(p, void **, 0x38), s32 *, 0x14)), s32 *, 0xD4);
-    lo = arg0->unkBC;
-    return ((f32) val - lbl_80573B88) / lbl_80573B8C * (arg0->unkC0 - lo) + lo;
+    return ((f32) val - lbl_80573B88) / lbl_80573B8C * (arg0->unkC0 - arg0->unkBC) + arg0->unkBC;
 }
 #pragma dont_inline off
 
