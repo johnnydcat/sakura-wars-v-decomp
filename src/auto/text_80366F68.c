@@ -907,6 +907,17 @@ s32 fn_8036AD64(s32 arg0) {
     return 0;
 }
 
+M2C_UNK fn_8036ADDC(s32 arg0) {
+    void fn_80372F2C(s32);
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x114);
+    if (temp_r0 != 0) {
+        fn_80372F2C(temp_r0);
+        M2C_FIELD(arg0, s32 *, 0x114) = 0;
+    }
+}
+
 s32 fn_8036AE20(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x114) != 0;
 }
@@ -2910,18 +2921,18 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     const f32 *pos = (const f32 *)arg1;
     f32 *out = (f32 *)arg0;
     f32 sp8[3];
-    f32 z;
-    f32 y;
     f32 x;
+    f32 y;
+    f32 z;
 
     fn_80371EA0(sp8, arg2, arg1);
     fn_803A1100(sp8, sp8);
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    out[0] = (x + (sp8[0] * farg0));
-    out[1] = (y + (sp8[1] * farg0));
-    out[2] = (z + (sp8[2] * farg0));
+    out[0] = (sp8[0] * farg0) + x;
+    out[1] = (sp8[1] * farg0) + y;
+    out[2] = (sp8[2] * farg0) + z;
 }
 #pragma dont_inline reset
 
