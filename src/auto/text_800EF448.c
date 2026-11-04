@@ -98,13 +98,6 @@ static inline void Actor_SetF0F4(void *arg0, s32 x, s32 y) {
     M2C_FIELD(arg0, u32 *, 0xB0) |= 0x40;
 }
 
-static inline s32 InRange(s32 v, s32 lo, s32 hi) {
-    if (v >= lo && v <= hi) {
-        return 1;
-    }
-    return 0;
-}
-
 static inline void *FindObject(s32 id) {
     extern s32 lbl_8056FFBC;
     M2C_UNK fn_8019F2E8();
