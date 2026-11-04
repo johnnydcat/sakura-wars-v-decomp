@@ -5354,6 +5354,20 @@ s32 fn_802707F8(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x74)), s32 *, 0x13EC);
 }
 
+s32 fn_8027089C(void *arg0, s32 arg1, s32 *arg2) {
+    M2C_UNK fn_80272BE8();
+    u8 *entry;
+
+    arg1 *= 0x74;
+    *arg2 = 0;
+    entry = (u8 *) arg0 + arg1;
+    if (M2C_FIELD(entry, s32 *, 0x13BC) == 0) {
+        return fn_80272BE8(arg0, 0xFF000401);
+    }
+    *arg2 = M2C_FIELD(entry, s32 *, 0x13CC);
+    return 0;
+}
+
 void fn_802708D4(void *arg0, s32 arg1, s32 arg2) {
     u8 *entry = (u8 *) arg0 + arg1 * 0x74;
     s32 value = M2C_FIELD(entry, s32 *, 0x13EC);
@@ -5361,6 +5375,16 @@ void fn_802708D4(void *arg0, s32 arg1, s32 arg2) {
     if (value >= 0) {
         M2C_FIELD(entry, s32 *, 0x13EC) = value + arg2;
     }
+}
+
+s32 fn_802708F4(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    s32 fn_80280C78(void *, M2C_UNK, M2C_UNK, s32 *, M2C_UNK);
+    u8 *entry = (u8 *) arg0 + arg1 * 0x74;
+
+    if (M2C_FIELD(entry, s32 *, 0x13BC) == 0) {
+        return fn_80280C78(arg0, M2C_FIELD(entry, s32 *, 0x1404), 0xB, arg2, arg3);
+    }
+    return 0;
 }
 
 void fn_80270988(s32 arg0, s32 arg1, s32 arg2) {
@@ -6667,6 +6691,16 @@ void fn_80281310(void *arg0, s64 arg1) {
 
 void fn_8028157C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
+}
+
+void fn_80281584(void *arg0, u64 *arg1) {
+    M2C_FIELD(arg0, u64 *, 0x138) = arg1[0];
+    M2C_FIELD(arg0, u64 *, 0x140) = arg1[1];
+}
+
+void fn_802815A8(void *arg0, u64 *arg1) {
+    M2C_FIELD(arg0, u64 *, 0x148) = arg1[0];
+    M2C_FIELD(arg0, u64 *, 0x150) = arg1[1];
 }
 
 void fn_80281614(void *arg0, s32 arg1) {
@@ -8283,6 +8317,24 @@ void fn_8028C410(s32 arg0) {
     lbl_8057011C = lbl_803D2A98;
     lbl_8057010C = 0;
     fn_8028B55C(arg0);
+}
+
+s64 fn_8028E6AC(s32 arg0, s32 arg1) {
+    s32 fn_8028E734(s32, s32, u32 **);
+    u32 *p;
+    s32 ret;
+    s64 val;
+
+    p = NULL;
+    ret = fn_8028E734(arg0, arg1, &p);
+    if (ret != 0) {
+        return ret;
+    }
+    val = ((s64)p[1] << 32) + (u64)p[0];
+    if (val < 0) {
+        val = 0x7FFFFFFFFFFFFFFFLL;
+    }
+    return val;
 }
 
 void fn_8028F994(s32 arg0, s32 arg1) {
