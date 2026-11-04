@@ -92,6 +92,7 @@ extern s32 lbl_8056FD44;
 extern s32 lbl_8056FD48;
 
 #pragma cplusplus on
+extern "C" M2C_UNK fn_8038283C(void *);
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -6873,7 +6874,7 @@ M2C_UNK fn_8002C5A8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, u8 **, 4) = lbl_803E5620;
-    (*(void (**)(void *)) (M2C_FIELD(arg0, u8 **, 4) + 0x3C))(arg0);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 4), void (**)(void *), 0x3C)(arg0);
     M2C_FIELD(arg0, s32 *, 0x14) |= 0x40;
     return (M2C_UNK) arg0;
 }
@@ -12576,6 +12577,22 @@ void *fn_80053884(void *arg0) {
         }
     }
     return temp_r4;
+}
+
+void fn_80053D44(void *arg0, void *arg1, f32 farg0) {
+    extern const f32 lbl_805714E8;
+    extern const f32 lbl_805714EC;
+    void *p;
+    f32 x;
+    f32 y;
+
+    p = M2C_FIELD(*M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x38), void ***, 4), void **, 4);
+    y = M2C_FIELD(arg0, f32 *, 0xB8) * farg0 + SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 8));
+    x = M2C_FIELD(arg0, f32 *, 0xB4) * farg0 + SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 4));
+    M2C_FIELD(arg1, f32 *, 4) = y;
+    M2C_FIELD(arg1, f32 *, 0) = x;
+    M2C_FIELD(arg1, f32 *, 8) = lbl_805714E8;
+    M2C_FIELD(arg1, f32 *, 0xC) = lbl_805714EC;
 }
 
 f32 fn_80053ED4(f32 farg0, f32 farg1, f32 farg2) {
