@@ -611,8 +611,8 @@ M2C_UNK fn_802980B0(void *arg0, void *arg1) {
 M2C_UNK fn_80298770(s32 arg0) {
     extern f32 lbl_80575018;
     extern f32 lbl_8057501C;
-    f32 a;
     f32 b;
+    f32 a;
 
     b = lbl_8057501C;
     a = lbl_80575018;
@@ -621,8 +621,8 @@ M2C_UNK fn_80298770(s32 arg0) {
     M2C_FIELD(arg0, f32 *, 0x8) = b;
     M2C_FIELD(arg0, f32 *, 0xC) = b;
     M2C_FIELD(arg0, f32 *, 0x10) = b;
-    M2C_FIELD(arg0, f32 *, 0x14) = b;
     M2C_FIELD(arg0, u8 *, 0x18) = 0;
+    M2C_FIELD(arg0, f32 *, 0x14) = b;
     M2C_FIELD(arg0, u8 *, 0x19) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = 1;
     M2C_FIELD(arg0, f32 *, 0x20) = a;
@@ -874,9 +874,10 @@ extern "C" void fn_80299DB0(VObj *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *memcpy(void *, const void *, u32);
 extern "C" void fn_80299DF0(void *arg0, void *arg1) {
+    struct W { VAlloc *p; };
     void *buf;
     s32 result;
-    VAlloc *a;
+    W a;
     s32 d;
     s32 c;
     s32 b;
@@ -886,17 +887,17 @@ extern "C" void fn_80299DF0(void *arg0, void *arg1) {
     if (buf != NULL) {
         memcpy(buf, M2C_FIELD(arg1, void **, 0xC), M2C_FIELD(arg1, u32 *, 0x10));
         z = M2C_FIELD(arg1, s32 *, 0);
-        a = M2C_FIELD(arg1, VAlloc **, 0);
+        a = *(W *)arg1;
         b = M2C_FIELD(arg1, s32 *, 4);
         c = M2C_FIELD(arg1, s32 *, 8);
         d = M2C_FIELD(arg1, s32 *, 0x10);
-        M2C_FIELD(arg0, VAlloc **, 0x1C) = a;
+        M2C_FIELD(arg0, W *, 0x1C) = a;
         M2C_FIELD(arg0, s32 *, 0x20) = b;
         M2C_FIELD(arg0, s32 *, 0x24) = c;
         M2C_FIELD(arg0, s32 *, 0x2C) = d;
         M2C_FIELD(arg0, void **, 0x28) = buf;
         if (z != 0) {
-            result = a->align(buf, M2C_FIELD(arg0, s32 *, 0x9C));
+            result = a.p->align(buf, M2C_FIELD(arg0, s32 *, 0x9C));
             if (result > 4) {
                 result = 4;
             }
