@@ -4052,7 +4052,7 @@ s32 fn_8031ABA0(s32 arg0, s32 arg1) {
 }
 
 void fn_8031AD60(void) {
-    extern void *lbl_804E7350[2];
+    extern void *lbl_804E7350[];
     M2C_UNK fn_80350F70(void *, M2C_UNK, M2C_UNK);
     void (*cb)(void);
 
