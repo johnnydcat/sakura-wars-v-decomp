@@ -7195,6 +7195,7 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
 s32 fn_8027023C(Unk74Owner *arg0) {
     s32 fn_80280CF4(s32, s32);
     s32 var_r0;
+    s32 temp_r3;
     void *p;
 
     if (fn_80280CF4((s32) arg0, 1) != 0) {
@@ -7202,7 +7203,11 @@ s32 fn_8027023C(Unk74Owner *arg0) {
     } else if (fn_80280CF4((s32) arg0, 2) != 0) {
         var_r0 = 1;
     } else {
-        var_r0 = fn_80280CF4((s32) arg0, 3) != 0 ? 2 : 0;
+        temp_r3 = fn_80280CF4((s32) arg0, 3);
+        var_r0 = 0;
+        if (temp_r3 != 0) {
+            var_r0 = 2;
+        }
     }
     p = &arg0->unk13BC[var_r0];
     if (M2C_FIELD(p, s32 *, 0) == 0 || M2C_FIELD(p, s32 *, 0x10) == 0) {
