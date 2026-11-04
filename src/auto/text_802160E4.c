@@ -1810,19 +1810,18 @@ void EnableMetroTRKInterrupts(void) {
     fn_802257E8();
 }
 
-u32 fn_802253A4(u32 arg0) {
+u8 *fn_802253A4(u8 *arg0) {
     extern u8 gTRKCPUState[1072];
     extern s32 lbl_805700A8;
 
-    if (arg0 >= (u32) lbl_805700A8 && arg0 < (u32) lbl_805700A8 + 0x4000 && (M2C_FIELD(gTRKCPUState, u32 *, 0x238) & 3)) {
+    if (arg0 >= (u8 *) lbl_805700A8 && arg0 < (u8 *) lbl_805700A8 + 0x4000 && (M2C_FIELD(gTRKCPUState, u32 *, 0x238) & 3)) {
         return arg0;
     }
-    if (arg0 < 0x03000000) {
-        return (arg0 & 0x3FFFFFFF) | 0x80000000;
-    } else if (arg0 >= 0x10000000) {
-        if (arg0 < 0x1C000000) {
-            return (arg0 & 0x3FFFFFFF) | 0x90000000;
-        }
+    if (arg0 < (u8 *) 0x03000000) {
+        return (u8 *) (((u32) arg0 & 0x3FFFFFFF) | 0x80000000);
+    }
+    if (arg0 >= (u8 *) 0x10000000 && arg0 < (u8 *) 0x1C000000) {
+        return (u8 *) (((u32) arg0 & 0x3FFFFFFF) | 0x90000000);
     }
     return arg0;
 }
@@ -5574,6 +5573,34 @@ void fn_8023D33C(void) {
         func(lbl_80454E34[0]);
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_8023D5C8(s32 arg0) {
+    extern s32 lbl_80454E30[];
+    extern const u8 lbl_803CC7D0[];
+    u32 strlen(s8 *);
+    s32 fn_8021C64C(void *, s8 *, s32);
+    u8 *base = (u8 *) lbl_80454E30;
+    void (*func)(s32, const u8 *, s32);
+    s32 len;
+    u32 i;
+
+    if (arg0 == 0) {
+        func = (void (*)(s32, const u8 *, s32)) M2C_FIELD(base, s32 *, 0);
+        if (func != NULL) {
+            func(M2C_FIELD(base, s32 *, 4), lbl_803CC7D0 + 0x67, 0);
+        }
+        return;
+    }
+    len = strlen((s8 *) arg0);
+    for (i = 0; i < 0x20; i++) {
+        if (fn_8021C64C((void *) arg0, (s8 *) (base + 0x150 + i * 0x10 + 4), len) == 0) {
+            (base + 0x150 + i * 0x10)[4] = 0;
+            return;
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
 
