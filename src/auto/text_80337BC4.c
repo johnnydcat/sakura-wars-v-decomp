@@ -621,12 +621,10 @@ void fn_803395D0(void) {
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
     AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
-    AlarmEntry *entries;
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        entries = table->unk8;
-        table->unk4 = entries;
+        table->unk4 = (AlarmEntry *) table->unk8;
         for (i = 0; i < 16; i++) {
             table->unk4[i].unk8 = 0;
         }
@@ -712,6 +710,18 @@ void fn_80339980(void *arg0, u8 *arg1) {
 #pragma auto_inline off
 void fn_803399D0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = arg1 << 16;
+}
+
+void fn_803399E0(void *arg0) {
+    extern s32 lbl_80426328[];
+    u8 i;
+
+    for (i = 0; i < 16; i++) {
+        M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x28) = M2C_FIELD(arg0, s32 *, 8);
+        M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x6C) = lbl_80426328[100];
+        M2C_FIELD((u8 *) arg0 + i, u8 *, 0xEC) = 0x40;
+        M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0xAC) = lbl_80426328[0];
+    }
 }
 
 void fn_80339E10(void *arg0) {
@@ -1162,6 +1172,42 @@ s32 fn_8033C110(s32 arg0) {
     return ret;
 }
 
+s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    extern s32 hid_8056F814;
+    void *iosAllocAligned(s32, u32, u32);
+    s32 __ios_Ipc2(void *, s32);
+    s32 fn_8033C930(void *, s32, s32, s32, s32);
+    void *req;
+    void **rp;
+    void *r;
+    s32 ret;
+
+    rp = &req;
+    ret = 0;
+    if (rp == NULL) {
+        ret = -4;
+    } else {
+        r = iosAllocAligned(hid_8056F814, 0x40, 0x20);
+        *rp = r;
+        if (r == NULL) {
+            ret = -0x16;
+        } else {
+            M2C_FIELD(r, s32 *, 0x20) = 0;
+            M2C_FIELD(*rp, s32 *, 0x24) = 0;
+            M2C_FIELD(*rp, s32 *, 0x28) = 0;
+            M2C_FIELD(r, s32 *, 0) = 7;
+            M2C_FIELD(r, s32 *, 8) = arg0;
+        }
+    }
+    if (ret == 0) {
+        ret = fn_8033C930(req, arg1, arg2, arg3, arg4);
+        if (ret == 0) {
+            ret = __ios_Ipc2(req, 0);
+        }
+    }
+    return ret;
+}
+
 void *iosAllocAligned(s32 heap, u32 size, u32 align) {
     void *fn_8033D070(s32, u32, u32);
     return fn_8033D070(heap, size, align);
@@ -1511,37 +1557,7 @@ void fn_803421E0(void *arg0, void *arg1) {
 }
 
 u32 fn_803422B0(void *arg0, s32 arg1) {
-    M2C_UNK fn_803519D0(void *);
-    M2C_UNK fn_80351AB0(void *);
-    u32 align = __abs(arg1);
-    void *heap = arg0;
-    u32 maxSize;
-    u32 minOffset;
-    void *block;
-
-    if (*(u32 *)((u8 *)heap + 0x38) & 4) {
-        fn_803519D0((u8 *)heap + 0x20);
-    }
-    block = *(void **)((u8 *)heap + 0x3C);
-    maxSize = 0;
-    minOffset = 0xFFFFFFFF;
-    for (; block != NULL; block = *(void **)((u8 *)block + 0xC)) {
-        u32 start = (u32)block + 0x10;
-        u32 end = *(u32 *)((u8 *)block + 4) + start;
-        u32 base = (align + start - 1) & ~(align - 1);
-        if (base < end) {
-            u32 size = end - base;
-            u32 offset = base - start;
-            if (maxSize < size || (maxSize == size && minOffset > offset)) {
-                maxSize = size;
-                minOffset = offset;
-            }
-        }
-    }
-    if (*(u32 *)((u8 *)heap + 0x38) & 4) {
-        fn_80351AB0((u8 *)heap + 0x20);
-    }
-    return maxSize;
+    return HeapFreeSizeAligned(arg0, __abs(arg1));
 }
 
 #pragma pop
@@ -2417,8 +2433,7 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
     for (i = 0; i <= strlen(path); i++) {
         if (path[i] == '/') {
             fn_8021C474(dir, path, i);
-            q = path;
-            q += i;
+            q = i + path;
             dir[i] = 0;
             if (q[1] == 0) {
                 *rest = 0;
