@@ -172,6 +172,7 @@ extern "C" s32 lbl_8056FDA0;
 struct PmfObj_8006063C;
 typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
 extern "C" const PmfFn_8006063C lbl_803B7BB8[];
+extern "C" { static inline void DeleteObj10(void *p) { delete (DelObj10 *) p; } }
 #pragma cplusplus reset
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
@@ -8754,6 +8755,26 @@ void *fn_80038C3C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80038CA8(void *arg0, void *arg1) {
+    DelObj10 *child;
+
+    if (M2C_FIELD(arg0, s32 *, 0xCC) != 0) {
+        fn_8037D388(lbl_8056FDA0, M2C_FIELD(arg0, s32 *, 0xCC), 0);
+        M2C_FIELD(arg0, s32 *, 0xCC) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xD8) != 0) {
+        fn_8037D388(lbl_8056FDA0, M2C_FIELD(arg0, s32 *, 0xD8), 0);
+        M2C_FIELD(arg0, s32 *, 0xD8) = 0;
+    }
+    child = M2C_FIELD(arg0, DelObj10 **, 0xDC);
+    if (child != NULL) {
+        delete child;
+        M2C_FIELD(arg0, void **, 0xDC) = NULL;
+    }
+}
+#pragma cplusplus reset
 
 void fn_80038D3C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_80038B54(void *, void *, M2C_UNK, M2C_UNK);
