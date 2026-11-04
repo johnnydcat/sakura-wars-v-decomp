@@ -573,6 +573,18 @@ extern "C" void fn_80299D70(VObj *arg0, s32 arg1) {
 extern "C" void fn_80299DB0(VObj *arg0, s32 arg1) {
     M2C_FIELD(arg0->slot7(), s32 *, 0x30) = arg1;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_80299EC0(VObj **arg0, s32 arg1) {
+    VObj *obj = *arg0;
+
+    if (obj == NULL) {
+        return 0;
+    }
+    return obj->slot2(M2C_FIELD(arg0, s32 *, 0xC), arg1);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -589,6 +601,13 @@ void fn_80299F20(void *arg0) {
     M2C_UNK fn_802A6B00(s32);
     fn_802A6B00(M2C_FIELD(arg0, s32 *, 8));
 }
+
+#pragma cplusplus on
+extern "C" void fn_80299F30(VObj *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x9C) = arg1;
+    M2C_FIELD(arg0->slot7(), s32 *, 0xB0) = arg1;
+}
+#pragma cplusplus reset
 
 void *fn_80299F70(void *arg0, s32 arg1) {
     void fn_8000D810(void);
