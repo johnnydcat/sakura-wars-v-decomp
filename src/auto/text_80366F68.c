@@ -53,6 +53,16 @@ typedef struct ListNode {
     s32 state;
 } ListNode;
 
+typedef struct LazyMesh {
+    u8 pad[0x3C];
+    u8 unk3C[0x20];
+    u8 unk5C[0x10];
+    f32 unk6C;
+    void *unk70;
+    s32 unk74;
+    void *unk78;
+} LazyMesh;
+
 typedef struct PoolNode {
     u8 pad0[0x2];
     u16 state;
