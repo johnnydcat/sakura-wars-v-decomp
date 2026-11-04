@@ -589,10 +589,12 @@ void fn_803395D0(void) {
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
     AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
+    AlarmEntry *entries;
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        table->unk4 = table->unk8;
+        entries = table->unk8;
+        table->unk4 = entries;
         for (i = 0; i < 16; i++) {
             table->unk4[i].unk8 = 0;
         }
@@ -1479,38 +1481,33 @@ void fn_803421E0(void *arg0, void *arg1) {
 u32 fn_803422B0(void *arg0, s32 arg1) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
-    u32 align;
+    u32 align = __abs(arg1);
+    void *heap = arg0;
     u32 maxSize;
     u32 minOffset;
     void *block;
-    u32 start;
-    u32 end;
-    u32 base;
-    u32 size;
-    u32 offset;
 
-    align = (arg1 >> 31 ^ arg1) - (arg1 >> 31);
-    if (*(u32 *)((u8 *)arg0 + 0x38) & 4) {
-        fn_803519D0((u8 *)arg0 + 0x20);
+    if (*(u32 *)((u8 *)heap + 0x38) & 4) {
+        fn_803519D0((u8 *)heap + 0x20);
     }
-    block = *(void **)((u8 *)arg0 + 0x3C);
+    block = *(void **)((u8 *)heap + 0x3C);
     maxSize = 0;
     minOffset = 0xFFFFFFFF;
     for (; block != NULL; block = *(void **)((u8 *)block + 0xC)) {
-        start = (u32)block + 0x10;
-        end = *(u32 *)((u8 *)block + 4) + start;
-        base = (start + align - 1) & ~(align - 1);
+        u32 start = (u32)block + 0x10;
+        u32 end = *(u32 *)((u8 *)block + 4) + start;
+        u32 base = (align + start - 1) & ~(align - 1);
         if (base < end) {
-            size = end - base;
-            offset = base - start;
+            u32 size = end - base;
+            u32 offset = base - start;
             if (maxSize < size || (maxSize == size && minOffset > offset)) {
                 maxSize = size;
                 minOffset = offset;
             }
         }
     }
-    if (*(u32 *)((u8 *)arg0 + 0x38) & 4) {
-        fn_80351AB0((u8 *)arg0 + 0x20);
+    if (*(u32 *)((u8 *)heap + 0x38) & 4) {
+        fn_80351AB0((u8 *)heap + 0x20);
     }
     return maxSize;
 }
@@ -2382,12 +2379,11 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
     void fn_8021C474(char *, const char *, s32);
     u32 strlen(const char *);
     char *strcpy(char *, const char *);
-    const char *p;
-    s32 i;
+    u32 i;
     const char *q;
 
-    for (i = 0, p = path; i <= strlen(path); i++, p++) {
-        if (*p == '/') {
+    for (i = 0; i <= strlen(path); i++) {
+        if (*(path + i) == '/') {
             fn_8021C474(dir, path, i);
             q = path + i;
             dir[i] = 0;
@@ -2398,7 +2394,7 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
             }
             return;
         }
-        if (*p == 0) {
+        if (*(path + i) == 0) {
             fn_8021C474(dir, path, i);
             dir[i] = 0;
             *rest = 0;
@@ -4927,17 +4923,19 @@ M2C_UNK SISetSamplingRate(s32 msec) {
         u16 line;
         u8 count;
     } SiXY;
-    extern struct {
+    typedef struct SiXYTable {
         SiXY ntsc[12];
         SiXY pal[12];
         char msg[1];
-    } XYNTSC_80435848;
+    } SiXYTable;
+    extern SiXYTable XYNTSC_80435848;
     extern s32 SamplingRate_80570830;
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK VIGetTvFormat();
+    u32 VIGetTvFormat();
     void OSReport(const char *, ...);
     s32 SISetXY(s32, s32);
+    SiXYTable *table = &XYNTSC_80435848;
     s32 level;
     SiXY *xy;
     u32 rate = msec;
@@ -4951,15 +4949,15 @@ M2C_UNK SISetSamplingRate(s32 msec) {
     case 0:
     case 2:
     case 5:
-        xy = XYNTSC_80435848.ntsc;
+        xy = table->ntsc;
         break;
     case 1:
-        xy = XYNTSC_80435848.pal;
+        xy = table->pal;
         break;
     default:
-        OSReport(XYNTSC_80435848.msg);
+        OSReport(table->msg);
         rate = 0;
-        xy = XYNTSC_80435848.ntsc;
+        xy = table->ntsc;
         break;
     }
     SISetXY(((*(volatile u16 *)0xCC00206C & 1) + 1) * xy[rate].line, xy[rate].count);
@@ -7868,6 +7866,44 @@ void *fn_803632B4(Obj80362 *arg0) {
     }
     return NULL;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_803632F4(Obj80362 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void *fn_803632B4(Obj80362 *);
+    s32 fn_80372228(Obj80362 *, u16, s32, s32, s32, s32, s32);
+    s32 result;
+    s32 mode;
+    s32 *slot;
+    u16 id;
+    s32 flags;
+
+    id = M2C_FIELD(arg0->unk120, u16 *, 0x42);
+    slot = fn_803632B4(arg0);
+    if (slot == NULL) {
+        fn_8036A57C(3, 0x5C);
+        return 0;
+    }
+    flags = 1;
+    if (arg3 != 0) {
+        flags |= 0x10000;
+    }
+    if (M2C_FIELD(arg0->unk120, s32 *, 0x10) & 8) {
+        flags |= 0x200;
+        mode = 2;
+    } else if (M2C_FIELD(arg0->unk120, s32 *, 0x10) & 0x02000000) {
+        flags |= 0x100;
+        mode = 1;
+    } else {
+        mode = 0;
+    }
+    result = fn_80372228(arg0, id, flags, arg4, mode, arg2, arg1);
+    if (result != 0) {
+        slot[0] = flags | 0x80000000;
+        slot[1] = id;
+    }
+    return result;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 s32 fn_803633CC(Obj80362 *arg0, s32 arg1, s32 arg2, s32 arg3) {
