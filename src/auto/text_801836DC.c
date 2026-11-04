@@ -57,37 +57,13 @@ static inline f32 Lerp(f32 from, f32 to, f32 t) {
     return t * (to - from) + from;
 }
 
-static inline void SetJobFlag(void *obj, s32 flag) {
-    extern s32 lbl_8056FF68;
-    extern s32 lbl_8056FF6C;
-    s32 index;
-
-    if (!(M2C_FIELD(obj, s32 *, 0xAC) & 4)) {
-        return;
-    }
-    switch (M2C_FIELD(obj, s32 *, 0x94)) {
-    case 2:
-        index = 0;
-        break;
-    case 3:
-        index = 1;
-        break;
-    case 4:
-        index = 2;
-        break;
-    case 5:
-        index = 3;
-        break;
-    case 6:
-        index = 4;
-        break;
-    default:
-        return;
-    }
-    if (lbl_8056FF6C == 0) {
-        *(s32 *) (lbl_8056FF68 + (index + 0x90) * 4) = flag != 0;
-    }
-}
+struct ChildVt {
+    u8 pad[4];
+    virtual void s0();
+    virtual void s1(s32 arg);
+    virtual void s2();
+    virtual void s3(s32 arg0, s32 arg1);
+};
 
 extern "C" s32 fn_80381544(f32);
 extern "C" M2C_UNK fn_801C19FC(s32);
