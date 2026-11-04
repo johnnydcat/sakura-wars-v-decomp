@@ -66,6 +66,10 @@ s32 fn_80325180(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 4) == 0xFEFF && M2C_FIELD(arg0, u16 *, 6) == 8;
 }
 
+s32 fn_803251B0(void *arg0, u32 arg1) {
+    return arg1 == M2C_FIELD(arg0, u32 *, 0) && M2C_FIELD(arg0, u16 *, 4) == 0xFEFF && M2C_FIELD(arg0, u16 *, 6) == 8;
+}
+
 void fn_803251F0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0) = 0;
     M2C_FIELD(arg0, s8 *, 1) = 0;
