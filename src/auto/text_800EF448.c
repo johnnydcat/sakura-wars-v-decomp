@@ -7897,6 +7897,11 @@ void fn_8011EEE4(void) {
 
 }
 
+void fn_8011EF9C(void) {
+    M2C_UNK fn_8018DBE0();
+    fn_8018DBE0();
+}
+
 #pragma dont_inline on
 s32 fn_8011F4E4(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
