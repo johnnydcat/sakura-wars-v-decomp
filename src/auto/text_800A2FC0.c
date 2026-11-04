@@ -8626,6 +8626,7 @@ void *fn_800DF564(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_r3;
     void *var_r6;
     s32 zero;
+    struct { u32 hi : 1; u32 rest : 31; } flags;
 
     fn_800177E8(arg0, arg1);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EDB08;
@@ -8644,7 +8645,9 @@ void *fn_800DF564(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x4C) = zero;
     M2C_FIELD(var_r6, f32 *, 0x30) = lbl_80572150;
     M2C_FIELD(var_r6, f32 *, 0x34) = lbl_80572154;
-    M2C_FIELD(arg0, s32 *, 4) = zero | 0x80000000;
+    *(u32 *) &flags = zero;
+    flags.hi = 1;
+    M2C_FIELD(arg0, u32 *, 4) = *(u32 *) &flags;
     return arg0;
 }
 
