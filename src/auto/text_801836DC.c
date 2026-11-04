@@ -2358,13 +2358,11 @@ void fn_80194B68(s32 arg0, s32 arg1) {
     fn_80194AFC(arg0 - 0x34, arg1);
 }
 
-void *fn_80194B70(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_801CBE8C(void *);
+extern "C" void *fn_80194B70(void *arg0) {
     extern u8 lbl_804059B0[88];
     extern void *lbl_8056FFBC;
-    M2C_UNK fn_801BE204(void *);
-    M2C_UNK fn_801B1148(s32, s32, s32, s32);
-    M2C_UNK fn_801BFED8(void *, s32);
-    void fn_801CBE8C(void *);
     void *obj;
     s32 val;
 
@@ -2379,11 +2377,10 @@ void *fn_80194B70(void *arg0) {
     fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x42, 0, -1);
     fn_801BFED8(M2C_FIELD(arg0, void **, 0x4C), M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s16 *, 0x7E));
     fn_801CBE8C(M2C_FIELD(arg0, void **, 0x4C));
-    obj = M2C_FIELD(arg0, void **, 0x4C);
-    M2C_FIELD(M2C_FIELD(obj, void **, 0x10), void (**)(void *, s32), 0x50)(obj, 0x50);
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x50);
     return arg0;
 }
-
+#pragma cplusplus reset
 void fn_80194C34(void) {
     M2C_UNK fn_801BE2D0();
 
