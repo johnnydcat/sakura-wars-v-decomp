@@ -6822,9 +6822,9 @@ void fn_801B3670(void *arg0) {
     lbl_8056FFFC = M2C_FIELD(arg0, s32 *, 0x108);
 }
 
-void fn_801B3680(s32 arg0) {
-    M2C_UNK fn_801B2FA4(s32);
-    fn_801B2FA4(arg0 - 0x14);
+void fn_801B3680(void *arg0, s32 arg1) {
+    void *fn_801B2FA4(void *, s32);
+    fn_801B2FA4((u8 *) arg0 - 0x14, arg1);
 }
 
 s32 fn_801B3688(const void *arg0, s32 arg1) {
