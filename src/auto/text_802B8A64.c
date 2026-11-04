@@ -3843,13 +3843,13 @@ void fn_80319D70(void *arg0, f32 farg0) {
 void fn_80319D80(void *arg0, s32 arg1) {
     u64 OSGetTime();
     s32 fn_802C3C40(s32);
-    M2C_UNK fn_8031AAB0(s32, s32, s32, s8);
+    void fn_8031AAB0(void *, s32, s32, s8);
     extern const f32 lbl_803D806C[];
     f32 val;
 
     if (M2C_FIELD(arg0, u8 *, 0x41) == 0) {
         val = M2C_FIELD(arg0, f32 *, 4);
-        fn_8031AAB0(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0), arg1, (s8) (lbl_803D806C[0] * val));
+        fn_8031AAB0(M2C_FIELD(arg0, void **, 0x20), M2C_FIELD(arg0, s32 *, 0), arg1, (s8) (lbl_803D806C[0] * val));
         if (fn_802C3C40(M2C_FIELD(arg0, s32 *, 0)) != 0) {
             if (M2C_FIELD(arg0, u8 *, 0x42) == 0) {
                 M2C_FIELD(arg0, u64 *, 0x30) = OSGetTime();
