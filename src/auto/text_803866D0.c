@@ -1897,6 +1897,8 @@ s32 fn_80398004(void **arg0, s32 arg1, u32 arg2) {
     return ret;
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_80398058(void *arg0) {
     s32 i;
     s32 max = 0;
@@ -1911,6 +1913,7 @@ s32 fn_80398058(void *arg0) {
     }
     return max;
 }
+#pragma pop
 
 void fn_803980E8(s32 *arg0, void **arg1) {
     extern const f32 lbl_80575A18;
@@ -3873,6 +3876,27 @@ void *fn_803A1974(void *arg0) {
     }
     fn_803AA9CC(arg0);
     return arg0;
+}
+
+M2C_UNK fn_803A1B84(void *arg0) {
+    void fn_803AABF8(void *);
+    s32 zero;
+    u8 *p;
+    s32 i;
+
+    zero = 0;
+    p = arg0;
+    M2C_FIELD(arg0, s32 *, 0) = zero;
+    M2C_FIELD(arg0, s32 *, 4) = zero;
+    M2C_FIELD(arg0, s16 *, 0xC) = zero;
+    M2C_FIELD(arg0, s16 *, 0xE) = zero;
+    for (i = 0; i < 4; i++) {
+        if (M2C_FIELD(p, void **, 0x10) != NULL) {
+            fn_803AABF8(M2C_FIELD(p, void **, 0x10));
+            M2C_FIELD(p, s32 *, 0x10) = zero;
+        }
+        p += 4;
+    }
 }
 
 #pragma dont_inline on
