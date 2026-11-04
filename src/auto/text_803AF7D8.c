@@ -35,6 +35,13 @@ extern const char lbl_803DC210[];
 void fn_803B1DF0(VStream *, void *);
 void fn_803B1E60(VStream *, void *);
 }
+struct VItem {
+    u8 pad[0x10];
+    virtual void release(s32);
+    virtual void v1();
+    virtual void v2();
+    virtual void stop();
+};
 #pragma cplusplus off
 typedef struct {
     u8 pad[0x14];
@@ -918,6 +925,43 @@ void fn_803B269C(void *arg0, s32 arg1) {
     }
 }
 
+void fn_803B26D4(void *arg0) {
+    s32 fn_80253370(s32);
+    M2C_UNK fn_803AFD60(void *);
+    M2C_UNK fn_803B2CF8(void *);
+    M2C_UNK fn_803B2ED4(void *);
+    u32 flags;
+    u32 state;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    if (M2C_FIELD(arg0, void **, 0x2C) != NULL) {
+        fn_803AFD60(M2C_FIELD(arg0, void **, 0x2C));
+        flags = M2C_FIELD(arg0, u32 *, 4);
+        if ((flags & 0x80000000) && !(flags & 0x10000000) && (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4) & 0x08000000)) {
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x80000000;
+        }
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x7C) != 0) {
+        state = fn_80253370(M2C_FIELD(arg0, s32 *, 0x7C));
+        if (state > 2) {
+            if (state == 3) {
+                fn_803B2CF8(arg0);
+                flags = M2C_FIELD(arg0, u32 *, 4) | 0x08000000;
+                flags &= ~0x10000000;
+                flags &= ~0x4000;
+                M2C_FIELD(arg0, u32 *, 4) = flags;
+            } else {
+                fn_80379EB8(lbl_803DC210 + 0x24);
+                M2C_FIELD(arg0, s32 *, 0x1C) = 1;
+                return;
+            }
+        }
+    }
+    fn_803B2ED4(arg0);
+}
+
 s32 fn_803B27B0(s32 arg0) {
     return arg0 + 0x30;
 }
@@ -974,18 +1018,15 @@ extern "C" void fn_803B2B24(VChild *arg0) {
     }
 }
 
-extern "C" s32 fn_803B2B8C(void *arg0) {
-    s32 result;
-
-    if (M2C_FIELD(arg0, s32 *, 0x7C) != 0) {
+extern "C" s32 fn_803B2B8C(VOpen *arg0) {
+    if (arg0->handle != 0) {
         return 0;
     }
-    if (((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x24))(arg0, fn_8024F868((char *) arg0 + 0x30)) != 0) {
+    if (arg0->slot24(fn_8024F868(arg0->file)) != 0) {
         fn_80251710(fn_803B1DF0, fn_803B1E60, arg0);
     }
-    result = fn_80250A2C((char *) arg0 + 0x30);
-    M2C_FIELD(arg0, s32 *, 0x7C) = result;
-    if (result == 0) {
+    arg0->handle = fn_80250A2C(arg0->file);
+    if (arg0->handle == 0) {
         return 0;
     }
     return 1;
