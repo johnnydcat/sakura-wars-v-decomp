@@ -3260,6 +3260,17 @@ void fn_800BC1CC(void *arg0, void *arg1) {
     M2C_FIELD(arg1, void **, 0x68) = arg0;
 }
 
+void fn_800BC6DC(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_800B8F94(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x1614);
+    if (temp_r3 != 0) {
+        fn_800B8F94(temp_r3, arg0);
+    }
+}
+
 void fn_800BC71C(void) {
     void fn_800B9538(void *);
     extern s32 lbl_8056FE78;
