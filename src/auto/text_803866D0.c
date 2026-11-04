@@ -7511,6 +7511,8 @@ void fn_803AC888(s32 arg0, s32 buf, s32 size, const char *fmt, va_list args) {
     vsnprintf(buf, size - 1, fmt, args);
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_803ACD20(s32 arg0, s32 size) {
     M2C_UNK fn_8037CF7C(s32, M2C_UNK);
     void fn_80379EB8(const char *, ...);
