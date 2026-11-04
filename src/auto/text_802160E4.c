@@ -3024,10 +3024,13 @@ void fn_8026FB2C(void *arg0) {
 
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_80270348(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80270358();
     fn_80270358(arg0, arg1, arg2, 0);
 }
+#pragma pop
 
 void fn_80270350(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80270358();
