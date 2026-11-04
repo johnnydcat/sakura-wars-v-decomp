@@ -5978,24 +5978,25 @@ void fn_8010ED3C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 const void *fn_8010EDAC(s32 arg0) {
     extern const struct { s32 id; u8 data[0x14]; } lbl_803BCC20[6];
     extern const u8 lbl_803C4918[];
+    const struct { s32 id; u8 data[0x14]; } *p = (const void *) lbl_803BCC20;
 
-    if (lbl_803BCC20[0].id == arg0) {
-        return lbl_803BCC20[0].data;
+    if (p[0].id == arg0) {
+        return p[0].data;
     }
-    if (lbl_803BCC20[1].id == arg0) {
-        return lbl_803BCC20[1].data;
+    if (p[1].id == arg0) {
+        return p[1].data;
     }
-    if (lbl_803BCC20[2].id == arg0) {
-        return lbl_803BCC20[2].data;
+    if (p[2].id == arg0) {
+        return p[2].data;
     }
-    if (lbl_803BCC20[3].id == arg0) {
-        return lbl_803BCC20[3].data;
+    if (p[3].id == arg0) {
+        return p[3].data;
     }
-    if (lbl_803BCC20[4].id == arg0) {
-        return lbl_803BCC20[4].data;
+    if (p[4].id == arg0) {
+        return p[4].data;
     }
-    if (lbl_803BCC20[5].id == arg0) {
-        return lbl_803BCC20[5].data;
+    if (p[5].id == arg0) {
+        return p[5].data;
     }
     return lbl_803C4918;
 }
