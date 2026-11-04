@@ -1946,7 +1946,7 @@ M2C_UNK fn_80315EB0(M2C_UNK arg0) {
     extern void *__GXData;
     void *gx = __GXData;
 
-    M2C_FIELD(gx, u32 *, 0x254) = (M2C_FIELD(gx, u32 *, 0x254) & ~0x70000) | ((arg0 << 16) & 0x70000);
+    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0, 16, 13, 15);
     M2C_FIELD(gx, u32 *, 0x5FC) |= 6;
 }
 
