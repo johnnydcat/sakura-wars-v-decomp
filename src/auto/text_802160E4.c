@@ -1446,6 +1446,12 @@ void fn_80233404(void) {
     memset(lbl_804536C8, 0, 0x3C0);
 }
 
+void fn_80233554(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_802378A4(s32, s32, s32, s32);
+
+    fn_802378A4(arg2, arg1, arg0 + 0x30, arg0 + 0x32);
+}
+
 void fn_80233568(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, s16 *, 0x28) = (s16) M2C_FIELD(arg1, s16 *, 0);
     M2C_FIELD(arg0, s16 *, 0x2A) = (s16) M2C_FIELD(arg2, s16 *, 0);
