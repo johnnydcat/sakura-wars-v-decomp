@@ -10397,6 +10397,27 @@ s32 fn_8026F7CC(void) {
     return 0;
 }
 
+s32 fn_8026F7D4(s32 arg0) {
+    s32 fn_8027E748(s32, s32);
+    s32 fn_802709A0(s32, s32);
+    s32 fn_802709D8(s32, s32);
+    s32 fn_80280CC4(s32, s32);
+    s32 fn_80280CE4(s32, s32);
+    void fn_80280CB4(s32, s32, s32);
+    void fn_80280CD4(s32, s32, s32);
+
+    if (fn_8027E748(arg0, 6) == 0) {
+        return 0;
+    }
+    if (fn_80280CC4(arg0, 7) != 1 && fn_802709A0(arg0, M2C_FIELD(arg0, s32 *, 0x21C4)) == 1) {
+        fn_80280CB4(arg0, 7, 1);
+    }
+    if (fn_80280CE4(arg0, 7) != 1 && fn_802709D8(arg0, M2C_FIELD(arg0, s32 *, 0x21C4)) == 1) {
+        fn_80280CD4(arg0, 7, 1);
+    }
+    return 0;
+}
+
 s32 fn_8026F888(s32 arg0) {
     s32 fn_8027E748(s32, s32);
 
