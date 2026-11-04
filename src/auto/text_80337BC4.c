@@ -194,9 +194,7 @@ void fn_8033B5A0(void) {
 }
 
 u32 IPCReadReg(u32 reg) {
-    volatile u32 *regs = (volatile u32 *)0xCD000000;
-
-    return regs[reg];
+    return __IPCRegs[reg];
 }
 
 void IPCWriteReg(u32 reg, u32 val) {
