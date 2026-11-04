@@ -2135,10 +2135,12 @@ void fn_801A9444(void *arg0) {
 
 void fn_801A9494(void *arg0) {
     extern void *lbl_8056FFBC;
-    extern M2C_UNK fn_801A9504(void *);
+    extern M2C_UNK fn_801A9504(void *, void *);
+    void *temp;
 
-    if (M2C_FIELD(lbl_8056FFBC, void **, 0x68) != NULL) {
-        fn_801A9504(arg0);
+    temp = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    if (temp != NULL) {
+        fn_801A9504(arg0, temp);
     }
 }
 
