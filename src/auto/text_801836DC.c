@@ -242,10 +242,10 @@ void fn_801849A0(void *arg0) {
 }
 
 void fn_801849BC(void *arg0, s32 arg1) {
-    void fn_8021C474(s32, s32, void *);
+    void fn_8021C474(s32, s32, s32);
     extern void *lbl_8056FFBC;
 
-    fn_8021C474((s32) lbl_8056FFBC + 0x1C, arg1, lbl_8056FFBC);
+    fn_8021C474((s32) lbl_8056FFBC + 0x1C, arg1, 0x20);
     M2C_FIELD(arg0, s32 *, 0x64) = 1;
     M2C_FIELD(arg0, s32 *, 0x48) = 1;
 }
