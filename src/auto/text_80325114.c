@@ -118,6 +118,16 @@ void fn_803251F0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+s32 fn_80325490(void *arg0, u8 arg1) {
+    if (arg1 != 0xFF) {
+        return 1;
+    }
+    if (arg0 != NULL && (M2C_FIELD(arg0, u32 *, 0) != 0xFFFFFFFF || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF || M2C_FIELD(arg0, u32 *, 8) != 0xFFFFFFFF || M2C_FIELD(arg0, u32 *, 0xC) != 0xFFFFFFFF)) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_80325500(void *arg0, void *arg1, u8 arg2) {
     M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg1, s32 *, 0);
     if (arg2 != 0xFF) {
