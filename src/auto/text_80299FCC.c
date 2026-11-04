@@ -383,7 +383,7 @@ void fn_8029ADF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_8029BEA0(void *, f32);
     M2C_UNK fn_802AD280(void *, s32, s32);
     M2C_UNK fn_802AD480(void *);
-    extern f32 lbl_80575068;
+    extern const f32 lbl_80575068;
 
     M2C_FIELD(arg0, s32 *, 0xB0) = arg2;
     fn_8029CF40((u8 *) arg0 + 0x1C);
