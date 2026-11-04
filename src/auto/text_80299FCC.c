@@ -1,17 +1,6 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 
-void fn_8029FA60(void *arg0, s32 arg1, s32 arg2);
-
-static inline void fn_802A0A50_clear(void *arg0, s32 arg1, s32 arg2) {
-    fn_8029FA60((u8 *) arg0 + 0x110, arg1, arg2);
-}
-
-static inline void fn_802A0A50_load(void *arg0, s32 arg3, s32 arg4) {
-    M2C_UNK fn_8029FD30(void *, s32, s32);
-
-    fn_8029FD30((u8 *) arg0 + 0x110, arg3, arg4);
-}
 
 #pragma cplusplus on
 struct FxObj {
@@ -266,21 +255,20 @@ void *fn_8029B810(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_8029BAA0(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_802B29A0(void *, s32, s32);
     void fn_802B2A70(void *);
     s32 fn_803039D0(s32);
     extern u8 lbl_80415980[];
     s32 result;
 
-    if (M2C_FIELD(arg0, u8 *, 0x188) == 0) {
+    if (M2C_FIELD(arg0, const u8 *, 0x188) == 0) {
         return NULL;
     }
     if (arg2 < 0x78) {
         return NULL;
     }
-    result = fn_803039D0(arg3);
-    if (result < 0) {
+    if ((result = fn_803039D0(arg3)) < 0) {
         return NULL;
     }
     if (arg1 != NULL) {
@@ -308,7 +296,7 @@ s32 fn_8029BB70(void *arg0, void *arg1, u32 arg2) {
     if (arg2 < size) {
         return 0;
     }
-    if (fn_80304300((u8 *)arg0 + 0x14C, arg1, size, offset, 2) != size) {
+    if (size != fn_80304300((u8 *)arg0 + 0x14C, arg1, size, offset, 2)) {
         return 0;
     }
     fn_802A2CD0((u8 *)arg0 + 0x108, arg1, size);
