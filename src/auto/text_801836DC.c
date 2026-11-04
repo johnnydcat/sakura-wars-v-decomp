@@ -205,10 +205,13 @@ static inline s32 IsAtIndex(void *arg0, s32 arg1) {
         return 0;
     }
     state = M2C_FIELD(arg0, s32 *, 0x4C);
-    if (state < 0 || state > 2) {
-        return 0;
+    switch (state) {
+    case 0:
+    case 1:
+    case 2:
+        return M2C_FIELD(arg0, s32 *, 0x48) == fn_80161720(arg0, arg1);
     }
-    return M2C_FIELD(arg0, s32 *, 0x48) == fn_80161720(arg0, arg1);
+    return 0;
 }
 
 static inline void *GetUnk9C(void) {
@@ -5155,7 +5158,7 @@ extern "C" M2C_UNK fn_801A0730(s32 arg0) {
     memset((u8 *) arg0 + 0x114, 0, 8);
     M2C_FIELD(arg0, u32 *, 4) &= 0x7FFFFFFF;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    ((FlagObj *) arg0)->flag29 = 0;
+    M2C_FIELD(arg0, u32 *, 4) &= 0xDFFFFFFF;
 }
 #pragma cplusplus reset
 void fn_801A0A54(void) {
