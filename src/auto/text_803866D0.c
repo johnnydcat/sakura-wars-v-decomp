@@ -9232,7 +9232,35 @@ s32 fn_803ADE54(u8 **arg0, s32 *out, u8 *p) {
     out[3] = (s32)cur;
     return 1;
 }
-#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma dont_inline on
+s32 fn_803ADEE8(s32 *arg0, s32 *arg1, s32 arg2) {
+    extern const char lbl_803DBE00[];
+    void fn_80379EB8(const char *, ...);
+    s32 type;
+
+    type = fn_803AD38C(arg0, *(u8 *) arg2);
+    arg1[0] = type;
+    switch (type) {
+    case 0x80:
+        fn_803ADC94((u8 **) arg0, arg1 + 1, (u8 *) arg2);
+        arg1[5] = arg1[3];
+        return 1;
+    case 0:
+        fn_803ADD20(arg0, arg1 + 1, arg2);
+        arg1[5] = arg1[4];
+        return 1;
+    case 0xC0:
+        fn_803ADDD4((u8 **) arg0, arg1 + 1, (u8 *) arg2);
+        arg1[5] = arg1[1];
+        return 1;
+    default:
+        fn_80379EB8(lbl_803DBE00 + 0xF);
+        return 0;
+    }
+}
+#pragma pop
 
 void *fn_803ADFC8(void *arg0, u32 arg1) {
     u8 *temp_r5;
