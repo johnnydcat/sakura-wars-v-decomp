@@ -458,3 +458,30 @@ void fn_8009518C(void *arg0, s32 arg1) {
     }
 }
 
+void *fn_800952A0(s32 arg0) {
+    void *fn_8000D760(s32);
+    M2C_UNK fn_80093A40(s32 *);
+    void *var_r3;
+
+    var_r3 = fn_8000D760(0x44);
+    if (var_r3 != NULL) {
+        var_r3 = (void *) fn_80093A40(var_r3);
+    }
+    if (var_r3 == NULL) {
+        return NULL;
+    }
+    M2C_FIELD(var_r3, s32 *, 0) = 1;
+    M2C_FIELD(var_r3, s32 *, 0x34) = arg0;
+    return var_r3;
+}
+
+u32 *fn_800952F8(void *arg0, u32 *arg1, u32 arg2) {
+    while (*arg1 != 0) {
+        if (*arg1 == arg2) {
+            return arg1;
+        }
+        arg1 += 5;
+    }
+    return NULL;
+}
+
