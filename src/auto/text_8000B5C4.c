@@ -1105,6 +1105,31 @@ void *fn_8000DC40(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_8000DC98(void *arg0) {
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_803827C4(void *);
+    void *temp_r31;
+    void *temp_r4;
+    void *temp_r5;
+
+    temp_r4 = M2C_FIELD(arg0, void **, 0x18);
+    if (temp_r4 != NULL) {
+        if (M2C_FIELD(temp_r4, s32 *, 0xB4) == 0) {
+            temp_r5 = M2C_FIELD(arg0, void **, 0x14);
+            if (temp_r5 != NULL) {
+                temp_r31 = M2C_FIELD(temp_r5, void **, 4);
+                M2C_FIELD(temp_r4, s32 *, 0xB4) = M2C_FIELD(temp_r5, s32 *, 0);
+                fn_8000D810(M2C_FIELD(arg0, void **, 0x14));
+                M2C_FIELD(arg0, void **, 0x14) = temp_r31;
+            }
+        }
+        fn_803827C4(M2C_FIELD(arg0, void **, 0x18));
+    }
+}
+#pragma pop
+
 M2C_UNK fn_8000DD0C(s32 arg0, void *arg1) {
     s32 fn_8000D760(s32);
     void *node;
