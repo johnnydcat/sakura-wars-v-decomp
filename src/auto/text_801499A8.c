@@ -59,16 +59,47 @@ void fn_8014A22C(void *arg0) {
     }
 }
 
+void fn_8014A244(void *arg0, s32 arg1) {
+    extern void *lbl_8056FFBC;
+    M2C_UNK fn_8014A344(void *, s32);
+    s32 temp_r3;
+    s32 v;
+    s32 var_r5;
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 1)) {
+        return;
+    }
+    v = M2C_FIELD(arg0, s32 *, 0x4C);
+    var_r5 = 0;
+    if ((u32) (v - 2) <= 1U) {
+        var_r5 = 1;
+    }
+    if (var_r5 != 0) {
+        return;
+    }
+    if (fn_8014A344(arg0, arg1) == 0) {
+        return;
+    }
+    temp_r3 = M2C_FIELD(lbl_8056FFBC, s32 *, 0x68);
+    if (temp_r3 == 0) {
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0x194) = temp_r3;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 1;
+}
+
 void fn_8014A2C4(void *arg0, f32 farg0) {
     extern void *lbl_8056FFBC;
     s32 temp_r0;
+    s32 v;
     s32 var_r4;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 1)) {
         return;
     }
+    v = M2C_FIELD(arg0, s32 *, 0x4C);
     var_r4 = 0;
-    if ((u32) (M2C_FIELD(arg0, s32 *, 0x4C) - 2) <= 1U) {
+    if ((u32) (v - 2) <= 1U) {
         var_r4 = 1;
     }
     if (var_r4 != 0) {
@@ -94,7 +125,7 @@ void fn_8014A30C(void *arg0) {
         return;
     }
     M2C_FIELD(arg0, s32 *, 0x194) = temp_r5;
-    M2C_FIELD(arg0, u32 *, 4) |= 4;
+    ((u32 *) arg0)[1] |= 4;
     M2C_FIELD(arg0, s32 *, 0x4C) = 1;
 }
 
