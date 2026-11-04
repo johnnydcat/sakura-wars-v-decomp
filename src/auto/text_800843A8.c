@@ -1,6 +1,19 @@
 /* Functions from 0x800843A8 to 0x80085004, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct Unk800844D0_DC {
+    u8 pad0[0x10];
+    virtual void v00(s32);
+};
+struct Unk800844D0_E4 {
+    u8 pad0[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+};
+#pragma cplusplus reset
+
 #pragma dont_inline on
 void *fn_800843A8(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80078680(void *, M2C_UNK, s32);
