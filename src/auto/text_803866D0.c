@@ -1900,12 +1900,15 @@ s32 fn_80398004(void **arg0, s32 arg1, u32 arg2) {
 #pragma push
 #pragma auto_inline off
 s32 fn_80398058(void *arg0) {
-    s32 n = M2C_FIELD(arg0, s32 *, 0x18);
-    s32 max = 0;
-    u8 *p = M2C_FIELD(arg0, u8 **, 0x1C);
+    s32 n;
+    u8 *p;
+    s32 max;
     s32 v;
     s32 i;
 
+    n = M2C_FIELD(arg0, s32 *, 0x18);
+    max = 0;
+    p = M2C_FIELD(arg0, u8 **, 0x1C);
     for (i = 0; i < n; i++, p += 0x20) {
         v = M2C_FIELD(M2C_FIELD(p, u8 **, 0x14), s32 *, 8);
         if (v > max) {
