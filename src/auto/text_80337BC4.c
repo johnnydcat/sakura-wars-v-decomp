@@ -59,7 +59,10 @@ typedef struct OSMutex {
 } OSMutex;
 
 typedef struct OSMutexThread {
-    u8 pad00[0x2F4];
+    u8 pad00[0x2D0];
+    s32 priority;
+    s32 base;
+    u8 pad2D8[0x1C];
     OSMutex *mutexHead;
     OSMutex *mutexTail;
 } OSMutexThread;
@@ -1250,6 +1253,7 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
         u16 mode : 1;
     } *list;
     u32 data;
+    u32 mask;
     u32 size;
     s32 firstFit;
     u8 *blk;
@@ -1266,7 +1270,8 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
     for (blk = M2C_FIELD(list, u8 **, 4); blk != NULL; blk = M2C_FIELD(blk, u8 **, 8)) {
         size = M2C_FIELD(blk, u32 *, 4);
         data = (u32) (blk + 0x10);
-        candidate = (size + data - arg1) & ~(arg2 - 1);
+        mask = ~(arg2 - 1);
+        candidate = (size + data - arg1) & mask;
 
         if ((s32) (candidate - data) >= 0 && best > size) {
             found = blk;
