@@ -49,7 +49,8 @@ void *fn_802127A8(void *arg0, M2C_UNK arg1) {
     return arg0;
 }
 
-void *fn_80212850(void *arg0, s32 arg1) {
+#pragma use_lmw_stmw on
+void *fn_80212850(Obj8021213C *arg0, s32 arg1) {
     void fn_8021291C(void *);
     M2C_UNK fn_802A6B00(void *);
     M2C_UNK fn_8000D810(void *);
@@ -57,20 +58,19 @@ void *fn_80212850(void *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     extern M2C_UNK lbl_8040B358[26];
     s32 i;
-    s32 off;
     void *p;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_8040B358;
         fn_8021291C(arg0);
-        for (i = 0, off = 0; i < 8; i++, off += 8) {
-            p = M2C_FIELD((u8 *) arg0 + off, void **, 0x98);
+        for (i = 0; i < 8; i++) {
+            p = arg0->slots[i].p;
             if (p != NULL) {
                 if (p != NULL) {
                     fn_802A6B00(p);
                     fn_8000D810(p);
                 }
-                M2C_FIELD((u8 *) arg0 + off, void **, 0x98) = NULL;
+                arg0->slots[i].p = NULL;
             }
         }
         fn_80093D04(arg0, 0);
@@ -83,11 +83,10 @@ void *fn_80212850(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 
 void fn_802128FC(void *arg0) {
-    extern f32 lbl_80574A34;
     M2C_FIELD(arg0, s32 *, 0xD4) = 0;
     M2C_FIELD(arg0, s32 *, 0xD8) = -1;
     M2C_FIELD(arg0, s32 *, 0xDC) = -1;
-    M2C_FIELD(arg0, f32 *, 0xE0) = lbl_80574A34;
+    M2C_FIELD(arg0, f32 *, 0xE0) = 1.0f;
 }
 
 void fn_8021291C(void *arg0) {
