@@ -2115,6 +2115,42 @@ void fn_80393838(void) {
     M2C_FIELD(lbl_8056DE54, s32 *, 0x98) = 1;
 }
 
+void fn_8039384C(s32 arg0) {
+    extern u8 lbl_8056DE54[156];
+    extern s32 lbl_8056FB98;
+    extern s32 lbl_80570B78;
+    extern s32 lbl_8056FB9C;
+    M2C_UNK fn_803169A0(s32, s32, s32, s32);
+
+    M2C_FIELD(lbl_8056DE54, s32 *, 0x98) = arg0;
+    switch (arg0) {
+    case 1:
+        fn_803169A0(1, 0, 0, 0);
+        break;
+    case 2:
+        fn_803169A0(1, 1, 0, 0);
+        break;
+    case 3:
+        fn_803169A0(1, 4, 5, 0);
+        break;
+    case 4:
+        fn_803169A0(1, 4, 1, 0);
+        break;
+    case 5:
+        fn_803169A0(lbl_8056FB98, lbl_80570B78, lbl_8056FB9C, 0);
+        break;
+    case 6:
+        fn_803169A0(1, 1, 1, 0);
+        break;
+    case 7:
+        fn_803169A0(1, 5, 5, 0);
+        break;
+    default:
+        fn_803169A0(1, 4, 5, 0);
+        break;
+    }
+}
+
 #pragma use_lmw_stmw on
 void fn_80393934(s32 arg0) {
     extern u8 lbl_8056DE54[156];
