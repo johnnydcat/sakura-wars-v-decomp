@@ -6,10 +6,6 @@
 
 void fn_80292FDC(void);
 
-static inline s32 callback_get_arg(volatile s32 *entry) {
-    return entry[1];
-}
-
 typedef struct MslFile {
     /* 0x00 */ u32 handle;
     /* 0x04 */ u32 open_mode : 2;
@@ -3430,7 +3426,6 @@ void fn_80249188(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
     void (*func)(s32);
-    volatile s32 *entry;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
@@ -3442,8 +3437,7 @@ void fn_80249188(void) {
             fn_803540A0(&p[0x398 / 4]);
             func = (void (*)(s32)) p[0x68 / 4];
             if (func != NULL) {
-                entry = p + 0x68 / 4;
-                func(entry[1]);
+                func(callback_get_arg(&p[0x68 / 4]));
             }
         }
     }
@@ -4679,27 +4673,25 @@ void fn_8025DE08(void) {
     extern void fn_8026077C();
     extern void *lbl_80473A00[8];
     extern void *lbl_80473A20[8];
-    void *a[2];
+    void **p = lbl_80473A00;
+    void **q = lbl_80473A20;
 
-    for (;;) {
-        lbl_80473A00[0] = fn_8025A3F0;
-        lbl_80473A00[1] = fn_8025AD5C;
-        lbl_80473A00[2] = fn_8025A8D0;
-        lbl_80473A00[3] = fn_8025AF9C;
-        lbl_80473A00[4] = fn_8025A3F0;
-        lbl_80473A00[5] = fn_8025AD5C;
-        lbl_80473A00[6] = fn_8025A8D0;
-        lbl_80473A00[7] = fn_8025A8D0;
-        lbl_80473A20[0] = fn_8025F81C;
-        lbl_80473A20[1] = fn_80260324;
-        lbl_80473A20[2] = fn_8025FE6C;
-        lbl_80473A20[3] = fn_8026077C;
-        lbl_80473A20[4] = fn_8025F81C;
-        lbl_80473A20[5] = fn_80260324;
-        lbl_80473A20[6] = fn_8025FE6C;
-        lbl_80473A20[7] = fn_8025FE6C;
-        break;
-    }
+    p[0] = fn_8025A3F0;
+    p[1] = fn_8025AD5C;
+    p[2] = fn_8025A8D0;
+    p[3] = fn_8025AF9C;
+    p[4] = fn_8025A3F0;
+    p[5] = fn_8025AD5C;
+    p[6] = fn_8025A8D0;
+    p[7] = fn_8025A8D0;
+    q[0] = fn_8025F81C;
+    q[1] = fn_80260324;
+    q[2] = fn_8025FE6C;
+    q[3] = fn_8026077C;
+    q[4] = fn_8025F81C;
+    q[5] = fn_80260324;
+    q[6] = fn_8025FE6C;
+    q[7] = fn_8025FE6C;
 }
 
 void fn_8025DEB8(void) {
@@ -5040,7 +5032,10 @@ s32 fn_802709D8(s32 arg0, s32 arg1) {
 }
 
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    return (((s64) arg0 + (s32) (arg1 > arg2)) << 32) | arg2;
+    s32 carry = arg1 > arg2;
+
+    arg1 = arg2;
+    return (((s64) carry + arg0) << 32) | arg1;
 }
 
 M2C_UNK fn_80270B50(void) {
@@ -7103,7 +7098,8 @@ void fn_8028790C(void *arg0, s32 arg1) {
     M2C_FIELD(lbl_8048A048, s32 *, 0xC) = arg1;
 }
 
-#pragma dont_inline off
+#pragma push
+#pragma optimization_level 3
 void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     u8 *base;
@@ -7126,6 +7122,7 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     arg0[0x64 / 4] = 0;
     arg0[0] = 1;
 }
+#pragma pop
 s32 fn_80287C20(s32 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8048A048[1320];
     s32 (*func)(s32, s32);
@@ -7274,6 +7271,26 @@ void fn_80289250(void) {
 void fn_80289254(void) {
     M2C_UNK fn_8028B7AC();
     fn_8028B7AC();
+}
+
+s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_8028AEDC(s32, s32, s32);
+    s32 var_r5;
+
+    switch (arg2) {
+    case 0:
+        var_r5 = 0;
+        break;
+    case 1:
+        var_r5 = 1;
+        break;
+    case 2:
+        var_r5 = 2;
+        break;
+    default:
+        return -0xCD;
+    }
+    return fn_8028AEDC(arg0, arg1, var_r5);
 }
 
 void fn_80289298(void) {
