@@ -12258,6 +12258,17 @@ void fn_800616FC(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
 }
 
+M2C_UNK fn_80061720(void *arg0) {
+    extern const f32 lbl_805716E0;
+    extern const f32 lbl_805716E4;
+    M2C_FIELD(arg0, f32 *, 0x60) = M2C_FIELD(arg0, f32 *, 0x64) = M2C_FIELD(arg0, f32 *, 0x68) = lbl_805716E0;
+    M2C_FIELD(arg0, f32 *, 0x6C) = lbl_805716E4;
+    M2C_FIELD(arg0, f32 *, 0x70) = lbl_805716E0;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+}
+
 void *fn_80061750(void *arg0, void *arg1) {
     M2C_UNK fn_80061828();
     fn_80061828();
