@@ -461,7 +461,7 @@ extern "C" void fn_80096A80(void *arg0) {
 #pragma cplusplus reset
 
 void fn_80096AD8(void *arg0, s32 arg1) {
-    M2C_UNK fn_80096AF8(void *, s32, void *, s32);
+    Af8Ret fn_80096AF8(void *, s32, void *, s32);
 
     if (M2C_FIELD(arg0, s32 *, 4) == 0) {
         fn_80096AF8(arg0, M2C_FIELD(arg0, s32 *, 8), (u8 *) arg0 + 0xC, arg1);
