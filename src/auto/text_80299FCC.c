@@ -62,6 +62,13 @@ extern "C" s32 OSDisableInterrupts(void);
 extern "C" M2C_UNK OSRestoreInterrupts(s32);
 #pragma cplusplus off
 
+static inline s32 ClampIndex(s32 value, s32 max) {
+    if (value > max) {
+        return max;
+    }
+    return value & ~(value >> 31);
+}
+
 typedef struct AlarmOwner {
     u8 flags[6];
     s32 unk8;
