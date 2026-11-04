@@ -2157,7 +2157,7 @@ s32 fn_803704CC(s32 arg0) {
 }
 
 void fn_80370504(void) {
-    extern void *lbl_80570A10;
+    extern PoolNode *lbl_80570A10;
     void (*fn)();
     void *p;
 
