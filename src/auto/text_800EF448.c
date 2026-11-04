@@ -2813,8 +2813,8 @@ void fn_800F9270(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 fn_800F96A4(void *arg0) {
     extern void *lbl_8056FF68;
     extern const s32 lbl_803BC660[];
-    s32 idx;
     s32 ofs;
+    s32 idx;
 
     idx = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
     if (idx < 0 || (u32) idx >= 7) {
