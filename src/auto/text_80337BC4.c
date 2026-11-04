@@ -51,8 +51,9 @@ static inline u32 HeapFreeSizeAligned(s32 alignment, void *heap) {
     minOffset = 0xFFFFFFFF;
     for (; block != NULL; block = *(void **)((u8 *)block + 0xC)) {
         u32 start = (u32)block + 0x10;
-        u32 base = (align + start - 1) & ~(align - 1);
+        u32 base = align + start - 1;
         u32 end = *(u32 *)((u8 *)block + 4) + start;
+        base &= ~(align - 1);
         if (base < end) {
             u32 size = end - base;
             u32 offset = base - start;
