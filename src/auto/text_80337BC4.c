@@ -2422,6 +2422,40 @@ s32 fn_80346BC0(void *arg0, s32 arg1, s32 arg2) {
         return nandConvertErrorCode(rc);
     }
 }
+
+s32 fn_80346DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized(void);
+    void nandGenerateAbsPath(char *, const char *);
+    void fn_803477E0(s32, s32 *, s32 *, s32 *);
+    s32 fn_80310070(const char *, s32, s32, s32, s32, void *, void *);
+    M2C_UNK fn_80348A00();
+
+    if (nandIsInitialized() == 0) {
+        return -0x80;
+    }
+    M2C_FIELD(arg4, s32 *, 4) = arg3;
+    {
+        char path[64] = "";
+        s32 other;
+        s32 group;
+        s32 owner;
+        s32 rc;
+
+        owner = 0;
+        group = 0;
+        other = 0;
+        nandGenerateAbsPath(path, arg0);
+        if (!(arg1 & 0x10)) {
+            rc = -0x65;
+        } else {
+            fn_803477E0(arg1, &owner, &group, &other);
+            rc = fn_80310070(path, arg2, owner, group, other, (void *) fn_80348A00, arg4);
+        }
+        return nandConvertErrorCode(rc);
+    }
+}
+
 #pragma pop
 
 s32 fn_80346ED0(const char *arg0) {
@@ -3113,7 +3147,6 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     extern void (*s_callback_805706B0)(s32);
     extern s32 s_stage_805706B4;
     va_list ap;
-    s32 result;
 
     if (reserveFileDescriptor() == 0) {
         return 0;
@@ -3122,13 +3155,7 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     vsnprintf(s_message_804EDC40, 0x100, fmt, ap);
     s_callback_805706B0 = callback;
     s_stage_805706B4 = 1;
-    result = ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0);
-    if (result == 0) {
-        result = 1;
-    } else {
-        result = 0;
-    }
-    return result;
+    return ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0) == 0 ? 1 : 0;
 }
 
 void __OSGetIOSRev(void *arg0)
@@ -5051,7 +5078,6 @@ s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
     extern s32 lbl_804EEDE0[8];
     extern u8 lbl_804EEE00[0x20];
     M2C_UNK level;
-    s32 ret;
 
     if (StmReady_80570794 == 0) {
         return -10;
@@ -5071,8 +5097,10 @@ s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
     lbl_804EEDE0[5] = -1;
     lbl_804EEDE0[6] = 0xFFFF0000;
     lbl_804EEDE0[7] = 0;
-    ret = IOS_IoctlAsync(StmImDesc_80570798, 0x5001, lbl_804EEDE0, 0x20, lbl_804EEE00, 0x20, (void *) fn_803555F0, 0);
-    return ret != 0 ? ret : 1;
+    if (IOS_IoctlAsync(StmImDesc_80570798, 0x5001, lbl_804EEDE0, 0x20, lbl_804EEE00, 0x20, (void *) fn_803555F0, 0) != 0) {
+        return;
+    }
+    return 1;
 }
 
 s32 __OSUnRegisterStateEvent(void) {
