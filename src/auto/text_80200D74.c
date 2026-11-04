@@ -244,6 +244,28 @@ void fn_80201CF4(s32 arg0) {
     }
 }
 
+#pragma cplusplus on
+void *fn_80201D34(void *arg0, s32 arg1) {
+    extern u8 lbl_8040A228[];
+    VObj *child;
+
+    if (arg0 != 0) {
+        child = M2C_FIELD(arg0, VObj **, 0x34);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_8040A228;
+        if (child != 0) {
+            delete child;
+            M2C_FIELD(arg0, void **, 0x34) = 0;
+        }
+        fn_80096914();
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_802021D8(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80201274(void *, s32);
