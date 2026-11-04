@@ -2,6 +2,29 @@
 #include "common.h"
 
 #pragma cplusplus on
+struct VStreamBase {
+    u8 pad[0x10];
+};
+struct VStream : VStreamBase {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void slot28(void *, s32);
+    virtual void slot2C(void *);
+};
+extern "C" {
+M2C_UNK fn_80379EB8(const char *, ...);
+extern const char lbl_803DC210[];
+void fn_803B1DF0(VStream *, void *);
+void fn_803B1E60(VStream *, void *);
+}
+#pragma cplusplus off
+#pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
     virtual void v0();
