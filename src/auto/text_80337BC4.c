@@ -3783,13 +3783,8 @@ s32 fn_80359300(void) {
 
 #pragma push
 #pragma dont_inline on
-void SIInit(void) {
-    extern s32 Si_80435820[];
-    extern const char *__SIVersion;
-    M2C_UNK SISetSamplingRate(s32);
-    M2C_UNK __OSUnmaskInterrupts(s32);
-    M2C_UNK SIGetType(s32);
-    extern void SIInterruptHandler();
+#pragma cplusplus on
+extern "C" void SIInit(void) {
     static s32 Initialized;
 
     if (Initialized == 0) {
@@ -3809,6 +3804,7 @@ void SIInit(void) {
         Initialized = 1;
     }
 }
+#pragma cplusplus reset
 #pragma pop
 void fn_80359D50(void *alarm, void *context) {
     typedef struct SiAlarm {
