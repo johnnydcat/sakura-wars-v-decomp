@@ -3985,6 +3985,8 @@ extern "C" void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
     }
 }
 
+#pragma cplusplus reset
+
 void fn_8001D20C(void *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
     s32 i;
     s32 j;
@@ -4000,8 +4002,6 @@ void fn_8001D20C(void *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
         arr[j + 1].unk4 = tmp.unk4;
     }
 }
-
-#pragma cplusplus reset
 
 #pragma dont_inline off
 
