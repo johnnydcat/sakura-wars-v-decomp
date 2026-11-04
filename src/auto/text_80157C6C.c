@@ -113,6 +113,7 @@ struct Model : ModelBase {
     virtual void slot1();
     virtual void slot2();
     virtual s32 find(u32 tag);
+    virtual void update();
 };
 
 extern "C" M2C_UNK fn_80164F2C(Model *, void *, s32);
@@ -955,14 +956,14 @@ s32 fn_8015D498(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
 void fn_8015D550(void *arg0, s32 arg1) {
     s32 fn_8015D630(void *, void *);
     void *base;
-    void *a;
     void *c;
     void *d;
+    void *a;
     void *b;
 
     base = M2C_FIELD(arg0, void **, 0x50);
-    a = M2C_FIELD(base, void **, 0);
     b = M2C_FIELD(base, void **, 4);
+    a = M2C_FIELD(base, void **, 0);
     c = M2C_FIELD(base, void **, 8);
     d = M2C_FIELD(base, void **, 0xC);
     if (arg1 != 0 && M2C_FIELD(arg0, s32 *, 0x18) == 2) {
