@@ -20,12 +20,6 @@ typedef struct Obj801DEE7C {
     f32 c8;
 } Obj801DEE7C;
 
-static inline void Obj801DEE7C_setBounds(Obj801DEE7C *obj, f32 a, f32 b, f32 c, f32 d) {
-    obj->bc = a;
-    obj->c0 = b;
-    obj->c4 = c;
-    obj->c8 = d;
-}
 
 void *fn_801DEE7C(Obj801DEE7C *arg0, s32 arg1) {
     M2C_UNK fn_80093C3C(void *, s32, s32);
@@ -36,7 +30,6 @@ void *fn_801DEE7C(Obj801DEE7C *arg0, s32 arg1) {
     f32 a;
     f32 b;
     f32 c;
-    f32 d;
 
     fn_80093C3C(arg0, arg1, 0x1008);
     arg0->vt = lbl_80408440;
@@ -45,11 +38,7 @@ void *fn_801DEE7C(Obj801DEE7C *arg0, s32 arg1) {
     a = lbl_80573E4C;
     b = lbl_80573E50;
     c = lbl_80573E54;
-    d = lbl_80573E58;
-    arg0->bc = a;
-    arg0->c0 = b;
-    arg0->c4 = c;
-    arg0->c8 = d;
+    Obj801DEE7C_setBounds(arg0, a, b, c, lbl_80573E58);
     fn_800BB240(arg0->sub, lbl_803C5830, c, b, a);
     fn_8009518C(arg0, lbl_804083F0);
     return arg0;
