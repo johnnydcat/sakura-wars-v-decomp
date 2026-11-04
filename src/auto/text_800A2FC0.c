@@ -5127,6 +5127,14 @@ s32 fn_800D9724(void) {
     return M2C_FIELD((void *)lbl_8056FEC0, s32 *, 0x3C) + 0x10;
 }
 
+s32 fn_800D9760(void) {
+    s32 fn_80008168();
+    s32 temp_r3;
+
+    temp_r3 = fn_80008168();
+    return temp_r3 != 0 ? 0 : 0x106E0;
+}
+
 s32 fn_800D9798() {
     s32 fn_8000812C(void);
     extern s32 lbl_8056FEC0;
