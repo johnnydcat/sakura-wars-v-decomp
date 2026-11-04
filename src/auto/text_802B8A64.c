@@ -2013,6 +2013,16 @@ void fn_80319D80(void *arg0, s32 arg1) {
     }
 }
 
+s32 fn_80319E20(void *arg0, s32 arg1) {
+    s32 fn_8031AB50(s32, s32);
+    s32 fn_8031AB70(s32, s32, s32);
+
+    if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0)) == 0) {
+        return 0;
+    }
+    return fn_8031AB70(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0), arg1);
+}
+
 void fn_80319E80(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x42) = 0;
     M2C_FIELD(arg0, s8 *, 0x43) = 0;
