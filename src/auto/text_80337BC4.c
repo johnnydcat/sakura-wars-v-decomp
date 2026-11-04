@@ -3669,6 +3669,17 @@ void fn_8035EAC0(void *arg0, s32 arg1) {
     fn_8035E96C(arg0, sp8);
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_8035EAF4(void *arg0, s32 arg1) {
+    M2C_UNK fn_8035EE54();
+    M2C_UNK fn_8039E270();
+
+    fn_8035EE54(arg0);
+    fn_8039E270(arg1, (s32) arg0 + 0x90);
+}
+#pragma pop
+
 s32 fn_8035EB38(s32 arg0) {
     M2C_UNK fn_8035EE54();
     fn_8035EE54();
