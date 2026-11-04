@@ -128,6 +128,14 @@ void *fn_802ABEA0(void *arg0, s32 arg1) {
 }
 
 void *fn_802ABEE0(void) {
+    typedef struct {
+        u8 pad0[0x24];
+        s32 unk24;
+        u8 unk28;
+        u8 pad29[3];
+        u8 unk2C[8];
+        u8 unk34[8];
+    } Sched;
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK OSInitThreadQueue(void *);
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
@@ -135,21 +143,19 @@ void *fn_802ABEE0(void) {
     void *fn_802ABFF0(void *, s32);
     void fn_802AC050(void *);
     extern u8 lbl_804A6538[12];
-    extern u8 lbl_804A6544[60];
+    extern Sched lbl_804A6544;
     extern s8 lbl_805701D0;
 
     if (lbl_805701D0 == 0) {
-        u8 *self = lbl_804A6544;
-
-        fn_80215630(self, fn_802AC050, fn_802ABFF0, 0xC, 3);
-        M2C_FIELD(self, s32 *, 0x24) = 0;
-        M2C_FIELD(self, u8 *, 0x28) = 0;
-        OSInitThreadQueue(self + 0x2C);
-        OSInitThreadQueue(self + 0x34);
-        __register_global_object(self, fn_802ABF80, lbl_804A6538);
+        fn_80215630(&lbl_804A6544, fn_802AC050, fn_802ABFF0, 0xC, 3);
+        lbl_804A6544.unk24 = 0;
+        lbl_804A6544.unk28 = 0;
+        OSInitThreadQueue(lbl_804A6544.unk2C);
+        OSInitThreadQueue(lbl_804A6544.unk34);
+        __register_global_object(&lbl_804A6544, fn_802ABF80, lbl_804A6538);
         lbl_805701D0 = 1;
     }
-    return lbl_804A6544;
+    return &lbl_804A6544;
 }
 
 void *fn_802ABF80(void *arg0, s32 arg1) {
@@ -446,6 +452,32 @@ void fn_802AD8E0(void *arg0,s32 arg1,volatile void *arg2){
  M2C_FIELD(arg0,u16 *,0xA2)|=0x3C;
 }
 
+void fn_802AD930(void *arg0, s32 arg1) {
+    M2C_UNK fn_80295380(s32, s32);
+    void *fn_802AF000();
+    M2C_UNK fn_802AF530(void *, void *);
+    void *p;
+    void *q;
+    s32 j;
+    s32 i;
+
+    M2C_FIELD(arg0, s32 *, 0xA8) = arg1;
+    fn_802AF530(fn_802AF000(), arg0);
+    if (M2C_FIELD(arg0, s32 *, 0xA8) == 1) {
+        p = arg0;
+        for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
+            q = p;
+            for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
+                if (M2C_FIELD(q, s32 *, 0xC) != 0) {
+                    fn_80295380(M2C_FIELD(q, s32 *, 0xC), 0xF);
+                }
+                q = (void *) ((char *) q + 4);
+            }
+            p = (void *) ((char *) p + 0x10);
+        }
+    }
+}
+
 s32 fn_802ADAE0(void *arg0) {
     M2C_UNK fn_80295100();
 
@@ -566,10 +598,9 @@ void fn_802AF4C0(void *arg0) {
 void fn_802AF640(void *arg0, u32 arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    u8 *next;
-    s32 v;
-    u8 *cur;
     u8 *end;
+    u8 *next;
+    u8 *cur;
     s32 level;
 
     level = OSDisableInterrupts();
@@ -578,8 +609,7 @@ void fn_802AF640(void *arg0, u32 arg1) {
     while (next != end) {
         cur = next;
         next = *(u8 **) next;
-        v = cur[-0x60];
-        if (v != 0) {
+        if (cur[-0x60] != 0) {
             *(u16 *) (cur - 0x5A) |= arg1;
         }
     }
