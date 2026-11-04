@@ -2228,11 +2228,12 @@ void *fn_800B8218(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
-M2C_UNK fn_800B8394(void *arg0, s32 arg1) {
-    M2C_UNK fn_8036FD1C();
+void fn_800B8394(void *arg0, s32 arg1) {
+    M2C_UNK fn_8036FD1C(s32);
     M2C_UNK fn_8036FDD4(s32, f32);
-    if ((arg1 != (s32) M2C_FIELD(arg0, s32 *, 0x54)) && ((s32) M2C_FIELD(arg0, s32 *, 0x48) != 0)) {
-        fn_8036FD1C();
+
+    if ((arg1 != M2C_FIELD(arg0, s32 *, 0x54)) && (M2C_FIELD(arg0, s32 *, 0x48) != 0)) {
+        fn_8036FD1C(M2C_FIELD(arg0, s32 *, 0x48));
         fn_8036FDD4(M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, f32 *, 0x58));
         M2C_FIELD(arg0, s32 *, 0x54) = arg1;
     }
