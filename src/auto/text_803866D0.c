@@ -1844,6 +1844,21 @@ void fn_8039840C(s32 *arg0, s32 arg1, s32 arg2) {
     arg0[1] = arg2;
 }
 
+s32 fn_80398434(void *arg0) {
+    void *fn_8039C840(void);
+    f32 fn_8039C84C(void);
+    f32 fn_8039C854(void);
+    extern u8 lbl_8056EAF0[720];
+
+    fn_8039C840();
+    M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(lbl_8056EAF0, s32 *, 8);
+    M2C_FIELD(arg0, s16 *, 4) = fn_8039C84C();
+    M2C_FIELD(arg0, s16 *, 6) = fn_8039C854();
+    M2C_FIELD(arg0, s32 *, 0xC) = M2C_FIELD(lbl_8056EAF0, s32 *, 0xC);
+    M2C_FIELD(arg0, s32 *, 0x1C) |= 0xC000;
+    return 1;
+}
+
 s32 fn_80398588(void *arg0, s32 arg1) {
     M2C_UNK fn_80398D20(void *, s32);
 
