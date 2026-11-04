@@ -10290,6 +10290,19 @@ void fn_802923D8(void *arg0, u8 *dst) {
     }
 }
 
+void fn_802929BC(void) {
+    extern u8 lbl_803D2E70[];
+    extern s32 lbl_80570128;
+    extern s32 lbl_8057012C;
+    extern u8 *lbl_80570130;
+
+    lbl_80570130 = lbl_803D2E70;
+    lbl_8057012C += 1;
+    if (lbl_8057012C == 1) {
+        lbl_80570128 += 1;
+    }
+}
+
 void fn_802929EC(void) {
     extern s32 lbl_80570128;
     extern s32 lbl_8057012C;
