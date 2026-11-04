@@ -5956,7 +5956,7 @@ void fn_800C23C0(void *arg0, s32 arg1) {
 }
 
 void fn_800C2438(void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800C26B8(void *, s32, s32);
+    void fn_800C26B8(void *, s32, s32);
     M2C_UNK fn_80379D08(const char *, ...);
     extern const u8 lbl_803B97A8[];
     char buf[0x28];
@@ -6221,6 +6221,27 @@ extern "C" void fn_800C4360(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xC8) = 0;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
 }
+
+s32 fn_800C4D7C(void *arg0) {
+    u32 i;
+
+    if (M2C_FIELD(arg0, u8 **, 0x34) != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x34) = M2C_FIELD(arg0, u8 **, 0x34) + (s32) arg0;
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x30); i++) {
+            u32 v = M2C_FIELD(arg0, u32 **, 0x34)[i];
+            M2C_FIELD(arg0, u32 **, 0x34)[i] = __lwbrx(&v, 0);
+        }
+    }
+    if (M2C_FIELD(arg0, u8 **, 0x3C) != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x3C) = M2C_FIELD(arg0, u8 **, 0x3C) + (s32) arg0;
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x38); i++) {
+            u32 v = M2C_FIELD(arg0, u32 **, 0x3C)[i];
+            M2C_FIELD(arg0, u32 **, 0x3C)[i] = __lwbrx(&v, 0);
+        }
+    }
+    return 1;
+}
+
 #pragma cplusplus reset
 
 s32 fn_800C5074(void) {
