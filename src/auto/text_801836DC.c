@@ -3743,7 +3743,6 @@ void fn_8019D298(void *arg0) {
 extern "C" void fn_8019D2FC(void *arg0) {
     extern void *lbl_8056FFBC;
     void *obj;
-    s32 state;
 
     obj = M2C_FIELD(arg0, void **, 0x88);
     if (obj != NULL && !(M2C_FIELD(obj, s32 *, 4) & 0x40000000)) {
@@ -3752,8 +3751,8 @@ extern "C" void fn_8019D2FC(void *arg0) {
             if (((ActorVt *) obj)->v31() == 0) {
                 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54), s32 *, 0x18) |= 0x8000;
             } else {
-                state = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x3F8);
-                if (state >= 6 && state <= 9) {
+                obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+                if (M2C_FIELD(obj, s32 *, 0x3F8) >= 6 && M2C_FIELD(obj, s32 *, 0x3F8) <= 9) {
                     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54), s32 *, 0x18) &= ~0x8000;
                 } else {
                     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54), s32 *, 0x18) |= 0x8000;
@@ -8835,6 +8834,8 @@ s32 fn_801C1074(void *arg0, void *arg1) {
     extern void *lbl_8056FFBC;
     f32 limit;
     f32 dist;
+    f32 r0;
+    f32 r1;
     BOOL flag;
 
     if (arg1 == NULL) {
@@ -8850,8 +8851,9 @@ s32 fn_801C1074(void *arg0, void *arg1) {
         limit = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), f32 *, 0x28);
     }
     dist = fn_80377728((u8 *) arg0 + 0xBC, (u8 *) arg1 + 0xBC);
-    dist -= M2C_FIELD(arg0, f32 *, 0x264);
-    dist -= M2C_FIELD(arg1, f32 *, 0x264);
+    r0 = M2C_FIELD(arg0, f32 *, 0x264);
+    r1 = M2C_FIELD(arg1, f32 *, 0x264);
+    dist = dist - r0 - r1;
     if (dist > limit) {
         return 0;
     }
