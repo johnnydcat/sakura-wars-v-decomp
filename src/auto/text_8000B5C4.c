@@ -13558,6 +13558,15 @@ void *fn_8006AB04(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8006AB8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_8006B308(s32, s32, s32, s32, s32);
+    extern s32 lbl_8056FDE8;
+
+    if (lbl_8056FDE8 != 0) {
+        fn_8006B308(lbl_8056FDE8, arg0, arg1, arg2, arg3);
+    }
+}
+
 void *fn_8006ACBC(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_8037D0E8(void *, s32);
