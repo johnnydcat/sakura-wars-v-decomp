@@ -5955,6 +5955,31 @@ M2C_UNK fn_801AB88C(void *arg0, s32 arg1) {
     }
 }
 
+void fn_801AC3BC(void *arg0, struct V4 *arg1, void *arg2) {
+    void *fn_8000FBB0(s32);
+    M2C_UNK fn_801C8D28(void *);
+    M2C_UNK fn_803A1100(struct Quat *, struct Quat *);
+    struct V4 fn_803A11D0(const struct V4 *, s32);
+    M2C_UNK fn_803A1240(struct Quat *, s32, s32);
+    M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32);
+    extern const f32 lbl_805735F8;
+    struct V4 q;
+    struct Quat v;
+    void *cam;
+
+    fn_801C8D28(arg2);
+    q.x = M2C_FIELD(arg2, f32 *, 0x29C);
+    q.y = M2C_FIELD(arg2, f32 *, 0x2A0);
+    q.z = M2C_FIELD(arg2, f32 *, 0x2A4);
+    q.w = M2C_FIELD(arg2, f32 *, 0x2A8);
+    cam = fn_8000FBB0(1);
+    fn_803A1240(&v, M2C_FIELD(cam, s32 *, 0x24) + 0xC0, (s32) &q);
+    fn_803A1100(&v, &v);
+    fn_801C8D28(arg2);
+    fn_803A12B0(&v, &v, lbl_805735F8 * M2C_FIELD(arg2, f32 *, 0x298));
+    ((void (*)(struct V4 *, struct Quat *, struct V4 *)) fn_803A11D0)(arg1, &v, &q);
+}
+
 void fn_801AC474(void *arg0, struct V4 *arg1, void *arg2) {
     void *fn_8000FBB0(s32);
     M2C_UNK fn_801C8D28(void *);
