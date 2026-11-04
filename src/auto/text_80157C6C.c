@@ -198,6 +198,11 @@ void *fn_8015CC40(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8015CEE0(void *arg0, s32 arg1) {
+    fn_8015D0DC(arg0);
+    fn_8015D018(arg0, arg1);
+}
+
 void *fn_8015D190(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
