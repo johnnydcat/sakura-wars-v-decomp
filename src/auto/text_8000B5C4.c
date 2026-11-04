@@ -186,8 +186,8 @@ s32 fn_8000CDA0(void *arg0, s32 arg1) {
     extern u8 lbl_803DDFE0[];
 
     fn_800177E8(arg0);
-    M2C_FIELD(arg0, void **, 0x34) = NULL;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DDFE0;
+    M2C_FIELD(arg0, void **, 0x34) = NULL;
     M2C_FIELD(arg0, void **, 0x38) = NULL;
     M2C_FIELD(arg0, void **, 0x3C) = NULL;
     M2C_FIELD(arg0, void **, 0x40) = NULL;
