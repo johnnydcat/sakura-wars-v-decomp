@@ -1,6 +1,19 @@
 /* Functions from 0x8015EFD8 to 0x801617AC, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct DelObj : ObjBase {
+    virtual ~DelObj();
+};
+extern "C" void fn_8000ECA8(const char *, ...);
+extern "C" const char lbl_803C0628[];
+#pragma cplusplus reset
+
+extern u8 lbl_80403330[];
+
 void fn_8015EFD8(s32 arg0) {
     M2C_UNK fn_8015D730(s32);
     fn_8015D730(arg0 - 0x34);
