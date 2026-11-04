@@ -156,6 +156,19 @@ void fn_8000CD50(s32 arg0) {
     fn_8000D204(lbl_8056FC38, arg0);
 }
 
+void fn_8000CD5C(s32 arg0) {
+    void *fn_8001787C(s32);
+    s32 fn_8000CDA0(void *, s32);
+    extern s32 lbl_8056FC38;
+    void *var_r3;
+
+    var_r3 = fn_8001787C(0x4C);
+    if (var_r3 != NULL) {
+        var_r3 = (void *) fn_8000CDA0(var_r3, arg0);
+    }
+    lbl_8056FC38 = (s32) var_r3;
+}
+
 void fn_8000D2C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
