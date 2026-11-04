@@ -13,9 +13,11 @@ extern "C" M2C_UNK fn_80096914(void);
 
 extern const char lbl_803C91C8[];
 
+#pragma always_inline on
 static inline u32 fn_getFlag8000(void *obj) {
     return M2C_FIELD(obj, u32 *, 4) & 0x8000;
 }
+#pragma always_inline reset
 
 void fn_80200D74(s32 arg0) {
     void *fn_8001787C(s32);
