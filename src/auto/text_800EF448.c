@@ -85,6 +85,19 @@ extern "C" M2C_UNK fn_8018DBE0(void *);
 extern "C" M2C_UNK fn_801C19FC(s32);
 #pragma cplusplus reset
 
+static inline void Actor_SetF0(void *arg0, s32 x) {
+    M2C_FIELD(arg0, s32 *, 0xF0) = x;
+    M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(arg0, u32 *, 0xB0) |= 0x40;
+}
+
+static inline void Actor_SetF0F4(void *arg0, s32 x, s32 y) {
+    M2C_FIELD(arg0, s32 *, 0xF0) = x;
+    M2C_FIELD(arg0, s32 *, 0xF4) = y;
+    M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(arg0, u32 *, 0xB0) |= 0x40;
+}
+
 static inline void *FindObject(s32 id) {
     extern s32 lbl_8056FFBC;
     M2C_UNK fn_8019F2E8();
