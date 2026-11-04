@@ -10557,6 +10557,28 @@ void fn_80292FE0(s32 arg0, s32 arg1, ...) {
     __builtin_va_info(&ap);
 }
 
+s32 fn_80293048(void *arg0) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+    s32 count;
+    u16 n;
+    s32 ret;
+
+    level = OSDisableInterrupts();
+    count = M2C_FIELD(arg0, u16 *, 0xC) - M2C_FIELD(arg0, u16 *, 0x10);
+    if (count < 0) {
+        count += M2C_FIELD(arg0, u16 *, 6);
+    }
+    n = count;
+    if (M2C_FIELD(arg0, u16 *, 0xE) != 0) {
+        n++;
+    }
+    ret = M2C_FIELD(arg0, s32 *, 0x14) + n;
+    OSRestoreInterrupts(level);
+    return ret;
+}
+
 #pragma dont_inline off
 
 void fn_80293250(void) {
