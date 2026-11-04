@@ -74,17 +74,18 @@ void fn_8014B3B0(s32 arg0) {
 s32 fn_8014B3B8(void *arg0) {
     extern void *lbl_8056FFC8;
     extern const f32 lbl_80572F28;
-    f32 var_f1;
+    f32 step;
 
     if (M2C_FIELD(arg0, s32 *, 0) == 0) {
         return 0;
     }
-    var_f1 = lbl_80572F28;
-    if (M2C_FIELD(arg0, f32 *, 0xC) > var_f1) {
-        if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) != 0x0ED00000) {
-            var_f1 = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+    if (M2C_FIELD(arg0, f32 *, 0xC) > lbl_80572F28) {
+        if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+            step = lbl_80572F28;
+        } else {
+            step = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
         }
-        M2C_FIELD(arg0, f32 *, 0xC) -= var_f1;
+        M2C_FIELD(arg0, f32 *, 0xC) -= step;
         return 0;
     }
     return 1;
