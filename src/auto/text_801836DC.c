@@ -1236,6 +1236,39 @@ extern "C" M2C_UNK fn_80187980(void *arg0) {
     }
     fn_800A8954((u8 *) arg0 + 0x14);
 }
+
+#pragma use_lmw_stmw on
+void fn_80187B08(void *arg0) {
+    extern void *lbl_8056FFBC;
+    extern s32 lbl_8056FF68;
+    extern void *lbl_8056FF88;
+    M2C_UNK fn_801751E8(void *);
+    s32 fn_801866F0(void *, s32);
+    void *obj;
+    u8 *temp;
+    u32 count;
+    u32 i;
+    s32 zero;
+
+    if (M2C_FIELD(arg0, u8 ***, 0x3C) != NULL) {
+        count = M2C_FIELD(arg0, u32 *, 0x30);
+        for (i = 0; i < count; i++) {
+            fn_80175CB0(M2C_FIELD(lbl_8056FFBC, s32 *, 0x60), M2C_FIELD(arg0, u8 ***, 0x3C)[i], 1);
+        }
+        obj = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
+        if (obj != NULL && fn_801866F0(obj, ((s32 *) lbl_8056FF68)[2]) != 0) {
+            count = M2C_FIELD(arg0, u32 *, 0x30);
+            zero = 0;
+            for (i = 0; i < count; i++) {
+                temp = M2C_FIELD(arg0, u8 ***, 0x3C)[i];
+                fn_801751E8(temp);
+                M2C_FIELD(temp, s32 *, 0x70) = zero;
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
@@ -9924,9 +9957,14 @@ void *fn_801C61A4(void *arg0, s32 arg1) {
     void *fn_801475F8(void *, s32);
     extern u8 lbl_804070A8[96];
     void *obj;
+    s32 base;
 
     fn_800177E8(arg0, arg1);
-    fn_8019A248((s32) arg0 + 0x34, arg1 != 0 ? arg1 + 0x34 : arg1);
+    base = arg1;
+    if (arg1 != 0) {
+        base = arg1 + 0x34;
+    }
+    fn_8019A248((s32) arg0 + 0x34, base);
     M2C_FIELD(arg0, void **, 0x10) = lbl_804070A8;
     M2C_FIELD(arg0, void **, 0x34) = lbl_804070A8 + 0x38;
     M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
@@ -9942,9 +9980,10 @@ void *fn_801C61A4(void *arg0, s32 arg1) {
         obj = fn_801475F8(obj, arg1);
     }
     M2C_FIELD(arg0, void **, 0x50) = obj;
-    if (obj == NULL) {
-        M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
+    if (obj != NULL) {
+        return arg0;
     }
+    M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
     return arg0;
 }
 
