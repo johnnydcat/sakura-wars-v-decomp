@@ -360,6 +360,19 @@ s32 fn_800A3C44(void *arg0, void *arg1) {
     return M2C_FIELD(arg1, s32 *, 0x14);
 }
 
+void *fn_800A3CB4(void *arg0, u32 arg1) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x38);
+    while (p != NULL) {
+        if (M2C_FIELD(p, u32 *, 0x14) == arg1) {
+            return p;
+        }
+        p = M2C_FIELD(p, void **, 0x44);
+    }
+    return NULL;
+}
+
 void fn_800A3E7C(void *arg0) {
     M2C_UNK fn_800A3CDC(void *, s32);
     s32 fn_800A3F18(void *, void *);
@@ -3639,6 +3652,16 @@ M2C_UNK fn_800D8064(s32 arg0, void *arg1, s32 arg2) {
     }
 }
 
+M2C_UNK fn_800D80E4(void *arg0, s32 arg1) {
+    s32 fn_80215820(s32);
+    extern const Triple lbl_803C9750;
+
+    if (fn_80215820((s32) arg0 + 0x50) != 0) {
+        M2C_FIELD(arg0, Id12 *, 0x50) = *(const Id12 *) &lbl_803C9750;
+        M2C_FIELD(arg0, s32 *, 0x60) = arg1;
+    }
+}
+
 void fn_800D8148(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = arg1;
 }
@@ -3715,23 +3738,20 @@ s32 fn_800D8640(void *arg0, s32 arg1) {
     return -1;
 }
 
-#pragma push
-#pragma auto_inline off
-#pragma cplusplus on
-extern "C" void *fn_800D85C8(void *, s32);
-extern "C" void *fn_800D8670(NodeList *arg0, void *arg1) {
-    if (arg0->Count() <= 0) {
-        arg0->head = arg1;
+void *fn_800D8670(void *arg0, void *arg1) {
+    void *fn_800D85C8(void *, s32);
+
+    if (M2C_FIELD(arg0, s32 *, 0x34) <= 0) {
+        M2C_FIELD(arg0, void **, 0x30) = arg1;
     } else {
-        M2C_FIELD(fn_800D85C8(arg0, arg0->Count() - 1), void **, 0x3C) = arg1;
+        M2C_FIELD(fn_800D85C8(arg0, M2C_FIELD(arg0, s32 *, 0x34) - 1), void **, 0x3C) = arg1;
     }
-    arg0->count++;
+    M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34) + 1;
     M2C_FIELD(arg1, void **, 0x38) = arg0;
     M2C_FIELD(arg1, s32 *, 0x3C) = 0;
     return arg1;
 }
-#pragma cplusplus reset
-#pragma pop
+
 void *fn_800D88EC(void) {
     extern u8 lbl_803BA4C0[720];
 
