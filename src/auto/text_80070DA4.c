@@ -267,6 +267,26 @@ void fn_800735AC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
 
+s32 fn_800735C0(void *arg0, void *arg1) {
+    Iter80073 it;
+
+    if (arg1 == NULL) {
+        return 0;
+    }
+    fn_803AD000(&it);
+    it.vtable = lbl_80439F78;
+    fn_803AD05C(&it, (u8 *)arg0 + 0x364);
+    while (it.unk10 != 2) {
+        if (fn_8021C530(it.unkC, arg1) == 0) {
+            fn_803AD01C(&it, 0);
+            return 1;
+        }
+        fn_803AD110(&it, 1);
+    }
+    fn_803AD01C(&it, 0);
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 s32 fn_80073678(void *arg0) {
     void *fn_800A6B60(void);
