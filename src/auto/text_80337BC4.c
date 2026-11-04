@@ -1180,6 +1180,15 @@ void fn_803525C0(void) {
     OSPanic("OSReset.c", 0x40A, "__OSHotReset(): Falied to reset system.\n");
 }
 
+u32 OSGetResetCode(void) {
+    extern s32 __OSRebootParams[7];
+
+    if (__OSRebootParams[0] != 0) {
+        return __OSRebootParams[1] | 0x80000000;
+    }
+    return *(u32 *) 0xCC003024 >> 3;
+}
+
 s32 __OSSyncSram(void) {
     return M2C_FIELD(Scb_804EE300, s32 *, 0x4C);
 }
