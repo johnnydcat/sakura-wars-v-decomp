@@ -6093,16 +6093,14 @@ M2C_UNK fn_80244ED8(s32 arg0) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     extern MsgHook lbl_80460F58[];
     extern u8 lbl_80460E58[];
-    void (*cb)(s32, u8 *);
 
     if (arg0 == 0) {
-        lbl_80460F58->func(lbl_80460F58->arg, NULL);
-    } else {
-        fn_80249920((s32) lbl_80460E58, 0x100, arg0, 0xFF);
-        cb = lbl_80460F58->func;
-        if (cb != NULL) {
-            cb(lbl_80460F58->arg, lbl_80460E58);
-        }
+        (*lbl_80460F58->func)(lbl_80460F58->arg, NULL);
+        return;
+    }
+    fn_80249920((s32) lbl_80460E58, 0x100, arg0, 0xFF);
+    if (lbl_80460F58->func) {
+        (*lbl_80460F58->func)((lbl_80460F58 + 0)->arg, lbl_80460E58 + 0);
     }
 }
 
@@ -7818,6 +7816,23 @@ void fn_802534A4(void *arg0) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
+void fn_802535F0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8024E658(s32, ...);
+    M2C_UNK fn_80254B6C(void *, s32);
+    extern const char lbl_803D0998[1720];
+
+    if ((arg0 == NULL ? 0 : M2C_FIELD(arg0, s32 *, 0)) != 1) {
+        fn_8024E658((s32) (lbl_803D0998 + 0x45C));
+        return;
+    }
+    fn_8024D4BC(arg0, arg1);
+    fn_80254B6C((char *) arg0 + 0x5D8, arg1);
+    fn_80254B6C((char *) arg0 + 0x600, arg1);
+}
+#pragma pop
+
 s32 fn_8025367C(void *arg0) {
     M2C_UNK fn_8024E658(s32, ...);
     extern const char lbl_803D0998[1720];
@@ -7866,6 +7881,30 @@ s32 fn_802537B4(void *arg0) {
         return 1;
     }
     return 0;
+}
+
+void fn_80253A08(void *arg0) {
+    s32 fn_8027E3D0(void *);
+    s32 fn_8025493C(s32, s32);
+    s32 fn_80254A50(void *);
+    s32 temp_r31;
+    s32 var_r30;
+    s32 var_r29;
+
+    if (M2C_FIELD(arg0, s32 *, 0x678) == 0) {
+        temp_r31 = fn_8027E3D0(M2C_FIELD(arg0, void **, 0x58));
+        var_r30 = 4;
+        var_r29 = 4;
+        if (fn_8025493C((s32) arg0, 0) != 0) {
+            var_r30 = fn_80254A50((char *) arg0 + 0x5D8);
+        }
+        if (fn_8025493C((s32) arg0, 1) != 0) {
+            var_r29 = fn_80254A50((char *) arg0 + 0x600);
+        }
+        if (temp_r31 == 6 && var_r30 != 2 && var_r29 != 2) {
+            M2C_FIELD(arg0, s32 *, 4) = 3;
+        }
+    }
 }
 
 void fn_8025446C(s32 arg0) {
