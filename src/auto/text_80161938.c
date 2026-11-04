@@ -400,8 +400,8 @@ void fn_801666F4(void) {
     extern const f32 lbl_80573178;
     extern const f32 lbl_80573184;
     void *sub;
-    f32 b;
     f32 a;
+    f32 b;
 
     if (Mgr_getSub() != NULL) {
         sub = Mgr_getSub();
@@ -1278,10 +1278,12 @@ void fn_80175D84(s32 arg0) {
     fn_80175D04(arg0 - 0x34);
 }
 
+#pragma dont_inline on
 void fn_80175D8C(s32 arg0, s32 arg1) {
     void fn_80175A34(void *, s32);
     fn_80175A34((void *) (arg0 - 0x34), arg1);
 }
+#pragma dont_inline off
 
 void fn_80175D94(s32 arg0) {
     M2C_UNK fn_80175D04(s32);
