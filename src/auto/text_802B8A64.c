@@ -1845,6 +1845,17 @@ void GXInitTlutRegion(u32 *arg0, u32 arg1, u32 arg2) {
     *arg0 = reg;
 }
 
+void fn_80315550(void) {
+    void __GXFlushTextureState(void);
+
+    __GXFlushTextureState();
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = 0x66001000;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = 0x66001100;
+    __GXFlushTextureState();
+}
+
 s32 fn_803155A0(s32 arg0) {
     extern void *__GXData;
     s32 temp_r3;
