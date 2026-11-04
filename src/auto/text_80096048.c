@@ -44,6 +44,19 @@ extern "C" void fn_80096344(void *arg0, s32 arg1);
 extern "C" void fn_800963D8(void *arg0);
 #pragma cplusplus reset
 
+void *fn_80096184(void *arg0, s32 arg1) {
+    M2C_UNK fn_800177E8(void *, s32);
+    extern M2C_UNK lbl_803EACF8[14];
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EACF8;
+    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4D524E4D;
+    return arg0;
+}
+
 void *fn_800961F0(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
