@@ -8862,6 +8862,37 @@ void fn_8025494C(s32 *arg0) {
     }
 }
 
+s32 fn_80254A50(void *arg0_) {
+    extern void *lbl_80471D98[];
+    s32 *arg0 = arg0_;
+    s32 (*temp_r12)(s32);
+    s32 var_r0;
+    s32 var_r5;
+    s32 temp_r4;
+    s32 temp_r0;
+
+    var_r5 = 0;
+    if (lbl_80471D98[arg0[1] * 2] == NULL) {
+        var_r0 = 0;
+    } else if (arg0[0] != 1) {
+        var_r0 = 0;
+    } else {
+        var_r0 = arg0[9] != 0;
+    }
+    if (var_r0 != 1) {
+        return 0;
+    }
+    temp_r4 = arg0[2];
+    temp_r0 = arg0[9];
+    if (temp_r4 != 0) {
+        temp_r12 = M2C_FIELD(temp_r4, s32 (**)(s32), 0x1C);
+        if (temp_r12 != NULL) {
+            var_r5 = temp_r12(temp_r0);
+        }
+    }
+    return var_r5;
+}
+
 void fn_80254AF4(s32 *arg0, s32 arg1) {
     extern void *lbl_80471D98[];
     void (*temp_r12)(s32, s32);
