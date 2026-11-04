@@ -7267,18 +7267,18 @@ s32 fn_803ACF1C(void *arg0, void *arg1, void *arg2, s32 arg3) {
     void *memmove(void *, const void *, u32);
     s32 total;
     s32 len;
-    s32 rep;
+    u8 *rep;
 
     len = M2C_FIELD(arg1, s32 *, 4);
     total = len + arg3;
-    rep = fn_803ACF94(arg0, arg1, total);
-    if (rep == 0) {
+    rep = (u8 *) fn_803ACF94(arg0, arg1, total);
+    if (rep == NULL) {
         return 0;
     }
-    memmove((u8 *) rep + len + 0xC, arg2, arg3);
-    ((u8 *) rep)[total + 0xC] = 0;
+    memmove(rep + 0xC + len, arg2, arg3);
+    rep[total + 0xC] = 0;
     M2C_FIELD(rep, s32 *, 4) = total;
-    return rep;
+    return (s32) rep;
 }
 #pragma use_lmw_stmw reset
 
