@@ -356,7 +356,7 @@ void *fn_800A3CB4(void *arg0, u32 arg1) {
 
     p = M2C_FIELD(arg0, void **, 0x38);
     while (p != NULL) {
-        if (M2C_FIELD(p, u32 *, 0x14) == arg1) {
+        if (arg1 == M2C_FIELD(p, u32 *, 0x14)) {
             return p;
         }
         p = M2C_FIELD(p, void **, 0x44);
