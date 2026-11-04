@@ -286,14 +286,14 @@ s32 fn_802161FC(void) {
     return result;
 }
 
-void __prep_buffer(FILE *file) {
+void __prep_buffer(MslFile *file) {
     file->buffer_ptr = file->buffer;
     file->buffer_len = file->buffer_size;
     file->buffer_len -= file->position & file->buffer_alignment;
     file->buffer_pos = file->position;
 }
 
-s32 __flush_buffer(FILE *file, u32 *bytes_flushed) {
+s32 __flush_buffer(MslFile *file, u32 *bytes_flushed) {
     u32 buffer_len;
     s32 ioresult;
 
