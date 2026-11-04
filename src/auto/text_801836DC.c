@@ -50,7 +50,7 @@ struct ActorVt {
     virtual void v18(s32 arg);
     virtual void v19(); virtual void v20(); virtual s32 v21();
     virtual void v22();
-    virtual void v23(); virtual void v24(); virtual s32 v25(); virtual void v26();
+    virtual void v23(); virtual s32 v24(); virtual s32 v25(); virtual void v26();
     virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
     virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
     virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
@@ -4615,6 +4615,21 @@ void fn_801A7894(s32 arg0, s32 arg1) {
     fn_801A6EDC((void *) (arg0 - 0x34), arg1);
 }
 
+s32 fn_801A789C(void *arg0) {
+    extern void *lbl_8056FFBC;
+
+    if (!(M2C_FIELD(arg0, s32 *, 0xA8) & 1)) {
+        return 0;
+    }
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 0) {
+        return 0;
+    }
+    if (!(M2C_FIELD(arg0, s32 *, 0x60) & 0x40)) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, s16 *, 0x7A) != 0;
+}
+
 s32 fn_801A8D50(void *arg0) {
     extern void *lbl_8056FF88;
     void *p;
@@ -6222,6 +6237,28 @@ extern "C" s32 fn_801BFF68(void *arg0, s32 arg1) {
         return 0;
     }
     return 1;
+}
+
+void fn_801C01AC(void *arg0) {
+    M2C_UNK fn_80175CB0(s32, u8 *, s32);
+    M2C_UNK fn_801751E8(void *);
+    s32 fn_801866F0(void *, s32);
+    extern void *lbl_8056FF88;
+    extern void *lbl_8056FFBC;
+    void *p;
+
+    if (M2C_FIELD(arg0, s32 *, 0xB4) & 1) {
+        fn_80175CB0(M2C_FIELD(lbl_8056FFBC, s32 *, 0x60), (u8 *) arg0 + 0x2E0, 0);
+        M2C_FIELD(arg0, s32 *, 0xB4) = M2C_FIELD(arg0, s32 *, 0xB4) & 0xFFFFFFFE;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xB4) & 0x20) {
+        p = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
+        if (p != NULL && fn_801866F0(p, M2C_FIELD(arg0, s32 *, 0x454)) != 0) {
+            fn_801751E8((char *) arg0 + 0x2E0);
+            M2C_FIELD(arg0, s32 *, 0x350) = 0;
+            M2C_FIELD(arg0, s32 *, 0xB4) = M2C_FIELD(arg0, s32 *, 0xB4) & 0xFFFFFFDF;
+        }
+    }
 }
 
 void fn_801C02F0(void *arg0, s32 arg1) {
