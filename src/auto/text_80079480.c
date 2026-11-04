@@ -128,8 +128,42 @@ void fn_80079C14(void *arg0, s32 arg1) {
     M2C_FIELD(temp_r3, s32 *, 0xF0) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xF0) | 0x800);
 }
 
+s32 fn_80079C30(void *arg0, f32 *arg1, f32 *arg2) {
+    extern const f32 lbl_805718EC;
+    s32 temp_r0;
+    void *temp_r7;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0xC8);
+    if (temp_r0 == 0) {
+        return 0;
+    }
+    temp_r7 = (void *) (temp_r0 + 0xA0);
+    if (temp_r7 == NULL) {
+        return 0;
+    }
+    arg1[0] = lbl_805718EC;
+    arg1[1] = lbl_805718EC;
+    arg1[2] = M2C_FIELD(temp_r7, s16 *, 0xC);
+    arg1[3] = M2C_FIELD(temp_r7, s16 *, 0xE);
+    arg2[0] = lbl_805718EC - M2C_FIELD(temp_r7, f32 *, 0x18);
+    arg2[2] = arg1[2] + M2C_FIELD(temp_r7, f32 *, 0x20);
+    arg2[1] = arg1[1] - M2C_FIELD(temp_r7, f32 *, 0x1C);
+    arg2[3] = arg1[3] + M2C_FIELD(temp_r7, f32 *, 0x24);
+    return 1;
+}
+
 void fn_80079CEC(void) {
 
+}
+
+void fn_8007A490(void *arg0) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0xC8);
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x10);
+    if (p != NULL) {
+        SetScale8007(arg0, M2C_FIELD(p, f32 *, 0x52C), M2C_FIELD(p, f32 *, 0x530));
+    }
 }
 
 void fn_8007A544(void *arg0) {
