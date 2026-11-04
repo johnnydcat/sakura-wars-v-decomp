@@ -36,10 +36,6 @@ typedef struct Unk8001D20CEntry {
     f32 unk4;
 } Unk8001D20CEntry;
 
-static inline u32 SwapU32_800537EC(u32 x) {
-    return (((x >> 8) & 0xFF00) | (x >> 24)) | (((x << 8) & 0xFF0000) | (x << 24));
-}
-
 typedef struct Unk803B5D08 {
     u32 a;
     u32 b;
