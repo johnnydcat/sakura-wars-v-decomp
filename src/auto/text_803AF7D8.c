@@ -25,8 +25,8 @@ struct VStream : VStreamBase {
     virtual void v4();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void slot28(void *, s32);
+    virtual s32 slot24(void *);
+    virtual s32 slot28(void *, s32);
     virtual void slot2C(void *);
 };
 extern "C" {
