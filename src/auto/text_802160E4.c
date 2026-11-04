@@ -7599,6 +7599,22 @@ s32 fn_80272D28(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+#pragma push
+#pragma auto_inline off
+s32 fn_80272D98(void *arg0) {
+    extern void *lbl_80477594[];
+
+    if (arg0 == NULL) {
+        return -1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x54) == 0) {
+        return -1;
+    }
+    lbl_80477594[0] = arg0;
+    return 0;
+}
+#pragma pop
+
 M2C_UNK fn_80272DCC(M2C_UNK *arg0) {
     M2C_UNK fn_80244D08();
 
@@ -8388,6 +8404,21 @@ s32 fn_8027ED88(void *arg0, s32 arg1) {
         ret = last;
     }
     return ret;
+}
+
+s32 fn_8027F0E0(void *arg0, s32 arg1) {
+    extern s64 lbl_80489FE8;
+    extern s32 lbl_80489FF0;
+    s64 time = M2C_FIELD(arg0, s64 *, 0x158);
+    s32 result;
+
+    if (time < 0) {
+        return -1;
+    }
+    result = time * arg1 / 90000;
+    lbl_80489FE8 = time;
+    lbl_80489FF0 = result;
+    return result;
 }
 
 void fn_8027F1F8(void *arg0, s32 arg1, s32 arg2) {
