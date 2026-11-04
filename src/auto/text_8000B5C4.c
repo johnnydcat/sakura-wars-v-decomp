@@ -5571,7 +5571,7 @@ void *fn_8002393C(u8 *arg0, s32 arg1) {
         off = 0;
         zero = 0;
         do {
-            p = *(void **) (arg0 + off + 8);
+            p = *(void **) (arg0 + (u32) off + 8);
             while (p != NULL) {
                 next = M2C_FIELD(p, void **, 8);
                 fn_8037D388(lbl_8056FDA0, (s32) p, 0);
