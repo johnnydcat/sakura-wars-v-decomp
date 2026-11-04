@@ -3,6 +3,10 @@
 #include "stdarg.h"
 extern const f64 lbl_803D8518;
 
+typedef struct {
+    u8 b[4];
+} Byte4;
+
 #pragma cplusplus on
 struct VObj {
     virtual void slot0();
@@ -127,13 +131,13 @@ u16 fn_8032F500(u8 **arg0) {
     u16 c = *s;
 
     if (!(c & 0x80)) {
-        *arg0 += 1;
+        *(s32 *) arg0 += 1;
     } else if ((c & 0xE0) == 0xC0) {
         c = ((c & 0x1F) << 6) | (s[1] & 0x3F);
-        *arg0 += 2;
+        *(s32 *) arg0 += 2;
     } else {
         c = ((c & 0x1F) << 12) | ((s[1] & 0x3F) << 6) | (s[2] & 0x3F);
-        *arg0 += 3;
+        *(s32 *) arg0 += 3;
     }
     return c;
 }
@@ -147,7 +151,10 @@ u16 fn_8032F580(u16 **arg0) {
 }
 
 u8 fn_8032F5A0(u8 **arg0) {
-    return *(*arg0)++;
+    u8 c = **arg0;
+
+    *(s32 *) arg0 += 1;
+    return c;
 }
 
 u16 fn_8032F5C0(u8 **arg0) {
@@ -194,6 +201,12 @@ f32 fn_80330680(void *arg0) {
 f32 fn_80330690(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x28);
 }
+
+#pragma cplusplus on
+extern "C" f32 fn_80330770(void *arg0) {
+    return M2C_FIELD(arg0, f32 *, 0x24) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
+}
+#pragma cplusplus reset
 
 s32 fn_803308C0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x43);
@@ -361,6 +374,21 @@ s32 fn_803312E0(void *arg0, s32 arg1) {
     return M2C_FIELD((arg1 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4);
 }
 
+s32 fn_80331300(void *arg0, s32 arg1) {
+    s32 var_r5;
+    s32 var_r6;
+
+    var_r6 = 0;
+    var_r5 = 0;
+    while ((var_r5 = (var_r5 != 0) ? M2C_FIELD(var_r5 + M2C_FIELD(arg0, u16 *, 0xA), s32 *, 4) : M2C_FIELD(arg0, s32 *, 0)) != 0) {
+        if (arg1 == var_r6) {
+            return var_r5;
+        }
+        var_r6++;
+    }
+    return 0;
+}
+
 void *fn_80331350(void *arg0) {
     M2C_UNK fn_80331650();
     extern u8 lbl_80425368[];
@@ -462,6 +490,30 @@ void fn_803317E0(void *arg0, void *arg1) {
     M2C_FIELD(temp_r3, u8 *, 4) = (u8) M2C_FIELD(arg1, u8 *, 0);
     M2C_FIELD(temp_r3, u8 *, 5) = (u8) M2C_FIELD(arg1, u8 *, 1);
     M2C_FIELD(temp_r3, u8 *, 6) = (u8) M2C_FIELD(arg1, u8 *, 2);
+}
+
+s32 fn_80331800(void *arg0, u32 arg1) {
+    u16 fn_80331AC0(void *, void *, u32);
+    s32 var_r5;
+    void *var_r6;
+
+    var_r6 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10);
+    while (1) {
+        if (var_r6 == NULL) {
+            var_r5 = 0xFFFF;
+            break;
+        }
+        if ((M2C_FIELD(var_r6, u16 *, 0) <= arg1) && (arg1 <= M2C_FIELD(var_r6, u16 *, 2))) {
+            var_r5 = fn_80331AC0(arg0, var_r6, arg1);
+            break;
+        }
+        var_r6 = M2C_FIELD(var_r6, void **, 8);
+    }
+    if ((u16) var_r5 != 0xFFFF) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2) = var_r5;
+        return 1;
+    }
+    return 0;
 }
 
 void fn_803318A0(void *arg0, s8 arg1) {
