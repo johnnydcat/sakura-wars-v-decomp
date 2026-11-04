@@ -491,17 +491,6 @@ void fn_802AC980(void *arg0) {
     }
 }
 
-static inline void ReleaseSlot802AD1B0(void *arg0) {
-    s32 fn_802976A0(void);
-    M2C_UNK fn_80297B50(s32, s32);
-    s32 temp = M2C_FIELD(arg0, s32 *, 0xC);
-
-    if (temp != 0) {
-        fn_80297B50(fn_802976A0(), temp);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    }
-}
-
 void fn_802AD1B0(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -934,6 +923,42 @@ void fn_802ADD10(void *arg0, s32 arg1) {
             q = (void *) ((char *) q + 4);
         }
         p = (void *) ((char *) p + 0x10);
+    }
+}
+
+void fn_802ADDA0(void *arg0) {
+    extern f32 lbl_80575180;
+    M2C_UNK fn_802939F0();
+    f32 fn_80293C10();
+    M2C_UNK fn_80296630(void *, f32, f32);
+    void *p;
+    s32 off;
+    void *q;
+    s32 i;
+    s32 j;
+    f32 volume;
+    f32 scaled;
+    f32 a;
+    f32 b;
+
+    volume = lbl_80575180 * M2C_FIELD(arg0, f32 *, 0xE8);
+    fn_802939F0();
+    volume = volume * fn_80293C10();
+    p = arg0;
+    off = 0;
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
+        q = (char *) arg0 + off;
+        scaled = volume * M2C_FIELD(p, f32 *, 0x2C);
+        a = scaled * M2C_FIELD(arg0, f32 *, 0xF0);
+        b = scaled * M2C_FIELD(arg0, f32 *, 0xEC);
+        for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
+            if (M2C_FIELD(q, void **, 0xC) != 0) {
+                fn_80296630(M2C_FIELD(q, void **, 0xC), a, b);
+            }
+            q = (void *) ((char *) q + 0x10);
+        }
+        p = (void *) ((char *) p + 0x18);
+        off += 4;
     }
 }
 
@@ -1419,21 +1444,21 @@ void fn_802B0160(s32 arg0) {
 
 void fn_802B0170(void *arg0) {
     M2C_UNK fn_802B1930(void *, void **, void *);
-    ListNode *it;
     s32 lock;
     u8 *mgr;
     s32 prio;
     u8 *node;
+    ListNode *it;
     void *pos;
 
-    prio = ClampIndex(M2C_FIELD(arg0, u8 *, 0x98) + M2C_FIELD(arg0, s32 *, 0x50));
+    prio = GetPriority(arg0);
     mgr = M2C_FIELD(arg0, u8 **, 0x22C);
     lock = (s32) (mgr + 0x10);
     fn_803519D0(lock);
     node = (u8 *) arg0 + 0xF0;
     fn_802B1960((s32) (mgr + 4), (s32) node);
     for (it = ((ListNode *) (mgr + 8))->next; it != (ListNode *) (mgr + 8); it = it->next) {
-        if (prio < ClampIndex(M2C_FIELD(it, u8 *, -0x58) + M2C_FIELD(it, s32 *, -0xA0))) {
+        if (prio < GetPriority((u8 *) it - 0xF0)) {
             break;
         }
     }
