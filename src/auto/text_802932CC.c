@@ -143,3 +143,17 @@ s32 fn_80294240(s32 *arg0) {
     return *arg0;
 }
 
+void fn_802946E0(void *arg0) {
+    s32 fn_802D3430(s32);
+    void fn_802947B0(void);
+
+    if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
+        M2C_FIELD(arg0, f32 *, 0x3C) = fn_lerpCurrent3C(arg0);
+        M2C_FIELD(arg0, f32 *, 0x40) = 0.0f;
+        M2C_FIELD(arg0, s32 *, 0x44) = 3;
+        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        M2C_FIELD(arg0, s32 *, 0x50) = -1;
+        M2C_FIELD(arg0, s32 *, 0x4C) = fn_802D3430((s32)fn_802947B0);
+    }
+}
+
