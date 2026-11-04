@@ -3851,11 +3851,10 @@ void fn_80232418(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 void fn_80232460(void *arg0) {
     extern M2C_UNK fn_80232500();
-    s32 temp_r27;
-    s32 temp_r28;
-    void *temp_r29;
     s32 temp_r31;
-    s32 temp_r4;
+    void *temp_r29;
+    s32 temp_r28;
+    s32 temp_r27;
 
     temp_r29 = M2C_FIELD(arg0, void **, 4);
     temp_r28 = fn_8022E66C(temp_r29);
@@ -3863,9 +3862,9 @@ void fn_80232460(void *arg0) {
     temp_r31 = fn_8022E690(temp_r29);
     fn_8022E770(temp_r29);
     fn_8022E624(temp_r29, 0);
-    temp_r4 = temp_r31 - temp_r28;
-    M2C_FIELD(arg0, s32 *, 0x90) = temp_r4;
-    fn_8022E61C(temp_r29, temp_r4);
+    temp_r31 -= temp_r28;
+    M2C_FIELD(arg0, s32 *, 0x90) = temp_r31;
+    fn_8022E61C(temp_r29, temp_r31);
     fn_8022E62C(temp_r29, temp_r27);
     fn_8022E5E8(temp_r29, temp_r28);
     fn_8022E610(temp_r29, (s32) fn_80232500, (s32) arg0);
@@ -5478,6 +5477,25 @@ void fn_80241898(void) {
     extern u8 lbl_803CDBF8[336];
 
     fn_80244D04(lbl_803CDBF8);
+}
+
+void fn_80241900(void) {
+    M2C_UNK fn_80244C90();
+    M2C_UNK fn_80244CD8();
+    void fn_80244C64(void);
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_8045B590[];
+    extern u8 lbl_8045B598[];
+    s32 temp_r0;
+
+    fn_80244C90();
+    temp_r0 = lbl_8045B590[0] - 1;
+    lbl_8045B590[0] = temp_r0;
+    if (temp_r0 == 0) {
+        memset(lbl_8045B598, 0, 0x480);
+    }
+    fn_80244CD8();
+    fn_80244C64();
 }
 
 s32 fn_80241950(s32 arg0, s32 arg1) {
