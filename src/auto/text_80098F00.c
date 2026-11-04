@@ -22,6 +22,15 @@ typedef struct {
     s32 type;
 } Variant;
 
+extern s32 lbl_8056FC10;
+
+static inline s32 ScriptEntryName(void *entry) {
+    if (entry != NULL) {
+        return (s32) entry + 0xC;
+    }
+    return lbl_8056FC10;
+}
+
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -224,6 +233,8 @@ s32 fn_80099864(s32 *arg0) {
     return ((fn_80099D4C() - *arg0) + 0x43) & 0xFFFFFFF0;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_800998A0(s32 *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_8037EDD0(s32, void *, u32);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
@@ -237,16 +248,16 @@ s32 fn_800998A0(s32 *arg0, void *arg1, s32 arg2) {
     }
     fn_8037EEDC((s32) arg1, 0, size);
     len = size - 0x10;
-    off = 0x10000000;
     M2C_FIELD(arg1, u32 *, 0) = 0x534D4D4B;
     M2C_FIELD(arg1, u32 *, 4) = ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000));
-    M2C_FIELD(arg1, u32 *, 8) = off;
+    M2C_FIELD(arg1, u32 *, 8) = 0x10000000;
     M2C_FIELD(arg1, u16 *, 0xE) = 0;
     M2C_FIELD(arg1, u16 *, 0xC) = 0;
+    off = M2C_FIELD(arg1, u32 *, 8);
     fn_8037EDD0((s32) ((u8 *) arg1 + (((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000)))), (void *) *arg0, len);
     return size;
 }
-
+#pragma pop
 s32 fn_80099970(void *arg0, void *arg1) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     M2C_UNK fn_8037EDD0(s32, void *, u32);
@@ -583,6 +594,51 @@ u32 fn_8009A634(void *arg0) {
         }
     }
     return M2C_FIELD(arg0, u32 *, 0x38);
+}
+
+void *fn_8009A790(u8 *arg0, s32 arg1) {
+    void fn_8009AC10();
+    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK fn_80007508();
+    extern M2C_UNK lbl_803EB2E0[14];
+    extern s32 lbl_8056FE30;
+    u8 *inner;
+    u8 *ref;
+    void *obj;
+    s32 count;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, M2C_UNK **, 0x10) = lbl_803EB2E0;
+        if ((u32) lbl_8056FE30 == (u32) arg0) {
+            lbl_8056FE30 = 0;
+        }
+        fn_8009AC10(arg0);
+        ref = arg0 + 0x1EC;
+        if (ref != NULL) {
+            inner = ref + 4;
+            if (inner != NULL && inner + 4 != NULL) {
+                obj = M2C_FIELD(inner, void **, 4);
+                if (obj != NULL) {
+                    count = M2C_FIELD(obj, s32 *, 8) - 1;
+                    M2C_FIELD(obj, s32 *, 8) = count;
+                    if (count == 0) {
+                        fn_8037D0E8(obj, 0);
+                    }
+                }
+            }
+        }
+        if (arg0 + 0xA0 != NULL) {
+            fn_80215728(arg0 + 0xF0, (void *) fn_80007508, 0x14, 0xA);
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
 }
 
 #pragma dont_inline reset
