@@ -3390,10 +3390,10 @@ void fn_8024BC70(void) {
 void fn_8024C39C(void *arg0, void *arg1, void *arg2) {
     s32 fn_80251D08();
     s32 *temp_r4;
-    u32 temp_r28;
-    u32 list;
-    s32 var_r30;
     s32 var_r31;
+    s32 var_r30;
+    u32 list;
+    u32 temp_r28;
 
     list = (u32) arg0 + 0x4A4;
     temp_r4 = M2C_FIELD(arg1, s32 **, 0x38);
