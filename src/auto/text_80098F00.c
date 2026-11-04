@@ -461,6 +461,21 @@ s32 fn_8009AE4C(void) {
     return lbl_8056FE30;
 }
 
+s32 fn_8009BB84(void) {
+    u16 fn_800A9910();
+
+    switch (fn_800A9910()) {
+    case 0xE6CD:
+        return 0;
+    case 0xEFE8:
+        return 1;
+    case 0x59EF:
+        return 2;
+    default:
+        return 3;
+    }
+}
+
 void fn_8009BBE4(void *arg0) {
     void fn_8000D810();
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
