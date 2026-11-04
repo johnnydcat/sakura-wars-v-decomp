@@ -1144,6 +1144,16 @@ void fn_80192BB0(s32 arg0) {
     fn_8011D900(arg0 - 0x34);
 }
 
+void fn_80192CA0(void *arg0) {
+    M2C_UNK fn_80192CE0(void *);
+    M2C_UNK fn_801BE2D0(void *);
+    extern s32 lbl_8056FF48;
+
+    fn_80192CE0(arg0);
+    lbl_8056FF48 = 0;
+    fn_801BE2D0(arg0);
+}
+
 void fn_80192CDC(void) {
 
 }
