@@ -7870,6 +7870,7 @@ extern "C" void fn_803ABC90(s32 arg0) {
         }
     }
 }
+#pragma pop
 #pragma cplusplus reset
 
 #pragma push
