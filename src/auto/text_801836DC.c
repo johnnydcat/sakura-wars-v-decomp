@@ -1472,6 +1472,16 @@ void *fn_8019F090(void *arg0) {
     return arg0;
 }
 
+void fn_8019F630(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019F284(void *, s32);
+
+    if (arg1 == 0) {
+        fn_8019F284(arg0, M2C_FIELD(arg0, s32 *, 0x2F18));
+        return;
+    }
+    fn_8019F284(arg0, M2C_FIELD(arg0, s32 *, 0x2F1C));
+}
+
 void fn_8019F978(void *arg0) {
     extern s32 lbl_8056FFC0;
     lbl_8056FFC0 = 0;
