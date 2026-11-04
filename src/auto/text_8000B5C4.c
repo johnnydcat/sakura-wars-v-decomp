@@ -11904,8 +11904,8 @@ void *fn_80060C78(void *arg0, s32 arg1) {
 M2C_UNK fn_80060CE8(void *arg0) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_800617C8(void *, s32);
-    void *next;
     void *e;
+    void *next;
 
     e = M2C_FIELD(arg0, void **, 0xA0);
     while (e != NULL) {
