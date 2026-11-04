@@ -8302,13 +8302,14 @@ void *fn_8011FCE4(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
     switch (arg1) {
+    default:
+        return;
     case 0x2A:
         M2C_FIELD(arg0, s32 *, 0x48) &= ~0x10;
         return;
     case 0x2B:
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
-    default:
         return;
     }
 }
@@ -9307,6 +9308,20 @@ fn_8039E270((u8 *)obj+0x114,mat);
 M2C_FIELD(obj,s32 *,0xE8) |= 2;
 }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80128860(void *arg0) {
+    fn_803ABC68(arg0);
+    if (M2C_FIELD(arg0, s32 *, 0xA4) >= 0 && --M2C_FIELD(arg0, s32 *, 0xA4) < 0 &&
+        M2C_FIELD(arg0, ActorVt **, 0x4C) != NULL) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x19, 1, -1);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xA8) >= 0 && --M2C_FIELD(arg0, s32 *, 0xA8) < 0 &&
+        M2C_FIELD(arg0, void **, 0x4C) != NULL) {
+        Actor_Call19C8(M2C_FIELD(arg0, void **, 0x4C), 0x14);
+    }
+}
+#pragma cplusplus reset
 
 void fn_801288F8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA4) = 0x39;
