@@ -109,6 +109,18 @@ extern "C" void fn_80326C00(void *arg0) {
         child->s3();
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80326C20(void *arg0) {
+    VObj80326 *child;
+
+    child = M2C_FIELD(arg0, VObj80326 **, 0x10);
+    if (child != NULL) {
+        child->s5();
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
