@@ -3018,6 +3018,13 @@ void *fn_80381E54(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80381EBC(void *arg0) {
+    ((Stream *) ((u8 *) arg0 + 0x1C))->open(-1);
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 void fn_80381ED4(void *arg0) {
