@@ -7874,6 +7874,18 @@ void fn_80252F08(void *arg0) {
     fn_80253310(arg0, 0.8 * temp_f1);
 }
 
+void fn_80252F64(void *arg0) {
+    M2C_UNK fn_8024E658(s32, ...);
+    s32 fn_8027D4B8();
+    extern const char lbl_803D0380[1552];
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x5C);
+    if (temp_r0 != 0 && fn_8024E8F0(temp_r0) == 3 && fn_8027D4B8(M2C_FIELD(arg0, s32 *, 0x58)) != 0) {
+        fn_8024E658((s32) (lbl_803D0380 + 0x62));
+    }
+}
+
 void fn_80252FCC(void *arg0, s8 *arg1) {
     u32 strlen(s8 *);
     M2C_UNK fn_8024E658(s32, ...);
