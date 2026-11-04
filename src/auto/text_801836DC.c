@@ -1947,7 +1947,7 @@ s32 fn_801A0C08(void *arg0) {
 void fn_801A0DC8(s32 arg0, s32 arg1) {
     s32 fn_80012194(s32);
     M2C_UNK fn_80011F78(s32);
-    M2C_UNK fn_801A1230(s32, u32);
+    void fn_801A1230(s32, u32);
     s32 var_r31;
     s32 var_r30;
     s32 var_r29;
@@ -1972,7 +1972,7 @@ void fn_801A0DC8(s32 arg0, s32 arg1) {
 void fn_801A0E4C(s32 arg0, u32 arg1) {
     M2C_UNK fn_80011F78(s32);
     s32 fn_801A0C08();
-    M2C_UNK fn_801A1230(s32, u32);
+    void fn_801A1230(s32, u32);
     if ((arg1 <= 7U) && (fn_801A0C08() != 0)) {
         fn_80011F78(arg0 + (arg1 * 0x18) + 0x58);
         fn_801A1230(arg0, arg1);
@@ -1983,7 +1983,7 @@ void fn_801A0E4C(s32 arg0, u32 arg1) {
 #pragma dont_inline on
 void fn_801A0EB0(s32 arg0) {
     M2C_UNK fn_80011F78(s32);
-    M2C_UNK fn_801A1230(s32, u32);
+    void fn_801A1230(s32, u32);
     s32 var_r31;
     s32 var_r30;
 
