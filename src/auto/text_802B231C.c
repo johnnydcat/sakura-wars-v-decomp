@@ -5,10 +5,7 @@ static inline s64 clamp64(s64 value, s64 min, s64 max) {
     if (value > max) {
         return max;
     }
-    if (value < min) {
-        return min;
-    }
-    return value;
+    return (value < min) ? min : value;
 }
 
 s32 fn_802B2320(void *arg0, s32 arg1) {
