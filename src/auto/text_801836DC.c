@@ -10263,11 +10263,12 @@ extern "C" s32 fn_801C42F8(void *arg0, u8 *arg1) {
     void *list;
 
     pos = 0;
+    i = 0;
+    offset = 0;
     *arg1 = pos;
     pos += 0x10;
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x224);
-    offset = 0;
-    for (i = 0; i < count; i++) {
+    for (; i < count; i++) {
         list = (u8 *) lbl_8056FFBC + 0x64;
         if (i >= M2C_FIELD(list, u32 *, 0x1C0)) {
             obj = 0;
