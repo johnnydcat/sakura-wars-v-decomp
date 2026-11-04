@@ -162,6 +162,27 @@ void *fn_80097D50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
+#pragma cplusplus on
+void *fn_80097DE0(void *arg0, s32 arg1) {
+    extern u8 lbl_803EAF14[];
+    VObj *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, VObj **, 0x38);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803EAF14;
+        if (child != NULL) {
+            child->destroy();
+            M2C_FIELD(arg0, void **, 0x38) = NULL;
+        }
+        fn_800960FC(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 s32 fn_80097E70(M2C_UNK arg0, s32 arg1) {
     return arg1 == 2;
 }
