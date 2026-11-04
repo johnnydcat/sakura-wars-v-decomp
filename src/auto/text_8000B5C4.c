@@ -2921,6 +2921,15 @@ s32 fn_8001941C(s32 arg0) {
     return 0;
 }
 
+s32 fn_800194AC(void) {
+    extern void *lbl_8056FD70;
+    if (lbl_8056FD70 != NULL) {
+        M2C_FIELD(lbl_8056FD70, s32 *, 0x2F70) = 0;
+        return 1;
+    }
+    return 0;
+}
+
 s32 fn_800194D0(void) {
     extern void *lbl_8056FD70;
     if (lbl_8056FD70 != NULL) {
