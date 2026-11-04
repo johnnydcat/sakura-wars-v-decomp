@@ -4339,4 +4339,16 @@ s32 fn_80386198(void) {
 void fn_803861A0(void) {
 
 }
+typedef struct ListNode_8036C640 {
+    u8 pad0[0x14];
+    struct ListNode_8036C640 *prev;
+    struct ListNode_8036C640 *next;
+    u8 pad1C[0xC];
+    s32 state;
+} ListNode_8036C640;
 
+typedef struct ListOwner_8036C640 {
+    u8 pad0[0x18];
+    ListNode_8036C640 *head18;
+    ListNode_8036C640 *head1C;
+} ListOwner_8036C640;
