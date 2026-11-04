@@ -5587,6 +5587,7 @@ s32 fn_80280DD8(void) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_80280E78(void *arg0) {
     M2C_UNK fn_802702E0(void *, s32, s32, void *);
     s32 temp_r27;
@@ -6436,6 +6437,16 @@ s32 fn_802833C0(void *arg0, s32 *arg1) {
     return 1;
 }
 
+s32 fn_80283420(void *arg0, s32 *arg1) {
+    u32 fn_80282404(void *, s32);
+    u8 *entry;
+
+    *arg1 = -1;
+    entry = M2C_FIELD(arg0, u8 **, 4);
+    *arg1 = fn_80282404(entry + 0x84, fn_80282748(0x84, 0x85));
+    return 1;
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_8028553C(void *arg0, s32 arg1, s32 *arg2) {
@@ -6488,6 +6499,12 @@ s32 fn_8028567C(void *arg0, s32 *arg1) {
     *arg1 = 0;
     *arg1 = fn_802824F0(M2C_FIELD(arg0, s32 *, 4) + 0xC1, fn_80282748(0xC1, 0xC2), M2C_FIELD(arg0, s32 *, 4));
     return 1;
+}
+
+s32 fn_802868B4(void) {
+    extern u64 lbl_8048A030;
+
+    return lbl_8048A030 <= 1;
 }
 
 u64 fn_802868E4(void) {
