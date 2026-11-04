@@ -96,6 +96,37 @@ extern "C" void fn_8015FC38(void *arg0) {
 }
 #pragma cplusplus reset
 
+void fn_8015FE0C(void *arg0) {
+    void fn_8014B6A0(void *);
+    void fn_80164E5C(void *);
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000)) {
+        if (M2C_FIELD(arg0, s32 *, 0x4C) == 5) {
+        } else {
+            fn_8014B6A0(arg0);
+            if (M2C_FIELD(arg0, void **, 0x194) != NULL) {
+                fn_80164E5C(M2C_FIELD(arg0, void **, 0x194));
+            }
+        }
+    }
+}
+
+s32 fn_8015FE88(void *arg0) {
+    s32 fn_8014BBEC(void *, s32, s32);
+    s32 i;
+
+    if (fn_8014BBEC(arg0, 3, 0xDB) != 0) {
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x5C); i++) {
+            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x58)[i], s32 *, 0xA4) |= 1;
+            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x58)[i], s32 *, 0xA4) |= 0x40;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+#pragma cplusplus reset
+
 void fn_801610A8(void *arg0) {
     extern void *lbl_8056FFBC;
     s32 var_r3;
