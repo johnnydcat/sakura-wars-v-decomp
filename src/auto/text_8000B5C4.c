@@ -14597,6 +14597,8 @@ s32 fn_80062D1C(void) {
     return 0;
 }
 
+#pragma push
+#pragma dont_inline on
 void *fn_8006343C(void *arg0, u32 arg1) {
     s32 fn_8000D760(s32);
     s32 fn_8000D7B8(s32);
@@ -14619,6 +14621,7 @@ void *fn_8006343C(void *arg0, u32 arg1) {
     }
     return arg0;
 }
+#pragma pop
 
 #pragma cplusplus on
 extern "C" void fn_80063A78(VTask *arg0) {
