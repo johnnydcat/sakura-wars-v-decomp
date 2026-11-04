@@ -636,6 +636,10 @@ void fn_801ECC68(void) {
     fn_80372D98(1);
 }
 
+s32 fn_801ECF74(void *arg0, s32 arg1) {
+    return (arg1 % 100) == 50;
+}
+
 void fn_801ECFD0(void *arg0) {
     M2C_UNK fn_800BA7A4(s32);
     u8 *p;
