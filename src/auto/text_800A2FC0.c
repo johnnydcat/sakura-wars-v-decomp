@@ -1319,6 +1319,7 @@ void *fn_800AC1F0(void *arg0, s32 arg1) {
 }
 
 u32 fn_800AD3B4(void *arg0, s32 arg1, s32 arg2) {
+    u32 fn_800AD438(void *, u32, u32, s32);
     u32 temp_r31;
 
     temp_r31 = fn_800AD438(arg0, M2C_FIELD(arg0, u32 *, 0x84), M2C_FIELD(arg0, u32 *, 0x8C), arg1);
