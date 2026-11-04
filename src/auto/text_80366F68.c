@@ -3982,7 +3982,6 @@ void fn_80372EEC(const Color4f *arg0) {
 }
 
 s32 fn_80372EF0(void) {
-    extern u8 lbl_8050D7E0[208];
     return M2C_FIELD(lbl_8050D7E0, s32 *, 0xA4);
 }
 
