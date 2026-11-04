@@ -1210,6 +1210,48 @@ s32 fn_8033C110(s32 arg0) {
     return ret;
 }
 
+s32 fn_8033C5E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    extern s32 hid_8056F814;
+    void *iosAllocAligned(s32, u32, u32);
+    s32 __ios_Ipc2(void *, s32);
+    void *req;
+    void **rp;
+    void *r;
+    s32 ret;
+
+    rp = &req;
+    ret = 0;
+    if (rp == NULL) {
+        ret = -4;
+    } else {
+        r = iosAllocAligned(hid_8056F814, 0x40, 0x20);
+        *rp = r;
+        if (r == NULL) {
+            ret = -0x16;
+        } else {
+            M2C_FIELD(r, s32 *, 0x20) = arg3;
+            M2C_FIELD(*rp, s32 *, 0x24) = arg4;
+            M2C_FIELD(*rp, s32 *, 0x28) = 0;
+            M2C_FIELD(r, s32 *, 0) = 5;
+            M2C_FIELD(r, s32 *, 8) = arg0;
+        }
+    }
+    if (ret == 0) {
+        r = req;
+        ret = 0;
+        if (r == NULL) {
+            ret = -4;
+        } else {
+            M2C_FIELD(r, s32 *, 0xC) = arg1;
+            M2C_FIELD(r, s32 *, 0x10) = arg2;
+        }
+        if (ret == 0) {
+            ret = __ios_Ipc2(req, arg3);
+        }
+    }
+    return ret;
+}
+
 s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 hid_8056F814;
     void *iosAllocAligned(s32, u32, u32);
