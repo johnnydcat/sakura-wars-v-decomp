@@ -1876,7 +1876,7 @@ void *fn_800AEC00(void *arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
-void fn_800AECB8(void *arg0, s32 arg1) {
+void fn_800AECB8(void *arg0, u32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *var_r5;
     void *var_r6;
@@ -1884,7 +1884,7 @@ void fn_800AECB8(void *arg0, s32 arg1) {
     var_r5 = M2C_FIELD(arg0, void **, 0x50);
     var_r6 = NULL;
     while (var_r5 != NULL) {
-        if (M2C_FIELD(var_r5, s32 *, 0) == arg1) {
+        if (M2C_FIELD(var_r5, u32 *, 0) == arg1) {
             if (var_r6 == NULL) {
                 M2C_FIELD(arg0, void **, 0x50) = M2C_FIELD(var_r5, void **, 8);
                 fn_8000D810(var_r5);
