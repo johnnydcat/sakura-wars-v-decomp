@@ -215,6 +215,32 @@ s32 fn_80367514(void *arg0) {
     return count;
 }
 
+s32 fn_80367598(s32 arg0) {
+    void *fn_8000D760(M2C_UNK);
+    void *fn_80367C8C(void *, s32);
+    void *fn_8036E988(void *);
+    extern void *lbl_805709B8;
+    extern struct Obj *lbl_805709BC;
+    void *obj;
+
+    obj = fn_8000D760(0x228);
+    if (obj != NULL) {
+        obj = fn_80367C8C(obj, arg0);
+    }
+    lbl_805709B8 = obj;
+    if (lbl_805709BC == NULL) {
+        obj = fn_8000D760(0x88);
+        if (obj != NULL) {
+            obj = fn_8036E988(obj);
+        }
+        lbl_805709BC = obj;
+    }
+    if (lbl_805709B8 == NULL) {
+        return 0;
+    }
+    return !(M2C_FIELD(lbl_805709B8, s32 *, 4) & 0x40000000);
+}
+
 #pragma cplusplus on
 extern "C" void fn_80367624(void) {
     extern void *lbl_805709B8;
