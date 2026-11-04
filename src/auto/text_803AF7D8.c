@@ -44,6 +44,14 @@ typedef struct {
     u32 unk4_17 : 1;
     u32 unk4_18 : 14;
 } FlagObj;
+
+static inline void FlagObjUpdate(FlagObj *obj) {
+    u32 flags = M2C_FIELD(obj, u32 *, 4);
+
+    if ((flags & 0x80000000) && !(flags & 0x10000000) && (M2C_FIELD(M2C_FIELD(obj, void **, 0x2C), u32 *, 4) & 0x08000000)) {
+        obj->unk4_0 = 0;
+    }
+}
 void fn_803B1DF0(VStream *, void *);
 void fn_803B1E60(VStream *, void *);
 }
