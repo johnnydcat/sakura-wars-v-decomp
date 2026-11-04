@@ -1713,9 +1713,11 @@ void EXIIntrruptHandler(s32 arg0, void *arg1) {
     u8 context[0x2C8];
     s32 chan;
     void (*callback)(s32, void *);
+    u32 ofs;
 
     chan = (arg0 - 9) / 3;
-    ((volatile u32 *) 0xCD006800)[chan * 5] = (((volatile u32 *) 0xCD006800)[chan * 5] & 0x7F5) | 2;
+    ofs = chan * 0x14;
+    *(volatile u32 *) (0xCD000000 + ofs + 0x6800) = (*(volatile u32 *) (0xCD000000 + ofs + 0x6800) & 0x7F5) | 2;
     callback = *(void (**)(s32, void *)) (Ecb_804E6320 + (chan << 6));
     if (callback != NULL) {
         OSClearContext(context);
@@ -2679,7 +2681,7 @@ M2C_UNK fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_
 
 void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
     extern void *__GXData;
-    void *gx = __GXData;
+    void *gx;
     u32 reg;
     s32 fmt;
 
@@ -2705,6 +2707,7 @@ void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
     reg = 0;
     reg = __rlwimi(reg, fmt, 0, 30, 31);
     reg = __rlwimi(reg, arg0, 2, 28, 29);
+    gx = __GXData;
     reg = __rlwimi(reg, 0xF5, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
@@ -2956,11 +2959,11 @@ void fn_80317130(void) {
     extern const f32 lbl_8057549C;
     extern const f32 lbl_805754A0;
     void *gx = __GXData;
-    f32 sy, hh, sx, sz, ox, oy, oz, zmin, zmax;
+    f32 hh, sx, sy, sz, ox, oy, oz, zmin, zmax;
 
     sx = M2C_FIELD(gx, f32 *, 0x54C) * lbl_8057549C;
-    hh = M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
     sy = -M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
+    hh = M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
     ox = lbl_805754A0 + (M2C_FIELD(gx, f32 *, 0x544) + sx);
     oy = lbl_805754A0 + (M2C_FIELD(gx, f32 *, 0x548) + hh);
     zmin = M2C_FIELD(gx, f32 *, 0x554) * M2C_FIELD(gx, f32 *, 0x560);
@@ -3623,7 +3626,6 @@ void fn_8031BAB0(void) {
     M2C_UNK fn_803160B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316110(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316340(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316380(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316400(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_803164D0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
