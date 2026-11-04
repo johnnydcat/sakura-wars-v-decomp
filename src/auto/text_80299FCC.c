@@ -28,6 +28,11 @@ struct FxHandler {
     virtual void handle(void *owner, s32 arg1, s32 arg2);
 };
 
+struct LiveObj {
+    virtual void slot0();
+    virtual void release(s32 id);
+};
+
 extern "C" void fn_8029CEC0(s32, void *);
 #pragma cplusplus off
 
@@ -823,6 +828,49 @@ void fn_8029C390(s32 arg0, s32 arg1) {
     fn_80299BF0(arg1, arg0);
 }
 
+s32 fn_8029C3E0(void *arg0, s32 arg1) {
+    u8 *node;
+    u8 *end;
+    u8 *best;
+    s32 bestPriority;
+    s32 priority;
+    s32 value;
+    s32 limit;
+
+    limit = M2C_FIELD(arg0, s32 *, 0xC);
+    if (limit == 0) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0) >= limit) {
+        node = M2C_FIELD(arg0, u8 **, 4);
+        end = (u8 *) arg0 + 4;
+        bestPriority = 0x80;
+        best = NULL;
+        for (; node != end; node = *(u8 **) node) {
+            u8 *obj = node - 0x108;
+            value = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
+            if (value > 0x7F) {
+                priority = 0x7F;
+            } else {
+                priority = value < 0 ? 0 : value;
+            }
+            if (bestPriority > priority) {
+                best = obj;
+                bestPriority = priority;
+            }
+        }
+        if (best == NULL) {
+            return 0;
+        }
+        value = M2C_FIELD(best, u8 *, 0x98) + M2C_FIELD(best, s32 *, 0x50);
+        priority = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
+        if (arg1 < priority) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 void fn_8029C4B0(void *arg0) {
     s32 *p = (s32 *) arg0;
 
@@ -861,6 +909,20 @@ void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     sp8 = list + 0xC;
     fn_802B1930(list + 8, &sp8, node);
     return data;
+}
+
+s32 fn_8029C920(void *arg0) {
+    s32 fn_80342610(s32, s32);
+    M2C_UNK fn_803426F0(s32, s32);
+
+    if (fn_80342610(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4)) == 0) {
+        return -1;
+    }
+    if (!appendListNode(arg0)) {
+        fn_803426F0(M2C_FIELD(arg0, s32 *, 0), 0);
+        return -1;
+    }
+    return M2C_FIELD(arg0, s32 *, 4) - 1;
 }
 
 void fn_8029CD70(void **arg0, u32 arg1, s32 arg2) {
