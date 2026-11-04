@@ -4077,24 +4077,26 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
     arg0[3] = q[3];
 }
 
-void fn_8039F828(f32 *m, f32 *q) {
+void fn_8039F828(f32 *m, const f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
     extern f32 lbl_80575BD0;
-    f32 x;
-    f32 y;
+    f32 zz;
+    f32 yy;
+    f32 xx;
     f32 z;
-    f32 w;
+    f32 y;
+    f32 x;
     f32 x2;
     f32 y2;
     f32 z2;
     f32 w2;
+    f32 c1;
+    f32 c2;
+    f32 c3;
     f32 two;
     f32 one;
     f32 zero;
-    f32 xx;
-    f32 yy;
-    f32 zz;
     f32 a;
     f32 b;
 
@@ -4104,22 +4106,24 @@ void fn_8039F828(f32 *m, f32 *q) {
     z = q[2];
     x2 = two * x;
     y2 = two * y;
-    w = q[3];
     z2 = two * z;
+    w2 = two * q[3];
     zero = lbl_80575BCC;
-    w2 = two * w;
     yy = y2 * y;
     one = lbl_80575BC8;
     xx = x2 * x;
     zz = z2 * z;
     m[3] = zero;
+    c1 = one - yy;
+    c2 = one - xx;
     m[7] = zero;
+    c3 = one - zz;
     m[11] = zero;
-    m[0] = one - yy - zz;
-    m[5] = one - zz - xx;
-    m[10] = one - xx - yy;
+    m[0] = c1 - zz;
     a = x2 * y;
+    m[5] = c3 - xx;
     b = w2 * z;
+    m[10] = c2 - yy;
     m[4] = a + b;
     m[1] = a - b;
     a = y2 * z;
@@ -4465,10 +4469,13 @@ s32 fn_803A0DFC(const f32 *arg0) {
     extern const f32 lbl_80575C04;
     u8 r = (s32)(lbl_80575C04 * arg0[0]);
     u8 g = (s32)(lbl_80575C04 * arg0[1]);
-    u8 a = (s32)(lbl_80575C04 * arg0[3]);
-    u8 b = (s32)(lbl_80575C04 * arg0[2]);
+    u8 b;
+    u8 a;
+    u32 color = r | (g << 8);
 
-    return r | (g << 8) | ((a << 24) | (b << 16));
+    a = (s32)(lbl_80575C04 * arg0[3]);
+    b = (s32)(lbl_80575C04 * arg0[2]);
+    return color | ((a << 24) | (b << 16));
 }
 
 u32 fn_803A0E70(u32 arg0, u32 arg1) {
@@ -5649,6 +5656,22 @@ s32 fn_803A3628(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0xC) = *(f32 *) &u3;
     return 1;
 }
+
+#pragma push
+#pragma auto_inline off
+s32 fn_803A36C0(f32 *arg0, void *arg1) {
+    u16 sp8;
+    u32 temp_r11;
+
+    if ((arg0 == NULL) || (arg1 == NULL)) {
+        return 0;
+    }
+    sp8 = *(u16 *)arg1;
+    temp_r11 = __lhbrx(&sp8, 0);
+    *arg0 = (f32) (((s32) (temp_r11 & 0x200) >> 3) + ((s32) (temp_r11 & 0x400) >> 5) + (((s32) (temp_r11 & 0x100) >> 1) + ((s32) (temp_r11 & 0x800) >> 7)) + (((temp_r11 >> 9U) & 8) + ((temp_r11 >> 0xBU) & 4) + (((temp_r11 >> 0xFU) & 1) + ((temp_r11 >> 0xDU) & 2))));
+    return 1;
+}
+#pragma pop
 
 s32 fn_803A3C7C(u64 *arg0, void *arg1) {
     int fn_803A3764();
