@@ -301,7 +301,7 @@ s32 fn_80188810(void) {
 s32 fn_801888A0(void) {
     extern void *lbl_8056FF40;
 
-    return (M2C_FIELD(lbl_8056FF40, s32 *, 0x84) & 0x41000) != 0;
+    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & 0x41000) != 0;
 }
 
 #pragma dont_inline on
@@ -2873,6 +2873,16 @@ void fn_801BCD00(void) {
 void fn_801BCFC8(void) {
     extern void *lbl_8056FFBC;
     M2C_FIELD(lbl_8056FFBC, s32 *, 0x44) = 0;
+}
+
+void fn_801BD0B4(void *arg0) {
+    void fn_801CBFB4(void *);
+    extern void *lbl_8056FFBC;
+
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) == arg0) {
+        M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0) = 0;
+    }
+    fn_801CBFB4(arg0);
 }
 
 #pragma cplusplus on
