@@ -85,7 +85,7 @@ static inline f32 fn_80023428_sin(u8 arg0) {
     return lbl_80570FDC * fn_80381588(lbl_803B7918[arg0]);
 }
 #pragma function_align 4
-extern f32 lbl_80571374;
+extern const f32 lbl_80571374;
 extern s32 lbl_8056EC78;
 extern s32 lbl_8056FD40;
 extern s32 lbl_8056FD44;
