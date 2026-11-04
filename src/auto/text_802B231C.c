@@ -10,11 +10,9 @@ static inline s64 clamp64(s64 value, s64 min, s64 max) {
 
 s32 fn_802B2320(void *arg0, s32 arg1) {
     if (arg1 != 0) {
-        u32 size = M2C_FIELD(arg0, u32 *, 0);
         u32 pos = M2C_FIELD(arg0, u32 *, 4) + arg1;
-        s64 p = pos;
-        s64 s = size;
-        M2C_FIELD(arg0, u32 *, 4) = (p > s) ? s : ((p < 0) ? 0 : p);
+        s64 value = pos;
+        M2C_FIELD(arg0, u32 *, 4) = clamp64(value, 0, M2C_FIELD(arg0, u32 *, 0));
     }
     return M2C_FIELD(arg0, s32 *, 4);
 }
