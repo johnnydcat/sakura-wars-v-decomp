@@ -206,6 +206,17 @@ void *fn_802A8DF0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_802A9810(void *arg0, s32 arg1) {
+    M2C_UNK fn_802AB080(void *);
+    fn_803519D0(fn_802A7B20() + 0x354);
+    M2C_FIELD(arg0, u8 *, 0x107) = arg1;
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, u8 *, 0x109) = 1;
+    }
+    fn_802AB080(arg0);
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
 s32 fn_802AB380(s32 arg0, s32 arg1) {
     if (arg1 > 7) {
         return 0;
