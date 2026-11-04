@@ -27,15 +27,6 @@ extern "C" M2C_UNK fn_80164E5C(s32);
 
 extern const char lbl_803C01DC[];
 
-static inline BOOL fn_isActive(void *obj) {
-    if (M2C_FIELD(obj, u32 *, 4) & 0x40000000) {
-        return 0;
-    }
-    if (M2C_FIELD(obj, s32 *, 0x4C) == 8) {
-        return 0;
-    }
-    return 1;
-}
 
 void fn_80153758(s32 arg0) {
     M2C_UNK fn_8014F2FC(s32);
@@ -68,17 +59,18 @@ void fn_80153D84(void *arg0) {
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) != 8) {
-        if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
-            goto do_call;
-        }
+    if (M2C_FIELD(arg0, s32 *, 0x4C) == 8) {
         return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
+        return;
+    }
+    goto do_call;
 do_call:
-        fn_8014B6A0();
-        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x1A0); off += 4, i++) {
-            if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0) != 0) {
-                fn_80164E5C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0));
-            }
+    fn_8014B6A0();
+    for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x1A0); off += 4, i++) {
+        if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0) != 0) {
+            fn_80164E5C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0));
         }
     }
 }
