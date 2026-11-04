@@ -1,6 +1,23 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void InitLists8048(u8 *self) {
+    void *list0 = self + 4;
+    void *list1 = self + 0x10;
+    void *list2 = self + 0x1C;
+
+    M2C_FIELD(self, s32 *, 0) = 0;
+    M2C_FIELD(self, void **, 4) = list0;
+    M2C_FIELD(self, void **, 8) = list0;
+    M2C_FIELD(self, s32 *, 0xC) = 0;
+    M2C_FIELD(self, void **, 0x10) = list1;
+    M2C_FIELD(self, void **, 0x14) = list1;
+    M2C_FIELD(self, s32 *, 0x18) = 0;
+    M2C_FIELD(self, void **, 0x1C) = list2;
+    M2C_FIELD(self, void **, 0x20) = list2;
+    M2C_FIELD(self, s8 *, 0x24) = 0;
+}
+
 void *fn_80294970(void *arg0, s32 arg1) {
     void fn_8000D810(void);
 
@@ -139,23 +156,23 @@ void *fn_802976A0(void) {
     extern u8 lbl_8048BEB0[];
     extern u8 lbl_8048BEBC[];
     extern s8 lbl_80570170;
-    u8 *self;
-    void *list0;
-    void *list1;
     void *list2;
+    void *list1;
+    void *list0;
+    u8 *self;
 
     if (lbl_80570170 == 0) {
         self = lbl_8048BEBC;
-        M2C_FIELD(self, s32 *, 0) = 0;
         list0 = self + 4;
+        list1 = self + 0x10;
+        list2 = self + 0x1C;
+        M2C_FIELD(self, s32 *, 0) = 0;
         M2C_FIELD(self, void **, 4) = list0;
         M2C_FIELD(self, void **, 8) = list0;
         M2C_FIELD(self, s32 *, 0xC) = 0;
-        list1 = self + 0x10;
         M2C_FIELD(self, void **, 0x10) = list1;
         M2C_FIELD(self, void **, 0x14) = list1;
         M2C_FIELD(self, s32 *, 0x18) = 0;
-        list2 = self + 0x1C;
         M2C_FIELD(self, void **, 0x1C) = list2;
         M2C_FIELD(self, void **, 0x20) = list2;
         M2C_FIELD(self, s8 *, 0x24) = 0;
