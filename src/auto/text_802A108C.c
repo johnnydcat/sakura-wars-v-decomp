@@ -323,7 +323,7 @@ s32 arg1;
 }
 
 void fn_802A2630(void *arg0) {
-    M2C_UNK fn_802A2CE0(s32);
+    M2C_UNK fn_802A2CE0();
     fn_802A2CE0(M2C_FIELD(arg0, s32 *, 4));
 }
 
