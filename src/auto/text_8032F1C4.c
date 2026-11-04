@@ -183,9 +183,11 @@ u16 fn_8032F580(u16 **arg0) {
 }
 
 u8 fn_8032F5A0(u8 **arg0) {
-    u8 c = **arg0;
+    u8 **p = arg0;
+    u8 *s = *p;
+    u8 c = *s;
 
-    (*arg0)++;
+    *p = *p + 1;
     return c;
 }
 
@@ -585,7 +587,7 @@ void fn_803317E0(void *arg0, void *arg1) {
 }
 
 s32 fn_80331800(void *arg0, u32 arg1) {
-    u16 fn_80331AC0(void *, void *, u32);
+    s32 fn_80331AC0(void *, void *, u32);
     s32 var_r5;
     void *var_r6;
 
