@@ -197,6 +197,22 @@ void fn_80338860(void *arg0, s32 arg1) {
     M2C_FIELD(p, s32 *, 0xC) = arg1;
     M2C_FIELD(p, u32 *, 4) |= 0x40000000;
 }
+
+#pragma push
+#pragma auto_inline off
+void fn_803388A0(void *arg0, s32 arg1) {
+    extern s8 lbl_804E7438[96];
+    extern s32 lbl_804E749C[8];
+    void fn_80337BD0();
+    u8 *p;
+
+    p = (u8 *) lbl_804E749C[0] + lbl_804E7438[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
+    M2C_FIELD(p, s32 *, 0x10) = arg1 < 0 ? 0 : (arg1 > 0x7F ? 0x7F : arg1);
+    fn_80337BD0(p);
+    M2C_FIELD(p, s32 *, 4) |= 0x40000000;
+}
+#pragma pop
+
 #pragma pop
 
 #pragma pop
@@ -1189,6 +1205,17 @@ void OSSetMEM2ArenaLo(s32 arg0) {
 void OSSetArenaLo(s32 arg0) {
     extern s32 __OSArenaLo_8056F920;
     __OSArenaLo_8056F920 = arg0;
+}
+
+void *OSAllocFromMEM1ArenaLo(u32 size, u32 align) {
+    extern s32 __OSArenaLo_8056F920;
+    s32 ptr;
+    s32 arenaLo = __OSArenaLo_8056F920;
+
+    ptr = (arenaLo + align - 1) & ~(align - 1);
+    arenaLo = (ptr + size + align - 1) & ~(align - 1);
+    __OSArenaLo_8056F920 = arenaLo;
+    return (void *) ptr;
 }
 
 void DCInvalidateRange(void *arg0, u32 arg1) {
