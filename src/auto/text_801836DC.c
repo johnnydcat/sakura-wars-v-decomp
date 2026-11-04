@@ -2388,6 +2388,18 @@ void fn_8019AD44(void) {
     lbl_8056FF68 = 0;
 }
 
+u8 fn_8019AD50(u32 arg0) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    extern const char lbl_803C2540[120];
+    extern s32 lbl_8056FF68;
+
+    if (arg0 > 0xFFU) {
+        fn_8000ED4C((char *) lbl_803C2540 + 0x4B);
+        return 0;
+    }
+    return ((u8 *) (lbl_8056FF68 + 0x300))[arg0];
+}
+
 void fn_8019AD9C(u32 arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     extern s32 lbl_8056FF68;
