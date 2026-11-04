@@ -2475,7 +2475,7 @@ void *fn_800C3004(void *arg0, s32 arg1) {
 }
 
 void *fn_800C3094(void *arg0, s32 arg1) {
-    M2C_UNK fn_800C31C8(void *);
+    void fn_800C31C8(void *);
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803ECA80[];
     extern u8 lbl_803DF4E0[];
