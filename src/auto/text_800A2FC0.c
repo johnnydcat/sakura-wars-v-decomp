@@ -6026,11 +6026,11 @@ s32 fn_800C275C(void *arg0, s32 arg1) {
 
     inner = M2C_FIELD(arg0, void **, 0x14);
     if (M2C_FIELD(inner, s32 *, 0x40) != 0) {
-        idx = M2C_FIELD(inner, s32 **, 0x3C)[arg1];
+        idx = M2C_FIELD(inner, s32 **, 0x3C)[arg1] * 2;
         arr = M2C_FIELD(arg0, s32 **, 0x1C);
         ret = 0;
-        if (arr[idx * 2] != 0) {
-            idx = idx * 2 + 1;
+        if (arr[idx] != 0) {
+            idx = idx + 1;
             if (arr[idx] != 0) {
                 ret = 1;
             }
@@ -6241,6 +6241,28 @@ void *fn_800C3420(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C4360(void *, s32);
+extern "C" M2C_UNK fn_800C3548(void *arg0) {
+    DelObj10 *end;
+    DelObj10 *node;
+    DelObj10 *next;
+
+    end = (DelObj10 *) ((u8 *) arg0 + 0x54);
+    node = M2C_FIELD(arg0, DelObj10 **, 0x50);
+    while (node != end) {
+        next = M2C_FIELD(node, DelObj10 **, 0x28);
+        if (node != NULL) {
+            delete node;
+        }
+        node = next;
+    }
+    M2C_FIELD(arg0, void **, 0x50) = end;
+    M2C_FIELD(arg0, void **, 0x78) = (u8 *) arg0 + 0x28;
+    fn_800C4360(arg0, 1);
+}
+#pragma cplusplus reset
 
 void fn_800C4170(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800C4224(s32, void *, s32, s32, s32);
