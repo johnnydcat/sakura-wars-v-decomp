@@ -144,6 +144,8 @@ struct ClipObj {
 };
 
 extern "C" void fn_801C16CC(ActorVt *arg0, s32 arg1);
+extern "C" M2C_UNK fn_80175CA0(s32, void *, s32, s32);
+extern "C" M2C_UNK fn_80143794(void *, u8 *, s32, s32, s32);
 
 static inline s32 ActorHasFlag100(const void *arg0) {
     return M2C_FIELD(arg0, const s32 *, 0xAC) & 0x100;
@@ -3152,6 +3154,32 @@ void fn_80197A08(void *arg0) {
     fn_801B39C0(M2C_FIELD(arg0, s32 *, 0x4C), 0xC);
     fn_801BE2D0(arg0);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80197A58(void *arg0) {
+    extern f32 lbl_805734A0;
+    void *temp_r3;
+    void *temp_r4;
+    f32 temp_f31;
+
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(3);
+    fn_801B43D8(M2C_FIELD(arg0, void **, 0x4C), 0xC8);
+    fn_801B43D8(M2C_FIELD(arg0, void **, 0x4C), 0xD2);
+    if (Actor_fn_801C113C_Is1(M2C_FIELD(arg0, void **, 0x4C)) && isUnset(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94))) {
+        temp_r3 = fn_801B4334(M2C_FIELD(arg0, void **, 0x4C), 0xA);
+        temp_f31 = lbl_805734A0;
+        while (temp_r3 != 0) {
+            M2C_FIELD(temp_r3, f32 *, 0x100) = temp_f31 + M2C_FIELD(temp_r3, f32 *, 0xF8);
+            temp_r3 = fn_801B437C(M2C_FIELD(arg0, void **, 0x4C));
+        }
+    }
+    temp_r4 = M2C_FIELD(arg0, void **, 0x4C);
+    M2C_FIELD(temp_r4, s32 *, 0xEC) = 0;
+    M2C_FIELD(temp_r4, s32 *, 0xF4) = 0;
+    M2C_FIELD(temp_r4, s32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(temp_r4, s32 *, 0xB0) |= 0x40;
+}
+#pragma cplusplus reset
 
 void fn_80198838(s32 arg0) {
     M2C_UNK fn_800F252C(s32);
