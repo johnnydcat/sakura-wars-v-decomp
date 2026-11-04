@@ -3,6 +3,19 @@
 
 void fn_80292FDC(void);
 
+typedef struct DBCommTable {
+    /* 0x00 */ void *unk0;
+    /* 0x04 */ void (*unk4)(void);
+    /* 0x08 */ void *unk8;
+    /* 0x0C */ s32 (*unkC)(void);
+    /* 0x10 */ s32 (*unk10)(void *, s32);
+    /* 0x14 */ s32 (*unk14)(void *, s32);
+    /* 0x18 */ void *unk18[4];
+} DBCommTable;
+
+extern DBCommTable gDBCommTable;
+extern u8 TRK_Use_BBA;
+
 static inline s32 TRKEnableTrace(void) {
     extern u8 gTRKCPUState[1072];
     extern u8 lbl_8044DF58[24];
