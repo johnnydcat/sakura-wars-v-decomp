@@ -1021,17 +1021,22 @@ void fn_80342930(void *arg0) {
     s32 invRight = 0x7F - right;
 
     if (lbl_8057069C == 3) {
-        M2C_FIELD(arg0, s32 *, 0x24) = tables->volume16[left];
-        M2C_FIELD(arg0, s32 *, 0x28) = tables->volume16[invLeft];
-        M2C_FIELD(arg0, s32 *, 0x2C) = tables->volume16[invRight];
-        M2C_FIELD(arg0, s32 *, 0x30) = tables->volume16[right];
-        M2C_FIELD(arg0, s32 *, 0x34) = tables->surround[invLeft];
-        M2C_FIELD(arg0, s32 *, 0x38) = tables->surround[left];
+        s16 *vol = tables->volume16;
+        s16 *sur = tables->surround;
+
+        M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
+        M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
+        M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
+        M2C_FIELD(arg0, s32 *, 0x30) = vol[right];
+        M2C_FIELD(arg0, s32 *, 0x34) = sur[invLeft];
+        M2C_FIELD(arg0, s32 *, 0x38) = sur[left];
     } else {
-        M2C_FIELD(arg0, s32 *, 0x24) = tables->volume[left];
-        M2C_FIELD(arg0, s32 *, 0x28) = tables->volume[invLeft];
-        M2C_FIELD(arg0, s32 *, 0x2C) = tables->volume[invRight];
-        M2C_FIELD(arg0, s32 *, 0x30) = tables->volume[right];
+        s32 *vol = tables->volume;
+
+        M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
+        M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
+        M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
+        M2C_FIELD(arg0, s32 *, 0x30) = vol[right];
         M2C_FIELD(arg0, s32 *, 0x34) = 0;
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
@@ -1421,10 +1426,10 @@ void InquiryCallback(s32 result, void *block) {
     switch (M2C_FIELD(block, s32 *, 0xC)) {
     case 0:
         *(u16 *) 0x800030E6 = M2C_FIELD(lbl_804EDF60, u16 *, 2) | 0x8000;
-        break;
+        return;
     default:
         *(u16 *) 0x800030E6 = 1;
-        break;
+        return;
     }
 }
 
@@ -1818,6 +1823,40 @@ void fn_80351B80(OSMutexThread *thread) {
         mutex->thread = NULL;
         fn_803545C0((M2C_UNK *) mutex);
     }
+}
+
+s32 fn_80351BF0(OSMutex *mutex) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 fn_80353450(void);
+    M2C_UNK enabled;
+    s32 ret;
+    OSMutexThread *current;
+    OSMutex *tail;
+
+    enabled = OSDisableInterrupts();
+    current = (OSMutexThread *) fn_80353450();
+    if (mutex->thread == NULL) {
+        mutex->thread = current;
+        mutex->count++;
+        tail = current->mutexTail;
+        if (tail == NULL) {
+            current->mutexHead = mutex;
+        } else {
+            tail->next = mutex;
+        }
+        mutex->prev = tail;
+        mutex->next = NULL;
+        current->mutexTail = mutex;
+        ret = 1;
+    } else if (mutex->thread == current) {
+        mutex->count++;
+        ret = 1;
+    } else {
+        ret = 0;
+    }
+    OSRestoreInterrupts(enabled);
+    return ret;
 }
 
 void fn_80351D20(s32 *arg0, s32 *arg1) {
