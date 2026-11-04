@@ -1,6 +1,27 @@
 /* Functions from 0x80080D2C to 0x80081BB4, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void destroy();
+};
+extern "C" void fn_80081468(void *arg0, void *arg1);
+#pragma cplusplus reset
+
 void *fn_80080D2C(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     extern M2C_UNK lbl_803E8F20[16];
