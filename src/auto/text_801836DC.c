@@ -1723,6 +1723,31 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
+M2C_UNK fn_8019A2F0(void *arg0, s32 arg1) {
+    void *fn_8019F0FC(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+    extern struct UpdateObj *lbl_8056FF60;
+
+    if (arg0 != NULL) {
+        if (M2C_FIELD(arg0, void **, 4) == NULL) {
+            lbl_8056FF60 = NULL;
+        }
+        if (M2C_FIELD(arg0, void **, 0x10) != NULL) {
+            M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0xC) = M2C_FIELD(arg0, void **, 0xC);
+        }
+        if (M2C_FIELD(arg0, void **, 0xC) != NULL) {
+            M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void **, 0x10) = M2C_FIELD(arg0, void **, 0x10);
+        } else if (M2C_FIELD(arg0, void **, 4) != NULL) {
+            M2C_FIELD(M2C_FIELD(arg0, void **, 4), void **, 8) = M2C_FIELD(arg0, void **, 0x10);
+        }
+        fn_8019F0FC(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
 #pragma cplusplus on
 extern "C" UpdateObj *fn_8019A3A0(void *, UpdateObj *);
 extern UpdateObj *lbl_8056FF60;
