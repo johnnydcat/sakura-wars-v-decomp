@@ -3543,7 +3543,7 @@ void fn_8037404C(void *arg0) {
 s32 fn_803740B8(void) {
     return 0;
 }
-
+#pragma pop
 s32 fn_803740C0(void *arg0) {
     s32 fn_803740B8(void);
     void fn_8037404C(void *);
