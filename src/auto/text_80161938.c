@@ -925,8 +925,8 @@ void fn_801751E8(void *arg0) {
     M2C_UNK fn_80145804(s32, void *);
     M2C_UNK fn_8037D388(s32, void *, s32);
     extern s32 lbl_8056FF9C;
-    void *next;
     void *e;
+    void *next;
 
     e = M2C_FIELD(arg0, void **, 0x74);
     while (e != NULL) {
