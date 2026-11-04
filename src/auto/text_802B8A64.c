@@ -1081,6 +1081,41 @@ void fn_802FD5FC(void *arg0) {
     }
 }
 
+u8 fn_80302C24(void *arg0, void *arg1) {
+    s32 fn_8021864C(void *, void *, s32);
+    u16 type;
+
+    type = M2C_FIELD(arg0, u16 *, 0);
+    if (type != (u32) (M2C_FIELD(arg1, u16 *, 6) & 0xFFF)) {
+        return 0;
+    }
+    if (type == 2) {
+        return M2C_FIELD(arg0, u16 *, 4) == M2C_FIELD(arg1, u16 *, 8);
+    }
+    if (type == 4) {
+        return M2C_FIELD(arg0, s32 *, 4) == M2C_FIELD(arg1, s32 *, 8);
+    }
+    return fn_8021864C((u8 *) arg0 + 4, (u8 *) arg1 + 8, 0x10) == 0;
+}
+
+void fn_80302CB4(u32 arg0, void *arg1) {
+    u16 i;
+
+    if (arg0 > 1) {
+        for (i = 0; (s32) i < (s32) (arg0 - 1); i++) {
+            u16 *p = (u16 *) ((u8 *) arg1 + (i * 2));
+            u16 b = M2C_FIELD(p, u16 *, 0x50);
+            u16 a = M2C_FIELD(p, u16 *, 0x4E);
+
+            if (a > b) {
+                M2C_FIELD(p, u16 *, 0x4E) = b;
+                i = 0xFFFF;
+                M2C_FIELD(p, u16 *, 0x50) = a;
+            }
+        }
+    }
+}
+
 void __DBExceptionDestination(void) {
     M2C_UNK fn_80302D40(M2C_UNK);
     M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
@@ -1515,6 +1550,13 @@ s32 fn_8030D120(void) {
     }
     lbl_8057058C = 0xA5FF005A;
     return 0;
+}
+
+void UnlockedHandler(s32 arg0, void *arg1) {
+    s32 EXIGetID(s32, s32, u32 *);
+    u32 id;
+
+    EXIGetID(arg0, 0, &id);
 }
 
 u32 fn_8030ECA0(s32 arg0, s32 arg1, s32 *arg2) {
@@ -2387,33 +2429,65 @@ void __GXFlushTextureState(void) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+M2C_UNK fn_80316380(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 *kcol = (u32 *) ((u8 *) gx + 0x200);
+    s32 idx0 = arg0 * 2;
+    s32 idx1 = idx0 + 1;
+
+    kcol[idx0] = __rlwimi(kcol[idx0], arg1, 0, 30, 31);
+    kcol[idx0] = __rlwimi(kcol[idx0], arg2, 2, 28, 29);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = kcol[idx0];
+    kcol[idx1] = __rlwimi(kcol[idx1], arg3, 0, 30, 31);
+    kcol[idx1] = __rlwimi(kcol[idx1], arg4, 2, 28, 29);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = kcol[idx1];
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+M2C_UNK fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
+    extern void *__GXData;
+    u32 reg;
+
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    reg = 0xF3000000;
+    reg = __rlwimi(reg, arg1, 0, 24, 31);
+    reg = __rlwimi(reg, arg4, 8, 16, 23);
+    reg = __rlwimi(reg, arg0, 16, 13, 15);
+    reg = __rlwimi(reg, arg3, 19, 10, 12);
+    reg = __rlwimi(reg, arg2, 22, 8, 9);
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
+}
+
 void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
     extern void *__GXData;
     u32 reg0;
     u32 reg1;
-    s32 fmt;
 
     reg0 = 0;
     reg0 = __rlwimi(reg0, arg2, 0, 8, 31);
     reg0 = __rlwimi(reg0, 0xF4, 24, 0, 7);
     switch (arg1) {
     case 17:
-        fmt = 0;
+        arg2 = 0;
         break;
     case 19:
-        fmt = 1;
+        arg2 = 1;
         break;
     case 22:
-        fmt = 2;
+        arg2 = 2;
         break;
     default:
-        fmt = 2;
+        arg2 = 2;
         break;
     }
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg0;
     reg1 = 0;
-    reg1 = __rlwimi(reg1, fmt, 0, 30, 31);
+    reg1 = __rlwimi(reg1, arg2, 0, 30, 31);
     reg1 = __rlwimi(reg1, arg0, 2, 28, 29);
     reg1 = __rlwimi(reg1, 0xF5, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
@@ -2577,15 +2651,18 @@ void fn_80317130(void) {
     extern const f32 lbl_8057549C;
     extern const f32 lbl_805754A0;
     void *gx = __GXData;
-    f32 sx, sy, sz, ox, oy, oz, zmin, zmax;
+    f32 sx, sy, sz, ox, oy, oz, hh, zmin, zmax;
 
     sx = M2C_FIELD(gx, f32 *, 0x54C) * lbl_8057549C;
     sy = -M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
-    ox = lbl_805754A0 + (M2C_FIELD(gx, f32 *, 0x544) + M2C_FIELD(gx, f32 *, 0x54C) * lbl_8057549C);
-    oy = lbl_805754A0 + (M2C_FIELD(gx, f32 *, 0x548) + M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C);
+    hh = M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
+    ox = M2C_FIELD(gx, f32 *, 0x544) + sx;
+    oy = M2C_FIELD(gx, f32 *, 0x548) + hh;
     zmin = M2C_FIELD(gx, f32 *, 0x554) * M2C_FIELD(gx, f32 *, 0x560);
     zmax = M2C_FIELD(gx, f32 *, 0x558) * M2C_FIELD(gx, f32 *, 0x560);
     sz = zmax - zmin;
+    ox = lbl_805754A0 + ox;
+    oy = lbl_805754A0 + oy;
     oz = zmax + M2C_FIELD(gx, f32 *, 0x55C);
     *(volatile u8 *)0xCC008000 = 0x10;
     *(volatile u32 *)0xCC008000 = 0x5101A;
