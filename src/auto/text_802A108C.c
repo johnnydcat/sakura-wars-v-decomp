@@ -1195,7 +1195,7 @@ void fn_802A6F80(s32 arg0, void *arg1) {
     fn_802B1960(arg0 + 0xC, node);
     fn_80351AB0(fn_802A7B20() + 0x354);
     fn_803519D0(fn_802A7B20() + 0x354);
-    for (it = M2C_FIELD(arg0, Iter *, 0x10); (s32) it.p != arg0 + 0x10; it.p = *(char **) it.p) {
+    for (it = M2C_FIELD(arg0, Iter *, 0x10); it.p != (char *) (arg0 + 0x10); it.p = *(char **) it.p) {
         a = GetPriority(it.p - 0x100);
         b = GetPriority(arg1);
         if (b < a) {
