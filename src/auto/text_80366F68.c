@@ -5253,6 +5253,24 @@ M2C_UNK fn_8037BD24(s32 arg0) {
     }
 }
 
+M2C_UNK fn_8037BDA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_8037A67C(void *, void *, s32, s32, s32, s32);
+    struct Triple {
+        s32 a;
+        s32 b;
+        s32 c;
+    };
+    extern struct Triple lbl_80439584;
+    void *obj = (void *) arg0;
+    struct Triple tmp;
+
+    M2C_FIELD(obj, u32 *, 4) = (M2C_FIELD(obj, u32 *, 4) | 0x80000000) & ~0x40000000;
+    tmp = lbl_80439584;
+    if (fn_8037A67C(obj, &tmp, 0, arg1, arg2, arg3) == 0) {
+        M2C_FIELD(obj, u32 *, 4) &= ~0x80000000;
+    }
+}
+
 #pragma dont_inline off
 s32 fn_8037BF84(void) {
     extern s32 lbl_80570A80;
