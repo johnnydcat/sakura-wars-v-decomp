@@ -418,6 +418,13 @@ void *fn_800F0698(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return NULL;
 }
 
+void fn_800F0718(void *arg0) {
+    M2C_UNK fn_801BD908(void *, const char *, f32);
+    extern const char lbl_803BC268[];
+    extern const f32 lbl_805723A8;
+    fn_801BD908(arg0, lbl_803BC268, lbl_805723A8);
+}
+
 void *fn_800F0728(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8018C9F0();
     extern u8 lbl_803F7CD8[];
