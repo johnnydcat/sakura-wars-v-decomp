@@ -3913,6 +3913,16 @@ void *fn_800FF1FC(void *arg0) {
     return arg0;
 }
 
+void fn_800FF260(void *arg0) {
+    M2C_UNK fn_80192CA0(void *);
+    M2C_UNK fn_800FED64(s32, s32);
+
+    fn_80192CA0(arg0);
+    if (M2C_FIELD(arg0, s32 *, 0x78) != 0) {
+        fn_800FED64(M2C_FIELD(arg0, s32 *, 0x4C), 1);
+    }
+}
+
 #pragma pop
 
 void fn_800FFA1C(void) {
