@@ -1253,6 +1253,42 @@ s32 fn_8033C5E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
+s32 fn_8033CA70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    extern s32 hid_8056F814;
+    void *iosAllocAligned(s32, u32, u32);
+    s32 __ios_Ipc2(void *, s32);
+    s32 fn_8033C930(void *, s32, s32, s32, s32);
+    void *req;
+    void **rp;
+    void *r;
+    s32 ret;
+
+    rp = &req;
+    ret = 0;
+    if (rp == NULL) {
+        ret = -4;
+    } else {
+        r = iosAllocAligned(hid_8056F814, 0x40, 0x20);
+        *rp = r;
+        if (r == NULL) {
+            ret = -0x16;
+        } else {
+            M2C_FIELD(r, s32 *, 0x20) = arg5;
+            M2C_FIELD(*rp, s32 *, 0x24) = arg6;
+            M2C_FIELD(*rp, s32 *, 0x28) = 0;
+            M2C_FIELD(r, s32 *, 0) = 7;
+            M2C_FIELD(r, s32 *, 8) = arg0;
+        }
+    }
+    if (ret == 0) {
+        ret = fn_8033C930(req, arg1, arg2, arg3, arg4);
+        if (ret == 0) {
+            ret = __ios_Ipc2(req, arg5);
+        }
+    }
+    return ret;
+}
+
 s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 hid_8056F814;
     void *iosAllocAligned(s32, u32, u32);
@@ -4862,6 +4898,39 @@ void fn_80357820(s32 arg0) {
 void fn_803579E0(void) {
     M2C_UNK fn_803578B0();
     fn_803578B0();
+}
+
+M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 fn_80357C40(void *, u8 *);
+    M2C_UNK memcpy(void *, void *, s32);
+    extern u8 ConfBuf_804EF2E0[];
+    extern u32 ItemIDOffsetTblOffset_80570818;
+    extern u32 lbl_80570814;
+    u8 buf[0x20];
+    u8 *base;
+    u32 level;
+    s32 found;
+    s32 result;
+    u16 offset;
+
+    found = 0;
+    level = OSDisableInterrupts();
+    if ((void *) arg0 != NULL) {
+        base = ConfBuf_804EF2E0;
+        if (((u32) arg2 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)(&base[ItemIDOffsetTblOffset_80570818] + (-arg2 << 1))) != 0)) {
+            result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
+        } else {
+            result = 0;
+        }
+        if ((result != 0) && (M2C_FIELD(buf, u8 *, 9) != 0) && (M2C_FIELD(buf, u32 *, 0x10) == (u32) arg1)) {
+            memcpy((void *) arg0, M2C_FIELD(buf, void **, 0x18), arg1);
+            found = 1;
+        }
+    }
+    OSRestoreInterrupts(level);
+    return found;
 }
 
 #pragma dont_inline on
