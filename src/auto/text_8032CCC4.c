@@ -32,6 +32,15 @@ extern "C" s32 fn_8032AF70(void *, s32);
 extern "C" M2C_UNK fn_8032AFF0(void *, s32, s32, s32);
 #pragma cplusplus reset
 
+typedef struct Color8032CCC4 {
+    u8 c[4];
+} Color8032CCC4;
+
+typedef struct Obj8032CCC4 {
+    u8 pad0[0xE4];
+    Color8032CCC4 colors[1];
+} Obj8032CCC4;
+
 void fn_8032D280(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + (arg2 * 4)), s32 *, 0xE4);
 }
