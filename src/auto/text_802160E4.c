@@ -786,6 +786,14 @@ void fn_80229948(void) {
     p->count++;
 }
 
+void fn_80229AA0(void) {
+    M2C_UNK fn_8023D360(void *, void *, M2C_UNK);
+    extern M2C_UNK fn_80289220[];
+    extern u8 lbl_803CA7C0[];
+
+    fn_8023D360(lbl_803CA7C0, fn_80289220, 0);
+}
+
 void fn_80229AB8(void) {
     extern u8 lbl_803CA7C0[16];
     M2C_UNK fn_8023D5C8(s32);
