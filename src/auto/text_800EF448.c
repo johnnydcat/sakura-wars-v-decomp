@@ -6988,6 +6988,22 @@ void *fn_8010FBC0(s32 arg0) {
     return temp_r3;
 }
 
+s32 fn_8010FC24(void) {
+    extern M2C_UNK lbl_8056FF88;
+    extern s32 lbl_8056FFBC;
+    void *var_r3;
+
+    if ((void *) lbl_8056FF88 != NULL) {
+        var_r3 = M2C_FIELD((void *) lbl_8056FF88, void **, 0x80);
+    } else {
+        var_r3 = NULL;
+    }
+    if (M2C_FIELD(var_r3, s32 *, 0x4C) & 2) {
+        return 0;
+    }
+    return M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0x44) == 0;
+}
+
 void *fn_8010FD18(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
