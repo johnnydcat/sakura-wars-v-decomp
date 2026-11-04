@@ -411,6 +411,7 @@ s32 fn_8009A5AC(void) {
     x = M2C_FIELD(temp_r3, u32 *, 8);
     return M2C_FIELD((u8 *) temp_r3 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))), s32 *, 4);
 }
+#pragma dont_inline reset
 
 void fn_8009AA64(void *arg0) {
     M2C_UNK fn_8009AAB0();
