@@ -21,6 +21,22 @@ struct VChild {
 
 #pragma dont_inline on
 #pragma dont_inline on
+void *fn_801DF408(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    M2C_UNK fn_801DF4EC(void *);
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_80408758[13];
+    extern M2C_UNK lbl_804086A8[20];
+
+    fn_80093C3C(arg0, arg1, 0x1006);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80408758;
+    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+    fn_801DF4EC(arg0);
+    M2C_FIELD(arg0, u32 *, 0) = 0x504C5741;
+    fn_8009518C(arg0, lbl_804086A8);
+    return arg0;
+}
+
 M2C_UNK fn_801DF4EC(void *arg0) {
     extern const f32 lbl_80573EA4;
 
