@@ -500,13 +500,15 @@ void fn_801658C8(void *arg0) {
 extern "C" M2C_UNK fn_80165F88(s32 arg0, s32 arg1) {
     extern const char lbl_803C0978[];
     VChild **slot;
+    VChild *child;
 
     slot = (VChild **) (arg0 + arg1 * 4 + 0x5C);
     if (*slot != 0) {
         fn_8000ECA8(lbl_803C0978 + 0xEE);
     }
-    if (*slot != 0) {
-        (*slot)->destroy();
+    child = *slot;
+    if (child != 0) {
+        child->destroy();
         *slot = 0;
     }
 }
@@ -587,15 +589,13 @@ void fn_8016615C(void) {
 }
 
 s32 fn_801661D0(s32 arg0) {
-    void **mgr;
     void *obj;
     u32 flags;
 
-    if (Mgr_getSub() == NULL) {
+    if (Mgr_getSub2() == NULL) {
         return 0;
     }
-    mgr = &lbl_8056FF88;
-    obj = *(void **) ((u8 *) (*mgr != NULL ? M2C_FIELD(*mgr, void **, 0x90) : NULL) + arg0 * 4 + 0x5C);
+    obj = *(void **) ((u8 *) Mgr_getSub2() + arg0 * 4 + 0x5C);
     if (obj == NULL) {
         return 0;
     }
@@ -604,13 +604,10 @@ s32 fn_801661D0(s32 arg0) {
 }
 
 s32 fn_80166244(s32 arg0) {
-    void *mgr = Mgr_get();
-    void *sub = mgr != NULL ? M2C_FIELD(mgr, void **, 0x90) : NULL;
-
-    if (sub == NULL) {
+    if (Mgr_getSub2() == NULL) {
         return 0;
     }
-    return *(s32 *) ((u8 *) (mgr != NULL ? M2C_FIELD(Mgr_get(), void **, 0x90) : NULL) + arg0 * 4 + 0x5C);
+    return *(s32 *) ((u8 *) Mgr_getSub2() + arg0 * 4 + 0x5C);
 }
 
 void fn_801666F4(void) {
@@ -908,6 +905,18 @@ s32 fn_80169180(s32 arg0, s32 arg1) {
         }
     }
     return arg0 + (var_r0 * 0x10) + 0x258;
+}
+
+s32 fn_80169714(s32 arg0, s32 arg1) {
+    void *fn_801692F4();
+    s32 fn_801CC084(s32);
+    if (arg1 == 1) {
+        return M2C_FIELD(fn_801692F4(), s16 *, 0x2C);
+    }
+    if (fn_801CC084(arg1) == 0) {
+        return M2C_FIELD(fn_80169180(arg0, arg1), s16 *, 0xC);
+    }
+    return 1;
 }
 
 #pragma dont_inline on
@@ -1470,6 +1479,7 @@ void fn_80174CD8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFF7F);
 }
 
+#pragma dont_inline on
 void fn_80174CE8(void *arg0) {
     M2C_UNK fn_8016F954(s32);
     M2C_UNK fn_80173150(void *);
