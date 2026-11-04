@@ -7404,7 +7404,6 @@ f32 fn_8004AEC4(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
 void fn_8004AF60(s32 *arg0) {
     s32 fn_80381544(f32);
-    M2C_UNK fn_8039DFA8(s32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
     void fn_803A12B0(void *, void *, f32);
     f32 fn_80022DB8(void *, u32);
