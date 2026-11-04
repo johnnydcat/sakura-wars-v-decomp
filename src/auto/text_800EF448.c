@@ -15584,6 +15584,23 @@ void *fn_80145C70(void *arg0, s32 arg1) {
     return arg0;
 }
 
+M2C_UNK fn_80145CF0(void *arg0) {
+    M2C_UNK fn_8000D810(void *);
+    void *next;
+    void *e;
+
+    e = M2C_FIELD(arg0, void **, 0x14);
+    while (e != NULL) {
+        next = M2C_FIELD(e, void **, 8);
+        if (e != NULL) {
+            fn_8000D810(e);
+        }
+        e = next;
+    }
+    M2C_FIELD(arg0, void **, 0x14) = NULL;
+    M2C_FIELD(arg0, void **, 0x18) = NULL;
+}
+
 s32 fn_80145DE0(void *arg0, s16 *arg1, s16 *arg2) {
     s16 *temp_r6;
 
