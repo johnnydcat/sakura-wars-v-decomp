@@ -2097,10 +2097,10 @@ void fn_8039740C(void *arg0, s32 arg1) {
     fn_80396C7C(arg0);
 }
 
-void fn_8039759C(void *arg0, f32 *arg1) {
+void fn_8039759C(void *arg0, const f32 *arg1) {
     void fn_8039EB40(void *arg0, const void *arg1);
-    extern f32 lbl_80575A10;
-    extern f32 lbl_80575A14;
+    extern const f32 lbl_80575A10;
+    extern const f32 lbl_80575A14;
     f32 t[16];
     f32 i, h, g, one, f, e, d, c, zero, b, a;
 
@@ -5692,14 +5692,13 @@ void fn_803A5854(void *arg0) {
 }
 
 f32 fn_803A58AC(s32 arg0) {
-    extern s32 lbl_80570C2C;
-    extern const f32 lbl_80575C30;
-    extern const f32 lbl_80575C34;
-    f32 limit = (f32)arg0 / lbl_80575C30;
-    f32 var_f1 = lbl_80570C2C != 0 ? limit : limit;
+    extern f32 lbl_80575C30;
+    extern f32 lbl_80575C34;
+    f32 var_f1;
 
+    var_f1 = (f32) arg0 / lbl_80575C30;
     if (var_f1 > lbl_80575C34) {
-        var_f1 = (f32)arg0 / lbl_80575C30;
+        var_f1 = (f32) arg0 / lbl_80575C30;
     }
     return var_f1;
 }
