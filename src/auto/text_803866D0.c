@@ -3281,9 +3281,12 @@ u8 fn_803A3290(void *arg0) {
     return var_r4;
 }
 
-void fn_803A32C0(void) {
+#pragma push
+#pragma auto_inline off
+void fn_803A32C0(void *arg0) {
 
 }
+#pragma pop
 
 s32 fn_803A3590(void *arg0, void *arg1) {
     f32 v0;
