@@ -65,6 +65,16 @@ void fn_801836E4(s32 arg0) {
     fn_801830B4(arg0 - 0x2C0);
 }
 
+void fn_80183F94(void *arg0) {
+    void fn_800C5698(s32);
+    s32 temp;
+
+    temp = M2C_FIELD(arg0, s32 *, 0x58);
+    if (temp != 0 && !(M2C_FIELD(arg0, s32 *, 4) & 2)) {
+        fn_800C5698(temp);
+    }
+}
+
 void fn_801849A0(void *arg0) {
     void *temp_r3;
 
