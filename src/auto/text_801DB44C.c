@@ -1,6 +1,27 @@
 /* Functions from 0x801DB44C to 0x801DED7C, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_801DB6C4(void *arg0, s32 arg1) {
+    s32 fn_80096CC0(s32, s32);
+    void fn_80096D40(s32, s32, f32 *);
+    void fn_80096DC8(s32, s32, s32 *, s32 *);
+    s32 a;
+    s32 b;
+    f32 v1;
+    f32 v2;
+
+    if (arg1 != 0) {
+        b = 5;
+        a = 3;
+        fn_80096DC8(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 **, 0x38)[M2C_FIELD(arg0, s32 *, 8)], 2, &a, &b);
+        v1 = 1.0f;
+        fn_80096D40(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 **, 0x38)[M2C_FIELD(arg0, s32 *, 8)], 0x101, &v1);
+    } else if (fn_80096CC0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 **, 0x38)[M2C_FIELD(arg0, s32 *, 8)], 0x103) != 0) {
+        v2 = -1.0f;
+        fn_80096D40(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 **, 0x38)[M2C_FIELD(arg0, s32 *, 8)], 0x101, &v2);
+    }
+}
+
 void *fn_801DBAC0(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801DBBC8();
