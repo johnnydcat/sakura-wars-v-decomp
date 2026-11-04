@@ -335,6 +335,28 @@ void fn_80165224(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1D0) = 0;
 }
 
+void fn_80165234(void *arg0, void *arg1) {
+    extern char lbl_803C0888[];
+    void *p;
+
+    if (arg1 != NULL) {
+        for (p = M2C_FIELD(arg0, void **, 0x1D4); p != NULL; p = M2C_FIELD(p, void **, 0xA0)) {
+            if (p == arg1) {
+                fn_8000ED4C(lbl_803C0888 + 0x2F);
+            }
+        }
+        if (M2C_FIELD(arg0, void **, 0x1D4) != NULL) {
+            M2C_FIELD(arg1, void **, 0xA0) = M2C_FIELD(arg0, void **, 0x1D4);
+            M2C_FIELD(arg0, void **, 0x1D4) = arg1;
+        } else {
+            M2C_FIELD(arg0, void **, 0x1D4) = arg1;
+            M2C_FIELD(arg1, void **, 0xA0) = NULL;
+        }
+        M2C_FIELD(arg0, s32 *, 0x1D8) += 1;
+        M2C_FIELD(arg0, s32 *, 0x13C) |= 1;
+    }
+}
+
 void fn_80165724(void *arg0, void *arg1) {
     void *temp_r0;
 
