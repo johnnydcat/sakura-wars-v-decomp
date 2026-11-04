@@ -11168,6 +11168,23 @@ s32 fn_8028AA5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80291C14();
     return temp_r31;
 }
+
+void *fn_8028AC9C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6) {
+    M2C_UNK fn_8028ABDC();
+
+    if (arg0 == NULL || arg6 == NULL) {
+        return NULL;
+    }
+    if (M2C_FIELD(arg0, s16 *, 0x34) != 0) {
+        return NULL;
+    }
+    if (*arg6 == 0) {
+        return NULL;
+    }
+    fn_8028ABDC(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+    return arg0;
+}
+
 #pragma use_lmw_stmw reset
 
 void *fn_8028AD0C(void *arg0) {
