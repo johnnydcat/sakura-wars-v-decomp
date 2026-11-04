@@ -64,6 +64,18 @@ s32 fn_803B034C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
+#pragma cplusplus on
+extern "C" void fn_803B0B20(void *arg0) {
+    VChild *child;
+
+    child = M2C_FIELD(arg0, VChild **, 4);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 4) = NULL;
+    }
+}
+#pragma cplusplus off
+
 void fn_803B0B70(void *arg0) {
 char *__repair_addr;
 
