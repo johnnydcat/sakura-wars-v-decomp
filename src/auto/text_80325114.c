@@ -489,13 +489,19 @@ void fn_80328F10(BitObj *arg0, u8 arg1, s32 arg2) {
     fn_803150E0(p, a, b);
 }
 
-void fn_80328FA0(void *arg0, u8 arg1, void *arg2) {
-    typedef struct { s32 w[8]; } Block;
+void fn_80328FA0(void *arg0, u8 arg1, const s32 *arg2) {
     M2C_UNK fn_80315140(void *, s32);
-    Block *dst;
+    s32 *dst;
 
-    dst = M2C_FIELD(arg0, Block **, 0x58) + arg1;
-    *dst = *(Block *) arg2;
+    dst = (s32 *) (M2C_FIELD(arg0, u8 **, 0x58) + (arg1 << 5));
+    dst[0] = arg2[0];
+    dst[1] = arg2[1];
+    dst[2] = arg2[2];
+    dst[3] = arg2[3];
+    dst[4] = arg2[4];
+    dst[5] = arg2[5];
+    dst[6] = arg2[6];
+    dst[7] = arg2[7];
     fn_80315140(dst, 0);
 }
 
