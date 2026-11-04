@@ -1130,6 +1130,16 @@ void fn_801929E0(s32 arg0, s32 arg1) {
     fn_80192974(arg0 - 0x34, arg1);
 }
 
+void *fn_801929E8(void *arg0) {
+    M2C_UNK fn_801BE204();
+    extern u8 lbl_804057D8[88];
+    fn_801BE204();
+    M2C_FIELD(arg0, void **, 0x10) = lbl_804057D8;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_804057D8 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0) = 0x474D4144;
+    return arg0;
+}
+
 void fn_80192A38(void *arg0) {
     Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), 3);
     fn_801BE2D0(arg0);
