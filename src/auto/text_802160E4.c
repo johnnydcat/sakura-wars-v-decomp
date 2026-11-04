@@ -4306,6 +4306,32 @@ s32 fn_8024EBDC(void *arg0) {
     return 0;
 }
 
+s32 fn_8024EC00(void *arg0) {
+    extern s8 lbl_803CF0A8[];
+    M2C_UNK fn_8024E658(s32, ...);
+    M2C_UNK fn_80251514(void *);
+    s32 temp_r0;
+    s32 var_r0;
+    s32 var_r3;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x28);
+    if (temp_r0 == 0 || temp_r0 == 0x101) {
+        var_r0 = 1;
+    } else {
+        var_r0 = 0;
+    }
+    if (var_r0 != 1) {
+        return 0;
+    }
+    var_r3 = fn_80242770(M2C_FIELD(arg0, s32 *, 0x4C4), M2C_FIELD(arg0, s32 *, 0x4C8), 0);
+    if (var_r3 == 0) {
+        fn_8024E658((s32)(lbl_803CF0A8 + 0x362));
+        fn_80251514(arg0);
+        var_r3 = 0;
+    }
+    return var_r3;
+}
+
 void fn_8024EC90(void *arg0) {
     void *child = M2C_FIELD(arg0, void **, 0x4C0);
 
