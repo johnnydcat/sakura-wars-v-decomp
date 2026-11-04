@@ -55,6 +55,11 @@ typedef struct {
     u32 unk68_30 : 2;
 } Flags68;
 
+typedef struct {
+    u8 pad0[0x30];
+    s16 unk30[116];
+} Elem118;
+
 f32 fn_8039DF20(f32 farg0);
 
 extern f32 lbl_805757D0;
