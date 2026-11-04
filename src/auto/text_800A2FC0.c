@@ -754,13 +754,13 @@ s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, u8 *arg3) {
     u32 dataEnd;
     u32 start;
     u8 *hdr = arg3 + M2C_FIELD(arg3, s32 *, 4);
-    u32 hdrEnd = (u32) (hdr + 0x118);
+    u8 *hdrEnd = hdr + 0x118;
     u32 end = arg1 + arg2;
 
     if ((u32) arg3 < arg1) {
         return 0;
     }
-    if (end < hdrEnd) {
+    if (end < (u32) hdrEnd) {
         return 0;
     }
     if (M2C_FIELD(arg3, s32 *, 0xC) == 0) {
@@ -5340,7 +5340,7 @@ void fn_800E9990(void *arg0) {
         temp_r4 = M2C_FIELD(temp_r30, void **, 0x120);
         temp_r29 = M2C_FIELD(temp_r4, u16 *, 0x42);
         fn_80362BB0(temp_r30, temp_r4);
-        M2C_FIELD(M2C_FIELD(temp_r30, void **, 0x120), u16 *, 0x42) = (temp_r29 + 100) & 0xFFFF;
+        M2C_FIELD(M2C_FIELD(temp_r30, void **, 0x120), u16 *, 0x42) = (u64) ((u32) temp_r29 + 100) & 0xFFFF;
         fn_800BA014(M2C_FIELD(arg0, void **, 0x64));
         temp_r30 = lbl_805709A0;
         fn_80362BB0(temp_r30);
