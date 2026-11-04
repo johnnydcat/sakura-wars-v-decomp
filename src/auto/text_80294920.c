@@ -70,6 +70,23 @@ struct VObj {
 
 
 
+void *fn_80294920(void *arg0) {
+    M2C_FIELD(arg0, u16 *, 8) = 0x8000;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s8 *, 0xC) = 0;
+    M2C_FIELD(arg0, u16 *, 0xE) = 0x8000;
+    M2C_FIELD(arg0, s16 *, 0xA) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1D) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    return arg0;
+}
+
 void *fn_80294970(void *arg0, s32 arg1) {
     void fn_8000D810(void);
 
@@ -542,6 +559,13 @@ void fn_80299CA0(void *arg0, s32 arg1, f32 arg2) {
 extern "C" void fn_80299D70(VObj *arg0, s32 arg1) {
     M2C_FIELD(arg0->slot7(), s32 *, 0x2C) = arg1;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80299DB0(VObj *arg0, s32 arg1) {
+    M2C_FIELD(arg0->slot7(), s32 *, 0x30) = arg1;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_80299EF4(void) {
