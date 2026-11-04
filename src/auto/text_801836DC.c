@@ -883,6 +883,16 @@ void fn_80199E24(s32 arg0) {
     fn_800F9D34(arg0 - 0x34);
 }
 
+void *fn_80199E2C(void *arg0) {
+    M2C_UNK fn_801BE204();
+    extern u8 lbl_80405D28[88];
+    fn_801BE204();
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80405D28;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_80405D28 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0) = 0x59415453;
+    return arg0;
+}
+
 void fn_80199E7C(void) {
     M2C_UNK fn_801BE2D0();
     fn_801BE2D0();
