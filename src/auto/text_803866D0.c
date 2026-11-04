@@ -5838,9 +5838,9 @@ s32 fn_803AF1FC(void *arg0, s32 arg1) {
     M2C_UNK fn_803AEDE8(void *);
     s32 fn_8021C530(u8 *, s32);
     extern u8 *lbl_8056FC10;
+    s32 count;
     u8 *p;
     u8 *s;
-    s32 count;
 
     if (arg1 == 0) {
         return 0;
