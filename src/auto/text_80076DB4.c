@@ -250,6 +250,19 @@ void fn_800783EC(void) {
     }
 }
 
+void fn_80078750(void *arg0, s32 arg1) {
+    s32 fn_800787D8(void *);
+    u32 fn_800787F8(void *);
+    s32 a;
+    s32 b;
+    s32 c;
+
+    a = fn_800787D8(arg0);
+    b = M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), s32 *, 0xA8);
+    c = fn_800787F8(arg0);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xA8), s32 *, 0xE8) = (a << 13) | (b << 11) | (c << 7) | (arg1 << 2) | M2C_FIELD(arg0, s32 *, 0x98);
+}
+
 s32 fn_800787D8(void *arg0) {
     s32 temp_r0;
 
