@@ -3029,9 +3029,9 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
 void fn_80316C30(u32 arg0, u32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
-    void *gx = *(void *const *) &__GXData;
+    void *gx = __GXData;
 
-    M2C_FIELD(gx, u32 *, 0x7C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x7C), arg1, 22, 9, 9);
+    ((struct { u8 pad[0x7C]; u32 a : 9; u32 b : 1; u32 c : 22; } *) gx)->b = arg1;
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x7C);
     __GXFlushTextureState();
@@ -3828,8 +3828,8 @@ void fn_80319D30(void *arg0) {
 }
 
 void fn_80319D50(void *arg0) {
-    M2C_UNK fn_8031AA20(s32, s32);
-    fn_8031AA20(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0));
+    void fn_8031AA20(void *, s32);
+    fn_8031AA20(M2C_FIELD(arg0, void **, 0x20), M2C_FIELD(arg0, s32 *, 0));
 }
 
 void fn_80319D60(void) {
