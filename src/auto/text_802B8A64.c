@@ -2147,8 +2147,9 @@ s32 ESP_CloseLib(void) {
 s32 fn_8030CAB0(u64 titleId, u32 arg2) {
     extern s32 __esFd_8056F790;
     M2C_UNK fn_8033CC40(s32, s32, s32, s32, void *);
-    u64 args[26] __attribute__((aligned(32)));
-    u32 vec[4] __attribute__((aligned(32)));
+    u8 stack[0x100] __attribute__((aligned(32)));
+    u32 *vec = (u32 *)(stack + 0xD0);
+    u64 *args = (u64 *)stack;
     s32 rc;
 
     if (__esFd_8056F790 < 0) {
@@ -3476,6 +3477,44 @@ void fn_80315F90(s32 arg0, s32 arg1) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+M2C_UNK fn_80316030(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 *p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x180);
+    u32 reg = *p;
+
+    reg = __rlwimi(reg, arg1, 12, 16, 19);
+    reg = __rlwimi(reg, arg2, 8, 20, 23);
+    reg = __rlwimi(reg, arg3, 4, 24, 27);
+    reg = __rlwimi(reg, arg4, 0, 28, 31);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+    *p = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+M2C_UNK fn_803160B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 *p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x180);
+    u32 reg = *p;
+
+    reg = __rlwimi(reg, arg1, 18, 13, 13);
+    if (arg1 <= 1) {
+        reg = __rlwimi(reg, arg3, 20, 10, 11);
+        reg = __rlwimi(reg, arg2, 16, 14, 15);
+    } else {
+        reg = __rlwimi(reg, arg1, 19, 10, 11);
+        reg |= 0x30000;
+    }
+    reg = __rlwimi(reg, arg4, 19, 12, 12);
+    reg = __rlwimi(reg, arg5, 22, 8, 9);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+    *p = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80316170(s32 arg0, u32 *arg1) {
     extern void *__GXData;
     u32 color = *arg1;
@@ -3500,21 +3539,21 @@ void fn_80316170(s32 arg0, u32 *arg1) {
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
-void fn_803161D0(s32 arg0, const u32 *arg1) {
+void fn_803161D0(s32 arg0, u32 *arg1) {
     extern void *__GXData;
-    u32 w0 = arg1[0];
-    u32 w1 = arg1[1];
     u32 reg0;
     u32 reg1;
+    u32 w0 = arg1[0];
+    u32 w1 = arg1[1];
 
     reg0 = (arg0 * 2 + 0xE0) << 24;
     reg0 = __rlwimi(reg0, w0, 16, 21, 31);
     reg0 = __rlwimi(reg0, w1, 12, 9, 19);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg0;
     reg1 = (arg0 * 2 + 0xE1) << 24;
     reg1 = __rlwimi(reg1, w1, 16, 21, 31);
     reg1 = __rlwimi(reg1, w0, 12, 9, 19);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg0;
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg1;
     *(volatile u8 *) 0xCC008000 = 0x61;
