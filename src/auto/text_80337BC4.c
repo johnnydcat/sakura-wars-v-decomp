@@ -6409,12 +6409,11 @@ void fn_8035DF88(void) {
 
 Cfg8035DF8C *fn_8035DF8C(Cfg8035DF8C *arg0) {
     void fn_8035E06C(void *arg0, s32 arg1, s32 arg2);
-    extern f32 lbl_805755E8;
-    extern f32 lbl_805755EC;
-    extern f32 lbl_805755F0;
-    extern f32 lbl_805755F4;
-    extern f32 lbl_805755F8;
-    u8 flags;
+    extern const f32 lbl_805755E8;
+    extern const f32 lbl_805755EC;
+    extern const f32 lbl_805755F0;
+    extern const f32 lbl_805755F4;
+    extern const f32 lbl_805755F8;
 
     arg0->unk42 = 0x7F;
     arg0->unk4C = 3;
