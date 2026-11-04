@@ -357,11 +357,10 @@ void fn_8033A300(SeqTrack *arg0) {
 #pragma push
 #pragma sdata2_threshold 0
 void fn_8033A4B0(void *arg0) {
-    extern f32 lbl_803D855C;
     s32 temp_r4;
     void *temp_r5;
 
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), u16 *, 2) / lbl_803D855C;
+    M2C_FIELD(arg0, f32 *, 0x24) = (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), u16 *, 2) / 32000.0f;
     temp_r5 = M2C_FIELD(arg0, void **, 0x10);
     temp_r4 = (M2C_FIELD(arg0, u8 *, 0xD) - M2C_FIELD(temp_r5, u8 *, 0)) * 100;
     M2C_FIELD(arg0, s32 *, 0x28) = temp_r4;
