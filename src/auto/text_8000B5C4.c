@@ -10885,7 +10885,7 @@ void fn_80047944(void *arg0) {
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     src = M2C_FIELD(arg0, f32 **, 0x2C);
     t = lbl_805713D4 * (t * t);
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), t * SwapF32p_8004747C(&src[0]) + lbl_805713D0, t * SwapF32p_8004747C(&src[1]) + lbl_805713D0, t * SwapF32p_8004747C(&src[2]) + lbl_805713D0, lbl_805713D0);
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), t * ReadSwapF32(&src[0]) + lbl_805713D0, t * ReadSwapF32(&src[1]) + lbl_805713D0, t * ReadSwapF32(&src[2]) + lbl_805713D0, lbl_805713D0);
 }
 
 #pragma dont_inline on
@@ -13004,6 +13004,22 @@ void fn_800501B4(void *arg0, void *arg1, M2C_UNK arg2) {
 
 s32 fn_80050214(void) {
     return 0x25E;
+}
+
+void fn_8005021C(void *arg0) {
+    f32 fn_80022DB8(void *, u32);
+    u32 flags;
+    u32 raw;
+    void *key;
+
+    flags = M2C_FIELD(arg0, u32 *, 0);
+    if ((flags & 0x40000000) || (flags & 0x08000000)) {
+        return;
+    }
+    key = M2C_FIELD(*M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 4), void ***, 4), void **, 4);
+    M2C_FIELD(arg0, f32 *, 0x3C) = ReadSwapF32(&M2C_FIELD(key, f32 *, 0));
+    raw = M2C_FIELD(key, u32 *, 0xC);
+    M2C_FIELD(arg0, f32 *, 0x44) = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
 }
 
 void fn_800505C0(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
