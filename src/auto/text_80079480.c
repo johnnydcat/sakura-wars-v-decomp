@@ -266,27 +266,27 @@ void fn_80079C14(void *arg0, s32 arg1) {
     M2C_FIELD(temp_r3, s32 *, 0xF0) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xF0) | 0x800);
 }
 
-s32 fn_80079C30(void *arg0, Rect8007 *arg1, Rect8007 *arg2) {
+s32 fn_80079C30(void *arg0, f32 *arg1, f32 *arg2) {
     extern const f32 lbl_805718EC;
     s32 temp_r0;
-    View8007 *temp_r7;
+    void *temp_r7;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0xC8);
     if (temp_r0 == 0) {
         return 0;
     }
-    temp_r7 = (View8007 *) (temp_r0 + 0xA0);
+    temp_r7 = (void *) (temp_r0 + 0xA0);
     if (temp_r7 == NULL) {
         return 0;
     }
-    arg1->x = lbl_805718EC;
-    arg1->y = lbl_805718EC;
-    arg1->w = temp_r7->w;
-    arg1->h = temp_r7->h;
-    arg2->x = lbl_805718EC - temp_r7->l;
-    arg2->w = arg1->w + temp_r7->r;
-    arg2->y = arg1->y - temp_r7->t;
-    arg2->h = arg1->h + temp_r7->b;
+    arg1[0] = lbl_805718EC;
+    arg1[2] = M2C_FIELD(temp_r7, s16 *, 0xC);
+    arg1[1] = lbl_805718EC;
+    arg1[3] = M2C_FIELD(temp_r7, s16 *, 0xE);
+    arg2[0] = lbl_805718EC - M2C_FIELD(temp_r7, f32 *, 0x18);
+    arg2[2] = arg1[2] + M2C_FIELD(temp_r7, f32 *, 0x20);
+    arg2[1] = arg1[1] - M2C_FIELD(temp_r7, f32 *, 0x1C);
+    arg2[3] = arg1[3] + M2C_FIELD(temp_r7, f32 *, 0x24);
     return 1;
 }
 
