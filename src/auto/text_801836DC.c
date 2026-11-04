@@ -3636,6 +3636,28 @@ void fn_8019E8A4(s32 arg0, s32 arg1) {
     fn_8019E148(arg0 - 0x34, arg1);
 }
 
+void *fn_8019E8AC(void *arg0) {
+    M2C_UNK fn_800177E8();
+    extern u8 lbl_80406140[56];
+    extern const f32 lbl_80573510;
+    extern const f32 lbl_80573514;
+    f32 v;
+
+    fn_800177E8(arg0);
+    v = lbl_80573514;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80406140;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80573510;
+    M2C_FIELD(arg0, f32 *, 0x50) = v;
+    M2C_FIELD(arg0, s32 *, 0x38) = -1;
+    M2C_FIELD(arg0, s32 *, 0x54) = -1;
+    M2C_FIELD(arg0, s32 *, 0x58) = -1;
+    M2C_FIELD(arg0, f32 *, 0x40) = v;
+    M2C_FIELD(arg0, f32 *, 0x3C) = v;
+    M2C_FIELD(arg0, s32 *, 0x44) = -1;
+    return arg0;
+}
+
 void fn_8019E91C(void *arg0) {
     M2C_UNK fn_80011D80();
     if ((s32) M2C_FIELD(arg0, s32 *, 0x44) >= 0) {
@@ -5803,7 +5825,7 @@ M2C_UNK fn_801AB808(void *arg0) {
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_801AB88C(void *arg0, s32 arg1) {
-    M2C_UNK fn_801AC52C(void *);
+    void fn_801AC52C(void *);
 
     if (arg1 == 0xB) {
         fn_801AC52C(arg0);
