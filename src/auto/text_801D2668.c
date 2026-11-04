@@ -196,6 +196,7 @@ void fn_801D3144(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_801D2874(arg0, arg2, arg3, fn_801D2958(arg0, 0, arg1));
 }
 
+#pragma use_lmw_stmw on
 s32 fn_801D3580(void *arg0, s32 arg1) {
     s32 n;
     s32 i;
