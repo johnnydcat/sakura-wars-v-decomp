@@ -33,6 +33,14 @@ static inline void *Mgr_get(void) {
     return lbl_8056FF88;
 }
 
+static inline void **Mgr_ref(void) {
+    return &lbl_8056FF88;
+}
+
+static inline void *Mgr_getSub2(void) {
+    return *Mgr_ref() != NULL ? M2C_FIELD(*Mgr_ref(), void **, 0x90) : NULL;
+}
+
 static inline void *Mgr_getSub(void) {
     return lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x90) : NULL;
 }
