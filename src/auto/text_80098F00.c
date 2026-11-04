@@ -113,6 +113,7 @@ void fn_8009906C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_800990F8(s32 *arg0, s32 arg1) {
     s32 fn_800A6B60(void);
     u8 *fn_800A414C(s32, s32);
