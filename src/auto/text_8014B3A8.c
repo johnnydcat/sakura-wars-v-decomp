@@ -101,6 +101,18 @@ void fn_8014D420(void *arg0) {
     }
 }
 
+s32 fn_8014E710(void) {
+    s32 fn_801C128C();
+    extern void *lbl_8056FFBC;
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    return fn_801C128C(temp_r3) == 0;
+}
+
 s32 fn_8014E7C0(void *arg0) {
     s32 temp_r0;
 
