@@ -6697,6 +6697,22 @@ void fn_80248F84(void) {
     fn_80244D70();
 }
 
+void fn_80249034(void) {
+    s32 fn_80353450();
+    M2C_UNK fn_80354340(void *);
+    M2C_UNK fn_803546C0(s32, s32);
+    extern volatile s32 lbl_80462198[];
+    volatile s32 *base = lbl_80462198;
+    s32 thread;
+
+    base[0x10]--;
+    if (base[0x10] == 0) {
+        thread = fn_80353450();
+        fn_80354340((void *) (base + 0x1E));
+        fn_803546C0(thread, base[0x1D]);
+    }
+}
+
 void fn_80249158(void) {
     extern volatile s32 lbl_80462198[];
     volatile s32 *p = lbl_80462198;
