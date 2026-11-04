@@ -53,7 +53,7 @@ extern "C" s32 fn_8032D130(void *arg0, s32 arg1) {
         return ret;
     }
     for (i = 0, ofs = 0; i < M2C_FIELD(arg0, u8 *, 0x100); ofs += 8, i++) {
-        ret = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xFC) + ofs, VObj8032 **, 4)->slot8(arg1);
+        ret = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xFC) + ofs, VObj8032 **, 4)->slot6(arg1);
         if (ret != 0) {
             return ret;
         }
