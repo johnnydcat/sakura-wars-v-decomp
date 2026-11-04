@@ -50,7 +50,7 @@ typedef struct HookState {
     /* 0x0C */ s32 unkC;
     /* 0x10 */ HookCallback callbacks[2];
     /* 0x020 */ u8 pad20[0x108];
-    /* 0x128 */ struct {
+    /* 0x128 */ struct HookSlot {
         s32 (*fn)(s32);
         s32 arg;
         s32 unk8;
