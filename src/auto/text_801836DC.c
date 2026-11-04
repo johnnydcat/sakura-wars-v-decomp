@@ -2,6 +2,15 @@
 #pragma function_align 4
 #include "common.h"
 
+typedef struct PosVelObj {
+    u8 pad[0x94];
+    f32 pos[2];
+    u8 pad2[8];
+    f32 vel[2];
+    u8 pad3[0x1C];
+    void *owner;
+} PosVelObj;
+
 s32 fn_801BFF68(void *, s32);
 s32 fn_80188764(void);
 void fn_801882C0(void *);
