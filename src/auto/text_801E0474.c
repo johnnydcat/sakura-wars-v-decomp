@@ -642,6 +642,33 @@ void fn_801E4364(s32 *arg0, void *arg1) {
     }
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_8001787C(s32);
+extern "C" void *fn_801EE264(void *, void *, s32);
+extern "C" void fn_801E5770(void *arg0, s32 arg1, s32 arg2) {
+    VChild *child;
+    void *obj;
+
+    child = M2C_FIELD(arg0, VChild **, 0xB0);
+    M2C_FIELD(arg0, s32 *, 0x460) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x45C) = arg2;
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0xB0) = NULL;
+    }
+    obj = (void *) fn_8001787C(0x68);
+    if (obj != NULL) {
+        obj = fn_801EE264(obj, arg0, M2C_FIELD(arg0, s32 *, 0x45C));
+    }
+    M2C_FIELD(arg0, void **, 0xB0) = obj;
+    M2C_FIELD(arg0, u32 *, 0x18) &= 0xFF0FFFFF;
+    fn_801E9400(arg0, 0xD, 1);
+    fn_801E9400(arg0, 7, 1);
+    fn_801E9400(arg0, 8, 0);
+    M2C_FIELD(arg0, s32 *, 0x500) = 1;
+}
+#pragma cplusplus off
+
 void fn_801E59C8(void *arg0) {
     extern u8 lbl_803C6320[];
     M2C_UNK fn_8001788C(void *, void *, ...);
