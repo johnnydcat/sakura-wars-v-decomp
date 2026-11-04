@@ -37,7 +37,7 @@ typedef struct Unk8001D20CEntry {
 } Unk8001D20CEntry;
 
 static inline u32 SwapU32_800537EC(u32 x) {
-    return ABDA_SWAP32(x);
+    return (((x >> 8) & 0xFF00) | (x >> 24)) | (((x << 8) & 0xFF0000) | (x << 24));
 }
 
 typedef struct Unk803B5D08 {
@@ -8799,6 +8799,7 @@ f32 fn_8003AA50(f32 farg0, f32 farg1) {
 void fn_8003BE84(void *arg0) {
     s32 off;
     s32 i;
+    s32 n;
     u8 *base;
     u32 raw;
 
@@ -8808,8 +8809,9 @@ void fn_8003BE84(void *arg0) {
         if (i == (s32) ABDA_SWAP32(raw) - 1) {
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xCC) + off, s32 *, 0x74) = 0;
         } else {
+            n = i + 1;
             base = M2C_FIELD(arg0, u8 **, 0xCC);
-            M2C_FIELD(base + off, void **, 0x74) = base + (i + 1) * 0x78;
+            M2C_FIELD(base + off, void **, 0x74) = base + n * 0x78;
         }
     }
     M2C_FIELD(arg0, void **, 0xD4) = M2C_FIELD(arg0, void **, 0xCC);
@@ -11243,6 +11245,23 @@ s32 fn_80048C30(void) {
 
 void fn_80048C38(s32 *arg0) {
     *arg0 |= 0x10000000;
+}
+
+void fn_80048C48(void *arg0, f32 farg0) {
+    extern const f32 lbl_805713F0;
+    f32 *p;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    p = M2C_FIELD(arg0, f32 **, 0x2C);
+    z = farg0 * SwapF32p_8004747C(&p[2]);
+    y = farg0 * SwapF32p_8004747C(&p[1]);
+    x = farg0 * SwapF32p_8004747C(&p[0]);
+    M2C_FIELD(arg0, f32 *, 0x34) = y;
+    M2C_FIELD(arg0, f32 *, 0x38) = z;
+    M2C_FIELD(arg0, f32 *, 0x30) = x;
+    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_805713F0;
 }
 
 #pragma dont_inline on
