@@ -2336,6 +2336,21 @@ s32 fn_80360E3C(void) {
     return 1;
 }
 
+s32 fn_80360EA0(void) {
+    extern s32 lbl_80570980;
+    M2C_UNK fn_8039F224();
+    s32 *node;
+
+    node = (s32 *)lbl_80570980;
+    if (node == NULL) {
+        fn_8036A57C(3, 0x55);
+        return 0;
+    }
+    lbl_80570980 = node[0];
+    fn_8039F224(node[1]);
+    return 1;
+}
+
 void fn_80360F2C(void) {
     extern s32 lbl_80570980;
     lbl_80570980 = 0;
