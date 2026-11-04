@@ -13753,6 +13753,21 @@ void fn_80133CF8(void *arg0) {
     fn_803ABC68(arg0);
 }
 
+void *fn_80133D40(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_80133EE4();
+    void *obj;
+
+    if (arg1 == 0x15) {
+        obj = fn_8001787C(0x78);
+        if (obj != NULL) {
+            return fn_80133EE4(obj, arg0, arg1, arg2, arg3);
+        }
+        return obj;
+    }
+    return NULL;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8013406C(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
