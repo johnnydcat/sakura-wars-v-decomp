@@ -5295,6 +5295,16 @@ s64 fn_803AD394(u8 **arg0) {
     return ret.v;
 }
 
+void *fn_803ADFC8(void *arg0, u32 arg1) {
+    u8 *temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, u8 **, 4);
+    if (temp_r5 == NULL || arg1 >= *(u32 *)temp_r5) {
+        return NULL;
+    }
+    return temp_r5 + M2C_FIELD(temp_r5 + arg1 * 4, s32 *, 4);
+}
+
 s32 fn_803AF3A8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
