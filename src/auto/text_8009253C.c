@@ -200,6 +200,39 @@ void *fn_80092E20(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80093988(s32 arg0, s32 arg1) {
+    typedef union {
+        u64 v;
+        struct { s32 hi; s32 lo; } i;
+        struct { s32 hi; f32 lo; } f;
+    } Word;
+    M2C_UNK fn_80092E80(s32, s32 *);
+    u64 fn_803AD394(Word *);
+    u64 fn_803AD5E0(s32, s32);
+    u64 fn_803AD7F8(Word *);
+    s32 buf[12];
+    Word x;
+    Word t1;
+    Word t2;
+    Word t3;
+    Word t4;
+    f32 *p;
+    s32 i;
+
+    t1.v = fn_803AD5E0(arg1, 0);
+    x = t1;
+    t2.v = fn_803AD394(&x);
+    buf[0] = t2.i.lo;
+    p = (f32 *) buf;
+    for (i = 0; i < 7; i++) {
+        t3.v = fn_803AD7F8(&x);
+        x = t3;
+        t4.v = fn_803AD394(&x);
+        *++p = t4.f.lo;
+    }
+    fn_80092E80(arg0, buf);
+}
+
 void fn_80093B40(void *arg0, void *arg1) {
     if (arg0 != arg1) {
         M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0);
@@ -575,6 +608,21 @@ void fn_8009518C(void *arg0, s32 arg1) {
         M2C_FIELD(temp_r3, void **, 4) = (void *) M2C_FIELD(arg0, void **, 0x6C);
         M2C_FIELD(arg0, void **, 0x6C) = temp_r3;
     }
+}
+
+s32 fn_800951E0(void *arg0, void *arg1) {
+    void *owner = M2C_FIELD(arg1, void **, 0x30);
+
+    if (owner != NULL && owner != arg0) {
+        return 0;
+    }
+    if (owner == NULL) {
+        M2C_FIELD(arg1, void **, 0x38) = M2C_FIELD(arg0, void **, 0x68);
+        M2C_FIELD(arg0, void **, 0x68) = arg1;
+        M2C_FIELD(arg1, void **, 0x30) = arg0;
+    }
+    M2C_FIELD(arg1, u8 *, 0x40) |= 0x80;
+    return 1;
 }
 
 void *fn_800952A0(s32 arg0) {
