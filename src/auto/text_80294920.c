@@ -1,6 +1,24 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Color6 {
+    f32 a;
+    f32 b;
+    f32 c;
+    f32 d;
+    f32 e;
+    f32 f;
+} Color6;
+
+static inline void Color6_Init(Color6 *self, f32 one, f32 zero) {
+    self->a = one;
+    self->b = one;
+    self->c = zero;
+    self->d = zero;
+    self->e = zero;
+    self->f = zero;
+}
+
 typedef struct {
     u32 signature;
     u16 byteOrder;
