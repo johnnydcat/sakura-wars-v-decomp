@@ -1759,7 +1759,6 @@ void *fn_80317D80(void *arg0, s32 arg1) {
 
 void fn_80317DC0(void *arg0) {
     struct It { void *p; } it, end;
-    void *list;
     s32 flag;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) == 1) {
@@ -1769,9 +1768,8 @@ void fn_80317DC0(void *arg0) {
     } else {
         flag = 0;
     }
-    list = M2C_FIELD(arg0, void **, 0x20);
-    end.p = (u8 *) list + 0x10;
-    it.p = M2C_FIELD(list, void **, 0x10);
+    it.p = ListBegin(M2C_FIELD(arg0, void **, 0x20));
+    end.p = ListEnd(M2C_FIELD(arg0, void **, 0x20));
     while (it.p != end.p) {
         CallSlot20(M2C_FIELD(it.p, void **, 8), M2C_FIELD(arg0, void **, 0x24), flag, 0);
         it.p = M2C_FIELD(it.p, void **, 0);
@@ -1857,7 +1855,7 @@ void fn_803188E0(void) {
 
 #pragma cplusplus on
 extern "C" void fn_803188F0(VGroup *arg0, s32 arg1) {
-    u16 i;
+    u32 i;
 
     for (i = 0; i < arg0->count; i++) {
         M2C_FIELD(fn_80331300(&arg0->list, i), VNode **, 4)->v18(arg1);
