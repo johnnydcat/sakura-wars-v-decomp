@@ -103,6 +103,25 @@ static inline f32 LookupRatio(const f32 *table, f32 x) {
     return ClampF32(table[(s32) (lbl_805751C0 + scaled)], lbl_805751D8, lbl_805751BC);
 }
 
+typedef struct ListNode {
+    struct ListNode *next;
+    struct ListNode *prev;
+} ListNode;
+
+typedef struct {
+    u32 count;
+    u32 unk4;
+    ListNode head;
+} NodeList;
+
+static inline ListNode *ListBegin(NodeList *list) {
+    return list->head.next;
+}
+
+static inline ListNode *ListEnd(NodeList *list) {
+    return &list->head;
+}
+
 static inline s32 ClampIndex(s32 x) {
     if (x > 0x7F) {
         return 0x7F;
