@@ -148,15 +148,6 @@ static inline f32 EvalKey_80046DF0(void *arg0, s32 idx, s32 ofs) {
     return fn_800471D0(arg0, idx, SwapF32p_8004747C(&M2C_FIELD(data, f32 *, ofs)), SwapF32p_8004747C(&M2C_FIELD(data, f32 *, ofs + 4)));
 }
 
-static inline s32 GetStream_8000D868(s32 stream) {
-    extern s32 lbl_8056FC50;
-
-    if (stream != 0) {
-        return stream;
-    }
-    return lbl_8056FC50;
-}
-
 static inline void Release_800140C0(void *p) {
     M2C_UNK fn_80298C10(void *, s32);
 
@@ -3587,6 +3578,25 @@ void fn_8001A170(void *arg0) {
         temp_r30 = M2C_FIELD(temp_r31, s32 *, 0x28);
         if (fn_8036EF40(temp_r30, fn_8035EB38(M2C_FIELD(temp_r31, s32 *, 0x24)), sp8, M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), f32 *, 0xC)) == 0) {
             M2C_FIELD(arg0, s32 *, 0xB8) = 1;
+        }
+    }
+}
+
+void fn_8001A204(void *arg0) {
+    M2C_UNK fn_8035E844(s32, f32 *);
+    f32 fn_8037775C(f32 *, f32 *);
+    M2C_UNK fn_8039E528(f32 *, void *);
+    extern s32 lbl_805709A0;
+    extern const f32 lbl_80570F90;
+    f32 sp18[3];
+    f32 sp8[3];
+
+    M2C_FIELD(arg0, s32 *, 0xBC) = 0;
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), s32 *, 4) & 0x18) {
+        fn_8035E844(M2C_FIELD(lbl_805709A0, s32 *, 0x24), sp18);
+        fn_8039E528(sp8, (u8 *) arg0 + 0x10);
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), f32 *, 0x10) > lbl_80570F90 && fn_8037775C(sp18, sp8) > M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), f32 *, 0x10)) {
+            M2C_FIELD(arg0, s32 *, 0xBC) = 1;
         }
     }
 }
