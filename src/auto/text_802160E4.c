@@ -299,10 +299,6 @@ static inline s32 inline_decrement(volatile s32 *count) {
     return *count;
 }
 
-static inline s32 inline_add(s32 a, s32 b) {
-    return a + b;
-}
-
 static inline void inline_set_period(volatile s32 *timer, s32 period) {
     timer[1] = period;
 }
