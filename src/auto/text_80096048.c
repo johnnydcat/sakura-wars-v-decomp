@@ -56,6 +56,10 @@ extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" M2C_UNK fn_8009753C(void *, s32);
 extern "C" void fn_80096344(void *arg0, s32 arg1);
 extern "C" void fn_800963D8(void *arg0);
+extern "C" void *fn_8000D760(s32);
+extern "C" M2C_UNK fn_80097670(void *, s32);
+extern "C" M2C_UNK fn_800988B0(void *, s32);
+extern "C" void *fn_8009802C(void *, s32);
 #pragma cplusplus reset
 
 void *fn_80096184(void *arg0, s32 arg1) {
