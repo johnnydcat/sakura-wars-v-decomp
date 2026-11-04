@@ -1084,12 +1084,12 @@ extern "C" void *fn_80192420(void *arg0) {
     M2C_FIELD(arg0, u8 **, 0x34) = lbl_80405728 + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x4D435043;
     obj = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-    val = obj != NULL ? M2C_FIELD(obj, s32 *, 0x208) : 0;
+    val = obj == NULL ? 0 : M2C_FIELD(obj, s32 *, 0x208);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xA0) += val;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xB4) |= 2;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, f32 *, 0x64) = lbl_80573410;
-    ((StateObj *) ((u8 *) arg0 + 0x34))->SetState(0x47);
+    ((StateHolder *) arg0)->state.SetState(0x47);
     return arg0;
 }
 #pragma cplusplus reset
@@ -1926,16 +1926,15 @@ extern "C" UpdateObj *fn_8019A3A0(void *arg0, UpdateObj *arg1) {
     UpdateObj *next;
 
     next = M2C_FIELD(arg1, UpdateObj **, 8);
-    if (next != NULL) {
-        return next;
-    }
-    next = M2C_FIELD(arg1, UpdateObj **, 0x10);
-    while (next == NULL) {
-        arg1 = M2C_FIELD(arg1, UpdateObj **, 4);
-        if (arg1 == NULL) {
-            return next;
-        }
+    if (next == NULL) {
         next = M2C_FIELD(arg1, UpdateObj **, 0x10);
+        while (next == NULL) {
+            arg1 = M2C_FIELD(arg1, UpdateObj **, 4);
+            if (arg1 == NULL) {
+                break;
+            }
+            next = M2C_FIELD(arg1, UpdateObj **, 0x10);
+        }
     }
     return next;
 }
