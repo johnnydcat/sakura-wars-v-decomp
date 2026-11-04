@@ -5596,7 +5596,7 @@ extern "C" void fn_800CF050(void *arg0) {
 #pragma cplusplus reset
 
 void fn_800CF0F4(void) {
-    CE95C_RET fn_800CE95C();
+    void fn_800CE95C();
     fn_800CE95C();
 }
 
