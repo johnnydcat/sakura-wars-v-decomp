@@ -2361,23 +2361,23 @@ void fn_80309BA0(s32 arg0) {
     extern s32 lbl_80570538;
     void (*cb)(s32, s32);
 
-    switch (arg0) {
-    case -6:
+    if (arg0 == 0) {
+        goto open;
+    }
+    if (arg0 == -6) {
         lbl_80570538 = 1;
-    case 0:
+    open:
         if (NANDPrivateOpenAsync(lbl_80420740, lbl_804E5EE0, 3, fn_80309A80, lbl_804E5F6C) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
             }
         }
-        break;
-    default:
+    } else {
         cb = lbl_80570540[0];
         if (cb != NULL) {
             cb(2, 0);
         }
-        break;
     }
 }
 
