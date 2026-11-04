@@ -56,6 +56,9 @@ struct ListTask {
 };
 
 extern "C" M2C_UNK fn_801A47CC(s32);
+extern "C" M2C_UNK fn_8000ECA8(void *, ...);
+extern "C" M2C_UNK fn_80147574(void *, s32);
+extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" s32 fn_801699B4(s32);
 extern "C" M2C_UNK fn_801B2C3C(s32, s32, s32);
 
