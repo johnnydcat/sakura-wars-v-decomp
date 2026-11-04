@@ -592,7 +592,7 @@ void fn_8033B040(ModNode *node, ModHeader *hdr) {
     u8 *data;
     u32 type;
 
-    base = hdr->data;
+    base = (u8 *) hdr + 0xE;
     type = hdr->unk8;
     end = hdr->unk4 + base;
     node->unk8 = hdr->unkA;
@@ -1509,6 +1509,19 @@ void __OSInitAlarm(void) {
 void OSCreateAlarm(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
+void OSSetAlarm(void *alarm, u64 tick, void *handler) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    u64 __OSGetSystemTime(void);
+    void InsertAlarm(void *, u64, void *);
+    s32 level;
+
+    level = OSDisableInterrupts();
+    M2C_FIELD(alarm, u64 *, 0x18) = 0;
+    InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
+    OSRestoreInterrupts(level);
 }
 
 void fn_8034B4F0(void *arg0, s32 arg1) {
