@@ -1758,6 +1758,32 @@ void fn_80370960(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void *fn_80370E24(void *arg0, s32 arg1) {
+    extern u8 lbl_80439330[32];
+    void *ref;
+    s32 count;
+
+    if (arg0 != NULL) {
+        ref = M2C_FIELD(arg0, void **, 0x3C);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80439330;
+        if (ref != NULL) {
+            count = M2C_FIELD(ref, s32 *, 0x38) - 1;
+            M2C_FIELD(ref, s32 *, 0x38) = count;
+            if (count <= 0) {
+                delete M2C_FIELD(arg0, DelObj10 **, 0x3C);
+            }
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        }
+        fn_8035F3D4(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 s32 fn_80370ED0(void *arg0, s32 arg1) {
     M2C_UNK fn_8036A57C(s32, s32);
     s32 fn_80374E1C(s32, s32);
