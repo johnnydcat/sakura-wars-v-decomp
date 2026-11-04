@@ -1548,10 +1548,13 @@ void fn_8035E898(const void *arg0, void *arg1) {
     M2C_FIELD(arg1, f32 *, 0xC) = M2C_FIELD(arg0, f32 *, 0xDC);
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_8035E8BC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xF0) = arg1;
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
 }
+#pragma pop
 
 void fn_8035E8CC(void *arg0, s32 *arg1) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0xF0);
