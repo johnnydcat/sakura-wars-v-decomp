@@ -7592,6 +7592,7 @@ s32 fn_803ACE58(s32 arg0, s32 arg1, s32 reserve) {
     }
     return res;
 }
+#pragma pop
 
 #pragma use_lmw_stmw on
 s32 fn_803ACF1C(void *arg0, void *arg1, void *arg2, s32 arg3) {
