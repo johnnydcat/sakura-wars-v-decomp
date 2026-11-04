@@ -6799,6 +6799,19 @@ void *fn_8010F444(void *arg0) {
     return arg0;
 }
 
+void fn_8010F488(void *arg0) {
+    s32 var_r3;
+    M2C_UNK fn_8019F2E8(s32, s32, M2C_UNK, s32);
+    M2C_UNK fn_801B28A4(s32);
+    extern s32 lbl_8056FFBC;
+
+    var_r3 = fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1B65, 0, lbl_8056FFBC);
+    if (var_r3 != 0) {
+        fn_801B28A4(var_r3);
+    }
+    fn_8018CD3C(arg0);
+}
+
 #pragma dont_inline on
 s32 fn_8010F6F4(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
