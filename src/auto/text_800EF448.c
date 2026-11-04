@@ -2326,6 +2326,14 @@ s32 fn_800FA6A8(s32 arg0, s32 arg1, s32 arg2) {
     return fn_801C7CC8();
 }
 
+void fn_800FA6F8(void *arg0) {
+    M2C_UNK fn_801A5624(s32);
+
+    M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
+    fn_801A5624((s32) arg0);
+}
+
 #pragma dont_inline on
 s32 fn_800FA714(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
