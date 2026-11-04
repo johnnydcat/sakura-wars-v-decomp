@@ -1186,6 +1186,17 @@ s32 fn_8036C1D8(void) {
     return 1;
 }
 
+s32 fn_8036C1E8(void) {
+    extern void *lbl_805709F0;
+    M2C_UNK fn_8036A57C(s32, s32);
+
+    if (lbl_805709F0 != NULL) {
+        fn_8036A57C(3, 0x11);
+        return 0;
+    }
+    return 1;
+}
+
 s32 fn_8036C318(void) {
     extern void *lbl_805709F0;
     s32 fn_8036C51C();
