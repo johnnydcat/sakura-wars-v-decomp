@@ -123,7 +123,8 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, arg0, (arg1 + 3) & ~3);
     lbl_80570058 = 0;
     lbl_80570050 = 0;
-    return OSRestoreInterrupts(level), 0;
+    OSRestoreInterrupts(level);
+    return 0;
 }
 
 void fn_80214B98(void) {
@@ -138,7 +139,7 @@ void fn_80214B9C(void) {
 
 }
 
-M2C_UNK fn_80214E88() {
+void fn_80214E88x(void) {
     M2C_UNK __OSMaskInterrupts(s32);
     void fn_80214BA0(void *, s32, s32);
     s32 spC;
