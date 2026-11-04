@@ -16648,19 +16648,24 @@ void fn_80145E5C(void *arg0) {
 }
 
 M2C_UNK fn_80146250(void *arg0, void *arg1) {
+    struct Link {
+        u8 pad[4];
+        struct Link *prev;
+        struct Link *next;
+    } *n = arg1;
     M2C_UNK fn_8000D810(void *);
 
-    if (M2C_FIELD(arg1, void **, 4) != NULL) {
-        M2C_FIELD(M2C_FIELD(arg1, void **, 4), void **, 8) = M2C_FIELD(arg1, void **, 8);
+    if (n->prev != NULL) {
+        n->prev->next = n->next;
     } else {
-        M2C_FIELD(arg0, void **, 0x14) = M2C_FIELD(arg1, void **, 8);
+        M2C_FIELD(arg0, void **, 0x14) = n->next;
     }
-    if (M2C_FIELD(arg1, void **, 8) != NULL) {
-        M2C_FIELD(M2C_FIELD(arg1, void **, 8), void **, 4) = M2C_FIELD(arg1, void **, 4);
+    if (n->next != NULL) {
+        n->next->prev = n->prev;
     } else {
-        M2C_FIELD(arg0, void **, 0x18) = M2C_FIELD(arg1, void **, 4);
+        M2C_FIELD(arg0, void **, 0x18) = n->prev;
     }
-    fn_8000D810(arg1);
+    fn_8000D810(n);
 }
 
 void *fn_80146298(void *arg0, s32 arg1, s32 arg2) {
