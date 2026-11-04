@@ -1565,6 +1565,17 @@ void fn_80011A04(void) {
     }
 }
 
+void fn_80011A64(void) {
+    M2C_UNK fn_80011B58();
+    M2C_UNK fn_80352120(s32);
+    extern s32 lbl_8056FCD8;
+    extern s32 lbl_8056FCE8;
+    if (((s32) lbl_8056FCD8 != 0) && ((s32) lbl_8056FCE8 == 0)) {
+        fn_80011B58();
+        fn_80352120(0);
+    }
+}
+
 void fn_80011AA4(void) {
     M2C_UNK fn_80352000();
     M2C_UNK fn_80011B58();
