@@ -6,6 +6,17 @@ s32 fn_800160C8(void);
 s32 fn_8001F110(void *, u32);
 void fn_80021AC0(void *);
 
+typedef struct Unk80028F88 {
+    u8 pad0[0x2C];
+    u32 *unk2C;
+    f32 unk30[3];
+} Unk80028F88;
+
+static inline void Unk80028F88_mul(f32 *self, void *arg1) {
+    M2C_UNK fn_8039E5C8(f32 *, void *, f32 *);
+    fn_8039E5C8(self, arg1, self);
+}
+
 typedef struct Unk800282CCEntry {
     u8 pad0[0x14];
     u32 unk14_0 : 8;
