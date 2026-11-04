@@ -1045,6 +1045,20 @@ s32 fn_80390434(void *arg0, void *const *arg1, void *const *arg2, f32 farg0) {
     fn_8038DE88(M2C_FIELD(arg0, s32 *, 4), arg1, arg2, result, farg0);
     return 1;
 }
+
+s32 fn_80390640(void *arg0, void *const *arg1, const void *arg2) {
+    void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
+    extern s32 lbl_803DB7A0[12];
+    s32 count;
+    void *hdr;
+
+    hdr = *arg1;
+    count = M2C_FIELD(hdr, s16 *, 4);
+    fn_8038E668(M2C_FIELD(arg0, u16 **, 8), M2C_FIELD(arg2, u16 *const *, 8), count);
+    fn_8038E8B8(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg2, s32 *const, 4), M2C_FIELD(hdr, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 8), count, lbl_803DB7A0);
+    return 1;
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_803907A8(void *arg0, s32 arg1) {
@@ -4932,13 +4946,17 @@ s32 fn_803A3CF4(u64 *arg0, void *arg1) {
         u64 q;
         u32 w[2];
     } v;
+    s32 a;
+    s32 b;
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
     v.q = SwapU64(*arg0);
-    M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[v.w[1] & 3];
-    M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[(u32)(v.q >> 2) & 3];
+    a = lbl_803DB968[v.w[1] & 3];
+    b = lbl_803DB968[(u32)(v.q >> 2) & 3];
+    M2C_FIELD(arg1, s32 *, 0x80) = a;
+    M2C_FIELD(arg1, s32 *, 0x84) = b;
     return 1;
 }
 
