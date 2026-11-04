@@ -6,6 +6,11 @@ struct SoundIface {
     virtual void slot0();
     virtual void play(s32 id);
 };
+struct DelObj8014 {
+    u8 pad[0x10];
+    virtual ~DelObj8014();
+};
+extern "C" M2C_UNK fn_8000D82C(void *);
 #pragma cplusplus off
 #include "stdarg.h"
 
@@ -412,25 +417,22 @@ s32 fn_801532AC(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80153488(void *arg0, s32 arg1) {
-    SoundIface *iface;
-
-    iface = (SoundIface *) ((u8 *) arg0 + 0x34);
     switch (arg1) {
     case 0:
-        iface->play(0x66);
-        break;
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
+        return;
     case 1:
-        iface->play(0x68);
-        break;
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
+        return;
     case 2:
-        iface->play(0x6A);
-        break;
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
+        return;
     case 3:
-        iface->play(0x6C);
-        break;
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
+        return;
     case 4:
-        iface->play(0x6E);
-        break;
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
+        return;
     }
 }
 #pragma cplusplus off
