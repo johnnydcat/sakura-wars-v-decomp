@@ -868,6 +868,26 @@ extern "C" M2C_UNK fn_801869F4(void *arg0) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80186BEC(void *arg0) {
+    s32 zero;
+    u32 i;
+
+    zero = 0;
+    if (M2C_FIELD(arg0, DelObj4 ***, 0x54) != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x5C); i++) {
+            if ((M2C_FIELD(arg0, u32 **, 0x58)[i] >> 24) == 4) {
+                if (M2C_FIELD(arg0, DelObj4 ***, 0x54)[i] != NULL) {
+                    delete M2C_FIELD(arg0, DelObj4 ***, 0x54)[i];
+                    M2C_FIELD(arg0, s32 **, 0x54)[i] = zero;
+                }
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_8018727C(void *arg0) {
@@ -4626,8 +4646,8 @@ void *fn_801A2BD0(void *arg0) {
 }
 
 void fn_801A2C18(void *arg0) {
-    M2C_UNK fn_801A30D0();
-    fn_801A30D0();
+    void fn_801A30D0(void *);
+    fn_801A30D0(arg0);
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
