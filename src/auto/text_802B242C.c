@@ -8,6 +8,9 @@ typedef struct {
     u8 pad20[8];
     u8 sub28[0x34];
     s32 unk5C;
+    u8 pad60[8];
+    s32 unk68;
+    u8 unk6C;
 } Obj802B2490;
 
 extern u8 lbl_80415FB8[];
@@ -94,6 +97,25 @@ void fn_802B2700(void *arg0) {
         fn_80304010((u8 *) arg0 + 0x28);
         M2C_FIELD(arg0, u8 *, 4) = 0;
     }
+}
+
+s32 fn_802B2750(void *arg0, void *arg1, u32 arg2) {
+    s32 fn_80304300(void *, void *, u32, u32, s32);
+    M2C_UNK fn_802B2320(void *, s32);
+    u32 offset;
+    u32 size;
+    s32 ret;
+
+    offset = M2C_FIELD(arg0, u32 *, 0x18);
+    size = M2C_FIELD(arg0, u32 *, 0x14);
+    if (((offset + arg2 + 0x1F) & ~0x1F) > ((size + 0x1F) & ~0x1F)) {
+        arg2 = ((size - offset) + 0x1F) & ~0x1F;
+    }
+    ret = fn_80304300((u8 *)arg0 + 0x28, arg1, arg2, offset, M2C_FIELD(arg0, s32 *, 0x68));
+    if (ret > 0) {
+        fn_802B2320((u8 *)arg0 + 0x14, ret);
+    }
+    return ret;
 }
 
 s32 fn_802B28E0(void *arg0, void *arg1, u32 arg2) {
