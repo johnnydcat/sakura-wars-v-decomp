@@ -3784,6 +3784,27 @@ void fn_801AB468(void *arg0) {
 
 #pragma push
 #pragma auto_inline off
+M2C_UNK fn_801AB808(void *arg0) {
+    M2C_UNK fn_801AC5E4(void *);
+    M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
+    M2C_UNK fn_800AEDE4(void *, s32);
+    M2C_UNK fn_8001A974(s32);
+    M2C_UNK fn_8001AAF0(s32);
+    u8 sp8[0x20];
+
+    M2C_FIELD(arg0, s32 *, 0xD4) = (s32) (M2C_FIELD(arg0, s32 *, 0xD4) & ~2);
+    fn_801AC5E4(arg0);
+    if ((M2C_FIELD(arg0, s32 *, 0xD4) & 2) && M2C_FIELD(arg0, s32 *, 0xD0) != 0) {
+        fn_800AED0C(sp8, 1, 0x1B59, 0, 0);
+        fn_8001A974(M2C_FIELD(arg0, s32 *, 0xD0));
+        fn_8001AAF0(M2C_FIELD(arg0, s32 *, 0xD0));
+        fn_800AEDE4(sp8, -1);
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
 M2C_UNK fn_801AB88C(void *arg0, s32 arg1) {
     M2C_UNK fn_801AC52C(void *);
 
