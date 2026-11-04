@@ -71,7 +71,7 @@ void fn_80079A10(void *arg0) {
 
 void fn_80079A98(void *arg0, s32 arg1) {
     s32 fn_8000D760(M2C_UNK);
-    M2C_UNK fn_80079B64(void *);
+    void fn_80079B64(void *);
     s32 fn_80092DF0();
     M2C_UNK fn_80092E80(s32, s32);
     s32 var_r3;
