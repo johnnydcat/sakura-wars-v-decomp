@@ -152,21 +152,6 @@ typedef struct Pair {
     s32 unk4;
 } Pair;
 
-static inline void ResUnload(void *arg0, s32 arg1, s32 res) {
-    void fn_800C1C5C(void *, s32);
-    M2C_UNK fn_80379D08(const char *, ...);
-    extern const u8 lbl_803B97A8[];
-    char buf[0x20];
-
-    if (arg1 == 0) {
-        return;
-    }
-    fn_800C3308(arg1, res);
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    fn_800C1C5C(arg0, (s32) buf);
-    fn_80379D08((const char *) (lbl_803B97A8 + 0xAA), buf);
-}
-
 typedef struct Triple {
     s32 unk0;
     s32 unk4;
@@ -2039,17 +2024,15 @@ s32 fn_800AC080(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_800AC0A4(void *arg0) {
-    DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
-
-    if (child != NULL) {
-        delete child;
+    if (M2C_FIELD(arg0, DelObj10 **, 0x48) != NULL) {
+        delete M2C_FIELD(arg0, DelObj10 **, 0x48);
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
     if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
         if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
             fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
             M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-            M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF;
+            M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
         }
     }
 }
@@ -7563,6 +7546,39 @@ void fn_800D1F78(void *arg0) {
         break;
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_800D2E1C(void *arg0) {
+    struct Src { u8 pad[4]; u8 active; s8 b; u8 c; u8 d; s32 e; };
+    struct Slot { s32 a; s32 b; s32 c; s32 d; };
+    struct Obj { u8 pad[0x150]; struct Slot slots[6][8]; };
+    s32 fn_800D63D8(void);
+    s32 fn_800D63E4(s32);
+    struct Slot *slot;
+    struct Src *src;
+    s32 i;
+    s32 j;
+
+    fn_800D63D8();
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < 8; j++) {
+            slot = &((struct Obj *) arg0)->slots[i][j];
+            src = (struct Src *) fn_800D63E4(j + i * 8);
+            if (src->active != 0) {
+                slot->a = src->b;
+                slot->b = src->e;
+                slot->c = src->c;
+                slot->d = src->d;
+            } else {
+                slot->a = 0;
+                slot->b = 0;
+                slot->c = 0;
+                slot->d = 0;
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 extern "C" void fn_800D33B8(void *arg0) {
