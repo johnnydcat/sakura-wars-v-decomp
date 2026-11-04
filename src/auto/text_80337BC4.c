@@ -603,15 +603,15 @@ void fn_8033AB50(void *arg0) {
 void fn_8033B040(ModNode *node, ModHeader *hdr) {
     void fn_8033AF20(ModNode *, u8 *, u32);
     u8 *base;
-    s16 *end;
+    u8 *end;
     u8 *data;
     u32 type;
 
-    base = (u8 *) hdr + 0xE;
+    base = hdr->data;
     type = hdr->unk8;
-    end = (s16 *) (hdr->unk4 + base);
+    end = hdr->unk4 + base;
     node->unk8 = hdr->unkA;
-    data = (u8 *) (end - 3);
+    data = end - 6;
     node->unkA = hdr->unkC;
     switch (type) {
     case 0:
@@ -1907,6 +1907,25 @@ void fn_80351D20(s32 *arg0, s32 *arg1) {
     extern s32 lbl_80570764;
     *arg0 = lbl_80570760;
     *arg1 = lbl_80570764;
+}
+
+s32 fn_80351DD0(s32 final, u32 event) {
+    s32 __OSSyncSram(void);
+    OSShutdownFunctionInfo *info;
+    s32 err;
+    u32 priority;
+
+    err = 0;
+    priority = 0;
+    for (info = ShutdownFunctionQueue_80570770.head; info != NULL; info = info->next) {
+        if (err != 0 && priority != info->priority) {
+            break;
+        }
+        err |= !info->func(final, event);
+        priority = info->priority;
+    }
+    err |= !__OSSyncSram();
+    return err == 0;
 }
 
 void fn_80352510(void) {
