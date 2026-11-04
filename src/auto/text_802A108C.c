@@ -1,6 +1,27 @@
 /* Functions from 0x802A108C to 0x802A7AD0, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct TaskObj {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void update();
+};
+
+struct TaskQueue {
+    s32 count;
+    u8 pad04[0xC];
+    u8 *list;
+    u8 pad14[0x10];
+    s32 target;
+    s32 limit;
+};
+
+extern "C" s32 fn_802A7B20();
+extern "C" M2C_UNK fn_803519D0(s32);
+extern "C" M2C_UNK fn_80351AB0(s32);
+#pragma cplusplus reset
+
 void fn_802A10D0(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 4) = arg1;
 }
