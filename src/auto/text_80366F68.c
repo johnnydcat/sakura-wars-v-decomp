@@ -2820,6 +2820,21 @@ void fn_80380F88(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+void *fn_803813EC(void *arg0) {
+    void *fn_8037CF7C(s32, s32);
+    void *p;
+
+    if (M2C_FIELD(arg0, s32 *, 0x20) == 0) {
+        p = fn_8037CF7C(0x1C, 0);
+    } else {
+        p = M2C_FIELD(arg0, void **, 0x24);
+        if (p != NULL) {
+            M2C_FIELD(arg0, void **, 0x24) = M2C_FIELD(p, void **, 0x10);
+        }
+    }
+    return p;
+}
+
 void fn_80381440(s32 arg0) {
     s32 strlen(s32);
     strlen(arg0);
