@@ -3485,9 +3485,9 @@ s8 fn_80359270(void) {
     s32 fn_8021C530(const char *, const char *);
     s32 fn_80359100(char *, char *, s32);
     extern AreaEntry lbl_80435778[];
-    extern char lbl_8056FA88[];
-    AreaEntry *e = lbl_80435778;
+    extern char lbl_8056FA88[5];
     s8 code;
+    AreaEntry *e = lbl_80435778;
     char buf[4];
 
     if (fn_80359100(lbl_8056FA88, buf, 4) != 0) {
