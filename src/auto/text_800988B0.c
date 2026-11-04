@@ -50,6 +50,25 @@ s32 fn_8009891C(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80098990(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
+    M2C_UNK fn_8000ED4C(const char *, ...);
+    M2C_UNK fn_800BC29C(s32, s32, s32);
+    M2C_UNK fn_800BC65C(s32, s32, s32);
+    extern const char lbl_803B8948[];
+    s32 unk8;
+
+    unk8 = arg1->unk8;
+    arg0->unk1D0 = M2C_FIELD(unk8, s32 *, 0x38);
+    if (arg0->unk1D0 == 0) {
+        fn_8000ED4C(lbl_803B8948);
+        return 0;
+    }
+    fn_800BC29C((s32) arg0->sub, arg0->unk1D0, M2C_FIELD(arg1, s32 *, 0xC));
+    fn_800BC65C((s32) arg0->sub, arg0->unk1D0, M2C_FIELD(arg1, s32 *, 0xC));
+    M2C_FIELD(arg0, s32 *, 0x10C) = M2C_FIELD(arg0, s32 *, 0x10C) & ~0x8000;
+    return 1;
+}
+
 s32 fn_80098A1C(Obj800988B0 *arg0, Msg800988B0 *arg1) {
     M2C_UNK fn_800BC29C(s32, s32, s32);
     M2C_UNK fn_800BC65C(s32, s32, s32);
