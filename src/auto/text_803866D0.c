@@ -346,28 +346,28 @@ void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma opt_strength_reduction off
-void fn_8038B6B8(void *arg0, void *arg1) {
-    typedef struct { f32 x, y, z, w; } Vec4;
-    f32 fn_80346AB0(void *);
+void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
+    f32 fn_80346AB0(f32 (*)[4]);
     extern const f32 lbl_80575908;
     const f32 one = lbl_80575908;
     f32 scale;
+    f32 x;
+    f32 y;
+    f32 z;
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        f32 x, y, z;
-
         scale = one / fn_80346AB0(arg1);
         if (i == 1) {
             scale = -scale;
         }
-        x = scale * ((Vec4 *)arg1)[i].x;
-        y = scale * ((Vec4 *)arg1)[i].y;
-        z = scale * ((Vec4 *)arg1)[i].z;
-        ((Vec4 *)arg0)[i].x = x;
-        ((Vec4 *)arg0)[i].y = y;
-        ((Vec4 *)arg0)[i].z = z;
-        ((Vec4 *)arg0)[i].w = one;
+        x = scale * arg1[i][0];
+        y = scale * arg1[i][1];
+        z = scale * arg1[i][2];
+        arg0[i][0] = x;
+        arg0[i][1] = y;
+        arg0[i][2] = z;
+        arg0[i][3] = one;
     }
 }
 #pragma pop
@@ -828,6 +828,22 @@ s32 fn_803937F0(void) {
 
 s32 fn_803937F8(void) {
     return 1;
+}
+
+void fn_80393800(s32 arg0) {
+    M2C_UNK fn_80393AFC(s32);
+
+    switch (arg0) {
+    case 0:
+        fn_80393AFC(0);
+        return;
+    case 1:
+        fn_80393AFC(1);
+        return;
+    case 2:
+        fn_80393AFC(2);
+        return;
+    }
 }
 
 s32 fn_80393BFC(s32 arg0, s32 arg1) {
