@@ -6,6 +6,10 @@ typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
 
+static inline u32 SwapU32p_8004747C(void *p) {
+    return __lwbrx(p, 0);
+}
+
 static inline f32 SwapF32p_8004747C(f32 *p) {
     f32 v;
     u32 u;
