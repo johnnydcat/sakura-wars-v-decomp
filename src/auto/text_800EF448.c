@@ -2717,10 +2717,13 @@ void fn_800FB8F8(void *arg0) {
     extern f32 lbl_80572480;
     extern f32 lbl_80572484;
     extern f32 lbl_80572488;
+    f32 a = lbl_80572480;
+    f32 b = lbl_80572484;
+    f32 c = lbl_80572488;
 
-    M2C_FIELD(arg0, f32 *, 0x4D0) = lbl_80572480;
-    M2C_FIELD(arg0, f32 *, 0x4D4) = lbl_80572484;
-    M2C_FIELD(arg0, f32 *, 0x4D8) = lbl_80572488;
+    M2C_FIELD(arg0, f32 *, 0x4D0) = a;
+    M2C_FIELD(arg0, f32 *, 0x4D4) = b;
+    M2C_FIELD(arg0, f32 *, 0x4D8) = c;
     M2C_FIELD(arg0, s32 *, 0x4E4) = 0;
 }
 
@@ -14201,6 +14204,19 @@ void fn_801475F0(s32 arg0) {
     M2C_UNK fn_80147574();
     fn_80147574(arg0 - 0x14);
 }
+
+#pragma cplusplus on
+extern "C" void fn_801477F0(void *arg0) {
+    ListTask *task;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x10000000) {
+        task = M2C_FIELD(arg0, ListTask **, 0x2C);
+        if (task != NULL) {
+            task->v07();
+        }
+    }
+}
+#pragma cplusplus reset
 
 void fn_80147848(void *arg0) {
     M2C_UNK fn_80147880();
