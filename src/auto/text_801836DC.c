@@ -2048,6 +2048,15 @@ void fn_801B3068(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x14C) = -1;
 }
 
+void fn_801B3644(s32 arg0, s32 arg1, s32 arg2) {
+    extern void *lbl_8056FFF8;
+    extern s32 lbl_8056FFFC;
+
+    if (lbl_8056FFFC != 0) {
+        ((void (*)(void *, s32, s32, s32)) lbl_8056FFFC)(lbl_8056FFF8, arg0, arg1, arg2);
+    }
+}
+
 void fn_801B3670(void *arg0) {
     extern void *lbl_8056FFF8;
     extern s32 lbl_8056FFFC;
@@ -2407,10 +2416,13 @@ void fn_801C6070(void *arg0) {
     M2C_UNK fn_8000CD34(s32, s32, s32);
     M2C_UNK fn_801A0730(s32);
     extern s32 lbl_8056FF68;
+    extern void *lbl_8056FF88;
     void *temp_r4;
+    void *p;
 
-    if (GetUnk9C() != NULL) {
-        fn_801A0730(M2C_FIELD(GetUnk9C(), s32 *, 0x4C));
+    p = lbl_8056FF88;
+    if ((p != NULL ? M2C_FIELD(p, void **, 0x9C) : NULL) != NULL) {
+        fn_801A0730(M2C_FIELD(p != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x4C));
     }
     if (M2C_FIELD(arg0, s32 *, 0x70) != 0) {
         temp_r4 = M2C_FIELD(arg0, void **, 0x48);
