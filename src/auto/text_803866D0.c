@@ -53,14 +53,6 @@ typedef struct StrIter {
 
 typedef void *const *ObjRef;
 
-static inline void Str_Copy(s32 *out, s32 *src) {
-    s32 rep = *src;
-    if (rep != 0) {
-        ((s32 *)rep)[2]++;
-    }
-    *out = rep;
-}
-
 static inline void StrIter_Set(StrIter *it, s8 c) {
     extern u8 *lbl_8056FC10;
     s8 *data = (s8 *) *it->str;
