@@ -1240,6 +1240,24 @@ void fn_8039EC00(s32 *arg0, const s32 *arg1, s32 arg2) {
     }
 }
 
+u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
+    u32 mid;
+
+    while (arg2 - arg1 > 1) {
+        mid = (arg1 + arg2) >> 1;
+        if (arg3 >= arg0[(arg1 + arg2) >> 1]) {
+            arg1 = mid;
+        }
+        if (arg3 < arg0[mid]) {
+            arg2 = mid;
+        }
+    }
+    if (arg3 >= arg0[arg1]) {
+        arg1 = arg2;
+    }
+    return arg1;
+}
+
 #pragma dont_inline off
 
 void fn_8039F0EC(void) {
