@@ -2806,6 +2806,23 @@ void fn_8039B5FC(void) {
     fn_8039B2D0(4);
 }
 
+void fn_8039B610(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+    extern u8 lbl_8056E4A0[720];
+    extern u8 lbl_8056E558[96];
+    u8 *q = lbl_8056E4A0;
+    u8 *r = lbl_8056E558;
+
+    if (arg0 != 0) {
+        M2C_FIELD(r, s32 *, 0x38) = arg1;
+        M2C_FIELD(q, s32 *, 0xC) |= 1;
+        fn_8039B2D0(4);
+    } else {
+        M2C_FIELD(q, s32 *, 0xC) &= ~1;
+    }
+    fn_8039B2D0(1);
+}
+
 void fn_8039B744(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     extern s32 lbl_8056E020[];
@@ -6033,7 +6050,10 @@ s32 fn_803A9758(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma auto_inline off
 s32 fn_803A97E0(s32 arg0, void *arg1, s32 arg2, u8 *arg3, s32 arg4) {
-    return fn_803A9758((void *)arg0, arg2 + (fn_803A9750(M2C_FIELD(arg3, s32 *, 0x18), arg4) * 0x10), M2C_FIELD(arg3, s32 *, 0x20), (M2C_FIELD(arg1, u8 *, 7) >> 2) & 1) != 0;
+    s32 base;
+
+    base = arg2 + (fn_803A9750(M2C_FIELD(arg3, s32 *, 0x18), arg4) * 0x10);
+    return fn_803A9758((void *)arg0, base, M2C_FIELD(arg3, s32 *, 0x20), (M2C_FIELD(arg1, u8 *, 7) >> 2) & 1) != 0;
 }
 
 #pragma use_lmw_stmw on
