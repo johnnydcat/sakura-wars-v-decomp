@@ -5226,6 +5226,16 @@ s32 fn_80041ED0(void) {
     return 0x3F;
 }
 
+void fn_80042718(void *arg0, s32 arg1) {
+    M2C_UNK fn_8039E338(s32, s32, s32);
+    M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
+
+    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
+        fn_8039E338(arg1, arg1, (s32) arg0 + 0x30);
+        fn_8039EA48(arg1, arg1, M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 0x48));
+    }
+}
+
 void *fn_80042B68(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
