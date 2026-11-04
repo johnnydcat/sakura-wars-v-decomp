@@ -191,6 +191,28 @@ M2C_UNK fn_80155844(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80154FC4(void *arg0) {
+    s32 zero;
+    u32 i;
+
+    zero = 0;
+    if (M2C_FIELD(arg0, DelObj ***, 0x334) != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x1A0); i++) {
+            if (M2C_FIELD(arg0, DelObj ***, 0x334)[i] != NULL) {
+                delete M2C_FIELD(arg0, DelObj ***, 0x334)[i];
+                M2C_FIELD(arg0, s32 **, 0x334)[i] = zero;
+            }
+        }
+    }
+    if (M2C_FIELD(arg0, void **, 0x334) != NULL) {
+        fn_8000D82C(M2C_FIELD(arg0, void **, 0x334));
+        M2C_FIELD(arg0, void **, 0x334) = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 0x1A0) = 0;
+}
+#pragma cplusplus off
+
 #pragma dont_inline on
 void fn_801558AC(s32 arg0, s32 arg1) {
     M2C_UNK fn_80155844(s32, s32);
