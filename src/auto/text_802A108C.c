@@ -490,6 +490,26 @@ s32 arg4;
 
     fn_802A5490(arg0, arg1, arg2, 0, 0, arg3, arg4);
 }
+
+void fn_802A66F0(RangeOwner *arg0, u32 arg1, u32 arg2) {
+    u32 i;
+
+    if (arg0->table18 != NULL) {
+        for (i = 0; i < arg0->table18->count; i++) {
+            if (arg1 <= arg0->table18->entries[i].a && arg0->table18->entries[i].a <= arg2) {
+                arg0->table18->entries[i].a = 0;
+            }
+        }
+    }
+    if (arg0->table14 != NULL) {
+        for (i = 0; i < arg0->table14->count; i++) {
+            if (arg1 <= arg0->table14->entries[i].a && arg0->table14->entries[i].a <= arg2) {
+                arg0->table14->entries[i].a = 0;
+            }
+        }
+    }
+}
+
 #pragma dont_inline off
 
 #pragma dont_inline on
@@ -525,6 +545,23 @@ void *fn_802A6B50(void *arg0) {
     M2C_FIELD(arg0, void **, 0) = lbl_80415DA8;
     fn_8029C4B0((u8 *) arg0 + 0x1C);
     fn_80351990((u8 *) arg0 + 4);
+    return arg0;
+}
+
+void *fn_802A6BA0(void *arg0, s32 arg1) {
+    extern u8 lbl_80415DA8[];
+    M2C_UNK fn_8029C780(void *);
+    M2C_UNK fn_8029C4D0(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0) = lbl_80415DA8;
+        fn_8029C780((u8 *) arg0 + 0x1C);
+        fn_8029C4D0((u8 *) arg0 + 0x1C, -1);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
     return arg0;
 }
 
