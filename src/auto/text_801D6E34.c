@@ -8,6 +8,20 @@ struct ObjBase {
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
+struct VObj : ObjBase {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void destroy();
+};
 #pragma cplusplus reset
 
 static inline f32 FrameStep_801D7708(void) {
@@ -68,6 +82,47 @@ extern "C" void fn_801D6F08(void *arg0, void *arg1) {
     }
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000);
 }
+
+void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
+    typedef struct Vec801D6F6C {
+        f32 x;
+        f32 y;
+    } Vec801D6F6C;
+    extern const Vec801D6F6C lbl_80573BA8;
+    void *fn_8000D760(s32);
+    void *fn_800B8988(void *, s32);
+    void fn_801D6EE4(void *);
+    void fn_801D6F08(void *);
+    s32 fn_802061C0(s32);
+    void *p;
+    f32 x;
+    f32 y;
+
+    fn_801D6F08(arg0);
+    fn_801D6EE4(arg0);
+    M2C_FIELD(arg0, s32 *, 0x34) = arg1;
+    p = fn_8000D760(0x134);
+    if (p != NULL) {
+        p = fn_800B8988(p, M2C_FIELD(arg0, s32 *, 0x34));
+    }
+    M2C_FIELD(arg0, void **, 0x38) = p;
+    M2C_FIELD(arg0, s32 *, 0x40) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x3C) = fn_802061C0(arg2);
+    x = lbl_80573BA8.x;
+    y = lbl_80573BA8.y;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0xE8) = 0x60;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), u32 *, 0xF0) |= 0x1000;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0xE4) = 3;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), u32 *, 0xF0) |= 0x2000;
+    p = M2C_FIELD(arg0, void **, 0x38);
+    M2C_FIELD(p, f32 *, 0xAC) = x;
+    M2C_FIELD(p, u32 *, 0xF0) |= 0x80000000;
+    p = M2C_FIELD(arg0, void **, 0x38);
+    M2C_FIELD(p, f32 *, 0xB0) = y;
+    M2C_FIELD(p, u32 *, 0xF0) |= 0x80000000;
+    M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
+}
+
 #pragma cplusplus reset
 
 void fn_801D73A4(void *arg0) {
