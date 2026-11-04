@@ -9822,6 +9822,35 @@ void fn_8012C3A0(void) {
     fn_801A5778();
 }
 
+s32 fn_8012C3A4(void *arg0) {
+    extern void *lbl_8056FF68;
+    extern M2C_UNK lbl_8056FF88;
+    s32 temp_r0;
+    s32 temp_r4;
+    s32 temp_r3;
+    void *var_r4;
+
+    if ((void *) lbl_8056FF88 != NULL) {
+        var_r4 = M2C_FIELD((void *) lbl_8056FF88, void **, 0x80);
+    } else {
+        var_r4 = NULL;
+    }
+    if (M2C_FIELD(var_r4, s32 *, 0x4C) & 2) {
+        return 0;
+    }
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x94);
+    temp_r0 = M2C_FIELD(lbl_8056FF68, s32 *, 0);
+    temp_r3 = M2C_FIELD(lbl_8056FF68, s32 *, 8);
+    if (temp_r4 == 0x7531) {
+        if ((temp_r0 == 1) && ((u32) (temp_r3 - 1) <= 1U)) {
+            return 1;
+        }
+    } else if ((temp_r4 == 0x7533) && (temp_r0 == 8)) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_8012C49C(s32 arg0, s32 arg1) {
     M2C_UNK fn_8012C424(void *, s32);
     fn_8012C424((void *)(arg0 - 0x34), arg1);
