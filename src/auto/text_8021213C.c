@@ -1,6 +1,8 @@
 /* Functions from 0x8021213C to 0x802131C4, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma function_align 4
+
 typedef struct Slot8021213C {
     void *p;
     s32 unk4;
