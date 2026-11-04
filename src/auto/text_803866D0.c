@@ -2469,12 +2469,13 @@ void fn_803986D4(u32 *arg0, s32 arg1, u32 *arg2, s32 arg3) {
     arg0[arg1] = v;
 }
 
+#pragma use_lmw_stmw on
 void fn_80398738(s32 arg0, u8 *arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, s32)) {
-    s32 n;
-    s32 src;
+    u8 *p;
     u32 y;
     u32 x;
-    u8 *p;
+    s32 n;
+    s32 src;
 
     n = 0;
     src = 0;
@@ -2488,7 +2489,7 @@ void fn_80398738(s32 arg0, u8 *arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, 
         }
     }
 }
-
+#pragma use_lmw_stmw reset
 void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, s32)) {
     s32 n;
     u32 i;
