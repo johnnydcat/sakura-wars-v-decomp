@@ -707,6 +707,34 @@ void fn_8036C820(void *arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8035F3D4(void *, s32);
+extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" void *fn_8036CA94(void *arg0, s32 arg1) {
+    extern u8 lbl_80439270[32];
+    void *ref;
+    s32 count;
+
+    if (arg0 != NULL) {
+        ref = M2C_FIELD(arg0, void **, 0x3C);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80439270;
+        if (ref != NULL) {
+            count = M2C_FIELD(ref, s32 *, 0x20) - 1;
+            M2C_FIELD(ref, s32 *, 0x20) = count;
+            if (count <= 0) {
+                delete M2C_FIELD(arg0, DelObj10 **, 0x3C);
+            }
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        }
+        fn_8035F3D4(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_8036CB40(void) {
 
 }
@@ -768,7 +796,7 @@ void fn_8036D1E4(u32 *arg0, u32 *arg1) {
 s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
     s32 fn_80362440(void *, s32, s32);
     s32 fn_80372F34(s32);
-    extern const f32 lbl_80575708;
+    extern f32 lbl_80575708;
     f32 *buf;
 
     buf = (f32 *) fn_80372F34(0x20);
