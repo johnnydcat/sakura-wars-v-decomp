@@ -1402,6 +1402,14 @@ void fn_80395934(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 8) = farg0;
 }
 
+void fn_8039593C(void *arg0, f32 farg0, f32 farg1) {
+    extern s32 lbl_8056E020[];
+    extern const f32 lbl_805759D8;
+
+    M2C_FIELD(arg0, f32 *, 0xC) = farg0 - lbl_805759D8 * M2C_FIELD(lbl_8056E020, f32 *, 0x78);
+    M2C_FIELD(arg0, f32 *, 0x10) = farg1 - lbl_805759D8 * M2C_FIELD(lbl_8056E020, f32 *, 0x7C);
+}
+
 void fn_80395964(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x14) = farg0;
     M2C_FIELD(arg0, f32 *, 0x18) = farg1;
