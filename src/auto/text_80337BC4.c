@@ -1432,7 +1432,7 @@ void fn_80354900(u64 ticks) {
     void OSSetAlarm(void *, u64, void *);
     void fn_80354340(s32);
     void fn_8034B0C0(void *);
-    void fn_80354880(void);
+    void fn_80354880(void *);
     u8 alarm[0x30];
     s32 thread;
     M2C_UNK level;
