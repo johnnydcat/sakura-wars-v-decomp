@@ -85,13 +85,9 @@ struct FrameActor : ActorVt {
 };
 
 static inline s16 RoundUpToMultiple(s16 value, s16 unit) {
-    s16 step = unit;
     s16 rem = value % unit;
 
-    if (rem != 0) {
-        step = rem;
-    }
-    return value + (unit - step);
+    return value + (unit - (rem != 0 ? rem : unit));
 }
 
 struct ClipObj {
