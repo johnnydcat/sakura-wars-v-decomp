@@ -4938,7 +4938,6 @@ void __OSPlayTimeAlarmExpired(void) {
     void fn_803525C0(void);
     s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
     void fn_803540A0(void *);
-    void fn_80356B90(void);
     s32 thread;
     void *stack;
 
@@ -6062,6 +6061,45 @@ void fn_8035C250(void) {
 
 void fn_8035C260(void) {
 
+}
+
+void fn_8035C270(void) {
+    extern u8 lbl_804FB5E0[96];
+    extern u8 lbl_804FB640[64];
+    extern u8 lbl_80436980[];
+    extern u16 lbl_8056FAA8;
+    extern u16 lbl_8056FAAA;
+    extern u16 lbl_8056FAAC;
+    extern s32 lbl_805708D0;
+    extern s32 lbl_805708DC;
+    extern volatile s32 lbl_805708E0;
+    void OSInitThreadQueue(void *);
+    s32 fn_80302F30(void);
+    void fn_80302E70(void);
+    void *fn_80302F40(void *);
+
+    M2C_FIELD(lbl_804FB5E0, s32 *, 4) = 0;
+    lbl_805708E0 = 0;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 0x10) = lbl_8056FAAC;
+    M2C_FIELD(lbl_804FB5E0, void **, 0xC) = lbl_80436980;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 0x14) = 0;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x18) = lbl_804FB640;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 0x1C) = 0x40;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 0x20) = 0xCD2;
+    M2C_FIELD(lbl_804FB5E0, u16 *, 0x24) = lbl_8056FAA8;
+    M2C_FIELD(lbl_804FB5E0, u16 *, 0x26) = lbl_8056FAAA;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x28) = fn_8035C1E0;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x2C) = fn_8035C1F0;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x30) = fn_8035C250;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x34) = fn_8035C260;
+    lbl_805708DC = 0;
+    OSInitThreadQueue(&lbl_805708D0);
+    if (fn_80302F30() == 0) {
+        fn_80302E70();
+    }
+    fn_80302F40(lbl_804FB5E0);
+    while (lbl_805708E0 == 0) {
+    }
 }
 
 #pragma push
