@@ -989,14 +989,12 @@ u8 fn_802A7A40(void) {
 
 void fn_802A7A50(void) {
     u32 OSGetTick();
-    void *fn_802939F0();
     extern u8 lbl_805701B0;
     u32 start;
-    s32 done;
 
     if (lbl_805701B0 != 0) {
         start = OSGetTick();
-        while (!(done = (M2C_FIELD(fn_802939F0(), s32 *, 0x50) == 0))) {
+        while (!isPendingClear()) {
             if ((OSGetTick() - start) / (*(u32 *) 0x800000F8 >> 2) != 0) {
                 break;
             }
