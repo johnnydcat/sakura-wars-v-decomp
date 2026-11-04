@@ -885,6 +885,17 @@ s32 fn_8036AD0C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x118) != 0;
 }
 
+M2C_UNK fn_8036AD20(s32 arg0) {
+    void fn_80372F2C(s32);
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x110);
+    if (temp_r0 != 0) {
+        fn_80372F2C(temp_r0);
+        M2C_FIELD(arg0, s32 *, 0x110) = 0;
+    }
+}
+
 s32 fn_8036AE20(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x114) != 0;
 }
