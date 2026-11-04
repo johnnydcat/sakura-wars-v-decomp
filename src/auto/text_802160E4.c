@@ -3274,12 +3274,17 @@ s32 fn_802495F0(void) {
 
 s32 fn_80249700(s32 arg0, s32 arg1) {
     M2C_UNK fn_802494A4(s32);
-    extern s32 lbl_8046C4E4;
+    extern s32 lbl_8046C4E4[];
+    s32 var_r3;
     s32 var_r31;
 
     var_r31 = 1;
-    fn_8022D1B0(arg0 == 1 ? 1 : 2);
-    lbl_8046C4E4 = arg0;
+    var_r3 = 2;
+    if (arg0 == 1) {
+        var_r3 = 1;
+    }
+    fn_8022D1B0(var_r3);
+    lbl_8046C4E4[0] = arg0;
     switch (arg0) {
     case 0:
     case 2:
