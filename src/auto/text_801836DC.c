@@ -1509,6 +1509,13 @@ void fn_80194EE0(void) {
     fn_801BE2D0();
 }
 
+#pragma cplusplus on
+extern "C" void fn_80194EE4(void *arg0) {
+    fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x28);
+}
+#pragma cplusplus reset
+
 void fn_80194F2C(void *arg0) {
     M2C_UNK fn_803ABC60();
     s32 fn_801B3688();
@@ -5571,6 +5578,26 @@ extern "C" void fn_801C4258(void *arg0) {
         offset += 4;
     }
 }
+
+s32 fn_801C5910(void *arg0) {
+    s32 temp_r0;
+    void *temp_r3;
+
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x50) != 0) {
+        goto decomp_shared_return;
+    }
+    temp_r3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 4);
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    temp_r0 = M2C_FIELD(temp_r3, s32 *, 0x3F8);
+    if ((temp_r0 >= 5) && (temp_r0 <= 9)) {
+        return 1;
+    }
+    decomp_shared_return:
+return 0;
+}
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
