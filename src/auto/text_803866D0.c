@@ -60,13 +60,6 @@ static inline u64 SwapU64(u64 v) {
     return r.q;
 }
 
-static inline void SetTableBits(void *arg1, u64 v) {
-    extern const s32 lbl_803DB968[4];
-
-    M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[(u32)v & 3];
-    M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[(u32)(v >> 2) & 3];
-}
-
 typedef struct {
     u32 gpr;
     void *overflow_arg_area;
@@ -1689,21 +1682,21 @@ void fn_80395004(s32 *arg0) {
 #pragma auto_inline off
 void fn_80395050(f32 *arg0, f32 *arg1) {
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
-    f32 z;
     f32 m;
     f64 clamped;
+    f32 w;
 
     fn_8039E5C8(arg0, lbl_80570B74, arg1);
     if (lbl_805759B0 == arg0[2] || lbl_805759C8 == arg0[2] || lbl_805759CC == arg0[2] || lbl_805759D0 == arg0[2]) {
         arg0[2] = lbl_8056FBC0;
         return;
     }
-    z = arg0[2] + lbl_80570B84;
-    arg0[2] = z;
-    m = lbl_8056FBB0 < z ? lbl_8056FBB0 : z;
+    arg0[2] += lbl_80570B84;
+    m = lbl_8056FBB0 < arg0[2] ? lbl_8056FBB0 : arg0[2];
     arg0[2] = m;
     clamped = m;
-    arg0[2] = lbl_80570B88 + (f32)clamped;
+    w = clamped;
+    arg0[2] = lbl_80570B88 + w;
     arg0[2] = arg0[2] * lbl_8056FBB4;
 }
 #pragma pop
@@ -1895,44 +1888,26 @@ void fn_80396AD8(f32 *arg0, f32 farg0, f32 farg1) {
 
 void fn_80396B30(void *arg0, f32 farg0) {
     M2C_UNK fn_8039E040(f32 *, f32 *, s32);
-    f32 sp8;
     f32 spC;
+    f32 sp8;
     f32 c;
     f32 s;
     f32 x0;
     f32 x1;
     f32 x2;
-    f32 y0;
-    f32 y1;
-    f32 y2;
-    f32 a0;
-    f32 a1;
-    f32 a2;
-    f32 b0;
-    f32 b1;
-    f32 b2;
 
     fn_8039E040(&spC, &sp8, (s32) (182.04445f * farg0));
     s = spC;
     c = sp8;
-    y0 = M2C_FIELD(arg0, f32 *, 0x10);
-    y1 = M2C_FIELD(arg0, f32 *, 0x14);
-    y2 = M2C_FIELD(arg0, f32 *, 0x18);
     x0 = M2C_FIELD(arg0, f32 *, 0);
     x1 = M2C_FIELD(arg0, f32 *, 4);
     x2 = M2C_FIELD(arg0, f32 *, 8);
-    a0 = c * x0 - s * y0;
-    a1 = c * x1 - s * y1;
-    a2 = c * x2 - s * y2;
-    b0 = s * x0 + c * y0;
-    b1 = s * x1 + c * y1;
-    b2 = s * x2 + c * y2;
-    M2C_FIELD(arg0, f32 *, 0) = a0;
-    M2C_FIELD(arg0, f32 *, 4) = a1;
-    M2C_FIELD(arg0, f32 *, 8) = a2;
-    M2C_FIELD(arg0, f32 *, 0x10) = b0;
-    M2C_FIELD(arg0, f32 *, 0x14) = b1;
-    M2C_FIELD(arg0, f32 *, 0x18) = b2;
+    M2C_FIELD(arg0, f32 *, 0) = c * x0 - s * M2C_FIELD(arg0, f32 *, 0x10);
+    M2C_FIELD(arg0, f32 *, 4) = c * x1 - s * M2C_FIELD(arg0, f32 *, 0x14);
+    M2C_FIELD(arg0, f32 *, 8) = c * x2 - s * M2C_FIELD(arg0, f32 *, 0x18);
+    M2C_FIELD(arg0, f32 *, 0x10) = s * x0 + c * M2C_FIELD(arg0, f32 *, 0x10);
+    M2C_FIELD(arg0, f32 *, 0x14) = s * x1 + c * M2C_FIELD(arg0, f32 *, 0x14);
+    M2C_FIELD(arg0, f32 *, 0x18) = s * x2 + c * M2C_FIELD(arg0, f32 *, 0x18);
 }
 
 #pragma pop
@@ -5726,17 +5701,21 @@ s32 fn_803A8CBC(void *arg0) {
 }
 
 void fn_803A8CD8(void *arg0, const void *arg1) {
-    u16 a;
-    u16 b;
     u16 spA;
     u16 sp8;
+    u16 b;
+    s32 x;
+    s32 y;
+    s32 z;
 
-    a = M2C_FIELD(arg1, const u16 *, 0);
-    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg1, const s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 8) = M2C_FIELD(arg1, const s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0xC) = M2C_FIELD(arg1, const s32 *, 0xC);
+    spA = M2C_FIELD(arg1, const u16 *, 0);
+    x = M2C_FIELD(arg1, const s32 *, 4);
+    y = M2C_FIELD(arg1, const s32 *, 8);
+    z = M2C_FIELD(arg1, const s32 *, 0xC);
     b = M2C_FIELD(arg1, const u16 *, 2);
-    spA = a;
+    M2C_FIELD(arg0, s32 *, 4) = x;
+    M2C_FIELD(arg0, s32 *, 8) = y;
+    M2C_FIELD(arg0, s32 *, 0xC) = z;
     M2C_FIELD(arg0, s16 *, 0) = __lhbrx(&spA, 0);
     sp8 = b;
     M2C_FIELD(arg0, s16 *, 2) = __lhbrx(&sp8, 0);
