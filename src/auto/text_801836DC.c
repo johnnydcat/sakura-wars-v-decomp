@@ -2608,6 +2608,29 @@ void fn_8019B254(void) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_8019B2C4(void *arg0, s32 arg1) {
+    void fn_8019B060(s32);
+    extern s32 lbl_8056FF80;
+
+    switch (arg1) {
+    case 4:
+        fn_8019B060(1);
+        break;
+    case 5:
+        fn_8019B060(0);
+        break;
+    case 0x57:
+        lbl_8056FF80 = 2;
+        break;
+    case 0x5B:
+        lbl_8056FF80 = 0;
+        break;
+    }
+}
+#pragma pop
+
 void fn_8019B310(void) {
     struct Quat {
         s32 v[4];
@@ -3940,18 +3963,20 @@ s32 fn_801A20D0(void) {
     s32 fn_800160C8();
     extern void *lbl_8056FFBC;
     s32 var_r3;
+    void *p;
 
     if (fn_800160C8() / 1000 != 2) {
         return 0;
     }
-    if (lbl_8056FFBC == NULL) {
+    p = lbl_8056FFBC;
+    if (p == NULL) {
         return 0;
     }
-    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0) != 0) {
+    if (M2C_FIELD(p, s32 *, 0) != 0) {
         return 0;
     }
     var_r3 = 0;
-    if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
+    if (M2C_FIELD(p, s32 *, 4) != 0 || M2C_FIELD(p, s32 *, 8) != 0) {
         var_r3 = 1;
     }
     return var_r3 != 0;
