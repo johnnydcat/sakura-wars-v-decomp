@@ -1059,6 +1059,23 @@ void fn_80175A30(void) {
 
 }
 
+void fn_80175A60(void *arg0, u32 arg1);
+void fn_80175BA8(void *arg0, u32 arg1);
+void fn_80175C1C(void *arg0, u32 arg1);
+void fn_80175CA0(void *arg0, s32 arg1, s32 arg2, u32 arg3);
+void fn_80175CB0(void *arg0, s32 arg1, s32 arg2);
+extern void *lbl_8056FF68;
+void fn_80175A60(void *arg0, u32 arg1) {
+    u32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, u32 *, 0x120);
+    if (temp_r0 != arg1) {
+        fn_80175C1C(arg0, temp_r0);
+        fn_80175BA8(arg0, arg1);
+        M2C_FIELD(arg0, u32 *, 0x120) = arg1;
+    }
+}
+
 void fn_80175CA0(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     M2C_UNK fn_800605AC(s32);
 
