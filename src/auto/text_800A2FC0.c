@@ -3558,9 +3558,11 @@ s32 fn_800BBC7C(void *arg0, u8 **arg1, s32 *arg2) {
 
 M2C_UNK fn_800BBCE0(void *arg0) {
     extern M2C_UNK lbl_8043B210[24];
+    f32 temp_f1;
 
     if (M2C_FIELD(arg0, s32 *, 4) & 0x1800) {
-        M2C_FIELD(arg0, f32 *, 0x94) += (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+        temp_f1 = (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+        M2C_FIELD(arg0, f32 *, 0x94) = M2C_FIELD(arg0, f32 *, 0x94) + temp_f1;
     }
 }
 
