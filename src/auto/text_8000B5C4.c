@@ -2137,6 +2137,7 @@ M2C_UNK fn_80013D00(s32 arg0, s32 arg1, f32 farg0) {
         }
     }
 }
+#pragma pop
 
 f32 fn_80013D24(s32 arg0, s32 arg1) {
     s32 fn_80231638(s32);
