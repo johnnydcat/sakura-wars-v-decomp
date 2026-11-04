@@ -27,6 +27,28 @@ static inline s32 TestMask(u32 value, u32 mask) {
     return (value & mask) != 0;
 }
 
+static inline s32 Unk4Or8Set(void) {
+    extern void *lbl_8056FFBC;
+    s32 var_r3;
+
+    var_r3 = 0;
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
+        var_r3 = 1;
+    }
+    return var_r3;
+}
+
+static inline s32 Unk0Ready(void) {
+    extern void *lbl_8056FFBC;
+    s32 var_r3;
+
+    var_r3 = 0;
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0) != 0 && Unk4Or8Set() == 0) {
+        var_r3 = 1;
+    }
+    return var_r3;
+}
+
 static inline void *GetUnk9C(void) {
     extern void *lbl_8056FF88;
 
