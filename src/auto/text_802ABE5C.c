@@ -122,6 +122,18 @@ static inline ListNode *ListEnd(NodeList *list) {
     return &list->head;
 }
 
+static inline void ListCallAll(ListNode *end) {
+    M2C_UNK fn_802ACCB0(void *);
+    ListNode *it;
+    ListNode *cur;
+
+    for (it = end->next; it != end;) {
+        cur = it;
+        it = it->next;
+        fn_802ACCB0((char *) cur - 0xFC);
+    }
+}
+
 static inline s32 ClampIndex(s32 x) {
     if (x > 0x7F) {
         return 0x7F;
@@ -321,36 +333,34 @@ void *fn_802AC840(void *arg0, s32 arg1) {
     s32 fn_802976A0(void);
     M2C_UNK fn_80297B50(s32, s32);
     extern u8 lbl_80415ED4[];
-    typedef struct {
-        u8 pad0[8];
-        void *unk8;
-        s32 unkC[2][4];
-    } Self;
-    Self *self = arg0;
     s32 temp;
     s32 i;
     s32 j;
+    char *p;
 
-    if (self != NULL) {
-        self->unk8 = lbl_80415ED4;
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 8) = lbl_80415ED4;
         for (i = 0; i < 2; i++) {
+            p = (char *) arg0 + i * 16;
             for (j = 0; j < 4; j++) {
-                temp = self->unkC[i][j];
+                temp = M2C_FIELD(p + j * 4, s32 *, 0xC);
                 if (temp != 0) {
                     fn_80297B50(fn_802976A0(), temp);
                 }
             }
         }
         if (arg1 > 0) {
-            fn_8000D810(self);
+            fn_8000D810(arg0);
         }
     }
-    return self;
+    return arg0;
 }
 
 void fn_802AC8F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern f32 lbl_80575180;
     extern f32 lbl_80575184;
+    f32 one = lbl_80575180;
+    f32 zero = lbl_80575184;
 
     M2C_FIELD(arg0, s32 *, 0x8C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x90) = arg2;
@@ -361,25 +371,25 @@ void fn_802AC8F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, u8 *, 0xA0) = 0;
     M2C_FIELD(arg0, u8 *, 0x9E) = 0;
     M2C_FIELD(arg0, u8 *, 0xA1) = 0;
-    M2C_FIELD(arg0, f32 *, 0xE8) = lbl_80575180;
-    M2C_FIELD(arg0, f32 *, 0xEC) = lbl_80575184;
-    M2C_FIELD(arg0, f32 *, 0xF0) = lbl_80575180;
-    M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80575180;
+    M2C_FIELD(arg0, f32 *, 0xE8) = one;
+    M2C_FIELD(arg0, f32 *, 0xEC) = zero;
+    M2C_FIELD(arg0, f32 *, 0xF0) = one;
+    M2C_FIELD(arg0, f32 *, 0xB4) = one;
     M2C_FIELD(arg0, u8 *, 0xA5) = 0;
-    M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80575184;
-    M2C_FIELD(arg0, f32 *, 0xAC) = lbl_80575184;
-    M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80575184;
+    M2C_FIELD(arg0, f32 *, 0xB8) = zero;
+    M2C_FIELD(arg0, f32 *, 0xAC) = zero;
+    M2C_FIELD(arg0, f32 *, 0xB0) = zero;
     M2C_FIELD(arg0, s32 *, 0xBC) = 1;
-    M2C_FIELD(arg0, f32 *, 0xC0) = lbl_80575180;
-    M2C_FIELD(arg0, f32 *, 0xC4) = lbl_80575180;
-    M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80575184;
-    M2C_FIELD(arg0, f32 *, 0xCC) = lbl_80575184;
-    M2C_FIELD(arg0, f32 *, 0xD0) = lbl_80575184;
-    M2C_FIELD(arg0, f32 *, 0xD4) = lbl_80575180;
-    M2C_FIELD(arg0, f32 *, 0xD8) = lbl_80575180;
-    M2C_FIELD(arg0, f32 *, 0xDC) = lbl_80575180;
-    M2C_FIELD(arg0, f32 *, 0xE0) = lbl_80575180;
-    M2C_FIELD(arg0, f32 *, 0xE4) = lbl_80575180;
+    M2C_FIELD(arg0, f32 *, 0xC0) = one;
+    M2C_FIELD(arg0, f32 *, 0xC4) = one;
+    M2C_FIELD(arg0, f32 *, 0xC8) = zero;
+    M2C_FIELD(arg0, f32 *, 0xCC) = zero;
+    M2C_FIELD(arg0, f32 *, 0xD0) = zero;
+    M2C_FIELD(arg0, f32 *, 0xD4) = one;
+    M2C_FIELD(arg0, f32 *, 0xD8) = one;
+    M2C_FIELD(arg0, f32 *, 0xDC) = one;
+    M2C_FIELD(arg0, f32 *, 0xE0) = one;
+    M2C_FIELD(arg0, f32 *, 0xE4) = one;
     M2C_FIELD(arg0, u8 *, 0xA4) = 0;
     M2C_FIELD(arg0, s32 *, 0xF4) = 0;
     M2C_FIELD(arg0, s32 *, 0xF8) = 0;
