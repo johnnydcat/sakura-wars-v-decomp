@@ -1,6 +1,41 @@
 /* Functions from 0x802B02DC to 0x802B2310, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    u32 signature;
+    u16 byteOrder;
+    u16 version;
+    u32 fileSize;
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+} WsdHeader;
+
+typedef struct {
+    WsdHeader *unk0;
+    void *unk4;
+    void *unk8;
+} WsdReader;
+
+typedef struct {
+    s16 coef[8][2];
+    u16 gain;
+    u16 ps;
+    u16 yn1;
+    s16 yn2;
+} AdpcmState;
+
+static inline s32 IsValidWsdHeader(WsdHeader *header) {
+    if (header->signature != 0x52575344) {
+        return 0;
+    }
+    if (header->version < 0x100) {
+        return 0;
+    }
+    return header->version <= 0x103;
+}
+
 void fn_802B02E0(void **arg0) {
     void *temp_r4;
 
@@ -216,6 +251,133 @@ void *fn_802B19A0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
+    f32 fn_802B3220(void *);
+    f32 fn_802B3840(void *);
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 temp_f2;
+    f32 cnv;
+    f32 temp_f1;
+    f32 temp_f31;
+    f32 temp_f30;
+    f32 var_f1;
+    void *temp_r31;
+    s32 temp_r30;
+
+    switch (arg1) {
+    case 10:
+        temp_r31 = M2C_FIELD(arg2, void **, 0);
+        temp_f31 = M2C_FIELD(arg2, f32 *, 8);
+        temp_f30 = M2C_FIELD(temp_r31, f32 *, 0x30);
+        temp_f1 = fn_802B3840(temp_r31);
+        M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f31;
+        M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f30 + temp_f1);
+        return 3;
+    case 9:
+        temp_r31 = M2C_FIELD(arg2, void **, 0);
+        temp_r30 = M2C_FIELD(temp_r31, s32 *, 0x58);
+        if (temp_r30 > 0) {
+            if ((s32) M2C_FIELD(temp_r31, u8 *, 0x43) != 0) {
+                var_f1 = M2C_FIELD(temp_r31, f32 *, 0x44);
+            } else {
+                var_f1 = fn_802B3220(temp_r31);
+            }
+            cnv = (f32)temp_r30;
+            temp_f4 = M2C_FIELD(temp_r31, f32 *, 0x2C);
+            temp_f3 = M2C_FIELD(arg2, f32 *, 8);
+            temp_f1 = cnv * var_f1;
+            temp_f4 = temp_f4 - temp_f3;
+            temp_f2 = temp_f1 * (f32) ((s32) (temp_f4 / temp_f1) + 1);
+            M2C_FIELD(temp_r31, f32 *, 0x2C) = (f32) (temp_f3 + temp_f2);
+        }
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+#pragma fp_contract off
+s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
+    f32 fn_802B3220(void *);
+    f32 fn_802B3280(void *);
+    f32 fn_802B3840(void *);
+    f32 temp_f0;
+f32 __repair_temp_f0_1;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 temp_f7;
+    f32 temp_f31;
+    f32 temp_f30;
+    f32 cnv;
+    f32 var_f1;
+    s32 temp_r30_2;
+    void *temp_r30;
+    void *temp_r31;
+    void *temp_r29;
+
+    switch (arg2) {
+    case 10:
+        temp_r30 = M2C_FIELD(arg3, void **, 0);
+        M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(temp_r30, f32 *, 0x2C);
+        M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(temp_r30, f32 *, 0x30);
+        temp_r31 = M2C_FIELD(arg3, void **, 0);
+        temp_f31 = M2C_FIELD(arg3, f32 *, 8);
+        temp_f30 = M2C_FIELD(temp_r31, f32 *, 0x30);
+        temp_f1 = fn_802B3840(temp_r31);
+        M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f31;
+        M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f30 + temp_f1);
+        M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(temp_r30, f32 *, 0x2C);
+        temp_f30 = M2C_FIELD(temp_r30, f32 *, 0x30);
+        temp_f0 = temp_f30 + fn_802B3280(M2C_FIELD(arg3, void **, 0));
+        temp_f6 = M2C_FIELD(arg1, f32 *, 4);
+        temp_f7 = M2C_FIELD(arg1, f32 *, 0);
+        temp_f5 = M2C_FIELD(arg1, f32 *, 8);
+        M2C_FIELD(arg1, f32 *, 4) = __fsel(temp_f0 - temp_f6, temp_f6, temp_f0);
+        M2C_FIELD(arg1, f32 *, 0) = __fsel(temp_f5 - temp_f7, temp_f7, temp_f5);
+        M2C_FIELD(arg1, f32 *, 8) = __fsel(temp_f5 - temp_f7, temp_f5, temp_f7);
+        M2C_FIELD(arg1, f32 *, 0xC) = __fsel(temp_f0 - temp_f6, temp_f0, temp_f6);
+        return 3;
+    case 9:
+        temp_r29 = M2C_FIELD(arg3, void **, 0);
+        M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(temp_r29, f32 *, 0x2C);
+        temp_r31 = M2C_FIELD(arg3, void **, 0);
+        temp_r30_2 = M2C_FIELD(temp_r31, s32 *, 0x58);
+        if (temp_r30_2 > 0) {
+            if (M2C_FIELD(temp_r31, u8 *, 0x43) != 0) {
+                var_f1 = M2C_FIELD(temp_r31, f32 *, 0x44);
+            } else {
+                var_f1 = fn_802B3220(temp_r31);
+            }
+            cnv = (f32) temp_r30_2;
+            temp_f4 = M2C_FIELD(temp_r31, f32 *, 0x2C);
+            temp_f3 = M2C_FIELD(arg3, f32 *, 8);
+            temp_f1 = cnv * var_f1;
+            temp_f4 = temp_f4 - temp_f3;
+            temp_f2 = temp_f1 * (f32) ((s32) (temp_f4 / temp_f1) + 1);
+            M2C_FIELD(temp_r31, f32 *, 0x2C) = (f32) (temp_f3 + temp_f2);
+        }
+        M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(temp_r29, f32 *, 0x2C);
+        M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(temp_r29, f32 *, 0x30);
+        __repair_temp_f0_1 = fn_802B3280(temp_r29);
+        temp_f2 = M2C_FIELD(arg1, f32 *, 4);
+        temp_f6 = M2C_FIELD(arg1, f32 *, 0);
+        __repair_temp_f0_1 = temp_f2 + __repair_temp_f0_1;
+        temp_f4 = M2C_FIELD(arg1, f32 *, 8);
+        M2C_FIELD(arg1, f32 *, 0) = __fsel(temp_f4 - temp_f6, temp_f6, temp_f4);
+        M2C_FIELD(arg1, f32 *, 8) = __fsel(temp_f4 - temp_f6, temp_f4, temp_f6);
+        M2C_FIELD(arg1, f32 *, 4) = __fsel(__repair_temp_f0_1 - temp_f2, temp_f2, __repair_temp_f0_1);
+        M2C_FIELD(arg1, f32 *, 0xC) = __fsel(__repair_temp_f0_1 - temp_f2, __repair_temp_f0_1, temp_f2);
+        return 1;
+    default:
+        return 0;
+    }
+}
+#pragma fp_contract reset
 void fn_802B1D00(M2C_UNK arg0, void *arg1) {
     f32 fn_802B3840(void *);
     f32 temp_f1;
@@ -229,6 +391,35 @@ void fn_802B1D00(M2C_UNK arg0, void *arg1) {
     temp_f1 = fn_802B3840(temp_r31);
     M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f30;
     M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f31 + temp_f1);
+}
+
+void fn_802B1D70(s32 arg0, void *arg1) {
+    f32 fn_802B3220(void *);
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 var_f1;
+    s32 temp_r31;
+    void *temp_r30;
+
+    temp_r30 = M2C_FIELD(arg1, void **, 0);
+    temp_r31 = M2C_FIELD(temp_r30, s32 *, 0x58);
+    if (temp_r31 > 0) {
+        if (M2C_FIELD(temp_r30, u8 *, 0x43) != 0) {
+            var_f1 = M2C_FIELD(temp_r30, f32 *, 0x44);
+        } else {
+            var_f1 = fn_802B3220(temp_r30);
+        }
+        {
+            f32 cnt = (f32)temp_r31;
+            temp_f4 = M2C_FIELD(temp_r30, f32 *, 0x2C);
+            temp_f3 = M2C_FIELD(arg1, f32 *, 8);
+            var_f1 = cnt * var_f1;
+            temp_f2 = var_f1 * (f32) ((s32) ((temp_f4 - temp_f3) / var_f1) + 1);
+        }
+        M2C_FIELD(temp_r30, f32 *, 0x2C) = temp_f3 + temp_f2;
+    }
 }
 
 void fn_802B1E40(void **arg0) {
