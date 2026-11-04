@@ -3515,6 +3515,19 @@ s32 fn_803738AC(void) {
     return 0;
 }
 
+s32 fn_803738B4(void) {
+    M2C_UNK fn_8036A57C(s32, s32);
+    extern void *lbl_80570A28;
+    s32 result = 0;
+
+    if (lbl_80570A28 != NULL) {
+        result = M2C_FIELD(lbl_80570A28, s32 *, 0x14);
+    } else {
+        fn_8036A57C(3, 0x18);
+    }
+    return result;
+}
+
 void fn_80373900(void) {
     extern void *lbl_80570A28;
     if ((void *) lbl_80570A28 != NULL) {
