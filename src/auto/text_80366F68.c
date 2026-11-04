@@ -2962,12 +2962,14 @@ void fn_803828B0(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma dont_inline on
 extern "C" s32 fn_8038291C(Obj *arg0) {
     arg0->slot5();
     fn_80382794(arg0);
     fn_80382704(arg0);
     return 0;
 }
+#pragma dont_inline off
 #pragma cplusplus reset
 
 void fn_80382968(void) {
