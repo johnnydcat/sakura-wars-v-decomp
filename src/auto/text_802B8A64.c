@@ -402,6 +402,19 @@ void fn_802BF070(s32 arg0, s32 arg1) {
     }
 }
 
+void fn_802BF0C0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_802C6B60(s32, void *, s32, s32, void (*)(s32, s32));
+    M2C_UNK memset(void *, s32, s32);
+    extern u8 lbl_804A6B90[];
+    extern u8 lbl_804A6C88[];
+
+    if (arg1 == 0) {
+        M2C_FIELD(lbl_804A6B90, u32 *, 4) = (lbl_804A6C88[0] << 24) | (lbl_804A6C88[1] << 16) | (lbl_804A6C88[2] << 8) | lbl_804A6C88[3];
+        memset(lbl_804A6C88, 0, 0x10);
+        fn_802C6B60(3, lbl_804A6C88, 0x60, 0x10, fn_802BF070);
+    }
+}
+
 s32 fn_802BF460(void) {
     extern s32 lbl_80570310;
     return lbl_80570310;
@@ -3126,20 +3139,21 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     extern void *__GXData;
     void *gx;
     u32 reg;
+    s32 id = arg0 + 0x10;
 
     reg = 0;
     reg = __rlwimi(reg, arg1, 0, 30, 31);
     reg = __rlwimi(reg, arg2, 2, 28, 29);
     reg = __rlwimi(reg, arg3, 4, 25, 27);
     reg = __rlwimi(reg, arg9, 7, 23, 24);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    gx = __GXData;
     reg = __rlwimi(reg, arg4, 9, 19, 22);
     reg = __rlwimi(reg, arg5, 13, 16, 18);
     reg = __rlwimi(reg, arg6, 16, 13, 15);
     reg = __rlwimi(reg, arg8, 19, 12, 12);
     reg = __rlwimi(reg, arg7, 20, 11, 11);
-    reg = __rlwimi(reg, arg0 + 0x10, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
+    reg = __rlwimi(reg, id, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
@@ -5035,8 +5049,7 @@ void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
     hdr = M2C_FIELD(arg0, void **, 0xC);
     table = (s32 *)((u8 *)hdr + M2C_FIELD(hdr, s32 *, 0x10));
     for (; i < M2C_FIELD(hdr = M2C_FIELD(arg0, void **, 0xC), u16 *, 0xE); i++) {
-        hdr = (u8 *)hdr + table[i];
-        if (M2C_FIELD(hdr, u8 *, 0x15) == 1 && fn_80325150(&arg1->list) != 0) {
+        if (M2C_FIELD((u8 *)hdr + table[i], u8 *, 0x15) == 1 && fn_80325150(&arg1->list) != 0) {
             s32 off = i * 16;
             hdr = (u8 *)M2C_FIELD(arg0, void **, 0x18) + off;
             M2C_FIELD(hdr, void **, 8) = arg0;
