@@ -66,7 +66,9 @@ typedef struct ConnEntry {
     u16 handle;
     u8 pad_24[0x3F0];
     void (*callback)(u16);
-    u8 pad_418[0x60];
+    u8 pad_418[0x5A];
+    u16 status;
+    u8 pad_474[4];
 } ConnEntry;
 
 typedef struct DSPTask {
