@@ -6,6 +6,17 @@ volatile u32 __IPCRegs[8] : 0xCD000000;
 
 extern u8 Scb_804EE300[84];
 
+typedef struct HeapCell {
+    struct HeapCell *next;
+    struct HeapCell *prev;
+} HeapCell;
+
+typedef struct HeapDesc {
+    s32 unk0;
+    s32 unk4;
+    HeapCell *unk8;
+} HeapDesc;
+
 typedef struct OSMutex {
     u8 queue[8];
     void *thread;
@@ -3041,6 +3052,37 @@ void __OSStartPlayRecord(void) {
     }
 }
 
+void __OSInitNet(void) {
+    s32 NWC24SuspendScheduler(void);
+    s32 NWC24iPrepareShutdown(void);
+    s32 NWC24iSynchronizeRtcCounter(s32);
+    void OSReport(const char *, ...);
+    extern s32 __OSInIPL;
+    u8 rev[0x10];
+    s32 result;
+
+    __OSGetIOSRev(rev);
+    if (rev[1] <= 4 || rev[1] == 9) {
+        return;
+    }
+    result = NWC24iPrepareShutdown();
+    if (result != 0) {
+        if (result < 0) {
+            OSReport("Failed to register network shutdown function. %d\n", result);
+        }
+        result = NWC24SuspendScheduler();
+        if (result < 0) {
+            OSReport("Failed to suspend the WiiConnect24 scheduler. %d\n", result);
+        }
+    }
+    if (__OSInIPL == 0) {
+        result = NWC24iSynchronizeRtcCounter(0);
+        if (result != 0) {
+            OSReport("Failed to synchronize time with network resource managers. %d\n", result);
+        }
+    }
+}
+
 s32 fn_80356640(s32 arg0, s32 *arg1) {
     extern s32 lbl_805707DC;
     if (arg1 != NULL) {
@@ -3354,6 +3396,29 @@ u8 fn_80359090(void) {
 s32 fn_803590F0(s32 arg0) {
     M2C_UNK fn_80358690(s32, u32);
     return fn_80358690(arg0, 0x1F);
+}
+
+s8 fn_80359270(void) {
+    typedef struct {
+        s8 code;
+        char str[4];
+    } AreaEntry;
+    s32 fn_8021C530(const char *, const char *);
+    s32 fn_80359100(char *, char *, s32);
+    extern AreaEntry lbl_80435778[];
+    extern char lbl_8056FA88[];
+    AreaEntry *e = lbl_80435778;
+    s8 code;
+    char buf[4];
+
+    if (fn_80359100(lbl_8056FA88, buf, 4) != 0) {
+        for (; (code = e->code) != -1; e++) {
+            if (fn_8021C530(e->str, buf) == 0) {
+                return code;
+            }
+        }
+    }
+    return -1;
 }
 
 s32 fn_80359300(void) {
