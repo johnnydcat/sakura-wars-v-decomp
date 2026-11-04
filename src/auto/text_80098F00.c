@@ -460,7 +460,6 @@ s32 fn_80099F74(void *arg0) {
 #pragma pop
 
 #pragma push
-#pragma dont_inline on
 s32 fn_80099F84(s32 *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_8037EDD0(s32, void *, u32);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
