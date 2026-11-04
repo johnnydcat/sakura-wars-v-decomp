@@ -6026,13 +6026,15 @@ M2C_UNK fn_80244ED8(s32 arg0) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     extern MsgHook lbl_80460F58[];
     extern u8 lbl_80460E58[];
+    void (*cb)(s32, u8 *);
 
     if (arg0 == 0) {
         lbl_80460F58->func(lbl_80460F58->arg, NULL);
     } else {
         fn_80249920((s32) lbl_80460E58, 0x100, arg0, 0xFF);
-        if (lbl_80460F58->func != NULL) {
-            lbl_80460F58->func(lbl_80460F58->arg, lbl_80460E58);
+        cb = lbl_80460F58->func;
+        if (cb != NULL) {
+            cb(lbl_80460F58->arg, lbl_80460E58);
         }
     }
 }
@@ -9612,6 +9614,29 @@ void fn_80274CB4(s32 arg0) {
 
 s32 fn_80274DEC(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x2024), s32 *, 0x20);
+}
+
+s32 fn_80274DF8(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80272BE8();
+    M2C_UNK fn_80272D98();
+    M2C_UNK fn_8025A244(s32, s32, s32);
+    s32 var_r3;
+
+    if (arg0 == NULL) {
+        var_r3 = 0;
+    } else {
+        if (fn_80272D98() != 0) {
+            return fn_80272BE8(0, 0xFF000181);
+        }
+        var_r3 = *M2C_FIELD(arg0, s32 **, 0x2068);
+    }
+    if (arg1 == 5) {
+        arg2 = 0;
+    }
+    if (fn_8025A244(var_r3, arg1, arg2) != 0) {
+        return fn_80272BE8(arg0, 0xFF000F12);
+    }
+    return 0;
 }
 
 #pragma dont_inline on
