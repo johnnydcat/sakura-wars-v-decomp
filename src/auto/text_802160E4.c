@@ -7689,6 +7689,8 @@ s32 fn_80272E84(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return 0;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_80272F0C(void) {
     s32 fn_8026DA70(s32, void *);
     extern u8 lbl_80477598[];
@@ -7700,8 +7702,7 @@ s32 fn_80272F0C(void) {
     lbl_80477F28[0] = 0;
     return 0;
 }
-
-#pragma use_lmw_stmw reset
+#pragma pop
 
 s32 fn_80272F64(void) {
     M2C_UNK fn_8026DBE0();
