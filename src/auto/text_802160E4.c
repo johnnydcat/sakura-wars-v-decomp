@@ -9096,6 +9096,14 @@ void fn_8028678C(s32 arg0) {
     }
 }
 
+void fn_80286844(void) {
+    extern volatile s32 lbl_8048A028[];
+
+    inline_decrement(lbl_8048A028);
+    if (lbl_8048A028[0] < 0) {
+        lbl_8048A028[0] = 0;
+    }
+}
 
 s32 fn_802868B4(void) {
     extern u64 lbl_8048A030[];
