@@ -22,6 +22,22 @@ typedef struct {
     s32 type;
 } Variant;
 
+typedef struct {
+    u64 value;
+} ScrHash;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+} ScrKey;
+
+#pragma cplusplus on
+struct ScrObj {
+    virtual ~ScrObj();
+};
+extern "C" void fn_8000D810();
+#pragma cplusplus reset
+
 u32 strlen(const char *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 
