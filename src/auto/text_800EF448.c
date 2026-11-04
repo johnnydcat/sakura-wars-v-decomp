@@ -10657,6 +10657,18 @@ void fn_80121E30(void) {
 
 }
 
+void fn_80121E98(void *arg0) {
+    M2C_UNK fn_8018DBE0();
+    M2C_UNK fn_801B4100(s32, s32, s32);
+    M2C_UNK fn_801C19FC(s32);
+
+    fn_8018DBE0(arg0);
+    fn_801B4100(M2C_FIELD(arg0, s32 *, 0x4C), 0xC35A, -1);
+    if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
+        fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
+    }
+}
+
 #pragma dont_inline on
 s32 fn_801225D8(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
