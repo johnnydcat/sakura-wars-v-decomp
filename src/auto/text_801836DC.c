@@ -6628,6 +6628,18 @@ s32 fn_801C29B0(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+void fn_801C2AEC(void *arg0, const void *arg1) {
+    M2C_UNK fn_80149EE8(s32, s32);
+    M2C_UNK fn_8014D518(s32, s32);
+    M2C_UNK fn_801578CC(s32, s32);
+    M2C_UNK fn_8015FF18(s32, s32);
+
+    fn_8014D518(M2C_FIELD(arg0, s32 *, 0x80), M2C_FIELD(arg1, const s32 *, 0x48));
+    fn_80149EE8(M2C_FIELD(arg0, s32 *, 0x84), M2C_FIELD(arg1, const s32 *, 0x58));
+    fn_801578CC(M2C_FIELD(arg0, s32 *, 0x8C), M2C_FIELD(arg1, const s32 *, 0x4C));
+    fn_8015FF18(M2C_FIELD(arg0, s32 *, 0x90), M2C_FIELD(arg1, const s32 *, 0x50));
+}
+
 void fn_801C2F74(void *arg0) {
     void *temp_r4;
 
