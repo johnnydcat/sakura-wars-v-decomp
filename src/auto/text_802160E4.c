@@ -1376,6 +1376,13 @@ M2C_UNK fn_80233268(s32 arg0) {
     fn_802371E8();
 }
 
+void fn_80233404(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern u8 lbl_804536C8[0x3C0];
+
+    memset(lbl_804536C8, 0, 0x3C0);
+}
+
 void fn_80233568(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, s16 *, 0x28) = (s16) M2C_FIELD(arg1, s16 *, 0);
     M2C_FIELD(arg0, s16 *, 0x2A) = (s16) M2C_FIELD(arg2, s16 *, 0);
