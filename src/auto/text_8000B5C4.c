@@ -14067,8 +14067,8 @@ f32 fn_8005BEE0(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 M2C_UNK fn_8005BF7C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
     extern u8 lbl_803E6DB8[];
-    extern f32 lbl_80571620;
-    extern f32 lbl_80571624;
+    extern const f32 lbl_80571620;
+    extern const f32 lbl_80571624;
     u32 raw;
     s32 type;
 
@@ -14142,7 +14142,7 @@ void fn_8005C0D0(void *arg0) {
 void fn_8005C178(void *arg0, f32 farg0) {
     M2C_UNK fn_8005C330(void *);
     void fn_803A12B0(void *, void *, f32);
-    extern f32 lbl_80571620;
+    extern const f32 lbl_80571620;
     typedef struct {
         f32 x;
         f32 y;
