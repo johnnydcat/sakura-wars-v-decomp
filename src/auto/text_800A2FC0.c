@@ -7600,6 +7600,28 @@ void fn_800DD110(void *arg0) {
     }
 }
 
+void fn_800DE1F8(void *arg0) {
+    M2C_UNK fn_800086F8(void);
+    M2C_UNK fn_800160A8(s32);
+    M2C_UNK fn_800DE768(void *);
+    extern Triple lbl_803EDA64;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
+    case 0:
+        fn_800D8848(1);
+        fn_800086F8();
+        fn_800D9CB4(0);
+        fn_800160A8(0x44C);
+        M2C_FIELD(arg0, s32 *, 0x4C) += 1;
+        break;
+    case 1:
+        fn_800DE768(arg0);
+        M2C_FIELD(arg0, Triple *, 0x34) = lbl_803EDA64;
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        break;
+    }
+}
+
 void fn_800DF8CC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x34) = 6;
 }
