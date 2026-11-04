@@ -3935,6 +3935,7 @@ extern "C" void fn_801A6E38(void *arg0, s32 arg1) {
         p += 4;
     }
 }
+#pragma cplusplus reset
 
 s32 fn_801A6F24(void) {
     extern void *lbl_8056FFBC;
