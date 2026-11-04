@@ -1802,6 +1802,19 @@ s32 fn_8037C1B8(s32 arg0) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_8037C364(void *arg0) {
+    Obj *p;
+
+    for (p = M2C_FIELD(arg0, Obj **, 0x14); p != NULL; p = M2C_FIELD(p, Obj **, 0x18)) {
+        if (!(M2C_FIELD(p, s32 *, 4) & 0x80000000) && p->slot1() != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 void fn_8037C460(void *arg0, void *arg1) {
     void *temp_r5;
 
