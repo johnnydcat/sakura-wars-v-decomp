@@ -29,6 +29,22 @@ typedef struct HeapDesc {
     HeapCell *unk8;
 } HeapDesc;
 
+static inline s32 NWC24iOpenResourceManager(const char *path, s32 *fd, s32 flags) {
+    s32 IOS_Open(const char *, s32);
+
+    if (fd == NULL) {
+        return -3;
+    }
+    *fd = IOS_Open(path, flags);
+    if (*fd < 0) {
+        if (*fd == -6) {
+            return -0x1D;
+        }
+        return -0x2A;
+    }
+    return 0;
+}
+
 typedef struct OSMutex {
     u8 queue[8];
     void *thread;
@@ -1935,6 +1951,28 @@ s32 fn_8034B500(void *arg0) {
 void fn_8034B510(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = -1;
+}
+
+void fn_8034B780(s32 arg0, void *arg1) {
+    extern HeapDesc *lbl_80570708;
+    s32 fn_8034B5D0(s32, HeapCell *);
+    HeapCell *cell;
+    HeapDesc *desc;
+    HeapCell *head;
+
+    cell = (HeapCell *) ((u8 *) arg1 - 0x20);
+    desc = &lbl_80570708[arg0];
+    head = desc->unk8;
+    if (cell->prev != NULL) {
+        cell->prev->next = cell->next;
+    }
+    if (cell->next == NULL) {
+        head = cell->prev;
+    } else {
+        cell->next->prev = cell->prev;
+    }
+    desc->unk8 = head;
+    desc->unk4 = fn_8034B5D0(desc->unk4, cell);
 }
 
 s32 OSGetMEM1ArenaHi(void) {
