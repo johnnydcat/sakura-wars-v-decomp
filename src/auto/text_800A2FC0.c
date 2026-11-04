@@ -74,24 +74,31 @@ void *fn_800A3064(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
-extern "C" M2C_UNK fn_800A9274(void *, s32 *, s32, s32);
-extern "C" M2C_UNK fn_8009BBE4(void *);
-extern "C" M2C_UNK fn_80099DE4(void *, s32);
-extern "C" void fn_800A311C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+#pragma use_lmw_stmw on
+void fn_800A311C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    M2C_UNK fn_800A9274(void *, s32 *, s32, s32);
+    M2C_UNK fn_8009BBE4(void *);
+    M2C_UNK fn_80099DE4(void *, s32);
     extern const s32 lbl_803B8C38[10];
-    s32 sp8[10] = {
-        lbl_803B8C38[0], arg1, lbl_803B8C38[2], arg2, lbl_803B8C38[4],
-        arg4, lbl_803B8C38[6], arg3, lbl_803B8C38[8], arg3
-    };
+    s32 sp8[10];
 
+    sp8[0] = lbl_803B8C38[0];
+    sp8[1] = arg1;
+    sp8[2] = lbl_803B8C38[2];
+    sp8[3] = arg2;
+    sp8[4] = lbl_803B8C38[4];
+    sp8[5] = arg4;
+    sp8[6] = lbl_803B8C38[6];
+    sp8[7] = arg3;
+    sp8[8] = lbl_803B8C38[8];
+    sp8[9] = arg3;
     fn_800A9274((char *) arg0 + 0x34, sp8, 5, 0x10000);
     fn_8009BBE4((char *) arg0 + 0x34);
     fn_80099DE4((char *) arg0 + 0x4C, arg3);
     M2C_FIELD(arg0, s32 *, 0x60) = arg5;
     M2C_FIELD(arg0, s32 *, 0x64) = arg6;
 }
-#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 
 void fn_800A3420(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800A3568();
