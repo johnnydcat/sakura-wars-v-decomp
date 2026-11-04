@@ -35,6 +35,12 @@ void fn_800A3458(s32 arg0, s32 arg1, s32 arg2) {
     fn_800A3568(arg0, (u8 *) lbl_803B8C08 + 0x10, arg1, arg2);
 }
 
+void fn_800A3470(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800A375C();
+    extern s32 lbl_803B8C08[12];
+    fn_800A375C(arg0, (u8 *) lbl_803B8C08 + 0x10, arg1);
+}
+
 void fn_800A34C0(u8 *arg0, const u8 *arg1) {
     void fn_8009C378(void *, const void *);
     u32 temp = M2C_FIELD(arg1, u32 *, 8);
