@@ -3583,6 +3583,33 @@ s32 fn_801A16F8(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+s32 fn_801A1760(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    M2C_UNK fn_8000ED4C(char *, ...);
+    s32 fn_801A0C08();
+    extern const char lbl_803C2BB0[];
+
+    switch (arg1) {
+    case 0:
+        goto fail;
+    case 1:
+        if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x50)) != 0) {
+            break;
+        }
+        goto fail;
+    case 2:
+        if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x4C)) != 0) {
+            break;
+        }
+    fail:
+        fn_8000ECA8(lbl_803C2BB0 + 0xC1, arg1);
+        return 1;
+    }
+    fn_8000ED4C((char *) lbl_803C2BB0 + 0xEE);
+    M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+    return 0;
+}
+
 #pragma push
 #pragma dont_inline off
 s32 fn_801A1818(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
