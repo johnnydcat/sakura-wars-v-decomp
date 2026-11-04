@@ -175,6 +175,33 @@ s32 fn_80295BA0(void *arg0, void *arg1) {
     return M2C_FIELD(arg0, u16 *, 0x34) != M2C_FIELD(arg1, u16 *, 0x16);
 }
 
+void fn_802963D0(void *arg0, u16 *arg1) {
+    typedef struct {
+        u16 value;
+        u16 zero;
+    } Pair;
+    M2C_UNK fn_80297320(void *, Pair *);
+    Pair buf[8];
+
+    buf[0].value = arg1[0];
+    buf[0].zero = 0;
+    buf[1].value = arg1[1];
+    buf[1].zero = 0;
+    buf[2].value = arg1[2];
+    buf[2].zero = 0;
+    buf[3].value = arg1[3];
+    buf[3].zero = 0;
+    buf[4].value = arg1[4];
+    buf[4].zero = 0;
+    buf[5].value = arg1[5];
+    buf[5].zero = 0;
+    buf[6].value = arg1[6];
+    buf[6].zero = 0;
+    buf[7].value = arg1[7];
+    buf[7].zero = 0;
+    fn_80297320(arg0, buf);
+}
+
 void *fn_802976A0(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     void *fn_80297730(void *, s32);
@@ -260,6 +287,7 @@ void fn_802977D0(u8 *arg0, u8 *arg1, u32 arg2) {
         arg0[0x24] = 1;
     }
 }
+#pragma dont_inline reset
 
 void *fn_80297E30(void *arg0) {
     M2C_UNK fn_802980B0();
