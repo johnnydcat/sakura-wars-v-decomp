@@ -8,6 +8,7 @@ struct VTask {
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
 };
+extern "C" M2C_UNK fn_8000D810(void *);
 struct VRelease {
     u8 pad[4];
     virtual void release(s32 arg);
@@ -528,8 +529,6 @@ M2C_UNK fn_800A60B4(void *arg0) {
     M2C_UNK fn_8009AE54();
     s32 flags;
     void *temp;
-    void *temp2;
-    void *temp3;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
     if (flags & 0x1000) {
@@ -541,12 +540,12 @@ M2C_UNK fn_800A60B4(void *arg0) {
         if (temp != NULL && !(M2C_FIELD(temp, s32 *, 4) & 0x08000000)) {
             fn_800A5274(temp, 0);
         }
-        temp2 = M2C_FIELD(arg0, void **, 0x18);
-        if (temp2 == NULL || (M2C_FIELD(temp2, s32 *, 4) & 0x08000000)) {
-            temp3 = M2C_FIELD(arg0, void **, 0x18);
+        temp = M2C_FIELD(arg0, void **, 0x18);
+        if (temp == NULL || (M2C_FIELD(temp, s32 *, 4) & 0x08000000)) {
             M2C_FIELD(arg0, s32 *, 4) |= 0x08000000;
-            if (temp3 != NULL) {
-                fn_8009AE54((u8 *) arg0 + 0x20, (u8 *) temp3 + 0x63C);
+            temp = M2C_FIELD(arg0, void **, 0x18);
+            if (temp != NULL) {
+                fn_8009AE54((u8 *) arg0 + 0x20, (u8 *) temp + 0x63C);
             }
         }
     }
