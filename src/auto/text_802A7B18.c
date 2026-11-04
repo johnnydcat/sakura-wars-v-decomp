@@ -46,6 +46,24 @@ void fn_802A7FC0(s32 arg0, s32 arg1) {
     fn_80351AB0(temp_r31);
 }
 
+void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    void *memset(void *, s32, u32);
+    s32 level;
+
+    if (arg3 != 0) {
+        level = OSDisableInterrupts();
+        M2C_FIELD(arg0, s32 *, 0) = arg1;
+        M2C_FIELD(arg0, u32 *, 4) = arg2;
+        M2C_FIELD(arg0, u32 *, 8) = arg2 / arg3;
+        M2C_FIELD(arg0, u32 *, 0xC) = arg3;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        memset((u8 *) arg0 + 0x14, 0, 4);
+        OSRestoreInterrupts(level);
+    }
+}
+
 void fn_802A8310(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
