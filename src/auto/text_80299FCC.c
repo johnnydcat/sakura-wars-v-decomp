@@ -543,6 +543,7 @@ void *fn_8029E400(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline on
 void fn_8029E460(void *arg0, s32 arg1) {
     void *fn_8029CE60(s32);
     void *p;
@@ -787,6 +788,7 @@ extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma cplusplus off
 
+#pragma dont_inline on
 void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
@@ -796,7 +798,7 @@ void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     M2C_FIELD(arg0, u8 *, 0x289) = 1;
 }
-
+#pragma dont_inline off
 void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_80298C10(void *, s32);
     M2C_UNK fn_8029FD30(void *, s32, s32);
