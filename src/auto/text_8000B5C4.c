@@ -2177,6 +2177,23 @@ s32 fn_80017BB0(void) {
     return lbl_8056FD58;
 }
 
+void fn_80017BB8(void) {
+    M2C_UNK fn_8000ECA8(const void *, ...);
+    s32 fn_8037047C(void (*)(void));
+    void fn_80017C44(void);
+    extern const u8 lbl_803B75C0[];
+    extern s32 lbl_8056FD60;
+    extern s32 lbl_8056FD64;
+    extern s32 lbl_8056FD68;
+    extern s32 lbl_8056FD6C;
+
+    lbl_8056FD64 = 0;
+    lbl_8056FD68 = 0;
+    lbl_8056FD6C = 0;
+    lbl_8056FD60 = fn_8037047C(fn_80017C44);
+    fn_8000ECA8(lbl_803B75C0);
+}
+
 void fn_80017C04(void) {
     M2C_UNK fn_8000ECA8(const void *, ...);
     M2C_UNK fn_803704CC(s32);
