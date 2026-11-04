@@ -14329,7 +14329,7 @@ s32 fn_80147AE4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80147B04(void *arg0) {
     M2C_UNK fn_8001AE30(s32);
     s32 fn_8001B544(s32);
-    extern f32 lbl_80572EE8;
+    extern const f32 lbl_80572EE8;
     M2C_UNK (*temp_r12)(void *);
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000) && !(M2C_FIELD(arg0, f32 *, 0x38) > lbl_80572EE8) && (fn_8001B544(M2C_FIELD(arg0, s32 *, 0x34)) != 0)) {
