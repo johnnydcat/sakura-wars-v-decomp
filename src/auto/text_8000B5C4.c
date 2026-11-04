@@ -1157,8 +1157,7 @@ extern "C" void fn_8000DB98(void *arg0) {
     void *node;
     void *entry;
     void *child;
-    void *obj;
-    void (*fn)(void *, s32);
+    DelObj10 *obj;
 
     child = M2C_FIELD(arg0, void **, 0x18);
     if (child != NULL) {
@@ -1167,12 +1166,8 @@ extern "C" void fn_8000DB98(void *arg0) {
             M2C_FIELD(entry, u16 *, 0x1C) |= 0x8000;
         }
         fn_8038283C(M2C_FIELD(arg0, void **, 0x18));
-        obj = M2C_FIELD(arg0, void **, 0x18);
-        if (obj != NULL) {
-            fn = (void (*)(void *, s32)) M2C_FIELD(obj, void ***, 0x10);
-            fn = (void (*)(void *, s32)) M2C_FIELD((void *) fn, void **, 8);
-            fn(obj, 1);
-        }
+        obj = M2C_FIELD(arg0, DelObj10 **, 0x18);
+        delete obj;
         M2C_FIELD(arg0, void **, 0x18) = NULL;
     }
     node = M2C_FIELD(arg0, void **, 0x14);
