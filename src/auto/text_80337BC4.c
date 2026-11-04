@@ -444,6 +444,29 @@ void fn_8033A4B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = (temp_r4 + M2C_FIELD(temp_r5, s16 *, 2)) << 16;
 }
 
+void fn_8033A520(void *arg0) {
+    u32 fn_802158B4(f32);
+    f32 fn_8033A3A0(void *);
+    extern f32 lbl_803D8568;
+    u32 temp_r3;
+    u8 *temp_r5;
+
+    temp_r3 = fn_802158B4(lbl_803D8568 * (M2C_FIELD(arg0, f32 *, 0x24) * fn_8033A3A0(arg0)));
+    M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u16 *, 0x30) = 1;
+    temp_r5 = M2C_FIELD(arg0, u8 **, 4);
+    M2C_FIELD(temp_r5, u16 *, 0xCE) = temp_r3 >> 16;
+    M2C_FIELD(temp_r5, u16 *, 0xD0) = temp_r3;
+    M2C_FIELD(temp_r5, u16 *, 0xD2) = 0;
+    M2C_FIELD(temp_r5, u16 *, 0xD4) = 0;
+    M2C_FIELD(temp_r5, u16 *, 0xD6) = 0;
+    M2C_FIELD(temp_r5, u16 *, 0xD8) = 0;
+    M2C_FIELD(temp_r5, u16 *, 0xDA) = 0;
+    temp_r5 = M2C_FIELD(arg0, u8 **, 4);
+    M2C_FIELD(temp_r5, s32 *, 0x1C) &= ~0x20000;
+    temp_r5 = M2C_FIELD(arg0, u8 **, 4);
+    M2C_FIELD(temp_r5, s32 *, 0x1C) |= 0x10001;
+}
+
 void fn_8033A5C0(void *arg0) {
     u32 fn_802158B4(f32);
     f32 fn_8033A3A0(void *);
@@ -1120,6 +1143,12 @@ void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     if (arg0 & 2) {
         *arg3 |= 2;
     }
+}
+
+s32 nandIsPrivatePath(const char *path) {
+    s32 fn_8021C64C(const char *, const char *, s32);
+    extern char lbl_804277D0[];
+    return fn_8021C64C(path, lbl_804277D0, 8) == 0;
 }
 
 s32 nandIsInitialized(void) {
