@@ -1,6 +1,11 @@
 /* Functions from 0x801FB044 to 0x801FE4FC, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Holder801F {
+    u8 pad[0x3C];
+    void *items[1];
+} Holder801F;
+
 #pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
