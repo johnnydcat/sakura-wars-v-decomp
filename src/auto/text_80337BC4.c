@@ -796,14 +796,14 @@ void fn_80346480(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT
     f32 tmp;
 
     tmp = lbl_80575520 / (r - l);
-    m[0][0] = lbl_8057552C * tmp * scaleS;
+    m[0][0] = scaleS * (lbl_8057552C * tmp);
     m[0][1] = lbl_80575524;
     m[0][2] = lbl_80575524;
     m[0][3] = (-(r + l) * tmp) * scaleS + transS;
 
     tmp = lbl_80575520 / (t - b);
     m[1][0] = lbl_80575524;
-    m[1][1] = lbl_8057552C * tmp * scaleT;
+    m[1][1] = scaleT * (lbl_8057552C * tmp);
     m[1][2] = lbl_80575524;
     m[1][3] = (-(t + b) * tmp) * scaleT + transT;
 
@@ -3950,6 +3950,28 @@ s32 fn_80363DDC(s32 arg0) {
     }
     return arg0 == (1 << (shift - 1)) ? arg0 : (1 << shift);
 }
+
+#pragma use_lmw_stmw on
+void *fn_80363E1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    extern void *lbl_805709B0;
+    extern s32 lbl_805709B4;
+    s32 fn_8000D760(s32);
+    void *fn_80363FCC(void *, s32, s32, s32, s32, s32);
+    void *obj;
+
+    if (lbl_805709B0 == NULL) {
+        obj = (void *)fn_8000D760(0xE60);
+        if (obj != NULL) {
+            obj = fn_80363FCC(obj, arg0, arg1, arg2, arg3, arg4);
+        }
+        lbl_805709B0 = obj;
+        if (M2C_FIELD(obj, u32 *, 4) & 0x20000000) {
+            lbl_805709B4 = (s32)obj;
+        }
+    }
+    return lbl_805709B0;
+}
+#pragma use_lmw_stmw reset
 
 #pragma dont_inline on
 s32 fn_80363EEC(void) {
