@@ -1233,6 +1233,34 @@ void fn_803091B0(void) {
 
 }
 
+void __DVDClearWaitingQueue(void) {
+    extern DVDQueue WaitingQueue_804E5EB0[4];
+    u32 i;
+
+    for (i = 0; i < 4; i++) {
+        DVDQueue *q = &WaitingQueue_804E5EB0[i];
+        q->next = q;
+        q->prev = q;
+    }
+}
+
+s32 fn_80309200(s32 arg0, DVDQueue *arg1) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern DVDQueue WaitingQueue_804E5EB0[4];
+    M2C_UNK level;
+    DVDQueue *q;
+
+    level = OSDisableInterrupts();
+    q = &WaitingQueue_804E5EB0[arg0];
+    q->prev->next = arg1;
+    arg1->prev = q->prev;
+    arg1->next = q;
+    q->prev = arg1;
+    OSRestoreInterrupts(level);
+    return 1;
+}
+
 s32 fn_8030A080(void) {
     extern s32 FatalFunc_80570548;
     return FatalFunc_80570548 != 0;
@@ -1762,27 +1790,28 @@ void *fn_80317D80(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80317DC0(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_80317DC0(void *arg0) {
     struct It { void *p; } it, end;
-    void *list;
     s32 flag;
+    void *list;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) == 1) {
-        CallSlot01(arg0);
+        ((VSlots *) arg0)->s01();
         flag = 1;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), f32 *, 0x10) = M2C_FIELD(arg0, f32 *, 0xC);
     } else {
         flag = 0;
     }
     list = M2C_FIELD(arg0, void **, 0x20);
-    it = M2C_FIELD(list, struct It *, 0x10);
-    end.p = &M2C_FIELD(list, struct It *, 0x10);
+    it.p = M2C_FIELD(list, void **, 0x10);
+    end.p = (u8 *) list + 0x10;
     while (it.p != end.p) {
-        CallSlot20(M2C_FIELD(it.p, void **, 8), M2C_FIELD(arg0, void **, 0x24), flag, 0);
+        M2C_FIELD(it.p, VSlots **, 8)->s20(M2C_FIELD(arg0, void **, 0x24), flag, 0);
         it.p = M2C_FIELD(it.p, void **, 0);
     }
 }
-
+#pragma cplusplus reset
 s32 fn_80318250(void) {
     return 1;
 }
@@ -2197,6 +2226,65 @@ void fn_8031F750(void) {
 
     fn_8034B500();
     fn_8031A160();
+}
+
+s32 fn_80323B50(void *arg0, void *arg1) {
+    s32 fn_8021C530(void *, s32);
+    extern s32 lbl_80422FF8[];
+    extern s32 lbl_804238F8[];
+    s32 *p;
+    s32 n;
+    s32 result;
+    void *key;
+    s32 i;
+
+    n = M2C_FIELD(arg0, s32 *, 0xC);
+    key = (char *) arg1 + 0xB4;
+    result = -1;
+    p = lbl_80422FF8;
+    for (i = 0; i < n; i++, p++) {
+        if (fn_8021C530(key, *p) == 0) {
+            result = i;
+            break;
+        }
+    }
+    p = lbl_804238F8;
+    for (i = 0; i < 10; i++) {
+        if (fn_8021C530(key, *p) == 0) {
+            result = i + n;
+            break;
+        }
+        p++;
+    }
+    return result;
+}
+
+void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
+    M2C_UNK fn_80320D60(s32, s32, void *);
+    M2C_UNK fn_80321BB0(s32, s32);
+    M2C_UNK fn_80322680(s32, s32);
+    void *a;
+    void *b;
+    s32 c;
+    s32 d;
+
+    a = M2C_FIELD(arg0, void **, 4);
+    b = M2C_FIELD(*(void **) a, void *(**)(void *), 0x28)(a);
+    c = M2C_FIELD(*(void **) b, s32 (**)(void *), 0x64)(b);
+    d = M2C_FIELD(arg0, s32 *, 8);
+    switch (arg2) {
+    case 1:
+        fn_80320D60(d, c, arg3);
+        break;
+    case 2:
+        fn_80321BB0(d, c);
+        break;
+    case 0:
+        if (M2C_FIELD(arg3, s32 *, 0x10) & 0x800) {
+            fn_80322680(d, c);
+        }
+        break;
+    }
 }
 
 u16 fn_80324310(void *arg0) {
