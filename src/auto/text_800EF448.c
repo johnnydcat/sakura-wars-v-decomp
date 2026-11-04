@@ -7031,6 +7031,14 @@ void *fn_8010FD18(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8010FE14(void *arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_80194C34(void *);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2C24);
+    fn_80194C34(arg0);
+}
+
 s32 fn_80110E58(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
