@@ -2070,13 +2070,12 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 
 void fn_80317280(u32 arg0, u32 arg1) {
     extern void *__GXData;
-    u32 reg = 0;
+    u32 reg;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
-    arg1 += 0x156;
-    arg0 += 0x156;
-    reg = __rlwimi(reg, arg0, 31, 22, 31);
-    reg = __rlwimi(reg, arg1, 9, 12, 21);
+    reg = 0;
+    reg = __rlwimi(reg, arg0 + 0x156, 31, 22, 31);
+    reg = __rlwimi(reg, arg1 + 0x156, 9, 12, 21);
     reg = __rlwimi(reg, 0x59, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
@@ -2617,11 +2616,13 @@ s32 fn_80323B50(void *arg0, void *arg1) {
     s32 fn_8021C530(void *, s32);
     extern s32 lbl_80422FF8[];
     extern s32 lbl_804238F8[];
+    s32 *q;
+    s32 *p;
     s32 n;
     s32 result;
     void *key;
+    s32 j;
     s32 i;
-    s32 *p;
 
     n = M2C_FIELD(arg0, s32 *, 0xC);
     key = (char *) arg1 + 0xB4;
@@ -2633,13 +2634,13 @@ s32 fn_80323B50(void *arg0, void *arg1) {
             break;
         }
     }
-    p = lbl_804238F8;
-    for (i = 0; i < 10; i++) {
-        if (fn_8021C530(key, *p) == 0) {
-            result = i + n;
+    q = lbl_804238F8;
+    for (j = 0; j < 10; j++) {
+        if (fn_8021C530(key, *q) == 0) {
+            result = j + n;
             break;
         }
-        p++;
+        q++;
     }
     return result;
 }
