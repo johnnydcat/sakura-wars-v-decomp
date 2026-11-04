@@ -6925,6 +6925,23 @@ void fn_8010FA74(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+void fn_8010FAB0(s32 arg0) {
+    M2C_UNK fn_801B4334(s32, s32);
+    s32 fn_8010FC24();
+    M2C_UNK fn_803ABC68(void *);
+    s32 p;
+
+    p = fn_801B4334(arg0, 0x30D40);
+    if (p != 0) {
+        if (fn_8010FC24(arg0) == 0) {
+            M2C_FIELD(p, s32 *, 0xE8) |= 8;
+            return;
+        }
+        M2C_FIELD(p, s32 *, 0xE8) &= ~8;
+        fn_803ABC68((void *)arg0);
+    }
+}
+
 s32 fn_8010FB2C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
     void *fn_8010FC64();
