@@ -100,8 +100,6 @@ struct VOpen {
     virtual void v4();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void v8();
     virtual s32 slot24(s32);
     u8 pad14[0x1C];
     u8 file[0x4C];
