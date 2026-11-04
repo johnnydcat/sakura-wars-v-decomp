@@ -1154,7 +1154,7 @@ void *fn_8000DA24(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" DB98_T fn_8000DB98(void *arg0) {
+extern "C" void fn_8000DB98(void *arg0) {
     void *node;
     void *entry;
     void *child;
