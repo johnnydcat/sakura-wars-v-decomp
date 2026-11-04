@@ -8117,8 +8117,8 @@ s64 fn_803ADAB8(s32 *arg0, s32 arg1) {
             s32 lo;
         } s;
     } ret;
-    s32 entry[4];
     s32 info[4];
+    s32 entry[4];
     u8 *next;
 
     ret.s.hi = 3;
@@ -8129,18 +8129,19 @@ s64 fn_803ADAB8(s32 *arg0, s32 arg1) {
     next = (u8 *) info[1];
     for (;;) {
         if (fn_803ADE54((u8 **) arg0, entry, next) == 0) {
-            return ret.v;
+            break;
         }
         {
             s32 match = fn_8021C530(fn_803ADFC8(arg0, entry[1]), arg1) == 0;
 
             if (match) {
                 fn_803ADC1C((u8 **) arg0, &ret, entry[0], (u8 *) entry[2]);
-                return ret.v;
+                break;
             }
         }
         next = (u8 *) entry[3];
     }
+    return ret.v;
 }
 
 s32 fn_803ADB7C(s32 *arg0, s32 arg1) {
