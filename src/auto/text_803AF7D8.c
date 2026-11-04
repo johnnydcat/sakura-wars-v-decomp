@@ -93,6 +93,32 @@ s32 fn_803AF7D8(void) {
     return 0x5000;
 }
 
+void *fn_803AF7E0(void *arg0, void *arg1, s32 arg2) {
+    u32 fn_8037EF34(u32);
+    void fn_803AFB14(void *);
+    extern u8 lbl_80439FA0[];
+    extern const u8 lbl_803DBE38[];
+    u32 x;
+    s32 zero = 0;
+
+    M2C_FIELD(arg0, s32 *, 4) = zero;
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 8) = zero;
+    M2C_FIELD(arg0, s32 *, 0xC) = zero;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80439FA0;
+    x = fn_8037EF34(0x53464441);
+    M2C_FIELD(arg0, u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    fn_803AFB14(arg0);
+    if (arg2 == 0) {
+        M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
+        return arg0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x14) = zero;
+    M2C_FIELD(arg0, void **, 0x18) = arg1 ? arg1 : (void *) lbl_803DBE38;
+    M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
+    return arg0;
+}
+
 void *fn_803AF8BC(void *arg0, s32 arg1, s32 arg2) {
     u32 fn_8037EF34(u32);
     void fn_803AFB14(void *);
@@ -247,10 +273,12 @@ void *fn_803AFFB8(void *arg0, s32 arg1) {
     extern u8 lbl_80439FB0[];
     extern const char lbl_803DBE70[];
     extern u8 lbl_803DF4E0[];
+    s32 state;
 
     if (arg0 != NULL) {
+        state = M2C_FIELD(arg0, s32 *, 0x14);
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439FB0;
-        if (M2C_FIELD(arg0, s32 *, 0x14) >= 0) {
+        if (state >= 0) {
             fn_80379EB8(lbl_803DBE70);
         }
         fn_803B0F48((s32) arg0);
