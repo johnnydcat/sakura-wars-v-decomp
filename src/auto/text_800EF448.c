@@ -4070,8 +4070,8 @@ void *fn_800FD3D0(void *arg0, s32 arg1) {
     extern u8 lbl_803F9AA0[];
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x10) = lbl_803F9AA0;
-        M2C_FIELD(arg0, void **, 0x34) = lbl_803F9AA0 + 0x38;
+        ((void **) arg0)[4] = lbl_803F9AA0;
+        ((void **) arg0)[13] = lbl_803F9AA0 + 0x38;
         fn_801B3A84((s32) arg0, 0x4E20);
         if (arg0 != NULL) {
             fn_80174E6C((char *) arg0 + 0x2E0, -1);
@@ -17831,6 +17831,27 @@ void *fn_8013E800(void *arg0, void *arg1, s32 arg2) {
     return arg0;
 }
 
+#pragma dont_inline on
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8013E878(void *arg0, s32 arg1) {
+    extern u8 lbl_80400D3C[];
+    extern u8 lbl_803BF650[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80400D3C;
+        M2C_FIELD(arg0, void **, 0x14) = lbl_80400D3C + 0xC;
+        M2C_FIELD(arg0, ActorVt **, 0x2C)->v45(0x19);
+        fn_8000ECA8(lbl_803BF650 + 0x1E);
+        fn_80147574(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma cplusplus reset
+#pragma dont_inline off
+
 s32 fn_8013F544(void *arg0, void *arg1) {
     extern const f32 lbl_80572E80;
     extern const f32 lbl_80572E84;
@@ -19021,6 +19042,32 @@ void *fn_801475F8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
     return arg0;
 }
+
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_801476A0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    void fn_80147880(void *);
+    M2C_UNK fn_8019A2F0(void *, s32);
+    extern u8 lbl_804013E8[];
+    extern u8 lbl_803DF4E0[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_804013E8;
+        M2C_FIELD(arg0, u8 **, 0x14) = lbl_804013E8 + 0xC;
+        fn_80147880(arg0);
+        fn_8019A2F0((char *) arg0 + 0x14, 0);
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma pop
 
 #pragma cplusplus on
 extern "C" void fn_80147734(void *arg0) {
