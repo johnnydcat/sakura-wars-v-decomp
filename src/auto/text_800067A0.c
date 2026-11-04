@@ -1501,15 +1501,14 @@ s32 fn_8000B214(void *arg0, u32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_8001ED38_cpp_dummy_unused();
 extern "C" u32 fn_8001ED38(s32);
 extern "C" void fn_8000B2C0(void *arg0, s32 arg1) {
     DelObj4 *obj;
-    s32 zero;
     s32 off;
 
     if (arg1 < 0) {
         u32 i;
+        s32 zero;
         i = 0;
         off = 0;
         zero = 0;
