@@ -1174,16 +1174,16 @@ void fn_80193AE8(s32 arg0) {
 extern "C" void *fn_80193AF0(void *arg0) {
     extern u8 lbl_804058A8[];
     extern f32 lbl_80573438;
-    u8 *vtbl;
+    StateObj *sub;
 
     fn_801BE204(arg0);
-    vtbl = lbl_804058A8;
-    M2C_FIELD(arg0, u8 **, 0x10) = vtbl;
-    M2C_FIELD(arg0, u8 **, 0x34) = vtbl + 0x38;
+    sub = (StateObj *) ((u8 *) arg0 + 0x34);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804058A8;
+    M2C_FIELD(sub, u8 **, 0) = lbl_804058A8 + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x4E544445;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, f32 *, 0x64) = lbl_80573438;
-    ((StateObj *) ((u8 *) arg0 + 0x34))->SetState(0x56);
+    sub->SetState(0x56);
     return arg0;
 }
 #pragma cplusplus reset
@@ -3880,6 +3880,19 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
+
+static inline void *FindFromCursor(void *arg0, void *p) {
+    while (p != NULL) {
+        s32 id = M2C_FIELD(arg0, s32 *, 0x3E4);
+        if (id < 0 || id == M2C_FIELD(p, s32 *, 0xEC)) {
+            M2C_FIELD(arg0, void **, 0x3E8) = p;
+            return p;
+        }
+        p = M2C_FIELD(p, void **, 0xF4);
+    }
+    M2C_FIELD(arg0, void **, 0x3E8) = NULL;
+    return NULL;
+}
 
 void *fn_801B4334(void *arg0, s32 arg1) {
     void *p;
