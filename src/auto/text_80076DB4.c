@@ -69,7 +69,7 @@ f32 fn_8007738C(void) {
     f32 fn_8039E128(f32);
     extern f32 lbl_80571894;
     extern f32 lbl_805718A4;
-    extern f32 lbl_805718A8;
+    extern const f32 lbl_805718A8;
     extern f32 lbl_805718AC;
     extern f32 lbl_805718B0;
     f32 var_f1;
