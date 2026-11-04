@@ -15,6 +15,24 @@ typedef struct {
 #include "stdarg.h"
 #pragma function_align 4
 
+typedef struct ChainOwner {
+    u8 pad0[0x1C];
+    struct ChainObj *unk1C;
+    struct ChainObj *unk20;
+    struct ChainObj *unk24;
+} ChainOwner;
+
+typedef struct ChainObj {
+    u8 pad0[4];
+    s32 flags;
+    u8 pad8[0x28];
+    struct ChainObj *next;
+    struct ChainObj *prev;
+    u8 pad38[4];
+    ChainOwner *owner;
+    u32 unk40;
+} ChainObj;
+
 typedef struct Color4f {
     f32 r;
     f32 g;
@@ -924,9 +942,10 @@ s32 fn_8036AC38(void *arg0) {
     void fn_8036ACC8(void *);
     s32 fn_80372F00();
     void fn_8039E28C(u8 *);
-    void *p;
     s32 count;
+    void *p;
     s32 i;
+    Entry *e;
 
     p = M2C_FIELD(arg0, void **, 0x40);
     if (p != NULL) {
@@ -935,8 +954,9 @@ s32 fn_8036AC38(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x118) = fn_80372F00(count * sizeof(Entry));
         if (M2C_FIELD(arg0, s32 *, 0x118) != 0) {
             for (i = 0; i < count; i++) {
-                M2C_FIELD(arg0, Entry **, 0x118)[i].id = -1;
-                fn_8039E28C(M2C_FIELD(arg0, Entry **, 0x118)[i].unk4);
+                e = &M2C_FIELD(arg0, Entry **, 0x118)[i];
+                e->id = -1;
+                fn_8039E28C(e->unk4);
             }
             return 1;
         }
@@ -3442,6 +3462,37 @@ void fn_80373B18(s32 arg0, s32 arg1) {
     fn_8037D174((void *) arg1, 0);
 }
 
+#pragma auto_inline off
+void fn_80373FB8(void *arg0) {
+    void *temp_r4;
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x80) {
+        temp_r4 = M2C_FIELD(arg0, void **, 0x34);
+        if (temp_r4 != NULL) {
+            M2C_FIELD(temp_r4, void **, 0x30) = M2C_FIELD(arg0, void **, 0x30);
+        } else {
+            M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x1C) = M2C_FIELD(arg0, void **, 0x30);
+        }
+        temp_r4 = M2C_FIELD(arg0, void **, 0x30);
+        if (temp_r4 != NULL) {
+            M2C_FIELD(temp_r4, void **, 0x34) = M2C_FIELD(arg0, void **, 0x34);
+        } else {
+            M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x20) = M2C_FIELD(arg0, void **, 0x34);
+        }
+    } else {
+        temp_r4 = M2C_FIELD(arg0, void **, 0x34);
+        if (temp_r4 != NULL) {
+            M2C_FIELD(temp_r4, void **, 0x30) = M2C_FIELD(arg0, void **, 0x30);
+        } else {
+            M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x24) = M2C_FIELD(arg0, void **, 0x30);
+        }
+        temp_r4 = M2C_FIELD(arg0, void **, 0x30);
+        if (temp_r4 != NULL) {
+            M2C_FIELD(temp_r4, void **, 0x34) = M2C_FIELD(arg0, void **, 0x34);
+        }
+    }
+}
+
 void fn_8037404C(void *arg0) {
     void *temp_r4;
     void *temp_r4_2;
@@ -3471,6 +3522,22 @@ void fn_8037404C(void *arg0) {
 
 s32 fn_803740B8(void) {
     return 0;
+}
+
+s32 fn_803740C0(void *arg0) {
+    s32 fn_803740B8(void);
+    void fn_8037404C(void *);
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x80)) {
+        return 1;
+    }
+    if ((M2C_FIELD(arg0, u32 *, 0x40) & 0xFF000000) != 0xF2000000) {
+        fn_803740B8();
+    }
+    fn_80373FB8(arg0);
+    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & ~0x20000000 & ~0x10F0;
+    fn_8037404C(arg0);
+    return 1;
 }
 
 void fn_803744A8(void *arg0) {
