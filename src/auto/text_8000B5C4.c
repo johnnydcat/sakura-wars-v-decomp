@@ -679,8 +679,8 @@ s32 fn_8000F2F4(s32 arg0) {
     s32 fn_80017BB0(void);
     extern u8 lbl_803B3AE8[];
     s32 base;
-    Entry *entry;
     s32 id;
+    Entry *entry;
 
     base = fn_80017BB0();
     id = fn_800160B0();
@@ -709,7 +709,7 @@ void fn_8000F4B0(s32 arg0) {
     s32 temp;
 
     temp = fn_8000F60C(1);
-    temp = (fn_8000F660(1) + temp) - arg0;
+    temp = (temp + fn_8000F660(1)) - arg0;
     M2C_FIELD(lbl_8043B210, s32 *, 0x58) = temp;
     M2C_FIELD(lbl_8043B210, s32 *, 0x5C) = arg0;
     M2C_FIELD(lbl_8043B210, s32 *, 0x50) = fn_8000F660(1);
