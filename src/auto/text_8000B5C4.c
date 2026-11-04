@@ -5628,6 +5628,19 @@ s32 fn_8002F970(void) {
     return 0xC8;
 }
 
+void fn_8002F978(void *arg0) {
+    void *p;
+    f32 w, z, y, x;
+
+    p = M2C_FIELD(arg0, void **, 0x2C);
+    w = SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0xC));
+    z = SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 8));
+    y = SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 4));
+    x = SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0));
+    SetVec4_80046DF0((f32 *) ((u8 *) arg0 + 0x30), x, y, z, w);
+    M2C_FIELD(arg0, s32 *, 0) |= 0x10000000;
+}
+
 #pragma dont_inline on
 void fn_8002FA04(void *arg0) {
     M2C_UNK fn_80022D84(void *);
@@ -12448,6 +12461,22 @@ s32 fn_800605AC(void *arg0, void *arg1) {
     M2C_FIELD(arg1, void **, 0x48) = (char *) arg0 + 0x70;
     M2C_FIELD(arg0, void **, 0xB4) = arg1;
     return 1;
+}
+
+void fn_800605F0(void *arg0, void *arg1) {
+    void *temp_r3;
+    void *temp_r3_2;
+
+    temp_r3 = M2C_FIELD(arg1, void **, 0x44);
+    if (temp_r3 != NULL) {
+        M2C_FIELD(temp_r3, void **, 0x48) = M2C_FIELD(arg1, void **, 0x48);
+    }
+    temp_r3_2 = M2C_FIELD(arg1, void **, 0x48);
+    if (temp_r3_2 != NULL) {
+        M2C_FIELD(temp_r3_2, void **, 0x44) = M2C_FIELD(arg1, void **, 0x44);
+    }
+    M2C_FIELD(arg1, void **, 0x44) = NULL;
+    M2C_FIELD(arg1, void **, 0x48) = NULL;
 }
 
 #pragma dont_inline off
