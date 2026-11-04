@@ -24,15 +24,12 @@ typedef struct TRKBufferBody {
 } TRKBufferBody;
 
 static inline s32 TRKAppendByte(TRKBufferBody *buffer, u8 value) {
-    s32 err = 0;
-
     if (buffer->position >= 0x880) {
-        err = 0x301;
-    } else {
-        buffer->data[buffer->position++] = value;
-        buffer->length++;
+        return 0x301;
     }
-    return err;
+    buffer->data[buffer->position++] = value;
+    buffer->length++;
+    return 0;
 }
 
 TRKMessageBuffer *TRKGetBuffer(u32 index);
