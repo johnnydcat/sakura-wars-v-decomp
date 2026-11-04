@@ -8,7 +8,7 @@ extern u8 Scb_804EE300[84];
 
 void fn_80338820(void *arg0, s32 arg1);
 void fn_80338860(void *arg0, s32 arg1);
-void fn_803388A0(void *arg0, u8 arg1);
+void fn_803388A0(void *arg0, s32 arg1);
 
 typedef struct Entry44 {
     s32 unk0[5];
