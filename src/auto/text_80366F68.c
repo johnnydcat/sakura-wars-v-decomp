@@ -3166,7 +3166,7 @@ void fn_803744A8(void *arg0) {
 void *fn_803751E4(void *arg0, s32 arg1) {
     M2C_UNK fn_8037A5AC(void *, s32);
     M2C_UNK fn_8000D810(void *);
-    void fn_80375250();
+    s32 fn_80375250();
     extern M2C_UNK lbl_804393A0[14];
 
     if (arg0 != NULL) {
