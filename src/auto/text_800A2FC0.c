@@ -3732,11 +3732,13 @@ void fn_800C8328(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
 void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
+    u32 flags;
     s32 valid;
     s32 value;
 
+    flags = M2C_FIELD(arg0, u32 *, 4);
     M2C_FIELD(arg0, s32 *, 0xB0) = 1;
-    M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+    M2C_FIELD(arg0, u32 *, 4) = flags | 0x80000000;
     valid = 0;
     M2C_FIELD(arg0, s32 *, 0xB4) = arg1;
     if (arg2 >= 0) {
