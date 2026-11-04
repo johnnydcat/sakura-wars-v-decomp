@@ -910,6 +910,44 @@ void fn_80151944(void *arg0) {
     }
 }
 
+void fn_80151C38(void *arg0) {
+    s32 off;
+    s32 i;
+    s32 value;
+    void *entry;
+
+    value = 0;
+    for (i = 0, off = 0; i < M2C_FIELD(arg0, s32 *, 0x64); off += 4, i++) {
+        switch (i) {
+        case 0:
+            value = 0x82;
+            break;
+        case 9:
+            value = 0x50;
+            break;
+        case 1:
+            value = 0x5A;
+            break;
+        case 2:
+            value = 0x78;
+            break;
+        case 0x2C:
+            value = 0x64;
+            break;
+        default:
+            value++;
+            break;
+        }
+        M2C_FIELD(*(void **) (M2C_FIELD(arg0, u8 **, 0x60) + off), s32 *, 0xE8) = value;
+        entry = *(void **) (M2C_FIELD(arg0, u8 **, 0x60) + off);
+        M2C_FIELD(entry, s32 *, 0xF0) |= 0x1000;
+        if (i != 3 && i != 4) {
+            entry = *(void **) (M2C_FIELD(arg0, u8 **, 0x60) + off);
+            M2C_FIELD(entry, s32 *, 0x13C) |= 4;
+        }
+    }
+}
+
 void fn_80151FD4(void *arg0, s32 arg1) {
     M2C_UNK fn_80151CFC(void *, s32, s32);
     s32 fn_801523E0(void *, s32, s32);
