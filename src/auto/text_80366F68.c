@@ -3521,32 +3521,32 @@ void fn_80373B18(s32 arg0, s32 arg1) {
 }
 
 #pragma auto_inline off
-void fn_80373FB8(void *arg0) {
-    void *temp_r4;
+void fn_80373FB8(ChainObj *arg0) {
+    ChainObj *temp_r4;
 
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x80) {
-        temp_r4 = M2C_FIELD(arg0, void **, 0x34);
+    if (arg0->flags & 0x80) {
+        temp_r4 = arg0->prev;
         if (temp_r4 != NULL) {
-            M2C_FIELD(temp_r4, void **, 0x30) = M2C_FIELD(arg0, void **, 0x30);
+            temp_r4->next = arg0->next;
         } else {
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x1C) = M2C_FIELD(arg0, void **, 0x30);
+            arg0->owner->unk1C = arg0->next;
         }
-        temp_r4 = M2C_FIELD(arg0, void **, 0x30);
+        temp_r4 = arg0->next;
         if (temp_r4 != NULL) {
-            M2C_FIELD(temp_r4, void **, 0x34) = M2C_FIELD(arg0, void **, 0x34);
+            temp_r4->prev = arg0->prev;
         } else {
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x20) = M2C_FIELD(arg0, void **, 0x34);
+            arg0->owner->unk20 = arg0->prev;
         }
     } else {
-        temp_r4 = M2C_FIELD(arg0, void **, 0x34);
+        temp_r4 = arg0->prev;
         if (temp_r4 != NULL) {
-            M2C_FIELD(temp_r4, void **, 0x30) = M2C_FIELD(arg0, void **, 0x30);
+            temp_r4->next = arg0->next;
         } else {
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x24) = M2C_FIELD(arg0, void **, 0x30);
+            arg0->owner->unk24 = arg0->next;
         }
-        temp_r4 = M2C_FIELD(arg0, void **, 0x30);
+        temp_r4 = arg0->next;
         if (temp_r4 != NULL) {
-            M2C_FIELD(temp_r4, void **, 0x34) = M2C_FIELD(arg0, void **, 0x34);
+            temp_r4->prev = arg0->prev;
         }
     }
 }
