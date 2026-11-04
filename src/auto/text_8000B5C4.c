@@ -317,6 +317,20 @@ static inline void SetAll_800222C8(void *obj, s32 val) {
     fn_80369E98(M2C_FIELD(obj, s32 *, 0x180), val);
 }
 
+static inline void Apply_800222C8(void *self, s32 slot) {
+    extern s32 lbl_805709A0;
+
+    if (slot < 0) {
+        return;
+    }
+    if (slot < 8) {
+        s32 val = M2C_FIELD(self, s32 **, 0xC)[slot + 1];
+        SetSlot_800222C8((void *) lbl_805709A0, slot, val);
+    } else {
+        SetAll_800222C8((void *) lbl_805709A0, *M2C_FIELD(self, s32 **, 0xC));
+    }
+}
+
 static inline void Release_800140C0(void *p) {
     M2C_UNK fn_80298C10(void *, s32);
 
@@ -5785,12 +5799,14 @@ void fn_80021F4C(void *arg0, s32 arg1) {
 
 s32 fn_80021FC4(UnkStack80021FC4 *arg0) {
     void fn_800225F0(void *, u8 *, u8 *);
+    s32 *count;
     s32 n;
 
     if (arg0->flags & 0x40000000) {
         return 0;
     }
-    n = ++arg0->count;
+    count = &arg0->count;
+    n = ++*count;
     if (n >= arg0->max) {
         UnkStack_Overflow(arg0);
         return 0;
