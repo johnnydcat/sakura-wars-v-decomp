@@ -2179,6 +2179,26 @@ s32 fn_800F6B1C(s32 arg0, s32 arg1) {
     return fn_801C8284();
 }
 
+s32 fn_800F6B34(void *arg0, s32 arg1) {
+    s32 fn_8000D760(s32);
+    s32 fn_800F6230(s32, void *, s32, s32);
+    s32 temp_r3;
+    void *var_r4;
+
+    if (arg1 == 0xA) {
+        temp_r3 = fn_8000D760(0x48);
+        if (temp_r3 != 0) {
+            var_r4 = arg0;
+            if (arg0 != NULL) {
+                var_r4 = (u8 *) arg0 + 0x34;
+            }
+            temp_r3 = fn_800F6230(temp_r3, var_r4, M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x294));
+        }
+        return temp_r3;
+    }
+    return 0;
+}
+
 s32 fn_800F6B98(void) {
     return 1;
 }
