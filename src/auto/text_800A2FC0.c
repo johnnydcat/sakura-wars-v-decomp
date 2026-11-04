@@ -4779,6 +4779,14 @@ s32 fn_800D980C() {
     return M2C_FIELD((void *) lbl_8056FEC0, s32 *, 0x3C) + 0x10;
 }
 
+u32 fn_800D9848(void) {
+    s32 fn_8000812C();
+    s32 temp_r3;
+
+    temp_r3 = fn_8000812C();
+    return temp_r3 != 0 ? 0 : 0x11C0;
+}
+
 s32 fn_800D987C(void) {
     u32 fn_800D9848();
     s32 fn_80213CA4(s32, u32);
