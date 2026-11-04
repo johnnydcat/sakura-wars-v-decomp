@@ -140,6 +140,15 @@ typedef struct Unk8048A038 {
     UnkInner8048A048 unk10;
 } Unk8048A038;
 
+typedef struct {
+    void (*callback)(s32, char *);
+    s32 userData;
+    char message[0x100];
+} Struct_80461240;
+
+static inline void inline_register_version(const char *version) {
+}
+
 static inline s32 inline_check_ctx(void *arg0) {
     s32 fn_8025A390();
     return fn_8025A390(arg0);
