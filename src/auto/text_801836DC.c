@@ -2834,6 +2834,16 @@ void fn_801AF71C(s32 arg0) {
     fn_801AF258(arg0 - 0x34);
 }
 
+void fn_801AFCEC(void *arg0) {
+    void *var_r3;
+
+    var_r3 = M2C_FIELD(arg0, void **, 0x88);
+    while (var_r3 != NULL) {
+        M2C_FIELD(var_r3, u32 *, 0x18) &= ~1;
+        var_r3 = M2C_FIELD(var_r3, void **, 0x1C);
+    }
+}
+
 void fn_801B3040(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x144) = 1;
     M2C_FIELD(arg0, s32 *, 0x148) = arg1;
