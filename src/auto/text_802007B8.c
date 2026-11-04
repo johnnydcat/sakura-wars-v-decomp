@@ -93,7 +93,7 @@ void fn_80200950(void *arg0) {
 }
 
 #pragma dont_inline on
-void fn_80200960(void *arg0) {
+void fn_80200960(void *arg0, void *arg1) {
     void *temp_r0;
     void *temp_r3;
 
