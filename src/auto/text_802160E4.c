@@ -5060,11 +5060,11 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     return (((s64) carry + arg0) << 32) | arg1;
 }
 
-M2C_UNK fn_80270B50(void) {
+void fn_80270B50(void) {
     extern volatile s32 lbl_804761B0[];
 
     ++lbl_804761B0[0];
-    return lbl_804761B0[0];
+    lbl_804761B0[0];
 }
 
 M2C_UNK fn_80270B68(void) {
@@ -5502,6 +5502,21 @@ void fn_802799C4(void) {
 
 s32 fn_80279A54(void) {
     return 0;
+}
+
+void fn_80279E98(void *arg0) {
+    typedef struct Info {
+        u32 words[9];
+    } Info;
+    extern u8 lbl_80489F58[128];
+    M2C_UNK memcpy();
+
+    *(Info *) lbl_80489F58 = *(Info *) ((u8 *) arg0 + 0x2780);
+    memcpy(lbl_80489F58 + 0x28, (u8 *) arg0 + 0x27A4, 8);
+    memcpy(lbl_80489F58 + 0x30, (u8 *) arg0 + 0x27AC, 0x40);
+    M2C_FIELD(lbl_80489F58, s32 *, 0x70) = M2C_FIELD(arg0, s32 *, 0x38F8);
+    M2C_FIELD(lbl_80489F58, s32 *, 0x74) = M2C_FIELD(arg0, s32 *, 0x38FC);
+    M2C_FIELD(lbl_80489F58, s32 *, 0x78) = M2C_FIELD(arg0, s32 *, 0x3900);
 }
 
 void fn_80279F54(s32 base, s32 width, s32 height, void *arg3) {
