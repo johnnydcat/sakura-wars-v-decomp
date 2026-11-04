@@ -1976,6 +1976,18 @@ s32 fn_800C11BC(void *arg0) {
     return 0;
 }
 
+s32 fn_800C124C(void *arg0, void *arg1) {
+    if (M2C_FIELD(arg0, void **, 0x34) != NULL) {
+        return 0;
+    }
+    M2C_FIELD(arg0, void **, 0x34) = arg1;
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x68) != 0) {
+        fn_800BF478(arg1, 1);
+        fn_800BF478(M2C_FIELD(arg0, void **, 0x38), 0);
+    }
+    return 1;
+}
+
 void fn_800C1318(void *arg0, f32 farg0) {
     void *temp_r3;
 
