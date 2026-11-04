@@ -145,7 +145,6 @@ s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level = OSDisableInterrupts();
     u32 value;
-    s32 inRange;
     s32 result;
 
     if (M2C_FIELD(arg0, s32 *, 0) == 0) {
@@ -154,11 +153,8 @@ s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
     }
     value = M2C_FIELD(arg0, u32 *, 0x10);
     result = 0;
-    if (value != 0) {
-        inRange = arg1 <= value && value <= arg2;
-        if (inRange != 0) {
-            result = 1;
-        }
+    if (value != 0 && InRangeU32(arg1, value, arg2)) {
+        result = 1;
     }
     OSRestoreInterrupts(level);
     return result;
@@ -466,14 +462,15 @@ M2C_UNK fn_802980B0(void *arg0, void *arg1) {
     if (IsValidBankHeader(header)) {
         self->unk0 = header;
         if (header->unk10 != 0) {
-            self->unk4 = (u8 *) header + header->unk10;
+            self->unk4 = (void *) (header->unk10 + (u32) header);
         }
         if (self->unk0->unk18 != 0) {
-            self->unk8 = (u8 *) self->unk0 + self->unk0->unk18;
+            self->unk8 = (void *) (self->unk0->unk18 + (u32) self->unk0);
         }
     }
 }
 
+#pragma opt_unroll_loops off
 void *fn_80298840(void *arg0) {
     M2C_UNK fn_80298770(s32);
     extern u8 lbl_804158D0[];
@@ -498,7 +495,7 @@ void *fn_80298840(void *arg0) {
     fn_80298770((s32) arg0 + 4);
     return arg0;
 }
-
+#pragma opt_unroll_loops reset
 void fn_80298900(s32 arg0) {
     M2C_UNK fn_80298770(s32);
     fn_80298770(arg0 + 4);
@@ -665,9 +662,11 @@ void fn_80299CA0(void *arg0, s32 arg1, f32 arg2) {
 }
 
 #pragma cplusplus on
+#pragma dont_inline on
 extern "C" void fn_80299D30(VObj *arg0, s8 arg1) {
     fn_80298940(arg0->slot7(), arg1);
 }
+#pragma dont_inline reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
