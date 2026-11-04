@@ -100,6 +100,13 @@ struct SubObj {
     virtual void v04(); virtual void v05(); virtual void v06(s32 arg);
 };
 
+struct SubNode {
+    u8 pad[0x14];
+    SubObj sub;
+    u8 pad2[0xF4 - 0x1C];
+    SubNode *next;
+};
+
 struct UpdateObj {
     virtual void v00();
     virtual void v01();
@@ -3961,6 +3968,18 @@ void fn_801B41DC(void *arg0, s32 arg1) {
         }
     }
 }
+
+void fn_801B424C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    M2C_UNK fn_8001B6A0(void *, s32, s32, s32, s32);
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+        if (arg1 < 0 || arg1 == M2C_FIELD(p, s32 *, 0xEC)) {
+            fn_8001B6A0((u8 *) p + 0x14, arg2, arg3, arg4, arg5);
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
