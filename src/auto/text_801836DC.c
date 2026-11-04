@@ -48,6 +48,13 @@ static inline s32 Unk0Ready(void) {
     return var_r3;
 }
 
+static inline s32 ScaleToInt(f32 value) {
+    s32 fn_80381544(f32);
+    extern const f32 lbl_80573924;
+
+    return fn_80381544(lbl_80573924 * value);
+}
+
 static inline void *GetUnk9C(void) {
     extern void *lbl_8056FF88;
 
@@ -4310,6 +4317,26 @@ void *fn_801CE4DC(void *arg0, s32 arg1) {
         p = M2C_FIELD(p, void **, 0x158);
     }
     return NULL;
+}
+
+void fn_801CE564(void *arg0, u32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    M2C_UNK fn_800179FC(void *, const char *, ...);
+    M2C_UNK fn_801CE2F8(void *);
+    void *fn_801CE4B4(void *, u32);
+    extern const char lbl_803C4D3C[];
+    void *temp_r3;
+
+    fn_801CE2F8(arg0);
+    temp_r3 = fn_801CE4B4(arg0, arg1);
+    if (temp_r3 == NULL) {
+        fn_800179FC(arg0, lbl_803C4D3C, arg1);
+    } else {
+        M2C_FIELD(temp_r3, f32 *, 4) = farg0;
+        M2C_FIELD(temp_r3, f32 *, 8) = farg1;
+        M2C_FIELD(temp_r3, f32 *, 0xC) = farg2;
+        M2C_FIELD(temp_r3, f32 *, 0x10) = farg3;
+        M2C_FIELD(temp_r3, s32 *, 0x154) = arg2;
+    }
 }
 
 #pragma cplusplus reset
