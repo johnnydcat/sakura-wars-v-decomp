@@ -86,11 +86,11 @@ void fn_802B0320(void *arg0, void *arg1) {
     }
 }
 
-s32 fn_802B05F0(WsdReader *arg0, u32 arg1, s32 arg2, s32 arg3) {
+s32 fn_802B05F0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
     void fn_802AFBA0(void *, s32);
     s32 fn_802AFC20(void *, u32);
     void fn_802AFCB0(void *, s32);
-    void fn_802AFCD0(void *, void *);
+    void fn_802AFCD0(void *, s32);
     s32 fn_802AFCE0(void *, s32, s32);
     struct {
         void *unk0;
@@ -98,11 +98,10 @@ s32 fn_802B05F0(WsdReader *arg0, u32 arg1, s32 arg2, s32 arg3) {
     } reader;
     s32 entry;
     s32 file;
-    u32 *table;
-    void *data;
+    u8 *table;
     s32 offset;
 
-    table = arg0->unk8;
+    table = M2C_FIELD(arg0, u8 **, 8);
     if (table == NULL) {
         fn_802AFBA0(&reader, arg3);
         offset = fn_802AFC20(&reader, arg1);
@@ -112,15 +111,15 @@ s32 fn_802B05F0(WsdReader *arg0, u32 arg1, s32 arg2, s32 arg3) {
         fn_802AFCB0(&entry, offset);
         return fn_802AFCE0(&entry, arg2, 0);
     }
-    if (arg0->unk0->version >= 0x101) {
-        if (arg1 >= table[2]) {
+    if (M2C_FIELD(*(void **) arg0, u16 *, 6) >= 0x101) {
+        if (arg1 >= M2C_FIELD(table, u32 *, 8)) {
             return 0;
         }
-        data = (void *) (table[arg1 + 3] + (u32) table);
+        offset = (s32) table + M2C_FIELD(table + arg1 * 4, s32 *, 0xC);
     } else {
-        data = (void *) (table[arg1 + 2] + (u32) table);
+        offset = (s32) table + M2C_FIELD(table + arg1 * 4, s32 *, 8);
     }
-    fn_802AFCD0(&file, data);
+    fn_802AFCD0(&file, offset);
     return fn_802AFCE0(&file, arg2, arg3);
 }
 
@@ -174,17 +173,18 @@ void fn_802B0B50(void *arg0, u32 arg1) {
     s32 fn_802A7B20();
     M2C_UNK fn_803519D0(s32);
     M2C_UNK fn_80351AB0(s32);
-    M2C_UNK fn_802AD570(s32, u32);
+    s32 flag;
     void *node;
 
     fn_803519D0(fn_802A7B20() + 0x354);
+    node = M2C_FIELD(arg0, void **, 0x114);
+    flag = 0;
     M2C_FIELD(arg0, u8 *, 0xCE) = (u8) arg1 != 0;
-    if (HasActiveChild(arg0)) {
-        node = M2C_FIELD(arg0, void **, 0x114);
-        if (arg1 != (u32) (M2C_FIELD(node, u8 *, 0x35) != 0)) {
-            M2C_FIELD(node, u8 *, 0x35) = arg1;
-            fn_802AD570(M2C_FIELD(node, s32 *, 0xD0), arg1);
-        }
+    if (node != NULL && M2C_FIELD(node, u8 *, 0x36) != 0) {
+        flag = 1;
+    }
+    if (flag != 0) {
+        SetChildFlag(arg0, arg1);
     }
     fn_80351AB0(fn_802A7B20() + 0x354);
 }
