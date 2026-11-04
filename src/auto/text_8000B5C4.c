@@ -8707,6 +8707,17 @@ void fn_8003828C(void) {
     fn_80038290();
 }
 
+M2C_UNK fn_80038290(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
+        fn_8037D388(lbl_8056FDA0, M2C_FIELD(arg0, s32 *, 0x30), 0);
+        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
+        fn_8037D388(lbl_8056FDA0, M2C_FIELD(arg0, s32 *, 0x3C), 0);
+        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    }
+}
+
 f32 fn_80038AB8(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     f32 fn_800233F0(s32);
     f32 fn_8039E128(f32);
