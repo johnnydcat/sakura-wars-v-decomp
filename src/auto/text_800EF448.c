@@ -16844,7 +16844,7 @@ void fn_801470A0(void *arg0) {
 }
 
 void fn_8014748C(s32 arg0) {
-    M2C_UNK fn_80146308(s32);
+    M2C_UNK fn_80146308();
     fn_80146308(arg0 - 0x14);
 }
 
