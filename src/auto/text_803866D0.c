@@ -6514,7 +6514,10 @@ s32 fn_803AD4A0(s32 *arg0) {
     }
     next = info[2];
     n = 0;
-    while (fn_803ADEE8(arg0, entry, next) != 0 && entry[0] != 0xC0) {
+    for (;;) {
+        if (fn_803ADEE8(arg0, entry, next) == 0 || entry[0] == 0xC0) {
+            break;
+        }
         next = entry[5];
         n++;
     }
