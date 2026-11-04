@@ -4094,6 +4094,14 @@ void fn_803AC664(s32 arg0, s32 arg1, ...) {
     va_end(ap);
 }
 
+#pragma cplusplus on
+struct VReader {
+    virtual s32 read(u8 *data);
+    void *unk4;
+    s32 unk8;
+};
+#pragma cplusplus reset
+
 s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
     s32 fn_803ACD20();
     s32 fn_803ACD98();
