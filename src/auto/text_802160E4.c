@@ -3382,6 +3382,24 @@ M2C_UNK fn_802318F8(void) {
     fn_802371E8();
 }
 
+s32 fn_80231A30(void *arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    M2C_UNK fn_80237FF8(s32);
+    extern const u8 lbl_803CB488[];
+    s32 var_r31;
+
+    fn_802371E4();
+    if (arg0 == NULL) {
+        fn_80237FF8((s32) (lbl_803CB488 + 0x513));
+        var_r31 = -1;
+    } else {
+        var_r31 = M2C_FIELD(arg0, s16 *, 0x60);
+    }
+    fn_802371E8();
+    return var_r31;
+}
+
 M2C_UNK fn_80231B9C(s32 arg0, s32 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
