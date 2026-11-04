@@ -2191,20 +2191,21 @@ s32 ESP_DiGetTicketView(void *ticket, void *view) {
     return IOS_Ioctlv(__esFd_8056F790, 0x1B, 1, 1, vec);
 }
 
-s32 ESP_GetDataDir(u64 titleId, u32 path) {
+s32 ESP_GetDataDir(u64 titleId, void *path) {
     extern s32 __esFd_8056F790;
     s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
-    u64 args[26] __attribute__((aligned(32)));
-    u32 vec[4] __attribute__((aligned(32)));
+    u8 stack[0x100] __attribute__((aligned(32)));
+    u32 *vec = (u32 *)(stack + 0xD0);
+    u64 *args = (u64 *)stack;
 
-    if (__esFd_8056F790 < 0 || path == 0) {
+    if (__esFd_8056F790 < 0 || path == NULL) {
         return -0x3F9;
     }
-    if (path & 0x1F) {
+    if ((u32)path & 0x1F) {
         return -0x3F9;
     }
     args[0] = titleId;
-    vec[2] = path;
+    vec[2] = (u32)path;
     vec[0] = (u32)args;
     vec[1] = 8;
     vec[3] = 0x1E;
@@ -3560,15 +3561,14 @@ void fn_80316170(s32 arg0, u32 *arg1) {
     u32 reg;
     u32 reg2;
 
-    arg0 *= 2;
-    reg = (arg0 + 0xE0) << 24;
+    reg = (arg0 * 2 + 0xE0) << 24;
     reg = __rlwimi(reg, color, 8, 24, 31);
     reg = __rlwimi(reg, color, 12, 12, 19);
-    reg2 = (arg0 + 0xE1) << 24;
-    reg2 = __rlwimi(reg2, color, 24, 24, 31);
-    reg2 = __rlwimi(reg2, color, 28, 12, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
+    reg2 = (arg0 * 2 + 0xE1) << 24;
+    reg2 = __rlwimi(reg2, color, 24, 24, 31);
+    reg2 = __rlwimi(reg2, color, 28, 12, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg2;
     *(volatile u8 *) 0xCC008000 = 0x61;
