@@ -125,7 +125,7 @@ extern u16 lbl_8048C208[];
 extern f32 lbl_80575038;
 
 void fn_80299FD0(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
-    extern S8029A190Rec lbl_803D3ED8[];
+    extern const u16 lbl_803D3ED8[][5];
     s32 limit;
     f32 fval;
     s32 idx;
@@ -143,11 +143,11 @@ void fn_80299FD0(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
     } else {
         idx = (idx < 0) ? 0 : idx;
     }
-    v0 = M2C_FIELD(lbl_803D3ED8, u16 *, idx * 0xA);
-    v1 = M2C_FIELD(lbl_803D3ED8, u16 *, idx * 0xA + 2);
-    v2 = M2C_FIELD(lbl_803D3ED8, u16 *, idx * 0xA + 4);
-    v3 = M2C_FIELD(lbl_803D3ED8, u16 *, idx * 0xA + 6);
-    v4 = M2C_FIELD(lbl_803D3ED8, u16 *, idx * 0xA + 8);
+    v0 = lbl_803D3ED8[idx][0];
+    v1 = lbl_803D3ED8[idx][1];
+    v2 = lbl_803D3ED8[idx][2];
+    v3 = lbl_803D3ED8[idx][3];
+    v4 = lbl_803D3ED8[idx][4];
     arg2[0] = v0;
     arg2[1] = v1;
     arg2[2] = v2;
