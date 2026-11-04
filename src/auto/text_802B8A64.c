@@ -1588,6 +1588,21 @@ void fn_80313680(s32 arg0, void *arg1) {
     fn_803545C0(&lbl_80570608);
 }
 
+void __GXPEInit(void) {
+    M2C_UNK OSInitThreadQueue(M2C_UNK *);
+    M2C_UNK __OSSetInterruptHandler(M2C_UNK, void *);
+    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
+    extern volatile u16 *__peReg;
+    extern M2C_UNK lbl_80570608;
+
+    __OSSetInterruptHandler(0x12, fn_803135A0);
+    __OSSetInterruptHandler(0x13, fn_80313680);
+    OSInitThreadQueue(&lbl_80570608);
+    __OSUnmaskInterrupts(0x2000);
+    __OSUnmaskInterrupts(0x1000);
+    __peReg[5] |= 0xF;
+}
+
 void fn_80314430(s32 arg0) {
     extern void *__GXData;
     ((struct { u8 pad[0x23C]; u32 a : 23; u32 b : 2; u32 c : 7; } *)__GXData)->b = arg0;
