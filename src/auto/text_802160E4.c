@@ -193,6 +193,8 @@ typedef struct CallbackPair {
     /* 0xC */ s32 arg1;
 } CallbackPair;
 
+static CallbackPair lbl_80451A70;
+
 typedef struct FragmentInfo {
     /* 0x0 */ s32 exception_info;
     /* 0x4 */ s32 toc;
@@ -4882,6 +4884,31 @@ M2C_UNK fn_80245AB0(s32 arg0) {
 s32 fn_80245B40(void) {
     return RunSlots(lbl_80460E38.slots[0], lbl_80460E38.running, lbl_80460E38.counts, 5);
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80245BD0(void) {
+    struct HookSlot *slot;
+    s32 i;
+    s32 result;
+    s32 (*fn)(s32);
+    s32 arg;
+
+    result = 0;
+    slot = s_slots[6];
+    for (i = 0; i < 6; i++, slot++) {
+        fn = slot->fn;
+        arg = slot->arg;
+        if (fn != NULL) {
+            s_running[6] = 1;
+            result |= fn(arg);
+            s_running[6] = 0;
+        }
+    }
+    s_counts[6]++;
+    return result;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 s32 fn_80245C60(void) {
@@ -6880,13 +6907,16 @@ s32 fn_8026DCA4(void *arg0, s32 arg1) {
 
 s32 fn_8026DD2C(void *arg0, void (*arg1)(s32), s32 arg2) {
     extern void *lbl_80476174[];
+    s32 err;
 
     if (arg0 == NULL) {
         M2C_FIELD(lbl_80476174[0], void (**)(s32), 0) = arg1;
         M2C_FIELD(lbl_80476174[0], s32 *, 4) = arg2;
     } else {
         if (inline_8026DDDC(arg0) != 0) {
-            return fn_8026DCA4(NULL, 0xFF020101);
+            err = 0xFF020101;
+            fn_8026DCA4(NULL, err);
+            return err;
         }
         M2C_FIELD(arg0, void (**)(s32), 4) = arg1;
         M2C_FIELD(arg0, s32 *, 8) = arg2;
@@ -9455,10 +9485,9 @@ void fn_80286564(void *arg0, s32 arg1, u32 arg2) {
 
 s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
     s64 product;
-    const s32 limit = -2147483647 - 1;
 
     if (arg2 == 0) {
-        return limit + (s32)(((u32)(arg0 ^ arg1) >> 31) - 1);
+        return ((u32)(arg0 ^ arg1) >> 31) + 0x7FFFFFFF;
     }
     product = (s64)arg0 * arg1;
     product /= arg2;
