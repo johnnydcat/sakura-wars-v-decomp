@@ -3859,7 +3859,7 @@ void fn_80372D98(s32 arg0) {
 
 #pragma use_lmw_stmw on
 s32 fn_80372DA8(void) {
-    extern u8 lbl_8050D480[720];
+    extern u8 lbl_8050D480[];
     u64 fn_80382C50(void);
     u64 fn_80382C54(u64);
     M2C_UNK fn_8039AB64(void);
