@@ -12853,13 +12853,17 @@ s32 fn_80138744(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     void *p;
+    s32 v;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return 0;
     }
     if (arg1 == 0x15) {
-        if (M2C_FIELD(arg0, u32 *, 0x9C) >= 3 && lbl_8056FF6C == 0 && lbl_8056FF6C == 0) {
-            M2C_FIELD(lbl_8056FF68, s32 *, 0x240) -= 1;
+        if (M2C_FIELD(arg0, u32 *, 0x9C) >= 3 && lbl_8056FF6C == 0) {
+            v = M2C_FIELD(lbl_8056FF68, s32 *, 0x240) - 1;
+            if (lbl_8056FF6C == 0) {
+                M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = v;
+            }
         }
         p = fn_8001787C(0x80);
         if (p != NULL) {
