@@ -3672,18 +3672,6 @@ s32 fn_80359300(void) {
     return -1;
 }
 
-#ifndef SI_PACKET_MOVED
-typedef struct SiPacket {
-    s32 chan;
-    void *output;
-    s32 outputBytes;
-    void *input;
-    s32 inputBytes;
-    void *callback;
-    u8 pad18[8];
-} SiPacket;
-#endif
-
 void fn_80359D50(void *alarm, void *context) {
     typedef struct SiAlarm {
         u8 pad[0x30];
