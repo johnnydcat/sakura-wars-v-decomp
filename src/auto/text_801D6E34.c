@@ -83,6 +83,8 @@ extern "C" void fn_801D6F08(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000);
 }
 
+#pragma cplusplus reset
+
 void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
     typedef struct Vec801D6F6C {
         f32 x;
@@ -122,8 +124,6 @@ void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(p, u32 *, 0xF0) |= 0x80000000;
     M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
 }
-
-#pragma cplusplus reset
 
 void fn_801D73A4(void *arg0) {
     M2C_UNK fn_800B6C20(s32);
@@ -333,6 +333,42 @@ void fn_801D7AA0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xF4) = 0;
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80011F78(void *);
+extern "C" void fn_800121FC(void *);
+extern "C" M2C_UNK fn_801D7ACC(void *arg0) {
+    VObj *p;
+
+    if (M2C_FIELD(arg0, VObj **, 0x94) != NULL) {
+        M2C_FIELD(arg0, VObj **, 0x94)->destroy();
+        M2C_FIELD(arg0, void **, 0x94) = NULL;
+    }
+    p = M2C_FIELD(arg0, VObj **, 0x98);
+    if (p != NULL) {
+        p->destroy();
+        M2C_FIELD(arg0, void **, 0x98) = NULL;
+    }
+    p = M2C_FIELD(arg0, VObj **, 0xE4);
+    if (p != NULL) {
+        p->destroy();
+        M2C_FIELD(arg0, void **, 0xE4) = NULL;
+    }
+    p = M2C_FIELD(arg0, VObj **, 0xE8);
+    if (p != NULL) {
+        p->destroy();
+        M2C_FIELD(arg0, void **, 0xE8) = NULL;
+    }
+    p = M2C_FIELD(arg0, VObj **, 0xEC);
+    if (p != NULL) {
+        p->destroy();
+        M2C_FIELD(arg0, void **, 0xEC) = NULL;
+    }
+    fn_80011F78((u8 *)arg0 + 0xF0);
+    fn_800121FC((u8 *)arg0 + 0xF0);
+    M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
+}
+#pragma cplusplus reset
 
 void fn_801D7BC8(void *arg0, s32 *arr, s32 n) {
     M2C_UNK fn_8037D0E8();
