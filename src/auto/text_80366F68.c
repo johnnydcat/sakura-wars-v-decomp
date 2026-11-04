@@ -4986,17 +4986,32 @@ s32 fn_8037A748(void *arg0) {
 
 s32 fn_8037A75C(void *arg0) {
     typedef struct {
-        s32 words[8];
+        s32 words[3];
+    } Head;
+    typedef struct {
+        Head head;
+        s32 unkC;
+        s32 unk10;
+        s32 unk14;
+        s32 unk18;
+        s32 next;
     } Cmd;
     void fn_8037D0E8(s32, s32);
     Cmd *p;
+    Cmd *dst;
 
     p = M2C_FIELD(arg0, Cmd **, 0x34);
     if (p == NULL) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x34) = p->words[7];
-    M2C_FIELD(arg0, Cmd *, 0x3C) = *p;
+    M2C_FIELD(arg0, s32 *, 0x34) = p->next;
+    dst = (Cmd *)((u8 *)arg0 + 0x3C);
+    dst->head = p->head;
+    dst->unkC = p->unkC;
+    dst->unk10 = p->unk10;
+    dst->unk14 = p->unk14;
+    dst->unk18 = p->unk18;
+    dst->next = p->next;
     fn_8037D0E8((s32)p, 0);
     return 1;
 }
