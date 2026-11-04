@@ -3456,6 +3456,19 @@ void fn_801AFCEC(void *arg0) {
     }
 }
 
+s32 fn_801B2D10(void *arg0, s32 arg1) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x180);
+    while (p != NULL) {
+        if (M2C_FIELD(p, s32 *, 4) == arg1) {
+            return M2C_FIELD(p, s32 *, 8);
+        }
+        p = M2C_FIELD(p, void **, 0);
+    }
+    return arg1;
+}
+
 void fn_801B3040(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x144) = 1;
     M2C_FIELD(arg0, s32 *, 0x148) = arg1;
