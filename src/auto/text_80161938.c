@@ -1734,6 +1734,8 @@ void fn_80174A9C(void *arg0) {
     extern const f32 lbl_80573278;
     extern const f32 lbl_80573280;
     void *obj;
+    f32 a;
+    f32 b;
 
     M2C_FIELD(arg0, u32 *, 4) &= ~0x400;
     if (lbl_80573278 == M2C_FIELD(arg0, f32 *, 0x7C)) {
@@ -1744,17 +1746,21 @@ void fn_80174A9C(void *arg0) {
     } else {
         obj = NULL;
     }
+    a = M2C_FIELD(obj, f32 *, 0xA8);
+    b = M2C_FIELD(obj, f32 *, 0xB0);
     M2C_FIELD(obj, s32 *, 0x78) = 0;
     M2C_FIELD(obj, f32 *, 0x7C) = lbl_80573278;
     M2C_FIELD(obj, s32 *, 0x78) = 1;
-    M2C_FIELD(obj, f32 *, 0x88) = M2C_FIELD(obj, f32 *, 0xB0);
-    M2C_FIELD(obj, f32 *, 0x8C) = M2C_FIELD(obj, f32 *, 0xA8);
+    M2C_FIELD(obj, f32 *, 0x88) = b;
+    M2C_FIELD(obj, f32 *, 0x8C) = a;
     M2C_FIELD(obj, f32 *, 0x80) = lbl_80573280;
     M2C_FIELD(obj, f32 *, 0x84) = lbl_80573278;
+    a = M2C_FIELD(obj, f32 *, 0xAC);
+    b = M2C_FIELD(obj, f32 *, 0xB4);
     M2C_FIELD(obj, f32 *, 0x94) = lbl_80573278;
     M2C_FIELD(obj, s32 *, 0x90) = 1;
-    M2C_FIELD(obj, f32 *, 0xA0) = M2C_FIELD(obj, f32 *, 0xB4);
-    M2C_FIELD(obj, f32 *, 0xA4) = M2C_FIELD(obj, f32 *, 0xAC);
+    M2C_FIELD(obj, f32 *, 0xA0) = b;
+    M2C_FIELD(obj, f32 *, 0xA4) = a;
     M2C_FIELD(obj, f32 *, 0x98) = lbl_80573280;
     M2C_FIELD(obj, f32 *, 0x9C) = lbl_80573278;
     fn_8016F840(arg0, 0xA);
