@@ -2517,6 +2517,15 @@ void fn_801A25E4(void) {
     fn_8019FD04();
 }
 
+void fn_801A263C(void *arg0) {
+    M2C_UNK fn_801A2748(void *);
+    extern s32 lbl_8056FFD0;
+
+    fn_801A2748(arg0);
+    lbl_8056FFD0 = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
+}
+
 void fn_801A2734(void *arg0, s32 arg1, f32 farg0) {
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;
     M2C_FIELD(arg0, f32 *, 0x3C) = farg0;
@@ -2932,10 +2941,21 @@ static inline void *fn_801AF46C_inner(void) {
 }
 
 void fn_801AF46C(void) {
+    void *a;
     void *b;
 
-    if (fn_801AF46C_inner() != NULL) {
-        b = M2C_FIELD(fn_801AF46C_inner(), void **, 0x90);
+    if (lbl_8056FF88 != NULL) {
+        a = M2C_FIELD(lbl_8056FF88, void **, 0x88);
+    } else {
+        a = NULL;
+    }
+    if (a != NULL) {
+        if (lbl_8056FF88 != NULL) {
+            b = M2C_FIELD(lbl_8056FF88, void **, 0x88);
+        } else {
+            b = NULL;
+        }
+        b = M2C_FIELD(b, void **, 0x90);
         if (b != NULL && M2C_FIELD(b, s32 *, 0x4C) != 4 && M2C_FIELD(b, s32 *, 0x4C) != 5) {
             M2C_FIELD(b, s32 *, 0x4C) = 3;
         }
