@@ -409,6 +409,18 @@ s32 fn_801E69EC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xAC);
 }
 
+s32 fn_801E69F4(s32 arg0) {
+    s32 fn_801E6820(s32);
+    s32 fn_801F5314(s32);
+    s32 temp;
+
+    temp = fn_801E6820(arg0);
+    if (temp != 0) {
+        return fn_801F5314(temp);
+    }
+    return 0;
+}
+
 s32 fn_801E6A6C(s32 arg0) {
     return arg0 + 0x45C;
 }
