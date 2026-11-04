@@ -9885,6 +9885,23 @@ void fn_8012C4A4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void *fn_8012C514(void *arg0) {
+    M2C_UNK fn_801A3E10();
+    M2C_UNK fn_8012CB4C();
+    M2C_UNK fn_8012CC14(s32);
+    extern u8 lbl_803FEAF4[];
+
+    fn_801A3E10();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FEAF4;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FEAF4 + 0x38;
+    *(s32 *)((char *)arg0 + 0x4D0) = 0;
+    *(s32 *)((char *)arg0 + 0x4CC) = 2;
+    *(s32 *)((char *)arg0 + 0xB0) |= 0x2000;
+    fn_8012CB4C(arg0);
+    fn_8012CC14((s32) arg0);
+    return arg0;
+}
+
 void *fn_8012C67C(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
