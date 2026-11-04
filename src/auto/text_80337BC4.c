@@ -3362,6 +3362,40 @@ s32 __PADDisableRecalibration(s32 disable) {
     return prev;
 }
 
+void SCInit(void) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void OSRegisterVersion(const char *);
+    void OSInitThreadQueue(void *);
+    s32 OSGetConsoleType();
+    s32 NANDInit(void);
+    s32 SCReloadConfFileAsync(void *, u32, void *);
+    extern u8 Initialized_8057081E;
+    extern u8 BgJobStatus_80570808;
+    extern const char *__SCVersion;
+    extern M2C_UNK Control_804EF140[100];
+    extern u8 IsDevKit_8057081C;
+    extern u8 ConfBuf_804EF2E0[];
+    s32 level;
+
+    level = OSDisableInterrupts();
+    if (Initialized_8057081E != 0) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    Initialized_8057081E = 1;
+    BgJobStatus_80570808 = 1;
+    OSRestoreInterrupts(level);
+    OSRegisterVersion(__SCVersion);
+    OSInitThreadQueue(Control_804EF140);
+    if (OSGetConsoleType() & 0x10000000) {
+        IsDevKit_8057081C = 1;
+    }
+    if (NANDInit() != 0 || SCReloadConfFileAsync(ConfBuf_804EF2E0, 0x4000, 0) != 0) {
+        BgJobStatus_80570808 = 2;
+    }
+}
+
 void fn_80357820(s32 arg0) {
     M2C_UNK fn_803578B0();
     void fn_803579E0(void);
