@@ -2132,6 +2132,20 @@ M2C_UNK fn_80013D00(s32 arg0, s32 arg1, f32 farg0) {
     }
 }
 
+f32 fn_80013D24(s32 arg0, s32 arg1) {
+    s32 fn_80231638(s32);
+    f32 fn_8039DF20(f32);
+    extern const f32 lbl_80570E4C;
+    extern const f32 lbl_80570E5C;
+    s32 t;
+
+    if (arg1 == 0 && M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x680) != 0) {
+        t = fn_80231638(M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x680));
+        return lbl_80570E4C - fn_8039DF20((f32) (t - M2C_FIELD(arg0, s32 *, 0x79C)) / (f32) (M2C_FIELD(arg0, s32 *, 0x798) - M2C_FIELD(arg0, s32 *, 0x79C)));
+    }
+    return lbl_80570E5C;
+}
+
 s32 fn_80013F1C(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_802A6530(s32, s32, s32, s32);
     s32 fn_802A66A0(s32);
