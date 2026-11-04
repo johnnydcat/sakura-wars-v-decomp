@@ -82,13 +82,13 @@ void fn_80075208(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 void fn_80075374(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8001B480(void *, s32, s32, s32);
-    extern M2C_UNK lbl_803E845C;
+    extern M2C_UNK lbl_803E845C[7];
     void **temp_r3;
     void *p;
 
     temp_r3 = fn_80075F80(arg0, arg1);
     if (temp_r3 == NULL) {
-        fn_800179FC(arg0, &lbl_803E845C, arg1);
+        fn_800179FC(arg0, lbl_803E845C, arg1);
         return;
     }
     p = M2C_FIELD(*temp_r3, void **, 0x120);
@@ -96,16 +96,17 @@ void fn_80075374(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         fn_8001B480(p, arg2, arg3, arg4);
     }
 }
+#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 extern "C" void fn_800753F4(void *arg0, u32 arg1, s32 arg2) {
-    extern M2C_UNK lbl_803E845C;
+    extern M2C_UNK lbl_803E845C[7];
     void **temp_r3;
     Obj4 *p;
 
     temp_r3 = (void **)fn_80075F80(arg0, arg1);
     if (temp_r3 == NULL) {
-        fn_800179FC(arg0, &lbl_803E845C, arg1);
+        fn_800179FC(arg0, lbl_803E845C, arg1);
         return;
     }
     p = M2C_FIELD(*temp_r3, Obj4 **, 0x120);
@@ -114,8 +115,6 @@ extern "C" void fn_800753F4(void *arg0, u32 arg1, s32 arg2) {
     }
 }
 #pragma cplusplus reset
-
-#pragma use_lmw_stmw reset
 
 void *fn_80076368(void *, s32);
 #pragma cplusplus on
