@@ -2168,24 +2168,25 @@ s32 fn_8030CAB0(u64 titleId, u32 arg2) {
     return rc;
 }
 
-s32 ESP_DiGetTicketView(u32 ticket, u32 view) {
+s32 ESP_DiGetTicketView(void *ticket, void *view) {
     extern s32 __esFd_8056F790;
     s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
-    u32 vec[4] __attribute__((aligned(32)));
+    u8 stack[0x100] __attribute__((aligned(32)));
+    u32 *vec = (u32 *)(stack + 0xD0);
 
-    if (__esFd_8056F790 < 0 || view == 0) {
+    if (__esFd_8056F790 < 0 || view == NULL) {
         return -0x3F9;
     }
-    if ((ticket & 0x1F) || (view & 0x1F)) {
+    if (((u32)ticket & 0x1F) || ((u32)view & 0x1F)) {
         return -0x3F9;
     }
-    vec[0] = ticket;
-    if (ticket == 0) {
+    vec[0] = (u32)ticket;
+    if (ticket == NULL) {
         vec[1] = 0;
     } else {
         vec[1] = 0x2A4;
     }
-    vec[2] = view;
+    vec[2] = (u32)view;
     vec[3] = 0xD8;
     return IOS_Ioctlv(__esFd_8056F790, 0x1B, 1, 1, vec);
 }
