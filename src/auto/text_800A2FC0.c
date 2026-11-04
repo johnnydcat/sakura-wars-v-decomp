@@ -723,6 +723,12 @@ void *fn_800AAA60(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800AB0A8(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 w = M2C_FIELD(arg1, s32 *, 4);
+
+    (M2C_FIELD(arg1, u8 **, 0) + arg2)[arg3 * (w + 1)] = arg4;
+}
+
 void fn_800AB4FC(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_800AA77C(void *, s32);
