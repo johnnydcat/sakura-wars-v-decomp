@@ -7607,6 +7607,7 @@ void fn_8010D63C(void) {
     const UnkOffsetEntry *entry;
     void *other;
     void *obj;
+    UnkVec3 *pos;
     s32 i;
 
     if (M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x68), s32 *, 0x3B4) == 0) {
@@ -7616,9 +7617,8 @@ void fn_8010D63C(void) {
             if (entry->id == M2C_FIELD(other, s32 *, 0x94)) {
                 obj = M2C_FIELD(other, void **, 0x46C);
                 obj = obj != NULL ? obj : other;
-                M2C_FIELD(obj, f32 *, 0xBC) += lbl_80572780;
-                M2C_FIELD(obj, f32 *, 0xC0) += entry->y;
-                M2C_FIELD(obj, f32 *, 0xC4) += lbl_80572780;
+                pos = (UnkVec3 *) ((u8 *) obj + 0xBC);
+                UnkVec3_Set(pos, pos->x + lbl_80572780, pos->y + entry->y, pos->z + lbl_80572780);
                 M2C_FIELD(obj, f32 *, 0xC8) = lbl_80572784;
                 M2C_FIELD(obj, s32 *, 0xA4) |= 0x02000000;
                 M2C_FIELD(obj, s32 *, 0xB0) |= 0x40;
@@ -18041,6 +18041,23 @@ void fn_801424EC(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 4) &= 0x9FFFFFFF;
+}
+
+void fn_80143FE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 i;
+    s32 count = M2C_FIELD(arg0, s32 *, 0x48);
+    u8 *entry = M2C_FIELD(arg0, u8 **, 0x4C);
+
+    for (i = 0; i < count; i++) {
+        if (arg2 == M2C_FIELD(entry, s16 *, 0xC)) {
+            if (arg3 != 0) {
+                M2C_FIELD(entry, s32 *, 4) = (M2C_FIELD(entry, s32 *, 4) & ~8) | 2;
+            } else {
+                M2C_FIELD(entry, s32 *, 4) = (M2C_FIELD(entry, s32 *, 4) & ~2) | 8;
+            }
+        }
+        entry += 0x10;
+    }
 }
 
 #pragma dont_inline off
