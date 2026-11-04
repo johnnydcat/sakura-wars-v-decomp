@@ -3055,7 +3055,7 @@ s32 fn_80372EF0(void) {
     return M2C_FIELD(lbl_8050D7E0, s32 *, 0xA4);
 }
 
-void fn_80372F00(s32 arg0) {
+s32 fn_80372F00(s32 arg0) {
     M2C_UNK fn_8037D2CC(s32, s32, s32);
     void *fn_8037CF7C(s32, s32);
     extern u8 lbl_8050D7E0[208];
@@ -3063,9 +3063,9 @@ void fn_80372F00(s32 arg0) {
 
     temp = M2C_FIELD(lbl_8050D7E0, s32 *, 0xA4);
     if (temp != 0) {
-        fn_8037D2CC(temp, arg0, 0);
+        return fn_8037D2CC(temp, arg0, 0);
     } else {
-        fn_8037CF7C(arg0, 0);
+        return (s32)fn_8037CF7C(arg0, 0);
     }
 }
 
@@ -5855,7 +5855,7 @@ extern "C" void fn_80382704(void *arg0) {
     extern s32 lbl_80570AAC;
 
     if (((Stream *)(lbl_80570AAC + 0x8C))->open(-1) != 0) {
-        if (TestFlag68(arg0, 8)) {
+        if (M2C_FIELD(arg0, u32 *, 0x68) & 8) {
             M2C_FIELD(arg0, s32 *, 0x68) &= ~8;
             ((Stream *)((u8 *)arg0 + 0x6C))->close();
         }
