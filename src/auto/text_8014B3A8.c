@@ -31,7 +31,7 @@ struct DelChild {
 };
 struct SoundIface {
     virtual void slot0();
-    virtual void play(s32 id);
+    virtual s32 play(s32 id);
 };
 struct DelObj8014 {
     u8 pad[0x10];
