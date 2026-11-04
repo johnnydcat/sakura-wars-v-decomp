@@ -918,6 +918,17 @@ void __OSModuleInit(void) {
     *(s32 *)0x800030D0 = 0;
 }
 
+void fn_80350F10(void *arg0, void *arg1, s32 arg2) {
+    void OSInitThreadQueue(void *);
+
+    OSInitThreadQueue(arg0);
+    OSInitThreadQueue((u8 *) arg0 + 8);
+    M2C_FIELD(arg0, void **, 0x10) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+}
+
 s32 OSGetPhysicalMem2Size(void) {
     return *(s32 *)0x80003118;
 }
