@@ -2926,10 +2926,10 @@ void fn_8026E270(s32 *arg0) {
     lbl_80476180[6] = (arg0[6] + 0x1F) & ~0x1F;
 }
 
-void fn_8026E328(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_8026E328(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80270D38(s32, s32, s32);
 
-    fn_80270D38(arg0, arg3, arg2);
+    fn_80270D38(arg0, arg4, arg3);
 }
 
 s32 fn_8026F408(void) {
