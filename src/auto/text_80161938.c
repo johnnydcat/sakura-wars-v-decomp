@@ -841,6 +841,21 @@ void fn_80167D9C(void *arg0) {
     M2C_FIELD(temp, u16 *, 0x128) |= 0x4000;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80167E58(void *arg0) {
+    extern const f32 lbl_80573194;
+    void *temp;
+
+    fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0), 1, 1, -1, lbl_80573194, lbl_80573194);
+    temp = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 4);
+    M2C_FIELD(temp, u32 *, 0xF0) &= ~0x8000;
+    fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 8), 0xC, 1, -1, lbl_80573194, lbl_80573194);
+    temp = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0xC);
+    M2C_FIELD(temp, u32 *, 0xF0) &= ~0x8000;
+    ((VSlot1 *) ((u8 *) arg0 + 0x34))->slot1(0x71);
+}
+#pragma cplusplus reset
+
 void fn_801682CC(s32 arg0, s32 arg1) {
     void *fn_801668F4(void *, s32);
     fn_801668F4((void *) (arg0 - 0x34), arg1);
