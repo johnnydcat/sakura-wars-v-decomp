@@ -1729,6 +1729,23 @@ void fn_8034D760(s32 arg0) {
     lbl_80570720 = arg0;
 }
 
+u16 fn_8034F730(void) {
+    extern M2C_UNK fn_8034FC30();
+    extern u16 lbl_8056F948;
+    extern void *lbl_80570730;
+
+    if (lbl_8056F948 != 0xFFFF) {
+        return lbl_8056F948;
+    }
+    if (*(s32 *)0x800000CC == 0) {
+        lbl_8056F948 = (*(volatile u16 *)0xCC00206E >> 1) & 1;
+    } else {
+        lbl_8056F948 = 0;
+    }
+    lbl_80570730 = fn_8034FC30;
+    return lbl_8056F948;
+}
+
 s32 __OSSetInterruptHandler(s32 arg0, s32 arg1) {
     extern s32 *InterruptHandlerTable_80570750;
     s32 old;
@@ -3651,6 +3668,31 @@ void *fn_8035DD74(void *arg0) {
 #pragma push
 #pragma auto_inline off
 #pragma cplusplus on
+extern "C" M2C_UNK fn_8035F3D4(void *, s32);
+extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" void *fn_8035DDBC(void *arg0, s32 arg1) {
+    extern M2C_UNK lbl_80438980[8];
+    Slot3Obj *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, Slot3Obj **, 0x3C);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80438980;
+        if (child != NULL) {
+            child->slot3();
+        }
+        fn_8035F3D4(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
 extern "C" void fn_8035F48C(s32);
 extern "C" void fn_8035DE44(void *arg0) {
     Slot3Obj *child;
@@ -4500,6 +4542,22 @@ void fn_8036011C(void *arg0) {
     temp_f30_2 = fn_80372FC0() / temp_f30;
     fn_80382C3C();
     M2C_FIELD(arg0, f32 *, 0x22C) = (f32) (fn_80215F2C() / (temp_f31 * temp_f30_2));
+}
+
+f32 fn_80360324(void *arg0, s32 arg1) {
+    u64 *fn_80372FA8(void);
+    f32 fn_8038155C(f32);
+    f32 fn_80381588(u32);
+    u64 fn_80382C3C(void);
+    u64 fn_80382C50(void);
+
+    if (arg1 == 0) {
+        return fn_8038155C(fn_80381588(fn_80382C50() - M2C_FIELD(arg0, u64 *, 0x200)) / M2C_FIELD(arg0, f32 *, 0x22C));
+    }
+    {
+        u64 t = fn_80382C3C();
+        return fn_8038155C(fn_80381588((t * *fn_80372FA8()) / 1000000) / M2C_FIELD(arg0, f32 *, 0x22C));
+    }
 }
 
 void fn_80360E08(void) {
