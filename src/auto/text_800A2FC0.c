@@ -730,6 +730,26 @@ s32 fn_800A7DA8(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     return end1 > arg1;
 }
 
+s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, u8 *arg3) {
+    u32 end = arg1 + arg2;
+    u8 *temp_r3;
+
+    if ((u32) arg3 < arg1) {
+        return 0;
+    }
+    if (end < (u32) (arg3 + M2C_FIELD(arg3, s32 *, 4) + 0x118)) {
+        return 0;
+    }
+    if (M2C_FIELD(arg3, s32 *, 0xC) == 0) {
+        return 1;
+    }
+    temp_r3 = arg3 + M2C_FIELD(arg3, s32 *, 0xC);
+    if ((u32) temp_r3 < arg1) {
+        return 0;
+    }
+    return (u32) (temp_r3 + M2C_FIELD(arg3, s32 *, 8)) <= end;
+}
+
 void fn_800A8010(void *arg0, void *arg1) {
     M2C_UNK fn_800A80CC();
     if (((void *) M2C_FIELD(arg0, void **, 0x44) == NULL) && (arg1 != NULL)) {
@@ -1334,6 +1354,21 @@ void *fn_800AF65C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma push
+#pragma auto_inline off
+u32 fn_800B0960(void *arg0) {
+    u32 *p = M2C_FIELD(arg0, u32 **, 4);
+    u32 x;
+    u32 result = 0;
+
+    if (p != NULL) {
+        x = *p;
+        result = (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
+    }
+    return result;
+}
+#pragma pop
 
 s32 fn_800B098C(void *arg0, u32 arg1) {
     u32 fn_800B0960();
