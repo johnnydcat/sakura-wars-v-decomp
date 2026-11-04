@@ -13041,6 +13041,28 @@ void fn_80138508(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+void fn_80138540(s32 arg0) {
+    M2C_UNK fn_801B4334(s32, s32);
+    s32 fn_801385D8();
+    M2C_UNK fn_801C8D28(void *);
+    M2C_UNK fn_8039E270(void *, void *);
+    M2C_UNK fn_803ABC68(void *);
+    s32 p;
+
+    p = fn_801B4334(arg0, 0x2710);
+    if (p != 0) {
+        if (fn_801385D8(arg0) == 0) {
+            M2C_FIELD(p, s32 *, 0xE8) |= 8;
+            return;
+        }
+        M2C_FIELD(p, s32 *, 0xE8) &= ~8;
+        fn_801C8D28((void *)arg0);
+        fn_8039E270((void *)(p + 0x114), (void *)(arg0 + 0x150));
+        M2C_FIELD(p, s32 *, 0xE8) |= 2;
+        fn_803ABC68((void *)arg0);
+    }
+}
+
 s32 fn_801385D8(void) {
     extern void *lbl_8056FF68;
     extern M2C_UNK lbl_8056FF88;
