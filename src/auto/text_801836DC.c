@@ -5,6 +5,7 @@
 s32 fn_801BFF68(void *, s32);
 void fn_8037EEDC(void *, s32, s32);
 void fn_801CDF04(s32, f32);
+M2C_UNK fn_801BFED8(void *, s32);
 
 static inline void stopMotion(void *arg0, s32 motion) {
     M2C_UNK fn_8036AEF4(void *, s32);
@@ -2287,6 +2288,29 @@ void fn_80194068(void *arg0) {
     obj = fn_800A6B60();
     M2C_FIELD(obj, s32 *, 0x18) = (s32) (M2C_FIELD(obj, s32 *, 0x18) & 0xF10F7FFF);
     fn_801BE2D0(arg0);
+}
+
+void fn_801942DC(void *arg0) {
+    extern f32 lbl_80573440;
+    extern f32 lbl_80573444;
+    extern void *lbl_8056FF88;
+    extern void *lbl_8056FFBC;
+    void fn_801A5B18(void *, s32, s32, s32, s32, f32);
+    void fn_8019CE94(void *, f32, f32);
+    void *obj;
+    void *temp;
+
+    obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    if (isUnset(M2C_FIELD(obj, s32 *, 0x94))) {
+        fn_801A5B18(obj, 6, 0, 0, 1, lbl_80573440);
+    } else {
+        fn_801A5B18(obj, 5, 0, 0, 1, lbl_80573440);
+    }
+    fn_8019CE94(lbl_8056FF88, lbl_80573444, lbl_80573440);
+    temp = M2C_FIELD(arg0, void **, 0x4C);
+    M2C_FIELD(M2C_FIELD(temp, void **, 0x10), void (**)(void *, s32), 0x50)(temp, 0x53);
+    temp = M2C_FIELD(arg0, void **, 0x4C);
+    M2C_FIELD(M2C_FIELD(temp, void **, 0x10), void (**)(void *, s32), 0x50)(temp, 0xD);
 }
 
 void fn_80194A90(void *arg0) {
