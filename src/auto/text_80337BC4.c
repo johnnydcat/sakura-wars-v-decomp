@@ -526,6 +526,27 @@ void fn_8033B2B0(ModNode *node, ModHeader *hdr, s32 arg2, s32 arg3, s32 arg4) {
     ModPush(node);
 }
 
+void fn_8033B340(ModNode *arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    ModNode *node;
+    ModNode *next;
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    node = lbl_804E7FB8[0];
+    lbl_804E7FB8[0] = NULL;
+    while (node != NULL) {
+        next = node->next;
+        if (node != arg0) {
+            ModPush(node);
+        }
+        node = next;
+    }
+    OSRestoreInterrupts(level);
+    fn_803398D0(arg0->unk14);
+}
+
 s32 fn_8033B530(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
@@ -914,8 +935,7 @@ void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
 void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z) {
     extern const f32 lbl_80575524;
     f32 zero = lbl_80575524;
-    __vec2x32float__ v;
-    v = __ps_merge00(zero, zero);
+    __vec2x32float__ v = (__vec2x32float__)zero;
     m[0][0] = x;
     *(__vec2x32float__ *)&m[0][1] = v;
     *(__vec2x32float__ *)&m[0][3] = v;
@@ -2973,6 +2993,36 @@ void fn_8035D740(void) {
     lbl_8057094C = 0;
     lbl_80570950 = 0;
     lbl_80570954 = 0;
+}
+
+void fn_8035D760(void *arg0, u32 arg1) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    switch (arg1) {
+    case 0:
+        M2C_FIELD(arg0, u16 *, 0x30) = 2;
+        break;
+    case 1:
+        M2C_FIELD(arg0, u16 *, 0x30) = 1;
+        break;
+    case 2:
+        M2C_FIELD(arg0, u16 *, 0x30) = 0;
+        M2C_FIELD(arg0, u16 *, 0x32) = 0;
+        break;
+    case 3:
+        M2C_FIELD(arg0, u16 *, 0x30) = 0;
+        M2C_FIELD(arg0, u16 *, 0x32) = 1;
+        break;
+    case 4:
+        M2C_FIELD(arg0, u16 *, 0x30) = 0;
+        M2C_FIELD(arg0, u16 *, 0x32) = 2;
+        break;
+    }
+    M2C_FIELD(arg0, u32 *, 0x1C) |= 1;
+    OSRestoreInterrupts(level);
 }
 
 void fn_8035DAD0(s32 arg0) {
