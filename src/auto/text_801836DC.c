@@ -2458,9 +2458,9 @@ void fn_8019AFE0(s32 arg0, s32 arg1) {
     fn_8019AF78(arg0 - 0x34, arg1);
 }
 
-void fn_8019AFE8(s32 arg0) {
-    M2C_UNK fn_8019AE68(s32);
-    fn_8019AE68(arg0 - 0x34);
+void fn_8019AFE8(s32 arg0, s32 arg1) {
+    void fn_8019AE68(s32, s32);
+    fn_8019AE68(arg0 - 0x34, arg1);
 }
 
 void fn_8019B1C4(void) {
@@ -6449,27 +6449,12 @@ static inline s32 IdInLowRange(s32 id) {
 }
 
 s32 fn_801CC804(s32 arg0) {
-    s32 var_r4;
-    s32 var_r5;
-    s32 var_r6;
-    u32 temp_r7;
+    s32 ret = 1;
 
-    var_r4 = 1;
-    var_r5 = 1;
-    if ((u32) (arg0 - 0xBB8) > 1U) {
-        temp_r7 = arg0 - 0x2713;
-        var_r6 = 0;
-        if ((temp_r7 <= 0xEU) && ((1 << temp_r7) & 0x4009)) {
-            var_r6 = 1;
-        }
-        if (var_r6 == 0) {
-            var_r5 = 0;
-        }
+    if (IdInLowRange(arg0) == 0 && (u32) (arg0 - 0x4E40) > 7) {
+        ret = 0;
     }
-    if ((var_r5 == 0) && ((u32) (arg0 - 0x4E40) > 7U)) {
-        var_r4 = 0;
-    }
-    return var_r4;
+    return ret;
 }
 
 void fn_801CCE20(void *arg0, s32 arg1, s32 arg2) {
