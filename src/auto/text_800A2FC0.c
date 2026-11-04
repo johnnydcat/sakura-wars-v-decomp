@@ -2761,6 +2761,20 @@ void fn_800BF59C(void) {
 
 }
 
+u32 fn_800BF5A0(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
+    extern const f32 lbl_80571ED0;
+    u32 var_r3;
+
+    if (arg1 == 0) {
+        return 0;
+    }
+    var_r3 = (arg2 * arg3) / arg1;
+    if ((f32)var_r3 > lbl_80571ED0 * (f32)arg3) {
+        var_r3 = arg3;
+    }
+    return var_r3;
+}
+
 void *fn_800BF600(void *arg0) {
     M2C_UNK fn_800BF080(void *);
     f32 fn_8039DF20(f32);
