@@ -1271,10 +1271,10 @@ void fn_803421E0(void *arg0, void *arg1) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
     u32 region[2];
-    u8 *block;
-    u8 *list;
-    u8 *prev;
     u8 *next;
+    u8 *prev;
+    u8 *list;
+    u8 *block;
 
     if (arg1 != NULL) {
         if (M2C_FIELD(arg0, u32 *, 0x38) & 4) {
