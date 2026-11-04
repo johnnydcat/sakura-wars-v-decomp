@@ -2580,6 +2580,19 @@ void *fn_800C3420(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800C4170(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_800C4224(s32, void *, s32, s32, s32);
+
+    if (arg2 % 3 == 0) {
+        fn_800C4224(arg0, arg1, arg2, arg3, 0);
+    } else if (M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), s32 *, 0x40) != 0) {
+        fn_800C4224(arg0, arg1, arg2, arg3, 2);
+        fn_800C4224(arg0, arg1, arg2, arg3, 3);
+    } else {
+        fn_800C4224(arg0, arg1, arg2, arg3, 1);
+    }
+}
+
 void fn_800C42F0(void *arg0) {
     M2C_UNK fn_80379D08(const char *, ...);
     void fn_800C4360(void *, s32);
