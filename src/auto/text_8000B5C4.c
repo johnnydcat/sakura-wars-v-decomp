@@ -4795,9 +4795,9 @@ M2C_UNK fn_8003242C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern M2C_UNK lbl_803E5960[16];
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
     M2C_FIELD(arg0, void **, 4) = lbl_803E5960;
     M2C_FIELD(arg0, s32 *, 0x14) |= 0x40;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     return (M2C_UNK) arg0;
 }
