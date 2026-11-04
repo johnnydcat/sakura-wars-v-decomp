@@ -1,6 +1,21 @@
 /* Functions from 0x800067A0 to 0x8000B590, found by decomp-toolkit. */
 #include "common.h"
 
+M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+
+static inline void RefRelease(void **ref) {
+    void *obj;
+
+    if (ref != NULL) {
+        obj = *ref;
+        if (obj != NULL) {
+            if (--M2C_FIELD(obj, s32 *, 8) == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
 typedef struct {
     union {
         f32 f;
