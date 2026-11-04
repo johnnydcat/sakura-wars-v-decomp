@@ -5594,6 +5594,7 @@ s32 fn_80240460(s32 arg0, s32 arg1) {
     return temp_r31;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
@@ -5605,7 +5606,7 @@ s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80240C0C();
     return temp_r31;
 }
-
+#pragma use_lmw_stmw reset
 M2C_UNK fn_80240948(void *arg0, s32 arg1) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
@@ -11322,8 +11323,9 @@ void fn_8027E8C8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = arg1;
     if ((arg1 % 10) == 0) {
+        arg1 /= 10;
         M2C_FIELD(arg0, s32 *, 0x10) = 0x64;
-        M2C_FIELD(arg0, s32 *, 0xC) = arg1 / 10;
+        M2C_FIELD(arg0, s32 *, 0xC) = arg1;
         return;
     }
     M2C_FIELD(arg0, s32 *, 0xC) = arg1;
