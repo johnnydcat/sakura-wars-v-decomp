@@ -5684,6 +5684,19 @@ void *fn_80324E30(void *arg0) {
     return arg0;
 }
 
+s32 fn_80324E90(void *arg0, s32 arg1, void *arg2) {
+    s32 fn_802D3A00(s32, void *);
+    M2C_UNK fn_8021C474(void *, void *, s32);
+
+    if (fn_802D3A00(arg1, (u8 *) arg0 + 4) == 0) {
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+    fn_8021C474((u8 *) arg0 + 0x30, arg2, 0x7F);
+    M2C_FIELD(arg0, u8 *, 0xAF) = 0;
+    return 1;
+}
+
 void fn_80324F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80324CE0(s32, s32, s32, s32, s32, s32);
     fn_80324CE0(arg0 + 4, arg0 + 0x30, arg1, arg2, arg3, arg1);
