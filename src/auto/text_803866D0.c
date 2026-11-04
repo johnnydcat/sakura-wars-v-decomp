@@ -601,16 +601,13 @@ s32 fn_8038DA64(u32 **arg0) {
     u32 t = **arg0 >> 28;
 
     if (t == 0) {
-        return 1;
-    }
-    if (t == 4) {
-        return 2;
-    }
-    if (t == 2) {
-        return 4;
-    }
-    if (t == 3) {
-        return 3;
+        ret = 1;
+    } else if (t == 4) {
+        ret = 2;
+    } else if (t == 2) {
+        ret = 4;
+    } else if (t == 3) {
+        ret = 3;
     }
     return ret;
 }
