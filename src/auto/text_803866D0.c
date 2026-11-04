@@ -4445,6 +4445,7 @@ s32 fn_803A2C68(s32 arg0) {
 }
 #pragma pop
 
+#pragma use_lmw_stmw on
 void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void (*arg6)(s32, s32, s32, s32, s32, s32, s32), s32 arg7) {
     s32 temp_r3;
 
