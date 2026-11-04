@@ -93,6 +93,20 @@ void fn_80388134(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg1, f32 *, 0x8);
 }
 
+void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
+    extern f32 lbl_805758D0;
+    M2C_FIELD(arg0, f32 *, 0x2C) = farg1 * farg1;
+    M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
+    M2C_FIELD(arg0, f32 *, 0x20) = lbl_805758D0 / farg0;
+    M2C_FIELD(arg0, f32 *, 0x24) = lbl_805758D0 / farg1;
+}
+
+void fn_80388178(void *arg0, f32 farg0) {
+    extern f32 lbl_805758D0;
+    M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
+    M2C_FIELD(arg0, f32 *, 0x20) = lbl_805758D0 / farg0;
+}
+
 void fn_803881A8(void *arg0, s32 arg1) {
     if (arg1 == 3 || arg1 == 6) {
         M2C_FIELD(arg0, s32 *, 0xC) = (M2C_FIELD(arg0, s32 *, 0xC) & 0xFFFFFF00) | 1;
@@ -1375,6 +1389,11 @@ void fn_803A15A0(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8039EBFC(arg0, arg1, 0x10);
 }
 
+void fn_803A15A8(void *arg0, void *arg1) {
+    void fn_8039EBFC();
+    fn_8039EBFC((s8 *) arg0 + 0x10, arg1, 0x10);
+}
+
 void fn_803A15C0(void *arg0, s32 arg1) {
     void fn_8039EBFC();
     fn_8039EBFC((s8 *) arg0 + 0x30, arg1, 0x10);
@@ -1621,6 +1640,53 @@ void fn_803A2A54(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     M2C_UNK fn_803A2944(s32, s32, s32, s32, s32, s32, s32, s32);
 
     fn_803A2944(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 4);
+}
+
+s32 fn_803A2B38(s32 arg0, s32 **arg1) {
+    s32 ret;
+
+    ret = 0;
+    if (arg1 != NULL) {
+        ret = *(*arg1)++;
+    }
+    return ret;
+}
+
+s32 fn_803A2B58(s32 arg0, u16 **arg1) {
+    s16 sv;
+    u16 uv;
+    s32 out;
+    s32 ret;
+
+    ret = 0;
+    if (arg1 != NULL) {
+        if (arg0 != 0) {
+            uv = *(*arg1)++;
+            ret = (u16) __lhbrx(&uv, 0);
+        } else {
+            sv = *(s16 *) *arg1;
+            ++*arg1;
+            ret = (s16) __lhbrx(&sv, 0);
+        }
+    }
+    out = ret;
+    return __lwbrx(&out, 0);
+}
+
+s32 fn_803A2BC8(s32 arg0, u8 **arg1) {
+    s32 out;
+    s32 ret;
+
+    ret = 0;
+    if (arg1 != NULL) {
+        if (arg0 != 0) {
+            ret = *(*arg1)++;
+        } else {
+            ret = (s8) *(*arg1)++;
+        }
+    }
+    out = ret;
+    return __lwbrx(&out, 0);
 }
 
 #pragma dont_inline off
