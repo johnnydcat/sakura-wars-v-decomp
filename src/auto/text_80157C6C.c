@@ -506,7 +506,7 @@ void fn_8015C5D8(void *arg0) {
     }
 }
 
-void fn_8015C634(void *arg0) {
+void *fn_8015C634(void *arg0) {
     extern u8 lbl_80402D64[];
     extern const f32 lbl_805730CC;
 
