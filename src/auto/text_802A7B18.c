@@ -39,6 +39,34 @@ extern "C" s32 fn_80299C00(void *);
 extern "C" M2C_UNK fn_802A8F50(void *, s32, s32, s32, s32);
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" s32 fn_802A7E90(void *arg0) {
+    u32 sp8;
+    VNode *temp_r3;
+    VNode *var_r31;
+    VNode *end;
+
+    fn_80294060(fn_802939F0(), (u8 *) arg0 + 0x36C, fn_802A7D80);
+    for (;;) {
+        fn_80351040((u8 *) arg0 + 0x320, &sp8, 1);
+        if (sp8 == 1) {
+            fn_802A8020(arg0);
+        } else if (sp8 == 2) {
+            break;
+        }
+    }
+    var_r31 = *(VNode **) ((u8 *) arg0 + 0x388);
+    end = (VNode *) ((u8 *) arg0 + 0x388);
+    while (var_r31 != end) {
+        temp_r3 = var_r31;
+        var_r31 = *(VNode **) var_r31;
+        temp_r3->destroy();
+    }
+    fn_802940D0(fn_802939F0(), (u8 *) arg0 + 0x36C);
+    return 0;
+}
+#pragma cplusplus reset
+
 void fn_802A7F50(s32 arg0, s32 arg1) {
     M2C_UNK fn_802B1930(s32, s32 *, s32);
     M2C_UNK fn_803519D0(s32);
@@ -297,6 +325,27 @@ void fn_802ABA90(u8 *arg0) {
         p += 0x10;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_802ABBF0(VObj *arg0) {
+    s32 temp_r31;
+    s32 temp_r30;
+
+    fn_80299A20(arg0);
+    temp_r30 = M2C_FIELD(arg0, s32 *, 0xE2C);
+    temp_r31 = temp_r30 + 0x10;
+    fn_803519D0(temp_r31);
+    if (M2C_FIELD(temp_r30, s32 *, 4) == 0) {
+        fn_80351AB0(temp_r31);
+        return;
+    }
+    fn_802B1960(temp_r30 + 4, (s32) arg0 + 0xF0);
+    arg0->slot1(-1);
+    fn_8029CEC0((void *) temp_r30, arg0);
+    fn_80351AB0(temp_r31);
+}
+#pragma cplusplus reset
+
 #pragma dont_inline reset
 void *fn_802ABC90(void *arg0, s32 arg1) {
     M2C_UNK fn_802A8E50();
