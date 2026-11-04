@@ -2162,6 +2162,13 @@ void fn_803634E4(s32 arg0) {
     fn_80362AA4(arg0, 7, 0xA);
 }
 
+void fn_8036365C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_803634F0(s32, s32, s32);
+    if (arg1 > 1) {
+        fn_803634F0(arg0, 0, arg1 - 1);
+    }
+}
+
 void fn_80363674(M2C_UNK arg0, M2C_UNK arg1) {
     M2C_UNK fn_8036367C(M2C_UNK, M2C_UNK, M2C_UNK);
 
