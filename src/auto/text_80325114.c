@@ -60,6 +60,12 @@ struct VObj80326 {
 extern "C" M2C_UNK fn_80331160(void *, void **);
 extern "C" s32 fn_80325120(void *);
 extern "C" s32 fn_80325150(void *);
+struct ChildList {
+    void **head;
+    void **tail;
+    void **begin() { return head; }
+    void **end() { return (void **) this; }
+};
 #pragma cplusplus reset
 
 s32 fn_80325180(void *arg0) {
@@ -200,6 +206,13 @@ u8 *fn_80328CA0(BitObj *arg0) {
     return arg0->unk58 + arg0->unk4C_4 * 0x14 + arg0->unk4C_0 * 0x20;
 }
 
+s32 fn_80328CC0(void *arg0) {
+    u32 temp_r9;
+
+    temp_r9 = M2C_FIELD(arg0, u32 *, 0x4C);
+    return ((temp_r9 >> 12) & 4) + ((temp_r9 >> 5) & 4) + (((temp_r9 >> 4) & 4) + ((temp_r9 >> 6) & 4)) + (((temp_r9 >> 24) & 0xF) * 0x14 + (((temp_r9 >> 18) & 0x3C) + ((temp_r9 >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((temp_r9 >> 13) & 0x1C) + ((temp_r9 >> 3) & 4)));
+}
+
 void fn_80328D20(BitObj *arg0, u32 arg1) {
     M2C_UNK memset(void *, s32, s32);
     u8 *p;
@@ -237,21 +250,19 @@ extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
 }
 #pragma cplusplus off
 
-void fn_8032A000(void *arg0, void *arg1) {
+void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, void *arg1) {
     M2C_UNK fn_80331160(void *, void **);
-    void *node;
-    void *end;
+    struct It { void *p; } it, end, pos;
     void *cur;
-    void *sp8;
 
-    node = M2C_FIELD(arg0, void **, 0x1C);
-    end = (u8 *) arg0 + 0x1C;
-    while (node != end) {
-        cur = node;
-        node = M2C_FIELD(node, void **, 0);
+    it.p = arg0->head;
+    end.p = &arg0->head;
+    while (it.p != end.p) {
+        cur = it.p;
+        it.p = M2C_FIELD(it.p, void **, 0);
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
-            sp8 = cur;
-            fn_80331160((u8 *) arg0 + 0x18, &sp8);
+            pos.p = cur;
+            fn_80331160(&arg0->size, &pos.p);
             M2C_FIELD(cur, void **, 8) = NULL;
             M2C_FIELD(cur, u16 *, 0xC) = 0;
         }
@@ -403,6 +414,34 @@ extern "C" void fn_8032ADE0(VObj80326 *arg0, s32 arg1, s32 arg2) {
 extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
     arg0->s16(0, arg1);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8032AE90(void *arg0, void *arg1) {
+    void *node;
+    void *end;
+    void *cur;
+    void *sp8;
+    VObj80326 *child;
+
+    child = M2C_FIELD(arg0, VObj80326 **, 0x28);
+    if (child != NULL) {
+        child->s3();
+    }
+    node = M2C_FIELD(arg0, void **, 0x20);
+    end = (u8 *) arg0 + 0x20;
+    while (node != end) {
+        cur = node;
+        node = M2C_FIELD(node, void **, 0);
+        if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
+            sp8 = cur;
+            fn_80331160((u8 *) arg0 + 0x1C, &sp8);
+            M2C_FIELD(cur, void **, 8) = NULL;
+            M2C_FIELD(cur, u16 *, 0xC) = 0;
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
