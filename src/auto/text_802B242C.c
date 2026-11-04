@@ -149,8 +149,6 @@ s32 fn_802B2920(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
     return fn_80304210((u8 *)arg0 + 0x28, arg1, arg2, offset, fn_802B2430, M2C_FIELD(arg0, s32 *, 0x68)) != 0;
 }
 
-#pragma cplusplus reset
-
 void fn_802B29A0(s32 arg0) {
     M2C_UNK fn_802B2390(s32);
     fn_802B2390(arg0 + 0x14);
