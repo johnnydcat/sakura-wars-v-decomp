@@ -934,24 +934,23 @@ void fn_80369E98(void *arg0, s32 arg1) {
 #pragma push
 #pragma optimization_level 3
 #pragma opt_propagation off
-#pragma opt_dead_assignments off
-void fn_80369F88(u8 *arg0) {
+void fn_80369F88(Struct80369F88 *arg0) {
     s32 a = 4;
     s32 b = 7;
     s32 max = 6;
     s32 i;
     void *obj;
 
-    for (i = 0; i < 4; i++) {
-        obj = M2C_FIELD(arg0, void **, 0xC);
+    for (i = 0; i < a; i++) {
+        obj = arg0->objs[i][0];
         if (obj != NULL) {
             switch (M2C_FIELD(obj, s32 *, 0x94)) {
             case 2:
                 if (a <= max) {
-                    M2C_FIELD(arg0, s32 *, 0x2C) = a;
+                    arg0->vals[i][0] = a;
                     a++;
                 } else {
-                    M2C_FIELD(arg0, s32 *, 0x2C) = b;
+                    arg0->vals[i][0] = b;
                     b++;
                 }
                 break;
@@ -959,20 +958,20 @@ void fn_80369F88(u8 *arg0) {
             case 4:
             case 5:
             case 6:
-                M2C_FIELD(arg0, s32 *, 0x2C) = b;
+                arg0->vals[i][0] = b;
                 b++;
                 break;
             }
         }
-        obj = M2C_FIELD(arg0, void **, 0x10);
+        obj = arg0->objs[i][1];
         if (obj != NULL) {
             switch (M2C_FIELD(obj, s32 *, 0x94)) {
             case 2:
                 if (a <= max) {
-                    M2C_FIELD(arg0, s32 *, 0x30) = a;
+                    arg0->vals[i][1] = a;
                     a++;
                 } else {
-                    M2C_FIELD(arg0, s32 *, 0x30) = b;
+                    arg0->vals[i][1] = b;
                     b++;
                 }
                 break;
@@ -980,12 +979,11 @@ void fn_80369F88(u8 *arg0) {
             case 4:
             case 5:
             case 6:
-                M2C_FIELD(arg0, s32 *, 0x30) = b;
+                arg0->vals[i][1] = b;
                 b++;
                 break;
             }
         }
-        arg0 += 8;
     }
 }
 #pragma pop
@@ -4031,7 +4029,6 @@ void fn_80372F94(void) {
 }
 
 void *fn_80372FA8(void) {
-    extern u8 lbl_8050D480[];
 
     return &lbl_8050D480;
 }
