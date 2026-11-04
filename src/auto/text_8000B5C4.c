@@ -1170,6 +1170,11 @@ void fn_80011C08(s32 arg0, s32 arg1, s32 arg2) {
     fn_80012EFC(lbl_8056FCF0, arg0, arg1, arg2, arg0);
 }
 
+s32 fn_80011C24(void) {
+    extern s32 lbl_8056FCF0;
+    return M2C_FIELD(lbl_8056FCF0, s32 *, 0x48) != 0;
+}
+
 void fn_80011C3C(s32 arg0) {
     M2C_UNK fn_80012CC4(s32, s32);
     extern s32 lbl_8056FCF0;
@@ -2675,22 +2680,21 @@ void *fn_80023F54(void *arg0, s32 arg1) {
 void fn_80024060(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8036FD00(s32);
     f32 fn_8036FD7C(s32, s32);
-    f64 fn_8036FDB8(s32, s32);
-    f64 temp_f1;
+    f32 fn_8036FDB8(s32, s32);
     f32 end;
 
     if ((arg1 != 0) && (arg2 >= 0)) {
         if (arg2 < fn_8036FD00(arg1)) {
-        } else {
-            return;
+            goto valid;
         }
+        return;
+valid:
         M2C_FIELD(arg0, s32 *, 8) = arg1;
         M2C_FIELD(arg0, s32 *, 0xC) = arg2;
         M2C_FIELD(arg0, f32 *, 0x2C) = fn_8036FD7C(arg1, arg2);
-        temp_f1 = fn_8036FDB8(arg1, M2C_FIELD(arg0, s32 *, 0xC));
-        end = temp_f1;
-        M2C_FIELD(arg0, f32 *, 0x30) = temp_f1;
-        M2C_FIELD(arg0, f32 *, 0x28) = end - M2C_FIELD(arg0, f32 *, 0x2C);
+        end = fn_8036FDB8(arg1, M2C_FIELD(arg0, s32 *, 0xC));
+        M2C_FIELD(arg0, f32 *, 0x30) = end;
+        M2C_FIELD(arg0, f32 *, 0x28) = (f32) (f64) end - M2C_FIELD(arg0, f32 *, 0x2C);
     }
 }
 
