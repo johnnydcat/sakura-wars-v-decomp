@@ -398,6 +398,13 @@ extern "C" void fn_8032ADE0(VObj80326 *arg0, s32 arg1, s32 arg2) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
+    arg0->s16(0, arg1);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
