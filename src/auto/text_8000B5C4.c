@@ -6136,8 +6136,8 @@ void fn_80028C20(Unk80028C20 *arg0, void *arg1) {
     s32 ctx;
     u32 raw;
 
-    raw = *(u32 *) arg0->unk2C;
     ctx = M2C_FIELD(lbl_805709A0, s32 *, 0x24);
+    raw = *(u32 *) arg0->unk2C;
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0) {
         fn_8035E844(ctx, arg0->unk30);
         fn_8039E5C8(arg0->unk40, arg1, arg0->unk30);
@@ -6265,24 +6265,23 @@ s32 fn_80028F80(void) {
     return 0x1C3;
 }
 
-void fn_80028F88(void *arg0, void *arg1) {
+void fn_80028F88(Unk80028F88 *arg0, void *arg1) {
     extern s32 lbl_805709A0;
     M2C_UNK fn_8035E888(s32, void *);
     M2C_UNK fn_8035E898(s32, void *);
     M2C_UNK fn_8039E528(f32 *, void *);
-    M2C_UNK fn_8039E5C8(f32 *, void *, f32 *);
     s32 temp_r31;
     u32 temp_r7;
 
-    temp_r7 = *M2C_FIELD(arg0, u32 **, 0x2C);
+    temp_r7 = *arg0->unk2C;
     temp_r31 = M2C_FIELD(lbl_805709A0, s32 *, 0x24);
     if ((((temp_r7 << 24) & 0xFF000000) | ((temp_r7 << 8) & 0xFF0000) | ((temp_r7 >> 8) & 0xFF00) | ((temp_r7 >> 24) & 0xFF)) != 0) {
-        fn_8035E898(temp_r31, (u8 *)arg0 + 0x30);
-        fn_8039E5C8((f32 *)((u8 *)arg0 + 0x30), arg1, (f32 *)((u8 *)arg0 + 0x30));
+        fn_8035E898(temp_r31, arg0->unk30);
+        Unk80028F88_mul(arg0->unk30, arg1);
     } else {
-        fn_8039E528((f32 *)((u8 *)arg0 + 0x30), arg1);
+        fn_8039E528(arg0->unk30, arg1);
     }
-    fn_8035E888(temp_r31, (u8 *)arg0 + 0x30);
+    fn_8035E888(temp_r31, arg0->unk30);
 }
 
 #pragma dont_inline on
@@ -11389,6 +11388,25 @@ void fn_8004B79C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x40000000);
     }
 }
+
+void fn_8004B81C(void *arg0) {
+    f32 fn_80022DB8(void *, u32);
+    extern f32 lbl_80571454;
+    u32 raw;
+    f32 t;
+    f32 v;
+    u32 u;
+
+    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
+        t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
+        t = lbl_80571454 * (t * t);
+        v = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4);
+        u = __lwbrx(&v, 0);
+        M2C_FIELD(arg0, f32 *, 0x34) = t * *(f32 *)&u;
+    }
+}
+
 #pragma dont_inline off
 
 void fn_8004B8A0(void *arg0) {
