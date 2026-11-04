@@ -1392,6 +1392,43 @@ void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
     m[3][3] = 1.0f;
 }
 
+s32 fn_80346ED0(const char *arg0) {
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized(void);
+    void nandGenerateAbsPath(char *, const char *);
+    s32 nandIsPrivatePath(const char *);
+    s32 fn_8030FA70(const char *);
+    char path[64] = "";
+    s32 ret;
+
+    if (nandIsInitialized() == 0) {
+        return -0x80;
+    }
+    nandGenerateAbsPath(path, arg0);
+    if (nandIsPrivatePath(path) != 0) {
+        ret = -0x66;
+    } else {
+        ret = fn_8030FA70(path);
+    }
+    return nandConvertErrorCode(ret);
+}
+
+s32 fn_80347100(const char *arg0, s32 arg1, void *arg2) {
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized(void);
+    void nandGenerateAbsPath(char *, const char *);
+    s32 fn_8030FB50(const char *, void *, void *);
+    M2C_UNK fn_80348A00();
+    char path[64] = "";
+
+    if (nandIsInitialized() == 0) {
+        return -0x80;
+    }
+    M2C_FIELD(arg2, s32 *, 4) = arg1;
+    nandGenerateAbsPath(path, arg0);
+    return nandConvertErrorCode(fn_8030FB50(path, (void *) fn_80348A00, arg2));
+}
+
 #pragma fp_contract reset
 s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80310390(s32, s32, s32);
@@ -2242,6 +2279,12 @@ void __OSReturnToMenu(u8 arg0) {
     __OSShutdownDevices(5);
     OSEnableScheduler();
     LaunchSystemMenu();
+}
+
+void OSReturnToMenu(void) {
+    void OSPanic(const char *, s32, const char *, ...);
+    __OSReturnToMenu(0);
+    OSPanic("OSReset.c", 0x37F, "OSReturnToMenu(): Falied to boot system menu.\n");
 }
 
 void fn_80352510(void) {
