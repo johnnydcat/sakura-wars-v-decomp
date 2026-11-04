@@ -6276,8 +6276,8 @@ s32 fn_80362DC8(s32 arg0, s32 arg1, s32 arg2) {
     void fn_80369D4C(u32, void *, u32);
     void fn_80369DF8(u32, u32);
     extern u8 lbl_804396A0[];
-    u32 r1 = arg1;
     u32 r2 = arg2;
+    u32 r1 = arg1;
     s32 temp_r0;
 
     if (M2C_FIELD(arg0, u32 *, 0x188) != r1) {
