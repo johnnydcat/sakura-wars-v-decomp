@@ -3716,6 +3716,32 @@ void fn_8035C260(void) {
 
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_8035C560(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK fn_80302FB0(void *);
+    M2C_UNK fn_802D3430(s32);
+    M2C_UNK fn_802D3520(void);
+    M2C_UNK OSSleepThread(void *);
+    extern s32 lbl_805708E4;
+    extern u8 lbl_804FB5E0[96];
+    extern s32 lbl_805708D0;
+    extern void (*lbl_805708B8)();
+    M2C_UNK enabled;
+
+    enabled = OSDisableInterrupts();
+    lbl_805708E4 = 0;
+    fn_80302FB0(lbl_804FB5E0);
+    OSSleepThread(&lbl_805708D0);
+    fn_802D3430(0);
+    fn_802D3520();
+    lbl_805708B8 = NULL;
+    OSRestoreInterrupts(enabled);
+}
+#pragma pop
+
 s32 fn_8035C5D0(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
