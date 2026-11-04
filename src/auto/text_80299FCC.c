@@ -185,6 +185,24 @@ void fn_8029A060(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
     arg2[4] = v4;
 }
 
+void fn_8029A0F0(void *arg0, s32 arg1, void *out, f32 t) {
+    struct Entry {
+        u16 v[5];
+    };
+    extern const struct Entry lbl_803D4704[];
+    s32 max;
+    s32 i;
+
+    max = 0x79;
+    i = (f32) max * (t * (2.0f - t));
+    if (i > max) {
+        i = max;
+    } else {
+        i = i & ~(i >> 31);
+    }
+    *(struct Entry *) out = lbl_803D4704[i];
+}
+
 void fn_8029A190(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
     s32 limit;
     f32 fval;
@@ -1242,7 +1260,7 @@ s32 fn_8029F2B0(void **arg0, const char *arg1, s32 *arg2) {
     u8 *header;
 
     header = *arg0;
-    base = M2C_FIELD(header, u32 *, 0x18) + header;
+    base = (u8 *) (M2C_FIELD(header, u32 *, 0x18) + (u32) header);
     if (base == NULL) {
         return 0;
     }
