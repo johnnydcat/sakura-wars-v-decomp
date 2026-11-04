@@ -7328,8 +7328,8 @@ void *fn_800E8938(void *arg0, s32 arg1, s32 arg2) {
     void *fn_8000D760(s32);
     void *fn_8001480C(void *, s32);
     extern M2C_UNK lbl_803F76B0[14];
-    extern f32 lbl_805722B8;
-    extern f32 lbl_805722BC;
+    extern const f32 lbl_805722B8;
+    extern const f32 lbl_805722BC;
     void *temp_r3;
     void *var_r4;
 
