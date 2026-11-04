@@ -4162,9 +4162,9 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 zz;
     f32 yy;
     f32 xx;
-    f32 w2;
     f32 z2;
     f32 y2;
+    f32 w2;
     f32 x2;
     f32 x;
     f32 y;
@@ -7547,6 +7547,27 @@ s32 fn_803AD1AC(void *arg0, u8 *arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, u8 *, 0xC) = temp_r4;
     M2C_FIELD(arg0, s8 *, 0xD) = 0;
+    return 1;
+}
+
+s32 fn_803AD1E8(u8 *arg0, const u8 *arg1) {
+    u8 c = arg1[0];
+
+    if (c == 0) {
+        M2C_FIELD(arg0, s32 *, 0x10) = 2;
+        arg0[0xC] = 0;
+        return 0;
+    }
+    if ((u8)(c + 0x7F) <= 0x1E || (u8)(c + 0x20) <= 0x1C) {
+        M2C_FIELD(arg0, s32 *, 0x10) = 1;
+        arg0[0xC] = arg1[0];
+        arg0[0xD] = arg1[1];
+        arg0[0xE] = 0;
+        return 1;
+    }
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    arg0[0xC] = c;
+    arg0[0xD] = 0;
     return 1;
 }
 
