@@ -31,6 +31,13 @@ static inline void TRKDoStep(void) {
     TRKTargetSetStopped(0);
 }
 
+static inline s32 inline_80272890(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        return M2C_FIELD(arg0, s32 *, 0x18);
+    }
+    return -1;
+}
+
 static inline s32 inline_8025A390(void *arg0) {
     extern void *lbl_80472384[];
 
@@ -3353,16 +3360,13 @@ s32 fn_80253370(void *arg0) {
 
 #pragma sdata2_threshold 0
 void fn_802536D4(void *arg0, f32 arg1) {
-    s32 temp_r0;
-    s32 temp_r5;
+    f32 temp_f0;
+    s32 temp_r3;
     s32 var_r31;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0xC) / 8 / 2048 * 2048;
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0x50C);
-    var_r31 = (f32) temp_r0 * arg1;
-    if (var_r31 > temp_r5) {
-        var_r31 = temp_r5;
-    }
+    temp_f0 = M2C_FIELD(arg0, s32 *, 0xC) / 8 / 2048 * 2048;
+    temp_r3 = temp_f0 * arg1;
+    var_r31 = temp_r3 > M2C_FIELD(arg0, s32 *, 0x50C) ? M2C_FIELD(arg0, s32 *, 0x50C) : temp_r3;
     fn_8024E82C(M2C_FIELD(arg0, s32 *, 0x5C), var_r31);
     fn_8024DEF4(arg0, var_r31);
 }
@@ -4021,6 +4025,19 @@ s32 fn_80272868(void *arg0) {
         return M2C_FIELD(arg0, s32 *, 0x90) + (M2C_FIELD(arg0, s32 *, 0x8C) * 0x64);
     }
     return 0;
+}
+
+s32 fn_80272890(void *arg0) {
+    void *temp_r3;
+
+    temp_r3 = (u8 *)arg0 + 0xE4;
+    if (M2C_FIELD(arg0, s32 *, 0x88) == 0) {
+        return -1;
+    }
+    if (M2C_FIELD(temp_r3, s32 *, 0x14) != 0) {
+        return M2C_FIELD(temp_r3, s32 *, 0x18);
+    }
+    return -1;
 }
 
 void *fn_802728C4(void) {
