@@ -140,6 +140,17 @@ void fn_8020226C(void) {
     }
 }
 
+void fn_80202730(void *arg0) {
+    void fn_800712C0(s32);
+    s32 temp;
+
+    temp = M2C_FIELD(arg0, s32 *, 0x117C);
+    if (temp == 0) {
+        return;
+    }
+    fn_800712C0(temp);
+}
+
 void fn_80202790(void *arg0) {
     M2C_UNK fn_80011CA0(s32);
     s32 temp_r0;
