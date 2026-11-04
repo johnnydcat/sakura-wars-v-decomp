@@ -1,3 +1,28 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+void fn_8014B318(void) {
+    extern u8 lbl_80401940[120];
+    u8 *base = lbl_80401940;
+    u32 a, b, c, d, e, f;
+    u32 value;
+    a = 0x41524346;
+    value = __lwbrx(&a, 0);
+    M2C_FIELD(base, u32 *, 0x20) = value;
+    b = 0x41524347;
+    value = __lwbrx(&b, 0);
+    M2C_FIELD(base, u32 *, 0x24) = value;
+    c = 0x41524246;
+    value = __lwbrx(&c, 0);
+    M2C_FIELD(base, u32 *, 0x48) = value;
+    d = 0x41524247;
+    value = __lwbrx(&d, 0);
+    M2C_FIELD(base, u32 *, 0x4C) = value;
+    e = 0x41524146;
+    value = __lwbrx(&e, 0);
+    M2C_FIELD(base, u32 *, 0x70) = value;
+    f = 0x41524147;
+    value = __lwbrx(&f, 0);
+    M2C_FIELD(base, u32 *, 0x74) = value;
+}
