@@ -2310,6 +2310,30 @@ void fn_801A0470(s32 arg0, s32 arg1) {
     fn_801A0408(arg0 - 0x34, arg1);
 }
 
+s32 *fn_801A0478(s32 arg0, s32 *arg1) {
+    s32 *var_r5;
+    s32 temp_r0;
+    s32 var_r6;
+
+    if ((arg1 == NULL) || (arg0 < 0)) {
+        return NULL;
+    }
+    var_r5 = arg1;
+    var_r6 = 0;
+    for (;;) {
+        temp_r0 = *var_r5;
+        if (temp_r0 < 0) {
+            break;
+        }
+        if (arg0 == temp_r0) {
+            return arg1 + (var_r6 * 2);
+        }
+        var_r5 += 2;
+        var_r6 += 1;
+    }
+    return NULL;
+}
+
 void fn_801A0678(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
