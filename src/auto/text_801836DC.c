@@ -3997,8 +3997,6 @@ void *fn_801AE7A8(void *arg0) {
     return arg0;
 }
 
-static inline void ObjNoop(void *arg0) {
-}
 
 void fn_801AE7EC(void *arg0) {
     M2C_UNK fn_801AB478(s32);
