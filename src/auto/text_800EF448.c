@@ -12900,6 +12900,15 @@ void *fn_8013A974(void *arg0) {
     return arg0;
 }
 
+void fn_8013A9B8(s32 arg0) {
+    M2C_UNK fn_801A1880(M2C_UNK);
+    M2C_UNK fn_801A47CC(s32);
+
+    fn_801A1880(0x3D);
+    fn_801A1880(0x3E);
+    fn_801A47CC(arg0);
+}
+
 void *fn_8013A9F8(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
