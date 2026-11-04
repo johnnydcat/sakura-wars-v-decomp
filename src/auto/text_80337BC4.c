@@ -37,6 +37,11 @@ typedef struct Obj80362 {
     s32 unk1A4;
     s32 unk1A8;
     s32 unk1AC;
+    s32 unk1B0;
+    struct {
+        u32 unk0;
+        s32 unk4;
+    } unk1B4[8];
 } Obj80362;
 
 typedef struct ListNode {
@@ -154,6 +159,10 @@ void fn_8033B540(s32 arg0) {
 
 u32 IPCReadReg(u32 reg) {
     return ((volatile u32 *)0xCD000000)[reg];
+}
+
+void IPCWriteReg(u32 reg, u32 val) {
+    ((volatile u32 *)0xCD000000)[reg] = val;
 }
 
 s32 IPCGetBufferHi(void) {
