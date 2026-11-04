@@ -33,11 +33,17 @@ extern "C" void fn_8029CEC0(s32, void *);
 
 s32 fn_803039D0(s32);
 
-static inline s32 fn_803039D0_checked(s32 arg0) {
-    s32 result;
+void fn_802B29A0(void *, s32, s32);
+void fn_802B2A70(void *);
+extern u8 lbl_80415980[];
 
-    result = fn_803039D0(arg0);
-    return result;
+static inline void *MemStream_ctor(void *self, s32 handle, s32 base, s32 size) {
+    fn_802B2A70(self);
+    M2C_FIELD(self, s32 *, 0x70) = base;
+    M2C_FIELD(self, u8 **, 0) = lbl_80415980;
+    M2C_FIELD(self, s32 *, 0x74) = size;
+    fn_802B29A0(self, base, 0);
+    return self;
 }
 
 #pragma cplusplus on
