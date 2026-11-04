@@ -510,6 +510,17 @@ void *fn_802A4490(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_802A4810(void *arg0, void *arg1) {
+    s32 buf[9];
+    s32 var_r31;
+
+    var_r31 = 0;
+    if (fn_802A2690(arg1, buf) != 0) {
+        var_r31 = buf[4];
+    }
+    return var_r31 * 0xA000;
+}
+
 #pragma dont_inline on
 void fn_802A5470(arg0, arg1, arg2, arg3, arg4)
 s32 arg0;
@@ -521,6 +532,21 @@ s32 arg4;
     M2C_UNK fn_802A5490(s32, s32, s32, s32, s32, s32, s32);
 
     fn_802A5490(arg0, arg1, arg2, 0, 0, arg3, arg4);
+}
+
+s32 fn_802A66A0(void *arg0, u32 arg1) {
+    s32 var_r3;
+    u32 *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, u32 **, 0x14);
+    if (temp_r3 == NULL) {
+        var_r3 = 0;
+    } else if (arg1 >= *temp_r3) {
+        var_r3 = 0;
+    } else {
+        var_r3 = temp_r3[(arg1 * 2) + 1];
+    }
+    return var_r3 != 0;
 }
 
 void fn_802A66F0(RangeOwner *arg0, u32 arg1, u32 arg2) {
