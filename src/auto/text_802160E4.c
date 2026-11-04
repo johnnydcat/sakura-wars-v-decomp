@@ -2447,6 +2447,27 @@ M2C_UNK fn_80228060(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return fn_80228068(arg0, arg1, arg2, arg3, 0xD0);
 }
 
+s32 fn_80228068(s32 arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4) {
+    s32 fn_80227004(void);
+    s32 sp8;
+    u8 result;
+
+    if (fn_80227004() == 0) {
+        return 1;
+    }
+    sp8 = *arg2;
+    result = ((u8 (*)(s32, s32, s32 *, s32)) fn_80224880)(arg4, arg0, &sp8, arg1);
+    *arg2 = sp8;
+    switch (result) {
+    case 0:
+        return 0;
+    case 2:
+        return 2;
+    default:
+        return 1;
+    }
+}
+
 s32 fn_80228114(void) {
     return M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
 }
