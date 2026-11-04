@@ -1057,6 +1057,38 @@ s32 TRKInitializeMessageBuffers(void) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_80226818(s32 *arg0, s32 *arg1) {
+    M2C_UNK OSReport(const char *, ...);
+    M2C_UNK fn_80226900(TRKMessageBuffer *, s32);
+    extern u8 lbl_8040C340[40];
+    s32 one;
+    s32 err;
+    s32 i;
+    TRKMessageBuffer *buf;
+
+    err = 0x300;
+    i = 0;
+    one = 1;
+    *arg1 = 0;
+    for (; i < 3; i++) {
+        buf = TRKGetBuffer(i);
+        if (buf->isInUse == 0) {
+            fn_80226900(buf, 1);
+            buf->isInUse = one;
+            err = 0;
+            *arg1 = (s32) buf;
+            *arg0 = i;
+            i = 3;
+        }
+    }
+    if (err == 0x300) {
+        OSReport((const char *) lbl_8040C340);
+    }
+    return err;
+}
+#pragma use_lmw_stmw reset
+
 TRKMessageBuffer *TRKGetBuffer(u32 index) {
     extern TRKMessageBuffer lbl_8044C5A0[3];
     TRKMessageBuffer *buffer;
@@ -1493,8 +1525,8 @@ void fn_8022D628(void *arg0) {
 }
 
 void fn_8022D670(void *arg0) {
-    M2C_UNK fn_80235A74(s32);
-    fn_80235A74(M2C_FIELD(arg0, s32 *, 4));
+    void fn_80235A74(void *);
+    fn_80235A74(M2C_FIELD(arg0, void **, 4));
     M2C_FIELD(arg0, s8 *, 1) = 0;
 }
 
