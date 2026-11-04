@@ -307,6 +307,14 @@ s32 fn_80388BA4(s32 **arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
+s32 fn_80388BCC(s32 **arg0, s32 arg1) {
+    u8 *temp_r4;
+
+    temp_r4 = (u8 *) M2C_FIELD(*arg0, s32 *, 0xC) + arg1 * 0x60;
+    M2C_FIELD(temp_r4, s32 *, 4) &= ~0x40000;
+    return 1;
+}
+
 void fn_80388BF0(s32 arg0, u32 arg1) {
     M2C_UNK memset(M2C_UNK, s32, M2C_UNK);
     s32 fn_803AA9C0(void);
