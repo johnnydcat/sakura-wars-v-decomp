@@ -1915,6 +1915,19 @@ M2C_UNK fn_80317050(M2C_UNK arg0) {
     M2C_FIELD(gx, u32 *, 0x5FC) |= 0x04000000;
 }
 
+void fn_803171C0(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
+    extern void *__GXData;
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, f32 *, 0x544) = farg0;
+    M2C_FIELD(gx, f32 *, 0x548) = farg1;
+    M2C_FIELD(gx, f32 *, 0x54C) = farg2;
+    M2C_FIELD(gx, f32 *, 0x550) = farg3;
+    M2C_FIELD(gx, f32 *, 0x554) = farg4;
+    M2C_FIELD(gx, f32 *, 0x558) = farg5;
+    M2C_FIELD(gx, s32 *, 0x5FC) |= 0x10000000;
+}
+
 void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     extern void *__GXData;
     void *gx;
