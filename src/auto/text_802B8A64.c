@@ -2264,6 +2264,31 @@ void fn_80309730(u32 arg0) {
     }
 }
 
+void fn_803098E0(s32 arg0) {
+    s32 fn_80347320(void *, void *, s32, void *, void *);
+    void fn_803095D0();
+    extern void (*lbl_80570540[2])(s32, s32);
+    extern u8 lbl_804E5EE0[];
+    extern s32 lbl_8057053C;
+    void (*cb)(s32, s32);
+
+    if (arg0 == 0) {
+        lbl_8057053C = 0;
+        M2C_FIELD(lbl_804E5EE0 + 0x160, s32 *, 0x18) = 1;
+        if (fn_80347320(lbl_804E5EE0, lbl_804E5EE0 + 0x1E0, 0x80, fn_803095D0, lbl_804E5EE0 + 0x8C) != 0) {
+            cb = lbl_80570540[0];
+            if (cb != NULL) {
+                cb(2, 0);
+            }
+        }
+    } else {
+        cb = lbl_80570540[0];
+        if (cb != NULL) {
+            cb(2, 0);
+        }
+    }
+}
+
 s32 DVDSetAutoFatalMessaging(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
