@@ -5348,6 +5348,7 @@ s32 fn_801BF10C(void *arg0) {
 
 #pragma push
 #pragma dont_inline off
+#pragma auto_inline off
 s32 fn_801C0B18(const void *arg0) {
     extern s32 lbl_8056FF68;
 
