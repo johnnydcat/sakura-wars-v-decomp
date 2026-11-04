@@ -1696,20 +1696,6 @@ void fn_80395B10(s32 arg0, void **arg1, f32 farg2) {
     fn_8039EF84(arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
 }
 
-void fn_8039384C(s32 arg0);
-void fn_80393934(s32 arg0);
-void fn_803939FC(s32 arg0);
-void fn_803139F0(s32 arg0, s32 arg1, u16 arg2);
-extern s32 lbl_80570B74;
-extern f32 lbl_8056FBB0;
-extern f32 lbl_8056FBB4;
-extern f32 lbl_8056FBC0;
-extern f32 lbl_80570B84;
-extern f32 lbl_80570B88;
-extern f32 lbl_805759B0;
-extern f32 lbl_805759C8;
-extern f32 lbl_805759CC;
-extern f32 lbl_805759D0;
 void fn_80395B20(f32 *arg0, f32 *arg1) {
     f32 y = arg0[1];
     f32 x = arg0[0];
