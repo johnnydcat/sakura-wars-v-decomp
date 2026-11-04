@@ -2470,6 +2470,22 @@ u8 fn_80312050(void) {
     return lbl_805705E9;
 }
 
+s32 fn_80312060(void *arg0) {
+    typedef struct Info {
+        u32 words[9];
+    } Info;
+    M2C_UNK fn_80311F50();
+    extern u8 lbl_804E6A84[];
+    extern u8 lbl_805705E8;
+
+    if (lbl_805705E8 == 0) {
+        return 0;
+    }
+    fn_80311F50();
+    *(Info *) arg0 = *(Info *) lbl_804E6A84;
+    return 1;
+}
+
 s32 fn_803120F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1C);
 }
