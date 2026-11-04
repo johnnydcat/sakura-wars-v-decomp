@@ -10,6 +10,10 @@ static inline f32 fn_80023428_sin(u8 arg0) {
 }
 #pragma function_align 4
 extern f32 lbl_80571374;
+extern s32 lbl_8056EC78;
+extern s32 lbl_8056FD40;
+extern s32 lbl_8056FD44;
+extern s32 lbl_8056FD48;
 
 #pragma cplusplus on
 struct VTask {
@@ -1662,18 +1666,15 @@ s32 fn_80013C84(s32 arg0, s32 arg1) {
 
     var_r3 = arg0;
     if (arg1 < 0) {
-        goto end;
+    } else if (arg1 >= 2) {
+    } else {
+        temp_r31 = var_r3 + arg1 * 0x118;
+        var_r3 = M2C_FIELD(temp_r31, s32 *, 0x680);
+        if (var_r3 != 0) {
+            var_r30 = fn_80230D1C(var_r3);
+            var_r3 = fn_80231E98(M2C_FIELD(temp_r31, s32 *, 0x680));
+        }
     }
-    if (arg1 >= 2) {
-        goto end;
-    }
-    temp_r31 = var_r3 + arg1 * 0x118;
-    var_r3 = M2C_FIELD(temp_r31, s32 *, 0x680);
-    if (var_r3 != 0) {
-        var_r30 = fn_80230D1C(var_r3);
-        var_r3 = fn_80231E98(M2C_FIELD(temp_r31, s32 *, 0x680));
-    }
-end:
     if (var_r3 == 1 && var_r30 == 3) {
         return 1;
     }
@@ -2726,17 +2727,15 @@ void fn_80024060(void *arg0, s32 arg1, s32 arg2) {
     f32 end;
 
     if ((arg1 != 0) && (arg2 >= 0)) {
-        if (arg2 < fn_8036FD00(arg1)) {
-            goto valid;
+        if (arg2 >= fn_8036FD00(arg1)) {
+        } else {
+            M2C_FIELD(arg0, s32 *, 8) = arg1;
+            M2C_FIELD(arg0, s32 *, 0xC) = arg2;
+            M2C_FIELD(arg0, f32 *, 0x2C) = fn_8036FD7C(arg1, arg2);
+            end = fn_8036FDB8(arg1, M2C_FIELD(arg0, s32 *, 0xC));
+            M2C_FIELD(arg0, f32 *, 0x30) = end;
+            M2C_FIELD(arg0, f32 *, 0x28) = (f32) (f64) end - M2C_FIELD(arg0, f32 *, 0x2C);
         }
-        return;
-valid:
-        M2C_FIELD(arg0, s32 *, 8) = arg1;
-        M2C_FIELD(arg0, s32 *, 0xC) = arg2;
-        M2C_FIELD(arg0, f32 *, 0x2C) = fn_8036FD7C(arg1, arg2);
-        end = fn_8036FDB8(arg1, M2C_FIELD(arg0, s32 *, 0xC));
-        M2C_FIELD(arg0, f32 *, 0x30) = end;
-        M2C_FIELD(arg0, f32 *, 0x28) = (f32) (f64) end - M2C_FIELD(arg0, f32 *, 0x2C);
     }
 }
 
