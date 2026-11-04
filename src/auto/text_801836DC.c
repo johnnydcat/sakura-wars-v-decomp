@@ -3368,7 +3368,6 @@ void fn_8019C650(void *arg0) {
     M2C_UNK fn_8035E06C(s32, s32, s32);
     void fn_8019B1C4(void);
     void fn_8019AEC4(void);
-    M2C_UNK fn_801CDF04();
     extern void *lbl_8056FFBC;
     extern s32 lbl_805709A0;
     s32 temp_r31;
