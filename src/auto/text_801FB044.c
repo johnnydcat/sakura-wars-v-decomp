@@ -53,3 +53,12 @@ void fn_801FDD8C(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_801FE164(void *arg0) {
+    M2C_UNK fn_80082FCC(s32);
+
+    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) | 0x80;
+    if (M2C_FIELD(arg0, s32 *, 0x2F0) != 0) {
+        fn_80082FCC(M2C_FIELD(arg0, s32 *, 0x2F0));
+    }
+}
+
