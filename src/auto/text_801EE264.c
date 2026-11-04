@@ -360,6 +360,24 @@ void fn_801F03B8(void *arg0) {
     }
 }
 
+void fn_801F05E8(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_8001787C(s32);
+    s32 fn_800AEEC0(s32, void *, void *, s32, s32, s32, s32);
+    extern u8 lbl_803C6EC8[];
+    extern s32 lbl_80408A90[];
+    s32 *slot;
+    s32 var_r3;
+
+    slot = (s32 *) ((u8 *) arg0 + arg2 * 4);
+    if (M2C_FIELD(slot, s32 *, 0x40) == 0) {
+        var_r3 = fn_8001787C(0x168);
+        if (var_r3 != 0) {
+            var_r3 = fn_800AEEC0(var_r3, arg0, lbl_803C6EC8, lbl_80408A90[arg1], 0, 0, 0);
+        }
+        M2C_FIELD(slot, s32 *, 0x40) = var_r3;
+    }
+}
+
 void *fn_801F0678(void *arg0) {
     void *temp_r3;
 
