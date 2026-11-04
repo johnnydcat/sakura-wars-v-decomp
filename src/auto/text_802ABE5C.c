@@ -595,13 +595,7 @@ f32 fn_802AF870(f32 farg0) {
 }
 
 f32 fn_802AF9B0(s32 *arg0, f32 arg1) {
-    f32 scaled;
-
-    arg1 = ClampF32(arg1, lbl_805751D8, lbl_805751BC);
-    arg1 = arg1 * lbl_805751C0;
-    scaled = lbl_805751D4 * arg1;
-    arg1 = ClampF32(lbl_80415EE8[*arg0][(s32) (lbl_805751C0 + scaled)], lbl_805751D8, lbl_805751BC);
-    return arg1;
+    return LookupRatio(lbl_80415EE8[*arg0], ClampF32(arg1, lbl_805751D8, lbl_805751BC));
 }
 
 u16 fn_802AFA50(f32 arg0) {
@@ -702,30 +696,30 @@ void fn_802AFCD0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
-void *fn_802AFEB0(void **arg0, s32 *arg1, void *arg2) {
+s32 fn_802AFEB0(s32 *arg0, s32 *arg1, s32 arg2) {
     s32 flag;
-    char *base;
-    void *hdr;
+    s32 base;
+    s32 hdr;
 
-    flag = arg2 == NULL;
-    if (flag) {
+    flag = arg2 == 0;
+    if (arg2 == 0) {
         arg2 = *arg0;
     }
     hdr = *arg0;
     switch (M2C_FIELD(hdr, u8 *, 6)) {
     case 0:
-        base = (char *) arg2 + M2C_FIELD(hdr, s32 *, 0x14);
+        base = M2C_FIELD(hdr, s32 *, 0x14) + arg2;
         if (flag) {
             base += 8;
         }
         break;
     case 1:
-        base = M2C_FIELD(hdr, char **, 0x14);
+        base = M2C_FIELD(hdr, s32 *, 0x14);
         break;
     default:
-        return NULL;
+        return 0;
     }
-    return base + *arg1;
+    return *arg1 + base;
 }
 
 void *fn_802AFF20(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
