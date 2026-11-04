@@ -223,6 +223,10 @@ static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 0xC) = w;
 }
 
+static inline u32 SwapU32_80048E44(u32 x) {
+    return ABDA_SWAP32(x);
+}
+
 static inline u32 SwapU32p_8004747C(void *p) {
     return __lwbrx(p, 0);
 }
