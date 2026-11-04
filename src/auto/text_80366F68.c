@@ -864,6 +864,22 @@ void fn_8036AAC8(s32 arg0) {
     fn_8036ADDC(arg0);
 }
 
+s32 fn_8036AB14(void *arg0) {
+    void fn_8036AB70(void *);
+    void fn_8036F7C0(s32);
+    s32 fn_80372F00();
+
+    if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
+        fn_8036AB70(arg0);
+        fn_8036F7C0(M2C_FIELD(arg0, s32 *, 0x40));
+        M2C_FIELD(arg0, s32 *, 0xF0) = fn_80372F00();
+        if (M2C_FIELD(arg0, s32 *, 0xF0) != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 void fn_8036AB70(void *arg0) {
     void fn_80372F2C(s32);
     s32 temp;
