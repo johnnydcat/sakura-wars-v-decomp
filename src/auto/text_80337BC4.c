@@ -1900,6 +1900,35 @@ void fn_8035A7D0(AxVoice *arg0) {
     lbl_80570840 = arg0;
 }
 
+void fn_8035A7E0(AxVoice *vpb) {
+    AxVoice *head;
+    AxVoice *tail;
+    s32 i;
+
+    i = vpb->priority;
+    head = lbl_804F7500[i];
+    tail = lbl_804F7580[i];
+    if (head == tail) {
+        lbl_804F7580[i] = NULL;
+        lbl_804F7500[i] = NULL;
+        return;
+    }
+    if (vpb == head) {
+        lbl_804F7500[i] = vpb->next;
+        vpb->next->prev = NULL;
+        return;
+    }
+    if (vpb == tail) {
+        lbl_804F7580[i] = vpb->prev;
+        vpb->prev->next = NULL;
+        return;
+    }
+    head = vpb->prev;
+    tail = vpb->next;
+    head->next = tail;
+    tail->prev = head;
+}
+
 void fn_8035AC40(void) {
     extern s32 lbl_80570878;
     extern s32 lbl_8057087C;
