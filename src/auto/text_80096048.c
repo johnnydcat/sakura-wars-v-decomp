@@ -92,6 +92,18 @@ extern "C" void *fn_800969F4(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80096A80(void *arg0) {
+    DelObj *child = M2C_FIELD(arg0, DelObj **, 4);
+
+    if (child != NULL) {
+        delete child;
+        M2C_FIELD(arg0, void **, 4) = NULL;
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma dont_inline off
