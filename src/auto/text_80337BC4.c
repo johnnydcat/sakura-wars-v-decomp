@@ -1434,6 +1434,37 @@ void *fn_80354860(void) {
 
 #pragma push
 #pragma dont_inline on
+void fn_80354880(void *arg0) {
+    void fn_803540A0(void *);
+    u8 *thread;
+    u8 *iter;
+    s32 active;
+
+    thread = (u8 *)fn_8034B500(arg0);
+    if (M2C_FIELD(thread, u16 *, 0x2C8) == 0) {
+        active = 0;
+    } else {
+        iter = *(u8 **)0x800000DC;
+        while (1) {
+            if (iter == NULL) {
+                active = 0;
+                break;
+            }
+            if (thread == iter) {
+                active = 1;
+                break;
+            }
+            iter = M2C_FIELD(iter, u8 **, 0x2FC);
+        }
+    }
+    if (active != 0) {
+        fn_803540A0((void *)fn_8034B500(arg0));
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
 void fn_80354900(u64 ticks) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -1946,10 +1977,59 @@ s32 fn_803590F0(s32 arg0) {
     return fn_80358690(arg0, 0x1F);
 }
 
+void fn_80359D50(void *alarm, void *context) {
+    typedef struct SiPacket {
+        s32 chan;
+        void *output;
+        s32 outputBytes;
+        void *input;
+        s32 inputBytes;
+        void *callback;
+        u8 pad18[8];
+    } SiPacket;
+    typedef struct SiAlarm {
+        u8 pad[0x30];
+    } SiAlarm;
+    s32 fn_80359B40(s32, void *, s32, void *, s32, void *);
+    extern SiPacket Packet_804F72E0[4];
+    extern SiAlarm lbl_804F73A0[];
+    SiPacket *packet;
+    s32 chan;
+
+    chan = (SiAlarm *) alarm - lbl_804F73A0;
+    packet = &Packet_804F72E0[chan];
+    if (packet->chan != -1
+        && fn_80359B40(packet->chan, packet->output, packet->outputBytes, packet->input, packet->inputBytes, packet->callback) != 0) {
+        packet->chan = -1;
+    }
+}
+
 void fn_8035A4B0(void) {
     M2C_UNK SISetSamplingRate(s32);
     extern s32 SamplingRate_80570830;
     SISetSamplingRate(SamplingRate_80570830);
+}
+
+void fn_8035A4C0(void) {
+    void fn_8035A650(void);
+    void fn_8035D480(void);
+    void fn_8035C9F0(void);
+    void fn_8035AB20(void);
+    void fn_8035BDE0(void);
+    void fn_8035C360(s32);
+    extern s32 lbl_80570838;
+    extern const char *lbl_8056FAA0;
+
+    if (lbl_80570838 == 0) {
+        OSRegisterVersion(lbl_8056FAA0);
+        fn_8035A650();
+        fn_8035D480();
+        fn_8035C9F0();
+        fn_8035AB20();
+        fn_8035BDE0();
+        fn_8035C360(0);
+        lbl_80570838 = 1;
+    }
 }
 
 void fn_8035A520(void) {
@@ -2689,6 +2769,14 @@ void fn_8035E080(void *arg0) {
     s32 idx = (s8) M2C_FIELD(arg0, u8 *, 0x4C);
     s32 i = idx - 1;
     fn_803926FC(lbl_803D8738[i], idx);
+}
+
+void fn_8035E0A0(void *arg0) {
+    extern const s32 lbl_803D8738[];
+    void fn_8039B674(s32, s32, s32);
+    s32 idx = (s8) M2C_FIELD(arg0, u8 *, 0x4C);
+    s32 i = idx - 1;
+    fn_8039B674((M2C_FIELD(arg0, u32 *, 0x10) >> 2) & 1, lbl_803D8738[i], idx);
 }
 
 extern const s32 lbl_803D8738[];
