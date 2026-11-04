@@ -3617,7 +3617,7 @@ void fn_800EE544(void *arg0) {
 }
 
 void fn_800EE604(void *arg0, s32 arg1) {
-    M2C_UNK fn_800EE55C(void *, s32, M2C_UNK);
+    void fn_800EE55C(void *, s32, s32);
     M2C_UNK var_r5;
     s32 var_r31;
 
