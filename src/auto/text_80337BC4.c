@@ -520,6 +520,7 @@ void fn_8033AA60(void *arg0) {
     }
 }
 
+#pragma auto_inline off
 void fn_8033AAA0(void *arg0) {
     s32 fn_803394C0(s32);
     void fn_803394E0(s32);
