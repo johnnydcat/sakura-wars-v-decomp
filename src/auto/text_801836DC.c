@@ -4312,6 +4312,16 @@ void fn_801A3E08(s32 arg0, s32 arg1) {
     fn_801A3D90((char *) arg0 - 0x34, arg1);
 }
 
+void fn_801A47CC(void *arg0) {
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    M2C_UNK fn_801A4820();
+    extern const char lbl_803C2E68[];
+
+    fn_801A4820(arg0);
+    fn_8000ECA8(lbl_803C2E68 + 0x64, M2C_FIELD(arg0, s32 *, 0x90), M2C_FIELD(arg0, s32 *, 0x94));
+    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+}
+
 void fn_801A54E8(void) {
 
 }
