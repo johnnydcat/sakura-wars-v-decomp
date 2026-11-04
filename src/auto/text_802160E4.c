@@ -8620,6 +8620,20 @@ s32 fn_8028A230(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80291C14();
     return temp_r31;
 }
+
+s32 fn_8028A7C8(s32 arg0, s32 arg1, void *arg2) {
+    s32 fn_8028A560(s32, s32, void *);
+    s32 fn_8028A3D0(s32, s32, void *);
+
+    if (arg2 == NULL) {
+        return 0;
+    }
+    if (M2C_FIELD(arg2, s32 *, 4) == 0) {
+        return fn_8028A560(arg0, arg1, arg2);
+    }
+    return fn_8028A3D0(arg0, arg1, arg2);
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
