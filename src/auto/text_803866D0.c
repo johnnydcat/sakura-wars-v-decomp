@@ -97,6 +97,15 @@ void fn_803866D0(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x14) = sp8[5];
 }
 
+void fn_80386730(void *arg0) {
+    M2C_UNK fn_802158B4();
+    M2C_UNK fn_803171C0(f32, f32, f32, f32, f32, f32);
+    M2C_UNK fn_80317210(s32, s32, s32, s32);
+
+    fn_803171C0(M2C_FIELD(arg0, f32 *, 0), M2C_FIELD(arg0, f32 *, 4), M2C_FIELD(arg0, f32 *, 8), M2C_FIELD(arg0, f32 *, 0xC), M2C_FIELD(arg0, f32 *, 0x10), M2C_FIELD(arg0, f32 *, 0x14));
+    fn_80317210(fn_802158B4(M2C_FIELD(arg0, f32 *, 0)), fn_802158B4(M2C_FIELD(arg0, f32 *, 4)), fn_802158B4(M2C_FIELD(arg0, f32 *, 8)), fn_802158B4(M2C_FIELD(arg0, f32 *, 0xC)));
+}
+
 void fn_80386934(u8 *arg0, void *arg1) {
     M2C_UNK fn_80314D70(u8 *, s32, u16, u16, s32, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80314FD0(u8 *, M2C_UNK, M2C_UNK, f32, f32, f32, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -2518,12 +2527,14 @@ void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, 
     u32 i;
     s32 n;
 
-    p = arg1;
     count = (u32) (arg3 * arg2) >> 1;
+    p = arg1;
+    i = 0;
     n = 0;
-    for (i = 0; i < count; i++) {
+    while (i < count) {
         arg4(arg0, n, *p & 0xF);
         arg4(arg0, n + 1, (*p >> 4) & 0xF);
+        i++;
         p++;
         n += 2;
     }
@@ -3977,6 +3988,21 @@ void fn_8039FAA4(f32 *out, void *m) {
     out[0] = angles[2];
     out[1] = angles[1];
     out[2] = angles[0];
+}
+
+void fn_8039FB14(s32 *out, void *q) {
+    extern f32 lbl_80575BE8;
+    f32 m[12];
+    f32 angles[3];
+    f32 scale;
+
+    fn_8039F828(m, q);
+    fn_8039FAA4(angles, m);
+    scale = lbl_80575BE8;
+    out[0] = scale * angles[0];
+    out[1] = scale * angles[1];
+    out[3] = 0;
+    out[2] = scale * angles[2];
 }
 
 s32 fn_8039FE3C(void) {
