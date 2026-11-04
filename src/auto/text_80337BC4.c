@@ -1497,8 +1497,8 @@ s32 fn_80342610(Heap *heap, s32 tag) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
     u8 *start;
-    HeapBlock *block;
     s32 result;
+    HeapBlock *block;
 
     if (heap->flags & 4) {
         fn_803519D0(heap->mutex);
@@ -3439,6 +3439,8 @@ s32 fn_80351DD0(s32 final, u32 event) {
     return err == 0;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_80352120(s32 arg0) {
     extern s32 __OSInNandBoot;
     extern s32 __OSInReboot;
@@ -3478,7 +3480,7 @@ void fn_80352120(s32 arg0) {
     __OSHotReset();
     OSPanic("OSReset.c", 0x40A, "__OSHotReset(): Falied to reset system.\n");
 }
-
+#pragma pop
 void __OSReturnToMenu(u8 arg0) {
     M2C_UNK __OSStopPlayRecord(void);
     s32 __OSUnRegisterStateEvent(void);
@@ -4540,6 +4542,38 @@ s32 fn_803583F0(u8 *arg0, M2C_UNK arg1) {
     OSRestoreInterrupts(level);
     return found;
 }
+
+s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 fn_80357C40(void *, u8 *);
+    M2C_UNK memcpy(void *, void *, s32);
+    extern u8 ConfBuf_804EF2E0[];
+    extern u32 ItemIDOffsetTblOffset_80570818;
+    extern u32 lbl_80570814;
+    u8 buf[0x20];
+    u8 *base;
+    u32 level;
+    s32 found;
+    s32 result;
+    u16 offset;
+
+    found = 0;
+    level = OSDisableInterrupts();
+    base = ConfBuf_804EF2E0;
+    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)(&base[ItemIDOffsetTblOffset_80570818] + (-arg1 << 1))) != 0)) {
+        result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
+    } else {
+        result = 0;
+    }
+    if ((result != 0) && (M2C_FIELD(buf, u8 *, 8) == 0xA0)) {
+        memcpy(arg0, M2C_FIELD(buf, void **, 0x18), M2C_FIELD(buf, s32 *, 0x10));
+        found = 1;
+    }
+    OSRestoreInterrupts(level);
+    return found;
+}
+
 #pragma dont_inline off
 
 void fn_803587A0(void) {
