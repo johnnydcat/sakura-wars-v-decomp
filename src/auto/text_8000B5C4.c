@@ -4,6 +4,16 @@
 void *memset(void *, int, unsigned long);
 s32 fn_800160C8(void);
 
+typedef struct Unk80065930Pair {
+    s32 unk0;
+    s32 unk4;
+} Unk80065930Pair;
+
+typedef struct Unk80065930 {
+    s32 unk0;
+    Unk80065930Pair unk4;
+} Unk80065930;
+
 typedef struct Unk8000D224Sub {
     s32 unk0;
     s32 unk4;
@@ -3848,7 +3858,7 @@ M2C_UNK fn_80022A28(void *arg0, s32 arg1) {
 
 void fn_80022A98(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), s32 *, 8) == arg1) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 4), void (**)(void *, s32, s32), 0x34)(arg0, arg2, arg3);
+        M2C_FIELD(arg0, void (***)(void *, s32, s32), 4)[13](arg0, arg2, arg3);
     }
 }
 
