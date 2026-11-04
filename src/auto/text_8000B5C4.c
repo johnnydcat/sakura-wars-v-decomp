@@ -13975,6 +13975,24 @@ void fn_8005CA2C(void *arg0) {
     }
 }
 
+void fn_8005CA6C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8039E338(s32, s32, s32);
+    M2C_UNK fn_8039E544();
+    u32 flags;
+    u32 raw;
+
+    flags = M2C_FIELD(arg0, u32 *, 0);
+    if ((flags & 0x40000000) || !(flags & 0x10000000)) {
+        return;
+    }
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), u32 *, 0x30);
+    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+        fn_8039E338(arg1, arg1, (s32) arg0 + 0x30);
+    } else {
+        fn_8039E544(arg1, (s32) arg0 + 0x30);
+    }
+}
+
 f32 fn_8005CDC0(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     f32 fn_800233F0(s32);
     f32 fn_8039E128(f32);
