@@ -128,12 +128,6 @@ typedef struct SpriteInfo {
 
 #pragma dont_inline on
 f32 fn_8032F250(f32 arg0) {
-    typedef struct {
-        f32 a;
-        f32 b;
-        f32 c;
-        f32 d;
-    } SinEntry;
     extern const f32 lbl_803D84D0[];
     extern SinEntry lbl_80424220[];
     f32 x;
