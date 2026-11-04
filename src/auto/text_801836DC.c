@@ -42,9 +42,17 @@ static inline s32 Unk0Ready(void) {
     extern void *lbl_8056FFBC;
     s32 var_r3;
 
+    s32 inner;
+
     var_r3 = 0;
-    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0) != 0 && !Unk4Or8Set()) {
-        var_r3 = 1;
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0) != 0) {
+        inner = 0;
+        if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
+            inner = 1;
+        }
+        if (inner == 0) {
+            var_r3 = 1;
+        }
     }
     return var_r3;
 }
