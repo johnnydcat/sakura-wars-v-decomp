@@ -5095,13 +5095,12 @@ void fn_801A06E0(void *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_800121FC(void *);
 extern "C" void fn_801A0EB0(s32);
-extern "C" void *memset(void *, s32, u32);
+extern "C" void memset(void *, s32, u32);
 extern "C" const char lbl_803C2BB0[];
 extern "C" M2C_UNK fn_801A0730(s32 arg0) {
     u8 *p;
     s32 i;
     Vt10Obj *obj;
-    FlagObj *flags;
 
     fn_8000ECA8(lbl_803C2BB0 + 0x39, M2C_FIELD(arg0, s32 *, 0x4C));
     obj = M2C_FIELD(arg0, Vt10Obj **, 0x50);
@@ -5122,7 +5121,7 @@ extern "C" M2C_UNK fn_801A0730(s32 arg0) {
     memset((u8 *) arg0 + 0x114, 0, 8);
     M2C_FIELD(arg0, u32 *, 4) &= 0x7FFFFFFF;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, u32 *, 4) &= 0xDFFFFFFF;
+    ((FlagObj *) arg0)->flag29 = 0;
 }
 #pragma cplusplus reset
 void fn_801A0A54(void) {
@@ -7549,10 +7548,8 @@ s32 fn_801AE55C(void *arg0) {
     } else {
         sub = M2C_FIELD(obj, void **, 0x468);
         if (sub != NULL) {
-            flag = 0;
-            if (M2C_FIELD(sub, s32 *, 0x48) >= 3 && M2C_FIELD(sub, s32 *, 0x48) < 5) {
-                flag = 1;
-            }
+            s32 state = M2C_FIELD(sub, s32 *, 0x48);
+            flag = state > 2 && state < 5;
             if (flag != 0) {
                 return 0;
             }
@@ -11904,18 +11901,9 @@ void fn_801D062C(void *arg0) {
     }
 }
 
-void fn_801D0B54(void *arg0) {
-    typedef struct {
-        u8 pad[0x94];
-        f32 pos[2];
-        u8 pad2[8];
-        f32 vel[2];
-        u8 pad3[0x1C];
-        void *owner;
-    } Self;
+void fn_801D0B54(PosVelObj *self) {
     extern f32 lbl_805739F8;
     s32 fn_801D0330(void *, void *, void *, f32 *, f32 *);
-    Self *self = arg0;
     f32 spC;
     f32 sp8;
     f32 zero;
