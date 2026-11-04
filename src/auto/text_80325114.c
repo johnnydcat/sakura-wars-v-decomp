@@ -109,6 +109,15 @@ void *fn_80326030(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus off
+void fn_80326300(s32 arg0, s32 arg1) {
+    s32 sp8;
+
+    sp8 = arg0 + 4;
+    fn_803311B0(arg0, &sp8, arg1 + 4);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus on
 extern "C" void fn_80326B30(void *arg0, s32 arg1) {
     VObj80326 *child;
@@ -181,31 +190,37 @@ extern "C" void fn_80326C40(void *arg0, void *arg1) {
     extern const f32 lbl_803D8444[];
 
     if (M2C_FIELD(arg1, u8 *, 0x20) == 1) {
-        f32 x0;
+        f32 nw;
         f32 y0;
-        f32 y1;
         f32 w;
+        f32 k;
+        f32 nh;
         f32 h;
         f32 x1;
 
         h = M2C_FIELD(arg1, f32 *, 0x1C);
         w = M2C_FIELD(arg1, f32 *, 0x18);
-        x1 = w * lbl_803D8444[0];
-        y1 = -h * lbl_803D8444[0];
-        y0 = h * lbl_803D8444[0];
-        x0 = -w * lbl_803D8444[0];
+        k = lbl_803D8444[0];
+        nh = -h;
+        nw = -w;
+        x1 = w * k;
+        nh *= k;
+        y0 = h * k;
+        nw *= k;
         M2C_FIELD(arg0, f32 *, 8) = x1;
         M2C_FIELD(arg0, f32 *, 4) = y0;
-        M2C_FIELD(arg0, f32 *, 0) = x0;
-        M2C_FIELD(arg0, f32 *, 0xC) = y1;
+        M2C_FIELD(arg0, f32 *, 0) = nw;
+        M2C_FIELD(arg0, f32 *, 0xC) = nh;
     } else {
+        f32 zero;
         f32 w;
         f32 h;
 
+        zero = lbl_803D8440[0];
         h = M2C_FIELD(arg1, f32 *, 0x1C);
         w = M2C_FIELD(arg1, f32 *, 0x18);
-        M2C_FIELD(arg0, f32 *, 0) = lbl_803D8440[0];
-        M2C_FIELD(arg0, f32 *, 4) = lbl_803D8440[0];
+        M2C_FIELD(arg0, f32 *, 0) = zero;
+        M2C_FIELD(arg0, f32 *, 4) = zero;
         M2C_FIELD(arg0, f32 *, 8) = w;
         M2C_FIELD(arg0, f32 *, 0xC) = h;
     }
@@ -235,9 +250,11 @@ u8 *fn_80328CA0(BitObj *arg0) {
 
 s32 fn_80328CC0(void *arg0) {
     u32 v;
+    s32 p;
 
     v = M2C_FIELD(arg0, u32 *, 0x4C);
-    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
+    p = ((v >> 4) & 4) + ((v >> 6) & 4);
+    return (((v >> 12) & 4) + ((v >> 5) & 4) + p) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
 }
 
 void fn_80328D20(BitObj *arg0, u32 arg1) {
@@ -338,11 +355,7 @@ void fn_8032A660(void) {
 
 #pragma cplusplus on
 extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
-    if (arg1 == 0x10) {
-        return M2C_FIELD(arg0, u8 *, 0xCD);
-    } else {
-        return arg0->s11(arg1);
-    }
+    return arg1 == 0x10 ? M2C_FIELD(arg0, u8 *, 0xCD) : arg0->s11(arg1);
 }
 #pragma cplusplus reset
 
@@ -446,21 +459,21 @@ extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
-    struct It { void *p; } it, end, pos;
+    struct It { void *p; } end, it, pos;
     void *cur;
 
     if (arg0->child != NULL) {
         arg0->child->s3();
     }
-    it.p = arg0->head;
     end.p = &arg0->head;
-    while (it.p != end.p) {
+    for (it.p = arg0->head; it.p != end.p;) {
         cur = it.p;
         it.p = M2C_FIELD(it.p, void **, 0);
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
             pos.p = cur;
             fn_80331160(&arg0->size, &pos.p);
-            M2C_FIELD(cur, u16 *, 0xC) = (u32) (M2C_FIELD(cur, void **, 8) = NULL);
+            M2C_FIELD(cur, void **, 8) = NULL;
+            M2C_FIELD(cur, u16 *, 0xC) = 0;
         }
     }
 }
