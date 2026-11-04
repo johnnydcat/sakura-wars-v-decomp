@@ -1317,6 +1317,13 @@ void *fn_800AC1F0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_800AD4D0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg2 >= arg1) {
+        return arg1 + ((u32) (((arg2 - arg1) * arg3) + 0xFF) >> 8U);
+    }
+    return arg1 - ((u32) (((arg1 - arg2) * arg3) + 0xFF) >> 8U);
+}
+
 void *fn_800AE494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_800177E8(void *, s32);
     void *fn_8001787C(s32);
@@ -3607,7 +3614,6 @@ s32 fn_800C7E00(void *arg0) {
 }
 
 s32 fn_800C7E30(void *arg0, s32 arg1) {
-    void *inner;
     void *elem;
     u32 count;
     u32 i;
@@ -3617,11 +3623,10 @@ s32 fn_800C7E30(void *arg0, s32 arg1) {
     }
     count = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), u32 *, 0x18);
     for (i = 0; i < count; i++) {
-        inner = M2C_FIELD(arg0, void **, 0x14);
-        if (i >= M2C_FIELD(M2C_FIELD(inner, void **, 0x14), u32 *, 0x18)) {
+        if (i >= M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), u32 *, 0x18)) {
             elem = NULL;
         } else {
-            elem = M2C_FIELD(inner, void ***, 0x1C)[i];
+            elem = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void ***, 0x1C)[i];
         }
         if (arg1 == M2C_FIELD(M2C_FIELD(elem, void **, 0x14), s32 *, 0x10)) {
             return i;
@@ -3630,12 +3635,14 @@ s32 fn_800C7E30(void *arg0, s32 arg1) {
     return -1;
 }
 
-void fn_800C7EB0(void *arg0, s32 arg1) {
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void fn_800C7EB0(void *arg0, s32 arg1) {
     s32 var_r31;
     u32 var_r30;
     u32 temp_r29;
     void *temp_r3;
-    void *temp_r3_2;
+    VEntry *temp_r3_2;
 
     var_r30 = 0U;
     var_r31 = 0;
@@ -3643,17 +3650,17 @@ void fn_800C7EB0(void *arg0, s32 arg1) {
     while (var_r30 < temp_r29) {
         temp_r3 = *(void **) (M2C_FIELD(arg0, u8 **, 0x74) + var_r31);
         if (temp_r3 != NULL) {
-            temp_r3_2 = M2C_FIELD(temp_r3, void **, 0x1C);
+            temp_r3_2 = M2C_FIELD(temp_r3, VEntry **, 0x1C);
             if (temp_r3_2 != NULL) {
-                (*(void (**)(void *, s32)) (M2C_FIELD(temp_r3_2, u8 **, 4) + 0xC))(temp_r3_2, arg1);
+                temp_r3_2->v01(arg1);
             }
         }
         var_r31 += 4;
         var_r30 += 1;
     }
 }
-
-#pragma use_lmw_stmw on
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 void fn_800C7F2C(void *arg0, s32 arg1) {
     s32 var_r31;
     u32 var_r30;
