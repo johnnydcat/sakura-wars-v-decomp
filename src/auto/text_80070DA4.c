@@ -178,3 +178,13 @@ void fn_80073FFC(s32 *arg0) {
     *arg0 = 0;
 }
 
+void fn_80074690(void *arg0) {
+    M2C_UNK fn_800B9C4C(void *);
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    fn_800B9C4C((u8 *) arg0 + 0x98);
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
