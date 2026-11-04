@@ -3362,6 +3362,7 @@ extern "C" void fn_800B68AC(void *arg0) {
         fn_800B6758(arg0);
     }
 }
+#pragma cplusplus reset
 
 M2C_UNK fn_800B694C(void *arg0) {
     M2C_UNK fn_8000ED4C(char *, ...);
