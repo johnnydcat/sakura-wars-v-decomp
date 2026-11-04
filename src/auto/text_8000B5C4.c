@@ -169,6 +169,8 @@ struct PmfObj_8006063C;
 typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
 extern "C" const PmfFn_8006063C lbl_803B7BB8[];
 extern "C" { static inline void DeleteObj10(void *p) { delete (DelObj10 *) p; } }
+extern "C" { static inline void DestroyObj(void *p) { ((Obj *) p)->destroy(); } }
+extern "C" { static inline void CallVTask13(void *p) { ((VTask *) p)->v13(); } }
 #pragma cplusplus reset
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
