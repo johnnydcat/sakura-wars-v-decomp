@@ -2057,10 +2057,10 @@ void fn_8039E234(void) {
 #pragma push
 #pragma auto_inline off
 void fn_8039E270(arg0, arg1)
-s32 arg0;
-s32 arg1;
+u32 arg0;
+u32 arg1;
 {
-    M2C_UNK fn_80345F30(s32, s32);
+    M2C_UNK fn_80345F30(u32, u32);
 
     if (arg1 != arg0) {
         fn_80345F30(arg1, arg0);
@@ -4021,6 +4021,34 @@ void fn_803AC664(s32 arg0, s32 arg1, ...) {
     ap->reg_save_area = (char *) &ap - 0x60;
     fn_803AC6F0(arg0, arg1, p);
     va_end(ap);
+}
+
+s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
+    s32 fn_803ACD20();
+    s32 fn_803ACD98();
+    s32 fn_803ACE58();
+    s32 count;
+    s32 size;
+    void *data;
+
+    size = arg2;
+    if (arg1 == NULL) {
+        if (size <= 0) {
+            return 0;
+        }
+        return fn_803ACD20(arg0, size);
+    }
+    count = M2C_FIELD(arg1, s32 *, 8);
+    if (count > 1) {
+        data = (u8 *) arg1 + 0xC;
+        M2C_FIELD(arg1, s32 *, 8) = count - 1;
+        size = M2C_FIELD(arg1, s32 *, 4);
+        if (data == NULL || size <= 0) {
+            return 0;
+        }
+        return fn_803ACD98(arg0, data, size);
+    }
+    return fn_803ACE58(arg0, arg1, arg2);
 }
 
 void fn_803AD000(void *arg0) {
