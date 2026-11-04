@@ -2392,6 +2392,17 @@ void fn_800BA7A4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x40);
 }
 
+void fn_800BA7B4(void *arg0) {
+    extern s32 lbl_8056FE78;
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40) {
+        if (lbl_8056FE78 != 0) {
+            M2C_FIELD(lbl_8056FE78, s32 *, 4) |= 0x8000;
+        }
+        M2C_FIELD(arg0, s32 *, 4) &= ~0x40;
+    }
+}
+
 void fn_800BB2C4(void *arg0, s32 arg1) {
     extern f32 lbl_80571E40;
     s32 temp_r0;
