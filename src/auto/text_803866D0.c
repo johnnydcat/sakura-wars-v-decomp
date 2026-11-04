@@ -895,16 +895,12 @@ s32 fn_8038E7DC(void *arg0, void *arg1) {
     s32 n1 = M2C_FIELD(arg1, s16 *, 6);
     u64 *p0;
     u64 *p1;
-    s32 min;
-    s32 v;
 
     if (n0 == 0 || n1 == 0) {
-        min = M2C_FIELD(arg1, s16 *, 4);
-        v = M2C_FIELD(arg0, s16 *, 4);
-        if (v < min) {
-            min = v;
-        }
-        result = min;
+        s32 min = M2C_FIELD(arg1, s16 *, 4);
+        s32 v = M2C_FIELD(arg0, s16 *, 4);
+
+        result = v < min ? v : min;
     } else {
         p0 = M2C_FIELD(arg0, u64 **, 0x38);
         result = 0;
@@ -925,12 +921,10 @@ s32 fn_8038E7DC(void *arg0, void *arg1) {
             n1--;
         }
         if (result == 0) {
-            min = M2C_FIELD(arg1, s16 *, 4);
-            v = M2C_FIELD(arg0, s16 *, 4);
-            if (v < min) {
-                min = v;
-            }
-            result = min;
+            s32 min = M2C_FIELD(arg1, s16 *, 4);
+            s32 v = M2C_FIELD(arg0, s16 *, 4);
+
+            result = v < min ? v : min;
         }
     }
     return result;
@@ -1811,7 +1805,7 @@ s32 fn_80393610(s32 arg0) {
 }
 
 #pragma push
-#pragma auto_inline off
+#pragma dont_inline on
 s32 fn_80393630(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e) {
     typedef struct {
         f32 a, b, c, d, e;
@@ -3622,7 +3616,7 @@ void *fn_8039C074(void) {
 
 void fn_8039C770(void) {
     u32 fn_802BC770(void);
-    s32 VIGetTvFormat(void);
+    u32 VIGetTvFormat(void);
     void fn_80313D80(void *, void *, s32, s32);
     void fn_802BBA30(void *);
     extern u8 lbl_80422418[];
