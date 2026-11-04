@@ -2009,6 +2009,14 @@ void *fn_800F7290(s32 arg0) {
     return temp_r3;
 }
 
+void fn_800F72F4(s32 arg0) {
+    M2C_UNK fn_801A47CC(s32);
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+
+    fn_801B3A84(arg0, 0x7530);
+    fn_801A47CC(arg0);
+}
+
 extern u8 lbl_803F8D20[];
 void *fn_800F7748(void *arg0) {
     M2C_UNK fn_8018C9F0();
