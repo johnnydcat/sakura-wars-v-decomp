@@ -12833,6 +12833,24 @@ s32 fn_8013A790(void *arg0, s32 arg1) {
     return 0;
 }
 
+void fn_8013A810(void *arg0) {
+    M2C_UNK fn_80175260(s32);
+    void *fn_8018667C(s32, s32);
+    extern s32 lbl_8056FF88;
+    void *p;
+    s32 *q;
+    s32 v;
+
+    p = fn_8018667C(lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, s32 *, 0x80) : 0, M2C_FIELD(arg0, s32 *, 0x454));
+    if (p != NULL) {
+        q = M2C_FIELD(p, s32 **, 0x3C);
+        v = q != NULL ? *q : 0;
+        if (v != 0) {
+            fn_80175260(v);
+        }
+    }
+}
+
 void fn_8013A8F4(s32 arg0, s32 arg1) {
     M2C_UNK fn_8013A87C(void *, s32);
     fn_8013A87C((void *)(arg0 - 0x34), arg1);
