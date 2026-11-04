@@ -238,6 +238,21 @@ void fn_802BC580(s32 arg0) {
     OSRestoreInterrupts(level);
 }
 
+void fn_802BC5F0(s32 arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern void fn_802BB890(u16, u16, u8, u16, u16, u16, u16, u16, s32);
+    extern u8 lbl_804A66D8[];
+    M2C_UNK level = OSDisableInterrupts();
+    void *p = M2C_FIELD(lbl_804A66D8, void **, 0x54);
+
+    M2C_FIELD(lbl_804A66D8, s32 *, 0x40) = arg0;
+    fn_802BB890(M2C_FIELD(lbl_804A66D8, u16 *, 0xA), M2C_FIELD(lbl_804A66D8, u16 *, 6), M2C_FIELD(p, u8 *, 0),
+                M2C_FIELD(p, u16 *, 2), M2C_FIELD(p, u16 *, 4), M2C_FIELD(p, u16 *, 6), M2C_FIELD(p, u16 *, 8),
+                M2C_FIELD(p, u16 *, 0xA), arg0);
+    OSRestoreInterrupts(level);
+}
+
 s32 fn_802BC670(void) {
     extern s32 lbl_805702EC;
     return lbl_805702EC;
@@ -3684,10 +3699,12 @@ void fn_80315F90(s32 arg0, s32 arg1) {
 
 void fn_80316030(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern void *__GXData;
+    u32 reg;
+    u32 *p;
     void *gx = __GXData;
-    u32 *p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x180);
-    u32 reg = *p;
 
+    p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x180);
+    reg = *p;
     reg = __rlwimi(reg, arg1, 12, 16, 19);
     reg = __rlwimi(reg, arg2, 8, 20, 23);
     reg = __rlwimi(reg, arg3, 4, 24, 27);
