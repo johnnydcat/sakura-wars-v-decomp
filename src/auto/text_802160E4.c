@@ -6920,7 +6920,7 @@ void fn_80248F88(void) {
         OSRestoreInterrupts(level);
         fn_803540A0(base + 0x1E);
     }
-    base[0x10]++;
+    ((volatile s32 *) base)[0x10]++;
 }
 
 void fn_80249034(void) {
