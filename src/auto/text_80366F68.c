@@ -2891,6 +2891,17 @@ void fn_803767E8(void *arg0, void *arg1) {
     fn_803766E8(arg0, arg1, 1);
 }
 
+s32 fn_803767F0(void *arg0, void *arg1) {
+    f32 fn_80377D60(s32, s32, void *, void *);
+    M2C_UNK fn_80378884(void *, void *);
+    u8 sp28[0x20];
+    u8 sp8[0x20];
+
+    fn_80378884(sp28, arg0);
+    fn_80378884(sp8, arg1);
+    return fn_80377D60(0, 0, sp28, sp8) <= M2C_FIELD(arg0, f32 *, 0x20) + M2C_FIELD(arg1, f32 *, 0x20);
+}
+
 void fn_8037771C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379434(s32, s32);
     fn_80379434(arg0 + 0x10, arg1 + 0x10);
