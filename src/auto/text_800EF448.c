@@ -6087,7 +6087,6 @@ s32 fn_8010A2FC(void *arg0, s32 arg1) {
     s32 temp_r3;
     void *var_r4;
 
-    temp_r3 = 0;
     if (arg1 == 0xA) {
         temp_r3 = fn_8000D760(0xFC);
         if (temp_r3 != 0) {
@@ -6097,8 +6096,9 @@ s32 fn_8010A2FC(void *arg0, s32 arg1) {
             }
             temp_r3 = fn_80108C0C(temp_r3, var_r4, M2C_FIELD(arg0, s32 *, 0x4C));
         }
+        return temp_r3;
     }
-    return temp_r3;
+    return 0;
 }
 
 #pragma dont_inline on
