@@ -5641,6 +5641,18 @@ extern "C" void fn_801C7EB0(ActorVt *arg0, s32 arg1) {
     }
     fn_801C7F0C(arg0, arg1);
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801C8B90(void *arg0) {
+    DelObj *child = M2C_FIELD(arg0, DelObj **, 0x58);
+
+    if (child != NULL) {
+        delete child;
+        M2C_FIELD(arg0, void **, 0x58) = NULL;
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_801C8BE8(void *arg0, s32 arg1) {
