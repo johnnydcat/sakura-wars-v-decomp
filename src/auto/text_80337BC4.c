@@ -5341,7 +5341,7 @@ s32 NWC24SuspendScheduler(void) {
     s32 fn_8033C110(s32);
     s32 fn_8033C800(s32, u32, void *, u32, void *, u32);
     extern char lbl_80435490[];
-    extern s32 lbl_804EF060;
+    extern s32 lbl_804EF060[8];
     s32 ret;
     s32 fd;
     s32 check;
@@ -5366,13 +5366,13 @@ s32 NWC24SuspendScheduler(void) {
         ret = 0;
     }
     if (ret >= 0) {
-        if (fn_8033C800(fd, 1, NULL, 0, &lbl_804EF060, 0x20) < 0) {
+        if (fn_8033C800(fd, 1, NULL, 0, lbl_804EF060, 0x20) < 0) {
             ret = -0x2A;
         } else {
             ret = 0;
         }
         if (ret >= 0) {
-            ret = lbl_804EF060;
+            ret = lbl_804EF060[0];
         }
         if (fn_8033C110(fd) < 0) {
             closeRet = -0x2A;
