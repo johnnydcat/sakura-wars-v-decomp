@@ -4865,9 +4865,9 @@ s32 fn_80245B40(void) {
 
 #pragma use_lmw_stmw on
 s32 fn_80245BD0(void) {
-    struct HookSlot *slot;
-    s32 i;
     s32 result;
+    s32 i;
+    struct HookSlot *slot;
     s32 (*fn)(s32);
     s32 arg;
 
@@ -4894,24 +4894,28 @@ s32 fn_80245C60(void) {
     s32 i;
     s32 result;
     HookState *state;
-    s32 type;
+    s32 *running;
     s32 (*fn)(s32);
     s32 arg;
+    struct HookSlot (*slots)[6];
+    s32 *counts;
 
-    type = 7;
     state = &lbl_80460E38;
     result = 0;
-    slot = state->slots[type];
+    slots = state->slots;
+    running = state->running;
+    slot = slots[7];
     for (i = 0; i < 6; i++, slot++) {
         fn = slot->fn;
         arg = slot->arg;
         if (fn != NULL) {
-            state->running[type] = 1;
+            running[7] = 1;
             result |= fn(arg);
-            state->running[type] = 0;
+            running[7] = 0;
         }
     }
-    state->counts[type]++;
+    counts = state->counts;
+    counts[7]++;
     return result;
 }
 
@@ -7150,27 +7154,29 @@ void fn_8026FB2C(void *arg0) {
 }
 
 void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
-    void *temp_r8;
+    s32 temp_r8;
+    void *p;
 
-    temp_r8 = (Unk74 *) arg0 + arg3;
-    M2C_FIELD(temp_r8, s32 *, 0x0) = 2;
-    M2C_FIELD(temp_r8, s32 *, 0x4) = arg2[arg3] != 0;
-    M2C_FIELD(temp_r8, s32 *, 0x8) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0xC) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x4C) = 9;
-    M2C_FIELD(temp_r8, s32 *, 0x50) = 9;
-    M2C_FIELD(temp_r8, s32 *, 0x10) = arg1[arg3];
-    M2C_FIELD(temp_r8, s32 *, 0x14) = arg2[arg3];
-    M2C_FIELD(temp_r8, s32 *, 0x18) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x1C) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x20) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x24) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x28) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x2C) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x30) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x34) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x38) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x3C) = 0;
+    temp_r8 = arg3 * 0x74;
+    p = (u8 *) arg0 + temp_r8;
+    M2C_FIELD(p, s32 *, 0x0) = 2;
+    M2C_FIELD(p, s32 *, 0x4) = arg2[arg3] != 0;
+    M2C_FIELD(p, s32 *, 0x8) = 0;
+    M2C_FIELD(p, s32 *, 0xC) = 0;
+    M2C_FIELD(p, s32 *, 0x4C) = 9;
+    M2C_FIELD(p, s32 *, 0x50) = 9;
+    M2C_FIELD(p, s32 *, 0x10) = arg1[arg3];
+    M2C_FIELD(p, s32 *, 0x14) = arg2[arg3];
+    M2C_FIELD(p, s32 *, 0x18) = 0;
+    M2C_FIELD(p, s32 *, 0x1C) = 0;
+    M2C_FIELD(p, s32 *, 0x20) = 0;
+    M2C_FIELD(p, s32 *, 0x24) = 0;
+    M2C_FIELD(p, s32 *, 0x28) = 0;
+    M2C_FIELD(p, s32 *, 0x2C) = 0;
+    M2C_FIELD(p, s32 *, 0x30) = 0;
+    M2C_FIELD(p, s32 *, 0x34) = 0;
+    M2C_FIELD(p, s32 *, 0x38) = 0;
+    M2C_FIELD(p, s32 *, 0x3C) = 0;
 }
 
 s32 fn_8027023C(Unk74Owner *arg0) {
@@ -7300,6 +7306,14 @@ s32 fn_802709D8(s32 arg0, s32 arg1) {
         return 1;
     }
     return M2C_FIELD((arg0 + (arg1 * 0x74)), s32 *, 0x13C4);
+}
+
+s32 fn_802709F8(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80270358();
+    M2C_UNK sp8[10];
+
+    fn_80270358(arg0, arg1, sp8, 1);
+    return sp8[1] + sp8[3];
 }
 
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
