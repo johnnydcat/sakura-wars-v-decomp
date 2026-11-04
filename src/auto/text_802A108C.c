@@ -1,6 +1,14 @@
 /* Functions from 0x802A108C to 0x802A7AD0, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VOpen {
+    virtual void slot0();
+    virtual s32 open(s32 *, s32, s32, s32);
+};
+extern "C" M2C_UNK fn_80298BF0(s32);
+#pragma cplusplus off
+
 typedef struct FileHeader {
     u8 pad0[8];
     u8 unk8;
