@@ -3649,14 +3649,18 @@ void fn_801A2834(void *arg0) {
 void fn_801A2B74(void *arg0) {
     M2C_UNK fn_80011CA0(s32);
     s32 temp;
+    u32 flags;
 
     temp = M2C_FIELD(arg0, s32 *, 0x144);
     if (temp != -1) {
         fn_80011CA0(temp);
     }
+    flags = M2C_FIELD(arg0, u32 *, 4);
     M2C_FIELD(arg0, s32 *, 0x144) = -1;
+    flags &= ~0x10000000;
+    flags &= ~0x80000000;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xEFFFFFFF & 0x7FFFFFFF;
+    M2C_FIELD(arg0, u32 *, 4) = flags;
 }
 
 void *fn_801A2BD0(void *arg0) {
@@ -4020,6 +4024,8 @@ void fn_801A94AC(void *arg0, s32 arg1) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_801A9764(void *arg0, void *arg1) {
     M2C_UNK fn_801A9790(void *, void *, s32);
     s32 state;
@@ -4031,6 +4037,7 @@ void fn_801A9764(void *arg0, void *arg1) {
         }
     }
 }
+#pragma pop
 
 void fn_801AA21C(void *arg0) {
     extern void *lbl_8056FFBC;
