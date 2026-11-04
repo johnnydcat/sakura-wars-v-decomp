@@ -17,6 +17,12 @@ typedef struct Obj638 {
     u8 unk638[8];
 } Obj638;
 
+typedef struct Triple {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} Triple;
+
 s32 fn_800A6B60(void);
 
 #pragma function_align 4
