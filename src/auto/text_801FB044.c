@@ -59,6 +59,18 @@ void *fn_801FC3FC(void *arg0) {
     return arg0;
 }
 
+s32 fn_801FC84C(void *arg0, s32 arg1) {
+    void fn_800179FC(void *, const char *, ...);
+    extern const s32 lbl_803C8D28[];
+    extern const char lbl_803C8D50[];
+
+    if (arg1 < 0 || (u32)arg1 >= 10) {
+        fn_800179FC(arg0, lbl_803C8D50 + 0x16, arg1);
+        arg1 = 0;
+    }
+    return lbl_803C8D28[arg1];
+}
+
 void *fn_801FCB70(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
