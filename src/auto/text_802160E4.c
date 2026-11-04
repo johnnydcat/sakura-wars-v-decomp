@@ -2408,9 +2408,9 @@ s32 fn_80227E04(void) {
         break;
     }
     fn_8022502C(buf, 0, 0x40);
-    buf[0] = 0x40;
     id = lbl_805700D0 + 1;
     M2C_FIELD(buf, u8 *, 4) = 0x80;
+    buf[0] = 0x40;
     M2C_FIELD(buf, u8 *, 8) = err;
     buf[3] = id;
     lbl_805700D0 = id; lbl_805700D0 += 1;
