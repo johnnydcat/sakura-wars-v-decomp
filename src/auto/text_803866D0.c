@@ -206,6 +206,13 @@ void fn_803884E8(s32 *arg0) {
     fn_803A1C64();
 }
 
+void fn_803884F4(s32 *arg0) {
+    void fn_803A1CF4(s32 *);
+
+    fn_803A1CF4(arg0);
+    *arg0 = 0;
+}
+
 void fn_80388528(void) {
     M2C_UNK fn_8038C190();
     fn_8038C190();
