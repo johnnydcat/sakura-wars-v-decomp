@@ -2223,7 +2223,7 @@ f32 fn_80013D24(s32 arg0, s32 arg1) {
     return lbl_80570E5C;
 }
 
-M2C_UNK fn_80013ECC(s32 arg0, f64 farg0) {
+M2C_UNK fn_80013ECC(s32 arg0, ECC_ARG farg0) {
     extern const f32 lbl_80570E4C;
     extern const f32 lbl_80570E5C;
 
