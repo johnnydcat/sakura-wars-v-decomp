@@ -1179,14 +1179,16 @@ void fn_80193AE8(s32 arg0) {
 extern "C" void *fn_80193AF0(void *arg0) {
     extern u8 lbl_804058A8[];
     extern f32 lbl_80573438;
+    u8 *vtbl;
 
     fn_801BE204(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804058A8;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_804058A8 + 0x38;
+    vtbl = lbl_804058A8;
+    M2C_FIELD(arg0, u8 **, 0x10) = vtbl;
+    M2C_FIELD(arg0, u8 **, 0x34) = vtbl + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x4E544445;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, f32 *, 0x64) = lbl_80573438;
-    ((NodeObj *) ((u8 *) arg0 + 0x34))->v03(0x56);
+    ((StateObj *) ((u8 *) arg0 + 0x34))->SetState(0x56);
     return arg0;
 }
 #pragma cplusplus reset
@@ -3880,14 +3882,16 @@ void *fn_801B4334(void *arg0, s32 arg1) {
 }
 
 void *fn_801B437C(void *arg0) {
+    void *cur;
     void *p;
+    s32 id;
 
-    p = M2C_FIELD(arg0, void **, 0x3E8);
-    if (p == NULL) {
+    cur = M2C_FIELD(arg0, void **, 0x3E8);
+    if (cur == NULL) {
         return NULL;
     }
-    for (p = M2C_FIELD(p, void **, 0xF4); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
-        s32 id = M2C_FIELD(arg0, s32 *, 0x3E4);
+    for (p = M2C_FIELD(cur, void **, 0xF4); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+        id = M2C_FIELD(arg0, s32 *, 0x3E4);
         if (id < 0 || id == M2C_FIELD(p, s32 *, 0xEC)) {
             M2C_FIELD(arg0, void **, 0x3E8) = p;
             return p;
@@ -4914,7 +4918,7 @@ void *fn_801CE4DC(void *arg0, s32 arg1) {
     return NULL;
 }
 
-void fn_801CE564(void *arg0, u32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+void fn_801CE564(void *arg0, u32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, s32 arg2) {
     M2C_UNK fn_800179FC(void *, const char *, ...);
     M2C_UNK fn_801CE2F8(void *);
     void *fn_801CE4B4(void *, u32);
