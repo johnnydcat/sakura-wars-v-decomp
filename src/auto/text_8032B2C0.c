@@ -33,6 +33,9 @@ struct Base8032B2C0 {
     virtual void v5C();
     virtual void fn68(s32 *);
 };
+struct Pooled8032B2C0 {
+    virtual ~Pooled8032B2C0();
+};
 struct Sub8032B710 {
     virtual void v00();
     virtual s32 v04(s32, u8);
@@ -50,23 +53,26 @@ typedef struct Obj8032B2C0 {
 
 #pragma cplusplus on
 extern "C" void fn_80325E70(s32 *, s32, s32);
-void *fn_8032B3F0(void *arg0, s32 arg1) {
-    typedef void (*Dtor)(void *, s32);
-    void fn_8000D810(void *);
-    void fn_80215728(void *, void *, s32, s32);
-    void fn_80325210(void *);
-    void fn_8032A3F0(void *, s32);
-    void fn_803427E0(void *, void *);
-    extern char fn_803250B0[];
-    extern char lbl_80423FD0[];
-    extern void *lbl_804E73B8[];
+extern "C" void fn_8000D810(void *);
+extern "C" void fn_80215728(void *, void *, s32, s32);
+extern "C" void fn_80325210(void *);
+extern "C" void fn_8032A3F0(void *, s32);
+extern "C" void fn_803427E0(void *, void *);
+extern "C" char fn_803250B0[];
+extern "C" char lbl_80423FD0[];
+extern "C" void *lbl_804E73B8[];
+extern "C" void *fn_8032B3F0(void *arg0, s32 arg1) {
+    typedef struct VTable {
+        u8 pad[8];
+        void (*dtor)(void *, s32);
+    } VTable;
     void *child;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, void **, 0x28);
         M2C_FIELD(arg0, void **, 0) = lbl_80423FD0;
         if (child != NULL && M2C_FIELD(child, u8 *, 0x54) == 0) {
-            (*(Dtor *)(M2C_FIELD(child, char **, 0) + 8))(child, -1);
+            M2C_FIELD(child, VTable **, 0)->dtor(child, -1);
             fn_803427E0(lbl_804E73B8[0], M2C_FIELD(arg0, void **, 0x28));
             M2C_FIELD(arg0, void **, 0x28) = NULL;
         }
@@ -105,6 +111,27 @@ u8 fn_8032B6D0(Obj8032B2C0 *arg0, u32 arg1) {
 void fn_8032B6F0(void *arg0, u32 arg1, u8 arg2) {
     ((u8 *)((s32 *)((u8 *)arg0 + 0xD4) + (arg1 >> 2)))[arg1 & 3] = arg2;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8032B710(Base8032B2C0 *arg0) {
+    u64 sp8;
+    u8 e5;
+    void *p;
+    s32 tmp;
+
+    if (M2C_FIELD(arg0, Sub8032B710 **, 0x28) != NULL) {
+        arg0->v58();
+        tmp = M2C_FIELD(arg0, u8 *, 0xCE);
+        tmp = M2C_FIELD(arg0, Sub8032B710 **, 0x28)->v04(fn_80325490((u8 *)arg0 + 0xD4, tmp), tmp);
+        fn_80325540(tmp, M2C_FIELD(arg0, u8 *, 0xE5));
+        p = tmp != 0 ? (u8 *)arg0 + 0xD4 : NULL;
+        tmp = M2C_FIELD(arg0, s32 *, 0xE8);
+        e5 = M2C_FIELD(arg0, u8 *, 0xE5);
+        sp8 = fn_8032B1C0(arg0);
+        fn_80325B90(&sp8, (u8 *)arg0 + 0x4C, e5, tmp, p, M2C_FIELD(arg0, u8 *, 0xCE));
+    }
+}
+#pragma cplusplus off
 
 void *fn_8032B7F0(void) {
     extern u8 lbl_804E73C8[720];
