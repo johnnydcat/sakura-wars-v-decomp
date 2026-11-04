@@ -7856,6 +7856,11 @@ void fn_80290094(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     *arg2 = arg0;
 }
 
+void fn_802900A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_80292B24(s32, s32, M2C_UNK, s32, s32, M2C_UNK);
+    fn_80292B24(arg1, arg2 << 0xB, 0x800, arg3, arg0 + 0x24, 8);
+}
+
 s32 fn_80290EFC(void) {
     return 0;
 }
