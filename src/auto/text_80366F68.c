@@ -1,6 +1,12 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void Vec3_setScaledAdd(f32 *out, f32 x, f32 y, f32 z, const f32 *dir, f32 scale) {
+    out[0] = (dir[0] * scale) + x;
+    out[1] = (dir[1] * scale) + y;
+    out[2] = (dir[2] * scale) + z;
+}
+
 static inline u32 Align64(u32 x) {
     return (x + 0x3F) & ~0x3F;
 }
