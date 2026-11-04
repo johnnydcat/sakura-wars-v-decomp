@@ -688,27 +688,10 @@ void fn_803926AC(void *arg0, f32 farg0) {
 }
 
 void fn_803926BC(void *arg0, const void *arg1) {
-    f32 a;
-    f32 b;
-    f32 c;
-    f32 d;
-
     if (arg0 == NULL) {
         return;
     }
-    if (arg1 != NULL) {
-        a = M2C_FIELD(arg1, f32 *, 0);
-        b = M2C_FIELD(arg1, f32 *, 4);
-        c = M2C_FIELD(arg1, f32 *, 8);
-        d = M2C_FIELD(arg1, f32 *, 0xC);
-        M2C_FIELD(arg0, f32 *, 0xC4) = a;
-        M2C_FIELD(arg0, f32 *, 0xC8) = b;
-        M2C_FIELD(arg0, f32 *, 0xCC) = c;
-        M2C_FIELD(arg0, f32 *, 0xD0) = d;
-        M2C_FIELD(arg0, s32 *, 0x110) = 1;
-    } else {
-        return;
-    }
+    fn_803926BC_set(arg0, arg1);
 }
 
 void fn_803926FC(s32 arg0) {
@@ -830,7 +813,7 @@ void fn_80393184(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 void fn_80393700(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
-    M2C_UNK fn_80393630(s32, s32, f32, f32, f32, f32, f32);
+    M2C_UNK fn_80393630(s32, f32, f32, f32, f32, f32);
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
     f32 vec[3];
 
@@ -838,7 +821,7 @@ void fn_80393700(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3,
     vec[1] = farg1;
     vec[2] = farg2;
     fn_8039E5C8(vec, arg1, vec);
-    fn_80393630(arg0, arg1, vec[0], vec[1], vec[2], farg3, farg4);
+    fn_80393630(arg0, vec[0], vec[1], vec[2], farg3, farg4);
 }
 
 s32 fn_80393784(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 farg8) {
