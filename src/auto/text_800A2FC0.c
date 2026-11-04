@@ -7033,6 +7033,25 @@ void fn_800D8148(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = arg1;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800D8150(StateObj *arg0) {
+    if (arg0->unk68 > 0) {
+        arg0->unk68--;
+    }
+    while (arg0->state) {
+        if (arg0->unk68 > 0) {
+            break;
+        }
+        void (StateObj::*prev)() = arg0->state;
+        s32 prev6C = arg0->unk6C;
+        (arg0->*arg0->state)();
+        if (prev == arg0->state && prev6C == arg0->unk6C) {
+            break;
+        }
+    }
+}
+#pragma cplusplus reset
+
 void fn_800D8200(void *arg0, s32 arg1) {
     extern u8 lbl_803ED3F0[];
     M2C_FIELD(arg0, s32 *, 4) = 0;
