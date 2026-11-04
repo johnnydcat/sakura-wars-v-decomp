@@ -11552,6 +11552,24 @@ void fn_8011DD50(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
+#pragma cplusplus on
+extern "C" void fn_8011DE20(void *arg0) {
+    ActorVt *p;
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        p = ((ActorVt **) arg0)[i + 0x88 / 4];
+        if (p != NULL && (M2C_FIELD(p, u32 *, 4) & 0x08000000)) {
+            if (p != NULL) {
+                p->v11();
+                ((ActorVt **) arg0)[i + 0x88 / 4] = 0;
+            }
+        }
+    }
+    fn_8018CEA4(arg0);
+}
+#pragma cplusplus reset
+
 void fn_8011ECAC(M2C_UNK arg0, Vec4 *arg1) {
     M2C_UNK fn_801C8D28(void *);
     M2C_UNK fn_803787CC(void *, void *, void *);
