@@ -965,12 +965,8 @@ void fn_802111F0(void *arg0) {
     }
 }
 
-void fn_80211448(void *arg0) {
-    void *fn_8001787C(s32);
-    s32 fn_800A6B60(void);
-    void *fn_800D4234(void *, s32);
-    M2C_UNK fn_8009AE54(s32, Variant *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+#pragma cplusplus on
+extern "C" void fn_80211448(void *arg0) {
     Variant v;
     void *p;
     void *obj;
@@ -1098,6 +1094,51 @@ extern "C" void fn_802116E8(void *arg0) {
         M2C_FIELD(arg0, void **, 0x2DC) = NULL;
     }
 }
+
+void *fn_80211738(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    void fn_8000D810(void *);
+    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    void *obj;
+    s32 count;
+    void *temp;
+    void **vt;
+
+    if (arg0 != NULL) {
+        vt = (void **) lbl_8040AF4C;
+        M2C_FIELD(arg0, void ***, 0) = vt;
+        ((void (*)(void *)) vt[4])(arg0);
+        if (arg0 != NULL) {
+            if (&M2C_FIELD(arg0, void **, 0x2B0) != NULL) {
+                obj = M2C_FIELD(arg0, void **, 0x2B0);
+                if (obj != NULL) {
+                    count = M2C_FIELD(obj, s32 *, 8) - 1;
+                    M2C_FIELD(obj, s32 *, 8) = count;
+                    if (count == 0) {
+                        fn_8037D0E8(obj, 0);
+                    }
+                }
+            }
+            temp = (char *) arg0 + 0x29C;
+            if (temp != NULL && &M2C_FIELD(temp, void **, 4) != NULL) {
+                obj = M2C_FIELD(temp, void **, 4);
+                if (obj != NULL) {
+                    count = M2C_FIELD(obj, s32 *, 8) - 1;
+                    M2C_FIELD(obj, s32 *, 8) = count;
+                    if (count == 0) {
+                        fn_8037D0E8(obj, 0);
+                    }
+                }
+            }
+            fn_80215728((char *) arg0 + 0x14, (void *) fn_80007508, 0x14, 0x20);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 #pragma cplusplus off
 
 void *fn_80211820(void *arg0, s32 arg1) {
