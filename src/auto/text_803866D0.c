@@ -902,6 +902,30 @@ void *fn_8038EE04(const u8 *arg0, s32 arg1) {
     return var_r31;
 }
 
+#pragma use_lmw_stmw on
+void fn_8038F290(s32 *arg0) {
+    void fn_803AB0E0(void *);
+    u32 i;
+    s32 j;
+    u32 k;
+    void *list;
+
+    for (i = 0; i < M2C_FIELD(*arg0, u32 *, 4); i++) {
+        if (M2C_FIELD(*arg0, void ***, 8)[i] != NULL) {
+            for (j = 0; j < 3; j++) {
+                list = M2C_FIELD(M2C_FIELD(*arg0, u8 ***, 8)[i] + j * 4, void **, 0xC);
+                if (list != NULL) {
+                    for (k = 0; k < M2C_FIELD(list, u32 *, 0); k++) {
+                        fn_803AB0E0(M2C_FIELD(list, void ***, 4)[k]);
+                    }
+                }
+            }
+        }
+    }
+    *arg0 = 0;
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_8038F4D8(M2C_UNK arg0) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
 
