@@ -561,7 +561,7 @@ M2C_UNK fn_80391A10(void *arg0, s32 *arg1, s32 arg2, f32 farg0) {
 #pragma use_lmw_stmw reset
 
 void fn_80392070(f32 *arg0, f32 *arg1, void *arg2, void *arg3, f32 farg0) {
-    extern f32 lbl_80575984;
+    extern const f32 lbl_80575984;
 
     *arg0 = *arg1 = (farg0 * M2C_FIELD(arg3, f32 *, 0xEC)) + M2C_FIELD(arg2, f32 *, 0x54);
     *arg1 *= M2C_FIELD(arg3, f32 *, 0xF0);
