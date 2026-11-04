@@ -98,6 +98,13 @@ void *fn_80366F68(void *arg0) {
     return arg0;
 }
 
+void fn_80367748(s32 arg0) {
+    extern void *lbl_805709B8;
+    if (((void *) lbl_805709B8 != NULL) && !(M2C_FIELD(lbl_805709B8, s32 *, 4) & 0x40000000)) {
+        M2C_FIELD(lbl_805709B8, s32 *, 0x1F8) = arg0 != 0;
+    }
+}
+
 void fn_80367774(s32 arg0) {
     extern void *lbl_805709B8;
     if (((void *) lbl_805709B8 != NULL) && !(M2C_FIELD(lbl_805709B8, s32 *, 4) & 0x40000000)) {
