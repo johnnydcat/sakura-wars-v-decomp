@@ -98,6 +98,22 @@ void *fn_80366F68(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80367624(void) {
+    extern void *lbl_805709B8;
+    extern Obj *lbl_805709BC;
+
+    if (lbl_805709B8 != NULL) {
+        delete (DelObj10 *)lbl_805709B8;
+        lbl_805709B8 = NULL;
+    }
+    if (lbl_805709BC != 0) {
+        lbl_805709BC->slot3();
+        lbl_805709BC = 0;
+    }
+}
+#pragma cplusplus reset
+
 s32 fn_80367690(s32 arg0) {
     extern void *lbl_805709B8;
     extern u64 lbl_805709C0;
@@ -3113,15 +3129,15 @@ f32 fn_8037F63C(s32 arg0, s16 arg1) {
     f32 fn_80381560(s32);
     f32 temp_f31;
     s16 temp_r31;
-    f32 temp_f1;
+    f32 ratio;
 
     if (arg1 == 0) {
         return lbl_805757FC;
     }
     temp_r31 = M2C_FIELD(arg0, s16 *, 0);
     temp_f31 = fn_80381560(M2C_FIELD(arg0, s16 *, 2) - temp_r31);
-    temp_f1 = fn_80381560(arg1 - temp_r31) / temp_f31;
-    return temp_f1 * (M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg0, f32 *, 4)) + M2C_FIELD(arg0, f32 *, 4);
+    ratio = fn_80381560(arg1 - temp_r31) / temp_f31;
+    return M2C_FIELD(arg0, f32 *, 4) + (M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg0, f32 *, 4)) * ratio;
 }
 
 #pragma dont_inline on
