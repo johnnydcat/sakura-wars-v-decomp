@@ -4516,6 +4516,22 @@ void *fn_800EBAC4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800EC3D4(void *);
+void fn_800EC334(void *);
+M2C_UNK fn_8001B480(s32, s32, s32, s32);
+void fn_800EC310(void *arg0) {
+    switch (M2C_FIELD(arg0, s32 *, 0x38)) {
+    case 0:
+    case 1:
+    case 2:
+        fn_800EC3D4(arg0);
+        break;
+    case 3:
+        fn_800EC334(arg0);
+        break;
+    }
+}
+
 s32 fn_800EC4D8(s32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 0:
