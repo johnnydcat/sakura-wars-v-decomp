@@ -2449,6 +2449,19 @@ void fn_8022D264(void) {
     lbl_80451A80[0] = lbl_80451A80[0] - 1;
 }
 
+void fn_8022D278(void) {
+    void fn_80234E00(void);
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern volatile s32 lbl_80451A88[];
+    extern u8 lbl_80451AA0[];
+
+    if (lbl_80451A88[0] == 0) {
+        fn_80234E00();
+        memset(lbl_80451AA0, 0, 0xB40);
+    }
+    lbl_80451A88[0]++;
+}
+
 void fn_8022D2CC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern volatile s32 lbl_80451A88[];
@@ -4677,6 +4690,12 @@ s32 fn_80245900(void) {
 M2C_UNK fn_80245990(s32 arg0, s32 arg1) {
     return RunCallbacks(2);
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80245A20(void) {
+    return RunCallbacks(3);
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
 
@@ -9069,15 +9088,14 @@ void fn_80286564(void *arg0, s32 arg1, u32 arg2) {
 }
 
 s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result;
-    s32 limit = 0x80000000;
+    s64 product;
 
     if (arg2 == 0) {
-        result = ((u32)(arg0 ^ arg1) >> 31) - 1 + limit;
-    } else {
-        result = (s64)arg0 * arg1 / arg2;
+        return ((u32)(arg0 ^ arg1) >> 31) - 1 + (-2147483647 - 1);
     }
-    return result;
+    product = (s64)arg0 * arg1;
+    product /= arg2;
+    return product;
 }
 
 void fn_8028678C(s32 arg0) {
