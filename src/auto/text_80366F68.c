@@ -297,6 +297,14 @@ s32 fn_80367D90(void *arg0, s32 *arg1, s32 arg2) {
     return 1;
 }
 
+void fn_803680E0(void *arg0, s32 *arg1) {
+    void fn_803677D4(s32, s32, s32, s32, s32, s32);
+
+    arg1[2] += 8;
+    arg1[3] += 8;
+    fn_803677D4(arg1[0] - 4, arg1[1] - 4, -1, arg1[2], arg1[3], M2C_FIELD(arg0, s32 *, 0x20C));
+}
+
 void fn_8036858C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     void *fn_80372FA8(void);
     M2C_UNK fn_8039F0F0(void *, ...);
@@ -2915,11 +2923,21 @@ void fn_8037771C(s32 arg0, s32 arg1) {
 }
 
 f32 fn_80377728(const void *arg0, const void *arg1) {
-    f32 dy = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
-    f32 dx = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
-    f32 dz = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
+    f32 dx, dy, dz;
 
+    dy = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
+    dx = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
+    dz = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
     return fn_8039DF20(dx * dx + dy * dy + dz * dz);
+}
+
+f32 fn_8037775C(const void *arg0, const void *arg1) {
+    f32 dx, dy, dz;
+
+    dy = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
+    dx = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
+    dz = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
+    return dx * dx + dy * dy + dz * dz;
 }
 
 void fn_8037860C(s32 arg0, s32 arg1) {
@@ -3909,8 +3927,8 @@ void fn_8037ED84(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 far
     M2C_FIELD(arg0, f32 *, 0x30) = zero;
 }
 
-void fn_8037EF34(void) {
-
+u32 fn_8037EF34(u32 arg0) {
+    return arg0;
 }
 
 u64 fn_8037F52C(void *arg0, s32 arg1, u64 mask) {
