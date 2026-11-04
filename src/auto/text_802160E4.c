@@ -99,6 +99,19 @@ static HookCallback lbl_804611A0[8];
 static s32 s_running[8];
 static s32 s_counts[8];
 
+static inline void HookReport(HookState *state, const u8 *message) {
+    void fn_80249920(s32, M2C_UNK, s32, s32);
+
+    if (message == NULL) {
+        state->report.fn(state->report.arg, NULL);
+    } else {
+        fn_80249920((s32) state->message, 0x100, (s32) message, 0xFF);
+        if (state->report.fn != NULL) {
+            state->report.fn(state->report.arg, state->message);
+        }
+    }
+}
+
 static inline s32 RunCallbacks(s32 type) {
     struct HookSlot *slot;
     s32 i;
