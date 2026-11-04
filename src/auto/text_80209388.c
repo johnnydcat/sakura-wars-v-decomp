@@ -32,6 +32,11 @@ struct VInit {
     virtual void v0();
     virtual void init();
 };
+extern "C" void *fn_8001787C(s32);
+extern "C" s32 fn_800A6B60(void);
+extern "C" void *fn_800D4234(void *, s32);
+extern "C" M2C_UNK fn_8009AE54(s32, Variant *);
+extern "C" M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 #pragma cplusplus off
 
 void fn_80209FC4(void *arg0) {
