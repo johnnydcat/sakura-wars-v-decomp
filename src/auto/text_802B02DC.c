@@ -66,6 +66,59 @@ void *fn_802B06F0(void *arg0) {
     return arg0;
 }
 
+void fn_802B0760(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_80298900(void *);
+    M2C_UNK fn_8029CF10();
+    extern const f32 lbl_805751F0;
+
+    fn_80298900(arg0);
+    M2C_FIELD(arg0, u8 *, 0xCD) = 0;
+    M2C_FIELD(arg0, u8 *, 0xCE) = 0;
+    M2C_FIELD(arg0, u8 *, 0xD0) = 0;
+    M2C_FIELD(arg0, f32 *, 0xD4) = lbl_805751F0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = arg1;
+    M2C_FIELD(arg0, u8 *, 0xDC) = 0x40;
+    M2C_FIELD(arg0, s32 *, 0xE0) = arg2;
+    M2C_FIELD(arg0, s32 *, 0xE4) = arg3;
+    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xEC) = -1;
+    M2C_FIELD(arg0, f32 *, 0x108) = lbl_805751F0;
+    M2C_FIELD(arg0, u8 *, 0x10C) = 0x40;
+    M2C_FIELD(arg0, u8 *, 0x10D) = 0;
+    M2C_FIELD(arg0, u8 *, 0x10E) = 0;
+    M2C_FIELD(arg0, u8 *, 0x10F) = 0;
+    M2C_FIELD(arg0, u8 *, 0x110) = 0;
+    M2C_FIELD(arg0, u8 *, 0x111) = 0x7F;
+    fn_8029CF10((u8 *) arg0 + 0xF8);
+    M2C_FIELD(arg0, u8 *, 0xCF) = 0;
+    M2C_FIELD(arg0, s32 *, 0x114) = 0;
+}
+
+void fn_802B0B50(void *arg0, u8 arg1) {
+    s32 fn_802A7B20();
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    M2C_UNK fn_802AD570(s32, u8);
+    s32 flag;
+    void *node;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    M2C_FIELD(arg0, u8 *, 0xCE) = arg1 != 0;
+    flag = 0;
+    node = M2C_FIELD(arg0, void **, 0x114);
+    if (node != NULL && M2C_FIELD(node, u8 *, 0x36) != 0) {
+        flag = 1;
+    }
+    if (flag != 0) {
+        node = M2C_FIELD(arg0, void **, 0x114);
+        if (arg1 != (u32) (M2C_FIELD(node, u8 *, 0x35) != 0)) {
+            M2C_FIELD(node, u8 *, 0x35) = arg1;
+            fn_802AD570(M2C_FIELD(node, s32 *, 0xD0), arg1);
+        }
+    }
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
 void fn_802B0C10(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xDC) = arg1;
 }
@@ -142,6 +195,24 @@ void fn_802B1750(s32 arg0) {
 void fn_802B1760(s32 arg0) {
     M2C_UNK fn_802AFF90(s32);
     fn_802AFF90(arg0 - 0xC0);
+}
+
+s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
+    s32 idx = arg0->ps >> 4;
+    s32 scale = 1 << (arg0->ps & 0xF);
+    s32 sample;
+    s32 yn1 = arg0->yn1;
+
+    sample = (s16) yn1 * arg0->coef[idx][0] + arg0->yn2 * arg0->coef[idx][1] + ((s16) (arg1 << 12) >> 1) * (s16) scale;
+    sample = ((sample >> 10) + 1) >> 1;
+    if (sample > 0x7FFF) {
+        sample = 0x7FFF;
+    } else if (sample < -0x8000) {
+        sample = -0x8000;
+    }
+    arg0->yn2 = yn1;
+    arg0->yn1 = sample;
+    return sample;
 }
 
 void *fn_802B1800(void *arg0, s32 arg1) {
