@@ -15,7 +15,14 @@ typedef struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-    U64Pair unkC[6];
+    s32 unkC;
+} Unk10;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    Unk10 unkC[6];
     s32 unk6C;
     s32 unk70;
 } Unk74Sub;
@@ -7182,18 +7189,17 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
 s32 fn_8027023C(Unk74Owner *arg0) {
     s32 fn_80280CF4(s32, s32);
     s32 var_r0;
+    void *p;
 
     if (fn_80280CF4((s32) arg0, 1) != 0) {
         var_r0 = 0;
     } else if (fn_80280CF4((s32) arg0, 2) != 0) {
         var_r0 = 1;
     } else {
-        var_r0 = 0;
-        if (fn_80280CF4((s32) arg0, 3) != 0) {
-            var_r0 = 2;
-        }
+        var_r0 = fn_80280CF4((s32) arg0, 3) != 0 ? 2 : 0;
     }
-    if (arg0->unk13BC[var_r0].unk0 == 0 || arg0->unk13BC[var_r0].unkC[0].b == 0) {
+    p = &arg0->unk13BC[var_r0];
+    if (M2C_FIELD(p, s32 *, 0) == 0 || M2C_FIELD(p, s32 *, 0x10) == 0) {
         return 0;
     }
     return 1;
@@ -7227,6 +7233,30 @@ void fn_802704A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_802704A8(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_802704B0();
     fn_802704B0(arg0, arg1, arg2, 1);
+}
+
+void fn_80270728(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+    M2C_UNK fn_80272DCC(M2C_UNK *);
+    M2C_UNK fn_80272DD0(M2C_UNK *);
+    void *entry = (u8 *)arg0 + arg1 * 0x74;
+    M2C_UNK sp8[3];
+
+    fn_80272DCC(sp8);
+    *arg2 = M2C_FIELD(entry, s32 *, 0x13E0);
+    *arg3 = M2C_FIELD(entry, s32 *, 0x13E4);
+    fn_80272DD0(sp8);
+}
+
+void fn_8027078C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_80272DCC(M2C_UNK *);
+    M2C_UNK fn_80272DD0(M2C_UNK *);
+    void *entry = (u8 *)arg0 + arg1 * 0x74;
+    M2C_UNK sp8[3];
+
+    fn_80272DCC(sp8);
+    M2C_FIELD(entry, s32 *, 0x13E0) = arg2;
+    M2C_FIELD(entry, s32 *, 0x13E4) = arg3;
+    fn_80272DD0(sp8);
 }
 
 s32 fn_802707E8(s32 arg0, s32 arg1) {
