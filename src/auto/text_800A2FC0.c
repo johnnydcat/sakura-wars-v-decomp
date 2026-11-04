@@ -5800,6 +5800,20 @@ void fn_800E476C(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_800E486C(void *arg0) {
+    VMotion *temp_r3;
+
+    if (M2C_FIELD(arg0, s32 *, 0xB4) != 0) {
+        temp_r3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), VMotion **, 0x120);
+        if (temp_r3 != NULL) {
+            temp_r3->v03(0xE, 1);
+        }
+        call_8001B480(arg0, 0xE, 0, M2C_FIELD(arg0, s32 **, 0xB4)[M2C_FIELD(arg0, s32 *, 0x9C)]);
+    }
+}
+#pragma cplusplus reset
+
 s32 fn_800E49F4(void *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x1000) {
         return (M2C_FIELD((M2C_FIELD(arg0, s32 *, 0xAC) + ((arg2 + (arg1 * 9)) * 0x10)), s32 *, 8) - 2) == 0;
