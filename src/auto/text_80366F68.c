@@ -1,5 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+#pragma function_align 4
 
 #pragma cplusplus on
 struct ObjBase { u8 pad[0x10]; };
@@ -1845,6 +1846,22 @@ void fn_8037C47C(void *arg0, void *arg1) {
             M2C_FIELD(temp_r3_2, void **, 0x1C) = (void *) M2C_FIELD(arg1, void **, 0x1C);
         }
     }
+}
+
+void fn_8037C4C8(u8 *dst, char *src) {
+    char c;
+
+    while ((c = *src) != 0) {
+        *dst = c;
+        if (*++src == 0 && *dst == '+') {
+            break;
+        }
+        if ((u8) (*dst - 'a') <= 25) {
+            *dst -= 0x20;
+        }
+        dst++;
+    }
+    *dst = 0;
 }
 
 #pragma dont_inline on
