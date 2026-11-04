@@ -105,6 +105,26 @@ typedef struct {
 
 typedef struct { s32 v[2]; } Pair80333CA0;
 
+typedef struct CMapEntry {
+    u16 code;
+    u16 index;
+} CMapEntry;
+
+typedef struct CMapBlock {
+    u16 first;
+    u16 last;
+    u16 method;
+    u16 pad6;
+    u32 next;
+    union {
+        u16 direct[1];
+        struct {
+            u16 count;
+            CMapEntry entries[1];
+        } scan;
+    } map;
+} CMapBlock;
+
 typedef struct SpriteInfo {
     s32 unk0;
     s32 unk4;
