@@ -345,6 +345,7 @@ extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return 1;
 }
 
+#pragma dont_inline reset
 #pragma cplusplus reset
 
 void fn_802A9810(void *arg0, s32 arg1) {
