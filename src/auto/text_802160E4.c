@@ -844,7 +844,7 @@ s32 gdev_cc_initinterrupts(void) {
     return 0;
 }
 
-void fn_80224B18(void) {
+void fn_80224B18(void *arg0) {
 
 }
 
