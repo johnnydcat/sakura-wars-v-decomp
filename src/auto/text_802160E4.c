@@ -916,6 +916,8 @@ s32 fn_8021C4E4(s32 dst, s32 src, s32 n) {
     return dst;
 }
 
+#pragma pop
+
 u8 *fn_8021C6BC(u8 *str, u8 *pat) {
     u8 *s1 = str - 1;
     u32 c1;
