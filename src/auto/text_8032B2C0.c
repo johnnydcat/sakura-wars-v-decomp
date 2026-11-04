@@ -113,18 +113,24 @@ extern "C" void fn_8032B710(Base8032B2C0 *arg0) {
     u64 sp8;
     u8 e5;
     void *p;
-    s32 tmp;
+    s32 val;
+    s32 ret;
+    u8 idx;
 
     if (M2C_FIELD(arg0, Sub8032B710 **, 0x28) != NULL) {
         arg0->v58();
-        tmp = M2C_FIELD(arg0, u8 *, 0xCE);
-        tmp = M2C_FIELD(arg0, Sub8032B710 **, 0x28)->v04(fn_80325490((void *)((s32)arg0 + 0xD4), tmp), tmp);
-        fn_80325540(tmp, M2C_FIELD(arg0, u8 *, 0xE5));
-        p = tmp != 0 ? (u8 *)arg0 + 0xD4 : NULL;
-        tmp = M2C_FIELD(arg0, s32 *, 0xE8);
+        idx = M2C_FIELD(arg0, u8 *, 0xCE);
+        ret = M2C_FIELD(arg0, Sub8032B710 **, 0x28)->v04(fn_80325490((void *)((s32)arg0 + 0xD4), idx), idx);
+        fn_80325540(ret, M2C_FIELD(arg0, u8 *, 0xE5));
+        if (ret != 0) {
+            p = (u8 *)arg0 + 0xD4;
+        } else {
+            p = NULL;
+        }
+        val = M2C_FIELD(arg0, s32 *, 0xE8);
         e5 = M2C_FIELD(arg0, u8 *, 0xE5);
         sp8 = fn_8032B1C0(arg0);
-        fn_80325B90(&sp8, (u8 *)arg0 + 0x4C, e5, tmp, p, M2C_FIELD(arg0, u8 *, 0xCE));
+        fn_80325B90(&sp8, (u8 *)arg0 + 0x4C, e5, val, p, M2C_FIELD(arg0, u8 *, 0xCE));
     }
 }
 #pragma cplusplus off
