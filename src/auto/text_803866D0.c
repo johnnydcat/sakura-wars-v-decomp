@@ -598,15 +598,17 @@ s32 fn_8038DAD0(void **arg0, s32 arg1, s32 arg2) {
 
 s32 fn_8038DAF8(void **arg0, u32 arg1) {
     s32 i;
+    s32 ret = -1;
     s32 n = M2C_FIELD(*arg0, s16 *, 4);
     u8 *p = M2C_FIELD(*arg0, u8 **, 0xC);
 
     for (i = 0; i < n; i++, p += 0x60) {
         if (M2C_FIELD(p, u32 *, 0x54) == arg1) {
-            return i;
+            ret = i;
+            break;
         }
     }
-    return -1;
+    return ret;
 }
 
 void fn_8038DC1C(void *arg0) {
