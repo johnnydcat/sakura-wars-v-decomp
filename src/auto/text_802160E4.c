@@ -3332,6 +3332,24 @@ M2C_UNK fn_8023137C(void *arg0, s32 arg1, s32 arg2) {
     fn_802371E8();
 }
 
+s32 fn_80231638(s32 arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    M2C_UNK fn_80237FF8(s32);
+    extern const u8 lbl_803CB488[];
+    s32 var_r31;
+
+    fn_802371E4();
+    if (arg0 == 0) {
+        fn_80237FF8((s32) (lbl_803CB488 + 0x37A));
+        var_r31 = 0;
+    } else {
+        var_r31 = M2C_FIELD(arg0, s16 *, 0x40);
+    }
+    fn_802371E8();
+    return var_r31;
+}
+
 void fn_80231690(s32 arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
