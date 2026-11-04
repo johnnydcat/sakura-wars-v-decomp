@@ -100,6 +100,17 @@ void fn_80200F74(s32 arg0) {
     }
 }
 
+void fn_80200FB4(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_801DBAC0(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x1B8);
+    if (temp_r3 != 0) {
+        fn_801DBAC0(temp_r3, arg0);
+    }
+}
+
 void fn_80200FF4(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801FF814(void *, s32);
