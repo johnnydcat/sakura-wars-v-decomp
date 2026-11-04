@@ -1931,6 +1931,18 @@ void *fn_800AB698(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_800AB744(void *arg0) {
+    s32 fn_800AB7B4(void *);
+    M2C_UNK fn_80379A38(s32 *, s32);
+    s32 buf[4];
+
+    fn_80379A38(buf, M2C_FIELD(arg0, s32 *, 0x20));
+    if (buf[1] == 0x100U) {
+        M2C_FIELD(arg0, s32 *, 0x20) += 0x10;
+        M2C_FIELD(arg0, s32 *, 0x28) -= 0x10;
+        M2C_FIELD(arg0, s32 *, 0x18) = fn_800AB7B4(arg0);
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    }
 }
 
 void *fn_800ABAC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
