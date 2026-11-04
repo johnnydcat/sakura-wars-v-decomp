@@ -26,6 +26,15 @@ void fn_80098F00(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+void fn_80098F10(void *arg0, s32 arg1, s32 arg2) {
+    void *fn_800A5A90(s32, s32);
+    void *temp_r3;
+
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    temp_r3 = fn_800A5A90(arg1, arg2);
+    M2C_FIELD(arg0, void **, 4) = (u8 *) temp_r3 + M2C_FIELD(temp_r3, s32 *, 0xC);
+}
+
 void fn_80098FC8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = -1;
@@ -83,13 +92,13 @@ s32 fn_80099970(void *arg0, void *arg1) {
         return 0;
     }
     raw = M2C_FIELD(arg1, u32 *, 4);
-    size = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    size = (raw >> 24) | (((raw >> 8) & 0xFF00) | (((raw << 8) & 0xFF0000) | (raw << 24)));
     if (size > M2C_FIELD(arg0, u32 *, 4)) {
         fn_8000ED4C(lbl_803B8960 + 0x8E);
         return 0;
     }
     raw = M2C_FIELD(arg1, u32 *, 8);
-    offset = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
+    offset = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
     fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0), (u8 *) arg1 + offset, size);
     return 1;
 }
