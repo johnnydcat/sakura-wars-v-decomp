@@ -50,8 +50,8 @@ static inline u32 HeapFreeSizeAligned(void *heap, u32 align) {
     minOffset = 0xFFFFFFFF;
     for (; block != NULL; block = *(void **)((u8 *)block + 0xC)) {
         u32 start = (u32)block + 0x10;
-        u32 end = *(u32 *)((u8 *)block + 4) + start;
         u32 base = (align + start - 1) & ~(align - 1);
+        u32 end = *(u32 *)((u8 *)block + 4) + start;
         if (base < end) {
             u32 size = end - base;
             u32 offset = base - start;
@@ -624,7 +624,7 @@ void fn_803395D0(void) {
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        table->unk4 = (AlarmEntry *) table->unk8;
+        table->unk4 = (AlarmEntry *) &lbl_804E7AE8[2];
         for (i = 0; i < 16; i++) {
             table->unk4[i].unk8 = 0;
         }
@@ -1414,6 +1414,47 @@ void fn_80341670(void) {
 void fn_80341680(void) {
     extern s32 lbl_80570658;
     lbl_80570658 = 0;
+}
+
+s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_80341B00(void *, void *, u32, u32, s32);
+    struct {
+        u8 pad[0x12];
+        u16 rsv : 15;
+        u16 mode : 1;
+    } *list;
+    u32 data;
+    u32 size;
+    s32 firstFit;
+    u8 *blk;
+    u8 *found;
+    u32 best;
+    u32 addr;
+    u32 candidate;
+
+    list = (void *) ((u8 *) arg0 + 0x3C);
+    found = NULL;
+    best = -1;
+    addr = 0;
+    firstFit = list->mode == 0;
+    for (blk = M2C_FIELD(list, u8 **, 0); blk != NULL; blk = M2C_FIELD(blk, u8 **, 0xC)) {
+        data = (u32) (blk + 0x10);
+        size = M2C_FIELD(blk, u32 *, 4);
+        candidate = (arg2 + data - 1) & ~(arg2 - 1);
+
+        if (size >= candidate - data + arg1 && best > size) {
+            found = blk;
+            best = size;
+            addr = candidate;
+            if (firstFit || size == arg1) {
+                break;
+            }
+        }
+    }
+    if (found != NULL) {
+        return fn_80341B00(list, found, addr, arg1, 0);
+    }
+    return 0;
 }
 
 s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
