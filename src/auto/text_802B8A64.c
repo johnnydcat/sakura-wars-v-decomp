@@ -1764,6 +1764,7 @@ void *fn_80317D80(void *arg0, s32 arg1) {
 
 void fn_80317DC0(void *arg0) {
     struct It { void *p; } it, end;
+    void *list;
     s32 flag;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) == 1) {
@@ -1773,8 +1774,9 @@ void fn_80317DC0(void *arg0) {
     } else {
         flag = 0;
     }
-    it.p = ListBegin(M2C_FIELD(arg0, void **, 0x20));
-    end.p = ListEnd(M2C_FIELD(arg0, void **, 0x20));
+    list = M2C_FIELD(arg0, void **, 0x20);
+    it = M2C_FIELD(list, struct It *, 0x10);
+    end.p = &M2C_FIELD(list, struct It *, 0x10);
     while (it.p != end.p) {
         CallSlot20(M2C_FIELD(it.p, void **, 8), M2C_FIELD(arg0, void **, 0x24), flag, 0);
         it.p = M2C_FIELD(it.p, void **, 0);
@@ -1889,14 +1891,14 @@ void *fn_80318B20(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80318B60(void *arg0, void *arg1) {
+#pragma cplusplus on
+extern "C" void fn_80318B60(VNode *arg0, void *arg1) {
     extern s32 lbl_804E71A8[];
 
     lbl_804E71A8[0] = 0;
-    M2C_FIELD(*(u8 **) arg0, void (**)(void *, u8 *), 0x5C)(arg0, M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
+    arg0->v21(M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
 
-#pragma cplusplus on
 extern "C" void fn_80318B90(VNode *arg0, void *arg1) {
     arg0->v21(M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
