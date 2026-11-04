@@ -56,6 +56,8 @@ typedef struct Color4b {
 } Color4b;
 
 extern Color4f lbl_8056D5E0;
+extern f32 lbl_80575768;
+extern f32 lbl_8057576C;
 extern const f32 lbl_80575898;
 
 extern u8 lbl_804392E0[];
