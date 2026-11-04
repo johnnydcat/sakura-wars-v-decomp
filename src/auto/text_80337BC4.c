@@ -369,6 +369,34 @@ extern "C" void fn_80372F2C(void *);
 extern "C" s32 fn_80360074(void *);
 #pragma cplusplus reset
 
+typedef struct Cfg8035DF8C {
+    u8 pad0[0x10];
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    f32 unk1C;
+    s32 unk20;
+    f32 unk24;
+    f32 unk28;
+    f32 unk2C;
+    f32 unk30;
+    s32 unk34;
+    f32 unk38;
+    f32 unk3C;
+    u16 unk40;
+    u16 unk42;
+    u8 unk44;
+    u8 unk45;
+    u8 unk46;
+    u8 unk47;
+    u8 unk48;
+    u8 unk49;
+    u8 unk4A;
+    u8 unk4B;
+    u8 unk4C;
+    u8 unk4D;
+} Cfg8035DF8C;
+
 typedef struct Obj80362 {
     u32 unk0;
     u8 pad4[0xC];
