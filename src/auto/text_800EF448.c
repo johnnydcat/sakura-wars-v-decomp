@@ -15906,9 +15906,9 @@ void fn_80145648(void *arg0) {
 }
 
 s32 fn_80145A5C(void *const *arg0, void *arg1) {
-    void *var_r5;
     void *obj;
     s16 id;
+    void *var_r5;
 
     for (var_r5 = *arg0; var_r5 != NULL; var_r5 = M2C_FIELD(var_r5, void **, 4)) {
         obj = *(void **) var_r5;
