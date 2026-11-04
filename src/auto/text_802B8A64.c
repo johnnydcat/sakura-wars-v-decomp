@@ -639,6 +639,8 @@ s32 fn_802D3580(void) {
     return lbl_805703D8;
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_802D41F0(void *arg0) {
     return *M2C_FIELD(arg0, s32 **, 0) + M2C_FIELD(arg0, s32 *, 4);
 }
@@ -647,9 +649,10 @@ s32 fn_802D4210(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 8);
 }
 
-s32 fn_802D4220(void) {
+s32 fn_802D4220(void *arg0) {
     return 1;
 }
+#pragma pop
 
 s32 fn_802D43D0(void) {
     return 1;
