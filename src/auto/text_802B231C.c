@@ -27,11 +27,9 @@ void fn_802B2390(void *arg0, s32 arg1, u32 arg2) {
         break;
     }
     if (arg1 != 0) {
-        u32 size = M2C_FIELD(arg0, u32 *, 0);
         u32 pos = M2C_FIELD(arg0, u32 *, 4) + arg1;
-        s64 p = pos;
-        s64 s = size;
-        M2C_FIELD(arg0, u32 *, 4) = (p > s) ? s : ((p < 0) ? 0 : p);
+        s64 value = pos;
+        M2C_FIELD(arg0, u32 *, 4) = clamp64(value, 0, M2C_FIELD(arg0, u32 *, 0));
     }
 }
 
