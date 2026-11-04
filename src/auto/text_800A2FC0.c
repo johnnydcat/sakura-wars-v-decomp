@@ -1966,6 +1966,11 @@ s32 fn_800AC080(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x40);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800AC0A4(void *arg0) {
+}
+#pragma cplusplus reset
+
 s32 fn_800AC12C(void *arg0) {
     u16 temp_r3;
 
