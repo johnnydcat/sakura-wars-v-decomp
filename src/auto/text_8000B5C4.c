@@ -418,7 +418,7 @@ void fn_8000C47C(void) {
 }
 
 #pragma push
-#pragma auto_inline off
+#pragma opt_unroll_count 8
 s32 fn_8000C480(void *arg0) {
     u8 *p = (u8 *) arg0 + 0x10;
     s32 sum = 0;
@@ -429,7 +429,7 @@ s32 fn_8000C480(void *arg0) {
     }
     return sum;
 }
-
+#pragma pop
 s32 fn_8000C5EC(void *arg0) {
     s32 fn_80213EF4(void *, u32);
     u32 fn_802140F0(void);
@@ -4910,6 +4910,25 @@ void fn_80023B9C(void) {
 s32 fn_80023BA8(void) {
     extern s32 lbl_8056FDC8;
     return lbl_8056FDC8;
+}
+
+s32 fn_80023D54(void *arg0, u32 arg1) {
+    u32 x;
+
+    if (arg0 == NULL) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, u32 *, 0) != 0x41425253) {
+        return 0;
+    }
+    if (!ABDA_SWAP16(M2C_FIELD(arg0, u16 *, 0xC)) & 0x100) {
+        return 0;
+    }
+    x = M2C_FIELD(arg0, u32 *, 0x14);
+    if (arg1 >= (((x >> 8) & 0xFF00) | (x >> 24) | (((x << 8) & 0xFF0000) | (x << 24)))) {
+        return 0;
+    }
+    return M2C_FIELD((u8 *) arg0 + arg1 * 8, s32 *, 0x1C);
 }
 
 void *fn_80023F54(void *arg0, s32 arg1) {
