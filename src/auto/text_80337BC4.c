@@ -184,7 +184,9 @@ void fn_8033B5A0(void) {
 }
 
 u32 IPCReadReg(u32 reg) {
-    return ((volatile u32 *)0xCD000000)[reg];
+    volatile u32 *regs = (volatile u32 *)0xCD000000;
+
+    return regs[reg];
 }
 
 void IPCWriteReg(u32 reg, u32 val) {
@@ -468,7 +470,7 @@ void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
 
 s32 nandIsInitialized(void) {
     extern s32 s_libState_805706A8;
-    return (s_libState_805706A8 - 2) == 0;
+    return s_libState_805706A8 == 2 ? 1 : 0;
 }
 
 void fn_80348990(s32 arg0, s32 *arg1) {
