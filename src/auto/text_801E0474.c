@@ -264,6 +264,14 @@ s32 fn_801E4294(void *arg0) {
     return 0;
 }
 
+void fn_801E4364(s32 *arg0, void *arg1) {
+    M2C_UNK fn_8038DAB0(s32, void *, s32);
+
+    if (*arg0 != 0) {
+        fn_8038DAB0(*arg0 + 0x40, arg1, 4);
+    }
+}
+
 #pragma dont_inline on
 s32 fn_801E5A64(void *arg0) {
     M2C_UNK fn_801E9438(void *, s32);
