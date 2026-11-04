@@ -1087,10 +1087,11 @@ void fn_8039EBA8(f32 *arg0, const f32 (*arg1)[4], s32 arg2) {
     arg0[3] = lbl_80575B80;
 }
 
-void fn_8039EBD0(f32 (*arg0)[4], s32 arg1, const f32 *arg2) {
-    arg0[0][arg1] = arg2[0];
-    arg0[1][arg1] = arg2[1];
-    arg0[2][arg1] = arg2[2];
+void fn_8039EBD0(f32 *arg0, s32 arg1, const f32 *arg2) {
+    arg0 += arg1;
+    arg0[0] = arg2[0];
+    arg0[4] = arg2[1];
+    arg0[8] = arg2[2];
 }
 
 #pragma dont_inline on
