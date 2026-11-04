@@ -2134,17 +2134,20 @@ void fn_80193FB8(s32 arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void *fn_80193FC0(void *arg0) {
+    struct Fields {
+        u8 *vt10;
+        u8 pad14[0x20];
+        u8 *vt34;
+    };
     extern u8 lbl_80405958[88];
     extern f32 lbl_80573440;
     extern void *lbl_8056FFBC;
-    u8 *vtbl;
     void *obj;
     s32 val;
 
     fn_801BE204(arg0);
-    vtbl = lbl_80405958;
-    M2C_FIELD(arg0, u8 **, 0x10) = vtbl;
-    M2C_FIELD(arg0, u8 **, 0x34) = vtbl + 0x38;
+    ((Fields *) ((u8 *) arg0 + 0x10))->vt10 = lbl_80405958;
+    ((Fields *) ((u8 *) arg0 + 0x10))->vt34 = lbl_80405958 + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x54435246;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
@@ -6089,6 +6092,23 @@ void fn_801ACBC8(void *arg0) {
     extern f32 lbl_80573600;
     M2C_FIELD(arg0, f32 *, 0x4D0) = (f32) lbl_80573600;
     M2C_FIELD(arg0, s32 *, 0x4CC) = 1;
+}
+
+void fn_801ACE48(void *arg0) {
+    f32 fn_800B4758(s32);
+    s32 fn_801ACF80(void *);
+    extern f32 lbl_80573600;
+
+    if (M2C_FIELD(arg0, s32 *, 0x4D8) == 0) {
+        return;
+    }
+    if (M2C_FIELD(arg0, f32 *, 0x4D0) < fn_800B4758(M2C_FIELD(arg0, s32 *, 0x238) + 0x7C4)) {
+        return;
+    }
+    if (fn_801ACF80(arg0) != 0) {
+        M2C_FIELD(arg0, f32 *, 0x4D0) = lbl_80573600;
+        M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
+    }
 }
 
 void fn_801ADCD4(void) {
