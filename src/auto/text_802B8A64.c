@@ -1713,11 +1713,11 @@ void EXIIntrruptHandler(s32 arg0, void *arg1) {
     u8 context[0x2C8];
     s32 chan;
     void (*callback)(s32, void *);
-    u32 ofs;
+    struct { u32 cpr; u32 mar; u32 len; u32 cr; u32 data; } *regs;
 
     chan = (arg0 - 9) / 3;
-    ofs = chan * 0x14;
-    *(volatile u32 *) (0xCD000000 + ofs + 0x6800) = (*(volatile u32 *) (0xCD000000 + ofs + 0x6800) & 0x7F5) | 2;
+    regs = (void *) 0xCD006800;
+    *(volatile u32 *) &regs[chan].cpr = (*(volatile u32 *) &regs[chan].cpr & 0x7F5) | 2;
     callback = *(void (**)(s32, void *)) (Ecb_804E6320 + (chan << 6));
     if (callback != NULL) {
         OSClearContext(context);
@@ -2667,14 +2667,14 @@ M2C_UNK fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_
     void *gx;
     u32 reg;
 
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
     reg = 0xF3000000;
     reg = __rlwimi(reg, arg1, 0, 24, 31);
     reg = __rlwimi(reg, arg4, 8, 16, 23);
     reg = __rlwimi(reg, arg0, 16, 13, 15);
     reg = __rlwimi(reg, arg3, 19, 10, 12);
     reg = __rlwimi(reg, arg2, 22, 8, 9);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
@@ -2683,6 +2683,7 @@ void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
     extern void *__GXData;
     void *gx;
     u32 reg;
+    u32 reg1;
     s32 fmt;
 
     reg = 0;
@@ -2702,15 +2703,15 @@ void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
         fmt = 2;
         break;
     }
+    reg1 = 0;
+    reg1 = __rlwimi(reg1, fmt, 0, 30, 31);
+    reg1 = __rlwimi(reg1, arg0, 2, 28, 29);
+    reg1 = __rlwimi(reg1, 0xF5, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    reg = 0;
-    reg = __rlwimi(reg, fmt, 0, 30, 31);
-    reg = __rlwimi(reg, arg0, 2, 28, 29);
     gx = __GXData;
-    reg = __rlwimi(reg, 0xF5, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg;
+    *(volatile u32 *) 0xCC008000 = reg1;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
@@ -2720,6 +2721,18 @@ void fn_80316630(s32 arg0) {
 
     M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0 - 1, 10, 18, 21);
     M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
+}
+
+void fn_803169F0(u32 arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 reg = M2C_FIELD(gx, u32 *, 0x220);
+
+    reg = __rlwimi(reg, arg0, 3, 28, 28);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(gx, u32 *, 0x220) = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
 void fn_80316BA0(s8 *arg0){
@@ -2773,6 +2786,7 @@ s32 fn_80316D60(void) {
     void *memcpy(void *, const void *, u32);
     extern u8 lbl_804E6AA8[];
     extern void *__GXData;
+    GXFifoSave *save = (GXFifoSave *) lbl_804E6AA8;
     u8 empty;
     void *gx;
     void *gx2;
@@ -2780,21 +2794,21 @@ s32 fn_80316D60(void) {
     s32 fifo;
 
     fn_80312F50();
-    fn_80312060(lbl_804E6AA8);
-    empty = fn_80312100(lbl_804E6AA8);
-    GXSetCPUFifo(lbl_804E6AA8 + 0x680);
+    fn_80312060(save->fifo);
+    empty = fn_80312100(save->fifo);
+    GXSetCPUFifo(save->cpuFifo);
     gx = __GXData;
     if (M2C_FIELD(gx, u8 *, 0x5F9) != 0) {
-        gx2 = __GXData;
         level = OSDisableInterrupts();
+        gx2 = __GXData;
         fifo = M2C_FIELD(gx2, s32 *, 8);
-        memcpy(gx2, lbl_804E6AA8 + 0x80, 0x600);
+        memcpy(gx2, save->state, 0x600);
         M2C_FIELD(gx2, s32 *, 8) = fifo;
         OSRestoreInterrupts(level);
     }
     M2C_FIELD(gx, u8 *, 0x5F8) = 0;
     if (empty == 0) {
-        return fn_803120F0(lbl_804E6AA8);
+        return fn_803120F0(save->fifo);
     }
     return 0;
 }
@@ -2959,12 +2973,13 @@ void fn_80317130(void) {
     extern const f32 lbl_8057549C;
     extern const f32 lbl_805754A0;
     void *gx = __GXData;
-    f32 hh, sx, sy, sz, ox, oy, oz, zmin, zmax;
+    f32 oz, sz, ox, oy, hh, left, sy, sx, zmin, zmax;
 
     sx = M2C_FIELD(gx, f32 *, 0x54C) * lbl_8057549C;
-    sy = -M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
+    left = M2C_FIELD(gx, f32 *, 0x544);
     hh = M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
-    ox = lbl_805754A0 + (M2C_FIELD(gx, f32 *, 0x544) + sx);
+    sy = -M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
+    ox = lbl_805754A0 + (left + sx);
     oy = lbl_805754A0 + (M2C_FIELD(gx, f32 *, 0x548) + hh);
     zmin = M2C_FIELD(gx, f32 *, 0x554) * M2C_FIELD(gx, f32 *, 0x560);
     zmax = M2C_FIELD(gx, f32 *, 0x558) * M2C_FIELD(gx, f32 *, 0x560);
@@ -3063,24 +3078,24 @@ void fn_803172C0(s32 arg0) {
 
 void fn_803172F0(s32 arg0) {
     extern void *__GXData;
+    volatile u32 *pipe = (volatile u32 *) 0xCC008000;
     void *gx;
 
+    gx = __GXData;
     if (arg0 < 5) {
-        *(volatile u8 *) 0xCC008000 = 8;
-        gx = __GXData;
-        *(volatile u8 *) 0xCC008000 = 0x30;
-        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x80);
-        *(volatile u8 *) 0xCC008000 = 0x10;
-        *(volatile u32 *) 0xCC008000 = 0x1018;
-        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x80);
+        *(volatile u8 *) pipe = 8;
+        *(volatile u8 *) pipe = 0x30;
+        *pipe = M2C_FIELD(gx, u32 *, 0x80);
+        *(volatile u8 *) pipe = 0x10;
+        *pipe = 0x1018;
+        *pipe = M2C_FIELD(gx, u32 *, 0x80);
     } else {
-        *(volatile u8 *) 0xCC008000 = 8;
-        gx = __GXData;
-        *(volatile u8 *) 0xCC008000 = 0x40;
-        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x84);
-        *(volatile u8 *) 0xCC008000 = 0x10;
-        *(volatile u32 *) 0xCC008000 = 0x1019;
-        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x84);
+        *(volatile u8 *) pipe = 8;
+        *(volatile u8 *) pipe = 0x40;
+        *pipe = M2C_FIELD(gx, u32 *, 0x84);
+        *(volatile u8 *) pipe = 0x10;
+        *pipe = 0x1019;
+        *pipe = M2C_FIELD(gx, u32 *, 0x84);
     }
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
