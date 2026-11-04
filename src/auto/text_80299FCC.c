@@ -216,6 +216,14 @@ void fn_8029AE70(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x35) = 0;
 }
 
+void fn_8029AEE0(void *arg0) {
+    void fn_8029AE70(void *);
+
+    if (M2C_FIELD(arg0, u8 *, 0x3A) == 0) {
+        fn_8029AE70(arg0);
+    }
+}
+
 void fn_8029B090(void *arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r5;
