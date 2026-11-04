@@ -1623,6 +1623,40 @@ s32 gdev_cc_close(void) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
+s32 gdev_cc_read(void *arg0, s32 arg1) {
+    s32 fn_80214964(void);
+    s32 fn_80214A08(void *, s32);
+    s32 fn_80224B54(void *);
+    void fn_80224B80(void *, void *, s32);
+    void fn_80224C88(void *, void *, s32);
+    extern s32 lbl_80570098;
+    extern u8 lbl_8044C530[];
+    u8 buf[0x500];
+    s32 size;
+    s32 result;
+
+    result = 0;
+    if (lbl_80570098 == 0) {
+        return -0x2711;
+    }
+    while ((u32) fn_80224B54(lbl_8044C530) < (u32) arg1) {
+        result = 0;
+        size = fn_80214964();
+        if (size != 0) {
+            result = fn_80214A08(buf, arg1);
+            if (result == 0) {
+                fn_80224B80(lbl_8044C530, buf, size);
+            }
+        }
+    }
+    if (result == 0) {
+        fn_80224C88(lbl_8044C530, arg0, arg1);
+    }
+    return result;
+}
+#pragma use_lmw_stmw reset
+
 s32 gdev_cc_write(u8 *data, s32 size) {
     s32 fn_80214A88(void *, s32);
     extern s32 lbl_80570098;
@@ -8668,6 +8702,30 @@ s32 fn_8027A650(void *arg0) {
     fn_80272DD0(lock);
     return result;
 }
+
+void *fn_8027A6F0(void *arg0) {
+    s32 lock[4];
+    s32 count;
+    s32 *entry;
+    s32 i;
+
+    fn_80272DCC(lock);
+    count = M2C_FIELD(arg0, s32 *, 0x27EC);
+    entry = (s32 *) ((u8 *) arg0 + 0x27F8);
+    for (i = 0; i < count; i++) {
+        if (entry[0] == 0 && entry[1] == 0) {
+            entry[0] = 1;
+            break;
+        }
+        entry += 0x44;
+    }
+    if (i == count) {
+        entry = NULL;
+    }
+    fn_80272DD0(lock);
+    return entry;
+}
+
 #pragma pop
 
 void fn_8027A780(s32 *arg0) {
@@ -11271,6 +11329,14 @@ s32 fn_8028ADD4(void *arg0, u32 arg1) {
         entry += 0x3C;
     }
     return 0;
+}
+
+M2C_UNK fn_8028AE48(s32 arg0) {
+    M2C_UNK fn_8028BA38(s32, M2C_UNK, M2C_UNK);
+    void fn_8028FE80(void);
+
+    fn_8028FE80();
+    fn_8028BA38(arg0, 0, 0);
 }
 
 #pragma dont_inline on
