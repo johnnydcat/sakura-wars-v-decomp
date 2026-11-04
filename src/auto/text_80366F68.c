@@ -4228,6 +4228,18 @@ void fn_8037C208(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
 }
 
+s32 fn_8037C320(s32 arg0) {
+    M2C_UNK fn_8037A844(void *);
+    void *var_r31;
+
+    var_r31 = M2C_FIELD(arg0, void **, 0x14);
+    while (var_r31 != NULL) {
+        fn_8037A844(var_r31);
+        var_r31 = M2C_FIELD(var_r31, void **, 0x18);
+    }
+    return 1;
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_8037C364(void *arg0) {
     Obj *p;
