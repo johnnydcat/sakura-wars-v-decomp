@@ -3119,6 +3119,7 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     extern void (*s_callback_805706B0)(s32);
     extern s32 s_stage_805706B4;
     va_list ap;
+    s32 result;
 
     if (reserveFileDescriptor() == 0) {
         return 0;
@@ -3127,10 +3128,13 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     vsnprintf(s_message_804EDC40, 0x100, fmt, ap);
     s_callback_805706B0 = callback;
     s_stage_805706B4 = 1;
-    if (ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0) != 0) {
-        return 0;
+    result = ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0);
+    if (result == 0) {
+        result = 1;
+    } else {
+        result = 0;
     }
-    return 1;
+    return result;
 }
 
 void __OSGetIOSRev(void *arg0)
@@ -4661,17 +4665,16 @@ M2C_UNK OSSleepThread(void *queue) {
 
 M2C_UNK fn_803545C0(M2C_UNK *queue) {
     extern volatile s32 RunQueueHint_8057077C;
-    extern volatile s32 RunQueueBits_tmp;
-#define RunQueueBits_80570780 RunQueueBits_tmp
+    extern volatile s32 RunQueueBits_80570780;
     extern u8 lbl_804EE670[256];
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void *SelectThread(s32);
-    M2C_UNK enabled;
-    u8 *thread;
-    u8 *next;
-    u8 *prev;
     u8 *runq;
+    u8 *prev;
+    u8 *thread;
+    M2C_UNK enabled;
+    u8 *next;
 
     enabled = OSDisableInterrupts();
     while ((thread = *(u8 **)queue) != NULL) {
