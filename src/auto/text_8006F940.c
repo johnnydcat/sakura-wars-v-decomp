@@ -36,6 +36,29 @@ typedef struct VObject {
 } VObject;
 
 #pragma dont_inline on
+void *fn_8006F940(void *arg0, void *arg1, s32 arg2) {
+    void fn_80093C3C(void *, void *, s32);
+    void fn_8009518C(void *, void *);
+    M2C_UNK fn_8006FA7C(void *);
+    void *fn_8000D7B8(s32);
+    void fn_8006FB40(s32, void *);
+    extern M2C_UNK lbl_803E7E70[40];
+    extern M2C_UNK lbl_803E7C98[54];
+    s32 i;
+
+    fn_80093C3C(arg0, arg1, 0x109);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803E7E70;
+    M2C_FIELD(arg0, s32 *, 0) = 0x5243464D;
+    fn_8009518C(arg0, lbl_803E7C98);
+    fn_8006FA7C(arg0);
+    M2C_FIELD(arg0, s32 *, 0x98) = arg2;
+    M2C_FIELD(arg0, void **, 0x94) = fn_8000D7B8(arg2 * 0x14);
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x98); i++) {
+        fn_8006FB40((s32) arg0, M2C_FIELD(arg0, char **, 0x94) + i * 0x14);
+    }
+    return arg0;
+}
+
 void *fn_8006F9F8(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D82C(s32);
     void fn_8006FA9C(void *);
