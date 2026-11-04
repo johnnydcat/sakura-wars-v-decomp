@@ -5849,25 +5849,16 @@ void fn_800222A0(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_800222C8(void *arg0, s32 arg1) {
-    M2C_UNK fn_80362C34(void *);
-    M2C_UNK fn_80369E98(s32, s32);
-    M2C_UNK fn_80369EA0(s32, s32, s32);
     extern s32 lbl_805709A0;
-    void *obj;
-    s32 val;
 
     if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
         if (arg1 < 0) {
-        } else if (arg1 < 8) {
-            obj = (void *) lbl_805709A0;
-            val = M2C_FIELD(arg0, s32 **, 0xC)[arg1 + 1];
-            fn_80362C34(obj);
-            fn_80369EA0(M2C_FIELD(obj, s32 *, 0x180), arg1, val);
+            return;
+        }
+        if (arg1 < 8) {
+            SetSlot_800222C8((void *) lbl_805709A0, arg1, M2C_FIELD(arg0, s32 **, 0xC)[arg1 + 1]);
         } else {
-            obj = (void *) lbl_805709A0;
-            val = *M2C_FIELD(arg0, s32 **, 0xC);
-            fn_80362C34(obj);
-            fn_80369E98(M2C_FIELD(obj, s32 *, 0x180), val);
+            SetAll_800222C8((void *) lbl_805709A0, *M2C_FIELD(arg0, s32 **, 0xC));
         }
     }
 }
@@ -13330,8 +13321,8 @@ void fn_8004EA90(void *arg0) {
 void fn_8004EB18(void *arg0, f32 farg0) {
     M2C_UNK fn_8004ECC4();
     extern const f32 lbl_80571498;
-    s32 flags;
     u32 raw;
+    s32 flags;
 
     flags = M2C_FIELD(arg0, s32 *, 0);
     if (!(flags & 0x40000000)) {
@@ -14638,6 +14629,7 @@ void fn_800580C4(void *arg0) {
 M2C_UNK fn_80058134(void *arg0) {
     M2C_UNK fn_8036AF20(s32, s32);
     M2C_UNK fn_8036B8D0(s32, s32);
+    s32 h;
     void *v;
 
     M2C_FIELD(arg0, f32 *, 0x44) = SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C));
@@ -14645,8 +14637,8 @@ M2C_UNK fn_80058134(void *arg0) {
     if (M2C_FIELD(v, s32 *, 0x2C) == 8) {
         M2C_FIELD(v, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x40);
-    } else if (M2C_FIELD(v, s32 *, 0x20) != 0) {
-        fn_8036AF20(M2C_FIELD(v, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x34));
+    } else if ((h = M2C_FIELD(v, s32 *, 0x20)) != 0) {
+        fn_8036AF20(h, M2C_FIELD(arg0, s32 *, 0x34));
         fn_8036B8D0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x40));
     }
 }
