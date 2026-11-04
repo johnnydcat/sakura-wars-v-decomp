@@ -981,8 +981,8 @@ void fn_8029C780(GroupList *arg0) {
 
     if (arg0->handle != 0) {
         if (arg0->count != 0) {
-            link = &arg0->head;
             while (arg0->count != 0) {
+                link = &arg0->head;
                 group = link->next;
                 if (group != NULL) {
                     node = &group->head;
@@ -1612,6 +1612,7 @@ void fn_8029F090(u8 *arg0) {
     }
 }
 
+#pragma dont_inline off
 void fn_8029F130(void) {
     void fn_8029E920(AlarmOwner *, void *);
     s32 fn_8035C620(void);
