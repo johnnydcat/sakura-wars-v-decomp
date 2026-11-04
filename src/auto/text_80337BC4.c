@@ -578,6 +578,21 @@ M2C_UNK fn_80339540(void *arg0) {
     OSRestoreInterrupts(level);
 }
 
+void fn_803395D0(void) {
+    s32 fn_8035A570(void);
+    extern void *lbl_804E7AE8[];
+    s32 i;
+
+    if (fn_8035A570() != 0 && (s32) lbl_804E7AE8[306] == 0) {
+        lbl_804E7AE8[1] = &lbl_804E7AE8[2];
+        for (i = 0; i < 16; i++) {
+            ((AlarmEntry *) lbl_804E7AE8[1])[i].unk8 = 0;
+        }
+        lbl_804E7AE8[0] = NULL;
+        lbl_804E7AE8[306] = (void *) 1;
+    }
+}
+
 #pragma pop
 
 void fn_803396B0(void) {
@@ -1453,6 +1468,45 @@ void fn_803421E0(void *arg0, void *arg1) {
     }
 }
 
+u32 fn_803422B0(void *arg0, s32 arg1) {
+    M2C_UNK fn_803519D0(void *);
+    M2C_UNK fn_80351AB0(void *);
+    u32 align;
+    u32 maxSize;
+    u32 minOffset;
+    void *block;
+    u32 start;
+    u32 end;
+    u32 base;
+    u32 size;
+    u32 offset;
+
+    align = (arg1 >> 31 ^ arg1) - (arg1 >> 31);
+    if (*(u32 *)((u8 *)arg0 + 0x38) & 4) {
+        fn_803519D0((u8 *)arg0 + 0x20);
+    }
+    block = *(void **)((u8 *)arg0 + 0x3C);
+    maxSize = 0;
+    minOffset = 0xFFFFFFFF;
+    for (; block != NULL; block = *(void **)((u8 *)block + 0xC)) {
+        start = (u32)block + 0x10;
+        end = *(u32 *)((u8 *)block + 4) + start;
+        base = (start + align - 1) & ~(align - 1);
+        if (base < end) {
+            size = end - base;
+            offset = base - start;
+            if (maxSize < size || (maxSize == size && minOffset > offset)) {
+                maxSize = size;
+                minOffset = offset;
+            }
+        }
+    }
+    if (*(u32 *)((u8 *)arg0 + 0x38) & 4) {
+        fn_80351AB0((u8 *)arg0 + 0x20);
+    }
+    return maxSize;
+}
+
 #pragma pop
 
 u32 fn_80342390(s32 arg0, s32 arg1, s32 arg2) {
@@ -2297,11 +2351,10 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
     u32 i;
     const char *q;
 
-    p = path;
-    for (i = 0; i <= strlen(path); i++, p++) {
+    for (i = 0, p = path; i <= strlen(path); i++, p++) {
         if (*p == '/') {
             fn_8021C474(dir, path, i);
-            q = i + path;
+            q = &path[i];
             dir[i] = 0;
             if (q[1] == 0) {
                 *rest = 0;
@@ -7725,6 +7778,8 @@ s32 *fn_803631E4(IdTable_803631E4 *table, u32 id) {
 }
 
 #pragma pop
+#pragma push
+#pragma auto_inline off
 void *fn_803632B4(Obj80362 *arg0) {
     s32 i;
 
@@ -7735,6 +7790,7 @@ void *fn_803632B4(Obj80362 *arg0) {
     }
     return NULL;
 }
+#pragma pop
 
 s32 fn_803634A0(void) {
     s32 *fn_803631E4();
