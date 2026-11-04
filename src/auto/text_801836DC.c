@@ -5086,8 +5086,8 @@ extern "C" M2C_UNK fn_801A0730(s32 arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x11C) = -1;
     memset((u8 *) arg0 + 0x114, 0, 8);
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
     ((FlagObj *) arg0)->flag31 = 0;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
     ((FlagObj *) arg0)->flag29 = 0;
 }
 #pragma cplusplus reset
@@ -8544,6 +8544,40 @@ void fn_801B6ADC(void *arg0, s32 arg1, f32 farg0) {
         if (zero == M2C_FIELD(p, f32 *, 0x5C)) {
             M2C_FIELD(p, f32 *, 0x5C) = lbl_805736E4;
         }
+    }
+}
+
+void fn_801B6CA4(void *arg0, s32 arg1, s32 arg2) {
+    extern f32 lbl_805736C0;
+    extern f32 lbl_805736F8;
+    extern f32 lbl_805736FC;
+    f32 fn_80381560(s32);
+    f32 divisor;
+    f32 ratio;
+
+    if (arg2 != 0) {
+        M2C_FIELD(arg0, s16 *, 0x78) = arg2;
+        if (arg2 > 0x63) {
+            M2C_FIELD(arg0, s32 *, 0xA8) = 8;
+        } else if (arg2 > 9) {
+            M2C_FIELD(arg0, s32 *, 0xA8) = 7;
+        } else {
+            M2C_FIELD(arg0, s32 *, 0xA8) = 6;
+        }
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s16 *, 0x72) <= 0) {
+            ratio = lbl_805736C0;
+        } else {
+            divisor = fn_80381560(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s16 *, 0x72));
+            ratio = fn_80381560(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s16 *, 0x74)) / divisor;
+        }
+        if (M2C_FIELD(arg0, s16 *, 0x60) == 0) {
+            if (arg2 > 0) {
+                M2C_FIELD(arg0, f32 *, 0x94) = lbl_805736F8;
+            } else {
+                M2C_FIELD(arg0, f32 *, 0x94) = lbl_805736FC;
+            }
+        }
+        fn_801B6ADC(arg0, 1, ratio);
     }
 }
 
