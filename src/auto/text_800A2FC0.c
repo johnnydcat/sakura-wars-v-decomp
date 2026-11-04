@@ -1070,6 +1070,36 @@ s32 fn_800A89D4(void *arg0, u32 arg1) {
     return 0;
 }
 
+void *fn_800A8D38(u32 *arg0, u32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    extern char lbl_803B8E88[];
+    u32 raw;
+    u32 size;
+    u32 tag;
+
+    if (arg0 == NULL) {
+        return NULL;
+    }
+    do {
+        raw = arg0[2];
+        size = ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24));
+        if (size < 0x10) {
+            fn_8000ED4C(lbl_803B8E88);
+            break;
+        }
+        tag = arg0[0];
+        if (tag == arg1) {
+            if (arg2 == 0) {
+                return arg0;
+            }
+            arg2--;
+        }
+        raw = arg0[1];
+        arg0 = (u32 *) ((((raw >> 8) & 0xFF00) | (raw >> 24)) + (((raw << 8) & 0xFF0000) | (raw << 24)) + ((u8 *) arg0 + size));
+    } while (tag != 0x454F4643);
+    return NULL;
+}
+
 s32 fn_800A8DE0(s32 arg0) {
     extern s32 lbl_8056FE48;
     s32 temp_r3;
@@ -2049,6 +2079,23 @@ s32 fn_800B4718(s32 arg0) {
         return fn_8021E40C(M2C_FIELD(arg0, s32 *, 0));
     default:
         return 0;
+    }
+}
+
+f32 fn_800B4758(s32 arg0) {
+    f64 fn_8021DA4C(s32);
+    f32 fn_80381560(s32);
+    extern const f32 lbl_80571DC8;
+
+    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    case 1:
+        return fn_80381560(M2C_FIELD(arg0, s32 *, 0));
+    case 2:
+        return M2C_FIELD(arg0, f32 *, 0);
+    case 3:
+        return fn_8021DA4C(M2C_FIELD(arg0, s32 *, 0));
+    default:
+        return lbl_80571DC8;
     }
 }
 
@@ -4457,11 +4504,14 @@ M2C_UNK fn_800CE95C(void *arg0) {
     extern const f32 lbl_80572024;
     void *temp;
 
-    if (fn_8000F1B8() != 0 && M2C_FIELD(arg0, s32 *, 0x70) != 0) {
-        temp = M2C_FIELD(arg0, void **, 0x5C);
-        if (temp != NULL) {
-            fn_800ADB50(temp, 0x46, lbl_8057201C, lbl_80572020, lbl_80572024);
-        }
+    if (fn_8000F1B8() == 0) {
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x70) == 0) {
+        return;
+    }
+    if ((temp = M2C_FIELD(arg0, void **, 0x5C)) != NULL) {
+        fn_800ADB50(temp, 0x46, lbl_8057201C, lbl_80572020, lbl_80572024);
     }
 }
 
