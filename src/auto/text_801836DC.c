@@ -3789,6 +3789,21 @@ void fn_801A57C0(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_801A67E0(void *arg0) {
+    ActorVt *obj;
+
+    if (M2C_FIELD(arg0, s32 *, 0xB4) & 8) {
+        obj = M2C_FIELD(arg0, ActorVt **, 0x4BC);
+        if (obj != NULL) {
+            obj->v11();
+            M2C_FIELD(arg0, void **, 0x4BC) = NULL;
+        }
+        M2C_FIELD(arg0, s32 *, 0xB4) &= ~8;
+    }
+}
+#pragma cplusplus reset
+
 s32 fn_801A6844(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xB4) & 8;
 }
