@@ -1780,6 +1780,22 @@ void fn_800F3C08(s32 arg0) {
     fn_800F35AC(arg0, 1);
 }
 
+void fn_800F3C10(void *arg0) {
+    extern s32 lbl_8056FFBC;
+    M2C_UNK fn_800F3858(void *, s32, s32);
+    u32 fn_801B2D10(void *, s32);
+    s32 temp_r0;
+    s32 temp_r3;
+
+    temp_r0 = M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x68), s32 *, 0x94);
+    if (temp_r0 == 0x138C || temp_r0 == 0x138D) {
+        temp_r3 = fn_801B2D10(arg0, 2);
+        if (temp_r3 != 2) {
+            fn_800F3858(arg0, temp_r3 - 0x47, 0);
+        }
+    }
+}
+
 #pragma cplusplus on
 extern "C" void *fn_801913E0(void *);
 extern "C" M2C_UNK fn_801B1148(s32, s32, s32, s32);
@@ -3508,6 +3524,21 @@ void fn_800FAEE8(s32 arg0) {
 void fn_800FAEF0(s32 arg0) {
     M2C_UNK fn_800FAE70();
     fn_800FAE70(arg0 - 0x34);
+}
+
+void fn_800FB234(s32 arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_801A0DC8(s32, s32);
+    M2C_UNK fn_801A47CC(s32);
+    extern M2C_UNK lbl_8056FF88;
+    s32 temp_r3;
+
+    fn_801B3A84(arg0, 0);
+    temp_r3 = M2C_FIELD((void *) lbl_8056FF88, s32 *, 0x9C);
+    if (temp_r3 != 0) {
+        fn_801A0DC8(M2C_FIELD(temp_r3, s32 *, 0x48), 0x3C);
+    }
+    fn_801A47CC(arg0);
 }
 
 #pragma push
@@ -8545,6 +8576,23 @@ void *fn_801156CC(void *arg0) {
     return arg0;
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_801157AC(void *arg0, s32 arg1) {
+    M2C_UNK fn_801BC2B8();
+    void *temp_r3;
+
+    fn_801BC2B8();
+    if (arg1 == 9) {
+        temp_r3 = M2C_FIELD(arg0, void **, 0x4CC);
+        if (temp_r3 != NULL) {
+            M2C_FIELD(temp_r3, s16 *, 0x84) = 0x32;
+            M2C_FIELD(arg0, void **, 0x4CC) = NULL;
+        }
+    }
+}
+#pragma pop
+
 void *fn_80115808(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     extern u8 lbl_803FC858[84];
@@ -9693,28 +9741,30 @@ void fn_8011A4CC(s32 arg0, s32 arg1) {
     fn_8011A454((void *)(arg0 - 0x34), arg1);
 }
 
-M2C_UNK fn_8011A698(void *arg0) {
-    M2C_UNK fn_801B3A84(s32, s32);
-    M2C_UNK fn_8000D810(void *);
-    void *obj;
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8011A698(void *arg0) {
+    void *p;
+    ActorVt *obj;
 
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0xF0));
-    if (M2C_FIELD(arg0, void **, 0x10C) != NULL) {
-        fn_8000D810(M2C_FIELD(arg0, void **, 0x10C));
+    p = M2C_FIELD(arg0, void **, 0x10C);
+    if (p != NULL) {
+        fn_8000D810(p);
         M2C_FIELD(arg0, void **, 0x10C) = NULL;
     }
-    obj = M2C_FIELD(arg0, void **, 0x110);
+    obj = M2C_FIELD(arg0, ActorVt **, 0x110);
     if (obj != NULL) {
-        ((void (*)(void *)) M2C_FIELD(M2C_FIELD(obj, void **, 0x10), void **, 0x14))(obj);
+        obj->v03();
         M2C_FIELD(arg0, void **, 0x110) = NULL;
     }
-    if (M2C_FIELD(arg0, void **, 0x120) != NULL) {
-        fn_8000D810(M2C_FIELD(arg0, void **, 0x120));
+    p = M2C_FIELD(arg0, void **, 0x120);
+    if (p != NULL) {
+        fn_8000D810(p);
         M2C_FIELD(arg0, void **, 0x120) = NULL;
     }
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
-
+#pragma cplusplus reset
 void fn_8011AB38(void *arg0) {
     M2C_UNK fn_80362950(s32);
     M2C_UNK fn_80362968(s32);
