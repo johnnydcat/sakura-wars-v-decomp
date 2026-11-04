@@ -2038,6 +2038,13 @@ void fn_800173B4(void) {
 
 }
 
+void fn_800173B8(void) {
+    lbl_8056FD40 = 0;
+    lbl_8056EC78 = 1;
+    lbl_8056FD44 = 0;
+    lbl_8056FD48 = 0;
+}
+
 void fn_800173D4(void) {
     extern s32 lbl_8056FD40;
     extern s32 lbl_8056FD44;
