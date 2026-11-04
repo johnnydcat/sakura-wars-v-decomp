@@ -743,7 +743,7 @@ s32 fn_8036D154(void *arg0, s32 arg1) {
     return 1;
 }
 
-void fn_8036D1E4(u32 *arg0, const u32 *arg1) {
+void fn_8036D1E4(u32 *arg0, u32 *arg1) {
     u32 a;
     u32 b;
     u32 c;
@@ -1332,6 +1332,18 @@ void fn_803705B4(void) {
         fn_80370814(var_r31);
         var_r31 = M2C_FIELD(var_r31, void **, 0x18);
     }
+}
+
+s32 fn_80370ED0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8036A57C(s32, s32);
+    s32 fn_80374E1C(s32, s32);
+    s32 handle = M2C_FIELD(arg0, s32 *, 0x3C);
+
+    if (handle == 0) {
+        fn_8036A57C(3, 0x31);
+        return 0;
+    }
+    return fn_80374E1C(handle, arg1);
 }
 
 void fn_80370F10(void) {
