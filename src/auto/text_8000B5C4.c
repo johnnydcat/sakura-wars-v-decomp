@@ -13426,7 +13426,7 @@ void fn_8005AA10(void *arg0) {
 
 M2C_UNK fn_8005AC64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
-    void fn_8005B1CC(void *, s32, f32);
+    void fn_8005B1CC(void *, f32);
     extern u8 lbl_803E6CF8[];
     u32 raw;
 
@@ -13445,7 +13445,7 @@ M2C_UNK fn_8005AC64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_FIELD(arg0, f32 *, 0x70) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    fn_8005B1CC(arg0, 0, 0.0f);
+    fn_8005B1CC(arg0, 0.0f);
     return (M2C_UNK) arg0;
 }
 
