@@ -37,32 +37,41 @@ extern "C" M2C_UNK fn_803519D0(s32);
 extern "C" M2C_UNK fn_80351AB0(s32);
 extern "C" s32 fn_80299C00(void *);
 extern "C" M2C_UNK fn_802A8F50(void *, s32, s32, s32, s32);
+extern "C" s32 fn_802A7B20();
+extern "C" M2C_UNK fn_8029CD70(void *, void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 fn_802A7E90(void *arg0) {
+    struct Self {
+        u8 pad0[0x320];
+        u8 queue[0x4C];
+        u8 unk36C[0x1C];
+        VNode *head;
+    };
+    Self *self = (Self *) arg0;
     u32 sp8;
     VNode *temp_r3;
-    VNode *var_r31;
     VNode *end;
+    VNode *var_r31;
 
-    fn_80294060(fn_802939F0(), (u8 *) arg0 + 0x36C, fn_802A7D80);
+    fn_80294060(fn_802939F0(), self->unk36C, fn_802A7D80);
     for (;;) {
-        fn_80351040((u8 *) arg0 + 0x320, &sp8, 1);
+        fn_80351040(self->queue, &sp8, 1);
         if (sp8 == 1) {
-            fn_802A8020(arg0);
+            fn_802A8020(self);
         } else if (sp8 == 2) {
             break;
         }
     }
-    var_r31 = *(VNode **) ((u8 *) arg0 + 0x388);
-    end = (VNode *) ((u8 *) arg0 + 0x388);
+    var_r31 = self->head;
+    end = (VNode *) &self->head;
     while (var_r31 != end) {
         temp_r3 = var_r31;
         var_r31 = *(VNode **) var_r31;
         temp_r3->destroy();
     }
-    fn_802940D0(fn_802939F0(), (u8 *) arg0 + 0x36C);
+    fn_802940D0(fn_802939F0(), self->unk36C);
     return 0;
 }
 #pragma cplusplus reset
