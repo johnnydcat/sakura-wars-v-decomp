@@ -3133,8 +3133,8 @@ s32 fn_8019F184(void) {
 }
 
 s32 fn_8019F1A4(void *arg0, u32 arg1) {
-    u32 i;
     void *elem;
+    u32 i;
 
     if ((u8 *) arg0 + 0x1C4 == NULL) {
         return 0;
