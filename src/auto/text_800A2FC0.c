@@ -51,7 +51,7 @@ void fn_800A34C0(u8 *arg0, const u8 *arg1) {
     void fn_8009C378(void *, const void *);
     u32 temp = M2C_FIELD(arg1, u32 *, 8);
 
-    fn_8009C378(arg0 + 0x34, arg1 + (((temp >> 8) & 0xFF00) | (temp >> 24) | (((temp << 8) & 0xFF0000) | (temp << 24))));
+    fn_8009C378(arg0 + 0x34, arg1 + (((temp >> 24) | ((temp >> 8) & 0xFF00)) | (((temp << 24)) | ((temp << 8) & 0xFF0000))));
 }
 
 s32 fn_800A34E4(u8 *arg0, const s32 *arg1) {
