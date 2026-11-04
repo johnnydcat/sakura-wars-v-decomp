@@ -9730,6 +9730,10 @@ void fn_80063C2C(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0xC0) = (s32) M2C_FIELD(arg1, s32 *, 4);
 }
 
+u64 fn_80063C40(void *arg0) {
+    return M2C_FIELD(arg0, u64 *, 0xBC);
+}
+
 void *fn_80063C50(void *arg0, s32 arg1) {
     M2C_UNK fn_80063E80(void *, s32);
     M2C_UNK fn_80017884(void *);
