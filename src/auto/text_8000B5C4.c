@@ -3766,15 +3766,19 @@ void fn_80033C74(void *arg0) {
     M2C_UNK fn_8036B3BC(s32);
     extern const f32 lbl_80571168;
     u32 raw;
+    u32 swapped;
 
     if (M2C_FIELD(arg0, u32 *, 0) & 2) {
         fn_8036B3BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20));
         M2C_FIELD(arg0, u32 *, 0) &= ~2;
     }
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
-    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0 && (M2C_FIELD(arg0, u32 *, 0) & 1)) {
-        M2C_FIELD(arg0, f32 *, 0x54) = lbl_80571168;
-        M2C_FIELD(arg0, u32 *, 0) |= 2;
+    swapped = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+    if (swapped != 0) {
+        if (M2C_FIELD(arg0, u8 *, 3) & 1) {
+            M2C_FIELD(arg0, f32 *, 0x54) = lbl_80571168;
+            M2C_FIELD(arg0, u32 *, 0) |= 2;
+        }
     }
 }
 
@@ -9700,6 +9704,13 @@ s32 fn_80062D14(void) {
 s32 fn_80062D1C(void) {
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80063A78(VTask *arg0) {
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), VTask **, 8) = arg0;
+    arg0->v16();
+}
+#pragma cplusplus reset
 
 void fn_80063A90(void) {
 
