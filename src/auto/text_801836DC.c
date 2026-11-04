@@ -52,6 +52,10 @@ static inline s32 Unk0Ready(void) {
     return var_r3;
 }
 
+static inline f32 Lerp(f32 from, f32 to, f32 t) {
+    return t * (to - from) + from;
+}
+
 extern "C" s32 fn_80381544(f32);
 extern "C" M2C_UNK fn_801C19FC(s32);
 
@@ -1155,6 +1159,16 @@ void fn_801937C8(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x70) = M2C_FIELD(arg0, f32 *, 0x70) + v;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80193AB0(void *arg0) {
+    M2C_FIELD(arg0, u32 *, 0xA4) &= 0xFEFFFFFF;
+    M2C_FIELD(arg0, u32 *, 0xAC) |= 1;
+    if ((M2C_FIELD(arg0, u32 *, 0x54) & 0x1000) == 0) {
+        ((ActorVt *) arg0)->v51();
+    }
+}
+#pragma cplusplus reset
 
 void fn_80193AE8(s32 arg0) {
     M2C_UNK fn_800F0030(s32);
