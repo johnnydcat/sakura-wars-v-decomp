@@ -1797,7 +1797,7 @@ u16 OSSetFontEncode(u16 encode) {
     old = fn_8034F730();
     if (encode <= 5) {
         lbl_8056F948 = encode;
-        if (encode >= 3 && encode <= 5) {
+        if (3 <= encode && encode <= 5) {
             lbl_80570730 = fn_8034FD30;
         }
     }
@@ -4360,6 +4360,39 @@ s32 fn_8035F4A8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x20) = temp_r3;
     return temp_r3 != 0;
 }
+
+#pragma push
+#pragma auto_inline off
+void *fn_8035F5C0(void *arg0, s32 arg1) {
+    extern u8 lbl_80438A20[32];
+    M2C_UNK fn_8038DA60(void *);
+    M2C_UNK fn_803884F4(void *);
+    M2C_UNK fn_8035F3D4(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_80438A20;
+        if (M2C_FIELD(arg0, s32 *, 0x70) != 0) {
+            fn_8038DA60((u8 *) arg0 + 0x40);
+            M2C_FIELD(arg0, s32 *, 0x70) = 0;
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x74) != 0) {
+            fn_803884F4((u8 *) arg0 + 0x3C);
+            M2C_FIELD(arg0, s32 *, 0x74) = 0;
+        }
+        M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+        M2C_FIELD(arg0, f32 *, 0x88) = 1.0f;
+        M2C_FIELD(arg0, f32 *, 0x80) = 1.0f;
+        M2C_FIELD(arg0, f32 *, 0x8C) = 1.0f;
+        M2C_FIELD(arg0, f32 *, 0x84) = 1.0f;
+        fn_8035F3D4(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma pop
 
 void fn_8035F67C(void) {
 
