@@ -112,6 +112,17 @@ void fn_8007FCE8(s32 arg0) {
     fn_80092E80(arg0 + 0x9C);
 }
 
+void fn_8007FCF0(void *arg0) {
+    M2C_UNK fn_80079B64(void *);
+    void *fn_8007F9D4(void *, s32);
+    void *fn_8007FA0C(void *, void *, s32);
+    void *node;
+
+    for (node = fn_8007F9D4(arg0, -1); node != NULL; node = fn_8007FA0C(arg0, node, -1)) {
+        fn_80079B64(node);
+    }
+}
+
 #pragma dont_inline on
 void *fn_8007F9D4(void *arg0, s32 arg1) {
     void *node;
