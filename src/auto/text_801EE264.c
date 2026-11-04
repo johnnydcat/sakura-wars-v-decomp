@@ -83,13 +83,9 @@ void *fn_801EE264(void *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_801EE31C(void *arg0, s32 arg1) {
-    M2C_UNK fn_8001169C(s32);
-    M2C_UNK fn_80010E90(s32, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    extern s32 lbl_80408A00[14];
-    void *obj;
+#pragma cplusplus on
+extern "C" void *fn_801EE31C(void *arg0, s32 arg1) {
+    VChild *child;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 **, 0x10) = lbl_80408A00;
@@ -97,9 +93,9 @@ void *fn_801EE31C(void *arg0, s32 arg1) {
             fn_8001169C(M2C_FIELD(arg0, s32 *, 0x64));
             M2C_FIELD(arg0, s32 *, 0x64) = 0;
         }
-        obj = M2C_FIELD(arg0, void **, 0x38);
-        if (obj != NULL) {
-            M2C_FIELD(obj, void (***)(void *), 0x10)[13](obj);
+        child = M2C_FIELD(arg0, VChild **, 0x38);
+        if (child != NULL) {
+            child->destroy();
             M2C_FIELD(arg0, void **, 0x38) = NULL;
         }
         if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
@@ -117,7 +113,7 @@ void *fn_801EE31C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma cplusplus off
 u32 fn_801EEAF0(void *arg0, void **arg1) {
     typedef union {
         u64 v;
@@ -419,6 +415,41 @@ void *fn_801F0194(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
     return arg0;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void *fn_801F0210(void *arg0, s32 arg1) {
+    VChild *obj;
+    s32 i;
+
+    if (arg0 != NULL) {
+        obj = M2C_FIELD(arg0, VChild **, 0x38);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80408AB8;
+        if (obj != NULL) {
+            obj->destroy();
+            M2C_FIELD(arg0, void **, 0x38) = NULL;
+        }
+        obj = M2C_FIELD(arg0, VChild **, 0x3C);
+        if (obj != NULL) {
+            obj->destroy();
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        }
+        for (i = 0; i < 3; i++) {
+            obj = ((VChild **) ((u8 *) arg0 + 0x40))[i];
+            if (obj != NULL) {
+                obj->destroy();
+                ((VChild **) ((u8 *) arg0 + 0x40))[i] = 0;
+            }
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus off
 
 s32 fn_801F0300(void *arg0) {
     void *temp_r3;
