@@ -1933,6 +1933,14 @@ void fn_8039FE68(void) {
 void fn_8039FE80(void) {
 
 }
+
+void fn_8039FE84(s32 arg0) {
+    void fn_8039EBFC();
+    extern u8 lbl_8056EA30[48];
+
+    fn_8039EBFC(lbl_8056EA30, arg0, 0x30);
+}
+
 #pragma dont_inline off
 
 #pragma dont_inline on
