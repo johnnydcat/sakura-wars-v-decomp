@@ -737,6 +737,31 @@ void fn_802C1490(s32 arg0, s32 arg1) {
     fn_8034C680(arg0, arg1, 0, 0, fn_802C0AB0, lbl_804A6CE0 + 0x1000);
 }
 
+void fn_802C1990(void) {
+    void OSRegisterShutdownFunction(void *);
+    M2C_UNK fn_802C1730(M2C_UNK, M2C_UNK);
+    s32 fn_802CFC80();
+    extern M2C_UNK lbl_80417548[4];
+    extern s32 lbl_8056F644;
+    extern u8 lbl_80570330;
+    extern s32 lbl_80570340;
+    extern s32 lbl_80570344;
+    extern s32 lbl_8057036C;
+    s32 one = 1;
+
+    lbl_80570340 = one;
+    if (lbl_80570330 == 0) {
+        OSRegisterShutdownFunction(lbl_80417548);
+        lbl_80570330 = one;
+    }
+    if (fn_802CFC80() != 0) {
+        lbl_8057036C = 0;
+        lbl_8056F644 = -1;
+        lbl_80570344 = 0x32;
+        fn_802C1730(-1, 0);
+    }
+}
+
 void fn_802C1A00(void) {
     M2C_UNK fn_802D02D0();
     fn_802D02D0();
@@ -765,6 +790,19 @@ void fn_802C1A40(void) {
 void fn_802C1A50(void) {
     M2C_UNK fn_802D0020();
     fn_802D0020();
+}
+
+u8 fn_802C1A60(s32 chan) {
+    M2C_UNK OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts();
+    extern void *lbl_804A6CD0[];
+    void *p = lbl_804A6CD0[chan];
+    u8 temp_r31;
+
+    OSDisableInterrupts();
+    temp_r31 = M2C_FIELD(p, u8 *, 0x983);
+    OSRestoreInterrupts();
+    return temp_r31;
 }
 
 u8 fn_802C1AB0(void) {
@@ -2342,11 +2380,11 @@ void fn_80309730(u32 arg0) {
     extern void (*lbl_80570540[2])(s32, s32);
     extern u8 lbl_804E5EE0[];
     void (*cb)(s32, s32);
-    NandWork *work = (NandWork *) lbl_804E5EE0;
+    NandState *work = (NandState *) lbl_804E5EE0;
 
     if (arg0 == 0x80) {
-        M2C_FIELD(work->buf1, u32 *, 0x18) = (M2C_FIELD(work->buf1, u32 *, 0x18) + 1) % 7;
-        if (fn_80347320(work->file, work->buf1, 0x80, fn_803095D0, work->block) != 0) {
+        work->bufs[1].index = (work->bufs[1].index + 1) % 7;
+        if (fn_80347320(&work->file[0], &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
@@ -2367,14 +2405,12 @@ void fn_803098E0(s32 arg0) {
     extern u8 lbl_804E5EE0[];
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
-    NandWork *work = (NandWork *) lbl_804E5EE0;
-    u8 *buf;
+    NandState *work = (NandState *) lbl_804E5EE0;
 
     if (arg0 == 0) {
         lbl_8057053C = 0;
-        buf = work->buf0;
-        M2C_FIELD(buf, s32 *, 0x18) = 1;
-        if (fn_80347320(work->file, work->buf1, 0x80, fn_803095D0, work->block) != 0) {
+        work->bufs[0].index = 1;
+        if (fn_80347320(&work->file[0], &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
