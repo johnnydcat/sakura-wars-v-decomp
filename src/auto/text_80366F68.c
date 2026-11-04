@@ -205,18 +205,17 @@ void fn_803698A0(void *arg0, u8 *arg1) {
     void fn_80369B04(s32, s32);
     void fn_80369B1C(s32, s32);
     M2C_UNK fn_80369C7C(void *, f32, f32);
-    extern const u8 lbl_803D8D38[48];
+    extern const struct { f32 a[4]; f32 b[4]; f32 c[4]; } lbl_803D8D38;
     extern const f32 lbl_805756DC;
     extern const f32 lbl_805756E0;
-    const u8 *colors = lbl_803D8D38;
 
     M2C_FIELD(arg0, s32 *, 0) = 0x54494C48;
     M2C_FIELD(arg0, u32 *, 4) &= ~0x20000000;
     fn_80387F80((u8 *) arg0 + 0x3C);
     fn_80369D3C(arg0, 2);
-    fn_80369BD8(arg0, colors);
-    fn_80369B04((s32) arg0, (s32) (colors + 0x10));
-    fn_80369B1C((s32) arg0, (s32) (colors + 0x20));
+    fn_80369BD8(arg0, lbl_803D8D38.a);
+    fn_80369B04((s32) arg0, (s32) lbl_803D8D38.b);
+    fn_80369B1C((s32) arg0, (s32) lbl_803D8D38.c);
     fn_80369C7C(arg0, lbl_805756DC, lbl_805756E0);
 }
 
@@ -3031,6 +3030,12 @@ void fn_80381ED4(void *arg0) {
     M2C_UNK (**vp)(void *) = M2C_FIELD(arg0, M2C_UNK (***)(void *), 0x2C);
     vp[4]((s8 *) arg0 + 0x1C);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80381EE8(void *arg0, s32 arg1) {
+    ((Stream *) ((u8 *) arg0 + 0x1C))->open(arg1);
+}
+#pragma cplusplus reset
 
 s32 fn_803820EC(void) {
     return 0;
