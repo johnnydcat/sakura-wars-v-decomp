@@ -4813,6 +4813,22 @@ s32 fn_800D98EC(void) {
     return fn_80213DF0() != 0;
 }
 
+void *fn_800D992C(void *arg0, s32 arg1, s32 arg2) {
+    typedef struct {
+        s32 a, b, c;
+    } Vec12;
+    extern Vec12 lbl_803ED518;
+    extern u8 lbl_803ED528[];
+
+    fn_800D7FE8(arg0, arg1);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ED528;
+    M2C_FIELD(arg0, s32 *, 0x70) = arg2;
+    M2C_FIELD(arg0, Vec12 *, 0x34) = lbl_803ED518;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    return arg0;
+}
+
 void *fn_800D9AD0(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
