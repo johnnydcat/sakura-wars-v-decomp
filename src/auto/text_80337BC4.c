@@ -587,14 +587,16 @@ void fn_8033AB50(void *arg0) {
 #pragma auto_inline off
 void fn_8033B040(ModNode *node, ModHeader *hdr) {
     void fn_8033AF20(ModNode *, u8 *, u32);
+    u8 *base;
+    u8 *end;
     u8 *data;
     u32 type;
 
-    data = (u8 *) hdr + 0xE;
+    base = hdr->data;
     type = hdr->unk8;
-    data = hdr->unk4 + data;
+    end = hdr->unk4 + base;
     node->unk8 = hdr->unkA;
-    data = data - 6;
+    data = end - 6;
     node->unkA = hdr->unkC;
     switch (type) {
     case 0:
@@ -1797,6 +1799,25 @@ void fn_80351990(OSMutex *mutex) {
     OSInitThreadQueue(mutex);
     mutex->thread = NULL;
     mutex->count = 0;
+}
+
+void fn_80351B80(OSMutexThread *thread) {
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    OSMutex *mutex;
+    OSMutex *next;
+
+    while ((mutex = thread->mutexHead) != NULL) {
+        next = mutex->next;
+        if (next == NULL) {
+            thread->mutexTail = NULL;
+        } else {
+            next->prev = NULL;
+        }
+        thread->mutexHead = next;
+        mutex->count = 0;
+        mutex->thread = NULL;
+        fn_803545C0((M2C_UNK *) mutex);
+    }
 }
 
 void fn_80351D20(s32 *arg0, s32 *arg1) {
@@ -3781,22 +3802,31 @@ s32 fn_8035EB68(void *arg0, void *arg1) {
     M2C_UNK fn_803A15E0(void *, void *);
     M2C_UNK fn_803A15EC(void *, void *);
     M2C_UNK fn_803A1744(void *, void *);
+    struct Cam {
+        u8 pad0[4];
+        u32 flags;
+        u8 pad8[0x34];
+        f32 mtx[0x21];
+        f32 unkC0[4];
+        f32 unkD0[4];
+        f32 unkE0[4];
+        s32 unkF0;
+        s32 unkF4;
+    } *a = arg0, *b = arg1;
     f32 sp8[4];
-    s32 ret;
 
-    ret = 0;
-    if ((M2C_FIELD(arg0, s32 *, 4) & 0x20000000) && (M2C_FIELD(arg1, s32 *, 4) & 0x20000000)) {
-        fn_8035F118(arg1);
-        fn_803A1744((u8 *) arg0 + 0x3C, (u8 *) arg1 + 0x3C);
-        fn_803A15CC((u8 *) arg0 + 0xC0, (u8 *) arg0 + 0x3C);
-        fn_803A15D4((u8 *) arg0 + 0xD0, (u8 *) arg0 + 0x3C);
-        fn_803A15E0((u8 *) arg0 + 0xE0, (u8 *) arg0 + 0x3C);
-        fn_803A15EC(sp8, (u8 *) arg0 + 0x3C);
-        ret = 1;
-        M2C_FIELD(arg0, s32 *, 0xF4) = 1;
-        M2C_FIELD(arg0, s32 *, 0xF0) = lbl_80575600 * -sp8[2];
+    if ((a->flags & 0x20000000) && (b->flags & 0x20000000)) {
+        fn_8035F118(b);
+        fn_803A1744(a->mtx, b->mtx);
+        fn_803A15CC(a->unkC0, a->mtx);
+        fn_803A15D4(a->unkD0, a->mtx);
+        fn_803A15E0(a->unkE0, a->mtx);
+        fn_803A15EC(sp8, a->mtx);
+        a->unkF4 = 1;
+        a->unkF0 = lbl_80575600 * -sp8[2];
+        return 1;
     }
-    return ret;
+    return 0;
 }
 #pragma pop
 
