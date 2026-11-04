@@ -741,6 +741,11 @@ s8 fn_80358D10(void) {
     return sp8 & ~1;
 }
 
+void fn_80358D90(M2C_UNK arg0) {
+    M2C_UNK fn_803581E0(M2C_UNK, M2C_UNK, M2C_UNK);
+    fn_803581E0(arg0, 2, 9);
+}
+
 u8 SCGetLanguage(void) {
     s32 fn_803583F0(u8 *, M2C_UNK);
     s8 fn_80359270();
