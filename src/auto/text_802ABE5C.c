@@ -761,6 +761,29 @@ void fn_802ADD10(void *arg0, s32 arg1) {
     }
 }
 
+#pragma dont_inline on
+void fn_802ADF80(void *arg0) {
+    typedef struct {
+        u8 pad0[0xC];
+        s32 unkC[8][4];
+        s32 unk8C;
+        s32 unk90;
+    } Self;
+    M2C_UNK fn_80295460(s32);
+    Self *self = arg0;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < self->unk90; i++) {
+        for (j = 0; j < self->unk8C; j++) {
+            if (self->unkC[j][i] != 0) {
+                fn_80295460(self->unkC[j][i]);
+            }
+        }
+    }
+}
+#pragma dont_inline reset
+
 void fn_802AEFF0(void) {
 
 }
