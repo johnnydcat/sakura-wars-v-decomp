@@ -48,8 +48,9 @@ static inline s32 Unk0Ready(void) {
     return var_r3;
 }
 
+extern "C" s32 fn_80381544(f32);
+
 static inline s32 ScaleToInt(f32 value) {
-    s32 fn_80381544(f32);
     extern const f32 lbl_80573924;
 
     return fn_80381544(lbl_80573924 * value);
