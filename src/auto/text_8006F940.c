@@ -96,30 +96,6 @@ void fn_8006FB64(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-static inline void initString(s32 *arg0, u8 *s) {
-    s32 fn_803ACD98(s32 *, u8 *, s32, M2C_UNK);
-    s32 strlen(u8 *);
-    u32 flag;
-    s32 len;
-    s32 ret;
-
-    flag = s != NULL;
-    if (flag != 0) {
-        flag = *(s8 *)s != 0;
-    }
-    if (flag != 0) {
-        len = strlen(s);
-        if (s == NULL || len <= 0) {
-            ret = 0;
-        } else {
-            ret = fn_803ACD98(arg0, s, len, 0);
-        }
-    } else {
-        ret = 0;
-    }
-    *arg0 = ret;
-}
-
 void fn_8006FDD8(s32 *arg0) {
     s32 fn_803ACD98(s32 *, u8 *, s32, M2C_UNK);
     s32 strlen(u8 *);
