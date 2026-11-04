@@ -52,6 +52,17 @@ struct VChild {
     virtual void v0A();
     virtual void v0B();
 };
+typedef struct TaskFlags {
+    u32 b0 : 1;
+    u32 b1 : 1;
+    u32 b2 : 1;
+    u32 b3 : 1;
+    u32 b4 : 1;
+    u32 pad : 24;
+    u32 b29 : 1;
+    u32 b30 : 1;
+    u32 b31 : 1;
+} TaskFlags;
 struct DelObjC {
     u8 pad[0xC];
     virtual ~DelObjC();
@@ -7776,7 +7787,7 @@ void fn_800ED184(u8 *arg0, s32 arg1, s32 arg2, u8 arg3) {
 }
 
 s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
-    s32 fn_800ED0C0(s32);
+    s32 fn_800ED0C0();
     u32 pos;
     u32 value;
     u32 width;
@@ -7802,7 +7813,7 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     }
     width = arg2[2];
     shift = arg2[1] + 0x18 - (width - 1);
-    return (value >> shift) & fn_800ED0C0(width);
+    return fn_800ED0C0(width) & (value >> shift);
 }
 
 s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
