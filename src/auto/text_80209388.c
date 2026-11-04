@@ -1111,13 +1111,13 @@ extern "C" M2C_UNK fn_80215728(void *, void *, s32, s32);
 extern "C" void *fn_80211738(void *arg0, s32 arg1) {
     void *obj;
     s32 count;
-    void *temp;
+    Inner_80178FB4 *temp;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0) = lbl_8040AF4C;
-        ((VInit *) arg0)->init();
+        ((VInit *) arg0)->uninit();
         if (arg0 != NULL) {
-            if (&M2C_FIELD(arg0, void **, 0x2B0) != NULL) {
+            if (&((Obj_80178FB4 *) arg0)->field2B0 != NULL) {
                 obj = M2C_FIELD(arg0, void **, 0x2B0);
                 if (obj != NULL) {
                     count = M2C_FIELD(obj, s32 *, 8) - 1;
@@ -1127,9 +1127,9 @@ extern "C" void *fn_80211738(void *arg0, s32 arg1) {
                     }
                 }
             }
-            temp = (char *) arg0 + 0x29C;
-            if (temp != NULL && &M2C_FIELD(temp, void **, 4) != NULL) {
-                obj = M2C_FIELD(temp, void **, 4);
+            temp = (Inner_80178FB4 *) ((char *) arg0 + 0x29C);
+            if ((temp != NULL) && (&temp->field)) {
+                obj = temp->field;
                 if (obj != NULL) {
                     count = M2C_FIELD(obj, s32 *, 8) - 1;
                     M2C_FIELD(obj, s32 *, 8) = count;
