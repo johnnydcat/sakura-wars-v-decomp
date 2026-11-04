@@ -4702,6 +4702,14 @@ s32 fn_803AB474(void *arg0) {
     }
     return 0;
 }
+
+s32 fn_803AB48C(s32 arg0, s32 arg1) {
+    if ((arg0 == 0) || ((u32) arg1 > M2C_FIELD(arg0, u32 *, 0))) {
+        return 0;
+    }
+    return (s32) ((u8 *) arg0 + (arg1 * 0x10) + 0x10);
+}
+
 #pragma dont_inline off
 
 void fn_803AB4B8(void *arg0, s32 arg1) {
