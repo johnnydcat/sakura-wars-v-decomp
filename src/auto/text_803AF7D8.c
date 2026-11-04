@@ -66,6 +66,19 @@ void fn_803B00DC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
 
+s32 fn_803B028C(s32 *arg0) {
+    s32 fn_803B27B0(s32);
+    return M2C_FIELD(fn_803B27B0(*arg0), s32 *, 8);
+}
+
+s32 fn_803B02B4(s32 *arg0) {
+    s32 fn_803B27B0(s32);
+    if (M2C_FIELD(fn_803B27B0(*arg0), s32 *, 0x20) == 0x21) {
+        return M2C_FIELD(fn_803B27B0(*arg0), s32 *, 0xC) / 2;
+    }
+    return M2C_FIELD(fn_803B27B0(*arg0), s32 *, 0xC);
+}
+
 void fn_803B0318(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x10) = farg0;
 }
