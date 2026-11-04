@@ -11,3 +11,22 @@ typedef struct PartialArray {
 } PartialArray;
 
 void fn_8000D810(void *);
+
+PartialArray *dtor_80215574(PartialArray *this, s32 arg1) {
+    u8 *p;
+
+    if (this != NULL) {
+        if (this->done < this->count && this->dtor != NULL) {
+            p = this->base + this->size * this->done;
+            while (this->done != 0) {
+                p -= this->size;
+                this->dtor(p, -1);
+                this->done--;
+            }
+        }
+        if (arg1 > 0) {
+            fn_8000D810(this);
+        }
+    }
+    return this;
+}
