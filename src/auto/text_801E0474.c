@@ -96,6 +96,23 @@ void fn_801E1318(void *arg0, s32 arg1) {
     fn_801E1018(arg0);
 }
 
+#pragma dont_inline on
+void fn_801E1348(void *arg0) {
+    M2C_UNK fn_801E1F7C(void *, s32, s32, s32);
+
+    if (fn_801E0EAC(arg0) != 0) {
+        if (M2C_FIELD(arg0, s32 *, 0xB8) == 6) {
+            M2C_FIELD(arg0, s32 *, 0xBC) = 0;
+        } else if (M2C_FIELD(arg0, s32 *, 0xBC) != 0) {
+            fn_801E1F7C(arg0, 5, 0xC, 1);
+            M2C_FIELD(arg0, s32 *, 0xBC) = 6;
+            M2C_FIELD(arg0, f32 *, 0xF0) = 0.0f;
+            M2C_FIELD(arg0, s32 *, 0xCC) = 0;
+        }
+    }
+}
+#pragma dont_inline reset
+
 void fn_801E1488(void *arg0, s32 arg1) {
     if (arg1 != 0) {
         M2C_FIELD(arg0, s32 *, 0xE8) = (s32) (M2C_FIELD(arg0, s32 *, 0xE8) | 2);
@@ -593,13 +610,16 @@ s32 fn_801E79CC(void *arg0) {
 }
 
 s32 fn_801E79E0(void *arg0) {
-    s32 temp_r0;
-
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x500);
-    if (temp_r0 < 0x17 || temp_r0 > 0x1B) {
+    switch (M2C_FIELD(arg0, s32 *, 0x500)) {
+    case 0x17:
+    case 0x18:
+    case 0x19:
+    case 0x1A:
+    case 0x1B:
+        return 1;
+    default:
         return 0;
     }
-    return 1;
 }
 
 #pragma dont_inline on
