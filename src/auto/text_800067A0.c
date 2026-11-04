@@ -279,6 +279,7 @@ s32 fn_80009168(const IdPair *arg0, s32 arg1) {
     return arg0[0].unk0;
 }
 
+#pragma dont_inline on
 void fn_80009360(s32 arg0) {
     M2C_UNK fn_800A6BDC(s32, s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -303,7 +304,7 @@ void fn_80009360(s32 arg0) {
     }
     fn_800091A8();
 }
-
+#pragma dont_inline reset
 s32 fn_800093DC(void) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -340,6 +341,18 @@ void fn_80009B38(void) {
 
     fn_80009C68();
     fn_80009CB8();
+}
+
+M2C_UNK fn_80009C68(s32 arg0) {
+    extern const struct { s32 a; s32 b; s32 c; } lbl_803B32F8[];
+    s32 i;
+
+    for (i = 0; i < 9; i++) {
+        if (arg0 == lbl_803B32F8[i].a) {
+            return lbl_803B32F8[i].b;
+        }
+    }
+    return fn_80009C68(0);
 }
 
 void fn_80009CB4(void) {
