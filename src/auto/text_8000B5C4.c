@@ -4101,6 +4101,16 @@ s32 fn_8001F8E8(void *arg0, u32 arg1, u32 arg2) {
     return 0;
 }
 
+void *fn_8001FE80(void *arg0, s32 arg1) {
+    if (arg1 == 0xFFFFFFFF) {
+        return NULL;
+    }
+    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
+        return NULL;
+    }
+    return M2C_FIELD(arg0, void ***, 0x1C)[arg1];
+}
+
 void fn_8001FEB8(void *arg0) {
     M2C_UNK fn_8001E134(s32);
     fn_8001E134(M2C_FIELD(arg0, s32 *, 8));
