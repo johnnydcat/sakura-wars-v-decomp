@@ -46,6 +46,10 @@ typedef struct StrIter {
     u8 pad[0xC];
 } StrIter;
 
+typedef struct StrHandle {
+    s32 rep;
+} StrHandle;
+
 static inline void Str_Copy(s32 *out, s32 *src) {
     s32 rep = *src;
     if (rep != 0) {
