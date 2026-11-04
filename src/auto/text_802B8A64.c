@@ -1225,6 +1225,16 @@ void fn_80309030(void) {
     lbl_805704E8 = 1;
 }
 
+s32 fn_80309180(void *arg0) {
+    s32 fn_8030C9F0(void);
+    extern u8 lbl_804E5E20[];
+
+    if (arg0 == lbl_804E5E20) {
+        return 1;
+    }
+    return fn_8030C9F0();
+}
+
 s32 fn_803091A0(void) {
     return 1;
 }
@@ -1699,6 +1709,32 @@ void fn_803140C0(u32 arg0) {
     reg = __rlwimi(reg, arg0, 0, 31, 31);
     reg = __rlwimi(reg, arg0, 0, 30, 30);
     M2C_FIELD(gx, u32 *, 0x24C) = reg;
+}
+
+void fn_803141C0(u8 *arg0, u32 arg1) {
+    extern void *__GXData;
+    u32 reg0;
+    u32 reg1;
+    u32 reg2;
+
+    reg0 = 0;
+    reg0 = __rlwimi(reg0, arg0[0], 0, 24, 31);
+    reg0 = __rlwimi(reg0, arg0[3], 8, 16, 23);
+    reg0 = __rlwimi(reg0, 0x4F, 24, 0, 7);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg0;
+    reg1 = 0;
+    reg1 = __rlwimi(reg1, arg0[2], 0, 24, 31);
+    reg1 = __rlwimi(reg1, arg0[1], 8, 16, 23);
+    reg1 = __rlwimi(reg1, 0x50, 24, 0, 7);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg1;
+    reg2 = 0;
+    reg2 = __rlwimi(reg2, arg1, 0, 8, 31);
+    reg2 = __rlwimi(reg2, 0x51, 24, 0, 7);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg2;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 void fn_80314430(s32 arg0) {
