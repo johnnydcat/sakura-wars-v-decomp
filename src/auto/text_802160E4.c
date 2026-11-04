@@ -9437,30 +9437,33 @@ void fn_80257C70(void) {
 
 }
 
-void fn_80257DA4(void *arg0, s32 arg1) {
+void fn_80257DA4(s32 arg0, s32 arg1) {
     M2C_UNK fn_80257BE8();
     s32 fn_8025A390();
     s32 fn_80259608(s32);
     s32 fn_80259860(s32, s32, s32);
-    s32 code;
     s32 status;
+    s32 code;
 
     if (fn_8025A390() != 0) {
         fn_80257BE8(0, 0xFF03020A);
-    } else {
-        code = 0xFF030305;
-        do {
-            status = fn_80259608(arg1);
-            if (status == 0) {
-                break;
-            }
-            if (status & 0xCC) {
-                code = 0;
-                break;
-            }
-        } while (fn_80259860(arg1, 1, 4) == 4);
-        fn_80257BE8(arg0, code);
+        return;
     }
+    code = 0xFF030305;
+    while (1) {
+        status = fn_80259608(arg1);
+        if (status == 0) {
+            break;
+        }
+        if ((status & 0xCC) != 0) {
+            code = 0;
+            break;
+        }
+        if (fn_80259860(arg1, 1, 4) != 4) {
+            break;
+        }
+    }
+    fn_80257BE8(arg0, code);
 }
 
 #pragma push
@@ -9937,6 +9940,23 @@ void fn_8026D804(void) {
 void fn_8026D808(void) {
 
 }
+
+#pragma push
+#pragma dont_inline on
+s32 fn_8026D80C(void *arg0, void *arg1) {
+    typedef struct Info {
+        u32 words[4];
+    } Info;
+    s32 fn_8026DDDC(void *);
+    s32 fn_8026DCA4(void *, s32);
+
+    if (fn_8026DDDC(arg0) != 0) {
+        return fn_8026DCA4(NULL, 0xFF020201);
+    }
+    *(Info *) arg1 = *(Info *) ((u8 *) arg0 + 0x18);
+    return 0;
+}
+#pragma pop
 
 s32 fn_8026D930(void *arg0, void *arg1) {
     typedef struct Info {
