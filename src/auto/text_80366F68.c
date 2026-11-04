@@ -1298,6 +1298,13 @@ f32 fn_80372FDC(void) {
     return M2C_FIELD(lbl_8050D8F8, f32 *, 0xC);
 }
 
+f32 fn_80372FEC(void) {
+    extern u8 lbl_8050D8F8[720];
+    u8 *p = lbl_8050D8F8;
+
+    return M2C_FIELD(p, f32 *, 0x10);
+}
+
 s32 fn_80372FFC(void) {
     extern u8 lbl_8050D8F8[720];
     return M2C_FIELD(lbl_8050D8F8, s32 *, 0x1C);
@@ -2135,21 +2142,25 @@ void fn_8037E42C(void *arg0) {
 }
 
 void fn_8037E91C(void *arg0, void *arg1, void *arg2) {
-    f32 temp_f3;
+    f32 dx, scale;
 
-    temp_f3 = lbl_805757D0 - M2C_FIELD(arg1, f32 *, 0x44);
-    M2C_FIELD(arg1, f32 *, 0x28) = (M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8)) * temp_f3;
-    M2C_FIELD(arg1, f32 *, 0x2C) = (M2C_FIELD(arg2, f32 *, 0xC) - M2C_FIELD(arg1, f32 *, 0xC)) * temp_f3;
-    M2C_FIELD(arg1, f32 *, 0x30) = (M2C_FIELD(arg2, f32 *, 0x10) - M2C_FIELD(arg1, f32 *, 0x10)) * temp_f3;
+    dx = M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
+    scale = lbl_805757D0 - M2C_FIELD(arg1, f32 *, 0x44);
+    M2C_FIELD(arg1, f32 *, 0x28) = dx * scale;
+    M2C_FIELD(arg1, f32 *, 0x2C) = (M2C_FIELD(arg2, f32 *, 0xC) - M2C_FIELD(arg1, f32 *, 0xC)) * scale;
+    M2C_FIELD(arg1, f32 *, 0x30) = (M2C_FIELD(arg2, f32 *, 0x10) - M2C_FIELD(arg1, f32 *, 0x10)) * scale;
 }
 
 void fn_8037E968(void *arg0, void *arg1, void *arg2) {
-    f32 temp_f3;
+    f32 dx, dy, dz, scale;
 
-    temp_f3 = lbl_805757D0 - M2C_FIELD(arg2, f32 *, 0x44);
-    M2C_FIELD(arg2, f32 *, 0x18) = (M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8)) * temp_f3;
-    M2C_FIELD(arg2, f32 *, 0x1C) = (M2C_FIELD(arg2, f32 *, 0xC) - M2C_FIELD(arg1, f32 *, 0xC)) * temp_f3;
-    M2C_FIELD(arg2, f32 *, 0x20) = (M2C_FIELD(arg2, f32 *, 0x10) - M2C_FIELD(arg1, f32 *, 0x10)) * temp_f3;
+    dx = M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
+    scale = lbl_805757D0 - M2C_FIELD(arg2, f32 *, 0x44);
+    M2C_FIELD(arg2, f32 *, 0x18) = dx * scale;
+    dy = M2C_FIELD(arg2, f32 *, 0xC) - M2C_FIELD(arg1, f32 *, 0xC);
+    M2C_FIELD(arg2, f32 *, 0x1C) = dy * scale;
+    dz = M2C_FIELD(arg2, f32 *, 0x10) - M2C_FIELD(arg1, f32 *, 0x10);
+    M2C_FIELD(arg2, f32 *, 0x20) = dz * scale;
 }
 
 extern f32 lbl_805757E8;
