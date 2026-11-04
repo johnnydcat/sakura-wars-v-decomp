@@ -5835,6 +5835,16 @@ void fn_802544A4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x80) = arg1;
 }
 
+void fn_80254510(void *arg0, s32 arg1) {
+    void *temp_r3;
+
+    temp_r3 = fn_802519D4();
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, s32 *, 0x78) = arg1;
+    }
+    M2C_FIELD(temp_r3, s32 *, 0x24) = arg1;
+}
+
 s32 fn_8025493C(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x28)), s32 *, 0x5FC);
 }
