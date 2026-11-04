@@ -1202,6 +1202,42 @@ void fn_803030B0(s32 arg0, ...) {
 
 }
 
+void fn_80303870(void *arg0) {
+    extern void *lbl_8057046C;
+    extern void *lbl_80570470;
+    extern void *lbl_80570474;
+    void *var_r5 = lbl_80570470;
+
+    if (var_r5 == NULL) {
+        lbl_80570474 = arg0;
+        lbl_8057046C = arg0;
+        lbl_80570470 = arg0;
+        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        M2C_FIELD(arg0, void **, 0x38) = NULL;
+        return;
+    }
+    while (var_r5 != NULL) {
+        if (M2C_FIELD(arg0, u32 *, 4) < M2C_FIELD(var_r5, u32 *, 4)) {
+            M2C_FIELD(arg0, void **, 0x3C) = M2C_FIELD(var_r5, void **, 0x3C);
+            M2C_FIELD(var_r5, void **, 0x3C) = arg0;
+            M2C_FIELD(arg0, void **, 0x38) = var_r5;
+            if (M2C_FIELD(arg0, void **, 0x3C) == NULL) {
+                lbl_80570470 = arg0;
+            } else {
+                M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x38) = arg0;
+            }
+            break;
+        }
+        var_r5 = M2C_FIELD(var_r5, void **, 0x38);
+    }
+    if (var_r5 == NULL) {
+        M2C_FIELD(lbl_8057046C, void **, 0x38) = arg0;
+        M2C_FIELD(arg0, void **, 0x38) = NULL;
+        M2C_FIELD(arg0, void **, 0x3C) = lbl_8057046C;
+        lbl_8057046C = arg0;
+    }
+}
+
 void fn_80303910(void *arg0) {
     extern void *lbl_8057046C;
     extern void *lbl_80570470;
@@ -3267,16 +3303,16 @@ void fn_80317280(s32 arg0, s32 arg1) {
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
-void fn_803172C0(s32 arg0) {
+void fn_803172C0(u32 arg0) {
     extern void *__GXData;
     void *gx;
-    u32 reg;
+    u32 val;
 
     *(volatile u8 *) 0xCC008000 = 0x10;
-    reg = 0x1005;
     gx = __GXData;
-    *(volatile u32 *) 0xCC008000 = reg;
-    *(volatile u32 *) 0xCC008000 = arg0;
+    val = arg0;
+    *(volatile u32 *) 0xCC008000 = 0x1005;
+    *(volatile u32 *) 0xCC008000 = val;
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 
@@ -3624,13 +3660,19 @@ void fn_803198B0(void) {
 }
 
 void *fn_80319920(void *arg0, s32 arg1, s32 arg2) {
-    extern const f32 lbl_803D8060;
+    extern const f32 lbl_803D8060[];
     extern u8 lbl_804E71B0[];
     M2C_UNK OSCreateAlarm(void *);
+    struct AlarmTable {
+        u8 a[8];
+        u8 b[4][0x30];
+        u8 c[4][0x30];
+        void *d[4];
+    };
 
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, u8 *, 0x1C) = 0;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_803D8060;
+    M2C_FIELD(arg0, f32 *, 4) = lbl_803D8060[0];
     M2C_FIELD(arg0, s32 *, 0x20) = arg2;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
@@ -3638,10 +3680,10 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 *, 0x41) = 0;
     M2C_FIELD(arg0, u8 *, 0x44) = 1;
     if (arg1 < 4) {
-        lbl_804E71B0[arg1] = 0;
-        OSCreateAlarm(lbl_804E71B0 + 8 + arg1 * 0x30);
-        OSCreateAlarm(lbl_804E71B0 + 0xC8 + arg1 * 0x30);
-        ((void **)(lbl_804E71B0 + 0x188))[arg1] = arg0;
+        ((struct AlarmTable *)lbl_804E71B0)->a[arg1] = 0;
+        OSCreateAlarm(((struct AlarmTable *)lbl_804E71B0)->b[arg1]);
+        OSCreateAlarm(((struct AlarmTable *)lbl_804E71B0)->c[arg1]);
+        ((struct AlarmTable *)lbl_804E71B0)->d[arg1] = arg0;
     }
     return arg0;
 }
