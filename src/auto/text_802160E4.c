@@ -49,6 +49,16 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
     return 1;
 }
 
+void fn_802188BC(void *dst, const void *src, u32 n) {
+}
+
+void __stdio_atexit(void) {
+    void __close_all(void);
+    extern void (*__stdio_exit)(void);
+
+    __stdio_exit = __close_all;
+}
+
 s32 fn_80218968(f64 x) {
     return *(s32 *) &x & 0x80000000;
 }
@@ -995,6 +1005,12 @@ void fn_802339F0(void *arg0) {
 
 void fn_802339FC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+}
+
+void fn_80233AA4(s32 arg0) {
+    extern void (*lbl_80453A9C)(s32);
+
+    lbl_80453A9C(arg0);
 }
 
 s32 fn_80233D38(s32 arg0) {
