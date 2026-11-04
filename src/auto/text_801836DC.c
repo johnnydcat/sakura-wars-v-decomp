@@ -1698,6 +1698,23 @@ s32 fn_8019F648(void *arg0, u32 arg1) {
     return -1;
 }
 
+s32 fn_8019F8C0(void) {
+    extern const s32 lbl_803C2988[26][2];
+    extern s32 lbl_8056FF68;
+    s32 x;
+    s32 y;
+    s32 i;
+
+    x = M2C_FIELD(lbl_8056FF68, s32 *, 0);
+    y = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
+    for (i = 0; i < 26; i++) {
+        if (x == lbl_803C2988[i][0] && y == lbl_803C2988[i][1]) {
+            return i;
+        }
+    }
+    return 26;
+}
+
 void fn_8019F978(void *arg0) {
     extern s32 lbl_8056FFC0;
     lbl_8056FFC0 = 0;
@@ -1940,18 +1957,7 @@ s32 fn_801A11C0(s32 arg0, s32 arg1) {
     return temp_r3;
 }
 
-M2C_UNK fn_801A1230(s32 arg0, u32 arg1) {
-    extern const f32 lbl_80573548;
 
-    if (arg1 <= 7) {
-        arg0 += arg1 * 0x18;
-        M2C_FIELD(arg0, s32 *, 0x54) = 0;
-        M2C_FIELD(arg0, s32 *, 0x5C) = -1;
-        M2C_FIELD(arg0, f32 *, 0x60) = lbl_80573548;
-        M2C_FIELD(arg0, s32 *, 0x64) = 0;
-        M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    }
-}
 
 s32 fn_801A16F8(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_801A0B1C(s32, s32);
@@ -2916,16 +2922,20 @@ void fn_801BD908(void *arg0, s32 arg1) {
     struct V4 fn_803A11D0(const struct V4 *, s32);
     extern const struct V4 lbl_803C3628[][15];
     struct Owner *owner;
+    struct V4 *ent;
+    struct V4 ret;
     struct V4 t;
     s32 i;
 
     for (i = 0; i < 15; i++) {
         owner = M2C_FIELD(arg0, struct Owner **, 0x8C);
-        t = fn_803A11D0(&lbl_803C3628[owner->n - 1][i], arg1);
-        owner->arr[i].x = t.x;
-        owner->arr[i].y = t.y;
-        owner->arr[i].z = t.z;
-        owner->arr[i].w = t.w;
+        ent = &owner->arr[i];
+        ret = fn_803A11D0(&lbl_803C3628[owner->n - 1][i], arg1);
+        t = ret;
+        ent->x = t.x;
+        ent->y = t.y;
+        ent->z = t.z;
+        ent->w = t.w;
     }
 }
 
