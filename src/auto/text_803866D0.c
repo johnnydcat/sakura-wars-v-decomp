@@ -1298,6 +1298,13 @@ void fn_8039CD8C(s32 arg0) {
     M2C_FIELD(lbl_8056E020, s32 *, 0x98) = arg0;
 }
 
+void fn_8039CD9C(f32 farg0) {
+    extern s32 lbl_8056E020[];
+    s32 *p = lbl_8056E020;
+
+    M2C_FIELD(p, f32 *, 0xA0) = farg0;
+}
+
 void fn_8039CEBC(void) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     fn_8039B2D0(1);
