@@ -7282,6 +7282,28 @@ void fn_801BA644(void) {
 
 }
 
+s32 fn_801BA994(void *arg0, s32 arg1) {
+    s32 fn_80020690(s32, s32, s32);
+    s32 fn_800B065C(s32);
+    void *temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, void **, 0x48);
+    if (temp_r5 == NULL) {
+        return 1;
+    }
+    if (M2C_FIELD(temp_r5, s32 *, 0x234) != 0) {
+        if (fn_80020690(M2C_FIELD(temp_r5, s32 *, 0x234), arg1, 0) == 0) {
+            return 0;
+        }
+    }
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x228) != 0) {
+        if (fn_800B065C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x228)) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8001B480(void *, s32, s32, s32);
 extern "C" M2C_UNK fn_801BAA1C(void *);
