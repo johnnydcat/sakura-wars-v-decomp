@@ -2620,8 +2620,8 @@ void fn_8019B310(void) {
     extern s32 lbl_8056F518;
     extern s32 lbl_8056FF80;
     extern s32 lbl_805709A0;
-    struct Quat a;
     struct Quat b;
+    struct Quat a;
     s32 obj;
     s32 src;
 
