@@ -751,6 +751,13 @@ void *fn_8038EE04(const u8 *arg0, s32 arg1) {
     return var_r31;
 }
 
+s32 fn_8038F4D8(M2C_UNK arg0) {
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+
+    fn_8039EBF0(arg0, 0x110);
+    return 1;
+}
+
 f32 fn_8038F944(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 4);
 }
