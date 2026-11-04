@@ -1903,6 +1903,25 @@ void fn_80012F2C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
 }
 
+s32 fn_8001307C(void *arg0, u32 arg1) {
+    s32 fn_80013128(void *, u32 *, s32, s32, u32);
+    u32 fn_8037EF34(u32);
+    u8 *header;
+    u32 magic;
+    u32 raw;
+    u32 offset;
+
+    magic = *M2C_FIELD(arg0, u32 **, 0x4C);
+    if (magic != fn_8037EF34(0x414C5354)) {
+        return -1;
+    }
+    header = M2C_FIELD(arg0, u8 **, 0x4C);
+    raw = M2C_FIELD(header, u32 *, 8);
+    offset = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+    raw = *(u32 *) (header + offset);
+    return fn_80013128(arg0, (u32 *) (header + offset + 4), 0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)), arg1);
+}
+
 s32 fn_80013128(void *arg0, u32 *table, s32 base, s32 count, u32 key) {
     u32 raw;
     u32 value;
@@ -1951,7 +1970,6 @@ M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
 
 M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
     s32 fn_80230D1C(s32);
-    void *obj;
 
     if (arg1 < 0) {
         return;
@@ -1959,11 +1977,11 @@ M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
     if (arg1 >= 2) {
         return;
     }
-    obj = M2C_FIELD(arg0 + arg1 * 0x118, void **, 0x450);
-    if (obj == NULL) {
+    arg0 = M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x450);
+    if (arg0 == 0) {
         return;
     }
-    return fn_80230D1C((s32) obj) == 5;
+    return fn_80230D1C(arg0) == 5;
 }
 
 M2C_UNK fn_8001345C(s32 arg0, s32 arg1) {
