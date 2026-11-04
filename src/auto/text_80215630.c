@@ -33,6 +33,7 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma exceptions on
 extern "C" void fn_80215630(u8 *base, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
     PartialArray pa(base, size, count, dtor);
     u8 *p;
