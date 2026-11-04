@@ -27,6 +27,10 @@ static u8 lbl_8050D7E0[208];
 static u8 lbl_8050D530[0x2B0];
 static u8 lbl_8050D480[0xB0];
 
+typedef struct { u8 pad[0xC]; } TagSub;
+typedef struct { s32 f0; u32 key; u32 count; TagSub *subs; } TagItem;
+typedef struct { u32 count; TagItem *items; } TagTable;
+
 typedef struct ListObj {
     s32 unk0;
     s32 unk4;
@@ -2788,8 +2792,8 @@ s32 fn_8036E2B0(void) {
     extern s32 lbl_805709F8;
     extern s32 lbl_805709FC;
     extern s32 lbl_80570A00;
-    void *obj;
     s32 ctx;
+    void *obj;
     s32 mgr;
 
     mgr = lbl_805709A0;
