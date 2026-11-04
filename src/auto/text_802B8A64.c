@@ -1936,6 +1936,14 @@ void fn_803155E0(s32 arg0, s32 arg1) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+M2C_UNK fn_80315EB0(M2C_UNK arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, u32 *, 0x254) = (M2C_FIELD(gx, u32 *, 0x254) & ~0x70000) | ((arg0 << 16) & 0x70000);
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 6;
+}
+
 void fn_80315ED0(s32 arg0) {
     M2C_UNK fn_80315B30(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -1969,6 +1977,28 @@ void __GXFlushTextureState(void) {
 void fn_80316BA0(s8 *arg0){
  extern void *__GXData;
  *arg0=(M2C_FIELD(__GXData,u32 *,0x220)>>2)&1;
+}
+
+M2C_UNK fn_80316FA0(M2C_UNK *arg0, M2C_UNK arg1) {
+    __vec2x32float__ *src = (__vec2x32float__ *)arg0;
+    volatile __vec2x32float__ *wg;
+    __vec2x32float__ a, b, c, d, e, f;
+
+    *(volatile u8 *)0xCC008000 = 0x10;
+    *(volatile u32 *)0xCC008000 = (arg1 * 4) | 0xB0000;
+    wg = (volatile __vec2x32float__ *)0xCC008000;
+    a = src[0];
+    b = src[1];
+    c = src[2];
+    d = src[3];
+    e = src[4];
+    f = src[5];
+    *wg = a;
+    *wg = b;
+    *wg = c;
+    *wg = d;
+    *wg = e;
+    *wg = f;
 }
 
 M2C_UNK fn_80317050(M2C_UNK arg0) {
@@ -2366,6 +2396,17 @@ void fn_8031A0D0(void *arg0) {
 
 void fn_8031A0E0(void) {
 
+}
+
+u8 fn_8031A250(s32 *arg0) {
+    extern u8 lbl_804E71B0[];
+    s32 chan;
+
+    chan = *arg0;
+    if (chan >= 4) {
+        return 0;
+    }
+    return lbl_804E71B0[chan];
 }
 
 void fn_8031A280(s32 *arg0) {
