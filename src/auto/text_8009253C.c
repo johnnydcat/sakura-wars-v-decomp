@@ -372,6 +372,25 @@ s32 fn_800945D0(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, 
 }
 
 #pragma use_lmw_stmw on
+s32 fn_80094A88(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
+    M2C_UNK fn_80093A40(s32 *);
+    M2C_UNK fn_80093BC4(s32 *, s32);
+    s32 fn_80094888(s32, s32, s32 *);
+    s32 buf[0x12];
+    s32 result;
+
+    fn_80093A40(buf);
+    buf[0] = arg2;
+    buf[1] = 3;
+    buf[2] = *arg3;
+    buf[3] = *arg4;
+    buf[4] = *arg5;
+    result = fn_80094888(arg0, arg1, buf);
+    fn_80093BC4(buf, -1);
+    return result;
+}
+
+#pragma use_lmw_stmw on
 s32 fn_80094B14(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
     M2C_UNK fn_80093A40(s32 *);
     M2C_UNK fn_80093BC4(s32 *, s32);
@@ -441,9 +460,9 @@ s32 fn_80094D50(s32 arg0, s32 *arg1) {
     if (var_r3 == NULL) {
         return 0;
     }
-    M2C_FIELD(arg0, u8 *, 0x90) |= 0x40;
     end = M2C_FIELD(arg0, void **, 0x64);
     cur = M2C_FIELD(arg0, void **, 0x60);
+    M2C_FIELD(arg0, u8 *, 0x90) |= 0x40;
     if (cur == end) {
         M2C_FIELD(var_r3, void **, 0x3C) = cur;
         M2C_FIELD(arg0, void **, 0x60) = var_r3;
@@ -673,5 +692,51 @@ void fn_8009536C(void *arg0) {
         M2C_FIELD(p, u8 *, 0x40) &= 0x3F;
     }
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
+}
+
+void fn_80095428(void *arg0, void *arg1) {
+    void *node;
+    void *prev;
+
+    node = M2C_FIELD(arg0, void **, 0x68);
+    prev = NULL;
+    while (node != NULL) {
+        if (node == arg1) {
+            if (prev == NULL) {
+                M2C_FIELD(arg0, void **, 0x68) = M2C_FIELD(node, void **, 0x38);
+            } else {
+                M2C_FIELD(prev, void **, 0x38) = M2C_FIELD(node, void **, 0x38);
+            }
+            break;
+        }
+        prev = node;
+        node = M2C_FIELD(node, void **, 0x38);
+    }
+    if (node != NULL) {
+        M2C_FIELD(arg1, void **, 0x30) = NULL;
+        M2C_FIELD(arg1, void **, 0x38) = NULL;
+    }
+}
+
+void fn_80095484(u8 *arg0, u8 *arg1) {
+    u8 *cur = *(u8 **)(arg0 + 0x60);
+    u8 *prev = NULL;
+
+    while (cur != NULL) {
+        if (cur == arg1) {
+            if (prev == NULL) {
+                *(u8 **)(arg0 + 0x60) = *(u8 **)(cur + 0x3C);
+            } else {
+                *(u8 **)(prev + 0x3C) = *(u8 **)(cur + 0x3C);
+            }
+            break;
+        }
+        prev = cur;
+        cur = *(u8 **)(cur + 0x3C);
+    }
+    if (cur != NULL) {
+        *(u32 *)(arg1 + 0x34) = 0;
+        *(u32 *)(arg1 + 0x3C) = 0;
+    }
 }
 
