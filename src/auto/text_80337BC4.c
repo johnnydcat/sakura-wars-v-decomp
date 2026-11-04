@@ -130,6 +130,11 @@ void fn_8033D650(s8 arg0, s8 arg1) {
     lbl_8056F868 = (s32) arg1;
 }
 
+void fn_80340070(void *arg0, void *arg1, void *arg2) {
+    M2C_UNK fn_80340090(void *, void *, void *, void *, s32);
+    fn_80340090(arg0, arg1, arg2, NULL, 0);
+}
+
 void fn_80340080(void *arg0, void *arg1, void *arg2, void *arg3) {
     M2C_UNK fn_80340090(void *, void *, void *, void *, s32);
     fn_80340090(arg0, arg1, arg2, arg3, 1);
