@@ -1646,10 +1646,10 @@ void fn_8039CEDC(void) {
     fn_8039B2D0(1);
 }
 
-void fn_8039D024(f32 *arg0) {
+void fn_8039D024(const f32 *arg0) {
     M2C_UNK fn_802158B4();
     M2C_UNK fn_8039B2D0(M2C_UNK);
-    extern f32 lbl_80575AC0;
+    extern const f32 lbl_80575AC0;
     extern s32 lbl_8056E020[];
     s32 r;
     s32 g;
