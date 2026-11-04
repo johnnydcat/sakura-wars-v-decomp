@@ -264,6 +264,40 @@ s32 fn_801E4294(void *arg0) {
     return 0;
 }
 
+s32 fn_801E42BC(s32 *arg0, void *arg1) {
+    void *fn_8035F1AC(s32, s32, f32 *, s32 *);
+    extern const f32 lbl_805741DC;
+    extern const f32 lbl_805741E0;
+    s32 out[4];
+    f32 ray[8];
+    f32 x;
+    f32 y;
+    f32 z;
+    void *hit;
+
+    out[0] = 0;
+    out[1] = 0;
+    out[2] = 0;
+    out[3] = 0;
+    y = M2C_FIELD(arg1, f32 *, 4);
+    z = M2C_FIELD(arg1, f32 *, 8);
+    x = M2C_FIELD(arg1, f32 *, 0);
+    ray[0] = x;
+    ray[1] = y - lbl_805741E0;
+    ray[2] = z;
+    ray[3] = lbl_805741DC;
+    ray[4] = x;
+    ray[5] = lbl_805741E0 + y;
+    ray[6] = z;
+    ray[7] = lbl_805741DC;
+    hit = fn_8035F1AC(*arg0, 0, ray, out);
+    if (hit != NULL) {
+        M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(hit, f32 *, 4);
+        return M2C_FIELD(hit, s32 *, 0x28);
+    }
+    return -1;
+}
+
 void fn_801E4364(s32 *arg0, void *arg1) {
     M2C_UNK fn_8038DAB0(s32, void *, s32);
 
@@ -430,6 +464,23 @@ s32 fn_801E6954(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xA0);
 }
 
+s32 fn_801E6964(void *arg0, s32 arg1) {
+    s32 fn_801F50F0(void *);
+    typedef struct {
+        u8 pad[0xA0];
+        void *unkA0[3];
+    } Obj;
+    Obj *self = arg0;
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        if ((self->unkA0[i] != 0) && (arg1 == fn_801F50F0(self->unkA0[i]))) {
+            return (s32)self->unkA0[i];
+        }
+    }
+    return 0;
+}
+
 s32 fn_801E69EC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xAC);
 }
@@ -488,10 +539,10 @@ s32 fn_801E79E0(void *arg0) {
     s32 temp_r0;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x500);
-    if ((temp_r0 >= 0x17) && (temp_r0 <= 0x1B)) {
-        return 1;
+    if (temp_r0 < 0x17 || temp_r0 > 0x1B) {
+        return 0;
     }
-    return 0;
+    return 1;
 }
 
 s32 fn_801E7A04(void *arg0) {
@@ -503,7 +554,7 @@ s32 fn_801E7A04(void *arg0) {
     }
     return 0;
 }
-
+#pragma dont_inline off
 void fn_801E7A70(void *arg0) {
     M2C_UNK fn_801F077C(s32);
     fn_801F077C(M2C_FIELD(arg0, s32 *, 0xB4));
@@ -705,6 +756,18 @@ void fn_801ECF10(void *arg0, s32 arg1) {
 
 s32 fn_801ECF74(void *arg0, s32 arg1) {
     return (arg1 % 100) == 50;
+}
+
+M2C_UNK fn_801ECFA4(s32 arg0) {
+    M2C_UNK fn_801E8040(s32, s32, s32);
+
+    M2C_FIELD(arg0, s32 *, 0x53C) = 0xFFFFFF;
+    M2C_FIELD(arg0, s32 *, 0x540) = 0xFFFFFF;
+    M2C_FIELD(arg0, s32 *, 0x544) = 0xFFFFFF;
+    M2C_FIELD(arg0, s32 *, 0x548) = 0xFFFFFF;
+    M2C_FIELD(arg0, s32 *, 0x54C) = 0xFFFFFF;
+    M2C_FIELD(arg0, s32 *, 0x550) = 0xFFFFFF;
+    return fn_801E8040(arg0, 0x1F5, 0);
 }
 
 void fn_801ECFD0(void *arg0) {
