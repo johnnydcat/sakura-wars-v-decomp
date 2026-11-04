@@ -6030,6 +6030,21 @@ f32 fn_803AED40(void *arg0) {
     return lbl_80575C50;
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_803AEDE8(void *arg0) {
+    void fn_803AC664(s32, s32, ...);
+    extern const char lbl_803DBE28[];
+    u32 type = M2C_FIELD(arg0, u32 *, 8);
+
+    if (type == 0) {
+        fn_803AC664((s32)arg0, (s32)(lbl_803DBE28 + 2), M2C_FIELD(arg0, s32 *, 4));
+    } else if (type == 1) {
+        fn_803AC664((s32)arg0, (s32)(lbl_803DBE28 + 5), M2C_FIELD(arg0, f32 *, 4));
+    }
+}
+#pragma pop
+
 void fn_803AEE30(void *arg0) {
     f64 fn_8021DA4C(u8 *);
     s32 fn_8021E40C(u8 *);
