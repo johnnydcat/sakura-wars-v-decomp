@@ -2381,6 +2381,20 @@ void fn_80309BA0(s32 arg0) {
     }
 }
 
+void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32)) {
+    u64 OSGetTime();
+    u64 fn_80215B2C(u64, u64);
+    M2C_UNK fn_8030C570(void *);
+    void fn_80309D70(u32);
+    extern u8 __ErrorInfo[];
+    extern void (*lbl_80570540[2])(s32, s32);
+
+    M2C_FIELD(__ErrorInfo, s32 *, 8) = arg0;
+    M2C_FIELD(__ErrorInfo, u32 *, 0xC) = fn_80215B2C(OSGetTime(), *(u32 *) 0x800000F8 >> 2);
+    lbl_80570540[0] = arg1;
+    fn_8030C570(fn_80309D70);
+}
+
 s32 DVDSetAutoFatalMessaging(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
