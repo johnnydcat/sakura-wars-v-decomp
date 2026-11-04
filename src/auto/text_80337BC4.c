@@ -4974,7 +4974,7 @@ void SCInit(void) {
 void OpenCallbackFromReload(s32 arg0) {
     M2C_UNK fn_803578B0();
     void fn_803579E0(void);
-    void fn_80357730(void);
+    void fn_80357730(s32);
     s32 fn_80348000(void *, s32, void *);
     extern M2C_UNK Control_804EF140[100];
     SCControl *ctrl;
