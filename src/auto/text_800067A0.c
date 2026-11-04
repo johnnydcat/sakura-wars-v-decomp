@@ -665,12 +665,11 @@ void fn_800097E0(s32 arg0) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
     void *obj;
-    s32 flag;
     s32 count;
 
-    flag = arg0 != 0;
+    arg0 = arg0 != 0;
     v.obj = NULL;
-    v.value.i = flag;
+    v.value.i = arg0;
     v.type = 0;
     fn_800A6BDC(0, 0xB5, &v);
     if (&v.obj != NULL) {
