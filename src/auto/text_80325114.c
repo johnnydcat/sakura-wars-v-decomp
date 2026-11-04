@@ -210,6 +210,22 @@ void fn_80328D20(BitObj *arg0, u32 arg1) {
     }
 }
 
+void fn_80328F10(BitObj *arg0, u8 arg1, s32 arg2) {
+    M2C_UNK fn_803150E0(u8 *, s32, s32);
+    s32 fn_803151B0(u8 *);
+    s32 fn_803151C0(u8 *);
+    M2C_UNK fn_80325E70(u8 *, s32, M2C_UNK);
+    u8 *p;
+    s32 a;
+    s32 b;
+
+    p = arg0->unk58 + arg1 * 0x20;
+    a = fn_803151B0(p);
+    b = fn_803151C0(p);
+    fn_80325E70(p, arg2, 0);
+    fn_803150E0(p, a, b);
+}
+
 #pragma cplusplus on
 extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
     arg1->onNotify(arg0);
@@ -334,6 +350,33 @@ extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
     }
     return NULL;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
+    void **p;
+    void **head;
+    void *ret;
+    void *child;
+
+    child = M2C_FIELD(arg0, void **, 0x28);
+    if (child != NULL && fn_80325150((char *) child + 4) != 0) {
+        return M2C_FIELD(arg0, void **, 0x28);
+    }
+    if (arg2 != 0) {
+        p = M2C_FIELD(arg0, void ***, 0x14);
+        head = (void **) ((char *) arg0 + 0x14);
+        while (p != head) {
+            ret = ((VObj80326 *) ((char *) p - 4))->s14(arg1, 1);
+            if (ret != NULL) {
+                return ret;
+            }
+            p = (void **) *p;
+        }
+    }
+    return NULL;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_8032AF30(s32 arg0, s32 arg1) {
