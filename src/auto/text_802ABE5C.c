@@ -790,24 +790,26 @@ void fn_802AF100(u8 *arg0, u8 *arg1, u32 arg2) {
     u8 *fn_802AC770(u8 *);
     M2C_UNK fn_802B1930(void *, void **, void *);
     void *sp8;
-    u32 i;
-    u32 count;
     void *list;
+    u32 count;
+    u8 *p;
+    u32 i;
     u8 *temp;
 
     if (*arg0 == 0) {
+        p = arg1;
         count = arg2 / 0x104;
         i = 0;
         if (count != 0) {
             list = arg0 + 0x14;
             for (; i < count; i++) {
-                temp = arg1;
-                if (arg1 != NULL) {
-                    temp = fn_802AC770(arg1);
+                temp = p;
+                if (p != NULL) {
+                    temp = fn_802AC770(p);
                 }
                 sp8 = list;
                 fn_802B1930(arg0 + 0x10, &sp8, temp + 0xFC);
-                arg1 += 0x104;
+                p += 0x104;
             }
         }
         *arg0 = 1;
