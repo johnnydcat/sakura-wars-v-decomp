@@ -222,7 +222,7 @@ void fn_802BB4A0(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK OSSleepThread(void *);
-    extern s32 lbl_805702EC;
+    extern volatile u32 lbl_805702EC;
     extern u8 lbl_805702C8[8];
     M2C_UNK level;
     u32 count;
@@ -265,7 +265,7 @@ void fn_802BC5F0(s32 arg0) {
 }
 
 s32 fn_802BC670(void) {
-    extern s32 lbl_805702EC;
+    extern volatile u32 lbl_805702EC;
     return lbl_805702EC;
 }
 
