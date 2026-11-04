@@ -5878,11 +5878,13 @@ void *fn_803AF2EC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_803AEDE8(void *);
     s32 fn_8021C530(u8 *, s32);
     extern u8 *lbl_8056FC10;
+    s32 count;
     u8 *p;
     u8 *s;
 
+    count = arg2;
     p = M2C_FIELD(arg0, u8 **, 0x24);
-    if (arg2 < 0) {
+    if (count < 0) {
         return NULL;
     }
     for (; p != NULL; p = M2C_FIELD(p, u8 **, 0x18)) {
@@ -5892,7 +5894,7 @@ void *fn_803AF2EC(void *arg0, s32 arg1, s32 arg2) {
         }
         s = M2C_FIELD(p, u8 **, 8);
         if (fn_8021C530(s != NULL ? s + 0xC : lbl_8056FC10, arg1) == 0) {
-            if (--arg2 < 0) {
+            if (--count < 0) {
                 break;
             }
         }
