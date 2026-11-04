@@ -61,6 +61,12 @@ struct DelObj : ObjBase {
 struct ListObj {
     virtual ~ListObj();
 };
+
+struct UpdateObj {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02(s32 arg);
+};
 #pragma cplusplus reset
 typedef struct {
     union {
