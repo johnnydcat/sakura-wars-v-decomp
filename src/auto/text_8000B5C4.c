@@ -3,6 +3,28 @@
 
 void *memset(void *, int, unsigned long);
 s32 fn_800160C8(void);
+
+typedef struct Unk8000D224Sub {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} Unk8000D224Sub;
+
+typedef struct Unk8000D224 {
+    u8 pad0[0x4];
+    s32 unk4;
+    u8 pad8[0x8];
+    u8 *unk10;
+    u8 pad14[0x20];
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    u8 pad44[0x14];
+    Unk8000D224Sub unk58;
+    s32 unk64;
+} Unk8000D224;
+
 f32 fn_8039DFA8(s32);
 extern const u8 lbl_803B7918[256];
 extern const f32 lbl_80570FDC;
@@ -2356,7 +2378,10 @@ M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
     M2C_UNK fn_80367774(s32);
     M2C_UNK fn_80367794(s32);
     M2C_UNK fn_803677B4(void *);
-    extern u8 fn_80201FF8[];
+    extern struct {
+        u8 pad[0x28];
+        u8 unk28;
+    } fn_80201FF8;
     extern u8 lbl_803DFDC8[];
     extern void *lbl_8056FD50;
     s32 temp_r3;
@@ -2379,7 +2404,7 @@ M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
     fn_80367748(1);
     fn_80367774(0xC);
     fn_80367794(-1);
-    fn_803677B4(&fn_80201FF8[0x28]);
+    fn_803677B4(&fn_80201FF8.unk28);
     M2C_FIELD(arg0, s32 *, 0) = 0x4D534E47;
     M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF) | 0x20000000;
     lbl_8056FD50 = arg0;
