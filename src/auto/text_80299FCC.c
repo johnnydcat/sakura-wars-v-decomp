@@ -831,6 +831,23 @@ s32 fn_8029E6D0(void *arg0, s32 arg1) {
     return temp_r5;
 }
 
+void fn_8029E700(void *arg0) {
+    s32 fn_802A7B20();
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    M2C_UNK fn_8029B560(void *, s32, s32, s32);
+    M2C_UNK fn_8029B690(void *, s32, s32, s32);
+    s32 start;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    start = M2C_FIELD(arg0, s32 *, 0xC);
+    fn_8029B560(fn_8029B430(), start, M2C_FIELD(arg0, s32 *, 0x14) - start, 0);
+    start = M2C_FIELD(arg0, s32 *, 0xC);
+    fn_8029B690(fn_8029B430(), start, M2C_FIELD(arg0, s32 *, 0x14) - start, 0);
+    M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0xC);
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
 s32 fn_8029E790(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x14);
 }
@@ -841,6 +858,43 @@ void fn_8029E7A0(void *arg0, s32 arg1) {
 
 void fn_8029E7B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
+void *fn_8029E7C0(void *arg0) {
+    M2C_UNK OSCreateAlarm(void *);
+    M2C_UNK fn_8034B4F0(void *, void *);
+
+    M2C_FIELD(arg0, s8 *, 0) = 0;
+    M2C_FIELD(arg0, s8 *, 1) = 0;
+    M2C_FIELD(arg0, s8 *, 2) = 0;
+    M2C_FIELD(arg0, s8 *, 3) = 0;
+    M2C_FIELD(arg0, s8 *, 4) = 0;
+    M2C_FIELD(arg0, s8 *, 5) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    OSCreateAlarm((u8 *) arg0 + 0x40);
+    fn_8034B4F0((u8 *) arg0 + 0x40, arg0);
+    OSCreateAlarm((u8 *) arg0 + 0x70);
+    fn_8034B4F0((u8 *) arg0 + 0x70, arg0);
+    return arg0;
+}
+
+void fn_8029E840(void *arg0) {
+    M2C_UNK fn_8029E880(void *, s32);
+    s32 next;
+
+    if (M2C_FIELD(arg0, u8 *, 5) == 0) {
+        if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+            next = M2C_FIELD(arg0, s32 *, 0xC);
+        } else {
+            next = M2C_FIELD(arg0, s32 *, 0x10);
+        }
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        fn_8029E880(arg0, next);
+    }
 }
 
 void fn_8029EF20(s32 arg0) {
