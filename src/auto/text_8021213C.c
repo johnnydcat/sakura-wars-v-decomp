@@ -179,38 +179,55 @@ void fn_8021291C(void *arg0) {
     fn_80212DBC(arg0);
 }
 
+s32 fn_80212B20(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000CD34(s32, s32 *, s32);
+    M2C_UNK fn_800179FC(void *, const char *, ...);
+    s32 fn_80212E2C();
+    extern const char lbl_803C9674[];
+
+    if (M2C_FIELD(arg0, s32 *, 0xD4) >= 8) {
+        fn_800179FC(arg0, lbl_803C9674 + 0x1B);
+        return 0;
+    }
+    if (fn_80212E2C(arg0, arg1) != 0) {
+        return 0;
+    }
+    M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0xD4) * 8, s32 *, 0x94) = arg1;
+    fn_8000CD34(arg1, M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0xD4) * 8, s32 **, 0x98), 0);
+    if (*M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0xD4) * 8, s32 **, 0x98) == 0) {
+        fn_800179FC(arg0, lbl_803C9674 + 0x27);
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0xD4) += 1;
+    return M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0xD4) * 8, s32 *, 0x94);
+}
+
 #pragma use_lmw_stmw on
-void fn_80212C0C(void *arg0, s32 arg1) {
-    typedef struct Entry {
-        s32 id;
-        s32 data;
-    } Entry;
-    typedef struct Owner {
-        u8 pad[0x94];
-        Entry entries[8];
-        s32 count;
-    } Owner;
+void fn_80212C0C(Owner80212C0C *obj, s32 arg1) {
     M2C_UNK fn_80011F78(s32);
     void fn_8037EDD0(void *, void *, s32);
-    Owner *obj = arg0;
+    Owner80212C0C *self = obj;
+    s32 key = arg1;
     s32 i;
     s32 id;
     s32 data;
+    s32 last;
 
     i = 0;
-    while (i < obj->count) {
-        if (arg1 == obj->entries[i].id || arg1 < 0) {
-            fn_80011F78(obj->entries[i].data);
-            if (i < obj->count - 1) {
-                id = obj->entries[i].id;
-                data = obj->entries[i].data;
-                fn_8037EDD0(&obj->entries[i], &obj->entries[obj->count - 1], 8);
-                obj->entries[obj->count - 1].id = id;
-                obj->entries[obj->count - 1].data = data;
-                obj->count--;
+    while (i < self->count) {
+        if (key == self->entries[i].id || key < 0) {
+            fn_80011F78(self->entries[i].data);
+            if (i < self->count - 1) {
+                id = self->entries[i].id;
+                data = self->entries[i].data;
+                fn_8037EDD0(&self->entries[i], &self->entries[self->count - 1], 8);
+                last = self->count - 1;
+                self->entries[last].id = id;
+                self->entries[last].data = data;
+                self->count--;
                 continue;
             }
-            obj->count--;
+            self->count--;
         }
         i++;
     }
