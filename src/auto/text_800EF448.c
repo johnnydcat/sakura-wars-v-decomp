@@ -4061,9 +4061,9 @@ M2C_UNK fn_800FD6F0(void *arg0, s32 arg1) {
 }
 #pragma dont_inline off
 
-void fn_800FD760(s32 arg0) {
-    M2C_UNK fn_800FD3D0(s32);
-    fn_800FD3D0(arg0 - 0x34);
+void fn_800FD760(s32 arg0, s32 arg1) {
+    void *fn_800FD3D0(void *, s32);
+    fn_800FD3D0((char *) arg0 - 0x34, arg1);
 }
 
 void fn_800FD768(s32 arg0, s32 arg1) {
@@ -12057,16 +12057,8 @@ void *fn_801247D4(void *arg0) {
     M2C_UNK fn_8018D934();
     s32 fn_801C113C(void *);
     extern u8 lbl_803FDD68[];
-    extern u8 lbl_803BDAA0[];
-    struct {
-        s32 a;
-        u8 pad0[0x8C];
-        s32 b;
-        u8 pad1[0x5AC];
-        s32 c;
-        u8 pad2[0x18];
-        s32 d;
-    } *tbl = (void *) lbl_803BDAA0;
+    extern const s32 lbl_803BDAA0[];
+    const s32 *tbl = lbl_803BDAA0;
     BOOL one;
 
     fn_8018D934(arg0);
@@ -12074,12 +12066,12 @@ void *fn_801247D4(void *arg0) {
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FDD68 + 0x38;
     one = fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 1;
     if (one) {
-        M2C_FIELD(arg0, void **, 0x68) = &tbl->a;
+        M2C_FIELD(arg0, const s32 **, 0x68) = &tbl[0];
         M2C_FIELD(arg0, s32 *, 0x6C) = 5;
-        M2C_FIELD(arg0, void **, 0x70) = &tbl->b;
+        M2C_FIELD(arg0, const s32 **, 0x70) = &tbl[0x24];
         M2C_FIELD(arg0, s32 *, 0x74) = 0x34;
-        M2C_FIELD(arg0, void **, 0x78) = &tbl->c;
-        M2C_FIELD(arg0, void **, 0x7C) = &tbl->d;
+        M2C_FIELD(arg0, const s32 **, 0x78) = &tbl[0x190];
+        M2C_FIELD(arg0, const s32 **, 0x7C) = &tbl[0x197];
     }
     return arg0;
 }
