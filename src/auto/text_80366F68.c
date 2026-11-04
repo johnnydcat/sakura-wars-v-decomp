@@ -4060,6 +4060,14 @@ void fn_8037860C(s32 arg0, s32 arg1) {
     fn_803A1018(arg0, sp18, sp8);
 }
 
+void fn_803786D4(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8039EBFC(void *, s32, s32);
+    M2C_UNK fn_803A1240(void *, s32, s32);
+
+    fn_8039EBFC(arg0, arg1, 0x10);
+    fn_803A1240((u8 *)arg0 + 0x10, arg2, arg1);
+}
+
 void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg3) {
     extern const f32 lbl_805757B4;
 
