@@ -12912,8 +12912,8 @@ void *fn_80064BD8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_803E73C8[];
 
     fn_80063CA8(arg0, arg1, arg2, arg3, lbl_803B7D78);
-    M2C_FIELD(arg0, s32 *, 0) = 0x53494447;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803E73C8;
+    M2C_FIELD(arg0, s32 *, 0) = 0x53494447;
     return arg0;
 }
 
