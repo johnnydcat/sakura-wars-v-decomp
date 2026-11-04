@@ -1010,6 +1010,31 @@ s32 fn_80342910(void *arg0, s32 arg1) {
     return M2C_FIELD((arg1 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4);
 }
 
+void fn_80342930(void *arg0) {
+    extern u32 lbl_8057069C;
+    AiTables *tables = &lbl_80426B88;
+    s32 left = M2C_FIELD(arg0, s32 *, 0x18);
+    s32 right = M2C_FIELD(arg0, s32 *, 0x1C);
+    s32 invLeft = 0x7F - left;
+    s32 invRight = 0x7F - right;
+
+    if (lbl_8057069C == 3) {
+        M2C_FIELD(arg0, s32 *, 0x24) = tables->volume16[left];
+        M2C_FIELD(arg0, s32 *, 0x28) = tables->volume16[invLeft];
+        M2C_FIELD(arg0, s32 *, 0x2C) = tables->volume16[invRight];
+        M2C_FIELD(arg0, s32 *, 0x30) = tables->volume16[right];
+        M2C_FIELD(arg0, s32 *, 0x34) = tables->surround[invLeft];
+        M2C_FIELD(arg0, s32 *, 0x38) = tables->surround[left];
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x24) = tables->volume[left];
+        M2C_FIELD(arg0, s32 *, 0x28) = tables->volume[invLeft];
+        M2C_FIELD(arg0, s32 *, 0x2C) = tables->volume[invRight];
+        M2C_FIELD(arg0, s32 *, 0x30) = tables->volume[right];
+        M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    }
+}
+
 u16 fn_803429F0(s32 arg0) {
     if (arg0 <= -0x388) {
         return 0;
@@ -1353,6 +1378,24 @@ void *fn_80348DF0(void) {
     return &s_homeDir_804EDC00;
 }
 
+s32 reserveFileDescriptor(void) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    extern s32 lbl_8056F8E0;
+    s32 level;
+    s32 busy;
+
+    level = OSDisableInterrupts();
+    if (lbl_8056F8E0 == -0xFF) {
+        lbl_8056F8E0 = -0xFE;
+        busy = 0;
+    } else {
+        busy = 1;
+    }
+    OSRestoreInterrupts(level);
+    return busy == 0;
+}
+
 void __OSGetIOSRev(void *arg0)
 {
   u32 temp_r9;
@@ -1368,6 +1411,19 @@ void __OSGetIOSRev(void *arg0)
   *((s8 *) (((char *) arg0) + 4)) = (s8) (((temp_r10 >> 0x10U) & 0xF) + (((temp_r10 >> 0x14U) & 0xF) * 0xA));
   *((s8 *) (((char *) arg0) + 5)) = (s8) (((temp_r10 >> 8U) & 0xF) + (((temp_r10 >> 0xCU) & 0xF) * 0xA));
   *((s16 *) (((char *) arg0) + 6)) = (s16) (((temp_r10 & 0xF) + (((temp_r10 >> 4U) & 0xF) * 0xA)) + 0x7D0);
+}
+
+void InquiryCallback(s32 result, void *block) {
+    extern u8 lbl_804EDF60[];
+
+    switch (M2C_FIELD(block, s32 *, 0xC)) {
+    case 0:
+        *(u16 *) 0x800030E6 = M2C_FIELD(lbl_804EDF60, u16 *, 2) | 0x8000;
+        break;
+    default:
+        *(u16 *) 0x800030E6 = 1;
+        break;
+    }
 }
 
 void *__OSSetExceptionHandler(u8 exception, void *handler) {
