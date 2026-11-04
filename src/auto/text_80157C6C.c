@@ -68,6 +68,34 @@ void fn_8015AE78(void *arg0) {
     M2C_FIELD(temp_r3, f32 *, 0x1C) = lbl_80573054;
 }
 
+void fn_8015AEB4(void *arg0) {
+    s32 fn_8019F284(s32, s32);
+    s32 fn_801C0B18(s32);
+    M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_80573054;
+    s32 id;
+
+    if (isUnset(M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s32 *, 0x94))) {
+        switch (fn_801C0B18(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)))) {
+        case 0:
+            id = 0x3B;
+            break;
+        case 1:
+            id = 0x3C;
+            break;
+        case 2:
+            id = 0x3D;
+            break;
+        default:
+            return;
+        }
+    } else {
+        id = 0x3E;
+    }
+    fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x64), id, 0, -1, lbl_80573054, lbl_80573054);
+}
+
 void fn_8015AF6C(void *arg0) {
     extern const f32 lbl_80573090;
     s32 i;
