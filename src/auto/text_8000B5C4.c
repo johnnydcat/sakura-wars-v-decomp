@@ -1603,7 +1603,7 @@ void fn_80011C84(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_80011CA0(s32 arg0) {
-    M2C_UNK fn_80013358(s32, s32);
+    void fn_80013358(s32, s32);
     extern s32 lbl_8056FCF0;
     fn_80013358(lbl_8056FCF0, arg0);
 }
