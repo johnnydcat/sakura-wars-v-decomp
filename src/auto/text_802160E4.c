@@ -9200,6 +9200,23 @@ void *fn_80291C28(void) {
     return &lbl_803D2D98;
 }
 
+void fn_802923D8(void *arg0, u8 *dst) {
+    u8 *a = M2C_FIELD(arg0, u8 **, 0);
+    u8 *b = M2C_FIELD(arg0, u8 **, 4);
+    s32 n = 8;
+
+    while (n > 0) {
+        if (a == NULL || b == NULL) {
+            *dst++ = 0;
+            n--;
+        } else {
+            n -= 2;
+            *dst++ = *a++;
+            *dst++ = *b++;
+        }
+    }
+}
+
 void fn_802929EC(void) {
     extern s32 lbl_80570128;
     extern s32 lbl_8057012C;
