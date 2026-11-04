@@ -15389,6 +15389,14 @@ void fn_80135DD4(s32 arg0) {
     fn_80194C38(arg0);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80135E0C(void *arg0) {
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x1A);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2C24);
+    fn_80194C34(arg0);
+}
+#pragma cplusplus reset
+
 s32 fn_80136194(s32 arg0, s32 arg1) {
     s32 fn_801361F0();
     s32 fn_801C8110(s32, s32);
