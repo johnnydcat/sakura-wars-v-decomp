@@ -8695,6 +8695,23 @@ s32 fn_8027AA7C(void *arg0, void *arg1) {
     return M2C_FIELD(arg1, s32 *, 0xF8) < M2C_FIELD(arg0, s32 *, 0xF8);
 }
 
+s32 fn_8027AB18(void *arg0, s32 arg1, s32 arg2) {
+    s32 (*callback)(s32);
+    s32 temp_r0;
+    s32 param;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x91C);
+    if (temp_r0 > 0 && (temp_r0 != arg1 || M2C_FIELD(arg0, s32 *, 0x920) != arg2)) {
+        return -1;
+    }
+    callback = M2C_FIELD(arg0, s32 (**)(s32), 0xD7C);
+    param = M2C_FIELD(arg0, s32 *, 0xD80);
+    if (callback != NULL && callback(param) != 0) {
+        return -1;
+    }
+    return 0;
+}
+
 s32 fn_8027AD7C(void *arg0, s32 arg1) {
     M2C_UNK fn_8027FD00(void *, M2C_UNK);
     s32 fn_80280C78(void *, M2C_UNK, M2C_UNK, s32 *, M2C_UNK);
