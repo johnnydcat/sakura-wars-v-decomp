@@ -7696,6 +7696,11 @@ void *fn_8011D700(void *arg0) {
     return arg0;
 }
 
+void fn_8011D744(void) {
+    M2C_UNK fn_801A47CC();
+    fn_801A47CC();
+}
+
 void fn_8011D750(void) {
     M2C_UNK fn_803ABC78();
     fn_803ABC78();
