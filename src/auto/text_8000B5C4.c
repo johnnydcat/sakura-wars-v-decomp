@@ -3939,6 +3939,23 @@ void fn_8001DA38(void) {
     fn_8001BE48();
 }
 
+void fn_80021AC0(void *);
+void fn_8001DAFC(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, u32 arg5);
+s32 fn_8001DA3C(void *arg0) {
+    s32 *p;
+    u32 i;
+
+    p = M2C_FIELD(arg0, s32 **, 0x98);
+    if (p != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xAC); i++) {
+            if (p[i] != 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 void fn_8001DAFC(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, u32 arg5) {
     s32 fn_8001F110(void *, u32);
