@@ -134,8 +134,6 @@ void fn_801D2874(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus reset
-
 #pragma dont_inline off
 
 #pragma dont_inline on
@@ -191,8 +189,8 @@ void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
     void fn_801D2CA8(void *, s32, f32, f32, f32);
     void fn_80362998(s32, s32);
     extern s32 lbl_805709A0;
-    void *p;
     s32 mgr;
+    void *p;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
         p = fn_80095D1C(0x11C);
