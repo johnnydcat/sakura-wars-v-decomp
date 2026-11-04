@@ -1768,8 +1768,8 @@ void fn_801A0DC8(s32 arg0, s32 arg1) {
                 fn_80011F78(var_r30);
                 fn_801A1230(arg0, var_r29);
             }
-            var_r30 += 0x18;
             var_r31 += 0x18;
+            var_r30 += 0x18;
         }
     }
 }
