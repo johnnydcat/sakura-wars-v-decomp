@@ -334,7 +334,7 @@ void fn_80164FE4(void *arg0, void *arg1) {
             M2C_FIELD(arg0, s32 *, 0x1D0) -= 1;
             return;
         }
-        p = next;
+        p = M2C_FIELD(p, void **, 0x134);
     }
 }
 
@@ -391,7 +391,7 @@ void fn_801652EC(void *arg0, void *arg1, s32 arg2) {
     }
 }
 
-void fn_801654C8(void *arg0, s32 arg1, s32 arg2, double farg0, double farg1, double farg2) {
+void fn_801654C8(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     extern const f32 lbl_80573158;
     s32 flags;
 
@@ -399,7 +399,7 @@ void fn_801654C8(void *arg0, s32 arg1, s32 arg2, double farg0, double farg1, dou
     M2C_FIELD(arg0, s32 *, 0x154) = arg1;
     M2C_FIELD(arg0, s32 *, 0x158) = (s32) farg1;
     M2C_FIELD(arg0, s32 *, 0x15C) = (s32) farg2;
-    if ((f32) farg0 < lbl_80573158) {
+    if ((f32) (double) farg0 < lbl_80573158) {
         M2C_FIELD(arg0, f32 *, 0x150) = lbl_80573158;
     }
     flags = (M2C_FIELD(arg0, s32 *, 0x13C) | 1) & ~2;
