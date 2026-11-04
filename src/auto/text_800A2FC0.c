@@ -4698,12 +4698,13 @@ extern "C" void fn_800C5EA0(void *arg0) {
         fn_800C5F60(arg0);
         delete M2C_FIELD(arg0, DelObj10 **, 0x14);
         M2C_FIELD(arg0, void **, 0x14) = NULL;
-        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & ~0x20000000 & ~2;
+        M2C_FIELD(arg0, TaskFlags *, 4).b2 = 0;
+        M2C_FIELD(arg0, TaskFlags *, 4).b30 = 0;
     }
     fn_800C3548(M2C_FIELD(arg0, void **, 0x7C));
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x7C), void **, 0x24) = NULL;
     fn_800C7DA8(arg0);
-    M2C_FIELD(arg0, s32 *, 4) &= ~4;
+    M2C_FIELD(arg0, TaskFlags *, 4).b29 = 0;
     fn_80379D08(lbl_803B9A80 + 0x8D);
 }
 #pragma cplusplus reset
