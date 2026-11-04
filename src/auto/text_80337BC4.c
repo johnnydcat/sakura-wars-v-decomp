@@ -3252,6 +3252,18 @@ s32 fn_80359020(s32 arg0) {
     return fn_80358690(arg0, 0x20);
 }
 
+u8 fn_80359090(void) {
+    s32 fn_803583F0(u8 *, M2C_UNK);
+    u8 sp8;
+
+    if (fn_803583F0(&sp8, 0x1F) == 0) {
+        sp8 = 0x59;
+    } else if (sp8 > 0x7F) {
+        sp8 = 0x7F;
+    }
+    return sp8;
+}
+
 s32 fn_803590F0(s32 arg0) {
     M2C_UNK fn_80358690(s32, u32);
     return fn_80358690(arg0, 0x1F);
