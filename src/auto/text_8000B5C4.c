@@ -3255,7 +3255,6 @@ void *fn_80015DA8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000ECA8(const void *, ...);
     extern u8 lbl_803DFD28[];
     extern char lbl_803B72F0[];
-    u64 tag;
 
     fn_800177AC(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803DFD28;
@@ -3264,8 +3263,8 @@ void *fn_80015DA8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x3C) = arg3;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    tag = 0x544F524700000000ULL;
-    M2C_FIELD(arg0, u64 *, 0) = tag | 0x80000000ULL;
+    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 0x44) | 0x80000000;
+    M2C_FIELD(arg0, s32 *, 0) = 0x544F5247;
     fn_8000ECA8(lbl_803B72F0 + 0x61);
     return arg0;
 }
