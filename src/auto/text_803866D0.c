@@ -1999,6 +1999,16 @@ void fn_8039FEB0(void) {
 
 }
 
+void fn_8039FEB4(void) {
+    void fn_8039EBFC();
+    extern u8 lbl_8056EA90[48];
+    extern u8 lbl_8056EAC0[48];
+    extern s32 lbl_803DB7A0[12];
+
+    fn_8039EBFC(lbl_8056EA90, lbl_803DB7A0, 0x30);
+    fn_8039EBFC(lbl_8056EAC0, lbl_803DB7A0, 0x30);
+}
+
 void fn_8039FF04(void) {
 
 }
