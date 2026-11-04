@@ -1610,6 +1610,43 @@ void TRKDestructEvent(void *arg0) {
     fn_802268D8(M2C_FIELD(arg0, s32 *, 8));
 }
 
+s32 TRKInitializeNub(void) {
+    s32 TRKInitializeEndian(void);
+    void InitializeProgramEndTrap(void);
+    s32 TRKInitializeEventQueue(void);
+    s32 TRKInitializeMessageBuffers(void);
+    s32 TRKInitializeSerialHandler(void);
+    s32 TRKInitializeTarget(void);
+    s32 TRKInitializeIntDrivenUART(s32, s32, s32 *);
+    void TRKTargetSetInputPendingPtr(s32);
+    extern s32 gTRKInputPendingPtr;
+    s32 err;
+    s32 uartErr;
+
+    err = TRKInitializeEndian();
+    if (err == 0) {
+        err = TRKInitializeEventQueue();
+    }
+    if (err == 0) {
+        err = TRKInitializeMessageBuffers();
+    }
+    InitializeProgramEndTrap();
+    if (err == 0) {
+        err = TRKInitializeSerialHandler();
+    }
+    if (err == 0) {
+        err = TRKInitializeTarget();
+    }
+    if (err == 0) {
+        uartErr = TRKInitializeIntDrivenUART(1, 0, &gTRKInputPendingPtr);
+        TRKTargetSetInputPendingPtr(gTRKInputPendingPtr);
+        if (uartErr != 0) {
+            err = uartErr;
+        }
+    }
+    return err;
+}
+
 s32 TRKTerminateNub(void) {
     M2C_UNK fn_80225DF0();
     fn_80225DF0();
@@ -4338,6 +4375,17 @@ void fn_80244C64(void) {
     if (lbl_80460E30[0] == 0) {
         lbl_80460E28[0] = 0;
     }
+}
+
+M2C_UNK fn_80244C90(void) {
+    extern volatile s32 lbl_80460E28[];
+    extern s32 lbl_80460E2C;
+    s32 OSDisableInterrupts();
+
+    if (lbl_80460E28[0] == 0) {
+        lbl_80460E2C = OSDisableInterrupts();
+    }
+    lbl_80460E28[0] = lbl_80460E28[0] + 1;
 }
 
 void fn_80244D04(void *arg0) {
