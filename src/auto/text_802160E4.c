@@ -5576,18 +5576,22 @@ void fn_8023D33C(void) {
 
 #pragma use_lmw_stmw on
 void fn_8023D5C8(s32 arg0) {
+    struct Slot {
+        s32 unk0;
+        s8 name[12];
+    };
     struct Table {
         void (*func)(s32, const u8 *, s32);
         s32 ctx;
         u8 pad[0x148];
-        s8 slots[32][16];
+        struct Slot slots[32];
     };
     extern s32 lbl_80454E30[];
     extern const u8 lbl_803CC7D0[];
     u32 strlen(s8 *);
     s32 fn_8021C64C(void *, s8 *, s32);
     struct Table *table = (struct Table *) lbl_80454E30;
-    s8 *entry;
+    struct Slot *entry;
     s32 len;
     u32 i;
 
@@ -5598,10 +5602,11 @@ void fn_8023D5C8(s32 arg0) {
         return;
     }
     len = strlen((s8 *) arg0);
-    entry = table->slots[0];
-    for (i = 0; i < 0x20; i++, entry += 0x10) {
-        if (fn_8021C64C((void *) arg0, entry + 4, len) == 0) {
-            table->slots[i][4] = 0;
+    entry = table->slots;
+    for (i = 0; i < 0x20; i++, entry++) {
+        if (fn_8021C64C((void *) arg0, entry->name, len) == 0) {
+            struct Slot *hit = table->slots + i;
+            *(hit->name) = 0;
             return;
         }
     }
@@ -5625,6 +5630,33 @@ M2C_UNK fn_8023E210() {
         }
         entry += 0x10;
     }
+}
+
+s32 fn_8023E278(void *arg0) {
+    extern s32 lbl_80454E30[];
+    extern s32 lbl_80454E34[];
+    extern const u8 lbl_803CC7D0[];
+    s32 (*func)(s32);
+    void (*cb)(s32, const u8 *, s32);
+    s32 ret = 3;
+
+    if (arg0 == NULL) {
+        cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
+        if (cb != NULL) {
+            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x2B7, 0);
+        }
+        return 3;
+    }
+    func = M2C_FIELD(*(void **) arg0, s32 (**)(s32), 0x2C);
+    if (func != NULL) {
+        ret = func(M2C_FIELD(arg0, s32 *, 4));
+    } else {
+        cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
+        if (cb != NULL) {
+            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x2D3, 0);
+        }
+    }
+    return ret;
 }
 
 #pragma use_lmw_stmw reset
