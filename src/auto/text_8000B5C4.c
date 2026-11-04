@@ -8819,7 +8819,7 @@ void fn_8003BE84(void *arg0) {
     u8 *base;
     u32 raw;
 
-    for (i = 0, off = 0; raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x6C), i < (s32) ABDA_SWAP32(raw); i++, off += 0x78) {
+    for (i = 0, off = 0; raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x6C), i < (s32) ABDA_SWAP32(raw); off += 0x78, i++) {
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xCC) + off, s32 *, 0x60) = i;
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x6C);
         if (i == (s32) ABDA_SWAP32(raw) - 1) {
