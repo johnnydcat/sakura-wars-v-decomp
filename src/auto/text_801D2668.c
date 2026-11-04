@@ -150,7 +150,7 @@ s32 *fn_801D2A28(void *arg0, u32 arg1, s32 arg2) {
         fn_800179FC(arg0, lbl_803C4F40 + 0x35);
         return NULL;
     }
-    return (s32 *)(((arg2 + lbl_8044B838[arg1]) << 10) + fn_8000A770(2));
+    return (s32 *)(((arg2 + lbl_8044B838[arg1]) << 10) + (s32)fn_8000A770(2));
 }
 
 void fn_801D2F90(void *arg0) {
