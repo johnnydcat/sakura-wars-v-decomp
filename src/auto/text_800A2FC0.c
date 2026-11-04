@@ -1862,32 +1862,32 @@ void fn_800BD600(void *arg0, s32 arg1) {
 s32 fn_800BD9F0(void *arg0, u32 arg1) {
     s32 fn_800BD8AC(void *, u8 *);
     u32 fn_8037EF34(u32);
-    u8 *p;
+    u32 magic;
     u32 i;
     u32 a;
     u32 b;
-    u32 magic;
+    u8 *p;
 
     p = M2C_FIELD(arg0, u8 **, 0x74);
-    if (p == NULL) {
-        return 0;
-    }
-    i = 0;
-    for (;;) {
-        magic = M2C_FIELD(p, u32 *, 0);
-        if (magic != fn_8037EF34(0x41534144)) {
-            return 0;
+    if (p != NULL) {
+        i = 0;
+        for (;;) {
+            magic = M2C_FIELD(p, u32 *, 0);
+            if (magic != fn_8037EF34(0x41534144)) {
+                break;
+            }
+            if (i != arg1) {
+                b = M2C_FIELD(p, u32 *, 8);
+                i++;
+                a = M2C_FIELD(p, u32 *, 4);
+                p = (u8 *) (((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000)))
+                            + (((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))) + (u32) p));
+            } else {
+                return fn_800BD8AC(arg0, p);
+            }
         }
-        if (i == arg1) {
-            break;
-        }
-        b = M2C_FIELD(p, u32 *, 8);
-        i++;
-        a = M2C_FIELD(p, u32 *, 4);
-        p = (((a >> 8) & 0xFF00) | (a >> 24) | ((a << 24) | ((a << 8) & 0xFF0000)))
-            + (p + (((b >> 8) & 0xFF00) | (b >> 24) | ((b << 24) | ((b << 8) & 0xFF0000))));
     }
-    return fn_800BD8AC(arg0, p);
+    return 0;
 }
 
 void fn_800BDAA0(void *arg0, s32 arg1) {
@@ -3013,7 +3013,7 @@ void *fn_800D7E74(void *arg0, s32 arg1) {
 M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0) {
     extern const f32 lbl_80572090;
 
-    if (M2C_FIELD(arg0, f32 *, 0x44) > lbl_80572090) {
+    if (lbl_80572090 < M2C_FIELD(arg0, f32 *, 0x44)) {
         M2C_FIELD(arg0, f32 *, 0x44) -= farg0;
     }
 }
