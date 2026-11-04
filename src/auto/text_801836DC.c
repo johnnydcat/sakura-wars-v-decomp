@@ -1693,6 +1693,23 @@ s32 fn_8019F3BC(void *arg0, s32 arg1) {
     return 0;
 }
 
+s32 fn_8019F464(void *arg0, u32 arg1) {
+    s32 fn_8019F3BC(void *, s32);
+    s32 fn_8019F4F0(void *);
+    u32 count;
+    u32 i;
+    s32 elem;
+
+    count = fn_8019F4F0(arg0);
+    for (i = 0; i < count; i++) {
+        elem = fn_8019F3BC(arg0, i);
+        if (elem != 0 && arg1 == M2C_FIELD(elem, u32 *, 0x90)) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 s32 fn_8019F4F0(void *arg0) {
     s32 fn_8019F284(void *, s32);
     s32 count;
