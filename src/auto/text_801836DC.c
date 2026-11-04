@@ -2132,7 +2132,7 @@ extern "C" void fn_80190D20(void *arg0) {
 
 #pragma cplusplus reset
 
-void fn_80190DE8(void) {
+void fn_80190DE8(void *arg0) {
     extern void *lbl_8056FFC8;
     fn_8019EF7C(M2C_FIELD(lbl_8056FFC8, s32 *, 0x64));
 }
