@@ -83,13 +83,13 @@ s32 fn_80099970(void *arg0, void *arg1) {
         return 0;
     }
     raw = M2C_FIELD(arg1, u32 *, 4);
-    size = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
+    size = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     if (size > M2C_FIELD(arg0, u32 *, 4)) {
         fn_8000ED4C(lbl_803B8960 + 0x8E);
         return 0;
     }
     raw = M2C_FIELD(arg1, u32 *, 8);
-    offset = (((raw >> 8) & 0xFF00) | (raw >> 24)) | (((raw << 8) & 0xFF0000) | (raw << 24));
+    offset = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
     fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0), (u8 *) arg1 + offset, size);
     return 1;
 }
@@ -114,7 +114,7 @@ void *fn_80099A44(s32 arg0) {
         return NULL;
     }
     raw = M2C_FIELD(obj, u32 *, 8);
-    return (u8 *) obj + ((((raw >> 8) & 0xFF00) | (raw >> 24)) | (((raw << 8) & 0xFF0000) | (raw << 24)));
+    return (u8 *) obj + ((raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24));
 }
 
 void fn_80099B90(s32 arg0) {
@@ -487,10 +487,11 @@ void fn_800A1FFC(void *arg0) {
     void *obj;
     s32 count;
 
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x20;
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
-    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0xA0;
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
     fn_8009AE54((s32) arg0 + 0x29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
