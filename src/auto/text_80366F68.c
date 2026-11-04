@@ -3674,9 +3674,6 @@ s32 fn_803740B8(ChainObj *arg0) {
 #pragma pop
 
 s32 fn_803740C0(ChainObj *arg0) {
-    s32 flags;
-    s32 mask = ~0x10F0;
-
     if (!(arg0->flags & 0x80)) {
         return 1;
     }
@@ -3684,8 +3681,8 @@ s32 fn_803740C0(ChainObj *arg0) {
         fn_803740B8(arg0);
     }
     fn_80373FB8(arg0);
-    flags = arg0->flags & ~0x20000000;
-    arg0->flags = flags & mask;
+    arg0->flags &= ~0x20000000;
+    arg0->flags &= ~0x10F0;
     fn_8037404C(arg0);
     return 1;
 }
@@ -5242,7 +5239,7 @@ void fn_8037D4B4(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma dont_inline on
-void *fn_8037D4C8(s32 *arg0) {
+void *fn_8037D4C8(s32 *arg0, s32 arg1) {
     M2C_UNK fn_80379EB8(void *, ...);
     extern u8 lbl_803DA3E8[];
 
