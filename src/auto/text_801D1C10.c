@@ -96,22 +96,29 @@ void fn_801D1CD4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA0) = 0;
 }
 
-void fn_801D1CF8(VOwner *arg0) {
-    if (arg0->child != NULL) {
-        VObject_destroy(arg0->child);
-        arg0->child = NULL;
+#pragma cplusplus on
+extern "C" void fn_801D1CF8(VOwner *arg0) {
+    Obj *child;
+    DelObj *owned;
+
+    child = M2C_FIELD(arg0, Obj **, 0x94);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0x94) = NULL;
     }
-    if (arg0->child2 != NULL) {
-        VObject_dtor(arg0->child2);
-        arg0->child2 = NULL;
+    owned = M2C_FIELD(arg0, DelObj **, 0x98);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x98) = NULL;
     }
-    if (arg0->child3 != NULL) {
-        VObject_destroy(arg0->child3);
-        arg0->child3 = NULL;
+    child = M2C_FIELD(arg0, Obj **, 0x9C);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0x9C) = NULL;
     }
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
-
+#pragma cplusplus reset
 void fn_801D1ED0(void *arg0) {
     M2C_UNK fn_80095D1C(M2C_UNK);
     s32 fn_802065C0();
