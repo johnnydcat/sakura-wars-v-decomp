@@ -737,7 +737,6 @@ done:
     return *(CharWidths *) widths;
 }
 
-#pragma cplusplus reset
 void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
     s32 fn_80331AC0(void *, void *, u32);
     M2C_UNK fn_80331B90(void *, s32, u16);
