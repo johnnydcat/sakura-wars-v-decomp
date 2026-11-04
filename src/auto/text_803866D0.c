@@ -222,18 +222,25 @@ void fn_8038852C(u8 *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     typedef struct { s32 a; s32 b; } Slot;
     s32 fn_80392878(s32);
     s32 *obj;
-    Slot *slot;
+    Slot *cur;
     u32 i;
+    Slot *slot;
 
     for (; arg0 != arg1; arg0 += 0x60) {
         if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
             slot = (Slot *)(arg0 + 0x20);
             obj = arg2;
-            for (i = 0; i < 3; i++) {
-                if (slot[i].a != 0 && fn_80392878(obj[i]) != 0) {
-                    fn_80388528((void *)obj[i], &slot[i].a, arg3, i);
+            i = 0;
+            cur = slot;
+            do {
+                if (slot->a != 0 && fn_80392878(*obj) != 0) {
+                    fn_80388528((void *)*obj, cur, arg3, i);
                 }
-            }
+                i++;
+                obj++;
+                cur++;
+                slot++;
+            } while (i < 3);
         }
     }
 }
@@ -747,6 +754,16 @@ void fn_80396C50(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x10) = lbl_805759F0;
     M2C_FIELD(arg0, f32 *, 0x14) = lbl_805759EC;
 }
+
+#pragma dont_inline on
+void fn_80396C7C(void *arg0) {
+    void fn_80396AC8(void *);
+
+    fn_80396AC8(arg0);
+    fn_80396AC8((u8 *) arg0 + 0x30);
+    fn_80396AC8((u8 *) arg0 + 0x60);
+}
+#pragma dont_inline reset
 
 void fn_80396CB8(f32 *arg0, f32 farg0, f32 farg1) {
     void fn_80396AD8(f32 *, f32, f32);
