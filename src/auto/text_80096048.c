@@ -265,8 +265,7 @@ extern "C" void fn_80096458(void *arg0) {
     }
 }
 
-void *fn_80096514(void *arg0) {
-    s32 fn_8000D7B8(s32);
+extern "C" void *fn_80096514(void *arg0) {
     extern u8 lbl_803EAD70[];
 
     M2C_FIELD(arg0, u8 **, 0) = lbl_803EAD70;
