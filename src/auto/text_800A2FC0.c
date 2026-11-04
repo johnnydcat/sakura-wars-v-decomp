@@ -7484,6 +7484,16 @@ s32 fn_800E60F8(void *arg0) {
     return count;
 }
 
+void fn_800E6280(void *arg0) {
+    M2C_UNK fn_80094904(void *, s32, s32);
+    M2C_UNK fn_8009497C(void *, s32, s32, f32 *);
+    f32 sp8;
+
+    sp8 = 1.0f;
+    fn_8009497C(arg0, M2C_FIELD(arg0, s32 *, 0xA0), 0x01051002, &sp8);
+    fn_80094904(arg0, M2C_FIELD(arg0, s32 *, 0xA0), 0x01051005);
+}
+
 void *fn_800E6A88(void *arg0) {
     M2C_UNK fn_800EF33C();
     extern u8 lbl_803F7508[];
