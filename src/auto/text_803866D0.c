@@ -684,6 +684,30 @@ void fn_8038D0F4(void) {
     fn_80394B80(1);
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_8038D268(s32 arg0) {
+    void fn_8038E668(u16 *, u16 *, s32);
+    void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
+    M2C_UNK fn_8038D124(void *, void *, void *, s32);
+    extern u8 lbl_8056EA30[48];
+    u8 *buf;
+    s32 n;
+    s32 idx;
+    void *p;
+
+    p = *(void **) arg0;
+    fn_80388C98();
+    n = M2C_FIELD(p, s16 *, 4) + M2C_FIELD(p, s16 *, 0x14);
+    buf = (u8 *) fn_80388CAC(n * 0x60);
+    idx = fn_80388CAC(M2C_FIELD(p, s16 *, 4) * 2);
+    fn_8038E668((u16 *) idx, M2C_FIELD(p, u16 **, 8), M2C_FIELD(p, s16 *, 4));
+    fn_8038E8B8((s32) buf, M2C_FIELD(p, s32 *, 0x10), M2C_FIELD(p, s32 *, 0xC), idx, M2C_FIELD(p, s16 *, 4), (s32 *) lbl_8056EA30);
+    ((void (*)(void *)) fn_8038D0F4)(buf + M2C_FIELD(p, s16 *, 0x16) * 0x30);
+    fn_8038D124(p, buf, buf + n * 0x30, idx);
+}
+#pragma pop
+
 #pragma use_lmw_stmw on
 M2C_UNK fn_8038D85C(void *arg0, void *arg1) {
     extern u8 lbl_8056EA30[48];
@@ -4082,6 +4106,7 @@ void fn_8039FAA4(f32 *out, void *m) {
     out[2] = angles[0];
 }
 
+#pragma dont_inline on
 void fn_8039FB14(s32 *out, void *q) {
     extern f32 lbl_80575BE8;
     f32 m[12];
@@ -4096,7 +4121,7 @@ void fn_8039FB14(s32 *out, void *q) {
     out[3] = 0;
     out[2] = scale * angles[2];
 }
-
+#pragma dont_inline reset
 s32 fn_8039FE3C(void) {
     return 1;
 }
@@ -7170,6 +7195,27 @@ s32 fn_803ACD98(s32 arg0, const void *data, s32 size, s32 reserve) {
     rep->data[size] = 0;
     return (s32)rep;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_803ACF1C(void *arg0, void *arg1, void *arg2, s32 arg3) {
+    s32 fn_803ACF94(void *, void *, s32);
+    void *memmove(void *, const void *, u32);
+    s32 len;
+    s32 total;
+    s32 rep;
+
+    len = M2C_FIELD(arg1, s32 *, 4);
+    total = len + arg3;
+    rep = fn_803ACF94(arg0, arg1, total);
+    if (rep == 0) {
+        return 0;
+    }
+    memmove((u8 *) rep + len + 0xC, arg2, arg3);
+    ((u8 *) rep + total)[0xC] = 0;
+    M2C_FIELD(rep, s32 *, 4) = total;
+    return rep;
+}
+#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 struct VReader {
