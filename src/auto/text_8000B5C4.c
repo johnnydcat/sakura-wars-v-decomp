@@ -4769,12 +4769,12 @@ s32 fn_80031FCC(void) {
 }
 
 void fn_80032304(void *arg0) {
-    M2C_UNK fn_80032318();
+    M2C_UNK fn_80032318(void *);
 
     if (M2C_FIELD(arg0, s32 *, 0) & 0x08000000) {
         return;
     }
-    fn_80032318();
+    fn_80032318(arg0);
 }
 
 void fn_800323B0(void *arg0) {
