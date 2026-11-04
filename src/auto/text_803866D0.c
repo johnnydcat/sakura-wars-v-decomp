@@ -1326,6 +1326,13 @@ void fn_8039D364(s32 arg0) {
     lbl_8056E020[0x3EC / 4] = arg0;
 }
 
+void fn_8039D374(f32 farg0) {
+    extern u8 lbl_8056E4A0[720];
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_FIELD(lbl_8056E4A0, f32 *, 0x4C) = farg0;
+    fn_8039B2D0(1);
+}
+
 f32 fn_8039DF18(f32 farg0) {
     return __fabsf(farg0);
 }
