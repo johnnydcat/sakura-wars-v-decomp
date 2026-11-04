@@ -1865,7 +1865,7 @@ s32 fn_8039ADCC(void) {
 
 #pragma push
 #pragma auto_inline off
-void fn_8039ADDC(s32 *arg0, f32 *arg1) {
+void fn_8039ADDC(s32 *arg0, const f32 *arg1) {
     M2C_UNK fn_802158B4();
     *arg0 = fn_802158B4(*arg1);
 }
