@@ -155,6 +155,22 @@ void fn_80079A10(void *arg0) {
     fn_800B6C20(M2C_FIELD(arg0, s32 *, 0xBC));
 }
 
+#pragma dont_inline on
+M2C_UNK fn_80079A30(void *arg0, s32 arg1) {
+    void *var_r3;
+
+    for (var_r3 = M2C_FIELD(arg0, void **, 0xC4); var_r3 != NULL; var_r3 = M2C_FIELD(var_r3, void **, 0xB0)) {
+        if (arg1 == -1) {
+            return (M2C_UNK)var_r3;
+        }
+        if (arg1 == M2C_FIELD(var_r3, s32 *, 0xA0)) {
+            return (M2C_UNK)var_r3;
+        }
+    }
+    return 0;
+}
+#pragma dont_inline reset
+
 void fn_80079A98(void *arg0, s32 arg1) {
     s32 fn_8000D760(M2C_UNK);
     void fn_80079B64(void *);
@@ -194,20 +210,11 @@ void fn_80079B64(void *arg0) {
     void *src;
     void *param;
     void *dflt;
-    void *temp;
     s32 count;
 
     obj = M2C_FIELD(arg0, void **, 0x218);
     if (obj != NULL) {
-        src = M2C_FIELD(arg0, void **, 0xB4);
-        if (src == NULL) {
-            temp = M2C_FIELD(arg0, void **, 0x214);
-            if (temp != NULL && M2C_FIELD(arg0, u32 *, 0x9C) == 1) {
-                src = (u8 *)temp + 0x9C;
-            } else {
-                src = NULL;
-            }
-        }
+        src = GetBlendSource8007(arg0);
         param = M2C_FIELD(arg0, void **, 0xC8);
         count = M2C_FIELD(param, s32 *, 0x528);
         dflt = (u8 *)param + 0x128;
@@ -391,6 +398,7 @@ void fn_8007BB54(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
+#pragma optimization_level 3
 extern "C" void fn_8007BB70(void *arg0, VNode8007 *arg1) {
     VNode8007 *cur;
     VNode8007 *prev;
