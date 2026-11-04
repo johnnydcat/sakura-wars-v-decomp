@@ -4673,7 +4673,7 @@ void fn_801A0A54(void) {
 #pragma dont_inline off
 #pragma auto_inline off
 static inline s32 entryIsValid(u8 *entry) {
-    if (M2C_FIELD(entry, s32 *, 8) == -1 && M2C_FIELD(entry, s32 *, 4) == 0) {
+    if (M2C_FIELD(entry, u32 *, 8) == 0xFFFFFFFF && M2C_FIELD(entry, u32 *, 4) == 0) {
         return 0;
     }
     return 1;
