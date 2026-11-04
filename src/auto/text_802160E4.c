@@ -5605,8 +5605,7 @@ void fn_8023D5C8(s32 arg0) {
     entry = table->slots;
     for (i = 0; i < 0x20; i++, entry++) {
         if (fn_8021C64C((void *) arg0, entry->name, len) == 0) {
-            struct Slot *hit = table->slots + i;
-            *(hit->name) = 0;
+            *(((u32) table->slots + (i << 4)) + (s8 *) 4) = 0;
             return;
         }
     }
@@ -9438,13 +9437,13 @@ s32 fn_80257EB0(u8 *arg0, void *arg1) {
     } Block80;
     M2C_UNK fn_80257BE8();
     s32 fn_8025A390();
-    Block80 *dst;
+    Block80 *dst = arg1;
+    u8 *src = arg0;
 
     if (fn_8025A390() != 0) {
         return fn_80257BE8(NULL, 0xFF03020C);
     }
-    dst = arg1;
-    *dst = *(Block80 *) (arg0 + 0xB5C);
+    *dst = *(Block80 *) (src + 0xB5C);
     return 0;
 }
 
@@ -12262,7 +12261,7 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
         *arg2 = 1;
         return 0;
     }
-    return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
+    func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
 }
 
 void fn_8027F514(void) {
@@ -13777,6 +13776,22 @@ s32 fn_80285BCC(void *arg0, s32 arg1, s32 *arg2) {
         return 0;
     }
     *arg2 = (fn_802824F0(entry + 2, fn_80282748(2, 3)) >> 4) & 0xF;
+    return 1;
+}
+
+s32 fn_80285EBC(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+    void *fn_8028507C(void *, s32);
+    s32 fn_802824F0();
+    u8 *entry;
+
+    *arg2 = 0;
+    *arg3 = 0;
+    entry = fn_8028507C(arg0, arg1);
+    if (entry == NULL) {
+        return 0;
+    }
+    *arg2 = fn_802824F0(entry + 2, fn_80282748(2, 4));
+    *arg3 = fn_802824F0(entry + 4, fn_80282748(4, 6));
     return 1;
 }
 
