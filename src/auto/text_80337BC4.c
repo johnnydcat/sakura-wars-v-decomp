@@ -171,6 +171,17 @@ void fn_80340DF0(s32 arg0) {
     (lbl_804E8200 + arg0 * 0x578)[0x556] = 1;
 }
 
+void fn_80340E10(s32 arg0, s32 arg1) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern u8 lbl_804E8200[5600];
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    M2C_FIELD(lbl_804E8200 + arg0 * 0x578, s32 *, 0x50C) = arg1;
+    OSRestoreInterrupts(level);
+}
+
 void fn_80341670(void) {
     extern s32 lbl_80570658;
     lbl_80570658 = 1;
