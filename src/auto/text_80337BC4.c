@@ -1546,6 +1546,19 @@ void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     }
 }
 
+void fn_803479D0(s32 arg0, void *arg1) {
+    s32 nandConvertErrorCode();
+    void fn_80347780(u8 *, u32, u32, u32);
+    u8 *temp_r3;
+
+    if (arg0 == 0) {
+        temp_r3 = M2C_FIELD(arg1, u8 **, 0x14);
+        temp_r3[6] = M2C_FIELD(arg1, s32 *, 0x20);
+        fn_80347780(temp_r3 + 7, M2C_FIELD(arg1, u32 *, 0x24), M2C_FIELD(arg1, u32 *, 0x28), M2C_FIELD(arg1, u32 *, 0x2C));
+    }
+    M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
+}
+
 void fn_80348090(s32 arg0, void *arg1) {
     s32 nandConvertErrorCode();
     if (arg0 == 0) {
