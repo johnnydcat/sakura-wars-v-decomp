@@ -914,8 +914,8 @@ s32 fn_8038DB3C(void *arg0, f32 arg1) {
             break;
         }
     }
-    for (i = 0; i < s->n; i++) {
-        if (var_r6 < M2C_FIELD(s->e[i], s16 *, 0x1E)) {
+    for (i = 0; i < M2C_FIELD(arg0, s16 *, 0xC); i++) {
+        if (M2C_FIELD(s->e[i], s16 *, 0x1E) > var_r6) {
             if (i > 0) {
                 i--;
             }
