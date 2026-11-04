@@ -84,13 +84,11 @@ static inline void *FindObject(s32 id) {
     return (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, id, 0);
 }
 
-static inline s32 Slot60_IsEmpty(void *arg0, s32 index) {
-    return M2C_FIELD((u8 *) arg0 + (index << 2), s32 *, 0x60) <= 0;
-}
-
-static inline s32 Flag4_IsSet(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4) & 1;
-}
+typedef struct UnkFlags {
+    u32 pad0 : 30;
+    u32 bit30 : 1;
+    u32 bit31 : 1;
+} UnkFlags;
 
 static inline void Actor_CallC8D28(void *arg0) {
     M2C_UNK fn_801C8D28();
