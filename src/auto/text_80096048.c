@@ -671,7 +671,7 @@ extern "C" s32 fn_80096F90(s32 arg0, Msg *msg) {
 
 #pragma use_lmw_stmw on
 s32 fn_800972B8(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
-    Af8Ret fn_80096AF8(void *, s32, void *, s32);
+    void fn_80096AF8(void *, s32, void *, s32);
     void fn_800973F4(void *, s32);
     void fn_800974A4(void *);
     s32 i;
