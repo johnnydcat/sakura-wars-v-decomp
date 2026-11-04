@@ -370,6 +370,15 @@ s32 fn_802A8950(void *arg0) {
     return 1;
 }
 
+static inline void set_vtables_802A8CA0(void *arg0) {
+    extern void *lbl_80415E00[];
+
+    M2C_FIELD(arg0, void ***, 0) = lbl_80415E00;
+    M2C_FIELD(arg0, s32 *, 0xB4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
+    M2C_FIELD(arg0, void ***, 0xBC) = lbl_80415E00 + 9;
+}
+
 void *fn_802A8CA0(void *arg0) {
     typedef struct {
         u8 pad[0x178];
