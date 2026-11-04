@@ -49,12 +49,12 @@ M2C_UNK fn_8006FA7C(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_8006FA9C(void *arg0) {
-    s32 i;
     s32 ofs;
+    s32 i;
     Obj *obj;
 
     if (M2C_FIELD(arg0, u8 **, 0x94) != NULL) {
-        for (i = 0, ofs = 0; i < M2C_FIELD(arg0, s32 *, 0x98); i++, ofs += 0x14) {
+        for (i = 0, ofs = 0; i < M2C_FIELD(arg0, s32 *, 0x98); ofs += 0x14, i++) {
             fn_8006FB64(arg0, M2C_FIELD(arg0, u8 **, 0x94) + ofs);
         }
     }
