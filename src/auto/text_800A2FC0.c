@@ -2783,6 +2783,21 @@ s32 fn_800BF478(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = arg1;
     return 1;
 }
+
+M2C_UNK fn_800BF4E8(void *arg0) {
+    M2C_UNK fn_800179FC(s32, void *, ...);
+    extern u8 lbl_803B9758[];
+
+    if (M2C_FIELD(arg0, s32 *, 0x64) != 2) {
+        fn_800179FC((s32) arg0, lbl_803B9758);
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x68) = 1;
+    M2C_FIELD(arg0, s32 *, 0x64) = 3;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    return 1;
+}
+
 #pragma dont_inline off
 
 s32 fn_800BF544(void *arg0) {
