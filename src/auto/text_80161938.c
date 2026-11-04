@@ -496,6 +496,28 @@ void fn_801658C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
 }
 
+M2C_UNK fn_80165EDC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80165F88(s32, s32);
+    s32 fn_801CD488(s32, void *);
+    void *fn_8001787C(s32);
+    void *fn_8015EFE8(void *, s32, const char *, s32);
+    extern void *lbl_8056FFBC;
+    extern const char lbl_803C0978[];
+    const char *name;
+    s32 id;
+    void *obj;
+
+    fn_80165F88(arg0, arg1);
+    name = lbl_803C0978 + 0xA7;
+    id = fn_801CD488(arg1, M2C_FIELD(lbl_8056FFBC, void **, 0x68));
+    obj = fn_8001787C(0x5C);
+    if (obj != NULL) {
+        obj = fn_8015EFE8(obj, arg0, name, id);
+    }
+    M2C_FIELD(arg0 + arg1 * 4, void **, 0x5C) = obj;
+    fn_8000ECA8(lbl_803C0978 + 0xB4, id);
+}
+
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80165F88(s32 arg0, s32 arg1) {
     extern const char lbl_803C0978[];
