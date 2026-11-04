@@ -14598,8 +14598,8 @@ extern "C" void fn_8014781C(void *arg0) {
 #pragma cplusplus reset
 
 void fn_80147848(void *arg0) {
-    M2C_UNK fn_80147880();
-    fn_80147880();
+    void fn_80147880(void *);
+    fn_80147880(arg0);
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xF7FFFFFF);
 }
 
