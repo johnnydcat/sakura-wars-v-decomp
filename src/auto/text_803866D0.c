@@ -3161,6 +3161,16 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return arg1;
 }
 
+void fn_8039F0B8(void) {
+    void fn_8039F224(s32);
+    void fn_8039F234(s32);
+    extern s32 lbl_80570BE0;
+
+    lbl_80570BE0 = 1;
+    fn_8039F234(0xC);
+    fn_8039F224(-1);
+}
+
 #pragma dont_inline off
 
 void fn_8039F0EC(void) {
