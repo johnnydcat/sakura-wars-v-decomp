@@ -92,7 +92,7 @@ void *fn_801E0474(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801E2010();
+void fn_801E2010(void *);
 
 void *fn_801E0550(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
@@ -101,7 +101,7 @@ void *fn_801E0550(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_804087E0;
-        fn_801E2010(arg0, lbl_804087E0);
+        fn_801E2010(arg0);
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
