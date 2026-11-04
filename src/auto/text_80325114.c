@@ -2,6 +2,24 @@
 #include "common.h"
 
 typedef struct {
+    f32 x;
+    f32 y;
+} Pair32;
+
+typedef struct {
+    Pair32 v[4];
+} Quad32;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 pad2[2];
+    Quad32 *unk4;
+} QuadBuf;
+
+extern s32 lbl_804E73B8[2];
+
+typedef struct {
     u8 pad0[0x4C];
     u32 unk4C_0 : 4;
     u32 unk4C_4 : 4;
@@ -116,6 +134,23 @@ void fn_80326300(s32 arg0, s32 arg1) {
     sp8 = arg0 + 4;
     fn_803311B0(arg0, &sp8, arg1 + 4);
 }
+
+#pragma cplusplus off
+void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
+    struct It { void *p; } end, it;
+    u8 *obj;
+
+    end.p = &arg0->head;
+    for (it.p = arg0->head; it.p != end.p; it.p = M2C_FIELD(it.p, void **, 0)) {
+        obj = (u8 *) it.p - 4;
+        if (fn_80325120(obj + 0x18, arg1) != 0) {
+            return obj;
+        }
+    }
+    return NULL;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -355,7 +390,12 @@ void fn_8032A660(void) {
 
 #pragma cplusplus on
 extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
-    return arg1 == 0x10 ? M2C_FIELD(arg0, u8 *, 0xCD) : arg0->s11(arg1);
+    switch (arg1) {
+    case 0x10:
+        return M2C_FIELD(arg0, u8 *, 0xCD);
+    default:
+        return arg0->s11(arg1);
+    }
 }
 #pragma cplusplus reset
 
