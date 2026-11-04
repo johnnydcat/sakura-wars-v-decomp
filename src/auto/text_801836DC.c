@@ -6210,6 +6210,28 @@ s32 fn_801BF10C(void *arg0) {
     return fn_801BEDF0() < M2C_FIELD(arg0, s16 *, 0x7A);
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_801BFF68(void *arg0, s32 arg1) {
+    extern void *lbl_8056FFBC;
+    s32 flags;
+
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x60) == 0) {
+        return 0;
+    }
+    flags = M2C_FIELD(arg0, s32 *, 0x54);
+    if (!(flags & 0x10000)) {
+        return 0;
+    }
+    if ((M2C_FIELD(arg0, s32 *, 0xAC) & 1) && !(flags & 0x1000)) {
+        return 0;
+    }
+    if (arg1 != 0 && ((ActorVt *) arg0)->v25() == 0) {
+        return 0;
+    }
+    return 1;
+}
+#pragma cplusplus reset
+
 void fn_801C0370(void *arg0) {
     M2C_UNK fn_8036AF3C(s32, f32);
     M2C_UNK fn_8036AF68(s32, f32);
