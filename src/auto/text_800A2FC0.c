@@ -406,9 +406,10 @@ s32 fn_800A51CC(void *arg0, s32 arg1) {
 }
 
 void fn_800A55D0(void *arg0, void *arg1, s32 arg2) {
-    M2C_UNK fn_8009AE54(void *, s32);
+    M2C_UNK fn_8009AE54(void *, Elem14 *);
+    Elem14 *p = M2C_FIELD(arg1, Elem14 **, 0x3C) + arg2;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    fn_8009AE54(arg0, M2C_FIELD(arg1, s32 *, 0x3C) + arg2 * 0x14);
+    fn_8009AE54(arg0, p);
 }
 
 s32 fn_800A6B18(void) {
