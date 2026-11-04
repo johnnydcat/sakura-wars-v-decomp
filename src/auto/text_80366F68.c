@@ -2780,6 +2780,46 @@ void fn_8036E29C(void) {
     lbl_80570A00 = 0;
 }
 
+s32 fn_8036E2B0(void) {
+    void *fn_80362AA4(s32, s32, s32);
+    s32 fn_80372F34(s32);
+    M2C_UNK fn_8036E17C();
+    extern s32 lbl_805709A0;
+    extern s32 lbl_805709F8;
+    extern s32 lbl_805709FC;
+    extern s32 lbl_80570A00;
+    void *obj;
+    s32 ctx;
+    s32 mgr;
+
+    mgr = lbl_805709A0;
+    obj = fn_80362AA4(mgr, 7, 2);
+    if (obj == NULL) {
+        return 0;
+    }
+    ctx = fn_80372F34(0x18);
+    if (ctx == 0) {
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = NULL;
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = 0;
+        return 0;
+    }
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = (void *) fn_8036E17C;
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = ctx;
+    M2C_FIELD(mgr, s32 *, 0x124) = 1;
+    M2C_FIELD(ctx, s32 *, 8) = M2C_FIELD(mgr, s32 *, 0x120);
+    M2C_FIELD(mgr, s32 *, 0x184) = 1;
+    fn_80369F88((Struct80369F88 *) M2C_FIELD(mgr, s32 *, 0x180));
+    M2C_FIELD(ctx, s32 *, 0xC) = M2C_FIELD(mgr, s32 *, 0x180);
+    M2C_FIELD(ctx, s32 *, 0) = 0;
+    M2C_FIELD(ctx, s32 *, 4) = 0;
+    M2C_FIELD(ctx, s32 *, 0x10) = 0;
+    M2C_FIELD(ctx, s32 *, 0x14) = 0;
+    lbl_805709F8 = 1;
+    lbl_805709FC = ctx;
+    lbl_80570A00 = 0;
+    return 1;
+}
+
 s32 fn_8036E3A4(void) {
     void fn_80392908(s32);
     extern s32 lbl_80570A00;
@@ -3760,6 +3800,32 @@ void fn_803700CC(void *arg0, void *arg1, s32 arg2, f32 farg0) {
         fn_803968D4(arg1, ((LazyMesh *) arg0)->unk3C, ((LazyMesh *) arg0)->unk70, ((LazyMesh *) arg0)->unk5C, arg2, ((LazyMesh *) arg0)->unk6C, farg0);
     } else {
         fn_80396A94(arg1, ((LazyMesh *) arg0)->unk3C, ((LazyMesh *) arg0)->unk78, arg2, farg0);
+    }
+}
+
+void fn_80370188(void) {
+    extern PoolNode lbl_8050D280[];
+    extern PoolNode *lbl_80570A08;
+    extern PoolNode *lbl_80570A0C;
+    extern PoolNode *lbl_80570A10;
+    PoolNode *node;
+    s32 i;
+
+    lbl_80570A0C = NULL;
+    lbl_80570A10 = NULL;
+    lbl_80570A08 = NULL;
+    node = lbl_8050D280;
+    for (i = 0; i < 32; i++) {
+        node->unk0 = i + 1;
+        node->state = 0;
+        node->unk4 = 0;
+        node->prev = NULL;
+        node->next = lbl_80570A08;
+        if (lbl_80570A08 != NULL) {
+            lbl_80570A08->prev = node;
+        }
+        lbl_80570A08 = node;
+        node++;
     }
 }
 
@@ -9293,6 +9359,49 @@ void fn_80383FCC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x20) = lbl_80570AC0;
     lbl_80570AC4(arg0);
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80384414(void *arg0, void *arg1, s32 arg2) {
+    typedef struct { u8 pad[0xC]; } Sub;
+    typedef struct { s32 f0; u32 key; u32 count; Sub *subs; } Item;
+    typedef struct { u32 count; Item *items; } Table;
+    s32 fn_80383FE0(void *, Sub *, s32);
+    s32 result;
+    u32 i;
+    u32 mask;
+    u32 match;
+    Item *item;
+    u32 j;
+    u32 tag;
+    u32 key;
+    Table *table;
+
+    if (arg0 == NULL) {
+        return 0;
+    }
+    table = arg1;
+    mask = M2C_FIELD(M2C_FIELD(arg0, void **, 0x74), u32 *, 8);
+    match = M2C_FIELD(M2C_FIELD(arg0, void **, 0x74), u32 *, 0xC);
+    result = 0;
+    for (i = 0; i < table->count; i++) {
+        item = &table->items[i];
+        tag = item->key;
+        key = __lwbrx(&tag, 0);
+        if (match == (key & mask)) {
+            M2C_FIELD(arg0, u32 *, 0x70) = key;
+            for (j = 0; j < item->count; j++) {
+                if (fn_80383FE0(arg0, &item->subs[j], arg2) != 0) {
+                    if (fn_80383F80() != 0) {
+                        return 1;
+                    }
+                    result = 1;
+                }
+            }
+        }
+    }
+    return result;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
