@@ -553,12 +553,13 @@ s32 fn_801E96A0(void *arg0) {
     return -1;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_801E98FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800179FC(void *, void *, ...);
     s32 fn_801F50F0(void *);
     extern u8 lbl_803C6320[];
-    s32 i;
     s32 found;
+    s32 i;
     void *p;
 
     found = -1;
