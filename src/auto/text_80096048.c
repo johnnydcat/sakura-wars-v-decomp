@@ -1,6 +1,8 @@
 /* Functions from 0x80096048 to 0x800977EC, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma function_align 4
+
 typedef struct FactoryEntry {
     s32 (*create)(s32);
     u32 id;
@@ -313,6 +315,34 @@ s32 fn_800965E8(FactoryTable *arg0, s32 arg1, u32 arg2) {
     }
     return 0;
 }
+
+#pragma use_lmw_stmw on
+extern "C" void fn_8009663C(void *arg0, s32 arg1, void (*arg2)(s32)) {
+    FactoryTable *table = (FactoryTable *) arg0;
+    s32 i;
+    FactoryEntry *entries;
+
+    for (i = 0; i < table->count; i++) {
+        if ((u32) arg1 == table->entries[i].id) {
+            table->entries[i].create = (s32 (*)(s32)) arg2;
+            return;
+        }
+    }
+    while (table->count >= table->capacity) {
+        entries = (FactoryEntry *) fn_8000D7B8((table->capacity + 10) * 8);
+        fn_8037EDD0(entries, table->entries, table->count * 8);
+        if (table->entries != 0) {
+            fn_8000D82C((s32) table->entries);
+            table->entries = 0;
+        }
+        table->entries = entries;
+        table->capacity += 10;
+    }
+    table->entries[table->count].id = arg1;
+    table->entries[table->count].create = (s32 (*)(s32)) arg2;
+    table->count++;
+}
+#pragma use_lmw_stmw reset
 
 void fn_80096738(void *arg0) {
     fn_8009663C(arg0, 1, fn_800967C0);
