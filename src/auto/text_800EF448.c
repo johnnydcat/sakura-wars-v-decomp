@@ -14048,6 +14048,16 @@ void fn_8014801C(void) {
 
 }
 
+void fn_80148020(void *arg0, void *arg1) {
+    M2C_UNK fn_80148220(void *);
+
+    if (arg1 != NULL) {
+        M2C_FIELD(arg0, s32 *, 0x48) = 1;
+        M2C_FIELD(arg0, s32 *, 0x194) = M2C_FIELD(arg1, s32 *, 0x90);
+        fn_80148220(arg0);
+    }
+}
+
 s32 fn_80148070(void *arg0) {
     return *M2C_FIELD(arg0, s32 **, 0x60);
 }
