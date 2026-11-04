@@ -28,10 +28,6 @@ extern "C" void fn_801EBB88(void *arg0);
 extern "C" M2C_UNK fn_8000D810(void *);
 #pragma cplusplus off
 
-static inline s32 SetFlag4(s32 flags) {
-    return flags | 4;
-}
-
 typedef struct SlotRec {
     s32 unk0;
     u8 pad4[0xC];
@@ -53,20 +49,26 @@ void *fn_801E0474(void *arg0, s32 arg1) {
     extern f32 lbl_80573ED4;
     extern const f32 lbl_80573ED8;
     extern f32 lbl_80573EDC;
-    s32 zero;
-    s32 flag;
     f32 d;
     f32 c;
     f32 b;
     f32 a;
+    s32 zero;
+    union {
+        s32 raw;
+        struct {
+            u32 hi : 29;
+            u32 bit2 : 1;
+            u32 lo : 2;
+        } b;
+    } flag;
 
     fn_80093C3C(arg0, arg1, 0x1013);
-    zero = 0;
-    a = lbl_80573ED0;
-    b = lbl_80573ED4;
-    c = lbl_80573ED8;
     d = lbl_80573EDC;
-    flag = (zero & ~4) | 4;
+    c = lbl_80573ED8;
+    b = lbl_80573ED4;
+    a = lbl_80573ED0;
+    zero = 0;
     M2C_FIELD(arg0, void **, 0x10) = lbl_804087E0;
     M2C_FIELD(arg0, s32 *, 0x0) = 0x54434D41;
     M2C_FIELD(arg0, s32 *, 0x94) = zero;
@@ -82,7 +84,9 @@ void *fn_801E0474(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xBC) = zero;
     M2C_FIELD(arg0, f32 *, 0xEC) = a;
     M2C_FIELD(arg0, s32 *, 0xB8) = zero;
-    M2C_FIELD(arg0, s32 *, 0xE8) = flag;
+    flag.raw = zero;
+    flag.b.bit2 = 1;
+    M2C_FIELD(arg0, s32 *, 0xE8) = flag.raw;
     M2C_FIELD(arg0, f32 *, 0xF4) = b;
     M2C_FIELD(arg0, f32 *, 0xF8) = c;
     M2C_FIELD(arg0, f32 *, 0xFC) = d;
