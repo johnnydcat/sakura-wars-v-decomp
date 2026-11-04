@@ -26,3 +26,14 @@ static Vec3 lbl_803EA460 = { 1, 1, 1 };
 static Vec3 lbl_803EA46C = { 1, 1, 1 };
 static Vec3 lbl_803EA478 = { 1, 1, 1 };
 extern const Vec3 lbl_803C9750;
+
+#pragma use_lmw_stmw on
+void fn_8008E15C(void) {
+    lbl_803EA230.entries[0].pos = lbl_803EA448;
+    lbl_803EA230.entries[1].pos = lbl_803EA454;
+    lbl_803EA230.entries[2].pos = lbl_803EA460;
+    lbl_803EA230.entries[3].pos = lbl_803EA46C;
+    lbl_803EA230.entries[4].pos = lbl_803EA478;
+    lbl_803EA230.entries[5].pos = lbl_803C9750;
+}
+#pragma use_lmw_stmw reset
