@@ -1454,6 +1454,15 @@ void fn_803134D0(s32 arg0) {
     ((struct { u16 r0; u16 a : 12; u16 b : 1; u16 c : 3; } *)__peReg)->b = arg0;
 }
 
+void fn_803134F0(u32 arg0, u32 arg1) {
+    extern volatile u16 *__peReg;
+    u32 reg = 0;
+
+    reg = __rlwimi(reg, arg1, 0, 24, 31);
+    reg = __rlwimi(reg, arg0, 8, 23, 23);
+    __peReg[2] = reg;
+}
+
 void fn_80313510(s32 arg0) {
     extern volatile u16 *__peReg;
     ((struct { u16 r0; u16 a : 13; u16 b : 1; u16 c : 2; } *)__peReg)->b = arg0;
