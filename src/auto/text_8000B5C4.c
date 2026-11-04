@@ -5665,9 +5665,7 @@ extern "C" void fn_800211C4(void *arg0) {
     node = M2C_FIELD(arg0, DelObj4 **, 0xC8);
     while (node != NULL) {
         next = M2C_FIELD(node, DelObj4 **, 0x1C);
-        if (node != NULL) {
-            delete node;
-        }
+        delete node;
         node = next;
     }
     M2C_FIELD(arg0, void **, 0xC8) = NULL;
@@ -14640,18 +14638,16 @@ void fn_800580C4(void *arg0) {
 M2C_UNK fn_80058134(void *arg0) {
     M2C_UNK fn_8036AF20(s32, s32);
     M2C_UNK fn_8036B8D0(s32, s32);
-    s32 v;
+    void *v;
 
     M2C_FIELD(arg0, f32 *, 0x44) = SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C));
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x2C) == 8) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34);
+    v = M2C_FIELD(arg0, void **, 0x28);
+    if (M2C_FIELD(v, s32 *, 0x2C) == 8) {
+        M2C_FIELD(v, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x40);
-    } else {
-        v = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20);
-        if (v != 0) {
-            fn_8036AF20(v, M2C_FIELD(arg0, s32 *, 0x34));
-            fn_8036B8D0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x40));
-        }
+    } else if (M2C_FIELD(v, s32 *, 0x20) != 0) {
+        fn_8036AF20(M2C_FIELD(v, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x34));
+        fn_8036B8D0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x40));
     }
 }
 
