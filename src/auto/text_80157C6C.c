@@ -1,6 +1,14 @@
 /* Functions from 0x80157C6C to 0x8015EF98, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct DelObj8015 {
+    u8 pad[0x10];
+    virtual ~DelObj8015();
+};
+extern "C" M2C_UNK fn_8000D82C(void *);
+#pragma cplusplus off
+
 void fn_80157C6C(s32 arg0) {
     M2C_UNK fn_8015709C(s32);
     fn_8015709C(arg0 - 0x34);
@@ -81,7 +89,7 @@ void fn_8015C030(void *arg0) {
     f32 fn_8015A540(void *, f32);
     extern f32 lbl_805730A0;
 
-    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x80)) {
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x80)) {
         fn_8015A540(arg0, lbl_805730A0);
         return;
     }
@@ -114,6 +122,27 @@ void fn_8015C39C(void) {
 
     fn_8015AEB4();
     lbl_80402718[1].flag = 1;
+}
+
+void fn_8015C4A0(void *arg0) {
+    s32 i;
+
+    M2C_FIELD(arg0, s32 *, 0x19C) = M2C_FIELD(arg0, s32 *, 0x198);
+    for (i = 0; i < 5; i++) {
+        lbl_80402718[i].flag = 1;
+    }
+}
+
+void fn_8015C4D0(void *arg0) {
+    M2C_UNK fn_8015B170(void *, s32);
+    s32 fn_8019F284(s32, s32);
+    extern s32 lbl_8056FFBC;
+    s32 i;
+
+    fn_8015B170(arg0, fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x19C)));
+    for (i = 0; i < 5; i++) {
+        lbl_80402718[i].flag = 0;
+    }
 }
 
 void *fn_8015CC40(void *arg0, s32 arg1) {
@@ -196,12 +225,16 @@ void fn_8015DC10(void *arg0) {
     M2C_UNK fn_8014B6A0();
     M2C_UNK fn_80164E5C(s32);
     u32 i;
+    s32 v;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
-    case 7:
+    v = M2C_FIELD(arg0, s32 *, 0x4C);
+    if (v == 7) {
+        return;
+    }
+    switch (v) {
     case 0:
     case 1:
         return;
@@ -225,8 +258,10 @@ void fn_8015DCB0(void *arg0) {
         return;
     }
     v = M2C_FIELD(arg0, s32 *, 0x4C);
+    if (v == 7) {
+        return;
+    }
     switch (v) {
-    case 7:
     case 0:
     case 1:
         return;
