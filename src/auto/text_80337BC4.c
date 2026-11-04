@@ -7521,7 +7521,7 @@ s32 fn_8035FE84(s32 *arg0, s32 *arg1) {
 }
 
 void *fn_8035FF34(void *arg0, s32 arg1) {
-    M2C_UNK fn_803624D8(void *, s32);
+    M2C_UNK fn_803624D8();
     void fn_803600DC(void *);
     void fn_8036011C(void *);
     M2C_UNK fn_80360198(void *, s32);
