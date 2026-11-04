@@ -2062,7 +2062,7 @@ M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
     return fn_80230D1C(arg0) == 5;
 }
 
-M2C_UNK fn_8001345C(s32 arg0, s32 arg1) {
+M2C_UNK fn_8001345C(TMP_SIG) {
     M2C_UNK fn_80012DF4(s32, s32);
 
     if (arg1 < 0) {
