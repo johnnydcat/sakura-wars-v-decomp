@@ -3610,6 +3610,17 @@ void fn_801A2834(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
+void *fn_801A2BD0(void *arg0) {
+    M2C_UNK fn_800177E8();
+    extern u8 lbl_80406338[];
+
+    fn_800177E8(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80406338;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    return arg0;
+}
+
 void fn_801A2C18(void *arg0) {
     M2C_UNK fn_801A30D0();
     fn_801A30D0();
