@@ -117,6 +117,21 @@ void fn_803394E0(s32 arg0) {
     lbl_804E7438[v] = -1;
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_80339510(void *arg0) {
+    extern s8 lbl_804E7428[16];
+    extern s8 lbl_804E7438[96];
+    s32 v;
+
+    v = lbl_804E7438[(s32) arg0];
+    if (v >= 0) {
+        lbl_804E7438[(s32) arg0] = -1;
+        lbl_804E7428[v] = -1;
+    }
+}
+#pragma pop
+
 void fn_803396B0(void) {
     extern s32 lbl_804E7AEC[8];
     extern s32 lbl_804E7FB0[8];
@@ -873,6 +888,28 @@ s32 fn_803507B0(s32 arg0) {
     extern s32 *InterruptHandlerTable_80570750;
 
     return InterruptHandlerTable_80570750[arg0];
+}
+
+M2C_UNK __OSUnmaskInterrupts(M2C_UNK global) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    u32 SetInterruptMask(u32, u32);
+    s32 enabled;
+    u32 prev;
+    u32 current;
+    u32 mask;
+
+    enabled = OSDisableInterrupts();
+    prev = *(u32 *) 0x800000C4;
+    current = *(u32 *) 0x800000C8;
+    mask = global & (prev | current);
+    global = prev & ~global;
+    *(u32 *) 0x800000C4 = global;
+    while (mask != 0) {
+        mask = SetInterruptMask(mask, global | current);
+    }
+    OSRestoreInterrupts(enabled);
+    return prev;
 }
 
 void __OSModuleInit(void) {
