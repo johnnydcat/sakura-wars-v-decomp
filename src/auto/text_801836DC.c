@@ -105,11 +105,6 @@ struct UpdateObj {
     virtual void v01();
     virtual void v02(s32 arg);
 };
-
-struct NodeObj {
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual void v03(s32 arg);
-};
 #pragma cplusplus reset
 typedef struct {
     union {
