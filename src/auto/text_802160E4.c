@@ -32,10 +32,14 @@ static inline void TRKDoStep(void) {
 }
 
 static inline s32 inline_80272890(void *arg0) {
+    s32 ret;
+
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        return M2C_FIELD(arg0, s32 *, 0x18);
+        ret = M2C_FIELD(arg0, s32 *, 0x18);
+    } else {
+        ret = -1;
     }
-    return -1;
+    return ret;
 }
 
 static inline s32 inline_8025A390(void *arg0) {
