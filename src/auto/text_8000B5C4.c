@@ -3106,6 +3106,29 @@ void fn_80015CE4(void) {
     fn_80372E6C();
 }
 
+#pragma cplusplus on
+extern "C" s32 lbl_8056FD14;
+extern "C" s32 lbl_8056FD10;
+extern "C" char lbl_803B72F0[];
+extern "C" M2C_UNK fn_8000ECA8(const void *, ...);
+extern "C" s32 fn_80015D0C(void) {
+    VTask *task = (VTask *) lbl_8056FD14;
+    DelObj10 *obj = (DelObj10 *) lbl_8056FD10;
+
+    if (task != NULL) {
+        task->v11();
+        lbl_8056FD14 = 0;
+    }
+    obj = (DelObj10 *) lbl_8056FD10;
+    if (obj != NULL) {
+        delete obj;
+        lbl_8056FD10 = 0;
+    }
+    fn_8000ECA8(lbl_803B72F0 + 0x44);
+    return 1;
+}
+#pragma cplusplus reset
+
 void fn_80015D90(void) {
     extern s32 lbl_8056FD18;
     extern s32 lbl_8056FD1C;
