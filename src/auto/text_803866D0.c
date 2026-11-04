@@ -5230,6 +5230,21 @@ void fn_803AB0E0(void *arg0) {
     }
 }
 
+s32 fn_803AB394(u8 *arg0) {
+    u32 x;
+    u32 off;
+
+    if (arg0 == NULL) {
+        return 0;
+    }
+    if (*(u32 *) arg0 != 0x43434F4C) {
+        return 0;
+    }
+    x = *(u32 *) (arg0 + 8);
+    off = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    return *(s32 *) (arg0 + off);
+}
+
 void *fn_803AB3DC(u8 *arg0, u32 arg1) {
     u32 x;
     u32 off;
