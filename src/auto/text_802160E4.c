@@ -8630,10 +8630,12 @@ s32 fn_8027A60C(void *arg0) {
 }
 
 void fn_8027A614(void *arg0) {
-    s32 count = M2C_FIELD(arg0, s32 *, 0x27EC);
-    s32 *entry = (s32 *) ((u8 *) arg0 + 0x27F8);
+    s32 *entry;
+    s32 count;
     s32 i;
 
+    count = M2C_FIELD(arg0, s32 *, 0x27EC);
+    entry = (s32 *) ((u8 *) arg0 + 0x27F8);
     for (i = 0; i < count; i++) {
         if (entry[0] == 2 || entry[0] == 4) {
             entry[0x3F] = 1;
