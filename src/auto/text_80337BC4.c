@@ -1189,6 +1189,12 @@ u32 OSGetResetCode(void) {
     return *(u32 *) 0xCC003024 >> 3;
 }
 
+void OSResetSystem(void) {
+    void OSPanic(const char *, s32, const char *, ...);
+
+    OSPanic("OSReset.c", 0x4A1, "OSResetSystem() is obsoleted. It doesn't work any longer.\n");
+}
+
 s32 __OSSyncSram(void) {
     return M2C_FIELD(Scb_804EE300, s32 *, 0x4C);
 }
