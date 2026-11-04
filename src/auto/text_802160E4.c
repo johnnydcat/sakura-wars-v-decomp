@@ -1462,6 +1462,32 @@ s32 fn_802269FC(void *arg0, void *arg1, u32 arg2) {
     return err;
 }
 
+s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) {
+    u8 *p = (u8 *) arg1;
+    s32 i;
+    s32 err;
+    u32 pos;
+    u8 c;
+
+    i = 0;
+    err = 0;
+    while (err == 0 && i < arg2) {
+        pos = M2C_FIELD(arg0, u32 *, 0x8);
+        c = *p;
+        if (pos >= 0x880) {
+            err = 0x301;
+        } else {
+            ((u8 *) arg0 + pos)[0xC] = c;
+            err = 0;
+            M2C_FIELD(arg0, u32 *, 0x8) = pos + 1;
+            M2C_FIELD(arg0, s32 *, 0x4) += 1;
+        }
+        i++;
+        p++;
+    }
+    return err;
+}
+
 s32 fn_80227004(void) {
     extern s32 lbl_805700D4;
     return lbl_805700D4;
@@ -5644,6 +5670,13 @@ s32 fn_8026F7CC(void) {
 }
 
 s32 fn_8026F8D4(void) {
+    return 0;
+}
+
+s32 fn_8026F8DC(s32 arg0) {
+    s32 fn_8027E748(s32, s32);
+
+    fn_8027E748(arg0, 6);
     return 0;
 }
 
