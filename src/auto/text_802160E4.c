@@ -5303,6 +5303,27 @@ void fn_8023E840(s32 arg0, s32 arg1) {
     lbl_80454E34[0] = arg1;
 }
 
+s32 fn_8023ECFC(void *arg0) {
+    extern s32 lbl_80454E30[];
+    extern s32 lbl_80454E34[];
+    extern const u8 lbl_803CC7D0[];
+    void (*func)(s32, const u8 *, s32);
+    s32 (*method)(s32, s32, s32, s32);
+
+    if (arg0 == NULL) {
+        func = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
+        if (func != NULL) {
+            func(lbl_80454E34[0], lbl_803CC7D0 + 0xB7D, 0);
+        }
+        return 0;
+    }
+    method = M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(s32, s32, s32, s32), 0x60);
+    if (method != NULL) {
+        return method(M2C_FIELD(arg0, s32 *, 4), 0x190, 0, 0);
+    }
+    return 1;
+}
+
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
@@ -13119,18 +13140,16 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     arg0[0] = 1;
 }
 
-void fn_80287BC4(s32 *arg0) {
+void fn_80287BC4(u8 *arg0) {
     void fn_80287EEC(s32 *);
     void fn_80287D44(s32 *);
     extern u8 lbl_8048A048[1320];
-    s32 *temp_r3;
     s32 *temp_r31;
 
     if (arg0 != NULL) {
-        arg0[0] = 0;
-        temp_r3 = M2C_FIELD(arg0, s32 **, 0x24);
-        temp_r31 = M2C_FIELD(arg0, s32 **, 0x30);
-        fn_80287EEC(temp_r3);
+        *(s32 *) arg0 = 0;
+        temp_r31 = *(s32 **) (arg0 + 0x30);
+        fn_80287EEC(*(s32 **) (arg0 + 0x24));
         fn_80287D44(temp_r31);
         M2C_FIELD(lbl_8048A048, s32 *, 0) -= 1;
     }
