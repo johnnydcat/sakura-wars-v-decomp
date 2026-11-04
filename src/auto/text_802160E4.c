@@ -722,12 +722,12 @@ s32 fn_8022947C(void) {
 
 void fn_80229570(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
+    u32 base = (u32) arg1 << 21;
+    u32 insn = base | 0xE0030000;
     u32 code[10] = {
         0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000,
         0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000,
     };
-    u32 base = (u32) arg1 << 21;
-    u32 insn = base | 0xE0030000;
 
     if (arg2 != 0) {
         insn = base | 0xF0030000;
@@ -832,7 +832,6 @@ void fn_80229948(void) {
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_8022B988();
-    extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = &lbl_8044E4F0;
 
     if (--p->count == 0) {
@@ -3289,6 +3288,11 @@ s32 fn_80253370(void *arg0) {
         var_r3 = 2;
     }
     return var_r3;
+}
+
+void fn_80253774(s32 arg0) {
+    M2C_UNK fn_8027E418(s32, M2C_UNK, s32);
+    fn_8027E418(0, 0x3D, arg0);
 }
 
 void fn_8025449C(void *arg0, s32 arg1) {
