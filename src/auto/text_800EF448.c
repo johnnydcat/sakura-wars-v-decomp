@@ -6038,6 +6038,15 @@ void *fn_80111B10(void *arg0) {
     return arg0;
 }
 
+s32 fn_80111D70(void *arg0, void *arg1) {
+    s32 fn_801A7E28();
+
+    if (M2C_FIELD(arg1, u32 *, 0x454) == 1) {
+        return fn_801A7E28();
+    }
+    return 0;
+}
+
 #pragma dont_inline on
 s32 fn_801123D0(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
@@ -8257,11 +8266,12 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2A:
         M2C_FIELD(arg0, s32 *, 0x48) &= ~0x10;
-        break;
+        return;
     case 0x2B:
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
-        break;
+    default:
+        return;
     }
 }
 #pragma cplusplus reset
