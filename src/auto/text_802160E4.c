@@ -3844,6 +3844,21 @@ s32 fn_802379C8(u8 *arg0, s32 arg1, s16 *arg2) {
     return -1;
 }
 
+s32 fn_80237B70(u16 *arg0, s32 arg1, u8 *arg2, u8 *arg3) {
+    if (arg1 < 0x14) {
+        return -1;
+    }
+    if (arg0[0] != 0x8000) {
+        return -2;
+    }
+    if (((s16 *) arg0)[1] < 0x10) {
+        return -1;
+    }
+    *arg2 = ((u8 *) arg0)[0x12];
+    *arg3 = ((u8 *) arg0)[0x13];
+    return 0;
+}
+
 s32 fn_80237F30(u16 *arg0, s32 arg1, s16 *arg2) {
     if (arg1 < 0x10) {
         return -1;
