@@ -904,6 +904,31 @@ s32 fn_8000D614(void) {
     return 0x960;
 }
 
+char *fn_8000D61C(void) {
+    s32 fn_800119AC(void);
+    s32 fn_800119B4(void);
+    extern u8 lbl_803DF3B0[];
+    char *var_r31;
+
+    var_r31 = NULL;
+    if (fn_800119AC() > 2) {
+        var_r31 = M2C_FIELD(fn_800119B4(), char **, 8);
+    } else {
+        switch ((u32) fn_8000D5C4()) {
+        case 2:
+            var_r31 = (char *) lbl_803DF3B0;
+            break;
+        case 1:
+            var_r31 = (char *) lbl_803DF3B0 + 2;
+            break;
+        case 3:
+            var_r31 = (char *) lbl_803DF3B0 + 0x16;
+            break;
+        }
+    }
+    return var_r31;
+}
+
 void *fn_8000D6A8(void) {
     extern u8 lbl_803DF3B0[];
     return lbl_803DF3B0 + 0x26;
@@ -7332,6 +7357,16 @@ void *fn_8002FC68(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_8002FCC0(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *fn_8002FB00(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0xD0);
+    if (ptr != NULL) {
+        fn_8002FB00(ptr, arg0, arg1, arg2);
+    }
 }
 
 #pragma dont_inline off
