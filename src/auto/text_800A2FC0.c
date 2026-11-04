@@ -9051,8 +9051,9 @@ void *fn_800EAD3C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     fn_8037EEDC((s32) arg0 + 0x4C, 0, 0x10);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x40), f32 *, 0x30) = lbl_805722F8;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x40), f32 *, 0x34) = lbl_805722FC;
+    temp_r3 = M2C_FIELD(arg0, void **, 0x40);
+    M2C_FIELD(temp_r3, f32 *, 0x30) = lbl_805722F8;
+    M2C_FIELD(temp_r3, f32 *, 0x34) = lbl_805722FC;
     return arg0;
 }
 
