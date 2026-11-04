@@ -417,17 +417,21 @@ void fn_8000C47C(void) {
 }
 
 #pragma push
-#pragma opt_unroll_count 8
+#pragma opt_unroll_loops off
 s32 fn_8000C480(void *arg0) {
     u8 *p = (u8 *) arg0 + 0x10;
     s32 sum = 0;
     s32 i;
-    s32 j;
 
     for (i = 0; i < 0xA61E; i++) {
-        for (j = 0; j < 8; j++) {
-            sum += p[j];
-        }
+        sum += p[0];
+        sum += p[1];
+        sum += p[2];
+        sum += p[3];
+        sum += p[4];
+        sum += p[5];
+        sum += p[6];
+        sum += p[7];
         p += 8;
     }
     return sum;
@@ -4955,7 +4959,7 @@ s32 fn_80023D54(void *arg0, u32 arg1) {
         return 0;
     }
     x = M2C_FIELD(arg0, u32 *, 0x14);
-    if (arg1 >= (((x >> 8) & 0xFF00) | (x >> 24) | (((x << 8) & 0xFF0000) | (x << 24)))) {
+    if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
         return 0;
     }
     return M2C_FIELD((u8 *) arg0 + arg1 * 8, s32 *, 0x1C);
