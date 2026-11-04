@@ -70,6 +70,15 @@ s32 fn_80099864(s32 *arg0) {
     return ((fn_80099D4C() - *arg0) + 0x43) & 0xFFFFFFF0;
 }
 
+s32 fn_80099A24(s32 arg0, s32 *arg1, s32 *arg2) {
+    s32 q;
+
+    q = arg0 / 8;
+    *arg1 = q;
+    *arg2 = arg0 - q * 8;
+    return 1;
+}
+
 void fn_80099B90(s32 arg0) {
     s32 fn_800A6B60();
     M2C_UNK fn_800A41F4(s32, s32);
