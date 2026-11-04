@@ -1382,6 +1382,40 @@ void fn_8029E880(void *arg0, s32 arg1) {
     }
 }
 
+void fn_8029ED40(s32 arg0, s32 arg1) {
+    void *fn_8029EFE0(void);
+    s32 fn_8029F080(s32, s32);
+    void *info;
+    void (*callback)(s32, s32);
+
+    info = (void *) fn_8029F080((s32) fn_8029EFE0(), arg0);
+    switch (arg1) {
+    case 0:
+        M2C_FIELD(info, s32 *, 8) = 4;
+        break;
+    case -2:
+        M2C_FIELD(info, s32 *, 0x10) = 2;
+        break;
+    case -3:
+        M2C_FIELD(info, s32 *, 8) = 0;
+        break;
+    case -1:
+        M2C_FIELD(info, s32 *, 8) = 0;
+        break;
+    default:
+        M2C_FIELD(info, s32 *, 8) = 0;
+        break;
+    }
+    if (arg1 != -2 && M2C_FIELD(info, u8 *, 4) != 0) {
+        callback = M2C_FIELD(info, void (**)(s32, s32), 0x38);
+        if (callback != NULL) {
+            callback(arg0, arg1);
+            M2C_FIELD(info, void **, 0x38) = NULL;
+        }
+    }
+    M2C_FIELD(info, u8 *, 5) = 0;
+}
+
 void fn_8029EF20(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
