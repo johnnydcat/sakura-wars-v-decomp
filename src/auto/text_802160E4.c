@@ -2268,6 +2268,14 @@ void fn_80235A74(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+void fn_80235AC8(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 4) == 3) {
+        fn_802336D8(M2C_FIELD(arg0, void **, 8));
+        M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+        M2C_FIELD(arg0, s32 *, 4) = 0;
+    }
+}
+
 s32 fn_80235B10(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x94);
 }
