@@ -91,9 +91,14 @@ typedef struct MslFile {
     /* 0x1C */ u8 *buffer;
     /* 0x20 */ u32 buffer_size;
     /* 0x24 */ u8 *buffer_ptr;
-    /* 0x28 */ u8 unk28[0xC];
+    /* 0x28 */ u32 buffer_len;
+    /* 0x2C */ u32 buffer_alignment;
+    /* 0x30 */ u32 saved_buffer_len;
     /* 0x34 */ s32 buffer_pos;
-    /* 0x38 */ u8 unk38[0x14];
+    /* 0x38 */ u8 unk38[8];
+    /* 0x40 */ s32 (*write_fn)(u32, u8 *, u32 *, void *);
+    /* 0x44 */ s32 (*close_fn)(u32);
+    /* 0x48 */ void *ref_con;
     /* 0x4C */ struct MslFile *next_file;
 } MslFile;
 
