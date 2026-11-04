@@ -12,6 +12,13 @@ typedef struct Unk800282CCEntry {
     u32 unk14_8 : 24;
 } Unk800282CCEntry;
 
+typedef struct Unk80028C20 {
+    u8 pad0[0x2C];
+    u32 **unk2C;
+    f32 unk30[4];
+    f32 unk40[4];
+} Unk80028C20;
+
 typedef struct Unk8001D20CEntry {
     s32 unk0;
     f32 unk4;
