@@ -1453,6 +1453,12 @@ s32 fn_8035E8D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xF0);
 }
 
+void fn_8035E8EC(void *arg0) {
+    M2C_UNK fn_803A1010(s32);
+    fn_803A1010((s32) arg0 + 0xE0);
+    M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+}
+
 void fn_8035E924(s32 arg0, void *arg1) {
     M2C_UNK fn_8035ECF4(s32, f32, f32, f32, s32, s32);
 
