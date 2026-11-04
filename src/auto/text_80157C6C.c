@@ -103,9 +103,9 @@ void fn_8015AF6C(void *arg0) {
     void *item;
 
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
-        offset = M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0);
+        offset = lbl_80573090 + M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0);
         item = M2C_FIELD(arg0, void ***, 0x60)[i];
-        M2C_FIELD(item, f32 *, 0xA0) = lbl_80573090 + offset;
+        M2C_FIELD(item, f32 *, 0xA0) = offset;
         M2C_FIELD(item, s32 *, 0xF0) |= 0x80000000;
     }
 }
