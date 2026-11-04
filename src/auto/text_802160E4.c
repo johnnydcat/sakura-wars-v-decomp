@@ -1393,6 +1393,14 @@ TRKMessageBuffer *TRKGetBuffer(u32 index) {
     return buffer;
 }
 
+M2C_UNK fn_802268D8(s32 arg0) {
+    extern TRKMessageBuffer lbl_8044C5A0[3];
+
+    if (arg0 != -1 && (u32) arg0 <= 2) {
+        lbl_8044C5A0[arg0].isInUse = 0;
+    }
+}
+
 M2C_UNK fn_80226900(TRKMessageBuffer *arg0, s32 arg1) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
 
@@ -5667,6 +5675,16 @@ s32 fn_8026F7C4(void) {
 }
 
 s32 fn_8026F7CC(void) {
+    return 0;
+}
+
+s32 fn_8026F888(s32 arg0) {
+    s32 fn_8027E748(s32, s32);
+
+    if (fn_8027E748(arg0, 6) == 0) {
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x21BC) = arg0 + 0x261C;
     return 0;
 }
 
