@@ -17,7 +17,7 @@ struct VObj8032 {
     virtual void slot11();
     virtual void slot12();
     virtual void slot13();
-    virtual void slot14();
+    virtual s32 slot14(s32, s32);
     virtual void slot15();
     virtual void slot16();
     virtual void slot17();
