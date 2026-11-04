@@ -61,6 +61,47 @@ typedef struct OSShutdownFunctionQueue {
 
 extern OSShutdownFunctionQueue ShutdownFunctionQueue_80570770;
 
+static inline void HotResetOrPanic(void) {
+    extern s32 __OSInNandBoot;
+    extern s32 __OSInReboot;
+    M2C_UNK __OSInitSTM(void);
+    M2C_UNK __OSHotReset(void);
+    void OSPanic(const char *, s32, const char *, ...);
+
+    if (__OSInNandBoot != 0 || __OSInReboot != 0) {
+        __OSInitSTM();
+    }
+    __OSHotReset();
+    OSPanic("OSReset.c", 0x40A, "__OSHotReset(): Falied to reset system.\n");
+}
+
+static inline void LaunchSystemMenu(void) {
+    M2C_UNK __OSLaunchMenu(void);
+    s32 OSDisableScheduler(void);
+    M2C_UNK __VISetRGBModeImm(void);
+
+    __OSLaunchMenu();
+    OSDisableScheduler();
+    __VISetRGBModeImm();
+    HotResetOrPanic();
+}
+
+static inline void ReturnToMenuFailed(void) {
+    s32 __OSClearRTCFlags(void);
+    M2C_UNK __OSReadStateFlags(void *);
+    M2C_UNK __OSWriteStateFlags(void *);
+    void OSPanic(const char *, s32, const char *, ...);
+    u8 flags[0x20];
+
+    __OSReadStateFlags(flags);
+    flags[6] = 2;
+    flags[5] = 3;
+    __OSClearRTCFlags();
+    __OSWriteStateFlags(flags);
+    LaunchSystemMenu();
+    OSPanic("OSReset.c", 0x3F2, "__OSReturnToMenu(): Falied to boot system menu.\n");
+}
+
 typedef struct SeqParams {
     u8 pad00[0x68];
     s32 unk68;
