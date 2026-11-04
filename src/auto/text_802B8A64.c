@@ -1867,6 +1867,14 @@ void fn_80316BA0(s8 *arg0){
  *arg0=(M2C_FIELD(__GXData,u32 *,0x220)>>2)&1;
 }
 
+M2C_UNK fn_80317050(M2C_UNK arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, u32 *, 0x80) = __rlwimi(M2C_FIELD(gx, u32 *, 0x80), arg0, 0, 26, 31);
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 0x04000000;
+}
+
 void fn_80317BA0(void) {
     extern void *__cpReg;
     M2C_FIELD(__cpReg, s16 *, 4) = 4;
