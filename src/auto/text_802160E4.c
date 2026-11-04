@@ -462,6 +462,12 @@ M2C_UNK TRKTargetSetStopped(s32 arg0) {
     M2C_FIELD(gTRKState, s32 *, 0x98) = arg0;
 }
 
+void TRKTargetSetInputPendingPtr(s32 arg0) {
+    extern u8 gTRKState[164];
+
+    M2C_FIELD(gTRKState, s32 *, 0xA0) = arg0;
+}
+
 s32 fn_802298A0(s32 arg0) {
     return arg0 | 0x80000000;
 }
