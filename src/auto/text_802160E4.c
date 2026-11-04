@@ -2622,6 +2622,34 @@ s32 fn_8022C420(s32 arg0, s32 arg1, s32 arg2) {
     return temp_r31;
 }
 
+s32 fn_8022C864(u32 arg0, s32 arg1) {
+    M2C_UNK fn_80237FF8(s32);
+    extern const u8 lbl_803CA7C8[];
+    extern u8 *lbl_8044E838[];
+    u8 *temp_r3;
+    s32 temp_r0;
+
+    if (arg0 > 0xFF) {
+        fn_80237FF8((s32) (lbl_803CA7C8 + 0x706));
+        return -3;
+    }
+    temp_r3 = lbl_8044E838[arg0];
+    if (temp_r3 == NULL) {
+        fn_80237FF8((s32) (lbl_803CA7C8 + 0x706));
+        return -3;
+    }
+    temp_r0 = M2C_FIELD(temp_r3, s32 *, 8);
+    if (temp_r0 <= 0) {
+        fn_80237FF8((s32) (lbl_803CA7C8 + 0x72D));
+        return -3;
+    }
+    if (arg1 < 0 || arg1 >= temp_r0) {
+        fn_80237FF8((s32) (lbl_803CA7C8 + 0x760));
+        return -3;
+    }
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 s32 fn_8022C920(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_802371E4(void);
@@ -7353,6 +7381,29 @@ void fn_80255FE8(s32 arg0) {
     fn_8025A3C4(arg0 + 0xA4C);
     fn_8025F7F0(arg0 + 0xA4C);
     fn_80256028(arg0);
+}
+
+M2C_UNK fn_80256028(s32 arg0) {
+    s32 *entries = (s32 *)(arg0 + 0xAD8);
+    s32 buffer = arg0 + 0x380;
+    s32 mode = 4;
+
+    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
+        mode = -1;
+    }
+    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
+    entries[0] = buffer;
+    entries[2] = buffer;
+    entries[4] = buffer;
+    entries[6] = buffer;
+    entries[8] = buffer;
+    entries[10] = buffer;
+    entries[1] = 8;
+    entries[3] = 8;
+    entries[5] = 8;
+    entries[7] = 8;
+    entries[9] = 8;
+    entries[11] = 8;
 }
 
 void fn_80256080(void *arg0) {
