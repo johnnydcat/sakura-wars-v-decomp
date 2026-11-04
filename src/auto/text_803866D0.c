@@ -4825,6 +4825,29 @@ M2C_UNK fn_803A1CFC(s32 arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_803A1D6C(void *arg0, s32 arg1) {
+    u16 spE;
+    u16 spC;
+    s16 spA;
+    u16 sp8;
+    u32 i;
+    u8 *p;
+
+    p = arg0;
+    for (i = 0; i < arg1; i++) {
+        spE = M2C_FIELD(p, u16 *, 0);
+        M2C_FIELD(p, u16 *, 0) = __lhbrx(&spE, 0);
+        spC = M2C_FIELD(p, u16 *, 2);
+        M2C_FIELD(p, u16 *, 2) = __lhbrx(&spC, 0);
+        spA = M2C_FIELD(p, s16 *, 4);
+        M2C_FIELD(p, s16 *, 4) = __lhbrx(&spA, 0);
+        sp8 = M2C_FIELD(p, u16 *, 6);
+        M2C_FIELD(p, u16 *, 6) = __lhbrx(&sp8, 0);
+        p += 0x10;
+    }
+}
+
 #pragma pop
 
 #pragma push
