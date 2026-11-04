@@ -1572,7 +1572,7 @@ s32 fn_80347320(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode();
 }
 
-s32 fn_803473A0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+s32 fn_803473A0(const s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     s32 fn_80310300(s32, s32, s32, void *, void *);
@@ -1927,6 +1927,31 @@ void *fn_80348DF0(void) {
     return &s_homeDir_804EDC00;
 }
 
+#pragma push
+#pragma dont_inline on
+s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized();
+    s32 fn_8030FE40(void *, void *, void *, void *, void *);
+    M2C_UNK fn_80348F90();
+    extern u8 lbl_804278F0[];
+
+    if (nandIsInitialized() == 0) {
+        return -0x80;
+    }
+    M2C_FIELD(arg4, s32 *, 4) = arg3;
+    M2C_FIELD(arg4, s32 *, 0x90) = arg0;
+    M2C_FIELD(arg4, s32 *, 0x94) = arg1;
+    M2C_FIELD(arg4, s32 *, 0x98) = arg2;
+    M2C_FIELD(arg4, s32 *, 0xA4) = 0;
+    M2C_FIELD(arg4, s32 *, 0xA8) = 0;
+    M2C_FIELD(arg4, s32 *, 0xAC) = 0;
+    M2C_FIELD(arg4, s32 *, 0xB0) = 0;
+    M2C_FIELD(arg4, void **, 0xB4) = lbl_804278F0;
+    M2C_FIELD(arg4, s32 *, 0x7C) = 0x14;
+    return nandConvertErrorCode(fn_8030FE40(fn_80348DF0(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) fn_80348F90, arg4));
+}
+#pragma pop
 s32 reserveFileDescriptor(void) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -4710,7 +4735,7 @@ void fn_8035D980(void *arg0, u16 *arg1) {
 
 #pragma push
 #pragma fp_contract off
-#pragma sdata2_threshold 8
+#pragma sdata2_threshold 4
 void fn_8035DA10(u32 arg0, s16 *arg1, s16 *arg2) {
     f64 fn_80224028(f32);
     f64 fn_802247DC(f32);
@@ -6287,16 +6312,17 @@ void fn_80362BB0(void *arg0) {
 #pragma push
 #pragma dont_inline on
 s32 fn_80362D40(s32 arg0, s32 arg1) {
+    u8 *self = (u8 *)arg0;
     void *v = (void *)arg1;
 
-    if (M2C_FIELD(arg0, void **, 0x128) != v) {
-        M2C_FIELD(arg0, void **, 0x128) = v;
+    if (M2C_FIELD(self, void **, 0x128) != v) {
+        M2C_FIELD(self, void **, 0x128) = v;
         fn_8035E35C(v);
         fn_8035E3D8(v);
     }
-    if (M2C_FIELD(arg0, void **, 0x130) != v) {
-        M2C_FIELD(arg0, s32 *, 0x12C) = 0;
-        M2C_FIELD(arg0, void **, 0x130) = v;
+    if (M2C_FIELD(self, void **, 0x130) != v) {
+        M2C_FIELD(self, s32 *, 0x12C) = 0;
+        M2C_FIELD(self, void **, 0x130) = v;
         fn_8035E150(v);
         fn_8035E080(v);
         fn_8035E42C(v);
