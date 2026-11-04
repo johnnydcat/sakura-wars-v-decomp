@@ -4031,14 +4031,14 @@ s32 fn_802552C0(void) {
     s32 fn_80230D1C();
 
     switch (fn_80230D1C()) {
+    case 0:
+        return 0;
     case 1:
     case 2:
         return 1;
     case 3:
     case 4:
         return 2;
-    case 0:
-        return 0;
     case 5:
         return 3;
     default:
