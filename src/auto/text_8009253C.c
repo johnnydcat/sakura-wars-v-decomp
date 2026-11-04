@@ -25,7 +25,7 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
     extern const f32 lbl_80571A50;
     extern u8 lbl_803EAA08[];
     extern const u8 lbl_803B86E8[];
-    extern const Init8009 lbl_803B8778[];
+    extern Init8009 lbl_803B8778[];
     s32 i;
     s32 j;
     u8 *p;
@@ -45,7 +45,7 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
         M2C_FIELD(p, void **, 0x94) = obj;
         M2C_FIELD(obj, const void **, 0x1B0) = lbl_803B86E8;
         for (j = 0; j < 6; j++) {
-            ((Slot8009 *) M2C_FIELD(p, void **, 0x94))[lbl_803B8778[j].idx].e = lbl_803B8778[j].e;
+            M2C_FIELD(p, Obj8009 **, 0x94)->slots[lbl_803B8778[j].idx].e = lbl_803B8778[j].e;
         }
         M2C_FIELD(p, s32 *, 0x98) = 2;
         M2C_FIELD(p, s32 *, 0x9C) = 2;
@@ -394,11 +394,10 @@ void *fn_80093D04(u8 *arg0, s32 arg1) {
 void fn_80093DC0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     s32 fn_80094D18(void *);
-    extern const char lbl_803EAAC0[];
-    extern const char lbl_8056F454[];
-    extern const char lbl_8056F45C[];
+    extern const char lbl_803EAAC0[24];
+    extern const char lbl_8056F454[5];
+    extern const char lbl_8056F45C[5];
     extern char *lbl_8056FC10;
-    const char *mode;
     char *name;
     char *entry;
 
@@ -409,11 +408,7 @@ void fn_80093DC0(void *arg0, s32 arg1) {
         } else {
             name = lbl_8056FC10;
         }
-        mode = lbl_8056F45C;
-        if (fn_80094D18(arg0) != 0) {
-            mode = lbl_8056F454;
-        }
-        fn_8000ECA8(lbl_803EAAC0, arg1, name, M2C_FIELD(arg0, s32 *, 0x58), mode);
+        fn_8000ECA8(lbl_803EAAC0, arg1, name, M2C_FIELD(arg0, s32 *, 0x58), fn_80094D18(arg0) != 0 ? lbl_8056F454 : lbl_8056F45C);
     }
 }
 
