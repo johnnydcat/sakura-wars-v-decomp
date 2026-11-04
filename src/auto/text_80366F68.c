@@ -954,7 +954,7 @@ s32 fn_8036AC38(void *arg0) {
         fn_8036ACC8(arg0);
         M2C_FIELD(arg0, s32 *, 0x118) = fn_80372F00(count * sizeof(Entry));
         if (M2C_FIELD(arg0, s32 *, 0x118) != 0) {
-            for (i = 0, offset = 0; i < count; i++, offset += sizeof(Entry)) {
+            for (i = 0, offset = 0; i < count; offset += sizeof(Entry), i++) {
                 e = (Entry *)(M2C_FIELD(arg0, s32 *, 0x118) + offset);
                 e->id = -1;
                 fn_8039E28C(e->unk4);
@@ -3574,6 +3574,16 @@ s32 fn_803744B8(void *arg0) {
         return 0;
     }
     return M2C_FIELD(arg0, u32 *, 0x78) <= 1;
+}
+
+s32 fn_80374F9C(void *arg0) {
+    M2C_UNK fn_8036A57C(M2C_UNK, M2C_UNK);
+    const s32 *obj = arg0;
+
+    if (obj[0x40 / 4] == 0) {
+        fn_8036A57C(2, 0x23);
+    }
+    return obj[0x40 / 4];
 }
 
 void *fn_803751E4(void *arg0, s32 arg1) {
