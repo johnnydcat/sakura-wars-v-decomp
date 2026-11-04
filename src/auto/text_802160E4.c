@@ -180,6 +180,48 @@ static inline void TRKDoStep(void) {
     TRKTargetSetStopped(0);
 }
 
+static inline s32 inline_8026DDDC(void *arg0) {
+    extern void *lbl_80476178[];
+
+    if (arg0 == NULL) {
+        return -1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0) == 1) {
+        return -1;
+    }
+    lbl_80476178[0] = arg0;
+    return 0;
+}
+
+static inline s32 inline_8026DD2C(s32 err) {
+    extern void *lbl_80476174[];
+    void *base = lbl_80476174[0];
+    void (*callback)(s32);
+
+    M2C_FIELD(base, s32 *, 8) = err;
+    callback = M2C_FIELD(base, void (**)(s32), 0);
+    if (callback != NULL) {
+        callback(M2C_FIELD(base, s32 *, 4));
+    }
+    return err;
+}
+
+static inline void *inline_8026DE10(void) {
+    extern void *lbl_80476174[];
+    u8 *base = lbl_80476174[0];
+    s32 count = M2C_FIELD(base, s32 *, 0xC);
+    s32 *entry = (s32 *) (base + 0x10);
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        if (*entry == 1) {
+            return entry;
+        }
+        entry = (s32 *) ((u8 *) entry + 0x130);
+    }
+    return NULL;
+}
+
 static inline s32 inline_80272D28(void *arg0) {
     extern void *lbl_80477594[];
 
