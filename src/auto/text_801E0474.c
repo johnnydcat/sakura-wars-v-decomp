@@ -1190,9 +1190,9 @@ void fn_801EB190(void *arg0) {
             M2C_FIELD(child, s32 *, 0xA0) = obj;
         }
         i++;
+        child += 4;
         entry += 0x24;
         info += 0x24;
-        child += 4;
     } while (i < 3);
 }
 #pragma use_lmw_stmw reset
