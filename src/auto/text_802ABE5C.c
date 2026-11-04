@@ -556,10 +556,10 @@ void fn_802AF4C0(void *arg0) {
 void fn_802AF640(void *arg0, u32 arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 level;
-    u8 *cur;
-    u8 *next;
     u8 *end;
+    u8 *next;
+    u8 *cur;
+    s32 level;
 
     level = OSDisableInterrupts();
     next = M2C_FIELD(arg0, u8 **, 8);
@@ -588,12 +588,13 @@ f32 fn_802AF870(f32 farg0) {
 }
 
 f32 fn_802AF9B0(s32 *arg0, f32 arg1) {
-    f32 x = ClampF32(arg1, lbl_805751D8, lbl_805751BC);
-    f32 half = x * lbl_805751C0;
-    f32 scaled = lbl_805751D4 * half;
-    f32 value = ClampF32(lbl_80415EE8[*arg0][(s32) (lbl_805751C0 + scaled)], lbl_805751D8, lbl_805751BC);
+    f32 scaled;
 
-    return value;
+    arg1 = ClampF32(arg1, lbl_805751D8, lbl_805751BC);
+    arg1 = arg1 * lbl_805751C0;
+    scaled = lbl_805751D4 * arg1;
+    arg1 = ClampF32(lbl_80415EE8[*arg0][(s32) (lbl_805751C0 + scaled)], lbl_805751D8, lbl_805751BC);
+    return arg1;
 }
 
 u16 fn_802AFA50(f32 arg0) {
@@ -692,6 +693,45 @@ void fn_802AFCB0(void **arg0, void *arg1) {
 
 void fn_802AFCD0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
+}
+
+void *fn_802AFEB0(void **arg0, s32 *arg1, void *arg2) {
+    s32 flag;
+    char *base;
+    void *hdr;
+
+    flag = arg2 == NULL;
+    if (flag) {
+        arg2 = *arg0;
+    }
+    hdr = *arg0;
+    switch (M2C_FIELD(hdr, u8 *, 6)) {
+    case 0:
+        base = (char *) arg2 + M2C_FIELD(hdr, s32 *, 0x14);
+        if (flag) {
+            base += 8;
+        }
+        break;
+    case 1:
+        base = M2C_FIELD(hdr, char **, 0x14);
+        break;
+    default:
+        return NULL;
+    }
+    return base + *arg1;
+}
+
+void *fn_802AFF20(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_802989B0(void *, s32, s32);
+    void *fn_802B06F0(void *);
+
+    fn_802989B0(arg0, arg2, arg3);
+    M2C_FIELD(arg0, void **, 0) = lbl_80415EF8;
+    fn_802B06F0((char *) arg0 + 0x110);
+    M2C_FIELD(arg0, s32 *, 0x228) = 0;
+    M2C_FIELD(arg0, s32 *, 0x22C) = arg1;
+    M2C_FIELD(arg0, u8 *, 0x230) = 0;
+    return arg0;
 }
 
 void *fn_802AFF90(void *arg0, s32 arg1) {
