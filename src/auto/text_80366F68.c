@@ -3589,6 +3589,7 @@ void fn_80373558(void) {
 }
 
 #pragma cplusplus on
+#pragma dont_inline on
 extern "C" s32 fn_80373838(void) {
     extern void *lbl_80570A28;
     s32 result;
@@ -3603,6 +3604,7 @@ extern "C" s32 fn_80373838(void) {
     }
     return result;
 }
+#pragma dont_inline reset
 #pragma cplusplus reset
 
 s32 fn_803738AC(void) {
