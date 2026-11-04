@@ -5511,7 +5511,7 @@ f32 fn_8037872C(const void *arg0, const void *arg1) {
 #pragma dont_inline on
 void fn_803787CC(void *arg0, void *arg1, void *arg2) {
     f32 fn_80377728(const void *, const void *);
-    M2C_UNK fn_80377790(void *, void *, f32 *);
+    f32 fn_80377790(void *, void *, f32 *);
     f32 fn_8037872C(const void *, const void *);
     M2C_UNK fn_8039EBFC(void *, s32, s32);
     M2C_UNK fn_803A1010(void *, void *);
@@ -7942,12 +7942,12 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439680;
         entry = arg0;
         for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x478); i++) {
-            if (M2C_FIELD(entry, u8 *, 0x1A) & 0x80) {
+            if (M2C_FIELD(entry, s8 *, 0x1A) & 0x80) {
                 M2C_FIELD(entry, u8 *, 0x1A) &= 0x7F;
             }
             entry += 0x118;
         }
-        if (M2C_FIELD(arg0, u32 *, 0x47C) & 0x80000000) {
+        if (M2C_FIELD(arg0, s32 *, 0x47C) & 0x80000000) {
             M2C_FIELD(arg0, u32 *, 0x47C) &= 0x7FFFFFFF;
         }
         fn_80215728((u8 *)arg0 + 0x18, fn_8038064C, 0x118, 4);
@@ -8922,16 +8922,19 @@ void fn_80382C88(void) {
     extern s32 lbl_80570AB0;
     extern s32 lbl_80570AB4;
     extern void (*lbl_80570AB8)(s32, s32, void *);
-    s32 i;
     u8 *p;
+    s32 i;
+    s32 hash;
 
     for (i = 0; i < 32; i++) {
         lbl_8056B6B0[i] = NULL;
     }
-    for (p = lbl_804397C8; M2C_FIELD(p, s32 *, 0) != 0x49; p += 0xC) {
-        i = M2C_FIELD(p, s32 *, 0) % 32;
-        M2C_FIELD(p, void **, 8) = lbl_8056B6B0[i];
-        lbl_8056B6B0[i] = p;
+    p = lbl_804397C8;
+    while (M2C_FIELD(p, s32 *, 0) != 0x49) {
+        hash = M2C_FIELD(p, s32 *, 0) % 32;
+        M2C_FIELD(p, void **, 8) = lbl_8056B6B0[hash];
+        lbl_8056B6B0[hash] = p;
+        p += 0xC;
     }
     lbl_80570AB0 = 3;
     lbl_80570AB4 = 0;
