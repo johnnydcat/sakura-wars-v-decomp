@@ -6393,9 +6393,10 @@ void fn_801CC03C(void *arg0, s32 arg1) {
 
     switch (arg1) {
     case 0:
-        flags = M2C_FIELD(arg0, s32 *, 0);
-        M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 4) = 1;
-        M2C_FIELD(arg0, s32 *, 0) = flags | 0x1001;
+        flags = M2C_FIELD(arg0, s32 *, 0) | 0x1001;
+        M2C_FIELD(arg0, s32 *, 4) = 1;
+        M2C_FIELD(arg0, s32 *, 0) = flags;
+        M2C_FIELD(arg0, s32 *, 0x14) = 1;
         break;
     case 1:
         flags = M2C_FIELD(arg0, s32 *, 0);
@@ -6432,7 +6433,27 @@ s32 fn_801CC6C0(s32 arg0) {
 }
 
 s32 fn_801CC804(s32 arg0) {
-    return 0;
+    s32 var_r4;
+    s32 var_r5;
+    s32 var_r6;
+    u32 temp_r7;
+
+    var_r4 = 1;
+    var_r5 = 1;
+    if ((u32) (arg0 - 0xBB8) > 1U) {
+        temp_r7 = arg0 - 0x2713;
+        var_r6 = 0;
+        if ((temp_r7 <= 0xEU) && ((1 << temp_r7) & 0x4009)) {
+            var_r6 = 1;
+        }
+        if (var_r6 == 0) {
+            var_r5 = 0;
+        }
+    }
+    if ((var_r5 == 0) && ((u32) (arg0 - 0x4E40) > 7U)) {
+        var_r4 = 0;
+    }
+    return var_r4;
 }
 
 void fn_801CCE20(void *arg0, s32 arg1, s32 arg2) {
