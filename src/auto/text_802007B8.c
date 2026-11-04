@@ -68,6 +68,28 @@ void fn_80200950(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
 }
+
+#pragma dont_inline on
+void fn_80200960(void *arg0) {
+    void *temp_r0;
+    void *temp_r3;
+
+    temp_r0 = M2C_FIELD(arg0, void **, 0x94);
+    if (temp_r0 != NULL) {
+        M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x10), void (**)(void *), 0x34)(temp_r0);
+        M2C_FIELD(arg0, void **, 0x94) = NULL;
+    }
+    temp_r3 = M2C_FIELD(arg0, void **, 0x98);
+    if (temp_r3 != NULL) {
+        if (temp_r3 != NULL) {
+            M2C_FIELD(M2C_FIELD(temp_r3, void **, 0x10), void (**)(void *, s32), 8)(temp_r3, 1);
+        }
+        M2C_FIELD(arg0, void **, 0x98) = NULL;
+    }
+    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000;
+}
+#pragma dont_inline off
+
 #pragma dont_inline off
 
 void fn_80200C04(void *arg0, M2C_UNK arg1) {
@@ -80,5 +102,28 @@ void fn_80200C04(void *arg0, M2C_UNK arg1) {
     fn_80200950(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
+}
+
+void fn_80200C4C(void *arg0) {
+    M2C_UNK fn_8009429C(void *, s32 *);
+    s32 sp8;
+    s32 done;
+    void *obj;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    case 0:
+        obj = M2C_FIELD(arg0, void **, 0x98);
+        M2C_FIELD(obj, u16 *, 0x128) |= 0x8000;
+        M2C_FIELD(arg0, s32 *, 4) |= 0x4000;
+        M2C_FIELD(arg0, s32 *, 0x58) += 1;
+    case 1:
+        obj = M2C_FIELD(arg0, void **, 0x98);
+        done = M2C_FIELD(obj, f32 *, 0x118) == M2C_FIELD(obj, f32 *, 0x124);
+        if (done) {
+            sp8 = 0;
+            fn_8009429C(arg0, &sp8);
+        }
+        break;
+    }
 }
 
