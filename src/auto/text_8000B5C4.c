@@ -1952,6 +1952,23 @@ s32 fn_80013128(void *arg0, u32 *table, s32 base, s32 count, u32 key) {
     return mid;
 }
 
+M2C_UNK fn_80013358(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80230C80(void *);
+    void *temp;
+
+    if (arg1 < 0) {
+        return;
+    }
+    if (arg1 >= 2) {
+        return;
+    }
+    temp = M2C_FIELD(arg0 + arg1 * 0x118, void **, 0x450);
+    if (temp != NULL) {
+        fn_80230C80(temp);
+        return;
+    }
+}
+
 M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
     s32 fn_80230D1C(s32);
 
@@ -12456,6 +12473,19 @@ void fn_80064C5C(void *arg0) {
         temp_r4 = M2C_FIELD(arg0, void **, 0x38);
         M2C_FIELD(temp_r4, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x1C) + M2C_FIELD(temp_r4, s32 *, 0xC));
     }
+}
+
+void *fn_8006583C(void *arg0) {
+    s32 fn_800B4718(void *);
+    void *node;
+    s32 n;
+
+    node = M2C_FIELD(arg0, void **, 0xF0);
+    n = fn_800B4718((u8 *) arg0 + 0xBC);
+    while (node != NULL && n-- > 0) {
+        node = M2C_FIELD(node, void **, 0);
+    }
+    return node;
 }
 
 s64 fn_8006588C(void *arg0) {
