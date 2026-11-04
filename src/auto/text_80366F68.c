@@ -61,6 +61,28 @@ extern const f32 lbl_80575898;
 extern u8 lbl_804392E0[];
 extern f32 lbl_80575760;
 
+typedef struct StreamCmdHead {
+    s32 words[3];
+} StreamCmdHead;
+
+typedef struct StreamCmd {
+    StreamCmdHead head;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 next;
+} StreamCmd;
+
+static inline void StreamCmd_copy(StreamCmd *dst, const StreamCmd *src) {
+    dst->head = src->head;
+    dst->unkC = src->unkC;
+    dst->unk10 = src->unk10;
+    dst->unk14 = src->unk14;
+    dst->unk18 = src->unk18;
+    dst->next = src->next;
+}
+
 typedef struct DisplayObj {
     u8 pad0[0x38];
     s32 unk38;
@@ -2125,19 +2147,20 @@ void fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
-    void fn_80362BB0(s32);
+    typedef struct { u8 pad[0x20]; s32 unk20; } Sub;
+    typedef struct { u8 pad[0x120]; Sub *unk120; } Obj;
+    void fn_80362BB0(Obj *);
     s32 fn_8036DB68(const s32 *, s32, s32, s32, s32, f32);
     extern s32 lbl_805709A0;
     extern const f32 lbl_80575718;
-    s32 ret;
     s32 saved;
-    s32 obj;
+    s32 ret;
+    Obj *obj = (Obj *) lbl_805709A0;
 
-    obj = lbl_805709A0;
-    saved = M2C_FIELD(M2C_FIELD(obj, void **, 0x120), s32 *, 0x20);
+    saved = obj->unk120->unk20;
     ret = fn_8036DB68(arg0, arg1, 0, arg0[5] + 1, 0, lbl_80575718);
     fn_80362BB0(obj);
-    M2C_FIELD(M2C_FIELD(obj, void **, 0x120), s32 *, 0x20) = saved;
+    obj->unk120->unk20 = saved;
     return ret;
 }
 
