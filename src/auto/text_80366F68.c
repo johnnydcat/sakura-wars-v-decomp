@@ -5061,6 +5061,50 @@ f32 fn_803796EC(const void *arg0, const void *arg1) {
     return __fabsf(M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 0) + M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 4) + M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 8));
 }
 
+#pragma use_lmw_stmw on
+void *fn_80379718(void *arg0, void *arg1) {
+    void fn_80379AF8(void *);
+    s32 fn_80379B64(void *);
+    s32 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11;
+
+    fn_80379AF8((u8 *)arg0 + 4);
+    v0 = M2C_FIELD(arg1, s32 *, 0x0);
+    v1 = M2C_FIELD(arg1, s32 *, 0x4);
+    v2 = M2C_FIELD(arg1, s32 *, 0x8);
+    v3 = M2C_FIELD(arg1, s32 *, 0xC);
+    v4 = M2C_FIELD(arg1, s32 *, 0x14);
+    v5 = M2C_FIELD(arg1, s32 *, 0x18);
+    v6 = M2C_FIELD(arg1, s32 *, 0x1C);
+    v7 = M2C_FIELD(arg1, s32 *, 0x20);
+    v8 = M2C_FIELD(arg1, s32 *, 0x24);
+    v9 = M2C_FIELD(arg1, s32 *, 0x28);
+    v10 = M2C_FIELD(arg1, s32 *, 0x2C);
+    v11 = M2C_FIELD(arg1, s32 *, 0x30);
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 8;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4) = v0;
+    M2C_FIELD(arg0, s32 *, 0x8) = v1;
+    M2C_FIELD(arg0, s32 *, 0xC) = v2;
+    M2C_FIELD(arg0, s32 *, 0x10) = v3;
+    M2C_FIELD(arg0, s32 *, 0x18) = v4;
+    M2C_FIELD(arg0, s32 *, 0x1C) = v5;
+    M2C_FIELD(arg0, s32 *, 0x20) = v6;
+    M2C_FIELD(arg0, s32 *, 0x24) = v7;
+    M2C_FIELD(arg0, s32 *, 0x28) = v8;
+    M2C_FIELD(arg0, s32 *, 0x2C) = v9;
+    M2C_FIELD(arg0, s32 *, 0x30) = v10;
+    M2C_FIELD(arg0, s32 *, 0x34) = v11;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4C) = fn_80379B64((u8 *)arg0 + 4);
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    return arg0;
+}
+#pragma use_lmw_stmw reset
+
 void *fn_803797E4(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
@@ -5423,6 +5467,41 @@ s32 fn_8037A468(void **arg0) {
     }
     return 0;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8037A67C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    typedef struct Key {
+        u32 words[3];
+    } Key;
+    typedef struct Node {
+        Key key;
+        s32 c;
+        s32 d;
+        s32 e;
+        s32 f;
+        struct Node *next;
+    } Node;
+    M2C_UNK fn_80379EB8(void *, ...);
+    void *fn_8037CF7C(s32, s32);
+    extern u8 lbl_803DA160[];
+    Node **link;
+
+    for (link = (Node **) ((u8 *) arg0 + 0x34); *link != NULL; link = &(*link)->next) {
+    }
+    *link = fn_8037CF7C(0x20, 0);
+    if (*link == NULL) {
+        fn_80379EB8(lbl_803DA160 + 0x1C);
+        return 0;
+    }
+    (*link)->next = NULL;
+    (*link)->key = *(Key *) arg1;
+    (*link)->c = arg2;
+    (*link)->d = arg3;
+    (*link)->e = arg4;
+    (*link)->f = arg5;
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_8037A748(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x34) != 0;
