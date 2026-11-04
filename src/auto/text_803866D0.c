@@ -4541,6 +4541,7 @@ void fn_803AC3A0(s32 *out, s32 *src, s32 size) {
     } *rep;
     u8 *data;
     s32 length;
+    s32 res;
 
     if (size <= 0 || (rep = (struct StrRep *)*src) == NULL) {
         *out = 0;
@@ -4557,7 +4558,12 @@ void fn_803AC3A0(s32 *out, s32 *src, s32 size) {
         } else {
             data = lbl_8056FC10;
         }
-        *out = (data == NULL || size <= 0) ? 0 : fn_803ACD98(out, data, size, 0);
+        if (data == NULL || size <= 0) {
+            res = 0;
+        } else {
+            res = fn_803ACD98(out, data, size, 0);
+        }
+        *out = res;
     } else {
         if (rep != NULL) {
             rep->refcount++;
