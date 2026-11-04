@@ -299,6 +299,9 @@ struct TrackObj {
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 
 extern "C" M2C_UNK fn_800121F0(s32);
+extern "C" void *fn_8019F2E8(void *, s32, s32);
+extern "C" s32 fn_8019F364(void *, s32);
+extern "C" void fn_801B4214(void *, s32);
 
 struct Vt10Obj {
     u8 pad[0x10];
