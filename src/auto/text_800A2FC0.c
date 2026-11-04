@@ -8906,8 +8906,17 @@ void fn_800E24F0(void) {
 void fn_800E309C(void *arg0) {
     s32 fn_800E33E4(void *, s32);
 
-    if ((M2C_FIELD(arg0, s32 *, 4) & 0x8000) && fn_800E33E4(arg0, 0) != 0 && fn_800E33E4(arg0, 1) != 0 &&
-        fn_800E33E4(arg0, 2) != 0) {
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x8000)) {
+        return;
+    }
+    if (fn_800E33E4(arg0, 0) == 0) {
+        return;
+    }
+    if (fn_800E33E4(arg0, 1) == 0) {
+        return;
+    }
+    if (fn_800E33E4(arg0, 2) == 0) {
+        return;
     }
 }
 
