@@ -71,18 +71,19 @@ void fn_8007BF78(void *arg0) {
     }
 }
 
-void fn_8007BFE4(s32 arg0, void *arg1) {
-    void *obj;
+#pragma cplusplus on
+extern "C" void fn_8007BFE4(s32 arg0, void *arg1) {
+    VChild *child;
 
     if (arg1 != NULL) {
-        obj = M2C_FIELD(arg1, void **, 8);
-        if (obj != NULL) {
-            M2C_FIELD(M2C_FIELD(obj, void ***, 0x10), M2C_UNK (**)(void *, void *), 0x34)(obj, arg1);
+        child = M2C_FIELD(arg1, VChild **, 8);
+        if (child != NULL) {
+            child->destroy();
             M2C_FIELD(arg1, void **, 8) = NULL;
         }
     }
 }
-
+#pragma cplusplus off
 s32 fn_8007C038(void *arg0, s32 arg1) {
     void *fn_8000D760(M2C_UNK);
     void *fn_8001787C(M2C_UNK);
