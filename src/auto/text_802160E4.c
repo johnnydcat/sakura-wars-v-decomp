@@ -626,6 +626,17 @@ M2C_UNK fn_8021E4D0(M2C_UNK arg0, M2C_UNK arg1, u32 arg2) {
     return memcpy(arg0, arg1, arg2 * 2);
 }
 
+u16 *fn_8021E4D8(u16 *str, u32 c, s32 n) {
+    while (n != 0) {
+        if (*str == c) {
+            return str;
+        }
+        str++;
+        n--;
+    }
+    return NULL;
+}
+
 void fn_8021F3E4(u8 *dec, s32 new_length) {
     char c;
     u8 *p;
