@@ -7676,7 +7676,6 @@ void fn_8026E0C4(void *arg0) {
 }
 
 void fn_8026E0D0(void *arg0) {
-    M2C_UNK fn_802315AC(s32);
     fn_802315AC(*M2C_FIELD(arg0, s32 **, 0x20AC));
 }
 
