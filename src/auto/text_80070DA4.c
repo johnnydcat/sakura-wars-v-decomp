@@ -140,6 +140,7 @@ char *fn_800711BC(void *arg0, s32 arg1) {
     return lbl_8056FC10;
 }
 
+#pragma dont_inline on
 s32 fn_800711FC(void *arg0) {
     s32 temp_r4;
     s32 temp_r5;
@@ -151,6 +152,7 @@ s32 fn_800711FC(void *arg0) {
     }
     return temp_r5 + (M2C_FIELD(arg0, s32 *, 0x98) - temp_r4);
 }
+#pragma dont_inline off
 
 u8 *fn_80071224(void *arg0, s32 arg1) {
     extern char lbl_803E7F58[];
