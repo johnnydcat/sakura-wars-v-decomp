@@ -304,6 +304,19 @@ f32 fn_80330690(void *arg0) {
 
 #pragma sdata2_threshold 0
 #pragma cplusplus on
+extern "C" void fn_803306A0(void *arg0, f32 farg0, f32 farg1) {
+    f32 y;
+    f32 x;
+
+    y = farg1 / (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot2();
+    x = farg0 / (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
+    M2C_FIELD(arg0, f32 *, 0x28) = y;
+    M2C_FIELD(arg0, f32 *, 0x24) = x;
+}
+#pragma cplusplus reset
+
+#pragma sdata2_threshold 0
+#pragma cplusplus on
 extern "C" f32 fn_80330770(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x24) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
 }
