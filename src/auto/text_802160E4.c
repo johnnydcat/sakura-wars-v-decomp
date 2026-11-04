@@ -6627,6 +6627,13 @@ s32 fn_80251760(void *arg0, s32 arg1) {
     return var_r6;
 }
 
+void fn_80251794(s32 arg0) {
+    void *fn_802519D4();
+    void *p = fn_802519D4();
+
+    M2C_FIELD(p, void (**)(s32, s32), 0x28)(M2C_FIELD(p, s32 *, 0x30), arg0);
+}
+
 void fn_802517D4(void) {
 
 }
