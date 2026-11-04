@@ -5824,17 +5824,18 @@ extern "C" void fn_8035DE44(void *arg0) {
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-s32 fn_8035DE9C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 fn_8000D760(s32);
-    s32 fn_8035DC68(void *, s32, s32, s32, s32, s32);
-    void *temp_r9;
+#pragma cplusplus on
+extern "C" s32 fn_8000D760(s32);
+extern "C" s32 fn_8035DC68(void *, s32, s32, s32, s32, s32);
+extern "C" s32 fn_8035DE9C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    Slot3Obj *temp_r9;
     void *var_r3;
     s32 ret;
 
-    temp_r9 = M2C_FIELD(arg0, void **, 0x3C);
+    temp_r9 = M2C_FIELD(arg0, Slot3Obj **, 0x3C);
     M2C_FIELD(arg0, u32 *, 4) &= 0x9FFFFFFF;
     if (temp_r9 != NULL) {
-        M2C_FIELD(M2C_FIELD(temp_r9, void **, 0x10), M2C_UNK (**)(void *), 0x14)(temp_r9);
+        temp_r9->slot3();
     }
     var_r3 = (void *) fn_8000D760(0x50);
     if (var_r3 != NULL) {
