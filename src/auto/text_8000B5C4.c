@@ -997,7 +997,8 @@ s32 fn_8000D860(void) {
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_8000D868(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000DD0C(s32, void *);
+#define DD0C_T M2C_UNK
+    DD0C_T fn_8000DD0C(s32, void *);
     extern u8 lbl_803DF4D0[];
     extern s32 lbl_8056FC50;
 
@@ -9092,8 +9093,11 @@ s32 fn_80043758(void) {
 
 void fn_80043760(void *arg0) {
     extern f32 lbl_80571338;
-    void *p;
+    void *q2;
+    void *p2;
     void *q;
+    void *p;
+    void *p0;
     u32 raw;
     f32 w;
     f32 a;
@@ -9102,23 +9106,24 @@ void fn_80043760(void *arg0) {
     f32 y;
     f32 z;
 
+    p0 = M2C_FIELD(arg0, void **, 0x28);
     w = lbl_80571338;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x24) = 4;
+    M2C_FIELD(p0, s32 *, 0x24) = 4;
     p = M2C_FIELD(arg0, void **, 0x28);
     b = M2C_FIELD(arg0, f32 *, 0x30);
     q = M2C_FIELD(p, void **, 0x20);
     a = M2C_FIELD(p, f32 *, 0x1C);
     M2C_FIELD(q, f32 *, 0x9C) = a;
     M2C_FIELD(q, f32 *, 0xA0) = b;
-    p = M2C_FIELD(arg0, void **, 0x28);
-    z = M2C_FIELD(p, f32 *, 0x18);
-    y = M2C_FIELD(p, f32 *, 0x14);
-    q = M2C_FIELD(p, void **, 0x20);
-    x = M2C_FIELD(p, f32 *, 0x10);
-    M2C_FIELD(q, f32 *, 0xAC) = x;
-    M2C_FIELD(q, f32 *, 0xB0) = y;
-    M2C_FIELD(q, f32 *, 0xB4) = z;
-    M2C_FIELD(q, f32 *, 0xB8) = w;
+    p2 = M2C_FIELD(arg0, void **, 0x28);
+    z = M2C_FIELD(p2, f32 *, 0x18);
+    y = M2C_FIELD(p2, f32 *, 0x14);
+    q2 = M2C_FIELD(p2, void **, 0x20);
+    x = M2C_FIELD(p2, f32 *, 0x10);
+    M2C_FIELD(q2, f32 *, 0xAC) = x;
+    M2C_FIELD(q2, f32 *, 0xB0) = y;
+    M2C_FIELD(q2, f32 *, 0xB4) = z;
+    M2C_FIELD(q2, f32 *, 0xB8) = w;
     raw = *M2C_FIELD(arg0, u32 **, 0x2C);
     if (((raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), u16 *, 0x58) |= 1;
