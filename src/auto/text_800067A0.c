@@ -27,6 +27,7 @@ extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 #pragma cplusplus reset
 
+M2C_UNK fn_8001BA44();
 extern u8 lbl_803DCA40[];
 
 
@@ -1383,10 +1384,10 @@ void *fn_8000A7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     M2C_FIELD(arg0, s32 *, 0x40) = arg4;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    flags = 0;
     if (arg2 == 0) {
         M2C_FIELD(arg0, s32 *, 0x60) = fn_80010EB0();
     }
-    flags = 0;
     flags |= 0x80000000;
     M2C_FIELD(arg0, u32 *, 4) = flags;
     return arg0;
@@ -1432,9 +1433,9 @@ void fn_8000AF10(void *arg0) {
         fn_80363004(obj);
         val = M2C_FIELD(arg0, s32 *, 0x78);
         fn_80362BB0(obj);
-        M2C_FIELD(M2C_FIELD(obj, void **, 0x120), u16 *, 0x42) = val & 0xFFFF;
+        M2C_FIELD(M2C_FIELD(obj, void **, 0x120), u16 *, 0x42) = LowBits(val, 16);
         for (i = 0, off = 0; i < fn_8001ED38(M2C_FIELD(arg0, s32 *, 0x64)); i++, off += 4) {
-            if (*(s32 *)(M2C_FIELD(arg0, u8 **, 0x68) + off) != 0) {
+            if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x68) + off, s32 *, 0) != 0) {
                 fn_8001A974();
                 fn_8001AAF0(*(s32 *)(M2C_FIELD(arg0, u8 **, 0x68) + off));
             }
