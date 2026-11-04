@@ -301,6 +301,22 @@ static inline f32 EvalKey_80046DF0(void *arg0, s32 idx, s32 ofs) {
     return fn_800471D0(arg0, idx, SwapF32p_8004747C(&M2C_FIELD(data, f32 *, ofs)), SwapF32p_8004747C(&M2C_FIELD(data, f32 *, ofs + 4)));
 }
 
+static inline void SetSlot_800222C8(void *obj, s32 slot, s32 val) {
+    M2C_UNK fn_80362C34(void *);
+    M2C_UNK fn_80369EA0(s32, s32, s32);
+
+    fn_80362C34(obj);
+    fn_80369EA0(M2C_FIELD(obj, s32 *, 0x180), slot, val);
+}
+
+static inline void SetAll_800222C8(void *obj, s32 val) {
+    M2C_UNK fn_80362C34(void *);
+    M2C_UNK fn_80369E98(s32, s32);
+
+    fn_80362C34(obj);
+    fn_80369E98(M2C_FIELD(obj, s32 *, 0x180), val);
+}
+
 static inline void Release_800140C0(void *p) {
     M2C_UNK fn_80298C10(void *, s32);
 
@@ -14306,11 +14322,10 @@ void fn_80056C4C(void *arg0) {
     u32 flags;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
-    if (flags & 0x40000000) {
-        return;
-    }
-    if (flags & 0x08000000) {
-    } else {
+    if (!(flags & 0x40000000)) {
+        if (flags & 0x08000000) {
+            return;
+        }
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x2C) == 8) {
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x4C);
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), f32 *, 0x40) = M2C_FIELD(arg0, f32 *, 0x50);
