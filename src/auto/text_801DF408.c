@@ -32,34 +32,31 @@ M2C_UNK fn_801DF4EC(void *arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M2C_UNK fn_801DF508(void *arg0) {
-    void fn_801DF810(s32);
-    M2C_UNK fn_800121FC(void *);
-    void *temp_r0;
-    void *fn;
+#pragma cplusplus on
+extern "C" void fn_801DF810(s32);
+extern "C" void fn_800121FC(void *);
+extern "C" void fn_801DF508(void *arg0) {
+    VChild *child;
 
-    temp_r0 = M2C_FIELD(arg0, void **, 0x94);
-    if (temp_r0 != NULL) {
-        fn = M2C_FIELD(temp_r0, void **, 0x10);
-        fn = M2C_FIELD(fn, void **, 0x34);
-        ((void (*)(void *))fn)(temp_r0);
+    child = M2C_FIELD(arg0, VChild **, 0x94);
+    if (child != NULL) {
+        child->destroy();
         M2C_FIELD(arg0, void **, 0x94) = NULL;
     }
-    if (M2C_FIELD(arg0, void **, 0xA0) != NULL) {
-        fn = M2C_FIELD(M2C_FIELD(arg0, void **, 0xA0), void **, 0x10);
-        fn = M2C_FIELD(fn, void **, 0x34);
-        ((void (*)(void *))fn)(M2C_FIELD(arg0, void **, 0xA0));
+    child = M2C_FIELD(arg0, VChild **, 0xA0);
+    if (child != NULL) {
+        child->destroy();
         M2C_FIELD(arg0, void **, 0xA0) = NULL;
     }
-    if (M2C_FIELD(arg0, void **, 0xA4) != NULL) {
-        fn = M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), void **, 0x10);
-        fn = M2C_FIELD(fn, void **, 0x34);
-        ((void (*)(void *))fn)(M2C_FIELD(arg0, void **, 0xA4));
+    child = M2C_FIELD(arg0, VChild **, 0xA4);
+    if (child != NULL) {
+        child->destroy();
         M2C_FIELD(arg0, void **, 0xA4) = NULL;
     }
     fn_801DF810((s32)arg0);
     fn_800121FC((u8 *)arg0 + 0xAC);
 }
+#pragma cplusplus off
 #pragma dont_inline reset
 
 s32 fn_801DF5B0(void *arg0) {
