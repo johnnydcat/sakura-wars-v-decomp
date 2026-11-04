@@ -3004,8 +3004,8 @@ void fn_801BD908(void *arg0, s32 arg1) {
     extern const struct V4 lbl_803C3628[][15];
     struct Owner *owner;
     struct V4 *ent;
-    struct V4 ret;
     struct V4 t;
+    struct V4 ret;
     s32 i;
 
     for (i = 0; i < 15; i++) {
