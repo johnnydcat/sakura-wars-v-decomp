@@ -6499,12 +6499,13 @@ void fn_801AED8C(void *arg0) {
 
     temp_r4 = M2C_FIELD(arg0, s32 *, 4);
     if (temp_r4 & 0x20000000) {
-        if (temp_r4 & 0x08000000) {
+        if (!(temp_r4 & 0x08000000)) {
         } else {
-            if (fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8)) != 0) {
-                fn_801AC3BC(arg0, (struct V4 *) ((u8 *) arg0 + 0x5C), (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8)));
-                fn_801AB478((s32) arg0);
-            }
+            return;
+        }
+        if (fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8)) != 0) {
+            fn_801AC3BC(arg0, (struct V4 *) ((u8 *) arg0 + 0x5C), (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8)));
+            fn_801AB478((s32) arg0);
         }
     }
 }
@@ -7002,6 +7003,36 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
     }
 }
 
+#pragma use_lmw_stmw on
+extern "C" void fn_801B3B30(void *arg0, void *arg1) {
+    void *next;
+    u32 level;
+    void *prev;
+    void *e;
+
+    level = fn_8000FCE0();
+    e = M2C_FIELD(arg0, void **, 0x3E0);
+    prev = NULL;
+    while (e != NULL) {
+        next = M2C_FIELD(e, void **, 0xF4);
+        if (M2C_FIELD(e, void **, 0xE4) == arg1) {
+            if (prev != NULL) {
+                M2C_FIELD(prev, void **, 0xF4) = next;
+            } else {
+                M2C_FIELD(arg0, void **, 0x3E0) = next;
+            }
+            delete (ListObj *) e;
+        } else {
+            prev = e;
+        }
+        e = next;
+    }
+    if (level != fn_8000FCE0()) {
+        fn_8000FB90(level);
+    }
+}
+#pragma use_lmw_stmw reset
+
 extern "C" void fn_801B3BDC(void *arg0) {
     void *next;
     u32 level;
@@ -7473,8 +7504,8 @@ extern "C" M2C_UNK fn_801BAA1C(void *arg0) {
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x08000000)) {
         if (fn_801B4334(M2C_FIELD(arg0, void **, 0x48), 0x2904) != NULL) {
-            ((StateHolder *) arg0)->state.SetState(0x5E);
-            ((StateHolder *) arg0)->state.SetState(0x5F);
+            ((StateActor *) arg0)->SetState(0x5E);
+            ((StateActor *) arg0)->SetState(0x5F);
         }
         M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
     }
