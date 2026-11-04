@@ -779,6 +779,11 @@ void ICInvalidateRange(void *addr, u32 len) {
     }
 }
 
+s32 ICFlashInvalidate(void) {
+    M2C_ERROR(/* unknown instruction: mtspr HID0, $r3 */);
+    return M2C_ERROR(/* unknown instruction: mfspr $r3, HID0 */) | 0x800;
+}
+
 void OSSaveFPUContext(s32 arg0, s32 arg1) {
     M2C_UNK __OSSaveFPUContext(s32, s32, s32);
 
@@ -863,8 +868,8 @@ s32 __OSSyncSram(void) {
 
 u16 fn_80352DD0(s32 arg0) {
     M2C_UNK UnlockSram(s32, s32);
-    u8 *sram = LockSramEx();
-    u16 value = M2C_FIELD(sram + arg0 * 2, u16 *, 0x1C);
+    u8 *sram = LockSramEx() + arg0 * 2;
+    u16 value = M2C_FIELD(sram, u16 *, 0x1C);
 
     UnlockSram(0, 0x14);
     return value;
@@ -2031,6 +2036,11 @@ void fn_8035FDD0(f32 farg0) {
 void fn_8035FDF0(s32 arg0) {
     extern void *lbl_80570978;
     M2C_FIELD(lbl_80570978, s32 *, 0x21C) = arg0;
+}
+
+void fn_8035FDFC(void) {
+    extern void *lbl_80570978;
+    M2C_FIELD(lbl_80570978, s32 *, 0x1F8) = 0;
 }
 
 s32 fn_8035FE1C(void *arg0, s32 arg1) {
