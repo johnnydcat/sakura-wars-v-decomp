@@ -6488,6 +6488,19 @@ void fn_800328D0(void *arg0) {
     fn_8036B830(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x30), size);
 }
 
+M2C_UNK fn_80032910(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    extern M2C_UNK lbl_803E59A0[16];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E59A0;
+    M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(arg3, s32 *, 0x20);
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = -1;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    return (M2C_UNK) arg0;
+}
+
 void fn_80032A50(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80032910(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
