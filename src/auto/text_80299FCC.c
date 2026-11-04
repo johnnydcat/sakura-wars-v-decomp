@@ -138,6 +138,35 @@ static inline s32 ClampIndex(s32 value, s32 max) {
     return value > max ? max : ClampLow(value);
 }
 
+void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2);
+
+static inline BOOL startStreamRead(void *self) {
+    s32 fn_802ABEE0(void);
+    void fn_802AC070(s32, void *, s32);
+    void *allocator;
+    void *stream;
+    s32 size;
+    s32 buffer;
+
+    allocator = M2C_FIELD(self, void **, 4);
+    if (allocator == NULL) {
+        return 0;
+    }
+    stream = M2C_FIELD(self, void **, 0x28C);
+    size = M2C_FIELD(*(void **) stream, s32 (**)(void *), 0x40)(stream);
+    buffer = M2C_FIELD(*(void **) allocator, s32 (**)(void *, s32), 0xC)(allocator, size);
+    if (buffer == 0) {
+        return 0;
+    }
+    M2C_FIELD(self, void **, 0x4A0) = M2C_FIELD(self, void **, 0x28C);
+    M2C_FIELD(self, s32 *, 0x4A4) = buffer;
+    M2C_FIELD(self, s32 *, 0x4A8) = size;
+    M2C_FIELD(self, void **, 0x4AC) = fn_802A0BC0;
+    M2C_FIELD(self, void **, 0x4B0) = self;
+    fn_802AC070(fn_802ABEE0(), (u8 *) self + 0x490, 1);
+    return 1;
+}
+
 typedef struct AlarmOwner {
     u8 flags[6];
     s32 unk8;
