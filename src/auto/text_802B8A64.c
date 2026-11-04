@@ -1033,15 +1033,15 @@ void fn_803030B0(s32 arg0, ...) {
 }
 
 s32 fn_80303CE0(s32 arg0, void *arg1) {
-    extern u8 *FstStart_80570490;
+    extern FSTEntry *FstStart_80570490;
     extern u32 MaxEntryNum_80570488;
     extern s32 __DVDLayoutFormat;
 
-    if (arg0 < 0 || (u32) arg0 >= MaxEntryNum_80570488 || (*(u32 *) (FstStart_80570490 + arg0 * 0xC) & 0xFF000000) != 0) {
+    if (arg0 < 0 || (u32) arg0 >= MaxEntryNum_80570488 || (FstStart_80570490[arg0].flagsAndName & 0xFF000000) != 0) {
         return 0;
     }
-    M2C_FIELD(arg1, u32 *, 0x30) = M2C_FIELD(FstStart_80570490 + arg0 * 0xC, u32 *, 4) >> __DVDLayoutFormat;
-    M2C_FIELD(arg1, s32 *, 0x34) = M2C_FIELD(FstStart_80570490 + arg0 * 0xC, s32 *, 8);
+    M2C_FIELD(arg1, u32 *, 0x30) = FstStart_80570490[arg0].position >> __DVDLayoutFormat;
+    M2C_FIELD(arg1, u32 *, 0x34) = FstStart_80570490[arg0].length;
     M2C_FIELD(arg1, s32 *, 0x38) = 0;
     M2C_FIELD(arg1, s32 *, 0xC) = 0;
     return 1;
@@ -1092,6 +1092,25 @@ s32 fn_80304440(void *arg0) {
         break;
     }
     return size;
+}
+
+void fn_803044A0(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 OSGetTick(void);
+    extern u32 lbl_805704A0;
+    extern u8 __ErrorInfo[];
+    s32 level;
+
+    level = OSDisableInterrupts();
+    if (lbl_805704A0 >= 5) {
+        lbl_805704A0 = 0;
+    }
+    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x1C) = arg0;
+    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x20) = arg1;
+    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x24) = arg2;
+    M2C_FIELD(__ErrorInfo + lbl_805704A0++ * 0x14, s32 *, 0x2C) = OSGetTick();
+    OSRestoreInterrupts(level);
 }
 
 void fn_80304560(void) {
