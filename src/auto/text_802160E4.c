@@ -6919,6 +6919,15 @@ s32 fn_80270C0C(s32 arg0) {
     return 0;
 }
 
+s32 fn_80270C64(s32 arg0) {
+    s32 fn_8027E748(s32, s32);
+
+    if (fn_8027E748(arg0, 0x31) != 0 || fn_8027E748(arg0, 0x39) != 0) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_80271DE8(void) {
     M2C_UNK fn_80282750();
     fn_80282750();
