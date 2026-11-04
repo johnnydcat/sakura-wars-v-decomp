@@ -9,6 +9,8 @@ extern "C" void *fn_80201D34(void *arg0, s32 arg1);
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK fn_80096914(void);
+extern "C" M2C_UNK fn_80094348(s32, s32);
+extern "C" s32 fn_80095D1C(s32);
 #pragma cplusplus reset
 
 extern const char lbl_803C91C8[];
