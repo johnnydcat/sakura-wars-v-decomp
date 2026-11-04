@@ -86,8 +86,9 @@ static inline void *GetField88(void) {
 static inline void ClearField248Bits(s32 mask) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
+    void *p = lbl_8056FF68;
+    s32 cur = M2C_FIELD(p, s32 *, 0x248);
     s32 flag;
-    s32 cur = M2C_FIELD(lbl_8056FF68, s32 *, 0x248);
     s32 neg;
     s32 sum;
 
@@ -97,7 +98,7 @@ static inline void ClearField248Bits(s32 mask) {
         if (flag == 0) {
             sum = neg + cur;
             if (flag == 0) {
-                M2C_FIELD(lbl_8056FF68, s32 *, 0x248) = sum;
+                M2C_FIELD(p, s32 *, 0x248) = sum;
             }
         }
     }
@@ -1793,16 +1794,18 @@ s32 fn_800F4C0C(void *arg0) {
     id = M2C_FIELD(arg0, s32 *, 0x94);
     v = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
     if (id == 0x138C) {
-        if (v >= 4) {
-            if (v <= 6) {
-                return v - 4;
-            }
+        switch (v) {
+        case 4:
+        case 5:
+        case 6:
+            return v - 4;
         }
     } else if (id == 0x138D) {
-        if (v >= 1) {
-            if (v <= 3) {
-                return v - 1;
-            }
+        switch (v) {
+        case 1:
+        case 2:
+        case 3:
+            return v - 1;
         }
     }
     return -1;
