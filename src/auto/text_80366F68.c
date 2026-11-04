@@ -1157,6 +1157,21 @@ s32 fn_8036C174(void *arg0, void *arg1) {
     return 1;
 }
 
+s32 fn_8036C18C(void *arg0, void *arg1) {
+    void **link;
+    void *p;
+
+    for (link = (void **) ((u8 *) arg0 + 0xC0); (p = *link) != NULL; link = (void **) ((u8 *) p + 0xC4)) {
+        if (p == arg1) {
+            *link = M2C_FIELD(p, void **, 0xC4);
+            M2C_FIELD(arg1, s32 *, 0xBC) = 0;
+            M2C_FIELD(arg1, s32 *, 0xC4) = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 void fn_8036C1D0(void) {
 
 }
