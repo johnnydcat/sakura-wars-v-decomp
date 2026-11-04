@@ -5274,6 +5274,31 @@ void *fn_8037D034(s32 arg0, s32 arg1, s32 arg2) {
     }
     return var_r31;
 }
+
+#pragma push
+#pragma dont_inline on
+void fn_8037D0E8(s32 arg0, s32 arg1) {
+    s32 fn_8037DC98(s32, s32);
+    M2C_UNK fn_8037DFEC(s32, s32);
+    extern s32 lbl_80570A88;
+    extern s32 lbl_80570A8C;
+    extern s8 lbl_80570A90;
+    extern s8 lbl_80570A91;
+    s32 var_r31;
+
+    var_r31 = arg1;
+    if (var_r31 == 0) {
+        var_r31 = 0;
+    }
+    fn_8037CEA4();
+    if ((lbl_80570A88 & 2) && fn_8037DC98(arg0, var_r31) == 0) {
+        lbl_80570A8C = fn_8037CEBC((u8 *) arg0, lbl_80570A8C, (u8)lbl_80570A90, (u8)lbl_80570A91);
+    }
+    fn_8037DFEC(arg0, var_r31);
+    fn_8037CEB0();
+}
+#pragma pop
+
 #pragma dont_inline reset
 void fn_8037D174(void *arg0, s32 arg1) {
     M2C_UNK fn_8037DAC4(void *, s32);
