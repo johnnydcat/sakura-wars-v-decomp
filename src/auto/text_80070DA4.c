@@ -288,42 +288,47 @@ void fn_80071880(void *arg0) {
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     u32 strlen(const char *);
     extern const char lbl_8056EFC0;
-    const char *s;
+    const char *s = &lbl_8056EFC0;
+    Obj80071708 *self = arg0;
     void *obj;
+    s32 count;
     s32 len;
+    s32 ret;
     s32 zero;
 
-    s = &lbl_8056EFC0;
-    obj = M2C_FIELD(arg0, void **, 0x94);
+    obj = (void *) self->unk94;
     if (obj != NULL) {
-        if (--M2C_FIELD(obj, s32 *, 8) == 0) {
+        count = M2C_FIELD(obj, s32 *, 8) - 1;
+        M2C_FIELD(obj, s32 *, 8) = count;
+        if (count == 0) {
             fn_8037D0E8(obj, 0);
         }
     }
     if (s != NULL && *s != 0) {
         len = strlen(s);
         if (s == NULL || len <= 0) {
-            M2C_FIELD(arg0, s32 *, 0x94) = 0;
+            ret = 0;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x94) = fn_803ACD98((char *) arg0 + 0x94, s, len, 0);
+            ret = fn_803ACD98(&self->unk94, s, len, 0);
         }
+        self->unk94 = ret;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x94) = 0;
+        self->unk94 = 0;
     }
     zero = 0;
-    M2C_FIELD(arg0, s32 *, 0x24C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x250) = zero;
-    M2C_FIELD(arg0, s32 *, 0x354) = zero;
-    M2C_FIELD(arg0, s32 *, 0x35C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x360) = zero;
-    M2C_FIELD(arg0, s32 *, 0x368) = zero;
-    M2C_FIELD(arg0, s32 *, 0x36C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x370) = zero;
-    M2C_FIELD(arg0, s32 *, 0x37C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x384) = -1;
-    M2C_FIELD(arg0, s32 *, 0x38C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x388) = zero;
-    fn_80071B18(arg0);
+    M2C_FIELD(self, s32 *, 0x24C) = zero;
+    M2C_FIELD(self, s32 *, 0x250) = zero;
+    M2C_FIELD(self, s32 *, 0x354) = zero;
+    M2C_FIELD(self, s32 *, 0x35C) = zero;
+    M2C_FIELD(self, s32 *, 0x360) = zero;
+    M2C_FIELD(self, s32 *, 0x368) = zero;
+    M2C_FIELD(self, s32 *, 0x36C) = zero;
+    M2C_FIELD(self, s32 *, 0x370) = zero;
+    M2C_FIELD(self, s32 *, 0x37C) = zero;
+    M2C_FIELD(self, s32 *, 0x384) = -1;
+    M2C_FIELD(self, s32 *, 0x38C) = zero;
+    M2C_FIELD(self, s32 *, 0x388) = zero;
+    fn_80071B18(self);
 }
 
 #pragma dont_inline on
