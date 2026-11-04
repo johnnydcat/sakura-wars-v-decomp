@@ -1562,6 +1562,17 @@ void fn_80224880(void) {
     __isync();
 }
 
+s32 gdev_cc_initialize(void) {
+    void fn_802148B4(void);
+    void fn_80224B5C(void *, s32, s32);
+    extern u8 lbl_8044C030[];
+    extern u8 lbl_8044C530[];
+
+    fn_802148B4();
+    fn_80224B5C(lbl_8044C530, (s32) lbl_8044C030, 0x500);
+    return 0;
+}
+
 s32 gdev_cc_shutdown(void) {
     return 0;
 }
