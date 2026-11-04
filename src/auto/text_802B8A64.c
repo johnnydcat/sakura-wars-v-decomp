@@ -1610,6 +1610,29 @@ void fn_80312C40(void) {
     *(s8 *)0xCC008000 = 0x48;
 }
 
+void GXSetMisc(s32 arg0, u32 arg1) {
+    extern void *__GXData;
+    void *gx;
+
+    switch (arg0) {
+    case 1:
+        gx = __GXData;
+        M2C_FIELD(gx, u16 *, 4) = arg1;
+        M2C_FIELD(gx, u16 *, 0) = (u16) arg1 == 0;
+        M2C_FIELD(gx, u16 *, 2) = 1;
+        if ((u16) arg1 != 0) {
+            M2C_FIELD(gx, u32 *, 0x5FC) |= 8;
+        }
+        break;
+    case 2:
+        M2C_FIELD(__GXData, u8 *, 0x5F9) = arg1 != 0;
+        break;
+    case 3:
+        M2C_FIELD(__GXData, u8 *, 0x5FA) = arg1 != 0;
+        break;
+    }
+}
+
 void fn_80312FB0(void) {
     M2C_UNK PPCMtwpar(M2C_UNK);
     s32 fn_802D5480();
