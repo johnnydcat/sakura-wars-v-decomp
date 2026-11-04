@@ -137,6 +137,9 @@ struct ChildVt {
     virtual void s1(s32 arg);
     virtual void s2();
     virtual void s3(s32 arg0, s32 arg1);
+    virtual void s4();
+    virtual void s5();
+    virtual void s6(s32 arg);
 };
 
 extern "C" s32 fn_80381544(f32);
@@ -7810,7 +7813,7 @@ extern "C" void fn_801BE6E0(ActorVt *arg0) {
         M2C_FIELD(arg0, s32 *, 0x54) &= 0xFFFEFFFF;
     }
 }
-#pragma cplusplus reset
+#pragma cplusplus off
 s32 fn_801BEBE8(void *arg0) {
     s32 fn_80169618(s32, s32);
     s32 fn_801C0C48(void *);
@@ -7826,7 +7829,7 @@ s32 fn_801BEBE8(void *arg0) {
 
     offset = M2C_FIELD(arg0, s16 *, 0x8A) + fn_80169618(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x94));
     base = M2C_FIELD(arg0, s16 *, 0x84);
-    total = fn_801C0C48(arg0) + (base + offset);
+    total = base + offset + fn_801C0C48(arg0);
     width = M2C_FIELD(arg0, s16 *, 0x7E);
     height = M2C_FIELD(arg0, s16 *, 0x7C);
     cfg = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
