@@ -1257,6 +1257,17 @@ void fn_8039CCBC(f32 farg0) {
     M2C_FIELD(p, f32 *, 0x40) = farg0;
 }
 
+void fn_8039CD40(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
+    extern s32 lbl_8056E500[];
+    s32 *p = lbl_8056E500;
+
+    M2C_FIELD(p, f32 *, 0x28) = farg0;
+    M2C_FIELD(p, f32 *, 0x2C) = farg1;
+    M2C_FIELD(p, f32 *, 0x30) = farg2;
+    M2C_FIELD(p, f32 *, 0x34) = farg3;
+    M2C_FIELD(p, f32 *, 0x38) = farg4;
+}
+
 f32 fn_8039CD60(void) {
     extern s32 lbl_8056E500[];
     s32 *p = lbl_8056E500;
