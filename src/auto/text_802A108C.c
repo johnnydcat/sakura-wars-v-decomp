@@ -35,10 +35,6 @@ typedef struct FileView {
 
 void *fn_802AFB70(u8, s32, const FileHeader *);
 
-static inline u16 getVersion(const FileView *view) {
-    return M2C_FIELD(view, u16 *, 6);
-}
-
 static inline BOOL isPendingClear(void) {
     void *fn_802939F0();
 
