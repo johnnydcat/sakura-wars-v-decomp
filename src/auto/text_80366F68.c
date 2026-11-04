@@ -501,13 +501,15 @@ void fn_8036AF2C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
-void fn_8036AF3C(void *arg0, f64 arg1) {
+void fn_8036AF3C(void *arg0, f32 arg1) {
+    f32 temp_f0;
     f32 temp_f2;
 
+    temp_f0 = (f64) arg1;
     temp_f2 = M2C_FIELD(arg0, f32 *, 0x4C);
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;
     M2C_FIELD(arg0, f32 *, 0x4C) = arg1;
-    if ((f32) arg1 != temp_f2) {
+    if (temp_f0 != temp_f2) {
         M2C_FIELD(arg0, s32 *, 0xF4) = 1;
         M2C_FIELD(arg0, s32 *, 0xF8) = 1;
     }
