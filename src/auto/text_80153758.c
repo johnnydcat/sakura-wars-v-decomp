@@ -1,6 +1,8 @@
 /* Functions from 0x80153758 to 0x80156E50, found by decomp-toolkit. */
 #include "common.h"
 
+extern f32 lbl_80572FF0;
+
 #pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
@@ -49,8 +51,8 @@ do_call:
 void fn_80153D84(void *arg0) {
     M2C_UNK fn_8014B6A0();
     M2C_UNK fn_80164E5C(s32);
-    u32 i;
     s32 off;
+    u32 i;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
@@ -58,15 +60,15 @@ void fn_80153D84(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x4C) == 8) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
-        goto do_call;
-    }
-    return;
-do_call:
-    fn_8014B6A0();
-    for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x1A0); i++, off += 4) {
-        if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0) != 0) {
-            fn_80164E5C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0));
+    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
+    case 0:
+        return;
+    default:
+        fn_8014B6A0();
+        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x1A0); i++, off += 4) {
+            if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0) != 0) {
+                fn_80164E5C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0));
+            }
         }
     }
 }
