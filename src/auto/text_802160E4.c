@@ -1331,7 +1331,7 @@ void fn_8023A8B8(void *arg0, s32 arg1) {
 
 void fn_8023A8C0(void *arg0) {
     M2C_UNK fn_8023B1D0(s32, s32, s32);
-    M2C_UNK fn_8023C1D0(s32, s32);
+    void fn_8023C1D0(s32, s32);
 
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
