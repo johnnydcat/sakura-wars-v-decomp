@@ -496,13 +496,23 @@ s32 fn_8022811C(void) {
 
 s32 fn_8022915C(s32 arg0, s32 arg1) {
     extern u8 lbl_8044DF58[24];
+    M2C_UNK TRKTargetSetStopped(M2C_UNK);
+    s32 err;
 
     if (arg1 != 0) {
         return 0x703;
     }
     M2C_FIELD(lbl_8044DF58, s32 *, 4) = 0;
     M2C_FIELD(lbl_8044DF58, s32 *, 8) = arg0;
-    TRKDoStep();
+    err = TRKEnableTrace();
+    if (err == 0) {
+        u8 *s = lbl_8044DF58;
+
+        if (M2C_FIELD(s, s32 *, 4) == 0 || M2C_FIELD(s, s32 *, 4) == 1) {
+            M2C_FIELD(s, s32 *, 8)--;
+        }
+    }
+    TRKTargetSetStopped(0);
     return 0;
 }
 
@@ -2543,7 +2553,7 @@ void fn_802498D0(void) {
 }
 
 void fn_802498D4(void) {
-    M2C_UNK fn_80248D5C();
+    void fn_80248D5C();
     fn_80248D5C();
 }
 
