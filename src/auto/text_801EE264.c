@@ -846,8 +846,10 @@ void fn_801F1C40(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1BC) = -1;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_801F2124(void *arg0, s32 arg1) {
-    s32 fn_801E6A6C(s32);
+    u8 *fn_801E6A6C(s32);
     s32 temp_r4;
 
     if (arg1 >= 0x384) {
@@ -862,7 +864,7 @@ s32 fn_801F2124(void *arg0, s32 arg1) {
     }
     return temp_r4 - 1;
 }
-
+#pragma pop
 void fn_801F3280(u32 arg0, s32 arg1) {
     M2C_UNK fn_8000CD34(s32, s32, s32);
     s32 fn_80095D1C(s32);
