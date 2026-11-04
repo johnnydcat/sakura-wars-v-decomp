@@ -4139,6 +4139,14 @@ f32 fn_8037872C(const void *arg0, const void *arg1) {
     return (M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8)) / M2C_FIELD(arg1, f32 *, 0x18);
 }
 
+M2C_UNK fn_80378884(void *arg0, void *arg1) {
+    M2C_UNK fn_803A1010(void *, void *);
+    M2C_UNK fn_803A1240(void *, s32, s32);
+
+    fn_803A1010(arg0, arg1);
+    fn_803A1240((u8 *)arg0 + 0x10, (s32)arg1 + 0x10, (s32)arg1);
+}
+
 void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg3) {
     extern const f32 lbl_805757B4;
 
