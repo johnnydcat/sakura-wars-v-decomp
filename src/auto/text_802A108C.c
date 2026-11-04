@@ -450,6 +450,18 @@ s32 fn_802A3670(const void *arg0) {
     return *p - 1;
 }
 
+s32 fn_802A36C0(const FileView *arg0) {
+    const FileHeader *header;
+    s32 *temp_r3;
+
+    header = arg0->header;
+    temp_r3 = fn_802AFB70(header->unk18, header->unk1C, header);
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    return *temp_r3;
+}
+
 void *fn_802A3B70(void *arg0, s32 arg1) {
     M2C_UNK fn_80351990();
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
