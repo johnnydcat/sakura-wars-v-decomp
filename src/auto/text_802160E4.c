@@ -4679,6 +4679,14 @@ s32 fn_8027B134(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50) == 0;
 }
 
+void fn_8027C910(void *arg0, s32 arg1, s32 arg2) {
+    void (*cb)(s32, s32, void *) = M2C_FIELD(arg0, void (**)(s32, s32, void *), 0xD74);
+    M2C_FIELD(arg0, s32 *, 0x964) += arg1;
+    if (cb != NULL) {
+        cb(M2C_FIELD(arg0, s32 *, 0xD78), arg2, (u8 *)arg0 + 0x960);
+    }
+}
+
 s32 fn_8027CDE8(void) {
     extern u8 lbl_80477270[804];
     return M2C_FIELD(lbl_80477270, s32 *, 0x1F0);
