@@ -136,9 +136,9 @@ typedef struct LazyMesh {
 } LazyMesh;
 
 typedef struct PoolNode {
-    u8 pad0[0x2];
+    u16 unk0;
     u16 state;
-    u8 pad4[0x4];
+    s32 unk4;
     struct PoolNode *prev;
     struct PoolNode *next;
 } PoolNode;
