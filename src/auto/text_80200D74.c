@@ -32,7 +32,7 @@ void fn_80200D74(s32 arg0) {
 
 void fn_80200DB4(s32 arg0) {
     void *fn_8001787C(s32);
-    M2C_UNK fn_80202280(void *, s32);
+    void *fn_80202280(void *, s32);
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x1184);
@@ -278,7 +278,7 @@ void fn_802020D4(void *arg0) {
     s32 fn_80095D08(void);
     void *child;
 
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x8000)) {
+    if (!fn_getFlag8000(arg0)) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
         if (fn_80095D08() != 0) {
             fn_80095BD4(fn_80095D08(), lbl_803C91C8, 0x13);
@@ -292,13 +292,14 @@ void fn_802020D4(void *arg0) {
 }
 
 void fn_80202154(void *arg0) {
+    typedef struct { u32 pad0 : 16; u32 flag : 1; u32 pad1 : 15; } Flags;
     void fn_8006AAF0(void);
     void fn_80095C58(s32, const char *, s32);
     s32 fn_80095D08(void);
     void *child;
 
-    if (fn_getFlag8000(arg0)) {
-        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        M2C_FIELD(arg0, Flags *, 4).flag = 0;
         if (fn_80095D08() != 0) {
             fn_80095C58(fn_80095D08(), lbl_803C91C8, 0x13);
         }
