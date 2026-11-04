@@ -747,6 +747,48 @@ void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
     lbl_80570B28 = farg2;
 }
 
+#pragma use_lmw_stmw on
+M2C_UNK fn_8038CCEC(s32 arg0, s32 arg1, s32 arg2) {
+    typedef struct {
+        s32 a;
+        const u8 *b;
+        u32 n;
+        s32 list;
+    } Entry;
+    extern s32 lbl_8056E020[];
+    M2C_UNK fn_80393AFC(s32);
+    void *fn_8038EE04(const u8 *, s32);
+    s32 fn_80389E04(s32, s32, const u8 *, void *);
+    M2C_UNK fn_8038BE18(s32, s32, s32, s32);
+    u32 *hdr = (u32 *) arg1;
+    u32 i;
+    u32 j;
+    Entry *e;
+    s32 id;
+    void *found;
+
+    if (hdr[0] != 0) {
+        fn_80393AFC(arg0);
+        for (i = 0; i < hdr[0]; i++) {
+            e = (Entry *) hdr[1] + i;
+            id = -1;
+            if (e->a != 0) {
+                found = fn_8038EE04(e->b, lbl_8056E020[0x3E8 / 4]);
+                if (found == NULL) {
+                    continue;
+                }
+                id = fn_80389E04(arg0, e->a, e->b, found);
+            }
+            if (id != -1) {
+                for (j = 0; j < e->n; j++) {
+                    fn_8038BE18(arg0, e->list + j * 0xC, arg2, id);
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_8038D0F4(void) {
     M2C_UNK fn_80388E20();
     M2C_UNK fn_80394B80(M2C_UNK);
@@ -3700,11 +3742,11 @@ void fn_8039ADDC(s32 *arg0, const f32 *arg1) {
     M2C_UNK fn_802158B4();
     *arg0 = fn_802158B4(*arg1);
 }
-#pragma pop
 
 void fn_8039AE10(f32 *arg0, const u32 *arg1) {
     *arg0 = (f32) *arg1;
 }
+#pragma pop
 
 #pragma dont_inline on
 s32 fn_8039AE3C(f32 farg0) {
@@ -8983,17 +9025,12 @@ void fn_803AC57C(s32 *out, s32 *src, s32 *other) {
         s32 refcount;
         char data[1];
     } *rep, *rhs;
-    s32 *self;
     u8 *data;
     s32 length;
     s32 res;
 
-    rep = (struct StrRep *)*src;
-    self = out;
-    if (rep != NULL) {
-        rep->refcount++;
-    }
-    *out = (s32)rep;
+    Str_Copy(out, src);
+    rep = (struct StrRep *)*out;
     if (rep != NULL && rep->length > 0) {
         rhs = (struct StrRep *)*other;
         if (rhs != NULL) {
@@ -9009,17 +9046,13 @@ void fn_803AC57C(s32 *out, s32 *src, s32 *other) {
         if (data == NULL || length <= 0) {
             res = (s32)rep;
         } else if (rep == NULL) {
-            res = fn_803ACD98(self, data, length, 0);
+            res = fn_803ACD98(out, data, length, 0);
         } else {
-            res = fn_803ACF1C(self, rep, data, length);
+            res = fn_803ACF1C(out, rep, data, length);
         }
-        *self = res;
+        *out = res;
     } else {
-        rhs = (struct StrRep *)*other;
-        if (rhs != NULL) {
-            rhs->refcount++;
-        }
-        *out = (s32)rhs;
+        Str_Copy(out, other);
     }
 }
 
