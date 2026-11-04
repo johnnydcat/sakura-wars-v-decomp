@@ -1857,6 +1857,11 @@ s32 fn_803629A8(void *arg0, void *arg1, s32 arg2) {
     return 1;
 }
 
+void fn_803629C0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80374E1C(s32, s32);
+    fn_80374E1C(arg1, 1);
+}
+
 void fn_803629CC(void) {
     M2C_UNK fn_80363A64();
     fn_80363A64();
