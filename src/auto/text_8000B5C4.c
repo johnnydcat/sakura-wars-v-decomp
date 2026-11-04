@@ -5,6 +5,7 @@ void *memset(void *, int, unsigned long);
 s32 fn_800160C8(void);
 s32 fn_8001F110(void *, u32);
 void fn_80021AC0(void *);
+extern f32 lbl_80571338;
 
 typedef struct Unk80028F88 {
     u8 pad0[0x2C];
@@ -15758,6 +15759,17 @@ void fn_800643FC(void *arg0, s32 arg1) {
         }
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x30) = (s32) M2C_FIELD(arg0, s32 *, 0xE0);
     }
+}
+
+void *fn_80064450(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5) {
+    void fn_80063CA8(void *, s32, s32, s32, char *);
+    extern u8 lbl_803E7188[];
+
+    fn_80063CA8(arg0, arg1, arg2, arg3, arg4);
+    M2C_FIELD(arg0, s32 *, 0) = 0x494D4447;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E7188;
+    M2C_FIELD(arg0, s32 *, 0xDC) = arg5;
+    return arg0;
 }
 
 void *fn_80064B28(void *arg0, s32 arg1) {
