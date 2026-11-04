@@ -220,9 +220,9 @@ extern "C" void fn_802A8020(void *arg0) {
         u32 ticks;
     };
     Mgr *self = (Mgr *) arg0;
-    u32 start;
     VNode *it;
     VNode *it2;
+    u32 start;
     s32 lock;
 
     lock = (s32) self + 0x354;
@@ -384,18 +384,24 @@ void *fn_802A8CA0(void *arg0) {
     M2C_UNK fn_80351990(void *);
     extern M2C_UNK fn_802AB4B0[];
     extern M2C_UNK fn_802A8DF0[];
+    extern u8 lbl_80415E00[];
     extern u8 lbl_80415E60[];
     extern u8 lbl_804A6520[];
     extern u8 lbl_805701C0;
-    void *list;
     Self *self;
     s32 zero;
+    u8 *vtbl;
+    void *list;
 
     self = arg0;
     fn_80298840(self);
-    set_vtables_802A8CA0(self);
     zero = 0;
+    vtbl = lbl_80415E00;
     list = &self->head;
+    M2C_FIELD(self, void **, 0) = vtbl;
+    M2C_FIELD(self, s32 *, 0xB4) = zero;
+    M2C_FIELD(self, s32 *, 0xB8) = zero;
+    M2C_FIELD(self, void **, 0xBC) = vtbl + 0x24;
     M2C_FIELD(self, u8 *, 0x100) = zero;
     M2C_FIELD(self, u8 *, 0x101) = zero;
     M2C_FIELD(self, s32 *, 0x158) = zero;
@@ -444,6 +450,42 @@ void *fn_802A8DF0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80215728(void *, void *, s32, s32);
+extern "C" M2C_UNK fn_802ABEA0(void *, s32);
+extern "C" M2C_UNK fn_802A8E50(void *arg0, s32 arg1) {
+    extern u8 lbl_80415E00[];
+    s32 zero;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0) = lbl_80415E00;
+        M2C_FIELD(arg0, void **, 0xBC) = lbl_80415E00 + 0x24;
+        ((VObj *) arg0)->slot2();
+        fn_803519D0(fn_802A7B20() + 0x354);
+        if (M2C_FIELD(arg0, u8 *, 0x100) == 0) {
+            fn_80351AB0(fn_802A7B20() + 0x354);
+        } else {
+            zero = 0;
+            M2C_FIELD(arg0, s32 *, 0x804) = zero;
+            fn_8029CD70((u8 *) arg0 + 0x180, (u8 *) arg0 + 0x184, 0x680);
+            M2C_FIELD(arg0, u8 *, 0x100) = zero;
+            fn_80351AB0(fn_802A7B20() + 0x354);
+        }
+        fn_80215728((u8 *) arg0 + 0x184, (void *) fn_802A8DF0, 0x34, 0x20);
+        if ((u8 *) arg0 + 0x174 != NULL) {
+            fn_802B1800((u8 *) arg0 + 0x174, 0);
+        }
+        if ((u8 *) arg0 + 0x154 != NULL) {
+            fn_802ABEA0((u8 *) arg0 + 0x154, 0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_802A9170(s32 arg0) {
