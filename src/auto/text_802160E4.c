@@ -4023,6 +4023,11 @@ s32 fn_80272868(void *arg0) {
     return 0;
 }
 
+void *fn_802728C4(void) {
+    extern u8 lbl_80477270[];
+    return lbl_80477270 + 0x21C;
+}
+
 #pragma dont_inline on
 s32 fn_80272AA0(void) {
     M2C_UNK fn_80242720(void);
