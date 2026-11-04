@@ -710,6 +710,23 @@ s32 fn_800951E0(void *arg0, void *arg1) {
     return 1;
 }
 
+s32 fn_80095228(void *arg0, void *arg1) {
+    void fn_80095428(void *, void *);
+    M2C_UNK fn_80093BC4(M2C_UNK *, s32);
+    u8 flags;
+
+    if (M2C_FIELD(arg1, void **, 0x30) != arg0) {
+        return 0;
+    }
+    fn_80095428(arg0, arg1);
+    flags = M2C_FIELD(arg1, u8 *, 0x40) & 0x7F;
+    M2C_FIELD(arg1, u8 *, 0x40) = flags;
+    if (M2C_FIELD(arg1, s32 *, 0x34) == 0 && !(flags & 0x80) && !(flags & 0x10)) {
+        fn_80093BC4(arg1, 1);
+    }
+    return 1;
+}
+
 void *fn_800952A0(s32 arg0) {
     void *fn_8000D760(s32);
     M2C_UNK fn_80093A40(s32 *);
