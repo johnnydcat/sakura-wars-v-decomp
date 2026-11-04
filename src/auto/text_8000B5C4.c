@@ -13,6 +13,12 @@ typedef struct Unk8001D20CEntry {
     f32 unk4;
 } Unk8001D20CEntry;
 
+typedef struct Unk803B5D08 {
+    u32 a;
+    u32 b;
+    s32 c;
+} Unk803B5D08;
+
 typedef struct Unk80065930Pair {
     s32 unk0;
     s32 unk4;
