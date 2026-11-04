@@ -2432,6 +2432,29 @@ void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
     ((u8 *) arg1)[arg0] = arg2;
 }
 
+void fn_80398658(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
+    u16 sp8;
+    u32 v;
+    u32 r;
+    u32 g;
+    u32 b;
+    u8 a;
+    u16 out;
+
+    sp8 = arg2[arg3];
+    v = __lhbrx(&sp8, 0);
+    a = -((v >> 15) & 1);
+    g = ((v >> 2) & 0xF8) | 3;
+    r = ((v >> 7) & 0xF8) | 3;
+    b = ((v << 3) & 0xF8) | 3;
+    if (a >= 0xE0) {
+        out = ((g << 2) & 0x3E0) | ((b << 7) & 0x7C00) | 0x8000 | ((r >> 3) & 0x1F);
+    } else {
+        out = (g & 0xF0) | ((b << 4) & 0xF00) | ((r >> 4) & 0xF) | ((a << 7) & 0x7000);
+    }
+    arg0[arg1] = out;
+}
+
 void fn_803986D4(u32 *arg0, s32 arg1, u32 *arg2, s32 arg3) {
     u32 c;
     u8 a;
@@ -7348,7 +7371,7 @@ void fn_803AEE30(void *arg0) {
     }
 }
 
-void fn_803AEFB4(void *arg0, s32 arg1) {
+void *fn_803AEFB4(void *arg0, s32 arg1) {
     extern u8 lbl_80439F90[];
 
     M2C_FIELD(arg0, u8 **, 0) = lbl_80439F90;
