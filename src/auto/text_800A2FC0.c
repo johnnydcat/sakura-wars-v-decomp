@@ -772,19 +772,19 @@ s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, u8 *arg3) {
     return dataEnd <= end;
 }
 
-void *fn_800A7F5C(void *arg0, void *arg1, s32 arg2, void *arg3) {
+void *fn_800A7F5C(void *arg0, ResKey *arg1, s32 arg2, ResKey *arg3) {
     s32 fn_8021C530(void *, void *);
+    ResKey *var_r31;
 
-    while (arg1 != NULL) {
-        if (M2C_FIELD(arg1, s32 *, 0x13C) == arg2 || arg2 == 0) {
+    for (var_r31 = arg1; var_r31 != NULL; var_r31 = M2C_FIELD(var_r31, ResKey **, 0x144)) {
+        if (M2C_FIELD(var_r31, s32 *, 0x13C) == arg2 || arg2 == 0) {
             if (arg3 == NULL) {
-                return arg1;
+                return var_r31;
             }
-            if (M2C_FIELD(arg1, u32 *, 0x34) == M2C_FIELD(arg3, u32 *, 0x34) && M2C_FIELD(arg1, u32 *, 0x38) == M2C_FIELD(arg3, u32 *, 0x38) && fn_8021C530((u8 *) arg1 + 0x3C, (u8 *) arg3 + 0x3C) == 0) {
-                return arg1;
+            if (var_r31->unk34 == arg3->unk34 && var_r31->unk38 == arg3->unk38 && fn_8021C530(var_r31->name, arg3->name) == 0) {
+                return var_r31;
             }
         }
-        arg1 = M2C_FIELD(arg1, void **, 0x144);
     }
     return NULL;
 }
