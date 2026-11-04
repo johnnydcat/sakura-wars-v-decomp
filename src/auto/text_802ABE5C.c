@@ -754,6 +754,27 @@ extern "C" s32 fn_802AFFD0(VObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     M2C_FIELD(arg0, u8 *, 0x230) = 1;
     return 1;
 }
+
+#pragma cplusplus on
+extern "C" void fn_802B0070(VObj *arg0) {
+    s32 temp_r31;
+    s32 temp_r30;
+
+    fn_80299A20(arg0);
+    temp_r30 = M2C_FIELD(arg0, s32 *, 0x22C);
+    temp_r31 = temp_r30 + 0x10;
+    fn_803519D0(temp_r31);
+    if (M2C_FIELD(temp_r30, s32 *, 4) == 0) {
+        fn_80351AB0(temp_r31);
+        return;
+    }
+    fn_802B1960(temp_r30 + 4, (s32) arg0 + 0xF0);
+    arg0->slot1(-1);
+    fn_8029CEC0((void *) temp_r30, arg0);
+    fn_80351AB0(temp_r31);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void *fn_802B0110(void *arg0, s32 arg1) {
