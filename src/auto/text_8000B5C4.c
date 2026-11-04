@@ -16555,6 +16555,40 @@ void *fn_8006723C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_80067A98(void *arg0, s32 arg1) {
+    struct Entry { s32 id; s32 value; };
+    struct Entry *p = M2C_FIELD(arg0, struct Entry **, 0x144);
+
+    if (arg1 == p[0].id) {
+        return &p[0];
+    }
+    if (arg1 == p[1].id) {
+        return &p[1];
+    }
+    if (arg1 == p[2].id) {
+        return &p[2];
+    }
+    if (arg1 == p[3].id) {
+        return &p[3];
+    }
+    if (arg1 == p[4].id) {
+        return &p[4];
+    }
+    if (arg1 == p[5].id) {
+        return &p[5];
+    }
+    if (arg1 == p[6].id) {
+        return &p[6];
+    }
+    if (arg1 == p[7].id) {
+        return &p[7];
+    }
+    if (arg1 == p[8].id) {
+        return &p[8];
+    }
+    return NULL;
+}
+
 #pragma cplusplus on
 extern "C" void fn_80067B50(void *arg0, s32 arg1) {
     VTask *temp_r3;
