@@ -968,22 +968,22 @@ void fn_802111F0(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80211448(void *arg0) {
     Variant v;
-    void *p;
+    VChild *p;
     void *obj;
     s32 count;
 
     switch (M2C_FIELD(arg0, s32 *, 0x2C0)) {
     case 0:
-        p = fn_8001787C(0x7C);
+        p = (VChild *) fn_8001787C(0x7C);
         if (p != NULL) {
-            p = fn_800D4234(p, fn_800A6B60());
+            p = (VChild *) fn_800D4234(p, fn_800A6B60());
         }
-        M2C_FIELD(arg0, void **, 0x2DC) = p;
+        M2C_FIELD(arg0, VChild **, 0x2DC) = p;
         M2C_FIELD(arg0, s32 *, 0x2C0)++;
     case 1:
-        p = M2C_FIELD(arg0, void **, 0x2DC);
+        p = M2C_FIELD(arg0, VChild **, 0x2DC);
         if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
-            (*(void (***)(void *))((u8 *) p + 0x10))[13](p);
+            p->destroy();
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
@@ -1095,19 +1095,16 @@ extern "C" void fn_802116E8(void *arg0) {
     }
 }
 
-void *fn_80211738(void *arg0, s32 arg1) {
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    void fn_8000D810(void *);
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+extern "C" void fn_8000D810(void *);
+extern "C" M2C_UNK fn_80215728(void *, void *, s32, s32);
+extern "C" void *fn_80211738(void *arg0, s32 arg1) {
     void *obj;
     s32 count;
     void *temp;
-    void **vt;
 
     if (arg0 != NULL) {
-        vt = (void **) lbl_8040AF4C;
-        M2C_FIELD(arg0, void ***, 0) = vt;
-        ((void (*)(void *)) vt[4])(arg0);
+        M2C_FIELD(arg0, void **, 0) = lbl_8040AF4C;
+        ((VInit *) arg0)->init();
         if (arg0 != NULL) {
             if (&M2C_FIELD(arg0, void **, 0x2B0) != NULL) {
                 obj = M2C_FIELD(arg0, void **, 0x2B0);
