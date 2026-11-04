@@ -409,6 +409,17 @@ void fn_802A7410(s32 arg0, s32 arg1) {
     fn_80351AB0(fn_802A7B20() + 0x354);
 }
 
+#pragma cplusplus on
+extern "C" void fn_802A74A0(TaskQueue *arg0, s32 arg1) {
+    fn_803519D0(fn_802A7B20() + 0x354);
+    arg0->target = arg1 > arg0->limit ? arg0->limit : (arg1 < 0 ? 0 : arg1);
+    while (arg0->count > arg0->target) {
+        ((TaskObj *) (arg0->list - 0x100))->update();
+    }
+    fn_80351AB0(fn_802A7B20() + 0x354);
+}
+#pragma cplusplus reset
+
 void fn_802A7530(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
