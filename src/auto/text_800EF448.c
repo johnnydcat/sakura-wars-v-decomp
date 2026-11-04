@@ -16,7 +16,7 @@ struct ActorVt {
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v16(); virtual void v17(); virtual void v18(s32 arg); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
@@ -609,6 +609,38 @@ void *fn_800F0C64(void *arg0) {
     *(void **)((char *)arg0 + 0x34) = lbl_803F7E18 + 0x38;
     return arg0;
 }
+
+#pragma dont_inline on
+void fn_800F0CA8(void *arg0, s32 arg1) {
+    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+    extern M2C_UNK lbl_8056FF88;
+    extern M2C_UNK lbl_8056FFBC;
+    extern const f32 lbl_805723B8;
+    extern const f32 lbl_805723BC;
+    void *obj;
+    void *other;
+    void *p;
+    s32 type;
+
+    obj = M2C_FIELD(arg0, void **, 0x4C);
+    type = M2C_FIELD(obj, s32 *, 0x94);
+    if (type == 0x66) {
+        if (arg1 != 0x2E) {
+            return;
+        }
+    } else if (type == 0x6E) {
+        if (arg1 != 0x30) {
+            return;
+        }
+    }
+    other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
+    p = (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL;
+    if (p != NULL) {
+        fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
+                    lbl_805723B8, lbl_805723BC, lbl_805723BC);
+    }
+}
+#pragma dont_inline off
 
 void fn_800F0D20(void) {
 
@@ -9356,17 +9388,16 @@ void *fn_80128778(void *arg0) {
     M2C_UNK fn_8018D934(void *);
     extern const u8 lbl_803BE200[];
     extern u8 lbl_803FE050[];
-    const u8 *tbl = lbl_803BE200;
 
     fn_8018D934(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FE050;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FE050 + 0x38;
-    M2C_FIELD(arg0, const void **, 0x68) = tbl;
+    M2C_FIELD(arg0, const void **, 0x68) = lbl_803BE200;
     M2C_FIELD(arg0, s32 *, 0x6C) = 5;
-    M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x8C;
+    M2C_FIELD(arg0, const void **, 0x70) = lbl_803BE200 + 0x8C;
     M2C_FIELD(arg0, s32 *, 0x74) = 0x39;
-    M2C_FIELD(arg0, const void **, 0x78) = tbl + 0x6C8;
-    M2C_FIELD(arg0, const void **, 0x7C) = tbl + 0x6E4;
+    M2C_FIELD(arg0, const void **, 0x78) = lbl_803BE200 + 0x6C8;
+    M2C_FIELD(arg0, const void **, 0x7C) = lbl_803BE200 + 0x6E4;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     M2C_FIELD(arg0, s32 *, 0xA8) = -1;
     return arg0;
