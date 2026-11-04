@@ -14,15 +14,17 @@ typedef struct {
 typedef struct {
     Entry80083BC4 entries[4];
     u8 pad[0x98];
-    Vec3i src[3];
 } Table80083BC4;
+
+static Table80083BC4 lbl_803E9250 = { 0 };
+static Vec3i lbl_803E9338 = { 1, 1, 1 };
+static Vec3i lbl_803E9344 = { 1, 1, 1 };
+static Vec3i lbl_803E9350 = { 1, 1, 1 };
 
 void fn_80083BC4(void) {
     extern const Vec3i lbl_803C9750;
-    extern u8 lbl_803E9250[];
-    u8 *base = lbl_803E9250;
-    M2C_FIELD(base, Vec3i *, 0x8) = M2C_FIELD(base, Vec3i *, 0xE8);
-    M2C_FIELD(base, Vec3i *, 0x1C) = M2C_FIELD(base, Vec3i *, 0xF4);
-    M2C_FIELD(base, Vec3i *, 0x30) = M2C_FIELD(base, Vec3i *, 0x100);
-    M2C_FIELD(base, Vec3i *, 0x44) = lbl_803C9750;
+    lbl_803E9250.entries[0].v = lbl_803E9338;
+    lbl_803E9250.entries[1].v = lbl_803E9344;
+    lbl_803E9250.entries[2].v = lbl_803E9350;
+    lbl_803E9250.entries[3].v = lbl_803C9750;
 }
