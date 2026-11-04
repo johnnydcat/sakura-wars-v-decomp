@@ -63,6 +63,23 @@ void fn_802953A0(void *arg0, s16 arg1) {
     OSRestoreInterrupts(level);
 }
 
+void fn_80295400(void *arg0, s16 arg1) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+    void *temp_r4;
+
+    level = OSDisableInterrupts();
+    temp_r4 = M2C_FIELD(arg0, void **, 0);
+    if (temp_r4 == NULL) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    M2C_FIELD(temp_r4, s16 *, 0xFE) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x800000);
+    OSRestoreInterrupts(level);
+}
+
 s32 fn_80295BA0(void *arg0, void *arg1) {
     if ((u16) M2C_FIELD(arg0, u16 *, 0x1E) != (u16) M2C_FIELD(arg1, u16 *, 0)) {
         return 1;
