@@ -7565,9 +7565,9 @@ M2C_UNK fn_8035ED58(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
     M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
     M2C_UNK fn_8039E750(void *, void *, void *);
     M2C_UNK fn_8035ECF4(s32, f32, f32, f32, s32, s32);
-    f32 out[4];
-    f32 v[4];
     s32 t[4];
+    f32 v[4];
+    f32 out[4];
     u8 m[48];
 
     fn_80371F68(t, arg0 + 0xC0, arg0 + 0xD0);
@@ -7575,7 +7575,7 @@ M2C_UNK fn_8035ED58(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
     v[1] = y;
     v[2] = z;
     v[3] = lbl_80575604;
-    fn_8039E270(lbl_804396A0, m);
+    fn_8039E270(m, lbl_804396A0);
     fn_8039EA48(m, m, t[0], t[1], t[2]);
     fn_8039E750(out, m, v);
     fn_8035ECF4(arg0, out[0], out[1], out[2], arg1, arg2);
