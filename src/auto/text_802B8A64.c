@@ -242,9 +242,10 @@ u32 VIGetTvFormat(void) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     extern u32 CurrTvMode_805702B0;
     M2C_UNK level = OSDisableInterrupts();
-    u32 format = CurrTvMode_805702B0;
+    u32 mode = CurrTvMode_805702B0;
+    u32 format;
 
-    switch (format) {
+    switch (mode) {
     case 0:
     case 3:
     case 6:
@@ -258,6 +259,7 @@ u32 VIGetTvFormat(void) {
         break;
     case 2:
     case 5:
+        format = mode;
         break;
     }
     OSRestoreInterrupts(level);
