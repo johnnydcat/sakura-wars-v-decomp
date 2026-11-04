@@ -57,6 +57,13 @@ void *fn_800985C4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
+s32 fn_800986E4(void *arg0, s32 arg1) {
+    if ((arg1 == 1) || (arg1 == 4)) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_80098704(u32 *arg0) {
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), u32 *, 4) & 0x80000000) {
         arg0[1] = arg0[1] | 0x80000000;
