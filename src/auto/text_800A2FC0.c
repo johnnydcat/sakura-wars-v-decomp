@@ -4670,13 +4670,13 @@ void fn_800C7844(void *arg0, s32 arg1) {
 }
 
 s32 fn_800C78C0(void *arg0, s32 arg1) {
-    M2C_UNK fn_800C5FAC();
+    M2C_UNK fn_800C5FAC(void *);
     s32 fn_800C7E30();
     M2C_UNK fn_800C6094();
     M2C_UNK fn_800C7DA8();
     s32 temp_r3;
 
-    fn_800C5FAC();
+    fn_800C5FAC(arg0);
     temp_r3 = fn_800C7E30(arg0, arg1);
     M2C_FIELD(arg0, s32 *, 0x48) = temp_r3;
     M2C_FIELD(arg0, s32 *, 0x4C) = temp_r3;
