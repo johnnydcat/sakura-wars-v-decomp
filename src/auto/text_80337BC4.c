@@ -70,6 +70,52 @@ void fn_803396B0(void) {
     lbl_804E7FB0[0] = 0;
 }
 
+void fn_803396D0(void) {
+    extern s32 lbl_804E7FB0[8];
+    extern void *lbl_804E7AE8;
+    M2C_UNK fn_8033AB60(s32);
+    M2C_UNK fn_80339E10(void *);
+    s32 i;
+    void *p;
+
+    if (lbl_804E7FB0[0] != 0) {
+        for (i = 0; i < 0x10; i++) {
+            fn_8033AB60(i);
+        }
+        for (p = lbl_804E7AE8; p != NULL; p = *(void **) p) {
+            fn_80339E10(p);
+        }
+    }
+}
+
+void fn_803398D0(void *arg0) {
+    extern s32 lbl_804E7AEC[8];
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK fn_803387F0(void *);
+    M2C_UNK fn_80339510(void *);
+    M2C_UNK fn_8035A870(void *);
+    M2C_UNK fn_80339540(void *);
+    s32 level;
+    s32 i;
+    u8 *entry;
+
+    level = OSDisableInterrupts();
+    if (M2C_FIELD(arg0, s32 *, 0x404) != 0) {
+        for (i = 0; i < 0x10; i++) {
+            entry = (u8 *) lbl_804E7AEC[0] + i * 0x4C;
+            if (M2C_FIELD(entry, void **, 8) == arg0) {
+                fn_803387F0(M2C_FIELD(entry, void **, 4));
+                fn_80339510(M2C_FIELD(M2C_FIELD(entry, void **, 4), void **, 0x18));
+                fn_8035A870(M2C_FIELD(entry, void **, 4));
+                M2C_FIELD(entry, void **, 8) = NULL;
+            }
+        }
+    }
+    fn_80339540(arg0);
+    OSRestoreInterrupts(level);
+}
+
 void fn_80339980(void *arg0, u8 *arg1) {
     *M2C_FIELD(arg0, u8 **, 0x3FC) = arg1[0];
     *++M2C_FIELD(arg0, u8 **, 0x3FC) = arg1[1];
@@ -416,6 +462,19 @@ s32 fn_80348D20(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     }
     M2C_FIELD(arg3, s32 *, 4) = arg2;
     return nandConvertErrorCode(fn_80348A40(arg0, arg1, arg3, 1, 1));
+}
+
+void fn_80348D70(s32 arg0, void *arg1) {
+    s32 nandConvertErrorCode();
+
+    if (arg0 == 0 || arg0 == -0x66) {
+        arg0 = 0;
+        **M2C_FIELD(arg1, s8 ***, 0x88) = 2;
+    } else if (arg0 == -0x65) {
+        arg0 = 0;
+        **M2C_FIELD(arg1, s8 ***, 0x88) = 1;
+    }
+    M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
 }
 
 void *fn_80348DF0(void) {
@@ -2091,6 +2150,11 @@ s32 fn_803634A0(void) {
         return *temp_r3 & 0x7FFFFFFF;
     }
     return 0;
+}
+
+void fn_803634D8(s32 arg0) {
+    M2C_UNK fn_80362AA4(s32, s32, s32);
+    fn_80362AA4(arg0, 7, 6);
 }
 
 void fn_80363674(M2C_UNK arg0, M2C_UNK arg1) {
