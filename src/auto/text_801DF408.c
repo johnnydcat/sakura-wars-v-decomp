@@ -2,7 +2,7 @@
 #include "common.h"
 
 s32 fn_801DF5B0(void *arg0) {
-    u32 flag;
+    u16 flag;
 
     flag = M2C_FIELD(arg0, s32 *, 4) & 0x2000;
     return flag == 0;
