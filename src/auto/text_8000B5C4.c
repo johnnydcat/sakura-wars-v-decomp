@@ -4995,6 +4995,25 @@ u32 fn_80023E70(void *arg0) {
     return ((x >> 8) & 0xFF00) | (x >> 24) | (((x << 8) & 0xFF0000) | (x << 24));
 }
 
+void *fn_80023EB4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void fn_8001BAB4(void *);
+    void fn_80024060(void *, s32, s32);
+    extern u8 lbl_803E51D0[];
+
+    fn_8001BAB4(arg0);
+    M2C_FIELD(arg0, u8 **, 4) = lbl_803E51D0;
+    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x10) = 1;
+    M2C_FIELD(arg0, f32 *, 0x24) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x20) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x14) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
+    fn_80024060(arg0, arg1, arg3);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0x58) = arg2;
+    return arg0;
+}
+
 void *fn_80023F54(void *arg0, s32 arg1) {
     void *fn_8001BAD4(void *, s32);
     void fn_8001BB1C();
