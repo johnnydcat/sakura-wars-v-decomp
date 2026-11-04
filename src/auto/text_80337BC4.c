@@ -193,7 +193,7 @@ void fn_803396D0(void) {
     extern s32 lbl_804E7FB0[8];
     extern void *lbl_804E7AE8[];
     M2C_UNK fn_8033AB60(s32);
-    M2C_UNK fn_80339E10(void *);
+    void fn_80339E10(void *);
     s32 i;
     void *p;
 
@@ -255,7 +255,7 @@ void fn_803399D0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = arg1 << 16;
 }
 
-M2C_UNK fn_80339E10(void *arg0) {
+void fn_80339E10(void *arg0) {
     M2C_UNK fn_80339CF0(void *, u8 *);
     Obj80339 *o;
     u8 *p;
