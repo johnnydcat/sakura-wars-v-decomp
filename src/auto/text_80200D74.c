@@ -13,11 +13,9 @@ extern "C" M2C_UNK fn_80096914(void);
 
 extern const char lbl_803C91C8[];
 
-typedef struct {
-    u32 pad0 : 16;
-    u32 flag8000 : 1;
-    u32 pad1 : 15;
-} ObjFlags;
+static inline u32 fn_getFlag8000(void *obj) {
+    return M2C_FIELD(obj, u32 *, 4) & 0x8000;
+}
 
 void fn_80200D74(s32 arg0) {
     void *fn_8001787C(s32);
@@ -298,8 +296,8 @@ void fn_80202154(void *arg0) {
     s32 fn_80095D08(void);
     void *child;
 
-    if (M2C_FIELD(arg0, ObjFlags *, 4).flag8000) {
-        M2C_FIELD(arg0, ObjFlags *, 4).flag8000 = 0;
+    if (fn_getFlag8000(arg0)) {
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
         if (fn_80095D08() != 0) {
             fn_80095C58(fn_80095D08(), lbl_803C91C8, 0x13);
         }
