@@ -1,6 +1,8 @@
 /* Functions from 0x80096048 to 0x800977EC, found by decomp-toolkit. */
 #include "common.h"
 
+typedef M2C_UNK Af8Ret;
+
 typedef struct FactoryEntry {
     s32 (*create)(s32);
     u32 id;
@@ -465,6 +467,66 @@ void fn_80096AD8(void *arg0, s32 arg1) {
         fn_80096AF8(arg0, M2C_FIELD(arg0, s32 *, 8), (u8 *) arg0 + 0xC, arg1);
     }
 }
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80096AF8(void *arg0, s32 arg1, void *arg2, s32 arg3) {
+    s32 spC;
+    s32 sp8;
+    Obj *obj;
+    DelObj *child;
+    s32 ret;
+    s32 id;
+
+    child = M2C_FIELD(arg0, DelObj **, 4);
+    if (child != 0) {
+        delete child;
+        M2C_FIELD(arg0, void **, 4) = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    if (arg1 != 0) {
+        obj = 0;
+        if (M2C_FIELD(arg2, s32 *, 4) >= 0) {
+            obj = (Obj *) fn_80096314(M2C_FIELD(arg1, void **, 0x40), M2C_FIELD(arg2, s32 *, 4));
+            if (obj == 0 || obj->accepts(M2C_FIELD(arg2, s32 *, 0)) == 0) {
+                goto fail;
+            }
+        }
+        ret = M2C_FIELD(M2C_FIELD(arg0, s32 *, 8), s32 *, 0x44);
+        ret = fn_800965E8((FactoryTable *) (ret != 0 ? ret : fn_80096920()), (s32) arg0, M2C_FIELD(arg2, u32 *, 0));
+        if (ret == 0) {
+            goto fail;
+        }
+        M2C_FIELD(arg0, s32 *, 4) = ret;
+        sp8 = M2C_FIELD(arg2, s32 *, 8);
+        spC = (s32) obj;
+        fn_80096DC8(arg0, 1, &spC, &sp8);
+        M2C_FIELD(fn_80096C94(arg0), s32 *, 0xF0) |= 0x1000;
+        id = M2C_FIELD(arg2, s32 *, 0x10);
+        if ((u32) id >= 0xFFFFFF && id != -1) {
+            M2C_FIELD(fn_80096C94(arg0), s32 *, 0xE0) = id;
+        } else {
+            M2C_FIELD(fn_80096C94(arg0), s32 *, 0xDC) = id;
+        }
+        fn_8037EDD0((char *) arg0 + 0xC, arg2, 0x1C);
+        if (arg3 >= 0) {
+            fn_800973F4((void *) arg1, arg3);
+        }
+        fn_800974A4((void *) arg1);
+        goto end;
+fail:
+        ret = 0;
+        M2C_FIELD(arg0, s32 *, 0xC) = ret;
+        M2C_FIELD(arg0, s32 *, 0x10) = ret;
+        M2C_FIELD(arg0, s32 *, 0x14) = ret;
+        M2C_FIELD(arg0, s32 *, 0x18) = -1;
+        M2C_FIELD(arg0, s32 *, 0x24) = ret;
+        M2C_FIELD(arg0, s32 *, 0x1C) = -1;
+    }
+end:;
+}
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 extern "C" s32 fn_80096C94(void *arg0) {
