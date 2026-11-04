@@ -13851,6 +13851,31 @@ s32 fn_8005C0C8(void) {
     return 4;
 }
 
+void fn_8005C0D0(void *arg0) {
+    M2C_UNK fn_8005C330(void *);
+    void fn_803A12B0(void *, void *, f32);
+    f32 fn_80022DB8(void *, u32);
+    typedef struct {
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 w;
+    } Vec4;
+    Vec4 sp18;
+    Vec4 sp8;
+    u32 raw;
+
+    fn_8005C330(arg0);
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x1C);
+    fn_803A12B0(&sp8, (char *) arg0 + 0x40, fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
+    sp18 = sp8;
+    M2C_FIELD(arg0, f32 *, 0x30) = sp18.x;
+    M2C_FIELD(arg0, f32 *, 0x34) = sp18.y;
+    M2C_FIELD(arg0, f32 *, 0x38) = sp18.z;
+    M2C_FIELD(arg0, f32 *, 0x3C) = sp18.w;
+    M2C_FIELD(arg0, u32 *, 0) |= 0x10000000;
+}
+
 void fn_8005C178(void *arg0, f32 farg0) {
     M2C_UNK fn_8005C330(void *);
     void fn_803A12B0(void *, void *, f32);
