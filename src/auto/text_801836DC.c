@@ -863,6 +863,32 @@ s32 fn_801867E0(void *arg0, s32 *arg1) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_801867F0(void *arg0) {
+    extern s32 lbl_8056FF70;
+    extern s32 lbl_8056FF78;
+    extern void *lbl_8056FF7C;
+    DelObj4 *obj;
+    s32 zero;
+    u32 i;
+
+    zero = 0;
+    if (M2C_FIELD(arg0, DelObj4 ***, 0x54) != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x5C); i++) {
+            obj = M2C_FIELD(arg0, DelObj4 ***, 0x54)[i];
+            if (obj != NULL) {
+                delete obj;
+                M2C_FIELD(arg0, s32 **, 0x54)[i] = zero;
+            }
+        }
+    }
+    fn_8037EEDC((u8 *) arg0 + 0x9C, 0, 0x34);
+    lbl_8056FF70 = 0;
+    lbl_8056FF78 = 0;
+    lbl_8056FF7C = NULL;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_801869F4(void *arg0) {
     DelObj4 *obj;
     s32 zero;
