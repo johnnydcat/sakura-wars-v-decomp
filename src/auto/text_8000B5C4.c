@@ -250,6 +250,21 @@ s32 fn_8000C190(void) {
     return M2C_FIELD((void *) lbl_8056FC30, s32 *, 0x70);
 }
 
+s32 fn_8000C1C8(void) {
+    s32 fn_8000C10C(void);
+    extern s32 lbl_8056FC30;
+    s32 temp_r0;
+
+    if (fn_8000C10C() != 0) {
+        return 0;
+    }
+    temp_r0 = M2C_FIELD((void *) lbl_8056FC30, s32 *, 0x74);
+    if (temp_r0 == 0 || temp_r0 == 2) {
+        return 1;
+    }
+    return 0;
+}
+
 s64 fn_8000C3EC(void) {
     extern s32 lbl_8056FC30;
     return M2C_FIELD((void *) lbl_8056FC30, s64 *, 0xD8);
@@ -3630,6 +3645,7 @@ void fn_8001A204(void *arg0) {
 }
 
 void fn_8001A298(void *arg0) {
+    struct Flags { u32 pad : 4; u32 done : 1; };
     M2C_UNK fn_8001A3EC(void *, u32);
     M2C_UNK fn_8001A768(void *);
     M2C_UNK fn_8001A7B0(void *);
@@ -3641,7 +3657,7 @@ void fn_8001A298(void *arg0) {
         return;
     }
     temp_r5 = M2C_FIELD(arg0, void **, 0x70);
-    M2C_FIELD(arg0, s32 *, 0) |= 0x08000000;
+    M2C_FIELD(arg0, struct Flags *, 0).done = 1;
     if (temp_r5 != 0) {
         fn_8001EA6C(temp_r5, M2C_FIELD(arg0, u32 *, 8));
         for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xB0); i++) {
@@ -4000,6 +4016,24 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
         return 1;
     }
     return 0;
+}
+
+s32 fn_8001F874(void *arg0, u32 arg1) {
+    s32 ret = 0;
+    void *obj;
+    u32 i;
+
+    if (arg1 == 0xFFFFFFFF) {
+        arg1 = M2C_FIELD(*M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void ***, 0xB8), u32 *, 4);
+    }
+    obj = M2C_FIELD(arg0, void **, 0x14);
+    for (i = 0; i < M2C_FIELD(obj, u32 *, 0xB4); i++) {
+        if (arg1 == M2C_FIELD(M2C_FIELD(obj, void ***, 0xB8)[i], u32 *, 4)) {
+            ret = M2C_FIELD(M2C_FIELD(obj, void ***, 0xB8)[i], s32 *, 0x14);
+            break;
+        }
+    }
+    return ret;
 }
 
 s32 fn_8001F8E8(void *arg0, u32 arg1, u32 arg2) {
@@ -5619,6 +5653,17 @@ void fn_80030508(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_80030568(void) {
     return 0xCA;
+}
+
+void fn_800305CC(void *arg0, f32 farg0) {
+    M2C_UNK fn_80030700();
+    extern const f32 lbl_80571114;
+    u32 raw;
+
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x20);
+    if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && lbl_80571114 != farg0) {
+        fn_80030700(arg0);
+    }
 }
 
 #pragma dont_inline on
