@@ -816,6 +816,15 @@ void fn_8038FAD8(void *arg0, s32 arg1, void *arg2) {
     lbl_80570AF4 = 0;
 }
 
+s32 fn_8039006C(s32 *arg0, s32 arg1) {
+    s32 *var_r5 = arg0;
+
+    while (arg1 >= *var_r5) {
+        var_r5++;
+    }
+    return ((u32)((u8 *)var_r5 - (u8 *)arg0) >> 2) - 1;
+}
+
 void fn_803900B8(void *arg0, void **arg1) {
     s16 temp_r0;
     s32 temp_r5;
@@ -1083,7 +1092,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     if (arg0 == 4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
-    return ((((arg3 >> 2) + (arg4 >> 2) * ((arg1 + 3) >> 2)) << 4) + ((arg3 & 3) + ((arg4 & 3) << 2))) * (arg0 >> 3);
+    return (arg0 >> 3) * (((arg3 >> 2) + (arg4 >> 2) * ((arg1 + 3) >> 2)) * 0x10 + ((arg3 & 3) + ((arg4 & 3) << 2)));
 }
 
 #pragma use_lmw_stmw on
@@ -2061,6 +2070,14 @@ void fn_8039D224(s32 arg0, s32 arg1, s32 arg2) {
     lbl_8056E020[1] = arg0 != 0;
     lbl_8056E020[2] = arg1 != 0;
     lbl_8056E020[3] = arg2 != 0;
+}
+
+void fn_8039D260(s32 arg0, s32 arg1, s32 arg2) {
+    extern s32 lbl_8056E020[];
+
+    lbl_8056E020[26] = arg0 != 0;
+    lbl_8056E020[27] = arg1 != 0;
+    lbl_8056E020[28] = arg2 != 0;
 }
 
 void fn_8039D2CC(s32 arg0, f32 farg0, f32 farg1) {
