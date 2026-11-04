@@ -1273,7 +1273,7 @@ f64 fn_80223FFC(f64 x, f64 y) {
 }
 
 f64 fn_80224240(f64 x, s32 *eptr) {
-    extern f64 lbl_80574F28;
+    extern const f64 lbl_80574F28;
     s32 hx, ix, lx;
 
     hx = *(s32 *)&x;
