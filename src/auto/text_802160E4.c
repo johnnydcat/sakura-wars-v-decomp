@@ -8868,6 +8868,32 @@ void fn_8025494C(s32 *arg0) {
     }
 }
 
+void fn_80254AF4(s32 *arg0) {
+    extern void *lbl_80471D98[];
+    void (*temp_r12)(s32);
+    s32 var_r0;
+    s32 temp_r4;
+    s32 temp_r0;
+
+    if (lbl_80471D98[arg0[1] * 2] == NULL) {
+        var_r0 = 0;
+    } else if (arg0[0] != 1) {
+        var_r0 = 0;
+    } else {
+        var_r0 = arg0[9] != 0;
+    }
+    if (var_r0 == 1) {
+        temp_r4 = arg0[2];
+        temp_r0 = arg0[9];
+        if (temp_r4 != 0) {
+            temp_r12 = M2C_FIELD(temp_r4, void (**)(s32), 0x24);
+            if (temp_r12 != NULL) {
+                temp_r12(temp_r0);
+            }
+        }
+    }
+}
+
 void fn_80254C5C(s32 *arg0) {
     extern void *lbl_80471D98[];
     void (*temp_r12)(s32);
@@ -9361,6 +9387,30 @@ void fn_80257B24(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
+}
+
+static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
+    extern void *lbl_80471E10[];
+    void (*temp_r12)(s32);
+
+    if (arg0 == NULL) {
+        lbl_80471E10[2] = (void *) arg1;
+        if (arg1 != 0) {
+            temp_r12 = (void (*)(s32)) lbl_80471E10[0];
+            if (temp_r12 != NULL) {
+                temp_r12((s32) lbl_80471E10[1]);
+            }
+        }
+    } else {
+        M2C_FIELD(arg0, s32 *, 0xBE4) = arg1;
+        if (arg1 != 0) {
+            temp_r12 = M2C_FIELD(arg0, void (**)(s32), 0xBDC);
+            if (temp_r12 != NULL) {
+                temp_r12(M2C_FIELD(arg0, s32 *, 0xBE0));
+            }
+        }
+    }
+    return arg1;
 }
 
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
@@ -12387,6 +12437,7 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
     s32 (*func)(s32, s32 *, s32 *);
     s32 temp_r0;
     s32 var_r3;
+    s32 ret;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x54);
     if ((temp_r0 != 4) && (temp_r0 != -4) && (temp_r0 != 6) && (temp_r0 != -6)) {
@@ -12404,9 +12455,9 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
         *arg1 = -2;
         *arg2 = 1;
         return 0;
-    } else {
-        return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
     }
+    ret = func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
+    return ret;
 }
 
 void fn_8027F514(void) {
