@@ -2028,6 +2028,28 @@ void fn_800F72F4(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+void fn_800F7408(void *arg0) {
+    M2C_UNK fn_801B7410(void *);
+    M2C_UNK fn_8039E270(void *, void *);
+    M2C_UNK fn_8039E28C(void *);
+    u8 sp8[0x30];
+    void *temp_r3;
+
+    if (M2C_FIELD(arg0, void **, 0x184) != NULL) {
+        fn_8039E270(sp8, M2C_FIELD(arg0, void **, 0x184));
+        fn_8039E28C(M2C_FIELD(arg0, void **, 0x184));
+        M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
+        M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
+    }
+    fn_801B7410(arg0);
+    temp_r3 = M2C_FIELD(arg0, void **, 0x184);
+    if (temp_r3 != NULL) {
+        fn_8039E270(temp_r3, sp8);
+        M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
+        M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
+    }
+}
+
 extern u8 lbl_803F8D20[];
 void *fn_800F7748(void *arg0) {
     M2C_UNK fn_8018C9F0();
