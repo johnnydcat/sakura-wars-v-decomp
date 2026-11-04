@@ -8853,7 +8853,7 @@ void fn_80255950(s32 arg0) {
 }
 
 void fn_802559B0(void) {
-    M2C_UNK fn_80257BE8(M2C_UNK);
+    M2C_UNK fn_80257BE8();
     fn_80257BE8(0);
 }
 
