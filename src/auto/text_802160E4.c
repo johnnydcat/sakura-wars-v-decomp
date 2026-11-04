@@ -862,6 +862,19 @@ s32 fn_80224B54(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
 
+#pragma push
+#pragma dont_inline on
+void fn_80224B5C(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    M2C_FIELD(arg0, s32 *, 0xC) = arg2;
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
+    fn_80224B18((u8 *)arg0 + 0x18);
+}
+#pragma pop
+
 void EnableMetroTRKInterrupts(void) {
     void fn_802257E8(void);
     fn_802257E8();
@@ -6706,6 +6719,11 @@ void fn_802815A8(void *arg0, u64 *arg1) {
 void fn_802815CC(void *arg0, u64 *arg1) {
     M2C_FIELD(arg0, u64 *, 0x158) = arg1[0];
     M2C_FIELD(arg0, u64 *, 0x160) = arg1[1];
+}
+
+void fn_802815F0(void *arg0, u64 *arg1) {
+    M2C_FIELD(arg0, u64 *, 0x168) = arg1[0];
+    M2C_FIELD(arg0, u64 *, 0x170) = arg1[1];
 }
 
 void fn_80281614(void *arg0, s32 arg1) {
