@@ -6195,6 +6195,23 @@ void fn_801BC3E8(void) {
 
 }
 
+#pragma cplusplus off
+void fn_801BCCA0(void *arg0) {
+    s32 fn_801CC084(s32);
+    s32 fn_801C113C(void *);
+    void fn_801B417C(void *, s32);
+    s32 flag;
+
+    flag = fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) == 0;
+    if (flag) {
+        flag = (fn_801C113C(arg0) - 1) == 0;
+        if (flag) {
+            fn_801B417C(arg0, 0x29CC);
+        }
+    }
+}
+#pragma cplusplus reset
+
 void fn_801BCD00(void) {
     M2C_UNK fn_801BF154();
     fn_801BF154();
