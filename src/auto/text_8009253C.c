@@ -403,6 +403,21 @@ s32 fn_800945D0(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, 
     return result;
 }
 
+s32 fn_80094904(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80093A40(s32 *);
+    M2C_UNK fn_80093BC4(s32 *, s32);
+    s32 fn_80094888(s32, s32, s32 *);
+    s32 buf[0x12];
+    s32 result;
+
+    fn_80093A40(buf);
+    buf[0] = arg2;
+    buf[1] = 0;
+    result = fn_80094888(arg0, arg1, buf);
+    fn_80093BC4(buf, -1);
+    return result;
+}
+
 s32 fn_8009497C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     M2C_UNK fn_80093A40(s32 *);
     M2C_UNK fn_80093BC4(s32 *, s32);
