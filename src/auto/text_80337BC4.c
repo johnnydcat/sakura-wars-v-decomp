@@ -120,7 +120,28 @@ typedef struct OSMessageQueue {
 typedef struct HeapCell {
     struct HeapCell *next;
     struct HeapCell *prev;
+    s32 size;
 } HeapCell;
+
+static inline HeapCell *HeapCellExtract(HeapCell *list, HeapCell *cell) {
+    if (cell->prev != NULL) {
+        cell->prev->next = cell->next;
+    }
+    if (cell->next == NULL) {
+        return cell->prev;
+    }
+    cell->next->prev = cell->prev;
+    return list;
+}
+
+static inline HeapCell *HeapCellAddFront(HeapCell *list, HeapCell *cell) {
+    cell->prev = list;
+    cell->next = NULL;
+    if (list != NULL) {
+        list->next = cell;
+    }
+    return cell;
+}
 
 typedef struct HeapDesc {
     s32 unk0;
