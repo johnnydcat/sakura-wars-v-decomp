@@ -5619,6 +5619,21 @@ M2C_UNK fn_801AC9B4(void *arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_801ACA64(ActorVt *arg0) {
+    switch (M2C_FIELD(arg0, s32 *, 0x4CC)) {
+    case 0:
+        fn_801ACBC8(arg0);
+        break;
+    case 1:
+        fn_801ACBDC(arg0);
+        break;
+    }
+    fn_801C8D28(arg0);
+    arg0->v42();
+}
+#pragma cplusplus reset
+
 void fn_801ACACC(void *arg0) {
     M2C_UNK fn_801ACE48(void *);
     extern void *lbl_8056FFC8;
