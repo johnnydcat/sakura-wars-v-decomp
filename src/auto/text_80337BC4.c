@@ -2769,6 +2769,26 @@ s32 fn_8035F750(void *arg0) {
     return 0;
 }
 
+void *fn_8035F9E8(void *arg0, s32 arg1) {
+    M2C_UNK fn_8038DE78(void *);
+    M2C_UNK fn_8035F3D4(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+    extern u8 lbl_80438A00[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80438A00;
+        if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
+            fn_8038DE78((u8 *)arg0 + 0x3C);
+            M2C_FIELD(arg0, s32 *, 0x44) = 0;
+        }
+        fn_8035F3D4(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_8035FA6C(void) {
 
 }
