@@ -59,6 +59,19 @@ typedef struct OSMutexThread {
     OSMutex *mutexTail;
 } OSMutexThread;
 
+#define SI_PACKET_MOVED
+typedef struct SiPacket {
+    s32 chan;
+    void *output;
+    s32 outputBytes;
+    void *input;
+    s32 inputBytes;
+    void *callback;
+    u8 pad18[8];
+} SiPacket;
+
+extern SiPacket Packet_804F72E0[4];
+
 void fn_80338820(void *arg0, s32 arg1);
 void fn_80338860(void *arg0, s32 arg1);
 void fn_803388A0(void *arg0, s32 arg1);
@@ -3174,6 +3187,38 @@ s32 NWC24iPrepareShutdown(void) {
     return result;
 }
 
+#pragma push
+#pragma dont_inline on
+s32 NWC24iSynchronizeRtcCounter(s32 arg0) {
+    u32 SCCheckStatus(void);
+    s64 fn_80215B2C(s64, s64);
+    s32 fn_80356510(s32, s32);
+    s32 fn_80358ED0(void);
+    u64 OSGetTime(void);
+    u32 status;
+    s32 bias;
+    s32 err;
+
+    while (1) {
+        status = SCCheckStatus();
+        if (status == 2) {
+            err = -1;
+            break;
+        }
+        if (status == 0) {
+            bias = fn_80358ED0();
+            bias = (u32) fn_80215B2C(OSGetTime(), *(u32 *)0x800000F8 >> 2) - bias;
+            err = 0;
+            break;
+        }
+    }
+    if (err != 0) {
+        return err;
+    }
+    return fn_80356510(bias, arg0 != 0);
+}
+#pragma pop
+
 s32 fn_803563E0(s32 arg0, s32 arg1) {
     s32 IOS_IoctlAsync(s32, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK);
     s32 fn_80356640(s32 arg0, s32 *arg1);
@@ -3315,6 +3360,25 @@ s32 __PADDisableRecalibration(s32 disable) {
     }
     OSRestoreInterrupts(enabled);
     return prev;
+}
+
+void fn_80357820(s32 arg0) {
+    M2C_UNK fn_803578B0();
+    void fn_803579E0(void);
+    s32 fn_80348000(void *, s32, void *);
+    extern M2C_UNK Control_804EF140[100];
+
+    if (arg0 == 0) {
+        fn_803578B0();
+        return;
+    }
+    if (((SCControl *) Control_804EF140)->unk15A == 0) {
+        ((SCControl *) Control_804EF140)->unk160 = arg0;
+    }
+    ((SCControl *) Control_804EF140)->unk17C[((SCControl *) Control_804EF140)->unk15A] = 0;
+    if (((SCControl *) Control_804EF140)->unk159 == 0 || fn_80348000(((SCControl *) Control_804EF140)->unk8, (s32) fn_803579E0, ((SCControl *) Control_804EF140)->unk94) != 0) {
+        fn_803578B0();
+    }
 }
 
 #pragma pop
