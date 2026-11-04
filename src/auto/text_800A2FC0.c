@@ -3639,6 +3639,13 @@ s32 fn_800C7E00(void *arg0) {
     return 0;
 }
 
+static inline void *getElem1C(void *inner, u32 i) {
+    if (i >= M2C_FIELD(M2C_FIELD(inner, void **, 0x14), u32 *, 0x18)) {
+        return NULL;
+    }
+    return M2C_FIELD(inner, void ***, 0x1C)[i];
+}
+
 s32 fn_800C7E30(void *arg0, s32 arg1) {
     void *elem;
     u32 count;
