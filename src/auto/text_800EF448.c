@@ -98,7 +98,7 @@ static inline void ClearField248Bits(s32 mask) {
         if (flag == 0) {
             sum = neg + cur;
             if (flag == 0) {
-                M2C_FIELD(p, s32 *, 0x248) = sum;
+                M2C_FIELD(lbl_8056FF68, s32 *, 0x248) = sum;
             }
         }
     }
@@ -1784,6 +1784,28 @@ void fn_800F4764(s32 arg0, s32 arg1) {
     fn_800F46D8((void *) (arg0 - 0x34), arg1);
 }
 
+#pragma push
+#pragma auto_inline off
+s32 fn_800F4C0C(void *arg0) {
+    extern void *lbl_8056FF68;
+    s32 id;
+    s32 v;
+
+    id = M2C_FIELD(arg0, s32 *, 0x94);
+    v = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
+    if (id == 0x138C) {
+        if (v >= 4 && v <= 6) {
+            return v - 4;
+        }
+    } else if (id == 0x138D) {
+        if (v >= 1 && v <= 3) {
+            return v - 1;
+        }
+    }
+    return -1;
+}
+#pragma pop
+
 s32 fn_800F4E98(void *arg0) {
     s32 temp_r3;
     s32 var_r3;
@@ -2658,6 +2680,37 @@ void fn_800F9270(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         fn_800F974C(temp_r3, arg0, arg1, arg2, arg3);
     }
+}
+
+s32 fn_800F96A4(void *arg0) {
+    extern void *lbl_8056FF68;
+    extern const s32 lbl_803BC660[];
+    s32 idx;
+    s32 ofs;
+    s32 id;
+
+    idx = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
+    if (idx < 0 || (u32) idx >= 7) {
+        if (idx > 6) {
+            idx = 6;
+        }
+        if (idx < 0) {
+            idx = 0;
+        }
+    }
+    id = M2C_FIELD(arg0, s32 *, 0x94);
+    if (id == 0x1389) {
+        return 0x15;
+    } else if (id == 0x138E) {
+        ofs = 0;
+    } else if (id == 0x138D || id == 0x138B) {
+        ofs = 1;
+    } else if (id == 0x138C || id == 0x138A) {
+        ofs = 2;
+    } else {
+        return 0;
+    }
+    return ofs + lbl_803BC660[idx];
 }
 
 void *fn_800F974C(void *arg0) {
