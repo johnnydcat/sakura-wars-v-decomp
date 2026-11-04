@@ -3514,12 +3514,12 @@ void fn_800BCF58(void *arg0) {
 #pragma push
 #pragma opt_common_subs off
 M2C_UNK fn_800BCF68(void *arg0) {
-    if (testFlag(arg0, 0x4000)) {
-        clearFlag(arg0, 0x4000);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x4000) {
+        M2C_FIELD(arg0, s32 *, 4) &= ~0x4000;
         fn_800BDB70();
     }
-    if (testFlag(arg0, 0x2000)) {
-        clearFlag(arg0, 0x2000);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x2000) {
+        M2C_FIELD(arg0, s32 *, 4) &= ~0x2000;
         fn_800B9C4C(M2C_FIELD(arg0, void **, 0x108));
     }
 }
@@ -4597,9 +4597,9 @@ extern "C" void fn_800C5EA0(void *arg0) {
 #pragma cplusplus reset
 
 void fn_800C5F60(void *arg0) {
-    M2C_UNK fn_800C5FAC();
+    M2C_UNK fn_800C5FAC(void *);
     M2C_UNK fn_800C685C(void *, M2C_UNK, M2C_UNK, M2C_UNK);
-    fn_800C5FAC();
+    fn_800C5FAC(arg0);
     fn_800C685C(arg0, 1, 1, 1);
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFFB);
 }
@@ -5123,6 +5123,21 @@ void fn_800CB04C(void *arg0) {
 void fn_800CB8B8(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CB9A0(void *arg0, s32 arg1) {
+    u32 i;
+
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 2, 1, 2);
+    if (arg1 != 0) {
+        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0xC8, 1, 2);
+    }
+    for (i = 0; i < 5; i++) {
+        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), i + 0x15, 1, (((s32 *) ((u8 *) arg0 + 0x80))[i] * 2) + 1);
+        M2C_FIELD(arg0, VMotion **, 0x54)->v06(i + 0x15);
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800CBA58(void *arg0) {
@@ -7588,6 +7603,39 @@ void fn_800ED184(u8 *arg0, s32 arg1, s32 arg2, u8 arg3) {
             arg0[i] = arg3;
         }
     }
+}
+
+s32 fn_800ED1C8(u8 *arg0, u32 arg1, u32 *arg2) {
+    s32 fn_800ED0C0(s32);
+    u32 pos;
+    u32 value;
+    u32 width;
+    s32 shift;
+
+    pos = arg2[0];
+    arg0 += pos;
+    value = 0;
+    if (pos < arg1) {
+        value = arg0[0];
+    }
+    pos++;
+    value <<= 8;
+    if (pos < arg1) {
+        value |= arg0[1];
+    }
+    pos++;
+    value <<= 8;
+    if (pos < arg1) {
+        value |= arg0[2];
+    }
+    pos++;
+    value <<= 8;
+    if (pos < arg1) {
+        value |= arg0[3];
+    }
+    width = arg2[2];
+    shift = arg2[1] + 0x18 - (width - 1);
+    return fn_800ED0C0(width) & (value >> shift);
 }
 
 s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
