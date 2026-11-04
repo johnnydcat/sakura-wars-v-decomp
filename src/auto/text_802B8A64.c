@@ -1914,6 +1914,28 @@ s32 fn_803155C0(s32 arg0){
  return temp;
 }
 
+void fn_803155E0(s32 arg0, s32 arg1) {
+    extern void *__GXData;
+    u8 *gx = __GXData;
+    u8 *map = gx + arg0 * 4;
+    u8 *coord = gx + arg1 * 4;
+    u32 image = M2C_FIELD(map, u32 *, 0x564);
+    u32 mode;
+    u32 w = image & 0x3FF;
+    u32 h = (image >> 10) & 0x3FF;
+
+    M2C_FIELD(coord, u32 *, 0x108) = __rlwimi(M2C_FIELD(coord, u32 *, 0x108), w, 0, 16, 31);
+    M2C_FIELD(coord, u32 *, 0x128) = __rlwimi(M2C_FIELD(coord, u32 *, 0x128), h, 0, 16, 31);
+    mode = M2C_FIELD(map, u32 *, 0x584);
+    M2C_FIELD(coord, u32 *, 0x108) = __rlwimi(M2C_FIELD(coord, u32 *, 0x108), (mode & 3) == 1, 16, 15, 15);
+    M2C_FIELD(coord, u32 *, 0x128) = __rlwimi(M2C_FIELD(coord, u32 *, 0x128), ((mode >> 2) & 3) == 1, 16, 15, 15);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(coord, u32 *, 0x108);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(coord, u32 *, 0x128);
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80315ED0(s32 arg0) {
     M2C_UNK fn_80315B30(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -1993,6 +2015,20 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x14C);
     M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+void fn_80317280(u32 arg0, u32 arg1) {
+    extern void *__GXData;
+    u32 reg = 0;
+
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    arg1 += 0x156;
+    arg0 += 0x156;
+    reg = __rlwimi(reg, arg0, 31, 22, 31);
+    reg = __rlwimi(reg, arg1, 9, 12, 21);
+    reg = __rlwimi(reg, 0x59, 24, 0, 7);
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 void fn_80317BA0(void) {
@@ -2330,6 +2366,16 @@ void fn_8031A0D0(void *arg0) {
 
 void fn_8031A0E0(void) {
 
+}
+
+void fn_8031A280(s32 *arg0) {
+    extern u8 lbl_804E71B0[];
+    s32 chan;
+
+    chan = *arg0;
+    if (chan < 4) {
+        lbl_804E71B0[chan] = 0;
+    }
 }
 
 void fn_8031A510(void *arg0) {
