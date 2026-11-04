@@ -3353,13 +3353,13 @@ s32 fn_80253370(void *arg0) {
 
 #pragma sdata2_threshold 0
 void fn_802536D4(void *arg0, f32 arg1) {
-    s32 var_r31;
     s32 temp_r5;
     f32 temp_f0;
+    s32 var_r31;
 
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x50C);
     temp_f0 = M2C_FIELD(arg0, s32 *, 0xC) / 8 / 2048 * 2048;
     var_r31 = temp_f0 * arg1;
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0x50C);
     if (var_r31 > temp_r5) {
         var_r31 = temp_r5;
     }
@@ -3788,6 +3788,15 @@ void fn_8026C1F0(void *arg0, s32 arg1, s32 arg2) {
     if (fn_8026DDDC() == 0) {
         M2C_FIELD(arg0, s32 *, 0xEC) = arg1;
         M2C_FIELD(arg0, s32 *, 0xF0) = arg2;
+    }
+}
+
+void fn_8026C244(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_8026DDDC();
+
+    if (fn_8026DDDC() == 0) {
+        M2C_FIELD(arg0, s32 *, 0xF4) = arg1;
+        M2C_FIELD(arg0, s32 *, 0xF8) = arg2;
     }
 }
 
