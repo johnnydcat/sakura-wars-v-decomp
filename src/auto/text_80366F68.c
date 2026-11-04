@@ -4859,6 +4859,24 @@ M2C_UNK fn_80379C6C(void *fmt, ...) {
     fn_8021AC84(buf, fmt, ap);
     fn_80379BA0((s32) buf);
 }
+
+#pragma dont_inline on
+M2C_UNK fn_80379D08(void *fmt, ...) {
+    M2C_UNK fn_8021AC84(char *, void *, va_list);
+    extern s32 lbl_80510670[];
+    extern const char lbl_803DA0B8[];
+    va_list ap;
+    char buf[0x200];
+
+    if (lbl_80510670[2] >= 3) {
+        __builtin_va_info(&ap);
+        fn_8021AC84(buf, fmt, ap);
+        fn_80379BA0((s32) buf);
+        fn_80379BA0((s32) (lbl_803DA0B8 + 0xD));
+    }
+}
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 s32 fn_8037A088(void *arg0) {
@@ -5036,7 +5054,12 @@ s32 fn_8037A984(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
         s32 words[3];
     } Head;
     typedef struct {
-        s32 words[8];
+        Head head;
+        s32 unkC;
+        s32 unk10;
+        s32 unk14;
+        s32 unk18;
+        s32 next;
     } Cmd;
     typedef struct {
         s32 state;
@@ -5050,20 +5073,27 @@ s32 fn_8037A984(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
         Saved stack[1];
     } Stream;
     Stream *s = arg0;
+    Saved *top;
 
     if (s->depth >= 1) {
         return 0;
     }
     s->stack[s->depth].state = s->state;
-    s->stack[s->depth].cmd = s->cmd;
+    top = &s->stack[s->depth];
+    top->cmd.head = s->cmd.head;
+    top->cmd.unkC = s->cmd.unkC;
+    top->cmd.unk10 = s->cmd.unk10;
+    top->cmd.unk14 = s->cmd.unk14;
+    top->cmd.unk18 = s->cmd.unk18;
+    top->cmd.next = s->cmd.next;
     s->state = 0;
     s->depth++;
-    s->cmd.words[7] = 0;
-    *(Head *)&s->cmd = *(Head *)arg1;
-    s->cmd.words[3] = arg2;
-    s->cmd.words[4] = arg3;
-    s->cmd.words[5] = arg4;
-    s->cmd.words[6] = arg5;
+    s->cmd.next = 0;
+    s->cmd.head = *(Head *)arg1;
+    s->cmd.unkC = arg2;
+    s->cmd.unk10 = arg3;
+    s->cmd.unk14 = arg4;
+    s->cmd.unk18 = arg5;
     return 1;
 }
 
