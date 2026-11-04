@@ -83,6 +83,25 @@ void fn_802AC5A0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x31D) = 0;
 }
 
+#pragma dont_inline on
+void *fn_802AC5C0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    void *fn_802ABEE0();
+    M2C_UNK fn_80353F50(void *, s32);
+
+    if (arg0 != NULL) {
+        if (M2C_FIELD(arg0, u8 *, 0x31D) != 0) {
+            M2C_FIELD(arg0, u8 *, 0x31C) = 1;
+            fn_802AC550(fn_802ABEE0());
+            fn_80353F50(arg0, 0);
+            M2C_FIELD(arg0, u8 *, 0x31D) = 0;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
 void fn_802AD480(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x9D) = 1;
     M2C_FIELD(arg0, s8 *, 0x9F) = 0;
