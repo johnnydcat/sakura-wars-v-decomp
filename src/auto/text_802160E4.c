@@ -3426,11 +3426,10 @@ void fn_80249188(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
     void (*func)(s32);
+    volatile s32 *entry;
     volatile s32 *p = lbl_80462198;
-    s32 i;
     s32 tmp;
 
-    i = 0;
     while (p[0x9D8 / 4] == 1) {
         fn_802BB4A0();
         tmp = p[0x4C / 4]++;
@@ -3439,7 +3438,8 @@ void fn_80249188(void) {
             fn_803540A0(&p[0x398 / 4]);
             func = (void (*)(s32)) p[0x68 / 4];
             if (func != NULL) {
-                func(((volatile s32 (*)[2]) (p + 0x68 / 4))[i][1]);
+                entry = p + 0x68 / 4;
+                func(entry[1]);
             }
         }
     }
@@ -4706,13 +4706,17 @@ void fn_8025DFEC(void) {
 
 }
 
-M2C_UNK fn_8025F7F0(s32 arg0) {
-    typedef struct {
-        s32 v[4];
-    } Quad;
-    extern const Quad lbl_803D1600;
+M2C_UNK fn_8025F7F0(s32 *arg0) {
+    extern const s32 lbl_803D1600[];
+    s32 a = lbl_803D1600[0];
+    s32 b = lbl_803D1600[1];
+    s32 c = lbl_803D1600[2];
+    s32 d = lbl_803D1600[3];
 
-    M2C_FIELD(arg0, Quad *, 0x34) = lbl_803D1600;
+    arg0[13] = a;
+    arg0[14] = b;
+    arg0[15] = c;
+    arg0[16] = d;
 }
 
 void fn_8026097C(void) {
@@ -5047,7 +5051,7 @@ M2C_UNK fn_80270B50(void) {
 M2C_UNK fn_80270B68(void) {
     extern volatile s32 lbl_804761B0[];
 
-    --lbl_804761B0[0];
+    return lbl_804761B0[0]--;
 }
 
 s32 fn_80270B80(s32 arg0) {
