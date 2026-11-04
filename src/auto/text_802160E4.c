@@ -735,17 +735,16 @@ s32 fn_8022947C(void) {
 
 void fn_80229570(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
-    u32 base = (u32) arg1 << 21;
-    u32 insn = base | 0xE0030000;
     u32 code[10] = {
         0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000,
         0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000,
     };
 
     if (arg2 != 0) {
-        insn = base | 0xF0030000;
+        code[0] = ((u32) arg1 << 21) | 0xF0030000;
+    } else {
+        code[0] = ((u32) arg1 << 21) | 0xE0030000;
     }
-    code[0] = insn;
     fn_80229828(arg0, (M2C_UNK (*)(s32, M2C_UNK *)) code);
 }
 
@@ -842,10 +841,12 @@ void fn_80229948(void) {
     p->count++;
 }
 
+#pragma push
+#pragma peephole off
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_8022B988();
-    S8044E4F0 *p = &lbl_8044E4F0;
+    S8044E4F0 *p = (S8044E4F0 *) (u8 *) &lbl_8044E4F0;
 
     if (--p->count == 0) {
         fn_8022B988();
@@ -861,7 +862,7 @@ void fn_802299FC(void) {
         memset(p->a, 0, 0x340);
     }
 }
-
+#pragma pop
 void fn_80229AA0(void) {
     M2C_UNK fn_8023D360(void *, void *, M2C_UNK);
     extern M2C_UNK fn_80289220[];
@@ -3571,6 +3572,23 @@ s32 fn_802584D4(void *arg0, void *arg1) {
 void fn_8025A174(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0xA10);
     *arg2 = M2C_FIELD(arg0, s32 *, 0xA14);
+}
+
+s32 fn_8025A310(void *arg0, s32 arg1, s32 *arg2) {
+    M2C_UNK fn_80257BE8();
+    extern s32 lbl_80471F20[];
+    s32 *table;
+
+    if (arg0 == NULL) {
+        table = lbl_80471F20;
+    } else {
+        if (inline_8025A390(arg0) != 0) {
+            return fn_80257BE8(0, 0xFF030210);
+        }
+        table = (s32 *)((u8 *)arg0 + 0xB10);
+    }
+    *arg2 = table[arg1];
+    return 0;
 }
 
 s32 fn_8025B0B8(void) {
