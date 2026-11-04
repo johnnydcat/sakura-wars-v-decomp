@@ -993,7 +993,7 @@ s32 fn_8000D860(void) {
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_8000D868(void *arg0, s32 arg1) {
-#define DD0C_T M2C_UNK
+#define DD0C_T void
     DD0C_T fn_8000DD0C(s32, void *);
     extern u8 lbl_803DF4D0[];
     extern s32 lbl_8056FC50;
