@@ -109,6 +109,13 @@ void fn_8015C388(void) {
     lbl_80402718[1].flag = 0;
 }
 
+void fn_8015C39C(void) {
+    M2C_UNK fn_8015AEB4();
+
+    fn_8015AEB4();
+    lbl_80402718[1].flag = 1;
+}
+
 void *fn_8015CC40(void *arg0, s32 arg1) {
     M2C_UNK fn_8015D0DC(void *);
     M2C_UNK fn_8000D810(void *);
