@@ -510,6 +510,25 @@ void fn_802A66F0(RangeOwner *arg0, u32 arg1, u32 arg2) {
     }
 }
 
+void fn_802A67A0(RangeOwner *arg0, u32 arg1, u32 arg2) {
+    u32 i;
+
+    if (arg0->table18 != NULL) {
+        for (i = 0; i < arg0->table18->count; i++) {
+            if (arg1 <= arg0->table18->entries[i].b && arg0->table18->entries[i].b <= arg2) {
+                arg0->table18->entries[i].b = 0;
+            }
+        }
+    }
+    if (arg0->table14 != NULL) {
+        for (i = 0; i < arg0->table14->count; i++) {
+            if (arg1 <= arg0->table14->entries[i].b && arg0->table14->entries[i].b <= arg2) {
+                arg0->table14->entries[i].b = 0;
+            }
+        }
+    }
+}
+
 #pragma dont_inline off
 
 #pragma dont_inline on
