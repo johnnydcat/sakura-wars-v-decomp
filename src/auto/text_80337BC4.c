@@ -1865,27 +1865,27 @@ void fn_80362498(void) {
     }
 }
 
-void fn_80362684(void *arg0) {
+void fn_80362684(Obj80362 *arg0) {
     M2C_UNK fn_8037EEDC(void *, s32, s32);
     M2C_UNK fn_8039E28C(void *);
     M2C_UNK fn_8039EBF0(void *, s32);
 
-    M2C_FIELD(arg0, void **, 0x120) = (char *) arg0 + 0xD0;
-    M2C_FIELD(arg0, s32 *, 0x124) = 0;
-    M2C_FIELD(arg0, s32 *, 0x128) = 0;
-    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x130) = 0;
-    fn_8037EEDC((char *) arg0 + 0x134, 0, 0x4C);
-    M2C_FIELD(arg0, s32 *, 0x134) = 0x3FF;
-    M2C_FIELD(arg0, void **, 0x180) = (char *) arg0 + 0x134;
-    M2C_FIELD(arg0, s32 *, 0x184) = 0;
-    M2C_FIELD(arg0, s32 *, 0x188) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18C) = 0x3FF;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    fn_8039E28C((char *) arg0 + 0x70);
-    M2C_FIELD(arg0, s32 *, 0x6C) = 1;
-    fn_8039EBF0((char *) arg0 + 0x2C, 0x40);
+    arg0->unk120 = arg0->unkD0;
+    arg0->unk124 = 0;
+    arg0->unk128 = 0;
+    arg0->unk12C = 0;
+    arg0->unk130 = 0;
+    fn_8037EEDC(arg0->unk134, 0, 0x4C);
+    arg0->unk134[0] = 0x3FF;
+    arg0->unk180 = arg0->unk134;
+    arg0->unk184 = 0;
+    arg0->unk188 = 0;
+    arg0->unk18C = 0x3FF;
+    arg0->unk24 = 0;
+    arg0->unk28 = 0;
+    fn_8039E28C(arg0->unk70);
+    arg0->unk6C = 1;
+    fn_8039EBF0(arg0->unk2C, 0x40);
 }
 
 #pragma cplusplus on
