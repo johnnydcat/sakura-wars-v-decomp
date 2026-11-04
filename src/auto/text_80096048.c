@@ -306,8 +306,6 @@ void fn_80096738(void *arg0) {
 }
 
 void fn_800967C0(s32 arg0) {
-    void *fn_8000D760(M2C_UNK);
-    void *fn_8009802C(void *, s32);
     void *temp_r3;
 
     temp_r3 = fn_8000D760(0x20);
