@@ -104,6 +104,7 @@ struct PmfObj {
     s32 id;
 };
 typedef void (PmfObj::*PmfFn)(void *);
+typedef void (PmfObj::*PmfFn3)(void *, s32, s32);
 struct VBase4Args {
     u8 pad[4];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
