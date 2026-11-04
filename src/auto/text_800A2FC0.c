@@ -1610,6 +1610,7 @@ void *fn_800B4944(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg
     }
     if (arg0->type == 1) {
         arg0->v.i -= fn_800B4718(arg1);
+        return arg0;
     }
     return arg0;
 }
