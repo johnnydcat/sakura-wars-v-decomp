@@ -5947,6 +5947,7 @@ s32 fn_803AA9C0(void) {
     return 0x5BFFC0;
 }
 
+#ifndef SWPAIR_TOP
 typedef struct { s32 x; s32 y; } SwPair;
 
 static inline SwPair SwPair_Swap(SwPair v) {
@@ -5957,6 +5958,7 @@ static inline SwPair SwPair_Swap(SwPair v) {
     r.x = __lwbrx(&t.y, 0);
     return r;
 }
+#endif
 
 #pragma use_lmw_stmw on
 M2C_UNK fn_803AA9CC(void *arg0) {
