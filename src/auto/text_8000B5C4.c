@@ -11798,7 +11798,7 @@ void fn_80055780(void *arg0) {
         p = M2C_FIELD(arg0, void **, 0x28);
         M2C_FIELD(p, f32 *, 0x44) = M2C_FIELD(p, f32 *, 0x3C) + fn_80372FDC() / div;
         p = M2C_FIELD(arg0, void **, 0x28);
-        M2C_FIELD(p, f32 *, 0x48) = fn_80372FEC() * 0.001953125f + M2C_FIELD(p, f32 *, 0x40);
+        M2C_FIELD(p, f32 *, 0x48) = 0.001953125f * fn_80372FEC() + M2C_FIELD(p, f32 *, 0x40);
     }
 }
 
@@ -13334,6 +13334,25 @@ void fn_8005E324(void *arg0, void *arg1) {
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x24);
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
+}
+
+void fn_8005E368(void *arg0, void *arg1) {
+    M2C_UNK fn_800230DC(void *, void *, s32, void *, s32);
+    void *obj;
+    u32 raw;
+    u32 raw2;
+    s32 type;
+    s32 type2;
+
+    if ((M2C_FIELD(arg0, u32 *, 0) & 0x10000000) == 0) {
+        return;
+    }
+    obj = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(obj, u32 *, 0x24);
+    type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    raw2 = M2C_FIELD(obj, u32 *, 0x28);
+    type2 = ((raw2 << 24) & 0xFF000000) | ((raw2 << 8) & 0xFF0000) | ((raw2 >> 8) & 0xFF00) | ((raw2 >> 24) & 0xFF);
+    fn_800230DC(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), type2);
 }
 
 void fn_8005E580(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
