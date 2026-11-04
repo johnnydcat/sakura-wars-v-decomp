@@ -1331,10 +1331,13 @@ void fn_800106B0(void) {
     fn_80375E78();
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_800106B4(void) {
     M2C_UNK fn_8024D4C4();
     fn_8024D4C4();
 }
+#pragma pop
 
 void fn_800106B8(u32 arg0) {
     s32 fn_80010738(const u8 *, s32, s32, s32, s32);
