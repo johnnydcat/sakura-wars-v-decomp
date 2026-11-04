@@ -3809,6 +3809,26 @@ void *fn_800D67E0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    struct Vec12 { s32 a, b, c; };
+    M2C_UNK fn_800D7FE8(void *, s32);
+    extern struct Vec12 lbl_803ED2E8;
+    extern u8 lbl_803ED348[];
+
+    fn_800D7FE8(arg0, arg1);
+    M2C_FIELD(arg0, s32 *, 0x70) = arg2;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803ED348;
+    M2C_FIELD(arg0, s32 *, 0) = 0x434D4C53;
+    M2C_FIELD(arg0, s32 *, 0x74) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x78) = arg4;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, struct Vec12 *, 0x34) = lbl_803ED2E8;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+    return arg0;
+}
+
 void fn_800D7A74(void) {
     M2C_UNK fn_800D7A78();
     fn_800D7A78();
