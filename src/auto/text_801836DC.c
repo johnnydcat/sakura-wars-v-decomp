@@ -3741,6 +3741,8 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
         fn_8000FB90(level);
     }
 }
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 
 void *fn_801B4334(void *arg0, s32 arg1) {
     void *p;
