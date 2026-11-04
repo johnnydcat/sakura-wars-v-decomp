@@ -2126,6 +2126,63 @@ M2C_UNK fn_80314AD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     }
 }
 
+void fn_80314CB0(s32 fmt, s32 wd, s32 ht, s32 *rowTiles, s32 *colTiles, s32 *cmpTiles) {
+    s32 x;
+    s32 y;
+
+    switch (fmt) {
+    case 0x0:
+    case 0x8:
+    case 0xE:
+    case 0x20:
+    case 0x30:
+        x = 3;
+        y = 3;
+        break;
+    case 0x1:
+    case 0x2:
+    case 0x9:
+    case 0x11:
+    case 0x22:
+    case 0x27:
+    case 0x28:
+    case 0x29:
+    case 0x2A:
+    case 0x39:
+    case 0x3A:
+        x = 3;
+        y = 2;
+        break;
+    case 0x3:
+    case 0x4:
+    case 0x5:
+    case 0x6:
+    case 0xA:
+    case 0x13:
+    case 0x16:
+    case 0x23:
+    case 0x2B:
+    case 0x2C:
+    case 0x3C:
+        x = 2;
+        y = 2;
+        break;
+    default:
+        y = 0;
+        x = 0;
+        break;
+    }
+    if (wd == 0) {
+        wd = 1;
+    }
+    if (ht == 0) {
+        ht = 1;
+    }
+    *rowTiles = (wd + (1 << x) - 1) >> x;
+    *colTiles = (ht + (1 << y) - 1) >> y;
+    *cmpTiles = (fmt == 6 || fmt == 0x16) ? 2 : 1;
+}
+
 void fn_803150E0(s32 *arg0,s32 arg1,s32 arg2) {
  ((GXPairBits *)arg0)->first=arg1;
  ((GXPairBits *)arg0)->second=arg2;
@@ -2314,6 +2371,48 @@ void __GXFlushTextureState(void) {
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x174);
     M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
+    extern void *__GXData;
+    u32 reg0;
+    u32 reg1;
+    s32 fmt;
+
+    reg0 = 0;
+    reg0 = __rlwimi(reg0, arg2, 0, 8, 31);
+    reg0 = __rlwimi(reg0, 0xF4, 24, 0, 7);
+    switch (arg1) {
+    case 17:
+        fmt = 0;
+        break;
+    case 19:
+        fmt = 1;
+        break;
+    case 22:
+        fmt = 2;
+        break;
+    default:
+        fmt = 2;
+        break;
+    }
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg0;
+    reg1 = 0;
+    reg1 = __rlwimi(reg1, fmt, 0, 30, 31);
+    reg1 = __rlwimi(reg1, arg0, 2, 28, 29);
+    reg1 = __rlwimi(reg1, 0xF5, 24, 0, 7);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg1;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
+}
+
+M2C_UNK fn_80316630(M2C_UNK arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0 - 1, 10, 18, 21);
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
 }
 
 void fn_80316BA0(s8 *arg0){
