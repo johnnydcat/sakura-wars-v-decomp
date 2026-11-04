@@ -8380,7 +8380,7 @@ u64 fn_801CD824(void *arg0, void *arg1) {
 }
 
 void fn_801CD99C(void) {
-    M2C_UNK fn_801CD7AC(void);
+    M2C_UNK fn_801CD7AC();
     M2C_UNK fn_8021E40C(void);
 
     fn_801CD7AC();
