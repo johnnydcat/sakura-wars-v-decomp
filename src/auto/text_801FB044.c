@@ -100,6 +100,7 @@ void *fn_801FC3FC(void *arg0) {
     return arg0;
 }
 
+#pragma dont_inline on
 s32 fn_801FC84C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     void fn_800179FC(void *, const char *, ...);
     extern const s32 lbl_803C8D28[];
@@ -111,6 +112,7 @@ s32 fn_801FC84C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     }
     return lbl_803C8D28[arg1];
 }
+#pragma dont_inline off
 
 void fn_801FCABC(void *arg0) {
     M2C_UNK fn_800B6C20(s32);
