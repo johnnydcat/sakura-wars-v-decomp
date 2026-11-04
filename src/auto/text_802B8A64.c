@@ -1265,9 +1265,9 @@ void __DVDClearWaitingQueue(void) {
     DVDQueue *q;
 
     q = WaitingQueue_804E5EB0;
-    for (i = 0; i < 4; i++) {
-        q[i].next = &q[i];
-        q[i].prev = &q[i];
+    for (i = 0; i < 4; i++, q++) {
+        q->next = q;
+        q->prev = q;
     }
 }
 
@@ -2219,9 +2219,12 @@ s32 fn_8031ABA0(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x68)), u8 *, 0x62) != 0;
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_8031B3E0(void) {
 
 }
+#pragma pop
 
 void fn_8031B6E0(void) {
     M2C_UNK fn_80337E90();
@@ -2366,17 +2369,17 @@ s32 fn_80323B50(void *arg0, void *arg1) {
     s32 fn_8021C530(void *, s32);
     extern s32 lbl_80422FF8[];
     extern s32 lbl_804238F8[];
-    s32 *p;
-    s32 n;
-    s32 result;
-    void *key;
     s32 i;
+    void *key;
+    s32 result;
+    s32 n;
+    s32 *p;
 
     n = M2C_FIELD(arg0, s32 *, 0xC);
     key = (char *) arg1 + 0xB4;
     result = -1;
     p = lbl_80422FF8;
-    for (i = 0; i < n; i++, p++) {
+    for (i = 0; i < n; p++, i++) {
         if (fn_8021C530(key, *p) == 0) {
             result = i;
             break;
@@ -2427,6 +2430,18 @@ void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
         break;
     }
 }
+
+M2C_UNK fn_80324000(void *arg0) {
+    M2C_UNK fn_80319E90(s32);
+    s32 i;
+
+    fn_8031B3E0();
+    for (i = 0; i < 4; i++) {
+        fn_80319E90(M2C_FIELD(arg0, s32 *, 0x2AC));
+        arg0 = (char *) arg0 + 4;
+    }
+}
+#pragma dont_inline off
 
 u16 fn_80324310(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), u16 *, 8);
