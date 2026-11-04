@@ -25,9 +25,11 @@ typedef struct Heap {
 static inline u8 *HeapAlloc(Heap *heap, u32 size) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     u8 *cur = heap->cur;
+    u8 *next;
     u8 *block = (u8 *) (((u32) cur + 3) & ~3);
-    u8 *next = block + size;
     u32 fill;
+
+    next = block + size;
 
     if (next > heap->end) {
         return NULL;
