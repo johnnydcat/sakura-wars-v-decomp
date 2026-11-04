@@ -2141,6 +2141,25 @@ void fn_800AF8A8(void *arg0) {
 }
 
 void fn_800AFC38(void *arg0) {
+    M2C_UNK fn_8000D82C(s32);
+
+    if (M2C_FIELD(arg0, s32 *, 0x5C) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x5C));
+        M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x58) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x58));
+        M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x60));
+        M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x64) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x64));
+        M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
 }
 
 void fn_800AFCCC(void *arg0) {
@@ -4068,12 +4087,12 @@ s32 fn_800B97B0(s32 arg0, s8 arg1) {
 }
 
 u16 fn_800B97C4(void *arg0, u16 *arg1) {
-    u16 hash;
+    u32 hash;
     s32 i;
 
     hash = 0;
     for (i = 0; i < 0xE; i++) {
-        hash = (hash << 4) + hash + *arg1;
+        hash = ((hash << 4) + hash + *arg1) & 0xFFFF;
         arg1++;
     }
     return hash;
