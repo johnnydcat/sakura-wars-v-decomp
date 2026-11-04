@@ -379,7 +379,7 @@ void *fn_800EF800(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
         obj = fn_8001787C(0x74);
         if (obj != NULL) {
-            return fn_800EFFD0(obj, arg0, arg1, arg2, arg3);
+            obj = fn_800EFFD0(obj, arg0, arg1, arg2, arg3);
         }
         return obj;
     }
@@ -4123,22 +4123,15 @@ void *fn_800FD364(void *arg0) {
 #pragma push
 #pragma auto_inline off
 void *fn_800FD3D0(void *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_80174E6C(void *, s32);
-    M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_801B3A84(s32, s32);
     extern u8 lbl_803F9AA0[];
 
     if (arg0 != NULL) {
-        ((void **) arg0)[4] = lbl_803F9AA0;
-        ((void **) arg0)[13] = lbl_803F9AA0 + 0x38;
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803F9AA0;
+        M2C_FIELD(arg0, void **, 0x34) = lbl_803F9AA0 + 0x38;
         fn_801B3A84((s32) arg0, 0x4E20);
-        if (arg0 != NULL) {
-            fn_80174E6C((char *) arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *) arg0 + 0x34, 0);
-            fn_80017824(arg0, 0);
-        }
+        Actor_DestroyBase(arg0);
         if (arg1 > 0) {
             fn_80017884(arg0);
         }
