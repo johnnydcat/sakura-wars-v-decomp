@@ -6928,6 +6928,24 @@ s32 fn_80270C64(s32 arg0) {
     return 0;
 }
 
+void fn_80270CBC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80272DCC();
+    M2C_UNK fn_80272DD0();
+    u8 sp8[8];
+    u8 *base;
+    s32 count;
+    s32 total;
+
+    base = (u8 *)arg0 + 0xD98;
+    fn_80272DCC(sp8);
+    count = M2C_FIELD(base, s32 *, 0x168) + 1;
+    total = M2C_FIELD(base, s32 *, 0x164) + arg1;
+    M2C_FIELD(base, s32 *, 0x164) = total;
+    ((s32 *)(base + 0x16C))[count % 32] = total;
+    M2C_FIELD(base, s32 *, 0x168) = count;
+    fn_80272DD0(sp8);
+}
+
 void fn_80271DE8(void) {
     M2C_UNK fn_80282750();
     fn_80282750();
@@ -8929,6 +8947,10 @@ s32 fn_8028567C(void *arg0, s32 *arg1) {
     *arg1 = 0;
     *arg1 = fn_802824F0(M2C_FIELD(arg0, s32 *, 4) + 0xC1, fn_80282748(0xC1, 0xC2), M2C_FIELD(arg0, s32 *, 4));
     return 1;
+}
+
+s32 fn_80286470(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    return (s64) arg1 * arg2 >= (s64) arg0 * arg3;
 }
 
 s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
