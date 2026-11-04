@@ -187,7 +187,7 @@ static inline BOOL IsSjisLeadByte(u8 c) {
     return (c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFC);
 }
 
-static inline BOOL IsSjisTrailByte(u8 c) {
+static inline BOOL IsSjisTrailByte(u32 c) {
     return c >= 0x40 && c <= 0xFC && c != 0x7F;
 }
 
@@ -4547,6 +4547,51 @@ M2C_UNK OSSleepThread(void *queue) {
         }
     }
     RunQueueHint_8057077C = 1;
+    if (RunQueueHint_8057077C != 0) {
+        SelectThread(0);
+    }
+    OSRestoreInterrupts(enabled);
+}
+
+M2C_UNK fn_803545C0(M2C_UNK *queue) {
+    extern volatile s32 RunQueueHint_8057077C;
+    extern s32 RunQueueBits_80570780;
+    extern u8 lbl_804EE670[256];
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void *SelectThread(s32);
+    M2C_UNK enabled;
+    u8 *thread;
+    u8 *next;
+    u8 *prev;
+    u8 *runq;
+
+    enabled = OSDisableInterrupts();
+    while ((thread = *(u8 **)queue) != NULL) {
+        next = *(u8 **)(thread + 0x2E0);
+        if (next == NULL) {
+            M2C_FIELD(queue, u8 **, 4) = NULL;
+        } else {
+            *(u8 **)(next + 0x2E4) = NULL;
+        }
+        *(u8 **)queue = next;
+        *(u16 *)(thread + 0x2C8) = 1;
+        if (*(s32 *)(thread + 0x2CC) <= 0) {
+            runq = lbl_804EE670 + *(s32 *)(thread + 0x2D0) * 8;
+            *(u8 **)(thread + 0x2DC) = runq;
+            prev = M2C_FIELD(runq, u8 **, 4);
+            if (prev == NULL) {
+                *(u8 **)runq = thread;
+            } else {
+                *(u8 **)(prev + 0x2E0) = thread;
+            }
+            *(u8 **)(thread + 0x2E4) = prev;
+            *(u8 **)(thread + 0x2E0) = NULL;
+            M2C_FIELD(*(u8 **)(thread + 0x2DC), u8 **, 4) = thread;
+            RunQueueBits_80570780 |= 1 << (0x1F - *(s32 *)(thread + 0x2D0));
+            RunQueueHint_8057077C = 1;
+        }
+    }
     if (RunQueueHint_8057077C != 0) {
         SelectThread(0);
     }
