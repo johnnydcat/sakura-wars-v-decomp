@@ -6327,6 +6327,40 @@ void *fn_8037C208(void *arg0) {
     return arg0;
 }
 
+void *fn_8037C248(void *arg0, s32 arg1) {
+    void fn_8037D0E8(s32, s32);
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_80229B9C(s32);
+    extern u8 lbl_80439638[];
+    extern u8 lbl_803DF4E0[];
+    s32 node;
+    s32 next;
+
+    if (arg0 != NULL) {
+        node = M2C_FIELD(arg0, s32 *, 0x18);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80439638;
+        while (node != 0) {
+            next = M2C_FIELD(node, s32 *, 0x10);
+            if (M2C_FIELD(node, s32 *, 8) == 2) {
+                fn_80229B9C(M2C_FIELD(node, s32 *, 0));
+            }
+            fn_8037D0E8(node, 0);
+            node = next;
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
+            fn_8037D0E8(M2C_FIELD(arg0, s32 *, 0x24), 0);
+        }
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, void **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 s32 fn_8037C320(s32 arg0) {
     M2C_UNK fn_8037A844(void *);
     void *var_r31;
