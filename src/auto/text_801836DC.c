@@ -2623,6 +2623,43 @@ void fn_80195C28(void) {
 
 }
 
+void fn_80195C2C(void *arg0) {
+    M2C_UNK fn_803ABC60();
+    M2C_UNK fn_800A6B68(void *, s32, s32);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    void fn_801BE378(void *arg0);
+    extern const f32 lbl_8057346C;
+    Variant v;
+    void *obj;
+    s32 result;
+    s32 count;
+
+    fn_803ABC60();
+    if ((M2C_FIELD(arg0, s32 *, 0x48) & 3) == 0) {
+        fn_800A6B68(&v, 1, 5);
+        if (v.type == 0) {
+            result = v.value.i;
+        } else if (v.type == 1) {
+            result = (s32) v.value.f;
+        } else {
+            result = 0;
+        }
+        if (&v.obj != NULL) {
+            obj = v.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+        if (result == 0) {
+            ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 2, 0, 0, 0, lbl_8057346C);
+        }
+    }
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80195D00(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
