@@ -13,6 +13,10 @@ typedef struct Obj8021213C {
     Slot8021213C slots[8];
 } Obj8021213C;
 
+static inline void **Obj8021213C_slot(Obj8021213C *obj, s32 i) {
+    return &obj->slots[i].p;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8021213C(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
@@ -80,7 +84,6 @@ void *fn_802127A8(Obj8021213C *arg0, M2C_UNK arg1) {
     extern M2C_UNK lbl_8040B308[20];
     s32 *temp_r3;
     s32 i;
-    Slot8021213C *s;
 
     fn_80093C3C(arg0, arg1, 0x100F);
     M2C_FIELD(arg0, void **, 0x10) = lbl_8040B358;
@@ -90,8 +93,7 @@ void *fn_802127A8(Obj8021213C *arg0, M2C_UNK arg1) {
         if (temp_r3 != NULL) {
             *temp_r3 = 0;
         }
-        s = &arg0->slots[i];
-        s->p = temp_r3;
+        arg0->slots[i].p = temp_r3;
     }
     fn_8009518C(arg0, lbl_8040B308);
     return arg0;
@@ -106,20 +108,25 @@ void *fn_80212850(Obj8021213C *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     extern M2C_UNK lbl_8040B358[26];
     s32 i;
+    s32 off;
+    s32 zero;
     void *p;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_8040B358;
         fn_8021291C(arg0);
+        off = 0;
+        zero = 0;
         for (i = 0; i < 8; i++) {
-            p = arg0->slots[i].p;
+            p = ((Slot8021213C *) ((u8 *) arg0->slots + off))->p;
             if (p != NULL) {
                 if (p != NULL) {
                     fn_802A6B00(p);
                     fn_8000D810(p);
                 }
-                arg0->slots[i].p = NULL;
+                ((Slot8021213C *) ((u8 *) arg0->slots + off))->p = (void *) zero;
             }
+            off += 8;
         }
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
