@@ -1312,7 +1312,7 @@ void fn_800F2B34(s32 arg0) {
 }
 
 void fn_800F2B3C(s32 arg0) {
-    M2C_UNK fn_800F22C8(s32);
+    M2C_UNK fn_800F22C8();
     fn_800F22C8(arg0 - 0x34);
 }
 
