@@ -2683,7 +2683,7 @@ void fn_801BE0F0(void *arg0, s32 arg1) {
         } else {
             v = 0;
         }
-        fn_801A0DC8((void *) M2C_FIELD(v, s32 *, 0x4C));
+        ((M2C_UNK (*)(void *)) fn_801A0DC8)((void *) M2C_FIELD(v, s32 *, 0x4C));
     }
 }
 
