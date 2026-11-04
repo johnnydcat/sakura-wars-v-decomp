@@ -3743,6 +3743,17 @@ void fn_8026B920(void *arg0) {
     memcpy(arg0, lbl_80474060, 0x80);
 }
 
+void fn_8026B930(void *arg0, s32 arg1) {
+    M2C_UNK fn_8026BE60();
+    M2C_UNK fn_8026BCBC();
+
+    if (arg1 < 0) {
+        fn_8026BE60(arg0, -arg1);
+        return;
+    }
+    fn_8026BCBC(arg0, arg1);
+}
+
 void fn_8026C17C(s32 arg0, s32 arg1) {
     extern s32 lbl_80476160[8];
     extern s32 lbl_80476164[8];
