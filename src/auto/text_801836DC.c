@@ -1602,7 +1602,7 @@ s32 fn_8019F4F0(void *arg0) {
     return count;
 }
 
-M2C_UNK fn_8019F588(s32 arg0, s32 arg1) {
+void fn_8019F588(s32 arg0, s32 arg1) {
     s32 fn_801BECA8();
     extern s32 lbl_8056FF68;
     extern s32 lbl_8056FF6C;
