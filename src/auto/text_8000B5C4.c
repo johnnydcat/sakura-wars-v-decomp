@@ -13754,6 +13754,28 @@ s32 fn_8005FC88(void) {
     return 0x12E;
 }
 
+void fn_8005FDF4(void *arg0) {
+    s32 fn_80381544(f32);
+    f32 fn_80022DB8(void *, u32);
+    extern f32 lbl_805716C4;
+    u32 spC;
+    f32 sp8;
+    u32 raw;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x18);
+    temp_f1 = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+    sp8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14);
+    spC = __lwbrx(&sp8, 0);
+    temp_f2 = M2C_FIELD(arg0, f32 *, 0x38);
+    temp_f3 = *(f32 *) &spC;
+    temp_f1 = fn_8039DFA8(fn_80381544(lbl_805716C4 * (temp_f2 * temp_f1 + temp_f3)));
+    M2C_FIELD(arg0, f32 *, 0x30) = temp_f1 * M2C_FIELD(arg0, f32 *, 0x44) + M2C_FIELD(arg0, f32 *, 0x3C);
+    M2C_FIELD(arg0, f32 *, 0x34) = temp_f1 * M2C_FIELD(arg0, f32 *, 0x48) + M2C_FIELD(arg0, f32 *, 0x40);
+}
+
 #pragma dont_inline on
 void fn_8005FE90(void *arg0) {
     M2C_UNK fn_80022D84(void *);
