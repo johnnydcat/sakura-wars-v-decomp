@@ -3686,11 +3686,14 @@ void fn_803A1744(s32 arg0, void **arg1, f32 farg2) {
     fn_8039EF84(arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
 }
 
+#pragma push
+#pragma auto_inline off
 void *fn_803A1818(void) {
     extern u8 lbl_8056EB60[720];
 
     return &lbl_8056EB60;
 }
+#pragma pop
 
 s32 fn_803A1930(void) {
     extern s32 lbl_80570C20;
