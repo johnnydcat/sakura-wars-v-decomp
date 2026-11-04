@@ -3859,7 +3859,7 @@ M2C_UNK fn_80022A28(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_80022A98(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), s32 *, 8) == arg1) {
-        ((VBase4Args *) arg0)->v13(arg2, arg3);
+        ((VBase4Args *) arg0)->v11(arg2, arg3);
     }
 }
 #pragma cplusplus reset
