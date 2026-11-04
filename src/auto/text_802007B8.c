@@ -110,6 +110,39 @@ extern "C" void fn_80200960(void *arg0, void *) {
     M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000;
 }
 #pragma cplusplus reset
+#pragma dont_inline off
+
+void fn_802009E8(void *arg0) {
+    void *fn_80095D1C(s32);
+    void fn_800B6C20(void *);
+    void fn_800B8B6C(void *, f32);
+    s32 fn_801D5200(void *, f32 *);
+    extern f32 lbl_80574794;
+    extern f32 lbl_80574798;
+    extern f32 lbl_8057479C;
+    f32 sp8;
+    f32 temp;
+    s32 flags;
+
+    if (M2C_FIELD(arg0, void **, 0x98) == NULL) {
+        return;
+    }
+    flags = M2C_FIELD(arg0, s32 *, 4);
+    if (flags & 0x8000) {
+        goto active;
+    }
+    return;
+active:
+    if (!(flags & 0x4000)) {
+        if (fn_801D5200(fn_80095D1C(0x1005), &sp8) != 0) {
+            temp = lbl_80574798 - sp8;
+            fn_800B8B6C(M2C_FIELD(arg0, void **, 0x98), lbl_80574794 * (temp * lbl_8057479C));
+        }
+    }
+    fn_800B6C20(M2C_FIELD(arg0, void **, 0x98));
+}
+
+#pragma cplusplus reset
 
 #pragma dont_inline off
 
