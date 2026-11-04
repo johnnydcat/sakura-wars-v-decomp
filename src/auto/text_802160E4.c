@@ -7639,6 +7639,7 @@ s32 fn_802896A0(void *arg0, void *arg1) {
     return 0;
 }
 
+#pragma dont_inline on
 s32 fn_802897BC(s32 *arg0, void *arg1) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     s32 fn_80289B5C(s32 *, void *);
@@ -7654,7 +7655,7 @@ s32 fn_802897BC(s32 *arg0, void *arg1) {
     }
     return -2;
 }
-
+#pragma dont_inline reset
 void fn_80289D04(void) {
     M2C_UNK fn_8023DF44();
     fn_8023DF44();
