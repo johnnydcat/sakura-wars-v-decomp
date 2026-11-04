@@ -43,6 +43,12 @@ struct Msg {
     s32 args[8];
 };
 extern "C" s32 fn_80096F90(s32, Msg *);
+struct MsgTarget;
+struct MsgEntry {
+    u32 id;
+    s32 unk4;
+    s32 (MsgTarget::*handler)(Msg *);
+};
 extern "C" M2C_UNK fn_800179FC(void *, const char *, ...);
 extern "C" M2C_UNK fn_800975D4(void *, s32);
 extern "C" const char lbl_803B8838[];
