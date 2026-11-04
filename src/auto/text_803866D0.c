@@ -719,6 +719,19 @@ f32 fn_8038F9DC(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     return old;
 }
 
+void fn_8038F9FC(void *arg0, s32 arg1, s32 arg2) {
+    s32 *p = (s32 *)((u8 *)arg0 + (arg1 - 1) * 4);
+
+    if (p[2] == 0) {
+        if (arg2 != 0) {
+            M2C_FIELD(arg0, s32 *, 4) += 1;
+        }
+    } else if (arg2 == 0) {
+        M2C_FIELD(arg0, s32 *, 4) -= 1;
+    }
+    p[2] = arg2;
+}
+
 void fn_8038FA74(void *arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_8038D328(void *, void *);
     extern s32 lbl_80570AF4;
@@ -2115,13 +2128,16 @@ void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
 void fn_8039E2BC(s32 arg0, s32 arg1) {
     f32 *m = (f32 *)arg0;
     f32 *v = (f32 *)arg1;
-    f32 y = v[1];
-    f32 x = v[0];
-    f32 z = v[2];
+    f32 a;
+    f32 b;
+    f32 c;
 
-    m[3] += x * m[0] + y * m[1] + z * m[2];
-    m[7] += x * m[4] + y * m[5] + z * m[6];
-    m[11] += x * m[8] + y * m[9] + z * m[10];
+    a = v[0] * m[0] + v[1] * m[1] + v[2] * m[2];
+    b = v[0] * m[4] + v[1] * m[5] + v[2] * m[6];
+    c = v[0] * m[8] + v[1] * m[9] + v[2] * m[10];
+    m[3] += a;
+    m[7] += b;
+    m[11] += c;
 }
 #pragma pop
 
