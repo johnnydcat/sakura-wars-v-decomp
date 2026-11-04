@@ -259,9 +259,9 @@ void fn_800A3894(s32 arg0) {
     fn_80099200(arg0 + 0x44);
 }
 
-void fn_800A389C(s32 arg0) {
-    M2C_UNK fn_8009920C(s32);
-    fn_8009920C(arg0 + 0x44);
+void fn_800A389C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8009920C(s32, s32);
+    fn_8009920C(arg0 + 0x44, arg1);
 }
 
 void fn_800A38A4(void *arg0, s32 arg1, s32 arg2) {
@@ -538,11 +538,11 @@ void *fn_800A5B0C(void *arg0) {
 }
 
 M2C_UNK fn_800A60B4(void *arg0) {
-    M2C_UNK fn_800A5274();
-    M2C_UNK fn_8009AE54();
+    M2C_UNK fn_800A5274(void *, s32);
+    M2C_UNK fn_8009AE54(void *, Elem14 *);
     s32 flags;
     void *temp;
-    void *temp2;
+    u8 *temp2;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
     if (flags & 0x1000) {
@@ -557,9 +557,9 @@ M2C_UNK fn_800A60B4(void *arg0) {
         temp = M2C_FIELD(arg0, void **, 0x18);
         if (temp == NULL || (M2C_FIELD(temp, s32 *, 4) & 0x08000000)) {
             M2C_FIELD(arg0, s32 *, 4) |= 0x08000000;
-            temp2 = M2C_FIELD(arg0, void **, 0x18);
+            temp2 = M2C_FIELD(arg0, u8 **, 0x18);
             if (temp2 != NULL) {
-                fn_8009AE54((u8 *) arg0 + 0x20, (u8 *) temp2 + 0x63C);
+                fn_8009AE54((u8 *) arg0 + 0x20, (Elem14 *) (temp2 + 0x63C));
             }
         }
     }
