@@ -1400,6 +1400,12 @@ s32 fn_803547B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
 }
 
+void *fn_80354860(void) {
+    extern u8 lbl_804EEA38[];
+
+    return M2C_FIELD(lbl_804EEA38, u16 *, 0x2C8) != 0 ? lbl_804EEA38 : NULL;
+}
+
 #pragma push
 #pragma dont_inline on
 void fn_80354900(u64 ticks) {
@@ -1718,6 +1724,22 @@ void exit(s32 status) {
         (*dtor)();
     }
     PPCHalt();
+}
+
+s32 __PADDisableRecalibration(s32 disable) {
+    s32 OSDisableInterrupts(void);
+    s32 OSRestoreInterrupts(s32);
+    s32 enabled;
+    u8 flags;
+
+    enabled = OSDisableInterrupts();
+    flags = *(u8 *) 0x800030E3;
+    *(u8 *) 0x800030E3 = flags & ~0x40;
+    if (disable != 0) {
+        *(u8 *) 0x800030E3 |= 0x40;
+    }
+    OSRestoreInterrupts(enabled);
+    return (flags >> 6) & 1;
 }
 
 #pragma pop
