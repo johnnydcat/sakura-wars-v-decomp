@@ -3473,6 +3473,23 @@ void fn_803A420C(s32 arg0, s32 arg1) {
     fn_803A33DC(arg0, arg1, fn_803A3DBC);
 }
 
+s32 fn_803A42A4(u16 *arg0, void *arg1) {
+    extern const f32 lbl_80575C20;
+    extern const f32 lbl_80575C24;
+
+    if (arg0 == NULL || arg1 == NULL) {
+        return 0;
+    }
+    if (*arg0 == 0) {
+        M2C_FIELD(arg1, s16 *, 6) = 0;
+        M2C_FIELD(arg1, f32 *, 0x70) = lbl_80575C20;
+    } else {
+        M2C_FIELD(arg1, s16 *, 6) = *arg0 - 1;
+        M2C_FIELD(arg1, f32 *, 0x70) = lbl_80575C24;
+    }
+    return 1;
+}
+
 s32 fn_803A42F4(void *arg0, void *arg1) {
     f32 sp8[6];
 
