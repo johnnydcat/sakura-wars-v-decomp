@@ -6,6 +6,13 @@
 
 void fn_80292FDC(void);
 
+typedef struct TRKMessageBuffer {
+    /* 0x000 */ s32 isInUse;
+    /* 0x004 */ u8 data[0x888];
+} TRKMessageBuffer;
+
+TRKMessageBuffer *TRKGetBuffer(u32 index);
+
 typedef struct SavedInfo {
     u32 words[9];
 } SavedInfo;
@@ -7606,6 +7613,22 @@ s32 fn_802896A0(void *arg0, void *arg1) {
     return 0;
 }
 
+s32 fn_802897BC(s32 *arg0, void *arg1) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    s32 fn_80289B5C(s32 *, void *);
+    s32 temp;
+
+    memset(arg1, 0, 0x2C);
+    temp = *arg0;
+    if (temp == 0x43494D46) {
+        return fn_80289B5C(arg0, arg1);
+    }
+    if (temp == 0x5A4F4E45) {
+        return fn_802896A0(arg0, arg1);
+    }
+    return -2;
+}
+
 void fn_80289D04(void) {
     M2C_UNK fn_8023DF44();
     fn_8023DF44();
@@ -7813,6 +7836,14 @@ M2C_UNK fn_8028B834(void *arg0) {
 
     fn_8028FE80();
     fn_8028B3C0(arg0);
+}
+
+M2C_UNK fn_8028B868(void) {
+    extern const void *lbl_80570100;
+
+    if (lbl_80570100 != NULL) {
+        M2C_FIELD(lbl_80570100, void (**)(void), 0x30)();
+    }
 }
 
 M2C_UNK fn_8028B884(void *arg0) {
