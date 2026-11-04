@@ -5600,6 +5600,28 @@ void fn_800D1A28(void *arg0) {
     fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0x5C));
 }
 
+#pragma cplusplus on
+extern "C" u8 lbl_803ED120[];
+extern "C" M2C_UNK fn_800D2D08(void *);
+extern "C" void *fn_800D1CE0(void *arg0, s32 arg1) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ED120;
+        fn_800D2D08(arg0);
+        if (M2C_FIELD(arg0, DelObj10 **, 0x50) != NULL) {
+            delete M2C_FIELD(arg0, DelObj10 **, 0x50);
+            M2C_FIELD(arg0, void **, 0x50) = NULL;
+        }
+        if (arg0 != NULL) {
+            fn_80017824(arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_800D1F78(void *arg0) {
     extern Triple lbl_803ED06C;
     s32 temp_r5;
