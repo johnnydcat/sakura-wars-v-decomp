@@ -1,13 +1,35 @@
 /* Functions from 0x8008EE00 to 0x8008F680, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void destroy();
+};
+extern "C" void *fn_8008F27C(void *arg0, s32 arg1);
+extern "C" M2C_UNK fn_80017884(void *);
+extern "C" M2C_UNK fn_80093D04(void *, s32);
+#pragma cplusplus reset
+
 void *fn_8008F27C(void *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_80093D04(void *, s32);
     extern M2C_UNK lbl_803EA8E8[16];
     extern s32 lbl_8056FE08;
     void *p;
-    M2C_UNK (*fn)(void *);
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EA8E8;
@@ -16,8 +38,7 @@ void *fn_8008F27C(void *arg0, s32 arg1) {
         }
         p = M2C_FIELD(arg0, void **, 0xC4);
         if (p != NULL) {
-            fn = M2C_FIELD(M2C_FIELD(p, void **, 0x10), M2C_UNK (**)(void *), 0x34);
-            fn(p);
+            M2C_FIELD(M2C_FIELD(p, void **, 0x10), M2C_UNK (**)(void *), 0x34)(p);
             M2C_FIELD(arg0, void **, 0xC4) = NULL;
         }
         fn_80093D04(arg0, 0);
