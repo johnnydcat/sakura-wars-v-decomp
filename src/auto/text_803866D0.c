@@ -48,9 +48,9 @@ typedef struct StrIter {
 
 static inline void StrIter_Set(StrIter *it, s8 c) {
     extern u8 *lbl_8056FC10;
-    u8 *data = *it->str;
+    s8 *data = (s8 *) *it->str;
 
-    data = data != NULL ? data + 0xC : lbl_8056FC10;
+    data = data != NULL ? data + 0xC : (s8 *) lbl_8056FC10;
     data[it->pos] = c;
 }
 
@@ -7766,6 +7766,31 @@ extern "C" s32 fn_803ABD60(void *arg0) {
     return 1;
 }
 
+void fn_803ABDD8(s32 arg0) {
+    void *node;
+    s32 visible;
+    s32 flags;
+    s32 *counter;
+
+    for (node = (void *) arg0; node != NULL; node = M2C_FIELD(node, void **, 0x24)) {
+        counter = M2C_FIELD(arg0, s32 **, 0x30);
+        counter[7]++;
+        flags = M2C_FIELD(node, s32 *, 0x18);
+        if ((flags & 0x80000000) == 0) {
+            visible = (flags & 0x08000000) == 0;
+            if (visible) {
+                ((VNode *) node)->vfunc1();
+            }
+            if (M2C_FIELD(node, void **, 0x20) != NULL && (M2C_FIELD(node, u32 *, 0x18) & 0x80800000) == 0) {
+                fn_803ABDD8((s32) M2C_FIELD(node, void **, 0x20));
+            }
+            if (visible && (M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
+                ((VNode *) node)->vfunc2();
+            }
+        }
+    }
+}
+
 extern "C" void fn_803ABEA8(s32 arg0) {
     s32 node;
     s32 visible;
@@ -7775,7 +7800,7 @@ extern "C" void fn_803ABEA8(s32 arg0) {
         counter = M2C_FIELD(arg0, s32 **, 0x30);
         counter[7]++;
         if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
-            visible = VNode_isHidden(node) == 0;
+            visible = (M2C_FIELD(node, u64 *, 0x14) & 0x04000000) == 0;
             if (visible) {
                 ((VNode *) node)->vfunc3();
             }
@@ -7796,23 +7821,22 @@ extern "C" void fn_803ABEA8(s32 arg0) {
 extern "C" M2C_UNK fn_803AC078(s32 arg0) {
     s32 node;
     s32 visible;
-    u32 flags;
+    s32 flags;
     s32 *counter;
 
     for (node = arg0; node != 0; node = M2C_FIELD(node, s32 *, 0x24)) {
         counter = M2C_FIELD(arg0, s32 **, 0x30);
         counter[7]++;
-        flags = M2C_FIELD(node, u32 *, 0x18);
+        flags = M2C_FIELD(node, s32 *, 0x18);
         if ((flags & 0x80000000) == 0) {
-            visible = (flags & 0x02000000) == 0;
-            if (visible) {
-                ((void (*)(s32)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0x24))(node);
+            if ((visible = (flags & 0x02000000) == 0) != 0) {
+                ((VNode *) node)->vfunc7();
             }
             if (M2C_FIELD(node, s32 *, 0x20) != 0 && (M2C_FIELD(node, u32 *, 0x18) & 0x80100000) == 0) {
                 fn_803AC078(M2C_FIELD(node, s32 *, 0x20));
             }
             if (visible && (M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
-                ((void (*)(s32)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0x28))(node);
+                ((VNode *) node)->vfunc8();
             }
         }
     }
@@ -7932,16 +7956,12 @@ void fn_803AC888(s32 arg0, s32 buf, s32 size, const char *fmt, va_list args) {
 
 void fn_803ACC50(void **arg0) {
     extern u8 lbl_80439F78[12];
-    extern u8 *lbl_8056FC10;
     s32 fn_803ACF94(void *, void *, s32);
     void fn_803AD000(void *);
     void *fn_803AD01C(void *, s32);
     void fn_803AD05C(void *, s32);
     s32 fn_803AD110(void *, s32);
     StrIter it;
-    u8 *data;
-    u8 lower;
-    s32 c;
 
     *arg0 = (void *) fn_803ACF94(arg0, *arg0, 0);
     if (*arg0 != NULL) {
@@ -7950,11 +7970,7 @@ void fn_803ACC50(void **arg0) {
         fn_803AD05C(&it, (s32) arg0);
         while (it.state != 2) {
             if (it.state == 0 && (u32) (it.ch - 'A') <= 'Z' - 'A') {
-                lower = it.ch + 0x20;
-                c = (s8) lower;
-                data = *it.str;
-                data = data != NULL ? data + 0xC : lbl_8056FC10;
-                data[it.pos] = c;
+                StrIter_Set(&it, (u8) (it.ch + 0x20));
             }
             fn_803AD110(&it, 1);
         }
