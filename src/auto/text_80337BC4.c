@@ -583,6 +583,8 @@ void fn_8033AB50(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 3;
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_8033B040(ModNode *node, ModHeader *hdr) {
     void fn_8033AF20(ModNode *, u8 *, u32);
     u8 *data;
@@ -590,9 +592,9 @@ void fn_8033B040(ModNode *node, ModHeader *hdr) {
 
     data = (u8 *) hdr + 0xE;
     type = hdr->unk8;
-    data += hdr->unk4;
+    data = hdr->unk4 + data;
     node->unk8 = hdr->unkA;
-    data -= 6;
+    data = data - 6;
     node->unkA = hdr->unkC;
     switch (type) {
     case 0:
@@ -605,7 +607,7 @@ void fn_8033B040(ModNode *node, ModHeader *hdr) {
     }
     node->unkC = node->unk8;
 }
-
+#pragma pop
 void fn_8033B0D0(void) {
     if (lbl_804E7FBC[0] == 0) {
         lbl_804E7FB8[0] = NULL;
@@ -842,6 +844,23 @@ s32 fn_80342100(s32 arg0) {
     return arg0;
 }
 
+u32 fn_80342390(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_803417D0(u32, s32, u32, u32, s32);
+    u32 base;
+    u32 end;
+
+    end = (arg1 + arg0) & 0xFFFFFFFC;
+    base = (arg0 + 3) & 0xFFFFFFFC;
+    if (base > end || end - base < 0x48) {
+        return 0;
+    }
+    fn_803417D0(base, 0x46524D48, base + 0x48, end, arg2);
+    M2C_FIELD(base, s32 *, 0x3C) = M2C_FIELD(base, s32 *, 0x18);
+    M2C_FIELD(base, s32 *, 0x40) = M2C_FIELD(base, s32 *, 0x1C);
+    M2C_FIELD(base, s32 *, 0x44) = 0;
+    return base;
+}
+
 s32 fn_80342420(s32 arg0) {
     M2C_UNK fn_80341990();
     fn_80341990();
@@ -989,6 +1008,16 @@ s32 fn_80342910(void *arg0, s32 arg1) {
         return M2C_FIELD(arg0, s32 *, 0);
     }
     return M2C_FIELD((arg1 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4);
+}
+
+u16 fn_803429F0(s32 arg0) {
+    if (arg0 <= -0x388) {
+        return 0;
+    }
+    if (arg0 >= 0x3C) {
+        return 0xFF64;
+    }
+    return lbl_80426B88.pad0[arg0 + 0x388];
 }
 
 void fn_80344220(void *arg0) {
@@ -3685,6 +3714,35 @@ s32 fn_8035EB38(s32 arg0) {
     fn_8035EE54();
     return arg0 + 0x90;
 }
+
+#pragma push
+#pragma auto_inline off
+s32 fn_8035EB68(void *arg0, void *arg1) {
+    extern f32 lbl_80575600;
+    f32 fn_8035F118(void *);
+    M2C_UNK fn_803A15CC(void *, void *);
+    M2C_UNK fn_803A15D4(void *, void *);
+    M2C_UNK fn_803A15E0(void *, void *);
+    M2C_UNK fn_803A15EC(void *, void *);
+    M2C_UNK fn_803A1744(void *, void *);
+    f32 sp8[4];
+    s32 ret;
+
+    ret = 0;
+    if ((M2C_FIELD(arg0, s32 *, 4) & 0x20000000) && (M2C_FIELD(arg1, s32 *, 4) & 0x20000000)) {
+        fn_8035F118(arg1);
+        fn_803A1744((u8 *) arg0 + 0x3C, (u8 *) arg1 + 0x3C);
+        fn_803A15CC((u8 *) arg0 + 0xC0, (u8 *) arg0 + 0x3C);
+        fn_803A15D4((u8 *) arg0 + 0xD0, (u8 *) arg0 + 0x3C);
+        fn_803A15E0((u8 *) arg0 + 0xE0, (u8 *) arg0 + 0x3C);
+        fn_803A15EC(sp8, (u8 *) arg0 + 0x3C);
+        ret = 1;
+        M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+        M2C_FIELD(arg0, s32 *, 0xF0) = lbl_80575600 * -sp8[2];
+    }
+    return ret;
+}
+#pragma pop
 
 void *fn_8035F08C(void *arg0, s32 arg1) {
     M2C_UNK fn_803A1734(void *);
