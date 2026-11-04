@@ -13,6 +13,16 @@ s32 strlen(u8 *);
 s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
 M2C_UNK fn_8037D0E8(void *, s32);
 
+s32 fn_80214BA0(void *arg0, s32 len, s32 dir);
+
+static inline s32 EXI_xfer(void *buf, s32 dir) {
+    s32 err = fn_80214BA0(buf, 4, dir) == 0;
+
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
+    return err;
+}
+
 static inline u32 EXI_bufAddr(u8 index) {
     return ((((index & 1) ? 0x800 : 0) + 0xD10000) << 6) & 0x3FFFFF00;
 }
@@ -269,15 +279,13 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 size;
     u32 addr;
     s32 level;
-    s32 offset;
 
     level = OSDisableInterrupts();
     do {
         fn_80214F44(0x34000000, &spA, 1);
     } while (spA & 4);
     size = (arg1 + 3) & ~3;
-    offset = ((++lbl_8056F588 & 1) != 0) ? 0x800 : 0;
-    addr = (((offset + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
+    addr = EXI_bufAddr(++lbl_8056F588) | 0x80000000;
     while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -349,6 +357,68 @@ void fn_80214E88(void) {
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
     *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
+}
+
+s32 fn_80214F44(s32 arg0, void *arg1, s32 arg2) {
+    u32 data;
+    s32 cmd;
+    s32 err;
+
+    cmd = arg0;
+    data = 0;
+    *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
+    err = fn_80214BA0(&cmd, 4, 1) == 0;
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
+    err |= fn_80214BA0(&data, 4, 0) == 0;
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
+    *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
+    switch (arg2) {
+    case 1:
+        *(u8 *) arg1 = data >> 24;
+        break;
+    case 2:
+        *(u16 *) arg1 = (data >> 24) | ((data >> 8) & 0xFF00);
+        break;
+    default:
+        *(u32 *) arg1 = ((data << 24) | ((data << 8) & 0xFF0000)) | ((data >> 24) | ((data >> 8) & 0xFF00));
+        break;
+    }
+    return err == 0;
+}
+
+s32 fn_80215068(s32 arg0, s32 *arg1, s32 arg2) {
+    u32 val;
+    u32 data;
+    s32 cmd;
+    s32 err;
+    s32 ret;
+
+    cmd = arg0;
+    switch (arg2) {
+    case 1:
+        data = *(u8 *) arg1 << 24;
+        break;
+    case 2:
+        val = *(u16 *) arg1;
+        data = (val << 24) | ((val << 8) & 0xFF0000);
+        break;
+    default:
+        val = *(u32 *) arg1;
+        data = ((val << 24) | ((val << 8) & 0xFF0000)) | ((val >> 24) | ((val >> 8) & 0xFF00));
+        break;
+    }
+    *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
+    err = fn_80214BA0(&cmd, 4, 1) == 0;
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
+    ret = err | (fn_80214BA0(&data, 4, 1) == 0);
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
+    val = *(volatile u32 *)0xCD006828;
+    *(volatile u32 *)0xCD006828 = val & 0x405;
+    return ret == 0;
 }
 
 s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
