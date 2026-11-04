@@ -3577,7 +3577,7 @@ void fn_8022FC10(void) {
 void fn_8022FC94(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
-    M2C_UNK fn_8023E210();
+    E210_RET fn_8023E210();
 
     fn_802371E4();
     fn_8023E210();
