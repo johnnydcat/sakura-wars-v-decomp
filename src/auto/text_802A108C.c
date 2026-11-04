@@ -365,6 +365,13 @@ f32 fn_802A6F70(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x44);
 }
 
+void fn_802A7210(void) {
+    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    extern u8 lbl_8048C238[];
+
+    fn_80215728(lbl_8048C238, fn_802A6E90, 0xC, 0x80);
+}
+
 void fn_802A7410(s32 arg0, s32 arg1) {
     M2C_UNK fn_80299BC0(s32, s32);
     s32 fn_802A7B20();
