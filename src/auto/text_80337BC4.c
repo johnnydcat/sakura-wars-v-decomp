@@ -6,6 +6,38 @@ volatile u32 __IPCRegs[8] : 0xCD000000;
 
 extern u8 Scb_804EE300[84];
 
+typedef struct HeapBlock {
+    s32 tag;
+    u8 *start;
+    u8 *end;
+    struct HeapBlock *next;
+} HeapBlock;
+
+typedef struct Heap {
+    u8 pad0[0x20];
+    u8 mutex[0x18];
+    u32 flags;
+    u8 *cur;
+    u8 *end;
+    HeapBlock *blocks;
+} Heap;
+
+static inline u8 *HeapAlloc(Heap *heap, u32 size) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    u8 *cur = heap->cur;
+    u8 *block = (u8 *) (((u32) cur + 3) & ~3);
+    u8 *next = block + size;
+
+    if (next > heap->end) {
+        return NULL;
+    }
+    if (heap->flags & 1) {
+        memset(cur, 0, next - cur);
+    }
+    heap->cur = next;
+    return block;
+}
+
 typedef struct SCControl {
     u8 threadQueue[8];
     u8 unk8[0x8C];
