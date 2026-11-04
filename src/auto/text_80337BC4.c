@@ -18,6 +18,11 @@ typedef struct SCControl {
     s32 unk17C[5];
 } SCControl;
 
+typedef struct {
+    void *head;
+    void *tail;
+} OSAlarmQueue;
+
 typedef struct HeapCell {
     struct HeapCell *next;
     struct HeapCell *prev;
@@ -6330,6 +6335,24 @@ void fn_80362C34(void *arg0) {
     }
 }
 
+s32 fn_80362CB8(void *arg0, void *arg1) {
+    void fn_8035E1D4(void *);
+
+    if (M2C_FIELD(arg0, void **, 0x128) != arg1) {
+        M2C_FIELD(arg0, void **, 0x128) = arg1;
+        fn_8035E35C(arg1);
+        fn_8035E3D8(arg1);
+    }
+    if (M2C_FIELD(arg0, void **, 0x12C) != arg1) {
+        M2C_FIELD(arg0, void **, 0x12C) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x130) = 0;
+        fn_8035E0C8(arg1);
+        fn_8035E0A0(arg1);
+        fn_8035E1D4(arg1);
+    }
+    return 1;
+}
+
 #pragma push
 #pragma dont_inline on
 s32 fn_80362D40(s32 arg0, s32 arg1) {
@@ -6697,6 +6720,27 @@ void *fn_80364104(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+s32 fn_80364318(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    M2C_UNK fn_803643B4(s32);
+    M2C_UNK fn_803647B0(s32);
+    M2C_UNK fn_80364E7C();
+    M2C_UNK fn_80364F88(s32, s32);
+    M2C_UNK fn_803650D4(s32, s32, s32);
+    M2C_UNK fn_80365220(s32, s32);
+    fn_80364E7C();
+    fn_80365220(arg0, arg5);
+    fn_80364F88(arg0, arg2);
+    fn_803650D4(arg0, arg3, arg4);
+    if (arg1 != 0) {
+        fn_803643B4(arg0);
+    }
+    if ((arg2 != 0) || ((arg3 != 0) && (arg4 != 0))) {
+        fn_803647B0(arg0);
+    }
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 void fn_803648C0(void *arg0) {
     s32 fn_8000D760(s32);
