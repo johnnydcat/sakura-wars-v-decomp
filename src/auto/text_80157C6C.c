@@ -13,7 +13,12 @@ struct DelObj8015 {
     virtual ~DelObj8015();
 };
 extern "C" M2C_UNK fn_8000D82C(void *);
+extern "C" void fn_8015D0DC(void *);
 #pragma cplusplus off
+
+void fn_8015C6F0(void *);
+void fn_8015D2A8(void *, s32);
+extern f32 lbl_805730C8;
 
 void fn_80157C6C(s32 arg0) {
     M2C_UNK fn_8015709C(s32);
@@ -35,6 +40,18 @@ void fn_8015AE78(void *arg0) {
     temp_r3 = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 4), void **, 0x50), void **, 8);
     M2C_FIELD(temp_r3, f32 *, 0x18) = lbl_80573054;
     M2C_FIELD(temp_r3, f32 *, 0x1C) = lbl_80573054;
+}
+
+void fn_8015AF6C(void *arg0) {
+    extern const f32 lbl_80573090;
+    s32 i;
+    void *item;
+
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+        item = M2C_FIELD(arg0, void ***, 0x60)[i];
+        M2C_FIELD(item, f32 *, 0xA0) = lbl_80573090 + M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0);
+        M2C_FIELD(item, s32 *, 0xF0) |= 0x80000000;
+    }
 }
 
 void fn_8015B60C(void *arg0) {
@@ -146,21 +163,21 @@ void fn_8015C4A0(void *arg0) {
     s32 i;
 
     M2C_FIELD(arg0, s32 *, 0x19C) = M2C_FIELD(arg0, s32 *, 0x198);
-    i = 0;
-    do {
+    lbl_80402718[0].flag = 1;
+    for (i = 1; i < 5; i++) {
         lbl_80402718[i].flag = 1;
-        i++;
-    } while (i < 5);
+    }
 }
 
 void fn_8015C4D0(void *arg0) {
     M2C_UNK fn_8015B170(void *, s32);
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
-    u32 i;
+    s32 i;
 
     fn_8015B170(arg0, fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x19C)));
-    for (i = 0; i < 5; i++) {
+    lbl_80402718[0].flag = 0;
+    for (i = 1; i < 5; i++) {
         lbl_80402718[i].flag = 0;
     }
 }
