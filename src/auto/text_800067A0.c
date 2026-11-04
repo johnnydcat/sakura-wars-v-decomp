@@ -490,6 +490,31 @@ s32 fn_800094F8(void) {
     return result != 0;
 }
 
+void fn_80009598(s32 arg0) {
+    M2C_UNK fn_800A6BDC(s32, s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK fn_800091A8();
+    Variant v;
+    void *obj;
+    s32 count;
+
+    v.value.i = fn_80009128(lbl_803B3258, arg0);
+    v.obj = NULL;
+    v.type = 0;
+    fn_800A6BDC(0, 9, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+    fn_800091A8();
+}
+
 s32 fn_80009740(void) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
