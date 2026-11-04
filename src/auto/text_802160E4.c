@@ -4482,7 +4482,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        HookCallback_Invoke(&state->callbacks[1]);
+        state->callbacks[1].fn(state->callbacks[1].arg);
     }
 }
 
@@ -8869,7 +8869,7 @@ void fn_80287830(void) {
     extern u8 lbl_803D2460[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_80289068(void);
-    M2C_UNK fn_80287E20(void);
+    void fn_80287E20(void);
     void fn_80287C70(void);
     Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
