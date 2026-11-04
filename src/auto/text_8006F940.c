@@ -268,30 +268,39 @@ extern "C" M2C_UNK fn_8009429C(void *, s32 *);
 extern "C" void fn_8037EDD0(void *, void *, u32);
 #pragma dont_inline on
 extern "C" void fn_800704E4(void *arg0) {
+    struct Self {
+        u8 pad0[0x94];
+        u8 *list;
+        s32 count;
+        u8 inl[0x14];
+        void *cur;
+        u8 padB4[4];
+        Obj *obj;
+    };
     s32 ofs;
     s32 i;
+    Self *self;
     Obj *obj;
     s32 sp8;
-    u8 *self;
 
-    self = (u8 *) M2C_FIELD(arg0, void **, 0xB0);
-    if (self != NULL && self != (u8 *) arg0 + 0x9C) {
-        fn_8006FB64(arg0, (u8 *) arg0 + 0x9C);
-        fn_8037EDD0((u8 *) arg0 + 0x9C, M2C_FIELD(arg0, void **, 0xB0), 0x14);
-        fn_8006FB40((s32) arg0, M2C_FIELD(arg0, void **, 0xB0));
-        M2C_FIELD(arg0, void **, 0xB0) = (u8 *) arg0 + 0x9C;
+    self = (Self *) arg0;
+    if (self->cur != NULL && self->cur != self->inl) {
+        fn_8006FB64(self, self->inl);
+        fn_8037EDD0(self->inl, self->cur, 0x14);
+        fn_8006FB40((s32) self, self->cur);
+        self->cur = self->inl;
     }
-    for (i = 0, ofs = 0; i < M2C_FIELD(arg0, s32 *, 0x98); ofs += 0x14, i++) {
-        fn_8006FB64(arg0, M2C_FIELD(arg0, u8 **, 0x94) + ofs);
-        fn_8006FB40((s32) arg0, M2C_FIELD(arg0, u8 **, 0x94) + ofs);
+    for (i = 0, ofs = 0; i < self->count; ofs += 0x14, i++) {
+        fn_8006FB64(self, self->list + ofs);
+        fn_8006FB40((s32) self, self->list + ofs);
     }
-    obj = M2C_FIELD(arg0, Obj **, 0xB8);
+    obj = self->obj;
     if (obj != NULL) {
         obj->destroy();
-        M2C_FIELD(arg0, void **, 0xB8) = NULL;
+        self->obj = 0;
     }
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    fn_8009429C(self, &sp8);
 }
 #pragma dont_inline off
 #pragma cplusplus reset
