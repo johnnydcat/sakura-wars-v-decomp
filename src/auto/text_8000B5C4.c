@@ -2122,10 +2122,12 @@ s32 fn_80013C84(s32 arg0, s32 arg1) {
 
 M2C_UNK fn_80013D00(s32 arg0, s32 arg1, f32 farg0) {
     M2C_UNK fn_80012DF4(s32, s32);
+    s32 *p;
 
     if (arg1 == 0) {
-        if (M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x680) != 0) {
-            fn_80012DF4(arg0, arg0 + arg1 * 0x118 + 0x680);
+        p = (s32 *) (arg0 + arg1 * 0x118 + 0x680);
+        if (*p != 0) {
+            fn_80012DF4(arg0, (s32) p);
         }
     }
 }
