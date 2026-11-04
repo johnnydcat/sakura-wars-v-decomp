@@ -2518,6 +2518,29 @@ void fn_80355370(void) {
     while (1) {
     }
 }
+
+s32 __OSUnRegisterStateEvent(void) {
+    s32 fn_8033C800(s32, u32, void *, u32, void *, u32);
+    extern s32 StmEhRegistered_805707A0;
+    extern s32 StmImDesc_80570798;
+    extern s32 StmReady_80570794;
+    extern s32 lbl_804EEDA0[];
+    extern u8 lbl_804EEDC0[];
+    s32 ret;
+
+    if (StmEhRegistered_805707A0 == 0) {
+        return 0;
+    }
+    if (StmReady_80570794 == 0) {
+        return -6;
+    }
+    ret = fn_8033C800(StmImDesc_80570798, 0x3002, lbl_804EEDA0, 0x20, lbl_804EEDC0, 0x20);
+    if (ret == 0) {
+        StmEhRegistered_805707A0 = 0;
+    }
+    return ret;
+}
+
 #pragma pop
 s32 fn_803555F0(void) {
     extern s32 StmVdInUse_805707A4;
