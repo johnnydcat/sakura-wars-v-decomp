@@ -13,7 +13,7 @@ struct DelObj : ObjBase {
 static inline f32 FrameStep_801D7708(void) {
     extern u32 lbl_8043B210[];
 
-    return (f32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+    return (f32) *(volatile u32 *) lbl_8043B210 * M2C_FIELD(lbl_8043B210, volatile f32 *, 0x44);
 }
 
 void *fn_801D6E34(void *arg0) {
