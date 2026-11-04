@@ -956,27 +956,54 @@ void fn_8036C5EC(void *arg0, void *arg1) {
     }
 }
 
-void fn_8036C640(void *arg0, void *arg1) {
-    void *next;
+void fn_8036C640(ListOwner *owner, ListNode *node) {
+    ListNode *head;
 
-    if (M2C_FIELD(arg1, s32 *, 0x28) == 1) {
-        if (M2C_FIELD(arg1, void **, 0x14) != NULL) {
-            M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), void **, 0x18) = M2C_FIELD(arg1, void **, 0x18);
+    if (node->state == 1) {
+        if (node->prev != NULL) {
+            node->prev->next = node->next;
         } else {
-            M2C_FIELD(arg0, void **, 0x18) = M2C_FIELD(arg1, void **, 0x18);
+            owner->active = node->next;
         }
-        if (M2C_FIELD(arg1, void **, 0x18) != NULL) {
-            M2C_FIELD(M2C_FIELD(arg1, void **, 0x18), void **, 0x14) = M2C_FIELD(arg1, void **, 0x14);
+        if (node->next != NULL) {
+            node->next->prev = node->prev;
         }
-        M2C_FIELD(arg1, void **, 0x14) = NULL;
-        next = M2C_FIELD(arg0, void **, 0x1C);
-        M2C_FIELD(arg1, void **, 0x18) = next;
-        if (next != NULL) {
-            M2C_FIELD(next, void **, 0x14) = arg1;
+        node->prev = NULL;
+        head = owner->done;
+        node->next = head;
+        if (head != NULL) {
+            head->prev = node;
         }
-        M2C_FIELD(arg0, void **, 0x1C) = arg1;
-        M2C_FIELD(arg1, s32 *, 0x28) = 2;
+        owner->done = node;
+        node->state = 2;
     }
+}
+
+void *fn_8036C778(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037D2CC(s32, s32, s32);
+    void *fn_8037CF7C(s32, s32);
+    M2C_UNK fn_8036A57C(s32, s32);
+    u32 size;
+    s32 total;
+    void *p;
+
+    size = (arg1 + 0xF) & ~0xF;
+    total = size + 0x10;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        p = (void *)fn_8037D2CC(M2C_FIELD(arg0, s32 *, 0x14), total, 0);
+    } else {
+        p = fn_8037CF7C(total, 0);
+    }
+    if (p == NULL) {
+        fn_8036A57C(3, 0x15);
+        return NULL;
+    }
+    M2C_FIELD(p, u32 *, 0x0) = 0x454D5054;
+    M2C_FIELD(p, u32 *, 0x4) = ((size >> 8) & 0xFF00) | (size >> 24) | ((size << 8) & 0xFF0000) | (size << 24);
+    M2C_FIELD(p, u32 *, 0x8) = 0x10000000;
+    M2C_FIELD(p, u16 *, 0xC) = 0;
+    M2C_FIELD(p, u16 *, 0xE) = 0;
+    return p;
 }
 
 void fn_8036C820(void *arg0, s32 arg1) {
