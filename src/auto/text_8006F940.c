@@ -58,21 +58,22 @@ void fn_8006FB40(s32 arg0, void *arg1) {
     M2C_FIELD(arg1, s16 *, 0x10) = 0;
 }
 
+#pragma cplusplus on
 void fn_8006FB64(void *arg0, void *arg1) {
-    void *obj;
+    Obj *obj;
 
-    obj = M2C_FIELD(arg1, void **, 0);
+    obj = M2C_FIELD(arg1, Obj **, 0);
     if (obj != NULL) {
-        (*(M2C_UNK (**)(void *))((char *) M2C_FIELD(obj, void **, 0x10) + 0x34))(obj);
+        obj->destroy();
         M2C_FIELD(arg1, void **, 0) = NULL;
     }
-    obj = M2C_FIELD(arg1, void **, 4);
+    obj = M2C_FIELD(arg1, Obj **, 4);
     if (obj != NULL) {
-        (*(M2C_UNK (**)(void *))((char *) M2C_FIELD(obj, void **, 0x10) + 0x34))(obj);
+        obj->destroy();
         M2C_FIELD(arg1, void **, 4) = NULL;
     }
 }
-
+#pragma cplusplus reset
 void fn_8006FF48(void *arg0) {
     M2C_UNK fn_8009429C(void *, s32 *);
     s32 sp8;
