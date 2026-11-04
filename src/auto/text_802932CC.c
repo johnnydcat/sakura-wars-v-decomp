@@ -1,6 +1,15 @@
 /* Functions from 0x802932CC to 0x802948E0, found by decomp-toolkit. */
 #include "common.h"
 
+static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
+    s32 max = *(const s32 *)(arg0 + 0x44);
+    s32 cur = *(const s32 *)(arg0 + 0x48);
+    if (cur >= max) {
+        return *(const f32 *)(arg0 + 0x40);
+    }
+    return *(const f32 *)(arg0 + 0x3C) + ((f32)cur * (*(const f32 *)(arg0 + 0x40) - *(const f32 *)(arg0 + 0x3C))) / (f32)max;
+}
+
 void pad_03_802932CC_text(void) {
 }
 
