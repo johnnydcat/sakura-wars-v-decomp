@@ -14,7 +14,9 @@ typedef struct SCControl {
     u8 unk15A;
     u8 pad15B[5];
     s32 unk160;
-    u8 pad164[0x18];
+    u8 pad164[8];
+    s32 unk16C[2];
+    s32 unk174[2];
     s32 unk17C[5];
 } SCControl;
 
@@ -6036,6 +6038,38 @@ M2C_UNK fn_8035ECF4(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
         v[2] = vz;
     }
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+}
+
+M2C_UNK fn_8035EE54(void *arg0) {
+    M2C_UNK fn_803A1458(void *, void *);
+    M2C_UNK fn_803A15A0(void *, void *);
+    M2C_UNK fn_803A15A8(void *, void *);
+    M2C_UNK fn_803A15B4(void *, void *);
+    M2C_UNK fn_803A15C0(void *, void *);
+    struct Cam {
+        u8 pad0[0x3C];
+        f32 mtx[0x15];
+        f32 unk90[0xC];
+        f32 unkC0[4];
+        f32 unkD0[4];
+        f32 unkE0[4];
+        s32 unkF0;
+        s32 unkF4;
+    } *a = arg0;
+    f32 q[4];
+
+    if (a->unkF4 != 0) {
+        fn_803A15A0(a->mtx, a->unkC0);
+        fn_803A15A8(a->mtx, a->unkD0);
+        fn_803A15B4(a->mtx, a->unkE0);
+        q[0] = 0.0f;
+        q[1] = 0.0f;
+        q[2] = 2.0f * (3.1415927f * (-(f32)a->unkF0 / 65536.0f));
+        q[3] = 1.0f;
+        fn_803A15C0(a->mtx, q);
+        fn_803A1458(a->unk90, a->mtx);
+        a->unkF4 = 0;
+    }
 }
 
 #pragma push
