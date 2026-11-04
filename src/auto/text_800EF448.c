@@ -1977,6 +1977,19 @@ f32 fn_800F8184(s32 arg0) {
     return lbl_803BC480[arg0].id;
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_800F832C(s32 arg0) {
+    M2C_UNK fn_801B28A4(s32);
+    M2C_UNK fn_801B3A84(s32, s32);
+
+    if (M2C_FIELD(arg0, s32 *, 0x46C) != 0) {
+        fn_801B28A4(M2C_FIELD(arg0, s32 *, 0x46C));
+    }
+    fn_801B3A84(arg0, 0x9C40);
+}
+#pragma pop
+
 void *fn_800F8378(void *arg0) {
     M2C_UNK fn_801A3E10();
     extern u8 lbl_803F9084[];
