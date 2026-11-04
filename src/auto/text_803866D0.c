@@ -1883,6 +1883,33 @@ void fn_80396AD8(f32 *arg0, f32 farg0, f32 farg1) {
     arg0[9] = arg0[9] + (farg0 * arg0[1] + farg1 * arg0[5]);
     arg0[10] = arg0[10] + (farg0 * arg0[2] + farg1 * arg0[6]);
 }
+
+void fn_80396B30(void *arg0, f32 farg0) {
+    M2C_UNK fn_8039E040(f32 *, f32 *, s32);
+    f32 c;
+    f32 s;
+    f32 x0;
+    f32 x1;
+    f32 x2;
+    f32 y0;
+    f32 y1;
+    f32 y2;
+
+    fn_8039E040(&s, &c, (s32) (182.04445f * farg0));
+    y0 = M2C_FIELD(arg0, f32 *, 0x10);
+    y1 = M2C_FIELD(arg0, f32 *, 0x14);
+    y2 = M2C_FIELD(arg0, f32 *, 0x18);
+    x0 = M2C_FIELD(arg0, f32 *, 0);
+    x1 = M2C_FIELD(arg0, f32 *, 4);
+    x2 = M2C_FIELD(arg0, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0) = c * x0 - s * y0;
+    M2C_FIELD(arg0, f32 *, 4) = c * x1 - s * y1;
+    M2C_FIELD(arg0, f32 *, 8) = c * x2 - s * y2;
+    M2C_FIELD(arg0, f32 *, 0x10) = s * x0 + c * y0;
+    M2C_FIELD(arg0, f32 *, 0x14) = s * x1 + c * y1;
+    M2C_FIELD(arg0, f32 *, 0x18) = s * x2 + c * y2;
+}
+
 #pragma pop
 
 #pragma push
@@ -2029,6 +2056,21 @@ s32 fn_80396FF4(void *arg0, u32 arg1, f32 farg0) {
     t = (farg0 - lo) / (hi - lo);
     a = fn_8039AE80(M2C_FIELD(p, s32 *, 4));
     return ((s32 (*)(f32)) fn_8039AE54)(t * (fn_8039AE80(M2C_FIELD(p, s32 *, 8)) - a) + a);
+}
+
+s32 fn_803970B4(void *arg0, u32 arg1, f32 farg0) {
+    s32 fn_803A0C8C(s32, s32, f32);
+    void *p;
+    f32 lo;
+    f32 hi;
+
+    p = (void *) (M2C_FIELD(arg0, s32 *, 0xC) + fn_80396DC8((u16 *) M2C_FIELD(arg0, s32 *, 8), 0, M2C_FIELD(arg0, s32 *, 4), (u16) arg1) * 16);
+    if (M2C_FIELD(p, u16 *, 0) == 1) {
+        return M2C_FIELD(p, s32 *, 4);
+    }
+    lo = fn_8039AE80(M2C_FIELD(p, u16 *, 2));
+    hi = fn_8039AE80(M2C_FIELD(p, u16 *, 0x12));
+    return fn_803A0C8C(M2C_FIELD(p, s32 *, 4), M2C_FIELD(p, s32 *, 8), (farg0 - lo) / (hi - lo));
 }
 
 void fn_8039740C(void *arg0, s32 arg1) {
@@ -6466,14 +6508,12 @@ s32 fn_803AD27C(s32 arg0, const u8 *arg1) {
     sp10 = *p;
     x = __lwbrx(&sp10, 0);
     *p = x;
-    q = (u32 *) ((u8 *) p + x);
     spC = *(u32 *) ((u8 *) p + x);
+    q = (u32 *) ((u8 *) p + x);
     *q = __lwbrx(&spC, 0);
-    p = q + 1;
-    for (i = 1; i <= *q; i++) {
+    for (i = 1, p = q + 1; i <= *q; i++, p++) {
         sp8 = *p;
         *p = __lwbrx(&sp8, 0);
-        p++;
     }
     return 1;
 }
