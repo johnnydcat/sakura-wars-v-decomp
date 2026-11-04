@@ -1507,6 +1507,21 @@ void fn_80309440(s32 arg0) {
     }
 }
 
+void fn_80309470(void) {
+    extern void (*lbl_80570540[2])(s32, s32);
+    extern u8 lbl_804E5EE0[];
+    extern u8 lbl_804E5F6C[];
+    s32 fn_80348000(void *, void *, void *);
+    void (*cb)(s32, s32);
+
+    if (fn_80348000(lbl_804E5EE0, fn_80309440, lbl_804E5F6C) != 0) {
+        cb = lbl_80570540[0];
+        if (cb != NULL) {
+            cb(2, 0);
+        }
+    }
+}
+
 s32 fn_8030A080(void) {
     extern s32 FatalFunc_80570548;
     return FatalFunc_80570548 != 0;
@@ -2900,7 +2915,7 @@ void fn_80317130(void) {
     extern const f32 lbl_8057549C;
     extern const f32 lbl_805754A0;
     void *gx = __GXData;
-    f32 hh, sx, sy, sz, ox, oy, oz, zmin, zmax;
+    f32 sy, hh, sx, sz, ox, oy, oz, zmin, zmax;
 
     sx = M2C_FIELD(gx, f32 *, 0x54C) * lbl_8057549C;
     hh = M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
