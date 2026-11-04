@@ -1,6 +1,19 @@
 /* Functions from 0x802B8A64 to 0x80325100, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct ErrorEntry {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} ErrorEntry;
+
+typedef struct ErrorInfo {
+    u8 pad0[0x1C];
+    ErrorEntry entries[5];
+} ErrorInfo;
+
 typedef struct FSTEntry {
     u32 flagsAndName;
     u32 position;
@@ -1100,23 +1113,21 @@ void fn_803044A0(s32 arg0, s32 arg1, s32 arg2) {
     s32 OSGetTick(void);
     extern volatile u32 lbl_805704A0;
     extern u8 __ErrorInfo[];
-    u8 *info;
     s32 level;
     s32 tick;
-    s32 index;
+    s32 offset;
 
     level = OSDisableInterrupts();
     if (lbl_805704A0 >= 5) {
         lbl_805704A0 = 0;
     }
-    info = __ErrorInfo;
-    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = arg0;
-    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = arg1;
-    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = arg2;
+    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x1C) = arg0;
+    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x20) = arg1;
+    M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x24) = arg2;
     tick = OSGetTick();
-    index = lbl_805704A0;
+    offset = lbl_805704A0 * 0x14;
     lbl_805704A0 = lbl_805704A0 + 1;
-    M2C_FIELD(info + index * 0x14, s32 *, 0x2C) = tick;
+    M2C_FIELD(__ErrorInfo + offset, s32 *, 0x2C) = tick;
     OSRestoreInterrupts(level);
 }
 
@@ -1688,6 +1699,17 @@ void fn_803188E0(void) {
 
 }
 
+void fn_803188F0(void *arg0, s32 arg1) {
+    void *fn_80331300(void *, u16);
+    u32 i;
+    void *obj;
+
+    for (i = 0; i < M2C_FIELD(arg0, u16 *, 0x10); i++) {
+        obj = M2C_FIELD(fn_80331300((u8 *) arg0 + 8, i), void **, 4);
+        M2C_FIELD(*(u8 **) obj, void (**)(void *, s32), 0x50)(obj, arg1);
+    }
+}
+
 void fn_80318970(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x24) = arg1;
 }
@@ -1729,6 +1751,10 @@ void *fn_80318E60(void) {
     extern u8 lbl_804E73C0[720];
 
     return &lbl_804E73C0;
+}
+
+void fn_80318E70(void *arg0, void *arg1) {
+    M2C_FIELD(*(u8 **) arg0, void (**)(void *, u8 *), 0x60)(arg0, M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
 
 s32 fn_80319230(void *arg0) {
