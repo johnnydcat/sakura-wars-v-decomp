@@ -993,6 +993,74 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(p, f32 *, 0xB4) = farg1;
 }
 
+void fn_8033DA00(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5) {
+    M2C_UNK fn_8033D860();
+    u16 old;
+    u32 masked;
+    u32 cur;
+    u32 changed;
+    u8 flag;
+
+    old = M2C_FIELD(arg0, u32 *, 0);
+    masked = arg3 & 0x9FFF;
+    M2C_FIELD(arg0, u32 *, 0) = masked;
+    if (arg1 == 1) {
+        flag = M2C_FIELD(arg0, u8 *, 0x555);
+        M2C_FIELD(arg0, u32 *, 0) = masked | (arg4 & ~((s32)(-(s32)flag | flag) >> 31) & 0x6000);
+    }
+    cur = M2C_FIELD(arg0, u32 *, 0);
+    changed = cur ^ old;
+    M2C_FIELD(arg0, u32 *, 4) = changed & cur;
+    M2C_FIELD(arg0, u32 *, 8) = changed & old;
+    if (arg1 == 2 || arg1 - 0x10 <= 1) {
+        u16 oldb;
+        u16 curb;
+
+        flag = M2C_FIELD(arg0, u8 *, 0x555);
+        oldb = M2C_FIELD(arg0, u32 *, 0x60);
+        curb = arg5 & ~((s32)(-(s32)flag | flag) >> 31);
+        M2C_FIELD(arg0, u32 *, 0x60) = curb;
+        changed = curb ^ oldb;
+        M2C_FIELD(arg0, u32 *, 0x64) = changed & curb;
+        M2C_FIELD(arg0, u32 *, 0x68) = changed & oldb;
+    }
+    fn_8033D860(arg0, arg1, arg2);
+}
+
+void fn_8033DAA0(void *arg0, f32 *arg1, f32 farg0) {
+    extern f32 lbl_805754A8;
+    extern f32 lbl_805754B4;
+    f32 cur;
+    f32 diff;
+    f32 v;
+    f32 th;
+
+    cur = *arg1;
+    diff = farg0 - cur;
+    if (M2C_FIELD(arg0, s32 *, 0x56C) == 0) {
+        if (diff < lbl_805754A8) {
+            v = -diff;
+        } else {
+            v = diff;
+        }
+        if (v >= M2C_FIELD(arg0, f32 *, 0xC8)) {
+            v = lbl_805754B4;
+        } else {
+            v /= M2C_FIELD(arg0, f32 *, 0xC8);
+            v *= v;
+            v *= v;
+        }
+        *arg1 += v * M2C_FIELD(arg0, f32 *, 0xCC) * diff;
+        return;
+    }
+    th = M2C_FIELD(arg0, f32 *, 0xC8);
+    if (diff < -th) {
+        *arg1 = cur + M2C_FIELD(arg0, f32 *, 0xCC) * (diff + th);
+    } else if (diff > th) {
+        *arg1 = cur + M2C_FIELD(arg0, f32 *, 0xCC) * (diff - th);
+    }
+}
+
 void fn_80340070(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_80340090(void *, void *, void *, void *, s32);
     fn_80340090(arg0, arg1, arg2, NULL, 0);
@@ -1068,6 +1136,33 @@ void fn_80341670(void) {
 void fn_80341680(void) {
     extern s32 lbl_80570658;
     lbl_80570658 = 0;
+}
+
+u32 fn_80342050(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_803417D0(u32, s32, u32, u32, s32);
+    u32 base;
+    u32 end;
+    u8 *block;
+
+    end = (arg1 + arg0) & 0xFFFFFFFC;
+    base = (arg0 + 3) & 0xFFFFFFFC;
+    if (base > end || end - base < 0x64) {
+        return 0;
+    }
+    fn_803417D0(base, 0x45585048, base + 0x50, end, arg2);
+    M2C_FIELD(base, u16 *, 0x4C) = 0;
+    M2C_FIELD(base, u16 *, 0x4E) = 0;
+    block = M2C_FIELD(base, u8 **, 0x18);
+    M2C_FIELD(block, u16 *, 0) = 0x4652;
+    M2C_FIELD(block, u16 *, 2) = 0;
+    M2C_FIELD(block, s32 *, 4) = M2C_FIELD(base, s32 *, 0x1C) - (s32)(block + 0x10);
+    M2C_FIELD(block, s32 *, 8) = 0;
+    M2C_FIELD(block, s32 *, 0xC) = 0;
+    M2C_FIELD(base, u8 **, 0x3C) = block;
+    M2C_FIELD(base, u8 **, 0x40) = block;
+    M2C_FIELD(base, s32 *, 0x44) = 0;
+    M2C_FIELD(base, s32 *, 0x48) = 0;
+    return base;
 }
 
 s32 fn_80342100(s32 arg0) {
@@ -2104,6 +2199,20 @@ void OSSetAlarm(void *alarm, u64 tick, void *handler) {
     level = OSDisableInterrupts();
     M2C_FIELD(alarm, u64 *, 0x18) = 0;
     InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
+    OSRestoreInterrupts(level);
+}
+
+void fn_8034B030(void *alarm, u64 start, u64 period, void *handler) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    u64 fn_80354A50(u64);
+    void InsertAlarm(void *, u64, void *);
+    s32 level;
+
+    level = OSDisableInterrupts();
+    M2C_FIELD(alarm, u64 *, 0x18) = period;
+    M2C_FIELD(alarm, u64 *, 0x20) = fn_80354A50(start);
+    InsertAlarm(alarm, 0, handler);
     OSRestoreInterrupts(level);
 }
 
