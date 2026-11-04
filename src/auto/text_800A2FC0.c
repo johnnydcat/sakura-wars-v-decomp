@@ -323,9 +323,41 @@ void fn_800A3B0C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 1;
 }
 
+s32 fn_800A3B20(void *arg0) {
+    s32 fn_8009A2A0(s32);
+    s32 fn_800A6B18(void);
+    s32 temp_r31;
+
+    temp_r31 = fn_8009A2A0(M2C_FIELD(arg0, s32 *, 0x48));
+    fn_800A389C(fn_800A6B18(), temp_r31);
+    return temp_r31;
+}
+
 void fn_800A3B60(void *arg0) {
     M2C_UNK fn_8009A498(s32);
     fn_8009A498(M2C_FIELD(arg0, s32 *, 0x48));
+}
+
+s32 fn_800A3C44(void *arg0, void *arg1) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    extern const char lbl_803B8C60[];
+    void *cur;
+    void *next;
+
+    if (arg1 == NULL) {
+        fn_8000ED4C((char *) (lbl_803B8C60 + 0x6F));
+        return 0;
+    }
+    cur = M2C_FIELD(arg0, void **, 0x38);
+    if (cur == NULL) {
+        M2C_FIELD(arg0, void **, 0x38) = arg1;
+    } else {
+        while ((next = M2C_FIELD(cur, void **, 0x44)) != NULL) {
+            cur = next;
+        }
+        M2C_FIELD(cur, void **, 0x44) = arg1;
+    }
+    return M2C_FIELD(arg1, s32 *, 0x14);
 }
 
 void fn_800A3E7C(void *arg0) {
