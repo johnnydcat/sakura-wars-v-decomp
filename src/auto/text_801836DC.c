@@ -7263,6 +7263,8 @@ void fn_801AF97C(void *arg0, s32 arg1) {
     void *prev;
     void *next;
     void *obj;
+    f32 dx;
+    f32 dy;
 
     node = M2C_FIELD(arg0, void **, 0x88);
     prev = NULL;
@@ -7271,8 +7273,10 @@ void fn_801AF97C(void *arg0, s32 arg1) {
         if (arg1 != 0 || !(M2C_FIELD(node, u32 *, 0x18) & 1)) {
             obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(node, s32 *, 0));
             if (obj != NULL) {
-                M2C_FIELD(obj, f32 *, 0x3D8) = M2C_FIELD(node, f32 *, 0x10) + M2C_FIELD(obj, f32 *, 0x3D8);
-                M2C_FIELD(obj, f32 *, 0x3DC) = M2C_FIELD(node, f32 *, 0x14) + M2C_FIELD(obj, f32 *, 0x3DC);
+                dx = M2C_FIELD(node, f32 *, 0x10);
+                M2C_FIELD(obj, f32 *, 0x3D8) += dx;
+                dy = M2C_FIELD(node, f32 *, 0x14);
+                M2C_FIELD(obj, f32 *, 0x3DC) += dy;
                 M2C_FIELD(obj, s32 *, 0x4C0) = M2C_FIELD(node, s32 *, 4);
                 M2C_FIELD(obj, s32 *, 0x4C4) = M2C_FIELD(node, s32 *, 8);
             }
