@@ -2197,30 +2197,31 @@ void __OSReturnToMenu(u8 arg0) {
     s32 OSEnableScheduler(void);
     M2C_UNK __OSShutdownDevices(s32);
     u8 flags[0x20];
-    s32 rtc;
-    s32 remain;
     s32 expired;
+    s32 remain;
+    s32 rtc;
     void *ticket;
-    u8 state;
+    u8 result;
 
     __OSStopPlayRecord();
     __OSUnRegisterStateEvent();
     __DVDPrepareReset();
     __OSReadStateFlags(flags);
-    state = flags[6];
+    result = flags[6];
     if (__DVDGetCoverStatus() != 2) {
-        flags[6] = 3;
-    } else if (state == 1 && __OSGetRTCFlags(&rtc) != 0 && rtc == 0) {
-        flags[6] = 1;
+        result = 3;
+    } else if (result == 1 && __OSGetRTCFlags(&rtc) != 0 && rtc == 0) {
+        result = 1;
     } else {
-        flags[6] = 2;
+        result = 2;
     }
+    flags[6] = result;
     flags[5] = 3;
     flags[7] = arg0;
     __OSClearRTCFlags();
     __OSWriteStateFlags(flags);
-    OSSetArenaLo(0x81280000);
-    OSSetArenaHi(0x812F0000);
+    ((void (*)(s32)) OSSetArenaLo)(0x81280000);
+    ((void (*)(s32)) OSSetArenaHi)(0x812F0000);
     if (ESP_InitLib() != 0) {
         ReturnToMenuFailed();
     }
@@ -3703,6 +3704,32 @@ s32 fn_8035C620(void) {
     }
     return temp_r3;
 }
+
+#pragma push
+#pragma auto_inline off
+void fn_8035C720(s32 arg0) {
+    extern s32 lbl_805708BC;
+    extern s32 lbl_805708C0;
+    extern s32 lbl_805708C4;
+    s32 space;
+
+    space = lbl_805708C0 - 0x24;
+    if (space < 0) {
+        space += lbl_805708C4;
+    }
+    space -= lbl_805708BC;
+    if (space < 0) {
+        space += lbl_805708C4;
+    }
+    if (arg0 > space) {
+        arg0 = space;
+    }
+    lbl_805708BC += arg0;
+    if (lbl_805708BC >= lbl_805708C4) {
+        lbl_805708BC -= lbl_805708C4;
+    }
+}
+#pragma pop
 
 void *fn_8035C780(void) {
     extern u8 lbl_804FB680[720];
