@@ -1964,13 +1964,9 @@ void fn_80313CA0(u32 arg0, u32 arg1, u32 arg2) {
 
 M2C_UNK fn_80313CE0(M2C_UNK arg0) {
     extern void *__GXData;
-    u32 v;
-    void *gx;
+    void *gx = __GXData;
 
-    gx = __GXData;
-    v = ((u32) arg0 >> 1) & 1;
-    v = __rlwimi(v, arg0, 1, 30, 30);
-    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), v, 14, 16, 17);
+    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), __rlwimi(((u32) arg0 >> 1) & 1, arg0, 1, 30, 30), 14, 16, 17);
     M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
 }
 
@@ -2086,6 +2082,14 @@ void fn_80314830(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
 
 void fn_80314850(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) *arg1;
+}
+
+M2C_UNK fn_80314AA0(M2C_UNK arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0, 4, 25, 27);
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 0x01000004;
 }
 
 void fn_803150E0(s32 *arg0,s32 arg1,s32 arg2) {
