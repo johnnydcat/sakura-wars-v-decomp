@@ -59,6 +59,8 @@ struct VEntry {
     virtual void v02(s32 arg);
 };
 extern "C" void fn_800C3308(s32, s32);
+extern "C" M2C_UNK fn_80093D04(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
 #pragma cplusplus reset
 
 
@@ -2772,10 +2774,8 @@ void *fn_800B78EC(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         temp_r5 = M2C_FIELD(arg0, s32 *, 0x14);
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EC4A8;
-        if (temp_r5 != 0) {
-            if (temp_r5 != 0) {
-                fn_8000D82C(temp_r5 - 0x10);
-            }
+        if (temp_r5 != 0 && temp_r5 != 0) {
+            fn_8000D82C(temp_r5 - 0x10);
         }
         if (arg0 != NULL) {
             M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
