@@ -116,6 +116,22 @@ struct Model : ModelBase {
     virtual void update();
 };
 
+struct Mtx34 {
+    u8 m[0x30];
+    void rotX(f32 angle) { rotateX(this, angle); }
+    void rotY(f32 angle) { rotateY(this, angle); }
+};
+
+struct Node {
+    u8 pad[0x20];
+    Mtx34 mtx;
+    u8 pad50[0x8];
+    Model *model;
+    s32 unk5C;
+    f32 rotX;
+    f32 rotY;
+};
+
 extern "C" M2C_UNK fn_80164F2C(Model *, void *, s32);
 #pragma cplusplus off
 
@@ -325,17 +341,12 @@ static inline void postFade(void *obj, f32 target, f32 b, f32 c) {
 }
 
 M2C_UNK fn_8015AFBC(void *arg0, s32 arg1) {
-    M2C_UNK fn_8037EDD0();
     void fn_8015B62C(void *, f32);
     extern const f32 lbl_80573054;
     extern const f32 lbl_80573090;
     extern f32 lbl_80573094;
     extern const f32 lbl_80573098;
-    s32 buf[6];
     s32 i;
-    void *obj;
-    f32 cur;
-    f32 offset;
     f32 c;
     f32 b;
     f32 a;
@@ -344,16 +355,7 @@ M2C_UNK fn_8015AFBC(void *arg0, s32 arg1) {
     b = lbl_80573054;
     c = lbl_80573094;
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
-        offset = a + M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0);
-        obj = M2C_FIELD(arg0, void ***, 0x60)[i];
-        cur = M2C_FIELD(obj, f32 *, 0xA0);
-        M2C_FIELD(buf, f32 *, 0x10) = cur;
-        M2C_FIELD(buf, f32 *, 0x4) = b;
-        buf[0] = 1;
-        M2C_FIELD(buf, f32 *, 0x14) = offset;
-        M2C_FIELD(buf, f32 *, 0x8) = c;
-        M2C_FIELD(buf, f32 *, 0xC) = b;
-        fn_8037EDD0((u8 *) obj + 0x184, buf, 0x18);
+        postFade(M2C_FIELD(arg0, void ***, 0x60)[i], a + M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0), b, c);
     }
     if (arg1 != 0) {
         fn_8015B62C(arg0, lbl_80573098);
@@ -833,12 +835,12 @@ extern "C" void fn_8015CF24(void *arg0) {
         if (obj != NULL) {
             obj->update();
             fn_8039759C(mtx, fn_800B8BF4(M2C_FIELD(arg0, void **, 0x58), M2C_FIELD(arg0, s32 *, 0x5C)));
-            fn_8039E2A8((u8 *) arg0 + 0x20, (u8 *) obj + 0x44, mtx);
+            fn_8039E2A8(M2C_FIELD(arg0, u8 (*)[0x30], 0x20), (u8 *) obj + 0x44, mtx);
             if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x60)) {
-                rotateX((u8 *) arg0 + 0x20, M2C_FIELD(arg0, f32 *, 0x60));
+                rotateX(M2C_FIELD(arg0, u8 (*)[0x30], 0x20), M2C_FIELD(arg0, f32 *, 0x60));
             }
             if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x64)) {
-                rotateY((u8 *) arg0 + 0x20, M2C_FIELD(arg0, f32 *, 0x64));
+                rotateY(M2C_FIELD(arg0, u8 (*)[0x30], 0x20), M2C_FIELD(arg0, f32 *, 0x64));
             }
         }
     }
