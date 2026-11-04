@@ -2229,25 +2229,25 @@ void nandGenerateAbsPath(char *absPath, const char *path) {
     char *strcpy(char *, const char *);
     void nandConvertPath(char *, const char *, const char *);
     s32 relative;
-    u32 len;
+    s32 len;
 
     if (strlen(path) == 0) {
         strcpy(absPath, "");
         return;
     }
-    relative = nandIsRelativePath(path);
+    if (*path == '/') {
+        relative = 0;
+    } else {
+        relative = 1;
+    }
     if (relative != 0) {
         nandConvertPath(absPath, s_currentDir_80427780, path);
-    } else {
-        strcpy(absPath, path);
-        len = strlen(absPath);
-        if (len != 0) {
-            char *end = len + absPath;
-
-            if (end[-1] == '/' && len - 1 != 0) {
-                end[-1] = 0;
-            }
-        }
+        return;
+    }
+    strcpy(absPath, path);
+    len = strlen(absPath);
+    if (len != 0 && absPath[len - 1] == '/' && len - 1 != 0) {
+        absPath[len - 1] = 0;
     }
 }
 
@@ -2769,28 +2769,24 @@ M2C_UNK __OSLaunchMenu(void) {
     ((void (*)(s32)) OSSetArenaLo)(0x81280000);
     ((void (*)(s32)) OSSetArenaHi)(0x812F0000);
     rc = ESP_InitLib();
-    if (rc != 0) {
-        goto end;
-    }
-    rc = fn_8030CB50(0x100000002ULL, NULL, &count);
-    if (count != 1) {
-        goto end;
-    }
     if (rc == 0) {
-        goto ok;
-    }
-    goto end;
-ok:
-    views = ((void *(*)(u32, u32)) OSAllocFromMEM1ArenaLo)(((count * 0xD8) + 0x1F) & ~0x1F, 0x20);
-    rc = fn_8030CB50(0x100000002ULL, views, &count);
-    if (rc != 0) {
-        goto end;
-    }
-    rc = fn_8030CAB0(0x100000002ULL, views);
-    if (rc != 0) {
-        goto end;
-    }
-    while (1) {
+        rc = fn_8030CB50(0x100000002ULL, NULL, &count);
+        if (count == 1) {
+            if (rc != 0) {
+                goto end;
+            } else {
+                views = ((void *(*)(u32, u32)) OSAllocFromMEM1ArenaLo)(((count * 0xD8) + 0x1F) & ~0x1F, 0x20);
+                rc = fn_8030CB50(0x100000002ULL, views, &count);
+                if (rc == 0) {
+                    rc = fn_8030CAB0(0x100000002ULL, views);
+                    if (rc == 0) {
+                        for (;;) {
+                            ;
+                        }
+                    }
+                }
+            }
+        }
     }
 end:
     return;
@@ -3025,6 +3021,41 @@ void fn_80351990(OSMutex *mutex) {
     OSInitThreadQueue(mutex);
     mutex->thread = NULL;
     mutex->count = 0;
+}
+
+M2C_UNK fn_80351AB0(void *mutex) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 fn_80353450(void);
+    s32 fn_80353580(void *);
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK enabled;
+    OSMutexThread *current;
+    OSMutex *next;
+    OSMutex *prev;
+
+    enabled = OSDisableInterrupts();
+    current = (OSMutexThread *) fn_80353450();
+    if (((OSMutex *) mutex)->thread == current && --((OSMutex *) mutex)->count == 0) {
+        next = ((OSMutex *) mutex)->next;
+        prev = ((OSMutex *) mutex)->prev;
+        if (next == NULL) {
+            current->mutexTail = prev;
+        } else {
+            next->prev = prev;
+        }
+        if (prev == NULL) {
+            current->mutexHead = next;
+        } else {
+            prev->next = next;
+        }
+        ((OSMutex *) mutex)->thread = NULL;
+        if (current->priority < current->base) {
+            current->priority = fn_80353580(current);
+        }
+        fn_803545C0((M2C_UNK *) mutex);
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_80351B80(OSMutexThread *thread) {
