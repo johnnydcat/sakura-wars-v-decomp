@@ -82,13 +82,13 @@ void *fn_80096048(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
     s32 fn_803ACD98(void *, s32, s32, M2C_UNK);
     s32 strlen(s32);
-    extern M2C_UNK lbl_803EAD30;
+    extern M2C_UNK lbl_803EAD30[];
     u32 flag;
     s32 len;
     s32 ret;
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &lbl_803EAD30;
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = lbl_803EAD30;
     flag = arg2 != 0;
     if (flag != 0) {
         flag = *(s8 *) arg2 != 0;
@@ -114,7 +114,7 @@ void *fn_800960FC(void *arg0, s32 arg1) {
     void *obj;
 
     if (arg0 != NULL) {
-        if ((char *) arg0 + 0x34 != NULL) {
+        if (&M2C_FIELD(arg0, void *, 0x34) != NULL) {
             obj = M2C_FIELD(arg0, void **, 0x34);
             if (obj != NULL) {
                 if (--M2C_FIELD(obj, s32 *, 8) == 0) {
