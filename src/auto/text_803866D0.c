@@ -121,6 +121,24 @@ f32 fn_80388280(void *arg0) {
     return lbl_805758D0 / M2C_FIELD(arg0, f32 *, 0x24);
 }
 
+s32 fn_80388290(void *arg0) {
+    u8 temp_r0;
+    s32 result;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0xC);
+    result = 0;
+    if (temp_r0 == 1) {
+        return 3;
+    }
+    if (temp_r0 == 2) {
+        return 4;
+    }
+    if (temp_r0 == 0x12) {
+        return 7;
+    }
+    return result;
+}
+
 void fn_803882CC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -2584,6 +2602,13 @@ s32 fn_803AD31C(u32 *arg0, u8 *arg1) {
     arg0[0] = (u32) (p + 4);
     return 1;
 }
+
+#pragma push
+#pragma auto_inline off
+s32 fn_803AD38C(void *arg0, s32 arg1) {
+    return arg1 & 0xC0;
+}
+#pragma pop
 
 s32 fn_803AD38C(void *arg0, s32 arg1);
 s64 fn_803AD394(u8 **arg0) {
