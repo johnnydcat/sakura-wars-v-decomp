@@ -60,7 +60,6 @@ static inline u64 SwapU64(u64 v) {
     return r.q;
 }
 
-#define SWPAIR_TOP
 typedef struct { s32 x; s32 y; } SwPair;
 
 static inline SwPair SwPair_Swap(SwPair v) {
