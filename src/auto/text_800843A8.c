@@ -149,12 +149,12 @@ void fn_8008477C(void *arg0) {
 }
 
 void fn_800847A8(void *arg0) {
-    void fn_800844D0();
+    void fn_800844D0(void *);
     void fn_80084434(void *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
-    fn_800844D0();
+    fn_800844D0(arg0);
     fn_80084434(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
