@@ -2499,6 +2499,15 @@ void *fn_800F7AA8(void *arg0) {
     return arg0;
 }
 
+s32 fn_800F7C00(void *arg0, s32 arg1) {
+    s32 fn_801C8110(void *, s32);
+
+    if ((arg1 == 3) && (fn_800F6F0C(M2C_FIELD(arg0, void **, 0x4C)) >= 0)) {
+        return 0;
+    }
+    return fn_801C8110(arg0, arg1);
+}
+
 #pragma dont_inline on
 s32 fn_800F7C60(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
@@ -4589,6 +4598,15 @@ void *fn_80101DA8(s32 arg0) {
         M2C_FIELD(temp_r3, u8 **, 0x34) = lbl_803FA410 + 0x38;
     }
     return temp_r3;
+}
+
+void fn_8010202C(void *arg0) {
+    M2C_UNK fn_801996B0(void *);
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x4E20);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x4E21);
+    fn_801996B0(arg0);
 }
 
 s32 fn_8010261C(s32 arg0, s32 arg1, s32 arg2) {
