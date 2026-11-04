@@ -9244,6 +9244,39 @@ void *fn_8003A98C(void *arg0) {
     return temp_r4;
 }
 
+void fn_8003A9C4(void *arg0) {
+    void *p;
+    void *t;
+    void *cur;
+
+    p = M2C_FIELD(arg0, void **, 0xD0);
+    while (p != NULL) {
+        if (M2C_FIELD(p, s32 *, 0x6C) != 0) {
+            t = M2C_FIELD(p, void **, 0x70);
+            if (t != NULL) {
+                M2C_FIELD(t, void **, 0x74) = M2C_FIELD(p, void **, 0x74);
+            }
+            t = M2C_FIELD(p, void **, 0x74);
+            if (t != NULL) {
+                M2C_FIELD(t, void **, 0x70) = M2C_FIELD(p, void **, 0x70);
+            }
+            if (p == M2C_FIELD(arg0, void **, 0xD0)) {
+                if (M2C_FIELD(p, void **, 0x74) != NULL) {
+                    M2C_FIELD(arg0, void **, 0xD0) = M2C_FIELD(p, void **, 0x74);
+                } else {
+                    M2C_FIELD(arg0, void **, 0xD0) = NULL;
+                }
+            }
+            cur = p;
+            p = M2C_FIELD(p, void **, 0x74);
+            M2C_FIELD(cur, void **, 0x74) = M2C_FIELD(arg0, void **, 0xD4);
+            M2C_FIELD(arg0, void **, 0xD4) = cur;
+        } else {
+            p = M2C_FIELD(p, void **, 0x74);
+        }
+    }
+}
+
 f32 fn_8003AA50(f32 farg0, f32 farg1) {
     f32 fn_80023428();
     return ((farg1 - farg0) * fn_80023428()) + farg0;
