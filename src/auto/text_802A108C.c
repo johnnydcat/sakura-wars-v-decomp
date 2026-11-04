@@ -91,6 +91,8 @@ typedef struct RsarHeader {
 
 typedef struct FileRef {
     u8 type;
+    u8 unk1;
+    u16 unk2;
     s32 offset;
 } FileRef;
 
