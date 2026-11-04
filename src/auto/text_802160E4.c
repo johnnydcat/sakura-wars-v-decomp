@@ -2729,8 +2729,9 @@ s32 fn_80240C2C(u8 *arg0, u8 **arg1, s32 arg2) {
         } else {
             break;
         }
-        var_r7 = (var_r7 * arg2) + var_r0;
+        var_r7 *= arg2;
         arg0 += 1;
+        var_r7 += var_r0;
     }
     *arg1 = arg0;
     return var_r7;
