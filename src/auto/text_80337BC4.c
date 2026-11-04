@@ -1237,8 +1237,10 @@ void fn_803442E0(void *arg0, s32 arg1) {
 }
 
 void fn_803459B0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
-    s32 *e = (s32 *) &lbl_805706A0[M2C_FIELD(arg0, s32 *, 0x18)];
-    s32 v = e[0] | (arg1 & 0xF) | 0x40000000;
+    s32 idx = M2C_FIELD(arg0, s32 *, 0x18);
+    s32 mask = arg1 & 0xF;
+    s32 *e = (s32 *) ((u8 *) lbl_805706A0 + idx * 0x44);
+    s32 v = (e[0] | mask) | 0x40000000;
 
     e[1] = arg2;
     e[2] = arg3;
