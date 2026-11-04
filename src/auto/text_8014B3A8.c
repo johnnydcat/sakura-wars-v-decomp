@@ -137,6 +137,21 @@ s32 fn_8014E710(void *arg0) {
     }
     return fn_801C128C(temp_r3) == 0;
 }
+
+s32 fn_8014E750(void *arg0) {
+    extern void *lbl_8056FFBC;
+    void *temp_r31;
+
+    if ((u32) (M2C_FIELD(arg0, s32 *, 0x4C) - 3) <= 1U) {
+        return 0;
+    }
+    temp_r31 = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    if ((temp_r31 != NULL) && (fn_8014E710(arg0) != 0) && ((s16) M2C_FIELD(temp_r31, s16 *, 0x7A) <= 0)) {
+        return 1;
+    }
+    return 0;
+}
+
 #pragma auto_inline reset
 
 s32 fn_8014E7C0(void *arg0) {
