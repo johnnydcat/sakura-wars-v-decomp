@@ -42,7 +42,6 @@ typedef struct Obj8032CCC4 {
 } Obj8032CCC4;
 
 #pragma cplusplus on
-#pragma cplusplus on
 extern "C" s32 fn_8032D130(void *arg0, s32 arg1) {
     s32 ret;
     s32 ofs;
@@ -60,7 +59,6 @@ extern "C" s32 fn_8032D130(void *arg0, s32 arg1) {
     }
     return 0;
 }
-#pragma cplusplus reset
 
 extern "C" void fn_8032D1E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 ofs;
