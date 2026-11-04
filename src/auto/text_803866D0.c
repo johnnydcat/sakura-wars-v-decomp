@@ -1078,13 +1078,14 @@ void fn_8039EBA4(void) {
     fn_8039E28C();
 }
 
-void fn_8039EBA8(f32 *arg0, const f32 (*arg1)[4], s32 arg2) {
+void fn_8039EBA8(f32 *arg0, const f32 *arg1, s32 arg2) {
     extern const f32 lbl_80575B80;
 
-    arg0[0] = arg1[0][arg2];
-    arg0[1] = arg1[1][arg2];
-    arg0[2] = arg1[2][arg2];
+    arg1 += arg2;
     arg0[3] = lbl_80575B80;
+    arg0[0] = arg1[0];
+    arg0[1] = arg1[4];
+    arg0[2] = arg1[8];
 }
 
 void fn_8039EBD0(f32 *arg0, s32 arg1, const f32 *arg2) {
