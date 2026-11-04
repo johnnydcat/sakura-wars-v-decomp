@@ -13162,6 +13162,13 @@ void fn_8013CC78(s32 arg0) {
     fn_8013CBF4(arg0 - 0x34);
 }
 
+s32 fn_8013D7B4(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8037EDD0(s32, s32, s32);
+
+    fn_8037EDD0(arg0 + 0x4CC, arg1, 8);
+    return 8;
+}
+
 void fn_8013D7E0(void *arg0) {
     M2C_UNK fn_801866F0(void *, s32);
     M2C_UNK fn_80143794();
