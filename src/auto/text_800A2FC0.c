@@ -209,6 +209,7 @@ void fn_800A3E7C(void *arg0) {
     }
 }
 
+#pragma dont_inline on
 s32 fn_800A3F6C(void *arg0, void *arg1) {
     s32 fn_800A3F18(void *, void *);
     void *var_r31;
@@ -222,6 +223,7 @@ s32 fn_800A3F6C(void *arg0, void *arg1) {
     }
     return 1;
 }
+#pragma dont_inline off
 
 #pragma use_lmw_stmw on
 void fn_800A3FE8(void) {
