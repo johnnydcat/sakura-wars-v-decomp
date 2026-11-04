@@ -6586,7 +6586,7 @@ void fn_800328D0(void *arg0) {
     if ((M2C_FIELD(arg0, u32 *, 0) & 0x40000000) != 0) {
         return;
     }
-    raw = *M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x2C), u32 **, 0);
+    raw = **M2C_FIELD(arg0, u32 ***, 0x2C);
     size = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     fn_8036B830(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x30), size);
 }
