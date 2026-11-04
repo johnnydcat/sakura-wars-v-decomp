@@ -642,15 +642,11 @@ char *fn_8034AC50(void) {
     extern char *lbl_8056F910;
     extern char lbl_805706E0[8];
     char *code = (char *)0x80003194;
-    char c;
 
     if (__OSInIPL != 0) {
         code = lbl_8056F910;
-    } else {
-        c = *(char *)0x80003194;
-        if (!(c >= '0' && (c <= '9' || c >= 'A') && c <= 'Z')) {
-            code = (char *)0x80003180;
-        }
+    } else if (*(char *)0x80003194 < '0' || (*(char *)0x80003194 > '9' && *(char *)0x80003194 < 'A') || *(char *)0x80003194 > 'Z') {
+        code = (char *)0x80003180;
     }
     lbl_805706E0[0] = code[0];
     lbl_805706E0[1] = code[1];
@@ -2033,6 +2029,12 @@ s32 fn_8035FB34(void *arg0) {
 void fn_8035FDD0(f32 farg0) {
     extern void *lbl_80570978;
     M2C_FIELD(lbl_80570978, f32 *, 0x220) = farg0;
+}
+
+void fn_8035FDDC(s32 arg0, s32 arg1) {
+    extern void *lbl_80570978;
+    M2C_FIELD(lbl_80570978, s32 *, 0x214) = arg0;
+    M2C_FIELD(lbl_80570978, s32 *, 0x218) = arg1;
 }
 
 void fn_8035FDF0(s32 arg0) {
