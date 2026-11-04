@@ -1788,7 +1788,7 @@ s32 fn_800F4E98(void *arg0) {
     s32 temp_r3;
     s32 var_r3;
 
-    temp_r3 = fn_800F4C0C();
+    temp_r3 = fn_800F4C0C(arg0);
     if (temp_r3 < 0) {
         return 0;
     }
