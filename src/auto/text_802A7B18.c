@@ -23,6 +23,10 @@ static inline s32 *GetChannelSlot(void *obj, char *entry, s32 ch) {
 
 s32 fn_802AF000();
 
+static inline s32 GetVoiceBuffer(void *obj, s32 index) {
+    return M2C_FIELD(obj, s32 *, 0xF0) + index * M2C_FIELD(obj, s32 *, 0xE8);
+}
+
 typedef struct BitPool {
     s32 base;
     s32 unk4;
@@ -192,6 +196,62 @@ void fn_802A7FC0(s32 arg0, s32 arg1) {
     fn_80351AB0(temp_r31);
 }
 
+#pragma cplusplus on
+extern "C" u32 OSGetTick();
+extern "C" void fn_802976A0();
+extern "C" void fn_80297CC0();
+extern "C" void fn_80293C80();
+extern "C" void fn_8029A410();
+extern "C" void fn_8029A5A0();
+extern "C" void fn_802AFB40();
+extern "C" void fn_802AF410();
+extern "C" void fn_802A8020(void *arg0) {
+    VNode *it;
+    VNode *end;
+    VNode *cur;
+    s32 lock;
+    u32 start;
+    VNode *it2;
+    VNode *end2;
+
+    lock = (s32) arg0 + 0x354;
+    fn_803519D0(lock);
+    it = M2C_FIELD(arg0, VNode **, 0x37C);
+    end = (VNode *) ((char *) arg0 + 0x37C);
+    while (it != end) {
+        cur = it;
+        it = *(VNode **) it;
+        cur->slot1();
+    }
+    start = OSGetTick();
+    fn_802976A0();
+    fn_80297CC0();
+    fn_802939F0();
+    fn_80293C80();
+    it2 = M2C_FIELD(arg0, VNode **, 0x388);
+    end2 = (VNode *) ((char *) arg0 + 0x388);
+    while (it2 != end2) {
+        cur = it2;
+        it2 = *(VNode **) it2;
+        cur->slot1();
+    }
+    fn_8029A410();
+    fn_8029A5A0();
+    fn_802AFB40();
+    fn_802AF000();
+    fn_802AF410();
+    M2C_FIELD(arg0, u32 *, 0x390) = OSGetTick() - start;
+    it2 = M2C_FIELD(arg0, VNode **, 0x37C);
+    end2 = (VNode *) ((char *) arg0 + 0x37C);
+    while (it2 != end2) {
+        cur = it2;
+        it2 = *(VNode **) it2;
+        cur->slot2();
+    }
+    fn_80351AB0(lock);
+}
+#pragma cplusplus reset
+
 void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -322,16 +382,18 @@ void *fn_802A8CA0(void *arg0) {
     extern u8 lbl_805701C0;
     Self *self;
     s32 zero;
-    void *vtbl;
+    u8 *vtbl;
+    void *list;
 
     self = arg0;
     fn_80298840(self);
     zero = 0;
-    vtbl = fn_802AB4B0;
-    M2C_FIELD(self, void **, 0) = lbl_80415E00;
+    vtbl = lbl_80415E00;
+    list = &self->head;
+    M2C_FIELD(self, void **, 0) = vtbl;
     M2C_FIELD(self, s32 *, 0xB4) = zero;
     M2C_FIELD(self, s32 *, 0xB8) = zero;
-    M2C_FIELD(self, void **, 0xBC) = lbl_80415E00 + 0x24;
+    M2C_FIELD(self, void **, 0xBC) = vtbl + 0x24;
     M2C_FIELD(self, u8 *, 0x100) = zero;
     M2C_FIELD(self, u8 *, 0x101) = zero;
     M2C_FIELD(self, s32 *, 0x158) = zero;
@@ -342,9 +404,10 @@ void *fn_802A8CA0(void *arg0) {
     M2C_FIELD(self, s32 *, 0x168) = zero;
     M2C_FIELD(self, s32 *, 0x170) = zero;
     M2C_FIELD(self, s32 *, 0x174) = zero;
-    self->tail = self->head = &self->head;
+    self->head = list;
+    self->tail = list;
     self->count = zero;
-    fn_80215630(self->pool, vtbl, fn_802A8DF0, 0x34, 0x20);
+    fn_80215630(self->pool, fn_802AB4B0, fn_802A8DF0, 0x34, 0x20);
     M2C_FIELD(self, s32 *, 0x808) = zero;
     if (lbl_805701C0 == 0) {
         fn_80351990(lbl_804A6520);
