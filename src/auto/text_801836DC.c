@@ -3754,8 +3754,8 @@ void fn_801A1230(s32 arg0, u32 arg1) {
 extern "C" M2C_UNK fn_800121F0(s32);
 extern "C" void fn_801A164C(void *arg0) {
     extern const char lbl_803C2BB0[];
-    s32 i;
     ActorVt **slot;
+    s32 i;
 
     fn_8000ECA8(lbl_803C2BB0 + 0xA8);
     if (M2C_FIELD(arg0, s32 *, 0x54) != -1) {
@@ -3934,6 +3934,27 @@ void *fn_801A1A9C(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+s32 fn_801A20D0(void) {
+    s32 fn_800160C8();
+    extern void *lbl_8056FFBC;
+    s32 var_r3;
+
+    if (fn_800160C8() / 1000 != 2) {
+        return 0;
+    }
+    if (lbl_8056FFBC == NULL) {
+        return 0;
+    }
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0) != 0) {
+        return 0;
+    }
+    var_r3 = 0;
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
+        var_r3 = 1;
+    }
+    return var_r3 != 0;
 }
 
 #pragma push
