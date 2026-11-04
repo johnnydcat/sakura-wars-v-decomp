@@ -955,6 +955,7 @@ void fn_802ADDA0(void *arg0) {
     M2C_UNK fn_80296630(void *, f32, f32);
     s32 i;
     s32 j;
+    s32 off;
     f32 volume;
     f32 scaled;
     f32 a;
@@ -968,24 +969,25 @@ void fn_802ADDA0(void *arg0) {
         scaled = volume * M2C_FIELD((char *) arg0 + i * 0x18, f32 *, 0x2C);
         a = scaled * M2C_FIELD(arg0, f32 *, 0xF0);
         b = scaled * M2C_FIELD(arg0, f32 *, 0xEC);
+        off = i * 4;
         for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
-            if (M2C_FIELD((char *) arg0 + i * 4 + j * 0x10, void **, 0xC) != 0) {
-                fn_80296630(M2C_FIELD((char *) arg0 + i * 4 + j * 0x10, void **, 0xC), a, b);
+            if (M2C_FIELD((char *) arg0 + off + j * 0x10, void **, 0xC) != 0) {
+                fn_80296630(M2C_FIELD((char *) arg0 + off + j * 0x10, void **, 0xC), a, b);
             }
         }
     }
 }
 
-s32 fn_802ADE90(void *arg0) {
+u32 fn_802ADE90(void *arg0) {
     M2C_UNK fn_802AE2F0(void *, s32, s32, void *, void *);
-    s32 fn_80295DB0(s32, void *);
+    u32 fn_80295DB0(s32, void *);
     M2C_UNK fn_80295400(s32, s32);
     M2C_UNK fn_802963D0(s32, void *);
     s32 sp18[4];
     s32 sp8[4];
     void *p;
     void *q;
-    s32 result;
+    u32 result;
     s32 j;
     s32 i;
     s32 obj;
@@ -998,8 +1000,7 @@ s32 fn_802ADE90(void *arg0) {
             obj = M2C_FIELD(q, s32 *, 0xC);
             if (obj != 0) {
                 fn_802AE2F0(arg0, j, i, sp18, sp8);
-                result |= fn_80295DB0(obj, sp18);
-                result = result != 0;
+                result = 0 < (fn_80295DB0(obj, sp18) | result);
                 if (M2C_FIELD(arg0, u32 *, 0xBC) <= 1) {
                     fn_80295400(obj, 0);
                 } else {
