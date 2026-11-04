@@ -31,6 +31,9 @@ struct VChild {
     virtual void v12();
     virtual u64 get();
 };
+extern "C" M2C_UNK fn_80017824(void *, M2C_UNK);
+extern "C" M2C_UNK fn_80017884(void *);
+extern "C" M2C_UNK fn_8001788C(void *, const char *, ...);
 #pragma cplusplus off
 
 static inline void VObject_destroy(VObject *obj) {
