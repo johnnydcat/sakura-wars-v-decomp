@@ -6055,10 +6055,11 @@ void fn_800D4194(void *arg0, void *arg1) {
     M2C_UNK fn_800D7EF0(void *, void *, f32);
     M2C_UNK fn_800D7F0C(void *);
     extern M2C_UNK lbl_8043B210[24];
+    void *tbl = lbl_8043B210;
 
-    fn_800D7EF0(arg0, arg1, (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44));
+    fn_800D7EF0(arg0, arg1, (f32) (u32) lbl_8043B210[0] * M2C_FIELD(tbl, f32 *, 0x44));
     fn_800D7F0C(arg0);
-    fn_800D1D80(arg0, (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44));
+    fn_800D1D80(arg0, (f32) (u32) lbl_8043B210[0] * M2C_FIELD(tbl, f32 *, 0x44));
 }
 
 void fn_800D4C6C(void *arg0) {
