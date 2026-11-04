@@ -367,14 +367,12 @@ void fn_8000BE78(void) {
 void fn_8000C054(s32 arg0, s32 arg1) {
     extern S lbl_803DDC60;
     extern s32 lbl_8056FC30;
+    S sp8;
 
     M2C_FIELD(lbl_8056FC30, s32 *, 0x7C) = arg0;
     M2C_FIELD(lbl_8056FC30, s32 *, 0x80) = arg1;
-    {
-        S sp14 = lbl_803DDC60;
-        S sp8 = sp14;
-        fn_800D8064(lbl_8056FC30, &sp8, 0, sp8.y, sp8.x, &lbl_803DDC60);
-    }
+    sp8 = lbl_803DDC60;
+    fn_800D8064(lbl_8056FC30, &sp8, 0, sp8.y, sp8.x, &lbl_803DDC60);
 }
 
 #pragma push
@@ -12106,16 +12104,19 @@ void fn_80056BC8(void *arg0) {
     u32 raw;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
-    if (!(flags & 0x40000000)) {
-        if (flags & 0x08000000) {
-        } else if (fn_80022D84(arg0) == 0) {
-            M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
-            M2C_FIELD(arg0, f32 *, 0x4C) = 0.0f;
-            M2C_FIELD(arg0, f32 *, 0x58) = 1.0f;
-            M2C_FIELD(arg0, f32 *, 0x54) = 1.0f;
-            raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x14);
-            M2C_FIELD(arg0, u32 *, 0x34) = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
-        }
+    if (flags & 0x40000000) {
+        return;
+    }
+    if ((flags & 0x08000000) ? 1 : 0) {
+        return;
+    }
+    if (fn_80022D84(arg0) == 0) {
+        M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
+        M2C_FIELD(arg0, f32 *, 0x4C) = 0.0f;
+        M2C_FIELD(arg0, f32 *, 0x58) = 1.0f;
+        M2C_FIELD(arg0, f32 *, 0x54) = 1.0f;
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x14);
+        M2C_FIELD(arg0, u32 *, 0x34) = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
     }
 }
 
