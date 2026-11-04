@@ -12086,6 +12086,16 @@ void fn_8012BC3C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void fn_8012BD7C(s32 arg0) {
+    M2C_UNK fn_801A1880(s32);
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_801A47CC(s32);
+
+    fn_801A1880(0x43);
+    fn_801B3A84(arg0, 0x186A0);
+    fn_801A47CC(arg0);
+}
+
 s32 fn_8012BF10(void) {
     extern void *lbl_8056FF68;
     extern M2C_UNK lbl_8056FF88;
