@@ -1024,6 +1024,24 @@ void fn_800A8FA8(void *arg0) {
     M2C_FIELD(arg0, s16 *, 4) = 0x59EF;
 }
 
+s32 fn_800A8FE0(void *arg0) {
+    s32 fn_800A91A0();
+    union {
+        f32 f;
+        s32 i;
+    } u;
+
+    u.i = fn_800A91A0(arg0, M2C_FIELD(arg0, s32 *, 0));
+    switch ((u32) M2C_FIELD(arg0, u16 *, 4)) {
+    case 0xEFE8:
+        return (s32) u.f;
+    case 0xE6CD:
+        return u.i;
+    default:
+        return 0;
+    }
+}
+
 s32 fn_800A9720(s32 arg0) {
     M2C_UNK fn_800A8E30();
     fn_800A8E30();
@@ -5899,6 +5917,7 @@ extern "C" void fn_800E486C(void *arg0) {
         call_8001B480(arg0, 0xE, 0, M2C_FIELD(arg0, s32 **, 0xB4)[M2C_FIELD(arg0, s32 *, 0x9C)]);
     }
 }
+#pragma cplusplus reset
 
 void fn_800E48F4(void *arg0, s32 arg1, s32 arg2) {
     call_8001B480(arg0, 1, 0, arg2 + 1);
