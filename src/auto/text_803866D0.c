@@ -5970,6 +5970,35 @@ u8 *fn_803ADFFC(u8 **arg0, u8 *p, s32 size) {
     return 0;
 }
 
+f32 fn_803AED40(void *arg0) {
+    f64 fn_8021DA4C(u8 *);
+    void fn_803AEE30(void *);
+    extern u8 *lbl_8056FC10;
+    extern const f32 lbl_80575C50;
+    u8 *rep;
+    u8 *str;
+    u32 type;
+
+    if (M2C_FIELD(arg0, u32 *, 8) & 0x80000000) {
+        fn_803AEE30(arg0);
+    }
+    type = M2C_FIELD(arg0, u32 *, 8);
+    if (type == 0) {
+        return M2C_FIELD(arg0, s32 *, 4);
+    } else if (type == 1) {
+        return M2C_FIELD(arg0, f32 *, 4);
+    } else if (type == 2) {
+        rep = M2C_FIELD(arg0, u8 **, 0);
+        if (rep != NULL) {
+            str = rep + 0xC;
+        } else {
+            str = lbl_8056FC10;
+        }
+        return fn_8021DA4C(str);
+    }
+    return lbl_80575C50;
+}
+
 void fn_803AEE30(void *arg0) {
     f64 fn_8021DA4C(u8 *);
     s32 fn_8021E40C(u8 *);
