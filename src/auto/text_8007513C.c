@@ -79,6 +79,44 @@ void fn_80075208(void *arg0, s32 arg1) {
     }
 }
 
+#pragma use_lmw_stmw on
+void fn_80075374(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_8001B480(void *, s32, s32, s32);
+    extern M2C_UNK lbl_803E845C;
+    void **temp_r3;
+    void *p;
+
+    temp_r3 = fn_80075F80(arg0, arg1);
+    if (temp_r3 == NULL) {
+        fn_800179FC(arg0, &lbl_803E845C, arg1);
+        return;
+    }
+    p = M2C_FIELD(*temp_r3, void **, 0x120);
+    if (p != NULL) {
+        fn_8001B480(p, arg2, arg3, arg4);
+    }
+}
+
+#pragma cplusplus on
+extern "C" void fn_800753F4(void *arg0, u32 arg1, s32 arg2) {
+    extern M2C_UNK lbl_803E845C;
+    void **temp_r3;
+    Obj4 *p;
+
+    temp_r3 = (void **)fn_80075F80(arg0, arg1);
+    if (temp_r3 == NULL) {
+        fn_800179FC(arg0, &lbl_803E845C, arg1);
+        return;
+    }
+    p = M2C_FIELD(*temp_r3, Obj4 **, 0x120);
+    if (p != NULL) {
+        p->set(arg2, 1);
+    }
+}
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
 void *fn_80076368(void *, s32);
 #pragma cplusplus on
 struct VObj80076368 {
@@ -197,6 +235,32 @@ void fn_80076298(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800762B4(void *arg0, s32 arg1) {
+    Obj *child;
+    void *p;
+    void *next;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, Obj **, 4);
+        if (child != NULL) {
+            child->destroy();
+            M2C_FIELD(arg0, void **, 4) = NULL;
+        }
+        p = M2C_FIELD(arg0, void **, 8);
+        while (p != NULL) {
+            next = M2C_FIELD(p, void **, 0xC);
+            fn_80076368(p, 1);
+            p = next;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (M2C_UNK)arg0;
+}
+#pragma cplusplus reset
 
 void fn_80076350(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
