@@ -1,6 +1,14 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct UnkTblEntry {
+    s32 id;
+    f32 a;
+    f32 b;
+} UnkTblEntry;
+
+extern const UnkTblEntry lbl_803BC480[];
+
 #pragma cplusplus on
 struct ActorVt {
     u8 pad[0x10];
