@@ -829,11 +829,9 @@ s32 fn_8039006C(s32 *arg0, s32 arg1) {
 }
 
 s32 fn_80390094(void **arg0) {
-    void *hdr = *arg0;
-    s32 count = M2C_FIELD(hdr, s16 *, 4);
-    s32 offset = (count * 2 + 0xF) & ~0xF;
+    s32 count = M2C_FIELD(*arg0, s16 *, 4);
 
-    return offset + count * 0x30 + 0x1C;
+    return ((count * 2 + 0xF) & ~0xF) + (count * 0x30 + 0x1C);
 }
 
 void fn_803900B8(void *arg0, void **arg1) {
