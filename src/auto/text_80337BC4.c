@@ -35,6 +35,38 @@ typedef struct Heap {
     HeapBlock *blocks;
 } Heap;
 
+static inline u32 HeapFreeSizeAligned(void *heap, u32 align) {
+    M2C_UNK fn_803519D0(void *);
+    M2C_UNK fn_80351AB0(void *);
+    u32 maxSize;
+    u32 minOffset;
+    void *block;
+
+    if (*(u32 *)((u8 *)heap + 0x38) & 4) {
+        fn_803519D0((u8 *)heap + 0x20);
+    }
+    block = *(void **)((u8 *)heap + 0x3C);
+    maxSize = 0;
+    minOffset = 0xFFFFFFFF;
+    for (; block != NULL; block = *(void **)((u8 *)block + 0xC)) {
+        u32 start = (u32)block + 0x10;
+        u32 end = *(u32 *)((u8 *)block + 4) + start;
+        u32 base = (align + start - 1) & ~(align - 1);
+        if (base < end) {
+            u32 size = end - base;
+            u32 offset = base - start;
+            if (maxSize < size || (maxSize == size && minOffset > offset)) {
+                maxSize = size;
+                minOffset = offset;
+            }
+        }
+    }
+    if (*(u32 *)((u8 *)heap + 0x38) & 4) {
+        fn_80351AB0((u8 *)heap + 0x20);
+    }
+    return maxSize;
+}
+
 static inline u8 *HeapAlloc(Heap *heap, u32 size) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     u8 *cur = heap->cur;
