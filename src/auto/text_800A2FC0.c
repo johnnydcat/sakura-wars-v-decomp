@@ -1389,8 +1389,7 @@ void fn_800AA6C8(void *arg0) {
     u32 i;
 
     fn_8039E270((u8 *) arg0 + 0x20);
-    offset = 0;
-    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
+    for (i = 0, offset = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
         M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x18) + offset, s32 *, 0x6C) |= 8;
         offset += 0x80;
     }
