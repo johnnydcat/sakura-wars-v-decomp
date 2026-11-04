@@ -24,6 +24,7 @@ s32 fn_8008F6C4(const void *arg0) {
 s32 fn_8009094C(void *arg0) {
     M2C_UNK fn_803AD110(void *, s32);
     s32 n;
+    s32 t;
     u8 c;
 
     n = 0;
@@ -31,8 +32,8 @@ s32 fn_8009094C(void *arg0) {
         c = M2C_FIELD(arg0, u8 *, 0xC);
         if ((u8) (c + 0xD0) <= 9) {
             n *= 10;
-            n += c;
-            n -= 0x30;
+            t = n + c;
+            n = t - 0x30;
             fn_803AD110(arg0, 1);
         } else {
             return n;
