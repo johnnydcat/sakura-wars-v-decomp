@@ -12874,6 +12874,8 @@ void fn_80287618(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x74) = arg1;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_80287620(s32 arg0, void *arg1, s32 arg2, s32 *arg3, u32 arg4, u32 arg5, s32 arg6, s32 arg7) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_802876B4(s32, void *, s32, s32 *, s32);
@@ -12885,7 +12887,7 @@ void fn_80287620(s32 arg0, void *arg1, s32 arg2, s32 *arg3, u32 arg4, u32 arg5, 
     fn_802876B4(arg0, arg1, arg2, arg3, 0);
     *arg3 = 1;
 }
-
+#pragma pop
 s32 fn_80287828(void) {
     return 0x11;
 }
