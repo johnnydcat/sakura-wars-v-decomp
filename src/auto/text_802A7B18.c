@@ -49,6 +49,43 @@ extern "C" M2C_UNK fn_8029CD70(void *, void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
+s32 fn_802A7B20(void) {
+    M2C_UNK OSInitThreadQueue(void *);
+    M2C_UNK __register_global_object(void *, void *, void *);
+    M2C_UNK fn_80350F10(void *, void *, s32);
+    M2C_UNK fn_80351990(void *);
+    void *fn_802A7BE0(void *, s32);
+    extern u8 lbl_804A2160[];
+    extern u8 lbl_804A2170[];
+    extern s8 lbl_805701B8;
+    u8 *self;
+    void *list1;
+    void *list2;
+
+    if (lbl_805701B8 == 0) {
+        self = lbl_804A2170;
+        M2C_FIELD(self, s32 *, 0x350) = 0;
+        M2C_FIELD(self, s32 *, 0x36C) = 0;
+        M2C_FIELD(self, s32 *, 0x370) = 0;
+        M2C_FIELD(self, s32 *, 0x378) = 0;
+        list1 = self + 0x37C;
+        M2C_FIELD(self, void **, 0x37C) = list1;
+        M2C_FIELD(self, void **, 0x380) = list1;
+        M2C_FIELD(self, s32 *, 0x384) = 0;
+        list2 = self + 0x388;
+        M2C_FIELD(self, void **, 0x388) = list2;
+        M2C_FIELD(self, void **, 0x38C) = list2;
+        M2C_FIELD(self, s8 *, 0x394) = 0;
+        M2C_FIELD(self, s8 *, 0x395) = 0;
+        fn_80350F10(self + 0x320, self + 0x340, 4);
+        OSInitThreadQueue(self + 0x318);
+        fn_80351990(self + 0x354);
+        __register_global_object(self, fn_802A7BE0, lbl_804A2160);
+        lbl_805701B8 = 1;
+    }
+    return (s32) lbl_804A2170;
+}
+
 void *fn_802A7BE0(void *arg0, s32 arg1) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -308,8 +345,8 @@ void fn_802AB2F0(void *arg0, u32 arg1, f32 arg2) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
-    s32 i;
     u8 *p;
+    s32 i;
 
     level = OSDisableInterrupts();
     p = arg0;
