@@ -893,9 +893,9 @@ s32 fn_8038DAF8(void **arg0, u32 arg1) {
     return ret;
 }
 
-void fn_8038DC1C(void *arg0) {
-    s32 fn_8038DB3C();
-    s32 i = fn_8038DB3C(arg0);
+void fn_8038DC1C(void *arg0, f32 arg1) {
+    s32 fn_8038DB3C(void *, f32);
+    s32 i = fn_8038DB3C(arg0, arg1);
 
     M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD((s32 *)arg0 + i, s32 *, 0x10);
     M2C_FIELD(arg0, s16 *, 0xE) = i;
@@ -3277,14 +3277,16 @@ s32 fn_8039AA1C(void *arg0) {
     u8 *base;
     void *rmode;
     s32 size;
+    s32 first;
 
     rmode = fn_8039C840();
     base = lbl_8056EAF0;
     M2C_FIELD(base, s32 *, 8) = 6;
     M2C_FIELD(base, s32 *, 0xC) = fn_80314B80(fn_8039C84C(), fn_8039C854(), M2C_FIELD(base, s32 *, 8), 0, 0);
     size = M2C_FIELD(base, s32 *, 0xC);
+    first = M2C_FIELD(arg0, s32 *, 4);
     size += ((M2C_FIELD(rmode, u16 *, 4) + 0xF) & 0xFFF0) * M2C_FIELD(rmode, u16 *, 8) * 4;
-    size += M2C_FIELD(arg0, s32 *, 4);
+    size += first;
     size += M2C_FIELD(arg0, s32 *, 8);
     size += M2C_FIELD(arg0, s32 *, 0xC);
     size += M2C_FIELD(arg0, s32 *, 0x10);
