@@ -12923,6 +12923,21 @@ void fn_80064C5C(void *arg0) {
     }
 }
 
+void fn_80064DAC(void *arg0) {
+    M2C_UNK fn_80063F04(void *);
+    s32 fn_80064378();
+    s32 fn_800B4718(void *);
+    void fn_80063F18(void *, void *, ...);
+    void *temp_r4;
+
+    if (fn_80064378() != 0) {
+        fn_80063F04(arg0);
+        fn_80063F18(arg0, (u8 *) arg0 + 0x7C, fn_800B4718((u8 *) arg0 + 0xBC));
+        temp_r4 = M2C_FIELD(arg0, void **, 0x38);
+        M2C_FIELD(temp_r4, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x1C) + M2C_FIELD(temp_r4, s32 *, 0xC));
+    }
+}
+
 void *fn_8006583C(void *arg0) {
     s32 fn_800B4718(void *);
     void *node;
