@@ -13495,22 +13495,25 @@ void fn_8005EAEC(void *arg0, void *arg1) {
 
 M2C_UNK fn_8005F184(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern M2C_UNK lbl_803E6F78[16];
-    void *data;
     u32 raw;
+    u32 raw2;
+    void *data;
 
     fn_80022978(arg0);
     data = M2C_FIELD(arg0, void **, 0x2C);
     M2C_FIELD(arg0, void **, 4) = lbl_803E6F78;
     raw = *M2C_FIELD(data, u32 **, 0x10);
-    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0) {
-        raw = *M2C_FIELD(data, u32 **, 0x14);
-        if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0) {
-            M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
-            M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
-            return (M2C_UNK) arg0;
-        }
+    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+        goto fail;
     }
-    M2C_FIELD(arg0, s32 *, 0) |= 0x40000000;
+    raw2 = *M2C_FIELD(data, u32 **, 0x14);
+    if ((((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000))) == 0) {
+fail:
+        M2C_FIELD(arg0, s32 *, 0) |= 0x40000000;
+        return (M2C_UNK) arg0;
+    }
+    M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
     return (M2C_UNK) arg0;
 }
 
