@@ -2945,6 +2945,20 @@ void fn_8019F978(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
+void fn_8019F990(void *arg0) {
+    u32 fn_803A0C8C(s32, f32);
+    u8 *p;
+    s32 i;
+
+    p = (u8 *) arg0 + 0x34;
+    for (i = 0; i < 4; i++) {
+        if (M2C_FIELD(p, u32 *, 0xC) != M2C_FIELD(p, u32 *, 0x10)) {
+            M2C_FIELD(p, u32 *, 0x10) = fn_803A0C8C(M2C_FIELD(p, s32 *, 8), M2C_FIELD(p, f32 *, 0));
+        }
+        p += 0x14;
+    }
+}
+
 void *fn_8019FCAC(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -3871,7 +3885,7 @@ void fn_801AB1E4(s32 arg0) {
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 #pragma push
 #pragma auto_inline off
-extern "C" M2C_UNK fn_801AB3E8(s32 arg0) {
+extern "C" void fn_801AB3E8(s32 arg0) {
     extern const char lbl_803C3328[];
     DelObj4 *owned;
 
@@ -5195,6 +5209,8 @@ s32 fn_801BF10C(void *arg0) {
     return fn_801BEDF0() < M2C_FIELD(arg0, s16 *, 0x7A);
 }
 
+#pragma push
+#pragma dont_inline off
 s32 fn_801C0B18(const void *arg0) {
     extern s32 lbl_8056FF68;
 
@@ -5203,6 +5219,7 @@ s32 fn_801C0B18(const void *arg0) {
     }
     return 1;
 }
+#pragma pop
 
 s32 fn_801C0B58(void *arg0) {
     extern void *lbl_8056FFBC;
