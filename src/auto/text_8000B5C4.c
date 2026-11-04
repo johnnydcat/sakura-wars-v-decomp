@@ -2449,13 +2449,15 @@ s32 fn_80012054(s32 arg0) {
     s32 var_r31;
     s32 i;
     u32 temp_r3;
+    u32 len;
     char *p;
 
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
-    p = sp8 + strlen(sp8);
-    p[-4] = '\0';
-    temp_r3 = fn_800145BC(sp8);
+    len = strlen(sp8);
+    p = sp8;
+    (p + len)[-4] = '\0';
+    temp_r3 = fn_800145BC(p);
     for (i = 0; i < 0x180; i++) {
         if (temp_r3 == lbl_8043B348[i]) {
             var_r31 = lbl_803B5D08[i].b;
@@ -11717,6 +11719,24 @@ void fn_80055828(void *arg0) {
     }
     fn_8005583C(arg0);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8005583C(void *arg0) {
+    Obj *obj;
+
+    obj = M2C_FIELD(arg0, Obj **, 0x34);
+    if (obj != 0) {
+        obj->destroy();
+        M2C_FIELD(arg0, void **, 0x34) = 0;
+    }
+    obj = M2C_FIELD(arg0, Obj **, 0x30);
+    if (obj != 0) {
+        obj->destroy();
+        M2C_FIELD(arg0, void **, 0x30) = 0;
+    }
+    M2C_FIELD(arg0, u32 *, 0) |= 0x08000000;
+}
+#pragma cplusplus reset
 
 void *fn_8005593C(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
