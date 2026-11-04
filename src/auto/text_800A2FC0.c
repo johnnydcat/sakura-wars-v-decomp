@@ -1919,6 +1919,26 @@ f32 fn_800B0ADC(void *arg0, u32 arg1, s32 arg2, f32 arg3) {
     }
     return arg3;
 }
+
+void *fn_800B17F4(void *arg0, s32 arg1) {
+    M2C_UNK fn_800B18EC();
+    extern M2C_UNK lbl_803EC370[14];
+    extern s32 lbl_8056FE60;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803EC370;
+        fn_800B18EC(arg0);
+        if ((u32) lbl_8056FE60 == (u32) arg0) {
+            lbl_8056FE60 = 0;
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 #pragma dont_inline off
 
 #pragma dont_inline off
