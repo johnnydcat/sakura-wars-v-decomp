@@ -1,6 +1,8 @@
 /* Functions from 0x802160E4 to 0x80293270, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma function_align 4
+
 void fn_80292FDC(void);
 
 typedef struct DBCommTable {
