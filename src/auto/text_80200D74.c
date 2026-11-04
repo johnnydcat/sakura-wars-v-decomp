@@ -272,7 +272,6 @@ void *fn_80201D34(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-#pragma dont_inline on
 void fn_802020D4(void *arg0) {
     void fn_8006AADC(void);
     void fn_80095BD4(s32, const char *, s32);
