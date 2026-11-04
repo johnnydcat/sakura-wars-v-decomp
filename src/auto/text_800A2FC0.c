@@ -2095,8 +2095,6 @@ void fn_800B167C(void *arg0, const void *arg1) {
     }
 }
 
-#pragma cplusplus reset
-
 void *fn_800B17F4(void *arg0, s32 arg1) {
     M2C_UNK fn_800B18EC();
     extern M2C_UNK lbl_803EC370[14];
