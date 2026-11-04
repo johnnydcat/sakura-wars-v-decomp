@@ -17,6 +17,23 @@ typedef struct {
 
 extern u8 lbl_803EB1E8[];
 
+Obj800988B0 *fn_800988B0(Obj800988B0 *arg0) {
+    M2C_UNK fn_80096928(void *);
+    M2C_UNK fn_800BBE38(s32);
+    M2C_UNK fn_800B9868(s32, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_800BC1CC(s32, s32);
+    extern u8 lbl_803EB228[];
+    extern u8 lbl_803EB120[];
+
+    fn_80096928(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EB228;
+    fn_800BBE38((s32) arg0->sub1C);
+    fn_800B9868((s32) arg0->sub, 1, 1);
+    arg0->unk18 = lbl_803EB120;
+    fn_800BC1CC((s32) arg0->sub1C, (s32) arg0->sub);
+    return arg0;
+}
+
 s32 fn_8009891C(s32 arg0, s32 arg1) {
     M2C_UNK fn_8000D810(s32);
     M2C_UNK fn_8009695C(s32, M2C_UNK);
