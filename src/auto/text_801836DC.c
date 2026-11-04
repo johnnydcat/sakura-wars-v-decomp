@@ -113,6 +113,14 @@ struct ActorVt {
     virtual void v52(); virtual s32 v53(void *arg);
 };
 
+inline void Actor_releaseChild(void *obj, s32 zero) {
+    ActorVt *child = M2C_FIELD(obj, ActorVt **, 0x468);
+    if (child != 0) {
+        child->v11();
+        M2C_FIELD(obj, s32 *, 0x468) = zero;
+    }
+}
+
 struct FrameActor : ActorVt {
     u8 pad14[0x7A - 0x14];
     s16 unk7A;
@@ -7563,6 +7571,7 @@ s32 fn_801AE55C(void *arg0) {
     s32 *ptr;
     void *sub;
     s32 val;
+    s32 state;
     s32 flag;
 
     obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
@@ -7581,8 +7590,13 @@ s32 fn_801AE55C(void *arg0) {
     } else {
         sub = M2C_FIELD(obj, void **, 0x468);
         if (sub != NULL) {
-            s32 state = M2C_FIELD(sub, s32 *, 0x48);
-            flag = state > 2 && state < 5;
+            state = M2C_FIELD(sub, s32 *, 0x48);
+            flag = 0;
+            if (state > 2) {
+                if (state < 5) {
+                    flag = 1;
+                }
+            }
             if (flag != 0) {
                 return 0;
             }
