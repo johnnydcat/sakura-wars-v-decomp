@@ -5914,13 +5914,8 @@ s32 fn_8002F970(void) {
     return 0xC8;
 }
 
-void fn_8002F978(void *arg0, f32 *p) {
-    p = M2C_FIELD(arg0, f32 **, 0x2C);
-    SetColor_8002F978(arg0,
-                      SwapF32p_8004747C(&p[0]),
-                      SwapF32p_8004747C(&p[1]),
-                      SwapF32p_8004747C(&p[2]),
-                      SwapF32p_8004747C(&p[3]));
+void fn_8002F978(void *arg0) {
+    LoadColor_8002F978(arg0, M2C_FIELD(arg0, f32 **, 0x2C));
 }
 
 #pragma dont_inline on
