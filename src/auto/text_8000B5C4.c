@@ -4920,7 +4920,7 @@ M2C_UNK fn_80031E9C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 #pragma pop
 
 void *fn_80031EF4(void *arg0, s32 arg1) {
-    M2C_UNK fn_80032318(void *);
+    void fn_80032318(void *);
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
     extern M2C_UNK lbl_803E5920[16];
@@ -4953,7 +4953,7 @@ s32 fn_80031FCC(void) {
 }
 
 void fn_80032304(void *arg0) {
-    M2C_UNK fn_80032318(void *);
+    void fn_80032318(void *);
 
     if (M2C_FIELD(arg0, s32 *, 0) & 0x08000000) {
         return;
@@ -4962,7 +4962,7 @@ void fn_80032304(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_80032318(void *arg0) {
+extern "C" void fn_80032318(void *arg0) {
     Obj *child;
 
     if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
