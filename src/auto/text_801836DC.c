@@ -7005,6 +7005,15 @@ char *fn_801CD1D4(s32 arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
+char *fn_801CD534(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8021AD08(char *, s32, const char *, ...);
+    extern const char lbl_803C4B0C[];
+    extern char lbl_8044B638[256];
+
+    fn_8021AD08(lbl_8044B638, 0xFF, lbl_803C4B0C + 0xDF, arg0, arg1);
+    return lbl_8044B638;
+}
+
 s32 fn_801CD5D4(void) {
     extern s32 lbl_8056F528;
     return lbl_8056F528;
