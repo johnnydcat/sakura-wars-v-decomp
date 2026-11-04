@@ -221,9 +221,9 @@ s32 fn_80367514(void *arg0) {
         List lists[32];
     } Lists;
     Lists *obj = arg0;
-    s32 count = 0;
-    s32 i;
     void *node;
+    s32 i;
+    s32 count = 0;
 
     for (i = 0; i < 32; i++) {
         for (node = obj->lists[i].head; node != NULL; node = M2C_FIELD(node, void **, 8)) {
