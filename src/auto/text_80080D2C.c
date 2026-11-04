@@ -44,6 +44,20 @@ void fn_80080EBC(void *arg0) {
     }
 }
 
+s32 fn_80080FB0(void *arg0, u32 arg1) {
+    s32 fn_800810A8(void *);
+    void *var_r31;
+
+    var_r31 = M2C_FIELD(arg0, void **, 0x94);
+    while (var_r31 != NULL) {
+        if (M2C_FIELD(var_r31, u32 *, 0x28) == arg1 && fn_800810A8(var_r31) != 0) {
+            return 1;
+        }
+        var_r31 = M2C_FIELD(var_r31, void **, 0x2C);
+    }
+    return 0;
+}
+
 void *fn_8008101C(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
     extern const f32 lbl_80571938;
 
