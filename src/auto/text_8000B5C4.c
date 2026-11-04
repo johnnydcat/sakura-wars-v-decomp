@@ -299,7 +299,7 @@ void *fn_8000D224(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x40) = arg3;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
     memset((u8 *) arg0 + 0x58, 0, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x58) = fn_80012054(arg3);
+    ((s32 *) arg0)[0x16] = fn_80012054(arg3);
     M2C_FIELD(arg0, s32 *, 0x5C) = 0x80000;
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x80000000);
     return arg0;
@@ -2379,7 +2379,7 @@ M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
     fn_80367748(1);
     fn_80367774(0xC);
     fn_80367794(-1);
-    fn_803677B4(fn_80201FF8 + 0x28);
+    fn_803677B4(&fn_80201FF8[0x28]);
     M2C_FIELD(arg0, s32 *, 0) = 0x4D534E47;
     M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF) | 0x20000000;
     lbl_8056FD50 = arg0;
