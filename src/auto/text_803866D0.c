@@ -2191,22 +2191,29 @@ void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
 void fn_8039E2BC(s32 arg0, s32 arg1) {
     f32 *m = (f32 *)arg0;
     f32 *v = (f32 *)arg1;
+    f32 x;
     f32 a;
     f32 b;
     f32 c;
 
-    a = v[1] * m[1];
-    b = v[1] * m[5];
-    c = v[1] * m[9];
-    a = v[0] * m[0] + a;
-    b = v[0] * m[4] + b;
-    c = v[0] * m[8] + c;
-    a = v[2] * m[2] + a;
-    b = v[2] * m[6] + b;
-    c = v[2] * m[10] + c;
-    m[3] += a;
-    m[7] += b;
-    m[11] += c;
+    x = v[1];
+    a = x * m[1];
+    b = x * m[5];
+    c = x * m[9];
+    x = v[0];
+    a = x * m[0] + a;
+    b = x * m[4] + b;
+    c = x * m[8] + c;
+    x = v[2];
+    a = x * m[2] + a;
+    b = x * m[6] + b;
+    c = x * m[10] + c;
+    a = m[3] + a;
+    b = m[7] + b;
+    c = m[11] + c;
+    m[3] = a;
+    m[7] = b;
+    m[11] = c;
 }
 #pragma pop
 
@@ -3449,6 +3456,18 @@ void fn_803A420C(s32 arg0, s32 arg1) {
     void fn_803A3DBC();
 
     fn_803A33DC(arg0, arg1, fn_803A3DBC);
+}
+
+s32 fn_803A437C(u16 *arg0, void *arg1) {
+    u32 temp_r0;
+
+    if (arg0 == NULL || arg1 == NULL) {
+        return 0;
+    }
+    temp_r0 = SwapU16(*arg0);
+    M2C_FIELD(arg1, s32 *, 0xA4) = (temp_r0 >> 15) & 1;
+    M2C_FIELD(arg1, s32 *, 0xA8) = temp_r0 & 0xFFF;
+    return 1;
 }
 
 void fn_803A43C4(s32 arg0, s32 arg1) {
