@@ -5211,6 +5211,12 @@ s32 fn_8003FC34(void) {
     return 0x68;
 }
 
+u32 fn_8003FD4C(u32 *arg0) {
+    u32 x = *arg0;
+
+    return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
+}
+
 void fn_80040404(s32 arg0, s32 arg1) {
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
     ((M2C_UNK (*)(void *, void *, void *)) fn_803A11D0)((void *) arg0, (void *) arg0, (void *) arg1);
