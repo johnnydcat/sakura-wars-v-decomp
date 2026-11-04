@@ -3078,6 +3078,28 @@ void fn_8002C758(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x34) = lbl_805710D0;
 }
 
+#pragma push
+#pragma auto_inline off
+void *fn_8002C768(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern u8 lbl_803E5660[];
+    u32 raw;
+
+    fn_80022978(arg0, arg1, arg2, arg3);
+    M2C_FIELD(arg0, u8 **, 4) = lbl_803E5660;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = -1;
+    M2C_FIELD(arg0, s32 *, 0x14) |= 0x40;
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4);
+    if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) >= 8) {
+        M2C_FIELD(arg0, s32 *, 0) |= 0x40000000;
+        return arg0;
+    }
+    return arg0;
+}
+#pragma pop
+
 void fn_8002C894(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_8002C768(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
