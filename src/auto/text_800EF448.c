@@ -7725,6 +7725,7 @@ void fn_8010D63C(void) {
     void *obj;
     UnkVec3 *pos;
     f32 y;
+    f32 dy;
     s32 i;
 
     if (M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x68), s32 *, 0x3B4) == 0) {
@@ -7735,7 +7736,8 @@ void fn_8010D63C(void) {
                 obj = M2C_FIELD(other, void **, 0x46C);
                 obj = obj != NULL ? obj : other;
                 pos = (UnkVec3 *) ((u8 *) obj + 0xBC);
-                y = pos->y + entry->y;
+                dy = entry->y;
+                y = pos->y + dy;
                 UnkVec3_Set(pos, pos->x + lbl_80572780, y, pos->z + lbl_80572780);
                 M2C_FIELD(obj, f32 *, 0xC8) = lbl_80572784;
                 M2C_FIELD(obj, s32 *, 0xA4) |= 0x02000000;
@@ -18267,6 +18269,7 @@ void *fn_80141F08(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_80141FBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_80142058(s32, void *, s32, s32, s32);
