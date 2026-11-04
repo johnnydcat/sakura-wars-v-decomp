@@ -5672,6 +5672,21 @@ void fn_8023E184(void *arg0) {
     }
 }
 
+M2C_UNK fn_8023E210() {
+    extern u8 lbl_80454F80[];
+    void (**obj)(void *);
+    u8 *entry;
+    s32 i;
+
+    entry = lbl_80454F80;
+    for (i = 0; i < 0x20; i++) {
+        obj = *(void (***)(void *)) entry;
+        if (obj != NULL && *obj != NULL) {
+            (*obj)(obj);
+        }
+        entry += 0x10;
+    }
+}
 
 s32 fn_8023E278(void *arg0) {
     extern s32 lbl_80454E30[];
@@ -8894,6 +8909,32 @@ void fn_80254AF4(s32 *arg0) {
     }
 }
 
+void fn_80254BE4(s32 *arg0) {
+    extern void *lbl_80471D98[];
+    void (*temp_r12)(s32);
+    s32 var_r0;
+    s32 temp_r4;
+    s32 temp_r0;
+
+    if (lbl_80471D98[arg0[1] * 2] == NULL) {
+        var_r0 = 0;
+    } else if (arg0[0] != 1) {
+        var_r0 = 0;
+    } else {
+        var_r0 = arg0[9] != 0;
+    }
+    if (var_r0 == 1) {
+        temp_r4 = arg0[2];
+        temp_r0 = arg0[9];
+        if (temp_r4 != 0) {
+            temp_r12 = M2C_FIELD(temp_r4, void (**)(s32), 0x30);
+            if (temp_r12 != NULL) {
+                temp_r12(temp_r0);
+            }
+        }
+    }
+}
+
 void fn_80254C5C(s32 *arg0) {
     extern void *lbl_80471D98[];
     void (*temp_r12)(s32);
@@ -9417,18 +9458,12 @@ s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
     s32 fn_8025A390();
     extern void *lbl_80471E10[];
     s32 *var_r4;
-    s32 err;
 
     if (arg0 == 0) {
         var_r4 = (s32 *) lbl_80471E10;
     } else {
         if (fn_8025A390() != 0) {
-            err = 0xFF030203;
-            ((s32 *) lbl_80471E10)[2] = err;
-            if (lbl_80471E10[0] != NULL) {
-                ((void (*)(void *)) lbl_80471E10[0])(lbl_80471E10[1]);
-            }
-            return 0xFF030203;
+            return fn_80257BE8_inline(NULL, 0xFF030203);
         }
         var_r4 = (s32 *) (arg0 + 0xBDC);
     }
@@ -10081,6 +10116,23 @@ s32 fn_8026DE10(void) {
         return 0;
     }
     return fn_8026DE60(entry);
+}
+
+s32 fn_8026E040(u8 *arg0, s32 arg1, s32 *arg2) {
+    s32 fn_8021C64C(void *, s8 *, s32);
+    extern s8 lbl_803D17E0[];
+
+    *arg2 = 0x120;
+    if (arg1 < 0x120) {
+        return 0;
+    }
+    if (arg0[0] != 0x80) {
+        return 0;
+    }
+    if (arg0[1] != 0) {
+        return 0;
+    }
+    return fn_8021C64C(arg0 + 0x11A, lbl_803D17E0, 6) == 0;
 }
 
 void fn_8026E0B8(void *arg0) {
@@ -12352,25 +12404,20 @@ void fn_8027F1F8(void *arg0, s32 arg1, s32 arg2) {
 
 s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
-    struct {
-        s32 unk0;
-        u8 pad4[0x20];
-        s32 unk24;
-        s32 unk28;
-    } *sub;
+    s32 *sub;
     s32 temp_r6;
 
-    sub = (void *) ((u8 *) arg0 + 0xEB0);
+    sub = &M2C_FIELD(arg0, s32 *, 0xEB0);
     *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
     temp_r6 = M2C_FIELD(arg0, s32 *, 0x102C);
     *arg2 = temp_r6;
     if (temp_r6 == 1) {
         return 0;
     }
-    if (temp_r6 == M2C_FIELD(arg0, s32 *, 0xEE0)) {
-        *arg1 += M2C_FIELD(arg0, s32 *, 0xEDC);
-    } else if (sub->unk0 != 0) {
-        *arg1 += fn_802865DC(sub->unk24, temp_r6, sub->unk28);
+    if (temp_r6 == sub[12]) {
+        *arg1 += sub[11];
+    } else if (*sub != 0) {
+        *arg1 += fn_802865DC(sub[9], temp_r6, sub[10]);
     }
     return 0;
 }
@@ -12541,14 +12588,26 @@ void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
 void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 ms;
     s32 ticks;
+    s32 mins;
+    s32 hours;
+    s32 secs;
+    s32 a;
+    s32 b;
+    s32 sub;
     s32 total;
-    s32 frac;
 
-    ms = 1000 / arg4;
+    ms = 1000;
+    ms /= arg4;
     ticks = arg0 / arg4;
-    total = M2C_FIELD(arg1, s32 *, 8) * 3600 + (M2C_FIELD(arg1, s32 *, 0x10) + M2C_FIELD(arg1, s32 *, 0xC) * 60);
-    frac = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
-    *arg2 = ticks * total + frac * ms + M2C_FIELD(arg1, s16 *, 0x1E) * (ms / 2);
+    mins = M2C_FIELD(arg1, s32 *, 0xC);
+    hours = M2C_FIELD(arg1, s32 *, 8);
+    secs = M2C_FIELD(arg1, s32 *, 0x10);
+    a = M2C_FIELD(arg1, s32 *, 0x14);
+    b = M2C_FIELD(arg1, s32 *, 0x18);
+    sub = M2C_FIELD(arg1, s16 *, 0x1E);
+    total = ticks * (hours * 3600 + (secs + mins * 60));
+    total += (a + b) * ms;
+    *arg2 = sub * (ms / 2) + total;
     *arg3 = ticks;
 }
 
