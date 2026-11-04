@@ -40,18 +40,6 @@ extern "C" void fn_80022978(void *);
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
-static inline s32 IsValidIndex_80024060(s32 arg0, s32 arg1) {
-    s32 fn_8036FD00(s32);
-
-    if (arg0 == 0 || arg1 < 0) {
-        return 0;
-    }
-    if (arg1 < fn_8036FD00(arg0)) {
-        return 1;
-    }
-    return 0;
-}
-
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
 
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
