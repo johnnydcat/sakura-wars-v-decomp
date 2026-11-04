@@ -23,7 +23,7 @@ struct DelObjC {
     u8 pad[0xC];
     virtual ~DelObjC();
 };
-extern "C" M2C_UNK fn_800C3308(s32, s32);
+extern "C" void fn_800C3308(s32, s32);
 #pragma cplusplus reset
 
 typedef struct Elem14 {
