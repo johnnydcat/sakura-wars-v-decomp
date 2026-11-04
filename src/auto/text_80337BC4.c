@@ -1158,6 +1158,15 @@ s32 nandIsPrivatePath(const char *path) {
     return fn_8021C64C(path, lbl_804277D0, 8) == 0;
 }
 
+s32 fn_803484D0(const char *path) {
+    s32 fn_8021C64C(const char *, const char *, s32);
+    extern char lbl_804277DC[];
+    if (fn_8021C64C(path, lbl_804277DC, 9) == 0 && path[9] != 0) {
+        return 1;
+    }
+    return 0;
+}
+
 s32 nandIsInitialized(void) {
     extern s32 s_libState_805706A8;
     return s_libState_805706A8 == 2 ? 1 : 0;
