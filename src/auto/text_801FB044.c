@@ -106,6 +106,39 @@ void *fn_801FC3FC(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8037F988(s32, s32, s32);
+extern "C" M2C_UNK fn_80017824(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+extern "C" u8 lbl_80409DF0[];
+extern "C" s32 lbl_8043B948[];
+extern "C" void *fn_801FC480(void *arg0, s32 arg1) {
+    Obj *obj;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80409DF0;
+        fn_8037F988(lbl_8043B948[0], 0, 0);
+        obj = M2C_FIELD(arg0, Obj **, 0x54);
+        if (obj != NULL) {
+            if (obj != NULL) {
+                obj->slot0(1);
+            }
+            M2C_FIELD(arg0, void **, 0x54) = NULL;
+        }
+        obj = M2C_FIELD(arg0, Obj **, 0x50);
+        if (obj != NULL) {
+            obj->destroy();
+            M2C_FIELD(arg0, void **, 0x50) = NULL;
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 #pragma dont_inline on
 s32 fn_801FC84C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     void fn_800179FC(void *, const char *, ...);
