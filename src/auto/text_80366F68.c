@@ -1848,12 +1848,12 @@ void fn_8037C47C(void *arg0, void *arg1) {
     }
 }
 
-void fn_8037C4C8(u8 *dst, char *src) {
+void fn_8037C4C8(u8 *dst, const char *src) {
     char c;
 
     while ((c = *src) != 0) {
         *dst = c;
-        if (*++src == 0 && *dst == '+') {
+        if (*++src == 0 && (s32) *dst == '+') {
             break;
         }
         if ((u8) (*dst - 'a') <= 25) {
@@ -2039,6 +2039,12 @@ void fn_8037E42C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
+}
+
+extern f32 lbl_805757E8;
+void fn_8037EB04(void *arg0, void *arg1, void *arg2, void *arg3);
+void fn_8037EAF8(void *arg0, void *arg1) {
+    fn_8037EB04(arg0, arg1, (u8 *)arg1 + 4, (u8 *)arg1 + 8);
 }
 
 void fn_8037EF34(void) {
