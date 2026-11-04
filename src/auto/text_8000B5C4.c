@@ -5085,6 +5085,18 @@ extern "C" void fn_80020C60(void *arg0) {
         M2C_FIELD(arg0, void **, 0x58) = NULL;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80020F0C(void *arg0) {
+    DelObj4 *child = M2C_FIELD(arg0, DelObj4 **, 0x60);
+
+    if (child != NULL) {
+        delete child;
+    }
+    M2C_FIELD(arg0, void **, 0x60) = NULL;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_80020F64(void *arg0) {
@@ -5530,6 +5542,37 @@ void *fn_800238DC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) &= 0x3FFFFFFF;
     return arg0;
 }
+
+#pragma use_lmw_stmw on
+void *fn_8002393C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037D388(s32, s32, s32);
+    void *fn_8001BAD4(void *, s32);
+    void fn_8001BB1C();
+    extern s32 lbl_8056FDA0;
+    extern u8 lbl_803E51C0[];
+    u32 i;
+    void *p;
+    void *next;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 4) = lbl_803E51C0;
+        for (i = 0; i < 5; i++) {
+            p = M2C_FIELD((u8 *) arg0 + i * 4, void **, 8);
+            while (p != NULL) {
+                next = M2C_FIELD(p, void **, 8);
+                fn_8037D388(lbl_8056FDA0, (s32) p, 0);
+                p = next;
+            }
+            M2C_FIELD((u8 *) arg0 + i * 4, void **, 8) = NULL;
+        }
+        fn_8001BAD4(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_800239E8(void *arg0, u32 arg1) {
     void *p;
