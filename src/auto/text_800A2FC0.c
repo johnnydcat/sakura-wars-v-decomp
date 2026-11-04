@@ -2228,6 +2228,11 @@ void fn_800D9CB4(s32 arg0) {
     M2C_FIELD((void *) lbl_8056FEC8, s32 *, 0x38) = arg0;
 }
 
+s32 fn_800D9CCC(void) {
+    extern s32 lbl_8056FEC8;
+    return M2C_FIELD((void *) lbl_8056FEC8, s32 *, 0x38);
+}
+
 u32 fn_800D9CD8(u32 arg0) {
     u32 temp_r3;
 
