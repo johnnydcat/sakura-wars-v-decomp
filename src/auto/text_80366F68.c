@@ -60,7 +60,8 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x30];
-    s16 unk30[116];
+    s16 unk30[12];
+    u8 unk48[0xD0];
 } Elem118;
 
 f32 fn_8039DF20(f32 farg0);
