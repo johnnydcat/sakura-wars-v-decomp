@@ -1438,16 +1438,15 @@ void fn_8000AF10(void *arg0) {
     M2C_UNK fn_8000FB90(s32);
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
-    M2C_UNK fn_8001A974();
-    M2C_UNK fn_8001AAF0(s32);
+    M2C_UNK fn_8001A974(void *);
+    M2C_UNK fn_8001AAF0(void *);
     u32 fn_8001ED38(s32);
     M2C_UNK fn_80362950(void *);
     M2C_UNK fn_80362968(void *);
     M2C_UNK fn_80362BB0(void *);
     M2C_UNK fn_80363004(void *);
     M2C_UNK fn_80363074(void *);
-    s32 val;
-    s32 off;
+    u64 val;
     u32 i;
     void *obj;
 
@@ -1457,13 +1456,13 @@ void fn_8000AF10(void *arg0) {
         obj = lbl_805709A0;
         fn_80362950(obj);
         fn_80363004(obj);
-        val = M2C_FIELD(arg0, s32 *, 0x78);
+        val = M2C_FIELD(arg0, u64 *, 0x74);
         fn_80362BB0(obj);
-        M2C_FIELD(M2C_FIELD(obj, void **, 0x120), u16 *, 0x42) = LowBits(val, 16);
-        for (i = 0, off = 0; i < fn_8001ED38(M2C_FIELD(arg0, s32 *, 0x64)); i++, off += 4) {
-            if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x68) + off, s32 *, 0) != 0) {
-                fn_8001A974();
-                fn_8001AAF0(*(s32 *)(M2C_FIELD(arg0, u8 **, 0x68) + off));
+        M2C_FIELD(M2C_FIELD(obj, void **, 0x120), u16 *, 0x42) = val & 0xFFFF;
+        for (i = 0; i < fn_8001ED38(M2C_FIELD(arg0, s32 *, 0x64)); i++) {
+            if (M2C_FIELD(arg0, void ***, 0x68)[i] != NULL) {
+                fn_8001A974(M2C_FIELD(arg0, void ***, 0x68)[i]);
+                fn_8001AAF0(M2C_FIELD(arg0, void ***, 0x68)[i]);
             }
         }
         fn_80363074(obj);
@@ -1510,8 +1509,8 @@ extern "C" M2C_UNK fn_8001ED38_cpp_dummy_unused();
 extern "C" u32 fn_8001ED38(s32);
 extern "C" void fn_8000B2C0(void *arg0, s32 arg1) {
     DelObj4 *obj;
-    s32 off;
     s32 zero;
+    s32 off;
 
     if (arg1 < 0) {
         u32 i;
@@ -1519,10 +1518,7 @@ extern "C" void fn_8000B2C0(void *arg0, s32 arg1) {
         off = 0;
         zero = 0;
         while (i < fn_8001ED38(M2C_FIELD(arg0, s32 *, 0x64))) {
-            obj = *(DelObj4 **)(M2C_FIELD(arg0, u8 **, 0x68) + off);
-            if (obj != NULL) {
-                delete obj;
-            }
+            delete *(DelObj4 **)(M2C_FIELD(arg0, u8 **, 0x68) + off);
             i++;
             *(s32 *)(M2C_FIELD(arg0, u8 **, 0x68) + off) = zero;
             off += 4;
