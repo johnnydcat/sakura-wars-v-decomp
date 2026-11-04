@@ -15321,6 +15321,17 @@ void fn_80132A0C(s32 arg0) {
     fn_8013298C(arg0 - 0x34);
 }
 
+void fn_80132A14(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80132A84();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4F8);
+    if (temp_r3 != NULL) {
+        fn_80132A84(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 void *fn_80132B48(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
