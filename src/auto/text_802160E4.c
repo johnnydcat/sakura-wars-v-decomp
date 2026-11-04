@@ -8996,7 +8996,7 @@ s32 fn_802863EC(void *arg0, s32 arg1, s32 *arg2) {
         return 0;
     }
     value = fn_802824F0(entry + 0x2A, fn_80282748(0x2A, 0x2C));
-    result = (value & 0x7F) | ((value >> 1) & 0x3F80);
+    result = ((value >> 1) & 0x3F80) | (value & 0x7F);
     if (result == 0) {
         return 0;
     }
