@@ -2944,8 +2944,8 @@ extern "C" void *fn_80198840(void *arg0) {
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x41);
     return arg0;
 }
-#pragma global_optimizer reset
 #pragma cplusplus reset
+
 void fn_80198910(void *arg0) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
     extern s32 lbl_8056FF58;
