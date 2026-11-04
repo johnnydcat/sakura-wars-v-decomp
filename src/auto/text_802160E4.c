@@ -888,6 +888,19 @@ void fn_80229AB8(void) {
     fn_8023D5C8((s32) &lbl_803CA7C0);
 }
 
+void fn_80229B9C(s32 arg0) {
+    M2C_UNK fn_8023DE84(s32);
+    M2C_UNK fn_8023EA24(u8 *, s32);
+    s32 fn_8023EB8C(u8 *, s32, s32 *);
+    extern u8 lbl_803CA7C0[16];
+    s32 info[2];
+
+    if (arg0 != 0 && fn_8023EB8C(lbl_803CA7C0, arg0, info) >= 0) {
+        fn_8023EA24(lbl_803CA7C0, arg0);
+        fn_8023DE84(info[1]);
+    }
+}
+
 s32 fn_8022A338(s32 arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
