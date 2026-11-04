@@ -5590,11 +5590,11 @@ s32 fn_80280DD8(void) {
 #pragma use_lmw_stmw on
 s32 fn_80280E78(void *arg0) {
     M2C_UNK fn_802702E0(void *, s32, s32, void *);
-    s32 temp_r27;
     s32 zero;
     s32 i;
-    u8 *q;
     u8 *p;
+    u8 *q;
+    s32 temp_r27;
 
     p = (u8 *) arg0 + 0x2638;
     zero = 0;
@@ -6587,6 +6587,12 @@ void fn_80287618(void *arg0, s32 arg1) {
 
 s32 fn_80287828(void) {
     return 0x11;
+}
+
+void fn_8028790C(void *arg0, s32 arg1) {
+    extern u8 lbl_8048A048[];
+    M2C_FIELD(lbl_8048A048, void **, 8) = arg0;
+    M2C_FIELD(lbl_8048A048, s32 *, 0xC) = arg1;
 }
 
 s32 fn_80287C20(s32 arg0, s32 arg1, s32 arg2) {
