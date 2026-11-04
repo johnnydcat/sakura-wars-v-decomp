@@ -16506,6 +16506,21 @@ void *fn_80141AE4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_80141EB0(void *arg0) {
+    M2C_UNK fn_801CD6E4(void *);
+    extern u8 lbl_804011A0[];
+
+    fn_801CD6E4(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804011A0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    return arg0;
+}
+
 #pragma dont_inline on
 void *fn_801423C4(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
