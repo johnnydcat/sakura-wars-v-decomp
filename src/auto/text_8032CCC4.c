@@ -45,6 +45,10 @@ void fn_8032D280(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + (arg2 * 4)), s32 *, 0xE4);
 }
 
+u8 fn_8032D2D0(Obj8032CCC4 *arg0, u32 arg1) {
+    return arg0->colors[arg1 >> 2].c[arg1 & 3];
+}
+
 void fn_8032D2F0(void *arg0, u32 arg1, u8 arg2) {
     ((u8 *)((s32 *)((u8 *)arg0 + 0xE4) + (arg1 >> 2)))[arg1 & 3] = arg2;
 }
