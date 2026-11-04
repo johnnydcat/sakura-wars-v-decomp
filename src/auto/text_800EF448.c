@@ -7210,6 +7210,34 @@ void fn_8010BFAC(void *arg0) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801B3BDC(s32);
+extern "C" s32 fn_801B4334(s32, s32);
+extern "C" M2C_UNK fn_8039E270(void *, void *);
+extern "C" void fn_8010BFFC(void *arg0, s32 arg1) {
+    extern const f32 lbl_80572778;
+    void *temp_r31;
+    void *temp_r30;
+
+    if (arg1 == 0x2C) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x19, 1, -1);
+        M2C_FIELD(arg0, f32 *, 0x68) = lbl_80572778;
+        fn_801B3BDC(M2C_FIELD(arg0, s32 *, 0x4C));
+        fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x44, 1, -1);
+        temp_r31 = (void *) fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 0x44);
+        if (temp_r31 != NULL) {
+            temp_r30 = M2C_FIELD(arg0, void **, 0x4C);
+            Actor_CallC8D28(temp_r30);
+            fn_8039E270((u8 *) temp_r31 + 0x114, (u8 *) temp_r30 + 0x150);
+            M2C_FIELD(temp_r31, s32 *, 0xE8) |= 2;
+        }
+    }
+}
+#pragma cplusplus reset
+#pragma pop
+
 M2C_UNK fn_8010C0B4(void *arg0) {
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
     M2C_UNK fn_801BE438(s32, s32);
