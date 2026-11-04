@@ -1494,7 +1494,7 @@ void fn_8038FA48(s32 arg0, s32 arg1) {
 }
 
 void fn_8038FA74(void *arg0, s32 arg1, void *arg2, f32 farg0) {
-    M2C_UNK fn_8038D328(void *, void *, f32);
+    M2C_UNK fn_8038D328(ObjRef, ObjRef, f32);
     extern s32 lbl_80570AF4;
 
     lbl_80570AF4 = arg1;
@@ -2602,17 +2602,18 @@ void fn_803940E4(void) {
 }
 
 void fn_803941C8(void) {
+    typedef struct { u8 r, g, b, a; } Color803941C8;
     M2C_UNK fn_80316030(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316070(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_803160B0(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316110(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316170(M2C_UNK, s32 *);
+    M2C_UNK fn_80316170(M2C_UNK, Color803941C8 *);
     M2C_UNK fn_80316340(s32, M2C_UNK, M2C_UNK);
     M2C_UNK fn_803164D0(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-    extern u8 lbl_8056DE54[];
+    extern u8 lbl_8056DE54[156];
     extern s32 lbl_8056FBA8;
-    extern s32 lbl_80570B00;
-    s32 sp8;
+    extern Color803941C8 lbl_80570B00;
+    Color803941C8 sp8;
     s32 temp_r30;
     u8 *base;
 
