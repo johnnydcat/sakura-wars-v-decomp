@@ -8947,7 +8947,7 @@ void fn_80270B68(void) {
 s32 fn_80270B80(s32 arg0) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 fn_80272D98();
-    M2C_UNK fn_8027E608(s32, M2C_UNK, M2C_UNK);
+    void fn_8027E608(s32, s32, s32);
 
     if (fn_80272D98() != 0) {
         return fn_80272BE8(0, 0xFF000161);
