@@ -1040,6 +1040,18 @@ s32 fn_801E98FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 1;
 }
+
+void fn_801E9B14(void *arg0, s32 arg1) {
+    void fn_801E9B78(void *);
+    s32 fn_80011C84(s32, s32, s32);
+    M2C_UNK fn_8001788C(void *, void *, ...);
+    extern u8 lbl_803C6320[];
+
+    fn_801E9B78(arg0);
+    M2C_FIELD(arg0, s32 *, 0xF8) = fn_80011C84(arg1, 0, 0);
+    fn_8001788C(arg0, lbl_803C6320 + 0x297);
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_801E9B78(void *arg0) {
