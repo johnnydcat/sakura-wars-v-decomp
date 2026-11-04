@@ -24,13 +24,27 @@ void fn_8021486C(void) {
     }
 }
 
-void fn_80214890(void) {
-    extern void (*lbl_8057004C)(void);
-
-    *(u32 *) 0xCC003000 = 0x1000;
+void fn_80214890(s32 arg0, s32 arg1) {
+    extern void (*lbl_8057004C)(s32, s32);
+    *(volatile u32 *) 0xCC003000 = 0x1000;
     if (lbl_8057004C != NULL) {
-        lbl_8057004C();
+        lbl_8057004C(arg0, arg1);
     }
+}
+
+void fn_80214910(void) {
+    M2C_UNK __OSMaskInterrupts(M2C_UNK);
+    M2C_UNK __OSSetInterruptHandler(M2C_UNK, void (*)());
+    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
+    void fn_8021486C();
+    void fn_80214890();
+    extern void (*lbl_8057004C)();
+
+    __OSMaskInterrupts(0x18000);
+    __OSMaskInterrupts(0x40);
+    lbl_8057004C = fn_8021486C;
+    __OSSetInterruptHandler(0x19, fn_80214890);
+    __OSUnmaskInterrupts(0x40);
 }
 
 void fn_80214B98(void) {
