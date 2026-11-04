@@ -66,8 +66,8 @@ typedef struct MslFile {
     u32 binary_io : 1;
     u32 pad4 : 19;
     /* 0x08 */ u32 io_state : 3;
-    u32 free_buffer : 3;
-    u32 pad8 : 2;
+    u32 free_buffer : 1;
+    u32 pad8 : 4;
     /* 0x09 */ u8 eof;
     u8 error;
     /* 0x0C */ u8 unkC[0xC];
