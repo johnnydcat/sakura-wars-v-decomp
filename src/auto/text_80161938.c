@@ -498,17 +498,15 @@ void fn_801658C8(void *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80165F88(s32 arg0, s32 arg1) {
     extern const char lbl_803C0978[];
-    VChild **slot;
-    VChild *child;
+    s32 base;
 
-    slot = (VChild **) (arg0 + arg1 * 4 + 0x5C);
-    if (*slot != 0) {
+    base = arg0 + arg1 * 4;
+    if (M2C_FIELD(base, VChild **, 0x5C) != 0) {
         fn_8000ECA8(lbl_803C0978 + 0xEE);
     }
-    child = *slot;
-    if (child != 0) {
-        child->destroy();
-        *slot = 0;
+    if (M2C_FIELD(base, VChild **, 0x5C) != 0) {
+        M2C_FIELD(base, VChild **, 0x5C)->destroy();
+        M2C_FIELD(base, VChild **, 0x5C) = 0;
     }
 }
 #pragma cplusplus reset
@@ -925,6 +923,7 @@ s32 fn_80169180(s32 arg0, s32 arg1) {
     return arg0 + (var_r0 * 0x10) + 0x258;
 }
 
+#pragma dont_inline on
 s32 fn_80169714(s32 arg0, s32 arg1) {
     void *fn_801692F4();
     s32 fn_801CC084(s32);
@@ -937,7 +936,6 @@ s32 fn_80169714(s32 arg0, s32 arg1) {
     return 1;
 }
 
-#pragma dont_inline on
 s32 fn_80169784(s32 arg0, s32 arg1) {
     M2C_UNK fn_80169180(s32, s32);
     void *fn_801692F4();
