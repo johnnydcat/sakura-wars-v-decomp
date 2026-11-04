@@ -149,6 +149,22 @@ typedef struct HeapDesc {
     HeapCell *unk8;
 } HeapDesc;
 
+static inline s32 NWC24iCheckThread(void) {
+    s32 fn_80353450(void);
+
+    if (fn_80353450() == 0) {
+        return -1;
+    }
+    return 0;
+}
+
+static inline s32 NWC24iConvertIosError(s32 result) {
+    if (result < 0) {
+        return -0x2A;
+    }
+    return 0;
+}
+
 static inline s32 NWC24iOpenResourceManager(const char *path, s32 *fd, s32 flags) {
     s32 IOS_Open(const char *, s32);
 
@@ -5109,6 +5125,7 @@ s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
     extern s32 lbl_804EEDE0[8];
     extern u8 lbl_804EEE00[0x20];
     M2C_UNK level;
+    s32 ret;
 
     if (StmReady_80570794 == 0) {
         return -10;
@@ -5128,15 +5145,11 @@ s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
     lbl_804EEDE0[5] = -1;
     lbl_804EEDE0[6] = 0xFFFF0000;
     lbl_804EEDE0[7] = 0;
-    {
-        s32 ret = IOS_IoctlAsync(StmImDesc_80570798, 0x5001, lbl_804EEDE0, 0x20, lbl_804EEE00, 0x20, (void *) fn_803555F0, 0);
-        if (ret != 0) {
-            goto end;
-        }
+    ret = IOS_IoctlAsync(StmImDesc_80570798, 0x5001, lbl_804EEDE0, 0x20, lbl_804EEE00, 0x20, (void *) fn_803555F0, 0);
+    if (ret == 0) {
+        ret = 1;
     }
-    return 1;
-end:
-    ;
+    return ret;
 }
 
 s32 __OSUnRegisterStateEvent(void) {
@@ -5321,6 +5334,57 @@ s32 NWC24iSynchronizeRtcCounter(s32 arg0) {
     }
     return fn_80356510(bias, arg0 != 0);
 }
+
+s32 NWC24SuspendScheduler(void) {
+    s32 IOS_Open(const char *, s32);
+    s32 fn_8033C110(s32);
+    s32 fn_8033C800(s32, u32, void *, u32, void *, u32);
+    extern char lbl_80435490[];
+    extern s32 lbl_804EF060;
+    s32 ret;
+    s32 fd;
+    s32 check;
+    s32 closeRet;
+
+    if (fn_80353450() == 0) {
+        check = -1;
+    } else {
+        check = 0;
+    }
+    if (check < 0) {
+        return check;
+    }
+    fd = IOS_Open(lbl_80435490, 0);
+    if (fd < 0) {
+        if (fd == -6) {
+            ret = -0x1D;
+        } else {
+            ret = -0x2A;
+        }
+    } else {
+        ret = 0;
+    }
+    if (ret >= 0) {
+        if (fn_8033C800(fd, 1, NULL, 0, &lbl_804EF060, 0x20) < 0) {
+            ret = -0x2A;
+        } else {
+            ret = 0;
+        }
+        if (ret >= 0) {
+            ret = lbl_804EF060;
+        }
+        if (fn_8033C110(fd) < 0) {
+            closeRet = -0x2A;
+        } else {
+            closeRet = 0;
+        }
+        if (closeRet < 0) {
+            ret = closeRet;
+        }
+    }
+    return ret;
+}
+
 #pragma pop
 
 #pragma push
