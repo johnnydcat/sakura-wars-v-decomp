@@ -1075,6 +1075,15 @@ void fn_80392870(s32 arg0) {
     lbl_80570B68 = arg0;
 }
 
+s32 fn_80392878(s32 arg0) {
+    extern s32 lbl_80570B68;
+
+    if (lbl_80570B68 == 3) {
+        return 1;
+    }
+    return arg0 == lbl_80570B68;
+}
+
 void fn_80392908(void) {
 
 }
@@ -2154,10 +2163,11 @@ void fn_8039D224(s32 arg0, s32 arg1, s32 arg2) {
 
 void fn_8039D260(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056E020[];
+    s32 *temp_r8 = lbl_8056E020;
 
-    lbl_8056E020[26] = arg0 != 0;
-    lbl_8056E020[27] = arg1 != 0;
-    lbl_8056E020[28] = arg2 != 0;
+    temp_r8[26] = arg0 != 0;
+    temp_r8[27] = arg1 != 0;
+    temp_r8[28] = arg2 != 0;
 }
 
 void fn_8039D2CC(s32 arg0, f32 farg0, f32 farg1) {
