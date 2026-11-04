@@ -5487,6 +5487,23 @@ s32 fn_80240A94(void *arg0) {
     return var_r31;
 }
 
+M2C_UNK fn_80240AF0(void *arg0, s32 arg1) {
+    void fn_80240C08(void);
+    void fn_80240C0C(void);
+    void fn_8023FBE8(const char *, ...);
+    extern const char lbl_803CD608[920];
+
+    fn_80240C08();
+    if (arg0 == NULL) {
+        fn_8023FBE8(lbl_803CD608 + 0x2EC);
+    } else if (arg1 < 0 || arg1 > M2C_FIELD(arg0, s32 *, 0x18)) {
+        fn_8023FBE8(lbl_803CD608 + 0x315, arg1);
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    }
+    fn_80240C0C();
+}
+
 typedef struct UnkCallback {
     /* 0x0 */ void (*func)(s32, s32);
     /* 0x4 */ s32 arg0;
