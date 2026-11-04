@@ -1287,9 +1287,9 @@ void fn_803427B0(void *arg0, s32 arg1) {
     fn_80342130(M2C_FIELD(arg0, s32 *, 4), arg1, M2C_FIELD(arg0, s32 *, 8));
 }
 
-void fn_803427C0(void *arg0) {
-    M2C_UNK fn_803421E0(s32);
-    fn_803421E0(M2C_FIELD(arg0, s32 *, 4));
+void fn_803427C0(void *arg0, void *arg1) {
+    void fn_803421E0(void *, void *);
+    fn_803421E0(M2C_FIELD(arg0, void **, 4), arg1);
 }
 
 void fn_803427D0(void ***arg0, s32 arg1) {
