@@ -430,6 +430,13 @@ void fn_8018C960(void) {
     fn_801BE2D0();
 }
 
+void fn_8018C964(s32 arg0) {
+    void fn_801BE378(void *arg0);
+    extern const f32 lbl_805733A0;
+
+    ((void (*)(s32, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 2, 0, 0, 0, lbl_805733A0);
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8018C97C(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
