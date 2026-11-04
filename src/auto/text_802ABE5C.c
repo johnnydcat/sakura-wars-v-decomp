@@ -336,14 +336,16 @@ void *fn_802AC840(void *arg0, s32 arg1) {
     s32 temp;
     s32 i;
     s32 j;
-    char *p;
+    s32 off2;
+    s32 off;
+    s32 p;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 8) = lbl_80415ED4;
-        for (i = 0; i < 2; i++) {
-            p = (char *) arg0 + i * 16;
-            for (j = 0; j < 4; j++) {
-                temp = M2C_FIELD(p + j * 4, s32 *, 0xC);
+        for (i = 0, off = 0; i < 2; i++, off += 16) {
+            p = off + (s32) arg0;
+            for (j = 0, off2 = 0; j < 4; j++, off2 += 4) {
+                temp = M2C_FIELD(off2 + p, s32 *, 0xC);
                 if (temp != 0) {
                     fn_80297B50(fn_802976A0(), temp);
                 }
@@ -359,9 +361,11 @@ void *fn_802AC840(void *arg0, s32 arg1) {
 void fn_802AC8F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern f32 lbl_80575180;
     extern f32 lbl_80575184;
-    f32 one = lbl_80575180;
-    f32 zero = lbl_80575184;
+    f32 zero;
+    f32 one;
 
+    one = lbl_80575180;
+    zero = lbl_80575184;
     M2C_FIELD(arg0, s32 *, 0x8C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x90) = arg2;
     M2C_FIELD(arg0, s32 *, 0x94) = arg3;
@@ -872,7 +876,7 @@ void fn_802AF370(u8 *arg0, u8 *arg1) {
 void fn_802AF410(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    void fn_802AC980(void *);
+    M2C_UNK fn_802AC980(void *);
     M2C_UNK fn_802ACA20(void *);
     M2C_UNK fn_802ACCB0(void *);
     void **head = (void **) ((char *) arg0 + 8);
@@ -902,7 +906,7 @@ void fn_802AF410(void *arg0) {
 void fn_802AF4C0(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_802ADF80(void *);
+    void fn_802ADF80(void *);
     s32 level;
     u8 *next;
     u8 *cur;
