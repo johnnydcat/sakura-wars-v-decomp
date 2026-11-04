@@ -4086,6 +4086,12 @@ M2C_UNK fn_80282764(void) {
     return lbl_8048A020[0]--;
 }
 
+void fn_8028280C(void *arg0) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+
+    memset(arg0, 0, 0x18);
+}
+
 s32 fn_802829DC(void *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80282FA8(void *, s32, s32 *);
     s32 fn_80284F58(void *, s32, s32 *);
