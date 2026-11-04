@@ -4290,10 +4290,7 @@ void *fn_801A3198(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_8019F8C0(void *);
-M2C_UNK fn_801A3434(u8 *);
-M2C_UNK fn_80175CB0(s32, u8 *, s32);
-s32 fn_801BDD0C();
+#pragma use_lmw_stmw on
 s32 fn_801A3CE0(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     s32 temp_r3;
