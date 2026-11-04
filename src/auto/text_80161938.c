@@ -1282,6 +1282,7 @@ void fn_80174C20(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma dont_inline on
 extern "C" void fn_80174C58(void *arg0) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FF88;
@@ -1295,6 +1296,7 @@ extern "C" void fn_80174C58(void *arg0) {
     fn_8016FB80(1);
     M2C_FIELD(arg0, s32 *, 0x70) = M2C_FIELD(child, s32 *, 0xF0);
 }
+#pragma dont_inline off
 #pragma cplusplus reset
 
 void fn_80174CD8(void *arg0) {
