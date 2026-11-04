@@ -161,6 +161,13 @@ typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
 
+static inline void Start_8003649C(void *p, f32 v) {
+    if (M2C_FIELD(p, s32 *, 0) & 1) {
+        M2C_FIELD(p, f32 *, 0x5C) = v;
+        M2C_FIELD(p, s32 *, 0) |= 2;
+    }
+}
+
 static inline void SetColor_8002F978(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 0x3C) = w;
     M2C_FIELD(p, f32 *, 0x30) = x;
