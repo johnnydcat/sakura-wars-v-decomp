@@ -3284,8 +3284,8 @@ s32 fn_8039AA1C(void *arg0) {
     f32 fn_8039C854(void);
     s32 fn_80314B80(u16, u16, s32, u8, s32);
     extern u8 lbl_8056EAF0[720];
-    u8 *base;
     u16 height;
+    u8 *base;
     void *rmode;
     s32 size;
 
@@ -3295,9 +3295,14 @@ s32 fn_8039AA1C(void *arg0) {
     height = fn_8039C854();
     size = fn_80314B80(fn_8039C84C(), height, M2C_FIELD(base, s32 *, 8), 0, 0);
     M2C_FIELD(base, s32 *, 0xC) = size;
-    return size + ((M2C_FIELD(rmode, u16 *, 4) + 0xF) & 0xFFF0) * M2C_FIELD(rmode, u16 *, 8) * 4
-        + M2C_FIELD(arg0, s32 *, 4) + M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(arg0, s32 *, 0xC)
-        + M2C_FIELD(arg0, s32 *, 0x10) + M2C_FIELD(arg0, s32 *, 0x14) + 0x7400;
+    size += ((M2C_FIELD(rmode, u16 *, 4) + 0xF) & 0xFFF0) * M2C_FIELD(rmode, u16 *, 8) * 4;
+    size += M2C_FIELD(arg0, s32 *, 4);
+    size += M2C_FIELD(arg0, s32 *, 8);
+    size += M2C_FIELD(arg0, s32 *, 0xC);
+    size += M2C_FIELD(arg0, s32 *, 0x10);
+    size += M2C_FIELD(arg0, s32 *, 0x14);
+    size += 0x7400;
+    return size;
 }
 
 void fn_8039AAF8(void) {
@@ -5978,6 +5983,28 @@ void fn_803A2A54(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 
     fn_803A2944(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 4);
 }
+
+#pragma use_lmw_stmw on
+void fn_803A2A5C(s32 arg0, s32 arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5, u32 (*arg6)(s32, s32)) {
+    u32 temp_r3;
+    s32 c[4];
+    s32 *p;
+    u32 i;
+
+    if (arg0 == 0 || arg1 == 0 || arg2 == NULL || arg3 == 0 || arg4 == NULL || arg6 == NULL) {
+        return;
+    }
+    temp_r3 = arg6(M2C_FIELD(arg2, s32 *, 0x14), arg3);
+    c[0] = (temp_r3 & 0x1F) << 3;
+    c[1] = ((temp_r3 >> 5) & 0x1F) << 3;
+    c[2] = ((temp_r3 >> 10) & 0x1F) << 3;
+    c[3] = ((temp_r3 >> 15) & 1) << 7;
+    p = c;
+    for (i = 0; i < 4; i++, p += 1, arg4 += 1, arg0 += 4) {
+        fn_803A27DC((s32 *) arg0, (u8 *) arg1, *arg4, 0, arg5, i, *p);
+    }
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_803A2B38(s32 arg0, s32 **arg1) {
     s32 *p;
