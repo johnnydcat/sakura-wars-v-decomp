@@ -199,6 +199,17 @@ s32 fn_801644F4(void *arg0, u32 arg1) {
     return 0;
 }
 
+void fn_801645AC(void *arg0, s32 arg1) {
+    switch (arg1) {
+    case 2:
+        fn_801644C4(arg0, 0);
+        return;
+    case 3:
+        fn_801644C4(arg0, 1);
+        return;
+    }
+}
+
 void fn_801645D4(s32 arg0, s32 arg1) {
     void *fn_80163FB0(void *, s32);
     fn_80163FB0((void *) (arg0 - 0x34), arg1);
@@ -1203,6 +1214,15 @@ void fn_80175938(void) {
 
 void fn_80175A30(void) {
 
+}
+
+static inline void fn_80175A34_inline(void *arg0) {
+    void fn_80175A60(void *, u32);
+    extern void *lbl_8056FF68;
+
+    if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
+        fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
+    }
 }
 
 void fn_80175A34(void *arg0, s32 arg1) {
