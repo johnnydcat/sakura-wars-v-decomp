@@ -2989,6 +2989,8 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode(fn_8030FE40(fn_80348DF0(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) fn_80348F90, arg4));
 }
 #pragma pop
+#pragma push
+#pragma auto_inline off
 s32 reserveFileDescriptor(void) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -3006,6 +3008,7 @@ s32 reserveFileDescriptor(void) {
     OSRestoreInterrupts(level);
     return busy == 0;
 }
+#pragma pop
 
 s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     s32 vsnprintf(char *, u32, const char *, va_list);
