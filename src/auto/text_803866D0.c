@@ -37,6 +37,14 @@ inline bool VNode_isVisible(s32 node) {
 }
 #pragma cplusplus reset
 
+typedef struct SampleBuf {
+    u8 unk0;
+    u8 type;
+    s8 fracBits;
+    u8 pad3[9];
+    void *data;
+} SampleBuf;
+
 typedef struct StrIter {
     void *vtable;
     u8 **str;
