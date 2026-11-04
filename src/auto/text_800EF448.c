@@ -16650,9 +16650,9 @@ extern "C" s32 fn_80142478(void *arg0) {
 void fn_801424EC(void *arg0) {
     M2C_UNK fn_801455D0(s32);
     M2C_UNK fn_8037D388(s32, s32, M2C_UNK);
-    s32 n;
-    s32 i;
     s32 p;
+    s32 i;
+    s32 n;
 
     p = M2C_FIELD(arg0, s32 *, 0x4C);
     if (p != 0) {
