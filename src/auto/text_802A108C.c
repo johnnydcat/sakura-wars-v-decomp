@@ -349,6 +349,25 @@ s32 fn_802A3290(const FileView *arg0, u32 arg1, s32 *arg2) {
     return 1;
 }
 
+s32 fn_802A35A0(const FileView *arg0, s32 *arg1) {
+    const FileHeader *h;
+    u16 *p;
+
+    h = arg0->header;
+    p = fn_802AFB70(h->unk28, h->unk2C, h);
+    if (arg1 == NULL) {
+        return 0;
+    }
+    arg1[0] = p[0];
+    arg1[1] = p[1];
+    arg1[2] = p[2];
+    arg1[3] = p[3];
+    arg1[4] = p[4];
+    arg1[5] = p[5];
+    arg1[6] = p[6];
+    return 1;
+}
+
 void *fn_802A3B70(void *arg0, s32 arg1) {
     M2C_UNK fn_80351990();
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
