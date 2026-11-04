@@ -625,6 +625,21 @@ void fn_8000EBA4(s32 arg0) {
     fn_8000EC04(2, arg0);
 }
 
+void fn_8000EBB0(void) {
+    M2C_UNK fn_80379B74(s32);
+    M2C_UNK fn_80379B84(s32);
+    M2C_UNK fn_80379B90(void *);
+    extern const u8 lbl_803B3A98[];
+    extern const u8 *lbl_8056EC58;
+    extern s32 lbl_8056EC5C;
+
+    lbl_8056EC58 = lbl_803B3A98;
+    lbl_8056EC5C = 5;
+    fn_80379B84(0x31);
+    fn_80379B74(2);
+    fn_80379B90(fn_8000EBA4);
+}
+
 void fn_8000EBFC(s32 arg0) {
     extern s32 lbl_8056FC68;
     lbl_8056FC68 = arg0;
