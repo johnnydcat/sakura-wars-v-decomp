@@ -4022,16 +4022,17 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
 }
 
 s32 fn_8001F808(void *arg0, s32 arg1) {
-    u32 i;
-    void *ret = NULL;
     void *obj;
+    void **tbl;
+    void *ret = NULL;
+    u32 i;
 
     if (arg1 == -1) {
         arg1 = M2C_FIELD(*M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void ***, 0xB8), s32 *, 4);
     }
     obj = M2C_FIELD(arg0, void **, 0x14);
     for (i = 0; i < M2C_FIELD(obj, u32 *, 0xB4); i++) {
-        void **tbl = M2C_FIELD(obj, void ***, 0xB8);
+        tbl = M2C_FIELD(obj, void ***, 0xB8);
         if (arg1 == M2C_FIELD(tbl[i], s32 *, 4)) {
             ret = tbl[i];
             break;
