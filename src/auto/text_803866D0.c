@@ -887,6 +887,12 @@ void fn_80393800(s32 arg0) {
     }
 }
 
+void fn_80393838(void) {
+    extern u8 lbl_8056DE54[156];
+
+    M2C_FIELD(lbl_8056DE54, s32 *, 0x98) = 1;
+}
+
 s32 fn_80393BFC(s32 arg0, s32 arg1) {
     return arg0 + arg1;
 }
