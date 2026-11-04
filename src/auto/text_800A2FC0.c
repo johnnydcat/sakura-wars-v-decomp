@@ -3280,6 +3280,19 @@ void fn_800BC1CC(void *arg0, void *arg1) {
     M2C_FIELD(arg1, void **, 0x68) = arg0;
 }
 
+M2C_UNK fn_800BC65C(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800B071C(void *, s32);
+    u8 sp8[0x10];
+
+    fn_800B071C(sp8, arg1);
+    if (arg2 < 0 || arg2 >= (s32) fn_800B0960(sp8)) {
+        return 0;
+    }
+    fn_800B9C4C((void *) arg0);
+    fn_800BB240((void *) arg0, fn_800B09F4(sp8, arg2));
+    return 1;
+}
+
 void fn_800BC6DC(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_800B8F94(void *, s32);
