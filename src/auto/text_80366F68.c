@@ -1744,14 +1744,14 @@ void fn_80379B90(s32 arg0) {
     M2C_FIELD(lbl_80510670, s32 *, 4) = arg0;
 }
 
-void fn_80379BA0(void) {
-    extern s32 lbl_80510670[4];
-    void (*func)(void);
+void fn_80379BA0(s32 arg0) {
+    extern s32 lbl_80510670[];
+    void (*func)(s32);
 
     if (lbl_80510670[0] & 0x10) {
-        func = (void (*)(void)) lbl_80510670[1];
+        func = (void (*)(s32)) lbl_80510670[1];
         if (func != NULL) {
-            func();
+            func(arg0);
         }
     }
 }
