@@ -10662,11 +10662,13 @@ void fn_8012DBA8(void *arg0) {
     }
 }
 
-s32 fn_8012DBE8(void *arg0, void *arg1) {
+s32 fn_8012DBE8(void *arg0, void *arg1, s32 arg2) {
     s32 fn_801C7CC8();
+    u32 id;
 
-    if (M2C_FIELD(arg1, u32 *, 0x94) - 0x4E3A <= 4) {
-        return fn_801C7CC8();
+    id = M2C_FIELD(arg1, u32 *, 0x94);
+    if (id - 0x4E3A <= 4) {
+        return fn_801C7CC8(arg0, arg1, arg2, id);
     }
     return 0;
 }
