@@ -1563,11 +1563,11 @@ void fn_80011F40(void) {
     fn_80013ECC(lbl_8056FCF0);
 }
 
-void fn_80011F48(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80013F1C(s32, s32, s32);
+s32 fn_80011F48(s32 arg0, s32 arg1) {
+    s32 fn_80013F1C(s32, s32, s32);
     extern s32 lbl_8056FCF0;
 
-    fn_80013F1C(lbl_8056FCF0, arg0, arg1);
+    return fn_80013F1C(lbl_8056FCF0, arg0, arg1);
 }
 
 void fn_80011F5C(s32 arg0, s32 arg1, s32 arg2) {
