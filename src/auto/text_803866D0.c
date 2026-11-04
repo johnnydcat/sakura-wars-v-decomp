@@ -3860,6 +3860,8 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056EB40[];
     extern s32 lbl_8056E020[];
     u8 *p = (u8 *) lbl_8056E020;
+    s32 *a = (s32 *) (p + 0);
+    s32 *b;
     s32 v;
     u32 mode;
 
@@ -3867,9 +3869,11 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = lbl_8056EB40[1];
     v = lbl_8056EB40[2];
     *arg2 = v;
-    if (M2C_FIELD(p, s32 *, 0x5C) != 0) {
-        if (M2C_FIELD(p + 0x480, u32 *, 0xC) & 1) {
-            mode = M2C_FIELD(p + 0x538, u32 *, 0x38);
+    if (a[0x17] != 0) {
+        b = (s32 *) (p + 0x480);
+        if (b[3] & 1) {
+            b = (s32 *) (p + 0x538);
+            mode = b[0xE];
             if (mode == 2) {
                 *arg1 = v;
                 *arg0 = v;
@@ -3887,15 +3891,19 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
             *arg2 = v;
             *arg1 = v;
         }
-    } else if (M2C_FIELD(p + 0x480, u32 *, 0xC) & 1) {
-        mode = M2C_FIELD(p + 0x538, u32 *, 0x38);
-        if (mode == 2) {
-            *arg1 = v;
-            *arg0 = v;
-        } else if (mode == 0) {
-            *arg2 = *arg0;
-        } else {
-            *arg2 = *arg1;
+    } else {
+        b = (s32 *) (p + 0x480);
+        if (b[3] & 1) {
+            b = (s32 *) (p + 0x538);
+            mode = b[0xE];
+            if (mode == 2) {
+                *arg1 = v;
+                *arg0 = v;
+            } else if (mode == 0) {
+                *arg2 = *arg0;
+            } else {
+                *arg2 = *arg1;
+            }
         }
     }
 }
@@ -7950,7 +7958,7 @@ static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g,
 }
 
 #pragma push
-#pragma dont_inline on
+#pragma auto_inline off
 void fn_803A966C(void *arg0, void *arg1) {
     void fn_803A580C();
     void fn_803A57F4();
@@ -8904,6 +8912,54 @@ void fn_803AC3A0(s32 *out, s32 *src, s32 size) {
             rep->refcount++;
         }
         *out = (s32)rep;
+    }
+}
+
+void fn_803AC57C(s32 *out, s32 *src, s32 *other) {
+    s32 fn_803ACD98();
+    s32 fn_803ACF1C();
+    extern u8 *lbl_8056FC10;
+    struct StrRep {
+        s32 capacity;
+        s32 length;
+        s32 refcount;
+        char data[1];
+    } *rep, *rhs;
+    u8 *data;
+    s32 length;
+    s32 res;
+
+    rep = (struct StrRep *)*src;
+    if (rep != NULL) {
+        rep->refcount++;
+    }
+    *out = (s32)rep;
+    if (rep != NULL && rep->length > 0) {
+        rhs = (struct StrRep *)*other;
+        if (rhs != NULL) {
+            length = rhs->length;
+        } else {
+            length = 0;
+        }
+        if (rhs != NULL) {
+            data = (u8 *)rhs->data;
+        } else {
+            data = lbl_8056FC10;
+        }
+        if (data == NULL || length <= 0) {
+            res = (s32)rep;
+        } else if (rep == NULL) {
+            res = fn_803ACD98(out, data, length, 0);
+        } else {
+            res = fn_803ACF1C(out, rep, data, length);
+        }
+        *out = res;
+    } else {
+        rhs = (struct StrRep *)*other;
+        if (rhs != NULL) {
+            rhs->refcount++;
+        }
+        *out = (s32)rhs;
     }
 }
 
