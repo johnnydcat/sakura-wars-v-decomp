@@ -5244,7 +5244,7 @@ void fn_8003F9D0(void *arg0, void *arg1, f32 farg0) {
     M2C_FIELD(arg1, f32 *, 0xC) = lbl_80571234;
 }
 
-f32 fn_8003FB24(f32 *arg0) {
+f32 fn_8003FB24(const f32 *arg0) {
     return SwapF32_8004747C(*arg0);
 }
 
