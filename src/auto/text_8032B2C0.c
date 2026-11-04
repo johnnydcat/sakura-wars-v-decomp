@@ -32,8 +32,8 @@ void fn_8032B6A0(s32 arg0, s32 arg1, void *arg2) {
     M2C_FIELD(temp_r4, u8 *, 0xD7) = M2C_FIELD(arg2, u8 *, 3);
 }
 
-u8 fn_8032B6D0(s32 arg0, u32 arg1) {
-    return ((u8 (*)[4])arg0)[arg1 >> 2][(arg1 & 3) + 0xD4];
+u8 fn_8032B6D0(Obj8032B2C0 *arg0, u32 arg1) {
+    return arg0->colors[arg1 >> 2].c[arg1 & 3];
 }
 
 void fn_8032B6F0(void *arg0, u32 arg1, u8 arg2) {
