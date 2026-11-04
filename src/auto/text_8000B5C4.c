@@ -4155,7 +4155,7 @@ void *fn_8001FE80(void *arg0, s32 arg1) {
 }
 
 void fn_8001FEB8(void *arg0) {
-    M2C_UNK fn_8001E134(s32);
+    M2C_UNK fn_8001E134();
     fn_8001E134(M2C_FIELD(arg0, s32 *, 8));
 }
 
