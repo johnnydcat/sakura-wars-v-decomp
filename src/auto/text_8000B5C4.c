@@ -458,6 +458,23 @@ s32 fn_8000C5EC(void *arg0) {
     return fn_80213EF4(base + 0x14, 0xD3A0) != 0;
 }
 
+s32 fn_8000C684(void *arg0) {
+    M2C_UNK fn_8000905C(s32);
+    M2C_UNK fn_8000ECA8(const void *, ...);
+    s32 fn_80214040(void *);
+    extern u8 lbl_803DDD20[];
+
+    if (arg0 == NULL) {
+        return 0;
+    }
+    fn_8000ECA8(lbl_803DDD20, M2C_FIELD(arg0, u16 *, 0x10));
+    if (fn_80214040((u8 *) arg0 + 0x24) == 0) {
+        return 0;
+    }
+    fn_8000905C(0);
+    return 1;
+}
+
 #pragma pop
 
 s32 fn_8000CB44(void *arg0) {
