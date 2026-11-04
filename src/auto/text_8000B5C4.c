@@ -11889,6 +11889,8 @@ void fn_8004CE70(void *arg0) {
 s32 fn_8004CF88(void *arg0) {
     extern const f32 lbl_80571470;
     void *list;
+    f32 b;
+    f32 a;
     u32 u0;
     f32 v0;
     u32 u1;
@@ -11899,12 +11901,14 @@ s32 fn_8004CF88(void *arg0) {
     M2C_FIELD(arg0, void **, 0x44) = M2C_FIELD(M2C_FIELD(list, void ***, 4)[M2C_FIELD(arg0, s32 *, 0x40)], void **, 4);
     v0 = M2C_FIELD(M2C_FIELD(arg0, f32 **, 0x44), f32 *, 8);
     u0 = __lwbrx(&v0, 0);
-    M2C_FIELD(arg0, f32 *, 0x48) = *(f32 *)&u0;
+    a = *(f32 *)&u0;
+    M2C_FIELD(arg0, f32 *, 0x48) = a;
     v1 = *M2C_FIELD(arg0, f32 **, 0x44);
     u1 = __lwbrx(&v1, 0);
-    M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *)&u1;
-    if (lbl_80571470 == M2C_FIELD(arg0, f32 *, 0x48)) {
-        M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x3C);
+    b = *(f32 *)&u1;
+    M2C_FIELD(arg0, f32 *, 0x3C) = b;
+    if (lbl_80571470 == a) {
+        M2C_FIELD(arg0, f32 *, 0x34) = b;
         return 0;
     }
     return 1;
@@ -15877,8 +15881,8 @@ void *fn_800647E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5
     extern u8 lbl_803E7140[];
 
     fn_80063CA8(arg0, arg1, arg2, arg3, arg4);
-    M2C_FIELD(arg0, s32 *, 0) = 0x464D4447;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E7140;
+    M2C_FIELD(arg0, s32 *, 0) = 0x464D4447;
     M2C_FIELD(arg0, s32 *, 0xDC) = arg5;
     return arg0;
 }
