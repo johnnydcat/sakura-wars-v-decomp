@@ -2165,11 +2165,6 @@ f32 fn_80013D24(s32 arg0, s32 arg1) {
     return lbl_80570E5C;
 }
 
-#pragma push
-#pragma auto_inline off
-M2C_UNK fn_80013ECC(s32 arg0, f64 farg0);
-#pragma pop
-
 M2C_UNK fn_80013ECC(s32 arg0, f64 farg0) {
     extern const f32 lbl_80570E4C;
     extern const f32 lbl_80570E5C;
