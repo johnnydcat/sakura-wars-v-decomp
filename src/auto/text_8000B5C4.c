@@ -1574,6 +1574,14 @@ s32 fn_80010EB0(void) {
     return lbl_8056FCA8;
 }
 
+void *fn_80010EB8(void *arg0) {
+    s32 fn_80011560(void);
+
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = fn_80011560();
+    return arg0;
+}
+
 s32 fn_8001142C(void) {
     extern s32 lbl_8056FCB0;
     return lbl_8056FCB0;
