@@ -15866,8 +15866,8 @@ void *fn_80064450(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5
     extern u8 lbl_803E7188[];
 
     fn_80063CA8(arg0, arg1, arg2, arg3, arg4);
-    M2C_FIELD(arg0, s32 *, 0) = 0x494D4447;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E7188;
+    M2C_FIELD(arg0, s32 *, 0) = 0x494D4447;
     M2C_FIELD(arg0, s32 *, 0xDC) = arg5;
     return arg0;
 }
