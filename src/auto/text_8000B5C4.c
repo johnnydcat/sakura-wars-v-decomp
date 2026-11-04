@@ -1916,7 +1916,8 @@ M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
     if (arg1 >= 2) {
         return;
     }
-    arg0 = M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x450);
+    arg0 += arg1 * 0x118;
+    arg0 = M2C_FIELD(arg0, s32 *, 0x450);
     if (arg0 == 0) {
         return;
     }
@@ -2898,12 +2899,15 @@ void fn_800192D8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2F60) = 2;
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_80019320(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2F90) = arg1;
     if (arg1 != 0) {
         M2C_FIELD(arg0, s32 *, 0x2F70) = 1;
     }
 }
+#pragma pop
 
 s32 fn_8001936C(void) {
     M2C_UNK fn_80017D64();
