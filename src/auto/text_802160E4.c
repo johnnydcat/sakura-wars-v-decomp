@@ -5612,20 +5612,6 @@ s32 fn_80279A54(void) {
 }
 
 void fn_80279E98(void *arg0) {
-    typedef struct Info {
-        u32 words[9];
-    } Info;
-    extern u8 lbl_80489F58[128];
-    M2C_UNK memcpy();
-    u8 *saved = lbl_80489F58;
-    Info *info = (Info *) saved;
-
-    *info = *(Info *) ((u8 *) arg0 + 0x2780);
-    memcpy(saved + 0x28, (u8 *) arg0 + 0x27A4, 8);
-    memcpy(saved + 0x30, (u8 *) arg0 + 0x27AC, 0x40);
-    M2C_FIELD(saved, s32 *, 0x70) = M2C_FIELD(arg0, s32 *, 0x38F8);
-    M2C_FIELD(saved, s32 *, 0x74) = M2C_FIELD(arg0, s32 *, 0x38FC);
-    M2C_FIELD(saved, s32 *, 0x78) = M2C_FIELD(arg0, s32 *, 0x3900);
 }
 
 void fn_80279F54(s32 base, s32 width, s32 height, void *arg3) {
