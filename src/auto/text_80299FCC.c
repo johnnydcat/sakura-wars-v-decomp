@@ -1,6 +1,34 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void initListNode(void *node) {
+    if (node != NULL) {
+        M2C_FIELD(node, s32 *, 0) = 0;
+        M2C_FIELD(node, s32 *, 4) = 0;
+        M2C_FIELD(node, s32 *, 0xC) = 0;
+        M2C_FIELD(node, s32 *, 0x10) = 0;
+        M2C_FIELD(node, s32 *, 8) = 0;
+        M2C_FIELD(node, void **, 0xC) = (u8 *) node + 0xC;
+        M2C_FIELD(node, void **, 0x10) = (u8 *) node + 0xC;
+    }
+}
+
+static inline BOOL appendListNode(void *arg0) {
+    void *fn_80342450(s32, s32, s32);
+    M2C_UNK fn_802B1930(s32, s32 *, void *);
+    void *node;
+    s32 end;
+
+    node = fn_80342450(M2C_FIELD(arg0, s32 *, 0), 0x14, 4);
+    if (node == NULL) {
+        return 0;
+    }
+    initListNode(node);
+    end = (s32) arg0 + 8;
+    fn_802B1930((s32) arg0 + 4, &end, node);
+    return 1;
+}
+
 
 #pragma cplusplus on
 struct FxObj {
@@ -1713,6 +1741,42 @@ void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2) {
     }
     M2C_FIELD(arg2, u8 *, 0x289) = 1;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_802ABEE0();
+extern "C" M2C_UNK fn_802AC3E0(s32, s32);
+extern "C" M2C_UNK fn_80299A20(void *);
+extern "C" M2C_UNK fn_803519D0(s32);
+extern "C" M2C_UNK fn_80351AB0(s32);
+extern "C" M2C_UNK fn_802B1960(s32, s32);
+extern "C" void fn_802A0C40(LiveObj *arg0) {
+    FxObj *fx;
+    s32 temp_r31;
+    s32 temp_r30;
+
+    if (M2C_FIELD(arg0, u8 *, 0x288) != 0) {
+        fn_802AC3E0(fn_802ABEE0(), (s32) arg0 + 0x490);
+    }
+    fx = M2C_FIELD(arg0, FxObj **, 0x28C);
+    if (fx != 0) {
+        fx->slot2();
+        M2C_FIELD(arg0, FxObj **, 0x28C) = 0;
+    }
+    fn_80299A20(arg0);
+    temp_r30 = M2C_FIELD(arg0, s32 *, 0x278);
+    temp_r31 = temp_r30 + 0x10;
+    fn_803519D0(temp_r31);
+    if (M2C_FIELD(temp_r30, s32 *, 4) == 0) {
+        fn_80351AB0(temp_r31);
+        return;
+    }
+    fn_802B1960(temp_r30 + 4, (s32) arg0 + 0xF0);
+    arg0->release(-1);
+    fn_8029CEC0(temp_r30, arg0);
+    fn_80351AB0(temp_r31);
+}
+#pragma cplusplus off
+
 #pragma dont_inline off
 
 void *fn_802A0D20(void *arg0, s32 arg1) {
