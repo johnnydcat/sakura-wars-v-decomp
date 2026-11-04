@@ -1171,6 +1171,17 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     return (sub + (tile << 4)) * (arg0 >> 3);
 }
 
+s32 fn_80393074(s32 arg0, s32 arg1, s64 arg2) {
+    void *fn_80392BF8(s32);
+    void *p;
+
+    p = fn_80392BF8(7);
+    M2C_FIELD(p, s32 *, 8) = arg1;
+    M2C_FIELD(p, s32 *, 0xC) = arg2;
+    fn_80392C3C((void *)arg0, p);
+    return 1;
+}
+
 #pragma use_lmw_stmw on
 s32 fn_803930D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *fn_80392BF8(s32);
@@ -1818,15 +1829,23 @@ M2C_UNK fn_8039B1FC(void) {
     void fn_8039B5E8(void);
     void fn_8039BF98(void);
     void fn_8039B950(void);
-    u8 *p = (u8 *) lbl_8056E020;
+    struct {
+        u8 unk0[0x400];
+        u8 unk400[0x80];
+        u8 unk480[0x60];
+        u8 unk4E0[0x58];
+        u8 unk538[0x60];
+        u8 unk598[0xC0];
+        u8 unk658[0x378];
+    } *p = (void *) lbl_8056E020;
 
-    fn_8039EBF0((M2C_UNK) (p + 0), 0x400);
-    fn_8039EBF0((M2C_UNK) (p + 0x400), 0x80);
-    fn_8039EBF0((M2C_UNK) (p + 0x480), 0x60);
-    fn_8039EBF0((M2C_UNK) (p + 0x4E0), 0x54);
-    fn_8039EBF0((M2C_UNK) (p + 0x538), 0x60);
-    fn_8039EBF0((M2C_UNK) (p + 0x598), 0xC0);
-    fn_8039EBF0((M2C_UNK) (p + 0x658), 0x378);
+    fn_8039EBF0((M2C_UNK) p->unk0, sizeof(p->unk0));
+    fn_8039EBF0((M2C_UNK) p->unk400, sizeof(p->unk400));
+    fn_8039EBF0((M2C_UNK) p->unk480, sizeof(p->unk480));
+    fn_8039EBF0((M2C_UNK) p->unk4E0, 0x54);
+    fn_8039EBF0((M2C_UNK) p->unk538, sizeof(p->unk538));
+    fn_8039EBF0((M2C_UNK) p->unk598, sizeof(p->unk598));
+    fn_8039EBF0((M2C_UNK) p->unk658, sizeof(p->unk658));
     fn_8039CDAC();
     fn_8039C85C();
     fn_8039B5E8();
@@ -2177,9 +2196,10 @@ void fn_8039D0B4(s32 arg0, s32 arg1, s32 arg2) {
 
 void fn_8039D200(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
-    s32 *temp_r6 = lbl_8056E020;
+    s32 temp;
 
-    temp_r6[arg0 + 1] = arg1 != 0;
+    temp = arg1 != 0;
+    lbl_8056E020[arg0 + 1] = temp;
 }
 
 void fn_8039D224(s32 arg0, s32 arg1, s32 arg2) {
