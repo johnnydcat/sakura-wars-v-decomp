@@ -5857,6 +5857,22 @@ void fn_800D1F78(void *arg0) {
 }
 
 #pragma cplusplus on
+extern "C" VMotion *fn_8000B3AC(s32, s32);
+extern "C" void fn_800D3784(void *arg0) {
+    VMotion *temp_r3;
+
+    temp_r3 = fn_8000B3AC(M2C_FIELD(arg0, s32 *, 0x64), 3);
+    M2C_FIELD(arg0, VMotion **, 0x450) = temp_r3;
+    temp_r3->v06(-1);
+    temp_r3 = fn_8000B3AC(M2C_FIELD(arg0, s32 *, 0x64), 3);
+    M2C_FIELD(arg0, VMotion **, 0x454) = temp_r3;
+    temp_r3->v06(-1);
+    M2C_FIELD((s32 *) arg0 + M2C_FIELD(arg0, s32 *, 0x5C), VMotion **, 0x450)->v03(-1, 1);
+    fn_800D3114(arg0, M2C_FIELD(arg0, s32 *, 0x5C), M2C_FIELD(arg0, s32 *, 0x58), M2C_FIELD(arg0, s32 *, 0x54));
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800D3BC8(void *arg0, s32 arg1) {
     extern const char lbl_803B9FD4[];
 
