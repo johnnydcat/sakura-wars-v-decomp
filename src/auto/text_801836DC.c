@@ -1397,7 +1397,7 @@ void fn_8019E91C(void *arg0) {
 
 void fn_8019EE44(void *arg0) {
     M2C_UNK fn_80011D80();
-    extern f32 lbl_80573518;
+    extern const f32 lbl_80573518;
 
     if (M2C_FIELD(arg0, s32 *, 0x34) == 2) {
         M2C_FIELD(arg0, s32 *, 4) |= 2;
@@ -1423,6 +1423,24 @@ void fn_8019EEBC(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x34) == 4) {
         fn_80011D88(0);
     }
+}
+
+void fn_8019EED4(void *arg0, f32 farg0) {
+    extern const f32 lbl_80573510;
+    extern const f32 lbl_80573514;
+    extern const f32 lbl_8057351C;
+
+    M2C_FIELD(arg0, s32 *, 0x54) = 0xFFFFFF;
+    M2C_FIELD(arg0, s32 *, 0x58) = -1;
+    if (farg0 <= lbl_8057351C) {
+        M2C_FIELD(arg0, f32 *, 0x50) = lbl_80573514;
+        M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80573510;
+        M2C_FIELD(arg0, s32 *, 0x38) = -1;
+        return;
+    }
+    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80573514;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0xFFFFFF;
+    M2C_FIELD(arg0, f32 *, 0x50) = lbl_80573510 / farg0;
 }
 
 void fn_8019EF7C(s32 arg0) {
