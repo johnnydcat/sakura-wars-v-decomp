@@ -3771,7 +3771,7 @@ void fn_8024C42C(void *arg0, void *arg1, void *arg2) {
 }
 
 void fn_8024C4BC(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    M2C_UNK fn_80279F54();
+    void fn_80279F54(s32, s32, s32, void *);
     struct {
         s32 unk0;
         s32 unk4;
