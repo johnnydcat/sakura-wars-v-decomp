@@ -3005,6 +3005,36 @@ void fn_8022FDD8(void *arg0, u8 arg1) {
     fn_802371E8();
 }
 
+void fn_8022FE18(void *arg0, void *arg1) {
+    void fn_802371DC(void);
+    void fn_802371E0(void);
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 first;
+    s32 total;
+
+    fn_802371E4();
+    M2C_FIELD(arg0, void **, 4) = arg1;
+    fn_802371DC();
+    first = M2C_FIELD(*(void **)arg1, s32 (**)(void *, s32), 0x24)(arg1, 1);
+    M2C_FIELD(arg0, s32 *, 0x44) = M2C_FIELD(*(void **)arg1, s32 (**)(void *, s32), 0x24)(arg1, 0) + first;
+    fn_802371E0();
+    total = M2C_FIELD(arg0, s32 *, 0x44);
+    M2C_FIELD(arg0, s32 *, 0x1C) = total;
+    M2C_FIELD(arg0, s32 *, 0x20) = total;
+    fn_802371E8();
+}
+
+void fn_8022FEB0(s32 arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    extern s32 lbl_804525EC[];
+
+    fn_802371E4();
+    lbl_804525EC[0] = arg0;
+    fn_802371E8();
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8022FEE8(s32 arg0) {
     return M2C_FIELD((void *)arg0, s8 *, 0x4D);
