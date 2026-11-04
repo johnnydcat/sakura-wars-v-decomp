@@ -7842,6 +7842,8 @@ static inline void fn_803ABC90_remove(VNode *node) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
 extern "C" void fn_803ABC90(s32 arg0) {
     void *owner;
     s32 next;
@@ -7923,7 +7925,7 @@ extern "C" void fn_803ABEA8(s32 arg0) {
         counter = M2C_FIELD(arg0, s32 **, 0x30);
         counter[7]++;
         if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
-            visible = !(M2C_FIELD(node, u64 *, 0x14) & 0x04000000);
+            visible = (M2C_FIELD(node, u64 *, 0x14) & 0x04000000) == 0;
             if (visible) {
                 ((VNode *) node)->vfunc3();
             }
