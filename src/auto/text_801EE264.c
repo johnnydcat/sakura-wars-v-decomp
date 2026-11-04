@@ -28,6 +28,9 @@ struct VSlot {
     virtual void v5();
     virtual void set(s32 arg);
 };
+extern "C" M2C_UNK fn_80017824(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+extern "C" M2C_UNK lbl_80408AB8[14];
 #pragma cplusplus off
 typedef struct {
     u8 unk00[0x14];
@@ -93,7 +96,7 @@ void *fn_801EE31C(void *arg0, s32 arg1) {
         }
         obj = M2C_FIELD(arg0, void **, 0x38);
         if (obj != NULL) {
-            (*(void (**)(void *))(M2C_FIELD(obj, u8 **, 0x10) + 0x34))(obj);
+            M2C_FIELD(obj, void (***)(void *), 0x10)[13](obj);
             M2C_FIELD(arg0, void **, 0x38) = NULL;
         }
         if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
