@@ -5572,7 +5572,7 @@ s32 fn_803AD38C(void *arg0, s32 arg1);
 s64 fn_803AD394(u8 **arg0) {
     s32 fn_803AD38C(void *, s32);
     void fn_80379EB8(const char *, ...);
-    u8 *fn_803ADFFC(u8 **, u8 *, u8);
+    u8 *fn_803ADFFC(u8 **, u8 *, s32);
     void fn_803ADC1C(u8 **, void *, u8, u8 *);
     extern const char lbl_803DBE00[];
     union {
@@ -5595,12 +5595,12 @@ s64 fn_803AD394(u8 **arg0) {
     }
     p = *arg0;
     b = *p;
-    fn_803ADC1C(arg0, &ret, b & 3, fn_803ADFFC(arg0, p + 1, ((b >> 2) & 3) + 1));
+    fn_803ADC1C(arg0, &ret, b & 3, fn_803ADFFC(arg0, p + 1, (u8)(((b >> 2) & 3) + 1)));
     return ret.v;
 }
 
 s32 fn_803ADDD4(u8 **arg0, s32 *out, u8 *p) {
-    u8 *fn_803ADFFC(u8 **, u8 *, u8);
+    u8 *fn_803ADFFC(u8 **, u8 *, s32);
     u8 header = *p;
 
     if ((header & 0xC0) != 0xC0) {
@@ -5609,17 +5609,17 @@ s32 fn_803ADDD4(u8 **arg0, s32 *out, u8 *p) {
     if (header & 1) {
         *out = 0;
     } else {
-        *out = p - fn_803ADFFC(arg0, p + 1, ((header >> 2) & 3) + 1);
+        *out = p - fn_803ADFFC(arg0, p + 1, (u8)(((header >> 2) & 3) + 1));
     }
     return 1;
 }
 
 #pragma use_lmw_stmw on
 s32 fn_803ADE54(u8 **arg0, s32 *out, u8 *p) {
-    u8 *fn_803ADFFC(u8 **, u8 *, u8);
-    u8 *cur;
-    u8 size;
+    u8 *fn_803ADFFC(u8 **, u8 *, s32);
+    s32 size;
     u8 header;
+    u8 *cur;
 
     cur = p + 1;
     header = *p;
@@ -5648,7 +5648,7 @@ void *fn_803ADFC8(void *arg0, u32 arg1) {
     return temp_r5 + M2C_FIELD(temp_r5 + arg1 * 4, s32 *, 4);
 }
 
-u8 *fn_803ADFFC(u8 **arg0, u8 *p, u8 size) {
+u8 *fn_803ADFFC(u8 **arg0, u8 *p, s32 size) {
     u32 v;
 
     switch (size) {
