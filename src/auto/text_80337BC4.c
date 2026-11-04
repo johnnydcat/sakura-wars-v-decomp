@@ -1652,6 +1652,24 @@ s32 fn_80347A50(void *arg0, void *arg1) {
     return -0x80;
 }
 
+s32 fn_80347D80(s32 arg0, void *arg1, s32 arg2) {
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized();
+    s32 nandOpen(s32, s32, void *, s32, s32);
+    s32 temp_r3;
+
+    if (nandIsInitialized() == 0) {
+        return -0x80;
+    }
+    temp_r3 = nandOpen(arg0, arg2, 0, 0, 1);
+    if (temp_r3 >= 0) {
+        M2C_FIELD(arg1, s32 *, 0) = temp_r3;
+        M2C_FIELD(arg1, u8 *, 0x8A) = 1;
+        return 0;
+    }
+    return nandConvertErrorCode(temp_r3);
+}
+
 s32 fn_80347E10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
@@ -3245,6 +3263,38 @@ s32 fn_803563E0(s32 arg0, s32 arg1) {
         return -0x2A;
     }
     lbl_805707DC = 1;
+    return 0;
+}
+
+s32 fn_80356450(s32 arg0, s32 arg1) {
+    void OSReport(const char *, ...);
+    extern char lbl_804354EC[];
+    extern s32 lbl_805707D8;
+    extern s32 lbl_805707DC;
+    extern s32 lbl_805707E0;
+    extern s32 lbl_805707E4;
+
+    if (arg0 != 0) {
+        return 1;
+    }
+    if (lbl_805707E0 != 0) {
+        if (lbl_805707DC != 0) {
+            return 0;
+        }
+        if (lbl_805707E4 >= 0) {
+            return 1;
+        }
+        if (lbl_805707D8 > 0) {
+            lbl_805707E0 = 0;
+            lbl_805707D8--;
+            return 0;
+        }
+        OSReport(lbl_804354EC);
+        return 1;
+    }
+    if (fn_803563E0(arg1, (s32) &lbl_805707E4) >= 0) {
+        lbl_805707E0 = 1;
+    }
     return 0;
 }
 
