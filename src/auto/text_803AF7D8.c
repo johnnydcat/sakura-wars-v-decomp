@@ -686,7 +686,9 @@ void fn_803B256C(void *arg0) {
             fn_80252AF8(M2C_FIELD(arg0, s32 *, 0x7C));
         }
         fn_803B2CF8(arg0);
-        M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF & 0xE7FFFFFF & 0xFFFFBFFF;
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x80000000;
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x18000000;
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x4000;
     }
 }
 #pragma dont_inline reset
