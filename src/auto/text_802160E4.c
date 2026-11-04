@@ -11,6 +11,24 @@ typedef struct U64Pair {
     u64 b;
 } U64Pair;
 
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    U64Pair unkC[6];
+    s32 unk6C;
+    s32 unk70;
+} Unk74Sub;
+
+typedef struct {
+    u8 pad0[0x13BC];
+    Unk74Sub unk13BC[3];
+} Unk74Owner;
+
+typedef struct {
+    u8 data[0x74];
+} Unk74;
+
 typedef struct TRKMessageBuffer {
     /* 0x000 */ s32 isInUse;
     /* 0x004 */ u8 data[0x888];
