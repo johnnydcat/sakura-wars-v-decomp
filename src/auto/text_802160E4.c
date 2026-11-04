@@ -15223,6 +15223,21 @@ void fn_8028AE84(void *arg0) {
     }
 }
 
+s32 fn_8028B004(void *arg0) {
+    s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
+    void fn_8028FE80();
+    extern const char lbl_803D28B0[];
+
+    fn_8028FE80();
+    if (arg0 == NULL) {
+        return fn_8028FD98(lbl_803D28B0, 0x15C, lbl_803D28B0 + 0x22, 0, -0x65);
+    }
+    if (M2C_FIELD(arg0, s16 *, 0x34) != 1) {
+        return fn_8028FD98(lbl_803D28B0, 0x15F, lbl_803D28B0 + 0x22, 0, -0x65);
+    }
+    return M2C_FIELD(arg0, s32 *, 0x14);
+}
+
 s32 fn_8028B4C8(void *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
