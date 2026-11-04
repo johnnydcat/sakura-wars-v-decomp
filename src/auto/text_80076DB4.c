@@ -312,7 +312,7 @@ s32 fn_800785A0(s32 arg0) {
     } else {
         value = 0;
     }
-    result = (value & (1 << bit)) != 0;
+    result = ((1 << bit) & value) != 0;
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
