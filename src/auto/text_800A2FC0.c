@@ -822,6 +822,32 @@ M2C_UNK fn_800A80CC(void *arg0, void *arg1) {
     return (M2C_UNK) next;
 }
 
+void *fn_800A812C(void *arg0, void *arg1) {
+    s32 fn_8021C530(void *, void *);
+    u8 *var_r30;
+    u32 temp_r31;
+    s32 temp_r0;
+
+    if (arg1 == NULL) {
+        return NULL;
+    }
+    var_r30 = M2C_FIELD(arg0, u8 **, 0x3C);
+    if (var_r30 == NULL) {
+        return NULL;
+    }
+    temp_r31 = M2C_FIELD(arg1, u32 *, 0x34);
+    while (1) {
+        if (M2C_FIELD(var_r30, u32 *, 0x10) == temp_r31 && M2C_FIELD(var_r30, u32 *, 0x14) == M2C_FIELD(arg1, u32 *, 0x38) && fn_8021C530(var_r30 + 0x18, (u8 *) arg1 + 0x3C) == 0) {
+            return var_r30;
+        }
+        temp_r0 = M2C_FIELD(var_r30, s32 *, 0);
+        if (temp_r0 == 0) {
+            return NULL;
+        }
+        var_r30 += temp_r0;
+    }
+}
+
 s32 fn_800A8688(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x80000000) {
         return 0;
@@ -1416,6 +1442,49 @@ void *fn_800B09F4(void *arg0, u32 arg1) {
     }
     return def;
 }
+
+#pragma dont_inline on
+s32 fn_800B0A58(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
+    u32 *p;
+    u32 *items;
+    u32 x;
+
+    p = (u32 *) fn_800B098C(arg0, arg1);
+    if (p != NULL) {
+        x = *p;
+        items = p + 1;
+        if (arg2 < (s32) ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
+            x = items[arg2];
+            arg3 = (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
+        }
+    }
+    return arg3;
+}
+
+#pragma dont_inline on
+f32 fn_800B0ADC(void *arg0, u32 arg1, s32 arg2, f32 arg3) {
+    u32 *p;
+    f32 *items;
+    u32 x;
+    f32 v;
+    u32 u;
+
+    p = (u32 *) fn_800B098C(arg0, arg1);
+    if (p != NULL) {
+        x = *p;
+        items = (f32 *) (p + 1);
+        if (arg2 < (s32) ((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
+            v = items[arg2];
+            u = __lwbrx(&v, 0);
+            arg3 = *(f32 *) &u;
+        }
+    }
+    return arg3;
+}
+#pragma dont_inline off
+
+#pragma dont_inline off
+
 #pragma dont_inline off
 
 void fn_800B1874(void *arg0, s32 arg1) {
@@ -1829,6 +1898,29 @@ void fn_800B6540(void *arg0, void *arg1) {
     slot = (u8 *) arg0 + fn_800B6618(arg0, M2C_FIELD(arg1, s32 *, 0x108)) * 4;
     M2C_FIELD(arg1, s32 *, 0x10C) = M2C_FIELD(slot, s32 *, 0x44);
     M2C_FIELD(slot, void **, 0x44) = arg1;
+}
+
+void fn_800B6590(void *arg0, void *arg1) {
+    s32 fn_800B6618();
+    u8 *slot;
+    void *p;
+    void *prev;
+
+    prev = NULL;
+    slot = (u8 *) arg0 + fn_800B6618(arg0, M2C_FIELD(arg1, s32 *, 0x108)) * 4;
+    p = M2C_FIELD(slot, void **, 0x44);
+    while (p != NULL) {
+        if (p == arg1) {
+            if (prev == NULL) {
+                M2C_FIELD(slot, void **, 0x44) = M2C_FIELD(p, void **, 0x10C);
+            } else {
+                M2C_FIELD(prev, void **, 0x10C) = M2C_FIELD(p, void **, 0x10C);
+            }
+            return;
+        }
+        prev = p;
+        p = M2C_FIELD(p, void **, 0x10C);
+    }
 }
 
 s32 fn_800B6618(s32 arg0, s32 arg1) {
@@ -2667,6 +2759,31 @@ s32 fn_800BF544(void *arg0) {
 
 void fn_800BF59C(void) {
 
+}
+
+void *fn_800BF600(void *arg0) {
+    M2C_UNK fn_800BF080(void *);
+    f32 fn_8039DF20(f32);
+    extern u8 lbl_803EC8D0[];
+    extern const f32 lbl_80571EE0;
+    extern const f32 lbl_80571EE4;
+    extern const f32 lbl_80571EE8;
+    f32 dx;
+    f32 dy;
+
+    fn_800BF080(arg0);
+    dy = (M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x40)) * lbl_80571EE0;
+    dx = (M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x3C)) * lbl_80571EE0;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC8D0;
+    M2C_FIELD(arg0, f32 *, 0x78) = dy;
+    M2C_FIELD(arg0, f32 *, 0x74) = dx;
+    M2C_FIELD(arg0, f32 *, 0x7C) = fn_8039DF20(dx * dx + dy * dy) / lbl_80571EE4;
+    M2C_FIELD(arg0, s32 *, 0x80) = 1;
+    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+    M2C_FIELD(arg0, f32 *, 0x90) = lbl_80571EE8;
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    return arg0;
 }
 
 void *fn_800BF6A0(void *arg0, s32 arg1) {
@@ -3774,6 +3891,12 @@ s32 fn_800D63E4(s32 arg0) {
     struct Owner { u8 pad[0xD3C4]; struct Elem e[1]; };
     s32 fn_800D63D8(void);
     return (s32) &((struct Owner *) fn_800D63D8())->e[arg0];
+}
+
+u16 *fn_800D6420(void) {
+    s32 fn_800D63D8(void);
+
+    return (u16 *) (fn_800D63D8() + 0x42A04);
 }
 
 #pragma pop
