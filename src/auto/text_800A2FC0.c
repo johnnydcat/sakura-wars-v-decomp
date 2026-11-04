@@ -3430,6 +3430,40 @@ M2C_UNK fn_800B694C(void *arg0) {
     return (M2C_UNK) arg0;
 }
 
+M2C_UNK fn_800B6A00(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    void fn_800B6590(void *, void *);
+    void fn_800B6B1C(void);
+    M2C_UNK fn_800B72FC();
+    extern u8 lbl_803DF4E0[];
+    extern u8 lbl_803EC450[];
+    extern s32 lbl_8056FE70;
+    void *p;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC450;
+        fn_800B6B1C();
+        fn_800B72FC(arg0);
+        p = M2C_FIELD(arg0, void **, 0xFC);
+        while (p != NULL) {
+            M2C_FIELD(p, s32 *, 0xF8) = 0;
+            p = M2C_FIELD(p, void **, 0x104);
+        }
+        M2C_FIELD(arg0, void **, 0xFC) = NULL;
+        if (lbl_8056FE70 != 0) {
+            fn_800B6590((void *) lbl_8056FE70, arg0);
+        }
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
 #pragma cplusplus reset
 
 void fn_800B6AC0(void *arg0) {
@@ -4128,7 +4162,7 @@ u16 fn_800B97C4(void *arg0, u16 *arg1) {
 
     hash = 0;
     for (i = 0; i < 0xE; i++) {
-        hash = (hash * 17 + *arg1) & 0xFFFF;
+        hash = (*arg1 + hash * 17) & 0xFFFF;
         arg1++;
     }
     return hash;
