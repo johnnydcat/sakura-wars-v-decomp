@@ -9479,6 +9479,40 @@ extern "C" void fn_803ABEA8(s32 arg0) {
     }
 }
 
+#pragma use_lmw_stmw on
+extern "C" void fn_803ABF78(s32 arg0, s32 arg1) {
+    void *node;
+    s32 visible;
+    s32 flags;
+    s32 *counter;
+
+    for (node = (void *) arg0; node != NULL; node = M2C_FIELD(node, void **, 0x24)) {
+        counter = M2C_FIELD(arg0, s32 **, 0x30);
+        counter[7]++;
+        flags = M2C_FIELD(node, s32 *, 0x18);
+        if ((flags & 0x80000000) == 0) {
+            visible = (flags & arg1) == 0;
+            if (visible) {
+                M2C_FIELD(node, s32 *, 0x18) = (flags & ~0x8000) | arg1;
+                ((VNode *) node)->vfunc5();
+                M2C_FIELD(node, s32 *, 0x18) = (M2C_FIELD(node, s32 *, 0x18) & ~0x8000) | (flags & 0x8000);
+            }
+            if (M2C_FIELD(node, void **, 0x20) != NULL && (M2C_FIELD(node, u32 *, 0x18) & 0x80200000) == 0) {
+                fn_803ABF78((s32) M2C_FIELD(node, void **, 0x20), arg1);
+            }
+            if (visible) {
+                flags = M2C_FIELD(node, s32 *, 0x18);
+                if ((flags & 0x80000000) == 0) {
+                    M2C_FIELD(node, s32 *, 0x18) = (flags & ~0x8000) | arg1;
+                    ((VNode *) node)->vfunc6();
+                    M2C_FIELD(node, s32 *, 0x18) = (M2C_FIELD(node, s32 *, 0x18) & ~0x8000) | (flags & 0x8000);
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus reset
 #pragma pop
 
@@ -10681,7 +10715,6 @@ void *fn_803AEEB8(void *arg0) {
     const char *s;
     Obj803AEEB8 *self = arg0;
     void *obj;
-    s32 count;
     s32 len;
     s32 ret;
 
@@ -10695,14 +10728,12 @@ void *fn_803AEEB8(void *arg0) {
     self->unk1C = 0;
     self->unk18 = 0;
     self->unk2C = 0;
+    s = lbl_803DBE28 + 8;
     self->unk4 = 1;
     self->unk10 = 2;
-    s = lbl_803DBE28 + 8;
     obj = (void *) self->unk8;
     if (obj != NULL) {
-        count = M2C_FIELD(obj, s32 *, 8) - 1;
-        M2C_FIELD(obj, s32 *, 8) = count;
-        if (count == 0) {
+        if (--M2C_FIELD(obj, s32 *, 8) == 0) {
             fn_8037D0E8((s32) obj, 0);
         }
     }
