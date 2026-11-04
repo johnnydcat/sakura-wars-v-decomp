@@ -22,6 +22,33 @@ void fn_8007F608(void *arg0) {
     }
 }
 
+void *fn_8007F8AC(void *arg0, u32 arg1) {
+    void *fn_8007F9D4(void *, s32);
+    void *fn_8007FA0C(void *, void *, s32);
+    void *node;
+
+    for (node = fn_8007F9D4(arg0, -1); node != NULL; node = fn_8007FA0C(arg0, node, -1)) {
+        if (arg1 == M2C_FIELD(node, u32 *, 0xA0)) {
+            return node;
+        }
+    }
+    return NULL;
+}
+
+void *fn_8007F920(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
+    void *fn_8007F9D4(void *, s32);
+    void *fn_8007FA0C(void *, void *, s32);
+    void *node;
+
+    for (node = fn_8007F9D4(arg0, -1); node != NULL; node = fn_8007FA0C(arg0, node, -1)) {
+        if (arg1 == M2C_FIELD(node, s32 *, 0x94) && (arg2 == 0 || arg2 == M2C_FIELD(node, s32 *, 0x98)) &&
+            (arg3 == 3 || arg3 == M2C_FIELD(node, u32 *, 0x9C))) {
+            return node;
+        }
+    }
+    return NULL;
+}
+
 void fn_8007FCE8(s32 arg0) {
     M2C_UNK fn_80092E80(s32);
     fn_80092E80(arg0 + 0x9C);
