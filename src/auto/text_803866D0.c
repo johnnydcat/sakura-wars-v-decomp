@@ -4357,9 +4357,9 @@ void fn_803A27C0(void) {
     fn_80388C88();
 }
 
-void fn_803A27C4(s32 arg0) {
+s32 fn_803A27C4(s32 arg0) {
     M2C_UNK fn_8037CF7C(s32, M2C_UNK);
-    fn_8037CF7C((arg0 + 0x1F) & 0xFFFFFFE0, 0);
+    return (s32)fn_8037CF7C((arg0 + 0x1F) & 0xFFFFFFE0, 0);
 }
 
 #pragma dont_inline on
