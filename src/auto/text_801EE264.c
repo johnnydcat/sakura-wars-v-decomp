@@ -700,6 +700,27 @@ void fn_801F1C40(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1BC) = -1;
 }
 
+void fn_801F3280(u32 arg0, s32 arg1) {
+    M2C_UNK fn_8000CD34(s32, s32, s32);
+    s32 fn_80095D1C(s32);
+    void fn_801E9400(s32, s32, s32);
+    s32 temp;
+
+    if (arg0 == 3) {
+        switch (arg1) {
+        case 0:
+            fn_8000CD34(0x4E57, 0, 0);
+            break;
+        case 1:
+            temp = fn_80095D1C(0x1014);
+            if (temp != 0) {
+                fn_801E9400(temp, 0x15, 0);
+            }
+            break;
+        }
+    }
+}
+
 void fn_801F37E4(void *arg0) {
     s32 fn_801E7A80(s32);
     M2C_UNK fn_801F3848(void *);
