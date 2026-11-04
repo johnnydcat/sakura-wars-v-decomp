@@ -5077,6 +5077,7 @@ extern "C" M2C_UNK fn_801A0730(s32 arg0) {
     u8 *p;
     s32 i;
     Vt10Obj *obj;
+    FlagObj *flags;
 
     fn_8000ECA8(lbl_803C2BB0 + 0x39, M2C_FIELD(arg0, s32 *, 0x4C));
     obj = M2C_FIELD(arg0, Vt10Obj **, 0x50);
@@ -5095,9 +5096,9 @@ extern "C" M2C_UNK fn_801A0730(s32 arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x11C) = -1;
     memset((u8 *) arg0 + 0x114, 0, 8);
-    ((FlagObj *) arg0)->flag31 = 0;
+    M2C_FIELD(arg0, u32 *, 4) &= 0x7FFFFFFF;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    ((FlagObj *) arg0)->flag29 = 0;
+    M2C_FIELD(arg0, u32 *, 4) &= 0xDFFFFFFF;
 }
 #pragma cplusplus reset
 void fn_801A0A54(void) {
@@ -9550,7 +9551,8 @@ void fn_801BE388(void *arg0, s32 arg1) {
     }
 }
 
-void fn_801BE438(void *arg0, void *arg1) {
+#pragma cplusplus on
+extern "C" void fn_801BE438(void *arg0, void *arg1) {
     if (!(M2C_FIELD(arg0, s32 *, 0xAC) & 2) && (arg1 != NULL)) {
         M2C_FIELD(arg0, void **, 0x46C) = arg1;
         M2C_FIELD(arg0, s32 *, 0x470) = 0;
@@ -9561,12 +9563,12 @@ void fn_801BE438(void *arg0, void *arg1) {
         fn_801B2C3C(arg0, 4, 0x45);
         M2C_FIELD(arg1, s32 *, 0xAC) |= 4;
         M2C_FIELD(arg0, s32 *, 0xAC) |= 2;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(void *), 0xCC)(arg0);
+        ((ActorVt *) arg0)->v49();
         M2C_FIELD(arg0, s32 *, 0x54) &= ~0x10000;
         fn_801BE388(arg0, 1);
     }
 }
-
+#pragma cplusplus reset
 s32 fn_801BE694(void *arg0, void *arg1) {
     if (arg1 == NULL) {
         return 0;
