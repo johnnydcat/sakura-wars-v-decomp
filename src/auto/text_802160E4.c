@@ -570,7 +570,7 @@ s32 fn_80224B54(void *arg0) {
 }
 
 void EnableMetroTRKInterrupts(void) {
-    M2C_UNK fn_802257E8();
+    void fn_802257E8(void);
     fn_802257E8();
 }
 
@@ -585,7 +585,7 @@ void TRKUARTInterruptHandler(void) {
 
 }
 
-M2C_UNK fn_802257E8(void) {
+void fn_802257E8(void) {
     if (TRK_Use_BBA == 0) {
         if (gDBCommTable.unk4 != NULL) {
             gDBCommTable.unk4();
