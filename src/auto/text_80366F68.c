@@ -5595,6 +5595,7 @@ void fn_8038255C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x68) = (s32) (M2C_FIELD(arg0, s32 *, 0x68) | 2);
 }
 
+#pragma dont_inline on
 void fn_8038256C(s32 arg0, void *arg1) {
     M2C_UNK fn_80382048(struct StreamRef *, s32);
     extern s32 lbl_80570AA8;
@@ -5603,9 +5604,11 @@ void fn_8038256C(s32 arg0, void *arg1) {
     void *temp_r31;
 
     if (lbl_80570AA8 != 0) {
+        void *temp_r3 = (void *)lbl_80570AAC;
+
         if (arg1 != NULL) {
-            M2C_FIELD(arg1, s32 *, 0xB0) = M2C_FIELD(lbl_80570AAC, s32 *, 0x84);
-            M2C_FIELD(lbl_80570AAC, void **, 0x84) = arg1;
+            M2C_FIELD(arg1, s32 *, 0xB0) = M2C_FIELD(temp_r3, s32 *, 0x84);
+            M2C_FIELD(temp_r3, void **, 0x84) = arg1;
         }
     } else {
         temp_r31 = (void *)lbl_80570AAC;
