@@ -84,6 +84,7 @@ void *fn_80077424(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma use_lmw_stmw on
 void *fn_8007747C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_800177E8();
     extern M2C_UNK lbl_803E8698;
