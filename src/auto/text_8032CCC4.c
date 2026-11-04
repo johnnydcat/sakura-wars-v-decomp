@@ -28,6 +28,8 @@ struct VObj8032 {
 };
 extern "C" M2C_UNK fn_8032AD00(void *, s32);
 extern "C" M2C_UNK fn_8032AE90(void *, s32);
+extern "C" s32 fn_8032AF70(void *, s32);
+extern "C" M2C_UNK fn_8032AFF0(void *, s32, s32, s32);
 #pragma cplusplus reset
 
 void fn_8032D280(s32 *arg0, s32 arg1, s32 arg2) {
