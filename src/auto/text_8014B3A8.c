@@ -156,6 +156,38 @@ void fn_8014EA00(s32 arg0) {
     fn_8014C4BC(arg0 - 0x34);
 }
 
+void *fn_8014EA08(void *arg0) {
+    void fn_8015D690(void *);
+    M2C_UNK fn_801CC03C(void *, s32);
+    s32 fn_801CC49C(void *, void *);
+    extern s32 lbl_80401D18[];
+    extern void *lbl_8056FF68;
+    s32 buf[8];
+    s32 temp_r0;
+
+    fn_8015D690(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80401D18;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_80401D18 + 0xE;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4D484153;
+    M2C_FIELD(arg0, s32 *, 0x194) = 5;
+    buf[0] = 0;
+    buf[1] = 0;
+    buf[2] = -1;
+    buf[3] = 8;
+    buf[4] = -1;
+    buf[5] = 0;
+    buf[6] = -1;
+    buf[7] = 4;
+    fn_801CC03C(buf, 0);
+    M2C_FIELD(arg0, s32 *, 0x1C4) = fn_801CC49C((u8 *) arg0 + 0x1A8, buf);
+    temp_r0 = M2C_FIELD(lbl_8056FF68, s32 *, 0x294);
+    M2C_FIELD(arg0, s32 *, 0x1A0) = temp_r0;
+    if (temp_r0 == 0) {
+        M2C_FIELD(arg0, s32 *, 0x19C) = 1;
+    }
+    return arg0;
+}
+
 M2C_UNK fn_8014EAC8(arg0, arg1)
 void *arg0;
 s32 arg1;
