@@ -4864,7 +4864,7 @@ void fn_80382370(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA8) = 0;
 }
 
-void fn_80382550(void) {
+void fn_80382550(void *arg0) {
 
 }
 
