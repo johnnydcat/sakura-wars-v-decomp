@@ -883,7 +883,7 @@ extern "C" void fn_801869F4(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_80186BEC(void *arg0) {
+extern "C" void fn_80186BEC(void *arg0) {
     DelObj4 *obj;
     s32 zero;
     u32 i;
@@ -6595,6 +6595,7 @@ f32 fn_801BC04C(const void *arg0) {
     s32 flags;
     s32 check;
     f32 scale;
+    void *p;
 
     flags = M2C_FIELD(arg0, s32 *, 0xB4);
     if (flags & 2) {
@@ -6605,8 +6606,8 @@ f32 fn_801BC04C(const void *arg0) {
     }
     check = fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) == 6;
     if (check) {
-        scale = M2C_FIELD(lbl_8056FFBC, f32 *, 0x40);
-        return M2C_FIELD(lbl_8056FFBC, f32 *, 0x5C) * scale;
+        p = lbl_8056FFBC;
+        return M2C_FIELD(p, f32 *, 0x5C) * M2C_FIELD(p, f32 *, 0x40);
     }
     scale = M2C_FIELD(lbl_8056FFBC, f32 *, 0x40);
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), f32 *, 0xC) * scale;
