@@ -6882,15 +6882,13 @@ void fn_8026D808(void) {
 s32 fn_8026DCA4(void *arg0, s32 arg1) {
     extern void *lbl_80476174[];
     void (*temp_r12)(s32);
-    void *base;
 
     if (arg0 == NULL) {
-        base = lbl_80476174[0];
-        M2C_FIELD(base, s32 *, 8) = arg1;
+        M2C_FIELD(lbl_80476174[0], s32 *, 8) = arg1;
         if (arg1 != 0) {
-            temp_r12 = M2C_FIELD(base, void (**)(s32), 0);
+            temp_r12 = M2C_FIELD(lbl_80476174[0], void (**)(s32), 0);
             if (temp_r12 != NULL) {
-                temp_r12(M2C_FIELD(base, s32 *, 4));
+                temp_r12(M2C_FIELD(lbl_80476174[0], s32 *, 4));
             }
         }
     } else {
