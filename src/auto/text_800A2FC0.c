@@ -2613,7 +2613,7 @@ void fn_800C31C8(void *arg0) {
 
 s32 fn_800C3328(void *arg0, s32 arg1, u32 arg2) {
     void fn_8037D40C(s32, void *, s32);
-    s32 info[9];
+    s32 info[8];
 
     fn_8037D40C(arg1, info, 0);
     return arg2 < info[6];
