@@ -58,6 +58,8 @@ typedef struct HookState {
     /* 0x368 */ u8 pad368[0x40];
     /* 0x3A8 */ s32 running[8];
     /* 0x3C8 */ s32 counts[8];
+    /* 0x3E8 */ HookCallback extra[2];
+    /* 0x3F8 */ s32 unk3F8;
 } HookState;
 
 extern HookState lbl_80460E38;
