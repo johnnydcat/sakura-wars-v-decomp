@@ -1852,6 +1852,39 @@ void fn_802A0DB0(s32 arg0, s32 arg1, s32 arg2) {
     fn_8029FE10((char *) arg0 + 0x110, arg1, arg2);
 }
 
+void fn_802A0DC0(void *arg0) {
+    typedef struct {
+        char *p;
+    } Iter;
+    typedef struct {
+        u8 pad[4];
+        s32 list;
+        Iter head;
+    } Queue;
+    M2C_UNK fn_802B1930(s32, s32 *, void *);
+    Iter pos;
+    s32 lock;
+    Queue *list;
+    s32 prio;
+    s32 node;
+    Iter it;
+
+    prio = GetPriority(arg0);
+    list = M2C_FIELD(arg0, Queue **, 0x278);
+    lock = (s32) list + 0x10;
+    fn_803519D0(lock);
+    node = (s32) arg0 + 0xF0;
+    fn_802B1960((s32) &list->list, node);
+    for (it = list->head; (Iter *) it.p != &list->head; it.p = *(char **) it.p) {
+        if (prio < GetPriority(it.p - 0xF0)) {
+            break;
+        }
+    }
+    pos = it;
+    fn_802B1930((s32) &list->list, (s32 *) &pos, (void *) node);
+    fn_80351AB0(lock);
+}
+
 s32 fn_802A0EB0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x274) != 0;
 }
