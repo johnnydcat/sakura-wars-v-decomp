@@ -12211,20 +12211,10 @@ s32 fn_80051198(void) {
 }
 
 void fn_800511A0(void *arg0) {
-    M2C_UNK fn_803629D4(s32, f32 *);
     extern s32 lbl_805709A0;
-    f32 sp28[4];
-    s32 h;
-    f32 *p;
 
     if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
-        h = lbl_805709A0;
-        p = M2C_FIELD(arg0, f32 **, 0x2C);
-        sp28[0] = SwapF32p_8004747C(&p[0]);
-        sp28[1] = SwapF32p_8004747C(&p[1]);
-        sp28[2] = SwapF32p_8004747C(&p[2]);
-        sp28[3] = SwapF32p_8004747C(&p[3]);
-        fn_803629D4(h, sp28);
+        SetColorBE_800511A0(lbl_805709A0, M2C_FIELD(arg0, f32 **, 0x2C));
     }
 }
 
