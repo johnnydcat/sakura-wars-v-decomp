@@ -862,27 +862,24 @@ void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z) {
 
 #pragma fp_contract off
 void fn_80346480(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 transS, f32 transT) {
-    extern const f32 lbl_80575520;
-    extern const f32 lbl_80575524;
-    extern const f32 lbl_8057552C;
     f32 tmp;
 
-    tmp = lbl_80575520 / (r - l);
-    m[0][0] = scaleS * (lbl_8057552C * tmp);
-    m[0][1] = lbl_80575524;
-    m[0][2] = lbl_80575524;
+    tmp = 1.0f / (r - l);
+    m[0][0] = 2.0f * tmp * scaleS;
+    m[0][1] = 0.0f;
+    m[0][2] = 0.0f;
     m[0][3] = (-(r + l) * tmp) * scaleS + transS;
 
-    tmp = lbl_80575520 / (t - b);
-    m[1][0] = lbl_80575524;
-    m[1][1] = scaleT * (lbl_8057552C * tmp);
-    m[1][2] = lbl_80575524;
+    tmp = 1.0f / (t - b);
+    m[1][0] = 0.0f;
+    m[1][1] = 2.0f * tmp * scaleT;
+    m[1][2] = 0.0f;
     m[1][3] = (-(t + b) * tmp) * scaleT + transT;
 
-    m[2][0] = lbl_80575524;
-    m[2][1] = lbl_80575524;
-    m[2][2] = lbl_80575524;
-    m[2][3] = lbl_80575520;
+    m[2][0] = 0.0f;
+    m[2][1] = 0.0f;
+    m[2][2] = 0.0f;
+    m[2][3] = 1.0f;
 }
 #pragma fp_contract reset
 s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2) {
