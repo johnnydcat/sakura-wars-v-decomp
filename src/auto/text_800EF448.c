@@ -49,6 +49,10 @@ struct DelObj {
     virtual ~DelObj();
 };
 
+struct DelObj0 {
+    virtual ~DelObj0();
+};
+
 struct ListTask {
     u8 pad[0x10];
     virtual ~ListTask();
