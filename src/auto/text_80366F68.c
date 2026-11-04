@@ -101,6 +101,10 @@ struct StreamRef {
 };
 #pragma cplusplus reset
 
+static inline s32 TestFlag68(void *arg0, s32 mask) {
+    return M2C_FIELD(arg0, s32 *, 0x68) & mask;
+}
+
 #pragma cplusplus on
 struct ObjBase { u8 pad[0x10]; };
 struct DelObj10 : ObjBase { virtual ~DelObj10(); };
