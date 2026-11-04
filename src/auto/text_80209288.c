@@ -35,3 +35,5 @@ void fn_80209288(void) {
     lbl_8040A5E8[7].pos = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
+
+__declspec(section ".ctors") static void (*const lbl_803B318C)(void) = fn_80209288;
