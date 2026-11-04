@@ -8115,7 +8115,7 @@ M2C_UNK fn_8028B834(void *arg0) {
     fn_8028B3C0(arg0);
 }
 
-void fn_8028B868_tmp(void) {
+void fn_8028B868(void) {
     extern const void *lbl_80570100;
 
     if (lbl_80570100 != NULL) {
