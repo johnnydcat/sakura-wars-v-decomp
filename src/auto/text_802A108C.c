@@ -670,34 +670,34 @@ s32 fn_802A4810(void *arg0, void *arg1) {
     return var_r31 * 0xA000;
 }
 
-s32 fn_802A4B90(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    s32 fn_8029E5A0(s32);
-    s32 fn_8029E6A0(s32, s32, s32);
+void *fn_802A4B90(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
+    void *fn_8029E5A0(void *);
+    s32 fn_8029E6A0(void *, s32, s32);
     s32 temp_r3;
     s32 temp_r3_2;
     s32 temp_r4;
-    s32 var_r31;
+    void *var_r31;
 
-    var_r31 = *arg1;
-    temp_r3 = (var_r31 + 0x23) & 0xFFFFFFFC;
+    var_r31 = (void *) *arg1;
+    temp_r3 = (*arg1 + 0x23) & 0xFFFFFFFC;
     if ((temp_r3 - arg2) > 0) {
-        return 0;
+        return NULL;
     }
     *arg1 = temp_r3;
-    if (var_r31 != 0) {
+    if (var_r31 != NULL) {
         var_r31 = fn_8029E5A0(var_r31);
     }
     temp_r4 = (*arg1 + 0x1F) & 0xFFFFFFE0;
     *arg1 = temp_r4;
     temp_r3_2 = (arg3 + temp_r4 + 3) & 0xFFFFFFFC;
     if ((temp_r3_2 - arg2) > 0) {
-        return 0;
+        return NULL;
     }
     *arg1 = temp_r3_2;
     if (fn_8029E6A0(var_r31, temp_r4, arg3) != 0) {
         return var_r31;
     }
-    return 0;
+    return NULL;
 }
 
 #pragma dont_inline on
