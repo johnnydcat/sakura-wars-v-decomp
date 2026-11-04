@@ -2256,8 +2256,6 @@ void fn_800B15F8(void *arg0, const void *arg1) {
     }
 }
 
-#pragma cplusplus reset
-
 void fn_800B167C(void *arg0, const void *arg1) {
     if ((M2C_FIELD(arg0, f32 *, 0x90) != M2C_FIELD(arg1, f32 *, 0)) || (M2C_FIELD(arg0, f32 *, 0x94) != M2C_FIELD(arg1, f32 *, 4)) || (M2C_FIELD(arg0, f32 *, 0x98) != M2C_FIELD(arg1, f32 *, 8))) {
         f32 k, h, g, f, e, d, c, b, a;
