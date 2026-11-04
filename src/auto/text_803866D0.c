@@ -1478,6 +1478,16 @@ void fn_8039BFD8(const void *arg0) {
     fn_8039B2D0(8);
 }
 
+void fn_8039C008(const void *arg0) {
+    extern u8 lbl_8056E5B8[720];
+
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x80) = M2C_FIELD(arg0, f32 *, 0x0);
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x84) = M2C_FIELD(arg0, f32 *, 0x4);
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x88) = M2C_FIELD(arg0, f32 *, 0x8);
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x8C) = M2C_FIELD(arg0, f32 *, 0xC);
+    fn_8039B2D0(8);
+}
+
 void *fn_8039C068(void) {
     extern u8 lbl_8056E4A0[720];
 
