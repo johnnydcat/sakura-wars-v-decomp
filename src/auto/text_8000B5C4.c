@@ -47,6 +47,10 @@ struct ObjBase {
 struct Obj : ObjBase {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void destroy();
 };
+struct DelObj4 {
+    u8 pad[4];
+    virtual ~DelObj4();
+};
 struct DelObj10 {
     u8 pad[0x10];
     virtual ~DelObj10();
