@@ -110,11 +110,10 @@ void *fn_80212850(u8 *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     extern M2C_UNK lbl_8040B358[26];
-    s32 i;
     s32 off;
-    s32 zero;
+    register s32 zero;
     void *p;
-    u8 *q;
+    register s32 i;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_8040B358;
@@ -123,21 +122,19 @@ void *fn_80212850(u8 *arg0, s32 arg1) {
         off = 0;
         zero = 0;
         do {
-            q = arg0 + off;
-            p = M2C_FIELD(q, void **, 0x98);
+            p = *(void **)(arg0 + (u32)off + 0x98);
             if (p != NULL) {
                 if (p != NULL) {
-                    fn_802A6B00(p);
                     fn_8000D810(p);
+                    fn_802A6B00(p);
                 }
-                q = arg0 + off;
-                M2C_FIELD(q, s32 *, 0x98) = zero;
+                *(s32 *)(arg0 + off + 0x98) = zero;
             }
             i++;
             off += 8;
         } while (i < 8);
         fn_80093D04(arg0, 0);
-        if (arg1 > 0) {
+        if (0 < arg1) {
             fn_80017884(arg0);
         }
     }
