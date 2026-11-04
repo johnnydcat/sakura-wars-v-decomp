@@ -913,6 +913,19 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 
 #pragma push
 #pragma auto_inline off
+M2C_UNK fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    u16 *dst = (u16 *)arg0;
+    u16 *a = (u16 *)arg1;
+    u16 *b = (u16 *)arg2;
+
+    while (arg3-- > 0) {
+        *dst++ = *a++ | *b++;
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
 void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2) {
     while (arg2-- > 0) {
         *arg0++ = *arg1++;
@@ -7719,10 +7732,12 @@ s32 fn_803ABC88(void) {
     return 0;
 }
 
-void fn_803ABC90(s32 arg0) {
-    s32 fn_803ABD60(void *);
-    void *owner;
+#pragma cplusplus on
+extern "C" s32 fn_803ABD60(void *arg0);
+
+extern "C" void fn_803ABC90(s32 arg0) {
     s32 next;
+    void *owner;
 
     owner = M2C_FIELD(arg0, void **, 0x30);
     while (arg0 != 0) {
@@ -7736,16 +7751,15 @@ void fn_803ABC90(s32 arg0) {
             next = M2C_FIELD(arg0, s32 *, 0x24);
             if (fn_803ABD60((void *) arg0) != 0) {
                 if ((M2C_FIELD(arg0, u32 *, 0x18) & 0x80000000) == 0) {
-                    M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(s32), 0x34)(arg0);
+                    ((VNode *) arg0)->onRemove();
                 }
-                if (arg0 != 0) {
-                    M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(s32, s32), 8)(arg0, 1);
-                }
+                delete (VNode *) arg0;
             }
             arg0 = next;
         }
     }
 }
+#pragma cplusplus reset
 
 #pragma push
 #pragma auto_inline off
