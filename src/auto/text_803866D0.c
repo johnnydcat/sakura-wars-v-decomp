@@ -7695,7 +7695,9 @@ void fn_803AC2D4(s32 *out, s32 *src, s32 size) {
         char data[1];
     } *rep;
     u8 *data;
+    u8 *ptr;
     s32 length;
+    s32 total;
     s32 res;
 
     if (size <= 0 || (rep = (struct StrRep *)*src) == NULL) {
@@ -7710,21 +7712,20 @@ void fn_803AC2D4(s32 *out, s32 *src, s32 size) {
     size = length - size;
     if (size > 0) {
         if (rep != NULL) {
-            length = rep->length;
+            total = rep->length;
         } else {
-            length = 0;
+            total = 0;
         }
         if (rep != NULL) {
             data = (u8 *)rep->data;
         } else {
             data = lbl_8056FC10;
         }
-        data += size;
-        size = length - size;
-        if (data == NULL || size <= 0) {
+        ptr = data + size;
+        if (ptr == NULL || (size = total - size) <= 0) {
             res = 0;
         } else {
-            res = fn_803ACD98(out, data, size, 0);
+            res = fn_803ACD98(out, ptr, size, 0);
         }
         *out = res;
     } else {
