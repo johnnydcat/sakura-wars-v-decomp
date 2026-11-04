@@ -28,6 +28,10 @@ extern "C" void fn_801EBB88(void *arg0);
 extern "C" M2C_UNK fn_8000D810(void *);
 #pragma cplusplus off
 
+static inline s32 SetFlag4(s32 flags) {
+    return flags | 4;
+}
+
 typedef struct SlotRec {
     s32 unk0;
     u8 pad4[0xC];
