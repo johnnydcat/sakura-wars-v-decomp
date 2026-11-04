@@ -355,7 +355,8 @@ s32 fn_8000C308(void) {
     }
     return 0;
 }
-#pragma pop
+#pragma push
+#pragma dont_inline on
 s32 fn_8000C358(void) {
     s32 fn_8000C10C(void);
     s32 fn_8000C190(void);
@@ -370,7 +371,7 @@ s32 fn_8000C358(void) {
     }
     return 0;
 }
-
+#pragma pop
 s32 fn_8000C3A8(void) {
     s32 fn_8000C10C(void);
     s32 fn_8000C190(void);
