@@ -41,7 +41,6 @@ static inline s32 fn_800D82F8_last(void *arg0) {
     return n - 1;
 }
 
-#pragma use_lmw_stmw on
 void *fn_800A3064(void *arg0, s32 arg1) {
     M2C_UNK fn_80099D7C(void *, s32);
     M2C_UNK fn_800991C0(void *, s32);
