@@ -4676,7 +4676,9 @@ f32 fn_80360324(void *arg0, s32 arg1) {
     }
     {
         u64 t = fn_80382C3C();
-        return fn_8038155C(fn_80381588((*fn_80372FA8() * t) / 1000000) / M2C_FIELD(arg0, f32 *, 0x22C));
+        u64 rate = *fn_80372FA8();
+
+        return fn_8038155C(fn_80381588((rate * t) / 1000000) / M2C_FIELD(arg0, f32 *, 0x22C));
     }
 }
 
