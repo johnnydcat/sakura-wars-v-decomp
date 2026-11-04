@@ -3506,7 +3506,7 @@ s32 fn_801B2D98(void *arg0, u32 arg1, s32 arg2) {
     if (p == NULL) {
         p = fn_8037CF7C(0xC, 0);
         if (p == NULL) {
-            return 0;
+            goto fail;
         }
         M2C_FIELD(p, void **, 0) = M2C_FIELD(arg0, void **, 0x1EC);
         M2C_FIELD(arg0, void **, 0x1EC) = p;
@@ -3515,6 +3515,8 @@ s32 fn_801B2D98(void *arg0, u32 arg1, s32 arg2) {
     M2C_FIELD(p, s32 *, 8) = arg2;
     fn_8036BD48(M2C_FIELD(arg0, s32 *, 0x1A8), arg1, arg2);
     return 1;
+fail:
+    return 0;
 }
 
 void fn_801B3040(void *arg0, s32 arg1, s32 arg2) {
