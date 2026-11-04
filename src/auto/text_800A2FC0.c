@@ -2610,6 +2610,15 @@ void fn_800C31C8(void *arg0) {
     M2C_FIELD(arg0, void **, 0x14) = NULL;
 }
 
+void fn_800C3308(s32 arg0, s32 arg1) {
+    void fn_8037D0E8(void *, s32);
+    void *heap = M2C_FIELD(arg1, void **, -0xC);
+    void *block = M2C_FIELD(arg1, void **, -4);
+
+    M2C_FIELD(heap, s32 *, 8) -= M2C_FIELD(arg1, s32 *, -8);
+    fn_8037D0E8(block, 0);
+}
+
 s32 fn_800C3328(void *arg0, s32 arg1, u32 arg2) {
     void fn_8037D40C(s32, void *, s32);
     s32 info[8];
