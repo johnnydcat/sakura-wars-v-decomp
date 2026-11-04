@@ -2827,7 +2827,7 @@ void fn_800B5054(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
 
 void fn_800B5078(void *arg0) {
     M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_800B5124(void *, s32);
+    void fn_800B5124(void *, s32);
     void *fn_800B64AC(void *, u32);
     s32 fn_800B7580(void);
     void *var_r31;
