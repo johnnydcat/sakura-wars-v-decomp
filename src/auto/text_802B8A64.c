@@ -1127,6 +1127,47 @@ s32 fn_8030D120(void) {
     return 0;
 }
 
+u32 fn_8030ECA0(s32 arg0, s32 arg1, s32 *arg2) {
+    s32 EXIDeselect(s32);
+    s32 EXIImm(s32, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 EXILock(s32, s32, M2C_UNK);
+    s32 EXISelect(s32, s32, M2C_UNK);
+    s32 EXISync(s32);
+    M2C_UNK EXIUnlock(s32);
+    s32 fn_8030DD50(s32, M2C_UNK);
+    M2C_UNK fn_8030DE70(s32);
+    s32 sp8;
+    s32 temp_r28;
+    s32 temp_r28_2;
+    s32 temp_r28_3;
+    s32 temp_r28_4;
+    s32 var_r28;
+
+    if ((arg0 != 2) && (arg1 == 0) && (fn_8030DD50(arg0, 0) == 0)) {
+        return 0;
+    }
+    var_r28 = EXILock(arg0, arg1, 0) == 0;
+    if (var_r28 == 0) {
+        var_r28 = EXISelect(arg0, arg1, 0) == 0;
+        if (var_r28 == 0) {
+            sp8 = 0x20011300;
+            temp_r28 = EXIImm(arg0, &sp8, 4, 1, 0) == 0;
+            temp_r28_2 = temp_r28 | (EXISync(arg0) == 0);
+            temp_r28_3 = temp_r28_2 | (EXIImm(arg0, arg2, 4, 0, 0) == 0);
+            temp_r28_4 = temp_r28_3 | (EXISync(arg0) == 0);
+            var_r28 = temp_r28_4 | (EXIDeselect(arg0) == 0);
+        }
+        EXIUnlock(arg0);
+    }
+    if ((arg0 != 2) && (arg1 == 0)) {
+        fn_8030DE70(arg0);
+    }
+    if (var_r28 != 0) {
+        return 0;
+    }
+    return *arg2 != -1;
+}
+
 s32 fn_80310390(s32 arg0, u32 arg1) {
     s32 fn_8033C2C0(s32);
 
