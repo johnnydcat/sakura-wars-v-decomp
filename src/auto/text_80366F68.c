@@ -104,6 +104,7 @@ static inline s32 TestFlag68(void *arg0, s32 mask) {
 #pragma cplusplus on
 struct ObjBase { u8 pad[0x10]; };
 struct DelObj10 : ObjBase { virtual ~DelObj10(); };
+extern "C" M2C_UNK fn_8036A57C(s32, s32);
 struct Obj : ObjBase {
     virtual void slot0();
     virtual s32 slot1();
