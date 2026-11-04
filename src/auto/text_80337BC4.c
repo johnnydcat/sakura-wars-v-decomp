@@ -2263,6 +2263,29 @@ void nandGenerateAbsPath(char *absPath, const char *path) {
     }
 }
 
+s32 fn_803488C0(s32 arg0, u32 arg1) {
+    u64 OSGetTime(void);
+    M2C_UNK fn_803105D0(void (*)(s32, s32 *), s32 *);
+    void fn_80348990(s32, s32 *);
+    s32 done;
+    s64 start;
+
+    if (arg0 == 0) {
+        if (arg1 == 2) {
+            done = 0;
+            start = OSGetTime();
+            fn_803105D0(fn_80348990, &done);
+            while ((s64) (((s64) OSGetTime() - start) / ((*(u32 *) 0x800000F8 / 4) / 1000)) < 500) {
+                if (done != 0) {
+                    break;
+                }
+            }
+        }
+        return 1;
+    }
+    return 1;
+}
+
 void fn_80348990(s32 arg0, s32 *arg1) {
     *arg1 = 1;
 }
