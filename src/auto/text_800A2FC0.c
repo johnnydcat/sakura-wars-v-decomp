@@ -2303,7 +2303,6 @@ void *fn_800B8A14(void *arg0, s32 arg1) {
 
 s32 fn_800B8A9C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    M2C_UNK fn_800B8394(void *, s32);
     s32 fn_8036FD00(s32);
     f32 fn_8036FD5C(s32);
     f32 fn_8036FD98(s32);
