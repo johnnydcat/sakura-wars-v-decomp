@@ -3585,6 +3585,15 @@ s32 fn_8025A310(void *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
+void fn_8025A380(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void fn_80260994();
+
+    M2C_FIELD(arg0, s32 *, 0xB50) = arg1;
+    M2C_FIELD(arg0, s32 *, 0xB58) = arg3;
+    M2C_FIELD(arg0, s32 *, 0xB54) = arg2;
+    fn_80260994();
+}
+
 s32 fn_8025B0B8(void) {
     return 0;
 }
