@@ -1941,6 +1941,19 @@ void fn_8039DFF4(s32 arg0) {
     fn_80293370(lbl_80575B50 * (lbl_80575B4C * temp_f2), temp_f2);
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_8039E040(f32 *arg0, f32 *arg1, s32 arg2) {
+    M2C_UNK fn_802933D0(f32, f32);
+    extern const f32 lbl_80575B4C;
+    extern const f32 lbl_80575B50;
+    f32 temp_f2;
+
+    temp_f2 = (f32) arg2;
+    fn_802933D0(lbl_80575B50 * (lbl_80575B4C * temp_f2), temp_f2);
+}
+#pragma pop
+
 f32 fn_8039E08C(s32 arg0) {
     M2C_UNK fn_8039E040(f32 *, f32 *, s32);
     f32 spC;
@@ -1980,8 +1993,8 @@ f32 fn_8039E128(f32 farg0) {
     extern s32 lbl_80570BD0;
     s64 value;
 
-    value = *(s64 *)&lbl_80570BD0 * 0x5851F42D4C957F2DLL + 1;
-    *(s64 *)&lbl_80570BD0 = value;
+    *(s64 *)&lbl_80570BD0 = *(s64 *)&lbl_80570BD0 * 0x5851F42D4C957F2DLL + 1;
+    value = *(s64 *)&lbl_80570BD0;
     return ((f32) (u32) (*(u32 *)&value & 0x7FFFFFFF) * farg0) / lbl_80575B70;
 }
 
