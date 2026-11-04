@@ -8987,6 +8987,24 @@ void *fn_801156CC(void *arg0) {
     return arg0;
 }
 
+s32 fn_80115718(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_80115808();
+    void *temp_r3;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return 0;
+    }
+    if (arg1 == 0x15) {
+        temp_r3 = fn_8001787C(0x80);
+        if (temp_r3 != NULL) {
+            temp_r3 = fn_80115808(temp_r3, arg0, arg1, arg2, arg3);
+        }
+        return (s32) temp_r3;
+    }
+    return 0;
+}
+
 #pragma push
 #pragma auto_inline off
 void fn_801157AC(void *arg0, s32 arg1) {
