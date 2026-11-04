@@ -60,6 +60,40 @@ void *fn_8009695C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800969BC(void *arg0) {
+    extern u8 lbl_803EAD90[];
+
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, u8 **, 0) = lbl_803EAD90;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = -1;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = -1;
+}
+
+#pragma cplusplus on
+extern "C" void *fn_800969F4(void *arg0, s32 arg1) {
+    extern u8 lbl_803EAD90[];
+    DelObj *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, DelObj **, 4);
+        M2C_FIELD(arg0, u8 **, 0) = lbl_803EAD90;
+        if (child != NULL) {
+            delete child;
+            M2C_FIELD(arg0, void **, 4) = NULL;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 s32 fn_80096CB8(void) {
