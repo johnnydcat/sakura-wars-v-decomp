@@ -3568,8 +3568,8 @@ void fn_8001A170(void *arg0) {
     M2C_UNK fn_8039E528(f32 *, void *);
     extern s32 lbl_805709A0;
     f32 sp8[3];
-    s32 temp_r30;
     s32 temp_r31;
+    s32 temp_r30;
 
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), s32 *, 4) & 3) {
