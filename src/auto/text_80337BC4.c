@@ -69,6 +69,16 @@ typedef struct OSMutex {
     struct OSMutex *prev;
 } OSMutex;
 
+typedef struct IdEntry_803631E4 {
+    u32 flags;
+    u32 id;
+} IdEntry_803631E4;
+
+typedef struct IdTable_803631E4 {
+    u8 pad000[0x1B4];
+    IdEntry_803631E4 entries[8];
+} IdTable_803631E4;
+
 typedef struct OSMutexThread {
     u8 pad00[0x2D0];
     s32 priority;
@@ -2695,6 +2705,42 @@ void *OSAllocFromMEM1ArenaLo(u32 size, u32 align) {
     return (void *) ptr;
 }
 
+void __OSStopAudioSystem(void) {
+    s32 OSGetTick(void);
+    u32 mbox;
+    u16 reg;
+    s32 tick;
+
+    *(volatile u16 *) 0xCC00500A = 0x804;
+    reg = *(volatile u16 *) 0xCC005036;
+    reg &= 0x7FFF;
+    *(volatile u16 *) 0xCC005036 = reg;
+
+    reg = *(volatile u16 *) 0xCC00500A;
+    while (reg & 0x400) {
+        reg = *(volatile u16 *) 0xCC00500A;
+    }
+    reg = *(volatile u16 *) 0xCC00500A;
+    while (reg & 0x200) {
+        reg = *(volatile u16 *) 0xCC00500A;
+    }
+    *(volatile u16 *) 0xCC00500A = 0x8AC;
+    *(volatile u16 *) 0xCC005000 = 0;
+    do {
+        mbox = (*(volatile u16 *) 0xCC005004 << 16) | *(volatile u16 *) 0xCC005006;
+    } while (mbox & 0x80000000);
+    tick = OSGetTick();
+    while ((s32) (OSGetTick() - tick) < 0x2C) {
+    }
+    reg = *(volatile u16 *) 0xCC00500A;
+    reg |= 1;
+    *(volatile u16 *) 0xCC00500A = reg;
+    reg = *(volatile u16 *) 0xCC00500A;
+    while (reg & 1) {
+        reg = *(volatile u16 *) 0xCC00500A;
+    }
+}
+
 #pragma push
 #pragma auto_inline off
 void DCInvalidateRange(void *arg0, u32 arg1) {
@@ -4257,6 +4303,31 @@ void SCInit(void) {
     }
     if (NANDInit() != 0 || SCReloadConfFileAsync(ConfBuf_804EF2E0, 0x4000, 0) != 0) {
         BgJobStatus_80570808 = 2;
+    }
+}
+
+void OpenCallbackFromReload(s32 arg0) {
+    M2C_UNK fn_803578B0();
+    void fn_803579E0(void);
+    void fn_80357730(void);
+    s32 fn_80348000(void *, s32, void *);
+    extern M2C_UNK Control_804EF140[100];
+    SCControl *ctrl;
+
+    if (arg0 == 0) {
+        ctrl = (SCControl *) Control_804EF140;
+        ctrl->unk159 = 1;
+        if (fn_80347230((s32 *) ctrl->unk8, ctrl->unk16C[ctrl->unk15A], ctrl->unk174[ctrl->unk15A], (s32) fn_80357730, ctrl->unk94) == 0) {
+            return;
+        }
+    }
+    if (((SCControl *) Control_804EF140)->unk15A == 0) {
+        ((SCControl *) Control_804EF140)->unk160 = arg0;
+    }
+    ctrl = (SCControl *) Control_804EF140;
+    ctrl->unk17C[ctrl->unk15A] = 0;
+    if (ctrl->unk159 == 0 || fn_80348000(ctrl->unk8, (s32) fn_803579E0, ctrl->unk94) != 0) {
+        fn_803578B0();
     }
 }
 
