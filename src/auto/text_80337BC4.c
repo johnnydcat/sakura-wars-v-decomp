@@ -1281,6 +1281,20 @@ u64 __OSGetSystemTime(void) {
     return result;
 }
 
+u64 fn_80354A50(u64 time) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK level;
+    u64 *adjust;
+    u64 result;
+
+    level = OSDisableInterrupts();
+    adjust = (u64 *)0x800030D8;
+    result = *adjust + time;
+    OSRestoreInterrupts(level);
+    return result;
+}
+
 s32 fn_80355030(void) {
     extern s32 IpcBufferHi_80570788;
     return IpcBufferHi_80570788;
