@@ -5645,10 +5645,10 @@ void fn_80279FD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_8027A054(s32 arg0) {
-    extern u8 lbl_80489F58[128];
+    extern SavedState lbl_80489F58;
     M2C_UNK fn_8027A06C(s32, s32, s32, s32);
 
-    fn_8027A06C(arg0, M2C_FIELD(lbl_80489F58, s32 *, 0x70), M2C_FIELD(lbl_80489F58, s32 *, 0x74), M2C_FIELD(lbl_80489F58, s32 *, 0x78));
+    fn_8027A06C(arg0, lbl_80489F58.unk70, lbl_80489F58.unk74, lbl_80489F58.unk78);
 }
 
 void fn_8027A1A0(void *arg0) {
