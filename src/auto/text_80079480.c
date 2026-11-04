@@ -97,6 +97,18 @@ void *fn_80079800(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80079978(void *arg0, s32 arg1) {
+    M2C_UNK fn_80079A30(void *, s32);
+
+    M2C_FIELD(arg0, s32 *, 0x214) = arg1;
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFF7F);
+    } else {
+        fn_80079A30(arg0, -1);
+        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x80);
+    }
+}
+
 #pragma dont_inline off
 
 void fn_800799D0(void *arg0) {
