@@ -82,11 +82,13 @@ void fn_801DBECC(void *arg0) {
     M2C_UNK fn_800943B0(void *, s32, s32 *);
     s32 sp8;
     s32 temp_r3;
+    void *obj;
 
     temp_r3 = fn_801DD798(arg0);
     if (temp_r3 != M2C_FIELD(arg0, s32 *, 0x1B0)) {
+        obj = (void *) fn_80095D1C(0x1002);
         sp8 = temp_r3;
-        fn_800943B0((void *) fn_80095D1C(0x1002), 0x10021004, &sp8);
+        fn_800943B0(obj, 0x10021004, &sp8);
         M2C_FIELD(arg0, s32 *, 0x1B0) = temp_r3;
     }
 }
