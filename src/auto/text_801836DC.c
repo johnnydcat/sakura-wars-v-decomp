@@ -3618,6 +3618,23 @@ M2C_UNK fn_8019E148(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8019E1B0(void *arg0) {
+    extern const char lbl_803C2878[];
+    extern s32 lbl_8056FFB0;
+    DelObj *owned;
+
+    fn_8000ECA8(lbl_803C2878 + 0x1B);
+    owned = M2C_FIELD(arg0, DelObj **, 0x48);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x48) = NULL;
+    }
+    lbl_8056FFB0 = 0;
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+}
+#pragma cplusplus reset
+
 void fn_8019E5EC(void *arg0) {
     void *fn_80095D1C(s32);
     M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
@@ -7478,7 +7495,7 @@ s32 fn_801BE694(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_801BE6E0(ActorVt *arg0) {
-    if (!(M2C_FIELD(arg0, s32 *, 0xAC) & 0x100)) {
+    if (!(M2C_FIELD(arg0, u32 *, 0xAC) & 0x100)) {
         M2C_FIELD(arg0, s32 *, 0x48) = 2;
         M2C_FIELD(arg0, s32 *, 0xAC) |= 0x120;
         fn_801C16CC(arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x3D4), s32 *, 0x84));
