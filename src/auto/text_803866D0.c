@@ -2619,6 +2619,15 @@ s32 fn_803AD31C(u32 *arg0, u8 *arg1) {
     return 1;
 }
 
+s32 fn_803AD36C(u8 **arg0) {
+    s32 fn_803AD38C(void *, s32);
+
+    if (*arg0 == NULL) {
+        return 0xC0;
+    }
+    return fn_803AD38C(arg0, **arg0);
+}
+
 #pragma push
 #pragma auto_inline off
 s32 fn_803AD38C(void *arg0, s32 arg1) {
