@@ -5949,7 +5949,7 @@ extern "C" void fn_800C23C0(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 void fn_800C2438(void *arg0, s32 arg1, s32 arg2) {
-    void fn_800C26B8(void *, s32, s32);
+    M2C_UNK fn_800C26B8(void *, s32, s32);
     M2C_UNK fn_80379D08(const char *, ...);
     extern const u8 lbl_803B97A8[];
     char buf[0x28];
@@ -5962,8 +5962,7 @@ void fn_800C2438(void *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 **, 0x2C) != NULL) {
         temp_r0 = M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2];
         if (temp_r0 != 0) {
-            if (arg1 == 0) {
-                DebugNop();
+            if (arg1 ? 0 : 1) {
                 return;
             }
             fn_800C3308(arg1, temp_r0);
@@ -5985,8 +5984,8 @@ void fn_800C2588(void *arg0, s32 arg1, s32 arg2) {
         idx = arg2 * 2 + 1;
         temp_r0 = M2C_FIELD(arg0, s32 **, 0x2C)[idx];
         if (temp_r0 != 0) {
-            if (arg1 != 0) {
-            } else {
+            if (arg1 == 0) {
+                DebugNop();
                 return;
             }
             fn_800C3308(arg1, temp_r0);
@@ -7572,32 +7571,32 @@ void fn_800D1F78(void *arg0) {
 #pragma use_lmw_stmw on
 void fn_800D2E1C(void *arg0) {
     struct Src { u8 pad[4]; u8 active; s8 b; u8 c; u8 d; s32 e; };
+    struct Slot { s32 a; s32 b; s32 c; s32 d; };
+    struct Obj { u8 pad[0x150]; struct Slot slots[6][8]; };
     s32 fn_800D63D8(void);
     s32 fn_800D63E4(s32);
+    struct Obj *obj;
     struct Src *src;
-    u8 *slot;
     s32 i;
     s32 j;
 
     fn_800D63D8();
+    obj = arg0;
     for (i = 0; i < 6; i++) {
-        slot = arg0;
         for (j = 0; j < 8; j++) {
             src = (struct Src *) fn_800D63E4(j + i * 8);
             if (src->active != 0) {
-                M2C_FIELD(slot, s32 *, 0x150) = src->b;
-                M2C_FIELD(slot, s32 *, 0x154) = src->e;
-                M2C_FIELD(slot, s32 *, 0x158) = src->c;
-                M2C_FIELD(slot, s32 *, 0x15C) = src->d;
+                obj->slots[i][j].a = src->b;
+                obj->slots[i][j].b = src->e;
+                obj->slots[i][j].c = src->c;
+                obj->slots[i][j].d = src->d;
             } else {
-                M2C_FIELD(slot, s32 *, 0x150) = 0;
-                M2C_FIELD(slot, s32 *, 0x154) = 0;
-                M2C_FIELD(slot, s32 *, 0x158) = 0;
-                M2C_FIELD(slot, s32 *, 0x15C) = 0;
+                obj->slots[i][j].a = 0;
+                obj->slots[i][j].b = 0;
+                obj->slots[i][j].c = 0;
+                obj->slots[i][j].d = 0;
             }
-            slot += 0x10;
         }
-        arg0 = (u8 *) arg0 + 0x80;
     }
 }
 #pragma use_lmw_stmw reset
