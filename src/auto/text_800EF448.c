@@ -9188,6 +9188,19 @@ void *fn_80118A9C(void *arg0) {
     return arg0;
 }
 
+void fn_80118AEC(void *arg0) {
+    M2C_UNK fn_801B2D98(s32, s32, s32);
+    M2C_UNK fn_803ABC68(void *);
+
+    fn_803ABC68(arg0);
+    M2C_FIELD(arg0, s32 *, 0x74)++;
+    if (M2C_FIELD(arg0, s32 *, 0x78) == 0 && M2C_FIELD(arg0, s32 *, 0x74) > 0x5A) {
+        fn_801B2D98(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C), 6, 1);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x4D4) = 1;
+        M2C_FIELD(arg0, s32 *, 0x78) = 1;
+    }
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80119200(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
