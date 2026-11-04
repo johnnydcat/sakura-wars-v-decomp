@@ -212,6 +212,16 @@ s32 fn_802BC670(void) {
     return lbl_805702EC;
 }
 
+u32 fn_802BC7D0(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK level = OSDisableInterrupts();
+    u32 status = *(volatile u16 *) 0xCC00206E & 3;
+
+    OSRestoreInterrupts(level);
+    return status & 1;
+}
+
 s32 fn_802BCB50(void) {
     extern s32 lbl_804A6730[];
     lbl_804A6730[0] = 0;
