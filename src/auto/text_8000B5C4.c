@@ -36,6 +36,10 @@ typedef struct Unk8001D20CEntry {
     f32 unk4;
 } Unk8001D20CEntry;
 
+static inline u32 SwapU32_800537EC(u32 x) {
+    return ABDA_SWAP32(x);
+}
+
 typedef struct Unk803B5D08 {
     u32 a;
     u32 b;
@@ -1062,9 +1066,10 @@ M2C_UNK fn_8000D868(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4D0;
     M2C_FIELD(arg0, s32 *, 0) = 0x54414247;
     if (arg1 != 0) {
+    } else {
+        arg1 = lbl_8056FC50;
         goto over;
     }
-    arg1 = lbl_8056FC50;
 over:
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
@@ -8845,10 +8850,12 @@ void *fn_8003C7E4(void *arg0, s32 arg1) {
 M2C_UNK fn_8003C850(void *arg0) {
     typedef void (*DtorFn)(void *, s32);
     void *child = M2C_FIELD(arg0, void **, 0xA4);
+    void *self;
 
     if (child != NULL) {
-        if (child != NULL) {
-            M2C_FIELD(M2C_FIELD(child, void **, 0x10), DtorFn *, 8)(child, 1);
+        self = child;
+        if (self != NULL) {
+            M2C_FIELD(M2C_FIELD(self, void **, 0x10), DtorFn *, 8)(self, 1);
         }
         M2C_FIELD(arg0, void **, 0xA4) = NULL;
     }
