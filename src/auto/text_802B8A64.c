@@ -3908,19 +3908,16 @@ void fn_80315F90(s32 arg0, s32 arg1) {
 
 void fn_80316030(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern void *__GXData;
-    u32 reg;
-    u32 *p;
     void *gx = __GXData;
+    u32 reg = ((struct { u8 pad[0x180]; u32 tev[16]; } *) gx)->tev[arg0];
 
-    p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x180);
-    reg = *p;
     reg = __rlwimi(reg, arg1, 12, 16, 19);
     reg = __rlwimi(reg, arg2, 8, 20, 23);
     reg = __rlwimi(reg, arg3, 4, 24, 27);
     reg = __rlwimi(reg, arg4, 0, 28, 31);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    *p = reg;
+    ((struct { u8 pad[0x180]; u32 tev[16]; } *) gx)->tev[arg0] = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
