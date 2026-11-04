@@ -15973,6 +15973,21 @@ void *fn_80137D60(s32 arg0) {
     return temp_r3;
 }
 
+void *fn_80137DC4(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_801474CC(void *, s32, s32, s32);
+    M2C_UNK fn_8000ECA8(void *, ...);
+    extern u8 lbl_803FFE1C[];
+    extern const f32 lbl_80572D50;
+
+    fn_801474CC(arg0, arg1, 0xA, arg2);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803FFE1C;
+    M2C_FIELD(arg0, void **, 0x14) = lbl_803FFE1C + 0xC;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572D50;
+    fn_8000ECA8(lbl_803BF418);
+    return arg0;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80137E30(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(void *, ...);
