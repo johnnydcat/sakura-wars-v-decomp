@@ -6366,6 +6366,46 @@ void fn_8035D820(void *arg0, u16 arg1) {
     OSRestoreInterrupts(level);
 }
 
+void fn_8035D890(void *arg0, void *arg1) {
+    s32 OSDisableInterrupts(void);
+    s32 OSRestoreInterrupts(s32);
+    s32 enabled;
+
+    enabled = OSDisableInterrupts();
+    M2C_FIELD(arg0, u32 *, 0x96) = M2C_FIELD(arg1, u32 *, 0);
+    M2C_FIELD(arg0, u32 *, 0x9A) = M2C_FIELD(arg1, u32 *, 4);
+    M2C_FIELD(arg0, u32 *, 0x9E) = M2C_FIELD(arg1, u32 *, 8);
+    M2C_FIELD(arg0, u32 *, 0xA2) = M2C_FIELD(arg1, u32 *, 0xC);
+    switch (M2C_FIELD(arg1, u16 *, 2)) {
+    case 10:
+        M2C_FIELD(arg0, u32 *, 0xA6) = 0;
+        M2C_FIELD(arg0, u32 *, 0xAA) = 0;
+        M2C_FIELD(arg0, u32 *, 0xAE) = 0;
+        M2C_FIELD(arg0, u32 *, 0xB2) = 0;
+        M2C_FIELD(arg0, u32 *, 0xB6) = 0;
+        M2C_FIELD(arg0, u32 *, 0xBA) = 0;
+        M2C_FIELD(arg0, u32 *, 0xBE) = 0;
+        M2C_FIELD(arg0, u32 *, 0xC2) = 0;
+        M2C_FIELD(arg0, u32 *, 0xC6) = 0x08000000;
+        M2C_FIELD(arg0, u32 *, 0xCA) = 0;
+        break;
+    case 25:
+        M2C_FIELD(arg0, u32 *, 0xA6) = 0;
+        M2C_FIELD(arg0, u32 *, 0xAA) = 0;
+        M2C_FIELD(arg0, u32 *, 0xAE) = 0;
+        M2C_FIELD(arg0, u32 *, 0xB2) = 0;
+        M2C_FIELD(arg0, u32 *, 0xB6) = 0;
+        M2C_FIELD(arg0, u32 *, 0xBA) = 0;
+        M2C_FIELD(arg0, u32 *, 0xBE) = 0;
+        M2C_FIELD(arg0, u32 *, 0xC2) = 0;
+        M2C_FIELD(arg0, u32 *, 0xC6) = 0x01000000;
+        M2C_FIELD(arg0, u32 *, 0xCA) = 0;
+        break;
+    }
+    M2C_FIELD(arg0, u32 *, 0x1C) = (M2C_FIELD(arg0, u32 *, 0x1C) & ~0x7800) | 0x8400;
+    OSRestoreInterrupts(enabled);
+}
+
 void fn_8035D980(void *arg0, u16 *arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
