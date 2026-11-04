@@ -9,6 +9,15 @@ typedef struct VaListStruct {
     char *reg_save_area;
 } VaListStruct;
 
+s32 fn_80214BA0(void *arg0, s32 len, s32 dir);
+
+static inline s32 fn_8021524C_send(s32 data) {
+    s32 err = fn_80214BA0(&data, 4, 1) == 0;
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
+    return err;
+}
+
 void *fn_80214310(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void *fn_8001787C(s32);
@@ -190,6 +199,28 @@ void fn_80214E88(void) {
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
     *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
+}
+
+s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
+    s32 data;
+    s32 cmd;
+    s32 err;
+
+    cmd = arg0;
+    *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
+    err = fn_80214BA0(&cmd, 4, 1) == 0;
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
+    while (arg2 > 0) {
+        err |= fn_80214BA0(&data, 4, 0) == 0;
+        while (*(volatile u32 *)0xCD006834 & 1) {
+        }
+        arg2 -= 4;
+        *arg1 = data;
+        arg1++;
+    }
+    *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
+    return err == 0;
 }
 
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
