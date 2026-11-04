@@ -212,6 +212,58 @@ s32 fn_802BC670(void) {
     return lbl_805702EC;
 }
 
+u32 fn_802BC680(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern void *lbl_805702B4;
+    void *tm = lbl_805702B4;
+    M2C_UNK level = OSDisableInterrupts();
+    u32 hcount;
+    u32 vcount0;
+    u32 vcount;
+    u32 line;
+
+    vcount = *(volatile u16 *) 0xCC00202C & 0x7FF;
+    do {
+        vcount0 = vcount;
+        hcount = *(volatile u16 *) 0xCC00202E & 0x7FF;
+        vcount = *(volatile u16 *) 0xCC00202C & 0x7FF;
+    } while (vcount0 != vcount);
+    line = ((vcount - 1) << 1) + (hcount - 1) / M2C_FIELD(lbl_805702B4, u16 *, 0x1A);
+    OSRestoreInterrupts(level);
+    if (line >= M2C_FIELD(tm, u16 *, 0x18)) {
+        line -= M2C_FIELD(tm, u16 *, 0x18);
+    }
+    return line >> 1;
+}
+
+u32 VIGetTvFormat(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern u32 CurrTvMode_805702B0;
+    M2C_UNK level = OSDisableInterrupts();
+    u32 format = CurrTvMode_805702B0;
+
+    switch (format) {
+    case 0:
+    case 3:
+    case 6:
+    case 7:
+    case 8:
+        format = 0;
+        break;
+    case 1:
+    case 4:
+        format = 1;
+        break;
+    case 2:
+    case 5:
+        break;
+    }
+    OSRestoreInterrupts(level);
+    return format;
+}
+
 s32 fn_802BC770(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -316,6 +368,20 @@ void __VISetRGBModeImm(void) {
     buf[1] = 3;
     fn_802BCF60(0xE0, buf, 2);
     fn_802BCB80(2);
+}
+
+void fn_802BF030(s32 arg0, s32 arg1) {
+    M2C_UNK fn_802C6AC0(s32, void *, s32, void (*)(s32, s32));
+    void fn_802BEE30(s32, s32);
+    extern u8 lbl_804A6B90[];
+    extern u8 lbl_8057032C;
+    extern u8 lbl_8057032D;
+
+    if (arg1 == 0) {
+        lbl_804A6B90[1] = lbl_8057032D;
+        lbl_8057032C = 0;
+        fn_802C6AC0(3, &lbl_8057032C, 0x20, fn_802BEE30);
+    }
 }
 
 s32 fn_802BF460(void) {
@@ -3038,6 +3104,28 @@ void fn_803155E0(u32 arg0, u32 arg1) {
     gx->bpSentNot = 0;
 }
 
+void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
+    extern void *__GXData;
+    void *gx;
+    u32 reg;
+
+    reg = 0;
+    reg = __rlwimi(reg, arg1, 0, 30, 31);
+    reg = __rlwimi(reg, arg2, 2, 28, 29);
+    reg = __rlwimi(reg, arg3, 4, 25, 27);
+    reg = __rlwimi(reg, arg9, 7, 23, 24);
+    reg = __rlwimi(reg, arg4, 9, 19, 22);
+    reg = __rlwimi(reg, arg5, 13, 16, 18);
+    reg = __rlwimi(reg, arg6, 16, 13, 15);
+    reg = __rlwimi(reg, arg8, 19, 12, 12);
+    reg = __rlwimi(reg, arg7, 20, 11, 11);
+    reg = __rlwimi(reg, arg0 + 0x10, 24, 0, 7);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    gx = __GXData;
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 M2C_UNK fn_80315EB0(M2C_UNK arg0) {
     extern void *__GXData;
     void *gx = __GXData;
@@ -3079,6 +3167,7 @@ void __GXFlushTextureState(void) {
 void fn_80315F90(s32 arg0, s32 arg1) {
     extern u32 lbl_80422730[4][5];
     extern void *__GXData;
+    u32 (*tbl)[5] = lbl_80422730;
     void *gx;
     u8 *regs;
     u32 *a;
@@ -3086,11 +3175,11 @@ void fn_80315F90(s32 arg0, s32 arg1) {
     u32 reg;
 
     if (arg0 == 0) {
-        a = &lbl_80422730[0][arg1];
-        b = &lbl_80422730[2][arg1];
+        a = &tbl[0][arg1];
+        b = &tbl[2][arg1];
     } else {
-        a = &lbl_80422730[1][arg1];
-        b = &lbl_80422730[3][arg1];
+        a = &tbl[1][arg1];
+        b = &tbl[3][arg1];
     }
     gx = __GXData;
     regs = (u8 *) gx + arg0 * 4;
@@ -4927,13 +5016,14 @@ void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
     i = 0;
     hdr = M2C_FIELD(arg0, void **, 0xC);
     table = (s32 *)((u8 *)hdr + M2C_FIELD(hdr, s32 *, 0x10));
-    for (; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), u16 *, 0xE); i++) {
-        void *entry = (u8 *)M2C_FIELD(arg0, void **, 0xC) + table[i];
-        if (M2C_FIELD(entry, u8 *, 0x15) == 1 && fn_80325150(&arg1->list) != 0) {
-            void *slot = (u8 *)M2C_FIELD(arg0, void **, 0x18) + i * 16;
-            M2C_FIELD(slot, void **, 8) = arg0;
-            M2C_FIELD(slot, u16 *, 0xC) = i;
-            fn_8032A120(arg1, (u8 *)M2C_FIELD(arg0, void **, 0x18) + i * 16);
+    for (; i < M2C_FIELD(hdr = M2C_FIELD(arg0, void **, 0xC), u16 *, 0xE); i++) {
+        hdr = (u8 *)hdr + table[i];
+        if (M2C_FIELD(hdr, u8 *, 0x15) == 1 && fn_80325150(&arg1->list) != 0) {
+            s32 off = i * 16;
+            hdr = (u8 *)M2C_FIELD(arg0, void **, 0x18) + off;
+            M2C_FIELD(hdr, void **, 8) = arg0;
+            M2C_FIELD(hdr, u16 *, 0xC) = i;
+            fn_8032A120(arg1, (u8 *)M2C_FIELD(arg0, void **, 0x18) + off);
         }
     }
 }
