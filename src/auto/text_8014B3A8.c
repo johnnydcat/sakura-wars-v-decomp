@@ -454,7 +454,7 @@ s32 fn_8014D488(void *arg0, s32 arg1) {
 
 s32 fn_8014D518(void *arg0, s32 arg1) {
     M2C_UNK fn_8014B810(void *, s32, s32, s32);
-    M2C_UNK fn_8014D564(void *);
+    void fn_8014D564(void *);
 
     fn_8014B810(arg0, 0x10, arg1, 0);
     fn_8014D564(arg0);
