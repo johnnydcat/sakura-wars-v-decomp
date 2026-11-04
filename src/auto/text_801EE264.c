@@ -50,6 +50,33 @@ typedef struct {
 } Variant;
 
 
+void *fn_801EE264(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800177E8();
+    M2C_UNK fn_803AD26C(void *);
+    extern M2C_UNK lbl_80408A00[14];
+
+    fn_800177E8();
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80408A00;
+    fn_803AD26C((u8 *)arg0 + 0x48);
+    M2C_FIELD(arg0, s32 *, 0x34) = arg1;
+    M2C_FIELD(arg0, s32 *, 0) = 0x56454D41;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = arg2;
+    if (arg2 == 0x63) {
+        M2C_FIELD(arg0, s32 *, 0x44) = 0x15;
+    }
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    M2C_FIELD(arg0, s32 *, 4) &= ~0x20000000;
+    return arg0;
+}
+
 u32 fn_801EEAF0(void *arg0, void **arg1) {
     typedef union {
         u64 v;
