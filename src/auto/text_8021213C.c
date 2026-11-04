@@ -3,6 +3,17 @@
 
 #pragma function_align 4
 
+typedef struct Entry80212C0C {
+    s32 id;
+    s32 data;
+} Entry80212C0C;
+
+typedef struct Owner80212C0C {
+    u8 pad[0x94];
+    Entry80212C0C entries[8];
+    s32 count;
+} Owner80212C0C;
+
 typedef struct Slot8021213C {
     s32 unk0;
     void *p;
@@ -167,6 +178,44 @@ void fn_8021291C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xD4) = 0;
     fn_80212DBC(arg0);
 }
+
+#pragma use_lmw_stmw on
+void fn_80212C0C(void *arg0, s32 arg1) {
+    typedef struct Entry {
+        s32 id;
+        s32 data;
+    } Entry;
+    typedef struct Owner {
+        u8 pad[0x94];
+        Entry entries[8];
+        s32 count;
+    } Owner;
+    M2C_UNK fn_80011F78(s32);
+    void fn_8037EDD0(void *, void *, s32);
+    Owner *obj = arg0;
+    s32 i;
+    s32 id;
+    s32 data;
+
+    i = 0;
+    while (i < obj->count) {
+        if (arg1 == obj->entries[i].id || arg1 < 0) {
+            fn_80011F78(obj->entries[i].data);
+            if (i < obj->count - 1) {
+                id = obj->entries[i].id;
+                data = obj->entries[i].data;
+                fn_8037EDD0(&obj->entries[i], &obj->entries[obj->count - 1], 8);
+                obj->entries[obj->count - 1].id = id;
+                obj->entries[obj->count - 1].data = data;
+                obj->count--;
+                continue;
+            }
+            obj->count--;
+        }
+        i++;
+    }
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_80212CD8(void *arg0, s32 arg1) {
     s32 fn_80011FA0(s32);
