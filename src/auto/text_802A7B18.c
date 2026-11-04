@@ -48,7 +48,6 @@ extern "C" s32 fn_802A7B20();
 extern "C" M2C_UNK fn_8029CD70(void *, void *, s32);
 #pragma cplusplus reset
 
-#pragma cplusplus on
 s32 fn_802A7B20(void) {
     M2C_UNK OSInitThreadQueue(void *);
     M2C_UNK __register_global_object(void *, void *, void *);
@@ -101,6 +100,7 @@ void *fn_802A7BE0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
 extern "C" s32 fn_802A7E90(void *arg0) {
     struct Self {
         u8 pad0[0x320];
