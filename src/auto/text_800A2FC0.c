@@ -72,6 +72,12 @@ void fn_800A3484(s32 arg0) {
     fn_800A34E4(arg0, (u8 *) lbl_803B8C08 + 0x20);
 }
 
+void fn_800A3494(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800A3568();
+    extern s32 lbl_803B8C08[12];
+    fn_800A3568(arg0, (u8 *) lbl_803B8C08 + 0x20, arg1, arg2);
+}
+
 void fn_800A34AC(void *arg0, s32 arg1) {
     M2C_UNK fn_800A375C(void *, s32 *, s32);
     extern s32 lbl_803B8C08[12];
