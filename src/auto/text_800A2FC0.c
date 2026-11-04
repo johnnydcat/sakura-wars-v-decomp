@@ -4188,6 +4188,27 @@ s32 *fn_800BE548(s32 *arg0, s32 arg1) {
     return NULL;
 }
 
+s32 *fn_800BE5A4(s32 *arg0) {
+    u32 x;
+    u32 y;
+    s32 *cur;
+
+    if (arg0 == NULL) {
+        return NULL;
+    }
+    x = arg0[2];
+    y = arg0[1];
+    cur = (s32 *) ((u32) (((y << 24) | ((y << 8) & 0xFF0000) | ((y >> 8) & 0xFF00) | (y >> 24)) + (((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) + (u8 *) arg0) + 0xF) & ~0xF);
+    while (*cur != 0x454F4643) {
+        if (cur[0] == 0 && (x = cur[1], ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) == 0) && (x = cur[2], ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) == 0)) {
+            cur += 4;
+        } else {
+            return cur;
+        }
+    }
+    return NULL;
+}
+
 s32 fn_800BE65C(s32 *arg0) {
     s32 *fn_800BE5A4(s32 *);
     s32 count;
@@ -5963,6 +5984,20 @@ void fn_800D3E9C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x54) = 7;
     }
     fn_800D3830(arg0);
+}
+
+void fn_800D3F40(void *arg0) {
+    M2C_UNK fn_800D3C6C(void *, s32);
+    void fn_800D3DE4(s32, s32);
+    s32 temp_r0;
+
+    fn_800D3DE4((s32) arg0, 0);
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x58) - 1;
+    M2C_FIELD(arg0, s32 *, 0x58) = temp_r0;
+    if (temp_r0 < 0) {
+        M2C_FIELD(arg0, s32 *, 0x58) = 5;
+    }
+    fn_800D3C6C(arg0, 0);
 }
 
 void fn_800D4190(void) {
