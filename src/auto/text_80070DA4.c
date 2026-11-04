@@ -254,6 +254,35 @@ void *fn_800719DC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80071A54(void *arg0) {
+    M2C_UNK fn_8037D0E8(void *, s32);
+    extern const f32 lbl_80571838;
+    s32 zero;
+    u8 *list;
+    s32 off;
+    s32 i;
+    void *ref;
+    f32 fz;
+
+    if (M2C_FIELD(arg0, void **, 0x368) != NULL) {
+        fz = lbl_80571838;
+        zero = 0;
+        for (i = 0, off = 0; i < (M2C_FIELD(arg0, s32 *, 0x36C) + 2) * M2C_FIELD(arg0, s32 *, 0x370); i++) {
+            list = M2C_FIELD(arg0, u8 **, 0x368);
+            ref = *(void **) (list + off);
+            if (ref != NULL) {
+                if (--M2C_FIELD(ref, s32 *, 8) == 0) {
+                    fn_8037D0E8(ref, 0);
+                }
+            }
+            *(s32 *) (list + off) = zero;
+            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x368) + off, f32 *, 4) = fz;
+            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x368) + off, s32 *, 8) = zero;
+            off += 0xC;
+        }
+    }
+}
+
 void fn_80071B18(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x254) = 0;
     M2C_FIELD(arg0, s32 *, 0x258) = 0;
