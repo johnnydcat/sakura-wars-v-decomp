@@ -1,6 +1,21 @@
 /* Functions from 0x801FF218 to 0x801FF768, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct VTable {
+    u8 pad[0x34];
+    void (*destroy)(void *);
+} VTable;
+
+typedef struct VObject {
+    u8 pad0[0x10];
+    VTable *vtable;
+} VObject;
+
+typedef struct VOwner {
+    u8 pad0[0x94];
+    VObject *child;
+} VOwner;
+
 void *fn_801FF218(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801FF2DC();
