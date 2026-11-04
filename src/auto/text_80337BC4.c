@@ -917,19 +917,6 @@ void DCInvalidateRange(void *arg0, u32 arg1) {
     }
 }
 
-void ICInvalidateRange(void *addr, u32 len) {
-    u32 n;
-
-    if (len > 0) {
-        n = (len + ((u32) addr & 0x1F) + 0x1F) >> 5;
-        do {
-            __icbi(addr, 0);
-            addr = (u8 *) addr + 0x20;
-        } while (--n != 0);
-        __sync();
-        __isync();
-    }
-}
 
 s32 ICFlashInvalidate(void) {
     M2C_ERROR(/* unknown instruction: mtspr HID0, $r3 */);
@@ -1135,6 +1122,20 @@ s32 __OSClearRTCFlags(void) {
     temp_r31 = temp_r31_5 | (EXIDeselect(0) == 0);
     EXIUnlock(0);
     return temp_r31 == 0;
+}
+
+void __OSInitSystemCall(void) {
+    extern u8 __OSSystemCallVectorStart[];
+    extern u8 __OSSystemCallVectorEnd[];
+    M2C_UNK memcpy(void *, void *, s32);
+    M2C_UNK DCFlushRangeNoSync(void *, u32);
+    void ICInvalidateRange(void *, u32);
+    void *addr = (void *) 0x80000C00;
+
+    memcpy(addr, __OSSystemCallVectorStart, __OSSystemCallVectorEnd - __OSSystemCallVectorStart);
+    DCFlushRangeNoSync(addr, 0x100);
+    __sync();
+    ICInvalidateRange(addr, 0x100);
 }
 
 void fn_803531A0(void) {
