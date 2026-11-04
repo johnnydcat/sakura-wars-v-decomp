@@ -6864,7 +6864,7 @@ extern "C" void fn_8010BF38(void *arg0) {
     extern const f32 lbl_80572758;
 
     fn_8010C0B4(arg0);
-    M2C_FIELD(arg0, ActorVtB **, 0x4C)->v47(0x19);
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x19);
     fn_801A5B18(M2C_FIELD(arg0, void **, 0x4C), 5, 0, 0, 1, lbl_80572758);
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x44);
     ((void (*)(void *)) fn_8018CC3C)(arg0);
