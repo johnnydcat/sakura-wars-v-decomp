@@ -231,6 +231,7 @@ s32 fn_802977C0(s32 arg0, s32 arg1) {
     return (arg1 + 0x10) * 0x48;
 }
 
+#pragma dont_inline on
 void fn_802977D0(u8 *arg0, u8 *arg1, u32 arg2) {
     void *fn_80294920(void *);
     M2C_UNK fn_802B1930(void *, void **, void *);
@@ -456,6 +457,30 @@ void fn_80299C80(void *arg0, f32 farg0) {
         var_f1 = lbl_80575024;
     }
     M2C_FIELD(arg0, f32 *, 0xB0) = var_f1;
+}
+
+void fn_80299CA0(void *arg0, s32 arg1, f32 arg2) {
+    extern f32 lbl_80575024;
+    s32 max;
+    s32 cur;
+    f32 start;
+    f32 value;
+
+    if (arg2 < lbl_80575024) {
+        arg2 = lbl_80575024;
+    }
+    max = M2C_FIELD(arg0, s32 *, 0xA8);
+    cur = M2C_FIELD(arg0, s32 *, 0xAC);
+    if (cur >= max) {
+        value = M2C_FIELD(arg0, f32 *, 0xA4);
+    } else {
+        start = M2C_FIELD(arg0, f32 *, 0xA0);
+        value = start + ((f32) cur * (M2C_FIELD(arg0, f32 *, 0xA4) - start)) / (f32) max;
+    }
+    M2C_FIELD(arg0, f32 *, 0xA0) = value;
+    M2C_FIELD(arg0, f32 *, 0xA4) = arg2;
+    M2C_FIELD(arg0, s32 *, 0xA8) = arg1;
+    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
 }
 
 void fn_80299EF4(void) {
