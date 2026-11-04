@@ -2079,6 +2079,21 @@ void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
     fn_80345F70(arg1, arg2, arg0);
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_8039E2BC(s32 arg0, s32 arg1) {
+    f32 *m = (f32 *)arg0;
+    f32 *v = (f32 *)arg1;
+    f32 y = v[1];
+    f32 x = v[0];
+    f32 z = v[2];
+
+    m[3] += x * m[0] + y * m[1] + z * m[2];
+    m[7] += x * m[4] + y * m[5] + z * m[6];
+    m[11] += x * m[8] + y * m[9] + z * m[10];
+}
+#pragma pop
+
 void fn_8039E338(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039E2BC(s32, s32);
     void fn_8039E270(void);
@@ -3984,6 +3999,13 @@ void fn_803AC664(s32 arg0, s32 arg1, ...) {
     ap->reg_save_area = (char *) &ap - 0x60;
     fn_803AC6F0(arg0, arg1, p);
     va_end(ap);
+}
+
+void fn_803AD000(void *arg0) {
+    extern u8 lbl_80439F84[];
+    M2C_FIELD(arg0, u8 **, 0) = lbl_80439F84;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
 void *fn_803AD01C(void *arg0, s32 arg1) {
