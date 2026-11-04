@@ -5343,6 +5343,7 @@ s32 fn_8037BE24(s32 arg0) {
     s32 fn_8037A844(void *);
     Cmd12 cmd;
     s32 ret;
+    s32 failed;
 
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
     M2C_FIELD(arg0, s32 *, 4) &= ~0x40000000;
@@ -5354,8 +5355,8 @@ s32 fn_8037BE24(s32 arg0) {
     if (ret == 0) {
         M2C_FIELD(arg0, s32 *, 4) &= ~0x80000000;
     }
-    ret = M2C_FIELD(arg0, s32 *, 4) & 0x40000000;
-    return ret == 0;
+    failed = M2C_FIELD(arg0, s32 *, 4) & 0x40000000;
+    return !failed;
 }
 
 s32 fn_8037BED4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
