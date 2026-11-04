@@ -3536,11 +3536,11 @@ void fn_8019B844(void *arg0) {
 }
 
 void fn_8019C63C(void *arg0) {
-    void fn_8019D2FC();
+    void fn_8019D2FC(void *);
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20000000)) {
         return;
     }
-    fn_8019D2FC();
+    fn_8019D2FC(arg0);
 }
 
 #pragma dont_inline on
@@ -4911,21 +4911,19 @@ void fn_801A1230(s32 arg0, u32 arg1) {
 
 s32 fn_801A1444(void *arg0, s32 arg1) {
     s32 fn_80012194(s32);
-    extern struct Tables {
-        s32 a[0x20];
-        s32 b[0x16];
-        s32 c[1];
-    } lbl_803C2A90;
-    struct Tables *base;
+    extern s32 lbl_803C2A90[];
+    s32 *base;
     s32 *table;
     s32 *found;
+    s32 kind;
 
-    base = &lbl_803C2A90;
+    kind = M2C_FIELD(arg0, s32 *, 0x4C);
+    base = lbl_803C2A90;
     table = NULL;
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-        table = base->a;
-    } else if (M2C_FIELD(arg0, u32 *, 0x4C) == 1) {
-        table = base->c;
+    if (kind == 0) {
+        table = base + 0;
+    } else if ((u32)kind == 1) {
+        table = (s32 *)((u8 *)base + 0xD8);
     }
     arg1 += fn_80012194(M2C_FIELD(arg0, s32 *, 0x118));
     found = fn_801A0478(arg1, table);
@@ -4934,7 +4932,7 @@ s32 fn_801A1444(void *arg0, s32 arg1) {
     }
     table = NULL;
     if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-        table = base->b;
+        table = (s32 *)((u8 *)base + 0x80);
     }
     found = fn_801A0478(arg1, table);
     if (found != NULL) {
