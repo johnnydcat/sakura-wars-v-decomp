@@ -49,6 +49,16 @@ typedef struct {
     s32 unk8;
 } Triple80425448;
 
+typedef struct {
+    u16 unk0;
+    s8 unk2;
+} Pack803318B0;
+
+static inline void UnpackPack803318B0(Pack803318B0 *out, u32 v) {
+    out->unk0 = v >> 16;
+    out->unk2 = v >> 8;
+}
+
 extern Triple80425448 lbl_80425448;
 extern u8 lbl_80425458[];
 extern u8 lbl_804254B0[];
@@ -114,6 +124,28 @@ typedef struct SpriteInfo {
 } SpriteInfo;
 
 #pragma dont_inline on
+f32 fn_8032F250(f32 arg0) {
+    typedef struct {
+        f32 a;
+        f32 b;
+        f32 c;
+        f32 d;
+    } SinEntry;
+    extern const f32 lbl_803D84D0[];
+    extern SinEntry lbl_80424220[];
+    f32 x;
+    f32 limit;
+    u16 i;
+
+    x = __fabsf(arg0);
+    limit = lbl_803D84D0[0];
+    while (x >= limit) {
+        x -= limit;
+    }
+    i = x;
+    return lbl_80424220[(u8) i].b + (x - (f32) i) * lbl_80424220[(u8) i].d;
+}
+
 s32 fn_8032F480(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     if (M2C_FIELD(arg0, u32 *, 0) != arg1) {
         return 0;
@@ -280,6 +312,30 @@ f32 fn_80330A70(void *arg0) {
 #pragma dont_inline on
 f32 fn_80330A80(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x30);
+}
+
+void fn_80331020(void *arg0, s32 arg1) {
+    typedef struct {
+        s32 a;
+        s32 b;
+        s32 c;
+    } Triple;
+    extern Triple lbl_80425338[4];
+
+    switch (arg1) {
+    case 0:
+        *(Triple *) ((u8 *) arg0 + 4) = lbl_80425338[0];
+        return;
+    case 1:
+        *(Triple *) ((u8 *) arg0 + 4) = lbl_80425338[1];
+        return;
+    case 2:
+        *(Triple *) ((u8 *) arg0 + 4) = lbl_80425338[2];
+        return;
+    default:
+        *(Triple *) ((u8 *) arg0 + 4) = lbl_80425338[3];
+        return;
+    }
 }
 
 void *fn_803310D0(void *arg0, s32 arg1) {
@@ -562,6 +618,18 @@ extern "C" s8 fn_803318B0(VObj80331 *arg0) {
     s.b = v >> 8;
     return p->b;
 }
+
+void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
+    M2C_UNK fn_80331B90(void *, s32, u32);
+    u16 glyph;
+
+    glyph = fn_80331800(arg0, arg2);
+    if (glyph == 0xFFFF) {
+        glyph = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2);
+    }
+    fn_80331B90(arg0, arg1, glyph);
+}
+
 #pragma cplusplus reset
 
 u8 fn_80331AB0(void *arg0) {
