@@ -11083,7 +11083,7 @@ s32 fn_8027975C(void *arg0) {
 }
 
 s32 fn_802797E0(void *arg0) {
-    M2C_UNK fn_80257E4C();
+    void fn_80257E4C();
     s32 temp;
 
     temp = *M2C_FIELD(arg0, s32 **, 0x2068);
