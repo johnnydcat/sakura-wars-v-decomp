@@ -469,6 +469,39 @@ void fn_802A2CD0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = (s32) (arg1 + 8);
 }
 
+s32 fn_802A2CE0(const FileView *arg0, u32 arg1) {
+    const FileRefTable *table;
+    const u8 *e;
+    s32 kind;
+
+    table = fn_802AFB70(*(const u8 *)arg0->header, M2C_FIELD(arg0->header, s32 *, 4), arg0->header);
+    if (table == NULL) {
+        return 0;
+    }
+    if (arg1 >= table->count) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, u16 *, 6) >= 0x101) {
+        e = fn_802AFB70(table->refs[arg1].type, table->refs[arg1].offset, arg0->header);
+        if (e == NULL) {
+            return 0;
+        }
+        kind = e[0x16];
+    } else {
+        kind = M2C_FIELD(&table->refs[arg1], u8 *, 1);
+    }
+    switch (kind) {
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    default:
+        return 0;
+    }
+}
+
 s32 fn_802A3100(const FileView *arg0, s32 arg1, void *arg2) {
     typedef struct {
         u8 kind;
