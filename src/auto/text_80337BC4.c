@@ -1168,6 +1168,17 @@ void fn_80353510(void *arg0) {
     M2C_FIELD(arg0, void **, 0x2DC) = NULL;
 }
 
+void fn_80353770(void *arg0, s32 arg1) {
+    void *fn_803535C0(void *, s32);
+
+    do {
+        if (M2C_FIELD(arg0, s32 *, 0x2CC) > 0 || M2C_FIELD(arg0, s32 *, 0x2D0) <= arg1) {
+            break;
+        }
+        arg0 = fn_803535C0(arg0, arg1);
+    } while (arg0 != NULL);
+}
+
 void __OSReschedule(void) {
     extern s32 RunQueueHint_8057077C;
     void *SelectThread(s32);
@@ -2765,6 +2776,26 @@ void *fn_80364104(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+u8 *fn_80365348(u8 *arg0, u32 arg1) {
+    u8 *base = M2C_FIELD(arg0, u8 **, 0xDAC);
+    u8 *ret;
+    u32 *entry;
+
+    if (base == NULL || M2C_FIELD(arg0, s32 *, 0xDB0) == 0) {
+        return NULL;
+    }
+    ret = NULL;
+    entry = M2C_FIELD(arg0, u32 **, 0xDB8) + M2C_FIELD(arg0, u32 **, 0xDBC)[arg1 % M2C_FIELD(arg0, u32 *, 0xDD0)] * 2;
+    while (entry[0] != 0 || entry[1] != 0) {
+        if (arg1 == entry[0]) {
+            ret = base + entry[1] + 0x10;
+            break;
+        }
+        entry += 2;
+    }
+    return ret;
 }
 
 u8 fn_803653D4(void *arg0, u32 arg1) {
