@@ -1371,8 +1371,8 @@ void fn_800AA680(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void fn_800AA6C8(void *arg0) {
     M2C_UNK fn_8039E270();
-    u32 i;
     s32 offset;
+    u32 i;
 
     fn_8039E270((u8 *) arg0 + 0x20);
     offset = 0;
@@ -2835,19 +2835,17 @@ void *fn_800B784C(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; 
     s32 fn_8000D7B8(s32);
     s32 fn_80215470(s32, s32, s32, s32, s32);
     extern u8 lbl_803EC4A8[];
-    extern f32 lbl_80571E00;
-    s32 mem;
+    extern const f32 lbl_80571E00;
 
-    arg0->unk4 = 0;
     arg0->unk0 = 0x45534142;
+    arg0->unk4 = 0;
     arg0->unk8 = 0;
     arg0->unkC = 0;
     arg0->unk10 = lbl_803EC4A8;
     arg0->unk18 = arg1;
     arg0->unk1C = 0;
-    mem = fn_80215470(fn_8000D7B8(arg1 * 0x4C + 0x10), 0, 0, 0x4C, arg1);
+    arg0->unk14 = fn_80215470(fn_8000D7B8(arg1 * 0x4C + 0x10), 0, 0, 0x4C, arg1);
     arg0->unk20 = lbl_80571E00;
-    arg0->unk14 = mem;
     arg0->unk0 = 0x45475047;
     return arg0;
 }
@@ -2862,14 +2860,9 @@ void *fn_800B78EC(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         temp_r5 = M2C_FIELD(arg0, s32 *, 0x14);
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EC4A8;
-        if (temp_r5 == 0) {
-            goto skip;
+        if (temp_r5 != 0) {
+            fn_8000D82C(temp_r5 - 0x10);
         }
-        if (temp_r5 == 0) {
-            goto skip;
-        }
-        fn_8000D82C(temp_r5 - 0x10);
-skip:
         if (arg0 != NULL) {
             M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
             M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
@@ -2887,7 +2880,7 @@ s32 fn_800B7C78(void *arg0, f32 farg0) {
         f32 unk4;
         u8 pad8[0x44];
     } Entry;
-    extern f32 lbl_80571E00;
+    extern const f32 lbl_80571E00;
     s32 i;
     f32 t;
 
@@ -2903,7 +2896,7 @@ s32 fn_800B7C78(void *arg0, f32 farg0) {
 
 s32 fn_800B81E0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     s32 fn_803A0C8C(s32, s32, f32);
-    extern f32 lbl_80571E00;
+    extern const f32 lbl_80571E00;
     extern f32 lbl_80571E18;
     f32 var_f1;
 
