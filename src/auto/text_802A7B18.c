@@ -10,7 +10,8 @@ static inline s32 *GetBankSlot(void *obj, s32 index) {
     if (index >= 0x10) {
         return NULL;
     }
-    return (s32 *) ((char *) obj + index * 0x34 + 0x818);
+    obj = (char *) obj + index * 0x34;
+    return &M2C_FIELD(obj, s32 *, 0x818);
 }
 
 static inline s32 *GetChannelSlot(void *obj, char *entry, s32 ch) {
@@ -209,8 +210,9 @@ void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
 
 s32 OSRestoreInterrupts(s32);
 s32 fn_802A81A0(BitPool *arg0) {
-    s32 result;
-    u32 bits;
+    s32 offset;
+    u8 bits;
+    u8 *p;
     s32 level;
     s32 count;
     s32 i;
@@ -224,15 +226,16 @@ s32 fn_802A81A0(BitPool *arg0) {
     }
     count = ((arg0->capacity + 7) & ~7) / 8;
     for (i = 0; i < count; i++) {
-        bits = arg0->bits[i];
+        p = &arg0->bits[i];
+        bits = *p;
         if (bits != 0xFF) {
             mask = 1;
             for (j = 0; j < 8; j++) {
                 if ((bits & mask) == 0) {
-                    arg0->bits[i] |= mask;
-                    result = arg0->elemSize * (j + i * 8);
+                    *p |= mask;
+                    offset = arg0->elemSize * (j + i * 8);
                     arg0->used++;
-                    arg0 = (BitPool *)(result + arg0->base);
+                    arg0 = (BitPool *)(offset + arg0->base);
                     OSRestoreInterrupts(level);
                     return (s32)arg0;
                 }
@@ -317,10 +320,12 @@ void *fn_802A8CA0(void *arg0) {
     extern u8 lbl_805701C0;
     Self *self;
     s32 zero;
+    void *vtbl;
 
     self = arg0;
     fn_80298840(self);
     zero = 0;
+    vtbl = fn_802AB4B0;
     M2C_FIELD(self, void **, 0) = lbl_80415E00;
     M2C_FIELD(self, s32 *, 0xB4) = zero;
     M2C_FIELD(self, s32 *, 0xB8) = zero;
@@ -337,7 +342,7 @@ void *fn_802A8CA0(void *arg0) {
     M2C_FIELD(self, s32 *, 0x174) = zero;
     self->tail = self->head = &self->head;
     self->count = zero;
-    fn_80215630(self->pool, fn_802AB4B0, fn_802A8DF0, 0x34, 0x20);
+    fn_80215630(self->pool, vtbl, fn_802A8DF0, 0x34, 0x20);
     M2C_FIELD(self, s32 *, 0x808) = zero;
     if (lbl_805701C0 == 0) {
         fn_80351990(lbl_804A6520);
@@ -479,27 +484,31 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
 
 void fn_802AAD60(void *arg0, s32 arg1) {
     M2C_UNK fn_802ADC90(void *, s32, s32, s32);
+    s32 a1;
+    void *a0;
     s32 level;
     char *entry;
     s32 j;
     void *obj;
     s32 i;
 
+    a0 = arg0;
+    a1 = arg1;
     level = OSDisableInterrupts();
-    entry = (char *) arg0 + 0xB58;
-    for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x80C); j++) {
+    entry = (char *) a0 + 0xB58;
+    for (j = 0; j < M2C_FIELD(a0, s32 *, 0x80C); j++) {
         if (*(u8 *) entry != 0) {
             obj = M2C_FIELD(entry, void **, 4);
             if (obj != NULL) {
                 for (i = 0; i < M2C_FIELD(entry, s32 *, 0xC); i++) {
-                    fn_802ADC90(obj, i, *GetChannelSlot(arg0, entry, i), M2C_FIELD(arg0, s32 *, 0xF0) + arg1 * M2C_FIELD(arg0, s32 *, 0xE8));
+                    fn_802ADC90(obj, i, *GetChannelSlot(a0, entry, i), M2C_FIELD(a0, s32 *, 0xF0) + a1 * M2C_FIELD(a0, s32 *, 0xE8));
                 }
             }
         }
         entry += 0x38;
     }
     OSRestoreInterrupts(level);
-    M2C_FIELD(arg0, u8 *, 0x10D) = 1;
+    M2C_FIELD(a0, u8 *, 0x10D) = 1;
 }
 
 M2C_UNK fn_802AB080(void *arg0) {
