@@ -5962,15 +5962,16 @@ void fn_800C2438(void *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 **, 0x2C) != NULL) {
         temp_r0 = M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2];
         if (temp_r0 != 0) {
-            do {
-                if (arg1 == 0) {
-                    break;
-                }
+            switch (arg1) {
+            case 0:
+                break;
+            default:
                 fn_800C3308(arg1, temp_r0);
                 M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2] = 0;
                 fn_800C1D2C(arg0, (s32) buf, arg2);
                 fn_80379D08((const char *) (lbl_803B97A8 + 0xCA), buf);
-            } while (0);
+                break;
+            }
         }
     }
 }
@@ -6002,6 +6003,7 @@ s32 fn_800C2634(void *arg0, s32 arg1) {
     void fn_800C2338();
     s32 var_r31;
     s32 *temp_r5;
+    s32 idx;
 
     var_r31 = 1;
     temp_r5 = M2C_FIELD(arg0, s32 **, 0x18);
@@ -6009,7 +6011,8 @@ s32 fn_800C2634(void *arg0, s32 arg1) {
         return 1;
     }
     if (!(*temp_r5 & 0x40000000)) {
-        if (fn_80020690(temp_r5, M2C_FIELD(arg0, s32 **, 0x2C)[arg1 * 2 + 1], 0) == 0) {
+        idx = arg1 * 2 + 1;
+        if (fn_80020690(temp_r5, M2C_FIELD(arg0, s32 **, 0x2C)[idx], 0) == 0) {
             var_r31 = 0;
         }
         return var_r31;
