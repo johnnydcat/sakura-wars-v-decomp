@@ -1743,6 +1743,11 @@ s32 fn_80361B54(void *arg0, s32 arg1) {
     return 1;
 }
 
+void fn_803623F8(s32 arg0, s32 arg1, s32 arg2) {
+    void fn_80362054(s32, s32, s32, s32, s32);
+    fn_80362054(arg0, arg1, arg1, arg2, 3);
+}
+
 void fn_80362408(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_8036217C(s32, s32, s32, s32, s32);
     fn_8036217C(arg0, arg1, arg2, arg3, 6);
