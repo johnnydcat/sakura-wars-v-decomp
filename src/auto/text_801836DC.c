@@ -4787,6 +4787,29 @@ extern "C" void *fn_801A3328(void *arg0, s32 arg1) {
     return arg0;
 }
 
+extern "C" void *fn_8000D760(M2C_UNK);
+extern "C" void *fn_8036A790(void *);
+extern "C" M2C_UNK fn_8036AE90(void *, s32);
+extern "C" M2C_UNK fn_8036AEF4(void *, s32);
+extern "C" M2C_UNK fn_8036AF20(void *, s32);
+extern "C" s32 fn_801A33A8(void *arg0, void *arg1) {
+    void *var_r3;
+
+    var_r3 = fn_8000D760(0x150);
+    if (var_r3 != NULL) {
+        var_r3 = fn_8036A790(var_r3);
+    }
+    M2C_FIELD(arg0, void **, 0x24) = var_r3;
+    if (var_r3 == NULL) {
+        return 0;
+    }
+    fn_8036AE90(var_r3, M2C_FIELD(arg1, s32 *, 0x40));
+    fn_8036AEF4(M2C_FIELD(arg0, void **, 0x24), M2C_FIELD(arg1, s32 *, 0x48));
+    fn_8036AF20(M2C_FIELD(arg0, void **, 0x24), M2C_FIELD(arg1, s32 *, 0x44));
+    M2C_FIELD(arg0, u8 *, 0) |= 1;
+    return 1;
+}
+
 #pragma cplusplus on
 extern "C" void fn_801A3434(u8 *arg0) {
     ActorVt *child;
