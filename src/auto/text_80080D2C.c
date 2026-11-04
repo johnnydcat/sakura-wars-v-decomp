@@ -168,6 +168,7 @@ M2C_UNK fn_80081260(void *arg0) {
     s32 mgr;
     void *p;
     void *obj;
+    u32 flags;
 
     if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
         mgr = fn_80095D1C(0x105);
@@ -175,9 +176,10 @@ M2C_UNK fn_80081260(void *arg0) {
             for (p = fn_8007F9D4(mgr, M2C_FIELD(arg0, s32 *, 0)); p != NULL; p = fn_8007FA0C(mgr, p, M2C_FIELD(arg0, s32 *, 0))) {
                 obj = M2C_FIELD(p, void **, 0xBC);
                 M2C_FIELD(obj, f32 *, 0x9C) -= M2C_FIELD(arg0, f32 *, 0x1C);
-                M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
+                flags = M2C_FIELD(obj, u32 *, 0xF0) | 0x80000000;
+                M2C_FIELD(obj, u32 *, 0xF0) = flags;
                 M2C_FIELD(obj, f32 *, 0xA0) -= M2C_FIELD(arg0, f32 *, 0x20);
-                M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
+                M2C_FIELD(obj, u32 *, 0xF0) = flags;
             }
             M2C_FIELD(arg0, f32 *, 0x1C) = lbl_80571938;
             M2C_FIELD(arg0, f32 *, 0x20) = lbl_80571938;
