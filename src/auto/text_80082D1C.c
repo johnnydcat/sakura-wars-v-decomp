@@ -1,6 +1,22 @@
 /* Functions from 0x80082D1C to 0x80083BC4, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void destroy();
+};
+extern "C" void *fn_80082F18(void *arg0, s32 arg1);
+extern "C" void fn_80083314(void *arg0);
+extern "C" M2C_UNK fn_80017824(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+#pragma cplusplus reset
+
 #pragma dont_inline on
 void fn_80082D88(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;
