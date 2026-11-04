@@ -6246,21 +6246,23 @@ void fn_8035C270(void) {
     s32 fn_80302F30(void);
     void fn_80302E70(void);
     void *fn_80302F40(void *);
+    u8 *task = lbl_804FB5E0;
+    u8 *ucode = lbl_80436980;
 
-    M2C_FIELD(lbl_804FB5E0, s32 *, 4) = 0;
+    M2C_FIELD(task, s32 *, 4) = 0;
     lbl_805708E0 = 0;
-    M2C_FIELD(lbl_804FB5E0, void **, 0xC) = lbl_80436980;
-    M2C_FIELD(lbl_804FB5E0, u32 *, 0x10) = lbl_8056FAAC;
-    M2C_FIELD(lbl_804FB5E0, s32 *, 0x14) = 0;
-    M2C_FIELD(lbl_804FB5E0, void **, 0x18) = lbl_804FB640;
-    M2C_FIELD(lbl_804FB5E0, s32 *, 0x1C) = 0x40;
-    M2C_FIELD(lbl_804FB5E0, s32 *, 0x20) = 0xCD2;
-    M2C_FIELD(lbl_804FB5E0, u16 *, 0x24) = lbl_8056FAA8;
-    M2C_FIELD(lbl_804FB5E0, u16 *, 0x26) = lbl_8056FAAA;
-    M2C_FIELD(lbl_804FB5E0, void **, 0x28) = fn_8035C1E0;
-    M2C_FIELD(lbl_804FB5E0, void **, 0x2C) = fn_8035C1F0;
-    M2C_FIELD(lbl_804FB5E0, void **, 0x30) = fn_8035C250;
-    M2C_FIELD(lbl_804FB5E0, void **, 0x34) = fn_8035C260;
+    M2C_FIELD(task, void **, 0xC) = ucode;
+    M2C_FIELD(task, u32 *, 0x10) = lbl_8056FAAC;
+    M2C_FIELD(task, s32 *, 0x14) = 0;
+    M2C_FIELD(task, void **, 0x18) = lbl_804FB640;
+    M2C_FIELD(task, s32 *, 0x1C) = 0x40;
+    M2C_FIELD(task, s32 *, 0x20) = 0xCD2;
+    M2C_FIELD(task, u16 *, 0x24) = lbl_8056FAA8;
+    M2C_FIELD(task, u16 *, 0x26) = lbl_8056FAAA;
+    M2C_FIELD(task, void **, 0x28) = fn_8035C1E0;
+    M2C_FIELD(task, void **, 0x2C) = fn_8035C1F0;
+    M2C_FIELD(task, void **, 0x30) = fn_8035C250;
+    M2C_FIELD(task, void **, 0x34) = fn_8035C260;
     lbl_805708DC = 0;
     OSInitThreadQueue(&lbl_805708D0);
     if (fn_80302F30() == 0) {
@@ -7576,8 +7578,8 @@ M2C_UNK fn_8035F2E4(void *arg0, s32 arg1) {
     s32 ctx;
     s32 ret;
 
-    M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_80438A40;
