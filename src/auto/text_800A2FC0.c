@@ -158,6 +158,9 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
+static inline void DebugNop(void) {
+}
+
 s32 fn_800A6B60(void);
 
 #pragma function_align 4
@@ -6017,6 +6020,27 @@ s32 fn_800C2634(void *arg0, s32 arg1) {
     }
     fn_800C2338();
     return 0;
+}
+
+M2C_UNK fn_800C26B8(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80379D08(const char *, ...);
+    extern const u8 lbl_803B97A8[];
+    char buf[0x28];
+    s32 temp_r0;
+
+    if (M2C_FIELD(arg0, s32 **, 0x2C) != NULL) {
+        temp_r0 = M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2];
+        if (temp_r0 != 0) {
+            if (arg1 == 0) {
+                temp_r0 = 0;
+                return;
+            }
+            fn_800C3308(arg1, temp_r0);
+            M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2] = 0;
+            fn_800C1CA4(arg0, (s32) buf, arg2);
+            fn_80379D08((const char *) (lbl_803B97A8 + 0xCA), buf);
+        }
+    }
 }
 
 s32 fn_800C275C(void *arg0, s32 arg1) {
