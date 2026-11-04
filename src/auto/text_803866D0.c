@@ -1361,6 +1361,17 @@ void fn_80392C3C(void *arg0, void *arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 4), void **, 4) = arg1;
     M2C_FIELD(arg0, void **, 4) = arg1;
 }
+
+s32 fn_80392C64(s32 arg0, s32 arg1) {
+    void *fn_80392BF8(s32);
+    void *p;
+
+    p = fn_80392BF8(6);
+    M2C_FIELD(p, s32 *, 0xC) = arg1;
+    fn_80392C3C((void *)arg0, p);
+    return 1;
+}
+
 #pragma pop
 
 void fn_80392D14(void *arg0, void **arg1, s32 arg2) {
