@@ -2981,6 +2981,32 @@ void fn_8019C7D0(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+void fn_8019CDD4(void *arg0, s32 arg1) {
+    M2C_UNK fn_801757AC(s32);
+    M2C_UNK fn_8018609C(s32);
+    void fn_8019DFC4(s32);
+    M2C_UNK fn_801C2A04(s32);
+    extern s32 lbl_8056FF68;
+
+    if ((M2C_FIELD(arg0, s32 *, 4) & 0x20000000) && arg1 != M2C_FIELD(lbl_8056FF68, s32 *, 4)) {
+        if (M2C_FIELD(arg0, s32 *, 0x88) != 0) {
+            M2C_FIELD(arg0, s32 *, 0x54) &= ~4;
+            fn_801C2A04(M2C_FIELD(arg0, s32 *, 0x88));
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
+            if (M2C_FIELD(arg0, s32 *, 0x94) != 0) {
+                fn_801757AC(M2C_FIELD(arg0, s32 *, 0x94));
+            }
+            fn_8018609C(M2C_FIELD(arg0, s32 *, 0x80));
+            M2C_FIELD(arg0, s32 *, 0x54) &= ~2;
+        }
+        M2C_FIELD(arg0, s32 *, 4) &= ~0x20000000;
+        fn_8019DFC4(arg1);
+        M2C_FIELD(arg0, s32 *, 0x4C) = 2;
+        M2C_FIELD(arg0, s32 *, 0x58) = 2;
+    }
+}
+
 void fn_8019CE94(void *arg0, f32 farg0, f32 farg1) {
     extern const f32 lbl_805734F8;
     extern const f32 lbl_805734FC;
