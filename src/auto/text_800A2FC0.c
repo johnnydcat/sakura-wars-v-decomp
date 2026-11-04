@@ -10302,6 +10302,7 @@ M2C_UNK fn_800ED424(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) 
     return 0;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_800ED4A4(const void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800ED424(const void *, s32, s32, s32, void *);
     u32 sp8[3];
@@ -10310,7 +10311,10 @@ s32 fn_800ED4A4(const void *arg0, s32 arg1, s32 arg2) {
 
     total = 0;
     i = 0;
-    while (fn_800ED424(arg0, arg1, arg2, i, sp8) != 0) {
+    for (;;) {
+        if (fn_800ED424(arg0, arg1, arg2, i, sp8) == 0) {
+            break;
+        }
         i++;
         total += sp8[2];
     }
