@@ -1934,8 +1934,8 @@ s32 fn_8001307C(void *arg0, u32 arg1) {
 
 s32 fn_80013128(void *arg0, u32 *table, s32 base, s32 count, u32 key) {
     u32 raw;
-    u32 value;
     s32 half;
+    u32 value;
     s32 mid;
 
     if (count == 0) {
