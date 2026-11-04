@@ -4650,6 +4650,15 @@ void fn_800323B0(void *arg0) {
     }
 }
 
+void fn_8003240C(void *arg0) {
+    M2C_UNK fn_8036B878(s32, s32);
+
+    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
+        return;
+    }
+    fn_8036B878(M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x30));
+}
+
 void *fn_80032480(void *arg0, s32 arg1) {
     M2C_UNK fn_800327FC();
     M2C_UNK fn_80022A28(void *, s32);
