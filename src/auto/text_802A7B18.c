@@ -220,9 +220,9 @@ extern "C" void fn_802A8020(void *arg0) {
         u32 ticks;
     };
     Mgr *self = (Mgr *) arg0;
+    u32 start;
     VNode *it;
     VNode *it2;
-    u32 start;
     s32 lock;
 
     lock = (s32) self + 0x354;
@@ -370,15 +370,6 @@ s32 fn_802A8950(void *arg0) {
     return 1;
 }
 
-static inline void set_vtables_802A8CA0(void *arg0) {
-    extern void *lbl_80415E00[];
-
-    M2C_FIELD(arg0, void ***, 0) = lbl_80415E00;
-    M2C_FIELD(arg0, s32 *, 0xB4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
-    M2C_FIELD(arg0, void ***, 0xBC) = lbl_80415E00 + 9;
-}
-
 void *fn_802A8CA0(void *arg0) {
     typedef struct {
         u8 pad[0x178];
@@ -393,24 +384,18 @@ void *fn_802A8CA0(void *arg0) {
     M2C_UNK fn_80351990(void *);
     extern M2C_UNK fn_802AB4B0[];
     extern M2C_UNK fn_802A8DF0[];
-    extern void *lbl_80415E00[];
     extern u8 lbl_80415E60[];
     extern u8 lbl_804A6520[];
     extern u8 lbl_805701C0;
-    void **vtbl;
     void *list;
     Self *self;
     s32 zero;
 
     self = arg0;
     fn_80298840(self);
-    vtbl = lbl_80415E00;
+    set_vtables_802A8CA0(self);
     zero = 0;
     list = &self->head;
-    M2C_FIELD(self, void ***, 0) = vtbl;
-    M2C_FIELD(self, s32 *, 0xB4) = zero;
-    M2C_FIELD(self, s32 *, 0xB8) = zero;
-    M2C_FIELD(self, void ***, 0xBC) = vtbl + 9;
     M2C_FIELD(self, u8 *, 0x100) = zero;
     M2C_FIELD(self, u8 *, 0x101) = zero;
     M2C_FIELD(self, s32 *, 0x158) = zero;
