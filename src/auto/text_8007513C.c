@@ -31,6 +31,29 @@ void fn_80075208(void *arg0, s32 arg1) {
     }
 }
 
+void fn_80076368(void *, s32);
+void fn_80075484(u8 *arg0, u32 arg1) {
+    u8 *group;
+    u8 *cur;
+    u8 *prev;
+
+    for (group = *(u8 **)(arg0 + 0x98); group != NULL; group = *(u8 **)(group + 0x10)) {
+        prev = NULL;
+        for (cur = *(u8 **)(group + 8); cur != NULL; cur = *(u8 **)(cur + 0xC)) {
+            if (*(u32 *)(cur + 4) == arg1) {
+                if (prev == NULL) {
+                    *(u32 *)(group + 8) = *(u32 *)(cur + 0xC);
+                } else {
+                    *(u32 *)(prev + 0xC) = *(u32 *)(cur + 0xC);
+                }
+                fn_80076368(cur, 1);
+                return;
+            }
+            prev = cur;
+        }
+    }
+}
+
 #pragma dont_inline on
 void fn_800755C4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
@@ -82,7 +105,7 @@ void fn_80075FBC(void *arg0) {
 }
 
 void fn_80075FE8(void *arg0) {
-    void fn_800755D4(void);
+    void fn_800755D4();
     void fn_800755C4(void *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
