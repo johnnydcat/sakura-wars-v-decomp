@@ -354,7 +354,7 @@ void fn_80009B38(void) {
 
 #pragma dont_inline on
 M2C_UNK fn_80009C68(s32 arg0) {
-    extern const struct { s32 a; s32 b; s32 c; } lbl_803B32F8[];
+    extern const IdEntry lbl_803B32F8[];
     s32 i;
 
     for (i = 0; i < 9; i++) {
@@ -362,7 +362,7 @@ M2C_UNK fn_80009C68(s32 arg0) {
             return lbl_803B32F8[i].b;
         }
     }
-    return fn_80009C68(0);
+    fn_80009C68(0);
 }
 
 void fn_80009CB4(void) {
@@ -442,12 +442,14 @@ s32 fn_8000A718(u32 arg0) {
     void fn_8000ED4C(const char *, ...);
     extern char lbl_803DCD60[];
     extern s32 lbl_8043A180[];
+    u32 idx;
 
     if (arg0 >= 9U) {
         fn_8000ED4C(lbl_803DCD60 + 0x17);
         return 0;
     }
-    return lbl_8043A180[arg0 * 2 + 1];
+    idx = arg0 * 2 + 1;
+    return lbl_8043A180[idx];
 }
 
 s32 fn_8000A770(u32 arg0) {
