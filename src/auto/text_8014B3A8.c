@@ -123,7 +123,8 @@ s32 fn_8014BF38(void *arg0, s32 arg1, ...) {
 
 s32 fn_8014BFF0(void *arg0) {
     extern void *lbl_8056FFC8;
-    extern f32 lbl_80572F28;
+    extern const f32 lbl_80572F28;
+    f32 value;
     f32 step;
 
     if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
@@ -131,8 +132,9 @@ s32 fn_8014BFF0(void *arg0) {
     } else {
         step = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     }
-    M2C_FIELD(arg0, f32 *, 0x54) -= step;
-    if (M2C_FIELD(arg0, f32 *, 0x54) <= lbl_80572F28) {
+    value = M2C_FIELD(arg0, f32 *, 0x54) - step;
+    M2C_FIELD(arg0, f32 *, 0x54) = value;
+    if (value <= lbl_80572F28) {
         M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F28;
         return 1;
     }
