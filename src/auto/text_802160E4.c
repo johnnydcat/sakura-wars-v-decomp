@@ -3210,6 +3210,16 @@ s32 fn_8022F154(void *arg0) {
     return 1;
 }
 
+void fn_8022F3C8(void *arg0, s32 arg1, s32 arg2) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+
+    fn_802371E4();
+    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x40) = arg2;
+    fn_802371E8();
+}
+
 void fn_8022FC94(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -7522,11 +7532,10 @@ M2C_UNK fn_80256028(s32 arg0) {
 }
 
 void fn_80256080(void *arg0) {
-    s32 *entries = (s32 *)((u8 *)arg0 + 0xAA4);
+    void *entries = (u8 *)arg0 + 0xAA4;
     s32 mode = 4;
     s32 height;
     s32 width;
-    s32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
@@ -7534,12 +7543,12 @@ void fn_80256080(void *arg0) {
     height = M2C_FIELD(arg0, s16 *, 0xC0E);
     width = M2C_FIELD(arg0, s16 *, 0xC0C);
     M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    for (i = 0; i < 2; i++) {
-        entries[i * 2 + 1] = width;
-    }
-    for (i = 2; i < 6; i++) {
-        entries[i * 2 + 1] = height;
-    }
+    M2C_FIELD(entries, s32 *, 4) = width;
+    M2C_FIELD(entries, s32 *, 0xC) = width;
+    M2C_FIELD(entries, s32 *, 0x14) = height;
+    M2C_FIELD(entries, s32 *, 0x1C) = height;
+    M2C_FIELD(entries, s32 *, 0x24) = height;
+    M2C_FIELD(entries, s32 *, 0x2C) = height;
 }
 
 void fn_802560C0(void *arg0) {
