@@ -664,6 +664,15 @@ void fn_800AE5C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
 }
 
+void fn_800AE768(void *arg0, void **arg1) {
+    void *temp_r3;
+
+    temp_r3 = *arg1;
+    if (temp_r3 != NULL) {
+        M2C_FIELD(temp_r3, s32 *, 0x110) = 0;
+    }
+}
+
 void fn_800AEBF8(s32 arg0) {
     M2C_UNK fn_800B6C20(s32);
     fn_800B6C20(arg0 + 0x54);
