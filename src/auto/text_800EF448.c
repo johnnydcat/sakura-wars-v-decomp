@@ -638,9 +638,9 @@ void fn_800F0E14(s32 arg0, s32 arg1) {
     fn_800F0D9C((char *) arg0 - 0x34, arg1);
 }
 
-void fn_800F0E1C(s32 arg0) {
-    void fn_800F0CA8();
-    fn_800F0CA8(arg0 - 0x34);
+void fn_800F0E1C(s32 arg0, s32 arg1) {
+    void fn_800F0CA8(void *, s32);
+    fn_800F0CA8((char *) arg0 - 0x34, arg1);
 }
 
 void fn_800F0E24(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
