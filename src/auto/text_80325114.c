@@ -1,6 +1,26 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    u8 pad0[0x4C];
+    u32 unk4C_0 : 4;
+    u32 unk4C_4 : 4;
+    u32 unk4C_8 : 4;
+    u32 unk4C_12 : 2;
+    u32 unk4C_14 : 3;
+    u32 unk4C_17 : 1;
+    u32 unk4C_18 : 5;
+    u32 unk4C_23 : 1;
+    u32 unk4C_24 : 1;
+    u32 unk4C_25 : 1;
+    u32 unk4C_26 : 1;
+    u32 unk4C_27 : 5;
+    u32 unk50_0 : 4;
+    u32 unk50_4 : 28;
+    u8 pad54[4];
+    u8 *unk58;
+} BitObj;
+
 #pragma cplusplus on
 struct Handler {
     virtual void v0();
