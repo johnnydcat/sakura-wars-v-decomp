@@ -794,12 +794,12 @@ void fn_802A7530(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
 
-s32 fn_802A7690(void *arg0, s32 arg1) {
+s32 fn_802A7690(s32 arg0, s32 arg1) {
     M2C_UNK fn_80299B90(s32, s32);
     M2C_UNK fn_8029E700(s32);
     M2C_UNK fn_8029E7A0(s32, s32);
     s32 fn_802A7B20();
-    M2C_UNK fn_802B1890(void *, s32 *);
+    M2C_UNK fn_802B1890(s32, s32 *);
     M2C_UNK fn_803519D0(s32);
     M2C_UNK fn_80351AB0(s32);
     s32 sp8;
@@ -807,14 +807,14 @@ s32 fn_802A7690(void *arg0, s32 arg1) {
     s32 temp_r5;
 
     fn_803519D0(fn_802A7B20() + 0x354);
-    if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
+    if (*(s32 *) (arg0 + 0x18) == 0) {
         fn_80351AB0(fn_802A7B20() + 0x354);
         return 0;
     }
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0x1C);
+    temp_r5 = *(s32 *) (arg0 + 0x1C);
     sp8 = temp_r5;
     temp_r31 = temp_r5 - 0x18;
-    fn_802B1890((char *) arg0 + 0x18, &sp8);
+    fn_802B1890(arg0 + 0x18, &sp8);
     fn_8029E7A0(temp_r31, arg1);
     fn_80299B90(arg1, temp_r31);
     fn_8029E700(temp_r31);
