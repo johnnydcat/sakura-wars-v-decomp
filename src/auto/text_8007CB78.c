@@ -63,6 +63,18 @@ void *fn_8007CCD8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8007CEE4(void *arg0, void *arg1) {
+    Node8007E *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg1, Node8007E **, 8);
+    if (temp_r3 != NULL) {
+        temp_r3->destroy();
+        M2C_FIELD(arg1, void **, 8) = NULL;
+    }
+}
+#pragma cplusplus reset
+
 s32 fn_8007CF30(void *arg0, s32 arg1, s32 arg2) {
     void *p;
 
