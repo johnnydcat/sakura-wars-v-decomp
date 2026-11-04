@@ -969,9 +969,9 @@ void fn_801F60A8(void *arg0, f32 *arg1, f32 *arg2) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
     extern const Vec4 lbl_803C7A88;
     extern const f32 lbl_80574488;
-    Vec4 a;
-    Vec4 b;
     Vec4 c;
+    Vec4 b;
+    Vec4 a;
 
     a = lbl_803C7A88;
     fn_8035E844(M2C_FIELD(fn_8000FBB0(1), s32 *, 0x24), c.v);
