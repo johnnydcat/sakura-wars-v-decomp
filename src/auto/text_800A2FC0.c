@@ -5426,7 +5426,7 @@ void fn_800E4550(void *arg0) {
 
 void fn_800E476C(void *arg0) {
     M2C_UNK fn_800BC65C(s32, s32, s32);
-    M2C_UNK fn_800B9C4C(s32, s32, s32);
+    M2C_UNK fn_800B9C4C();
     s32 count;
     s32 v;
 
