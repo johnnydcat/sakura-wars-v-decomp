@@ -47,9 +47,11 @@ s32 fn_801FB870(void *arg0, s32 arg1) {
 s32 fn_801FB884(void *arg0) {
     extern const f32 lbl_805745D8;
     void *temp_r3;
+    f32 end;
 
     temp_r3 = M2C_FIELD(arg0, void **, 0x8C);
-    return M2C_FIELD(temp_r3, f32 *, 0x118) >= M2C_FIELD(temp_r3, f32 *, 0x124) - lbl_805745D8;
+    end = M2C_FIELD(temp_r3, f32 *, 0x124);
+    return M2C_FIELD(temp_r3, f32 *, 0x118) >= end - lbl_805745D8;
 }
 
 void fn_801FC23C(Holder801F *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -169,8 +171,8 @@ void fn_801FCCD0(void *arg0) {
 
 void fn_801FCD78(void *arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
-    s32 i;
     s32 n;
+    s32 i;
 
     n = M2C_FIELD(arg0, s32 *, 0xE8);
     for (i = 0; i < n; i++) {
