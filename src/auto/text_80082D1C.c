@@ -18,6 +18,22 @@ extern "C" M2C_UNK fn_80017884(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
+void *fn_80082D1C(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80078680(void *, M2C_UNK, s32);
+    void fn_80082D88(void *);
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_803E92F8[14];
+    extern M2C_UNK lbl_803E9250[];
+
+    fn_80078680(arg0, arg1, 0x10F);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803E92F8;
+    fn_80082D88(arg0);
+    M2C_FIELD(arg0, s32 *, 0xA0) = 4;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4C4C434D;
+    fn_8009518C(arg0, lbl_803E9250);
+    return arg0;
+}
+
 void fn_80082D88(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
