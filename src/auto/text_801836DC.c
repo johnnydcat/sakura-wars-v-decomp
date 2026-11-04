@@ -725,10 +725,13 @@ extern "C" void fn_80186504(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 
+#pragma push
+#pragma auto_inline off
 s32 fn_801867D0(void *arg0, s32 *arg1) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x68);
     return 0x10;
 }
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
