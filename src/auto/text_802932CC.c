@@ -1,6 +1,14 @@
 /* Functions from 0x802932CC to 0x802948E0, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ListObj802945 {
+    virtual void v0();
+    virtual void v1();
+    virtual void release();
+};
+#pragma cplusplus reset
+
 static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
     s32 max = *(const s32 *)(arg0 + 0x44);
     s32 cur = *(const s32 *)(arg0 + 0x48);
@@ -158,6 +166,46 @@ void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
     if (arg1 == 0) {
         fn_802AF640(fn_802AF000(), 8);
     }
+}
+
+void fn_802945E0(void *arg0, s32 arg1) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void fn_802B18E0(void *);
+    void fn_8035B230(s32, s32);
+    void fn_8035B2A0(s32, s32);
+    void fn_8035B310(s32, s32);
+    s32 irq;
+    void *node;
+    void *end;
+    s32 *list;
+
+    irq = OSDisableInterrupts();
+    list = (s32 *) ((u8 *) arg0 + arg1 * 0xC + 0xB4);
+    if (*list == 0) {
+        OSRestoreInterrupts(irq);
+        return;
+    }
+    end = list + 1;
+    for (node = M2C_FIELD(list, void **, 4); node != end; node = M2C_FIELD(node, void **, 0)) {
+        (*M2C_FIELD(M2C_FIELD(node, void **, -4), void (**)(void *), 0x10))((u8 *) node - 4);
+    }
+    fn_802B18E0(list);
+    switch (arg1) {
+    case 0:
+        fn_8035B230(0, 0);
+        M2C_FIELD(arg0, s32 *, 0xF4) = 0;
+        break;
+    case 1:
+        fn_8035B2A0(0, 0);
+        M2C_FIELD(arg0, s32 *, 0xF8) = 0;
+        break;
+    case 2:
+        fn_8035B310(0, 0);
+        M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+        break;
+    }
+    OSRestoreInterrupts(irq);
 }
 
 void fn_802946E0(void *arg0) {
