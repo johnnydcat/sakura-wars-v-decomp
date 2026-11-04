@@ -2358,6 +2358,20 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     fn_8000ECA8(lbl_803C2878 + 0x92, arg2);
 }
 
+void fn_8019E74C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
+    s32 fn_8019E7C8(void *arg0, s32 arg1);
+    extern const char lbl_803C2878[];
+
+    fn_8037EDD0((s32) arg0 + 0x60, arg1, 0x18);
+    if (fn_8019E7C8(arg0, M2C_FIELD(arg0, s32 *, 0x70)) == 0) {
+        M2C_FIELD(arg0, s32 *, 4) |= 2;
+    }
+    M2C_FIELD(arg0, s32 *, 4) &= ~0x08000000;
+    fn_8000ECA8(lbl_803C2878 + 0xBD, M2C_FIELD(arg0, s32 *, 0x60), M2C_FIELD(arg0, s32 *, 0x68));
+}
+
 s32 fn_8019E7C8(void *arg0, s32 arg1) {
     if (((s32) M2C_FIELD(arg0, s32 *, 0x4C) != arg1) || ((s32) M2C_FIELD(arg0, s32 *, 0x50) != 2) || ((s32) M2C_FIELD(arg0, s32 *, 0x54) != 2)) {
         M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
