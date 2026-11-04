@@ -82,31 +82,11 @@ typedef struct HookState {
 
 extern HookState lbl_80460E38;
 
+static u8 s_hookHead[0x118];
 static struct HookSlot s_slots[8][6];
+static u8 s_hookMid[0x40];
 static s32 s_running[8];
 static s32 s_counts[8];
-
-static inline s32 RunSlots(struct HookSlot *row, s32 *running, s32 *counts, s32 type) {
-    struct HookSlot *slot;
-    s32 i;
-    s32 result;
-    s32 (*fn)(s32);
-    s32 arg;
-
-    result = 0;
-    slot = row + type * 6;
-    for (i = 0; i < 6; i++, slot++) {
-        fn = slot->fn;
-        arg = slot->arg;
-        if (fn != NULL) {
-            running[type] = 1;
-            result |= fn(arg);
-            running[type] = 0;
-        }
-    }
-    counts[type]++;
-    return result;
-}
 
 static inline s32 RunCallbacks(s32 type) {
     struct HookSlot *slot;
@@ -2526,20 +2506,20 @@ void fn_8022D148(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     M2C_UNK fn_802409C0();
-    extern CallbackPair lbl_80451A70;
-    CallbackPair *pair;
+    extern u8 lbl_80451A70[16];
+    u8 *pair;
     void (*func)(s32);
 
-    pair = &lbl_80451A70;
+    pair = lbl_80451A70;
     fn_802371E4();
-    func = pair->func0;
+    func = *(void (**)(s32))pair;
     if (func != NULL) {
-        func(pair->arg0);
+        func(*(s32 *)(pair + 4));
     }
     fn_802409C0();
-    func = pair->func1;
+    func = *(void (**)(s32))(pair + 8);
     if (func != NULL) {
-        func(pair->arg1);
+        func(*(s32 *)(pair + 0xC));
     }
     fn_802371E8();
 }
