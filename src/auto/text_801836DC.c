@@ -2315,6 +2315,17 @@ void fn_8019D040(s32 arg0) {
     fn_8019CB10(arg0 - 0x34);
 }
 
+void fn_8019D67C(void *arg0) {
+    extern void *lbl_80570010;
+
+    if (lbl_80570010 != NULL) {
+        M2C_FIELD(lbl_80570010, s32 *, 0x58) &= ~1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x88) != 0 && lbl_80570010 != NULL) {
+        M2C_FIELD(lbl_80570010, s32 *, 0x58) |= 1;
+    }
+}
+
 void fn_8019D6BC(void) {
 
 }
