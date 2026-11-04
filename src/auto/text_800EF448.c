@@ -1983,6 +1983,17 @@ void fn_800F4764(s32 arg0, s32 arg1) {
     fn_800F46D8((void *) (arg0 - 0x34), arg1);
 }
 
+void fn_800F476C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_800F5190();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4FC);
+    if (temp_r3 != NULL) {
+        fn_800F5190(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 #pragma push
 #pragma auto_inline off
 s32 fn_800F4C0C(void *arg0) {
