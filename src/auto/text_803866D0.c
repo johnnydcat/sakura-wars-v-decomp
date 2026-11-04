@@ -872,15 +872,11 @@ M2C_UNK fn_8038D328(ObjRef arg0, ObjRef arg1, f32 farg0) {
     s32 n;
     s32 result;
     s32 idx;
-    void *const *a;
-    void *const *b;
     void *p;
     void *q;
 
-    p = *(void **) arg0;
-    a = (void *const *) arg0;
-    q = *(void **) arg1;
-    b = (void *const *) arg1;
+    p = *arg0;
+    q = *arg1;
     fn_80388C98();
     n = M2C_FIELD(p, s16 *, 4) + M2C_FIELD(p, s16 *, 0x14);
     buf = (u8 *) fn_80388CAC(n * 0x60);
@@ -888,7 +884,7 @@ M2C_UNK fn_8038D328(ObjRef arg0, ObjRef arg1, f32 farg0) {
     idx = fn_80388CAC(M2C_FIELD(p, s16 *, 4) * 2);
     result = fn_8038E7DC(p, q);
     fn_8038E6EC(idx, M2C_FIELD(p, s32 *, 8), M2C_FIELD(p, s16 *, 4), M2C_FIELD(q, s32 *, 0x10), result);
-    fn_8038DE88((s32) end, a, b, result, farg0);
+    fn_8038DE88((s32) end, arg0, arg1, result, farg0);
     fn_8038E8B8((s32) buf, (s32) end, M2C_FIELD(p, s32 *, 0xC), idx, M2C_FIELD(p, s16 *, 4), (s32 *) lbl_8056EA30);
     ((void (*)(void *)) fn_8038D0F4)(buf + M2C_FIELD(p, s16 *, 0x16) * 0x30);
     fn_8038D124(p, buf, end, idx);
@@ -2611,14 +2607,13 @@ void fn_803941C8(void) {
     M2C_UNK fn_80316340(s32, M2C_UNK, M2C_UNK);
     M2C_UNK fn_803164D0(s32, M2C_UNK, M2C_UNK, M2C_UNK);
     extern u8 lbl_8056DE54[156];
-    extern s32 lbl_8056FBA8;
+    extern void *lbl_8056FBA8;
     extern Color803941C8 lbl_80570B00;
-    u8 *base;
-    s32 temp_r30;
     Color803941C8 sp8;
-    s32 enabled = lbl_8056FBA8;
+    s32 temp_r30;
+    u8 *base;
 
-    if (enabled) {
+    if (lbl_8056FBA8 != NULL) {
         base = lbl_8056DE54;
         temp_r30 = fn_80393BFC(0, M2C_FIELD(base, s32 *, 0x94));
         sp8 = lbl_80570B00;
