@@ -884,6 +884,45 @@ void fn_8036C3C8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
 }
 
+void fn_8036C5EC(void *arg0, void *arg1) {
+    void *next;
+
+    if (M2C_FIELD(arg1, s32 *, 0x28) == 0) {
+        M2C_FIELD(arg1, void **, 0x14) = NULL;
+        next = M2C_FIELD(arg0, void **, 0x18);
+        M2C_FIELD(arg1, void **, 0x18) = next;
+        if (next != NULL) {
+            M2C_FIELD(next, void **, 0x14) = arg1;
+        }
+        M2C_FIELD(arg0, void **, 0x18) = arg1;
+        M2C_FIELD(arg1, s32 *, 0x28) = 1;
+        M2C_FIELD(arg0, s64 *, 0x28) += 1;
+    }
+}
+
+void fn_8036C640(void *arg0, void *arg1) {
+    void *next;
+
+    if (M2C_FIELD(arg1, s32 *, 0x28) == 1) {
+        if (M2C_FIELD(arg1, void **, 0x14) != NULL) {
+            M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), void **, 0x18) = M2C_FIELD(arg1, void **, 0x18);
+        } else {
+            M2C_FIELD(arg0, void **, 0x18) = M2C_FIELD(arg1, void **, 0x18);
+        }
+        if (M2C_FIELD(arg1, void **, 0x18) != NULL) {
+            M2C_FIELD(M2C_FIELD(arg1, void **, 0x18), void **, 0x14) = M2C_FIELD(arg1, void **, 0x14);
+        }
+        M2C_FIELD(arg1, void **, 0x14) = NULL;
+        next = M2C_FIELD(arg0, void **, 0x1C);
+        M2C_FIELD(arg1, void **, 0x18) = next;
+        if (next != NULL) {
+            M2C_FIELD(next, void **, 0x14) = arg1;
+        }
+        M2C_FIELD(arg0, void **, 0x1C) = arg1;
+        M2C_FIELD(arg1, s32 *, 0x28) = 2;
+    }
+}
+
 void fn_8036C820(void *arg0, s32 arg1) {
     M2C_UNK fn_8037D388(s32, s32, s32);
     void fn_8037D0E8(s32, s32);
@@ -1679,6 +1718,27 @@ void fn_803705B4(void) {
     while (var_r31 != NULL) {
         fn_80370814(var_r31);
         var_r31 = M2C_FIELD(var_r31, void **, 0x18);
+    }
+}
+
+void fn_80370960(void *arg0) {
+    extern s32 lbl_80570A18;
+    void *temp_r4;
+
+    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
+        temp_r4 = M2C_FIELD(arg0, void **, 0x14);
+        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+        if (temp_r4 != NULL) {
+            M2C_FIELD(temp_r4, void **, 0x18) = M2C_FIELD(arg0, void **, 0x18);
+        } else {
+            lbl_80570A18 = M2C_FIELD(arg0, s32 *, 0x18);
+        }
+        temp_r4 = M2C_FIELD(arg0, void **, 0x18);
+        if (temp_r4 != NULL) {
+            M2C_FIELD(temp_r4, void **, 0x14) = M2C_FIELD(arg0, void **, 0x14);
+        }
+        M2C_FIELD(arg0, void **, 0x18) = NULL;
+        M2C_FIELD(arg0, void **, 0x14) = NULL;
     }
 }
 
