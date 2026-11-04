@@ -191,6 +191,17 @@ void *fn_80366F68(void *arg0) {
     return arg0;
 }
 
+s32 fn_803674B8(u8 *arg0, u32 arg1, u32 arg2) {
+    u16 *node;
+
+    for (node = *(u16 **)(arg0 + ((s32)arg1 % 32) * 0xC + 0xC14); node != NULL; node = *(u16 **)(node + 4)) {
+        if (node[1] == arg1 && node[2] == arg2) {
+            return node[0];
+        }
+    }
+    return -1;
+}
+
 #pragma cplusplus on
 extern "C" void fn_80367624(void) {
     extern void *lbl_805709B8;
@@ -961,6 +972,24 @@ void *fn_8036A7EC(void *arg0, void *arg1) {
         return arg0;
     }
     fn_8036AE34(arg0, arg1, 0, 0);
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    return arg0;
+}
+
+void *fn_8036A87C(void *arg0, void *arg1, u32 arg2) {
+    M2C_UNK fn_8035F2E4(void *, s32);
+    M2C_UNK fn_8036BC70(void *, M2C_UNK *);
+    void fn_8036AE34(void *, void *, u32, s32);
+    extern s32 lbl_80439240[14];
+
+    fn_8035F2E4(arg0, 0);
+    M2C_FIELD(arg0, s32 **, 0x10) = lbl_80439240;
+    fn_8036BC70(arg0, lbl_80439240);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+        return arg0;
+    }
+    fn_8036AE34(arg0, arg1, arg2, 0);
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
     return arg0;
@@ -1968,6 +1997,23 @@ void fn_8036D4B0(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
 void fn_8036D658(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_8036D508(void *, void *, s32, void *);
     fn_8036D508(arg0, arg1, 0, arg2);
+}
+
+s32 fn_8036DAF8(void *arg0, s32 arg1) {
+    void fn_80362BB0(s32);
+    s32 fn_8036DB68(void *, s32, s32, s32, s32, f32);
+    extern s32 lbl_805709A0;
+    extern const f32 lbl_80575718;
+    s32 obj;
+    s32 saved;
+    s32 ret;
+
+    obj = lbl_805709A0;
+    saved = M2C_FIELD(M2C_FIELD(obj, void **, 0x120), s32 *, 0x20);
+    ret = fn_8036DB68(arg0, arg1, 0, M2C_FIELD(arg0, s32 *, 0x14) + 1, 0, lbl_80575718);
+    fn_80362BB0(obj);
+    M2C_FIELD(M2C_FIELD(obj, void **, 0x120), s32 *, 0x20) = saved;
+    return ret;
 }
 
 void fn_8036E288(void) {
