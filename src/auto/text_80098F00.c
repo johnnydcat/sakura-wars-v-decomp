@@ -1165,7 +1165,7 @@ void fn_800A2264(void *arg0) {
         }
     }
 }
-
+#pragma dont_inline reset
 void fn_800A2324(void *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     Variant v;
