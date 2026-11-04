@@ -4106,6 +4106,23 @@ M2C_UNK fn_80282764(void) {
     return lbl_8048A020[0]--;
 }
 
+void *fn_80282778(s32 arg0, s32 arg1, void *arg2) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    void *ret = NULL;
+
+    if (arg2 != NULL) {
+        memset(arg2, 0, 0x18);
+        if (arg1 >= 0x800) {
+            memset(arg2, 0, 0x18);
+            M2C_FIELD(arg2, s32 *, 0) = 1;
+            ret = arg2;
+            M2C_FIELD(arg2, s32 *, 4) = arg0;
+            M2C_FIELD(arg2, s32 *, 8) = arg1;
+        }
+    }
+    return ret;
+}
+
 void fn_8028280C(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
