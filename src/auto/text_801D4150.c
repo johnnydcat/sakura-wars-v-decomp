@@ -1,6 +1,14 @@
 /* Functions from 0x801D4150 to 0x801D6D70, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Obj801D4150 {
+    u8 pad0[0xBC];
+    f32 unkBC;
+    f32 unkC0;
+    u8 padC4[0x20];
+    f32 unkE4[4];
+} Obj801D4150;
+
 void *fn_801D4150(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
@@ -69,6 +77,23 @@ void fn_801D4290(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1E0) = 0;
     M2C_FIELD(arg0, s32 *, 0x1E4) = 0;
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
+}
+
+void fn_801D472C(u8 *arg0, s32 *arg1, s32 *arg2, f32 arg3) {
+    extern const f32 lbl_80573B24;
+    extern const f32 lbl_80573B28;
+    s32 i;
+    f32 lo;
+
+    *arg1 = 1;
+    for (i = 0; i < 4; i++) {
+        if (arg3 >= ((f32 *) (arg0 + 0xE4))[i]) {
+            break;
+        }
+        *arg1 = *arg1 + 1;
+    }
+    lo = M2C_FIELD(arg0, f32 *, 0xBC);
+    *arg2 = lbl_80573B28 * ((arg3 - lo) / (M2C_FIELD(arg0, f32 *, 0xC0) - lo)) + lbl_80573B24;
 }
 
 void fn_801D47D4(s32 arg0) {
