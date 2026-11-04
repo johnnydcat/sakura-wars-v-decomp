@@ -133,7 +133,7 @@ void fn_8014BD4C(void *arg0) {
 void fn_8014BD84(void *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
     s32 fn_8000D7B8(s32);
-    M2C_UNK fn_8014C1B0(void *);
+    void fn_8014C1B0(void *);
     s32 fn_8015CBAC(s32);
     s32 off;
     s32 i;
