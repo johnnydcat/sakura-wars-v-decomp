@@ -44,6 +44,14 @@ s32 fn_801FB870(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0xAC) & (1 << arg1);
 }
 
+s32 fn_801FB884(void *arg0) {
+    extern const f32 lbl_805745D8;
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, void **, 0x8C);
+    return M2C_FIELD(temp_r3, f32 *, 0x118) >= M2C_FIELD(temp_r3, f32 *, 0x124) - lbl_805745D8;
+}
+
 void fn_801FC23C(Holder801F *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_8036FD1C(s32);
     s32 fn_8036FEC8(s32, s32, s32);
@@ -100,6 +108,27 @@ s32 fn_801FC84C(void *arg0, s32 arg1) {
         arg1 = 0;
     }
     return lbl_803C8D28[arg1];
+}
+
+void fn_801FCABC(void *arg0) {
+    M2C_UNK fn_800B6C20(s32);
+    u32 flags;
+    void *p;
+
+    flags = M2C_FIELD(arg0, u32 *, 4);
+    if (!(flags & 0x20000000)) {
+        return;
+    }
+    if (!(flags & 0x8000)) {
+        return;
+    }
+    p = M2C_FIELD(arg0, void **, 0x54);
+    M2C_FIELD(p, f32 *, 0x9C) = M2C_FIELD(arg0, f32 *, 0x34);
+    M2C_FIELD(p, s32 *, 0xF0) = M2C_FIELD(p, s32 *, 0xF0) | 0x80000000;
+    p = M2C_FIELD(arg0, void **, 0x54);
+    M2C_FIELD(p, f32 *, 0xA0) = M2C_FIELD(arg0, f32 *, 0x38);
+    M2C_FIELD(p, s32 *, 0xF0) = M2C_FIELD(p, s32 *, 0xF0) | 0x80000000;
+    fn_800B6C20(M2C_FIELD(arg0, s32 *, 0x54));
 }
 
 void *fn_801FCB70(void *arg0, s32 arg1) {
