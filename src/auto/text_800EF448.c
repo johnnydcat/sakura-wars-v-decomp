@@ -4164,8 +4164,8 @@ void fn_800FD644(void *arg0, s32 arg1) {
     extern const Vec4 lbl_803BC830;
     Vec4 q;
     void *p;
-    s32 a;
     s32 b;
+    s32 a;
 
     if (arg1 == 0x2C) {
         q = lbl_803BC830;
@@ -7899,7 +7899,7 @@ void fn_8010C680(s32 arg0, s32 arg1) {
 }
 
 void fn_8010C688(s32 arg0) {
-    M2C_UNK fn_8010C250(s32);
+    M2C_UNK fn_8010C250();
     fn_8010C250(arg0 - 0x14);
 }
 
@@ -14658,6 +14658,21 @@ s32 fn_8012FEF4(void *arg0, s32 arg1) {
         return 1;
     }
     return fn_801C8110();
+}
+
+void *fn_8012FF28(void *arg0, s32 arg1) {
+    s32 fn_8000D760(s32);
+    void *fn_8012EAAC();
+    void *obj;
+
+    if (arg1 == 0xA) {
+        obj = (void *) fn_8000D760(0xC0);
+        if (obj != NULL) {
+            return fn_8012EAAC(obj, arg0 != NULL ? (u8 *) arg0 + 0x34 : (u8 *) arg0, M2C_FIELD(arg0, s32 *, 0x4C));
+        }
+        return obj;
+    }
+    return NULL;
 }
 
 #pragma dont_inline on
