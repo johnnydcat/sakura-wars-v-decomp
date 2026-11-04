@@ -7324,12 +7324,12 @@ M2C_UNK fn_8024DEF4(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_8024DF08(void *arg0, s32 arg1) {
-    M2C_UNK fn_80240948(void *);
+    M2C_UNK fn_80240948(void *, s32);
     void *ptr;
 
     ptr = M2C_FIELD(arg0, void **, 0x64);
     if (ptr != NULL) {
-        return fn_80240948(ptr);
+        return fn_80240948(ptr, arg1);
     }
     return (M2C_UNK) ptr;
 }
@@ -10449,12 +10449,11 @@ s32 fn_80279A54(void) {
 }
 
 void fn_80279B8C(void) {
-    extern SavedState lbl_80489F58;
     M2C_UNK memset();
 
-    memset(&lbl_80489F58.info, 0, 0x24);
-    memset(lbl_80489F58.unk28, 0, 8);
-    memset(lbl_80489F58.unk30, 0, 0x40);
+    memset(s_savedInfo, 0, 0x24);
+    memset(s_saved28, 0, 8);
+    memset(s_saved30, 0, 0x40);
 }
 
 void fn_802799C8_placeholder_unused(void);
@@ -13050,11 +13049,12 @@ void fn_80287BC4(s32 *arg0) {
     void fn_80287EEC(s32 *);
     void fn_80287D44(s32 *);
     extern u8 lbl_8048A048[1320];
+    s32 *entry = arg0;
     s32 *temp_r31;
 
     if (arg0 != NULL) {
-        arg0[0] = 0;
-        temp_r31 = M2C_FIELD(arg0, s32 **, 0x30);
+        entry[0] = 0;
+        temp_r31 = M2C_FIELD(entry, s32 **, 0x30);
         fn_80287EEC(M2C_FIELD(arg0, s32 **, 0x24));
         fn_80287D44(temp_r31);
         M2C_FIELD(lbl_8048A048, s32 *, 0) -= 1;
