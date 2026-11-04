@@ -1612,7 +1612,7 @@ s32 fn_8019F648(void *arg0, u32 arg1) {
 
     for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xB4C); i++) {
         elem = M2C_FIELD((char *) arg0 + i * 4, void **, 0xB50);
-        if (elem != NULL && M2C_FIELD(elem, u32 *, 0x90) == arg1) {
+        if (elem != NULL && arg1 == M2C_FIELD(elem, u32 *, 0x90)) {
             return i;
         }
     }
@@ -1735,6 +1735,25 @@ void fn_801A0E4C(s32 arg0, u32 arg1) {
         fn_801A1230(arg0, arg1);
     }
 }
+
+#pragma push
+#pragma dont_inline on
+void fn_801A0EB0(s32 arg0) {
+    M2C_UNK fn_80011F78(s32);
+    M2C_UNK fn_801A1230(s32, u32);
+    s32 var_r31;
+    s32 var_r30;
+
+    if (fn_801A0C08((void *) arg0) != 0) {
+        var_r31 = arg0 + 0x58;
+        for (var_r30 = 0; var_r30 < 8; var_r30++) {
+            fn_80011F78(var_r31);
+            fn_801A1230(arg0, var_r30);
+            var_r31 += 0x18;
+        }
+    }
+}
+#pragma pop
 
 s32 fn_801A11C0(s32 arg0, s32 arg1) {
     s32 fn_801A1264();
