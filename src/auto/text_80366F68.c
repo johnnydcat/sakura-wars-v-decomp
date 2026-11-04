@@ -6001,6 +6001,18 @@ M2C_UNK fn_8037DAC4(void *arg0, s32 arg1) {
     return (s32) arg0;
 }
 
+s32 fn_8037DB84(void *arg0, s32 arg1) {
+    M2C_UNK fn_80379EB8(void *, ...);
+    u32 fn_8037EF34(u32);
+    extern u8 lbl_803DA3E8[];
+
+    if (arg0 == NULL || ((M2C_FIELD(arg0, u32 *, -0x30) & 0xFFFFFF) != 0x485A49 && M2C_FIELD(arg0, u32 *, -0x30) != fn_8037EF34(0x21555345))) {
+        fn_80379EB8(lbl_803DA3E8 + 0x7E, arg1);
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, -0x14);
+}
+
 s32 fn_8037DC10(void *arg0, s32 arg1) {
     M2C_UNK fn_80379EB8(void *, ...);
     u32 fn_8037EF34(u32);
