@@ -3363,13 +3363,20 @@ void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2) {
 void fn_8024B788(s32 arg0) {
     M2C_UNK fn_8024B7D4();
     M2C_UNK fn_8024B954(void *, void *, void *);
-    extern u8 lbl_8046D908[3160];
-    u8 *p = lbl_8046D908;
+    extern struct {
+        u8 a[0x400];
+        u8 b[0x400];
+        u8 c[0x400];
+        u8 pad[0x48];
+        s32 d;
+        s32 e;
+        s32 f;
+    } lbl_8046D908;
 
-    M2C_FIELD(p, s32 *, 0xC48) = arg0;
-    M2C_FIELD(p, s32 *, 0xC4C) = arg0 + 0x1000;
-    M2C_FIELD(p, s32 *, 0xC50) = arg0 + 0x2000;
-    fn_8024B954(p + 0, p + 0x400, p + 0x800);
+    lbl_8046D908.d = arg0;
+    lbl_8046D908.e = arg0 + 0x1000;
+    lbl_8046D908.f = arg0 + 0x2000;
+    fn_8024B954(lbl_8046D908.a, lbl_8046D908.b, lbl_8046D908.c);
     fn_8024B7D4();
 }
 
@@ -5763,7 +5770,7 @@ s32 fn_80282A24(void *arg0, s32 arg1, s32 *arg2) {
 }
 
 s32 fn_80282A48(void *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_802833C0(void *, s32, s32 *);
+    s32 fn_802833C0();
     s32 fn_8028553C(void *, s32, s32 *);
     s32 state;
 
