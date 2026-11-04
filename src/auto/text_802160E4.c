@@ -3268,6 +3268,15 @@ void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2) {
     fn_8024A2D8(arg0, arg1, arg2);
 }
 
+void fn_8024BC5C(void) {
+    M2C_UNK fn_80249CF4();
+    extern u8 lbl_803CE9F8[];
+    extern void *lbl_8046E560[];
+
+    lbl_8046E560[0] = lbl_803CE9F8;
+    fn_80249CF4();
+}
+
 void fn_8024BC70(void) {
 
 }
