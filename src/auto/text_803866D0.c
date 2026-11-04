@@ -298,6 +298,27 @@ void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
     fn_8038B430(arg0, 0, arg1, arg2);
 }
 
+void fn_8038B6B8(f32 *arg0, f32 *arg1) {
+    f32 fn_80346AB0(f32 *);
+    extern f32 lbl_80575908;
+    f32 scale;
+    s32 i;
+    s32 off;
+
+    off = 0;
+    for (i = 0; i < 2; i++) {
+        scale = lbl_80575908 / fn_80346AB0(arg1);
+        if (i == 1) {
+            scale = -scale;
+        }
+        M2C_FIELD((u8 *)arg0 + off, f32 *, 0) = scale * M2C_FIELD((u8 *)arg1 + off, f32 *, 0);
+        M2C_FIELD((u8 *)arg0 + off, f32 *, 4) = scale * M2C_FIELD((u8 *)arg1 + off, f32 *, 4);
+        M2C_FIELD((u8 *)arg0 + off, f32 *, 8) = scale * M2C_FIELD((u8 *)arg1 + off, f32 *, 8);
+        M2C_FIELD((u8 *)arg0 + off, f32 *, 0xC) = lbl_80575908;
+        off += 0x10;
+    }
+}
+
 void fn_8038B884(s32 arg0, s16 arg1) {
     *(s16 *) 0xCC008000 = arg1;
 }
@@ -1174,6 +1195,11 @@ void fn_8039EBD0(f32 *arg0, s32 arg1, const f32 *arg2) {
     arg0[0] = arg2[0];
     arg0[4] = arg2[1];
     arg0[8] = arg2[2];
+}
+
+M2C_UNK fn_8039EBF0(M2C_UNK arg0, M2C_UNK arg1) {
+    M2C_UNK memset(M2C_UNK, s32, M2C_UNK);
+    return memset(arg0, 0, arg1);
 }
 
 #pragma dont_inline on
