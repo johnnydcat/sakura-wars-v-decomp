@@ -1,6 +1,12 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_8029FA60(void *arg0, s32 arg1, s32 arg2);
+
+static inline void fn_802A0A50_clear(void *arg0, s32 arg1, s32 arg2) {
+    fn_8029FA60((u8 *) arg0 + 0x110, arg1, arg2);
+}
+
 static inline void fn_802A0A50_load(void *arg0, s32 arg3, s32 arg4) {
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
