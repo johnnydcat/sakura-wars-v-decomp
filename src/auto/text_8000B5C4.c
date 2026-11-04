@@ -3470,6 +3470,18 @@ u32 fn_800145BC(char *arg0) {
     return crc ^ 0xFFFFFFFF;
 }
 
+void fn_80014718(void) {
+    M2C_UNK fn_8037FA3C();
+    extern void *lbl_8043B948[4];
+    s32 i;
+
+    for (i = 0; i < 4 && lbl_8043B948[i] != NULL; i++) {
+        DeleteObj10(lbl_8043B948[i]);
+        lbl_8043B948[i] = NULL;
+    }
+    fn_8037FA3C();
+}
+
 void *fn_8001480C(void *arg0, s32 arg1) {
     M2C_UNK fn_800148F4(void *, void *);
     M2C_UNK fn_8037EF38();
