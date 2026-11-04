@@ -5,7 +5,7 @@ void *memset(void *, int, unsigned long);
 s32 fn_800160C8(void);
 s32 fn_8001F110(void *, u32);
 void fn_80021AC0(void *);
-extern f32 lbl_80571338;
+extern const f32 lbl_80571338;
 
 typedef struct Unk80028F88 {
     u8 pad0[0x2C];
