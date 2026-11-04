@@ -2938,6 +2938,10 @@ void fn_803827BC(void *arg0) {
     fn_80354340(M2C_FIELD(arg0, s32 *, 0x54));
 }
 
+static inline s32 fn_80382880_flag(void *arg0, s32 mask) {
+    return M2C_FIELD(arg0, s32 *, 0x68) & mask;
+}
+
 void fn_80382880(void *arg0) {
     M2C_UNK fn_803540A0(s32);
 
