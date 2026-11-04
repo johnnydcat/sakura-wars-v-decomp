@@ -7796,6 +7796,17 @@ s32 fn_80253370(void *arg0) {
     return var_r3;
 }
 
+s32 fn_8025367C(void *arg0) {
+    M2C_UNK fn_8024E658(s32, ...);
+    extern const char lbl_803D0998[1720];
+
+    if ((arg0 == NULL ? 0 : M2C_FIELD(arg0, s32 *, 0)) != 1) {
+        fn_8024E658((s32) (lbl_803D0998 + 0x572));
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x504);
+}
+
 #pragma sdata2_threshold 0
 void fn_802536D4(void *arg0, s32 arg1, f32 arg2) {
     f32 temp_f0;
