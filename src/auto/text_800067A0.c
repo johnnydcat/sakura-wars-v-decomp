@@ -12,7 +12,11 @@ typedef struct {
     s32 type;
 } Variant;
 
-extern const s8 lbl_80570C40[];
+extern const s8 lbl_80570C40[8];
+
+static inline s32 InRange(s32 x, s32 lo, s32 hi) {
+    return x >= lo && x <= hi;
+}
 
 void fn_80006958(void *arg0) {
     M2C_UNK fn_80021F2C(s32);
