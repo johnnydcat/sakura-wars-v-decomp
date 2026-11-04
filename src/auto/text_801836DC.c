@@ -4959,6 +4959,27 @@ extern "C" void fn_801A2FA0(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_801A302C(void *arg0, s32 arg1) {
+    s32 fn_80381448(void *, s32);
+    u32 i;
+    ActorVt *p;
+
+    if (arg1 != 0) {
+        for (i = 0; i < 2; i++) {
+            p = ((ActorVt **) arg0)[i + 0x34 / 4];
+            if (p != NULL && fn_80381448((u8 *) p + 0x44, arg1) == 0) {
+                p = ((ActorVt **) arg0)[i + 0x34 / 4];
+                if (p != NULL) {
+                    p->v11();
+                    ((ActorVt **) arg0)[i + 0x34 / 4] = 0;
+                }
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_801A30D0(void *arg0) {
     s32 zero;
     u8 *p;
