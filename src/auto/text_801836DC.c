@@ -1149,6 +1149,40 @@ void fn_801875B8(void *arg0) {
     fn_80186E04(arg0);
 }
 
+void fn_801875BC(void *arg0) {
+    extern void *lbl_8056FFBC;
+    extern s32 lbl_8056FF68;
+    M2C_UNK fn_80186EC0(void *);
+    M2C_UNK fn_80187A18(void *, s32);
+    void fn_80187B08(void *);
+    void *table;
+    void *entry;
+    s32 index;
+    void *temp;
+
+    table = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    entry = table != NULL ? (void *) (M2C_FIELD(table, s32 *, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C) : NULL;
+    M2C_FIELD(arg0, s32 *, 0x68) = M2C_FIELD(entry, s32 *, 0x158);
+    index = M2C_FIELD(lbl_8056FF68, s32 *, 8);
+    if (M2C_FIELD(arg0, s32 *, 0x4C) & 8) {
+        fn_80186E04(arg0);
+        fn_80186EC0(arg0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xDC) != 0) {
+        if (M2C_FIELD(arg0, void **, 0xD8) != NULL) {
+            fn_80187B08(M2C_FIELD(arg0, void **, 0xD8));
+        }
+        temp = (void *) fn_8018667C(arg0, index);
+        M2C_FIELD(arg0, void **, 0xD8) = temp;
+        if (temp != NULL) {
+            fn_80187A18(temp, index);
+        }
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xEC) != 0) {
+        M2C_FIELD(arg0, s32 *, 0xE8) = fn_801866F0(arg0, index);
+    }
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8018769C(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
@@ -10831,6 +10865,46 @@ u64 fn_801CD824(void *arg0, void *arg1) {
         ret.w[1] = tmp.w[1];
     }
     return ret.v;
+}
+
+s32 fn_801CD8C4(void *arg0, s32 arg1, const char *arg2) {
+    union Time {
+        u64 v;
+        u32 w[2];
+    };
+    M2C_UNK fn_8000ED4C(char *, ...);
+    s32 fn_80381448(void *, s32);
+    s32 fn_803AD36C(void *);
+    void *fn_803AD450(void *);
+    u64 fn_803AD5E0(s32, s32);
+    u64 fn_803AD7F8(void *);
+    extern const char lbl_803C4C58[];
+    union Time it;
+    union Time first;
+    union Time next;
+    s32 count;
+
+    if (*arg2 == 0) {
+        return -1;
+    }
+    first.v = fn_803AD5E0(arg1, 0);
+    count = 0;
+    it.w[0] = first.w[0];
+    it.w[1] = first.w[1];
+    while (fn_803AD36C(&it) == 0) {
+        if (fn_80381448(fn_803AD450(&it), (s32) arg2) == 0) {
+            break;
+        }
+        count++;
+        next.v = fn_803AD7F8(&it);
+        it.w[0] = next.w[0];
+        it.w[1] = next.w[1];
+    }
+    if (fn_803AD36C(&it) == 0xC0) {
+        fn_8000ED4C((char *) lbl_803C4C58, arg2);
+        count = -1;
+    }
+    return count;
 }
 
 void fn_801CD99C(void) {
