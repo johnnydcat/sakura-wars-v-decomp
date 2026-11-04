@@ -545,6 +545,15 @@ s32 fn_8009ABBC(void) {
     return 0;
 }
 
+void fn_8009ABC4(void *arg0) {
+    f32 fn_80381588(s32);
+    extern f32 lbl_80571B60;
+
+    M2C_FIELD(arg0, s32 *, 0x230) = 0x2C;
+    M2C_FIELD(arg0, s32 *, 0x234) = 0x44;
+    M2C_FIELD(arg0, f32 *, 0x238) = fn_80381588(0xA0) / lbl_80571B60;
+}
+
 void fn_8009AC10(void) {
 
 }
