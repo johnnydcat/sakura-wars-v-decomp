@@ -851,6 +851,24 @@ bytecopy:
     return (M2C_UNK)dst;
 }
 
+s32 fn_8021C474(s32 dst, s32 src, s32 n) {
+    const u8 *p;
+    u8 *q;
+
+    p = (const u8 *)src - 1;
+    q = (u8 *)dst - 1;
+    n++;
+    while (--n) {
+        if (!(*++q = *++p)) {
+            while (--n) {
+                *++q = 0;
+            }
+            break;
+        }
+    }
+    return dst;
+}
+
 u8 *fn_8021C6BC(u8 *str, u8 *pat) {
     u8 *s1 = str - 1;
     u32 c1;
