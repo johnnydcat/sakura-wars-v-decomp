@@ -4386,6 +4386,7 @@ extern "C" void fn_801CE254(void *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
+#pragma cplusplus reset
 
 void *fn_801CE4B4(void *arg0, u32 arg1) {
     void *p;
