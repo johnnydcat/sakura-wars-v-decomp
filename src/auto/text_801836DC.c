@@ -540,10 +540,13 @@ s32 fn_801867D0(void *arg0, s32 *arg1) {
     return 0x10;
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_801867E0(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = (s32) *arg1;
     return 0x10;
 }
+#pragma pop
 
 void fn_801873F0(void *arg0) {
     extern s32 lbl_805709A0;
