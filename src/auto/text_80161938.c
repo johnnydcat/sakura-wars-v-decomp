@@ -875,6 +875,7 @@ s32 fn_80169180(s32 arg0, s32 arg1) {
     return arg0 + (var_r0 * 0x10) + 0x258;
 }
 
+#pragma dont_inline on
 s32 fn_80169784(s32 arg0, s32 arg1) {
     M2C_UNK fn_80169180(s32, s32);
     void *fn_801692F4();
