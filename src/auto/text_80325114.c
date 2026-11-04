@@ -855,6 +855,33 @@ extern "C" void *fn_8032AF70(void *arg0, s32 arg1) {
     }
     return NULL;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8032AFF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *found;
+    VNode8032A *child;
+    void *node;
+    void *end;
+
+    found = (void *) fn_80324BC0((s32) ((u8 *) arg0 + 0x1C));
+    if (found != NULL) {
+        M2C_FIELD(found, bool *, 0xE) = !arg2;
+    }
+    child = M2C_FIELD(arg0, VNode8032A **, 0x28);
+    if (child != NULL) {
+        child->s7(arg1, arg2);
+    }
+    if (arg3 != 0) {
+        end = (u8 *) arg0 + 0x14;
+        node = *(void **) end;
+        while (node != end) {
+            ((VObj80326 *) ((u8 *) node - 4))->s20(arg1, arg2, arg3);
+            node = M2C_FIELD(node, void **, 0);
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_8032B2A0(void *arg0) {
