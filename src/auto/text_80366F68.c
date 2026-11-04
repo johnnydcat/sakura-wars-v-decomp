@@ -2136,7 +2136,7 @@ void fn_8036FED0(s32 arg0) {
 }
 
 u16 fn_8037047C(s32 arg0) {
-    void *fn_80370348(M2C_UNK);
+    PoolNode *fn_80370348(u32);
     u16 var_r31;
     void *temp_r3;
 
