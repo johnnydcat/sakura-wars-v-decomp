@@ -3693,6 +3693,24 @@ void *fn_803A1818(void) {
 
     return &lbl_8056EB60;
 }
+
+void fn_803A1824(void) {
+    void DCInvalidateRange(void *, u32);
+    void fn_8039EBFC();
+    void *fn_803A1818(void);
+    s32 *p;
+    s32 *heap;
+    s32 i;
+
+    heap = fn_803A1818();
+    p = heap;
+    fn_8039EBFC(heap + 6, p, 0x18);
+    for (i = 0; i < 3; i++) {
+        DCInvalidateRange((void *) p[0], p[3]);
+        p++;
+    }
+}
+
 #pragma pop
 
 s32 fn_803A1930(void) {
@@ -5609,6 +5627,23 @@ u8 *fn_803ADFFC(u8 **arg0, u8 *p, u8 size) {
         return (u8 *)(p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24));
     }
     return 0;
+}
+
+void *fn_803AF2B4(void *arg0, s32 arg1) {
+    void *p;
+    s32 i;
+
+    p = M2C_FIELD(arg0, void **, 0x24);
+    if (arg1 < 0) {
+        return NULL;
+    }
+    for (i = 0; i < arg1; i++) {
+        if (p == NULL) {
+            return NULL;
+        }
+        p = M2C_FIELD(p, void **, 0x18);
+    }
+    return p;
 }
 
 s32 fn_803AF3A8(void *arg0) {
