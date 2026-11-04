@@ -45,6 +45,21 @@ f32 fn_8015BF14(void *arg0) {
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) | 1;
 }
 
+void fn_8015BFC8(void *arg0) {
+    f32 fn_8015A540(void *, f32);
+    s32 fn_8019F284(s32, s32);
+    extern f32 lbl_805730A0;
+    extern s32 lbl_8056FFBC;
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x80)) {
+        fn_8015A540(arg0, lbl_805730A0);
+        return;
+    }
+    if (!(M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s32 *, 0xA4) & 0x40000000)) {
+        M2C_FIELD(arg0, s32 *, 4) |= 2;
+    }
+}
+
 void fn_8015C030(void *arg0) {
     f32 fn_8015A540(void *, f32);
     extern f32 lbl_805730A0;
