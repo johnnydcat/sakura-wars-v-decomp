@@ -1449,13 +1449,6 @@ TRKMessageBuffer *TRKGetBuffer(u32 index) {
     return buffer;
 }
 
-M2C_UNK fn_802268D8(s32 arg0) {
-    extern TRKMessageBuffer lbl_8044C5A0[3];
-
-    if (arg0 != -1 && (u32) arg0 <= 2) {
-        lbl_8044C5A0[arg0].isInUse = 0;
-    }
-}
 
 M2C_UNK fn_80226900(TRKMessageBuffer *arg0, s32 arg1) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
@@ -9177,6 +9170,24 @@ s32 fn_80291004(s32 arg0) {
     }
     fn_8028FD98(lbl_803D2DD8, 0xE7, lbl_803D2DD8 + 0x24, 0, -0xCB);
     return 3;
+}
+
+s64 fn_802910DC(s32 arg0) {
+    s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
+    extern s32 lbl_80570120;
+    extern const char lbl_803D2DD8[];
+    s32 (*cb)(s32);
+    s64 ret;
+
+    if (lbl_80570120 != 0 && (cb = M2C_FIELD(lbl_80570120, s32 (**)(s32), 0x38)) != NULL) {
+        ret = cb(arg0);
+    } else {
+        ret = fn_8028FD98(lbl_803D2DD8, 0x104, lbl_803D2DD8 + 0x3C, 0, -0xCB);
+    }
+    if (ret < 0) {
+        return fn_8028FD98(lbl_803D2DD8, 0x123, lbl_803D2DD8 + 0x48, 0, -0xCB);
+    }
+    return ret;
 }
 
 s32 fn_80291B9C(s32 arg0) {
