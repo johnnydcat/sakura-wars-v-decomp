@@ -4275,6 +4275,21 @@ void fn_800415EC(s32 arg0) {
     fn_803A1100(arg0, arg0);
 }
 
+f32 fn_800415F4(f32 farg0, f32 farg1) {
+    f32 fn_8039E128(f32);
+    f32 temp_f0;
+
+    if (farg1 == farg0) {
+        return farg1;
+    }
+    if (farg1 < farg0) {
+        temp_f0 = farg0;
+        farg0 = farg1;
+        farg1 = temp_f0;
+    }
+    return farg0 + fn_8039E128(farg1 - farg0);
+}
+
 void fn_80041654(void *arg0) {
     extern const f32 lbl_805712A8;
     extern const f32 lbl_805712B8;
