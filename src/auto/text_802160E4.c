@@ -38,7 +38,7 @@ typedef struct {
 
 extern u8 lbl_8040B970[72];
 
-static inline s32 ctypeLower2(s32 c) {
+static inline s32 ctypeLower2(s32 c, u8 *table) {
     s32 out;
 
     out = 1;
@@ -48,7 +48,7 @@ static inline s32 ctypeLower2(s32 c) {
     if (out != 0) {
         return c;
     }
-    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[c];
+    return M2C_FIELD(table, u8 **, 0x10)[c];
 }
 
 static inline s32 ctypeLower(u8 *table, s32 c) {
