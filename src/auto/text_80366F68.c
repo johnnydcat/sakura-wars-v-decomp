@@ -844,6 +844,7 @@ s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
     s32 fn_80372F34(s32);
     extern f32 lbl_80575708;
     f32 *buf;
+    f32 t;
     f32 w;
 
     buf = (f32 *) fn_80372F34(0x20);
@@ -855,9 +856,12 @@ s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
     buf[2] = M2C_FIELD(arg0, f32 *, 8);
     w = lbl_80575708;
     buf[3] = w;
-    buf[4] = M2C_FIELD(arg1, f32 *, 0);
-    buf[5] = M2C_FIELD(arg1, f32 *, 4);
-    buf[6] = M2C_FIELD(arg1, f32 *, 8);
+    t = M2C_FIELD(arg1, f32 *, 0);
+    buf[4] = t;
+    t = M2C_FIELD(arg1, f32 *, 4);
+    buf[5] = t;
+    t = M2C_FIELD(arg1, f32 *, 8);
+    buf[6] = t;
     buf[7] = w;
     return fn_80362440(buf, 2, arg2);
 }
@@ -1164,6 +1168,14 @@ f32 fn_8036F618(void *arg0) {
 
 void fn_8036F778(void) {
 
+}
+
+void fn_8036F77C(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8038F354(void *, s32, s32);
+
+    if (arg1 != 0 && arg2 != 0 && M2C_FIELD(arg0, s32 *, 0x14C) != 0) {
+        fn_8038F354((u8 *)arg0 + 0x3C, arg1, arg2);
+    }
 }
 
 void fn_8036F7C0(s32 arg0) {
@@ -2525,11 +2537,11 @@ u32 fn_8037CEBC(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
     s32 fn_8037D184(void *, s32);
     M2C_UNK fn_8037EEDC(void *, s32, s32);
     s32 fn_80379B6C(void);
-    u32 key = arg1;
-    u32 fill = arg2;
-    u8 mask = arg3;
-    s32 count;
     u8 *dst = arg0;
+    s32 count;
+    u8 mask = arg3;
+    u32 fill = arg2;
+    u32 key = arg1;
 
     count = fn_8037D184(dst, 0);
     if (mask == 0) {
