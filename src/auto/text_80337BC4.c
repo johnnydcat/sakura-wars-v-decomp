@@ -967,7 +967,7 @@ void fn_8033AB50(void *arg0) {
 }
 
 #pragma dont_inline on
-M2C_UNK fn_8033AB60_tmp(s32 arg0) {
+void fn_8033AB60(s32 arg0) {
     extern s32 lbl_804E7AEC[8];
     void fn_803387F0(void *);
     void fn_80339510(void *);
