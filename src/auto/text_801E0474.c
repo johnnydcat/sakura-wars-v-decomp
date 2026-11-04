@@ -1285,7 +1285,7 @@ s32 fn_801E7B80(void *arg0) {
     return -1;
 }
 
-s32 fn_801E7EE8(void *arg0, s32 arg1, void *arg2) {
+s32 fn_801E7EE8(struct { u8 pad[0xA0]; void *unkA0[3]; } *arg0, s32 arg1, void *arg2) {
     s32 fn_801F4FE8(void *, s32);
     s32 fn_801F50F0(void *);
     M2C_UNK fn_801F52EC(s32, M2C_UNK *);
@@ -1294,20 +1294,15 @@ s32 fn_801E7EE8(void *arg0, s32 arg1, void *arg2) {
     extern f32 lbl_80574374;
     s32 sp8[3];
     f32 limit;
-    u8 *p;
-    u8 *q;
     s32 i;
 
     if (arg2 == 0) {
         return 0;
     }
-    q = (u8 *) arg0 + arg1 * 4;
-    p = arg0;
     for (i = 0; i < 3; i++) {
-        if (M2C_FIELD(p, void **, 0xA0) != 0 && fn_801F4FE8(M2C_FIELD(p, void **, 0xA0), 1) != 0 && i != arg1) {
-            fn_801F52EC(M2C_FIELD(p, s32 *, 0xA0), (M2C_UNK *) sp8);
-            if (fn_801F50F0(M2C_FIELD(p, void **, 0xA0)) == 2 ||
-                fn_801F50F0(M2C_FIELD(q, void **, 0xA0)) == 2) {
+        if (arg0->unkA0[i] != 0 && fn_801F4FE8(arg0->unkA0[i], 1) != 0 && i != arg1) {
+            fn_801F52EC((s32) arg0->unkA0[i], (M2C_UNK *) sp8);
+            if (fn_801F50F0(arg0->unkA0[i]) == 2 || fn_801F50F0(arg0->unkA0[arg1]) == 2) {
                 limit = lbl_80574290;
             } else {
                 limit = lbl_80574374;
@@ -1316,7 +1311,6 @@ s32 fn_801E7EE8(void *arg0, s32 arg1, void *arg2) {
                 return 1;
             }
         }
-        p += 4;
     }
     return 0;
 }
