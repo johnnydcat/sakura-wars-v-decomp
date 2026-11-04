@@ -4467,6 +4467,39 @@ void fn_800BC8F0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
 }
 
+void *fn_800BCC64(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800177E8(void *, s32);
+    M2C_UNK fn_803AD26C(M2C_UNK *);
+    M2C_UNK fn_803B0344(s32, s32);
+    M2C_UNK fn_800B9868(void *, s32, s32);
+    void *fn_8000D760(s32);
+    extern u8 lbl_803EC7C0[];
+    u8 *end;
+    u8 *p;
+    void *obj;
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC7C0;
+    p = (u8 *) arg0 + 0x38;
+    end = (u8 *) arg0 + 0xB8;
+    do {
+        fn_803AD26C((M2C_UNK *) p);
+        p += 8;
+    } while (p < end);
+    M2C_FIELD(arg0, s32 *, 0x34) = arg2;
+    fn_803B0344(arg2, 0xFF);
+    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xFC) = -1;
+    M2C_FIELD(arg0, s32 *, 0x100) = -1;
+    M2C_FIELD(arg0, s32 *, 0x104) = -1;
+    obj = fn_8000D760(0xA0);
+    if (obj != NULL) {
+        obj = (void *) fn_800B9868(obj, 1, 1);
+    }
+    M2C_FIELD(arg0, void **, 0x108) = obj;
+    return arg0;
+}
+
 #pragma cplusplus on
 extern "C" u8 lbl_803EC7C0[];
 extern "C" void *fn_800BCD20(void *arg0, s32 arg1) {
