@@ -160,7 +160,6 @@ void fn_80214E88(void) {
     }
     *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
 }
-#pragma scheduling reset
 
 s32 strlen(u8 *arg0) {
     u8 *p;
