@@ -6350,6 +6350,13 @@ s32 fn_80282FA8(void *arg0, u32 arg1, s32 *arg2) {
     }
     return *arg2;
 }
+
+s32 fn_802833AC(void *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = 0;
+    *arg2 = 0;
+    return 0;
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_8028553C(void *arg0, s32 arg1, s32 *arg2) {
