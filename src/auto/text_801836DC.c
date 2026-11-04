@@ -987,6 +987,26 @@ void fn_801913D8(s32 arg0, s32 arg1) {
     fn_8019136C((char *) arg0 - 0x34, arg1);
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801B1148(s32, s32, s32, s32);
+extern "C" M2C_UNK fn_801BE204(void *);
+extern "C" void *fn_800A6B60(void);
+extern "C" void *fn_801913E0(void *arg0) {
+    extern u8 lbl_80405648[];
+    void *obj;
+
+    fn_801BE204(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80405648;
+    M2C_FIELD(arg0, u8 **, 0x34) = lbl_80405648 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4E544742;
+    obj = fn_800A6B60();
+    M2C_FIELD(obj, s32 *, 0x18) = (s32) (M2C_FIELD(obj, s32 *, 0x18) | 0x0EF08000);
+    fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 7, 0, -1);
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x3F);
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_80191470(void *arg0) {
     void *fn_800A6B60(void);
     M2C_UNK fn_801BE2D0(void *);
