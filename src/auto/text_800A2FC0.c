@@ -1471,8 +1471,8 @@ s32 fn_800B0A58(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
 #pragma dont_inline on
 f32 fn_800B0ADC(void *arg0, u32 arg1, s32 arg2, f32 arg3) {
     u32 *p;
-    f32 *items;
     u32 x;
+    f32 *items;
     f32 v;
     u32 u;
 
