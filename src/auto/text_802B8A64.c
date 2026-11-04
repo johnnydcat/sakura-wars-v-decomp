@@ -1892,6 +1892,16 @@ void __GXSetIndirectMask(u32 arg0) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+void __GXFlushTextureState(void) {
+    extern void *__GXData;
+    void *gx;
+
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    gx = __GXData;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x174);
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80316BA0(s8 *arg0){
  extern void *__GXData;
  *arg0=(M2C_FIELD(__GXData,u32 *,0x220)>>2)&1;
