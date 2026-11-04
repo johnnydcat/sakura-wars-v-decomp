@@ -77,7 +77,7 @@ void fn_803396B0(void) {
 
 void fn_803396D0(void) {
     extern s32 lbl_804E7FB0[8];
-    extern void *lbl_804E7AE8;
+    extern void *lbl_804E7AE8[];
     M2C_UNK fn_8033AB60(s32);
     M2C_UNK fn_80339E10(void *);
     s32 i;
@@ -87,7 +87,7 @@ void fn_803396D0(void) {
         for (i = 0; i < 0x10; i++) {
             fn_8033AB60(i);
         }
-        for (p = lbl_804E7AE8; p != NULL; p = *(void **) p) {
+        for (p = lbl_804E7AE8[0]; p != NULL; p = *(void **) p) {
             fn_80339E10(p);
         }
     }
