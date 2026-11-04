@@ -2052,6 +2052,27 @@ void fn_8037EAF8(void *arg0, void *arg1) {
     fn_8037EB04(arg0, arg1, (u8 *)arg1 + 4, (u8 *)arg1 + 8);
 }
 
+void fn_8037ED84(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 arg_sp8) {
+    f32 zero = lbl_805757E8;
+
+    M2C_FIELD(arg0, f32 *, 0) = farg0;
+    M2C_FIELD(arg0, f32 *, 8) = farg1;
+    M2C_FIELD(arg0, f32 *, 0xC) = farg2;
+    M2C_FIELD(arg0, f32 *, 0x10) = farg3;
+    M2C_FIELD(arg0, f32 *, 4) = zero;
+    M2C_FIELD(arg0, f32 *, 0x44) = farg4;
+    M2C_FIELD(arg0, f32 *, 0x48) = farg5;
+    M2C_FIELD(arg0, f32 *, 0x4C) = farg6;
+    M2C_FIELD(arg0, f32 *, 0x50) = farg7;
+    M2C_FIELD(arg0, f32 *, 0x54) = arg_sp8;
+    M2C_FIELD(arg0, f32 *, 0x18) = zero;
+    M2C_FIELD(arg0, f32 *, 0x1C) = zero;
+    M2C_FIELD(arg0, f32 *, 0x20) = zero;
+    M2C_FIELD(arg0, f32 *, 0x28) = zero;
+    M2C_FIELD(arg0, f32 *, 0x2C) = zero;
+    M2C_FIELD(arg0, f32 *, 0x30) = zero;
+}
+
 void fn_8037EF34(void) {
 
 }
