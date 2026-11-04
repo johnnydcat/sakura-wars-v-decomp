@@ -10,6 +10,7 @@ static inline s32 fn_800D82F8_last(void *arg0) {
     return n - 1;
 }
 
+#pragma use_lmw_stmw on
 void fn_800A311C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     M2C_UNK fn_800A9274(void *, s32 *, s32, s32);
     M2C_UNK fn_8009BBE4(void *);
@@ -137,6 +138,48 @@ void fn_800A3B60(void *arg0) {
     fn_8009A498(M2C_FIELD(arg0, s32 *, 0x48));
 }
 
+void fn_800A3FE8(void) {
+    s32 fn_800A6B18(void);
+    s32 fn_800A31C0(s32, s32);
+    void fn_800A3304(s32, s32, s32, void *);
+    void fn_8037D0E8(void *, s32);
+    struct {
+        s32 unk0;
+        void *unk4;
+        s32 pad8[2];
+        s32 unk10;
+        s32 pad14[3];
+    } entry;
+    void **ref;
+    s32 zero;
+    s32 count;
+    s32 i;
+    s32 obj;
+
+    obj = fn_800A6B18();
+    if (obj != 0) {
+        count = fn_800A31C0(obj, 4);
+        i = 0;
+        if (count > 0) {
+            ref = &entry.unk4;
+            zero = 0;
+            do {
+                entry.unk4 = (void *) zero;
+                entry.unk0 = zero;
+                entry.unk10 = zero;
+                fn_800A3304(obj, 4, i, &entry);
+                if (ref != NULL && *ref != NULL) {
+                    if (--M2C_FIELD(*ref, s32 *, 8) == 0) {
+                        fn_8037D0E8(*ref, 0);
+                    }
+                }
+                i++;
+            } while (i < count);
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_800A4098(void *arg0, s32 arg1) {
     void fn_8009D47C(s32, s32, s32, s32, s32);
 
@@ -163,18 +206,17 @@ void fn_800A40B4(void *arg0, s32 arg1) {
 u32 fn_800A40E0(void *arg0) {
     u32 id = M2C_FIELD(arg0, u32 *, 0x3C);
     void *head = M2C_FIELD(arg0, void **, 0x38);
-    void *node = head;
+    void *node;
 
-    while (node != NULL) {
+retry:
+    for (node = head; node != NULL; node = M2C_FIELD(node, void **, 0x44)) {
         if (id == M2C_FIELD(node, u32 *, 0x14)) {
             if (id == 0xFFFFFFFF) {
                 id = 1;
             } else {
                 id++;
             }
-            node = head;
-        } else {
-            node = M2C_FIELD(node, void **, 0x44);
+            goto retry;
         }
     }
     if (id == 0xFFFFFFFF) {
@@ -183,6 +225,19 @@ u32 fn_800A40E0(void *arg0) {
         M2C_FIELD(arg0, u32 *, 0x3C) = id + 1;
     }
     return id;
+}
+
+void *fn_800A414C(void *arg0) {
+    void *fn_800A4198(void *);
+    void *temp_r3;
+    u32 x;
+
+    temp_r3 = fn_800A4198(arg0);
+    if (temp_r3 == NULL) {
+        return NULL;
+    }
+    x = M2C_FIELD(temp_r3, u32 *, 8);
+    return (u8 *) temp_r3 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
 }
 
 void *fn_800A4198(void *arg0) {
