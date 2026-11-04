@@ -1922,6 +1922,17 @@ void fn_800AB53C(s32 arg0, s32 arg1) {
     }
 }
 
+void *fn_800AB698(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    return arg0;
+}
+
+void fn_800AB744(void *arg0) {
+}
+
+void *fn_800ABAC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    return arg0;
+}
+
 void *fn_800AC004(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D95C(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -6794,18 +6805,16 @@ void *fn_800CF238(u8 *arg0, s32 arg1) {
 
 void fn_800CF910(void *arg0) {
     extern Triple lbl_803ECFB8;
-    s32 flags;
     s32 temp_r5;
 
     temp_r5 = M2C_FIELD(arg0, s32 *, 0x4C);
     switch (temp_r5) {
     case 0:
         M2C_FIELD(arg0, s32 *, 0x4C) = temp_r5 + 1;
-        flags = M2C_FIELD(arg0, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 4) = flags & 0x7FFFFFFF & 0xEFFFFFFF;
+        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF & 0xEFFFFFFF;
         return;
     case 1:
-        if (M2C_FIELD(arg0, s32 *, 4) & 0x10000000) {
+        if (M2C_FIELD(arg0, u32 *, 4) & 0x10000000) {
             M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
             M2C_FIELD(arg0, Triple *, 0x34) = lbl_803ECFB8;
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
@@ -10222,6 +10231,45 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     mask = fn_800ED0C0(width);
     return mask & (value >> shift);
 }
+
+M2C_UNK fn_800ED424(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    struct Entry { u32 id; u32 size; };
+    u32 i;
+    u32 bit;
+
+    bit = 0;
+    for (i = 0; i < arg1; i++) {
+        if (arg2 == ((const struct Entry *) arg0)[i].id) {
+            if (arg3 == 0) {
+                if (arg4 != NULL) {
+                    ((u32 *) arg4)[0] = bit >> 3;
+                    ((u32 *) arg4)[1] = 7 - (bit & 7);
+                    ((u32 *) arg4)[2] = ((const struct Entry *) arg0)[i].size;
+                }
+                return 1;
+            }
+            arg3--;
+        }
+        bit += ((const struct Entry *) arg0)[i].size;
+    }
+    return 0;
+}
+
+s32 fn_800ED4A4(const void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800ED424(const void *, s32, s32, s32, void *);
+    u32 sp8[3];
+    s32 total;
+    s32 i;
+
+    total = 0;
+    i = 0;
+    while (fn_800ED424(arg0, arg1, arg2, i, sp8) != 0) {
+        i++;
+        total += sp8[2];
+    }
+    return total;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 s32 fn_800ED5C4(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4, u32 arg5) {
