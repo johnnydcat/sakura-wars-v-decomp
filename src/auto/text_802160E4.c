@@ -3394,6 +3394,18 @@ void fn_80279728(void *arg0, u32 arg1) {
     }
 }
 
+s32 fn_802797E0(void *arg0) {
+    M2C_UNK fn_80257E4C();
+    s32 temp;
+
+    temp = *M2C_FIELD(arg0, s32 **, 0x2068);
+    if (temp == 0) {
+        return 0;
+    }
+    fn_80257E4C(temp);
+    return 0;
+}
+
 s32 fn_8027981C(void) {
     return 0;
 }
