@@ -1,6 +1,24 @@
 /* Functions from 0x8007BEA0 to 0x8007CB14, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VChild {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void destroy();
+};
+#pragma cplusplus off
+
 void *fn_8007BEA0(void *arg0, s32 arg1) {
     M2C_UNK fn_80093C3C(void *, s32, s32);
     void fn_8007BF64();
