@@ -3308,6 +3308,7 @@ s32 fn_803563E0(s32 arg0, s32 arg1) {
     lbl_805707DC = 1;
     return 0;
 }
+#pragma pop
 
 s32 fn_80356450(s32 arg0, s32 arg1) {
     void OSReport(const char *, ...);
