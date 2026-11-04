@@ -40,6 +40,18 @@ void fn_80213328(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA0) = 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80213334(void *arg0, void *) {
+    VChild *child;
+
+    child = M2C_FIELD(arg0, VChild **, 0xA0);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0xA0) = NULL;
+    }
+}
+#pragma cplusplus off
+
 void fn_80213384(void) {
 
 }
