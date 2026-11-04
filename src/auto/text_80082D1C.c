@@ -109,6 +109,32 @@ void *fn_80082EB8(void *arg0, M2C_UNK arg1, s32 arg2) {
     return arg0;
 }
 
+#pragma cplusplus on
+void *fn_80082F18(void *arg0, s32 arg1) {
+    extern M2C_UNK lbl_803E92C0[14];
+    Obj *obj;
+
+    if (arg0 != NULL) {
+        obj = M2C_FIELD(arg0, Obj **, 0x38);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803E92C0;
+        if (obj != NULL) {
+            obj->destroy();
+            M2C_FIELD(arg0, void **, 0x38) = NULL;
+        }
+        obj = M2C_FIELD(arg0, Obj **, 0x3C);
+        if (obj != NULL) {
+            obj->destroy();
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_80083878(s32 arg0) {
     M2C_UNK fn_8037EEDC(s32, M2C_UNK, M2C_UNK);
     fn_8037EEDC(arg0 + 0x58, 0, 8);
