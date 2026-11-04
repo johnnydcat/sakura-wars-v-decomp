@@ -69,8 +69,20 @@ static inline void StrIter_Set(StrIter *it, s8 c) {
 
 typedef struct { f32 f[9]; s32 i[3]; } Params;
 
-static inline void Params_Set(Params *q, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8,
-                              s32 i0, s32 i1, s32 i2) {
+static inline void Params_Copy(Params *q, const Params *p) {
+    f32 f0 = p->f[0];
+    f32 f1 = p->f[1];
+    f32 f2 = p->f[2];
+    f32 f3 = p->f[3];
+    f32 f4 = p->f[4];
+    f32 f5 = p->f[5];
+    f32 f6 = p->f[6];
+    f32 f7 = p->f[7];
+    f32 f8 = p->f[8];
+    s32 i0 = p->i[0];
+    s32 i1 = p->i[1];
+    s32 i2 = p->i[2];
+
     q->f[0] = f0;
     q->f[1] = f1;
     q->f[2] = f2;
