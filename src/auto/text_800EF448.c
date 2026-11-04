@@ -5938,12 +5938,11 @@ M2C_UNK fn_8010E414(void *arg0, s32 arg1) {
 
 void fn_8010EA5C(void *arg0) {
     M2C_UNK fn_8010C708(void *);
-    struct { u32 pad0; u32 pad4 : 31; u32 flag : 1; } *p = arg0;
 
-    if (p->flag) {
+    if (Obj_IsStarted(arg0)) {
         return;
     }
-    p->flag = 1;
+    M2C_FIELD(arg0, s32 *, 4) |= 1;
     fn_8010C708(arg0);
 }
 
@@ -13180,6 +13179,17 @@ void fn_8013CC70(s32 arg0) {
 void fn_8013CC78(s32 arg0) {
     M2C_UNK fn_8013CBF4();
     fn_8013CBF4(arg0 - 0x34);
+}
+
+void fn_8013CC80(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8013CCF0();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4F0);
+    if (temp_r3 != NULL) {
+        fn_8013CCF0(temp_r3, arg0, arg1, arg2, arg3);
+    }
 }
 
 s32 fn_8013D780(s32 arg0, s32 arg1) {
