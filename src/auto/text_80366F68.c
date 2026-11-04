@@ -407,6 +407,45 @@ void fn_803677D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     fn_803677E0(arg0, arg1, arg2, arg3, arg4, arg5, lbl_805756A8, lbl_805756A8);
 }
 
+void fn_803677E0(s32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5, f32 farg0, f32 farg1) {
+    typedef struct Vertex {
+        f32 x;
+        f32 y;
+        f32 z;
+        s32 color;
+    } Vertex;
+    M2C_UNK fn_80362410(void *, s32, s32);
+    Vertex v[4];
+    f32 x0;
+    f32 y0;
+    f32 x1;
+    f32 y1;
+    f32 z;
+
+    x0 = arg0;
+    y0 = arg1;
+    x1 = x0 + arg3 * farg0;
+    y1 = y0 + arg4 * farg1;
+    z = arg2;
+    v[0].x = x0;
+    v[0].y = y0;
+    v[3].x = x1;
+    v[3].y = y1;
+    v[1].x = x0;
+    v[2].x = x1;
+    v[1].y = y1;
+    v[2].y = y0;
+    v[3].z = z;
+    v[2].z = z;
+    v[1].z = z;
+    v[0].z = z;
+    v[3].color = arg5;
+    v[2].color = arg5;
+    v[1].color = arg5;
+    v[0].color = arg5;
+    fn_80362410(v, 4, 1);
+}
+
 u8 *fn_8036799C(u32 arg0) {
     extern u8 lbl_803D8840[720];
     extern u8 lbl_803D88F8[];
@@ -5529,6 +5568,41 @@ s32 fn_8037A468(void **arg0) {
         return temp_r4 & ((temp_r4 >> 0x1FU) - 1);
     }
     return 0;
+}
+
+M2C_UNK fn_8037A5AC(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    s32 fn_8037A7E4(void *);
+    void fn_8037C47C(void *, void *);
+    void fn_8037D0E8(s32, s32);
+    extern u8 lbl_804395E4[];
+    extern u8 lbl_803DF4E0[];
+    void *temp_r0;
+
+    if (arg0 != NULL) {
+        temp_r0 = M2C_FIELD(arg0, void **, 0x30);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_804395E4;
+        if (temp_r0 != NULL) {
+            fn_8037C47C(temp_r0, arg0);
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+            fn_8037A7E4(arg0);
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
+            fn_8037D0E8(M2C_FIELD(arg0, s32 *, 0x20), 0);
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
+            fn_8037D0E8(M2C_FIELD(arg0, s32 *, 0x24), 0);
+        }
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
 }
 
 #pragma use_lmw_stmw on
