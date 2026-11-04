@@ -1026,6 +1026,24 @@ void *fn_8036A918(void *arg0, void *arg1, s32 arg2) {
     return arg0;
 }
 
+void *fn_8036A9B4(void *arg0, void *arg1, u32 arg2, s32 arg3) {
+    M2C_UNK fn_8035F2E4(void *, s32);
+    M2C_UNK fn_8036BC70(void *, M2C_UNK *);
+    void fn_8036AE34(void *, void *, u32, s32);
+    extern s32 lbl_80439240[14];
+
+    fn_8035F2E4(arg0, 0);
+    M2C_FIELD(arg0, s32 **, 0x10) = lbl_80439240;
+    fn_8036BC70(arg0, lbl_80439240);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+        return arg0;
+    }
+    fn_8036AE34(arg0, arg1, arg2, arg3);
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    return arg0;
+}
+
 #pragma pop
 
 void *fn_8036AA5C(void *arg0, s32 arg1) {
