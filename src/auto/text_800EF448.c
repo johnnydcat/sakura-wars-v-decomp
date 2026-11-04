@@ -5880,9 +5880,8 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
         return 0;
     case 11:
         return 0;
-    default:
-        return fn_801C8284(arg0, arg1);
     }
+    return fn_801C8284(arg0, arg1);
 }
 
 void fn_8010ED2C(s32 arg0) {
@@ -14093,6 +14092,21 @@ void fn_80148040(void *arg0) {
 
 s32 fn_80148070(void *arg0) {
     return *M2C_FIELD(arg0, s32 **, 0x60);
+}
+
+void fn_8014807C(void *arg0, void *arg1) {
+    M2C_UNK fn_80148AF0(void *, s32);
+    M2C_UNK fn_80149684(void *);
+    s32 fn_8019F284(s32, s32);
+    extern s32 lbl_8056FFBC;
+    s32 id;
+
+    if (arg1 != NULL && M2C_FIELD(arg0, s32 *, 0x198) >= 0) {
+        id = M2C_FIELD(arg1, s32 *, 0x90);
+        M2C_FIELD(arg0, s32 *, 0x194) = id;
+        fn_80148AF0(arg0, M2C_FIELD((void *) fn_8019F284(lbl_8056FFBC + 0x64, id), s32 *, 0x454));
+        fn_80149684(arg0);
+    }
 }
 
 void fn_801480E4(void) {
