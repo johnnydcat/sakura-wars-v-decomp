@@ -4121,6 +4121,20 @@ void fn_800BE000(void *arg0) {
     }
 }
 
+void *fn_800BE6E0(void *arg0) {
+    M2C_UNK fn_800BF080(void *);
+    extern M2C_UNK lbl_803EC840[18];
+
+    fn_800BF080(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC840;
+    M2C_FIELD(arg0, s32 *, 0x68C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x690) = 0;
+    M2C_FIELD(arg0, s32 *, 0x680) = 0;
+    M2C_FIELD(arg0, s32 *, 0x684) = 0;
+    M2C_FIELD(arg0, s32 *, 0x688) = 0;
+    return arg0;
+}
+
 extern u8 lbl_803B9758[];
 #pragma cplusplus on
 extern "C" void fn_800BF260(VTask *arg0) {
