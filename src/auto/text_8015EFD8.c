@@ -240,5 +240,31 @@ u32 fn_80161278(void *arg0, u32 arg1) {
     return (arg1 - fn_8016125C(arg0, arg1)) / 10;
 }
 
+s32 fn_80161720(void *arg0, void *arg1) {
+    extern void *lbl_8056FFBC;
+    void *temp_r3;
+    s32 temp_r4;
+
+    switch (M2C_FIELD(arg1, s32 *, 0x3B4)) {
+    case 0:
+        return 0;
+    case 3:
+        temp_r3 = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+        if (temp_r3 != NULL) {
+            temp_r4 = M2C_FIELD(temp_r3, s32 *, 0x94);
+            if ((temp_r4 == 5 || temp_r4 == 0xC355) && M2C_FIELD(temp_r3, s32 *, 0x3B8) == 1) {
+                return 3;
+            }
+            return 1;
+        }
+        break;
+    case 1:
+        return 2;
+    case 2:
+        return 3;
+    }
+    return 0;
+}
+
 #pragma dont_inline off
 
