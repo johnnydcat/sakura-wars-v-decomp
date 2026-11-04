@@ -1001,6 +1001,32 @@ u16 *fn_802207D0(u16 *str, u32 c) {
     return p;
 }
 
+s32 fwide(void *file, s32 mode) {
+    u32 word;
+    s32 orientation;
+
+    if (file == NULL || ((word = M2C_FIELD(file, u32 *, 4)) >> 22 & 7) == 0) {
+        return 0;
+    }
+    orientation = (word >> 20) & 3;
+    switch (orientation) {
+    case 0:
+        if (mode > 0) {
+            M2C_FIELD(file, u32 *, 4) = (word & ~0x300000) | 0x200000;
+        } else if (mode < 0) {
+            M2C_FIELD(file, u32 *, 4) = (word & ~0x300000) | 0x100000;
+        }
+        break;
+    case 2:
+        mode = 1;
+        break;
+    case 1:
+        mode = -1;
+        break;
+    }
+    return mode;
+}
+
 s32 fn_80220874(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 OSGetConsoleType();
     M2C_UNK fn_80227FF0(s32, s32, s32 *, s32);
@@ -1058,6 +1084,25 @@ void fn_80220964(s32 arg0) {
 f64 fn_80223FFC(f64 x, f64 y) {
     *(s32 *)&x = (*(s32 *)&x & 0x7FFFFFFF) | (*(s32 *)&y & 0x80000000);
     return x;
+}
+
+f64 fn_80224500(f64 x) {
+    extern f64 lbl_80574F60;
+    f64 fn_80223A30(f64, f64, s32);
+    s32 fn_80221E24(f64, f64 *);
+    f64 y[2];
+    f64 z = lbl_80574F60;
+    s32 n, ix;
+
+    ix = *(s32 *)&x & 0x7FFFFFFF;
+    if (ix <= 0x3FE921FB) {
+        return fn_80223A30(x, z, 1);
+    } else if (ix >= 0x7FF00000) {
+        return x - x;
+    } else {
+        n = fn_80221E24(x, y);
+        return fn_80223A30(y[0], y[1], 1 - ((n & 1) << 1));
+    }
 }
 
 void fn_80224578(void) {
@@ -1293,7 +1338,7 @@ void InitializeProgramEndTrap(void) {
 s32 fn_80225934(s32 arg0) {
     s32 fn_80226008(s32, s32 *);
     s32 fn_80226818(s32 *, s32 *);
-    M2C_UNK fn_802268D8(s32);
+    void fn_802268D8(s32);
     void fn_80228D9C(s32);
     void fn_80228F9C(s32);
     s32 sp10;
@@ -1350,7 +1395,7 @@ void fn_80225B40(void *arg0, s32 arg1) {
 }
 
 void TRKDestructEvent(void *arg0) {
-    M2C_UNK fn_802268D8(s32);
+    void fn_802268D8(s32);
     fn_802268D8(M2C_FIELD(arg0, s32 *, 8));
 }
 
