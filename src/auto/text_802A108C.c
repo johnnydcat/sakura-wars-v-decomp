@@ -450,7 +450,7 @@ void fn_802A26D0(void *arg0) {
 }
 
 void fn_802A26E0(void *arg0) {
-    M2C_UNK fn_802A3700(s32);
+    M2C_UNK fn_802A3700();
     fn_802A3700(M2C_FIELD(arg0, s32 *, 4));
 }
 
@@ -569,22 +569,10 @@ s32 fn_802A3100(const FileView *arg0, s32 arg1, void *arg2) {
         u8 kind;
         s32 id;
     } Key;
-    typedef struct {
-        s32 unk0;
-        u8 pad4[4];
-        u8 unk8;
-        u8 unk9;
-    } Entry;
-    typedef struct {
-        s32 unk0;
-        s32 unk4;
-        u8 unk8;
-    } Info;
     M2C_UNK fn_802A2CE0();
     s32 fn_802A3A70(const FileView *, s32, void *);
     Key key;
-    Entry *entry;
-    Info *info;
+    void *entry;
 
     if (fn_802A2CE0(arg0) != 3) {
         entry = NULL;
@@ -596,13 +584,12 @@ s32 fn_802A3100(const FileView *arg0, s32 arg1, void *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    info = arg2;
-    info->unk0 = entry->unk0;
-    info->unk4 = entry->unk8;
-    if (M2C_FIELD(arg0, u16 *, 6) >= 0x103) {
-        info->unk8 = entry->unk9 != 0;
+    M2C_FIELD(arg2, s32 *, 0) = M2C_FIELD(entry, s32 *, 0);
+    M2C_FIELD(arg2, s32 *, 4) = M2C_FIELD(entry, u8 *, 8);
+    if (getVersion(arg0) >= 0x103) {
+        M2C_FIELD(arg2, u8 *, 8) = M2C_FIELD(entry, u8 *, 9) != 0;
     } else {
-        info->unk8 = 0;
+        M2C_FIELD(arg2, u8 *, 8) = 0;
     }
     return 1;
 }
