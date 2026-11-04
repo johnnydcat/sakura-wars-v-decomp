@@ -2013,8 +2013,7 @@ s32 fn_80017434(void) {
 }
 
 void fn_8001743C(void) {
-    lbl_8056EC78 = 0;
-    lbl_8056FD48 += 1;
+    fn_8001741C();
     lbl_8056FD44 = 1;
 }
 
@@ -4954,6 +4953,15 @@ void fn_8004155C(s32 arg0) {
     void fn_803A1100(s32, s32);
 
     fn_803A1100(arg0, arg0);
+}
+
+void fn_80041564(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
+    extern const f32 lbl_805712B8;
+
+    M2C_FIELD(arg0, f32 *, 0) = farg0;
+    M2C_FIELD(arg0, f32 *, 4) = farg1;
+    M2C_FIELD(arg0, f32 *, 8) = farg2;
+    M2C_FIELD(arg0, f32 *, 0xC) = lbl_805712B8;
 }
 
 void fn_8004157C(void) {
