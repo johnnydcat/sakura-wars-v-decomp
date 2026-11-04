@@ -6595,6 +6595,7 @@ void fn_80362C34(void *arg0) {
     }
 }
 
+#pragma dont_inline on
 s32 fn_80362CB8(void *arg0, void *arg1) {
     void fn_8035E1D4(void *);
 
