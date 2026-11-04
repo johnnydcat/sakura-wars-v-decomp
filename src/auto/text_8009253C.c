@@ -371,6 +371,24 @@ s32 fn_800945D0(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, 
     return result;
 }
 
+s32 fn_80094A08(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+    M2C_UNK fn_80093A40(s32 *);
+    M2C_UNK fn_80093BC4(s32 *, s32);
+    s32 fn_80094888(s32, s32, s32 *);
+    s32 buf[0x12];
+    s32 result;
+
+    fn_80093A40(buf);
+    buf[0] = arg2;
+    buf[1] = 2;
+    buf[2] = *arg3;
+    buf[3] = *arg4;
+    result = fn_80094888(arg0, arg1, buf);
+    fn_80093BC4(buf, -1);
+    return result;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw on
 s32 fn_80094A88(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
     M2C_UNK fn_80093A40(s32 *);
