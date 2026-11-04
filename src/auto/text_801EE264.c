@@ -427,6 +427,17 @@ s32 fn_801F7A94(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x5C);
 }
 
+#pragma dont_inline on
+void fn_801F7A9C(void *arg0) {
+    void fn_801F52EC(s32, s32);
+
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    fn_801F52EC(M2C_FIELD(arg0, s32 *, 0x34), (s32) arg0 + 0x3C);
+}
+#pragma dont_inline reset
 s32 fn_801F7ABC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x80);
 }
