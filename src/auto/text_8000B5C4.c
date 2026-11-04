@@ -1133,8 +1133,7 @@ void *fn_8000D9F0(void *arg0) {
 #pragma pop
 
 void *fn_8000DA24(void *arg0, s32 arg1) {
-#define DB98_T void
-    DB98_T fn_8000DB98(void *);
+    void fn_8000DB98(void *);
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4C4[];
     extern u8 lbl_803DF4E0[];
@@ -10032,6 +10031,21 @@ void fn_800451A4(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
         fn_8039EA48(arg1, arg1, M2C_FIELD(arg0, s32 *, 0x30), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x38));
     }
+}
+
+M2C_UNK fn_800451CC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    extern u8 lbl_803E6038[];
+    extern const f32 lbl_80571370;
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, u8 **, 4) = lbl_803E6038;
+    M2C_FIELD(arg0, s32 *, 0x30) = M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, f32 *, 0x48) = lbl_80571370;
+    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80571370;
+    M2C_FIELD(arg0, f32 *, 0x40) = lbl_80571370;
+    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80571374;
+    return (M2C_UNK) arg0;
 }
 
 void *fn_80045230(void *arg0, s32 arg1) {
