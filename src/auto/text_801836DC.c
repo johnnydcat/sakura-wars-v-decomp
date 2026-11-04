@@ -1384,13 +1384,14 @@ void *fn_80188938(void *arg0) {
     M2C_FIELD(arg0, u8 **, 0x34) = lbl_80405360 + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x41455241;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    obj = M2C_FIELD(arg0, void **, 0x4C);
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
     M2C_FIELD(arg0, s32 *, 0x84) = 0;
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xA4) |= 0x20;
+    M2C_FIELD(obj, s32 *, 0xA4) |= 0x20;
     obj = fn_800A6B60();
     M2C_FIELD(obj, s32 *, 0x18) |= 0x0EF08000;
     if (isUnset(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94))) {
