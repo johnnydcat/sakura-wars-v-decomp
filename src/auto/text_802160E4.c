@@ -3714,7 +3714,7 @@ void fn_8024978C(s32 arg0, s32 arg1) {
 }
 
 void fn_8024985C(void) {
-    M2C_UNK fn_80247584();
+    void fn_80247584(void);
     fn_80247584();
 }
 
