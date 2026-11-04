@@ -285,7 +285,7 @@ void fn_80295400(void *arg0, s16 arg1) {
 void fn_80295970(void *arg0, s32 arg1, f32 arg2) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_80297240(void *, s32);
+    M2C_UNK fn_80297240(void *, u32);
     extern const f32 lbl_80574FC8;
     extern const f32 lbl_80574FCC;
     extern const f32 lbl_80574FD0;
