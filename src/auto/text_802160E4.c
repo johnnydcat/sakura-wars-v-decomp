@@ -4297,6 +4297,14 @@ s32 fn_8024EBDC(void *arg0) {
     return 0;
 }
 
+void fn_8024EC90(void *arg0) {
+    void *child = M2C_FIELD(arg0, void **, 0x4C0);
+
+    if (child != NULL) {
+        M2C_FIELD(M2C_FIELD(child, void **, 0), void (**)(void *), 0xC)(child);
+    }
+}
+
 void fn_8024ED3C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4D8) = 0;
     M2C_FIELD(arg0, s32 *, 0x4DC) = 0;
