@@ -3991,6 +3991,20 @@ extern "C" void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
     }
 }
 
+void fn_8001CDC8(void *arg0, void *arg1, void *arg2, u32 arg3) {
+    for (; arg1 != NULL; arg1 = M2C_FIELD(arg1, void **, 0x9C)) {
+        fn_8001F110(M2C_FIELD(arg0, void **, 0x8C), arg3);
+        fn_80021AC0(arg1);
+        if (M2C_FIELD(arg1, void **, 0xA4) != NULL) {
+            if (*M2C_FIELD(arg0, u32 **, 0x90) & 0x100) {
+                fn_8001CDC8(arg0, M2C_FIELD(arg1, void **, 0xA4), (u8 *) arg1 + 8, arg3 + 1);
+            } else {
+                fn_8001CDC8(arg0, M2C_FIELD(arg1, void **, 0xA4), arg2, arg3 + 1);
+            }
+        }
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_8001D20C(void *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
@@ -4113,7 +4127,26 @@ void fn_8001DBD8(void *arg0, void *arg1, u32 arg2, s32 arg3, u32 arg4) {
     }
 }
 
+#pragma use_lmw_stmw on
+void fn_8001DC68(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8001F110(void *, u32);
+    s32 off;
+    u32 i;
 
+    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0xB0) != 0) {
+        off = 0;
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xAC); i++) {
+            fn_8001F110(M2C_FIELD(arg0, void **, 0x8C), i);
+            if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0x14), u32 *, 4) == (u32) arg1) {
+                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, u8 *, 0xA) |= 1;
+                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, s32 *, 0) = arg1;
+                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, s32 *, 4) = arg2;
+            }
+            off += 0xC;
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_8001E0A4(s32 arg0, u32 arg1) {
     s32 flags;
@@ -6530,6 +6563,16 @@ void *fn_80032F88(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_80032FF4(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *fn_80032E5C(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0xD8);
+    if (ptr != NULL) {
+        fn_80032E5C(ptr, arg0, arg1, arg2);
+    }
 }
 
 s32 fn_80033054(void) {
