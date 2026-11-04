@@ -127,6 +127,14 @@ s32 fn_800E49F4(void *arg0, s32 arg1, s32 arg2);
 M2C_UNK fn_800BCF68(void *arg0);
 void fn_800BDB70(void);
 
+static inline s32 testFlag(void *arg0, u32 mask) {
+    return M2C_FIELD(arg0, u32 *, 4) & mask;
+}
+
+static inline void clearFlag(void *arg0, u32 mask) {
+    M2C_FIELD(arg0, u32 *, 4) &= ~mask;
+}
+
 
 static inline void call_8001B480(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
