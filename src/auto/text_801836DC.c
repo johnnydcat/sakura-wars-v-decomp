@@ -801,6 +801,25 @@ s32 fn_801866F0(void *arg0, s32 arg1) {
     return temp_r6[temp_r4];
 }
 
+#pragma cplusplus off
+s32 fn_80186764(void *arg0, u32 arg1, s32 arg2) {
+    u32 i;
+    u32 entry;
+
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x5C); i++) {
+        entry = M2C_FIELD(arg0, u32 **, 0x58)[i];
+        if (arg1 == (entry & 0xFF) && (entry >> 24) == 9) {
+            if (arg2 != 0) {
+                arg2--;
+            } else {
+                return M2C_FIELD(arg0, s32 **, 0x54)[i];
+            }
+        }
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
