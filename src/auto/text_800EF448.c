@@ -6721,6 +6721,37 @@ void fn_8010727C(void *arg0) {
     }
 }
 
+void fn_801072B8(void *arg0) {
+    M2C_UNK fn_803ABC68(void *);
+    s32 count;
+    void *p;
+
+    fn_803ABC68(arg0);
+    p = M2C_FIELD(arg0, void **, 0x4C);
+    if (p != NULL && M2C_FIELD(arg0, s32 *, 0x88) >= 0) {
+        count = M2C_FIELD(arg0, s32 *, 0x88) + 1;
+        M2C_FIELD(arg0, s32 *, 0x88) = count;
+        switch (count) {
+        case 0x2C:
+            Actor_Call19C8(p, 0x15);
+            break;
+        case 0x49:
+            Actor_Call19C8(p, 6);
+            break;
+        case 0x6F:
+            Actor_Call19C8(p, 7);
+            break;
+        case 0xA1:
+            Actor_Call19C8(p, 8);
+            break;
+        case 0x134:
+            Actor_Call19C8(p, 9);
+            M2C_FIELD(arg0, s32 *, 0x88) = -1;
+            break;
+        }
+    }
+}
+
 void *fn_80107598(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     M2C_UNK fn_801C19C8(s32, s32, void *);
