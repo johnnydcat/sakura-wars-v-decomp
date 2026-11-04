@@ -1789,16 +1789,18 @@ void fn_800F3C10(void *arg0) {
     extern s32 lbl_8056FFBC;
     M2C_UNK fn_800F3858(void *, s32, s32);
     u32 fn_801B2D10(void *, s32);
-    s32 temp_r3;
+    void *temp_r3;
+    s32 temp_r0;
+    s32 temp_r4;
 
-    switch (M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x68), s32 *, 0x94)) {
-    case 0x138C:
-    case 0x138D:
-        temp_r3 = fn_801B2D10(arg0, 2);
-        if (temp_r3 != 2) {
-            fn_800F3858(arg0, temp_r3 - 0x47, 0);
-        }
-        break;
+    temp_r3 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x68);
+    temp_r0 = M2C_FIELD(temp_r3, s32 *, 0x94);
+    if (temp_r0 != 0x138C && temp_r0 != 0x138D) {
+        return;
+    }
+    temp_r4 = fn_801B2D10(arg0, 2);
+    if (temp_r4 != 2) {
+        fn_800F3858(arg0, temp_r4 - 0x47, 0);
     }
 }
 
