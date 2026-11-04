@@ -42,7 +42,52 @@ typedef struct Obj8032CCC4 {
     Color8032CCC4 colors[1];
 } Obj8032CCC4;
 
+typedef struct Vec2f8032 {
+    f32 x;
+    f32 y;
+} Vec2f8032;
+
+typedef struct Rect8032 {
+    f32 x0;
+    f32 x1;
+    f32 y0;
+    f32 y1;
+} Rect8032;
+
+extern Vec2f8032 fn_8032A1C0(void *arg0, s32 arg1);
+
 #pragma cplusplus on
+#pragma cplusplus on
+extern "C" s32 fn_8032D030(void *arg0, s32 arg1, s32 arg2) {
+    s32 i;
+    s32 ofs;
+    u8 *node;
+    u8 *head;
+    s32 ret;
+
+    if (M2C_FIELD(arg0, u8 **, 0x28) != NULL && fn_80325150(M2C_FIELD(arg0, u8 **, 0x28) + 4, arg1) != 0) {
+        return M2C_FIELD(arg0, s32 *, 0x28);
+    }
+    for (i = 0, ofs = 0; i < M2C_FIELD(arg0, u8 *, 0x100); ofs += 8, i++) {
+        if (fn_80325150(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xFC) + ofs, u8 **, 4) + 4, arg1) != 0) {
+            return M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xFC) + i * 8, s32 *, 4);
+        }
+    }
+    if (arg2 != 0) {
+        head = (u8 *)arg0 + 0x14;
+        node = M2C_FIELD(arg0, u8 **, 0x14);
+        while (node != head) {
+            ret = ((VObj8032 *)(node - 4))->slot14(arg1, 1);
+            if (ret != 0) {
+                return ret;
+            }
+            node = *(u8 **)node;
+        }
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 extern "C" s32 fn_8032D130(void *arg0, s32 arg1) {
     s32 ret;
     s32 ofs;
