@@ -2708,8 +2708,8 @@ s32 fn_8002412C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8036FDD4(s32, f32);
     s32 fn_8036FE6C(s32, s32);
     M2C_UNK fn_8039759C(s32, s32);
-    f32 max;
     f32 sum;
+    f32 time;
     s32 temp_r0;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 8);
@@ -2718,8 +2718,8 @@ s32 fn_8002412C(void *arg0, s32 arg1, s32 arg2) {
     }
     fn_8036FD1C(temp_r0, M2C_FIELD(arg0, s32 *, 0xC));
     sum = M2C_FIELD(arg0, f32 *, 0x2C) + M2C_FIELD(arg0, f32 *, 0x24);
-    max = M2C_FIELD(arg0, f32 *, 0x30);
-    fn_8036FDD4(M2C_FIELD(arg0, s32 *, 8), (sum < max) ? sum : max);
+    time = (sum < M2C_FIELD(arg0, f32 *, 0x30)) ? sum : M2C_FIELD(arg0, f32 *, 0x30);
+    fn_8036FDD4(M2C_FIELD(arg0, s32 *, 8), time);
     fn_8039759C(arg1, fn_8036FE6C(M2C_FIELD(arg0, s32 *, 8), arg2));
     return 1;
 }
