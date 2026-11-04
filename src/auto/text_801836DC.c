@@ -7484,6 +7484,8 @@ void fn_801AE478(void *arg0, s32 arg1) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_801AE55C(void *arg0) {
     extern void *lbl_8056FFBC;
     s32 fn_801887C4();
@@ -7513,8 +7515,10 @@ s32 fn_801AE55C(void *arg0) {
         if (sub != NULL) {
             state = M2C_FIELD(sub, s32 *, 0x48);
             flag = 0;
-            if (state > 2 && state < 5) {
-                flag = 1;
+            if (state > 2) {
+                if (state < 5) {
+                    flag = 1;
+                }
             }
             if (flag != 0) {
                 return 0;
@@ -7526,6 +7530,7 @@ s32 fn_801AE55C(void *arg0) {
     }
     return 1;
 }
+#pragma pop
 
 void fn_801AE640(void *arg0) {
     s32 fn_8019F284(void *, s32);
@@ -9533,6 +9538,23 @@ void fn_801BE388(void *arg0, s32 arg1) {
         if (lbl_8056FF6C == 0) {
             *(s32 *) (lbl_8056FF68 + (index + 0x90) * 4) = arg1 != 0;
         }
+    }
+}
+
+void fn_801BE438(void *arg0, void *arg1) {
+    if (!(M2C_FIELD(arg0, s32 *, 0xAC) & 2) && (arg1 != NULL)) {
+        M2C_FIELD(arg0, void **, 0x46C) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x470) = 0;
+        fn_801B2C3C(arg0, 2, 0x45);
+        fn_801B2C3C(arg0, 9, 0x45);
+        fn_801B2C3C(arg0, 7, 0x45);
+        fn_801B2C3C(arg0, 8, 0x45);
+        fn_801B2C3C(arg0, 4, 0x45);
+        M2C_FIELD(arg1, s32 *, 0xAC) |= 4;
+        M2C_FIELD(arg0, s32 *, 0xAC) |= 2;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(void *), 0xCC)(arg0);
+        M2C_FIELD(arg0, s32 *, 0x54) &= ~0x10000;
+        fn_801BE388(arg0, 1);
     }
 }
 
@@ -11844,6 +11866,50 @@ void fn_801D062C(void *arg0) {
             M2C_FIELD(child, s32 *, 4) |= 0x8000;
         } else {
             M2C_FIELD(child, s32 *, 4) &= ~0x8000;
+        }
+    }
+}
+
+void fn_801D0B54(void *arg0) {
+    typedef struct {
+        u8 pad[0x94];
+        f32 pos[2];
+        u8 pad2[8];
+        f32 vel[2];
+        u8 pad3[0x1C];
+        void *owner;
+    } Self;
+    extern f32 lbl_805739F8;
+    s32 fn_801D0330(void *, void *, void *, f32 *, f32 *);
+    Self *self = arg0;
+    f32 spC;
+    f32 sp8;
+    f32 zero;
+    s32 i;
+    s32 hit;
+    void *node;
+
+    zero = lbl_805739F8;
+    for (i = 0; i < 3; i++) {
+        hit = 0;
+        for (node = M2C_FIELD(self->owner, void **, 0x34); node != NULL; node = M2C_FIELD(node, void **, 0x158)) {
+            if (fn_801D0330(self, node, self->pos, &spC, &sp8) == 0) {
+                f32 dx = spC;
+                f32 dy;
+                if (zero != dx) {
+                    self->vel[0] = zero;
+                    self->pos[0] += dx;
+                }
+                dy = sp8;
+                if (zero != dy) {
+                    self->vel[1] = zero;
+                    self->pos[1] += dy;
+                }
+                hit = 1;
+            }
+        }
+        if (hit == 0) {
+            break;
         }
     }
 }
