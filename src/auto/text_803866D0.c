@@ -417,15 +417,15 @@ void fn_8038C740(void) {
     extern u8 lbl_80570B6C;
     f32 f;
     u32 val;
+    s32 ret;
     u32 flags;
-    BOOL match;
 
     f = lbl_80570B20;
     val = *(u32 *)&f;
-    match = fn_800160C8() == 0x7D2;
+    ret = fn_800160C8();
     flags = lbl_80570B6C & 1;
     lbl_80570B6C = flags;
-    if (match && val == 0x43A50000) {
+    if (ret == 0x7D2 && val == 0x43A50000) {
         lbl_80570B6C = flags | 0x10;
     }
 }
