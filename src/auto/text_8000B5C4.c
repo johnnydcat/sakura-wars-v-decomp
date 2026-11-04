@@ -1941,6 +1941,22 @@ s32 fn_8000FD38(void) {
     return 0;
 }
 
+M2C_UNK fn_80010204(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_8000ECA8(const void *, ...);
+    void fn_8001026C(void *);
+    extern u8 lbl_803B3E68[];
+
+    if (arg0 != NULL) {
+        fn_8001026C(arg0);
+        fn_8000ECA8(lbl_803B3E68 + 0x50);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
 void fn_8001026C(void *arg0) {
     M2C_UNK fn_8001003C(s32);
     void fn_80010E90(s32, s32);
