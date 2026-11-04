@@ -1,17 +1,6 @@
 /* Functions from 0x80095508 to 0x80095D3C, found by decomp-toolkit. */
 #include "common.h"
 
-typedef struct {
-    u8 pad[0x34];
-    void (*fn34)(void *);
-    u8 pad38[4];
-    void (*fn3C)(void *, s32);
-} VTable_80095508;
-
-typedef struct {
-    u8 pad[0x10];
-    VTable_80095508 *vtbl;
-} Obj_80095508;
 
 #pragma dont_inline on
 M2C_UNK fn_80095508(void *arg0, void *arg1) {
