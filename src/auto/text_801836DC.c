@@ -1095,6 +1095,16 @@ void fn_80192914(s32 arg0, s32 arg1) {
     fn_801928A8((char *) arg0 - 0x34, arg1);
 }
 
+void *fn_8019291C(void *arg0) {
+    M2C_UNK fn_801BE204();
+    extern u8 lbl_80405780[88];
+    fn_801BE204();
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80405780;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_80405780 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0) = 0x44544143;
+    return arg0;
+}
+
 void fn_8019296C(void) {
     M2C_UNK fn_801BE2D0();
     fn_801BE2D0();
