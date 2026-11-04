@@ -917,13 +917,19 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u16 *dst = (u16 *)arg0;
     u16 *a = (u16 *)arg1;
     u16 *b = (u16 *)arg2;
+    u16 x;
+    u16 y;
+    u16 z;
 
     while (arg3-- > 0) {
-        *dst++ = *a++ | *b++;
+        x = *a++;
+        y = *b++;
+        z = x | y;
+        *dst++ = z;
     }
 }
 #pragma pop
@@ -3286,6 +3292,53 @@ void fn_8039AC5C(u32 arg0) {
         OSRestoreInterrupts(level);
     }
 }
+
+#pragma push
+#pragma dont_inline on
+void fn_8039ACBC(s32 arg0) {
+    M2C_UNK fn_8039B318();
+    M2C_UNK fn_80314450(s32, s32);
+    void fn_80316A50(s32, s32, s32);
+    M2C_UNK fn_803865B8();
+    M2C_UNK fn_80313320();
+    M2C_UNK fn_802BC5F0(s32);
+    M2C_UNK fn_802BC580(s32);
+    M2C_UNK fn_802BC460();
+    M2C_UNK fn_802BB4A0();
+    u32 fn_802BC670();
+    void fn_803A1824(void);
+    s32 fn_803A0520(void);
+    s32 fn_803A0560(void);
+    extern u8 lbl_8056E008[720];
+    extern u8 lbl_8056EAF0[720];
+    extern s32 lbl_80570BB4;
+    s32 *p = (s32 *) lbl_8056E008;
+    s32 *q;
+    s32 zero;
+
+    fn_8039B318();
+    fn_8039ABF8();
+    fn_803A1824();
+    zero = 0;
+    p[4] = zero;
+    fn_803A0560();
+    fn_80314450(p[p[2]], 0);
+    fn_80316A50(1, 7, 1);
+    fn_803865B8();
+    fn_80313320();
+    if (lbl_80570BB4 != 0) {
+        fn_802BC5F0(0);
+        lbl_80570BB4 = zero;
+    }
+    fn_802BC580(p[p[2]]);
+    q = (s32 *) lbl_8056EAF0;
+    fn_8039AC5C(q[4] + arg0);
+    fn_802BC460();
+    fn_802BB4A0();
+    fn_803A0520();
+    q[4] = fn_802BC670();
+}
+#pragma pop
 
 void fn_8039AD90(void) {
     extern u8 lbl_8056E008[720];
@@ -7738,27 +7791,38 @@ s32 fn_803ABC88(void) {
 #pragma cplusplus on
 extern "C" s32 fn_803ABD60(void *arg0);
 
-extern "C" void fn_803ABC90(s32 arg0) {
-    s32 next;
-    void *owner;
+static inline void fn_803ABC90_remove(VNode *node) {
+    if (fn_803ABD60(node) != 0) {
+        if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
+            node->onRemove();
+        }
+        delete node;
+    }
+}
 
-    owner = M2C_FIELD(arg0, void **, 0x30);
-    while (arg0 != 0) {
+extern "C" void fn_803ABC90(s32 arg0) {
+    void *owner;
+    s32 next;
+    s32 node;
+
+    node = arg0;
+    owner = M2C_FIELD(node, void **, 0x30);
+    while (node != 0) {
         M2C_FIELD(owner, s32 *, 0x1C)++;
-        if ((M2C_FIELD(arg0, u32 *, 0x18) & 0x80000000) == 0) {
-            if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-                fn_803ABC90(M2C_FIELD(arg0, s32 *, 0x20));
+        if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
+            if (M2C_FIELD(node, s32 *, 0x20) != 0) {
+                fn_803ABC90(M2C_FIELD(node, s32 *, 0x20));
             }
-            arg0 = M2C_FIELD(arg0, s32 *, 0x24);
+            node = M2C_FIELD(node, s32 *, 0x24);
         } else {
-            next = M2C_FIELD(arg0, s32 *, 0x24);
-            if (fn_803ABD60((void *) arg0) != 0) {
-                if ((M2C_FIELD(arg0, u32 *, 0x18) & 0x80000000) == 0) {
-                    ((VNode *) arg0)->onRemove();
+            next = M2C_FIELD(node, s32 *, 0x24);
+            if (fn_803ABD60((void *) node) != 0) {
+                if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
+                    ((VNode *) node)->onRemove();
                 }
-                delete (VNode *) arg0;
+                delete (VNode *) node;
             }
-            arg0 = next;
+            node = next;
         }
     }
 }
@@ -7810,14 +7874,14 @@ void fn_803ABDD8(s32 arg0) {
 
 extern "C" void fn_803ABEA8(s32 arg0) {
     s32 node;
-    bool visible;
+    s32 visible;
     s32 *counter;
 
     for (node = arg0; node != 0; node = M2C_FIELD(node, s32 *, 0x24)) {
         counter = M2C_FIELD(arg0, s32 **, 0x30);
         counter[7]++;
         if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
-            visible = VNode_isVisible(node);
+            visible = !(M2C_FIELD(node, u64 *, 0x14) & 0x04000000);
             if (visible) {
                 ((VNode *) node)->vfunc3();
             }
