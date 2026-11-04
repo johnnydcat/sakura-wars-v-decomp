@@ -733,6 +733,18 @@ s32 fn_800A9A44(void) {
     return 0;
 }
 
+s32 fn_800A9B78(void **arg0, s32 arg1) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    void *fn_800A99EC(void *, s32);
+    extern char lbl_803B8E98[];
+
+    if (fn_800A99EC(arg0, arg1) == NULL) {
+        fn_8000ED4C(lbl_803B8E98 + 0x26, arg1);
+        return -1;
+    }
+    return (M2C_FIELD(*arg0, s32 *, 4) * 8 + 0x2F) & ~0xF;
+}
+
 void *fn_800AA090(void *arg0, s32 arg1) {
     M2C_UNK fn_800AA45C(void *);
     M2C_UNK fn_8000D810(void *);
