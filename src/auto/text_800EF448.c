@@ -2479,6 +2479,14 @@ void fn_800F778C(void *arg0) {
     fn_801B28A4(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C));
 }
 
+void fn_800F77C4(void *arg0) {
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x7531);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x7D00);
+    fn_8018CC3C(arg0);
+}
+
 void *fn_800F7AA8(void *arg0) {
     M2C_UNK fn_80192BB8();
     extern u8 lbl_803F8CCC[];
