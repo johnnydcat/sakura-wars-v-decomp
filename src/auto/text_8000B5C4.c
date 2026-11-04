@@ -8688,6 +8688,26 @@ void fn_8003828C(void) {
     fn_80038290();
 }
 
+f32 fn_80038AB8(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
+    f32 fn_800233F0(s32);
+    f32 fn_8039E128(f32);
+    u32 raw;
+    s32 type;
+    f32 diff;
+
+    raw = *M2C_FIELD(arg0, u32 **, 0x40);
+    type = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    diff = farg1 - farg0;
+    switch (type) {
+    case 0:
+    case 1:
+        return farg0 + diff * fn_800233F0(arg1);
+    case 2:
+    case 3:
+        return farg0 + fn_8039E128(diff);
+    }
+}
+
 void *fn_80038C3C(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     M2C_UNK fn_80038CA8();
@@ -12824,6 +12844,25 @@ void fn_80052010(void) {
 f32 fn_8005263C(f32 farg0, f32 farg1) {
     f32 fn_80023428();
     return ((farg1 - farg0) * fn_80023428()) + farg0;
+}
+
+void fn_800537EC(void *arg0) {
+    typedef struct Entry {
+        u8 pad[0x58];
+        struct Entry *next;
+    } Entry;
+    s32 i;
+    u32 raw;
+
+    for (i = 0; raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x48), i < (s32) ABDA_SWAP32(raw); i++) {
+        if (i == (s32) ABDA_SWAP32(raw) - 1) {
+            M2C_FIELD(arg0, Entry **, 0x34)[i].next = NULL;
+        } else {
+            M2C_FIELD(arg0, Entry **, 0x34)[i].next = &M2C_FIELD(arg0, Entry **, 0x34)[i + 1];
+        }
+    }
+    M2C_FIELD(arg0, void **, 0x3C) = M2C_FIELD(arg0, void **, 0x34);
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
 }
 
 void *fn_80053884(void *arg0) {
