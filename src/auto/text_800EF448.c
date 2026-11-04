@@ -6603,6 +6603,14 @@ void fn_8010CE78(void *arg0) {
     }
 }
 
+void fn_8010DBCC(void *arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_80196500(void *);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x1ADB1);
+    fn_80196500(arg0);
+}
+
 void fn_8010EAA4(void) {
 
 }
