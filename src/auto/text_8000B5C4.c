@@ -582,15 +582,18 @@ M2C_UNK fn_8000D868(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4D0;
     M2C_FIELD(arg0, s32 *, 0) = 0x54414247;
-    arg1 = arg1 ? arg1 : lbl_8056FC50;
+    if (arg1 != 0) {
+    } else {
+        arg1 = lbl_8056FC50;
+    }
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, s16 *, 0x1C) = 0;
     if (arg1 == 0) {
         M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
-    } else {
-        fn_8000DD0C(arg1, arg0);
+        return (M2C_UNK) arg0;
     }
+    fn_8000DD0C(arg1, arg0);
     return (M2C_UNK) arg0;
 }
 #pragma pop
@@ -2124,7 +2127,7 @@ M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
 }
 
 M2C_UNK fn_8001345C(TMP_SIG) {
-    M2C_UNK fn_80012DF4(s32, s32);
+    TMP_DECL;
 
     if (arg1 < 0) {
         return;
