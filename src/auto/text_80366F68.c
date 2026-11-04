@@ -3439,19 +3439,17 @@ void fn_803705B4(void) {
     }
 }
 
-void *fn_8037074C(void *arg0, s32 arg1) {
-    void fn_8037D0E8(s32, s32);
-    void fn_80370960(void *);
-    M2C_UNK fn_8000D810(void *);
+#pragma cplusplus on
+extern "C" void *fn_8037074C(void *arg0, s32 arg1) {
     extern u8 lbl_80439320[];
     extern u8 lbl_803DF4E0[];
-    void *child;
+    Obj *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, void **, 0x28);
+        child = M2C_FIELD(arg0, Obj **, 0x28);
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439320;
         if (child != NULL) {
-            (*(void (**)(void *))(M2C_FIELD(child, u8 **, 0x10) + 0x14))(child);
+            child->slot3();
             M2C_FIELD(arg0, s32 *, 0x28) = 0;
         }
         if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
@@ -3469,7 +3467,7 @@ void *fn_8037074C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma cplusplus reset
 void fn_80370928(void *arg0) {
     extern s32 lbl_80570A18;
     void *temp_r4;
