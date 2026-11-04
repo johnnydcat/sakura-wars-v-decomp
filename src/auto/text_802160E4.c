@@ -7280,6 +7280,15 @@ void fn_8028906C(void) {
     fn_8028909C();
 }
 
+s32 fn_8028910C(void *arg0, s32 arg1) {
+    s32 fn_8021C64C(void *, s8 *, s32);
+    extern s8 lbl_803D2764[];
+    if (arg0 == NULL || arg1 < 0) {
+        return 0;
+    }
+    return fn_8021C64C((u8 *)arg0 + 0x13, lbl_803D2764 + 0x17, 1) == 0;
+}
+
 void *fn_80289220(void) {
     extern char lbl_803D2788[];
     extern char lbl_804155C8[];
