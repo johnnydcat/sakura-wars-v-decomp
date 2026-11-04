@@ -3206,9 +3206,6 @@ M2C_UNK fn_8019B2C4(void *arg0, s32 arg1) {
 #pragma pop
 
 void fn_8019B310(void) {
-    struct Quat {
-        s32 v[4];
-    };
     M2C_UNK fn_8001A974(s32);
     M2C_UNK fn_803A1240(struct Quat *, s32, s32);
     M2C_UNK fn_803A1100(struct Quat *, struct Quat *);
@@ -4635,6 +4632,23 @@ extern "C" void fn_801A1B04(void *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
+
+void fn_801A1F48(void) {
+    void *fn_800A6B60(void);
+    extern void *lbl_8056FFC8;
+    void *p;
+
+    p = M2C_FIELD(lbl_8056FFC8, void **, 0x5C);
+    if (p != NULL) {
+        M2C_FIELD(p, u32 *, 0x18) |= 0x0EF08000;
+    }
+    p = M2C_FIELD(lbl_8056FFC8, void **, 0x64);
+    if (p != NULL) {
+        M2C_FIELD(p, u32 *, 0x18) |= 0x0EF08000;
+    }
+    M2C_FIELD(fn_800A6B60(), u32 *, 0x18) |= 0x0EF08000;
+}
+
 #pragma cplusplus reset
 
 s32 fn_801A20D0(void) {
