@@ -2400,6 +2400,25 @@ void TRKPostInterruptEvent(void) {
     fn_80225A74(event);
 }
 
+s32 TRKTargetInterrupt(s32 *arg0) {
+    s32 fn_80229038(void);
+    M2C_UNK TRKTargetSetStopped(s32);
+    s32 fn_80225934(s32);
+    s32 var_r31;
+
+    var_r31 = 0;
+    switch (*arg0) {
+    case 3:
+    case 4:
+        if (fn_80229038() == 0) {
+            TRKTargetSetStopped(1);
+            var_r31 = fn_80225934(0x90);
+        }
+        break;
+    }
+    return var_r31;
+}
+
 void fn_80228F9C(s32 arg0) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80226C50(s32, s32 *, M2C_UNK);
