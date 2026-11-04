@@ -3302,6 +3302,8 @@ s32 fn_803817B4(void *arg0) {
 
     stage = M2C_FIELD(arg0, s32 *, 0x38);
     switch (stage) {
+    default:
+        return fn_8037AA3C(arg0, 1);
     case 0:
         if (M2C_FIELD(arg0, s32 *, 0x28) >= 0) {
             return 1;
@@ -3317,8 +3319,6 @@ s32 fn_803817B4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x38) = stage + 1;
         fn_80379D08(lbl_803DA8A8 + 0x42, M2C_FIELD(arg0, s32 *, 0x20), size, lbl_803DA8A8, stage);
         return 1;
-    default:
-        return fn_8037AA3C(arg0, 1);
     }
 }
 #pragma dont_inline reset
