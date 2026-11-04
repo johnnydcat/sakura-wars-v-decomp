@@ -16297,7 +16297,7 @@ void *fn_80139768(s32 arg0) {
 #pragma dont_inline on
 M2C_UNK fn_801397CC(s32 arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(s32);
-    M2C_UNK fn_80139814(s32);
+    void fn_80139814();
 
     fn_801BC2B8(arg0);
     if (arg1 == 0) {
