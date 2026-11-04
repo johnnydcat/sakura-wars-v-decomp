@@ -1932,11 +1932,13 @@ void *fn_800AB698(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8037EEDC(s32, u8, s32);
     extern u8 lbl_803EC1C8[];
     s32 buf[4];
+    s32 end;
 
     fn_8000D868(arg0, 0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC1C8;
     fn_80379A38(buf, arg2);
-    M2C_FIELD(arg0, s32 *, 0x24) = arg2 + arg3;
+    end = arg2 + arg3;
+    M2C_FIELD(arg0, s32 *, 0x24) = end;
     M2C_FIELD(arg0, s32 *, 0x20) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
     M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
@@ -10614,14 +10616,17 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
 
 M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
     struct Entry { u32 id; u32 size; };
+    const struct Entry *p;
     u32 i;
-    u32 total;
+    s32 total;
 
+    p = arg0;
     total = 0;
     for (i = 0; i < arg1; i++) {
-        total += ((const struct Entry *) arg0)[i].size;
+        total += p->size;
+        p++;
     }
-    return (total + 7) >> 3;
+    return (u32) (total + 7) >> 3;
 }
 
 M2C_UNK fn_800ED424(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
