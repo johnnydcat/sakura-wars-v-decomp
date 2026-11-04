@@ -495,6 +495,45 @@ void fn_802104E4(void *arg0) {
     }
 }
 
+void fn_80210E90(void *arg0) {
+    M2C_UNK fn_802054BC(void *);
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    extern u32 lbl_8056ED60[2];
+    extern void *lbl_8056FC10;
+    Variant v;
+    void *obj;
+    void *p;
+    s32 count;
+
+    if (M2C_FIELD(arg0, s32 *, 0x24) != 2) {
+        p = lbl_8056ED60;
+    } else {
+        p = M2C_FIELD(arg0, void **, 0x18);
+        if (p != NULL) {
+            p = (void *) ((s32) p + 0xC);
+        } else {
+            p = lbl_8056FC10;
+        }
+    }
+    fn_802054BC(p);
+    v.obj = NULL;
+    v.value.i = 0;
+    v.type = 0;
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
 void *fn_80211630(void) {
     extern u8 lbl_8040A800[720];
 
