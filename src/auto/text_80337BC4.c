@@ -6,24 +6,6 @@ volatile u32 __IPCRegs[8] : 0xCD000000;
 
 extern u8 Scb_804EE300[84];
 
-extern u8 ConfBuf_804EF2E0[];
-extern u32 ItemIDOffsetTblOffset_80570818;
-extern u32 lbl_80570814;
-
-static inline s32 SCFindItemInline(u8 *item, u32 id) {
-    s32 fn_80357C40(void *, u8 *);
-    u8 *base = ConfBuf_804EF2E0;
-    u16 offset;
-
-    if (id < lbl_80570814 && ItemIDOffsetTblOffset_80570818 != 0) {
-        offset = ((u16 *) (base + ItemIDOffsetTblOffset_80570818))[-(s32) id];
-        if (offset != 0) {
-            return fn_80357C40(base + *(u16 *) (base + offset), item);
-        }
-    }
-    return 0;
-}
-
 typedef struct AlarmEntry {
     u8 pad0[8];
     s32 unk8;
