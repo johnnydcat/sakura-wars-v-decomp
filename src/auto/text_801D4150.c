@@ -1,6 +1,30 @@
 /* Functions from 0x801D4150 to 0x801D6D70, found by decomp-toolkit. */
 #include "common.h"
 
+void *fn_801D4150(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    void fn_801D4290(void *);
+    void fn_801D48D8(void *);
+    M2C_UNK fn_8009518C(void *, void *);
+    void fn_800711B0();
+    void fn_80007584();
+    extern M2C_UNK lbl_804079A8[26];
+    extern M2C_UNK lbl_804078C8[20];
+
+    fn_80093C3C(arg0, arg1, 0x1005);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_804079A8;
+    fn_80215630((u8 *) arg0 + 0xD0, fn_800711B0, fn_80007584, 4, 5);
+    M2C_FIELD(arg0, s32 *, 0x1F0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1F4) = 0;
+    fn_801D4290(arg0);
+    fn_801D48D8(arg0);
+    fn_8009518C(arg0, lbl_804078C8);
+    M2C_FIELD(arg0, s32 *, 0x1F8) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x504C4141;
+    return arg0;
+}
+
 void fn_801D47D4(s32 arg0) {
     M2C_UNK fn_80011F78(s32);
     fn_80011F78(arg0 + 0x1F4);
