@@ -12668,6 +12668,18 @@ void *fn_80053884(void *arg0) {
     return temp_r4;
 }
 
+void fn_80053CC4(void *arg0, void *arg1, f32 farg0) {
+    M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
+    void fn_803A12B0(void *, void *, f32);
+    extern const f32 lbl_805714EC;
+    f32 sp18[4];
+    f32 sp8[4];
+
+    fn_803A12B0(sp18, M2C_FIELD(arg0, void **, 0x54), lbl_805714EC - farg0);
+    fn_803A12B0(sp8, (u8 *) M2C_FIELD(arg0, void **, 0x54) + 0x10, farg0);
+    ((M2C_UNK (*)(void *, void *, void *)) fn_803A11D0)(arg1, sp18, sp8);
+}
+
 void fn_80053D44(void *arg0, void *arg1, f32 farg0) {
     extern const f32 lbl_805714E8;
     extern const f32 lbl_805714EC;
