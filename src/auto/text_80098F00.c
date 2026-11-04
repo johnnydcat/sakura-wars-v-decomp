@@ -443,6 +443,27 @@ void fn_8009AB08(void) {
 
 }
 
+void fn_8009AB0C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_8000ED4C(const char *, ...);
+    M2C_UNK fn_800A5464(void *, s32);
+    M2C_UNK fn_800A3228(void *, s32, s32, s32);
+    s32 fn_800A6B18();
+    extern const char lbl_803B8A70[];
+    s32 temp;
+
+    temp = M2C_FIELD(arg1, s32 *, 0x1E8);
+    if (temp != 0) {
+        fn_800A5464(arg0, temp);
+    } else if (M2C_FIELD(arg1, u32 *, 0x38) <= 4) {
+        fn_800A3228(arg0, fn_800A6B18(), arg2, arg3);
+    } else {
+        fn_8000ED4C(lbl_803B8A70);
+        M2C_FIELD(arg0, s32 *, 4) = 0;
+        M2C_FIELD(arg0, s32 *, 0) = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    }
+}
+
 void fn_8009ABAC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x22C) = 0;
 }
