@@ -4542,6 +4542,8 @@ extern "C" void fn_801CE254(void *arg0) {
 }
 #pragma cplusplus reset
 
+#pragma push
+#pragma auto_inline off
 void *fn_801CE4B4(void *arg0, u32 arg1) {
     void *p;
 
@@ -4554,7 +4556,7 @@ void *fn_801CE4B4(void *arg0, u32 arg1) {
     }
     return NULL;
 }
-
+#pragma pop
 void *fn_801CE4DC(void *arg0, s32 arg1) {
     void *fn_8007F8AC(void *, s32);
     void *fn_80095D1C(M2C_UNK);
