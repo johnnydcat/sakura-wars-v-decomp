@@ -61,12 +61,14 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
 }
 
 void fn_80218698(void *dst, const void *src, u32 n) {
-    const u8 *cps = (const u8 *) src - 1;
-    u8 *cpd = (u8 *) dst - 1;
+    u8 *cpd;
     u32 *lpd;
-    const u32 *lps;
     u32 i;
+    const u32 *lps;
+    const u8 *cps;
 
+    cps = (const u8 *) src - 1;
+    cpd = (u8 *) dst - 1;
     i = -(u32) dst & 3;
     if (i != 0) {
         n -= i;
@@ -3189,6 +3191,13 @@ void fn_802519E0(M2C_UNK arg0, s32 arg1) {
     M2C_UNK fn_8024E658(s32, ...);
 
     fn_8024E658(arg1);
+}
+
+extern u8 lbl_8046E740[];
+extern f32 lbl_803CFFAC;
+M2C_UNK fn_8025446C(s32);
+s32 fn_80251D08(void) {
+    return M2C_FIELD(lbl_8046E740, s32 *, 0x38);
 }
 
 s32 fn_80253128(s32 arg0) {
