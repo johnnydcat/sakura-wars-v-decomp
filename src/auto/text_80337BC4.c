@@ -11,6 +11,34 @@ extern "C" void fn_80362FC4(void *, void *);
 extern "C" void fn_80372F2C(void *);
 #pragma cplusplus reset
 
+typedef struct Obj80362 {
+    u8 pad0[0x24];
+    s32 unk24;
+    s32 unk28;
+    u8 unk2C[0x40];
+    s32 unk6C;
+    u8 unk70[0x60];
+    u8 unkD0[0x50];
+    void *unk120;
+    s32 unk124;
+    s32 unk128;
+    s32 unk12C;
+    s32 unk130;
+    s32 unk134[0x13];
+    void *unk180;
+    s32 unk184;
+    s32 unk188;
+    s32 unk18C;
+    void *unk190;
+    s32 unk194;
+    s32 unk198;
+    void *unk19C;
+    s32 unk1A0;
+    s32 unk1A4;
+    s32 unk1A8;
+    s32 unk1AC;
+} Obj80362;
+
 typedef struct ListNode {
     s32 prev;
     s32 next;
@@ -1836,6 +1864,57 @@ void fn_80362498(void) {
         var_r31 = M2C_FIELD(var_r31, void **, 0x18);
     }
 }
+
+void fn_80362684(void *arg0) {
+    M2C_UNK fn_8037EEDC(void *, s32, s32);
+    M2C_UNK fn_8039E28C(void *);
+    M2C_UNK fn_8039EBF0(void *, s32);
+
+    M2C_FIELD(arg0, void **, 0x120) = (char *) arg0 + 0xD0;
+    M2C_FIELD(arg0, s32 *, 0x124) = 0;
+    M2C_FIELD(arg0, s32 *, 0x128) = 0;
+    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x130) = 0;
+    fn_8037EEDC((char *) arg0 + 0x134, 0, 0x4C);
+    M2C_FIELD(arg0, s32 *, 0x134) = 0x3FF;
+    M2C_FIELD(arg0, void **, 0x180) = (char *) arg0 + 0x134;
+    M2C_FIELD(arg0, s32 *, 0x184) = 0;
+    M2C_FIELD(arg0, s32 *, 0x188) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18C) = 0x3FF;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    fn_8039E28C((char *) arg0 + 0x70);
+    M2C_FIELD(arg0, s32 *, 0x6C) = 1;
+    fn_8039EBF0((char *) arg0 + 0x2C, 0x40);
+}
+
+#pragma cplusplus on
+extern "C" s32 fn_80362898(void *arg0) {
+    DelObj *owned;
+
+    if (M2C_FIELD(arg0, s32 *, 0x194) != 0) {
+        fn_80362FC4(arg0, (char *) arg0 + 0x194);
+        M2C_FIELD(arg0, s32 *, 0x194) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x198) != 0) {
+        fn_80362FC4(arg0, (char *) arg0 + 0x198);
+        M2C_FIELD(arg0, s32 *, 0x198) = 0;
+    }
+    owned = M2C_FIELD(arg0, DelObj **, 0x190);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x190) = NULL;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x19C) != 0) {
+        fn_80372F2C(M2C_FIELD(arg0, void **, 0x19C));
+        M2C_FIELD(arg0, s32 *, 0x19C) = 0;
+        M2C_FIELD(arg0, s32 *, 0x1A0) = 0;
+        M2C_FIELD(arg0, s32 *, 0x1A4) = 0;
+        M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
+    }
+    return 1;
+}
+#pragma cplusplus reset
 
 s32 fn_80362950(void *arg0) {
     M2C_UNK fn_8036A358(void *);
