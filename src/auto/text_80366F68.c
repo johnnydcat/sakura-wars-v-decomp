@@ -714,6 +714,15 @@ void fn_8036CB44(void) {
 
 }
 
+void fn_8036D040(s32 arg0) {
+    void fn_8036D058(s32, s32, s32);
+
+    if (arg0 == 0) {
+        return;
+    }
+    fn_8036D058(arg0, 1, 5);
+}
+
 s32 fn_8036D154(void *arg0, s32 arg1) {
     M2C_UNK fn_80362D40(s32, s32);
     M2C_UNK fn_80362DC8(s32, s32, s32);
@@ -2377,6 +2386,7 @@ void fn_8037CF68(s32 arg0) {
     }
 }
 
+#pragma dont_inline on
 void *fn_8037CF7C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_8037D2CC(s32, s32, s32);
@@ -2387,8 +2397,8 @@ void *fn_8037CF7C(s32 arg0, s32 arg1) {
     extern s8 lbl_80570A90;
     extern s8 lbl_80570A91;
     extern s32 lbl_80570A94;
-    s32 var_r30;
     void *var_r31;
+    s32 var_r30;
 
     var_r30 = arg1;
     if (var_r30 == 0) {
@@ -2406,8 +2416,7 @@ void *fn_8037CF7C(s32 arg0, s32 arg1) {
     }
     return var_r31;
 }
-
-#pragma dont_inline on
+#pragma dont_inline reset
 void *fn_8037D034(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_8037D2CC(s32, s32, s32);
