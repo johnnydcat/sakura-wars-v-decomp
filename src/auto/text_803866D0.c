@@ -2488,6 +2488,23 @@ void fn_80398738(s32 arg0, u8 *arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, 
         }
     }
 }
+
+void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, s32)) {
+    s32 n;
+    u32 i;
+    u32 count;
+
+    count = (u32) (arg3 * arg2) >> 1;
+    n = 0;
+    for (i = 0; i < count; i++) {
+        arg4(arg0, n, *arg1 & 0xF);
+        arg4(arg0, n + 1, (*arg1 >> 4) & 0xF);
+        arg1++;
+        n += 2;
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 void fn_80399CA8(void *arg0) {
@@ -7414,6 +7431,7 @@ void *fn_803AEFB4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
+    return arg0;
 }
 
 s32 fn_803AF1FC(void *arg0, s32 arg1) {
