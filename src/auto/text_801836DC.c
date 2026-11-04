@@ -368,7 +368,7 @@ s32 fn_8018C2FC(void *arg0, s32 arg1) {
     s32 temp_r31;
     void *var_r3;
 
-    temp_r31 = fn_801CD344(M2C_FIELD(M2C_FIELD(arg0, void ***, 0x88 + 0)[0], s32 *, 0) * 0 + M2C_FIELD(((void **)((u8 *)arg0 + 0x88))[arg1], s32 *, 0x21C), 3);
+    temp_r31 = fn_801CD344(M2C_FIELD(((void **)((u8 *)arg0 + 0x88))[arg1], s32 *, 0x21C), 3);
     var_r3 = fn_8001787C(0x58);
     if (var_r3 != NULL) {
         var_r3 = fn_801CC8E8(var_r3, arg0, lbl_803C2210, temp_r31);
