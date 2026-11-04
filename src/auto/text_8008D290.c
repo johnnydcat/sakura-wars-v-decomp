@@ -71,6 +71,41 @@ void *fn_8008D334(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_800A6B60(void);
+extern "C" void fn_800A3CDC(s32, s32);
+extern "C" void fn_800A3B60(s32, s32);
+extern "C" void fn_8008D3E8(void *arg0) {
+    ActorVt *child;
+    s32 v;
+    s32 h;
+
+    child = M2C_FIELD(arg0, ActorVt **, 0x9C);
+    if (child != NULL) {
+        child->v11();
+        M2C_FIELD(arg0, void **, 0x9C) = NULL;
+    }
+    child = M2C_FIELD(arg0, ActorVt **, 0xAC);
+    if (child != NULL) {
+        child->v11();
+        M2C_FIELD(arg0, void **, 0xAC) = NULL;
+    }
+    v = fn_800A6B60();
+    if (v != 0) {
+        h = M2C_FIELD(arg0, s32 *, 0x94);
+        if (h != 0) {
+            fn_800A3CDC(v, h);
+            M2C_FIELD(arg0, s32 *, 0x94) = 0;
+        }
+        h = M2C_FIELD(arg0, s32 *, 0x98);
+        if (h != 0) {
+            fn_800A3B60(v, h);
+            M2C_FIELD(arg0, s32 *, 0x98) = 0;
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 void fn_8008D760(void *arg0) {
