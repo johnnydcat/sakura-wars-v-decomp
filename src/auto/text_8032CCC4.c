@@ -45,6 +45,12 @@ s32 fn_8032F160(void *arg0, u32 arg1) {
     return M2C_FIELD((M2C_FIELD(arg0, s32 *, 0xFC) + (arg1 * 8)), s32 *, 4);
 }
 
+#pragma cplusplus on
+extern "C" void fn_8032F190(VObj8032 *arg0) {
+    arg0->slot21();
+}
+#pragma cplusplus reset
+
 void *fn_8032F1A0(void) {
     extern u8 lbl_804E73D8[720];
 
