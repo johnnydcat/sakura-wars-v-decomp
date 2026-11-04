@@ -617,16 +617,16 @@ void *fn_802A6B50(void *arg0) {
     return arg0;
 }
 
-void *fn_802A6BA0(void *arg0, s32 arg1) {
+void *fn_802A6BA0(struct { void *unk0; u8 pad[0x18]; u8 unk1C; } *arg0, s32 arg1) {
     extern u8 lbl_80415DA8[];
     M2C_UNK fn_8029C780(void *);
     M2C_UNK fn_8029C4D0(void *, s32);
     M2C_UNK fn_8000D810(void *);
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0) = lbl_80415DA8;
-        fn_8029C780((u8 *) arg0 + 0x1C);
-        fn_8029C4D0((u8 *) arg0 + 0x1C, -1);
+        arg0->unk0 = lbl_80415DA8;
+        fn_8029C780(&arg0->unk1C);
+        fn_8029C4D0(&arg0->unk1C, -1);
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }
