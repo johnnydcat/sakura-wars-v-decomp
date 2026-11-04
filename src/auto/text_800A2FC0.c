@@ -1330,16 +1330,18 @@ u32 fn_800AD3B4(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 u32 fn_800AD438(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     s32 fn_800AD4D0(void *, s32, s32, s32);
-    u32 result;
-    u32 temp;
+    u32 r;
+    u32 a;
+    u32 g;
+    u32 b;
 
-    result = (fn_800AD4D0(arg0, (arg1 >> 16) & 0xFF, (arg2 >> 16) & 0xFF, arg3) & 0xFF) << 16;
-    temp = fn_800AD4D0(arg0, arg1 >> 24, arg2 >> 24, arg3) << 24;
-    result = temp | result;
-    temp = (fn_800AD4D0(arg0, (arg1 >> 8) & 0xFF, (arg2 >> 8) & 0xFF, arg3) & 0xFF) << 8;
-    result = temp | result;
-    temp = fn_800AD4D0(arg0, arg1 & 0xFF, arg2 & 0xFF, arg3) & 0xFF;
-    return temp | result;
+    r = (fn_800AD4D0(arg0, (arg1 >> 16) & 0xFF, (arg2 >> 16) & 0xFF, arg3) & 0xFF) << 16;
+    a = fn_800AD4D0(arg0, arg1 >> 24, arg2 >> 24, arg3) << 24;
+    r = a | r;
+    g = (fn_800AD4D0(arg0, (arg1 >> 8) & 0xFF, (arg2 >> 8) & 0xFF, arg3) & 0xFF) << 8;
+    r = g | r;
+    b = fn_800AD4D0(arg0, arg1 & 0xFF, arg2 & 0xFF, arg3) & 0xFF;
+    return b | r;
 }
 #pragma use_lmw_stmw reset
 
@@ -4009,14 +4011,16 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
-    u32 flags;
+    s32 none;
+    s32 one;
 
-    flags = M2C_FIELD(arg0, u32 *, 4) | 0x80000000;
-    M2C_FIELD(arg0, u32 *, 4) = flags;
-    M2C_FIELD(arg0, s32 *, 0xB0) = 1;
-    M2C_FIELD(arg0, s32 *, 0xB4) = -1;
-    M2C_FIELD(arg0, s32 *, 0xB8) = -1;
-    return fn_8001788C(arg0, (void *) (lbl_803B9B58 + 0x12B), 1, flags);
+    none = -1;
+    one = 1;
+    M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+    M2C_FIELD(arg0, s32 *, 0xB0) = one;
+    M2C_FIELD(arg0, s32 *, 0xB4) = none;
+    M2C_FIELD(arg0, s32 *, 0xB8) = none;
+    return fn_8001788C(arg0, (void *) (lbl_803B9B58 + 0x12B), one, M2C_FIELD(arg0, u32 *, 4));
 }
 
 s32 fn_800C9FA4(void *arg0) {
@@ -5685,7 +5689,7 @@ void fn_800E4550(void *arg0) {
 
 void fn_800E476C(void *arg0) {
     M2C_UNK fn_800BC65C(s32, s32, s32);
-    M2C_UNK fn_800B9C4C();
+    B9C4C_RET fn_800B9C4C();
     s32 count;
     s32 v;
 
