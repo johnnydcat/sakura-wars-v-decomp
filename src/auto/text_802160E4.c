@@ -13120,6 +13120,14 @@ s32 fn_8028567C(void *arg0, s32 *arg1) {
     return 1;
 }
 
+s32 fn_802856DC(void *arg0, s32 *arg1) {
+    s32 fn_802824F0();
+
+    *arg1 = 0;
+    *arg1 = fn_802824F0(M2C_FIELD(arg0, u8 **, 4) + 0xC2, fn_80282748(0xC2, 0xC3));
+    return 1;
+}
+
 s32 fn_8028573C(void *arg0, s32 arg1, s32 *arg2) {
     s32 fn_802824F0(s32, s32, s32);
 
