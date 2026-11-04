@@ -12870,6 +12870,18 @@ void fn_80125270(void *arg0) {
     }
 }
 
+void fn_801252F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_801BE074(s32, s32, s32, s32);
+    s32 fn_801C113C();
+    s32 flag;
+
+    flag = fn_801C113C() == 0;
+    if (flag && arg1 == 3) {
+        fn_801BE074(arg0, 0x19, arg2, arg3);
+    }
+    fn_801BE074(arg0, arg1, arg2, arg3);
+}
+
 void fn_80125380(void *arg0, s32 arg1) {
     M2C_UNK fn_801BE0F0(void *, s32);
     s32 flag;
