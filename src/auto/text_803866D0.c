@@ -584,6 +584,13 @@ void fn_8038DA60(void) {
     fn_803A1B84();
 }
 
+s32 fn_8038DAD0(void **arg0, s32 arg1, u16 arg2) {
+    u16 *p = M2C_FIELD(*arg0, u16 **, 8);
+
+    p[arg1] &= ~arg2;
+    return 1;
+}
+
 void fn_8038DE78(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -1519,6 +1526,17 @@ void fn_8039B8D4(f32 farg0, f32 farg1) {
 
     M2C_FIELD(lbl_8056E558, f32 *, 0x30) = farg0;
     M2C_FIELD(lbl_8056E558, f32 *, 0x34) = farg1;
+    fn_8039B2D0(4);
+}
+
+void fn_8039B8EC(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+    extern u8 lbl_8056E558[96];
+
+    M2C_FIELD(lbl_8056E558, f32 *, 0x40) = farg0;
+    M2C_FIELD(lbl_8056E558, f32 *, 0x44) = farg1;
+    M2C_FIELD(lbl_8056E558, f32 *, 0x48) = farg2;
+    M2C_FIELD(lbl_8056E558, f32 *, 0x4C) = farg3;
     fn_8039B2D0(4);
 }
 
