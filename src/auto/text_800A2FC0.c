@@ -4916,9 +4916,9 @@ void *fn_800BE474(void *arg0, u32 arg1) {
     p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
     x = p[arg1];
     off = x << 24;
-    off = (off & ~0xFF0000) | ((x << 8) & 0xFF0000);
-    off = (off & ~0xFF00) | ((x >> 8) & 0xFF00);
-    off = (off & ~0xFF) | (x >> 24);
+    off = __rlwimi(off, x, 8, 8, 15);
+    off = __rlwimi(off, x, 24, 16, 23);
+    off = __rlwimi(off, x, 8, 24, 31);
     if (off != 0) {
         return (u8 *) arg0 + off;
     }
@@ -7739,6 +7739,12 @@ void *fn_800D8CA8(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_800D8DDC(void *arg0, s32 arg1) {
+    return arg0;
+}
+#pragma cplusplus reset
 
 void *fn_800D8E94(void *arg0) {
     s32 fn_800116AC(M2C_UNK *);
