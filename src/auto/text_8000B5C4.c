@@ -1377,13 +1377,13 @@ void fn_80012F2C(void *arg0, s32 arg1) {
 
 void fn_8001382C(s32 arg0, s32 arg1) {
     M2C_UNK fn_803B25D8(s32, s32);
-    s32 *p;
+    s32 *p = M2C_FIELD(arg0, s32 **, 0x6C);
 
-    p = M2C_FIELD(arg0, s32 **, 0x6C);
     M2C_FIELD(arg0, s32 *, 0xC0) = arg1;
-    if (p != NULL) {
-        fn_803B25D8(*p, arg1);
+    if (p == NULL) {
+        return;
     }
+    fn_803B25D8(*p, arg1);
 }
 
 M2C_UNK fn_80013848(s32 arg0) {
@@ -1449,6 +1449,18 @@ void fn_80013BF8(void *arg0, s32 arg1) {
         return;
     }
     fn_80012D08(arg0, arg1);
+}
+
+M2C_UNK fn_80013C0C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80231B9C(s32, s32);
+    s32 temp;
+
+    if (arg1 == 0) {
+        temp = M2C_FIELD((char *) arg0 + arg1 * 0x118, s32 *, 0x680);
+        if (temp != 0) {
+            fn_80231B9C(temp, 0);
+        }
+    }
 }
 
 s32 fn_80013C5C(void *arg0, s32 arg1) {
@@ -2509,6 +2521,13 @@ M2C_UNK fn_800243F4(void *arg0, s32 arg1) {
 
 s32 fn_800244E0(void) {
     return 0x25D;
+}
+
+void fn_80024AA8(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    M2C_FIELD(arg1, f32 *, 0) = farg0;
+    M2C_FIELD(arg1, f32 *, 4) = farg1;
+    M2C_FIELD(arg1, f32 *, 8) = farg2;
+    M2C_FIELD(arg1, f32 *, 0xC) = farg3;
 }
 
 void *fn_80024C48(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
