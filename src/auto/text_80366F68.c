@@ -402,7 +402,7 @@ void fn_803677B4(s32 arg0) {
 }
 
 void fn_803677D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    M2C_UNK fn_803677E0(s32, s32, s32, s32, s32, s32, f32, f32);
+    void fn_803677E0(s32, s32, s32, u32, u32, s32, f32, f32);
     extern f32 lbl_805756A8;
     fn_803677E0(arg0, arg1, arg2, arg3, arg4, arg5, lbl_805756A8, lbl_805756A8);
 }
