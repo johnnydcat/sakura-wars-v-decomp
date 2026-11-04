@@ -61,6 +61,12 @@ struct VEntry {
 extern "C" void fn_800C3308(s32, s32);
 #pragma cplusplus reset
 
+typedef struct TaskFlags {
+    u32 active : 1;
+    u32 pending : 1;
+    u32 bit29 : 1;
+} TaskFlags;
+
 typedef struct Elem14 {
     u8 pad[0x14];
 } Elem14;
