@@ -4627,7 +4627,6 @@ s32 fn_800C5DE0(void *arg0, s32 arg1) {
     M2C_UNK fn_80379D08(const char *, ...);
     extern const char lbl_803B9A80[];
     void *temp_r3;
-    s32 flags;
 
     temp_r3 = fn_8000D760(0x24);
     if (temp_r3 != NULL) {
@@ -4637,14 +4636,14 @@ s32 fn_800C5DE0(void *arg0, s32 arg1) {
     if (temp_r3 != NULL && !(M2C_FIELD(temp_r3, s32 *, 4) & 0x40000000)) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x7C), void **, 0x24) = temp_r3;
         fn_80379D08(lbl_803B9A80 + 0x44);
-        flags = M2C_FIELD(arg0, s32 *, 4);
-        flags &= ~0x60000000;
-        flags &= ~0x08000000;
-        M2C_FIELD(arg0, s32 *, 4) = flags | 2;
+        M2C_FIELD(arg0, TaskFlags *, 4).b1 = 0;
+        M2C_FIELD(arg0, TaskFlags *, 4).b2 = 0;
+        M2C_FIELD(arg0, TaskFlags *, 4).b4 = 0;
+        M2C_FIELD(arg0, TaskFlags *, 4).b30 = 1;
         return 1;
     }
     fn_80379D08(lbl_803B9A80 + 0x68);
-    M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+    M2C_FIELD(arg0, TaskFlags *, 4).b1 = 1;
     return 0;
 }
 
@@ -7757,12 +7756,12 @@ void *fn_800ED068(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800ED0C0(s32 arg0) {
+s32 fn_800ED0C0(u32 arg0) {
     u32 i;
     s32 mask;
 
     mask = 0;
-    for (i = 0; i < (u32) arg0; i++) {
+    for (i = 0; i < arg0; i++) {
         mask = (mask << 1) | 1;
     }
     return mask;
