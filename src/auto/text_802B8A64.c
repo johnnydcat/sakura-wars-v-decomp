@@ -2644,13 +2644,14 @@ void __GXFlushTextureState(void) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-M2C_UNK fn_80316380(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
+void fn_80316380(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern void *__GXData;
     s32 idx1 = arg0 * 2 + 1;
     s32 idx0 = arg0 * 2;
+    u32 *kcol;
     void *gx = __GXData;
-    u32 *kcol = (u32 *) ((u8 *) gx + 0x200);
 
+    kcol = (u32 *) ((u8 *) gx + 0x200);
     kcol[idx0] = __rlwimi(kcol[idx0], arg1, 0, 30, 31);
     kcol[idx0] = __rlwimi(kcol[idx0], arg2, 2, 28, 29);
     *(volatile u8 *) 0xCC008000 = 0x61;
@@ -2751,6 +2752,19 @@ void fn_80316BA0(s8 *arg0){
  *arg0=(M2C_FIELD(__GXData,u32 *,0x220)>>2)&1;
 }
 
+M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 reg = M2C_FIELD(gx, u32 *, 0x224);
+
+    reg = __rlwimi(reg, arg1, 0, 24, 31);
+    reg = __rlwimi(reg, arg0, 8, 23, 23);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(gx, u32 *, 0x224) = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80316CA0(s32 arg0, s32 arg1) {
     void fn_80312F50(void);
     M2C_UNK fn_80312060(void *);
@@ -2760,18 +2774,18 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     void *memcpy(void *, const void *, u32);
     extern u8 lbl_804E6AA8[];
     extern void *__GXData;
-    u8 *base;
+    GXFifoSave *save;
     void *gx;
     void *fifo;
 
     gx = __GXData;
-    base = lbl_804E6AA8;
-    fifo = base;
+    save = (GXFifoSave *) lbl_804E6AA8;
+    fifo = save->fifo;
     if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
     if (M2C_FIELD(gx, u8 *, 0x5F9) != 0) {
-        memcpy(base + 0x80, gx, 0x600);
+        memcpy(save->state, gx, 0x600);
     }
     M2C_FIELD(fifo, s32 *, 0) = arg0;
     M2C_FIELD(fifo, s32 *, 4) = arg0 + arg1 - 4;
@@ -2781,11 +2795,11 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     M2C_FIELD(fifo, s32 *, 0x18) = arg0;
     M2C_FIELD(gx, u8 *, 0x5F8) = 1;
     fn_80312F50();
-    fn_80312060(base + 0x680);
-    GXSetCPUFifo(base);
+    fn_80312060(save->cpuFifo);
+    GXSetCPUFifo(save->fifo);
     fn_80312FB0();
 }
-
+#pragma pop
 s32 fn_80316D60(void) {
     void fn_80312F50(void);
     M2C_UNK fn_80312060(void *);
@@ -2984,12 +2998,13 @@ void fn_80317130(void) {
     extern const f32 lbl_8057549C;
     extern const f32 lbl_805754A0;
     void *gx = __GXData;
-    f32 oz, sz, ox, oy, hh, left, sy, sx, zmin, zmax;
+    f32 oz, sz, ox, oy, sy, hh, left, half, sx, zmin, zmax;
 
-    sx = M2C_FIELD(gx, f32 *, 0x54C) * lbl_8057549C;
+    half = lbl_8057549C;
+    sx = M2C_FIELD(gx, f32 *, 0x54C) * half;
     left = M2C_FIELD(gx, f32 *, 0x544);
-    hh = M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
-    sy = -M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
+    hh = M2C_FIELD(gx, f32 *, 0x550) * half;
+    sy = -M2C_FIELD(gx, f32 *, 0x550) * half;
     ox = lbl_805754A0 + (left + sx);
     oy = lbl_805754A0 + (M2C_FIELD(gx, f32 *, 0x548) + hh);
     zmin = M2C_FIELD(gx, f32 *, 0x554) * M2C_FIELD(gx, f32 *, 0x560);
@@ -3232,6 +3247,10 @@ void fn_80318420(void *arg0) {
 
 void fn_80318520(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+}
+
+s32 fn_803185D0(void *arg0, u16 arg1) {
+    return M2C_FIELD(fn_80331300((u8 *) arg0 + 8, arg1), s32 *, 4);
 }
 
 u8 fn_803187B0(void *arg0) {
