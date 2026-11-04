@@ -15135,7 +15135,7 @@ s64 fn_80289D70(void) {
 }
 
 void fn_80289D98(void) {
-    M2C_UNK fn_8023E210();
+    E210_RET fn_8023E210();
 
     fn_8023E210();
     fn_80292FDC();
