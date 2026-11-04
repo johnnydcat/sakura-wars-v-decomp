@@ -28,6 +28,13 @@ extern "C" s32 lbl_8044B838[];
 extern "C" s32 lbl_8056FDF0;
 #pragma cplusplus reset
 
+s32 fn_8007ECAC(void);
+void fn_80362998(s32, s32);
+
+static inline void fn_801D2AD8_inl(s32 mgr) {
+    fn_80362998(mgr, fn_8007ECAC());
+}
+
 void *fn_801D2668(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801D2738(void *);
@@ -188,17 +195,74 @@ void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
     void fn_801D2CA8(void *, s32, f32, f32, f32);
     void fn_80362998(s32, s32);
     extern s32 lbl_805709A0;
-    s32 mgr;
     void *p;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
         p = fn_80095D1C(0x11C);
-        mgr = lbl_805709A0;
-        fn_80362998(mgr, fn_8007ECAC());
+        {
+            s32 mgr = lbl_805709A0;
+            s32 id = fn_8007ECAC();
+            fn_80362998(mgr, id);
+        }
         fn_801D2CA8(arg0, arg1,
                     (M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0x9C),
                     (M2C_FIELD(p, f32 *, 0x98) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0xA0),
                     farg0);
+    }
+}
+
+void fn_801D2BC0(void *arg0, f32 *arg1, u32 arg2) {
+    typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
+    void fn_80362428(Vert *, s32, s32);
+    void fn_803629A8(s32, s32, s32);
+    extern s32 lbl_805709A0;
+    extern f32 lbl_80573AD0;
+    extern f32 lbl_80573AD4;
+    extern f32 lbl_80573AD8;
+    Vert v[4];
+    s32 tex;
+
+    if (arg2 <= 7) {
+        tex = M2C_FIELD((u8 *)arg0 + arg2 * 4, s32 *, 0x98);
+    } else {
+        tex = 0;
+    }
+    if (tex != 0) {
+        f32 zero, x0, y0, y1, one, x1, uMax;
+
+        fn_803629A8(lbl_805709A0, tex, 0);
+        zero = lbl_80573AD0;
+        y0 = arg1[1];
+        x0 = arg1[0];
+        y1 = arg1[3];
+        one = lbl_80573AD4;
+        x1 = arg1[2];
+        uMax = lbl_80573AD8;
+        v[0].x = x0;
+        v[0].y = y0;
+        v[0].z = zero;
+        v[0].u = zero;
+        v[0].v = zero;
+        v[0].color = -1;
+        v[1].x = x0;
+        v[1].y = y1;
+        v[1].z = zero;
+        v[1].u = zero;
+        v[1].v = one;
+        v[1].color = -1;
+        v[2].x = x1;
+        v[2].y = y0;
+        v[2].z = zero;
+        v[2].u = uMax;
+        v[2].v = zero;
+        v[2].color = -1;
+        v[3].x = x1;
+        v[3].y = y1;
+        v[3].z = zero;
+        v[3].u = uMax;
+        v[3].v = one;
+        v[3].color = -1;
+        fn_80362428(v, 4, 1);
     }
 }
 
