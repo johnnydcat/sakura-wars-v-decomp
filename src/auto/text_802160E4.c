@@ -9667,6 +9667,8 @@ void fn_802747E8(u8 *arg0) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_80274A44(u8 *arg0) {
     M2C_UNK fn_8026DFA8();
     M2C_UNK fn_80272BE8();
@@ -9693,7 +9695,7 @@ s32 fn_80274A44(u8 *arg0) {
     *(s32 *) (arg0 + 0x39AC) = 0;
     return 0;
 }
-
+#pragma pop
 M2C_UNK fn_80274C18(s32 arg0, s32 arg1) {
     M2C_UNK fn_80272BE8();
 
