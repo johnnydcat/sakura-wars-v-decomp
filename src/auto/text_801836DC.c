@@ -493,6 +493,16 @@ void fn_80185074(s32 arg0) {
     fn_80184408(arg0 - 0x34);
 }
 
+void fn_8018519C(void *arg0) {
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    M2C_UNK fn_8018609C();
+    extern const char lbl_803C20B8[];
+
+    fn_8018609C(arg0);
+    fn_8000ECA8(lbl_803C20B8 + 0x18);
+    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+}
+
 s32 fn_80185F50(void *arg0) {
     s32 fn_80020690(s32, s32, M2C_UNK);
     s32 temp_r5;
