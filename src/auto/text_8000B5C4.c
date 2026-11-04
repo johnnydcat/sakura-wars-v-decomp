@@ -3588,7 +3588,7 @@ void fn_8001A204(void *arg0) {
     M2C_UNK fn_8039E528(f32 *, void *);
     extern s32 lbl_805709A0;
     extern const f32 lbl_80570F90;
-    f32 sp18[3];
+    f32 sp18[4];
     f32 sp8[3];
 
     M2C_FIELD(arg0, s32 *, 0xBC) = 0;
