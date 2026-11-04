@@ -8410,13 +8410,13 @@ void fn_8028C410(s32 arg0) {
     fn_8028B55C(arg0);
 }
 
-s32 fn_8028D954(void) {
+u8 *fn_8028D954(void) {
     extern void *lbl_80570108;
-    s32 p;
+    u8 *p;
 
-    p = M2C_FIELD(lbl_80570108, s32 *, 0x2C);
-    if (p == 0) {
-        return 0;
+    p = M2C_FIELD(lbl_80570108, u8 **, 0x2C);
+    if (p == NULL) {
+        return NULL;
     }
     return p + 0x16;
 }
