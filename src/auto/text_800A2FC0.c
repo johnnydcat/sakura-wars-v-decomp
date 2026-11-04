@@ -962,6 +962,20 @@ s32 fn_800A8688(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14C);
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_800A86A4(void *arg0) {
+    extern void *lbl_8056FE40;
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+        ((VTask *) lbl_8056FE40)->v03();
+    }
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+        return 0;
+    }
+    return 1;
+}
+#pragma cplusplus reset
+
 void fn_800A8704(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_800A6C38(void *, s32);
@@ -4377,15 +4391,15 @@ void fn_800CE920(void *arg0) {
 
 M2C_UNK fn_800CE95C(void *arg0) {
     s32 fn_8000F1B8();
-    M2C_UNK fn_800ADB50(s32, s32, f32, f32, f32);
+    M2C_UNK fn_800ADB50(void *, s32, f32, f32, f32);
     extern const f32 lbl_8057201C;
     extern const f32 lbl_80572020;
     extern const f32 lbl_80572024;
-    s32 temp;
+    void *temp;
 
     if (fn_8000F1B8() != 0 && M2C_FIELD(arg0, s32 *, 0x70) != 0) {
-        temp = M2C_FIELD(arg0, s32 *, 0x5C);
-        if (temp != 0) {
+        temp = M2C_FIELD(arg0, void **, 0x5C);
+        if (temp != NULL) {
             fn_800ADB50(temp, 0x46, lbl_8057201C, lbl_80572020, lbl_80572024);
         }
     }
