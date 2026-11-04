@@ -2974,6 +2974,17 @@ void fn_8022FCBC(void) {
 
 }
 
+s64 fn_8022FD58(void *arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s64 value;
+
+    fn_802371E4();
+    value = M2C_FIELD(arg0, s64 *, 0x10);
+    fn_802371E8();
+    return value;
+}
+
 s32 fn_8022FDA0(void *arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
