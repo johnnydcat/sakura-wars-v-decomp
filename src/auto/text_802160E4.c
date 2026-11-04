@@ -123,30 +123,6 @@ static inline s32 inline_check_ctx(void *arg0) {
     return fn_8025A390(arg0);
 }
 
-static inline void inline_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    u8 *base;
-
-    memset(arg0, 0, 0xA0);
-    base = (u8 *)(((u32)arg1 + 0x1F) & ~0x1F);
-    arg0[0x4 / 4] = 0;
-    arg0[0x8 / 4] = 0;
-    arg0[0xC / 4] = 0;
-    arg0[0x28 / 4] = 1;
-    arg0[0x2C / 4] = 0;
-    arg0[0x34 / 4] = 0;
-    arg0[0x38 / 4] = (s32)base;
-    arg0[0x3C / 4] = arg0[0x38 / 4] + 0x400;
-    arg0[0x40 / 4] = arg0[0x3C / 4] + 0x400;
-    arg0[0x44 / 4] = arg0[0x40 / 4] + 0x400;
-    arg0[0x50 / 4] = (s32)arg1;
-    arg0[0x54 / 4] = arg2;
-    arg0[0x58 / 4] = -1;
-    arg0[0x64 / 4] = 0;
-    arg0[0] = 1;
-    return;
-}
-
 static inline s32 inline_8025A390(void *arg0) {
     extern void *lbl_80472384[];
 
@@ -7335,22 +7311,21 @@ void fn_80289254(void) {
 
 s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_8028AEDC(s32, s32, s32);
-    s32 var_r5;
 
     switch (arg2) {
     case 0:
-        var_r5 = 0;
+        arg2 = 0;
         break;
     case 1:
-        var_r5 = 1;
+        arg2 = 1;
         break;
     case 2:
-        var_r5 = 2;
+        arg2 = 2;
         break;
     default:
         return -0xCD;
     }
-    fn_8028AEDC(arg0, arg1, var_r5);
+    return fn_8028AEDC(arg0, arg1, arg2);
 }
 
 void fn_80289298(void) {
