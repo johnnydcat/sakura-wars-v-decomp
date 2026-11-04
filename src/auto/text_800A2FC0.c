@@ -1951,6 +1951,19 @@ void fn_800B1898(void *arg0) {
     fn_8001941C(1);
 }
 
+M2C_UNK fn_800B18EC(void *arg0) {
+    M2C_UNK fn_800173EC();
+    M2C_UNK fn_800193F8();
+    extern s32 lbl_8056FCE8;
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+        fn_800173EC();
+        M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
+    }
+    lbl_8056FCE8 = 0;
+    fn_800193F8();
+}
+
 u32 fn_800B193C(void *arg0) {
     return (u32) M2C_FIELD(arg0, u32 *, 4) >> 0x1FU;
 }
