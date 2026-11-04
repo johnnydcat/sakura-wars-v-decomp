@@ -3345,6 +3345,22 @@ s32 fn_802317CC(void *arg0) {
     return 0;
 }
 
+s32 fn_80231838(void *arg0, s32 arg1) {
+    M2C_UNK fn_80237FF8(s32);
+    extern const u8 lbl_803CB488[];
+    void *obj;
+
+    if (arg0 == NULL || arg1 < 0) {
+        fn_80237FF8((s32) (lbl_803CB488 + 0x11C));
+        return -1;
+    }
+    obj = ((void **) ((u8 *) arg0 + 0x18))[arg1];
+    if (obj != NULL) {
+        return M2C_FIELD(*(void **) obj, s32 (**)(void *, s32), 0x24)(obj, 1) / 2;
+    }
+    return 0;
+}
+
 void fn_802318B8(void *arg0, u8 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
