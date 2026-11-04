@@ -2001,6 +2001,19 @@ s32 fn_800AC080(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_800AC0A4(void *arg0) {
+    DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
+
+    if (child != NULL) {
+        delete child;
+        M2C_FIELD(arg0, void **, 0x48) = NULL;
+    }
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+        }
+    }
 }
 #pragma cplusplus reset
 
@@ -2023,6 +2036,27 @@ void *fn_800AC1F0(void *arg0, s32 arg1) {
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
+void *fn_800AC5A0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_800B6A00(void *, s32);
+    extern u8 lbl_803EC1D8[];
+    void *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, void **, 0x114);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803EC1D8;
+        if (child != NULL) {
+            M2C_FIELD(M2C_FIELD(child, u8 **, 0x10), void (**)(void *), 0x14)(child);
+            M2C_FIELD(arg0, void **, 0x114) = NULL;
+        }
+        fn_800B6A00(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
         }
     }
     return arg0;
@@ -6504,6 +6538,31 @@ extern "C" void fn_800C802C(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
+void fn_800C81A0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 var_r31;
+    u32 var_r30;
+    u32 temp_r29;
+    void *temp_r3;
+    s32 temp_r0;
+
+    var_r30 = 0U;
+    var_r31 = 0;
+    temp_r29 = M2C_FIELD(arg0, u32 *, 0x78);
+    while (var_r30 < temp_r29) {
+        temp_r3 = *(void **) (M2C_FIELD(arg0, u8 **, 0x74) + var_r31);
+        if (temp_r3 != NULL) {
+            temp_r0 = M2C_FIELD(temp_r3, s32 *, 0x1C);
+            if (temp_r0 != 0) {
+                fn_8001B480(temp_r0, arg1, arg2, arg3);
+            }
+        }
+        var_r31 += 4;
+        var_r30 += 1;
+    }
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 void fn_800C8220(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8001B6A0(s32, s32, s32, s32, s32);
     s32 var_r31;
@@ -10474,6 +10533,18 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     return mask & (value >> shift);
 }
 
+M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
+    struct Entry { u32 id; u32 size; };
+    u32 i;
+    u32 total;
+
+    total = 0;
+    for (i = 0; i < arg1; i++) {
+        total += ((const struct Entry *) arg0)[i].size;
+    }
+    return (total + 7) >> 3;
+}
+
 M2C_UNK fn_800ED424(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     struct Entry { u32 id; u32 size; };
     u32 bit;
@@ -10515,6 +10586,30 @@ s32 fn_800ED4A4(const void *arg0, s32 arg1, s32 arg2) {
     }
     return total;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_800ED510(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_800ED424(const void *, s32, s32, s32, void *);
+    s32 fn_800ED4A4(const void *, s32, s32);
+    u32 sp8[3];
+    s32 value;
+    s32 remaining;
+    s32 i;
+
+    value = 0;
+    remaining = fn_800ED4A4(arg2, arg3, arg4);
+    if (remaining == 0) {
+        return 0;
+    }
+    for (i = 0; remaining != 0; i++) {
+        fn_800ED424(arg2, arg3, arg4, i, sp8);
+        remaining -= sp8[2];
+        value = (value << sp8[2]) | fn_800ED1C8((u8 *) arg0, arg1, sp8);
+    }
+    return value;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
