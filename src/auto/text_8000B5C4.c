@@ -9450,8 +9450,8 @@ void *fn_8005A500(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
     void fn_8005AA7C(void *, f32);
     extern u8 lbl_803E6CB8[];
-    extern f32 lbl_805715F8;
-    extern f32 lbl_805715FC;
+    extern const f32 lbl_805715F8;
+    extern const f32 lbl_805715FC;
     u32 raw;
 
     fn_80022978(arg0, arg1, arg2, arg3);
