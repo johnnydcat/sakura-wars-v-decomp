@@ -2106,7 +2106,7 @@ void fn_8023A540(void) {
 }
 
 void fn_8023A5EC(void) {
-    M2C_UNK fn_8023BFC4();
+    void fn_8023BFC4();
     extern s32 lbl_80454C08[];
 
     if (lbl_80454C08[0] == 1) {
