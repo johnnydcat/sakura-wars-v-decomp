@@ -1360,16 +1360,15 @@ s32 fn_8033C1C0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
-s32 fn_8033C3D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 fn_8033C3D0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 hid_8056F814;
     void *iosAllocAligned(s32, u32, u32);
     s32 __ios_Ipc2(void *, s32);
-    M2C_UNK DCFlushRange(s32, s32);
+    M2C_UNK DCFlushRange(void *, s32);
     void *req;
     void **rp;
     void *r;
     s32 ret;
-    s32 phys;
 
     rp = &req;
     ret = 0;
@@ -1394,12 +1393,7 @@ s32 fn_8033C3D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (r == NULL) {
             ret = -4;
         } else {
-            if (arg1 != 0) {
-                phys = arg1 + 0x80000000;
-            } else {
-                phys = 0;
-            }
-            M2C_FIELD(r, s32 *, 0xC) = phys;
+            M2C_FIELD(r, void **, 0xC) = arg1 != NULL ? (u8 *) arg1 + 0x80000000 : NULL;
             M2C_FIELD(r, s32 *, 0x10) = arg2;
             DCFlushRange(arg1, arg2);
         }
