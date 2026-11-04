@@ -2718,6 +2718,12 @@ s32 fn_80381940(void) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80381958(Obj *arg0) {
+    arg0->slot3();
+}
+#pragma cplusplus reset
+
 s32 fn_803819A8(void) {
     return 1;
 }
