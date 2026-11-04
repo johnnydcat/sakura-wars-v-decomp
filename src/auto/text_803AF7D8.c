@@ -1,6 +1,16 @@
 /* Functions from 0x803AF7D8 to 0x803B3068, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VChild {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void destroy();
+};
+#pragma cplusplus off
+
 s32 fn_803AF7D8(void) {
     return 0x5000;
 }
@@ -55,28 +65,25 @@ s32 fn_803B034C(void *arg0) {
 }
 
 void fn_803B0B70(void *arg0) {
+char *__repair_addr;
+
     void fn_803B0B20(void *);
+__repair_addr = (char *)(0x160 + (u8 *) arg0);
 
-    s32 off;
 
-    off = 0x160;
-    fn_803B0B20((u8 *) arg0 + *(s32 *) ((u8 *) arg0 + (off, off)) - 0x50);
+    fn_803B0B20((u8 *) arg0 + *(s32 *) (__repair_addr) - 0x50);
 }
 
 void fn_803B0D68(void *arg0) {
     void fn_803B0B20(void *);
-    register s32 off;
 
-    off = 0x160;
-    fn_803B0B20((u8 *) arg0 + *(s32 *) ((u8 *) arg0 + off) - 0x68);
+    fn_803B0B20((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x160) - 0x68);
 }
 
 void fn_803B0D7C(void *arg0) {
     void fn_803B1B38(void *);
-    register s32 off;
 
-    off = 0x160;
-    fn_803B1B38((u8 *) arg0 + *(s32 *) ((u8 *) arg0 + off) - 0x18);
+    fn_803B1B38((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x160) - 0x18);
 }
 
 void fn_803B0DF4(s32 arg0) {
