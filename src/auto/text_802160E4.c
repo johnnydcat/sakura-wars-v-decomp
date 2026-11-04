@@ -2860,6 +2860,21 @@ void fn_80231F18(void) {
 
 #pragma push
 #pragma dont_inline on
+void fn_802320CC(void *arg0, s32 arg1) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+
+    fn_802371E4();
+    M2C_FIELD(arg0, s8 *, 0x98) = arg1;
+    if (M2C_FIELD(arg0, void **, 4) != NULL) {
+        fn_8022E5F0(M2C_FIELD(arg0, void **, 4), arg1);
+    }
+    fn_802371E8();
+}
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
 void fn_80232120(void *arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
