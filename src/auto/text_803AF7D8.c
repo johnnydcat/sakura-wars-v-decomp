@@ -128,6 +128,16 @@ void fn_803B0F10(void) {
     }
 }
 
+s32 fn_803B0F24(s32 arg0) {
+    extern s32 lbl_80570C30;
+    s32 fn_803B126C(s32, s32);
+
+    if (lbl_80570C30 == 0) {
+        return 0;
+    }
+    return fn_803B126C(lbl_80570C30, arg0);
+}
+
 void fn_803B0F48(s32 arg0) {
     M2C_UNK fn_803B137C(s32, s32);
     extern s32 lbl_80570C30;
