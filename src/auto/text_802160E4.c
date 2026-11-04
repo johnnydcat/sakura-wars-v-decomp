@@ -1635,6 +1635,12 @@ s32 fn_8023C594(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x394);
 }
 
+void fn_8023C5B0(void *arg0, const void *arg1) {
+    M2C_UNK memcpy();
+
+    memcpy((u8 *) arg0 + 0xBC4, arg1, 8);
+}
+
 void fn_8023E840(s32 arg0, s32 arg1) {
     extern s32 lbl_80454E30[];
     extern s32 lbl_80454E34[];
