@@ -24,6 +24,12 @@ static inline void VObject_destroy(VObject *obj) {
     obj->vtable->destroy(obj);
 }
 
+static inline void VObject_dtor(VObject *obj) {
+    if (obj != NULL) {
+        obj->vtable->dtor(obj, 1);
+    }
+}
+
 void *fn_801D1C10(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801D1CD4();
@@ -56,21 +62,23 @@ void *fn_801D1C68(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-void fn_801D1CF8(void *arg0) {
-    if (M2C_FIELD(arg0, void **, 0x94) != NULL) {
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), void **, 0x10), M2C_UNK (**)(void *), 0x34)(M2C_FIELD(arg0, void **, 0x94));
-        M2C_FIELD(arg0, void **, 0x94) = NULL;
+void fn_801D1CF8(VOwner *arg0) {
+    VObject *obj;
+
+    if (arg0->child != NULL) {
+        arg0->child->vtable->destroy(arg0->child);
+        arg0->child = NULL;
     }
-    if (M2C_FIELD(arg0, void **, 0x98) != NULL) {
-        void *p = M2C_FIELD(arg0, void **, 0x98);
-        if (p != NULL) {
-            M2C_FIELD(M2C_FIELD(p, void **, 0x10), M2C_UNK (**)(void *, s32), 0x8)(p, 1);
+    obj = arg0->child2;
+    if (obj != NULL) {
+        if (obj != NULL) {
+            obj->vtable->dtor(obj, 1);
         }
-        M2C_FIELD(arg0, void **, 0x98) = NULL;
+        arg0->child2 = NULL;
     }
-    if (M2C_FIELD(arg0, void **, 0x9C) != NULL) {
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x9C), void **, 0x10), M2C_UNK (**)(void *), 0x34)(M2C_FIELD(arg0, void **, 0x9C));
-        M2C_FIELD(arg0, void **, 0x9C) = NULL;
+    if (arg0->child3 != NULL) {
+        arg0->child3->vtable->destroy(arg0->child3);
+        arg0->child3 = NULL;
     }
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
