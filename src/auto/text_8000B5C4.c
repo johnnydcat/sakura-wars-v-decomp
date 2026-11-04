@@ -5174,6 +5174,22 @@ extern "C" void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
     }
 }
 
+void fn_8001CD14(void *arg0, void *arg1, void *arg2, u32 arg3) {
+    M2C_UNK fn_80021654(void *, void *);
+
+    for (; arg1 != NULL; arg1 = M2C_FIELD(arg1, void **, 0x9C)) {
+        fn_8001F110(M2C_FIELD(arg0, void **, 0x8C), arg3);
+        fn_80021654(arg1, arg2);
+        if (M2C_FIELD(arg1, void **, 0xA4) != NULL) {
+            if (*M2C_FIELD(arg0, u32 **, 0x90) & 0x100) {
+                fn_8001CD14(arg0, M2C_FIELD(arg1, void **, 0xA4), (u8 *) arg1 + 8, arg3 + 1);
+            } else {
+                fn_8001CD14(arg0, M2C_FIELD(arg1, void **, 0xA4), arg2, arg3 + 1);
+            }
+        }
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_8001CDC8(void *arg0, void *arg1, void *arg2, u32 arg3) {
@@ -11613,8 +11629,8 @@ void fn_80048E44(void *arg0) {
 
     fn_8004908C(arg0);
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x1C);
-    if (SwapU32_80048E44(raw) != 0) {
-        t = fn_80022DB8(arg0, SwapU32_80048E44(raw));
+    if (ABDA_SWAP32(raw) != 0) {
+        t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
         t = lbl_80571400 * t * t;
         z = M2C_FIELD(arg0, f32 *, 0x58) * t + lbl_805713F8;
         y = M2C_FIELD(arg0, f32 *, 0x54) * t + lbl_805713F8;
