@@ -5693,9 +5693,9 @@ void fn_801AE02C(s32 arg0, s32 arg1) {
     fn_801ADFB4((void *) (arg0 - 0x34), arg1);
 }
 
-void fn_801AE034(s32 arg0) {
-    M2C_UNK fn_801AC9B4(s32);
-    fn_801AC9B4(arg0 - 0x34);
+void fn_801AE034(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801AC9B4(void *, s32);
+    fn_801AC9B4((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_801AE03C(s32 arg0, s32 arg1) {
@@ -6735,10 +6735,10 @@ s32 fn_801BD224(void *arg0) {
     s32 temp_r31;
     void *var_r3;
 
-    if (M2C_FIELD(arg0, s32 *, 0xB4) & 0x10) {
+    if ((M2C_FIELD(arg0, s32 *, 0xB4) & 0x10) != 0) {
         return 1;
     }
-    M2C_FIELD(arg0, s32 *, 0xB4) |= 0x10;
+    M2C_FIELD(arg0, s32 *, 0xB4) = (s32) (M2C_FIELD(arg0, s32 *, 0xB4) | 0x10);
     temp_r31 = fn_801CD344(M2C_FIELD(arg0, s32 *, 0x21C), 4);
     var_r3 = fn_8001787C(0x58);
     if (var_r3 != NULL) {
