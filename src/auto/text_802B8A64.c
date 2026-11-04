@@ -1916,14 +1916,20 @@ s32 fn_803155C0(s32 arg0){
 
 void fn_803155E0(s32 arg0, s32 arg1) {
     extern void *__GXData;
-    u8 *gx = __GXData;
-    u8 *map = gx + arg0 * 4;
-    u8 *coord = gx + arg1 * 4;
-    u32 image = M2C_FIELD(map, u32 *, 0x564);
+    u8 *coord;
+    u8 *map;
+    u8 *gx;
+    u32 image;
     u32 mode;
-    u32 w = image & 0x3FF;
-    u32 h = (image >> 10) & 0x3FF;
+    u32 w;
+    u32 h;
 
+    gx = __GXData;
+    map = gx + arg0 * 4;
+    coord = gx + arg1 * 4;
+    image = M2C_FIELD(map, u32 *, 0x564);
+    w = image & 0x3FF;
+    h = (image >> 10) & 0x3FF;
     M2C_FIELD(coord, u32 *, 0x108) = __rlwimi(M2C_FIELD(coord, u32 *, 0x108), w, 0, 16, 31);
     M2C_FIELD(coord, u32 *, 0x128) = __rlwimi(M2C_FIELD(coord, u32 *, 0x128), h, 0, 16, 31);
     mode = M2C_FIELD(map, u32 *, 0x584);
@@ -1958,7 +1964,7 @@ void __GXSetIndirectMask(u32 arg0) {
     extern void *__GXData;
     void *gx = __GXData;
 
-    M2C_FIELD(gx, u32 *, 0x174) = (M2C_FIELD(gx, u32 *, 0x174) & ~0xFF) | (arg0 & 0xFF);
+    M2C_FIELD(gx, u32 *, 0x174) = (M2C_FIELD(gx, u32 *, 0x174) & 0xFFFFFF00) | ((u32) arg0 << 0);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x174);
     M2C_FIELD(gx, u16 *, 2) = 0;
@@ -2020,6 +2026,21 @@ void fn_803171C0(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg
     M2C_FIELD(gx, f32 *, 0x554) = farg4;
     M2C_FIELD(gx, f32 *, 0x558) = farg5;
     M2C_FIELD(gx, s32 *, 0x5FC) |= 0x10000000;
+}
+
+void fn_803171F0(void *arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    __vec2x32float__ a;
+    __vec2x32float__ b;
+    __vec2x32float__ c;
+
+    a = *(__vec2x32float__ *) ((char *) gx + 0x544);
+    b = *(__vec2x32float__ *) ((char *) gx + 0x54C);
+    c = *(__vec2x32float__ *) ((char *) gx + 0x554);
+    *(__vec2x32float__ *) arg0 = a;
+    *(__vec2x32float__ *) ((char *) arg0 + 8) = b;
+    *(__vec2x32float__ *) ((char *) arg0 + 0x10) = c;
 }
 
 void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
@@ -2396,6 +2417,14 @@ void fn_8031A0D0(void *arg0) {
 
 void fn_8031A0E0(void) {
 
+}
+
+void fn_8031A220(s32 arg0, s32 arg1) {
+    extern u8 lbl_804E71B0[];
+
+    if (arg1 == 0 && arg0 < 4) {
+        lbl_804E71B0[arg0] = 1;
+    }
 }
 
 u8 fn_8031A250(s32 *arg0) {
