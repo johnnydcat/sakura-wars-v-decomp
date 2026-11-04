@@ -413,7 +413,7 @@ void fn_80388CC8(void) {
 }
 
 s32 fn_803AA9C0(void);
-f32 fn_803A1194(s32);
+f32 fn_803A1194();
 void fn_80388CDC(void) {
     extern s32 lbl_8056D5F0[];
     lbl_8056D5F0[0] = lbl_8056D5F0[10];
