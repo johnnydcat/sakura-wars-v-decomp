@@ -2930,6 +2930,7 @@ void fn_80379A38(s32 *arg0, s32 arg1) {
         M2C_FIELD(obj, s32 *, 0) = 0x44414544;
     }
 }
+#pragma dont_inline reset
 
 void fn_80379AF8(void *arg0) {
     extern u8 lbl_80439408[16];
