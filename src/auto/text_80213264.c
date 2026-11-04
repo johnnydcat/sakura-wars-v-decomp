@@ -1,6 +1,12 @@
 /* Functions from 0x80213264 to 0x80214264, found by decomp-toolkit. */
 #include "common.h"
 
+static inline u8 *findSpeChunk(u8 *data) {
+    u8 *fn_800A8C9C(u8 *, s32, s32);
+
+    return fn_800A8C9C(data, 0x53504552, 0);
+}
+
 #pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
@@ -86,7 +92,7 @@ void fn_802133B4(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-s32 fn_80213DF0(u8 *arg0) {
+s32 fn_80213DF0(s32 *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_800A34AC(s32, u8 *);
     s32 fn_800A6B18();
@@ -96,17 +102,17 @@ s32 fn_80213DF0(u8 *arg0) {
     u32 b;
     s32 h;
 
-    if (*(u32 *)arg0 != 0x41535647) {
+    if (*arg0 != 'ASVG') {
         return 0;
     }
-    data = arg0 + 0x10;
+    data = (u8 *)(arg0 + 4);
     if (fn_800A34AC(fn_800A6B18(), data) == 0) {
         return 0;
     }
     h = fn_80095D1C(0x100D);
     a = ((u32 *)data)[1];
     b = ((u32 *)data)[2];
-    return fn_801D3478(h, data + (((a & 0xFF000000) >> 24) | ((a & 0xFF0000) >> 8) | ((a & 0xFF00) << 8) | ((a & 0xFF) << 24)) + (((b & 0xFF000000) >> 24) | ((b & 0xFF0000) >> 8) | ((b & 0xFF00) << 8) | ((b & 0xFF) << 24)), 2) != 0;
+    return fn_801D3478(h, (u8 *)((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)data + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24))), 2) != 0;
 }
 
 s32 fn_80213EA0(void) {
@@ -123,7 +129,7 @@ s32 fn_80213EA0(void) {
     return temp_r31 + fn_801D3580(temp_r30, 2);
 }
 
-s32 fn_80214040(u8 *arg0) {
+s32 fn_80214040(s32 *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_800A3470(s32, u8 *);
     s32 fn_800A6B18();
@@ -133,17 +139,17 @@ s32 fn_80214040(u8 *arg0) {
     u32 b;
     s32 h;
 
-    if (*(u32 *)arg0 != 0x41535653) {
+    if (*arg0 != 'ASVS') {
         return 0;
     }
-    data = arg0 + 0x10;
+    data = (u8 *)(arg0 + 4);
     if (fn_800A3470(fn_800A6B18(), data) == 0) {
         return 0;
     }
     h = fn_80095D1C(0x100D);
     a = ((u32 *)data)[1];
     b = ((u32 *)data)[2];
-    return fn_801D3478(h, data + (((b & 0xFF000000) >> 24) | ((b & 0xFF0000) >> 8) | ((b & 0xFF00) << 8) | ((b & 0xFF) << 24)) + (((a & 0xFF000000) >> 24) | ((a & 0xFF0000) >> 8) | ((a & 0xFF00) << 8) | ((a & 0xFF) << 24)), 1) != 0;
+    return fn_801D3478(h, (u8 *)((((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)) + (u32)data + (((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24))), 1) != 0;
 }
 
 s32 fn_802140F0(void)
@@ -160,16 +166,18 @@ s32 fn_802140F0(void)
   return temp_r31 + fn_801D3580(temp_r30, 1);
 }
 
-s32 fn_80214144(u8 *arg0) {
+s32 fn_80214144(s32 *arg0) {
     s32 fn_800A34C0(s32, u8 *);
     s32 fn_800A6B18();
 
-    if (*(u32 *)arg0 != 0x41535647) {
+    if (*arg0 != 'ASVG') {
         return 0;
     }
-    return fn_800A34C0(fn_800A6B18(), arg0 + 0x10) != 0;
+    return fn_800A34C0(fn_800A6B18(), (u8 *)(arg0 + 4)) != 0;
 }
 
+#pragma opt_prologue on
+#pragma optimization_level 3
 s32 fn_8021419C(u8 *arg0) {
     s32 fn_800A34C0(s32, u8 *);
     s32 fn_800A6B18();
@@ -177,5 +185,23 @@ s32 fn_8021419C(u8 *arg0) {
         return 0;
     }
     return fn_800A34C0(fn_800A6B18(), arg0 + 0x10) != 0;
+}
+#pragma optimization_level 4
+#pragma opt_prologue reset
+s32 fn_802141F4(u8 *arg0) {
+    u8 *fn_800A8C9C(u8 *, s32, s32);
+    s32 fn_800A6B18();
+    s32 fn_800A34C0(s32, u8 *);
+    u32 size;
+    u32 lo;
+    u32 hi;
+    u8 *temp_r31;
+
+    size = M2C_FIELD(arg0, u32 *, 8);
+    lo = (size >> 24) | ((size >> 8) & 0xFF00);
+    hi = (size << 24) | ((size << 8) & 0xFF0000);
+    size = lo | hi;
+    temp_r31 = fn_800A8C9C(arg0 + size + 0x10, 0x53504552, 0);
+    return fn_800A34C0(fn_800A6B18(), temp_r31) != 0;
 }
 
