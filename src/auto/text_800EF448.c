@@ -10795,6 +10795,13 @@ void fn_801248D0(void *arg0) {
         }
     }
 }
+
+void fn_80124978(void *arg0) {
+    if (Actor_IsKind(arg0, 1)) {
+        fn_801248D0(arg0);
+    }
+}
+
 #pragma pop
 
 #pragma cplusplus on
