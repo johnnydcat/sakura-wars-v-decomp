@@ -10396,6 +10396,23 @@ s32 fn_8026F970(void *arg0) {
     return var_r0;
 }
 
+s32 fn_8026F9DC(void *arg0, s32 *arg1) {
+    s32 fn_8027E748(s32, s32);
+    s32 fn_80280C78(void *, s32, s32, s32 *, s32);
+    s32 temp_r3;
+    s32 var_r0;
+
+    if (fn_8027E748((s32)arg0, 6) == 0) {
+        return 0;
+    }
+    temp_r3 = fn_80280C78(arg0, 3, 8, arg1, 0);
+    var_r0 = 0;
+    if (temp_r3 != 0) {
+        var_r0 = temp_r3;
+    }
+    return var_r0;
+}
+
 void fn_8026FA54(s32 arg0) {
     M2C_UNK fn_80272BE8();
     fn_80272BE8(arg0, 0xFF000A01);
