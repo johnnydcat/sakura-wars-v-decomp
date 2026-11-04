@@ -5059,21 +5059,20 @@ void fn_801A06E0(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x18) = M2C_FIELD(arg0, u32 *, 0x18) | 0x80000000;
 }
 
-M2C_UNK fn_801A0730(s32 arg0) {
-    M2C_UNK fn_8000ECA8(const char *, ...);
-    M2C_UNK fn_800121F0(s32);
-    M2C_UNK fn_800121FC(void *);
-    void fn_801A0EB0(s32);
-    void *memset(void *, s32, u32);
-    extern const char lbl_803C2BB0[];
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800121FC(void *);
+extern "C" void fn_801A0EB0(s32);
+extern "C" void *memset(void *, s32, u32);
+extern "C" const char lbl_803C2BB0[];
+extern "C" M2C_UNK fn_801A0730(s32 arg0) {
     u8 *p;
     s32 i;
-    void *obj;
+    Vt10Obj *obj;
 
     fn_8000ECA8(lbl_803C2BB0 + 0x39, M2C_FIELD(arg0, s32 *, 0x4C));
-    obj = M2C_FIELD(arg0, void **, 0x50);
+    obj = M2C_FIELD(arg0, Vt10Obj **, 0x50);
     if (obj != NULL) {
-        M2C_FIELD(M2C_FIELD(obj, void **, 0x10), void (**)(void *), 0x34)(obj);
+        obj->v0B();
         M2C_FIELD(arg0, void **, 0x50) = NULL;
     }
     fn_801A0EB0(arg0);
@@ -5088,9 +5087,10 @@ M2C_UNK fn_801A0730(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x11C) = -1;
     memset((u8 *) arg0 + 0x114, 0, 8);
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF & 0xDFFFFFFF;
+    ((FlagObj *) arg0)->flag31 = 0;
+    ((FlagObj *) arg0)->flag29 = 0;
 }
-
+#pragma cplusplus reset
 void fn_801A0A54(void) {
 
 }
@@ -10763,10 +10763,39 @@ static inline s32 IdInLowRange(s32 id) {
 }
 
 s32 fn_801CC724(s32 arg0) {
-    if (arg0 >= 1000 && arg0 <= 1100) {
+    switch (arg0) {
+    case 1000: case 1001: case 1002: case 1003: case 1004: case 1005: case 1006: case 1007: case 1008: case 1009:
+    case 1010: case 1011: case 1012: case 1013: case 1014: case 1015: case 1016: case 1017: case 1018: case 1019:
+    case 1020: case 1021: case 1022: case 1023: case 1024: case 1025: case 1026: case 1027: case 1028: case 1029:
+    case 1030: case 1031: case 1032: case 1033: case 1034: case 1035: case 1036: case 1037: case 1038: case 1039:
+    case 1040: case 1041: case 1042: case 1043: case 1044: case 1045: case 1046: case 1047: case 1048: case 1049:
+    case 1050: case 1051: case 1052: case 1053: case 1054: case 1055: case 1056: case 1057: case 1058: case 1059:
+    case 1060: case 1061: case 1062: case 1063: case 1064: case 1065: case 1066: case 1067: case 1068: case 1069:
+    case 1070: case 1071: case 1072: case 1073: case 1074: case 1075: case 1076: case 1077: case 1078: case 1079:
+    case 1080: case 1081: case 1082: case 1083: case 1084: case 1085: case 1086: case 1087: case 1088: case 1089:
+    case 1090: case 1091: case 1092: case 1093: case 1094: case 1095: case 1096: case 1097: case 1098: case 1099:
+    case 1100:
         return 0;
+    case 2000: case 2001: case 2002: case 2003: case 2004: case 2005: case 2006: case 2007: case 2008: case 2009:
+        return 1;
+    case 3000: case 3001: case 3002: case 3003: case 3004:
+        return 2;
+    case 4000: case 4001: case 4002: case 4003: case 4004: case 4005: case 4006: case 4007: case 4008: case 4009:
+    case 4010: case 4011: case 4012: case 4013: case 4014: case 4015: case 4016: case 4017: case 4018: case 4019:
+    case 4020: case 4021: case 4022:
+        return 3;
+    case 5000: case 5001: case 5002: case 5003: case 5004: case 5005: case 5006: case 5007:
+        return 4;
+    case 6000: case 6001: case 6002:
+        return 5;
+    case 7000: case 7001: case 7002: case 7003: case 7004: case 7005: case 7006: case 7007: case 7008: case 7009:
+    case 7010: case 7011: case 7012: case 7013: case 7014:
+        return 6;
+    case 8000:
+        return 7;
+    default:
+        return 8;
     }
-    return 8;
 }
 
 s32 fn_801CC804(s32 arg0) {
