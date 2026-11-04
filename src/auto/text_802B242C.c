@@ -48,14 +48,14 @@ void fn_802B2460(s32 arg0, void *arg1) {
 Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
     M2C_UNK fn_802B2390();
     s32 fn_80303CE0(s32, void *);
-    M2C_FIELD(arg0, u8 *, 0x6C) = 0;
-    M2C_FIELD(arg0, void **, 0) = lbl_80415FB8;
+    arg0->unk6C = 0;
+    *(void **) arg0 = lbl_80415FB8;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, u8 *, 0x6D) = 0;
     M2C_FIELD(arg0, u8 *, 0x6E) = 0;
     M2C_FIELD(arg0, u8 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 2;
+    arg0->unk68 = 2;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -89,6 +89,7 @@ void *fn_802B2680(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma cplusplus reset
 
 void fn_802B2700(void *arg0) {
     M2C_UNK fn_80304010(void *);
