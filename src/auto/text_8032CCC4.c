@@ -54,6 +54,10 @@ struct Vec2f8032 {
     f32 x;
     f32 y;
 
+    Vec2f8032(const Vec2f8032 &o) {
+        x = o.x;
+        y = o.y;
+    }
     Vec2f8032 &operator=(const Vec2f8032 &o) {
         x = o.x;
         y = o.y;
