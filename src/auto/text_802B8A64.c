@@ -3025,6 +3025,8 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_80316C30(u32 arg0, u32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
@@ -3039,8 +3041,6 @@ void fn_80316C30(u32 arg0, u32 arg1) {
     __GXFlushTextureState();
 }
 
-#pragma push
-#pragma dont_inline on
 void fn_80316CA0(s32 arg0, s32 arg1) {
     void fn_80312F50(void);
     M2C_UNK fn_80312060(void *);
