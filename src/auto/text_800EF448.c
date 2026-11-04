@@ -9768,6 +9768,29 @@ void fn_8012BC3C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+s32 fn_8012BF10(void) {
+    extern void *lbl_8056FF68;
+    extern M2C_UNK lbl_8056FF88;
+    s32 temp_r0;
+    s32 temp_r3;
+    void *var_r3;
+
+    if ((void *) lbl_8056FF88 != NULL) {
+        var_r3 = M2C_FIELD((void *) lbl_8056FF88, void **, 0x80);
+    } else {
+        var_r3 = NULL;
+    }
+    if (M2C_FIELD(var_r3, s32 *, 0x4C) & 2) {
+        return 0;
+    }
+    temp_r0 = M2C_FIELD(lbl_8056FF68, s32 *, 0);
+    temp_r3 = M2C_FIELD(lbl_8056FF68, s32 *, 8);
+    if ((temp_r0 == 4) && (temp_r3 == 0)) {
+        return 1;
+    }
+    return 0;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8012BF68(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
