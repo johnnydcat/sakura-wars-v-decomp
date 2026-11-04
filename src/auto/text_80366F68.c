@@ -272,6 +272,20 @@ u8 *fn_80367A20(u32 arg0) {
     }
 }
 
+u8 *fn_80367AA4(u32 arg0) {
+    extern u8 lbl_803D8840[720];
+    extern u8 lbl_803D8980[];
+
+    switch (arg0 & 0xF0000) {
+    case 0x0:
+        return lbl_803D8980;
+    case 0x10000:
+        return lbl_803D8980 + 8;
+    default:
+        return lbl_803D8840;
+    }
+}
+
 void *fn_80367B4C(void) {
     extern u8 lbl_803D8840[720];
 
