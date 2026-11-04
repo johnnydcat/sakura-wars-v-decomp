@@ -6915,6 +6915,34 @@ const void *fn_8010EDAC(s32 arg0) {
     return lbl_803C4918;
 }
 
+#pragma push
+#pragma auto_inline off
+s32 fn_8010EE34(s32 arg0) {
+    extern const Entry_803BCC20 lbl_803BCC20[6];
+    const Entry_803BCC20 *p = (const void *) lbl_803BCC20;
+
+    if (p[0].id == arg0) {
+        return p[0].val;
+    }
+    if (p[1].id == arg0) {
+        return p[1].val;
+    }
+    if (p[2].id == arg0) {
+        return p[2].val;
+    }
+    if (p[3].id == arg0) {
+        return p[3].val;
+    }
+    if (p[4].id == arg0) {
+        return p[4].val;
+    }
+    if (p[5].id == arg0) {
+        return p[5].val;
+    }
+    return -1;
+}
+#pragma pop
+
 extern u8 lbl_803FBE00[];
 void *fn_8010EEB8(void *arg0) {
     M2C_UNK fn_801A3E10();
