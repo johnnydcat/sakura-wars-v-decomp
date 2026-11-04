@@ -47,6 +47,20 @@ typedef struct Entry44 {
 
 extern Entry44 *lbl_805706A0;
 
+typedef struct OSShutdownFunctionInfo {
+    s32 (*func)(s32, u32);
+    u32 priority;
+    struct OSShutdownFunctionInfo *next;
+    struct OSShutdownFunctionInfo *prev;
+} OSShutdownFunctionInfo;
+
+typedef struct OSShutdownFunctionQueue {
+    OSShutdownFunctionInfo *head;
+    OSShutdownFunctionInfo *tail;
+} OSShutdownFunctionQueue;
+
+extern OSShutdownFunctionQueue ShutdownFunctionQueue_80570770;
+
 typedef struct SeqParams {
     u8 pad00[0x68];
     s32 unk68;
@@ -590,15 +604,15 @@ void fn_8033AB50(void *arg0) {
 void fn_8033B040(ModNode *node, ModHeader *hdr) {
     void fn_8033AF20(ModNode *, u8 *, u32);
     u8 *base;
-    u32 end;
+    s16 *end;
     u8 *data;
     u32 type;
 
     base = (u8 *) hdr + 0xE;
     type = hdr->unk8;
-    end = hdr->unk4 + (u32) base;
+    end = (s16 *) (hdr->unk4 + base);
     node->unk8 = hdr->unkA;
-    data = (u8 *) (end - 6);
+    data = (u8 *) (end - 3);
     node->unkA = hdr->unkC;
     switch (type) {
     case 0:
@@ -1016,20 +1030,21 @@ s32 fn_80342910(void *arg0, s32 arg1) {
 
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
-    s32 left = M2C_FIELD(arg0, s32 *, 0x18);
     AiTables *tables = &lbl_80426B88;
-    s32 invLeft = 0x7F - left;
+    s32 left = M2C_FIELD(arg0, s32 *, 0x18);
     s32 right = M2C_FIELD(arg0, s32 *, 0x1C);
+    s32 invLeft = 0x7F - left;
     s32 invRight = 0x7F - right;
 
     if (lbl_8057069C == 3) {
         s16 *vol = tables->volume16;
-        s16 *sur = tables->surround;
+        s16 *sur;
 
         M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
         M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
         M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
         M2C_FIELD(arg0, s32 *, 0x30) = vol[right];
+        sur = tables->surround;
         M2C_FIELD(arg0, s32 *, 0x34) = sur[invLeft];
         M2C_FIELD(arg0, s32 *, 0x38) = sur[left];
     } else {
@@ -4404,6 +4419,36 @@ s32 fn_80360EF0(void) {
 void fn_80360F2C(void) {
     extern s32 lbl_80570980;
     lbl_80570980 = 0;
+}
+
+void fn_80360F38(void) {
+    M2C_UNK fn_80360EF0();
+    f32 fn_80372FDC();
+    f32 fn_80372FEC();
+    M2C_UNK fn_8039C9B0();
+    M2C_UNK fn_8039CC90(f32, f32, f32, f32);
+    M2C_UNK fn_8039CCAC(f32);
+    M2C_UNK fn_8039CCBC(f32);
+    M2C_UNK fn_8039CD70(f32, f32, f32, f32);
+    M2C_UNK fn_8039F200();
+    extern f32 lbl_80570984;
+    extern f32 lbl_80570988;
+    extern f32 lbl_8057098C;
+    extern f32 lbl_80570990;
+    extern const f32 lbl_80575658;
+    extern const f32 lbl_8057565C;
+    extern const f32 lbl_80575660;
+    extern const f32 lbl_80575664;
+    f32 temp;
+
+    fn_80360EF0();
+    fn_8039CCAC(lbl_80575658);
+    fn_8039CCBC(lbl_8057565C);
+    temp = fn_80372FEC() - lbl_80575664;
+    fn_8039CC90(lbl_80575660, lbl_80575660, fn_80372FDC() - lbl_80575664, temp);
+    fn_8039CD70(lbl_80570984, lbl_80570988, lbl_8057098C, lbl_80570990);
+    fn_8039C9B0();
+    fn_8039F200();
 }
 
 s32 fn_80360FBC(void) {
