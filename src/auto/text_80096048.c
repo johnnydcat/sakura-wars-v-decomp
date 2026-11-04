@@ -10,6 +10,7 @@ typedef struct FactoryTable {
     u8 pad[4];
     FactoryEntry *entries;
     s32 count;
+    s32 capacity;
 } FactoryTable;
 
 #pragma cplusplus on
