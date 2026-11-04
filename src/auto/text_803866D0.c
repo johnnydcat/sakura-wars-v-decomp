@@ -4173,6 +4173,7 @@ u8 fn_803A326C(void *arg0) {
     return var_r4;
 }
 
+#pragma push
 #pragma auto_inline off
 u8 fn_803A3290(void *arg0) {
     u8 var_r4;
@@ -4183,6 +4184,7 @@ u8 fn_803A3290(void *arg0) {
     }
     return var_r4;
 }
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
