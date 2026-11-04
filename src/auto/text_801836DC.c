@@ -6430,11 +6430,14 @@ s32 fn_801CC6C0(s32 arg0) {
 }
 
 static inline s32 IdInMaskRange(s32 id) {
-    u32 ofs = id - 0x2713;
     s32 ret = 0;
 
-    if (ofs <= 0xE && ((1 << ofs) & 0x4009)) {
+    switch (id) {
+    case 0x2713:
+    case 0x2716:
+    case 0x2721:
         ret = 1;
+        break;
     }
     return ret;
 }
