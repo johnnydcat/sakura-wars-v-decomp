@@ -1859,6 +1859,32 @@ s32 fn_8035B3E0(void) {
     return lbl_805708A4;
 }
 
+void fn_8035BDE0(void) {
+    extern u8 lbl_804FA780[];
+    extern u8 lbl_804359C0[];
+    extern u16 lbl_80570890;
+    extern u16 lbl_80570892;
+    extern u16 lbl_80570894;
+    extern u16 lbl_80570896;
+    extern u16 lbl_80570898;
+    extern void *lbl_8057089C;
+    extern s32 lbl_805708A0;
+    extern s32 lbl_805708A8;
+    extern void *lbl_805708AC;
+    extern s32 lbl_805708B0;
+
+    lbl_805708A8 = 0;
+    lbl_805708B0 = 0;
+    lbl_805708AC = lbl_804FA780;
+    lbl_805708A0 = 1;
+    lbl_8057089C = lbl_804359C0;
+    lbl_80570898 = 0xA;
+    lbl_80570896 = 0x8000;
+    lbl_80570894 = 0x8000;
+    lbl_80570892 = 0x8000;
+    lbl_80570890 = 0x8000;
+}
+
 void fn_8035BE30(void) {
 
 }
