@@ -33,6 +33,7 @@ struct VChild {
     virtual void v00();
     virtual void v01(s32 arg);
     virtual void v02();
+    virtual void v03();
 };
 struct DelObjC {
     u8 pad[0xC];
