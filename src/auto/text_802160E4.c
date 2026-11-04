@@ -2473,6 +2473,7 @@ void fn_8023C5B0(void *arg0, const void *arg1) {
     memcpy((u8 *) arg0 + 0xBC4, arg1, 8);
 }
 
+#pragma use_lmw_stmw on
 s32 fn_8023D288(s8 *arg0, s32 *arg1) {
     extern void *lbl_80454E28[];
     void *entry;
@@ -3391,6 +3392,37 @@ void fn_8024BC5C(void) {
 
 void fn_8024BC70(void) {
 
+}
+
+void fn_8024C39C(void *arg0, void *arg1, void *arg2) {
+    s32 fn_80251D08();
+    s32 *temp_r4;
+    u32 temp_r28;
+    u32 list;
+    s32 var_r30;
+    s32 var_r31;
+
+    list = (u32) arg0 + 0x4A4;
+    temp_r4 = M2C_FIELD(arg1, s32 **, 0x38);
+    temp_r28 = M2C_FIELD(arg0, u32 *, 0x4BC);
+    var_r31 = temp_r4[0];
+    var_r30 = temp_r4[1];
+    if (fn_80251D08() != 1) {
+        M2C_FIELD(arg2, s32 *, 0x4C) = 0;
+        M2C_FIELD(arg2, s32 *, 0x50) = 0;
+        return;
+    }
+    if (temp_r28 == list) {
+        M2C_FIELD(arg2, s32 *, 0x4C) = 0;
+        M2C_FIELD(arg2, s32 *, 0x50) = 0;
+        return;
+    }
+    if (var_r31 != 0 && var_r30 > 4) {
+        var_r31 += 4;
+        var_r30 -= 4;
+    }
+    M2C_FIELD(arg2, s32 *, 0x4C) = var_r31;
+    M2C_FIELD(arg2, s32 *, 0x50) = var_r30;
 }
 
 void fn_8024C42C(void *arg0, void *arg1, void *arg2) {
