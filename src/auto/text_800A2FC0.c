@@ -742,6 +742,7 @@ void *fn_800A99EC(void *arg0, s32 arg1) {
     }
     return NULL;
 }
+#pragma pop
 
 s32 fn_800A9A44(void) {
     void *fn_800A99EC();
