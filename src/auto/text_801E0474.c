@@ -374,6 +374,13 @@ s32 fn_801E692C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xE4);
 }
 
+void *fn_801E6934(struct { u8 pad[0xFC]; u8 unkFC[0x36][0x10]; } *arg0, s32 arg1) {
+    if (arg1 < 0x36) {
+        return arg0->unkFC[arg1];
+    }
+    return NULL;
+}
+
 s32 fn_801E6954(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xA0);
 }
@@ -406,8 +413,38 @@ s32 fn_801E7994(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x500) - 0x11) == 0;
 }
 
+s32 fn_801E79A8(void *arg0) {
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x500);
+    if ((temp_r0 >= 0x13) && (temp_r0 <= 0x16)) {
+        return 1;
+    }
+    return 0;
+}
+
 s32 fn_801E79CC(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x500) - 0x1E) == 0;
+}
+
+s32 fn_801E79E0(void *arg0) {
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x500);
+    if ((temp_r0 >= 0x17) && (temp_r0 <= 0x1B)) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 fn_801E7A04(void *arg0) {
+    s32 fn_801E6198(void *);
+    s32 fn_801E61AC(void *);
+
+    if ((fn_801E6198(arg0) != 0) && (fn_801E61AC(arg0) == 6)) {
+        return 1;
+    }
+    return 0;
 }
 
 void fn_801E7A70(void *arg0) {
@@ -497,6 +534,44 @@ s32 fn_801E9438(void *arg0, s32 arg1) {
 void fn_801E9698(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x520) = arg1;
 }
+
+s32 fn_801E96A0(void *arg0) {
+    s32 fn_801E2A00(void *);
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0xAC);
+    if (p != NULL) {
+        return fn_801E2A00(p);
+    }
+    return -1;
+}
+
+s32 fn_801E98FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_800179FC(void *, void *, ...);
+    s32 fn_801F50F0(void *);
+    extern u8 lbl_803C6320[];
+    s32 i;
+    s32 found;
+    void *p;
+
+    found = -1;
+    for (i = 0; i < 3; i++) {
+        p = M2C_FIELD((u8 *) arg0 + i * 4, void **, 0xA0);
+        if (p != NULL && arg1 == fn_801F50F0(p)) {
+            found = i;
+        }
+    }
+    if (found < 0) {
+        fn_800179FC(arg0, lbl_803C6320 + 0x26F);
+        return 0;
+    }
+    M2C_FIELD((u8 *) arg0 + found * 0x24, s32 *, 0x490) = arg2;
+    if (arg3 > -1) {
+        M2C_FIELD((u8 *) arg0 + found * 0x24, s32 *, 0x498) = arg3;
+    }
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 void fn_801E9B78(void *arg0) {
     M2C_UNK fn_80011CA0(s32);
