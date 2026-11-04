@@ -1996,6 +1996,7 @@ void fn_800F5E58(void *arg0) {
     }
 }
 
+#pragma dont_inline on
 void fn_800F5E9C(void *arg0) {
     M2C_UNK fn_800F4ACC();
     M2C_UNK fn_8018CC3C();
@@ -2004,6 +2005,7 @@ void fn_800F5E9C(void *arg0) {
     fn_800F4ACC();
     fn_8018CC3C(arg0);
 }
+#pragma dont_inline off
 
 #pragma push
 #pragma auto_inline off
