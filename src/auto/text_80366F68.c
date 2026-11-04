@@ -2803,27 +2803,22 @@ void fn_803760F8(void) {
 
 void fn_8037638C(void *arg0) {
     M2C_UNK fn_80229C04(s32, s32, s32, s32);
-    typedef struct {
-        u32 pad0;
-        u32 active : 1;
-        u32 failed : 1;
-        u32 done : 1;
-        u32 : 29;
-        u8 pad8[0x18];
-        s32 unk20;
-        s32 unk24;
-        s32 unk28;
-        s32 unk2C;
-        s32 unk30;
-    } Req;
-    Req *req = arg0;
+    s32 a;
+    s32 b;
+    u32 flags;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
         return;
     }
-    req->active = 1;
-    req->failed = 0;
-    fn_80229C04(req->unk28, req->unk20, 0, req->unk30);
+    {
+        flags = M2C_FIELD(arg0, u32 *, 4);
+        a = M2C_FIELD(arg0, s32 *, 0x20);
+        flags |= 0x80000000;
+        b = M2C_FIELD(arg0, s32 *, 0x30);
+        flags &= ~0x40000000;
+        M2C_FIELD(arg0, u32 *, 4) = flags;
+        fn_80229C04(M2C_FIELD(arg0, s32 *, 0x28), a, 0, b);
+    }
 }
 
 s32 fn_803763C0(void *arg0) {
@@ -2878,6 +2873,17 @@ f32 fn_80377728(const void *arg0, const void *arg1) {
     f32 dz = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
 
     return fn_8039DF20(dx * dx + dy * dy + dz * dz);
+}
+
+void fn_8037860C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_803A1018(s32, void *, void *);
+    M2C_UNK fn_803A1240(void *, s32, s32);
+    u8 sp18[0x10];
+    u8 sp8[0x10];
+
+    fn_803A1240(sp18, arg1 + 0x10, arg1);
+    fn_803A1240(sp8, arg1 + 0x20, arg1);
+    fn_803A1018(arg0, sp18, sp8);
 }
 
 void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg3) {
