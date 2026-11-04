@@ -1,6 +1,22 @@
 /* Functions from 0x802A108C to 0x802A7AD0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct FileHeader {
+    u8 pad0[0x10];
+    u8 unk10;
+    s32 unk14;
+    u8 pad18[0x10];
+    u8 unk28;
+    s32 unk2C;
+} FileHeader;
+
+typedef struct FileView {
+    u8 pad0[0x28];
+    const FileHeader *header;
+} FileView;
+
+void *fn_802AFB70(u8, s32, const FileHeader *);
+
 #pragma cplusplus on
 struct TaskObj {
     virtual void slot0();
