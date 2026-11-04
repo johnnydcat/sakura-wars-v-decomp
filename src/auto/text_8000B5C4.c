@@ -2330,6 +2330,16 @@ void fn_8001BA3C(s32 arg0) {
     lbl_8056FD94 = arg0;
 }
 
+void fn_8001BA44(void) {
+    void fn_8037D40C(s32, void *, s32);
+    extern s32 lbl_8056FD94;
+    u8 sp8[0x28];
+
+    if (lbl_8056FD94 != 0) {
+        fn_8037D40C(lbl_8056FD94, sp8, 0);
+    }
+}
+
 void fn_8001BA78(s32 arg0) {
     extern s32 lbl_8056FD9C;
     lbl_8056FD9C = arg0;
