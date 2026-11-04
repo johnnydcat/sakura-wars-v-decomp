@@ -628,6 +628,15 @@ void fn_803926FC(s32 arg0) {
     lbl_8056E020[0x44 / 4] = arg0;
 }
 
+void fn_80392710(s32 arg0) {
+    extern u8 lbl_8056E4A0[720];
+    extern s32 lbl_80570B58;
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_FIELD(lbl_8056E4A0, s32 *, 0x2C) = arg0;
+    fn_8039B2D0(1);
+    lbl_80570B58 = arg0;
+}
+
 void fn_80392870(s32 arg0) {
     extern s32 lbl_80570B68;
     lbl_80570B68 = arg0;
