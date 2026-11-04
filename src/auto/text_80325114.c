@@ -52,10 +52,12 @@ struct VObj80326 {
     virtual void s15(s32, s32);
     virtual void s16(s32, s32);
     virtual void s17();
-    virtual void s18();
+    virtual void s18(s32, s32);
     virtual void s19();
     virtual void s20(s32, s32, s32);
 };
+
+extern "C" M2C_UNK fn_80331160(void *, void **);
 extern "C" s32 fn_80325120(void *);
 extern "C" s32 fn_80325150(void *);
 #pragma cplusplus reset
@@ -269,6 +271,16 @@ extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
 void fn_8032A690(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
+    if (arg1 == 0x10) {
+        M2C_FIELD(arg0, u8 *, 0xCD) = arg2;
+        return;
+    }
+    arg0->s12(arg1, arg2);
+}
+#pragma cplusplus reset
 
 void fn_8032A6C0(void) {
 
