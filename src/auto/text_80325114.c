@@ -110,6 +110,21 @@ struct VObj80326 {
     virtual void s19();
     virtual void s20(s32, s32, s32);
 };
+struct VDtor80328 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+};
+extern "C" {
+void fn_8000D810(void *);
+M2C_UNK fn_803427E0(s32, s32);
+M2C_UNK fn_80215728(void *, void *, s32, s32);
+M2C_UNK fn_803310D0(void *, s32);
+void fn_803250B0(void);
+extern void (*lbl_80423F20[])(void *);
+}
 
 extern "C" M2C_UNK fn_80331160(void *, void **);
 extern "C" s32 fn_80324BC0(s32);
