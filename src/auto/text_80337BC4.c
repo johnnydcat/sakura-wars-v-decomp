@@ -1153,6 +1153,24 @@ void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     }
 }
 
+void fn_803482B0(char *dst, const char *path) {
+    s32 fn_8021C530(const char *, const char *);
+    u32 strlen(const char *);
+    char *strcpy(char *, const char *);
+    s32 i;
+
+    if (fn_8021C530("/", path) == 0) {
+        strcpy(dst, "");
+        return;
+    }
+    for (i = strlen(path) - 1; i >= 0; i--) {
+        if (((const u8 *) path)[i] == '/') {
+            break;
+        }
+    }
+    strcpy(dst, path + i + 1);
+}
+
 s32 nandIsPrivatePath(const char *path) {
     s32 fn_8021C64C(const char *, const char *, s32);
     extern char lbl_804277D0[];
@@ -3549,6 +3567,16 @@ void fn_8035EA8C(void *arg0, s32 arg1) {
 
     sp8[0] = arg1;
     sp8[1] = 0;
+    sp8[2] = 0;
+    fn_8035E96C(arg0, sp8);
+}
+
+void fn_8035EAC0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8035E96C(void *, s32 *);
+    s32 sp8[3];
+
+    sp8[0] = 0;
+    sp8[1] = arg1;
     sp8[2] = 0;
     fn_8035E96C(arg0, sp8);
 }
