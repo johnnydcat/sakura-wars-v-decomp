@@ -40,6 +40,16 @@ static inline Vec4_80048EF0 SubVec4_80046DF0(Vec4_80048EF0 *a, Vec4_80048EF0 *b)
     return r;
 }
 
+static inline void SetExtent_80046DF0(void *arg0, Vec4_80048EF0 *lo, Vec4_80048EF0 *hi) {
+    f32 fn_8039DF18(f32);
+    extern f32 lbl_805713B0;
+    extern f32 lbl_805713B4;
+    f32 z = lbl_805713B0 * fn_8039DF18(hi->z - lo->z);
+    f32 y = lbl_805713B0 * fn_8039DF18(hi->y - lo->y);
+    f32 x = lbl_805713B0 * fn_8039DF18(hi->x - lo->x);
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x54), x, y, z, lbl_805713B4);
+}
+
 static inline f32 EvalKey_80046DF0(void *arg0, s32 idx, s32 ofs) {
     f32 fn_800471D0(void *, s32, f32, f32);
     void *data = M2C_FIELD(arg0, void **, 0x2C);
