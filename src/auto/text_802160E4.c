@@ -9440,27 +9440,25 @@ void fn_80257DA4(void *arg0, s32 arg1) {
     s32 fn_8025A390();
     s32 fn_80259608(s32);
     s32 fn_80259860(s32, s32, s32);
-    s32 file = arg1;
     s32 code;
     s32 status;
-    void *self = arg0;
 
     if (fn_8025A390() != 0) {
         fn_80257BE8(0, 0xFF03020A);
-        return;
+    } else {
+        code = 0xFF030305;
+        do {
+            status = fn_80259608(arg1);
+            if (status == 0) {
+                break;
+            }
+            if (status & 0xCC) {
+                code = 0;
+                break;
+            }
+        } while (fn_80259860(arg1, 1, 4) == 4);
+        fn_80257BE8(arg0, code);
     }
-    code = 0xFF030305;
-    do {
-        status = fn_80259608(file);
-        if (status == 0) {
-            break;
-        }
-        if (status & 0xCC) {
-            code = 0;
-            break;
-        }
-    } while (fn_80259860(file, 1, 4) == 4);
-    fn_80257BE8(self, code);
 }
 
 s32 fn_80257EB0(u8 *arg0, void *arg1) {
@@ -9574,6 +9572,8 @@ s32 fn_80259860(s32 arg0, s32 arg1, s32 arg2) {
     return sp8[1];
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_80259A68(void) {
     s32 fn_802560E0(s32, u32, s32);
     s32 fn_8025738C();
@@ -9599,6 +9599,7 @@ s32 fn_80259A68(void) {
     }
     return 0;
 }
+#pragma pop
 
 M2C_UNK fn_80259F3C(void) {
     M2C_UNK fn_80259FBC();
@@ -12347,8 +12348,9 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
         *arg1 = -2;
         *arg2 = 1;
         return 0;
+    } else {
+        return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
     }
-    func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
 }
 
 void fn_8027F514(void) {
