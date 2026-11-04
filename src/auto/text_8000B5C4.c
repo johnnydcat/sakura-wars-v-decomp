@@ -1653,6 +1653,22 @@ void *fn_80016240(void *arg0, s32 arg1) {
     return arg0;
 }
 
+u8 *fn_800162C8(void *arg0) {
+    u8 *p;
+    u8 *found;
+
+    p = M2C_FIELD(arg0, u8 **, 0x3C);
+    found = NULL;
+    while (*(s32 *) p != -1) {
+        if (*(s32 *) p == M2C_FIELD(arg0, s32 *, 0x44)) {
+            found = p;
+            break;
+        }
+        p += 0x1C;
+    }
+    return found;
+}
+
 s32 fn_800163AC(void *arg0, s32 arg1) {
     s32 temp_r5;
     u32 temp_r4;
