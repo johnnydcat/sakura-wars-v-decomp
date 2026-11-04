@@ -9568,11 +9568,9 @@ s32 fn_802584D4(void *arg0, void *arg1) {
 
 s32 fn_80259860(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp8[4];
-    s32 temp_r31;
 
-    temp_r31 = !arg1;
     M2C_FIELD(*(void **) arg0, void (**)(s32, s32, s32, s32 *), 0x18)(arg0, arg1, arg2, sp8);
-    M2C_FIELD(*(void **) arg0, void (**)(s32, s32, s32 *), 0x20)(arg0, temp_r31, sp8);
+    M2C_FIELD(*(void **) arg0, void (**)(s32, s32, s32 *), 0x20)(arg0, arg1 == 0, sp8);
     return sp8[1];
 }
 
@@ -12970,6 +12968,13 @@ void fn_80281624(void *arg0, s32 arg1) {
 
 void fn_8028162C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+}
+
+void fn_80281634(void *arg0, void *arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
+        M2C_FIELD(arg0, s64 *, 0x128) +=
+            M2C_FIELD(arg0, s64 *, 0x130) * M2C_FIELD(arg1, s64 *, 0) / M2C_FIELD(arg1, s64 *, 8);
+    }
 }
 
 void fn_802816B4(void *arg0, s32 arg1, s32 arg2) {
