@@ -26,6 +26,15 @@ struct DelObjC {
 extern "C" void fn_800C3308(s32, s32);
 #pragma cplusplus reset
 
+#pragma cplusplus on
+struct NodeList {
+    u8 pad[0x30];
+    void *head;
+    s32 count;
+    s32 Count() { return count; }
+};
+#pragma cplusplus reset
+
 typedef struct Elem14 {
     u8 pad[0x14];
 } Elem14;
