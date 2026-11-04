@@ -4384,7 +4384,7 @@ extern "C" void fn_801A67E0(void *arg0) {
 }
 #pragma cplusplus reset
 
-s32 fn_801A6844(void *arg0) {
+s32 fn_801A6844(void *arg0) { /* HELPERCHECK */
     return M2C_FIELD(arg0, s32 *, 0xB4) & 8;
 }
 
