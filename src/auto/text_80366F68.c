@@ -1746,6 +1746,17 @@ s32 fn_80370F80(s32 arg0) {
     return result;
 }
 
+s32 fn_80370FD8(void *arg0, s32 arg1) {
+    void *var_r3;
+
+    var_r3 = M2C_FIELD(arg0, void **, 0x18);
+    while (var_r3 != NULL && arg1 != 0) {
+        var_r3 = M2C_FIELD(var_r3, void **, 0x28);
+        arg1--;
+    }
+    return (s32) var_r3;
+}
+
 void fn_80371918(void) {
 
 }
