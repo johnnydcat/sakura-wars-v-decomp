@@ -1965,6 +1965,10 @@ f32 fn_800F816C(s32 arg0) {
     return lbl_803BC480[arg0].a;
 }
 
+f32 fn_800F8184(s32 arg0) {
+    return lbl_803BC480[arg0].id;
+}
+
 void *fn_800F8378(void *arg0) {
     M2C_UNK fn_801A3E10();
     extern u8 lbl_803F9084[];
