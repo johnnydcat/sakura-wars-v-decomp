@@ -3,6 +3,8 @@
 
 void *memset(void *, int, unsigned long);
 s32 fn_800160C8(void);
+static inline void fn_80069018_empty(void) {
+}
 s32 fn_8001F110(void *, u32);
 void fn_80021AC0(void *);
 
