@@ -5216,7 +5216,8 @@ s32 fn_803A3CF4(u64 *arg0, void *arg1) {
         return 0;
     }
     v.q = SwapU64(*arg0);
-    x = (u64)v.w[0] << 32 | v.w[1];
+    x = v.w[1];
+    x |= (u64)v.w[0] << 32;
     M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[x & 3];
     M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[(x >> 2) & 3];
     return 1;
@@ -5998,6 +5999,7 @@ s32 fn_803A9758(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 #pragma use_lmw_stmw reset
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
