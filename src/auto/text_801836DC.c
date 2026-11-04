@@ -10780,6 +10780,13 @@ static inline s32 IdInLowRange(s32 id) {
     return ret;
 }
 
+s32 fn_801CC724(s32 arg0) {
+    if (arg0 >= 1000 && arg0 <= 1100) {
+        return 0;
+    }
+    return 8;
+}
+
 s32 fn_801CC804(s32 arg0) {
     s32 var_r4;
     s32 var_r5;
