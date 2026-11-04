@@ -12892,6 +12892,18 @@ s32 fn_8013A790(void *arg0, s32 arg1) {
     return 0;
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_8013A7BC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801BC2B8(s32);
+
+    fn_801BC2B8(arg0);
+    if (arg1 == 0 && (M2C_FIELD(arg0, s32 *, 0xAC) & 1)) {
+        fn_8013A810((void *)arg0);
+    }
+}
+#pragma pop
+
 void fn_8013A810(void *arg0) {
     M2C_UNK fn_80175260(s32);
     void *fn_8018667C(s32, s32);
