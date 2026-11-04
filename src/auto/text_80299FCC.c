@@ -1232,6 +1232,7 @@ void fn_8029F090(u8 *arg0) {
     }
 }
 
+#pragma dont_inline off
 void fn_8029F230(SeqReader *arg0, SeqHeader *arg1) {
     arg0->unk0 = NULL;
     arg0->unk4 = NULL;
@@ -1240,7 +1241,7 @@ void fn_8029F230(SeqReader *arg0, SeqHeader *arg1) {
         arg0->unk4 = (void *) (arg1->unk10 + (u32) arg1);
     }
 }
-
+#pragma dont_inline on
 void *fn_8029F2A0(void *arg0) {
     void *p;
 
