@@ -5664,6 +5664,25 @@ void fn_8023E184(void *arg0) {
     }
 }
 
+void fn_8023E210(void) {
+    extern u8 lbl_80454F80[];
+    void (**obj)(void *);
+    void (*cb)(void *);
+    u8 *entry;
+    s32 i;
+
+    entry = lbl_80454F80;
+    for (i = 0; i < 0x20; i++) {
+        obj = *(void (***)(void *)) entry;
+        if (obj != NULL) {
+            cb = *obj;
+            if (cb != NULL) {
+                cb(obj);
+            }
+        }
+        entry += 0x10;
+    }
+}
 
 s32 fn_8023E278(void *arg0) {
     extern s32 lbl_80454E30[];
@@ -10170,7 +10189,7 @@ s32 fn_8026DE10(void) {
 #pragma push
 #pragma auto_inline off
 s32 fn_8026DFA8(s32 *arg0) {
-    if (inline_8026DDDC(arg0) != 0) {
+    if (fn_8026DDDC(arg0) != 0) {
         return fn_8026DCA4(NULL, 0xFF020103);
     }
     *arg0 = 1;
