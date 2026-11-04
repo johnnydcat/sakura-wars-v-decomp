@@ -6018,22 +6018,26 @@ void fn_801AC474(void *arg0, struct V4 *arg1, void *arg2) {
 }
 
 void fn_801AC52C(void *arg0) {
+    struct Tbl {
+        s32 pad0;
+        s32 a[2];
+        s32 b[2];
+        f32 c[2];
+    };
     M2C_UNK fn_801AB8CC(void *, s32, s32, s32);
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
     extern const f32 lbl_805735DC;
     f32 temp_f1;
     s32 *entry;
-    s32 off;
-    u8 *p;
+    s32 i;
     void *temp;
 
     temp = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     entry = temp != NULL ? (s32 *) (M2C_FIELD(temp, s32 *, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C) : NULL;
-    off = ((entry != NULL ? *entry : 0) != 0) * 4;
-    p = M2C_FIELD(arg0, u8 **, 0xBC) + off;
-    fn_801AB8CC(arg0, M2C_FIELD(p, s32 *, 4), M2C_FIELD(p, s32 *, 0xC), 1);
-    temp_f1 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xBC) + off, f32 *, 0x14);
+    i = (entry != NULL ? *entry : 0) != 0;
+    fn_801AB8CC(arg0, M2C_FIELD(arg0, struct Tbl **, 0xBC)->a[i], M2C_FIELD(arg0, struct Tbl **, 0xBC)->b[i], 1);
+    temp_f1 = M2C_FIELD(arg0, struct Tbl **, 0xBC)->c[i];
     M2C_FIELD(arg0, f32 *, 0x7C) = temp_f1;
     M2C_FIELD(arg0, f32 *, 0x80) = temp_f1;
     M2C_FIELD(arg0, f32 *, 0x84) = temp_f1;
