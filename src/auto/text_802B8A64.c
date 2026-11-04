@@ -2105,6 +2105,19 @@ void fn_803125F0(void) {
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 
+void fn_803127D0(void) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 reg = 0;
+
+    reg = __rlwimi(reg, 1, 9, 21, 22);
+    M2C_FIELD(gx, u32 *, 0x14) = reg;
+    M2C_FIELD(gx, u32 *, 0x18) = 0;
+    M2C_FIELD(gx, u8 *, 0x524) = 0;
+    M2C_FIELD(gx, u8 *, 0x525) = 0;
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 8;
+}
+
 void fn_80312B80(void) {
     extern void *__GXData;
     void *gx = __GXData;
