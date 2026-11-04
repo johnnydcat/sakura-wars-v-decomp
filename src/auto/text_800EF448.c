@@ -12690,6 +12690,17 @@ s32 fn_8013E258(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
+void *fn_8013E36C(void *arg0) {
+    M2C_UNK fn_80192BB8();
+    extern u8 lbl_80400BA8[];
+    fn_80192BB8();
+    *(void **)((char *)arg0 + 0x10) = lbl_80400BA8;
+    *(void **)((char *)arg0 + 0x34) = lbl_80400BA8 + 0x38;
+    *(s32 *)((char *)arg0 + 0x74) = *(s32 *)(*(char **)((char *)arg0 + 0x4C) + 0x94) - 0x4E40;
+    *(s32 *)((char *)arg0 + 0x78) = 0;
+    return arg0;
+}
+
 void fn_8013E3C8(void) {
     M2C_UNK fn_80192CA0();
     fn_80192CA0();
