@@ -1543,9 +1543,9 @@ void fn_8022E5E8(void *arg0, s32 arg1) {
 }
 
 void fn_8022E5F0(void *arg0, s32 arg1) {
-    M2C_UNK fn_802359C0(s32);
+    void fn_802359C0(void *, s32);
     M2C_FIELD(arg0, s32 *, 0xA4) = arg1;
-    fn_802359C0(M2C_FIELD(arg0, s32 *, 4));
+    fn_802359C0(M2C_FIELD(arg0, void **, 4), arg1);
 }
 
 void fn_8022E5FC(void *arg0) {
