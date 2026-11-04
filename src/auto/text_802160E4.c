@@ -171,6 +171,18 @@ static inline s32 inline_8025A390(void *arg0) {
     return 0;
 }
 
+void __unregister_fragment(s32 id) {
+    extern FragmentInfo fragmentinfo_8044BBB0[32];
+    FragmentInfo *info;
+
+    if (id >= 0 && id < 32) {
+        info = &fragmentinfo_8044BBB0[id];
+        info->exception_info = 0;
+        info->toc = 0;
+        info->active = 0;
+    }
+}
+
 s32 fn_802180C0(MslFile *file) {
     extern s32 lbl_80570068;
     u8 kind;
