@@ -1,6 +1,29 @@
 /* Functions from 0x801D1C10 to 0x801D25BC, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct VTable {
+    u8 pad[0x8];
+    void (*dtor)(void *, s32);
+    u8 pad2[0x34 - 0xC];
+    void (*destroy)(void *);
+} VTable;
+
+typedef struct VObject {
+    u8 pad0[0x10];
+    VTable *vtable;
+} VObject;
+
+typedef struct VOwner {
+    u8 pad0[0x94];
+    VObject *child;
+    VObject *child2;
+    VObject *child3;
+} VOwner;
+
+static inline void VObject_destroy(VObject *obj) {
+    obj->vtable->destroy(obj);
+}
+
 void *fn_801D1C10(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801D1CD4();
@@ -31,6 +54,27 @@ void *fn_801D1C68(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma dont_inline on
+void fn_801D1CF8(void *arg0) {
+    if (M2C_FIELD(arg0, void **, 0x94) != NULL) {
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), void **, 0x10), M2C_UNK (**)(void *), 0x34)(M2C_FIELD(arg0, void **, 0x94));
+        M2C_FIELD(arg0, void **, 0x94) = NULL;
+    }
+    if (M2C_FIELD(arg0, void **, 0x98) != NULL) {
+        void *p = M2C_FIELD(arg0, void **, 0x98);
+        if (p != NULL) {
+            M2C_FIELD(M2C_FIELD(p, void **, 0x10), M2C_UNK (**)(void *, s32), 0x8)(p, 1);
+        }
+        M2C_FIELD(arg0, void **, 0x98) = NULL;
+    }
+    if (M2C_FIELD(arg0, void **, 0x9C) != NULL) {
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x9C), void **, 0x10), M2C_UNK (**)(void *), 0x34)(M2C_FIELD(arg0, void **, 0x9C));
+        M2C_FIELD(arg0, void **, 0x9C) = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
+}
+#pragma dont_inline reset
 
 void fn_801D1ED0(void *arg0) {
     M2C_UNK fn_80095D1C(M2C_UNK);
