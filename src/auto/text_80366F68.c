@@ -824,6 +824,20 @@ M2C_UNK fn_8036A57C(s32 arg0, s32 arg1) {
     }
     return (M2C_UNK) p;
 }
+
+void *fn_8036A790(void *arg0) {
+    M2C_UNK fn_8035F2E4(void *, s32);
+    M2C_UNK fn_8036BC70(void *, M2C_UNK *);
+    extern M2C_UNK lbl_80439240[14];
+
+    fn_8035F2E4(arg0, 0);
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = lbl_80439240;
+    fn_8036BC70(arg0, lbl_80439240);
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    return arg0;
+}
+
 #pragma pop
 
 void *fn_8036AA5C(void *arg0, s32 arg1) {
