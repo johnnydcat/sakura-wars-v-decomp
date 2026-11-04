@@ -1159,7 +1159,7 @@ void fn_800AB0A8(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 void fn_800AB0C4(void *arg0, s32 arg1) {
     extern s32 lbl_8056F49C;
     extern s32 *lbl_8056F498;
-    M2C_UNK fn_800B9C4C();
+    B9C4C_RET fn_800B9C4C();
     M2C_UNK fn_800BB240();
 
     if (arg1 < 0 || arg1 >= lbl_8056F49C) {
@@ -1330,12 +1330,16 @@ u32 fn_800AD3B4(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 u32 fn_800AD438(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     s32 fn_800AD4D0(void *, s32, s32, s32);
-    u32 var_r31;
+    u32 result;
+    u32 temp;
 
-    var_r31 = (fn_800AD4D0(arg0, (arg1 >> 16) & 0xFF, (arg2 >> 16) & 0xFF, arg3) & 0xFF) << 16;
-    var_r31 = var_r31 | (fn_800AD4D0(arg0, arg1 >> 24, arg2 >> 24, arg3) << 24);
-    var_r31 = var_r31 | ((fn_800AD4D0(arg0, (arg1 >> 8) & 0xFF, (arg2 >> 8) & 0xFF, arg3) & 0xFF) << 8);
-    return var_r31 | (fn_800AD4D0(arg0, arg1 & 0xFF, arg2 & 0xFF, arg3) & 0xFF);
+    result = (fn_800AD4D0(arg0, (arg1 >> 16) & 0xFF, (arg2 >> 16) & 0xFF, arg3) & 0xFF) << 16;
+    temp = fn_800AD4D0(arg0, arg1 >> 24, arg2 >> 24, arg3) << 24;
+    result = temp | result;
+    temp = (fn_800AD4D0(arg0, (arg1 >> 8) & 0xFF, (arg2 >> 8) & 0xFF, arg3) & 0xFF) << 8;
+    result = temp | result;
+    temp = fn_800AD4D0(arg0, arg1 & 0xFF, arg2 & 0xFF, arg3) & 0xFF;
+    return temp | result;
 }
 #pragma use_lmw_stmw reset
 
@@ -1930,8 +1934,8 @@ void *fn_800B4ED0(void *arg0, s32 arg1) {
 void fn_800B4F3C(void *arg0) {
     extern f32 lbl_80571DD0;
     extern f32 lbl_80571DD4;
-    f32 zero;
     f32 one;
+    f32 zero;
 
     zero = lbl_80571DD0;
     one = lbl_80571DD4;
