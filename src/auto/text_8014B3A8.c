@@ -1,8 +1,9 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 
+M2C_UNK fn_8037D0E8(void *, s32);
+
 static inline void releaseRef(void **slot) {
-    M2C_UNK fn_8037D0E8(void *, s32);
     void *ref;
 
     if (slot != NULL) {
