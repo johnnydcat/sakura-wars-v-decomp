@@ -620,8 +620,8 @@ s32 fn_800A4858(void *arg0, void *arg1) {
 }
 
 void fn_800A490C(void *arg0, s32 arg1) {
-    M2C_UNK fn_800A8D38(s32, s32, s32, s32);
-    fn_800A8D38(M2C_FIELD(arg0, s32 *, 0x4C), 0x53464C47, arg1, 0);
+    void *fn_800A8D38(u32 *, u32, s32, s32);
+    fn_800A8D38(M2C_FIELD(arg0, u32 **, 0x4C), 0x53464C47, arg1, 0);
 }
 
 s32 fn_800A51CC(Obj638 *arg0, s32 arg1) {
@@ -4375,9 +4375,13 @@ M2C_UNK fn_800CE95C(void *arg0) {
     extern const f32 lbl_8057201C;
     extern const f32 lbl_80572020;
     extern const f32 lbl_80572024;
+    s32 temp;
 
-    if ((fn_8000F1B8() != 0) && (M2C_FIELD(arg0, s32 *, 0x70) != 0) && (M2C_FIELD(arg0, s32 *, 0x5C) != 0)) {
-        fn_800ADB50(M2C_FIELD(arg0, s32 *, 0x5C), 0x46, lbl_8057201C, lbl_80572020, lbl_80572024);
+    if (fn_8000F1B8() != 0 && M2C_FIELD(arg0, s32 *, 0x70) != 0) {
+        temp = M2C_FIELD(arg0, s32 *, 0x5C);
+        if (temp != 0) {
+            fn_800ADB50(temp, 0x46, lbl_8057201C, lbl_80572020, lbl_80572024);
+        }
     }
 }
 
