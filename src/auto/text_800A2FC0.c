@@ -4321,6 +4321,19 @@ active:
     }
 }
 
+void *fn_800C19F8(void *arg0, s32 arg1) {
+    u32 i;
+    void *temp;
+
+    for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u32 *, 0x18); i++) {
+        temp = M2C_FIELD(arg0, void ***, 0x1C)[i];
+        if (arg1 == M2C_FIELD(M2C_FIELD(temp, void **, 0x14), s32 *, 0x10)) {
+            return temp;
+        }
+    }
+    return NULL;
+}
+
 s32 fn_800C2CF0(void *arg0, s32 arg1) {
     u32 i;
 
