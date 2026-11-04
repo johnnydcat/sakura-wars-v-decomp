@@ -5781,6 +5781,11 @@ s32 fn_80287828(void) {
     return 0x11;
 }
 
+s32 fn_80287C54(void) {
+    extern u8 lbl_8048A048[1320];
+    return M2C_FIELD(lbl_8048A048, s32 *, 0x14);
+}
+
 M2C_UNK *fn_80287C64(void) {
     extern M2C_UNK lbl_8048A03C[24];
 
