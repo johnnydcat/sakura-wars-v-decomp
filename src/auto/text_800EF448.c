@@ -18125,6 +18125,19 @@ void fn_80143FE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_801441C0(void *arg0) {
+    DelObj0 *child = M2C_FIELD(arg0, DelObj0 **, 0x50);
+
+    if (child != NULL && (M2C_FIELD(child, s32 *, 0x18) & 0x08000000)) {
+        if (child != NULL) {
+            delete child;
+            M2C_FIELD(arg0, void **, 0x50) = NULL;
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 s32 fn_80144228(void *arg0) {
