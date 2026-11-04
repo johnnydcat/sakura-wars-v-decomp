@@ -48,6 +48,50 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
 }
 
 void fn_802188BC(void *dst, const void *src, u32 n) {
+    u8 *cpd = (u8 *) dst + n;
+    const u8 *cps = (const u8 *) src + n;
+    u32 *lpd;
+    const u32 *lps;
+    u32 i;
+    u32 v1;
+    u32 v2;
+    s32 src_offset;
+    s32 left_shift;
+    s32 right_shift;
+
+    i = (u32) cpd & 3;
+    if (i != 0) {
+        n -= i;
+        do {
+            *--cpd = *--cps;
+        } while (--i != 0);
+    }
+    left_shift = ((u32) cps & 3) << 3;
+    src_offset = (u32) cps & 3;
+    right_shift = 32 - left_shift;
+    i = n >> 3;
+    cps += 4 - src_offset;
+    lps = (const u32 *) cps;
+    lpd = (u32 *) cpd;
+    v1 = *--lps;
+    do {
+        v2 = lps[-1];
+        lpd[-1] = (v2 << left_shift) | (v1 >> right_shift);
+        v1 = *(lps -= 2);
+        *(lpd -= 2) = (v1 << left_shift) | (v2 >> right_shift);
+    } while (--i != 0);
+    if (n & 4) {
+        v2 = *--lps;
+        *--lpd = (v2 << left_shift) | (v1 >> right_shift);
+    }
+    n &= 3;
+    if (n != 0) {
+        cps = (const u8 *) lps + src_offset;
+        cpd = (u8 *) lpd;
+        do {
+            *--cpd = *--cps;
+        } while (--n != 0);
+    }
 }
 
 void __stdio_atexit(void) {
@@ -511,8 +555,8 @@ s32 fn_802298A0(s32 arg0) {
 }
 
 void fn_802298A8(s32 *arg0, s32 *arg1) {
-    u32 thread;
     s32 i;
+    u32 thread;
 
     *arg0 = 1;
     *arg1 = 0;
@@ -669,7 +713,7 @@ void fn_8022D608(void *arg0, s32 arg1) {
 }
 
 void fn_8022D614(void *arg0, s32 arg1) {
-    M2C_UNK fn_80233A24(s32);
+    void fn_80233A24();
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;
     fn_80233A24(M2C_FIELD(arg0, s32 *, 4));
 }
