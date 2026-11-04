@@ -1053,14 +1053,14 @@ s32 fn_80226794(void *arg0) {
     extern u16 lbl_805700C8;
     extern u8 lbl_8040C318[40];
     s32 err;
-    u16 seq;
+    s32 seq;
 
     seq = lbl_805700C8;
     if (seq == 0) {
         seq = 1;
     }
     M2C_FIELD(arg0, u16 *, 0x12) = seq;
-    lbl_805700C8 = seq + 1;
+    lbl_805700C8 = M2C_FIELD(arg0, u16 *, 0x12) + 1;
     err = ((s32 (*)(void *, s32)) fn_80225864)((u8 *) arg0 + 0xC, M2C_FIELD(arg0, s32 *, 4));
     if (err != 0) {
         ((s32 (*)(const char *, s32)) OSReport)((const char *) lbl_8040C318, err);
@@ -5414,7 +5414,7 @@ void fn_80272BC8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
 
-M2C_UNK fn_80272BE4() {
+M2C_UNK fn_80272BE4(void *arg0, u32 arg1) {
     M2C_UNK fn_80272BE8();
     fn_80272BE8();
 }
