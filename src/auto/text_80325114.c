@@ -155,22 +155,27 @@ extern "C" void fn_80326C20(void *arg0) {
 extern "C" void fn_80326C40(void *arg0, void *arg1) {
     extern const f32 lbl_803D8440[];
     extern const f32 lbl_803D8444[];
-    f32 temp_f1;
-    f32 temp_f4;
 
     if (M2C_FIELD(arg1, u8 *, 0x20) == 1) {
-        temp_f4 = M2C_FIELD(arg1, f32 *, 0x1C);
-        temp_f1 = M2C_FIELD(arg1, f32 *, 0x18);
-        M2C_FIELD(arg0, f32 *, 8) = temp_f1 * lbl_803D8444[0];
-        M2C_FIELD(arg0, f32 *, 4) = temp_f4 * lbl_803D8444[0];
-        M2C_FIELD(arg0, f32 *, 0) = -temp_f1 * lbl_803D8444[0];
-        M2C_FIELD(arg0, f32 *, 0xC) = -temp_f4 * lbl_803D8444[0];
-        return;
+        f32 h = M2C_FIELD(arg1, f32 *, 0x1C);
+        f32 w = M2C_FIELD(arg1, f32 *, 0x18);
+        f32 x1 = w * lbl_803D8444[0];
+        f32 y1 = -h * lbl_803D8444[0];
+        f32 y0 = h * lbl_803D8444[0];
+        f32 x0 = -w * lbl_803D8444[0];
+        M2C_FIELD(arg0, f32 *, 8) = x1;
+        M2C_FIELD(arg0, f32 *, 4) = y0;
+        M2C_FIELD(arg0, f32 *, 0) = x0;
+        M2C_FIELD(arg0, f32 *, 0xC) = y1;
+    } else {
+        f32 h = M2C_FIELD(arg1, f32 *, 0x1C);
+        f32 zero = lbl_803D8440[0];
+        f32 w = M2C_FIELD(arg1, f32 *, 0x18);
+        M2C_FIELD(arg0, f32 *, 0) = zero;
+        M2C_FIELD(arg0, f32 *, 4) = zero;
+        M2C_FIELD(arg0, f32 *, 8) = w;
+        M2C_FIELD(arg0, f32 *, 0xC) = h;
     }
-    M2C_FIELD(arg0, f32 *, 0) = lbl_803D8440[0];
-    M2C_FIELD(arg0, f32 *, 4) = lbl_803D8440[0];
-    M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg1, f32 *, 0x18);
-    M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0x1C);
 }
 
 #pragma cplusplus reset
@@ -355,7 +360,6 @@ extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
     void **p;
-    void **head;
     void *ret;
     void *child;
 
@@ -364,18 +368,22 @@ extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
         return M2C_FIELD(arg0, void **, 0x28);
     }
     if (arg2 != 0) {
-        p = M2C_FIELD(arg0, void ***, 0x14);
-        head = (void **) ((char *) arg0 + 0x14);
-        while (p != head) {
+        for (p = M2C_FIELD(arg0, void ***, 0x14); p != (void **) ((char *) arg0 + 0x14); p = (void **) *p) {
             ret = ((VObj80326 *) ((char *) p - 4))->s14(arg1, 1);
             if (ret != NULL) {
                 return ret;
             }
-            p = (void **) *p;
         }
     }
     return NULL;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8032ADC0(s32 arg0, Handler *arg1) {
+    arg1->v2(arg0);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
