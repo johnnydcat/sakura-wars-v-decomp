@@ -1241,7 +1241,7 @@ s32 fn_803087A0(void) {
     M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_803086D0(s32);
     extern s32 lbl_805704AC;
-    extern s32 lbl_805704A8;
+    extern volatile s32 lbl_805704A8;
     extern s32 lbl_80570530;
     extern u8 lbl_804E5D20[];
     s32 level;
@@ -1277,7 +1277,7 @@ void fn_80308850(void) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_80307250(void);
     extern volatile s32 lbl_805704A4;
-    extern s32 lbl_805704A8;
+    extern volatile s32 lbl_805704A8;
     s32 level;
 
     level = OSDisableInterrupts();
