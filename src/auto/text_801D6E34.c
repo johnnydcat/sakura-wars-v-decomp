@@ -145,8 +145,8 @@ s32 fn_801D7628(void *arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     M2C_UNK fn_80096DC8(s32, M2C_UNK, s32 *, s32 *);
     void fn_801D77B4(s32, s32);
-    s32 sp8;
     s32 spC;
+    s32 sp8;
     void *obj;
 
     fn_801D74A0(arg0, (void *) arg1);
@@ -154,7 +154,7 @@ s32 fn_801D7628(void *arg0, s32 arg1, void *arg2) {
     fn_8037EDD0((u8 *) arg0 + 0x48, arg2, 0x18);
     obj = fn_8000D760(0x24);
     if (obj != NULL) {
-        obj = fn_800B784C(obj, M2C_FIELD(arg0, s32 *, 0x48));
+        obj = fn_800B784C(obj, ((Obj801D7628 *) arg0)->unk48);
     }
     M2C_FIELD(arg0, void **, 0x34) = obj;
     sp8 = (s32) arg0;
