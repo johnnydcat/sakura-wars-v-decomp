@@ -23,6 +23,10 @@ typedef struct {
     s32 b;
 } Pair_80570BD0;
 
+typedef struct Vec3Raw {
+    s32 v[3];
+} Vec3Raw;
+
 typedef struct Color4f {
     f32 r;
     f32 g;
@@ -1884,11 +1888,14 @@ void fn_80396B30(void *arg0, f32 farg0) {
     M2C_UNK fn_8039E040(f32 *, f32 *, s32);
     f32 spC;
     f32 sp8;
-    f32 c;
-    f32 s;
-    f32 x0;
-    f32 x1;
     f32 x2;
+    f32 a2;
+    f32 x1;
+    f32 a1;
+    f32 x0;
+    f32 c;
+    f32 a0;
+    f32 s;
 
     fn_8039E040(&spC, &sp8, (s32) (182.04445f * farg0));
     s = spC;
@@ -1896,9 +1903,12 @@ void fn_80396B30(void *arg0, f32 farg0) {
     x0 = M2C_FIELD(arg0, f32 *, 0);
     x1 = M2C_FIELD(arg0, f32 *, 4);
     x2 = M2C_FIELD(arg0, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0) = c * x0 - s * M2C_FIELD(arg0, f32 *, 0x10);
-    M2C_FIELD(arg0, f32 *, 4) = c * x1 - s * M2C_FIELD(arg0, f32 *, 0x14);
-    M2C_FIELD(arg0, f32 *, 8) = c * x2 - s * M2C_FIELD(arg0, f32 *, 0x18);
+    a0 = c * x0 - s * M2C_FIELD(arg0, f32 *, 0x10);
+    a1 = c * x1 - s * M2C_FIELD(arg0, f32 *, 0x14);
+    a2 = c * x2 - s * M2C_FIELD(arg0, f32 *, 0x18);
+    M2C_FIELD(arg0, f32 *, 0) = a0;
+    M2C_FIELD(arg0, f32 *, 4) = a1;
+    M2C_FIELD(arg0, f32 *, 8) = a2;
     M2C_FIELD(arg0, f32 *, 0x10) = s * x0 + c * M2C_FIELD(arg0, f32 *, 0x10);
     M2C_FIELD(arg0, f32 *, 0x14) = s * x1 + c * M2C_FIELD(arg0, f32 *, 0x14);
     M2C_FIELD(arg0, f32 *, 0x18) = s * x2 + c * M2C_FIELD(arg0, f32 *, 0x18);
