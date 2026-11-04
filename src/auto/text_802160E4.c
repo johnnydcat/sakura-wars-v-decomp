@@ -2824,6 +2824,30 @@ void fn_80231F18(void) {
     fn_802371E8();
 }
 
+s32 fn_80232178(u16 *arg0, s32 arg1, s32 *arg2) {
+    s32 fn_80237A40(u16 *, s32, s16 *, u8 *, u8 *, u8 *, u8 *, s32 *, s32 *, s32 *);
+    s32 sp20;
+    s32 sp1C;
+    s32 sp18;
+    s16 sp14;
+    u8 sp13;
+    u8 sp12;
+    u8 sp11;
+    u8 sp10;
+
+    if (arg1 < 2) {
+        return 0;
+    }
+    if (*arg0 != 0x8000) {
+        return 0;
+    }
+    if (fn_80237A40(arg0, arg1, &sp14, &sp13, &sp12, &sp11, &sp10, &sp20, &sp1C, &sp18) < 0) {
+        return 0;
+    }
+    *arg2 = sp14;
+    return 1;
+}
+
 s32 fn_8023220C(u16 *arg0, s32 arg1, s32 *arg2) {
     if (arg1 < 2) {
         return 0;
@@ -4508,6 +4532,7 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
+    s32 *arg;
 
     if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
@@ -4517,7 +4542,8 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(state->callbacks[1].arg);
+        arg = (s32 *) ((u8 *) state + 0x18);
+        state->callbacks[1].fn(arg[1]);
     }
 }
 
