@@ -1540,8 +1540,8 @@ void *fn_80174E00(void *arg0, s8 arg1) {
     extern M2C_UNK lbl_804038C0[4];
 
     fn_80060480(arg0);
-    M2C_FIELD(arg0, s16 *, 0x80) = -1;
     M2C_FIELD(arg0, void **, 0x6C) = lbl_804038C0;
+    M2C_FIELD(arg0, s16 *, 0x80) = -1;
     M2C_FIELD(arg0, s16 *, 0x82) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
