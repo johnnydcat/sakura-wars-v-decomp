@@ -1016,7 +1016,6 @@ void fn_80351870(u32 arg0) {
     void fn_803512B0();
     fn_80351730(fn_803512B0);
     do {
-        __nop();
     } while (arg0 != 0xBA2CF);
 }
 
