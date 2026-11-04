@@ -35,13 +35,10 @@ typedef struct Heap {
     HeapBlock *blocks;
 } Heap;
 
-static inline u32 RoundUpAddr(u32 addr, u32 align) {
-    return (align + addr - 1) & ~(align - 1);
-}
-
 static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
+    u32 mask;
     u32 maxSize;
     u32 minOffset;
     void *block;
@@ -4221,6 +4218,49 @@ void __OSReschedule(void) {
     SelectThread(0);
 }
 
+#pragma push
+#pragma dont_inline on
+void fn_80353C80(s32 val) {
+    extern s32 RunQueueHint_8057077C;
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void *SelectThread(s32);
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK enabled;
+    u8 *current;
+    u8 *next;
+    u8 *prev;
+
+    enabled = OSDisableInterrupts();
+    current = *(u8 **)0x800000E4;
+    OSClearContext(current);
+    if (*(u16 *)(current + 0x2CA) & 1) {
+        next = *(u8 **)(current + 0x2FC);
+        prev = *(u8 **)(current + 0x300);
+        if (next == NULL) {
+            *(u8 **)0x800000E0 = prev;
+        } else {
+            *(u8 **)(next + 0x300) = prev;
+        }
+        if (prev == NULL) {
+            *(u8 **)0x800000DC = next;
+        } else {
+            *(u8 **)(prev + 0x2FC) = next;
+        }
+        *(u16 *)(current + 0x2C8) = 0;
+    } else {
+        *(u16 *)(current + 0x2C8) = 8;
+        *(s32 *)(current + 0x2D8) = val;
+    }
+    fn_80351B80((OSMutexThread *)current);
+    fn_803545C0((M2C_UNK *)(current + 0x2E8));
+    RunQueueHint_8057077C = 1;
+    if (RunQueueHint_8057077C != 0) {
+        SelectThread(0);
+    }
+    OSRestoreInterrupts(enabled);
+}
+#pragma pop
 s32 fn_803547B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
 }
@@ -4580,6 +4620,29 @@ void __OSStartPlayRecord(void) {
         PlayRecordLastError_805707CC = 0;
         PlayRecordCallback_80355790(0, 0);
     }
+}
+
+M2C_UNK __OSWriteStateFlags(void *arg0) {
+    extern u32 lbl_804EF020[8];
+    extern char lbl_804353A8[];
+    M2C_UNK memcpy(void *, void *, s32);
+    u8 file[0x8C];
+    u32 sum;
+
+    memcpy(lbl_804EF020, arg0, 0x20);
+    sum = lbl_804EF020[1] + lbl_804EF020[2] + lbl_804EF020[3] + lbl_804EF020[4] + lbl_804EF020[5] + lbl_804EF020[6] + lbl_804EF020[7];
+    lbl_804EF020[0] = sum;
+    if (fn_80347CF0((s32) lbl_804353A8, file, 2) == 0) {
+        if (fn_803472B0((s32 *) file, (s32) lbl_804EF020, 0x20) != 0x20) {
+            fn_80347F90(file);
+            return 0;
+        }
+        if (fn_80347F90(file) != 0) {
+            return 0;
+        }
+        return 1;
+    }
+    return 0;
 }
 
 #pragma push
@@ -4945,13 +5008,12 @@ M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     u32 level;
     s32 result;
     u16 offset;
-    u32 tbl;
 
     found = 0;
     level = OSDisableInterrupts();
-    if ((u32) arg0 != 0U) {
+    if ((u8 *) arg0 != (u8 *) NULL) {
         base = ConfBuf_804EF2E0;
-        if (((u32) arg2 < lbl_80570814) && ((tbl = ItemIDOffsetTblOffset_80570818) != 0) && ((offset = *(u16 *)(&base[tbl] + (-arg2 << 1))) != 0)) {
+        if (((u32) arg2 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = ((u16 *) (base + ItemIDOffsetTblOffset_80570818))[-arg2]) != 0)) {
             result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
         } else {
             result = 0;
