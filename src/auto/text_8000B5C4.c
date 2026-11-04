@@ -278,6 +278,10 @@ static inline f32 EvalKey_80046DF0(void *arg0, s32 idx, s32 ofs) {
     return fn_800471D0(arg0, idx, SwapF32p_8004747C(&M2C_FIELD(data, f32 *, ofs)), SwapF32p_8004747C(&M2C_FIELD(data, f32 *, ofs + 4)));
 }
 
+static inline f32 Madd_80047944(f32 a, f32 b, f32 c) {
+    return a * b + c;
+}
+
 static inline void Release_800140C0(void *p) {
     M2C_UNK fn_80298C10(void *, s32);
 
