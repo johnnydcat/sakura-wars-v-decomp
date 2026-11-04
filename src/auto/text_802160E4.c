@@ -3325,11 +3325,11 @@ void fn_80249868(void) {
 }
 
 void fn_8024986C(s32 arg0) {
-    M2C_UNK fn_80247EFC(s32);
+    M2C_UNK fn_80247EFC(s32, s32);
     M2C_UNK fn_80247BFC(s32, s32);
     M2C_UNK fn_80247B38(s32);
 
-    fn_80247EFC(0);
+    fn_80247EFC(arg0, 0);
     fn_80247BFC(arg0, 0);
     fn_80247B38(arg0);
 }
