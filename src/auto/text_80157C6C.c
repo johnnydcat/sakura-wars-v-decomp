@@ -15,6 +15,12 @@ typedef struct FlagSlot {
 
 extern FlagSlot lbl_80402718[5];
 
+typedef struct CycleList {
+    u8 pad0[0x1C4];
+    u32 count;
+    s32 index;
+} CycleList;
+
 s32 fn_80188764();
 extern void *lbl_8056FF40;
 extern const f32 lbl_80573054;
@@ -314,6 +320,8 @@ M2C_UNK fn_8015AFBC(void *arg0, s32 arg1) {
     s32 buf[6];
     s32 i;
     void *obj;
+    f32 cur;
+    f32 offset;
     f32 c;
     f32 b;
     f32 a;
@@ -322,11 +330,13 @@ M2C_UNK fn_8015AFBC(void *arg0, s32 arg1) {
     b = lbl_80573054;
     c = lbl_80573094;
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+        offset = a + M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0);
         obj = M2C_FIELD(arg0, void ***, 0x60)[i];
-        M2C_FIELD(buf, f32 *, 0x10) = M2C_FIELD(obj, f32 *, 0xA0);
+        cur = M2C_FIELD(obj, f32 *, 0xA0);
+        M2C_FIELD(buf, f32 *, 0x10) = cur;
         M2C_FIELD(buf, f32 *, 0x4) = b;
         buf[0] = 1;
-        M2C_FIELD(buf, f32 *, 0x14) = a + M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0);
+        M2C_FIELD(buf, f32 *, 0x14) = offset;
         M2C_FIELD(buf, f32 *, 0x8) = c;
         M2C_FIELD(buf, f32 *, 0xC) = b;
         fn_8037EDD0((u8 *) obj + 0x184, buf, 0x18);
@@ -794,46 +804,32 @@ void fn_8015CEE0(void *arg0, s32 arg1) {
     fn_8015D018(arg0, arg1);
 }
 
+#pragma push
+#pragma dont_inline off
 void fn_8015CF24(void *arg0) {
     s32 fn_800B8BF4(void *, s32);
     M2C_UNK fn_8039759C(void *, s32);
     M2C_UNK fn_8039E2A8(void *, void *, void *);
-    M2C_UNK fn_8039E338(void *, void *, void *);
     extern const f32 lbl_805730C8;
-    union { s32 i[4]; f32 f[4]; } rotY;
-    union { s32 i[4]; f32 f[4]; } rotX;
     u8 mtx[0x30];
     void *obj;
-    f32 angle;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x40000000)) {
         obj = M2C_FIELD(arg0, void **, 0x58);
         if (obj != NULL) {
-            M2C_FIELD(M2C_FIELD(obj, void **, 0x10), void (**)(void *), 0x18)(obj);
+            (*(void (***)(void *))((u8 *) obj + 0x10))[6](obj);
             fn_8039759C(mtx, fn_800B8BF4(M2C_FIELD(arg0, void **, 0x58), M2C_FIELD(arg0, s32 *, 0x5C)));
             fn_8039E2A8((u8 *) arg0 + 0x20, (u8 *) obj + 0x44, mtx);
-            angle = M2C_FIELD(arg0, f32 *, 0x60);
-            if (lbl_805730C8 != angle) {
-                rotX.i[0] = 0;
-                rotX.i[1] = 0;
-                rotX.i[2] = 0;
-                rotX.i[3] = 0;
-                rotX.f[0] = angle;
-                fn_8039E338((u8 *) arg0 + 0x20, (u8 *) arg0 + 0x20, &rotX);
+            if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x60)) {
+                rotateX((u8 *) arg0 + 0x20, M2C_FIELD(arg0, f32 *, 0x60));
             }
-            angle = M2C_FIELD(arg0, f32 *, 0x64);
-            if (lbl_805730C8 != angle) {
-                rotY.i[0] = 0;
-                rotY.i[1] = 0;
-                rotY.i[2] = 0;
-                rotY.i[3] = 0;
-                rotY.f[1] = angle;
-                fn_8039E338((u8 *) arg0 + 0x20, (u8 *) arg0 + 0x20, &rotY);
+            if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x64)) {
+                rotateY((u8 *) arg0 + 0x20, M2C_FIELD(arg0, f32 *, 0x64));
             }
         }
     }
 }
-
+#pragma pop
 void fn_8015D018(void *arg0, u32 arg1) {
     void *fn_8000D7B8(s32);
     void *fn_8000D760(s32);
@@ -1161,6 +1157,50 @@ extern "C" void fn_8015E89C(void *arg0) {
 
 void fn_8015E934(void) {
 
+}
+
+void fn_8015E938(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037EDD0();
+    f32 fn_80381588(u32);
+    M2C_UNK fn_8015E5FC(void *);
+    void fn_8015EA38(const void *);
+    M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
+    extern const f32 lbl_805730EC;
+    extern const f32 lbl_805730F4;
+    extern const f32 lbl_805730FC;
+    extern const f32 lbl_80573104;
+    s32 buf[6];
+    void *obj;
+    u32 count;
+    f32 v;
+    f32 w;
+
+    count = M2C_FIELD(arg0, u32 *, 0x1C4);
+    if (count > 1) {
+        if (arg1 != 0) {
+            ((s32 *) arg0)[0x72] += 1;
+            if (count <= ((s32 *) arg0)[0x72]) {
+                ((s32 *) arg0)[0x72] = 0;
+            }
+        } else if (((s32 *) arg0)[0x72] == 0) {
+            ((s32 *) arg0)[0x72] = count - 1;
+        } else {
+            ((s32 *) arg0)[0x72] -= 1;
+        }
+        v = lbl_805730FC + (lbl_805730EC * fn_80381588(((s32 *) arg0)[0x72]) + lbl_805730F4);
+        obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14);
+        w = M2C_FIELD(obj, f32 *, 0x9C);
+        M2C_FIELD(buf, f32 *, 0x4) = lbl_805730D8;
+        buf[0] = 1;
+        M2C_FIELD(buf, f32 *, 0x10) = w;
+        M2C_FIELD(buf, f32 *, 0x14) = v;
+        M2C_FIELD(buf, f32 *, 0x8) = lbl_80573104;
+        M2C_FIELD(buf, f32 *, 0xC) = lbl_805730D8;
+        fn_8037EDD0((u8 *) obj + 0x16C, buf, 0x18);
+        fn_8015E5FC(arg0);
+        fn_8015EA38(arg0);
+        fn_801A1818(5, 0, 1, -1, lbl_805730D8);
+    }
 }
 
 void fn_8015EA38(const void *arg0) {
