@@ -643,6 +643,16 @@ void fn_8016F948(void *arg0, s32 arg1, f32 farg0) {
     fn_8016FDC8();
 }
 
+void fn_8016FB80(s32 arg0) {
+    extern void *lbl_8056FF30;
+    M2C_UNK fn_80173150(void *);
+
+    if (lbl_8056FF30 != NULL) {
+        M2C_FIELD(lbl_8056FF30, s32 *, 0x60) = arg0;
+        fn_80173150(lbl_8056FF30);
+    }
+}
+
 #pragma optimization_level 3
 #pragma use_lmw_stmw on
 void fn_80171E40(void *arg0, void *arg1, void *arg2, void *arg3) {
