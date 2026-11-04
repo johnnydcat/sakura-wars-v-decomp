@@ -1836,6 +1836,48 @@ s32 fn_803151D0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x1F) & 1;
 }
 
+void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5) {
+    u32 reg;
+
+    switch (arg3) {
+    case 0:
+        arg3 = 3;
+        break;
+    case 1:
+        arg3 = 4;
+        break;
+    case 2:
+        arg3 = 5;
+        break;
+    }
+    reg = 0;
+    reg = __rlwimi(reg, arg2, 27, 17, 31);
+    reg = __rlwimi(reg, arg3, 15, 14, 16);
+    reg = __rlwimi(reg, arg3, 18, 11, 13);
+    M2C_FIELD(arg0, u32 *, 0) = reg;
+    switch (arg5) {
+    case 0:
+        arg3 = 3;
+        break;
+    case 1:
+        arg3 = 4;
+        break;
+    case 2:
+        arg3 = 5;
+        break;
+    case 3:
+        arg3 = 0;
+        break;
+    }
+    reg = 0;
+    reg = __rlwimi(reg, arg4, 27, 17, 31);
+    reg = __rlwimi(reg, arg3, 15, 14, 16);
+    reg = __rlwimi(reg, arg3, 18, 11, 13);
+    M2C_FIELD(arg0, u8 *, 0xC) = arg1;
+    M2C_FIELD(arg0, u8 *, 0xD) = 1;
+    M2C_FIELD(arg0, u32 *, 4) = reg;
+}
+
 void GXInitTlutRegion(u32 *arg0, u32 arg1, u32 arg2) {
     u32 reg = 0;
 
