@@ -1003,15 +1003,13 @@ void fn_8029C780(GroupList *arg0) {
     M2C_UNK fn_802B1960(s32, s32);
     M2C_UNK fn_80342420(s32);
     M2C_UNK fn_80342570(s32, s32);
-    GroupLink *link;
     CallbackGroup *group;
     CallbackNode *node;
 
     if (arg0->handle != 0) {
         if (arg0->count != 0) {
             while (arg0->count != 0) {
-                link = &arg0->head;
-                group = link->next;
+                group = groupListFront(arg0);
                 if (group != NULL) {
                     node = &group->head;
                     while (node != group->head.prev) {
@@ -1597,6 +1595,7 @@ void fn_8029EF70(s32 arg0) {
     OSRestoreInterrupts(level);
 }
 
+#pragma dont_inline off
 void *fn_8029EFE0(void) {
     struct Timers {
         u8 unk0;
@@ -1939,6 +1938,7 @@ void fn_802A0A50(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0[0x289] = 1;
 }
 
+#pragma dont_inline off
 void fn_802A0AC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, void **, 0x28C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x27C) = arg2;
@@ -1949,8 +1949,6 @@ void fn_802A0AC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         M2C_FIELD(*(void **) arg0, void (**)(void *), 0x10)(arg0);
     }
 }
-
-#pragma dont_inline off
 void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_80298C10(void *, s32);
     M2C_UNK fn_8029FD30(void *, s32, s32);
