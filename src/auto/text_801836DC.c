@@ -760,7 +760,7 @@ extern "C" s32 fn_80186608(void *arg0, s32 arg1) {
     return temp_r6[temp_r4];
 }
 
-s32 fn_8018667C(void *arg0, s32 arg1) {
+extern "C" s32 fn_8018667C(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     s32 *temp_r6;
     void *temp_r5;
