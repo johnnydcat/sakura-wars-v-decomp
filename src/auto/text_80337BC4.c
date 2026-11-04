@@ -648,7 +648,7 @@ char *fn_8034AC50(void) {
         code = lbl_8056F910;
     } else {
         c = *(char *)0x80003194;
-        if (c < '0' || (c > '9' && c < 'A') || c > 'Z') {
+        if (!(c >= '0' && (c <= '9' || c >= 'A') && c <= 'Z')) {
             code = (char *)0x80003180;
         }
     }
@@ -764,6 +764,20 @@ void OSSetArenaLo(s32 arg0) {
     __OSArenaLo_8056F920 = arg0;
 }
 
+void ICInvalidateRange(void *addr, u32 len) {
+    u32 n;
+
+    if (len > 0) {
+        n = (len + ((u32) addr & 0x1F) + 0x1F) >> 5;
+        do {
+            __icbi(addr, 0);
+            addr = (u8 *) addr + 0x20;
+        } while (--n != 0);
+        __sync();
+        __isync();
+    }
+}
+
 void OSSaveFPUContext(s32 arg0, s32 arg1) {
     M2C_UNK __OSSaveFPUContext(s32, s32, s32);
 
@@ -844,6 +858,27 @@ void fn_80351D20(s32 *arg0, s32 *arg1) {
 
 s32 __OSSyncSram(void) {
     return M2C_FIELD(Scb_804EE300, s32 *, 0x4C);
+}
+
+u16 fn_80352DD0(s32 arg0) {
+    M2C_UNK UnlockSram(s32, s32);
+    u8 *sram = LockSramEx();
+    u16 value = M2C_FIELD(sram + arg0 * 2, u16 *, 0x1C);
+
+    UnlockSram(0, 0x14);
+    return value;
+}
+
+void fn_80352E50(s32 arg0, u16 arg1) {
+    M2C_UNK UnlockSram(s32, s32);
+    u8 *sram = LockSramEx() + arg0 * 2;
+
+    if (arg1 != M2C_FIELD(sram, u16 *, 0x1C)) {
+        M2C_FIELD(sram, u16 *, 0x1C) = arg1;
+        UnlockSram(1, 0x14);
+    } else {
+        UnlockSram(0, 0x14);
+    }
 }
 
 s32 __OSClearRTCFlags(void) {
