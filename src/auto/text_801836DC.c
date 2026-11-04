@@ -97,7 +97,8 @@ struct ActorVt {
     virtual void v43(); virtual void v44();
     virtual void v45(s32 arg);
     virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
-    virtual void v50(); virtual void v51();
+    virtual void v50(); virtual s32 v51(void *arg);
+    virtual void v52(); virtual s32 v53(void *arg);
 };
 
 struct FrameActor : ActorVt {
