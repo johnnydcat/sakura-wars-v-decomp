@@ -198,7 +198,7 @@ void fn_8015BE24(void *arg0) {
 
 f32 fn_8015BF14(void *arg0) {
     f32 fn_8015A540(void *, f32);
-    extern f32 lbl_805730A0;
+    extern const f32 lbl_805730A0;
 
     if ((M2C_FIELD(arg0, u32 *, 4) & 0x80) == 0) {
         return fn_8015A540(arg0, lbl_805730A0);
@@ -210,7 +210,7 @@ void fn_8015BF38(void *arg0) {
     f32 fn_8015A540(void *, f32);
     s32 fn_8019F284(s32, s32);
     s32 fn_8019F648(s32, s32);
-    extern f32 lbl_805730A0;
+    extern const f32 lbl_805730A0;
     extern s32 lbl_8056FFBC;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x80)) {
@@ -226,7 +226,7 @@ void fn_8015BF38(void *arg0) {
 void fn_8015BFC8(void *arg0) {
     f32 fn_8015A540(void *, f32);
     s32 fn_8019F284(s32, s32);
-    extern f32 lbl_805730A0;
+    extern const f32 lbl_805730A0;
     extern s32 lbl_8056FFBC;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x80)) {
@@ -240,7 +240,7 @@ void fn_8015BFC8(void *arg0) {
 
 void fn_8015C030(void *arg0) {
     f32 fn_8015A540(void *, f32);
-    extern f32 lbl_805730A0;
+    extern const f32 lbl_805730A0;
 
     if ((M2C_FIELD(arg0, s32 *, 4) & 0x80) == 0) {
         fn_8015A540(arg0, lbl_805730A0);
@@ -251,7 +251,7 @@ void fn_8015C030(void *arg0) {
 
 void fn_8015C054(void *arg0) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
-    extern f32 lbl_805730A0;
+    extern const f32 lbl_805730A0;
     void *temp_r3;
 
     fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x60), 0xC, 0, -1, *(const f32 *) &lbl_805730A0, *(const f32 *) &lbl_805730A0);
