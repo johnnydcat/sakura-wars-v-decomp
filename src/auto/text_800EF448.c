@@ -65,6 +65,15 @@ static inline void *GetField88(void) {
     return (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL;
 }
 
+static inline void Actor_SetTables(void *arg0, const void *a, s32 na, const void *b, s32 nb, const void *c, const void *d) {
+    M2C_FIELD(arg0, const void **, 0x68) = a;
+    M2C_FIELD(arg0, s32 *, 0x6C) = na;
+    M2C_FIELD(arg0, const void **, 0x70) = b;
+    M2C_FIELD(arg0, s32 *, 0x74) = nb;
+    M2C_FIELD(arg0, const void **, 0x78) = c;
+    M2C_FIELD(arg0, const void **, 0x7C) = d;
+}
+
 static inline BOOL Actor_IsKind(void *arg0, s32 kind) {
     return fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == kind;
 }
