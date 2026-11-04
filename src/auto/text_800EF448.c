@@ -8698,6 +8698,19 @@ void *fn_801181A8(s32 arg0) {
     return temp_r3;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8011820C(void *arg0) {
+    ActorVt *child;
+
+    child = M2C_FIELD(arg0, ActorVt **, 0x4D0);
+    if (child != NULL) {
+        child->v03();
+        M2C_FIELD(arg0, void **, 0x4D0) = NULL;
+    }
+    fn_801A47CC((s32) arg0);
+}
+#pragma cplusplus reset
+
 void *fn_80118600(void *arg0) {
     M2C_UNK fn_801963BC(void *);
     extern u8 lbl_803FCF80[96];
