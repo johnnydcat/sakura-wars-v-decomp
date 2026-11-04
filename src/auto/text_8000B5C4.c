@@ -3,6 +3,7 @@
 extern f32 lbl_80571374;
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
+typedef struct { f32 x, y, z; } Vec3_80046DF0;
 
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
 
