@@ -4551,20 +4551,20 @@ void *fn_800EBAC4(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800EC200(void *arg0, s32 arg1) {
+s32 fn_800EC200(struct { u8 pad[0x38]; s32 unk38; } *arg0, s32 arg1) {
     M2C_UNK fn_8000CD34(s32, s32, s32);
 
     fn_8000CD34(7, 0, 0);
     if (arg1 != 0) {
-        if (--M2C_FIELD(arg0, s32 *, 0x38) <= -1) {
-            M2C_FIELD(arg0, s32 *, 0x38) = 3;
+        if (--arg0->unk38 <= -1) {
+            arg0->unk38 = 3;
         }
     } else {
-        if (++M2C_FIELD(arg0, s32 *, 0x38) >= 4) {
-            M2C_FIELD(arg0, s32 *, 0x38) = 0;
+        if (++arg0->unk38 >= 4) {
+            arg0->unk38 = 0;
         }
     }
-    return M2C_FIELD(arg0, s32 *, 0x38);
+    return arg0->unk38;
 }
 
 void fn_800EC28C(void *arg0, s32 arg1) {
