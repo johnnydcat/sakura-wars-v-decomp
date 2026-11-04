@@ -3,27 +3,22 @@
 
 void fn_80292FDC(void);
 
-static inline s32 TRKStepCounted(void) {
-    extern u8 lbl_8044DF58[24];
-
-    return M2C_FIELD(lbl_8044DF58, s32 *, 4) == 0;
-}
-
-static inline void TRKStepDecrement(void) {
-    extern u8 lbl_8044DF58[24];
-
-    M2C_FIELD(lbl_8044DF58, s32 *, 8)--;
-}
-
-static inline void TRKDoStep(void) {
+static inline s32 TRKEnableTrace(void) {
     extern u8 gTRKCPUState[1072];
     extern u8 lbl_8044DF58[24];
-    M2C_UNK TRKTargetSetStopped(M2C_UNK);
 
     M2C_FIELD(lbl_8044DF58, s32 *, 0) = 1;
     M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) = (M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) | 0x400) & ~0x8000;
-    if (TRKStepCounted()) {
-        TRKStepDecrement();
+    return 0;
+}
+
+static inline void TRKDoStep(void) {
+    extern u8 lbl_8044DF58[24];
+    M2C_UNK TRKTargetSetStopped(M2C_UNK);
+    s32 err = TRKEnableTrace();
+
+    if (err == 0 && M2C_FIELD(lbl_8044DF58, s32 *, 4) == 0) {
+        M2C_FIELD(lbl_8044DF58, s32 *, 8)--;
     }
     TRKTargetSetStopped(0);
 }
