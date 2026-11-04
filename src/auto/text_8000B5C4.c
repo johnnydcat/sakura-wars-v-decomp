@@ -1,6 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 
+M2C_UNK fn_8039DFA8(s32);
 extern const u8 lbl_803B7918[256];
 extern const f32 lbl_80570FDC;
 f32 fn_80381588(u8);
