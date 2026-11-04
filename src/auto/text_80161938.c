@@ -807,11 +807,13 @@ s32 fn_80167254(void *arg0) {
 void fn_801676D4(void *arg0) {
     extern const f32 lbl_80573194;
     extern const f32 lbl_805731A8;
-    f32 on = lbl_80573194;
-    f32 off = lbl_805731A8;
+    f32 off;
+    f32 on;
     s32 i;
     void *temp;
 
+    on = lbl_80573194;
+    off = lbl_805731A8;
     for (i = 0; i < 3; i++) {
         if (i == M2C_FIELD(arg0, s32 *, 0x50)) {
             temp = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void ***, 0x68)[i], void **, 0x50), void **, 8);
@@ -1379,28 +1381,55 @@ void fn_80170358(void *arg0) {
     typedef struct Vec4f {
         f32 x, y, z, w;
     } Vec4f;
+    typedef struct CamObj {
+        u8 pad[0xC0];
+        Vec4f c0;
+        Vec4f d0;
+    } CamObj;
     extern void *lbl_805709A0;
     M2C_UNK fn_8039E28C(void *);
     M2C_UNK fn_8039E544(void *, void *);
     M2C_UNK fn_803A1240(Vec4f *, void *, void *);
     M2C_UNK fn_800B3EF0(s32 *, f32, f32, f32);
     M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
-    Vec4f tmp;
-    s32 out[3];
     Vec4f v;
+    s32 out[3];
+    Vec4f tmp;
     void *mtx;
-    void *cam;
+    CamObj *cam;
 
     mtx = M2C_FIELD(arg0, void **, 0x48);
     fn_8039E28C(mtx);
-    cam = M2C_FIELD(lbl_805709A0, void **, 0x24);
+    cam = M2C_FIELD(lbl_805709A0, CamObj **, 0x24);
     if (cam != NULL) {
-        fn_8039E544(mtx, (u8 *) cam + 0xC0);
-        fn_803A1240(&tmp, (u8 *) cam + 0xD0, (u8 *) cam + 0xC0);
+        fn_8039E544(mtx, &cam->c0);
+        fn_803A1240(&tmp, &cam->d0, &cam->c0);
         v = tmp;
         fn_800B3EF0(out, v.x, v.y, v.z);
         fn_8039EA48(mtx, mtx, out[0], out[1], out[2]);
     }
+}
+
+void fn_80170BC4(void *arg0, void *arg1) {
+    M2C_UNK fn_800B15F8(s32, void *);
+    M2C_UNK fn_800B167C(s32, void *);
+    void fn_801718B8(void *, void *, void *, void *);
+    void fn_80172034(void *, void *, void *, void *);
+    void fn_801723EC(void *, void *, void *, void *);
+    f32 sp8[4];
+    f32 sp18[4];
+    s32 flags;
+
+    flags = M2C_FIELD(arg0, s32 *, 4);
+    if (flags & 0x80) {
+        fn_80172034(arg0, arg1, sp18, sp8);
+    } else if ((flags & 0x100) || (flags & 0x200)) {
+        fn_801723EC(arg0, arg1, sp18, sp8);
+    } else {
+        fn_801718B8(arg0, arg1, sp18, sp8);
+    }
+    fn_800B167C(M2C_FIELD(arg0, s32 *, 0x50), sp8);
+    fn_800B15F8(M2C_FIELD(arg0, s32 *, 0x50), sp18);
 }
 
 void fn_80170C50(void *arg0) {
