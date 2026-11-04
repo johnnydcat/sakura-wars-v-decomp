@@ -47,12 +47,11 @@ extern "C" void fn_800963D8(void *arg0);
 void *fn_800961F0(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void fn_800963D8();
     extern M2C_UNK lbl_803EACF8[14];
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EACF8;
-        fn_800963D8(arg0, lbl_803EACF8);
+        fn_800963D8(arg0);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
