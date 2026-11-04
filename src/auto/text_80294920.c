@@ -79,8 +79,6 @@ struct VObj {
     virtual void slot6();
     virtual void *slot7();
 };
-extern "C" void fn_80298940(void *, s8);
-extern "C" void fn_80299D30(VObj *arg0, s8 arg1);
 #pragma cplusplus reset
 
 
