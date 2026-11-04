@@ -4456,9 +4456,9 @@ void fn_803A2FC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_803A2FD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A2A5C();
-    void fn_803A2C1C();
+    s32 fn_803A2C1C();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A5C, fn_803A2C1C);
+    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A5C, (void (*)()) fn_803A2C1C);
 }
 
 #pragma push
