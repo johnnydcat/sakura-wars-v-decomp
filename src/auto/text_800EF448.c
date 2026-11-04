@@ -7906,7 +7906,7 @@ void *fn_8011EEE8(void *arg0) {
     extern const u8 lbl_803BD190[];
     extern u8 lbl_803FD698[];
     extern const f32 lbl_80572940;
-    const u8 *tbl = lbl_803BD190;
+    const struct { u8 a[0x38]; u8 b[0x2A0]; u8 c[0x1C]; u8 d[0x1C]; } *tbl = (const void *) lbl_803BD190;
 
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FD698;
@@ -7916,12 +7916,12 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = tbl;
+        M2C_FIELD(arg0, const void **, 0x68) = tbl->a;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
-        M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x38;
+        M2C_FIELD(arg0, const void **, 0x70) = tbl->b;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
-        M2C_FIELD(arg0, const void **, 0x78) = tbl + 0x2D8;
-        M2C_FIELD(arg0, const void **, 0x7C) = tbl + 0x2F4;
+        M2C_FIELD(arg0, const void **, 0x78) = tbl->c;
+        M2C_FIELD(arg0, const void **, 0x7C) = tbl->d;
     }
     return arg0;
 }
@@ -9368,6 +9368,11 @@ void *fn_80128CFC(void *arg0) {
     *(void **)((char *)arg0 + 0x10) = lbl_803FE500;
     *(void **)((char *)arg0 + 0x34) = lbl_803FE500 + 0x38;
     return arg0;
+}
+
+void fn_80128D40(void) {
+    M2C_UNK fn_801A47CC();
+    fn_801A47CC();
 }
 
 extern u8 lbl_803FE4A0[];
