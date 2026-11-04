@@ -3339,7 +3339,7 @@ loop_1:
     if (temp_r4 != NULL) {
         var_r3 = (*(s32 (**)(s32, s32, s32, s32))((char *)(temp_r4) + 4))(0, 0, 0, 0);
         if (var_r3 == 0) {
-            var_r30 += 4;
+            var_r30 += 1;
             ++var_r31;
             if (var_r31 < 0xF) {
                 goto loop_1;
