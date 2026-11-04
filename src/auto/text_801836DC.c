@@ -1342,6 +1342,14 @@ void fn_8019E91C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
+void fn_8019EEA4(void *arg0) {
+    M2C_UNK fn_80011D88(s32);
+
+    if (M2C_FIELD(arg0, s32 *, 0x34) == 4) {
+        fn_80011D88(1);
+    }
+}
+
 void fn_8019EF7C(s32 arg0) {
     M2C_UNK fn_80011D94();
     fn_80011D94();
