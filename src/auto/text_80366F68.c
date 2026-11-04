@@ -5657,12 +5657,12 @@ void fn_80376478(void *arg0, u32 arg1) {
 }
 
 M2C_UNK fn_803766E8(void *arg0, void *arg1, s32 arg2) {
-    u8 *p;
-    u32 offset;
-    s32 remaining;
     u32 v;
-    u32 delta;
     u8 c;
+    u8 *p;
+    s32 remaining;
+    u32 offset;
+    u32 delta;
 
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
@@ -5670,7 +5670,7 @@ M2C_UNK fn_803766E8(void *arg0, void *arg1, s32 arg2) {
     v = *(u32 *)arg1;
     p = (u8 *)arg1 + 4;
     offset = 0;
-    remaining = (((v >> 8) & 0xFF00) | (v >> 24) | ((v << 8) & 0xFF0000) | (v << 24)) - 4;
+    remaining = ((v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24)) - 4;
     while (remaining != 0 && (c = *p) != 0) {
         switch (c & 0xC0) {
         case 0x40:
@@ -5693,7 +5693,7 @@ M2C_UNK fn_803766E8(void *arg0, void *arg1, s32 arg2) {
         }
         offset += delta << 2;
         v = *(u32 *)((u8 *)arg0 + offset);
-        v = ((v >> 8) & 0xFF00) | (v >> 24) | ((v << 8) & 0xFF0000) | (v << 24);
+        v = (v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24);
         if (arg2 != 0) {
             *(u32 *)((u8 *)arg0 + offset) = v + (u32)arg0;
         } else {
@@ -9405,6 +9405,50 @@ s32 fn_80383AD8(void *arg0) {
         result = 1;
     }
     return result;
+}
+
+s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2) {
+    s32 fn_803838E4(void *, void *);
+    extern s32 lbl_80439B48[];
+    extern s32 lbl_8056B740[];
+    struct {
+        void *a;
+        void *b;
+        u8 pad[0x60];
+        s32 result;
+        s32 unk6C;
+        s32 unk70;
+        s32 *mask;
+        void *obj;
+    } s;
+    s32 *entry;
+    s32 next;
+
+    if (fn_80383AD8(arg0) == 0) {
+        return 0;
+    }
+    s.mask = arg2;
+    s.unk70 = 0;
+    s.unk6C = 0;
+    s.a = lbl_80439B48;
+    s.obj = arg1;
+    s.b = lbl_8056B740;
+    s.result = 0;
+    entry = (s32 *)((u8 *)arg0 + 0x20);
+    do {
+        if (entry[4] != 0 && ((entry[1] & arg2[0]) ^ arg2[1]) == 0 && ((entry[3] & arg2[2]) ^ arg2[3]) == 0) {
+            if (fn_803838E4(&s, entry) != 0) {
+                break;
+            }
+        }
+        next = entry[5];
+        if (next != 0) {
+            entry += next * 4;
+        } else {
+            entry = NULL;
+        }
+    } while (entry != NULL);
+    return s.result;
 }
 
 void fn_80383BF0(void *arg0, M2C_UNK arg1) {
