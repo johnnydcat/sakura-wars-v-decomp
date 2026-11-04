@@ -1505,7 +1505,7 @@ void fn_8018D92C(s32 arg0) {
 void fn_8018E600(void *arg0) {
     M2C_UNK fn_801BE340();
     extern void *lbl_8056FFC8;
-    extern f32 lbl_805733B8;
+    extern const f32 lbl_805733B8;
     f32 v;
     void *p;
 
@@ -1536,7 +1536,7 @@ void fn_8018F0FC(void) {
 #pragma cplusplus on
 extern "C" void fn_801C3994(void *arg0, f32 farg0, f32 farg1);
 extern "C" void fn_8018F108(void *arg0) {
-    extern f32 lbl_805733B8;
+    extern const f32 lbl_805733B8;
     extern void *lbl_8056FF88;
 
     M2C_FIELD(arg0, f32 *, 0x64) = lbl_805733B8;
@@ -1560,7 +1560,7 @@ extern "C" void fn_801C12AC(void *arg0);
 extern "C" void fn_801C04AC(void *arg0, s32 arg1, s32 arg2);
 extern "C" void fn_801BE378(void *arg0);
 extern "C" void fn_8018F7D4(void *arg0) {
-    extern f32 lbl_805733B8;
+    extern const f32 lbl_805733B8;
 
     ((ActorVt *) arg0)->v29();
     fn_801C12AC(M2C_FIELD(arg0, void **, 0x4C));
