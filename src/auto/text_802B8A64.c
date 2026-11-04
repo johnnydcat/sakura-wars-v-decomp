@@ -269,11 +269,13 @@ s32 fn_802BC770(void) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK level = OSDisableInterrupts();
     s32 mode;
+    u32 bit;
 
-    if ((*(volatile u16 *) 0xCC00206C & 1) == 1) {
+    if ((u32) (*(volatile u16 *) 0xCC00206C & 1) == 1) {
         mode = 2;
     } else {
-        mode = ((*(volatile u16 *) 0xCC002002 >> 2) & 1) != 0;
+        bit = (*(volatile u16 *) 0xCC002002 >> 2) & 1;
+        mode = bit != 0;
     }
     OSRestoreInterrupts(level);
     return mode;
@@ -381,6 +383,20 @@ void fn_802BF030(s32 arg0, s32 arg1) {
         lbl_804A6B90[1] = lbl_8057032D;
         lbl_8057032C = 0;
         fn_802C6AC0(3, &lbl_8057032C, 0x20, fn_802BEE30);
+    }
+}
+
+void fn_802BF070(s32 arg0, s32 arg1) {
+    M2C_UNK fn_802C6AC0(s32, void *, s32, void (*)(s32, s32));
+    extern u8 lbl_804A6B90[];
+    extern u8 lbl_804A6C88[];
+    extern u8 lbl_8057032D;
+
+    if (arg1 == 0) {
+        lbl_804A6B90[2] = lbl_804A6C88[0];
+        lbl_804A6B90[3] = lbl_804A6C88[1];
+        lbl_8057032D = 0;
+        fn_802C6AC0(3, &lbl_8057032D, 0x21, fn_802BF030);
     }
 }
 
