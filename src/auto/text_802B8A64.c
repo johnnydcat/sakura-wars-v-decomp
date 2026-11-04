@@ -1128,6 +1128,35 @@ void fn_802FD5FC(void *arg0) {
     }
 }
 
+ConnEntry *fn_80301CC4(u32 arg0) {
+    extern u8 lbl_804DCBA0[];
+    ConnEntry *conn = (ConnEntry *) (lbl_804DCBA0 + 0x3C);
+    s32 i;
+
+    for (i = 0; i < 4; i++, conn++) {
+        if (conn->state != 0 && conn->handle == arg0) {
+            return conn;
+        }
+    }
+    return NULL;
+}
+
+ConnEntry *fn_80301D54(void) {
+    extern u8 lbl_804DCBA0[];
+    M2C_UNK memset(void *, s32, s32);
+    ConnEntry *conn = (ConnEntry *) (lbl_804DCBA0 + 0x3C);
+    s32 i;
+
+    for (i = 0; i < 4; i++, conn++) {
+        if (conn->state == 0) {
+            memset(conn, 0, sizeof(ConnEntry));
+            conn->self = conn;
+            return conn;
+        }
+    }
+    return NULL;
+}
+
 void fn_80301DC8(ConnEntry *conn) {
     M2C_UNK fn_802D8E00(void *);
 
@@ -2081,12 +2110,13 @@ s32 fn_80312110(s32 arg0) {
 
 void fn_803125F0(void) {
     extern void *__GXData;
-    void *gx = __GXData;
     u32 nrm;
     u32 cols;
     u32 tex;
+    void *gx;
 
     *(volatile u8 *) 0xCC008000 = 8;
+    gx = __GXData;
     *(volatile u8 *) 0xCC008000 = 0x50;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x14);
     *(volatile u8 *) 0xCC008000 = 8;
@@ -2097,11 +2127,11 @@ void fn_803125F0(void) {
     } else {
         nrm = M2C_FIELD(gx, u8 *, 0x524) != 0;
     }
-    cols = (33 - __cntlzw((M2C_FIELD(gx, u32 *, 0x14) >> 13) & 0xF)) >> 1;
-    tex = (33 - __cntlzw(M2C_FIELD(gx, u32 *, 0x18) & 0xFFFF)) >> 1;
+    cols = (u32) (33 - __cntlzw((M2C_FIELD(gx, u32 *, 0x14) >> 13) & 0xF)) >> 1;
+    tex = (u32) (33 - __cntlzw(M2C_FIELD(gx, u32 *, 0x18) & 0xFFFF)) >> 1;
     *(volatile u8 *) 0xCC008000 = 0x10;
     *(volatile u32 *) 0xCC008000 = 0x1008;
-    *(volatile u32 *) 0xCC008000 = cols | (nrm << 2) | (tex << 4);
+    *(volatile u32 *) 0xCC008000 = (tex << 4) | cols | (nrm << 2);
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 
@@ -2559,6 +2589,16 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
 void fn_80314430(s32 arg0) {
     extern void *__GXData;
     ((struct { u8 pad[0x23C]; u32 a : 23; u32 b : 2; u32 c : 7; } *)__GXData)->b = arg0;
+}
+
+void fn_803146F0(void) {
+    extern void *__GXData;
+
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = 0x550003FF;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = 0x560003FF;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
