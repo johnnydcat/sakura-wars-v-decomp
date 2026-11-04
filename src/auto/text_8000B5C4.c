@@ -2083,6 +2083,16 @@ s32 fn_80012E54(s32 arg0, f32 farg0) {
     return val;
 }
 
+M2C_UNK fn_80012EFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_FIELD(arg0, s32 *, 0x50) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x54) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x58) = ((s32 *) arg3)[0];
+    M2C_FIELD(arg0, s32 *, 0x5C) = ((s32 *) arg3)[1];
+    M2C_FIELD(arg0, s32 *, 0x60) = ((s32 *) arg3)[2];
+    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+}
+
 #pragma pop
 
 void fn_80012F2C(void *arg0, s32 arg1) {
