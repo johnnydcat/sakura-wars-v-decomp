@@ -6803,6 +6803,34 @@ void fn_801B2E58(void *arg0) {
     M2C_FIELD(arg0, void **, 0x1EC) = NULL;
 }
 
+#pragma push
+#pragma auto_inline off
+void *fn_801B2FA4(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000FB90(M2C_UNK);
+    u32 fn_8000FCE0(void);
+    M2C_UNK fn_8001A104(void *, s32);
+    M2C_UNK fn_8001BB1C(void *);
+    M2C_UNK fn_8019A2F0(void *, s32);
+    extern u8 lbl_80406AA8[];
+    u32 level;
+
+    if (arg0 != NULL) {
+        level = M2C_FIELD(arg0, u32 *, 0x10C);
+        M2C_FIELD(arg0, void **, 0) = lbl_80406AA8;
+        M2C_FIELD(arg0, void **, 0x18) = lbl_80406AA8 + 0x14;
+        if (level != fn_8000FCE0()) {
+            fn_8000FB90(level);
+        }
+        fn_8001A104((u8 *) arg0 + 0x14, 0);
+        fn_8019A2F0(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma pop
+
 void fn_801B3040(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x144) = 1;
     M2C_FIELD(arg0, s32 *, 0x148) = arg1;
@@ -7973,16 +8001,16 @@ s32 fn_801BEBE8(void *arg0) {
     extern void *lbl_8056FFBC;
     s32 offset;
     s16 base;
-    s32 total;
+    s16 height;
+    s16 width;
     s16 rem;
     s16 pad;
-    s16 height;
     void *cfg;
-    s16 width;
+    s32 total;
 
     offset = M2C_FIELD(arg0, s16 *, 0x8A) + fn_80169618(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x94));
     base = M2C_FIELD(arg0, s16 *, 0x84);
-    total = base + offset + fn_801C0C48(arg0);
+    total = fn_801C0C48(arg0) + (base + offset);
     width = M2C_FIELD(arg0, s16 *, 0x7E);
     height = M2C_FIELD(arg0, s16 *, 0x7C);
     cfg = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
@@ -9052,6 +9080,27 @@ s32 fn_801CC804(s32 arg0) {
         var_r4 = 0;
     }
     return var_r4;
+}
+
+s32 fn_801CC868(s32 arg0, s32 arg1) {
+    s32 fn_801CC084(s32);
+
+    if (arg0 == 0) {
+        return 0;
+    }
+    switch (fn_801CC084(arg1)) {
+    case 0:
+    case 8:
+    case 11:
+        return 2;
+    case 1:
+    case 2:
+    case 4:
+    case 10:
+        return 1;
+    default:
+        return 0;
+    }
 }
 
 #pragma cplusplus on
