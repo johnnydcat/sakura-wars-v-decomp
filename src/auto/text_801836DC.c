@@ -206,6 +206,7 @@ struct StateBase34 {
 };
 
 struct StateActor : StateBase34, StateObj {
+    void ChangeState(s32 state) { SetState(state); }
 };
 
 struct SubObj {
