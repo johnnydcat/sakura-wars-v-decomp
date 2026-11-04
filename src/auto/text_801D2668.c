@@ -62,14 +62,16 @@ void *fn_801D26CC(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 void fn_801D2738(void *arg0) {
-    s32 i;
+    s32 zero;
     void *p;
+    s32 i;
 
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    zero = 0;
+    M2C_FIELD(arg0, s32 *, 0x94) = zero;
     i = 0;
     p = arg0;
     do {
-        M2C_FIELD(p, s32 *, 0x98) = 0;
+        M2C_FIELD(p, s32 *, 0x98) = zero;
         fn_801D299C(arg0, 0, i);
         i += 1;
         p = (s8 *) p + 4;
