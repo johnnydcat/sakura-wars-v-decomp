@@ -19,6 +19,10 @@ struct Obj : ObjBase {
     virtual void slot10();
     virtual void destroy();
 };
+struct DelObj4 {
+    u8 pad[4];
+    virtual ~DelObj4();
+};
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 #pragma cplusplus reset
@@ -1320,10 +1324,11 @@ s32 fn_8000A770(u32 arg0) {
 void *fn_8000A7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 fn_80010EB0();
     M2C_UNK fn_800177E8();
-    extern M2C_UNK lbl_803DCDA0;
+    extern M2C_UNK lbl_803DCDA0[14];
+    u32 flags;
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &lbl_803DCDA0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = lbl_803DCDA0;
     M2C_FIELD(arg0, s32 *, 0) = 0x50494453;
     M2C_FIELD(arg0, s32 *, 0x34) = arg5;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
@@ -1347,7 +1352,9 @@ void *fn_8000A7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     if (arg2 == 0) {
         M2C_FIELD(arg0, s32 *, 0x60) = fn_80010EB0();
     }
-    M2C_FIELD(arg0, s32 *, 4) = 0x80000000;
+    flags = 0;
+    flags |= 0x80000000;
+    M2C_FIELD(arg0, u32 *, 4) = flags;
     return arg0;
 }
 #pragma use_lmw_stmw reset
