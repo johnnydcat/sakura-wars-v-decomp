@@ -3899,6 +3899,17 @@ s32 fn_801C113C(void) {
     return *fn_801C116C() != 0;
 }
 
+s32 *fn_801C116C(void *arg0) {
+    extern void *lbl_8056FFBC;
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    if (temp_r3 != NULL) {
+        return (s32 *) (M2C_FIELD(temp_r3, s32 *, 0x20) + (M2C_FIELD(arg0, s32 *, 0x454) * 0x17C));
+    }
+    return NULL;
+}
+
 s32 fn_801C128C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xAC) & 4) {
         return 1;
