@@ -232,26 +232,25 @@ void fn_801FCCD0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
 }
 
-void fn_801FCCDC(void *arg0, s32 arg1, s16 arg2) {
+void fn_801FCCDC(Table801FCCDC *arg0, s32 arg1, s16 arg2) {
     void fn_800179FC(void *, const char *, ...);
     extern const char lbl_803C8D50[];
-    Entry801FCCDC *entries = (Entry801FCCDC *) ((u8 *) arg0 + 0xEC);
     s32 i;
 
-    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0xE8); i++) {
-        if (arg1 == entries[i].id) {
-            entries[i].value = arg2;
+    for (i = 0; i < arg0->count; i++) {
+        if (arg1 == arg0->entries[i].id) {
+            arg0->entries[i].value = arg2;
             return;
         }
     }
-    if (M2C_FIELD(arg0, s32 *, 0xE8) >= 0x40) {
+    if (arg0->count >= 0x40) {
         fn_800179FC(arg0, lbl_803C8D50 + 0x47);
         return;
     }
-    entries[M2C_FIELD(arg0, s32 *, 0xE8)].id = arg1;
-    entries[M2C_FIELD(arg0, s32 *, 0xE8)].value = arg2;
-    entries[M2C_FIELD(arg0, s32 *, 0xE8)].extra = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) += 1;
+    arg0->entries[arg0->count].id = arg1;
+    arg0->entries[arg0->count].value = arg2;
+    arg0->entries[arg0->count].extra = 0;
+    arg0->count += 1;
 }
 
 void fn_801FCD78(void *arg0, s32 arg1) {
