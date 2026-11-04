@@ -1087,6 +1087,15 @@ s32 fn_803935F0(s32 arg0, s32 arg1) {
     return 1;
 }
 
+s32 fn_80393610(s32 arg0) {
+    extern s32 lbl_8056DE40[5];
+
+    lbl_8056DE40[0] = arg0;
+    lbl_8056DE40[1] = 0;
+    lbl_8056DE40[3] = 0;
+    return 1;
+}
+
 void fn_80393700(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
     M2C_UNK fn_80393630(s32, f32, f32, f32, f32, f32);
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
