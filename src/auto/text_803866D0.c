@@ -1629,6 +1629,23 @@ void fn_8039CEBC(void) {
     fn_8039B2D0(1);
 }
 
+void fn_8039D2CC(s32 arg0, f32 farg0, f32 farg1) {
+    extern u8 lbl_8056E4A0[720];
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+    u8 *p = lbl_8056E4A0;
+    if (arg0 == 0) {
+        M2C_FIELD(p, f32 *, 0x20) = farg0;
+        M2C_FIELD(p, f32 *, 0x24) = farg1;
+    } else if (arg0 == 1) {
+        M2C_FIELD(p, f32 *, 0x30) = farg0;
+        M2C_FIELD(p, f32 *, 0x34) = farg1;
+    } else {
+        M2C_FIELD(p, f32 *, 0x40) = farg0;
+        M2C_FIELD(p, f32 *, 0x44) = farg1;
+    }
+    fn_8039B2D0(1);
+}
+
 void fn_8039D30C(f64 farg0) {
     extern s32 lbl_8056E020[];
     extern f32 lbl_80575AC4;
