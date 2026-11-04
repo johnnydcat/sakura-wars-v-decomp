@@ -7504,7 +7504,7 @@ void fn_8024E944(void) {
 }
 
 void fn_8024E948(void) {
-    M2C_UNK fn_80287BC4();
+    void fn_80287BC4();
     fn_80287BC4();
 }
 
