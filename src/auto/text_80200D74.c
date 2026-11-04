@@ -352,6 +352,7 @@ void fn_8020226C(void) {
         fn_80202154((void *) lbl_80570040);
     }
 }
+#pragma dont_inline off
 
 void *fn_80202344(void *arg0, s32 arg1) {
     M2C_UNK fn_8020244C(void *);
