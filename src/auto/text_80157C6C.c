@@ -98,10 +98,15 @@ void fn_8015C054(void *arg0) {
     M2C_FIELD(temp_r3, u16 *, 0x128) &= 0xBFFF;
 }
 
-void fn_8015C388(void) {
-    extern M2C_UNK lbl_80402718[];
+typedef struct FlagSlot {
+    u8 pad00[0x1C];
+    s32 flag;
+} FlagSlot;
 
-    M2C_FIELD(lbl_80402718, s32 *, 0x3C) = 0;
+extern FlagSlot lbl_80402718[5];
+
+void fn_8015C388(void) {
+    lbl_80402718[1].flag = 0;
 }
 
 void *fn_8015CC40(void *arg0, s32 arg1) {
