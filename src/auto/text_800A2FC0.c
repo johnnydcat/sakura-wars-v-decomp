@@ -1790,11 +1790,11 @@ void fn_800BDB84(s32 arg0) {
 }
 #pragma dont_inline off
 void fn_800BDBA0(s32 arg0) {
-    M2C_UNK fn_800BDAA0(s32, s32);
+    void fn_800BDAA0(void *, s32);
     extern s32 lbl_8056FE88;
 
     if (lbl_8056FE88 != 0) {
-        fn_800BDAA0(lbl_8056FE88, arg0);
+        fn_800BDAA0((void *) lbl_8056FE88, arg0);
     }
 }
 
