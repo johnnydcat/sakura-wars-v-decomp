@@ -1198,17 +1198,15 @@ void fn_801EB190(void *arg0) {
 #pragma use_lmw_stmw reset
 
 void fn_801EB34C(void *arg0) {
-    M2C_UNK fn_801EC764(void *, s32, s32);
+    M2C_UNK fn_801EC764(void *, s32);
     M2C_UNK fn_803AC664(void *, void *, ...);
     extern u8 lbl_803C6320[];
-    s32 zero;
 
-    zero = 0;
-    M2C_FIELD(arg0, s32 *, 0x460) = zero;
+    M2C_FIELD(arg0, s32 *, 0x460) = 0;
     M2C_FIELD(arg0, s32 *, 0x45C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x478) = zero;
-    M2C_FIELD(arg0, s32 *, 0x47C) = zero;
-    fn_801EC764(arg0, -1, zero);
+    M2C_FIELD(arg0, s32 *, 0x478) = 0;
+    M2C_FIELD(arg0, s32 *, 0x47C) = 0;
+    fn_801EC764(arg0, -1);
     fn_803AC664((u8 *) arg0 + 0x4FC, &lbl_803C6320[0x22B]);
     fn_803AC664((u8 *) arg0 + 0x4F8, &lbl_803C6320[0x22B]);
 }
