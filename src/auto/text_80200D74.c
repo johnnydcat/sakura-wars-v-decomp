@@ -1,6 +1,17 @@
 /* Functions from 0x80200D74 to 0x802055AC, found by decomp-toolkit. */
 #include "common.h"
 
+void fn_80200D74(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_80205688(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x114);
+    if (temp_r3 != 0) {
+        fn_80205688(temp_r3, arg0);
+    }
+}
+
 void fn_80200E74(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80213264(void *, s32);
