@@ -3044,6 +3044,23 @@ void *fn_8019FCAC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+M2C_UNK fn_8019FD04(s32 arg0) {
+    void *fn_8001787C(s32);
+    void *fn_8019FD64(void *, s32);
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    extern void *lbl_8056FFC8;
+    extern const char lbl_803C2A58[];
+    void *obj;
+
+    obj = fn_8001787C(0x7C);
+    if (obj != NULL) {
+        obj = fn_8019FD64(obj, arg0);
+    }
+    lbl_8056FFC8 = obj;
+    fn_8000ECA8(lbl_803C2A58);
+    return (M2C_UNK) lbl_8056FFC8;
+}
+
 void fn_8019FE9C(void *arg0) {
     M2C_UNK fn_8019FEE4();
     M2C_UNK fn_80372EEC(const char *);
@@ -3382,6 +3399,16 @@ s32 fn_801A16F8(s32 arg0, s32 arg1, s32 arg2) {
     }
     return 0;
 }
+
+s32 fn_801A1818(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
+    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
+
+    if (GetUnk9C() == NULL) {
+        return -1;
+    }
+    return fn_801A0C20(M2C_FIELD(GetUnk9C(), s32 *, 0x48), arg0, arg1, arg2, arg3, farg0);
+}
+#pragma dont_inline on
 
 void fn_801A187C(void) {
 
@@ -5362,8 +5389,8 @@ s32 fn_801C0B18(const void *arg0) {
 #pragma push
 #pragma dont_inline off
 s32 fn_801C0B58(void *arg0) {
+    typedef struct { s32 unk0[4]; } Entry;
     extern void *lbl_8056FFBC;
-    s32 index;
 
     if (fn_8019F8C0((u8 *) arg0 + 0x34) <= 2) {
         return 0;
@@ -5371,8 +5398,7 @@ s32 fn_801C0B58(void *arg0) {
     if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
         return 0;
     }
-    index = fn_801C0B18(arg0);
-    return M2C_FIELD(lbl_8056FFBC, u8 **, 0x50)[index * 0x10 + 0x224 - 0x224] ? 0 : 0;
+    return M2C_FIELD(M2C_FIELD(lbl_8056FFBC, Entry **, 0x50) + fn_801C0B18(arg0), s32 *, 0x224);
 }
 #pragma pop
 s32 fn_801C0BD0(void *arg0) {
