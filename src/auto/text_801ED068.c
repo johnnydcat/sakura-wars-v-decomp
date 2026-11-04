@@ -13,19 +13,27 @@ typedef struct VObject {
     VTable *vtable;
 } VObject;
 
+static inline void VObject_destroy(VObject *obj) {
+    obj->vtable->destroy(obj);
+}
+
+static inline u64 VObject_get(VObject *obj) {
+    return obj->vtable->get(obj);
+}
+
 void *fn_801ED4F0(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, M2C_UNK);
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_8001788C(void *, const char *, ...);
     extern const char lbl_803C66C8[];
-    extern M2C_UNK lbl_80408950;
-    void *temp_r0;
+    extern u8 lbl_80408950[];
+    VObject *temp_r0;
 
     if (arg0 != NULL) {
-        temp_r0 = M2C_FIELD(arg0, void **, 0x34);
-        M2C_FIELD(arg0, M2C_UNK **, 0x10) = &lbl_80408950;
+        temp_r0 = M2C_FIELD(arg0, VObject **, 0x34);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_80408950;
         if (temp_r0 != NULL) {
-            M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x10), M2C_UNK (**)(void *), 0x34)(temp_r0);
+            temp_r0->vtable->destroy(temp_r0);
             M2C_FIELD(arg0, void **, 0x34) = NULL;
         }
         fn_8001788C(arg0, lbl_803C66C8 + 0x100);
@@ -38,14 +46,14 @@ void *fn_801ED4F0(void *arg0, s32 arg1) {
 }
 
 s32 fn_801EDA78(void *arg0) {
-    void *fn_8006418C(void *, s32);
+    VObject *fn_8006418C(void *, s32);
     s32 fn_800B4718(u64 *);
     void *temp = M2C_FIELD(arg0, void **, 0x34);
     u64 sp8;
 
     if (temp != NULL) {
-        void *obj = fn_8006418C(temp, 3);
-        sp8 = M2C_FIELD(M2C_FIELD(obj, void **, 0x10), u64 (**)(void *), 0x3C)(obj);
+        VObject *obj = fn_8006418C(temp, 3);
+        sp8 = obj->vtable->get(obj);
         return fn_800B4718(&sp8) != 0;
     }
     return 0;
