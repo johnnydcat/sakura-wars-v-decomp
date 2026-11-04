@@ -488,6 +488,22 @@ void fn_801658C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80165F88(s32 arg0, s32 arg1) {
+    extern const char lbl_803C0978[];
+    VChild **slot;
+
+    slot = (VChild **) (arg0 + arg1 * 4 + 0x5C);
+    if (*slot != 0) {
+        fn_8000ECA8(lbl_803C0978 + 0xEE);
+    }
+    if (*slot != 0) {
+        (*slot)->destroy();
+        *slot = 0;
+    }
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 void fn_801660D4(s32 arg0) {
@@ -871,7 +887,7 @@ s32 fn_80169784(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-
+#pragma dont_inline off
 s32 fn_801697F4(s32 arg0, s32 arg1) {
     void *fn_801691DC(s32, s32);
     void *fn_801692F4();
@@ -1418,6 +1434,37 @@ void fn_80174CD8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFF7F);
 }
 
+void fn_80174CE8(void *arg0) {
+    M2C_UNK fn_8016F954(s32);
+    M2C_UNK fn_80173150(void *);
+    extern void *lbl_8056FF88;
+    void *mgr;
+    void *obj;
+    void *owner;
+    void *result;
+
+    if (lbl_8056FF88 != NULL) {
+        mgr = M2C_FIELD(lbl_8056FF88, void **, 0x88);
+    } else {
+        mgr = NULL;
+    }
+    obj = M2C_FIELD(mgr, void **, 0x80);
+    if (obj == NULL) {
+        result = NULL;
+    } else {
+        owner = M2C_FIELD(obj, void **, 0x1D4);
+        if (owner != NULL) {
+            result = M2C_FIELD((u8 *) owner + M2C_FIELD(owner, s32 *, 0x344) * 4, void **, 0x1B8);
+        } else {
+            result = NULL;
+        }
+    }
+    fn_8016FB80(2);
+    fn_8016F954(M2C_FIELD(result, s32 *, 0x90));
+    fn_80173150(arg0);
+}
+#pragma dont_inline reset
+
 #pragma dont_inline on
 void fn_80174D80(void) {
     void fn_8016FB80(M2C_UNK);
@@ -1503,6 +1550,35 @@ s32 fn_801750D8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, void **, 0x74) = temp_r3;
     return 1;
 }
+
+#pragma use_lmw_stmw on
+void fn_8017515C(void *arg0, u32 arg1) {
+    M2C_UNK fn_80145804(s32, void *);
+    M2C_UNK fn_8037D388(s32, void *, s32);
+    extern s32 lbl_8056FF9C;
+    void *prev;
+    void *e;
+    void *next;
+
+    prev = NULL;
+    e = M2C_FIELD(arg0, void **, 0x74);
+    while (e != NULL) {
+        next = M2C_FIELD(e, void **, 4);
+        if (M2C_FIELD(e, u32 *, 0) == arg1) {
+            if (prev != NULL) {
+                M2C_FIELD(prev, void **, 4) = next;
+            } else {
+                M2C_FIELD(arg0, void **, 0x74) = next;
+            }
+            fn_80145804(M2C_FIELD(e, s32 *, 0), arg0);
+            fn_8037D388(lbl_8056FF9C, e, 0);
+        } else {
+            prev = e;
+        }
+        e = next;
+    }
+}
+#pragma use_lmw_stmw reset
 
 void fn_801751E8(void *arg0) {
     M2C_UNK fn_80145804(s32, void *);
