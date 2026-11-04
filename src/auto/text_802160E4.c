@@ -5612,6 +5612,15 @@ s32 fn_80279A54(void) {
 }
 
 void fn_80279E98(void *arg0) {
+    extern SavedState lbl_80489F58;
+    M2C_UNK memcpy();
+
+    lbl_80489F58.info = *(SavedInfo *) ((u8 *) arg0 + 0x2780);
+    memcpy(lbl_80489F58.unk28, (u8 *) arg0 + 0x27A4, 8);
+    memcpy(lbl_80489F58.unk30, (u8 *) arg0 + 0x27AC, 0x40);
+    lbl_80489F58.unk70 = M2C_FIELD(arg0, s32 *, 0x38F8);
+    lbl_80489F58.unk74 = M2C_FIELD(arg0, s32 *, 0x38FC);
+    lbl_80489F58.unk78 = M2C_FIELD(arg0, s32 *, 0x3900);
 }
 
 void fn_80279F54(s32 base, s32 width, s32 height, void *arg3) {
@@ -7377,7 +7386,7 @@ void fn_80289068(void) {
 }
 
 void fn_8028906C(void) {
-    M2C_UNK fn_8028909C();
+    void fn_8028909C();
     fn_8028909C();
 }
 
