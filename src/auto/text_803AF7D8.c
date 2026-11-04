@@ -48,10 +48,7 @@ typedef struct {
 static inline s32 FlagObjReady(FlagObj *obj) {
     u32 flags = M2C_FIELD(obj, u32 *, 4);
 
-    if ((flags & 0x80000000) && !(flags & 0x10000000) && (M2C_FIELD(M2C_FIELD(obj, void **, 0x2C), u32 *, 4) & 0x08000000)) {
-        return 1;
-    }
-    return 0;
+    return (flags & 0x80000000) && !(flags & 0x10000000) && (M2C_FIELD(M2C_FIELD(obj, void **, 0x2C), u32 *, 4) & 0x08000000);
 }
 void fn_803B1DF0(VStream *, void *);
 void fn_803B1E60(VStream *, void *);
