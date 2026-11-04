@@ -15879,12 +15879,12 @@ s32 fn_80145A5C(void *const *arg0, void *arg1) {
 }
 
 s32 fn_80145AB0(void *const *arg0, s32 arg1) {
-    void *var_r5;
     void *obj;
+    void *var_r5;
 
     for (var_r5 = *arg0; var_r5 != NULL; var_r5 = M2C_FIELD(var_r5, void **, 4)) {
         obj = *(void **) var_r5;
-        if (M2C_FIELD(obj, u8 *, 0x84) == 2 && (arg1 & M2C_FIELD(obj, s32 *, 0x78))) {
+        if ((s32) M2C_FIELD(obj, u8 *, 0x84) == 2 && (arg1 & M2C_FIELD(obj, s32 *, 0x78))) {
             return 1;
         }
     }
