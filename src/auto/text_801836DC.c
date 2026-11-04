@@ -863,7 +863,8 @@ s32 fn_801867E0(void *arg0, s32 *arg1) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_801869F4(void *arg0) {
+extern "C" void fn_801869F4(void *arg0) {
+    DelObj4 *obj;
     s32 zero;
     u32 i;
 
@@ -871,8 +872,9 @@ extern "C" M2C_UNK fn_801869F4(void *arg0) {
     if (M2C_FIELD(arg0, DelObj4 ***, 0x54) != NULL) {
         for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x5C); i++) {
             if ((M2C_FIELD(arg0, u32 **, 0x58)[i] >> 24) == 0) {
-                if (M2C_FIELD(arg0, DelObj4 ***, 0x54)[i] != NULL) {
-                    delete M2C_FIELD(arg0, DelObj4 ***, 0x54)[i];
+                obj = M2C_FIELD(arg0, DelObj4 ***, 0x54)[i];
+                if (obj != NULL) {
+                    delete obj;
                     M2C_FIELD(arg0, s32 **, 0x54)[i] = zero;
                 }
             }
@@ -5626,10 +5628,7 @@ s32 fn_801ACB50(void *arg0, void *arg1) {
     if (fn_801C0458(arg0, arg1) == 0) {
         return 0;
     }
-    if (!(M2C_FIELD(arg1, s32 *, 0x54) & 0x2000)) {
-        return 0;
-    }
-    return (M2C_FIELD(arg1, s32 *, 0xAC) & 0x901) == 0;
+    return Actor_IsFlagClear(arg1);
 }
 
 void fn_801ACBC8(void *arg0) {
@@ -6743,10 +6742,10 @@ s32 fn_801BD224(void *arg0) {
     s32 temp_r31;
     void *var_r3;
 
-    if ((M2C_FIELD(arg0, s32 *, 0xB4) & 0x10) != 0) {
+    if (M2C_FIELD(arg0, u32 *, 0xB4) & 0x10) {
         return 1;
     }
-    M2C_FIELD(arg0, s32 *, 0xB4) = (s32) (M2C_FIELD(arg0, s32 *, 0xB4) | 0x10);
+    M2C_FIELD(arg0, s32 *, 0xB4) |= 0x10;
     temp_r31 = fn_801CD344(M2C_FIELD(arg0, s32 *, 0x21C), 4);
     var_r3 = fn_8001787C(0x58);
     if (var_r3 != NULL) {
