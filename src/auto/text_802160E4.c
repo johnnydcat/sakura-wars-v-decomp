@@ -585,6 +585,14 @@ void TRKUARTInterruptHandler(void) {
 
 }
 
+M2C_UNK fn_802257E8(void) {
+    if (TRK_Use_BBA == 0) {
+        if (gDBCommTable.unk4 != NULL) {
+            gDBCommTable.unk4();
+        }
+    }
+}
+
 s32 fn_80225814(void) {
     return gDBCommTable.unkC();
 }
@@ -5774,6 +5782,11 @@ s32 fn_8028553C(void *arg0, s32 arg1, s32 *arg2) {
     *out = fn_802824F0(M2C_FIELD(arg0, s32 *, 4) + 0x12,
                        fn_80282748(0x12, 0x14),
                        M2C_FIELD(arg0, s32 *, 4));
+    return 1;
+}
+
+s32 fn_8028559C(void *arg0, s32 *arg1) {
+    *arg1 = 0;
     return 1;
 }
 
