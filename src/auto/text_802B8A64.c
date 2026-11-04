@@ -1338,6 +1338,32 @@ void fn_802FD5FC(void *arg0) {
     }
 }
 
+void *fn_802FFE10(void *arg0, const void *addr) {
+    void *memcpy(void *, const void *, u32);
+    void *node;
+    void *cur;
+    void *next;
+
+    if (M2C_FIELD(arg0, u32 *, 4) < 0x14) {
+        return NULL;
+    }
+    node = M2C_FIELD(arg0, void **, 0x68);
+    M2C_FIELD(arg0, u32 *, 4) -= 0x14;
+    M2C_FIELD(arg0, void **, 0x68) = (u8 *) node + 0x14;
+    M2C_FIELD(node, void **, 0) = NULL;
+    M2C_FIELD(node, void **, 4) = NULL;
+    memcpy((u8 *) node + 0xC, addr, 6);
+    cur = M2C_FIELD(arg0, void **, 8);
+    if (cur == NULL) {
+        M2C_FIELD(arg0, void **, 8) = node;
+    } else {
+        for (; (next = M2C_FIELD(cur, void **, 4)) != NULL; cur = next) {
+        }
+        M2C_FIELD(cur, void **, 4) = node;
+    }
+    return node;
+}
+
 void fn_80300DD4(ConnEntry *conn, u16 status) {
     M2C_UNK fn_802F185C(u16);
     void fn_80301DC8(ConnEntry *);
