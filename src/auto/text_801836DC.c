@@ -4037,6 +4037,16 @@ void *fn_801AE838(void *arg0, void *arg1) {
     return arg0;
 }
 
+void fn_801AE8A8(void *arg0) {
+    M2C_UNK fn_801AB3E8(s32);
+    void fn_801AF46C(void);
+
+    if (M2C_FIELD(arg0, s32 *, 0x48) == 3) {
+        fn_801AF46C();
+    }
+    fn_801AB3E8((s32) arg0);
+}
+
 extern u8 lbl_80406940[];
 void *fn_801AED48(void *arg0) {
     M2C_UNK fn_801AB1EC();
