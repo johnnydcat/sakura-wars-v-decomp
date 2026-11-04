@@ -1528,6 +1528,7 @@ void fn_80174CE8(void *arg0) {
     fn_8016F954(M2C_FIELD(result, s32 *, 0x90));
     fn_80173150(arg0);
 }
+#pragma dont_inline off
 #pragma dont_inline reset
 
 #pragma dont_inline on
