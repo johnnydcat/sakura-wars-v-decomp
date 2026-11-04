@@ -5949,7 +5949,7 @@ extern "C" void fn_800C23C0(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 void fn_800C2438(void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800C26B8(void *, s32, s32);
+    void fn_800C26B8(void *, s32, s32);
     M2C_UNK fn_80379D08(const char *, ...);
     extern const u8 lbl_803B97A8[];
     char buf[0x28];
