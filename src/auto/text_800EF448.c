@@ -15816,6 +15816,25 @@ s32 fn_80145AB0(void *const *arg0, s32 arg1) {
     return 0;
 }
 
+s32 fn_80145AF0(void *const *arg0, s32 arg1) {
+    void *fn_8019F1A4(s32, s32);
+    extern s32 lbl_8056FFBC;
+    void *node;
+    void *obj;
+    void *found;
+
+    for (node = *arg0; node != NULL; node = M2C_FIELD(node, void **, 4)) {
+        obj = *(void **) node;
+        if (M2C_FIELD(obj, s8 *, 0x84) == 0 && M2C_FIELD(obj, s16 *, 0x82) >= 0) {
+            found = fn_8019F1A4(lbl_8056FFBC + 0x64, M2C_FIELD(obj, s16 *, 0x82));
+            if (found != NULL && arg1 == M2C_FIELD(found, s32 *, 0x45C)) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 s32 fn_80145B7C(void *const *arg0, s32 arg1, s32 arg2, u32 arg3) {
     void *fn_8019F1A4(s32, s32);
