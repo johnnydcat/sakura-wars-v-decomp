@@ -7891,12 +7891,13 @@ void *fn_800ED068(void *arg0, s32 arg1) {
 }
 
 s32 fn_800ED0C0(u32 arg0) {
-    u32 i;
+    s32 i;
     s32 mask;
 
     mask = 0;
-    for (i = arg0; i > 0; i--) {
-        mask = (mask << 1) | 1;
+    for (i = 0; i < arg0; i++) {
+        mask <<= 1;
+        mask |= 1;
     }
     return mask;
 }
