@@ -2115,6 +2115,14 @@ s32 fn_800BDF8C(void *arg0) {
     return 1;
 }
 
+void fn_800BDFE0(void *arg0) {
+    M2C_UNK fn_800BE044();
+
+    if (M2C_FIELD(arg0, s32 *, 0x18) == 0 && M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        fn_800BE044(arg0);
+    }
+}
+
 void fn_800BF2A4(void) {
     M2C_UNK fn_800BF56C();
     fn_800BF56C();
