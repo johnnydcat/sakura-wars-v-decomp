@@ -1561,6 +1561,23 @@ void fn_80310530(void) {
     fn_8033C110();
 }
 
+s32 fn_80310540(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_8033C050(s32, M2C_UNK *, void *);
+    void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
+    extern M2C_UNK _isfsFuncCb[];
+    extern s32 hId_805705BC;
+    void *temp_r3;
+
+    temp_r3 = iosAllocAligned(hId_805705BC, 0x140, 0x20);
+    if (temp_r3 == NULL) {
+        return -0x76;
+    }
+    M2C_FIELD(temp_r3, s32 *, 0x100) = arg1;
+    M2C_FIELD(temp_r3, s32 *, 0x104) = arg2;
+    M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
+    return fn_8033C050(arg0, _isfsFuncCb, temp_r3);
+}
+
 s32 fn_803105D0(s32 arg0, s32 arg1) {
     s32 IOS_IoctlAsync(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, void *);
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
@@ -2183,17 +2200,17 @@ void fn_803171C0(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg
 
 void fn_803171F0(void *arg0) {
     extern void *__GXData;
-    void *gx = __GXData;
-    __vec2x32float__ a;
-    __vec2x32float__ b;
+    struct V { __vec2x32float__ a, b, c; } *dst = arg0;
     __vec2x32float__ c;
+    __vec2x32float__ b;
+    __vec2x32float__ a;
 
-    a = *(__vec2x32float__ *) ((char *) gx + 0x544);
-    b = *(__vec2x32float__ *) ((char *) gx + 0x54C);
-    c = *(__vec2x32float__ *) ((char *) gx + 0x554);
-    *(__vec2x32float__ *) arg0 = a;
-    *(__vec2x32float__ *) ((char *) arg0 + 8) = b;
-    *(__vec2x32float__ *) ((char *) arg0 + 0x10) = c;
+    a = M2C_FIELD(__GXData, __vec2x32float__ *, 0x544);
+    b = M2C_FIELD(__GXData, __vec2x32float__ *, 0x54C);
+    c = M2C_FIELD(__GXData, __vec2x32float__ *, 0x554);
+    dst->a = a;
+    dst->b = b;
+    dst->c = c;
 }
 
 void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
