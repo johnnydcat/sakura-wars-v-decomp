@@ -6,6 +6,24 @@ volatile u32 __IPCRegs[8] : 0xCD000000;
 
 extern u8 Scb_804EE300[84];
 
+extern u8 ConfBuf_804EF2E0[];
+extern u32 ItemIDOffsetTblOffset_80570818;
+extern u32 lbl_80570814;
+
+static inline s32 SCFindItemInline(u8 *item, u32 id) {
+    s32 fn_80357C40(void *, u8 *);
+    u8 *base = ConfBuf_804EF2E0;
+    u16 offset;
+
+    if (id < lbl_80570814 && ItemIDOffsetTblOffset_80570818 != 0) {
+        offset = ((u16 *) (base + ItemIDOffsetTblOffset_80570818))[-(s32) id];
+        if (offset != 0) {
+            return fn_80357C40(base + *(u16 *) (base + offset), item);
+        }
+    }
+    return 0;
+}
+
 typedef struct AlarmEntry {
     u8 pad0[8];
     s32 unk8;
@@ -7908,6 +7926,41 @@ void fn_80362498(void) {
         fn_803629D8(var_r31);
         var_r31 = M2C_FIELD(var_r31, void **, 0x18);
     }
+}
+
+M2C_UNK fn_803624D8(Obj80362 *arg0, s32 arg1) {
+    M2C_UNK fn_80362720(Obj80362 *, s32);
+    M2C_UNK fn_8037EEDC(void *, s32, s32);
+    M2C_UNK fn_8039EBF0(void *, s32);
+    extern u8 lbl_80438AE0[];
+    extern s32 lbl_805709A4;
+    s32 zero = 0;
+
+    M2C_FIELD(arg0, s32 *, 4) = zero;
+    arg0->unk0 = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 8) = zero;
+    M2C_FIELD(arg0, s32 *, 0xC) = zero;
+    arg0->unk10 = lbl_80438AE0;
+    fn_8035DF8C((Cfg8035DF8C *) arg0->unkD0);
+    arg0->unk14 = (Obj80362 *) zero;
+    arg0->unk0 = 0x564E4548;
+    arg0->unk18 = (Obj80362 *) lbl_805709A4;
+    if (lbl_805709A4 != 0) {
+        ((Obj80362 *) lbl_805709A4)->unk14 = arg0;
+    }
+    lbl_805709A4 = (s32) arg0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    fn_8039EBF0(arg0->unk2C, 0x40);
+    arg0->unk190 = NULL;
+    arg0->unk194 = 0;
+    arg0->unk198 = 0;
+    arg0->unk19C = NULL;
+    arg0->unk1A0 = 0;
+    arg0->unk1B0 = 0;
+    fn_8037EEDC(arg0->unk1B4, 0, 0x40);
+    fn_80362720(arg0, arg1);
+    return (M2C_UNK) arg0;
 }
 
 M2C_UNK fn_803625BC(Obj80362 *arg0, s32 arg1) {
