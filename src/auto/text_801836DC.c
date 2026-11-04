@@ -1258,13 +1258,21 @@ extern "C" void fn_80196A94(ActorVt *arg0) {
     }
 }
 
+static void fn_80197728(void *arg0);
+
 void fn_80197718(void *arg0, s32 arg1) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
     if (arg1 == 0x1E) {
-        M2C_FIELD(arg0, s32 *, 0x60) = 1;
-        fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
+        fn_80197728(arg0);
     }
 }
+
+#pragma dont_inline on
+static void fn_80197728(void *arg0) {
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_FIELD(arg0, s32 *, 0x60) = 1;
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
+}
+#pragma dont_inline off
 
 #pragma cplusplus reset
 
