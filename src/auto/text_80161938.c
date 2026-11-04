@@ -819,6 +819,19 @@ s32 fn_80169180(s32 arg0, s32 arg1) {
     return arg0 + (var_r0 * 0x10) + 0x258;
 }
 
+s32 fn_801697F4(s32 arg0, s32 arg1) {
+    void *fn_801691DC(s32, s32);
+    void *fn_801692F4();
+    s32 fn_801CC084(s32);
+    if (arg1 == 1) {
+        return M2C_FIELD(fn_801692F4(), s32 *, 0xC);
+    }
+    if (fn_801CC084(arg1) == 0) {
+        return M2C_FIELD(fn_801691DC(arg0, arg1), s32 *, 0x0);
+    }
+    return 0;
+}
+
 s32 fn_80169864(s32 arg0, s32 arg1) {
     void *fn_801691DC(s32, s32);
     void *fn_801692F4();
