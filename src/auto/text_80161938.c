@@ -1255,6 +1255,24 @@ void fn_80175CB0(void *arg0, s32 arg1, s32 arg2) {
     fn_800605F0(M2C_FIELD(arg0, s32 **, 0x108)[arg2]);
 }
 
+s32 fn_80175CC0(void *arg0, s32 arg1, u32 arg2) {
+    typedef struct {
+        s32 *items;
+        u32 count;
+    } Table;
+    Table *t;
+
+    t = M2C_FIELD(arg0, Table **, 0x114);
+    if (t == NULL) {
+        return 0;
+    }
+    t = &t[arg1];
+    if (arg2 >= t->count) {
+        return 0;
+    }
+    return t->items[arg2] + 4;
+}
+
 void fn_80175D84(s32 arg0) {
     M2C_UNK fn_80175D04(s32);
     fn_80175D04(arg0 - 0x34);
