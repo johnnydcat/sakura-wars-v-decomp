@@ -151,6 +151,20 @@ void fn_803251F0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+void fn_80325210(void *arg0) {
+    M2C_UNK fn_803427E0(s32, s32);
+    extern s32 lbl_804E73B8[];
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
+    if (temp_r4 != 0) {
+        fn_803427E0(lbl_804E73B8[0], temp_r4);
+        M2C_FIELD(arg0, s32 *, 4) = 0;
+        M2C_FIELD(arg0, s8 *, 0) = 0;
+        M2C_FIELD(arg0, s8 *, 1) = 0;
+    }
+}
+
 void fn_80325260(void *arg0, u8 arg1) {
     s32 fn_803427D0(s32, s32);
     M2C_UNK fn_803427E0(s32, s32);
@@ -567,23 +581,24 @@ extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus on
 extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
-    struct It { void **p; } it, end;
     void *ret;
     void *child;
+    void **head;
+    void **p;
 
     child = M2C_FIELD(arg0, void **, 0x28);
     if (child != NULL && fn_80325150((char *) child + 4, arg1) != 0) {
         return M2C_FIELD(arg0, void **, 0x28);
     }
     if (arg2 != 0) {
-        end.p = (void **) ((char *) arg0 + 0x14);
-        it.p = (void **) *end.p;
-        while (it.p != end.p) {
-            ret = ((VObj80326 *) ((char *) it.p - 4))->s14(arg1, 1);
+        p = M2C_FIELD(arg0, void ***, 0x14);
+        head = (void **) ((char *) arg0 + 0x14);
+        while (p != head) {
+            ret = ((VObj80326 *) ((char *) p - 4))->s14(arg1, 1);
             if (ret != NULL) {
                 return ret;
             }
-            it.p = (void **) *it.p;
+            p = (void **) *p;
         }
     }
     return NULL;
