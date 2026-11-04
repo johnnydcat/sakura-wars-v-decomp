@@ -2447,6 +2447,30 @@ void *fn_80372504(void *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+#pragma dont_inline on
+void *fn_8037253C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_8036A57C(s32, s32);
+    extern u8 lbl_80439370[];
+    extern u8 lbl_803DF4E0[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439370;
+        if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+            fn_8036A57C(3, 0x37);
+        }
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma dont_inline reset
+
 void fn_803725D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8037D2CC(s32, s32, s32);
     void *fn_8037CF7C(s32, s32);
