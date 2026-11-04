@@ -2821,6 +2821,14 @@ void *fn_800F9D34(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800F9DA0(void *arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_801996B0(void *);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0xC351);
+    fn_801996B0(arg0);
+}
+
 void *fn_800FA2E8(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
