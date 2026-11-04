@@ -94,6 +94,28 @@ void fn_80163DE8(s32 arg0, s32 arg1) {
     fn_80161BC0((void *) (arg0 - 0x34), arg1);
 }
 
+void *fn_80163F20(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_800177E8(void *);
+    void fn_801644C4(void *, s32);
+    M2C_UNK fn_8019A248(s32, s32);
+    extern u8 lbl_804033D0[];
+    extern void *lbl_8056FF28;
+
+    fn_800177E8(arg0);
+    fn_8019A248((s32) arg0 + 0x34, arg2);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_804033D0;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_804033D0 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4E534153;
+    lbl_8056FF28 = arg0;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    fn_801644C4(arg0, 1);
+    return arg0;
+}
+
 #pragma dont_inline on
 void *fn_80163FB0(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
