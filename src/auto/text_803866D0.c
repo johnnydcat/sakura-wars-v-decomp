@@ -271,16 +271,16 @@ void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
         if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
             slot = (Slot *)(arg0 + 0x20);
             obj = arg2;
-            i = 0;
             cur = slot;
+            i = 0;
             do {
                 if (slot->a != 0 && fn_80392878(M2C_FIELD(*obj, s32 *, 0x10)) != 0) {
                     fn_803886F0(*obj, count, (s32)cur, arg3, i, arg4);
                 }
                 i++;
-                obj++;
-                cur++;
                 slot++;
+                cur++;
+                obj++;
             } while (i < 3);
         }
     }
@@ -1308,6 +1308,11 @@ void fn_8039CD9C(f32 farg0) {
 void fn_8039CEBC(void) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     fn_8039B2D0(1);
+}
+
+void fn_8039D354(s32 arg0) {
+    extern s32 lbl_8056E020[];
+    lbl_8056E020[0x3E8 / 4] = arg0;
 }
 
 f32 fn_8039DF18(f32 farg0) {
