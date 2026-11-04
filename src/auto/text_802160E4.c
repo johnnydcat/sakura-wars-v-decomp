@@ -1508,6 +1508,15 @@ void fn_8022E66C(void *arg0) {
     fn_802356B0(M2C_FIELD(arg0, void **, 4));
 }
 
+s32 fn_8022E674(void *arg0) {
+    s32 fn_802356B8(void *);
+
+    if (arg0 == NULL) {
+        return 0;
+    }
+    return fn_802356B8(M2C_FIELD(arg0, void **, 4));
+}
+
 void fn_8022E690(void *arg0) {
     M2C_UNK fn_802356D0(s32);
     fn_802356D0(M2C_FIELD(arg0, s32 *, 4));
