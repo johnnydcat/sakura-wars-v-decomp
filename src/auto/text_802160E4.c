@@ -10021,6 +10021,28 @@ void fn_80270CBC(s32 arg0, s32 arg1) {
     fn_80272DD0(sp8);
 }
 
+s32 fn_80270DE8(s32 arg0, s32 *arg1, s32 *arg2) {
+    M2C_UNK fn_80272DCC();
+    M2C_UNK fn_80272DD0();
+    u8 sp8[8];
+    u8 *base;
+    s32 result;
+
+    base = (u8 *) arg0 + 0xD98;
+    fn_80272DCC(sp8);
+    if (M2C_FIELD(base, s32 *, 0x1F8) - M2C_FIELD(base, s32 *, 0x1FC) <= 0) {
+        *arg1 = -1;
+        result = 0;
+    } else {
+        result = 1;
+        *arg2 = M2C_FIELD(base, s32 *, 0x1EC);
+        *arg1 = ((s32 *) (base + 0x200))[M2C_FIELD(base, s32 *, 0x1FC) % 32];
+        M2C_FIELD(base, s32 *, 0x1FC) = M2C_FIELD(base, s32 *, 0x1FC) + 1;
+    }
+    fn_80272DD0(sp8);
+    return result;
+}
+
 void fn_80271DE8(void) {
     M2C_UNK fn_80282750();
     fn_80282750();
