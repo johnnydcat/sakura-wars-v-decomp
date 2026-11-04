@@ -903,7 +903,7 @@ void fn_800AB4FC(s32 arg0) {
 
 void fn_800AB53C(s32 arg0, s32 arg1) {
     M2C_UNK fn_800AADE0(s32, s32, s32);
-    M2C_UNK fn_800AB44C(s32);
+    void fn_800AB44C(s32);
     M2C_UNK fn_800AB470(s32);
     extern s32 lbl_8056FE50;
     if ((s32) lbl_8056FE50 != 0) {
