@@ -457,6 +457,11 @@ s32 fn_80169FF8(void) {
     return M2C_FIELD(fn_801692F4(), s32 *, 0x24);
 }
 
+s32 fn_8016A01C(void) {
+    void *fn_801692F4();
+    return M2C_FIELD(fn_801692F4(), s32 *, 0x28);
+}
+
 void *fn_8016C2FC(void *arg0, s32 arg1) {
     M2C_UNK fn_801CD74C(void *, s32);
     M2C_UNK fn_8000D810(void *);
