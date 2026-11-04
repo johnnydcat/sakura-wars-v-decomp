@@ -717,9 +717,11 @@ void fn_8000F4B0(s32 arg0) {
     s32 fn_8000F660(u32);
     extern s32 lbl_8043B210[24];
     s32 temp;
+    s32 size;
 
     temp = fn_8000F60C(1);
-    temp = (temp + fn_8000F660(1)) - arg0;
+    size = fn_8000F660(1);
+    temp = (size + temp) - arg0;
     M2C_FIELD(lbl_8043B210, s32 *, 0x58) = temp;
     M2C_FIELD(lbl_8043B210, s32 *, 0x5C) = arg0;
     M2C_FIELD(lbl_8043B210, s32 *, 0x50) = fn_8000F660(1);
@@ -3029,7 +3031,8 @@ void fn_8002C6D8(void *arg0) {
 
     if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
         idx = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x4C);
-        if (idx < 0) {
+        if (idx >= 0) {
+        } else {
             return;
         }
         fn_80369C7C(fn_8002246C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x64), idx), M2C_FIELD(arg0, f32 *, 0x38), M2C_FIELD(arg0, f32 *, 0x3C));
