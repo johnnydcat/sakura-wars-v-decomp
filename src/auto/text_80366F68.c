@@ -7,9 +7,6 @@ static inline void Sound_start(s32 handle, s32 id, s32 loop) {
     s32 mode;
 
     mode = 0;
-    M2C_FIELD(handle, s32 *, 0x54) = id;
-    M2C_FIELD(handle, s32 *, 0x58) = loop;
-    M2C_FIELD(handle, s32 *, 0x48) = mode;
     if (loop != 0) {
         mode = 2;
     }
@@ -4142,6 +4139,41 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     out[1] = (sp8[1] * farg0) + y;
     out[2] = (sp8[2] * farg0) + z;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8037204C(s32 *arg0, u32 *arg1, u8 arg2) {
+    M2C_UNK fn_802158B4();
+    f32 fn_80372FDC(void);
+    f32 fn_80372FEC(void);
+    s32 fn_80372FFC(void);
+    u32 width;
+    u32 height;
+    u32 align;
+    u32 size;
+
+    width = fn_802158B4(fn_80372FDC());
+    height = fn_802158B4(fn_80372FEC());
+    if (fn_80372FFC() == 0) {
+        height >>= 1;
+    }
+    if (arg2 == 0x13) {
+        align = 4;
+        size = width * ((height + 0x1F) & ~0x1F) * 4;
+    } else if (arg2 == 0x11) {
+        align = 2;
+        size = width * ((height + 0x3F) & ~0x3F) * 2;
+    } else {
+        *arg1 = 0;
+        *arg0 = 0;
+        return 0;
+    }
+    *arg0 = 0x400;
+    size += (((width + 0x3F) >> 6) + 1) << 13;
+    *arg1 = (size / align) >> 10;
+    return 1;
+}
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline reset
 
 #pragma dont_inline reset
