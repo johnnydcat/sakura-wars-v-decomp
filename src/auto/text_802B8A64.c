@@ -415,6 +415,22 @@ void fn_802BF0C0(s32 arg0, s32 arg1) {
     }
 }
 
+void fn_802BF150(s32 arg0, s32 arg1) {
+    M2C_UNK fn_802C6B60(s32, void *, s32, s32, void (*)(s32, s32));
+    M2C_UNK memset(void *, s32, s32);
+    extern u8 lbl_804A6B78[];
+    extern u8 lbl_804A6C88[];
+
+    if (arg1 == 0) {
+        M2C_FIELD(lbl_804A6B78, u16 *, 4) = (lbl_804A6C88[0] << 8) | lbl_804A6C88[1];
+        M2C_FIELD(lbl_804A6B78, u16 *, 0xA) = (lbl_804A6C88[2] << 8) | lbl_804A6C88[3];
+        M2C_FIELD(lbl_804A6B78, u16 *, 0x10) = (lbl_804A6C88[4] << 8) | lbl_804A6C88[5];
+        M2C_FIELD(lbl_804A6B78, u16 *, 0x16) = (lbl_804A6C88[6] << 8) | lbl_804A6C88[7];
+        memset(lbl_804A6C88, 0, 4);
+        fn_802C6B60(3, lbl_804A6C88, 0x3C, 4, fn_802BF0C0);
+    }
+}
+
 s32 fn_802BF460(void) {
     extern s32 lbl_80570310;
     return lbl_80570310;
@@ -3197,9 +3213,15 @@ void __GXFlushTextureState(void) {
 }
 
 void fn_80315F90(s32 arg0, s32 arg1) {
-    extern u32 lbl_80422730[4][5];
+    typedef struct {
+        u32 a[5];
+        u32 b[5];
+        u32 c[5];
+        u32 d[5];
+    } Tbl;
+    extern Tbl lbl_80422730;
     extern void *__GXData;
-    u32 (*tbl)[5] = lbl_80422730;
+    Tbl *tbl = &lbl_80422730;
     void *gx;
     u8 *regs;
     u32 *a;
@@ -3207,11 +3229,11 @@ void fn_80315F90(s32 arg0, s32 arg1) {
     u32 reg;
 
     if (arg0 == 0) {
-        a = &tbl[0][arg1];
-        b = &tbl[2][arg1];
+        a = &tbl->a[arg1];
+        b = &tbl->c[arg1];
     } else {
-        a = &tbl[1][arg1];
-        b = &tbl[3][arg1];
+        a = &tbl->b[arg1];
+        b = &tbl->d[arg1];
     }
     gx = __GXData;
     regs = (u8 *) gx + arg0 * 4;
