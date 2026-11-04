@@ -28,6 +28,8 @@ extern "C" void fn_80093DC0(void *);
 extern "C" const char lbl_803C9024[];
 #pragma cplusplus reset
 
+void fn_801FF910(void *);
+
 void *fn_801FF814(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801FF8D8(void *);
