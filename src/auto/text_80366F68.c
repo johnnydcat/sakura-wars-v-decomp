@@ -199,6 +199,7 @@ struct Obj : ObjBase {
 };
 extern "C" s32 fn_8037C364(void *arg0);
 extern "C" void fn_8037D0E8(s32, s32);
+extern "C" void *fn_8000D760(s32);
 extern "C" void fn_80370960(void *);
 extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" void fn_80381948(Obj *arg0);
@@ -1199,14 +1200,13 @@ void fn_8036A41C(void) {
     extern s32 lbl_8050D200[32];
     extern s32 lbl_80438C70[];
     extern s32 lbl_805709E0;
-    s32 i;
+    s32 *entry = lbl_80438C70;
     s32 idx;
-    s32 *entry;
+    s32 i;
 
     for (i = 0; i < 32; i++) {
         lbl_8050D200[i] = 0;
     }
-    entry = lbl_80438C70;
     while (*entry != 0x78) {
         idx = *entry % 32;
         entry[2] = lbl_8050D200[idx];
@@ -2557,6 +2557,7 @@ s32 fn_8036E3F8(s32 arg0, s32 arg1) {
     s32 temp_r31;
     s32 temp_r3;
     s32 mgr;
+    s32 mode;
 
     temp_r3 = fn_80372F34(0x5C);
     if (temp_r3 == 0) {
@@ -2575,10 +2576,14 @@ s32 fn_8036E3F8(s32 arg0, s32 arg1) {
         M2C_FIELD(temp_r3, s32 *, 0x50) = M2C_FIELD(mgr, s32 *, 0x14);
     }
     lbl_80570A00 = temp_r3;
+    mode = 0;
     M2C_FIELD(temp_r3, s32 *, 0x54) = arg0;
     M2C_FIELD(temp_r3, s32 *, 0x58) = arg1;
     M2C_FIELD(temp_r3, s32 *, 0x48) = 0;
-    fn_8039289C(temp_r3, arg0, arg1 != 0 ? 2 : 0);
+    if (arg1 != 0) {
+        mode = 2;
+    }
+    fn_8039289C(temp_r3, arg0, mode);
     return 1;
 }
 
@@ -2967,9 +2972,8 @@ M2C_UNK fn_8036F064(void *arg0, u8 *arg1) {
     f32 fn_80372FDC(void);
     f32 fn_80372FEC(void);
     f32 height;
-    f32 half;
-    f32 hw;
     f32 hh;
+    f32 hw;
     f64 h;
 
     M2C_FIELD(arg0, s32 *, 0) = 0x52435348;
@@ -2977,9 +2981,8 @@ M2C_UNK fn_8036F064(void *arg0, u8 *arg1) {
     M2C_FIELD(arg0, f32 *, 0x68) = fn_80372FDC();
     height = fn_80372FEC();
     h = height;
-    half = lbl_80575734;
-    hw = half * M2C_FIELD(arg0, f32 *, 0x68);
-    hh = half * (f32)h;
+    hw = lbl_80575734 * M2C_FIELD(arg0, f32 *, 0x68);
+    hh = lbl_80575734 * (f32)h;
     M2C_FIELD(arg0, f32 *, 0x6C) = height;
     M2C_FIELD(arg0, f32 *, 0x4C) = hw;
     M2C_FIELD(arg0, f32 *, 0x50) = hh;
