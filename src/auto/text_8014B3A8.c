@@ -1,7 +1,32 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 
+static inline BOOL isUnset(s32 arg0) {
+    s32 fn_801CC084(s32);
+
+    return fn_801CC084(arg0) == 0;
+}
+
 #pragma cplusplus on
+struct ChildA {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void release();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void destroy();
+};
+struct DelChild {
+    u8 pad[4];
+    virtual ~DelChild();
+};
 struct SoundIface {
     virtual void slot0();
     virtual void play(s32 id);
