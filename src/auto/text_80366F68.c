@@ -230,7 +230,6 @@ s32 fn_80367C70(s32 arg0) {
 void *fn_80367C8C(void *arg0, s32 arg1) {
     M2C_UNK fn_803624D8(void *, s32);
     extern u8 lbl_80438C08[];
-    extern f32 lbl_805756A8;
 
     fn_803624D8(arg0, 0x40);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80438C08;
@@ -246,7 +245,7 @@ void *fn_80367C8C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x21C) = 1;
     M2C_FIELD(arg0, s32 *, 0x220) = 0;
     M2C_FIELD(arg0, s32 *, 0x224) = 3;
-    M2C_FIELD(arg0, f32 *, 0x218) = lbl_805756A8;
+    M2C_FIELD(arg0, f32 *, 0x218) = 1.0f;
     if (!(M2C_FIELD(arg0, s32 *, 0x4) & 0x40000000)) {
         M2C_FIELD(arg0, s32 *, 0x1F4) = arg1;
     }
