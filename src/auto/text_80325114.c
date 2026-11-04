@@ -34,9 +34,9 @@ struct VNode8032A {
     virtual void s2();
     virtual void s3(s32);
     virtual void s4(s32);
-    virtual void s5();
+    virtual void s5(s32);
     virtual void *s6(s32);
-    virtual void s7();
+    virtual void s7(s32, s32);
     virtual void s8();
     virtual void s9();
     virtual void s10();
