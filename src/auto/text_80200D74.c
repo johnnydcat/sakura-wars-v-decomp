@@ -286,7 +286,6 @@ void fn_802020D4(void *arg0) {
     }
 }
 
-#pragma dont_inline on
 void fn_80202154(void *arg0) {
     void fn_8006AAF0(void);
     void fn_80095C58(s32, const char *, s32);
