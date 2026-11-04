@@ -12,6 +12,13 @@ typedef struct AlarmEntry {
     u8 padC[0x40];
 } AlarmEntry;
 
+typedef struct AlarmTable {
+    s32 unk0;
+    AlarmEntry *unk4;
+    AlarmEntry unk8[16];
+    s32 unk4C8;
+} AlarmTable;
+
 typedef struct HeapBlock {
     s32 tag;
     u8 *start;
@@ -2348,13 +2355,13 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
     u32 strlen(const char *);
     char *strcpy(char *, const char *);
     const char *p;
-    u32 i;
+    s32 i;
     const char *q;
 
     for (i = 0, p = path; i <= strlen(path); i++, p++) {
         if (*p == '/') {
             fn_8021C474(dir, path, i);
-            q = &path[i];
+            q = path + i;
             dir[i] = 0;
             if (q[1] == 0) {
                 *rest = 0;
@@ -7790,6 +7797,45 @@ void *fn_803632B4(Obj80362 *arg0) {
     }
     return NULL;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_803633CC(Obj80362 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_803632B4(Obj80362 *);
+    s32 fn_80372228(Obj80362 *, u16, s32, s32, s32, s32, s32);
+    s32 result;
+    s32 mode;
+    s32 flags;
+    s32 *slot;
+    u16 id;
+
+    id = M2C_FIELD(arg0->unk120, u16 *, 0x42);
+    slot = fn_803632B4(arg0);
+    if (slot == NULL) {
+        fn_8036A57C(2, 0x5C);
+        return 0;
+    }
+    flags = 2;
+    if (arg2 != 0) {
+        flags |= 0x10000;
+    }
+    if (M2C_FIELD(arg0->unk120, s32 *, 0x10) & 8) {
+        flags |= 0x200;
+        mode = 2;
+    } else if (M2C_FIELD(arg0->unk120, s32 *, 0x10) & 0x02000000) {
+        flags |= 0x100;
+        mode = 1;
+    } else {
+        mode = 0;
+    }
+    result = fn_80372228(arg0, id, flags, arg3, mode, arg1, 0);
+    if (result != 0) {
+        slot[0] = flags | 0x80000000;
+        slot[1] = id;
+    }
+    return result;
+}
+#pragma use_lmw_stmw reset
+
 #pragma pop
 
 s32 fn_803634A0(void) {
