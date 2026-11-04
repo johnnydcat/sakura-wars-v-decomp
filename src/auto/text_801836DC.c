@@ -6273,6 +6273,39 @@ void fn_801AE044(s32 arg0) {
     fn_801AD3F0(arg0 - 0x34);
 }
 
+void fn_801AE640(void *arg0) {
+    s32 fn_8019F284(void *, s32);
+    M2C_UNK fn_801AB8CC(void *, s32, s32, s32);
+    s32 fn_801C113C();
+    s32 fn_801CC084(s32);
+    extern void *lbl_8056FFBC;
+    void *obj;
+    s32 var_r30;
+    s32 var_r4;
+    s32 temp_r0;
+    s32 idle;
+
+    obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8));
+    var_r30 = 0;
+    idle = fn_801C113C() == 0;
+    if (idle) {
+        if (fn_801CC084(M2C_FIELD(obj, s32 *, 0x94)) == 0) {
+            var_r4 = 1;
+        } else {
+            var_r4 = 4;
+        }
+    } else {
+        var_r4 = 1;
+    }
+    temp_r0 = M2C_FIELD(obj, s32 *, 0x3B4);
+    if (temp_r0 == 0) {
+        var_r30 = 0;
+    } else if (temp_r0 == 3) {
+        var_r30 = 1;
+    }
+    fn_801AB8CC(arg0, var_r4, var_r30, 1);
+}
+
 void fn_801AE6F4(void *arg0) {
     s32 fn_8019F284(void *, s32);
     M2C_UNK fn_801AB8CC(void *, s32, s32, s32);
