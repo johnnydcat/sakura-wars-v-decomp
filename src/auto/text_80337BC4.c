@@ -6082,6 +6082,22 @@ s32 fn_803630F4(void *arg0) {
     return 1;
 }
 
+s32 fn_80363164(void *arg0) {
+    void fn_803764B0(void *, const char *, ...);
+    void fn_8037EDD0(s32, s32, s32);
+    extern const char lbl_803D87B8[];
+    s32 temp_r3;
+
+    temp_r3 = fn_80362F30(arg0, (void **)((u8 *)arg0 + 0x198));
+    if (temp_r3 == 0) {
+        fn_803764B0(arg0, lbl_803D87B8 + 0x72);
+        return 0;
+    }
+    fn_80362C34(arg0);
+    fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x180), temp_r3, 0x4C);
+    return 1;
+}
+
 #pragma pop
 void *fn_803632B4(Obj80362 *arg0) {
     s32 i;
