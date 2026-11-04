@@ -84,6 +84,22 @@ struct VInit {
     virtual void init();
 };
 extern "C" M2C_UNK fn_8000D810(void *);
+struct VOpen {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual s32 slot24(s32);
+    u8 pad14[0x1C];
+    u8 file[0x4C];
+    s32 handle;
+};
 extern "C" s32 fn_8024F868(void *);
 extern "C" s32 fn_80250A2C(void *);
 extern "C" M2C_UNK fn_80251710(void (*)(VStream *, void *), void (*)(VStream *, void *), void *);
