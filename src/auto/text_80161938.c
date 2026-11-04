@@ -1157,6 +1157,18 @@ void fn_80174B6C(void *arg0) {
     fn_8016F920(arg0, 2);
 }
 
+void fn_80174BAC(void *arg0) {
+    M2C_UNK fn_8016F840(void *, s32);
+    extern void *lbl_8056FFBC;
+    typedef struct { s32 v[4]; } Rect;
+
+    M2C_FIELD(arg0, s32 *, 0x60) = 4;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x40;
+    fn_8016F840(arg0, 5);
+    M2C_FIELD(arg0, Rect *, 0x118) = M2C_FIELD(arg0, Rect *, 0x6C);
+    M2C_FIELD(arg0, s32 *, 0x70) = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0xF0);
+}
+
 #pragma dont_inline off
 void fn_80174C20(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x60) = 1;
