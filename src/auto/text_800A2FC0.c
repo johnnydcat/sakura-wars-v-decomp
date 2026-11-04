@@ -1989,16 +1989,16 @@ void *fn_800ABAC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0) = 0x43454453;
     if (arg2 == 0) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
-    } else {
-        M2C_FIELD(arg0, s32 *, 0x34) = arg2;
-        M2C_FIELD(arg0, s32 *, 0x38) = 0;
-        M2C_FIELD(arg0, s32 *, 0x3C) = arg4;
-        M2C_FIELD(arg0, s32 *, 0x40) = 0;
-        M2C_FIELD(arg0, s32 *, 0x44) = 0x258;
-        M2C_FIELD(arg0, s32 *, 0x48) = 0;
-        M2C_FIELD(arg0, s32 *, 0x4C) = arg3;
-        M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+        return arg0;
     }
+    M2C_FIELD(arg0, s32 *, 0x34) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = arg4;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0x258;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4C) = arg3;
+    M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
     return arg0;
 }
 
