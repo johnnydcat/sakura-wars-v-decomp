@@ -917,6 +917,18 @@ void fn_802A0FE0(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_802A1010(void *arg0) {
+    FxObj *child;
+
+    child = M2C_FIELD(arg0, FxObj **, 0x10);
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    if (child != NULL) {
+        child->slot16();
+    }
+}
+#pragma cplusplus off
+
 s32 fn_802A1040(s32 arg0) {
     return arg0 + 0x110;
 }
