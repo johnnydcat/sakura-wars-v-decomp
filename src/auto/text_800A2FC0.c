@@ -1912,6 +1912,16 @@ void fn_800D65AC(void) {
     fn_8000C5EC();
 }
 
+void fn_800D65D0(void) {
+    M2C_UNK fn_8000C684();
+    M2C_UNK fn_800D6480(M2C_UNK);
+    M2C_UNK fn_800D63D8(void);
+
+    fn_800D63D8();
+    fn_8000C684();
+    fn_800D6480(1);
+}
+
 void fn_800D65FC(s32 arg0) {
     s32 fn_800D63D8();
     M2C_UNK fn_8000C6F4(s32, s32);
