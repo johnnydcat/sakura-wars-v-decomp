@@ -12,6 +12,11 @@ static inline void setScale18C(void *arg0, f64 value) {
     }
 }
 
+static inline BOOL isSet84(s32 value) {
+    value &= 1;
+    return value != 0;
+}
+
 static inline s32 isFlagged84(void) {
     if (lbl_8056FF40 == NULL) {
         return 0;
