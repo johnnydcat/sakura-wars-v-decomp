@@ -3414,6 +3414,23 @@ void fn_80246D60(void *arg0) {
  M2C_FIELD(arg0,s32 *,4)=3;
  }
 }
+
+void fn_802474EC(void *arg0) {
+    void fn_802470E0(void *);
+    void fn_80246968(void *);
+    s32 mode = M2C_FIELD(arg0, s16 *, 0x9C);
+
+    if (mode == 2) {
+        fn_802470E0(arg0);
+        return;
+    }
+    if (mode == 1) {
+        fn_80246D60(arg0);
+        return;
+    }
+    fn_80246968(arg0);
+}
+
 #pragma dont_inline reset
 
 #pragma dont_inline reset
