@@ -5201,6 +5201,8 @@ extern "C" void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
     }
 }
 
+#pragma cplusplus reset
+
 void fn_8001C2F8(void *arg0) {
     M2C_UNK fn_8035E844(s32, f32 *);
     f32 fn_8037775C(f32 *, f32 *);
