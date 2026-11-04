@@ -12279,23 +12279,25 @@ void fn_8006164C(void *arg0, void *arg1) {
     } Vec4;
     Vec4 sp18;
     Vec4 sp8;
-    f32 qx, qy, qz, qw;
-    f32 px;
+    f32 qw, qz, qy, qx;
+    f32 px, py, pz;
 
     fn_803A1240(&sp8, arg1, arg0);
     sp18 = sp8;
-    px = M2C_FIELD(arg0, f32 *, 0x10) + sp18.x;
     qx = M2C_FIELD(arg1, f32 *, 0);
     qy = M2C_FIELD(arg1, f32 *, 4);
     qz = M2C_FIELD(arg1, f32 *, 8);
     qw = M2C_FIELD(arg1, f32 *, 0xC);
+    px = M2C_FIELD(arg0, f32 *, 0x10) + sp18.x;
+    py = M2C_FIELD(arg0, f32 *, 0x14) + sp18.y;
+    pz = M2C_FIELD(arg0, f32 *, 0x18) + sp18.z;
     M2C_FIELD(arg0, f32 *, 0) = qx;
     M2C_FIELD(arg0, f32 *, 4) = qy;
     M2C_FIELD(arg0, f32 *, 8) = qz;
     M2C_FIELD(arg0, f32 *, 0xC) = qw;
     M2C_FIELD(arg0, f32 *, 0x10) = px;
-    M2C_FIELD(arg0, f32 *, 0x14) = M2C_FIELD(arg0, f32 *, 0x14) + sp18.y;
-    M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg0, f32 *, 0x18) + sp18.z;
+    M2C_FIELD(arg0, f32 *, 0x14) = py;
+    M2C_FIELD(arg0, f32 *, 0x18) = pz;
 }
 
 void fn_800616FC(void *arg0, const void *arg1) {
@@ -12799,6 +12801,13 @@ void *fn_8006723C(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void *fn_80067E34(void *arg0, s32 arg1) {
+    if (arg1 == -1) {
+        return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x140), void **, 0x180), void **, 4);
+    }
+    return M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(arg0, void **, 0x140), void **, 0x180) + (arg1 * 4), void **, 0xC);
 }
 
 void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
