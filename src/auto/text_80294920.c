@@ -158,10 +158,27 @@ void *fn_802976A0(void) {
     extern u8 lbl_8048BEB0[];
     extern u8 lbl_8048BEBC[];
     extern s8 lbl_80570170;
+    u8 *self;
+    u8 *list2;
+    u8 *list1;
+    u8 *list0;
 
     if (lbl_80570170 == 0) {
-        InitLists8048(lbl_8048BEBC);
-        __register_global_object(lbl_8048BEBC, fn_80297730, lbl_8048BEB0);
+        self = lbl_8048BEBC;
+        list0 = self + 4;
+        list1 = self + 0x10;
+        list2 = self + 0x1C;
+        *(s32 *) (list0 - 4) = 0;
+        M2C_FIELD(self, void **, 4) = list0;
+        M2C_FIELD(self, void **, 8) = list0;
+        M2C_FIELD(self, s32 *, 0xC) = 0;
+        M2C_FIELD(self, void **, 0x10) = list1;
+        M2C_FIELD(self, void **, 0x14) = list1;
+        M2C_FIELD(self, s32 *, 0x18) = 0;
+        M2C_FIELD(self, void **, 0x1C) = list2;
+        M2C_FIELD(self, void **, 0x20) = list2;
+        M2C_FIELD(self, s8 *, 0x24) = 0;
+        __register_global_object(self, fn_80297730, lbl_8048BEB0);
         lbl_80570170 = 1;
     }
     return lbl_8048BEBC;
