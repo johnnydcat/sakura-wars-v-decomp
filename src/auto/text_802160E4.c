@@ -576,6 +576,13 @@ s32 fn_80225814(void) {
     return gDBCommTable.unkC();
 }
 
+s32 fn_80225828(void *arg0, s32 arg1) {
+    s32 temp_r3;
+
+    temp_r3 = gDBCommTable.unk10(arg0, arg1);
+    return (s32) (-temp_r3 | temp_r3) >> 0x1F;
+}
+
 void fn_80225B40(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = 0;
