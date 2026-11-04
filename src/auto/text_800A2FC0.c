@@ -723,6 +723,8 @@ void *fn_800A9994(void *arg0, s32 arg1) {
     return NULL;
 }
 
+#pragma push
+#pragma auto_inline off
 void *fn_800A99EC(void *arg0, s32 arg1) {
     s32 *base;
     s32 n;
