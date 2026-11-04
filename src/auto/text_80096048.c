@@ -3,6 +3,8 @@
 
 #pragma function_align 4
 
+typedef M2C_UNK Tmp753C;
+
 typedef struct FactoryEntry {
     s32 (*create)(s32);
     u32 id;
@@ -787,6 +789,18 @@ void fn_800974A4(void *arg0) {
         }
         value++;
         ofs += 4;
+    }
+}
+
+M2C_UNK fn_8009753C(void *arg0, s32 arg1) {
+    s32 i;
+
+    if (M2C_FIELD(arg0, void ***, 0x38) != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x3C); i++) {
+            if (arg1 < 0 || arg1 == M2C_FIELD(M2C_FIELD(arg0, void ***, 0x38)[i], s32 *, 0x10)) {
+                fn_80096A80(M2C_FIELD(arg0, void ***, 0x38)[i]);
+            }
+        }
     }
 }
 
