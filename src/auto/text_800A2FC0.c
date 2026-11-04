@@ -4745,7 +4745,8 @@ extern "C" void fn_800CEFAC(void *arg0) {
     M2C_FIELD(arg0, VSwitch **, 0x64)->v01(0x1F);
 }
 #pragma cplusplus reset
-void fn_800CF050(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_800CF050(void *arg0) {
     s32 var_r31;
     void *temp_r3;
 
