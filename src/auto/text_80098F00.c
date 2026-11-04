@@ -205,6 +205,14 @@ s32 fn_80099EF4(void *arg0, s32 arg1) {
     return (M2C_FIELD(arg0, u8 **, 0)[arg1 / 8] & (1 << (arg1 % 8))) != 0;
 }
 
+void fn_80099F50(s32 *arg0) {
+    M2C_UNK fn_8037EEDC(s32, s32, s32);
+
+    if (arg0[1] > 1) {
+        fn_8037EEDC(arg0[0], 0, arg0[2]);
+    }
+}
+
 s32 fn_80099F74(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 8) + 0x27) & 0xFFFFFFF0;
 }
