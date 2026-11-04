@@ -37,8 +37,11 @@ struct Base8032B814 {
     virtual void v58();
     virtual void v5C();
     virtual void fn68();
+    virtual void fn6C();
+    virtual void fn70(s32, s32, u16);
 };
 extern "C" void *fn_803427D0(s32, u32);
+extern "C" u16 fn_80220720(s32);
 #pragma cplusplus off
 
 void *fn_8032B820(void *arg0, s32 arg1) {
