@@ -10261,6 +10261,14 @@ void fn_8012A8D4(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_8012A9C4(void *arg0) {
+    if (M2C_FIELD(arg0, u32 *, 0x60) == 4) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x1B, 1, -1);
+    }
+}
+#pragma cplusplus reset
+
 M2C_UNK fn_8012A9F4(void *arg0) {
 s32 fn_801B4334(s32, s32);
 M2C_UNK fn_8039E28C();
