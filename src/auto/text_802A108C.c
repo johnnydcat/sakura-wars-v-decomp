@@ -1019,6 +1019,36 @@ void fn_802A7530(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
 
+s32 fn_802A7540(void *arg0, s32 arg1) {
+    s32 fn_802A7B20();
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    u8 *node;
+    s32 val;
+    s32 limit;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
+        fn_80351AB0(fn_802A7B20() + 0x354);
+        return 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0) >= M2C_FIELD(arg0, s32 *, 0x24)) {
+        node = M2C_FIELD(arg0, u8 **, 0x10) - 0x100;
+        if (node == NULL) {
+            fn_80351AB0(fn_802A7B20() + 0x354);
+            return 0;
+        }
+        val = M2C_FIELD(node, u8 *, 0x98) + M2C_FIELD(node, s32 *, 0x50);
+        limit = val > 0x7F ? 0x7F : (val < 0 ? 0 : val);
+        if (arg1 < limit) {
+            fn_80351AB0(fn_802A7B20() + 0x354);
+            return 0;
+        }
+    }
+    fn_80351AB0(fn_802A7B20() + 0x354);
+    return 1;
+}
+
 void fn_802A7620(s32 arg0, void *arg1) {
     s32 fn_802A7B20();
     M2C_UNK fn_802B1930(s32, s32 *, s32);
