@@ -8647,7 +8647,7 @@ void fn_802534A4(void *arg0) {
 #pragma dont_inline on
 void fn_802535F0(void *arg0, s32 arg1) {
     M2C_UNK fn_8024E658(s32, ...);
-    M2C_UNK fn_80254B6C(void *, s32);
+    void fn_80254B6C(void *, s32);
     extern const char lbl_803D0998[1720];
 
     if ((arg0 == NULL ? 0 : M2C_FIELD(arg0, s32 *, 0)) != 1) {
@@ -9442,18 +9442,18 @@ static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
     s32 fn_8025A390();
     extern void *lbl_80471E10[];
-    s32 *var_r4;
+    void **var_r4;
 
     if (arg0 == 0) {
-        var_r4 = (s32 *) lbl_80471E10;
+        var_r4 = lbl_80471E10;
     } else {
         if (fn_8025A390() != 0) {
             return fn_80257BE8_inline(NULL, 0xFF030203);
         }
-        var_r4 = (s32 *) (arg0 + 0xBDC);
+        var_r4 = (void **) (arg0 + 0xBDC);
     }
-    var_r4[0] = (s32) arg1;
-    var_r4[1] = arg2;
+    var_r4[0] = arg1;
+    var_r4[1] = (void *) arg2;
     return 0;
 }
 
@@ -12579,7 +12579,8 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 a;
     s32 b;
     s32 sub;
-    s32 total;
+    s32 secTotal;
+    s32 frac;
 
     ms = 1000;
     ms /= arg4;
@@ -12590,9 +12591,10 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     a = M2C_FIELD(arg1, s32 *, 0x14);
     b = M2C_FIELD(arg1, s32 *, 0x18);
     sub = M2C_FIELD(arg1, s16 *, 0x1E);
-    total = ticks * (hours * 3600 + (secs + mins * 60));
-    total += (a + b) * ms;
-    *arg2 = sub * (ms / 2) + total;
+    frac = a + b;
+    mins = mins * 60;
+    secTotal = hours * 3600 + (secs + mins);
+    *arg2 = sub * (ms / 2) + (ticks * secTotal + frac * ms);
     *arg3 = ticks;
 }
 
