@@ -43,6 +43,20 @@ struct DelObj8015 {
 };
 extern "C" M2C_UNK fn_8000D82C(void *);
 extern "C" void fn_8015D0DC(void *);
+
+struct ModelBase {
+    u8 pad[0x10];
+};
+
+struct Model : ModelBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual s32 find(u32 tag);
+};
+
+extern "C" M2C_UNK fn_80164F2C(Model *, void *, s32);
 #pragma cplusplus off
 
 void fn_8015C6F0(void *);
