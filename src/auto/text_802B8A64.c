@@ -1657,6 +1657,21 @@ s32 fn_80312110(s32 arg0) {
     return old;
 }
 
+void fn_80312C00(s32 arg0, u32 arg1, u32 arg2) {
+    s32 reg;
+
+    if (arg0 == 0x19) {
+        arg0 = 0xA;
+    }
+    reg = arg0 - 9;
+    *(volatile u8 *)0xCC008000 = 8;
+    *(volatile u8 *)0xCC008000 = reg | 0xA0;
+    *(volatile u32 *)0xCC008000 = arg1 & 0x3FFFFFFF;
+    *(volatile u8 *)0xCC008000 = 8;
+    *(volatile u8 *)0xCC008000 = reg | 0xB0;
+    *(volatile u32 *)0xCC008000 = arg2;
+}
+
 void fn_80312C40(void) {
     *(s8 *)0xCC008000 = 0x48;
 }
