@@ -1610,6 +1610,20 @@ void fn_8022E778(void *arg0) {
     fn_8023574C(M2C_FIELD(arg0, s32 *, 4));
 }
 
+s32 fn_8022E780(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_804525E0[];
+    extern u8 lbl_804525F0[];
+    s32 temp_r0;
+
+    temp_r0 = lbl_804525E0[0] + 1;
+    lbl_804525E0[0] = temp_r0;
+    if (temp_r0 == 1) {
+        memset(lbl_804525F0, 0, 0x1040);
+    }
+    return 1;
+}
+
 s32 fn_8022F00C(void *arg0) {
     if ((s8) M2C_FIELD(arg0, u8 *, 0x4A) != 0) {
         return 1;
