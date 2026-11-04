@@ -219,20 +219,21 @@ void fn_80326300(s32 arg0, s32 arg1) {
 
 #pragma cplusplus off
 void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
-    struct It { void *p; } end, it;
+    struct It { void *p; } it, end;
     u8 *obj;
 
+    it.p = arg0->head;
     end.p = &arg0->head;
-    for (it.p = arg0->head; it.p != end.p; it.p = M2C_FIELD(it.p, void **, 0)) {
+    while (it.p != end.p) {
         obj = (u8 *) it.p - 4;
         if (fn_80325120(obj + 0x18, arg1) != 0) {
             return obj;
         }
+        it.p = M2C_FIELD(it.p, void **, 0);
     }
     return NULL;
 }
-
-#pragma cplusplus off
+#pragma cplusplus reset
 void fn_80326560(void *arg0) {
     extern const f32 lbl_803D8440[];
     extern u8 lbl_80423E90[];
