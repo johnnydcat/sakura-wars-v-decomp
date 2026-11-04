@@ -656,6 +656,7 @@ void fn_8009AE0C(s32 arg0) {
     }
 }
 
+#pragma dont_inline on
 s32 fn_8009AE4C(void) {
     extern s32 lbl_8056FE30;
     return lbl_8056FE30;
@@ -820,6 +821,30 @@ void fn_8009DDF8(void *arg0) {
 
     v.obj = NULL;
     v.value.i = 0;
+    v.type = 0;
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
+void fn_8009E130(void *arg0) {
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    Variant v;
+    void *obj;
+    s32 count;
+
+    v.obj = NULL;
+    v.value.i = M2C_FIELD(arg0, s32 *, 0x298);
     v.type = 0;
     M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
     fn_8009AE54((s32) arg0 + 0x29C, &v);
