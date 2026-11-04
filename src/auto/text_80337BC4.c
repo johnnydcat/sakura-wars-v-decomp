@@ -7440,7 +7440,7 @@ extern "C" s32 fn_8035FB58(s32 arg0) {
         return 0;
     }
     M2C_FIELD(lbl_80570978, void **, 0x28) = p;
-    return M2C_FIELD(lbl_80570978, s32 *, 4) >> 30 & 1 ? 0 : 1;
+    return (M2C_FIELD(lbl_80570978, s32 *, 4) & 0x40000000) ? 0 : 1;
 }
 #pragma cplusplus reset
 
