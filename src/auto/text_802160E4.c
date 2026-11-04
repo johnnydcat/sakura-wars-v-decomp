@@ -2635,6 +2635,19 @@ s32 fn_8022C920(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     fn_802371E8();
     return temp_r31;
 }
+
+void *fn_8022CBF0(s32 arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    extern u8 *lbl_8044E838[];
+    void *var_r31;
+
+    fn_802371E4();
+    var_r31 = lbl_8044E838[arg0] + 0x10;
+    fn_802371E8();
+    return var_r31;
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_8022CC38(void) {
@@ -7327,7 +7340,7 @@ void fn_80255FE8(s32 arg0) {
 }
 
 void fn_80256080(void *arg0) {
-    void *entries = (u8 *)arg0 + 0xAA4;
+    s32 *entries = (s32 *)((u8 *)arg0 + 0xAA4);
     s32 mode = 4;
     s32 height;
     s32 width;
@@ -7338,12 +7351,12 @@ void fn_80256080(void *arg0) {
     height = M2C_FIELD(arg0, s16 *, 0xC0E);
     width = M2C_FIELD(arg0, s16 *, 0xC0C);
     M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    M2C_FIELD(entries, s32 *, 4) = width;
-    M2C_FIELD(entries, s32 *, 0xC) = width;
-    M2C_FIELD(entries, s32 *, 0x14) = height;
-    M2C_FIELD(entries, s32 *, 0x1C) = height;
-    M2C_FIELD(entries, s32 *, 0x24) = height;
-    M2C_FIELD(entries, s32 *, 0x2C) = height;
+    entries[1] = width;
+    entries[3] = width;
+    entries[5] = height;
+    entries[7] = height;
+    entries[9] = height;
+    entries[11] = height;
 }
 
 void fn_802560C0(void *arg0) {
