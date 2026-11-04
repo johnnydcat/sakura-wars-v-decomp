@@ -6226,10 +6226,10 @@ void fn_800C6050(void *arg0) {
 }
 
 s32 fn_800C7494(void *arg0, void *arg1) {
-    u32 i;
     void *elem;
     void *temp_r7;
     void *temp_r8;
+    u32 i;
 
     for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x78); i++) {
         elem = M2C_FIELD(arg0, void ***, 0x74)[i];
