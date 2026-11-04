@@ -5939,15 +5939,17 @@ void *fn_8035F4FC(void *arg0, s32 arg1) {
     M2C_UNK fn_8037EEDC(void *, s32, s32);
     extern u8 lbl_80438A20[];
     extern f32 lbl_80575628;
+    f32 zero;
 
     fn_8035F2E4(arg0, arg1);
+    zero = lbl_80575628;
     M2C_FIELD(arg0, void **, 0x10) = lbl_80438A20;
     M2C_FIELD(arg0, s32 *, 0) = 0x4C444D48;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x88) = lbl_80575628;
-    M2C_FIELD(arg0, f32 *, 0x80) = lbl_80575628;
-    M2C_FIELD(arg0, f32 *, 0x8C) = lbl_80575628;
-    M2C_FIELD(arg0, f32 *, 0x84) = lbl_80575628;
+    M2C_FIELD(arg0, f32 *, 0x88) = zero;
+    M2C_FIELD(arg0, f32 *, 0x80) = zero;
+    M2C_FIELD(arg0, f32 *, 0x8C) = zero;
+    M2C_FIELD(arg0, f32 *, 0x84) = zero;
     fn_8037EEDC((u8 *) arg0 + 0x40, 0, 0x30);
     fn_8037EEDC((u8 *) arg0 + 0x3C, 0, 4);
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
