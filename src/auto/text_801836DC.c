@@ -5074,9 +5074,9 @@ void fn_801D0F50(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 0xF0;
         }
     }
-    fn_801CE564(M2C_FIELD(arg0, void **, 0xC8), M2C_FIELD(arg0, u32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x4C),
-                M2C_FIELD(arg0, f32 *, 0x3C), M2C_FIELD(arg0, f32 *, 0x40), M2C_FIELD(arg0, f32 *, 0x44),
-                M2C_FIELD(arg0, f32 *, 0x48));
+    fn_801CE564(M2C_FIELD(arg0, void **, 0xC8), M2C_FIELD(arg0, u32 *, 0x38), M2C_FIELD(arg0, f32 *, 0x3C),
+                M2C_FIELD(arg0, f32 *, 0x40), M2C_FIELD(arg0, f32 *, 0x44), M2C_FIELD(arg0, f32 *, 0x48),
+                M2C_FIELD(arg0, s32 *, 0x4C));
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
