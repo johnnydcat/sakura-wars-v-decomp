@@ -1197,6 +1197,29 @@ s32 fn_8036C1E8(void) {
     return 1;
 }
 
+s32 fn_8036C228(s32 arg0) {
+    extern void *lbl_805709F0;
+    void *fn_8000D760(s32);
+    M2C_UNK fn_8036A57C(s32, s32);
+    void *fn_8036C3C8(void *, s32);
+    void *var_r3;
+
+    if (lbl_805709F0 != NULL) {
+        fn_8036A57C(3, 0x12);
+        return 0;
+    }
+    var_r3 = fn_8000D760(0x30);
+    if (var_r3 != NULL) {
+        var_r3 = fn_8036C3C8(var_r3, arg0);
+    }
+    lbl_805709F0 = var_r3;
+    if (var_r3 != NULL) {
+        return 1;
+    }
+    fn_8036A57C(4, 0x10);
+    return 0;
+}
+
 s32 fn_8036C318(void) {
     extern void *lbl_805709F0;
     s32 fn_8036C51C();
