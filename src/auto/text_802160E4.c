@@ -828,6 +828,25 @@ s32 vprintf(const char *format, va_list args) {
     return __pformatter_8021A144(__FileWrite, &__files[1], format, args, 0);
 }
 
+s32 vsnprintf(char *s, u32 n, const char *format, va_list arg) {
+    s32 __pformatter_8021A144(void *, void *, const char *, va_list, s32);
+    u32 ctx[3];
+    s32 end;
+
+    ctx[0] = (u32) s;
+    ctx[1] = n;
+    ctx[2] = 0;
+    end = __pformatter_8021A144(__StringWrite, ctx, format, arg, 0);
+    if (s != NULL) {
+        if ((u32) end < n) {
+            s[end] = 0;
+        } else if (n != 0) {
+            s[n - 1] = 0;
+        }
+    }
+    return end;
+}
+
 s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r4;
     u8 temp_r5;
