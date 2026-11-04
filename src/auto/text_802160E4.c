@@ -62,8 +62,8 @@ typedef struct {
     s32 arg;
 } MsgHook;
 
-static inline s32 GetField18(void *obj) {
-    return M2C_FIELD(obj, s32 *, 0x18);
+static inline s32 GetField18(volatile s32 *obj) {
+    return obj[6];
 }
 
 extern u8 lbl_8040B970[72];
