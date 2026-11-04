@@ -32,6 +32,15 @@ struct VNode : VNodeBase {
 };
 #pragma cplusplus reset
 
+typedef struct StrIter {
+    void *vtable;
+    u8 **str;
+    s32 pos;
+    u8 ch;
+    s32 state;
+    u8 pad[0xC];
+} StrIter;
+
 extern s32 lbl_80570B74;
 extern f32 lbl_8056FBB0;
 extern f32 lbl_8056FBB4;
