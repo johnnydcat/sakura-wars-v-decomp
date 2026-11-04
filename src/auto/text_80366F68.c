@@ -1060,6 +1060,36 @@ void fn_80369E98(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
 
+void fn_80369EA0(void *arg0, s32 arg1, void *arg2) {
+    M2C_UNK fn_80388100(s32, s32);
+    M2C_UNK fn_803881A8(void *, s32);
+    extern const u8 lbl_803D8D68[];
+
+    M2C_FIELD((u8 *) arg0 + (arg1 * 4), void **, 0xC) = arg2;
+    if (arg2 != NULL) {
+        switch (M2C_FIELD(arg2, s32 *, 0x94)) {
+        case 2:
+            fn_80388100((s32) arg2 + 0x3C, (s32) lbl_803D8D68);
+            fn_803881A8((u8 *) arg2 + 0x3C, 3);
+            break;
+        case 3:
+            fn_803881A8((u8 *) arg2 + 0x3C, 3);
+            break;
+        case 4:
+            fn_80388100((s32) arg2 + 0x3C, (s32) lbl_803D8D68);
+            fn_803881A8((u8 *) arg2 + 0x3C, 4);
+            break;
+        case 6:
+            fn_80388100((s32) arg2 + 0x3C, (s32) lbl_803D8D68);
+            fn_803881A8((u8 *) arg2 + 0x3C, 7);
+            break;
+        case 5:
+            fn_803881A8((u8 *) arg2 + 0x3C, 4);
+            break;
+        }
+    }
+}
+
 #pragma push
 #pragma optimization_level 3
 #pragma opt_propagation off
@@ -4148,7 +4178,6 @@ s32 fn_8037204C(s32 *arg0, u32 *arg1, u32 arg2) {
     s32 fn_80372FFC(void);
     u32 width;
     u32 height;
-    u8 fmt;
     u32 size;
     u32 align;
 
@@ -4157,11 +4186,11 @@ s32 fn_8037204C(s32 *arg0, u32 *arg1, u32 arg2) {
     if (fn_80372FFC() == 0) {
         height >>= 1;
     }
-    fmt = arg2;
-    if (fmt == 0x13) {
+    arg2 &= 0xFF;
+    if (arg2 == 0x13) {
         align = 4;
         size = width * ((height + 0x1F) & ~0x1F) * 4;
-    } else if (fmt == 0x11) {
+    } else if (arg2 == 0x11) {
         align = 2;
         size = width * ((height + 0x3F) & ~0x3F) * 2;
     } else {
@@ -4171,7 +4200,8 @@ s32 fn_8037204C(s32 *arg0, u32 *arg1, u32 arg2) {
     }
     *arg0 = 0x400;
     size += ((((width + 0x3F) >> 6) + 1) << 13);
-    *arg1 = (size / align) >> 10;
+    size /= align;
+    *arg1 = size >> 10;
     return 1;
 }
 #pragma use_lmw_stmw reset
@@ -8856,8 +8886,8 @@ void fn_80382C88(void) {
     extern s32 lbl_80570AB0;
     extern s32 lbl_80570AB4;
     extern void (*lbl_80570AB8)(s32, s32, void *);
-    u8 *p;
     s32 i;
+    u8 *p;
 
     for (i = 0; i < 32; i++) {
         lbl_8056B6B0[i] = NULL;
