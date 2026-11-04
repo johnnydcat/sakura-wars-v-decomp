@@ -2140,6 +2140,21 @@ void lowCallback(s32 arg0) {
     lowDone_8056F778 = 1;
 }
 
+s32 fn_8030A4D0(void) {
+    M2C_UNK OSReport(const void *, ...);
+    s32 fn_8033C110(s32);
+    extern char lbl_80421130[];
+    extern s32 lbl_8056F780;
+    extern u8 lbl_80570565;
+
+    if (fn_8033C110(lbl_8056F780) != 0) {
+        OSReport(lbl_80421130);
+        return 0;
+    }
+    lbl_80570565 = 0;
+    return 1;
+}
+
 s32 fn_8030BA40(s32 arg0) {
     extern s32 lbl_80570568;
     lbl_80570568 = arg0;
