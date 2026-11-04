@@ -63,6 +63,29 @@ typedef struct Color4b {
 extern Color4f lbl_8056D5E0;
 extern f32 lbl_80575768;
 extern f32 lbl_8057576C;
+
+typedef struct RpshBody {
+    u8 pad0[0x1C];
+} RpshBody;
+
+typedef struct RpshObj {
+    s32 magic;
+    s32 flags;
+    u8 pad8[0x14];
+    s32 unk1C;
+    s32 unk20;
+    u8 pad24[0x18];
+    RpshBody body;
+    s32 unk58;
+    f32 unk5C;
+    f32 unk60;
+    f32 unk64;
+    f32 unk68;
+    f32 unk6C;
+    s32 unk70;
+    s32 unk74;
+    s32 unk78;
+} RpshObj;
 extern const f32 lbl_80575898;
 
 extern u8 lbl_804392E0[];
@@ -6446,22 +6469,29 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757F0;
     f32 base1;
     f32 base2;
-    f32 base0;
+    f32 c;
+    f32 f;
     f32 d;
+    f32 e;
     f32 w;
     f32 scale;
 
-    base0 = M2C_FIELD(arg1, f32 *, 8);
-    w = lbl_805757EC - (M2C_FIELD(arg2, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0)) / (lbl_805757D8 * (M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0)));
-    d = M2C_FIELD(arg3, f32 *, 8) - base0;
+    d = M2C_FIELD(arg3, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
+    e = M2C_FIELD(arg2, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
+    w = (M2C_FIELD(arg2, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0)) / (lbl_805757D8 * (M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0)));
+    c = lbl_805757DC;
+    f = lbl_805757F0;
+    w = lbl_805757EC - w;
     scale = lbl_805757D0 - M2C_FIELD(arg1, f32 *, 0x44);
     base1 = M2C_FIELD(arg1, f32 *, 0xC);
     base2 = M2C_FIELD(arg1, f32 *, 0x10);
-    M2C_FIELD(arg1, f32 *, 0x28) = scale * (d * lbl_805757DC + (d * w + lbl_805757F0 * ((M2C_FIELD(arg2, f32 *, 8) - base0) - d * lbl_805757DC)));
+    M2C_FIELD(arg1, f32 *, 0x28) = scale * (d * c + (d * w + f * (e - d * c)));
     d = M2C_FIELD(arg3, f32 *, 0xC) - base1;
-    M2C_FIELD(arg1, f32 *, 0x2C) = scale * (d * lbl_805757DC + (d * w + lbl_805757F0 * ((M2C_FIELD(arg2, f32 *, 0xC) - base1) - d * lbl_805757DC)));
+    e = M2C_FIELD(arg2, f32 *, 0xC) - base1;
+    M2C_FIELD(arg1, f32 *, 0x2C) = scale * (d * c + (d * w + f * (e - d * c)));
     d = M2C_FIELD(arg3, f32 *, 0x10) - base2;
-    M2C_FIELD(arg1, f32 *, 0x30) = scale * (d * lbl_805757DC + (d * w + lbl_805757F0 * ((M2C_FIELD(arg2, f32 *, 0x10) - base2) - d * lbl_805757DC)));
+    e = M2C_FIELD(arg2, f32 *, 0x10) - base2;
+    M2C_FIELD(arg1, f32 *, 0x30) = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
 void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
