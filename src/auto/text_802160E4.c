@@ -12054,6 +12054,16 @@ s32 fn_80284F58(void *arg0, s32 arg1, s32 *arg2) {
     return *arg2;
 }
 
+s32 fn_8028541C(void *arg0, s32 *arg1, s32 *arg2) {
+    s32 fn_802824F0(s32, s32, s32);
+
+    *arg1 = 0;
+    *arg2 = 0;
+    *arg1 = fn_802824F0(M2C_FIELD(arg0, s32 *, 4) + 0x38, fn_80282748(0x38, 0x39), M2C_FIELD(arg0, s32 *, 4));
+    *arg2 = fn_802824F0(M2C_FIELD(arg0, s32 *, 4) + 0x39, fn_80282748(0x39, 0x3A), M2C_FIELD(arg0, s32 *, 4));
+    return 1;
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_8028553C(void *arg0, s32 arg1, s32 *arg2) {
