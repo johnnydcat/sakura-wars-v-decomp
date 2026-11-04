@@ -379,36 +379,14 @@ void fn_8016615C(void) {
 }
 
 void fn_801666F4(void) {
-    extern void *lbl_8056FF88;
     extern const f32 lbl_80573178;
     extern const f32 lbl_80573184;
-    s32 var_r0;
-    void *var_r4;
+    void *sub;
 
-    if ((void *) lbl_8056FF88 != NULL) {
-        var_r0 = M2C_FIELD(lbl_8056FF88, s32 *, 0x90);
-    } else {
-        var_r0 = 0;
-    }
-    if (var_r0 != 0) {
-        if ((void *) lbl_8056FF88 != NULL) {
-            var_r4 = M2C_FIELD(lbl_8056FF88, void **, 0x90);
-        } else {
-            var_r4 = NULL;
-        }
-        M2C_FIELD(var_r4, s32 *, 0x78) = 0;
-        M2C_FIELD(var_r4, f32 *, 0x7C) = lbl_80573178;
-        M2C_FIELD(var_r4, s32 *, 0x78) = 1;
-        M2C_FIELD(var_r4, f32 *, 0x88) = M2C_FIELD(var_r4, f32 *, 0xB0);
-        M2C_FIELD(var_r4, f32 *, 0x8C) = M2C_FIELD(var_r4, f32 *, 0xA8);
-        M2C_FIELD(var_r4, f32 *, 0x80) = lbl_80573184;
-        M2C_FIELD(var_r4, f32 *, 0x84) = lbl_80573178;
-        M2C_FIELD(var_r4, f32 *, 0x94) = lbl_80573178;
-        M2C_FIELD(var_r4, s32 *, 0x90) = 1;
-        M2C_FIELD(var_r4, f32 *, 0xA0) = M2C_FIELD(var_r4, f32 *, 0xB4);
-        M2C_FIELD(var_r4, f32 *, 0xA4) = M2C_FIELD(var_r4, f32 *, 0xAC);
-        M2C_FIELD(var_r4, f32 *, 0x98) = lbl_80573184;
-        M2C_FIELD(var_r4, f32 *, 0x9C) = lbl_80573178;
+    if (Mgr_getSub() != NULL) {
+        sub = Mgr_getSub();
+        Ramp_set((u8 *) sub + 0x78, M2C_FIELD(sub, f32 *, 0xB0), M2C_FIELD(sub, f32 *, 0xA8), lbl_80573178, lbl_80573184);
+        Ramp_set((u8 *) sub + 0x90, M2C_FIELD(sub, f32 *, 0xB4), M2C_FIELD(sub, f32 *, 0xAC), lbl_80573178, lbl_80573184);
     }
 }
 
@@ -1167,6 +1145,7 @@ void fn_80175A60(void *arg0, u32 arg1) {
     }
 }
 
+#pragma use_lmw_stmw on
 void fn_80175BA8(void *arg0, u32 arg1) {
     u8 *p;
     u32 i;
@@ -1176,7 +1155,7 @@ void fn_80175BA8(void *arg0, u32 arg1) {
         fn_80175CA0(arg0, M2C_FIELD(p, s32 **, 0)[i] + 4, 1, arg1);
     }
 }
-
+#pragma use_lmw_stmw reset
 void fn_80175C1C(void *arg0, u32 arg1) {
     u8 *p;
     u32 i;
