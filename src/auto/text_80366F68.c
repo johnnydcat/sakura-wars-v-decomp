@@ -22,13 +22,6 @@ struct StreamRef {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-static inline void Vec4_fromVec3(f32 *dst, const f32 *src, f32 w) {
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = w;
-}
-
 struct ObjBase { u8 pad[0x10]; };
 struct DelObj10 : ObjBase { virtual ~DelObj10(); };
 struct Obj : ObjBase {
