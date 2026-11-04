@@ -197,16 +197,13 @@ void *fn_803B10D4(void *arg0, s32 arg1) {
     extern const char lbl_803DBEC0[];
     extern u8 lbl_803DF4E0[];
     u32 i;
-    s32 off;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_8043A088;
-        off = 0;
         for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
-            if (M2C_FIELD((char *) arg0 + off, s32 *, 0x18) != 0) {
+            if (M2C_FIELD((char *) arg0 + i * 4, s32 *, 0x18) != 0) {
                 fn_80379EB8(lbl_803DBEC0 + 0x79);
             }
-            off += 4;
         }
         fn_80251D28();
         if (arg0 != NULL) {
@@ -258,6 +255,16 @@ s32 fn_803B2C7C(void *arg0) {
     }
 block_5:
     return 1;
+}
+
+void fn_803B3008(void *arg0, s32 arg1) {
+    M2C_UNK fn_8021C474(void *, s32, s32);
+
+    if (arg1 == 0) {
+        M2C_FIELD(arg0, u8 *, 0x130) = 0;
+        return;
+    }
+    fn_8021C474((u8 *) arg0 + 0x130, arg1, 0x20);
 }
 
 s32 fn_803B302C(void *arg0) {
