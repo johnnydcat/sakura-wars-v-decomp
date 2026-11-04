@@ -3037,6 +3037,29 @@ void fn_80381ED4(void *arg0) {
 extern "C" void fn_80381EE8(void *arg0, s32 arg1) {
     ((Stream *) ((u8 *) arg0 + 0x1C))->open(arg1);
 }
+
+#pragma cplusplus on
+extern "C" void *fn_80381F10(void *arg0, Stream *arg1, s32 arg2) {
+    extern u8 lbl_80439718[];
+
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439718;
+    M2C_FIELD(arg0, Stream **, 0x14) = arg1;
+    if (arg1 != NULL) {
+        M2C_FIELD(arg0, s32 *, 0x18) = arg1->open(arg2);
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_803820EC(void) {
@@ -3159,6 +3182,10 @@ u64 fn_80382C3C(void) {
 u64 fn_80382C50(void) {
     u64 OSGetTime();
     return OSGetTime();
+}
+
+u64 fn_80382C54(u64 arg0) {
+    return (arg0 * 8) / ((*(u32 *) 0x800000F8 >> 2) / 125000);
 }
 
 void fn_80382E20(void *arg0) {
