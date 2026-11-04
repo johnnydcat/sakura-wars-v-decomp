@@ -928,7 +928,7 @@ void fn_801892E8(s32 arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801BE14C(void *, s32, f32);
 extern "C" void fn_80189BD0(void *arg0) {
-    extern f32 lbl_80573334;
+    extern const f32 lbl_80573334;
 
     fn_801BE14C(M2C_FIELD(arg0, void **, 0x4C), 0x17, lbl_80573334);
     if (M2C_FIELD(arg0, s32 *, 0x64) == 1) {
