@@ -2683,6 +2683,14 @@ void fn_8035E06C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (arg2 | (M2C_FIELD(arg0, s32 *, 0x10) & arg1));
 }
 
+void fn_8035E080(void *arg0) {
+    extern const s32 lbl_803D8738[];
+    void fn_803926FC(s32, s32);
+    s32 idx = (s8) M2C_FIELD(arg0, u8 *, 0x4C);
+    s32 i = idx - 1;
+    fn_803926FC(lbl_803D8738[i], idx);
+}
+
 extern const s32 lbl_803D8738[];
 extern const s32 lbl_803D8758[];
 extern const s32 lbl_803D8768[];
