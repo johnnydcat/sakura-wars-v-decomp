@@ -987,6 +987,18 @@ void fn_800A8F28(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u16 *, 4) = 0xE6CD;
 }
 
+void fn_800A8F64(void *arg0, f32 farg0) {
+    s32 fn_800A9120();
+    union {
+        f32 f;
+        s32 i;
+    } u;
+
+    u.f = farg0;
+    M2C_FIELD(arg0, s32 *, 0) = fn_800A9120(arg0, u.i);
+    M2C_FIELD(arg0, u16 *, 4) = 0xEFE8;
+}
+
 void fn_800A8FA8(void *arg0) {
     s32 fn_800A9120();
     M2C_FIELD(arg0, s32 *, 0) = fn_800A9120();
