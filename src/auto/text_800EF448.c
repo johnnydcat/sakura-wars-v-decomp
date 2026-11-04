@@ -9380,6 +9380,11 @@ void fn_80128E30(void) {
     fn_803ABC68();
 }
 
+void fn_80128E34(void) {
+    M2C_UNK fn_801A5778();
+    fn_801A5778();
+}
+
 extern u8 lbl_803FE4A0[];
 void *fn_80129214(void *arg0) {
     M2C_UNK fn_8018C9F0();
