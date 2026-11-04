@@ -64,6 +64,25 @@ void fn_8014B3B0(s32 arg0) {
     fn_8014A114(arg0 - 0x34);
 }
 
+s32 fn_8014B3B8(void *arg0) {
+    extern void *lbl_8056FFC8;
+    extern const f32 lbl_80572F28;
+    f32 var_f1;
+
+    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
+        return 0;
+    }
+    var_f1 = lbl_80572F28;
+    if (M2C_FIELD(arg0, f32 *, 0xC) > var_f1) {
+        if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) != 0x0ED00000) {
+            var_f1 = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+        }
+        M2C_FIELD(arg0, f32 *, 0xC) -= var_f1;
+        return 0;
+    }
+    return 1;
+}
+
 #pragma dont_inline on
 s32 fn_8014B7F0(void *arg0) {
     s32 fn_8000FC40(s32);
@@ -552,7 +571,7 @@ void fn_801513D4(void *arg0) {
 }
 
 void fn_80151460(void *arg0) {
-    M2C_UNK fn_80151FD4(void *, s32);
+    void fn_80151FD4(void *, s32);
     M2C_UNK fn_80165394(void *, s32, f32, s32, s32, f32);
     extern f32 lbl_80572F68;
     f32 f;
