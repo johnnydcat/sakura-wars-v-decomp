@@ -35,7 +35,7 @@ typedef struct Heap {
     HeapBlock *blocks;
 } Heap;
 
-static inline u32 HeapFreeSizeAligned(void *heap, u32 align) {
+static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
     u32 maxSize;
