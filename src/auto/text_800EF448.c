@@ -10560,6 +10560,17 @@ void fn_8012DA58(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
+void fn_8012DBA8(void *arg0) {
+    s32 fn_8019F284(s32, s32);
+    extern s32 lbl_8056FFBC;
+    s32 temp_r3;
+
+    temp_r3 = fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xF0));
+    if (temp_r3 != 0) {
+        M2C_FIELD((void *) temp_r3, s32 *, 0xB0) |= 4;
+    }
+}
+
 s32 fn_8012DBE8(void *arg0, void *arg1) {
     s32 fn_801C7CC8();
 
