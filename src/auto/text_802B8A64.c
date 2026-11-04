@@ -19,6 +19,11 @@ static inline void WriteMTXPS4x3(const __vec2x32float__ *src, volatile __vec2x32
 }
 
 #pragma cplusplus on
+struct VSlotsArg {
+    virtual void s00(); virtual void s01(); virtual void s02();
+    virtual void s03(void *);
+};
+extern "C" { static inline void CallSlot03Arg(void *p, void *a) { ((VSlotsArg *) p)->s03(a); } }
 struct VSlots {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
@@ -2672,10 +2677,10 @@ M2C_UNK fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_
     reg = __rlwimi(reg, arg1, 0, 24, 31);
     reg = __rlwimi(reg, arg4, 8, 16, 23);
     reg = __rlwimi(reg, arg0, 16, 13, 15);
-    reg = __rlwimi(reg, arg3, 19, 10, 12);
-    reg = __rlwimi(reg, arg2, 22, 8, 9);
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
+    reg = __rlwimi(reg, arg3, 19, 10, 12);
+    reg = __rlwimi(reg, arg2, 22, 8, 9);
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
@@ -2787,8 +2792,7 @@ void fn_80316AC0(s32 arg0, s32 arg1) {
     void *gx = __GXData;
 
     old = M2C_FIELD(gx, u32 *, 0x22C);
-    reg = old;
-    reg = __rlwimi(reg, lbl_804227A8[arg0], 0, 29, 31);
+    reg = __rlwimi(old, lbl_804227A8[arg0], 0, 29, 31);
     reg = __rlwimi(reg, arg1, 3, 26, 28);
     M2C_FIELD(gx, u32 *, 0x22C) = reg;
     if (old != reg) {
