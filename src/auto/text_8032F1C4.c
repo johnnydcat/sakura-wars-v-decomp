@@ -131,13 +131,13 @@ u16 fn_8032F500(u8 **arg0) {
     u16 c = *s;
 
     if (!(c & 0x80)) {
-        *(s32 *) arg0 += 1;
+        (*arg0)++;
     } else if ((c & 0xE0) == 0xC0) {
         c = ((c & 0x1F) << 6) | (s[1] & 0x3F);
-        *(s32 *) arg0 += 2;
+        *arg0 += 2;
     } else {
         c = ((c & 0x1F) << 12) | ((s[1] & 0x3F) << 6) | (s[2] & 0x3F);
-        *(s32 *) arg0 += 3;
+        *arg0 += 3;
     }
     return c;
 }
@@ -213,7 +213,7 @@ f32 fn_80330690(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x28);
 }
 
-#pragma section R ".rodata" ".rodata"
+#pragma sdata2_threshold 0
 #pragma cplusplus on
 extern "C" f32 fn_80330770(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x24) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
