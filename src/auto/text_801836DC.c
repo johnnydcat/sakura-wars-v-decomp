@@ -2630,7 +2630,7 @@ extern "C" void *fn_80192BB8(void *arg0) {
 #pragma cplusplus reset
 
 void fn_80192CA0(void *arg0) {
-    M2C_UNK fn_80192CE0(void *);
+    void fn_80192CE0(void *);
     M2C_UNK fn_801BE2D0(void *);
     extern s32 lbl_8056FF48;
 
@@ -2646,7 +2646,7 @@ void fn_80192CDC(void) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 extern "C" M2C_UNK fn_8001169C(void *);
-extern "C" M2C_UNK fn_80192CE0(void *arg0) {
+extern "C" void fn_80192CE0(void *arg0) {
     DelObj *owned;
     DelObj4 *owned4;
     ActorVt *child;
