@@ -5562,6 +5562,24 @@ s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80240C0C();
     return temp_r31;
 }
+
+M2C_UNK fn_80240948(void *arg0, s32 arg1) {
+    void fn_80240C08(void);
+    void fn_80240C0C(void);
+    void fn_8023FBE8(const char *, ...);
+    extern const char lbl_803CD608[920];
+
+    fn_80240C08();
+    if (arg0 == NULL) {
+        fn_8023FBE8(lbl_803CD608 + 0x12C);
+    } else if (arg1 == 1) {
+        M2C_FIELD(arg0, u8 *, 4) = 1;
+    } else {
+        M2C_FIELD(arg0, u8 *, 4) = 0;
+    }
+    fn_80240C0C();
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_802409C0(void) {
