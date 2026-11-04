@@ -1,6 +1,27 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VObj {
+    virtual void slot0();
+    virtual void slot1(s32);
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+};
+extern "C" M2C_UNK fn_80299A20(void *);
+extern "C" M2C_UNK fn_8029CEC0(void *, void *);
+extern "C" M2C_UNK fn_802B1960(s32, s32);
+extern "C" M2C_UNK fn_803519D0(s32);
+extern "C" M2C_UNK fn_80351AB0(s32);
+extern "C" s32 fn_80299C00(void *);
+extern "C" s32 fn_802B0810(void *, s32, s32, s32, s32, s32, s32, s32);
+#pragma cplusplus reset
+
+extern u8 lbl_80415EF8[];
+
 typedef struct {
     u16 unk0;
     u16 unk2;
@@ -579,6 +600,33 @@ void fn_802AFBA0(ArchiveReader *arg0, ArchiveHeader *arg1) {
         arg0->unk0 = (void *) (arg1->unk10 + (u32) arg1);
         arg0->unk4 = (void *) (arg1->unk18 + (u32) arg1);
     }
+}
+
+s32 fn_802AFC20(void *arg0, s32 arg1) {
+    s32 fn_802AFB70(s32, s32, s32);
+    struct Entry {
+        u8 a;
+        s32 b;
+    } e;
+    u8 *p;
+    s32 s;
+
+    p = M2C_FIELD(arg0, u8 **, 0);
+    if (p == NULL) {
+        return 0;
+    }
+    s = M2C_FIELD(arg0, s32 *, 4);
+    if (s == 0) {
+        return 0;
+    }
+    if (arg1 < 0) {
+        return 0;
+    }
+    if ((u32) arg1 >= M2C_FIELD(p, u32 *, 8)) {
+        return 0;
+    }
+    e = *(struct Entry *) (p + arg1 * 0xC + 0xC);
+    return fn_802AFB70(e.a, e.b, s);
 }
 
 void fn_802AFCB0(void **arg0, void *arg1) {
