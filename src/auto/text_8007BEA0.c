@@ -40,8 +40,8 @@ void fn_8007BF64(void *arg0) {
 void fn_8007BF78(void *arg0) {
     void fn_8007BFE4();
     M2C_UNK fn_8000D810(void *);
-    void *next;
     void *p;
+    void *next;
 
     p = M2C_FIELD(arg0, void **, 0x94);
     M2C_FIELD(arg0, void **, 0x94) = NULL;
