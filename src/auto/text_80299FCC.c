@@ -260,6 +260,36 @@ void *fn_8029A3D0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_8029A410(void) {
+    M2C_UNK __register_global_object(void *, void *, void *);
+    void *fn_8029A490(void *, s32);
+    struct Pool {
+        s32 unk0;
+        s32 unk4;
+        void *unk8;
+        void *unkC;
+        u8 unk10;
+        s32 unk14;
+    };
+    extern struct Pool lbl_8048BEF8;
+    extern u8 lbl_8048BEE8[];
+    extern s8 lbl_80570180;
+    void *list;
+
+    if (lbl_80570180 == 0) {
+        lbl_8048BEF8.unk0 = 0;
+        lbl_8048BEF8.unk4 = 0;
+        list = &lbl_8048BEF8.unk8;
+        lbl_8048BEF8.unk8 = list;
+        lbl_8048BEF8.unkC = list;
+        lbl_8048BEF8.unk10 = 0;
+        lbl_8048BEF8.unk14 = 0;
+        __register_global_object(&lbl_8048BEF8, fn_8029A490, lbl_8048BEE8);
+        lbl_80570180 = 1;
+    }
+    return &lbl_8048BEF8;
+}
+
 void *fn_8029A490(void *arg0, s32 arg1) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_8000D810(void *);
