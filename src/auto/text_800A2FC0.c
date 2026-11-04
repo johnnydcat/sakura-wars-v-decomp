@@ -10090,6 +10090,7 @@ s32 fn_800EC864(s32 arg0, s32 arg1) {
     temp_r31 = fn_800ED0C0(fn_800ED4A4(temp_r30, temp_r29, 4));
     return temp_r31 == fn_800ED510(arg0, temp_r28, temp_r30, temp_r29, 4);
 }
+#pragma use_lmw_stmw reset
 
 void *fn_800EC918(void) {
     extern u8 lbl_803BBC80[720];
