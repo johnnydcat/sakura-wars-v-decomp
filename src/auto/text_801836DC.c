@@ -4038,7 +4038,6 @@ void *fn_801AE838(void *arg0, void *arg1) {
 }
 
 void fn_801AE8A8(void *arg0) {
-    M2C_UNK fn_801AB3E8(s32);
     void fn_801AF46C(void);
 
     if (M2C_FIELD(arg0, s32 *, 0x48) == 3) {
@@ -5111,6 +5110,15 @@ s32 fn_801BE694(void *arg0, void *arg1) {
 s32 fn_801BF10C(void *arg0) {
     s16 fn_801BEDF0();
     return fn_801BEDF0() < M2C_FIELD(arg0, s16 *, 0x7A);
+}
+
+s32 fn_801C0B18(const void *arg0) {
+    extern s32 lbl_8056FF68;
+
+    if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
+        return M2C_FIELD(lbl_8056FF68, s32 *, 0x18);
+    }
+    return 1;
 }
 
 s32 fn_801C113C(void) {
