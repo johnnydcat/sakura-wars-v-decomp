@@ -4989,7 +4989,7 @@ s32 fn_800D8970(void) {
     return M2C_FIELD(lbl_8056FEB8, s32 *, 4) & 0x80000000;
 }
 
-void fn_800D8980(u32 arg0) {
+void fn_800D8980(u32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056FEB8;
     M2C_UNK fn_8000CD34(s32, s32, s32);
     M2C_UNK fn_80011F5C(s32, u32);
@@ -5692,7 +5692,7 @@ void fn_800E4550(void *arg0) {
 
 void fn_800E476C(void *arg0) {
     M2C_UNK fn_800BC65C(s32, s32, s32);
-    B9C4C_RET fn_800B9C4C();
+    void fn_800B9C4C();
     s32 count;
     s32 v;
 
