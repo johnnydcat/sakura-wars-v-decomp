@@ -389,6 +389,7 @@ void fn_801652EC(void *arg0, void *arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x1E0) += 1;
     }
 }
+#pragma use_lmw_stmw reset
 
 void fn_801654C8(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     extern const f32 lbl_80573158;
