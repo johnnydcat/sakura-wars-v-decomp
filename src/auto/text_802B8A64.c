@@ -65,6 +65,18 @@ extern "C" { static inline void CallSlot01(void *p) { ((VSlots *) p)->s01(); } }
 extern "C" { static inline void CallSlot20(void *p, void *a, s32 b, s32 c) { ((VSlots *) p)->s20(a, b, c); } }
 #pragma cplusplus reset
 
+static inline void ResetStallCounter(s32 chan) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern void *lbl_804A6CD0[];
+    void *p = lbl_804A6CD0[chan];
+    M2C_UNK level = OSDisableInterrupts();
+
+    M2C_FIELD(p, u8 *, 0x911) = 0;
+    M2C_FIELD(p, u16 *, 0x912) = 0;
+    OSRestoreInterrupts(level);
+}
+
 static inline void *ListBegin(void *list) {
     return M2C_FIELD(list, void **, 0x10);
 }
@@ -2295,11 +2307,11 @@ void fn_80309730(u32 arg0) {
     extern void (*lbl_80570540[2])(s32, s32);
     extern u8 lbl_804E5EE0[];
     void (*cb)(s32, s32);
-    u8 *buf = lbl_804E5EE0 + 0x1E0;
+    NandWork *work = (NandWork *) lbl_804E5EE0;
 
     if (arg0 == 0x80) {
-        M2C_FIELD(buf, u32 *, 0x18) = (M2C_FIELD(buf, u32 *, 0x18) + 1) % 7;
-        if (fn_80347320(lbl_804E5EE0, buf, 0x80, fn_803095D0, lbl_804E5EE0 + 0x8C) != 0) {
+        M2C_FIELD(work->buf1, u32 *, 0x18) = (M2C_FIELD(work->buf1, u32 *, 0x18) + 1) % 7;
+        if (fn_80347320(work->file, work->buf1, 0x80, fn_803095D0, work->block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
@@ -2320,11 +2332,12 @@ void fn_803098E0(s32 arg0) {
     extern u8 lbl_804E5EE0[];
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
+    NandWork *work = (NandWork *) lbl_804E5EE0;
 
     if (arg0 == 0) {
         lbl_8057053C = 0;
-        M2C_FIELD(lbl_804E5EE0 + 0x160, s32 *, 0x18) = 1;
-        if (fn_80347320(lbl_804E5EE0, lbl_804E5EE0 + 0x1E0, 0x80, fn_803095D0, lbl_804E5EE0 + 0x8C) != 0) {
+        M2C_FIELD(work->buf0, s32 *, 0x18) = 1;
+        if (fn_80347320(work->file, work->buf1, 0x80, fn_803095D0, work->block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
