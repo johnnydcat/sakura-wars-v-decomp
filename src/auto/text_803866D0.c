@@ -1233,6 +1233,20 @@ s32 fn_8039B1D0(s32 *arg0) {
 void fn_8039B1F8(void) {
 
 }
+
+void fn_8039B290(void) {
+    void fn_8039BA48();
+    void fn_8039BFA0();
+    void fn_8039B5FC();
+    void fn_8039CEBC();
+
+    fn_8039BA48();
+    fn_8039BFA0();
+    fn_8039B5FC();
+    fn_8039CEBC();
+    fn_8039CEBC();
+}
+
 #pragma dont_inline off
 
 void fn_8039B2C0(void) {
