@@ -1767,6 +1767,19 @@ s32 fn_80398588(void *arg0, s32 arg1) {
     return 1;
 }
 
+s32 fn_803985B8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 fn_80314B80(u16, u16, s32, u8, s32);
+    M2C_UNK fn_80398170(void *, s32, s32);
+
+    fn_80398170(arg0, arg1, arg4);
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, u16 *, 4) = arg2;
+    M2C_FIELD(arg0, u16 *, 6) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = fn_80314B80(arg2, arg3, M2C_FIELD(arg0, s32 *, 0x14), arg4, 0);
+    return 1;
+}
+
 #pragma dont_inline off
 
 void fn_80398640(s32 arg0) {
