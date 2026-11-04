@@ -283,6 +283,23 @@ void *fn_8015598C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+void fn_801559E4(void *arg0) {
+    OwnerObj *self = (OwnerObj *) arg0;
+    u32 i;
+
+    fn_8000ECA8(lbl_803C01DC + 0x24);
+    for (i = 0; i < 6; i++) {
+        if (self->list1D4[i] != 0) {
+            delete self->list1D4[i];
+            self->list1D4[i] = 0;
+        }
+    }
+    fn_80156BDC(arg0);
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+}
+#pragma cplusplus reset
+
 void fn_80155DCC(void *arg0) {
     void fn_8014B5B4(void *);
 
