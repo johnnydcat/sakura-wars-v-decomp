@@ -1,6 +1,30 @@
 /* Functions from 0x8006F940 to 0x80070C78, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void destroy();
+};
+extern "C" void fn_8006FB64(void *arg0, void *arg1);
+extern "C" void *fn_80070B48(void *arg0, s32 arg1);
+extern "C" M2C_UNK fn_800960FC(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+#pragma cplusplus reset
+
 typedef struct VTable {
     u8 pad[0x34];
     void (*destroy)(void *);
@@ -36,18 +60,15 @@ void fn_8006FB40(s32 arg0, void *arg1) {
 
 void fn_8006FB64(void *arg0, void *arg1) {
     void *obj;
-    void (*fn)(void *);
 
     obj = M2C_FIELD(arg1, void **, 0);
     if (obj != NULL) {
-        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0x10), void (**)(void *), 0x34);
-        fn(obj);
+        (*(M2C_UNK (**)(void *))((char *) M2C_FIELD(obj, void **, 0x10) + 0x34))(obj);
         M2C_FIELD(arg1, void **, 0) = NULL;
     }
     obj = M2C_FIELD(arg1, void **, 4);
     if (obj != NULL) {
-        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0x10), void (**)(void *), 0x34);
-        fn(obj);
+        (*(M2C_UNK (**)(void *))((char *) M2C_FIELD(obj, void **, 0x10) + 0x34))(obj);
         M2C_FIELD(arg1, void **, 4) = NULL;
     }
 }
@@ -102,15 +123,19 @@ void *fn_800709A8(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_80070A14(void *arg0, void *arg1) {
+s32 fn_80070A14(void *arg0, void **arg1) {
     M2C_UNK fn_8000ED4C(void *, ...);
     extern u8 lbl_803E7DD4[20];
+    void *p;
+    void *q;
 
-    if (M2C_FIELD(M2C_FIELD(arg1, void **, 8), void **, 0x38) == NULL) {
+    p = arg1[2];
+    q = M2C_FIELD(p, void **, 0x38);
+    if (q == NULL) {
         fn_8000ED4C(lbl_803E7DD4);
         return 0;
     }
-    M2C_FIELD(arg0, void **, 0x12C) = M2C_FIELD(M2C_FIELD(arg1, void **, 8), void **, 0x38);
+    M2C_FIELD(arg0, void **, 0x12C) = q;
     return 1;
 }
 
