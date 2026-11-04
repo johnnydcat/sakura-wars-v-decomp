@@ -1207,7 +1207,7 @@ void fn_80238660(void) {
 }
 
 void fn_80238664(void) {
-    M2C_UNK fn_8023ACD8();
+    void fn_8023ACD8();
     fn_8023ACD8();
 }
 
