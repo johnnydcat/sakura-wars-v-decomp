@@ -5173,7 +5173,7 @@ void fn_8024E848(void) {
 #pragma use_lmw_stmw on
 void fn_8024E84C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8022EDE4(s32);
-    void fn_8022ECA4(s32, s32, s32, s32, s64);
+    void fn_8022ECA4();
     M2C_UNK fn_8022F418(s32, s32);
     fn_8022EDE4(arg0);
     fn_8022ECA4(arg0, arg1, arg2, arg3, (s64) arg4 << 11);
