@@ -999,6 +999,7 @@ void fn_80174280(void) {
     fn_80170408();
 }
 
+#pragma dont_inline on
 void fn_80174284(void *arg0) {
     M2C_UNK fn_8016FDC8();
     s32 temp_r31;
@@ -1008,7 +1009,7 @@ void fn_80174284(void *arg0) {
     fn_8016FDC8(arg0);
     fn_8016F920(arg0, temp_r31);
 }
-
+#pragma dont_inline reset
 void fn_801742D4(void) {
 
 }
