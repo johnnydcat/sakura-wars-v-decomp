@@ -2,7 +2,9 @@
 #include "common.h"
 
 typedef struct {
-    u8 pad[0x130];
+    u8 pad[0x18];
+    u8 *unk18;
+    u8 sub1C[0x114];
     u8 sub[0xA0];
     s32 unk1D0;
 } Obj800988B0;
@@ -95,13 +97,15 @@ s32 fn_80098B7C(void *arg0, void *arg1) {
     return 1;
 }
 
-s32 fn_80098BE0(s32 arg0, void *arg1) {
+#pragma cplusplus on
+extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1);
+s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1) {
     M2C_UNK fn_800BC29C(s32, s32, s32);
-    s32 x = M2C_FIELD(arg1, s32 *, 8);
-    fn_800BC29C(arg0 + 0x130, M2C_FIELD(arg0, s32 *, 0x1D0), x);
+
+    fn_800BC29C((s32) arg0->sub, arg0->unk1D0, arg1->unk8);
     return 1;
 }
-
+#pragma cplusplus reset
 void *fn_80098CFC(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(s32);
     M2C_UNK fn_8000D82C(s32);
