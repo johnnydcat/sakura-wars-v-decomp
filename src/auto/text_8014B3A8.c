@@ -593,6 +593,44 @@ void fn_8014E4EC(void *arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_8014E6B8(void *);
+extern "C" void fn_8014E5D0(void *arg0) {
+    ChildA *a;
+    ChildA *b;
+    ChildA *c;
+    ChildA *d;
+    ChildA *e;
+
+    a = M2C_FIELD(arg0, ChildA **, 0x1D4);
+    if (a != NULL) {
+        a->destroy();
+        M2C_FIELD(arg0, void **, 0x1D4) = NULL;
+    }
+    b = M2C_FIELD(arg0, ChildA **, 0x1D8);
+    if (b != NULL) {
+        b->destroy();
+        M2C_FIELD(arg0, void **, 0x1D8) = NULL;
+    }
+    c = M2C_FIELD(arg0, ChildA **, 0x1DC);
+    if (c != NULL) {
+        c->destroy();
+        M2C_FIELD(arg0, void **, 0x1DC) = NULL;
+    }
+    d = M2C_FIELD(arg0, ChildA **, 0x1E0);
+    if (d != NULL) {
+        d->destroy();
+        M2C_FIELD(arg0, void **, 0x1E0) = NULL;
+    }
+    e = M2C_FIELD(arg0, ChildA **, 0x1E4);
+    if (e != NULL) {
+        e->destroy();
+        M2C_FIELD(arg0, void **, 0x1E4) = NULL;
+    }
+    fn_8014E6B8(arg0);
+}
+#pragma cplusplus off
+
 void fn_8014E6B8(void *arg0) {
     M2C_UNK fn_80166118(M2C_UNK);
     M2C_UNK fn_801A67E0();
