@@ -2907,7 +2907,7 @@ void fn_8022E5F0(void *arg0, s32 arg1) {
     fn_802359C0(M2C_FIELD(arg0, void **, 4), arg1);
 }
 
-void fn_8022E5FC(void *arg0) {
+void fn_8022E5FC(void *arg0, s32 arg1) {
     void fn_802353B4(void *);
     fn_802353B4((void *) M2C_FIELD(arg0, s32 *, 4));
 }
@@ -7524,24 +7524,23 @@ void fn_80255FE8(s32 arg0) {
 }
 
 M2C_UNK fn_80256028(s32 arg0) {
-    struct Entry {
-        s32 pointer;
-        s32 size;
-    };
-    struct Entry *entries = (struct Entry *)(arg0 + 0xAD8);
-    s32 buffer = arg0 + 0x380;
-    s32 mode = 4;
+    s32 *entries;
+    s32 *buffer;
+    s32 mode;
     s32 i;
 
+    entries = (s32 *)(arg0 + 0xAD8);
+    buffer = (s32 *)(arg0 + 0x380);
+    mode = 4;
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
     M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    for (i = 0; i < 6; i++) {
-        entries[i].pointer = buffer;
+    for (i = 0; i < 12; i += 2) {
+        M2C_FIELD(entries + i, s32 **, 0) = buffer;
     }
-    for (i = 0; i < 6; i++) {
-        entries[i].size = 8;
+    for (i = 1; i < 12; i += 2) {
+        entries[i] = 8;
     }
 }
 
