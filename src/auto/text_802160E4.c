@@ -3032,6 +3032,21 @@ s32 fn_8022F0B0(void *arg0, s32 arg1) {
     return result;
 }
 
+s32 fn_8022F108(void *arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 result;
+
+    fn_802371E4();
+    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
+        result = M2C_FIELD(arg0, s32 *, 0x5C);
+    } else {
+        result = 0;
+    }
+    fn_802371E8();
+    return result;
+}
+
 void fn_8022FC94(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -6306,8 +6321,7 @@ void fn_8024EA40(void *arg0, s32 *arg1, s32 *arg2) {
     s32 width;
     s32 height;
     s32 half;
-    s32 pitch;
-    s32 base;
+    s32 value;
 
     width = arg1[3];
     height = arg1[4];
@@ -6320,21 +6334,18 @@ void fn_8024EA40(void *arg0, s32 *arg1, s32 *arg2) {
         return;
     }
     fn_8024C4BC(arg1[0], width, height, tmp);
-    pitch = tmp[3];
-    base = tmp[0];
+    value = tmp[3];
+    arg2[1] = tmp[0];
     half = height / 2;
-    arg2[1] = base;
-    arg2[2] = pitch;
+    arg2[2] = value;
     arg2[3] = height;
-    base = tmp[1];
-    pitch = tmp[4];
-    arg2[6] = pitch;
-    arg2[5] = base;
+    value = tmp[1];
+    arg2[6] = tmp[4];
+    arg2[5] = value;
     arg2[7] = half;
-    pitch = tmp[5];
-    base = tmp[2];
-    arg2[9] = base;
-    arg2[10] = pitch;
+    value = tmp[5];
+    arg2[9] = tmp[2];
+    arg2[10] = value;
     arg2[11] = half;
 }
 
