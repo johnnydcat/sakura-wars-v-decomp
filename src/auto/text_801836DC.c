@@ -3474,6 +3474,20 @@ s32 fn_801B2D10(void *arg0, s32 arg1) {
     return arg1;
 }
 
+void fn_801B2D40(void *arg0) {
+    M2C_UNK fn_8000D810(void *);
+    void *next;
+    void *e;
+
+    e = M2C_FIELD(arg0, void **, 0x180);
+    while (e != NULL) {
+        next = *(void **) e;
+        fn_8000D810(e);
+        e = next;
+    }
+    M2C_FIELD(arg0, void **, 0x180) = NULL;
+}
+
 void fn_801B3040(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x144) = 1;
     M2C_FIELD(arg0, s32 *, 0x148) = arg1;
