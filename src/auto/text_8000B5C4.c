@@ -1466,6 +1466,29 @@ void fn_8000EBFC(s32 arg0) {
     lbl_8056FC68 = arg0;
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_8000EC04(M2C_UNK arg0, s32 arg1) {
+    void OSReport(const char *, ...);
+    extern char lbl_803B3AC0[];
+    extern const u8 *lbl_8056EC58;
+    extern s32 lbl_8056EC5C;
+    extern s32 lbl_8056FC68;
+    s32 var_r4;
+
+    var_r4 = 1;
+    if (lbl_8056EC58 != NULL && arg0 >= 0 && arg0 < lbl_8056EC5C && *(s32 *)(lbl_8056EC58 + arg0 * 8) == 0) {
+        var_r4 = 0;
+    }
+    if (var_r4 != 0) {
+        OSReport(lbl_803B3AC0, arg1);
+    }
+    if (lbl_8056FC68 != 0) {
+        ((void (*)(s32, s32)) lbl_8056FC68)(arg0, arg1);
+    }
+}
+#pragma pop
+
 M2C_UNK fn_8000ECA8(const void *arg0, ...) {
     typedef struct {
         char gpr;
@@ -11402,18 +11425,9 @@ void fn_80048C38(s32 *arg0) {
 void fn_80048C48(void *arg0, f32 farg0) {
     extern const f32 lbl_805713F0;
     f32 *p;
-    f32 z;
-    f32 y;
-    f32 x;
 
     p = M2C_FIELD(arg0, f32 **, 0x2C);
-    z = farg0 * ReadSwapF32(&p[2]);
-    y = farg0 * ReadSwapF32(&p[1]);
-    x = farg0 * ReadSwapF32(&p[0]);
-    M2C_FIELD(arg0, f32 *, 0x34) = y;
-    M2C_FIELD(arg0, f32 *, 0x38) = z;
-    M2C_FIELD(arg0, f32 *, 0x30) = x;
-    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_805713F0;
+    SetVec4_80031B38((char *) arg0 + 0x30, farg0 * SwapF32p_8004747C(&p[0]), farg0 * SwapF32p_8004747C(&p[1]), farg0 * SwapF32p_8004747C(&p[2]), lbl_805713F0);
 }
 
 #pragma dont_inline on
