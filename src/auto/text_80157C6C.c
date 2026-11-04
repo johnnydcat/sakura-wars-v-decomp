@@ -115,7 +115,7 @@ void fn_80157FBC(void *arg0) {
 s32 fn_801581B0(void *arg0) {
     M2C_UNK fn_8014807C(void *, s32);
     M2C_UNK fn_80159F58(void *, f32);
-    M2C_UNK fn_8015A8C0(void *);
+    void fn_8015A8C0(void *);
     M2C_UNK fn_8015B0A8(void *);
     s32 fn_8015B594(const void *);
     void fn_8015B60C(void *);
@@ -234,6 +234,32 @@ void fn_8015AF6C(void *arg0) {
         M2C_FIELD(item, f32 *, 0xA0) = offset;
         M2C_FIELD(item, s32 *, 0xF0) |= 0x80000000;
     }
+}
+
+M2C_UNK fn_8015B0A8(void *arg0) {
+    M2C_UNK fn_8037EDD0();
+    void fn_8015B62C(void *, f32);
+    extern f32 lbl_80573068;
+    extern f32 lbl_80573094;
+    s32 buf[6];
+    s32 i;
+    void *obj;
+    f32 b;
+    f32 a;
+
+    a = lbl_80573054;
+    b = lbl_80573094;
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+        obj = M2C_FIELD(arg0, void ***, 0x60)[i];
+        M2C_FIELD(buf, f32 *, 0x10) = M2C_FIELD(obj, f32 *, 0xA0);
+        M2C_FIELD(buf, f32 *, 0x4) = a;
+        buf[0] = 1;
+        M2C_FIELD(buf, f32 *, 0x14) = M2C_FIELD(arg0, f32 *, 0x1A0 + i * 4);
+        M2C_FIELD(buf, f32 *, 0x8) = b;
+        M2C_FIELD(buf, f32 *, 0xC) = a;
+        fn_8037EDD0((u8 *) obj + 0x184, buf, 0x18);
+    }
+    fn_8015B62C(arg0, lbl_80573068);
 }
 
 #pragma dont_inline on
