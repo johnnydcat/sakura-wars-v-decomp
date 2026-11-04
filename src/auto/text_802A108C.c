@@ -607,7 +607,7 @@ void *fn_802A44F0(void *arg0, s32 arg1) {
 }
 
 s32 fn_802A4810(void *arg0, void *arg1) {
-    s32 buf[9];
+    s32 buf[8];
     s32 var_r31;
 
     var_r31 = 0;
