@@ -8330,6 +8330,12 @@ void fn_803A8CD8(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, s16 *, 2) = __lhbrx(&sp8, 0);
 }
 
+s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
+
+static inline s32 fn_803A922C_inl(void *info, s32 a, s32 b, s32 c) {
+    return fn_803A922C(info, &a, &b, &c);
+}
+
 s32 fn_803A8E50(s32 arg0, s32 arg1) {
     s32 fn_803A8EB0(s32, s32, s32);
     s32 fn_803A902C(s32, s32);
