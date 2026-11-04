@@ -2229,6 +2229,7 @@ extern "C" void *fn_800B0E2C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma cplusplus reset
 
 void fn_800B15F8(void *arg0, const void *arg1) {
     if ((M2C_FIELD(arg0, f32 *, 0x50) != M2C_FIELD(arg1, f32 *, 0)) || (M2C_FIELD(arg0, f32 *, 0x54) != M2C_FIELD(arg1, f32 *, 4)) || (M2C_FIELD(arg0, f32 *, 0x58) != M2C_FIELD(arg1, f32 *, 8))) {
@@ -4018,6 +4019,18 @@ void fn_800B972C(void *arg0, s8 arg1) {
 
 s32 fn_800B97B0(s32 arg0, s8 arg1) {
     return arg0 + (arg1 * 0x2C) + 0x34;
+}
+
+u16 fn_800B97C4(void *arg0, u16 *arg1) {
+    u16 hash;
+    s32 i;
+
+    hash = 0;
+    for (i = 0; i < 0xE; i++) {
+        hash = (hash << 4) + hash + *arg1;
+        arg1++;
+    }
+    return hash;
 }
 
 void fn_800B9C4C(void *arg0) {
