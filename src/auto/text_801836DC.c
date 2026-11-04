@@ -66,6 +66,7 @@ struct ChildVt {
 };
 
 extern "C" s32 fn_80381544(f32);
+extern "C" M2C_UNK fn_8039E270(void *, s32);
 extern "C" M2C_UNK fn_801C19FC(s32);
 
 static inline s32 ScaleToInt(f32 value) {
@@ -5625,6 +5626,16 @@ s32 fn_801C65F4(void *arg0) {
 void fn_801C6608(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x48) = 6;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801C7F0C(ActorVt *, s32);
+extern "C" void fn_801C7EB0(ActorVt *arg0, s32 arg1) {
+    if (arg0->v17() != 0) {
+        return;
+    }
+    fn_801C7F0C(arg0, arg1);
+}
+#pragma cplusplus reset
 
 s32 fn_801C8BE8(void *arg0, s32 arg1) {
     M2C_UNK fn_80142AF8(s32, s32, s16, s16, M2C_UNK);
