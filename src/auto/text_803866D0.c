@@ -1742,6 +1742,14 @@ void fn_80396D58(void *arg0) {
     fn_80396C50((u8 *) arg0 + 0x30);
 }
 
+void fn_80396D90(void *arg0) {
+    void fn_80396C2C(void *, const void *);
+    void fn_80396C50(void *);
+
+    fn_80396C2C(arg0, (u8 *) arg0 + 0x30);
+    fn_80396C50((u8 *) arg0 + 0x60);
+}
+
 #pragma dont_inline reset
 
 #pragma dont_inline on
