@@ -1892,7 +1892,7 @@ void fn_800B351C(void) {
 M2C_UNK fn_800B3520(void *arg0, s32 arg1) {
     u32 flags;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x80000000) {
+    if (isFlagged(arg0)) {
         return 0;
     }
     if (arg1 == 0) {
@@ -2141,7 +2141,6 @@ void *fn_800B3FE8(void *arg0, s32 arg1) {
 M2C_UNK fn_800B4350(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp_r0;
-    void *temp_r3;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_r0 != 0) {
@@ -2149,16 +2148,8 @@ M2C_UNK fn_800B4350(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        temp_r3 = M2C_FIELD(arg0, void **, 0x20);
-        if (temp_r3 != NULL) {
-            fn_8000D82C((s32) temp_r3);
-            M2C_FIELD(arg0, s32 *, 0x20) = 0;
-        }
-        temp_r3 = M2C_FIELD(arg0, void **, 0x24);
-        if (temp_r3 != NULL) {
-            fn_8000D82C((s32) temp_r3);
-            M2C_FIELD(arg0, s32 *, 0x24) = 0;
-        }
+        freeSlot(&M2C_FIELD(arg0, s32 *, 0x20));
+        freeSlot(&M2C_FIELD(arg0, s32 *, 0x24));
     }
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
@@ -2681,6 +2672,14 @@ void fn_800B6BC4(void *arg0, void *arg1) {
 
 void fn_800B7358(void) {
 
+}
+
+void fn_800B74E0(void *arg0, void *arg1) {
+    M2C_UNK fn_8039EBA4(void *);
+
+    fn_8039EBA4(arg1);
+    M2C_FIELD(arg1, s32 *, 0x30) = -1;
+    M2C_FIELD(arg1, s32 *, 0x34) = 0;
 }
 
 s32 fn_800B7520(void) {
