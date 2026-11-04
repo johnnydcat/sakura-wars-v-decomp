@@ -180,28 +180,22 @@ void fn_8029B410(void *arg0) {
 }
 
 void *fn_8029B430(void) {
-    typedef struct { s32 a; void *b; void *c; } List;
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK __register_global_object(void *, void *, void *);
     void *fn_8029B4C0(void *, s32);
-    extern List lbl_8048BF24;
+    extern ListHead lbl_8048BF24;
     extern u8 lbl_8048BF18[];
     extern s8 lbl_80570188;
     s32 level;
-    List *ret;
-    List *p;
+    ListHead *ret;
 
     level = OSDisableInterrupts();
     if (lbl_80570188 == 0) {
-        p = &lbl_8048BF24;
-        p->a = 0;
-        p->b = &p->b;
-        p->c = &p->b;
-        __register_global_object(p, fn_8029B4C0, lbl_8048BF18);
+        __register_global_object(ListHead_init(&lbl_8048BF24), fn_8029B4C0, lbl_8048BF18);
         lbl_80570188 = 1;
     }
-    ret = &lbl_8048BF24;
+    ret = (ListHead *) ((u8 *) &lbl_8048BF24);
     OSRestoreInterrupts(level);
     return ret;
 }
@@ -844,6 +838,7 @@ s32 fn_8029E6D0(void *arg0, s32 arg1) {
     return temp_r5;
 }
 
+#pragma dont_inline on
 void fn_8029E700(void *arg0) {
     s32 fn_802A7B20();
     M2C_UNK fn_803519D0(s32);
