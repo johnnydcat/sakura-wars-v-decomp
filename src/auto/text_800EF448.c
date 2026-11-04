@@ -364,6 +364,19 @@ s32 fn_800EF894(void *arg0) {
     return 0;
 }
 
+void *fn_800EFFD0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_80192BB8();
+    extern u8 lbl_803F7AB8[];
+
+    fn_80192BB8(arg0, arg1, arg2, arg3, arg4);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803F7AB8;
+    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803F7AB8 + 0x38;
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xAC) & 0x40) {
+        M2C_FIELD(arg0, s32 *, 0x48) |= 0x18;
+    }
+    return arg0;
+}
+
 void *fn_800F0030(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
