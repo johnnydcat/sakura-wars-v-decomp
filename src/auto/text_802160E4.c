@@ -6742,7 +6742,7 @@ M2C_UNK fn_80244CD8(void) {
 }
 
 void fn_80244D04(void *arg0) {
-    ED8_RET fn_80244ED8();
+    void fn_80244ED8();
     fn_80244ED8();
 }
 
@@ -10192,11 +10192,18 @@ s32 fn_8026DE10(void) {
 }
 
 s32 fn_8026DFA8(s32 *arg0) {
-    s32 err;
+    extern void *lbl_80476174[];
+    u8 *base;
+    void (*cb)(s32);
 
     if (fn_8026DDDC(arg0) != 0) {
-        err = 0xFF020103;
-        return fn_8026DCA4(NULL, err);
+        base = lbl_80476174[0];
+        M2C_FIELD(base, u32 *, 8) = 0xFF020103;
+        cb = M2C_FIELD(base, void (**)(s32), 0);
+        if (cb != NULL) {
+            cb(M2C_FIELD(base, s32 *, 4));
+        }
+        return 0xFF020103;
     }
     *arg0 = 1;
     return 0;
