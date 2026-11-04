@@ -1,12 +1,32 @@
 /* Functions from 0x801DF408 to 0x801E0300, found by decomp-toolkit. */
 #include "common.h"
 
+s32 fn_801DF5B0(void *arg0) {
+    u32 flag;
+
+    flag = M2C_FIELD(arg0, s32 *, 4) & 0x2000;
+    return flag == 0;
+}
+
 void fn_801DF5C4(void *arg0, s32 arg1) {
     if (arg1 != 0) {
         M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x8000);
         return;
     }
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x4000);
+}
+
+void fn_801DF5EC(void *arg0, f32 farg0) {
+    void *fn_80096C94(s32);
+    f32 fn_8039E128(f32);
+    extern const f32 lbl_80573EA8;
+    void *temp_r31;
+
+    temp_r31 = fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xA0), void **, 0x38), s32 *, 8));
+    M2C_FIELD(temp_r31, f32 *, 0x9C) = fn_8039E128(lbl_80573EA8 * farg0) - farg0;
+    M2C_FIELD(temp_r31, s32 *, 0xF0) = M2C_FIELD(temp_r31, s32 *, 0xF0) | 0x80000000;
+    M2C_FIELD(temp_r31, f32 *, 0xA0) = fn_8039E128(lbl_80573EA8 * farg0) - farg0;
+    M2C_FIELD(temp_r31, s32 *, 0xF0) = M2C_FIELD(temp_r31, s32 *, 0xF0) | 0x80000000;
 }
 
 void fn_801DF678(void) {
