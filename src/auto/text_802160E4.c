@@ -8988,6 +8988,22 @@ void fn_80287D44(s32 *arg0) {
     }
 }
 
+void fn_80287D68(void *arg0, s32 arg1, s32 arg2) {
+    void (*temp_r12)(s32, s32, s32, s32);
+    s32 a;
+    s32 b;
+    s32 c;
+
+    temp_r12 = M2C_FIELD(arg0, void (**)(s32, s32, s32, s32), 0x18);
+    a = M2C_FIELD(arg0, s32 *, 8);
+    b = M2C_FIELD(arg0, s32 *, 0xC);
+    c = M2C_FIELD(arg0, s32 *, 0x10);
+    if (temp_r12 != NULL) {
+        temp_r12(a, b, c, arg2);
+    }
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+
 void fn_80287DC0(void *arg0, s32 arg1, s32 arg2) {
     void (*temp_r12)(s32, u8, u8, u8);
     u8 a;
