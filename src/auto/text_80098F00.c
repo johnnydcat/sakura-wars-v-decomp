@@ -242,23 +242,25 @@ s32 fn_80099864(s32 *arg0) {
 s32 fn_800998A0(s32 *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_8037EDD0(s32, void *, u32);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
+    u32 *hdr;
     s32 size;
     u32 len;
     u32 off;
 
+    hdr = arg1;
     size = fn_80099864(arg0);
     if (arg2 < size) {
         return -1;
     }
-    fn_8037EEDC((s32) arg1, 0, size);
+    fn_8037EEDC((s32) hdr, 0, size);
     len = size - 0x10;
-    M2C_FIELD(arg1, u32 *, 0) = 0x534D4D4B;
-    M2C_FIELD(arg1, u32 *, 4) = ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000));
-    M2C_FIELD(arg1, u32 *, 8) = 0x10000000;
-    M2C_FIELD(arg1, u16 *, 0xE) = 0;
-    M2C_FIELD(arg1, u16 *, 0xC) = 0;
-    off = M2C_FIELD(arg1, u32 *, 8);
-    fn_8037EDD0((s32) ((u8 *) arg1 + (((off >> 24) | ((off & 0xFF0000) >> 8)) | ((off << 24) | ((off & 0xFF00) << 8)))), (void *) *arg0, len);
+    hdr[0] = 0x534D4D4B;
+    hdr[1] = ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000));
+    hdr[2] = 0x10000000;
+    M2C_FIELD(hdr, u16 *, 0xE) = 0;
+    M2C_FIELD(hdr, u16 *, 0xC) = 0;
+    off = hdr[2];
+    fn_8037EDD0((s32) ((u8 *) hdr + (((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000)))), (void *) *arg0, len);
     return size;
 }
 #pragma pop
@@ -452,9 +454,12 @@ void fn_80099F50(s32 *arg0) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_80099F74(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 8) + 0x27) & 0xFFFFFFF0;
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
