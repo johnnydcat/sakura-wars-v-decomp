@@ -13,6 +13,12 @@ extern "C" M2C_UNK fn_80096914(void);
 
 extern const char lbl_803C91C8[];
 
+typedef struct {
+    u32 pad0 : 16;
+    u32 flag8000 : 1;
+    u32 pad1 : 15;
+} ObjFlags;
+
 void fn_80200D74(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80205688(void *, s32);
