@@ -1,5 +1,6 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
+#pragma function_align 4
 
 #pragma cplusplus on
 struct DelBase4 { u8 pad[4]; };
@@ -768,8 +769,8 @@ extern "C" void fn_8016F290(void *arg0) {
 
 #pragma cplusplus reset
 
-void fn_8016F310(void *arg0) {
-    M2C_UNK fn_8016FDC8();
+extern "C" M2C_UNK fn_8016FDC8();
+extern "C" void fn_8016F310(void *arg0) {
     s32 flags = M2C_FIELD(arg0, s32 *, 4);
 
     if (flags & 0x20000000) {
