@@ -143,7 +143,7 @@ s32 fn_800958D0(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 
 void fn_80095BD4(void *arg0, u16 *arg1, s32 arg2) {
-    s32 fn_80095848(void *, s32);
+    s32 fn_80095848(void *, u32);
     u16 *p;
     s32 i;
     void *obj;
@@ -160,7 +160,7 @@ void fn_80095BD4(void *arg0, u16 *arg1, s32 arg2) {
 
 #pragma use_lmw_stmw on
 void fn_80095C58(void *arg0, u16 *arg1, s32 arg2) {
-    s32 fn_80095848(void *, s32);
+    s32 fn_80095848(void *, u32);
     u32 mask;
     u16 *p;
     s32 i;
@@ -197,7 +197,7 @@ void *fn_80095D08(void) {
 }
 
 s32 fn_80095D1C(s32 arg0) {
-    s32 fn_80095848(void *, s32);
+    s32 fn_80095848(void *, u32);
     extern s32 lbl_8056FE20;
 
     if (lbl_8056FE20 != 0) {
