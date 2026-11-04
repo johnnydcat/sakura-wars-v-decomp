@@ -2279,7 +2279,7 @@ void fn_8039D2CC(s32 arg0, f32 farg0, f32 farg1) {
 void fn_8039D30C(f64 farg0) {
     extern s32 lbl_8056E020[];
     extern const f32 lbl_80575AC4;
-    void fn_8039ADDC(s32 *, f32 *);
+    void fn_8039ADDC();
     s32 spC;
     f32 sp8;
 
