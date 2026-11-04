@@ -415,6 +415,19 @@ s32 fn_8022811C(void) {
     return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
 }
 
+s32 fn_802291E4(s32 arg0, s32 arg1, s32 arg2) {
+    extern u8 lbl_8044DF58[24];
+
+    if (arg2 != 0) {
+        return 0x703;
+    }
+    M2C_FIELD(lbl_8044DF58, s32 *, 4) = 1;
+    M2C_FIELD(lbl_8044DF58, s32 *, 0xC) = arg0;
+    M2C_FIELD(lbl_8044DF58, s32 *, 0x10) = arg1;
+    TRKDoStep();
+    return 0;
+}
+
 s32 fn_80229258(void) {
     extern u8 gTRKCPUState[1072];
 
@@ -1679,6 +1692,26 @@ void fn_8023EFA8(s32 arg0, s32 arg1) {
 
     lbl_804552BC[0] = arg0;
     lbl_804552C0[0] = arg1;
+}
+
+s32 fn_8023F9F8(void *arg0) {
+    extern s32 lbl_804552BC[8];
+    extern s32 lbl_804552C0[8];
+    extern u8 lbl_803CD380[];
+    void (*cb)(s32, u8 *, s32);
+    u8 *base;
+    u8 *msg;
+
+    if (arg0 == NULL) {
+        base = lbl_803CD380;
+        msg = base + 0x1A7;
+        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        if (cb != NULL) {
+            cb(lbl_804552C0[0], msg, 0);
+        }
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x10);
 }
 
 s32 fn_8023FB1C(void *arg0) {
@@ -3405,9 +3438,12 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 void fn_80279728(void *arg0, u32 arg1) {
     M2C_UNK fn_80272BE8();
     if (arg1 + 3 <= 1) {
-    } else if (arg1 == 0) {
         return;
-    } else if ((arg1 & 0xFFFF0000) == 0xFF040000) {
+    }
+    if (arg1 == 0) {
+        return;
+    }
+    if ((arg1 & 0xFFFF0000) == 0xFF040000) {
         fn_80272BE4();
     } else {
         fn_80272BE8(arg0, arg1);
@@ -4711,14 +4747,16 @@ s32 fn_80282EF4(void *arg0, s32 *arg1) {
 #pragma use_lmw_stmw on
 s32 fn_80282FA8(void *arg0, s32 arg1, s32 *arg2) {
     u32 fn_80282404(void *, s32);
-    void *found = NULL;
+    void *found;
     u8 *entry;
-    s32 i = 0;
+    s32 i;
 
     *arg2 = 0;
+    found = NULL;
+    i = 0;
     entry = (u8 *) M2C_FIELD(arg0, void **, 4) + 0x180;
     do {
-        if (fn_80282404(entry + 0x18, fn_80282748(0x18, 0x19)) == arg1) {
+        if (arg1 == fn_80282404(entry + 0x18, fn_80282748(0x18, 0x19))) {
             found = entry;
             break;
         }
