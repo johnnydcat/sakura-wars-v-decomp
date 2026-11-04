@@ -3507,6 +3507,19 @@ void fn_80019C60(void *arg0, void *arg1, u32 arg2) {
     }
 }
 
+void fn_80019F80(void) {
+    extern void *lbl_8056FD88;
+    s32 temp_r3;
+    void *var_r3;
+
+    temp_r3 = fn_8000D760(0x3C);
+    var_r3 = (void *) temp_r3;
+    if (temp_r3 != 0) {
+        var_r3 = (void *) fn_80019544((void *) temp_r3);
+    }
+    lbl_8056FD88 = var_r3;
+}
+
 #pragma dont_inline off
 s32 fn_80019FEC(void) {
     extern void *lbl_8056FD88;
