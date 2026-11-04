@@ -485,8 +485,8 @@ void fn_801E61BC(void) {
 void fn_801E68A0(s32 arg0, M2C_UNK *arg1) {
     s32 fn_801E6820(s32);
     M2C_UNK fn_801F52EC(s32, M2C_UNK *);
-    extern f32 lbl_80574234;
-    extern f32 lbl_80574238;
+    extern const f32 lbl_80574234;
+    extern const f32 lbl_80574238;
     s32 temp;
 
     temp = fn_801E6820(arg0);
