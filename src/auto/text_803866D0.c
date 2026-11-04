@@ -3139,6 +3139,19 @@ s32 fn_8039F23C(void) {
     return lbl_80570BE8;
 }
 
+void fn_8039F364(s32 arg0) {
+    M2C_UNK fn_80314D70(u8 *, s32, u16, u16, u16, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80314FD0(u8 *, M2C_UNK, M2C_UNK, f32, f32, f32, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80315350(u8 *, M2C_UNK);
+    extern void *lbl_80570BEC;
+    extern const f32 lbl_80575BB0;
+    u8 obj[0x20];
+
+    fn_80314D70(obj, arg0, M2C_FIELD(lbl_80570BEC, u16 *, 0x1E), M2C_FIELD(lbl_80570BEC, u16 *, 0x20), M2C_FIELD(lbl_80570BEC, u16 *, 0x18), 0, 0, 0);
+    fn_80314FD0(obj, 1, 1, lbl_80575BB0, lbl_80575BB0, lbl_80575BB0, 0, 0, 0);
+    fn_80315350(obj, 0);
+}
+
 s32 fn_8039FE3C(void) {
     return 1;
 }
