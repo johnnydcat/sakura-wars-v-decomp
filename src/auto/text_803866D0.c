@@ -3676,6 +3676,8 @@ void fn_8039B314(void) {
 }
 
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
+    extern s32 lbl_8056E020[];
+    extern u8 lbl_8056E4A0[720];
     u32 mode;
     s32 v;
 
@@ -5430,6 +5432,37 @@ void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1) {
 
     fn_8039EBFC(arg0, arg1, 0x10);
 }
+
+void fn_803A1018(f32 *arg0, f32 *arg1, f32 *arg2) {
+    M2C_UNK fn_80346B20(f32 *, f32 *, f32 *);
+    f32 b[3];
+    f32 a[3];
+
+    if (arg2 != NULL) {
+        a[0] = arg1[0];
+        a[1] = arg1[1];
+        a[2] = arg1[2];
+        b[0] = arg2[0];
+        b[1] = arg2[1];
+        b[2] = arg2[2];
+        fn_80346B20(a, b, a);
+        arg0[0] = a[0];
+        arg0[1] = a[1];
+        arg0[2] = a[2];
+    } else {
+        a[0] = arg0[0];
+        a[1] = arg0[1];
+        a[2] = arg0[2];
+        b[0] = arg1[0];
+        b[1] = arg1[1];
+        b[2] = arg1[2];
+        fn_80346B20(a, b, a);
+        arg0[0] = a[0];
+        arg0[1] = a[1];
+        arg0[2] = a[2];
+    }
+}
+
 void fn_803A10FC(void) {
     M2C_UNK fn_80346B00();
     fn_80346B00();
