@@ -3477,6 +3477,18 @@ void fn_803744A8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF);
 }
 
+s32 fn_803744B8(void *arg0) {
+    s32 flags = M2C_FIELD(arg0, s32 *, 4);
+
+    if (!(flags & 0x800)) {
+        return 0;
+    }
+    if (flags & 0x400) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, u32 *, 0x78) <= 1;
+}
+
 void *fn_803751E4(void *arg0, s32 arg1) {
     M2C_UNK fn_8037A5AC(void *, s32);
     M2C_UNK fn_8000D810(void *);
