@@ -103,6 +103,18 @@ void fn_8015B62C(void *arg0, f64 farg0) {
     setScale18C(M2C_FIELD(arg0, void **, 0x224), farg0);
 }
 
+void fn_8015BD3C(void *arg0) {
+    extern s32 lbl_8056FFBC;
+
+    M2C_FIELD(arg0, s32 *, 0x198) = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, s32 *, 0x68), s32 *, 0x90);
+    M2C_FIELD(arg0, s32 *, 0x50) = fn_8015B594(arg0);
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20)) {
+        M2C_FIELD(arg0, s32 *, 0x4C) = 4;
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x4C) = 2;
+    }
+}
+
 void fn_8015BD9C(void *arg0) {
     M2C_UNK fn_801583F8();
     fn_801583F8();
@@ -310,7 +322,7 @@ extern "C" void fn_8015D0DC(void *arg0) {
     u32 i;
 
     zero = 0;
-    for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x54); i++, off += 4) {
+    for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x54); off += 4, i++) {
         if (*(DelObj8015 **)(M2C_FIELD(arg0, u8 **, 0x50) + off) != NULL) {
             delete *(DelObj8015 **)(M2C_FIELD(arg0, u8 **, 0x50) + off);
             *(s32 *)(M2C_FIELD(arg0, u8 **, 0x50) + off) = zero;
@@ -390,21 +402,19 @@ void fn_8015DC10(void *arg0) {
         return;
     }
     v = M2C_FIELD(arg0, s32 *, 0x4C);
+    if (v == 7) {
+        return;
+    }
     switch (v) {
-    case 7:
-        break;
+    case 0:
+    case 1:
+        return;
     default:
-        switch (v) {
-        case 0:
-        case 1:
-            break;
-        default:
-            fn_8014B6A0();
-            if (M2C_FIELD(arg0, s32 **, 0x1A4) != NULL) {
-                for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x1C4); i++) {
-                    if (M2C_FIELD(arg0, s32 **, 0x1A4)[i] != 0) {
-                        fn_80164E5C(M2C_FIELD(arg0, s32 **, 0x1A4)[i]);
-                    }
+        fn_8014B6A0();
+        if (M2C_FIELD(arg0, s32 **, 0x1A4) != NULL) {
+            for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x1C4); i++) {
+                if (M2C_FIELD(arg0, s32 **, 0x1A4)[i] != 0) {
+                    fn_80164E5C(M2C_FIELD(arg0, s32 **, 0x1A4)[i]);
                 }
             }
         }
