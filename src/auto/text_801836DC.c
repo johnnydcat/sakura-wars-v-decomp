@@ -4688,15 +4688,17 @@ s32 fn_801B69D8(void *arg0) {
     f32 fn_8039DF18(f32);
     extern f32 lbl_805736C0;
     extern f32 lbl_805736CC;
-    s32 i;
     u8 *p;
+    s32 i;
+    f32 limit;
 
     if (fn_801B6EE0(arg0) == 0) {
         return 1;
     }
+    limit = lbl_805736CC;
     p = (u8 *) arg0 + 0x4C;
     for (i = 0; i < 2; i++) {
-        if (fn_8039DF18(M2C_FIELD(p, f32 *, 0) - M2C_FIELD(p, f32 *, 8)) > lbl_805736CC) {
+        if (fn_8039DF18(M2C_FIELD(p, f32 *, 0) - M2C_FIELD(p, f32 *, 8)) > limit) {
             return 0;
         }
         p += 0x18;
