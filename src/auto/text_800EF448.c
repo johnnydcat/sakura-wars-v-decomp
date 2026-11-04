@@ -67,6 +67,8 @@ extern "C" s32 fn_801C113C(void *);
 extern "C" M2C_UNK fn_8018DC50(void *);
 extern "C" M2C_UNK fn_8018E600(void *);
 extern "C" M2C_UNK fn_8018CD3C(void *);
+extern "C" M2C_UNK fn_80197A08(void *);
+extern "C" M2C_UNK fn_801B3A84(s32, s32);
 extern "C" M2C_UNK fn_803ABC68(void *);
 extern "C" M2C_UNK fn_8018DBE0(void *);
 extern "C" M2C_UNK fn_801C19FC(s32);
