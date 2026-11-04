@@ -124,7 +124,6 @@ void fn_801FFAFC(void *arg0) {
 }
 
 void fn_801FFB84(void *arg0) {
-    void fn_801FF910();
     M2C_UNK fn_8009429C(void *, s32 *);
     s32 sp8;
 
