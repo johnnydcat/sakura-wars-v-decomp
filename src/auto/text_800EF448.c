@@ -3897,6 +3897,22 @@ s32 fn_800FED50(void *arg0) {
     extern s32 lbl_8056FFBC;
     return fn_8019F2E8(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x4CC), 0, lbl_8056FFBC);
 }
+
+void *fn_800FF1FC(void *arg0) {
+    M2C_UNK fn_80192BB8(void *);
+    extern u8 lbl_803F9DB0[];
+    extern const f32 lbl_80572528;
+
+    fn_80192BB8(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803F9DB0;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_803F9DB0 + 0x38;
+    M2C_FIELD(arg0, f32 *, 0x74) = lbl_80572528;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = fn_800FED50(M2C_FIELD(arg0, void **, 0x4C));
+    return arg0;
+}
+
 #pragma pop
 
 void fn_800FFA1C(void) {
@@ -15825,6 +15841,23 @@ void fn_80145648(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0xC) = -1;
 }
 
+s32 fn_80145A5C(void *const *arg0, void *arg1) {
+    void *var_r5;
+    void *obj;
+    s16 id;
+
+    for (var_r5 = *arg0; var_r5 != NULL; var_r5 = M2C_FIELD(var_r5, void **, 4)) {
+        obj = *(void **) var_r5;
+        if (M2C_FIELD(obj, s8 *, 0x84) == 0) {
+            id = M2C_FIELD(obj, s16 *, 0x82);
+            if (id >= 0 && (arg1 == NULL || (u32) id == M2C_FIELD(arg1, u32 *, 0x90))) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
 s32 fn_80145AB0(void *const *arg0, s32 arg1) {
     void *var_r5;
     void *obj;
@@ -15989,6 +16022,32 @@ s32 fn_80145E14(void *arg0, s16 *arg1, s16 *arg2) {
     *arg1 = *temp_r6_2;
     *arg2 = M2C_FIELD(M2C_FIELD(arg0, s16 **, 0x1C), s16 *, 2);
     return 1;
+}
+
+void fn_80145E5C(void *arg0) {
+    s32 fn_80145F0C(void *, s32, s32, s32, s32);
+    M2C_UNK fn_80146250(void *, void *);
+    void *next;
+    void *b;
+    void *a;
+    void *n;
+
+    a = M2C_FIELD(arg0, void **, 0x14);
+    while (a != (b = M2C_FIELD(arg0, void **, 0x18))) {
+        while (b != M2C_FIELD(a, void **, 8)) {
+            if (fn_80145F0C(arg0, M2C_FIELD(a, s16 *, 0), M2C_FIELD(a, s16 *, 2), M2C_FIELD(b, s16 *, 0), M2C_FIELD(b, s16 *, 2)) != 0) {
+                n = M2C_FIELD(a, void **, 8);
+                while (n != b) {
+                    next = M2C_FIELD(n, void **, 8);
+                    fn_80146250(arg0, n);
+                    n = next;
+                }
+                break;
+            }
+            b = M2C_FIELD(b, void **, 4);
+        }
+        a = M2C_FIELD(a, void **, 8);
+    }
 }
 
 void fn_80146428(void) {
