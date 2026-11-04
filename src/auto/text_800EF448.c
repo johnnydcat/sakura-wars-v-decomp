@@ -1134,6 +1134,20 @@ s32 fn_800F21A4(void *arg0, s32 *arg1) {
     return 4;
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_800F22C8(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801BC2B8(s32);
+    M2C_UNK fn_801A5B18(void *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32);
+    extern const f32 lbl_805723E8;
+
+    fn_801BC2B8(arg0);
+    if (arg1 == 2 && M2C_FIELD(arg0, s32 *, 0x3F8) == 7) {
+        fn_801A5B18((void *) arg0, 6, 0, 0, 1, lbl_805723E8);
+    }
+}
+#pragma pop
+
 void fn_800F23B8(void *arg0) {
     f32 fn_800B4758(s32);
     M2C_UNK fn_801BFB38();
@@ -4075,30 +4089,23 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     extern const f32 lbl_80572608;
     extern const f32 lbl_8057260C;
     extern const f32 lbl_805725F8;
-    struct Obj {
-        u8 pad0[0x48];
-        s32 unk48;
-        u8 pad4C[0xA4 - 0x4C];
-        u32 unkA4;
-        u8 padA8[4];
-        u32 unkAC;
-        u32 unkB0;
-        u8 padB4[8];
-        f32 unkBC[4];
-        u8 padCC[0x3D4 - 0xCC];
-        s32 unk3D4;
-    } *obj = (struct Obj *) arg1;
+    u32 b0;
+    u32 ac;
+    u32 a4;
 
     if (arg1 != 0) {
-        obj->unkAC |= 0xA20;
-        obj->unk48 = 2;
-        obj->unkBC[0] = lbl_80572608;
-        obj->unkBC[1] = lbl_8057260C;
-        obj->unkBC[2] = lbl_80572608;
-        obj->unkBC[3] = lbl_805725F8;
-        obj->unkA4 |= 0x2000000;
-        obj->unkB0 |= 0x44;
-        obj->unk3D4 = arg0 + 0x50C;
+        b0 = M2C_FIELD(arg1, u32 *, 0xB0) | 0x44;
+        ac = M2C_FIELD(arg1, u32 *, 0xAC) | 0xA20;
+        a4 = M2C_FIELD(arg1, u32 *, 0xA4) | 0x2000000;
+        M2C_FIELD(arg1, u32 *, 0xAC) = ac;
+        M2C_FIELD(arg1, s32 *, 0x48) = 2;
+        M2C_FIELD(arg1, f32 *, 0xBC) = lbl_80572608;
+        M2C_FIELD(arg1, f32 *, 0xC0) = lbl_8057260C;
+        M2C_FIELD(arg1, f32 *, 0xC4) = lbl_80572608;
+        M2C_FIELD(arg1, f32 *, 0xC8) = lbl_805725F8;
+        M2C_FIELD(arg1, u32 *, 0xA4) = a4;
+        M2C_FIELD(arg1, u32 *, 0xB0) = b0;
+        M2C_FIELD(arg1, s32 *, 0x3D4) = arg0 + 0x50C;
         fn_801CBE8C(arg1);
     }
 }
