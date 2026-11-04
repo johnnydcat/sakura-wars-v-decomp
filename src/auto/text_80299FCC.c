@@ -156,7 +156,7 @@ void fn_80299FD0(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
 }
 
 void fn_8029A060(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
-    extern S8029A190Rec lbl_803D4338[];
+    extern const u16 lbl_803D4338[][5];
     s32 limit;
     f32 fval;
     s32 idx;
@@ -174,11 +174,11 @@ void fn_8029A060(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
     } else {
         idx = (idx < 0) ? 0 : idx;
     }
-    v0 = M2C_FIELD(lbl_803D4338, u16 *, idx * 0xA);
-    v1 = M2C_FIELD(lbl_803D4338, u16 *, idx * 0xA + 2);
-    v2 = M2C_FIELD(lbl_803D4338, u16 *, idx * 0xA + 4);
-    v3 = M2C_FIELD(lbl_803D4338, u16 *, idx * 0xA + 6);
-    v4 = M2C_FIELD(lbl_803D4338, u16 *, idx * 0xA + 8);
+    v0 = lbl_803D4338[idx][0];
+    v1 = lbl_803D4338[idx][1];
+    v2 = lbl_803D4338[idx][2];
+    v3 = lbl_803D4338[idx][3];
+    v4 = lbl_803D4338[idx][4];
     arg2[0] = v0;
     arg2[1] = v1;
     arg2[2] = v2;
@@ -195,16 +195,14 @@ void fn_8029A0F0(void *arg0, s32 arg1, void *out, f32 t) {
         u16 e;
     };
     extern const struct Entry lbl_803D4704[];
-    s32 max;
-    s32 i;
     s32 idx;
+    s32 i;
     f32 eased;
 
-    max = 0x79;
+    idx = 0x79;
     eased = t * (2.0f - t);
-    i = (f32) max * eased;
-    if (i > max) {
-        idx = max;
+    i = (f32) idx * eased;
+    if (i > idx) {
     } else {
         idx = i & ~(i >> 31);
     }
@@ -1275,16 +1273,15 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_8034B500(s32);
     void fn_8034B0C0(void *);
-    u8 *obj;
     s32 level;
 
     level = OSDisableInterrupts();
-    obj = (u8 *)fn_8034B500(arg0);
-    if (obj[7] != 0) {
-        fn_8034B0C0(obj + 0x40);
-        obj[6] = 0;
+    arg0 = fn_8034B500(arg0);
+    if (M2C_FIELD(arg0, u8 *, 7) != 0) {
+        fn_8034B0C0((void *)(arg0 + 0x40));
+        M2C_FIELD(arg0, u8 *, 6) = 0;
     }
-    obj[7] = 0;
+    M2C_FIELD(arg0, u8 *, 7) = 0;
     OSRestoreInterrupts(level);
 }
 
