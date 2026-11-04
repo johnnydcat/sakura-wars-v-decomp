@@ -143,26 +143,14 @@ void *fn_802ABEA0(void *arg0, s32 arg1) {
 
 void *fn_802ABEE0(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
-    M2C_UNK OSInitThreadQueue(void *);
-    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
     void *fn_802ABF80(void *, s32);
-    void *fn_802ABFF0(void *, s32);
-    void fn_802AC050(void *);
     extern u8 lbl_804A6538[12];
     extern u8 lbl_804A6544[60];
     extern s8 lbl_805701D0;
-    u8 *self;
 
     if (lbl_805701D0 == 0) {
-        self = lbl_804A6544;
-        fn_80215630(self, fn_802AC050, fn_802ABFF0, 0xC, 3);
-        M2C_FIELD(self, s32 *, 0x24) = 0;
-        M2C_FIELD(self, u8 *, 0x28) = 0;
-        OSInitThreadQueue(self + 0x2C);
-        OSInitThreadQueue(self + 0x34);
-        __register_global_object(self, fn_802ABF80, lbl_804A6538);
+        __register_global_object(Sched_ctor(lbl_804A6544), fn_802ABF80, lbl_804A6538);
         lbl_805701D0 = 1;
-        self = lbl_804A6544;
     }
     return lbl_804A6544;
 }
@@ -843,8 +831,8 @@ void fn_802AF370(u8 *arg0, u8 *arg1) {
 
     level = OSDisableInterrupts();
     fn_8029B550(fn_8029B430(), arg1);
-    node = arg1 + 0xFC;
     level2 = OSDisableInterrupts();
+    node = arg1 + 0xFC;
     fn_802B1960((s32) arg0 + 4, (s32) node);
     sp8 = arg0 + 0x14;
     fn_802B1930(arg0 + 0x10, &sp8, node);
