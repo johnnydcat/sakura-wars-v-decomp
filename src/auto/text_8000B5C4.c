@@ -12899,6 +12899,21 @@ void *fn_8006723C(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_80067B50(void *arg0, s32 arg1) {
+    VTask *temp_r3;
+    s32 zero;
+
+    temp_r3 = (VTask *) fn_80067E34(arg0, arg1);
+    if (temp_r3 != NULL) {
+        temp_r3->v03();
+        fn_80067E64(arg0, arg1, 0);
+        zero = 0;
+        M2C_FIELD(fn_80067A98(arg0, arg1), s32 *, 4) = zero;
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_80067BC4(void *arg0) {
     s32 zero;
     u8 *p;
