@@ -478,6 +478,40 @@ s32 fn_80099F84(s32 *arg0, void *arg1, s32 arg2) {
     fn_8037EDD0((s32) (body + 2), (void *) arg0[0], arg0[2]);
     return size;
 }
+
+s32 fn_8009A06C(s32 *arg0, s32 *arg1) {
+    M2C_UNK fn_8000D82C(s32);
+    s32 fn_8000D7B8(s32);
+    M2C_UNK fn_8000ED4C(const char *, ...);
+    M2C_UNK fn_8037EDD0(s32, void *, u32);
+    extern const char lbl_803B8960[];
+    s32 *p;
+    u32 x;
+    s32 size;
+
+    arg0[1] = 0;
+    arg0[2] = 0;
+    if (arg0[0] != 0) {
+        fn_8000D82C(arg0[0]);
+        arg0[0] = 0;
+    }
+    if (arg1 == NULL || *(u32 *) arg1 != 0x53424152) {
+        fn_8000ED4C(lbl_803B8960 + 0x80);
+        return 0;
+    }
+    x = arg1[2];
+    p = (s32 *) ((u8 *) arg1 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
+    size = p[0];
+    if (size <= 0) {
+        return 1;
+    }
+    arg0[1] = size;
+    arg0[2] = p[1];
+    arg0[0] = fn_8000D7B8(arg0[2]);
+    fn_8037EDD0(arg0[0], p + 2, arg0[2]);
+    return 1;
+}
+
 #pragma pop
 
 void *fn_8009A154(void *arg0) {
