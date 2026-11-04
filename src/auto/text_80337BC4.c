@@ -741,6 +741,23 @@ s8 fn_80358D10(void) {
     return sp8 & ~1;
 }
 
+u8 SCGetLanguage(void) {
+    s32 fn_803583F0(u8 *, M2C_UNK);
+    s8 fn_80359270();
+    u8 sp8;
+
+    if (fn_803583F0(&sp8, 0xB) == 0) {
+        if (fn_80359270() == 0) {
+            sp8 = 0;
+        } else {
+            sp8 = 1;
+        }
+    } else if (sp8 > 9) {
+        sp8 = 1;
+    }
+    return sp8;
+}
+
 u8 fn_80358E10(void) {
     s32 fn_803583F0(u8 *, M2C_UNK);
     u8 sp8;
