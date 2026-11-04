@@ -35,6 +35,10 @@ struct VSlot1 {
     virtual void slot0();
     virtual void slot1(s32);
 };
+extern "C" s32 fn_800B8BF4(void *, s32);
+extern "C" M2C_UNK fn_8039759C(void *, s32);
+extern "C" M2C_UNK fn_8039E2A8(void *, void *, void *);
+extern "C" M2C_UNK fn_8039E528(void *, void *);
 struct VModel : DelBase10 {
     virtual void slot0(); virtual void slot1(); virtual void slot2();
     virtual s32 slot3(s32);
