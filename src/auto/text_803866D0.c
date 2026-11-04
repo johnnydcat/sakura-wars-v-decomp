@@ -1,8 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
 #pragma function_align 4
-static s32 lbl_8056E020[256];
-static u8 lbl_8056E4A0[720];
 #include "stdarg.h"
 
 s32 fn_8039AE3C(f32 farg0);
@@ -976,6 +974,47 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
     }
     return 1;
 }
+
+#pragma use_lmw_stmw on
+void fn_8038E4B0(u8 *arg0, u8 *arg1, u8 *arg2) {
+    typedef struct { s32 a; s32 b; s32 c; } Link;
+    void fn_8038E1F4(void *, s32);
+    void fn_8039E2A8(s32, s32, s32);
+    void fn_8039E414();
+    u8 mtx[0x30];
+    u8 *node;
+    u8 *out;
+    u8 *cur;
+    u32 i;
+    Link *link;
+    u32 j;
+    u8 *dst;
+    u8 *src;
+
+    node = M2C_FIELD(arg1, u8 **, 0xC);
+    out = arg2;
+    cur = arg0;
+    for (i = 0; i < (u32)M2C_FIELD(arg1, s16 *, 0x4); i++) {
+        if (M2C_FIELD(node, u32 *, 0x4) & 0x20000000) {
+            fn_8039E414(cur, out);
+        }
+        if (M2C_FIELD(node, u32 *, 0x4) & 0x80000000) {
+            link = M2C_FIELD(node, Link **, 0x4C);
+            for (j = 0; j < M2C_FIELD(node, u32 *, 0x48); j++) {
+                dst = arg0 + link->c * 0x30;
+                fn_8038E1F4(mtx, link->a);
+                src = arg0 + link->b * 0x30;
+                fn_8039E2A8((s32)dst, (s32)out, (s32)mtx);
+                fn_8039E2A8((s32)dst, (s32)dst, (s32)src);
+                link++;
+            }
+        }
+        node += 0x60;
+        out += 0x30;
+        cur += 0x30;
+    }
+}
+#pragma use_lmw_stmw reset
 
 #pragma push
 #pragma auto_inline off
