@@ -699,13 +699,12 @@ void *fn_8029BDB0(void *arg0, s32 arg1) {
 void fn_8029BE10(void *arg0) {
     extern f32 lbl_803D5410[128];
     extern f32 lbl_8057506C;
-    extern f32 lbl_80575068;
     extern f32 lbl_80575070;
     f32 rate;
     f32 unit;
     f32 pitch;
 
-    rate = lbl_80575070 * lbl_80575068;
+    rate = lbl_80575070;
     unit = lbl_8057506C;
     pitch = lbl_803D5410[0x7F];
     M2C_FIELD(arg0, f32 *, 0x10) = pitch;
