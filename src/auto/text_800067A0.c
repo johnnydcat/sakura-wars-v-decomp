@@ -12,6 +12,8 @@ typedef struct {
     s32 type;
 } Variant;
 
+extern const s8 lbl_80570C40[];
+
 void fn_80006958(void *arg0) {
     M2C_UNK fn_80021F2C(s32);
     fn_80021F2C(M2C_FIELD(arg0, s32 *, 0x38));
