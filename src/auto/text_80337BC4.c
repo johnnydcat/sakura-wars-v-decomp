@@ -729,6 +729,15 @@ void fn_8034D760(s32 arg0) {
     lbl_80570720 = arg0;
 }
 
+s32 __OSSetInterruptHandler(s32 arg0, s32 arg1) {
+    extern s32 *InterruptHandlerTable_80570750;
+    s32 old;
+
+    old = InterruptHandlerTable_80570750[arg0];
+    InterruptHandlerTable_80570750[arg0] = arg1;
+    return old;
+}
+
 s32 fn_803507B0(s32 arg0) {
     extern s32 *InterruptHandlerTable_80570750;
 
