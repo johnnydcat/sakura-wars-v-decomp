@@ -74,6 +74,20 @@ s32 fn_80206450(void) {
     return !(M2C_FIELD(b, s32 *, 4) & 0x200);
 }
 
+s32 fn_802065C0(void *arg0) {
+    void *fn_80095D1C(M2C_UNK);
+    void *temp_r3;
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x80) {
+        return 1;
+    }
+    temp_r3 = fn_80095D1C(0x1003);
+    if ((temp_r3 != NULL) && (M2C_FIELD(temp_r3, s32 *, 4) & 0x1000)) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_80206C74(void *arg0) {
     M2C_UNK fn_8020596C(void *);
     M2C_UNK fn_8009429C(void *, s32 *);
