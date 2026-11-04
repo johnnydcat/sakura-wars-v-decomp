@@ -1810,22 +1810,21 @@ s32 fn_800D564C(void *arg0) {
 #pragma push
 #pragma auto_inline off
 void fn_800D61E8(s32 arg0, s32 arg1) {
+    struct Unk803ED240 { s32 a, b, c; };
     M2C_UNK fn_80215820(s32);
     M2C_UNK fn_800179FC(s32, void *, ...);
     M2C_UNK fn_8001788C(s32, void *, ...);
     M2C_UNK fn_800D8064(s32, void *, s32);
     extern const u8 lbl_803BA020[];
-    extern struct { s32 a, b, c; } lbl_803ED240;
-    struct { s32 a, b, c; } tmp;
+    extern struct Unk803ED240 lbl_803ED240;
+    struct Unk803ED240 tmp;
 
     if (fn_80215820(arg0 + 0x50) != 0 || M2C_FIELD(arg0, s32 *, 0x84) == 0) {
         fn_800179FC(arg0, (void *) (lbl_803BA020 + 0xE4));
         return;
     }
     M2C_FIELD(arg0, s32 *, 0x94) = arg1;
-    tmp.a = lbl_803ED240.a;
-    tmp.b = lbl_803ED240.b;
-    tmp.c = lbl_803ED240.c;
+    tmp = lbl_803ED240;
     fn_800D8064(arg0, &tmp, 0);
     fn_8001788C(arg0, (void *) (lbl_803BA020 + 0xF9));
 }
@@ -1871,6 +1870,12 @@ s32 fn_800D63D8(void) {
     extern s32 lbl_8056FEB0;
     return M2C_FIELD(lbl_8056FEB0, s32 *, 0x88);
 }
+
+s32 fn_800D63E4(s32 arg0) {
+    s32 fn_800D63D8(void);
+    return fn_800D63D8() + arg0 * 0x11CC + 0xD3C4;
+}
+
 #pragma pop
 
 void fn_800D6448(void) {
