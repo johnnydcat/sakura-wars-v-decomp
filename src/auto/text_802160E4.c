@@ -748,6 +748,12 @@ return_zero:
     dec[4] = new_length;
 }
 
+void *__FileWrite(void *file, const void *buf, u32 size) {
+    u32 __fwrite(const void *, u32, u32, void *);
+
+    return size == __fwrite(buf, 1, size, file) ? file : NULL;
+}
+
 s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r4;
     u8 temp_r5;
