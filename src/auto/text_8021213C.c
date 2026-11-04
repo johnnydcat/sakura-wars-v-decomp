@@ -4,12 +4,12 @@
 #pragma function_align 4
 
 typedef struct Slot8021213C {
+    s32 unk0;
     void *p;
-    s32 unk4;
 } Slot8021213C;
 
 typedef struct Obj8021213C {
-    u8 pad0[0x98];
+    u8 pad0[0x94];
     Slot8021213C slots[8];
 } Obj8021213C;
 
@@ -80,6 +80,7 @@ void *fn_802127A8(Obj8021213C *arg0, M2C_UNK arg1) {
     extern M2C_UNK lbl_8040B308[20];
     s32 *temp_r3;
     s32 i;
+    Slot8021213C *s;
 
     fn_80093C3C(arg0, arg1, 0x100F);
     M2C_FIELD(arg0, void **, 0x10) = lbl_8040B358;
@@ -89,7 +90,8 @@ void *fn_802127A8(Obj8021213C *arg0, M2C_UNK arg1) {
         if (temp_r3 != NULL) {
             *temp_r3 = 0;
         }
-        arg0->slots[i].p = temp_r3;
+        s = &arg0->slots[i];
+        s->p = temp_r3;
     }
     fn_8009518C(arg0, lbl_8040B308);
     return arg0;
