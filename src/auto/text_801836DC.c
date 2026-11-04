@@ -1193,6 +1193,15 @@ void fn_801963B4(s32 arg0) {
     fn_801258A8(arg0 - 0x34);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80196A94(ActorVt *arg0) {
+    fn_801BE340();
+    if (!(M2C_FIELD(arg0, s32 *, 0x48) & 3) && arg0->v21() != 0) {
+        M2C_FIELD(arg0, s32 *, 4) |= 0x08000000;
+    }
+}
+#pragma cplusplus reset
+
 s32 fn_8019773C(void *arg0) {
     s32 fn_801C128C(void *);
     void *fn_8019F2E8(void *, s32, s32);
