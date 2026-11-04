@@ -899,6 +899,18 @@ s32 fn_8036AC38(void *arg0) {
     }
     return 0;
 }
+
+void fn_8036ACC8(void *arg0) {
+    void fn_80372F2C(s32);
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x118);
+    if (temp_r0 != 0) {
+        fn_80372F2C(temp_r0);
+        M2C_FIELD(arg0, s32 *, 0x118) = 0;
+    }
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_8036AD0C(void *arg0) {
