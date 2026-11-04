@@ -2765,6 +2765,20 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+M2C_UNK fn_80316BF0(M2C_UNK arg0, M2C_UNK arg1) {
+    extern void *__GXData;
+    void *gx;
+    u32 reg = 0;
+
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    reg = __rlwimi(reg, arg1, 0, 31, 31);
+    reg = __rlwimi(reg, arg0, 1, 30, 30);
+    gx = __GXData;
+    reg = __rlwimi(reg, 0x44, 24, 0, 7);
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80316CA0(s32 arg0, s32 arg1) {
     void fn_80312F50(void);
     M2C_UNK fn_80312060(void *);
@@ -2799,7 +2813,8 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     GXSetCPUFifo(save->fifo);
     fn_80312FB0();
 }
-#pragma pop
+#pragma push
+#pragma dont_inline on
 s32 fn_80316D60(void) {
     void fn_80312F50(void);
     M2C_UNK fn_80312060(void *);
@@ -2812,9 +2827,9 @@ s32 fn_80316D60(void) {
     extern u8 lbl_804E6AA8[];
     extern void *__GXData;
     GXFifoSave *save = (GXFifoSave *) lbl_804E6AA8;
-    u8 empty;
     void *gx;
     void *gx2;
+    u8 empty;
     M2C_UNK level;
     s32 fifo;
 
@@ -2837,7 +2852,7 @@ s32 fn_80316D60(void) {
     }
     return 0;
 }
-
+#pragma pop
 void fn_80316E10(s32 arg0, s32 arg1) {
     extern void *__GXData;
     void fn_80313770(void);
@@ -3232,6 +3247,16 @@ void fn_803182D0(void) {
 void fn_803182E0(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" void fn_803183B0(VGroup *arg0) {
+    u32 i;
+
+    for (i = 0; i < arg0->count; i++) {
+        M2C_FIELD(fn_80331300(&arg0->list, i), VNode **, 4)->v01();
+    }
+}
+#pragma cplusplus reset
 
 void fn_80318420(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x18) = 0;
