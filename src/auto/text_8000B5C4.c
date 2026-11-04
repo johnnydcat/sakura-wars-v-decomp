@@ -12497,6 +12497,12 @@ s32 fn_80060628(s32 arg0, s32 arg1) {
     return arg0 != arg1;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8006063C(PmfObj_8006063C *arg0, void *arg1) {
+    (arg0->*lbl_803B7BB8[M2C_FIELD(arg1, s32 *, 0x40)])(arg1);
+}
+#pragma cplusplus reset
+
 void fn_80060674(void *arg0, const void *arg1) {
     extern const f32 lbl_805716D0;
     f32 r;
