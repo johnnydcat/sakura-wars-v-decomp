@@ -6267,6 +6267,16 @@ M2C_UNK fn_80029B70(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+void fn_80029BFC(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *fn_800299FC(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0xBC);
+    if (ptr != NULL) {
+        fn_800299FC(ptr, arg0, arg1, arg2);
+    }
+}
+
 #pragma dont_inline off
 s32 fn_80029C5C(void) {
     return 0x26B;
