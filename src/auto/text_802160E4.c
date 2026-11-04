@@ -2428,6 +2428,16 @@ s32 fn_80227F88(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return fn_80228058(0, arg1, (s32) arg2, arg3);
 }
 
+s32 fn_80227FF0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    u8 fn_80229940(void);
+    M2C_UNK fn_80228060(s32, s32, s32, s32);
+
+    if (fn_80229940() == 0) {
+        return 1;
+    }
+    return fn_80228060(1, arg1, (s32) arg2, arg3);
+}
+
 M2C_UNK fn_80228058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80228068();
 
