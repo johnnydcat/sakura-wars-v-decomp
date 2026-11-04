@@ -55,7 +55,7 @@ void *fn_8007E8BC(void *arg0, s32 arg1) {
 }
 
 void fn_8007E928(void) {
-    M2C_UNK fn_8007EBE0();
+    void fn_8007EBE0();
     fn_8007EBE0();
 }
 
