@@ -392,7 +392,7 @@ void fn_80388418(void *arg0, void **arg1, f32 farg2) {
     f32 b;
     f32 v[3];
 
-    fn_80388418_set2((s32)arg0, arg1, farg2);
+    fn_80388418_set((s32)arg0, *arg1, farg2);
     type = M2C_FIELD(arg0, u32 *, 0xC) & 0xFF;
     if (type == 1) {
         v[0] = -M2C_FIELD(arg0, f32 *, 0);
