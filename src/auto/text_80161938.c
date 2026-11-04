@@ -1313,6 +1313,88 @@ s32 fn_80169420(s32 arg0, s32 arg1) {
     return 0;
 }
 
+s32 fn_8016951C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800A6B68(void *, s32, s32);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK fn_80169180(s32, s32);
+    void *fn_801692F4();
+    s32 fn_801CC084(s32);
+    Variant v;
+    void *obj;
+    s32 result;
+    s32 count;
+
+    fn_800A6B68(&v, 1, 8);
+    if (v.type == 0) {
+        result = v.value.i;
+    } else if (v.type == 1) {
+        result = (s32) v.value.f;
+    } else {
+        result = 0;
+    }
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+    if (result == 0) {
+        return 0;
+    }
+    if (arg1 == 1) {
+        return M2C_FIELD(fn_801692F4(arg0), s32 *, 4);
+    }
+    if (fn_801CC084(arg1) == 0) {
+        return M2C_FIELD(fn_80169180(arg0, arg1), s32 *, 4);
+    }
+    return 0;
+}
+
+s32 fn_80169618(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800A6B68(void *, s32, s32);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    void *fn_801691DC(s32, s32);
+    void *fn_801692F4();
+    s32 fn_801CC084(s32);
+    Variant v;
+    void *obj;
+    s32 result;
+    s32 count;
+
+    fn_800A6B68(&v, 1, 8);
+    if (v.type == 0) {
+        result = v.value.i;
+    } else if (v.type == 1) {
+        result = (s32) v.value.f;
+    } else {
+        result = 0;
+    }
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+    if (result == 0) {
+        return 0;
+    }
+    if (arg1 == 1) {
+        return M2C_FIELD(fn_801692F4(arg0), s32 *, 0x14);
+    }
+    if (fn_801CC084(arg1) == 0) {
+        return M2C_FIELD(fn_801691DC(arg0, arg1), s32 *, 8);
+    }
+    return 0;
+}
+
 #pragma dont_inline on
 s32 fn_80169714(s32 arg0, s32 arg1) {
     void *fn_801692F4();
@@ -1808,6 +1890,50 @@ void fn_8016FB80(s32 arg0) {
         M2C_FIELD(lbl_8056FF30, s32 *, 0x60) = arg0;
         fn_80173150(lbl_8056FF30);
     }
+}
+
+void fn_8016FB9C(void *arg0) {
+    f32 *var_r5;
+    void *temp;
+
+    M2C_FIELD(arg0, s32 *, 0xF4) = M2C_FIELD(arg0, s32 *, 0x60);
+    M2C_FIELD(arg0, s32 *, 0x118) = M2C_FIELD(arg0, s32 *, 0x6C);
+    M2C_FIELD(arg0, s32 *, 0x11C) = M2C_FIELD(arg0, s32 *, 0x70);
+    M2C_FIELD(arg0, s32 *, 0x120) = M2C_FIELD(arg0, s32 *, 0x74);
+    M2C_FIELD(arg0, s32 *, 0x124) = M2C_FIELD(arg0, s32 *, 0x78);
+    temp = M2C_FIELD(arg0, void **, 0x50);
+    if (M2C_FIELD(temp, s32 *, 0xE8) != 0) {
+        var_r5 = (f32 *)((u8 *)temp + 0x100);
+    } else {
+        var_r5 = (f32 *)((u8 *)temp + 0x50);
+    }
+    M2C_FIELD(arg0, f32 *, 0xF8) = var_r5[0];
+    M2C_FIELD(arg0, f32 *, 0xFC) = var_r5[1];
+    M2C_FIELD(arg0, f32 *, 0x100) = var_r5[2];
+    M2C_FIELD(arg0, f32 *, 0x104) = var_r5[3];
+    temp = M2C_FIELD(arg0, void **, 0x50);
+    if (M2C_FIELD(temp, s32 *, 0xE8) != 0) {
+        var_r5 = (f32 *)((u8 *)temp + 0x110);
+    } else {
+        var_r5 = (f32 *)((u8 *)temp + 0x90);
+    }
+    M2C_FIELD(arg0, f32 *, 0x108) = var_r5[0];
+    M2C_FIELD(arg0, f32 *, 0x10C) = var_r5[1];
+    M2C_FIELD(arg0, f32 *, 0x110) = var_r5[2];
+    M2C_FIELD(arg0, f32 *, 0x114) = var_r5[3];
+    temp = M2C_FIELD(arg0, void **, 0x50);
+    if (M2C_FIELD(temp, s32 *, 0xE8) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x128) = M2C_FIELD(temp, s32 *, 0x120);
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x128) = M2C_FIELD(temp, s32 *, 0xB8);
+    }
+    temp = M2C_FIELD(arg0, void **, 0x50);
+    if (M2C_FIELD(temp, s32 *, 0xE8) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x12C) = M2C_FIELD(temp, s32 *, 0x124);
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x12C) = M2C_FIELD(temp, s32 *, 0xD4);
+    }
+    M2C_FIELD(arg0, s32 *, 0xF0) += 1;
 }
 
 void fn_80170358(void *arg0) {
