@@ -3013,6 +3013,7 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern void *__GXData;
+    void *gx;
     u32 reg = 0;
 
     reg = __rlwimi(reg, arg1, 0, 31, 31);
@@ -3020,7 +3021,8 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(__GXData, u16 *, 2) = (u16) (arg0 & 0);
+    gx = __GXData;
+    M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
 #pragma push
@@ -3028,7 +3030,7 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
 void fn_80316C30(u32 arg0, u32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
-    void *gx = __GXData;
+    void *gx = *(void *const *) &__GXData;
 
     M2C_FIELD(gx, u32 *, 0x7C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x7C), arg1, 22, 9, 9);
     *(volatile u8 *) 0xCC008000 = 0x61;
@@ -4148,10 +4150,9 @@ M2C_UNK fn_8031C140(void) {
 
 void fn_8031F750(void) {
     M2C_UNK fn_8034B500(void);
-    M2C_UNK fn_8031A160(void);
+    void fn_8031A160(void *);
 
-    fn_8034B500();
-    fn_8031A160();
+    fn_8031A160((void *) fn_8034B500());
 }
 
 s32 fn_80323B50(void *arg0, void *arg1) {
