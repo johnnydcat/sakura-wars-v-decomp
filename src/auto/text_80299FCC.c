@@ -605,6 +605,25 @@ void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return data;
 }
 
+void fn_8029CD70(void **arg0, u32 arg1, s32 arg2) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+    void **prev;
+    void **node;
+
+    prev = arg0;
+    level = OSDisableInterrupts();
+    for (node = *prev; node != NULL; node = *node) {
+        if (arg1 <= (u32) node && (u32) node < arg1 + arg2) {
+            *prev = *node;
+        } else {
+            prev = node;
+        }
+    }
+    OSRestoreInterrupts(level);
+}
+
 s32 fn_8029CE00(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
