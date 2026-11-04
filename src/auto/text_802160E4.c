@@ -1398,6 +1398,15 @@ void fn_8023B0B4(s32 *arg0, s32 *arg1) {
     }
 }
 
+void fn_8023B1B8(void *arg0) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+
+    if (arg0 == NULL) {
+        return;
+    }
+    memset(arg0, 0, 0x2C);
+}
+
 s32 fn_8023B4D8(void *arg0, s32 arg1) {
     M2C_UNK fn_8023B294();
     if ((s32) M2C_FIELD(arg0, s32 *, 0xC) < arg1) {
