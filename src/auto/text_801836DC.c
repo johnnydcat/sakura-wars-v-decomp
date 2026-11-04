@@ -3988,6 +3988,18 @@ s32 fn_801A6F24(void) {
     return 0;
 }
 
+M2C_UNK fn_801A738C(void *arg0) {
+    M2C_UNK fn_8001AAF0(s32);
+    u8 *p;
+    u32 i;
+
+    p = arg0;
+    for (i = 0; i < 3; i++) {
+        fn_8001AAF0(M2C_FIELD(p, s32 *, 0x5C));
+        p += 4;
+    }
+}
+
 void fn_801A73D8(void) {
 
 }
