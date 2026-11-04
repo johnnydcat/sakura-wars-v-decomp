@@ -1305,7 +1305,7 @@ s32 fn_800A9720(s32 arg0) {
 void fn_800A9850(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000ED4C(char *, ...);
     void *fn_800A9994(void *, s32);
-    void fn_800A90C8(s32 *, s32);
+    s32 *fn_800A90C8(s32 *, s32 *);
     extern char lbl_803B8E98[];
     void *entry;
     s32 *item;
@@ -1317,7 +1317,7 @@ void fn_800A9850(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     item = (s32 *) (M2C_FIELD(entry, u8 **, 0xC) + arg2 * 8);
     M2C_FIELD(entry, s32 *, 8) -= *item;
-    fn_800A90C8(item, arg3);
+    fn_800A90C8(item, (s32 *) arg3);
     M2C_FIELD(entry, s32 *, 8) += *item;
 }
 
