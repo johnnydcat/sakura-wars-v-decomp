@@ -4087,6 +4087,26 @@ void *fn_803750B8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
+void *fn_80375144(void *arg0, void *arg1, s32 arg2) {
+    void fn_8037A490();
+    extern M2C_UNK lbl_804393A0[14];
+
+    fn_8037A490(arg0, M2C_FIELD(arg1, s32 *, 0x18), M2C_FIELD(arg1, s32 *, 0x1C));
+    M2C_FIELD(arg0, void **, 0x10) = lbl_804393A0;
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    M2C_FIELD(arg0, s32 *, 0x84) = 1;
+    M2C_FIELD(arg0, s32 *, 0x94) = arg2;
+    if (arg1 != NULL) {
+        M2C_FIELD(arg0, void **, 0x8C) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x90) = M2C_FIELD(arg1, s32 *, 0x28);
+    } else {
+        M2C_FIELD(arg0, void **, 0x8C) = NULL;
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        M2C_FIELD(arg0, s32 *, 0x90) = -1;
+    }
+    return arg0;
+}
+
 void *fn_803751E4(void *arg0, s32 arg1) {
     M2C_UNK fn_8037A5AC(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -4847,6 +4867,33 @@ s32 fn_8037A088(void *arg0) {
     return temp_r4 - temp_r5;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_8037A2E0(void *arg0, s32 arg1) {
+    extern u8 lbl_80439418[];
+    DelObj10 *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, DelObj10 **, 0);
+        M2C_FIELD(arg0, u8 **, 0xC) = lbl_80439418;
+        if (child != NULL) {
+            switch (M2C_FIELD(arg0, s32 *, 4)) {
+            default:
+                delete child;
+                break;
+            case 1:
+            case 2:
+                delete child;
+                break;
+            }
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 s32 fn_8037A394(void *arg0) {
     s32 temp_r4;
     void *temp_r4_2;
@@ -4954,6 +5001,42 @@ s32 fn_8037A7E4(void *arg0) {
         p = next;
     }
     M2C_FIELD(arg0, void **, 0x34) = NULL;
+    return 1;
+}
+
+s32 fn_8037A984(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    typedef struct {
+        s32 words[3];
+    } Head;
+    typedef struct {
+        s32 words[8];
+    } Cmd;
+    typedef struct {
+        s32 state;
+        Cmd cmd;
+    } Saved;
+    typedef struct {
+        u8 pad[0x38];
+        s32 state;
+        Cmd cmd;
+        s32 depth;
+        Saved stack[1];
+    } Stream;
+    Stream *s = arg0;
+
+    if (s->depth >= 1) {
+        return 0;
+    }
+    s->stack[s->depth].state = s->state;
+    s->stack[s->depth].cmd = s->cmd;
+    s->state = 0;
+    s->depth++;
+    s->cmd.words[7] = 0;
+    *(Head *)&s->cmd = *(Head *)arg1;
+    s->cmd.words[3] = arg2;
+    s->cmd.words[4] = arg3;
+    s->cmd.words[5] = arg4;
+    s->cmd.words[6] = arg5;
     return 1;
 }
 
