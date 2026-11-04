@@ -13,10 +13,13 @@ static inline void setScale18C(void *arg0, f64 value) {
 }
 
 static inline s32 isFlagged84(void) {
-    if (lbl_8056FF40 != NULL && fn_80188764() != 0) {
-        return (M2C_FIELD(lbl_8056FF40, s32 *, 0x84) & 1) != 0;
+    if (lbl_8056FF40 == NULL) {
+        return 0;
     }
-    return 0;
+    if (fn_80188764() == 0) {
+        return 0;
+    }
+    return isSet84(M2C_FIELD(lbl_8056FF40, s32 *, 0x84));
 }
 
 static inline BOOL isUnset(s32 arg0) {
