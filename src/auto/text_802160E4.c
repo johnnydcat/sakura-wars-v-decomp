@@ -220,8 +220,7 @@ s32 __register_fragment(s32 exception_info, s32 toc) {
     FragmentInfo *info;
     s32 i;
 
-    info = fragmentinfo_8044BBB0;
-    for (i = 0; i < 32; i++, info++) {
+    for (i = 0, info = fragmentinfo_8044BBB0; i < 32; i++, info++) {
         if (info->active == 0) {
             info->exception_info = exception_info;
             info->toc = toc;
@@ -311,6 +310,28 @@ s32 __flush_buffer(FILE *file, u32 *bytes_flushed) {
     }
     __prep_buffer(file);
     return 0;
+}
+
+s32 fn_80217ED0(MslFile *file) {
+    void fn_8000D744(void *);
+    s32 fn_80217F8C(MslFile *);
+    s32 flush_result;
+    s32 close_result;
+
+    if (file == NULL) {
+        return -1;
+    }
+    if (file->file_kind == 0) {
+        return 0;
+    }
+    flush_result = fn_80217F8C(file);
+    close_result = file->close_fn(file->handle);
+    file->handle = 0;
+    file->file_kind = 0;
+    if (file->free_buffer) {
+        fn_8000D744(file->buffer);
+    }
+    return (flush_result || close_result) ? -1 : 0;
 }
 
 s32 fn_802180C0(MslFile *file) {
@@ -1492,26 +1513,12 @@ s32 fn_802269FC(TRKBufferBody *buffer, void *arg1, u32 arg2) {
 
 s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) {
     u8 *p = (u8 *) arg1;
-    s32 i;
     s32 err;
-    u32 pos;
-    u8 c;
+    s32 i;
 
-    i = 0;
     err = 0;
-    while (err == 0 && i < arg2) {
-        pos = M2C_FIELD(arg0, u32 *, 0x8);
-        c = *p;
-        if (pos >= 0x880) {
-            err = 0x301;
-        } else {
-            ((u8 *) arg0 + pos)[0xC] = c;
-            err = 0;
-            M2C_FIELD(arg0, u32 *, 0x8) = pos + 1;
-            M2C_FIELD(arg0, s32 *, 0x4) += 1;
-        }
-        i++;
-        p++;
+    for (i = 0; err == 0 && i < arg2; i++, p++) {
+        err = TRKAppendByte((TRKBufferBody *) arg0, *p);
     }
     return err;
 }
