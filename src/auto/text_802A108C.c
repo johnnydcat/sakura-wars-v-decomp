@@ -38,6 +38,13 @@ void fn_802A1430(void *arg0) {
     M2C_FIELD(arg0, s8 *, 5) = 1;
 }
 
+s16 *fn_802A2100(struct { u8 pad[0xA4]; s16 unkA4[16]; } *arg0, s32 arg1) {
+    if (arg1 < 0x10) {
+        return &arg0->unkA4[arg1];
+    }
+    return NULL;
+}
+
 void fn_802A2530(void *arg0) {
     void fn_802A2620();
     fn_802A2620(M2C_FIELD(arg0, s32 *, 0x10));
