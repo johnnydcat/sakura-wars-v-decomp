@@ -224,6 +224,22 @@ void fn_800813E4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
 }
 
+void fn_800813F0(void *arg0) {
+    M2C_UNK fn_8000D810(s32);
+    void *p;
+    void *next;
+
+    p = M2C_FIELD(arg0, void **, 0x94);
+    M2C_FIELD(arg0, void **, 0x94) = NULL;
+    while (p != NULL) {
+        next = M2C_FIELD(p, void **, 0x14);
+        fn_80081468(arg0, p);
+        fn_8000D810((s32) p);
+        p = next;
+    }
+    M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
+}
+
 #pragma cplusplus on
 void fn_80081468(void *arg0, void *arg1) {
     Obj *obj;
