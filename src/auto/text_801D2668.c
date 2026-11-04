@@ -45,6 +45,24 @@ void *fn_801D26CC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline on
+void fn_801D2738(void *arg0) {
+    s32 i;
+    void *p;
+
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    i = 0;
+    p = arg0;
+    do {
+        M2C_FIELD(p, s32 *, 0x98) = 0;
+        fn_801D299C(arg0, 0, i);
+        i += 1;
+        p = (s8 *) p + 4;
+    } while (i < 8);
+    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
+}
+#pragma dont_inline off
+
 s32 *fn_801D2958(void *arg0, s32 arg1, s32 arg2) {
     s32 *fn_801D2A28();
     s32 *var_r3;
