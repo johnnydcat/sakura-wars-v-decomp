@@ -99,13 +99,6 @@ extern "C" M2C_UNK fn_8001B480(s32, s32, s32, s32);
 #pragma cplusplus reset
 
 
-void fn_800B3584(void *arg0, s32 arg1);
-static inline void fn_800B1AF8_idle(void *arg0) {
-}
-static inline void fn_800B1AF8_wait(void *arg0) {
-    fn_800B3584(arg0, 1);
-}
-
 typedef struct Elem14 {
     u8 pad[0x14];
 } Elem14;
