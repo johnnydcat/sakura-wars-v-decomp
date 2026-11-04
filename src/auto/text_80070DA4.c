@@ -252,6 +252,26 @@ void fn_80071B18(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x354) = 0;
 }
 
+void fn_80071C24(void *arg0) {
+    void *fn_800A6B60(void);
+    void fn_800A3CDC(void *, s32);
+    u8 *p;
+    void *ctx;
+    s32 i;
+
+    ctx = fn_800A6B60();
+    if (ctx != NULL) {
+        p = arg0;
+        for (i = 0; i < 0x10; i++) {
+            if (M2C_FIELD(p, s32 *, 0x254) != 0) {
+                fn_800A3CDC(ctx, M2C_FIELD(p, s32 *, 0x254));
+            }
+            p += 0x10;
+        }
+        fn_80071B18(arg0);
+    }
+}
+
 void fn_80071CA8(void) {
 
 }
