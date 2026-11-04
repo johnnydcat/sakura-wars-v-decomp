@@ -4948,19 +4948,17 @@ s32 fn_8037A088(void *arg0) {
 extern "C" void *fn_8037A2E0(void *arg0, s32 arg1) {
     extern u8 lbl_80439418[];
     DelObj10 *child;
+    u32 kind;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, DelObj10 **, 0);
         M2C_FIELD(arg0, u8 **, 0xC) = lbl_80439418;
         if (child != NULL) {
-            switch (M2C_FIELD(arg0, s32 *, 4)) {
-            default:
+            kind = M2C_FIELD(arg0, s32 *, 4) - 1;
+            if (kind > 1) {
                 delete child;
-                break;
-            case 1:
-            case 2:
+            } else {
                 delete child;
-                break;
             }
         }
         if (arg1 > 0) {
