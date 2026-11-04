@@ -8089,26 +8089,18 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     u32 width;
     s32 shift;
     u32 mask;
+    s32 i;
 
     pos = arg2[0];
     arg0 += pos;
     value = 0;
-    if (pos < arg1) {
-        value = arg0[0];
+    for (i = 0; i < 4; i++) {
+        value <<= 8;
+        if (pos < arg1) {
+            value |= arg0[i];
+        }
+        pos++;
     }
-    value <<= 8;
-    if (++pos < arg1) {
-        value |= arg0[1];
-    }
-    value <<= 8;
-    if (++pos < arg1) {
-        value |= arg0[2];
-    }
-    value <<= 8;
-    if (++pos < arg1) {
-        value |= arg0[3];
-    }
-    pos++;
     width = arg2[2];
     shift = arg2[1] + 0x18 - (width - 1);
     mask = fn_800ED0C0(width);
