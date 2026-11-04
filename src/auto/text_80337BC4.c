@@ -1751,14 +1751,16 @@ s32 __PADDisableRecalibration(s32 disable) {
     s32 OSRestoreInterrupts(s32);
     s32 enabled;
     u8 flags;
+    u8 *p;
     s32 prev;
 
+    p = (u8 *) 0x800030E3;
     enabled = OSDisableInterrupts();
-    flags = *(u8 *) 0x800030E3;
+    flags = *p;
     prev = (flags & 0x40) >> 6;
-    *(u8 *) 0x800030E3 = flags & ~0x40;
+    *p = flags & ~0x40;
     if (disable != 0) {
-        *(u8 *) 0x800030E3 |= 0x40;
+        *p |= 0x40;
     }
     OSRestoreInterrupts(enabled);
     return prev;
@@ -2978,15 +2980,22 @@ f32 fn_8035FA74(void *arg0) {
 }
 
 s32 fn_8035FA90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 fn_8038DFD4(u8 *, s32, u8 *);
+    typedef struct {
+        u8 pad0[0x3C];
+        void *unk3C;
+        u8 pad40[4];
+        s32 unk44;
+    } Self;
+    s32 fn_8038DFD4(u8 *, s32, void **);
     M2C_UNK fn_8038EA7C(s32, u8 *, u16);
+    Self *self = arg0;
     u8 sp8[0x38];
     s32 ret;
 
     ret = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
-        if (fn_8038DFD4(sp8, arg2 + 0x40, (u8 *)arg0 + 0x3C) != 0) {
-            fn_8038EA7C(arg1, sp8, M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), u16 **, 0x10)[arg3]);
+    if (self->unk44 != 0) {
+        if (fn_8038DFD4(sp8, arg2 + 0x40, &self->unk3C) != 0) {
+            fn_8038EA7C(arg1, sp8, M2C_FIELD(self->unk3C, u16 **, 0x10)[arg3]);
             ret = 1;
         } else {
             fn_8036A57C(3, 0x4A);
