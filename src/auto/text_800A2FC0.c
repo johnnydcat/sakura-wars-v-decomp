@@ -110,6 +110,15 @@ static inline void fn_800A3FE8_release(void **ref) {
     }
 }
 
+static inline void call_8001B480(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    s32 temp_r3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), s32 *, 0x120);
+
+    if (temp_r3 != 0) {
+        fn_8001B480(temp_r3, arg1, arg2, arg3);
+    }
+}
+
 static inline void fn_800C3374_init(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 4) = 0;
