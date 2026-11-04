@@ -3594,16 +3594,18 @@ s32 fn_8019DFF8(void) {
     extern const char lbl_803C2668[];
     extern u32 lbl_804060D0[8];
     extern s32 *lbl_8056FF90;
+    u32 *p;
     u32 sum;
     s32 i;
 
-    lbl_804060D0[0] = lbl_8056FF90[0];
-    lbl_804060D0[1] = lbl_8056FF90[1];
+    p = lbl_804060D0;
+    p[0] = lbl_8056FF90[0];
+    p[1] = lbl_8056FF90[1];
     sum = 0;
     for (i = 2; i < 7; i++) {
-        sum += lbl_804060D0[i];
+        sum += p[i];
     }
-    if (sum > lbl_804060D0[1]) {
+    if (sum > p[1]) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
         return 0;
     }
@@ -7565,7 +7567,7 @@ extern "C" void fn_801BD2D4(void *arg0) {
             owner = M2C_FIELD(owner, void **, 0x10);
         }
         if (owner != NULL) {
-            fn_801B3B30(arg0);
+            ((void (*)(void *, void *)) fn_801B3B30)(arg0, owner);
         }
         child = M2C_FIELD(arg0, ActorVt **, 0x4BC);
         if (child != NULL) {
