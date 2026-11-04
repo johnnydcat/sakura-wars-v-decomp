@@ -6416,6 +6416,10 @@ s32 fn_801CC6C0(s32 arg0) {
     return (arg0 % 1000) == 0;
 }
 
+s32 fn_801CC804(s32 arg0) {
+    return 0;
+}
+
 void fn_801CCE20(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = arg1;
