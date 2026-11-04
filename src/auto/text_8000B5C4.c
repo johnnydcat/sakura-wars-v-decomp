@@ -6149,6 +6149,28 @@ s32 fn_80028DC0(void) {
     return 0x1C4;
 }
 
+void fn_80028DC8(void *arg0) {
+    extern s32 lbl_805709A0;
+    extern const f32 lbl_80571058;
+    M2C_UNK fn_8035E8BC(s32, s32);
+    s32 fn_8035E8D8(s32);
+    s32 fn_80381544(f32);
+    s32 temp_r30;
+    s32 var_r31;
+    u32 temp_r4;
+
+    temp_r30 = M2C_FIELD(lbl_805709A0, s32 *, 0x24);
+    if (temp_r30 != 0) {
+        temp_r4 = *M2C_FIELD(arg0, u32 **, 0x2C);
+        if ((((temp_r4 >> 8) & 0xFF00) | (temp_r4 >> 24) | ((temp_r4 << 8) & 0xFF0000) | (temp_r4 << 24)) != 0) {
+            var_r31 = fn_8035E8D8(temp_r30);
+        } else {
+            var_r31 = 0;
+        }
+        fn_8035E8BC(temp_r30, var_r31 + fn_80381544(lbl_80571058 * M2C_FIELD(arg0, f32 *, 0x30)));
+    }
+}
+
 void fn_80028E60(s32 arg0, u32 arg1, f32 farg0) {
     s32 p;
     f32 f;
@@ -8137,7 +8159,7 @@ void fn_8003649C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0) &= ~2;
     }
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
-    if ((((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) != 0 && (M2C_FIELD(arg0, s32 *, 0) & 1)) {
+    if ((((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) != 0 && (M2C_FIELD(arg0, u8 *, 3) & 1)) {
         M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80571188;
         M2C_FIELD(arg0, s32 *, 0) |= 2;
     }
@@ -11980,6 +12002,24 @@ void fn_800505C0(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_80050620(void) {
     return 0x25B;
+}
+
+void *fn_800509D8(void *arg0, s32 arg1) {
+    M2C_UNK fn_80022A28(void *, s32);
+    void fn_8001BB1C();
+    extern u8 lbl_803E68B8[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 4) = lbl_803E68B8;
+        if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
+            fn_8037D388(lbl_8056FDA0, M2C_FIELD(arg0, s32 *, 0x3C), 0);
+        }
+        fn_80022A28(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
 }
 
 void fn_80050A58(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
