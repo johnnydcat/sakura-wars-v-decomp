@@ -795,6 +795,24 @@ extern "C" void *fn_8009D308(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8009D3C4(void *arg0, u32 arg1) {
+    s32 i;
+
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 4); i++) {
+        if (arg1 == M2C_FIELD(M2C_FIELD(arg0, u8 **, 0) + i * 0x54, u32 *, 8)) {
+            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0) + i * 0x54, s32 *, 8) = 0;
+            if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0) + i * 0x54, ScrObj **, 0x50) != NULL) {
+                delete M2C_FIELD(M2C_FIELD(arg0, u8 **, 0) + i * 0x54, ScrObj **, 0x50);
+                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0) + i * 0x54, s32 *, 0x50) = 0;
+            }
+            return;
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
