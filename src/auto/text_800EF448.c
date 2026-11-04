@@ -11335,8 +11335,8 @@ void fn_8012E7EC(s32 arg0) {
             }
         }
         i++;
-        q += 4;
         p += 0x1C;
+        q += 4;
     } while (i < 3);
 }
 #pragma use_lmw_stmw reset
