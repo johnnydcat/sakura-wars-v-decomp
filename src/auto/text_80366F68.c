@@ -1297,6 +1297,7 @@ void fn_8036AE34(void *arg0, void *arg1, u32 arg2, s32 arg3) {
     fn_8036AF20(arg0, arg3);
 }
 
+#pragma dont_inline on
 void fn_8036AE90(void *arg0, void *arg1) {
     void fn_8036AAC8(s32);
     void *temp_r5;
@@ -1309,7 +1310,7 @@ void fn_8036AE90(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
     M2C_FIELD(arg0, s32 *, 0xF8) = 1;
 }
-
+#pragma dont_inline reset
 void fn_8036AEF4(void *arg0, u32 arg1) {
     u32 temp_r0;
 
