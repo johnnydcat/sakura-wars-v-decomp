@@ -326,6 +326,15 @@ s32 fn_801E7ABC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x468);
 }
 
+s32 fn_801E7B1C(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_801E5A74(s32, s32, M2C_UNK, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_801E8040(s32, s32, M2C_UNK);
+
+    fn_801E5A74(arg0, arg1, 6, arg2, 0, -1, 0, -1);
+    fn_801E8040(arg0, arg2, 0);
+    return 1;
+}
+
 s32 fn_801E7B80(void *arg0) {
     s32 fn_801F1B7C(void *);
     void *temp = M2C_FIELD(arg0, void **, 0x98);
