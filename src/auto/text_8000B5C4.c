@@ -12821,6 +12821,39 @@ void *fn_80053884(void *arg0) {
     return temp_r4;
 }
 
+void fn_800538BC(void *arg0) {
+    void *p;
+    void *t;
+    void *cur;
+
+    p = M2C_FIELD(arg0, void **, 0x38);
+    while (p != NULL) {
+        if (M2C_FIELD(p, s32 *, 0x50) != 0) {
+            t = M2C_FIELD(p, void **, 0x54);
+            if (t != NULL) {
+                M2C_FIELD(t, void **, 0x58) = M2C_FIELD(p, void **, 0x58);
+            }
+            t = M2C_FIELD(p, void **, 0x58);
+            if (t != NULL) {
+                M2C_FIELD(t, void **, 0x54) = M2C_FIELD(p, void **, 0x54);
+            }
+            if (p == M2C_FIELD(arg0, void **, 0x38)) {
+                if (M2C_FIELD(p, void **, 0x58) != NULL) {
+                    M2C_FIELD(arg0, void **, 0x38) = M2C_FIELD(p, void **, 0x58);
+                } else {
+                    M2C_FIELD(arg0, void **, 0x38) = NULL;
+                }
+            }
+            cur = p;
+            p = M2C_FIELD(p, void **, 0x58);
+            M2C_FIELD(cur, void **, 0x58) = M2C_FIELD(arg0, void **, 0x3C);
+            M2C_FIELD(arg0, void **, 0x3C) = cur;
+        } else {
+            p = M2C_FIELD(p, void **, 0x58);
+        }
+    }
+}
+
 void fn_80053CC4(void *arg0, void *arg1, f32 farg0) {
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
     void fn_803A12B0(void *, void *, f32);
