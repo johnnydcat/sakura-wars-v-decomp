@@ -2808,6 +2808,34 @@ void fn_801A7894(s32 arg0) {
     fn_801A6EDC(arg0 - 0x34);
 }
 
+s32 fn_801A8D50(void *arg0) {
+    extern void *lbl_8056FF88;
+    void *p;
+    s32 result;
+
+    if (lbl_8056FF88 != NULL) {
+        p = M2C_FIELD(lbl_8056FF88, void **, 0x88);
+    } else {
+        p = NULL;
+    }
+    p = M2C_FIELD(p, void **, 0x80);
+    if (p == NULL) {
+        result = 0;
+    } else {
+        result = 0;
+        if ((u32) (M2C_FIELD(p, s32 *, 0x4C) - 1) <= 0xE) {
+            result = 1;
+        }
+    }
+    if (result != 0) {
+        return 0;
+    }
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x20) != 0) {
+        return 0;
+    }
+    return (u32) (M2C_FIELD(arg0, s32 *, 0x3F8) - 6) <= 3;
+}
+
 s32 fn_801A9228(s32 arg0) {
     extern void *lbl_80570010;
 
