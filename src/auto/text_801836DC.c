@@ -51,6 +51,7 @@ static inline s32 Unk0Ready(void) {
 }
 
 extern "C" s32 fn_80381544(f32);
+extern "C" M2C_UNK fn_801C19FC(s32);
 
 static inline s32 ScaleToInt(f32 value) {
     extern const f32 lbl_80573924;
