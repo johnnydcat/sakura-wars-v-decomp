@@ -142,10 +142,6 @@ active:
     fn_800B6C20(M2C_FIELD(arg0, void **, 0x98));
 }
 
-#pragma cplusplus reset
-
-#pragma dont_inline off
-
 void fn_80200C04(void *arg0, M2C_UNK arg1) {
     void fn_80200960(void *, void *);
     void fn_80200950();
