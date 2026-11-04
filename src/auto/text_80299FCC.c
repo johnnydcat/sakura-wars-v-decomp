@@ -393,10 +393,14 @@ void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_8029CF10(void *arg0) {
     extern f32 lbl_80575098;
     extern f32 lbl_8057509C;
+    f32 a;
+    f32 b;
 
-    M2C_FIELD(arg0, f32 *, 0) = lbl_80575098;
+    a = lbl_80575098;
+    b = lbl_8057509C;
+    M2C_FIELD(arg0, f32 *, 0) = a;
     M2C_FIELD(arg0, s8 *, 0xC) = 1;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_8057509C;
+    M2C_FIELD(arg0, f32 *, 4) = b;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
@@ -706,6 +710,12 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x100);
 }
 
+#pragma cplusplus on
+extern "C" void fn_802A0830(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, FxHandler **, 0xF0)->handle(arg0, arg1, arg2);
+}
+#pragma cplusplus off
+
 void fn_802A0860(void) {
 
 }
@@ -718,6 +728,32 @@ void fn_802A0870(s32 arg0) {
 void fn_802A0880(s32 arg0) {
     M2C_UNK fn_8029F510(s32);
     fn_8029F510(arg0 - 0xC0);
+}
+
+void *fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_802989B0(void *, s32, s32);
+    M2C_UNK fn_8029F3C0(void *);
+    extern u8 lbl_80415CD8[];
+    extern u8 lbl_80415D10[];
+
+    fn_802989B0(arg0, arg2, arg3);
+    M2C_FIELD(arg0, u8 **, 0) = lbl_80415CD8;
+    fn_8029F3C0((u8 *) arg0 + 0x110);
+    M2C_FIELD(arg0, u8 *, 0x288) = 0;
+    M2C_FIELD(arg0, u8 *, 0x289) = 0;
+    M2C_FIELD(arg0, s32 *, 0x274) = 0;
+    M2C_FIELD(arg0, s32 *, 0x278) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x284) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x494) = 0;
+    M2C_FIELD(arg0, s32 *, 0x498) = 0;
+    M2C_FIELD(arg0, u8 *, 0x49C) = 0;
+    M2C_FIELD(arg0, u8 **, 0x490) = lbl_80415D10;
+    M2C_FIELD(arg0, s32 *, 0x4A0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4A4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4AC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4B0) = 0;
+    return arg0;
 }
 
 void *fn_802A0930(void *arg0, s32 arg1) {
@@ -737,6 +773,32 @@ void fn_802A0990(void *arg0) {
     M2C_UNK fn_80298A90();
     fn_80298A90();
     M2C_FIELD(arg0, s32 *, 0x284) = 0;
+}
+
+void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_8029FD30(void *, s32, s32);
+
+    fn_8029FA60((u8 *) arg0 + 0x110, arg1, arg2);
+    if (arg4 > 0) {
+        fn_8029FD30((u8 *) arg0 + 0x110, arg3, arg4);
+    }
+    M2C_FIELD(arg0, u8 *, 0x289) = 1;
+}
+
+void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2) {
+    M2C_UNK fn_80298C10(void *, s32);
+    M2C_UNK fn_8029FD30(void *, s32, s32);
+
+    M2C_FIELD(arg2, u8 *, 0x288) = 0;
+    if (arg0 == 0) {
+        fn_80298C10(arg2, 0);
+        return;
+    }
+    fn_8029FA60((char *) arg2 + 0x110, arg1, M2C_FIELD(arg2, s32 *, 0x27C));
+    if (M2C_FIELD(arg2, s32 *, 0x284) > 0) {
+        fn_8029FD30((char *) arg2 + 0x110, M2C_FIELD(arg2, s32 *, 0x280), M2C_FIELD(arg2, s32 *, 0x284));
+    }
+    M2C_FIELD(arg2, u8 *, 0x289) = 1;
 }
 
 #pragma dont_inline on
