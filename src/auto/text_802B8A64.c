@@ -2615,12 +2615,16 @@ void fn_80314430(s32 arg0) {
 
 void fn_803146F0(void) {
     extern void *__GXData;
+    u32 reg0 = 0x550003FF;
+    u32 reg1 = 0x560003FF;
+    void *gx;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = 0x550003FF;
+    *(volatile u32 *) 0xCC008000 = reg0;
+    gx = __GXData;
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = 0x560003FF;
-    M2C_FIELD(__GXData, u16 *, 2) = 0;
+    *(volatile u32 *) 0xCC008000 = reg1;
+    M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
@@ -2650,28 +2654,25 @@ void fn_80314850(void *arg0, s32 *arg1) {
 
 void fn_80314860(void *arg0, u32 arg1) {
     extern void *__GXData;
-    volatile u32 *fifo = (volatile u32 *) 0xCC008000;
-    const __vec2x32float__ *src = (const __vec2x32float__ *) ((u8 *) arg0 + 0x10);
-    volatile __vec2x32float__ *dst;
-    __vec2x32float__ a, b, c, d, e, f;
+    register __vec2x32float__ *src = (__vec2x32float__ *) ((u8 *) arg0 + 0x10);
+    register volatile __vec2x32float__ *dst;
+    register __vec2x32float__ a, b, c, d, e, f;
     u32 color;
-    u32 zero;
 
-    *(volatile u8 *) fifo = 0x10;
-    *fifo = (((31 - __cntlzw(arg1)) & 7) << 4) + 0x600 | 0xF0000;
-    dst = (volatile __vec2x32float__ *) fifo;
+    *(volatile u8 *) 0xCC008000 = 0x10;
+    *(volatile u32 *) 0xCC008000 = (((31 - __cntlzw(arg1)) & 7) << 4) + 0x600 | 0xF0000;
+    dst = (volatile __vec2x32float__ *) 0xCC008000;
     color = M2C_FIELD(arg0, u32 *, 0xC);
-    zero ^= zero;
     a = src[0];
     b = src[1];
     c = src[2];
     d = src[3];
     e = src[4];
     f = src[5];
-    *fifo = zero;
-    *fifo = zero;
-    *fifo = zero;
-    *fifo = color;
+    *(volatile u32 *) 0xCC008000 = 0;
+    *(volatile u32 *) 0xCC008000 = 0;
+    *(volatile u32 *) 0xCC008000 = 0;
+    *(volatile u32 *) 0xCC008000 = color;
     *dst = a;
     *dst = b;
     *dst = c;
@@ -2857,6 +2858,27 @@ M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
     arg0[1] = reg4;
 }
 
+void fn_803153E0(void *arg0, s32 arg1) {
+    extern void *__GXData;
+    void __GXFlushTextureState(void);
+    void *gx = __GXData;
+    u32 *p;
+    u32 reg;
+
+    p = ((u32 *(*)(s32)) M2C_FIELD(gx, void **, 0x51C))(arg1);
+    __GXFlushTextureState();
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(arg0, u32 *, 4);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = p[0];
+    __GXFlushTextureState();
+    reg = __rlwimi(M2C_FIELD(arg0, u32 *, 0), p[0], 0, 22, 31);
+    p[1] = reg;
+    p[2] = M2C_FIELD(arg0, u32 *, 4);
+    p[3] = M2C_FIELD(arg0, u32 *, 8);
+    M2C_FIELD(arg0, u32 *, 0) = reg;
+}
+
 void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5) {
     u32 reg;
 
@@ -3007,30 +3029,31 @@ void __GXFlushTextureState(void) {
 }
 
 void fn_80315F90(s32 arg0, s32 arg1) {
+    extern u32 lbl_80422730[4][5];
     extern void *__GXData;
-    extern u32 lbl_80422730[];
-    void *gx = __GXData;
+    void *gx;
     u8 *regs;
     u32 *a;
     u32 *b;
     u32 reg;
 
     if (arg0 == 0) {
-        a = &lbl_80422730[arg1];
-        b = &lbl_80422730[10 + arg1];
+        a = &lbl_80422730[0][arg1];
+        b = &lbl_80422730[2][arg1];
     } else {
-        a = &lbl_80422730[5 + arg1];
-        b = &lbl_80422730[15 + arg1];
+        a = &lbl_80422730[1][arg1];
+        b = &lbl_80422730[3][arg1];
     }
+    gx = __GXData;
     regs = (u8 *) gx + arg0 * 4;
-    *(volatile u8 *) 0xCC008000 = 0x61;
     reg = M2C_FIELD(regs, u32 *, 0x180) & 0xFF000000;
     reg = __rlwimi(reg, *a, 0, 8, 31);
+    *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(regs, u32 *, 0x180) = reg;
-    *(volatile u8 *) 0xCC008000 = 0x61;
     reg = M2C_FIELD(regs, u32 *, 0x1C0) & 0xFF00000F;
     reg = __rlwimi(reg, *b, 0, 8, 27);
+    *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(regs, u32 *, 0x1C0) = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
@@ -4656,11 +4679,44 @@ void *fn_8031C030(void *arg0, s32 arg1) {
     return arg0;
 }
 
+M2C_UNK fn_8031C0F0(void) {
+    extern M2C_UNK lbl_804E7368[24];
+    M2C_UNK fn_8031BD80(void *, s32);
+
+    fn_8031BD80(*(void **) lbl_804E7368, -1);
+    fn_8031B700(*(s32 *) lbl_804E7368);
+    *(s32 *) lbl_804E7368 = 0;
+}
+
 #pragma dont_inline reset
 
 M2C_UNK fn_8031C140(void) {
     extern M2C_UNK lbl_804E7368[24];
     return (M2C_UNK) *(M2C_UNK **) lbl_804E7368;
+}
+
+void fn_8031CB20(void *arg0) {
+    u16 *str = M2C_FIELD(M2C_FIELD(arg0, void **, 4), u16 **, 8);
+    s32 i = 0;
+    s32 col = 0;
+    s32 quoted = 0;
+    s32 row = 0;
+
+    for (; str[i] != 0; i++) {
+        if (str[i] == 0x22) {
+            if (quoted == 0) {
+                M2C_FIELD((u8 *) arg0 + col * 0x18 + row * 4, u16 **, 0xBC) = &str[i + 1];
+                quoted = 1;
+                col++;
+                if (col == 10) {
+                    col = 0;
+                    row++;
+                }
+            } else {
+                quoted = 0;
+            }
+        }
+    }
 }
 
 void fn_8031F750(void) {
@@ -4785,6 +4841,35 @@ void *fn_80324360(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_80324640(void *arg0, void *arg1) {
+    s32 fn_80325150(void *);
+    M2C_UNK fn_8032A120(void *, void *);
+    void *hdr = M2C_FIELD(arg0, void **, 0xC);
+    s32 *table = (s32 *)((u8 *)hdr + M2C_FIELD(hdr, s32 *, 0x10));
+    u16 i;
+
+    for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), u16 *, 0xE); i++) {
+        void *entry = (u8 *)M2C_FIELD(arg0, void **, 0xC) + table[i];
+        if (M2C_FIELD(entry, u8 *, 0x15) == 1 && fn_80325150((u8 *)arg1 + 4) != 0) {
+            void *slot = (u8 *)M2C_FIELD(arg0, void **, 0x18) + i * 16;
+            M2C_FIELD(slot, void **, 8) = arg0;
+            M2C_FIELD(slot, u16 *, 0xC) = i;
+            fn_8032A120(arg1, (u8 *)M2C_FIELD(arg0, void **, 0x18) + i * 16);
+        }
+    }
+}
+
+void *fn_80324BC0(void *arg0, u32 arg1) {
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 4); p != (u8 *)arg0 + 4; p = M2C_FIELD(p, void **, 0)) {
+        if (arg1 == M2C_FIELD(p, u32 *, 8)) {
+            return p;
+        }
+    }
+    return NULL;
 }
 
 void fn_80324F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
