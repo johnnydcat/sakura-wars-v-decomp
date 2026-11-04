@@ -123,10 +123,10 @@ void *fn_80367D38(void *arg0, s32 arg1) {
 }
 
 s32 fn_8036965C(void *arg0) {
-    u32 flag;
+    s32 flag;
 
-    flag = M2C_FIELD(arg0, u32 *, 4) & 0x40000000;
-    return flag == 0;
+    flag = M2C_FIELD(arg0, s32 *, 4) & 0x40000000;
+    return !flag;
 }
 
 #pragma dont_inline on
