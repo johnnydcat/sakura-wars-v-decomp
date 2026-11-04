@@ -487,6 +487,17 @@ void fn_802AC980(void *arg0) {
     }
 }
 
+static inline void ReleaseSlot802AD1B0(void *arg0) {
+    s32 fn_802976A0(void);
+    M2C_UNK fn_80297B50(s32, s32);
+    s32 temp = M2C_FIELD(arg0, s32 *, 0xC);
+
+    if (temp != 0) {
+        fn_80297B50(fn_802976A0(), temp);
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    }
+}
+
 void fn_802AD1B0(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -1145,8 +1156,7 @@ f32 fn_802AF8D0(void *arg0, f32 arg1) {
     extern const f32 lbl_805751D0;
     f32 x = ClampF32(arg1, lbl_805751D0, lbl_805751B8);
     const f32 *table = lbl_80415EE8[*(s32 *)arg0];
-    f32 half = (lbl_805751B8 + x) * lbl_805751C0;
-    f32 scaled = lbl_805751D4 * half;
+    f32 scaled = lbl_805751D4 * (lbl_805751C0 * (lbl_805751B8 + x));
     f32 value = table[(s32) (lbl_805751C0 + scaled)];
 
     if (M2C_FIELD(arg0, u8 *, 4) != 0) {
