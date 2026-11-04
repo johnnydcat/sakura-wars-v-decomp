@@ -3123,8 +3123,8 @@ void fn_802371E8(void) {
 }
 
 s32 fn_802379C8(u8 *arg0, s32 arg1, s16 *arg2) {
-    s32 best;
     s32 i;
+    s32 best;
 
     best = 0x7FFFFFFF;
     for (i = 0; i < arg1 - 1; i += 2) {
