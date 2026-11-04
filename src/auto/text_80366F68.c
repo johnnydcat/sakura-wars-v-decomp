@@ -3809,13 +3809,7 @@ void fn_803730B8(s32 arg0) {
 
 void fn_80373368(s32 arg0, s32 arg1) {
     void OSReport(const char *, ...);
-    typedef struct {
-        s32 active;
-        s32 pad[2];
-        s32 a;
-        s32 b;
-    } Entry;
-    extern Entry lbl_8050D938[0x200];
+    extern PendingEntry lbl_8050D938[0x200];
     extern const char lbl_803D9DB8[];
     s32 i;
 
@@ -4526,6 +4520,21 @@ void fn_8037860C(s32 arg0, s32 arg1) {
     fn_803A1240(sp18, arg1 + 0x10, arg1);
     fn_803A1240(sp8, arg1 + 0x20, arg1);
     fn_803A1018(arg0, sp18, sp8);
+}
+
+void fn_80378670(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+    f32 ax, ay, az;
+    f32 bx, by, bz;
+
+    ax = arg2[0] - arg1[0];
+    bx = arg3[0] - arg1[0];
+    ay = arg2[1] - arg1[1];
+    by = arg3[1] - arg1[1];
+    az = arg2[2] - arg1[2];
+    bz = arg3[2] - arg1[2];
+    arg0[2] = (ax * by) - (ay * bx);
+    arg0[0] = (ay * bz) - (az * by);
+    arg0[1] = (az * bx) - (ax * bz);
 }
 
 void fn_803786D4(void *arg0, s32 arg1, s32 arg2) {
