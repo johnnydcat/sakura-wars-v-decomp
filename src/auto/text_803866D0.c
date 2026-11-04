@@ -51,6 +51,10 @@ typedef struct StrIter {
     u8 pad[0xC];
 } StrIter;
 
+static inline void *Handle_Get(void *h) {
+    return *(void **) h;
+}
+
 static inline void Str_Copy(s32 *out, s32 *src) {
     s32 rep = *src;
     if (rep != 0) {
@@ -2186,7 +2190,18 @@ M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
     p = arg1;
     sum = 0;
     for (i = 0; i < arg2; i++) {
-        tmp = *p;
+        tmp.f[0] = p->f[0];
+        tmp.f[1] = p->f[1];
+        tmp.f[2] = p->f[2];
+        tmp.f[3] = p->f[3];
+        tmp.f[4] = p->f[4];
+        tmp.f[5] = p->f[5];
+        tmp.f[6] = p->f[6];
+        tmp.f[7] = p->f[7];
+        tmp.f[8] = p->f[8];
+        tmp.i[0] = p->i[0];
+        tmp.i[1] = p->i[1];
+        tmp.i[2] = p->i[2];
         if (arg3 != 0) {
             fn_8039E5C8((f32 *) &tmp, arg3, (f32 *) arg1);
         }
