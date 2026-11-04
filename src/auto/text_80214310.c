@@ -131,10 +131,6 @@ void fn_80214B98(void) {
 
 }
 
-static inline BOOL SiBusy_80214E88(void) {
-    return *(volatile u32 *)0xCD006834 & 1;
-}
-
 void fn_80214B9C(void) {
 
 }
