@@ -2815,7 +2815,7 @@ s32 fn_8022CD8C(void) {
 void fn_8022D148(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
-    M2C_UNK fn_802409C0();
+    void fn_802409C0(void);
     extern u8 lbl_80451A70[16];
     u8 *pair;
     void (*func)(s32);
