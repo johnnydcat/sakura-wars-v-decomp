@@ -535,3 +535,26 @@ void fn_80203EC4(void *arg0) {
     fn_8009429C(arg0, &sp8, temp_r5);
 }
 
+void fn_802054BC(s32 arg0) {
+    M2C_UNK fn_80070F78(s32, void *);
+    s32 fn_8007100C(s32, s32);
+    s32 fn_80095D1C(s32);
+    struct Head {
+        s32 a;
+        s32 b;
+        s32 c;
+    };
+    struct Cmd {
+        struct Head head;
+        s32 d;
+    };
+    extern const struct Cmd lbl_803C91F0;
+    struct Cmd cmd;
+    s32 obj;
+
+    obj = fn_80095D1C(0x114);
+    cmd.d = fn_8007100C(obj, arg0);
+    cmd.head = lbl_803C91F0.head;
+    fn_80070F78(obj, &cmd);
+}
+
