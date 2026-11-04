@@ -1167,6 +1167,33 @@ void fn_8039CCAC(f32 farg0) {
     M2C_FIELD(p, f32 *, 0x3C) = farg0;
 }
 
+void fn_8039CCBC(f32 farg0) {
+    extern s32 lbl_8056E500[];
+    extern f32 lbl_80575A94;
+    extern f32 lbl_80575A98;
+    extern f32 lbl_80575A9C;
+    extern f32 lbl_80575AA0;
+    s32 fn_800160C8();
+    s32 *p;
+
+    switch (fn_800160C8() - 0x7D1) {
+    case 5:
+        farg0 = lbl_80575A94;
+        break;
+    case 6:
+        farg0 = lbl_80575A98;
+        break;
+    case 12:
+        farg0 = lbl_80575A9C;
+        break;
+    case 13:
+        farg0 = lbl_80575AA0;
+        break;
+    }
+    p = lbl_8056E500;
+    M2C_FIELD(p, f32 *, 0x40) = farg0;
+}
+
 void fn_8039CD8C(s32 arg0) {
     extern s32 lbl_8056E020[];
 
