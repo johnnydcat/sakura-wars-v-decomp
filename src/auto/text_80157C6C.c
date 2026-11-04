@@ -46,6 +46,37 @@ static inline BOOL isBusy(void *mgr) {
     return busy;
 }
 
+typedef struct Rot4 {
+    union {
+        s32 i;
+        f32 f;
+    } v[4];
+} Rot4;
+
+M2C_UNK fn_8039E338(void *, void *, void *);
+
+static inline void rotateX(void *mtx, f32 angle) {
+    Rot4 rot;
+
+    rot.v[0].i = 0;
+    rot.v[1].i = 0;
+    rot.v[2].i = 0;
+    rot.v[3].i = 0;
+    rot.v[0].f = angle;
+    fn_8039E338(mtx, mtx, &rot);
+}
+
+static inline void rotateY(void *mtx, f32 angle) {
+    Rot4 rot;
+
+    rot.v[0].i = 0;
+    rot.v[1].i = 0;
+    rot.v[2].i = 0;
+    rot.v[3].i = 0;
+    rot.v[1].f = angle;
+    fn_8039E338(mtx, mtx, &rot);
+}
+
 static inline s32 isFlagged84(void) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
@@ -270,6 +301,38 @@ void fn_8015AF6C(void *arg0) {
         item = M2C_FIELD(arg0, void ***, 0x60)[i];
         M2C_FIELD(item, f32 *, 0xA0) = offset;
         M2C_FIELD(item, s32 *, 0xF0) |= 0x80000000;
+    }
+}
+
+M2C_UNK fn_8015AFBC(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037EDD0();
+    void fn_8015B62C(void *, f32);
+    extern const f32 lbl_80573054;
+    extern const f32 lbl_80573090;
+    extern f32 lbl_80573094;
+    extern const f32 lbl_80573098;
+    s32 buf[6];
+    s32 i;
+    void *obj;
+    f32 c;
+    f32 b;
+    f32 a;
+
+    a = lbl_80573090;
+    b = lbl_80573054;
+    c = lbl_80573094;
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+        obj = M2C_FIELD(arg0, void ***, 0x60)[i];
+        M2C_FIELD(buf, f32 *, 0x10) = M2C_FIELD(obj, f32 *, 0xA0);
+        M2C_FIELD(buf, f32 *, 0x4) = b;
+        buf[0] = 1;
+        M2C_FIELD(buf, f32 *, 0x14) = a + M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0);
+        M2C_FIELD(buf, f32 *, 0x8) = c;
+        M2C_FIELD(buf, f32 *, 0xC) = b;
+        fn_8037EDD0((u8 *) obj + 0x184, buf, 0x18);
+    }
+    if (arg1 != 0) {
+        fn_8015B62C(arg0, lbl_80573098);
     }
 }
 
@@ -896,10 +959,10 @@ s32 fn_8015D498(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
 void fn_8015D550(void *arg0, s32 arg1) {
     s32 fn_8015D630(void *, void *);
     void *base;
-    void *b;
+    void *a;
     void *c;
     void *d;
-    void *a;
+    void *b;
 
     base = M2C_FIELD(arg0, void **, 0x50);
     a = M2C_FIELD(base, void **, 0);
