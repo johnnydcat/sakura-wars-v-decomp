@@ -3861,9 +3861,9 @@ extern "C" void *fn_8003402C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3)
         ((VBase4 *) arg0)->v13();
         M2C_FIELD(arg0, f32 *, 0x50) = lbl_80571178;
         M2C_FIELD(arg0, f32 *, 0x54) = lbl_80571178;
-    } else {
-        M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
+        return arg0;
     }
+    M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
     return arg0;
 }
 #pragma cplusplus reset
