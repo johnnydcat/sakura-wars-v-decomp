@@ -6361,8 +6361,6 @@ void fn_8024EA40(void *arg0, s32 *arg1, s32 *arg2) {
     s32 tmp[6];
     s32 width;
     s32 height;
-    s32 value;
-    s32 half;
 
     width = arg1[3];
     height = arg1[4];
@@ -6375,19 +6373,18 @@ void fn_8024EA40(void *arg0, s32 *arg1, s32 *arg2) {
         return;
     }
     fn_8024C4BC(arg1[0], width, height, tmp);
-    value = tmp[3];
+    width = tmp[3];
     arg2[1] = tmp[0];
-    half = height / 2;
-    arg2[2] = value;
+    arg2[2] = width;
     arg2[3] = height;
-    value = tmp[1];
+    width = tmp[1];
     arg2[6] = tmp[4];
-    arg2[5] = value;
-    arg2[7] = half;
-    value = tmp[5];
+    arg2[5] = width;
+    arg2[7] = height / 2;
+    width = tmp[5];
     arg2[9] = tmp[2];
-    arg2[10] = value;
-    arg2[11] = half;
+    arg2[10] = width;
+    arg2[11] = height / 2;
 }
 
 void fn_8024EAFC(void *arg0) {
@@ -8617,6 +8614,19 @@ void fn_8027A600(void *arg0) {
 
 s32 fn_8027A60C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x27F0);
+}
+
+void fn_8027A614(void *arg0) {
+    s32 count = M2C_FIELD(arg0, s32 *, 0x27EC);
+    s32 *entry = (s32 *) ((u8 *) arg0 + 0x27F8);
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        if (entry[0] == 2 || entry[0] == 4) {
+            entry[0x3F] = 1;
+        }
+        entry += 0x44;
+    }
 }
 
 void fn_8027A780(s32 *arg0) {
