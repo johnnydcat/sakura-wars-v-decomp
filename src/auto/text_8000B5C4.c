@@ -2023,6 +2023,13 @@ s32 fn_8001745C(void) {
     return lbl_8056FD44;
 }
 
+s32 fn_80017464(void) {
+    if (lbl_8056FD40 != 0 && lbl_8056EC78 != 0) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_8001748C(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_800174FC(void *, s32);
