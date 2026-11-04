@@ -56,6 +56,8 @@ struct VObj80326 {
     virtual void s19();
     virtual void s20(s32, s32, s32);
 };
+extern "C" s32 fn_80325120(void *);
+extern "C" s32 fn_80325150(void *);
 #pragma cplusplus reset
 
 void fn_803251F0(void *arg0) {
