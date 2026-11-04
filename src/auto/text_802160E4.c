@@ -7602,8 +7602,8 @@ u8 *fn_80257410(u8 *arg0, s32 arg1, s32 arg2) {
 s32 fn_80257470(s32 arg0, s32 arg1, s32 arg2) {
     extern const u8 lbl_803D1328[256];
     u8 *p = (u8 *) arg0;
-    u8 c;
     s32 i;
+    u8 c;
     u32 state;
 
     state = 0xFFFFFF00;
