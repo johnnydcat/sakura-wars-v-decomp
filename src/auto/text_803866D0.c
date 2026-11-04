@@ -1,6 +1,8 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
 #pragma function_align 4
+static s32 lbl_8056E020[256];
+static u8 lbl_8056E4A0[720];
 #include "stdarg.h"
 
 s32 fn_8039AE3C(f32 farg0);
