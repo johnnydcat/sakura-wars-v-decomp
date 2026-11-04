@@ -1166,6 +1166,20 @@ void fn_80352510(void) {
     OSPanic("OSReset.c", 0x3F2, "__OSReturnToMenu(): Falied to boot system menu.\n");
 }
 
+void fn_803525C0(void) {
+    extern s32 __OSInNandBoot;
+    extern s32 __OSInReboot;
+    M2C_UNK __OSInitSTM(void);
+    M2C_UNK __OSHotReset(void);
+    void OSPanic(const char *, s32, const char *, ...);
+
+    if (__OSInNandBoot != 0 || __OSInReboot != 0) {
+        __OSInitSTM();
+    }
+    __OSHotReset();
+    OSPanic("OSReset.c", 0x40A, "__OSHotReset(): Falied to reset system.\n");
+}
+
 s32 __OSSyncSram(void) {
     return M2C_FIELD(Scb_804EE300, s32 *, 0x4C);
 }
