@@ -788,6 +788,19 @@ void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
     fn_80346210(arg0, arg1, temp_f31, (f32) fn_80224028(farg0));
 }
 
+void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z) {
+    extern const f32 lbl_80575524;
+    f32 zero = lbl_80575524;
+    m[0][0] = x;
+    __psq_st0(&m[0][1], zero, 0);
+    __psq_st0(&m[0][3], zero, 0);
+    m[1][1] = y;
+    __psq_st0(&m[1][2], zero, 0);
+    __psq_st0(&m[2][0], zero, 0);
+    m[2][2] = z;
+    m[2][3] = zero;
+}
+
 #pragma fp_contract off
 void fn_80346480(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 transS, f32 transT) {
     extern const f32 lbl_80575520;
@@ -3971,6 +3984,20 @@ void *fn_80363E1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return lbl_805709B0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80363EA0(void) {
+    extern void *lbl_805709B0;
+    extern s32 lbl_805709B4;
+
+    if (lbl_805709B0 != 0) {
+        delete (DelObj *)lbl_805709B0;
+        lbl_805709B0 = 0;
+        lbl_805709B4 = 0;
+    }
+}
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
