@@ -61,22 +61,27 @@ void *fn_801D1C68(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801D1CF8(VOwner *arg0) {
-    VObject *obj;
+void fn_801D1CD4(void *arg0) {
+    extern const f32 lbl_80573A8C;
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA4) = 0;
+    M2C_FIELD(arg0, f32 *, 0xA8) = lbl_80573A8C;
+    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+}
 
+void fn_801D1CF8(VOwner *arg0) {
     if (arg0->child != NULL) {
-        arg0->child->vtable->destroy(arg0->child);
+        VObject_destroy(arg0->child);
         arg0->child = NULL;
     }
-    obj = arg0->child2;
-    if (obj != NULL) {
-        if (obj != NULL) {
-            obj->vtable->dtor(obj, 1);
-        }
+    if (arg0->child2 != NULL) {
+        VObject_dtor(arg0->child2);
         arg0->child2 = NULL;
     }
     if (arg0->child3 != NULL) {
-        arg0->child3->vtable->destroy(arg0->child3);
+        VObject_destroy(arg0->child3);
         arg0->child3 = NULL;
     }
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
