@@ -10063,6 +10063,7 @@ s32 fn_800EC7AC(s32 arg0, s32 arg1) {
     return 1;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_800EC864(s32 arg0, s32 arg1) {
     M2C_UNK fn_800EC560();
     M2C_UNK fn_800ED510(s32, M2C_UNK, const void *, s32, s32);
