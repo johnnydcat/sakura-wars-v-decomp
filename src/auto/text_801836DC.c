@@ -5054,6 +5054,41 @@ void fn_801A0A58(void *arg0, s32 arg1) {
         }
     }
 }
+
+s32 fn_801A0B1C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801A0730();
+    void *fn_8000D224(s32, s32, const char *, s32);
+    s32 fn_80012054(s32);
+    s32 fn_800121E8();
+    void *fn_8001787C(s32);
+    extern const char lbl_803C2BB0[];
+    void *child;
+    void *obj;
+
+    fn_801A0730();
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 1)) {
+        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
+        return 0;
+    }
+    child = M2C_FIELD(arg0, void **, 0x50);
+    if (child != NULL) {
+        M2C_FIELD(M2C_FIELD(child, void **, 0x10), void (**)(void *), 0x34)(child);
+        M2C_FIELD(arg0, void **, 0x50) = NULL;
+    }
+    M2C_FIELD(arg0, s32 *, 0x11C) = fn_800121E8();
+    obj = fn_8001787C(0x68);
+    if (obj != NULL) {
+        obj = fn_8000D224((s32) obj, arg0, lbl_803C2BB0 + 0x5B, arg1);
+    }
+    M2C_FIELD(arg0, void **, 0x50) = obj;
+    M2C_FIELD(arg0, s32 *, 0x114) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x118) = fn_80012054(arg1);
+    M2C_FIELD(arg0, s32 *, 0x48) = 1;
+    M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+    return 1;
+}
+
 #pragma pop
 
 s32 fn_801A0BFC(void *arg0) {
@@ -7148,6 +7183,39 @@ void fn_801ACEB4(void *arg0, void *arg1) {
     M2C_FIELD(arg1, f32 *, 8) = sp18.z;
     M2C_FIELD(arg1, f32 *, 0xC) = sp18.w;
 }
+
+#pragma cplusplus on
+extern "C" void fn_801AD310(void *arg0) {
+    extern void *lbl_8056FFE8;
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_8000D82C(void *);
+    s32 zero;
+    u32 i;
+    ActorVt *obj;
+
+    if (M2C_FIELD(arg0, void ***, 0x148) != NULL) {
+        zero = 0;
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14C); i++) {
+            if (M2C_FIELD(arg0, void ***, 0x148)[i] != NULL) {
+                fn_8000D810(M2C_FIELD(arg0, void ***, 0x148)[i]);
+                M2C_FIELD(arg0, s32 **, 0x148)[i] = zero;
+            }
+        }
+        if (M2C_FIELD(arg0, void **, 0x148) != NULL) {
+            fn_8000D82C(M2C_FIELD(arg0, void **, 0x148));
+            M2C_FIELD(arg0, void **, 0x148) = NULL;
+        }
+        M2C_FIELD(arg0, u32 *, 0x14C) = 0;
+    }
+    obj = M2C_FIELD(arg0, ActorVt **, 0x140);
+    if (obj != NULL) {
+        obj->v11();
+        M2C_FIELD(arg0, void **, 0x140) = NULL;
+    }
+    lbl_8056FFE8 = NULL;
+    fn_801AB3E8((s32) arg0);
+}
+#pragma cplusplus reset
 
 void fn_801ADCD4(void) {
     M2C_UNK fn_801AB808();
