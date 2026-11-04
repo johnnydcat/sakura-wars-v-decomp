@@ -2253,6 +2253,26 @@ void fn_80398168(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_80398170(void *arg0, s32 arg1, s32 arg2) {
+    void fn_80382D68(s32, s32);
+    u32 t = arg1 & 0xF;
+
+    if (t == 3) {
+        M2C_FIELD(arg0, s32 *, 0x14) = 6;
+    } else if (t == 2) {
+        M2C_FIELD(arg0, s32 *, 0x14) = 4;
+    } else if (t == 1) {
+        M2C_FIELD(arg0, s32 *, 0x14) = 3;
+    } else if (t == 0) {
+        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    } else {
+        fn_80382D68(3, 0x1B);
+    }
+}
+#pragma pop
+
 void fn_803981D4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s16 *, 4) = 0;
