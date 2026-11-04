@@ -5257,6 +5257,17 @@ void fn_80102C44(s32 arg0) {
     fn_80102964(arg0 - 0x34);
 }
 
+void fn_80102C4C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80102CBC();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x5A8);
+    if (temp_r3 != NULL) {
+        fn_80102CBC(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
 s32 fn_80103750(s32 arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
     fn_8037EDD0(arg1, arg0 + 0x4CC, 0x20);
