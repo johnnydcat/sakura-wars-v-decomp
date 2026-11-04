@@ -3267,6 +3267,8 @@ s32 NWC24iSynchronizeRtcCounter(s32 arg0) {
 }
 #pragma pop
 
+#pragma push
+#pragma auto_inline off
 s32 fn_803563E0(s32 arg0, s32 arg1) {
     s32 IOS_IoctlAsync(s32, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK);
     s32 fn_80356640(s32 arg0, s32 *arg1);
@@ -3789,7 +3791,19 @@ void fn_80359D50(void *alarm, void *context) {
 }
 
 s32 SISetXY(s32 arg0, s32 arg1) {
-    return 0;
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    extern s32 Si_80435820[];
+    s32 temp_r31;
+    s32 level;
+
+    temp_r31 = (arg0 << 0x10) | (arg1 << 8);
+    level = OSDisableInterrupts();
+    temp_r31 |= Si_80435820[1] & 0xFC0000FF;
+    Si_80435820[1] = temp_r31;
+    *(volatile u32 *)0xCD006430 = temp_r31;
+    OSRestoreInterrupts(level);
+    return temp_r31;
 }
 
 void fn_8035A4B0(void) {
@@ -6211,7 +6225,7 @@ void fn_80362BB0(void *arg0) {
 }
 
 #pragma push
-#pragma auto_inline off
+#pragma dont_inline on
 s32 fn_80362D40(s32 arg0, s32 arg1) {
     void *v = (void *)arg1;
 
@@ -6221,8 +6235,8 @@ s32 fn_80362D40(s32 arg0, s32 arg1) {
         fn_8035E3D8(v);
     }
     if (M2C_FIELD(arg0, void **, 0x130) != v) {
-        M2C_FIELD(arg0, void **, 0x130) = v;
         M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+        M2C_FIELD(arg0, void **, 0x130) = v;
         fn_8035E150(v);
         fn_8035E080(v);
         fn_8035E42C(v);
