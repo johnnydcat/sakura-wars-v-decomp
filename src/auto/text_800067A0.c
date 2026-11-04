@@ -57,10 +57,6 @@ extern const IdPair lbl_803B3238[];
 extern const IdPair lbl_803B3258[];
 extern const s8 lbl_80570C40[8];
 
-static inline u32 LowBits(u32 x, s32 bits) {
-    return x & ((1 << bits) - 1);
-}
-
 static inline s32 InRange(s32 x, s32 lo, s32 hi) {
     return x >= lo && x <= hi;
 }
