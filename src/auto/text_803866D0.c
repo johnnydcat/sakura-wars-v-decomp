@@ -1659,8 +1659,9 @@ void fn_80394FFC(s32 arg0) {
     lbl_8056FB90 = arg0;
 }
 
+#pragma dont_inline on
 void fn_80395004(s32 *arg0) {
-    switch (arg0[2]) {
+    switch ((u32)arg0[2]) {
     case 9:
         fn_80393800(arg0[3]);
         break;
@@ -1675,6 +1676,7 @@ void fn_80395004(s32 *arg0) {
         break;
     }
 }
+#pragma dont_inline off
 
 #pragma push
 #pragma auto_inline off
