@@ -26,12 +26,16 @@ u32 strlen(const char *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 
 static inline void StrRef_init(void **self, const char *s) {
-    if (s != NULL) {
+    void *obj;
+
+    obj = (void *)s;
+    if (obj != NULL) {
         strlen(s);
-        *self = NULL;
+        obj = NULL;
     } else {
-        *self = NULL;
+        obj = NULL;
     }
+    *self = obj;
 }
 
 static inline void StrRef_release(void **self) {
