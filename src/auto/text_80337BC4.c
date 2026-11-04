@@ -3033,6 +3033,36 @@ void fn_80351870(u32 arg0) {
     } while (arg0 != 0xBA2CF);
 }
 
+void __OSInitMemoryProtection(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK __OSMaskInterrupts(M2C_UNK);
+    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
+    s32 __OSSetInterruptHandler(s32, s32);
+    void OSRegisterShutdownFunction(void *);
+    void BATConfig(u32);
+    extern u8 ShutdownFunctionInfo_80429180[];
+    static s32 initialized;
+    M2C_UNK enabled;
+
+    if (initialized == 0) {
+        enabled = OSDisableInterrupts();
+        *(volatile u16 *) 0xCC004020 = 0;
+        *(volatile u16 *) 0xCC004010 = 0xFF;
+        __OSMaskInterrupts(0xF0000000);
+        __OSSetInterruptHandler(0, (s32) MEMIntrruptHandler);
+        __OSSetInterruptHandler(1, (s32) MEMIntrruptHandler);
+        __OSSetInterruptHandler(2, (s32) MEMIntrruptHandler);
+        __OSSetInterruptHandler(3, (s32) MEMIntrruptHandler);
+        __OSSetInterruptHandler(4, (s32) MEMIntrruptHandler);
+        OSRegisterShutdownFunction(ShutdownFunctionInfo_80429180);
+        BATConfig(0xBA2CF);
+        __OSUnmaskInterrupts(0x08000000);
+        initialized = 1;
+        OSRestoreInterrupts(enabled);
+    }
+}
+
 void fn_80351990(OSMutex *mutex) {
     void OSInitThreadQueue(void *);
 
@@ -6844,14 +6874,13 @@ void fn_80362498(void) {
     }
 }
 
-M2C_UNK fn_803625BC(void *arg, s32 arg1) {
+M2C_UNK fn_803625BC(Obj80362 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     s32 fn_80362898(Obj80362 *);
     extern u8 lbl_80438AE0[];
     extern u8 lbl_803DF4E0[];
     extern s32 lbl_805709A0;
     extern s32 lbl_805709A4;
-    Obj80362 *arg0 = arg;
 
     if (arg0 != NULL) {
         arg0->unk10 = lbl_80438AE0;
