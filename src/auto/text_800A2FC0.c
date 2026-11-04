@@ -1332,10 +1332,9 @@ u32 fn_800AD438(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     u32 var_r31;
 
     var_r31 = (fn_800AD4D0(arg0, (arg1 >> 16) & 0xFF, (arg2 >> 16) & 0xFF, arg3) & 0xFF) << 16;
-    var_r31 |= fn_800AD4D0(arg0, arg1 >> 24, arg2 >> 24, arg3) << 24;
-    var_r31 |= (fn_800AD4D0(arg0, (arg1 >> 8) & 0xFF, (arg2 >> 8) & 0xFF, arg3) & 0xFF) << 8;
-    var_r31 |= fn_800AD4D0(arg0, arg1 & 0xFF, arg2 & 0xFF, arg3) & 0xFF;
-    return var_r31;
+    var_r31 = (fn_800AD4D0(arg0, arg1 >> 24, arg2 >> 24, arg3) << 24) | var_r31;
+    var_r31 = ((fn_800AD4D0(arg0, (arg1 >> 8) & 0xFF, (arg2 >> 8) & 0xFF, arg3) & 0xFF) << 8) | var_r31;
+    return (fn_800AD4D0(arg0, arg1 & 0xFF, arg2 & 0xFF, arg3) & 0xFF) | var_r31;
 }
 #pragma use_lmw_stmw reset
 
@@ -1343,9 +1342,11 @@ s32 fn_800AD4D0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp;
 
     if (arg2 >= arg1) {
-        return arg1 + ((u32) ((arg3 * (arg2 - arg1)) + 0xFF) >> 8U);
+        temp = arg2 - arg1;
+        return arg1 + ((u32) ((temp * arg3) + 0xFF) >> 8U);
     }
-    return arg1 - ((u32) ((arg3 * (arg1 - arg2)) + 0xFF) >> 8U);
+    temp = arg1 - arg2;
+    return arg1 - ((u32) ((temp * arg3) + 0xFF) >> 8U);
 }
 
 s32 fn_800AD814(f32 arg0, f32 arg1) {
@@ -3946,7 +3947,7 @@ void fn_800C9C98(void *arg0) {
 
     fn_8000CD34(7, 0, 0);
     p = arg0;
-    for (i = 0; i < (M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x34) > 0 ? M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x34) : 0); i++) {
+    for (i = 0; i < (0 < M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x34) ? M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x34) : 0); i++) {
         if (M2C_FIELD(p, s32 *, 0x6C) >= 0) {
             fn_8001B480(M2C_FIELD(arg0, s32 *, 0x8C), M2C_FIELD(p, s32 *, 0x6C), 1, i == M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x1C) ? 2 : 3);
         }
