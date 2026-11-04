@@ -102,6 +102,22 @@ void *fn_802AC5C0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+s32 fn_802AC710(void *arg0) {
+    void *fn_802ABEE0();
+    M2C_UNK fn_802AC360(void *);
+
+    while (M2C_FIELD(arg0, u8 *, 0x31C) == 0) {
+        fn_802AC4E0(fn_802ABEE0());
+        if (M2C_FIELD(arg0, u8 *, 0x31C) != 0) {
+            break;
+        }
+        fn_802AC360(fn_802ABEE0());
+    }
+    return 0;
+}
+#pragma dont_inline reset
+
 void fn_802AD480(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x9D) = 1;
     M2C_FIELD(arg0, s8 *, 0x9F) = 0;
