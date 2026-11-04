@@ -189,6 +189,33 @@ void fn_80159EE8(void *arg0, f32 farg0) {
     fn_8015927C(arg0, lbl_80573054);
 }
 
+void fn_8015A8C0(void *arg0) {
+    s32 fn_8019F284(s32, s32);
+    s32 fn_8015D1F0(void *, s32, s32, f32);
+    s32 fn_8015D498(void *, s32, s32, f32);
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_80573054;
+    extern const f32 lbl_8057307C;
+    void *obj;
+    void *p;
+
+    obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 0);
+    fn_8015D1F0(obj, 0x12C, fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), lbl_80573054);
+    p = M2C_FIELD(M2C_FIELD(obj, void **, 0x50), void **, 4);
+    M2C_FIELD(p, f32 *, 0x18) = lbl_80573054;
+    M2C_FIELD(p, f32 *, 0x1C) = lbl_80573054;
+    obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 4);
+    M2C_FIELD(obj, f32 *, 0x60) = lbl_80573054;
+    M2C_FIELD(obj, f32 *, 0x64) = lbl_8057307C;
+    fn_8015D498(obj, 0x12C, fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), lbl_80573054);
+    p = M2C_FIELD(M2C_FIELD(obj, void **, 0x50), void **, 4);
+    M2C_FIELD(p, f32 *, 0x18) = lbl_80573054;
+    M2C_FIELD(p, f32 *, 0x1C) = lbl_80573054;
+    p = M2C_FIELD(M2C_FIELD(obj, void **, 0x50), void **, 8);
+    M2C_FIELD(p, f32 *, 0x18) = lbl_80573054;
+    M2C_FIELD(p, f32 *, 0x1C) = lbl_80573054;
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_8015AE78(void *arg0) {
