@@ -22,6 +22,10 @@ struct ActorVt {
     virtual void v42();
 };
 
+static inline s32 TestMask(u32 value, u32 mask) {
+    return (value & mask) != 0;
+}
+
 static inline void *GetUnk9C(void) {
     extern void *lbl_8056FF88;
 
