@@ -496,7 +496,7 @@ s32 arg1;
 
 void fn_8014C468(void *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
-    M2C_UNK fn_8014E5D0(void *);
+    void fn_8014E5D0(void *);
     M2C_UNK fn_8014E918(void *);
     extern const char lbl_803BFDF0[];
 
