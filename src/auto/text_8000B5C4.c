@@ -5062,17 +5062,20 @@ void fn_80020A60(void *arg0, s8 arg1, s8 arg2) {
     void fn_80020AB4(void *, s8, s8);
     void fn_80020D7C(void *, s8);
     void fn_80020FC8(void *, s8);
-    s32 state;
 
-    state = M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), s32 *, 0x80);
-    if (state == 0) {
+    switch (M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), s32 *, 0x80)) {
+    case 0:
         fn_80020AB4(arg0, arg1, arg2);
-    } else if (state == 4) {
+        break;
+    case 4:
         fn_80020D7C(arg0, arg2);
-    } else if (state == 8) {
+        break;
+    case 8:
         fn_80020FC8(arg0, arg2);
-    } else if (state == 7) {
+        break;
+    case 7:
         M2C_FIELD(arg0, s32 *, 0x84) = -1;
+        break;
     }
 }
 
