@@ -1495,6 +1495,13 @@ BOOL OSPlayTimeIsLimited(void) {
     return __OSExpireTime != 0;
 }
 
+s32 __OSWriteExpiredFlagIfSet(void) {
+    if (__OSExpireSetExpiredFlag != 0) {
+        return fn_80356A50();
+    }
+    return 0;
+}
+
 void fn_803579E0(void) {
     M2C_UNK fn_803578B0();
     fn_803578B0();
