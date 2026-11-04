@@ -1267,6 +1267,36 @@ extern "C" void *fn_80009FA4(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+void fn_8000A33C(s32 arg0, s32 arg1) {
+    s32 fn_8000A770(u32);
+    u32 fn_8000D5CC();
+    M2C_UNK fn_80011C08(void *, void *, s32 *);
+    M2C_UNK fn_80011C54();
+    extern char lbl_803DCA78[];
+    s32 args[3];
+
+    args[0] = 0;
+    args[1] = 0xCE4;
+    args[2] = 0;
+    if (arg1 == 0) {
+        if (fn_8000D5CC() == 2U) {
+            fn_80011C08(lbl_803DCA78 + 0xB, lbl_803DCA78 + 0x11B, args);
+        } else {
+            fn_80011C08(lbl_803DCA78 + 0xB, lbl_803DCA78 + 0x123, args);
+        }
+        fn_8000A770(3);
+        fn_80011C54();
+        return;
+    }
+    if (fn_8000D5CC() == 2U) {
+        fn_80011C08(lbl_803DCA78 + 0xB, lbl_803DCA78 + 0x131, args);
+    } else {
+        fn_80011C08(lbl_803DCA78 + 0xB, lbl_803DCA78 + 0x139, args);
+    }
+    fn_8000A770(4);
+    fn_80011C54();
+}
+
 void *fn_8000A500(s32 arg0) {
     M2C_UNK fn_800177E8(void *, s32);
     void *fn_8001787C(s32);
