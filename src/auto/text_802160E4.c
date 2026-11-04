@@ -604,6 +604,13 @@ s32 fn_80225828(void *arg0, s32 arg1) {
     return (s32) (-temp_r3 | temp_r3) >> 0x1F;
 }
 
+s32 fn_80225864(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
+    s32 temp_r3;
+
+    temp_r3 = gDBCommTable.unk14(arg0, arg1);
+    return (s32) (-temp_r3 | temp_r3) >> 0x1F;
+}
+
 void InitializeProgramEndTrap(void) {
     void PPCHalt(void);
     M2C_UNK DCFlushRange(void *, M2C_UNK);
