@@ -339,9 +339,9 @@ void *fn_800F03FC(void *arg0, s32 arg1) {
 }
 #pragma dont_inline off
 
-void fn_800F0488(s32 arg0) {
-    void *fn_800F0188();
-    fn_800F0188(arg0 - 0x14);
+void fn_800F0488(s32 arg0, s32 arg1) {
+    void *fn_800F0188(void *, s32);
+    fn_800F0188((char *) arg0 - 0x14, arg1);
 }
 
 void fn_800F0490(s32 arg0, s32 arg1) {
