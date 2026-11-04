@@ -5,6 +5,20 @@ typedef struct Elem14 {
     u8 pad[0x14];
 } Elem14;
 
+typedef struct Obj638 {
+    u8 unk0[4];
+    s32 unk4;
+    u8 unk8[0xC];
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C[0x60C];
+    u8 unk628[8];
+    u8 unk630[8];
+    u8 unk638[8];
+} Obj638;
+
+s32 fn_800A6B60(void);
+
 #pragma function_align 4
 
 static inline void fn_800A3FE8_release(void **ref) {
@@ -390,17 +404,15 @@ s32 fn_800A51CC(void *arg0, s32 arg1) {
     M2C_UNK fn_8009906C(void *, s32);
     s32 fn_800990F8(void *, s32);
     extern const char lbl_803B8C60[];
-    s32 temp_r3;
 
-    fn_8009906C((char *) arg0 + 0x638, M2C_FIELD(arg0, s32 *, 0x14));
-    temp_r3 = fn_800990F8((char *) arg0 + 0x638, arg1);
-    M2C_FIELD(arg0, s32 *, 0x18) = temp_r3;
-    if (temp_r3 < 0) {
+    fn_8009906C((u8 *) arg0 + 0x638, M2C_FIELD(arg0, s32 *, 0x14));
+    M2C_FIELD(arg0, s32 *, 0x18) = fn_800990F8((char *) arg0 + 0x638, arg1);
+    if (M2C_FIELD(arg0, s32 *, 0x18) < 0) {
         fn_8000ED4C((char *) (lbl_803B8C60 + 0x167), arg1);
         M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
         return 0;
     }
-    fn_80098F10((char *) arg0 + 0x628, arg0, temp_r3);
+    fn_80098F10((char *) arg0 + 0x628, arg0, M2C_FIELD(arg0, s32 *, 0x18));
     fn_80098FDC((char *) arg0 + 0x630, arg0, M2C_FIELD(arg0, s32 *, 0x18));
     return 1;
 }
