@@ -539,6 +539,7 @@ void fn_80391A00(void *arg0, s32 arg1, f32 farg0) {
     fn_80391A10(arg0, lbl_803DB498, arg1, farg0);
 }
 
+#pragma use_lmw_stmw on
 M2C_UNK fn_80391A10(void *arg0, s32 *arg1, s32 arg2, f32 farg0) {
     void fn_80391A9C(u8 *, void *, s32 *, s32, f32);
     u8 *var_r31;
