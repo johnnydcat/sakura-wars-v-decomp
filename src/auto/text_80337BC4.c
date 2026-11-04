@@ -842,6 +842,10 @@ void fn_80351D20(s32 *arg0, s32 *arg1) {
     *arg1 = lbl_80570764;
 }
 
+s32 __OSSyncSram(void) {
+    return M2C_FIELD(Scb_804EE300, s32 *, 0x4C);
+}
+
 s32 __OSClearRTCFlags(void) {
     s32 EXIDeselect(M2C_UNK);
     s32 EXIImm(M2C_UNK, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
