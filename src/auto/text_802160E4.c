@@ -12019,6 +12019,18 @@ s32 fn_80283420(void *arg0, s32 *arg1) {
     return 1;
 }
 
+s32 fn_80284F58(void *arg0, s32 arg1, s32 *arg2) {
+    void *fn_8028507C(void *, s32);
+
+    *arg2 = 0;
+    if (fn_8028507C(arg0, arg1) != NULL) {
+        *arg2 = 1;
+    } else {
+        *arg2 = 0;
+    }
+    return *arg2;
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_8028553C(void *arg0, s32 arg1, s32 *arg2) {
