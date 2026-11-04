@@ -328,16 +328,19 @@ void fn_80337BD0(void *arg0) {
     i = M2C_FIELD(arg0, s32 *, 0x10);
     j = 0x7F - i;
     if ((u32) lbl_804E7498[0] == 2) {
-        s16 *p = t->b;
-        s16 *q;
+        s32 i2 = i * 2;
+        u8 *p = (u8 *) t->b;
+        s32 j2;
+        u8 *q;
 
-        M2C_FIELD(arg0, s32 *, 0x18) = p[i];
-        q = t->c;
-        M2C_FIELD(arg0, s32 *, 0x1C) = p[j];
+        M2C_FIELD(arg0, s32 *, 0x18) = *(s16 *) (p + i2);
+        j2 = j * 2;
+        q = (u8 *) t->c;
+        M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *) (p + j2);
         M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = p[127];
-        M2C_FIELD(arg0, s32 *, 0x28) = q[j];
-        M2C_FIELD(arg0, s32 *, 0x2C) = q[i];
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *) (p + 0xFE);
+        M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *) (q + j2);
+        M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *) (q + i2);
     } else {
         s32 *p = t->a;
 
@@ -1237,6 +1240,45 @@ void fn_80341670(void) {
 void fn_80341680(void) {
     extern s32 lbl_80570658;
     lbl_80570658 = 0;
+}
+
+s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_80341B00(void *, void *, u32, u32, s32);
+    u8 *list;
+    u8 *blk;
+    u8 *found;
+    u32 best;
+    u32 addr;
+    u32 mask;
+    u32 size;
+    u32 data;
+    s32 firstFit;
+
+    list = (u8 *) arg0 + 0x3C;
+    mask = ~(arg2 - 1);
+    found = NULL;
+    best = -1;
+    addr = 0;
+    firstFit = (M2C_FIELD(list, u16 *, 0x12) & 1) == 0;
+    for (blk = M2C_FIELD(list, u8 **, 4); blk != NULL; blk = M2C_FIELD(blk, u8 **, 8)) {
+        u32 candidate;
+
+        size = M2C_FIELD(blk, u32 *, 4);
+        data = (u32) (blk + 0x10);
+        candidate = mask & (size + data - arg1);
+        if ((s32) (candidate - data) >= 0 && best > size) {
+            found = blk;
+            best = size;
+            addr = candidate;
+            if (firstFit || size == arg1) {
+                break;
+            }
+        }
+    }
+    if (found != NULL) {
+        return fn_80341B00(list, found, addr, arg1, 1);
+    }
+    return 0;
 }
 
 u32 fn_80342050(s32 arg0, s32 arg1, s32 arg2) {
@@ -2158,6 +2200,41 @@ s32 fn_803484D0(const char *path) {
 s32 nandIsInitialized(void) {
     extern s32 s_libState_805706A8;
     return s_libState_805706A8 == 2 ? 1 : 0;
+}
+
+static inline s32 nandIsRelativePath(const char *path) {
+    if (*path == '/') {
+        return 0;
+    }
+    return 1;
+}
+
+void nandGenerateAbsPath(char *absPath, const char *path) {
+    extern char s_currentDir_80427780[];
+    u32 strlen(const char *);
+    char *strcpy(char *, const char *);
+    void nandConvertPath(char *, const char *, const char *);
+    s32 relative;
+    s32 len;
+
+    if (strlen(path) == 0) {
+        strcpy(absPath, "");
+        return;
+    }
+    if (*path == '/') {
+        relative = 0;
+    } else {
+        relative = 1;
+    }
+    if (relative != 0) {
+        nandConvertPath(absPath, s_currentDir_80427780, path);
+        return;
+    }
+    strcpy(absPath, path);
+    len = strlen(absPath);
+    if (len != 0 && absPath[len - 1] == '/' && len - 1 != 0) {
+        absPath[len - 1] = 0;
+    }
 }
 
 void fn_80348990(s32 arg0, s32 *arg1) {
@@ -4906,17 +4983,20 @@ s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
     extern s32 lbl_805708BC;
     extern s32 lbl_805708C4;
     extern s16 lbl_804FA8C0[][180];
+    s32 avail;
     s32 space;
     s32 pos;
     s32 i;
-    s16 *src;
 
-    space = fn_8035C620();
-    space = count > space ? space : count;
-    src = lbl_804FA8C0[channel];
+    avail = fn_8035C620();
+    if (count > avail) {
+        space = avail;
+    } else {
+        space = count;
+    }
     pos = lbl_805708BC;
     for (i = 0; i < space; i++) {
-        *dst++ = src[pos];
+        *dst++ = lbl_804FA8C0[channel][pos];
         pos++;
         if (pos >= lbl_805708C4) {
             pos = 0;
@@ -6858,27 +6938,26 @@ s32 fn_80362DC8(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void *fn_80372F00(s32);
-s32 fn_80362E6C(void *arg0, void *arg1, s32 item) {
-    void **list = arg1;
-    if (*list == NULL) {
+s32 fn_80362E6C(void *arg0, void *list, s32 item) {
+    if (*(void **)list == NULL) {
     alloc:
-        *list = fn_80372F00(0x80);
-        if (*list == NULL) {
+        *(void **)list = fn_80372F00(0x80);
+        if (*(void **)list == NULL) {
             return 0;
         }
-        M2C_FIELD(*list, void **, 0) = NULL;
-        M2C_FIELD(*list, s32 *, 4) = 0;
+        M2C_FIELD(*(void **)list, void **, 0) = NULL;
+        M2C_FIELD(*(void **)list, s32 *, 4) = 0;
     } else {
-        while (M2C_FIELD(*list, void **, 0) != NULL) {
-            list = *list;
+        while (M2C_FIELD(*(void **)list, void **, 0) != NULL) {
+            list = *(void **)list;
         }
-        if (M2C_FIELD(*list, s32 *, 4) >= 30) {
-            list = *list;
+        if (M2C_FIELD(*(void **)list, s32 *, 4) >= 30) {
+            list = *(void **)list;
             goto alloc;
         }
     }
-    ((s32 *)*list)[M2C_FIELD(*list, s32 *, 4) + 2] = item;
-    M2C_FIELD(*list, s32 *, 4) += 1;
+    (*(s32 **)list)[M2C_FIELD(*(void **)list, s32 *, 4) + 2] = item;
+    M2C_FIELD(*(void **)list, s32 *, 4) += 1;
     return 1;
 }
 
