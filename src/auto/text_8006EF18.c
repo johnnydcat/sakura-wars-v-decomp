@@ -1,6 +1,15 @@
 /* Functions from 0x8006EF18 to 0x8006F894, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ActorVt {
+    u8 pad0[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+};
+#pragma cplusplus reset
+
 void *fn_8006EF18(void *arg0, s32 arg1) {
     void fn_80093C3C(void *, s32, s16);
     void fn_8009518C(void *, void *);
@@ -20,6 +29,24 @@ void fn_8006F010(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+
+void fn_8006F03C(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    void *obj;
+    void (*fn)(void *);
+    s32 sp8;
+
+    if (M2C_FIELD(arg0, void **, 0x98) != NULL) {
+        obj = M2C_FIELD(arg0, void **, 0x98);
+        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0x10), void (**)(void *), 0x34);
+        fn(obj);
+        M2C_FIELD(arg0, void **, 0x98) = NULL;
+    }
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 0x4) & ~0x8000;
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
