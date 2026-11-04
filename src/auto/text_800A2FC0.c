@@ -386,6 +386,20 @@ void fn_800A8010(void *arg0, void *arg1) {
     }
 }
 
+void fn_800A809C(void *arg0, void *arg1) {
+    void *next;
+    void *node;
+
+    node = M2C_FIELD(arg0, void **, 0x40);
+    if (node == NULL) {
+        M2C_FIELD(arg0, void **, 0x40) = arg1;
+        return;
+    }
+    for (; (next = M2C_FIELD(node, void **, 0x144)) != NULL; node = next) {
+    }
+    M2C_FIELD(node, void **, 0x144) = arg1;
+}
+
 s32 fn_800A8688(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x80000000) {
         return 0;
