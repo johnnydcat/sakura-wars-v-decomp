@@ -13,6 +13,13 @@ typedef struct {
     s32 unk8;
 } Msg800988B0;
 
+#pragma cplusplus on
+struct Sub800988B0 {
+    void a(s32, s32);
+    void b(s32, s32);
+};
+#pragma cplusplus reset
+
 extern u8 lbl_803EB1E8[];
 
 s32 fn_8009891C(s32 arg0, s32 arg1) {
@@ -31,12 +38,14 @@ s32 fn_8009891C(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_80098A1C(Obj800988B0 *arg0, void *arg1) {
+s32 fn_80098A1C(Obj800988B0 *arg0, Msg800988B0 *arg1) {
     M2C_UNK fn_800BC29C(s32, s32, s32);
     M2C_UNK fn_800BC65C(s32, s32, s32);
+    s32 v;
 
-    fn_800BC29C((s32) arg0->sub, arg0->unk1D0, M2C_FIELD(arg1, s32 *, 8));
-    fn_800BC65C((s32) arg0->sub, arg0->unk1D0, M2C_FIELD(arg1, s32 *, 8));
+    v = arg1->unk8;
+    fn_800BC29C((s32) arg0->sub, arg0->unk1D0, v);
+    fn_800BC65C((s32) arg0->sub, arg0->unk1D0, arg1->unk8);
     return 1;
 }
 
@@ -68,11 +77,11 @@ s32 fn_80098AE0(void *arg0) {
     return flag == 0;
 }
 
-s32 fn_80098AF4(Obj800988B0 *arg0, void *arg1) {
+s32 fn_80098AF4(Obj800988B0 *arg0, Msg800988B0 *arg1) {
     M2C_UNK fn_800BB240(void *, s32);
     extern const f32 lbl_80571B44;
 
-    fn_800BB240(arg0->sub, M2C_FIELD(arg1, s32 *, 8));
+    fn_800BB240(arg0->sub, arg1->unk8);
     M2C_FIELD(arg0, f32 *, 0x1C4) = lbl_80571B44;
     M2C_FIELD(arg0, s32 *, 0x134) = M2C_FIELD(arg0, s32 *, 0x134) | 0x1000;
     return 0;
