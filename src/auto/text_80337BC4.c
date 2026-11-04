@@ -1316,6 +1316,94 @@ s32 fn_8033C110(s32 arg0) {
     return ret;
 }
 
+s32 fn_8033C1C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    extern s32 hid_8056F814;
+    void *iosAllocAligned(s32, u32, u32);
+    s32 __ios_Ipc2(void *, s32);
+    void DCInvalidateRange(void *, u32);
+    void *req;
+    void **rp;
+    void *r;
+    s32 ret;
+
+    rp = &req;
+    ret = 0;
+    if (rp == NULL) {
+        ret = -4;
+    } else {
+        r = iosAllocAligned(hid_8056F814, 0x40, 0x20);
+        *rp = r;
+        if (r == NULL) {
+            ret = -0x16;
+        } else {
+            M2C_FIELD(r, s32 *, 0x20) = arg3;
+            M2C_FIELD(*rp, s32 *, 0x24) = arg4;
+            M2C_FIELD(*rp, s32 *, 0x28) = 0;
+            M2C_FIELD(r, s32 *, 0) = 3;
+            M2C_FIELD(r, s32 *, 8) = arg0;
+        }
+    }
+    if (ret == 0) {
+        r = req;
+        ret = 0;
+        if (r == NULL) {
+            ret = -4;
+        } else {
+            DCInvalidateRange((void *) arg1, arg2);
+            M2C_FIELD(r, s32 *, 0xC) = arg1 != 0 ? arg1 + 0x80000000 : 0;
+            M2C_FIELD(r, s32 *, 0x10) = arg2;
+        }
+        if (ret == 0) {
+            ret = __ios_Ipc2(req, arg3);
+        }
+    }
+    return ret;
+}
+
+s32 fn_8033C3D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    extern s32 hid_8056F814;
+    void *iosAllocAligned(s32, u32, u32);
+    s32 __ios_Ipc2(void *, s32);
+    M2C_UNK DCFlushRange(s32, s32);
+    void *req;
+    void **rp;
+    void *r;
+    s32 ret;
+
+    rp = &req;
+    ret = 0;
+    if (rp == NULL) {
+        ret = -4;
+    } else {
+        r = iosAllocAligned(hid_8056F814, 0x40, 0x20);
+        *rp = r;
+        if (r == NULL) {
+            ret = -0x16;
+        } else {
+            M2C_FIELD(r, s32 *, 0x20) = arg3;
+            M2C_FIELD(*rp, s32 *, 0x24) = arg4;
+            M2C_FIELD(*rp, s32 *, 0x28) = 0;
+            M2C_FIELD(r, s32 *, 0) = 4;
+            M2C_FIELD(r, s32 *, 8) = arg0;
+        }
+    }
+    if (ret == 0) {
+        r = req;
+        ret = 0;
+        if (r == NULL) {
+            ret = -4;
+        } else {
+            M2C_FIELD(r, s32 *, 0xC) = arg1 != 0 ? arg1 + 0x80000000 : 0;
+            M2C_FIELD(r, s32 *, 0x10) = arg2;
+            DCFlushRange(arg1, arg2);
+        }
+        if (ret == 0) {
+            ret = __ios_Ipc2(req, arg3);
+        }
+    }
+    return ret;
+}
+
 s32 fn_8033C5E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 hid_8056F814;
     void *iosAllocAligned(s32, u32, u32);
@@ -3033,11 +3121,10 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     vsnprintf(s_message_804EDC40, 0x100, fmt, ap);
     s_callback_805706B0 = callback;
     s_stage_805706B4 = 1;
-    if (ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0) == 0) {
-        return 1;
-    } else {
+    if (ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0) != 0) {
         return 0;
     }
+    return 1;
 }
 
 void __OSGetIOSRev(void *arg0)
@@ -4568,7 +4655,8 @@ M2C_UNK OSSleepThread(void *queue) {
 
 M2C_UNK fn_803545C0(M2C_UNK *queue) {
     extern volatile s32 RunQueueHint_8057077C;
-    extern s32 RunQueueBits_80570780;
+    extern volatile s32 RunQueueBits_tmp;
+#define RunQueueBits_80570780 RunQueueBits_tmp
     extern u8 lbl_804EE670[256];
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
