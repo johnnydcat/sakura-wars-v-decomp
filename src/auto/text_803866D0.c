@@ -6542,7 +6542,10 @@ s32 fn_803AD524(s32 *arg0, u8 *arg1) {
     }
     next = info[2];
     n = 0;
-    while (fn_803ADEE8(arg0, entry, next) != 0 && entry[0] != 0xC0) {
+    for (;;) {
+        if (fn_803ADEE8(arg0, entry, next) == 0 || entry[0] == 0xC0) {
+            break;
+        }
         if (entry[0] == 0) {
             s32 match = fn_8021C530(arg1, (s32) fn_803ADFC8(arg0, entry[1])) == 0;
 
