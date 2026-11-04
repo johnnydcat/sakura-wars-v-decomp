@@ -1705,13 +1705,16 @@ void fn_80317BA0(void) {
 }
 
 void fn_80317BB0(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
+    f32 v;
+
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
     M2C_FIELD(arg0, f32 *, 4) = farg0;
     M2C_FIELD(arg0, f32 *, 8) = farg1;
     M2C_FIELD(arg0, f32 *, 0x10) = farg2;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s8 *, 0x1C) = 0;
-    M2C_FIELD(arg0, f32 *, 0xC) = arg1 == 1 ? farg0 : farg1;
+    v = arg1 == 1 ? (f32) (f64) farg0 : (f32) (f64) farg1;
+    M2C_FIELD(arg0, f32 *, 0xC) = v;
 }
 
 void fn_80317BF0(void *arg0) {
@@ -1742,9 +1745,8 @@ void *fn_80317D80(void *arg0, s32 arg1) {
 }
 
 void fn_80317DC0(void *arg0) {
+    struct It { void *p; } it, end;
     void *list;
-    void *it;
-    void *end;
     s32 flag;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) == 1) {
@@ -1755,9 +1757,11 @@ void fn_80317DC0(void *arg0) {
         flag = 0;
     }
     list = M2C_FIELD(arg0, void **, 0x20);
-    end = (u8 *) list + 0x10;
-    for (it = M2C_FIELD(list, void **, 0x10); it != end; it = M2C_FIELD(it, void **, 0)) {
-        CallSlot20(M2C_FIELD(it, void **, 8), M2C_FIELD(arg0, void **, 0x24), flag, 0);
+    it.p = M2C_FIELD(list, void **, 0x10);
+    end.p = (u8 *) list + 0x10;
+    while (it.p != end.p) {
+        CallSlot20(M2C_FIELD(it.p, void **, 8), M2C_FIELD(arg0, void **, 0x24), flag, 0);
+        it.p = M2C_FIELD(it.p, void **, 0);
     }
 }
 
@@ -1838,17 +1842,15 @@ void fn_803188E0(void) {
 
 }
 
-void fn_803188F0(void *arg0, s32 arg1) {
-    void *fn_80331300(void *, u16);
+#pragma cplusplus on
+extern "C" void fn_803188F0(void *arg0, s32 arg1) {
     u32 i;
-    void *obj;
 
     for (i = 0; i < M2C_FIELD(arg0, u16 *, 0x10); i++) {
-        obj = M2C_FIELD(fn_80331300((u8 *) arg0 + 8, i), void **, 4);
-        M2C_FIELD(*(u8 **) obj, void (**)(void *, s32), 0x50)(obj, arg1);
+        M2C_FIELD(fn_80331300((u8 *) arg0 + 8, i), VNode **, 4)->v18(arg1);
     }
 }
-
+#pragma cplusplus reset
 void fn_80318970(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x24) = arg1;
 }
