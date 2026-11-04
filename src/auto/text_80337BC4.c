@@ -497,6 +497,12 @@ s32 fn_80342910(void *arg0, s32 arg1) {
     return M2C_FIELD((arg1 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4);
 }
 
+void fn_80344220(void *arg0) {
+    extern u8 *lbl_80570690;
+
+    *(s32 *) (lbl_80570690 + M2C_FIELD(arg0, s32 *, 0x18) * 0x70) = 0;
+}
+
 void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
     f64 fn_80224028(f32);
     f64 fn_80224434();
