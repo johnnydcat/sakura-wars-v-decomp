@@ -755,6 +755,12 @@ void fn_80229618(f64 *arg0) {
     *arg0 = f;
 }
 
+void fn_8022963C(f64 *arg0) {
+    register f64 f = *arg0;
+
+    __mtfsf(255, f);
+}
+
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
     M2C_UNK fn_80224D90(void *, M2C_UNK);
     extern M2C_UNK lbl_8044E008[4];
@@ -846,8 +852,6 @@ void fn_80229948(void) {
     p->count++;
 }
 
-#pragma push
-#pragma peephole off
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_8022B988();
@@ -869,7 +873,6 @@ void fn_802299FC(void) {
         memset(p->a, 0, 0x340);
     }
 }
-#pragma pop
 void fn_80229AA0(void) {
     M2C_UNK fn_8023D360(void *, void *, M2C_UNK);
     extern M2C_UNK fn_80289220[];
@@ -3243,9 +3246,12 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
-    M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x34F0) = 0;
+    {
+        s32 v = 0;
+        M2C_FIELD(p, s32 *, 0x38) = 1;
+        M2C_FIELD(p, s32 *, 0x3C) = v;
+        M2C_FIELD(p, s32 *, 0x34F0) = v;
+    }
 }
 
 extern u8 lbl_8046E740[];
@@ -3337,15 +3343,16 @@ s32 fn_80253370(void *arg0) {
 #pragma sdata2_threshold 0
 void fn_802536D4(void *arg0, f32 arg1) {
     s32 var_r31;
+    s32 temp_r5;
 
-    var_r31 = (f32) (M2C_FIELD(arg0, s32 *, 0xC) / 8 / 2048 * 2048) * arg1;
-    if (var_r31 > M2C_FIELD(arg0, s32 *, 0x50C)) {
-        var_r31 = M2C_FIELD(arg0, s32 *, 0x50C);
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x50C);
+    var_r31 = arg1 * (f32) (M2C_FIELD(arg0, s32 *, 0xC) / 8 / 2048 * 2048);
+    if (var_r31 > temp_r5) {
+        var_r31 = temp_r5;
     }
     fn_8024E82C(M2C_FIELD(arg0, s32 *, 0x5C), var_r31);
     fn_8024DEF4(arg0, var_r31);
 }
-
 void fn_80253774(s32 arg0) {
     M2C_UNK fn_8027E418(s32, M2C_UNK, s32);
     fn_8027E418(0, 0x3D, arg0);
