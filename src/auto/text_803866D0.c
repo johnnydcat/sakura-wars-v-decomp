@@ -875,6 +875,25 @@ void fn_8039040C(void *arg0, void **arg1) {
     M2C_FIELD(arg0, s32 *, 8) = temp_r5 + temp_r0 * 0x30;
 }
 
+s32 fn_80390434(void *arg0, void **arg1, void **arg2, f32 farg0) {
+    M2C_UNK fn_8038DE88(s32, void **, void **, s32, f32);
+    M2C_UNK fn_8038E6EC(s32, s32, s32, s32, s32);
+    s32 fn_8038E7DC(void *, void *);
+    s32 count;
+    s32 result;
+    void *a;
+    void *b;
+
+    a = *arg1;
+    b = *arg2;
+    count = M2C_FIELD(a, s16 *, 4);
+    result = fn_8038E7DC(a, b);
+    fn_8038E6EC(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(a, s32 *, 8), count, M2C_FIELD(b, s32 *, 0x10), result);
+    fn_8038DE88(M2C_FIELD(arg0, s32 *, 4), arg1, arg2, result, farg0);
+    return 1;
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_803907A8(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 4) + (arg1 * 0x30);
 }
@@ -1024,7 +1043,7 @@ void fn_80392750(s32 arg0) {
     lbl_80570B60 = var_r4;
 }
 
-void fn_80393074(s32 arg0, s32 arg1, s64 arg2);
+s32 fn_80393074(s32 arg0, s32 arg1, s64 arg2);
 void fn_8039281C(s32 arg0, s32 arg1) {
     extern s32 lbl_80570B50;
     lbl_80570B50 = arg1;
@@ -1753,6 +1772,29 @@ void fn_8039B1F8(void) {
 
 }
 
+M2C_UNK fn_8039B1FC(void) {
+    extern s32 lbl_8056E020[];
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    void fn_8039CDAC(void);
+    void fn_8039C85C(void);
+    void fn_8039B5E8(void);
+    void fn_8039BF98(void);
+    void fn_8039B950(void);
+
+    fn_8039EBF0((M2C_UNK) ((u8 *) lbl_8056E020 + 0), 0x400);
+    fn_8039EBF0((M2C_UNK) ((u8 *) lbl_8056E020 + 0x400), 0x80);
+    fn_8039EBF0((M2C_UNK) ((u8 *) lbl_8056E020 + 0x480), 0x60);
+    fn_8039EBF0((M2C_UNK) ((u8 *) lbl_8056E020 + 0x4E0), 0x54);
+    fn_8039EBF0((M2C_UNK) ((u8 *) lbl_8056E020 + 0x538), 0x60);
+    fn_8039EBF0((M2C_UNK) ((u8 *) lbl_8056E020 + 0x598), 0xC0);
+    fn_8039EBF0((M2C_UNK) ((u8 *) lbl_8056E020 + 0x658), 0x378);
+    fn_8039CDAC();
+    fn_8039C85C();
+    fn_8039B5E8();
+    fn_8039BF98();
+    fn_8039B950();
+}
+
 void fn_8039B290(void) {
     void fn_8039BA48();
     void fn_8039BFA0();
@@ -2103,10 +2145,11 @@ void fn_8039D200(s32 arg0, s32 arg1) {
 
 void fn_8039D224(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056E020[];
+    s32 *temp_r8 = lbl_8056E020;
 
-    lbl_8056E020[1] = arg0 != 0;
-    lbl_8056E020[2] = arg1 != 0;
-    lbl_8056E020[3] = arg2 != 0;
+    temp_r8[1] = arg0 != 0;
+    temp_r8[2] = arg1 != 0;
+    temp_r8[3] = arg2 != 0;
 }
 
 void fn_8039D260(s32 arg0, s32 arg1, s32 arg2) {
