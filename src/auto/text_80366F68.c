@@ -1,6 +1,10 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+static inline u32 Align64(u32 x) {
+    return (x + 0x3F) & ~0x3F;
+}
+
 typedef struct {
     s32 count;
     void *owner;
