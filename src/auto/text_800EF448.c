@@ -1111,6 +1111,14 @@ void *fn_800F252C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800F2598(void *arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_80197A08();
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x4E20);
+    fn_80197A08(arg0);
+}
+
 void fn_800F2724(void *arg0) {
     M2C_UNK fn_801BE2D0();
     void *temp_r3;
