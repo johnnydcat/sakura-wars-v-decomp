@@ -121,12 +121,6 @@ struct ListOwner8032 {
     u8 pad24[4];
     VObj80326 *child;
 };
-struct ChildList {
-    void **head;
-    void **tail;
-    void **begin() { return head; }
-    void **end() { return (void **) this; }
-};
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -194,12 +188,11 @@ void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, u8 arg2) {
     s32 i;
 
     arg0->unk1 = arg0->unk1 < arg2 ? arg2 : arg0->unk1;
-    for (i = 0; i < arg2; i++) {
+    for (i = 0; i < arg2; i++, arg1++) {
         CopyPair32(&arg0->unk4[i].v[0], &arg1->v[0]);
         CopyPair32(&arg0->unk4[i].v[1], &arg1->v[1]);
         CopyPair32(&arg0->unk4[i].v[2], &arg1->v[2]);
         CopyPair32(&arg0->unk4[i].v[3], &arg1->v[3]);
-        arg1++;
     }
 }
 #pragma opt_unroll_loops reset
