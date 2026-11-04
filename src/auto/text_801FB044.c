@@ -1,6 +1,32 @@
 /* Functions from 0x801FB044 to 0x801FE4FC, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void destroy();
+};
+#pragma cplusplus reset
+
+typedef struct Entry801FCCDC {
+    s16 id;
+    s16 value;
+    s32 extra;
+} Entry801FCCDC;
+
 void fn_801FB838(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (M2C_FIELD(arg0, s32 *, 0xAC) | (1 << arg1));
