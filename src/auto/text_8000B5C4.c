@@ -12597,6 +12597,29 @@ void fn_8005DE24(s32 *arg0) {
     M2C_FIELD(arg0, f32 *, 0x3C) = sp38.w;
 }
 
+void *fn_8005DF04(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    void fn_80022978();
+    extern u8 lbl_803E6EB8[];
+    extern const f32 lbl_80571650;
+    extern const f32 lbl_80571654;
+    u32 raw;
+    s32 type;
+
+    fn_80022978(arg0, arg1, arg2, arg3);
+    M2C_FIELD(arg0, u8 **, 4) = lbl_803E6EB8;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80571650;
+    M2C_FIELD(arg0, f32 *, 0x34) = lbl_80571650;
+    M2C_FIELD(arg0, f32 *, 0x30) = lbl_80571650;
+    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80571654;
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x24);
+    type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    if (type == 5 || type == 6) {
+        M2C_FIELD(arg0, u32 *, 0) |= 1;
+        M2C_FIELD(arg0, u32 *, 0x14) |= 0x40;
+    }
+    return arg0;
+}
+
 void *fn_8005DF98(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
