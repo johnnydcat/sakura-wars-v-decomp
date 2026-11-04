@@ -3443,6 +3443,7 @@ s32 fn_80381D14(void) {
     return 0;
 }
 
+#pragma dont_inline on
 void *fn_80381D1C(void *arg0, s32 arg1, s32 arg2) {
     void fn_80381D88(void *, s32, s32, s32);
     extern M2C_UNK lbl_8043974C[14];
@@ -3452,6 +3453,7 @@ void *fn_80381D1C(void *arg0, s32 arg1, s32 arg2) {
     fn_80381D88(arg0, arg1, arg2, 0);
     return arg0;
 }
+#pragma dont_inline reset
 
 void fn_80381D88(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
