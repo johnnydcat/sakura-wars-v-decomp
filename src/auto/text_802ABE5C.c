@@ -744,6 +744,17 @@ void *fn_802AFF90(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_802AFFD0(VObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    arg0->slot6();
+    if (fn_802B0810((char *) arg0 + 0x110, arg1, arg2, arg3, arg4, fn_80299C00(arg0), arg5, arg6) == 0) {
+        return 0;
+    }
+    M2C_FIELD(arg0, u8 *, 0x230) = 1;
+    return 1;
+}
+#pragma cplusplus reset
+
 void *fn_802B0110(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
