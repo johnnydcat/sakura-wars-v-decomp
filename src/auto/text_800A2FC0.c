@@ -826,6 +826,33 @@ M2C_UNK fn_800A6C38(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+void *fn_800A6CB0(void *arg0, s32 arg1) {
+    M2C_UNK fn_800A806C(s32, void *);
+    extern M2C_UNK lbl_803EC088[14];
+    extern void *lbl_8056FE40;
+    void *node;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803EC088;
+        if ((u32) lbl_8056FE40 == (u32) arg0) {
+            lbl_8056FE40 = NULL;
+        }
+        node = M2C_FIELD(arg0, void **, 0x40);
+        while (node != NULL) {
+            fn_800A806C((s32) arg0, node);
+            node = M2C_FIELD(node, void **, 0x144);
+        }
+        if (M2C_FIELD(arg0, void **, 0x44) != NULL) {
+            fn_800A806C((s32) arg0, M2C_FIELD(arg0, void **, 0x44));
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 void *fn_800A736C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D95C(void *, s32);
     M2C_UNK fn_8000D810(void *);
