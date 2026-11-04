@@ -3425,11 +3425,12 @@ s32 fn_801A16F8(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_801A1818(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
+    extern void *lbl_8056FF88;
 
-    if (GetUnk9C() == NULL) {
+    if ((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL) == NULL) {
         return -1;
     }
-    return fn_801A0C20(M2C_FIELD(GetUnk9C(), s32 *, 0x48), arg0, arg1, arg2, arg3, farg0);
+    return fn_801A0C20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0, arg1, arg2, arg3, farg0);
 }
 #pragma dont_inline on
 
@@ -3444,6 +3445,16 @@ void fn_801A1880(s32 arg0) {
     if ((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL) != NULL) {
         fn_801A0DC8(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0);
     }
+}
+
+s32 fn_801A18C8(s32 arg0) {
+    s32 fn_801A0F20(void *, s32);
+    extern void *lbl_8056FF88;
+
+    if ((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL) == NULL) {
+        return 0;
+    }
+    return fn_801A0F20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, void **, 0x48), arg0);
 }
 
 void fn_801A1914(void) {
@@ -3629,7 +3640,7 @@ void *fn_801A277C(void *arg0, s32 arg1) {
 }
 
 void fn_801A2834(void *arg0) {
-    M2C_UNK fn_801A2B74();
+    void fn_801A2B74();
     fn_801A2B74();
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
@@ -3653,22 +3664,20 @@ void fn_801A2C18(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_801A2C50(void *arg0) {
-    ActorVt **slots;
     u32 i;
     ActorVt *p;
     s32 flags;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000)) {
-        slots = (ActorVt **) ((u8 *) arg0 + 0x34);
         for (i = 0; i < 2; i++) {
-            p = slots[i];
+            p = ((ActorVt **) ((u8 *) arg0 + 0x34))[i];
             if (p != NULL) {
                 flags = M2C_FIELD(p, s32 *, 4);
                 if ((!(flags & 0x80000000) && !(flags & 0x10000000)) || (flags & 0x40000000)) {
                     if (p != NULL) {
                         p->v11();
+                        ((ActorVt **) ((u8 *) arg0 + 0x34))[i] = 0;
                     }
-                    slots[i] = 0;
                 }
             }
         }
@@ -4132,19 +4141,25 @@ extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 #pragma push
 #pragma auto_inline off
 extern "C" void fn_801AB3E8(s32 arg0) {
+    struct Flags {
+        u32 pad0;
+        u32 a;
+        u8 pad8[0x10];
+        u32 b;
+    };
     extern const char lbl_803C3328[];
     DelObj4 *owned;
-    u32 *flags;
+    Flags *self;
 
+    self = (Flags *) arg0;
     fn_8000ECA8(lbl_803C3328 + 0x26);
-    owned = M2C_FIELD(arg0, DelObj4 **, 0xD0);
+    owned = M2C_FIELD(self, DelObj4 **, 0xD0);
     if (owned != NULL) {
         delete owned;
-        M2C_FIELD(arg0, void **, 0xD0) = NULL;
+        M2C_FIELD(self, void **, 0xD0) = NULL;
     }
-    flags = (u32 *) arg0;
-    flags[1] |= 0x08000000;
-    flags[6] |= 0x80000000;
+    self->a |= 0x08000000;
+    self->b |= 0x80000000;
 }
 #pragma pop
 #pragma cplusplus reset
