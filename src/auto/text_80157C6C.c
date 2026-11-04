@@ -271,14 +271,15 @@ void fn_8015BFC8(void *arg0) {
     }
 }
 
-f32 fn_8015C030(void *arg0) {
+void fn_8015C030(void *arg0) {
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_805730A0;
 
-    if ((M2C_FIELD(arg0, u32 *, 4) & 0x80) == 0) {
-        return fn_8015A540(arg0, lbl_805730A0);
+    if (!isFlag80(arg0)) {
+        fn_8015A540(arg0, lbl_805730A0);
+        return;
     }
-    M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) | 4;
+    M2C_FIELD(arg0, u32 *, 4) |= 4;
 }
 
 void fn_8015C054(void *arg0) {
@@ -324,12 +325,14 @@ extern "C" M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
 extern "C" M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
 #pragma cplusplus off
 
+#ifndef FLAGSLOT_MOVED
 typedef struct FlagSlot {
     u8 pad00[0x1C];
     s32 flag;
 } FlagSlot;
 
 extern FlagSlot lbl_80402718[5];
+#endif
 
 void fn_8015C388(void) {
     lbl_80402718[1].flag = 0;
