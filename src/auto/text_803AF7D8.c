@@ -436,8 +436,8 @@ void fn_803B137C(void *arg0, s32 arg1) {
         return;
     }
     for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
-        if ((u32) arg1 == M2C_FIELD((char *) arg0 + i * 4, u32 *, 0x18)) {
-            M2C_FIELD((char *) arg0 + i * 4, u32 *, 0x18) = 0;
+        if (M2C_FIELD((char *) arg0 + i * 4, void **, 0x18) == (void *) arg1) {
+            M2C_FIELD((char *) arg0 + i * 4, void **, 0x18) = NULL;
             return;
         }
     }
