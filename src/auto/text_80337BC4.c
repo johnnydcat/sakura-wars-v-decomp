@@ -1616,6 +1616,8 @@ void *fn_80355070(void *arg0) {
     return temp_r29;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_80355370(void) {
     void OSPanic(const char *, s32, const char *, ...);
     s32 fn_8033C800(s32, u32, void *, u32, void *, u32);
@@ -1639,7 +1641,7 @@ void fn_80355370(void) {
     while (1) {
     }
 }
-
+#pragma pop
 s32 fn_803555F0(void) {
     extern s32 StmVdInUse_805707A4;
     StmVdInUse_805707A4 = 0;
