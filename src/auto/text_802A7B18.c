@@ -189,31 +189,30 @@ void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
 }
 
 s32 OSRestoreInterrupts(s32);
-s32 fn_802A81A0(void *arg0) {
+s32 fn_802A81A0(BitPool *arg0) {
     s32 level;
     s32 count;
     s32 i;
     s32 j;
     u32 mask;
     u8 bits;
-    s32 idx;
 
     level = OSDisableInterrupts();
-    if (M2C_FIELD(arg0, s32 *, 0x10) >= M2C_FIELD(arg0, s32 *, 0xC)) {
+    if (arg0->used >= arg0->capacity) {
         OSRestoreInterrupts(level);
         return 0;
     }
-    count = (M2C_FIELD(arg0, s32 *, 0xC) + 7) & ~7;
-    for (i = 0; i < count / 8; i++) {
-        bits = ((u8 *)arg0 + i)[0x14];
+    count = (arg0->capacity + 7) & ~7;
+    count /= 8;
+    for (i = 0; i < count; i++) {
+        bits = arg0->bits[i];
         if (bits != 0xFF) {
+            j = 0;
             mask = 1;
             for (j = 0; j < 8; j++) {
                 if ((bits & mask) == 0) {
-                    ((u8 *)arg0 + i)[0x14] |= mask;
-                    idx = j + i * 8;
-                    M2C_FIELD(arg0, s32 *, 0x10) += 1;
-                    arg0 = (void *)(M2C_FIELD(arg0, s32 *, 8) * idx + M2C_FIELD(arg0, s32 *, 0));
+                    arg0->bits[i] |= mask;
+                    arg0 = (BitPool *)(arg0->elemSize * (j + i * 8) + (arg0->used++, arg0->base));
                     OSRestoreInterrupts(level);
                     return (s32)arg0;
                 }
@@ -318,6 +317,7 @@ extern "C" M2C_UNK fn_802A9170(s32 arg0) {
     fn_80351AB0(fn_802A7B20() + 0x354);
 }
 
+#pragma dont_inline on
 extern "C" s32 fn_802ABEE0(void);
 extern "C" M2C_UNK fn_802AC070(s32, s32, s32);
 extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -356,6 +356,46 @@ void fn_802A9810(void *arg0, s32 arg1) {
     }
     fn_802AB080(arg0);
     fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
+s32 fn_802AA130(u8 *arg0, s32 arg1) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_802AD1B0(s32);
+    s32 fn_802AF000();
+    void *fn_802AF1B0(s32, s32, s32, s32, void *, void *);
+    void fn_802AB250(s32, u32, void *);
+    s32 level;
+    u8 *entry;
+    u8 *start;
+    s32 i;
+    s32 j;
+    void *voice;
+
+    level = OSDisableInterrupts();
+    start = arg0 + 0xB58;
+    entry = start;
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x80C); i++) {
+        if (entry[0] != 0) {
+            voice = fn_802AF1B0(fn_802AF000(), M2C_FIELD(entry, s32 *, 0xC), arg1, 0xFF, fn_802AB250, entry);
+            if (voice == NULL) {
+                for (j = 0; j < i; j++) {
+                    if (M2C_FIELD(start, s32 *, 4) != 0) {
+                        fn_802AD1B0(M2C_FIELD(start, s32 *, 4));
+                        M2C_FIELD(start, s32 *, 4) = 0;
+                    }
+                    start += 0x38;
+                }
+                OSRestoreInterrupts(level);
+                return 0;
+            }
+            M2C_FIELD(entry, void **, 4) = voice;
+            M2C_FIELD(voice, u8 *, 0xA1) = 1;
+        }
+        entry += 0x38;
+    }
+    OSRestoreInterrupts(level);
+    return 1;
 }
 
 M2C_UNK fn_802AB080(void *arg0) {
@@ -703,14 +743,15 @@ void *fn_802ABC90(void *arg0, s32 arg1) {
 void fn_802ABCF0(void *arg0) {
     M2C_UNK fn_802B1930(s32, s32 *, s32);
     s32 pos;
+    s32 lock;
+    s32 list;
+    s32 prio;
+    s32 node;
+    s32 sum;
     char *it;
     char *end;
     s32 other;
-    s32 sum;
-    s32 node;
-    s32 prio;
-    s32 list;
-    s32 lock;
+    s32 sum2;
 
     sum = M2C_FIELD(arg0, u8 *, 0x98) + M2C_FIELD(arg0, s32 *, 0x50);
     prio = sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
@@ -722,8 +763,8 @@ void fn_802ABCF0(void *arg0) {
     it = *(char **) (list + 8);
     end = (char *) list + 8;
     for (; it != end; it = *(char **) it) {
-        sum = *(u8 *) (it - 0x58) + *(s32 *) (it - 0xA0);
-        other = sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
+        sum2 = *(u8 *) (it - 0x58) + *(s32 *) (it - 0xA0);
+        other = sum2 > 0x7F ? 0x7F : (sum2 < 0 ? 0 : sum2);
         if (prio < other) {
             break;
         }
