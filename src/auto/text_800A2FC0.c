@@ -12,6 +12,7 @@ struct VTask {
 extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" void fn_800D3114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" void fn_800D8C1C(void *arg0, const char *arg1, s32 arg2, s32 arg3, s32 arg4);
+extern "C" M2C_UNK fn_80017824(void *, s32);
 struct VMotion {
     u8 pad[4];
     virtual void v00();
@@ -3606,10 +3607,10 @@ s32 fn_800C7E00(void *arg0) {
 }
 
 s32 fn_800C7E30(void *arg0, s32 arg1) {
-    u32 i;
-    u32 count;
     void *inner;
     void *elem;
+    u32 count;
+    u32 i;
 
     if (arg1 < 0) {
         return -1;
