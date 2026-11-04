@@ -119,6 +119,26 @@ s32 *fn_801D2958(void *arg0, u32 arg1, s32 arg2) {
     }
     return var_r3;
 }
+
+#pragma cplusplus on
+extern "C" void fn_801D299C(void *arg0, s32 arg1, s32 arg2) {
+    s32 *chunk;
+    Obj *obj;
+
+    chunk = fn_801D2A28(arg0, arg1, arg2);
+    if (chunk != NULL) {
+        *chunk = 0x53454741;
+        if (arg1 == 0) {
+            obj = ((Obj **)((u8 *)arg0 + 0x98))[arg2];
+            if (obj != NULL) {
+                obj->destroy();
+                ((Obj **)((u8 *)arg0 + 0x98))[arg2] = 0;
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 s32 *fn_801D2A28(void *arg0, u32 arg1, s32 arg2) {
