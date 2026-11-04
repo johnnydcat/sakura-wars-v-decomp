@@ -1,6 +1,24 @@
 /* Functions from 0x80157C6C to 0x8015EF98, found by decomp-toolkit. */
 #include "common.h"
 
+s32 fn_80188764();
+extern void *lbl_8056FF40;
+extern const f32 lbl_80573054;
+
+static inline void setScale18C(void *arg0, f64 value) {
+    M2C_FIELD(arg0, f32 *, 0x18C) = value;
+    if (lbl_80573054 == (f32) value) {
+        M2C_FIELD(arg0, s32 *, 0x188) &= ~1;
+    }
+}
+
+static inline s32 isFlagged84(void) {
+    if (lbl_8056FF40 != NULL && fn_80188764() != 0) {
+        return (M2C_FIELD(lbl_8056FF40, s32 *, 0x84) & 1) != 0;
+    }
+    return 0;
+}
+
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
@@ -228,8 +246,8 @@ void *fn_8015CC40(void *arg0, s32 arg1) {
 }
 
 void fn_8015CCC0(void *arg0) {
-    u32 i;
     s32 off;
+    u32 i;
     s32 flags;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
@@ -314,23 +332,24 @@ void fn_8015DC10(void *arg0) {
         return;
     }
     v = M2C_FIELD(arg0, s32 *, 0x4C);
-    if (v == 7) {
-        return;
-    }
     switch (v) {
-    case 0:
-    case 1:
+    case 7:
         break;
     default:
-        fn_8014B6A0();
-        if (M2C_FIELD(arg0, s32 **, 0x1A4) != NULL) {
-            for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x1C4); i++) {
-                if (M2C_FIELD(arg0, s32 **, 0x1A4)[i] != 0) {
-                    fn_80164E5C(M2C_FIELD(arg0, s32 **, 0x1A4)[i]);
+        switch (v) {
+        case 0:
+        case 1:
+            break;
+        default:
+            fn_8014B6A0();
+            if (M2C_FIELD(arg0, s32 **, 0x1A4) != NULL) {
+                for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x1C4); i++) {
+                    if (M2C_FIELD(arg0, s32 **, 0x1A4)[i] != 0) {
+                        fn_80164E5C(M2C_FIELD(arg0, s32 **, 0x1A4)[i]);
+                    }
                 }
             }
         }
-        break;
     }
 }
 
@@ -342,16 +361,13 @@ void fn_8015DCB0(void *arg0) {
         return;
     }
     v = M2C_FIELD(arg0, s32 *, 0x4C);
-    if (v == 7) {
-        return;
-    }
-    switch (v) {
-    case 0:
-    case 1:
-        break;
-    default:
+    if (v != 7) {
+        switch (v) {
+        case 0:
+        case 1:
+            return;
+        }
         fn_8014B7F0();
-        break;
     }
 }
 
