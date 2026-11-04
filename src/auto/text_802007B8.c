@@ -112,6 +112,13 @@ extern "C" void fn_80200960(void *arg0, void *) {
 #pragma cplusplus reset
 #pragma dont_inline off
 
+static inline s32 flagSet(s32 flags, s32 mask) {
+    if (flags & mask) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_802009E8(void *arg0) {
     void *fn_80095D1C(s32);
     void fn_800B6C20(void *);
@@ -128,11 +135,9 @@ void fn_802009E8(void *arg0) {
         return;
     }
     flags = M2C_FIELD(arg0, s32 *, 4);
-    if (flags & 0x8000) {
-        goto active;
+    if ((flags & 0x8000) ? 0 : 1) {
+        return;
     }
-    return;
-active:
     if (!(flags & 0x4000)) {
         if (fn_801D5200(fn_80095D1C(0x1005), &sp8) != 0) {
             temp = lbl_80574798 - sp8;
