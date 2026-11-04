@@ -34,17 +34,18 @@ void *fn_800747B8(void *arg0, M2C_UNK arg1) {
     return arg0;
 }
 
-void *fn_80074848(void *arg0, s32 arg1) {
-    M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_80093D04(void *, M2C_UNK);
+#pragma cplusplus on
+extern "C" void fn_80017884(void *);
+extern "C" void fn_80093D04(void *, M2C_UNK);
+extern "C" void *fn_80074848(void *arg0, s32 arg1) {
     extern M2C_UNK lbl_803E83A8[16];
-    u32 temp_r0;
+    VChild *child;
 
     if (arg0 != NULL) {
-        temp_r0 = M2C_FIELD(arg0, u32 *, 0x94);
+        child = M2C_FIELD(arg0, VChild **, 0x94);
         M2C_FIELD(arg0, void **, 0x10) = lbl_803E83A8;
-        if (temp_r0 != 0) {
-            M2C_FIELD(M2C_FIELD((void *) temp_r0, void **, 0x10), M2C_UNK (**)(void *), 0x14)((void *) temp_r0);
+        if (child != NULL) {
+            child->destroy();
             M2C_FIELD(arg0, void **, 0x94) = NULL;
         }
         fn_80093D04(arg0, 0);
@@ -54,7 +55,7 @@ void *fn_80074848(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma cplusplus off
 void fn_800748D8(void *arg0, f32 farg0) {
     extern const f32 lbl_80571860;
     extern const f32 lbl_80571864;
