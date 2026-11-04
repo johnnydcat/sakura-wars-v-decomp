@@ -1459,8 +1459,8 @@ extern "C" void fn_801EC004(void *arg0) {
 extern "C" M2C_UNK fn_801F4F70(void *, s32, s32);
 extern "C" void fn_801EC084(void *arg0) {
     void *p;
-    s32 i;
     void *q;
+    s32 i;
 
     p = M2C_FIELD(arg0, void **, 0xAC);
     if (p != NULL) {
