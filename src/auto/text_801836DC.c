@@ -2110,6 +2110,7 @@ void fn_8019C63C(void *arg0) {
     fn_8019D2FC();
 }
 
+#pragma dont_inline on
 void fn_8019C650(void *arg0) {
     M2C_UNK fn_80363004(s32);
     M2C_UNK fn_80362BB0();
@@ -3947,6 +3948,17 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
         fn_8000FB90(level);
     }
 }
+
+void fn_801B41DC(void *arg0, s32 arg1) {
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+        if (arg1 < 0 || arg1 == M2C_FIELD(p, s32 *, 0xEC)) {
+            M2C_FIELD(p, s32 *, 0xE8) |= 8;
+        }
+    }
+}
+
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
@@ -3997,6 +4009,17 @@ void *fn_801B437C(void *arg0) {
     M2C_FIELD(arg0, void **, 0x3E8) = NULL;
     return NULL;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801B43D8(void *arg0, s32 arg1) {
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+        ((SubObj *)((u8 *)p + 0x14))->v06(arg1);
+        ((SubObj *)((u8 *)p + 0x14))->v01(arg1 + 0x3E8);
+    }
+}
+#pragma cplusplus reset
 
 void fn_801B444C(void *arg0, s32 arg1, f32 farg0) {
     void *p;
