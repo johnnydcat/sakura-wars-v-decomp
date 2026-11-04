@@ -27,6 +27,7 @@ s32 fn_800958D0(void *arg0, s32 arg1) {
     fn_8000ED4C(lbl_803EAC08);
     return 0;
 }
+#pragma use_lmw_stmw reset
 
 void fn_80095BD4(void *arg0, u16 *arg1, s32 arg2) {
     s32 fn_80095848(void *, s32);
