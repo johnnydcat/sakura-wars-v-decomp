@@ -4415,6 +4415,14 @@ s32 fn_80360074(void *arg0) {
     return 1;
 }
 
+void fn_803600DC(void *arg0) {
+    u64 fn_80382C50(void);
+
+    M2C_FIELD(arg0, u64 *, 0x200) = fn_80382C50();
+    M2C_FIELD(arg0, s32 *, 0x228) = 0;
+    M2C_FIELD(arg0, s32 *, 0x208) = 0;
+}
+
 void fn_8036011C(void *arg0) {
     f32 fn_80215F2C();
     f32 fn_80372FC0();
