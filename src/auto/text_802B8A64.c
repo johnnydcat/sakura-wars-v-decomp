@@ -2788,6 +2788,16 @@ void fn_80316A50(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+void fn_80316A90(u32 arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, u32 *, 0x22C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x22C), arg0, 6, 25, 25);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x22C);
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80316AC0(s32 arg0, s32 arg1) {
     extern void *__GXData;
     extern u32 lbl_804227A8[8];
