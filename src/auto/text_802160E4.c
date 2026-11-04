@@ -372,6 +372,13 @@ static inline s32 inline_decrement(volatile s32 *count) {
     return *count;
 }
 
+static inline s32 inline_check_format(u32 format, s32 depth) {
+    if (format != 0xDAC) {
+        return -1;
+    }
+    return ((depth - 0x80) | (0x80 - depth)) >> 31;
+}
+
 static inline void inline_set_period(volatile s32 *timer, s32 period) {
     timer[1] = period;
 }
@@ -7550,6 +7557,27 @@ u8 *fn_80257410(u8 *arg0, s32 arg1, s32 arg2) {
     }
     return NULL;
 }
+
+#pragma push
+#pragma auto_inline off
+s32 fn_80257470(s32 arg0, s32 arg1, s32 arg2) {
+    extern const u8 lbl_803D1328[256];
+    u8 *p = (u8 *) arg0;
+    u32 state;
+    s32 i;
+    u8 c;
+
+    state = 0xFFFFFF00;
+    for (i = 0; i < arg1; i++) {
+        c = p[i];
+        if (state == 0x100 && (arg2 & lbl_803D1328[c])) {
+            return (s32) (p + i - 3);
+        }
+        state = (state | c) << 8;
+    }
+    return 0;
+}
+#pragma pop
 
 void fn_80257B20(void) {
 
