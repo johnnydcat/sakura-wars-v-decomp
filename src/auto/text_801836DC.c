@@ -593,6 +593,34 @@ void fn_8018747C(void *arg0) {
     }
 }
 
+#pragma dont_inline on
+void fn_80187508(s32 arg0, s32 arg1) {
+    void fn_8018754C(s32);
+    void fn_80187580(s32);
+    void fn_801875B4();
+    void fn_801875B8();
+    void fn_801875BC();
+
+    switch (arg1) {
+    case 0x10:
+        fn_8018754C(arg0);
+        break;
+    case 0x11:
+        fn_80187580(arg0);
+        break;
+    case 0x7A:
+        fn_801875B4(arg0);
+        break;
+    case 0x7B:
+        fn_801875B8(arg0);
+        break;
+    case 0xB:
+        fn_801875BC(arg0);
+        break;
+    }
+}
+#pragma dont_inline off
+
 void fn_8018754C(s32 arg0) {
     M2C_UNK fn_801869F4();
     M2C_UNK fn_80186CA0(s32);
@@ -3302,6 +3330,14 @@ s32 fn_801A16F8(s32 arg0, s32 arg1, s32 arg2) {
 
 void fn_801A187C(void) {
 
+}
+
+void fn_801A1880(s32 arg0) {
+    void fn_801A0DC8(s32, s32);
+
+    if (GetUnk9C() != NULL) {
+        fn_801A0DC8(M2C_FIELD(GetUnk9C(), s32 *, 0x48), arg0);
+    }
 }
 
 void fn_801A1914(void) {
