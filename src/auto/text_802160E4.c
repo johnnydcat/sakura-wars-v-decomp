@@ -2658,7 +2658,7 @@ s32 fn_8026FA84(void) {
     return 0;
 }
 
-void fn_8026FB2C(void) {
+void fn_8026FB2C(void *arg0) {
 
 }
 
