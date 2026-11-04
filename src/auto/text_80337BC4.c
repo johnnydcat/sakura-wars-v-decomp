@@ -3006,6 +3006,33 @@ s32 fn_80350F70(OSMessageQueue *mq, void *msg, s32 flags) {
     return 1;
 }
 
+s32 fn_80351120(OSMessageQueue *mq, void *msg, s32 flags) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK OSSleepThread(void *);
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK enabled;
+
+    enabled = OSDisableInterrupts();
+
+    while (mq->msgCount <= mq->usedCount) {
+        if (!(flags & 1)) {
+            OSRestoreInterrupts(enabled);
+            return 0;
+        }
+        OSSleepThread(&mq->queueSend);
+    }
+
+    mq->firstIndex = (mq->firstIndex + mq->msgCount - 1) % mq->msgCount;
+    mq->msgArray[mq->firstIndex] = msg;
+    mq->usedCount++;
+
+    fn_803545C0((M2C_UNK *) &mq->queueReceive);
+
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 s32 OSGetPhysicalMem2Size(void) {
     return *(s32 *)0x80003118;
 }
