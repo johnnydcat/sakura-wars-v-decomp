@@ -44,6 +44,7 @@ struct DelObj8014 {
     virtual ~DelObj8014();
 };
 extern "C" M2C_UNK fn_8000D82C(void *);
+extern "C" M2C_UNK fn_8000ED4C(void *, ...);
 #pragma cplusplus off
 #include "stdarg.h"
 
