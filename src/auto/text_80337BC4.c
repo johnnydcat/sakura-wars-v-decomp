@@ -4228,7 +4228,7 @@ void fn_80353770(void *arg0, s32 arg1) {
 }
 
 void __OSReschedule(void) {
-    extern s32 RunQueueHint_8057077C;
+    extern volatile s32 RunQueueHint_8057077C;
     void *SelectThread(s32);
 
     if (RunQueueHint_8057077C == 0) {
@@ -4240,7 +4240,7 @@ void __OSReschedule(void) {
 #pragma push
 #pragma dont_inline on
 void fn_80353C80(s32 val) {
-    extern s32 RunQueueHint_8057077C;
+    extern volatile s32 RunQueueHint_8057077C;
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void *SelectThread(s32);
@@ -7406,6 +7406,7 @@ extern "C" s32 fn_8035FB58(s32 arg0) {
     extern void *lbl_80570978;
     extern void *lbl_8057097C;
     void *p;
+    s32 err;
 
     if (lbl_80570978 != NULL || lbl_8057097C != NULL) {
         return 0;
@@ -7431,7 +7432,8 @@ extern "C" s32 fn_8035FB58(s32 arg0) {
         return 0;
     }
     M2C_FIELD(lbl_80570978, void **, 0x28) = p;
-    return (M2C_FIELD(lbl_80570978, u32 *, 4) & 0x40000000) == 0;
+    err = M2C_FIELD(lbl_80570978, u32 *, 4) & 0x40000000;
+    return err == 0;
 }
 #pragma cplusplus reset
 
