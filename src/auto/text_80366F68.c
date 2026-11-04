@@ -397,6 +397,23 @@ void fn_80369C2C(s32 arg0, void *arg1) {
     M2C_FIELD(arg1, f32 *, 8) = sp8[2];
 }
 
+M2C_UNK fn_80369C7C(void *arg0, f32 farg0, f32 farg1) {
+    M2C_UNK fn_80388150(void *, f32, f32);
+    extern f32 lbl_805756D8;
+    f32 var_f1;
+    f32 var_f2;
+
+    var_f1 = farg0;
+    var_f2 = farg1;
+    if (var_f1 < lbl_805756D8) {
+        var_f1 = lbl_805756D8;
+    }
+    if (var_f2 < lbl_805756D8) {
+        var_f2 = lbl_805756D8;
+    }
+    return fn_80388150((u8 *)arg0 + 0x3C, var_f1, var_f2);
+}
+
 void fn_80369CA4(s32 arg0, f32 *arg1, f32 *arg2) {
     f32 fn_80388270(s32);
     f32 fn_80388280(s32);
