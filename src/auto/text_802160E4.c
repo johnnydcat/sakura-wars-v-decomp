@@ -133,6 +133,13 @@ typedef struct MslFile {
     /* 0x4C */ struct MslFile *next_file;
 } MslFile;
 
+typedef struct CallbackPair {
+    /* 0x0 */ void (*func0)(s32);
+    /* 0x4 */ s32 arg0;
+    /* 0x8 */ void (*func1)(s32);
+    /* 0xC */ s32 arg1;
+} CallbackPair;
+
 typedef struct FragmentInfo {
     /* 0x0 */ s32 exception_info;
     /* 0x4 */ s32 toc;
@@ -2484,14 +2491,16 @@ void fn_8022D148(void) {
     void fn_802371E8(void);
     M2C_UNK fn_802409C0();
     extern s32 lbl_80451A70[4];
+    s32 *callbacks;
 
+    callbacks = lbl_80451A70;
     fn_802371E4();
-    if (lbl_80451A70[0] != 0) {
-        ((void (*)(s32))lbl_80451A70[0])(lbl_80451A70[1]);
+    if (callbacks[0] != 0) {
+        ((void (*)(s32))callbacks[0])(callbacks[1]);
     }
     fn_802409C0();
-    if (lbl_80451A70[2] != 0) {
-        ((void (*)(s32))lbl_80451A70[2])(lbl_80451A70[3]);
+    if (callbacks[2] != 0) {
+        ((void (*)(s32))callbacks[2])(callbacks[3]);
     }
     fn_802371E8();
 }
@@ -4826,8 +4835,58 @@ M2C_UNK fn_80245AB0(s32 arg0) {
 }
 
 s32 fn_80245C60(void) {
-    return RunCallbacks(7);
+    struct HookSlot *slot;
+    s32 i;
+    s32 result;
+    HookState *state;
+    s32 *running;
+    s32 (*fn)(s32);
+    s32 arg;
+    struct HookSlot (*slots)[6];
+    s32 *counts;
+
+    state = &lbl_80460E38;
+    result = 0;
+    slots = state->slots;
+    running = state->running;
+    slot = slots[7];
+    for (i = 0; i < 6; i++, slot++) {
+        fn = slot->fn;
+        arg = slot->arg;
+        if (fn != NULL) {
+            running[7] = 1;
+            result |= fn(arg);
+            running[7] = 0;
+        }
+    }
+    counts = state->counts;
+    counts[7]++;
+    return result;
 }
+
+M2C_UNK fn_80245CF0(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    HookState *state = &lbl_80460E38;
+    s32 *counts;
+
+    if (state->unk0 == 0) {
+        memset(state->running, 0, 0x20);
+        memset(&state->callbacks[0], 0, 8);
+        memset(&state->callbacks[1], 0, 8);
+        memset(&state->extra[0], 0, 8);
+        memset(&state->extra[1], 0, 8);
+        counts = state->counts;
+        counts[0] = 0;
+        counts[1] = 0;
+        counts[2] = 0;
+        counts[3] = 0;
+        counts[4] = 0;
+        counts[5] = 0;
+        state->unk3F8 = 0;
+    }
+    state->unk0++;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
