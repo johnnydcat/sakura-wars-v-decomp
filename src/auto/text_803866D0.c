@@ -4017,6 +4017,29 @@ void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
     M2C_FIELD(arg0, f32 *, 0xC) = c;
 }
 
+void fn_8039F728(f32 *arg0, f32 *arg1, f32 *arg2) {
+    f32 tmp[4];
+    f32 x1, y1, z1, w1;
+    f32 x2, y2, z2, w2;
+
+    x1 = arg1[0];
+    x2 = arg2[0];
+    w2 = arg2[3];
+    y1 = arg1[1];
+    w1 = arg1[3];
+    z1 = arg1[2];
+    y2 = arg2[1];
+    z2 = arg2[2];
+    tmp[0] = w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2;
+    tmp[1] = w1 * y2 + y1 * w2 + z1 * x2 - x1 * z2;
+    tmp[2] = w1 * z2 + z1 * w2 + x1 * y2 - y1 * x2;
+    tmp[3] = w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2;
+    arg0[0] = tmp[0];
+    arg0[1] = tmp[1];
+    arg0[2] = tmp[2];
+    arg0[3] = tmp[3];
+}
+
 void fn_8039F7B4(f32 *arg0, f32 *arg1) {
     void fn_80346B60(f32 *, f32 *);
     f32 q[4];
@@ -4420,16 +4443,7 @@ void fn_803A0C68(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
 }
 
-s32 fn_803A0DFC(s32 arg0) {
-    extern const f32 lbl_80575C04;
-    const f32 *c = (const f32 *)arg0;
-    s32 r = lbl_80575C04 * c[0];
-    s32 g = lbl_80575C04 * c[1];
-    s32 b = lbl_80575C04 * c[2];
-    s32 a = lbl_80575C04 * c[3];
 
-    return (r & 0xFF) | ((g & 0xFF) << 8) | (((b & 0xFF) << 16) | (a << 24));
-}
 
 u32 fn_803A0E70(u32 arg0, u32 arg1) {
     u32 r = (((arg0 & 0xFF) * (arg1 & 0xFF)) + 0xFF) >> 8;
