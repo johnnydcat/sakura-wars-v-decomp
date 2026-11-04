@@ -1756,6 +1756,25 @@ void fn_801A0EB0(s32 arg0) {
         }
     }
 }
+
+#pragma push
+#pragma dont_inline on
+s32 fn_801A0F20(void *arg0, s32 arg1) {
+    s32 fn_80011FA0(void *);
+    s32 fn_801A1360(void *, s32);
+    s32 temp_r3;
+
+    if (fn_801A0C08(arg0) == 0) {
+        return 0;
+    }
+    temp_r3 = fn_801A1360(arg0, arg1);
+    if (temp_r3 < 0) {
+        return 0;
+    }
+    return fn_80011FA0((u8 *) arg0 + (temp_r3 * 0x18) + 0x58) == 0;
+}
+#pragma pop
+
 #pragma pop
 
 s32 fn_801A11C0(s32 arg0, s32 arg1) {
