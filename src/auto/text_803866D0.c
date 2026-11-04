@@ -4034,7 +4034,7 @@ void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
 
 void fn_8039F728(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     f32 tmp[4];
-    f32 x1, w1, x2, y1, z2, z1, y2, w2;
+    f32 y2, z1, z2, y1, x2, w1, x1, w2;
 
     x1 = arg1[0];
     x2 = arg2[0];
