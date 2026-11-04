@@ -12803,6 +12803,25 @@ s32 fn_8028567C(void *arg0, s32 *arg1) {
     return 1;
 }
 
+s32 fn_8028627C(void *arg0, s32 arg1, s32 *arg2) {
+    void *fn_8028507C(void *, s32);
+    s32 fn_802824F0();
+    u8 *entry;
+    s32 value;
+
+    *arg2 = 0;
+    entry = fn_8028507C(arg0, arg1);
+    if (entry == NULL) {
+        return 0;
+    }
+    value = fn_802824F0(entry + 0x26, fn_80282748(0x26, 0x27));
+    if (value > 0x3F) {
+        value = -1;
+    }
+    *arg2 = value;
+    return 1;
+}
+
 s32 fn_802862F8(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(void *, s32);
     s32 fn_802824F0();
