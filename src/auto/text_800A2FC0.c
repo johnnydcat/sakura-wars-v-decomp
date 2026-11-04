@@ -5558,6 +5558,27 @@ void fn_800D1A28(void *arg0) {
     fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0x5C));
 }
 
+void fn_800D1F78(void *arg0) {
+    extern Triple lbl_803ED06C;
+    s32 temp_r5;
+    void *temp_r6;
+
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x4C);
+    switch (temp_r5) {
+    case 0:
+        temp_r6 = M2C_FIELD(arg0, void **, 0x64);
+        if ((M2C_FIELD(temp_r6, s32 *, 4) & 0x20000000) && !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x468), s32 *, 4) & 0x80000000)) {
+            M2C_FIELD(arg0, s32 *, 0x68) = M2C_FIELD(temp_r6, s32 *, 0x64);
+            M2C_FIELD(arg0, s32 *, 0x4C) = temp_r5 + 1;
+        }
+        break;
+    case 1:
+        M2C_FIELD(arg0, Triple *, 0x34) = lbl_803ED06C;
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        break;
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_800D3BC8(void *arg0, s32 arg1) {
     extern const char lbl_803B9FD4[];
