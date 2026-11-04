@@ -83,6 +83,27 @@ static inline void *GetField88(void) {
     return (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL;
 }
 
+static inline void ClearField248Bits(s32 mask) {
+    extern void *lbl_8056FF68;
+    extern s32 lbl_8056FF6C;
+    void *p = lbl_8056FF68;
+    s32 cur = M2C_FIELD(p, s32 *, 0x248);
+    s32 flag;
+    s32 neg;
+    s32 sum;
+
+    if (cur & mask) {
+        flag = lbl_8056FF6C;
+        neg = -mask;
+        if (flag == 0) {
+            sum = neg + cur;
+            if (flag == 0) {
+                M2C_FIELD(p, s32 *, 0x248) = sum;
+            }
+        }
+    }
+}
+
 static inline BOOL Actor_IsKind(void *arg0, s32 kind) {
     return fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == kind;
 }
