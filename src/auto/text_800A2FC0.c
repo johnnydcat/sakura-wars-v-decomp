@@ -459,9 +459,11 @@ void fn_800A55D0(void *arg0, void *arg1, s32 arg2) {
 }
 
 void *fn_800A5A90(void *arg0, s32 arg1) {
+    s32 mgr;
     u8 *temp_r3;
 
-    temp_r3 = fn_800A414C((void *) fn_800A6B60(), M2C_FIELD(arg0, s32 *, 0x14));
+    mgr = fn_800A6B60();
+    temp_r3 = fn_800A414C((void *) mgr, M2C_FIELD(arg0, s32 *, 0x14));
     if (temp_r3 == NULL) {
         return NULL;
     }
