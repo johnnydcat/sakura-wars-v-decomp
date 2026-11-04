@@ -5884,7 +5884,7 @@ void fn_800C1DB4(void *arg0, s32 arg1, s32 arg2) {
 
 s32 fn_800C218C(void *arg0, s32 arg1) {
     s32 fn_80020690(s32 *, s32, s32);
-    M2C_UNK fn_800C2338();
+    void fn_800C2338();
     s32 var_r31;
     s32 *temp_r5;
 
@@ -10647,9 +10647,10 @@ M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
 
     p = arg0;
     total = 0;
-    for (i = arg1; i > 0; i--) {
+    for (i = 0; i < arg1; ) {
         total += p->size;
         p++;
+        arg1--;
     }
     return (u32) (total + 7) >> 3;
 }
