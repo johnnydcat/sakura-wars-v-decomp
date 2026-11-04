@@ -1358,6 +1358,10 @@ s32 fn_80013F1C(s32 arg0, s32 arg1, s32 arg2) {
     return var_r31;
 }
 
+s32 fn_80014194(s32 arg0, s32 arg1) {
+    return *(s32 *) arg1 == 0;
+}
+
 void *fn_8001480C(void *arg0) {
     M2C_UNK fn_800148F4(void *, void *);
     M2C_UNK fn_8037EF38();
