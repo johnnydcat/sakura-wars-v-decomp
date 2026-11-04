@@ -3331,6 +3331,22 @@ s32 fn_8001DB90(void *arg0) {
     return result;
 }
 
+s32 fn_8001DBB4(void *arg0) {
+    s32 *list;
+    s32 entry;
+    s32 result;
+
+    list = M2C_FIELD(arg0, s32 **, 0x98);
+    result = 0;
+    if (list != NULL) {
+        entry = *list;
+        if (entry != 0) {
+            result = entry + 8;
+        }
+    }
+    return result;
+}
+
 s32 fn_8001EA6C(void *arg0, u32 arg1) {
     s32 fn_8001E0A4();
     u32 fn_8001E1B4(s32);
