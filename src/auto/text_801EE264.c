@@ -591,6 +591,37 @@ s32 fn_801F0FA0(s32 arg0) {
     return lbl_803C6FA8[arg0];
 }
 
+s32 fn_801F0FB4(f32 *arg0) {
+    M2C_UNK fn_803A1018(f32 *, f32 *, f32 *);
+    f32 fn_803A10FC(f32 *, f32 *);
+    f32 fn_8039DF20(f32);
+    f32 fn_80293440(f32);
+    extern const f32 lbl_805743C8;
+    extern const f32 lbl_805743CC;
+    extern const f32 lbl_805743D0;
+    extern const f32 lbl_805743D4;
+    f32 cross[4];
+    f32 v[4];
+    f32 dot;
+    s32 angle;
+
+    v[0] = lbl_805743CC;
+    v[1] = lbl_805743CC;
+    v[2] = lbl_805743C8;
+    v[3] = lbl_805743C8;
+    fn_803A1018(cross, v, arg0);
+    dot = fn_803A10FC(v, arg0);
+    if (dot < lbl_805743C8) {
+        angle = (s32) (lbl_805743D4 * (lbl_805743D0 * fn_80293440(-dot / fn_8039DF20(-dot * dot + lbl_805743C8)))) + 0x3FFF;
+    } else {
+        return 0;
+    }
+    if (cross[1] < lbl_805743CC) {
+        angle = -angle;
+    }
+    return angle;
+}
+
 void fn_801F1088(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E28C(f32 *);
     M2C_UNK fn_8039E750(void *, f32 *, void *);
