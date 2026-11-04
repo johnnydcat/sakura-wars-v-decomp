@@ -228,6 +228,25 @@ void fn_801FCBDC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xE4) = 0;
 }
 
+#pragma dont_inline on
+#pragma cplusplus on
+extern "C" void fn_801FCC5C(void *arg0) {
+    Obj *obj;
+
+    obj = M2C_FIELD(arg0, Obj **, 0x94);
+    if (obj != 0) {
+        obj->destroy();
+        M2C_FIELD(arg0, void **, 0x94) = 0;
+    }
+    obj = M2C_FIELD(arg0, Obj **, 0x2F0);
+    if (obj != 0) {
+        obj->destroy();
+        M2C_FIELD(arg0, void **, 0x2F0) = 0;
+    }
+}
+#pragma cplusplus reset
+#pragma dont_inline off
+
 void fn_801FCCD0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
 }
