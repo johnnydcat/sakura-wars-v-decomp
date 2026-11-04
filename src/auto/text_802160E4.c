@@ -8513,6 +8513,27 @@ s32 fn_802897BC(s32 *arg0, void *arg1) {
     }
     return -2;
 }
+
+s32 fn_80289B00(void *arg0, void *arg1) {
+    s32 fn_80289A10();
+    extern s32 lbl_805700F0;
+    extern s32 lbl_805700F4;
+    extern s32 lbl_805700F8;
+    extern s32 lbl_805700FC;
+    s32 result;
+
+    lbl_805700FC = 0;
+    lbl_805700F8 = 0;
+    lbl_805700F4 = 0;
+    lbl_805700F0 = 0;
+    result = fn_80289A10();
+    if (result != 0) {
+        return result;
+    }
+    M2C_FIELD(arg1, s32 *, 0x70) = 0;
+    return 0;
+}
+
 #pragma dont_inline reset
 void fn_80289D04(void) {
     M2C_UNK fn_8023DF44();
