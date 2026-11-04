@@ -945,6 +945,26 @@ void fn_80220628(void *arg0, s32 arg1, u32 arg2) {
     M2C_FIELD(arg0, u32 *, 8) += n;
 }
 
+s32 fn_80220694(u16 *str, u32 max, void *fmt, void *args) {
+    s32 fn_8021FC9C(void *, void *, void *, void *, s32);
+    u32 ctx[3];
+    s32 count;
+
+    ctx[0] = (u32) str;
+    ctx[1] = max;
+    ctx[2] = 0;
+    count = fn_8021FC9C(fn_80220628, ctx, fmt, args, 0);
+    if (count >= 0) {
+        if ((u32) count < max) {
+            str[count] = 0;
+        } else {
+            str[max - 1] = 0;
+            count = -1;
+        }
+    }
+    return count;
+}
+
 s32 fn_80220720(const u16 *str) {
     const u16 *p;
     s32 len;
