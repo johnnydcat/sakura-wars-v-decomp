@@ -7,6 +7,21 @@ s32 fn_8039AE3C(f32 farg0);
 f32 fn_8039AE58(s32 arg0);
 f32 fn_8039AE80(u32 arg0);
 
+typedef struct Obj803AEEB8 {
+    void *vtable;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+} Obj803AEEB8;
+
 typedef struct EntryList {
     u32 count;
     u8 *entries;
