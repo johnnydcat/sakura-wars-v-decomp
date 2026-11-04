@@ -202,13 +202,12 @@ static inline s32 inline_8026DDDC(void *arg0) {
 
 static inline s32 inline_8026DD2C(s32 err) {
     extern void *lbl_80476174[];
-    void *base = lbl_80476174[0];
     void (*callback)(s32);
 
-    M2C_FIELD(base, s32 *, 8) = err;
-    callback = M2C_FIELD(base, void (**)(s32), 0);
+    M2C_FIELD(lbl_80476174[0], s32 *, 8) = err;
+    callback = M2C_FIELD(lbl_80476174[0], void (**)(s32), 0);
     if (callback != NULL) {
-        callback(M2C_FIELD(base, s32 *, 4));
+        callback(M2C_FIELD(lbl_80476174[0], s32 *, 4));
     }
     return err;
 }
