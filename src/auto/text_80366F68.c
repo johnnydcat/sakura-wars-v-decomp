@@ -5165,7 +5165,7 @@ void fn_80379A38(s32 *arg0, s32 arg1) {
     void fn_80379AF8(void *);
     void fn_80379B44(void *, s32);
     void fn_80379B4C(void *, s32);
-    M2C_UNK fn_80379718(void *, void *);
+    void *fn_80379718(void *, void *);
     M2C_UNK fn_80379844(void *, s32);
     s32 sp8[2];
     u8 sp10[0x38];
