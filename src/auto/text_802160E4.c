@@ -7540,10 +7540,10 @@ s32 fn_802573D0(u8 *arg0) {
 
 u8 *fn_80257410(u8 *arg0, s32 arg1, s32 arg2) {
     extern const u8 lbl_803D1328[256];
-    u32 state;
+    u8 *p;
     s32 i;
     u32 next;
-    u8 *p;
+    u32 state;
 
     state = 0xFFFFFF00;
     p = arg0 - 1;
