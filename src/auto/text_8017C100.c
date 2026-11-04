@@ -117,7 +117,8 @@ void fn_8017C350(void *arg0) {
     }
 }
 
-void fn_8017C554(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_8017C554(void *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     void fn_8000ED4C(const char *, ...);
@@ -130,7 +131,7 @@ void fn_8017C554(void *arg0) {
     if (M2C_FIELD(lbl_8056FFBC, s32 *, 0) == 0) {
         fn_8000ED4C(lbl_803C1AC0 + 0x55);
     }
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C0), void (**)(void *, s32), 0xC)((s8 *)arg0 + 0x2C0, 1);
+    ((VSlotObj *)((s8 *)arg0 + 0x2C0))->v0C(1);
     v.obj = NULL;
     v.value.i = 1;
     v.type = 0;
@@ -153,7 +154,7 @@ void fn_8017C554(void *arg0) {
         }
     }
 }
-
+#pragma cplusplus reset
 void fn_8017CA90(void *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
