@@ -131,6 +131,33 @@ s32 fn_8007F764(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, void **, 0x94) = node;
     return M2C_FIELD(node, s32 *, 0xA0);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8007F7F8(void *arg0, u32 arg1) {
+    Obj *prev;
+    Obj *node;
+
+    prev = 0;
+    node = M2C_FIELD(arg0, Obj **, 0x94);
+    while (node != 0) {
+        if (arg1 == M2C_FIELD(node, u32 *, 0xA0)) {
+            if (prev == 0) {
+                M2C_FIELD(arg0, Obj **, 0x94) = M2C_FIELD(node, Obj **, 0x21C);
+                node->destroy();
+                node = M2C_FIELD(arg0, Obj **, 0x94);
+            } else {
+                M2C_FIELD(prev, Obj **, 0x21C) = M2C_FIELD(node, Obj **, 0x21C);
+                node->destroy();
+                node = M2C_FIELD(prev, Obj **, 0x21C);
+            }
+        } else {
+            prev = node;
+            node = M2C_FIELD(node, Obj **, 0x21C);
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 
 void *fn_8007F8AC(void *arg0, u32 arg1) {
