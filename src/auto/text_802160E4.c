@@ -5513,6 +5513,24 @@ s32 fn_80279A54(void) {
     return 0;
 }
 
+void fn_80279F54(s32 base, s32 width, s32 height, void *arg3) {
+    s32 alignedW;
+    s32 alignedH;
+    s32 pitchY;
+    s32 pitchUV;
+
+    M2C_FIELD(arg3, s32 *, 8) = base;
+    alignedW = (width + 15) / 16 * 16;
+    pitchY = (alignedW + 31) / 32 * 32;
+    M2C_FIELD(arg3, s16 *, 0xE) = pitchY;
+    pitchUV = (alignedW / 2 + 31) / 32 * 32;
+    M2C_FIELD(arg3, s16 *, 0xC) = pitchUV;
+    alignedH = (height + 15) / 16 * 16;
+    base += alignedH * pitchY;
+    M2C_FIELD(arg3, s32 *, 0) = base;
+    M2C_FIELD(arg3, s32 *, 4) = base + alignedH / 2 * pitchUV;
+}
+
 void fn_80279FD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80272BE8();
     M2C_UNK fn_80272D98();
