@@ -6386,8 +6386,8 @@ s32 fn_8026F410(void *arg0) {
     M2C_UNK fn_80231B9C();
     void fn_80281624(void *, s32);
     void *temp_r31;
-    void *temp_r5;
     s32 temp_r4;
+    void *temp_r5;
 
     temp_r31 = (u8 *)arg0 + 0x1098;
     temp_r5 = M2C_FIELD(arg0, void **, 0x20AC);
