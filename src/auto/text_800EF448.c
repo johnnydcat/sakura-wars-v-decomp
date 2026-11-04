@@ -15418,7 +15418,7 @@ void fn_80145648(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_80145B7C(void **arg0, s32 arg1, s32 arg2, u32 arg3) {
+s32 fn_80145B7C(void *const *arg0, s32 arg1, s32 arg2, u32 arg3) {
     void *fn_8019F1A4(s32, s32);
     M2C_UNK fn_801C8D28(void *);
     s32 fn_803767F0(void *, s32);
