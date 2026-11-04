@@ -3721,7 +3721,7 @@ M2C_UNK fn_800D80E4(void *arg0, s32 arg1) {
     extern const Triple lbl_803C9750;
 
     if (fn_80215820((s32) arg0 + 0x50) != 0) {
-        M2C_FIELD(arg0, Id12 *, 0x50) = *(const Id12 *) &lbl_803C9750;
+        M2C_FIELD(arg0, Vec12 *, 0x50) = *(const Vec12 *) &lbl_803C9750;
         M2C_FIELD(arg0, s32 *, 0x60) = arg1;
     }
 }
@@ -3762,13 +3762,10 @@ s32 fn_800D82F8(void *arg0, s32 arg1) {
 
 void *fn_800D85C8(void *arg0, s32 arg1) {
     void *p;
-    u32 i;
 
     p = M2C_FIELD(arg0, void **, 0x30);
-    if (arg1 > 0) {
-        for (i = arg1; i != 0; i--) {
-            p = M2C_FIELD(p, void **, 0x3C);
-        }
+    while (arg1-- > 0) {
+        p = M2C_FIELD(p, void **, 0x3C);
     }
     return p;
 }
