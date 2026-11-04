@@ -387,21 +387,12 @@ void IPCiProfInit(void) {
 }
 
 void IPCiProfQueueReq(u32 arg0, s32 arg1) {
-    extern s32 IpcFdArray_804E8100[];
     extern s32 IpcNumPendingReqs_80570648;
     extern s32 IpcNumUnIssuedReqs_8057064C;
-    extern u32 IpcReqPtrArray_804E8180[];
-    s32 i;
 
     IpcNumPendingReqs_80570648++;
     IpcNumUnIssuedReqs_8057064C++;
-    for (i = 0; i < 32; i++) {
-        if (IpcReqPtrArray_804E8180[i] == 0 && IpcFdArray_804E8100[i] == -1) {
-            IpcReqPtrArray_804E8180[i] = arg0;
-            IpcFdArray_804E8100[i] = arg1;
-            return;
-        }
-    }
+    AddReqInfo(arg0, arg1);
 }
 
 void fn_8033D5C0(void) {
