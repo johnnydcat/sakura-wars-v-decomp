@@ -12542,14 +12542,8 @@ void fn_800607BC(void *arg0, void *arg1) {
     if (obj != 0) {
         fn_8039E528(v, arg1);
         r = fn_8035F70C(obj);
-        M2C_FIELD(arg0, f32 *, 8) = v[2] - r;
-        M2C_FIELD(arg0, f32 *, 0) = v[0] - r;
-        M2C_FIELD(arg0, f32 *, 4) = v[1] - r;
-        M2C_FIELD(arg0, f32 *, 0xC) = lbl_805716D0;
-        M2C_FIELD(arg0, f32 *, 0x18) = v[2] + r;
-        M2C_FIELD(arg0, f32 *, 0x10) = v[0] + r;
-        M2C_FIELD(arg0, f32 *, 0x14) = v[1] + r;
-        M2C_FIELD(arg0, f32 *, 0x1C) = lbl_805716D0;
+        SetVec4_80046DF0((f32 *) arg0, v[0] - r, v[1] - r, v[2] - r, lbl_805716D0);
+        SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x10), v[0] + r, v[1] + r, v[2] + r, lbl_805716D0);
     }
 }
 
