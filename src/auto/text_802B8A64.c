@@ -146,6 +146,19 @@ void fn_802BE6C0(void) {
     lbl_805702F8 |= 0x80;
 }
 
+void __VISetRGBModeImm(void) {
+    M2C_UNK fn_802BCB80(M2C_UNK);
+    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    extern s32 lbl_8057030C;
+    u8 buf[2];
+
+    lbl_8057030C = 3;
+    buf[0] = 1;
+    buf[1] = 3;
+    fn_802BCF60(0xE0, buf, 2);
+    fn_802BCB80(2);
+}
+
 s32 fn_802BF460(void) {
     extern s32 lbl_80570310;
     return lbl_80570310;
