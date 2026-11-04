@@ -6493,6 +6493,26 @@ void *fn_800D8670(void *arg0, void *arg1) {
     return arg1;
 }
 
+s32 fn_800D8794(s32 arg0, s32 arg1) {
+    s32 fn_8037D2CC(s32, s32, s32);
+    M2C_UNK fn_8037D388(s32, s32, s32);
+    M2C_UNK fn_8037EEDC(s32, u8, s32);
+    s32 fn_8039E1C8(s32);
+    s32 temp_r31;
+    s32 var_r30;
+
+    var_r30 = 0;
+    temp_r31 = fn_8037D2CC(arg0, fn_8039E1C8(0x400), 0);
+    if (temp_r31 != 0) {
+        var_r30 = fn_8037D2CC(arg0, arg1, 0);
+        if (var_r30 != 0) {
+            fn_8037EEDC(var_r30, fn_8039E1C8(0xFF), arg1);
+        }
+        fn_8037D388(arg0, temp_r31, 0);
+    }
+    return var_r30;
+}
+
 M2C_UNK fn_800D8848(M2C_UNK arg0) {
     s32 fn_800A6B18(void);
     s32 fn_800A31C0(s32, s32);
