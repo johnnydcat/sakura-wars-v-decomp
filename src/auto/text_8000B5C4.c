@@ -299,6 +299,16 @@ s32 fn_8000C1C8(void) {
     return 0;
 }
 
+s32 fn_8000C2C4(void) {
+    s32 fn_8000C10C(void);
+    extern s32 lbl_8056FC30;
+
+    if (fn_8000C10C() != 0) {
+        return 0;
+    }
+    return M2C_FIELD((void *) lbl_8056FC30, s32 *, 0x78) == 3;
+}
+
 s64 fn_8000C3EC(void) {
     extern s32 lbl_8056FC30;
     return M2C_FIELD((void *) lbl_8056FC30, s64 *, 0xD8);
