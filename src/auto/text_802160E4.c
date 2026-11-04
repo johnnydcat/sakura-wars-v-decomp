@@ -7023,7 +7023,7 @@ void fn_8024DF1C(void *arg0, s32 arg1) {
         fn_8024E658((s32) (lbl_803CED70 + 0xB4));
         return;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x90) == 1 && arg1 == 0) {
+    if ((s32) M2C_FIELD(arg0, u8 *, 0x90) == 1 && arg1 == 0) {
         M2C_FIELD(arg0, u8 *, 0x91) = 1;
     }
     M2C_FIELD(arg0, u8 *, 0x90) = arg1;
