@@ -1,6 +1,16 @@
 /* Functions from 0x80096048 to 0x800977EC, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct DelObj : ObjBase {
+    virtual ~DelObj();
+};
+extern "C" M2C_UNK fn_8000D810(void *);
+#pragma cplusplus reset
+
 void *fn_800961F0(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
