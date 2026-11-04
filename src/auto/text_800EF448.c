@@ -1750,6 +1750,13 @@ s32 fn_800F4E98(void *arg0) {
     return var_r3;
 }
 
+void fn_800F5154(s32 arg0) {
+    M2C_UNK fn_801B3A84(s32, s32);
+
+    fn_801B3A84(arg0, 0x55F1);
+    fn_801B3A84(arg0, 0x55F2);
+}
+
 void *fn_800F5614(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
