@@ -212,6 +212,21 @@ s32 fn_802BC670(void) {
     return lbl_805702EC;
 }
 
+s32 fn_802BC770(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK level = OSDisableInterrupts();
+    s32 mode;
+
+    if ((*(volatile u16 *) 0xCC00206C & 1) == 1) {
+        mode = 2;
+    } else {
+        mode = ((*(volatile u16 *) 0xCC002002 >> 2) & 1) != 0;
+    }
+    OSRestoreInterrupts(level);
+    return mode;
+}
+
 u32 fn_802BC7D0(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -2645,9 +2660,9 @@ void fn_80314430(s32 arg0) {
 
 void fn_803146F0(void) {
     extern void *__GXData;
+    void *gx;
     u32 reg0 = 0x550003FF;
     u32 reg1 = 0x560003FF;
-    void *gx;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg0;
@@ -4923,16 +4938,13 @@ void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
     }
 }
 
-void *fn_80324BC0(void *arg0, u32 arg1) {
-    void *p = M2C_FIELD(arg0, void **, 4);
-    void *end = (u8 *)arg0 + 4;
+void *fn_80324BC0(struct { u8 pad0[4]; void *next; } *arg0, u32 arg1) {
+    void *p;
 
-    while (p != end) {
-        u32 key = M2C_FIELD(p, u32 *, 8);
-        if (arg1 == key) {
+    for (p = arg0->next; p != &arg0->next; p = M2C_FIELD(p, void **, 0)) {
+        if (arg1 == M2C_FIELD(p, u32 *, 8)) {
             return p;
         }
-        p = M2C_FIELD(p, void **, 0);
     }
     return NULL;
 }
