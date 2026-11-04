@@ -214,10 +214,10 @@ void fn_8000BE78(void) {
     fn_800D8064(lbl_8056FC30, &sp8[0], 0, sp8[1].y, sp8[1].x, &lbl_803DDC30);
 }
 
-void fn_8000C10C(void) {
-    M2C_UNK __ptmf_test(s32);
+s32 fn_8000C10C(void) {
+    s32 __ptmf_test(s32);
     extern s32 lbl_8056FC30;
-    __ptmf_test(lbl_8056FC30 + 0x50);
+    return __ptmf_test(lbl_8056FC30 + 0x50);
 }
 
 s64 fn_8000C3EC(void) {
