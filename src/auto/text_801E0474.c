@@ -18,6 +18,11 @@ struct VChild {
     virtual void destroy();
 };
 
+struct VDel {
+    u8 pad[0x10];
+    virtual ~VDel();
+};
+
 extern "C" void fn_801E9400(void *arg0, s32 arg1, s32 arg2);
 extern "C" void fn_801EBB88(void *arg0);
 extern "C" M2C_UNK fn_8000D810(void *);
