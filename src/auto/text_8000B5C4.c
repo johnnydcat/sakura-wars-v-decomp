@@ -3056,6 +3056,12 @@ M2C_UNK fn_800141E4(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0xD8) = fn_802A6C90(arg0 + 0x3CC);
 }
 
+typedef struct ListNode214 {
+    u8 pad[0x210];
+    struct ListNode214 *prev;
+    struct ListNode214 *next;
+} ListNode214;
+
 void *fn_8001480C(void *arg0, s32 arg1) {
     M2C_UNK fn_800148F4(void *, void *);
     M2C_UNK fn_8037EF38();
