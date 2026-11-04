@@ -2124,6 +2124,20 @@ s32 fn_800AF6DC(void *arg0, s32 *arg1, s32 *arg2) {
 }
 
 void fn_800AF8A8(void *arg0) {
+    M2C_UNK fn_800AF908(void *);
+    M2C_UNK fn_800AF9D4(void *);
+    M2C_UNK fn_800AFAA0(void *);
+    M2C_UNK fn_800AFB6C(void *);
+    void fn_800AFC38(void *);
+    void fn_800AFCCC(void *);
+
+    fn_800AF908(arg0);
+    fn_800AF9D4(arg0);
+    fn_800AFAA0(arg0);
+    fn_800AFB6C(arg0);
+    fn_800AFC38(arg0);
+    fn_800AFCCC(arg0);
+    M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
 
 void fn_800AFC38(void *arg0) {
