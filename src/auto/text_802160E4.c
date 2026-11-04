@@ -10256,6 +10256,32 @@ void fn_8026E328(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80270D38(arg0, arg4, arg3);
 }
 
+#pragma use_lmw_stmw on
+void fn_8026E948(u8 *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
+    u8 *fn_8026EA04(void *, u8 *, s32);
+    s32 fn_80272868(void *);
+    void fn_8026E6C8();
+    s32 sp8;
+    s32 var_r30;
+    void *temp_r31;
+
+    var_r30 = 0;
+    *arg3 = 0;
+    temp_r31 = M2C_FIELD(arg0, void **, 0x20AC);
+    if (arg2 >= 0x120) {
+        if (fn_80232178((u16 *) arg1, arg2, &sp8) != 0) {
+            var_r30 = sp8;
+        } else if (fn_80272868(arg0) >= 0x6C) {
+        } else {
+            var_r30 = fn_8026EA04(arg0, arg1, arg2) - arg1;
+        }
+        M2C_FIELD(temp_r31, void **, 0x3C) = fn_8026E6C8;
+        *arg3 = var_r30;
+        M2C_FIELD(arg0, s64 *, 0x9D8) += var_r30;
+    }
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_8026F408(void) {
     return 0;
 }
@@ -15194,7 +15220,7 @@ s64 fn_80289D70(void) {
 }
 
 void fn_80289D98(void) {
-    E210_RET fn_8023E210();
+    void fn_8023E210(void);
 
     fn_8023E210();
     fn_80292FDC();
@@ -15276,7 +15302,8 @@ M2C_UNK fn_8028ABDC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         M2C_FIELD(arg0, s32 *, 0xC) = arg1;
         M2C_FIELD(arg0, s32 *, 0x10) = arg2;
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
-        M2C_FIELD(arg0, u32 *, 0) = size = sp8;
+        size = sp8;
+        M2C_FIELD(arg0, u32 *, 0) = size;
         M2C_FIELD(arg0, s32 *, 4) = spC;
         M2C_FIELD(arg0, u32 *, 0x18) = (size + 0x7FF) >> 11;
         M2C_FIELD(arg0, s32 *, 0x1C) = arg6;
