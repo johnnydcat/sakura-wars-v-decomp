@@ -7777,6 +7777,8 @@ void fn_803A9610(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_803A966C(void *arg0, void *arg1) {
     void fn_803A580C();
     void fn_803A57F4();
@@ -7795,6 +7797,7 @@ void fn_803A966C(void *arg0, void *arg1) {
         M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(arg1, s32 *, 0xC);
     }
 }
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
