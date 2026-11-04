@@ -783,7 +783,10 @@ s32 fn_802A3A70(FileView *arg0, s32 arg1, void *arg2) {
     ref.type = entry->type;
     ref.unk1 = entry->unk1;
     ref.offset = entry->offset + 0x1C;
-    *(FileRef *) arg2 = ref;
+    ((FileRef *) arg2)->type = ref.type;
+    ((FileRef *) arg2)->unk1 = ref.unk1;
+    ((FileRef *) arg2)->unk2 = ref.unk2;
+    ((FileRef *) arg2)->offset = ref.offset;
     return 1;
 }
 
