@@ -4637,6 +4637,24 @@ void *fn_801B4B28(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_801B4B80(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    s32 fn_801B4C0C(s32, void *);
+    M2C_UNK fn_803AD26C(void *);
+    M2C_UNK fn_803AD27C(void *, s32);
+    s32 fn_803AD31C(void *, s32);
+    extern char lbl_803C34B8[];
+    u8 sp8[0x10];
+
+    fn_803AD26C(sp8);
+    fn_803AD27C(sp8, arg1);
+    if (fn_803AD31C(sp8, arg1) != 0 && fn_801B4C0C(arg0, sp8) != 0) {
+        return 1;
+    }
+    fn_8000ED4C(lbl_803C34B8);
+    return 0;
+}
+
 s32 fn_801B69D8(void *arg0) {
     s32 fn_801B6EE0();
     f32 fn_8039DF18(f32);
