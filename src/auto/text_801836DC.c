@@ -4027,6 +4027,7 @@ extern "C" void fn_801B4214(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+#pragma use_lmw_stmw on
 void fn_801B424C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_8001B6A0(void *, s32, s32, s32, s32);
     void *p;
@@ -4744,6 +4745,31 @@ s32 fn_801C4220(void *arg0) {
     }
     return ret;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_801C4258(void *arg0) {
+    u32 i;
+    s32 offset;
+    u32 count;
+    ActorVt *obj;
+
+    i = 0;
+    offset = 0;
+    count = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), u32 *, 0x1C0);
+    for (; i < count; i++, offset += 4) {
+        obj = M2C_FIELD((u8 *) M2C_FIELD(arg0, void **, 0x48) + offset, ActorVt **, 0x34);
+        if (obj != NULL) {
+            if (fn_801BFF68(obj, 1) != 0) {
+                obj->v48();
+            } else {
+                obj->v49();
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void fn_801C5D58(void) {
 
