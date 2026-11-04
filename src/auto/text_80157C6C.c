@@ -826,21 +826,21 @@ void fn_8015CEE0(void *arg0, s32 arg1) {
 extern "C" s32 fn_800B8BF4(void *, s32);
 extern "C" M2C_UNK fn_8039759C(void *, s32);
 extern "C" M2C_UNK fn_8039E2A8(void *, void *, void *);
-extern "C" void fn_8015CF24(void *arg0) {
+extern "C" void fn_8015CF24(Node *arg0) {
     u8 mtx[0x30];
     Model *obj;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x40000000)) {
-        obj = M2C_FIELD(arg0, Model **, 0x58);
+        obj = arg0->model;
         if (obj != NULL) {
             obj->update();
-            fn_8039759C(mtx, fn_800B8BF4(M2C_FIELD(arg0, void **, 0x58), M2C_FIELD(arg0, s32 *, 0x5C)));
-            fn_8039E2A8(M2C_FIELD(arg0, u8 (*)[0x30], 0x20), (u8 *) obj + 0x44, mtx);
-            if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x60)) {
-                rotateX(M2C_FIELD(arg0, u8 (*)[0x30], 0x20), M2C_FIELD(arg0, f32 *, 0x60));
+            fn_8039759C(mtx, fn_800B8BF4(arg0->model, arg0->unk5C));
+            fn_8039E2A8(&arg0->mtx, (u8 *) obj + 0x44, mtx);
+            if (lbl_805730C8 != arg0->rotX) {
+                arg0->mtx.rotX(arg0->rotX);
             }
-            if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x64)) {
-                rotateY(M2C_FIELD(arg0, u8 (*)[0x30], 0x20), M2C_FIELD(arg0, f32 *, 0x64));
+            if (lbl_805730C8 != arg0->rotY) {
+                arg0->mtx.rotY(arg0->rotY);
             }
         }
     }
