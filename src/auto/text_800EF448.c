@@ -9410,6 +9410,17 @@ void fn_80124F90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void fn_80125380(void *arg0, s32 arg1) {
+    M2C_UNK fn_801BE0F0(void *, s32);
+    s32 flag;
+
+    flag = fn_801C113C(arg0) == 0;
+    if (flag && arg1 == 3) {
+        fn_801BE0F0(arg0, 0x19);
+    }
+    fn_801BE0F0(arg0, arg1);
+}
+
 void *fn_80125538(void *arg0, void *arg1) {
     M2C_UNK fn_801978CC();
     extern u8 lbl_803FE278[];
