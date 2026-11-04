@@ -131,9 +131,16 @@ static inline void fn_800D8848_unref(void *ptr) {
 }
 
 static inline void fn_800D8848_release(void **ref) {
-    if (ref != NULL && *ref != NULL) {
-        fn_800D8848_unref(*ref);
+    void *ptr;
+
+    if (ref == NULL) {
+        return;
     }
+    ptr = *ref;
+    if (ptr == NULL) {
+        return;
+    }
+    fn_800D8848_unref(ptr);
 }
 
 static inline void fn_800C3374_init(void *arg0, s32 *arg1) {
