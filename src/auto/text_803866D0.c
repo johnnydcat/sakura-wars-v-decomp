@@ -9508,7 +9508,7 @@ void fn_803AC3A0(s32 *out, s32 *src, s32 size) {
     }
 }
 
-void fn_803AC57C(s32 *out, s32 *src, s32 *other) {
+void fn_803AC57C(s32 *out, const s32 *src, const s32 *other) {
     s32 fn_803ACD98();
     s32 fn_803ACF1C();
     extern u8 *lbl_8056FC10;
