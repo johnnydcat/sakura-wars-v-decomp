@@ -81,6 +81,15 @@ static inline void AddReqInfo(u32 req, s32 fd) {
     }
 }
 
+typedef struct AiTables {
+    u16 pad0[0x3C8];
+    s32 volume[0x80];
+    s16 volume16[0x80];
+    s16 surround[0x84];
+} AiTables;
+
+extern AiTables lbl_80426B88;
+
 typedef struct AxVoice {
     struct AxVoice *next;
     struct AxVoice *prev;
