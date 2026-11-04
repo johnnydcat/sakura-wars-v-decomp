@@ -1316,7 +1316,7 @@ s32 fn_8033C110(s32 arg0) {
     return ret;
 }
 
-s32 fn_8033C1C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 fn_8033C1C0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 hid_8056F814;
     void *iosAllocAligned(s32, u32, u32);
     s32 __ios_Ipc2(void *, s32);
@@ -1349,8 +1349,8 @@ s32 fn_8033C1C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (r == NULL) {
             ret = -4;
         } else {
-            DCInvalidateRange((void *) arg1, arg2);
-            M2C_FIELD(r, s32 *, 0xC) = arg1 != 0 ? arg1 + 0x80000000 : 0;
+            DCInvalidateRange(arg1, arg2);
+            M2C_FIELD(r, void **, 0xC) = arg1 != NULL ? (u8 *) arg1 + 0x80000000 : NULL;
             M2C_FIELD(r, s32 *, 0x10) = arg2;
         }
         if (ret == 0) {
@@ -1369,6 +1369,7 @@ s32 fn_8033C3D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void **rp;
     void *r;
     s32 ret;
+    s32 phys;
 
     rp = &req;
     ret = 0;
@@ -1393,7 +1394,12 @@ s32 fn_8033C3D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (r == NULL) {
             ret = -4;
         } else {
-            M2C_FIELD(r, s32 *, 0xC) = arg1 != 0 ? arg1 + 0x80000000 : 0;
+            if (arg1 != 0) {
+                phys = arg1 + 0x80000000;
+            } else {
+                phys = 0;
+            }
+            M2C_FIELD(r, s32 *, 0xC) = phys;
             M2C_FIELD(r, s32 *, 0x10) = arg2;
             DCFlushRange(arg1, arg2);
         }
@@ -5047,18 +5053,19 @@ s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
     extern s32 StmVdInUse_805707A4;
     extern s32 lbl_804EEDE0[8];
     extern u8 lbl_804EEE00[0x20];
-    M2C_UNK ret;
+    M2C_UNK level;
+    s32 ret;
 
     if (StmReady_80570794 == 0) {
         return -10;
     }
-    ret = OSDisableInterrupts();
+    level = OSDisableInterrupts();
     if (StmVdInUse_805707A4 != 0) {
-        OSRestoreInterrupts(ret);
+        OSRestoreInterrupts(level);
         return 0;
     }
     StmVdInUse_805707A4 = 1;
-    OSRestoreInterrupts(ret);
+    OSRestoreInterrupts(level);
     lbl_804EEDE0[0] = (arg1 << 3) | arg2 | (arg0 << 7);
     lbl_804EEDE0[1] = 0;
     lbl_804EEDE0[2] = 0;
@@ -5068,10 +5075,7 @@ s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
     lbl_804EEDE0[6] = 0xFFFF0000;
     lbl_804EEDE0[7] = 0;
     ret = IOS_IoctlAsync(StmImDesc_80570798, 0x5001, lbl_804EEDE0, 0x20, lbl_804EEE00, 0x20, (void *) fn_803555F0, 0);
-    if (ret != 0) {
-        return ret;
-    }
-    return 1;
+    return ret != 0 ? ret : 1;
 }
 
 s32 __OSUnRegisterStateEvent(void) {
