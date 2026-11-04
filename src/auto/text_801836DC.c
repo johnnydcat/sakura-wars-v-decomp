@@ -1165,7 +1165,7 @@ extern "C" void fn_80193AB0(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0xA4) &= 0xFEFFFFFF;
     M2C_FIELD(arg0, u32 *, 0xAC) |= 1;
     if ((M2C_FIELD(arg0, u32 *, 0x54) & 0x1000) == 0) {
-        ((ActorVt *) arg0)->v51();
+        ((ActorVt *) arg0)->v49();
     }
 }
 #pragma cplusplus reset
