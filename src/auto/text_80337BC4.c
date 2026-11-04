@@ -311,6 +311,36 @@ typedef struct OSContext {
 } OSContext;
 
 
+void fn_80337BD0(void *arg0) {
+    extern s32 lbl_804E7498[];
+    extern struct {
+        u8 pad[0x790];
+        s32 a[128];
+        s16 b[128];
+        s16 c[128];
+    } lbl_80425598;
+    s32 i;
+    s32 j;
+
+    i = M2C_FIELD(arg0, s32 *, 0x10);
+    j = 0x7F - i;
+    if ((u32) lbl_804E7498[0] == 2) {
+        M2C_FIELD(arg0, s32 *, 0x18) = lbl_80425598.b[i];
+        M2C_FIELD(arg0, s32 *, 0x1C) = lbl_80425598.b[j];
+        M2C_FIELD(arg0, s32 *, 0x20) = lbl_80425598.b[0];
+        M2C_FIELD(arg0, s32 *, 0x24) = lbl_80425598.b[127];
+        M2C_FIELD(arg0, s32 *, 0x28) = lbl_80425598.c[j];
+        M2C_FIELD(arg0, s32 *, 0x2C) = lbl_80425598.c[i];
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x18) = lbl_80425598.a[i];
+        M2C_FIELD(arg0, s32 *, 0x1C) = lbl_80425598.a[j];
+        M2C_FIELD(arg0, s32 *, 0x20) = lbl_80425598.a[0];
+        M2C_FIELD(arg0, s32 *, 0x24) = lbl_80425598.a[127];
+        M2C_FIELD(arg0, s32 *, 0x28) = 0;
+        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    }
+}
+
 void fn_80337E70(void) {
     extern s32 lbl_804E749C[8];
     extern s32 lbl_804E7AE0[8];
