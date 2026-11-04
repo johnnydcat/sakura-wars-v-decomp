@@ -9179,6 +9179,19 @@ s32 fn_80291004(s32 arg0) {
     return 3;
 }
 
+s32 fn_80291B9C(s32 arg0) {
+    extern s32 lbl_80570120;
+    s32 (*cb)(s32);
+
+    if (lbl_80570120 != 0) {
+        cb = M2C_FIELD(lbl_80570120, s32 (**)(s32), 0x6C);
+        if (cb != NULL) {
+            return cb(arg0);
+        }
+    }
+    return 1;
+}
+
 void fn_80291BC4(void) {
     M2C_UNK fn_80292F18();
     fn_80292F18();
