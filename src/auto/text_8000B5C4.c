@@ -2138,7 +2138,7 @@ M2C_UNK fn_8001345C(TMP_SIG) {
     if (arg1 >= 2) {
         return;
     }
-    fn_80012DF4(arg0, arg0 + arg1 * 0x118 + 0x450);
+    fn_80012DF4(arg0, arg0 + arg1 * 0x118 + 0x450 TMP_F);
 }
 
 f32 fn_80013480(s32 arg0, s32 arg1) {
