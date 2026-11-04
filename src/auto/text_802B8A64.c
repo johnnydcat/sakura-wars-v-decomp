@@ -1650,15 +1650,15 @@ s32 fn_8030DE70(s32 arg0) {
 
     exi = Ecb_804E6320 + (arg0 << 6);
     level = OSDisableInterrupts();
-    if (!(M2C_FIELD(exi, u32 *, 0xC) & 8)) {
+    if (!(M2C_FIELD(exi, volatile u32 *, 0xC) & 8)) {
         OSRestoreInterrupts(level);
         return 1;
     }
-    if ((M2C_FIELD(exi, u32 *, 0xC) & 0x10) && M2C_FIELD(exi, s32 *, 0x18) == 0) {
+    if ((M2C_FIELD(exi, volatile u32 *, 0xC) & 0x10) && M2C_FIELD(exi, s32 *, 0x18) == 0) {
         OSRestoreInterrupts(level);
         return 0;
     }
-    M2C_FIELD(exi, u32 *, 0xC) &= ~8;
+    M2C_FIELD(exi, volatile u32 *, 0xC) &= ~8;
     __OSMaskInterrupts(0x500000U >> (arg0 * 3));
     OSRestoreInterrupts(level);
     return 1;
