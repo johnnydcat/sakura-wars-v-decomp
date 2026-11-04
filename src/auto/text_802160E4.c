@@ -2470,6 +2470,35 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     } while (M2C_FIELD(arg0, s8 *, 0x49) != 0);
     fn_802371E8();
 }
+
+M2C_UNK fn_8022EDE4(s32 arg0) {
+    void fn_802371DC(void);
+    void fn_802371E0(void);
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+
+    fn_802371E4();
+    fn_802371E4();
+    fn_802371DC();
+    if (M2C_FIELD(arg0, u8 *, 1) == 2 && M2C_FIELD(arg0, u8 *, 2) == 1) {
+        M2C_FIELD(arg0, u8 *, 0x4C) = 1;
+        if (M2C_FIELD(arg0, u8 *, 0x4B) == 1) {
+            M2C_FIELD(arg0, u8 *, 0x4B) = 0;
+        }
+    } else {
+        M2C_FIELD(arg0, u8 *, 1) = 1;
+    }
+    fn_802371E0();
+    fn_802371E8();
+    fn_802371DC();
+    if (M2C_FIELD(arg0, u8 *, 0x4D) == 1) {
+        M2C_FIELD(arg0, u8 *, 0x4A) = 1;
+    }
+    M2C_FIELD(arg0, u8 *, 0x49) = 0;
+    fn_802371E0();
+    fn_802371E8();
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_8022F00C(void *arg0) {
@@ -3094,6 +3123,25 @@ s32 fn_80237044(s32 arg0) {
         return 1;
     }
     return 0;
+}
+
+void fn_802370B4(void *arg0) {
+    void fn_80236C4C(void *);
+    void fn_802364F4(void *);
+    s32 mode = M2C_FIELD(arg0, s16 *, 0x9C);
+
+    if (mode == 2) {
+        fn_80236C4C(arg0);
+        return;
+    }
+    if (mode == 1) {
+        fn_80236860(arg0);
+        return;
+    }
+    if (mode == 0) {
+        fn_802364F4(arg0);
+        return;
+    }
 }
 
 void fn_80237184(void) {
