@@ -361,6 +361,22 @@ void fn_8033D5C0(void) {
     IpcNumUnIssuedReqs_8057064C -= 1;
 }
 
+void fn_8033D5D0(u32 arg0, s32 arg1) {
+    extern s32 IpcFdArray_804E8100[];
+    extern s32 IpcNumPendingReqs_80570648;
+    extern u32 IpcReqPtrArray_804E8180[];
+    s32 i;
+
+    IpcNumPendingReqs_80570648--;
+    for (i = 0; i < 32; i++) {
+        if (arg0 == IpcReqPtrArray_804E8180[i] && arg1 == IpcFdArray_804E8100[i]) {
+            IpcReqPtrArray_804E8180[i] = 0;
+            IpcFdArray_804E8100[i] = -1;
+            return;
+        }
+    }
+}
+
 void fn_8033D650(s8 arg0, s8 arg1) {
     extern s32 lbl_8056F864;
     extern s32 lbl_8056F868;
@@ -1374,14 +1390,15 @@ u8 fn_80354F70(u32 arg0) {
     if (arg0 > 0xFF) {
         return 0;
     }
-    if (arg0 < 0x80 || arg0 > 0x9F) {
+    if (!(arg0 >= 0x80 && arg0 <= 0x9F)) {
         return arg0;
     }
-    if (arg0 >= 0x152 && arg0 <= 0x2122) {
-        for (i = 0; i < 0x20; i++) {
-            if (arg0 == lbl_80429458[i]) {
-                return i + 0x80;
-            }
+    if (!(arg0 >= 0x152 && arg0 <= 0x2122)) {
+        return 0;
+    }
+    for (i = 0; i < 0x20; i++) {
+        if (arg0 == lbl_80429458[i]) {
+            return i + 0x80;
         }
     }
     return 0;
@@ -2161,6 +2178,21 @@ void fn_8035DAD0(s32 arg0) {
 s32 fn_8035DB30(void) {
     extern s32 lbl_80570954;
     return lbl_80570954;
+}
+
+s32 fn_8035DB40(void) {
+    extern s32 lbl_80570968;
+    extern u32 lbl_8057096C;
+    extern u32 lbl_80570970;
+    extern s32 lbl_80570974;
+    u32 index;
+
+    if (lbl_80570968 != 0) {
+        index = lbl_8057096C;
+        lbl_8057096C = (index + 1) % lbl_80570970;
+        return lbl_80570974 + index * 0x38;
+    }
+    return 0;
 }
 
 void *fn_8035DB80(void *arg0) {
