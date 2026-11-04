@@ -5041,13 +5041,15 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
 M2C_UNK fn_80270B50(void) {
     extern volatile s32 lbl_804761B0[];
 
-    return lbl_804761B0[0]++;
+    ++lbl_804761B0[0];
+    return lbl_804761B0[0];
 }
 
 M2C_UNK fn_80270B68(void) {
     extern volatile s32 lbl_804761B0[];
 
-    return lbl_804761B0[0]--;
+    --lbl_804761B0[0];
+    return lbl_804761B0[0];
 }
 
 s32 fn_80270B80(s32 arg0) {
@@ -7074,7 +7076,7 @@ void fn_80287830(void) {
         p->unk0 += 1;
     }
 }
-#pragma pop
+
 void fn_802878BC(void) {
     extern u8 lbl_8048A038[];
     void fn_80287E6C(void);
@@ -7288,7 +7290,7 @@ s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
     default:
         return -0xCD;
     }
-    return fn_8028AEDC(arg0, arg1, var_r5);
+    fn_8028AEDC(arg0, arg1, var_r5);
 }
 
 void fn_80289298(void) {
