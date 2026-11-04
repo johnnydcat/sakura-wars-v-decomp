@@ -4996,7 +4996,7 @@ u32 fn_80023E70(void *arg0) {
         return 0;
     }
     x = M2C_FIELD(arg0, u32 *, 0x14);
-    return ((x >> 8) & 0xFF00) | (x >> 24) | (((x << 8) & 0xFF0000) | (x << 24));
+    return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
 }
 
 void *fn_80023EB4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
