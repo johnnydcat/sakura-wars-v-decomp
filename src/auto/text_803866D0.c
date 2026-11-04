@@ -226,7 +226,6 @@ void fn_8038852C(u8 *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     typedef struct { s32 a; s32 b; } Slot;
     s32 fn_80392878(s32);
     s32 *obj;
-    Slot *cur;
     u32 i;
     Slot *slot;
 
@@ -234,17 +233,11 @@ void fn_8038852C(u8 *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
             slot = (Slot *)(arg0 + 0x20);
             obj = arg2;
-            i = 0;
-            cur = (Slot *)(arg0 + 0x20);
-            do {
-                if (slot->a != 0 && fn_80392878(*obj) != 0) {
-                    fn_80388528((void *)*obj, cur, arg3, i);
+            for (i = 0; i < 3; i++) {
+                if (slot[i].a != 0 && fn_80392878(obj[i]) != 0) {
+                    fn_80388528((void *)obj[i], (void *)((s32)slot + i * 8), arg3, i);
                 }
-                i++;
-                slot++;
-                obj++;
-                cur++;
-            } while (i < 3);
+            }
         }
     }
 }
@@ -1824,7 +1817,7 @@ s32 fn_803A0520(void) {
 
 s32 fn_803A0560(void) {
     extern s32 lbl_8056EB50[];
-    extern u8 lbl_80570C08[];
+    extern u8 lbl_80570C08[8];
     void (*cb)(s32, void *);
 
     cb = (void (*)(s32, void *)) lbl_8056EB50[1];
@@ -1836,7 +1829,7 @@ s32 fn_803A0560(void) {
 
 void fn_803A05A4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     void fn_8039EBFC();
-    fn_8039EBFC(arg0, arg2, arg6 * arg3 * arg4);
+    fn_8039EBFC(arg0, arg2, arg3 * arg6 * arg4);
 }
 
 s32 fn_803A0718(void *arg0) {
