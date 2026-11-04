@@ -12,13 +12,21 @@ static inline s32 TRKEnableTrace(void) {
     return 0;
 }
 
-static inline void TRKDoStep(void) {
+static inline void TRKStepDecrement(void) {
     extern u8 lbl_8044DF58[24];
+    u8 *s = lbl_8044DF58;
+
+    if (M2C_FIELD(s, s32 *, 4) == 0 || M2C_FIELD(s, s32 *, 4) == 1) {
+        M2C_FIELD(s, s32 *, 8)--;
+    }
+}
+
+static inline void TRKDoStep(void) {
     M2C_UNK TRKTargetSetStopped(M2C_UNK);
     s32 err = TRKEnableTrace();
 
-    if (err == 0 && M2C_FIELD(lbl_8044DF58, s32 *, 4) == 0) {
-        M2C_FIELD(lbl_8044DF58, s32 *, 8)--;
+    if (err == 0) {
+        TRKStepDecrement();
     }
     TRKTargetSetStopped(0);
 }
@@ -57,14 +65,15 @@ void fn_802188BC(void *dst, const void *src, u32 n) {
     u32 count;
     u32 v1;
     u32 v2;
-    const u8 *s;
     s32 src_offset;
+    const u8 *s;
     s32 left_shift;
     s32 right_shift;
     u8 *d;
 
     d = (u8 *) dst + n;
-    s = (const u8 *) src + n;
+    s = (const u8 *) src;
+    s += n;
     i = (u32) d & 3;
     if (i != 0) {
         n -= i;
@@ -617,10 +626,11 @@ void fn_80229948(void) {
         s32 h;
         s32 i;
         s32 j;
-    } lbl_8044E4F0;
-    struct S80229948 *p = &lbl_8044E4F0;
+    } lbl_8044E4F0[];
+    struct S80229948 *p = lbl_8044E4F0;
+    void *name = lbl_803CA768;
 
-    p->name = lbl_803CA768;
+    p->name = name;
     if (p->count == 0) {
         memset(p->a, 0, 0x340);
         memset(p->b, 0, 0x400);
