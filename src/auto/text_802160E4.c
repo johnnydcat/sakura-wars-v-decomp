@@ -1055,6 +1055,11 @@ void fn_80220964(s32 arg0) {
     fn_802242C8(temp_r3);
 }
 
+f64 fn_80223FFC(f64 x, f64 y) {
+    *(s32 *)&x = (*(s32 *)&x & 0x7FFFFFFF) | (*(s32 *)&y & 0x80000000);
+    return x;
+}
+
 void fn_80224578(void) {
     M2C_UNK fn_802209A4();
     fn_802209A4();
