@@ -84,7 +84,7 @@ s32 fn_801FC2E4(void *arg0, s32 arg1) {
     return lbl_80409CE8[arg1];
 }
 
-void *fn_801FC3FC(void *arg0) {
+void *fn_801FC3FC(void *arg0, void *arg1) {
     void fn_800177E8(void *);
     void fn_8037F988(s32, s32, s32);
     extern u8 lbl_80409DF0[];
