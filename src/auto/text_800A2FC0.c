@@ -1,6 +1,17 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void fn_800A3FE8_release(void **ref) {
+    void fn_8037D0E8(void *, s32);
+    void *ptr;
+
+    if (ref != NULL && (ptr = *ref) != NULL) {
+        if (--M2C_FIELD(ptr, s32 *, 8) == 0) {
+            fn_8037D0E8(ptr, 0);
+        }
+    }
+}
+
 static inline s32 fn_800D82F8_last(void *arg0) {
     s32 n = M2C_FIELD(arg0, s32 *, 0x34);
 
