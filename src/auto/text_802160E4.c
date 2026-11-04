@@ -6819,7 +6819,7 @@ void fn_80252938(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x518) = 0;
     M2C_FIELD(arg0, s32 *, 0x51C) = 0;
     M2C_FIELD(arg0, s32 *, 0x520) = 0;
-    fn_802522BC(arg0, 2);
+    fn_802522BC(arg0);
     fn_802546A4(0);
 }
 
