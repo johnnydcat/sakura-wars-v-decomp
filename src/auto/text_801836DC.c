@@ -12113,7 +12113,7 @@ void *fn_801D0194(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_802A6B00(void *);
-    M2C_UNK fn_801D0244();
+    M2C_UNK fn_801D0244(void *);
     extern M2C_UNK lbl_80407488[];
     void *temp_r3;
 
