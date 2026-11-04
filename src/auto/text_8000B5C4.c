@@ -2357,13 +2357,13 @@ void fn_80016508(void *arg0) {
 }
 
 void fn_80016564(void *arg0) {
-    s32 fn_800164CC();
+    s32 fn_800164CC(void *);
     s32 temp_r4;
 
     if ((s32) M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
         temp_r4 = M2C_FIELD(arg0, s32 *, 0x70);
         if (temp_r4 == 0) {
-            M2C_FIELD(arg0, s32 *, 0x70) = (s32) (fn_800164CC() - 1);
+            M2C_FIELD(arg0, s32 *, 0x70) = (s32) (fn_800164CC(arg0) - 1);
             return;
         }
         M2C_FIELD(arg0, s32 *, 0x70) = (s32) (temp_r4 - 1);
