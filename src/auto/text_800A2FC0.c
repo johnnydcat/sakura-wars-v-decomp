@@ -189,6 +189,29 @@ void fn_800A41F4(void *arg0) {
     fn_8009A5AC(M2C_FIELD(arg0, s32 *, 0x48));
 }
 
+s32 fn_800A4858(void *arg0, void *arg1) {
+    M2C_UNK fn_8037EDD0(s32, s32, s32);
+    u32 a;
+    u32 b;
+    u32 size;
+    s32 temp_r3;
+
+    b = M2C_FIELD(arg1, u32 *, 8);
+    a = M2C_FIELD(arg1, u32 *, 4);
+    size = (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
+         + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)));
+    if (M2C_FIELD(arg0, u32 *, 0x50) < size) {
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        return 0;
+    }
+    fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x4C), (s32) arg1, size);
+    temp_r3 = M2C_FIELD(arg0, s32 *, 0x54);
+    M2C_FIELD(arg0, s32 *, 0x4C) += size;
+    M2C_FIELD(arg0, u32 *, 0x50) -= size;
+    M2C_FIELD(arg0, s32 *, 0x54) = temp_r3 + 1;
+    return temp_r3;
+}
+
 void fn_800A490C(void *arg0, s32 arg1) {
     M2C_UNK fn_800A8D38(s32, s32, s32, s32);
     fn_800A8D38(M2C_FIELD(arg0, s32 *, 0x4C), 0x53464C47, arg1, 0);
