@@ -667,6 +667,8 @@ void fn_801863A4(void *arg0, u32 arg1) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_80186400(void *arg0, f32 farg0, f32 farg1) {
     extern const f32 lbl_805732F8;
     extern const f32 lbl_805732FC;
@@ -685,6 +687,7 @@ void fn_80186400(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x70) = lbl_805732FC;
     M2C_FIELD(arg0, f32 *, 0x74) = lbl_805732F8 / farg1;
 }
+#pragma pop
 
 #pragma cplusplus on
 extern "C" void fn_8018645C(void *arg0, s32 arg1) {
