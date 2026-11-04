@@ -5908,9 +5908,11 @@ void fn_800C22A8(void *arg0, s32 arg1) {
     M2C_UNK fn_80379D08(const char *, ...);
     extern const u8 lbl_803B97A8[];
     char buf[0x28];
+    s32 idx;
 
-    fn_8001FDAC(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 **, 0x1C)[arg1 * 2 + 1], 0);
-    M2C_FIELD(arg0, s32 **, 0x1C)[arg1 * 2 + 1] = 0;
+    idx = arg1 * 2 + 1;
+    fn_8001FDAC(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 **, 0x1C)[idx], 0);
+    M2C_FIELD(arg0, s32 **, 0x1C)[idx] = 0;
     fn_800C1DB4(arg0, (s32) buf, arg1);
     fn_80379D08((const char *) (lbl_803B97A8 + 0x8B), buf);
 }
