@@ -5710,7 +5710,10 @@ s32 fn_801ACB50(void *arg0, void *arg1) {
     if (fn_801C0458(arg0, arg1) == 0) {
         return 0;
     }
-    return Actor_IsFlagClear(arg1);
+    if (!(M2C_FIELD(arg1, u32 *, 0x54) & 0x2000)) {
+        return 0;
+    }
+    return !(M2C_FIELD(arg1, u32 *, 0xAC) & 0x901);
 }
 
 void fn_801ACBC8(void *arg0) {
@@ -6649,7 +6652,7 @@ f32 fn_801BC04C(const void *arg0) {
     s32 flags;
     s32 check;
     f32 scale;
-    void *p;
+    f32 rate;
 
     flags = M2C_FIELD(arg0, s32 *, 0xB4);
     if (flags & 2) {
@@ -6660,8 +6663,9 @@ f32 fn_801BC04C(const void *arg0) {
     }
     check = fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) == 6;
     if (check) {
-        p = lbl_8056FFBC;
-        return M2C_FIELD(p, f32 *, 0x5C) * M2C_FIELD(p, f32 *, 0x40);
+        scale = M2C_FIELD(lbl_8056FFBC, f32 *, 0x40);
+        rate = M2C_FIELD(lbl_8056FFBC, f32 *, 0x5C);
+        return rate * scale;
     }
     scale = M2C_FIELD(lbl_8056FFBC, f32 *, 0x40);
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), f32 *, 0xC) * scale;
