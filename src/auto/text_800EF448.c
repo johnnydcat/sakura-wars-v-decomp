@@ -17503,3 +17503,17 @@ void fn_801480E4(void) {
     fn_80148AF0();
 }
 
+void fn_80148CE8(void *arg0) {
+    void fn_80165394(void *, s32, s32, s32, f32, f32);
+    extern void *lbl_8056FF68;
+    extern f32 lbl_80572EF0;
+    void *obj;
+
+    if (M2C_FIELD(arg0, s32 *, 0x19C) == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
+        obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x8);
+        if (M2C_FIELD(obj, s32 *, 0x114) != 1) {
+            fn_80165394(obj, 0x13, 0, -1, lbl_80572EF0, lbl_80572EF0);
+        }
+    }
+}
+
