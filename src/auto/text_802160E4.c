@@ -2974,6 +2974,17 @@ void fn_8022FCBC(void) {
 
 }
 
+s32 fn_8022FCC0(void *arg0, s32 arg1, s32 arg2) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+
+    fn_802371E4();
+    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
+    fn_802371E8();
+    return 1;
+}
+
 s32 fn_8022FD14(void *arg0, s32 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
