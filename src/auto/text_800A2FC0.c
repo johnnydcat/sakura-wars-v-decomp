@@ -2250,7 +2250,7 @@ u32 fn_800D9D00(u32 arg0) {
     ret = (arg0 / 60) % 60;
     hours = (arg0 / 60) / 60;
     if (hours > 0x63U) {
-        return 0x3B;
+        ret = 0x3B;
     }
     return ret;
 }
