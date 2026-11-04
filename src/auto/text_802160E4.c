@@ -33,7 +33,6 @@ static inline s32 TRKAppendByte(TRKBufferBody *buffer, u8 value) {
         buffer->length++;
     }
     return err;
-    return 0;
 }
 
 TRKMessageBuffer *TRKGetBuffer(u32 index);
