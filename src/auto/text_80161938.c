@@ -977,6 +977,7 @@ void fn_801741E8(void *arg0) {
     extern void *lbl_8056FF68;
     void *temp_r4;
     s32 *var_r3;
+    s32 active;
 
     M2C_FIELD(arg0, s32 *, 4) |= 0x800;
     fn_80173150(arg0);
@@ -986,7 +987,8 @@ void fn_801741E8(void *arg0) {
     } else {
         var_r3 = NULL;
     }
-    if ((*var_r3 != 0) == 1) {
+    active = *var_r3 != 0;
+    if (active == 1) {
         M2C_FIELD(arg0, s32 *, 0x74) = 0;
         M2C_FIELD(arg0, s32 *, 0x70) = 0;
         M2C_FIELD(arg0, s32 *, 0x6C) = 0;
