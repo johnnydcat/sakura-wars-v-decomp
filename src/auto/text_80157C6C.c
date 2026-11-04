@@ -267,7 +267,7 @@ void fn_8015C4A0(void *arg0) {
 }
 
 void fn_8015C4D0(void *arg0) {
-    M2C_UNK fn_8015B170(void *, s32);
+    void fn_8015B170(void *, s32);
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
     s32 i;
