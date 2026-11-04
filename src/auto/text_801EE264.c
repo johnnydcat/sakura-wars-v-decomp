@@ -50,6 +50,35 @@ typedef struct {
 } Variant;
 
 
+u32 fn_801EEAF0(void *arg0, void **arg1) {
+    typedef union {
+        u64 v;
+        struct { s32 hi; s32 lo; } i;
+    } Word;
+    u64 fn_801EFA84(void *, void **);
+    M2C_UNK fn_8037D0E8(void *, s32);
+    u64 fn_803ADAB8(u64 *, void *);
+    extern u8 lbl_803C6B18[];
+    Word x;
+    Word t1;
+    Word t2;
+    void *ref;
+
+    ref = *arg1;
+    if (ref != NULL) {
+        M2C_FIELD(ref, s32 *, 8) += 1;
+    }
+    t1.v = fn_801EFA84(arg0, &ref);
+    x = t1;
+    if (ref != NULL) {
+        if ((M2C_FIELD(ref, s32 *, 8) -= 1) == 0) {
+            fn_8037D0E8(ref, 0);
+        }
+    }
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xA0);
+    return t2.i.lo;
+}
+
 u32 fn_801EEB88(s32 arg0) {
     typedef union {
         u64 v;
@@ -65,6 +94,24 @@ u32 fn_801EEB88(s32 arg0) {
     t1.v = fn_803AD5E0(arg0 + 0x48, 0);
     x = t1;
     t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xA5);
+    return t2.i.lo;
+}
+
+u32 fn_801EECE8(s32 arg0) {
+    typedef union {
+        u64 v;
+        struct { s32 hi; s32 lo; } i;
+    } Word;
+    u64 fn_803AD5E0(s32, s32);
+    u64 fn_803ADAB8(u64 *, void *);
+    extern u8 lbl_803C6B18[];
+    Word x;
+    Word t1;
+    Word t2;
+
+    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    x = t1;
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xCB);
     return t2.i.lo;
 }
 
