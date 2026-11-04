@@ -8540,8 +8540,8 @@ s32 fn_8027ED88(void *arg0, s32 arg1) {
 }
 
 s32 fn_8027F0E0(void *arg0, s32 arg1) {
-    extern s64 lbl_80489FE8;
-    extern s32 lbl_80489FF0;
+    extern s64 lbl_80489FE8[];
+    extern s32 lbl_80489FF0[];
     s64 time = M2C_FIELD(arg0, s64 *, 0x158);
     s32 result;
 
@@ -8549,8 +8549,8 @@ s32 fn_8027F0E0(void *arg0, s32 arg1) {
         return -1;
     }
     result = time * arg1 / 90000;
-    lbl_80489FE8 = time;
-    lbl_80489FF0 = result;
+    lbl_80489FE8[0] = time;
+    lbl_80489FF0[0] = result;
     return result;
 }
 
