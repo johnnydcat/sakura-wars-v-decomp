@@ -3927,6 +3927,21 @@ s32 fn_801C1198(void *arg0) {
     return 0;
 }
 
+s32 fn_801C11E8(void *arg0) {
+    void *fn_8001787C(s32);
+    void *fn_801B5E54(void *, void *);
+    void *var_r3;
+
+    if (M2C_FIELD(arg0, void **, 0x464) == NULL) {
+        var_r3 = fn_8001787C(0xB4);
+        if (var_r3 != NULL) {
+            var_r3 = fn_801B5E54(var_r3, arg0);
+        }
+        M2C_FIELD(arg0, void **, 0x464) = var_r3;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x464);
+}
+
 s32 fn_801C128C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xAC) & 4) {
         return 1;
