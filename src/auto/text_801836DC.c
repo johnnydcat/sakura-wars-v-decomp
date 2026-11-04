@@ -19,6 +19,14 @@ struct ActorVt {
     virtual void v39(); virtual void v40(); virtual void v41();
     virtual void v42();
 };
+
+struct ObjBase {
+    u8 pad[0x10];
+};
+
+struct DelObj : ObjBase {
+    virtual ~DelObj();
+};
 #pragma cplusplus reset
 typedef struct {
     union {
