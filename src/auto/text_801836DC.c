@@ -3769,7 +3769,9 @@ void fn_8019D298(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_8019D2FC(void *arg0) {
     extern void *lbl_8056FFBC;
+    enum State { STATE_6 = 6, STATE_9 = 9 };
     void *obj;
+    State state;
 
     obj = M2C_FIELD(arg0, void **, 0x88);
     if (obj != NULL && !(M2C_FIELD(obj, s32 *, 4) & 0x40000000)) {
@@ -3778,8 +3780,8 @@ extern "C" void fn_8019D2FC(void *arg0) {
             if (((ActorVt *) obj)->v31() == 0) {
                 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54), s32 *, 0x18) |= 0x8000;
             } else {
-                obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-                if (M2C_FIELD(obj, s32 *, 0x3F8) >= 6 && M2C_FIELD(obj, s32 *, 0x3F8) <= 9) {
+                state = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), State *, 0x3F8);
+                if (state >= STATE_6 && state <= STATE_9) {
                     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54), s32 *, 0x18) &= ~0x8000;
                 } else {
                     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54), s32 *, 0x18) |= 0x8000;
@@ -6350,6 +6352,32 @@ void fn_801AABD8(void *arg0) {
     fn_801AA414(arg0, -1);
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFFE);
     fn_8000ECA8(lbl_803C2F90 + 0x24D);
+}
+
+void fn_801AAE50(void *arg0) {
+    M2C_UNK fn_801AA414(void *, s32);
+    s32 fn_801C113C(void *);
+    extern void *lbl_8056FFBC;
+    void *temp;
+    s32 i;
+    s32 state;
+    s32 check;
+
+    fn_801AA414(arg0, 4);
+    temp = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    if (temp != NULL) {
+        state = M2C_FIELD(temp, s32 *, 0x3B4);
+        if (state == 0 || state == 3) {
+            check = fn_801C113C(temp) == 0;
+            if (!check) {
+                for (i = 0; i < 99; i++) {
+                    if (((void **) arg0)[i + 0xDE] != NULL) {
+                        M2C_FIELD(((void **) arg0)[i + 0xDE], s32 *, 0x18) &= 0xF10F7FFF;
+                    }
+                }
+            }
+        }
+    }
 }
 
 void fn_801AB02C(void) {
