@@ -6032,7 +6032,7 @@ void fn_8035C130(void) {
 }
 
 void fn_8035C1E0(void) {
-    extern s32 lbl_805708E0;
+    extern volatile s32 lbl_805708E0;
     lbl_805708E0 = 1;
 }
 
