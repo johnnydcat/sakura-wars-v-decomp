@@ -2924,8 +2924,8 @@ void fn_8039B674(s32 arg0, s32 arg1) {
     u8 *r = lbl_8056E558;
 
     if (arg0 != 0) {
-        M2C_FIELD(r, s64 *, 0x28) = arg1;
         M2C_FIELD(q, s32 *, 0xC) |= 2;
+        M2C_FIELD(r, s64 *, 0x28) = arg1;
         fn_8039B2D0(4);
     } else {
         M2C_FIELD(q, s32 *, 0xC) &= ~2;
@@ -4235,6 +4235,17 @@ void fn_803A0C68(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x4) = M2C_FIELD(arg1, f32 *, 0x4);
     M2C_FIELD(arg0, f32 *, 0x8) = M2C_FIELD(arg1, f32 *, 0x8);
     M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
+}
+
+s32 fn_803A0DFC(s32 arg0) {
+    extern const f32 lbl_80575C04;
+    const f32 *c = (const f32 *)arg0;
+    s32 r = lbl_80575C04 * c[0];
+    s32 g = lbl_80575C04 * c[1];
+    s32 b = lbl_80575C04 * c[2];
+    s32 a = lbl_80575C04 * c[3];
+
+    return (r & 0xFF) | ((g & 0xFF) << 8) | (((b & 0xFF) << 16) | (a << 24));
 }
 
 u32 fn_803A0E70(u32 arg0, u32 arg1) {
@@ -6205,8 +6216,8 @@ s32 fn_803A9AE4(s32 arg0, s32 arg1, void *arg2, u8 *arg3) {
     s32 v;
 
     set = arg2;
-    p = set->entries;
     set->used = 0;
+    p = set->entries;
     result = set->count;
     for (i = 0; i < set->count; i++, p += 8) {
         v = M2C_FIELD(p, s32 *, 4);
