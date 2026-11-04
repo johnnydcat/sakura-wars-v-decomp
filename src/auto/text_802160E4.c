@@ -757,6 +757,16 @@ void *__FileWrite(void *file, const void *buf, u32 size) {
     return size == __fwrite(buf, 1, size, file) ? file : NULL;
 }
 
+s32 __StringWrite(void *ctrl, const void *buf, u32 size) {
+    M2C_UNK memcpy();
+    u32 count;
+
+    count = M2C_FIELD(ctrl, u32 *, 8) + size <= M2C_FIELD(ctrl, u32 *, 4) ? size : M2C_FIELD(ctrl, u32 *, 4) - M2C_FIELD(ctrl, u32 *, 8);
+    memcpy(M2C_FIELD(ctrl, u8 **, 0) + M2C_FIELD(ctrl, u32 *, 8), buf, count);
+    M2C_FIELD(ctrl, u32 *, 8) += count;
+    return 1;
+}
+
 s32 vprintf(const char *format, va_list args) {
     s32 fwide(void *, s32);
     s32 __pformatter_8021A144(void *, void *, const char *, va_list, s32);
