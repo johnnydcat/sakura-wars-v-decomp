@@ -2931,6 +2931,8 @@ void fn_8026E270(s32 *arg0) {
     lbl_80476180[6] = (arg0[6] + 0x1F) & ~0x1F;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_8026E2C4(void) {
     M2C_UNK fn_8022CDB0();
     M2C_UNK fn_80286564(void *, M2C_UNK, M2C_UNK);
@@ -2941,7 +2943,7 @@ s32 fn_8026E2C4(void) {
     fn_80286564(lbl_80476180, 0, 7);
     return 0;
 }
-
+#pragma pop
 s32 fn_8026E300(void) {
     M2C_UNK fn_8022CEE0();
 
