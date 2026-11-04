@@ -66,6 +66,16 @@ extern "C" void *fn_8000D760(s32);
 extern "C" M2C_UNK fn_80097670(void *, s32);
 extern "C" M2C_UNK fn_800988B0(void *, s32);
 extern "C" void *fn_8009802C(void *, s32);
+extern "C" M2C_UNK fn_8000D82C(s32);
+extern "C" void fn_8009663C(void *, s32, void (*)(s32));
+extern "C" void *fn_80096570(void *, s32);
+extern "C" s32 fn_800965E8(FactoryTable *, s32, u32);
+extern "C" void fn_80096738(void *);
+extern "C" void fn_800967C0(s32);
+extern "C" void fn_80096800(s32);
+extern "C" void fn_80096840(s32);
+extern "C" void fn_80096880(s32);
+extern "C" void fn_800968C0(s32);
 #pragma cplusplus reset
 
 void *fn_80096048(void *arg0, s32 arg1, s32 arg2) {
@@ -553,6 +563,24 @@ extern "C" s32 fn_80096EF0(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4
     msg.args[3] = *arg5;
     return fn_80096F90(M2C_FIELD(arg0, s32 *, 4), &msg);
 }
+
+extern "C" void fn_8000ED4C(const char *, ...);
+extern const char lbl_803B8850[];
+extern "C" s32 fn_80096F90(s32 arg0, Msg *msg) {
+    MsgEntry *e;
+
+    for (e = M2C_FIELD(arg0, MsgEntry **, 0x18); e->unk4 != 0; e++) {
+        if (e->id == msg->id) {
+            return (((MsgTarget *) arg0)->*e->handler)(msg);
+        }
+    }
+    if ((u32) msg->id >= 0x100) {
+        fn_8000ED4C(lbl_803B8850);
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
