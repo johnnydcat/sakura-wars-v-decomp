@@ -3544,6 +3544,21 @@ void fn_80373368(s32 arg0, s32 arg1) {
     OSReport(lbl_803D9DB8, i);
 }
 
+void fn_80373558(void) {
+    M2C_UNK fn_80353A10(s32, void *, s32, void *, s32, s32, s32);
+    M2C_UNK fn_803540A0(s32);
+    void *fn_8037CF7C(s32, s32);
+    void *fn_8037343C(void *);
+    extern u8 lbl_80510138[792];
+    extern void *lbl_80570A4C;
+    extern s32 lbl_80570A50;
+
+    lbl_80570A50 = 1;
+    lbl_80570A4C = fn_8037CF7C(0xC3D70, 0);
+    fn_80353A10((s32)lbl_80510138, fn_8037343C, 0, (u8 *)lbl_80570A4C + 0xC3D70, 0xC3D70, 0x1F, 1);
+    fn_803540A0((s32)lbl_80510138);
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_80373838(void) {
     extern void *lbl_80570A28;
