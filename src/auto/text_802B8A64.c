@@ -4049,6 +4049,27 @@ void fn_8031A900(void) {
     fn_802C3C90(fn_8034B500(), 4, (M2C_UNK) fn_8031A930);
 }
 
+void fn_8031AA20(void *arg0, s32 arg1) {
+    M2C_UNK fn_802C3C90(s32, M2C_UNK, M2C_UNK);
+    extern u8 fn_8031A820[];
+    void *ch;
+
+    if (M2C_FIELD(arg0, u8 *, 0x1EC) != 0) {
+        fn_802C3C90(arg1, 1, (M2C_UNK) fn_8031A820);
+        ch = (u8 *) arg0 + arg1 * 0x68;
+        M2C_FIELD(ch, s32 *, 0x30) = 0;
+        M2C_FIELD(ch, s32 *, 0x34) = 0;
+        M2C_FIELD(ch, s32 *, 0x38) = 0;
+        M2C_FIELD(ch, s32 *, 0x3C) = 0;
+        M2C_FIELD(ch, s32 *, 0x40) = 0;
+        M2C_FIELD(ch, s32 *, 0x44) = 0;
+        M2C_FIELD(ch, s32 *, 0x48) = 0;
+        M2C_FIELD(ch, s32 *, 0x4C) = 0;
+        M2C_FIELD(ch, u8 *, 0x5C) = 1;
+        M2C_FIELD(ch, u8 *, 0x62) = 0;
+    }
+}
+
 s32 fn_8031AB50(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x68)), s32 *, 0x50) != 0;
 }
