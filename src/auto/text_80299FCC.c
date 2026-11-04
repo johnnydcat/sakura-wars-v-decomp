@@ -75,6 +75,13 @@ static inline s32 ClampIndex(s32 value, s32 max) {
     return value > max ? max : ClampLow(value);
 }
 
+static inline s32 ClampPriority(s32 value) {
+    if (value > 0x7F) {
+        return 0x7F;
+    }
+    return ClampLow(value);
+}
+
 typedef struct AlarmOwner {
     u8 flags[6];
     s32 unk8;
