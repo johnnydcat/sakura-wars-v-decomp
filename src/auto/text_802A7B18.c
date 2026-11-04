@@ -86,7 +86,7 @@ s32 fn_802A7B20(void) {
     return (s32) lbl_804A2170;
 }
 
-extern "C" void *fn_802A7BE0(void *arg0, s32 arg1) {
+void *fn_802A7BE0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if ((char *) arg0 + 0x384 != NULL) {
             fn_802B1800((char *) arg0 + 0x384, 0);
