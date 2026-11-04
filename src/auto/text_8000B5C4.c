@@ -1830,6 +1830,16 @@ s32 fn_80011DCC(s32 arg0, s32 arg1) {
     return 1;
 }
 
+void fn_80011DF4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void OSReport(const char *, ...);
+    s32 fn_80013B70(s32, s32, s32, s32);
+    extern char lbl_803B6F6C[];
+    extern s32 lbl_8056FCF0;
+
+    OSReport(lbl_803B6F6C + 0x15, arg0, arg1, arg2, arg3);
+    fn_80013B70(lbl_8056FCF0, arg0, arg2, arg3);
+}
+
 void fn_80011EB8(s32 arg0) {
     M2C_UNK fn_80013C0C(s32, s32);
     extern s32 lbl_8056FCF0;
