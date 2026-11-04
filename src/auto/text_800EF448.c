@@ -5804,6 +5804,26 @@ void *fn_80104418(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_8010445C(void *arg0, s32 arg1) {
+    void *temp_r3;
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+        return 0;
+    }
+    switch (arg1) {
+    case 9:
+        temp_r3 = M2C_FIELD(arg0, void **, 0x46C);
+        M2C_FIELD(temp_r3, s32 *, 0xB0) &= 0xF7FFFFFF;
+        break;
+    case 14:
+        ((ActorVt *) arg0)->v44(0x19, 1, -1);
+        break;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma dont_inline on
 s32 fn_801044D4(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
@@ -8900,8 +8920,10 @@ void *fn_80111190(void *arg0) {
     id = M2C_FIELD(arg0, s32 *, 0x94);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FC0FC;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FC0FC + 0x38;
-    if (id >= 0x1B63 && id <= 0x1B64) {
-        fn_8036BD48(M2C_FIELD(arg0, s32 *, 0x1A8), 2, 1);
+    if (id >= 0x1B63) {
+        if (id <= 0x1B64) {
+            fn_8036BD48(M2C_FIELD(arg0, s32 *, 0x1A8), 2, 1);
+        }
     }
     return arg0;
 }
@@ -18279,14 +18301,16 @@ void *fn_8013E738(void *arg0) {
     f32 fn_800B4758(s32);
     extern u8 lbl_80400D68[];
     extern f32 lbl_80572E38;
+    f32 temp_f2;
     f32 temp_f1;
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
     M2C_FIELD(arg0, void **, 0x34) = lbl_80400D68 + 0x38;
     temp_f1 = fn_800B4758(M2C_FIELD(arg0, s32 *, 0x238) + 0x7AC);
+    temp_f2 = temp_f1;
     M2C_FIELD(arg0, f32 *, 0x4CC) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x4D0) = temp_f1 / lbl_80572E38;
+    M2C_FIELD(arg0, f32 *, 0x4D0) = temp_f2 / lbl_80572E38;
     return arg0;
 }
 
