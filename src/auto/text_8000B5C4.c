@@ -4040,7 +4040,7 @@ s32 fn_8001EA6C(void *arg0, u32 arg1) {
 }
 
 s32 fn_8001ED08(void *arg0) {
-    s32 fn_8001E0A4(s32);
+    s32 fn_8001E0A4();
     return fn_8001E0A4(M2C_FIELD(arg0, s32 *, 8)) != 0;
 }
 
