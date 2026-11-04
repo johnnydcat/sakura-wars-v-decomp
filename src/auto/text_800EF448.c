@@ -9917,7 +9917,7 @@ void fn_80128C3C(s32 arg0, s32 arg1) {
 }
 
 void fn_80128C44(s32 arg0) {
-    M2C_UNK fn_80125830(s32);
+    M2C_UNK fn_80125830();
     fn_80125830(arg0 - 0x34);
 }
 
