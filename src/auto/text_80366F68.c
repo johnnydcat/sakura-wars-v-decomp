@@ -14,6 +14,9 @@ struct Obj : ObjBase {
     virtual void slot6();
 };
 extern "C" s32 fn_8037C364(void *arg0);
+extern "C" void fn_80381948(Obj *arg0);
+extern "C" void fn_80381988(Obj *arg0);
+extern "C" void fn_80381998(Obj *arg0);
 extern "C" s32 fn_8038291C(Obj *arg0);
 extern "C" void fn_80382794(void *arg0);
 extern "C" void fn_80382704(void *arg0);
