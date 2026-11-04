@@ -5885,6 +5885,32 @@ s32 fn_803A33DC(s32 arg0, s32 arg1, void (*arg2)()) {
     return ((s32 (*)(s32, s32)) arg2)(arg1, arg0 + fn_803A3290((void *) (arg0 + 0x2C)) * 0xB4 + 0x64) != 0;
 }
 
+s32 fn_803A3450(s32 arg0, s32 arg1) {
+    void fn_803A32C4();
+    s32 ret;
+    u8 idx;
+    u8 *p;
+    u32 state;
+
+    ret = fn_803A33DC(arg0, arg1, fn_803A32C4);
+    if (ret != 0) {
+        idx = fn_803A3290((void *) (arg0 + 0x2C));
+        p = (u8 *) arg0 + idx * 0xB4;
+        if (M2C_FIELD(p, s32 *, 0xD8) != 0) {
+            state = M2C_FIELD(p, u32 *, 0xDC);
+            if (state == 0 || state == 4 || state == 2) {
+                ((s32 *) (arg0 + 0x50))[idx] = 1;
+            } else {
+                ((s32 *) (arg0 + 0x50))[idx] = 0;
+            }
+        } else {
+            ((s32 *) (arg0 + 0x50))[idx] = 0;
+        }
+        ((s32 *) (arg0 + 0x58))[idx] = 1;
+    }
+    return ret;
+}
+
 s32 fn_803A351C(void *arg0, u32 arg1) {
     s32 var_r31;
 
