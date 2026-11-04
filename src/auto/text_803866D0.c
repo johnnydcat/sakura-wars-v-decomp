@@ -1668,6 +1668,10 @@ s32 fn_8039ADCC(void) {
     return M2C_FIELD(lbl_8056EAF0, s32 *, 0x1C);
 }
 
+void fn_8039AE10(f32 *arg0, const u32 *arg1) {
+    *arg0 = (f32) *arg1;
+}
+
 #pragma dont_inline on
 s32 fn_8039AE3C(f32 farg0) {
     return (s32) farg0;
@@ -2043,6 +2047,20 @@ void fn_8039D0B4(u8 arg0, u8 arg1, u8 arg2) {
     fn_8039B2D0(1);
 }
 
+void fn_8039D200(s32 arg0, s32 arg1) {
+    extern s32 lbl_8056E020[];
+
+    lbl_8056E020[arg0 + 1] = arg1 != 0;
+}
+
+void fn_8039D224(s32 arg0, s32 arg1, s32 arg2) {
+    extern s32 lbl_8056E020[];
+
+    lbl_8056E020[1] = arg0 != 0;
+    lbl_8056E020[2] = arg1 != 0;
+    lbl_8056E020[3] = arg2 != 0;
+}
+
 void fn_8039D2CC(s32 arg0, f32 farg0, f32 farg1) {
     extern u8 lbl_8056E4A0[720];
     M2C_UNK fn_8039B2D0(M2C_UNK);
@@ -2297,25 +2315,28 @@ void fn_8039E2BC(s32 arg0, s32 arg1) {
     f32 a;
     f32 b;
     f32 c;
+    f32 d;
+    f32 e;
+    f32 f;
 
     x = v[1];
     a = x * m[1];
     b = x * m[5];
     c = x * m[9];
     x = v[0];
-    a = x * m[0] + a;
-    b = x * m[4] + b;
-    c = x * m[8] + c;
+    d = x * m[0] + a;
+    e = x * m[4] + b;
+    f = x * m[8] + c;
     x = v[2];
-    a = x * m[2] + a;
-    b = x * m[6] + b;
-    c = x * m[10] + c;
-    a = m[3] + a;
-    b = m[7] + b;
-    c = m[11] + c;
-    m[3] = a;
-    m[7] = b;
-    m[11] = c;
+    a = x * m[2] + d;
+    b = x * m[6] + e;
+    c = x * m[10] + f;
+    d = m[3] + a;
+    e = m[7] + b;
+    f = m[11] + c;
+    m[3] = d;
+    m[7] = e;
+    m[11] = f;
 }
 #pragma pop
 
@@ -4385,16 +4406,14 @@ s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
     count = M2C_FIELD(arg1, s32 *, 8);
     if (count > 1) {
         data = (u8 *) arg1 + 0xC;
-        arg2 = count - 1;
-        M2C_FIELD(arg1, s32 *, 8) = arg2;
-        arg2 = M2C_FIELD(arg1, s32 *, 4);
-        if (data == NULL || arg2 <= 0) {
+        M2C_FIELD(arg1, s32 *, 8) = count - 1;
+        size = M2C_FIELD(arg1, s32 *, 4);
+        if (data == NULL || size <= 0) {
             return 0;
         }
-        return fn_803ACD98(arg0, data, arg2);
-    } else {
-        return fn_803ACE58(arg0, arg1, arg2);
+        return fn_803ACD98(arg0, data, size);
     }
+    return fn_803ACE58(arg0, arg1, arg2);
 }
 
 void fn_803AD000(void *arg0) {
