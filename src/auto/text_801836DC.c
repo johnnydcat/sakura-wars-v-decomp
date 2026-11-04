@@ -2,6 +2,13 @@
 #pragma function_align 4
 #include "common.h"
 
+typedef struct EmbeddedAt14 {
+    u8 pad[0x14];
+    struct {
+        u8 pad[0xD0];
+    } sub;
+} EmbeddedAt14;
+
 typedef struct PosVelObj {
     u8 pad[0x94];
     f32 pos[2];
@@ -3201,7 +3208,6 @@ void fn_80197A08(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80197A58(void *arg0) {
     extern f32 lbl_805734A0;
-    void *temp_r4;
     void *temp_r3;
     f32 temp_f31;
 
@@ -3216,11 +3222,7 @@ extern "C" void fn_80197A58(void *arg0) {
             temp_r3 = fn_801B437C(M2C_FIELD(arg0, void **, 0x4C));
         }
     }
-    temp_r4 = M2C_FIELD(arg0, void **, 0x4C);
-    M2C_FIELD(temp_r4, s32 *, 0xEC) = 0;
-    M2C_FIELD(temp_r4, s32 *, 0xF4) = 0;
-    M2C_FIELD(temp_r4, s32 *, 0xA4) |= 0x02000000;
-    M2C_FIELD(temp_r4, s32 *, 0xB0) |= 0x40;
+    Actor_ResetMove(arg0);
 }
 #pragma cplusplus reset
 
