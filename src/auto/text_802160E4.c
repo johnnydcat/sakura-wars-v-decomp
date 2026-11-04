@@ -7722,8 +7722,8 @@ s32 fn_8028B5B4(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const void *lbl_80570100;
     extern const char lbl_803D2958[];
-    s32 ret;
     s32 i;
+    s32 ret;
 
     fn_8028FE80();
     if (lbl_80570100 != NULL) {
