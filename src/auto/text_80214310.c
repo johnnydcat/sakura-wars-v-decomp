@@ -13,6 +13,10 @@ s32 strlen(u8 *);
 s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
 M2C_UNK fn_8037D0E8(void *, s32);
 
+static inline u32 EXI_bufAddr(u8 index) {
+    return ((((index & 1) ? 0x800 : 0) + 0xD10000) << 6) & 0x3FFFFF00;
+}
+
 static inline void StrRef_init(void **self, const char *s) {
     u32 flag;
     s32 len;
@@ -246,6 +250,46 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *) arg0, (arg1 + 3) & ~3);
     lbl_80570058 = 0;
     lbl_80570050 = 0;
+    OSRestoreInterrupts(level);
+    return 0;
+}
+
+s32 fn_80214A88(s32 arg0, s32 arg1) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_80214F44(s32, void *, s32);
+    s32 fn_80215068(s32, s32 *, s32);
+    s32 fn_8021524C(s32, s32 *, s32);
+    extern u8 lbl_8056F588;
+    s32 spC;
+    u8 spA;
+    u8 sp9;
+    u8 sp8;
+    u32 val;
+    s32 size;
+    u32 addr;
+    s32 level;
+    s32 offset;
+
+    level = OSDisableInterrupts();
+    do {
+        fn_80214F44(0x34000000, &spA, 1);
+    } while (spA & 4);
+    size = (arg1 + 3) & ~3;
+    offset = ((++lbl_8056F588 & 1) != 0) ? 0x800 : 0;
+    addr = (((offset + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
+    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
+    }
+    do {
+        fn_80214F44(0x34000000, &sp9, 1);
+    } while (sp9 & 4);
+    val = ((lbl_8056F588 << 0x10) & 0xFF0000) | (((arg1 & 0x1FFF) | 0x1F000000) & ~0xFF0000);
+    do {
+        spC = val;
+    } while (fn_80215068(0xB4000100, &spC, 4) == 0);
+    do {
+        fn_80214F44(0x34000000, &sp8, 1);
+    } while (sp8 & 4);
     OSRestoreInterrupts(level);
     return 0;
 }
