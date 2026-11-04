@@ -1258,12 +1258,12 @@ void *fn_8023A4D0(void *arg0, s32 arg1) {
 
 void fn_8023A5EC(void) {
     M2C_UNK fn_8023BFC4();
-    extern s32 lbl_80454C08;
+    extern s32 lbl_80454C08[];
 
-    if (lbl_80454C08 == 1) {
+    if (lbl_80454C08[0] == 1) {
         fn_8023BFC4();
     }
-    lbl_80454C08 -= 1;
+    lbl_80454C08[0] -= 1;
 }
 
 s32 fn_8023A8AC(void *arg0) {
