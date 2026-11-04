@@ -385,7 +385,7 @@ void *fn_801E40BC(void *arg0, s32 arg1) {
         obj = fn_8035F4FC(obj, arg1);
     }
     M2C_FIELD(arg0, void **, 0) = obj;
-    while (M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x90) == 0) {
+    while (M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x90) != 0) {
         fn_80354900(*(u32 *) 0x800000F8 / 4 / 1000000);
     }
     obj = fn_8000D760(0x150);
