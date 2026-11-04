@@ -2273,6 +2273,12 @@ s32 arg0;
     return arg0;
 }
 
+s32 fn_8023B7B0(M2C_UNK arg0, s32 *arg1) {
+    extern s32 lbl_80454C10[];
+    *arg1 = lbl_80454C10[0];
+    return 0x1E;
+}
+
 #pragma dont_inline on
 void fn_8023BF6C(void) {
     M2C_UNK fn_8023B7A4();
