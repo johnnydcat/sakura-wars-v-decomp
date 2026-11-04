@@ -1014,7 +1014,7 @@ void fn_80175A30(void) {
 
 }
 
-void fn_80175CA0(void *arg0, s32 arg1, s32 arg2) {
+void fn_80175CA0(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     M2C_UNK fn_800605AC(s32);
 
     fn_800605AC(M2C_FIELD(arg0, s32 **, 0x108)[arg2]);
