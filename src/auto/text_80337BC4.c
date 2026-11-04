@@ -164,7 +164,8 @@ typedef struct OSMutexThread {
     u8 pad00[0x2D0];
     s32 priority;
     s32 base;
-    u8 pad2D8[0x1C];
+    u8 pad2D8[0x18];
+    OSMutex *mutex;
     OSMutex *mutexHead;
     OSMutex *mutexTail;
 } OSMutexThread;
