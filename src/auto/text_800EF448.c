@@ -1871,6 +1871,14 @@ void *fn_800F5A4C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800F5AB8(void *arg0) {
+    M2C_UNK fn_80196500(void *);
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x55F3);
+    fn_80196500(arg0);
+}
+
 void fn_800F6AA4(void) {
     M2C_UNK fn_8039E1C8(M2C_UNK);
     fn_8039E1C8(3);
@@ -4336,34 +4344,14 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
 }
 
 void fn_80103B20(void *arg0, void *arg1) {
-    extern void *lbl_8056FF68;
-    extern s32 lbl_8056FF6C;
     s16 v;
-    s32 mask;
-    s32 cur;
-    s32 flag;
-    s32 neg;
-    s32 sum;
-    void *p;
 
     if (arg1 != NULL) {
         M2C_FIELD(arg1, u32 *, 0xAC) &= ~0x200;
         v = M2C_FIELD(arg1, s16 *, 0x78);
         M2C_FIELD(arg1, s16 *, 0x7A) = v;
-        mask = 1 << M2C_FIELD(arg1, s32 *, 0x94);
         M2C_FIELD(arg1, s16 *, 0x7C) = v;
-        p = lbl_8056FF68;
-        cur = M2C_FIELD(p, s32 *, 0x248);
-        if (cur & mask) {
-            flag = lbl_8056FF6C;
-            neg = -mask;
-            if (flag == 0) {
-                sum = neg + cur;
-                if (flag == 0) {
-                    M2C_FIELD(p, s32 *, 0x248) = sum;
-                }
-            }
-        }
+        ClearField248Bits(1 << M2C_FIELD(arg1, s32 *, 0x94));
     }
 }
 
