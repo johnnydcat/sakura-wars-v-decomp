@@ -944,11 +944,13 @@ extern "C" void fn_8015ED9C(void *arg0) {
     s32 idx;
     Model *model;
     void *temp;
+    u32 key;
 
     idx = M2C_FIELD(arg0, s32 *, 0x1C8) * 3 + 7;
     model = M2C_FIELD(arg0, Model ***, 0x60)[idx];
     tag = 0x534C4B43;
-    fn_80164F2C(model, M2C_FIELD(arg0, void ***, 0x60)[6], model->find(__lwbrx(&tag, 0)));
+    key = __lwbrx(&tag, 0);
+    fn_80164F2C(model, M2C_FIELD(arg0, void ***, 0x60)[6], model->find(key));
     fn_80165394(M2C_FIELD(arg0, void ***, 0x60)[6], 0x16, 0, -1, 0.0f, 0.0f);
     temp = M2C_FIELD(arg0, void ***, 0x60)[6];
     M2C_FIELD(temp, u16 *, 0x128) |= 0x4000;
