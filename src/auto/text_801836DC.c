@@ -217,6 +217,27 @@ void fn_80184870(void *arg0) {
     M2C_FIELD(arg0, void **, 0x5C) = NULL;
 }
 
+#pragma dont_inline on
+M2C_UNK fn_801848C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5) {
+    void *fn_8000D760(s32);
+    void fn_80184B1C(s32, s32, s32);
+    void *temp_r3;
+
+    fn_80184B1C(arg0, arg2, arg3);
+    temp_r3 = fn_8000D760(0x14);
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    M2C_FIELD(temp_r3, void **, 0) = M2C_FIELD(arg0, void **, 0x5C);
+    M2C_FIELD(temp_r3, s32 *, 4) = arg1;
+    M2C_FIELD(temp_r3, f32 *, 8) = arg5;
+    M2C_FIELD(temp_r3, s32 *, 0xC) = arg2;
+    M2C_FIELD(temp_r3, s32 *, 0x10) = arg3;
+    M2C_FIELD(arg0, void **, 0x5C) = (void *) temp_r3;
+    return 1;
+}
+#pragma dont_inline off
+
 s32 fn_80184964(void *arg0, s32 arg1, s32 arg2) {
     void *e;
 
