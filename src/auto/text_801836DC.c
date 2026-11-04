@@ -1073,13 +1073,13 @@ void fn_8019ADEC(void) {
 
 void *fn_8019ADFC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
-    M2C_UNK fn_8019A248(void *, s32);
+    M2C_UNK fn_8019A248(s32, s32);
     void fn_8019AEBC(s32);
     extern u8 lbl_80405E40[80];
     extern s32 lbl_8056FF70;
 
     fn_800177E8(arg0, arg1);
-    fn_8019A248((u8 *) arg0 + 0x34, arg2);
+    fn_8019A248((s32) arg0 + 0x34, arg2);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80405E40;
     M2C_FIELD(arg0, void **, 0x34) = lbl_80405E40 + 0x38;
     lbl_8056FF70 = 0;
