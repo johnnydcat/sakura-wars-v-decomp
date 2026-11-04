@@ -522,6 +522,17 @@ void fn_80344240(void *arg0, s32 arg1) {
     M2C_FIELD(p, s32 *, 4) |= 0x10000000;
 }
 
+void fn_80344270(void *arg0, s32 arg1) {
+    void fn_80342930();
+    extern u8 *lbl_80570690;
+    u8 *p;
+
+    p = lbl_80570690 + M2C_FIELD(arg0, s32 *, 0x18) * 0x70;
+    M2C_FIELD(p, s32 *, 0x18) = arg1 < 0 ? 0 : (arg1 > 0x7F ? 0x7F : arg1);
+    fn_80342930(p);
+    M2C_FIELD(p, s32 *, 4) |= 0x40000000;
+}
+
 void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
     f64 fn_80224028(f32);
     f64 fn_80224434();
