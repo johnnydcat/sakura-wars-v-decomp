@@ -10079,8 +10079,8 @@ void fn_8027E31C(void *arg0) {
     }
     if (var_r5 <= 0) {
         var_r5 = M2C_FIELD(temp_r31, s32 *, 0xDB0);
+        temp_r4 = M2C_FIELD(temp_r31, s32 *, 0xDB4);
     }
-    temp_r4 = M2C_FIELD(temp_r31, s32 *, 0xDB4);
     if (var_r3 > 0 && var_r5 > 0) {
         M2C_FIELD(temp_r31, s32 *, 0xDA8) = fn_802865DC(var_r3, temp_r4, var_r5);
         return;
