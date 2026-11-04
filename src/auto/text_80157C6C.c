@@ -971,15 +971,15 @@ s32 fn_8015D498(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
 
 void fn_8015D550(void *arg0, s32 arg1) {
     s32 fn_8015D630(void *, void *);
-    void *base;
     void *c;
     void *d;
     void *a;
     void *b;
+    void *base;
 
     base = M2C_FIELD(arg0, void **, 0x50);
-    b = M2C_FIELD(base, void **, 4);
     a = M2C_FIELD(base, void **, 0);
+    b = M2C_FIELD(base, void **, 4);
     c = M2C_FIELD(base, void **, 8);
     d = M2C_FIELD(base, void **, 0xC);
     if (arg1 != 0 && M2C_FIELD(arg0, s32 *, 0x18) == 2) {
