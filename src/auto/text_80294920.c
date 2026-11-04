@@ -639,7 +639,7 @@ void fn_80299C70(void) {
 }
 
 void fn_80299C80(void *arg0, f32 farg0) {
-    extern f32 lbl_80575024;
+    extern const f32 lbl_80575024;
     f32 var_f1;
 
     var_f1 = farg0;
@@ -650,7 +650,7 @@ void fn_80299C80(void *arg0, f32 farg0) {
 }
 
 void fn_80299CA0(void *arg0, s32 arg1, f32 arg2) {
-    extern f32 lbl_80575024;
+    extern const f32 lbl_80575024;
 
     if (arg2 < lbl_80575024) {
         arg2 = lbl_80575024;
