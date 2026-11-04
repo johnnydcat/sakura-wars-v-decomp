@@ -9,6 +9,8 @@ typedef struct UnkTblEntry {
 
 extern const UnkTblEntry lbl_803BC480[];
 
+M2C_UNK fn_8018CC3C();
+
 #pragma cplusplus on
 struct ActorVt {
     u8 pad[0x10];
@@ -620,9 +622,12 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     void *other;
     void *p;
     void *obj;
+    void *base;
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
     switch (M2C_FIELD(obj, s32 *, 0x94)) {
+    default:
+        break;
     case 0x66:
         if (arg1 != 0x2E) {
             return;
@@ -634,13 +639,9 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
         }
         break;
     }
-    p = (void *) lbl_8056FF88;
+    base = (void *) lbl_8056FF88;
     other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-    if (p != NULL) {
-        p = M2C_FIELD(p, void **, 0x88);
-    } else {
-        p = NULL;
-    }
+    p = base != NULL ? M2C_FIELD(base, void **, 0x88) : NULL;
     if (p != NULL) {
         fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
                     lbl_805723B8, lbl_805723BC, lbl_805723BC);
@@ -5861,6 +5862,19 @@ void fn_8010EA5C(void *arg0) {
     if (!(M2C_FIELD(arg0, s32 *, 4) & 1)) {
         M2C_FIELD(arg0, s32 *, 4) |= 1;
         fn_8010C708(arg0);
+    }
+}
+
+s32 fn_8010EA7C(void *arg0, s32 arg1) {
+    s32 fn_801C8284(void *, s32);
+
+    switch (arg1) {
+    case 10:
+        return 0;
+    case 11:
+        return 0;
+    default:
+        return fn_801C8284(arg0, arg1);
     }
 }
 
