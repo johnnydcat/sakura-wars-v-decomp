@@ -2568,14 +2568,16 @@ void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, 
     u32 count;
     u32 i;
     s32 n;
+    void (*cb)(s32, s32, s32);
 
-    i = 0;
-    n = 0;
+    cb = arg4;
     p = arg1;
     count = (u32) (arg3 * arg2) >> 1;
+    i = 0;
+    n = 0;
     while (i < count) {
-        arg4(arg0, n, *p & 0xF);
-        arg4(arg0, n + 1, (*p >> 4) & 0xF);
+        cb(arg0, n, *p & 0xF);
+        cb(arg0, n + 1, (*p >> 4) & 0xF);
         i++;
         p++;
         n += 2;
@@ -4469,13 +4471,10 @@ s32 fn_803A0DFC(const f32 *arg0) {
     extern const f32 lbl_80575C04;
     u8 r = (s32)(lbl_80575C04 * arg0[0]);
     u8 g = (s32)(lbl_80575C04 * arg0[1]);
-    u8 b;
-    u8 a;
-    u32 color = r | (g << 8);
+    u8 a = (s32)(lbl_80575C04 * arg0[3]);
+    u8 b = (s32)(lbl_80575C04 * arg0[2]);
 
-    a = (s32)(lbl_80575C04 * arg0[3]);
-    b = (s32)(lbl_80575C04 * arg0[2]);
-    return color | ((a << 24) | (b << 16));
+    return r | (g << 8) | ((a << 24) | (b << 16));
 }
 
 u32 fn_803A0E70(u32 arg0, u32 arg1) {
@@ -5661,14 +5660,14 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma auto_inline off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
-    u32 temp_r11;
+    s32 temp_r11;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
         return 0;
     }
     sp8 = *(u16 *)arg1;
     temp_r11 = __lhbrx(&sp8, 0);
-    *arg0 = (f32) (((s32) (temp_r11 & 0x200) >> 3) + ((s32) (temp_r11 & 0x400) >> 5) + (((s32) (temp_r11 & 0x100) >> 1) + ((s32) (temp_r11 & 0x800) >> 7)) + (((temp_r11 >> 9U) & 8) + ((temp_r11 >> 0xBU) & 4) + (((temp_r11 >> 0xFU) & 1) + ((temp_r11 >> 0xDU) & 2))));
+    *arg0 = (f32) (((temp_r11 & 0x200) >> 3) + ((temp_r11 & 0x400) >> 5) + (((temp_r11 & 0x100) >> 1) + ((temp_r11 & 0x800) >> 7)) + (((temp_r11 >> 9) & 8) + ((temp_r11 >> 0xB) & 4) + (((temp_r11 >> 0xF) & 1) + ((temp_r11 >> 0xD) & 2))));
     return 1;
 }
 #pragma pop
@@ -7411,22 +7410,21 @@ void fn_803AD10C(void) {
 #pragma cplusplus on
 extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
     VReader *reader = (VReader *) arg0;
+    s32 i;
 
     if (reader->unk4 == NULL) {
         return 0;
     }
-    while (arg1 != 0) {
+    for (i = arg1; i != 0; i--) {
         switch (M2C_FIELD(reader, s32 *, 0x10)) {
         case 0:
             reader->unk8 += 1;
-            break;
+            continue;
         case 1:
             reader->unk8 += 2;
-            break;
-        default:
-            return 0;
+            continue;
         }
-        arg1--;
+        return 0;
     }
     return VReader_readCurrent(reader);
 }
@@ -7616,6 +7614,53 @@ s32 fn_803AD524(s32 *arg0, u8 *arg1) {
         next = entry[5];
     }
     return n;
+}
+
+u64 fn_803AD7F8(s32 *arg0) {
+    s32 fn_803ADEE8(s32 *, s32 *, s32);
+    union {
+        u64 v;
+        s32 w[2];
+    } ret;
+    u64 none;
+    u64 end;
+    s32 entry[6];
+
+    if (fn_803ADEE8(arg0, entry, *arg0) == 0) {
+        return *(u64 *) fn_803AD26C(&end);
+    }
+    if (entry[0] == 0xC0) {
+        return *(u64 *) fn_803AD26C(&none);
+    }
+    fn_803AD26C(&ret);
+    ret.w[0] = entry[5];
+    ret.w[1] = arg0[1];
+    return ret.v;
+}
+
+u64 fn_803AD9B8(s32 *arg0) {
+    s32 fn_803ADEE8(s32 *, s32 *, s32);
+    union {
+        u64 v;
+        s32 w[2];
+    } ret;
+    u64 none;
+    s32 entry[6];
+    s32 next;
+
+    next = *arg0;
+    for (;;) {
+        if (fn_803ADEE8(arg0, entry, next) == 0) {
+            return *(u64 *) fn_803AD26C(&none);
+        }
+        if (entry[0] == 0xC0) {
+            fn_803AD26C(&ret);
+            ret.w[0] = entry[5];
+            ret.w[1] = arg0[1];
+            return ret.v;
+        }
+        next = entry[5];
+    }
 }
 
 s32 fn_803ADA40(s32 *arg0) {
