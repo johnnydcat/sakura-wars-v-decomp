@@ -32,13 +32,8 @@ static inline u32 swap32(u32 v) {
 
 #pragma use_lmw_stmw on
 void fn_802055AC(void) {
-    u32 spC;
-    u32 sp8;
-
-    spC = 0x41444B41;
-    *(u32 *)(lbl_8040A260 + 0xD4) = __lwbrx(&spC, 0);
-    sp8 = 0x41444B42;
-    *(u32 *)(lbl_8040A260 + 0xF0) = __lwbrx(&sp8, 0);
+    *(u32 *)(lbl_8040A260 + 0xD4) = swap32(0x41444B41);
+    *(u32 *)(lbl_8040A260 + 0xF0) = swap32(0x41444B42);
     s_table.entries[0].v = s_vec0;
     s_table.entries[1].v = s_vec1;
     s_table.entries[2].v = s_vec2;
