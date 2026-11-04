@@ -6911,6 +6911,24 @@ void fn_8010FA74(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+s32 fn_8010FB2C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_8010FC64();
+    void *temp_r3;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return 0;
+    }
+    if (arg1 == 0x1A) {
+        temp_r3 = fn_8001787C(0x74);
+        if (temp_r3 != NULL) {
+            temp_r3 = fn_8010FC64(temp_r3, arg0, arg1, arg2, arg3);
+        }
+        return (s32) temp_r3;
+    }
+    return 0;
+}
+
 void *fn_8010FBC0(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
