@@ -1380,7 +1380,13 @@ void *fn_8000A7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     s32 fn_80010EB0();
     M2C_UNK fn_800177E8();
     extern M2C_UNK lbl_803DCDA0[14];
-    u32 flags;
+    union {
+        u32 word;
+        struct {
+            u32 valid : 1;
+            u32 rest : 31;
+        } bits;
+    } flags;
 
     fn_800177E8(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = lbl_803DCDA0;
@@ -1404,12 +1410,12 @@ void *fn_8000A7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     M2C_FIELD(arg0, s32 *, 0x40) = arg4;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    flags = 0;
     if (arg2 == 0) {
         M2C_FIELD(arg0, s32 *, 0x60) = fn_80010EB0();
     }
-    flags |= 0x80000000;
-    M2C_FIELD(arg0, u32 *, 4) = flags;
+    flags.word = 0;
+    flags.bits.valid = 1;
+    M2C_FIELD(arg0, u32 *, 4) = flags.word;
     return arg0;
 }
 #pragma use_lmw_stmw reset
