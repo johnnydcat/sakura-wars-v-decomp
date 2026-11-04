@@ -23,3 +23,10 @@ void *fn_80091F94(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80092000(void *arg0) {
+    extern f32 lbl_80571A38;
+    s32 temp = M2C_FIELD(arg0, s32 *, 4);
+    M2C_FIELD(arg0, f32 *, 0x94) = lbl_80571A38;
+    M2C_FIELD(arg0, s32 *, 4) = temp & 0xFFFF0000;
+}
+
