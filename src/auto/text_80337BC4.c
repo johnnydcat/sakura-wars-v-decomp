@@ -2954,7 +2954,7 @@ void fn_80350F10(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
 }
 
-s32 fn_80350F70(void *mq, void *msg, s32 flags) {
+s32 fn_80350F70(OSMessageQueue *mq, void *msg, s32 flags) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK OSSleepThread(void *);
@@ -2964,19 +2964,19 @@ s32 fn_80350F70(void *mq, void *msg, s32 flags) {
 
     enabled = OSDisableInterrupts();
 
-    while (M2C_FIELD(mq, s32 *, 0x14) <= M2C_FIELD(mq, s32 *, 0x1C)) {
+    while (mq->msgCount <= mq->usedCount) {
         if (!(flags & 1)) {
             OSRestoreInterrupts(enabled);
             return 0;
         }
-        OSSleepThread(mq);
+        OSSleepThread(&mq->queueSend);
     }
 
-    lastIndex = (M2C_FIELD(mq, s32 *, 0x18) + M2C_FIELD(mq, s32 *, 0x1C)) % M2C_FIELD(mq, s32 *, 0x14);
-    M2C_FIELD(mq, void ***, 0x10)[lastIndex] = msg;
-    M2C_FIELD(mq, s32 *, 0x1C)++;
+    lastIndex = (mq->firstIndex + mq->usedCount) % mq->msgCount;
+    mq->msgArray[lastIndex] = msg;
+    mq->usedCount++;
 
-    fn_803545C0((M2C_UNK *) ((u8 *)mq + 8));
+    fn_803545C0((M2C_UNK *) &mq->queueReceive);
 
     OSRestoreInterrupts(enabled);
     return 1;
