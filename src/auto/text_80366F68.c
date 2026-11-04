@@ -3180,6 +3180,23 @@ void *fn_803751E4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_80375250(void *arg0) {
+    M2C_UNK fn_8022B7E4(s32);
+    void fn_80375EC0(void);
+    s32 handle;
+
+    handle = M2C_FIELD(arg0, s32 *, 0x88);
+    if (handle != 0) {
+        fn_8022B7E4(handle);
+        M2C_FIELD(arg0, s32 *, 0x88) = 0;
+        M2C_FIELD(arg0, s32 *, 0x84) = 1;
+        M2C_FIELD(arg0, s16 *, 0x16) = 0;
+        fn_80375EC0();
+        return 1;
+    }
+    return 0;
+}
+
 s32 fn_80375474(void) {
     return 1;
 }
