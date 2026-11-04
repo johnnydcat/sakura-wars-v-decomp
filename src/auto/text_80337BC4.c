@@ -1616,6 +1616,30 @@ void *fn_80355070(void *arg0) {
     return temp_r29;
 }
 
+void fn_80355370(void) {
+    void OSPanic(const char *, s32, const char *, ...);
+    s32 fn_8033C800(s32, u32, void *, u32, void *, u32);
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK ICFlashInvalidate();
+    extern s32 StmReady_80570794;
+    extern s32 StmImDesc_80570798;
+    extern char lbl_804352C0[];
+    extern char lbl_804352CC[];
+    extern s32 lbl_804EEDA0[];
+    extern u8 lbl_804EEDC0[];
+
+    *(volatile u16 *)0xCC002002 = 0;
+    if (StmReady_80570794 == 0) {
+        OSPanic(lbl_804352C0, 0x15C, lbl_804352CC);
+    }
+    lbl_804EEDA0[0] = 0;
+    fn_8033C800(StmImDesc_80570798, 0x2003, lbl_804EEDA0, 0x20, lbl_804EEDC0, 0x20);
+    OSDisableInterrupts();
+    ICFlashInvalidate();
+    while (1) {
+    }
+}
+
 s32 fn_803555F0(void) {
     extern s32 StmVdInUse_805707A4;
     StmVdInUse_805707A4 = 0;
@@ -1719,7 +1743,7 @@ void __OSPlayTimeAlarmExpired(void) {
 }
 
 #pragma push
-#pragma peephole off
+#pragma global_optimizer off
 void __init_user(void) {
     void __init_cpp(void);
 
@@ -1749,18 +1773,16 @@ void exit(s32 status) {
 s32 __PADDisableRecalibration(s32 disable) {
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
-    s32 enabled;
     u8 flags;
-    u8 *p;
+    s32 enabled;
     s32 prev;
 
-    p = (u8 *) 0x800030E3;
     enabled = OSDisableInterrupts();
-    flags = *p;
-    prev = (flags & 0x40) >> 6;
-    *p = flags & ~0x40;
+    flags = *(u8 *) 0x800030E3;
+    *(u8 *) 0x800030E3 = flags & ~0x40;
+    prev = (flags & 0x40) ? 1 : 0;
     if (disable != 0) {
-        *p |= 0x40;
+        *(u8 *) 0x800030E3 |= 0x40;
     }
     OSRestoreInterrupts(enabled);
     return prev;
@@ -2733,9 +2755,9 @@ void fn_8035E7B8(void *arg0, void *arg1, void *arg2, s32 arg3) {
 }
 
 void fn_8035E834(M2C_UNK arg0, void *arg1) {
-    M2C_UNK fn_8035E814(f32, f32, f32);
+    void fn_8035E814(void *, f32, f32, f32);
 
-    fn_8035E814(M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8));
+    fn_8035E814((void *)arg0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8));
 }
 
 void fn_8035E844(const void *arg0, void *arg1) {
