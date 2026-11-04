@@ -6,6 +6,20 @@ volatile u32 __IPCRegs[8] : 0xCD000000;
 
 extern u8 Scb_804EE300[84];
 
+typedef struct OSMutex {
+    u8 queue[8];
+    void *thread;
+    s32 count;
+    struct OSMutex *next;
+    struct OSMutex *prev;
+} OSMutex;
+
+typedef struct OSMutexThread {
+    u8 pad00[0x2F4];
+    OSMutex *mutexHead;
+    OSMutex *mutexTail;
+} OSMutexThread;
+
 void fn_80338820(void *arg0, s32 arg1);
 void fn_80338860(void *arg0, s32 arg1);
 void fn_803388A0(void *arg0, s32 arg1);
@@ -581,6 +595,8 @@ void fn_8033B2B0(ModNode *node, ModHeader *hdr, s32 arg2, s32 arg3, s32 arg4) {
     ModPush(node);
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_8033B340(ModNode *arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -601,7 +617,7 @@ void fn_8033B340(ModNode *arg0) {
     OSRestoreInterrupts(level);
     fn_803398D0(arg0->unk14);
 }
-
+#pragma pop
 s32 fn_8033B530(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
@@ -1173,7 +1189,7 @@ void fn_803482B0(char *dst, const char *path) {
         return;
     }
     for (i = strlen(path) - 1; i >= 0; i--) {
-        if (((const u8 *) path)[i] == '/') {
+        if ((s32) ((const u8 *) path)[i] == '/') {
             break;
         }
     }
