@@ -1338,6 +1338,14 @@ s32 fn_8036FD00(void *arg0) {
     return 0;
 }
 
+void fn_8036FD1C(void *arg0, s32 arg1) {
+    f32 fn_80397FB0(void **, s32);
+
+    M2C_FIELD(arg0, s32 *, 0x74) = 1;
+    M2C_FIELD(arg0, s32 *, 0x70) = arg1;
+    M2C_FIELD(arg0, f32 *, 0x6C) = fn_80397FB0((void **) ((s8 *) arg0 + 0x3C), arg1);
+}
+
 f32 fn_8036FD5C(void *arg0) {
     extern f32 lbl_80575768;
     f32 fn_80397FB0(void **, s32);
