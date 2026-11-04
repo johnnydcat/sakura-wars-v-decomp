@@ -1050,7 +1050,8 @@ u16 fn_803429F0(s32 arg0) {
     if (arg0 >= 0x3C) {
         return 0xFF64;
     }
-    return lbl_80426B88.pad0[arg0 + 0x388];
+    arg0 += 0x388;
+    return lbl_80426B88.pad0[arg0];
 }
 
 void fn_80344220(void *arg0) {
