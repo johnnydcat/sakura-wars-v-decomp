@@ -16607,6 +16607,28 @@ void *fn_80146298(void *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+void fn_8014638C(void *arg0) {
+    M2C_UNK fn_801A5B18(void *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32);
+    extern f32 lbl_80572EE0;
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x34);
+    switch (temp_r4) {
+    case 0:
+        M2C_FIELD(arg0, s32 *, 0x34) = temp_r4 + 1;
+        /* fallthrough */
+    case 1:
+        fn_801A5B18(M2C_FIELD(arg0, void **, 0x2C), 4, 0, 0, 1, lbl_80572EE0);
+        M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34) + 1;
+        return;
+    case 2:
+        if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x400), s32 *, 4) & 0x08000000) {
+            M2C_FIELD(arg0, s32 *, 4) |= 0x08000000;
+        }
+        return;
+    }
+}
+
 void fn_80146428(void) {
 
 }
