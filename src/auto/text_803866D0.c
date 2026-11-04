@@ -32,6 +32,9 @@ struct VNode : VNodeBase {
     virtual void vfunc10();
     virtual void onRemove();
 };
+inline s32 VNode_isHidden(s32 node) {
+    return M2C_FIELD(node, u32 *, 0x18) & 0x04000000;
+}
 #pragma cplusplus reset
 
 typedef struct StrIter {
