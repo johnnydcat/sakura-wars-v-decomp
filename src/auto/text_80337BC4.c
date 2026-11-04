@@ -1587,6 +1587,20 @@ void fn_803479D0(s32 arg0, void *arg1) {
     M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
 }
 
+#pragma push
+#pragma auto_inline off
+s32 fn_80347A50(void *arg0, void *arg1) {
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized();
+    s32 fn_80347870(void *, void *, s32, s32, s32);
+
+    if (nandIsInitialized() != 0) {
+        return nandConvertErrorCode(fn_80347870(arg0, arg1, 0, 0, 1));
+    }
+    return -0x80;
+}
+#pragma pop
+
 void fn_80348090(s32 arg0, void *arg1) {
     s32 nandConvertErrorCode();
     if (arg0 == 0) {
