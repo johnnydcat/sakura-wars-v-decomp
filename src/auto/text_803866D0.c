@@ -1088,8 +1088,8 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
 s32 fn_803930D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *fn_80392BF8(s32);
     void fn_8039EBFC();
-    void *p;
     s32 size;
+    void *p;
 
     size = arg3 * arg2;
     p = fn_80392BF8(arg4);
