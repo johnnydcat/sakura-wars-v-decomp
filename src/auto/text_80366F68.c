@@ -2504,6 +2504,31 @@ s32 fn_80372408(void) {
     return lbl_80570A30;
 }
 
+#pragma dont_inline on
+s32 fn_80372410(s32 arg0, s32 arg1) {
+    void *fn_8000D760(s32);
+    M2C_UNK fn_8036A57C(s32, s32);
+    void *fn_80372504(void *, s32, s32);
+    extern s32 lbl_80570A30;
+    void *var_r3;
+
+    if (lbl_80570A30 != 0) {
+        fn_8036A57C(3, 0x34);
+        return 0;
+    }
+    var_r3 = fn_8000D760(0x20);
+    if (var_r3 != NULL) {
+        var_r3 = fn_80372504(var_r3, arg0, arg1);
+    }
+    lbl_80570A30 = (s32)var_r3;
+    if (var_r3 != NULL) {
+        return 1;
+    }
+    fn_8036A57C(4, 0x35);
+    return 0;
+}
+#pragma dont_inline reset
+
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8036A57C(s32, s32);
 extern "C" s32 fn_803724A4(void) {
