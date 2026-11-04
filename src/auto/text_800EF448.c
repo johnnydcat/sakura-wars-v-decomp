@@ -12102,7 +12102,7 @@ void fn_8012BC2C(s32 arg0) {
 }
 
 void fn_8012BC34(s32 arg0) {
-    M2C_UNK fn_8012BA7C(s32);
+    void fn_8012BA7C();
     fn_8012BA7C(arg0 - 0x34);
 }
 
