@@ -204,6 +204,17 @@ static inline void LoadVec3_8005F2E4(void *self, f32 *p) {
     M2C_FIELD(self, s32 *, 0) |= 0x10000000;
 }
 
+static inline void SetColorBE_800511A0(s32 h, f32 *p) {
+    M2C_UNK fn_803629D4(s32, f32 *);
+    f32 color[4];
+
+    color[0] = SwapF32p_8004747C(&p[0]);
+    color[1] = SwapF32p_8004747C(&p[1]);
+    color[2] = SwapF32p_8004747C(&p[2]);
+    color[3] = SwapF32p_8004747C(&p[3]);
+    fn_803629D4(h, color);
+}
+
 static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[0] = x;
     dst[1] = y;
