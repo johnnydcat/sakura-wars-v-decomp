@@ -2087,6 +2087,20 @@ void fn_80314850(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) *arg1;
 }
 
+void fn_80314860(void *arg0, u32 arg1) {
+    extern void *__GXData;
+    u32 v = M2C_FIELD(arg0, u32 *, 0xC);
+
+    *(volatile u8 *) 0xCC008000 = 0x10;
+    *(volatile u32 *) 0xCC008000 = (((31 - __cntlzw(arg1)) & 7) << 4) + 0x600 | 0xF0000;
+    *(volatile u32 *) 0xCC008000 = 0;
+    *(volatile u32 *) 0xCC008000 = 0;
+    *(volatile u32 *) 0xCC008000 = 0;
+    *(volatile u32 *) 0xCC008000 = v;
+    __psq_st0((void *) 0xCC008000, __psq_l0((u8 *) arg0 + 0x10, 0), 0);
+    M2C_FIELD(__GXData, u16 *, 2) = 1;
+}
+
 M2C_UNK fn_80314AA0(M2C_UNK arg0) {
     extern void *__GXData;
     void *gx = __GXData;
@@ -3064,6 +3078,12 @@ void fn_8031B9B0(void) {
 
     fn_8031C140();
     fn_80323E10();
+}
+
+u8 fn_8031B9E0(void) {
+    M2C_UNK fn_8031C140(void);
+
+    return M2C_FIELD(fn_8031C140(), u8 *, 0x90);
 }
 
 void fn_8031BA10(s32 arg0, s32 arg1, s32 arg2) {
