@@ -7511,11 +7511,31 @@ M2C_UNK fn_801AB88C(void *arg0, s32 arg1) {
     }
 }
 
-s32 fn_801AC2D0(void *arg0, ReqA *arg1, ReqB *arg2) {
+s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2) {
+    s32 fn_800629C8(void *, void *, s32);
+    typedef struct { s32 a, b, c, d, e, f, g, h; } A;
+    typedef struct { s32 a, b, c, d, e, f, g, h; f32 i; } B;
+    struct {
+        A a;
+        u8 pad[0x20];
+        s32 type;
+        B b;
+        u8 pad2[0x1C];
+        s32 one;
+    } req;
+    A ta;
+    B tb;
+
     if (arg1 == NULL || arg2 == NULL) {
         return 0;
     }
-    return postReq(*arg1, *arg2);
+    ta = *(A *) arg1;
+    tb = *(B *) arg2;
+    req.a = ta;
+    req.type = 4;
+    req.b = tb;
+    req.one = 1;
+    return fn_800629C8(&req.b, &req.a, 0);
 }
 
 void fn_801AC3BC(void *arg0, struct V4 *arg1, void *arg2) {
@@ -11320,7 +11340,7 @@ void fn_801C8D20(s32 arg0) {
     fn_800EF798(arg0 - 0x34);
 }
 
-M2C_UNK fn_801CAC58(void *arg0) {
+void fn_801CAC58_tmp(void *arg0) {
     M2C_UNK fn_801C8D28(void *);
     M2C_UNK fn_801CAD48(s32, s32, M2C_UNK, M2C_UNK, M2C_UNK);
     struct V4 v;
