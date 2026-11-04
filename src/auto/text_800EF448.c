@@ -6033,9 +6033,9 @@ void fn_80104DBC(s32 arg0, s32 arg1) {
     fn_80104CC4((void *)(arg0 - 0x34), arg1);
 }
 
-void fn_80104DC4(s32 arg0) {
-    M2C_UNK fn_80104A60(s32);
-    fn_80104A60(arg0 - 0x34);
+void fn_80104DC4(s32 arg0, s32 arg1) {
+    void fn_80104A60(void *, s32);
+    fn_80104A60((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_80104DCC(s32 arg0, s32 arg1) {
