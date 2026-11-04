@@ -44,7 +44,7 @@ s32 fn_801FB870(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0xAC) & (1 << arg1);
 }
 
-void fn_801FC23C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void fn_801FC23C(Holder801F *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_8036FD1C(s32);
     s32 fn_8036FEC8(s32, s32, s32);
     void fn_800B6BC4(void *, void *);
@@ -54,12 +54,12 @@ void fn_801FC23C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x48);
     fn_8036FD1C(obj);
     obj = fn_8036FEC8(obj, arg1, arg2);
-    fn_800B6BC4(((void **)((u8 *)arg0 + 0x3C))[arg3], ((void **)((u8 *)arg0 + 0x3C))[arg4]);
-    M2C_FIELD(((void **)((u8 *)arg0 + 0x3C))[arg3], s32 *, 0xDC) = obj;
+    fn_800B6BC4(arg0->items[arg3], arg0->items[arg4]);
+    M2C_FIELD(arg0->items[arg3], s32 *, 0xDC) = obj;
     if (arg5 > -1) {
-        M2C_FIELD(((void **)((u8 *)arg0 + 0x3C))[arg3], s32 *, 0xE8) = arg5;
+        M2C_FIELD(arg0->items[arg3], s32 *, 0xE8) = arg5;
     }
-    M2C_FIELD(((void **)((u8 *)arg0 + 0x3C))[arg3], f32 *, 0x11C) = lbl_805745CC;
+    M2C_FIELD(arg0->items[arg3], f32 *, 0x11C) = lbl_805745CC;
 }
 
 s32 fn_801FC2E4(void *arg0, s32 arg1) {
