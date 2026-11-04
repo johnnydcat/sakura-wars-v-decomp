@@ -191,7 +191,7 @@ void fn_802945E0(void *arg0, s32 arg1) {
     }
     end = list + 1;
     for (node = M2C_FIELD(list, void **, 4); node != end; node = M2C_FIELD(node, void **, 0)) {
-        (*M2C_FIELD(M2C_FIELD(node, void **, -4), void (**)(void *), 0x10))((u8 *) node - 4);
+        ListObj802945_release((u8 *) node - 4);
     }
     fn_802B18E0(list);
     switch (arg1) {
