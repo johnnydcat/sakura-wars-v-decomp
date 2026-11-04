@@ -87,6 +87,11 @@ void fn_80337E90(s32 arg0) {
     lbl_804E7498[0] = arg0;
 }
 
+s32 fn_803394C0(s32 arg0) {
+    extern s8 lbl_804E7438[96];
+    return lbl_804E7438[arg0];
+}
+
 void fn_803396B0(void) {
     extern s32 lbl_804E7AEC[8];
     extern s32 lbl_804E7FB0[8];
@@ -637,16 +642,23 @@ void OSRegisterVersion(const char *id) {
     OSReport("%s\n", id);
 }
 
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
 char *fn_8034AC50(void) {
     extern s32 __OSInIPL;
     extern char *lbl_8056F910;
     extern char lbl_805706E0[8];
     char *code = (char *)0x80003194;
+    char c;
 
     if (__OSInIPL != 0) {
         code = lbl_8056F910;
-    } else if (*(char *)0x80003194 < '0' || (*(char *)0x80003194 > '9' && *(char *)0x80003194 < 'A') || *(char *)0x80003194 > 'Z') {
-        code = (char *)0x80003180;
+    } else {
+        c = *(char *)0x80003194;
+        if (c < '0' || (c > '9' && c < 'A') || c > 'Z') {
+            code = (char *)0x80003180;
+        }
     }
     lbl_805706E0[0] = code[0];
     lbl_805706E0[1] = code[1];
@@ -655,7 +667,7 @@ char *fn_8034AC50(void) {
     lbl_805706E0[4] = 0;
     return lbl_805706E0;
 }
-
+#pragma pop
 u8 fn_8034ACE0(void) {
     extern s32 __OSInIPL;
     if ((s32) __OSInIPL != 0) {
@@ -864,11 +876,8 @@ s32 __OSSyncSram(void) {
 
 u16 fn_80352DD0(s32 arg0) {
     M2C_UNK UnlockSram(s32, s32);
-    u8 *sram = LockSramEx();
-    u16 value;
+    u16 value = M2C_FIELD(LockSramEx() + arg0 * 2, u16 *, 0x1C);
 
-    sram += arg0 * 2;
-    value = M2C_FIELD(sram, u16 *, 0x1C);
     UnlockSram(0, 0x14);
     return value;
 }
