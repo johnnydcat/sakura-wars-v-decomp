@@ -7166,30 +7166,28 @@ void fn_8026FB2C(void *arg0) {
 
 }
 
-void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
-    s32 temp_r8;
-    void *p;
+void fn_8027000C(Unk74Sub *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
+    Unk74Sub *p;
 
-    temp_r8 = arg3 * 0x74;
-    p = (u8 *) arg0 + temp_r8;
-    M2C_FIELD(p, s32 *, 0x0) = 2;
-    M2C_FIELD(p, s32 *, 0x4) = arg2[arg3] != 0;
-    M2C_FIELD(p, s32 *, 0x8) = 0;
-    M2C_FIELD(p, s32 *, 0xC) = 0;
-    M2C_FIELD(p, s32 *, 0x4C) = 9;
-    M2C_FIELD(p, s32 *, 0x50) = 9;
-    M2C_FIELD(p, s32 *, 0x10) = arg1[arg3];
-    M2C_FIELD(p, s32 *, 0x14) = arg2[arg3];
-    M2C_FIELD(p, s32 *, 0x18) = 0;
-    M2C_FIELD(p, s32 *, 0x1C) = 0;
-    M2C_FIELD(p, s32 *, 0x20) = 0;
-    M2C_FIELD(p, s32 *, 0x24) = 0;
-    M2C_FIELD(p, s32 *, 0x28) = 0;
-    M2C_FIELD(p, s32 *, 0x2C) = 0;
-    M2C_FIELD(p, s32 *, 0x30) = 0;
-    M2C_FIELD(p, s32 *, 0x34) = 0;
-    M2C_FIELD(p, s32 *, 0x38) = 0;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
+    p = &arg0[arg3];
+    p->unk0 = 2;
+    p->unk4 = arg2[arg3] != 0;
+    p->unk8 = 0;
+    p->unkC[0].unk0 = 0;
+    p->unkC[4].unk0 = 9;
+    p->unkC[4].unk4 = 9;
+    p->unkC[0].unk4 = arg1[arg3];
+    p->unkC[0].unk8 = arg2[arg3];
+    p->unkC[0].unkC = 0;
+    p->unkC[1].unk0 = 0;
+    p->unkC[1].unk4 = 0;
+    p->unkC[1].unk8 = 0;
+    p->unkC[1].unkC = 0;
+    p->unkC[2].unk0 = 0;
+    p->unkC[2].unk4 = 0;
+    p->unkC[2].unk8 = 0;
+    p->unkC[2].unkC = 0;
+    p->unkC[3].unk0 = 0;
 }
 
 s32 fn_8027023C(Unk74Owner *arg0) {
@@ -7485,6 +7483,23 @@ void fn_80271E0C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x90) = 0;
+}
+
+void fn_802721A0(void *arg0) {
+    void *fn_80282778(s32, s32, void *);
+    void fn_80272210(void *, void *);
+    void fn_8028280C(void *);
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    u8 buffer[0x20];
+    void *temp_r3;
+
+    temp_r3 = fn_80282778((s32) arg0 + 0x94, M2C_FIELD(arg0, s32 *, 0x90), buffer);
+    if (temp_r3 == NULL) {
+        fn_80272BE8(0, 0xFF000232);
+        return;
+    }
+    fn_80272210(temp_r3, arg0);
+    fn_8028280C(temp_r3);
 }
 
 s32 fn_80272868(void *arg0) {
