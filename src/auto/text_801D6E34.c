@@ -8,6 +8,10 @@ struct ObjBase {
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
+struct VOwner {
+    u8 pad[0xF0];
+    u8 sub[0x10];
+};
 struct VObj : ObjBase {
     virtual void v0();
     virtual void v1();
@@ -364,8 +368,8 @@ extern "C" M2C_UNK fn_801D7ACC(void *arg0) {
         p->destroy();
         M2C_FIELD(arg0, void **, 0xEC) = NULL;
     }
-    fn_80011F78((u8 *)arg0 + 0xF0);
-    fn_800121FC((u8 *)arg0 + 0xF0);
+    fn_80011F78(&M2C_FIELD(arg0, u8 *, 0xF0));
+    fn_800121FC(&M2C_FIELD(arg0, u8 *, 0xF0));
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
 #pragma cplusplus reset
