@@ -13684,10 +13684,7 @@ s32 fn_8005F2DC(void) {
 }
 
 void fn_8005F2E4(void *arg0) {
-    f32 *p = M2C_FIELD(arg0, f32 **, 0x2C);
-
-    SetVec4_80031B38((char *) arg0 + 0x38, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), 1.0f);
-    M2C_FIELD(arg0, s32 *, 0) |= 0x10000000;
+    LoadVec3_8005F2E4(arg0, M2C_FIELD(arg0, f32 **, 0x2C));
 }
 
 #pragma dont_inline on
