@@ -5588,6 +5588,18 @@ s32 fn_80363A2C(void *arg0) {
     return 1;
 }
 
+s32 fn_80363CF0(void *arg0) {
+    M2C_UNK fn_803861A4(M2C_UNK);
+    M2C_UNK fn_80387F74(void *, s32, s32);
+    M2C_UNK fn_80387F7C(void *, s32);
+    u8 sp8[0x10];
+
+    fn_80387F74(sp8, *M2C_FIELD(arg0, s32 **, 8), 2);
+    fn_80387F7C(sp8, 2);
+    fn_803861A4(2);
+    return 1;
+}
+
 s32 fn_80363DDC(s32 arg0) {
     s32 shift = 0;
     s32 value = arg0;
