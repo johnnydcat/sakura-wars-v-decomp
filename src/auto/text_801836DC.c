@@ -3976,7 +3976,7 @@ s32 *fn_801C116C(void *arg0) {
 
 s32 fn_801C1198(void *arg0) {
     if (M2C_FIELD(arg0, u32 *, 0x45C) <= 2U) {
-        return (s32) fn_801C116C(arg0) + (M2C_FIELD(arg0, s32 *, 0x45C) * 0x24) + 4;
+        return (s32) ((u8 *) fn_801C116C(arg0) + (M2C_FIELD(arg0, s32 *, 0x45C) * 0x24) + 4);
     }
     return 0;
 }
