@@ -1246,6 +1246,17 @@ s32 fn_800A8FE0(void *arg0) {
     }
 }
 
+s32 *fn_800A90C8(s32 *arg0, s32 *arg1) {
+    s32 fn_800A9120();
+    s32 fn_800A91A0();
+
+    if (arg0 != arg1) {
+        M2C_FIELD(arg0, u16 *, 4) = M2C_FIELD(arg1, u16 *, 4);
+        *arg0 = fn_800A9120(arg0, fn_800A91A0(arg1, *arg1));
+    }
+    return arg0;
+}
+
 #pragma dont_inline on
 s32 fn_800A9120(const void *arg0, s32 arg1) {
     u32 fn_802158B4(f32);
