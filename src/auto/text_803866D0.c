@@ -2231,9 +2231,15 @@ M2C_UNK fn_8039E37C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80346350(void *, f32, f32, f32);
     M2C_UNK fn_80345F70(M2C_UNK, M2C_UNK, M2C_UNK);
     u8 sp8[0x30];
+    f32 z;
+    f32 y;
+    f32 x;
 
     if (arg1 != 0) {
-        fn_80346350(sp8, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8));
+        z = M2C_FIELD(arg1, f32 *, 8);
+        y = M2C_FIELD(arg1, f32 *, 4);
+        x = M2C_FIELD(arg1, f32 *, 0);
+        fn_80346350(sp8, x, y, z);
         fn_80345F70(arg0, (M2C_UNK) sp8, arg0);
     }
 }
