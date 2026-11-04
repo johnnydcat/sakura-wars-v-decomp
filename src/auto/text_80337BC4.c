@@ -2788,12 +2788,10 @@ M2C_UNK __OSLaunchMenu(void) {
     if (count != 1) {
         goto end;
     }
-    if (rc == 0) {
-        goto ok;
-    } else {
+    if (rc != 0) {
+        LaunchMenuTrace();
         goto end;
     }
-ok:
     views = ((void *(*)(u32, u32)) OSAllocFromMEM1ArenaLo)(((count * 0xD8) + 0x1F) & ~0x1F, 0x20);
     rc = fn_8030CB50(0x100000002ULL, views, &count);
     if (rc != 0) {
@@ -2803,9 +2801,9 @@ ok:
     if (rc != 0) {
         goto end;
     }
-wait:
-    ;
-    goto wait;
+    LaunchMenuTrace();
+    while (1) {
+    }
 end:
     return;
 }
@@ -5925,6 +5923,38 @@ s32 fn_8035EB68(void *arg0, void *arg1) {
         fn_803A15EC(sp8, a->mtx);
         a->unkF0 = lbl_80575600 * -sp8[2];
         a->unkF4 = 1;
+        ret = 1;
+    }
+    return ret;
+}
+
+s32 fn_8035EC28(void *arg0, void *arg1) {
+    f32 fn_8035F118(void *);
+    M2C_UNK fn_8035EE54();
+    M2C_UNK fn_8039E2A8(void *, void *, void *);
+    s32 fn_803A1360(void *, s32);
+    M2C_UNK fn_803A1454(void *);
+    M2C_UNK fn_803A1458(void *, void *);
+    M2C_UNK fn_803A1744(void *, void *);
+    u8 sp8[0x30];
+    u8 sp38[0x60];
+    s32 ret = 0;
+    void *p;
+
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x20000000) && (M2C_FIELD(arg1, u32 *, 4) & 0x20000000)) {
+        if (fn_803A1360(sp38, 0) == 0) {
+            fn_8036A57C(3, 0x4B);
+            return 0;
+        }
+        M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+        fn_8035EE54(arg0);
+        fn_8035F118(arg1);
+        fn_803A1744(sp38, (u8 *) arg1 + 0x3C);
+        fn_803A1458(sp8, sp38);
+        fn_803A1454(sp38);
+        p = (u8 *) arg0 + 0x90;
+        fn_8039E2A8(p, sp8, p);
+        M2C_FIELD(arg0, s32 *, 0xF4) = 0;
         ret = 1;
     }
     return ret;
