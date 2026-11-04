@@ -97,6 +97,27 @@ s32 fn_8014BF38(void *arg0, s32 arg1, ...) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8014C264(void *arg0) {
+    s32 zero;
+    s32 off;
+    s32 i;
+
+    zero = 0;
+    for (i = 0, off = 0; i < M2C_FIELD(arg0, s32 *, 0x74); off += 4, i++) {
+        if (*(DelObj8014 **)(M2C_FIELD(arg0, u8 **, 0x70) + off) != NULL) {
+            delete *(DelObj8014 **)(M2C_FIELD(arg0, u8 **, 0x70) + off);
+            *(s32 *)(M2C_FIELD(arg0, u8 **, 0x70) + off) = zero;
+        }
+    }
+    if (M2C_FIELD(arg0, void **, 0x70) != NULL) {
+        fn_8000D82C(M2C_FIELD(arg0, void **, 0x70));
+        M2C_FIELD(arg0, void **, 0x70) = NULL;
+    }
+    M2C_FIELD(arg0, s32 *, 0x74) = 0;
+}
+#pragma cplusplus off
+
 #pragma dont_inline off
 
 void fn_8014C318(s32 arg0) {
@@ -470,10 +491,39 @@ void fn_80151944(void *arg0) {
     }
 }
 
+s32 fn_80153260(void *arg0, void *arg1) {
+    s32 result;
+    u32 i;
+    void *item;
+
+    result = 0;
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x348); i++) {
+        item = M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x1B8);
+        if ((M2C_FIELD(item, s32 *, 0x54) & 0x2000) && M2C_FIELD(item, void **, 0x90) == M2C_FIELD(arg1, void **, 0x90)) {
+            result = 1;
+            break;
+        }
+    }
+    return result;
+}
+
 s32 fn_801532AC(void *arg0) {
     s32 fn_80153568(void *, s32);
 
     return fn_80153568(arg0, M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x344) * 4, s32 *, 0x1B8)) >= 0;
+}
+
+s32 fn_801532E4(void *arg0) {
+    void *obj;
+
+    obj = M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x344) * 4, void **, 0x1B8);
+    if (obj == NULL) {
+        return 0;
+    }
+    if (!isUnset(M2C_FIELD(obj, s32 *, 0x94))) {
+        return 0;
+    }
+    return ((u32) M2C_FIELD(obj, s32 *, 0x60) >> 3) & 1;
 }
 
 #pragma cplusplus on
@@ -481,19 +531,19 @@ extern "C" void fn_80153488(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
-        return;
+        break;
     case 1:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
-        return;
+        break;
     case 2:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
-        return;
+        break;
     case 3:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
-        return;
+        break;
     case 4:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
-        return;
+        break;
     }
 }
 #pragma cplusplus off
