@@ -21,7 +21,7 @@ typedef struct Unk80065930 {
     Unk80065930Pair unk4;
 } Unk80065930;
 
-#define ABDA_SWAP32(x) ((((((x) >> 8) & 0xFF00) | ((x) >> 24))) | ((((x) << 8) & 0xFF0000) | ((x) << 24)))
+#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 #define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
 
 typedef struct Unk8000D224Sub {
@@ -307,6 +307,21 @@ s32 fn_8000C2C4(void) {
         return 0;
     }
     return M2C_FIELD((void *) lbl_8056FC30, s32 *, 0x78) == 3;
+}
+
+s32 fn_8000C308(void) {
+    s32 fn_8000C10C(void);
+    s32 fn_8000C190(void);
+    s32 fn_8000C1C8(void);
+    M2C_UNK fn_8000BECC();
+
+    if (fn_8000C10C() == 0) {
+        if (fn_8000C1C8() == 0 || fn_8000C190() != 0) {
+            return 1;
+        }
+        fn_8000BECC();
+    }
+    return 0;
 }
 
 s32 fn_8000C3A8(void) {
