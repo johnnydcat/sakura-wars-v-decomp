@@ -966,6 +966,7 @@ void fn_8033AB50(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 3;
 }
 
+#pragma dont_inline on
 M2C_UNK fn_8033AB60(s32 arg0) {
     extern s32 lbl_804E7AEC[8];
     void fn_803387F0(void *);
@@ -5028,6 +5029,45 @@ s32 __OSWriteExpiredFlagIfSet(void) {
     if (__OSExpireSetExpiredFlag != 0) {
         return fn_80356A50();
     }
+    return 0;
+}
+
+s32 fn_80356B90(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_802D3430(s32);
+    void fn_802BB4A0(void);
+    void fn_80355470(s32, u32, u32);
+    void fn_802BC5F0(s32);
+    void fn_802BC460(void);
+    void fn_80356890(void);
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern void *lbl_805707E8;
+    u8 buf[0x494] __attribute__((aligned(32)));
+    u32 i;
+    u32 level;
+    s32 intr;
+
+    lbl_805707E8 = buf;
+    memset(buf, 0, 0x494);
+    *(s32 *)((u8 *)lbl_805707E8 + 0x490) = fn_802D3430((s32)fn_80356890);
+    for (i = 0; i < 20; i++) {
+        level = i / 5 + 1;
+        if (level > 7) {
+            level = 7;
+        }
+        fn_802BB4A0();
+        fn_80355470(1, level, level);
+    }
+    fn_802D3430(0);
+    fn_802BC5F0(1);
+    fn_802BC460();
+    intr = OSDisableInterrupts();
+    if (__OSExpireSetExpiredFlag != 0) {
+        fn_80356A50();
+    }
+    OSRestoreInterrupts(intr);
+    OSReturnToMenu();
     return 0;
 }
 
