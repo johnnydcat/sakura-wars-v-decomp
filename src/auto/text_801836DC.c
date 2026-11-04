@@ -204,7 +204,13 @@ static inline void *GetUnk88(void) {
 s32 fn_80161720(void *, s32);
 
 static inline s32 InRange(s32 value, s32 min, s32 max) {
-    return value >= min && value <= max;
+    if (value < min) {
+        return 0;
+    }
+    if (value > max) {
+        return 0;
+    }
+    return 1;
 }
 
 static inline s32 IsAtIndex(void *arg0, s32 arg1) {
@@ -2387,15 +2393,17 @@ extern "C" void *fn_80192BB8(void *arg0) {
     extern u8 lbl_80405854[];
     extern s32 lbl_8056FF48;
     extern f32 lbl_80573420;
+    u8 *vtbl;
     s32 zero;
 
     fn_801BE204(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80405854;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_80405854 + 0x38;
+    vtbl = lbl_80405854;
+    zero = 0;
+    M2C_FIELD(arg0, u8 **, 0x10) = vtbl;
+    M2C_FIELD(arg0, u8 **, 0x34) = vtbl + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x59525344;
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
     lbl_8056FF48 = (s32) arg0;
-    zero = 0;
     M2C_FIELD(arg0, s32 *, 0x60) = zero;
     M2C_FIELD(arg0, s32 *, 0x64) = zero;
     M2C_FIELD(arg0, s32 *, 0x68) = zero;
@@ -6016,6 +6024,10 @@ s32 fn_801A29C0(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
 }
 
 s32 fn_801A2A88(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
+    struct Named {
+        u8 pad[0x44];
+        char name[0x100];
+    };
     extern const u8 lbl_803C2D68[];
     u32 fn_80381440(const char *);
     void fn_80381444(void *, const char *);
@@ -6031,10 +6043,10 @@ s32 fn_801A2A88(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
     M2C_FIELD(arg0, s32 *, 0x148) = arg2;
     M2C_FIELD(arg0, s32 *, 0x144) = fn_80011C60(lbl_803C2D68, (void *) arg1, 1, 0);
     M2C_FIELD(arg0, f32 *, 0x3C) = farg0;
-    fn_80381444((s8 *) arg0 + 0x44, arg1);
+    fn_80381444(((struct Named *) arg0)->name, arg1);
     M2C_FIELD(arg0, s32 *, 0x34) = 1;
     M2C_FIELD(arg0, s32 *, 0x38) = 1;
-    fn_8000ECA8((const char *) lbl_803C2D68 + 0x39, (s8 *) arg0 + 0x44, farg0);
+    fn_8000ECA8((const char *) lbl_803C2D68 + 0x39, ((struct Named *) arg0)->name, farg0);
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
     return M2C_FIELD(arg0, s32 *, 0x144);
 }
