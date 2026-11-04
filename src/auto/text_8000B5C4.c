@@ -2304,6 +2304,21 @@ void fn_80012040(s32 arg0, s32 arg1) {
     fn_800141C4(lbl_8056FCF0, arg0, arg1);
 }
 
+s32 fn_80012194(u32 arg0) {
+    extern const struct { u32 a; u32 b; s32 c; } lbl_803B5D08[0x180];
+    s32 i;
+    s32 ret;
+
+    ret = 99999;
+    for (i = 0; i < 0x180; i++) {
+        if (arg0 == lbl_803B5D08[i].b) {
+            ret = lbl_803B5D08[i].c;
+            break;
+        }
+    }
+    return ret;
+}
+
 void fn_800121E8(void) {
     M2C_UNK fn_800141E4(s32);
     extern s32 lbl_8056FCF0;
