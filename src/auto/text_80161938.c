@@ -2074,9 +2074,9 @@ void fn_801742D8(void) {
 }
 
 void fn_801742DC(void *arg0) {
-    M2C_UNK fn_8016FB9C();
+    void fn_8016FB9C(void *);
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x1040);
-    fn_8016FB9C();
+    fn_8016FB9C(arg0);
 }
 
 #pragma dont_inline on
