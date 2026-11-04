@@ -1900,19 +1900,27 @@ s32 fn_80398004(void **arg0, s32 arg1, u32 arg2) {
 #pragma push
 #pragma auto_inline off
 s32 fn_80398058(void *arg0) {
-    s32 i;
-    s32 max = 0;
     s32 n = M2C_FIELD(arg0, s32 *, 0x18);
+    s32 max = 0;
     u8 *p = M2C_FIELD(arg0, u8 **, 0x1C);
+    s32 v;
+    s32 i;
 
     for (i = 0; i < n; i++, p += 0x20) {
-        s32 v = M2C_FIELD(M2C_FIELD(p, u8 **, 0x14), s32 *, 8);
+        v = M2C_FIELD(M2C_FIELD(p, u8 **, 0x14), s32 *, 8);
         if (v > max) {
             max = v;
         }
     }
     return max;
 }
+
+s32 fn_80398094(void *const *arg0) {
+    s32 n = fn_80398058(*arg0);
+
+    return (((n << 6) + 0xF) & ~0xF) + (((n << 2) + 0xF) & ~0xF) + ((n * 0xA0 + 0xF) & ~0xF) + 0x30;
+}
+
 #pragma pop
 
 void fn_803980E8(s32 *arg0, void **arg1) {
@@ -3815,8 +3823,9 @@ void fn_803A1824(void) {
 void *fn_803A1888(s32 arg0, s32 arg1) {
     void *fn_803A1818(void);
     u32 *heap;
-    u32 *ptr;
     u32 size;
+    u32 *ptr;
+    u32 *ret;
     u32 i;
 
     heap = fn_803A1818();
@@ -3837,9 +3846,11 @@ void *fn_803A1888(s32 arg0, s32 arg1) {
     if (i == 3) {
         return NULL;
     }
+    ret = ptr;
+    ptr += size / 4;
     heap[9 + i] -= size;
-    heap[6 + i] = (u32) (ptr + size / 4);
-    return ptr;
+    heap[6 + i] = (u32) ptr;
+    return ret;
 }
 
 #pragma pop
@@ -3883,6 +3894,7 @@ M2C_UNK fn_803A1B84(void *arg0) {
     s32 zero;
     u8 *p;
     s32 i;
+    void *q;
 
     zero = 0;
     p = arg0;
@@ -3891,8 +3903,9 @@ M2C_UNK fn_803A1B84(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0xC) = zero;
     M2C_FIELD(arg0, s16 *, 0xE) = zero;
     for (i = 0; i < 4; i++) {
-        if (M2C_FIELD(p, void **, 0x10) != NULL) {
-            fn_803AABF8(M2C_FIELD(p, void **, 0x10));
+        q = M2C_FIELD(p, void **, 0x10);
+        if (q != NULL) {
+            fn_803AABF8(q);
             M2C_FIELD(p, s32 *, 0x10) = zero;
         }
         p += 4;
@@ -4362,6 +4375,17 @@ s32 fn_803A317C(s32 arg0) {
 
     var_r31 = 0;
     if ((fn_803A310C() != 0) && (fn_803A30BC(arg0) != 0)) {
+        var_r31 = 1;
+    }
+    return var_r31;
+}
+
+s32 fn_803A31D4(void *arg0) {
+    s32 fn_803A3000(s32, s32);
+    s32 var_r31;
+
+    var_r31 = 0;
+    if (fn_803A317C((s32) arg0) != 0 && fn_803A3000(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0x10)) != 0) {
         var_r31 = 1;
     }
     return var_r31;
