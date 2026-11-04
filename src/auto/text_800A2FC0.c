@@ -1240,6 +1240,20 @@ s32 fn_800A8FE0(void *arg0) {
     }
 }
 
+void fn_800A9220(s32 *arg0, s32 arg1) {
+    s32 fn_800A9120();
+    s32 fn_800A91A0();
+    extern s32 lbl_8056FE4C;
+    s32 temp_r31;
+    s32 temp_r3;
+
+    temp_r31 = lbl_8056FE4C;
+    lbl_8056FE4C = arg1;
+    temp_r3 = fn_800A91A0(arg0, *arg0);
+    lbl_8056FE4C = temp_r31;
+    *arg0 = fn_800A9120(arg0, temp_r3);
+}
+
 s32 fn_800A9720(s32 arg0) {
     void fn_800A8E30();
     fn_800A8E30();
