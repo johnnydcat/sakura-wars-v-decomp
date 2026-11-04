@@ -1317,6 +1317,13 @@ void *fn_800AC1F0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+u32 fn_800AD3B4(void *arg0, s32 arg1, s32 arg2) {
+    u32 temp_r31;
+
+    temp_r31 = fn_800AD438(arg0, M2C_FIELD(arg0, u32 *, 0x84), M2C_FIELD(arg0, u32 *, 0x8C), arg1);
+    return fn_800AD438(arg0, temp_r31, fn_800AD438(arg0, M2C_FIELD(arg0, u32 *, 0x88), M2C_FIELD(arg0, u32 *, 0x90), arg1), arg2);
+}
+
 s32 fn_800AD4D0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 >= arg1) {
         return arg1 + ((u32) (((arg2 - arg1) * arg3) + 0xFF) >> 8U);
