@@ -1351,12 +1351,12 @@ s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
     return fn_80362440(buf, 2, arg2);
 }
 
-void fn_8036D4B0(s32 arg0, s32 arg1, s32 arg2) {
+void fn_8036D4B0(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_8036D2D0(s32, M2C_UNK *, s32);
-    M2C_UNK fn_80371FB8(M2C_UNK *, s32, s32);
+    void fn_80371FB8(M2C_UNK *, s32, s32, f32);
     M2C_UNK sp8;
 
-    fn_80371FB8(&sp8, arg0, arg1);
+    fn_80371FB8(&sp8, arg0, arg1, farg0);
     fn_8036D2D0(arg0, &sp8, arg2);
 }
 
@@ -4399,6 +4399,16 @@ void fn_8037ED84(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 far
     M2C_FIELD(arg0, f32 *, 0x30) = zero;
 }
 
+M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2) {
+    s8 *p;
+
+    p = arg0;
+    while (arg2 != 0) {
+        *p++ = arg1;
+        arg2--;
+    }
+}
+
 u32 fn_8037EF34(u32 arg0) {
     return arg0;
 }
@@ -5368,6 +5378,43 @@ void fn_80382554(s32 arg0) {
 void fn_8038255C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x68) = (s32) (M2C_FIELD(arg0, s32 *, 0x68) | 2);
 }
+
+void fn_8038256C(s32 arg0, void *arg1) {
+    M2C_UNK fn_80382048(struct StreamRef *, s32);
+    extern s32 lbl_80570AA8;
+    extern s32 lbl_80570AAC;
+    struct StreamRef sp8;
+    void *temp_r31;
+
+    if (lbl_80570AA8 != 0) {
+        if (arg1 != NULL) {
+            M2C_FIELD(arg1, s32 *, 0xB0) = M2C_FIELD(lbl_80570AAC, s32 *, 0x84);
+            M2C_FIELD(lbl_80570AAC, void **, 0x84) = arg1;
+        }
+    } else {
+        temp_r31 = (void *)lbl_80570AAC;
+        fn_80381FAC(&sp8, (struct Stream *)temp_r31);
+        if (arg1 != NULL) {
+            M2C_FIELD(arg1, s32 *, 0xB0) = M2C_FIELD(temp_r31, s32 *, 0x84);
+            M2C_FIELD(temp_r31, void **, 0x84) = arg1;
+        }
+        fn_80382048(&sp8, -1);
+    }
+}
+
+#pragma cplusplus on
+extern "C" void fn_80382704(void *arg0) {
+    extern s32 lbl_80570AAC;
+
+    if (((Stream *)(lbl_80570AAC + 0x8C))->open(-1) != 0) {
+        if (M2C_FIELD(arg0, s32 *, 0x68) & 8) {
+            M2C_FIELD(arg0, s32 *, 0x68) &= ~8;
+            ((Stream *)((u8 *)arg0 + 0x6C))->close();
+        }
+        ((Stream *)(lbl_80570AAC + 0x8C))->close();
+    }
+}
+#pragma cplusplus reset
 
 void fn_80382794(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x68) = (s32) (M2C_FIELD(arg0, s32 *, 0x68) | 1);
