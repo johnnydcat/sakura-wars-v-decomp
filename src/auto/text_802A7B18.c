@@ -20,6 +20,20 @@ extern "C" s32 fn_80299C00(void *);
 extern "C" M2C_UNK fn_802A8F50(void *, s32, s32, s32, s32);
 #pragma cplusplus reset
 
+void fn_802A7F50(s32 arg0, s32 arg1) {
+    M2C_UNK fn_802B1930(s32, s32 *, s32);
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    s32 sp8;
+    s32 temp_r31;
+
+    temp_r31 = arg0 + 0x354;
+    fn_803519D0(temp_r31);
+    sp8 = arg0 + 0x388;
+    fn_802B1930(arg0 + 0x384, &sp8, arg1);
+    fn_80351AB0(temp_r31);
+}
+
 void fn_802A7FC0(s32 arg0, s32 arg1) {
     M2C_UNK fn_802B1960(s32, s32);
     M2C_UNK fn_803519D0(s32);
