@@ -492,10 +492,9 @@ void fn_8033A520(void *arg0) {
 void fn_8033A5C0(void *arg0) {
     u32 fn_802158B4(f32);
     f32 fn_8033A3A0(void *);
-    extern f32 lbl_803D8568;
     u8 *temp_r3;
 
-    M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u32 *, 0xCE) = fn_802158B4(lbl_803D8568 * (M2C_FIELD(arg0, f32 *, 0x24) * fn_8033A3A0(arg0)));
+    M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u32 *, 0xCE) = fn_802158B4(65536.0f * (M2C_FIELD(arg0, f32 *, 0x24) * fn_8033A3A0(arg0)));
     temp_r3 = M2C_FIELD(arg0, u8 **, 4);
     M2C_FIELD(temp_r3, s32 *, 0x1C) |= 0x20000;
 }
