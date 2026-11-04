@@ -3199,6 +3199,11 @@ s32 fn_80272DDC(void) {
     return 0;
 }
 
+s32 fn_80272DE4(s32 arg0) {
+    fn_80270988(arg0, M2C_FIELD(arg0, s32 *, 0x1FEC), 1);
+    return 0;
+}
+
 s32 fn_80272E10(void) {
     return 0;
 }
@@ -3366,6 +3371,21 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
     }
     *arg2 = var_r7;
     *arg3 = var_r8;
+}
+
+void fn_80279728(void *arg0, u32 arg1) {
+    M2C_UNK fn_80272BE8();
+    if (arg1 + 3 <= 1) {
+        return;
+    }
+    if (arg1 == 0) {
+        return;
+    }
+    if ((arg1 & 0xFFFF0000) == 0xFF040000) {
+        fn_80272BE4();
+    } else {
+        fn_80272BE8(arg0, arg1);
+    }
 }
 
 s32 fn_8027981C(void) {
