@@ -592,7 +592,7 @@ void fn_8014E4EC(void *arg0, s32 arg1) {
     }
 }
 
-void fn_8014E6B8(void) {
+void fn_8014E6B8(void *arg0) {
     M2C_UNK fn_80166118(M2C_UNK);
     M2C_UNK fn_801A67E0();
     extern void *lbl_8056FFBC;
