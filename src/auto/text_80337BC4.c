@@ -3025,6 +3025,24 @@ void fn_8035D760(void *arg0, u32 arg1) {
     OSRestoreInterrupts(level);
 }
 
+void fn_8035D820(void *arg0, u16 arg1) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    if (M2C_FIELD(arg0, u16 *, 0x38) == arg1) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    M2C_FIELD(arg0, u16 *, 0x38) = arg1;
+    M2C_FIELD(arg0, u32 *, 0x1C) |= 4;
+    if (arg1 == 0) {
+        M2C_FIELD(arg0, s32 *, 0x20) = 1;
+    }
+    OSRestoreInterrupts(level);
+}
+
 void fn_8035DAD0(s32 arg0) {
     extern s32 lbl_80570960;
     lbl_80570960 = arg0;
