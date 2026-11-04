@@ -13001,9 +13001,9 @@ void fn_8013B450(s32 arg0) {
     fn_8013AA5C(arg0 - 0x34);
 }
 
-void fn_8013B458(s32 arg0) {
-    M2C_UNK fn_8013ABBC(s32);
-    fn_8013ABBC(arg0 - 0x14);
+void fn_8013B458(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8013ABBC(s32, s32);
+    fn_8013ABBC(arg0 - 0x14, arg1);
 }
 
 void fn_8013B460(s32 arg0) {
