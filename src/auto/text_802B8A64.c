@@ -2395,6 +2395,27 @@ void fn_80309BA0(s32 arg0) {
     }
 }
 
+void fn_80309D70(u32 arg0) {
+    M2C_UNK *fn_8030C3E0(void);
+    s32 fn_8030C6E0(void *);
+    void fn_80309CE0(u32);
+    extern u8 __ErrorInfo[];
+    extern void (*lbl_80570540[2])(s32, s32);
+    void (*cb)(s32, s32);
+
+    if (arg0 == 1) {
+        M2C_FIELD(__ErrorInfo, s32 *, 0x10) = (s32) fn_8030C3E0();
+    } else {
+        M2C_FIELD(__ErrorInfo, s32 *, 0x10) = -1;
+    }
+    if (fn_8030C6E0(fn_80309CE0) == 0) {
+        cb = lbl_80570540[0];
+        if (cb != NULL) {
+            cb(2, 0);
+        }
+    }
+}
+
 void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32)) {
     u64 OSGetTime();
     u64 fn_80215B2C(u64, u64);
@@ -3980,12 +4001,10 @@ void fn_80316070(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 void fn_803160B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     extern void *__GXData;
-    u32 *p;
     void *gx = __GXData;
-    u32 reg;
+    u32 *p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x180);
+    u32 reg = *p;
 
-    p = (u32 *) ((u8 *) gx + arg0 * 4 + 0x180);
-    reg = *p;
     reg = __rlwimi(reg, arg1, 18, 13, 13);
     if (arg1 <= 1) {
         reg = __rlwimi(reg, arg3, 20, 10, 11);
