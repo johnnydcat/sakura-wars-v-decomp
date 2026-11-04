@@ -6895,8 +6895,8 @@ s32 fn_803AB520(void *arg0, const void *arg1) {
 void fn_803AB584(void *arg0) {
     extern u8 lbl_80439F68[];
 
-    M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439F68;
@@ -7327,6 +7327,40 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
 void fn_803AD10C(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
+    extern u8 *lbl_8056FC10;
+    VReader *reader = (VReader *) arg0;
+    void *node;
+    u8 *data;
+    s32 i;
+
+    node = reader->unk4;
+    if (node == NULL) {
+        return 0;
+    }
+    for (i = arg1; i != 0; i--) {
+        switch (M2C_FIELD(reader, s32 *, 0x10)) {
+        case 0:
+            reader->unk8 += 1;
+            break;
+        case 1:
+            reader->unk8 += 2;
+            break;
+        default:
+            return 0;
+        }
+    }
+    node = M2C_FIELD(reader->unk4, void **, 0);
+    if (node != NULL) {
+        data = (u8 *) node + 0xC;
+    } else {
+        data = lbl_8056FC10;
+    }
+    return reader->read(data + reader->unk8);
+}
+#pragma cplusplus reset
 
 void fn_803AD1A8(void) {
 
