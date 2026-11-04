@@ -4270,6 +4270,16 @@ void fn_800415EC(s32 arg0) {
     fn_803A1100(arg0, arg0);
 }
 
+void fn_80041654(void *arg0) {
+    extern const f32 lbl_805712A8;
+    extern const f32 lbl_805712B8;
+
+    M2C_FIELD(arg0, f32 *, 8) = lbl_805712A8;
+    M2C_FIELD(arg0, f32 *, 4) = lbl_805712A8;
+    M2C_FIELD(arg0, f32 *, 0) = lbl_805712A8;
+    M2C_FIELD(arg0, f32 *, 0xC) = lbl_805712B8;
+}
+
 s32 fn_80041670(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8039E1C8(s32);
     s32 temp_r0;
