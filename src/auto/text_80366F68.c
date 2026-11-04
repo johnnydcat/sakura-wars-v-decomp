@@ -118,6 +118,13 @@ void *fn_80367D38(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_8036965C(void *arg0) {
+    u32 flag;
+
+    flag = M2C_FIELD(arg0, u32 *, 4) & 0x40000000;
+    return flag == 0;
+}
+
 #pragma dont_inline on
 void fn_80369670(void) {
     M2C_UNK fn_8039BB6C(M2C_UNK);
@@ -3068,8 +3075,8 @@ void fn_80383F1C(void *arg0, s32 arg1) {
     M2C_UNK fn_8039EBF0(void *, s32);
 
     fn_8039EBF0(arg0, 0x20);
-    arg1 = (arg1 - 2) & ~0xF;
     M2C_FIELD(arg0, s32 *, 0) = 3;
+    arg1 = (arg1 - 2) & ~0xF;
     M2C_FIELD(arg0, s32 *, 4) = arg1 >> 4;
 }
 
