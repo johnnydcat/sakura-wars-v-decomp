@@ -2932,6 +2932,15 @@ s32 fn_80018AC8(void) {
     return 0;
 }
 
+void fn_80018AD0(void *arg0) {
+    s32 fn_80010E2C(s32, s32);
+    M2C_UNK fn_8031BA10(s32, s32, s32);
+    s32 size = 0x18700;
+
+    M2C_FIELD(arg0, s32 *, 0x2FA8) = fn_80010E2C(size, 0);
+    fn_8031BA10(M2C_FIELD(arg0, s32 *, 0x2FAC), M2C_FIELD(arg0, s32 *, 0x2FA8), size);
+}
+
 #pragma push
 #pragma auto_inline off
 f32 fn_80018CC0(f32 farg0, f32 farg1) {
@@ -3255,6 +3264,32 @@ void fn_8001AEA4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x7C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8001B1D0(void *arg0, s32 arg1) {
+    s32 fn_8001EA6C(void *, u32);
+    s32 fn_8001ED50(void *, u32);
+    s32 result;
+    u32 i;
+    u32 *obj;
+
+    result = 0;
+    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0xAC) != 0) {
+        fn_8001EA6C(M2C_FIELD(arg0, void **, 0x70), M2C_FIELD(arg0, u32 *, 0x8));
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xB0); i++) {
+            fn_8001ED50(M2C_FIELD(arg0, void **, 0x70), i);
+            if (arg1 == M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), void **, 0x10), s32 *, 4) || arg1 == -1) {
+                obj = M2C_FIELD(arg0, u32 ***, 0xAC)[i];
+                if (obj != NULL) {
+                    result = 1;
+                    *obj &= ~0x04000000;
+                }
+            }
+        }
+    }
+    return result;
+}
+#pragma use_lmw_stmw reset
 
 void fn_8001B480(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_8001EA6C(void *, u32);
