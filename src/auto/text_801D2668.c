@@ -217,6 +217,28 @@ void fn_801D3144(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma use_lmw_stmw on
+void fn_801D31A4(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
+    void fn_801D2874(void *, s32, s32, s32 *);
+    s32 i;
+
+    if (arg2 > 0) {
+        for (i = 0x27 - arg2; i >= 0; i--) {
+            fn_801D2874(arg0, arg3, i + arg2, fn_801D2958(arg0, arg3, i));
+            fn_801D299C(arg0, arg3, i);
+        }
+        for (i = 0; i < arg2; i++) {
+            if (*arg1 >= 0) {
+                fn_801D2874(arg0, arg3, i, fn_801D2958(arg0, 0, *arg1));
+            } else {
+                fn_801D299C(arg0, arg3, i);
+            }
+            arg1++;
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 s32 fn_801D3580(void *arg0, s32 arg1) {
     s32 n;
     s32 i;
