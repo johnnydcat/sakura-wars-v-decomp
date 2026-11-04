@@ -61,9 +61,6 @@ struct VEntry {
 extern "C" void fn_800C3308(s32, s32);
 #pragma cplusplus reset
 
-static inline s32 taskIsActive(void *task) {
-    return M2C_FIELD(task, s32 *, 4) & 0x80000000;
-}
 
 typedef struct Elem14 {
     u8 pad[0x14];
