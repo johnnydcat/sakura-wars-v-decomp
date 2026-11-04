@@ -457,6 +457,13 @@ void fn_8033AB50(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 3;
 }
 
+void fn_8033B0D0(void) {
+    if (lbl_804E7FBC[0] == 0) {
+        lbl_804E7FB8[0] = NULL;
+        lbl_804E7FBC[0] = 1;
+    }
+}
+
 void fn_8033B100(void) {
     lbl_804E7FB8[0] = NULL;
     lbl_804E7FBC[0] = 0;
