@@ -5428,6 +5428,18 @@ void *fn_80104F7C(s32 arg0) {
     return temp_r3;
 }
 
+void *fn_80105520(void *arg0) {
+    M2C_UNK fn_8018D934();
+    extern u8 lbl_803FAC00[];
+
+    fn_8018D934();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FAC00;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FAC00 + 0x38;
+    *(s32 *)((char *)arg0 + 0xA4) = 0;
+    *(s32 *)((char *)arg0 + 0xA8) = 0;
+    return arg0;
+}
+
 void fn_80105570(void) {
     M2C_UNK fn_8018DBE0();
     fn_8018DBE0();
