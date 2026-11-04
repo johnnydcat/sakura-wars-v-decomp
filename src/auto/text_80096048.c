@@ -8,7 +8,29 @@ struct ObjBase {
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void destroy();
+};
+struct AttachEntry {
+    Obj *obj;
+    s32 unk4;
+    s32 id;
+    AttachEntry *next;
+};
 extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" M2C_UNK fn_8009753C(void *, s32);
+extern "C" void fn_80096344(void *arg0, s32 arg1);
 #pragma cplusplus reset
 
 void *fn_800961F0(void *arg0, s32 arg1) {
