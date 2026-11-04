@@ -1880,6 +1880,30 @@ M2C_UNK fn_80010EF4(s32 arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_80010FF0(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_8037D2CC(s32, s32, s32);
+    s32 node;
+    s32 e;
+    s32 next;
+
+    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+        node = M2C_FIELD(arg0, s32 *, 0);
+        e = fn_8037D2CC(M2C_FIELD(arg0, s32 *, 4), 0x10, 0);
+        M2C_FIELD(e, s32 *, 0) = arg1;
+        M2C_FIELD(e, s32 *, 4) = arg2;
+        M2C_FIELD(e, s32 *, 8) = 0;
+        M2C_FIELD(e, s32 *, 0xC) = 0;
+        if (node == 0) {
+            M2C_FIELD(arg0, s32 *, 0) = e;
+        } else {
+            for (; (next = M2C_FIELD(node, s32 *, 0xC)) != 0; node = next) {
+            }
+            M2C_FIELD(node, s32 *, 0xC) = e;
+        }
+    }
+}
+
 #pragma pop
 
 s32 fn_8001142C(void) {
