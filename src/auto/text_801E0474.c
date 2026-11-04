@@ -303,6 +303,29 @@ void fn_801E2B7C(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void *fn_801E417C(void *arg0, s32 arg1) {
+    VChild *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, VChild **, 4);
+        if (child != NULL) {
+            child->v3();
+            M2C_FIELD(arg0, void **, 4) = NULL;
+        }
+        child = M2C_FIELD(arg0, VChild **, 0);
+        if (child != NULL) {
+            child->v3();
+            M2C_FIELD(arg0, void **, 0) = NULL;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus off
+
 void fn_801E4214(void *arg0) {
     M2C_UNK fn_8000FB90(s32);
     M2C_UNK fn_8000FC28();
