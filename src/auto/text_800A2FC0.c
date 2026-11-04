@@ -11,6 +11,38 @@ static inline s32 fn_800D82F8_last(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+void *fn_800A3064(void *arg0, s32 arg1) {
+    M2C_UNK fn_80099D7C(void *, s32);
+    M2C_UNK fn_800991C0(void *, s32);
+    M2C_UNK fn_800A9750(void *);
+    M2C_UNK fn_8009BBE4(void *);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    extern s32 lbl_8056FE3C;
+    void *temp_r31;
+
+    if (arg0 != NULL) {
+        if ((void *) lbl_8056FE3C == arg0) {
+            lbl_8056FE3C = 0;
+        }
+        fn_80099D7C((char *) arg0 + 0x4C, -1);
+        fn_800991C0((char *) arg0 + 0x44, -1);
+        temp_r31 = (char *) arg0 + 0x34;
+        if (temp_r31 != NULL) {
+            fn_800A9750(temp_r31);
+            fn_8009BBE4(temp_r31);
+            if (temp_r31 != NULL) {
+                fn_800A9750(temp_r31);
+            }
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_800A311C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     M2C_UNK fn_800A9274(void *, s32 *, s32, s32);
     M2C_UNK fn_8009BBE4(void *);
