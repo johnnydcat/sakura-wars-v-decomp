@@ -1100,8 +1100,8 @@ void *fn_800A8D38(u32 *arg0, u32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000ED4C(char *, ...);
     extern char lbl_803B8E88[];
     u32 raw;
-    u32 size;
     u32 tag;
+    u32 size;
 
     if (arg0 == NULL) {
         return NULL;
@@ -1878,20 +1878,19 @@ void fn_800B351C(void) {
 }
 
 M2C_UNK fn_800B3520(void *arg0, s32 arg1) {
-    typedef struct Flags {
-        u32 active : 1;
-        u32 state : 2;
-    } Flags;
+    u32 flags;
 
-    if (M2C_FIELD(arg0, Flags *, 4).active) {
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x80000000) {
         return 0;
     }
     if (arg1 == 0) {
         return 0;
     }
+    flags = M2C_FIELD(arg0, u32 *, 4);
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-    M2C_FIELD(arg0, Flags *, 4).active = 1;
-    M2C_FIELD(arg0, Flags *, 4).state = 0;
+    flags |= 0x80000000;
+    flags &= ~0x60000000;
+    M2C_FIELD(arg0, u32 *, 4) = flags;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     return 1;
 }
