@@ -1870,6 +1870,8 @@ s32 fn_80351BF0(OSMutex *mutex) {
     return ret;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_80351CB0(s32 arg0, s32 arg1) {
     M2C_UNK OSDisableInterrupts(void);
     void fn_8034E630(s32, s32, s32 *);
@@ -1883,7 +1885,7 @@ void fn_80351CB0(s32 arg0, s32 arg1) {
     lbl_80570718 = *(s32 *)0x80003194;
     fn_8034E630(arg1, arg0 | 0x80000000, &sp8);
 }
-
+#pragma pop
 void fn_80351D20(s32 *arg0, s32 *arg1) {
     extern s32 lbl_80570760;
     extern s32 lbl_80570764;
