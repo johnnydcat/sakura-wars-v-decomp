@@ -309,6 +309,14 @@ void fn_8029C130(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x14) = arg1;
 }
 
+void fn_8029C390(s32 arg0, s32 arg1) {
+    M2C_UNK fn_802B1960(s32, s32);
+    M2C_UNK fn_80299BF0(s32, s32);
+
+    fn_802B1960(arg0, arg1 + 0x108);
+    fn_80299BF0(arg1, arg0);
+}
+
 void fn_8029C4B0(void *arg0) {
     s32 *p = (s32 *) arg0;
 
