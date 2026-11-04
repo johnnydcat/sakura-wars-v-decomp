@@ -1092,6 +1092,7 @@ void fn_80172034(void *arg0, void *arg1, void *arg2, void *arg3) {
     fn_8039E5C8(arg2, sp8, lbl_804035F0);
 }
 
+#pragma dont_inline on
 void fn_80174140(void *arg0) {
     M2C_UNK fn_8035E8EC(void *, const void *);
     extern void *lbl_805709A0;
@@ -1102,7 +1103,7 @@ void fn_80174140(void *arg0) {
     }
     fn_8016F920(arg0, 0);
 }
-
+#pragma dont_inline off
 void fn_801741D8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xDFFFFFFF);
 }
