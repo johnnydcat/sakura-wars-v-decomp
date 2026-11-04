@@ -17,6 +17,29 @@ void fn_800A3438(void *arg0, s32 arg1) {
     fn_800A375C(arg0, lbl_803B8C08, arg1);
 }
 
+void fn_800A34C0(u8 *arg0, const u8 *arg1) {
+    void fn_8009C378(void *, const void *);
+    u32 temp = M2C_FIELD(arg1, u32 *, 8);
+
+    fn_8009C378(arg0 + 0x34, arg1 + (((temp >> 8) & 0xFF00) | (temp >> 24) | (((temp << 8) & 0xFF0000) | (temp << 24))));
+}
+
+s32 fn_800A34E4(u8 *arg0, const s32 *arg1) {
+    s32 fn_80099864(void *);
+    s32 fn_80099F74(void *);
+    s32 fn_8009BDB0(void *, s32, s32);
+    s32 var_r31;
+
+    var_r31 = fn_8009BDB0(arg0 + 0x34, arg1[0], arg1[1]) + 0x10;
+    if (arg1[2] != 0) {
+        var_r31 += fn_80099F74(arg0 + 0x4C);
+    }
+    if (arg1[3] != 0) {
+        var_r31 += fn_80099864(arg0 + 0x44);
+    }
+    return var_r31;
+}
+
 void fn_800A3894(s32 arg0) {
     M2C_UNK fn_80099200(s32);
     fn_80099200(arg0 + 0x44);
