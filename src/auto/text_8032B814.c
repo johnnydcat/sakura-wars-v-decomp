@@ -75,14 +75,7 @@ void fn_8032BCD0(s32 *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8032BCF0(Obj8032B814 *arg0, u32 arg1, Color8032B814 *arg2) {
-    Color8032B814 color;
-
-    color = *arg2;
-    arg1 >>= 1;
-    arg0->colors[arg1].c[0] = color.c[0];
-    arg0->colors[arg1].c[1] = color.c[1];
-    arg0->colors[arg1].c[2] = color.c[2];
-    arg0->colors[arg1].c[3] = color.c[3];
+    setColor8032B814(arg0, arg1 >> 1, *arg2);
 }
 
 u8 fn_8032BD30(Obj8032B814 *arg0, u32 arg1) {
@@ -130,6 +123,30 @@ void fn_8032C960(void *arg0) {
 extern "C" void fn_8032C9B0(Base8032B814 *arg0, s32 arg1, s32 arg2) {
     arg0->fn70(arg1, arg2, fn_80220720(arg1));
 }
+
+extern "C" void *memcpy(void *, const void *, u32);
+extern "C" u16 fn_8032CA20(void *arg0, const u16 *str, u16 dstIdx, u16 strLen) {
+    u16 bytes;
+    u16 bufLen;
+    u16 remain;
+    u16 cpLen;
+
+    if (M2C_FIELD(arg0, u16 **, 0xD4) == NULL) {
+        return 0;
+    }
+    bytes = M2C_FIELD(arg0, u16 *, 0xF8);
+    bufLen = bytes == 0 ? 0 : (u16)(bytes / 2 - 1);
+    if (dstIdx >= bufLen) {
+        return 0;
+    }
+    remain = bufLen - dstIdx;
+    cpLen = strLen > remain ? remain : strLen;
+    memcpy(M2C_FIELD(arg0, u16 **, 0xD4) + dstIdx, str, cpLen * 2);
+    M2C_FIELD(arg0, u16 *, 0xFA) = dstIdx + cpLen;
+    M2C_FIELD(arg0, u16 **, 0xD4)[M2C_FIELD(arg0, u16 *, 0xFA)] = 0;
+    return cpLen;
+}
+
 #pragma cplusplus off
 void *fn_8032CAF0(void *arg0, s32 arg1) {
     void fn_8000D810(void);
