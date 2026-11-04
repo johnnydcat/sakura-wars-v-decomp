@@ -25,17 +25,20 @@ typedef struct {
 u32 strlen(const char *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 
-static inline void *StrRef_create(const char *s) {
+static inline void StrRef_init(void **self, const char *s) {
     if (s != NULL) {
         strlen(s);
-        return NULL;
+        *self = NULL;
+    } else {
+        *self = NULL;
     }
-    return NULL;
 }
 
-static inline void StrRef_release(void *obj) {
+static inline void StrRef_release(void **self) {
     s32 count;
+    void *obj;
 
+    obj = *self;
     if (obj != NULL) {
         count = M2C_FIELD(obj, s32 *, 8) - 1;
         M2C_FIELD(obj, s32 *, 8) = count;
@@ -109,6 +112,42 @@ void fn_80099060(s32 *arg0) {
 void fn_8009906C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
+
+s32 fn_800990F8(s32 *arg0, s32 arg1) {
+    s32 fn_800A6B60(void);
+    u8 *fn_800A414C(s32, s32);
+    s32 fn_80099074(s32 *, s32);
+    s32 fn_8021C530(s32, s32);
+    u8 *temp_r3;
+    u8 *entries;
+    s32 lo;
+    s32 hi;
+    s32 mid;
+    s32 cmp;
+
+    temp_r3 = fn_800A414C(fn_800A6B60(), *arg0);
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    lo = 0;
+    entries = temp_r3 + M2C_FIELD(temp_r3, s32 *, 0x10);
+    hi = M2C_FIELD(temp_r3, s32 *, 0x14) - 1;
+    while (lo <= hi) {
+        mid = (lo + hi) / 2;
+        cmp = fn_8021C530(fn_80099074(arg0, *(s32 *)(entries + mid * 16)), arg1);
+        if (cmp == 0) {
+            return mid;
+        }
+        if (cmp < 0) {
+            lo = mid + 1;
+        }
+        if (cmp >= 0) {
+            hi = mid - 1;
+        }
+    }
+    return -1;
+}
+#pragma use_lmw_stmw reset
 
 void fn_800991B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -365,8 +404,8 @@ void **fn_8009A400(void *arg0, u32 arg1) {
         }
         p = M2C_FIELD(p, void **, 0xC);
     }
-    tmp = StrRef_create(NULL);
-    StrRef_release(tmp);
+    StrRef_init(&tmp, NULL);
+    StrRef_release(&tmp);
     return &tmp;
 }
 
