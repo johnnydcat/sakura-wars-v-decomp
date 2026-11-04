@@ -595,6 +595,11 @@ void fn_8038E8AC(s32 arg0, s32 arg1) {
     lbl_80570B3C = arg1;
 }
 
+void fn_8038EB40(s32 *arg0) {
+    extern s32 lbl_8056DC40[128];
+    lbl_8056DC40[*arg0] = (s32) arg0;
+}
+
 void fn_8038EB58(s32 arg0, s32 arg1) {
     extern s32 lbl_8056DC40[128];
     lbl_8056DC40[arg0] = arg1;
