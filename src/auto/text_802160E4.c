@@ -3368,6 +3368,15 @@ void fn_8024BC70(void) {
 
 }
 
+s32 fn_8024C5E8(void *arg0) {
+    u8 *entry = (u8 *)arg0 + (M2C_FIELD(arg0, s32 *, 0xD8) % 8) * 0x38;
+
+    if (M2C_FIELD(entry, s32 *, 0xE0) != 1) {
+        return 0;
+    }
+    return M2C_FIELD(entry, s32 *, 0x100);
+}
+
 void fn_8024D4BC(void *arg0) {
     M2C_UNK fn_8026F6D0(s32);
     fn_8026F6D0(M2C_FIELD(arg0, s32 *, 0x58));
