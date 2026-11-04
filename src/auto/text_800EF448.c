@@ -13101,6 +13101,28 @@ s32 fn_801385D8(void) {
     return 0;
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_80138630(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801BC2B8(s32);
+    M2C_UNK fn_801386A0(s32);
+    extern void *lbl_8056FF68;
+    extern s32 lbl_8056FF6C;
+
+    fn_801BC2B8(arg0);
+    switch (arg1) {
+    case 0:
+        fn_801386A0(arg0);
+        break;
+    case 0x3D:
+        if (lbl_8056FF6C == 0) {
+            M2C_FIELD(lbl_8056FF68, s32 *, 0x250) = 0;
+        }
+        break;
+    }
+}
+#pragma pop
+
 s32 fn_80138744(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
     void *fn_80138868(void *, void *, s32, s32, s32);
