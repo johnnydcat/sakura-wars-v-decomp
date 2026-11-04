@@ -23,13 +23,10 @@ struct VChild : DelBase10 {
 extern void *lbl_8056FF88;
 
 static inline void *Mgr_getSub(void) {
-    if (lbl_8056FF88 != NULL) {
-        return M2C_FIELD(lbl_8056FF88, void **, 0x90);
-    }
-    return NULL;
+    return lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x90) : NULL;
 }
 
-static inline void Ramp_set(void *arg0, f32 start, f32 end, f32 zero, f32 one) {
+static inline void Ramp_set(void *arg0, f32 end, f32 start, f32 zero, f32 one) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, f32 *, 4) = zero;
     M2C_FIELD(arg0, s32 *, 0) = 1;
