@@ -714,6 +714,7 @@ u8 fn_80331AB0(void *arg0) {
 s32 fn_80331AC0(void *arg0, void *arg1, u32 code) {
     CMapBlock *block = arg1;
     s32 ret = 0xFFFF;
+    CMapScan *scan;
     CMapEntry *first;
     CMapEntry *last;
     CMapEntry *mid;
@@ -726,8 +727,9 @@ s32 fn_80331AC0(void *arg0, void *arg1, u32 code) {
         ret = block->map.direct[code - block->first];
         break;
     case 2:
-        first = block->map.scan.entries;
-        last = &block->map.scan.entries[block->map.scan.count - 1];
+        scan = (CMapScan *) &block->map;
+        first = scan->entries;
+        last = &scan->entries[scan->count - 1];
         while (first <= last) {
             mid = first + (last - first) / 2;
             if (mid->code < code) {
