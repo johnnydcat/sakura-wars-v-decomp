@@ -5268,7 +5268,7 @@ s32 fn_80363074(void *arg0) {
     fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x120), temp_r3, 0x50);
     return 1;
 }
-
+#pragma pop
 void *fn_803632B4(Obj80362 *arg0) {
     s32 i;
 
