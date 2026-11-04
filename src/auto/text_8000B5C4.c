@@ -2902,7 +2902,7 @@ void fn_8001895C(void *arg0) {
 }
 
 void fn_800189D0(void *arg0) {
-    M2C_UNK fn_80018B24(void *);
+    void fn_80018B24(void *);
     M2C_UNK fn_80019290(void *, s32, s32);
     M2C_UNK fn_8031B8A0();
     M2C_UNK fn_8031B970(s32);
