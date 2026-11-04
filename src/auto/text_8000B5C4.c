@@ -8663,6 +8663,16 @@ void *fn_80038C3C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80038D3C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *fn_80038B54(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0xE0);
+    if (ptr != NULL) {
+        fn_80038B54(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_80038D9C(void) {
     return 0x65;
 }
