@@ -10183,6 +10183,45 @@ s32 fn_803AD524(s32 *arg0, u8 *arg1) {
     return n;
 }
 
+u64 fn_803AD5E0(s32 *arg0, s32 arg1) {
+    s32 fn_803ADD20(s32 *, s32 *, s32);
+    s32 fn_803ADEE8(s32 *, s32 *, s32);
+    union {
+        u64 v;
+        s32 w[2];
+    } ret;
+    u64 a;
+    u64 b;
+    u64 c;
+    s32 info[4];
+    s32 entry[6];
+    s32 n;
+    s32 next;
+
+    if (arg1 < 0) {
+        return *(u64 *) fn_803AD26C(&a);
+    }
+    if (fn_803ADD20(arg0, info, *arg0) == 0) {
+        return *(u64 *) fn_803AD26C(&b);
+    }
+    next = info[2];
+    n = 0;
+    for (;;) {
+        if (fn_803ADEE8(arg0, entry, next) == 0 || entry[0] == 0xC0) {
+            break;
+        }
+        if (n == arg1) {
+            fn_803AD26C(&ret);
+            ret.w[0] = next;
+            ret.w[1] = arg0[1];
+            return ret.v;
+        }
+        next = entry[5];
+        n++;
+    }
+    return *(u64 *) fn_803AD26C(&c);
+}
+
 u64 fn_803AD7F8(s32 *arg0) {
     s32 fn_803ADEE8(s32 *, s32 *, s32);
     union {
@@ -10639,27 +10678,26 @@ void *fn_803AEEB8(void *arg0) {
     u32 strlen(const char *);
     extern u8 lbl_80439F90[];
     extern const char lbl_803DBE28[];
-    const char *s = lbl_803DBE28 + 8;
+    const char *s;
     Obj803AEEB8 *self = arg0;
     void *obj;
     s32 count;
     s32 len;
     s32 ret;
-    s32 zero;
 
-    zero = 0;
     self->vtable = lbl_80439F90;
-    self->unk8 = zero;
-    self->unkC = zero;
-    self->unk14 = zero;
-    self->unk28 = zero;
-    self->unk24 = zero;
-    self->unk20 = zero;
-    self->unk1C = zero;
-    self->unk18 = zero;
-    self->unk2C = zero;
+    self->unk8 = 0;
+    self->unkC = 0;
+    self->unk14 = 0;
+    self->unk28 = 0;
+    self->unk24 = 0;
+    self->unk20 = 0;
+    self->unk1C = 0;
+    self->unk18 = 0;
+    self->unk2C = 0;
     self->unk4 = 1;
     self->unk10 = 2;
+    s = lbl_803DBE28 + 8;
     obj = (void *) self->unk8;
     if (obj != NULL) {
         count = M2C_FIELD(obj, s32 *, 8) - 1;
