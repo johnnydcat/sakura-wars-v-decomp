@@ -5071,6 +5071,17 @@ void fn_80382DC0(s32 arg0, s32 arg1) {
     lbl_8056B730[2] = lbl_8056B730[1] - lbl_8056B730[0];
 }
 
+void *fn_80382DEC(s32 arg0) {
+    extern s32 lbl_8056B730[4];
+    StackHeap *heap = (StackHeap *)lbl_8056B730;
+    s32 count = arg0 + 1;
+
+    heap->top -= count;
+    heap->top->count = count;
+    heap->top->owner = heap;
+    return heap->top + 1;
+}
+
 void fn_80382E20(void *arg0) {
     void *temp_r4;
 
