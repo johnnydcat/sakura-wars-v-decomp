@@ -25,10 +25,10 @@ struct VObj80326 {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual void s11();
-    virtual void s12();
-    virtual void s13();
-    virtual void s14();
+    virtual s32 s11(u32);
+    virtual void s12(u32, s32);
+    virtual void *s13(s32, s32);
+    virtual void *s14(s32, s32);
     virtual void s15(s32, s32);
     virtual void s16(s32, s32);
     virtual void s17();
@@ -119,6 +119,28 @@ extern "C" void fn_80326C20(void *arg0) {
         child->s5();
     }
 }
+
+void fn_80326C40(void *arg0, void *arg1) {
+    extern const f32 lbl_803D8440[];
+    extern const f32 lbl_803D8444[];
+    f32 temp_f1;
+    f32 temp_f4;
+
+    if (M2C_FIELD(arg1, u8 *, 0x20) == 1) {
+        temp_f4 = M2C_FIELD(arg1, f32 *, 0x1C);
+        temp_f1 = M2C_FIELD(arg1, f32 *, 0x18);
+        M2C_FIELD(arg0, f32 *, 8) = temp_f1 * lbl_803D8444[0];
+        M2C_FIELD(arg0, f32 *, 4) = temp_f4 * lbl_803D8444[0];
+        M2C_FIELD(arg0, f32 *, 0) = -temp_f1 * lbl_803D8444[0];
+        M2C_FIELD(arg0, f32 *, 0xC) = -temp_f4 * lbl_803D8444[0];
+        return;
+    }
+    M2C_FIELD(arg0, f32 *, 0) = lbl_803D8440[0];
+    M2C_FIELD(arg0, f32 *, 4) = lbl_803D8440[0];
+    M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg1, f32 *, 0x18);
+    M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0x1C);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -143,25 +165,23 @@ extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
 }
 #pragma cplusplus off
 
-void fn_8032A000(void *arg0, s32 arg1) {
+void fn_8032A000(void *arg0, void *arg1) {
     M2C_UNK fn_80331160(void *, void **);
     void *node;
     void *end;
     void *cur;
-    s32 zero;
     void *sp8;
 
     node = M2C_FIELD(arg0, void **, 0x1C);
     end = (u8 *) arg0 + 0x1C;
-    zero = 0;
     while (node != end) {
         cur = node;
         node = M2C_FIELD(node, void **, 0);
-        if (arg1 == 0 || M2C_FIELD(cur, s32 *, 8) == arg1) {
+        if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
             sp8 = cur;
             fn_80331160((u8 *) arg0 + 0x18, &sp8);
-            M2C_FIELD(cur, s32 *, 8) = zero;
-            M2C_FIELD(cur, u16 *, 0xC) = zero;
+            M2C_FIELD(cur, void **, 8) = NULL;
+            M2C_FIELD(cur, u16 *, 0xC) = 0;
         }
     }
 }
@@ -175,11 +195,15 @@ extern "C" void fn_8032A080(Handler *arg0) {
 #pragma cplusplus on
 extern "C" void fn_8032A0A0(void *arg0) {
     void *node;
+    void *end;
 
-    for (node = M2C_FIELD(arg0, void **, 0x1C); node != (u8 *) arg0 + 0x1C; node = M2C_FIELD(node, void **, 0)) {
+    end = (u8 *) arg0 + 0x1C;
+    node = M2C_FIELD(arg0, void **, 0x1C);
+    while (node != end) {
         if (M2C_FIELD(node, u8 *, 0xE) == 0) {
             M2C_FIELD(node, Handler **, 8)->onEvent(M2C_FIELD(node, u16 *, 0xC), arg0);
         }
+        node = M2C_FIELD(node, void **, 0);
     }
 }
 #pragma cplusplus off
