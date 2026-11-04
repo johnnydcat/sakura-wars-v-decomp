@@ -407,6 +407,32 @@ void fn_803677D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     fn_803677E0(arg0, arg1, arg2, arg3, arg4, arg5, lbl_805756A8, lbl_805756A8);
 }
 
+typedef struct QuadVertex {
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 color;
+} QuadVertex;
+
+static inline void fn_803677E0_quad(QuadVertex *v, f32 x0, f32 y0, f32 x1, f32 y1, f32 z, s32 color) {
+    v[0].x = x0;
+    v[0].y = y0;
+    v[3].x = x1;
+    v[3].y = y1;
+    v[1].x = x0;
+    v[2].x = x1;
+    v[1].y = y1;
+    v[2].y = y0;
+    v[3].z = z;
+    v[2].z = z;
+    v[1].z = z;
+    v[0].z = z;
+    v[3].color = color;
+    v[2].color = color;
+    v[1].color = color;
+    v[0].color = color;
+}
+
 void fn_803677E0(s32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5, f32 farg0, f32 farg1) {
     typedef struct Vertex {
         f32 x;
@@ -1173,17 +1199,19 @@ void fn_8036A41C(void) {
     extern s32 lbl_8050D200[32];
     extern s32 lbl_80438C70[];
     extern s32 lbl_805709E0;
-    s32 *entry;
-    s32 idx;
     s32 i;
+    s32 idx;
+    s32 *entry;
 
     for (i = 0; i < 32; i++) {
         lbl_8050D200[i] = 0;
     }
-    for (entry = lbl_80438C70; *entry != 0x78; entry += 3) {
+    entry = lbl_80438C70;
+    while (*entry != 0x78) {
         idx = *entry % 32;
         entry[2] = lbl_8050D200[idx];
         lbl_8050D200[idx] = (s32) entry;
+        entry += 3;
     }
     lbl_805709E0 = 3;
 }
@@ -2517,6 +2545,40 @@ s32 fn_8036E3A4(void) {
     lbl_805709F8 = 0;
     lbl_805709FC = 0;
     lbl_80570A00 = 0;
+    return 1;
+}
+
+s32 fn_8036E3F8(s32 arg0, s32 arg1) {
+    s32 fn_80372F34(s32);
+    void fn_8039289C(s32, s32, s32);
+    void fn_80392908(s32);
+    extern s32 lbl_80570A00;
+    extern s32 lbl_805709FC;
+    s32 temp_r31;
+    s32 temp_r3;
+    s32 mgr;
+
+    temp_r3 = fn_80372F34(0x5C);
+    if (temp_r3 == 0) {
+        return 0;
+    }
+    temp_r31 = lbl_80570A00;
+    mgr = lbl_805709FC;
+    if (temp_r31 != 0) {
+        fn_80392908(temp_r31);
+        M2C_FIELD(temp_r31, s32 *, 0x48) = temp_r3;
+        M2C_FIELD(temp_r3, s32 *, 0x4C) = M2C_FIELD(temp_r31, s32 *, 0x4C);
+        M2C_FIELD(temp_r3, s32 *, 0x50) = M2C_FIELD(temp_r31, s32 *, 0x50);
+    } else {
+        M2C_FIELD(mgr, s32 *, 4) = temp_r3;
+        M2C_FIELD(temp_r3, s32 *, 0x4C) = M2C_FIELD(mgr, s32 *, 0x10);
+        M2C_FIELD(temp_r3, s32 *, 0x50) = M2C_FIELD(mgr, s32 *, 0x14);
+    }
+    lbl_80570A00 = temp_r3;
+    M2C_FIELD(temp_r3, s32 *, 0x54) = arg0;
+    M2C_FIELD(temp_r3, s32 *, 0x58) = arg1;
+    M2C_FIELD(temp_r3, s32 *, 0x48) = 0;
+    fn_8039289C(temp_r3, arg0, arg1 != 0 ? 2 : 0);
     return 1;
 }
 
@@ -5220,6 +5282,8 @@ void *fn_80379718(void *arg0, void *arg1) {
     s32 eight, zero;
 
     fn_80379AF8(&self->inner);
+    zero = 0;
+    eight = 8;
     v0 = src->unk0[0];
     v1 = src->unk0[1];
     v2 = src->unk0[2];
@@ -5232,8 +5296,6 @@ void *fn_80379718(void *arg0, void *arg1) {
     v9 = src->unk14[5];
     v10 = src->unk14[6];
     v11 = src->unk14[7];
-    zero = 0;
-    eight = 8;
     self->inner.unk34 = zero;
     self->inner.unk38 = zero;
     self->inner.unk3C = eight;
