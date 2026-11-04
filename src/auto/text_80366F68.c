@@ -2014,6 +2014,32 @@ s32 fn_8036BAF8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 1;
 }
+
+s32 fn_8036BD48(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_8036BF48();
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x40);
+    if (p == NULL) {
+        return 0;
+    }
+    if (M2C_FIELD(p, s32 *, 0x90) == 0) {
+        return 0;
+    }
+    if (fn_8036AE20(arg0) == 0 && fn_8036AD64((s32) arg0) == 0) {
+        return 0;
+    }
+    if (arg2 != 0) {
+        M2C_FIELD(arg0, u16 **, 0x114)[arg1] |= 4;
+    } else {
+        M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+        M2C_FIELD(arg0, s32 *, 0xF8) = 1;
+        M2C_FIELD(arg0, u16 **, 0x114)[arg1] &= 0xFFFB;
+    }
+    fn_8036BF48(arg0);
+    return 1;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma push
@@ -5624,11 +5650,11 @@ M2C_UNK fn_80379D08(void *fmt, ...) {
 #pragma use_lmw_stmw on
 s32 fn_80379FB4(void *arg0, u8 *arg1, u32 arg2) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
-    s32 flag;
+    u32 n;
     s32 total;
+    s32 flag;
     u32 head;
     u32 tail;
-    u32 n;
 
     total = 0;
     flag = M2C_FIELD(arg0, s32 *, 0x24);
