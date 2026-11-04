@@ -68,6 +68,7 @@ f32 fn_80092C14(s32 arg0) {
     extern const f32 lbl_80571A70;
     extern const f32 lbl_80571A74;
     f32 v;
+    f32 min;
     s32 neg;
 
     if (lbl_8056FE18 == NULL) {
@@ -78,13 +79,9 @@ f32 fn_80092C14(s32 arg0) {
     if (neg) {
         v = -v;
     }
-    if (v > lbl_80571A74) {
-        v = lbl_80571A74;
-    }
-    if (v < lbl_80571A70) {
-        v = lbl_80571A70;
-    }
-    v = (v - lbl_80571A70) / (lbl_80571A74 - lbl_80571A70);
+    min = lbl_80571A70;
+    v = Clamp80092(v, min, lbl_80571A74);
+    v = (v - min) / (lbl_80571A74 - min);
     if (neg) {
         v = -v;
     }
