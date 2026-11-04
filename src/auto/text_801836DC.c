@@ -5018,8 +5018,8 @@ void fn_801A10EC(s32 arg0, u32 arg1) {
     void fn_801A1230(s32, u32);
     M2C_UNK fn_80298E00(s32, s32, s32);
     s32 fn_80299060(s32);
-    s32 playing;
     s32 entry;
+    s32 playing;
     s32 result;
 
     if (lbl_8056F520 != 0) {
