@@ -108,6 +108,8 @@ extern "C" M2C_UNK fn_801D9E6C(void *arg0) {
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
 #pragma cplusplus reset
+#pragma pop
+
 void fn_801D9F34(void *arg0, s32 *arr, s32 n) {
     M2C_UNK fn_8037D0E8();
     f32 fn_8039E128(f32);
