@@ -6273,8 +6273,8 @@ void fn_80028F88(Unk80028F88 *arg0, void *arg1) {
     s32 temp_r31;
     u32 temp_r7;
 
-    temp_r7 = *arg0->unk2C;
     temp_r31 = M2C_FIELD(lbl_805709A0, s32 *, 0x24);
+    temp_r7 = *arg0->unk2C;
     if ((((temp_r7 << 24) & 0xFF000000) | ((temp_r7 << 8) & 0xFF0000) | ((temp_r7 >> 8) & 0xFF00) | ((temp_r7 >> 24) & 0xFF)) != 0) {
         fn_8035E898(temp_r31, arg0->unk30);
         Unk80028F88_mul(arg0->unk30, arg1);
