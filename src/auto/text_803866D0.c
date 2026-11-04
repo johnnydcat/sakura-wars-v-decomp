@@ -2027,7 +2027,7 @@ void fn_8039E290(void *arg0) {
 }
 
 void fn_8039E29C(void *arg0) {
-    M2C_UNK fn_8039E560(void *, void *);
+    void fn_8039E560(void *, const void *);
     extern s32 lbl_803DB7A0[12];
     fn_8039E560(arg0, lbl_803DB7A0);
 }
