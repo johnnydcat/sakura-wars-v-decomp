@@ -121,6 +121,26 @@ void fn_802BE5D0(void) {
     fn_802BCB80(2);
 }
 
+void fn_802BE630(void) {
+    M2C_UNK fn_802BCB80(M2C_UNK);
+    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    extern s32 lbl_80570300;
+    extern s32 lbl_8057030C;
+    u8 buf[2];
+
+    if (lbl_8057030C == 3) {
+        buf[0] = 0xA;
+        buf[1] = (lbl_80570300 << 1) | 1;
+        fn_802BCF60(0xE0, buf, 2);
+        fn_802BCB80(2);
+    } else {
+        buf[0] = 0xA;
+        buf[1] = 0;
+        fn_802BCF60(0xE0, buf, 2);
+        fn_802BCB80(2);
+    }
+}
+
 void fn_802BE6C0(void) {
     extern s32 lbl_805702F8;
     lbl_805702F8 |= 0x80;
