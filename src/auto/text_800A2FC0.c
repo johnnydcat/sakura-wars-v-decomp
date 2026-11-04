@@ -846,8 +846,8 @@ M2C_UNK fn_800A80CC(void *arg0, void *arg1) {
 
 void *fn_800A812C(void *arg0, ResKey *arg1) {
     s32 fn_8021C530(void *, void *);
-    u8 *var_r30;
     u32 temp_r31;
+    u8 *var_r30;
     s32 temp_r0;
 
     if (arg1 == NULL) {
@@ -2804,20 +2804,18 @@ void *fn_800BF600(void *arg0) {
     extern const f32 lbl_80571EE0;
     extern const f32 lbl_80571EE4;
     extern const f32 lbl_80571EE8;
-    f32 tx;
-    f32 ty;
     f32 dx;
     f32 dy;
     f32 len;
 
     fn_800BF080(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC8D0;
-    ty = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x40);
-    tx = M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x3C);
-    dy = ty * lbl_80571EE0;
-    dx = tx * lbl_80571EE0;
-    M2C_FIELD(arg0, f32 *, 0x78) = dy;
+    dx = M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x3C);
+    dy = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x40);
+    dx *= lbl_80571EE0;
+    dy *= lbl_80571EE0;
     M2C_FIELD(arg0, f32 *, 0x74) = dx;
+    M2C_FIELD(arg0, f32 *, 0x78) = dy;
     len = fn_8039DF20(dx * dx + dy * dy) / lbl_80571EE4;
     M2C_FIELD(arg0, s32 *, 0x80) = 1;
     M2C_FIELD(arg0, s32 *, 0x84) = 0;
