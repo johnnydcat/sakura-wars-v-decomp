@@ -58,43 +58,64 @@ void *fn_80095588(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8009560C(void *arg0) {
-    M2C_UNK fn_8000ECA8(char *, ...);
-    extern char lbl_803EAB98[];
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void destroy();
+    virtual void slot12();
+    virtual void bind(s32);
+};
+extern "C" M2C_UNK fn_8000ECA8(char *, ...);
+extern "C" M2C_UNK fn_8000D82C(void *);
+extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" char lbl_803EAB98[];
+
+extern "C" void fn_8009560C(void *arg0) {
     s32 ofs4;
     s32 ofs;
     void *node;
     s32 i;
-    Obj_80095508 *obj;
+    Obj *obj;
 
     node = M2C_FIELD(arg0, void **, 0x94);
     fn_8000ECA8(lbl_803EAB98);
     while (node != NULL) {
         for (i = 0, ofs4 = 0, ofs = 0; i < M2C_FIELD(node, s32 *, 0x4); ofs4 += 4, ofs += 0xC, i++) {
-            obj = *(Obj_80095508 **) (M2C_FIELD(node, u8 **, 0x8) + ofs4);
+            obj = *(Obj **) (M2C_FIELD(node, u8 **, 0x8) + ofs4);
             if (obj != NULL) {
-                obj->vtbl->fn3C(obj, M2C_FIELD(M2C_FIELD(node, u8 **, 0x0) + ofs, s32 *, 0x8));
+                obj->bind(M2C_FIELD(M2C_FIELD(node, u8 **, 0x0) + ofs, s32 *, 0x8));
             }
         }
         node = M2C_FIELD(node, void **, 0xC);
     }
 }
 
-M2C_UNK fn_800957B4(void *arg0) {
-    M2C_UNK fn_8000D82C(void *);
-    M2C_UNK fn_8000D810(void *);
+extern "C" M2C_UNK fn_800957B4(void *arg0) {
     s32 ofs;
     void *node;
     void *next;
     s32 i;
-    Obj_80095508 *obj;
+    Obj *obj;
 
     node = M2C_FIELD(arg0, void **, 0x94);
     while (node != NULL) {
         next = M2C_FIELD(node, void **, 0xC);
         for (i = 0, ofs = 0; i < M2C_FIELD(node, s32 *, 0x4); ofs += 4, i++) {
-            obj = *(Obj_80095508 **) (M2C_FIELD(node, u8 **, 0x8) + ofs);
-            obj->vtbl->fn34(obj);
+            obj = *(Obj **) (M2C_FIELD(node, u8 **, 0x8) + ofs);
+            obj->destroy();
         }
         fn_8000D82C(M2C_FIELD(node, void **, 0x8));
         fn_8000D810(node);
