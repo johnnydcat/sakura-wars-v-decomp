@@ -1936,6 +1936,15 @@ void fn_8019C63C(void *arg0) {
     fn_8019D2FC();
 }
 
+void fn_8019C7D0(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8019C804(void *, s32, s32, s32, s32, s32, s32, s32);
+    extern s32 lbl_8056FF68;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
+        fn_8019C804(arg0, M2C_FIELD(lbl_8056FF68, s32 *, 4), arg1, -1, -1, -1, -1, arg2);
+    }
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8019CFD0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
