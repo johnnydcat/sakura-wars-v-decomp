@@ -10279,8 +10279,8 @@ void fn_8026E948(u8 *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
     s32 fn_80272868(void *);
     void fn_8026E6C8();
     s32 sp8;
-    s32 var_r30;
     void *temp_r31;
+    s32 var_r30;
 
     var_r30 = 0;
     *arg3 = 0;
@@ -10289,6 +10289,7 @@ void fn_8026E948(u8 *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
         if (fn_80232178((u16 *) arg1, arg2, &sp8) != 0) {
             var_r30 = sp8;
         } else if (fn_80272868(arg0) >= 0x6C) {
+            var_r30 = 0;
         } else {
             var_r30 = fn_8026EA04(arg0, arg1, arg2) - arg1;
         }
