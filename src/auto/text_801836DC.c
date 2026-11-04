@@ -1784,9 +1784,9 @@ void fn_8019AB28(s32 arg0, s32 arg1) {
     fn_8019AAC0(arg0 - 0x34, arg1);
 }
 
-void fn_8019AB30(s32 arg0) {
-    M2C_UNK fn_8019A9DC(s32);
-    fn_8019A9DC(arg0 - 0x34);
+void fn_8019AB30(s32 arg0, s32 arg1) {
+    void fn_8019A9DC(void *, s32);
+    fn_8019A9DC((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_8019AD44(void) {
