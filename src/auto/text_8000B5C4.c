@@ -3120,8 +3120,8 @@ M2C_UNK fn_80014264(s32 arg0, s32 arg1) {
 
 u32 fn_800145BC(char *arg0) {
     u32 strlen(const char *);
-    u32 crc;
     u32 i;
+    u32 crc;
     u32 j;
     u32 len;
 
