@@ -1718,10 +1718,11 @@ void fn_8023FCAC(void) {
     void fn_80240C10(void *);
     void fn_80240C14(void *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern Lock lbl_803CD5A8;
+    extern Lock lbl_803CD5A8[2];
     extern s32 lbl_80456480[];
     extern u8 lbl_80456488[];
-    Lock lock = lbl_803CD5A8;
+    Lock lock;
+    Lock unused = lbl_803CD5A8[0];
 
     fn_80240C10(&lock);
     if (lbl_80456480[0] == 0) {
@@ -2943,7 +2944,8 @@ s32 fn_8026E2C4(void) {
     fn_80286564(lbl_80476180, 0, 7);
     return 0;
 }
-#pragma pop
+#pragma push
+#pragma dont_inline on
 s32 fn_8026E300(void) {
     M2C_UNK fn_8022CEE0();
 
@@ -2951,7 +2953,7 @@ s32 fn_8026E300(void) {
     fn_8022CEE0();
     return 0;
 }
-
+#pragma pop
 void fn_8026E328(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80270D38(s32, s32, s32);
 
