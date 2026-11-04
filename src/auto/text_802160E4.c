@@ -2665,9 +2665,10 @@ void fn_80240B80(void) {
         s32 arg1;
         s32 unkC;
     } lbl_8045AB88;
+    void *p = &lbl_8045AB88;
 
-    if (lbl_8045AB88.func != NULL) {
-        lbl_8045AB88.func(lbl_8045AB88.arg0, lbl_8045AB88.arg1);
+    if (M2C_FIELD(p, void (**)(s32, s32), 0) != NULL) {
+        M2C_FIELD(p, void (**)(s32, s32), 0)(M2C_FIELD(p, s32 *, 4), M2C_FIELD(p, s32 *, 8));
     }
 }
 
@@ -3366,6 +3367,25 @@ void fn_8024BC5C(void) {
 
 void fn_8024BC70(void) {
 
+}
+
+void fn_8024C4BC(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+    M2C_UNK fn_80279F54();
+    struct {
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;
+        s16 unkC;
+        s16 unkE;
+    } info;
+
+    fn_80279F54(arg0, arg1, arg2, &info);
+    arg3[0] = info.unk8;
+    arg3[1] = info.unk0;
+    arg3[2] = info.unk4;
+    arg3[3] = info.unkE;
+    arg3[4] = info.unkC;
+    arg3[5] = info.unkC;
 }
 
 s32 fn_8024C5E8(void *arg0) {
