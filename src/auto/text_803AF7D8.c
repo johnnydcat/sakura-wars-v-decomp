@@ -446,7 +446,7 @@ void *fn_803B1438(void *arg0, s32 arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x10) = lbl_8043A098 + 0x18;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x160) = (u8 *) arg0 + 0x18 - M2C_FIELD(arg0, u8 **, 0);
     x = fn_8037EF34(0x53464457);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0) = ((x >> 8) & 0xFF00) | (x >> 24) | ((x << 8) & 0xFF0000) | (x << 24);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
