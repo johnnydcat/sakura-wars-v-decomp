@@ -8801,9 +8801,9 @@ void fn_8011431C(s32 arg0) {
     fn_801140E8(arg0 - 0x34);
 }
 
-void fn_80114324(s32 arg0) {
-    void *fn_80113868();
-    fn_80113868(arg0 - 0x14);
+void fn_80114324(s32 arg0, s32 arg1) {
+    void *fn_80113868(void *, s32);
+    fn_80113868((void *)(arg0 - 0x14), arg1);
 }
 
 void fn_8011432C(s32 arg0, s32 arg1) {
@@ -16177,6 +16177,27 @@ void fn_80139590(s32 arg0) {
 
     fn_801B3A84(arg0, 0x186A0);
     fn_801A47CC(arg0);
+}
+
+void fn_801395CC(void *arg0) {
+    extern s32 lbl_8056FFBC;
+    s32 x;
+    s32 y;
+
+    if (((s32 (*)(void *)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x6C))(arg0) != 0
+        && M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0x44) == 0) {
+        x = M2C_FIELD(arg0, s32 *, 0xF0) + 0xB6;
+        y = M2C_FIELD(arg0, s32 *, 0xF4);
+        M2C_FIELD(arg0, s32 *, 0xF0) = x;
+        M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
+        M2C_FIELD(arg0, u32 *, 0xB0) |= 0x40;
+        if (x >= 0x10000) {
+            M2C_FIELD(arg0, s32 *, 0xF0) = x - 0x10000;
+            M2C_FIELD(arg0, s32 *, 0xF4) = y;
+            M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
+            M2C_FIELD(arg0, u32 *, 0xB0) |= 0x40;
+        }
+    }
 }
 
 void *fn_80139768(s32 arg0) {
