@@ -4797,14 +4797,14 @@ s32 fn_80101284(s32 arg0, s32 arg1) {
     return 4;
 }
 
-s32 fn_801012B8(void *arg0, void *arg1) {
+s32 fn_801012B8(s32 arg0, void *arg1) {
     M2C_UNK fn_8037EDD0();
     s32 fn_8036B1F4(s32, s32, s32, s32);
     M2C_UNK fn_8039E97C(s32, s32, s32);
     void *p;
     s32 h;
 
-    fn_8037EDD0((s32 *) arg0 + 0x133, arg1, 4);
+    fn_8037EDD0(arg0 + 0x4CC, arg1, 4);
     p = M2C_FIELD(arg0, void **, 0x46C);
     if (p != NULL) {
         h = fn_8036B1F4(M2C_FIELD(p, s32 *, 0x1A8), 7, 0, 0);
