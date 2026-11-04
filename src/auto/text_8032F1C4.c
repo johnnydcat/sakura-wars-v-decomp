@@ -7,6 +7,17 @@ typedef struct {
     s8 advance;
 } CharWidths;
 
+static inline CharWidths *GetCharWidthsFromIndex(void *font, u16 index) {
+    void *node;
+
+    for (node = M2C_FIELD(font, void **, 0xC); node != NULL; node = M2C_FIELD(node, void **, 4)) {
+        if ((M2C_FIELD(node, u16 *, 0) <= index) && (index <= M2C_FIELD(node, u16 *, 2))) {
+            return (CharWidths *) ((u8 *) node + (index - M2C_FIELD(node, u16 *, 0)) * 3 + 8);
+        }
+    }
+    return (CharWidths *) ((u8 *) font + 4);
+}
+
 typedef struct {
     f32 a;
     f32 b;
