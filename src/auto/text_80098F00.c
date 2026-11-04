@@ -1027,6 +1027,52 @@ void fn_8009C748(void *arg0) {
     fn_800A55E8(M2C_FIELD(arg0, s32 *, 0x294));
 }
 
+#pragma dont_inline off
+void fn_8009CB30(void *arg0) {
+    s32 fn_800A6B60(void);
+    M2C_UNK fn_800A40B4(s32, const char *);
+    M2C_UNK fn_8009AFF8(void **, s32);
+    M2C_UNK fn_803AC664(void **, const char *, ...);
+    extern const char lbl_803B8AD8[];
+    void *name;
+    void *msg;
+    void *obj;
+    s32 len;
+    s32 count;
+    s32 text;
+
+    obj = M2C_FIELD(arg0, void **, 0x2B0);
+    if (obj != NULL) {
+        len = M2C_FIELD(obj, s32 *, 4);
+    } else {
+        len = 0;
+    }
+    if (len > 0) {
+        msg = NULL;
+        fn_8009AFF8(&name, (s32) arg0 + 0x29C);
+        fn_803AC664(&msg, lbl_803B8AD8 + 0xA, ScriptEntryName(name));
+        obj = name;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+        text = ScriptEntryName(msg);
+        fn_800A40B4(fn_800A6B60(), (const char *) text);
+        obj = msg;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+#pragma dont_inline on
+
 void *fn_8009D2B8(void *arg0) {
     s32 fn_8000D7B8(s32);
 
