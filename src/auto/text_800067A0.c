@@ -12,6 +12,12 @@ typedef struct {
     s32 type;
 } Variant;
 
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+} IdPair;
+
+extern const IdPair lbl_803B3238[];
 extern const s8 lbl_80570C40[8];
 
 static inline s32 InRange(s32 x, s32 lo, s32 hi) {
@@ -65,7 +71,10 @@ s32 fn_80008090(void) {
     s32 a = fn_80007FC0() / 100;
     s32 b = fn_80007FC0() % 100;
 
-    if (a < 1 || a > 8) {
+    if (a < 1) {
+        return 0;
+    }
+    if (a > 8) {
         return 0;
     }
     return lbl_80570C40[a - 1] == b;
@@ -73,16 +82,12 @@ s32 fn_80008090(void) {
 
 s32 fn_8000812C(void) {
     s32 fn_800160C8();
-    s32 x = fn_800160C8();
-
-    return x >= 1000 && x <= 1999;
+    return InRange(fn_800160C8(), 1000, 1999);
 }
 
 s32 fn_80008168(void) {
     s32 fn_800160C8();
-    s32 x = fn_800160C8();
-
-    return x >= 2000 && x <= 2999;
+    return InRange(fn_800160C8(), 2000, 2999);
 }
 
 s32 fn_800081A4(void) {
