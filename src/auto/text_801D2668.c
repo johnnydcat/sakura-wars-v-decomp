@@ -1,6 +1,10 @@
 /* Functions from 0x801D2668 to 0x801D406C, found by decomp-toolkit. */
 #include "common.h"
 
+#define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) >> 24) | (((x) << 8) & 0xFF0000) | ((x) << 24))
+
+extern const s32 lbl_803C4F28[3];
+
 void *fn_801D26CC(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
