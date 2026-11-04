@@ -3573,6 +3573,17 @@ M2C_UNK fn_800C7DA8(void *arg0) {
     M2C_FIELD(arg0, void **, 0x70) = NULL;
 }
 
+s32 fn_800C7E00(void *arg0) {
+    void *var_r3;
+
+    for (var_r3 = M2C_FIELD(arg0, void **, 0x70); var_r3 != NULL; var_r3 = M2C_FIELD(var_r3, void **, 0x10)) {
+        if (M2C_FIELD(var_r3, s32 *, 0xC) != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 void fn_800C82A8(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
     M2C_UNK fn_8001B7E4(s32, s32, s32, s8);
