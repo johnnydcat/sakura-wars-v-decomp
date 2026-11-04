@@ -71,7 +71,7 @@ void fn_80212768(s32 arg0) {
     }
 }
 
-void *fn_802127A8(Obj8021213C *arg0, M2C_UNK arg1) {
+void *fn_802127A8(u8 *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_802128FC(void *);
     s32 *fn_8000D760(s32);
@@ -79,24 +79,31 @@ void *fn_802127A8(Obj8021213C *arg0, M2C_UNK arg1) {
     extern M2C_UNK lbl_8040B358[26];
     extern M2C_UNK lbl_8040B308[20];
     s32 *temp_r3;
+    s32 off;
     s32 i;
+    s32 zero;
 
     fn_80093C3C(arg0, arg1, 0x100F);
     M2C_FIELD(arg0, void **, 0x10) = lbl_8040B358;
     fn_802128FC(arg0);
-    for (i = 0; i < 8; i++) {
+    i = 0;
+    off = 0;
+    zero = 0;
+    do {
         temp_r3 = fn_8000D760(4);
         if (temp_r3 != NULL) {
-            *temp_r3 = 0;
+            *temp_r3 = zero;
         }
-        arg0->slots[i].p = temp_r3;
-    }
+        i++;
+        *(s32 **)(arg0 + off + 0x98) = temp_r3;
+        off += 8;
+    } while (i < 8);
     fn_8009518C(arg0, lbl_8040B308);
     return arg0;
 }
 
 #pragma use_lmw_stmw on
-void *fn_80212850(Obj8021213C *arg0, s32 arg1) {
+void *fn_80212850(u8 *arg0, s32 arg1) {
     void fn_8021291C(void *);
     M2C_UNK fn_802A6B00(void *);
     M2C_UNK fn_8000D810(void *);
@@ -107,23 +114,28 @@ void *fn_80212850(Obj8021213C *arg0, s32 arg1) {
     s32 off;
     s32 zero;
     void *p;
+    u8 *q;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_8040B358;
         fn_8021291C(arg0);
+        i = 0;
         off = 0;
         zero = 0;
-        for (i = 0; i < 8; i++) {
-            p = ((Slot8021213C *) ((u8 *) arg0->slots + off))->p;
+        do {
+            q = arg0 + off;
+            p = M2C_FIELD(q, void **, 0x98);
             if (p != NULL) {
                 if (p != NULL) {
                     fn_802A6B00(p);
                     fn_8000D810(p);
                 }
-                ((Slot8021213C *) ((u8 *) arg0->slots + off))->p = (void *) zero;
+                q = arg0 + off;
+                M2C_FIELD(q, s32 *, 0x98) = zero;
             }
+            i++;
             off += 8;
-        }
+        } while (i < 8);
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
