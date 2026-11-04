@@ -6210,6 +6210,18 @@ s32 fn_801BF10C(void *arg0) {
     return fn_801BEDF0() < M2C_FIELD(arg0, s16 *, 0x7A);
 }
 
+void fn_801C0370(void *arg0) {
+    M2C_UNK fn_8036AF3C(s32, f32);
+    M2C_UNK fn_8036AF68(s32, f32);
+    extern const f32 lbl_80573830;
+
+    M2C_FIELD(arg0, f32 *, 0x1C8) = lbl_80573830;
+    fn_8036AF3C(M2C_FIELD(arg0, s32 *, 0x1A8), lbl_80573830);
+    M2C_FIELD(arg0, f32 *, 0x1D0) = lbl_80573830;
+    fn_8036AF68(M2C_FIELD(arg0, s32 *, 0x1A8), lbl_80573830);
+    M2C_FIELD(arg0, s32 *, 0xB0) |= 0x80;
+}
+
 s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
