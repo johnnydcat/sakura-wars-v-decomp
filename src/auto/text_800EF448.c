@@ -4643,6 +4643,38 @@ void fn_8010202C(void *arg0) {
     fn_801996B0(arg0);
 }
 
+s32 fn_80102468(s32 arg0, void *arg1) {
+    if (arg1 == NULL) {
+        return 0;
+    }
+    switch (M2C_FIELD(arg1, s32 *, 0x94)) {
+    case 1000:
+    case 1008:
+        return 700;
+    case 1002:
+        return 710;
+    case 1003:
+    case 1011:
+        return 720;
+    case 1005:
+        return 730;
+    case 1007:
+        return 740;
+    case 1009:
+        return 750;
+    case 1010:
+        return 760;
+    case 1001:
+        return 770;
+    case 1004:
+        return 780;
+    case 1013:
+        return 790;
+    default:
+        return 0;
+    }
+}
+
 s32 fn_8010261C(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80101B00();
     s32 fn_801C7CC8();
