@@ -3996,11 +3996,15 @@ void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
 void fn_8039F7B4(f32 *arg0, f32 *arg1) {
     void fn_80346B60(f32 *, f32 *);
     f32 q[4];
+    f32 x = arg1[0];
+    f32 y = arg1[1];
+    f32 z = arg1[2];
+    f32 w = arg1[3];
 
-    q[0] = arg1[0];
-    q[1] = arg1[1];
-    q[2] = arg1[2];
-    q[3] = arg1[3];
+    q[0] = x;
+    q[1] = y;
+    q[2] = z;
+    q[3] = w;
     fn_80346B60(q, q);
     arg0[0] = q[0];
     arg0[1] = q[1];
@@ -4012,41 +4016,55 @@ void fn_8039F828(f32 *m, f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
     extern f32 lbl_80575BD0;
-    f32 x = q[0];
-    f32 y = q[1];
-    f32 z = q[2];
-    f32 x2 = lbl_80575BD0 * x;
-    f32 y2 = lbl_80575BD0 * y;
-    f32 z2 = lbl_80575BD0 * z;
-    f32 w2 = lbl_80575BD0 * q[3];
-    f32 yy = y2 * y;
-    f32 xx = x2 * x;
-    f32 zz = z2 * z;
-    f32 xy;
-    f32 wz;
-    f32 yz;
-    f32 wx;
-    f32 xz;
-    f32 wy;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+    f32 x2;
+    f32 y2;
+    f32 z2;
+    f32 w2;
+    f32 two;
+    f32 one;
+    f32 zero;
+    f32 xx;
+    f32 yy;
+    f32 zz;
+    f32 a;
+    f32 b;
 
-    m[3] = lbl_80575BCC;
-    m[7] = lbl_80575BCC;
-    m[11] = lbl_80575BCC;
-    m[0] = lbl_80575BC8 - yy - zz;
-    m[5] = lbl_80575BC8 - zz - xx;
-    m[10] = lbl_80575BC8 - xx - yy;
-    xy = x2 * y;
-    wz = w2 * z;
-    m[4] = xy + wz;
-    m[1] = xy - wz;
-    yz = y2 * z;
-    wx = w2 * x;
-    m[6] = yz - wx;
-    m[9] = yz + wx;
-    xz = z2 * x;
-    wy = w2 * y;
-    m[2] = xz + wy;
-    m[8] = xz - wy;
+    x = q[0];
+    two = lbl_80575BD0;
+    y = q[1];
+    z = q[2];
+    x2 = two * x;
+    y2 = two * y;
+    w = q[3];
+    z2 = two * z;
+    zero = lbl_80575BCC;
+    w2 = two * w;
+    yy = y2 * y;
+    one = lbl_80575BC8;
+    xx = x2 * x;
+    zz = z2 * z;
+    m[3] = zero;
+    m[7] = zero;
+    m[11] = zero;
+    m[0] = one - yy - zz;
+    m[5] = one - zz - xx;
+    m[10] = one - xx - yy;
+    a = x2 * y;
+    b = w2 * z;
+    m[4] = a + b;
+    m[1] = a - b;
+    a = y2 * z;
+    b = w2 * x;
+    m[6] = a - b;
+    m[9] = a + b;
+    a = z2 * x;
+    b = w2 * y;
+    m[2] = a + b;
+    m[8] = a - b;
 }
 
 void fn_8039FAA4(f32 *out, void *m) {
@@ -6927,6 +6945,26 @@ void *fn_803ABB74(void *arg0, u32 arg1) {
     }
     return NULL;
 }
+
+void *fn_803ABBE4(void *arg0, u32 arg1, void *arg2) {
+    void *found;
+    void *node;
+
+    if (arg2 == NULL) {
+        node = M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void **, 0x18);
+        while (node != NULL) {
+            found = fn_803ABB74(node, arg1);
+            if (found != NULL) {
+                return found;
+            }
+            node = M2C_FIELD(node, void **, 0x24);
+        }
+    } else {
+        return fn_803ABB74(arg2, arg1);
+    }
+    return NULL;
+}
+
 #pragma pop
 void fn_803ABC60(void) {
 
@@ -6967,6 +7005,24 @@ s32 fn_803ABC80(void) {
 s32 fn_803ABC88(void) {
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_803ABD60(void *arg0) {
+    void *node;
+
+    if (((VNode *) arg0)->check() == 0) {
+        return 0;
+    }
+    node = M2C_FIELD(arg0, void **, 0x20);
+    while (node != NULL) {
+        if (fn_803ABD60(node) == 0) {
+            return 0;
+        }
+        node = M2C_FIELD(node, void **, 0x24);
+    }
+    return 1;
+}
+#pragma cplusplus reset
 
 void fn_803AC3A0(s32 *out, s32 *src, s32 size) {
     s32 fn_803ACD98();
