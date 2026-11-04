@@ -244,6 +244,10 @@ static inline s32 inline_8025A390(void *arg0) {
     return 0;
 }
 
+static inline s32 inline_decrement(volatile s32 *count) {
+    return --*count;
+}
+
 static inline void inline_set_period(volatile s32 *timer, s32 period) {
     timer[1] = period;
 }
@@ -5891,6 +5895,22 @@ void fn_80254634(void *arg0) {
 
 void fn_802546A4(s32 arg0) {
     M2C_FIELD(fn_802519D4(), s32 *, 0x34F0) = arg0;
+}
+
+void fn_80254798(void *arg0, s32 arg1) {
+    s32 fn_80272E84(void *, u32, s32, s32, s32);
+    s32 temp_r31;
+
+    temp_r31 = M2C_FIELD(arg0, s32 *, 0x5EC);
+    if (M2C_FIELD(arg0, s32 *, 0x5F8) != -1) {
+        fn_80272E84(M2C_FIELD(arg0, void **, 0x58), M2C_FIELD(arg0, s32 *, 0x5F4) + 0xC0, 0, 0, 0);
+        M2C_FIELD(arg0, s32 *, 0x5F8) = -1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x5F0) == 1) {
+        fn_80272E84(M2C_FIELD(arg0, void **, 0x58), arg1 + 0xC0, temp_r31, 0, 0);
+        M2C_FIELD(arg0, s32 *, 0x5F8) = arg1;
+    }
+    M2C_FIELD(arg0, s32 *, 0x5F4) = arg1;
 }
 
 s32 fn_8025493C(s32 arg0, s32 arg1) {
