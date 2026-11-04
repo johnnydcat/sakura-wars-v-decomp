@@ -3568,8 +3568,6 @@ void fn_800BCF58(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x8000);
 }
 
-#pragma push
-#pragma opt_common_subs off
 M2C_UNK fn_800BCF68(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x4000) {
         M2C_FIELD(arg0, s32 *, 4) &= ~0x4000;
@@ -3580,7 +3578,7 @@ M2C_UNK fn_800BCF68(void *arg0) {
         fn_800B9C4C(M2C_FIELD(arg0, void **, 0x108));
     }
 }
-#pragma pop
+
 void fn_800BD298(void) {
 
 }
