@@ -3013,16 +3013,12 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern void *__GXData;
-    void *gx;
-    u32 reg = 0;
+    u32 reg;
 
-    reg = __rlwimi(reg, arg1, 0, 31, 31);
-    reg = __rlwimi(reg, arg0, 1, 30, 30);
-    reg = __rlwimi(reg, 0x44, 24, 0, 7);
+    reg = __rlwimi(__rlwimi(__rlwimi(0, arg1, 0, 31, 31), arg0, 1, 30, 30), 0x44, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    gx = __GXData;
-    M2C_FIELD(gx, u16 *, 2) = 0;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 #pragma push
@@ -3643,6 +3639,19 @@ void *fn_80318E60(void) {
 extern "C" void fn_80318E70(VNode *arg0, void *arg1) {
     arg0->v22(M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
+
+s32 fn_80318FB0(void *arg0, u32 arg1) {
+    u32 i;
+
+    for (i = 0; i < M2C_FIELD(arg0, u16 *, 0x10); i++) {
+        void *e = fn_80331300((u8 *)arg0 + 0x18, i);
+        if (M2C_FIELD(e, u32 *, 0) == arg1) {
+            return M2C_FIELD(e, s32 *, 4);
+        }
+    }
+    return 0;
+}
+
 #pragma cplusplus reset
 s32 fn_80319230(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
@@ -3870,6 +3879,17 @@ void fn_8031A0D0(void *arg0) {
 
 void fn_8031A0E0(void) {
 
+}
+
+void fn_8031A0F0(void *arg0) {
+    M2C_UNK fn_802C3350(s32, s32);
+    s32 fn_8031AB50(s32, s32);
+
+    if (M2C_FIELD(arg0, s32 *, 0) < 4 && M2C_FIELD(arg0, u8 *, 0x44) != 0 &&
+        fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0)) == 0) {
+        M2C_FIELD(arg0, u8 *, 0x1C) = 1;
+        fn_802C3350(M2C_FIELD(arg0, s32 *, 0), 1);
+    }
 }
 
 s32 fn_8031A190(void *arg0, s32 arg1) {
