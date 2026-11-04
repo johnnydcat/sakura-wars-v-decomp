@@ -8856,6 +8856,11 @@ void *fn_80125A84(void *arg0) {
     return arg0;
 }
 
+void fn_80125AD4(void) {
+    M2C_UNK fn_803ABC68();
+    fn_803ABC68();
+}
+
 void *fn_80125EF8(void *arg0) {
     M2C_UNK fn_8018C9F0(void *);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
