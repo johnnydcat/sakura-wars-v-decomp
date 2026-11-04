@@ -3996,6 +3996,16 @@ void *fn_801AE7A8(void *arg0) {
     return arg0;
 }
 
+static inline s32 ObjFlagsActive(s32 flags) {
+    if (flags & 0x20000000) {
+        if (flags & 0x08000000) {
+            return 0;
+        }
+        return 1;
+    }
+    return 0;
+}
+
 void fn_801AE7EC(void *arg0) {
     M2C_UNK fn_801AB478(s32);
     M2C_UNK fn_801ABB94();
@@ -4479,6 +4489,15 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
     }
 }
 
+void fn_801B3F3C(void *arg0) {
+    void fn_801B354C(void *);
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+        fn_801B354C(p);
+    }
+}
+
 void fn_801B3F7C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8039E270(void *, s32);
     void *p;
@@ -4618,6 +4637,27 @@ void *fn_801B4B28(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_801B69D8(void *arg0) {
+    s32 fn_801B6EE0();
+    f32 fn_8039DF18(f32);
+    extern f32 lbl_805736C0;
+    extern f32 lbl_805736CC;
+    s32 i;
+    u8 *p;
+
+    if (fn_801B6EE0(arg0) == 0) {
+        return 1;
+    }
+    p = (u8 *) arg0 + 0x4C;
+    for (i = 0; i < 2; i++) {
+        if (fn_8039DF18(M2C_FIELD(p, f32 *, 0) - M2C_FIELD(p, f32 *, 8)) > lbl_805736CC) {
+            return 0;
+        }
+        p += 0x18;
+    }
+    return M2C_FIELD(arg0, f32 *, 0x98) < lbl_805736C0;
+}
+
 s32 fn_801B6A84(void *arg0) {
     if (((s16) M2C_FIELD(arg0, s16 *, 0x60) == 0) && ((s16) M2C_FIELD(arg0, s16 *, 0x78) == 0)) {
         return 0;
@@ -4639,6 +4679,22 @@ void fn_801B6AC4(void *arg0) {
 
 void fn_801B6AD0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB0) = 1;
+}
+
+void fn_801B6ADC(void *arg0, s32 arg1, f32 farg0) {
+    extern f32 lbl_805736C0;
+    extern f32 lbl_805736E4;
+    u8 *p;
+
+    p = (u8 *) arg0 + (arg1 * 0x18);
+    if (M2C_FIELD(p, f32 *, 0x54) != farg0) {
+        M2C_FIELD(p, f32 *, 0x50) = M2C_FIELD(p, f32 *, 0x4C);
+        M2C_FIELD(p, f32 *, 0x54) = farg0;
+        M2C_FIELD(p, f32 *, 0x58) = lbl_805736C0;
+        if (lbl_805736C0 == M2C_FIELD(p, f32 *, 0x5C)) {
+            M2C_FIELD(p, f32 *, 0x5C) = lbl_805736E4;
+        }
+    }
 }
 
 #pragma dont_inline on
