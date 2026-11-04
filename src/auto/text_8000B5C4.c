@@ -8866,15 +8866,10 @@ void *fn_8003C7E4(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_8003C850(void *arg0) {
-    typedef void (*DtorFn)(void *, s32);
     void *child = M2C_FIELD(arg0, void **, 0xA4);
-    void *self;
 
     if (child != NULL) {
-        self = child;
-        if (self != NULL) {
-            M2C_FIELD(M2C_FIELD(self, void **, 0x10), DtorFn *, 8)(self, 1);
-        }
+        DeleteObj10(child);
         M2C_FIELD(arg0, void **, 0xA4) = NULL;
     }
     if (M2C_FIELD(arg0, s32 *, 0x98) != 0) {
