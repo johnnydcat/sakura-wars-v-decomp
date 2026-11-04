@@ -466,6 +466,19 @@ void *fn_800F0778(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800F09BC(void *arg0) {
+    u32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, u32 *, 0x60);
+    M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
+    if (temp_r4 >= 2U) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(temp_r4 + 8);
+    }
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(M2C_FIELD(arg0, u32 *, 0x60) + 0xA, 1, -1);
+}
+#pragma cplusplus reset
+
 #pragma dont_inline on
 s32 fn_800F0A38(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
@@ -9502,38 +9515,27 @@ void fn_80129258(void) {
     fn_8018CC3C();
 }
 
-#pragma dont_inline on
+#pragma push
+#pragma auto_inline off
 M2C_UNK fn_8012925C(void *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
-    extern M2C_UNK lbl_8056FF88;
     extern M2C_UNK lbl_8056FFBC;
     extern const f32 lbl_80572B00;
     extern const f32 lbl_80572B04;
     extern const f32 lbl_80572B08;
     void *temp_r31;
-    void *var_r3;
 
     if (arg1 == 0x30) {
         temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-        if ((void *) lbl_8056FF88 != NULL) {
-            var_r3 = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
-        } else {
-            var_r3 = NULL;
-        }
-        fn_801AF724(var_r3,
+        fn_801AF724(GetField88(),
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(temp_r31, s32 *, 0x90), 0, 1,
                     lbl_80572B00, lbl_80572B04, lbl_80572B04);
-        if ((void *) lbl_8056FF88 != NULL) {
-            var_r3 = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
-        } else {
-            var_r3 = NULL;
-        }
-        fn_801AF724(var_r3,
+        fn_801AF724(GetField88(),
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(temp_r31, s32 *, 0x90), 0, 1,
                     lbl_80572B08, lbl_80572B04, lbl_80572B04);
     }
 }
-#pragma dont_inline reset
+#pragma pop
 
 void *fn_80129314(void *arg0) {
     M2C_UNK fn_8018C9F0(void *);
