@@ -3121,7 +3121,7 @@ void fn_8035D820(void *arg0, u16 arg1) {
     OSRestoreInterrupts(level);
 }
 
-void fn_8035D980(void *arg0, const u16 *arg1) {
+void fn_8035D980(void *arg0, u16 *arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK level;
