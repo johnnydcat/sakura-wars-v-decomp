@@ -310,6 +310,7 @@ M2C_UNK fn_80093A40(s32 *arg0) {
     }
     msg->count = 0;
     msg->id = 0xFFFF;
+    msg->count = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
