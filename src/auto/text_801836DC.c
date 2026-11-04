@@ -1608,7 +1608,7 @@ void fn_8018C8F4(s32 arg0, s32 arg1) {
 
 void *fn_8018C8FC(void *arg0) {
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
-    M2C_UNK fn_801BE204(void *);
+    M2C_UNK fn_801BE204();
     extern u8 lbl_80405448[];
 
     fn_801BE204(arg0);
@@ -2858,7 +2858,6 @@ extern "C" void *fn_80198840(void *arg0) {
     extern u8 lbl_80405C20[];
     extern s32 lbl_8056FF58;
     ActorVt *obj;
-    s32 kind;
 
     fn_801BE204(arg0);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_80405C20;
@@ -2869,10 +2868,16 @@ extern "C" void *fn_80198840(void *arg0) {
     obj = M2C_FIELD(arg0, ActorVt **, 0x4C);
     M2C_FIELD(obj, s32 *, 0xB0) = M2C_FIELD(obj, s32 *, 0xB0) | 0x08000000;
     obj = M2C_FIELD(arg0, ActorVt **, 0x4C);
-    kind = M2C_FIELD(obj, s32 *, 0x3FC);
-    if ((kind >= 0xE && kind <= 0x11) || kind == 0x13 || kind == 0x18) {
-        M2C_FIELD(obj, s32 *, 0xB0) = M2C_FIELD(obj, s32 *, 0xB0) & ~0x10000000;
-    } else {
+    switch (M2C_FIELD(obj, s32 *, 0x3FC)) {
+    case 0x13:
+    case 0x18:
+    case 0xE:
+    case 0xF:
+    case 0x10:
+    case 0x11:
+        M2C_FIELD(obj, s32 *, 0xB0) &= ~0x10000000;
+        break;
+    default:
         fn_801C02F0(obj, 5);
     }
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x41);
@@ -5004,6 +5009,41 @@ void fn_801A1038(s32 arg0, s32 arg1, f32 farg0, f32 farg1) {
         }
     }
 }
+
+void fn_801A10EC(s32 arg0, u32 arg1) {
+    extern s32 lbl_8056F520;
+    extern const f32 lbl_80573548;
+    s32 fn_80011F5C(s32, s32, s32);
+    M2C_UNK fn_80011F78(s32);
+    void fn_801A1230(s32, u32);
+    M2C_UNK fn_80298E00(s32, s32, s32);
+    s32 fn_80299060(s32);
+    s32 playing;
+    s32 entry;
+    s32 result;
+
+    if (lbl_8056F520 != 0) {
+        entry = arg0 + (arg1 * 0x18);
+        playing = 0;
+        if (M2C_FIELD(entry, s32 *, 0x58) != 0 && fn_80299060(M2C_FIELD(entry, s32 *, 0x58)) != 0) {
+            playing = 1;
+        }
+        if (playing != 0) {
+            if (M2C_FIELD(entry, s32 *, 0x58) != 0) {
+                fn_80298E00(M2C_FIELD(entry, s32 *, 0x58), 0, 0);
+            }
+            result = 1;
+        } else {
+            result = fn_80011F5C(entry + 0x58, M2C_FIELD(entry, s32 *, 0x5C), M2C_FIELD(entry, s32 *, 0x68));
+        }
+        M2C_FIELD(entry, f32 *, 0x60) = lbl_80573548;
+        if (result == 0) {
+            fn_80011F78(entry + 0x58);
+            fn_801A1230(arg0, arg1);
+        }
+    }
+}
+
 #pragma pop
 
 #pragma pop
