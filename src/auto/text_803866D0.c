@@ -2959,6 +2959,8 @@ void fn_8039E9C0(s32 arg0, s32 arg1, s32 arg2) {
     fn_8039E894(arg0, arg2);
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_8039EA04(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8039E908(s32, s32);
     void fn_8039E270(void);
@@ -2966,6 +2968,7 @@ void fn_8039EA04(s32 arg0, s32 arg1, s32 arg2) {
     fn_8039E270();
     fn_8039E908(arg0, arg2);
 }
+#pragma pop
 
 void fn_8039EA48(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_8039EA04(s32, s32, s32);
