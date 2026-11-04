@@ -266,14 +266,19 @@ s32 fn_80009128(const IdPair *arg0, s32 arg1) {
 }
 
 s32 fn_80009168(const IdPair *arg0, s32 arg1) {
+    const IdPair *p;
     s32 i;
 
-    for (i = 0; arg0[i].unk0 != -1; i++) {
-        if (arg1 == arg0[i].unk4) {
+    p = arg0;
+    i = 0;
+    while (p->unk0 != -1) {
+        if (arg1 == p->unk4) {
             return arg0[i].unk0;
         }
+        p++;
+        i++;
     }
-    return arg0[0].unk0;
+    return arg0->unk0;
 }
 
 #pragma dont_inline on
@@ -356,6 +361,8 @@ M2C_UNK fn_80009C68(s32 arg0) {
 void fn_80009CB4(void) {
 
 }
+
+#pragma dont_inline reset
 
 void fn_80009D30(void) {
     M2C_UNK fn_800A6BDC(s32, s32, Variant *);
