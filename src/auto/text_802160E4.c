@@ -5799,6 +5799,20 @@ s32 fn_80287828(void) {
     return 0x11;
 }
 
+s32 fn_80287C20(s32 arg0, s32 arg1, s32 arg2) {
+    extern u8 lbl_8048A048[1320];
+    s32 (*func)(s32, s32);
+    s32 ret;
+
+    func = M2C_FIELD(lbl_8048A048, s32 (**)(s32, s32), 8);
+    ret = M2C_FIELD(lbl_8048A048, s32 *, 0xC);
+    M2C_FIELD(lbl_8048A048, s32 *, 0x10)++;
+    if (func != NULL) {
+        return func(ret, arg2);
+    }
+    return ret;
+}
+
 s32 fn_80287C54(void) {
     extern u8 lbl_8048A048[1320];
     return M2C_FIELD(lbl_8048A048, s32 *, 0x14);
