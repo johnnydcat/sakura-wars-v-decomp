@@ -1969,6 +1969,23 @@ M2C_UNK fn_80013358(s32 arg0, s32 arg1) {
     }
 }
 
+void fn_80013384(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80231B9C(s32, s32);
+    s32 temp;
+
+    if (arg1 < 0) {
+        return;
+    }
+    if (arg1 >= 2) {
+        return;
+    }
+    temp = M2C_FIELD((u8 *) arg0 + arg1 * 0x118, s32 *, 0x450);
+    if (temp != 0) {
+        fn_80231B9C(temp, arg2 != 0);
+        return;
+    }
+}
+
 M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
     s32 fn_80230D1C(s32);
 
