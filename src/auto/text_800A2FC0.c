@@ -2005,6 +2005,14 @@ s32 fn_800B8C88(void *arg0, s32 arg1) {
     return 0;
 }
 
+void fn_800B8CB0(void *arg0) {
+    extern M2C_UNK lbl_8043B210[24];
+
+    if (M2C_FIELD(arg0, u16 *, 0x128) & 0x8000) {
+        fn_800B8B6C(arg0, M2C_FIELD(arg0, f32 *, 0x11C) * ((f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44)) + M2C_FIELD(arg0, f32 *, 0x118));
+    }
+}
+
 void fn_800B9470(void *arg0, void *arg1) {
     void fn_800B94D8();
     void *temp_r0;
