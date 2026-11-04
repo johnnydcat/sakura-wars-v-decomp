@@ -15685,9 +15685,9 @@ void fn_801374BC(s32 arg0) {
             fn_801B41DC(arg0, 0x186A0);
         } else {
             fn_801B4214(arg0, 0x186A0);
+            fn_803ABC68(arg0);
         }
     }
-    fn_803ABC68(arg0);
 }
 
 void *fn_80137534(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
