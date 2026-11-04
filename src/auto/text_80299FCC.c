@@ -96,6 +96,25 @@ struct LiveObj {
     virtual void release(s32 id);
 };
 
+struct SeqFile {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual s32 read(s32 buf, s32 size);
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void slot13();
+    virtual void slot14();
+    virtual void seek(s32 offset, s32 whence);
+};
+
 extern "C" void fn_8029CEC0(s32, void *);
 #pragma cplusplus off
 
