@@ -518,6 +518,25 @@ void *fn_8016C2FC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_8016EB3C(void *arg0, void *arg1) {
+    extern const u8 lbl_803C0D70[];
+    u32 raw;
+
+    if (M2C_FIELD(arg1, u32 *, 0) == 0x55434F41 && M2C_FIELD(arg0, DelObj4 **, 0x70) != 0) {
+        raw = M2C_FIELD(arg1, u32 *, 8);
+        fn_8001FB40(M2C_FIELD(arg0, DelObj4 **, 0x70), (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0);
+        return 1;
+    }
+    fn_8000ED4C((const char *)lbl_803C0D70 + 0x2DD);
+    if (M2C_FIELD(arg0, DelObj4 **, 0x70) != 0) {
+        delete M2C_FIELD(arg0, DelObj4 **, 0x70);
+        M2C_FIELD(arg0, DelObj4 **, 0x70) = 0;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 void fn_8016F32C(void *arg0) {
     M2C_UNK fn_800B1034(s32);
 
