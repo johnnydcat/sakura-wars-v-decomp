@@ -87,12 +87,6 @@ void *fn_8008F27C(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void fn_80094714(s32, s32, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
-
-static inline void fn_8008F54C_alloc(s32 obj, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
-    fn_80094714(obj, 0x01031000, &a, &b, &c, &d, &e, &f, &g);
-}
-
 #pragma use_lmw_stmw on
 void fn_8008F31C(void *arg0) {
     M2C_UNK fn_8001788C(void *, char *, ...);
