@@ -59,6 +59,10 @@ struct Model : ModelBase {
 extern "C" M2C_UNK fn_80164F2C(Model *, void *, s32);
 #pragma cplusplus off
 
+static inline s32 isFlag80(void *arg0) {
+    return (M2C_FIELD(arg0, u32 *, 4) & 0x80) != 0;
+}
+
 void fn_8015C6F0(void *);
 void fn_8015D2A8(void *, s32);
 extern const f32 lbl_805730C8;
