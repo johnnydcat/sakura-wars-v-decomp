@@ -1262,10 +1262,12 @@ void fn_803091B0(void) {
 void __DVDClearWaitingQueue(void) {
     extern DVDQueue WaitingQueue_804E5EB0[4];
     u32 i;
+    DVDQueue *q;
 
+    q = WaitingQueue_804E5EB0;
     for (i = 0; i < 4; i++) {
-        WaitingQueue_804E5EB0[i].next = &WaitingQueue_804E5EB0[i];
-        WaitingQueue_804E5EB0[i].prev = &WaitingQueue_804E5EB0[i];
+        q[i].next = &q[i];
+        q[i].prev = &q[i];
     }
 }
 
@@ -2389,6 +2391,13 @@ s32 fn_80323B50(void *arg0, void *arg1) {
         p++;
     }
     return result;
+}
+
+M2C_UNK fn_80323C00(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0x12) {
+        return -1;
+    }
+    return M2C_FIELD(arg0, s32 *, 0xB8);
 }
 
 void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
