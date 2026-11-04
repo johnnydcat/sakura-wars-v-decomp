@@ -4925,6 +4925,21 @@ s32 fn_8037A748(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x34) != 0;
 }
 
+s32 fn_8037A7E4(void *arg0) {
+    void fn_8037D0E8(s32, s32);
+    void *p;
+    void *next;
+
+    p = M2C_FIELD(arg0, void **, 0x34);
+    while (p != NULL) {
+        next = M2C_FIELD(p, void **, 0x1C);
+        fn_8037D0E8((s32)p, 0);
+        p = next;
+    }
+    M2C_FIELD(arg0, void **, 0x34) = NULL;
+    return 1;
+}
+
 s32 fn_8037AA3C(void *arg0, s32 arg1) {
     M2C_UNK fn_8037A7E4();
     M2C_FIELD(arg0, s32 *, 8) = arg1;
