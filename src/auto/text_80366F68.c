@@ -2494,6 +2494,42 @@ s32 fn_80379958(void *arg0) {
     return (temp_r3 >> 7U) & 1;
 }
 
+s32 fn_80379A14(s32 *arg0, s32 *arg1) {
+    *arg0 = ((u8 *)arg1[0])[arg1[1]];
+    arg1[1]++;
+    return 1;
+}
+
+void fn_80379A38(s32 *arg0, s32 arg1) {
+    extern u8 lbl_803DF4E0[];
+    void fn_80379AF8(void *);
+    void fn_80379B44(void *, s32);
+    void fn_80379B4C(void *, s32);
+    M2C_UNK fn_80379718(void *, void *);
+    M2C_UNK fn_80379844(void *, s32);
+    s32 sp8[2];
+    u8 sp10[0x38];
+    u8 sp48[0x60];
+    void *obj;
+
+    sp8[0] = arg1;
+    sp8[1] = 0;
+    fn_80379AF8(sp10);
+    fn_80379B44(sp10, (s32)fn_80379A14);
+    fn_80379B4C(sp10, (s32)sp8);
+    fn_80379718(sp48, sp10);
+    arg0[0] = fn_803799B4(sp48);
+    arg0[1] = fn_803799B4(sp48);
+    arg0[2] = fn_803799B4(sp48);
+    arg0[3] = fn_803799B4(sp48);
+    fn_80379844(sp48, -1);
+    obj = sp10;
+    if (obj != NULL) {
+        M2C_FIELD(obj, u8 **, 0x10) = lbl_803DF4E0;
+        M2C_FIELD(obj, s32 *, 0) = 0x44414544;
+    }
+}
+
 void fn_80379AF8(void *arg0) {
     extern u8 lbl_80439408[16];
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
