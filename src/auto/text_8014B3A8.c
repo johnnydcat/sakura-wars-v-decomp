@@ -1,6 +1,20 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 
+static inline void releaseRef(void **slot) {
+    M2C_UNK fn_8037D0E8(void *, s32);
+    void *ref;
+
+    if (slot != NULL) {
+        ref = *slot;
+        if (ref != NULL) {
+            if (--M2C_FIELD(ref, s32 *, 8) == 0) {
+                fn_8037D0E8(ref, 0);
+            }
+        }
+    }
+}
+
 static inline void setSwappedTag(void *e, s32 tag) {
     u32 value = __lwbrx(&tag, 0);
 
