@@ -10,6 +10,15 @@ struct Stream : StreamBase {
     virtual void slot0();
     virtual s32 open(s32);
 };
+struct StreamRef {
+    s32 magic;
+    s32 flags;
+    s32 unk8;
+    s32 unkC;
+    u8 *table;
+    Stream *stream;
+    s32 handle;
+};
 #pragma cplusplus reset
 
 #pragma cplusplus on
