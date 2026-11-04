@@ -7235,6 +7235,14 @@ void fn_8028906C(void) {
     fn_8028909C();
 }
 
+void *fn_80289220(void) {
+    extern char lbl_803D2788[];
+    extern char lbl_804155C8[];
+    extern void *lbl_805700E8;
+    lbl_805700E8 = lbl_803D2788;
+    return lbl_804155C8;
+}
+
 void *fn_80289238(void) {
     extern u8 lbl_80415630[720];
 
