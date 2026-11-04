@@ -49,12 +49,12 @@ void *fn_801D6E34(void *arg0) {
 void *fn_801D6E78(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void fn_801D6F08(void *, void *);
+    void fn_801D6F08(void *);
     extern M2C_UNK lbl_80407A10[14];
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_80407A10;
-        fn_801D6F08(arg0, lbl_80407A10);
+        fn_801D6F08(arg0);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -72,7 +72,7 @@ void fn_801D6EE4(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801D6F08(void *arg0, void *arg1) {
+extern "C" void fn_801D6F08(void *arg0) {
     DelObj *child;
 
     child = M2C_FIELD(arg0, DelObj **, 0x38);
