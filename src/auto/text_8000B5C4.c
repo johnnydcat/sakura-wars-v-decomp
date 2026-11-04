@@ -2535,6 +2535,22 @@ s32 fn_800244E0(void) {
     return 0x25D;
 }
 
+void fn_800244E8(void *arg0) {
+    f32 fn_80022DB8(void *, u32);
+    u8 *p;
+    s32 i;
+    u32 raw;
+
+    i = 0;
+    p = arg0;
+    do {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x28);
+        M2C_FIELD(p, f32 *, 0x70) = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        i++;
+        p += 0x24;
+    } while (i < 4);
+}
+
 void fn_80024AA8(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     M2C_FIELD(arg1, f32 *, 0) = farg0;
     M2C_FIELD(arg1, f32 *, 4) = farg1;
