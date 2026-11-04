@@ -2314,6 +2314,23 @@ void fn_801A0678(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+void *fn_801A0684(void *arg0, s32 arg1) {
+    M2C_UNK fn_802A6B00(void *);
+    M2C_UNK fn_8000D810(void *);
+    void *list;
+
+    if (arg0 != NULL) {
+        list = (u8 *) arg0 + 4;
+        if (list != NULL) {
+            fn_802A6B00(list);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_801A0A54(void) {
 
 }
