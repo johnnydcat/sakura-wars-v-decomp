@@ -77,10 +77,8 @@ void fn_80095CC8(void *arg0) {
 
 s32 fn_80095D08(void) {
     extern s32 lbl_8056FE20;
-    if (lbl_8056FE20 != 0) {
-        return lbl_8056FE20;
-    }
-    return 0;
+    s32 v = lbl_8056FE20;
+    return v != 0 ? v : 0;
 }
 
 s32 fn_80095D1C(s32 arg0) {
