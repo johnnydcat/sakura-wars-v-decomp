@@ -842,20 +842,21 @@ void fn_80229948(void) {
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_8022B988();
-    S8044E4F0 *p = (S8044E4F0 *) (u8 *) &lbl_8044E4F0;
+    s32 *p = (s32 *) &lbl_8044E4F0;
 
-    if (--p->count == 0) {
+    *p = *p - 1;
+    if (*p == 0) {
         fn_8022B988();
-        p->j = 1;
-        p->i = -1;
-        p->h = 0;
-        p->g = 0;
-        p->f = 0;
-        p->e = 0;
-        memset(p->d, 0, 0x20);
-        memset(p->c, 0xFF, 0x100);
-        memset(p->b, 0, 0x400);
-        memset(p->a, 0, 0x340);
+        M2C_FIELD(p, s32 *, 0x87C) = 1;
+        M2C_FIELD(p, s32 *, 0x878) = -1;
+        M2C_FIELD(p, s32 *, 0x874) = 0;
+        M2C_FIELD(p, s32 *, 0x870) = 0;
+        M2C_FIELD(p, s32 *, 0x86C) = 0;
+        M2C_FIELD(p, s32 *, 0x868) = 0;
+        memset((u8 *) p + 0x848, 0, 0x20);
+        memset((u8 *) p + 0x748, 0xFF, 0x100);
+        memset((u8 *) p + 0x348, 0, 0x400);
+        memset((u8 *) p + 8, 0, 0x340);
     }
 }
 #pragma pop
@@ -3301,7 +3302,7 @@ s32 fn_80253308(void *arg0) {
 
 void fn_80253310(void *arg0, s32 arg1) {
     M2C_UNK fn_8024DEF4(void *, s32);
-    ((M2C_UNK (*)(s32, s32)) fn_8024E82C)(M2C_FIELD(arg0, s32 *, 0x5C), arg1);
+    fn_8024E82C(M2C_FIELD(arg0, s32 *, 0x5C), arg1);
     fn_8024DEF4(arg0, arg1);
 }
 
