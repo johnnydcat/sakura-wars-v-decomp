@@ -1,7 +1,7 @@
 /* Functions from 0x80096048 to 0x800977EC, found by decomp-toolkit. */
 #include "common.h"
 
-typedef M2C_UNK Af8Ret;
+typedef void Af8Ret;
 
 typedef struct FactoryEntry {
     s32 (*create)(s32);
