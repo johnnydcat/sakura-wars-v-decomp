@@ -5510,6 +5510,41 @@ void fn_8037C4C8(u8 *dst, const char *src) {
 void fn_8037C520(void *arg0, u8 *dst, char *src) {
     fn_8037C4C8(dst, src);
 }
+
+s32 fn_8037CA3C(void *arg0, s32 arg1) {
+    typedef struct NameNode {
+        s32 key;
+        s32 pad4;
+        s32 value;
+        s32 padC;
+        struct NameNode *next;
+    } NameNode;
+    extern u8 lbl_803DA1F8[];
+    s32 strlen(s32);
+    M2C_UNK fn_80379EB8(void *, ...);
+    s32 fn_8021C530(s32, u8 *);
+    u8 buf[0x11];
+    NameNode **link;
+    NameNode *node;
+
+    if ((u32)strlen(arg1) > 0x10) {
+        fn_80379EB8(lbl_803DA1F8 + 0x36);
+        return 0;
+    }
+    fn_8037C4C8(buf, (const char *)arg1);
+    link = (NameNode **)((u8 *)arg0 + 0x18);
+    while ((node = *link) != NULL) {
+        if (fn_8021C530(node->key, buf) == 0) {
+            break;
+        }
+        link = &node->next;
+    }
+    if (node != NULL) {
+        return node->value;
+    }
+    return 0;
+}
+
 #pragma dont_inline reset
 
 void fn_8037CE98(void) {
