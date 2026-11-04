@@ -1195,11 +1195,11 @@ f64 fn_80223970(f64 x, f64 y, s32 iy) {
     }
     z = x * x;
     v = z * x;
-    r = lbl_80574E68 + z * (lbl_80574E70 + z * (lbl_80574E78 + z * (lbl_80574E80 + z * lbl_80574E88)));
+    r = lbl_80574E68 + z * (lbl_80574E70 + z * (lbl_80574E78 + z * (lbl_80574E80 + lbl_80574E88 * z)));
     if (iy == 0) {
         return x + v * (lbl_80574E90 + z * r);
     } else {
-        return x - ((z * (lbl_80574E98 * y - v * r) - y) - v * lbl_80574E90);
+        return x - ((z * (lbl_80574E98 * y - v * r) - y) - lbl_80574E90 * v);
     }
 }
 #pragma pop
