@@ -2422,11 +2422,8 @@ s32 fn_80397160(void *arg0, void *arg1, u32 arg2, f32 farg0) {
     void *p;
     f32 lo;
     f32 hi;
-    s32 key = (u16) arg2;
-    s32 count = M2C_FIELD(arg1, s32 *, 4);
-    u16 *table = (u16 *) M2C_FIELD(arg1, s32 *, 8);
 
-    p = (void *) (M2C_FIELD(arg1, s32 *, 0xC) + fn_80396DC8(table, 0, count, key) * 16);
+    p = fn_80396DC8_entry(arg1, arg2);
     M2C_FIELD(arg0, u16 *, 0x1C) = M2C_FIELD(p, s32 *, 4);
     M2C_FIELD(arg0, u16 *, 0x1E) = M2C_FIELD(p, s32 *, 8);
     if (M2C_FIELD(p, u16 *, 0) != 1) {
@@ -6882,9 +6879,11 @@ void fn_803A8EA8(M2C_UNK arg0, M2C_UNK arg1) {
     fn_803A8EB0(arg0, arg1, 0);
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_803A942C(s32 *arg0, s32 arg1) {
     s32 fn_803A94F8(s32 *, s32, s32, s32);
-    s32 type;
+    u32 type;
 
     if (arg0 == NULL || arg1 == 0 || arg0[2] < 0 || arg0[4] < 0) {
         return 0;
@@ -6903,7 +6902,7 @@ s32 fn_803A942C(s32 *arg0, s32 arg1) {
         return 0;
     }
 }
-
+#pragma pop
 s32 fn_803A94F8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_803A9610(s32, s32);
     void fn_803A95B0(void *, void *);
