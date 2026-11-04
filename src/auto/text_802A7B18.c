@@ -208,20 +208,27 @@ extern "C" void fn_8029A5A0();
 extern "C" void fn_802AFB40();
 extern "C" void fn_802AF410();
 extern "C" void fn_802A8020(void *arg0) {
+    struct Link {
+        VNode *next;
+    };
+    struct Mgr {
+        u8 pad[0x37C];
+        Link active;
+        u8 pad2[8];
+        Link pending;
+        u8 pad3[4];
+        u32 ticks;
+    };
+    Mgr *self = (Mgr *) arg0;
     VNode *it;
-    VNode *end;
-    VNode *cur;
-    s32 lock;
-    u32 start;
     VNode *it2;
-    VNode *end2;
+    u32 start;
+    s32 lock;
 
-    lock = (s32) arg0 + 0x354;
+    lock = (s32) self + 0x354;
     fn_803519D0(lock);
-    it = M2C_FIELD(arg0, VNode **, 0x37C);
-    end = (VNode *) ((char *) arg0 + 0x37C);
-    while (it != end) {
-        cur = it;
+    for (it = self->active.next; it != (VNode *) &self->active;) {
+        VNode *cur = it;
         it = *(VNode **) it;
         cur->slot1();
     }
@@ -230,10 +237,8 @@ extern "C" void fn_802A8020(void *arg0) {
     fn_80297CC0();
     fn_802939F0();
     fn_80293C80();
-    it2 = M2C_FIELD(arg0, VNode **, 0x388);
-    end2 = (VNode *) ((char *) arg0 + 0x388);
-    while (it2 != end2) {
-        cur = it2;
+    for (it2 = self->pending.next; it2 != (VNode *) &self->pending;) {
+        VNode *cur = it2;
         it2 = *(VNode **) it2;
         cur->slot1();
     }
@@ -242,11 +247,12 @@ extern "C" void fn_802A8020(void *arg0) {
     fn_802AFB40();
     fn_802AF000();
     fn_802AF410();
-    M2C_FIELD(arg0, u32 *, 0x390) = OSGetTick() - start;
-    it2 = M2C_FIELD(arg0, VNode **, 0x37C);
-    end2 = (VNode *) ((char *) arg0 + 0x37C);
-    while (it2 != end2) {
-        cur = it2;
+    {
+        u32 end = OSGetTick();
+        self->ticks = end - start;
+    }
+    for (it2 = self->active.next; it2 != (VNode *) &self->active;) {
+        VNode *cur = it2;
         it2 = *(VNode **) it2;
         cur->slot2();
     }
@@ -378,24 +384,24 @@ void *fn_802A8CA0(void *arg0) {
     M2C_UNK fn_80351990(void *);
     extern M2C_UNK fn_802AB4B0[];
     extern M2C_UNK fn_802A8DF0[];
-    extern u8 lbl_80415E00[];
+    extern void *lbl_80415E00[];
     extern u8 lbl_80415E60[];
     extern u8 lbl_804A6520[];
     extern u8 lbl_805701C0;
+    void **vtbl;
+    void *list;
     Self *self;
     s32 zero;
-    u8 *vtbl;
-    void *list;
 
     self = arg0;
     fn_80298840(self);
-    zero = 0;
     vtbl = lbl_80415E00;
+    zero = 0;
     list = &self->head;
-    M2C_FIELD(self, void **, 0) = vtbl;
+    M2C_FIELD(self, void ***, 0) = vtbl;
     M2C_FIELD(self, s32 *, 0xB4) = zero;
     M2C_FIELD(self, s32 *, 0xB8) = zero;
-    M2C_FIELD(self, void **, 0xBC) = vtbl + 0x24;
+    M2C_FIELD(self, void ***, 0xBC) = vtbl + 9;
     M2C_FIELD(self, u8 *, 0x100) = zero;
     M2C_FIELD(self, u8 *, 0x101) = zero;
     M2C_FIELD(self, s32 *, 0x158) = zero;
@@ -430,6 +436,15 @@ void *fn_802A8D90(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+static inline void set_vtables_802A8CA0(void *arg0) {
+    extern void *lbl_80415E00[];
+
+    M2C_FIELD(arg0, void ***, 0) = lbl_80415E00;
+    M2C_FIELD(arg0, s32 *, 0xB4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
+    M2C_FIELD(arg0, void ***, 0xBC) = lbl_80415E00 + 9;
 }
 
 void *fn_802A8DF0(void *arg0, s32 arg1) {
@@ -548,11 +563,11 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
 
 void fn_802AAD60(void *arg0, s32 arg1) {
     M2C_UNK fn_802ADC90(void *, s32, s32, s32);
-    s32 level;
-    char *entry;
-    s32 j;
-    void *obj;
     s32 i;
+    void *obj;
+    s32 j;
+    char *entry;
+    s32 level;
 
     level = OSDisableInterrupts();
     entry = (char *) arg0 + 0xB58;
