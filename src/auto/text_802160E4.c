@@ -3021,13 +3021,15 @@ void fn_8022FE18(void *arg0, void *arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     s32 first;
+    s32 second;
     s32 total;
 
     fn_802371E4();
     M2C_FIELD(arg0, void **, 4) = arg1;
     fn_802371DC();
     first = M2C_FIELD(*(void **)arg1, s32 (**)(void *, s32), 0x24)(arg1, 1);
-    M2C_FIELD(arg0, s32 *, 0x44) = first + M2C_FIELD(*(void **)arg1, s32 (**)(void *, s32), 0x24)(arg1, 0);
+    second = M2C_FIELD(*(void **)arg1, s32 (**)(void *, s32), 0x24)(arg1, 0);
+    M2C_FIELD(arg0, s32 *, 0x44) = second + first;
     fn_802371E0();
     total = M2C_FIELD(arg0, s32 *, 0x44);
     M2C_FIELD(arg0, s32 *, 0x1C) = total;
