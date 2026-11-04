@@ -2,6 +2,8 @@
 #pragma function_align 4
 #include "common.h"
 
+s32 fn_801BFF68(void *, s32);
+
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
