@@ -216,6 +216,29 @@ void fn_80388528(void *arg0, void *arg1, s32 arg2, u32 arg3) {
     M2C_UNK fn_8038C190(void *, void *, s32, u32);
     fn_8038C190(arg0, arg1, arg2, arg3);
 }
+
+#pragma use_lmw_stmw on
+void fn_8038852C(u8 *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
+    typedef struct { s32 a; s32 b; } Slot;
+    s32 fn_80392878(s32);
+    s32 *obj;
+    Slot *slot;
+    u32 i;
+
+    for (; arg0 != arg1; arg0 += 0x60) {
+        if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+            slot = (Slot *)(arg0 + 0x20);
+            obj = arg2;
+            for (i = 0; i < 3; i++) {
+                if (slot[i].a != 0 && fn_80392878(obj[i]) != 0) {
+                    fn_80388528((void *)obj[i], &slot[i], arg3, i);
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma pop
 
 #pragma dont_inline on
@@ -657,6 +680,11 @@ void fn_80395B10(s32 arg0, void **arg1, f32 farg2) {
 
     temp_r5 = *arg1;
     fn_8039EF84(arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
+}
+
+void fn_80396A94(void *arg0, void **arg1, void *arg2, s32 arg3) {
+    void fn_80396190(void *, void **, s32, s32, s32, s32, s32);
+    fn_80396190(arg0, arg1, M2C_FIELD(arg2, s32 *, 8), M2C_FIELD(arg2, s32 *, 0x10), M2C_FIELD(M2C_FIELD((M2C_FIELD(*arg1, s32 *, 0x1C) + (M2C_FIELD(arg2, s32 *, 0x14) << 5)), void **, 0x14), s32 *, 0x28), M2C_FIELD(arg2, s32 *, 4), arg3);
 }
 
 void fn_80396AC8(void *arg0) {
