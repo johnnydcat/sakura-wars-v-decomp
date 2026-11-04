@@ -408,7 +408,7 @@ s32 fn_80331300(void *arg0, s32 arg1) {
 
     var_r6 = 0;
     var_r5 = 0;
-    while ((var_r5 = (var_r5 != 0) ? M2C_FIELD(var_r5 + M2C_FIELD(arg0, u16 *, 0xA), s32 *, 4) : M2C_FIELD(arg0, s32 *, 0)) != 0) {
+    while ((var_r5 = (var_r5 == 0) ? M2C_FIELD(arg0, s32 *, 0) : M2C_FIELD(var_r5 + M2C_FIELD(arg0, u16 *, 0xA), s32 *, 4)) != 0) {
         if (arg1 == var_r6) {
             return var_r5;
         }
@@ -525,18 +525,14 @@ s32 fn_80331800(void *arg0, u32 arg1) {
     s32 var_r5;
     void *var_r6;
 
-    var_r6 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10);
-    while (1) {
-        if (var_r6 == NULL) {
-            var_r5 = 0xFFFF;
-            break;
-        }
+    for (var_r6 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10); var_r6 != NULL; var_r6 = M2C_FIELD(var_r6, void **, 8)) {
         if ((M2C_FIELD(var_r6, u16 *, 0) <= arg1) && (arg1 <= M2C_FIELD(var_r6, u16 *, 2))) {
             var_r5 = fn_80331AC0(arg0, var_r6, arg1);
-            break;
+            goto found;
         }
-        var_r6 = M2C_FIELD(var_r6, void **, 8);
     }
+    var_r5 = 0xFFFF;
+found:
     if ((u16) var_r5 != 0xFFFF) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2) = var_r5;
         return 1;
