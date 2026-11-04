@@ -293,6 +293,11 @@ void fn_80388D3C(s32 arg0) {
     fn_803AA760(arg0, fn_80388CAC(0), 0x100000);
 }
 
+void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8038B430(void *, s32, s32, s32);
+    fn_8038B430(arg0, 0, arg1, arg2);
+}
+
 void fn_8038B884(s32 arg0, s16 arg1) {
     *(s16 *) 0xCC008000 = arg1;
 }
