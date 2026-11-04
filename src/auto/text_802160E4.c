@@ -4430,6 +4430,21 @@ void fn_802581F8(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
+s32 fn_80258420(s32 arg0, s32 *arg1, s32 *arg2) {
+    s32 fn_8025821C(s32, void *);
+    s32 ret;
+    void *obj;
+
+    obj = (void *)fn_80241950(arg1[0], arg1[1]);
+    if (obj == NULL) {
+        return -1;
+    }
+    ret = fn_8025821C(arg0, obj);
+    *arg2 = arg1[1] - ((s32 (*)(void *, s32))M2C_FIELD(*(void **)obj, void **, 0x24))(obj, 1);
+    ((void (*)(void *))M2C_FIELD(*(void **)obj, void **, 0xC))(obj);
+    return ret;
+}
+
 s32 fn_802584D4(void *arg0, void *arg1) {
     s32 fn_802573D0();
     s32 fn_80257470(s32, s32, M2C_UNK);
