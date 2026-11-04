@@ -66,6 +66,20 @@ void fn_80070E64(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
 }
 
+#pragma dont_inline on
+void fn_80070E88(void *arg0) {
+    M2C_UNK fn_802157A0(s32, void *);
+    M2C_UNK fn_80007584();
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0xA4);
+    if (temp_r0 != 0) {
+        fn_802157A0(temp_r0, fn_80007584);
+        M2C_FIELD(arg0, s32 *, 0xA4) = 0;
+    }
+}
+#pragma dont_inline off
+
 void fn_80070ED4(void *arg0, s32 arg1, u32 arg2) {
     M2C_UNK fn_8001788C(void *, char *, ...);
     M2C_UNK fn_800179FC(void *, char *, ...);
