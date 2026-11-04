@@ -24,6 +24,15 @@ struct VMotion {
     virtual void v05();
     virtual void v06(s32 arg1);
 };
+struct VSwitch {
+    u8 pad[4];
+    virtual void v00();
+    virtual void v01(s32 arg);
+    virtual void v02(s32 arg);
+    virtual void v03();
+    virtual void v04(s32 arg);
+    virtual void v05(s32 arg);
+};
 struct VRelease {
     u8 pad[4];
     virtual void release(s32 arg);
