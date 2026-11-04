@@ -1588,8 +1588,8 @@ s32 fn_8019F184(void) {
 
 s32 fn_8019F4F0(void *arg0) {
     s32 fn_8019F284(void *, s32);
-    u32 i;
     s32 count;
+    u32 i;
     s32 elem;
 
     count = 0;
