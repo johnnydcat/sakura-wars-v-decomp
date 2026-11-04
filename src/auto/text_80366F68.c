@@ -2523,6 +2523,17 @@ void fn_80371EB4(void) {
     fn_803A1194();
 }
 
+#pragma dont_inline on
+void fn_80371EB8(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
+    s32 fn_8039E0C4(f32, f32);
+    extern const f32 lbl_80575770;
+
+    M2C_FIELD(arg0, s32 *, 4) = fn_8039E0C4(farg0, farg2);
+    M2C_FIELD(arg0, s32 *, 0) = -fn_8039E0C4(farg1, fn_80371EA4(farg0, lbl_80575770, farg2));
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+#pragma dont_inline reset
+
 void fn_80371F58(void *arg0, void *arg1) {
     void fn_80371EB8(void *, f32, f32, f32);
 
@@ -2689,6 +2700,7 @@ s32 fn_803725FC(void *arg0) {
     return 1;
 }
 
+#pragma dont_inline on
 void fn_80372610(void) {
     extern u8 lbl_8050D8B0[40];
     u64 fn_80382C50(void);
