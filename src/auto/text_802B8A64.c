@@ -3649,11 +3649,11 @@ extern "C" void fn_80318E70(VNode *arg0, void *arg1) {
     arg0->v22(M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
 
-extern "C" s32 fn_80318FB0(void *arg0, u32 arg1) {
+extern "C" s32 fn_80318FB0(VLookup *arg0, u32 arg1) {
     u32 i;
 
-    for (i = 0; i < M2C_FIELD(arg0, u16 *, 0x10); i++) {
-        void *e = fn_80331300((u8 *)arg0 + 0x18, i);
+    for (i = 0; i < arg0->count; i++) {
+        void *e = fn_80331300(&arg0->list, i);
         if (M2C_FIELD(e, u32 *, 0) == arg1) {
             return M2C_FIELD(e, s32 *, 4);
         }
