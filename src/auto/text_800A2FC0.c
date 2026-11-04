@@ -3106,7 +3106,7 @@ s32 fn_800B7538(void) {
 
 void fn_800B7540(s32 arg0) {
     void *fn_8001787C(s32);
-    M2C_UNK fn_800B6370(void *, s32);
+    void *fn_800B6370(void *, s32);
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x888);
