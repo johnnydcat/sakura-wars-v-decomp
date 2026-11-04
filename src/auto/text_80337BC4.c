@@ -2678,6 +2678,7 @@ void __OSInterruptInit(void) {
     OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
+#pragma dont_inline off
 
 #pragma push
 #pragma auto_inline off
