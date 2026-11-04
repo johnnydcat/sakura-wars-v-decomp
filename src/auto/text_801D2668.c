@@ -28,6 +28,21 @@ extern "C" s32 lbl_8044B838[];
 extern "C" s32 lbl_8056FDF0;
 #pragma cplusplus reset
 
+void *fn_801D2668(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    void fn_801D2738(void *);
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_804076F0[14];
+    extern M2C_UNK lbl_80407678[30];
+
+    fn_80093C3C(arg0, arg1, 0x100D);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_804076F0;
+    fn_801D2738(arg0);
+    fn_8009518C(arg0, lbl_80407678);
+    M2C_FIELD(arg0, s32 *, 0) = 0x43495041;
+    return arg0;
+}
+
 void *fn_801D26CC(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
