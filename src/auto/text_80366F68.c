@@ -2888,6 +2888,14 @@ void fn_80382968(void) {
 
 }
 
+void fn_8038296C(void) {
+    extern s32 lbl_80570AAC;
+    extern s32 lbl_80570AA8;
+
+    lbl_80570AAC = 0;
+    lbl_80570AA8 = 0;
+}
+
 u64 fn_80382C50(void) {
     u64 OSGetTime();
     return OSGetTime();
