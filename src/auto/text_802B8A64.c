@@ -1225,6 +1225,17 @@ void fn_80304B00(void) {
     fn_8030B5C0(0, 0, fn_803049F0);
 }
 
+void fn_80307220(void) {
+    M2C_UNK fn_8030C400(void (*)(void));
+    void fn_80307090(void);
+    extern s32 lbl_805704D8;
+
+    if (lbl_805704D8 == 0) {
+        lbl_805704D8 = 1;
+        fn_8030C400(fn_80307090);
+    }
+}
+
 s32 fn_80308840(s32 arg0) {
     extern s32 lbl_8056F75C;
     s32 temp_r3;
@@ -2029,12 +2040,64 @@ M2C_UNK fn_80316FA0(M2C_UNK *arg0, M2C_UNK arg1) {
     *dst = f;
 }
 
+void fn_80316FF0(const f32 *arg0, u32 arg1) {
+    const __vec2x32float__ *src = (const __vec2x32float__ *)arg0;
+    volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
+    __vec2x32float__ a = src[0];
+    f32 b = arg0[2];
+    __vec2x32float__ c = src[2];
+    f32 d = arg0[6];
+    __vec2x32float__ e = src[4];
+    f32 f = arg0[10];
+
+    *(volatile u8 *)0xCC008000 = 0x10;
+    *(volatile u32 *)0xCC008000 = (arg1 * 3 + 0x400) | 0x80000;
+    *dst = a;
+    *(volatile f32 *)0xCC008000 = b;
+    *dst = c;
+    *(volatile f32 *)0xCC008000 = d;
+    *dst = e;
+    *(volatile f32 *)0xCC008000 = f;
+}
+
 M2C_UNK fn_80317050(M2C_UNK arg0) {
     extern void *__GXData;
     void *gx = __GXData;
 
     M2C_FIELD(gx, u32 *, 0x80) = __rlwimi(M2C_FIELD(gx, u32 *, 0x80), arg0, 0, 26, 31);
     M2C_FIELD(gx, u32 *, 0x5FC) |= 0x04000000;
+}
+
+void fn_80317070(const f32 *arg0, u32 arg1, s32 arg2) {
+    const __vec2x32float__ *src = (const __vec2x32float__ *)arg0;
+    volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
+    u32 addr;
+    s32 count;
+
+    if (arg1 >= 0x40) {
+        addr = (arg1 - 0x40) * 4 + 0x500;
+    } else {
+        addr = arg1 * 4;
+    }
+    if (arg2 == 1) {
+        count = 8;
+    } else {
+        count = 12;
+    }
+    *(volatile u8 *)0xCC008000 = 0x10;
+    *(volatile u32 *)0xCC008000 = addr | ((count - 1) << 16);
+    if (arg2 == 0) {
+        WriteMTXPS4x3(src, dst);
+    } else {
+        __vec2x32float__ a = src[0];
+        __vec2x32float__ b = src[1];
+        __vec2x32float__ c = src[2];
+        __vec2x32float__ d = src[3];
+        *dst = a;
+        *dst = b;
+        *dst = c;
+        *dst = d;
+    }
 }
 
 void fn_803171C0(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
