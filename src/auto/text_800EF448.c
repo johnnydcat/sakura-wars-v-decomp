@@ -9807,7 +9807,7 @@ void fn_8011A4CC(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_8011A698(void *arg0) {
+extern "C" void fn_8011A698(void *arg0) {
     void *p;
     ActorVt *obj;
 
