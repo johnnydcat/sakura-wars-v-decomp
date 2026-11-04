@@ -5576,26 +5576,36 @@ void fn_8023D33C(void) {
 
 #pragma use_lmw_stmw on
 void fn_8023D5C8(s32 arg0) {
+    struct Slot {
+        s32 unk0;
+        s8 name[12];
+    };
+    struct Table {
+        void (*func)(s32, const u8 *, s32);
+        s32 ctx;
+        u8 pad[0x148];
+        struct Slot slots[32];
+    };
     extern s32 lbl_80454E30[];
     extern const u8 lbl_803CC7D0[];
     u32 strlen(s8 *);
     s32 fn_8021C64C(void *, s8 *, s32);
-    u8 *base = (u8 *) lbl_80454E30;
-    void (*func)(s32, const u8 *, s32);
+    struct Table *table = (struct Table *) lbl_80454E30;
+    struct Slot *entry;
     s32 len;
     u32 i;
 
     if (arg0 == 0) {
-        func = (void (*)(s32, const u8 *, s32)) M2C_FIELD(base, s32 *, 0);
-        if (func != NULL) {
-            func(M2C_FIELD(base, s32 *, 4), lbl_803CC7D0 + 0x67, 0);
+        if (table->func != NULL) {
+            table->func(table->ctx, lbl_803CC7D0 + 0x67, 0);
         }
         return;
     }
     len = strlen((s8 *) arg0);
-    for (i = 0; i < 0x20; i++) {
-        if (fn_8021C64C((void *) arg0, (s8 *) (base + 0x150 + i * 0x10 + 4), len) == 0) {
-            (base + 0x150 + i * 0x10)[4] = 0;
+    entry = table->slots;
+    for (i = 0; i < 0x20; i++, entry++) {
+        if (fn_8021C64C((void *) arg0, entry->name, len) == 0) {
+            (&table->slots[0] + i)->name[0] = 0;
             return;
         }
     }
@@ -9268,6 +9278,46 @@ void fn_80257C70(void) {
 
 }
 
+void fn_80257DA4(void *arg0, void *arg1) {
+    M2C_UNK fn_80257BE8();
+    s32 fn_8025A390();
+    s32 fn_80259608(void *);
+    s32 fn_80259860(void *, s32, s32);
+    s32 code;
+    s32 status;
+
+    if (fn_8025A390() != 0) {
+        fn_80257BE8(NULL, 0xFF03020A);
+        return;
+    }
+    code = 0xFF030305;
+    do {
+        status = fn_80259608(arg1);
+        if (status == 0) {
+            break;
+        }
+        if (status & 0xCC) {
+            code = 0;
+            break;
+        }
+    } while (fn_80259860(arg1, 1, 4) == 4);
+    fn_80257BE8(arg0, code);
+}
+
+s32 fn_80257EB0(void *arg0, void *arg1) {
+    typedef struct {
+        u32 words[0x20];
+    } Block80;
+    M2C_UNK fn_80257BE8();
+    s32 fn_8025A390();
+
+    if (fn_8025A390() != 0) {
+        return fn_80257BE8(NULL, 0xFF03020C);
+    }
+    *(Block80 *) arg1 = *(Block80 *) ((u8 *) arg0 + 0xB5C);
+    return 0;
+}
+
 s32 fn_80257F2C(void *arg0, s32 *arg1) {
     M2C_UNK fn_80257BE8();
 
@@ -10243,22 +10293,18 @@ M2C_UNK fn_80270D38(s32 arg0, s32 arg1, s32 arg2) {
     u8 sp8[8];
     u8 *base;
     s32 count;
-    s32 tail;
 
     base = (u8 *) arg0 + 0xD98;
     fn_80272DCC(sp8);
     count = M2C_FIELD(base, s32 *, 0x1F8);
-    tail = M2C_FIELD(base, s32 *, 0x1FC);
-    if (count - tail >= 0x20) {
+    if (count - M2C_FIELD(base, s32 *, 0x1FC) >= 0x20) {
         arg2 = 0;
     } else {
         M2C_FIELD(base, s32 *, 0x1EC) = arg2;
         arg2 = 1;
         ((s32 *) (base + 0x200))[count % 32] = arg1;
-        count = M2C_FIELD(base, s32 *, 0x1F8);
-        count += 1;
-        M2C_FIELD(base, s32 *, 0x1F8) = count;
-        M2C_FIELD(base, s32 *, 0x1F0) += arg1;
+        M2C_FIELD(base, s32 *, 0x1F8) = M2C_FIELD(base, s32 *, 0x1F8) + 1;
+        M2C_FIELD(base, s32 *, 0x1F0) = M2C_FIELD(base, s32 *, 0x1F0) + arg1;
     }
     fn_80272DD0(sp8);
     return arg2;
@@ -12009,6 +12055,27 @@ s32 fn_8027F380(void *arg0, s32 *arg1, s32 *arg2) {
     }
     *arg1 = -2;
     *arg2 = 1;
+    return 0;
+}
+
+s32 fn_8027F3E8(void *arg0, s32 *arg1, s32 *arg2) {
+    extern u8 lbl_80477270[804];
+    s32 temp_r0;
+    s32 var_r3;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x54);
+    if ((temp_r0 != 4) && (temp_r0 != -4) && (temp_r0 != 6) && (temp_r0 != -6)) {
+        *arg1 = -1;
+        var_r3 = 0;
+        *arg2 = 1;
+    } else {
+        var_r3 = 1;
+    }
+    if (var_r3 == 0) {
+        return 0;
+    }
+    *arg1 = M2C_FIELD(arg0, s32 *, 0x1044);
+    *arg2 = M2C_FIELD(lbl_80477270, s32 *, 0x1A8);
     return 0;
 }
 
