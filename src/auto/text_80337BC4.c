@@ -1783,6 +1783,11 @@ void fn_80362450(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80361D00(arg0, arg1, arg2, arg3, 0xC);
 }
 
+void fn_80362468(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void fn_80361E14(s32, s32, s32, s32, s32);
+    fn_80361E14(arg0, arg1, arg2, arg3, 0x1E);
+}
+
 s32 fn_80362470(void) {
     extern s32 lbl_805709A0;
     extern s32 lbl_805709A4;
