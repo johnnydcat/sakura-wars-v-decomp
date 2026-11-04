@@ -6776,6 +6776,15 @@ void fn_8010EEFC(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+void fn_8010F3F0(void *arg0) {
+    M2C_UNK fn_80196500(void *);
+    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A0);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A1);
+    fn_80196500(arg0);
+}
+
 extern u8 lbl_803FBD40[];
 void *fn_8010F444(void *arg0) {
     M2C_UNK fn_8018C9F0();
