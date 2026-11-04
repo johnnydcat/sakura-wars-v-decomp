@@ -3856,6 +3856,30 @@ void fn_800C8328(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
     }
 }
 
+void fn_800C95B0(void *arg0) {
+    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK fn_800C9264(void *, s32, s32 *);
+    s32 mode;
+    s32 next;
+    s32 value;
+
+    fn_800C9264(arg0, 0, &mode);
+    switch (mode) {
+    case 1:
+        value = 8;
+        break;
+    case 0:
+        value = 7;
+        break;
+    case 2:
+        value = 0xB;
+        break;
+    }
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x8C), M2C_FIELD(arg0, s32 *, 0x64), 1, value);
+    fn_800C9264(arg0, 0, &next);
+    M2C_FIELD(arg0, s32 *, 0x60) = next;
+}
+
 void fn_800C9C98(void *arg0) {
     M2C_UNK fn_8000CD34(s32, s32, s32);
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
