@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+#pragma function_align 4
 #include "stdarg.h"
 
 s32 fn_8039AE3C(f32 farg0);
@@ -107,11 +108,15 @@ void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
 
 void fn_80388178(void *arg0, f32 farg0) {
     extern f32 lbl_805758D0;
-    f32 one = lbl_805758D0;
-    f32 sq = farg0 * farg0;
-    farg0 = one / farg0;
+    f32 inv;
+    f32 sq;
+    f32 one;
+
+    one = lbl_805758D0;
+    sq = farg0 * farg0;
+    inv = one / farg0;
     M2C_FIELD(arg0, f32 *, 0x28) = sq;
-    M2C_FIELD(arg0, f32 *, 0x20) = farg0;
+    M2C_FIELD(arg0, f32 *, 0x20) = inv;
 }
 
 void fn_803881A8(void *arg0, s32 arg1) {
@@ -223,6 +228,29 @@ void fn_803886F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5) {
 
     fn_8038CCEC(M2C_FIELD(arg0, s32 *, 0x10), arg2, arg3);
 }
+
+void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
+    typedef struct { s32 a; s32 b; } Slot;
+    s32 fn_80392878(s32);
+    s32 count;
+    void **obj;
+    Slot *slot;
+    u32 i;
+
+    count = M2C_FIELD(arg2, s32 *, 0xC);
+    for (; arg0 != arg1; arg0 += 0x60) {
+        if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+            slot = (Slot *)(arg0 + 0x20);
+            obj = arg2;
+            for (i = 0; i < 3; i++) {
+                if (slot[i].a != 0 && fn_80392878(M2C_FIELD(obj[i], s32 *, 0x10)) != 0) {
+                    fn_803886F0(obj[i], count, (s32)&slot[i], arg3, i, arg4);
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 void fn_80388B9C(s32 arg0) {
     extern s32 lbl_80570AE8;
