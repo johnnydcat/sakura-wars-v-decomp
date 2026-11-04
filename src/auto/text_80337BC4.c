@@ -5697,8 +5697,7 @@ s32 fn_8035DE9C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
     return ret;
 }
-
-#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 #pragma pop
 
 s32 fn_8035DF6C(void) {
@@ -6143,6 +6142,11 @@ M2C_UNK fn_8035ECF4(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK fn_8035EE54(void *arg0) {
+    extern const f32 lbl_80575604;
+    extern const f32 lbl_80575608;
+    extern const f32 lbl_8057560C;
+    extern const f32 lbl_80575610;
+    extern const f32 lbl_80575614;
     M2C_UNK fn_803A1458(void *, void *);
     M2C_UNK fn_803A15A0(void *, void *);
     M2C_UNK fn_803A15A8(void *, void *);
@@ -6159,15 +6163,17 @@ M2C_UNK fn_8035EE54(void *arg0) {
         s32 unkF4;
     } *a = arg0;
     f32 q[4];
+    f32 angle;
 
     if (a->unkF4 != 0) {
         fn_803A15A0(a->mtx, a->unkC0);
         fn_803A15A8(a->mtx, a->unkD0);
         fn_803A15B4(a->mtx, a->unkE0);
-        q[0] = 0.0f;
-        q[1] = 0.0f;
-        q[2] = 2.0f * (3.1415927f * (-(f32)a->unkF0 / 65536.0f));
-        q[3] = 1.0f;
+        angle = -(f32)a->unkF0 / lbl_80575614;
+        q[0] = lbl_80575608;
+        q[1] = lbl_80575608;
+        q[3] = lbl_80575604;
+        q[2] = lbl_8057560C * (lbl_80575610 * angle);
         fn_803A15C0(a->mtx, q);
         fn_803A1458(a->unk90, a->mtx);
         a->unkF4 = 0;
