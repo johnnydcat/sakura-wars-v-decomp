@@ -5137,13 +5137,20 @@ extern "C" s32 fn_80012054(s32);
 extern "C" s32 fn_800121E8();
 extern "C" void *fn_8001787C(s32);
 extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
+    struct Flags {
+        u32 busy : 1;
+        u32 pad1 : 1;
+        u32 failed : 1;
+        u32 pad2 : 28;
+        u32 ready : 1;
+    };
     extern const char lbl_803C2BB0[];
     ActorVt *child;
     void *obj;
 
     fn_801A0730(arg0);
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 1)) {
-        M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
+    if (!M2C_FIELD(arg0, struct Flags *, 4).ready) {
+        M2C_FIELD(arg0, struct Flags *, 4).failed = 1;
         M2C_FIELD(arg0, s32 *, 0x48) = 0;
         return 0;
     }
@@ -5160,7 +5167,7 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, void **, 0x50) = obj;
     M2C_FIELD(arg0, s32 *, 0x114) = arg1;
     M2C_FIELD(arg0, s32 *, 0x118) = fn_80012054(arg1);
-    M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+    M2C_FIELD(arg0, struct Flags *, 4).busy = 1;
     M2C_FIELD(arg0, s32 *, 0x48) = 1;
     return 1;
 }
@@ -7439,6 +7446,42 @@ void *fn_801AE04C(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0xE8) = M2C_FIELD(obj, f32 *, 0x3A4);
     }
     return arg0;
+}
+
+void fn_801AE478(void *arg0, s32 arg1) {
+    M2C_UNK fn_801AB88C(void *, s32);
+    void fn_801AE640(void *);
+    void fn_801AE6F4(void *);
+    s32 fn_8019F284(void *, s32);
+    M2C_UNK fn_801C8D28(void *);
+    extern void *lbl_8056FFBC;
+    void *obj;
+
+    if (!(M2C_FIELD(arg0, u32 *, 0x18) & 0x80000000)) {
+        fn_801AB88C(arg0, arg1);
+        switch (arg1) {
+        case 0x1E:
+            obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8));
+            if (obj != NULL) {
+                M2C_FIELD(arg0, f32 *, 0xE8) = M2C_FIELD(obj, f32 *, 0x3A4);
+            }
+            break;
+        case 0x1C:
+            fn_801AE640(arg0);
+            obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8));
+            if (obj != NULL && M2C_FIELD(obj, s32 *, 0x3B8) == 3) {
+                fn_801C8D28(obj);
+                M2C_FIELD(arg0, f32 *, 0x4C) = M2C_FIELD(obj, f32 *, 0x29C);
+                M2C_FIELD(arg0, f32 *, 0x50) = M2C_FIELD(obj, f32 *, 0x2A0);
+                M2C_FIELD(arg0, f32 *, 0x54) = M2C_FIELD(obj, f32 *, 0x2A4);
+                M2C_FIELD(arg0, f32 *, 0x58) = M2C_FIELD(obj, f32 *, 0x2A8);
+            }
+            break;
+        case 0x1D:
+            fn_801AE6F4(arg0);
+            break;
+        }
+    }
 }
 
 s32 fn_801AE55C(void *arg0) {
