@@ -5256,8 +5256,6 @@ void fn_8001C25C(void *arg0) {
     }
 }
 
-#pragma cplusplus reset
-
 void fn_8001C2F8(void *arg0) {
     M2C_UNK fn_8035E844(s32, f32 *);
     f32 fn_8037775C(f32 *, f32 *);
