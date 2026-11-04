@@ -2629,6 +2629,13 @@ void fn_8024E550(void) {
     fn_80245DA8();
 }
 
+void fn_8024E5A4(void) {
+    M2C_UNK fn_802451B4(M2C_UNK, s32);
+    extern s32 lbl_8046E56C[];
+
+    fn_802451B4(2, lbl_8046E56C[0]);
+}
+
 void fn_8024E654(void) {
     M2C_UNK fn_80245E70();
     fn_80245E70();
