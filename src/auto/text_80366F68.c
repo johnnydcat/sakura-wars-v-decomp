@@ -2627,7 +2627,7 @@ void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg
 }
 
 f32 fn_803796EC(const void *arg0, const void *arg1) {
-    return __fabs(M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 0) + M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 4) + M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 8));
+    return __fabsf(M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 0) + M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 4) + M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 8));
 }
 
 void *fn_803797E4(void *arg0, s32 arg1) {
