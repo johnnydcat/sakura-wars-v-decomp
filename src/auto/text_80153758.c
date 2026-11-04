@@ -113,9 +113,56 @@ void fn_80153E1C(void *arg0) {
     }
 }
 
+void fn_80154E14(void *arg0) {
+    typedef struct Motion80154E14 {
+        s32 type;
+        f32 a;
+        f32 b;
+        f32 c;
+        f32 x;
+        f32 y;
+    } Motion80154E14;
+    f32 fn_80372FDC(void);
+    M2C_UNK fn_8037EDD0(void *, void *, s32);
+    extern const f32 lbl_80572F98;
+    extern const f32 lbl_80572FB0;
+    extern const f32 lbl_80572FB4;
+    extern const f32 lbl_80572FBC;
+    extern const f32 lbl_80572FE0;
+    extern const f32 lbl_80572FE8;
+    Motion80154E14 first;
+    Motion80154E14 second;
+    void *obj;
+    f32 y;
+    f32 x;
+
+    y = lbl_80572FE8 + fn_80372FDC();
+    obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0);
+    x = M2C_FIELD(obj, f32 *, 0x9C);
+    first.a = lbl_80572F98;
+    first.type = 1;
+    first.x = x;
+    first.y = y;
+    first.b = lbl_80572FBC;
+    first.c = lbl_80572F98;
+    fn_8037EDD0((u8 *) obj + 0x16C, &first, 0x18);
+    y = lbl_80572FE8 + fn_80372FDC();
+    obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x10);
+    x = M2C_FIELD(obj, f32 *, 0x9C);
+    y = lbl_80572FB4 * M2C_FIELD(arg0, f32 *, 0x33C) + (lbl_80572FB0 + (lbl_80572FE0 + y));
+    second.a = lbl_80572F98;
+    second.type = 1;
+    second.x = x;
+    second.y = y;
+    second.b = lbl_80572FBC;
+    second.c = lbl_80572F98;
+    fn_8037EDD0((u8 *) obj + 0x16C, &second, 0x18);
+}
+
 extern const f32 lbl_80572F98;
 extern const f32 lbl_80572FB4;
 void fn_80154EF4(void *arg0) {
+    void *obj;
     s32 i;
     s32 type;
 
@@ -133,15 +180,11 @@ void fn_80154EF4(void *arg0) {
             type = 0x2B;
             break;
         default:
-            M2C_FIELD(arg0, void ***, 0x60)[i];
-            {
-                void **list = M2C_FIELD(arg0, void ***, 0x60);
-                void *obj = list[i];
-                M2C_FIELD(obj, f32 *, 0x1F0) = lbl_80572FB4;
-                M2C_FIELD(obj, f32 *, 0x1F4) = lbl_80572F98;
-                M2C_FIELD(obj, s32 *, 0x13C) |= 0x20;
-            }
             type = (i - 5) % 6 == 0 ? 0x28 : 0x29;
+            obj = M2C_FIELD(arg0, void ***, 0x60)[i];
+            M2C_FIELD(obj, f32 *, 0x1F0) = lbl_80572FB4;
+            M2C_FIELD(obj, f32 *, 0x1F4) = lbl_80572F98;
+            M2C_FIELD(obj, s32 *, 0x13C) |= 0x20;
             break;
         }
         M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], s32 *, 0xE8) = type;
