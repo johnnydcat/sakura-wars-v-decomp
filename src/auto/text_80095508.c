@@ -1,6 +1,18 @@
 /* Functions from 0x80095508 to 0x80095D3C, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    u8 pad[0x34];
+    void (*fn34)(void *);
+    u8 pad38[4];
+    void (*fn3C)(void *, s32);
+} VTable_80095508;
+
+typedef struct {
+    u8 pad[0x10];
+    VTable_80095508 *vtbl;
+} Obj_80095508;
+
 #pragma dont_inline on
 M2C_UNK fn_80095508(void *arg0, void *arg1) {
     M2C_UNK fn_80093C3C(void *, void *, s32);
@@ -54,7 +66,7 @@ void fn_8009560C(void *arg0) {
     void *node;
     s32 i;
     void *obj;
-    void (*fn)(void *, s32);
+    s32 name;
 
     node = M2C_FIELD(arg0, void **, 0x94);
     fn_8000ECA8(lbl_803EAB98);
@@ -62,8 +74,8 @@ void fn_8009560C(void *arg0) {
         for (i = 0, ofs4 = 0, ofs = 0; i < M2C_FIELD(node, s32 *, 0x4); ofs4 += 4, ofs += 0xC, i++) {
             obj = *(void **) (M2C_FIELD(node, u8 **, 0x8) + ofs4);
             if (obj != NULL) {
-                fn = (void (*)(void *, s32)) M2C_FIELD(M2C_FIELD(obj, void **, 0x10), void **, 0x3C);
-                fn(obj, M2C_FIELD(M2C_FIELD(node, u8 **, 0x0) + ofs, s32 *, 0x8));
+                name = M2C_FIELD(M2C_FIELD(node, u8 **, 0x0) + ofs, s32 *, 0x8);
+                ((void (*)(void *, s32)) M2C_FIELD(M2C_FIELD(obj, void **, 0x10), void **, 0x3C))(obj, name);
             }
         }
         node = M2C_FIELD(node, void **, 0xC);
