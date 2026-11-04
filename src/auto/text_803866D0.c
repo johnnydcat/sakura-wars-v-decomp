@@ -1879,8 +1879,6 @@ void fn_803939FC(s32 arg0) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma use_lmw_stmw reset
-
 void fn_80393AC4(s32 arg0) {
     M2C_UNK fn_80313CE0(s32);
 
