@@ -7282,7 +7282,7 @@ s32 fn_80270808(void *arg0, s32 arg1) {
     M2C_UNK fn_80272DCC(M2C_UNK *);
     M2C_UNK fn_80272DD0(M2C_UNK *);
     void *entry = (u8 *)arg0 + arg1 * 0x74;
-    M2C_UNK sp8[3];
+    M2C_UNK sp8[2];
     void *obj;
     s32 result;
     s32 base;
