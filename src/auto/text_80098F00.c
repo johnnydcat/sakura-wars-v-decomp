@@ -408,6 +408,14 @@ void fn_800A1FFC(void *arg0) {
     }
 }
 
+void fn_800A206C(void *arg0) {
+    M2C_UNK fn_8009AE54(s32, Variant *);
+
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, (Variant *) ((s32) arg0 + 0x14));
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x40;
+}
+
 void *fn_800A239C(void) {
     extern u8 lbl_803EB350[720];
 
