@@ -2295,8 +2295,8 @@ void fn_8034B520(u32 tag) {
 }
 
 s32 fn_8034B5D0(s32 list, HeapCell *cell) {
-    HeapCell *next = (HeapCell *) list;
     HeapCell *prev = NULL;
+    HeapCell *next = (HeapCell *) list;
 
     for (; next != NULL; prev = next, next = next->prev) {
         if ((u32) cell <= (u32) next) {
