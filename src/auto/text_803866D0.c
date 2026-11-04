@@ -94,7 +94,7 @@ static inline void Params_Copy(Params *q, const Params *p) {
     q->f[8] = f8;
     q->i[0] = i0;
     q->i[1] = i1;
-    q->i[2] = i2;
+    q->i[2] = p->i[2];
 }
 
 extern s32 lbl_80570B74;
@@ -870,9 +870,15 @@ M2C_UNK fn_8038D328(void *arg0, void *arg1, f32 farg0) {
     s32 n;
     s32 result;
     s32 idx;
-    void *p = *(void **) arg0;
-    void *q = *(void **) arg1;
+    void *const *a;
+    void *const *b;
+    void *p;
+    void *q;
 
+    p = *(void **) arg0;
+    a = (void *const *) arg0;
+    q = *(void **) arg1;
+    b = (void *const *) arg1;
     fn_80388C98();
     n = M2C_FIELD(p, s16 *, 4) + M2C_FIELD(p, s16 *, 0x14);
     buf = (u8 *) fn_80388CAC(n * 0x60);
@@ -880,7 +886,7 @@ M2C_UNK fn_8038D328(void *arg0, void *arg1, f32 farg0) {
     idx = fn_80388CAC(M2C_FIELD(p, s16 *, 4) * 2);
     result = fn_8038E7DC(p, q);
     fn_8038E6EC(idx, M2C_FIELD(p, s32 *, 8), M2C_FIELD(p, s16 *, 4), M2C_FIELD(q, s32 *, 0x10), result);
-    fn_8038DE88((s32) end, (void *const *) arg0, (void *const *) arg1, result, farg0);
+    fn_8038DE88((s32) end, a, b, result, farg0);
     fn_8038E8B8((s32) buf, (s32) end, M2C_FIELD(p, s32 *, 0xC), idx, M2C_FIELD(p, s16 *, 4), (s32 *) lbl_8056EA30);
     ((void (*)(void *)) fn_8038D0F4)(buf + M2C_FIELD(p, s16 *, 0x16) * 0x30);
     fn_8038D124(p, buf, end, idx);
@@ -2212,8 +2218,7 @@ M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
     p = arg1;
     sum = 0;
     for (i = 0; i < arg2; i++) {
-        Params_Set(&tmp, p->f[0], p->f[1], p->f[2], p->f[3], p->f[4], p->f[5], p->f[6], p->f[7], p->f[8],
-                   p->i[0], p->i[1], p->i[2]);
+        Params_Copy(&tmp, p);
         if (arg3 != 0) {
             fn_8039E5C8((f32 *) &tmp, arg3, (f32 *) arg1);
         }
@@ -2247,9 +2252,9 @@ s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
                 x = ((f32 (*)[4]) arg1)[k][0];
                 y = ((f32 (*)[4]) arg1)[k][1];
                 z = ((f32 (*)[4]) arg1)[k][2];
-                vec[0] = x;
-                vec[1] = y;
                 vec[2] = z;
+                vec[1] = y;
+                vec[0] = x;
                 if (arg5 != 0) {
                     fn_8039E5C8(vec, arg5, vec);
                 }
