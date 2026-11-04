@@ -10,6 +10,10 @@ static inline u32 SwapU32p_8004747C(void *p) {
     return __lwbrx(p, 0);
 }
 
+static inline f32 U32AsF32_8004747C(u32 u) {
+    return *(f32 *)&u;
+}
+
 static inline f32 SwapF32p_8004747C(f32 *p) {
     f32 v;
     v = *p;
