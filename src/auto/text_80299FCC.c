@@ -95,6 +95,30 @@ typedef struct {
     u16 unk8;
 } S8029A190Rec;
 
+typedef struct {
+    u32 signature;
+    u16 byteOrder;
+    u16 version;
+    u32 fileSize;
+    u32 unkC;
+    u32 unk10;
+} SeqHeader;
+
+typedef struct {
+    void *unk0;
+    void *unk4;
+} SeqReader;
+
+static inline s32 IsValidSeqHeader(SeqHeader *header) {
+    if (header->signature != 0x52534551) {
+        return 0;
+    }
+    if (header->version < 0x100) {
+        return 0;
+    }
+    return header->version <= 0x100;
+}
+
 extern S8029A190Rec lbl_803D4BC8[];
 extern u16 lbl_8048C208[];
 extern f32 lbl_80575038;
@@ -470,6 +494,35 @@ void *fn_8029BDB0(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_8029BE10(void *arg0) {
+    extern f32 lbl_803D5410[128];
+    extern f32 lbl_8057506C;
+    extern f32 lbl_80575068;
+    extern f32 lbl_80575070;
+
+    M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[0x7F];
+    M2C_FIELD(arg0, s16 *, 0x16) = 0;
+    M2C_FIELD(arg0, f32 *, 8) = lbl_8057506C;
+    M2C_FIELD(arg0, u8 *, 0x14) = 0x7F;
+    M2C_FIELD(arg0, f32 *, 0xC) = lbl_8057506C;
+    M2C_FIELD(arg0, f32 *, 4) = lbl_80575070 * lbl_80575068;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+}
+
+void fn_8029BE60(void *arg0, f32 arg1) {
+    extern f32 lbl_803D5410[128];
+    extern f32 lbl_8057506C;
+    extern f32 lbl_80575070;
+
+    M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[0x7F];
+    M2C_FIELD(arg0, s16 *, 0x16) = 0;
+    M2C_FIELD(arg0, f32 *, 8) = lbl_8057506C;
+    M2C_FIELD(arg0, u8 *, 0x14) = 0x7F;
+    M2C_FIELD(arg0, f32 *, 0xC) = lbl_8057506C;
+    M2C_FIELD(arg0, f32 *, 4) = lbl_80575070 * arg1;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
 }
 
 void fn_8029BEA0(void *arg0, f32 farg0) {
