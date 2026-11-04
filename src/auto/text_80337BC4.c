@@ -5071,9 +5071,9 @@ s32 fn_80356B90(void) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     extern void *lbl_805707E8;
     u8 buf[0x494] __attribute__((aligned(32)));
+    s32 intr;
     u32 i;
     u32 level;
-    s32 intr;
 
     lbl_805707E8 = buf;
     memset(buf, 0, 0x494);
