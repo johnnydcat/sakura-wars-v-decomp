@@ -325,6 +325,23 @@ void fn_8000D6D8(void) {
     lbl_8056FC48 = 1;
 }
 
+s32 fn_8000D6E4(u32 arg0) {
+    s32 fn_8037D2CC(s32, s32, s32);
+    M2C_UNK fn_8000ED4C(void *, ...);
+    extern s32 lbl_8056FCA8;
+    extern u8 lbl_803DF418[];
+    s32 temp_r3;
+
+    if (arg0 < 1U) {
+        arg0 = 1U;
+    }
+    temp_r3 = fn_8037D2CC(lbl_8056FCA8, arg0, 0);
+    if (temp_r3 == 0) {
+        fn_8000ED4C(lbl_803DF418);
+    }
+    return temp_r3;
+}
+
 void fn_8000D744(s32 arg0) {
     M2C_UNK fn_8037D388(s32, s32, s32);
     extern s32 lbl_8056FCA8;
