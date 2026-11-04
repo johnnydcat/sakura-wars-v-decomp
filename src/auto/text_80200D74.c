@@ -284,6 +284,28 @@ void fn_802020D4(void *arg0) {
         }
     }
 }
+
+#pragma dont_inline on
+void fn_80202154(void *arg0) {
+    void fn_8006AAF0(void);
+    void fn_80095C58(s32, const char *, s32);
+    s32 fn_80095D08(void);
+    void *child;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+        if (fn_80095D08() != 0) {
+            fn_80095C58(fn_80095D08(), lbl_803C91C8, 0x13);
+        }
+        fn_8006AAF0();
+        child = M2C_FIELD(arg0, void **, 0x3C);
+        if (child != NULL) {
+            M2C_FIELD(child, u32 *, 0x18) &= 0xF10F7FFF;
+        }
+    }
+}
+#pragma dont_inline off
+
 #pragma dont_inline off
 
 #pragma cplusplus reset
@@ -399,17 +421,21 @@ void fn_802025B8(void *arg0, u32 arg1, u16 arg2) {
 
 void fn_80202628(void *arg0, u32 arg1) {
     typedef struct Slot { u16 id; u16 val; } Slot;
-    Slot *slots = (Slot *) ((u8 *) arg0 + 0x1158);
-    s32 count = M2C_FIELD(arg0, s32 *, 0x1170);
+    typedef struct SlotOwner { u8 pad[0x1158]; Slot slots[6]; s32 count; } SlotOwner;
+    SlotOwner *o = arg0;
+    s32 count = o->count;
     s32 i;
+    s32 last;
 
     for (i = 0; i < count; i++) {
-        if (arg1 == slots[i].id) {
-            if (i < count - 1) {
-                slots[i].id = slots[count - 1].id;
-                slots[i].val = slots[M2C_FIELD(arg0, s32 *, 0x1170) - 1].val;
+        if (arg1 == o->slots[i].id) {
+            last = count - 1;
+            if (i < last) {
+                o->slots[i].id = o->slots[last].id;
+                last = o->count - 1;
+                o->slots[i].val = o->slots[last].val;
             }
-            M2C_FIELD(arg0, s32 *, 0x1170)--;
+            o->count--;
             return;
         }
     }
