@@ -12,6 +12,24 @@ M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
 M2C_UNK fn_801B43D8(void *, s32);
 
+static inline void Vi_SetFlag40(void) {
+    M2C_UNK fn_80362BB0(s32);
+    extern s32 lbl_805709A0;
+    s32 p = lbl_805709A0;
+
+    fn_80362BB0(p);
+    M2C_FIELD(M2C_FIELD(p, void **, 0x120), s32 *, 0x10) |= 0x40;
+}
+
+static inline void Vi_ClearFlag40(void) {
+    M2C_UNK fn_80362BB0(s32);
+    extern s32 lbl_805709A0;
+    s32 p = lbl_805709A0;
+
+    fn_80362BB0(p);
+    M2C_FIELD(M2C_FIELD(p, void **, 0x120), s32 *, 0x10) &= ~0x40;
+}
+
 static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
     fn_801B3A84((s32) arg0, arg1);
