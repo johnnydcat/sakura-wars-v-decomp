@@ -278,6 +278,25 @@ void fn_800A38B0(s32 arg0) {
     fn_80099690(arg0 + 0x44);
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8009A20C(s32);
+extern "C" void fn_800A3A90(void *arg0) {
+    DelObj10 *node;
+    DelObj10 *next;
+
+    node = M2C_FIELD(arg0, DelObj10 **, 0x38);
+    while (node != NULL) {
+        next = M2C_FIELD(node, DelObj10 **, 0x44);
+        if (node != NULL) {
+            delete node;
+        }
+        node = next;
+    }
+    M2C_FIELD(arg0, void **, 0x38) = NULL;
+    fn_8009A20C(M2C_FIELD(arg0, s32 *, 0x48));
+}
+#pragma cplusplus reset
+
 void fn_800A3B0C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 1;
