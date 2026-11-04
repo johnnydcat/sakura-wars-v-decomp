@@ -111,6 +111,23 @@ void fn_801D3028(void *arg0) {
     }
 }
 
+void fn_801D30B4(void *arg0, u32 arg1, s32 arg2) {
+    void fn_801D299C(void *, s32, s32);
+    s32 n;
+    s32 i;
+
+    if (arg1 <= 2) {
+        if (arg2 >= 0) {
+            fn_801D299C(arg0, arg1, arg2);
+            return;
+        }
+        n = lbl_803C4F28[arg1];
+        for (i = 0; i < n; i++) {
+            fn_801D299C(arg0, arg1, i);
+        }
+    }
+}
+
 void fn_801D363C(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
