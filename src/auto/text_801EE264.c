@@ -608,6 +608,35 @@ void fn_801F1088(void *arg0, s32 arg1) {
     fn_8039E750(arg0, mtx, arg0);
 }
 
+char *fn_801F10FC(u32 arg0) {
+    extern char lbl_803C6FC0[];
+
+    switch (arg0) {
+    case 0:
+        return lbl_803C6FC0;
+    case 1:
+        return lbl_803C6FC0 + 0x6;
+    case 2:
+        return lbl_803C6FC0 + 0xD;
+    case 3:
+        return lbl_803C6FC0 + 0x14;
+    case 4:
+        return lbl_803C6FC0 + 0x1B;
+    case 5:
+        return lbl_803C6FC0 + 0x23;
+    case 6:
+        return lbl_803C6FC0 + 0x2B;
+    case 7:
+        return lbl_803C6FC0 + 0x30;
+    case 8:
+        return lbl_803C6FC0 + 0x36;
+    case 9:
+        return lbl_803C6FC0 + 0x3D;
+    default:
+        return lbl_803C6FC0 + 0x45;
+    }
+}
+
 void fn_801F1A94(void *arg0) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
