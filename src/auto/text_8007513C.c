@@ -31,7 +31,7 @@ void fn_80075208(void *arg0, s32 arg1) {
     }
 }
 
-void fn_80076368(void *, s32);
+void *fn_80076368(void *, s32);
 void fn_80075484(void *arg0, u32 arg1) {
     void *outer;
     void *inner;
