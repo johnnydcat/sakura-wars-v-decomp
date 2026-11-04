@@ -346,6 +346,8 @@ void fn_8032A6E0(void) {
 }
 
 #pragma cplusplus on
+extern "C" s32 fn_80325120(void *);
+extern "C" s32 fn_80325150(void *);
 extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
     void **p;
     void **head;
