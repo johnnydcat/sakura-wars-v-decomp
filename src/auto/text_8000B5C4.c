@@ -11773,6 +11773,17 @@ void fn_8005E2E4(void *arg0) {
         M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
     }
 }
+
+void fn_8005E580(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK fn_8005E3B4(void *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0xA0);
+    if (ptr != NULL) {
+        fn_8005E3B4(ptr, arg0, arg1, arg2);
+    }
+}
+
 #pragma dont_inline off
 
 s32 fn_8005E5E0(void) {
