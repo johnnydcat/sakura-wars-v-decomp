@@ -1691,6 +1691,12 @@ s32 fn_8039B1D0(s32 *arg0) {
     return *arg0;
 }
 
+u8 *fn_8039B1D8(u8 *arg0) {
+    s32 sp8 = M2C_FIELD(arg0, s32 *, 8);
+
+    return arg0 + __lwbrx(&sp8, 0);
+}
+
 #pragma dont_inline on
 void fn_8039B1F8(void) {
 
@@ -2026,6 +2032,14 @@ void fn_8039D024(const f32 *arg0) {
     g = fn_802158B4(lbl_80575AC0 * arg0[1]);
     b = fn_802158B4(lbl_80575AC0 * arg0[2]);
     M2C_FIELD(lbl_8056E020, u32 *, 0xA4) = (r & 0xFF) | ((g & 0xFF) << 8) | ((b & 0xFF) << 16);
+    fn_8039B2D0(1);
+}
+
+void fn_8039D0B4(u8 arg0, u8 arg1, u8 arg2) {
+    M2C_UNK fn_8039B2D0(M2C_UNK);
+    extern s32 lbl_8056E020[];
+
+    lbl_8056E020[0x29] = arg0 | (arg1 << 8) | (arg2 << 16);
     fn_8039B2D0(1);
 }
 
