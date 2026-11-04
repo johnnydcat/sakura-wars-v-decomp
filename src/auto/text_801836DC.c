@@ -1244,11 +1244,13 @@ extern "C" void fn_80187B08(void *arg0) {
     extern void *lbl_8056FF88;
     M2C_UNK fn_801751E8(void *);
     s32 fn_801866F0(void *, s32);
-    void *obj;
-    u8 *temp;
-    u32 count;
-    u32 i;
     s32 zero;
+    u32 i;
+    u32 j;
+    u32 count;
+    u32 count2;
+    u8 *temp;
+    void *obj;
 
     if (M2C_FIELD(arg0, u8 ***, 0x3C) != NULL) {
         count = M2C_FIELD(arg0, u32 *, 0x30);
@@ -1257,10 +1259,10 @@ extern "C" void fn_80187B08(void *arg0) {
         }
         obj = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
         if (obj != NULL && fn_801866F0(obj, ((s32 *) lbl_8056FF68)[2]) != 0) {
-            count = M2C_FIELD(arg0, u32 *, 0x30);
+            count2 = M2C_FIELD(arg0, u32 *, 0x30);
             zero = 0;
-            for (i = 0; i < count; i++) {
-                temp = M2C_FIELD(arg0, u8 ***, 0x3C)[i];
+            for (j = 0; j < count2; j++) {
+                temp = M2C_FIELD(arg0, u8 ***, 0x3C)[j];
                 fn_801751E8(temp);
                 M2C_FIELD(temp, s32 *, 0x70) = zero;
             }
@@ -2934,13 +2936,7 @@ extern "C" void *fn_80198840(void *arg0) {
     M2C_FIELD(obj, s32 *, 0xB0) = M2C_FIELD(obj, s32 *, 0xB0) | 0x08000000;
     obj = M2C_FIELD(arg0, ActorVt **, 0x4C);
     kind = M2C_FIELD(obj, s32 *, 0x3FC);
-    if (kind >= 0xE) {
-        if (kind <= 0x11) {
-            goto clear;
-        }
-    }
-    if (kind == 0x13 || kind == 0x18) {
-    clear:
+    if ((kind >= 0xE && kind <= 0x11) || kind == 0x13 || kind == 0x18) {
         M2C_FIELD(obj, s32 *, 0xB0) &= ~0x10000000;
     } else {
         fn_801C02F0(obj, 5);
