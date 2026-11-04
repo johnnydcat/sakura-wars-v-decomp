@@ -46,6 +46,27 @@ M2C_UNK fn_8006FA7C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
     fn_8006FB40((s32) arg0, (char *) arg0 + 0x9C);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8006FA9C(void *arg0) {
+    s32 i;
+    s32 ofs;
+    Obj *obj;
+
+    if (M2C_FIELD(arg0, u8 **, 0x94) != NULL) {
+        for (i = 0, ofs = 0; i < M2C_FIELD(arg0, s32 *, 0x98); i++, ofs += 0x14) {
+            fn_8006FB64(arg0, M2C_FIELD(arg0, u8 **, 0x94) + ofs);
+        }
+    }
+    fn_8006FB64(arg0, (u8 *)arg0 + 0x9C);
+    obj = M2C_FIELD(arg0, Obj **, 0xB8);
+    if (obj != NULL) {
+        obj->destroy();
+        M2C_FIELD(arg0, void **, 0xB8) = NULL;
+    }
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 void fn_8006FB40(s32 arg0, void *arg1) {
@@ -219,8 +240,8 @@ void *fn_80070AD0(void *arg0, M2C_UNK arg1, s32 arg2) {
     void *p;
 
     fn_80096048(arg0, arg1, &lbl_8056EF64);
-    M2C_FIELD(arg0, s32 *, 0) = 0x4352464D;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803E7E00;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4352464D;
     p = fn_8001787C(0xBC);
     if (p != NULL) {
         p = fn_8006F940(p, arg0, arg2);
