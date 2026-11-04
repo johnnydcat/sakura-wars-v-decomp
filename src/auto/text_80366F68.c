@@ -3288,9 +3288,7 @@ extern "C" void fn_80375DD0(void) {
             }
         }
         lbl_80570A58 = 0;
-        if (lbl_80570A60 != 0) {
-            delete (DelObj10 *)lbl_80570A60;
-        }
+        delete (DelObj10 *)lbl_80570A60;
         lbl_80570A60 = 0;
     }
 }
