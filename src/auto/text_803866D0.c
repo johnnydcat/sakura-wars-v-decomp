@@ -1668,11 +1668,14 @@ void fn_803A2A54(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 }
 
 s32 fn_803A2B38(s32 arg0, s32 **arg1) {
+    s32 *p;
     s32 ret;
 
     ret = 0;
     if (arg1 != NULL) {
-        ret = *(*arg1)++;
+        p = *arg1;
+        ret = *p;
+        *arg1 = p + 1;
     }
     return ret;
 }
