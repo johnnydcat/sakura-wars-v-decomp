@@ -4453,9 +4453,8 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
-    HookCallback *cb = &state->callbacks[1];
 
-    if (cb->fn != NULL) {
+    if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -4463,7 +4462,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(cb->arg);
+        HookCallback_Invoke(&state->callbacks[1]);
     }
 }
 
@@ -9002,10 +9001,16 @@ void fn_80287DC0(void *arg0, s32 arg1, s32 arg2) {
 
 void fn_80287DEC(void *arg0, s32 arg1, s32 arg2) {
     void (*temp_r12)(s32, u8, u8, u8);
+    u8 a;
+    u8 b;
+    u8 c;
 
     temp_r12 = M2C_FIELD(arg0, void (**)(s32, u8, u8, u8), 0x20);
+    a = M2C_FIELD(arg0, u8 *, 0x14);
+    b = M2C_FIELD(arg0, u8 *, 0x15);
+    c = M2C_FIELD(arg0, u8 *, 0x16);
     if (temp_r12 != NULL) {
-        temp_r12(arg2, M2C_FIELD(arg0, u8 *, 0x14), M2C_FIELD(arg0, u8 *, 0x15), M2C_FIELD(arg0, u8 *, 0x16));
+        temp_r12(arg2, a, b, c);
     }
 }
 
