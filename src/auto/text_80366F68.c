@@ -2685,6 +2685,15 @@ void fn_803760F8(void) {
     lbl_80570A78 = 0;
 }
 
+void fn_8037638C(void *arg0) {
+    M2C_UNK fn_80229C04(s32, s32, s32, s32);
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20000000)) {
+        M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) | 0x80000000) & ~0x40000000;
+        fn_80229C04(M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0x20), 0, M2C_FIELD(arg0, s32 *, 0x30));
+    }
+}
+
 s32 fn_803763C0(void *arg0) {
     return !(M2C_FIELD(arg0, s32 *, 4) & 0x80000000);
 }
@@ -4867,10 +4876,10 @@ void fn_803864E0(const Color4f *arg0) {
     void fn_803141C0(Color4b, s32);
     Color4b sp8;
     Color4b spC;
-    f32 temp_f7;
-    f32 temp_f6;
-    f32 temp_f5;
     f32 temp_f4;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 temp_f7;
 
     temp_f7 = arg0->r;
     temp_f6 = arg0->g;
@@ -4880,10 +4889,10 @@ void fn_803864E0(const Color4f *arg0) {
     lbl_8056D5E0.g = temp_f6;
     lbl_8056D5E0.b = temp_f5;
     lbl_8056D5E0.a = temp_f4;
+    spC.a = lbl_80575898 * temp_f4;
     spC.r = lbl_80575898 * temp_f7;
     spC.g = lbl_80575898 * temp_f6;
     spC.b = lbl_80575898 * temp_f5;
-    spC.a = lbl_80575898 * temp_f4;
     sp8 = spC;
     fn_803141C0(sp8, 0xFFFFFF);
 }
