@@ -24,21 +24,20 @@ extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK fn_80093D04(void *, s32);
 #pragma cplusplus reset
 
+#pragma cplusplus on
 void *fn_8008F27C(void *arg0, s32 arg1) {
-    M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_80093D04(void *, s32);
     extern M2C_UNK lbl_803EA8E8[16];
     extern s32 lbl_8056FE08;
-    void *p;
+    Obj *child;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EA8E8;
         if ((void *) lbl_8056FE08 == arg0) {
             lbl_8056FE08 = 0;
         }
-        p = M2C_FIELD(arg0, void **, 0xC4);
-        if (p != NULL) {
-            M2C_FIELD(M2C_FIELD(p, void **, 0x10), M2C_UNK (**)(void *), 0x34)(p);
+        child = M2C_FIELD(arg0, Obj **, 0xC4);
+        if (child != NULL) {
+            child->destroy();
             M2C_FIELD(arg0, void **, 0xC4) = NULL;
         }
         fn_80093D04(arg0, 0);
@@ -48,8 +47,7 @@ void *fn_8008F27C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
-#pragma use_lmw_stmw on
+#pragma cplusplus reset
 void fn_8008F31C(void *arg0) {
     M2C_UNK fn_8001788C(void *, char *, ...);
     extern char lbl_803EA7D8[];
