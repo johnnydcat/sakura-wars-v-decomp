@@ -1,6 +1,46 @@
 /* Functions from 0x8032B814 to 0x8032CCB0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Color8032B814 {
+    u8 c[4];
+} Color8032B814;
+
+typedef struct Obj8032B814 {
+    u8 pad0[0xD8];
+    Color8032B814 colors[1];
+} Obj8032B814;
+
+#pragma cplusplus on
+struct Base8032B814 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5C();
+    virtual void fn68();
+};
+extern "C" void *fn_803427D0(s32, u32);
+#pragma cplusplus off
+
 void *fn_8032B820(void *arg0, s32 arg1) {
     void fn_8000D810(void);
 
