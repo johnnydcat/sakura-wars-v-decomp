@@ -752,6 +752,41 @@ void *fn_802A4330(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_802A3A70(FileView *arg0, s32 arg1, void *arg2) {
+    const FileHeader *h;
+    const FileRefTable *table;
+    const FileRef *entry;
+    void *e;
+    FileRef ref;
+
+    h = arg0->header;
+    table = fn_802AFB70(M2C_FIELD(h, u8 *, 0), M2C_FIELD(h, s32 *, 4), h);
+    if (table == NULL) {
+        return 0;
+    }
+    if (arg1 >= table->count) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, u16 *, 6) >= 0x101) {
+        entry = &table->refs[arg1];
+        e = fn_802AFB70(entry->type, entry->offset, arg0->header);
+        if (e == NULL) {
+            return 0;
+        }
+        ((FileRef *) arg2)->type = M2C_FIELD(e, u8 *, 0x18);
+        ((FileRef *) arg2)->unk1 = M2C_FIELD(e, u8 *, 0x19);
+        ((FileRef *) arg2)->unk2 = M2C_FIELD(e, u16 *, 0x1A);
+        ((FileRef *) arg2)->offset = M2C_FIELD(e, s32 *, 0x1C);
+        return 1;
+    }
+    entry = &table->refs[arg1];
+    ref.type = entry->type;
+    ref.unk1 = entry->unk1;
+    ref.offset = entry->offset + 0x1C;
+    *(FileRef *) arg2 = ref;
+    return 1;
+}
+
 void fn_802A4370(void *arg0) {
     s32 *p = (s32 *) arg0;
 
