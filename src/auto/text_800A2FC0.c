@@ -10239,8 +10239,8 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
 
 M2C_UNK fn_800ED424(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     struct Entry { u32 id; u32 size; };
-    u32 i;
     u32 bit;
+    u32 i;
 
     bit = 0;
     for (i = 0; i < arg1; i++) {
