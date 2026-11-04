@@ -4244,7 +4244,7 @@ void fn_803A288C(s32 arg0, s32 arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5, s
         return;
     }
     temp_r30 = arg6(M2C_FIELD(arg2, s32 *, 0x14), arg3);
-    for (i = 0; i < 4; i++, arg0 += 4, arg4 += 1) {
+    for (i = 0; i < 4; i++, arg4 += 1, arg0 += 4) {
         fn_803A27DC((s32 *) arg0, (u8 *) arg1, *arg4, 1, arg5, i, temp_r30);
     }
 }
