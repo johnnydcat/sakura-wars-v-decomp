@@ -7636,6 +7636,9 @@ void fn_8010D63C(void) {
     void *other;
     void *obj;
     UnkVec3 *pos;
+    f32 x;
+    f32 y;
+    f32 z;
     s32 i;
 
     if (M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x68), s32 *, 0x3B4) == 0) {
@@ -7646,7 +7649,12 @@ void fn_8010D63C(void) {
                 obj = M2C_FIELD(other, void **, 0x46C);
                 obj = obj != NULL ? obj : other;
                 pos = (UnkVec3 *) ((u8 *) obj + 0xBC);
-                UnkVec3_Set(pos, pos->x + lbl_80572780, pos->y + entry->y, pos->z + lbl_80572780);
+                z = pos->z + lbl_80572780;
+                y = pos->y + entry->y;
+                x = pos->x + lbl_80572780;
+                pos->x = x;
+                pos->y = y;
+                pos->z = z;
                 M2C_FIELD(obj, f32 *, 0xC8) = lbl_80572784;
                 M2C_FIELD(obj, s32 *, 0xA4) |= 0x02000000;
                 M2C_FIELD(obj, s32 *, 0xB0) |= 0x40;
