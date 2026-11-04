@@ -7546,7 +7546,7 @@ void fn_800E6280(void *arg0) {
     M2C_UNK fn_8009497C(void *, s32, s32, f32 *);
     f32 sp8;
 
-    sp8 = 1.0f;
+    sp8 = 15.0f;
     fn_8009497C(arg0, M2C_FIELD(arg0, s32 *, 0xA0), 0x01051002, &sp8);
     fn_80094904(arg0, M2C_FIELD(arg0, s32 *, 0xA0), 0x01051005);
 }
