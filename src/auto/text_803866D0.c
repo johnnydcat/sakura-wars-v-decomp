@@ -815,6 +815,36 @@ void fn_8038DE78(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
+    M2C_UNK fn_8039EF84(s32, s32, f32, f32);
+    void fn_8039FBA4(f32 *, f32 *);
+    extern const f32 lbl_80575958;
+    extern const f32 lbl_8057595C;
+    f32 one;
+    f32 zero;
+    u8 *data = *arg2;
+    u8 *mat = M2C_FIELD(data, u8 **, 0xC) + arg3 * 0x10;
+    u16 *flag = M2C_FIELD(data, u16 **, 0x10) + arg3;
+
+    zero = lbl_80575958;
+    one = lbl_8057595C;
+    arg0[0] = zero;
+    arg0[1] = zero;
+    arg0[2] = zero;
+    arg0[4] = zero;
+    arg0[5] = zero;
+    arg0[6] = zero;
+    arg0[7] = one;
+    arg0[8] = one;
+    arg0[9] = one;
+    arg0[10] = one;
+    fn_8039EF84((s32)arg0, (s32)mat, arg4, M2C_FIELD(data, f32 *, 8));
+    if (!(*flag & 0x1000)) {
+        fn_8039FBA4(arg0 + 4, arg0 + 4);
+    }
+    return 1;
+}
+
 #pragma push
 #pragma auto_inline off
 void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2) {
@@ -4163,8 +4193,8 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 yy;
     f32 xx;
     f32 z2;
-    f32 y2;
     f32 w2;
+    f32 y2;
     f32 x2;
     f32 x;
     f32 y;
