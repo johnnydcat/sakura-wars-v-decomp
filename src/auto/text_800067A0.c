@@ -240,6 +240,7 @@ s32 fn_800081D0(void) {
     return result;
 }
 
+#pragma dont_inline on
 s32 fn_800084E8(void) {
     s32 fn_80007FC0();
     s32 fn_80008168(void);
@@ -254,7 +255,7 @@ s32 fn_800084E8(void) {
     }
     return 2;
 }
-
+#pragma dont_inline off
 void fn_80008580(void) {
     M2C_UNK fn_800A6BDC(s32, s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
