@@ -2,7 +2,9 @@
 #include "common.h"
 
 typedef struct FileHeader {
-    u8 pad0[0x10];
+    u8 pad0[8];
+    u8 unk8;
+    s32 unkC;
     u8 unk10;
     s32 unk14;
     u8 pad18[0x10];
