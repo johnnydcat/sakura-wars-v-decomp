@@ -130,27 +130,27 @@ void fn_8007EB34(void *arg0) {
     fn_8036ED44(M2C_FIELD(arg0, s32 *, 0xB0), lbl_80571928, lbl_80571928, lbl_8057192C, lbl_80571934);
 }
 
+#pragma cplusplus on
 void fn_8007EBE0(void *arg0) {
-    void fn_8001003C(void *);
-    void *obj;
+    Obj *obj;
 
     if (M2C_FIELD(arg0, s32 *, 4) & 0x80) {
         fn_8001003C((u8 *)arg0 + 0xAC);
-        obj = M2C_FIELD(arg0, void **, 0xC4);
+        obj = M2C_FIELD(arg0, Obj **, 0xC4);
         if (obj != NULL) {
-            M2C_FIELD(M2C_FIELD(obj, void **, 0x10), M2C_UNK (**)(), 0x14)(obj);
+            obj->destroy();
             M2C_FIELD(arg0, void **, 0xC4) = NULL;
         }
-        obj = M2C_FIELD(arg0, void **, 0xC8);
+        obj = M2C_FIELD(arg0, Obj **, 0xC8);
         if (obj != NULL) {
-            M2C_FIELD(M2C_FIELD(obj, void **, 0x10), M2C_UNK (**)(), 0x14)();
+            obj->destroy();
             M2C_FIELD(arg0, void **, 0xC8) = NULL;
         }
         M2C_FIELD(arg0, s32 *, 0xA8) = 3;
         M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000;
     }
 }
-
+#pragma cplusplus reset
 void fn_8007EC78(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x4000) {
         M2C_FIELD(arg0, u32 *, 4) &= ~0x40;
