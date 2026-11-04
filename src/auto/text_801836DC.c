@@ -3518,7 +3518,7 @@ void fn_8019B844(void *arg0) {
 }
 
 void fn_8019C63C(void *arg0) {
-    M2C_UNK fn_8019D2FC();
+    void fn_8019D2FC();
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20000000)) {
         return;
     }
@@ -4859,6 +4859,36 @@ void fn_801A1230(s32 arg0, u32 arg1) {
         M2C_FIELD(temp_r3, s32 *, 0x64) = 0;
         M2C_FIELD(temp_r3, s32 *, 0x68) = 0;
     }
+}
+
+s32 fn_801A1444(void *arg0, s32 arg1) {
+    s32 fn_80012194(s32);
+    extern s32 lbl_803C2A90[];
+    s32 *base;
+    s32 *table;
+    s32 *found;
+
+    base = lbl_803C2A90;
+    table = NULL;
+    if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
+        table = base;
+    } else if (M2C_FIELD(arg0, u32 *, 0x4C) == 1) {
+        table = (s32 *)((u8 *)base + 0xD8);
+    }
+    arg1 += fn_80012194(M2C_FIELD(arg0, s32 *, 0x118));
+    found = fn_801A0478(arg1, table);
+    if (found != NULL) {
+        return found[1];
+    }
+    table = NULL;
+    if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
+        table = (s32 *)((u8 *)base + 0x80);
+    }
+    found = fn_801A0478(arg1, table);
+    if (found != NULL) {
+        return found[1];
+    }
+    return 0;
 }
 
 #pragma cplusplus on
