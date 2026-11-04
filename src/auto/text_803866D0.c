@@ -5667,6 +5667,21 @@ s32 fn_803AA5C4(void *arg0, u32 arg1, void *arg2) {
     }
     return 0;
 }
+
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_803AA978(s32 arg0) {
+    void fn_803A27D4(s32);
+
+    if (arg0 != 0) {
+        if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
+            fn_803A27D4(M2C_FIELD(arg0, s32 *, 0x30));
+        }
+        fn_803A27D4(arg0);
+    }
+}
+#pragma pop
+
 #pragma pop
 s32 fn_803AA9C0(void) {
     return 0x5BFFC0;
