@@ -2469,14 +2469,14 @@ void fn_8037195C(void *arg0) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x18) = arg0;
 }
 
-void fn_80371EA0(void) {
-    M2C_UNK fn_803A1240();
-    fn_803A1240();
+void fn_80371EA0(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_803A1240(void *, s32, s32);
+    fn_803A1240(arg0, arg1, arg2);
 }
 
-void fn_80371EA4(f32 farg0, f32 farg1, f32 farg2) {
+f32 fn_80371EA4(f32 farg0, f32 farg1, f32 farg2) {
     f32 fn_8039DF20(f32);
-    fn_8039DF20((farg2 * farg2) + ((farg0 * farg0) + (farg1 * farg1)));
+    return fn_8039DF20((farg2 * farg2) + ((farg0 * farg0) + (farg1 * farg1)));
 }
 
 void fn_80371EB4(void) {
@@ -2632,9 +2632,37 @@ s32 fn_803725FC(void *arg0) {
     return 1;
 }
 
+void fn_80372610(void) {
+    extern u8 lbl_8050D8B0[40];
+    u64 fn_80382C50(void);
+    void fn_80370504(void);
+
+    M2C_FIELD(lbl_8050D8B0, u64 *, 0x18) = fn_80382C50();
+    M2C_FIELD(lbl_8050D8B0, s32 *, 0x20) = 0;
+    fn_80370504();
+}
+#pragma dont_inline reset
+
 void fn_8037264C(void) {
     M2C_UNK fn_80370550();
     fn_80370550();
+}
+
+s32 fn_80372650(const s32 *arg0) {
+    s32 fn_8039AA1C(s32 *);
+    extern u8 lbl_8050D7E0[208];
+    s32 sp8[6];
+    s32 temp;
+
+    sp8[0] = arg0[0x24 / 4];
+    sp8[1] = arg0[0x34 / 4];
+    sp8[2] = arg0[0x2C / 4];
+    sp8[3] = arg0[0x18 / 4];
+    sp8[4] = arg0[0x1C / 4];
+    sp8[5] = arg0[0x20 / 4];
+    temp = (fn_8039AA1C(sp8) + 0x3F) & ~0x3F;
+    M2C_FIELD(lbl_8050D7E0, s32 *, 0xC0) = temp;
+    return temp + arg0[0x30 / 4] + ((arg0[0x3C / 4] + 0x3F) & ~0x3F);
 }
 
 void fn_80372D98(s32 arg0) {
