@@ -53,12 +53,12 @@ void fn_80084434(void *arg0) {
 void *fn_80084464(void *arg0, s32 arg1) {
     M2C_UNK fn_80078824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void fn_800844D0();
+    void fn_800844D0(void *);
     extern M2C_UNK lbl_803E94F0[14];
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803E94F0;
-        fn_800844D0(arg0, lbl_803E94F0);
+        fn_800844D0(arg0);
         fn_80078824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
