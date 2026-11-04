@@ -7397,6 +7397,41 @@ void fn_800E476C(void *arg0) {
     }
 }
 
+void fn_800E47B8(void *arg0) {
+    M2C_UNK fn_803AC664(void *, ...);
+    M2C_UNK fn_803ACA8C(void *);
+    void fn_800B9C4C();
+    M2C_UNK fn_800BB240(void *, void *);
+    void fn_8037D0E8(void *, s32);
+    extern const char lbl_803BAA1C[];
+    extern void *lbl_8056FC10;
+    void *str;
+    void *text;
+    void *obj;
+    s32 count;
+
+    if (M2C_FIELD(arg0, s32 *, 0xC8) != 0) {
+        str = NULL;
+        fn_803AC664(&str, lbl_803BAA1C + 0x23, M2C_FIELD(arg0, s32 *, 0x9C) + 1, M2C_FIELD(arg0, s32 *, 0xB8));
+        fn_803ACA8C(&str);
+        fn_800B9C4C((s32) arg0 + 0x16C);
+        if (str != NULL) {
+            text = (u8 *) str + 0xC;
+        } else {
+            text = lbl_8056FC10;
+        }
+        fn_800BB240((u8 *) arg0 + 0x16C, text);
+        obj = str;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_800E486C(void *arg0) {
     VMotion *temp_r3;
