@@ -139,7 +139,7 @@ void fn_80214B9C(void) {
 
 }
 
-void fn_80214E88x(void) {
+void fn_80214E88(void) {
     M2C_UNK __OSMaskInterrupts(s32);
     void fn_80214BA0(void *, s32, s32);
     s32 spC;
