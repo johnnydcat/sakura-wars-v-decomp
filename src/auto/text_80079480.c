@@ -56,6 +56,12 @@ static inline void *GetBlendSource8007(void *arg0) {
     return NULL;
 }
 
+static inline void SetPalette8007(void *arg0, void *arg1) {
+    M2C_UNK fn_8036CDEC(void *, void *);
+
+    fn_8036CDEC(M2C_FIELD(arg0, void **, 0x3C), arg1);
+}
+
 #pragma dont_inline on
 void *fn_80079480(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_80093C3C(void *, void *, s32);
