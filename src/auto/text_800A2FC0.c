@@ -3970,6 +3970,16 @@ void fn_800C0204(void) {
     fn_800BF56C();
 }
 
+void *fn_800C0510(void *arg0) {
+    M2C_UNK fn_800BF080();
+    extern M2C_UNK lbl_803EC9A8[18];
+
+    fn_800BF080();
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC9A8;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    return arg0;
+}
+
 void fn_800C1188(void *arg0, s32 arg1) {
     void *temp = M2C_FIELD(arg0, void **, 0x34);
 
