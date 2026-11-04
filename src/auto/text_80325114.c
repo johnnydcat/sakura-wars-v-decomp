@@ -58,8 +58,6 @@ struct VObj80326 {
 };
 
 extern "C" M2C_UNK fn_80331160(void *, void **);
-extern "C" s32 fn_80325120(void *);
-extern "C" s32 fn_80325150(void *);
 struct ChildList {
     void **head;
     void **tail;
@@ -163,20 +161,31 @@ extern "C" void fn_80326C40(void *arg0, void *arg1) {
     extern const f32 lbl_803D8444[];
 
     if (M2C_FIELD(arg1, u8 *, 0x20) == 1) {
-        f32 h = M2C_FIELD(arg1, f32 *, 0x1C);
-        f32 w = M2C_FIELD(arg1, f32 *, 0x18);
-        f32 x1 = w * lbl_803D8444[0];
-        f32 y1 = -h * lbl_803D8444[0];
-        f32 y0 = h * lbl_803D8444[0];
-        f32 x0 = -w * lbl_803D8444[0];
+        f32 x0;
+        f32 y0;
+        f32 w;
+        f32 y1;
+        f32 h;
+        f32 x1;
+
+        h = M2C_FIELD(arg1, f32 *, 0x1C);
+        w = M2C_FIELD(arg1, f32 *, 0x18);
+        x1 = w * lbl_803D8444[0];
+        y1 = -h * lbl_803D8444[0];
+        y0 = h * lbl_803D8444[0];
+        x0 = -w * lbl_803D8444[0];
         M2C_FIELD(arg0, f32 *, 8) = x1;
         M2C_FIELD(arg0, f32 *, 4) = y0;
         M2C_FIELD(arg0, f32 *, 0) = x0;
         M2C_FIELD(arg0, f32 *, 0xC) = y1;
     } else {
-        f32 h = M2C_FIELD(arg1, f32 *, 0x1C);
-        f32 zero = lbl_803D8440[0];
-        f32 w = M2C_FIELD(arg1, f32 *, 0x18);
+        f32 zero;
+        f32 w;
+        f32 h;
+
+        h = M2C_FIELD(arg1, f32 *, 0x1C);
+        zero = lbl_803D8440[0];
+        w = M2C_FIELD(arg1, f32 *, 0x18);
         M2C_FIELD(arg0, f32 *, 0) = zero;
         M2C_FIELD(arg0, f32 *, 4) = zero;
         M2C_FIELD(arg0, f32 *, 8) = w;
@@ -207,10 +216,10 @@ u8 *fn_80328CA0(BitObj *arg0) {
 }
 
 s32 fn_80328CC0(void *arg0) {
-    u32 temp_r9;
+    u32 v;
 
-    temp_r9 = M2C_FIELD(arg0, u32 *, 0x4C);
-    return ((temp_r9 >> 12) & 4) + ((temp_r9 >> 5) & 4) + (((temp_r9 >> 4) & 4) + ((temp_r9 >> 6) & 4)) + (((temp_r9 >> 24) & 0xF) * 0x14 + (((temp_r9 >> 18) & 0x3C) + ((temp_r9 >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((temp_r9 >> 13) & 0x1C) + ((temp_r9 >> 3) & 4)));
+    v = M2C_FIELD(arg0, u32 *, 0x4C);
+    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
 }
 
 void fn_80328D20(BitObj *arg0, u32 arg1) {
@@ -252,19 +261,18 @@ extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
 
 void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, void *arg1) {
     M2C_UNK fn_80331160(void *, void **);
-    struct It { void *p; } it, end, pos;
-    void *cur;
+    struct It { void *p; } it, end, cur, pos;
 
     it.p = arg0->head;
     end.p = &arg0->head;
     while (it.p != end.p) {
-        cur = it.p;
+        cur.p = it.p;
         it.p = M2C_FIELD(it.p, void **, 0);
-        if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
-            pos.p = cur;
+        if (arg1 == NULL || M2C_FIELD(cur.p, void **, 8) == arg1) {
+            pos.p = cur.p;
             fn_80331160(&arg0->size, &pos.p);
-            M2C_FIELD(cur, void **, 8) = NULL;
-            M2C_FIELD(cur, u16 *, 0xC) = 0;
+            M2C_FIELD(cur.p, void **, 8) = NULL;
+            M2C_FIELD(cur.p, u16 *, 0xC) = 0;
         }
     }
 }
@@ -419,8 +427,7 @@ extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_8032AE90(void *arg0, void *arg1) {
-    void *node;
-    void *end;
+    struct It { void *p; } it, end;
     void *cur;
     void *sp8;
     VObj80326 *child;
@@ -429,11 +436,11 @@ extern "C" void fn_8032AE90(void *arg0, void *arg1) {
     if (child != NULL) {
         child->s3();
     }
-    node = M2C_FIELD(arg0, void **, 0x20);
-    end = (u8 *) arg0 + 0x20;
-    while (node != end) {
-        cur = node;
-        node = M2C_FIELD(node, void **, 0);
+    it.p = M2C_FIELD(arg0, void **, 0x20);
+    end.p = (u8 *) arg0 + 0x20;
+    while (it.p != end.p) {
+        cur = it.p;
+        it.p = M2C_FIELD(it.p, void **, 0);
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
             sp8 = cur;
             fn_80331160((u8 *) arg0 + 0x1C, &sp8);
