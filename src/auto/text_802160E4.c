@@ -572,6 +572,10 @@ void TRKUARTInterruptHandler(void) {
 
 }
 
+s32 fn_80225814(void) {
+    return gDBCommTable.unkC();
+}
+
 void fn_80225B40(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -4064,14 +4068,15 @@ s32 fn_80272868(void *arg0) {
 }
 
 s32 fn_80272890(void *arg0) {
-    void *temp_r3;
+    s32 temp;
 
-    temp_r3 = (u8 *)arg0 + 0xE4;
-    if (M2C_FIELD(arg0, s32 *, 0x88) == 0) {
+    temp = M2C_FIELD(arg0, s32 *, 0x88);
+    arg0 = (u8 *)arg0 + 0xE4;
+    if (temp == 0) {
         return -1;
     }
-    if (M2C_FIELD(temp_r3, s32 *, 0x14) != 0) {
-        return M2C_FIELD(temp_r3, s32 *, 0x18);
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        return M2C_FIELD(arg0, s32 *, 0x18);
     }
     return -1;
 }
