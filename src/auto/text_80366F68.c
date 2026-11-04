@@ -1587,6 +1587,15 @@ s32 fn_80375EE0(void) {
     return lbl_80570A64;
 }
 
+void fn_80375EE8(void *arg0, s32 arg1) {
+    M2C_UNK fn_80379EB8(void *, ...);
+    extern char lbl_803D9ED8[];
+
+    if (arg1 != 0) {
+        fn_80379EB8(lbl_803D9ED8 + 0x49);
+    }
+}
+
 s32 fn_80376020(void *arg0, s32 arg1) {
     void *fn_8000D760(M2C_UNK);
     s32 temp_r0;
