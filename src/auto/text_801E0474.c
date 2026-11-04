@@ -216,8 +216,6 @@ void fn_801E1318(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 void fn_801E1348(void *arg0) {
-    M2C_UNK fn_801E1F7C(void *, s32, s32, s32);
-
     if (fn_801E0EAC(arg0) != 0) {
         if (M2C_FIELD(arg0, s32 *, 0xB8) == 6) {
             M2C_FIELD(arg0, s32 *, 0xBC) = 0;
@@ -1462,6 +1460,7 @@ extern "C" M2C_UNK fn_801F4F70(void *, s32, s32);
 extern "C" void fn_801EC084(void *arg0) {
     void *p;
     s32 i;
+    void *q;
 
     p = M2C_FIELD(arg0, void **, 0xAC);
     if (p != NULL) {
@@ -1479,12 +1478,12 @@ extern "C" void fn_801EC084(void *arg0) {
     if (p != NULL) {
         M2C_FIELD(p, u32 *, 0x18) |= 0x0EF08000;
     }
+    q = arg0;
     for (i = 0; i < 3; i++) {
-        p = M2C_FIELD(arg0, void **, 0xA0);
-        if (p != NULL) {
-            fn_801F4F70(p, 1, 0);
+        if (M2C_FIELD(q, void **, 0xA0) != NULL) {
+            fn_801F4F70(M2C_FIELD(q, void **, 0xA0), 1, 0);
         }
-        arg0 = (u8 *) arg0 + 4;
+        q = (u8 *) q + 4;
     }
 }
 
