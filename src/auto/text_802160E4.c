@@ -11388,6 +11388,22 @@ void fn_8027E608(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+s32 fn_8027E6B4(s32 arg0, s32 arg1, s32 *arg2) {
+    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    s32 fn_80272D98();
+    extern u8 lbl_80477270[804];
+
+    if (arg0 == 0) {
+        *arg2 = ((s32 *) lbl_80477270)[arg1];
+    } else {
+        if (fn_80272D98() != 0) {
+            return fn_80272BE8(0, 0xFF000113);
+        }
+        *arg2 = M2C_FIELD((s32 *) arg0 + arg1, s32 *, 0xA1C);
+    }
+    return 0;
+}
+
 s32 fn_8027E748(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xA1C);
 }
