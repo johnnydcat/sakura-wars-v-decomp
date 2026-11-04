@@ -101,6 +101,23 @@ void fn_8014D420(void *arg0) {
     }
 }
 
+void fn_8014E6B8(void) {
+    M2C_UNK fn_80166118(M2C_UNK);
+    M2C_UNK fn_801A67E0();
+    extern void *lbl_8056FFBC;
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    if (temp_r3 != NULL) {
+        fn_801A67E0(temp_r3);
+    }
+    fn_80166118(0);
+    fn_80166118(1);
+    fn_80166118(2);
+    fn_80166118(3);
+    fn_80166118(5);
+}
+
 s32 fn_8014E710(void) {
     s32 fn_801C128C();
     extern void *lbl_8056FFBC;
