@@ -1375,6 +1375,7 @@ void fn_803730B8(s32 arg0) {
 }
 
 void fn_80373368(s32 arg0, s32 arg1) {
+    void OSReport(const char *, ...);
     typedef struct {
         s32 active;
         s32 pad[2];
