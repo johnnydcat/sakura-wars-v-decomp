@@ -1759,8 +1759,8 @@ void fn_80011F34(s32 arg0) {
     fn_80013DC4(lbl_8056FCF0, arg0);
 }
 
-void fn_80011F40(f64 farg0) {
-    M2C_UNK fn_80013ECC(s32, f64);
+void fn_80011F40(f32 farg0) {
+    M2C_UNK fn_80013ECC();
     extern s32 lbl_8056FCF0;
     fn_80013ECC(lbl_8056FCF0, farg0);
 }
