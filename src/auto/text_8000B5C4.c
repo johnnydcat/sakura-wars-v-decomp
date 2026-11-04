@@ -3680,6 +3680,12 @@ void fn_80033728(s32 *arg0) {
     *arg0 &= 0xFFFFFFFB;
 }
 
+void fn_80033D00(void *arg0, u32 arg1, f32 farg0) {
+    if (arg1 < 2U) {
+        M2C_FIELD((s8 *) arg0 + arg1 * 4, f32 *, 0xCC) += farg0;
+    }
+}
+
 void fn_80033D20(void *arg0) {
     extern const f32 lbl_80571168;
 
