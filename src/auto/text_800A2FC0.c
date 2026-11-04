@@ -550,6 +550,21 @@ s32 fn_800A6B60(void) {
     return lbl_8056FE38;
 }
 
+void fn_800A6B68(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_800A6B18();
+    M2C_UNK fn_800A3228();
+    s32 temp;
+
+    temp = fn_800A6B18();
+    if (temp != 0) {
+        fn_800A3228(arg0, temp, arg1, arg2);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+}
+
 void *fn_800A736C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D95C(void *, s32);
     M2C_UNK fn_8000D810(void *);
