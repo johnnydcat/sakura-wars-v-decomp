@@ -5133,7 +5133,7 @@ extern "C" void fn_800CB9A0(void *arg0, s32 arg1) {
         fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0xC8, 1, 2);
     }
     for (i = 0; i < 5; i++) {
-        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), i + 0x15, 1, (((s32 *) ((u8 *) arg0 + 0x80))[i] * 2) + 1);
+        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), i + 0x15, 1, (M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x80) * 2) + 1);
         M2C_FIELD(arg0, VMotion **, 0x54)->v06(i + 0x15);
     }
 }
@@ -7569,6 +7569,17 @@ void *fn_800ED068(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+s32 fn_800ED0C0(s32 arg0) {
+    u32 i;
+    s32 mask;
+
+    mask = 0;
+    for (i = 0; i < arg0; i++) {
+        mask = (mask << 1) | 1;
+    }
+    return mask;
 }
 
 void fn_800ED13C(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
