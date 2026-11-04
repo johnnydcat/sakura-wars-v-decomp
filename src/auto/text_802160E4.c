@@ -5488,6 +5488,7 @@ void fn_80241548(u8 *arg0, s32 arg1) {
     u8 *base;
     u8 *msg;
     s32 old;
+    s32 count;
 
     if (arg0 == NULL) {
         base = lbl_803CD9D4;
@@ -5498,9 +5499,10 @@ void fn_80241548(u8 *arg0, s32 arg1) {
         }
         return;
     }
+    count = arg1 + *(s32 *) (arg0 + 0x8) - 1;
     old = *(s32 *) (arg0 + 0x4);
     *(s32 *) (arg0 + 0x4) = arg1;
-    *(s32 *) (arg0 + 0xC) = (arg1 + *(s32 *) (arg0 + 0x8) - 1) / arg1;
+    *(s32 *) (arg0 + 0xC) = count / arg1;
     *(s32 *) (arg0 + 0x10) = *(s32 *) (arg0 + 0x10) * old / arg1;
     *(s32 *) (arg0 + 0x14) = *(s32 *) (arg0 + 0x18) * arg1;
 }
@@ -5715,6 +5717,22 @@ void fn_80243A0C(void) {
     extern u8 lbl_803CDF90[336];
 
     fn_80244D04(lbl_803CDF90);
+}
+
+void fn_80243A74(void) {
+    M2C_UNK fn_80244C90();
+    M2C_UNK fn_80244CD8();
+    void fn_80244C64(void);
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_80460220[];
+    extern u8 lbl_80460228[];
+
+    fn_80244C90();
+    if (--lbl_80460220[0] == 0) {
+        memset(lbl_80460228, 0, 0xC00);
+    }
+    fn_80244CD8();
+    fn_80244C64();
 }
 
 s32 fn_80243AC4(s32 arg0, s32 arg1, s32 arg2) {
