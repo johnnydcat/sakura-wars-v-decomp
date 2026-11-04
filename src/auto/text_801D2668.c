@@ -120,8 +120,7 @@ void fn_801D2874(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
         }
         b = arg3[2];
         a = arg3[1];
-        size = ((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000)))
-             + ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000)));
+        size = BSWAP32(a) + BSWAP32(b);
         if (size > 0x400) {
             fn_800179FC(arg0, lbl_803C4F40 + 0xE);
             return;
