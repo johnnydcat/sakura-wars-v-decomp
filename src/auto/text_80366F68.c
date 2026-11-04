@@ -15,6 +15,14 @@ typedef struct {
 #include "stdarg.h"
 #pragma function_align 4
 
+typedef struct {
+    s32 active;
+    s32 c;
+    s32 d;
+    s32 a;
+    s32 b;
+} PendingEntry;
+
 typedef struct ChainOwner {
     u8 pad0[0x1C];
     struct ChainObj *unk1C;
@@ -2116,18 +2124,20 @@ void fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
     fn_8036D664(&params, arg2);
 }
 
-s32 fn_8036DAF8(const void *arg0, s32 arg1) {
+s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
     void fn_80362BB0(s32);
-    s32 fn_8036DB68(const void *, s32, s32, s32, s32, f32);
+    s32 fn_8036DB68(const s32 *, s32, s32, s32, s32, f32);
     extern s32 lbl_805709A0;
     extern const f32 lbl_80575718;
-    s32 saved;
-    s32 obj;
+    void *temp;
     s32 ret;
+    s32 obj;
+    s32 saved;
 
     obj = lbl_805709A0;
-    saved = M2C_FIELD(M2C_FIELD(obj, void **, 0x120), s32 *, 0x20);
-    ret = fn_8036DB68(arg0, arg1, 0, *(const s32 *) ((const u8 *) arg0 + 0x14) + 1, 0, lbl_80575718);
+    temp = M2C_FIELD(obj, void **, 0x120);
+    saved = M2C_FIELD(temp, s32 *, 0x20);
+    ret = fn_8036DB68(arg0, arg1, 0, arg0[5] + 1, 0, lbl_80575718);
     fn_80362BB0(obj);
     M2C_FIELD(M2C_FIELD(obj, void **, 0x120), s32 *, 0x20) = saved;
     return ret;
@@ -2601,11 +2611,13 @@ void fn_8036F1D4(void *arg0) {
 void fn_8036F4A4(void *arg0, u8 *arg1) {
     void fn_803959D4(s32);
     extern f32 lbl_80575758;
+    f32 temp_f0;
 
     M2C_FIELD(arg0, s32 *, 0) = 0x4D435348;
     fn_803959D4((s32) arg0 + 0x3C);
+    temp_f0 = lbl_80575758;
     M2C_FIELD(arg0, u32 *, 4) &= 0xDFFFFFFF;
-    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80575758;
+    M2C_FIELD(arg0, f32 *, 0x44) = temp_f0;
 }
 
 void *fn_8036F4F4(void *arg0, s32 arg1) {
