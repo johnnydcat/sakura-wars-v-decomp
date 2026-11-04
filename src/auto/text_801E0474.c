@@ -612,6 +612,18 @@ s32 fn_801E7A04(void *arg0) {
     }
     return 0;
 }
+
+void fn_801E7A54(s32 arg0) {
+    void fn_801F1BCC(s32, s32, s32);
+    s32 temp;
+
+    temp = M2C_FIELD(arg0, s32 *, 0x98);
+    if (temp == 0) {
+        return;
+    }
+    fn_801F1BCC(temp, 0, 0x64);
+}
+
 #pragma dont_inline off
 void fn_801E7A70(void *arg0) {
     M2C_UNK fn_801F077C(s32);
