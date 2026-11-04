@@ -872,14 +872,12 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
     M2C_UNK fn_800B9C4C();
     M2C_UNK fn_800BB240();
 
-    if (arg1 >= 0) {
-        if (arg1 >= lbl_8056F49C) {
-            return;
-        }
-        fn_800B9C4C(M2C_FIELD(arg0, void **, 0x38));
-        fn_800BB240(M2C_FIELD(arg0, void **, 0x38), lbl_8056F498[arg1 * 3]);
-        M2C_FIELD(arg0, s32 *, 0x58) = arg1;
+    if (arg1 < 0 || arg1 >= lbl_8056F49C) {
+        return;
     }
+    fn_800B9C4C(M2C_FIELD(arg0, void **, 0x38));
+    fn_800BB240(M2C_FIELD(arg0, void **, 0x38), lbl_8056F498[arg1 * 3]);
+    M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
 void fn_800AB4FC(s32 arg0) {
