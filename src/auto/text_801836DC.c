@@ -4166,7 +4166,7 @@ void fn_801B424C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 #pragma use_lmw_stmw reset
 
 void *fn_801B4334(void *arg0, s32 arg1) {
-    void *p;
+    register void *p;
 
     M2C_FIELD(arg0, s32 *, 0x3E4) = arg1;
     for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
