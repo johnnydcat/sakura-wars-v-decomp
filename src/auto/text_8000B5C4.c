@@ -5780,9 +5780,9 @@ void fn_80030604(void *arg0) {
 
 void fn_80030644(void *arg0) {
     M2C_UNK fn_80022E7C();
-    void *obj;
-    u32 raw;
     u32 raw2;
+    u32 raw;
+    void *obj;
 
     if (M2C_FIELD(arg0, s32 *, 0) & 0x10000000) {
         obj = M2C_FIELD(arg0, void **, 0x2C);
