@@ -4455,6 +4455,33 @@ void fn_8037FB80(void) {
 
 }
 
+void *fn_8038059C(void *arg0) {
+    void *memset(void *, s32, u32);
+    extern const f32 lbl_80575810;
+
+    M2C_FIELD(arg0, s8 *, 0) = 0;
+    M2C_FIELD(arg0, s8 *, 1) = 0;
+    M2C_FIELD(arg0, u8 *, 2) = 0;
+    M2C_FIELD(arg0, s16 *, 4) = 0;
+    M2C_FIELD(arg0, s8 *, 3) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    memset((u8 *) arg0 + 0x50, 0, 0xB0);
+    M2C_FIELD(arg0, f32 *, 0x100) = lbl_80575810;
+    M2C_FIELD(arg0, f32 *, 0x104) = lbl_80575810;
+    M2C_FIELD(arg0, s32 *, 0x108) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x110) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    memset((u8 *) arg0 + 0x30, 0, 8);
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 1;
+    M2C_FIELD(arg0, s32 *, 8) = 1;
+    M2C_FIELD(arg0, u8 *, 2) |= 4;
+    return arg0;
+}
+
 void *fn_8038064C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
