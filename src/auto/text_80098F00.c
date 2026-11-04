@@ -48,15 +48,11 @@ u32 fn_80098F58(void *arg0) {
 
 u16 fn_80098F94(void *arg0) {
     u16 result;
-    u16 *data;
-    s32 index;
     u16 value;
 
-    index = M2C_FIELD(arg0, s32 *, 0);
-    data = M2C_FIELD(arg0, u16 **, 4);
-    value = data[index];
+    value = M2C_FIELD(arg0, u16 **, 4)[M2C_FIELD(arg0, s32 *, 0)];
     result = __lhbrx(&value, 0);
-    M2C_FIELD(arg0, s32 *, 0) = index + 1;
+    M2C_FIELD(arg0, s32 *, 0) += 1;
     return result;
 }
 
