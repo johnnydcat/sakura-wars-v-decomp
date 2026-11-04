@@ -1635,7 +1635,7 @@ void fn_803421E0(void *arg0, void *arg1) {
 }
 
 u32 fn_803422B0(void *arg0, s32 arg1) {
-    return HeapFreeSizeAligned(arg0, __abs(arg1));
+    return 0;
 }
 
 #pragma pop
