@@ -250,7 +250,7 @@ void fn_8015C388(void) {
 }
 
 void fn_8015C39C(void) {
-    M2C_UNK fn_8015AEB4();
+    void fn_8015AEB4();
 
     fn_8015AEB4();
     lbl_80402718[1].flag = 1;
@@ -313,13 +313,10 @@ void fn_8015C5D8(void *arg0) {
     s32 temp_r0;
 
     temp_r0 = M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s32 *, 0x3F8);
-    if (temp_r0 == 5) {
-        return;
+    if (temp_r0 == 5 || temp_r0 == 0xB) {
+    } else {
+        fn_80159EE8(arg0, lbl_805730A4);
     }
-    if (temp_r0 == 0xB) {
-        return;
-    }
-    fn_80159EE8(arg0, lbl_805730A4);
 }
 
 void *fn_8015CBAC(void *arg0) {
@@ -591,6 +588,22 @@ void fn_8015E364(void) {
 void fn_8015E898(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" void fn_8015E89C(void *arg0) {
+    extern f32 lbl_805730D8;
+    extern f32 lbl_80573100;
+    void *temp;
+
+    fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14), 0x15, 0, -1, lbl_805730D8, lbl_805730D8);
+    temp = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14);
+    M2C_FIELD(temp, u16 *, 0x128) &= 0xBFFF;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 8;
+    M2C_FIELD(arg0, f32 *, 0x54) = lbl_80573100;
+    fn_801A1818(2, 0, 1, -1, lbl_805730D8);
+    ((Actor *) arg0)->slot20();
+}
+#pragma cplusplus off
 
 void fn_8015E934(void) {
 
