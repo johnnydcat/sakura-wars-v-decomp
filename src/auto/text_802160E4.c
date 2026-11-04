@@ -1,5 +1,6 @@
 /* Functions from 0x802160E4 to 0x80293270, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
 
 #pragma function_align 4
 
@@ -3536,6 +3537,14 @@ void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     fn_8021C4E4(arg0, arg2, arg3);
 }
 
+void fn_80249940(s32 buf, s32 size, s32 fmt, ...) {
+    M2C_UNK fn_8021AC84(s32, s32, s32);
+    va_list ap;
+
+    __builtin_va_info(&ap);
+    fn_8021AC84(buf, fmt, (s32) ap);
+}
+
 void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8021AC84(s32, s32, s32);
 
@@ -6940,24 +6949,24 @@ void fn_8028790C(void *arg0, s32 arg1) {
 
 void fn_80287B1C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    s32 temp_r6;
-    s32 temp_r5;
-    s32 temp_r4;
+    s32 base;
+    s32 second;
+    s32 third;
 
     memset(arg0, 0, 0xA0);
-    temp_r6 = (arg1 + 0x1F) & 0xFFFFFFE0;
-    temp_r5 = temp_r6 + 0x400;
-    temp_r4 = temp_r5 + 0x400;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = 1;
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = temp_r6;
-    M2C_FIELD(arg0, s32 *, 0x3C) = temp_r5;
-    M2C_FIELD(arg0, s32 *, 0x40) = temp_r4;
-    M2C_FIELD(arg0, s32 *, 0x44) = temp_r4 + 0x400;
+    base = (arg1 + 0x1F) & 0xFFFFFFE0;
+    second = base + 0x400;
+    third = second + 0x400;
+    M2C_FIELD(arg0, s32 *, 0x38) = base;
+    M2C_FIELD(arg0, s32 *, 0x3C) = second;
+    M2C_FIELD(arg0, s32 *, 0x40) = third;
+    M2C_FIELD(arg0, s32 *, 0x44) = third + 0x400;
     M2C_FIELD(arg0, s32 *, 0x50) = arg1;
     M2C_FIELD(arg0, s32 *, 0x54) = arg2;
     M2C_FIELD(arg0, s32 *, 0x58) = -1;
