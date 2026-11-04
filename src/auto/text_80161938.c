@@ -403,8 +403,8 @@ void fn_801666F4(void) {
 
     if (Mgr_getSub() != NULL) {
         sub = Mgr_getSub();
-        Ramp_set((u8 *) sub + 0x78, M2C_FIELD(sub, f32 *, 0xB0), M2C_FIELD(sub, f32 *, 0xA8), lbl_80573178, lbl_80573184);
-        Ramp_set((u8 *) sub + 0x90, M2C_FIELD(sub, f32 *, 0xB4), M2C_FIELD(sub, f32 *, 0xAC), lbl_80573178, lbl_80573184);
+        Ramp_set((u8 *) sub + 0x78, M2C_FIELD(sub, f32 *, 0xA8), M2C_FIELD(sub, f32 *, 0xB0), lbl_80573178, lbl_80573184);
+        Ramp_set((u8 *) sub + 0x90, M2C_FIELD(sub, f32 *, 0xAC), M2C_FIELD(sub, f32 *, 0xB4), lbl_80573178, lbl_80573184);
     }
 }
 
@@ -1031,12 +1031,13 @@ void fn_801742EC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) &= ~0x1000;
 }
 
+#pragma dont_inline on
 void fn_801744B8(void *arg0) {
     fn_8016F920(arg0, 0);
     M2C_FIELD(arg0, s32 *, 4) |= 0x40;
     M2C_FIELD(arg0, s32 *, 0xF4) = M2C_FIELD(arg0, s32 *, 0x60);
 }
-
+#pragma dont_inline reset
 void fn_80174988(void) {
 
 }
