@@ -2170,6 +2170,20 @@ void fn_800F6AA4(void) {
     fn_8039E1C8(3);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800F6AAC(void *arg0) {
+    ActorVt *temp_r3;
+
+    if (M2C_FIELD(arg0, s32 *, 0x44) == 0) {
+        temp_r3 = (ActorVt *) FindObject(0x1388);
+        if (temp_r3 != NULL) {
+            temp_r3->v47(0x64, 0);
+            M2C_FIELD(arg0, s32 *, 0x44) = 1;
+        }
+    }
+}
+#pragma cplusplus reset
+
 s32 fn_800F6B1C(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
