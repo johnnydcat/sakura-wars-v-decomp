@@ -271,6 +271,26 @@ void __prep_buffer(FILE *file) {
     file->buffer_pos = file->position;
 }
 
+s32 __flush_buffer(FILE *file, u32 *bytes_flushed) {
+    u32 buffer_len;
+    s32 ioresult;
+
+    buffer_len = file->buffer_ptr - file->buffer;
+    if (buffer_len != 0) {
+        file->buffer_len = buffer_len;
+        ioresult = file->write_fn(file->handle, file->buffer, &file->buffer_len, file->ref_con);
+        if (bytes_flushed != NULL) {
+            *bytes_flushed = file->buffer_len;
+        }
+        if (ioresult != 0) {
+            return ioresult;
+        }
+        file->position += file->buffer_len;
+    }
+    __prep_buffer(file);
+    return 0;
+}
+
 s32 fn_802180C0(MslFile *file) {
     extern s32 lbl_80570068;
     u8 kind;
@@ -710,11 +730,11 @@ s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
 
 u8 *fn_8021C6BC(u8 *str, u8 *pat) {
     u8 *s1 = str - 1;
+    u32 c2;
+    u32 first;
     u8 *s2;
     u8 *p2;
-    u32 first;
     u32 c1;
-    u32 c2;
 
     if (pat == NULL || (first = *pat) == 0) {
         return str;
