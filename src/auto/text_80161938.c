@@ -1,6 +1,16 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct DelBase4 { u8 pad[4]; };
+struct DelObj4 : DelBase4 { virtual ~DelObj4(); };
+struct DelBase10 { u8 pad[0x10]; };
+struct DelObj10 : DelBase10 { virtual ~DelObj10(); };
+extern "C" M2C_UNK fn_8000ED4C(const char *, ...);
+extern "C" M2C_UNK fn_8001FB40(void *, void *, s32);
+extern "C" s32 fn_800AF6DC(void *, void *, s32);
+#pragma cplusplus reset
+
 typedef struct { s32 f0; s32 f4; s32 count; } Ref77540;
 typedef struct { s32 f0; Ref77540 *ptr; s32 f8; s32 fC; void *f10; } Tmp77540;
 
