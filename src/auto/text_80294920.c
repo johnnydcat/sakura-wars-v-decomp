@@ -72,6 +72,10 @@ s32 fn_80295BA0(void *arg0, void *arg1) {
     return M2C_FIELD(arg0, u16 *, 0x34) != M2C_FIELD(arg1, u16 *, 0x16);
 }
 
+s32 fn_802977C0(s32 arg0, s32 arg1) {
+    return (arg1 + 0x10) * 0x48;
+}
+
 void *fn_80297E30(void *arg0) {
     M2C_UNK fn_802980B0();
     fn_802980B0();
