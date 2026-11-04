@@ -11757,6 +11757,21 @@ s32 fn_8004D230(void) {
     return 0x2BC;
 }
 
+void fn_8004D238(void *arg0) {
+    s32 fn_80022E70(void *);
+
+    M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(arg0, void **, 0x1C);
+    while (M2C_FIELD(arg0, void **, 0x30) != NULL && fn_80022E70(M2C_FIELD(arg0, void **, 0x30)) != 0) {
+        M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void **, 0x1C);
+    }
+    if (M2C_FIELD(arg0, void **, 0x30) != NULL) {
+        M2C_FIELD(arg0, f32 *, 0x34) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4));
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x10000000);
+    } else {
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x40000000);
+    }
+}
+
 #pragma dont_inline on
 void fn_8004D2D8(void *arg0) {
     M2C_UNK fn_80022D84(void *);
