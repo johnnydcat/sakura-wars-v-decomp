@@ -5,6 +5,22 @@ static inline u32 getFlag200(void *obj) {
     return M2C_FIELD(obj, u32 *, 4) & 0x200;
 }
 
+void *fn_80205688(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    void fn_802057B0();
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_8040A730[38];
+    extern M2C_UNK lbl_8040A5E8[40];
+
+    fn_80093C3C(arg0, arg1, 0x1000);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_8040A730;
+    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xBC) = 0;
+    fn_802057B0(arg0);
+    fn_8009518C(arg0, lbl_8040A5E8);
+    return arg0;
+}
+
 void fn_802061C0(void *arg0) {
     M2C_UNK fn_80096C94(s32);
     fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), void **, 0x38), s32 *, 0x1C));
@@ -25,15 +41,13 @@ s32 fn_80206450(void) {
     void *fn_80095D1C(M2C_UNK);
     void *a;
     void *b;
-    u32 t;
 
     a = fn_80095D1C(0x1006);
     b = fn_80095D1C(0x1009);
     if (M2C_FIELD(a, s32 *, 4) & 0x1000) {
         return 0;
     }
-    t = M2C_FIELD(b, u32 *, 4) & 0x200;
-    return t == 0;
+    return getFlag200(b) == 0;
 }
 
 void fn_80206C74(void *arg0) {
