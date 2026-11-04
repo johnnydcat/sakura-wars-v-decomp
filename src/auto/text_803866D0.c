@@ -4386,6 +4386,23 @@ s32 fn_803A2BC8(s32 arg0, u8 **arg1) {
     return __lwbrx(&out, 0);
 }
 
+s32 fn_803A2C1C(s32 arg0, u16 **arg1) {
+    u16 uv;
+    s32 out;
+    u16 *p;
+    s32 ret;
+
+    ret = 0;
+    if (arg1 != NULL) {
+        p = *arg1;
+        uv = *p;
+        ret = (u16) __lhbrx(&uv, 0);
+        *arg1 = p + 1;
+    }
+    out = ret;
+    return __lwbrx(&out, 0);
+}
+
 #pragma dont_inline off
 
 s32 fn_803A2C60(void) {
