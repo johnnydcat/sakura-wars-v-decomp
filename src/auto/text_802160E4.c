@@ -2571,6 +2571,21 @@ void fn_80240420(void *arg0, s32 arg1) {
     fn_80240C0C();
 }
 
+void fn_80240BA8(u8 *arg0, u8 arg1) {
+    void fn_80240C08(void);
+    void fn_80240C0C(void);
+    void fn_8023FBE8(const char *, ...);
+    extern const char lbl_803CD608[920];
+
+    fn_80240C08();
+    if (arg0 == NULL) {
+        fn_8023FBE8(lbl_803CD608 + 0x369);
+    } else {
+        arg0[3] = arg1;
+    }
+    fn_80240C0C();
+}
+
 void fn_80240C08(void) {
 
 }
