@@ -8583,6 +8583,18 @@ void fn_80290FBC(s32 arg0) {
     }
 }
 
+void fn_80290FE0(void) {
+    extern s32 lbl_80570120;
+    void (*cb)(s32);
+
+    if (lbl_80570120 != 0) {
+        cb = M2C_FIELD(lbl_80570120, void (**)(s32), 0);
+        if (cb != NULL) {
+            cb(lbl_80570120);
+        }
+    }
+}
+
 s32 fn_80291004(s32 arg0) {
     extern s32 lbl_80570120;
     extern const char lbl_803D2DD8[];
