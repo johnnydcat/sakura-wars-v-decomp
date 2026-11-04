@@ -1313,26 +1313,25 @@ void fn_8036BE20(void *arg0) {
         }
     }
 }
-#pragma pop
+#pragma push
+#pragma dont_inline on
 void fn_8036BEC0(void *arg0) {
     M2C_UNK fn_8035F6C8(void *, s32);
-    u8 *p;
-    s32 i;
     s32 n;
+    s32 i;
+    u8 *p;
 
     n = M2C_FIELD(M2C_FIELD(arg0, void **, 0x40), s32 *, 0x7C);
     if (fn_8036AD0C(arg0) != 0) {
         p = M2C_FIELD(arg0, u8 **, 0x118);
-        for (i = 0; i < n; i++) {
+        for (i = 0; i < n; i++, p += 0x34) {
             if (*(s32 *) p != -1) {
                 fn_8035F6C8(M2C_FIELD(arg0, void **, 0x40), i);
             }
-            p += 0x34;
         }
     }
 }
-
-#pragma optimization_level 4
+#pragma pop
 s32 fn_8036C174(void *arg0, void *arg1) {
     M2C_FIELD(arg1, void **, 0xBC) = arg0;
     M2C_FIELD(arg1, void **, 0xC4) = (void *) M2C_FIELD(arg0, void **, 0xC0);
