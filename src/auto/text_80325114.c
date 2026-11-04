@@ -609,6 +609,16 @@ extern "C" void fn_8032A170(VNode8032A *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(p, s8 *, 0xE) = (s8) (arg2 == 0);
     }
 }
+
+#pragma cplusplus off
+void fn_8032A530(u8 *arg0, u8 *arg1) {
+    u8 *sp8;
+
+    sp8 = arg0 + 0x14;
+    fn_803311B0(arg0 + 0x10, &sp8, arg1 + 4);
+    M2C_FIELD(arg1, u8 **, 0xC) = arg0;
+}
+
 #pragma cplusplus off
 
 void fn_8032A650(s32 *arg0) {
