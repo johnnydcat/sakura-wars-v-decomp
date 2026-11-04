@@ -3679,6 +3679,20 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
     }
 }
 
+void *fn_801B4334(void *arg0, s32 arg1) {
+    void *p;
+
+    M2C_FIELD(arg0, s32 *, 0x3E4) = arg1;
+    for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+        if (arg1 < 0 || arg1 == M2C_FIELD(p, s32 *, 0xEC)) {
+            M2C_FIELD(arg0, void **, 0x3E8) = p;
+            return p;
+        }
+    }
+    M2C_FIELD(arg0, void **, 0x3E8) = NULL;
+    return NULL;
+}
+
 void *fn_801B437C(void *arg0) {
     void *p;
 
@@ -4064,6 +4078,18 @@ s32 fn_801C11E8(void *arg0) {
     }
     return M2C_FIELD(arg0, s32 *, 0x464);
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801C123C(void *arg0) {
+    ActorVt *child;
+
+    child = M2C_FIELD(arg0, ActorVt **, 0x464);
+    if (child != NULL) {
+        child->v11();
+        M2C_FIELD(arg0, void **, 0x464) = NULL;
+    }
+}
+#pragma cplusplus reset
 
 s32 fn_801C128C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xAC) & 4) {
