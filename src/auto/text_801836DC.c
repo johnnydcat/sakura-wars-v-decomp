@@ -2,6 +2,12 @@
 #pragma function_align 4
 #include "common.h"
 
+static inline BOOL isUnset(s32 arg0) {
+    s32 fn_801CC084(s32);
+
+    return fn_801CC084(arg0) == 0;
+}
+
 M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
 M2C_UNK fn_801B43D8(void *, s32);
