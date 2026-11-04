@@ -45,11 +45,13 @@ void fn_80081D10(void *arg0, f32 farg0, f32 farg1) {
 
 void fn_80081D4C(void *arg0) {
     extern M2C_UNK lbl_8043B210[24];
-    f32 temp_f0;
-    f32 temp_f1;
     f32 temp_f2;
-    f32 cur;
+    f32 temp_f1;
     f32 max;
+    f32 cur;
+    f32 start;
+    f32 end;
+    f32 ratio;
 
     if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
         temp_f2 = (f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
@@ -64,8 +66,10 @@ void fn_80081D4C(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x94) = M2C_FIELD(arg0, f32 *, 0x9C);
             M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF;
         } else {
-            temp_f0 = M2C_FIELD(arg0, f32 *, 0x98);
-            M2C_FIELD(arg0, f32 *, 0x94) = cur / max * (M2C_FIELD(arg0, f32 *, 0x9C) - temp_f0) + temp_f0;
+            ratio = cur / max;
+            end = M2C_FIELD(arg0, f32 *, 0x9C);
+            start = M2C_FIELD(arg0, f32 *, 0x98);
+            M2C_FIELD(arg0, f32 *, 0x94) = ratio * (end - start) + start;
         }
     }
 }
