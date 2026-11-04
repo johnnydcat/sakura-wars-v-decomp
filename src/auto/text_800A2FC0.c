@@ -3767,6 +3767,17 @@ void fn_800C9FF4(void) {
     fn_800C9D44();
 }
 
+void fn_800C9FF8(void *arg0) {
+    M2C_UNK fn_800C9E0C();
+    M2C_UNK fn_800D7EF0(void *, void *, f32);
+    M2C_UNK fn_800D7F0C(void *);
+    extern M2C_UNK lbl_8043B210[24];
+
+    fn_800C9E0C();
+    fn_800D7EF0(arg0, lbl_8043B210, (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44));
+    fn_800D7F0C(arg0);
+}
+
 void fn_800CA2F0(void *arg0) {
     struct V3 {
         s32 a;
