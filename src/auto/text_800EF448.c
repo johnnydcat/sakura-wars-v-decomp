@@ -72,6 +72,12 @@ extern "C" M2C_UNK fn_8018DBE0(void *);
 extern "C" M2C_UNK fn_801C19FC(s32);
 #pragma cplusplus reset
 
+static inline void *FindObject(s32 id) {
+    extern s32 lbl_8056FFBC;
+    M2C_UNK fn_8019F2E8();
+    return (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, id, 0);
+}
+
 static inline void Actor_Call19C8(void *arg0, s32 arg1) {
     M2C_UNK fn_801C19C8();
     fn_801C19C8(arg0, arg1);
