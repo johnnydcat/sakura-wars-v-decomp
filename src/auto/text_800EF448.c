@@ -33,7 +33,15 @@ extern "C" s32 fn_801C113C(void *);
 extern "C" M2C_UNK fn_8018DC50(void *);
 extern "C" M2C_UNK fn_8018E600(void *);
 extern "C" M2C_UNK fn_8018CD3C(void *);
+extern "C" M2C_UNK fn_803ABC68(void *);
+extern "C" M2C_UNK fn_8018DBE0(void *);
+extern "C" M2C_UNK fn_801C19FC(s32);
 #pragma cplusplus reset
+
+static inline void Actor_Call19C8(void *arg0, s32 arg1) {
+    M2C_UNK fn_801C19C8();
+    fn_801C19C8(arg0, arg1);
+}
 
 extern M2C_UNK lbl_8056FF88;
 
