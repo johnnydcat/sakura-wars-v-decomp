@@ -36,8 +36,12 @@ typedef struct {
     u8 data[0x74];
 } Unk74;
 
-typedef struct {
-    s32 unk0[1];
+typedef union {
+    s32 word;
+    struct {
+        u32 unk0 : 8;
+        u32 unk1 : 24;
+    } bits;
 } Unk4;
 
 typedef struct {
