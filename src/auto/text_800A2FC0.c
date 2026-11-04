@@ -40,6 +40,12 @@ struct DelObj10 {
     u8 pad[0x10];
     virtual ~DelObj10();
 };
+struct VEntry {
+    u8 pad[4];
+    virtual void v00();
+    virtual void v01(s32 arg);
+    virtual void v02(s32 arg);
+};
 extern "C" void fn_800C3308(s32, s32);
 #pragma cplusplus reset
 
