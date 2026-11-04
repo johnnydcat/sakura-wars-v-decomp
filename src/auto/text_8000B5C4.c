@@ -1208,7 +1208,7 @@ extern "C" void fn_8000DFC0(void *arg0) {
     for (;;) {
         temp_r3 = M2C_FIELD(arg0, Obj **, 0xB4);
         if (temp_r3 != NULL) {
-            temp_r3->destroy();
+            temp_r3->v01();
             M2C_FIELD(M2C_FIELD(arg0, void **, 0xB4), s32 *, 4) |= 0x08000000;
             M2C_FIELD(arg0, void **, 0xB4) = NULL;
         }
