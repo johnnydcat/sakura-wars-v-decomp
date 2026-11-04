@@ -1168,6 +1168,16 @@ void fn_80353510(void *arg0) {
     M2C_FIELD(arg0, void **, 0x2DC) = NULL;
 }
 
+void __OSReschedule(void) {
+    extern s32 RunQueueHint_8057077C;
+    void *SelectThread(s32);
+
+    if (RunQueueHint_8057077C == 0) {
+        return;
+    }
+    SelectThread(0);
+}
+
 s32 fn_803547B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
 }
@@ -2755,6 +2765,26 @@ void *fn_80364104(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+u8 fn_803653D4(void *arg0, u32 arg1) {
+    s32 fn_80365460(void *);
+    s32 fn_80365758(void *);
+    s32 limit;
+
+    if (fn_80365460(arg0) == 0) {
+        return M2C_FIELD(arg0, u16 *, 0xDDC);
+    }
+    if (arg1 >= 0x20) {
+        limit = 0x80;
+        if (fn_80365758(arg0) != 0) {
+            limit = 0x100;
+        }
+        if ((s32)arg1 <= limit) {
+            return (M2C_FIELD(arg0, u8 **, 0xE4C) + arg1)[-0x20];
+        }
+    }
+    return M2C_FIELD(arg0, u16 *, 0xDDC);
 }
 
 s32 fn_80365460(void *arg0) {
