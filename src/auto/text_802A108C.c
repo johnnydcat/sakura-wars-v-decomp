@@ -302,8 +302,8 @@ void fn_802A26C0(void *arg0) {
 }
 
 void fn_802A26D0(void *arg0) {
-    M2C_UNK fn_802A36C0(s32);
-    fn_802A36C0(M2C_FIELD(arg0, s32 *, 4));
+    M2C_UNK fn_802A36C0(const FileView *);
+    fn_802A36C0(M2C_FIELD(arg0, const FileView **, 4));
 }
 
 void fn_802A26E0(void *arg0) {
@@ -731,6 +731,43 @@ void fn_802A6D70(s32 arg0, s32 arg1, s32 arg2) {
     fn_8029B690(fn_8029B430(), arg0, arg1, arg2);
 }
 
+void fn_802A6DE0(void *arg0) {
+    extern const f32 lbl_80575140;
+    extern const f32 lbl_80575144;
+    void *p4;
+    void *p10;
+    void *p1C;
+
+    p4 = (u8 *) arg0 + 4;
+    p10 = (u8 *) arg0 + 0x10;
+    p1C = (u8 *) arg0 + 0x1C;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, void **, 4) = p4;
+    M2C_FIELD(arg0, void **, 8) = p4;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, void **, 0x10) = p10;
+    M2C_FIELD(arg0, void **, 0x14) = p10;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, void **, 0x1C) = p1C;
+    M2C_FIELD(arg0, void **, 0x20) = p1C;
+    M2C_FIELD(arg0, s32 *, 0x24) = 1;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0x7FFFFFFF;
+    M2C_FIELD(arg0, f32 *, 0x2C) = lbl_80575140;
+    M2C_FIELD(arg0, f32 *, 0x30) = lbl_80575144;
+    M2C_FIELD(arg0, s32 *, 0x34) = 1;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80575140;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x40) = lbl_80575144;
+    M2C_FIELD(arg0, f32 *, 0x54) = lbl_80575144;
+    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80575140;
+    M2C_FIELD(arg0, f32 *, 0x48) = lbl_80575140;
+    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80575140;
+    M2C_FIELD(arg0, f32 *, 0x50) = lbl_80575140;
+    M2C_FIELD(arg0, f32 *, 0x58) = lbl_80575144;
+    M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80575144;
+    M2C_FIELD(arg0, f32 *, 0x60) = lbl_80575144;
+}
+
 void fn_802A6E70(void *arg0) {
     s32 *p = (s32 *) arg0;
 
@@ -897,5 +934,22 @@ void fn_802A7840(s32 arg0, s32 arg1) {
 u8 fn_802A7A40(void) {
     extern u8 lbl_805701B0;
     return lbl_805701B0;
+}
+
+void fn_802A7A50(void) {
+    u32 OSGetTick();
+    void *fn_802939F0();
+    extern u8 lbl_805701B0;
+    u32 start;
+    s32 done;
+
+    if (lbl_805701B0 != 0) {
+        start = OSGetTick();
+        while (!(done = (M2C_FIELD(fn_802939F0(), s32 *, 0x50) == 0))) {
+            if ((OSGetTick() - start) / (*(u32 *) 0x800000F8 >> 2) != 0) {
+                break;
+            }
+        }
+    }
 }
 
