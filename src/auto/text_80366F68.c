@@ -4360,15 +4360,15 @@ s32 fn_8037413C(void *arg0, s32 arg1, s32 arg2) {
     fn_803740C0(arg0);
     p = M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x44) * 4, s32 **, 0x48);
     if (p == NULL) {
-        goto error;
+error:
+        fn_8036A57C(3, 0x32);
+        return 0;
     }
     *p = arg1;
     if ((M2C_FIELD(arg0, u32 *, 0x40) & 0xF0000) == 0x10000) {
         p = M2C_FIELD((u8 *) arg0 + (1 - M2C_FIELD(arg0, s32 *, 0x44)) * 4, s32 **, 0x48);
         if (p == NULL) {
-error:
-            fn_8036A57C(3, 0x32);
-            return 0;
+            goto error;
         }
         *p = arg2;
     }
