@@ -4688,6 +4688,25 @@ extern "C" void fn_801A2FA0(void *arg0, s32 arg1) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_801A30D0(void *arg0) {
+    s32 zero;
+    u8 *p;
+    u32 i;
+
+    zero = 0;
+    p = (u8 *) arg0;
+    for (i = 0; i < 2; i++) {
+        if (M2C_FIELD(p, ActorVt **, 0x34) != NULL) {
+            M2C_FIELD(p, ActorVt **, 0x34)->v11();
+            M2C_FIELD(p, s32 *, 0x34) = zero;
+        }
+        p += 4;
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
