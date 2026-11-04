@@ -1651,6 +1651,19 @@ s32 fn_80347A50(void *arg0, void *arg1) {
     return -0x80;
 }
 
+s32 fn_80347B50(void *arg0, void *arg1, s32 arg2, void *arg3) {
+    s32 nandConvertErrorCode();
+    s32 nandIsInitialized();
+    s32 fn_80347870(void *, void *, s32, s32, s32);
+
+    if (nandIsInitialized() == 0) {
+        return -0x80;
+    }
+    M2C_FIELD(arg3, s32 *, 4) = arg2;
+    M2C_FIELD(arg3, void **, 0x14) = arg1;
+    return nandConvertErrorCode(fn_80347870(arg0, arg1, (s32) arg3, 1, 1));
+}
+
 s32 fn_80347CF0(s32 arg0, void *arg1, s32 arg2) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
