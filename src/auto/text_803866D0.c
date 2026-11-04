@@ -7,6 +7,17 @@ s32 fn_8039AE3C(f32 farg0);
 f32 fn_8039AE58(s32 arg0);
 f32 fn_8039AE80(u32 arg0);
 
+extern s32 lbl_80570B74;
+extern f32 lbl_8056FBB0;
+extern f32 lbl_8056FBB4;
+extern f32 lbl_8056FBC0;
+extern f32 lbl_80570B84;
+extern f32 lbl_80570B88;
+extern f32 lbl_805759B0;
+extern f32 lbl_805759C8;
+extern f32 lbl_805759CC;
+extern f32 lbl_805759D0;
+
 typedef struct {
     s32 a;
     s32 b;
