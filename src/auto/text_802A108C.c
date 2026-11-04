@@ -366,6 +366,25 @@ void fn_802A2CD0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = (s32) (arg1 + 8);
 }
 
+s32 fn_802A31E0(const FileView *arg0, u32 arg1, s32 *arg2) {
+    const FileRefTable *table;
+    const s32 *var_r3;
+
+    table = fn_802AFB70(arg0->header->unk8, arg0->header->unkC, arg0->header);
+    if (table == NULL) {
+        var_r3 = NULL;
+    } else if (arg1 >= table->count) {
+        var_r3 = NULL;
+    } else {
+        var_r3 = fn_802AFB70(table->refs[arg1].type, table->refs[arg1].offset, arg0->header);
+    }
+    if (var_r3 == NULL) {
+        return 0;
+    }
+    *arg2 = var_r3[1];
+    return 1;
+}
+
 s32 fn_802A3290(const FileView *arg0, u32 arg1, s32 *arg2) {
     const FileHeader *h;
     u32 *table;
