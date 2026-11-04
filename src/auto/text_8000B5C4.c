@@ -117,6 +117,14 @@ typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
 
+static inline void SetColor_8002F978(void *p, f32 x, f32 y, f32 z, f32 w) {
+    M2C_FIELD(p, f32 *, 0x3C) = w;
+    M2C_FIELD(p, f32 *, 0x30) = x;
+    M2C_FIELD(p, f32 *, 0x34) = y;
+    M2C_FIELD(p, f32 *, 0x38) = z;
+    M2C_FIELD(p, s32 *, 0) |= 0x10000000;
+}
+
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 0) = x;
     M2C_FIELD(p, f32 *, 4) = y;
@@ -1558,6 +1566,15 @@ M2C_UNK *fn_80010D10(void) {
     extern M2C_UNK lbl_8043B210[24];
 
     return *(M2C_UNK **) lbl_8043B210;
+}
+
+void fn_80010DE8(void) {
+    extern s32 lbl_8056FCA8;
+
+    if (lbl_8056FCA8 != 0) {
+        M2C_FIELD(M2C_FIELD(lbl_8056FCA8, void **, 0x10), void (**)(s32, s32), 8)(lbl_8056FCA8, -1);
+        lbl_8056FCA8 = 0;
+    }
 }
 
 void fn_80010E90(s32 arg0, s32 arg1) {
@@ -5605,6 +5622,8 @@ void fn_8002F57C(void *arg0) {
     }
 }
 
+#pragma push
+#pragma dont_inline off
 s32 fn_8002F684(void *arg0, s32 arg1) {
     extern const f32 lbl_80571104;
     void *entry;
@@ -5620,8 +5639,7 @@ s32 fn_8002F684(void *arg0, s32 arg1) {
     }
     return 1;
 }
-
-#pragma dont_inline off
+#pragma pop
 
 #pragma dont_inline on
 M2C_UNK fn_8002F87C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
@@ -12976,6 +12994,31 @@ void fn_800618D8(void) {
     M2C_UNK fn_8035F1A4(M2C_UNK);
     fn_8035F1A4(0);
     fn_8035F1A0(0);
+}
+
+s32 fn_80061904(void *arg0) {
+    extern void *lbl_8056FDD0;
+    extern void *lbl_8056FDD4;
+    void *var_r3;
+
+    if (lbl_8056FDD0 != NULL) {
+        var_r3 = (void *) fn_8000D760(0x84);
+        if (var_r3 != NULL) {
+            var_r3 = (void *) fn_80061720(var_r3);
+        }
+        M2C_FIELD(lbl_8056FDD4, void **, 0x80) = var_r3;
+        if (M2C_FIELD(lbl_8056FDD4, void **, 0x80) == NULL) {
+            return 0;
+        }
+        lbl_8056FDD0 = lbl_8056FDD4;
+        lbl_8056FDD4 = M2C_FIELD(lbl_8056FDD4, void **, 0x80);
+        fn_80061828(lbl_8056FDD4, arg0);
+        M2C_FIELD(lbl_8056FDD4, void **, 0x7C) = lbl_8056FDD0;
+    } else {
+        lbl_8056FDD0 = lbl_8056FDD4;
+        fn_80061828(lbl_8056FDD4, arg0);
+    }
+    return 0;
 }
 
 s32 fn_8006234C(s32 arg0, s32 arg1) {
