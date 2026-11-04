@@ -1276,7 +1276,7 @@ void fn_80308850(void) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_80307250(void);
-    extern s32 lbl_805704A4;
+    extern volatile s32 lbl_805704A4;
     extern s32 lbl_805704A8;
     s32 level;
 
@@ -1683,6 +1683,14 @@ void fn_80312C00(s32 arg0, u32 arg1, u32 arg2) {
 
 void fn_80312C40(void) {
     *(s8 *)0xCC008000 = 0x48;
+}
+
+M2C_UNK fn_80312EA0(M2C_UNK arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0, 0, 28, 31);
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 0x02000004;
 }
 
 void GXSetMisc(s32 arg0, u32 arg1) {
