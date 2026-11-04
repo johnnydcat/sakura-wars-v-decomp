@@ -1706,11 +1706,12 @@ void __GXPEInit(void) {
 void fn_80313F60(u32 arg0) {
     extern void *__GXData;
     u32 reg;
+    void *gx = __GXData;
 
     reg = 0;
     reg = __rlwimi(reg, (s32) ((arg0 & 0x7FFF) << 1) >> 5, 0, 22, 31);
     reg = __rlwimi(reg, 0x4D, 24, 0, 7);
-    M2C_FIELD(__GXData, u32 *, 0x238) = reg;
+    M2C_FIELD(gx, u32 *, 0x238) = reg;
 }
 
 void fn_803140A0(u32 arg0) {
