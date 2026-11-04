@@ -5766,6 +5766,16 @@ s32 fn_800E49F4(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+void fn_800E4A34(void *arg0) {
+    void fn_8009429C(void *, s32 *);
+    s32 sp8;
+
+    if (M2C_FIELD(arg0, s32 *, 0x4) & 0x8000) {
+        sp8 = 0;
+        fn_8009429C(arg0, &sp8);
+    }
+}
+
 void fn_800E58E0(void) {
 
 }
