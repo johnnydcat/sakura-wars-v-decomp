@@ -2434,6 +2434,24 @@ void fn_80316BA0(s8 *arg0){
  *arg0=(M2C_FIELD(__GXData,u32 *,0x220)>>2)&1;
 }
 
+void fn_80316E90(void) {
+    extern void *__GXData;
+    const void *gx = __GXData;
+    const __vec2x32float__ *src = (const __vec2x32float__ *)((u8 *)gx + 0x52C);
+    volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
+    __vec2x32float__ a, b, c;
+
+    *(volatile u8 *)0xCC008000 = 0x10;
+    *(volatile u32 *)0xCC008000 = 0x61020;
+    a = src[0];
+    b = src[1];
+    c = src[2];
+    *dst = a;
+    *dst = b;
+    *dst = c;
+    *(volatile u32 *)0xCC008000 = M2C_FIELD(gx, u32 *, 0x528);
+}
+
 void fn_80316EE0(const f32 *mtx, s32 arg1) {
     extern void *__GXData;
     void *gx = __GXData;
@@ -2552,6 +2570,31 @@ void fn_80317070(const f32 *arg0, u32 arg1, s32 arg2) {
         *dst = c;
         *dst = d;
     }
+}
+
+void fn_80317130(void) {
+    extern void *__GXData;
+    extern const f32 lbl_8057549C;
+    extern const f32 lbl_805754A0;
+    void *gx = __GXData;
+    f32 sx, sy, sz, ox, oy, oz, zmin, zmax;
+
+    sx = M2C_FIELD(gx, f32 *, 0x54C) * lbl_8057549C;
+    sy = -M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
+    ox = lbl_805754A0 + (M2C_FIELD(gx, f32 *, 0x544) + M2C_FIELD(gx, f32 *, 0x54C) * lbl_8057549C);
+    oy = lbl_805754A0 + (M2C_FIELD(gx, f32 *, 0x548) + M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C);
+    zmin = M2C_FIELD(gx, f32 *, 0x554) * M2C_FIELD(gx, f32 *, 0x560);
+    zmax = M2C_FIELD(gx, f32 *, 0x558) * M2C_FIELD(gx, f32 *, 0x560);
+    sz = zmax - zmin;
+    oz = zmax + M2C_FIELD(gx, f32 *, 0x55C);
+    *(volatile u8 *)0xCC008000 = 0x10;
+    *(volatile u32 *)0xCC008000 = 0x5101A;
+    *(volatile f32 *)0xCC008000 = sx;
+    *(volatile f32 *)0xCC008000 = sy;
+    *(volatile f32 *)0xCC008000 = sz;
+    *(volatile f32 *)0xCC008000 = ox;
+    *(volatile f32 *)0xCC008000 = oy;
+    *(volatile f32 *)0xCC008000 = oz;
 }
 
 void fn_803171C0(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
@@ -3076,9 +3119,9 @@ void fn_8031B8A0(void) {
     M2C_UNK OSRegisterVersion(s32);
     M2C_UNK fn_8031C140(void);
     M2C_UNK fn_8031CBB0(M2C_UNK);
-    extern s32 lbl_80422F58;
+    extern u8 lbl_80422F58[];
 
-    OSRegisterVersion(lbl_80422F58);
+    OSRegisterVersion(*(s32 *) lbl_80422F58);
     fn_8031CBB0(fn_8031C140());
 }
 
