@@ -191,6 +191,14 @@ static inline void call_8001B480(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+static inline void free_array(s32 arr) {
+    M2C_UNK fn_8000D82C(s32);
+
+    if (arr != 0) {
+        fn_8000D82C(arr - 0x10);
+    }
+}
+
 static inline void fn_800D8848_unref(void *ptr) {
     void fn_8037D0E8(void *, s32);
 
