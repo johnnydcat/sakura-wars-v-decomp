@@ -3487,6 +3487,30 @@ void fn_800FABB8(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+#pragma use_lmw_stmw on
+void *fn_800FABF4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_80192BB8();
+    extern u8 lbl_803F9450[84];
+    void *obj;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return NULL;
+    }
+    if (arg1 == 0x15) {
+        obj = fn_8001787C(0x74);
+        if (obj != NULL) {
+            fn_80192BB8(obj, arg0, arg1, arg2, arg3);
+            M2C_FIELD(obj, u8 **, 0x10) = lbl_803F9450;
+            M2C_FIELD(obj, u8 **, 0x34) = lbl_803F9450 + 0x38;
+            M2C_FIELD(obj, s32 *, 0x48) |= 8;
+        }
+        return obj;
+    }
+    return NULL;
+}
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline on
 s32 fn_800FADF8(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
