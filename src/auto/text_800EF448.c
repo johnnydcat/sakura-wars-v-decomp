@@ -13152,6 +13152,22 @@ s32 fn_801321B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
+void fn_80132268(void *arg0) {
+    M2C_UNK fn_801A5624(s32);
+    void *fn_8036B098(s32, s32);
+    M2C_UNK fn_8036B10C(s32, s32, void *);
+    void fn_8039E9C0(void *, void *, s32);
+    f32 mtx[12];
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x1A8);
+    if ((temp_r4 != 0) && (M2C_FIELD(arg0, s32 *, 0xB0) & 0x80)) {
+        fn_8039E9C0(mtx, fn_8036B098(temp_r4, 2), M2C_FIELD(arg0, s32 *, 0x4CC));
+        fn_8036B10C(M2C_FIELD(arg0, s32 *, 0x1A8), 2, mtx);
+    }
+    fn_801A5624((s32) arg0);
+}
+
 void *fn_801322DC(void *arg0) {
     M2C_UNK fn_801963BC(void *);
     extern u8 lbl_803FF400[];
