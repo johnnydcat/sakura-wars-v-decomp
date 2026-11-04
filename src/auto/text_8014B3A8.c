@@ -9,6 +9,12 @@ static inline BOOL isUnset(s32 arg0) {
     return fn_801CC084(arg0) == 0;
 }
 
+static inline BOOL isNotReady(s32 arg0) {
+    s32 fn_801C113C(s32);
+
+    return fn_801C113C(arg0) == 0;
+}
+
 #pragma cplusplus on
 struct ChildA {
     u8 pad[0x10];
