@@ -7,8 +7,15 @@ typedef struct {
     s8 advance;
 } CharWidths;
 
-static inline CharWidths *GetWidthEntry(void *width, u16 index) {
-    return (CharWidths *) ((u8 *) width + (index - M2C_FIELD(width, u16 *, 0)) * 3 + 8);
+typedef struct {
+    u16 first;
+    u16 last;
+    void *next;
+    CharWidths table[1];
+} FontWidth;
+
+static inline CharWidths *GetWidthEntry(FontWidth *width, u16 index) {
+    return &width->table[index - width->first];
 }
 
 static inline CharWidths *GetCharWidthsFromIndex(void *font, u16 index) {
@@ -725,11 +732,8 @@ extern "C" s8 fn_803318B0(VObj80331 *arg0) {
 
 CharWidths fn_80331900(void *arg0, u32 arg1) {
     s32 fn_80331AC0(void *, void *, u32);
-    u8 *widths;
-    void *font;
     void *node;
     s32 glyph;
-    u16 index;
 
     for (node = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10); node != NULL; node = M2C_FIELD(node, void **, 8)) {
         if ((M2C_FIELD(node, u16 *, 0) <= arg1) && (arg1 <= M2C_FIELD(node, u16 *, 2))) {
@@ -739,17 +743,7 @@ CharWidths fn_80331900(void *arg0, u32 arg1) {
     }
     glyph = 0xFFFF;
 found:
-    index = (u16) glyph != 0xFFFF ? glyph : M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2);
-    font = M2C_FIELD(arg0, void **, 0x14);
-    for (node = M2C_FIELD(font, void **, 0xC); node != NULL; node = M2C_FIELD(node, void **, 4)) {
-        if ((M2C_FIELD(node, u16 *, 0) <= index) && (index <= M2C_FIELD(node, u16 *, 2))) {
-            widths = (u8 *) node + (index - M2C_FIELD(node, u16 *, 0)) * 3 + 8;
-            goto done;
-        }
-    }
-    widths = (u8 *) font + 4;
-done:
-    return *(CharWidths *) widths;
+    return *GetCharWidthsFromIndex(arg0, (u16) glyph != 0xFFFF ? glyph : M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2));
 }
 
 void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
