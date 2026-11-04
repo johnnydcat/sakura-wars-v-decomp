@@ -827,7 +827,7 @@ void fn_80393700(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3,
 s32 fn_80393784(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 farg8) {
     typedef struct { f32 f[9]; s32 i[3]; } Params;
     M2C_UNK fn_80393404(s32, Params *, s32, s32);
-    extern s32 lbl_8056DE40;
+    extern s32 lbl_8056DE40[5];
     Params params;
 
     params.i[0] = arg0;
@@ -842,7 +842,7 @@ s32 fn_80393784(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f
     params.f[6] = farg6;
     params.f[7] = farg7;
     params.f[8] = farg8;
-    fn_80393404(lbl_8056DE40, &params, 1, 0);
+    fn_80393404(lbl_8056DE40[0], &params, 1, 0);
     return 1;
 }
 
