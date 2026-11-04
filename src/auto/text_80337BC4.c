@@ -1,5 +1,16 @@
 /* Functions from 0x80337BC4 to 0x80365A94, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct DelObj : ObjBase {
+    virtual ~DelObj();
+};
+extern "C" void fn_80362FC4(void *, void *);
+extern "C" void fn_80372F2C(void *);
+#pragma cplusplus reset
+
 typedef struct ListNode {
     s32 prev;
     s32 next;
