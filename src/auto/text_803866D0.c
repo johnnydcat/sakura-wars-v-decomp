@@ -7547,6 +7547,7 @@ s32 fn_803ACD20(s32 arg0, s32 size) {
     rep->data[0] = 0;
     return (s32)rep;
 }
+#pragma pop
 
 s32 fn_803ACD98(s32 arg0, const void *data, s32 size, s32 reserve) {
     M2C_UNK fn_8037CF7C(s32, M2C_UNK);
