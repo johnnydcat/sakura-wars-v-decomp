@@ -5880,3 +5880,23 @@ s32 fn_803AF3A8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
 
+void *fn_803AF3B0(void *arg0, s32 arg1) {
+    M2C_UNK fn_803AEDE8(void *);
+    s32 fn_8021C530(u8 *, s32);
+    extern u8 *lbl_8056FC10;
+    u8 *p;
+    u8 *s;
+
+    for (p = M2C_FIELD(arg0, u8 **, 0x18); p != NULL; p = M2C_FIELD(p, u8 **, 0x18)) {
+        s = M2C_FIELD(p, u8 **, 8);
+        if ((s != NULL ? M2C_FIELD(s, s32 *, 4) : 0) == 0) {
+            fn_803AEDE8(p + 8);
+        }
+        s = M2C_FIELD(p, u8 **, 8);
+        if (fn_8021C530(s != NULL ? s + 0xC : lbl_8056FC10, arg1) == 0) {
+            break;
+        }
+    }
+    return p;
+}
+
