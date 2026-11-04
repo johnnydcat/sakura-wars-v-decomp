@@ -131,25 +131,61 @@ void fn_80214B98(void) {
 
 }
 
+static inline void Send_80214E88(void *p) {
+    M2C_UNK fn_80214BA0(void *, s32, s32);
+
+    fn_80214BA0(p, 4, 1);
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
+}
+
 void fn_80214B9C(void) {
 
+}
+
+s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
+    u8 *dst = arg0;
+    u32 v;
+    s32 i;
+
+    if (dir != 0) {
+        v = 0;
+        for (i = 0; i < len; i++) {
+            v |= ((u8 *) arg0)[i] << ((3 - i) * 8);
+        }
+        *(volatile u32 *)0xCD006838 = v;
+    }
+    *(volatile u32 *)0xCD006834 = (dir << 2) | 1 | ((len - 1) << 4);
+    do {
+        v = *(volatile u32 *)0xCD006834;
+    } while (v & 1);
+    if (dir == 0) {
+        v = *(volatile u32 *)0xCD006838;
+        for (i = 0; i < len; i++) {
+            *dst = v >> ((3 - i) * 8);
+            dst++;
+        }
+    }
+    return 1;
 }
 
 void fn_80214E88(void) {
     M2C_UNK __OSMaskInterrupts(s32);
     M2C_UNK fn_80214BA0(void *, s32, s32);
+    void *base;
     s32 spC;
     s32 sp8;
 
     __OSMaskInterrupts(0x18000);
     while ((*(volatile u32 *)0xCD006834 & 1) == 1) {
     }
-    *(volatile u32 *)0xCD006828 = 0;
+    base = (void *)0xCD000000;
+    M2C_FIELD(base, volatile u32 *, 0x6828) = 0;
     spC = 0xB4000000;
     sp8 = 0xD4000000;
-    *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
+    M2C_FIELD(base, volatile u32 *, 0x6828) = (M2C_FIELD(base, volatile u32 *, 0x6828) & 0x405) | 0xC0;
     fn_80214BA0(&spC, 4, 1);
-    while (*(volatile u32 *)0xCD006834 & 1) {
+    while (M2C_FIELD(base, volatile u32 *, 0x6834) & 1) {
     }
     fn_80214BA0(&sp8, 4, 1);
     while (*(volatile u32 *)0xCD006834 & 1) {
