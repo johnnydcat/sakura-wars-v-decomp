@@ -2307,6 +2307,19 @@ void fn_80313C20(u32 arg0, u32 arg1) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+void fn_80313C60(u32 arg0, u32 arg1) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 reg = M2C_FIELD(gx, u32 *, 0x7C);
+
+    reg = __rlwimi(reg, arg0, 8, 16, 23);
+    reg = __rlwimi(reg, arg1, 19, 10, 12);
+    M2C_FIELD(gx, u32 *, 0x7C) = reg;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x7C);
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80313CA0(u32 arg0, u32 arg1, u32 arg2) {
     extern void *__GXData;
     struct {
