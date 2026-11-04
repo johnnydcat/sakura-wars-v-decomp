@@ -1094,7 +1094,7 @@ TRKMessageBuffer *TRKGetBuffer(u32 index) {
     TRKMessageBuffer *buffer;
 
     buffer = NULL;
-    if (index < 3) {
+    if (index <= 2) {
         buffer = &lbl_8044C5A0[index];
     }
     return buffer;
