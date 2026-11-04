@@ -127,6 +127,7 @@ void fn_801D1F3C(void *arg0) {
     }
 }
 
+#pragma dont_inline on
 void fn_801D1FD8(void *arg0) {
     void fn_801D1CD4(void *);
     void fn_8009429C(void *, s32 *);
@@ -137,4 +138,5 @@ void fn_801D1FD8(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
+#pragma dont_inline reset
 
