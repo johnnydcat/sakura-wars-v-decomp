@@ -896,6 +896,17 @@ void fn_8036C820(void *arg0, s32 arg1) {
     }
 }
 
+s32 fn_8036C840(void *arg0) {
+    void *p;
+    s32 count;
+
+    count = 0;
+    for (p = M2C_FIELD(arg0, void **, 0x1C); p != NULL; p = M2C_FIELD(p, void **, 0x18)) {
+        count++;
+    }
+    return count;
+}
+
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8035F3D4(void *, s32);
 extern "C" M2C_UNK fn_8000D810(void *);
