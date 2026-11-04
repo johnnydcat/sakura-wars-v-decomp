@@ -1489,6 +1489,40 @@ void fn_80302E50(u32 arg0) {
     *(volatile u16 *)0xCC005002 = (u16)arg0;
 }
 
+void fn_80302E70(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK OSRegisterVersion(s32);
+    M2C_UNK __OSSetInterruptHandler(M2C_UNK, void *);
+    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
+    void fn_803030B0(s32 arg0, ...);
+    extern void fn_80303100();
+    extern u8 lbl_80420008[];
+    extern s32 lbl_8056F740;
+    extern s32 lbl_80570458;
+    extern s32 lbl_80570468;
+    extern void *lbl_80570474;
+    extern void *lbl_8057046C;
+    extern void *lbl_80570470;
+    M2C_UNK level;
+
+    fn_803030B0((s32) (lbl_80420008 + 0x48), lbl_80420008 + 0x68, lbl_80420008 + 0x74);
+    if (lbl_80570458 != 1) {
+        OSRegisterVersion(lbl_8056F740);
+        level = OSDisableInterrupts();
+        __OSSetInterruptHandler(7, fn_80303100);
+        __OSUnmaskInterrupts(0x01000000);
+        *(volatile u16 *) 0xCC00500A = (*(volatile u16 *) 0xCC00500A & ~0xA8) | 0x800;
+        *(volatile u16 *) 0xCC00500A = *(volatile u16 *) 0xCC00500A & ~0xAC;
+        lbl_80570468 = 0;
+        lbl_80570474 = NULL;
+        lbl_8057046C = NULL;
+        lbl_80570470 = NULL;
+        lbl_80570458 = 1;
+        OSRestoreInterrupts(level);
+    }
+}
+
 s32 fn_80302F30(void) {
     extern s32 lbl_80570458;
     return lbl_80570458;
