@@ -714,6 +714,29 @@ extern "C" void fn_8032AC70(VNode8032A *arg0, s32 arg1) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8032AD00(void *arg0, s32 arg1) {
+    struct It { void *p; } it, end;
+    VObj80326 *child;
+
+    it.p = M2C_FIELD(arg0, void **, 0x20);
+    end.p = (u8 *) arg0 + 0x20;
+    while (it.p != end.p) {
+        if (M2C_FIELD(it.p, u8 *, 0xE) == 0) {
+            M2C_FIELD(it.p, Handler **, 8)->v4(M2C_FIELD(it.p, u16 *, 0xC), arg0);
+        }
+        it.p = M2C_FIELD(it.p, void **, 0);
+    }
+    if ((M2C_FIELD(arg0, u8 *, 0xCF) & 1) || !(arg1 & 1)) {
+        child = M2C_FIELD(arg0, VObj80326 **, 0x28);
+        if (child != NULL) {
+            child->s5();
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
