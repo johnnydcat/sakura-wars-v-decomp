@@ -12536,7 +12536,7 @@ s32 fn_80282BF8(void *arg0, s32 arg1, s32 *arg2) {
 }
 
 s32 fn_80282C1C(void *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_8028597C(void *, s32, s32 *);
+    s32 fn_8028597C();
     s32 state;
 
     state = M2C_FIELD(arg0, s32 *, 0x10);
