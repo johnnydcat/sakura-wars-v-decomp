@@ -84,6 +84,9 @@ struct VInit {
     virtual void init();
 };
 extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" s32 fn_8024F868(void *);
+extern "C" s32 fn_80250A2C(void *);
+extern "C" M2C_UNK fn_80251710(void (*)(VStream *, void *), void (*)(VStream *, void *), void *);
 extern "C" M2C_UNK fn_803B1F90(void *, s32);
 extern "C" void *fn_8000D760(s32);
 extern "C" void *fn_803B0F7C(void *, s32, f32);
@@ -755,6 +758,33 @@ void fn_803B1E60(VStream *arg0, void *arg1) {
     arg0->slot2C(arg1);
 }
 
+extern "C" u32 fn_8037EF34(u32);
+extern "C" M2C_UNK fn_8037EEDC(void *, s32, s32);
+extern "C" M2C_UNK fn_803B1ECC(void *arg0) {
+    extern u8 lbl_8043A0E0[];
+    u32 x;
+    s32 zero;
+
+    fn_803AFF10(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_8043A0E0;
+    x = fn_8037EF34(0x53464443);
+    zero = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = zero;
+    M2C_FIELD(arg0, u32 *, 0) = (((x >> 8) & 0xFF00) | (x >> 24)) | (((x << 8) & 0xFF0000) | (x << 24));
+    M2C_FIELD(arg0, s32 *, 0x24) = zero;
+    M2C_FIELD(arg0, s32 *, 0x28) = zero;
+    M2C_FIELD(arg0, s32 *, 0x2C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x7C) = zero;
+    fn_8037EEDC((u8 *) arg0 + 0x30, 0, 0x4C);
+    fn_8037EEDC((u8 *) arg0 + 0x80, 0, 0xA8);
+    M2C_FIELD(arg0, s32 *, 0x128) = zero;
+    M2C_FIELD(arg0, s32 *, 0x12C) = zero;
+    fn_8037EEDC((u8 *) arg0 + 0x130, 0, 0x21);
+    M2C_FIELD(arg0, s32 *, 0x15C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x154) = fn_803B0E04();
+    return (M2C_UNK) arg0;
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_803B2280(void *arg0) {
     if (fn_803B27F4(arg0) == 0) {
@@ -851,6 +881,37 @@ void fn_803B27B8(s32 arg0) {
     fn_803B2CF8();
     fn_803B2C28(arg0);
     fn_803B2B24(arg0);
+}
+
+s32 fn_803B2A54(void *arg0) {
+    s32 fn_8024F868(void *);
+    s32 fn_802551E0(void);
+    s32 fn_8037D034(s32, s32, s32);
+    s32 size;
+    s32 heap;
+    s32 ptr;
+
+    size = fn_8024F868((char *) arg0 + 0x30);
+    if (((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x24))(arg0, size) == 0) {
+        M2C_FIELD(arg0, s32 *, 0x4C) = size;
+        ptr = ((s32 (*)(void *, s32, s32)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x28))(arg0, size, 0x40);
+        M2C_FIELD(arg0, s32 *, 0x48) = ptr;
+        if (ptr == 0) {
+            return 0;
+        }
+    }
+    heap = 0;
+    if (M2C_FIELD(arg0, s32 *, 0x24) == 1) {
+        heap = fn_802551E0();
+    }
+    if (heap != 0) {
+        ptr = fn_8037D034(heap, 0x40, 0);
+        M2C_FIELD(arg0, s32 *, 0x28) = ptr;
+        if (ptr == 0) {
+            return 0;
+        }
+    }
+    return 1;
 }
 
 #pragma cplusplus on
