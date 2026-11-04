@@ -2234,13 +2234,13 @@ s32 fn_800D9CCC(void) {
 }
 
 u32 fn_800D9CD8(u32 arg0) {
-    u32 temp_r3;
+    u32 hours;
 
-    temp_r3 = (arg0 / 60) / 60;
-    if (temp_r3 > 0x63U) {
-        return 0x63U;
+    hours = (arg0 / 60) / 60;
+    if (hours > 0x63U) {
+        hours = 0x63U;
     }
-    return temp_r3;
+    return hours;
 }
 
 u32 fn_800D9D00(u32 arg0) {
