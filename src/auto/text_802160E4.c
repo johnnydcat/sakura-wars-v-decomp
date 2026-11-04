@@ -36,7 +36,7 @@ TRKMessageBuffer *TRKGetBuffer(u32 index);
 
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
-    /* 0x04 */ volatile s32 arg;
+    /* 0x04 */ s32 arg;
 } HookCallback;
 
 static inline void HookCallback_Invoke(HookCallback *cb) {
