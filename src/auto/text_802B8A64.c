@@ -1261,6 +1261,35 @@ s32 fn_80309200(s32 arg0, DVDQueue *arg1) {
     return 1;
 }
 
+DVDQueue *fn_80309270(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern DVDQueue WaitingQueue_804E5EB0[4];
+    M2C_UNK level;
+    u32 i;
+    DVDQueue *q;
+    DVDQueue *block;
+
+    level = OSDisableInterrupts();
+    q = WaitingQueue_804E5EB0;
+    for (i = 0; i < 4; i++, q++) {
+        if (q->next != q) {
+            OSRestoreInterrupts(level);
+            level = OSDisableInterrupts();
+            q = &WaitingQueue_804E5EB0[i];
+            block = q->next;
+            q->next = block->next;
+            block->next->prev = q;
+            OSRestoreInterrupts(level);
+            block->next = NULL;
+            block->prev = NULL;
+            return block;
+        }
+    }
+    OSRestoreInterrupts(level);
+    return NULL;
+}
+
 s32 fn_8030A080(void) {
     extern s32 FatalFunc_80570548;
     return FatalFunc_80570548 != 0;
@@ -1657,6 +1686,21 @@ void fn_803140A0(u32 arg0) {
     M2C_FIELD(gx, u32 *, 0x24C) &= ~0x3000;
 }
 
+void fn_803140C0(u32 arg0) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 reg;
+
+    reg = M2C_FIELD(gx, u32 *, 0x23C);
+    reg = __rlwimi(reg, arg0, 0, 31, 31);
+    reg = __rlwimi(reg, arg0, 0, 30, 30);
+    M2C_FIELD(gx, u32 *, 0x23C) = reg;
+    reg = M2C_FIELD(gx, u32 *, 0x24C);
+    reg = __rlwimi(reg, arg0, 0, 31, 31);
+    reg = __rlwimi(reg, arg0, 0, 30, 30);
+    M2C_FIELD(gx, u32 *, 0x24C) = reg;
+}
+
 void fn_80314430(s32 arg0) {
     extern void *__GXData;
     ((struct { u8 pad[0x23C]; u32 a : 23; u32 b : 2; u32 c : 7; } *)__GXData)->b = arg0;
@@ -1931,9 +1975,11 @@ void *fn_80318B20(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_80318B60(VNode *arg0, void *arg1) {
     extern s32 lbl_804E71A8[];
+    void *t;
 
     lbl_804E71A8[0] = 0;
-    arg0->v21(M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
+    t = M2C_FIELD(arg1, void **, 0x10);
+    arg0->v21((u8 *) t + 0x10);
 }
 
 extern "C" void fn_80318B90(VNode *arg0, void *arg1) {
@@ -2001,6 +2047,20 @@ s32 fn_80319670(void) {
 
 void fn_80319680(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = arg1;
+}
+
+void fn_80319B00(void *arg0) {
+    M2C_UNK fn_802C2ED0(s32, s32);
+    M2C_UNK fn_802C2F60(s32, s32);
+    M2C_UNK fn_802C3C90(s32, M2C_UNK, M2C_UNK);
+
+    fn_802C3C90(M2C_FIELD(arg0, s32 *, 0), 1, 0);
+    fn_802C7410(0);
+    fn_802C2ED0(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 0x24));
+    fn_802C7410(1);
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    fn_802C2F60(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 0x28));
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
 }
 
 void fn_80319D10(void *arg0) {
