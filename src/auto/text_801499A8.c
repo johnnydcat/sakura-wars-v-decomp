@@ -1,6 +1,15 @@
 /* Functions from 0x801499A8 to 0x8014B318, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VObj801499A8 {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3(s32);
+};
+#pragma cplusplus reset
+
 void fn_801499A8(s32 arg0) {
     M2C_UNK fn_80147E80(s32);
     fn_80147E80(arg0 - 0x34);
