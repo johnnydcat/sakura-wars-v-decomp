@@ -6777,20 +6777,6 @@ M2C_UNK fn_80244D70(void) {
     }
 }
 
-M2C_UNK fn_80244ED8(s32 arg0) {
-    void fn_80249920(s32, M2C_UNK, s32, s32);
-    extern MsgHook lbl_80460F58[];
-    extern u8 lbl_80460E58[];
-
-    if (arg0 == 0) {
-        lbl_80460F58->func(lbl_80460F58->arg, NULL);
-    } else {
-        fn_80249920((s32) lbl_80460E58, 0x100, arg0, 0xFF);
-        if (lbl_80460F58->func != NULL) {
-            lbl_80460F58->func(lbl_80460F58->arg, lbl_80460E58);
-        }
-    }
-}
 
 M2C_UNK fn_802451B4(M2C_UNK arg0, s32 arg1) {
     extern const u8 lbl_803CE0E0[440];
@@ -10479,6 +10465,22 @@ void fn_8026FA78(s32 arg0) {
 
 s32 fn_8026FA84(void) {
     return 0;
+}
+
+void fn_8026FA8C(void) {
+    s32 fn_80241950(s32, s32);
+    s32 fn_80242770(s32, s32, s32);
+    extern s32 lbl_804761A8;
+    extern s32 lbl_804761AC;
+    u8 sp8[8];
+    void **p;
+
+    p = (void **) fn_80242770((s32) sp8, 8, 0);
+    lbl_804761A8 = M2C_FIELD(*p, s32 (**)(void *), 0x10)(p);
+    M2C_FIELD(*p, void (**)(void *), 0xC)(p);
+    p = (void **) fn_80241950((s32) sp8, 8);
+    lbl_804761AC = M2C_FIELD(*p, s32 (**)(void *), 0x10)(p);
+    M2C_FIELD(*p, void (**)(void *), 0xC)(p);
 }
 
 void fn_8026FB2C(void *arg0) {
