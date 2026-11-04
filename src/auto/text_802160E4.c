@@ -1057,6 +1057,17 @@ s32 TRKInitializeMessageBuffers(void) {
     return 0;
 }
 
+TRKMessageBuffer *TRKGetBuffer(u32 index) {
+    extern TRKMessageBuffer lbl_8044C5A0[3];
+    TRKMessageBuffer *buffer;
+
+    buffer = NULL;
+    if (index < 3) {
+        buffer = &lbl_8044C5A0[index];
+    }
+    return buffer;
+}
+
 s32 fn_80226928(void *arg0, u32 arg1) {
     s32 var_r5;
 
@@ -5485,11 +5496,11 @@ s32 fn_80274DEC(void *arg0) {
 
 #pragma dont_inline on
 s32 fn_80274EA8(void *arg0, s32 *arg1, u32 arg2) {
+    s32 *var_r31;
     void *temp_r30;
     s32 var_r29;
-    s32 *var_r31;
-    u32 temp_r0;
     s32 var_r28;
+    u32 temp_r0;
 
     temp_r30 = *M2C_FIELD(arg0, void ***, 0x2068);
     if (temp_r30 == NULL) {
