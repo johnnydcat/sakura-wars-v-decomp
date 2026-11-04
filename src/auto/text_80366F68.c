@@ -2666,6 +2666,40 @@ void fn_8036D040(s32 arg0) {
     fn_8036D058(arg0, 1, 5);
 }
 
+void fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
+    void *fn_80362AA4(s32, s32, s32);
+    s32 fn_80372F34(s32);
+    void fn_803914A0(s32, s32);
+    void fn_80392908(s32);
+    s32 fn_8036D154(void *, s32);
+    extern s32 lbl_805709A0;
+    s32 temp_r31;
+    s32 temp_r30;
+    void *temp_r3;
+
+    temp_r31 = lbl_805709A0;
+    if (arg0 == 0) {
+        return;
+    }
+    temp_r30 = fn_80372F34(0x54);
+    if (temp_r30 == 0) {
+        return;
+    }
+    Sound_start(temp_r30, 0x13, arg1);
+    fn_803914A0(temp_r30, arg0);
+    fn_80392908(temp_r30);
+    M2C_FIELD(temp_r31, s32 *, 0x124) = 1;
+    M2C_FIELD(temp_r30, s32 *, 0x48) = M2C_FIELD(temp_r31, s32 *, 0x120);
+    M2C_FIELD(temp_r30, s32 *, 0x50) = 0;
+    M2C_FIELD(temp_r30, s32 *, 0x4C) = M2C_FIELD(temp_r31, s32 *, 0x20);
+    temp_r3 = fn_80362AA4(temp_r31, 7, 2);
+    if (temp_r3 == NULL) {
+        return;
+    }
+    M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), void **, 4) = fn_8036D154;
+    M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), s32 *, 0) = temp_r30;
+}
+
 s32 fn_8036D154(void *arg0, s32 arg1) {
     M2C_UNK fn_80362D40(s32, s32);
     M2C_UNK fn_80362DC8(s32, s32, s32);
@@ -5622,6 +5656,53 @@ void fn_80376478(void *arg0, u32 arg1) {
     M2C_FIELD(arg0, u8 *, 6) = 0;
 }
 
+M2C_UNK fn_803766E8(void *arg0, void *arg1, s32 arg2) {
+    u8 *p;
+    u32 offset;
+    s32 remaining;
+    u32 v;
+    u32 delta;
+    u8 c;
+
+    if (arg0 == NULL || arg1 == NULL) {
+        return 0;
+    }
+    v = *(u32 *)arg1;
+    p = (u8 *)arg1 + 4;
+    offset = 0;
+    remaining = (((v >> 8) & 0xFF00) | (v >> 24) | ((v << 8) & 0xFF0000) | (v << 24)) - 4;
+    while (remaining != 0 && (c = *p) != 0) {
+        switch (c & 0xC0) {
+        case 0x40:
+            delta = c & 0x3F;
+            remaining -= 1;
+            p += 1;
+            break;
+        case 0x80:
+            delta = ((c & 0x3F) << 8) | p[1];
+            remaining -= 2;
+            p += 2;
+            break;
+        case 0xC0:
+            delta = ((c & 0x3F) << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+            remaining -= 4;
+            p += 4;
+            break;
+        default:
+            continue;
+        }
+        offset += delta << 2;
+        v = *(u32 *)((u8 *)arg0 + offset);
+        v = ((v >> 8) & 0xFF00) | (v >> 24) | ((v << 8) & 0xFF0000) | (v << 24);
+        if (arg2 != 0) {
+            *(u32 *)((u8 *)arg0 + offset) = v + (u32)arg0;
+        } else {
+            *(u32 *)((u8 *)arg0 + offset) = v - (u32)arg0;
+        }
+    }
+    return 1;
+}
+
 void fn_803767E8(void *arg0, void *arg1) {
     M2C_UNK fn_803766E8(void *, void *, s32);
     fn_803766E8(arg0, arg1, 1);
@@ -6137,6 +6218,25 @@ M2C_UNK fn_80379DBC(void *fmt, ...) {
     char buf[0x200];
 
     if (lbl_80510670[2] >= 1) {
+        sprintf(buf, lbl_803DA0B8 + 0xF, 0);
+        fn_80379BA0((s32) (buf + strlen((s32) buf) - 9));
+        __builtin_va_info(&ap);
+        fn_8021AC84(buf, fmt, ap);
+        fn_80379BA0((s32) buf);
+        fn_80379BA0((s32) (lbl_803DA0B8 + 0xD));
+    }
+}
+
+M2C_UNK fn_80379EB8(void *fmt, ...) {
+    M2C_UNK fn_8021AC84(char *, void *, va_list);
+    M2C_UNK sprintf(char *, const char *, ...);
+    s32 strlen(s32);
+    extern s32 lbl_80510670[];
+    extern const char lbl_803DA0B8[];
+    va_list ap;
+    char buf[0x200];
+
+    if (lbl_80510670[2] >= 2) {
         sprintf(buf, lbl_803DA0B8 + 0xF, 0);
         fn_80379BA0((s32) (buf + strlen((s32) buf) - 9));
         __builtin_va_info(&ap);
