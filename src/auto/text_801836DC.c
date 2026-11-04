@@ -6934,6 +6934,17 @@ extern "C" void fn_801B4074(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     }
 }
+
+extern "C" void fn_801B4100(void *arg0, s32 arg1, s32 arg2) {
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+        if (arg1 < 0 || arg1 == M2C_FIELD(p, s32 *, 0xEC)) {
+            ((ChildVt *) ((u8 *) p + 0x14))->s6(arg2);
+        }
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
