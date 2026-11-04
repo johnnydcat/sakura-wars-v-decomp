@@ -1389,6 +1389,7 @@ extern "C" void fn_80187F24(void *arg0) {
     fn_8000ECA8(lbl_803C21B0 + 0x48);
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
+#pragma cplusplus reset
 
 void fn_80187FA8(void *arg0) {
     void *temp_r4;
