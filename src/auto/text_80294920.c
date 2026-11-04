@@ -321,11 +321,13 @@ void fn_802963D0(void *arg0, u16 *arg1) {
 }
 
 void fn_80296F90(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u16 *, 8) = 0x8000;
+    u32 x = 0x8000;
+
+    M2C_FIELD(arg0, u16 *, 8) = x;
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, u8 *, 0xC) = 1;
-    M2C_FIELD(arg0, u16 *, 0xE) = M2C_FIELD(arg0, u16 *, 8);
+    M2C_FIELD(arg0, s8 *, 0xC) = 1;
+    M2C_FIELD(arg0, u16 *, 0xE) = x;
     M2C_FIELD(arg0, u16 *, 0xA) = 0;
 }
 
@@ -516,7 +518,7 @@ void fn_80298930(void *arg0, s8 arg1, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x18) = farg0;
 }
 
-void fn_80298940(void *arg0, s8 arg1) {
+void fn_80298940(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0x1D) = arg1;
 }
 
