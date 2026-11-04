@@ -16,14 +16,6 @@ struct VChild {
 };
 #pragma cplusplus reset
 
-static inline u32 Flags_Test(void *arg0, u32 mask) {
-    return M2C_FIELD(arg0, u32 *, 4) & mask;
-}
-
-static inline void Flags_Clear(void *arg0, u32 mask) {
-    M2C_FIELD(arg0, u32 *, 4) &= ~mask;
-}
-
 typedef struct Elem14 {
     u8 pad[0x14];
 } Elem14;
@@ -2522,6 +2514,42 @@ s32 fn_800C3328(void *arg0, s32 arg1, u32 arg2) {
 
     fn_8037D40C(arg1, info, 0);
     return arg2 < M2C_FIELD(info, u32 *, 0x18);
+}
+
+void fn_800C3374(void *arg0, s32 arg1, s32 arg2) {
+    extern s32 lbl_803ECAB0[3];
+    extern s32 lbl_803ECABC[3];
+
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 **, 0x10) = lbl_803ECAB0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 **, 0x38) = lbl_803ECABC;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    M2C_FIELD(arg0, s32 **, 0x64) = lbl_803ECABC;
+    M2C_FIELD(arg0, s32 *, 0) = 0x464C5341;
+    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x20) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0xCC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD0) = 0;
+    M2C_FIELD(arg0, u8 *, 0xA0) = 0;
+    M2C_FIELD(arg0, u8 *, 0x80) = 0;
+    M2C_FIELD(arg0, void **, 0x50) = (u8 *) arg0 + 0x54;
+    M2C_FIELD(arg0, void **, 0x78) = (u8 *) arg0 + 0x28;
+    M2C_FIELD(arg0, s32 *, 0xD4) = 2;
+    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC8) = 0;
 }
 
 void *fn_800C3420(void *arg0, s32 arg1) {
