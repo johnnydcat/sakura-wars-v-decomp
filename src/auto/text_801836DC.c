@@ -3670,13 +3670,13 @@ extern "C" void fn_801A2C50(void *arg0) {
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000)) {
         for (i = 0; i < 2; i++) {
-            p = ((ActorVt **) ((u8 *) arg0 + 0x34))[i];
+            p = ((ActorVt **) arg0)[i + 0x34 / 4];
             if (p != NULL) {
                 flags = M2C_FIELD(p, s32 *, 4);
                 if ((!(flags & 0x80000000) && !(flags & 0x10000000)) || (flags & 0x40000000)) {
                     if (p != NULL) {
                         p->v11();
-                        ((ActorVt **) ((u8 *) arg0 + 0x34))[i] = 0;
+                        ((ActorVt **) arg0)[i + 0x34 / 4] = 0;
                     }
                 }
             }
