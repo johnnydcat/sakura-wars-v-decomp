@@ -2205,20 +2205,17 @@ void fn_800174E4(void) {
     }
 }
 
-void *fn_800175B8(void *arg0, s32 arg1) {
-    M2C_UNK fn_80367624();
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    extern u8 lbl_803DFDC8[];
-    extern void *lbl_8056FD50;
-    void *temp_r0;
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80367624();
+extern "C" u8 lbl_803DFDC8[];
+extern "C" void *lbl_8056FD50;
+extern "C" void *fn_800175B8(void *arg0, s32 arg1) {
+    DelObj10 *child;
 
     if (arg0 != NULL) {
-        temp_r0 = M2C_FIELD(arg0, void **, 0x48);
+        child = M2C_FIELD(arg0, DelObj10 **, 0x48);
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFDC8;
-        if (temp_r0 != NULL) {
-            (*(void (**)(void *, s32))(M2C_FIELD(temp_r0, u8 **, 0x10) + 8))(temp_r0, 1);
-        }
+        delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
         fn_80367624();
         if (lbl_8056FD50 == arg0) {
@@ -2231,7 +2228,7 @@ void *fn_800175B8(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma cplusplus reset
 void fn_800177A8(void) {
 
 }
