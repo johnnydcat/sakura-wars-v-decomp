@@ -28,25 +28,40 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
     extern Init8009 lbl_803B8778[];
     s32 i;
     s32 j;
+    s32 off;
     u8 *p;
     void *obj;
+    Elem8009 *d;
+    Init8009 *e;
 
     fn_80093C3C(arg0, arg1, 0x101);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EAA08;
     if (lbl_8056FE18 == NULL) {
         lbl_8056FE18 = arg0;
     }
+    off = 0;
     for (i = 0; i < 2; i++) {
         obj = fn_8000D760(0x218);
         if (obj != NULL) {
             obj = fn_8001480C(obj, 0);
         }
-        p = (u8 *) arg0 + i * 0x1C;
+        p = (u8 *) arg0 + off;
         M2C_FIELD(p, void **, 0x94) = obj;
         M2C_FIELD(obj, const void **, 0x1B0) = lbl_803B86E8;
+        e = lbl_803B8778;
         for (j = 0; j < 6; j++) {
-            M2C_FIELD(p, Obj8009 **, 0x94)->slots[lbl_803B8778[j].idx].e = lbl_803B8778[j].e;
+            d = &M2C_FIELD(p, Obj8009 **, 0x94)->slots[lbl_803B8778[j].idx].e;
+            d->v[0] = e->e.v[0];
+            d->v[1] = e->e.v[1];
+            d->v[2] = e->e.v[2];
+            d->v[3] = e->e.v[3];
+            d->a.y = e->e.a.y;
+            d->a.x = e->e.a.x;
+            d->b.y = e->e.b.y;
+            d->b.x = e->e.b.x;
+            e++;
         }
+        off += 0x1C;
         M2C_FIELD(p, s32 *, 0x98) = 2;
         M2C_FIELD(p, s32 *, 0x9C) = 2;
         M2C_FIELD(p, f32 *, 0xA0) = lbl_80571A50;
