@@ -1,6 +1,21 @@
 /* Functions from 0x80070DA4 to 0x800746D4, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Iter80073 {
+    void *vtable;
+    u8 unk4[8];
+    u8 unkC[4];
+    s32 unk10;
+    u8 pad[0xC];
+} Iter80073;
+
+void fn_803AD000(Iter80073 *);
+void fn_803AD01C(Iter80073 *, s32);
+void fn_803AD05C(Iter80073 *, void *);
+void fn_803AD110(Iter80073 *, s32);
+s32 fn_8021C530(void *, void *);
+extern u8 lbl_80439F78[];
+
 void *fn_80070DF8(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
