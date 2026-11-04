@@ -306,24 +306,24 @@ void fn_8000D204(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x44) = arg1;
 }
 
-void *fn_8000D224(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *fn_8000D224(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800177E8(void *);
     void fn_8000D2C8(void *);
     s32 fn_80012054(s32);
     extern u8 lbl_803DE048[];
 
     fn_800177E8(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DE048;
+    arg0->unk10 = lbl_803DE048;
     fn_8000D2C8(arg0);
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x40) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    memset((u8 *) arg0 + 0x58, 0, 0xC);
-    ((s32 *) arg0)[0x16] = fn_80012054(arg3);
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0x80000;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x80000000);
+    arg0->unk34 = 0;
+    arg0->unk38 = 0;
+    arg0->unk3C = arg2;
+    arg0->unk40 = arg3;
+    arg0->unk64 = 0;
+    memset(&arg0->unk58, 0, sizeof(Unk8000D224Sub));
+    arg0->unk58.unk0 = fn_80012054(arg3);
+    arg0->unk58.unk4 = 0x80000;
+    arg0->unk4 = arg0->unk4 | 0x80000000;
     return arg0;
 }
 
