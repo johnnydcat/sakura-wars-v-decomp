@@ -2210,7 +2210,14 @@ s32 nandIsInitialized(void) {
 }
 
 static inline s32 nandIsRelativePath(const char *path) {
-    return (*path == '/') ? 0 : 1;
+    s32 ret;
+
+    if (path[0] == '/') {
+        ret = 0;
+    } else {
+        ret = 1;
+    }
+    return ret;
 }
 
 void nandGenerateAbsPath(char *absPath, const char *path) {
