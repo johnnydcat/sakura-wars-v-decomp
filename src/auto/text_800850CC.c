@@ -99,10 +99,11 @@ void fn_80089D44(void *arg0) {
     M2C_UNK fn_800943B0(s32, s32, s32 *);
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    s32 value;
+    s32 arg;
     Variant v;
     void *obj;
     s32 count;
+    s32 value;
     s32 param;
 
     param = fn_80095D1C(0x120);
@@ -113,7 +114,8 @@ void fn_80089D44(void *arg0) {
     } else {
         value = 0;
     }
-    fn_800943B0(param, 0x01201003, &value);
+    arg = value;
+    fn_800943B0(param, 0x01201003, &arg);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
