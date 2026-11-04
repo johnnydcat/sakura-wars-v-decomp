@@ -1415,6 +1415,7 @@ s32 fn_8036B10C(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+#pragma dont_inline on
 s32 fn_8036B194(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_8036AFF0(s32, u8 *, s32);
     void fn_8039E2A8(s32, s32, u8 *);
@@ -1428,6 +1429,7 @@ s32 fn_8036B194(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_8039E2A8(arg1, arg2, sp8);
     return 1;
 }
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
