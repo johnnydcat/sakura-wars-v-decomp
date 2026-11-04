@@ -363,15 +363,15 @@ void fn_80295CD0(void *arg0, u16 *arg1) {
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0x14) == 3) {
-        u16 a;
-        u16 b;
         u16 c;
-        c = arg1[2];
-        b = arg1[1];
+        u16 b;
+        u16 a;
         a = arg1[0];
-        buf[0] = a;
-        buf[1] = b;
+        b = arg1[1];
+        c = arg1[2];
         buf[2] = c;
+        buf[1] = b;
+        buf[0] = a;
     } else {
         buf[0] = 0;
         buf[1] = 0;
@@ -433,6 +433,40 @@ void fn_80296F90(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0xC) = 1;
     M2C_FIELD(arg0, u16 *, 0xE) = x;
     M2C_FIELD(arg0, u16 *, 0xA) = 0;
+}
+
+M2C_UNK fn_80297240(void *arg0, u32 arg1) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+
+    level = OSDisableInterrupts();
+    if (M2C_FIELD(arg0, void **, 0) == NULL) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    switch (arg1) {
+    case 0:
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u16 *, 0x30) = 2;
+        break;
+    case 1:
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u16 *, 0x30) = 1;
+        break;
+    case 2:
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u16 *, 0x30) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u16 *, 0x32) = 0;
+        break;
+    case 3:
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u16 *, 0x30) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u16 *, 0x32) = 1;
+        break;
+    case 4:
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u16 *, 0x30) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u16 *, 0x32) = 2;
+        break;
+    }
+    M2C_FIELD(arg0, u32 *, 4) |= 1;
+    OSRestoreInterrupts(level);
 }
 
 void *fn_802976A0(void) {
@@ -874,10 +908,9 @@ extern "C" void fn_80299DB0(VObj *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *memcpy(void *, const void *, u32);
 extern "C" void fn_80299DF0(void *arg0, void *arg1) {
-    struct W { VAlloc *p; };
     void *buf;
     s32 result;
-    W a;
+    VAlloc *a;
     s32 d;
     s32 c;
     s32 b;
@@ -887,17 +920,17 @@ extern "C" void fn_80299DF0(void *arg0, void *arg1) {
     if (buf != NULL) {
         memcpy(buf, M2C_FIELD(arg1, void **, 0xC), M2C_FIELD(arg1, u32 *, 0x10));
         z = M2C_FIELD(arg1, s32 *, 0);
-        a = *(W *)arg1;
+        a = M2C_FIELD(arg1, VAlloc **, 0);
         b = M2C_FIELD(arg1, s32 *, 4);
         c = M2C_FIELD(arg1, s32 *, 8);
         d = M2C_FIELD(arg1, s32 *, 0x10);
-        M2C_FIELD(arg0, W *, 0x1C) = a;
+        M2C_FIELD(arg0, VAlloc **, 0x1C) = a;
         M2C_FIELD(arg0, s32 *, 0x20) = b;
         M2C_FIELD(arg0, s32 *, 0x24) = c;
         M2C_FIELD(arg0, s32 *, 0x2C) = d;
         M2C_FIELD(arg0, void **, 0x28) = buf;
         if (z != 0) {
-            result = a.p->align(buf, M2C_FIELD(arg0, s32 *, 0x9C));
+            result = a->align(buf, M2C_FIELD(arg0, s32 *, 0x9C));
             if (result > 4) {
                 result = 4;
             }
