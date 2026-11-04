@@ -5440,7 +5440,9 @@ s32 fn_8002B0EC(void) {
 
 f32 fn_8002B0F4(f32 farg0, f32 farg1) {
     f32 fn_8039E128(f32);
-    return farg0 + fn_8039E128(farg1 - farg0);
+    f32 d = farg1 - farg0;
+
+    return farg0 + fn_8039E128(d);
 }
 
 #pragma dont_inline on
@@ -13119,6 +13121,23 @@ s32 fn_80061904(void *arg0) {
         fn_80061828(lbl_8056FDD4, arg0);
     }
     return 0;
+}
+
+M2C_UNK fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
+    struct Quat { f32 x, y, z, w; };
+    struct Quat sp8;
+    struct Quat sp18;
+
+    M2C_FIELD(arg2, s32 *, 0x78) = arg1;
+    sp8.x = -M2C_FIELD(arg2, f32 *, 0x60);
+    sp8.y = -M2C_FIELD(arg2, f32 *, 0x64);
+    sp8.z = -M2C_FIELD(arg2, f32 *, 0x68);
+    sp8.w = M2C_FIELD(arg2, f32 *, 0x6C);
+    sp18 = sp8;
+    M2C_FIELD(arg2, f32 *, 0x60) = sp18.x;
+    M2C_FIELD(arg2, f32 *, 0x64) = sp18.y;
+    M2C_FIELD(arg2, f32 *, 0x68) = sp18.z;
+    M2C_FIELD(arg2, f32 *, 0x6C) = sp18.w;
 }
 
 #pragma cplusplus on
