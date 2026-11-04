@@ -35,6 +35,10 @@ typedef struct FileView {
 
 void *fn_802AFB70(u8, s32, const FileHeader *);
 
+static inline u16 getVersion(const FileView *view) {
+    return M2C_FIELD(view, u16 *, 6);
+}
+
 static inline BOOL isPendingClear(void) {
     void *fn_802939F0();
 
@@ -1185,15 +1189,17 @@ f32 fn_802A6F70(s32 arg0, s32 arg1) {
 }
 
 void fn_802A6F80(s32 arg0, void *arg1) {
+    typedef struct {
+        char *p;
+    } Iter;
     s32 fn_802A7B20();
     M2C_UNK fn_802B1930(s32, s32 *, s32);
     M2C_UNK fn_802B1960(s32, s32);
     M2C_UNK fn_803519D0(s32);
     M2C_UNK fn_80351AB0(s32);
-    s32 pos;
+    Iter pos;
     s32 node;
-    char *it;
-    char *end;
+    Iter it;
     s32 a;
     s32 b;
 
@@ -1202,16 +1208,15 @@ void fn_802A6F80(s32 arg0, void *arg1) {
     fn_802B1960(arg0 + 0xC, node);
     fn_80351AB0(fn_802A7B20() + 0x354);
     fn_803519D0(fn_802A7B20() + 0x354);
-    end = (char *) arg0 + 0x10;
-    for (it = M2C_FIELD(arg0, char **, 0x10); it != end; it = *(char **) it) {
-        a = GetPriority(it - 0x100);
+    for (it = M2C_FIELD(arg0, Iter *, 0x10); (s32) it.p != arg0 + 0x10; it.p = *(char **) it.p) {
+        a = GetPriority(it.p - 0x100);
         b = GetPriority(arg1);
         if (b < a) {
             break;
         }
     }
-    pos = (s32) it;
-    fn_802B1930(arg0 + 0xC, &pos, node);
+    pos = it;
+    fn_802B1930(arg0 + 0xC, (s32 *) &pos, node);
     fn_80351AB0(fn_802A7B20() + 0x354);
 }
 
