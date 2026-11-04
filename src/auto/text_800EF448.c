@@ -9064,7 +9064,7 @@ void fn_80116CF4(s32 arg0) {
 }
 
 void fn_80116CFC(s32 arg0) {
-    M2C_UNK fn_801163AC();
+    void fn_801163AC();
     fn_801163AC(arg0 - 0x34);
 }
 
