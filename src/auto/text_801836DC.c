@@ -6905,13 +6905,13 @@ void fn_801A7298(void *arg0) {
     M2C_UNK fn_8036298C(s32, void *);
     M2C_UNK fn_8036B788(s32);
     u32 i;
-    u32 j;
-    s8 *base;
-    s8 *p;
     s8 *mtx;
     void *temp_r31;
     void *temp_r4;
+    s8 *p;
     u64 temp_r30;
+    u32 j;
+    s8 *base;
 
     i = 0;
     base = arg0;
@@ -6937,8 +6937,8 @@ void fn_801A7298(void *arg0) {
             fn_8036B788(M2C_FIELD(base, s32 *, 0x68));
         }
         j++;
-        mtx += 0x30;
         base += 4;
+        mtx += 0x30;
     } while (j < 3);
     fn_80362968(lbl_805709A0);
     temp_r31 = (void *) lbl_805709A0;
