@@ -2664,6 +2664,22 @@ void fn_8019B430(s32 arg0) {
     fn_8019B2C4(arg0 - 0x34);
 }
 
+void fn_8019B7E0(void *arg0) {
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    M2C_UNK fn_8019D048(void *);
+    M2C_UNK fn_800121F0(s32);
+    extern const char lbl_803C25B8[];
+    extern void *lbl_8056FF88;
+
+    fn_8019D048(arg0);
+    if (M2C_FIELD(arg0, s32 *, 0x68) > 0) {
+        fn_800121F0(M2C_FIELD(arg0, s32 *, 0x68));
+    }
+    lbl_8056FF88 = NULL;
+    fn_8000ECA8(lbl_803C25B8 + 0x19);
+    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+}
+
 void fn_8019B844(void *arg0) {
     void fn_8019D298();
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20000000)) {
