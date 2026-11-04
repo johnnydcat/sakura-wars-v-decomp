@@ -1617,6 +1617,30 @@ void fn_800B8900(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 0x50) = arg1;
 }
 
+s32 fn_800B8A9C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    M2C_UNK fn_800B8394(void *, s32);
+    s32 fn_8036FD00(s32);
+    f32 fn_8036FD5C(s32);
+    f32 fn_8036FD98(s32);
+    extern char lbl_803B9520[];
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x110);
+    if (p == NULL) {
+        return 0;
+    }
+    if (arg1 < 0 || arg1 >= fn_8036FD00(M2C_FIELD(p, s32 *, 0x48))) {
+        fn_8000ED4C(lbl_803B9520 + 0x46);
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x114) = arg1;
+    fn_800B8394(M2C_FIELD(arg0, void **, 0x110), arg1);
+    M2C_FIELD(arg0, f32 *, 0x120) = fn_8036FD5C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), s32 *, 0x48));
+    M2C_FIELD(arg0, f32 *, 0x124) = fn_8036FD98(M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), s32 *, 0x48));
+    return 1;
+}
+
 s32 fn_800B8B4C(void *arg0) {
     s32 fn_8036FD00(s32);
     void *p;
