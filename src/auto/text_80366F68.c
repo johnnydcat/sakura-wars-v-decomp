@@ -2266,6 +2266,7 @@ void fn_8037CEB0(void) {
     fn_80351AB0((s32) &lbl_80510680);
 }
 
+#pragma dont_inline on
 #pragma use_lmw_stmw on
 u32 fn_8037CEBC(u8 *arg0, u32 arg1, u8 arg2, u8 arg3) {
     s32 fn_8037D184(void *, s32);
@@ -2288,6 +2289,7 @@ u32 fn_8037CEBC(u8 *arg0, u32 arg1, u8 arg2, u8 arg3) {
     return arg1;
 }
 #pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 void fn_8037CF54(s32 arg0) {
     extern s32 lbl_80570A88;
@@ -3148,6 +3150,10 @@ void fn_8038296C(void) {
 
     lbl_80570AAC = 0;
     lbl_80570AA8 = 0;
+}
+
+u64 fn_80382C3C(void) {
+    return *(u32 *) 0x800000F8 >> 2;
 }
 
 u64 fn_80382C50(void) {
