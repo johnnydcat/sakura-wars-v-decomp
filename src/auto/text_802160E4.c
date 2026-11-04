@@ -54,7 +54,15 @@ typedef struct MslFile {
     /* 0x24 */ u8 *buffer_ptr;
     /* 0x28 */ u8 unk28[0xC];
     /* 0x34 */ s32 buffer_pos;
+    /* 0x38 */ u8 unk38[0x14];
+    /* 0x4C */ struct MslFile *next_file;
 } MslFile;
+
+typedef struct FragmentInfo {
+    /* 0x0 */ s32 exception_info;
+    /* 0x4 */ s32 toc;
+    /* 0x8 */ s32 active;
+} FragmentInfo;
 
 typedef struct DBCommTable {
     /* 0x00 */ void *unk0;
@@ -3603,6 +3611,30 @@ void fn_802475DC(void) {
             p += 0xE4;
         }
         memset(lbl_80461350, 0, 0xE40);
+    }
+}
+
+void fn_80247660(u32 arg0) {
+    typedef struct Entry {
+        u8 pad0[8];
+        u32 handle[2];
+        u8 pad10[0xD4];
+    } Entry;
+    M2C_UNK fn_80344220(u32);
+    extern u8 lbl_80461350[];
+    s32 i;
+    s32 j;
+    Entry *e;
+
+    for (i = 0; i < 0x10; i++) {
+        for (j = 0; j < 2; j++) {
+            if (arg0 == ((Entry *)lbl_80461350)[i].handle[j]) {
+                e = (Entry *)((u32 *)((Entry *)lbl_80461350 + i) + j);
+                fn_80344220(e->handle[0]);
+                e->handle[0] = 0;
+                return;
+            }
+        }
     }
 }
 
