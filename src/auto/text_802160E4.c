@@ -1660,6 +1660,20 @@ void EnableMetroTRKInterrupts(void) {
     fn_802257E8();
 }
 
+#pragma push
+#pragma auto_inline off
+s32 TRKInitializeTarget(void) {
+    s32 fn_80228114();
+    extern u8 gTRKState[164];
+    extern s32 lbl_805700A8;
+    u8 *state = gTRKState;
+    M2C_FIELD(state, s32 *, 0x98) = 1;
+    M2C_FIELD(state, s32 *, 0x8C) = fn_80228114();
+    lbl_805700A8 = 0xE0000000;
+    return 0;
+}
+#pragma pop
+
 #pragma dont_inline on
 void fn_80225588(void) {
     M2C_UNK OSResetSystem(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -7181,28 +7195,28 @@ void fn_8026FB2C(void *arg0) {
 
 }
 
-void fn_8027000C(Unk74Sub *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
-    Unk74Sub *p;
+void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
+    void *temp_r8;
 
-    p = &arg0[arg3];
-    p->unk0 = 2;
-    p->unk4 = arg2[arg3] != 0;
-    p->unk8 = 0;
-    p->unkC[0].unk0 = 0;
-    p->unkC[4].unk0 = 9;
-    p->unkC[4].unk4 = 9;
-    p->unkC[0].unk4 = arg1[arg3];
-    p->unkC[0].unk8 = arg2[arg3];
-    p->unkC[0].unkC = 0;
-    p->unkC[1].unk0 = 0;
-    p->unkC[1].unk4 = 0;
-    p->unkC[1].unk8 = 0;
-    p->unkC[1].unkC = 0;
-    p->unkC[2].unk0 = 0;
-    p->unkC[2].unk4 = 0;
-    p->unkC[2].unk8 = 0;
-    p->unkC[2].unkC = 0;
-    p->unkC[3].unk0 = 0;
+    temp_r8 = (u8 *) arg0 + (arg3 * 0x74);
+    M2C_FIELD(temp_r8, s32 *, 0x0) = 2;
+    M2C_FIELD(temp_r8, s32 *, 0x4) = arg2[arg3] != 0;
+    M2C_FIELD(temp_r8, s32 *, 0x8) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0xC) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x4C) = 9;
+    M2C_FIELD(temp_r8, s32 *, 0x50) = 9;
+    M2C_FIELD(temp_r8, s32 *, 0x10) = arg1[arg3];
+    M2C_FIELD(temp_r8, s32 *, 0x14) = arg2[arg3];
+    M2C_FIELD(temp_r8, s32 *, 0x18) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x1C) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x20) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x24) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x28) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x2C) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x30) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x34) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x38) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x3C) = 0;
 }
 
 s32 fn_8027023C(Unk74Owner *arg0) {
