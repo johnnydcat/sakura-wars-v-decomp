@@ -1700,6 +1700,13 @@ void fn_80317BF0(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xC) = var_f0;
 }
 
+void fn_80317D60(void *arg0) {
+    extern u8 lbl_804228D8[];
+    M2C_FIELD(arg0, u8 **, 0) = lbl_804228D8;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+}
+
 void *fn_80317D80(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
