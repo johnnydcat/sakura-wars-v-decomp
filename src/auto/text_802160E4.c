@@ -2860,6 +2860,14 @@ void fn_8024E8F8(void) {
 
 }
 
+void fn_8024E8FC(void) {
+    void fn_80287830(void);
+    void fn_8028790C(void *, s32);
+    extern u8 fn_8024E92C[];
+    fn_80287830();
+    fn_8028790C(fn_8024E92C, 0);
+}
+
 void fn_8024E92C(M2C_UNK arg0, s32 arg1) {
     M2C_UNK fn_8024E658(s32, ...);
 
