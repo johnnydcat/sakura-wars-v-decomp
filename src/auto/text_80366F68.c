@@ -21,6 +21,18 @@ static inline void Sound_start(s32 handle, s32 id, s32 loop) {
     fn_8039289C(handle, id, mode);
 }
 
+#pragma cplusplus on
+struct SoundHandle {
+    void start(s32 id, s32 loop) {
+        s32 mode = 0;
+        if (loop != 0) {
+            mode = 2;
+        }
+        fn_8039289C((s32) this, id, mode);
+    }
+};
+#pragma cplusplus reset
+
 static u8 lbl_8050D8D8[32];
 static u8 lbl_8050D8B0[40];
 static u8 lbl_8050D7E0[208];
@@ -9413,10 +9425,13 @@ s32 fn_80383AD8(void *arg0) {
 }
 #pragma pop
 
-s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2) {
+s32 fn_80383AF0(void *arg0, void *arg1, void *arg2) {
     s32 fn_803838E4(void *, void *);
     extern s32 lbl_80439B48[];
     extern s32 lbl_8056B740[];
+    s32 *entry;
+    s32 *mask;
+    s32 next;
     struct {
         void *a;
         void *b;
@@ -9427,13 +9442,12 @@ s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2) {
         s32 *mask;
         void *obj;
     } s;
-    s32 *entry;
-    s32 next;
 
     if (fn_80383AD8(arg0) == 0) {
         return 0;
     }
-    s.mask = arg2;
+    mask = arg2;
+    s.mask = mask;
     s.unk70 = 0;
     s.unk6C = 0;
     s.a = lbl_80439B48;
@@ -9442,7 +9456,7 @@ s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2) {
     s.result = 0;
     entry = (s32 *)((u8 *)arg0 + 0x20);
     do {
-        if (entry[4] != 0 && ((entry[1] & arg2[0]) ^ arg2[1]) == 0 && ((entry[3] & arg2[2]) ^ arg2[3]) == 0) {
+        if (entry[4] != 0 && ((entry[1] & mask[0]) ^ mask[1]) == 0 && ((entry[3] & mask[2]) ^ mask[3]) == 0) {
             if (fn_803838E4(&s, entry) != 0) {
                 break;
             }
