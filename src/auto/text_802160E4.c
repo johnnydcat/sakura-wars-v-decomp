@@ -63,24 +63,32 @@ typedef struct HookState {
 extern HookState lbl_80460E38;
 
 static inline s32 RunCallbacks(s32 type) {
-    HookState *state = &lbl_80460E38;
-    struct HookSlot *slot = state->slots[type];
-    s32 (*fn)(s32);
-    s32 arg;
+    struct HookSlot *slot;
     s32 i;
     s32 result;
+    HookState *state;
+    s32 *running;
+    s32 *counts;
+    struct HookSlot (*slots)[6];
+    s32 (*fn)(s32);
+    s32 arg;
 
+    state = &lbl_80460E38;
     result = 0;
+    slots = state->slots;
+    running = state->running;
+    slot = slots[type];
     for (i = 0; i < 6; i++, slot++) {
         fn = slot->fn;
         arg = slot->arg;
         if (fn != NULL) {
-            state->running[type] = 1;
+            running[type] = 1;
             result |= fn(arg);
-            state->running[type] = 0;
+            running[type] = 0;
         }
     }
-    state->counts[type]++;
+    counts = state->counts;
+    counts[type]++;
     return result;
 }
 
@@ -846,6 +854,13 @@ s32 vsnprintf(char *s, u32 n, const char *format, va_list arg) {
     }
     return end;
 }
+
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_8021AC84(s32 s, s32 format, s32 arg) {
+    return vsnprintf((char *) s, 0xFFFFFFFF, (const char *) format, (void *) arg);
+}
+#pragma pop
 
 s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r4;
