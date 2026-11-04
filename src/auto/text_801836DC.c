@@ -113,14 +113,6 @@ struct ActorVt {
     virtual void v52(); virtual s32 v53(void *arg);
 };
 
-inline void Actor_releaseChild(void *obj, s32 zero) {
-    ActorVt *child = M2C_FIELD(obj, ActorVt **, 0x468);
-    if (child != 0) {
-        child->v11();
-        M2C_FIELD(obj, s32 *, 0x468) = zero;
-    }
-}
-
 struct FrameActor : ActorVt {
     u8 pad14[0x7A - 0x14];
     s16 unk7A;
