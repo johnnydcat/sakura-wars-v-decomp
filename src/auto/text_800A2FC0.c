@@ -3493,6 +3493,17 @@ void fn_800BBADC(void *arg0, f32 farg0) {
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x18)), f32 *, 8) = farg0;
 }
 
+M2C_UNK fn_800BBE38(void *arg0) {
+    M2C_UNK fn_800B694C();
+    extern M2C_UNK lbl_803EC730[8];
+
+    fn_800B694C(arg0);
+    M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC730;
+    M2C_FIELD(arg0, s32 *, 0x110) = 0;
+    return (M2C_UNK) arg0;
+}
+
 void *fn_800BBE84(void *arg0, s32 arg1) {
     M2C_UNK fn_800B6A00(void *, s32);
     void *var_r4;
