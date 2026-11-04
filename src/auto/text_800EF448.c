@@ -1598,6 +1598,14 @@ void *fn_800F40EC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801914B8(void *);
+extern "C" void fn_800F4158(void *arg0) {
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x19);
+    fn_801914B8(arg0);
+}
+#pragma cplusplus reset
+
 void fn_800F41A0(void *arg0) {
     M2C_UNK fn_801B3A84(s32, s32);
     M2C_UNK fn_80191470(void *);
