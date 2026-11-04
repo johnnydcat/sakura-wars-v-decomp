@@ -10879,6 +10879,29 @@ void fn_8012B4AC(s32 arg0) {
 }
 
 #pragma dont_inline on
+void fn_8012B5AC(void *arg0, s32 arg1) {
+    M2C_UNK fn_801A1880(s32);
+    M2C_UNK fn_801BC2B8();
+
+    fn_801BC2B8();
+    switch (arg1) {
+    case 0x10:
+    case 0x47:
+    case 0x32:
+        fn_801A1880(M2C_FIELD(arg0, s32 *, 0x4CC));
+        M2C_FIELD(arg0, s32 *, 0x4D8) = 1;
+        break;
+    case 0x0:
+    case 0x11:
+    case 0x48:
+    case 0x36:
+        M2C_FIELD(arg0, s32 *, 0x4D8) = 0;
+        break;
+    }
+}
+#pragma dont_inline off
+
+#pragma dont_inline on
 M2C_UNK fn_8012B63C(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
