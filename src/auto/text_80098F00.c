@@ -110,13 +110,18 @@ void fn_80099DE4(s32 *arg0, s32 arg1) {
 }
 
 void fn_80099E74(u8 **arg0, s32 arg1, s32 arg2) {
+    s32 idx;
+    s32 bit;
+
     if (arg1 < 0 || arg1 >= (s32)arg0[1]) {
         return;
     }
+    idx = arg1 / 8;
+    bit = arg1 % 8;
     if (arg2 != 0) {
-        arg0[0][arg1 / 8] |= (u8)(1 << (arg1 % 8));
+        arg0[0][idx] |= (u8)(1 << bit);
     } else {
-        arg0[0][arg1 / 8] &= (u8)~(1 << (arg1 % 8));
+        arg0[0][idx] &= (u8)~(1 << bit);
     }
 }
 
