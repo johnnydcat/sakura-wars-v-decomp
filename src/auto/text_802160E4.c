@@ -11694,6 +11694,21 @@ s32 fn_80291004(s32 arg0) {
     return 3;
 }
 
+s32 fn_80291064(s32 arg0) {
+    extern s32 lbl_80570120;
+    extern const char lbl_803D2DD8[];
+    s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
+    s32 (*cb)(s32);
+
+    if (lbl_80570120 != 0) {
+        cb = M2C_FIELD(lbl_80570120, s32 (**)(s32), 0x30);
+        if (cb != NULL) {
+            return cb(arg0);
+        }
+    }
+    return fn_8028FD98(lbl_803D2DD8, 0xF6, lbl_803D2DD8 + 0x2F, 0, -0xCB);
+}
+
 s64 fn_802910DC(s32 arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern s32 lbl_80570120;
