@@ -429,6 +429,12 @@ M2C_UNK fn_80093BC4(s32 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+static inline void fn_80093C3C_clear(u32 *p, u32 *end) {
+    while (p < end) {
+        *p++ = 0;
+    }
+}
+
 void *fn_80093C3C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_803AD26C(void *);
