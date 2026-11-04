@@ -19178,6 +19178,27 @@ s32 fn_80144264(s32 arg0, void *arg1) {
     return arg0;
 }
 
+void *fn_80144310(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000ECA8(void *, ...);
+    M2C_UNK fn_8000D95C();
+    M2C_UNK fn_8019A2F0(void *, s32);
+    void fn_801443A8(void *);
+    extern u8 lbl_80401200[];
+    extern const u8 lbl_803BF800[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0) = lbl_80401200;
+        M2C_FIELD(arg0, void **, 0x24) = lbl_80401200 + 0x14;
+        fn_8000ECA8((void *) (lbl_803BF800 + 0x1D));
+        fn_8000D95C((u8 *) arg0 + 0x14, 0);
+        fn_8019A2F0(arg0, 0);
+        if (arg1 > 0) {
+            fn_801443A8(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_801443A0(s32 arg0) {
     void fn_8001167C(s32, s32);
 
