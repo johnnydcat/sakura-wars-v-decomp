@@ -11627,6 +11627,16 @@ s32 fn_8012C94C(void *arg0, s32 *arg1) {
     return 4;
 }
 
+M2C_UNK fn_8012CAC0(s32 arg0) {
+    fn_801B2C3C(arg0, 6, 0x43);
+    fn_801B2C3C(arg0, 7, 0x43);
+    fn_801B2C3C(arg0, 8, 0x43);
+    fn_801B2C3C(arg0, 9, 0x43);
+    fn_801B2C3C(arg0, 0x10, 0x43);
+    fn_801B2C3C(arg0, 2, 0x43);
+    M2C_FIELD(arg0, s32 *, 0x4CC) = 3;
+}
+
 M2C_UNK fn_8012CC14(s32 arg0) {
     fn_801B2C3C(arg0, 6, 0x44);
     fn_801B2C3C(arg0, 7, 0x44);
