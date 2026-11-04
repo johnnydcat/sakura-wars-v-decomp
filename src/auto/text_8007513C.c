@@ -32,6 +32,13 @@ void fn_80075208(void *arg0, s32 arg1) {
 }
 
 void *fn_80076368(void *, s32);
+#pragma cplusplus on
+struct VObj80076368 {
+    u8 pad[0x10];
+    virtual void destroy(s32);
+};
+extern "C" M2C_UNK fn_8000D810(void *);
+#pragma cplusplus reset
 void fn_80075484(void *arg0, u32 arg1) {
     void *outer;
     void *inner;
@@ -148,5 +155,26 @@ void fn_80076350(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
+}
+
+void *fn_80076368(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    s32 temp_cr0_eq;
+    void *temp_r3;
+
+    if (arg0 != NULL) {
+        temp_r3 = *(void **)arg0;
+        temp_cr0_eq = temp_r3 == NULL;
+        if (temp_cr0_eq == 0) {
+            if ((temp_r3 == NULL) == 0) {
+                M2C_FIELD(M2C_FIELD(temp_r3, void **, 0x10), M2C_UNK (**)(void *, s32), 8)(temp_r3, 1);
+            }
+            *(void **)arg0 = NULL;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
 }
 
