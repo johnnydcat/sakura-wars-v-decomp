@@ -9,11 +9,27 @@ struct Obj : ObjBase {
     virtual s32 slot1();
     virtual void slot2();
     virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
 };
 extern "C" s32 fn_8037C364(void *arg0);
+extern "C" s32 fn_8038291C(Obj *arg0);
+extern "C" void fn_80382794(void *arg0);
+extern "C" void fn_80382704(void *arg0);
 #pragma cplusplus reset
 
 typedef struct { s32 a, b, c; } Cmd12;
+
+typedef struct {
+    u8 pad[0x54];
+    s32 unk54;
+    u8 pad58[0x10];
+    u32 unk68_0 : 27;
+    u32 unk68_27 : 1;
+    u32 unk68_28 : 1;
+    u32 unk68_29 : 1;
+    u32 unk68_30 : 2;
+} Flags68;
 
 f32 fn_8039DF20(f32 farg0);
 
