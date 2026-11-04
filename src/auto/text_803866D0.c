@@ -319,6 +319,20 @@ void fn_80388CDC(void) {
     lbl_8056D5F0[0] = lbl_8056D5F0[10];
 }
 
+s32 fn_80388CF0(s32 arg0) {
+    extern s32 lbl_8056D5F0[];
+    s32 temp_r3;
+    s32 temp_r6;
+
+    temp_r6 = (arg0 + 0x1F) & ~0x1F;
+    if ((u32) (lbl_8056D5F0[5] + temp_r6) > (u32) lbl_8056D5F0[4]) {
+        lbl_8056D5F0[5] = 0;
+    }
+    temp_r3 = lbl_8056D5F0[5];
+    lbl_8056D5F0[5] = temp_r3 + temp_r6;
+    return lbl_8056D5F0[3] + temp_r3;
+}
+
 void fn_80388D3C(s32 arg0) {
     s32 fn_80388CAC(M2C_UNK);
     M2C_UNK fn_803AA760(s32, s32, M2C_UNK);
@@ -784,6 +798,28 @@ void fn_80393700(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3,
     vec[2] = farg2;
     fn_8039E5C8(vec, arg1, vec);
     fn_80393630(arg0, arg1, vec[0], vec[1], vec[2], farg3, farg4);
+}
+
+s32 fn_80393784(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 farg8) {
+    typedef struct { f32 f[9]; s32 i[3]; } Params;
+    M2C_UNK fn_80393404(s32, Params *, s32, s32);
+    extern s32 lbl_8056DE40;
+    Params params;
+
+    params.i[0] = arg0;
+    params.i[1] = arg1;
+    params.i[2] = arg2;
+    params.f[0] = farg0;
+    params.f[1] = farg1;
+    params.f[2] = farg2;
+    params.f[3] = farg3;
+    params.f[4] = farg4;
+    params.f[5] = farg5;
+    params.f[6] = farg6;
+    params.f[7] = farg7;
+    params.f[8] = farg8;
+    fn_80393404(lbl_8056DE40, &params, 1, 0);
+    return 1;
 }
 
 s32 fn_803937F0(void) {
@@ -1283,6 +1319,14 @@ void fn_8039B2C0(void) {
     extern s32 lbl_8056E020[];
     lbl_8056E020[0] = 0;
 }
+
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_8039B2D0(M2C_UNK arg0) {
+    extern s32 lbl_8056E020[];
+    lbl_8056E020[0] &= ~arg0;
+}
+#pragma pop
 
 void fn_8039B2E4(s32 arg0) {
     extern s32 lbl_8056E020[];
