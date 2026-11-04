@@ -1254,6 +1254,7 @@ s32 fn_8036B8D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50);
 }
 
+#pragma use_lmw_stmw on
 s32 fn_8036B998(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_80362AA4(s32, s32, s32);
     void *fn_8036B608(void *, void *, s32, s32, s32);
