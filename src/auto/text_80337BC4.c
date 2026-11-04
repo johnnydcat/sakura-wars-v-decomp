@@ -3054,6 +3054,8 @@ void fn_80351870(u32 arg0) {
     } while (arg0 != 0xBA2CF);
 }
 
+#pragma push
+#pragma dont_inline on
 void __OSInitMemoryProtection(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -3083,7 +3085,7 @@ void __OSInitMemoryProtection(void) {
         OSRestoreInterrupts(enabled);
     }
 }
-
+#pragma pop
 void fn_80351990(OSMutex *mutex) {
     void OSInitThreadQueue(void *);
 
