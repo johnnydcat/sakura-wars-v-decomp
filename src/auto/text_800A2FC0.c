@@ -1775,6 +1775,15 @@ s32 fn_800B6514(void *arg0) {
     return id;
 }
 
+void fn_800B6540(void *arg0, void *arg1) {
+    s32 fn_800B6618();
+    u8 *slot;
+
+    slot = (u8 *) arg0 + fn_800B6618(arg0, M2C_FIELD(arg1, s32 *, 0x108)) * 4;
+    M2C_FIELD(arg1, s32 *, 0x10C) = M2C_FIELD(slot, s32 *, 0x44);
+    M2C_FIELD(slot, void **, 0x44) = arg1;
+}
+
 s32 fn_800B6618(s32 arg0, s32 arg1) {
     return arg1 & 0xF;
 }
