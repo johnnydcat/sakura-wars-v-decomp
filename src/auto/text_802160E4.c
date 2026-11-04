@@ -56,8 +56,8 @@ typedef struct HookState {
         s32 unk8;
     } slots[3][6];
     /* 0x200 */ u8 pad200[0x1A8];
-    /* 0x3A8 */ volatile s32 running[8];
-    /* 0x3C8 */ volatile s32 counts[8];
+    /* 0x3A8 */ s32 running[8];
+    /* 0x3C8 */ s32 counts[8];
 } HookState;
 
 extern HookState lbl_80460E38;
