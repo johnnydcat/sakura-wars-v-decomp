@@ -1552,6 +1552,28 @@ s32 fn_8030D120(void) {
     return 0;
 }
 
+s32 fn_8030DB40(s32 arg0, s32 arg1) {
+    extern u8 Ecb_804E6320[];
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void SetExiInterruptMask(s32, void *);
+    u8 *exi;
+    s32 prev;
+    s32 level;
+
+    exi = Ecb_804E6320 + (arg0 << 6);
+    level = OSDisableInterrupts();
+    prev = M2C_FIELD(exi, s32 *, 0);
+    M2C_FIELD(exi, s32 *, 0) = arg1;
+    if (arg0 != 2) {
+        SetExiInterruptMask(arg0, exi);
+    } else {
+        SetExiInterruptMask(0, Ecb_804E6320);
+    }
+    OSRestoreInterrupts(level);
+    return prev;
+}
+
 void UnlockedHandler(s32 arg0, void *arg1) {
     s32 EXIGetID(s32, s32, u32 *);
     u32 id;
@@ -2239,6 +2261,14 @@ void fn_80314CB0(s32 fmt, s32 wd, s32 ht, s32 *rowTiles, s32 *colTiles, s32 *cmp
     *cmpTiles = (fmt == 6 || fmt == 0x16) ? 2 : 1;
 }
 
+M2C_UNK fn_80314F80(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+    M2C_UNK fn_80314D70(void *, s32, s32, s32, s32, s32, s32, s32);
+
+    fn_80314D70(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    M2C_FIELD(arg0, s32 *, 0x18) = arg8;
+    M2C_FIELD(arg0, u8 *, 0x1F) &= ~2;
+}
+
 void fn_803150E0(s32 *arg0,s32 arg1,s32 arg2) {
  ((GXPairBits *)arg0)->first=arg1;
  ((GXPairBits *)arg0)->second=arg2;
@@ -2246,6 +2276,16 @@ void fn_803150E0(s32 *arg0,s32 arg1,s32 arg2) {
 
 void fn_80315100(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+}
+
+M2C_UNK fn_80315110(u32 *arg0, s32 arg1, s32 arg2) {
+    extern u8 lbl_8056F808[];
+    u32 reg = *arg0;
+
+    reg = __rlwimi(reg, (arg2 - 1) == 0, 4, 27, 27);
+    *arg0 = reg;
+    reg = __rlwimi(reg, lbl_8056F808[arg1], 5, 24, 26);
+    *arg0 = reg;
 }
 
 void fn_80315140(void *arg0, s32 arg1) {
