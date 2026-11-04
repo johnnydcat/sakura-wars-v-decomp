@@ -7971,6 +7971,7 @@ M2C_UNK fn_803624D8(Obj80362 *arg0, s32 arg1) {
     extern u8 lbl_80438AE0[];
     extern s32 lbl_805709A4;
     s32 zero = 0;
+    Obj80362 *head;
 
     M2C_FIELD(arg0, s32 *, 4) = zero;
     arg0->unk0 = 0x45534142;
@@ -7980,9 +7981,10 @@ M2C_UNK fn_803624D8(Obj80362 *arg0, s32 arg1) {
     fn_8035DF8C((Cfg8035DF8C *) arg0->unkD0);
     arg0->unk14 = (Obj80362 *) zero;
     arg0->unk0 = 0x564E4548;
-    arg0->unk18 = (Obj80362 *) lbl_805709A4;
-    if (lbl_805709A4 != 0) {
-        ((Obj80362 *) lbl_805709A4)->unk14 = arg0;
+    head = (Obj80362 *) lbl_805709A4;
+    arg0->unk18 = head;
+    if (head != NULL) {
+        head->unk14 = arg0;
     }
     lbl_805709A4 = (s32) arg0;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
