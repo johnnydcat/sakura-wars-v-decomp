@@ -122,6 +122,20 @@ static inline void call_8001B480(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+static inline void fn_800D8848_unref(void *ptr) {
+    void fn_8037D0E8(void *, s32);
+
+    if (--M2C_FIELD(ptr, s32 *, 8) == 0) {
+        fn_8037D0E8(ptr, 0);
+    }
+}
+
+static inline void fn_800D8848_release(void **ref) {
+    if (ref != NULL && *ref != NULL) {
+        fn_800D8848_unref(*ref);
+    }
+}
+
 static inline void fn_800C3374_init(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 4) = 0;
