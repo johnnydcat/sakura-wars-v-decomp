@@ -2648,8 +2648,8 @@ void fn_80316380(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern void *__GXData;
     s32 idx1 = arg0 * 2 + 1;
     s32 idx0 = arg0 * 2;
-    u32 *kcol;
     void *gx = __GXData;
+    u32 *kcol;
 
     kcol = (u32 *) ((u8 *) gx + 0x200);
     kcol[idx0] = __rlwimi(kcol[idx0], arg1, 0, 30, 31);
@@ -2733,6 +2733,32 @@ void fn_803169F0(u32 arg0) {
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u32 *, 0x220) = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+M2C_UNK fn_80316AC0(s32 arg0, s32 arg1) {
+    extern void *__GXData;
+    extern u32 lbl_804227A8[8];
+    void *gx = __GXData;
+    u32 old;
+    u32 reg;
+
+    old = M2C_FIELD(gx, u32 *, 0x22C);
+    reg = old;
+    reg = __rlwimi(reg, lbl_804227A8[arg0], 0, 29, 31);
+    reg = __rlwimi(reg, arg1, 3, 26, 28);
+    M2C_FIELD(gx, u32 *, 0x22C) = reg;
+    if (old != reg) {
+        *(volatile u8 *) 0xCC008000 = 0x61;
+        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x22C);
+        M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0 == 2, 9, 22, 22);
+        M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
+    }
+    if (lbl_804227A8[arg0] == 4) {
+        M2C_FIELD(gx, u32 *, 0x224) = __rlwimi(__rlwimi(M2C_FIELD(gx, u32 *, 0x224), arg0 - 4, 9, 21, 22), 0x42, 24, 0, 7);
+        *(volatile u8 *) 0xCC008000 = 0x61;
+        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x224);
+    }
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
@@ -3290,6 +3316,16 @@ void fn_803187C0(void *arg0, s32 arg1, void *arg2) {
         M2C_FIELD(arg0, s8 *, 0x18) = 1;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_803187F0(VGroup *arg0) {
+    u32 i;
+
+    for (i = 0; i < arg0->count; i++) {
+        M2C_FIELD(fn_80331300(&arg0->list, i), VNode **, 4)->v02();
+    }
+}
+#pragma cplusplus reset
 
 void fn_80318860(void) {
 
