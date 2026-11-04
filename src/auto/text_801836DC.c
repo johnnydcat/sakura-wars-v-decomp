@@ -9227,6 +9227,28 @@ s32 fn_801BF10C(void *arg0) {
     return fn_801BEDF0() < M2C_FIELD(arg0, s16 *, 0x7A);
 }
 
+void fn_801BFB38(void *arg0) {
+    extern void *lbl_8056FFBC;
+    s32 fn_801CC084(s32);
+    s32 fn_801699D8(s32, s32);
+    f32 fn_80381560(s32);
+    s32 fn_801C113C(void *);
+    s32 fn_801A64EC(void *, s32);
+    f32 fn_800B4758(s32);
+    s32 check;
+    f32 speed;
+
+    check = fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) == 0;
+    if (check) {
+        speed = fn_80381560(M2C_FIELD(arg0, s16 *, 0x7E) * fn_801699D8(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x94)));
+    } else {
+        speed = fn_80381560(M2C_FIELD(arg0, s16 *, 0x78));
+    }
+    check = fn_801C113C(arg0) == 0;
+    M2C_FIELD(arg0, f32 *, 0x3D0) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), f32 *, 0x78C) / speed;
+    M2C_FIELD(arg0, f32 *, 0x3CC) = fn_800B4758(fn_801A64EC(arg0, check == 0)) + M2C_FIELD(arg0, f32 *, 0x3D0) * (f32) M2C_FIELD(arg0, s16 *, 0x7A);
+}
+
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline off
@@ -10527,16 +10549,13 @@ void *fn_801CCF5C(void *arg0, s32 arg1) {
 
 s32 fn_801CCFB4(void *arg0, u32 arg1) {
     void *fn_800BE474(void *, u32);
-    u32 i;
-    s32 result;
-    u32 a;
+    u32 i = 0;
+    u32 a = M2C_FIELD(arg0, u32 *, 8);
+    s32 result = ((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000));
     u32 b;
     u8 *p;
 
-    a = M2C_FIELD(arg0, u32 *, 8);
-    i = 0;
-    result = ((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000));
-    for (; i <= arg1; i++) {
+    while (i <= arg1) {
         if (fn_800BE474(arg0, i) != NULL) {
             p = fn_800BE474(arg0, i);
             a = M2C_FIELD(p, u32 *, 4);
@@ -10544,6 +10563,7 @@ s32 fn_801CCFB4(void *arg0, u32 arg1) {
             result = ((p - (u8 *) arg0) + (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
                       + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000))) + 0xF) & ~0xF;
         }
+        i++;
     }
     return result;
 }
