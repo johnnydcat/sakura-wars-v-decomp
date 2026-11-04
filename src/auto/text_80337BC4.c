@@ -958,6 +958,38 @@ s32 fn_8033BB40(void) {
     return var_r30;
 }
 
+s32 fn_8033C050(s32 arg0, s32 arg1, s32 arg2) {
+    extern s32 hid_8056F814;
+    void *iosAllocAligned(s32, u32, u32);
+    s32 __ios_Ipc2(void *, s32);
+    void *req;
+    void **rp;
+    void *r;
+    s32 ret;
+
+    rp = &req;
+    ret = 0;
+    if (rp == NULL) {
+        ret = -4;
+    } else {
+        r = iosAllocAligned(hid_8056F814, 0x40, 0x20);
+        *rp = r;
+        if (r == NULL) {
+            ret = -0x16;
+        } else {
+            M2C_FIELD(r, s32 *, 0x20) = arg1;
+            M2C_FIELD(*rp, s32 *, 0x24) = arg2;
+            M2C_FIELD(*rp, s32 *, 0x28) = 0;
+            M2C_FIELD(r, s32 *, 0) = 2;
+            M2C_FIELD(r, s32 *, 8) = arg0;
+        }
+    }
+    if (ret == 0) {
+        ret = __ios_Ipc2(req, arg1);
+    }
+    return ret;
+}
+
 void *iosAllocAligned(s32 heap, u32 size, u32 align) {
     void *fn_8033D070(s32, u32, u32);
     return fn_8033D070(heap, size, align);
@@ -1060,6 +1092,7 @@ void fn_8033DA00(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     fn_8033D860(arg0, arg1, arg2);
 }
 
+#pragma fp_contract off
 void fn_8033DAA0(void *arg0, f32 *arg1, f32 farg0) {
     extern f32 lbl_805754A8;
     extern f32 lbl_805754B4;
@@ -1093,7 +1126,7 @@ void fn_8033DAA0(void *arg0, f32 *arg1, f32 farg0) {
         *arg1 = cur + M2C_FIELD(arg0, f32 *, 0xCC) * (diff - th);
     }
 }
-
+#pragma fp_contract reset
 void fn_80340070(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_80340090(void *, void *, void *, void *, s32);
     fn_80340090(arg0, arg1, arg2, NULL, 0);
