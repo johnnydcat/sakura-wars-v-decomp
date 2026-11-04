@@ -1,12 +1,6 @@
 /* Functions from 0x80070DA4 to 0x800746D4, found by decomp-toolkit. */
 #include "common.h"
 
-typedef struct Strs80070ED4 {
-    char a[0x18];
-    char b[0x18];
-    char c[0x18];
-} Strs80070ED4;
-
 typedef struct Obj80071708 {
     u8 pad0[0x10];
     void *vtbl;
