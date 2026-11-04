@@ -30,15 +30,6 @@ struct DelObj10 {
 extern "C" void fn_800C3308(s32, s32);
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct NodeList {
-    u8 pad[0x30];
-    void *head;
-    s32 count;
-    s32 Count() { return count; }
-};
-#pragma cplusplus reset
-
 static inline s32 fn_800C1508_ready(void *arg0) {
     u32 flags = M2C_FIELD(arg0, u32 *, 4);
 
