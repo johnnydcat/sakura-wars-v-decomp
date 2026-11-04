@@ -9550,6 +9550,16 @@ void fn_80119DA8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void *fn_80119E18(void *arg0) {
+    M2C_UNK fn_801A3E10();
+    extern u8 lbl_803FD2BC[];
+    fn_801A3E10();
+    *(void **)((char *)arg0 + 0x10) = lbl_803FD2BC;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FD2BC + 0x38;
+    *(s32 *)((char *)arg0 + 0xA4) = *(s32 *)((char *)arg0 + 0xA4) | 0x200000;
+    return arg0;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80119E68(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
