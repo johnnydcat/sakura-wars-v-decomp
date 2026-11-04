@@ -8138,6 +8138,8 @@ s32 fn_80272D98(void *arg0) {
 }
 #pragma pop
 
+#pragma push
+#pragma auto_inline off
 M2C_UNK fn_80272DCC(M2C_UNK *arg0) {
     M2C_UNK fn_80244D08();
 
@@ -8149,6 +8151,7 @@ M2C_UNK fn_80272DD0(M2C_UNK *arg0) {
 
     return fn_80244D70(arg0);
 }
+#pragma pop
 
 s32 fn_80272DD4(void) {
     return 0;
