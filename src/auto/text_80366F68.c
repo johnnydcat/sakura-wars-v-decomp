@@ -6536,12 +6536,12 @@ s32 fn_8037DC98(s32 arg0, s32 arg1) {
 M2C_UNK fn_8037DD20(s32 arg0, void *arg1, s32 arg2) {
     void *obj;
     void *node;
-    s32 count1;
-    u32 max1;
     s32 total1;
-    s32 count2;
-    u32 max2;
+    u32 max1;
+    s32 count1;
     s32 total2;
+    u32 max2;
+    s32 count2;
     u32 size;
 
     obj = fn_8037D4C8((s32 *) arg0, arg2);
