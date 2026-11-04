@@ -1242,6 +1242,20 @@ void fn_8023A4BC(void) {
     lbl_80454BF8[0] = lbl_80454BF8[0] - 1;
 }
 
+void fn_8023A5EC(void) {
+    M2C_UNK fn_8023BFC4();
+    extern s32 lbl_80454C08;
+
+    if (lbl_80454C08 == 1) {
+        fn_8023BFC4();
+    }
+    lbl_80454C08 -= 1;
+}
+
+s32 fn_8023A8AC(void *arg0) {
+    return M2C_FIELD(arg0, s8 *, 9);
+}
+
 void fn_8023A8B8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
 }
