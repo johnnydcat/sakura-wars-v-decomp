@@ -4121,6 +4121,30 @@ void fn_800BE000(void *arg0) {
     }
 }
 
+s32 fn_800BE65C(s32 *arg0) {
+    s32 *fn_800BE5A4(s32 *);
+    s32 count;
+    u32 x;
+    u32 y;
+    u32 size;
+    u8 *cur;
+    u8 *end;
+
+    count = 0;
+    x = arg0[1];
+    y = arg0[2];
+    size = ((y << 8) & 0xFF0000) | (y << 24);
+    size = (size & ~0xFF00) | ((y >> 8) & 0xFF00);
+    size = (size & ~0xFF) | (y >> 24);
+    cur = (u8 *) arg0 + size;
+    end = ((x >> 24) | ((x >> 8) & 0xFF00) | (x << 24) | ((x << 8) & 0xFF0000)) + cur;
+    while (cur != NULL && (u32) cur < (u32) end) {
+        count++;
+        cur = (u8 *) fn_800BE5A4((s32 *) cur);
+    }
+    return count;
+}
+
 void *fn_800BE6E0(void *arg0) {
     M2C_UNK fn_800BF080(void *);
     extern M2C_UNK lbl_803EC840[18];
@@ -6493,6 +6517,27 @@ void *fn_800D8670(void *arg0, void *arg1) {
     return arg1;
 }
 
+void fn_800D86E4(void *arg0, void *arg1) {
+    void *next;
+    void *node;
+
+    node = M2C_FIELD(arg0, void **, 0x30);
+    if (node == arg1) {
+        M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(arg1, void **, 0x3C);
+    } else {
+        for (; node != NULL; node = next) {
+            next = M2C_FIELD(node, void **, 0x3C);
+            if (next == arg1) {
+                M2C_FIELD(node, void **, 0x3C) = M2C_FIELD(arg1, void **, 0x3C);
+                break;
+            }
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0x34) -= 1;
+    M2C_FIELD(arg1, s32 *, 0x38) = 0;
+    M2C_FIELD(arg1, void **, 0x3C) = NULL;
+}
+
 s32 fn_800D8794(s32 arg0, s32 arg1) {
     s32 fn_8037D2CC(s32, s32, s32);
     M2C_UNK fn_8037D388(s32, s32, s32);
@@ -8290,6 +8335,27 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     mask = fn_800ED0C0(width);
     return mask & (value >> shift);
 }
+
+s32 fn_800ED5C4(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4, u32 arg5) {
+    M2C_UNK fn_800ED274(s32, s32, void *, u32);
+    M2C_UNK fn_800ED424(const void *, s32, s32, s32, void *);
+    s32 fn_800ED4A4(const void *, s32, s32);
+    u32 sp8[3];
+    s32 remaining;
+    s32 i;
+
+    remaining = fn_800ED4A4(arg2, arg3, arg4);
+    if (remaining == 0) {
+        return 0;
+    }
+    for (i = 0; remaining != 0; i++) {
+        fn_800ED424(arg2, arg3, arg4, i, sp8);
+        remaining -= sp8[2];
+        fn_800ED274(arg0, arg1, sp8, arg5 >> remaining);
+    }
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
     s32 fn_800ED0C0();
