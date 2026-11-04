@@ -6466,6 +6466,16 @@ s32 fn_8024808C(u8 *arg0) {
     return (0x1000 - (M2C_FIELD(*(void **)obj, u32 (**)(void *, s32), 0x24)(obj, 0) >> 1)) - M2C_FIELD(arg0, s32 *, 0x74);
 }
 
+s32 fn_80248100(u8 *arg0) {
+    u8 *obj;
+
+    if (arg0 == NULL) {
+        return -1;
+    }
+    obj = M2C_FIELD(arg0 + (((s8)arg0[3] - 1) * 4), u8 **, 0x30);
+    return M2C_FIELD(*(void **)obj, u32 (**)(void *, s32), 0x24)(obj, 0) >> 1;
+}
+
 void fn_80248AF8(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s8 *, 3) = arg1;
