@@ -5329,7 +5329,7 @@ void *fn_8037D4C8(s32 *arg0, s32 arg1) {
     extern u8 lbl_803DA3E8[];
 
     if (arg0 == NULL || *arg0 != 0x42485A49) {
-        fn_80379EB8(lbl_803DA3E8);
+        fn_80379EB8(lbl_803DA3E8, arg1);
         return NULL;
     }
     return arg0;
