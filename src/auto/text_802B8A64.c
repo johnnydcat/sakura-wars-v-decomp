@@ -2058,6 +2058,32 @@ s32 fn_80312110(s32 arg0) {
     return old;
 }
 
+void fn_803125F0(void) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 nrm;
+    u32 cols;
+    u32 tex;
+
+    *(volatile u8 *) 0xCC008000 = 8;
+    *(volatile u8 *) 0xCC008000 = 0x50;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x14);
+    *(volatile u8 *) 0xCC008000 = 8;
+    *(volatile u8 *) 0xCC008000 = 0x60;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x18);
+    if (M2C_FIELD(gx, u8 *, 0x525) != 0) {
+        nrm = 2;
+    } else {
+        nrm = M2C_FIELD(gx, u8 *, 0x524) != 0;
+    }
+    cols = (33 - __cntlzw((M2C_FIELD(gx, u32 *, 0x14) >> 13) & 0xF)) >> 1;
+    tex = (33 - __cntlzw(M2C_FIELD(gx, u32 *, 0x18) & 0xFFFF)) >> 1;
+    *(volatile u8 *) 0xCC008000 = 0x10;
+    *(volatile u32 *) 0xCC008000 = 0x1008;
+    *(volatile u32 *) 0xCC008000 = cols | (nrm << 2) | (tex << 4);
+    M2C_FIELD(gx, u16 *, 2) = 1;
+}
+
 void fn_80312C00(s32 arg0, u32 arg1, u32 arg2) {
     s32 reg;
 
@@ -2802,6 +2828,28 @@ void __GXFlushTextureState(void) {
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x174);
     M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+void fn_803162A0(u32 arg0, u32 arg1) {
+    extern void *__GXData;
+    struct {
+        u8 pad0[2];
+        u16 bpSentNot;
+        u8 pad4[0x1FC];
+        u32 tevKsel[8];
+    } *gx;
+    u32 *reg;
+
+    gx = __GXData;
+    reg = &gx->tevKsel[arg0 >> 1];
+    if (arg0 & 1) {
+        *reg = __rlwimi(*reg, arg1, 14, 13, 17);
+    } else {
+        *reg = __rlwimi(*reg, arg1, 4, 23, 27);
+    }
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = *reg;
+    gx->bpSentNot = 0;
 }
 
 void fn_803162F0(u32 arg0, u32 arg1) {
