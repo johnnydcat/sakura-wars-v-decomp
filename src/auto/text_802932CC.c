@@ -7,6 +7,9 @@ struct ListObj802945 {
     virtual void v1();
     virtual void release();
 };
+inline void ListObj802945_release(void *obj) {
+    ((ListObj802945 *) obj)->release();
+}
 #pragma cplusplus reset
 
 static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
