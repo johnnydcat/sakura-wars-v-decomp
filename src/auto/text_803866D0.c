@@ -7372,9 +7372,9 @@ void *fn_803AF4B4(void *arg0, s32 arg1) {
     s32 fn_8021C530(u8 *, s32);
     extern u8 *lbl_8056FC10;
     extern u8 lbl_8056EB9C[];
-    u8 *node;
-    u8 *rep;
     u8 *empty;
+    u8 *rep;
+    u8 *node;
 
     node = M2C_FIELD(arg0, u8 **, 0x2C);
     empty = lbl_8056FC10;
