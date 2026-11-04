@@ -5547,6 +5547,22 @@ s32 fn_80021C58(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xD0);
 }
 
+void *fn_80021E54(void *arg0) {
+    void fn_8001BAB4(void *);
+    void fn_80021F4C(void *, s32);
+    extern M2C_UNK lbl_803E5170[4];
+
+    fn_8001BAB4(arg0);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E5170;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    fn_80021F4C(arg0, 0x14);
+    M2C_FIELD(arg0, s32 *, 0xC) = M2C_FIELD(arg0, s32 *, 8);
+    M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
+    return arg0;
+}
+
 void *fn_80021EC0(void *arg0, s32 arg1) {
     void *fn_8001BAD4(void *, s32);
     M2C_UNK fn_80022864();
