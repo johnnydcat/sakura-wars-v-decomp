@@ -207,7 +207,7 @@ void fn_801E2B7C(void *arg0) {
     M2C_UNK fn_801E3CD0(void *, M2C_UNK *);
     M2C_UNK fn_801E3F30(void *, M2C_UNK *);
     M2C_UNK fn_801E3FBC(void *, M2C_UNK *);
-    M2C_UNK fn_801E68A0(s32, M2C_UNK *);
+    void fn_801E68A0(s32, M2C_UNK *);
     M2C_UNK fn_801E7A54(s32);
     extern f32 lbl_80573F54;
     M2C_UNK sp8;
