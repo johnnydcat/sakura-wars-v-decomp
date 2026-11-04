@@ -132,18 +132,6 @@ static inline s32 GetFieldA8(void) {
 }
 #pragma cplusplus reset
 
-static inline void Actor_DestroyBase(void *arg0) {
-    M2C_UNK fn_80174E6C(void *, s32);
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-
-    if (arg0 != NULL) {
-        fn_80174E6C((char *) arg0 + 0x2E0, -1);
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
-        fn_80017824(arg0, 0);
-    }
-}
-
 static inline void ClearField248Bits(s32 mask) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
@@ -14723,11 +14711,16 @@ void *fn_8012FF28(void *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
     void *fn_8012EAAC();
     void *obj;
+    void *base;
 
     if (arg1 == 0xA) {
         obj = (void *) fn_8000D760(0xC0);
         if (obj != NULL) {
-            return fn_8012EAAC(obj, arg0 != NULL ? (u8 *) arg0 + 0x34 : (u8 *) arg0, M2C_FIELD(arg0, s32 *, 0x4C));
+            base = arg0;
+            if (arg0 != NULL) {
+                base = (u8 *) arg0 + 0x34;
+            }
+            return fn_8012EAAC(obj, base, M2C_FIELD(arg0, s32 *, 0x4C));
         }
         return obj;
     }
