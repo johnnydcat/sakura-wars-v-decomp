@@ -992,20 +992,18 @@ s32 fn_8009D7F0(s32 arg0, ScrKey *arg1, s32 arg2) {
     return result;
 }
 
+#pragma dont_inline off
 void fn_8009DC94(void *arg0) {
     s32 fn_800A6B60(void);
     s32 fn_8021C530(s32, s32);
     M2C_UNK fn_800A40B4(s32, const char *);
     M2C_UNK fn_8009CB30(void *);
     extern const char lbl_803B8BCC[];
-    extern s32 lbl_8056FC10;
     s32 str;
-    s32 entry;
     s32 eq;
 
     str = (s32) lbl_803B8BCC;
-    entry = M2C_FIELD(arg0, s32 *, 0x2B0);
-    eq = fn_8021C530(entry != 0 ? entry + 0xC : lbl_8056FC10, str) == 0;
+    eq = fn_8021C530(ScriptEntryName(M2C_FIELD(arg0, void **, 0x2B0)), str) == 0;
     if (!eq) {
         if (M2C_FIELD(arg0, u16 *, 0x2BC) & 0x8000) {
             fn_800A40B4(fn_800A6B60(), lbl_803B8BCC + 0x12);
@@ -1014,7 +1012,7 @@ void fn_8009DC94(void *arg0) {
         }
     }
 }
-
+#pragma dont_inline on
 void fn_8009DD18(void *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
