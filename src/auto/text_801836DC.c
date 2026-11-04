@@ -3145,9 +3145,9 @@ s32 fn_8019F284(void *arg0, s32 arg1) {
 }
 
 s32 fn_8019F364(void *arg0, s32 arg1) {
+    void *elem;
     u32 i;
     s32 count;
-    void *elem;
 
     count = 0;
     if ((char *) arg0 + 0x1C4 == NULL || arg1 == 0) {
@@ -3689,6 +3689,29 @@ void fn_801A1230(s32 arg0, u32 arg1) {
         M2C_FIELD(temp_r3, s32 *, 0x68) = 0;
     }
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800121F0(s32);
+extern "C" void fn_801A164C(void *arg0) {
+    extern const char lbl_803C2BB0[];
+    s32 i;
+    ActorVt **slot;
+
+    fn_8000ECA8(lbl_803C2BB0 + 0xA8);
+    if (M2C_FIELD(arg0, s32 *, 0x54) != -1) {
+        fn_800121F0(M2C_FIELD(arg0, s32 *, 0x54));
+    }
+    slot = (ActorVt **) arg0;
+    for (i = 0; i < 3; i++) {
+        if (slot[0x12] != NULL) {
+            slot[0x12]->v11();
+            slot[0x12] = 0;
+        }
+        slot++;
+    }
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+}
+#pragma cplusplus reset
 
 s32 fn_801A16F8(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_801A0B1C(s32, s32);
