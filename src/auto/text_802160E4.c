@@ -74,11 +74,14 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
 }
 
 void fn_80218698(void *dst, const void *src, u32 n) {
-    u32 *lpd;
+    u8 *d2;
     u8 *cpd;
+    u32 *lpd;
     u32 i;
-    const u32 *lps;
+    u32 count;
+    const u8 *s2;
     const u8 *cps;
+    const u32 *lps;
 
     cps = (const u8 *) src - 1;
     cpd = (u8 *) dst - 1;
@@ -104,18 +107,18 @@ void fn_80218698(void *dst, const void *src, u32 n) {
             *(lpd += 8) = *(lps += 8);
         } while (--i != 0);
     }
-    i = (n & 31) >> 2;
-    if (i != 0) {
+    count = (n & 31) >> 2;
+    if (count != 0) {
         do {
             *++lpd = *++lps;
-        } while (--i != 0);
+        } while (--count != 0);
     }
-    cps = (const u8 *) lps + 3;
-    cpd = (u8 *) lpd + 3;
     n &= 3;
+    s2 = (const u8 *) lps + 3;
+    d2 = (u8 *) lpd + 3;
     if (n != 0) {
         do {
-            *++cpd = *++cps;
+            *++d2 = *++s2;
         } while (--n != 0);
     }
 }
@@ -744,6 +747,12 @@ void fn_80229570(s32 arg0, s32 arg1, s32 arg2) {
 
     code[0] = arg2 != 0 ? ((u32) arg1 << 21) | 0xF0030000 : ((u32) arg1 << 21) | 0xE0030000;
     fn_80229828(arg0, (M2C_UNK (*)(s32, M2C_UNK *)) code);
+}
+
+void fn_80229618(f64 *arg0) {
+    register f64 f = __mffs();
+
+    *arg0 = f;
 }
 
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
@@ -3621,13 +3630,17 @@ s32 fn_8025A390(void *arg0) {
     return 0;
 }
 
-void fn_8025A3C4(void *arg0) {
-    typedef struct {
-        s32 a[4];
-    } S;
-    extern const S lbl_803D1540;
+void fn_8025A3C4(s32 *arg0) {
+    extern const s32 lbl_803D1540[];
+    s32 a = lbl_803D1540[0];
+    s32 b = lbl_803D1540[1];
+    s32 c = lbl_803D1540[2];
+    s32 d = lbl_803D1540[3];
 
-    *(S *)arg0 = lbl_803D1540;
+    arg0[0] = a;
+    arg0[1] = b;
+    arg0[2] = c;
+    arg0[3] = d;
 }
 
 s32 fn_8025B0B8(void) {
