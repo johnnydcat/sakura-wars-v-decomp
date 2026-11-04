@@ -1309,8 +1309,8 @@ extern "C" void fn_8000DFC0(void *arg0) {
 void fn_8000E67C(u8 arg0, void *arg1) {
     M2C_UNK fn_8000E39C(u8, s32, s32);
     u16 flags;
-    u32 size;
     u32 offset;
+    u32 size;
 
     flags = M2C_FIELD(arg1, u16 *, 0xC);
     if ((u16)((flags >> 8) | (flags << 8)) & 0x200) {
