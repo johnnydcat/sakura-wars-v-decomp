@@ -11956,7 +11956,6 @@ void fn_801D062C(void *arg0) {
 }
 
 void fn_801D0B54(PosVelObj *self) {
-    extern f32 lbl_805739F8;
     s32 fn_801D0330(void *, void *, void *, f32 *, f32 *);
     f32 spC;
     f32 sp8;
@@ -11965,7 +11964,7 @@ void fn_801D0B54(PosVelObj *self) {
     s32 hit;
     void *node;
 
-    zero = lbl_805739F8;
+    zero = 0.0f;
     for (i = 0; i < 3; i++) {
         hit = 0;
         for (node = M2C_FIELD(self->owner, void **, 0x34); node != NULL; node = M2C_FIELD(node, void **, 0x158)) {
