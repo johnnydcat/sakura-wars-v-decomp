@@ -766,6 +766,15 @@ void fn_802A0ED0(void *arg0) {
     fn_802A1090(M2C_FIELD(arg0, s32 *, 0x274));
 }
 
+void fn_802A0FE0(void *arg0) {
+    void (*func)(s32, s32, s32);
+
+    func = M2C_FIELD(arg0, void (**)(s32, s32, s32), 0x1C);
+    if (func != NULL) {
+        func(0, 0, M2C_FIELD(arg0, s32 *, 0x20));
+    }
+}
+
 s32 fn_802A1040(s32 arg0) {
     return arg0 + 0x110;
 }
