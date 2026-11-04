@@ -1834,6 +1834,8 @@ void fn_80393934(s32 arg0) {
     }
 }
 
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw on
 void fn_803939FC(s32 arg0) {
     extern u8 lbl_8056DE54[156];
@@ -7562,8 +7564,8 @@ s32 fn_803ACE58(s32 arg0, s32 arg1, s32 reserve) {
         s32 refcount;
         char data[1];
     };
-    struct StrRep *rep = (struct StrRep *)arg1;
     s32 res;
+    struct StrRep *rep = (struct StrRep *)arg1;
     const char *data;
     s32 size;
 
