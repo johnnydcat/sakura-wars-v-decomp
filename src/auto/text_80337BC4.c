@@ -3707,6 +3707,27 @@ void *fn_8035C780(void) {
     return &lbl_804FB680;
 }
 
+void fn_8035C790(s32 *arg0, s32 *arg1, s16 *arg2) {
+    s32 var_r0;
+
+    var_r0 = *arg0 / 96;
+    if (var_r0 != 0) {
+        if (var_r0 > 0x14) {
+            var_r0 = 0x14;
+        }
+        if (var_r0 < -0x14) {
+            var_r0 = -0x14;
+        }
+        *arg1 = *arg0;
+        *arg0 -= var_r0 * 0x60;
+        *arg2 = -var_r0;
+        return;
+    }
+    *arg0 = 0;
+    *arg1 = 0;
+    *arg2 = 0;
+}
+
 void fn_8035C800(s32 *arg0, s32 *arg1, s16 *arg2) {
     s32 var_r0;
 
