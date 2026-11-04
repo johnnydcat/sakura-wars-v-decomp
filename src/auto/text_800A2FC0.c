@@ -1071,8 +1071,8 @@ void *fn_800A8C9C(u32 *arg0, u32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     extern char lbl_803B8E88[];
     u32 raw;
-    u32 size;
     u32 tag;
+    u32 size;
 
     if (arg0 == NULL) {
         return NULL;
@@ -2129,6 +2129,7 @@ void *fn_800B3FE8(void *arg0, s32 arg1) {
 M2C_UNK fn_800B4350(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp_r0;
+    void *temp_r3;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_r0 != 0) {
@@ -2136,12 +2137,14 @@ M2C_UNK fn_800B4350(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-            fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x20));
+        temp_r3 = M2C_FIELD(arg0, void **, 0x20);
+        if (temp_r3 != NULL) {
+            fn_8000D82C((s32) temp_r3);
             M2C_FIELD(arg0, s32 *, 0x20) = 0;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
-            fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x24));
+        temp_r3 = M2C_FIELD(arg0, void **, 0x24);
+        if (temp_r3 != NULL) {
+            fn_8000D82C((s32) temp_r3);
             M2C_FIELD(arg0, s32 *, 0x24) = 0;
         }
     }
