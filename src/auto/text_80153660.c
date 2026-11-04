@@ -44,3 +44,4 @@ void fn_80153660(void) {
     value = __lwbrx(&k, 0);
     M2C_FIELD(base2, u32 *, 0xB8) = value;
 }
+__declspec(section ".ctors") static void (*const lbl_803B311C)(void) = fn_80153660;
