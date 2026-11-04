@@ -2683,6 +2683,15 @@ s32 fn_800D6724(void) {
     return (*fn_800D6420() - 0x11) == 0;
 }
 
+s32 fn_800D6754(void) {
+    extern s32 lbl_8056FEB0;
+
+    if (lbl_8056FEB0 != 0) {
+        return M2C_FIELD(lbl_8056FEB0, s32 *, 0x8C);
+    }
+    return 0;
+}
+
 void fn_800D7A74(void) {
     M2C_UNK fn_800D7A78();
     fn_800D7A78();
