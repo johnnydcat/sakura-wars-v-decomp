@@ -1874,6 +1874,19 @@ M2C_UNK fn_8001345C(s32 arg0, s32 arg1) {
     }
 }
 
+f32 fn_80013480(s32 arg0, s32 arg1) {
+    s32 fn_80231638(s32);
+    f32 fn_8039DF20(f32);
+    extern const f32 lbl_80570E4C;
+    extern const f32 lbl_80570E5C;
+
+    if (arg1 >= 0 && arg1 < 2) {
+        s32 t = fn_80231638(M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x450));
+        return lbl_80570E4C - fn_8039DF20((f32) (t - M2C_FIELD(arg0, s32 *, 0x79C)) / (f32) (M2C_FIELD(arg0, s32 *, 0x798) - M2C_FIELD(arg0, s32 *, 0x79C)));
+    }
+    return lbl_80570E5C;
+}
+
 void fn_8001382C(s32 arg0, s32 arg1) {
     M2C_UNK fn_803B25D8(s32, s32);
     s32 *p = M2C_FIELD(arg0, s32 **, 0x6C);
@@ -2393,6 +2406,7 @@ void fn_80016564(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x70) = (s32) (temp_r4 - 1);
     }
 }
+#pragma dont_inline off
 
 s32 fn_800165BC(void *arg0) {
     struct Entry {
