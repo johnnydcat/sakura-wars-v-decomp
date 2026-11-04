@@ -4105,6 +4105,56 @@ void fn_803A27D4(s32 arg0) {
     fn_8037D0E8(arg0, 0);
 }
 
+void fn_803A27DC(s32 *arg0, u8 *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    s32 mode;
+
+    if (arg0 == NULL || arg1 == NULL) {
+        return;
+    }
+    if (arg3 != 0) {
+        mode = M2C_FIELD(arg1, s32 *, 0xC);
+    } else {
+        mode = 0;
+    }
+    switch (arg2) {
+    case 0:
+        switch (mode) {
+        case 1:
+            arg6 += M2C_FIELD(arg1 + arg5 * 4, s32 *, 0x2C);
+            break;
+        case 2:
+            arg1 += arg5 * 4;
+            arg6 += M2C_FIELD(arg1, s32 *, 0x2C);
+            M2C_FIELD(arg1, s32 *, 0x2C) = arg6;
+            break;
+        }
+        *arg0 = arg6;
+        break;
+    case 1:
+        *arg0 = M2C_FIELD(arg1 + arg5 * 4, s32 *, 0x2C);
+        break;
+    case 2:
+        *arg0 = M2C_FIELD(arg1 + arg4 * 4, s32 *, 0x40);
+        break;
+    }
+}
+
+void fn_803A288C(s32 arg0, s32 arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5, s32 (*arg6)(s32, s32)) {
+    s32 temp_r30;
+    u32 i;
+
+    if (arg0 == 0 || arg1 == 0 || arg2 == NULL || arg3 == 0 || arg4 == NULL || arg6 == NULL) {
+        return;
+    }
+    temp_r30 = arg6(M2C_FIELD(arg2, s32 *, 0x14), arg3);
+    for (i = 0; i < 4; i++) {
+        fn_803A27DC((s32 *) arg0, (u8 *) arg1, *arg4, 1, arg5, i, temp_r30);
+        arg0 += 4;
+        arg4 += 1;
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_803A2A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     M2C_UNK fn_803A2944(s32, s32, s32, s32, s32, s32, s32, s32);
 
