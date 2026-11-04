@@ -1606,6 +1606,34 @@ void fn_8018F840(s32 arg0) {
     fn_80103E70(arg0 - 0x34);
 }
 
+#pragma cplusplus on
+extern "C" void fn_8018FAF8(void *arg0) {
+    extern const f32 lbl_805733E8;
+    extern void *lbl_8056FFBC;
+    void fn_80011F1C(s32 arg0, f32 farg0);
+    void *fn_800A6B60(void);
+    ActorVt *child;
+    s32 id;
+
+    child = M2C_FIELD(arg0, ActorVt **, 0x7C);
+    if (child != NULL) {
+        child->v03();
+        M2C_FIELD(arg0, void **, 0x7C) = NULL;
+    }
+    child = M2C_FIELD(arg0, ActorVt **, 0x80);
+    if (child != NULL) {
+        child->v03();
+        M2C_FIELD(arg0, void **, 0x80) = NULL;
+    }
+    id = M2C_FIELD(lbl_8056FFBC, s32 *, 0x3C);
+    if (id != -1) {
+        fn_80011F1C(id, lbl_805733E8);
+    }
+    M2C_FIELD(fn_800A6B60(), u32 *, 0x18) &= 0xF10F7FFF;
+    ((void (*)(void *)) fn_801BE2D0)(arg0);
+}
+#pragma cplusplus reset
+
 void fn_80190DE8(void) {
     extern void *lbl_8056FFC8;
     fn_8019EF7C(M2C_FIELD(lbl_8056FFC8, s32 *, 0x64));
