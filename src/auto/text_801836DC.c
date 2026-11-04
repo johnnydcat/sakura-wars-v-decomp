@@ -1802,6 +1802,32 @@ void fn_80188A04(void *arg0) {
     fn_801BE2D0(arg0);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80188A50(void *arg0) {
+    DelObj *owned;
+    DelObj4 *owned4;
+
+    Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), 0x39);
+    Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), 0x3B);
+    Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), 0x3A);
+    Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), 0x3C);
+    fn_800B4568(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x21C), 8);
+    fn_800B469C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x21C), 8);
+    owned = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), DelObj **, 0x228);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x228) = NULL;
+    }
+    owned4 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), DelObj4 **, 0x234);
+    if (owned4 != NULL) {
+        delete owned4;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x234) = NULL;
+    }
+    fn_801B417C(M2C_FIELD(arg0, void **, 0x4C), 0x29CC);
+    fn_801A67E0(M2C_FIELD(arg0, void **, 0x4C));
+}
+#pragma cplusplus reset
+
 #pragma exceptions on
 void fn_801892E8(s32 arg0) {
     s32 v;
