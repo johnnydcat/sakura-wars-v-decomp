@@ -677,7 +677,7 @@ void fn_803396B0(void) {
 void fn_803396D0(void) {
     extern s32 lbl_804E7FB0[8];
     extern void *lbl_804E7AE8[];
-    M2C_UNK fn_8033AB60(s32);
+    void fn_8033AB60(s32);
     void fn_80339E10(void *);
     s32 i;
     void *p;
