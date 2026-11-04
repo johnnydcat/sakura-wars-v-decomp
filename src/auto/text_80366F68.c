@@ -7,6 +7,9 @@ static inline void Sound_start(s32 handle, s32 id, s32 loop) {
     s32 mode;
 
     mode = 0;
+    M2C_FIELD(handle, s32 *, 0x54) = id;
+    M2C_FIELD(handle, s32 *, 0x58) = loop;
+    M2C_FIELD(handle, s32 *, 0x48) = mode;
     if (loop != 0) {
         mode = 2;
     }
@@ -8748,34 +8751,32 @@ s32 fn_80383D94(s32 arg0) {
         s32 unk34;
         s32 unk38;
         s32 unk3C;
-        u8 data[1];
+        u8 data[1][0x30];
     } Hdr;
     extern Entry60 lbl_8056B770[64];
     extern s32 lbl_80570AC0;
     M2C_UNK fn_8039EBFC(void *, s32, s32);
     Hdr *hdr = (Hdr *) arg0;
-    Entry60 *src;
     s32 result = 0;
     s32 count = lbl_80570AC0;
     u8 *dst;
+    u32 cap = hdr->unk4;
     s32 i;
 
     hdr->unk8 = count;
-    if (((u32) (count * 0x30) >> 4) + 2 < hdr->unk4) {
+    if (((u32) (count * 0x30) >> 4) + 2 < cap) {
         hdr->unk30 = count;
         hdr->unk38 = 2;
         hdr->unk3C = 0;
         if (count != 0) {
-            src = lbl_8056B770;
-            dst = hdr->data;
-            hdr->unk24 = src->unk2C;
+            dst = (u8 *) hdr->data;
+            hdr->unk24 = lbl_8056B770[0].unk2C;
             hdr->unk20 = 0;
-            hdr->unk2C = src->unk28;
+            hdr->unk2C = lbl_8056B770[0].unk28;
             hdr->unk28 = 0;
             for (i = 0; i < count; i++) {
-                fn_8039EBFC(dst, (s32) src->data, 0x30);
+                fn_8039EBFC(dst, (s32) lbl_8056B770[i].data, 0x30);
                 dst += 0x30;
-                src++;
             }
             result = 1;
         }
