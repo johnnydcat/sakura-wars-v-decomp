@@ -5022,23 +5022,21 @@ void fn_80362BB0(void *arg0) {
 }
 
 s32 fn_80362F30(void *arg0, void **arg1) {
-    void **var_r30;
     s32 *temp_r3;
     s32 temp_r31;
 
-    var_r30 = arg1;
-    if (*var_r30 == NULL) {
+    if (*arg1 == NULL) {
         return 0;
     }
-    while (*(void **)*var_r30 != NULL) {
-        var_r30 = (void **)*var_r30;
+    while (*(void **)*arg1 != NULL) {
+        arg1 = (void **)*arg1;
     }
-    M2C_FIELD(*var_r30, s32 *, 4) -= 1;
-    temp_r3 = (s32 *)*var_r30;
+    M2C_FIELD(*arg1, s32 *, 4) -= 1;
+    temp_r3 = (s32 *)*arg1;
     temp_r31 = temp_r3[temp_r3[1] + 2];
     if (temp_r3[1] <= 0) {
         fn_80372F2C(temp_r3);
-        *var_r30 = NULL;
+        *arg1 = NULL;
     }
     return temp_r31;
 }
