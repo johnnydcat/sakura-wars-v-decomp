@@ -1249,11 +1249,14 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
         u16 rsv : 15;
         u16 mode : 1;
     } *list;
+    u32 data;
+    u32 size;
+    s32 firstFit;
     u8 *blk;
     u8 *found;
     u32 best;
     u32 addr;
-    s32 firstFit;
+    u32 candidate;
 
     list = (void *) ((u8 *) arg0 + 0x3C);
     found = NULL;
@@ -1261,9 +1264,9 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
     addr = 0;
     firstFit = list->mode == 0;
     for (blk = M2C_FIELD(list, u8 **, 4); blk != NULL; blk = M2C_FIELD(blk, u8 **, 8)) {
-        u32 size = M2C_FIELD(blk, u32 *, 4);
-        u32 data = (u32) (blk + 0x10);
-        u32 candidate = (size + data - arg1) & ~(arg2 - 1);
+        size = M2C_FIELD(blk, u32 *, 4);
+        data = (u32) (blk + 0x10);
+        candidate = (size + data - arg1) & ~(arg2 - 1);
 
         if ((s32) (candidate - data) >= 0 && best > size) {
             found = blk;
@@ -4977,17 +4980,12 @@ s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
     extern s32 lbl_805708BC;
     extern s32 lbl_805708C4;
     extern s16 lbl_804FA8C0[][180];
-    s32 avail;
     s32 space;
     s32 pos;
     s32 i;
 
-    avail = fn_8035C620();
-    if (count > avail) {
-        space = avail;
-    } else {
-        space = count;
-    }
+    space = fn_8035C620();
+    space = (count > space) ? space : count;
     pos = lbl_805708BC;
     for (i = 0; i < space; i++) {
         *dst++ = lbl_804FA8C0[channel][pos];
@@ -4996,11 +4994,9 @@ s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
             pos = 0;
         }
     }
-    DCInvalidateRange(lbl_804FA8C0[channel], lbl_805708C4 * 2);
+    DCInvalidateRange(&lbl_804FA8C0[channel], lbl_805708C4 * 2);
     return space;
 }
-
-#pragma opt_common_subs reset
 
 #pragma push
 #pragma auto_inline off
