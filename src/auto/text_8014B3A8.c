@@ -745,6 +745,15 @@ void fn_80151944(void *arg0) {
     }
 }
 
+void fn_80151FD4(void *arg0, s32 arg1) {
+    M2C_UNK fn_80151CFC(void *, s32, s32);
+    s32 fn_801523E0(void *, s32, s32);
+
+    fn_80151CFC(arg0, 0, fn_801523E0(arg0, arg1, 0));
+    fn_80151CFC(arg0, 1, fn_801523E0(arg0, arg1, 1));
+    fn_80151CFC(arg0, 2, fn_801523E0(arg0, arg1, 2));
+}
+
 void fn_80152358(void *arg0, s32 arg1) {
     M2C_UNK fn_80151CFC(void *, s32, s32);
     s32 fn_801523E0(void *, s32, s32);
