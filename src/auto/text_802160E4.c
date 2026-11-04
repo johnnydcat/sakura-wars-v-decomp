@@ -8063,6 +8063,21 @@ void fn_80290F04(void) {
 
 }
 
+s32 fn_80290F08(s32 arg0, s32 arg1, s32 arg2) {
+    extern s32 lbl_80570120;
+    extern const char lbl_803D2DD8[];
+    s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
+    s32 (*cb)(s32, s32, s32);
+
+    if (lbl_80570120 != 0) {
+        cb = M2C_FIELD(lbl_80570120, s32 (**)(s32, s32, s32), 0x18);
+        if (cb != NULL) {
+            return cb(arg0, arg1, arg2);
+        }
+    }
+    return fn_8028FD98(lbl_803D2DD8, 0xA2, lbl_803D2DD8 + 0xB, 0, -0xCB);
+}
+
 void fn_80291BC4(void) {
     M2C_UNK fn_80292F18();
     fn_80292F18();
