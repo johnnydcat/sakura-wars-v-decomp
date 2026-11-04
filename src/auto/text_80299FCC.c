@@ -197,6 +197,18 @@ void fn_8029B550(void) {
     fn_802B1960();
 }
 
+void *fn_8029B7C0(void *arg0) {
+    M2C_UNK fn_802A2540(void *);
+    M2C_UNK fn_802A2BF0(void *);
+    extern u8 lbl_804159E8[];
+
+    fn_802A2540(arg0);
+    M2C_FIELD(arg0, void **, 0) = lbl_804159E8;
+    fn_802A2BF0((u8 *) arg0 + 0x108);
+    M2C_FIELD(arg0, u8 *, 0x188) = 0;
+    return arg0;
+}
+
 s32 fn_8029BB60(void) {
     return 0x78;
 }
