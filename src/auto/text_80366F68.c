@@ -4617,11 +4617,14 @@ void fn_8037ED84(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 far
 }
 
 M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2) {
+    s8 *p;
+
+    p = arg0;
     while (arg2 != 0) {
-        *(s8 *) arg0 = arg1;
-        arg0 = (s8 *) arg0 + 1;
+        *p++ = arg1;
         arg2--;
     }
+    return (M2C_UNK) p;
 }
 
 u32 fn_8037EF34(u32 arg0) {
