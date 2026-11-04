@@ -1645,7 +1645,7 @@ extern "C" void fn_8019A814(void *arg0) {
 }
 #pragma cplusplus reset
 
-void fn_8019AA9C(void) {
+void fn_8019AA9C(void *arg0) {
     M2C_UNK fn_8036C3AC(void);
     M2C_UNK fn_80373900(void);
 
