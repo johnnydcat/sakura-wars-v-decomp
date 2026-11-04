@@ -229,6 +229,7 @@ void fn_800703E4(void *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8009429C(void *, s32 *);
 extern "C" void fn_8037EDD0(void *, void *, u32);
+#pragma dont_inline on
 extern "C" void fn_800704E4(void *arg0) {
     s32 ofs;
     s32 i;
