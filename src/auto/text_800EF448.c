@@ -15,9 +15,11 @@ struct ActorVt {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44();
+    virtual void v44(s32 arg0, s32 arg1, s32 arg2);
     virtual void v45(s32 arg);
 };
+
+extern "C" M2C_UNK fn_801A47CC(s32);
 
 extern "C" s32 fn_801C113C(void *);
 extern "C" M2C_UNK fn_8018DC50(void *);
