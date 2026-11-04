@@ -6246,6 +6246,30 @@ void *fn_8010A87C(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801B3A84(s32 arg0, s32 arg1);
+extern "C" const s32 lbl_803BCA40[];
+extern "C" void fn_8010A8F8(void *arg0) {
+    const s32 *var_r31;
+    u32 var_r30;
+
+    var_r31 = lbl_803BCA40;
+    var_r30 = 0;
+    do {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(*var_r31);
+        var_r30++;
+        var_r31 += 2;
+    } while (var_r30 < 10);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A1);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A2);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A3);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A4);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A5);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A0);
+    fn_8018CC3C(arg0);
+}
+#pragma cplusplus reset
+
 #pragma dont_inline on
 M2C_UNK fn_8010B2C4(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
