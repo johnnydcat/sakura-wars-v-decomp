@@ -274,6 +274,8 @@ s32 fn_8000C150(void) {
     return M2C_FIELD((void *) lbl_8056FC30, s32 *, 0x64) == 0;
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_8000C190(void) {
     s32 fn_8000C10C(void);
     extern s32 lbl_8056FC30;
@@ -283,6 +285,7 @@ s32 fn_8000C190(void) {
     }
     return M2C_FIELD((void *) lbl_8056FC30, s32 *, 0x70);
 }
+#pragma pop
 
 s32 fn_8000C1C8(void) {
     s32 fn_8000C10C(void);
