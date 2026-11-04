@@ -2085,6 +2085,40 @@ void fn_802A0ED0(void *arg0) {
     fn_802A1090(M2C_FIELD(arg0, s32 *, 0x274));
 }
 
+#pragma cplusplus on
+#pragma push
+#pragma dont_inline on
+extern "C" void fn_802A0EE0(void *arg0) {
+    SeqReader reader;
+    void *result;
+    void (*cb)(s32, void *, s32);
+    s32 size;
+
+    M2C_FIELD(arg0, SeqFile **, 0x10)->seek(0, 0);
+    size = M2C_FIELD(arg0, SeqFile **, 0x10)->read(M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18));
+    M2C_FIELD(arg0, SeqFile **, 0x10) = 0;
+    if (size == -3) {
+        cb = M2C_FIELD(arg0, void (**)(s32, void *, s32), 0x1C);
+        if (cb != 0) {
+            cb(0, 0, M2C_FIELD(arg0, s32 *, 0x20));
+        }
+    } else if (size != M2C_FIELD(arg0, s32 *, 0x18)) {
+        cb = M2C_FIELD(arg0, void (**)(s32, void *, s32), 0x1C);
+        if (cb != 0) {
+            cb(0, 0, M2C_FIELD(arg0, s32 *, 0x20));
+        }
+    } else {
+        fn_8029F230(&reader, M2C_FIELD(arg0, SeqHeader **, 0x14));
+        result = fn_8029F2A0(&reader);
+        cb = M2C_FIELD(arg0, void (**)(s32, void *, s32), 0x1C);
+        if (cb != 0) {
+            cb(1, result, M2C_FIELD(arg0, s32 *, 0x20));
+        }
+    }
+}
+#pragma pop
+#pragma cplusplus off
+
 void fn_802A0FE0(void *arg0) {
     void (*func)(s32, s32, s32);
 
