@@ -8592,7 +8592,7 @@ void fn_80115EA0(s32 arg0) {
 }
 
 void fn_80115EA8(s32 arg0) {
-    M2C_UNK fn_801157AC(s32);
+    M2C_UNK fn_801157AC();
     fn_801157AC(arg0 - 0x34);
 }
 
