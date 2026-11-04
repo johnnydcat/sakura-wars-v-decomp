@@ -639,6 +639,40 @@ void fn_802AEFF0(void) {
 
 }
 
+void *fn_802AF000(void) {
+    M2C_UNK __register_global_object(void *, void *, void *);
+    void *fn_802AF080(void *, s32);
+    struct Lists {
+        u8 unk0;
+        s32 unk4;
+        void *unk8;
+        void *unkC;
+        s32 unk10;
+        void *unk14;
+        void *unk18;
+    };
+    extern struct Lists lbl_804A658C;
+    extern u8 lbl_804A6580[];
+    extern s8 lbl_805701D8;
+    void *list2;
+    void *list1;
+
+    if (lbl_805701D8 == 0) {
+        lbl_804A658C.unk0 = 0;
+        lbl_804A658C.unk4 = 0;
+        list1 = &lbl_804A658C.unk8;
+        lbl_804A658C.unk8 = list1;
+        lbl_804A658C.unkC = list1;
+        lbl_804A658C.unk10 = 0;
+        list2 = &lbl_804A658C.unk14;
+        lbl_804A658C.unk14 = list2;
+        lbl_804A658C.unk18 = list2;
+        __register_global_object(&lbl_804A658C, fn_802AF080, lbl_804A6580);
+        lbl_805701D8 = 1;
+    }
+    return &lbl_804A658C;
+}
+
 void *fn_802AF080(void *arg0, s32 arg1) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_8000D810(void *);
