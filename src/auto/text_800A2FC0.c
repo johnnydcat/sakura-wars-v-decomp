@@ -5086,6 +5086,26 @@ void *fn_800BE6E0(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800BF1D8(void *arg0, s32 arg1) {
+    extern u8 lbl_803EC888[];
+    VChild *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, VChild **, 0x34);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC888;
+        if (child != NULL) {
+            child->v03();
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma cplusplus reset
+
 extern u8 lbl_803B9758[];
 #pragma cplusplus on
 extern "C" void fn_800BF260(VTask *arg0) {
