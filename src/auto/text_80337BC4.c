@@ -289,6 +289,8 @@ s32 fn_80339460(s32 arg0) {
     return -1;
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_803394C0(s32 arg0) {
     extern s8 lbl_804E7438[96];
     return lbl_804E7438[arg0];
@@ -303,6 +305,7 @@ void fn_803394E0(s32 arg0) {
     lbl_804E7428[arg0] = -1;
     lbl_804E7438[v] = -1;
 }
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
