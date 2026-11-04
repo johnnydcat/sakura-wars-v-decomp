@@ -5647,7 +5647,7 @@ void fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8025446C(s32);
+    void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
