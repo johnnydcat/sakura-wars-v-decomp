@@ -184,6 +184,14 @@ typedef struct UnkStack80021FC4 {
     s32 count;
 } UnkStack80021FC4;
 
+static inline void UnkStack_Overflow(UnkStack80021FC4 *self) {
+    void fn_80379EB8(u8 *, ...);
+    extern u8 lbl_803B78F8[];
+
+    self->flags |= 0x40000000;
+    fn_80379EB8(lbl_803B78F8);
+}
+
 static inline void SetRot_8002CC84(void *arg0, void *arg1) {
     s32 fn_8002246C(s32, s32);
     M2C_UNK fn_8039E528(f32 *, void *);
@@ -14504,14 +14512,18 @@ void fn_800580C4(void *arg0) {
 M2C_UNK fn_80058134(void *arg0) {
     M2C_UNK fn_8036AF20(s32, s32);
     M2C_UNK fn_8036B8D0(s32, s32);
+    s32 v;
 
     M2C_FIELD(arg0, f32 *, 0x44) = SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C));
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x2C) == 8) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x40);
-    } else if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20) != 0) {
-        fn_8036AF20(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x34));
-        fn_8036B8D0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x40));
+    } else {
+        v = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20);
+        if (v != 0) {
+            fn_8036AF20(v, M2C_FIELD(arg0, s32 *, 0x34));
+            fn_8036B8D0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x40));
+        }
     }
 }
 
