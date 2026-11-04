@@ -501,6 +501,18 @@ void *fn_800A5B0C(void *arg0) {
     return fn_800A414C((void *) mgr, M2C_FIELD(arg0, s32 *, 0x14));
 }
 
+void *fn_800A6164(void *arg0) {
+    void *next;
+    void *node;
+
+    node = M2C_FIELD(arg0, void **, 0x18);
+    if (node != NULL) {
+        for (; (next = M2C_FIELD(node, void **, 0x654)) != NULL; node = next) {
+        }
+    }
+    return node;
+}
+
 s32 fn_800A6B18(void) {
     extern s32 lbl_8056FE3C;
     return lbl_8056FE3C;
