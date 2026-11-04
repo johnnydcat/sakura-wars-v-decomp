@@ -610,6 +610,40 @@ u8 fn_80229940(void) {
     return lbl_805700E0;
 }
 
+typedef struct {
+    s32 count;
+    void *name;
+    u8 a[0x340];
+    u8 b[0x400];
+    u8 c[0x100];
+    u8 d[0x20];
+    s32 e;
+    s32 f;
+    s32 g;
+    s32 h;
+    s32 i;
+    s32 j;
+} S80229948;
+
+static inline void S80229948_Init(S80229948 *p, void *name) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+
+    p->name = name;
+    if (p->count == 0) {
+        memset(p->a, 0, 0x340);
+        memset(p->b, 0, 0x400);
+        memset(p->c, 0xFF, 0x100);
+        memset(p->d, 0, 0x20);
+        p->e = 0;
+        p->f = 0;
+        p->g = 0;
+        p->h = 0;
+        p->i = -1;
+        p->j = 1;
+    }
+    p->count++;
+}
+
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
