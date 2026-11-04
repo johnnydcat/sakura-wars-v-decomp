@@ -4649,6 +4649,22 @@ void fn_801A1F48(void) {
     M2C_FIELD(fn_800A6B60(), u32 *, 0x18) |= 0x0EF08000;
 }
 
+void fn_801A1FB8(void) {
+    void *fn_800A6B60(void);
+    extern void *lbl_8056FFC8;
+    void *p;
+
+    p = M2C_FIELD(lbl_8056FFC8, void **, 0x5C);
+    if (p != NULL) {
+        M2C_FIELD(p, u32 *, 0x18) &= 0xF10F7FFF;
+    }
+    p = M2C_FIELD(lbl_8056FFC8, void **, 0x64);
+    if (p != NULL) {
+        M2C_FIELD(p, u32 *, 0x18) &= 0xF10F7FFF;
+    }
+    M2C_FIELD(fn_800A6B60(), u32 *, 0x18) &= 0xF10F7FFF;
+}
+
 #pragma cplusplus reset
 
 s32 fn_801A20D0(void) {
@@ -8845,6 +8861,33 @@ void *fn_801CF410(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_801CF47C(void *arg0, void *arg1) {
+    ActorVt *child;
+
+    child = M2C_FIELD(arg0, ActorVt **, 0x34);
+    if (child != NULL) {
+        child->v11();
+        M2C_FIELD(arg0, void **, 0x34) = NULL;
+    }
+    child = M2C_FIELD(arg0, ActorVt **, 0x38);
+    if (child != NULL) {
+        child->v11();
+        M2C_FIELD(arg0, void **, 0x38) = NULL;
+    }
+    child = M2C_FIELD(arg0, ActorVt **, 0x3C);
+    if (child != NULL) {
+        child->v11();
+        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
+        fn_80010E90(M2C_FIELD(arg0, s32 *, 0x44), 0);
+        M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    }
+    M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
+}
+#pragma cplusplus reset
 
 void fn_801CF53C(void *arg0) {
     M2C_UNK fn_801CF5A4();
