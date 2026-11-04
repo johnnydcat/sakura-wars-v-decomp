@@ -156,6 +156,8 @@ struct TrackObj {
     virtual void v06(s32 arg);
 };
 
+extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
+
 struct SubNode {
     u8 pad[0x14];
     SubObj sub;
