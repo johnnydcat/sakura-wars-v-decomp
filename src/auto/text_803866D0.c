@@ -3822,6 +3822,28 @@ void fn_803A1240(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     arg0[2] = z;
 }
 
+void fn_803A12B0(f32 *arg0, const f32 *arg1, f32 s) {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    if (arg1 == NULL) {
+        x = arg0[0] * s;
+        y = arg0[1] * s;
+        z = arg0[2] * s;
+        arg0[0] = x;
+        arg0[1] = y;
+        arg0[2] = z;
+        return;
+    }
+    x = arg1[0] * s;
+    y = arg1[1] * s;
+    z = arg1[2] * s;
+    arg0[0] = x;
+    arg0[1] = y;
+    arg0[2] = z;
+}
+
 void fn_803A1308(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
     extern const f32 lbl_80575C14;
     f32 inv = lbl_80575C14 - t;
