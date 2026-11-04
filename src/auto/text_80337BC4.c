@@ -1872,6 +1872,20 @@ s32 fn_80351BF0(OSMutex *mutex) {
     return ret;
 }
 
+void fn_80351CB0(s32 arg0, s32 arg1) {
+    M2C_UNK OSDisableInterrupts(void);
+    void fn_8034E630(s32, s32, s32 *);
+    extern s32 lbl_80570718;
+    s32 sp8;
+
+    OSDisableInterrupts();
+    OSSetArenaLo(0x81280000);
+    OSSetArenaHi(0x812F0000);
+    sp8 = 0;
+    lbl_80570718 = *(s32 *)0x80003194;
+    fn_8034E630(arg1, arg0 | 0x80000000, &sp8);
+}
+
 void fn_80351D20(s32 *arg0, s32 *arg1) {
     extern s32 lbl_80570760;
     extern s32 lbl_80570764;
@@ -3866,6 +3880,7 @@ s32 fn_8035EB68(void *arg0, void *arg1) {
         s32 unkF4;
     } *a = arg0, *b = arg1;
     f32 sp8[4];
+    s32 ret = 0;
 
     if ((a->flags & 0x20000000) && (b->flags & 0x20000000)) {
         fn_8035F118(b);
@@ -3874,11 +3889,11 @@ s32 fn_8035EB68(void *arg0, void *arg1) {
         fn_803A15D4(a->unkD0, a->mtx);
         fn_803A15E0(a->unkE0, a->mtx);
         fn_803A15EC(sp8, a->mtx);
-        a->unkF4 = 1;
         a->unkF0 = lbl_80575600 * -sp8[2];
-        return 1;
+        a->unkF4 = 1;
+        ret = 1;
     }
-    return 0;
+    return ret;
 }
 #pragma pop
 
