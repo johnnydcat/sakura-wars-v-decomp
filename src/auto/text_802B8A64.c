@@ -1034,14 +1034,17 @@ void fn_802D8780(void *arg0) {
     }
 }
 
-void fn_802D87A0(void *arg0) {
+#pragma push
+#pragma auto_inline off
+void fn_802D87A0(void *arg0, const void *arg1, u32 arg2) {
     M2C_UNK fn_802D86C0(void *, ...);
     extern u8 lbl_80570438;
 
     if (lbl_80570438 == 0) {
-        fn_802D86C0(arg0);
+        fn_802D86C0(arg0, arg1, arg2);
     }
 }
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
@@ -2160,6 +2163,48 @@ s32 fn_8030CAB0(u64 titleId, u32 arg2) {
     rc = fn_8033CC40(__esFd_8056F790, 8, 2, 0, vec);
     __esFd_8056F790 = -1;
     return rc;
+}
+
+s32 ESP_DiGetTicketView(u32 ticket, u32 view) {
+    extern s32 __esFd_8056F790;
+    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
+    u32 vec[4] __attribute__((aligned(32)));
+
+    if (__esFd_8056F790 < 0 || view == 0) {
+        return -0x3F9;
+    }
+    if ((ticket & 0x1F) || (view & 0x1F)) {
+        return -0x3F9;
+    }
+    vec[0] = ticket;
+    if (ticket == 0) {
+        vec[1] = 0;
+    } else {
+        vec[1] = 0x2A4;
+    }
+    vec[2] = view;
+    vec[3] = 0xD8;
+    return IOS_Ioctlv(__esFd_8056F790, 0x1B, 1, 1, vec);
+}
+
+s32 ESP_GetDataDir(u64 titleId, u32 path) {
+    extern s32 __esFd_8056F790;
+    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
+    u64 args[26] __attribute__((aligned(32)));
+    u32 vec[4] __attribute__((aligned(32)));
+
+    if (__esFd_8056F790 < 0 || path == 0) {
+        return -0x3F9;
+    }
+    if (path & 0x1F) {
+        return -0x3F9;
+    }
+    args[0] = titleId;
+    vec[2] = path;
+    vec[0] = (u32)args;
+    vec[1] = 8;
+    vec[3] = 0x1E;
+    return IOS_Ioctlv(__esFd_8056F790, 0x1D, 1, 1, vec);
 }
 
 s32 fn_8030D120(void) {
@@ -3429,6 +3474,30 @@ void fn_80315F90(s32 arg0, s32 arg1) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+void fn_80316170(s32 arg0, u32 *arg1) {
+    extern void *__GXData;
+    u32 color = *arg1;
+    u32 reg;
+    u32 reg2;
+
+    arg0 *= 2;
+    reg = (arg0 + 0xE0) << 24;
+    reg = __rlwimi(reg, color, 8, 24, 31);
+    reg = __rlwimi(reg, color, 12, 12, 19);
+    reg2 = (arg0 + 0xE1) << 24;
+    reg2 = __rlwimi(reg2, color, 24, 24, 31);
+    reg2 = __rlwimi(reg2, color, 28, 12, 19);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg2;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg2;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg2;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
+}
+
 void fn_803161D0(s32 arg0, const u32 *arg1) {
     extern void *__GXData;
     u32 w0 = arg1[0];
@@ -3448,6 +3517,27 @@ void fn_803161D0(s32 arg0, const u32 *arg1) {
     *(volatile u32 *) 0xCC008000 = reg1;
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg1;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg1;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
+}
+
+void fn_80316240(s32 arg0, const u32 *arg1) {
+    extern void *__GXData;
+    u32 color = *arg1;
+    u32 reg0;
+    u32 reg1;
+
+    reg0 = (arg0 * 2 + 0xE0) << 24;
+    reg0 = __rlwimi(reg0, color, 8, 24, 31);
+    reg0 = __rlwimi(reg0, color, 12, 12, 19);
+    reg0 = __rlwimi(reg0, 8, 20, 8, 11);
+    reg1 = (arg0 * 2 + 0xE1) << 24;
+    reg1 = __rlwimi(reg1, color, 24, 24, 31);
+    reg1 = __rlwimi(reg1, color, 28, 12, 19);
+    reg1 = __rlwimi(reg1, 8, 20, 8, 11);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg0;
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg1;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
