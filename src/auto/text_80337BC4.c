@@ -2225,7 +2225,7 @@ void __OSReturnToMenu(u8 arg0) {
     if (ESP_InitLib() != 0) {
         ReturnToMenuFailed();
     }
-    ticket = OSAllocFromMEM1ArenaLo(0xE0, 0x20);
+    ticket = ((void *(*)(u32, u32)) OSAllocFromMEM1ArenaLo)(0xE0, 0x20);
     if (ticket == NULL) {
         ReturnToMenuFailed();
     }
@@ -4577,6 +4577,19 @@ f32 fn_8035F120(void *arg0) {
     }
     return temp_f1;
 }
+
+#pragma push
+#pragma auto_inline off
+void fn_8035F13C(void *arg0) {
+    M2C_UNK fn_803A15F8(void *);
+    extern f32 lbl_80575620;
+
+    M2C_FIELD(arg0, s32 *, 0) = 0x544D4348;
+    fn_803A15F8((u8 *) arg0 + 0x3C);
+    M2C_FIELD(arg0, s32 *, 4) &= ~0x20000000;
+    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80575620;
+}
+#pragma pop
 
 void fn_8035F18C(void) {
     M2C_UNK fn_80383F74();
