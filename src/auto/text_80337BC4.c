@@ -1912,6 +1912,37 @@ void fn_80351D20(s32 *arg0, s32 *arg1) {
     *arg1 = lbl_80570764;
 }
 
+void OSRegisterShutdownFunction(void *arg0) {
+    OSShutdownFunctionInfo *info = arg0;
+    OSShutdownFunctionInfo *tmp;
+    OSShutdownFunctionInfo *prev;
+
+    for (tmp = ShutdownFunctionQueue_80570770.head; tmp != NULL && tmp->priority <= info->priority; tmp = tmp->next) {
+    }
+
+    if (tmp == NULL) {
+        prev = ShutdownFunctionQueue_80570770.tail;
+        if (prev == NULL) {
+            ShutdownFunctionQueue_80570770.head = info;
+        } else {
+            prev->next = info;
+        }
+        info->prev = prev;
+        info->next = NULL;
+        ShutdownFunctionQueue_80570770.tail = info;
+    } else {
+        info->next = tmp;
+        prev = tmp->prev;
+        tmp->prev = info;
+        info->prev = prev;
+        if (prev == NULL) {
+            ShutdownFunctionQueue_80570770.head = info;
+        } else {
+            prev->next = info;
+        }
+    }
+}
+
 s32 fn_80351DD0(s32 final, u32 event) {
     s32 __OSSyncSram(void);
     OSShutdownFunctionInfo *info;
@@ -3937,21 +3968,28 @@ s32 fn_8035EB68(void *arg0, void *arg1) {
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_8035ECF4(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
+    f32 *v;
+    f32 vx;
+    f32 vy;
+    f32 vz;
+
     if (arg1 != 0) {
-        f32 ax = M2C_FIELD(arg0, f32 *, 0xC0) + x;
-        f32 ay = M2C_FIELD(arg0, f32 *, 0xC4) + y;
-        f32 az = M2C_FIELD(arg0, f32 *, 0xC8) + z;
-        M2C_FIELD(arg0, f32 *, 0xC0) = ax;
-        M2C_FIELD(arg0, f32 *, 0xC4) = ay;
-        M2C_FIELD(arg0, f32 *, 0xC8) = az;
+        v = (f32 *) (arg0 + 0xC0);
+        vx = v[0] + x;
+        vy = v[1] + y;
+        vz = v[2] + z;
+        v[0] = vx;
+        v[1] = vy;
+        v[2] = vz;
     }
     if (arg2 != 0) {
-        f32 bx = M2C_FIELD(arg0, f32 *, 0xD0) + x;
-        f32 by = M2C_FIELD(arg0, f32 *, 0xD4) + y;
-        f32 bz = M2C_FIELD(arg0, f32 *, 0xD8) + z;
-        M2C_FIELD(arg0, f32 *, 0xD0) = bx;
-        M2C_FIELD(arg0, f32 *, 0xD4) = by;
-        M2C_FIELD(arg0, f32 *, 0xD8) = bz;
+        v = (f32 *) (arg0 + 0xD0);
+        vx = v[0] + x;
+        vy = v[1] + y;
+        vz = v[2] + z;
+        v[0] = vx;
+        v[1] = vy;
+        v[2] = vz;
     }
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
 }
