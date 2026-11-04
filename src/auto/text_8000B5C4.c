@@ -12906,6 +12906,19 @@ s32 fn_8004FA98(void) {
     return 0x2C6;
 }
 
+void fn_8004FC84(void *arg0) {
+    f32 fn_80022DB8(void *, u32);
+    M2C_UNK fn_8037EAF8(void *, void *, f32);
+    f32 sp8[4];
+    u32 raw;
+
+    if ((M2C_FIELD(arg0, u32 *, 0) & 0x40000000) == 0) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
+        fn_8037EAF8((char *) arg0 + 0x38, sp8, fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
+        M2C_FIELD(arg0, f32 *, 0x34) = sp8[0];
+    }
+}
+
 void fn_8004FCEC(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
