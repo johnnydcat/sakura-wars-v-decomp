@@ -126,7 +126,7 @@ extern "C" void fn_8032C9B0(Base8032B814 *arg0, s32 arg1, s32 arg2) {
 
 extern "C" void *memcpy(void *, const void *, u32);
 
-template <typename T> inline T Min(T a, T b) {
+template <typename T> inline const T &Min(const T &a, const T &b) {
     return a > b ? b : a;
 }
 
