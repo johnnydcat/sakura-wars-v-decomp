@@ -857,8 +857,8 @@ s32 vsnprintf(char *s, u32 n, const char *format, va_list arg) {
 
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_8021AC84(s32 s, s32 format, s32 arg) {
-    return vsnprintf((char *) s, 0xFFFFFFFF, (const char *) format, (void *) arg);
+s32 fn_8021AC84(char *s, const char *format, va_list arg) {
+    return vsnprintf(s, 0xFFFFFFFF, format, arg);
 }
 #pragma pop
 
@@ -8884,6 +8884,7 @@ void fn_8028678C(s32 arg0) {
     extern const s8 lbl_803D2208[];
     volatile s32 *s = lbl_8048A028;
     s32 sp8;
+    void *t;
 
     if (fn_8023D288((s8 *)lbl_803D2208, &sp8) == 0) {
         arg0 = sp8;
@@ -8892,10 +8893,12 @@ void fn_8028678C(s32 arg0) {
     if (s[0] <= 1 || s[1] != arg0) {
         s[1] = arg0;
         if (arg0 == -1) {
-            inline_set_period(s + 2, 1);
+            t = (void *)(s + 2);
+            M2C_FIELD(t, volatile s32 *, 4) = 1;
             s[2] = 0;
         } else {
-            inline_set_period(s + 2, *(u32 *)0x800000F8 >> 2);
+            t = (void *)(s + 2);
+            M2C_FIELD(t, volatile s32 *, 4) = *(u32 *)0x800000F8 >> 2;
             s[2] = 0;
         }
     }
