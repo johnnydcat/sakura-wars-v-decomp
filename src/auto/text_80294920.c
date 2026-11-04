@@ -142,10 +142,7 @@ s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
     value = M2C_FIELD(arg0, u32 *, 0x10);
     result = 0;
     if (value != 0) {
-        inRange = 0;
-        if (arg1 <= value && value <= arg2) {
-            inRange = 1;
-        }
+        inRange = arg1 <= value && value <= arg2;
         if (inRange != 0) {
             result = 1;
         }
@@ -284,34 +281,40 @@ void fn_802963D0(void *arg0, u16 *arg1) {
     } Pair;
     M2C_UNK fn_80297320(void *, Pair *);
     Pair buf[8];
+    u16 v0 = arg1[0];
+    u16 v1 = arg1[1];
+    u16 v2 = arg1[2];
+    u16 v3 = arg1[3];
+    u16 v4 = arg1[4];
+    u16 v5 = arg1[5];
+    u16 v6 = arg1[6];
+    u16 v7 = arg1[7];
 
-    buf[0].value = arg1[0];
+    buf[0].value = v0;
     buf[0].zero = 0;
-    buf[1].value = arg1[1];
+    buf[1].value = v1;
     buf[1].zero = 0;
-    buf[2].value = arg1[2];
+    buf[2].value = v2;
     buf[2].zero = 0;
-    buf[3].value = arg1[3];
+    buf[3].value = v3;
     buf[3].zero = 0;
-    buf[4].value = arg1[4];
+    buf[4].value = v4;
     buf[4].zero = 0;
-    buf[5].value = arg1[5];
+    buf[5].value = v5;
     buf[5].zero = 0;
-    buf[6].value = arg1[6];
+    buf[6].value = v6;
     buf[6].zero = 0;
-    buf[7].value = arg1[7];
+    buf[7].value = v7;
     buf[7].zero = 0;
     fn_80297320(arg0, buf);
 }
 
 void fn_80296F90(void *arg0, s32 arg1) {
-    u32 x = 0x8000;
-
-    M2C_FIELD(arg0, u16 *, 8) = x;
+    M2C_FIELD(arg0, u16 *, 8) = 0x8000;
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s8 *, 0xC) = 1;
-    M2C_FIELD(arg0, u16 *, 0xE) = x;
+    M2C_FIELD(arg0, u8 *, 0xC) = 1;
+    M2C_FIELD(arg0, u16 *, 0xE) = M2C_FIELD(arg0, u16 *, 8);
     M2C_FIELD(arg0, u16 *, 0xA) = 0;
 }
 
@@ -400,6 +403,28 @@ void fn_802977D0(u8 *arg0, u8 *arg1, u32 arg2) {
         arg0[0x24] = 1;
     }
 }
+
+M2C_UNK fn_80297C20(void *arg0, void *arg1) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_802B1960(void *, void *);
+    M2C_UNK fn_802B1930(void *, void **, void *);
+    void *sp8;
+    s32 level;
+    s32 level2;
+    u8 *node;
+
+    level = OSDisableInterrupts();
+    M2C_FIELD(arg1, u8 *, 0x1D) = 1;
+    level2 = OSDisableInterrupts();
+    node = (u8 *) arg1 + 0x40;
+    fn_802B1960(arg0, node);
+    sp8 = (u8 *) arg0 + 0x1C;
+    fn_802B1930((u8 *) arg0 + 0x18, &sp8, node);
+    OSRestoreInterrupts(level2);
+    OSRestoreInterrupts(level);
+}
+
 #pragma dont_inline reset
 
 void *fn_80297E30(void *arg0) {
@@ -632,16 +657,13 @@ extern "C" void fn_80299DB0(VObj *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80299EC0(VObj **arg0, s32 arg1) {
-    s32 ret;
+extern "C" bool fn_80299EC0(VObj **arg0, s32 arg1) {
     VObj *obj = *arg0;
 
     if (obj == NULL) {
-        ret = 0;
-    } else {
-        return obj->slot2(M2C_FIELD(arg0, s32 *, 0xC), arg1);
+        return false;
     }
-    return ret;
+    return obj->slot2(M2C_FIELD(arg0, s32 *, 0xC), arg1);
 }
 #pragma cplusplus reset
 
