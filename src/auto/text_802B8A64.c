@@ -81,6 +81,10 @@ typedef struct GXFifoSave {
     u8 cpuFifo[0x80];
 } GXFifoSave;
 
+static u8 lbl_804E6AA8[0x80];
+static u8 lbl_804E6B28[0x600];
+static u8 lbl_804E7128[0x80];
+
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -2651,10 +2655,10 @@ void __GXFlushTextureState(void) {
 
 void fn_80316380(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern void *__GXData;
+    u32 *kcol;
     s32 idx1 = arg0 * 2 + 1;
     s32 idx0 = arg0 * 2;
     void *gx = __GXData;
-    u32 *kcol;
 
     kcol = (u32 *) ((u8 *) gx + 0x200);
     kcol[idx0] = __rlwimi(kcol[idx0], arg1, 0, 30, 31);
@@ -2840,12 +2844,11 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern void *__GXData;
-    u32 reg = 0;
+    u32 reg;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
-    reg = __rlwimi(reg, arg1, 0, 31, 31);
-    reg = __rlwimi(reg, arg0, 1, 30, 30);
-    reg = __rlwimi(reg, 0x44, 24, 0, 7);
+    reg = 0;
+    reg = __rlwimi(__rlwimi(__rlwimi(reg, arg1, 0, 31, 31), arg0, 1, 30, 30), 0x44, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
