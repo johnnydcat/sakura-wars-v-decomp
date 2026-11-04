@@ -2069,6 +2069,31 @@ extern "C" void *fn_800B0E2C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_800B167C(void *arg0, const void *arg1) {
+    extern f32 lbl_80571DA8;
+    if ((M2C_FIELD(arg0, f32 *, 0x90) != M2C_FIELD(arg1, f32 *, 0)) || (M2C_FIELD(arg0, f32 *, 0x94) != M2C_FIELD(arg1, f32 *, 4)) || (M2C_FIELD(arg0, f32 *, 0x98) != M2C_FIELD(arg1, f32 *, 8))) {
+        f32 a = M2C_FIELD(arg0, f32 *, 0x70);
+        f32 b = M2C_FIELD(arg0, f32 *, 0x74);
+        f32 c = M2C_FIELD(arg0, f32 *, 0x78);
+        f32 d = M2C_FIELD(arg0, f32 *, 0x7C);
+        f32 e = M2C_FIELD(arg1, f32 *, 0);
+        f32 f = M2C_FIELD(arg1, f32 *, 4);
+        f32 g = M2C_FIELD(arg1, f32 *, 8);
+        f32 h = M2C_FIELD(arg1, f32 *, 0xC);
+        M2C_FIELD(arg0, f32 *, 0x80) = a;
+        M2C_FIELD(arg0, f32 *, 0x84) = b;
+        M2C_FIELD(arg0, f32 *, 0x88) = c;
+        M2C_FIELD(arg0, f32 *, 0x8C) = d;
+        M2C_FIELD(arg0, f32 *, 0x90) = e;
+        M2C_FIELD(arg0, f32 *, 0x94) = f;
+        M2C_FIELD(arg0, f32 *, 0x98) = g;
+        M2C_FIELD(arg0, f32 *, 0x9C) = h;
+        M2C_FIELD(arg0, f32 *, 0xA4) = lbl_80571DA8;
+        M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+    }
+}
+
 #pragma cplusplus reset
 
 void *fn_800B17F4(void *arg0, s32 arg1) {
@@ -4255,7 +4280,7 @@ s32 *fn_800BE5A4(s32 *arg0) {
     }
     x = arg0[2];
     y = arg0[1];
-    cur = (s32 *) ((u32) (((y << 24) | ((y << 8) & 0xFF0000) | ((y >> 8) & 0xFF00) | (y >> 24)) + ((u8 *) arg0 + ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24))) + 0xF) & ~0xF);
+    cur = (s32 *) ((u32) (((y << 24) | ((y << 8) & 0xFF0000) | ((y >> 8) & 0xFF00) | (y >> 24)) + (u8 *) ((u8 *) ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) + (u32) arg0) + 0xF) & ~0xF);
     while (*cur != 0x454F4643) {
         if (cur[0] == 0 && (x = cur[1], ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) == 0) && (x = cur[2], ((x << 24) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | (x >> 24)) == 0)) {
             cur += 4;
