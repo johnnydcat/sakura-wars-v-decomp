@@ -668,7 +668,6 @@ s32 fn_8036B1F4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return var_r31;
 }
-#pragma use_lmw_stmw reset
 
 void fn_8036B2A0(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x6C) = farg0;
