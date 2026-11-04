@@ -862,9 +862,6 @@ void fn_8038E8AC(s32 arg0, s32 arg1) {
 }
 
 void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
-    typedef struct {
-        f32 x, y, z, w;
-    } Quat;
     void fn_8039E270();
     void fn_8039E2A8(s32, s32, s32);
     void fn_8039E2BC(s32, s32);
@@ -872,7 +869,7 @@ void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039F7B4(f32 *, const f32 *);
     void fn_8039F828(f32 *, const f32 *);
     extern s32 lbl_803DB7A0[12];
-    Quat q;
+    f32 q[4];
     f32 m[12];
     f32 w, z, y, x;
 
@@ -885,12 +882,12 @@ void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
         y = ((f32 *)arg1)[5];
         z = ((f32 *)arg1)[6];
         w = ((f32 *)arg1)[7];
-        q.x = x;
-        q.y = y;
-        q.z = z;
-        q.w = w;
-        fn_8039F7B4((f32 *)&q, (f32 *)&q);
-        fn_8039F828(m, (f32 *)&q);
+        q[1] = y;
+        q[2] = z;
+        q[3] = w;
+        q[0] = x;
+        fn_8039F7B4(q, q);
+        fn_8039F828(m, q);
         fn_8039E2A8(arg0, arg0, (s32) m);
     }
     if (arg2 & 0x2000) {
@@ -1836,6 +1833,52 @@ void fn_80393934(s32 arg0) {
         q += 0x20;
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_803939FC(s32 arg0) {
+    extern u8 lbl_8056DE54[156];
+    M2C_UNK fn_803150E0(u8 *, s32, s32);
+    M2C_UNK fn_80315350(u8 *, M2C_UNK);
+    u8 *base;
+    u8 *p;
+    u8 *q;
+    s32 a;
+    s32 b;
+    u32 i;
+
+    a = 1;
+    b = 1;
+    switch (arg0) {
+    case 0:
+        a = 1;
+        b = 1;
+        break;
+    case 1:
+        a = 0;
+        b = 1;
+        break;
+    case 2:
+        a = 1;
+        b = 0;
+        break;
+    case 3:
+        a = 0;
+        b = 0;
+        break;
+    }
+    base = lbl_8056DE54;
+    i = 0;
+    p = base + 8;
+    q = p;
+    for (; i < M2C_FIELD(base, u32 *, 0x90); i++) {
+        fn_803150E0(p, a, b);
+        fn_80315350(q, i);
+        p += 0x20;
+        q += 0x20;
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 void fn_80393AC4(s32 arg0) {
