@@ -5998,7 +5998,7 @@ s32 fn_8024E800(void) {
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_8024E82C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8022FCC0(s32, s32);
+    s32 fn_8022FCC0();
     if (arg0 == 0) {
         return;
     }
