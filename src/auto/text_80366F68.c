@@ -2092,7 +2092,7 @@ void fn_8036D658(void *arg0, void *arg1, void *arg2) {
     fn_8036D508(arg0, arg1, 0, arg2);
 }
 
-void fn_8036D7F0(f32 *arg0, s32 arg1, s32 arg2) {
+void fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
     struct Params {
         f32 x;
         f32 y;
@@ -2116,18 +2116,18 @@ void fn_8036D7F0(f32 *arg0, s32 arg1, s32 arg2) {
     fn_8036D664(&params, arg2);
 }
 
-s32 fn_8036DAF8(void *arg0, s32 arg1) {
+s32 fn_8036DAF8(const void *arg0, s32 arg1) {
     void fn_80362BB0(s32);
-    s32 fn_8036DB68(void *, s32, s32, s32, s32, f32);
+    s32 fn_8036DB68(const void *, s32, s32, s32, s32, f32);
     extern s32 lbl_805709A0;
     extern const f32 lbl_80575718;
-    s32 obj;
     s32 saved;
+    s32 obj;
     s32 ret;
 
     obj = lbl_805709A0;
     saved = M2C_FIELD(M2C_FIELD(obj, void **, 0x120), s32 *, 0x20);
-    ret = fn_8036DB68(arg0, arg1, 0, M2C_FIELD(arg0, s32 *, 0x14) + 1, 0, lbl_80575718);
+    ret = fn_8036DB68(arg0, arg1, 0, *(const s32 *) ((const u8 *) arg0 + 0x14) + 1, 0, lbl_80575718);
     fn_80362BB0(obj);
     M2C_FIELD(M2C_FIELD(obj, void **, 0x120), s32 *, 0x20) = saved;
     return ret;
@@ -4923,6 +4923,23 @@ s32 fn_8037A468(void **arg0) {
 
 s32 fn_8037A748(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x34) != 0;
+}
+
+s32 fn_8037A75C(void *arg0) {
+    typedef struct {
+        s32 words[8];
+    } Cmd;
+    void fn_8037D0E8(s32, s32);
+    Cmd *p;
+
+    p = M2C_FIELD(arg0, Cmd **, 0x34);
+    if (p == NULL) {
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x34) = p->words[7];
+    M2C_FIELD(arg0, Cmd *, 0x3C) = *p;
+    fn_8037D0E8((s32)p, 0);
+    return 1;
 }
 
 s32 fn_8037A7E4(void *arg0) {
