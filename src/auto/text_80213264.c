@@ -19,6 +19,20 @@ struct VChild {
 };
 #pragma cplusplus off
 
+void *fn_80213264(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    void fn_80213328(void *);
+    M2C_UNK fn_8009518C(void *, void *);
+    extern M2C_UNK lbl_8040B458[14];
+    extern M2C_UNK lbl_8040B3C0[25];
+
+    fn_80093C3C(arg0, arg1, 0x100B);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_8040B458;
+    fn_80213328(arg0);
+    fn_8009518C(arg0, lbl_8040B3C0);
+    return arg0;
+}
+
 void *fn_802132BC(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -72,6 +86,29 @@ void fn_802133B4(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+s32 fn_80213DF0(u8 *arg0) {
+    s32 fn_80095D1C(s32);
+    s32 fn_800A34AC(s32, u8 *);
+    s32 fn_800A6B18();
+    s32 fn_801D3478(s32, u8 *, s32);
+    u8 *data;
+    u32 a;
+    u32 b;
+    s32 h;
+
+    if (*(u32 *)arg0 != 0x41535647) {
+        return 0;
+    }
+    data = arg0 + 0x10;
+    if (fn_800A34AC(fn_800A6B18(), data) == 0) {
+        return 0;
+    }
+    h = fn_80095D1C(0x100D);
+    a = ((u32 *)data)[1];
+    b = ((u32 *)data)[2];
+    return fn_801D3478(h, data + (((a & 0xFF000000) >> 24) | ((a & 0xFF0000) >> 8) | ((a & 0xFF00) << 8) | ((a & 0xFF) << 24)) + (((b & 0xFF000000) >> 24) | ((b & 0xFF0000) >> 8) | ((b & 0xFF00) << 8) | ((b & 0xFF) << 24)), 2) != 0;
+}
+
 s32 fn_80213EA0(void) {
     s32 fn_80095D1C(s32);
     s32 fn_800A3484();
@@ -86,6 +123,29 @@ s32 fn_80213EA0(void) {
     return temp_r31 + fn_801D3580(temp_r30, 2);
 }
 
+s32 fn_80214040(u8 *arg0) {
+    s32 fn_80095D1C(s32);
+    s32 fn_800A3470(s32, u8 *);
+    s32 fn_800A6B18();
+    s32 fn_801D3478(s32, u8 *, s32);
+    u8 *data;
+    u32 a;
+    u32 b;
+    s32 h;
+
+    if (*(u32 *)arg0 != 0x41535653) {
+        return 0;
+    }
+    data = arg0 + 0x10;
+    if (fn_800A3470(fn_800A6B18(), data) == 0) {
+        return 0;
+    }
+    h = fn_80095D1C(0x100D);
+    a = ((u32 *)data)[1];
+    b = ((u32 *)data)[2];
+    return fn_801D3478(h, data + (((b & 0xFF000000) >> 24) | ((b & 0xFF0000) >> 8) | ((b & 0xFF00) << 8) | ((b & 0xFF) << 24)) + (((a & 0xFF000000) >> 24) | ((a & 0xFF0000) >> 8) | ((a & 0xFF00) << 8) | ((a & 0xFF) << 24)), 1) != 0;
+}
+
 s32 fn_802140F0(void)
 {
   s32 fn_80095D1C(s32);
@@ -98,5 +158,24 @@ s32 fn_802140F0(void)
   fn_800A6B18();
   temp_r31 = (0, fn_800A3448() + 0x10);
   return temp_r31 + fn_801D3580(temp_r30, 1);
+}
+
+s32 fn_80214144(u8 *arg0) {
+    s32 fn_800A34C0(s32, u8 *);
+    s32 fn_800A6B18();
+
+    if (*(u32 *)arg0 != 0x41535647) {
+        return 0;
+    }
+    return fn_800A34C0(fn_800A6B18(), arg0 + 0x10) != 0;
+}
+
+s32 fn_8021419C(u8 *arg0) {
+    s32 fn_800A34C0(s32, u8 *);
+    s32 fn_800A6B18();
+    if (*(u32 *) arg0 != 'ASVS') {
+        return 0;
+    }
+    return fn_800A34C0(fn_800A6B18(), arg0 + 0x10) != 0;
 }
 
