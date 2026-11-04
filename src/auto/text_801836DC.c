@@ -29,26 +29,21 @@ static inline void stopMotion(void *arg0, s32 motion) {
     M2C_FIELD(arg0, s32 *, 0xB0) = flags | 0xC0;
 }
 
-static inline void FadePair(u8 *p) {
+static inline void FadeStep(u8 *e) {
     extern void *lbl_8056FFC8;
     extern const f32 lbl_8057352C;
     extern const f32 lbl_80573530;
-    s32 j;
     f32 v;
     f32 var_f3;
 
-    for (j = 0; j < 2; j++) {
-        u8 *e = p + j * 0x14;
-
-        var_f3 = ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000)
-                     ? lbl_8057352C : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
-        v = M2C_FIELD(e, f32 *, 4) * var_f3 + M2C_FIELD(e, f32 *, 0);
-        M2C_FIELD(e, f32 *, 0) = v;
-        if (v > lbl_80573530) {
-            M2C_FIELD(e, f32 *, 0) = lbl_80573530;
-            M2C_FIELD(e, f32 *, 4) = lbl_8057352C;
-            M2C_FIELD(e, s32 *, 0x10) = M2C_FIELD(e, s32 *, 0xC);
-        }
+    var_f3 = ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000)
+                 ? lbl_8057352C : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+    v = M2C_FIELD(e, f32 *, 4) * var_f3 + M2C_FIELD(e, f32 *, 0);
+    M2C_FIELD(e, f32 *, 0) = v;
+    if (v > lbl_80573530) {
+        M2C_FIELD(e, f32 *, 0) = lbl_80573530;
+        M2C_FIELD(e, f32 *, 4) = lbl_8057352C;
+        M2C_FIELD(e, s32 *, 0x10) = M2C_FIELD(e, s32 *, 0xC);
     }
 }
 
@@ -4916,17 +4911,21 @@ void fn_801A1230(s32 arg0, u32 arg1) {
 
 s32 fn_801A1444(void *arg0, s32 arg1) {
     s32 fn_80012194(s32);
-    extern s32 lbl_803C2A90[];
-    s32 *base;
+    extern struct Tables {
+        s32 a[0x20];
+        s32 b[0x16];
+        s32 c[1];
+    } lbl_803C2A90;
+    struct Tables *base;
     s32 *table;
     s32 *found;
 
-    base = lbl_803C2A90;
+    base = &lbl_803C2A90;
     table = NULL;
     if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-        table = base;
+        table = base->a;
     } else if (M2C_FIELD(arg0, u32 *, 0x4C) == 1) {
-        table = (s32 *)((u8 *)base + 0xD8);
+        table = base->c;
     }
     arg1 += fn_80012194(M2C_FIELD(arg0, s32 *, 0x118));
     found = fn_801A0478(arg1, table);
@@ -4935,7 +4934,7 @@ s32 fn_801A1444(void *arg0, s32 arg1) {
     }
     table = NULL;
     if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-        table = (s32 *)((u8 *)base + 0x80);
+        table = base->b;
     }
     found = fn_801A0478(arg1, table);
     if (found != NULL) {
@@ -5666,10 +5665,12 @@ extern "C" void fn_801A3434(u8 *arg0) {
 extern "C" M2C_UNK fn_8000D82C(void *);
 extern "C" void fn_801A47CC(void *);
 extern "C" void fn_801A3594(void *arg0) {
+    void (*fn)(void *);
     s32 zero;
     u32 i;
 
-    (*(void (**)(void *))(M2C_FIELD(arg0, u8 **, 0x10) + 0xCC))(arg0);
+    fn = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x10), void (**)(void *), 0xCC);
+    fn(arg0);
     zero = 0;
     if (M2C_FIELD(arg0, void ***, 0x4CC) != NULL) {
         for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x4D0); i++) {
