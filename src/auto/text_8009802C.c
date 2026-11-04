@@ -92,8 +92,6 @@ s32 fn_80098384(void *arg0, void *arg1) {
     return 1;
 }
 
-#pragma cplusplus reset
-
 #pragma cplusplus on
 void fn_8009857C(void *arg0, void *arg1) {
     M2C_FIELD(arg0, Obj **, 0x1C)->set(M2C_FIELD(arg1, s32 *, 8));
