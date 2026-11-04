@@ -2872,20 +2872,17 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     void fn_80313770(void);
     M2C_UNK GXSetCPUFifo(void *);
     void *memcpy(void *, const void *, u32);
-    extern u8 lbl_804E6AA8[];
     extern void *__GXData;
     void *gx;
-    GXFifoSave *save;
-    u8 *fifo;
+    void *fifo;
 
     gx = __GXData;
-    save = (GXFifoSave *) lbl_804E6AA8;
-    fifo = (u8 *) save + 0;
+    fifo = lbl_804E6AA8;
     if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
     if (M2C_FIELD(gx, u8 *, 0x5F9) != 0) {
-        memcpy(save->state, gx, 0x600);
+        memcpy(lbl_804E6B28, gx, 0x600);
     }
     M2C_FIELD(fifo, s32 *, 0) = arg0;
     M2C_FIELD(fifo, s32 *, 4) = arg0 + arg1 - 4;
@@ -2895,8 +2892,8 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     M2C_FIELD(fifo, s32 *, 0x18) = arg0;
     M2C_FIELD(gx, u8 *, 0x5F8) = 1;
     fn_80312F50();
-    fn_80312060(save->cpuFifo);
-    GXSetCPUFifo(fifo);
+    fn_80312060(lbl_804E7128);
+    GXSetCPUFifo(lbl_804E6AA8);
     fn_80312FB0();
 }
 #pragma pop
