@@ -1313,6 +1313,20 @@ void fn_80392BF0(s32 arg0) {
 
 #pragma push
 #pragma auto_inline off
+void *fn_80392BF8(s32 arg0) {
+    void *p;
+
+    p = ((void *(*)(s32))fn_80392BF0)(0x10);
+    M2C_FIELD(p, s32 *, 4) = 0;
+    M2C_FIELD(p, s32 *, 0) = arg0;
+    M2C_FIELD(p, s32 *, 8) = 0;
+    M2C_FIELD(p, s32 *, 0xC) = 0;
+    return p;
+}
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
 void fn_80392C3C(void *arg0, void *arg1) {
     if ((void *) M2C_FIELD(arg0, void **, 0) == NULL) {
         M2C_FIELD(arg0, void **, 0) = arg1;
