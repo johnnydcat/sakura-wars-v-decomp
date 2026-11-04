@@ -638,7 +638,7 @@ void fn_802A6A90(s32 arg0) {
 }
 
 void fn_802A6AA0(s32 arg0) {
-    M2C_UNK fn_802A44F0(s32);
+    void *fn_802A44F0();
     fn_802A44F0(arg0 - 0xC);
 }
 
