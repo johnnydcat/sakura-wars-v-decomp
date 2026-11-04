@@ -392,7 +392,7 @@ void fn_80388418(void *arg0, void **arg1, f32 farg2) {
     f32 b;
     f32 v[3];
 
-    fn_80388418_set((s32)arg0, *arg1, farg2);
+    fn_80388418_set2((s32)arg0, arg1, farg2);
     type = M2C_FIELD(arg0, u32 *, 0xC) & 0xFF;
     if (type == 1) {
         v[0] = -M2C_FIELD(arg0, f32 *, 0);
@@ -7759,31 +7759,6 @@ extern "C" s32 fn_803ABD60(void *arg0) {
     return 1;
 }
 
-M2C_UNK fn_803ABDD8(s32 arg0) {
-    void *node;
-    s32 visible;
-    u32 flags;
-    s32 *counter;
-
-    for (node = (void *) arg0; node != NULL; node = M2C_FIELD(node, void **, 0x24)) {
-        counter = M2C_FIELD(arg0, s32 **, 0x30);
-        counter[7]++;
-        flags = M2C_FIELD(node, u32 *, 0x18);
-        if ((flags & 0x80000000) == 0) {
-            visible = (flags & 0x08000000) == 0;
-            if (visible) {
-                ((void (*)(void *)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0xC))(node);
-            }
-            if (M2C_FIELD(node, void **, 0x20) != NULL && (M2C_FIELD(node, u32 *, 0x18) & 0x80800000) == 0) {
-                fn_803ABDD8((s32) M2C_FIELD(node, void **, 0x20));
-            }
-            if (visible && (M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
-                ((void (*)(void *)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0x10))(node);
-            }
-        }
-    }
-}
-
 extern "C" void fn_803ABEA8(s32 arg0) {
     s32 node;
     s32 visible;
@@ -7814,7 +7789,8 @@ extern "C" void fn_803ABEA8(s32 arg0) {
 #pragma cplusplus reset
 #pragma pop
 
-M2C_UNK fn_803AC078(s32 arg0) {
+#pragma cplusplus on
+extern "C" M2C_UNK fn_803AC078(s32 arg0) {
     s32 node;
     s32 visible;
     u32 flags;
@@ -7838,7 +7814,7 @@ M2C_UNK fn_803AC078(s32 arg0) {
         }
     }
 }
-
+#pragma cplusplus reset
 void fn_803AC2D4(s32 *out, s32 *src, s32 size) {
     s32 fn_803ACD98();
     extern u8 *lbl_8056FC10;
@@ -7961,6 +7937,7 @@ void fn_803ACC50(void **arg0) {
     s32 fn_803AD110(void *, s32);
     StrIter it;
     u8 *data;
+    u8 lower;
     s32 c;
 
     *arg0 = (void *) fn_803ACF94(arg0, *arg0, 0);
@@ -7970,7 +7947,8 @@ void fn_803ACC50(void **arg0) {
         fn_803AD05C(&it, (s32) arg0);
         while (it.state != 2) {
             if (it.state == 0 && (u32) (it.ch - 'A') <= 'Z' - 'A') {
-                c = (s8) (u8) (it.ch + 0x20);
+                lower = it.ch + 0x20;
+                c = (s8) lower;
                 data = *it.str;
                 data = data != NULL ? data + 0xC : lbl_8056FC10;
                 data[it.pos] = c;
