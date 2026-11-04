@@ -3618,6 +3618,15 @@ s32 fn_8037FAA4(void) {
     return 0;
 }
 
+s32 fn_8037FB50(s32 arg0) {
+    void fn_8037D0E8(s32, s32);
+
+    if (arg0 != 0) {
+        fn_8037D0E8(arg0, 0);
+    }
+    return 1;
+}
+
 void fn_8037FB80(void) {
 
 }
