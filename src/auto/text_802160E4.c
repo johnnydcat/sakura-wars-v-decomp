@@ -5705,7 +5705,7 @@ void fn_80279728(void *arg0, u32 arg1) {
         return;
     }
     if ((arg1 & 0xFFFF0000) == 0xFF040000) {
-        ((M2C_UNK (*)(void *, u32)) fn_80272BE4)(arg0, arg1);
+        fn_80272BE4(arg0, arg1);
     } else {
         fn_80272BE8(arg0, arg1);
     }
