@@ -2869,6 +2869,14 @@ void *fn_800D7E14(void *arg0, s32 arg1) {
     return arg0;
 }
 
+M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0) {
+    extern const f32 lbl_80572090;
+
+    if (M2C_FIELD(arg0, f32 *, 0x44) > lbl_80572090) {
+        M2C_FIELD(arg0, f32 *, 0x44) -= farg0;
+    }
+}
+
 void fn_800D8148(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = arg1;
 }
@@ -3671,7 +3679,7 @@ void *fn_800E728C(void *arg0) {
     M2C_UNK fn_800B9868(void *, s32, s32);
     s32 fn_80095D1C(s32);
     extern u8 lbl_803F7620[];
-    extern f32 lbl_805722A0;
+    extern const f32 lbl_805722A0;
     s32 zero;
 
     fn_800EF33C(arg0);
