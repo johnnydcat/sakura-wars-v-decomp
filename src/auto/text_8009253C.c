@@ -33,6 +33,18 @@ void fn_80092CDC(f32 *arg0, f32 *arg1, s32 arg2) {
     }
 }
 
+void fn_80092D24(f32 *arg0, f32 *arg1) {
+    M2C_UNK fn_8037F934(s32, f32 *, f32 *);
+    extern void *lbl_8056FE18;
+
+    if (lbl_8056FE18 != NULL) {
+        fn_8037F934(M2C_FIELD(lbl_8056FE18, s32 *, 0x94), arg0, arg1);
+    } else {
+        *arg1 = 0.0f;
+        *arg0 = 0.0f;
+    }
+}
+
 s32 fn_80092D54(void) {
     M2C_UNK fn_8037F958(s32);
     extern void *lbl_8056FE18;
