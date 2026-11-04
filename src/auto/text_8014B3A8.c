@@ -561,25 +561,36 @@ s32 fn_801532E4(const struct { u8 pad[0x1B8]; void *items[0x63]; s32 index; } *a
 
 #pragma cplusplus on
 extern "C" void fn_80153488(void *arg0, s32 arg1) {
-    switch (arg1) {
-    default:
-        return;
-    case 0:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
-        return;
-    case 1:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
-        return;
-    case 2:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
-        return;
-    case 3:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
-        return;
-    case 4:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
-        return;
+    if (arg1 == 0) {
+        goto case0;
     }
+    if (arg1 == 1) {
+        goto case1;
+    }
+    if (arg1 == 2) {
+        goto case2;
+    }
+    if (arg1 == 3) {
+        goto case3;
+    }
+    if (arg1 == 4) {
+        goto case4;
+    }
+    return;
+case0:
+    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
+    return;
+case1:
+    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
+    return;
+case2:
+    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
+    return;
+case3:
+    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
+    return;
+case4:
+    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
 }
 #pragma cplusplus off
 
@@ -603,6 +614,7 @@ void fn_8015351C(void *arg0, void *arg1) {
     }
 }
 
+#pragma function_align 4
 s32 fn_80153568(void *arg0, s32 arg1) {
     u32 i;
     void *elem;
@@ -618,7 +630,6 @@ s32 fn_80153568(void *arg0, s32 arg1) {
     }
     return -1;
 }
-
 s32 fn_801535BC(void *arg0, void *arg1) {
     s32 fn_801699B4(s32);
     extern void *lbl_8056FFBC;
