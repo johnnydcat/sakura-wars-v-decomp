@@ -6105,6 +6105,17 @@ void fn_800DB120(void *arg0) {
     fn_8001B480(M2C_FIELD(arg0, s32 *, 0x60), 0xA, 1, 2);
 }
 
+void fn_800DB208(void *arg0) {
+    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x60), M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x68) * 4, s32 *, 0xAC), 1, 3);
+    if (++M2C_FIELD(arg0, s32 *, 0x68) > 3) {
+        M2C_FIELD(arg0, s32 *, 0x68) = 0;
+    }
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x60), M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x68) * 4, s32 *, 0xAC), 1, 2);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x60), 2, 1, M2C_FIELD(arg0, s32 *, 0x68) + 5);
+}
+
 s32 fn_800DB4EC(void *arg0) {
     return !(M2C_FIELD(arg0, s32 *, 4) & 0x80000000);
 }
