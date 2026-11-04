@@ -6044,6 +6044,16 @@ s32 fn_803A7760(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
+void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803A7A7C(void *);
+    M2C_UNK fn_803A7B8C(void *, s32, s32);
+
+    fn_8039EBF0((M2C_UNK) arg0, 0x2DC);
+    fn_803A7A7C((u8 *) arg0 + 0x2C);
+    fn_803A7B8C(arg0, arg1, arg2);
+}
+
 #pragma dont_inline off
 s32 fn_803A8CBC(void *arg0) {
     s32 var_r0;
