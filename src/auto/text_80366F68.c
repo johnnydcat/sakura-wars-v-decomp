@@ -5099,7 +5099,8 @@ M2C_UNK fn_8037D2CC(s32 arg0, s32 arg1, s32 arg2) {
     fn_8037CEB0();
     return (s32) result;
 }
-#pragma pop
+#pragma push
+#pragma dont_inline on
 M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8037D88C(s32, s32);
     void *obj = (void *) arg0;
@@ -5116,7 +5117,7 @@ M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2) {
     fn_8037D88C(arg1, var_r31);
     fn_8037CEB0();
 }
-
+#pragma pop
 void fn_8037D40C(void *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_8037DD20(s32, void *, s32);
     struct Words8 {
