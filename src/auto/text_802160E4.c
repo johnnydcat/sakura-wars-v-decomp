@@ -1586,6 +1586,16 @@ s16 fn_8022E6A0(void *arg0) {
     return 0;
 }
 
+s16 fn_8022E6FC(void *arg0, s32 arg1) {
+    s32 fn_802356E0(void *);
+    s16 fn_802356F0(s32, s32);
+
+    if (fn_802356E0(M2C_FIELD(arg0, void **, 4)) > 0 && (u8)(M2C_FIELD(arg0, u8 *, 1) - 2) <= 1U) {
+        return fn_802356F0(M2C_FIELD(arg0, s32 *, 4), arg1);
+    }
+    return -0x80;
+}
+
 s32 fn_8022E768(s32 arg0) {
     return arg0 + 0x60;
 }
