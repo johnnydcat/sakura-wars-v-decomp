@@ -12930,6 +12930,22 @@ void *fn_801311E4(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_80131888(void *arg0) {
+    extern void *lbl_8056FFC8;
+    extern const f32 lbl_80572C38;
+    f32 step;
+
+    if (M2C_FIELD(arg0, f32 *, 0x38) > lbl_80572C38) {
+        if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+            step = lbl_80572C38;
+        } else {
+            step = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+        }
+        M2C_FIELD(arg0, f32 *, 0x38) -= step;
+    }
+}
+
 #pragma pop
 
 void *fn_80131B0C(void *arg0) {
