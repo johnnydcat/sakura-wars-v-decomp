@@ -269,12 +269,14 @@ void fn_8015C388(void) {
     lbl_80402718[1].flag = 0;
 }
 
-void fn_8015C39C(void) {
-    void fn_8015AEB4();
+#pragma dont_inline on
+void fn_8015C39C(void *arg0) {
+    void fn_8015AEB4(void *);
 
-    fn_8015AEB4();
+    fn_8015AEB4(arg0);
     lbl_80402718[1].flag = 1;
 }
+#pragma dont_inline off
 
 void fn_8015C4A0(void *arg0) {
     s32 i;
