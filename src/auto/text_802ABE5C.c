@@ -77,6 +77,8 @@ typedef struct {
 struct VJob {
     virtual void slot0();
     virtual void run();
+    virtual void slot2();
+    virtual void slot3();
     u8 pad4[8];
     u8 unkC;
 };
@@ -951,7 +953,6 @@ void fn_802ADDA0(void *arg0) {
     M2C_UNK fn_802939F0();
     f32 fn_80293C10();
     M2C_UNK fn_80296630(void *, f32, f32);
-    void *q;
     s32 i;
     s32 j;
     f32 volume;
@@ -964,15 +965,13 @@ void fn_802ADDA0(void *arg0) {
     fn_802939F0();
     volume *= fn_80293C10();
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
-        q = (char *) arg0 + i * 4;
         scaled = volume * M2C_FIELD((char *) arg0 + i * 0x18, f32 *, 0x2C);
         a = scaled * M2C_FIELD(arg0, f32 *, 0xF0);
         b = scaled * M2C_FIELD(arg0, f32 *, 0xEC);
         for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
-            if (M2C_FIELD(q, void **, 0xC) != 0) {
-                fn_80296630(M2C_FIELD(q, void **, 0xC), a, b);
+            if (M2C_FIELD((char *) arg0 + i * 4 + j * 0x10, void **, 0xC) != 0) {
+                fn_80296630(M2C_FIELD((char *) arg0 + i * 4 + j * 0x10, void **, 0xC), a, b);
             }
-            q = (void *) ((char *) q + 0x10);
         }
     }
 }
@@ -998,11 +997,10 @@ s32 fn_802ADE90(void *arg0) {
         for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
             obj = M2C_FIELD(q, s32 *, 0xC);
             if (obj != 0) {
-                u32 mode;
                 fn_802AE2F0(arg0, j, i, sp18, sp8);
-                result = (fn_80295DB0(obj, sp18) | result) != 0;
-                mode = M2C_FIELD(arg0, u32 *, 0xBC);
-                if (mode <= 1) {
+                result |= fn_80295DB0(obj, sp18);
+                result = result != 0;
+                if (M2C_FIELD(arg0, u32 *, 0xBC) <= 1) {
                     fn_80295400(obj, 0);
                 } else {
                     fn_80295400(obj, 1);
@@ -1465,15 +1463,21 @@ void fn_802B0170(void *arg0) {
     u8 *mgr;
     s32 prio;
     u8 *node;
+    ListNode *it;
     void *pos;
 
-    prio = GetPriority(arg0);
+    prio = ClampIndex(M2C_FIELD(arg0, u8 *, 0x98) + M2C_FIELD(arg0, s32 *, 0x50));
     mgr = M2C_FIELD(arg0, u8 **, 0x22C);
     lock = (s32) (mgr + 0x10);
     fn_803519D0(lock);
     node = (u8 *) arg0 + 0xF0;
     fn_802B1960((s32) (mgr + 4), (s32) node);
-    pos = FindByPriority((ListNode *) (mgr + 8), prio);
+    for (it = ((ListNode *) (mgr + 8))->next; it != (ListNode *) (mgr + 8); it = it->next) {
+        if (prio < ClampIndex(M2C_FIELD(it, u8 *, -0x58) + M2C_FIELD(it, s32 *, -0xA0))) {
+            break;
+        }
+    }
+    pos = it;
     fn_802B1930(mgr + 4, &pos, node);
     fn_80351AB0(lock);
 }
