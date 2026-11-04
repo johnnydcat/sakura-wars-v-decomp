@@ -102,6 +102,40 @@ void fn_801D47D4(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFE7FF);
 }
 
+void fn_801D4810(void *arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
+    extern const f32 lbl_80573B18;
+    extern const f32 lbl_80573B24;
+    extern const f32 lbl_80573B28;
+    extern const f32 lbl_80573B2C;
+    extern const f32 lbl_80573B30;
+    extern const f32 lbl_80573B34;
+    f32 hi;
+    f32 lo;
+
+    hi = lbl_80573B2C - arg3;
+    if (hi > lbl_80573B2C) {
+        hi = lbl_80573B2C;
+    }
+    if (hi < lbl_80573B30) {
+        hi = lbl_80573B30;
+    }
+    M2C_FIELD(arg0, f32 *, 0xC0) = hi;
+    lo = lbl_80573B30 - arg3;
+    if (lo > lbl_80573B2C) {
+        lo = lbl_80573B2C;
+    }
+    if (lo < lbl_80573B30) {
+        lo = lbl_80573B30;
+    }
+    M2C_FIELD(arg0, f32 *, 0xBC) = lo;
+    M2C_FIELD(arg0, f32 *, 0xA8) = lbl_80573B34 * arg4;
+    M2C_FIELD(arg0, f32 *, 0xAC) = lbl_80573B18 * arg4;
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x1EC) = 1;
+        M2C_FIELD(arg0, f32 *, 0x1E8) = ((f32) arg2 - lbl_80573B24) / lbl_80573B28 * (M2C_FIELD(arg0, f32 *, 0xC0) - M2C_FIELD(arg0, f32 *, 0xBC)) + M2C_FIELD(arg0, f32 *, 0xBC);
+    }
+}
+
 void fn_801D48D8(void *arg0) {
     extern const f32 lbl_80573B14;
     extern const f32 lbl_80573B18;
@@ -163,6 +197,34 @@ void fn_801D67D0(void *arg0, f32 farg0, f32 farg1) {
     temp_r3_2 = (void *) fn_80095D1C(0x1000);
     M2C_FIELD(temp_r3_2, f32 *, 0xF8) = farg0;
     M2C_FIELD(temp_r3_2, f32 *, 0xFC) = farg1;
+}
+
+u32 fn_801D6838(void *arg0, f32 farg0) {
+    u32 fn_803A0C8C(u32, u32, f32);
+    extern const u32 lbl_803C4FE0[7];
+    f32 t;
+    s32 i;
+    s32 next;
+    u32 color;
+
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x200) {
+        return 0xC8746AFF;
+    }
+    t = 6.0f * ((farg0 - M2C_FIELD(arg0, f32 *, 0xBC)) / (M2C_FIELD(arg0, f32 *, 0xC0) - M2C_FIELD(arg0, f32 *, 0xBC)));
+    if (t <= 0.0f) {
+        return 0xC8EFC38F;
+    }
+    if (t >= 6.0f) {
+        return 0xC89F91E9;
+    }
+    i = (s32)t;
+    next = i + 1;
+    color = fn_803A0C8C(lbl_803C4FE0[i], lbl_803C4FE0[next], t - (f32)i);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x400) {
+        f32 a = M2C_FIELD(arg0, f32 *, 0xCC);
+        color = fn_803A0C8C(0xC8DAF8FF, color, a);
+    }
+    return color;
 }
 
 void fn_801D6A14(Obj801D4150 *arg0, f32 arg1) {
