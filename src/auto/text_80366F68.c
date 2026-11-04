@@ -5390,7 +5390,7 @@ s32 fn_8037C1B8(s32 arg0) {
     return 0;
 }
 
-void fn_8037C208(void *arg0) {
+void *fn_8037C208(void *arg0) {
     extern u8 lbl_80439638[];
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -5402,6 +5402,7 @@ void fn_8037C208(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    return arg0;
 }
 
 s32 fn_8037C320(s32 arg0) {
