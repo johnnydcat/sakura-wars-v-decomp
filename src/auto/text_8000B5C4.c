@@ -1581,14 +1581,13 @@ M2C_UNK *fn_80010D10(void) {
     return *(M2C_UNK **) lbl_8043B210;
 }
 
-void fn_80010DE8(void) {
-    extern s32 lbl_8056FCA8;
-
-    if (lbl_8056FCA8 != 0) {
-        M2C_FIELD(M2C_FIELD(lbl_8056FCA8, void **, 0x10), void (**)(s32, s32), 8)(lbl_8056FCA8, -1);
-        lbl_8056FCA8 = 0;
-    }
+#pragma cplusplus on
+extern "C" s32 lbl_8056FCA8;
+extern "C" void fn_80010DE8(void) {
+    delete (DelObj10 *) lbl_8056FCA8;
+    lbl_8056FCA8 = 0;
 }
+#pragma cplusplus reset
 
 #pragma push
 #pragma auto_inline off
