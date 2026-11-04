@@ -3960,7 +3960,6 @@ s32 fn_80372E6C(void) {
     u64 fn_80382C50(void);
     M2C_UNK fn_8039ACBC(s32);
     M2C_UNK fn_8039AD90();
-    extern u8 lbl_8050D8D8[32];
     extern u8 lbl_8050D8F8[720];
 
     fn_80360F38();
@@ -6539,14 +6538,14 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757EC;
     extern f32 lbl_805757F0;
     f32 denom;
+    f32 base2;
+    f32 base1;
     f32 c;
     f32 f;
     f32 w;
     f32 scale;
-    f32 d;
     f32 e;
-    f32 base1;
-    f32 base2;
+    f32 d;
 
     denom = lbl_805757D8 * (M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0));
     c = lbl_805757DC;
