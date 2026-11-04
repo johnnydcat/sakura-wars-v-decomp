@@ -696,6 +696,20 @@ void *fn_8029BDB0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+static inline void initVoice(void *arg0, f32 arg1) {
+    extern const f32 lbl_803D5410[128];
+    extern const f32 lbl_8057506C;
+    extern const f32 lbl_80575070;
+
+    M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[0x7F];
+    M2C_FIELD(arg0, s16 *, 0x16) = 0;
+    M2C_FIELD(arg0, f32 *, 8) = lbl_8057506C;
+    M2C_FIELD(arg0, u8 *, 0x14) = 0x7F;
+    M2C_FIELD(arg0, f32 *, 0xC) = lbl_8057506C;
+    M2C_FIELD(arg0, f32 *, 4) = lbl_80575070 * arg1;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+}
+
 void fn_8029BE10(void *arg0) {
     extern const f32 lbl_803D5410[128];
     extern const f32 lbl_8057506C;
@@ -707,7 +721,7 @@ void fn_8029BE10(void *arg0) {
     M2C_FIELD(arg0, f32 *, 8) = lbl_8057506C;
     M2C_FIELD(arg0, u8 *, 0x14) = 0x7F;
     M2C_FIELD(arg0, f32 *, 0xC) = lbl_8057506C;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_80575070 * lbl_80575068;
+    M2C_FIELD(arg0, f32 *, 4) = lbl_80575068 * lbl_80575070;
     M2C_FIELD(arg0, s32 *, 0) = 0;
 }
 
