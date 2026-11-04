@@ -2319,6 +2319,8 @@ M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+#pragma dont_inline off
+
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80367624();
 extern "C" u8 lbl_803DFDC8[];
