@@ -2502,6 +2502,20 @@ void *fn_800C3094(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800C31C8(void *arg0) {
+    M2C_UNK fn_8000D810(void *);
+    void *next;
+    void *e;
+
+    e = M2C_FIELD(arg0, void **, 0x14);
+    while (e != NULL) {
+        next = M2C_FIELD(e, void **, 0x10);
+        fn_8000D810(e);
+        e = next;
+    }
+    M2C_FIELD(arg0, void **, 0x14) = NULL;
+}
+
 void *fn_800C3420(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
