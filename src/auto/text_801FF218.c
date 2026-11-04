@@ -93,3 +93,82 @@ void fn_801FF338(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+#pragma dont_inline on
+void fn_801FF364(void *arg0) {
+    s32 fn_803ABBE4(void *, s32, s32);
+    void fn_8009429C(void *, s32 *);
+    VObject *child;
+    s32 sp8;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    case 0:
+        child = M2C_FIELD(arg0, VObject **, 0x94);
+        if (child == NULL) {
+            goto done;
+        }
+        M2C_FIELD(arg0, s32 *, 0x98) = M2C_FIELD(child, s32 *, 0x14);
+        if (child != NULL) {
+            child->vtable->destroy(child);
+            M2C_FIELD(arg0, void **, 0x94) = NULL;
+        }
+        M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58) + 1;
+        break;
+    case 1:
+        if (fn_803ABBE4(arg0, M2C_FIELD(arg0, s32 *, 0x98), 0) != 0) {
+            break;
+        }
+        M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58) + 1;
+    case 2:
+    case 10:
+    done:
+        M2C_FIELD(arg0, s32 *, 0x58) = 10;
+        fn_801FF2E8(arg0);
+        fn_801FF2DC(arg0);
+        sp8 = 0;
+        fn_8009429C(arg0, &sp8);
+        break;
+    }
+}
+
+void fn_801FF444(void *arg0) {
+    M2C_UNK fn_800179FC(void *, char *, ...);
+    void fn_8009429C(void *, s32 *);
+    M2C_UNK fn_800943B0(void *, s32, s32 *);
+    void *fn_800EF5C8(void *, s32);
+    extern char lbl_803C8FC8[];
+    s32 sp14;
+    s32 sp10;
+    s32 spC;
+    s32 sp8;
+    void *temp;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    case 0:
+        if (M2C_FIELD(arg0, void **, 0x94) != NULL) {
+            fn_800179FC(arg0, lbl_803C8FC8);
+            sp14 = -1;
+            fn_8009429C(arg0, &sp14);
+            break;
+        }
+        temp = fn_800EF5C8(arg0, M2C_FIELD(arg0, s32 *, 0x38));
+        M2C_FIELD(arg0, void **, 0x94) = temp;
+        if (temp == NULL) {
+            fn_800179FC(arg0, lbl_803C8FC8 + 0x14);
+            sp10 = -1;
+            fn_8009429C(arg0, &sp10);
+            break;
+        }
+        spC = M2C_FIELD(arg0, s32 *, 0x3C);
+        fn_800943B0(temp, 0x20001000, &spC);
+        M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58) + 1;
+    case 1:
+        if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), u32 *, 4) & 0x80000000)) {
+            sp8 = 0;
+            fn_8009429C(arg0, &sp8);
+        }
+        break;
+    }
+}
+
+#pragma dont_inline reset
+
