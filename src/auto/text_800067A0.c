@@ -370,19 +370,14 @@ s32 fn_80009128(const IdPair *arg0, s32 arg1) {
 }
 
 s32 fn_80009168(const IdPair *arg0, s32 arg1) {
-    const IdPair *p;
     s32 i;
 
-    p = arg0;
-    i = 0;
-    while (p->unk0 != -1) {
-        if (arg1 == p->unk4) {
+    for (i = 0; arg0[i].unk0 != -1; i++) {
+        if (arg1 == arg0[i].unk4) {
             return arg0[i].unk0;
         }
-        p++;
-        i++;
     }
-    return arg0->unk0;
+    return arg0[0].unk0;
 }
 
 #pragma dont_inline on
@@ -529,10 +524,12 @@ void fn_800097E0(s32 arg0) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
     void *obj;
+    s32 flag;
     s32 count;
 
+    flag = arg0 != 0;
     v.obj = NULL;
-    v.value.i = arg0 != 0;
+    v.value.i = flag;
     v.type = 0;
     fn_800A6BDC(0, 0xB5, &v);
     if (&v.obj != NULL) {
@@ -601,6 +598,30 @@ void fn_800098F4(s32 arg0) {
         }
     }
     fn_800BDB84(flag == 0);
+}
+
+void fn_80009A1C(s32 arg0) {
+    M2C_UNK fn_800A6BDC(s32, s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    extern const IdPair lbl_803B3278[];
+    Variant v;
+    void *obj;
+    s32 count;
+
+    v.value.i = fn_80009128(lbl_803B3278, arg0);
+    v.obj = NULL;
+    v.type = 0;
+    fn_800A6BDC(0, 0xB7, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
 }
 
 #pragma dont_inline reset
