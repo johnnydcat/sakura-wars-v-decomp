@@ -14,6 +14,8 @@ static u8 s_saved30[0x40];
 
 void fn_80292FDC(void);
 
+#define ED8_RET M2C_UNK
+
 typedef struct U64Pair {
     u64 a;
     u64 b;
