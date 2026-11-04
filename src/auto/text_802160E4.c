@@ -5819,6 +5819,14 @@ s32 fn_8028561C(void *arg0, s32 *arg1) {
     return 1;
 }
 
+s32 fn_8028567C(void *arg0, s32 *arg1) {
+    s32 fn_802824F0(s32, s32, s32);
+
+    *arg1 = 0;
+    *arg1 = fn_802824F0(M2C_FIELD(arg0, s32 *, 4) + 0xC1, fn_80282748(0xC1, 0xC2), M2C_FIELD(arg0, s32 *, 4));
+    return 1;
+}
+
 s32 fn_802868F8(arg0, arg1)
 s32 arg0;
 s32 arg1;
