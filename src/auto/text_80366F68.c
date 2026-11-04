@@ -4738,6 +4738,33 @@ void fn_8037E42C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
 }
 
+f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
+    extern f32 lbl_805757D0;
+    extern f32 lbl_805757D8;
+    extern f32 lbl_805757E8;
+    f32 sum;
+    f32 scale;
+    f32 rem;
+
+    sum = arg1 + arg2;
+    if (lbl_805757E8 == sum) {
+        return arg0;
+    }
+    if (sum > lbl_805757D0) {
+        arg1 /= sum;
+        arg2 /= sum;
+    }
+    scale = lbl_805757D0 / (lbl_805757D8 - arg1 - arg2);
+    if (arg0 < arg1) {
+        return arg0 * (arg0 * (scale / arg1));
+    }
+    if (arg0 < lbl_805757D0 - arg2) {
+        return scale * (lbl_805757D8 * arg0 - arg1);
+    }
+    rem = lbl_805757D0 - arg0;
+    return lbl_805757D0 - rem * (rem * (scale / arg2));
+}
+
 void fn_8037E91C(void *arg0, void *arg1, void *arg2) {
     f32 scale, dx, dy, dz;
 
