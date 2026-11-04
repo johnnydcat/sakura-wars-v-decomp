@@ -2723,6 +2723,31 @@ s32 fn_8022BEFC(s32 arg0, s32 arg1, s32 arg2) {
     return var_r31;
 }
 
+void fn_8022C3B4(void) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    void fn_802371DC(void);
+    void fn_802371E0(void);
+    void fn_8022C168(u8 *);
+    extern u8 lbl_8044E4F8[832];
+    s32 var_r31;
+    u8 *var_r30;
+
+    fn_802371E4();
+    fn_802371DC();
+    var_r31 = 0;
+    var_r30 = lbl_8044E4F8;
+    do {
+        if ((s32) *var_r30 == 1) {
+            fn_8022C168(var_r30);
+        }
+        var_r31 += 1;
+        var_r30 += 0x34;
+    } while (var_r31 < 0x10);
+    fn_802371E0();
+    fn_802371E8();
+}
+
 s32 fn_8022C420(s32 arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
