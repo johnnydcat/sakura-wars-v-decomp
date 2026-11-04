@@ -749,24 +749,27 @@ s32 fn_800A7DA8(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     return end1 > arg1;
 }
 
-s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, const u8 *arg3) {
+s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, u8 *arg3) {
     u32 end = arg1 + arg2;
-    const u8 *temp_r3;
+    u32 hdrEnd = (u32) (arg3 + M2C_FIELD(arg3, s32 *, 4) + 0x118);
+    u32 start;
+    u32 dataEnd;
 
     if ((u32) arg3 < arg1) {
         return 0;
     }
-    if (end < (u32) (arg3 + *(const s32 *) (arg3 + 4) + 0x118)) {
+    if (end < hdrEnd) {
         return 0;
     }
-    if (*(const s32 *) (arg3 + 0xC) == 0) {
+    if (M2C_FIELD(arg3, s32 *, 0xC) == 0) {
         return 1;
     }
-    temp_r3 = arg3 + *(const s32 *) (arg3 + 0xC);
-    if ((u32) temp_r3 < arg1) {
+    start = (u32) (arg3 + M2C_FIELD(arg3, s32 *, 0xC));
+    dataEnd = start + M2C_FIELD(arg3, s32 *, 8);
+    if (start < arg1) {
         return 0;
     }
-    return (u32) (temp_r3 + *(const s32 *) (arg3 + 8)) <= end;
+    return dataEnd <= end;
 }
 
 void *fn_800A7F5C(void *arg0, void *arg1, s32 arg2, void *arg3) {
@@ -3718,6 +3721,16 @@ void fn_800D1A28(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x70) = fn_8001BA34();
     fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0x5C));
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D3BC8(void *arg0, s32 arg1) {
+    extern const char lbl_803B9FD4[];
+
+    M2C_FIELD((s32 *) arg0 + M2C_FIELD(arg0, s32 *, 0x5C), VMotion **, 0x450)->v03(-1, 1);
+    fn_800D3114(arg0, M2C_FIELD(arg0, s32 *, 0x5C), M2C_FIELD(arg0, s32 *, 0x58), M2C_FIELD(arg0, s32 *, 0x54));
+    fn_800D8C1C(M2C_FIELD((s32 *) arg0 + M2C_FIELD(arg0, s32 *, 0x5C), void **, 0x450), lbl_803B9FD4, 1, -1, arg1 ? 1 : 2);
+}
+#pragma cplusplus reset
 
 void fn_800D3DE4(s32 arg0, s32 arg1) {
     M2C_UNK fn_800D3D50(s32, u32, s32);
