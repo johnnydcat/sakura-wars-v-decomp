@@ -41,7 +41,7 @@ struct ActorVt {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
     virtual void v45(s32 arg);
-    virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
 };
 
 struct DelObj {
