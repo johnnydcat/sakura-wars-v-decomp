@@ -4366,9 +4366,9 @@ void fn_8039B950(void) {
     extern s32 lbl_8056E020[];
     void fn_8039EBFC();
     u8 *d;
+    s32 j;
     u8 *p = (u8 *) lbl_8056E020;
     s32 i;
-    s32 j;
     f32 *q;
 
     M2C_FIELD(p, s32 *, 0xAC) = 0;
