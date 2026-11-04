@@ -2791,7 +2791,7 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-M2C_UNK fn_80316BF0(M2C_UNK arg0, M2C_UNK arg1) {
+void fn_80316BF0(s32 arg0, s32 arg1) {
     extern void *__GXData;
     void *gx;
     u32 reg = 0;
@@ -2805,6 +2805,8 @@ M2C_UNK fn_80316BF0(M2C_UNK arg0, M2C_UNK arg1) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_80316CA0(s32 arg0, s32 arg1) {
     void fn_80312F50(void);
     M2C_UNK fn_80312060(void *);
@@ -2814,18 +2816,16 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     void *memcpy(void *, const void *, u32);
     extern u8 lbl_804E6AA8[];
     extern void *__GXData;
-    GXFifoSave *save;
     void *gx;
     void *fifo;
 
     gx = __GXData;
-    save = (GXFifoSave *) lbl_804E6AA8;
-    fifo = save->fifo;
+    fifo = ((GXFifoSave *) lbl_804E6AA8)->fifo;
     if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
     if (M2C_FIELD(gx, u8 *, 0x5F9) != 0) {
-        memcpy(save->state, gx, 0x600);
+        memcpy(((GXFifoSave *) lbl_804E6AA8)->state, gx, 0x600);
     }
     M2C_FIELD(fifo, s32 *, 0) = arg0;
     M2C_FIELD(fifo, s32 *, 4) = arg0 + arg1 - 4;
@@ -2835,12 +2835,11 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     M2C_FIELD(fifo, s32 *, 0x18) = arg0;
     M2C_FIELD(gx, u8 *, 0x5F8) = 1;
     fn_80312F50();
-    fn_80312060(save->cpuFifo);
-    GXSetCPUFifo(save->fifo);
+    fn_80312060(((GXFifoSave *) lbl_804E6AA8)->cpuFifo);
+    GXSetCPUFifo(((GXFifoSave *) lbl_804E6AA8)->fifo);
     fn_80312FB0();
 }
-#pragma push
-#pragma dont_inline on
+#pragma pop
 s32 fn_80316D60(void) {
     void fn_80312F50(void);
     M2C_UNK fn_80312060(void *);
@@ -3300,7 +3299,7 @@ void fn_80318520(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
 
-s32 fn_803185D0(void *arg0, u16 arg1) {
+s32 fn_803185D0(void *arg0, u32 arg1) {
     return M2C_FIELD(fn_80331300((u8 *) arg0 + 8, arg1), s32 *, 4);
 }
 
@@ -3429,6 +3428,13 @@ void fn_80319610(void) {
 
 s32 fn_80319620(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2C);
+}
+
+void fn_80319630(void *arg0, void *arg1) {
+    M2C_FIELD(arg0, void **, 4) = arg1;
+    if (arg1 != NULL) {
+        ((void (*)(void *, void *))M2C_FIELD(M2C_FIELD(arg1, void **, 0), void **, 0xC))(arg1, arg0);
+    }
 }
 
 void fn_80319660(void *arg0, s32 arg1) {
