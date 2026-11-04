@@ -1816,20 +1816,19 @@ u16 fn_8034F730(void) {
     extern M2C_UNK fn_8034FC30();
     extern u16 lbl_8056F948;
     extern void *lbl_80570730;
+    s32 enc;
 
     if (lbl_8056F948 != 0xFFFF) {
         return lbl_8056F948;
     }
-    switch (*(s32 *)0x800000CC) {
-    case 0:
-        lbl_8056F948 = (*(volatile u16 *)0xCC00206E >> 1) & 1;
-        break;
-    default:
-        lbl_8056F948 = 0;
-        break;
+    if (*(s32 *)0x800000CC == 0) {
+        enc = (*(volatile u16 *)0xCC00206E >> 1) & 1;
+        lbl_8056F948 = enc;
+    } else {
+        lbl_8056F948 = enc = 0;
     }
     lbl_80570730 = fn_8034FC30;
-    return lbl_8056F948;
+    return enc;
 }
 
 u16 OSSetFontEncode(u16 encode) {
