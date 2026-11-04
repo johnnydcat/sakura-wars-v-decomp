@@ -11676,6 +11676,25 @@ M2C_UNK fn_8012CC14(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x4CC) = 2;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_8012CCA0(void *arg0, ActorVt *arg1) {
+    extern u8 lbl_803FEAA0[];
+    s32 v;
+
+    fn_801913E0(arg0);
+    *(void **)((char *)arg0 + 0x10) = lbl_803FEAA0;
+    *(void **)((char *)arg0 + 0x34) = lbl_803FEAA0 + 0x38;
+    *(s32 *)((char *)arg0 + 0x48) |= 0x10;
+    v = M2C_FIELD(arg1, s32 *, 0x4CC);
+    if (v == 0) {
+        arg1->v44(0x1A, 1, -1);
+    } else if (v == 1) {
+        arg1->v44(0x19, 1, -1);
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void *fn_8012CD54(void *arg0) {
     M2C_UNK fn_801963BC(void *);
     extern u8 lbl_803FEA40[];
