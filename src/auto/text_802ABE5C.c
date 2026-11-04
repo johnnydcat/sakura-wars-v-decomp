@@ -639,6 +639,24 @@ void fn_802AEFF0(void) {
 
 }
 
+void *fn_802AF080(void *arg0, s32 arg1) {
+    M2C_UNK fn_802B1800(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        if ((char *) arg0 + 0x10 != NULL) {
+            fn_802B1800((char *) arg0 + 0x10, 0);
+        }
+        if ((char *) arg0 + 4 != NULL) {
+            fn_802B1800((char *) arg0 + 4, 0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 s32 fn_802AF0F0(s32 arg0, s32 arg1) {
     return arg1 * 0x104;
 }
