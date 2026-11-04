@@ -3512,6 +3512,19 @@ s32 fn_800BD3B0(s32 *arg0, s32 arg1) {
     return 1;
 }
 
+void fn_800BD418(s32 arg0) {
+    void *fn_8001787C(s32);
+    s32 fn_800BD45C(void *, s32);
+    extern s32 lbl_8056FE88;
+    void *var_r3;
+
+    var_r3 = fn_8001787C(0x9C);
+    if (var_r3 != NULL) {
+        var_r3 = (void *) fn_800BD45C(var_r3, arg0);
+    }
+    lbl_8056FE88 = (s32) var_r3;
+}
+
 void fn_800BD5E8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
 }
