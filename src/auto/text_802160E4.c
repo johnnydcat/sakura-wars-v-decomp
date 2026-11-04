@@ -857,8 +857,7 @@ void fn_802299FC(void) {
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
-    p->count = p->count - 1;
-    if (p->count == 0) {
+    if (--p->count == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -3780,6 +3779,15 @@ void fn_8026C19C(void *arg0, s32 arg1, s32 arg2) {
     if (fn_8026DDDC() == 0) {
         M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
         M2C_FIELD(arg0, s32 *, 0xE8) = arg2;
+    }
+}
+
+void fn_8026C1F0(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_8026DDDC();
+
+    if (fn_8026DDDC() == 0) {
+        M2C_FIELD(arg0, s32 *, 0xEC) = arg1;
+        M2C_FIELD(arg0, s32 *, 0xF0) = arg2;
     }
 }
 
