@@ -6709,14 +6709,15 @@ void fn_800CF0F8(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-void *fn_800CF238(void *arg0, s32 arg1) {
+void *fn_800CF238(u8 *arg0, s32 arg1) {
     M2C_UNK fn_80010E90(s32, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     extern M2C_UNK lbl_803ECF68[14];
-    s32 zero;
     s32 off;
-    s32 i;
+    register s32 zero;
+    s32 p;
+    register s32 i;
 
     if (arg0 != NULL) {
         i = 0;
@@ -6724,9 +6725,10 @@ void *fn_800CF238(void *arg0, s32 arg1) {
         off = 0;
         zero = 0;
         do {
-            if (M2C_FIELD((u8 *) arg0 + off, s32 *, 0x8C) != 0) {
-                fn_80010E90(M2C_FIELD((u8 *) arg0 + off, s32 *, 0x8C), 0);
-                M2C_FIELD((u8 *) arg0 + off, s32 *, 0x8C) = zero;
+            p = *(s32 *)(arg0 + (u32)off + 0x8C);
+            if (p != 0) {
+                fn_80010E90(p, 0);
+                *(s32 *)(arg0 + off + 0x8C) = zero;
             }
             i++;
             off += 4;
