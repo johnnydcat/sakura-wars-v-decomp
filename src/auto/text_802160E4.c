@@ -3409,6 +3409,24 @@ M2C_UNK fn_80230BA8(s32 arg0) {
 
 #pragma dont_inline off
 
+s32 fn_80230D1C(void *arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    M2C_UNK fn_80237FF8(s32);
+    extern const u8 lbl_803CB488[];
+    s32 var_r31;
+
+    fn_802371E4();
+    if (arg0 == NULL) {
+        fn_80237FF8((s32) (lbl_803CB488 + 0xF4));
+        var_r31 = -1;
+    } else {
+        var_r31 = M2C_FIELD(arg0, s8 *, 1);
+    }
+    fn_802371E8();
+    return var_r31;
+}
+
 void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
