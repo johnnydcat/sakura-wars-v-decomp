@@ -469,6 +469,18 @@ void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     fn_802A2120(arg1, arg2, arg3, arg4, arg5);
 }
 
+s32 fn_8029E360(u8 *arg0, s32 arg1, s32 *arg2) {
+    u8 *p;
+
+    p = arg0 + arg1;
+    if (*p != 0xFE) {
+        *arg2 = 1;
+        return arg1;
+    }
+    *arg2 = (p[1] << 8) | p[2];
+    return arg1 + 3;
+}
+
 void *fn_8029E3A0(void *arg0) {
     M2C_UNK fn_802A10E0();
     extern u8 lbl_80415C38[];
@@ -496,6 +508,22 @@ void *fn_8029E400(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_8029E460(void *arg0, s32 arg1) {
+    void *fn_8029CE60(s32);
+    void *p;
+
+    p = fn_8029CE60((s32) arg0 + 8);
+    if (p == NULL) {
+        p = NULL;
+    } else if (p != NULL) {
+        p = fn_8029E3A0(p);
+    }
+    if (p != NULL) {
+        M2C_FIELD(p, s32 *, 0xC4) = arg1;
+        M2C_FIELD(p, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 4);
+    }
 }
 
 void fn_8029E540(s32 arg0, s32 arg1, s32 arg2) {
