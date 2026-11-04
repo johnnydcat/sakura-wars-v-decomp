@@ -13961,6 +13961,25 @@ s32 fn_80285DBC(void *arg0, s32 arg1, s32 *arg2) {
     return 1;
 }
 
+s32 fn_80285E3C(void *arg0, s32 arg1, s32 *arg2) {
+    void *fn_8028507C(void *, s32);
+    s32 fn_802824F0();
+    u8 *entry;
+    u32 value;
+
+    *arg2 = 0;
+    entry = fn_8028507C(arg0, arg1);
+    if (entry == NULL) {
+        return 0;
+    }
+    value = fn_802824F0(entry + 0x10, fn_80282748(0x10, 0x14));
+    if (value == 0xFFFFFFFF) {
+        value = 0;
+    }
+    *arg2 = value;
+    return 1;
+}
+
 s32 fn_80285EBC(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     void *fn_8028507C(void *, s32);
     s32 fn_802824F0();
