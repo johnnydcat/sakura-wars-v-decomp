@@ -7458,10 +7458,9 @@ void fn_8024ED78(void *arg0) {
     void fn_8024EE30(void *);
     M2C_UNK fn_80286914(void *, s32, s32);
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
-    extern u8 lbl_803CF0A8_unused;
     extern s8 lbl_803CF0A8[];
-    s32 sp8[2];
     s32 sp10[2];
+    s32 sp8[2];
     s32 temp_r0;
     void *temp_r31;
 
