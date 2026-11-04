@@ -5213,6 +5213,20 @@ s32 fn_803A3F08(u16 *arg0, void *arg1) {
     return 1;
 }
 
+s32 fn_803A3F60(void *arg0, void *arg1) {
+    s32 fn_803A36C0(f32 *, void *);
+    f32 sp8[4];
+
+    if (arg0 == NULL || arg1 == NULL) {
+        return 0;
+    }
+    if (fn_803A36C0(sp8, arg0) == 0) {
+        return 0;
+    }
+    M2C_FIELD(arg1, f32 *, 0x6C) = sp8[0];
+    return 1;
+}
+
 s32 fn_803A3FC8(void *arg0, void *arg1) {
     f32 sp8[4];
 
