@@ -93,8 +93,8 @@ void fn_8021291C(void *arg0) {
     M2C_UNK fn_80011F78(s32);
     M2C_UNK fn_800121FC(s32);
     void fn_80212DBC(void *);
-    s32 i;
     u8 *p;
+    s32 i;
 
     i = 0;
     p = arg0;
