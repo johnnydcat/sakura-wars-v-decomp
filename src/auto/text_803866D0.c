@@ -4137,19 +4137,21 @@ void fn_803A1DDC(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
-void fn_803A1DE0(u8 *arg0, u32 arg1) {
+void fn_803A1DE0(void *arg0, u32 arg1) {
     void fn_803A1DDC(void *, s32);
     s16 spA;
     s16 sp8;
+    u8 *p;
     u32 i;
 
+    p = arg0;
     for (i = 0; i < arg1; i++) {
-        spA = M2C_FIELD(arg0, s16 *, 0);
-        M2C_FIELD(arg0, s16 *, 0) = __lhbrx(&spA, 0);
-        sp8 = M2C_FIELD(arg0, s16 *, 2);
-        M2C_FIELD(arg0, s16 *, 2) = __lhbrx(&sp8, 0);
-        fn_803A1DDC(M2C_FIELD(arg0, void **, 4), M2C_FIELD(arg0, s16 *, 0));
-        arg0 += 0xC;
+        spA = M2C_FIELD(p, s16 *, 0);
+        M2C_FIELD(p, s16 *, 0) = __lhbrx(&spA, 0);
+        sp8 = M2C_FIELD(p, s16 *, 2);
+        M2C_FIELD(p, s16 *, 2) = __lhbrx(&sp8, 0);
+        fn_803A1DDC(M2C_FIELD(p, void **, 4), M2C_FIELD(p, s16 *, 0));
+        p += 0xC;
     }
 }
 #pragma use_lmw_stmw reset
