@@ -1079,6 +1079,16 @@ s32 fn_800A8DE0(s32 arg0) {
     return temp_r3;
 }
 
+f32 fn_800A8DF0(f32 arg0) {
+    extern s32 lbl_8056FE48;
+    extern const f32 lbl_80571CD0;
+    u32 temp;
+
+    temp = lbl_8056FE48 * 0x25 + 0x5F5E;
+    lbl_8056FE48 = temp;
+    return ((f32) temp * arg0) / lbl_80571CD0;
+}
+
 void fn_800A8E78(void *arg0, u16 arg1) {
     s32 fn_800A9120();
     u32 fn_802158B4(f32);
