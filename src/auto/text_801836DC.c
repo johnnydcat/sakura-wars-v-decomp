@@ -3995,7 +3995,7 @@ void *fn_801CE104(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void *fn_801CE1C4(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void fn_801CE254();
+    void fn_801CE254(void *);
     extern M2C_UNK lbl_80407208[14];
 
     if (arg0 != NULL) {
