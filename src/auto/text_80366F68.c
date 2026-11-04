@@ -749,6 +749,29 @@ void fn_80369E98(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
 
+void *fn_8036A04C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8035F2E4(void *, s32);
+    void fn_8036A170(void *);
+    s32 fn_803882DC(void *, s32);
+    M2C_UNK fn_8036A57C(s32, s32);
+    extern u8 lbl_80438C40[32];
+
+    fn_8035F2E4(arg0, arg1);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80438C40;
+    fn_8036A170(arg0);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+        return arg0;
+    }
+    if (fn_803882DC((u8 *) arg0 + 0x3C, M2C_FIELD(arg0, s32 *, 0x20)) == 0) {
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        fn_8036A57C(3, 0x4E);
+        return arg0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    return arg0;
+}
+
 void *fn_8036A0EC(void *arg0, s32 arg1) {
     M2C_UNK fn_80388408(void *);
     M2C_UNK fn_8035F3D4(void *, s32);
@@ -3520,6 +3543,23 @@ void fn_80373368(s32 arg0, s32 arg1) {
     }
     OSReport(lbl_803D9DB8, i);
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_80373838(void) {
+    extern void *lbl_80570A28;
+    s32 result;
+
+    result = fn_803724A4();
+    if (lbl_80570A28 != NULL) {
+        delete (DelObj10 *)lbl_80570A28;
+        lbl_80570A28 = NULL;
+    } else {
+        fn_8036A57C(3, 0x18);
+        result = 0;
+    }
+    return result;
+}
+#pragma cplusplus reset
 
 s32 fn_803738AC(void) {
     return 0;
