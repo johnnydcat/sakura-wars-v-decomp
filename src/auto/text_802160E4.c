@@ -4449,6 +4449,19 @@ void fn_80245868(s32 arg0, s32 arg1) {
     lbl_80460E50[1] = arg1;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_8024587C(void) {
+    return RunCallbacks(0);
+}
+
+#pragma use_lmw_stmw on
+s32 fn_80245900(void) {
+    return RunCallbacks(1);
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline on
 void fn_80246190(void *arg0) {
  s32 fn_802335FC();
@@ -6361,6 +6374,18 @@ void fn_8026F5DC(s32 arg0) {
 void fn_8026F5E8(s32 arg0) {
     M2C_UNK fn_80272BE8();
     fn_80272BE8(arg0, 0xFF000C03);
+}
+
+void fn_8026F750(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_8027E748(s32, s32);
+    void (*func)(s32, s32, s32);
+
+    if (fn_8027E748(arg0, 6) != 0) {
+        func = M2C_FIELD(M2C_FIELD(arg0, void **, 0x21BC), void (**)(s32, s32, s32), 0x14);
+        if (func != NULL) {
+            func(arg0, arg1, arg2);
+        }
+    }
 }
 
 s32 fn_8026F7C4(void) {
