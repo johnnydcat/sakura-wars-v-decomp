@@ -2239,6 +2239,15 @@ void fn_800B8394(void *arg0, s32 arg1) {
     }
 }
 
+void fn_800B83F4(void *arg0, f32 farg0) {
+    M2C_UNK fn_8036FDD4(s32, f32);
+
+    if ((farg0 != M2C_FIELD(arg0, f32 *, 0x58)) && (M2C_FIELD(arg0, s32 *, 0x48) != 0)) {
+        fn_8036FDD4(M2C_FIELD(arg0, s32 *, 0x48), farg0);
+        M2C_FIELD(arg0, f32 *, 0x58) = farg0;
+    }
+}
+
 void *fn_800B8450(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
