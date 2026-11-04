@@ -1018,18 +1018,18 @@ void fn_803B27B8(s32 arg0) {
     fn_803B2B24(arg0);
 }
 
-s32 fn_803B2A54(void *arg0) {
-    s32 fn_8024F868(void *);
-    s32 fn_802551E0(void);
-    s32 fn_8037D034(s32, s32, s32);
+#pragma cplusplus on
+extern "C" s32 fn_802551E0(void);
+extern "C" s32 fn_8037D034(s32, s32, s32);
+extern "C" s32 fn_803B2A54(VStream *arg0) {
     s32 size;
     s32 heap;
     s32 ptr;
 
     size = fn_8024F868((char *) arg0 + 0x30);
-    if (((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x24))(arg0, size) == 0) {
+    if (arg0->slot24((void *) size) == 0) {
         M2C_FIELD(arg0, s32 *, 0x4C) = size;
-        ptr = ((s32 (*)(void *, s32, s32)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x28))(arg0, size, 0x40);
+        ptr = arg0->slot28((void *) size, 0x40);
         M2C_FIELD(arg0, s32 *, 0x48) = ptr;
         if (ptr == 0) {
             return 0;
@@ -1048,8 +1048,6 @@ s32 fn_803B2A54(void *arg0) {
     }
     return 1;
 }
-
-#pragma cplusplus on
 extern "C" void fn_803B2B24(VChild *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x48) != 0) {
         arg0->v9(M2C_FIELD(arg0, s32 *, 0x48));
