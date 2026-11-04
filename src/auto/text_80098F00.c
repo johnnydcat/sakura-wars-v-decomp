@@ -1106,7 +1106,7 @@ void fn_8009DC94(void *arg0) {
     s32 fn_800A6B60(void);
     s32 fn_8021C530(s32, s32);
     M2C_UNK fn_800A40B4(s32, const char *);
-    M2C_UNK fn_8009CB30(void *);
+    void fn_8009CB30(void *);
     extern const char lbl_803B8BCC[];
     s32 str;
     s32 eq;
