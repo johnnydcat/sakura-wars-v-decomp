@@ -6202,6 +6202,23 @@ void fn_8010A584(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+void *fn_8010A87C(void *arg0) {
+    M2C_UNK fn_8018C9F0(void *);
+    extern u8 lbl_803FB6F0[];
+
+    fn_8018C9F0(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FB6F0;
+    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FB6F0 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x90) = 1;
+    M2C_FIELD(arg0, s32 *, 0x94) = 2;
+    M2C_FIELD(arg0, s32 *, 0x98) = 3;
+    M2C_FIELD(arg0, s32 *, 0x9C) = 4;
+    M2C_FIELD(arg0, s32 *, 0x48) |= 0x110;
+    return arg0;
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8010B2C4(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
