@@ -1211,6 +1211,17 @@ void fn_801752C8(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+void fn_801754C8(void *arg0) {
+    void fn_80175938(void);
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    extern const u8 lbl_803C1220[];
+
+    fn_80175938();
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), s32 *, 0xC) = 0;
+    fn_8000ECA8((const char *)lbl_803C1220 + 0x1E);
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+}
+
 void fn_80175938(void) {
     M2C_UNK fn_801757AC();
     fn_801757AC();
