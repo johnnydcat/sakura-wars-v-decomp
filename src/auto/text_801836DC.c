@@ -1480,15 +1480,20 @@ extern "C" M2C_UNK fn_80187A18(void *arg0, s32 arg1) {
     void *obj;
     u32 count2;
     u8 *temp;
+    void *mgr;
 
     if (M2C_FIELD(arg0, u8 ***, 0x3C) != NULL) {
         count = M2C_FIELD(arg0, u32 *, 0x30);
         for (i = 0; i < count; i++) {
             fn_80175CA0(M2C_FIELD(lbl_8056FFBC, s32 *, 0x60), M2C_FIELD(arg0, u8 ***, 0x3C)[i], 1, arg1);
         }
-        obj = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
-        if (obj != NULL) {
-            obj = (void *) fn_801866F0(obj, ((s32 *) lbl_8056FF68)[2]);
+        if (lbl_8056FF88 != NULL) {
+            mgr = M2C_FIELD(lbl_8056FF88, void **, 0x80);
+        } else {
+            mgr = NULL;
+        }
+        if (mgr != NULL) {
+            obj = (void *) fn_801866F0(mgr, ((s32 *) lbl_8056FF68)[2]);
             if (obj != NULL) {
                 count2 = M2C_FIELD(arg0, u32 *, 0x30);
                 for (j = 0; j < count2; j++) {
@@ -7311,31 +7316,11 @@ M2C_UNK fn_801AB88C(void *arg0, s32 arg1) {
     }
 }
 
-s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2) {
-    s32 fn_800629C8(void *, void *, s32);
-    typedef struct { s32 a, b, c, d, e, f, g, h; } A;
-    typedef struct { s32 a, b, c, d, e, f, g, h; f32 i; } B;
-    struct {
-        A a;
-        u8 pad[0x20];
-        s32 type;
-        B b;
-        u8 pad2[0x1C];
-        s32 one;
-    } req;
-    A ta;
-    B tb;
-
+s32 fn_801AC2D0(void *arg0, ReqA *arg1, ReqB *arg2) {
     if (arg1 == NULL || arg2 == NULL) {
         return 0;
     }
-    ta = *(A *) arg1;
-    tb = *(B *) arg2;
-    req.a = ta;
-    req.type = 4;
-    req.b = tb;
-    req.one = 1;
-    return fn_800629C8(&req.b, &req.a, 0);
+    return postReq(*arg1, *arg2);
 }
 
 void fn_801AC3BC(void *arg0, struct V4 *arg1, void *arg2) {
@@ -7809,7 +7794,7 @@ s32 fn_801AE55C(void *arg0) {
         return 0;
     }
     val = ptr != NULL ? *ptr : 0;
-    if (val == 0) {
+    if (!val) {
         return 0;
     }
     if (fn_801C128C(obj) == 0) {
@@ -7822,7 +7807,7 @@ s32 fn_801AE55C(void *arg0) {
             state = M2C_FIELD(sub, s32 *, 0x48);
             flag = 0;
             if (state > 2) {
-                if (state < 5) {
+                if (5 > state) {
                     flag = 1;
                 }
             }
