@@ -1421,6 +1421,29 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
+#pragma cplusplus on
+extern "C" void fn_8019A814(void *);
+extern "C" M2C_UNK fn_8019AA40(void *, s32);
+extern "C" void fn_8019A5D8(void *arg0) {
+    DelObj *owned;
+    ActorVt *child;
+
+    owned = M2C_FIELD(arg0, DelObj **, 0x64);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x64) = NULL;
+    }
+    child = M2C_FIELD(arg0, ActorVt **, 0x50);
+    if (child != NULL) {
+        child->v03();
+        M2C_FIELD(arg0, void **, 0x50) = NULL;
+    }
+    fn_8019A814(arg0);
+    fn_8019AA40(arg0, 0);
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+}
+#pragma cplusplus reset
+
 void fn_8019A674(void *arg0) {
     M2C_UNK fn_800BDFE0(s32);
 
