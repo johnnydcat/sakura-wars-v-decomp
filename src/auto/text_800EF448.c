@@ -1633,6 +1633,22 @@ void fn_800F2F88(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void *fn_800F2FF8(void *arg0) {
+    M2C_UNK fn_801A3E10();
+    M2C_UNK fn_8036BD48(s32, s32, s32);
+    extern u8 lbl_803F88B4[];
+
+    fn_801A3E10(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803F88B4;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_803F88B4 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
+    fn_8036BD48(M2C_FIELD(arg0, s32 *, 0x1A8), 0x14, 1);
+    fn_8036BD48(M2C_FIELD(arg0, s32 *, 0x1A8), 0xB, 1);
+    fn_8036BD48(M2C_FIELD(arg0, s32 *, 0x1A8), 0x16, 1);
+    fn_8036BD48(M2C_FIELD(arg0, s32 *, 0x1A8), 0xD, 1);
+    return arg0;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800F3084(void *arg0) {
     DelObj *owned;
