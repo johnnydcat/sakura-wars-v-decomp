@@ -5197,7 +5197,12 @@ void fn_8003F9D0(void *arg0, void *arg1, f32 farg0) {
 }
 
 f32 fn_8003FB24(f32 *arg0) {
-    return SwapF32p_8004747C(arg0);
+    u32 u;
+    f32 v;
+
+    v = *arg0;
+    u = __lwbrx(&v, 0);
+    return *(f32 *)&u;
 }
 
 void *fn_8003FB48(void *arg0, s32 arg1) {
@@ -10683,7 +10688,7 @@ void *fn_800604DC(void *arg0) {
     fn_80060480(arg0);
     fn_80060480((char *) arg0 + 0x70);
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, void **, 0x48) = (char *) arg0 + 0x70;
+    M2C_FIELD(arg0, s32 *, 0x48) = (s32) arg0 + 0x70;
     M2C_FIELD(arg0, void **, 0xB4) = arg0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
     return arg0;
