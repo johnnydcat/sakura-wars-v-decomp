@@ -194,7 +194,7 @@ extern "C" void fn_8014ADEC(void *arg0) {
         p = NULL;
     }
     M2C_FIELD(p, s32 *, 0x4C) &= ~8;
-    ((VObj801499A8 *) ((u8 *) arg0 + 0x34))->slot3(0x7B);
+    ((VObj801499A8 *) ((u8 *) arg0 + 0x34))->slot1(0x7B);
 }
 #pragma cplusplus reset
 
