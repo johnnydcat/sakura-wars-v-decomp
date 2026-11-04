@@ -2967,9 +2967,9 @@ void fn_8022E654(void *arg0) {
     fn_80235698(M2C_FIELD(arg0, void **, 4));
 }
 
-void fn_8022E65C(void *arg0) {
+s32 fn_8022E65C(void *arg0) {
     M2C_UNK fn_802356A0(void *);
-    fn_802356A0(M2C_FIELD(arg0, void **, 4));
+    return fn_802356A0(M2C_FIELD(arg0, void **, 4));
 }
 
 void fn_8022E664(void *arg0) {
@@ -7408,23 +7408,18 @@ M2C_UNK fn_80256028(s32 arg0) {
     s32 *entries = (s32 *)(arg0 + 0xAD8);
     s32 buffer = arg0 + 0x380;
     s32 mode = 4;
+    s32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
     M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    entries[0] = buffer;
-    entries[2] = buffer;
-    entries[4] = buffer;
-    entries[6] = buffer;
-    entries[8] = buffer;
-    entries[10] = buffer;
-    entries[1] = 8;
-    entries[3] = 8;
-    entries[5] = 8;
-    entries[7] = 8;
-    entries[9] = 8;
-    entries[11] = 8;
+    for (i = 0; i < 6; i++) {
+        entries[i * 2] = buffer;
+    }
+    for (i = 0; i < 6; i++) {
+        entries[i * 2 + 1] = 8;
+    }
 }
 
 void fn_80256080(void *arg0) {
@@ -7432,6 +7427,7 @@ void fn_80256080(void *arg0) {
     s32 mode = 4;
     s32 height;
     s32 width;
+    s32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
@@ -7439,12 +7435,12 @@ void fn_80256080(void *arg0) {
     height = M2C_FIELD(arg0, s16 *, 0xC0E);
     width = M2C_FIELD(arg0, s16 *, 0xC0C);
     M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    entries[1] = width;
-    entries[3] = width;
-    entries[5] = height;
-    entries[7] = height;
-    entries[9] = height;
-    entries[11] = height;
+    for (i = 0; i < 2; i++) {
+        entries[i * 2 + 1] = width;
+    }
+    for (i = 2; i < 6; i++) {
+        entries[i * 2 + 1] = height;
+    }
 }
 
 void fn_802560C0(void *arg0) {
@@ -7563,9 +7559,9 @@ u8 *fn_80257410(u8 *arg0, s32 arg1, s32 arg2) {
 s32 fn_80257470(s32 arg0, s32 arg1, s32 arg2) {
     extern const u8 lbl_803D1328[256];
     u8 *p = (u8 *) arg0;
-    u32 state;
-    s32 i;
     u8 c;
+    s32 i;
+    u32 state;
 
     state = 0xFFFFFF00;
     for (i = 0; i < arg1; i++) {
