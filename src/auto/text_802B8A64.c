@@ -4115,6 +4115,31 @@ void fn_8031AD60(void) {
 
 #pragma push
 #pragma auto_inline off
+M2C_UNK fn_8031B350() {
+    extern void *lbl_804E7350[];
+    M2C_UNK fn_8031B3F0(void);
+    M2C_UNK fn_80337E70(void);
+    M2C_UNK fn_803396B0(void);
+    M2C_UNK fn_8033B100(void);
+    M2C_UNK fn_80351120(void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80353F50(void *, M2C_UNK);
+    M2C_UNK fn_8035C5D0(s32);
+
+    if (lbl_804E7350[0] != NULL) {
+        fn_8031B3F0();
+        fn_8035C5D0(M2C_FIELD(lbl_804E7350[0], s32 *, 0x14348));
+        fn_80351120((u8 *) lbl_804E7350[0] + 0x14680, 8, 1);
+        fn_80353F50((u8 *) lbl_804E7350[0] + 0x14368, 0);
+        fn_8033B100();
+        fn_803396B0();
+        fn_80337E70();
+        lbl_804E7350[0] = NULL;
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
 void fn_8031B3E0(void) {
 
 }
