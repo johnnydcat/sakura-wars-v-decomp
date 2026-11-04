@@ -129,6 +129,10 @@ extern void (*lbl_80423F20[])(void *);
 extern "C" M2C_UNK fn_80331160(void *, void **);
 extern "C" s32 fn_80324BC0(s32);
 
+struct DtorObj8032 {
+    virtual ~DtorObj8032();
+};
+
 struct ListOwner8032 {
     u8 pad[0x1C];
     u32 size;
@@ -285,6 +289,37 @@ void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0,
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_80326230(void *arg0, s32 arg1) {
+    struct It { void *p; } it, end, pos;
+    u8 *cur;
+    Handler *obj;
+
+    if (arg0 != NULL) {
+        end.p = (u8 *) arg0 + 4;
+        for (it.p = M2C_FIELD(arg0, void **, 4); it.p != end.p;) {
+            cur = (u8 *) it.p;
+            it.p = M2C_FIELD(it.p, void **, 0);
+            pos.p = cur;
+            fn_80331160(arg0, &pos.p);
+            if (cur[0x24] == 0) {
+                obj = (Handler *) (cur - 4);
+                obj->v2(-1);
+                fn_803427E0(lbl_804E73B8[0], (s32) obj);
+            }
+        }
+        if (arg0 != NULL) {
+            fn_803310D0(arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus off
