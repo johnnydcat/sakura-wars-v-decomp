@@ -714,13 +714,50 @@ void fn_803399D0(void *arg0, s32 arg1) {
 
 void fn_803399E0(void *arg0) {
     extern s32 lbl_80426328[];
+    struct Tbl {
+        u8 pad0[8];
+        s32 unk8;
+        u8 padC[0x1C];
+        s32 a[17];
+        s32 b[16];
+        s32 d[16];
+        u8 c[16];
+    } *p = arg0;
     u8 i;
 
-    for (i = 0; i < 16; i++) {
-        M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x28) = M2C_FIELD(arg0, s32 *, 8);
-        M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x6C) = lbl_80426328[100];
-        M2C_FIELD((u8 *) arg0 + i, u8 *, 0xEC) = 0x40;
-        M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0xAC) = lbl_80426328[0];
+    for (i = 0; i < 16; i += 8) {
+        p->a[i] = p->unk8;
+        p->b[i] = lbl_80426328[100];
+        p->c[i] = 0x40;
+        p->d[i] = lbl_80426328[0];
+        p->a[i + 1] = p->unk8;
+        p->b[i + 1] = lbl_80426328[100];
+        p->c[i + 1] = 0x40;
+        p->d[i + 1] = lbl_80426328[0];
+        p->a[i + 2] = p->unk8;
+        p->b[i + 2] = lbl_80426328[100];
+        p->c[i + 2] = 0x40;
+        p->d[i + 2] = lbl_80426328[0];
+        p->a[i + 3] = p->unk8;
+        p->b[i + 3] = lbl_80426328[100];
+        p->c[i + 3] = 0x40;
+        p->d[i + 3] = lbl_80426328[0];
+        p->a[i + 4] = p->unk8;
+        p->b[i + 4] = lbl_80426328[100];
+        p->c[i + 4] = 0x40;
+        p->d[i + 4] = lbl_80426328[0];
+        p->a[i + 5] = p->unk8;
+        p->b[i + 5] = lbl_80426328[100];
+        p->c[i + 5] = 0x40;
+        p->d[i + 5] = lbl_80426328[0];
+        p->a[i + 6] = p->unk8;
+        p->b[i + 6] = lbl_80426328[100];
+        p->c[i + 6] = 0x40;
+        p->d[i + 6] = lbl_80426328[0];
+        p->a[i + 7] = p->unk8;
+        p->b[i + 7] = lbl_80426328[100];
+        p->c[i + 7] = 0x40;
+        p->d[i + 7] = lbl_80426328[0];
     }
 }
 
@@ -2472,9 +2509,9 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
     const char *q;
 
     for (i = 0; i <= strlen(path); i++) {
-        if (path[i] == '/') {
+        if (*(path + i) == '/') {
             fn_8021C474(dir, path, i);
-            q = i + path;
+            q = path + i;
             dir[i] = 0;
             if (q[1] == 0) {
                 *rest = 0;
@@ -2483,7 +2520,7 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
             }
             return;
         }
-        if (path[i] == 0) {
+        if (*(path + i) == 0) {
             fn_8021C474(dir, path, i);
             dir[i] = 0;
             *rest = 0;
@@ -2643,6 +2680,26 @@ void *fn_80348DF0(void) {
     extern u8 s_homeDir_804EDC00[720];
 
     return &s_homeDir_804EDC00;
+}
+
+void fn_80348E00(void *arg0, s32 arg1, char *arg2, char *arg3) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    s32 fn_8022079C(const char *, const char *);
+    M2C_UNK fn_80220758(void *, const char *, s32);
+
+    memset(arg0, 0, 0xF0A0);
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 0) = 0x5749424E;
+    if (fn_8022079C(arg2, "") == 0) {
+        fn_80220758((u8 *)arg0 + 0x20, " ", 0x20);
+    } else {
+        fn_80220758((u8 *)arg0 + 0x20, arg2, 0x20);
+    }
+    if (fn_8022079C(arg3, "") == 0) {
+        fn_80220758((u8 *)arg0 + 0x60, " ", 0x20);
+    } else {
+        fn_80220758((u8 *)arg0 + 0x60, arg3, 0x20);
+    }
 }
 
 #pragma push
