@@ -760,12 +760,12 @@ void fn_8015E898(void) {
 extern "C" void fn_8015E89C(void *arg0) {
     void *temp;
 
-    fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14), 0x15, 0, -1, *(const f32 *) &lbl_805730D8, *(const f32 *) &lbl_805730D8);
+    fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14), 0x15, 0, -1, lbl_805730D8, lbl_805730D8);
     temp = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14);
     M2C_FIELD(temp, u16 *, 0x128) &= 0xBFFF;
     M2C_FIELD(arg0, s32 *, 0x4C) = 8;
-    M2C_FIELD(arg0, f32 *, 0x54) = *(const f32 *) &lbl_80573100;
-    fn_801A1818(2, 0, 1, -1, *(const f32 *) &lbl_805730D8);
+    M2C_FIELD(arg0, f32 *, 0x54) = lbl_80573100;
+    fn_801A1818(2, 0, 1, -1, lbl_805730D8);
     ((Actor *) arg0)->slot20();
 }
 #pragma cplusplus off
