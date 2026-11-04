@@ -9023,6 +9023,13 @@ void *fn_80123088(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_801231B4(void *arg0) {
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x1A);
+    fn_8018CD3C(arg0);
+}
+#pragma cplusplus reset
+
 void fn_801231FC(void *arg0) {
     M2C_UNK fn_80124678(void *);
     M2C_UNK fn_8018CEA4(void *);
