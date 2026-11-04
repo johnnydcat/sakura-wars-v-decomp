@@ -1306,6 +1306,19 @@ void fn_8036AE34(void *arg0, void *arg1, u32 arg2, s32 arg3) {
     fn_8036AF20(arg0, arg3);
 }
 
+void fn_8036AE90(void *arg0, void *arg1) {
+    void fn_8036AAC8(s32);
+    void *temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, void **, 0x40);
+    M2C_FIELD(arg0, void **, 0x40) = arg1;
+    if (temp_r5 != NULL && (arg1 == NULL || M2C_FIELD(arg1, s32 *, 0x7C) != M2C_FIELD(temp_r5, s32 *, 0x7C))) {
+        fn_8036AAC8((s32) arg0);
+    }
+    M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+    M2C_FIELD(arg0, s32 *, 0xF8) = 1;
+}
+
 void fn_8036AEF4(void *arg0, u32 arg1) {
     u32 temp_r0;
 
@@ -5096,24 +5109,13 @@ s32 fn_8037A7E4(void *arg0) {
 
 s32 fn_8037A984(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     typedef struct {
-        s32 words[3];
-    } Head;
-    typedef struct {
-        Head head;
-        s32 unkC;
-        s32 unk10;
-        s32 unk14;
-        s32 unk18;
-        s32 next;
-    } Cmd;
-    typedef struct {
         s32 state;
-        Cmd cmd;
+        StreamCmd cmd;
     } Saved;
     typedef struct {
         u8 pad[0x38];
         s32 state;
-        Cmd cmd;
+        StreamCmd cmd;
         s32 depth;
         Saved stack[1];
     } Stream;
@@ -5131,10 +5133,9 @@ s32 fn_8037A984(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     top->cmd.unk14 = s->cmd.unk14;
     top->cmd.unk18 = s->cmd.unk18;
     top->cmd.next = s->cmd.next;
-    s->state = 0;
-    s->depth++;
-    s->cmd.next = 0;
-    s->cmd.head = *(Head *)arg1;
+    s->depth = s->depth + 1, s->state = 0;
+    s->cmd.next = s->state;
+    s->cmd.head = *(StreamCmdHead *)arg1;
     s->cmd.unkC = arg2;
     s->cmd.unk10 = arg3;
     s->cmd.unk14 = arg4;
@@ -6051,19 +6052,20 @@ f32 fn_8037E0B4(void *arg0, f32 farg0)
 }
 
 f32 *fn_8037E240(f32 *arg0) {
-    f32 a = arg0[0] + arg0[4];
-    f32 b = arg0[4] + arg0[8];
-    f32 c = arg0[1] + arg0[5];
-    f32 d = arg0[5] + arg0[9];
+    typedef struct {
+        f32 v[4];
+    } Row;
+    Row *m = (Row *)arg0;
+    f32 a = m[0].v[0] + m[1].v[0];
+    f32 b = m[1].v[0] + m[2].v[0];
+    f32 c = m[0].v[1] + m[1].v[1];
+    f32 d = m[1].v[1] + m[2].v[1];
     f32 e;
     f32 f;
 
-    arg0[12] = arg0[0];
-    arg0[13] = arg0[1];
-    arg0[14] = arg0[2];
-    arg0[15] = arg0[3];
-    e = arg0[2] + arg0[6];
-    f = arg0[6] + arg0[10];
+    m[3] = m[0];
+    e = m[0].v[2] + m[1].v[2];
+    f = m[1].v[2] + m[2].v[2];
     arg0[0] = a;
     arg0[4] = b;
     arg0[1] = c;
@@ -6092,9 +6094,9 @@ void *fn_8037E314(void *arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_80439658[];
 
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, void **, 0x10) = lbl_80439658;
     fn_8037E42C(arg0);
     fn_8037E458(arg0, arg1, arg2);
