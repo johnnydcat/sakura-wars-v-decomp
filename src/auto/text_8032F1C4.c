@@ -64,11 +64,66 @@ typedef struct SpriteInfo {
 } SpriteInfo;
 
 #pragma dont_inline on
+s32 fn_8032F480(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
+    if (M2C_FIELD(arg0, u32 *, 0) != arg1) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, u16 *, 4) != 0xFEFF) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, u16 *, 6) != arg2) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, u32 *, 8) < (u16) arg3 * 8 + 0x10) {
+        return 0;
+    }
+    return arg3 <= M2C_FIELD(arg0, u16 *, 0xE);
+}
+
+u16 fn_8032F500(u8 **arg0) {
+    u8 *s = *arg0;
+    u16 c = *s;
+
+    if (!(c & 0x80)) {
+        *arg0 += 1;
+    } else if ((c & 0xE0) == 0xC0) {
+        c = ((c & 0x1F) << 6) | (s[1] & 0x3F);
+        *arg0 += 2;
+    } else {
+        c = ((c & 0x1F) << 12) | ((s[1] & 0x3F) << 6) | (s[2] & 0x3F);
+        *arg0 += 3;
+    }
+    return c;
+}
+
 u16 fn_8032F580(u16 **arg0) {
     u16 v;
 
     v = **arg0;
     *arg0 = (u16 *) ((char *) *arg0 + 2);
+    return v;
+}
+
+u8 fn_8032F5A0(u8 **arg0) {
+    return *(*arg0)++;
+}
+
+u16 fn_8032F5C0(u8 **arg0) {
+    u8 *s = *arg0;
+    BOOL lead = FALSE;
+    u8 c = *s;
+    u16 v;
+
+    if ((c >= 0x81 && c < 0xA0) || c >= 0xE0) {
+        lead = TRUE;
+    }
+    if (lead) {
+        v = (c << 8) | s[1];
+        *arg0 += 2;
+    } else {
+        v = c;
+        *arg0 += 1;
+    }
     return v;
 }
 
@@ -432,6 +487,7 @@ s32 fn_80331CF0(M2C_UNK arg0, s32 arg1, void *arg2) {
     return 0;
 }
 
+#pragma float_store off
 s32 fn_80331E50(void *arg0, f32 *rect, s32 type, void **arg3) {
 f32 fn_80330770(void *);
 f32 fn_803307E0(void *);
@@ -439,10 +495,10 @@ f32 fn_803328C0(void *);
 s32 fn_803329A0(void *);
 f32 f0, f2, f3, f4, f5, f6, f7, f30, f31, cnv, v;
 s32 n;
-void *r30_2;
-void *r29;
 void *r30;
 void *r31;
+void *r30_2;
+void *r29;
 switch (type) {
 case 10:
 r30 = arg3[0];
@@ -450,8 +506,8 @@ rect[2] = fn_80330A70(r30);
 rect[1] = fn_80330A80(r30);
 r31 = arg3[0];
 f30 = ((f32 *)arg3)[2];
-f0 = fn_803328C0(r31);
-fn_80330A20(r31, f30, fn_80330A80(r31) + f0);
+f31 = fn_803328C0(r31);
+fn_80330A20(r31, f30, f31 + fn_80330A80(r31));
 rect[0] = fn_80330A70(r30);
 f31 = fn_803307E0(arg3[0]);
 f0 = f31 + fn_80330A80(r30);
@@ -497,8 +553,6 @@ default:
 return 0;
 }
 }
-
-#pragma dont_inline off
 
 void fn_80332090(M2C_UNK arg0, void *arg1) {
     f32 fn_803328C0(void *);
@@ -685,8 +739,7 @@ M2C_UNK fn_80334540();
 f32 small[4];
 va_list ap;
 Obj80333770 obj;
-s32 v58;
-s32 v0;
+u32 v58;
 s32 v5C;
 s32 v54;
 f32 v50;
@@ -713,6 +766,8 @@ s32 v2;
 s32 v1;
 s32 len;
 char *buf;
+s32 v5C_;
+u32 v0;
 small[0] = lbl_803D8520[0];
 small[1] = lbl_803D8520[0];
 small[2] = lbl_803D8520[0];
@@ -720,7 +775,7 @@ small[3] = lbl_803D8520[0];
 __builtin_va_info(&ap);
 if (lbl_804E7410[0] != 0) { buf = (char *)lbl_804E7410[0]; } else { buf = (char *)__alloca(lbl_80425590[0]); }
 len = vsnprintf(buf, lbl_80425590[0], fmt, ap);
-v0 = arg0->head[0];
+v0 = *(s32 *)arg0;
 v1 = arg0->head[1];
 v2 = arg0->head[2];
 v3 = arg0->head[3];
@@ -787,8 +842,8 @@ M2C_UNK fn_80334540();
 f32 rect[4];
 va_list ap;
 Obj80333770 obj;
-s32 len;
 char *buf;
+u32 len;
 rect[0] = lbl_803D8520[0];
 rect[1] = lbl_803D8520[0];
 rect[2] = lbl_803D8520[0];
