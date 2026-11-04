@@ -2724,6 +2724,23 @@ void fn_80316630(s32 arg0) {
     M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
 }
 
+void fn_803169A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 reg = M2C_FIELD(gx, u32 *, 0x220);
+
+    reg = __rlwimi(reg, arg0 == 3, 11, 20, 20);
+    reg = __rlwimi(reg, arg0, 0, 31, 31);
+    reg = __rlwimi(reg, arg0 == 2, 1, 30, 30);
+    reg = __rlwimi(reg, arg3, 12, 16, 19);
+    reg = __rlwimi(reg, arg1, 8, 21, 23);
+    reg = __rlwimi(reg, arg2, 5, 24, 26);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(gx, u32 *, 0x220) = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_803169F0(u32 arg0) {
     extern void *__GXData;
     void *gx = __GXData;
@@ -3311,6 +3328,26 @@ void fn_80318520(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
 
+void fn_80318530(void *arg0, u32 arg1) {
+    void *fn_803312E0(void *, void *);
+    void fn_80331270(void *, void *);
+    M2C_UNK fn_803427E0(s32, s32);
+    M2C_UNK fn_8000D810(void *);
+    void *p;
+
+    for (p = fn_803312E0((u8 *) arg0 + 8, NULL); p != NULL; p = fn_803312E0((u8 *) arg0 + 8, p)) {
+        if (M2C_FIELD(p, u32 *, 4) == arg1) {
+            break;
+        }
+    }
+    fn_80331270((u8 *) arg0 + 8, p);
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        fn_803427E0(M2C_FIELD(arg0, s32 *, 0x14), (s32) p);
+    } else {
+        fn_8000D810(p);
+    }
+}
+
 s32 fn_803185D0(void *arg0, u32 arg1) {
     return M2C_FIELD(fn_80331300((u8 *) arg0 + 8, arg1), s32 *, 4);
 }
@@ -3459,6 +3496,29 @@ s32 fn_80319670(void) {
 
 void fn_80319680(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = arg1;
+}
+
+void *fn_80319920(void *arg0, s32 arg1, s32 arg2) {
+    extern const f32 lbl_803D8060;
+    extern u8 lbl_804E71B0[];
+    M2C_UNK OSCreateAlarm(void *);
+
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, u8 *, 0x1C) = 0;
+    M2C_FIELD(arg0, f32 *, 4) = lbl_803D8060;
+    M2C_FIELD(arg0, s32 *, 0x20) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, u8 *, 0x40) = 0;
+    M2C_FIELD(arg0, u8 *, 0x41) = 0;
+    M2C_FIELD(arg0, u8 *, 0x44) = 1;
+    if (arg1 < 4) {
+        lbl_804E71B0[arg1] = 0;
+        OSCreateAlarm(lbl_804E71B0 + 8 + arg1 * 0x30);
+        OSCreateAlarm(lbl_804E71B0 + 0xC8 + arg1 * 0x30);
+        ((void **)(lbl_804E71B0 + 0x188))[arg1] = arg0;
+    }
+    return arg0;
 }
 
 void fn_80319B00(void *arg0) {
