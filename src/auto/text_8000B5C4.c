@@ -12597,20 +12597,22 @@ s32 fn_800658B8(const void *arg0, s32 arg1) {
     return ret;
 }
 
-s32 fn_80065930(void *arg0, Unk80065930 *arg1, u32 arg2) {
+s32 fn_80065930(void *arg0, const Unk80065930 *arg1, u32 arg2) {
     s32 fn_8006560C(void *, s32, s32, Unk80065930Pair *);
     Unk80065930Pair sp8;
+    const Unk80065930 *p;
     u32 i;
     s32 ret;
 
+    p = arg1;
     ret = 1;
     for (i = 0; i < arg2; i++) {
-        sp8 = arg1->unk4;
-        ret = fn_8006560C(arg0, M2C_FIELD(arg0, s32 *, 0x13C), arg1->unk0, &sp8);
+        sp8 = p->unk4;
+        ret = fn_8006560C(arg0, M2C_FIELD(arg0, s32 *, 0x13C), p->unk0, &sp8);
         if (ret == 0) {
             break;
         }
-        arg1++;
+        p++;
     }
     return ret;
 }
