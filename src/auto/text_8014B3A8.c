@@ -491,6 +491,19 @@ void fn_80151944(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_80152EF0(void *arg0) {
+    DelChild *child;
+
+    child = M2C_FIELD(arg0, DelChild **, 0x36C);
+    M2C_FIELD(arg0, s32 *, 4) &= ~2;
+    if (child != NULL) {
+        delete child;
+        M2C_FIELD(arg0, void **, 0x36C) = NULL;
+    }
+}
+#pragma cplusplus off
+
 s32 fn_80153260(void *arg0, void *arg1) {
     s32 result;
     u32 i;
