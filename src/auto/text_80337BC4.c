@@ -3004,6 +3004,29 @@ s32 reserveFileDescriptor(void) {
     return busy == 0;
 }
 
+s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
+    s32 vsnprintf(char *, u32, const char *, va_list);
+    s32 ISFS_OpenAsync(const char *, s32, void (*)(s32), void *);
+    void asyncRoutine(s32);
+    extern char lbl_80427958[];
+    extern char s_message_804EDC40[];
+    extern void (*s_callback_805706B0)(s32);
+    extern s32 s_stage_805706B4;
+    va_list ap;
+
+    if (reserveFileDescriptor() == 0) {
+        return 0;
+    }
+    __builtin_va_info(&ap);
+    vsnprintf(s_message_804EDC40, 0x100, fmt, ap);
+    s_callback_805706B0 = callback;
+    s_stage_805706B4 = 1;
+    if (ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0) == 0) {
+        return 1;
+    }
+    return 0;
+}
+
 void __OSGetIOSRev(void *arg0)
 {
   u32 temp_r9;
@@ -3559,6 +3582,38 @@ u16 OSSetFontEncode(u16 encode) {
         }
     }
     return old;
+}
+
+M2C_UNK fn_8034FC30(s32 encode, const u8 *string, void **pfont, s32 *pglyph) {
+    extern void *lbl_8057073C;
+    extern void *lbl_80570738;
+    s32 fn_8034F440(s32, u16);
+    void *font;
+    u16 code;
+
+    code = 0;
+    switch (encode) {
+    case 0:
+        font = lbl_8057073C;
+        code = *string;
+        if (code != 0) {
+            string++;
+        }
+        break;
+    case 1:
+        font = lbl_80570738;
+        code = *string;
+        if (code != 0) {
+            string++;
+            if (IsSjisLeadByte(code) && IsSjisTrailByte(*string)) {
+                code = (code << 8) | *string++;
+            }
+        }
+        break;
+    }
+    *pfont = font;
+    *pglyph = fn_8034F440(encode, code);
+    return (s32) string;
 }
 
 s32 __OSSetInterruptHandler(s32 arg0, s32 arg1) {
@@ -5131,7 +5186,7 @@ s32 fn_80356B90(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_802D3430(s32);
     void fn_802BB4A0(void);
-    void fn_80355470(s32, u32, u32);
+    s32 fn_80355470(s32, u32, u32);
     void fn_802BC5F0(s32);
     void fn_802BC460(void);
     void fn_80356890(void);
