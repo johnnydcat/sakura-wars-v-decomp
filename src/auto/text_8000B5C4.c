@@ -1411,6 +1411,11 @@ void fn_800141A4(s32 arg0, s32 arg1) {
 }
 
 void fn_800141C4(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80299CA0(void *, s32);
+
+    if ((void **) arg1 != NULL && *(void **) arg1 != NULL) {
+        fn_80299CA0(*(void **) arg1, arg2);
+    }
 }
 
 M2C_UNK fn_800141E4(s32 arg0) {
