@@ -315,6 +315,11 @@ void *fn_8000D6B8(void) {
     return lbl_803DF3B0 + 0x48;
 }
 
+void *fn_8000D6C8(void) {
+    extern u8 lbl_803DF3B0[];
+    return lbl_803DF3B0 + 0x58;
+}
+
 void fn_8000D6D8(void) {
     extern s32 lbl_8056FC48;
     lbl_8056FC48 = 1;
