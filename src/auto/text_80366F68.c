@@ -279,18 +279,18 @@ s32 fn_80367D90(void *arg0, s32 *arg1, s32 arg2) {
     s32 fn_803983C0(void *);
     s32 fn_80374FE0(void *);
     s32 fn_80374F9C(void *);
-    void *obj;
+    DisplayObj *obj;
 
     arg1[1] = arg2;
     arg1[0] = fn_80370F34();
-    obj = (void *)fn_80370F80(arg2);
+    obj = (DisplayObj *)fn_80370F80(arg2);
     arg1[9] = (s32)obj;
     if (obj == NULL) {
         return 0;
     }
-    arg1[2] = M2C_FIELD(obj, s32 *, 0x38);
-    arg1[3] = fn_803983B8((u8 *)obj + 0x68);
-    arg1[4] = fn_803983C0((u8 *)obj + 0x68);
+    arg1[2] = obj->unk38;
+    arg1[3] = fn_803983B8(obj->unk68);
+    arg1[4] = fn_803983C0(obj->unk68);
     arg1[5] = fn_80374FE0(obj);
     arg1[6] = fn_80374F9C(obj);
     arg1[7] = 0;
