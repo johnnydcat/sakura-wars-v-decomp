@@ -43,6 +43,9 @@ struct Msg {
     s32 args[8];
 };
 extern "C" s32 fn_80096F90(s32, Msg *);
+extern "C" M2C_UNK fn_800179FC(void *, const char *, ...);
+extern "C" M2C_UNK fn_800975D4(void *, s32);
+extern "C" const char lbl_803B8838[];
 struct AttachEntry {
     Obj *obj;
     s32 unk4;
@@ -156,6 +159,87 @@ void fn_800963D8(void *arg0) {
     }
     M2C_FIELD(arg0, void **, 0x34) = 0;
 }
+
+void *fn_80096570(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D82C(s32);
+    M2C_UNK fn_8000D810(void *);
+    extern M2C_UNK lbl_803EAD70[];
+    s32 temp_r0;
+
+    if (arg0 != NULL) {
+        temp_r0 = M2C_FIELD(arg0, s32 *, 4);
+        M2C_FIELD(arg0, void **, 0) = lbl_803EAD70;
+        if (temp_r0 != 0) {
+            fn_8000D82C(temp_r0);
+            M2C_FIELD(arg0, s32 *, 4) = 0;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
+s32 fn_800965E8(FactoryTable *arg0, s32 arg1, u32 arg2) {
+    s32 i;
+
+    for (i = 0; i < arg0->count; i++) {
+        if (arg2 == arg0->entries[i].id) {
+            return arg0->entries[i].create(arg1);
+        }
+    }
+    return 0;
+}
+
+void fn_80096738(void *arg0) {
+    void fn_8009663C(void *, s32, void *);
+    void fn_800967C0();
+    void fn_80096800();
+    void fn_80096840();
+    void fn_80096880();
+    void fn_800968C0();
+
+    fn_8009663C(arg0, 1, fn_800967C0);
+    fn_8009663C(arg0, 2, fn_80096800);
+    fn_8009663C(arg0, 5, fn_80096840);
+    fn_8009663C(arg0, 3, fn_80096880);
+    fn_8009663C(arg0, 4, fn_800968C0);
+}
+
+void fn_80096840(s32 arg0) {
+    void *fn_8000D760(s32);
+    M2C_UNK fn_80097670(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8000D760(0x134);
+    if (temp_r3 != 0) {
+        fn_80097670(temp_r3, arg0);
+    }
+}
+
+void fn_80096880(s32 arg0) {
+    void *fn_8000D760(s32);
+    M2C_UNK fn_800988B0(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8000D760(0x1D4);
+    if (temp_r3 != 0) {
+        fn_800988B0(temp_r3, arg0);
+    }
+}
+
+void fn_800968C0(s32 arg0) {
+    void *fn_8000D760(s32);
+    void *fn_8009802C(void *, s32);
+    void *var_r3;
+
+    var_r3 = fn_8000D760(0x20);
+    if (var_r3 != NULL) {
+        var_r3 = fn_8009802C(var_r3, arg0);
+    }
+    M2C_FIELD(var_r3, s32 *, 4) = (s32) (M2C_FIELD(var_r3, s32 *, 4) | 0x8000);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -173,6 +257,17 @@ void fn_80096914(void) {
 s32 fn_80096920(void) {
     extern s32 lbl_8056FE28;
     return lbl_8056FE28;
+}
+
+void fn_80096928(void *arg0, s32 arg1) {
+    extern M2C_UNK lbl_803EAD80;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &lbl_803EAD80;
+    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
 }
 
 #pragma dont_inline on
