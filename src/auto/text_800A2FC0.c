@@ -1032,7 +1032,7 @@ s32 fn_800A8FE0(void *arg0) {
     } u;
 
     u.i = fn_800A91A0(arg0, M2C_FIELD(arg0, s32 *, 0));
-    switch ((u32) M2C_FIELD(arg0, u16 *, 4)) {
+    switch (M2C_FIELD(arg0, u16 *, 4)) {
     case 0xEFE8:
         return (s32) u.f;
     case 0xE6CD:
@@ -4314,6 +4314,28 @@ void fn_800CEFAC(void *arg0) {
     } while (var_r31 < 6);
     temp_r3 = M2C_FIELD(arg0, void **, 0x64);
     M2C_FIELD(M2C_FIELD(temp_r3, void **, 4), void (**)(void *, s32), 0xC)(temp_r3, 0x1F);
+}
+
+void fn_800CF050(void *arg0) {
+    s32 var_r31;
+    void *temp_r3;
+
+    var_r31 = 0;
+    do {
+        if (var_r31 != M2C_FIELD(arg0, s32 *, 0x68)) {
+            temp_r3 = M2C_FIELD(arg0, void **, 0x64);
+            M2C_FIELD(M2C_FIELD(temp_r3, void **, 4), void (**)(void *, s32), 0x1C)(temp_r3, var_r31 + 1);
+        }
+        var_r31 += 1;
+    } while (var_r31 < 6);
+    var_r31 = 0;
+    do {
+        temp_r3 = M2C_FIELD(arg0, void **, 0x64);
+        M2C_FIELD(M2C_FIELD(temp_r3, void **, 4), void (**)(void *, s32), 0x1C)(temp_r3, var_r31 + 0x15);
+        var_r31 += 1;
+    } while (var_r31 < 6);
+    temp_r3 = M2C_FIELD(arg0, void **, 0x64);
+    M2C_FIELD(M2C_FIELD(temp_r3, void **, 4), void (**)(void *, s32), 0x10)(temp_r3, 0x1F);
 }
 
 void fn_800CF0F4(void) {
