@@ -36,11 +36,11 @@ typedef struct {
     u8 data[0x74];
 } Unk74;
 
-static inline s8 ctypeLower(u8 *table, s8 c) {
+static inline s32 ctypeLower(u8 *table, s32 c) {
     s32 out;
 
     out = 1;
-    if ((u32) (s32) c <= 0xFF) {
+    if ((u32) c <= 0xFF) {
         out = 0;
     }
     if (out != 0) {
