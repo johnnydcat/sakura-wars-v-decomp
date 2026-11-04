@@ -1,14 +1,6 @@
 /* Functions from 0x8008EE00 to 0x8008F680, found by decomp-toolkit. */
 #include "common.h"
 
-static inline s32 PoolCount(void *obj, s32 i) {
-    return ((s32 *) ((char *) obj + 0xAC))[i];
-}
-
-static inline s32 PoolStart(void *obj, s32 i) {
-    return ((s32 *) ((char *) obj + 0x94))[i];
-}
-
 void *fn_8008F27C(void *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_80093D04(void *, s32);
