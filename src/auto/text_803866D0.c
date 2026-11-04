@@ -1921,7 +1921,7 @@ s32 fn_80398058(void *arg0) {
 s32 fn_80398094(void *const *arg0) {
     s32 n = fn_80398058(*arg0);
 
-    return (((n << 6) + 0xF) & ~0xF) + (((n << 2) + 0xF) & ~0xF) + ((n * 0xA0 + 0xF) & ~0xF) + 0x30;
+    return ((n * 0xA0 + 0xF) & ~0xF) + 0x30 + ((n * 0x40 + 0xF) & ~0xF) + ((n * 4 + 0xF) & ~0xF);
 }
 
 #pragma pop
@@ -3848,10 +3848,12 @@ void *fn_803A1888(s32 arg0, s32 arg1) {
     if (i == 3) {
         return NULL;
     }
+    i *= 4;
+    heap = (u32 *) ((u8 *) heap + i);
     ret = ptr;
     ptr += size / 4;
-    heap[9 + i] -= size;
-    heap[6 + i] = (u32) ptr;
+    heap[9] -= size;
+    heap[6] = (u32) ptr;
     return ret;
 }
 
