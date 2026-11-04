@@ -23,6 +23,13 @@ extern const f32 lbl_80575898;
 extern u8 lbl_804392E0[];
 extern f32 lbl_80575760;
 
+typedef struct DisplayObj {
+    u8 pad0[0x38];
+    s32 unk38;
+    u8 pad3C[0x2C];
+    u8 unk68[1];
+} DisplayObj;
+
 typedef struct ListNode {
     u8 pad0[0x14];
     struct ListNode *prev;
