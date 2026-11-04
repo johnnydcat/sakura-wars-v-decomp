@@ -415,6 +415,18 @@ s32 fn_8022811C(void) {
     return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
 }
 
+s32 fn_8022915C(s32 arg0, s32 arg1) {
+    extern u8 lbl_8044DF58[24];
+
+    if (arg1 != 0) {
+        return 0x703;
+    }
+    M2C_FIELD(lbl_8044DF58, s32 *, 4) = 0;
+    M2C_FIELD(lbl_8044DF58, s32 *, 8) = arg0;
+    TRKDoStep();
+    return 0;
+}
+
 s32 fn_802291E4(s32 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8044DF58[24];
 
@@ -1692,6 +1704,26 @@ void fn_8023EFA8(s32 arg0, s32 arg1) {
 
     lbl_804552BC[0] = arg0;
     lbl_804552C0[0] = arg1;
+}
+
+s32 fn_8023F994(void *arg0) {
+    extern s32 lbl_804552BC[8];
+    extern s32 lbl_804552C0[8];
+    extern u8 lbl_803CD380[];
+    void (*cb)(s32, u8 *, s32);
+    u8 *base;
+    u8 *msg;
+
+    if (arg0 == NULL) {
+        base = lbl_803CD380;
+        msg = base + 0x118;
+        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        if (cb != NULL) {
+            cb(lbl_804552C0[0], msg, 0);
+        }
+        return 0;
+    }
+    return M2C_FIELD(arg0, s8 *, 2);
 }
 
 s32 fn_8023F9F8(void *arg0) {
@@ -4756,7 +4788,7 @@ s32 fn_80282FA8(void *arg0, s32 arg1, s32 *arg2) {
     i = 0;
     entry = (u8 *) M2C_FIELD(arg0, void **, 4) + 0x180;
     do {
-        if (arg1 == fn_80282404(entry + 0x18, fn_80282748(0x18, 0x19))) {
+        if (fn_80282404(entry + 0x18, fn_80282748(0x18, 0x19)) == (u32) arg1) {
             found = entry;
             break;
         }
