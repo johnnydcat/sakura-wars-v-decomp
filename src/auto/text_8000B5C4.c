@@ -44,6 +44,15 @@ extern "C" void fn_80022978(void *);
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
+extern s32 lbl_805709A0;
+
+static inline s32 OrDefault_805709A0(s32 value) {
+    if (value != 0) {
+        return value;
+    }
+    return lbl_805709A0;
+}
+
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
 
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
@@ -2152,6 +2161,33 @@ void fn_800174E4(void) {
     if ((void *) lbl_8056FD50 != NULL) {
         M2C_FIELD(lbl_8056FD50, s32 *, 0x3C) = 0;
     }
+}
+
+void *fn_800175B8(void *arg0, s32 arg1) {
+    M2C_UNK fn_80367624();
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    extern u8 lbl_803DFDC8[];
+    extern void *lbl_8056FD50;
+    void *temp_r0;
+
+    if (arg0 != NULL) {
+        temp_r0 = M2C_FIELD(arg0, void **, 0x48);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFDC8;
+        if (temp_r0 != NULL) {
+            (*(void (**)(void *, s32))(M2C_FIELD(temp_r0, u8 **, 0x10) + 8))(temp_r0, 1);
+        }
+        M2C_FIELD(arg0, void **, 0x48) = NULL;
+        fn_80367624();
+        if (lbl_8056FD50 == arg0) {
+            lbl_8056FD50 = NULL;
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
 }
 
 void fn_800177A8(void) {
