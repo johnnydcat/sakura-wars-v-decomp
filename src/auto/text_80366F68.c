@@ -5382,6 +5382,16 @@ void fn_803827BC(void *arg0) {
 }
 
 #pragma dont_inline on
+void fn_803827C4(void *arg0) {
+    M2C_UNK fn_803540A0(s32);
+
+    if (fn_803827A4(arg0) == 0) {
+        fn_803540A0(M2C_FIELD(arg0, s32 *, 0x54));
+    }
+}
+#pragma dont_inline reset
+
+#pragma dont_inline on
 void fn_80382800(s32 arg0, s32 arg1) {
     M2C_UNK fn_80382048(struct StreamRef *, s32);
     struct StreamRef sp8;
