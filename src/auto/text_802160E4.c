@@ -2224,6 +2224,11 @@ s16 fn_802356F0(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 2)), s16 *, 0xDA);
 }
 
+void fn_8023574C(void *arg0) {
+    fn_80233568(M2C_FIELD(arg0, void **, 8), (u8 *)arg0 + 0xB0, (u8 *)arg0 + 0xB4);
+    fn_802335B0(M2C_FIELD(arg0, void **, 8), M2C_FIELD(arg0, s16 *, 0xA6), M2C_FIELD(arg0, s16 *, 0xA8), M2C_FIELD(arg0, s16 *, 0xAA));
+}
+
 void fn_802359C0(void *arg0, s32 arg1) {
     if (arg1 == 0) {
         M2C_FIELD(arg0, s32 *, 0xAC) = 0;
