@@ -271,13 +271,11 @@ s32 fn_802BC770(void) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK level = OSDisableInterrupts();
     s32 mode;
-    u32 bit;
 
     if ((u32) (*(volatile u16 *) 0xCC00206C & 1) == 1) {
         mode = 2;
     } else {
-        bit = (*(volatile u16 *) 0xCC002002 >> 2) & 1;
-        mode = bit != 0;
+        mode = ((volatile struct { u16 a : 13; u16 b : 1; u16 c : 2; } *) 0xCC002002)->b != 0;
     }
     OSRestoreInterrupts(level);
     return mode;
