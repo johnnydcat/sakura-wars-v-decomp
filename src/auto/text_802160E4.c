@@ -5675,6 +5675,20 @@ void fn_802812E0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
 }
 
+void fn_80281310(void *arg0, s64 arg1) {
+    struct Stat {
+        s64 total;
+        s64 min;
+        s64 max;
+        s32 count;
+    } *p = arg0;
+
+    p->total += arg1;
+    p->min = arg1 < p->min ? arg1 : p->min;
+    p->max = p->max < arg1 ? arg1 : p->max;
+    p->count++;
+}
+
 void fn_8028157C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
