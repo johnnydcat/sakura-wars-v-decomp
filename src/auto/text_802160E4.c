@@ -681,10 +681,10 @@ u16 *fn_80220758(u16 *dst, const u16 *src, u32 n) {
 }
 
 s32 fn_8022079C(const u16 *s1, const u16 *s2) {
+    u32 c2;
+    u32 c1;
     const u16 *p1;
     const u16 *p2;
-    u32 c1;
-    u32 c2;
 
     p1 = s1 - 1;
     p2 = s2 - 1;
