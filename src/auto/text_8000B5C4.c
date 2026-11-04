@@ -12681,9 +12681,9 @@ M2C_UNK fn_80054334(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern M2C_UNK lbl_803E69B8[16];
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
     M2C_FIELD(arg0, void **, 4) = lbl_803E69B8;
     M2C_FIELD(arg0, s32 *, 0x14) |= 0x40;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
