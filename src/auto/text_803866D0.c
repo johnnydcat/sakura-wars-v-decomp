@@ -520,11 +520,11 @@ s32 fn_803914B0(s32 *arg0) {
     return (*arg0 * 0x90) + 0x114;
 }
 
-void fn_80391A00(void *arg0, s32 arg1) {
-    M2C_UNK fn_80391A10(void *, s32 *, s32);
+void fn_80391A00(void *arg0, s32 arg1, f32 farg0) {
+    M2C_UNK fn_80391A10(void *, s32 *, s32, f32);
     extern s32 lbl_803DB498[12];
 
-    fn_80391A10(arg0, lbl_803DB498, arg1);
+    fn_80391A10(arg0, lbl_803DB498, arg1, farg0);
 }
 
 void fn_80392070(f32 *arg0, f32 *arg1, void *arg2, void *arg3, f32 farg0) {
