@@ -293,6 +293,10 @@ static inline s32 inline_decrement(volatile s32 *count) {
     return *count;
 }
 
+static inline s32 inline_add(s32 a, s32 b) {
+    return a + b;
+}
+
 static inline void inline_set_period(volatile s32 *timer, s32 period) {
     timer[1] = period;
 }
@@ -4767,24 +4771,24 @@ s32 fn_80245900(void) {
     s32 i;
     s32 result;
     HookState *state;
-    s32 type;
+    s32 *running;
     s32 (*fn)(s32);
     s32 arg;
 
-    type = 1;
     state = &lbl_80460E38;
     result = 0;
-    slot = state->slots[type];
+    running = &state->running[0];
+    slot = &state->slots[0][0] + 6;
     for (i = 0; i < 6; i++, slot++) {
         fn = slot->fn;
         arg = slot->arg;
         if (fn != NULL) {
-            state->running[type] = 1;
+            *(running + 1) = 1;
             result |= fn(arg);
-            state->running[type] = 0;
+            *(running + 1) = 0;
         }
     }
-    state->counts[type]++;
+    state->counts[1]++;
     return result;
 }
 
@@ -4801,6 +4805,12 @@ s32 fn_80245A20(void) {
 M2C_UNK fn_80245AB0(s32 arg0) {
     return RunCallbacks(4);
 }
+
+s32 fn_80245C60(void) {
+    return RunCallbacks(7);
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -6962,6 +6972,30 @@ s32 fn_8026FA84(void) {
 
 void fn_8026FB2C(void *arg0) {
 
+}
+
+void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
+    void *temp_r8;
+
+    temp_r8 = (u8 *) arg0 + (arg3 * 0x74);
+    M2C_FIELD(temp_r8, s32 *, 0x0) = 2;
+    M2C_FIELD(temp_r8, s32 *, 0x4) = arg2[arg3] != 0;
+    M2C_FIELD(temp_r8, s32 *, 0x8) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0xC) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x4C) = 9;
+    M2C_FIELD(temp_r8, s32 *, 0x50) = 9;
+    M2C_FIELD(temp_r8, s32 *, 0x10) = arg1[arg3];
+    M2C_FIELD(temp_r8, s32 *, 0x14) = arg2[arg3];
+    M2C_FIELD(temp_r8, s32 *, 0x18) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x1C) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x20) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x24) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x28) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x2C) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x30) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x34) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x38) = 0;
+    M2C_FIELD(temp_r8, s32 *, 0x3C) = 0;
 }
 
 void fn_80270314(void *arg0, s32 arg1, s32 arg2, U64Pair *arg3) {
