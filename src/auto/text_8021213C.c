@@ -14,19 +14,6 @@ typedef struct Owner80212C0C {
     s32 count;
 } Owner80212C0C;
 
-static inline void Owner80212C0C_remove(Owner80212C0C *obj, Entry80212C0C *e) {
-    void fn_8037EDD0(void *, void *, s32);
-    s32 id = e->id;
-    s32 data = e->data;
-    s32 last;
-
-    fn_8037EDD0(e, &obj->entries[obj->count - 1], 8);
-    last = obj->count - 1;
-    obj->entries[last].id = id;
-    obj->entries[last].data = data;
-    obj->count--;
-}
-
 typedef struct Slot8021213C {
     s32 unk0;
     void *p;
