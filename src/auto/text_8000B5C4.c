@@ -91,6 +91,11 @@ struct VBase4 {
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13();
 };
+struct PmfObj {
+    u8 pad[0x40];
+    s32 id;
+};
+typedef void (PmfObj::*PmfFn)(void *);
 struct VBase4Args {
     u8 pad[4];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
