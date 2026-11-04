@@ -3897,10 +3897,10 @@ void fn_800BBADC(void *arg0, f32 farg0) {
 }
 
 s32 fn_800BBBC0(void *arg0, u8 **arg1) {
+    u8 c;
     u8 *p;
     s32 result;
     u32 digit;
-    u8 c;
 
     result = 0;
     p = *arg1;
