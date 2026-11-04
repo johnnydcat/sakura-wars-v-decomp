@@ -518,6 +518,17 @@ void *fn_800A6164(void *arg0) {
     return node;
 }
 
+void fn_800A6AD8(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_800A2FC0();
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x68);
+    if (temp_r3 != NULL) {
+        fn_800A2FC0(temp_r3, arg0);
+    }
+}
+
 s32 fn_800A6B18(void) {
     extern s32 lbl_8056FE3C;
     return lbl_8056FE3C;
