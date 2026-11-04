@@ -13973,6 +13973,20 @@ s32 fn_80286038(void *arg0, s32 arg1, s32 *arg2) {
     return 1;
 }
 
+s32 fn_802860A8(void *arg0, s32 arg1, s32 *arg2) {
+    void *fn_8028507C(void *, s32);
+    s32 fn_802824F0();
+    u8 *entry;
+
+    *arg2 = 0;
+    entry = fn_8028507C(arg0, arg1);
+    if (entry == NULL) {
+        return 0;
+    }
+    *arg2 = fn_802824F0(entry + 0x23, fn_80282748(0x23, 0x24)) & 1;
+    return 1;
+}
+
 s32 fn_80286190(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(void *, s32);
     s32 fn_802824F0();
