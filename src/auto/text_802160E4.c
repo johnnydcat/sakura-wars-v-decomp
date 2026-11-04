@@ -2455,6 +2455,13 @@ void fn_80247580(void) {
     M2C_UNK fn_80247514();
     fn_80247514();
 }
+
+void fn_80248AF8(void *arg0, s32 arg1) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, s8 *, 3) = arg1;
+    }
+}
+
 #pragma dont_inline off
 
 #pragma dont_inline on
