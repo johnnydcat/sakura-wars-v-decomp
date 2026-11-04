@@ -36,6 +36,34 @@ typedef struct {
     void *unk8;
 } BankReader;
 
+typedef struct {
+    u16 value;
+    u16 zero;
+} U16Pair;
+
+static inline void CallWithPairs(void *arg0, u16 v0, u16 v1, u16 v2, u16 v3, u16 v4, u16 v5, u16 v6, u16 v7) {
+    M2C_UNK fn_80297320();
+    U16Pair buf[8];
+
+    buf[0].value = v0;
+    buf[0].zero = 0;
+    buf[1].value = v1;
+    buf[1].zero = 0;
+    buf[2].value = v2;
+    buf[2].zero = 0;
+    buf[3].value = v3;
+    buf[3].zero = 0;
+    buf[4].value = v4;
+    buf[4].zero = 0;
+    buf[5].value = v5;
+    buf[5].zero = 0;
+    buf[6].value = v6;
+    buf[6].zero = 0;
+    buf[7].value = v7;
+    buf[7].zero = 0;
+    fn_80297320(arg0, buf);
+}
+
 static inline s32 IsValidBankHeader(BankHeader *header) {
     if (header->signature != 0x52424E4B) {
         return 0;
