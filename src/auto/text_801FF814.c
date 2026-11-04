@@ -99,6 +99,28 @@ void fn_801FFA18(void) {
 
 }
 
+void fn_801FFAFC(void *arg0) {
+    void *fn_80095D1C(s32);
+    M2C_UNK fn_80094904(void *, void *, s32);
+    M2C_UNK fn_8009429C(void *, s32 *);
+    s32 sp8;
+    void *p;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    case 0:
+        p = fn_80095D1C(0x1000);
+        M2C_FIELD(arg0, void **, 0x9C) = p;
+        fn_80094904(arg0, p, 1);
+        M2C_FIELD(arg0, s32 *, 0x58) += 1;
+        break;
+    case 1:
+        M2C_FIELD(arg0, s32 *, 0x98) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x9C), s32 *, 0xB0);
+        sp8 = 0;
+        fn_8009429C(arg0, &sp8);
+        break;
+    }
+}
+
 void fn_801FFB84(void *arg0) {
     void fn_801FF910();
     M2C_UNK fn_8009429C(void *, s32 *);
