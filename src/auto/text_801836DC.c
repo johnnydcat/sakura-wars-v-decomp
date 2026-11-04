@@ -3488,6 +3488,35 @@ void fn_801B2D40(void *arg0) {
     M2C_FIELD(arg0, void **, 0x180) = NULL;
 }
 
+s32 fn_801B2D98(void *arg0, u32 arg1, s32 arg2) {
+    void *fn_8037CF7C(s32, s32);
+    M2C_UNK fn_8036BD48(s32, u32, s32);
+    void *p;
+
+    if (M2C_FIELD(arg0, s32 *, 0x1A8) == 0) {
+        return 0;
+    }
+    p = M2C_FIELD(arg0, void **, 0x1EC);
+    while (p != NULL) {
+        if (M2C_FIELD(p, u32 *, 4) == arg1) {
+            break;
+        }
+        p = M2C_FIELD(p, void **, 0);
+    }
+    if (p == NULL) {
+        p = fn_8037CF7C(0xC, 0);
+        if (p == NULL) {
+            return 0;
+        }
+        M2C_FIELD(p, void **, 0) = M2C_FIELD(arg0, void **, 0x1EC);
+        M2C_FIELD(arg0, void **, 0x1EC) = p;
+    }
+    M2C_FIELD(p, u32 *, 4) = arg1;
+    M2C_FIELD(p, s32 *, 8) = arg2;
+    fn_8036BD48(M2C_FIELD(arg0, s32 *, 0x1A8), arg1, arg2);
+    return 1;
+}
+
 void fn_801B3040(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x144) = 1;
     M2C_FIELD(arg0, s32 *, 0x148) = arg1;
@@ -3649,6 +3678,35 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
         fn_8000FB90(level);
     }
 }
+
+void *fn_801B437C(void *arg0) {
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x3E8);
+    if (p == NULL) {
+        return NULL;
+    }
+    for (p = M2C_FIELD(p, void **, 0xF4); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+        s32 id = M2C_FIELD(arg0, s32 *, 0x3E4);
+        if (id < 0 || id == M2C_FIELD(p, s32 *, 0xEC)) {
+            M2C_FIELD(arg0, void **, 0x3E8) = p;
+            return p;
+        }
+    }
+    M2C_FIELD(arg0, void **, 0x3E8) = NULL;
+    return NULL;
+}
+
+void fn_801B444C(void *arg0, s32 arg1, f32 farg0) {
+    void *p;
+
+    for (p = M2C_FIELD(arg0, void **, 0x3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
+        if (arg1 < 0 || arg1 == M2C_FIELD(p, s32 *, 0xEC)) {
+            M2C_FIELD(p, f32 *, 0x100) = farg0;
+        }
+    }
+}
+
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
@@ -3780,9 +3838,9 @@ extern "C" void fn_801BD0D4(void *arg0) {
 }
 #pragma cplusplus reset
 
-void fn_801BD144(void) {
-    M2C_UNK fn_801C123C();
-    fn_801C123C();
+void fn_801BD144(void *arg0) {
+    M2C_UNK fn_801C123C(void *);
+    fn_801C123C(arg0);
 }
 
 void fn_801BD148(void *arg0) {
