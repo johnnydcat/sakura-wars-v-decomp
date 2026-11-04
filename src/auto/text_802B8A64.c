@@ -48,6 +48,11 @@ typedef struct {
     u32 first : 2;
 } GXPairBits;
 
+typedef struct DVDQueue {
+    struct DVDQueue *next;
+    struct DVDQueue *prev;
+} DVDQueue;
+
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
