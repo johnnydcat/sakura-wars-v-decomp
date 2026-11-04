@@ -707,6 +707,37 @@ extern "C" s8 fn_803318B0(VObj80331 *arg0) {
     return (s8) b;
 }
 #pragma cplusplus reset
+
+CharWidths fn_80331900(void *arg0, u32 arg1) {
+    s32 fn_80331AC0(void *, void *, u32);
+    u8 *widths;
+    void *font;
+    void *node;
+    s32 glyph;
+    u16 index;
+
+    for (node = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10); node != NULL; node = M2C_FIELD(node, void **, 8)) {
+        if ((M2C_FIELD(node, u16 *, 0) <= arg1) && (arg1 <= M2C_FIELD(node, u16 *, 2))) {
+            glyph = fn_80331AC0(arg0, node, arg1);
+            goto found;
+        }
+    }
+    glyph = 0xFFFF;
+found:
+    index = (u16) glyph != 0xFFFF ? glyph : M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2);
+    font = M2C_FIELD(arg0, void **, 0x14);
+    for (node = M2C_FIELD(font, void **, 0xC); node != NULL; node = M2C_FIELD(node, void **, 4)) {
+        if ((M2C_FIELD(node, u16 *, 0) <= index) && (index <= M2C_FIELD(node, u16 *, 2))) {
+            widths = (u8 *) node + (index - M2C_FIELD(node, u16 *, 0)) * 3 + 8;
+            goto done;
+        }
+    }
+    widths = (u8 *) font + 4;
+done:
+    return *(CharWidths *) widths;
+}
+
+#pragma cplusplus reset
 void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
     s32 fn_80331AC0(void *, void *, u32);
     M2C_UNK fn_80331B90(void *, s32, u16);
