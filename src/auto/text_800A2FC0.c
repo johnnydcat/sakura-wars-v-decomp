@@ -2853,6 +2853,25 @@ void fn_800B5078(void *arg0) {
     }
 }
 
+s32 fn_800B519C(void *arg0, s32 arg1, s32 arg2) {
+    void *fn_8000D760(s32);
+    void *temp_r31;
+    s32 temp_r0;
+
+    temp_r31 = fn_8000D760(0x28);
+    if (temp_r31 != NULL) {
+        fn_800B49B4(temp_r31);
+    }
+    M2C_FIELD(temp_r31, s32 *, 0x18) = arg1;
+    M2C_FIELD(temp_r31, s32 *, 0x1C) = arg2;
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x50) + 1;
+    M2C_FIELD(arg0, s32 *, 0x50) = temp_r0;
+    M2C_FIELD(temp_r31, s32 *, 0x20) = temp_r0;
+    M2C_FIELD(temp_r31, void **, 0x24) = M2C_FIELD(arg0, void **, 0x34);
+    M2C_FIELD(arg0, void **, 0x34) = temp_r31;
+    return M2C_FIELD(temp_r31, s32 *, 0x20);
+}
+
 void *fn_800B5224(void *arg0, u32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     extern char lbl_803B9430[];
