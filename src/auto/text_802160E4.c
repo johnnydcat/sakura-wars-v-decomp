@@ -1520,6 +1520,13 @@ TRKMessageBuffer *TRKGetBuffer(u32 index) {
     return buffer;
 }
 
+void fn_802268D8(s32 arg0) {
+    extern TRKMessageBuffer lbl_8044C5A0[3];
+
+    if (arg0 != -1 && (u32) arg0 <= 2) {
+        lbl_8044C5A0[arg0].isInUse = 0;
+    }
+}
 
 M2C_UNK fn_80226900(TRKMessageBuffer *arg0, s32 arg1) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
