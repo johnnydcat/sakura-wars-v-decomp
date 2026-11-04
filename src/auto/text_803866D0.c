@@ -37,6 +37,10 @@ inline s32 VNode_isHidden(s32 node) {
 }
 #pragma cplusplus reset
 
+static inline s32 Flag_clear(s32 flags, s32 mask) {
+    return (flags & mask) == 0;
+}
+
 typedef struct StrIter {
     void *vtable;
     u8 **str;
