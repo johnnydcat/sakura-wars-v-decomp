@@ -48,6 +48,8 @@ void *fn_8008F27C(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus reset
+
+#pragma use_lmw_stmw on
 void fn_8008F31C(void *arg0) {
     M2C_UNK fn_8001788C(void *, char *, ...);
     extern char lbl_803EA7D8[];
