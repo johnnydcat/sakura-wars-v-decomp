@@ -14366,10 +14366,10 @@ void *fn_8006A734(void *arg0) {
     extern s32 lbl_8056FDE0;
 
     fn_800177E8(arg0);
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E75E8;
     M2C_FIELD(arg0, s32 *, 0) = 0x524F434D;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
     if (lbl_8056FDE0 == 0) {
         lbl_8056FDE0 = (s32) arg0;
         M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
