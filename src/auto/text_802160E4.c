@@ -6758,9 +6758,8 @@ void fn_80281584(void *arg0, U64Pair *arg1) {
     M2C_FIELD(arg0, U64Pair *, 0x138) = *arg1;
 }
 
-void fn_802815A8(void *arg0, u64 *arg1) {
-    M2C_FIELD(arg0, u64 *, 0x148) = arg1[0];
-    M2C_FIELD(arg0, u64 *, 0x150) = arg1[1];
+void fn_802815A8(void *arg0, U64Pair *arg1) {
+    M2C_FIELD(arg0, U64Pair *, 0x148) = *arg1;
 }
 
 void fn_802815CC(void *arg0, u64 *arg1) {
