@@ -33,6 +33,14 @@ struct Base8032B2C0 {
     virtual void v5C();
     virtual void fn68(s32 *);
 };
+struct Sub8032B710 {
+    virtual void v00();
+    virtual s32 v04(s32, u8);
+};
+extern "C" s32 fn_80325490(void *, u8);
+extern "C" void fn_80325540(s32, u8);
+extern "C" u64 fn_8032B1C0(void *);
+extern "C" void fn_80325B90(u64 *, void *, u8, s32, void *, u8);
 #pragma cplusplus off
 
 typedef struct Obj8032B2C0 {
@@ -42,6 +50,36 @@ typedef struct Obj8032B2C0 {
 
 #pragma cplusplus on
 extern "C" void fn_80325E70(s32 *, s32, s32);
+void *fn_8032B3F0(void *arg0, s32 arg1) {
+    typedef void (*Dtor)(void *, s32);
+    void fn_8000D810(void *);
+    void fn_80215728(void *, void *, s32, s32);
+    void fn_80325210(void *);
+    void fn_8032A3F0(void *, s32);
+    void fn_803427E0(void *, void *);
+    extern char fn_803250B0[];
+    extern char lbl_80423FD0[];
+    extern void *lbl_804E73B8[];
+    void *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, void **, 0x28);
+        M2C_FIELD(arg0, void **, 0) = lbl_80423FD0;
+        if (child != NULL && M2C_FIELD(child, u8 *, 0x54) == 0) {
+            (*(Dtor *)(M2C_FIELD(child, char **, 0) + 8))(child, -1);
+            fn_803427E0(lbl_804E73B8[0], M2C_FIELD(arg0, void **, 0x28));
+            M2C_FIELD(arg0, void **, 0x28) = NULL;
+        }
+        fn_80325210((char *) arg0 + 0xE4);
+        fn_80215728((char *) arg0 + 0xD4, fn_803250B0, 4, 4);
+        fn_8032A3F0(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
     s32 sp8[8];
 
