@@ -95,10 +95,11 @@ void fn_80388134(void *arg0, const void *arg1) {
 
 void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
     extern f32 lbl_805758D0;
+    f32 one = lbl_805758D0;
     M2C_FIELD(arg0, f32 *, 0x2C) = farg1 * farg1;
     M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
-    M2C_FIELD(arg0, f32 *, 0x20) = lbl_805758D0 / farg0;
-    M2C_FIELD(arg0, f32 *, 0x24) = lbl_805758D0 / farg1;
+    M2C_FIELD(arg0, f32 *, 0x20) = one / farg0;
+    M2C_FIELD(arg0, f32 *, 0x24) = one / farg1;
 }
 
 void fn_80388178(void *arg0, f32 farg0) {
@@ -1686,20 +1687,24 @@ s32 fn_803A2B38(s32 arg0, s32 **arg1) {
 }
 
 s32 fn_803A2B58(s32 arg0, u16 **arg1) {
-    s16 sv;
     u16 uv;
+    s16 sv;
     s32 out;
+    u16 *p;
     s32 ret;
 
     ret = 0;
     if (arg1 != NULL) {
         if (arg0 != 0) {
-            uv = *(*arg1)++;
+            p = *arg1;
+            uv = *p;
             ret = (u16) __lhbrx(&uv, 0);
+            *arg1 = p + 1;
         } else {
-            sv = *(s16 *) *arg1;
-            ++*arg1;
+            p = *arg1;
+            sv = *(s16 *) p;
             ret = (s16) __lhbrx(&sv, 0);
+            *arg1 = p + 1;
         }
     }
     out = ret;
