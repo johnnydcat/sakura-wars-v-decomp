@@ -154,6 +154,19 @@ void fn_800737B8(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+s32 fn_800737CC(void *arg0, s32 arg1) {
+    void fn_8000ED4C(void *, ...);
+    extern u8 lbl_803E82D0[20];
+
+    if (M2C_FIELD(arg0, s32 *, 8) + 1 >= M2C_FIELD(arg0, s32 *, 0xC)) {
+        fn_8000ED4C(lbl_803E82D0);
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 **, 0x10)[M2C_FIELD(arg0, s32 *, 8)] = arg1;
+    M2C_FIELD(arg0, s32 *, 8) += 1;
+    return 1;
+}
+
 void fn_80073830(void *arg0) {
     f32 step;
     s32 i;
