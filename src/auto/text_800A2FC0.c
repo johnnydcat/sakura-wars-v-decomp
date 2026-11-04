@@ -179,14 +179,6 @@ static inline void fn_800D8848_release(void **ref) {
     fn_800D8848_unref(ptr);
 }
 
-static inline void fn_800B78EC_free(s32 arr) {
-    M2C_UNK fn_8000D82C(s32);
-
-    if (arr != 0) {
-        fn_8000D82C(arr - 0x10);
-    }
-}
-
 static inline void fn_800C3374_init(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 4) = 0;
