@@ -128,14 +128,6 @@ void *fn_802ABEA0(void *arg0, s32 arg1) {
 }
 
 void *fn_802ABEE0(void) {
-    typedef struct {
-        u8 pad0[0x24];
-        s32 unk24;
-        u8 unk28;
-        u8 pad29[3];
-        u8 unk2C[8];
-        u8 unk34[8];
-    } Sched;
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK OSInitThreadQueue(void *);
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
@@ -143,19 +135,22 @@ void *fn_802ABEE0(void) {
     void *fn_802ABFF0(void *, s32);
     void fn_802AC050(void *);
     extern u8 lbl_804A6538[12];
-    extern Sched lbl_804A6544;
+    extern u8 lbl_804A6544[60];
     extern s8 lbl_805701D0;
+    u8 *self;
 
     if (lbl_805701D0 == 0) {
-        fn_80215630(&lbl_804A6544, fn_802AC050, fn_802ABFF0, 0xC, 3);
-        lbl_804A6544.unk24 = 0;
-        lbl_804A6544.unk28 = 0;
-        OSInitThreadQueue(lbl_804A6544.unk2C);
-        OSInitThreadQueue(lbl_804A6544.unk34);
-        __register_global_object(&lbl_804A6544, fn_802ABF80, lbl_804A6538);
+        self = lbl_804A6544;
+        fn_80215630(self, fn_802AC050, fn_802ABFF0, 0xC, 3);
+        M2C_FIELD(self, s32 *, 0x24) = 0;
+        M2C_FIELD(self, u8 *, 0x28) = 0;
+        OSInitThreadQueue(self + 0x2C);
+        OSInitThreadQueue(self + 0x34);
+        __register_global_object(self, fn_802ABF80, lbl_804A6538);
         lbl_805701D0 = 1;
+        self = lbl_804A6544;
     }
-    return &lbl_804A6544;
+    return lbl_804A6544;
 }
 
 void *fn_802ABF80(void *arg0, s32 arg1) {
@@ -546,6 +541,20 @@ void fn_802AD9D0(void *arg0) {
     }
 }
 
+void fn_802ADA60(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80295CD0(s32, s32);
+    void *p;
+    s32 i;
+
+    p = (void *) ((char *) arg0 + arg1 * 16);
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
+        if (M2C_FIELD(p, s32 *, 0xC) != 0) {
+            fn_80295CD0(M2C_FIELD(p, s32 *, 0xC), arg2);
+        }
+        p = (void *) ((char *) p + 4);
+    }
+}
+
 s32 fn_802ADAE0(void *arg0) {
     M2C_UNK fn_80295100();
 
@@ -693,6 +702,34 @@ void *fn_802AF080(void *arg0, s32 arg1) {
 
 s32 fn_802AF0F0(s32 arg0, s32 arg1) {
     return arg1 * 0x104;
+}
+
+void fn_802AF100(u8 *arg0, u8 *arg1, u32 arg2) {
+    u8 *fn_802AC770(u8 *);
+    M2C_UNK fn_802B1930(void *, void **, void *);
+    void *sp8;
+    u32 i;
+    u32 count;
+    void *list;
+    u8 *temp;
+
+    if (*arg0 == 0) {
+        count = arg2 / 0x104;
+        i = 0;
+        if (count != 0) {
+            list = arg0 + 0x14;
+            for (; i < count; i++) {
+                temp = arg1;
+                if (arg1 != NULL) {
+                    temp = fn_802AC770(arg1);
+                }
+                sp8 = list;
+                fn_802B1930(arg0 + 0x10, &sp8, temp + 0xFC);
+                arg1 += 0x104;
+            }
+        }
+        *arg0 = 1;
+    }
 }
 
 void fn_802AF410(void *arg0) {
