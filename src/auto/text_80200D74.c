@@ -334,6 +334,7 @@ void fn_80202218(s32 arg0) {
     }
 }
 
+#pragma dont_inline on
 void fn_80202258(void) {
     void fn_802020D4(void *);
     extern s32 lbl_80570040;
