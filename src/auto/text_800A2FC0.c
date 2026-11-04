@@ -6320,7 +6320,7 @@ void fn_800EE544(void *arg0) {
 void fn_800EE55C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800BC29C(s32, s32, s32);
     M2C_UNK fn_800BC65C(s32, s32, s32);
-    B9C4C_RET fn_800B9C4C();
+    void fn_800B9C4C();
     extern const s32 lbl_803BC088[][2];
     s32 idx;
     s32 obj;
