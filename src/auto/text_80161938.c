@@ -1105,6 +1105,18 @@ void fn_80174140(void *arg0) {
     }
     fn_8016F920(arg0, 0);
 }
+
+#pragma dont_inline on
+void fn_80174190(void *arg0) {
+    M2C_UNK fn_8016F840(void *, s32);
+    void fn_8016FB80(M2C_UNK);
+
+    fn_8016F920(arg0, 2);
+    fn_8016F840(arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x54), s32 *, 4));
+    fn_8016FB80(1);
+}
+#pragma dont_inline off
+
 #pragma dont_inline off
 void fn_801741D8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xDFFFFFFF);
