@@ -2168,7 +2168,6 @@ void fn_803127D0(void) {
 
 void fn_80312B80(void) {
     extern void *__GXData;
-    void *p;
     void *gx;
     u32 i;
     u32 dirty;
@@ -2176,22 +2175,20 @@ void fn_80312B80(void) {
     i = 0;
     gx = __GXData;
     dirty = M2C_FIELD(gx, u8 *, 0x5FB);
-    p = gx;
     do {
         if (dirty & 1) {
             *(volatile u8 *) 0xCC008000 = 8;
             *(volatile u8 *) 0xCC008000 = i | 0x70;
-            *(volatile u32 *) 0xCC008000 = M2C_FIELD(p, u32 *, 0x1C);
+            *(volatile u32 *) 0xCC008000 = M2C_FIELD((u8 *) gx + i * 4, u32 *, 0x1C);
             *(volatile u8 *) 0xCC008000 = 8;
             *(volatile u8 *) 0xCC008000 = i | 0x80;
-            *(volatile u32 *) 0xCC008000 = M2C_FIELD(p, u32 *, 0x3C);
+            *(volatile u32 *) 0xCC008000 = M2C_FIELD((u8 *) gx + i * 4, u32 *, 0x3C);
             *(volatile u8 *) 0xCC008000 = 8;
             *(volatile u8 *) 0xCC008000 = i | 0x90;
-            *(volatile u32 *) 0xCC008000 = M2C_FIELD(p, u32 *, 0x5C);
+            *(volatile u32 *) 0xCC008000 = M2C_FIELD((u8 *) gx + i * 4, u32 *, 0x5C);
         }
         dirty >>= 1;
         i++;
-        p = (u8 *) p + 4;
     } while (dirty != 0);
     *(volatile u8 *) 0xCC008000 = 0;
     M2C_FIELD(gx, u8 *, 0x5FB) = 0;
@@ -4859,16 +4856,19 @@ void *fn_80324360(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80324640(void *arg0, void *arg1) {
+void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
     s32 fn_80325150(void *);
     M2C_UNK fn_8032A120(void *, void *);
-    void *hdr = M2C_FIELD(arg0, void **, 0xC);
-    s32 *table = (s32 *)((u8 *)hdr + M2C_FIELD(hdr, s32 *, 0x10));
+    void *hdr;
+    s32 *table;
     u16 i;
 
-    for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), u16 *, 0xE); i++) {
+    i = 0;
+    hdr = M2C_FIELD(arg0, void **, 0xC);
+    table = (s32 *)((u8 *)hdr + M2C_FIELD(hdr, s32 *, 0x10));
+    for (; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), u16 *, 0xE); i++) {
         void *entry = (u8 *)M2C_FIELD(arg0, void **, 0xC) + table[i];
-        if (M2C_FIELD(entry, u8 *, 0x15) == 1 && fn_80325150((u8 *)arg1 + 4) != 0) {
+        if (M2C_FIELD(entry, u8 *, 0x15) == 1 && fn_80325150(&arg1->list) != 0) {
             void *slot = (u8 *)M2C_FIELD(arg0, void **, 0x18) + i * 16;
             M2C_FIELD(slot, void **, 8) = arg0;
             M2C_FIELD(slot, u16 *, 0xC) = i;
