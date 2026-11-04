@@ -12816,6 +12816,15 @@ void *fn_80130A00(s32 arg0) {
     return temp_r3;
 }
 
+void fn_80130A64(void *arg0) {
+    M2C_UNK fn_801A47CC(s32);
+    M2C_UNK fn_801B3A84(s32, s32);
+
+    fn_801B3A84((s32) arg0, 0x2BC0);
+    M2C_FIELD(arg0, s32 *, 0x4E0) = 0;
+    fn_801A47CC((s32) arg0);
+}
+
 s32 fn_80130D54(void *arg0, void *arg1) {
     M2C_FIELD(arg1, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0x4D0);
     M2C_FIELD(arg1, f32 *, 4) = (f32) M2C_FIELD(arg0, f32 *, 0x4D4);
@@ -15785,6 +15794,19 @@ void fn_80145648(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s16 *, 0xC) = -1;
+}
+
+s32 fn_80145AB0(void *const *arg0, s32 arg1) {
+    void *var_r5;
+    void *obj;
+
+    for (var_r5 = *arg0; var_r5 != NULL; var_r5 = M2C_FIELD(var_r5, void **, 4)) {
+        obj = *(void **) var_r5;
+        if (M2C_FIELD(obj, u8 *, 0x84) == 2 && (arg1 & M2C_FIELD(obj, s32 *, 0x78))) {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 #pragma use_lmw_stmw on
