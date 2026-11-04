@@ -5509,9 +5509,9 @@ M2C_UNK fn_8024E82C(s32 arg0, s32 arg1) {
 }
 #pragma pop
 
-void fn_8024E83C(void) {
-    M2C_UNK fn_8022FEE8();
-    fn_8022FEE8();
+s32 fn_8024E83C(s32 arg0) {
+    s32 fn_8022FEE8(s32);
+    return fn_8022FEE8(arg0);
 }
 
 void fn_8024E840(s32 arg0) {
