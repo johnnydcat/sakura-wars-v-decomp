@@ -13938,6 +13938,36 @@ void *fn_801343E4(void *arg0) {
     return arg0;
 }
 
+s32 fn_8013451C(void *arg0, void *arg1) {
+    s32 fn_801A7E28();
+    extern s32 lbl_8056FFBC;
+    s32 ret;
+    void **p;
+    void *obj;
+    s32 a;
+    s32 b;
+
+    ret = fn_801A7E28();
+    if (ret == 0) {
+        return 0;
+    }
+    p = M2C_FIELD((void *) lbl_8056FFBC, void ***, 0xD40);
+    if (p != NULL) {
+        obj = *p;
+    } else {
+        obj = NULL;
+    }
+    if (obj == NULL) {
+        return ret;
+    }
+    a = fn_80134374(arg0, obj);
+    b = fn_80134374(arg0, arg1);
+    if ((a < 0 && b >= 0) || (a >= 0 && b < 0)) {
+        return 0;
+    }
+    return 1;
+}
+
 s32 fn_80134B30(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x70) - 1) == 0;
 }
