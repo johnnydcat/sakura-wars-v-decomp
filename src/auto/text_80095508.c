@@ -7,10 +7,10 @@ s32 fn_800958D0(void *arg0, s32 arg1) {
     s32 fn_8021C530(s32, s32);
     extern char lbl_803EABF8[];
     extern char lbl_803EAC08[];
-    void *node;
-    s32 count;
-    s32 i;
     s32 ofs;
+    s32 count;
+    void *node;
+    s32 i;
 
     if (arg1 == 0) {
         fn_8000ED4C(lbl_803EABF8);
@@ -18,7 +18,7 @@ s32 fn_800958D0(void *arg0, s32 arg1) {
     }
     for (node = M2C_FIELD(arg0, void **, 0x94); node != NULL; node = M2C_FIELD(node, void **, 0xC)) {
         count = M2C_FIELD(node, s32 *, 0x4);
-        for (i = 0, ofs = 0; i < count; i++, ofs += 0xC) {
+        for (i = 0, ofs = 0; i < count; ofs += 0xC, i++) {
             if (fn_8021C530(M2C_FIELD(M2C_FIELD(node, u8 **, 0x0) + ofs, s32 *, 0x8), arg1) == 0) {
                 return M2C_FIELD(node, s32 **, 0x8)[i];
             }
@@ -27,6 +27,21 @@ s32 fn_800958D0(void *arg0, s32 arg1) {
     fn_8000ED4C(lbl_803EAC08);
     return 0;
 }
+
+void fn_80095BD4(void *arg0, u16 *arg1, s32 arg2) {
+    s32 fn_80095848(void *, s32);
+    s32 i;
+    void *obj;
+
+    for (i = 0; i < arg2; i++) {
+        obj = (void *) fn_80095848(arg0, *arg1);
+        if (obj != NULL) {
+            M2C_FIELD(obj, u32 *, 0x18) |= 0x0EF08000;
+        }
+        arg1++;
+    }
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_80095CC8(void *arg0) {
@@ -41,11 +56,10 @@ void fn_80095CC8(void *arg0) {
 
 s32 fn_80095D08(void) {
     extern s32 lbl_8056FE20;
-    s32 v = lbl_8056FE20;
-    if (v == 0) {
-        return 0;
+    if (lbl_8056FE20 != 0) {
+        return lbl_8056FE20;
     }
-    return v;
+    return 0;
 }
 
 s32 fn_80095D1C(s32 arg0) {
