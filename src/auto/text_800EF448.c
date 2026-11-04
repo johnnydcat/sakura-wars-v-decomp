@@ -13988,6 +13988,14 @@ void *fn_80147E80(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80147ED8(void *arg0) {
+    M2C_UNK fn_8000ECA8(void *, ...);
+    extern u8 lbl_803BFB68[];
+
+    fn_8000ECA8(lbl_803BFB68 + 0x2A, lbl_803BFB68);
+    M2C_FIELD(arg0, u32 *, 0x18) = M2C_FIELD(arg0, u32 *, 0x18) | 0x80000000;
+}
+
 void fn_80147F20(void *arg0) {
     M2C_UNK fn_8014895C(void *);
     M2C_UNK fn_80149350();
