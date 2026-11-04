@@ -34,6 +34,19 @@ static inline s32 TRKAppendByte(TRKBufferBody *buffer, u8 value) {
 
 TRKMessageBuffer *TRKGetBuffer(u32 index);
 
+typedef struct HookCallback {
+    /* 0x00 */ void (*fn)(s32);
+    /* 0x04 */ s32 arg;
+} HookCallback;
+
+typedef struct HookState {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ volatile s32 depth;
+    /* 0x08 */ volatile s32 state;
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ HookCallback callbacks[2];
+} HookState;
+
 typedef struct SavedInfo {
     u32 words[9];
 } SavedInfo;
