@@ -206,26 +206,6 @@ void *fn_80092E20(void *arg0, s32 arg1) {
 }
 
 void fn_80093B40(void *, void *);
-
-static inline void fn_msgClear(s32 *msg, s32 id, s32 value) {
-    msg[0] = id;
-    msg[1] = value;
-    msg[2] = value;
-    msg[3] = value;
-    msg[4] = value;
-    msg[5] = value;
-    msg[6] = value;
-    msg[7] = value;
-    msg[8] = value;
-    msg[9] = value;
-    msg[10] = value;
-    msg[11] = value;
-    msg[12] = value;
-    msg[13] = value;
-    msg[14] = value;
-    msg[15] = value;
-    M2C_FIELD(msg, u8 *, 0x40) = value;
-}
 void fn_80093988(s32 arg0, s32 arg1) {
     typedef union {
         u64 v;
