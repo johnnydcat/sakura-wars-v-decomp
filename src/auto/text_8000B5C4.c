@@ -352,7 +352,7 @@ typedef struct {
     s32 y;
     s32 z;
 } S;
-M2C_UNK fn_800D8064();
+M2C_UNK fn_800D8064(s32, S *, s32, s32, s32, S *);
 
 void fn_8000BE78(void) {
     extern S lbl_803DDC30;
