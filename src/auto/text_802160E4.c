@@ -4731,6 +4731,13 @@ void fn_80246190(void *arg0) {
  }
 }
 
+s32 fn_802464B0(void *arg0) {
+    M2C_UNK fn_8021864C(void *, void *, s32);
+    extern u8 lbl_803CE298[];
+
+    return fn_8021864C(arg0, lbl_803CE298, 4) == 0;
+}
+
 #pragma dont_inline on
 void fn_80246D60(void *arg0) {
  s32 fn_802335FC();
