@@ -3557,6 +3557,22 @@ M2C_UNK fn_80316030(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+void fn_80316070(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    extern void *__GXData;
+    void *gx = __GXData;
+    void *p = (u8 *) gx + arg0 * 4;
+    u32 reg = M2C_FIELD(p, u32 *, 0x1C0);
+
+    reg = __rlwimi(reg, arg1, 13, 16, 18);
+    reg = __rlwimi(reg, arg2, 10, 19, 21);
+    reg = __rlwimi(reg, arg3, 7, 22, 24);
+    reg = __rlwimi(reg, arg4, 4, 25, 27);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(p, u32 *, 0x1C0) = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 M2C_UNK fn_803160B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     extern void *__GXData;
     void *gx = __GXData;
