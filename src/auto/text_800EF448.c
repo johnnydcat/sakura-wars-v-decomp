@@ -12685,6 +12685,11 @@ s32 fn_8013E258(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
+void fn_8013E3C8(void) {
+    M2C_UNK fn_80192CA0();
+    fn_80192CA0();
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8013E640(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
