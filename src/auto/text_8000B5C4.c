@@ -14113,6 +14113,16 @@ void *fn_80065DA0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80066108(void *arg0) {
+    M2C_UNK fn_80063770(void *);
+    M2C_UNK fn_8006614C(void *);
+
+    fn_80063770(arg0);
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 8) == arg0) {
+        fn_8006614C(arg0);
+    }
+}
+
 void *fn_800662E0(void *arg0, s32 arg1) {
     M2C_UNK fn_80063E80(void *, s32);
     M2C_UNK fn_80017884(void *);
