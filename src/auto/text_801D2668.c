@@ -1,7 +1,7 @@
 /* Functions from 0x801D2668 to 0x801D406C, found by decomp-toolkit. */
 #include "common.h"
 
-#define BSWAP32(x) ((((x) >> 8) & 0xFF00) | (((x) >> 24) & 0xFF) | ((((x) << 8) & 0xFF0000) | ((x) << 24)))
+#define BSWAP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
 extern const s32 lbl_803C4F28[3];
 
@@ -212,10 +212,10 @@ s32 fn_801D3580(void *arg0, s32 arg1) {
     for (i = 0; i < n; i++) {
         p = (u8 *) fn_801D2958(arg0, arg1, i);
         if (p != NULL) {
-            a = M2C_FIELD(p, u32 *, 4);
             count++;
+            a = M2C_FIELD(p, u32 *, 4);
             b = M2C_FIELD(p, u32 *, 8);
-            total = total + BSWAP32(a) + BSWAP32(b);
+            total += BSWAP32(a) + BSWAP32(b);
         }
     }
     return total + ((count + 0xF) & ~0xF) + 0x10;
@@ -246,7 +246,7 @@ void fn_801D400C(void) {
     s32 i;
 
     for (i = 0; i < 0x33; i++) {
-        *(s32 *)(fn_8000A770(2) + (i << 10)) = 0x53454741;
+        *(s32 *)((i << 10) + fn_8000A770(2)) = 0x53454741;
     }
 }
 
