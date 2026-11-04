@@ -1303,6 +1303,26 @@ s32 fn_80372FFC(void) {
     return M2C_FIELD(lbl_8050D8F8, s32 *, 0x1C);
 }
 
+void fn_8037300C(f64 arg0) {
+    extern u8 lbl_8050D8F8[720];
+    M2C_UNK fn_8039CC68(void *, f32, f32);
+    M2C_UNK fn_8039C9B0(void);
+
+    M2C_FIELD(lbl_8050D8F8, f32 *, 0xC) = arg0;
+    fn_8039CC68(lbl_8050D8F8, arg0, M2C_FIELD(lbl_8050D8F8, f32 *, 0x10));
+    fn_8039C9B0();
+}
+
+void fn_80373044(f64 arg0) {
+    extern u8 lbl_8050D8F8[720];
+    M2C_UNK fn_8039CC68(void *, f32, f32);
+    M2C_UNK fn_8039C9B0(void);
+
+    M2C_FIELD(lbl_8050D8F8, f32 *, 0x10) = arg0;
+    fn_8039CC68(lbl_8050D8F8, M2C_FIELD(lbl_8050D8F8, f32 *, 0xC), arg0);
+    fn_8039C9B0();
+}
+
 void fn_803730B8(s32 arg0) {
     extern u8 lbl_8050D8F8[720];
 
@@ -2654,9 +2674,9 @@ void fn_80382968(void) {
 
 }
 
-void fn_80382C50(void) {
-    M2C_UNK OSGetTime();
-    OSGetTime();
+u64 fn_80382C50(void) {
+    u64 OSGetTime();
+    return OSGetTime();
 }
 
 void fn_80382E20(void *arg0) {
