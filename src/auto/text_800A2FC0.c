@@ -5541,7 +5541,7 @@ void fn_800CE920(void *arg0) {
     }
 }
 
-CE95C_RET fn_800CE95C(void *arg0) {
+void fn_800CE95C(void *arg0) {
     s32 fn_8000F1B8();
     M2C_UNK fn_800ADB50(void *, s32, f32, f32, f32);
     extern const f32 lbl_8057201C;
