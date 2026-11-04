@@ -167,6 +167,35 @@ s32 fn_800078C4(void) {
     return fn_80007824() > 0;
 }
 
+s32 fn_800078F0(s32 arg0) {
+    M2C_UNK fn_800A6B68(void *, s32, s32);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    Variant v;
+    void *obj;
+    s32 result;
+    s32 count;
+
+    fn_800A6B68(&v, 1, arg0 * 16);
+    if (v.type == 0) {
+        result = v.value.i;
+    } else if (v.type == 1) {
+        result = (s32) v.value.f;
+    } else {
+        result = 0;
+    }
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+    return result;
+}
+
 s32 fn_80007BA4(void) {
     s32 fn_8000798C();
     s32 temp_r3;
