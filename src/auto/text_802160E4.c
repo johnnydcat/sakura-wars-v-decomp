@@ -593,7 +593,7 @@ u8 fn_80229940(void) {
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
-    extern struct {
+    extern struct S80229948 {
         s32 count;
         void *name;
         u8 a[0x340];
@@ -607,21 +607,22 @@ void fn_80229948(void) {
         s32 i;
         s32 j;
     } lbl_8044E4F0;
+    struct S80229948 *p = &lbl_8044E4F0;
 
-    lbl_8044E4F0.name = lbl_803CA768;
-    if (lbl_8044E4F0.count == 0) {
-        memset(lbl_8044E4F0.a, 0, 0x340);
-        memset(lbl_8044E4F0.b, 0, 0x400);
-        memset(lbl_8044E4F0.c, 0xFF, 0x100);
-        memset(lbl_8044E4F0.d, 0, 0x20);
-        lbl_8044E4F0.e = 0;
-        lbl_8044E4F0.f = 0;
-        lbl_8044E4F0.g = 0;
-        lbl_8044E4F0.h = 0;
-        lbl_8044E4F0.i = -1;
-        lbl_8044E4F0.j = 1;
+    p->name = lbl_803CA768;
+    if (p->count == 0) {
+        memset(p->a, 0, 0x340);
+        memset(p->b, 0, 0x400);
+        memset(p->c, 0xFF, 0x100);
+        memset(p->d, 0, 0x20);
+        p->e = 0;
+        p->f = 0;
+        p->g = 0;
+        p->h = 0;
+        p->i = -1;
+        p->j = 1;
     }
-    lbl_8044E4F0.count++;
+    p->count++;
 }
 
 void fn_80229AB8(void) {
@@ -2666,6 +2667,13 @@ void fn_8024E5B4(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8046E570[];
 
     lbl_8046E570[0] = fn_80244F60(6, arg0, arg1, arg2, arg0);
+}
+
+void fn_8024E5F4(void) {
+    M2C_UNK fn_802451B4(M2C_UNK, s32);
+    extern s32 lbl_8046E570[];
+
+    fn_802451B4(6, lbl_8046E570[0]);
 }
 
 void fn_8024E654(void) {
