@@ -54,6 +54,10 @@ typedef struct {
     s32 arg;
 } MsgHook;
 
+static inline s32 GetField18(void *obj) {
+    return M2C_FIELD(obj, s32 *, 0x18);
+}
+
 extern u8 lbl_8040B970[72];
 
 static inline s32 ctypeLower2(s32 c, u8 *table) {
