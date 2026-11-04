@@ -584,6 +584,33 @@ void *fn_8000D904(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_8000D95C(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_8000DDB4(s32, void *);
+    extern u8 lbl_803DF4D0[];
+    extern u8 lbl_803DF4E0[16];
+    s32 temp_r0;
+
+    if (arg0 != NULL) {
+        temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4D0;
+        if (temp_r0 != 0) {
+            fn_8000DDB4(temp_r0, arg0);
+        }
+        if (arg0 != NULL) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma pop
+
 void fn_8000D9F0(void *arg0) {
     extern u8 lbl_803DF4C4[];
 
