@@ -3164,6 +3164,15 @@ void fn_80231F18(void) {
     fn_802371E8();
 }
 
+M2C_UNK fn_80231F3C(void *arg0) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+
+    fn_802371E4();
+    fn_8022D620(M2C_FIELD(arg0, void **, 0x4));
+    fn_802371E8();
+}
+
 void fn_8023208C(void *arg0, s32 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
