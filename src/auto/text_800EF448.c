@@ -7338,19 +7338,18 @@ s32 fn_8010FC24(void) {
 extern "C" M2C_UNK fn_80194B70(void *);
 extern "C" M2C_UNK fn_801A2CF0(s32, s32, s32, f32);
 extern "C" void *fn_8010FC64(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    extern M2C_UNK lbl_8056FF88;
     extern u8 lbl_803FBF70[];
-    extern const f32 lbl_803BCCB0;
+    extern const f32 lbl_803BCCB0[];
 
     fn_80194B70(arg0);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBF70;
     M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FBF70 + 0x38;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    M2C_FIELD(arg0, f32 *, 0x68) = lbl_803BCCB0;
+    M2C_FIELD(arg0, f32 *, 0x68) = lbl_803BCCB0[0];
     M2C_FIELD(arg0, s32 *, 0x70) = 6;
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x19, 1, -1);
-    fn_801A2CF0((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, s32 *, 0xA8) : 0,
+    fn_801A2CF0(GetFieldA8(),
                 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), s32 *, 0x5E4), 0,
                 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), f32 *, 0x5E8));
     return arg0;
