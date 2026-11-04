@@ -133,6 +133,24 @@ typedef struct EsabPool {
     s32 used;
 } EsabPool;
 
+typedef struct CollVec4 {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+} CollVec4;
+
+typedef struct CollSphere {
+    CollVec4 center;
+    f32 radius;
+} CollSphere;
+
+typedef struct CollCapsule {
+    CollVec4 start;
+    CollVec4 end;
+    f32 radius;
+} CollCapsule;
+
 typedef struct Color4f {
     f32 r;
     f32 g;
