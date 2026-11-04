@@ -12885,9 +12885,9 @@ M2C_UNK fn_8013A87C(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-void fn_8013A8FC(s32 arg0) {
-    M2C_UNK fn_8013A7BC(s32);
-    fn_8013A7BC(arg0 - 0x34);
+void fn_8013A8FC(s32 arg0, s32 arg1) {
+    void fn_8013A7BC(s32, s32);
+    fn_8013A7BC(arg0 - 0x34, arg1);
 }
 
 void fn_8013A904(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
