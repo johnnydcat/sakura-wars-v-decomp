@@ -6632,6 +6632,15 @@ void fn_8024ED58(void *arg0) {
     }
 }
 
+void fn_80251710(s32 arg0, s32 arg1, s32 arg2) {
+    void *fn_802519D4();
+    void *p = fn_802519D4();
+
+    M2C_FIELD(p, s32 *, 0x28) = arg0;
+    M2C_FIELD(p, s32 *, 0x2C) = arg1;
+    M2C_FIELD(p, s32 *, 0x30) = arg2;
+}
+
 s32 fn_80251760(void *arg0, s32 arg1) {
     u32 temp_r5;
     s32 var_r6;
