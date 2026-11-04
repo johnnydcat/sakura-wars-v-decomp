@@ -5753,6 +5753,7 @@ s32 fn_8035DE9C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
     return ret;
 }
+#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -6238,26 +6239,23 @@ M2C_UNK fn_8035EE54(void *arg0) {
 
 M2C_UNK fn_8035EF20(void *arg0, u8 *arg1) {
     M2C_UNK fn_803A1358(void *);
-    extern const struct {
-        struct { f32 x, y, z, w; } a, b, c;
-    } lbl_803D8788;
-    const f32 *row2 = &lbl_803D8788.c.y;
-    const f32 *row1 = &lbl_803D8788.b.y;
-    const f32 *row0 = &lbl_803D8788.a.y;
+    static const f32 pos[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    static const f32 dir[4] = {0.0f, 0.0f, -1.0f, 0.0f};
+    static const f32 up[4] = {0.0f, 1.0f, 0.0f, 0.0f};
     f32 c3, c2, c1, c0, b3, b2, b1, b0, a3, a2, a1, a0;
 
-    a0 = lbl_803D8788.a.x;
-    a1 = lbl_803D8788.a.y;
-    a2 = lbl_803D8788.a.z;
-    a3 = lbl_803D8788.a.w;
-    b0 = lbl_803D8788.b.x;
-    b1 = lbl_803D8788.b.y;
-    b2 = lbl_803D8788.b.z;
-    b3 = lbl_803D8788.b.w;
-    c0 = lbl_803D8788.c.x;
-    c1 = lbl_803D8788.c.y;
-    c2 = lbl_803D8788.c.z;
-    c3 = lbl_803D8788.c.w;
+    a0 = pos[0];
+    a1 = pos[1];
+    a2 = pos[2];
+    a3 = pos[3];
+    b0 = dir[0];
+    b1 = dir[1];
+    b2 = dir[2];
+    b3 = dir[3];
+    c0 = up[0];
+    c1 = up[1];
+    c2 = up[2];
+    c3 = up[3];
 
     M2C_FIELD(arg0, s32 *, 0x0) = 0x4D414348;
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
