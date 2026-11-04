@@ -416,11 +416,11 @@ void fn_803677E0(s32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5, f32
     } Vertex;
     M2C_UNK fn_80362410(void *, s32, s32);
     Vertex v[4];
-    f32 x0;
-    f32 y0;
-    f32 x1;
-    f32 y1;
     f32 z;
+    f32 y1;
+    f32 x1;
+    f32 y0;
+    f32 x0;
 
     x0 = arg0;
     y0 = arg1;
@@ -1167,6 +1167,25 @@ s32 fn_8036A3C8(void *arg0) {
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x1C) - 0x30;
     M2C_FIELD(arg0, s32 *, 0x1C) = temp_r0;
     return temp_r0;
+}
+
+void fn_8036A41C(void) {
+    extern s32 lbl_8050D200[32];
+    extern s32 lbl_80438C70[];
+    extern s32 lbl_805709E0;
+    s32 *entry;
+    s32 idx;
+    s32 i;
+
+    for (i = 0; i < 32; i++) {
+        lbl_8050D200[i] = 0;
+    }
+    for (entry = lbl_80438C70; *entry != 0x78; entry += 3) {
+        idx = *entry % 32;
+        entry[2] = lbl_8050D200[idx];
+        lbl_8050D200[idx] = (s32) entry;
+    }
+    lbl_805709E0 = 3;
 }
 
 void fn_8036A4F0(void) {
@@ -2075,7 +2094,7 @@ extern "C" s32 fn_8036C2AC(void) {
 
 s32 fn_8036C318(void) {
     extern void *lbl_805709F0;
-    s32 fn_8036C51C();
+    void fn_8036C51C(void *);
     s32 var_r0;
 
     var_r0 = 0;
@@ -2118,7 +2137,7 @@ void fn_8036C3C4(void) {
 }
 
 extern u8 lbl_80439260[];
-s32 fn_8036C51C();
+void fn_8036C51C(void *);
 s32 fn_8036C840(void *);
 void *fn_8036C3C8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -2856,19 +2875,25 @@ M2C_UNK fn_8036F064(void *arg0, u8 *arg1) {
     extern const f32 lbl_8057572C;
     extern f32 lbl_80575734;
     extern const f32 lbl_8057573C;
-    extern f32 lbl_80575744;
+    extern const f32 lbl_80575744;
     void fn_8036EBB0(void *, s32);
     f32 fn_80372FDC(void);
     f32 fn_80372FEC(void);
     f64 height;
+    f32 half;
+    f32 hw;
+    f32 hh;
 
     M2C_FIELD(arg0, s32 *, 0) = 0x52435348;
     M2C_FIELD(arg0, u32 *, 4) &= ~0x20000000;
     M2C_FIELD(arg0, f32 *, 0x68) = fn_80372FDC();
     height = fn_80372FEC();
+    half = lbl_80575734;
+    hw = half * M2C_FIELD(arg0, f32 *, 0x68);
+    hh = half * (f32)height;
     M2C_FIELD(arg0, f32 *, 0x6C) = height;
-    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80575734 * M2C_FIELD(arg0, f32 *, 0x68);
-    M2C_FIELD(arg0, f32 *, 0x50) = lbl_80575734 * (f32)height;
+    M2C_FIELD(arg0, f32 *, 0x4C) = hw;
+    M2C_FIELD(arg0, f32 *, 0x50) = hh;
     M2C_FIELD(arg0, f32 *, 0x54) = lbl_8057573C;
     M2C_FIELD(arg0, f32 *, 0x58) = lbl_8057573C;
     M2C_FIELD(arg0, f32 *, 0x60) = lbl_8057573C;
@@ -5164,8 +5189,8 @@ void *fn_80379718(void *arg0, void *arg1) {
         struct Inner inner;
     } *self = arg0;
     struct Inner *src = arg1;
-    s32 v1, v0, eight, zero;
-    s32 v11, v10, v9, v8, v7, v6, v5, v4, v3, v2;
+    s32 v11, v10, v9, v8, v7, v6, v5, v4, v3, v2, v1, v0;
+    s32 eight, zero;
 
     fn_80379AF8(&self->inner);
     v0 = src->unk0[0];
