@@ -6284,6 +6284,7 @@ extern "C" s32 fn_801BFF68(void *arg0, s32 arg1) {
     return 1;
 }
 
+#pragma cplusplus off
 void fn_801C01AC(void *arg0) {
     M2C_UNK fn_80175CB0(s32, u8 *, s32);
     M2C_UNK fn_801751E8(void *);
@@ -6305,7 +6306,7 @@ void fn_801C01AC(void *arg0) {
         }
     }
 }
-
+#pragma cplusplus reset
 extern "C" M2C_UNK fn_8036B39C(void *, f32);
 extern "C" f32 fn_80381588(u32);
 extern "C" void fn_801C02F0(void *arg0, s32 arg1) {
