@@ -504,7 +504,7 @@ s32 fn_80188810(void) {
 s32 fn_801888A0(void) {
     extern void *lbl_8056FF40;
 
-    return TestMask(M2C_FIELD(lbl_8056FF40, u32 *, 0x84), 0x41000);
+    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & 0x41000) > 0U;
 }
 
 #pragma dont_inline on
@@ -2454,6 +2454,15 @@ s32 fn_801A21D0(s32 arg0) {
     return result;
 }
 
+s32 fn_801A23B4(s32 arg0, s32 arg1) {
+    s32 fn_80200808(s32, s32);
+
+    if ((u32) (arg0 - 2) > 4 || (u32) (arg1 - 2) > 4) {
+        return -1;
+    }
+    return fn_80200808(arg0, arg1);
+}
+
 void fn_801A25E4(void) {
     M2C_UNK fn_8019FD04();
     fn_8019FD04();
@@ -2861,9 +2870,9 @@ void fn_801AF46C(void) {
     void *a;
     void *b;
 
-    a = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
-    if (a != NULL) {
-        b = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+    a = lbl_8056FF88;
+    if ((a != NULL ? M2C_FIELD(a, void **, 0x88) : NULL) != NULL) {
+        b = a != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
         b = M2C_FIELD(b, void **, 0x90);
         if (b != NULL && M2C_FIELD(b, s32 *, 0x4C) != 4 && M2C_FIELD(b, s32 *, 0x4C) != 5) {
             M2C_FIELD(b, s32 *, 0x4C) = 3;
