@@ -584,9 +584,35 @@ void fn_8038D0F4(void) {
     fn_80394B80(1);
 }
 
+void fn_8038DA18(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803A19DC(s32, s32);
+    fn_8039EBF0(arg0, 0x30);
+    fn_803A19DC(arg0, arg1);
+}
+
 void fn_8038DA60(void) {
     M2C_UNK fn_803A1B84();
     fn_803A1B84();
+}
+
+s32 fn_8038DA64(u32 **arg0) {
+    s32 ret = 0;
+    u32 t = **arg0 >> 28;
+
+    if (t == 0) {
+        return 1;
+    }
+    if (t == 4) {
+        return 2;
+    }
+    if (t == 2) {
+        return 4;
+    }
+    if (t == 3) {
+        return 3;
+    }
+    return ret;
 }
 
 s32 fn_8038DAB0(void **arg0, s32 arg1, s32 arg2) {
