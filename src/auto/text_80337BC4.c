@@ -4649,20 +4649,28 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     u32 sum;
 
     memcpy(lbl_804EF020, arg0, 0x20);
-    sum = lbl_804EF020[1] + lbl_804EF020[2] + lbl_804EF020[3] + lbl_804EF020[4] + lbl_804EF020[5] + lbl_804EF020[6] + lbl_804EF020[7];
+    sum = lbl_804EF020[1];
+    sum += lbl_804EF020[2];
+    sum += lbl_804EF020[3];
+    sum += lbl_804EF020[4];
+    sum += lbl_804EF020[5];
+    sum += lbl_804EF020[6];
+    sum += lbl_804EF020[7];
     lbl_804EF020[0] = sum;
     if (fn_80347CF0((s32) lbl_804353A8, file, 2) == 0) {
-        if (fn_803472B0((s32 *) file, (s32) lbl_804EF020, 0x20) != 0x20) {
+        if ((u32) fn_803472B0((s32 *) file, (s32) lbl_804EF020, 0x20) != 0x20) {
             fn_80347F90(file);
             return 0;
         }
         if (fn_80347F90(file) != 0) {
             return 0;
         }
-        return 1;
+    } else {
+        return 0;
     }
-    return 0;
+    return 1;
 }
+#pragma dont_inline reset
 
 #pragma push
 #pragma dont_inline on
