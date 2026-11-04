@@ -14671,6 +14671,21 @@ void *fn_801300FC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
+void *fn_80130160(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_80130308();
+    void *obj;
+
+    if (arg1 == 0xE) {
+        obj = fn_8001787C(0xAC);
+        if (obj != NULL) {
+            return fn_80130308(obj, arg0, arg1, arg2, arg3);
+        }
+        return obj;
+    }
+    return NULL;
+}
+
 void fn_80130524(void *arg0) {
     extern M2C_UNK lbl_8056FF88;
     void *temp_r4;
