@@ -5368,7 +5368,9 @@ void fn_803A5810(void *arg0) {
     M2C_FIELD(arg0, f32 *, 8) = (f32) lbl_80575C20;
 }
 
-void fn_803A5824(void *arg0, s8 arg1) {
+#pragma push
+#pragma auto_inline off
+void fn_803A5824(void *arg0, u8 arg1) {
     extern const f32 lbl_80575C20;
     extern const f32 lbl_80575C24;
     M2C_FIELD(arg0, s8 *, 0x30) = arg1;
@@ -5380,6 +5382,7 @@ void fn_803A5824(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, f32 *, 0x28) = (f32) lbl_80575C20;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
 }
+#pragma pop
 
 void fn_803A5854(void *arg0) {
     extern s32 lbl_80570C28;
