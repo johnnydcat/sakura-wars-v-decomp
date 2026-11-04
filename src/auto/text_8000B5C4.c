@@ -1157,7 +1157,8 @@ extern "C" M2C_UNK fn_8000DB98(void *arg0) {
     void *node;
     void *entry;
     void *child;
-    DelObj10 *obj;
+    void *obj;
+    void (*fn)(void *, s32);
 
     child = M2C_FIELD(arg0, void **, 0x18);
     if (child != NULL) {
@@ -1166,8 +1167,12 @@ extern "C" M2C_UNK fn_8000DB98(void *arg0) {
             M2C_FIELD(entry, u16 *, 0x1C) |= 0x8000;
         }
         fn_8038283C(M2C_FIELD(arg0, void **, 0x18));
-        obj = M2C_FIELD(arg0, DelObj10 **, 0x18);
-        delete obj;
+        obj = M2C_FIELD(arg0, void **, 0x18);
+        if (obj != NULL) {
+            fn = (void (*)(void *, s32)) M2C_FIELD(obj, void ***, 0x10);
+            fn = (void (*)(void *, s32)) M2C_FIELD((void *) fn, void **, 8);
+            fn(obj, 1);
+        }
         M2C_FIELD(arg0, void **, 0x18) = NULL;
     }
     node = M2C_FIELD(arg0, void **, 0x14);
@@ -8799,6 +8804,22 @@ void *fn_8003C7E4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+M2C_UNK fn_8003C850(void *arg0) {
+    typedef void (*DtorFn)(void *, s32);
+    void *child = M2C_FIELD(arg0, void **, 0xA4);
+
+    if (child != NULL) {
+        if (child != NULL) {
+            M2C_FIELD(M2C_FIELD(child, void **, 0x10), DtorFn *, 8)(child, 1);
+        }
+        M2C_FIELD(arg0, void **, 0xA4) = NULL;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x98) != 0) {
+        fn_8037D388(lbl_8056FDA0, M2C_FIELD(arg0, s32 *, 0x98), 0);
+        M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    }
+}
+
 void fn_8003C8C8(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_8003C6F8(void *, M2C_UNK, M2C_UNK, M2C_UNK);
     void *ptr;
@@ -12939,6 +12960,30 @@ void fn_800538BC(void *arg0) {
             p = M2C_FIELD(p, void **, 0x58);
         }
     }
+}
+
+s32 fn_80053948(void *arg0) {
+    s32 fn_8000D760(s32);
+    s32 fn_8037D2CC(s32, s32, s32);
+    s32 fn_8037E314(s32, s32, s32);
+    extern s32 lbl_8056FDA0;
+    s32 temp_r3;
+    s32 var_r3;
+
+    temp_r3 = fn_8037D2CC(lbl_8056FDA0, M2C_FIELD(arg0, s32 *, 0x88) * 0x58, 0);
+    M2C_FIELD(arg0, s32 *, 0x48) = temp_r3;
+    if (temp_r3 == 0) {
+        return 0;
+    }
+    var_r3 = fn_8000D760(0x2C);
+    if (var_r3 != 0) {
+        var_r3 = fn_8037E314(var_r3, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x88));
+    }
+    M2C_FIELD(arg0, s32 *, 0x44) = var_r3;
+    if (var_r3 == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 void fn_80053CC4(void *arg0, void *arg1, f32 farg0) {
