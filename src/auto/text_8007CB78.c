@@ -1,6 +1,33 @@
 /* Functions from 0x8007CB78 to 0x8007E770, found by decomp-toolkit. */
 #include "common.h"
 
+extern u8 lbl_803E8C10[];
+
+#pragma cplusplus on
+struct Base8007E { u8 pad[0x10]; };
+struct Node8007E : Base8007E {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void destroy();
+    u8 pad14[0x534];
+    s32 refcount;
+    Node8007E *next;
+};
+extern "C" void *fn_8007E540(void *arg0, s32 arg1);
+extern "C" void fn_8007E6CC(void *arg0, Node8007E *arg1);
+extern "C" M2C_UNK fn_80093D04(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+#pragma cplusplus reset
+
 void *fn_8007CCD8(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
