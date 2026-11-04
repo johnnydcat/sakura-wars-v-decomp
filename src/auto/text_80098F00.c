@@ -497,7 +497,7 @@ void fn_8009BBE4(void *arg0) {
     while (node != NULL) {
         next = M2C_FIELD(node, void **, 0x14);
         if (node != NULL) {
-            if ((u8 *) node + 8 != NULL) {
+            if ((s32) node + 8 != 0) {
                 ref = M2C_FIELD(node, void **, 8);
                 if (ref != NULL) {
                     count = M2C_FIELD(ref, s32 *, 8) - 1;
