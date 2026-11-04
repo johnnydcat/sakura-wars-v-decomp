@@ -10,6 +10,13 @@ typedef struct UnkTblEntry {
 
 extern const UnkTblEntry lbl_803BC480[];
 
+typedef struct UnkOffsetEntry {
+    s32 id;
+    f32 y;
+} UnkOffsetEntry;
+
+extern const UnkOffsetEntry lbl_803BCB28[12];
+
 typedef struct UnkVec3 {
     f32 x;
     f32 y;
