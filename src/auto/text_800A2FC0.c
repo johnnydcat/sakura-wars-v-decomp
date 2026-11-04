@@ -2655,6 +2655,30 @@ void fn_800C4340(void *arg0) {
     fn_80379D08(lbl_803B9898 + 0x187);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800C4360(void *arg0, s32 arg1) {
+    DelObjC *owned;
+    s32 cc;
+
+    owned = M2C_FIELD(arg0, DelObjC **, 0x18);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x18) = NULL;
+    }
+    if (arg1 != 0) {
+        cc = M2C_FIELD(arg0, s32 *, 0xCC);
+        if (cc != 0) {
+            fn_800C3308(M2C_FIELD(arg0, s32 *, 0xC8), cc);
+            M2C_FIELD(arg0, s32 *, 0xCC) = 0;
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+}
+#pragma cplusplus reset
+
 s32 fn_800C5074(void) {
     return 1;
 }
