@@ -1633,6 +1633,20 @@ void fn_800F2F88(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_800F3084(void *arg0) {
+    DelObj *owned;
+
+    owned = M2C_FIELD(arg0, DelObj **, 0x4CC);
+    if (owned != NULL) {
+        delete owned;
+        M2C_FIELD(arg0, void **, 0x4CC) = NULL;
+    }
+    fn_801B3A84((s32) arg0, 0x2AF8);
+    fn_801A47CC((s32) arg0);
+}
+#pragma cplusplus reset
+
 void *fn_800F3208(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
