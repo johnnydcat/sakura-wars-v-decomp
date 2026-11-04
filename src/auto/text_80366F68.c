@@ -997,7 +997,7 @@ void *fn_8036C778(void *arg0, s32 arg1) {
         return NULL;
     }
     M2C_FIELD(p, u32 *, 0x0) = 0x454D5054;
-    M2C_FIELD(p, u32 *, 0x4) = ((size >> 24) | ((size >> 8) & 0xFF00)) | (((size << 8) & 0xFF0000) | (size << 24));
+    M2C_FIELD(p, u32 *, 0x4) = ((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000));
     M2C_FIELD(p, u32 *, 0x8) = 0x10000000;
     M2C_FIELD(p, u16 *, 0xC) = 0;
     M2C_FIELD(p, u16 *, 0xE) = 0;
