@@ -19519,10 +19519,12 @@ void fn_80147494(s32 arg0) {
     fn_801464A0(arg0 - 0x14);
 }
 
-void fn_8014749C(s32 arg0) {
-    M2C_UNK fn_80146714(s32);
-    fn_80146714(arg0 - 0x14);
+#pragma dont_inline on
+void fn_8014749C(s32 arg0, s32 arg1) {
+    void *fn_80146714(void *, s32);
+    fn_80146714((void *)(arg0 - 0x14), arg1);
 }
+#pragma dont_inline off
 
 void fn_801474A4(s32 arg0, s32 arg1) {
     void *fn_80146CF4(void *, s32);
