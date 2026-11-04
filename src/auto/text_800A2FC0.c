@@ -2061,17 +2061,21 @@ s32 fn_800C124C(void *arg0, void *arg1) {
     return 1;
 }
 
-void fn_800C12B8(void *arg0) {
-    void *temp_r4 = M2C_FIELD(arg0, void **, 0x34);
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+extern "C" void fn_800C12B8(void *arg0) {
+    VTask *temp_r4 = M2C_FIELD(arg0, VTask **, 0x34);
 
     if (temp_r4 != NULL && M2C_FIELD(temp_r4, s32 *, 0x64) == 5) {
         if (temp_r4 != NULL) {
-            M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x10), void (**)(void *), 0x34)(temp_r4);
+            temp_r4->v11();
             M2C_FIELD(arg0, void **, 0x34) = NULL;
         }
     }
 }
-
+#pragma cplusplus reset
+#pragma pop
 void fn_800C1318(void *arg0, f32 farg0) {
     void *temp_r3;
 
