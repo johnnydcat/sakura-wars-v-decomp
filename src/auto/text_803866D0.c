@@ -2843,7 +2843,7 @@ void fn_80395B20(f32 *arg0, f32 *arg1) {
 }
 
 #pragma use_lmw_stmw on
-void fn_803967D4(void *arg0, void **arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
+void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     s32 fn_80382DEC(u32);
     void fn_80382E20(s32);
     M2C_UNK fn_8039722C(s32, s32, void *, f32);
@@ -2855,10 +2855,8 @@ void fn_803967D4(void *arg0, void **arg1, s32 arg2, s32 arg3, f32 farg0, f32 far
     s32 b;
     s32 c;
     s32 count;
-    u8 *table;
 
-    table = M2C_FIELD(*arg1, u8 **, 0x1C);
-    entry = table + (arg2 << 5);
+    entry = M2C_FIELD(*arg1, u8 **, 0x1C) + (arg2 << 5);
     p = M2C_FIELD(entry, void **, 0x14);
     count = M2C_FIELD(p, s32 *, 8);
     a = fn_80382DEC((u32) (count * 0xA0 + 0xF) >> 4);
@@ -2866,7 +2864,7 @@ void fn_803967D4(void *arg0, void **arg1, s32 arg2, s32 arg3, f32 farg0, f32 far
     c = fn_80382DEC((u32) ((count << 6) + 0xF) >> 4);
     fn_8039722C(c, b, entry, farg0);
     fn_80397450(a, c, M2C_FIELD(p, s32 *, 0x20), b, count, arg3);
-    fn_80395B64(arg0, arg1, a, b, M2C_FIELD(p, s32 *, 0x28), count, farg1);
+    fn_80395B64(arg0, (void **) arg1, a, b, M2C_FIELD(p, s32 *, 0x28), count, farg1);
     fn_80382E20(c);
     fn_80382E20(b);
     fn_80382E20(a);
@@ -8403,9 +8401,9 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     s32 spC;
     s32 sp8;
     void *info;
-    s32 z;
-    s32 y;
     s32 x;
+    s32 y;
+    s32 z;
     s32 flags;
 
     info = &sp18;
@@ -10564,7 +10562,7 @@ void *fn_803AEEB8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2C) = zero;
     M2C_FIELD(arg0, s32 *, 4) = 1;
     M2C_FIELD(arg0, s32 *, 0x10) = 2;
-    obj = (void *) zero;
+    obj = (void *) M2C_FIELD(arg0, s32 *, 8);
     if (obj != NULL) {
         count = M2C_FIELD(obj, s32 *, 8) - 1;
         M2C_FIELD(obj, s32 *, 8) = count;
@@ -10577,7 +10575,7 @@ void *fn_803AEEB8(void *arg0) {
         if (s == NULL || len <= 0) {
             ret = 0;
         } else {
-            ret = fn_803ACD98((u8 *) arg0 + 8, s, len, 0);
+            ret = fn_803ACD98(&M2C_FIELD(arg0, s32 *, 8), s, len, 0);
         }
         M2C_FIELD(arg0, s32 *, 8) = ret;
     } else {
