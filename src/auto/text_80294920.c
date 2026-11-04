@@ -10,6 +10,22 @@ void *fn_80294970(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_802952B0(void *arg0) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void *fn_802976A0();
+    M2C_UNK fn_80297C20(void *, void *);
+    s32 temp_r31;
+    void *temp_r30;
+
+    temp_r31 = OSDisableInterrupts();
+    temp_r30 = M2C_FIELD(arg0, void **, 0x14);
+    M2C_FIELD(temp_r30, s32 *, 0) = 0;
+    M2C_FIELD(temp_r30, s32 *, 4) = 0;
+    fn_80297C20(fn_802976A0(), temp_r30);
+    OSRestoreInterrupts(temp_r31);
+}
+
 s32 fn_80295310(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_r0;
     s32 var_r3;
