@@ -505,23 +505,13 @@ s32 fn_8022811C(void) {
 
 s32 fn_8022915C(s32 arg0, s32 arg1) {
     extern u8 lbl_8044DF58[24];
-    M2C_UNK TRKTargetSetStopped(M2C_UNK);
-    s32 err;
 
     if (arg1 != 0) {
         return 0x703;
     }
     M2C_FIELD(lbl_8044DF58, s32 *, 4) = 0;
     M2C_FIELD(lbl_8044DF58, s32 *, 8) = arg0;
-    err = TRKEnableTrace();
-    if (err == 0) {
-        u8 *s = lbl_8044DF58;
-
-        if (M2C_FIELD(s, s32 *, 4) == 0 || M2C_FIELD(s, s32 *, 4) == 1) {
-            M2C_FIELD(s, s32 *, 8)--;
-        }
-    }
-    TRKTargetSetStopped(0);
+    TRKDoStep();
     return 0;
 }
 
@@ -2521,6 +2511,40 @@ void fn_80248BF4(void *arg0, s32 arg1) {
                 p = (u8 *) p + 4;
             }
         }
+    }
+}
+
+void fn_80248CA4(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80344270(s32, s32);
+    extern u8 lbl_8041240C[];
+    s32 v;
+    s32 temp;
+    s32 offs;
+
+    if (arg0 != NULL && arg1 < M2C_FIELD(arg0, s8 *, 2)) {
+        temp = 0xF;
+        if (arg2 < 0xF) {
+            temp = arg2;
+        }
+        v = -0xF;
+        if (temp > -0xF) {
+            v = temp;
+        }
+        offs = arg1 * 4;
+        if (v != M2C_FIELD((u8 *) arg0 + offs, s32 *, 0x80)) {
+            M2C_FIELD((u8 *) arg0 + offs, s32 *, 0x80) = v;
+            fn_8024750C();
+            if (M2C_FIELD((u8 *) arg0 + offs, s32 *, 8) != 0) {
+                fn_80344270(M2C_FIELD((u8 *) arg0 + offs, s32 *, 8), M2C_FIELD(lbl_8041240C + v * 4, s32 *, 0x3C));
+            }
+            fn_80247510();
+        }
+    }
+}
+
+void fn_80248D5C(void *arg0, s32 arg1) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, s32 *, 0x78) = arg1;
     }
 }
 
