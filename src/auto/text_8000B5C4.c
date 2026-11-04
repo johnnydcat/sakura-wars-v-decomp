@@ -2155,6 +2155,16 @@ s32 fn_80017BB0(void) {
     return lbl_8056FD58;
 }
 
+void fn_80017C04(void) {
+    M2C_UNK fn_8000ECA8(const void *, ...);
+    M2C_UNK fn_803704CC(s32);
+    extern const u8 lbl_803B75C0[];
+    extern s32 lbl_8056FD60;
+
+    fn_803704CC(lbl_8056FD60);
+    fn_8000ECA8(lbl_803B75C0 + 0x2A);
+}
+
 s32 fn_80017C3C(void) {
     extern s32 lbl_8056FD64;
     return lbl_8056FD64;
