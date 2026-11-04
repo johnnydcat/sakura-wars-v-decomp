@@ -632,7 +632,7 @@ void *fn_8015D690(void *arg0) {
     fn_8037EEDC((u8 *) arg0 + 0x1A8, 0, 0x1C);
     M2C_FIELD(arg0, s32 *, 0x1C4) = zero;
     M2C_FIELD(arg0, s32 *, 0x1C8) = zero;
-    M2C_FIELD(arg0, f32 *, 0x1CC) = *(const f32 *) &lbl_805730D8;
+    M2C_FIELD(arg0, f32 *, 0x1CC) = lbl_805730D8;
     M2C_FIELD(arg0, s32 *, 0x1D0) = zero;
     fn_8000ECA8(lbl_803C0540);
     return arg0;
@@ -774,6 +774,22 @@ void fn_8015E934(void) {
 
 }
 
+void fn_8015EA38(void *arg0) {
+    M2C_UNK fn_8016F954(s32);
+    M2C_UNK fn_8016FB80(s32);
+    M2C_UNK fn_8019C7D0(s32, s32, s32);
+    extern void *lbl_8056FF68;
+    extern s32 lbl_8056FF88;
+    void *temp;
+
+    temp = M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x1C8) * 4, void **, 0x1A8);
+    if (M2C_FIELD(lbl_8056FF68, u32 *, 8) != M2C_FIELD(temp, u32 *, 0x454)) {
+        fn_8019C7D0(lbl_8056FF88, M2C_FIELD(temp, s32 *, 0x454), 0);
+    }
+    fn_8016FB80(2);
+    fn_8016F954(M2C_FIELD(M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x1C8) * 4, void **, 0x1A8), s32 *, 0x90));
+}
+
 void *fn_8015EB88(void *arg0, s32 arg1) {
     void *fn_8015D730(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -785,6 +801,42 @@ void *fn_8015EB88(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_8015EBE0(void *arg0) {
+    s32 fn_8014BFF0(void *);
+    M2C_UNK fn_8015DA0C();
+    M2C_UNK fn_8015E774(void *);
+    M2C_UNK fn_8019E6A8(void *);
+    extern void *lbl_8056FFB0;
+    extern f32 lbl_805730F4;
+    void *obj;
+    s32 flag;
+
+    fn_8015DA0C();
+    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
+    case 9:
+        obj = lbl_8056FFB0;
+        if (obj != NULL) {
+            flag = M2C_FIELD(obj, s32 *, 4) & 0x08000000;
+        } else {
+            flag = 0;
+        }
+        if (flag != 0) {
+            if (obj != NULL) {
+                fn_8019E6A8(obj);
+            }
+            M2C_FIELD(arg0, s32 *, 0x4C) = 0xA;
+            M2C_FIELD(arg0, f32 *, 0x54) = lbl_805730F4;
+        }
+        break;
+    case 10:
+        if (fn_8014BFF0(arg0) != 0) {
+            M2C_FIELD(arg0, s32 *, 4) |= 1;
+            fn_8015E774(arg0);
+        }
+        break;
+    }
 }
 
 M2C_UNK fn_8015EE58(void *arg0) {
