@@ -8,6 +8,8 @@ struct DelObj4 : DelBase4 { virtual ~DelObj4(); };
 struct DelBase10 { u8 pad[0x10]; };
 struct DelObj10 : DelBase10 { virtual ~DelObj10(); };
 extern "C" M2C_UNK fn_8000ED4C(const char *, ...);
+extern "C" void *fn_8001BB14(s32);
+extern "C" DelObj4 *fn_8001E1F0(void *, void *);
 extern "C" M2C_UNK fn_8001FB40(void *, void *, s32);
 extern "C" s32 fn_800AF6DC(void *, void *, s32);
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
