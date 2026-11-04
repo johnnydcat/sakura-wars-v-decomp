@@ -588,15 +588,16 @@ M2C_UNK fn_80339540(void *arg0) {
 void fn_803395D0(void) {
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
+    AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
     s32 i;
 
-    if (fn_8035A570() != 0 && (s32) lbl_804E7AE8[306] == 0) {
-        lbl_804E7AE8[1] = &lbl_804E7AE8[2];
+    if (fn_8035A570() != 0 && table->unk4C8 == 0) {
+        table->unk4 = table->unk8;
         for (i = 0; i < 16; i++) {
-            ((AlarmEntry *) lbl_804E7AE8[1])[i].unk8 = 0;
+            table->unk4[i].unk8 = 0;
         }
-        lbl_804E7AE8[0] = NULL;
-        lbl_804E7AE8[306] = (void *) 1;
+        table->unk0 = 0;
+        table->unk4C8 = 1;
     }
 }
 
@@ -4626,13 +4627,12 @@ s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     u32 level;
     s32 found;
     s32 result;
-    u32 table;
     u16 offset;
 
     found = 0;
     level = OSDisableInterrupts();
     base = ConfBuf_804EF2E0;
-    if ((arg1 < lbl_80570814) && ((table = ItemIDOffsetTblOffset_80570818) != 0) && ((offset = *(u16 *)(base + table + (-arg1 << 1))) != 0)) {
+    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)(&base[ItemIDOffsetTblOffset_80570818] + (-arg1 << 1))) != 0)) {
         result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
     } else {
         result = 0;
@@ -4893,6 +4893,50 @@ void fn_80359D50(void *alarm, void *context) {
         && fn_80359B40(packet->chan, packet->output, packet->outputBytes, packet->input, packet->inputBytes, packet->callback) != 0) {
         packet->chan = -1;
     }
+}
+
+M2C_UNK SISetSamplingRate(s32 msec) {
+    typedef struct SiXY {
+        u16 line;
+        u8 count;
+    } SiXY;
+    extern struct {
+        SiXY ntsc[12];
+        SiXY pal[12];
+        char msg[1];
+    } XYNTSC_80435848;
+    extern s32 SamplingRate_80570830;
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK VIGetTvFormat();
+    void OSReport(const char *, ...);
+    s32 SISetXY(s32, s32);
+    s32 level;
+    SiXY *xy;
+    u32 rate = msec;
+
+    if (rate > 11) {
+        rate = 11;
+    }
+    level = OSDisableInterrupts();
+    SamplingRate_80570830 = rate;
+    switch (VIGetTvFormat()) {
+    case 0:
+    case 2:
+    case 5:
+        xy = XYNTSC_80435848.ntsc;
+        break;
+    case 1:
+        xy = XYNTSC_80435848.pal;
+        break;
+    default:
+        OSReport(XYNTSC_80435848.msg);
+        rate = 0;
+        xy = XYNTSC_80435848.ntsc;
+        break;
+    }
+    SISetXY(((*(volatile u16 *)0xCC00206C & 1) + 1) * xy[rate].line, xy[rate].count);
+    OSRestoreInterrupts(level);
 }
 
 s32 SISetXY(s32 arg0, s32 arg1) {
@@ -7804,9 +7848,9 @@ s32 fn_803633CC(Obj80362 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_80372228(Obj80362 *, u16, s32, s32, s32, s32, s32);
     s32 result;
     s32 mode;
-    s32 flags;
     s32 *slot;
     u16 id;
+    s32 flags;
 
     id = M2C_FIELD(arg0->unk120, u16 *, 0x42);
     slot = fn_803632B4(arg0);
