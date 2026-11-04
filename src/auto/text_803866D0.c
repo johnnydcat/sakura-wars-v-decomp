@@ -1010,13 +1010,15 @@ void fn_8038FAA4(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0, f32 fa
     lbl_80570AF4 = 0;
 }
 
-void fn_8038FAD8(void *arg0, s32 arg1, void *arg2) {
-    M2C_UNK fn_8038D85C(void *, void *);
+s32 fn_8038FAD8(void *arg0, s32 arg1, void *arg2) {
+    s32 fn_8038D85C(void *, void *);
     extern s32 lbl_80570AF4;
+    s32 ret;
 
     lbl_80570AF4 = arg1;
-    fn_8038D85C(arg0, arg2);
+    ret = fn_8038D85C(arg0, arg2);
     lbl_80570AF4 = 0;
+    return ret;
 }
 #pragma pop
 
@@ -4086,16 +4088,17 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 zz;
     f32 yy;
     f32 xx;
-    f32 x2;
-    f32 y2;
-    f32 z2;
     f32 w2;
-    f32 z;
-    f32 y;
+    f32 z2;
+    f32 y2;
+    f32 x2;
     f32 x;
+    f32 y;
+    f32 z;
     f32 c1;
     f32 c2;
     f32 c3;
+    f32 w;
     f32 two;
     f32 one;
     f32 zero;
@@ -4106,10 +4109,11 @@ void fn_8039F828(f32 *m, const f32 *q) {
     two = lbl_80575BD0;
     y = q[1];
     z = q[2];
+    w = q[3];
     x2 = two * x;
     y2 = two * y;
     z2 = two * z;
-    w2 = two * q[3];
+    w2 = two * w;
     zero = lbl_80575BCC;
     yy = y2 * y;
     one = lbl_80575BC8;
@@ -5660,14 +5664,26 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma auto_inline off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
-    u16 temp_r11;
+    s32 temp_r11;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
         return 0;
     }
     sp8 = *(u16 *)arg1;
     temp_r11 = __lhbrx(&sp8, 0);
-    *arg0 = (f32) (((temp_r11 & 0x200) >> 3) + ((temp_r11 & 0x400) >> 5) + (((temp_r11 & 0x100) >> 1) + ((temp_r11 & 0x800) >> 7)) + (((temp_r11 >> 9) & 8) + ((temp_r11 >> 0xB) & 4) + (((temp_r11 >> 0xF) & 1) + ((temp_r11 >> 0xD) & 2))));
+    a = temp_r11 & 0x100;
+    b = temp_r11 & 0x200;
+    c = temp_r11 & 0x400;
+    d = temp_r11 & 0x800;
+    a >>= 1;
+    b >>= 3;
+    c >>= 5;
+    d >>= 7;
+    *arg0 = (f32) (b + c + (a + d) + (((temp_r11 >> 9) & 8) + ((temp_r11 >> 0xB) & 4) + (((temp_r11 >> 0xF) & 1) + ((temp_r11 >> 0xD) & 2))));
     return 1;
 }
 #pragma pop
