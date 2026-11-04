@@ -23,6 +23,15 @@ typedef struct {
     void *tail;
 } OSAlarmQueue;
 
+typedef struct OSMessageQueue {
+    OSAlarmQueue queueSend;
+    OSAlarmQueue queueReceive;
+    void **msgArray;
+    s32 msgCount;
+    s32 firstIndex;
+    s32 usedCount;
+} OSMessageQueue;
+
 typedef struct HeapCell {
     struct HeapCell *next;
     struct HeapCell *prev;
@@ -1257,14 +1266,14 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
         u16 rsv : 15;
         u16 mode : 1;
     } *list;
-    u8 *data;
+    u32 data;
     u32 size;
     s32 firstFit;
     u8 *blk;
     u8 *found;
     u32 best;
     u32 addr;
-    u8 *candidate;
+    u32 candidate;
 
     list = (void *) ((u8 *) arg0 + 0x3C);
     found = NULL;
@@ -1273,13 +1282,13 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
     firstFit = list->mode == 0;
     for (blk = M2C_FIELD(list, u8 **, 4); blk != NULL; blk = M2C_FIELD(blk, u8 **, 8)) {
         size = M2C_FIELD(blk, u32 *, 4);
-        data = blk + 0x10;
-        candidate = (u8 *) ((size + (u32) data - arg1) & ~(arg2 - 1));
+        data = (u32) (blk + 0x10);
+        candidate = (size + data - arg1) & ~(arg2 - 1);
 
-        if (candidate - data >= 0 && best > size) {
+        if ((s32) (candidate - data) >= 0 && best > size) {
             found = blk;
             best = size;
-            addr = (u32) candidate;
+            addr = candidate;
             if (firstFit || size == arg1) {
                 break;
             }
@@ -2769,24 +2778,27 @@ M2C_UNK __OSLaunchMenu(void) {
     ((void (*)(s32)) OSSetArenaLo)(0x81280000);
     ((void (*)(s32)) OSSetArenaHi)(0x812F0000);
     rc = ESP_InitLib();
-    if (rc == 0) {
-        rc = fn_8030CB50(0x100000002ULL, NULL, &count);
-        if (count == 1) {
-            if (rc != 0) {
-                goto end;
-            } else {
-                views = ((void *(*)(u32, u32)) OSAllocFromMEM1ArenaLo)(((count * 0xD8) + 0x1F) & ~0x1F, 0x20);
-                rc = fn_8030CB50(0x100000002ULL, views, &count);
-                if (rc == 0) {
-                    rc = fn_8030CAB0(0x100000002ULL, views);
-                    if (rc == 0) {
-                        for (;;) {
-                            ;
-                        }
-                    }
-                }
-            }
-        }
+    if (rc != 0) {
+        goto end;
+    }
+    rc = fn_8030CB50(0x100000002ULL, NULL, &count);
+    if (count != 1) {
+        goto end;
+    }
+    while (rc != 0) {
+        goto end;
+    }
+    views = ((void *(*)(u32, u32)) OSAllocFromMEM1ArenaLo)(((count * 0xD8) + 0x1F) & ~0x1F, 0x20);
+    rc = fn_8030CB50(0x100000002ULL, views, &count);
+    if (rc != 0) {
+        goto end;
+    }
+    rc = fn_8030CAB0(0x100000002ULL, views);
+    if (rc != 0) {
+        goto end;
+    }
+    __nop();
+    while (1) {
     }
 end:
     return;
@@ -6824,6 +6836,40 @@ void fn_80362498(void) {
         fn_803629D8(var_r31);
         var_r31 = M2C_FIELD(var_r31, void **, 0x18);
     }
+}
+
+M2C_UNK fn_803625BC(void *arg, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    s32 fn_80362898(Obj80362 *);
+    extern u8 lbl_80438AE0[];
+    extern u8 lbl_803DF4E0[];
+    extern s32 lbl_805709A0;
+    extern s32 lbl_805709A4;
+    Obj80362 *arg0 = arg;
+
+    if (arg0 != NULL) {
+        arg0->unk10 = lbl_80438AE0;
+        fn_80362898(arg0);
+        if ((u32) lbl_805709A0 == (u32) arg0) {
+            lbl_805709A0 = 0;
+        }
+        if (arg0->unk14 != NULL) {
+            arg0->unk14->unk18 = arg0->unk18;
+        } else {
+            lbl_805709A4 = (s32) arg0->unk18;
+        }
+        if (arg0->unk18 != NULL) {
+            arg0->unk18->unk14 = arg0->unk14;
+        }
+        if (arg0 != NULL) {
+            arg0->unk10 = lbl_803DF4E0;
+            arg0->unk0 = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
 }
 
 void fn_80362684(Obj80362 *arg0) {
