@@ -202,6 +202,19 @@ s32 fn_803674B8(u8 *arg0, u32 arg1, u32 arg2) {
     return -1;
 }
 
+s32 fn_80367514(void *arg0) {
+    s32 i;
+    s32 count = 0;
+    void *node;
+
+    for (i = 0; i < 32; i++) {
+        for (node = M2C_FIELD(arg0, void **, 0xC18 + i * 0xC); node != NULL; node = M2C_FIELD(node, void **, 8)) {
+            count++;
+        }
+    }
+    return count;
+}
+
 #pragma cplusplus on
 extern "C" void fn_80367624(void) {
     extern void *lbl_805709B8;
@@ -990,6 +1003,24 @@ void *fn_8036A87C(void *arg0, void *arg1, u32 arg2) {
         return arg0;
     }
     fn_8036AE34(arg0, arg1, arg2, 0);
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    return arg0;
+}
+
+void *fn_8036A918(void *arg0, void *arg1, s32 arg2) {
+    M2C_UNK fn_8035F2E4(void *, s32);
+    M2C_UNK fn_8036BC70(void *, M2C_UNK *);
+    void fn_8036AE34(void *, void *, u32, s32);
+    extern s32 lbl_80439240[14];
+
+    fn_8035F2E4(arg0, 0);
+    M2C_FIELD(arg0, s32 **, 0x10) = lbl_80439240;
+    fn_8036BC70(arg0, lbl_80439240);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+        return arg0;
+    }
+    fn_8036AE34(arg0, arg1, 0, arg2);
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
     return arg0;
@@ -1997,6 +2028,30 @@ void fn_8036D4B0(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
 void fn_8036D658(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_8036D508(void *, void *, s32, void *);
     fn_8036D508(arg0, arg1, 0, arg2);
+}
+
+void fn_8036D7F0(f32 *arg0, s32 arg1, s32 arg2) {
+    struct Params {
+        f32 x;
+        f32 y;
+        s32 unk8;
+        f32 unkC;
+        f32 unk10;
+        s32 unk14;
+        s32 unk18;
+        s32 unk1C;
+    } params;
+    void fn_8036D664(struct Params *, s32);
+    extern s32 lbl_805709A0;
+    extern const f32 lbl_80575718;
+
+    params.x = arg0[0];
+    params.y = arg0[1];
+    params.unkC = lbl_80575718;
+    params.unk10 = lbl_80575718;
+    params.unk8 = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), s32 *, 0x20);
+    params.unk18 = arg1;
+    fn_8036D664(&params, arg2);
 }
 
 s32 fn_8036DAF8(void *arg0, s32 arg1) {
