@@ -6893,6 +6893,24 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
     }
 }
 
+extern "C" void fn_801B3BDC(void *arg0) {
+    void *next;
+    u32 level;
+    void *e;
+
+    level = fn_8000FCE0();
+    e = M2C_FIELD(arg0, void **, 0x3E0);
+    while (e != NULL) {
+        next = M2C_FIELD(e, void **, 0xF4);
+        delete (ListObj *) e;
+        e = next;
+    }
+    M2C_FIELD(arg0, void **, 0x3E0) = NULL;
+    if (level != fn_8000FCE0()) {
+        fn_8000FB90(level);
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_801B3F3C(void *arg0) {
     void *p;
