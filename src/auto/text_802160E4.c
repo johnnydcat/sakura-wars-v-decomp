@@ -1712,22 +1712,22 @@ void fn_8023FBB4(s32 arg0, s32 arg1) {
 #pragma pop
 
 void fn_8023FCAC(void) {
+    typedef struct { s32 a; } Lock;
     void fn_80240C10(void *);
     void fn_80240C14(void *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_803CD5A8;
+    extern Lock lbl_803CD5A8;
     extern s32 lbl_80456480[];
     extern u8 lbl_80456488[];
-    s32 lock[2];
-    s32 unused = lbl_803CD5A8;
+    Lock lock = lbl_803CD5A8;
 
-    fn_80240C10(lock);
+    fn_80240C10(&lock);
     if (lbl_80456480[0] == 0) {
         memset(lbl_80456488, 0, 0x4700);
         fn_8023FBB4(0, 0);
     }
     lbl_80456480[0]++;
-    fn_80240C14(lock);
+    fn_80240C14(&lock);
 }
 
 void fn_8023FD20(void) {
