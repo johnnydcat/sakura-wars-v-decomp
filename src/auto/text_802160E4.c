@@ -3631,7 +3631,7 @@ M2C_UNK fn_80230C80(void *arg0) {
             fn_8022EDE4(M2C_FIELD(arg0, s32 *, 8));
         }
         fn_802371DC();
-        if (M2C_FIELD(arg0, u8 *, 2) == 4) {
+        if ((s32) M2C_FIELD(arg0, u8 *, 2) == 4) {
             fn_80240878(M2C_FIELD(arg0, s32 *, 0x94));
             temp_r3 = M2C_FIELD(arg0, void ***, 0x14);
             if (temp_r3 != NULL) {
