@@ -67,6 +67,20 @@ s32 fn_80294050(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
+void fn_80294060(s32 arg0, s32 *arg1, s32 arg2) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_802B1930(s32, s32 *, s32 *);
+    s32 sp8;
+    s32 level;
+
+    level = OSDisableInterrupts();
+    arg1[2] = arg2;
+    sp8 = arg0 + 0xC;
+    fn_802B1930(arg0 + 8, &sp8, arg1);
+    OSRestoreInterrupts(level);
+}
+
 void fn_802940D0(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
