@@ -106,8 +106,10 @@ void fn_801E1258(void *arg0, s32 arg1) {
 
     if (fn_801E0EEC(arg0) != 0) {
         inactive = M2C_FIELD(arg0, s32 *, 0xB4) == 0;
-        if (inactive == 1) {
-        } else {
+        switch (inactive) {
+        case 1:
+            break;
+        default:
             switch (arg1) {
             case 0:
                 M2C_FIELD(arg0, s32 *, 0xE8) |= 0x10;
@@ -123,6 +125,7 @@ void fn_801E1258(void *arg0, s32 arg1) {
                 M2C_FIELD(arg0, f32 *, 0x100) = 1.0f;
                 break;
             }
+            break;
         }
     }
 }
@@ -413,15 +416,13 @@ s32 fn_801E42BC(s32 *arg0, void *arg1) {
     s32 out[4];
     f32 ray[8];
     void *hit;
-    f32 height;
     f32 w;
+    f32 high;
     f32 y;
     f32 x;
     f32 low;
     f32 z;
 
-    w = lbl_805741DC;
-    height = lbl_805741E0;
     out[0] = 0;
     out[1] = 0;
     out[2] = 0;
@@ -429,14 +430,15 @@ s32 fn_801E42BC(s32 *arg0, void *arg1) {
     y = M2C_FIELD(arg1, f32 *, 4);
     z = M2C_FIELD(arg1, f32 *, 8);
     x = M2C_FIELD(arg1, f32 *, 0);
-    low = y - height;
-    height = height + y;
+    w = lbl_805741DC;
+    low = y - lbl_805741E0;
+    high = lbl_805741E0 + y;
     ray[0] = x;
     ray[1] = low;
     ray[2] = z;
     ray[3] = w;
     ray[4] = x;
-    ray[5] = height;
+    ray[5] = high;
     ray[6] = z;
     ray[7] = w;
     hit = fn_8035F1AC(*arg0, 0, ray, out);
@@ -840,6 +842,20 @@ s32 fn_801E7B80(void *arg0) {
         return fn_801F1B7C(temp);
     }
     return -1;
+}
+
+void fn_801E80CC(void *arg0) {
+    M2C_UNK fn_801F4F70(void *, s32, s32);
+    u8 *p;
+    s32 i;
+
+    p = arg0;
+    for (i = 0; i < 3; i++) {
+        if (M2C_FIELD(p, void **, 0xA0) != NULL) {
+            fn_801F4F70(M2C_FIELD(p, void **, 0xA0), 1, 1);
+        }
+        p += 4;
+    }
 }
 
 s32 fn_801E8A24(s32 arg0, s32 arg1) {
