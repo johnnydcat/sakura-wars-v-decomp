@@ -3212,7 +3212,7 @@ s32 fn_8039828C(void *arg0, s32 arg1, u8 *arg2) {
         fn_80382D68(3, 8);
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0xC) = (u16) ((s32) arg2 * 3);
+    M2C_FIELD(arg0, s32 *, 0xC) = (u16) ((s32) arg2 + ((s32) arg2 << 1));
     p = fn_8039B1D8(arg2);
     while (1) {
         switch (fn_8039B1D0((s32 *) p)) {
