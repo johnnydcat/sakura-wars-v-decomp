@@ -2535,10 +2535,15 @@ s32 fn_8022D1BC(void) {
     M2C_UNK fn_80245C60();
     extern s32 lbl_8040C3E0[];
     s32 mode;
+    s32 type;
 
     mode = lbl_8040C3E0[0];
     if (mode == -1) {
-        mode = fn_802495F0() == 1 ? 2 : 1;
+        type = fn_802495F0();
+        mode = 1;
+        if (type == 1) {
+            mode = 2;
+        }
     }
     switch (mode) {
     case 1:
