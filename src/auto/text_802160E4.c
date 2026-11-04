@@ -36,6 +36,21 @@ typedef struct {
     u8 data[0x74];
 } Unk74;
 
+extern u8 lbl_8040B970[72];
+
+static inline s32 ctypeLower2(s32 c) {
+    s32 out;
+
+    out = 1;
+    if ((u32) c <= 0xFF) {
+        out = 0;
+    }
+    if (out != 0) {
+        return c;
+    }
+    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[c];
+}
+
 static inline s32 ctypeLower(u8 *table, s32 c) {
     s32 out;
 
@@ -9457,11 +9472,7 @@ loop_1:
 s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     u8 *table = M2C_FIELD((u8 *)arg0 + arg1 * 0x44, u8 **, 0x1FE4);
 
-    if (table == NULL) {
-        return 0;
-    } else {
-        return (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
-    }
+    return table == NULL ? 0 : (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
 }
 
 void fn_80280CB0(void) {
