@@ -30,6 +30,13 @@ struct VObj {
     virtual void slot5();
     virtual void slot6();
 };
+struct VDtorObj {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void destroy(s32);
+};
+extern "C" s32 OSDisableInterrupts(void);
+extern "C" M2C_UNK OSRestoreInterrupts(s32);
 extern "C" M2C_UNK fn_80299A20(void *);
 extern "C" M2C_UNK fn_8029CEC0(void *, void *);
 extern "C" M2C_UNK fn_802B1960(s32, s32);
