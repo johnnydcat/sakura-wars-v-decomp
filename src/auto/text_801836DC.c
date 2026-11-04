@@ -937,6 +937,26 @@ extern "C" void fn_80189EBC(void *arg0) {
     }
     Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), M2C_FIELD(arg0, s32 *, 0x74));
 }
+
+void *fn_80189F14(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
+    extern void *lbl_8056FFBC;
+    void *base;
+    void *e;
+    u32 i;
+
+    base = lbl_8056FFBC;
+    for (i = 0; i < M2C_FIELD(base, u32 *, 0x3B4); i++) {
+        e = M2C_FIELD((u8 *) base + i * 4, void **, 0x228);
+        if (arg1 == M2C_FIELD(e, s32 *, 0x94) && arg2 == M2C_FIELD(e, u32 *, 0x454)) {
+            if (arg3 == 0) {
+                return e;
+            }
+            arg3--;
+        }
+    }
+    return NULL;
+}
+
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -6809,6 +6829,7 @@ void fn_801C2348(void *arg0) {
     extern void *lbl_8056FFBC;
     extern s32 lbl_805709A0;
     s32 temp_r31;
+    f32 scale;
 
     if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
         fn_80363004(lbl_805709A0);
@@ -6818,7 +6839,8 @@ void fn_801C2348(void *arg0) {
         fn_80362BB0(temp_r31);
         M2C_FIELD(M2C_FIELD(temp_r31, void **, 0x120), u16 *, 0x42) = 0x1B58;
         fn_8019B310();
-        fn_801CDF04(lbl_805709A0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 0xC) * M2C_FIELD(lbl_8056FFBC, f32 *, 0x40));
+        scale = M2C_FIELD(lbl_8056FFBC, f32 *, 0x40);
+        fn_801CDF04(lbl_805709A0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 0xC) * scale);
     }
 }
 #pragma dont_inline off
