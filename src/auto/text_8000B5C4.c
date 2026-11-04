@@ -1300,6 +1300,12 @@ void fn_800104B8(void *arg0) {
     }
 }
 
+void fn_800104DC(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0) != 0 && M2C_FIELD(arg0, s32 *, 4) != 0) {
+        fn_8001030C(arg0, 0);
+    }
+}
+
 s32 fn_80010500(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4) - 1;
 }
