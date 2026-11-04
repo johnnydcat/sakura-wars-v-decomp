@@ -371,6 +371,14 @@ void fn_80388408(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+static inline void fn_80388418_set(s32 arg0, void **arg1, f32 farg2) {
+    M2C_UNK fn_8039EF84(s32, s32, f32, f32);
+    void *temp_r5;
+
+    temp_r5 = *arg1;
+    fn_8039EF84(arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
+}
+
 void fn_80388418(void *arg0, void **arg1, f32 farg2) {
     M2C_UNK fn_8039EF84(s32, s32, f32, f32);
     M2C_UNK fn_803A1100(f32 *, f32 *);
