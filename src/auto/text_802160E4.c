@@ -10,8 +10,12 @@ static inline void TRKDoStep(void) {
 
     M2C_FIELD(lbl_8044DF58, s32 *, 0) = 1;
     M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) = (M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) | 0x400) & ~0x8000;
-    if (M2C_FIELD(lbl_8044DF58, s32 *, 4) == 0) {
-        M2C_FIELD(lbl_8044DF58, s32 *, 8)--;
+    if (M2C_FIELD(lbl_8044DF58, s32 *, 4) == 0 || M2C_FIELD(lbl_8044DF58, s32 *, 4) == 1) {
+        u8 *s = lbl_8044DF58;
+
+        if (M2C_FIELD(s, s32 *, 4) == 0) {
+            M2C_FIELD(s, s32 *, 8)--;
+        }
     }
     TRKTargetSetStopped(0);
 }
@@ -4802,7 +4806,7 @@ s32 fn_80282EF4(void *arg0, s32 *arg1) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_80282FA8(void *arg0, s32 arg1, s32 *arg2) {
+s32 fn_80282FA8(void *arg0, u32 arg1, s32 *arg2) {
     u32 fn_80282404(void *, s32);
     void *found;
     u8 *entry;
@@ -4813,7 +4817,7 @@ s32 fn_80282FA8(void *arg0, s32 arg1, s32 *arg2) {
     i = 0;
     entry = (u8 *) M2C_FIELD(arg0, void **, 4) + 0x180;
     do {
-        if (fn_80282404(entry + 0x18, fn_80282748(0x18, 0x19)) == (u32) arg1) {
+        if (fn_80282404(entry + 0x18, fn_80282748(0x18, 0x19)) == arg1) {
             found = entry;
             break;
         }
