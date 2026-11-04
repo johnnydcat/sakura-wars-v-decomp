@@ -3967,10 +3967,6 @@ s32 fn_801A6F24(void) {
     return 0;
 }
 
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
 void fn_801A73D8(void) {
 
 }
