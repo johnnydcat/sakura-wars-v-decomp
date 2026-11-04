@@ -206,9 +206,13 @@ typedef struct SavedState {
     /* 0x7C */ u32 pad7C;
 } SavedState;
 
-static SavedInfo s_savedInfo;
+#pragma push
+#pragma sdata_threshold 0
+#pragma sbss_threshold 0
+static u32 s_savedInfo[9];
 static u8 s_saved28[8];
 static u8 s_saved30[0x40];
+#pragma pop
 
 typedef struct MslFile {
     /* 0x00 */ u32 handle;
@@ -6867,6 +6871,37 @@ void fn_80249034(void) {
     }
 }
 
+void fn_8024909C(void) {
+    M2C_UNK fn_803546C0(s32, s32);
+    M2C_UNK fn_803540A0(volatile void *);
+    M2C_UNK fn_80244ED8();
+    extern volatile s32 lbl_80462198[];
+    extern const char lbl_803CE864[];
+    volatile s32 *base = lbl_80462198;
+    volatile s32 *sub;
+    s32 old;
+    s32 i;
+
+    if (base[0xE4] != 1) {
+        sub = base + 4;
+        old = sub[6];
+        base[0x11] = 1;
+        fn_803546C0((s32) (base + 0xE6), sub[0]);
+        i = 0;
+        do {
+            fn_803540A0(base + 0xE6);
+            if (base[0x11] == 0) {
+                break;
+            }
+            i++;
+        } while (i < 200000000);
+        if (i == 200000000) {
+            fn_80244ED8((s32) lbl_803CE864);
+        }
+        fn_803546C0((s32) (base + 0xE6), old);
+    }
+}
+
 void fn_80249158(void) {
     extern volatile s32 lbl_80462198[];
     volatile s32 *p = lbl_80462198;
@@ -13010,6 +13045,22 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     arg0[0x64 / 4] = 0;
     arg0[0] = 1;
 }
+
+void fn_80287BC4(s32 *arg0) {
+    void fn_80287EEC(s32 *);
+    void fn_80287D44(s32 *);
+    extern u8 lbl_8048A048[1320];
+    s32 *temp_r31;
+
+    if (arg0 != NULL) {
+        arg0[0] = 0;
+        temp_r31 = M2C_FIELD(arg0, s32 **, 0x30);
+        fn_80287EEC(M2C_FIELD(arg0, s32 **, 0x24));
+        fn_80287D44(temp_r31);
+        M2C_FIELD(lbl_8048A048, s32 *, 0) -= 1;
+    }
+}
+
 s32 fn_80287C20(s32 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8048A048[1320];
     s32 (*func)(s32, s32);
