@@ -1286,6 +1286,25 @@ void fn_8023A944(void *arg0) {
     M2C_FIELD(arg0, s8 *, 9) = 0;
 }
 
+void fn_8023AC24(void *arg0) {
+    M2C_UNK fn_8023A97C(void *);
+    M2C_UNK fn_8023C20C(s32);
+    M2C_UNK fn_8023C3CC(s32);
+    s8 state = M2C_FIELD(arg0, s8 *, 9);
+
+    if (state == 2) {
+        fn_8023A97C(arg0);
+    } else if (state == 1) {
+        void **obj = M2C_FIELD(arg0, void ***, 0x10);
+
+        if (M2C_FIELD(*obj, s32 (**)(void **, s32), 0x24)(obj, 1) >= 0x24) {
+            fn_8023C20C(M2C_FIELD(arg0, s32 *, 0));
+            fn_8023C3CC(M2C_FIELD(arg0, s32 *, 0));
+            M2C_FIELD(arg0, u8 *, 9) = 2;
+        }
+    }
+}
+
 s32 fn_8023ACA4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
