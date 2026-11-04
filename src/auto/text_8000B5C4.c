@@ -3099,6 +3099,47 @@ typedef struct ListNode214 {
     struct ListNode214 *next;
 } ListNode214;
 
+M2C_UNK fn_80014218(s32 arg0, s32 arg1) {
+    M2C_UNK fn_802A6CF0(s32);
+
+    if (arg1 <= M2C_FIELD(arg0, s32 *, 0xD8)) {
+        fn_802A6CF0(arg0 + 0x3CC);
+        M2C_FIELD(arg0, s32 *, 0xD8) = arg1;
+    }
+}
+
+M2C_UNK fn_80014264(s32 arg0, s32 arg1) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (((u32 *) (arg0 + 0x3F8))[i] == arg1) {
+            ((u32 *) (arg0 + 0x3F8))[i] = 0;
+        }
+    }
+}
+
+u32 fn_800145BC(char *arg0) {
+    u32 strlen(const char *);
+    u32 crc;
+    u32 i;
+    u32 j;
+    u32 len;
+
+    len = strlen(arg0);
+    crc = -1;
+    for (i = 0; i < len; i++, arg0++) {
+        crc ^= (u8) *arg0 << 24;
+        for (j = 0; j < len; j++) {
+            if (crc & 0x80000000) {
+                crc = (crc << 1) ^ 0x04C11DB7;
+            } else {
+                crc <<= 1;
+            }
+        }
+    }
+    return crc ^ 0xFFFFFFFF;
+}
+
 void *fn_8001480C(void *arg0, s32 arg1) {
     M2C_UNK fn_800148F4(void *, void *);
     M2C_UNK fn_8037EF38();
@@ -11744,6 +11785,21 @@ void fn_8005557C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_800555DC(void) {
     return 0xFC;
+}
+
+void fn_80055780(void *arg0) {
+    f32 fn_80372FDC();
+    f32 fn_80372FEC();
+    void *p;
+    f32 div;
+
+    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000) && M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x2C) == 8) {
+        div = fn_80372FDC() <= 512.0f ? 512.0f : 1024.0f;
+        p = M2C_FIELD(arg0, void **, 0x28);
+        M2C_FIELD(p, f32 *, 0x44) = M2C_FIELD(p, f32 *, 0x3C) + fn_80372FDC() / div;
+        p = M2C_FIELD(arg0, void **, 0x28);
+        M2C_FIELD(p, f32 *, 0x48) = fn_80372FEC() * 0.001953125f + M2C_FIELD(p, f32 *, 0x40);
+    }
 }
 
 void fn_80055828(void *arg0) {
