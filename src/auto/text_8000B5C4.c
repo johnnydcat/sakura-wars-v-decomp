@@ -1144,6 +1144,19 @@ void fn_80011B1C(void) {
     }
 }
 
+void fn_80011BC4(s32 arg0) {
+    void *fn_8001787C(s32);
+    s32 fn_80012208(void *, s32);
+    extern s32 lbl_8056FCF0;
+    void *var_r3;
+
+    var_r3 = fn_8001787C(0x7A0);
+    if (var_r3 != NULL) {
+        var_r3 = (void *) fn_80012208(var_r3, arg0);
+    }
+    lbl_8056FCF0 = (s32) var_r3;
+}
+
 void fn_80011C08(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80012EFC(s32, s32, s32, s32, s32);
     extern s32 lbl_8056FCF0;
