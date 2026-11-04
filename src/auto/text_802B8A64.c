@@ -4709,10 +4709,10 @@ M2C_UNK fn_8031C140(void) {
 }
 
 void fn_8031CB20(void *arg0) {
-    u16 *str = M2C_FIELD(M2C_FIELD(arg0, void **, 4), u16 **, 8);
     s32 i = 0;
     s32 col = 0;
     s32 quoted = 0;
+    u16 *str = M2C_FIELD(M2C_FIELD(arg0, void **, 4), u16 **, 8);
     s32 row = 0;
 
     for (; str[i] != 0; i++) {
