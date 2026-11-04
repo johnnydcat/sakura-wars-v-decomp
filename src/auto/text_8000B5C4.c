@@ -19,7 +19,7 @@ typedef struct Unk80065930 {
     Unk80065930Pair unk4;
 } Unk80065930;
 
-#define ABDA_SWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) >> 24) | (((x) << 8) & 0xFF0000) | ((x) << 24))
+#define ABDA_SWAP32(x) ((((((x) >> 8) & 0xFF00) | ((x) >> 24))) | ((((x) << 8) & 0xFF0000) | ((x) << 24)))
 #define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
 
 typedef struct Unk8000D224Sub {
