@@ -1588,6 +1588,13 @@ void fn_8023C0A8(void *arg0) {
     memset(arg0, 0, 0xBCC);
 }
 
+void fn_8023C1D0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8023C0FC(s32);
+
+    fn_8023C0FC(arg0);
+    M2C_FIELD(arg0, s32 *, 0x350) = arg1;
+}
+
 #pragma dont_inline off
 
 s32 fn_8023C4B0(void *arg0) {
@@ -1597,8 +1604,8 @@ s32 fn_8023C4B0(void *arg0) {
 s32 fn_8023C4C4(void *arg0, u8 *arg1) {
     M2C_UNK fn_8023A148(s32, s32, s32, u8 *);
     M2C_UNK fn_8023CD28(s32, void *, void *, void *, s32, s32, s32);
-    s32 i;
     s32 offset;
+    s32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0x34C) == 0xC) {
         return 0;
