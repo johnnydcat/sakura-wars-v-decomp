@@ -980,6 +980,25 @@ s32 fn_800A8DE0(s32 arg0) {
     return temp_r3;
 }
 
+void fn_800A8E78(void *arg0, s16 arg1) {
+    s32 fn_800A9120();
+    u32 fn_802158B4(f32);
+    f32 fn_8039E128(f32);
+    extern s32 lbl_8056FE4C;
+    extern f32 lbl_80571CD0;
+    extern f32 lbl_80571CE4;
+    f32 temp_f31;
+
+    temp_f31 = lbl_80571CD0;
+    while (lbl_8056FE4C == 0) {
+        lbl_8056FE4C = fn_802158B4(temp_f31 * fn_8039E128(lbl_80571CE4)) & 0xFFFF0000;
+        lbl_8056FE4C |= fn_802158B4(temp_f31 * fn_8039E128(lbl_80571CE4)) >> 16;
+    }
+    M2C_FIELD(arg0, s16 *, 6) = arg1;
+    M2C_FIELD(arg0, s32 *, 0) = fn_800A9120(arg0, 0);
+    M2C_FIELD(arg0, u16 *, 4) = 0xE6CD;
+}
+
 void fn_800A8F28(void *arg0, s32 arg1) {
     s32 fn_800A9120();
 
@@ -5102,24 +5121,22 @@ s32 fn_800D89B8(void) {
     return lbl_8056FEB8;
 }
 
-void fn_800D8B10(void *arg0) {
-    M2C_UNK fn_8001BA88(s32, s32, s32);
-    struct V { u8 pad[0x14]; void (*f)(void *); };
-    struct O { u8 pad[0x10]; struct V *v; } *p;
+#pragma cplusplus on
+extern "C" void fn_8001BA88(s32, s32, s32);
+extern "C" void fn_800D8B10(void *arg0) {
     s32 zero;
     s32 i;
 
     zero = 0;
     for (i = 0; i < 3; i++) {
-        p = M2C_FIELD((u8 *)arg0 + i * 4, struct O **, 0x34);
-        if (p != NULL) {
-            p->v->f(p);
+        if (M2C_FIELD((u8 *)arg0 + i * 4, VChild **, 0x34) != NULL) {
+            M2C_FIELD((u8 *)arg0 + i * 4, VChild **, 0x34)->v03();
             M2C_FIELD((u8 *)arg0 + i * 4, s32 *, 0x34) = zero;
         }
     }
     fn_8001BA88(0, 0, 0);
 }
-
+#pragma cplusplus reset
 void *fn_800D8CA8(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
