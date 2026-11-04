@@ -3481,23 +3481,21 @@ s32 fn_80231540(void *arg0, s32 arg1) {
     return var_r31;
 }
 
-void fn_802315AC(s32 arg0, s32 arg1) {
+void fn_802315AC(u8 *arg0, s32 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     M2C_UNK fn_80237FF8(s32);
     void fn_802498CC(s32, s32);
     extern const u8 lbl_803CB488[];
     s32 var_r4;
-    u8 flag;
 
     fn_802371E4();
-    if (arg0 == 0) {
+    if (arg0 == NULL) {
         fn_80237FF8((s32) (lbl_803CB488 + 0x350));
     } else {
-        flag = M2C_FIELD(arg0, u8 *, 0xA9);
-        M2C_FIELD(arg0, s16 *, 0x40) = arg1;
-        var_r4 = (s32) flag == 1 ? fn_8022E6A0(M2C_FIELD(arg0, void **, 0x4)) : 0;
-        fn_802498CC(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s16 *, 0x40) + var_r4);
+        *(s16 *) (arg0 + 0x40) = arg1;
+        var_r4 = (s32) arg0[0xA9] == 1 ? fn_8022E6A0(*(void **) (arg0 + 0x4)) : 0;
+        fn_802498CC(*(s32 *) (arg0 + 0xC), *(s16 *) (arg0 + 0x40) + var_r4);
     }
     fn_802371E8();
 }
