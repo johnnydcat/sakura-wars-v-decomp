@@ -2824,6 +2824,17 @@ void fn_80231F18(void) {
     fn_802371E8();
 }
 
+s32 fn_8023220C(u16 *arg0, s32 arg1, s32 *arg2) {
+    if (arg1 < 2) {
+        return 0;
+    }
+    if (*arg0 != 0x8001) {
+        return 0;
+    }
+    *arg2 = arg1;
+    return 1;
+}
+
 s32 fn_8023223C(s32 arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -8773,6 +8784,14 @@ void fn_8028678C(s32 arg0) {
             inline_set_period(s + 2, *(u32 *)0x800000F8 >> 2);
             s[2] = 0;
         }
+    }
+}
+
+M2C_UNK fn_80286844(void) {
+    extern volatile s32 lbl_8048A028[];
+
+    if (--lbl_8048A028[0] < 0) {
+        lbl_8048A028[0] = 0;
     }
 }
 
