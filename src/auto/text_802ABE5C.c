@@ -656,6 +656,7 @@ void fn_802AFBA0(ArchiveReader *arg0, ArchiveHeader *arg1) {
     }
 }
 
+#pragma dont_inline on
 s32 fn_802AFC20(void *arg0, s32 arg1) {
     s32 fn_802AFB70(s32, s32, s32);
     struct Entry {
