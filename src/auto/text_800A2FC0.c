@@ -1891,7 +1891,19 @@ f32 fn_800B4E48(void *arg0, void *arg1, f32 farg0) {
     f32 temp_f4;
 
     temp_f4 = lbl_80571DD4 - farg0;
-    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * (farg0 * (lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)))));
+    return M2C_FIELD(arg1, f32 *, 0) * temp_f4 * temp_f4 + lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4) * farg0 * temp_f4 + M2C_FIELD(arg1, f32 *, 8) * farg0 * farg0;
+}
+
+void *fn_800B4E80(void *arg0, s32 arg1) {
+    M2C_UNK fn_800177E8(void *, s32);
+    void fn_800B4F3C(void *);
+    extern M2C_UNK lbl_803EC408[14];
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC408;
+    fn_800B4F3C(arg0);
+    M2C_FIELD(arg0, s32 *, 0) = 0x54434147;
+    return arg0;
 }
 
 void *fn_800B4ED0(void *arg0, s32 arg1) {
