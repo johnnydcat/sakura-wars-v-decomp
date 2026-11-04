@@ -1478,6 +1478,17 @@ void *fn_8019F090(void *arg0) {
     return arg0;
 }
 
+s32 fn_8019F184(void) {
+    extern void *lbl_8056FFBC;
+    void *temp_r3;
+
+    temp_r3 = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    if (temp_r3 != NULL) {
+        return M2C_FIELD(temp_r3, s32 *, 0x3F8);
+    }
+    return 0;
+}
+
 void fn_8019F630(void *arg0, s32 arg1) {
     M2C_UNK fn_8019F284(void *, s32);
 
@@ -1486,6 +1497,19 @@ void fn_8019F630(void *arg0, s32 arg1) {
         return;
     }
     fn_8019F284(arg0, M2C_FIELD(arg0, s32 *, 0x2F1C));
+}
+
+s32 fn_8019F648(void *arg0, u32 arg1) {
+    u32 i;
+    void *elem;
+
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xB4C); i++) {
+        elem = M2C_FIELD((char *) arg0 + i * 4, void **, 0xB50);
+        if (elem != NULL && M2C_FIELD(elem, u32 *, 0x90) == arg1) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 void fn_8019F978(void *arg0) {
