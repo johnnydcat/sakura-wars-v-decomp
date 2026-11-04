@@ -209,6 +209,17 @@ void fn_800A3E7C(void *arg0) {
     }
 }
 
+s32 fn_800A3F18(void *arg0, void *arg1) {
+    s32 fn_800A3F6C(void *, void *);
+    s32 temp_r5;
+
+    temp_r5 = M2C_FIELD(arg1, s32 *, 4);
+    if ((temp_r5 & 0x08000000) && (temp_r5 & 0x4000) && M2C_FIELD(arg1, s32 *, 0x1C) <= 0 && fn_800A3F6C(arg0, arg1) != 0) {
+        return 1;
+    }
+    return 0;
+}
+
 #pragma dont_inline on
 s32 fn_800A3F6C(void *arg0, void *arg1) {
     s32 fn_800A3F18(void *, void *);
