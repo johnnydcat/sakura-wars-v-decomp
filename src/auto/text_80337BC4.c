@@ -217,8 +217,8 @@ void IPCSetBufferLo(s32 arg0) {
     lbl_80570624 = arg0;
 }
 
-s32 strnlen(const char *s, s32 n) {
-    const char *p;
+s32 strnlen(const u8 *s, s32 n) {
+    const u8 *p;
 
     for (p = s; *p != 0 && n-- != 0; p++) {
     }
