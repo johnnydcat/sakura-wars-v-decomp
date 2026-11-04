@@ -453,7 +453,7 @@ void fn_801E2CC8(void *arg0) {
     } Self;
     M2C_UNK fn_8037EB04(void *, void *, void *, void *, f32);
     void fn_801E80CC(void *);
-    extern f32 lbl_80573F0C;
+    extern const f32 lbl_80573F0C;
     extern f32 lbl_80573F54;
     extern f32 lbl_80573F70;
     Self *self = arg0;
