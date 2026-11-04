@@ -281,9 +281,7 @@ void fn_80096880(s32 arg0) {
     }
 }
 
-void fn_800968C0(s32 arg0) {
-    void *fn_8000D760(s32);
-    void *fn_8009802C(void *, s32);
+extern "C" void fn_800968C0(s32 arg0) {
     void *var_r3;
 
     var_r3 = fn_8000D760(0x20);
@@ -313,12 +311,12 @@ s32 fn_80096920(void) {
 }
 
 void fn_80096928(void *arg0, s32 arg1) {
-    extern M2C_UNK lbl_803EAD80;
+    extern u8 lbl_803EAD80[];
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &lbl_803EAD80;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EAD80;
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
 }
