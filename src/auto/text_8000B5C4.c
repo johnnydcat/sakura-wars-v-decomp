@@ -7609,18 +7609,20 @@ void fn_8002CD30(void *arg0, void *arg1) {
 
 void fn_8002CFE4(void *arg0, void *arg1, s32 arg2) {
     void fn_8002CD30(void *, void *);
-    s32 i;
     s32 offset;
+    u8 *p;
+    s32 i;
     f32 count;
 
     count = M2C_FIELD(arg0, s32 *, 0x10);
+    p = arg1;
     i = 0;
     offset = 0;
     for (; i < M2C_FIELD(arg0, s32 *, 0x10); i++) {
-        fn_8002CD30(arg1, (void *) (M2C_FIELD(arg0, s32 *, 0xC) + offset));
-        M2C_FIELD(arg1, s32 *, 0x14) = arg2;
+        fn_8002CD30(p, (void *) (M2C_FIELD(arg0, s32 *, 0xC) + offset));
+        M2C_FIELD(p, s32 *, 0x14) = arg2;
         offset += 0x10;
-        arg1 = (u8 *) arg1 + 0x18;
+        p += 0x18;
     }
 }
 
