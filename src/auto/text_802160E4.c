@@ -951,6 +951,24 @@ s32 fn_8021C4E4(s32 dst, s32 src, s32 n) {
     return dst;
 }
 
+s32 fn_8021C64C(void *str1, s8 *str2, s32 n) {
+    const u8 *p1 = (const u8 *) str1 - 1;
+    const u8 *p2 = (const u8 *) str2 - 1;
+    u32 c1;
+    u32 c2;
+
+    n++;
+    while (--n != 0) {
+        if ((c1 = *++p1) != (c2 = *++p2)) {
+            return c1 - c2;
+        }
+        if (c1 == 0) {
+            break;
+        }
+    }
+    return 0;
+}
+
 char *strchr(const char *str, int chr) {
     const u8 *p = (const u8 *) str - 1;
     u32 c = chr & 0xFF;
@@ -8734,7 +8752,6 @@ void fn_8028678C(s32 arg0) {
     extern volatile s32 lbl_8048A028[];
     extern const s8 lbl_803D2208[];
     volatile s32 *s = lbl_8048A028;
-    volatile s32 *t;
     s32 sp8;
 
     if (fn_8023D288((s8 *)lbl_803D2208, &sp8) == 0) {
@@ -8744,12 +8761,10 @@ void fn_8028678C(s32 arg0) {
     if (s[0] <= 1 || s[1] != arg0) {
         s[1] = arg0;
         if (arg0 == -1) {
-            t = s + 2;
-            t[1] = 1;
+            inline_set_period(s + 2, 1);
             s[2] = 0;
         } else {
-            t = s + 2;
-            t[1] = *(u32 *)0x800000F8 >> 2;
+            inline_set_period(s + 2, *(u32 *)0x800000F8 >> 2);
             s[2] = 0;
         }
     }
