@@ -19,6 +19,26 @@ struct VChild {
 };
 #pragma cplusplus off
 
+void *fn_80076DB4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
+    M2C_UNK fn_800177E8();
+    M2C_UNK fn_8007711C(void *, s32);
+    f32 fn_8007738C();
+    extern M2C_UNK lbl_803E8588[14];
+    extern const f32 lbl_80571890;
+
+    fn_800177E8();
+    M2C_FIELD(arg0, f32 *, 0x3C) = farg0;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803E8588;
+    M2C_FIELD(arg0, s32 *, 0) = 0x4B4C424D;
+    if (farg0 > lbl_80571890) {
+        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x8000);
+    }
+    M2C_FIELD(arg0, f32 *, 0x38) = fn_8007738C(arg0);
+    M2C_FIELD(arg0, s32 *, 0x40) = arg2;
+    fn_8007711C(arg0, arg3);
+    return arg0;
+}
+
 s32 fn_80077060(void *arg0) {
     extern s32 lbl_8056FDF0;
     f32 fn_800772D4();
