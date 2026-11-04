@@ -44,16 +44,23 @@ void fn_802AC050(void *arg0) {
 }
 
 void fn_802AC4E0(void *arg0) {
+    typedef struct {
+        u8 pad0[0x28];
+        u8 unk28;
+        u8 pad29[3];
+        u8 unk2C[4];
+    } Self;
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK OSSleepThread(void *);
     s32 fn_802AC250(void *);
     s32 level;
+    Self *self = arg0;
 
     level = OSDisableInterrupts();
-    M2C_FIELD(arg0, u8 *, 0x28) = 0;
-    while (fn_802AC250(arg0) == 0 && M2C_FIELD(arg0, u8 *, 0x28) == 0) {
-        OSSleepThread((u8 *) arg0 + 0x2C);
+    self->unk28 = 0;
+    while (fn_802AC250(self) == 0 && self->unk28 == 0) {
+        OSSleepThread(self->unk2C);
     }
     OSRestoreInterrupts(level);
 }
