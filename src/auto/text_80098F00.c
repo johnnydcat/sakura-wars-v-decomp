@@ -760,6 +760,16 @@ void fn_8009C748(void *arg0) {
     fn_800A55E8(M2C_FIELD(arg0, s32 *, 0x294));
 }
 
+void *fn_8009D2B8(void *arg0) {
+    s32 fn_8000D7B8(s32);
+
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 8;
+    M2C_FIELD(arg0, s32 *, 0) = fn_8000D7B8(M2C_FIELD(arg0, s32 *, 8) * 0x54);
+    M2C_FIELD(arg0, s32 *, 0xC) = 1;
+    return arg0;
+}
+
 void fn_8009D7EC(void) {
 
 }
