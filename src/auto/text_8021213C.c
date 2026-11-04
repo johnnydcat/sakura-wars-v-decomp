@@ -14,6 +14,19 @@ typedef struct Owner80212C0C {
     s32 count;
 } Owner80212C0C;
 
+static inline void Owner80212C0C_remove(Owner80212C0C *obj, Entry80212C0C *e) {
+    void fn_8037EDD0(void *, void *, s32);
+    s32 id = e->id;
+    s32 data = e->data;
+    s32 last;
+
+    fn_8037EDD0(e, &obj->entries[obj->count - 1], 8);
+    last = obj->count - 1;
+    obj->entries[last].id = id;
+    obj->entries[last].data = data;
+    obj->count--;
+}
+
 typedef struct Slot8021213C {
     s32 unk0;
     void *p;
@@ -206,28 +219,25 @@ s32 fn_80212B20(void *arg0, s32 arg1) {
 void fn_80212C0C(Owner80212C0C *obj, s32 arg1) {
     M2C_UNK fn_80011F78(s32);
     void fn_8037EDD0(void *, void *, s32);
-    Owner80212C0C *self = obj;
-    s32 key = arg1;
     s32 i;
-    s32 id;
-    s32 data;
-    s32 last;
 
     i = 0;
-    while (i < self->count) {
-        if (key == self->entries[i].id || key < 0) {
-            fn_80011F78(self->entries[i].data);
-            if (i < self->count - 1) {
-                id = self->entries[i].id;
-                data = self->entries[i].data;
-                fn_8037EDD0(&self->entries[i], &self->entries[self->count - 1], 8);
-                last = self->count - 1;
-                self->entries[last].id = id;
-                self->entries[last].data = data;
-                self->count--;
+    while (i < obj->count) {
+        if (arg1 == obj->entries[i].id || arg1 < 0) {
+            fn_80011F78(obj->entries[i].data);
+            if (i < obj->count - 1) {
+                s32 id = obj->entries[i].id;
+                s32 data = obj->entries[i].data;
+                s32 last;
+
+                fn_8037EDD0(&obj->entries[i], &obj->entries[obj->count - 1], 8);
+                last = obj->count - 1;
+                obj->entries[last].id = id;
+                obj->entries[last].data = data;
+                obj->count--;
                 continue;
             }
-            self->count--;
+            obj->count--;
         }
         i++;
     }
