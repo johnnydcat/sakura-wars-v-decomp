@@ -19,7 +19,7 @@ struct VNodeBase {
     u8 pad0[0x10];
 };
 struct VNode : VNodeBase {
-    virtual void vfunc0();
+    virtual ~VNode();
     virtual void vfunc1();
     virtual void vfunc2();
     virtual void vfunc3();
