@@ -63,11 +63,13 @@ void fn_8015AE78(void *arg0) {
 void fn_8015AF6C(void *arg0) {
     extern const f32 lbl_80573090;
     s32 i;
+    f32 offset;
     void *item;
 
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+        offset = M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0);
         item = M2C_FIELD(arg0, void ***, 0x60)[i];
-        M2C_FIELD(item, f32 *, 0xA0) = lbl_80573090 + M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0);
+        M2C_FIELD(item, f32 *, 0xA0) = lbl_80573090 + offset;
         M2C_FIELD(item, s32 *, 0xF0) |= 0x80000000;
     }
 }
@@ -194,6 +196,39 @@ void fn_8015C054(void *arg0) {
     M2C_FIELD(temp_r3, u16 *, 0x128) &= 0xBFFF;
 }
 
+#pragma cplusplus on
+struct ActorBase {
+    u8 pad[0x10];
+};
+
+struct Actor : ActorBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void slot13();
+    virtual void slot14();
+    virtual void slot15();
+    virtual void slot16();
+    virtual void slot17();
+    virtual void slot18();
+    virtual void slot19();
+    virtual void slot20();
+};
+
+extern "C" M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
+extern "C" M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
+#pragma cplusplus off
+
 typedef struct FlagSlot {
     u8 pad00[0x1C];
     s32 flag;
@@ -266,13 +301,15 @@ void fn_8015C5D8(void *arg0) {
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
     extern f32 lbl_805730A4;
-    s32 temp_r0;
 
-    temp_r0 = M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s32 *, 0x3F8);
-    if (temp_r0 != 5 && temp_r0 != 0xB) {
-        return;
+    switch (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s32 *, 0x3F8)) {
+    case 5:
+    case 0xB:
+        break;
+    default:
+        fn_80159EE8(arg0, lbl_805730A4);
+        break;
     }
-    fn_80159EE8(arg0, lbl_805730A4);
 }
 
 void *fn_8015CC40(void *arg0, s32 arg1) {
