@@ -9,6 +9,29 @@ void fn_80338820(void *arg0, s32 arg1);
 void fn_80338860(void *arg0, s32 arg1);
 void fn_803388A0(void *arg0, u8 arg1);
 
+typedef struct Entry44 {
+    s32 unk0[5];
+    s32 unk14[4];
+    s16 unk24;
+    s16 pad26;
+    s16 unk28;
+    s16 pad2A;
+    s16 unk2C;
+    s16 pad2E;
+    s16 unk30;
+    s16 pad32;
+    s16 unk34;
+    s16 pad36;
+    s16 unk38;
+    s16 pad3A;
+    s16 unk3C;
+    s16 pad3E;
+    s16 unk40;
+    s16 pad42;
+} Entry44;
+
+extern Entry44 *lbl_805706A0;
+
 typedef struct SeqParams {
     u8 pad00[0x68];
     s32 unk68;
@@ -740,6 +763,30 @@ void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
 
     temp_f31 = (f32) fn_80224434();
     fn_80346210(arg0, arg1, temp_f31, (f32) fn_80224028(farg0));
+}
+
+void fn_80346480(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 transS, f32 transT) {
+    extern const f32 lbl_80575520;
+    extern const f32 lbl_80575524;
+    extern const f32 lbl_8057552C;
+    f32 tmp;
+
+    tmp = lbl_80575520 / (r - l);
+    m[0][0] = lbl_8057552C * tmp * scaleS;
+    m[0][1] = lbl_80575524;
+    m[0][2] = lbl_80575524;
+    m[0][3] = (-(r + l) * tmp) * scaleS + transS;
+
+    tmp = lbl_80575520 / (t - b);
+    m[1][0] = lbl_80575524;
+    m[1][1] = lbl_8057552C * tmp * scaleT;
+    m[1][2] = lbl_80575524;
+    m[1][3] = (-(t + b) * tmp) * scaleT + transT;
+
+    m[2][0] = lbl_80575524;
+    m[2][1] = lbl_80575524;
+    m[2][2] = lbl_80575524;
+    m[2][3] = lbl_80575520;
 }
 
 s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2) {
@@ -3859,6 +3906,17 @@ s32 fn_80363A2C(void *arg0) {
     fn_803861A0(*M2C_FIELD(arg0, s32 **, 8), 2);
     fn_803861A4(2);
     return 1;
+}
+
+s32 fn_80363DDC(s32 arg0) {
+    s32 shift = 0;
+    s32 value = arg0;
+
+    while (value > 0) {
+        value >>= 1;
+        shift++;
+    }
+    return arg0 == (1 << (shift - 1)) ? arg0 : (1 << shift);
 }
 
 #pragma dont_inline on
