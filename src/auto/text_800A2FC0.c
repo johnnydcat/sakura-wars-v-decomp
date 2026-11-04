@@ -3383,6 +3383,31 @@ s32 fn_800C78C0(void *arg0, s32 arg1) {
     return 1;
 }
 
+s32 fn_800C7B58(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8000D760(s32);
+    void *next;
+    void *e;
+    void *node;
+
+    e = fn_8000D760(0x10);
+    if (e == NULL) {
+        return 0;
+    }
+    M2C_FIELD(e, s32 *, 0) = arg2;
+    M2C_FIELD(e, s32 *, 4) = arg1;
+    M2C_FIELD(e, s32 *, 8) = arg3;
+    M2C_FIELD(e, void **, 0xC) = NULL;
+    node = M2C_FIELD(arg0, void **, 0x6C);
+    if (node == NULL) {
+        M2C_FIELD(arg0, void **, 0x6C) = e;
+    } else {
+        for (; (next = M2C_FIELD(node, void **, 0xC)) != NULL; node = next) {
+        }
+        M2C_FIELD(node, void **, 0xC) = e;
+    }
+    return 1;
+}
+
 void *fn_800C7C00(void *arg0, u32 arg1) {
     void *head;
     void *p;
