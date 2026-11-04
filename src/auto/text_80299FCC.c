@@ -62,11 +62,12 @@ extern "C" s32 OSDisableInterrupts(void);
 extern "C" M2C_UNK OSRestoreInterrupts(s32);
 #pragma cplusplus off
 
-static inline s32 ClampIndex(s32 value, s32 max) {
-    if (value > max) {
-        return max;
-    }
+static inline s32 ClampLow(s32 value) {
     return value & ~(value >> 31);
+}
+
+static inline s32 ClampIndex(s32 value, s32 max) {
+    return value > max ? max : ClampLow(value);
 }
 
 typedef struct AlarmOwner {
@@ -202,17 +203,15 @@ void fn_8029A0F0(void *arg0, s32 arg1, void *out, f32 t) {
         u16 e;
     };
     extern const struct Entry lbl_803D4704[];
-    s32 idx;
+    s32 max;
     s32 i;
+    s32 idx;
     f32 eased;
 
-    idx = 0x79;
+    max = 0x79;
     eased = t * (2.0f - t);
-    i = (f32) idx * eased;
-    if (i > idx) {
-    } else {
-        idx = i & ~(i >> 31);
-    }
+    i = (f32) max * eased;
+    idx = ClampIndex(i, max);
     M2C_FIELD(out, u16 *, 0) = lbl_803D4704[idx].a;
     M2C_FIELD(out, u16 *, 2) = lbl_803D4704[idx].b;
     M2C_FIELD(out, u16 *, 4) = lbl_803D4704[idx].c;
@@ -364,16 +363,17 @@ void fn_8029A500(s32 arg0, s32 arg1, s32 arg2) {
     OSRestoreInterrupts(level);
 }
 
-void fn_8029A5A0(void *arg0) {
+void fn_8029A5A0(ListHead *arg0) {
     M2C_UNK fn_8029A710(void *, s32);
-    void **head;
-    void **node;
+    void *head;
+    void *node;
 
-    node = M2C_FIELD(arg0, void ***, 8);
-    head = (void **) ((u8 *) arg0 + 8);
+    head = &arg0[0].prev + 0;
+    head = (u8 *) arg0 + 8;
+    node = arg0->prev;
     while (node != head) {
-        void **cur = node;
-        node = *node;
+        void *cur = node;
+        node = *(void **) node;
         fn_8029A710((u8 *) cur - 0xD8, 1);
     }
 }
