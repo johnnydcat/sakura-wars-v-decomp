@@ -1941,6 +1941,26 @@ void __GXPEInit(void) {
     __peReg[5] |= 0xF;
 }
 
+void fn_80313CA0(u32 arg0, u32 arg1, u32 arg2) {
+    extern void *__GXData;
+    struct {
+        u8 pad0[2];
+        u16 bpSentNot;
+        u8 pad4[0x104];
+        u32 suTs0[8];
+    } *gx;
+    u32 reg;
+
+    gx = __GXData;
+    reg = gx->suTs0[arg0];
+    reg = __rlwimi(reg, arg1, 18, 13, 13);
+    reg = __rlwimi(reg, arg2, 19, 12, 12);
+    gx->suTs0[arg0] = reg;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = gx->suTs0[arg0];
+    gx->bpSentNot = 0;
+}
+
 void fn_80313D10(u32 arg0) {
     extern void *__GXData;
     void *gx = __GXData;
@@ -2248,6 +2268,25 @@ void __GXFlushTextureState(void) {
 void fn_80316BA0(s8 *arg0){
  extern void *__GXData;
  *arg0=(M2C_FIELD(__GXData,u32 *,0x220)>>2)&1;
+}
+
+void fn_80316EE0(void *arg0, s32 arg1) {
+    extern void *__GXData;
+    void *gx = __GXData;
+
+    M2C_FIELD(gx, s32 *, 0x528) = arg1;
+    M2C_FIELD(gx, f32 *, 0x52C) = M2C_FIELD(arg0, f32 *, 0);
+    M2C_FIELD(gx, f32 *, 0x534) = M2C_FIELD(arg0, f32 *, 0x14);
+    M2C_FIELD(gx, f32 *, 0x53C) = M2C_FIELD(arg0, f32 *, 0x28);
+    M2C_FIELD(gx, f32 *, 0x540) = M2C_FIELD(arg0, f32 *, 0x2C);
+    if (arg1 == 1) {
+        M2C_FIELD(gx, f32 *, 0x530) = M2C_FIELD(arg0, f32 *, 0xC);
+        M2C_FIELD(gx, f32 *, 0x538) = M2C_FIELD(arg0, f32 *, 0x1C);
+    } else {
+        M2C_FIELD(gx, f32 *, 0x530) = M2C_FIELD(arg0, f32 *, 8);
+        M2C_FIELD(gx, f32 *, 0x538) = M2C_FIELD(arg0, f32 *, 0x18);
+    }
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 0x08000000;
 }
 
 M2C_UNK fn_80316FA0(M2C_UNK *arg0, M2C_UNK arg1) {
