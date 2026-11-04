@@ -1895,6 +1895,11 @@ void fn_80014F44(void *arg0) {
     }
 }
 
+u64 fn_800152F4(void *arg0) {
+    u64 fn_8037F8F8(void *);
+    return M2C_FIELD(arg0, u64 *, 0x1E8) | fn_8037F8F8(arg0);
+}
+
 s32 fn_80015330(void *arg0, s32 arg1) {
     s32 fn_8037F914(void *, s32);
     s16 val;
