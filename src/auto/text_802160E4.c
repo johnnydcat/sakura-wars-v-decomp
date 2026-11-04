@@ -896,6 +896,26 @@ s32 fn_8021C4B8(void *dst, void *src) {
     return (s32)dst;
 }
 
+s32 fn_8021C4E4(s32 dst, s32 src, s32 n) {
+    const u8 *p;
+    u8 *q;
+
+    p = (const u8 *)src - 1;
+    q = (u8 *)dst - 1;
+    while (*++q) {
+    }
+    q--;
+    n++;
+    while (--n) {
+        if (!(*++q = *++p)) {
+            q--;
+            break;
+        }
+    }
+    *++q = 0;
+    return dst;
+}
+
 u8 *fn_8021C6BC(u8 *str, u8 *pat) {
     u8 *s1 = str - 1;
     u32 c1;
@@ -1249,6 +1269,29 @@ f64 fn_80223970(f64 x, f64 y, s32 iy) {
 
 f64 fn_80223FFC(f64 x, f64 y) {
     *(s32 *)&x = (*(s32 *)&x & 0x7FFFFFFF) | (*(s32 *)&y & 0x80000000);
+    return x;
+}
+
+f64 fn_80224240(f64 x, s32 *eptr) {
+    extern f64 lbl_80574F28;
+    s32 hx, ix, lx;
+
+    hx = *(s32 *)&x;
+    ix = hx & 0x7FFFFFFF;
+    lx = *((s32 *)&x + 1);
+    *eptr = 0;
+    if (ix >= 0x7FF00000 || (ix | lx) == 0) {
+        return x;
+    }
+    if (ix < 0x100000) {
+        x *= lbl_80574F28;
+        hx = *(s32 *)&x;
+        ix = hx & 0x7FFFFFFF;
+        *eptr = -54;
+    }
+    *eptr += (ix >> 20) - 1022;
+    hx = (hx & 0x800FFFFF) | 0x3FE00000;
+    *(s32 *)&x = hx;
     return x;
 }
 
