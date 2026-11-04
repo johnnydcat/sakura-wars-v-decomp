@@ -225,6 +225,10 @@ static inline void SetColorBE_800511A0(s32 h, f32 *p) {
     fn_803629D4(h, color);
 }
 
+static inline s32 TestFlag_8006A878(void *p) {
+    return M2C_FIELD(p, s32 *, 4) & 0x8000;
+}
+
 static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[0] = x;
     dst[1] = y;
