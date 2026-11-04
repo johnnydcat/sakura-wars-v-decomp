@@ -3437,6 +3437,32 @@ M2C_UNK fn_8022F418(s32 arg0, s32 arg1) {
     fn_802371E8();
 }
 
+void fn_8022FC10(void) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 fn_80245E70(s32 *);
+    M2C_UNK fn_8022F8CC(u8 *);
+    extern s32 lbl_804525E8[];
+    extern u8 lbl_804525F0[];
+    s32 var_r31;
+    u8 *var_r30;
+
+    fn_802371E4();
+    if (fn_80245E70(lbl_804525E8) != 0) {
+        var_r31 = 0;
+        var_r30 = lbl_804525F0;
+        do {
+            if ((s32) *var_r30 == 1) {
+                fn_8022F8CC(var_r30);
+            }
+            var_r31 += 1;
+            var_r30 += 0x68;
+        } while (var_r31 < 0x28);
+        lbl_804525E8[0] = 0;
+    }
+    fn_802371E8();
+}
+
 void fn_8022FC94(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
