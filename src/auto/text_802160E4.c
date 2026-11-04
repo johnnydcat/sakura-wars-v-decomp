@@ -8888,6 +8888,33 @@ void fn_80254AF4(s32 *arg0, s32 arg1) {
     }
 }
 
+void fn_80254B6C(void *arg0_, s32 arg1) {
+    extern void *lbl_80471D98[];
+    s32 *arg0 = arg0_;
+    void (*temp_r12)(s32, s32);
+    s32 var_r0;
+    s32 temp_r4;
+    s32 temp_r0;
+
+    if (lbl_80471D98[arg0[1] * 2] == NULL) {
+        var_r0 = 0;
+    } else if (arg0[0] != 1) {
+        var_r0 = 0;
+    } else {
+        var_r0 = arg0[9] != 0;
+    }
+    if (var_r0 == 1) {
+        temp_r4 = arg0[2];
+        temp_r0 = arg0[9];
+        if (temp_r4 != 0) {
+            temp_r12 = M2C_FIELD(temp_r4, void (**)(s32, s32), 0x28);
+            if (temp_r12 != NULL) {
+                temp_r12(temp_r0, arg1);
+            }
+        }
+    }
+}
+
 void fn_80254BE4(s32 *arg0) {
     extern void *lbl_80471D98[];
     void (*temp_r12)(s32);
@@ -12587,22 +12614,20 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 a;
     s32 b;
     s32 sub;
-    s32 secTotal;
-    s32 frac;
 
     ms = 1000;
     ms /= arg4;
-    ticks = arg0 / arg4;
     mins = M2C_FIELD(arg1, s32 *, 0xC);
     hours = M2C_FIELD(arg1, s32 *, 8);
     secs = M2C_FIELD(arg1, s32 *, 0x10);
     a = M2C_FIELD(arg1, s32 *, 0x14);
     b = M2C_FIELD(arg1, s32 *, 0x18);
+    ticks = arg0 / arg4;
     sub = M2C_FIELD(arg1, s16 *, 0x1E);
-    frac = a + b;
+    a = a + b;
     mins = mins * 60;
-    secTotal = hours * 3600 + (secs + mins);
-    *arg2 = sub * (ms / 2) + (ticks * secTotal + frac * ms);
+    hours = hours * 3600;
+    *arg2 = sub * (ms / 2) + (ticks * (hours + (secs + mins)) + a * ms);
     *arg3 = ticks;
 }
 
@@ -15184,6 +15209,7 @@ M2C_UNK fn_8028ABDC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     void fn_80290094(s32, s32, s32 *, s32 *);
     s32 spC;
     s32 sp8;
+    u32 size;
 
     fn_80290094(arg4, arg5, &spC, &sp8);
     if (arg0 != NULL) {
@@ -15191,9 +15217,9 @@ M2C_UNK fn_8028ABDC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         M2C_FIELD(arg0, s32 *, 0xC) = arg1;
         M2C_FIELD(arg0, s32 *, 0x10) = arg2;
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
-        M2C_FIELD(arg0, s32 *, 0) = sp8;
+        M2C_FIELD(arg0, u32 *, 0) = size = sp8;
         M2C_FIELD(arg0, s32 *, 4) = spC;
-        M2C_FIELD(arg0, u32 *, 0x18) = (u32) (sp8 + 0x7FF) >> 11;
+        M2C_FIELD(arg0, u32 *, 0x18) = (size + 0x7FF) >> 11;
         M2C_FIELD(arg0, s32 *, 0x1C) = arg6;
         M2C_FIELD(arg0, s32 *, 0x20) = 0;
         M2C_FIELD(arg0, s32 *, 0x24) = 0;
