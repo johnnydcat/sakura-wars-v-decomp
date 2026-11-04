@@ -34,6 +34,34 @@ void fn_801FCCD0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
 }
 
+void fn_801FCE08(void *arg0, s32 arg1, s32 arg2) {
+    void fn_800179FC(void *, const char *, ...);
+    extern const char lbl_803C8D50[];
+    s32 i;
+
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0xE8); i++) {
+        if (arg1 == M2C_FIELD((u8 *) arg0 + i * 8, s16 *, 0xEC)) {
+            M2C_FIELD((u8 *) arg0 + i * 8, s32 *, 0xF0) = arg2;
+            return;
+        }
+    }
+    fn_800179FC(arg0, lbl_803C8D50 + 0x56, arg1, lbl_803C8D50);
+}
+
+s32 fn_801FCE64(void *arg0, s32 arg1) {
+    void fn_800179FC(void *, const char *, ...);
+    extern const char lbl_803C8D50[];
+    s32 i;
+
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0xE8); i++) {
+        if (arg1 == M2C_FIELD((u8 *) arg0 + i * 8, s16 *, 0xEC)) {
+            return M2C_FIELD((u8 *) arg0 + i * 8, s32 *, 0xF0);
+        }
+    }
+    fn_800179FC(arg0, lbl_803C8D50 + 0x56, arg1, lbl_803C8D50);
+    return 0;
+}
+
 void fn_801FCEDC(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     M2C_FIELD(arg0, f32 *, 0xB0) = farg0;
     M2C_FIELD(arg0, f32 *, 0xB4) = farg1;
