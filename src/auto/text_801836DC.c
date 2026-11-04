@@ -4024,6 +4024,7 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
     }
 }
 #pragma cplusplus reset
+#pragma use_lmw_stmw reset
 
 void fn_801B417C(void *arg0, s32 arg1) {
     M2C_UNK fn_8001AE30(void *);
