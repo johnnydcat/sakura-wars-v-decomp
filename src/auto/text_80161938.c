@@ -1715,6 +1715,7 @@ void fn_8017498C(void) {
 
 }
 
+#pragma dont_inline on
 void fn_80174990(void *arg0) {
     M2C_UNK fn_8016F840(void *, s32);
     extern void *lbl_8056FF88;
