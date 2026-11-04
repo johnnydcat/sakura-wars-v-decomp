@@ -1944,6 +1944,16 @@ void fn_800C0204(void) {
     fn_800BF56C();
 }
 
+void fn_800C1188(void *arg0, s32 arg1) {
+    void *temp = M2C_FIELD(arg0, void **, 0x34);
+
+    if (temp != NULL) {
+        fn_800BF478(temp, arg1);
+        return;
+    }
+    fn_800BF478(M2C_FIELD(arg0, void **, 0x38), arg1);
+}
+
 s32 fn_800C11A4(void *arg0) {
     M2C_UNK fn_800BF484(void *);
     s32 temp_r3;
