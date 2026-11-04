@@ -146,7 +146,7 @@ s32 fn_801E13CC(void *arg0) {
         return 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0xB8) == 6) {
-        return M2C_FIELD(arg0, s32 *, 0xBC) != 0;
+        return M2C_FIELD(arg0, u32 *, 0xBC) != 0;
     }
     return M2C_FIELD(arg0, s32 *, 0xBC) != 0;
 }
