@@ -2155,6 +2155,22 @@ s32 fn_8035DB30(void) {
     return lbl_80570954;
 }
 
+void *fn_8035DB80(void *arg0) {
+    M2C_UNK fn_8035F2E4(void *, s32);
+    extern M2C_UNK lbl_804389A0[8];
+
+    fn_8035F2E4(arg0, 0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_804389A0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x47585648;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 1;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 4) &= ~0x60000000;
+    return arg0;
+}
+
 void *fn_8035DBF4(void *arg0, s32 arg1) {
     M2C_UNK fn_8035F3D4(void *, s32);
     M2C_UNK fn_8000D810(void *);
