@@ -2135,6 +2135,42 @@ void fn_8036FED0(s32 arg0) {
     fn_80397FE8(arg0 + 0x3C);
 }
 
+PoolNode *fn_80370348(u32 arg0) {
+    extern PoolNode *lbl_80570A08;
+    extern PoolNode *lbl_80570A0C;
+    extern PoolNode *lbl_80570A10;
+    PoolNode *node;
+    PoolNode *result;
+    PoolNode *head;
+
+    node = lbl_80570A08;
+    result = NULL;
+    if (node != NULL) {
+        lbl_80570A08 = node->next;
+        result = node;
+        if (arg0 == 1) {
+            node->prev = NULL;
+            head = lbl_80570A0C;
+            node->next = head;
+            if (head != NULL) {
+                head->prev = node;
+            }
+            lbl_80570A0C = node;
+            node->state = 1;
+        } else if (arg0 == 2) {
+            node->prev = NULL;
+            head = lbl_80570A10;
+            node->next = head;
+            if (head != NULL) {
+                head->prev = node;
+            }
+            lbl_80570A10 = node;
+            node->state = 2;
+        }
+    }
+    return result;
+}
+
 void fn_803703D0(PoolNode *node) {
     extern PoolNode *lbl_80570A08;
     extern PoolNode *lbl_80570A0C;
