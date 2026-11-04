@@ -2843,6 +2843,18 @@ void fn_801A94AC(void *arg0, s32 arg1) {
     }
 }
 
+void fn_801A9764(void *arg0, void *arg1) {
+    M2C_UNK fn_801A9790(void *, void *, s32);
+    s32 state;
+
+    if (M2C_FIELD(arg1, s32 *, 0xA8) & 1) {
+        state = M2C_FIELD(arg1, s32 *, 0x3B4);
+        if (state == 0 || state == 3) {
+            fn_801A9790(arg0, arg1, 1);
+        }
+    }
+}
+
 void fn_801AB02C(void) {
     M2C_UNK fn_801AA2C8();
     fn_801AA2C8();
