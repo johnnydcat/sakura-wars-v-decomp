@@ -7694,6 +7694,34 @@ s32 fn_803ABC88(void) {
     return 0;
 }
 
+void fn_803ABC90(s32 arg0) {
+    s32 fn_803ABD60(void *);
+    void *owner;
+    s32 next;
+
+    owner = M2C_FIELD(arg0, void **, 0x30);
+    while (arg0 != 0) {
+        M2C_FIELD(owner, s32 *, 0x1C)++;
+        if ((M2C_FIELD(arg0, u32 *, 0x18) & 0x80000000) == 0) {
+            if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
+                fn_803ABC90(M2C_FIELD(arg0, s32 *, 0x20));
+            }
+            arg0 = M2C_FIELD(arg0, s32 *, 0x24);
+        } else {
+            next = M2C_FIELD(arg0, s32 *, 0x24);
+            if (fn_803ABD60((void *) arg0) != 0) {
+                if ((M2C_FIELD(arg0, u32 *, 0x18) & 0x80000000) == 0) {
+                    M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(s32), 0x34)(arg0);
+                }
+                if (arg0 != 0) {
+                    M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(s32, s32), 8)(arg0, 1);
+                }
+            }
+            arg0 = next;
+        }
+    }
+}
+
 #pragma push
 #pragma auto_inline off
 #pragma cplusplus on
@@ -7714,58 +7742,50 @@ extern "C" s32 fn_803ABD60(void *arg0) {
 }
 
 M2C_UNK fn_803ABDD8(s32 arg0) {
-    typedef struct Node {
-        u8 pad0[0x10];
-        void (**vtbl)(struct Node *);
-        u8 pad14[4];
-        u32 flags;
-        u8 pad1C[4];
-        s32 child;
-        struct Node *next;
-        u8 pad28[8];
-        s32 *counters;
-    } Node;
-    Node *root = (Node *) arg0;
-    Node *node;
-    s32 run;
-
-    for (node = root; node != NULL; node = node->next) {
-        root->counters[7]++;
-        if (!(node->flags & 0x80000000)) {
-            run = (node->flags & 0x08000000) == 0;
-            if (run) {
-                node->vtbl[3](node);
-            }
-            if (node->child != 0 && !(node->flags & 0x80800000)) {
-                fn_803ABDD8(node->child);
-            }
-            if (run && !(node->flags & 0x80000000)) {
-                node->vtbl[4](node);
-            }
-        }
-    }
-}
-
-void fn_803ABEA8(void *arg0) {
     void *node;
     s32 visible;
     u32 flags;
     s32 *counter;
 
-    for (node = arg0; node != NULL; node = M2C_FIELD(node, void **, 0x24)) {
+    for (node = (void *) arg0; node != NULL; node = M2C_FIELD(node, void **, 0x24)) {
+        counter = M2C_FIELD(arg0, s32 **, 0x30);
+        counter[7]++;
+        flags = M2C_FIELD(node, u32 *, 0x18);
+        if ((flags & 0x80000000) == 0) {
+            visible = (flags & 0x08000000) == 0;
+            if (visible) {
+                ((void (*)(void *)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0xC))(node);
+            }
+            if (M2C_FIELD(node, void **, 0x20) != NULL && (M2C_FIELD(node, u32 *, 0x18) & 0x80800000) == 0) {
+                fn_803ABDD8((s32) M2C_FIELD(node, void **, 0x20));
+            }
+            if (visible && (M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
+                ((void (*)(void *)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0x10))(node);
+            }
+        }
+    }
+}
+
+extern "C" void fn_803ABEA8(s32 arg0) {
+    s32 node;
+    s32 visible;
+    u32 flags;
+    s32 *counter;
+
+    for (node = arg0; node != 0; node = M2C_FIELD(node, s32 *, 0x24)) {
         counter = M2C_FIELD(arg0, s32 **, 0x30);
         counter[7]++;
         flags = M2C_FIELD(node, u32 *, 0x18);
         if ((flags & 0x80000000) == 0) {
             visible = (flags & 0x04000000) == 0;
             if (visible) {
-                ((void (*)(void *)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0x14))(node);
+                ((void (*)(s32)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0x14))(node);
             }
-            if (M2C_FIELD(node, void **, 0x20) != NULL && (M2C_FIELD(node, u32 *, 0x18) & 0x80400000) == 0) {
-                fn_803ABEA8(M2C_FIELD(node, void **, 0x20));
+            if (M2C_FIELD(node, s32 *, 0x20) != 0 && (M2C_FIELD(node, u32 *, 0x18) & 0x80400000) == 0) {
+                fn_803ABEA8(M2C_FIELD(node, s32 *, 0x20));
             }
             if (visible && (M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
-                ((void (*)(void *)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0x18))(node);
+                ((void (*)(s32)) M2C_FIELD(M2C_FIELD(node, void **, 0x10), void **, 0x18))(node);
             }
         }
     }
@@ -7773,6 +7793,31 @@ void fn_803ABEA8(void *arg0) {
 
 #pragma cplusplus reset
 #pragma pop
+
+M2C_UNK fn_803AC078(s32 arg0) {
+    s32 node;
+    s32 counter;
+    s32 flags;
+    s32 active;
+
+    for (node = arg0; node != 0; node = M2C_FIELD(node, s32 *, 0x24)) {
+        counter = M2C_FIELD(arg0, s32 *, 0x30);
+        M2C_FIELD(counter, s32 *, 0x1C) += 1;
+        flags = M2C_FIELD(node, s32 *, 0x18);
+        if (!(flags & 0x80000000)) {
+            active = (flags & 0x02000000) == 0;
+            if (active) {
+                (*M2C_FIELD(M2C_FIELD(node, s32 *, 0x10), void (**)(s32), 0x24))(node);
+            }
+            if (M2C_FIELD(node, s32 *, 0x20) != 0 && !(M2C_FIELD(node, s32 *, 0x18) & 0x80100000)) {
+                fn_803AC078(M2C_FIELD(node, s32 *, 0x20));
+            }
+            if (active && !(M2C_FIELD(node, s32 *, 0x18) & 0x80000000)) {
+                (*M2C_FIELD(M2C_FIELD(node, s32 *, 0x10), void (**)(s32), 0x28))(node);
+            }
+        }
+    }
+}
 
 void fn_803AC2D4(s32 *out, s32 *src, s32 size) {
     s32 fn_803ACD98();
