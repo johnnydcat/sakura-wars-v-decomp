@@ -386,6 +386,24 @@ void fn_801E2B7C(void *arg0) {
     }
 }
 
+void fn_801E3F30(void *arg0, M2C_UNK *arg1) {
+    M2C_FIELD(arg0, f32 *, 0x50) = 0.4f * M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(arg0, f32 *, 0x54) = 20.0f;
+    M2C_FIELD(arg0, f32 *, 0x58) = 0.8f * M2C_FIELD(arg1, f32 *, 8) + 70.0f;
+    if (M2C_FIELD(arg0, f32 *, 0x58) > 130.0f) {
+        M2C_FIELD(arg0, f32 *, 0x58) = 130.0f;
+    }
+    if (M2C_FIELD(arg0, f32 *, 0x58) < -75.0f) {
+        M2C_FIELD(arg0, f32 *, 0x58) = -75.0f;
+    }
+    M2C_FIELD(arg0, f32 *, 0x60) = 0.7f * M2C_FIELD(arg1, f32 *, 0);
+    M2C_FIELD(arg0, f32 *, 0x64) = 20.0f;
+    M2C_FIELD(arg0, f32 *, 0x68) = M2C_FIELD(arg1, f32 *, 8);
+    if (M2C_FIELD(arg0, f32 *, 0x68) > M2C_FIELD(arg0, f32 *, 0x58)) {
+        M2C_FIELD(arg0, f32 *, 0x68) = M2C_FIELD(arg0, f32 *, 0x58) - 10.0f;
+    }
+}
+
 void *fn_801E40BC(void *arg0, s32 arg1) {
     void *fn_8000D760(s32);
     void fn_80354900(u64);
