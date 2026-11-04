@@ -4985,6 +4985,12 @@ void fn_8003417C(void *arg0) {
     }
 }
 
+void fn_800343C8(void *arg0, u32 arg1, f32 farg0) {
+    if (arg1 < 8U) {
+        M2C_FIELD((s8 *) arg0 + arg1 * 4, f32 *, 0x30) += farg0;
+    }
+}
+
 void *fn_8003447C(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
