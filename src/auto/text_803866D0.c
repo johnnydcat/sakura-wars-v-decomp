@@ -92,24 +92,20 @@ void fn_8038810C(f32 *arg0, f32 *arg1) {
     arg0[2] = z;
 }
 
-static inline void fn_803926BC_set(void *arg0, const void *arg1) {
-    f32 d;
-    f32 c;
-    f32 b;
-    f32 a;
+static inline void fn_803926BC_store(void *arg0, f32 a, f32 b, f32 c, f32 d) {
+    M2C_FIELD(arg0, f32 *, 0xC4) = a;
+    M2C_FIELD(arg0, f32 *, 0xC8) = b;
+    M2C_FIELD(arg0, f32 *, 0xCC) = c;
+    M2C_FIELD(arg0, f32 *, 0xD0) = d;
+    M2C_FIELD(arg0, s32 *, 0x110) = 1;
+}
 
+static inline void fn_803926BC_set(void *arg0, const void *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    a = M2C_FIELD(arg1, f32 *, 0);
-    b = M2C_FIELD(arg1, f32 *, 4);
-    c = M2C_FIELD(arg1, f32 *, 8);
-    d = M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0xD0) = d;
-    M2C_FIELD(arg0, f32 *, 0xCC) = c;
-    M2C_FIELD(arg0, f32 *, 0xC8) = b;
-    M2C_FIELD(arg0, f32 *, 0xC4) = a;
-    M2C_FIELD(arg0, s32 *, 0x110) = 1;
+    fn_803926BC_store(arg0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4),
+                      M2C_FIELD(arg1, f32 *, 8), M2C_FIELD(arg1, f32 *, 0xC));
 }
 
 void fn_80388134(void *arg0, const void *arg1) {
@@ -300,6 +296,34 @@ void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
 void fn_80388B9C(s32 arg0) {
     extern s32 lbl_80570AE8;
     lbl_80570AE8 = arg0;
+}
+
+void fn_80388BF0(s32 arg0, u32 arg1) {
+    M2C_UNK memset(M2C_UNK, s32, M2C_UNK);
+    s32 fn_803AA9C0(void);
+    extern s32 lbl_8056D5F0[];
+    s32 temp_r3;
+    s32 temp_r5;
+    u32 temp_r6;
+    u32 temp_r7;
+    s32 temp_r0;
+
+    memset((M2C_UNK) lbl_8056D5F0, 0, 0x30);
+    lbl_8056D5F0[11] = arg1;
+    temp_r3 = fn_803AA9C0();
+    temp_r7 = arg1 - temp_r3;
+    temp_r5 = arg0 + temp_r3;
+    temp_r6 = temp_r7 >> 1;
+    temp_r0 = temp_r5 + temp_r6;
+    lbl_8056D5F0[9] = temp_r3;
+    lbl_8056D5F0[8] = arg0;
+    lbl_8056D5F0[2] = temp_r6;
+    lbl_8056D5F0[1] = temp_r5;
+    lbl_8056D5F0[5] = 0;
+    lbl_8056D5F0[4] = temp_r7 - temp_r6;
+    lbl_8056D5F0[3] = temp_r0;
+    lbl_8056D5F0[6] = temp_r5;
+    lbl_8056D5F0[7] = temp_r0;
 }
 
 #pragma push
