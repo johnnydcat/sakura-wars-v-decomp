@@ -930,7 +930,7 @@ s32 fn_800A84D0(void *arg0, s32 arg1, s32 arg2) {
     void fn_800A809C(void *, void *);
     extern void *lbl_8056FE40;
 
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x80000000) {
+    if (taskIsActive(arg0)) {
         return 0;
     }
     if (lbl_8056FE40 == NULL) {
@@ -2002,6 +2002,20 @@ void fn_800B378C(s32 arg0) {
     lbl_8056FE6C = 1;
 }
 
+void *fn_800B3900(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_8000D868(void *, s32);
+    extern M2C_UNK lbl_803EC3E8[4];
+
+    fn_8000D868(arg0, 0);
+    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC3E8;
+    M2C_FIELD(arg0, s32 *, 0) = 0x54434D47;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    M2C_FIELD(arg0, s32 *, 0x24) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x28) = arg3;
+    return arg0;
+}
+
 void fn_800B3988(void *arg0) {
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg0, s32 *, 0x28));
@@ -2153,6 +2167,41 @@ void fn_800B4568(void *arg0, u32 arg1) {
         }
     }
     M2C_FIELD(arg0, s32 **, 0x24)[(u8) arg1] = 0;
+}
+
+void fn_800B4614(void *arg0, u32 arg1, s32 arg2) {
+    typedef struct {
+        s32 unk0;
+        u8 pad4[4];
+        u8 unk8;
+        s8 unk9;
+        u8 padA[2];
+    } Entry;
+    typedef struct {
+        s32 unk0;
+        Entry *unk4;
+        u8 unk8;
+        u8 unk9;
+        u8 padA[2];
+    } Group;
+    u32 i;
+    u32 j;
+
+    if (arg2 == 0) {
+        return;
+    }
+    for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), u32 *, 8); i++) {
+        Group *g = &M2C_FIELD(arg0, Group **, 0x1C)[i];
+
+        for (j = 0; j < g->unk9; j++) {
+            Entry *e = &g->unk4[j];
+
+            if (arg1 == e->unk8 && e->unk9 >= 0) {
+                e->unk0 = arg2;
+            }
+        }
+    }
+    M2C_FIELD(arg0, s32 **, 0x20)[(u8) arg1] = arg2;
 }
 
 s32 fn_800B4718(s32 arg0) {
