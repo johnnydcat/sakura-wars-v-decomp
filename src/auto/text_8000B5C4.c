@@ -1979,6 +1979,11 @@ void fn_800173D4(void) {
     }
 }
 
+void fn_8001741C(void) {
+    lbl_8056EC78 = 0;
+    lbl_8056FD48 += 1;
+}
+
 s32 fn_80017434(void) {
     extern s32 lbl_8056EC78;
     return lbl_8056EC78;
