@@ -188,6 +188,17 @@ void fn_802011F4(s32 arg0) {
     }
 }
 
+void fn_80201234(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_801E4380(void *, s32);
+    void *obj;
+
+    obj = fn_8001787C(0x564);
+    if (obj != NULL) {
+        fn_801E4380(obj, arg0);
+    }
+}
+
 void fn_80202218(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80201DD0(void *, s32);
