@@ -2222,6 +2222,18 @@ s32 fn_8035B3E0(void) {
     return lbl_805708A4;
 }
 
+void *fn_8035B3F0(void) {
+    extern u8 lbl_804FA780[];
+    extern void *lbl_805708AC;
+    extern s32 lbl_805708B0;
+    u8 *entry;
+
+    entry = lbl_804FA780 + (lbl_805708B0 << 7);
+    lbl_805708B0 = (lbl_805708B0 + 1) & 1;
+    lbl_805708AC = lbl_804FA780 + (lbl_805708B0 << 7);
+    return entry;
+}
+
 void fn_8035BDE0(void) {
     extern u8 lbl_804FA780[];
     extern u8 lbl_804359C0[];
