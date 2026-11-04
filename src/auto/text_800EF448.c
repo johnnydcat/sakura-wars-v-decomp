@@ -13996,6 +13996,29 @@ void fn_80147848(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xF7FFFFFF);
 }
 
+void *fn_801478F4(void *arg0, s32 arg1) {
+    void *fn_801C7EB0(s32, s32, void *);
+    void *p = M2C_FIELD(arg0, void **, 0x28);
+    void *node;
+    void *cur;
+    void *next;
+
+    node = fn_801C7EB0(M2C_FIELD(p, s32 *, 0x468), arg1, p);
+    if (node == NULL) {
+        return NULL;
+    }
+    cur = M2C_FIELD(arg0, void **, 0x2C);
+    if (cur == NULL) {
+        M2C_FIELD(arg0, void **, 0x2C) = node;
+        return node;
+    }
+    while ((next = M2C_FIELD(cur, void **, 0x28)) != NULL) {
+        cur = next;
+    }
+    M2C_FIELD(cur, void **, 0x28) = node;
+    return node;
+}
+
 void fn_80147964(s32 arg0) {
     M2C_UNK fn_801476A0(s32);
     fn_801476A0(arg0 - 0x14);
