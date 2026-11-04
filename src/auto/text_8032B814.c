@@ -41,7 +41,7 @@ struct Base8032B814 {
     virtual void fn70(s32, s32, u16);
 };
 extern "C" void *fn_803427D0(s32, u32);
-extern "C" u16 fn_80220720(s32);
+extern "C" s32 fn_80220720(s32);
 #pragma cplusplus off
 
 void *fn_8032B820(void *arg0, s32 arg1) {
@@ -97,14 +97,11 @@ void fn_8032C960(void *arg0) {
     }
 }
 
-void fn_8032C9B0(void **arg0, s32 arg1, s32 arg2) {
-    u16 fn_80220720(s32);
-    u16 id;
-
-    id = fn_80220720(arg1);
-    M2C_FIELD(*arg0, M2C_UNK (**)(void **, s32, s32, u16), 0x70)(arg0, arg1, arg2, id);
+#pragma cplusplus on
+extern "C" void fn_8032C9B0(Base8032B814 *arg0, s32 arg1, s32 arg2) {
+    arg0->fn70(arg1, arg2, fn_80220720(arg1));
 }
-
+#pragma cplusplus off
 void *fn_8032CAF0(void *arg0, s32 arg1) {
     void fn_8000D810(void);
 
