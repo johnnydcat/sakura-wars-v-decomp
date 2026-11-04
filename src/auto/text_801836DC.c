@@ -2443,6 +2443,27 @@ void *fn_8019ADFC(void *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+#pragma dont_inline on
+void fn_8019AE68(s32 arg0, s32 arg1) {
+    extern s32 lbl_8056FF74;
+
+    switch (arg1) {
+    case 0x57:
+        lbl_8056FF74 = 1;
+        break;
+    case 0x5B:
+        lbl_8056FF74 = 0;
+        break;
+    case 4:
+        lbl_8056FF74 = 2;
+        break;
+    case 5:
+        lbl_8056FF74 = 0;
+        break;
+    }
+}
+#pragma dont_inline off
+
 void fn_8019AEBC(s32 arg0) {
     extern s32 lbl_8056FF74;
     lbl_8056FF74 = arg0;
