@@ -1662,6 +1662,22 @@ void fn_8023EFA8(s32 arg0, s32 arg1) {
     lbl_804552C0[0] = arg1;
 }
 
+s32 fn_8023FB1C(void *arg0) {
+    extern s32 lbl_804552BC[8];
+    extern s32 lbl_804552C0[8];
+    extern u8 lbl_803CD380[];
+    void (*cb)(s32, u8 *, s32);
+
+    if (arg0 == NULL) {
+        cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
+        if (cb != NULL) {
+            cb(lbl_804552C0[0], lbl_803CD380 + 0x118, 0);
+        }
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x20);
+}
+
 s32 fn_8023FB7C(void) {
     u32 fn_803039D0();
     return (fn_803039D0() >> 0x1FU) ^ 1;
@@ -1688,6 +1704,25 @@ void fn_8023FBB4(s32 arg0, s32 arg1) {
     }
     lbl_80456378[0] = arg0;
     lbl_8045637C[0] = arg1;
+}
+
+void fn_8023FCAC(void) {
+    void fn_80240C10(void *);
+    void fn_80240C14(void *);
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_803CD5A8;
+    extern s32 lbl_80456480[];
+    extern u8 lbl_80456488[];
+    s32 lock[2];
+    s32 unused = lbl_803CD5A8;
+
+    fn_80240C10(lock);
+    if (lbl_80456480[0] == 0) {
+        memset(lbl_80456488, 0, 0x4700);
+        fn_8023FBB4(0, 0);
+    }
+    lbl_80456480[0]++;
+    fn_80240C14(lock);
 }
 
 s32 fn_80240154(s32 arg0) {
@@ -2513,6 +2548,17 @@ s32 fn_8025493C(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x28)), s32 *, 0x5FC);
 }
 
+void fn_80255130(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_8025511C(void *, s32);
+    M2C_UNK fn_80252AF8();
+    M2C_UNK fn_80254CD4(s32, s32, s32, s32, s32);
+    extern u8 lbl_804136F0[];
+
+    fn_8025511C(lbl_804136F0, 1);
+    fn_80252AF8(arg0);
+    fn_80254CD4(arg0, 1, arg1, arg2, arg3);
+}
+
 void fn_802551AC(s32 arg0) {
     M2C_UNK fn_80252AF8();
     M2C_UNK fn_80254F70(s32);
@@ -2538,6 +2584,27 @@ void fn_802551F8(void) {
 void fn_802551FC(void) {
     M2C_UNK fn_8022CEE0();
     fn_8022CEE0();
+}
+
+s32 fn_80255200(s32 *arg0, s32 *arg1, s32 *arg2) {
+    *arg0 = 0x291E4;
+    *arg1 = 0x34BC;
+    *arg2 = 0x800;
+    return *arg0 + 0x800 + *arg1;
+}
+
+s32 fn_80255230(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8024E658(s32, ...);
+    M2C_UNK fn_80238474(s32, s32, s32);
+    extern const u8 lbl_803D1190[];
+    s32 temp_r3 = fn_80230104(2, arg0, arg1 - 0x2000);
+
+    if (temp_r3 == 0) {
+        fn_8024E658((s32) lbl_803D1190);
+        return 0;
+    }
+    fn_80238474(temp_r3, arg1 + arg0 - 0x2000, 0x2000);
+    return temp_r3;
 }
 
 void fn_802552B4(void) {
