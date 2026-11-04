@@ -4281,6 +4281,16 @@ void *fn_80103B7C(void *arg0) {
     return arg0;
 }
 
+void fn_80103BE0(void *arg0) {
+    M2C_UNK fn_8018CC3C();
+    u32 i;
+
+    fn_8018CC3C(arg0);
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x8C); i++) {
+        M2C_FIELD(M2C_FIELD(arg0, void ***, 0x88)[i], u32 *, 0xB0) &= ~1;
+    }
+}
+
 void *fn_80103E70(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
