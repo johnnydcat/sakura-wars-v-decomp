@@ -727,6 +727,20 @@ void fn_803587A0(void) {
     fn_803545C0(Control_804EF140);
 }
 
+s8 fn_80358D10(void) {
+    s32 fn_803584D0(s8 *, M2C_UNK);
+    s8 sp8;
+
+    if (fn_803584D0(&sp8, 5) == 0) {
+        sp8 = 0;
+    } else if (sp8 < -0x20) {
+        sp8 = -0x20;
+    } else if (sp8 > 0x20) {
+        sp8 = 0x20;
+    }
+    return sp8 & ~1;
+}
+
 u8 fn_80358E10(void) {
     s32 fn_803583F0(u8 *, M2C_UNK);
     u8 sp8;
