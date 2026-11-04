@@ -744,8 +744,8 @@ s32 TRKGetNextEvent(void *arg0) {
 
     if (lbl_8044C578[0] > 0) {
         fn_80224EF0(arg0, (u8 *) lbl_8044C578 + lbl_8044C578[1] * 0xC + 8, 0xC);
-        lbl_8044C578[1]++;
         lbl_8044C578[0]--;
+        lbl_8044C578[1]++;
         if (lbl_8044C578[1] == 2) {
             lbl_8044C578[1] = 0;
         }
