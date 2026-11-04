@@ -172,9 +172,10 @@ void fn_800A3B60(void *arg0) {
     fn_8009A498(M2C_FIELD(arg0, s32 *, 0x48));
 }
 
+#pragma use_lmw_stmw on
 void fn_800A3FE8(void) {
     s32 fn_800A6B18(void);
-    s32 fn_800A31C0();
+    s32 fn_800A31C0(s32, s32);
     void fn_800A3304(s32, s32, s32, void *);
     void fn_8037D0E8(void *, s32);
     struct {
@@ -184,8 +185,6 @@ void fn_800A3FE8(void) {
         s32 unk10;
         s32 pad14[3];
     } entry;
-    void **ref;
-    s32 zero;
     s32 count;
     s32 i;
     s32 obj;
@@ -195,20 +194,20 @@ void fn_800A3FE8(void) {
         count = fn_800A31C0(obj, 4);
         i = 0;
         if (count > 0) {
-            ref = &entry.unk4;
-            zero = 0;
-            do {
-                entry.unk4 = (void *) zero;
-                entry.unk0 = zero;
-                entry.unk10 = zero;
+            for (; i < count; i++) {
+                void **ref = &entry.unk4;
+                void *ptr;
+
+                entry.unk4 = NULL;
+                entry.unk0 = 0;
+                entry.unk10 = 0;
                 fn_800A3304(obj, 4, i, &entry);
-                if (ref != NULL && *ref != NULL) {
-                    if (--M2C_FIELD(*ref, s32 *, 8) == 0) {
-                        fn_8037D0E8(*ref, 0);
+                if (ref != NULL && (ptr = *ref) != NULL) {
+                    if (--M2C_FIELD(ptr, s32 *, 8) == 0) {
+                        fn_8037D0E8(ptr, 0);
                     }
                 }
-                i++;
-            } while (i < count);
+            }
         }
     }
 }
@@ -267,11 +266,11 @@ void *fn_800A414C(void *arg0) {
     u32 x;
 
     temp_r3 = fn_800A4198(arg0);
-    if (temp_r3 == NULL) {
-        return NULL;
+    if (temp_r3 != NULL) {
+        x = M2C_FIELD(temp_r3, u32 *, 8);
+        return (u8 *) temp_r3 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
     }
-    x = M2C_FIELD(temp_r3, u32 *, 8);
-    return (u8 *) temp_r3 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
+    return NULL;
 }
 
 void *fn_800A4198(void *arg0) {
