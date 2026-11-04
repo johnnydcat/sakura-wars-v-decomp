@@ -55,7 +55,7 @@ void *fn_801FF218(void *arg0, M2C_UNK arg1) {
 void *fn_801FF270(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void fn_801FF2E8();
+    void fn_801FF2E8(void *, void *);
     extern M2C_UNK lbl_80409F30[14];
 
     if (arg0 != NULL) {
@@ -73,12 +73,17 @@ void fn_801FF2DC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
 }
 
-void fn_801FF2E8(VOwner *arg0) {
-    if (arg0->child != NULL) {
-        VObject_destroy(arg0->child);
-        arg0->child = NULL;
+#pragma cplusplus on
+extern "C" void fn_801FF2E8(void *arg0, void *) {
+    VChild *child;
+
+    child = M2C_FIELD(arg0, VChild **, 0x94);
+    if (child != NULL) {
+        child->destroy();
+        M2C_FIELD(arg0, void **, 0x94) = NULL;
     }
 }
+#pragma cplusplus off
 
 void fn_801FF338(void *arg0) {
     void fn_8009429C(void *, s32 *);
