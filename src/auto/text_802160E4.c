@@ -2518,6 +2518,12 @@ s32 fn_802551E0(void) {
     return 0x2CEA0;
 }
 
+void fn_802551EC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80254834(s32, s32, s32);
+
+    fn_80254834(arg0, 1, arg1);
+}
+
 void fn_802551F8(void) {
     M2C_UNK fn_8022CDB0();
     fn_8022CDB0();
