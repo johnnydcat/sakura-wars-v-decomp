@@ -3312,8 +3312,8 @@ void fn_8039ACBC(s32 arg0) {
     extern u8 lbl_8056E008[720];
     extern u8 lbl_8056EAF0[720];
     extern s32 lbl_80570BB4;
-    s32 *p = (s32 *) lbl_8056E008;
     s32 *q;
+    s32 *p = (s32 *) lbl_8056E008;
     s32 zero;
 
     fn_8039B318();
@@ -4526,6 +4526,41 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
         arg1 = arg2;
     }
     return arg1;
+}
+
+f32 fn_8039ECE0(void *arg0, s32 arg1) {
+    extern f32 lbl_80575B98;
+    u16 raw;
+    union {
+        u32 i;
+        f32 f;
+    } out;
+    f32 fv;
+    s32 v;
+
+    switch (M2C_FIELD(arg0, u8 *, 1)) {
+    case 2:
+        raw = M2C_FIELD(arg0, u16 **, 0xC)[arg1];
+        v = (u16) __lhbrx(&raw, 0);
+        if (v & 0x8000) {
+            v |= 0xFFFF8000;
+        }
+        break;
+    case 1:
+        fv = M2C_FIELD(arg0, f32 **, 0xC)[arg1];
+        out.i = __lwbrx(&fv, 0);
+        return out.f;
+    case 3:
+        v = M2C_FIELD(arg0, u8 **, 0xC)[arg1];
+        if (v & 0x80) {
+            v |= 0xFFFFFF80;
+        }
+        break;
+    default:
+        v = 0;
+        break;
+    }
+    return lbl_80575B98 * (f32) (v << (0xF - M2C_FIELD(arg0, s8 *, 2)));
 }
 
 void fn_8039F0B8(void) {
