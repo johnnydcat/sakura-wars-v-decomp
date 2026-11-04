@@ -770,6 +770,34 @@ void *fn_8009D2B8(void *arg0) {
     return arg0;
 }
 
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8000D82C(s32);
+extern "C" void *fn_8009D308(void *arg0, s32 arg1) {
+    s32 i;
+    s32 zero;
+
+    if (arg0 != NULL) {
+        zero = 0;
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 4); i++) {
+            if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0) + i * 0x54, ScrObj **, 0x50) != NULL) {
+                delete M2C_FIELD(M2C_FIELD(arg0, u8 **, 0) + i * 0x54, ScrObj **, 0x50);
+                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0) + i * 0x54, s32 *, 0x50) = zero;
+            }
+        }
+        if (M2C_FIELD(arg0, s32 *, 0) != 0) {
+            fn_8000D82C(M2C_FIELD(arg0, s32 *, 0));
+            M2C_FIELD(arg0, s32 *, 0) = 0;
+        }
+        if (arg1 > 0) {
+            ((void (*)(void *)) fn_8000D810)(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
 void fn_8009D7EC(void) {
 
 }
