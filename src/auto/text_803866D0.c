@@ -722,18 +722,17 @@ f32 fn_8038F944(void *arg0) {
 }
 
 void fn_8038F950(void *arg0, f32 farg0) {
-    f32 *row;
+    typedef struct { u8 pad[0x38]; f32 m[6][9]; } Grid;
+    Grid *grid = arg0;
     s32 i;
     s32 j;
 
-    row = (f32 *)((u8 *)arg0 + 0x38);
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 9; j++) {
-            if (row != NULL) {
-                row[j] = farg0;
+            if (grid->m[i] != NULL) {
+                grid->m[i][j] = farg0;
             }
         }
-        row += 9;
     }
 }
 
@@ -2158,9 +2157,15 @@ void fn_8039E2BC(s32 arg0, s32 arg1) {
     f32 b;
     f32 c;
 
-    a = v[0] * m[0] + v[1] * m[1] + v[2] * m[2];
-    b = v[0] * m[4] + v[1] * m[5] + v[2] * m[6];
-    c = v[0] * m[8] + v[1] * m[9] + v[2] * m[10];
+    a = v[1] * m[1];
+    b = v[1] * m[5];
+    c = v[1] * m[9];
+    a = v[0] * m[0] + a;
+    b = v[0] * m[4] + b;
+    c = v[0] * m[8] + c;
+    a = v[2] * m[2] + a;
+    b = v[2] * m[6] + b;
+    c = v[2] * m[10] + c;
     m[3] += a;
     m[7] += b;
     m[11] += c;
@@ -4118,14 +4123,16 @@ s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
     count = M2C_FIELD(arg1, s32 *, 8);
     if (count > 1) {
         data = (u8 *) arg1 + 0xC;
-        M2C_FIELD(arg1, s32 *, 8) = count - 1;
-        size = M2C_FIELD(arg1, s32 *, 4);
-        if (data == NULL || size <= 0) {
+        arg2 = count - 1;
+        M2C_FIELD(arg1, s32 *, 8) = arg2;
+        arg2 = M2C_FIELD(arg1, s32 *, 4);
+        if (data == NULL || arg2 <= 0) {
             return 0;
         }
-        return fn_803ACD98(arg0, data, size);
+        return fn_803ACD98(arg0, data, arg2);
+    } else {
+        return fn_803ACE58(arg0, arg1, arg2);
     }
-    return fn_803ACE58(arg0, arg1, arg2);
 }
 
 void fn_803AD000(void *arg0) {
