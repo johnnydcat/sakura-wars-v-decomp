@@ -1,6 +1,11 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 
+static inline s32 GetPriority(void *obj) {
+    s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
+    return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
+}
+
 static inline void initListNode(void *node) {
     void *head;
 
