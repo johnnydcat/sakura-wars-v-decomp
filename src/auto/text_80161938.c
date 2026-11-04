@@ -1431,8 +1431,8 @@ void fn_80170BC4(void *arg0, void *arg1) {
     void fn_801718B8(void *, void *, void *, void *);
     void fn_80172034(void *, void *, void *, void *);
     void fn_801723EC(void *, void *, void *, void *);
-    f32 sp8[4];
     f32 sp18[4];
+    f32 sp8[4];
     s32 flags;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
