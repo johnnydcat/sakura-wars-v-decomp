@@ -2365,6 +2365,18 @@ void fn_80399D94(void) {
     *(struct Mat *)(lbl_8056DF70 + 0x38) = *(struct Mat *)lbl_8056EA30;
 }
 
+void fn_80399E34(void) {
+    extern u8 lbl_8056DF70[];
+    extern u8 lbl_8056EA30[48];
+    extern s32 lbl_8056FB10;
+    struct Mat {
+        s32 m[12];
+    };
+
+    *(struct Mat *)lbl_8056EA30 = *(struct Mat *)(lbl_8056DF70 + 0x38);
+    lbl_8056FB10 = -1;
+}
+
 #pragma dont_inline off
 
 M2C_UNK fn_80399ECC(s32 arg0) {
@@ -5673,13 +5685,15 @@ s32 fn_803A8CBC(void *arg0) {
 void fn_803A8CD8(void *arg0, const void *arg1) {
     u16 spA;
     u16 sp8;
+    u16 b;
 
     spA = M2C_FIELD(arg1, const u16 *, 0);
     M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg1, const s32 *, 4);
     M2C_FIELD(arg0, s32 *, 8) = M2C_FIELD(arg1, const s32 *, 8);
     M2C_FIELD(arg0, s32 *, 0xC) = M2C_FIELD(arg1, const s32 *, 0xC);
-    sp8 = M2C_FIELD(arg1, const u16 *, 2);
+    b = M2C_FIELD(arg1, const u16 *, 2);
     M2C_FIELD(arg0, s16 *, 0) = __lhbrx(&spA, 0);
+    sp8 = b;
     M2C_FIELD(arg0, s16 *, 2) = __lhbrx(&sp8, 0);
 }
 
