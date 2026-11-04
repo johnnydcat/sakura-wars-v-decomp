@@ -35,7 +35,7 @@ void *fn_8007F8AC(void *arg0, u32 arg1) {
     return NULL;
 }
 
-void *fn_8007F920(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
+void *fn_8007F920(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);
     void *node;
