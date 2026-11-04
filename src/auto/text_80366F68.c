@@ -3322,6 +3322,26 @@ void fn_803700CC(void *arg0, void *arg1, s32 arg2, f32 farg0) {
         fn_80396A94(arg1, ((LazyMesh *) arg0)->unk3C, ((LazyMesh *) arg0)->unk78, arg2, farg0);
     }
 }
+
+void fn_8037027C(void) {
+    extern PoolNode lbl_8050D280[];
+    extern PoolNode *lbl_80570A08;
+    extern PoolNode *lbl_80570A0C;
+    extern PoolNode *lbl_80570A10;
+    s32 i;
+
+    lbl_80570A0C = NULL;
+    lbl_80570A10 = NULL;
+    lbl_80570A08 = NULL;
+    for (i = 0; i < 32; i++) {
+        lbl_8050D280[i].unk0 = 0;
+        lbl_8050D280[i].state = 0;
+        lbl_8050D280[i].unk4 = 0;
+        lbl_8050D280[i].next = NULL;
+        lbl_8050D280[i].prev = NULL;
+    }
+}
+
 PoolNode *fn_80370348(u32 arg0) {
     extern PoolNode *lbl_80570A08;
     extern PoolNode *lbl_80570A0C;
