@@ -705,7 +705,7 @@ void fn_80174CD8(void *arg0) {
 }
 
 void fn_80174D80(void) {
-    M2C_UNK fn_8016FB80(M2C_UNK);
+    void fn_8016FB80(M2C_UNK);
     fn_8016FB80(1);
 }
 
