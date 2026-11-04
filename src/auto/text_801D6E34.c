@@ -273,6 +273,19 @@ void fn_801D8350(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_801D974C(void *arg0, s32 arg1) {
+    M2C_UNK fn_80096DC8(s32, M2C_UNK, s32 *, s32 *);
+    extern const u8 lbl_803C51EC[];
+    s32 spC;
+    s32 sp8;
+    s32 temp_r7;
+
+    temp_r7 = arg1 * 4;
+    sp8 = 1;
+    spC = *(const s32 *) (temp_r7 + (lbl_803C51EC + ((M2C_FIELD(arg0, s32 *, 0xB8) - 1) * 0xC)));
+    fn_80096DC8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), void **, 0x38), s32 *, 0x10), 2, &spC, &sp8);
+}
+
 void fn_801D9B7C(void) {
 
 }
