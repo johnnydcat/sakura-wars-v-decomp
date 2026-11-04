@@ -193,8 +193,6 @@ typedef struct CallbackPair {
     /* 0xC */ s32 arg1;
 } CallbackPair;
 
-static CallbackPair lbl_80451A70;
-
 typedef struct FragmentInfo {
     /* 0x0 */ s32 exception_info;
     /* 0x4 */ s32 toc;
@@ -6905,16 +6903,13 @@ s32 fn_8026DCA4(void *arg0, s32 arg1) {
 
 s32 fn_8026DD2C(void *arg0, void (*arg1)(s32), s32 arg2) {
     extern void *lbl_80476174[];
-    s32 err;
 
     if (arg0 == NULL) {
         M2C_FIELD(lbl_80476174[0], void (**)(s32), 0) = arg1;
         M2C_FIELD(lbl_80476174[0], s32 *, 4) = arg2;
     } else {
         if (inline_8026DDDC(arg0) != 0) {
-            err = 0xFF020101;
-            fn_8026DCA4(NULL, err);
-            return err;
+            return fn_8026DCA4(NULL, 0xFF020101);
         }
         M2C_FIELD(arg0, void (**)(s32), 4) = arg1;
         M2C_FIELD(arg0, s32 *, 8) = arg2;
@@ -9607,6 +9602,28 @@ s32 fn_802869E8(void *arg0) {
 
 s32 fn_802869F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x64);
+}
+
+void fn_802869F8(void *arg0, u32 arg1, u32 arg2) {
+    s32 temp_r10;
+    s32 temp_r11;
+    s32 temp_r31;
+    s32 temp_r9;
+    u32 temp_r5;
+    u32 temp_r8;
+
+    temp_r5 = (arg2 >> 0x1FU) + arg2;
+    temp_r8 = (arg1 >> 0x1FU) + arg1;
+    temp_r10 = temp_r5 & 0xFFFFFFFE;
+    temp_r31 = (s32) ((temp_r5 >> 0x1FU) + temp_r10) >> 1;
+    temp_r11 = temp_r8 & 0xFFFFFFFE;
+    temp_r9 = (s32) ((temp_r8 >> 0x1FU) + temp_r11) >> 1;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
+    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
+    M2C_FIELD(arg0, s32 *, 0x14) = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
+    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
+    M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
+    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
 }
 
 void fn_80286FCC(void *arg0, s32 arg1) {
