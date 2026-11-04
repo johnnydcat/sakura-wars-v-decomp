@@ -2174,6 +2174,16 @@ s32 fn_8039A03C(void *arg0, void *arg1) {
     return temp_r31;
 }
 
+void fn_8039A9CC(s32 arg0) {
+    s32 fn_80392878(s32);
+    void fn_8039A08C(s32);
+    extern u8 lbl_8056DF70[];
+
+    if (fn_80392878(M2C_FIELD(lbl_8056DF70, s32 *, 0xC)) != 0) {
+        fn_8039A08C(arg0);
+    }
+}
+
 #pragma dont_inline on
 void fn_8039AA14(void) {
 
