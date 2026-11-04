@@ -3786,9 +3786,6 @@ void fn_801B444C(void *arg0, s32 arg1, f32 farg0) {
     }
 }
 
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-
 void *fn_801B4B28(void *arg0, s32 arg1) {
     M2C_UNK fn_801CD74C(void *, s32);
     M2C_UNK fn_8000D810(void *);
