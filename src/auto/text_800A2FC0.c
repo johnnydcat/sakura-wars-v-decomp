@@ -3738,9 +3738,9 @@ void fn_800BBADC(void *arg0, f32 farg0) {
 }
 
 s32 fn_800BBBC0(void *arg0, u8 **arg1) {
+    u32 digit;
     u8 *p;
     s32 result;
-    u32 digit;
     u8 c;
 
     result = 0;
@@ -3749,13 +3749,17 @@ s32 fn_800BBBC0(void *arg0, u8 **arg1) {
         c = *p;
         digit = c - 0x30;
         if (digit <= 9) {
-        } else if ((u32) (c - 0x61) <= 5) {
+            goto add;
+        }
+        if ((u32) (c - 0x61) <= 5) {
             digit = c - 0x57;
-        } else if ((u32) (c - 0x41) <= 5) {
-            digit = c - 0x37;
-        } else {
+            goto add;
+        }
+        if ((u32) (c - 0x41) > 5) {
             break;
         }
+        digit = c - 0x37;
+add:
         result = digit + (result << 4);
         p++;
     }
@@ -8227,6 +8231,14 @@ void fn_800E8F80(void *arg0) {
         fn_8001AAF0(M2C_FIELD(arg0, s32 *, 0x40));
     }
     fn_8000FC40();
+}
+
+void fn_800E9134(void *arg0, s32 arg1) {
+    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x3C), 4, arg1 != 0 ? 1 : 2, 2);
+    M2C_FIELD(arg0, s32 *, 0x34) = 3;
+    M2C_FIELD(arg0, s32 *, 0x48) = 9;
 }
 
 void *fn_800E9368(void *arg0, s32 arg1) {
