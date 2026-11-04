@@ -2,6 +2,18 @@
 #include "common.h"
 extern f32 lbl_80571374;
 
+#pragma cplusplus on
+struct VTask {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+};
+extern "C" M2C_UNK fn_80017824(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+extern "C" void fn_800121F0(s32);
+#pragma cplusplus reset
+
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
 #define BSWAP32(x) ((((x) >> 8) & 0xFF00) | ((x) << 24) | (((x) << 8) & 0xFF0000) | (((x) >> 24) & 0xFF))
@@ -167,6 +179,48 @@ void fn_8000CD5C(s32 arg0) {
         var_r3 = (void *) fn_8000CDA0(var_r3, arg0);
     }
     lbl_8056FC38 = (s32) var_r3;
+}
+
+s32 fn_8000CDA0(void *arg0, s32 arg1) {
+    M2C_UNK fn_800177E8(void *);
+    extern u8 lbl_803DDFE0[];
+
+    fn_800177E8(arg0);
+    M2C_FIELD(arg0, void **, 0x34) = NULL;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DDFE0;
+    M2C_FIELD(arg0, void **, 0x38) = NULL;
+    M2C_FIELD(arg0, void **, 0x3C) = NULL;
+    M2C_FIELD(arg0, void **, 0x40) = NULL;
+    M2C_FIELD(arg0, s32 *, 0x44) = -1;
+    M2C_FIELD(arg0, s32 *, 0x48) = -1;
+    return (s32) arg0;
+}
+
+void *fn_8000CDFC(void *arg0, s32 arg1) {
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    void fn_800121F0(s32);
+    extern u8 lbl_803DDFE0[];
+    void *child;
+    s32 handle;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, void **, 0x40);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DDFE0;
+        if (child != NULL) {
+            M2C_FIELD(M2C_FIELD(child, void **, 0x10), void (**)(void *), 0x34)(child);
+            M2C_FIELD(arg0, void **, 0x40) = NULL;
+        }
+        handle = M2C_FIELD(arg0, s32 *, 0x48);
+        if (handle != -1) {
+            fn_800121F0(handle);
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
 }
 
 void fn_8000D2C8(void *arg0) {
