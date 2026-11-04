@@ -5688,11 +5688,11 @@ void fn_8002F57C(void *arg0) {
 #pragma dont_inline off
 s32 fn_8002F684(void *arg0, s32 arg1) {
     extern const f32 lbl_80571104;
-    void *entry;
     void *list;
+    void *entry;
 
-    entry = (u8 *) arg0 + arg1 * 0x1C;
     list = ((void **) M2C_FIELD(arg0, void **, 0x2C))[arg1];
+    entry = (u8 *) arg0 + arg1 * 0x1C;
     M2C_FIELD(entry, f32 *, 0x48) = M2C_FIELD(entry, f32 *, 0x4C);
     M2C_FIELD(entry, void **, 0x40) = M2C_FIELD(M2C_FIELD(list, void ***, 4)[M2C_FIELD(entry, s32 *, 0x50)], void **, 4);
     M2C_FIELD(entry, f32 *, 0x54) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(entry, void **, 0x40), f32 *, 8));
