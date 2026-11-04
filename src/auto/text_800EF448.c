@@ -10632,11 +10632,13 @@ void fn_8012D9DC(void *arg0) {
     M2C_UNK fn_801AFA4C(s32);
     extern s32 lbl_8056FF88;
     extern const f32 lbl_80572BC0;
+    s32 p;
     s32 id;
 
     fn_8018CD3C(arg0);
+    p = lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, s32 *, 0x88) : 0;
     id = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90);
-    fn_801AF86C(lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, s32 *, 0x88) : 0, id, id, lbl_80572BC0);
+    fn_801AF86C(p, id, id, lbl_80572BC0);
     fn_801AFA4C(lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, s32 *, 0x88) : 0);
     fn_801A1880(0x35);
 }
