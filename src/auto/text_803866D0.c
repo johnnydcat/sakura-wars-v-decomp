@@ -2865,9 +2865,9 @@ void fn_803969DC(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
 }
 #pragma use_lmw_stmw reset
 
-void fn_80396A64(void *arg0, void **arg1, void *arg2) {
-    void fn_80395B64(void *, void **, s32, s32, s32, s32);
-    fn_80395B64(arg0, arg1, M2C_FIELD(arg2, s32 *, 8), M2C_FIELD(arg2, s32 *, 0x10), M2C_FIELD(M2C_FIELD((M2C_FIELD(*arg1, s32 *, 0x1C) + (M2C_FIELD(arg2, s32 *, 0x14) << 5)), void **, 0x14), s32 *, 0x28), M2C_FIELD(arg2, s32 *, 4));
+void fn_80396A64(void *arg0, void **arg1, void *arg2, f32 farg0) {
+    void fn_80395B64(void *, void **, s32, s32, s32, s32, f32);
+    fn_80395B64(arg0, arg1, M2C_FIELD(arg2, s32 *, 8), M2C_FIELD(arg2, s32 *, 0x10), M2C_FIELD(M2C_FIELD((M2C_FIELD(*arg1, s32 *, 0x1C) + (M2C_FIELD(arg2, s32 *, 0x14) << 5)), void **, 0x14), s32 *, 0x28), M2C_FIELD(arg2, s32 *, 4), farg0);
 }
 
 void fn_80396A94(void *arg0, void **arg1, void *arg2, s32 arg3) {
