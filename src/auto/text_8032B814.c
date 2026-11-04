@@ -64,6 +64,15 @@ void fn_8032BCD0(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + ((arg2 * 2) & 0xFFFFFFFC)), s32 *, 0xD8);
 }
 
+void fn_8032BCF0(Obj8032B814 *arg0, u32 arg1, Color8032B814 *arg2) {
+    Color8032B814 color = *arg2;
+
+    arg0->colors[arg1 >> 1].c[0] = color.c[0];
+    arg0->colors[arg1 >> 1].c[1] = color.c[1];
+    arg0->colors[arg1 >> 1].c[2] = color.c[2];
+    arg0->colors[arg1 >> 1].c[3] = color.c[3];
+}
+
 u8 fn_8032BD30(Obj8032B814 *arg0, u32 arg1) {
     return arg0->colors[arg1 >> 3].c[arg1 & 3];
 }
@@ -74,15 +83,23 @@ void fn_8032BD50(Obj8032B814 *arg0, u32 arg1, u8 arg2) {
 
 void fn_8032C960(void *arg0) {
     M2C_UNK fn_803427E0(s32, s32);
-    extern s32 lbl_804E73B8;
+    extern s32 lbl_804E73B8[];
     s32 temp_r4;
 
     temp_r4 = M2C_FIELD(arg0, s32 *, 0xD4);
     if (temp_r4 != 0) {
-        fn_803427E0(lbl_804E73B8, temp_r4);
+        fn_803427E0(lbl_804E73B8[0], temp_r4);
         M2C_FIELD(arg0, s32 *, 0xD4) = 0;
         M2C_FIELD(arg0, s16 *, 0xF8) = 0;
     }
+}
+
+void fn_8032C9B0(void **arg0, s32 arg1, s32 arg2) {
+    u16 fn_80220720(s32);
+    u16 id;
+
+    id = fn_80220720(arg1);
+    M2C_FIELD(*arg0, M2C_UNK (**)(void **, s32, s32, u16), 0x70)(arg0, arg1, arg2, id);
 }
 
 void *fn_8032CAF0(void *arg0, s32 arg1) {
