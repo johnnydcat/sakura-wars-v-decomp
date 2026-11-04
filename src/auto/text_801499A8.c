@@ -28,7 +28,7 @@ void *fn_801499B8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x188) = M2C_FIELD(arg0, s32 *, 0x188) | 2;
     M2C_FIELD(arg0, s32 *, 0x160) = 0xFA;
     M2C_FIELD(arg0, s32 *, 0x168) = M2C_FIELD(arg0, s32 *, 0x168) | 0x1000;
-    fn_8000ECA8(lbl_803BFCE0, M2C_FIELD(arg0, s32 *, 0x160));
+    fn_8000ECA8(lbl_803BFCE0);
     return arg0;
 }
 
