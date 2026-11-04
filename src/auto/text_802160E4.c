@@ -7812,6 +7812,13 @@ M2C_UNK fn_8028B884(void *arg0) {
     fn_8028B2B4(arg0);
 }
 
+s32 fn_8028B99C(void) {
+    void fn_8028FE80(void);
+
+    fn_8028FE80();
+    return 0x800;
+}
+
 void fn_8028BBD8(s32 arg0) {
     void fn_8028FE80(void);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
