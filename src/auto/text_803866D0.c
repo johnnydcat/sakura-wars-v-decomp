@@ -6878,11 +6878,12 @@ s32 fn_803ADC94(u8 **arg0, s32 *out, u8 *p) {
     return 1;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_803ADD20(s32 *arg0, s32 *out, s32 arg2) {
     u8 *fn_803ADFFC(u8 **, u8 *, s32);
     u8 *p = (u8 *)arg2;
-    s32 header;
     u8 *cur;
+    s32 header;
     s32 size;
 
     cur = p + 1;
