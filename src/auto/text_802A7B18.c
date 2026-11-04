@@ -254,10 +254,10 @@ M2C_UNK fn_802AB080(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_802AD570(s32, u32);
-    u8 *p;
-    s32 i;
-    u32 on;
     s32 level;
+    u8 *p;
+    u32 on;
+    s32 i;
 
     level = OSDisableInterrupts();
     on = 0;
