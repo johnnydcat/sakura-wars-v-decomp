@@ -13995,17 +13995,23 @@ void fn_8013416C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_80134374(void *arg0, void *arg1) {
     M2C_UNK fn_801C8D28(void *);
     f64 fn_8022457C(f32, f32);
     s32 fn_80381544(f32);
     extern f32 lbl_80572CD8;
+    f32 dy;
+    f32 dx;
 
     fn_801C8D28(arg1);
     fn_801C8D28(arg0);
-    return fn_80381544(lbl_80572CD8 * (f32) fn_8022457C(M2C_FIELD(arg1, f32 *, 0x2A4) - M2C_FIELD(arg0, f32 *, 0x2A4), M2C_FIELD(arg1, f32 *, 0x29C) - M2C_FIELD(arg0, f32 *, 0x29C)));
+    dy = M2C_FIELD(arg1, f32 *, 0x2A4) - M2C_FIELD(arg0, f32 *, 0x2A4);
+    dx = M2C_FIELD(arg1, f32 *, 0x29C) - M2C_FIELD(arg0, f32 *, 0x29C);
+    return fn_80381544(lbl_80572CD8 * (f32) fn_8022457C(dx, dy));
 }
-
+#pragma pop
 void *fn_801343E4(void *arg0) {
     M2C_UNK fn_801A3E10(void *);
     M2C_UNK fn_801C1B48(void *, u8 *);
