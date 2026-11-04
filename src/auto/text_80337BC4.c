@@ -589,15 +589,15 @@ void fn_8033AB50(void *arg0) {
 void fn_8033B040(ModNode *node, ModHeader *hdr) {
     void fn_8033AF20(ModNode *, u8 *, u32);
     u8 *base;
-    u8 *end;
+    u32 end;
     u8 *data;
     u32 type;
 
     base = (u8 *) hdr + 0xE;
     type = hdr->unk8;
-    end = hdr->unk4 + base;
+    end = hdr->unk4 + (u32) base;
     node->unk8 = hdr->unkA;
-    data = end - 6;
+    data = (u8 *) (end - 6);
     node->unkA = hdr->unkC;
     switch (type) {
     case 0:
@@ -1015,10 +1015,10 @@ s32 fn_80342910(void *arg0, s32 arg1) {
 
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
-    AiTables *tables = &lbl_80426B88;
     s32 left = M2C_FIELD(arg0, s32 *, 0x18);
-    s32 right = M2C_FIELD(arg0, s32 *, 0x1C);
+    AiTables *tables = &lbl_80426B88;
     s32 invLeft = 0x7F - left;
+    s32 right = M2C_FIELD(arg0, s32 *, 0x1C);
     s32 invRight = 0x7F - right;
 
     if (lbl_8057069C == 3) {
@@ -1426,13 +1426,9 @@ void InquiryCallback(s32 result, void *block) {
 
     switch (M2C_FIELD(block, s32 *, 0xC)) {
     case 0:
-        break;
-    default:
-        goto fail;
+        *(u16 *) 0x800030E6 = M2C_FIELD(lbl_804EDF60, u16 *, 2) | 0x8000;
+        return;
     }
-    *(u16 *) 0x800030E6 = M2C_FIELD(lbl_804EDF60, u16 *, 2) | 0x8000;
-    return;
-fail:
     *(u16 *) 0x800030E6 = 1;
 }
 
@@ -3900,6 +3896,24 @@ s32 fn_8035EB68(void *arg0, void *arg1) {
     }
     return ret;
 }
+
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_8035ECF4(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, f32 *, 0xC0) += x;
+        M2C_FIELD(arg0, f32 *, 0xC4) += y;
+        M2C_FIELD(arg0, f32 *, 0xC8) += z;
+    }
+    if (arg2 != 0) {
+        M2C_FIELD(arg0, f32 *, 0xD0) += x;
+        M2C_FIELD(arg0, f32 *, 0xD4) += y;
+        M2C_FIELD(arg0, f32 *, 0xD8) += z;
+    }
+    M2C_FIELD(arg0, s32 *, 0xF4) = 1;
+}
+#pragma pop
+
 #pragma pop
 
 void *fn_8035F08C(void *arg0, s32 arg1) {
