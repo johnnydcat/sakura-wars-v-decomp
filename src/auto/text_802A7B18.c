@@ -49,6 +49,24 @@ extern "C" M2C_UNK fn_8029CD70(void *, void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
+void *fn_802A7BE0(void *arg0, s32 arg1) {
+    M2C_UNK fn_802B1800(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        if ((char *) arg0 + 0x384 != NULL) {
+            fn_802B1800((char *) arg0 + 0x384, 0);
+        }
+        if ((char *) arg0 + 0x378 != NULL) {
+            fn_802B1800((char *) arg0 + 0x378, 0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 extern "C" s32 fn_802A7E90(void *arg0) {
     struct Self {
         u8 pad0[0x320];
@@ -241,6 +259,25 @@ void fn_802AB250(s32 arg0, u32 arg1, void *arg2) {
     OSRestoreInterrupts(level);
 }
 
+void fn_802AB2F0(void *arg0, u32 arg1, f32 arg2) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+    s32 i;
+    u8 *p;
+
+    level = OSDisableInterrupts();
+    p = arg0;
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x80C) && arg1 != 0; i++) {
+        if (arg1 & 1) {
+            M2C_FIELD(p, f32 *, 0xB88) = arg2;
+        }
+        arg1 >>= 1;
+        p += 0x38;
+    }
+    OSRestoreInterrupts(level);
+}
+
 s32 fn_802AB380(s32 arg0, s32 arg1) {
     if (arg1 > 7) {
         return 0;
@@ -349,6 +386,7 @@ extern "C" void fn_802AB9B0(VObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma cplusplus reset
 
+#pragma dont_inline on
 s32 fn_802ABA30(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_802A9170(s32);
     s32 fn_802A9200(s32, s32, s32, s32, s32);
@@ -358,6 +396,7 @@ s32 fn_802ABA30(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 1;
 }
+#pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_802ABA90(u8 *arg0) {
