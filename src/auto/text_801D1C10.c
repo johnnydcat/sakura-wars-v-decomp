@@ -46,16 +46,6 @@ typedef struct VOwner {
     VObject *child3;
 } VOwner;
 
-static inline void VObject_destroy(VObject *obj) {
-    obj->vtable->destroy(obj);
-}
-
-static inline void VObject_dtor(VObject *obj) {
-    if (obj != NULL) {
-        obj->vtable->dtor(obj, 1);
-    }
-}
-
 void *fn_801D1C10(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801D1CD4();
