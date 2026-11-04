@@ -433,6 +433,26 @@ void fn_80009D9C(s32 arg0) {
     lbl_8056FC28 = var_r3;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_80009FA4(void *arg0, s32 arg1) {
+    Obj *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, Obj **, 0x48);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803DCA40;
+        if (child != NULL) {
+            child->destroy();
+            M2C_FIELD(arg0, void **, 0x48) = NULL;
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void *fn_8000A500(s32 arg0) {
     M2C_UNK fn_800177E8(void *, s32);
     void *fn_8001787C(s32);
