@@ -2317,6 +2317,15 @@ s32 fn_8001BAA0(s32 arg0) {
     return lbl_8043B9D8[arg0];
 }
 
+void fn_8001BAB4(void *arg0) {
+    extern u8 lbl_803E50C8[];
+    extern s32 lbl_8056FD94;
+    extern s32 lbl_8056FDA0;
+    M2C_FIELD(arg0, u8 **, 4) = lbl_803E50C8;
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    lbl_8056FDA0 = lbl_8056FD94;
+}
+
 #pragma dont_inline on
 void *fn_8001BAD4(void *arg0, s32 arg1) {
     void fn_8001BB1C(void);
