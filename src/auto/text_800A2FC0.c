@@ -4732,6 +4732,16 @@ s32 fn_800D9724(void) {
     return M2C_FIELD((void *)lbl_8056FEC0, s32 *, 0x3C) + 0x10;
 }
 
+s32 fn_800D9798() {
+    s32 fn_8000812C(void);
+    extern s32 lbl_8056FEC0;
+
+    if (fn_8000812C() != 0) {
+        return 0;
+    }
+    return M2C_FIELD((void *) lbl_8056FEC0, s32 *, 0x3C) + 0x2390;
+}
+
 s32 fn_800D97D4(void) {
     s32 fn_8000812C();
     s32 temp_r3;
