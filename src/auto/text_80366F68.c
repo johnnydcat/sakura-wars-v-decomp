@@ -1,7 +1,8 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
-static u8 lbl_8050D480[864];
+static u8 lbl_8050D480[0xB0];
+static u8 lbl_8050D530[0x2B0];
 static u8 lbl_8050D7E0[208];
 static u8 lbl_8050D8B0[40];
 static u8 lbl_8050D8D8[32];
