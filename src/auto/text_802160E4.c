@@ -1048,6 +1048,26 @@ s32 TRKTargetContinue(void) {
     return 0;
 }
 
+s32 fn_80226794(void *arg0) {
+    M2C_UNK OSReport(const char *, ...);
+    extern u16 lbl_805700C8;
+    extern u8 lbl_8040C318[40];
+    s32 err;
+    u16 seq;
+
+    seq = lbl_805700C8;
+    if (seq == 0) {
+        seq = 1;
+    }
+    M2C_FIELD(arg0, u16 *, 0x12) = seq;
+    lbl_805700C8 = seq + 1;
+    err = ((s32 (*)(void *, s32)) fn_80225864)((u8 *) arg0 + 0xC, M2C_FIELD(arg0, s32 *, 4));
+    if (err != 0) {
+        ((s32 (*)(const char *, s32)) OSReport)((const char *) lbl_8040C318, err);
+    }
+    return 0;
+}
+
 s32 TRKInitializeMessageBuffers(void) {
     extern TRKMessageBuffer lbl_8044C5A0[3];
 
@@ -2089,18 +2109,20 @@ M2C_UNK *fn_80234DF4(void) {
 
 void fn_80234E00(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    static struct {
+    typedef struct {
         s32 unk0;
         u8 pad4[0x14];
         s32 unk18;
         u8 pad1C[4];
         u8 buf[0x1000];
-    } lbl_80453AA0;
+    } Pool;
+    extern Pool lbl_80453AA0[];
+    Pool *p = &lbl_80453AA0[0];
 
     fn_80233404();
-    lbl_80453AA0.unk0++;
-    memset(lbl_80453AA0.buf, 0, 0x1000);
-    lbl_80453AA0.unk18 = 0;
+    p->unk0 += 1;
+    memset(p->buf, 0, sizeof(p->buf));
+    p->unk18 = 0;
 }
 
 s32 fn_80234E54(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
@@ -5665,7 +5687,7 @@ void fn_80279728(void *arg0, u32 arg1) {
         return;
     }
     if ((arg1 & 0xFFFF0000) == 0xFF040000) {
-        fn_80272BE4();
+        ((M2C_UNK (*)(void *, u32)) fn_80272BE4)(arg0, arg1);
     } else {
         fn_80272BE8(arg0, arg1);
     }
