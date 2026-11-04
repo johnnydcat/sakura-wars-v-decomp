@@ -5923,6 +5923,19 @@ void fn_80287CB4(void) {
 
 }
 
+static inline u8 *fn_80287CB8_FindFree(void) {
+    extern s32 lbl_8048A570[];
+    s32 i;
+    u8 *e = (u8 *) lbl_8048A570 + 8;
+
+    for (i = 0; i < lbl_8048A570[1]; i++, e += 0x24) {
+        if (M2C_FIELD(e, s32 *, 0) == 0) {
+            return e;
+        }
+    }
+    return NULL;
+}
+
 void fn_80287CB8(void) {
     extern s32 lbl_8048A570[];
     u8 *e;
