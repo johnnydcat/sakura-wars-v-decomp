@@ -1959,17 +1959,21 @@ void fn_8034B780(s32 arg0, void *arg1) {
     HeapCell *cell;
     HeapDesc *desc;
     HeapCell *head;
+    HeapCell *next;
+    HeapCell *prev;
 
     cell = (HeapCell *) ((u8 *) arg1 - 0x20);
     desc = &lbl_80570708[arg0];
+    prev = cell->prev;
     head = desc->unk8;
-    if (cell->prev != NULL) {
-        cell->prev->next = cell->next;
+    if (prev != NULL) {
+        prev->next = cell->next;
     }
-    if (cell->next == NULL) {
+    next = cell->next;
+    if (next == NULL) {
         head = cell->prev;
     } else {
-        cell->next->prev = cell->prev;
+        next->prev = cell->prev;
     }
     desc->unk8 = head;
     desc->unk4 = fn_8034B5D0(desc->unk4, cell);
