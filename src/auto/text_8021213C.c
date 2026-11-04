@@ -13,6 +13,53 @@ typedef struct Obj8021213C {
     Slot8021213C slots[8];
 } Obj8021213C;
 
+#pragma dont_inline on
+M2C_UNK fn_8021213C(void *arg0, s32 arg1) {
+    M2C_UNK fn_800177E8(void *, s32);
+    M2C_UNK fn_800160A8(s32, void *);
+    extern u8 lbl_8040B2D0[];
+    extern u8 lbl_8044AE00[];
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_8040B2D0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(lbl_8044AE00, s32 *, 0xC) = 0;
+    fn_800160A8(1, lbl_8044AE00);
+    return (s32) arg0;
+}
+#pragma dont_inline reset
+
+#pragma cplusplus on
+struct DelObj {
+    u8 pad[0x10];
+    virtual ~DelObj();
+};
+extern "C" M2C_UNK fn_80017824(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+extern "C" u8 lbl_8040B2D0[];
+extern "C" u8 lbl_8044AE00[];
+
+extern "C" void *fn_80212198(void *arg0, s32 arg1) {
+    DelObj *child;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, DelObj **, 0x38);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_8040B2D0;
+        if (child != NULL) {
+            delete child;
+            M2C_FIELD(arg0, void **, 0x38) = NULL;
+        }
+        M2C_FIELD(lbl_8044AE00, s32 *, 0xC) = 0;
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_80212768(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_8021213C(void *, s32);
