@@ -931,6 +931,56 @@ void fn_80188088(void *arg0) {
 
 #pragma push
 #pragma auto_inline off
+M2C_UNK fn_801880A0(void *arg0, u32 arg1) {
+    s32 fn_801C128C(void *);
+    extern void *lbl_8056FFBC;
+    void *obj;
+
+    switch (arg1) {
+    case 0:
+    case 3:
+    case 13:
+    case 15:
+    case 30:
+    case 32:
+    case 34:
+    case 36:
+    case 40:
+    case 51:
+    case 57:
+    case 58:
+    case 62:
+    case 63:
+    case 64:
+    case 70:
+    case 72:
+    case 73:
+    case 74:
+    case 82:
+    case 91:
+    case 97:
+    case 116:
+        M2C_FIELD(arg0, s32 *, 0x50) = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), s32 *, 0xB8C);
+        break;
+    case 44:
+    case 50:
+        obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+        if (obj != NULL && fn_801C128C(obj) != 0) {
+            M2C_FIELD(arg0, s32 *, 0x50) = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), s32 *, 0xB8C);
+        }
+        break;
+    case 22:
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x40) = 0;
+        break;
+    case 25:
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x40) = 1;
+        break;
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
 s32 fn_80188764(void) {
     extern void *lbl_8056FFBC;
     s32 var_r3;
@@ -6267,6 +6317,16 @@ void fn_801BCFC8(void) {
     extern void *lbl_8056FFBC;
     M2C_FIELD(lbl_8056FFBC, s32 *, 0x44) = 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_801BCFD8(ActorVt *arg0) {
+    if (fn_801BFF68(arg0, 1) != 0) {
+        arg0->v48();
+    } else {
+        arg0->v49();
+    }
+}
+#pragma cplusplus reset
 
 void fn_801BD0B4(void *arg0) {
     void fn_801CBFB4(void *);
