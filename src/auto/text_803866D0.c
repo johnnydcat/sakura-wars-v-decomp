@@ -2313,7 +2313,7 @@ M2C_UNK fn_8039E820(s32 arg0, s32 arg1) {
     extern const f32 lbl_80575B78;
     extern const f32 lbl_80575B7C;
     extern const f32 lbl_80575B80;
-    u8 sp8[0x40];
+    u8 sp8[0x30];
     f32 temp_f4;
 
     temp_f4 = (f32) arg1;
@@ -3462,6 +3462,23 @@ void fn_803A420C(s32 arg0, s32 arg1) {
     void fn_803A3DBC();
 
     fn_803A33DC(arg0, arg1, fn_803A3DBC);
+}
+
+s32 fn_803A42F4(void *arg0, void *arg1) {
+    f32 sp8[6];
+
+    if (arg0 == NULL || arg1 == NULL) {
+        return 0;
+    }
+    if (fn_803A3590(sp8, arg0) == 0) {
+        return 0;
+    }
+    M2C_FIELD(arg1, f32 *, 0x5C) = sp8[0];
+    M2C_FIELD(arg1, f32 *, 0x60) = sp8[1];
+    M2C_FIELD(arg1, f32 *, 0x64) = sp8[2];
+    M2C_FIELD(arg1, f32 *, 0x68) = sp8[3];
+    fn_803A32C0(sp8);
+    return 1;
 }
 
 s32 fn_803A437C(u16 *arg0, void *arg1) {
