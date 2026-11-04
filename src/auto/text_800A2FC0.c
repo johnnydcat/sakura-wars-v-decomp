@@ -142,6 +142,18 @@ void fn_800A40AC(void *arg0) {
     fn_8009D3C4(M2C_FIELD(arg0, s32 *, 0x34));
 }
 
+void fn_800A40B4(void *arg0, s32 arg1) {
+    void fn_8021AAB4(const char *, ...);
+    extern const char lbl_803B8C60[];
+    void (*callback)(s32) = M2C_FIELD(arg0, void (**)(s32), 0x40);
+
+    if (callback == NULL) {
+        fn_8021AAB4(lbl_803B8C60 + 0x86);
+        return;
+    }
+    callback(arg1);
+}
+
 void fn_800A41EC(void *arg0) {
     M2C_UNK fn_8009A400(s32);
     fn_8009A400(M2C_FIELD(arg0, s32 *, 0x48));
