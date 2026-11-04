@@ -13315,6 +13315,14 @@ void fn_80135028(void *arg0) {
     fn_80193BA8(arg0);
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801B7410(void *);
+extern "C" void fn_8013510C(ActorVt *arg0) {
+    arg0->v22();
+    fn_801B7410(arg0);
+}
+#pragma cplusplus reset
+
 #pragma dont_inline on
 M2C_UNK fn_8013514C(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
