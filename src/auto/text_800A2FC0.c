@@ -3138,7 +3138,7 @@ void *fn_800B5224(void *arg0, u32 arg1) {
 
 void *fn_800B6370(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
-    M2C_UNK fn_800B644C(void *);
+    void fn_800B644C(void *);
     extern M2C_UNK lbl_803EC470[14];
     extern s32 lbl_8056FE70;
 
@@ -9077,7 +9077,7 @@ void fn_800EB24C(void *arg0) {
 
     i = 0;
     do {
-        fn_8001B8D0(M2C_FIELD(arg0, s32 *, 0x3C), 2, i + 1, M2C_FIELD((u8 *) arg0 + i, s8 *, 0x4C));
+        fn_8001B8D0(M2C_FIELD(arg0, s32 *, 0x3C), 2, i + 1, M2C_FIELD(arg0, s8 *, 0x4C + i));
         i++;
     } while (i < 0x10);
 }
