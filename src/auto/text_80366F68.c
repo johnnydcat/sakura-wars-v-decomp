@@ -2,6 +2,9 @@
 #include "common.h"
 #pragma function_align 4
 
+extern u8 lbl_804392E0[];
+extern f32 lbl_80575760;
+
 #pragma cplusplus on
 struct StreamBase {
     u8 pad[0x10];
@@ -2593,7 +2596,6 @@ void *fn_8037CF7C(s32 arg0, s32 arg1) {
     extern s8 lbl_80570A90;
     extern s8 lbl_80570A91;
     extern s32 lbl_80570A94;
-    s32 size = arg0;
     void *var_r31;
     s32 var_r30;
 
@@ -2602,9 +2604,9 @@ void *fn_8037CF7C(s32 arg0, s32 arg1) {
         var_r30 = 0;
     }
     if (lbl_80570A94 != 0) {
-        var_r31 = (void *)fn_8037D2CC(lbl_80570A94, size, var_r30);
+        var_r31 = (void *)fn_8037D2CC(lbl_80570A94, arg0, var_r30);
     } else {
-        var_r31 = fn_8037DF48(size, 0x20, var_r30);
+        var_r31 = fn_8037DF48(arg0, 0x20, var_r30);
         if (var_r31 == NULL) {
             fn_80379D08(lbl_803DA3D0, var_r30);
         } else if (lbl_80570A88 & 1) {
