@@ -8058,9 +8058,15 @@ void fn_800D9C04(void *arg0) {
     }
 }
 
+#pragma push
+#pragma auto_inline off
+void *fn_800D9B30(void *arg0, s32 arg1) {
+    return arg0;
+}
+#pragma pop
+
 void fn_800D9C6C(s32 arg0) {
     void *fn_8001787C(s32);
-    M2C_UNK fn_800D9B30(void *, s32);
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x3C);
