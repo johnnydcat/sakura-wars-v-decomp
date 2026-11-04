@@ -2195,6 +2195,30 @@ void fn_80348090(s32 arg0, void *arg1) {
     M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
 }
 
+void fn_803480F0(char *dst, const char *path) {
+    void fn_8021C474(char *, const char *, s32);
+    u32 strlen(const char *);
+    s32 i;
+
+    if ((u8) path[0] == '/' && path[1] == '\0') {
+        dst[0] = '/';
+        dst[1] = '\0';
+        return;
+    }
+    for (i = (s32) strlen(path) - 1; i >= 0; i--) {
+        if ((s32) *(const u8 *) (path + i) == '/') {
+            if (i != 0) {
+                fn_8021C474(dst, path, i);
+                dst[i] = '\0';
+                return;
+            }
+            dst[0] = '/';
+            dst[1] = '\0';
+            return;
+        }
+    }
+}
+
 void fn_803482B0(char *dst, const char *path) {
     s32 fn_8021C530(const char *, const char *);
     u32 strlen(const char *);
@@ -6169,11 +6193,11 @@ M2C_UNK fn_8035EE54(void *arg0) {
         fn_803A15A0(a->mtx, a->unkC0);
         fn_803A15A8(a->mtx, a->unkD0);
         fn_803A15B4(a->mtx, a->unkE0);
-        angle = -(f32)a->unkF0 / lbl_80575614;
+        angle = lbl_8057560C * (lbl_80575610 * (-(f32)a->unkF0 / lbl_80575614));
         q[0] = lbl_80575608;
         q[1] = lbl_80575608;
         q[3] = lbl_80575604;
-        q[2] = lbl_8057560C * (lbl_80575610 * angle);
+        q[2] = angle;
         fn_803A15C0(a->mtx, q);
         fn_803A1458(a->unk90, a->mtx);
         a->unkF4 = 0;
@@ -6182,24 +6206,26 @@ M2C_UNK fn_8035EE54(void *arg0) {
 
 M2C_UNK fn_8035EF20(void *arg0, u8 *arg1) {
     M2C_UNK fn_803A1358(void *);
-    extern const f32 lbl_803D8788[3][4];
-    const f32 *row2 = lbl_803D8788[2];
-    const f32 *row1 = lbl_803D8788[1];
-    const f32 *row0 = lbl_803D8788[0];
+    extern const struct {
+        struct { f32 x, y, z, w; } a, b, c;
+    } lbl_803D8788;
+    const f32 *row2 = &lbl_803D8788.c.y;
+    const f32 *row1 = &lbl_803D8788.b.y;
+    const f32 *row0 = &lbl_803D8788.a.y;
     f32 c3, c2, c1, c0, b3, b2, b1, b0, a3, a2, a1, a0;
 
-    a0 = lbl_803D8788[0][0];
-    a1 = row0[1];
-    a2 = row0[2];
-    a3 = row0[3];
-    b0 = lbl_803D8788[1][0];
-    b1 = row1[1];
-    b2 = row1[2];
-    b3 = row1[3];
-    c0 = lbl_803D8788[2][0];
-    c1 = row2[1];
-    c2 = row2[2];
-    c3 = row2[3];
+    a0 = lbl_803D8788.a.x;
+    a1 = lbl_803D8788.a.y;
+    a2 = lbl_803D8788.a.z;
+    a3 = lbl_803D8788.a.w;
+    b0 = lbl_803D8788.b.x;
+    b1 = lbl_803D8788.b.y;
+    b2 = lbl_803D8788.b.z;
+    b3 = lbl_803D8788.b.w;
+    c0 = lbl_803D8788.c.x;
+    c1 = lbl_803D8788.c.y;
+    c2 = lbl_803D8788.c.z;
+    c3 = lbl_803D8788.c.w;
 
     M2C_FIELD(arg0, s32 *, 0x0) = 0x4D414348;
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
