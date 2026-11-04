@@ -1988,6 +1988,24 @@ void fn_8036E29C(void) {
     lbl_80570A00 = 0;
 }
 
+s32 fn_8036E3A4(void) {
+    void fn_80392908(s32);
+    extern s32 lbl_80570A00;
+    extern s32 lbl_805709FC;
+    extern s32 lbl_805709F8;
+    s32 *p;
+
+    p = (s32 *) lbl_805709FC;
+    if (lbl_80570A00 != 0) {
+        fn_80392908(lbl_80570A00);
+        *p = 1;
+    }
+    lbl_805709F8 = 0;
+    lbl_805709FC = 0;
+    lbl_80570A00 = 0;
+    return 1;
+}
+
 void fn_8036E4CC(void) {
     M2C_UNK fn_8036E3F8();
     fn_8036E3F8();
