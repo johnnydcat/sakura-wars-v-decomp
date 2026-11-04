@@ -64,6 +64,19 @@ void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
     }
 }
 
+void fn_802A8290(void *arg0, s32 arg1) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+    u32 index;
+
+    level = OSDisableInterrupts();
+    index = (u32) (arg1 - M2C_FIELD(arg0, s32 *, 0)) / M2C_FIELD(arg0, u32 *, 8);
+    ((u8 *) arg0 + (index >> 3))[0x14] &= ~(1 << (index & 7));
+    M2C_FIELD(arg0, s32 *, 0x10)--;
+    OSRestoreInterrupts(level);
+}
+
 void fn_802A8310(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
