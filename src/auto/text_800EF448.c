@@ -13035,6 +13035,19 @@ void *fn_80131B0C(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80131B58(void *arg0) {
+    void *p;
+
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x1A);
+    p = FindObject(0x44C);
+    if (p != NULL) {
+        M2C_FIELD(p, s32 *, 0xB0) &= ~4;
+    }
+    fn_8018CD3C(arg0);
+}
+#pragma cplusplus reset
+
 s32 fn_80131EEC(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
