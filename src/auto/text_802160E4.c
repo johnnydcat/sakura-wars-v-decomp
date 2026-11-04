@@ -3009,7 +3009,7 @@ void fn_80270350(s32 arg0, s32 arg1, s32 arg2) {
     fn_80270358(arg0, arg1, arg2, 1);
 }
 
-void fn_802704A0(s32 arg0, s32 arg1, s32 arg2) {
+void fn_802704A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_802704B0();
     fn_802704B0(arg0, arg1, arg2, 0);
 }
