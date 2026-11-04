@@ -4042,8 +4042,9 @@ s32 fn_8001F808(void *arg0, s32 arg1) {
 }
 
 s32 fn_8001F874(void *arg0, u32 arg1) {
-    s32 ret = 0;
     void *obj;
+    void **tbl;
+    s32 ret = 0;
     u32 i;
 
     if (arg1 == 0xFFFFFFFF) {
@@ -4051,8 +4052,9 @@ s32 fn_8001F874(void *arg0, u32 arg1) {
     }
     obj = M2C_FIELD(arg0, void **, 0x14);
     for (i = 0; i < M2C_FIELD(obj, u32 *, 0xB4); i++) {
-        if (arg1 == M2C_FIELD(M2C_FIELD(obj, void ***, 0xB8)[i], u32 *, 4)) {
-            ret = M2C_FIELD(M2C_FIELD(obj, void ***, 0xB8)[i], s32 *, 0x14);
+        tbl = M2C_FIELD(obj, void ***, 0xB8);
+        if (arg1 == M2C_FIELD(tbl[i], u32 *, 4)) {
+            ret = M2C_FIELD(tbl[i], s32 *, 0x14);
             break;
         }
     }
