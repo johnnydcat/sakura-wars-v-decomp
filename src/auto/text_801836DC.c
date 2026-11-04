@@ -987,6 +987,16 @@ void fn_801913D8(s32 arg0, s32 arg1) {
     fn_8019136C((char *) arg0 - 0x34, arg1);
 }
 
+void fn_80191470(void *arg0) {
+    void *fn_800A6B60(void);
+    M2C_UNK fn_801BE2D0(void *);
+    void *obj;
+
+    obj = fn_800A6B60();
+    M2C_FIELD(obj, s32 *, 0x18) = (s32) (M2C_FIELD(obj, s32 *, 0x18) & 0xF10F7FFF);
+    fn_801BE2D0(arg0);
+}
+
 void fn_80191700(s32 arg0) {
     M2C_UNK fn_800F40EC(s32);
     fn_800F40EC(arg0 - 0x34);
