@@ -1,6 +1,25 @@
 /* Functions from 0x80214310 to 0x80215470, found by decomp-toolkit. */
 #include "common.h"
 
+void *fn_80214310(void *arg0, M2C_UNK arg1) {
+    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+    void *fn_8001787C(s32);
+    void *fn_8006ABC0(void *, void *);
+    M2C_UNK fn_8006AD34(void *, s32, s32, s32, s32, s32);
+    extern u8 lbl_8040B4D8[];
+    void *obj;
+
+    fn_80093C3C(arg0, arg1, 0x1011);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_8040B4D8;
+    obj = fn_8001787C(0x54);
+    if (obj != NULL) {
+        obj = fn_8006ABC0(obj, arg0);
+    }
+    M2C_FIELD(arg0, void **, 0x94) = obj;
+    fn_8006AD34(obj, 8, 0x140, 0xC8, 0xE, 0x17);
+    return arg0;
+}
+
 void *fn_80214384(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -32,15 +51,14 @@ void fn_80214890(s32 arg0, s32 arg1) {
     }
 }
 
-void fn_802148B4(void **arg0, void (*arg1)(s32)) {
+void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_80214E88();
     extern void (*lbl_80570048)(s32);
     extern u8 lbl_80570050;
-    s32 level;
+    s32 level = OSDisableInterrupts();
 
-    level = OSDisableInterrupts();
     *arg0 = &lbl_80570050;
     lbl_80570048 = arg1;
     fn_80214E88();
@@ -103,8 +121,7 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, arg0, (arg1 + 3) & ~3);
     lbl_80570058 = 0;
     lbl_80570050 = 0;
-    OSRestoreInterrupts(level);
-    return 0;
+    return OSRestoreInterrupts(level), 0;
 }
 
 void fn_80214B98(void) {
