@@ -1050,7 +1050,9 @@ M2C_UNK fn_8000D95C(void *arg0, s32 arg1) {
 }
 #pragma pop
 
-void fn_8000D9F0(void *arg0) {
+#pragma push
+#pragma auto_inline off
+void *fn_8000D9F0(void *arg0) {
     extern u8 lbl_803DF4C4[];
 
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
@@ -1060,7 +1062,9 @@ void fn_8000D9F0(void *arg0) {
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4C4;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    return arg0;
 }
+#pragma pop
 
 void *fn_8000DA24(void *arg0, s32 arg1) {
     M2C_UNK fn_8000DB98(void *);
