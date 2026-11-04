@@ -23,6 +23,8 @@ extern "C" void fn_800D3114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" void fn_800D8C1C(void *arg0, const char *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
+extern "C" M2C_UNK fn_800121FC(void *);
+extern "C" M2C_UNK fn_802A6B00(void *);
 struct VMotion {
     u8 pad[4];
     virtual void v00();
@@ -6726,16 +6728,18 @@ void *fn_800CF238(void *arg0, s32 arg1) {
 
 void fn_800CF910(void *arg0) {
     extern Triple lbl_803ECFB8;
+    s32 flags;
     s32 temp_r5;
 
     temp_r5 = M2C_FIELD(arg0, s32 *, 0x4C);
     switch (temp_r5) {
     case 0:
         M2C_FIELD(arg0, s32 *, 0x4C) = temp_r5 + 1;
-        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF & 0xEFFFFFFF;
+        flags = M2C_FIELD(arg0, s32 *, 4);
+        M2C_FIELD(arg0, s32 *, 4) = flags & 0x7FFFFFFF & 0xEFFFFFFF;
         return;
     case 1:
-        if (M2C_FIELD(arg0, u32 *, 4) & 0x10000000) {
+        if (Task_IsFlag10000000Set(arg0)) {
             M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
             M2C_FIELD(arg0, Triple *, 0x34) = lbl_803ECFB8;
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
