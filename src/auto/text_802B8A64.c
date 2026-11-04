@@ -5892,16 +5892,18 @@ void *fn_80324BC0(struct { u8 pad0[4]; void *next; } *arg0, u32 arg1) {
     return NULL;
 }
 
-void *fn_80324E30(void *arg0) {
+void *fn_80324E30(struct { u8 pad[0x20]; s32 unk20; s32 unk24; void *next; void *prev; } *arg0) {
     M2C_UNK fn_8032B860(void *);
     extern M2C_UNK lbl_80423CD8[5];
+    void *list;
 
     fn_8032B860(arg0);
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    list = &arg0->next;
+    arg0->unk20 = 0;
     M2C_FIELD(arg0, void **, 0) = lbl_80423CD8;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, void **, 0x28) = (u8 *) arg0 + 0x28;
-    M2C_FIELD(arg0, void **, 0x2C) = (u8 *) arg0 + 0x28;
+    arg0->unk24 = 0;
+    arg0->next = list;
+    arg0->prev = list;
     return arg0;
 }
 
