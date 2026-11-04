@@ -4,6 +4,7 @@
 
 s32 fn_801BFF68(void *, s32);
 void fn_8037EEDC(void *, s32, s32);
+M2C_UNK fn_801CDF04();
 
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
