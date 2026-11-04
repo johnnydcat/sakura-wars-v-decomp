@@ -1,6 +1,16 @@
 /* Functions from 0x800747B8 to 0x800750F8, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
+struct VChild {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void destroy();
+};
+#pragma cplusplus off
+
 void *fn_800747B8(void *arg0, M2C_UNK arg1) {
     void fn_80093C3C(void *, M2C_UNK, s32);
     s32 fn_8000FD20(void);
@@ -28,13 +38,13 @@ void *fn_80074848(void *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_80093D04(void *, M2C_UNK);
     extern M2C_UNK lbl_803E83A8[16];
-    void *temp_r0;
+    u32 temp_r0;
 
     if (arg0 != NULL) {
-        temp_r0 = M2C_FIELD(arg0, void **, 0x94);
+        temp_r0 = M2C_FIELD(arg0, u32 *, 0x94);
         M2C_FIELD(arg0, void **, 0x10) = lbl_803E83A8;
-        if (temp_r0 != NULL) {
-            M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x10), M2C_UNK (**)(void *), 0x14)(temp_r0);
+        if (temp_r0 != 0) {
+            M2C_FIELD(M2C_FIELD((void *) temp_r0, void **, 0x10), M2C_UNK (**)(void *), 0x14)((void *) temp_r0);
             M2C_FIELD(arg0, void **, 0x94) = NULL;
         }
         fn_80093D04(arg0, 0);
@@ -66,6 +76,7 @@ void fn_8007490C(void *arg0, f32 arg1, f64 arg2) {
     extern const f32 lbl_80571864;
     extern const f32 lbl_80571868;
     f32 temp;
+    f64 limit;
 
     temp = M2C_FIELD(arg0, f32 *, 0xA0);
     if (temp > lbl_80571864) {
@@ -82,8 +93,9 @@ void fn_8007490C(void *arg0, f32 arg1, f64 arg2) {
         arg1 = lbl_80571860;
     }
     M2C_FIELD(arg0, f32 *, 0xA4) = arg1;
-    M2C_FIELD(arg0, f32 *, 0xAC) = arg2;
-    if ((f32) arg2 < lbl_80571868) {
+    limit = arg2;
+    M2C_FIELD(arg0, f32 *, 0xAC) = limit;
+    if ((f32) limit < lbl_80571868) {
         M2C_FIELD(arg0, f32 *, 0xAC) = lbl_80571868;
     }
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80571860;
