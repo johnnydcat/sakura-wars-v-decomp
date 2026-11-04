@@ -3,6 +3,9 @@
 #include "common.h"
 
 s32 fn_801BFF68(void *, s32);
+s32 fn_80188764(void);
+void fn_801882C0(void *);
+void fn_80188148(void *);
 void fn_8037EEDC(void *, s32, s32);
 void fn_801CDF04(s32, f32);
 M2C_UNK fn_801BFED8(void *, s32);
@@ -10186,6 +10189,41 @@ extern "C" void fn_801C4258(void *arg0) {
         offset += 4;
     }
 }
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" s32 fn_801C42F8(void *arg0, u8 *arg1) {
+    extern void *lbl_8056FFBC;
+    u32 i;
+    u32 count;
+    s32 offset;
+    s32 pos;
+    ActorVt *obj;
+    void *list;
+
+    i = 0;
+    offset = 0;
+    *arg1 = 0;
+    pos = 0x10;
+    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x224);
+    for (; i < count; i++) {
+        list = (u8 *) lbl_8056FFBC + 0x64;
+        if (i >= M2C_FIELD(list, u32 *, 0x1C0)) {
+            obj = 0;
+        } else {
+            obj = M2C_FIELD((u8 *) list + offset, ActorVt **, 0x34);
+        }
+        if (M2C_FIELD(obj, s32 *, 0x4A4) >= 0) {
+            *arg1 += 1;
+        }
+        pos += (obj->v51(arg1 + pos) + 0xF) & ~0xF;
+        pos += (obj->v53(arg1 + pos) + 0xF) & ~0xF;
+        offset += 4;
+    }
+    return pos;
+}
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 
 s32 fn_801C5910(void *arg0) {
     s32 temp_r0;
