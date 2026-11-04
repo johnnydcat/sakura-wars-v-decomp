@@ -4184,9 +4184,7 @@ void fn_801CDA38(void *arg0, f32 *arg1) {
 void fn_801CDAA4(void *arg0, s32 *arg1) {
     M2C_UNK fn_801CD7AC();
     M2C_UNK fn_8021C284(s32, const char *, ...);
-    s32 fn_80381544(f32);
     extern const char lbl_803C4C58[];
-    extern const f32 lbl_80573924;
     f32 sp10;
     f32 spC;
     f32 sp8;
@@ -4194,9 +4192,9 @@ void fn_801CDAA4(void *arg0, s32 *arg1) {
     s32 temp_r30;
 
     fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x55, &sp10, &spC, &sp8);
-    temp_r30 = fn_80381544(sp8 * lbl_80573924);
-    temp_r31 = fn_80381544(spC * lbl_80573924);
-    arg1[0] = fn_80381544(sp10 * lbl_80573924);
+    temp_r30 = ScaleToInt(sp8);
+    temp_r31 = ScaleToInt(spC);
+    arg1[0] = ScaleToInt(sp10);
     arg1[1] = temp_r31;
     arg1[2] = temp_r30;
 }
