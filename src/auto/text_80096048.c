@@ -63,8 +63,8 @@ void *fn_8009695C(void *arg0, s32 arg1) {
 void fn_800969BC(void *arg0) {
     extern u8 lbl_803EAD90[];
 
-    M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, u8 **, 0) = lbl_803EAD90;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
@@ -102,6 +102,15 @@ extern "C" void fn_80096A80(void *arg0) {
         M2C_FIELD(arg0, void **, 4) = NULL;
     }
 }
+
+void fn_80096AD8(void *arg0, s32 arg1) {
+    M2C_UNK fn_80096AF8(void *, s32, void *, s32);
+
+    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
+        fn_80096AF8(arg0, M2C_FIELD(arg0, s32 *, 8), (u8 *) arg0 + 0xC, arg1);
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
