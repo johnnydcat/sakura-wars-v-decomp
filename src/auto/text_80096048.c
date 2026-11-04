@@ -60,7 +60,7 @@ struct MsgEntry {
     s32 (MsgTarget::*handler)(Msg *);
 };
 extern "C" M2C_UNK fn_800179FC(void *, const char *, ...);
-extern "C" M2C_UNK fn_800975D4(void *, s32);
+extern "C" void fn_800975D4(void *, s32);
 extern "C" const char lbl_803B8838[];
 struct AttachEntry {
     Obj *obj;
