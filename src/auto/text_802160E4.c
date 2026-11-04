@@ -8976,6 +8976,36 @@ s32 fn_80286470(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return (s64) arg1 * arg2 >= (s64) arg0 * arg3;
 }
 
+void fn_80286564(void *arg0, s32 arg1, u32 arg2) {
+    s32 *p;
+    s32 i;
+
+    p = (s32 *) arg0 + arg2;
+    i = (arg2 & 0xF) + 1;
+    while (--i != 0) {
+        *--p = arg1;
+    }
+    i = (arg2 >> 4) + 1;
+    while (--i != 0) {
+        p[-1] = arg1;
+        p[-2] = arg1;
+        p[-3] = arg1;
+        p[-4] = arg1;
+        p[-5] = arg1;
+        p[-6] = arg1;
+        p[-7] = arg1;
+        p[-8] = arg1;
+        p[-9] = arg1;
+        p[-10] = arg1;
+        p[-11] = arg1;
+        p[-12] = arg1;
+        p[-13] = arg1;
+        p[-14] = arg1;
+        p[-15] = arg1;
+        *(p -= 16) = arg1;
+    }
+}
+
 s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
     s32 result;
     s32 limit = 0x80000000;
