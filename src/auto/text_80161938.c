@@ -901,6 +901,17 @@ void *fn_8016C2FC(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_8016CD18(void *arg0, s32 arg1) {
+    u32 i;
+
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x3C); i++) {
+        if (arg1 == M2C_FIELD(M2C_FIELD(arg0, void ***, 0x38)[i], s32 *, 0x1C)) {
+            return M2C_FIELD(arg0, void ***, 0x38)[i];
+        }
+    }
+    return NULL;
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_8016E9B4(void *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
