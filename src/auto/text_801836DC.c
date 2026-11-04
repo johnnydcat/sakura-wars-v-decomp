@@ -3952,6 +3952,7 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1) {
         fn_8000FB90(level);
     }
 }
+#pragma cplusplus reset
 
 void fn_801B417C(void *arg0, s32 arg1) {
     M2C_UNK fn_8001AE30(void *);
@@ -4306,6 +4307,20 @@ void fn_801BD9C4(void *arg0) {
     extern const u8 lbl_803C4438[240];
 
     fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x8C) + 0x4EC, (s32) lbl_803C4438, 0xF0);
+}
+
+s32 fn_801BE074(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_801A0C20(s32, s32, s32, s32, s32, f32);
+    void *temp_r8;
+
+    temp_r8 = (u8 *) M2C_FIELD(arg0, void **, 0x238) + arg1 * 0xC;
+    if (M2C_FIELD(temp_r8, s32 *, 0x3B0) < 0) {
+        return -1;
+    }
+    if (GetUnk9C() == NULL) {
+        return -1;
+    }
+    return fn_801A0C20(M2C_FIELD(GetUnk9C(), s32 *, 0x4C), M2C_FIELD(temp_r8, s32 *, 0x3B0), M2C_FIELD(temp_r8, s32 *, 0x3B8), arg2, arg3, M2C_FIELD(temp_r8, f32 *, 0x3B4));
 }
 
 void fn_801BE0EC(void) {
