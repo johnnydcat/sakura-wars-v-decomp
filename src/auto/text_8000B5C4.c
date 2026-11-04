@@ -2209,7 +2209,7 @@ M2C_UNK fn_8001345C(s32 arg0, s32 arg1, f32 farg0) {
     if (arg1 >= 2) {
         return;
     }
-    fn_80012DF4(arg0, arg0 + arg1 * 0x118 + 0x450 TMP_F);
+    fn_80012DF4(arg0, arg0 + arg1 * 0x118 + 0x450, farg0);
 }
 
 f32 fn_80013480(s32 arg0, s32 arg1) {
@@ -12875,6 +12875,17 @@ void *fn_80064B80(void *arg0, s32 arg1) {
             fn_80017884(arg0);
         }
     }
+    return arg0;
+}
+
+void *fn_80064BD8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void fn_80063CA8(void *, s32, s32, s32, char *);
+    extern char lbl_803B7D78[];
+    extern u8 lbl_803E73C8[];
+
+    fn_80063CA8(arg0, arg1, arg2, arg3, lbl_803B7D78);
+    M2C_FIELD(arg0, s32 *, 0) = 0x53494447;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803E73C8;
     return arg0;
 }
 
