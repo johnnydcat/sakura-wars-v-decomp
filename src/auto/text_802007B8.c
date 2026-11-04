@@ -92,26 +92,24 @@ void fn_80200950(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
 }
 
-#pragma dont_inline on
-void fn_80200960(void *arg0, void *arg1) {
-    void *temp_r0;
-    void *temp_r3;
+#pragma cplusplus on
+extern "C" void fn_80200960(void *arg0, void *) {
+    Obj *obj;
+    DelObj *owned;
 
-    temp_r0 = M2C_FIELD(arg0, void **, 0x94);
-    if (temp_r0 != NULL) {
-        M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x10), void (**)(void *), 0x34)(temp_r0);
+    obj = M2C_FIELD(arg0, Obj **, 0x94);
+    if (obj != NULL) {
+        obj->destroy();
         M2C_FIELD(arg0, void **, 0x94) = NULL;
     }
-    temp_r3 = M2C_FIELD(arg0, void **, 0x98);
-    if (temp_r3 != NULL) {
-        if (temp_r3 != NULL) {
-            M2C_FIELD(M2C_FIELD(temp_r3, void **, 0x10), void (**)(void *, s32), 8)(temp_r3, 1);
-        }
+    owned = M2C_FIELD(arg0, DelObj **, 0x98);
+    if (owned != NULL) {
+        delete owned;
         M2C_FIELD(arg0, void **, 0x98) = NULL;
     }
     M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000;
 }
-#pragma dont_inline off
+#pragma cplusplus reset
 
 #pragma dont_inline off
 
