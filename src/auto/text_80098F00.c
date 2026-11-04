@@ -239,28 +239,26 @@ s32 fn_80099864(s32 *arg0) {
 
 #pragma push
 #pragma dont_inline on
-s32 fn_800998A0(s32 *arg0, void *arg1, s32 arg2) {
+s32 fn_800998A0(s32 *arg0, u32 *arg1, s32 arg2) {
     M2C_UNK fn_8037EDD0(s32, void *, u32);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
-    u32 *hdr;
     s32 size;
     u32 len;
     u32 off;
 
-    hdr = arg1;
     size = fn_80099864(arg0);
     if (arg2 < size) {
         return -1;
     }
-    fn_8037EEDC((s32) hdr, 0, size);
+    fn_8037EEDC((s32) arg1, 0, size);
     len = size - 0x10;
-    hdr[0] = 0x534D4D4B;
-    hdr[1] = ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000));
-    hdr[2] = 0x10000000;
-    M2C_FIELD(hdr, u16 *, 0xE) = 0;
-    M2C_FIELD(hdr, u16 *, 0xC) = 0;
-    off = hdr[2];
-    fn_8037EDD0((s32) ((u8 *) hdr + (((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000)))), (void *) *arg0, len);
+    arg1[0] = 0x534D4D4B;
+    arg1[1] = ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000));
+    arg1[2] = 0x10000000;
+    M2C_FIELD(arg1, u16 *, 0xE) = 0;
+    M2C_FIELD(arg1, u16 *, 0xC) = 0;
+    off = arg1[2];
+    fn_8037EDD0((s32) ((u8 *) arg1 + (((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000)))), (void *) *arg0, len);
     return size;
 }
 #pragma pop
@@ -905,6 +903,42 @@ M2C_UNK fn_8009AE54(s32 arg0, Variant *arg1) {
         }
     }
     return arg0;
+}
+
+M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
+    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
+    s32 sp8[2];
+    const char *str;
+    void *obj;
+    s32 res;
+    s32 count;
+    s32 len;
+
+    fn_80099060(sp8);
+    fn_8009906C(sp8, arg1);
+    str = (const char *) fn_80099074(sp8, arg2);
+    obj = arg0->obj;
+    if (obj != NULL) {
+        count = M2C_FIELD(obj, s32 *, 8) - 1;
+        M2C_FIELD(obj, s32 *, 8) = count;
+        if (count == 0) {
+            fn_8037D0E8(obj, 0);
+        }
+    }
+    if (str != NULL && *str != 0) {
+        len = strlen(str);
+        if (str == NULL || len <= 0) {
+            res = 0;
+        } else {
+            res = fn_803ACD98(&arg0->obj, str, len, 0);
+        }
+        arg0->obj = (void *) res;
+    } else {
+        arg0->obj = NULL;
+    }
+    arg0->type = 2;
+    arg0->unk8 = arg1;
+    arg0->unkC = arg2;
 }
 
 s32 fn_8009BB84(void) {
