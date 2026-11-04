@@ -4509,6 +4509,18 @@ u32 fn_801C1CD4(void *arg0, void *arg1) {
     return (u32) ((1 - temp_r4) | (temp_r4 - 1)) >> 0x1FU;
 }
 
+void fn_801C1F98(void *arg0) {
+    M2C_UNK fn_8000ECA8(const char *, ...);
+    M2C_UNK fn_801C577C();
+    extern const char lbl_803C4670[];
+    extern void *lbl_80570010;
+
+    fn_801C577C(arg0);
+    lbl_80570010 = NULL;
+    fn_8000ECA8(lbl_803C4670 + 0x4A);
+    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+}
+
 void fn_801C21A0(void *arg0) {
     M2C_UNK fn_801AFA4C(void *);
     M2C_UNK fn_801B9B68(s32);
