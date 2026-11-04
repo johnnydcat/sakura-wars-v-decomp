@@ -155,8 +155,12 @@ void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
 }
 
 void fn_80388178(void *arg0, f32 farg0) {
+    extern f32 lbl_805758D0;
+    f32 one = lbl_805758D0;
+
     M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
-    M2C_FIELD(arg0, f32 *, 0x20) = 1.0f / farg0;
+    farg0 = one / farg0;
+    M2C_FIELD(arg0, f32 *, 0x20) = farg0;
 }
 
 void fn_80388190(void *arg0, f32 farg0) {
