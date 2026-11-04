@@ -1055,18 +1055,19 @@ extern "C" void fn_80189EBC(void *arg0) {
 
 extern "C" void *fn_80189F14(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     extern void *lbl_8056FFBC;
-    void *base;
+    void **p;
     void *e;
     u32 i;
 
-    base = lbl_8056FFBC;
-    for (i = 0; i < M2C_FIELD(base, u32 *, 0x3B4); i++) {
-        e = M2C_FIELD((u8 *) base + i * 4, void **, 0x228);
+    p = (void **) ((u8 *) lbl_8056FFBC + 0x228);
+    for (i = 0; i < M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4); i++, p++) {
+        e = *p;
         if (arg1 == M2C_FIELD(e, s32 *, 0x94) && arg2 == M2C_FIELD(e, u32 *, 0x454)) {
-            if (arg3 == 0) {
+            if (arg3 != 0) {
+                arg3--;
+            } else {
                 return e;
             }
-            arg3--;
         }
     }
     return NULL;
