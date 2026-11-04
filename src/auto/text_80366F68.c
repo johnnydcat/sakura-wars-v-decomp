@@ -1269,6 +1269,20 @@ s32 fn_80372EF0(void) {
     return M2C_FIELD(lbl_8050D7E0, s32 *, 0xA4);
 }
 
+void fn_80372F00(s32 arg0) {
+    M2C_UNK fn_8037D2CC(s32, s32, s32);
+    void *fn_8037CF7C(s32, s32);
+    extern u8 lbl_8050D7E0[208];
+    s32 temp;
+
+    temp = M2C_FIELD(lbl_8050D7E0, s32 *, 0xA4);
+    if (temp != 0) {
+        fn_8037D2CC(temp, arg0, 0);
+    } else {
+        fn_8037CF7C(arg0, 0);
+    }
+}
+
 void fn_80372F2C(s32 arg0) {
     void fn_8037D0E8(s32, s32);
 
