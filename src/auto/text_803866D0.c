@@ -233,17 +233,17 @@ void fn_8038852C(u8 *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     for (; arg0 != arg1; arg0 += 0x60) {
         if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
             slot = (Slot *)(arg0 + 0x20);
-            cur = slot;
             obj = arg2;
             i = 0;
+            cur = (Slot *)(arg0 + 0x20);
             do {
                 if (slot->a != 0 && fn_80392878(*obj) != 0) {
                     fn_80388528((void *)*obj, cur, arg3, i);
                 }
-                obj++;
                 i++;
-                cur++;
                 slot++;
+                obj++;
+                cur++;
             } while (i < 3);
         }
     }
@@ -1682,6 +1682,16 @@ void fn_8039FF94(s32 arg0, s32 arg1) {
     lbl_80570BF8 = arg1;
 }
 
+s32 fn_8039FFA0(u32 arg0) {
+    extern s32 lbl_80570BF4;
+    extern s32 lbl_80570BF8;
+
+    if (arg0 >= (u32) lbl_80570BF8) {
+        return 0;
+    }
+    return ((s32 *) lbl_80570BF4)[arg0];
+}
+
 void fn_8039FFC4(s32 arg0, s32 arg1) {
     extern M2C_UNK lbl_8056EB30[4];
     lbl_8056EB30[arg0] = arg1;
@@ -1797,6 +1807,35 @@ void fn_803A0504(s32 arg0) {
 void fn_803A0514(s32 arg0) {
     extern s32 lbl_8056EB50[];
     lbl_8056EB50[0] = arg0;
+}
+
+s32 fn_803A0520(void) {
+    extern s32 lbl_8056EB50[];
+    extern u8 lbl_80570C08[];
+    void (*cb)(s32, void *);
+
+    cb = (void (*)(s32, void *)) lbl_8056EB50[0];
+    if (cb != NULL) {
+        cb(1, lbl_80570C08);
+    }
+    return 0;
+}
+
+s32 fn_803A0560(void) {
+    extern s32 lbl_8056EB50[];
+    extern u8 lbl_80570C08[];
+    void (*cb)(s32, void *);
+
+    cb = (void (*)(s32, void *)) lbl_8056EB50[1];
+    if (cb != NULL) {
+        cb(2, lbl_80570C08);
+    }
+    return 0;
+}
+
+void fn_803A05A4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    void fn_8039EBFC();
+    fn_8039EBFC(arg0, arg2, arg6 * arg3 * arg4);
 }
 
 s32 fn_803A0718(void *arg0) {
