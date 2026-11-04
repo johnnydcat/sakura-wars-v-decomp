@@ -215,16 +215,16 @@ s32 fn_8000769C(s32 arg0) {
     return (result & (1 << (arg0 - 2))) != 0;
 }
 
-s32 fn_800077F8(void) {
-    s32 fn_80007758(void);
+s32 fn_800077F8(s32 arg0) {
+    s32 fn_80007758(s32);
 
-    return fn_80007758() > 0;
+    return fn_80007758(arg0) > 0;
 }
 
-s32 fn_800078C4(void) {
-    s32 fn_80007824(void);
+s32 fn_800078C4(s32 arg0) {
+    s32 fn_80007824(s32);
 
-    return fn_80007824() > 0;
+    return fn_80007824(arg0) > 0;
 }
 
 s32 fn_800078F0(s32 arg0) {
