@@ -7695,6 +7695,23 @@ void fn_802734F8(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+void fn_80273844(void *arg0, u8 arg1, s64 arg2) {
+    struct {
+        u8 unk0;
+        s64 unk8;
+        s64 unk10;
+    } event;
+    void (*callback)(s32, void *);
+
+    callback = M2C_FIELD(arg0, void (**)(s32, void *), 0xD5C);
+    if (callback != NULL) {
+        event.unk0 = arg1;
+        event.unk8 = arg2;
+        event.unk10 = M2C_FIELD(arg0, s64 *, 0x9A0);
+        callback(M2C_FIELD(arg0, s32 *, 0xD60), &event);
+    }
+}
+
 s32 fn_80274308(void) {
     return 1;
 }
