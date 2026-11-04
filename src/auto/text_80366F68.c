@@ -2418,8 +2418,8 @@ void *fn_8037D034(s32 arg0, s32 arg1, s32 arg2) {
     extern s8 lbl_80570A90;
     extern s8 lbl_80570A91;
     extern s32 lbl_80570A94;
-    s32 var_r30;
     void *var_r31;
+    s32 var_r30;
 
     var_r30 = arg2;
     if (var_r30 == 0) {
@@ -2437,6 +2437,7 @@ void *fn_8037D034(s32 arg0, s32 arg1, s32 arg2) {
     }
     return var_r31;
 }
+#pragma dont_inline reset
 void fn_8037D174(void *arg0, s32 arg1) {
     M2C_UNK fn_8037DAC4(void *, s32);
     s32 var_r4;
