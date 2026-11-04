@@ -7896,11 +7896,11 @@ void fn_80252938(void *arg0, s32 arg1) {
 }
 
 void fn_80252F08(void *arg0) {
-    void fn_80253310(void *, s32);
-    f64 temp_f1;
+    void fn_80253310();
+    s32 temp_r5;
 
-    temp_f1 = M2C_FIELD(arg0, s32 *, 0x50C);
-    fn_80253310(arg0, 0.8 * temp_f1);
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x50C);
+    fn_80253310(arg0, (s32) (0.8 * temp_r5), temp_r5);
 }
 
 void fn_80252F64(void *arg0) {
