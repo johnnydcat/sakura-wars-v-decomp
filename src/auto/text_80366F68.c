@@ -879,6 +879,22 @@ s32 fn_8036ABB4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xF0) != 0;
 }
 
+void fn_8036ABC8(void *arg0) {
+    void fn_80372F2C(s32);
+    s32 temp;
+
+    temp = M2C_FIELD(arg0, s32 *, 0x100);
+    if (temp != 0) {
+        fn_80372F2C(temp);
+        M2C_FIELD(arg0, s32 *, 0x100) = 0;
+    }
+    temp = M2C_FIELD(arg0, s32 *, 0x104);
+    if (temp != 0) {
+        fn_80372F2C(temp);
+        M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    }
+}
+
 s32 fn_8036AC24(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x100) != 0;
 }
