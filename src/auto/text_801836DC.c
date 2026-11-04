@@ -14,7 +14,7 @@ M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
 M2C_UNK fn_801B43D8(void *, s32);
 s32 fn_8019F8C0(void *);
-M2C_UNK fn_801A3434(u8 *);
+void fn_801A3434(u8 *);
 M2C_UNK fn_80175CB0(s32, u8 *, s32);
 s32 fn_801BDD0C();
 
@@ -850,6 +850,25 @@ s32 fn_801867E0(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = (s32) *arg1;
     return 0x10;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801869F4(void *arg0) {
+    s32 zero;
+    u32 i;
+
+    zero = 0;
+    if (M2C_FIELD(arg0, DelObj4 ***, 0x54) != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x5C); i++) {
+            if ((M2C_FIELD(arg0, u32 **, 0x58)[i] >> 24) == 0) {
+                if (M2C_FIELD(arg0, DelObj4 ***, 0x54)[i] != NULL) {
+                    delete M2C_FIELD(arg0, DelObj4 ***, 0x54)[i];
+                    M2C_FIELD(arg0, s32 **, 0x54)[i] = zero;
+                }
+            }
+        }
+    }
+}
+#pragma cplusplus reset
 
 void fn_8018727C(void *arg0) {
     M2C_UNK fn_8001AAF0(s32);
