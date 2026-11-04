@@ -1100,9 +1100,9 @@ u8 fn_80302C24(void *arg0, void *arg1) {
 
 void fn_80302CB4(u32 arg0, void *arg1) {
     s32 n;
+    u16 a;
     u16 b;
     u16 *p;
-    u16 a;
     u16 i;
 
     if (arg0 > 1) {
@@ -2767,15 +2767,13 @@ void fn_80317130(void) {
     f32 sx, sy, sz, ox, oy, oz, hh, zmin, zmax;
 
     sx = M2C_FIELD(gx, f32 *, 0x54C) * lbl_8057549C;
-    sy = -M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
     hh = M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
-    ox = M2C_FIELD(gx, f32 *, 0x544) + sx;
-    oy = M2C_FIELD(gx, f32 *, 0x548) + hh;
+    sy = -M2C_FIELD(gx, f32 *, 0x550) * lbl_8057549C;
+    ox = lbl_805754A0 + (M2C_FIELD(gx, f32 *, 0x544) + sx);
+    oy = lbl_805754A0 + (M2C_FIELD(gx, f32 *, 0x548) + hh);
     zmin = M2C_FIELD(gx, f32 *, 0x554) * M2C_FIELD(gx, f32 *, 0x560);
     zmax = M2C_FIELD(gx, f32 *, 0x558) * M2C_FIELD(gx, f32 *, 0x560);
     sz = zmax - zmin;
-    ox = lbl_805754A0 + ox;
-    oy = lbl_805754A0 + oy;
     oz = zmax + M2C_FIELD(gx, f32 *, 0x55C);
     *(volatile u8 *)0xCC008000 = 0x10;
     *(volatile u32 *)0xCC008000 = 0x5101A;
@@ -2857,11 +2855,13 @@ void fn_80317280(s32 arg0, s32 arg1) {
 
 void fn_803172C0(s32 arg0) {
     extern void *__GXData;
+    void *gx;
 
     *(volatile u8 *) 0xCC008000 = 0x10;
+    gx = __GXData;
     *(volatile u32 *) 0xCC008000 = 0x1005;
     *(volatile u32 *) 0xCC008000 = arg0;
-    M2C_FIELD(__GXData, u16 *, 2) = 1;
+    M2C_FIELD(gx, u16 *, 2) = 1;
 }
 
 void fn_803172F0(s32 arg0) {
