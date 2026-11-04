@@ -10888,9 +10888,9 @@ void fn_8012B6B4(s32 arg0) {
     fn_8012B63C(arg0 - 0x34);
 }
 
-void fn_8012B6BC(s32 arg0) {
-    M2C_UNK fn_8012B5AC(s32);
-    fn_8012B5AC(arg0 - 0x34);
+void fn_8012B6BC(s32 arg0, s32 arg1) {
+    void fn_8012B5AC(void *, s32);
+    fn_8012B5AC((char *) arg0 - 0x34, arg1);
 }
 
 void fn_8012B6C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
