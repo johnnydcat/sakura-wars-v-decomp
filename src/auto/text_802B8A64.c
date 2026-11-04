@@ -1047,6 +1047,32 @@ void fn_80304430(void) {
     fn_803545C0(&__DVDThreadQueue);
 }
 
+s32 fn_80304440(void *arg0) {
+    s32 size;
+
+    switch (M2C_FIELD(arg0, s32 *, 0xC)) {
+    case -1:
+    case 0:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 10:
+    case 11:
+    case 12:
+        size = M2C_FIELD(arg0, s32 *, 0x20);
+        break;
+    case 2:
+        size = 0;
+        break;
+    case 1:
+        size = M2C_FIELD(arg0, s32 *, 0x20);
+        break;
+    }
+    return size;
+}
+
 void fn_80304560(void) {
 
 }
