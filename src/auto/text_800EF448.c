@@ -1741,6 +1741,22 @@ void fn_800F333C(void) {
     fn_801A5778();
 }
 
+s32 fn_800F3558(void *arg0, u32 arg1) {
+    extern void *lbl_8056FF68;
+    M2C_UNK fn_800F3858(void *, s32, s32);
+    s32 temp_r4;
+
+    if (arg1 != 0x64) {
+        return 0;
+    }
+    temp_r4 = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
+    if (temp_r4 <= 0) {
+        return 0;
+    }
+    fn_800F3858(arg0, temp_r4 - 1, 0);
+    return 0;
+}
+
 void fn_800F3C08(s32 arg0) {
     void fn_800F35AC();
 
