@@ -1076,6 +1076,15 @@ void fn_8039EBA4(void) {
     fn_8039E28C();
 }
 
+void fn_8039EBA8(f32 *arg0, const f32 (*arg1)[4], s32 arg2) {
+    extern const f32 lbl_80575B80;
+
+    arg0[0] = arg1[0][arg2];
+    arg0[1] = arg1[1][arg2];
+    arg0[2] = arg1[2][arg2];
+    arg0[3] = lbl_80575B80;
+}
+
 void fn_8039EBD0(f32 (*arg0)[4], s32 arg1, const f32 *arg2) {
     arg0[0][arg1] = arg2[0];
     arg0[1][arg1] = arg2[1];
@@ -1414,6 +1423,11 @@ void fn_803A15CC(M2C_UNK arg0, M2C_UNK arg1) {
     void fn_8039EBFC();
 
     fn_8039EBFC(arg0, arg1, 0x10);
+}
+
+void fn_803A15D4(void *arg0, void *arg1) {
+    void fn_8039EBFC();
+    fn_8039EBFC(arg0, (s8 *) arg1 + 0x10, 0x10);
 }
 
 void fn_803A15EC(s32 arg0, void *arg1) {
