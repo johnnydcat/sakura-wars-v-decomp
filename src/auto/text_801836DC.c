@@ -169,6 +169,20 @@ void fn_80184358(void *arg0) {
     }
 }
 
+void fn_80184870(void *arg0) {
+    M2C_UNK fn_8000D810(void *);
+    void *next;
+    void *e;
+
+    e = M2C_FIELD(arg0, void **, 0x5C);
+    while (e != NULL) {
+        next = *(void **) e;
+        fn_8000D810(e);
+        e = next;
+    }
+    M2C_FIELD(arg0, void **, 0x5C) = NULL;
+}
+
 void fn_801849A0(void *arg0) {
     void *temp_r3;
 
