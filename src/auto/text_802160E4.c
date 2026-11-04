@@ -2202,6 +2202,14 @@ s16 fn_802356F0(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 2)), s16 *, 0xDA);
 }
 
+void fn_802359C0(void *arg0, s32 arg1) {
+    if (arg1 == 0) {
+        M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0xAC) = 1;
+}
+
 s32 fn_802359E0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
@@ -3451,6 +3459,16 @@ s32 arg1;
     lbl_80461240[0] = arg0;
     lbl_80461244[0] = arg1;
     return arg0;
+}
+
+void fn_80247528(s32 arg0) {
+    M2C_UNK fn_8021C474(s32, s32, s32);
+    extern s32 lbl_80461240[];
+
+    fn_8021C474((s32)&lbl_80461240[2], arg0, 0xFF);
+    if (lbl_80461240[0] != 0) {
+        ((void (*)(s32, s32 *))lbl_80461240[0])(lbl_80461240[1], &lbl_80461240[2]);
+    }
 }
 
 #pragma dont_inline on
