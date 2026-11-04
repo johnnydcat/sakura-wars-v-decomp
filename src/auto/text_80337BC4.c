@@ -4410,6 +4410,25 @@ extern "C" s32 fn_8035FC3C(void) {
     }
     return 1;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_8035FD5C(void) {
+    extern void *lbl_80570978;
+    extern s32 lbl_805709A0;
+    s32 saved;
+
+    if (lbl_80570978 != 0 && !(M2C_FIELD(lbl_80570978, s32 *, 4) & 0x40000000)
+        && M2C_FIELD(lbl_80570978, s32 *, 0x1F8) != 0) {
+        saved = lbl_805709A0;
+        lbl_805709A0 = (s32) lbl_80570978;
+        fn_80360074(lbl_80570978);
+        ((Slot1Obj *)lbl_80570978)->slot1(1);
+        lbl_805709A0 = saved;
+    }
+    return 1;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_8035FDD0(f32 farg0) {
