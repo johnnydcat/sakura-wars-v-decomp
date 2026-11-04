@@ -1987,13 +1987,23 @@ s32 fn_800B1950(void) {
 }
 
 s32 fn_800B1958(void *arg0) {
+    s32 result;
+
     if (M2C_FIELD(arg0, s32 *, 0x1E4) != 0) {
         return -0xA;
     }
     if (M2C_FIELD(arg0, s32 *, 0x1EC) != 0) {
-        return M2C_FIELD(arg0, s32 *, 0x1F0) != 0 ? 3 : 0;
+        result = 0;
+        if (M2C_FIELD(arg0, s32 *, 0x1F0) != 0) {
+            result = 3;
+        }
+        return result;
     }
-    return M2C_FIELD(arg0, s32 *, 0x1E8) != 0 ? 1 : 2;
+    result = 2;
+    if (M2C_FIELD(arg0, s32 *, 0x1E8) != 0) {
+        result = 1;
+    }
+    return result;
 }
 
 void fn_800B19A8(void *arg0) {
