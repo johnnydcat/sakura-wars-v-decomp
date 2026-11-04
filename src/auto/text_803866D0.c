@@ -1316,6 +1316,11 @@ void fn_8039D354(s32 arg0) {
     lbl_8056E020[0x3E8 / 4] = arg0;
 }
 
+void fn_8039D364(s32 arg0) {
+    extern s32 lbl_8056E020[];
+    lbl_8056E020[0x3EC / 4] = arg0;
+}
+
 f32 fn_8039DF18(f32 farg0) {
     return __fabsf(farg0);
 }
