@@ -198,14 +198,15 @@ void fn_803698A0(void *arg0, u8 *arg1) {
     extern const u8 lbl_803D8D38[48];
     extern const f32 lbl_805756DC;
     extern const f32 lbl_805756E0;
+    const u8 *colors = lbl_803D8D38;
 
     M2C_FIELD(arg0, s32 *, 0) = 0x54494C48;
     M2C_FIELD(arg0, u32 *, 4) &= ~0x20000000;
     fn_80387F80((u8 *) arg0 + 0x3C);
     fn_80369D3C(arg0, 2);
-    fn_80369BD8(arg0, lbl_803D8D38);
-    fn_80369B04((s32) arg0, (s32) (lbl_803D8D38 + 0x10));
-    fn_80369B1C((s32) arg0, (s32) (lbl_803D8D38 + 0x20));
+    fn_80369BD8(arg0, colors);
+    fn_80369B04((s32) arg0, (s32) (colors + 0x10));
+    fn_80369B1C((s32) arg0, (s32) (colors + 0x20));
     fn_80369C7C(arg0, lbl_805756DC, lbl_805756E0);
 }
 
@@ -2868,6 +2869,13 @@ extern "C" void fn_80381948(Obj *arg0) {
 extern "C" void fn_80381958(Obj *arg0) {
     arg0->slot3();
 }
+
+#pragma cplusplus on
+extern "C" void fn_80381988(Obj *arg0) {
+    arg0->slot5();
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_803819A8(void) {
