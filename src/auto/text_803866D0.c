@@ -1061,6 +1061,33 @@ s32 fn_803920C0(void *arg0, void *arg1, f32 farg0) {
     return temp_r31 + fn_8039AE3C((M2C_FIELD(arg1, f32 *, 0xFC) * farg0) + M2C_FIELD(arg0, f32 *, 0x58));
 }
 
+f32 fn_8039227C(f32 farg0) {
+    extern const f32 lbl_803DB4A8[];
+    extern const f32 lbl_80575984;
+    extern const f32 lbl_80575988;
+    s32 neg;
+    f32 pow;
+    f32 sum;
+
+    neg = farg0 < lbl_80575984;
+    if (neg) {
+        farg0 = -farg0;
+    }
+    sum = lbl_80575988 + farg0;
+    pow = farg0 * farg0;
+    sum += pow * lbl_803DB4A8[2];
+    pow *= farg0;
+    sum += pow * lbl_803DB4A8[3];
+    pow *= farg0;
+    sum += pow * lbl_803DB4A8[4];
+    pow *= farg0;
+    sum += pow * lbl_803DB4A8[5];
+    if (neg) {
+        return lbl_80575988 / sum;
+    }
+    return sum;
+}
+
 void fn_80392650(void *arg0) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0x20) = 0;
@@ -4261,6 +4288,17 @@ void fn_803A4B74(s32 arg0, s32 arg1) {
     s32 fn_803A437C();
 
     fn_803A33DC(arg0, arg1, (void (*)()) fn_803A437C);
+}
+
+s32 fn_803A4B80(u32 arg0, const u16 *arg1, s32 arg2) {
+    s32 i;
+
+    for (i = 0; i < arg2; i++) {
+        if (arg0 == arg1[i]) {
+            break;
+        }
+    }
+    return i;
 }
 
 s32 fn_803A4FF4(void *arg0) {
