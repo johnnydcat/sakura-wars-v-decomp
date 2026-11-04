@@ -6570,9 +6570,9 @@ s32 fn_803AD27C(s32 arg0, const u8 *arg1) {
     u32 sp8;
     u32 v;
     u32 x;
+    u32 i;
     u32 *p;
     u32 *q;
-    u32 i;
 
     if (*(const u32 *) arg1 != 0x4748534C) {
         return 0;
