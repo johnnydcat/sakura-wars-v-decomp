@@ -2785,6 +2785,21 @@ s32 fn_800BF478(void *arg0, s32 arg1) {
     return 1;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800179FC(s32, void *, ...);
+extern "C" u8 lbl_803B9758[];
+extern "C" M2C_UNK fn_800BF484(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x64) != 0) {
+        fn_800179FC((s32) arg0, lbl_803B9758);
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x64) = 1;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    ((VTask *) arg0)->v12();
+    return 1;
+}
+#pragma cplusplus reset
+
 M2C_UNK fn_800BF4E8(void *arg0) {
     M2C_UNK fn_800179FC(s32, void *, ...);
     extern u8 lbl_803B9758[];
@@ -3583,6 +3598,54 @@ s32 fn_800C7E00(void *arg0) {
     }
     return 0;
 }
+
+s32 fn_800C7E30(void *arg0, s32 arg1) {
+    u32 i;
+    u32 count;
+    void *inner;
+    void *elem;
+
+    if (arg1 < 0) {
+        return -1;
+    }
+    count = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), u32 *, 0x18);
+    for (i = 0; i < count; i++) {
+        inner = M2C_FIELD(arg0, void **, 0x14);
+        if (i >= M2C_FIELD(M2C_FIELD(inner, void **, 0x14), u32 *, 0x18)) {
+            elem = NULL;
+        } else {
+            elem = M2C_FIELD(inner, void ***, 0x1C)[i];
+        }
+        if (arg1 == M2C_FIELD(M2C_FIELD(elem, void **, 0x14), s32 *, 0x10)) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void fn_800C7EB0(void *arg0, s32 arg1) {
+    s32 var_r31;
+    u32 var_r30;
+    u32 temp_r29;
+    void *temp_r3;
+    void *temp_r3_2;
+
+    var_r30 = 0U;
+    var_r31 = 0;
+    temp_r29 = M2C_FIELD(arg0, u32 *, 0x78);
+    while (var_r30 < temp_r29) {
+        temp_r3 = *(void **) (M2C_FIELD(arg0, u8 **, 0x74) + var_r31);
+        if (temp_r3 != NULL) {
+            temp_r3_2 = M2C_FIELD(temp_r3, void **, 0x1C);
+            if (temp_r3_2 != NULL) {
+                (*(void (**)(void *, s32)) (M2C_FIELD(temp_r3_2, u8 **, 4) + 0xC))(temp_r3_2, arg1);
+            }
+        }
+        var_r31 += 4;
+        var_r30 += 1;
+    }
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 void fn_800C82A8(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
