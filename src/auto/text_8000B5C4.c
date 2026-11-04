@@ -11099,6 +11099,17 @@ void fn_8006A2A8(s32 arg0) {
     }
 }
 
+void fn_8006A2E8(s32 arg0) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_8007F45C(void *, s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x3D8);
+    if (temp_r3 != 0) {
+        fn_8007F45C(temp_r3, arg0);
+    }
+}
+
 void fn_8006A328(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80070DA4(void *, s32);
