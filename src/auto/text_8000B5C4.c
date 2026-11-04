@@ -2200,8 +2200,8 @@ M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
     return fn_80230D1C(arg0) == 5;
 }
 
-M2C_UNK fn_8001345C(TMP_SIG) {
-    TMP_DECL;
+M2C_UNK fn_8001345C(s32 arg0, s32 arg1, f32 farg0) {
+    void fn_80012DF4(s32, s32, f32);
 
     if (arg1 < 0) {
         return;
@@ -12855,6 +12855,17 @@ void *fn_80064B80(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_80064C28(void *arg0) {
+    void fn_800643FC(void *, s32);
+    void *temp_r4 = M2C_FIELD(arg0, void **, 0x38);
+
+    if (M2C_FIELD(temp_r4, s32 *, 0x38) == 0) {
+        if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x28), u32 *, 0x54) & 0x100010) {
+            fn_800643FC(arg0, 1);
+        }
+    }
 }
 
 void fn_80064C5C(void *arg0) {
