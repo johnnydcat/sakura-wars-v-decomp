@@ -5845,6 +5845,14 @@ M2C_UNK *fn_80287C64(void) {
     return *(M2C_UNK **) lbl_8048A03C;
 }
 
+void fn_80287C70(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_8048A570[];
+
+    memset(lbl_8048A570, 0, 0x128);
+    lbl_8048A570[1] = 8;
+}
+
 void fn_80287CB4(void) {
 
 }
