@@ -46,10 +46,6 @@ typedef struct StrIter {
     u8 pad[0xC];
 } StrIter;
 
-typedef struct StrHandle {
-    s32 rep;
-} StrHandle;
-
 static inline void Str_Copy(s32 *out, s32 *src) {
     s32 rep = *src;
     if (rep != 0) {
@@ -752,7 +748,7 @@ void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_8038CCEC(s32 arg0, s32 arg1, s32 arg2) {
+M2C_UNK fn_8038CCEC(s32 arg0, u32 *arg1, s32 arg2) {
     typedef struct {
         s32 a;
         const u8 *b;
@@ -770,23 +766,22 @@ M2C_UNK fn_8038CCEC(s32 arg0, s32 arg1, s32 arg2) {
     u32 j;
     void *found;
 
-    if (M2C_FIELD(arg1, u32 *, 0) == 0) {
-        return;
-    }
-    fn_80393AFC(arg0);
-    for (i = 0; i < M2C_FIELD(arg1, u32 *, 0); i++) {
-        e = (Entry *) M2C_FIELD(arg1, u32 *, 4) + i;
-        id = -1;
-        if (e->a != 0) {
-            found = fn_8038EE04(e->b, lbl_8056E020[0x3E8 / 4]);
-            if (found == NULL) {
-                continue;
+    if (arg1[0] != 0) {
+        fn_80393AFC(arg0);
+        for (i = 0; i < arg1[0]; i++) {
+            e = (Entry *) arg1[1] + i;
+            id = -1;
+            if (e->a != 0) {
+                found = fn_8038EE04(e->b, lbl_8056E020[0x3E8 / 4]);
+                if (found == NULL) {
+                    continue;
+                }
+                id = fn_80389E04(arg0, e->a, e->b, found);
             }
-            id = fn_80389E04(arg0, e->a, e->b, found);
-        }
-        if (id != -1) {
-            for (j = 0; j < e->n; j++) {
-                fn_8038BE18(arg0, e->list + j * 0xC, arg2, id);
+            if (id != -1) {
+                for (j = 0; j < e->n; j++) {
+                    fn_8038BE18(arg0, e->list + j * 0xC, arg2, id);
+                }
             }
         }
     }
@@ -1099,14 +1094,17 @@ M2C_UNK fn_8038E6EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_8038E594(s32, s32, s32, s32);
     u16 *src;
     u16 *dst;
-    s32 i;
+    u32 n;
 
     fn_8038E594(arg0, arg1, arg3, arg4);
     if (arg2 > arg4) {
         src = (u16 *) arg1 + arg4;
         dst = (u16 *) arg0 + arg4;
-        for (i = arg4; i < arg2; i++) {
-            *dst++ = *src++;
+        n = arg2 - arg4;
+        if (arg4 < arg2) {
+            do {
+                *dst++ = *src++;
+            } while (--n != 0);
         }
     }
 }
@@ -3200,6 +3198,36 @@ void fn_80398268(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x16) = 0;
 }
 
+s32 fn_8039828C(void *arg0, s32 arg1, u8 *arg2) {
+    s32 fn_8039B1D0(s32 *);
+    u8 *fn_8039B1D8(u8 *);
+    void fn_80382D68(s32, s32);
+    s32 fn_80399ADC(void *, s32, void *);
+    s32 fn_803A193C(void *, s32, void *);
+    u8 *p;
+
+    if (fn_8039B1D0((s32 *) arg2) != 'HTSF') {
+        fn_80382D68(3, 8);
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0xC) = (u16) ((s32) arg2 * 3);
+    p = fn_8039B1D8(arg2);
+    while (1) {
+        switch (fn_8039B1D0((s32 *) p)) {
+        case 'GBIX':
+            p += 0x10;
+            break;
+        case 'PVRT':
+            return fn_80399ADC(arg0, arg1, p);
+        case 'HTSF':
+            return fn_803A193C(arg0, arg1, p);
+        default:
+            fn_80382D68(3, 0x1B);
+            return 0;
+        }
+    }
+}
+
 s32 fn_80398380(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1C) & 0x8000;
 }
@@ -4904,6 +4932,50 @@ void fn_8039E3D0(s32 arg0, s32 arg1, s32 arg2) {
 
     fn_8039E270();
     fn_8039E37C(arg0, arg2);
+}
+
+void fn_80346090(f32 *a, f32 *b);
+void fn_8039E414(f32 *arg0, f32 *arg1) {
+    f32 res[12];
+    f32 tmp[12];
+    f32 a = arg1[0];
+    f32 b = arg1[1];
+    f32 c = arg1[2];
+    f32 d = arg1[3];
+    f32 e = arg1[4];
+    f32 f = arg1[5];
+    f32 g = arg1[6];
+    f32 h = arg1[7];
+    f32 i = arg1[8];
+    f32 j = arg1[9];
+    f32 k = arg1[10];
+    f32 l = arg1[11];
+
+    tmp[0] = a;
+    tmp[1] = b;
+    tmp[2] = c;
+    tmp[3] = d;
+    tmp[4] = e;
+    tmp[5] = f;
+    tmp[6] = g;
+    tmp[7] = h;
+    tmp[8] = i;
+    tmp[9] = j;
+    tmp[10] = k;
+    tmp[11] = l;
+    fn_80346090(tmp, res);
+    arg0[0] = res[0];
+    arg0[1] = res[1];
+    arg0[2] = res[2];
+    arg0[3] = res[3];
+    arg0[4] = res[4];
+    arg0[5] = res[5];
+    arg0[6] = res[6];
+    arg0[7] = res[7];
+    arg0[8] = res[8];
+    arg0[9] = res[9];
+    arg0[10] = res[10];
+    arg0[11] = res[11];
 }
 
 void fn_8039E508(void *arg0, void *arg1) {
@@ -9094,8 +9166,11 @@ void fn_803AC57C(s32 *out, s32 *src, s32 *other) {
     s32 length;
     s32 res;
 
-    Str_Copy(out, src);
-    rep = (struct StrRep *)*out;
+    rep = (struct StrRep *)*src;
+    if (rep != NULL) {
+        rep->refcount++;
+    }
+    *out = (s32)rep;
     if (rep != NULL && rep->length > 0) {
         rhs = (struct StrRep *)*other;
         if (rhs != NULL) {
@@ -9117,7 +9192,11 @@ void fn_803AC57C(s32 *out, s32 *src, s32 *other) {
         }
         *out = res;
     } else {
-        Str_Copy(out, other);
+        rhs = (struct StrRep *)*other;
+        if (rhs != NULL) {
+            rhs->refcount++;
+        }
+        *out = (s32)rhs;
     }
 }
 
