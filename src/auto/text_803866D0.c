@@ -2151,6 +2151,7 @@ s32 fn_803930D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     return 1;
 }
 #pragma use_lmw_stmw reset
+#pragma pop
 
 void fn_8039316C(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_UNK fn_8039318C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -4341,30 +4342,36 @@ void fn_8039B950(void) {
     extern const Defaults lbl_803DB7D0;
     extern s32 lbl_8056E020[];
     void fn_8039EBFC();
-    u8 *p = (u8 *) lbl_8056E020;
-    f32 *q;
-    s32 i;
+    const Defaults *src = &lbl_803DB7D0;
     u8 *d;
+    u8 *p = (u8 *) lbl_8056E020;
+    s32 i;
+    s32 j;
+    f32 *q;
+    const f32 *a;
+    const f32 *b;
 
     M2C_FIELD(p, s32 *, 0xAC) = 0;
     M2C_FIELD(p, s32 *, 0xB0) = 0;
     q = (f32 *) (p + 0xE8);
-    q[0] = lbl_803DB7D0.a[0];
-    q[1] = lbl_803DB7D0.a[1];
-    q[2] = lbl_803DB7D0.a[2];
-    q[3] = lbl_803DB7D0.a[3];
-    q[4] = lbl_803DB7D0.b[0];
-    q[5] = lbl_803DB7D0.b[1];
-    q[6] = lbl_803DB7D0.b[2];
-    q[7] = lbl_803DB7D0.b[3];
+    a = src->a;
+    b = src->b;
+    q[0] = a[0];
+    q[1] = a[1];
+    q[2] = a[2];
+    q[3] = a[3];
+    q[4] = b[0];
+    q[5] = b[1];
+    q[6] = b[2];
+    q[7] = b[3];
     d = p + 0x108;
     for (i = 0; i < 3; i++) {
-        fn_8039EBFC(d, lbl_803DB7D0.c, 0x20);
+        fn_8039EBFC(d, src->c, 0x20);
         d += 0x20;
     }
     d = p + 0x168;
-    for (i = 0; i < 8; i++) {
-        fn_8039EBFC(d, lbl_803DB7D0.d, 0x50);
+    for (j = 0; j < 8; j++) {
+        fn_8039EBFC(d, src->d, 0x50);
         d += 0x50;
     }
     fn_8039B2D0(0x10);
