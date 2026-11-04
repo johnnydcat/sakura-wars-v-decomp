@@ -63,10 +63,6 @@ static inline void *GetField88(void) {
     return (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL;
 }
 
-static inline s32 Obj_IsStarted(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4) & 1;
-}
-
 static inline BOOL Actor_IsKind(void *arg0, s32 kind) {
     return fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == kind;
 }
