@@ -970,6 +970,14 @@ void fn_80191700(s32 arg0) {
     fn_800F40EC(arg0 - 0x34);
 }
 
+void fn_801919D8(void *arg0) {
+    M2C_UNK fn_801A0730(s32);
+
+    if (M2C_FIELD(arg0, s32 *, 0x6C) != 0) {
+        fn_801A0730(M2C_FIELD(GetUnk9C(), s32 *, 0x4C));
+    }
+}
+
 s32 fn_80192398(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x60) - 0xC) == 0;
 }
@@ -3910,6 +3918,13 @@ s32 *fn_801C116C(void *arg0) {
         return (s32 *) (M2C_FIELD(temp_r3, s32 *, 0x20) + (M2C_FIELD(arg0, s32 *, 0x454) * 0x17C));
     }
     return NULL;
+}
+
+s32 fn_801C1198(void *arg0) {
+    if (M2C_FIELD(arg0, u32 *, 0x45C) <= 2U) {
+        return (s32) fn_801C116C(arg0) + (M2C_FIELD(arg0, s32 *, 0x45C) * 0x24) + 4;
+    }
+    return 0;
 }
 
 s32 fn_801C128C(void *arg0) {
