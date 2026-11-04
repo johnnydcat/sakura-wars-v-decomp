@@ -4372,6 +4372,22 @@ void fn_800C1CA4(void *arg0, s32 arg1, s32 arg2) {
     sprintf(arg1, (void *) (lbl_803B97A8 + 0xA), (u8 *) temp_r7 + 0x10, M2C_FIELD(temp_r7, s32 **, 0x34)[arg2] - 1);
 }
 
+void fn_800C1D2C(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8021C4B8(s32, void *);
+    M2C_UNK strcpy(s32, s32);
+    M2C_UNK sprintf(s32, void *, ...);
+    extern const u8 lbl_803B97A8[];
+    void *temp_r7;
+
+    if (arg2 == 0) {
+        strcpy(arg1, M2C_FIELD(arg0, s32 *, 0x14) + 0x10);
+        fn_8021C4B8(arg1, (void *) (lbl_803B97A8 + 0x16));
+        return;
+    }
+    temp_r7 = M2C_FIELD(arg0, void **, 0x14);
+    sprintf(arg1, (void *) (lbl_803B97A8 + 0x1D), (u8 *) temp_r7 + 0x10, M2C_FIELD(temp_r7, s32 **, 0x34)[arg2] - 1);
+}
+
 s32 fn_800C2CF0(void *arg0, s32 arg1) {
     u32 i;
 
