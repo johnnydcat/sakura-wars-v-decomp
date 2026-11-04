@@ -7017,7 +7017,7 @@ void fn_8024CAB8(void *arg0) {
     fn_8027E758(M2C_FIELD(arg0, s32 *, 0x58), fn_8024CACC, arg0);
 }
 
-void fn_8024D4BC(void *arg0) {
+void fn_8024D4BC(void *arg0, s32 arg1) {
     void fn_8026F6D0();
     fn_8026F6D0(M2C_FIELD(arg0, s32 *, 0x58));
 }
