@@ -364,6 +364,27 @@ void fn_802AD700(void *arg0, f32 farg0) {
     }
 }
 
+void fn_802AD720(void *arg0, s32 arg1, f32 farg0) {
+    extern f32 lbl_80575180;
+    extern f32 lbl_80575184;
+    f32 v;
+    s32 changed;
+
+    v = farg0 > lbl_80575180 ? lbl_80575180 : (farg0 < lbl_80575184 ? lbl_80575184 : farg0);
+    changed = 0;
+    if (arg1 != *(u8 *)((char *)arg0 + 0xA5)) {
+        *(u8 *)((char *)arg0 + 0xA5) = arg1;
+        changed = 1;
+    }
+    if (v != *(f32 *)((char *)arg0 + 0xB8)) {
+        *(f32 *)((char *)arg0 + 0xB8) = v;
+        changed = 1;
+    }
+    if (changed != 0) {
+        *(u16 *)((char *)arg0 + 0xA2) |= 0x100;
+    }
+}
+
 void fn_802AD790(void *arg0, s32 arg1) {
     if (arg1 > 0x7F) {
         arg1 = 0x7F;
@@ -595,6 +616,36 @@ void fn_802AEFF0(void) {
 
 s32 fn_802AF0F0(s32 arg0, s32 arg1) {
     return arg1 * 0x104;
+}
+
+void fn_802AF410(void *arg0) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_802AC980(void *);
+    M2C_UNK fn_802ACA20(void *);
+    M2C_UNK fn_802ACCB0(void *);
+    void **head = (void **) ((char *) arg0 + 8);
+    void **it;
+    void **cur;
+    s32 level;
+
+    for (it = *head; it != head;) {
+        cur = it;
+        it = *it;
+        fn_802AC980((char *) cur - 0xFC);
+    }
+    for (it = *head; it != head;) {
+        cur = it;
+        it = *it;
+        fn_802ACA20((char *) cur - 0xFC);
+    }
+    level = OSDisableInterrupts();
+    for (it = *head; it != head;) {
+        cur = it;
+        it = *it;
+        fn_802ACCB0((char *) cur - 0xFC);
+    }
+    OSRestoreInterrupts(level);
 }
 
 void fn_802AF4C0(void *arg0) {
