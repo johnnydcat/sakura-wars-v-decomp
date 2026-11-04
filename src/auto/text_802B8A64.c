@@ -216,12 +216,12 @@ u32 fn_802BC680(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     extern void *lbl_805702B4;
+    u32 line;
     void *tm = lbl_805702B4;
     M2C_UNK level = OSDisableInterrupts();
     u32 hcount;
     u32 vcount0;
     u32 vcount;
-    u32 line;
 
     vcount = *(volatile u16 *) 0xCC00202C & 0x7FF;
     do {
