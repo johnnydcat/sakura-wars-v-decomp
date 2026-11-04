@@ -3944,6 +3944,9 @@ void fn_8035D980(void *arg0, u16 *arg1) {
     OSRestoreInterrupts(level);
 }
 
+#pragma push
+#pragma fp_contract off
+#pragma sdata2_threshold 8
 void fn_8035DA10(u32 arg0, s16 *arg1, s16 *arg2) {
     f64 fn_80224028(f32);
     f64 fn_802247DC(f32);
@@ -3962,7 +3965,7 @@ void fn_8035DA10(u32 arg0, s16 *arg1, s16 *arg2) {
     *arg2 = temp_r0;
     *arg1 = 0x7FFF - (u16) temp_r0;
 }
-
+#pragma pop
 void fn_8035DAD0(s32 arg0) {
     extern s32 lbl_80570960;
     lbl_80570960 = arg0;
@@ -5615,6 +5618,24 @@ s32 fn_80363A2C(void *arg0) {
     M2C_UNK fn_803861A4(M2C_UNK);
     fn_803861A0(*M2C_FIELD(arg0, s32 **, 8), 2);
     fn_803861A4(2);
+    return 1;
+}
+
+s32 fn_80363A64(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80362AA4(s32, s32, s32);
+    s32 fn_80372F34(s32);
+    M2C_UNK fn_80386198(s32, s32, s32);
+    s32 buf;
+    void *obj;
+
+    buf = fn_80372F34(0x10);
+    obj = (void *) fn_80362AA4(arg0, 8, 1);
+    if (buf == 0 || obj == NULL) {
+        return 0;
+    }
+    fn_80386198(buf, arg1, 2);
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = fn_80363A2C;
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = buf;
     return 1;
 }
 
