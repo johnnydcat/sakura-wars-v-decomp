@@ -347,11 +347,11 @@ s32 fn_8033A2D0(SeqTrack *arg0) {
     return (temp->unk68 + temp->unk6C[arg0->unkC]) >> 16;
 }
 
-void fn_8033A300(void *arg0) {
-    fn_80338820(M2C_FIELD(arg0, void **, 4), (M2C_FIELD(arg0, s32 *, 0x2C) + M2C_FIELD(arg0, s32 *, 0x34)) >> 16);
-    fn_80338860(M2C_FIELD(arg0, void **, 4), M2C_FIELD(arg0, s32 **, 8)[0xAC / 4 + M2C_FIELD(arg0, u8 *, 0xC)] >> 16);
-    fn_80338920(M2C_FIELD(arg0, void **, 4), fn_8033A2D0(arg0));
-    fn_803388A0(M2C_FIELD(arg0, void **, 4), M2C_FIELD(arg0, u8 **, 8)[0xEC + M2C_FIELD(arg0, u8 *, 0xC)]);
+void fn_8033A300(SeqTrack *arg0) {
+    fn_80338820(arg0->unk4, (arg0->unk2C + arg0->unk34) >> 16);
+    fn_80338860(arg0->unk4, arg0->unk8->unkAC[arg0->unkC] >> 16);
+    ((void (*)(void *, s32)) fn_80338920)(arg0->unk4, fn_8033A2D0(arg0));
+    fn_803388A0(arg0->unk4, arg0->unk8->unkEC[arg0->unkC]);
 }
 
 #pragma push
