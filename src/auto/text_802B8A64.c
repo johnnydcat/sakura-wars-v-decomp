@@ -3973,7 +3973,7 @@ void *fn_8031A540(void *arg0, s32 arg1) {
     M2C_UNK OSCreateAlarm(void *);
     s32 fn_802D3A00(s32, void *);
     extern u8 lbl_80422B90[];
-    extern void *lbl_804E7348[2];
+    extern void *lbl_804E7348[];
     u8 *p;
     s32 i;
 
@@ -4001,7 +4001,7 @@ void *fn_8031A600(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_8034B0C0(void *);
     extern u8 lbl_80422B90[];
-    extern void *lbl_804E7348[2];
+    extern void *lbl_804E7348[];
     u8 *p;
     s32 i;
 
