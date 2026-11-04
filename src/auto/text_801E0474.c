@@ -23,6 +23,20 @@ extern "C" void fn_801EBB88(void *arg0);
 extern "C" M2C_UNK fn_8000D810(void *);
 #pragma cplusplus off
 
+typedef struct SlotRec {
+    s32 unk0;
+    u8 pad4[0xC];
+    s32 unk10;
+    u8 pad14[0x10];
+} SlotRec;
+
+typedef struct SlotOwner {
+    u8 pad0[0xA0];
+    void *unkA0[3];
+    u8 padAC[0x3E0];
+    SlotRec recs[3];
+} SlotOwner;
+
 void *fn_801E0550(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -347,6 +361,33 @@ void fn_801E2B7C(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x8C) = 0;
         }
     }
+}
+
+void *fn_801E40BC(void *arg0, s32 arg1) {
+    void *fn_8000D760(s32);
+    void fn_80354900(u64);
+    void fn_8035F18C(s32);
+    void fn_8035F19C(f32);
+    void *fn_8035F4FC(void *, s32);
+    void *fn_8036A7EC(void *, void *);
+    void *obj;
+
+    obj = fn_8000D760(0x98);
+    if (obj != NULL) {
+        obj = fn_8035F4FC(obj, arg1);
+    }
+    M2C_FIELD(arg0, void **, 0) = obj;
+    while (M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x90) == 0) {
+        fn_80354900(*(u32 *) 0x800000F8 / 4 / 1000000);
+    }
+    obj = fn_8000D760(0x150);
+    if (obj != NULL) {
+        obj = fn_8036A7EC(obj, M2C_FIELD(arg0, void **, 0));
+    }
+    M2C_FIELD(arg0, void **, 4) = obj;
+    fn_8035F18C(1);
+    fn_8035F19C(1e-05f);
+    return arg0;
 }
 
 #pragma cplusplus on
