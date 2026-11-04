@@ -10768,11 +10768,13 @@ extern "C" void fn_80124870(void *arg0) {
 }
 #pragma cplusplus reset
 
+#pragma push
+#pragma auto_inline off
 void fn_801248D0(void *arg0) {
     s32 fn_801CC084(s32);
     extern s32 lbl_8056FFBC;
-    void **var_r30;
     u32 temp_r31;
+    void **var_r30;
     u32 var_r29;
     void *temp_r28;
     s32 flag;
@@ -13911,6 +13913,17 @@ void fn_8013416C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         fn_801343E4(temp_r3, arg0, arg1, arg2, arg3);
     }
+}
+
+s32 fn_80134374(void *arg0, void *arg1) {
+    M2C_UNK fn_801C8D28(void *);
+    f64 fn_8022457C(f32, f32);
+    s32 fn_80381544(f32);
+    extern f32 lbl_80572CD8;
+
+    fn_801C8D28(arg1);
+    fn_801C8D28(arg0);
+    return fn_80381544(lbl_80572CD8 * (f32) fn_8022457C(M2C_FIELD(arg1, f32 *, 0x2A4) - M2C_FIELD(arg0, f32 *, 0x2A4), M2C_FIELD(arg1, f32 *, 0x29C) - M2C_FIELD(arg0, f32 *, 0x29C)));
 }
 
 s32 fn_80134B30(void *arg0) {
