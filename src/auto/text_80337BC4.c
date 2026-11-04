@@ -5626,6 +5626,21 @@ void fn_80363674(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8036367C(arg0, arg1, 0);
 }
 
+s32 fn_803639AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    M2C_UNK fn_8036367C(M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 fn_803730C8(s32, s32, s32, s32);
+    M2C_UNK fn_80373240();
+    s32 ret;
+
+    if (fn_803730C8(arg1, arg2, arg3, arg4) == 0) {
+        fn_8036A57C(3, 0x5E);
+        return 0;
+    }
+    ret = fn_8036367C(arg0, arg5, 1);
+    fn_80373240();
+    return ret;
+}
+
 s32 fn_80363A2C(void *arg0) {
     M2C_UNK fn_803861A0(s32, M2C_UNK);
     M2C_UNK fn_803861A4(M2C_UNK);
