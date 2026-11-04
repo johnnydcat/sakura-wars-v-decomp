@@ -4,6 +4,9 @@
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
+static inline void LaunchMenuTrace(void) {
+}
+
 extern u8 Scb_804EE300[84];
 
 typedef struct SCControl {
