@@ -211,7 +211,7 @@ void fn_801849A0(void *arg0) {
 }
 
 void fn_80184C18(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_801848C8(s32, s32, s32, s32, s32);
+    M2C_UNK fn_801848C8();
     extern s32 lbl_8056FF38;
     fn_801848C8(lbl_8056FF38, arg0, arg1, arg2, arg0);
 }
