@@ -1704,6 +1704,16 @@ void fn_80317BA0(void) {
     M2C_FIELD(__cpReg, s16 *, 4) = 4;
 }
 
+void fn_80317BB0(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
+    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+    M2C_FIELD(arg0, f32 *, 4) = farg0;
+    M2C_FIELD(arg0, f32 *, 8) = farg1;
+    M2C_FIELD(arg0, f32 *, 0x10) = farg2;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1C) = 0;
+    M2C_FIELD(arg0, f32 *, 0xC) = arg1 == 1 ? farg0 : farg1;
+}
+
 void fn_80317BF0(void *arg0) {
     f32 var_f0;
 
@@ -1731,6 +1741,26 @@ void *fn_80317D80(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80317DC0(void *arg0) {
+    void *list;
+    void *it;
+    void *end;
+    s32 flag;
+
+    if (M2C_FIELD(arg0, s32 *, 0x14) == 1) {
+        CallSlot01(arg0);
+        flag = 1;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), f32 *, 0x10) = M2C_FIELD(arg0, f32 *, 0xC);
+    } else {
+        flag = 0;
+    }
+    list = M2C_FIELD(arg0, void **, 0x20);
+    end = (u8 *) list + 0x10;
+    for (it = M2C_FIELD(list, void **, 0x10); it != end; it = M2C_FIELD(it, void **, 0)) {
+        CallSlot20(M2C_FIELD(it, void **, 8), M2C_FIELD(arg0, void **, 0x24), flag, 0);
+    }
+}
+
 s32 fn_80318250(void) {
     return 1;
 }
@@ -1741,6 +1771,14 @@ u8 fn_80318260(s32 arg0, s32 arg1) {
 
 void fn_80318270(void) {
 
+}
+
+void fn_80318280(void *arg0) {
+    void *child = M2C_FIELD(arg0, void **, 4);
+
+    if (child != NULL) {
+        CallSlot00(child);
+    }
 }
 
 void fn_803182A0(void) {
