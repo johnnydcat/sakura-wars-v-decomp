@@ -166,7 +166,7 @@ s32 fn_802140F0(void)
   return temp_r31 + fn_801D3580(temp_r30, 1);
 }
 
-s32 fn_80214144(s32 *arg0) {
+s32 fn_80214144(const s32 *arg0) {
     s32 fn_800A34C0(s32, u8 *);
     s32 fn_800A6B18();
 
