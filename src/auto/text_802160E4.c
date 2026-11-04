@@ -2243,6 +2243,16 @@ s32 fn_8022E780(void) {
     return 1;
 }
 
+void fn_8022E7CC(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_804525E0[];
+    extern u8 lbl_804525F0[];
+
+    if (--lbl_804525E0[0] == 0) {
+        memset(lbl_804525F0, 0, 0x1040);
+    }
+}
+
 s32 fn_8022F00C(void *arg0) {
     if ((s8) M2C_FIELD(arg0, u8 *, 0x4A) != 0) {
         return 1;
