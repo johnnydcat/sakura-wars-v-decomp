@@ -284,13 +284,15 @@ M2C_UNK fn_8015B0A8(void *arg0) {
     f32 b;
     f32 a;
     f32 v;
+    f32 w;
 
     a = lbl_80573054;
     b = lbl_80573094;
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
         v = ((f32 *) arg0)[i + 0x68];
         obj = M2C_FIELD(arg0, void ***, 0x60)[i];
-        M2C_FIELD(buf, f32 *, 0x10) = M2C_FIELD(obj, f32 *, 0xA0);
+        w = M2C_FIELD(obj, f32 *, 0xA0);
+        M2C_FIELD(buf, f32 *, 0x10) = w;
         M2C_FIELD(buf, f32 *, 0x4) = a;
         buf[0] = 1;
         M2C_FIELD(buf, f32 *, 0x14) = v;
