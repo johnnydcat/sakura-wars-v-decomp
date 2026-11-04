@@ -6,6 +6,21 @@
 
 void fn_80292FDC(void);
 
+typedef struct SavedInfo {
+    u32 words[9];
+} SavedInfo;
+
+typedef struct SavedState {
+    /* 0x00 */ SavedInfo info;
+    /* 0x24 */ u32 pad24;
+    /* 0x28 */ u8 unk28[8];
+    /* 0x30 */ u8 unk30[0x40];
+    /* 0x70 */ s32 unk70;
+    /* 0x74 */ s32 unk74;
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ u32 pad7C;
+} SavedState;
+
 typedef struct MslFile {
     /* 0x00 */ u32 handle;
     /* 0x04 */ u32 open_mode : 2;
