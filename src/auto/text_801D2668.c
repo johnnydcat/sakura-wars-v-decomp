@@ -172,12 +172,12 @@ void fn_801D363C(void *arg0) {
 }
 
 void fn_801D3668(void *arg0) {
-    void fn_801D27B4(void);
+    void fn_801D27B4(void *);
     void fn_801D2738(void *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
-    fn_801D27B4();
+    fn_801D27B4(arg0);
     fn_801D2738(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
