@@ -3049,6 +3049,39 @@ void fn_8031B700(s32 arg0) {
     fn_803427E0(*(s32 *) lbl_80422F5C, arg0);
 }
 
+void fn_8031B830(void) {
+    M2C_UNK fn_8031C140(void);
+    M2C_UNK fn_8031C0F0(void);
+    M2C_UNK fn_80342100(s32);
+    extern u8 lbl_80422F5C[];
+    void *obj;
+    s32 state;
+
+    obj = M2C_FIELD(fn_8031C140(), void **, 4);
+    fn_8031C0F0();
+    if (M2C_FIELD(obj, s32 *, 0x3C) != 0) {
+        state = 0;
+    } else {
+        state = 2;
+        if (M2C_FIELD(obj, s32 *, 0x10) != 0) {
+            state = 1;
+        }
+    }
+    if (state == 1) {
+        fn_80342100(M2C_FIELD(*(void **) lbl_80422F5C, s32 *, 4));
+    }
+}
+
+void fn_8031B8A0(void) {
+    M2C_UNK OSRegisterVersion(s32);
+    M2C_UNK fn_8031C140(void);
+    M2C_UNK fn_8031CBB0(M2C_UNK);
+    extern s32 lbl_80422F58;
+
+    OSRegisterVersion(lbl_80422F58);
+    fn_8031CBB0(fn_8031C140());
+}
+
 void fn_8031B8D0(s32 arg0) {
     M2C_UNK fn_8031C140(void);
     M2C_UNK fn_8031D5F0(M2C_UNK, s32);
