@@ -4444,6 +4444,20 @@ M2C_UNK fn_8023807C(s32 arg0, s32 arg1) {
         fn_80244E00(base + 8);
     }
 }
+
+void fn_802383AC(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
+    void fn_80238128(s32, s8 *, s32);
+    void fn_80249934(s32, M2C_UNK, s32, s32);
+    u32 strlen(s8 *);
+    extern u8 lbl_803CC628[];
+    s32 len;
+
+    fn_80238128(arg0, arg2, arg3);
+    fn_80249934((s32) arg2, arg3, (s32) (lbl_803CC628 + 6), arg3 - strlen(arg2) - 1);
+    len = 4 - strlen(arg2);
+    fn_80238128(arg1, arg2 + strlen(arg2), len);
+}
+
 #pragma pop
 
 #pragma pop
