@@ -1,6 +1,17 @@
 /* Functions from 0x80096048 to 0x800977EC, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct FactoryEntry {
+    s32 (*create)(s32);
+    u32 id;
+} FactoryEntry;
+
+typedef struct FactoryTable {
+    u8 pad[4];
+    FactoryEntry *entries;
+    s32 count;
+} FactoryTable;
+
 #pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
