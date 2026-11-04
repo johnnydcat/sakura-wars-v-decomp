@@ -1,6 +1,16 @@
 /* Functions from 0x80070DA4 to 0x800746D4, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Obj80071708 {
+    u8 pad0[0x10];
+    void *vtbl;
+    u8 pad14[0x80];
+    s32 unk94;
+    u8 unk98[0xA0];
+    u8 unk138[0x22C];
+    s32 unk364;
+} Obj80071708;
+
 typedef struct Iter80073 {
     void *vtable;
     u8 unk4[8];
@@ -55,6 +65,29 @@ void fn_80070E64(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA8) = 0;
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
 }
+
+void fn_80070ED4(void *arg0, s32 arg1, u32 arg2) {
+    M2C_UNK fn_8001788C(void *, char *, ...);
+    M2C_UNK fn_800179FC(void *, char *, ...);
+    void fn_80070E88(void *);
+    extern char lbl_803E7F10[72];
+    s32 n;
+
+    n = arg2 >> 4;
+    M2C_FIELD(arg0, s32 *, 0x98) = n;
+    if (arg1 == 0 || n <= 1) {
+        fn_80070E88(arg0);
+        fn_80070E64(arg0);
+        fn_800179FC(arg0, lbl_803E7F10);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0x94) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+    fn_8001788C(arg0, lbl_803E7F10 + 0x18, arg2);
+    fn_8001788C(arg0, lbl_803E7F10 + 0x30, M2C_FIELD(arg0, s32 *, 0x98));
+}
+
 #pragma dont_inline off
 
 void fn_80070F78(void *arg0, void *arg1) {
@@ -152,11 +185,11 @@ void *fn_80071708(void *arg0, M2C_UNK arg1) {
     fn_80093C3C(arg0, arg1, 0x112);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803E82F8;
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    fn_800B9868((u8 *) arg0 + 0x98, 1, 1);
-    fn_800BBE38((u8 *) arg0 + 0x138);
+    fn_800B9868(&M2C_FIELD(arg0, u8 *, 0x98), 1, 1);
+    fn_800BBE38(&M2C_FIELD(arg0, u8 *, 0x138));
     M2C_FIELD(arg0, s32 *, 0x364) = 0;
     fn_80071880(arg0);
-    fn_800BC1CC((u8 *) arg0 + 0x138, (u8 *) arg0 + 0x98);
+    fn_800BC1CC(&M2C_FIELD(arg0, u8 *, 0x138), &M2C_FIELD(arg0, u8 *, 0x98));
     fn_8009518C(arg0, lbl_803E7FC0);
     M2C_FIELD(arg0, s32 *, 0) = 0x47534D4D;
     return arg0;
