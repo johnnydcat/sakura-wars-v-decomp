@@ -5850,6 +5850,17 @@ void fn_802544A4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x80) = arg1;
 }
 
+s32 fn_802544AC(s32 arg0) {
+    M2C_UNK fn_8024E658(s32, ...);
+    extern const char lbl_803D1050[192];
+
+    if (fn_80253358((s32 *) arg0) != 1) {
+        fn_8024E658((s32) (lbl_803D1050 + 0x51));
+        return 0;
+    }
+    return M2C_FIELD(arg0, s32 *, 0x7C) != 1;
+}
+
 void fn_80254510(void *arg0, s32 arg1) {
     void *temp_r3;
 
