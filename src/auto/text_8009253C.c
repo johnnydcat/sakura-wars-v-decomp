@@ -267,6 +267,24 @@ M2C_UNK fn_80093A40(s32 *arg0) {
     M2C_FIELD(arg0, u8 *, 0x40) = zero;
 }
 
+void *fn_80093ACC(void *arg0, s32 *arg1) {
+    struct {
+        s32 id;
+        s32 count;
+        s32 args[8];
+    } *msg = arg0;
+    s32 *p;
+
+    msg->args[0] = 0;
+    for (p = msg->args + 1; p < msg->args + 8; p++) {
+        *p = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    fn_80093B40(arg0, arg1);
+    return arg0;
+}
+#pragma dont_inline off
+
 void fn_80093B40(void *arg0, void *arg1) {
     if (arg0 != arg1) {
         M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0);
