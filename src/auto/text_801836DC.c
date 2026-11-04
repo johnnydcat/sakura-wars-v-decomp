@@ -996,6 +996,14 @@ void fn_80191470(void *arg0) {
     fn_801BE2D0(arg0);
 }
 
+#pragma cplusplus on
+extern "C" void fn_801914B8(void *arg0) {
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0);
+    fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x40);
+}
+#pragma cplusplus reset
+
 void fn_80191700(s32 arg0) {
     M2C_UNK fn_800F40EC(s32);
     fn_800F40EC(arg0 - 0x34);
