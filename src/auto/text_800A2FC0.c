@@ -2734,6 +2734,27 @@ s32 fn_800D6770(u32 arg0) {
     return 1;
 }
 
+void *fn_800D67E0(void *arg0, s32 arg1) {
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    M2C_UNK fn_800179FC(s32, void *, ...);
+    s32 fn_800D63D8(void);
+    extern u8 lbl_803ED250[];
+    extern u8 lbl_803ED2D0[];
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803ED250;
+        if (fn_800D63D8() != 0) {
+            fn_800179FC((s32) arg0, lbl_803ED2D0);
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
 void fn_800D7A74(void) {
     M2C_UNK fn_800D7A78();
     fn_800D7A78();
