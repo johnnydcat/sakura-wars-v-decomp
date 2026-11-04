@@ -9095,7 +9095,7 @@ void fn_80112540(s32 arg0) {
 
 void fn_80112548(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
-    M2C_UNK fn_801125B8(void *, s32, s32, s32, s32);
+    M2C_UNK fn_801125B8();
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x4DC);
