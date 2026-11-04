@@ -234,10 +234,10 @@ void *fn_80325FB0(void *arg0) {
 }
 
 void *fn_80326030(void *arg0, s32 arg1) {
-    void fn_8000D810(void);
+    void fn_8000D810(void *);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810();
+        fn_8000D810(arg0);
     }
     return arg0;
 }
