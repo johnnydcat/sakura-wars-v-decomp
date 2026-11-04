@@ -2031,6 +2031,29 @@ s32 fn_8039E1C8(u32 arg0) {
     return (seed.part.hi & 0x7FFFFFFF) % arg0;
 }
 
+#pragma dont_inline on
+void fn_8039E234(void) {
+    fn_8039E0FC(0);
+    fn_8039E10C(0, 0);
+    fn_8039E1AC(0, 0);
+}
+
+#pragma push
+#pragma auto_inline off
+void fn_8039E270(arg0, arg1)
+s32 arg0;
+s32 arg1;
+{
+    M2C_UNK fn_80345F30(s32, s32);
+
+    if (arg1 != arg0) {
+        fn_80345F30(arg1, arg0);
+    }
+}
+#pragma pop
+
+#pragma dont_inline off
+
 void fn_8039E28C(void) {
     M2C_UNK fn_80345F00();
     fn_80345F00();
@@ -2038,7 +2061,7 @@ void fn_8039E28C(void) {
 
 #pragma dont_inline on
 void fn_8039E290(void *arg0) {
-    M2C_UNK fn_8039E5AC(void *, void *);
+    void fn_8039E5AC(void *, const void *);
     extern s32 lbl_803DB7A0[12];
     fn_8039E5AC(arg0, lbl_803DB7A0);
 }
