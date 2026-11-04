@@ -31,7 +31,9 @@ struct VChild {
     virtual void v1();
     virtual void v2();
     virtual void destroy();
+    virtual void v4();
 };
+extern "C" M2C_UNK fn_80251514(s32);
 struct VDel {
     u8 pad[0x10];
     virtual void release(s32);
@@ -252,6 +254,28 @@ void *fn_803B10D4(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+s32 fn_803B1D20(void *arg0, void **arg1) {
+    s32 fn_8037D48C(void *, M2C_UNK);
+    void *temp_r5;
+    void *var_r31;
+    u32 start;
+    u32 end;
+
+    temp_r5 = *arg1;
+    var_r31 = M2C_FIELD(arg0, void **, 0xC);
+    start = M2C_FIELD(temp_r5, u32 *, 0x14);
+    end = start + fn_8037D48C(temp_r5, 0);
+    for (; var_r31 != NULL; var_r31 = M2C_FIELD(var_r31, void **, 0x14)) {
+        u32 addr = M2C_FIELD(var_r31, u32 *, 0xC);
+
+        if (start <= addr && addr < end) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_803B25D8(void *arg0) {
