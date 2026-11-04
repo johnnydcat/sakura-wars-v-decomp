@@ -3791,7 +3791,7 @@ void *fn_800D8670(void *arg0, void *arg1) {
     M2C_FIELD(arg1, s32 *, 0x3C) = 0;
     return arg1;
 }
-#pragma pop
+
 void *fn_800D88EC(void) {
     extern u8 lbl_803BA4C0[720];
 
