@@ -368,6 +368,14 @@ void fn_8033D650(s8 arg0, s8 arg1) {
     lbl_8056F868 = (s32) arg1;
 }
 
+void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
+    extern u8 lbl_804E8200[];
+    u8 *p = lbl_804E8200 + (arg0 * 0x578);
+
+    M2C_FIELD(p, f32 *, 0xB0) = farg0;
+    M2C_FIELD(p, f32 *, 0xB4) = farg1;
+}
+
 void fn_80340070(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_80340090(void *, void *, void *, void *, s32);
     fn_80340090(arg0, arg1, arg2, NULL, 0);
