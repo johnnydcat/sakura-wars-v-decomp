@@ -5221,6 +5221,19 @@ void fn_8023EFA8(s32 arg0, s32 arg1) {
     lbl_804552C0[0] = arg1;
 }
 
+void fn_8023F33C(u8 *arg0) {
+    M2C_UNK fn_8023F7E4(void);
+    M2C_UNK fn_80304010(void *);
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+
+    if (arg0 != NULL) {
+        fn_8023F7E4();
+        fn_80304010(arg0 + 0x28);
+        *arg0 = 0;
+        memset(arg0, 0, 0x64);
+    }
+}
+
 s32 fn_8023F994(void *arg0) {
     extern s32 lbl_804552BC[8];
     extern s32 lbl_804552C0[8];
@@ -5970,6 +5983,21 @@ M2C_UNK fn_80244D70(void) {
         }
         arg = (s32 *) ((u8 *) state + 0x18);
         state->callbacks[1].fn(arg[1]);
+    }
+}
+
+M2C_UNK fn_80244ED8(s32 arg0) {
+    void fn_80249920(s32, M2C_UNK, s32, s32);
+    extern MsgHook lbl_80460F58;
+    extern u8 lbl_80460E58[];
+
+    if (arg0 == 0) {
+        lbl_80460F58.func(lbl_80460F58.arg, NULL);
+    } else {
+        fn_80249920((s32) lbl_80460E58, 0x100, arg0, 0xFF);
+        if (lbl_80460F58.func != NULL) {
+            lbl_80460F58.func(lbl_80460F58.arg, lbl_80460E58);
+        }
     }
 }
 
