@@ -484,10 +484,10 @@ void fn_802AD480(void *arg0) {
 
 void fn_802AD4A0(void *arg0) {
     M2C_UNK fn_8035D820(void *, s32);
+    s32 i;
+    s32 j;
     void *p;
     void *q;
-    s32 j;
-    s32 i;
     void *obj;
     s32 flag;
 
