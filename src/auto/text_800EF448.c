@@ -13127,6 +13127,29 @@ void *fn_80132168(void *arg0) {
     return arg0;
 }
 
+s32 fn_801321B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_801322DC();
+    void *fn_8013251C();
+    void *temp_r3;
+
+    switch (arg1) {
+    case 9:
+        temp_r3 = fn_8001787C(0x7C);
+        if (temp_r3 != NULL) {
+            temp_r3 = fn_801322DC(temp_r3, arg0, arg1, arg2, arg3);
+        }
+        return (s32) temp_r3;
+    case 14:
+        temp_r3 = fn_8001787C(0xAC);
+        if (temp_r3 != NULL) {
+            temp_r3 = fn_8013251C(temp_r3, arg0, arg1, arg2, arg3);
+        }
+        return (s32) temp_r3;
+    }
+    return 0;
+}
+
 void *fn_801322DC(void *arg0) {
     M2C_UNK fn_801963BC(void *);
     extern u8 lbl_803FF400[];
