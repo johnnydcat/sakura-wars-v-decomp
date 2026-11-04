@@ -122,6 +122,14 @@ struct ListObj {
     virtual ~ListObj();
 };
 
+struct ObjBase4 {
+    u8 pad[4];
+};
+
+struct DelObj4 : ObjBase4 {
+    virtual ~DelObj4();
+};
+
 struct StateObj {
     virtual void v00();
     virtual void SetState(s32 state);
