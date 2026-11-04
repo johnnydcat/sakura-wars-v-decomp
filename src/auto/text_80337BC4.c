@@ -534,7 +534,6 @@ void fn_8033AA60(void *arg0) {
     }
 }
 
-#pragma auto_inline off
 void fn_8033AAA0(void *arg0) {
     s32 fn_803394C0(s32);
     void fn_803394E0(s32);
@@ -1036,25 +1035,24 @@ s32 fn_80342910(void *arg0, s32 arg1) {
 
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
-    AiTables *tables = &lbl_80426B88;
-    s32 left = M2C_FIELD(arg0, s32 *, 0x18);
-    s32 right = M2C_FIELD(arg0, s32 *, 0x1C);
-    s32 invLeft = 0x7F - left;
-    s32 invRight = 0x7F - right;
+    u8 *base = (u8 *)&lbl_80426B88;
+    u32 left = M2C_FIELD(arg0, u32 *, 0x18);
+    u32 right = M2C_FIELD(arg0, u32 *, 0x1C);
+    u32 invLeft = 0x7F - left;
+    u32 invRight = 0x7F - right;
 
     if (lbl_8057069C == 3) {
-        s16 *vol = tables->volume16;
-        s16 *sur;
+        s16 *vol = (s16 *)(base + 0x990);
+        s16 *sur = (s16 *)(base + 0xA90);
 
         M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
         M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
         M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
         M2C_FIELD(arg0, s32 *, 0x30) = vol[right];
-        sur = tables->surround;
         M2C_FIELD(arg0, s32 *, 0x34) = sur[invLeft];
         M2C_FIELD(arg0, s32 *, 0x38) = sur[left];
     } else {
-        s32 *vol = tables->volume;
+        s32 *vol = (s32 *)(base + 0x790);
 
         M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
         M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
