@@ -3788,6 +3788,10 @@ void fn_80359D50(void *alarm, void *context) {
     }
 }
 
+s32 SISetXY(s32 arg0, s32 arg1) {
+    return 0;
+}
+
 void fn_8035A4B0(void) {
     M2C_UNK SISetSamplingRate(s32);
     extern s32 SamplingRate_80570830;
@@ -6208,6 +6212,27 @@ void fn_80362BB0(void *arg0) {
 
 #pragma push
 #pragma auto_inline off
+s32 fn_80362D40(s32 arg0, s32 arg1) {
+    void *v = (void *)arg1;
+
+    if (M2C_FIELD(arg0, void **, 0x128) != v) {
+        M2C_FIELD(arg0, void **, 0x128) = v;
+        fn_8035E35C(v);
+        fn_8035E3D8(v);
+    }
+    if (M2C_FIELD(arg0, void **, 0x130) != v) {
+        M2C_FIELD(arg0, void **, 0x130) = v;
+        M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+        fn_8035E150(v);
+        fn_8035E080(v);
+        fn_8035E42C(v);
+    }
+    return 1;
+}
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
 s32 fn_80362DC8(s32 arg0, s32 arg1, s32 arg2) {
     void fn_80369D4C(u32, void *, u32);
     void fn_80369DF8(u32, u32);
