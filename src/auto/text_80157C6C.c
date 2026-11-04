@@ -24,7 +24,7 @@ static inline s32 isFlagged84(void) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
     }
-    return isSet84(M2C_FIELD(lbl_8056FF40, s32 *, 0x84)) != 0;
+    return isSet84(M2C_FIELD(lbl_8056FF40, s32 *, 0x84)) ? 1 : 0;
 }
 
 static inline BOOL isUnset(s32 arg0) {
