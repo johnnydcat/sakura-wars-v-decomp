@@ -63,6 +63,16 @@ typedef struct RsarHeader {
     u32 data[8];
 } RsarHeader;
 
+typedef struct FileRef {
+    u8 type;
+    s32 offset;
+} FileRef;
+
+typedef struct FileRefTable {
+    u32 count;
+    FileRef refs[1];
+} FileRefTable;
+
 extern u8 lbl_80415D38[];
 
 void fn_802A1090(void **arg0) {
