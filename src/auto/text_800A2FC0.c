@@ -72,6 +72,7 @@ typedef struct TaskFlags {
     u32 b30 : 1;
     u32 b31 : 1;
 } TaskFlags;
+extern "C" M2C_UNK fn_8039E28C();
 struct DelObjC {
     u8 pad[0xC];
     virtual ~DelObjC();
