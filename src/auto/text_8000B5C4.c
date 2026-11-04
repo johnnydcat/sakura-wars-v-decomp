@@ -34,7 +34,7 @@ static inline f32 fn_80023428_sin(u8 arg0) {
     return lbl_80570FDC * fn_80381588(lbl_803B7918[arg0]);
 }
 #pragma function_align 4
-#define ECC_ARG f64
+#define ECC_ARG f32
 extern f32 lbl_80571374;
 extern s32 lbl_8056EC78;
 extern s32 lbl_8056FD40;
@@ -12525,6 +12525,27 @@ s32 fn_800658B8(void *arg0, s32 arg1) {
     ret = -1;
     if (node != NULL) {
         ret = i;
+    }
+    return ret;
+}
+
+s32 fn_80065930(void *arg0, void *arg1, u32 arg2) {
+    s32 fn_8006560C(void *, s32, s32, s32 *);
+    s32 sp8[2];
+    s32 ret;
+    u32 i;
+    void *p;
+
+    p = arg1;
+    ret = 1;
+    for (i = 0; i < arg2; i++) {
+        sp8[0] = M2C_FIELD(p, s32 *, 4);
+        sp8[1] = M2C_FIELD(p, s32 *, 8);
+        ret = fn_8006560C(arg0, M2C_FIELD(arg0, s32 *, 0x13C), M2C_FIELD(p, s32 *, 0), sp8);
+        if (ret == 0) {
+            break;
+        }
+        p = (u8 *) p + 0xC;
     }
     return ret;
 }
