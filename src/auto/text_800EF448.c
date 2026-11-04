@@ -8802,13 +8802,17 @@ void *fn_80116658(void *arg0) {
     M2C_UNK fn_8039E270(void *, void *);
     M2C_UNK fn_8039E28C(void *);
     extern u8 lbl_803FCA08[];
+    struct {
+        u8 pad[0x88];
+        s32 unk88;
+    } *self = arg0;
 
     fn_8018C9F0();
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FCA08;
     M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FCA08 + 0x38;
-    fn_8039E28C((u8 *) arg0 + 0x88);
+    fn_8039E28C(&self->unk88);
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x184) != NULL) {
-        fn_8039E270((char *) arg0 + 0x88, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x184));
+        fn_8039E270(&self->unk88, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x184));
     }
     return arg0;
 }
