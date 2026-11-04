@@ -188,10 +188,16 @@ static inline BOOL IsSjisLeadByte(u8 c) {
 }
 
 static inline BOOL IsSjisTrailByte(u32 c) {
-    if (c < 0x40 || c > 0xFC || c == 0x7F) {
-        return FALSE;
+    BOOL ret = FALSE;
+
+    if (c >= 0x40) {
+        if (c <= 0xFC) {
+            if (c != 0x7F) {
+                ret = TRUE;
+            }
+        }
     }
-    return TRUE;
+    return ret;
 }
 
 typedef struct OSMutexThread {
@@ -3029,8 +3035,9 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     s_stage_805706B4 = 1;
     if (ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0) == 0) {
         return 1;
+    } else {
+        return 0;
     }
-    return 0;
 }
 
 void __OSGetIOSRev(void *arg0)
@@ -4952,20 +4959,19 @@ s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
     extern s32 StmVdInUse_805707A4;
     extern s32 lbl_804EEDE0[8];
     extern u8 lbl_804EEE00[0x20];
-    M2C_UNK level;
-    s32 ret;
+    M2C_UNK ret;
 
     if (StmReady_80570794 == 0) {
         return -10;
     }
-    level = OSDisableInterrupts();
+    ret = OSDisableInterrupts();
     if (StmVdInUse_805707A4 != 0) {
-        OSRestoreInterrupts(level);
+        OSRestoreInterrupts(ret);
         return 0;
     }
     StmVdInUse_805707A4 = 1;
-    OSRestoreInterrupts(level);
-    lbl_804EEDE0[0] = (arg0 << 7) | arg2 | (arg1 << 3);
+    OSRestoreInterrupts(ret);
+    lbl_804EEDE0[0] = (arg1 << 3) | arg2 | (arg0 << 7);
     lbl_804EEDE0[1] = 0;
     lbl_804EEDE0[2] = 0;
     lbl_804EEDE0[3] = 0;
