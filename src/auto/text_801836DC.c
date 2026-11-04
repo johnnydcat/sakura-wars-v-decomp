@@ -4025,11 +4025,15 @@ void fn_801A6EDC(void *arg0, s32 arg1) {
 
 s32 fn_801A6F24(void) {
     extern void *lbl_8056FFBC;
+    void *sys;
+    void *list;
     void *temp_r31;
 
-    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x2F84) != 0) {
-        temp_r31 = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-        if (M2C_FIELD(fn_8019F630((u8 *) lbl_8056FFBC + 0x64, 0), s16 *, 0x74) >= M2C_FIELD(temp_r31, s16 *, 0xBE)) {
+    sys = lbl_8056FFBC;
+    list = (u8 *) sys + 0x64;
+    if (M2C_FIELD(sys, s32 *, 0x2F84) != 0) {
+        temp_r31 = M2C_FIELD(sys, void **, 0x50);
+        if (M2C_FIELD(fn_8019F630(list, 0), s16 *, 0x74) >= M2C_FIELD(temp_r31, s16 *, 0xBE)) {
             return 1;
         }
     }
