@@ -159,6 +159,10 @@ static inline s32 ClampIndex(s32 x) {
     return x < 0 ? 0 : x;
 }
 
+static inline s32 GetPriority(void *obj) {
+    return ClampIndex(M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50));
+}
+
 static inline s32 IsValidArchiveHeader(ArchiveHeader *header) {
     if (header->signature != 0x52574152) {
         return 0;
@@ -938,8 +942,8 @@ s32 fn_802ADE90(void *arg0) {
     s32 fn_80295DB0(s32, void *);
     M2C_UNK fn_80295400(s32, s32);
     M2C_UNK fn_802963D0(s32, void *);
-    s32 sp8[4];
     s32 sp18[4];
+    s32 sp8[4];
     void *p;
     void *q;
     s32 result;
@@ -955,7 +959,7 @@ s32 fn_802ADE90(void *arg0) {
             obj = M2C_FIELD(q, s32 *, 0xC);
             if (obj != 0) {
                 fn_802AE2F0(arg0, j, i, sp18, sp8);
-                result = (result | fn_80295DB0(obj, sp18)) != 0;
+                result = (fn_80295DB0(obj, sp18) | result) != 0;
                 if (M2C_FIELD(arg0, u32 *, 0xBC) <= 1) {
                     fn_80295400(obj, 0);
                 } else {
@@ -1415,11 +1419,11 @@ void fn_802B0160(s32 arg0) {
 
 void fn_802B0170(void *arg0) {
     M2C_UNK fn_802B1930(void *, void **, void *);
+    ListNode *it;
     s32 lock;
     u8 *mgr;
     s32 prio;
     u8 *node;
-    ListNode *it;
     void *pos;
 
     prio = ClampIndex(M2C_FIELD(arg0, u8 *, 0x98) + M2C_FIELD(arg0, s32 *, 0x50));
