@@ -102,6 +102,16 @@ void *fn_80077424(void *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct ObjBits {
+    u32 unk0;
+    u32 flag31 : 1;
+    u32 pad1 : 15;
+    u32 flag15 : 1;
+    u32 flag14 : 1;
+    u32 flag13 : 1;
+    u32 pad2 : 13;
+} ObjBits;
+
 typedef struct ObjFlags {
     u32 unk0;
     u32 flags;
@@ -123,8 +133,12 @@ void *fn_8007747C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     M2C_FIELD(arg0, s32 *, 0x40) = arg4;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    fn_8007747C_setFlag(arg0, arg5);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x80000000);
+    if (arg5 != 0) {
+        ((ObjFlags *) arg0)->flags |= 0x8000;
+    } else {
+        ((ObjFlags *) arg0)->flags &= ~0x8000;
+    }
+    ((ObjFlags *) arg0)->flags |= 0x80000000;
     return arg0;
 }
 #pragma use_lmw_stmw reset
@@ -144,9 +158,9 @@ extern "C" void fn_8007761C(void *arg0) {
         fn_8001169C(M2C_FIELD(arg0, s32 *, 0x48));
         M2C_FIELD(arg0, s32 *, 0x48) = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x2000) {
+    if (((ObjFlags *) arg0)->flags & 0x2000) {
         lbl_8056FDFC -= 1;
-        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFFDFFF;
+        ((ObjFlags *) arg0)->flags &= ~0x2000;
     }
 }
 #pragma cplusplus off
