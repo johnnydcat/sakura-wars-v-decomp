@@ -165,6 +165,39 @@ void fn_801D67D0(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(temp_r3_2, f32 *, 0xFC) = farg1;
 }
 
+void fn_801D6A14(Obj801D4150 *arg0, f32 arg1) {
+    M2C_UNK fn_80096C94(s32);
+    extern const f32 lbl_80573B88;
+    extern const f32 lbl_80573B8C;
+    s32 val;
+    f32 lo;
+    f32 t;
+    void *obj;
+
+    lo = arg0->unkBC;
+    t = (arg1 - lo) / (arg0->unkC0 - lo);
+    val = t * lbl_80573B8C + lbl_80573B88;
+    obj = (void *) fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), void **, 0x38), s32 *, 0x14));
+    M2C_FIELD(obj, s32 *, 0xD4) = val;
+    M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
+}
+
+#pragma dont_inline on
+f32 fn_801D6A84(Obj801D4150 *arg0) {
+    M2C_UNK fn_80096C94(s32);
+    extern const f32 lbl_80573B88;
+    extern const f32 lbl_80573B8C;
+    void *p;
+    f32 lo;
+    s32 val;
+
+    p = M2C_FIELD(arg0, void **, 0x94);
+    val = M2C_FIELD((void *) fn_80096C94(M2C_FIELD(M2C_FIELD(p, void **, 0x38), s32 *, 0x14)), s32 *, 0xD4);
+    lo = arg0->unkBC;
+    return ((f32) val - lbl_80573B88) / lbl_80573B8C * (arg0->unkC0 - lo) + lo;
+}
+#pragma dont_inline off
+
 f32 fn_801D6AFC(Obj801D4150 *arg0) {
     f32 fn_801D6A84(Obj801D4150 *);
     extern const f32 lbl_80573B2C;
