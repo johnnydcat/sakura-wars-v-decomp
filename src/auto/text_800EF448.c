@@ -12510,6 +12510,11 @@ void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+void fn_8013DBF4(void) {
+    M2C_UNK fn_803ABC68();
+    fn_803ABC68();
+}
+
 void *fn_8013DD10(void *arg0) {
     M2C_UNK fn_80192BB8();
     extern u8 lbl_80400918[];
