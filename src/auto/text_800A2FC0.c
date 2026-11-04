@@ -443,6 +443,10 @@ void *fn_800A5A90(void *arg0, s32 arg1) {
     return (arg1 * 0x10) + (temp_r3 + M2C_FIELD(temp_r3, s32 *, 0x10));
 }
 
+void *fn_800A5B0C(void *arg0) {
+    return fn_800A414C((void *) fn_800A6B60(), M2C_FIELD(arg0, s32 *, 0x14));
+}
+
 s32 fn_800A6B18(void) {
     extern s32 lbl_8056FE3C;
     return lbl_8056FE3C;
@@ -1242,6 +1246,19 @@ void *fn_800B63DC(void *arg0, s32 arg1) {
 
 s32 fn_800B6618(s32 arg0, s32 arg1) {
     return arg1 & 0xF;
+}
+
+void fn_800B66F4(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8000ED4C(char *, ...);
+    extern const char lbl_803B94D0[];
+
+    if (M2C_FIELD(arg0, s32 *, 0x884) >= 0x100) {
+        fn_8000ED4C((char *) lbl_803B94D0);
+        return;
+    }
+    M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x884) * 4, s32 *, 0x84) = arg1;
+    M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x884) * 4, s32 *, 0x484) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x884) += 1;
 }
 
 void fn_800B673C(void *arg0) {
