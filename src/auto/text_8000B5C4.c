@@ -2529,6 +2529,17 @@ M2C_UNK fn_800243F4(void *arg0, s32 arg1) {
     }
     return (M2C_UNK) arg0;
 }
+
+void fn_80024480(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80024224(void *, s32, s32, s32);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0xE4);
+    if (ptr != NULL) {
+        fn_80024224(ptr, arg0, arg1, arg2);
+    }
+}
+
 #pragma dont_inline off
 
 s32 fn_800244E0(void) {
