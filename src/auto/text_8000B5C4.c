@@ -1925,6 +1925,8 @@ void fn_80014B64(void) {
     fn_80014C50();
 }
 
+#pragma push
+#pragma dont_inline on
 M2C_UNK fn_80014C50(void *arg0) {
     typedef struct {
         s32 a;
@@ -1942,7 +1944,7 @@ M2C_UNK fn_80014C50(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x20C) = 0;
     }
 }
-
+#pragma pop
 void fn_80014F44(void *arg0) {
     M2C_UNK fn_80014CDC();
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000)) {
