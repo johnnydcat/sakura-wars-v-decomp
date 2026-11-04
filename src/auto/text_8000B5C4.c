@@ -17132,7 +17132,7 @@ void *fn_8006B620(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void *fn_8006B9A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80063CA8(void *, s32, s32, s32, char *);
     extern u8 lbl_803E79F8[];
-    extern char lbl_8056EDA0[];
+    extern char lbl_8056EDA0[4];
 
     fn_80063CA8(arg0, arg1, arg2, arg3, lbl_8056EDA0);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E79F8;
