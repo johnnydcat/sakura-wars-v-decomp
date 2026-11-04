@@ -11380,7 +11380,7 @@ void fn_80048EF0(void *arg0, f32 farg0) {
 f32 fn_80022DB8(void *, u32);
 M2C_UNK fn_8004908C();
 void fn_803A12B0(void *, void *, f32);
-extern f32 lbl_805713FC, lbl_80571400;
+    extern const f32 lbl_805713FC, lbl_80571400;
 Vec4_80048EF0 sp18;
 Vec4_80048EF0 sp8;
 u32 raw;
