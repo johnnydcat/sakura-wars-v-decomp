@@ -16336,15 +16336,15 @@ void fn_80139590(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
-void fn_801395CC(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_801395CC(ActorVt *arg0) {
     extern s32 lbl_8056FFBC;
     s32 x;
     s32 y;
 
-    if (((s32 (*)(void *)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x6C))(arg0) != 0
-        && M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0x44) == 0) {
-        x = M2C_FIELD(arg0, s32 *, 0xF0) + 0xB6;
+    if (arg0->v25() != 0 && M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0x44) == 0) {
         y = M2C_FIELD(arg0, s32 *, 0xF4);
+        x = M2C_FIELD(arg0, s32 *, 0xF0) + 0xB6;
         M2C_FIELD(arg0, s32 *, 0xF0) = x;
         M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(arg0, u32 *, 0xB0) |= 0x40;
@@ -16356,7 +16356,7 @@ void fn_801395CC(void *arg0) {
         }
     }
 }
-
+#pragma cplusplus reset
 void *fn_80139768(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
@@ -16380,6 +16380,40 @@ M2C_UNK fn_801397CC(s32 arg0, s32 arg1) {
     fn_801BC2B8(arg0);
     if (arg1 == 0) {
         fn_80139814(arg0);
+    }
+}
+
+void fn_80139814(void *arg0) {
+    u32 fn_801B2D10(void *, s32);
+    void *fn_801B3700(void *, s32, s32, s32);
+    M2C_UNK fn_801B3040(void *, s32, s32);
+    void *temp_r5;
+    u32 temp_r3;
+    s32 var_r4;
+    void *var_r3;
+
+    if (!(M2C_FIELD(arg0, s32 *, 0xAC) & 1)) {
+        if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
+            var_r4 = 0;
+        } else {
+            temp_r3 = fn_801B2D10(arg0, 0x43);
+            temp_r5 = M2C_FIELD(arg0, void **, 0x21C);
+            if (temp_r3 >= M2C_FIELD(M2C_FIELD(temp_r5, void **, 0x18), u32 *, 8)) {
+                var_r3 = NULL;
+            } else {
+                var_r3 = (u8 *) M2C_FIELD(temp_r5, void **, 0x1C) + temp_r3 * 0xC;
+            }
+            if (var_r3 != NULL) {
+                if (M2C_FIELD(var_r3, u8 *, 9) == 0) {
+                    var_r4 = 0;
+                } else {
+                    var_r4 = M2C_FIELD(var_r3, s32 *, 4);
+                }
+            } else {
+                var_r4 = 0;
+            }
+        }
+        fn_801B3040(fn_801B3700(arg0, var_r4, 0x186A0, 0), M2C_FIELD(arg0, s32 *, 0x90), -1);
     }
 }
 
