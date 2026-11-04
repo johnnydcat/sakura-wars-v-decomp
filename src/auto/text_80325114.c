@@ -195,6 +195,21 @@ u8 *fn_80328CA0(BitObj *arg0) {
     return arg0->unk58 + arg0->unk4C_0 * 0x20 + arg0->unk4C_4 * 0x14;
 }
 
+void fn_80328D20(BitObj *arg0, u32 arg1) {
+    M2C_UNK memset(void *, s32, s32);
+    u8 *p;
+    u32 i;
+
+    if (arg1 != 0) {
+        p = arg0->unk58 + arg0->unk50_0 * 0x20;
+        for (i = arg0->unk50_0; i < arg1; i++) {
+            memset(p, 0, 0x20);
+            p += 0x20;
+        }
+        arg0->unk50_0 = arg1;
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
     arg1->onNotify(arg0);
@@ -297,6 +312,30 @@ s32 fn_8032A6D0(void) {
 void fn_8032A6E0(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
+    void **p;
+    void **head;
+    void *ret;
+
+    if (fn_80325120((char *) arg0 + 0xB4) != 0) {
+        return arg0;
+    }
+    if (arg2 != 0) {
+        p = M2C_FIELD(arg0, void ***, 0x14);
+        head = (void **) ((char *) arg0 + 0x14);
+        while (p != head) {
+            ret = ((VObj80326 *) ((char *) p - 4))->s13(arg1, 1);
+            if (ret != NULL) {
+                return ret;
+            }
+            p = (void **) *p;
+        }
+    }
+    return NULL;
+}
+#pragma cplusplus reset
 
 void fn_8032AF30(s32 arg0, s32 arg1) {
     s32 sp8;
