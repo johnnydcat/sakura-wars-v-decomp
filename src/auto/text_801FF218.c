@@ -94,21 +94,22 @@ void fn_801FF338(void *arg0) {
 }
 
 #pragma dont_inline on
-void fn_801FF364(void *arg0) {
-    s32 fn_803ABBE4(void *, s32, s32);
-    void fn_8009429C(void *, s32 *);
-    VObject *child;
+#pragma cplusplus on
+extern "C" s32 fn_803ABBE4(void *, s32, s32);
+extern "C" void fn_8009429C(void *, s32 *);
+extern "C" void fn_801FF364(void *arg0) {
+    VChild *child;
     s32 sp8;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case 0:
-        child = M2C_FIELD(arg0, VObject **, 0x94);
+        child = M2C_FIELD(arg0, VChild **, 0x94);
         if (child == NULL) {
             goto done;
         }
         M2C_FIELD(arg0, s32 *, 0x98) = M2C_FIELD(child, s32 *, 0x14);
         if (child != NULL) {
-            child->vtable->destroy(child);
+            child->destroy();
             M2C_FIELD(arg0, void **, 0x94) = NULL;
         }
         M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58) + 1;
@@ -129,7 +130,8 @@ void fn_801FF364(void *arg0) {
         break;
     }
 }
-
+#pragma cplusplus off
+#pragma dont_inline reset
 void fn_801FF444(void *arg0) {
     M2C_UNK fn_800179FC(void *, char *, ...);
     void fn_8009429C(void *, s32 *);
