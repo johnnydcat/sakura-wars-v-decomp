@@ -12,6 +12,17 @@ struct VOwner {
     u8 pad[0xF0];
     u8 sub[0x10];
 };
+extern "C" void fn_80011F78(void *);
+extern "C" void fn_800121FC(void *);
+struct VOwnerSub {
+    u8 pad[0x10];
+    void stop() { fn_80011F78(this); }
+    void clear() { fn_800121FC(this); }
+};
+struct VOwner2 {
+    u8 pad[0xF0];
+    VOwnerSub sub;
+};
 struct VObj : ObjBase {
     virtual void v0();
     virtual void v1();
