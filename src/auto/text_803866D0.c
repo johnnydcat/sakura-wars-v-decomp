@@ -46,6 +46,14 @@ typedef struct StrIter {
     u8 pad[0xC];
 } StrIter;
 
+static inline void StrIter_Set(StrIter *it, s8 c) {
+    extern u8 *lbl_8056FC10;
+    u8 *data = *it->str;
+
+    data = data != NULL ? data + 0xC : lbl_8056FC10;
+    data[it->pos] = c;
+}
+
 extern s32 lbl_80570B74;
 extern f32 lbl_8056FBB0;
 extern f32 lbl_8056FBB4;
