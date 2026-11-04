@@ -755,7 +755,7 @@ void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_8038CCEC(s32 arg0, u32 *arg1, s32 arg2) {
+M2C_UNK fn_8038CCEC(s32 arg0, EntryList *arg1, s32 arg2) {
     typedef struct {
         s32 a;
         const u8 *b;
@@ -773,10 +773,10 @@ M2C_UNK fn_8038CCEC(s32 arg0, u32 *arg1, s32 arg2) {
     u32 j;
     void *found;
 
-    if (arg1[0] != 0) {
+    if (arg1->count != 0) {
         fn_80393AFC(arg0);
-        for (i = 0; i < arg1[0]; i++) {
-            e = (Entry *) arg1[1] + i;
+        for (i = 0; i < arg1->count; i++) {
+            e = (Entry *) arg1->entries + i;
             id = -1;
             if (e->a != 0) {
                 found = fn_8038EE04(e->b, lbl_8056E020[0x3E8 / 4]);
@@ -828,6 +828,38 @@ void fn_8038D268(s32 arg0) {
     ((void (*)(void *)) fn_8038D0F4)(buf + M2C_FIELD(p, s16 *, 0x16) * 0x30);
     fn_8038D124(p, buf, buf + n * 0x30, idx);
 }
+
+#pragma use_lmw_stmw on
+M2C_UNK fn_8038D328(void *arg0, void *arg1, f32 farg0) {
+    M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
+    M2C_UNK fn_8038E6EC(s32, s32, s32, s32, s32);
+    s32 fn_8038E7DC(void *, void *);
+    void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
+    M2C_UNK fn_8038D124(void *, void *, void *, s32);
+    extern u8 lbl_8056EA30[48];
+    u8 *buf;
+    u8 *end;
+    s32 n;
+    s32 result;
+    s32 idx;
+    void *p;
+    void *q;
+
+    p = *(void **) arg0;
+    q = *(void **) arg1;
+    fn_80388C98();
+    n = M2C_FIELD(p, s16 *, 4) + M2C_FIELD(p, s16 *, 0x14);
+    buf = (u8 *) fn_80388CAC(n * 0x60);
+    end = buf + n * 0x30;
+    idx = fn_80388CAC(M2C_FIELD(p, s16 *, 4) * 2);
+    result = fn_8038E7DC(p, q);
+    fn_8038E6EC(idx, M2C_FIELD(p, s32 *, 8), M2C_FIELD(p, s16 *, 4), M2C_FIELD(q, s32 *, 0x10), result);
+    fn_8038DE88((s32) end, arg0, arg1, result, farg0);
+    fn_8038E8B8((s32) buf, (s32) end, M2C_FIELD(p, s32 *, 0xC), idx, M2C_FIELD(p, s16 *, 4), (s32 *) lbl_8056EA30);
+    ((void (*)(void *)) fn_8038D0F4)(buf + M2C_FIELD(p, s16 *, 0x16) * 0x30);
+    fn_8038D124(p, buf, end, idx);
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 void fn_8038D420(void *arg0, s32 arg1, s32 arg2) {
@@ -1099,20 +1131,15 @@ void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2) {
 
 M2C_UNK fn_8038E6EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_8038E594(s32, s32, s32, s32);
-    u16 *src;
-    u16 *dst;
-    u32 n;
-    u32 i;
 
     fn_8038E594(arg0, arg1, arg3, arg4);
     if (arg2 > arg4) {
-        src = (u16 *) arg1 + arg4;
-        dst = (u16 *) arg0 + arg4;
-        n = arg2 - arg4;
-        if (arg4 < arg2) {
-            for (i = 0; i < n; i++) {
-                *dst++ = *src++;
-            }
+        arg1 += arg4 * 2;
+        arg0 += arg4 * 2;
+        for (; arg4 < arg2; arg4++) {
+            *(u16 *) arg0 = *(u16 *) arg1;
+            arg0 += 2;
+            arg1 += 2;
         }
     }
 }
@@ -2100,6 +2127,8 @@ s32 fn_80393074(s32 arg0, s32 arg1, s64 arg2) {
     return 1;
 }
 
+#pragma push
+#pragma auto_inline off
 #pragma use_lmw_stmw on
 s32 fn_803930D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *fn_80392BF8(s32);
@@ -2143,6 +2172,62 @@ void fn_80393184(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     fn_803934F8(arg0, arg1, arg2, arg3, arg4, 0);
 }
+
+#pragma push
+#pragma auto_inline off
+M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    Params tmp;
+    Params *p;
+    s32 sum;
+    s32 i;
+
+    p = arg1;
+    sum = 0;
+    for (i = 0; i < arg2; i++) {
+        tmp = *p;
+        if (arg3 != 0) {
+            fn_8039E5C8((f32 *) &tmp, arg3, (f32 *) arg1);
+        }
+        sum += fn_803930D4((void *) arg0, &tmp, 1, 0x30, 3);
+        p++;
+    }
+    return sum;
+}
+
+s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    f32 vec[3];
+    f32 buf[256][4];
+    f32 *q;
+    s32 total;
+    s32 i;
+    s32 j;
+
+    total = 0;
+    if (arg3 < 0x100) {
+        for (i = 0; i < arg2; i += arg3) {
+            q = buf[0];
+            for (j = 0; j < arg3; j++) {
+                vec[0] = ((f32 (*)[4]) arg1)[i + j][0];
+                vec[1] = ((f32 (*)[4]) arg1)[i + j][1];
+                vec[2] = ((f32 (*)[4]) arg1)[i + j][2];
+                if (arg5 != 0) {
+                    fn_8039E5C8(vec, arg5, vec);
+                }
+                q[0] = vec[0];
+                q[1] = vec[1];
+                q[2] = vec[2];
+                M2C_FIELD(q, s32 *, 0xC) = arg4;
+                q += 4;
+            }
+            total += fn_803930D4((void *) arg0, buf, arg3, 0x10, 2);
+        }
+    }
+    return total;
+}
+
+#pragma pop
 
 s32 fn_803935F0(s32 arg0, s32 arg1) {
     extern s32 lbl_8056DE40[5];
@@ -4246,6 +4331,45 @@ void fn_8039B944(s32 arg0, s32 arg1) {
     lbl_80570BBC = arg1;
 }
 
+void fn_8039B950(void) {
+    typedef struct {
+        f32 a[4];
+        f32 b[4];
+        u8 c[0x20];
+        u8 d[0x50];
+    } Defaults;
+    extern const Defaults lbl_803DB7D0;
+    extern s32 lbl_8056E020[];
+    void fn_8039EBFC();
+    u8 *p = (u8 *) lbl_8056E020;
+    f32 *q;
+    s32 i;
+    u8 *d;
+
+    M2C_FIELD(p, s32 *, 0xAC) = 0;
+    M2C_FIELD(p, s32 *, 0xB0) = 0;
+    q = (f32 *) (p + 0xE8);
+    q[0] = lbl_803DB7D0.a[0];
+    q[1] = lbl_803DB7D0.a[1];
+    q[2] = lbl_803DB7D0.a[2];
+    q[3] = lbl_803DB7D0.a[3];
+    q[4] = lbl_803DB7D0.b[0];
+    q[5] = lbl_803DB7D0.b[1];
+    q[6] = lbl_803DB7D0.b[2];
+    q[7] = lbl_803DB7D0.b[3];
+    d = p + 0x108;
+    for (i = 0; i < 3; i++) {
+        fn_8039EBFC(d, lbl_803DB7D0.c, 0x20);
+        d += 0x20;
+    }
+    d = p + 0x168;
+    for (i = 0; i < 8; i++) {
+        fn_8039EBFC(d, lbl_803DB7D0.d, 0x50);
+        d += 0x50;
+    }
+    fn_8039B2D0(0x10);
+}
+
 void fn_8039BA48(void) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
 
@@ -4944,33 +5068,35 @@ void fn_8039E3D0(s32 arg0, s32 arg1, s32 arg2) {
 void fn_80346090(f32 *a, f32 *b);
 void fn_8039E414(f32 *arg0, f32 *arg1) {
     f32 res[12];
-    f32 tmp[12];
-    f32 a = arg1[0];
-    f32 b = arg1[1];
-    f32 c = arg1[2];
-    f32 d = arg1[3];
-    f32 e = arg1[4];
-    f32 f = arg1[5];
-    f32 g = arg1[6];
-    f32 h = arg1[7];
-    f32 i = arg1[8];
-    f32 j = arg1[9];
-    f32 k = arg1[10];
-    f32 l = arg1[11];
+    struct { f32 m[12]; } tmp;
+    f32 l, k, j, i, h, g, f, e, d, c, b, a;
 
-    tmp[0] = a;
-    tmp[1] = b;
-    tmp[2] = c;
-    tmp[3] = d;
-    tmp[4] = e;
-    tmp[5] = f;
-    tmp[6] = g;
-    tmp[7] = h;
-    tmp[8] = i;
-    tmp[9] = j;
-    tmp[10] = k;
-    tmp[11] = l;
-    fn_80346090(tmp, res);
+    a = arg1[0];
+    b = arg1[1];
+    c = arg1[2];
+    d = arg1[3];
+    e = arg1[4];
+    f = arg1[5];
+    g = arg1[6];
+    h = arg1[7];
+    i = arg1[8];
+    j = arg1[9];
+    k = arg1[10];
+    l = arg1[11];
+
+    tmp.m[0] = a;
+    tmp.m[1] = b;
+    tmp.m[2] = c;
+    tmp.m[3] = d;
+    tmp.m[4] = e;
+    tmp.m[5] = f;
+    tmp.m[6] = g;
+    tmp.m[7] = h;
+    tmp.m[8] = i;
+    tmp.m[9] = j;
+    tmp.m[10] = k;
+    tmp.m[11] = l;
+    fn_80346090(tmp.m, res);
     arg0[0] = res[0];
     arg0[1] = res[1];
     arg0[2] = res[2];
