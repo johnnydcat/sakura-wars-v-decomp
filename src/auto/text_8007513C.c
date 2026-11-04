@@ -150,6 +150,53 @@ void fn_80075484(void *arg0, u32 arg1) {
     }
 }
 
+#pragma use_lmw_stmw on
+void fn_800754E8(void *arg0) {
+    M2C_UNK fn_800762B4(void *, s32);
+    void *e;
+    void *prev;
+    void *prevItem;
+    void *item;
+    void *next;
+    void *next2;
+
+    prev = NULL;
+    e = M2C_FIELD(arg0, void **, 0x98);
+    while (e != NULL) {
+        item = M2C_FIELD(e, void **, 8);
+        prevItem = NULL;
+        while (item != NULL) {
+            if (!(M2C_FIELD(M2C_FIELD(item, void **, 0), u16 *, 0x11C) & 0x8000)) {
+                next = M2C_FIELD(item, void **, 0xC);
+                if (prevItem == NULL) {
+                    M2C_FIELD(e, void **, 8) = next;
+                } else {
+                    M2C_FIELD(prevItem, void **, 0xC) = next;
+                }
+                fn_80076368(item, 1);
+                item = next;
+            } else {
+                prevItem = item;
+                item = M2C_FIELD(item, void **, 0xC);
+            }
+        }
+        if (M2C_FIELD(e, s32 *, 0xC) == 0 && M2C_FIELD(e, void **, 8) == NULL) {
+            next2 = M2C_FIELD(e, void **, 0x10);
+            if (prev == NULL) {
+                M2C_FIELD(arg0, void **, 0x98) = next2;
+            } else {
+                M2C_FIELD(prev, void **, 0x10) = next2;
+            }
+            fn_800762B4(e, 1);
+            e = next2;
+        } else {
+            prev = e;
+            e = M2C_FIELD(e, void **, 0x10);
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline on
 void fn_800755C4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
