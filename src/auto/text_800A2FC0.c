@@ -1340,8 +1340,10 @@ s32 fn_800AD814(f32 arg0, f32 arg1) {
         { 12, 13, 14, 15, 16 },
         { 16, 17, 18, 19, 20 },
     };
+    s32 x = 4.0f * arg0;
+    s32 y = 4.0f * arg1;
 
-    return table[(s32) (4.0f * arg1)][(s32) (4.0f * arg0)];
+    return table[y][x];
 }
 
 void *fn_800AE494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
