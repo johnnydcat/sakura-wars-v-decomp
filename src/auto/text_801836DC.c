@@ -1174,16 +1174,22 @@ void fn_80193AE8(s32 arg0) {
 extern "C" void *fn_80193AF0(void *arg0) {
     extern u8 lbl_804058A8[];
     extern f32 lbl_80573438;
-    StateObj *sub;
+    u8 *vtbl;
+    u8 *vtbl2;
+    s32 id;
+    s32 zero;
 
     fn_801BE204(arg0);
-    sub = (StateObj *) ((u8 *) arg0 + 0x34);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804058A8;
-    M2C_FIELD(sub, u8 **, 0) = lbl_804058A8 + 0x38;
-    M2C_FIELD(arg0, s32 *, 0) = 0x4E544445;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    vtbl = lbl_804058A8;
+    id = 0x4E544445;
+    zero = 0;
+    vtbl2 = vtbl + 0x38;
+    M2C_FIELD(arg0, u8 **, 0x10) = vtbl;
+    M2C_FIELD(arg0, u8 **, 0x34) = vtbl2;
+    M2C_FIELD(arg0, s32 *, 0) = id;
+    M2C_FIELD(arg0, s32 *, 0x60) = zero;
     M2C_FIELD(arg0, f32 *, 0x64) = lbl_80573438;
-    sub->SetState(0x56);
+    ((StateObj *) ((u8 *) arg0 + 0x34))->SetState(0x56);
     return arg0;
 }
 #pragma cplusplus reset
@@ -1750,6 +1756,38 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
+M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
+    void *fn_8019F090(void *);
+    extern M2C_UNK lbl_80405DD8;
+    extern struct UpdateObj *lbl_8056FF60;
+    void *var_r3;
+    void *temp_r0;
+
+    fn_8019F090((void *) arg0);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &lbl_80405DD8;
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    if (arg1 == 0) {
+        M2C_FIELD(arg0, void **, 0xC) = NULL;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        lbl_8056FF60 = (struct UpdateObj *) arg0;
+    } else {
+        var_r3 = M2C_FIELD(arg1, void **, 8);
+        if (var_r3 == NULL) {
+            M2C_FIELD(arg1, s32 *, 8) = arg0;
+            M2C_FIELD(arg0, void **, 0xC) = NULL;
+        } else {
+            while ((temp_r0 = M2C_FIELD(var_r3, void **, 0x10)) != NULL) {
+                var_r3 = temp_r0;
+            }
+            M2C_FIELD(arg0, void **, 0xC) = var_r3;
+            M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
+        }
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    }
+    return arg0;
+}
+
 M2C_UNK fn_8019A2F0(void *arg0, s32 arg1) {
     void *fn_8019F0FC(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -2065,6 +2103,7 @@ void fn_8019C650(void *arg0) {
     fn_80362BB0(temp_r31);
     fn_8035E06C(M2C_FIELD(temp_r31, s32 *, 0x120), -1, 0x400000);
 }
+#pragma dont_inline off
 
 #pragma push
 #pragma dont_inline on
