@@ -1574,28 +1574,13 @@ void fn_802247DC(void) {
 s32 fn_802247E0(s8 *arg0, s8 *arg1) {
     extern u8 lbl_8040B970[72];
     u8 *table;
-    s32 var_r5;
     s32 a;
     s32 b;
 
     table = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
     do {
-        a = *arg0++;
-        var_r5 = 1;
-        if ((u32) a <= 0xFF) {
-            var_r5 = 0;
-        }
-        if (var_r5 == 0) {
-            a = (s8) M2C_FIELD(table, u8 **, 0x10)[a];
-        }
-        b = *arg1++;
-        var_r5 = 1;
-        if ((u32) b <= 0xFF) {
-            var_r5 = 0;
-        }
-        if (var_r5 == 0) {
-            b = (s8) M2C_FIELD(table, u8 **, 0x10)[b];
-        }
+        a = (s8) ctypeLower(table, *arg0++);
+        b = (s8) ctypeLower(table, *arg1++);
         if (a < b) {
             return -1;
         }
@@ -9355,8 +9340,9 @@ s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
 
     if (table == NULL) {
         return 0;
+    } else {
+        return (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
     }
-    return (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
 }
 
 void fn_80280CB0(void) {
@@ -11254,9 +11240,9 @@ void *fn_8028AD60(void *arg0, s32 arg1) {
 }
 
 s32 fn_8028ADD4(void *arg0, u32 arg1) {
+    u32 *p;
     u8 *owner;
     u8 *entry;
-    u32 *p;
     s32 count;
     s32 i;
 
