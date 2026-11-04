@@ -9,6 +9,17 @@ extern f32 lbl_80573E50;
 extern f32 lbl_80573E54;
 extern f32 lbl_80573E58;
 
+typedef struct Obj801DEE7C {
+    u8 pad0[0x10];
+    void *vt;
+    u8 pad14[0x84];
+    u8 sub[0x24];
+    f32 bc;
+    f32 c0;
+    f32 c4;
+    f32 c8;
+} Obj801DEE7C;
+
 void *fn_801DEE7C(void *arg0, s32 arg1) {
     M2C_UNK fn_80093C3C(void *, s32, s32);
     M2C_UNK fn_800B9868(void *, s32, s32);
