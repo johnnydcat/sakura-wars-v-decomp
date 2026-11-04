@@ -652,6 +652,7 @@ void fn_801863A4(void *arg0, u32 arg1) {
     void fn_801868B0();
     extern s32 lbl_8056FF68;
     extern s32 lbl_8056FF6C;
+    u32 *p;
     s32 idx;
     u32 word;
 
@@ -659,12 +660,13 @@ void fn_801863A4(void *arg0, u32 arg1) {
         M2C_FIELD(lbl_8056FF68, u32 *, 0x204) = arg1;
     }
     if (lbl_8056FF6C == 0) {
-        idx = M2C_FIELD(lbl_8056FF68, s32 *, 8);
+        p = (u32 *) lbl_8056FF68;
+        idx = p[2];
         if (lbl_8056FF6C == 0) {
-            word = M2C_FIELD(lbl_8056FF68 + (idx + 0xB0) * 4, u32 *, 0);
+            idx = (idx + 0xB0) * 4;
+            word = *(u32 *) ((u8 *) p + idx);
             if (lbl_8056FF6C == 0) {
-                word = (word & ~0xF0) | ((arg1 << 4) & 0xF0);
-                M2C_FIELD(lbl_8056FF68 + (idx + 0xB0) * 4, u32 *, 0) = word;
+                *(u32 *) ((u8 *) p + idx) = (word & ~0xF0) | ((arg1 << 4) & 0xF0);
             }
         }
     }
