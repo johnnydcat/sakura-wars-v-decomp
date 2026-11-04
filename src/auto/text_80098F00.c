@@ -31,6 +31,10 @@ typedef struct {
     s32 unk4;
 } ScrKey;
 
+static inline u16 ScrHash_low(const ScrHash *hash) {
+    return (u16) hash->value;
+}
+
 #pragma cplusplus on
 struct ScrObj {
     virtual ~ScrObj();
@@ -818,6 +822,24 @@ extern "C" void fn_8009D3C4(void *arg0, u32 arg1) {
 
 void fn_8009D7EC(void) {
 
+}
+
+s32 fn_8009D7F0(s32 arg0, ScrKey *arg1, s32 arg2) {
+    M2C_UNK fn_8009D0A4(s32, ScrKey *);
+    s32 fn_8009D604(s32, u16, s32, M2C_UNK);
+    u64 fn_803ADAB8(ScrKey *, const char *);
+    extern const char lbl_803B8AD8[];
+    ScrHash hash;
+    ScrKey key;
+    s32 result;
+
+    hash.value = fn_803ADAB8(arg1, lbl_803B8AD8 + 0x23);
+    result = fn_8009D604(arg0, (u16) hash.value, arg2, 0);
+    if (result != 0) {
+        key = *arg1;
+        fn_8009D0A4(result, &key);
+    }
+    return result;
 }
 
 void fn_8009DD18(void *arg0) {
