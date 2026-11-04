@@ -5704,6 +5704,27 @@ void fn_800C1DB4(void *arg0, s32 arg1, s32 arg2) {
     sprintf(arg1, (void *) (lbl_803B97A8 + 0x32), (u8 *) temp_r7 + 0x10, M2C_FIELD(temp_r7, s32 **, 0x34)[arg2] - 1);
 }
 
+s32 fn_800C218C(void *arg0, s32 arg1) {
+    s32 fn_80020690(s32 *, s32, s32);
+    M2C_UNK fn_800C2338();
+    s32 var_r31;
+    s32 *temp_r5;
+
+    var_r31 = 1;
+    temp_r5 = M2C_FIELD(arg0, s32 **, 0x18);
+    if (temp_r5 == NULL) {
+        return 1;
+    }
+    if (!(*temp_r5 & 0x40000000)) {
+        if (fn_80020690(temp_r5, M2C_FIELD(arg0, s32 **, 0x2C)[arg1 * 2], 0) == 0) {
+            var_r31 = 0;
+        }
+        return var_r31;
+    }
+    fn_800C2338();
+    return 0;
+}
+
 s32 fn_800C2CF0(void *arg0, s32 arg1) {
     u32 i;
 
