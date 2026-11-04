@@ -1493,6 +1493,16 @@ void fn_80313510(s32 arg0) {
     ((struct { u16 r0; u16 a : 13; u16 b : 1; u16 c : 2; } *)__peReg)->b = arg0;
 }
 
+void fn_80313530(u32 arg0, u32 arg1, u32 arg2) {
+    extern volatile u16 *__peReg;
+    u32 reg = 0;
+
+    reg = __rlwimi(reg, arg0, 0, 31, 31);
+    reg = __rlwimi(reg, arg1, 1, 28, 30);
+    reg = __rlwimi(reg, arg2, 4, 27, 27);
+    __peReg[0] = reg;
+}
+
 s32 fn_80313550(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
