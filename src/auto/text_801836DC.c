@@ -4376,10 +4376,6 @@ void fn_801A57C0(void) {
 
 }
 
-static inline s32 HasFlag8(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xB4) & 8;
-}
-
 s32 fn_801A672C(void *arg0) {
     s32 fn_800116AC();
     void *fn_8001787C(s32);
@@ -6230,6 +6226,26 @@ extern "C" s32 fn_801BFF68(void *arg0, s32 arg1) {
     }
     return 1;
 }
+
+void fn_801C02F0(void *arg0, s32 arg1) {
+    M2C_UNK fn_8036B39C(void *, f32);
+    f32 fn_80381588(u32);
+    extern const f32 lbl_80573860;
+    f32 temp_f1;
+
+    if (M2C_FIELD(arg0, u32 *, 0x1DC) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A8), u32 *, 0x40)) {
+        if (arg1 == 0) {
+            M2C_FIELD(arg0, f32 *, 0x1D4) = lbl_80573860;
+        } else {
+            M2C_FIELD(arg0, f32 *, 0x1D4) = lbl_80573860 / fn_80381588(arg1);
+        }
+        temp_f1 = M2C_FIELD(arg0, f32 *, 0x1D4);
+        M2C_FIELD(arg0, f32 *, 0x1D8) = temp_f1;
+        fn_8036B39C(M2C_FIELD(arg0, void **, 0x1A8), temp_f1);
+        M2C_FIELD(arg0, s32 *, 0xB0) |= 0x10000000;
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_801C0370(void *arg0) {
@@ -7334,9 +7350,8 @@ u32 fn_801CDC78(void *arg0) {
     union Time old;
     union Time cur;
 
-    old.v = fn_803AD394((u8 *) arg0 + 0x14);
-    cur.v = fn_801CD824(arg0, (u8 *) arg0 + 0x14);
-    M2C_FIELD(arg0, u64 *, 0x14) = cur.v;
+    old.v = fn_803AD394(&M2C_FIELD(arg0, u64 *, 0x14));
+    cur.v = M2C_FIELD(arg0, u64 *, 0x14) = fn_801CD824(arg0, &M2C_FIELD(arg0, u64 *, 0x14));
     return old.w[1];
 }
 
