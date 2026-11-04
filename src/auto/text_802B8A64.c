@@ -1032,6 +1032,15 @@ s32 fn_80304010(void) {
     return 1;
 }
 
+void fn_803042E0(s32 arg0, void *arg1) {
+    s32 fn;
+
+    fn = M2C_FIELD(arg1, s32 *, 0x38);
+    if (fn != 0) {
+        ((void (*)(s32, void *)) fn)(arg0, arg1);
+    }
+}
+
 void fn_80304430(void) {
     M2C_UNK fn_803545C0(M2C_UNK *);
     extern M2C_UNK __DVDThreadQueue;
