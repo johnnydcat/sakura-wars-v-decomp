@@ -13,16 +13,6 @@ s32 strlen(u8 *);
 s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
 M2C_UNK fn_8037D0E8(void *, s32);
 
-s32 fn_80214BA0(void *arg0, s32 len, s32 dir);
-
-static inline s32 EXI_xfer(void *buf, s32 dir) {
-    s32 err = fn_80214BA0(buf, 4, dir) == 0;
-
-    while (*(volatile u32 *)0xCD006834 & 1) {
-    }
-    return err;
-}
-
 static inline u32 EXI_bufAddr(u8 index) {
     return ((((index & 1) ? 0x800 : 0) + 0xD10000) << 6) & 0x3FFFFF00;
 }
