@@ -469,10 +469,10 @@ void fn_80348D70(s32 arg0, void *arg1) {
 
     if (arg0 == 0 || arg0 == -0x66) {
         arg0 = 0;
-        **M2C_FIELD(arg1, s8 ***, 0x88) = 2;
+        *M2C_FIELD(arg1, s8 **, 0x88) = 2;
     } else if (arg0 == -0x65) {
         arg0 = 0;
-        **M2C_FIELD(arg1, s8 ***, 0x88) = 1;
+        *M2C_FIELD(arg1, s8 **, 0x88) = 1;
     }
     M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
 }
