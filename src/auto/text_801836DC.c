@@ -201,6 +201,10 @@ struct StateHolder {
     StateObj state;
 };
 
+static inline void Actor_SetState(void *arg0, s32 state) {
+    ((StateHolder *) arg0)->state.SetState(state);
+}
+
 struct SubObj {
     u8 pad[4];
     virtual void v00(); virtual void v01(s32 arg); virtual void v02(); virtual void v03();
@@ -6720,16 +6724,15 @@ void fn_801B28A4(void *arg0) {
     if (temp_r4 != 0) {
         temp_r5 = M2C_FIELD(arg0, void **, 0x1A8);
         if (temp_r5 == NULL) {
-            return;
+        } else {
+            M2C_FIELD(arg0, s32 *, 0xB0) = M2C_FIELD(arg0, s32 *, 0x1E8) & 0x2C000000;
+            fn_8036AEF4(temp_r5, temp_r4);
+            M2C_FIELD(arg0, s32 *, 0x1E0) = 0;
+            fn_8036AF3C(M2C_FIELD(arg0, s32 *, 0x1A8), lbl_80573674);
+            M2C_FIELD(arg0, s32 *, 0xB0) |= 0xC0;
+            M2C_FIELD(arg0, f32 *, 0x1D0) = M2C_FIELD(arg0, f32 *, 0x1C8) = lbl_80573674;
+            M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
         }
-        M2C_FIELD(arg0, s32 *, 0xB0) = M2C_FIELD(arg0, s32 *, 0x1E8) & 0x2C000000;
-        fn_8036AEF4(temp_r5, temp_r4);
-        M2C_FIELD(arg0, s32 *, 0x1E0) = 0;
-        fn_8036AF3C(M2C_FIELD(arg0, s32 *, 0x1A8), lbl_80573674);
-        M2C_FIELD(arg0, f32 *, 0x1C8) = lbl_80573674;
-        M2C_FIELD(arg0, f32 *, 0x1D0) = lbl_80573674;
-        M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(arg0, s32 *, 0xB0) |= 0xC0;
     }
 }
 
