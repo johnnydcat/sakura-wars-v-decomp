@@ -35,10 +35,13 @@ typedef struct Heap {
     HeapBlock *blocks;
 } Heap;
 
-static inline u32 HeapFreeSizeAligned(s32 alignment, void *heap) {
+static inline u32 RoundUpAddr(u32 addr, u32 align) {
+    return (align + addr - 1) & ~(align - 1);
+}
+
+static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
-    u32 align = __abs(alignment);
     u32 maxSize;
     u32 minOffset;
     void *block;
@@ -1584,8 +1587,8 @@ s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
     addr = 0;
     firstFit = list->mode == 0;
     for (blk = M2C_FIELD(list, u8 **, 0); blk != NULL; blk = M2C_FIELD(blk, u8 **, 0xC)) {
-        size = M2C_FIELD(blk, u32 *, 4);
         data = (u32) (blk + 0x10);
+        size = M2C_FIELD(blk, u32 *, 4);
         candidate = (arg2 + data - 1) & ~(arg2 - 1);
 
         if (size >= candidate - data + arg1 && best > size) {
@@ -4939,16 +4942,17 @@ M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     extern u32 lbl_80570814;
     u8 buf[0x20];
     u8 *base;
-    u32 level;
     s32 found;
+    u32 level;
     s32 result;
     u16 offset;
+    u32 tbl;
 
     found = 0;
     level = OSDisableInterrupts();
-    if ((void *) arg0 != NULL) {
+    if ((u32) arg0 != 0U) {
         base = ConfBuf_804EF2E0;
-        if (((u32) arg2 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)(&base[ItemIDOffsetTblOffset_80570818] + (-arg2 << 1))) != 0)) {
+        if (((u32) arg2 < lbl_80570814) && ((tbl = ItemIDOffsetTblOffset_80570818) != 0) && ((offset = *(u16 *)(&base[tbl] + (-arg2 << 1))) != 0)) {
             result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
         } else {
             result = 0;
@@ -6403,72 +6407,42 @@ void fn_8035DF88(void) {
 
 }
 
-void *fn_8035DF8C(void *arg) {
+Cfg8035DF8C *fn_8035DF8C(Cfg8035DF8C *arg0) {
     void fn_8035E06C(void *arg0, s32 arg1, s32 arg2);
     extern f32 lbl_805755E8;
     extern f32 lbl_805755EC;
     extern f32 lbl_805755F0;
     extern f32 lbl_805755F4;
     extern f32 lbl_805755F8;
-    struct Cfg {
-        u8 pad0[0x10];
-        s32 unk10;
-        s32 unk14;
-        s32 unk18;
-        f32 unk1C;
-        s32 unk20;
-        f32 unk24;
-        f32 unk28;
-        f32 unk2C;
-        f32 unk30;
-        s32 unk34;
-        f32 unk38;
-        f32 unk3C;
-        u16 unk40;
-        u16 unk42;
-        u8 unk44;
-        u8 unk45;
-        u8 unk46;
-        u8 unk47;
-        u8 unk48;
-        u8 unk49;
-        u8 unk4A;
-        u8 unk4B;
-        u8 unk4C;
-        u8 unk4D_0 : 2;
-        u8 unk4D_2 : 3;
-        u8 unk4D_5 : 3;
-    } *p = arg;
+    u8 flags;
 
-    p->unk42 = 0x7F;
-    p->unk4C = 3;
-    p->unk14 = 0;
-    p->unk18 = 0;
-    *(u8 *) &p->unk4C + 1;
-    M2C_FIELD(p, u8 *, 0x4D) = 0;
-    p->unk10 = 0;
-    fn_8035E06C(p, -1, 0);
-    p->unk1C = lbl_805755E8;
-    p->unk20 = -1;
-    p->unk24 = lbl_805755EC;
-    p->unk28 = lbl_805755F0;
-    p->unk2C = lbl_805755F4;
-    p->unk30 = lbl_805755F4;
-    p->unk34 = -1;
-    p->unk40 = 0xF70;
-    p->unk38 = lbl_805755E8;
-    p->unk3C = lbl_805755F8;
-    p->unk44 = 0;
-    p->unk45 = 0;
-    p->unk46 = 1;
-    p->unk47 = 1;
-    p->unk48 = 1;
-    p->unk49 = 1;
-    p->unk4A = 0;
-    p->unk4B = 0;
-    p->unk4D_2 = 3;
-    p->unk4D_5 = 0;
-    return p;
+    arg0->unk42 = 0x7F;
+    arg0->unk4C = 3;
+    arg0->unk14 = 0;
+    arg0->unk18 = 0;
+    arg0->unk4D = 0;
+    arg0->unk10 = 0;
+    fn_8035E06C(arg0, -1, 0);
+    arg0->unk1C = lbl_805755E8;
+    arg0->unk20 = -1;
+    arg0->unk24 = lbl_805755EC;
+    arg0->unk28 = lbl_805755F0;
+    arg0->unk2C = lbl_805755F4;
+    arg0->unk30 = lbl_805755F4;
+    arg0->unk34 = -1;
+    arg0->unk40 = 0xF70;
+    arg0->unk38 = lbl_805755E8;
+    arg0->unk3C = lbl_805755F8;
+    arg0->unk44 = 0;
+    arg0->unk45 = 0;
+    arg0->unk46 = 1;
+    arg0->unk47 = 1;
+    arg0->unk48 = 1;
+    arg0->unk49 = 1;
+    arg0->unk4A = 0;
+    arg0->unk4B = 0;
+    arg0->unk4D = ((arg0->unk4D & 0xC7) | 0x18) & 0xF8;
+    return arg0;
 }
 
 void fn_8035E06C(void *arg0, s32 arg1, s32 arg2) {
