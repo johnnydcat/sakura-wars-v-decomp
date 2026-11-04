@@ -1159,7 +1159,7 @@ void fn_800AB0A8(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 void fn_800AB0C4(void *arg0, s32 arg1) {
     extern s32 lbl_8056F49C;
     extern s32 *lbl_8056F498;
-    B9C4C_RET fn_800B9C4C();
+    void fn_800B9C4C();
     M2C_UNK fn_800BB240();
 
     if (arg1 < 0 || arg1 >= lbl_8056F49C) {
