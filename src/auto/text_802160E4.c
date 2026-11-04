@@ -1256,6 +1256,12 @@ void *fn_8023A4D0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+M2C_UNK fn_8023A534(s32 arg0) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+
+    return memset((void *) arg0, 0, 0x1014);
+}
+
 void fn_8023A5EC(void) {
     M2C_UNK fn_8023BFC4();
     extern s32 lbl_80454C08[];
@@ -1289,7 +1295,7 @@ void fn_8023A8C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x3C) = -1;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    fn_8023B1D0(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 0x10), 0x7FFFFFFF, 0);
+    fn_8023B1D0(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x30));
     fn_8023C1D0(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4));
     M2C_FIELD(arg0, s8 *, 9) = 1;
 }
