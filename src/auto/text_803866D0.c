@@ -1901,7 +1901,7 @@ f32 fn_8039DF18(f32 farg0) {
 #pragma push
 #pragma auto_inline off
 f32 fn_8039DF20(f32 farg0) {
-    M2C_UNK fn_802930B4();
+    void fn_802930B4(char *, s32, char *, ...);
     f32 fn_802932D0(f32);
     extern const f32 lbl_80575B48;
     extern char lbl_80439EA4[];
