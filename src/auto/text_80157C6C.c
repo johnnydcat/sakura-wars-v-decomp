@@ -327,26 +327,22 @@ void fn_8015AF6C(void *arg0) {
     }
 }
 
-static inline void postFade(void *obj, f32 target, f32 b, f32 c) {
-    M2C_UNK fn_8037EDD0();
-    s32 buf[6];
-
-    M2C_FIELD(buf, f32 *, 0x10) = M2C_FIELD(obj, f32 *, 0xA0);
-    M2C_FIELD(buf, f32 *, 0x4) = b;
-    buf[0] = 1;
-    M2C_FIELD(buf, f32 *, 0x14) = target;
-    M2C_FIELD(buf, f32 *, 0x8) = c;
-    M2C_FIELD(buf, f32 *, 0xC) = b;
-    fn_8037EDD0((u8 *) obj + 0x184, buf, 0x18);
-}
-
 M2C_UNK fn_8015AFBC(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037EDD0();
     void fn_8015B62C(void *, f32);
     extern const f32 lbl_80573054;
     extern const f32 lbl_80573090;
     extern f32 lbl_80573094;
     extern const f32 lbl_80573098;
+    struct {
+        s32 mode;
+        f32 v[3];
+        f32 from;
+        f32 to;
+    } fade;
     s32 i;
+    void *obj;
+    f32 offset;
     f32 c;
     f32 b;
     f32 a;
@@ -355,7 +351,15 @@ M2C_UNK fn_8015AFBC(void *arg0, s32 arg1) {
     b = lbl_80573054;
     c = lbl_80573094;
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
-        postFade(M2C_FIELD(arg0, void ***, 0x60)[i], a + M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0), b, c);
+        offset = a + M2C_FIELD((u8 *) arg0 + i * 4, f32 *, 0x1A0);
+        obj = M2C_FIELD(arg0, void ***, 0x60)[i];
+        fade.from = M2C_FIELD(obj, f32 *, 0xA0);
+        fade.v[0] = b;
+        fade.mode = 1;
+        fade.to = offset;
+        fade.v[1] = c;
+        fade.v[2] = b;
+        fn_8037EDD0((u8 *) obj + 0x184, &fade, 0x18);
     }
     if (arg1 != 0) {
         fn_8015B62C(arg0, lbl_80573098);
