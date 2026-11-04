@@ -69,7 +69,7 @@ s32 fn_80098990(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
     return 1;
 }
 
-s32 fn_80098A1C(Obj800988B0 *arg0, Msg800988B0 *arg1) {
+s32 fn_80098A1C(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
     M2C_UNK fn_800BC29C(s32, s32, s32);
     M2C_UNK fn_800BC65C(s32, s32, s32);
 
