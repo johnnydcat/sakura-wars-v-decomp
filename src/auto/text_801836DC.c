@@ -4982,6 +4982,25 @@ void fn_801CFFDC(s32 arg0, s32 arg1) {
     fn_801CFFEC(arg1, arg0);
 }
 
+#pragma push
+#pragma auto_inline off
+void fn_801D020C(void *arg0) {
+    extern const f32 lbl_805739DC;
+    extern const f32 lbl_805739E0;
+    extern const f32 lbl_805739E4;
+    extern const f32 lbl_805739E8;
+
+    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xCC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD0) = 0;
+    M2C_FIELD(arg0, f32 *, 0xDC) = lbl_805739DC;
+    M2C_FIELD(arg0, f32 *, 0xE0) = lbl_805739E0;
+    M2C_FIELD(arg0, f32 *, 0xE4) = lbl_805739E4;
+    M2C_FIELD(arg0, f32 *, 0xE8) = lbl_805739E8;
+}
+#pragma pop
+
 f32 fn_801D0C38(void *arg0)
 {
   extern f32 lbl_805739EC;
