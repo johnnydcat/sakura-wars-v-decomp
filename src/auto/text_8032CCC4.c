@@ -41,8 +41,47 @@ typedef struct Obj8032CCC4 {
     Color8032CCC4 colors[1];
 } Obj8032CCC4;
 
+#pragma cplusplus on
+#pragma cplusplus on
+extern "C" s32 fn_8032D130(void *arg0, s32 arg1) {
+    s32 ret;
+    s32 ofs;
+    s32 i;
+
+    ret = fn_8032AF70(arg0, arg1);
+    if (ret != 0) {
+        return ret;
+    }
+    for (i = 0, ofs = 0; i < M2C_FIELD(arg0, u8 *, 0x100); ofs += 8, i++) {
+        ret = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xFC) + ofs, VObj8032 **, 4)->slot8(arg1);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
+extern "C" void fn_8032D1E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 ofs;
+    s32 i;
+
+    for (i = 0, ofs = 0; i < M2C_FIELD(arg0, u8 *, 0x100); ofs += 8, i++) {
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xFC) + ofs, VObj8032 **, 4)->slot9(arg1, arg2);
+    }
+    fn_8032AFF0(arg0, arg1, arg2, arg3);
+}
+#pragma cplusplus reset
+
 void fn_8032D280(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + (arg2 * 4)), s32 *, 0xE4);
+}
+
+void fn_8032D2A0(Obj8032CCC4 *arg0, s32 arg1, const Color8032CCC4 *arg2) {
+    arg0->colors[arg1].c[0] = arg2->c[0];
+    arg0->colors[arg1].c[1] = arg2->c[1];
+    arg0->colors[arg1].c[2] = arg2->c[2];
+    arg0->colors[arg1].c[3] = arg2->c[3];
 }
 
 u8 fn_8032D2D0(Obj8032CCC4 *arg0, u32 arg1) {
