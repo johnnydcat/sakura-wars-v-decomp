@@ -5345,6 +5345,16 @@ s32 fn_8002AD78(void) {
     return 0x270;
 }
 
+void fn_8002B08C(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8002AEFC(void *, s32, s32, s32);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0xC4);
+    if (ptr != NULL) {
+        fn_8002AEFC(ptr, arg0, arg1, arg2);
+    }
+}
+
 s32 fn_8002B0EC(void) {
     return 0x265;
 }
@@ -5696,12 +5706,11 @@ void fn_8002F978(void *arg0) {
     void *p;
 
     p = M2C_FIELD(arg0, void **, 0x2C);
-    SetVec4_80046DF0((f32 *) ((u8 *) arg0 + 0x30),
-                     SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0)),
-                     SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 4)),
-                     SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 8)),
-                     SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0xC)));
-    M2C_FIELD(arg0, s32 *, 0) |= 0x10000000;
+    SetColor_8002F978(arg0,
+                      SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0)),
+                      SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 4)),
+                      SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 8)),
+                      SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0xC)));
 }
 
 #pragma dont_inline on
