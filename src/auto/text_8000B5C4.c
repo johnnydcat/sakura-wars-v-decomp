@@ -1862,6 +1862,18 @@ s32 fn_80012C94(s32 arg0, s32 arg1) {
     return M2C_FIELD(sp8, s32 *, 0x18);
 }
 
+M2C_UNK fn_80012CC4(s32 arg0, s32 arg1) {
+    s32 fn_802939F0(void);
+    M2C_UNK fn_80294130(s32, s32);
+
+    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+    if (arg1 == 0) {
+        fn_80294130(fn_802939F0(), 3);
+    } else {
+        fn_80294130(fn_802939F0(), 0);
+    }
+}
+
 void fn_80012F2C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
 }
