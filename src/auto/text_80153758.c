@@ -191,7 +191,6 @@ void fn_801552CC(void *arg0) {
 
 void fn_80155788(void *arg0) {
     extern void *lbl_8056FFC8;
-    extern f32 lbl_80572FF0;
     extern f32 lbl_80572FFC;
     f32 v;
     f32 var_f3;
