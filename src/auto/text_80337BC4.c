@@ -356,6 +356,24 @@ void iosAllocAligned(void) {
     fn_8033D070();
 }
 
+void IPCiProfQueueReq(u32 arg0, s32 arg1) {
+    extern s32 IpcFdArray_804E8100[];
+    extern s32 IpcNumPendingReqs_80570648;
+    extern s32 IpcNumUnIssuedReqs_8057064C;
+    extern u32 IpcReqPtrArray_804E8180[];
+    s32 i;
+
+    IpcNumPendingReqs_80570648++;
+    IpcNumUnIssuedReqs_8057064C++;
+    for (i = 0; i < 32; i++) {
+        if (IpcReqPtrArray_804E8180[i] == 0 && IpcFdArray_804E8100[i] == -1) {
+            IpcReqPtrArray_804E8180[i] = arg0;
+            IpcFdArray_804E8100[i] = arg1;
+            return;
+        }
+    }
+}
+
 void fn_8033D5C0(void) {
     extern s32 IpcNumUnIssuedReqs_8057064C;
     IpcNumUnIssuedReqs_8057064C -= 1;
@@ -1502,6 +1520,31 @@ s32 fn_80356640(s32 arg0, s32 *arg1) {
     }
     lbl_805707DC = 0;
     return 0;
+}
+
+s32 fn_80356660(void) {
+    extern u8 lbl_80435538[];
+    s32 fn_80347A50(void *, void *);
+    s32 fn_80346F80(void *);
+    s32 fn_80346BC0(void *, s32, s32);
+    u8 stat[8];
+    s32 ret;
+
+    ret = fn_80347A50(lbl_80435538, stat);
+    if (ret == 0 && stat[7] == 0x3F) {
+        return 1;
+    }
+    if (ret == 0 && stat[7] != 0x3F) {
+        if (fn_80346F80(lbl_80435538) != 0) {
+            return 0;
+        }
+    } else if (ret != -12) {
+        return 0;
+    }
+    if (fn_80346BC0(lbl_80435538, 0x3F, 0) != 0) {
+        return 0;
+    }
+    return 1;
 }
 
 extern s64 __OSExpireTime;
