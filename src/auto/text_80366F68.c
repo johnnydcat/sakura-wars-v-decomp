@@ -371,6 +371,10 @@ struct Obj : ObjBase {
     virtual void slot5();
     virtual void slot6();
 };
+struct DrawObj : ObjBase {
+    virtual void slot0();
+    virtual void draw(s32);
+};
 extern "C" s32 fn_8037C364(void *arg0);
 extern "C" void fn_8037D0E8(s32, s32);
 extern "C" void *fn_8000D760(s32);
@@ -3198,9 +3202,10 @@ extern const f32 lbl_8057570C,lbl_80575710,lbl_80575714;
 f32 delta[4];
 s32 angles[4];
 void *ctx;
-s32 color,result,i,angle,mat,ready;
+s32 color,result;
 u8 *buf,*p;
-f32 len,radius,height,y,zero,negHeight;
+s32 angle,i,mat,ready;
+f32 negHeight,zero,height,y,radius,len;
 ctx=(void*)lbl_805709A0;
 ready=fn_8036D230((void*)arg0,arg1,arg2);
 if(!ready) return ready;
