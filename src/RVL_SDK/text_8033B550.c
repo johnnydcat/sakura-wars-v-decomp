@@ -129,6 +129,18 @@ typedef struct SCControl {
     s32 unk174[2];
     s32 unk17C[5];
 } SCControl;
+static inline void SCFinishReload(u8 status) {
+extern M2C_UNK Control_804EF140[100];
+extern u8 BgJobStatus_80570808;
+SCControl *ctrl;
+*(u8 *)0x800038FF=0;
+ctrl=(SCControl *)Control_804EF140;
+if (M2C_FIELD(ctrl,void **,0x15C)) {
+((void (*)(s32))M2C_FIELD(ctrl,void **,0x15C))(ctrl->unk160);
+M2C_FIELD(ctrl,void **,0x15C)=0;
+}
+BgJobStatus_80570808=status;
+}
 typedef struct {
     void *head;
     void *tail;
