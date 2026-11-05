@@ -937,6 +937,7 @@ void fn_8033A300(SeqTrack *arg0) {
     fn_803388A0(arg0->unk4, arg0->unk8->unkEC[arg0->unkC]);
 }
 
+#pragma cplusplus on
 #pragma push
 #pragma dont_inline on
 f32 fn_8033A3A0(void *arg0) {
@@ -967,6 +968,7 @@ return negative[-whole]*fine[fraction];
 return lbl_803D8558[0];
 }
 #pragma pop
+#pragma cplusplus reset
 
 #pragma push
 #pragma sdata2_threshold 0
@@ -1298,7 +1300,7 @@ void fn_8033B100(void) {
 }
 
 void fn_8033B2B0(ModNode *node, ModHeader *hdr, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_80339740(void *, s32, s32, s32);
+    void fn_80339740(void *, s32, s32, s32);
 
     fn_80339740(node->unk14, arg2, arg3, arg4);
     node->unk4 = 0;
