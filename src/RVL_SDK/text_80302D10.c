@@ -10,6 +10,17 @@ extern u8 __ErrorInfo[];
 extern s32 __DVDLayoutFormat;
 
 typedef union GXWritePipe { u8 byte; u32 word; } GXWritePipe;
+static inline void GXFlushPrimitive(void *gx) {
+    extern void *__GXData;
+    u32 i;
+    u32 n;
+    void *data=__GXData;
+    n=M2C_FIELD(data,u16*,4)*M2C_FIELD(data,u16*,6);
+    *(volatile u8*)0xCC008000=0x98;
+    *(volatile u16*)0xCC008000=M2C_FIELD(data,u16*,4);
+    for(i=0;i<n;i+=4) *(volatile s32*)0xCC008000=0;
+    M2C_FIELD(gx,u16*,2)=1;
+}
 
 static inline s32 EXIAttachInternal(s32 chan, s32 callback) {
     extern u8 Ecb_804E6320[];
