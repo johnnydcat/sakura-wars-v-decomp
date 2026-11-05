@@ -3400,6 +3400,7 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
+#pragma opt_common_subs off
 void fn_800AB130(void *arg0) {
     void fn_800AB44C(s32);
     void fn_800AB470(s32);
@@ -8872,84 +8873,84 @@ extern "C" void fn_800BCA14(void *arg0) {
     void *obj;
 
     flags = M2C_FIELD(arg0, u32 *, 4);
-    if (!(flags & 0x80000000)) return;
-    if (!(flags & 0x40000000)) goto body;
-    return;
-body:
-    switch (M2C_FIELD(arg0, s32 *, 0x44)) {
-    default:
-    fail:
-        M2C_FIELD(arg0, s32 *, 0x44) = -1;
-        ((void (*)(void *)) fn_800BC90C)(arg0);
-        M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF) | 0x40000000;
-        break;
-    case 0:
-        if (M2C_FIELD(arg0, VTask **, 0x34) == NULL) goto state2;
-        /* fallthrough */
-    case 1:
-        p = M2C_FIELD(arg0, VTask **, 0x34);
-        v = M2C_FIELD(p, u32 *, 4);
-        if (v & 0x80000000) break;
-        if ((v & 0x40000000) || !(v & 0x20000000)) {
-            fn_800179FC((s32) arg0, lbl_803B96E8);
-            goto fail;
-        }
-        M2C_FIELD(arg0, s32 *, 0x40) = M2C_FIELD(p, s32 *, 0x48);
-        M2C_FIELD(arg0, s32 *, 0x44)++;
-        goto state2;
-    state2:
-    case 2:
-        M2C_FIELD(arg0, s32 *, 0x44) = 2;
-        if (fn_800AC12C((void *) M2C_FIELD(arg0, s32 *, 0x40)) != 0) {
-            obj = fn_8001787C(0x58);
-            if (obj != NULL) {
-                obj = fn_800ABAC8(obj, (s32) arg0, M2C_FIELD(arg0, s32 *, 0x40), 0, 0);
+    if (flags & 0x80000000) {
+        if (!(flags & 0x40000000)) {
+            switch (M2C_FIELD(arg0, s32 *, 0x44)) {
+            default:
+            fail:
+                M2C_FIELD(arg0, s32 *, 0x44) = -1;
+                ((void (*)(void *)) fn_800BC90C)(arg0);
+                M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF) | 0x40000000;
+                break;
+            case 0:
+                if (M2C_FIELD(arg0, VTask **, 0x34) == NULL) goto state2;
+                /* fallthrough */
+            case 1:
+                p = M2C_FIELD(arg0, VTask **, 0x34);
+                v = M2C_FIELD(p, u32 *, 4);
+                if (v & 0x80000000) break;
+                if ((v & 0x40000000) || !(v & 0x20000000)) {
+                    fn_800179FC((s32) arg0, lbl_803B96E8);
+                    goto fail;
+                }
+                M2C_FIELD(arg0, s32 *, 0x40) = M2C_FIELD(p, s32 *, 0x48);
+                M2C_FIELD(arg0, s32 *, 0x44)++;
+                goto state2;
+            state2:
+            case 2:
+                M2C_FIELD(arg0, s32 *, 0x44) = 2;
+                if (fn_800AC12C((void *) M2C_FIELD(arg0, s32 *, 0x40)) != 0) {
+                    obj = fn_8001787C(0x58);
+                    if (obj != NULL) {
+                        obj = fn_800ABAC8(obj, (s32) arg0, M2C_FIELD(arg0, s32 *, 0x40), 0, 0);
+                    }
+                    M2C_FIELD(arg0, void **, 0x38) = obj;
+                    M2C_FIELD(arg0, s32 *, 0x44)++;
+                } else goto state4;
+                /* fallthrough */
+            case 3:
+                q = M2C_FIELD(arg0, VSlot10Arg **, 0x38);
+                v = M2C_FIELD(q, u32 *, 4);
+                if (v & 0x80000000) break;
+                if ((v & 0x40000000) || !(v & 0x20000000)) {
+                    fn_800179FC((s32) arg0, (void *) (lbl_803B96E8 + 0xF));
+                    goto fail;
+                }
+                M2C_FIELD(arg0, s32 *, 0x40) = fn_800AC05C(q);
+                M2C_FIELD(arg0, s32 *, 0x44)++;
+                goto state4;
+            state4:
+            case 4:
+                M2C_FIELD(arg0, s32 *, 0x44) = 4;
+                obj = fn_8000D760(0x48);
+                if (obj != NULL) {
+                    obj = fn_80370FFC(obj, M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(arg0, u32 *, 4) & 0x8000);
+                }
+                M2C_FIELD(arg0, void **, 0x3C) = obj;
+                if (obj == NULL) goto fail;
+                M2C_FIELD(arg0, s32 *, 0x44)++;
+                /* fallthrough */
+            case 5:
+                if (fn_803718D8(M2C_FIELD(arg0, void **, 0x3C)) == 0) break;
+                p = M2C_FIELD(arg0, VTask **, 0x34);
+                if (p != NULL) {
+                    p->v11();
+                    M2C_FIELD(arg0, void **, 0x34) = NULL;
+                }
+                q = M2C_FIELD(arg0, VSlot10Arg **, 0x38);
+                if (q != NULL) {
+                    if (q != NULL) {
+                        q->v00(1);
+                    }
+                    M2C_FIELD(arg0, void **, 0x38) = NULL;
+                }
+                M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF) | 0x20000000;
+                M2C_FIELD(arg0, s32 *, 0x44)++;
+                break;
+            case 6:
+                break;
             }
-            M2C_FIELD(arg0, void **, 0x38) = obj;
-            M2C_FIELD(arg0, s32 *, 0x44)++;
-        } else goto state4;
-        /* fallthrough */
-    case 3:
-        q = M2C_FIELD(arg0, VSlot10Arg **, 0x38);
-        v = M2C_FIELD(q, u32 *, 4);
-        if (v & 0x80000000) break;
-        if ((v & 0x40000000) || !(v & 0x20000000)) {
-            fn_800179FC((s32) arg0, (void *) (lbl_803B96E8 + 0xF));
-            goto fail;
         }
-        M2C_FIELD(arg0, s32 *, 0x40) = fn_800AC05C(q);
-        M2C_FIELD(arg0, s32 *, 0x44)++;
-        goto state4;
-    state4:
-    case 4:
-        M2C_FIELD(arg0, s32 *, 0x44) = 4;
-        obj = fn_8000D760(0x48);
-        if (obj != NULL) {
-            obj = fn_80370FFC(obj, M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(arg0, u32 *, 4) & 0x8000);
-        }
-        M2C_FIELD(arg0, void **, 0x3C) = obj;
-        if (obj == NULL) goto fail;
-        M2C_FIELD(arg0, s32 *, 0x44)++;
-        /* fallthrough */
-    case 5:
-        if (fn_803718D8(M2C_FIELD(arg0, void **, 0x3C)) == 0) break;
-        p = M2C_FIELD(arg0, VTask **, 0x34);
-        if (p != NULL) {
-            p->v11();
-            M2C_FIELD(arg0, void **, 0x34) = NULL;
-        }
-        q = M2C_FIELD(arg0, VSlot10Arg **, 0x38);
-        if (q != NULL) {
-            if (q != NULL) {
-                q->v00(1);
-            }
-            M2C_FIELD(arg0, void **, 0x38) = NULL;
-        }
-        M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF) | 0x20000000;
-        M2C_FIELD(arg0, s32 *, 0x44)++;
-        break;
-    case 6:
-        break;
     }
 }
 #pragma cplusplus reset
