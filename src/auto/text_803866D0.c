@@ -11118,7 +11118,7 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 void fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
 void fn_803A7E60(void *arg0, u32 *arg1) {
- u32 v3, v2, v1;
+ u32 swapped[3];
  s32 again;
  u32 index=0;
  s32 done=0;
@@ -11129,14 +11129,14 @@ void fn_803A7E60(void *arg0, u32 *arg1) {
   u32 cmd=0x9000;
   u32 kind;
   s32 valid;
-  if(p) {v1=p[3]; cmd=__lwbrx(&v1,0);}
+  if(p) {swapped[0]=p[3]; cmd=__lwbrx(&swapped[0],0);}
   if((cmd&0x9000)==0x9000) done=1;
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 n; u32 *q; index+=4; q=arg1+index; n=0; if(q) {v2=*q; n=__lwbrx(&v2,0);} index+=n*4; goto valid_command;}
+   case 1: {u32 n; u32 *q; index+=4; q=arg1+index; n=0; if(q) {swapped[1]=*q; n=__lwbrx(&swapped[1],0);} index+=n*4; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 n; u32 *q; index+=8; q=arg1+index; n=0; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
+   case 3: {u32 n; u32 *q; index+=8; q=arg1+index; n=0; if(q) {swapped[2]=*q; n=__lwbrx(&swapped[2],0);} index+=n*16; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
@@ -12397,13 +12397,13 @@ extern "C" M2C_UNK fn_803AC078(s32 arg0) {
 }
 
 #pragma cplusplus off
-void fn_803AC148(void **arg0, s32 arg1, s8 arg2) {
+void fn_803AC148(StringRep803AC148 **arg0, s32 arg1, s8 arg2) {
  s32 fn_803ACD20(); s32 fn_803ACF94();
  s32 old, i;
  if (arg1 > 0) {
  void *p=*arg0; old=0;
  if(p) {old=M2C_FIELD(p,s32*,4); *arg0=(void*)fn_803ACF94(arg0,p,old+arg1);} else *arg0=(void*)fn_803ACD20(arg0,arg1);
- if(*arg0) { for(i=0;i<arg1;i++) M2C_FIELD((u8*)*arg0+(i+old),u8*,12)=arg2;
+ if(*arg0) { for(i=0;i<arg1;i++) (*arg0)->data[i+old]=arg2;
  M2C_FIELD((u8*)*arg0+(old+arg1),u8*,12)=0; M2C_FIELD(*arg0,s32*,4)=old+arg1; }
  }
 }
