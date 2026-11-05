@@ -972,7 +972,6 @@ void fn_800F07E4(void *arg0) {
 }
 
 #pragma fp_contract reset
-#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" void fn_800F09BC(void *arg0) {
@@ -3159,10 +3158,7 @@ void fn_800F48E8(void *arg0, void *arg1) {
     Vec4 v;
 
     idx = fn_800F4C0C(arg0);
-    if (arg1 == NULL) {
-        return;
-    }
-    if (M2C_FIELD(arg1, void **, 0x184) != NULL) {
+    if (arg1 != NULL && M2C_FIELD(arg1, void **, 0x184) != NULL) {
         M2C_FIELD(arg1, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(arg1, u32 *, 0xB0) |= 0x40;
         sel = fn_8039E28C(M2C_FIELD(arg1, void **, 0x184));
@@ -14995,26 +14991,28 @@ void fn_80113434(void *arg0) {
     void fn_8039E9C0(void *, void *, s32);
     M2C_UNK fn_8039E270(void *, void *);
     void fn_80186400(s32, f32, f32);
+    s32 fn_801CC084(s32);
     extern s32 lbl_8056FFBC;
     extern s32 lbl_8056FF88;
     extern void *lbl_8056FF68;
     extern const f32 lbl_805727E8, lbl_805727EC, lbl_805727F0;
     u8 sp8[0x38];
-    void **p;
     s32 count;
     s32 i;
+    void **p;
+    s32 flag;
     void *obj;
     void *data;
     u32 index;
     void **entries;
-    void *table;
+    s32 table;
     void *base;
 
     fn_803ABC68();
     M2C_FIELD(arg0, s32 *, 0xB4)++;
     if (M2C_FIELD(arg0, s32 *, 0xB8) == 0 && M2C_FIELD(arg0, s32 *, 0xB4) >= 0x82) {
-        table = lbl_8056FF88 ? M2C_FIELD((void *)lbl_8056FF88, void **, 0x80) : NULL;
-        if (table != NULL) {
+        table = lbl_8056FF88 ? M2C_FIELD((void *)lbl_8056FF88, s32 *, 0x80) : 0;
+        if (table != 0) {
             fn_8039EBA4(sp8);
             fn_8039E9C0(sp8, sp8, 0x2000);
             base = lbl_8056FF68;
@@ -15039,7 +15037,8 @@ void fn_80113434(void *arg0) {
         count = M2C_FIELD((void *)lbl_8056FFBC, s32 *, 0x3B4);
         p = (void **)((u8 *)lbl_8056FFBC + 0x228);
         while (i < count) {
-            if (IsTypeCategory(M2C_FIELD(*p, s32 *, 0x94), 0)) {
+            flag = fn_801CC084(M2C_FIELD(*p, s32 *, 0x94)) == 0;
+            if (flag) {
                 obj = *p;
                 M2C_FIELD(obj, s32 *, 0xB0) &= ~4;
             }
