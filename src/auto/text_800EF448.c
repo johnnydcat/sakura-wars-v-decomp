@@ -13837,6 +13837,30 @@ void *fn_8012AB4C(void *arg0) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8012ACDC(void *arg0) {
+    extern s32 lbl_8056FFBC;
+    s32 v;
+    BOOL flag;
+
+    flag = fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 0;
+    if (flag) {
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 0xC351) {
+            v = 2;
+        } else {
+            v = fn_801699B4(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50));
+        }
+        if (v != 3) {
+            M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(v + 0x1D);
+        }
+    } else {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x19);
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x1A);
+    }
+    fn_8018DC50(arg0);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8012ADA0(void *arg0) {
     extern s32 lbl_8056FFBC;
     s32 v;
