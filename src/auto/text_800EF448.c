@@ -9317,6 +9317,7 @@ void fn_8010351C(void *arg0, s32 arg1) {
     extern s32 lbl_8056FF88;
     void *obj;
     void *node;
+    void *tmp;
     s32 idx;
     s32 mask;
     s32 base;
@@ -9334,13 +9335,12 @@ void fn_8010351C(void *arg0, s32 arg1) {
         break;
     case 0xF:
         if (M2C_FIELD(lbl_8056FFBC, void **, 0x68) == arg0 && M2C_FIELD(arg0, s32 *, 0x4F8) != 0) {
-            node = NULL;
-            M2C_FIELD(arg0, void **, 0x504) = node;
+            M2C_FIELD(arg0, void **, 0x504) = NULL;
             node = (void *)lbl_8056FF88;
             base = (s32)lbl_8056FFBC + 0x64;
             if (node != NULL) {
-                node = M2C_FIELD(node, void **, 0x8C);
-                node = M2C_FIELD(node, void **, 0x68);
+                tmp = M2C_FIELD(node, void **, 0x8C);
+                node = M2C_FIELD(tmp, void **, 0x68);
             }
             obj = (void *)fn_8019F284(base, (s32)node);
             if (obj != NULL && !(M2C_FIELD(obj, s32 *, 0xAC) & 1) && (M2C_FIELD(obj, s32 *, 0xAC) & 0x20)) {
@@ -9360,7 +9360,7 @@ void fn_8010351C(void *arg0, s32 arg1) {
     case 0x4A:
         mask = 1 << M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x94);
         if (lbl_8056FF6C == 0) {
-            M2C_FIELD(lbl_8056FF68, s32 *, 0x24C) += mask;
+            M2C_FIELD(lbl_8056FF68, s32 *, 0x24C) = mask + M2C_FIELD(lbl_8056FF68, s32 *, 0x24C);
         }
         M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0xAC) &= ~0x20;
         break;
@@ -32744,11 +32744,12 @@ void fn_80145804(void *arg0, void *arg1) {
  s32 fn_80145A5C(void *const *,void *); s32 fn_80145AB0(void *const *,s32); s32 fn_80145AF0(void *const *,s32);
  void *fn_8019F1A4(s32,s32); M2C_UNK fn_8037D388(s32,s32,M2C_UNK);
  extern s32 lbl_8056FF9C,lbl_8056FFBC;
- void *prev=NULL; void *node; void *obj; s32 empty; s8 type; u32 flags;
+ void *node; void *prev=NULL; void *obj; void *next; s32 empty; s32 type; u32 flags;
  type=M2C_FIELD(arg1,s8 *,0x84); node=*(void **)arg0;
  while(node && *(void **)node!=arg1) { prev=node; node=M2C_FIELD(node,void **,4); }
  if(node) {
- if(prev) M2C_FIELD(prev,void **,4)=M2C_FIELD(node,void **,4); else *(void **)arg0=M2C_FIELD(node,void **,4);
+ next=M2C_FIELD(node,void **,4);
+ if(prev) M2C_FIELD(prev,void **,4)=next; else *(void **)arg0=next;
  fn_8037D388(lbl_8056FF9C,(s32)node,0);
  if(type==1) {
  node=*(void **)arg0; empty=1;
