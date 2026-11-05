@@ -2675,7 +2675,6 @@ void *fn_80191708(void *arg0) {
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
     void memset(void *, s32, u32);
     extern u8 lbl_804056D0[];
-    u32 flags;
     void *temp_r30;
     void *temp_r5;
     u8 *var_r3;
@@ -2684,10 +2683,9 @@ void *fn_80191708(void *arg0) {
 
     fn_801BE204(arg0);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_804056D0;
-    flags = M2C_FIELD(arg0, u32 *, 4) | 0x80000000;
-    M2C_FIELD(arg0, u32 *, 0) = 0x544F4F42;
     M2C_FIELD(arg0, u8 **, 0x34) = lbl_804056D0 + 0x38;
-    M2C_FIELD(arg0, u32 *, 4) = flags;
+    M2C_FIELD(arg0, u32 *, 0) = 0x544F4F42;
+    M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) | 0x80000000;
     M2C_FIELD(arg0, u32 *, 0x60) = 0;
     M2C_FIELD(arg0, u32 *, 0x64) = 0;
     M2C_FIELD(arg0, u32 *, 0x6C) = 0;
