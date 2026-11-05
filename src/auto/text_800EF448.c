@@ -19694,6 +19694,30 @@ extern "C" void fn_801395CC(ActorVt *arg0) {
         }
     }
 }
+
+#pragma cplusplus reset
+#pragma use_lmw_stmw on
+void *fn_8013966C(void *arg0,s32 arg1,s32 arg2,s32 arg3){
+void *fn_8001787C(s32);
+void *fn_801398D4(void *);
+void *fn_80139FE8(void *);
+M2C_UNK fn_80193AF0();
+extern u8 lbl_804001F4[];
+void *p;
+if(M2C_FIELD(arg0,u32 *,4)&0x40000000)return NULL;
+switch(arg1){
+case 5:p=fn_8001787C(0x68);if(p){
+fn_80193AF0(p,arg0,arg1,arg2,arg3);
+M2C_FIELD(p,void **,0x10)=lbl_804001F4;
+M2C_FIELD(p,void **,0x34)=lbl_804001F4+0x38;
+}return p;
+case 26:p=fn_8001787C(0x74);if(p)p=((void *(*)())fn_801398D4)(p,arg0,arg1,arg2,arg3);return p;
+case 21:p=fn_8001787C(0x74);if(p)p=((void *(*)())fn_80139FE8)(p,arg0,arg1,arg2,arg3);return p;
+}
+return NULL;
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus reset
 void *fn_80139768(s32 arg0) {
     void *fn_8001787C(s32);
