@@ -1428,6 +1428,26 @@ s32 ESP_GetDataDir(u64 titleId, void *path) {
     return IOS_Ioctlv(__esFd_8056F790, 0x1D, 1, 1, vec);
 }
 
+s32 ESP_GetTitleId(u64 *titleId)
+{
+    extern s32 __esFd_8056F790;
+    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
+    u8 stack[0x100] __attribute__((aligned(32)));
+    u32 *vec = (u32 *)(stack + 0xD0);
+    s32 ret;
+
+    if (__esFd_8056F790 < 0 || titleId == NULL) {
+        return -0x3F9;
+    }
+    vec[0] = (u32)stack;
+    vec[1] = 8;
+    ret = IOS_Ioctlv(__esFd_8056F790, 0x20, 0, 1, vec);
+    if (ret == 0) {
+        *titleId = *(u64 *)stack;
+    }
+    return ret;
+}
+
 s32 fn_8030D120(void) {
     s32 OSGetConsoleType();
     extern s32 lbl_8057058C;
@@ -1707,7 +1727,7 @@ void GXInitFifoBase(void *fifo, void *base, u32 size)
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
     s32 enabled;
-    s32 rdwt = 0;
+    s32 rdwt;
 
     M2C_FIELD(fifo, void **, 0x0) = base;
     M2C_FIELD(fifo, u8 **, 0x4) = (u8 *)base + size - 4;
@@ -1718,9 +1738,10 @@ void GXInitFifoBase(void *fifo, void *base, u32 size)
     enabled = OSDisableInterrupts();
     M2C_FIELD(fifo, void **, 0x14) = base;
     M2C_FIELD(fifo, void **, 0x18) = base;
+    rdwt = (u8 *)base - (u8 *)base;
     M2C_FIELD(fifo, s32 *, 0x1C) = rdwt;
     if (rdwt < 0) {
-        M2C_FIELD(fifo, s32 *, 0x1C) = M2C_FIELD(fifo, s32 *, 0x8);
+        M2C_FIELD(fifo, s32 *, 0x1C) += M2C_FIELD(fifo, s32 *, 0x8);
     }
     OSRestoreInterrupts(enabled);
 }
