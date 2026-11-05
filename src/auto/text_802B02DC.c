@@ -23,13 +23,7 @@ typedef struct {
     void *unk8;
 } WsdReader;
 
-typedef struct {
-    s16 coef[8][2];
-    u16 gain;
-    u16 ps;
-    u16 yn1;
-    s16 yn2;
-} AdpcmState;
+#include "adpcm_state.h"
 
 static inline s32 IsValidWsdHeader(WsdHeader *header) {
     if (header->signature != 0x52575344) {
