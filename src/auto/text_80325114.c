@@ -855,27 +855,30 @@ extern "C" void fn_80326C40(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 #pragma global_optimizer off
-extern "C" void fn_80326CB0(void *arg0, s32 value) {
+extern "C" void fn_80326CB0(void *arg0, s32 arg1) {
+ s32 value=arg1;
  u8 *a, *b, *c;
  u8 *end1, *end2, *end3;
  u8 *obj = M2C_FIELD(arg0, u8 **, 0x10);
- SetTree80326(obj,value);
+ Type80326 *wanted=lbl_804E73D0;
+ SetTree80326(obj,value,wanted);
  end1=obj+0x14;
+ wanted=lbl_804E73D0;
  for (a=M2C_FIELD(obj,u8 **,0x14); a!=end1; a=*(u8 **)a) {
   obj=a-4;
-  SetTree80326(obj,value);
+  SetTree80326(obj,value,wanted);
   end2=obj+0x14;
   for (b=M2C_FIELD(obj,u8 **,0x14); b!=end2; b=*(u8 **)b) {
    obj=b-4;
-   SetTree80326(obj,value);
+   SetTree80326(obj,value,wanted);
    end3=obj+0x14;
    for(c=M2C_FIELD(obj,u8 **,0x14); c!=end3; c=*(u8 **)c)
     fn_803263C0(c-4,value);
   }
  }
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
+#pragma global_optimizer reset
 extern "C" s32 fn_803427D0(s32,s32);
 extern "C" void *fn_8032A2D0(void *,void *);
 extern "C" void *fn_8032B2C0(void *,void *,void *);
