@@ -6088,6 +6088,24 @@ s32 fn_8001F8E8(void *arg0, u32 arg1, u32 arg2) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_8001FDAC(void *arg0, u32 arg1, s32 arg2) {
+    u32 i;
+    u32 *entries;
+    if (arg2 != 0) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x30); i++)
+            ((VBase4Idx *)arg0)->v02(i);
+    } else {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x30); i++) {
+            entries = M2C_FIELD(arg0, u32 **, 0x24);
+            if (entries != NULL && arg1 == entries[i])
+                ((VBase4Idx *)arg0)->v02(i);
+        }
+    }
+    return 1;
+}
+#pragma cplusplus reset
+
 void *fn_8001FE80(void *arg0, s32 arg1) {
     if (arg1 == 0xFFFFFFFF) {
         return NULL;
