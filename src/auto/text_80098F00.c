@@ -105,6 +105,19 @@ static inline void StrRef_release(void **self) {
     }
 }
 
+static inline s32 GetVariantValue(void *arg0, s32 typeOff, s32 valOff) {
+    s32 value;
+
+    if (M2C_FIELD(arg0, s32 *, typeOff) == 0) {
+        value = M2C_FIELD(arg0, s32 *, valOff);
+    } else if (M2C_FIELD(arg0, s32 *, typeOff) == 1) {
+        value = (s32) M2C_FIELD(arg0, f32 *, valOff);
+    } else {
+        value = 0;
+    }
+    return value;
+}
+
 void fn_80098F00(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -393,17 +406,23 @@ s32 fn_8021C530(s32,s32);
 M2C_UNK fn_8000ED4C(const char*,...);
 M2C_UNK fn_8037EDD0(s32,void*,u32);
 extern const char lbl_803B8960[];
+#pragma push
+#pragma auto_inline off
+u32 fn_80099B90(s32);
+#pragma pop
 void *tmp;
 u32 id;
 void *entry;
 void *name;
 s32 step;
+s32 empty;
 fn_80099AA4(&tmp,arg1);
 id=fn_80099B90(arg1);
 entry=*arg0;
 name=tmp;
+empty=lbl_8056FC10;
 while((step=M2C_FIELD(entry,s32*,0x20))!=0) {
-s32 equal=fn_8021C530(ScriptEntryName(name),(s32)entry)==0;
+s32 equal=fn_8021C530((name ? (s32)name+0xc : empty),(s32)entry)==0;
 if(equal) {
 s32 len;
 if(M2C_FIELD(entry,u32*,0x18)==id) {
@@ -648,7 +667,6 @@ M2C_UNK fn_8009A2A0(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     extern const u8 lbl_803B8A28[];
     void *temp;
     void *obj;
-    u8 *strp;
     s32 count;
     s32 len;
 
@@ -677,14 +695,12 @@ M2C_UNK fn_8009A2A0(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
         if ((arg3 == NULL) || (len <= 0)) {
             M2C_FIELD(temp, void **, 8) = NULL;
         } else {
-            strp = (u8 *) temp + 8;
-            M2C_FIELD(temp, void **, 8) = (void *) fn_803ACD98(strp, (const char *) arg3, len, 0);
+            M2C_FIELD(temp, void **, 8) = (void *) fn_803ACD98((u8 *) temp + 8, (const char *) arg3, len, 0);
         }
     } else {
         M2C_FIELD(temp, void **, 8) = NULL;
     }
-    strp = (u8 *) temp + 8;
-    fn_803ACC50(strp);
+    fn_803ACC50((u8 *) ((s32 *) temp + 2));
     M2C_FIELD(temp, void **, 0xC) = M2C_FIELD(arg0, void **, 0x34);
     M2C_FIELD(arg0, void **, 0x34) = temp;
     return arg2;
