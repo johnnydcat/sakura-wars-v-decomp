@@ -6153,6 +6153,35 @@ HookCallback_Invoke(&state->callbacks[1]);
 }
 }
 
+#pragma use_lmw_stmw on
+M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    extern const u8 lbl_803CE0E0[440];
+    void fn_80244E00(const u8 *, ...);
+    M2C_UNK fn_80245488(s32, s32, s32, s32, s32);
+    HookState *state;
+
+    state = &lbl_80460E38;
+    if (state->callbacks[0].fn != NULL) {
+        HookCallback_Invoke(&state->callbacks[0]);
+        if (state->depth == 0) {
+            state->state = 1;
+        }
+        state->depth = state->depth + 1;
+    }
+    fn_80245488(arg0, arg1, arg2, arg3, arg4);
+    if (state->callbacks[1].fn != NULL) {
+        state->depth = state->depth - 1;
+        if (state->depth == 0) {
+            if (state->state != 1) {
+                fn_80244E00(lbl_803CE0E0, state->state, 1);
+            }
+            state->state = 0;
+        }
+        HookCallback_Invoke(&state->callbacks[1]);
+    }
+}
+#pragma use_lmw_stmw reset
+
 M2C_UNK fn_80245738(M2C_UNK arg0) {
     if (lbl_804611A0[arg0].fn != NULL) {
         lbl_804611A0[arg0].fn(lbl_804611A0[arg0].arg);
@@ -14013,8 +14042,9 @@ s32 i;
 s32 value;
 src=base;
 for(i=0;i<9;i++,arg1+=17,src++) {
+arg1[2]=0;
 value=*src;
-arg1[2]=0;arg1[1]=0;arg1[0]=0;
+arg1[1]=0;arg1[0]=0;
 arg1[3]=value;
 arg1[4]=8;arg1[5]=8;arg1[6]=8;arg1[7]=8;
 arg1[8]=-1;
