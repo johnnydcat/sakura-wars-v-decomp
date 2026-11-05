@@ -755,7 +755,7 @@ fn_8038E668((u16*)idx,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
 scale = ((f32*)lbl_8056E500)[16];
 ((f32*)lbl_8056E500)[16]=lbl_8056FB08;
 end = buf+n*0x30;
-((void (*)(void*))fn_8038D0F4)(lbl_8056EA30);
+fn_8038D0F4();
 while(arg2>0) {
 fn_8039E2A8((s32)mtx,(s32)lbl_8056EA30,arg1);
 fn_8038E8B8((s32)buf,M2C_FIELD(p,s32*,0x10),M2C_FIELD(p,s32*,0xC),idx,M2C_FIELD(p,s16*,4),mtx);
@@ -5563,11 +5563,11 @@ extern f32 lbl_8056FC08,lbl_80570BC4;
 u32 packed;
 u8 *base=(u8*)lbl_8056E020;
 s32 enabled=lbl_8056FC00;
-u8 *state=lbl_8056E4A0;
+s32 *state=(s32*)lbl_8056E4A0;
 if(enabled) {
 Color4b color;
 s32 *view=lbl_8056E500;
-if(M2C_FIELD(state,s32*,8)) {
+if(state[2]) {
 packed=M2C_FIELD(base,u32*,0xA4);
 color.r=packed;
 color.g=packed>>8;
@@ -6378,12 +6378,12 @@ s32 fn_8039F23C(void) {
 M2C_UNK fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     extern void *lbl_80570BEC;
     s16 x0;
-    s16 y0;
     s16 x1;
+    s16 y0;
     s16 y1;
     s16 s0;
-    s16 t0;
     s16 s1;
+    s16 t0;
     s16 t1;
 
     x0 = arg0;
@@ -6635,21 +6635,19 @@ void fn_8039FB14(s32 *out, void *q) {
     out[3] = 0;
 }
 
-#pragma scheduling on
 #pragma use_lmw_stmw off
 void fn_8039FD14(f32 *dst,s32 *angles) {
 M2C_UNK fn_8039E040(f32*,f32*,s32);
-f32 cx,cy,cz,sx,sy,sz;
-fn_8039E040(&sx,&cx,angles[0]>>1);
-fn_8039E040(&sy,&cy,angles[1]>>1);
-fn_8039E040(&sz,&cz,angles[2]>>1);
-dst[3]=cz*(cx*cy)+sz*(sx*sy);
-dst[0]=sz*(-cx*sy)+cz*(sx*cy);
-dst[1]=sx*(cy*sz)+cx*(sy*cz);
-dst[2]=sy*(-cz*sx)+cy*(sz*cx);
+f32 c[3],s[3];
+fn_8039E040(&s[2],&c[2],angles[0]>>1);
+fn_8039E040(&s[1],&c[1],angles[1]>>1);
+fn_8039E040(&s[0],&c[0],angles[2]>>1);
+dst[3]=c[0]*(c[2]*c[1])+s[0]*(s[2]*s[1]);
+dst[0]=s[0]*(-c[2]*s[1])+c[0]*(s[2]*c[1]);
+dst[1]=s[2]*(c[1]*s[0])+c[2]*(s[1]*c[0]);
+dst[2]=s[1]*(-c[0]*s[2])+c[1]*(s[0]*c[2]);
 }
 #pragma use_lmw_stmw reset
-#pragma scheduling reset
 
 #pragma dont_inline reset
 s32 fn_8039FE3C(void) {
@@ -9618,10 +9616,10 @@ s32 fn_803A8E50(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void fn_803A8EA8(M2C_UNK arg0, M2C_UNK arg1) {
+s32 fn_803A8EA8(M2C_UNK arg0, M2C_UNK arg1) {
     M2C_UNK fn_803A8EB0(M2C_UNK, M2C_UNK, M2C_UNK);
 
-    fn_803A8EB0(arg0, arg1, 0);
+    return fn_803A8EB0(arg0, arg1, 0);
 }
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
