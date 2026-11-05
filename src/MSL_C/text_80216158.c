@@ -990,6 +990,19 @@ s32 __StringWrite(void *ctrl, const void *buf, u32 size) {
     return 1;
 }
 
+s32 fn_8021AAB4(const char *format, ...) {
+    s32 fwide(void *, s32);
+    s32 __pformatter_8021A144(void *, void *, const char *, va_list, s32);
+    extern MslFile __files[4];
+    va_list args;
+
+    if (fwide(&__files[1], -1) >= 0) {
+        return -1;
+    }
+    __builtin_va_info(&args);
+    return __pformatter_8021A144(__FileWrite, &__files[1], format, args, 0);
+}
+
 s32 vprintf(const char *format, va_list args) {
     s32 fwide(void *, s32);
     s32 __pformatter_8021A144(void *, void *, const char *, va_list, s32);
