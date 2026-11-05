@@ -4367,6 +4367,8 @@ s32 fn_80016F4C(void) {
     return 0;
 }
 
+#pragma push
+#pragma auto_inline off
 s32 fn_80016F70(void *arg0) {
     void fn_80017C04(void);
     void fn_80017370(void);
