@@ -313,6 +313,32 @@ void fn_800800E0(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_8008048C(void *arg0) {
+void *fn_8007F9D4(void *,s32);
+void *fn_8007FA0C(void *,void *,s32);
+void fn_8009429C(void *,s32 *);
+void fn_80094B14(void *,void *,s32,s32 *,s32 *,s32 *,s32 *);
+s32 a,b,c,d,e,f;
+void *p;
+switch(M2C_FIELD(arg0,s32*,0x58)){
+case 0:
+if(M2C_FIELD(arg0,s32*,0x34)<3) M2C_FIELD(arg0,s32*,0x40)=0;
+if(M2C_FIELD(arg0,s32*,0x34)<4) M2C_FIELD(arg0,s32*,0x44)=0;
+if(M2C_FIELD(arg0,s32*,0x34)<5) M2C_FIELD(arg0,s32*,0x48)=-1;
+p=fn_8007F9D4(arg0,M2C_FIELD(arg0,s32*,0x48));
+if(!p){a=0;fn_8009429C(arg0,&a);break;}
+for(;p;p=fn_8007FA0C(arg0,p,M2C_FIELD(arg0,s32*,0x48))){
+e=M2C_FIELD(arg0,s32*,0x44);
+d=M2C_FIELD(arg0,s32*,0x40);
+c=M2C_FIELD(arg0,s32*,0x3C);
+b=M2C_FIELD(arg0,s32*,0x38);
+fn_80094B14(arg0,p,0x1061002,&b,&c,&d,&e);
+}
+M2C_FIELD(arg0,s32*,0x58)++;break;
+case 1:f=0;fn_8009429C(arg0,&f);break;
+}
+}
+
 #pragma dont_inline on
 void fn_80080854(void *arg0) {
  void fn_8009429C(void *, s32 *);
