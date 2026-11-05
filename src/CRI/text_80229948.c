@@ -4406,6 +4406,40 @@ void fn_80238C88(f32 *arg0, f32 *arg1, s16 *arg2) {
 
 void fn_80238DD4(f32 *a, f32 *b, s16 *out) { s32 n=32; do { f32 sum=(b[15]*a[-32]+(b[14]*a[896]+(b[13]*a[864]+(b[12]*a[768]+(b[11]*a[736]+(b[10]*a[640]+(b[9]*a[608]+(b[8]*a[512]+(b[7]*a[480]+(b[6]*a[384]+(b[5]*a[352]+(b[4]*a[256]+(b[3]*a[224]+(b[2]*a[128]+(b[1]*a[96]+(b[0]*a[0]+lbl_803CC6E0[0])))))))))))))))); b+=16; a++; if(sum>lbl_803CC6E0[1]) *out++=32767; else if(sum<lbl_803CC6E0[2]) *out++=-32768; else *out++=(s32)sum>>16; } while(--n); }
 
+void fn_80238F20(f32 *arg0, f32 *arg1, s16 *arg2) {
+    const f32 *c = lbl_803CC6E0;
+    s32 i = 32;
+    f32 s;
+    do {
+        s = c[0];
+        s += arg1[0] * arg0[0];
+        s += arg1[1] * arg0[0x60];
+        s += arg1[2] * arg0[0x80];
+        s += arg1[3] * arg0[0xE0];
+        s += arg1[4] * arg0[0x100];
+        s += arg1[5] * arg0[0x160];
+        s += arg1[6] * arg0[0x180];
+        s += arg1[7] * arg0[0x1E0];
+        s += arg1[8] * arg0[0x200];
+        s += arg1[9] * arg0[0x260];
+        s += arg1[10] * arg0[0x280];
+        s += arg1[11] * arg0[0x2E0];
+        s += arg1[12] * arg0[0x300];
+        s += arg1[13] * arg0[0x360];
+        s += arg1[14] * arg0[-0x80];
+        s += arg1[15] * arg0[-0x20];
+        arg1 += 16;
+        arg0++;
+        if (s > c[1]) {
+            *arg2++ = 0x7FFF;
+        } else if (s < c[2]) {
+            *arg2++ = -0x8000;
+        } else {
+            *arg2++ = (s32)s >> 16;
+        }
+    } while (--i);
+}
+
 void fn_8023906C(f32 *arg0, f32 *arg1, s16 *arg2) {
  s32 count=32;
  do {
@@ -15336,6 +15370,7 @@ M2C_UNK memcpy();
 u8 buf[6];
 u8 *p;
 s32 n,m,total,i;
+u8 *last;
 u8 *found;
 *arg2=0;
 if(M2C_FIELD(arg0,s32 *,12)) {
@@ -15354,7 +15389,7 @@ s32 value=fn_802573D0(p);
 if(value & arg1) { *arg2=value; return M2C_FIELD(arg0,u8 **,0)+M2C_FIELD(arg0,s32 *,4)-n+i; }
 }
 }
-{ u8 *last=fn_80257410(M2C_FIELD(arg0,u8 **,0)+M2C_FIELD(arg0,s32 *,4),M2C_FIELD(arg0,s32 *,4),arg1);
+{ last=fn_80257410(M2C_FIELD(arg0,u8 **,0)+M2C_FIELD(arg0,s32 *,4),M2C_FIELD(arg0,s32 *,4),arg1);
 if(last) { *arg2=fn_802573D0(last); return last; }
 }
 return 0;
