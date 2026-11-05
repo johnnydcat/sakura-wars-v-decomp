@@ -8301,20 +8301,23 @@ M2C_UNK fn_800D1D80(void *arg0, f32 arg1) {
     Obj800D1D80 *p = arg0;
 
     for (i = 0; i < 8; i++) {
-        if (p->a[i]) {
-            fn_8001A7F8(p->a[i], arg1);
+        s32 x = p->a[i];
+        if (x) {
+            fn_8001A7F8(x, arg1);
         }
     }
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 8; j++) {
-            if (p->b[i][j]) {
-                fn_8001A7F8(p->b[i][j], arg1);
+            s32 x = p->b[i][j];
+            if (x) {
+                fn_8001A7F8(x, arg1);
             }
         }
     }
     for (i = 0; i < 2; i++) {
-        if (p->c[i]) {
-            fn_8001A7F8(p->c[i], arg1);
+        s32 x = p->c[i];
+        if (x) {
+            fn_8001A7F8(x, arg1);
         }
     }
 }
@@ -11070,7 +11073,7 @@ void *fn_800E5DE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_80095D1C(s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     extern u8 lbl_803F7440[];
-    extern f32 lbl_80572270;
+    extern const f32 lbl_80572270;
     s32 size;
     void *p;
     fn_800EF33C(arg0, arg1);
@@ -11220,6 +11223,28 @@ void fn_800E6C2C(void) {
 
     fn_800C136C();
     fn_800C11D4();
+}
+
+s32 fn_800E6C50(void *arg0, s8 *arg1) {
+    void fn_8037D0E8(void *, s32);
+    s32 v[5];
+    void *obj;
+    s32 result;
+    s32 count;
+    if (arg1[4] < 0) return 1;
+    fn_800A6B68(v, 0, arg1[4]);
+    if (v[4] == 0) result = v[0];
+    else if (v[4] == 1) result = (s32)*(f32 *)v;
+    else result = 0;
+    if (&v[1] != NULL) {
+        obj = (void *)v[1];
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) fn_8037D0E8(obj, 0);
+        }
+    }
+    return (result & (1 << arg1[5])) != 0;
 }
 
 f32 fn_800E6D20(void *arg0, s32 arg1) {
@@ -12306,10 +12331,10 @@ s32 fn_800ED670(s32 arg0, s32 arg1, void *arg2) {
     s32 mask;
     s32 sp8[3];
 
-    sum = 0;
     sp8[0] = 0;
     sp8[1] = 7;
     sp8[2] = M2C_FIELD(arg2, s32 *, 8);
+    sum = 0;
     while ((u32)sp8[0] < (u32)arg1) {
         sum += fn_800ED1C8((u8 *)arg0, arg1, (u32 *)sp8);
         sp8[1] -= sp8[2];
