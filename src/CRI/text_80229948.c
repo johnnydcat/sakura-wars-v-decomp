@@ -12777,7 +12777,7 @@ void fn_8027B9F4(s32 arg0) {
 #pragma use_lmw_stmw on
 s32 fn_8027BFA4(s32 arg0) {
  s32 fn_80280CE4(s32,s32); s32 fn_80280CF4(s32,s32); s32 fn_8027E748(s32,s32);
- s32 b,a,c,mode,result;
+ s32 a,b,c,mode,result;
  if(!M2C_FIELD(arg0,s32 *,0xA34) && !M2C_FIELD(arg0,s32 *,0xA30)) return 1;
  result=0; a=fn_80280CE4(arg0,6); b=fn_80280CE4(arg0,7); c=fn_80280CE4(arg0,1); mode=fn_8027E748(arg0,0x19);
  switch(mode) { case 1:result=b;break; case 2:result=a;break; case 3:result=b|a;break; case 0:result=b&a;break; }
