@@ -9,7 +9,7 @@ extern "C" Event12E34 *fn_803AF448(void *);
 extern "C" void fn_803AF53C(void *,s32,void *);
 struct Value12E34 {
 void *str; s32 value,flags;
-~Value12E34() { if(this && str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0); }
+~Value12E34() { if(this) { void *p=str; if(p && --M2C_FIELD(p,s32 *,8)==0) fn_8037D0E8(p,0); } }
 };
 #pragma cplusplus reset
 typedef struct Pair130A4 { s32 a,b; } Pair130A4;
@@ -299,6 +299,44 @@ void fn_80212E0C(void *arg0, f32 arg1) {
 s32 fn_80212E2C(void) {
     return 0;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_80212E34(void *arg0,void *arg1,s8 *arg2) {
+Event12E34 *p;
+Event12E34 *q;
+void *str;
+s32 len,v;
+u8 *cursor;
+s32 i;
+p=fn_803AF448(arg1);
+p->unk4=1; p->unk10=2;
+str=p->str;
+if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
+if(arg2 && *arg2) {
+len=strlen(arg2);
+if(!arg2 || len<=0) str=0;
+else str=fn_803ACD98(&p->str,arg2,len,0);
+p->str=str;
+} else p->str=0;
+{
+Value12E34 temp;
+temp.value=M2C_FIELD(arg0,s32 *,0xD8);
+temp.str=0; temp.flags=0;
+fn_803AF53C(p,lbl_8056F580,&temp);
+}
+cursor=(u8 *)arg0;
+for(i=0;i<M2C_FIELD(arg0,s32 *,0xD4);i++,cursor+=8) {
+v=M2C_FIELD(cursor,s32 *,0x94);
+q=fn_803AF448(p);
+q->unk4=0; q->unk10=0; q->unkC=v;
+str=q->str;
+if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
+q->str=0;
+}
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void fn_80212FB0(void *arg0) {
     s32 fn_8000CD24();
