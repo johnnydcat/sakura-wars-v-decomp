@@ -8968,6 +8968,36 @@ void fn_800282CC(void *arg0) {
     }
 }
 
+void fn_80028578(void *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, f32 farg0) {
+f32 fn_80381560(s32);
+void fn_803A12B0(void *,void *,f32);
+M2C_UNK fn_803A11D0();
+extern f32 lbl_80571048;
+f32 sp8[4];
+f32 denom, scale;
+s32 n;
+switch(arg1) {
+case 1:
+denom=fn_80381560(M2C_FIELD(arg0,s32*,0x60));
+fn_803A12B0(sp8,arg3,farg0*(fn_80381560(arg4)/denom));
+fn_803A11D0(arg2,arg2,sp8);
+break;
+case 2:
+n=M2C_FIELD(arg0,s32*,0x60);
+farg0 *= lbl_80571048;
+if(arg4 <= n/2) {
+denom=fn_80381560(n);
+scale=farg0*(fn_80381560(arg4)/denom);
+} else {
+denom=fn_80381560(n);
+scale=farg0*(fn_80381560(M2C_FIELD(arg0,s32*,0x60)-(arg4+1))/denom);
+}
+fn_803A12B0(sp8,arg3,scale);
+fn_803A11D0(arg2,arg2,sp8);
+break;
+}
+}
+
 #pragma dont_inline off
 #pragma inline_depth(8)
 void fn_800286B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -9396,6 +9426,8 @@ void fn_800293D0(void *arg0) {
 }
 
 void fn_800294B4(void *arg0) {
+#pragma push
+#pragma dont_inline off
  M2C_UNK fn_8035E844(s32,f32*);
  void fn_803A12B0(void*,void*,f32);
  void fn_8039E9C0(void*,void*,s32);
@@ -9419,6 +9451,7 @@ void fn_800294B4(void *arg0) {
  fn_803A1100((s32)sp28,(s32)sp28);
  if(fn_80029930(arg0,&((Obj800293D0*)arg0)->unk40,lbl_803B7B08,sp28)==0)
  fn_8039E9C0(&((Obj800293D0*)arg0)->unk40,&((Obj800293D0*)arg0)->unk40,0x8000);
+#pragma pop
 }
 
 #pragma dont_inline off
@@ -11088,8 +11121,8 @@ u32 u4; f32 v4;
 u32 u3; f32 v3;
 u32 u2; f32 v2;
 u32 u1; f32 v1;
+f32 d,c,b,a;
 void *p;
-f32 a,b,c,d;
 f32 f0,f1,f2,f3,f4,f5,f6,f7,f8;
 p=M2C_FIELD(arg0,void **,0x2C);
 v0=M2C_FIELD(p,f32 *,0); u0=__lwbrx(&v0,0); f0=*(f32 *)&u0;
@@ -13363,17 +13396,17 @@ void fn_800429C0(void *arg0, void *arg1, f32 *axis, s32 angle) {
  c = fn_8039DFF4(angle);
  s = fn_8039DFA8(angle);
  t = lbl_805712E4 - c;
- m[0][0] = t * x * x + c;
- m[0][1] = t * x * y - z * s;
- m[0][2] = t * x * z + y * s;
+ m[0][0] = t * (x * x) + c;
+ m[0][1] = t * (x * y) - z * s;
+ m[0][2] = t * (x * z) + y * s;
  m[0][3] = lbl_805712E0;
- m[1][0] = t * x * y + z * s;
- m[1][1] = t * y * y + c;
- m[1][2] = t * y * z - x * s;
+ m[1][0] = t * (x * y) + z * s;
+ m[1][1] = t * (y * y) + c;
+ m[1][2] = t * (y * z) - x * s;
  m[1][3] = lbl_805712E0;
- m[2][0] = t * x * z - y * s;
- m[2][1] = t * y * z + x * s;
- m[2][2] = t * z * z + c;
+ m[2][0] = t * (x * z) - y * s;
+ m[2][1] = t * (y * z) + x * s;
+ m[2][2] = t * (z * z) + c;
  m[2][3] = lbl_805712E0;
  fn_8039EB40(tmp, m);
  fn_8039E750(arg1, tmp, arg1);
@@ -20766,11 +20799,11 @@ void fn_8005D03C(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3)
  }
  break;
  }
- case 0: case 1: { f32 w,z,y,x; x=arg3->x; y=arg3->y; z=arg3->z; w=arg3->w; arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w; break; }
+ case 0: case 1: { f32 w,z,y,x; w=arg3->w; z=arg3->z; y=arg3->y; x=arg3->x; arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w; break; }
  case 2: {
  f32 z,y,x;
  fn_8039E528((f32 *)arg1,(void *)arg2);
- x=arg1->x+arg3->x; y=arg1->y+arg3->y; z=arg1->z+arg3->z;
+ x=arg1->x+arg3->x; y=arg1->y+arg3->y; z=arg3->z+arg1->z;
  arg1->x=x; arg1->y=y; arg1->z=z;
  break;
  }
@@ -23549,8 +23582,8 @@ extern "C" void *fn_800659C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     return arg0;
 }
 
-#pragma cplusplus off
-void *fn_80065AAC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+#pragma cplusplus on
+extern "C" void *fn_80065AAC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 fn_8006560C(void *, s32, char *, void *);
     extern u8 lbl_803E7218[];
     extern char lbl_803B7D78[];
@@ -23569,12 +23602,12 @@ void *fn_80065AAC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     id=M2C_FIELD(arg0,s32 *,0x13C); sp[13]=1;
     fn_8006560C(arg0,id,lbl_803B7D78+12,&sp[4]);
     sp[0]=arg4; sp[1]=1; sp[10]=arg4; sp[11]=1;
-    sp[2]=M2C_FIELD(M2C_FIELD(arg0,void **,0x10),s32 (**)(void *,s32 *),0x44)(arg0,&sp[0]);
+    sp[2]=((VSelect65AAC *)arg0)->v15(&sp[0]);
     sp[3]=1;
-    M2C_FIELD(M2C_FIELD(arg0,void **,0x10),void (**)(void *,s32 *),0x40)(arg0,&sp[2]);
+    ((VSelect65AAC *)arg0)->v14(&sp[2]);
     return arg0;
+#pragma cplusplus off
 }
-
 void *fn_80065BDC(void *arg0, s32 arg1) {
     M2C_UNK fn_80063E80(void *, s32);
     M2C_UNK fn_80017884(void *);
