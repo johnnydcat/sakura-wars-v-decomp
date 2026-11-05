@@ -1955,7 +1955,8 @@ M2C_UNK fn_800F3858(void *arg0, s32 arg1, s32 arg2) {
     if (fn_8019F8C0((s32) ((u8 *) arg0 + 0x34)) == 0xD && (u32) arg1 < 6U) {
         temp_r31 = lbl_803BC2D0 + arg1 * 0xC;
         if (arg2 == 0) {
-            v = M2C_FIELD(lbl_8056FF68, u32 *, 0x248) & ~M2C_FIELD(temp_r31, u32 *, 8);
+            v = M2C_FIELD(lbl_8056FF68, u32 *, 0x248);
+            v &= ~M2C_FIELD(temp_r31, u32 *, 8);
             if (lbl_8056FF6C == 0) {
                 M2C_FIELD(lbl_8056FF68, u32 *, 0x248) = v;
             }
@@ -2852,9 +2853,9 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E270(void *, void *);
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
+    Vec4 *dst;
+    Vec4 *src;
     void *obj;
-    void *mat;
-    void *dst;
     void *dst2;
     f32 temp_f1;
     s32 index;
@@ -2867,12 +2868,12 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        dst = M2C_FIELD(arg0, void **, 0x8C);
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
-        M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
-        M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
-        M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
-        M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
+        dst = (Vec4 *) ((u8 *) M2C_FIELD(arg0, void **, 0x8C) + 0x4EC);
+        src = (Vec4 *) ((u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10 + 0x98);
+        dst->x = src->x;
+        dst->y = src->y;
+        dst->z = src->z;
+        dst->w = src->w;
         obj = M2C_FIELD(arg0, void **, 0x46C);
         dst2 = M2C_FIELD(arg0, void **, 0x8C);
         temp_f1 = M2C_FIELD(dst2, f32 *, 0x4F0);
@@ -4322,7 +4323,7 @@ M2C_UNK fn_8039E338(void *a, void *b, void *c);
 M2C_UNK fn_801C1B48(void *a, u8 *b);
 void fn_8039E9C0(void *a, void *b, s32 c);
 void *fn_800FBF54(void *arg0) {
-    struct { s32 x; f32 y; s32 z; s32 w; } v;
+    struct { s32 x; s32 y; s32 z; s32 w; } v;
     void *p;
 
     fn_801A3E10(arg0);
@@ -4342,11 +4343,11 @@ void *fn_800FBF54(void *arg0) {
             break;
         }
         p = M2C_FIELD(arg0, void **, 0x184);
-        v.y = 0.0f;
+        v.y = 0;
         v.x = 0;
         v.z = 0;
         v.w = 0;
-        v.y = lbl_805724C0;
+        *(f32 *)&v.y = lbl_805724C0;
         fn_8039E338(p, p, &v);
     }
     M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
