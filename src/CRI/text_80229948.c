@@ -2190,6 +2190,7 @@ void fn_80231690(s32 arg0) {
     fn_802371E8();
 }
 
+#pragma global_optimizer off
 void fn_802316D0(void *arg0,s32 arg1) {
 void fn_802371E4(void);
 void fn_802371E8(void);
@@ -2216,7 +2217,7 @@ fn_8022D614(stream,M2C_FIELD(arg0,s32 *,0x48));
 }
 fn_802371E8();
 }
-
+#pragma global_optimizer reset
 s32 fn_802317CC(void *arg0) {
     M2C_UNK fn_80237FF8(s32);
     extern const u8 lbl_803CB488[];
@@ -6772,8 +6773,8 @@ M2C_UNK fn_80248B08(void *arg0, s32 arg1) {
     void fn_8035D760(s32, s32);
     void fn_8035D980(s32, u16 *);
     extern const u8 lbl_803CE2E0[];
-    void *p;
     s16 buf[7];
+    void *p;
     s32 i;
 
     if (arg0 != NULL) {
@@ -7121,7 +7122,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  fn_803540A0((u8 *)p+0x78);
  while(p[0x9D4/4]==0) fn_803540A0((u8 *)p+0x78);
- if(p[0x24/4]!=0x10) {
+ if(ThreadState80249608(p+4)!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
