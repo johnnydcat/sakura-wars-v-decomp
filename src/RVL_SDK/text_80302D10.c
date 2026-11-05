@@ -841,7 +841,10 @@ void fn_80306B20(void) {
     fn_8030BF10(0x20000, fn_80306BF0);
 }
 
-#pragma global_optimizer off
+#pragma push
+#pragma auto_inline off
+void fn_803044A0(s32 arg0, s32 arg1, s32 arg2);
+#pragma pop
 void fn_80306FB0(u32 intType) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -869,11 +872,10 @@ void fn_80306FB0(u32 intType) {
         lbl_805704B8 = 0;
         fn_80305740();
     } else {
-        fn_803044A0(0x27, 0, 0);
+        ((void (*)(s32, s32, s32))fn_803044A0)(0x27, 0, 0);
         DVDLowRequestError((void (*)(void))fn_80304D30);
     }
 }
-#pragma global_optimizer reset
 void fn_80307220(void) {
     M2C_UNK fn_8030C400(void (*)(void));
     void fn_80307090(void);
@@ -2466,12 +2468,13 @@ void fn_80313320(void) {
     extern M2C_UNK lbl_80570608;
     M2C_UNK level;
     void *gx;
-    M2C_UNK level2;
+    u32 cmd;
 
     level = OSDisableInterrupts();
     *(volatile u8 *)0xCC008000 = 0x61;
+    cmd = 0x45000002;
     gx = __GXData;
-    *(volatile u32 *)0xCC008000 = 0x45000002;
+    *(volatile u32 *)0xCC008000 = cmd;
     if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
@@ -2487,11 +2490,11 @@ void fn_80313320(void) {
     lbl_80570610 = 0;
     OSRestoreInterrupts(level);
     M2C_FIELD(gx, u16 *, 2) = 0;
-    level2 = OSDisableInterrupts();
+    level = OSDisableInterrupts();
     while (lbl_80570610 == 0) {
         OSSleepThread(&lbl_80570608);
     }
-    OSRestoreInterrupts(level2);
+    OSRestoreInterrupts(level);
 }
 
 void fn_803133F0(void) {
@@ -2998,10 +3001,10 @@ void fn_80314860(void *arg0, u32 arg1) {
 void fn_803148E0(s32 arg0, u32 *arg1)
 {
     extern void *__GXData;
+    void *gx;
+    s32 idx;
     union { u32 w; struct { u32 hi : 24; u32 lo : 8; } b; } val;
     union { u32 w; struct { u32 hi : 24; u32 lo : 8; } b; } *src = (void *)arg1;
-    s32 idx;
-    void *gx;
 
     switch (arg0) {
     case 0:
