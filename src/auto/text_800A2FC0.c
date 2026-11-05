@@ -2001,6 +2001,16 @@ s32 fn_800A9A44(void) {
     return 0;
 }
 
+s32 fn_800A9A78(void *arg0, s32 arg1) {
+    void *p = fn_800A9994(arg0, arg1);
+    s32 sum = 0;
+    s32 i;
+    for (i = 0; i < M2C_FIELD(p, s32 *, 4); i++) {
+        sum += M2C_FIELD(p, s32 **, 0xC)[i * 2];
+    }
+    return sum;
+}
+
 s32 fn_800A9B78(void **arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     void *fn_800A99EC(void *, s32);
@@ -8852,9 +8862,9 @@ extern "C" void fn_800CC594(void *arg0) {
 
 extern "C" void fn_800CC62C(void *arg0) {
  void fn_800CBD38(void *);
+ u8 *p=(u8 *)arg0;
  s32 found=0;
  s32 i;
- u8 *p=(u8 *)arg0;
  if(M2C_FIELD(arg0,u32 *,0x64)==1){
  for(i=0;i<5;i++,p+=4){
  if(M2C_FIELD(p,s32 *,0x6c)!=0){found=1;break;}
