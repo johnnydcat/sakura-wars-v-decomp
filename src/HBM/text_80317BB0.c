@@ -1,6 +1,7 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
+static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 x, f32 y) { p->x=x; p->y=y; }
 extern f32 lbl_803D83A0[6];
 extern f32 lbl_803D83D8[12];
 typedef union HBMColor { u32 word; struct { u8 r,g,b,a; } c; } HBMColor;
@@ -1839,6 +1840,8 @@ u8 *base,*scan;
 s32 i;
 void *obj;
 void *list;
+void *head;
+u8 *manager;
 void *next,*prev;
 if(arg0==4 || arg0==0x17 || arg0==0x19) {
 count=3; base=(u8*)lbl_804E7350[0]+0xB8B0;
@@ -1854,21 +1857,22 @@ M2C_FIELD(obj,u8*,0x2E1C)=1;
 break;
 }
 }
-if(obj==NULL) {
-if(arg0==4 || arg0==0x17 || arg0==0x19) list=(u8*)lbl_804E7350[0]+0x1433C;
-else list=(u8*)lbl_804E7350[0]+0x14334;
-obj=M2C_FIELD(list,void**,0);
+if((s32)obj==0) {
+manager=(u8*)lbl_804E7350[0];
+if(arg0==4 || arg0==0x17 || arg0==0x19) head=manager+0x1433C;
+else head=manager+0x14334;
+obj=M2C_FIELD(head,void**,0);
 type=M2C_FIELD(obj,s32*,0x2E28);
-if(type==4 || type==0x17 || type==0x19) list=(u8*)lbl_804E7350[0]+0x1433C;
-else list=(u8*)lbl_804E7350[0]+0x14334;
+if(type==4 || type==0x17 || type==0x19) list=manager+0x1433C;
+else list=manager+0x14334;
 fn_8033B3E0(obj,0);
 fn_8033B340(obj);
 M2C_FIELD(obj,u8*,0x2E1C)=0;
 prev=M2C_FIELD(obj,void**,0x2E24);
-if(prev==NULL) M2C_FIELD(list,void**,0)=M2C_FIELD(obj,void**,0x2E20);
+if((s32)prev==0) M2C_FIELD(list,void**,0)=M2C_FIELD(obj,void**,0x2E20);
 else M2C_FIELD(prev,void**,0x2E20)=M2C_FIELD(obj,void**,0x2E20);
 next=M2C_FIELD(obj,void**,0x2E20);
-if(next==NULL) M2C_FIELD(list,void**,4)=M2C_FIELD(obj,void**,0x2E24);
+if((s32)next==0) M2C_FIELD(list,void**,4)=M2C_FIELD(obj,void**,0x2E24);
 else M2C_FIELD(next,void**,0x2E24)=M2C_FIELD(obj,void**,0x2E24);
 M2C_FIELD(obj,void**,0x2E20)=NULL;
 M2C_FIELD(obj,void**,0x2E24)=NULL;
