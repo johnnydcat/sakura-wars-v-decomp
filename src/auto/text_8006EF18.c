@@ -6,7 +6,7 @@ extern s32 lbl_8056EF2C;
 extern "C" void fn_8037D0E8(void *, s32);
 struct Value6F450 {
  void *str; s32 value, type;
- ~Value6F450() { if (str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0); }
+ ~Value6F450() { if (this != NULL) { void *p = str; if (p && --M2C_FIELD(p,s32 *,8)==0) fn_8037D0E8(p,0); } }
 };
 #pragma cplusplus reset
 
@@ -84,6 +84,34 @@ void fn_8006F03C(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
+
+#pragma cplusplus on
+extern "C" Event6F450 *fn_803AF448(void *);
+extern "C" void *fn_803ACD98(void *, s8 *, s32, s32);
+extern "C" s32 strlen(s8 *);
+extern "C" void fn_803AF53C(void *, s32, void *);
+extern "C" void fn_8006F450(void *arg0, void *arg1, s8 *arg2) {
+ Event6F450 *p;
+ void *str;
+ s32 len, v;
+ p=fn_803AF448(arg1);
+ p->unk4=1; p->unk10=2;
+ str=p->str;
+ if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
+ if(arg2 && *arg2) {
+ len=strlen(arg2);
+ if(!arg2 || len<=0) str=NULL;
+ else str=fn_803ACD98(&p->str,arg2,len,0);
+ p->str=str;
+ } else p->str=NULL;
+ if(M2C_FIELD(arg0,u32 *,4)&0x8000) {
+ Value6F450 val;
+ val.value=M2C_FIELD(arg0,s32 *,0x94);
+ val.str=NULL; val.type=0;
+ fn_803AF53C(p,lbl_8056EF2C,&val);
+ }
+}
+#pragma cplusplus reset
 
 void fn_8006F580(void *arg0) {
     typedef struct Pair {
