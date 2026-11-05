@@ -361,6 +361,13 @@ u8 fn_801EF138(void *arg0, s32 arg1) {
     return 0;
 }
 
+#pragma dont_inline on
+void fn_801EF864(void *arg0,u8 *arg1) {
+s32 size=fn_801EEF38((s32)arg0);
+s32 i;
+for(i=0;i<size;i++) M2C_FIELD(arg0,u8**,0x40)[i]=arg1[i];
+}
+#pragma dont_inline reset
 u64 fn_801EF9A0(s32 arg0, s32 arg1) {
     typedef union {
         u64 v;
