@@ -459,6 +459,7 @@ typedef struct { u8 pad[0x14]; Ent66 ent[256]; } Pool66;
 Pool66 *pool = (Pool66 *)arg0;
 u8 *p = arg0;
 s32 i;
+s32 j;
 for (i = 0; i < 256; i++, p += 12) {
 M2C_FIELD(p, u16 *, 0x14) = i;
 M2C_FIELD(p, u16 *, 0x16) = 0;
@@ -466,9 +467,9 @@ M2C_FIELD(p, u16 *, 0x18) = 0;
 M2C_FIELD(p, Ent66 **, 0x1C) = &pool->ent[i + 1];
 }
 p = arg0;
-for (i = 0; i < 32; i++, p += 12) {
-M2C_FIELD(p, Ent66 **, 0xC1C) = M2C_FIELD(p, Ent66 **, 0xC18) = M2C_FIELD(p, Ent66 **, 0xC14) = &pool->ent[i * 8];
-pool->ent[i * 8 + 7].next = NULL;
+for (i = 0, j = 0; i < 32; i++, j += 8, p += 12) {
+M2C_FIELD(p, Ent66 **, 0xC1C) = M2C_FIELD(p, Ent66 **, 0xC18) = M2C_FIELD(p, Ent66 **, 0xC14) = &pool->ent[j];
+pool->ent[j + 7].next = NULL;
 }
 M2C_FIELD(arg0, s32 *, 0xD94) = 1;
 }
@@ -991,8 +992,8 @@ void fn_80368624(void *arg0, s32 x, s32 y, s32 *rect) {
     M2C_UNK fn_8039F0F0(void *, ...);
     extern u8 lbl_803D89E0[];
     void *info;
-    s32 h;
     s32 x2;
+    s32 h;
 
     h = M2C_FIELD(arg0, s32 *, 0x204);
     rect[0] = x;
@@ -1003,7 +1004,7 @@ void fn_80368624(void *arg0, s32 x, s32 y, s32 *rect) {
     h = M2C_FIELD(arg0, s32 *, 0x204);
     x2 = h * 4;
     fn_8039F0F0(lbl_803D89E0 + 0x14A, (f32)x, (f32)y, h);
-    x2 = x2 + x;
+    x2 = x + x2;
     y += M2C_FIELD(arg0, s32 *, 0x204);
     fn_8039F0F0(lbl_803D89E0 + 0x160, (f32)x2, (f32)y, M2C_FIELD(info, s32 *, 0x84));
     y += M2C_FIELD(arg0, s32 *, 0x204);
@@ -7627,7 +7628,7 @@ fn_803814D0(a,(s32)b,arg1,arg0->flags); fn_8022CDB0(); fn_80249358(fn_80375EE8,0
 if(arg0->enabled) {
 cfg.n=arg0->n; cfg.m=arg0->m; cfg.k=arg0->k;
 if(arg0->memory) {cfg.memory=arg0->memory; lbl_80570A5C=1;}
-else {lbl_80570A5C=0; count=cfg.n+1; size=cfg.k*48+76; size=cfg.m*size; size=count*60+size; cfg.memory=fn_8037CF7C(size+0x10D0,0);
+else {lbl_80570A5C=0; size=cfg.k*48+76; count=cfg.n+1; size=cfg.m*size; size=size+count*60; cfg.memory=fn_8037CF7C(size+0x10D0,0);
 if(!cfg.memory) {fn_80379EB8(lbl_803D9ED8+0x1A); return 0;}
 ((Init75B94 *)(&init75B94))->memory=cfg.memory;
 }
@@ -11010,6 +11011,7 @@ base=M2C_FIELD(arg0,u8**,0x14);
 }
 #pragma global_optimizer reset
 void fn_8037ED84(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 arg_sp8) {
+#pragma global_optimizer reset
     f32 zero = lbl_805757E8;
 
     M2C_FIELD(arg0, f32 *, 0) = farg0;
