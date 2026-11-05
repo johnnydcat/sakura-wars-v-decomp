@@ -6,6 +6,8 @@ struct ListObj802945 {
     virtual void v0();
     virtual void v1();
     virtual void release();
+    virtual void v14();
+    virtual void v18();
 };
 inline void ListObj802945_release(void *obj) {
     ((ListObj802945 *) obj)->release();
