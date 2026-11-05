@@ -1192,6 +1192,72 @@ void fn_80304C60(void) {
     fn_8030B5C0(0, 0, fn_80305500);
 }
 
+void fn_80305240(u32 arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 OSGetTick(void);
+    void fn_80309DF0(s32, void (*)(s32,s32));
+    void fn_80304B20(void);
+    void fn_80305420(u32);
+    void fn_80305500(void);
+    M2C_UNK DVDLowRequestError(void (*)(void));
+    M2C_UNK fn_8030B5C0(s32,s32,void *);
+    extern volatile u32 lbl_805704A0;
+    extern u8 __ErrorInfo[];
+    M2C_UNK level;
+    level = OSDisableInterrupts();
+    if (lbl_805704A0 == 0) M2C_FIELD(__ErrorInfo, u32 *, 0x78) = arg0;
+    else M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, u32 *, 0x14) = arg0;
+    OSRestoreInterrupts(level);
+    if (arg0 == 0x10) {
+        fn_80309DF0(0x01234568, (void (*)(s32, s32))fn_80304B20);
+        return;
+    }
+    if (arg0 == 0x20) {
+        fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
+        return;
+    }
+    if(arg0 & 1) {
+    {
+        M2C_UNK level2;
+        u8 *info;
+        s32 offset;
+        s32 tick;
+        level2 = OSDisableInterrupts();
+        if (lbl_805704A0 >= 5) lbl_805704A0 = 0;
+        info = __ErrorInfo;
+        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = 0x10;
+        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = 0;
+        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = 0;
+        tick = OSGetTick();
+        offset = lbl_805704A0 * 0x14;
+        lbl_805704A0 = lbl_805704A0 + 1;
+        M2C_FIELD(info + offset, s32 *, 0x2C) = tick;
+        OSRestoreInterrupts(level2);
+    }
+    fn_8030B5C0(0,0,fn_80305500);
+    return;
+    }
+    {
+        M2C_UNK level2;
+        u8 *info;
+        s32 offset;
+        s32 tick;
+        level2 = OSDisableInterrupts();
+        if (lbl_805704A0 >= 5) lbl_805704A0 = 0;
+        info = __ErrorInfo;
+        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = 0x27;
+        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = 0;
+        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = 0;
+        tick = OSGetTick();
+        offset = lbl_805704A0 * 0x14;
+        lbl_805704A0 = lbl_805704A0 + 1;
+        M2C_FIELD(info + offset, s32 *, 0x2C) = tick;
+        OSRestoreInterrupts(level2);
+    }
+    DVDLowRequestError((void(*)(void))fn_80305420);
+}
+
 void fn_80305420(u32 intType) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -3197,10 +3263,14 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-s32 result, next, offset, index;
-DVDAsyncRequest *entry, *block;
+s32 result;
+DVDAsyncRequest *block;
 char *messages=lbl_804210D0;
+s32 next;
+s32 index;
+s32 offset;
 u8 *requests=(u8 *)lbl_804E6160;
+DVDAsyncRequest *entry;
 index=lbl_80570560;
 lbl_80570558=1;
 offset=index<<5;
@@ -5297,9 +5367,9 @@ void fn_803129B0(u32 format, u8 *list) {
 u8 *gx=(u8 *)__GXData+format*4;
 while(M2C_FIELD(list,s32*,0)!=255) {
 s32 attr=M2C_FIELD(list,s32*,0);
-u32 frac=M2C_FIELD(list,u8*,12);
-u32 type=M2C_FIELD(list,u32*,8);
 s32 count=M2C_FIELD(list,s32*,4);
+u32 type=M2C_FIELD(list,u32*,8);
+u32 frac=M2C_FIELD(list,u8*,12);
 switch(attr) {
 case 9:
 M2C_FIELD(gx,u32*,0x1c)=__rlwimi(M2C_FIELD(gx,u32*,0x1c),count,0,31,31);
