@@ -14657,10 +14657,10 @@ extern "C" s32 fn_801C8110(void *arg0, s32 arg1) {
     case 8:
         return 1;
     case 9:
-        if (M2C_FIELD(lbl_8056FFBC, u32 *, 0x224) < 0x63) {
-            return M2C_FIELD(M2C_FIELD(arg0, SelectVt **, 0x4C), u32 *, 0x60) & 0x80;
+        if (M2C_FIELD(lbl_8056FFBC, u32 *, 0x224) >= 0x63) {
+            return 0;
         }
-        return 0;
+        return M2C_FIELD(M2C_FIELD(arg0, SelectVt **, 0x4C), u32 *, 0x60) & 0x80;
     case 15:
         return 1;
     default:
