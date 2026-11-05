@@ -4320,10 +4320,11 @@ void fn_80238668(void *arg0) {
 }
 
 void fn_80238C88(f32 *arg0, f32 *arg1, s16 *arg2) {
+    const f32 *c = lbl_803CC6E0;
     s32 i = 32;
     f32 s;
     do {
-        s = lbl_803CC6E0[0];
+        s = c[0];
         s += arg1[0] * arg0[0];
         s += arg1[1] * arg0[0x60];
         s += arg1[2] * arg0[0x80];
@@ -4342,9 +4343,9 @@ void fn_80238C88(f32 *arg0, f32 *arg1, s16 *arg2) {
         s += arg1[15] * arg0[0x3E0];
         arg1 += 16;
         arg0++;
-        if (s > lbl_803CC6E0[1]) {
+        if (s > c[1]) {
             *arg2++ = 0x7FFF;
-        } else if (s < lbl_803CC6E0[2]) {
+        } else if (s < c[2]) {
             *arg2++ = -0x8000;
         } else {
             *arg2++ = (s32)s >> 16;
