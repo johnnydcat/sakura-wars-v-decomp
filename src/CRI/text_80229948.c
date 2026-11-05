@@ -10316,6 +10316,30 @@ void fn_8024ED78(void *arg0) {
     }
 }
 
+s32 fn_8024FD34(void *arg0, u8 *arg1, s32 *arg2) {
+    s32 ret = 0;
+    s32 w = (M2C_FIELD(arg1, s32 *, 0x8) + 15) / 16 * 16;
+    s32 h = (M2C_FIELD(arg1, s32 *, 0xC) + 15) / 16 * 16;
+    s32 size = h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
+    if (M2C_FIELD(arg1, s32 *, 0x28) != 0) {
+        if (M2C_FIELD(arg1, s32 *, 0x28) < 2 || M2C_FIELD(arg1, s32 *, 0x2C) < size || M2C_FIELD(arg1, s32 *, 0x2C) < size) {
+            arg2[0] = 0;
+            ret = -1;
+            arg2[1] = 0;
+        } else {
+            arg2[0] = M2C_FIELD(arg1, s32 **, 0x30)[0];
+            arg2[1] = M2C_FIELD(arg1, s32 **, 0x30)[1];
+        }
+    } else {
+        arg2[0] = fn_802554A0(arg0, size);
+        arg2[1] = fn_802554A0(arg0, size);
+    }
+    if (arg2[0] == 0 || arg2[1] == 0) {
+        ret = -1;
+    }
+    return ret;
+}
+
 void fn_8025071C(void *arg0) {
     M2C_UNK fn_8024E658(s32, ...);
     s32 fn_80251D08();
@@ -15733,8 +15757,8 @@ s32 fn_80275B40(void *arg0, s32 arg1, s32 *arg2) {
 M2C_UNK memcpy();
 u8 buf[6];
 u8 *p;
-s32 n,m,total,i,found,value;
 s32 last;
+s32 n,m,total,i,found,value;
 *arg2=0;
 found=fn_80257470(M2C_FIELD(arg0,s32 *,0),M2C_FIELD(arg0,s32 *,4),arg1);
 if(found) { *arg2=fn_802573D0((u8 *)found); return found; }
@@ -15824,16 +15848,21 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
  M2C_FIELD(sub,CriState24*,0x1C)=M2C_FIELD(sub,CriState24*,0x6C);
 }
 
+#pragma use_lmw_stmw off
 void fn_802778A8(void *arg0,void *arg1) {
 s32 type,rate,half,frames,seconds,minutes,hours,field;
+hours=M2C_FIELD(arg0,s32*,8);
+minutes=M2C_FIELD(arg0,s32*,0xC);
+seconds=M2C_FIELD(arg0,s32*,0x10);
+frames=M2C_FIELD(arg0,s32*,0x14);
 type=M2C_FIELD(arg0,s32*,0);
 half=M2C_FIELD(arg0,s16*,0x1C)+M2C_FIELD(arg0,s16*,0x1E);
 rate=lbl_803D1C64[type];
-frames=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x18)+1+half/2;
+frames+=M2C_FIELD(arg0,s32*,0x18)+1+half/2;
 field=half%2;
-seconds=M2C_FIELD(arg0,s32*,0x10)+frames/rate;
-minutes=M2C_FIELD(arg0,s32*,0xC)+seconds/60;
-hours=M2C_FIELD(arg0,s32*,8)+minutes/60;
+seconds+=frames/rate;
+minutes+=seconds/60;
+hours+=minutes/60;
 frames%=rate;
 seconds%=60;
 minutes%=60;
@@ -15846,8 +15875,7 @@ M2C_FIELD(arg1,s32*,0x10)=seconds;
 M2C_FIELD(arg1,s32*,0x14)=frames;
 M2C_FIELD(arg1,s16*,0x1E)=field;
 }
-
-#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
 s32 fn_802779F8(void *arg0, void *arg1, void *arg2, s32 arg3) {
     s32 fn_8027E748(s32,s32);
     s32 fn_80272BE8(s32,s32);
