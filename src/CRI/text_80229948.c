@@ -5833,7 +5833,7 @@ u8 *fn_8023ED88(void) {
 }
 
 void fn_8023EF4C(void) {
-    M2C_UNK fn_8023EDFC(u8 *);
+    void fn_8023EDFC(u8 *);
     extern u8 lbl_804552D0[];
     u8 *var_r31;
     s32 var_r30;
