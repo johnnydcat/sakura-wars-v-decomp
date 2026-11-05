@@ -147,6 +147,14 @@ struct VLoad {
     virtual void v4();
     virtual s32 load();
 };
+extern "C" {
+static inline void VLoad_reset(void *obj) {
+    ((VLoad *)obj)->reset();
+}
+static inline s32 VLoad_load(void *obj) {
+    return ((VLoad *)obj)->load();
+}
+}
 extern "C" s32 fn_8024F868(void *);
 extern "C" s32 fn_80250A2C(void *);
 extern "C" M2C_UNK fn_80251710(void (*)(VStream *, void *), void (*)(VStream *, void *), void *);
