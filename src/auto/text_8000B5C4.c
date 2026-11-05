@@ -6101,6 +6101,36 @@ u32 fn_8001E1B4(s32 arg0) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_8001DF18(s32);
+void fn_8001EADC(void *, s32, s32);
+void *fn_8001E1F0(void *arg0, s32 arg1) {
+ s32 n, i, value;
+ fn_8001BAB4(arg0);
+ M2C_FIELD(arg0, void **, 4) = lbl_803E5148;
+ M2C_FIELD(arg0, s32 *, 8) = fn_8001DF18(arg1);
+ if (fn_8001E1B4(M2C_FIELD(arg0, s32 *, 8))) n = fn_8001E1B4(M2C_FIELD(arg0, s32 *, 8)); else n = 1;
+ for (i = 0; i < n; ++i) {
+ value = fn_8001E0A4(M2C_FIELD(arg0, s32 *, 8), i);
+ M2C_FIELD(arg0, s32 *, 12) = value;
+ M2C_FIELD(arg0, s32 *, 16) = 0;
+M2C_FIELD(arg0, s32 *, 20) = 0;
+M2C_FIELD(arg0, s32 *, 24) = 0;
+M2C_FIELD(arg0, s32 *, 28) = 0;
+M2C_FIELD(arg0, s32 *, 32) = 0;
+M2C_FIELD(arg0, s32 *, 36) = 0;
+M2C_FIELD(arg0, s32 *, 40) = 0;
+M2C_FIELD(arg0, s32 *, 44) = 0;
+M2C_FIELD(arg0, s32 *, 48) = 0;
+M2C_FIELD(arg0, s32 *, 52) = 0;
+ M2C_FIELD(arg0, s32 *, 56) = 1;
+ M2C_FIELD(arg0, s32 *, 0) = 0;
+ if (value) fn_8001EADC(arg0, 0, 0);
+ }
+ return arg0;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 s32 fn_8001EA6C(void *arg0, u32 arg1) {
@@ -6253,6 +6283,24 @@ void *fn_8001FE80(void *arg0, s32 arg1) {
 void fn_8001FEB8(void *arg0) {
     M2C_UNK fn_8001E134();
     fn_8001E134(M2C_FIELD(arg0, s32 *, 8));
+}
+
+s32 fn_8001FEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    u32 i;
+    s32 result;
+
+    result = 0;
+    if (arg1 != 0 && arg2 != -1 && !(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x30); i++) {
+            if (arg2 == M2C_FIELD(arg0, s32 **, 0x28)[i]) {
+                (*(void (**)(void *, u32))(M2C_FIELD(arg0, u8 **, 4) + 0x10))(arg0, i);
+                (*(void (**)(void *, s32, u32, s32))(M2C_FIELD(arg0, u8 **, 4) + 0xC))(arg0, arg1, i, arg3);
+                result = 1;
+                break;
+            }
+        }
+    }
+    return result;
 }
 
 #pragma use_lmw_stmw on
@@ -17339,7 +17387,10 @@ void fn_8005CF6C(void *arg0, f32 *arg1, void *arg2, f32 *arg3) {
         y = arg3[1];
         z = arg3[2];
         w = arg3[3];
-        SetVec4_80046DF0(arg1, x, y, z, w);
+        arg1[0] = x;
+        arg1[1] = y;
+        arg1[2] = z;
+        arg1[3] = w;
     }
 }
 
