@@ -1,5 +1,16 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct SoundState {
+ virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+ virtual void stop(); virtual void s5(); virtual s32 active(); virtual void finish(); virtual void s8();
+ virtual SoundState *state();
+};
+struct SoundCallback {
+ virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+ virtual void notify(s32, void *);
+};
+#pragma cplusplus reset
 typedef struct { s32 enabled; } InterruptLock;
 
 typedef struct {
@@ -953,6 +964,55 @@ M2C_UNK fn_80297C20(void *arg0, void *arg1) {
     fn_802B1930((u8 *) arg0 + 0x18, &sp8, node);
     OSRestoreInterrupts(level2);
     OSRestoreInterrupts(level);
+}
+
+void fn_80297CC0(void *arg0) {
+ M2C_UNK __register_global_object(void *, void *, void *);
+ M2C_UNK fn_802B1960(void *, void *);
+ M2C_UNK fn_802B1930(void *, void **, void *);
+ M2C_UNK fn_8035A870(s32);
+ s32 OSDisableInterrupts(void);
+ M2C_UNK OSRestoreInterrupts(s32);
+ extern u8 lbl_8048BEBC[], lbl_8048BEB0[];
+ extern s8 lbl_80570170;
+ void *sp8;
+ s32 level, level2;
+ u8 *node;
+ u8 *self;
+ void (*callback)(void *, s32, s32);
+ if(M2C_FIELD(arg0,s32 *,0x18)) {
+ while(M2C_FIELD(arg0,s32 *,0x18)) {
+ node=M2C_FIELD(arg0,u8 **,0x1C);
+ callback=M2C_FIELD(node,void (**)(void *,s32,s32),-8);
+ node-=0x40;
+ if(callback) callback(node,1,M2C_FIELD(node,s32 *,0x3C));
+ self=lbl_8048BEBC;
+ if(lbl_80570170==0) {
+ M2C_FIELD(self,s32 *,0)=0;
+ M2C_FIELD(self,u32 *,4)=(u32)self+4;
+ M2C_FIELD(self,u32 *,8)=(u32)self+4;
+ M2C_FIELD(self,s32 *,0xC)=0;
+ M2C_FIELD(self,u32 *,0x10)=(u32)self+0x10;
+ M2C_FIELD(self,u32 *,0x14)=(u32)self+0x10;
+ M2C_FIELD(self,s32 *,0x18)=0;
+ M2C_FIELD(self,u32 *,0x1C)=(u32)self+0x1C;
+ M2C_FIELD(self,u32 *,0x20)=(u32)self+0x1C;
+ M2C_FIELD(self,u8 *,0x24)=0;
+ __register_global_object(self,fn_80297730,lbl_8048BEB0);
+ lbl_80570170=1;
+ }
+ level=OSDisableInterrupts();
+ if(M2C_FIELD(node,s32 *,0)) fn_8035A870(M2C_FIELD(node,s32 *,0));
+ fn_80294970(node,-1);
+ level2=OSDisableInterrupts();
+ if(node[0x1D]) { node+=0x40; fn_802B1960(self+0x18,node); }
+ else { node+=0x40; fn_802B1960(self,node); }
+ sp8=self+0x10;
+ fn_802B1930(self+0xC,&sp8,node);
+ OSRestoreInterrupts(level2);
+ OSRestoreInterrupts(level);
+ }
+ }
 }
 
 #pragma dont_inline reset
