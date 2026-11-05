@@ -104,6 +104,10 @@ struct Obj : ObjBase {
 struct DelObj0 { virtual ~DelObj0(); };
 extern "C" M2C_UNK fn_80063E80(void *, s32);
 extern "C" u8 lbl_803E7960[];
+struct DelObjE0 {
+    u8 pad[0xE0];
+    virtual ~DelObjE0();
+};
 struct DelObj4 {
     u8 pad[4];
     virtual ~DelObj4();
