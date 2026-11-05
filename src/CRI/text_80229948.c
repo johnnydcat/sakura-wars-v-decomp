@@ -4422,7 +4422,7 @@ void fn_80238C88(f32 *arg0, f32 *arg1, s16 *arg2) {
 
 #pragma opt_readonly_strings off
 #pragma optimization_level 3
-void fn_80238DD4(f32 *a, f32 *b, s16 *out) { s32 n=32; const f32 *limits=lbl_803CC6E0; f32 sum; do { sum=limits[0]; sum=b[0]*a[0]+sum; sum=b[1]*a[96]+sum; sum=b[2]*a[128]+sum; sum=b[3]*a[224]+sum; sum=b[4]*a[256]+sum; sum=b[5]*a[352]+sum; sum=b[6]*a[384]+sum; sum=b[7]*a[480]+sum; sum=b[8]*a[512]+sum; sum=b[9]*a[608]+sum; sum=b[10]*a[640]+sum; sum=b[11]*a[736]+sum; sum=b[12]*a[768]+sum; sum=b[13]*a[864]+sum; sum=b[14]*a[896]+sum; sum=b[15]*a[-32]+sum; b+=16; a++; if(sum>limits[1]) *out++=32767; else if(sum<limits[2]) *out++=-32768; else *out++=(s32)sum>>16; } while(--n); }
+void fn_80238DD4(f32 *a, f32 *b, s16 *out) { s32 n=32; const f32 *limits=lbl_803CC6E0; f32 sum, upper=limits[1], lower=limits[2]; do { sum=limits[0]; sum=b[0]*a[0]+sum; sum=b[1]*a[96]+sum; sum=b[2]*a[128]+sum; sum=b[3]*a[224]+sum; sum=b[4]*a[256]+sum; sum=b[5]*a[352]+sum; sum=b[6]*a[384]+sum; sum=b[7]*a[480]+sum; sum=b[8]*a[512]+sum; sum=b[9]*a[608]+sum; sum=b[10]*a[640]+sum; sum=b[11]*a[736]+sum; sum=b[12]*a[768]+sum; sum=b[13]*a[864]+sum; sum=b[14]*a[896]+sum; sum=b[15]*a[-32]+sum; b+=16; a++; if(sum>upper) *out++=32767; else if(sum<lower) *out++=-32768; else *out++=(s32)sum>>16; } while(--n); }
 #pragma optimization_level reset
 void fn_80238F20(f32 *arg0, f32 *arg1, s16 *arg2) {
     const f32 *c = lbl_803CC6E0;
@@ -9227,16 +9227,16 @@ void fn_802494A4(s32 arg0) {
     void fn_80245634(s32, void (*)(s32), s32);
     M2C_UNK fn_803540A0(volatile void *);
     extern volatile s32 lbl_80462198[];
-    extern void *volatile lbl_803CE860;
-    s32 *base = (s32 *) lbl_80462198;
-    s32 *settings = base + 4;
+    extern void *volatile lbl_803CE860[];
+    volatile s32 *base = lbl_80462198;
 
-    (void) lbl_803CE860;
+    (void) lbl_803CE860[0];
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
         if (arg0 == 0) {
+            volatile s32 *settings = base + 4;
             M2C_FIELD(settings, s32 *, 0x14) = 0x10;
             base[4] = 1;
             M2C_FIELD(settings, s32 *, 0x4) = 8;
@@ -9244,6 +9244,7 @@ void fn_802494A4(s32 arg0) {
             M2C_FIELD(settings, s32 *, 0x10) = 0xE;
             M2C_FIELD(settings, s32 *, 0x18) = 0x18;
         } else {
+            volatile s32 *settings = base + 4;
             M2C_FIELD(settings, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x10);
             base[4] = M2C_FIELD(arg0, s32 *, 0);
             M2C_FIELD(settings, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 4);
@@ -12568,6 +12569,34 @@ s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
  if (M2C_FIELD(arg0, s32 *, 0xD00) == 8) ret = -1;
  if (M2C_FIELD(arg0, s32 *, 0xD00) == 9) ret = -1;
  return ret;
+}
+
+s32 fn_80259608(s32 arg0) {
+#pragma dont_inline on
+BufRange range,rest;
+s32 found,result;
+for(;;) {
+((void (*)(s32,s32,s32,void *))M2C_FIELD(*(void **)arg0,void **,0x18))(arg0,1,0x7FFFFFFF,&range);
+if(range.size<4) {
+((void (*)(s32,s32,void *))M2C_FIELD(*(void **)arg0,void **,0x1C))(arg0,1,&range);
+result=0;
+break;
+}
+found=fn_80257470(range.start,range.size,-1);
+if(!found) {
+fn_802449D0(&range,range.size-3,&range,&rest);
+((void (*)(s32,s32,void *))M2C_FIELD(*(void **)arg0,void **,0x20))(arg0,0,&range);
+((void (*)(s32,s32,void *))M2C_FIELD(*(void **)arg0,void **,0x1C))(arg0,1,&rest);
+continue;
+}
+result=fn_802573D0((u8 *)found);
+fn_802449D0(&range,found-range.start,&range,&rest);
+((void (*)(s32,s32,void *))M2C_FIELD(*(void **)arg0,void **,0x20))(arg0,0,&range);
+((void (*)(s32,s32,void *))M2C_FIELD(*(void **)arg0,void **,0x1C))(arg0,1,&rest);
+break;
+}
+return result;
+#pragma dont_inline reset
 }
 
 s32 fn_8025975C(void *arg0, s32 arg1, void **arg2) {
