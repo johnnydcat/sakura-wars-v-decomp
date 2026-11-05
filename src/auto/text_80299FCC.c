@@ -834,46 +834,19 @@ void fn_8029B550(void) {
 }
 
 M2C_UNK fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
-M2C_UNK __register_global_object(void *, void *, void *);
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
-s32 end = start + size;
-s32 irq;
+s32 end=start+size;
 void *node;
 fn_803519D0(fn_802A7B20()+0x354);
-irq=OSDisableInterrupts();
-if(lbl_80570188==0) {
-((NotifyList*)lbl_8048BF24)->count=0;
-((NotifyList*)lbl_8048BF24)->next=&((NotifyList*)lbl_8048BF24)->next;
-((NotifyList*)lbl_8048BF24)->prev=&((NotifyList*)lbl_8048BF24)->next;
-__register_global_object(lbl_8048BF24,fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-OSRestoreInterrupts(irq);
-node=(void*)((NotifyList*)lbl_8048BF24)->next;
-goto check;
-loop:
-{
+node=GetNotifyList()->next;
+while(node!=&GetNotifyList()->next) {
 void *cur=node;
 void (*call)(void*,s32,s32)=M2C_FIELD(M2C_FIELD(node,void**,8),void(**)(void*,s32,s32),12);
 node=M2C_FIELD(node,void**,0);
 call(cur,start,end);
 }
-check:
-{
-s32 irq2=OSDisableInterrupts();
-if(lbl_80570188==0) {
-NotifyList *list=(NotifyList*)lbl_8048BF24;
-list->count=0;
-list->next=&list->next;
-list->prev=&list->next;
-__register_global_object(list,fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-OSRestoreInterrupts(irq2);
-}
-if(node!=&((NotifyList*)lbl_8048BF24)->next) goto loop;
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 
