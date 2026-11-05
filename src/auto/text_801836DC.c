@@ -6778,6 +6778,7 @@ void *fn_801A150C(void *arg0, s32 arg1, s32 arg2) {
     extern const Tbl3 lbl_803C2BA0;
     extern const char lbl_803C2BB0[];
     Tbl3 tbl;
+    s32 *p;
     u32 i;
     void *mem;
     void *sub;
@@ -6790,14 +6791,15 @@ void *fn_801A150C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x54) = -1;
     M2C_FIELD(arg0, s32 *, 0x54) = fn_800121E8();
     tbl = lbl_803C2BA0;
-    for (i = 0; i < 3; i++) {
+    p = tbl.a;
+    for (i = 0; i < 3; i++, p++) {
         mem = fn_8001787C(0x120);
         if (mem != 0) {
             sub = arg0;
             if (arg0 != 0) {
                 sub = (u8 *) arg0 + 0x34;
             }
-            mem = fn_801A04CC(mem, arg0, sub, i, tbl.a[i]);
+            mem = fn_801A04CC(mem, arg0, sub, i, *p);
         }
         ((void **) ((u8 *) arg0 + 0x48))[i] = mem;
         if (mem == 0) {
@@ -7928,6 +7930,35 @@ extern "C" void fn_801A54EC(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
+void fn_801A5624(void *arg0) {
+ M2C_UNK fn_801C8D28(void *);
+ M2C_UNK fn_803A12B0(struct Quat *,struct Quat *,f32);
+ void fn_801B424C(void *,s32,s32,s32,s32,s32);
+ extern void *lbl_8056FFC8;
+ extern void *lbl_8056FFBC;
+ extern s32 lbl_8056FF68;
+ extern const f32 lbl_80573584;
+ extern struct V4 lbl_8044AE40;
+ struct V4 copy;
+ struct Quat v;
+ f32 dt;
+ void *p;
+ void *q;
+ if (((s32 (*)(void *))M2C_FIELD(M2C_FIELD(arg0,void**,0x10),void**,0x6C))(arg0)) {
+ if(M2C_FIELD(arg0,s32*,0x46C)|| (M2C_FIELD(arg0,u32*,0xA4)&0x02000000)) fn_801C8D28(arg0);
+ if(M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),void**,4)==arg0 && *fn_801C116C(arg0)==2) {
+ dt=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000?lbl_80573584:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
+ p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+ if(p) q=(u8*)M2C_FIELD(p,void**,0x40)+(M2C_FIELD(lbl_8056FF68,u32*,(M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0)*4)&15)*0x28;
+ else q=0;
+ fn_803A12B0(&v,(struct Quat*)((u8*)q+0x10),dt);
+ copy=*(struct V4*)&v;
+ lbl_8044AE40.x=copy.x;lbl_8044AE40.y=copy.y;lbl_8044AE40.z=copy.z;lbl_8044AE40.w=copy.w;
+ fn_801B424C(arg0,-1,-1,1000,0,(s32)&lbl_8044AE40);
+ }
+ }
+}
+
 void fn_801A5778(void *arg0) {
     M2C_UNK fn_801B3DF0(void *);
     f32 fn_801BC04C();
