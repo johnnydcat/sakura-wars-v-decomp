@@ -6104,7 +6104,8 @@ void fn_8001FEB8(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_8001FFA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#pragma cplusplus on
+extern "C" s32 fn_8001FFA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 i;
     s32 result;
 
@@ -6112,7 +6113,7 @@ s32 fn_8001FFA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg1 != 0 && arg3 != -1 && !(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
         for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x30); i++) {
             if (arg3 == M2C_FIELD(arg0, s32 **, 0x28)[i]) {
-                M2C_FIELD(M2C_FIELD(arg0, void ***, 4), void (**)(void *, u32), 0x10)(arg0, i);
+                ((VBase4Idx *) arg0)->v02(i);
                 M2C_FIELD(arg0, s32 **, 0x1C)[i] = arg1;
                 M2C_FIELD(arg0, s32 **, 0x20)[i] = arg2;
                 if (arg4 == 0) {
@@ -6124,6 +6125,7 @@ s32 fn_8001FFA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return result;
 }
+#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
 s32 fn_80020690(void *arg0) {
