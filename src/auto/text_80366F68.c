@@ -10063,7 +10063,7 @@ M2C_UNK fn_8037D2CC(s32 arg0, s32 arg1, s32 arg2) {
 #pragma push
 #pragma dont_inline on
 M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8037D88C(s32, s32);
+    Fn_8037D88C_t fn_8037D88C;
     void *obj = (void *) arg0;
     s32 var_r31;
 
