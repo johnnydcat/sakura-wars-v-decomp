@@ -27394,11 +27394,12 @@ void fn_80066108(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80372EEC(void *);
+#pragma cplusplus on
 extern "C" M2C_UNK fn_8006614C(void *arg0) {
 #pragma dont_inline on
 f32 values[4];
 u64 a,b,c,d,e,f,g,h;
-f32 x,y,z;
+f32 z,y,x;
 a=M2C_FIELD(arg0,VValue**,0xF4)->v13();values[0]=fn_800B4758(&a);
 b=M2C_FIELD(arg0,VValue**,0xF8)->v13();values[1]=fn_800B4758(&b);
 c=M2C_FIELD(arg0,VValue**,0xFC)->v13();values[2]=fn_800B4758(&c);
