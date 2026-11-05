@@ -16040,15 +16040,13 @@ void fn_8005B748(void *arg0) {
 void fn_8005B788(void *arg0, void *arg1, f32 scale) {
     extern const f32 lbl_80571608;
     M2C_UNK fn_80022F6C(void *, void *, s32, void *, s32);
-    f32 *p;
-    u32 type;
+    
     f32 vec[4];
     if (!(M2C_FIELD(arg0, u32 *, 0) & 0x10000000) || (M2C_FIELD(arg0, u32 *, 0) & 1)) return;
     {
-        p = M2C_FIELD(arg0, f32 **, 0x2C);
-        ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]));
-        type = ((u32 *)p)[3];
-        fn_80022F6C(arg0, arg1, SwapU32_80048E44(type), vec, 0);
+        
+        ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[0]), SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[1]), SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[2]));
+        fn_80022F6C(arg0, arg1, ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 12)), vec, 0);
     }
 }
 #pragma inline_depth reset
