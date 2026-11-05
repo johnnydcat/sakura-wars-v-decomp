@@ -508,6 +508,27 @@ void fn_800A3B60(void *arg0) {
     fn_8009A498(M2C_FIELD(arg0, s32 *, 0x48));
 }
 
+#pragma use_lmw_stmw on
+s32 fn_800A3B68(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4) {
+void *fn_800A3CB4(void *, u32);
+void *fn_8000D760(s32);
+void *fn_800A5B40(void *, s32, s32, void *);
+s32 fn_800A3C44(void *, void *);
+M2C_UNK fn_8000ED4C(char *, ...);
+extern const char lbl_803B8C60[];
+void *context;
+void *obj;
+if (arg2 == 0) { fn_8000ED4C((char *)lbl_803B8C60 + 0x42); return 0; }
+context = fn_800A3CB4(arg0, arg4);
+obj = fn_8000D760(0x48);
+if (obj != NULL) obj = fn_800A5B40(obj, arg1, arg2, context);
+if (obj == NULL) { fn_8000ED4C((char *)lbl_803B8C60 + 0x5D); return 0; }
+if (arg3) M2C_FIELD(obj,u32 *,4) |= 0x4000;
+else M2C_FIELD(obj,u32 *,4) &= ~0x4000;
+return fn_800A3C44(arg0,obj);
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_800A3C44(void *arg0, void *arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     extern const char lbl_803B8C60[];
