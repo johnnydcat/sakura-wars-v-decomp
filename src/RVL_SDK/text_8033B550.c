@@ -6,46 +6,7 @@ static inline void Fill80340C20(f64 *p, f64 v) {
         p[i] = v;
     }
 }
-void *fn_80341690(void *,u32);
-static inline void *FindContainingHeap(void *list, u32 address) {
- s32 fn_80342910(void *,s32);
- void *node=NULL;
- void *found;
- while((s32)(node=(void *)fn_80342910(list,(s32)node))!=0) {
- if(M2C_FIELD(node,u32 *,0x18)<=address && address<M2C_FIELD(node,u32 *,0x1C)) {
- found=fn_80341690((u8 *)node+12,address);
- if((s32)found!=0) return found;
- return node;
- }
- }
- return NULL;
-}
-static inline void *FindContainingHeap2(void *list, u32 address) {
- s32 fn_80342910(void *,s32);
- void *node=NULL;
- void *found;
- while((s32)(node=(void *)fn_80342910(list,(s32)node))!=0) {
- if(M2C_FIELD(node,u32 *,0x18)<=address && address<M2C_FIELD(node,u32 *,0x1C)) {
- found=FindContainingHeap((u8 *)node+12,address);
- if((s32)found!=0) return found;
- return node;
- }
- }
- return NULL;
-}
-static inline void *FindContainingHeap3(void *list, u32 address) {
- s32 fn_80342910(void *,s32);
- void *node=NULL;
- void *found;
- while((s32)(node=(void *)fn_80342910(list,(s32)node))!=0) {
- if(M2C_FIELD(node,u32 *,0x18)<=address && address<M2C_FIELD(node,u32 *,0x1C)) {
- found=FindContainingHeap2((u8 *)node+12,address);
- if((s32)found!=0) return found;
- return node;
- }
- }
- return NULL;
-}
+
 typedef struct Point8033E870 { f32 x, y; s8 state, valid; u8 pad[2]; } Point8033E870;
 extern f32 lbl_8056F860;
 static inline s32 nandIsPrivateError(s32 error) {
@@ -4319,7 +4280,7 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
 
 #pragma push
 #pragma global_optimizer off
-s32 fn_8034F440(s32 arg0, u16 arg1) {
+s32 fn_8034F440(u32 arg0, u16 arg1) {
     extern u16 lbl_80428640[];
     extern u16 lbl_804287C0[];
     s32 hi;
@@ -4334,6 +4295,7 @@ s32 fn_8034F440(s32 arg0, u16 arg1) {
         if (arg1 > 0x889E && arg1 <= 0x9872) {
             hi = (arg1 >> 8) & 0xFF;
             hi -= 0x88;
+            hi *= 0xBC;
             lo = arg1 & 0xFF;
             valid = FALSE;
             if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
@@ -4346,11 +4308,12 @@ s32 fn_8034F440(s32 arg0, u16 arg1) {
             if (idx >= 0x40) {
                 idx--;
             }
-            return hi * 0xBC + idx + 0x2BE;
+            return hi + idx + 0x2BE;
         }
         if (arg1 >= 0x8140 && arg1 < 0x879E) {
             hi = (arg1 >> 8) & 0xFF;
             hi -= 0x81;
+            hi *= 0xBC;
             lo = arg1 & 0xFF;
             valid = FALSE;
             if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
@@ -4363,7 +4326,7 @@ s32 fn_8034F440(s32 arg0, u16 arg1) {
             if (idx >= 0x40) {
                 idx--;
             }
-            return lbl_804287C0[hi * 0xBC + idx];
+            return lbl_804287C0[hi + idx];
         }
     }
     if ((u16) (arg1 + 0xFFDF) <= 0xDE) {
@@ -6743,7 +6706,8 @@ void __OSPlayTimeAlarmExpired(void) {
 }
 
 #pragma push
-#pragma inline_depth(0)
+#pragma inline_depth(8)
+#pragma dont_inline off
 #pragma global_optimizer off
 void __OSInitPlayTime(void) {
  s32 ESP_InitLib(void);
@@ -6761,19 +6725,27 @@ void __OSInitPlayTime(void) {
  __OSExpireCallback=NULL;
  __OSExpireSetExpiredFlag=1;
  ret=ESP_InitLib();
- if(ret==0) {} else goto done;
+ if(ret!=0) goto done;
  ret=ESP_DiGetTicketView(0,ticket);
- if(ret==-1017) {} else if(ret==0) ret=__OSGetPlayTime(ticket,&type,&remain);
- if(ret==0) {
- if(type==0) {} else if(type==1) {
+ switch(ret) {
+ case -1017: break;
+ case 0: ret=__OSGetPlayTime(ticket,&type,&remain); break;
+ }
+ switch(ret) {
+ case 0:
+ switch(type) {
+ case 0: break;
+ case 1:
  if(remain==0) OSPanic("OSPlayTime.c",0x2E1,"Expired");
  OSCreateAlarm(__OSExpireAlarm);
- OSSetAlarm(__OSExpireAlarm,((u64)(u32)remain+20)*(*(u32 *)0x800000F8>>2),__OSPlayTimeAlarmExpired);
+ OSSetAlarm(__OSExpireAlarm,PlayTimeTicks((u32)remain,20,(*(u32 *)0x800000F8>>2)),__OSPlayTimeAlarmExpired);
  __OSExpireTime=M2C_FIELD(__OSExpireAlarm,s64 *,8);
  OSReport("PlayTime: %d seconds left\n",remain);
+ break;
  }
- } else if(ret==-1017) {}
-
+ break;
+ case -1017: break;
+ }
 done:
  ESP_CloseLib();
 }
@@ -7017,15 +6989,14 @@ void fn_803579E0(void) {
 s32 fn_80357C40(void *input, u8 *arg1) {
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
  M2C_UNK memcpy(void*,void*,s32);
- u8 *arg0=input;
- u32 type;
+ s32 type;
  u32 n;
  u8 *p;
  memset(arg1,0,0x20);
- type=*arg0 & 0xE0;
- n=(*arg0 & 0x1F)+1;
- M2C_FIELD(arg1,u8**,0x14)=arg0+1;
- p=arg0+n+1;
+ type=*(u8*)input & 0xE0;
+ n=(*(u8*)input & 0x1F)+1;
+ M2C_FIELD(arg1,u8**,0x14)=(u8*)input+1;
+ p=(u8*)input+n+1;
  M2C_FIELD(arg1,u32*,0xC)=n;
  M2C_FIELD(arg1,u8**,0x18)=p;
  switch(type) {
@@ -7035,11 +7006,12 @@ s32 fn_80357C40(void *input, u8 *arg1) {
  case 0xC0: M2C_FIELD(arg1,u32*,0x10)=8; break;
  case 0x40: M2C_FIELD(arg1,u32*,0x10)=p[0]+1; M2C_FIELD(arg1,u8**,0x18)=p+1; M2C_FIELD(arg1,u32*,0x1C)+=1; break;
  case 0x20: M2C_FIELD(arg1,u32*,0x10)=((p[0]<<8)|p[1])+1; M2C_FIELD(arg1,u8**,0x18)=p+2; M2C_FIELD(arg1,u32*,0x1C)+=2; break;
- default: return M2C_FIELD(arg1,u32*,0x10)!=0;
+ default: goto end;
  }
  if(type==0x40 || type==0x20) M2C_FIELD(arg1,u8*,9)=0x40;
  else { M2C_FIELD(arg1,u8*,8)=type; memcpy(arg1,M2C_FIELD(arg1,void**,0x18),M2C_FIELD(arg1,u32*,0x10)); }
  M2C_FIELD(arg1,u32*,0x1C)=M2C_FIELD(arg1,u32*,0xC)+M2C_FIELD(arg1,u32*,0x10)+M2C_FIELD(arg1,u32*,0x1C)+1;
+ end:
  return M2C_FIELD(arg1,u32*,0x10)!=0;
 }
 
@@ -8361,6 +8333,33 @@ void fn_8035C800(s32 *arg0, s32 *arg1, s16 *arg2) {
     *arg0 = 0;
     *arg1 = 0;
     *arg2 = 0;
+}
+
+extern s32 lbl_80570944, lbl_80570940, lbl_8057093C, lbl_80570938, lbl_80570934, lbl_80570930, lbl_8057092C, lbl_80570928, lbl_80570924, lbl_80570920, lbl_8057091C, lbl_80570918, lbl_80570914, lbl_80570910, lbl_8057090C, lbl_80570908, lbl_80570904, lbl_80570900, lbl_805708FC, lbl_805708F8;
+void fn_8035C870(void) {
+    extern u8 lbl_804FB680[720];
+    M2C_UNK DCFlushRange(void *, s32);
+    fn_8035C790(&lbl_80570944, (s32*)(lbl_804FB680 + 0), (s16*)(lbl_804FB680 + 4));
+    fn_8035C790(&lbl_80570940, (s32*)(lbl_804FB680 + 6), (s16*)(lbl_804FB680 + 0xA));
+    fn_8035C790(&lbl_8057093C, (s32*)(lbl_804FB680 + 0xC), (s16*)(lbl_804FB680 + 0x10));
+    fn_8035C790(&lbl_80570938, (s32*)(lbl_804FB680 + 0x12), (s16*)(lbl_804FB680 + 0x16));
+    fn_8035C790(&lbl_80570934, (s32*)(lbl_804FB680 + 0x18), (s16*)(lbl_804FB680 + 0x1C));
+    fn_8035C790(&lbl_80570930, (s32*)(lbl_804FB680 + 0x1E), (s16*)(lbl_804FB680 + 0x22));
+    fn_8035C790(&lbl_8057092C, (s32*)(lbl_804FB680 + 0x24), (s16*)(lbl_804FB680 + 0x28));
+    fn_8035C790(&lbl_80570928, (s32*)(lbl_804FB680 + 0x2A), (s16*)(lbl_804FB680 + 0x2E));
+    fn_8035C790(&lbl_80570924, (s32*)(lbl_804FB680 + 0x30), (s16*)(lbl_804FB680 + 0x34));
+    fn_8035C790(&lbl_80570920, (s32*)(lbl_804FB680 + 0x36), (s16*)(lbl_804FB680 + 0x3A));
+    fn_8035C790(&lbl_8057091C, (s32*)(lbl_804FB680 + 0x3C), (s16*)(lbl_804FB680 + 0x40));
+    fn_8035C790(&lbl_80570918, (s32*)(lbl_804FB680 + 0x42), (s16*)(lbl_804FB680 + 0x46));
+    fn_8035C800(&lbl_80570914, (s32*)(lbl_804FB680 + 0x48), (s16*)(lbl_804FB680 + 0x4C));
+    fn_8035C800(&lbl_80570910, (s32*)(lbl_804FB680 + 0x54), (s16*)(lbl_804FB680 + 0x58));
+    fn_8035C800(&lbl_8057090C, (s32*)(lbl_804FB680 + 0x60), (s16*)(lbl_804FB680 + 0x64));
+    fn_8035C800(&lbl_80570908, (s32*)(lbl_804FB680 + 0x6C), (s16*)(lbl_804FB680 + 0x70));
+    fn_8035C800(&lbl_80570904, (s32*)(lbl_804FB680 + 0x4E), (s16*)(lbl_804FB680 + 0x52));
+    fn_8035C800(&lbl_80570900, (s32*)(lbl_804FB680 + 0x5A), (s16*)(lbl_804FB680 + 0x5E));
+    fn_8035C800(&lbl_805708FC, (s32*)(lbl_804FB680 + 0x66), (s16*)(lbl_804FB680 + 0x6A));
+    fn_8035C800(&lbl_805708F8, (s32*)(lbl_804FB680 + 0x72), (s16*)(lbl_804FB680 + 0x76));
+    DCFlushRange(lbl_804FB680, 0x78);
 }
 
 void fn_8035C9F0(void) {
