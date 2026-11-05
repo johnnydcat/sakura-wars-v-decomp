@@ -5001,7 +5001,7 @@ void fn_8023D67C(void *arg0) {
  s32 found, i;
  u8 *entry;
  s32 length;
- u8 *p; u32 n;
+ u8 *p; u32 n, j;
  void (*cb)(s32,const u8*,s32);
  if(arg0==0) {
  cb=(void (*)(s32,const u8*,s32))M2C_FIELD(base,s32*,0);
@@ -5010,7 +5010,7 @@ void fn_8023D67C(void *arg0) {
  length=strlen((s8*)arg0);
  if(length==0) {base[0x350]=0;return;}
  n=strlen((s8*)arg0)+1;p=arg0;
- if(n>0) {do {u8 c=*p;if((u8)(c-'a')<=25) *p=c-32; p++; n--;} while(n!=0);}
+ for(j=0;j<n;j++,p++) {u8 c=*p;if((u8)(c-'a')<=25) *p=c-32;}
  entry=base+0x150;
  i=0;
  for(;;) {
