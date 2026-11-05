@@ -1,5 +1,7 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct Point8033E870 { f32 x, y; s8 state, valid; u8 pad[2]; } Point8033E870;
+extern f32 lbl_8056F860;
 static inline s32 nandIsPrivateError(s32 error) {
     return error < -23 && error > -100;
 }
@@ -4152,8 +4154,9 @@ s32 fn_8034F440(u32 arg0, u32 arg1) {
             return lbl_80428640[arg1 - 0x20];
         }
         if (arg1 > 0x889E && arg1 <= 0x9872) {
-            hi = ((arg1 >> 8) & 0xFF) - 0x88;
+            hi = (arg1 >> 8) & 0xFF;
             lo = arg1 & 0xFF;
+            hi -= 0x88;
             valid = FALSE;
             if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
                 valid = TRUE;
@@ -4168,8 +4171,9 @@ s32 fn_8034F440(u32 arg0, u32 arg1) {
             return hi * 0xBC + idx + 0x2BE;
         }
         if (arg1 >= 0x8140 && arg1 < 0x879E) {
-            hi = ((arg1 >> 8) & 0xFF) - 0x81;
+            hi = (arg1 >> 8) & 0xFF;
             lo = arg1 & 0xFF;
+            hi -= 0x81;
             valid = FALSE;
             if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
                 valid = TRUE;
@@ -6753,17 +6757,18 @@ M2C_UNK memcpy(void *, void *, s32);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808;
-u8 *buf;
 SCControl *end;
+u8 *buf;
 SCControl *ctrl=(SCControl *)Control_804EF140;
 u8 status;
+void (*callback)(s32)=OpenCallbackFromReload;
 u32 index;
 again:
 index=ctrl->unk15A+1;
 ctrl->unk15A=index;
 if((u8)index < 2) {
 ctrl->unk159=0;
-if (NANDPrivateOpenAsync((s32)ctrl->unk164[(u8)index],(s32)ctrl->unk8,1,(s32)OpenCallbackFromReload,ctrl->unk94)==0) return;
+if (NANDPrivateOpenAsync((s32)ctrl->unk164[(u8)index],(s32)ctrl->unk8,1,(s32)callback,ctrl->unk94)==0) return;
 goto again;
 }
 if (ctrl->unk160 == 0) { status=3; } else {
