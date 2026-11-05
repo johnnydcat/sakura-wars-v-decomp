@@ -6708,8 +6708,7 @@ M2C_FIELD(arg0,s32*,0x38)++;
 case 1:
 t=fn_80375EE0();
 if((u32)fn_80375EA0()<=t) return fn_8037AA3C(arg0,10);
-t=fn_80375EE0();
-t+=fn_80375ED8();
+t=fn_80375EE0()+fn_80375ED8();
 if((u32)fn_80375EA0()>t) { fn_80375EB0(); M2C_FIELD(arg0,s32*,0x38)++; }
 else { fn_8037C364(M2C_FIELD(arg0,void**,0x30)); return 0; }
 case 2:
