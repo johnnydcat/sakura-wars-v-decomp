@@ -44,6 +44,16 @@ static inline BOOL isNotReady(s32 arg0) {
 }
 
 #pragma cplusplus on
+struct AttachObj8014 {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual s32 getAttach(s32);
+};
+extern "C" M2C_UNK fn_80165394(void *, s32, f32, s32, s32, f32);
+extern "C" void fn_80164F2C(void *, void *, s32);
+extern "C" void fn_80164F90(void *, void *);
 struct ChildA {
     u8 pad[0x10];
     virtual void v0();
@@ -1449,6 +1459,22 @@ s32 fn_801532E4(const struct { u8 pad[0x1B8]; void *items[0x63]; s32 index; } *a
         return 0;
     }
     return ((u32) M2C_FIELD(obj, s32 *, 0x60) >> 3) & 1;
+}
+
+#pragma cplusplus on
+extern "C" void fn_8015334C(void *arg0,s32 arg1,s32 arg2,f32 farg0) {
+void fn_80153488(void*,s32);
+extern f32 lbl_80572F68;
+fn_801A1818(8,0,1,-1,lbl_80572F68);
+M2C_FIELD(arg0,s32*,0x48)=arg2;
+M2C_FIELD(arg0,s32*,0x4C)=arg1;
+M2C_FIELD(arg0,f32*,0x54)=farg0;
+fn_80153488(arg0,M2C_FIELD(arg0,s32*,0x194));
+if(M2C_FIELD(arg0,s32*,0x48)==0) ((SoundIface*)((u8*)arg0+0x34))->play(0x65);
+else if(M2C_FIELD(arg0,s32*,0x48)==1) ((SoundIface*)((u8*)arg0+0x34))->play(0x67);
+else if(M2C_FIELD(arg0,s32*,0x48)==2) ((SoundIface*)((u8*)arg0+0x34))->play(0x69);
+else if(M2C_FIELD(arg0,s32*,0x48)==3) ((SoundIface*)((u8*)arg0+0x34))->play(0x6B);
+else if(M2C_FIELD(arg0,s32*,0x48)==4) ((SoundIface*)((u8*)arg0+0x34))->play(0x6D);
 }
 
 #pragma cplusplus on
