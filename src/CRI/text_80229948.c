@@ -12345,6 +12345,37 @@ void fn_8027543C(void *arg0) {
 }
 #pragma pop
 
+s32 fn_802754C0(void *arg0) {
+    s32 fn_80280CF4(s32, s32);
+    s32 *p;
+    s32 h;
+    s32 sp8;
+    s32 flag;
+    s32 t;
+
+    p = M2C_FIELD(arg0, s32 **, 0x2068);
+    h = M2C_FIELD(p, s32 *, 0);
+    if (fn_802709D8((s32) arg0, M2C_FIELD(arg0, s32 *, 0x2070)) == 1) {
+        return 1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x88) != 0 && M2C_FIELD(arg0, s32 *, 0x104) == 0) {
+        return 1;
+    }
+    fn_80257F2C((void *) h, &sp8);
+    if (sp8 == 0x3FFFF) {
+        return 1;
+    }
+    if (fn_80270808(arg0, 1) >= M2C_FIELD(p, s32 *, 0x9C)) {
+        return 1;
+    }
+    flag = fn_80280CF4((s32) arg0, 1) == 0;
+    t = fn_802707E8((s32) arg0, flag);
+    if (fn_80270808(arg0, flag) >= t) {
+        return 1;
+    }
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline on
@@ -13434,28 +13465,27 @@ return 0;
 }
 
 #pragma global_optimizer off
-s32 fn_8027DA1C(void *arg0,s32 arg1,s64 *arg2,s32 *arg3) {
+s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
 s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 u8 *p;
-s64 *entries;
-s32 index,next,count,result;
+CriQueueEntry *entries;
+s32 index,next,count,result,wrapped;
 *arg3=0;
-if(arg2[0]<0) return 0;
+if(arg2->time<0) return 0;
 p=(u8 *)arg0+arg1*0x74;
-entries=M2C_FIELD(p,s64 **,0x13F0);
+entries=M2C_FIELD(p,CriQueueEntry **,0x13F0);
 if(!entries) return 0;
 if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
-*arg3=1;
-result=-1;
+*arg3=1; result=-1;
 } else {
 index=M2C_FIELD(p,s32 *,0x13FC);
-entries[index*2]=arg2[0];
-entries[index*2+1]=arg2[1];
+entries[index]=*arg2;
 next=index+1;
-next=next<M2C_FIELD(p,s32 *,0x13F4)?next:next-M2C_FIELD(p,s32 *,0x13F4);
+wrapped=next-M2C_FIELD(p,s32 *,0x13F4);
+if(next<M2C_FIELD(p,s32 *,0x13F4)) wrapped=next;
 count=M2C_FIELD(p,s32 *,0x13F8)+1;
 M2C_FIELD(p,s32 *,0x13F8)=count;
-M2C_FIELD(p,s32 *,0x13FC)=next;
+M2C_FIELD(p,s32 *,0x13FC)=wrapped;
 if(count>=M2C_FIELD(p,s32 *,0x13F4)) *arg3=1;
 else *arg3=0;
 result=0;
