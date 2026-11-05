@@ -5033,6 +5033,31 @@ void fn_800BD418(s32 arg0) {
     lbl_8056FE88 = (s32) var_r3;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_800BD524(void *arg0, s32 arg1) {
+    extern u8 lbl_803EC7F8[];
+    DelObj10 *obj;
+
+    if (arg0 != NULL) {
+        obj = M2C_FIELD(arg0, DelObj10 **, 0x8C);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803EC7F8;
+        if (obj != NULL) {
+            delete obj;
+            M2C_FIELD(arg0, void **, 0x8C) = NULL;
+        }
+        if (M2C_FIELD(arg0, DelObj10 **, 0x94) != NULL) {
+            delete M2C_FIELD(arg0, DelObj10 **, 0x94);
+            M2C_FIELD(arg0, void **, 0x94) = NULL;
+        }
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_800BD5E8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
 }
@@ -5640,6 +5665,25 @@ void fn_800BFF78(void *arg0, f32 farg0) {
 void fn_800BFF80(void) {
     M2C_UNK fn_800BF56C();
     fn_800BF56C();
+}
+
+void fn_800C0098(void *arg0) {
+M2C_UNK fn_80362420(QuadVertex *,s32,s32,s32);
+QuadVertex v[4];
+u32 color=(M2C_FIELD(arg0,u32 *,0x78)<<24)|0xFFFFFF;
+f32 left=M2C_FIELD(arg0,f32 *,0x3C);
+f32 top=M2C_FIELD(arg0,f32 *,0x40);
+f32 z=M2C_FIELD(arg0,f32 *,0x4C);
+f32 u=M2C_FIELD(arg0,f32 *,0x50);
+f32 t=M2C_FIELD(arg0,f32 *,0x54);
+f32 bottom, right, u2,t2;
+v[0].x=left;v[0].y=top;v[0].z=z;v[0].u=u;v[0].v=t;v[0].color=color;
+t2=M2C_FIELD(arg0,f32 *,0x5C);bottom=M2C_FIELD(arg0,f32 *,0x48);
+v[1].y=bottom;v[1].x=left;v[1].z=z;v[1].u=u;v[1].v=t2;v[1].color=color;
+u2=M2C_FIELD(arg0,f32 *,0x58);right=M2C_FIELD(arg0,f32 *,0x44);
+v[2].x=right;v[2].y=top;v[2].z=z;v[2].u=u2;v[2].v=t;v[2].color=color;
+v[3].x=right;v[3].y=bottom;v[3].z=z;v[3].u=u2;v[3].v=t2;v[3].color=color;
+fn_80362420(v,4,4,1);
 }
 
 #pragma dont_inline off
