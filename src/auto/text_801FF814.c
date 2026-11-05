@@ -122,7 +122,7 @@ void fn_801FF9C4(void *arg0) {
     fn_800B6C20(M2C_FIELD(arg0, s32 *, 0xB0));
 }
 
-void fn_801FFA18(void) {
+void fn_801FFA18(void *arg0, void **arg1) {
 
 }
 
