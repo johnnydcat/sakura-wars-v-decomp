@@ -1,5 +1,6 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline volatile u32 *EXIRegistersForChannel(s32 chan) { return (volatile u32 *)(0xCD006800 + chan * 20); }
 volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
 extern s32 lbl_80570580, lbl_80570584, lbl_8057058C;
 extern const s32 lbl_805753E8;
