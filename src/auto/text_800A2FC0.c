@@ -3308,6 +3308,7 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
+#pragma peephole off
 void fn_800AB130(void *arg0) {
     void fn_800AB44C(s32);
     void fn_800AB470(s32);
@@ -4858,9 +4859,9 @@ x=M2C_FIELD(arg1,u32*,8);
 M2C_FIELD(arg0,s32*,4)=(s32)arg1+(Swap32_B071C(x));
 x=M2C_FIELD(M2C_FIELD(arg0,void**,4),u32*,0);
 count=Swap32_B071C(x);
-for(i=0;i<count;i++){
+for(n=0;n<count;n++){
 base=M2C_FIELD(arg0,u32**,4);
-entry=base+i;
+entry=base+n;
 x=entry[1];
 entry[1]=(u32)base+(Swap32_B071C(x));
 }
@@ -5574,6 +5575,61 @@ done:
     return;
 one:
     fn_800B3584(arg0, 1);
+}
+
+void fn_800B329C(void *arg0) {
+void fn_800B1898(void*);
+s32 fn_803489A0(void*);
+s32 fn_80347020(void*,void (*)(s32),void*);
+void fn_800B376C(s32);
+s32 fn_800B379C(void*,s32);
+void fn_800B3568(void*);
+void fn_800B3584(void*,s32);
+M2C_UNK fn_8001788C(s32,void*,...);
+M2C_UNK sprintf(s32,void*,...);
+extern char lbl_8043BD00[];
+extern const char lbl_803B91E0[];
+extern s32 lbl_8056FE64,lbl_8056FE6C;
+switch(M2C_FIELD(arg0,s32*,0x3C)) {
+case 0:
+fn_800B1898(arg0);
+if(fn_800B379C(arg0,fn_803489A0(lbl_8043BD00))) goto error;
+case 20:
+{
+char path[64]={0};
+M2C_FIELD(arg0,s32*,0x3C)=20;
+lbl_8056FE64=-128; lbl_8056FE6C=0;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,lbl_803B91E0+0x1F);
+if(fn_800B379C(arg0,fn_80347020(path,fn_800B376C,(u8*)arg0+0xD0))) goto error;
+M2C_FIELD(arg0,s32*,0x3C)++;
+}
+case 21:
+if(lbl_8056FE6C!=1) break;
+if(fn_800B379C(arg0,lbl_8056FE64)) goto error;
+case 30:
+{
+char path[64]={0};
+M2C_FIELD(arg0,s32*,0x3C)=30;
+lbl_8056FE64=-128; lbl_8056FE6C=0;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x10));
+if(fn_800B379C(arg0,fn_80347020(path,fn_800B376C,(u8*)arg0+0xD0))) goto error;
+M2C_FIELD(arg0,s32*,0x3C)++;
+}
+case 31:
+if(lbl_8056FE6C!=1) break;
+if(fn_800B379C(arg0,lbl_8056FE64)) goto error;
+M2C_FIELD(arg0,s32*,0x1EC)=0;
+M2C_FIELD(arg0,s32*,0x1F0)=0;
+fn_800B3584(arg0,1);
+break;
+case 100:
+error:
+M2C_FIELD(arg0,s32*,0x3C)=100;
+fn_8001788C((s32)arg0,(void*)(lbl_803B91E0+0x20A));
+fn_800B3568(arg0);
+fn_800B3584(arg0,0);
+break;
+}
 }
 
 void fn_800B3514(void) {
@@ -19570,10 +19626,10 @@ void fn_800DF6A4(void *arg0) {
  void *p; u32 inputFlags; u32 inputMask; u32 flags;
  switch(M2C_FIELD(arg0,s32 *,0x34)) {
  case 0:
- if(!(M2C_FIELD(arg0,u32 *,4)&0x10000000)) return;
- M2C_FIELD(arg0,u32 *,4)|=0x80000000;
+ if((M2C_FIELD(arg0,u32 *,4)&0x10000000)==0) break;
+ flags=M2C_FIELD(arg0,u32 *,4);
  M2C_FIELD(arg0,s32 *,0x34)=1;
- M2C_FIELD(arg0,u32 *,4)&=~0x30000000;
+ M2C_FIELD(arg0,u32 *,4)=(flags|0x80000000)&~0x30000000;
  M2C_FIELD(arg0,s32 *,0x38)=0;
  case 1:
  if(++M2C_FIELD(arg0,s32 *,0x38)<10) break;
