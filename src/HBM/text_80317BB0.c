@@ -2,7 +2,7 @@
 #include "common.h"
 #pragma push
 #pragma sdata_threshold 0
-extern const f32 lbl_803D8424;
+extern const f32 lbl_803D8424[];
 #pragma pop
 typedef struct HBMPaneVisibility { u8 other : 7; u8 visible : 1; } HBMPaneVisibility;
 #pragma cplusplus on
@@ -2574,35 +2574,35 @@ void fn_80319D70(void *, f32);
 void fn_8031D050(void *arg0) {
     const f32 *pool = lbl_803D80A8;
     void *p;
-    s32 j, k;
-    s32 i;
-    void **q;
+    s32 j, i, k, r;
+    const s32 *tbl;
     f32 t;
     t = pool[194] * fn_802C5290();
     M2C_FIELD(arg0, s32 *, 0x84) = (s32)(pool[193] + t);
     fn_802C52D0(0x7F, t);
-    q = (void **)arg0;
-    for (i = 0; i < 4; i++, q++) {
-        fn_80319D70(q[0xAB], M2C_FIELD(arg0, s32 *, 0x84) / pool[195]);
-        fn_80319D50(q[0xAB]);
+    for (i = 0; i < 4; i++) {
+        fn_80319D70(M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x2AC), M2C_FIELD(arg0, s32 *, 0x84) / pool[195]);
+        fn_80319D50(M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x2AC));
     }
     for (j = 0; j < 10; j++) {
         if (j < M2C_FIELD(arg0, s32 *, 0x84)) {
-            for (k = 0; k < 74; k++) {
-                if (j + 0x15 == ((const s32 *)(pool + 26))[k * 2] && ((const s32 *)(pool + 26))[k * 2 + 1] == 10) goto found1;
+            tbl = (const s32 *)(pool + 26);
+            for (k = 0; k < 74; k++, tbl += 2) {
+                if (j + 0x15 == tbl[0] && tbl[1] == 10) { r = k; goto found1; }
             }
-            k = -1;
+            r = -1;
 found1:
-            p = M2C_FIELD((u8 *)arg0 + k * 4, void **, 0x2F0);
+            p = M2C_FIELD((u8 *)arg0 + r * 4, void **, 0x2F0);
             fn_80317BF0(p);
             M2C_FIELD(p, s32 *, 0x14) = 1;
         } else {
-            for (k = 0; k < 74; k++) {
-                if (j + 0x15 == ((const s32 *)(pool + 26))[k * 2] && ((const s32 *)(pool + 26))[k * 2 + 1] == 9) goto found2;
+            tbl = (const s32 *)(pool + 26);
+            for (k = 0; k < 74; k++, tbl += 2) {
+                if (j + 0x15 == tbl[0] && tbl[1] == 9) { r = k; goto found2; }
             }
-            k = -1;
+            r = -1;
 found2:
-            p = M2C_FIELD((u8 *)arg0 + k * 4, void **, 0x2F0);
+            p = M2C_FIELD((u8 *)arg0 + r * 4, void **, 0x2F0);
             fn_80317BF0(p);
             M2C_FIELD(p, s32 *, 0x14) = 1;
         }
@@ -2980,10 +2980,10 @@ u16 fn_80324050(FKey *arg0, u32 n, f32 f) {
 }
 
 f32 fn_80324140(void *arg0_, u32 n, f32 f) {
-    extern const f32 lbl_803D8408[];
-    typedef struct HBMHKey { f32 key; f32 value; f32 slope; } HBMHKey;
     HBMHKey *arg0 = (HBMHKey *)arg0_;
     const f32 *cst = lbl_803D8408;
+    HBMHKey *pHi;
+    HBMHKey *pLo;
     s32 lo, hi;
     f32 d;
     BOOL near;
@@ -3008,24 +3008,30 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
         }
     }
     d = f - arg0[hi].key;
+    pHi = &arg0[hi];
+    pLo = &arg0[lo];
     near = FALSE;
     if (cst[0] < d && d < cst[1]) {
         near = TRUE;
     }
     if (near) {
-        if (hi < n - 1 && arg0[hi].key == arg0[hi + 1].key) {
-            return arg0[hi + 1].value;
+        if (hi < n - 1 && pHi->key == pHi[1].key) {
+            return pHi[1].value;
         }
-        return arg0[hi].value;
+        return pHi->value;
     }
     {
         f32 t, dur, inv, t2, a, q, twoA, b, threeQ, c, twoC, negTwoC;
-        f32 h00, h01, h10, h11, v, u;
+        f32 loVal, hiVal, loSlope, hiSlope, h00, h01, h10, h11, v, u;
 
-        t = f - arg0[lo].key;
-        dur = arg0[hi].key - arg0[lo].key;
+        t = f - pLo->key;
+        dur = pHi->key - pLo->key;
         inv = cst[2] / dur;
         t2 = t * t;
+        loVal = pLo->value;
+        hiVal = pHi->value;
+        loSlope = pLo->slope;
+        hiSlope = pHi->slope;
         a = inv * t2;
         q = a * inv;
         twoA = cst[3] * a;
@@ -3040,12 +3046,12 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
         h00 = twoC - threeQ;
         h01 = negTwoC + threeQ;
         h00 = cst[2] + h00;
-        v = arg0[lo].value * h00;
-        u = arg0[hi].value * h01;
+        v = loVal * h00;
+        u = hiVal * h01;
         v = v + u;
-        u = arg0[lo].slope * h10;
+        u = loSlope * h10;
         v = u + v;
-        u = arg0[hi].slope * h11;
+        u = hiSlope * h11;
         v = u + v;
         return v;
     }
@@ -3211,21 +3217,21 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u8 *animation;
     u16 visible;
     resource=M2C_FIELD(arg0,u8**,0xC);
-    bias=lbl_803D8424;
+    bias=((const f32*)&lbl_803D8424)[0];
     animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
     offsets=(u32*)(animation+0x18);
     for(i=0;i<animation[0x14];offsets++,i++) {
         group=animation+*offsets;
         tracks=(u32*)(group+8);
-        switch(*(u32*)group) {
-        case 0x524C5041:
+        switch(*(u32*)group - 0x524C0000) {
+        case 0x5041:
             frame=M2C_FIELD(arg0,f32*,0x10);
             for(j=0;j<group[4];tracks++,j++) {
                 track=group+*tracks;
                 M2C_FIELD((u8*)arg2+track[1]*4,f32*,0x2C)=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
             }
             break;
-        case 0x524C5649:
+        case 0x5649:
             frame=M2C_FIELD(arg0,f32*,0x10);
             for(j=0;j<group[4];tracks++,j++) {
                 track=group+*tracks;
@@ -3233,7 +3239,7 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 ((HBMPaneVisibility*)((u8*)arg2+0xCF))->visible=visible!=0;
             }
             break;
-        case 0x524C5643:
+        case 0x5643:
             frame=M2C_FIELD(arg0,f32*,0x10);
             j=0;
             if(group[4]>0) {
