@@ -1439,6 +1439,26 @@ s32 fn_8030D120(void) {
     return 0;
 }
 
+s32 fn_8030D710(s32 chan, s32 *buf, s32 len, s32 type)
+{
+    s32 EXIImm(s32, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 EXISync(s32);
+    s32 xlen;
+
+    while (len != 0) {
+        xlen = (len < 4) ? len : 4;
+        if (EXIImm(chan, buf, xlen, type, 0) == 0) {
+            return 0;
+        }
+        if (EXISync(chan) == 0) {
+            return 0;
+        }
+        buf = (s32 *)((u8 *)buf + xlen);
+        len -= xlen;
+    }
+    return 1;
+}
+
 #pragma push
 #pragma scheduling off
 s32 fn_8030DB40(s32 arg0, s32 arg1) {
@@ -1680,6 +1700,29 @@ void *fn_80310750(u32 arg0) {
         return 0;
     }
     return (u8 *) __GXData + (arg0 * 0x10) + 0x3D8;
+}
+
+void GXInitFifoBase(void *fifo, void *base, u32 size)
+{
+    s32 OSDisableInterrupts(void);
+    s32 OSRestoreInterrupts(s32);
+    s32 enabled;
+    s32 rdwt = 0;
+
+    M2C_FIELD(fifo, void **, 0x0) = base;
+    M2C_FIELD(fifo, u8 **, 0x4) = (u8 *)base + size - 4;
+    M2C_FIELD(fifo, u32 *, 0x8) = size;
+    M2C_FIELD(fifo, s32 *, 0x1C) = 0;
+    M2C_FIELD(fifo, u32 *, 0xC) = size - 0x4000;
+    M2C_FIELD(fifo, u32 *, 0x10) = (size >> 1) & ~0x1F;
+    enabled = OSDisableInterrupts();
+    M2C_FIELD(fifo, void **, 0x14) = base;
+    M2C_FIELD(fifo, void **, 0x18) = base;
+    M2C_FIELD(fifo, s32 *, 0x1C) = rdwt;
+    if (rdwt < 0) {
+        M2C_FIELD(fifo, s32 *, 0x1C) = M2C_FIELD(fifo, s32 *, 0x8);
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 u8 fn_80312050(void) {
