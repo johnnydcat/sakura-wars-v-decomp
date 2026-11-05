@@ -1911,6 +1911,36 @@ s32 fn_8000F660(u32 arg0) {
     return lbl_8043B270[arg0 * 2];
 }
 
+#pragma use_lmw_stmw on
+void fn_8000F800(void) {
+void fn_8000F6AC(s32);
+extern s32 lbl_8043B270[];
+lbl_8043B270[1]=0x100;
+lbl_8043B270[3]=0x016BD000;
+lbl_8043B270[5]=0x280000;
+lbl_8043B270[7]=0x100;
+lbl_8043B270[9]=0x10000;
+lbl_8043B270[11]=0x90000;
+lbl_8043B270[13]=0x2FB00;
+lbl_8043B270[15]=0x3000;
+lbl_8043B270[17]=0xC0000;
+lbl_8043B270[19]=0x100;
+lbl_8043B270[21]=0xE66500;
+lbl_8043B270[23]=0xE00000;
+lbl_8043B270[25]=0x34200;
+lbl_8043B270[27]=0x34200;
+lbl_8043B270[29]=0x4000;
+lbl_8043B270[31]=0x40000;
+lbl_8043B270[33]=0xAE9D40;
+lbl_8043B270[35]=0x100000;
+lbl_8043B270[37]=0x100;
+lbl_8043B270[39]=0x100;
+lbl_8043B270[41]=0x100;
+lbl_8043B270[43]=0x100;
+fn_8000F6AC(0);
+}
+#pragma use_lmw_stmw reset
+
 #pragma push
 #pragma dont_inline on
 s32 fn_8000FAB4(void) {
@@ -4436,6 +4466,7 @@ s32 fn_80016F70(void *arg0) {
     s32 fn_8001067C(void);
     extern s32 lbl_8043B210[24];
     extern void *lbl_8043B948[4];
+    s32 i;
 
     fn_80017C04();
     fn_80017370();
@@ -4443,10 +4474,9 @@ s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
-    M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    for (i = 0; i < 4; i++) {
+        M2C_FIELD(lbl_8043B948[i], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    }
     return 1;
 }
 #pragma pop
