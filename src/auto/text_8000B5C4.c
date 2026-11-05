@@ -1,5 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+struct SaveEntry8000 { u16 id; u8 pad2[2]; u8 used; u8 pad5[3]; s32 val; u8 body[0x11CC - 0xC]; };
+struct SaveData8000 { u8 pad[0xD3C4]; struct SaveEntry8000 e[0x31]; };
 
 typedef struct Unk8000F39C {
     u32 unk0;
@@ -15290,6 +15292,36 @@ f32 fn_8004A0F8(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     case 3:
         return farg0 + fn_8039E128(diff);
     }
+}
+
+void fn_8004A194(void *arg0,s32 arg1,s32 arg2) {
+#pragma opt_common_subs off
+#pragma global_optimizer off
+ void fn_80049DC0(void *,s32,f32);
+ u32 count;
+ u32 raw;
+ if(arg1==0) goto from_data;
+if(arg1==1) goto from_argument;
+return;
+{
+ from_data:
+ raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x64),u32*,0x34);
+ if((s32)(((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)))<0)return;
+ count=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0),u32*,0);
+ if((((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)))>=(((count>>24)|((count>>8)&0xFF00)) | ((count<<24)|((count<<8)&0xFF0000))))return;
+ M2C_FIELD(arg0,u32*,0x60)=(((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)));
+ { f32 w,z,y,x; x=M2C_FIELD(arg0,f32*,0x30); y=M2C_FIELD(arg0,f32*,0x34); z=M2C_FIELD(arg0,f32*,0x38); w=M2C_FIELD(arg0,f32*,0x3C); M2C_FIELD(arg0,f32*,0x50)=x; M2C_FIELD(arg0,f32*,0x54)=y; M2C_FIELD(arg0,f32*,0x58)=z; M2C_FIELD(arg0,f32*,0x5C)=w; }
+ ((void (*)(void *, s32))fn_80049DC0)(arg0,1);
+ return;
+ from_argument:
+ if(arg2<0)return;
+ count=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0),u32*,0);
+ if((u32)arg2>=(((count>>24)|((count>>8)&0xFF00)) | ((count<<24)|((count<<8)&0xFF0000))))return;
+ M2C_FIELD(arg0,s32*,0x60)=arg2;
+ { f32 w,z,y,x; x=M2C_FIELD(arg0,f32*,0x30); y=M2C_FIELD(arg0,f32*,0x34); z=M2C_FIELD(arg0,f32*,0x38); w=M2C_FIELD(arg0,f32*,0x3C); M2C_FIELD(arg0,f32*,0x50)=x; M2C_FIELD(arg0,f32*,0x54)=y; M2C_FIELD(arg0,f32*,0x58)=z; M2C_FIELD(arg0,f32*,0x5C)=w; }
+ ((void (*)(void *, s32))fn_80049DC0)(arg0,1);
+ return;
+ }
 }
 
 #pragma opt_common_subs reset
