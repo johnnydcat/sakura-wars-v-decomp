@@ -1188,16 +1188,18 @@ s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
 s32 level;
 u32 mask;
-VPB *pb;
+u16 *s;
+u16 *d;
 level = OSDisableInterrupts();
-pb = M2C_FIELD(arg0, VPB **, 0);
-if (pb == NULL) { OSRestoreInterrupts(level); return; }
+if (M2C_FIELD(arg0, VPB **, 0) == NULL) { OSRestoreInterrupts(level); return; }
+d = M2C_FIELD(arg0, VPB **, 0)->mix.v;
+s = (u16 *)arg1;
 mask = 0;
-#define M(i, b) if ((pb->mix.v[i] = ((Mix *)arg1)->v[i]) != 0) mask |= b;
-M(0, 0x1) M(1, 0x5) M(2, 0x2) M(3, 0x6) M(4, 0x10000) M(5, 0x50000) M(6, 0x20000) M(7, 0x60000)
-M(8, 0x200000) M(9, 0xA00000) M(10, 0x400000) M(11, 0xC00000) M(12, 0x4000000) M(13, 0x14000000)
-M(14, 0x8000000) M(15, 0x18000000) M(16, 0x8) M(17, 0x18) M(18, 0x80000) M(19, 0x180000)
-M(20, 0x1000000) M(21, 0x3000000) M(22, 0x20000000) M(23, 0x60000000)
+#define M(b) if ((*d++ = *s++) != 0) mask |= b;
+M(0x1) M(0x5) M(0x2) M(0x6) M(0x10000) M(0x50000) M(0x20000) M(0x60000)
+M(0x200000) M(0xA00000) M(0x400000) M(0xC00000) M(0x4000000) M(0x14000000)
+M(0x8000000) M(0x18000000) M(0x8) M(0x18) M(0x80000) M(0x180000)
+M(0x1000000) M(0x3000000) M(0x20000000) M(0x60000000)
 #undef M
 M2C_FIELD(arg0, VPB **, 0)->mixerCtrl = mask;
 if (arg2) M2C_FIELD(arg0, VPB **, 0)->sync |= 0x12;
