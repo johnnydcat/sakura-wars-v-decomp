@@ -11740,9 +11740,9 @@ void fn_801082B8(s32 arg0, s32 arg1) {
     fn_80108230((char *)arg0 - 0x34, arg1);
 }
 
-void fn_801082C0(s32 arg0) {
-    M2C_UNK fn_80107F04(s32);
-    fn_80107F04(arg0 - 0x34);
+void fn_801082C0(s32 arg0, s32 arg1) {
+    void fn_80107F04(void *, s32);
+    fn_80107F04((u8 *)arg0 - 0x34, arg1);
 }
 
 void fn_801082C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
