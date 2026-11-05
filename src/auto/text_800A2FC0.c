@@ -382,6 +382,9 @@ typedef struct Vec12 {
     f32 y;
     f32 z;
 } Vec12;
+extern Vec12 lbl_803ED664;
+extern void *lbl_8056FEDC;
+extern f32 lbl_805720B0, lbl_805720B4, lbl_805720B8, lbl_805720BC, lbl_805720C0, lbl_805720C4;
 
 typedef struct Pair {
     s32 unk0;
