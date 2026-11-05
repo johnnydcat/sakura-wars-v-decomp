@@ -5990,7 +5990,6 @@ M2C_UNK fn_800BA014(void *arg0) {
     s32 var_r30;
     s32 var_r29;
     s32 temp_r3;
-    s32 temp_r3_2;
     s32 sp8;
     s32 temp_r0;
     s32 temp_r4;
@@ -6020,10 +6019,10 @@ M2C_UNK fn_800BA014(void *arg0) {
         fn_8036E6F8(var_r30, temp_r3, 4);
     }
     sp8 = 0;
-    temp_r3_2 = fn_800BA140(arg0, 1, var_r30, var_r31, &sp8);
-    if (temp_r3_2 > 0 && sp8 != 0) {
+    var_r31 = fn_800BA140(arg0, 1, var_r30, var_r31, &sp8);
+    if (var_r31 > 0 && sp8 != 0) {
         fn_8036E564(sp8);
-        fn_8036E6F8(var_r30, temp_r3_2, 4);
+        fn_8036E6F8(var_r30, var_r31, 4);
     }
     fn_8036E3A4();
     if (var_r29 != 0) {
@@ -10067,6 +10066,7 @@ M2C_FIELD(arg0,s32 *,0x4C)=0;break;
 }
 }
 
+#pragma opt_common_subs off
 void fn_800CDD40(void *arg0) {
 void fn_800CED80(void *); void fn_800CEE94(void *); void fn_800CEFAC(void *); void fn_800CF050(void *);
 extern s32 lbl_803ECE90[3];
@@ -10094,7 +10094,7 @@ case 5: {M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)lbl_803ECE90; M2C_FIELD(arg0,s32
 break;
 }
 }
-
+#pragma opt_common_subs reset
 void fn_800CDE70(void *arg0) {
 void fn_800CED80(void*);
 void fn_800CEE94(void*);
@@ -15840,6 +15840,9 @@ s32 fn_800ED274(s32 arg0,s32 arg1,void *arg2,u32 arg3) {
 s32 fn_800ED0C0(u32);
 u32 value;
 u32 shift,mask;
+s32 savedBase=arg0;
+s32 savedSize=arg1;
+void *savedInfo=arg2;
 u32 pos=M2C_FIELD(arg2,u32 *,0);
 u8 *p=(u8 *)arg0+pos;
 value=0;
@@ -15850,6 +15853,7 @@ pos++; value<<=8;
 if(pos<(u32)arg1) value|=p[2];
 pos++; value<<=8;
 if(pos<(u32)arg1) value|=p[3];
+arg0=savedBase; arg1=savedSize; arg2=savedInfo;
 shift=(M2C_FIELD(arg2,u32 *,4)+24)-(M2C_FIELD(arg2,u32 *,8)-1);
 mask=fn_800ED0C0(M2C_FIELD(arg2,u32 *,8));
 value=(value&~(mask<<shift))|((arg3&mask)<<shift);
