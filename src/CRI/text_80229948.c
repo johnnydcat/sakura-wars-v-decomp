@@ -9966,6 +9966,7 @@ return result;
 
 #pragma use_lmw_stmw on
 s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
+ typedef struct { u8 hdr[4]; u8 body[1]; } Chunk;
  s32 fn_8021C64C(void *, s8 *, s32);
  s32 fn_8021E40C(u8 *);
  extern s8 lbl_803D1488[16];
@@ -9974,7 +9975,7 @@ s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
  s32 i;
  ret = 0;
  for (i = 0; i < arg2 - 4; i++) {
-  p = &(arg1 + i)[4];
+  p = ((Chunk *)(arg1 + i))->body;
   if (fn_8021C64C(p, lbl_803D1488, 7) == 0) {
    if (fn_8021E40C(p + 0x10) == 0) M2C_FIELD(arg0, s32 *, 0xD38) = 0;
    else M2C_FIELD(arg0, s32 *, 0xD38) = 3;
@@ -11467,6 +11468,28 @@ s32 fn_802709F8(s32 arg0, s32 arg1) {
     return sp8[1] + sp8[3];
 }
 
+void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
+    s32 fn_802425F4(void *);
+    s32 fn_80243920(void *, s32, s32);
+    void *v;
+
+    v = M2C_FIELD(arg0, void **, 0);
+    if (((s32 (*)(void *, s32 *, s32 *)) M2C_FIELD(v, void **, 0x10))(arg0, arg1, arg2) == lbl_804761A8[0]) {
+        *arg1 = fn_80243920(arg0, 1, 1);
+        *arg2 = fn_80243920(arg0, 0, 1);
+    } else {
+        v = M2C_FIELD(arg0, void **, 0);
+        if (((s32 (*)(void *, void *)) M2C_FIELD(v, void **, 0x10))(arg0, v) == lbl_804761AC[0]) {
+            *arg1 = fn_802425F4(arg0);
+            v = M2C_FIELD(arg0, void **, 0);
+            *arg2 = *arg1 - ((s32 (*)(void *, s32, void *)) M2C_FIELD(v, void **, 0x24))(arg0, 1, v);
+        } else {
+            *arg1 = 0;
+            *arg2 = 0;
+        }
+    }
+}
+
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
 
@@ -12423,8 +12446,9 @@ s32 fn_802754C0(void *arg0) {
     t = fn_802707E8((s32) arg0, flag);
     if (fn_80270808(arg0, flag) >= t) {
         return 1;
+    } else {
+        return 0;
     }
-    return 0;
 }
 
 #pragma use_lmw_stmw on
@@ -17869,6 +17893,33 @@ result=0;
 if(status!=0) result=-0x69;
 return result;
 }
+
+void fn_8028FEF0(s32, s32, s32 *, void *);
+s32 fn_8028C310(void *arg0, void *arg1) {
+ s32 range[2];
+ u8 *b = arg1;
+ u8 *a = arg0;
+ range[1] = -1;
+ range[0] = 0x7FFFFFFF;
+ if (!a || !b) return -100;
+ memset(a, 0, 0x770);
+ memset(b, 0, 0x2C);
+ fn_8028FEF0(0,1,range,a);
+ *(s32 *)(a+0x14)=1;
+ a[0x60]=1; a[0x61]=0;
+ *(s32 *)(a+0x64)=1;
+ *(s32 *)(a+0x68)=0;
+ *(s32 *)(a+0x6C)=0;
+ *(s32 *)(a+0x70)=0;
+ *(s32 *)b=2;
+ b[4]=0; b[5]=0; b[6]=4; b[7]=16; b[8]=0;
+ *(s32 *)(b+0xC)=0x800;
+ *(s32 *)(b+0x10)=0x800;
+ *(s32 *)(b+0x20)=0;
+ fn_8028FEF0(0,1,range,b+0x24);
+ return 0;
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_8028C410(s32 arg0) {
