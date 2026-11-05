@@ -22174,6 +22174,20 @@ s32 fn_8012CF28(void *arg0) {
     return var_r31;
 }
 
+static inline f32 *fn_8012CF70_pos(u8 *data) {
+    if (M2C_FIELD(data, s32 *, 0xE8) != 0) {
+        return (f32 *)(data + 0x100);
+    }
+    return (f32 *)(data + 0x50);
+}
+
+static inline f32 *fn_8012CF70_rot(u8 *data) {
+    if (M2C_FIELD(data, s32 *, 0xE8) != 0) {
+        return (f32 *)(data + 0x110);
+    }
+    return (f32 *)(data + 0x90);
+}
+
 void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     typedef struct Vec4f {
         f32 x, y, z, w;
