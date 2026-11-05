@@ -84,6 +84,7 @@ struct ActorVt {
     virtual void v50();
 };
 extern "C" static inline void ActorVt_v44_19(void *obj) { ((ActorVt *) obj)->v44(0x19, 1, -1); }
+extern "C" static inline s32 ActorVt_IsActive(void *obj) { return ((ActorVt *) obj)->v25(); }
 
 extern "C" s32 fn_801CC084(s32);
 extern "C" s32 fn_801C113C(void *);
