@@ -94,6 +94,14 @@ static inline s32 TRKAppendByte(TRKBufferBody *buffer, u8 value) {
     return 0;
 }
 TRKMessageBuffer *TRKGetBuffer(u32 index);
+s32 TRKDispatchMessage(TRKMessageBuffer *buf);
+s32 TRKTargetSupportRequest(void);
+s32 TRKGetNextEvent(void *arg0);
+void TRKDestructEvent(void *arg0);
+void TRKGetInput(void);
+s32 TRKTargetContinue(void);
+s32 TRKTargetInterrupt(s32 *arg0);
+s32 TRKTargetStopped(void);
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
     /* 0x04 */ s32 arg;
