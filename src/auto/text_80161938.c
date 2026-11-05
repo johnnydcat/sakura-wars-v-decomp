@@ -1607,6 +1607,46 @@ void *fn_8016CD18(void *arg0, s32 arg1) {
     return NULL;
 }
 
+s32 fn_8016D0F0(s32 arg0, s32 *arg1) {
+    s32 *fn_800BE5A4(s32 *);
+    s32 fn_8016E3B4(s32, s32 *);
+    s32 fn_8016E764(s32, s32 *);
+    s32 fn_8016E9B4(s32, s32 *);
+    s32 fn_8016EB3C(s32, s32 *);
+    s32 fn_8016ECBC(s32, s32 *);
+    s32 fn_8016ED70(s32, s32 *);
+    s32 result;
+
+    while (arg1 != NULL) {
+        result = 0;
+        switch (*arg1) {
+        case 0x55434F47:
+            result = fn_8016E9B4(arg0, arg1);
+            break;
+        case 0x55434F41:
+            result = fn_8016EB3C(arg0, arg1);
+            break;
+        case 0x55435552:
+            result = fn_8016ECBC(arg0, arg1);
+            break;
+        case 0x55534741:
+            result = fn_8016ED70(arg0, arg1);
+            break;
+        case 0x55475233:
+            result = fn_8016E3B4(arg0, arg1);
+            break;
+        case 0x55414352:
+            result = fn_8016E764(arg0, arg1);
+            break;
+        }
+        if (result == 0) {
+            return 0;
+        }
+        arg1 = fn_800BE5A4(arg1);
+    }
+    return 1;
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_8016E8D0(void *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
