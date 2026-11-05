@@ -208,6 +208,29 @@ void *fn_80079800(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_80095D1C(s32);
+extern "C" void fn_8007E6CC(void *, s32);
+extern "C" void fn_80079858(void *arg0) {
+ VNode8007 *node;
+ VNode8007 *next;
+ void *obj;
+ node=M2C_FIELD(arg0,VNode8007 **,0x218);
+ if(node != NULL) {node->v3(); M2C_FIELD(arg0,void **,0x218)=NULL;}
+ if(M2C_FIELD(arg0,DelObj **,0x220)!=NULL) {delete M2C_FIELD(arg0,DelObj **,0x220); M2C_FIELD(arg0,void **,0x220)=NULL;}
+ if(M2C_FIELD(arg0,DelObj **,0x224)!=NULL) {delete M2C_FIELD(arg0,DelObj **,0x224); M2C_FIELD(arg0,void **,0x224)=NULL;}
+ node=M2C_FIELD(arg0,VNode8007 **,0xC4);
+ while(node!=NULL) {next=M2C_FIELD(node,VNode8007 **,0xB0); if(node!=NULL) node->destroy(); node=next;}
+ M2C_FIELD(arg0,void **,0xC4)=NULL;
+ if(M2C_FIELD(arg0,s32 *,0xC8)!=0) {
+ obj=fn_80095D1C(0x10A);
+ if(obj!=NULL) fn_8007E6CC(obj,M2C_FIELD(arg0,s32 *,0xC8));
+ M2C_FIELD(arg0,s32 *,0xC8)=0;
+ }
+ M2C_FIELD(arg0,u32 *,4)&=~0x8000;
+}
+#pragma cplusplus reset
+
 void fn_80079978(void *arg0, s32 arg1) {
     M2C_UNK fn_80079A30(void *, s32);
 
