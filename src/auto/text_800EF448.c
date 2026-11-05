@@ -125,6 +125,9 @@ static inline bool SelectionIsInactive(void *obj) {
 static inline bool SelectionStateIs(void *obj, s32 state) {
     return fn_801C113C(obj) == state;
 }
+static inline bool SelectionCodeIs(void *obj, s32 code) {
+    return (fn_801CC084(M2C_FIELD(obj,s32 *,0x94)) - code) == 0;
+}
 struct UnkSelection {
     u8 pad[4];
     virtual void v00(); virtual void v01(); virtual void v02();
@@ -27432,7 +27435,11 @@ s32 fn_8013FE0C(void *arg0) {
         entries = M2C_FIELD(table, void ***, 0x84);
         if (entries && entries[index]) fn_8039E270(entries[index], matrix);
     }
-    if (lbl_8056FF6C == 0 && lbl_8056FF6C == 0) M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = value;
+    if (lbl_8056FF6C == 0) {
+        if (lbl_8056FF6C == 0) {
+            M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = value;
+        }
+    }
     fn_8013F95C();
 }
 
