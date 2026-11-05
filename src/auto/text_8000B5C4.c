@@ -12143,7 +12143,7 @@ void fn_80047C90(void *arg0, s32 arg1) {
 
 void *fn_80047CB0(void *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
 void fn_80022978(); M2C_UNK fn_8004822C();
-extern u8 lbl_803E6238[]; extern f32 lbl_805713E0; extern f32 lbl_805713E4;
+extern u8 lbl_803E6238[]; extern const f32 lbl_805713E0; extern const f32 lbl_805713E4;
 u32 raw;
 f32 one, zero;
 fn_80022978(arg0,arg1,arg2,arg3);
@@ -12196,7 +12196,7 @@ void fn_803A12B0(void *, void *, f32);
 M2C_UNK fn_803A1308();
 f32 fn_800232F0(void *, s32, s32, f32, f32, f32);
 M2C_UNK fn_8004822C();
-extern f32 lbl_805713E0, lbl_805713E4;
+extern const f32 lbl_805713E0, lbl_805713E4;
 Vec4_80048EF0 sp38, sp28;
 u32 u0; f32 v0;
 u32 u1; f32 v1;
