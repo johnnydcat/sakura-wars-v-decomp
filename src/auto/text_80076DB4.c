@@ -67,11 +67,12 @@ void *fn_80076DB4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     return arg0;
 }
 
+#pragma global_optimizer on
 #pragma switch_tables off
 void fn_80076E60(void *arg0) {
 f32 fn_800773EC(); f32 fn_8007738C(); f32 fn_80077330(void *); f32 fn_800772DC(void *);
 extern const f32 lbl_80571890;
-extern f32 lbl_80571894;
+extern const f32 lbl_80571894;
 s32 flags, mode;
 f32 value;
 flags=M2C_FIELD(arg0,s32*,4);
@@ -82,7 +83,7 @@ value=M2C_FIELD(arg0,f32*,0x38)-fn_800773EC(arg0);
 M2C_FIELD(arg0,f32*,0x38)=value;
 if(value<lbl_80571890) {
 M2C_FIELD(arg0,f32*,0x3C)=lbl_80571894;
-M2C_FIELD(arg0,u32*,4)|=0x8000;
+((ObjBits *)arg0)->flag15=1;
 }
 }
 }
@@ -94,7 +95,7 @@ if(M2C_FIELD(arg0,f32*,0x3C)>=fn_80077330(arg0)) {
 M2C_FIELD(arg0,f32*,0x38)=fn_8007738C(arg0);
 M2C_FIELD(arg0,f32*,0x3C)=lbl_80571890;
 M2C_FIELD(arg0,s32*,0x34)=3;
-M2C_FIELD(arg0,u32*,4)&=~0x8000;
+((ObjBits *)arg0)->flag15=0;
 }
 break;
 case 1:
@@ -104,7 +105,7 @@ if(M2C_FIELD(arg0,f32*,0x3C)>=fn_800772DC(arg0)) {
 M2C_FIELD(arg0,f32*,0x38)=lbl_80571890;
 M2C_FIELD(arg0,f32*,0x3C)=fn_800772DC(arg0);
 M2C_FIELD(arg0,s32*,0x34)=4;
-M2C_FIELD(arg0,u32*,4)&=~0x8000;
+((ObjBits *)arg0)->flag15=0;
 }
 break;
 case 2:
@@ -112,15 +113,15 @@ M2C_FIELD(arg0,f32*,0x3C)+=fn_800773EC(arg0);
 if(M2C_FIELD(arg0,f32*,0x3C)>=fn_80077330(arg0)) {
 M2C_FIELD(arg0,f32*,0x3C)=lbl_80571890;
 M2C_FIELD(arg0,s32*,0x34)=5;
-M2C_FIELD(arg0,u32*,4)&=~0x8000;
+((ObjBits *)arg0)->flag15=0;
 }
 break;
 default:
-M2C_FIELD(arg0,u32*,4)&=~0x8000;
+((ObjBits *)arg0)->flag15=0;
 }
 }
 flags=M2C_FIELD(arg0,s32*,4);
-if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,u32*,4)|=0x2000;
+if((flags&0x4000) && !(flags&0x8000)) ((ObjBits *)arg0)->flag13=1;
 }
 #pragma switch_tables reset
 
@@ -197,7 +198,7 @@ s32 fn_800772C8(void *arg0) {
 
 #pragma dont_inline on
 f32 fn_800772D4(void) {
-    extern f32 lbl_80571894;
+    extern const f32 lbl_80571894;
     return lbl_80571894;
 }
 
@@ -212,7 +213,7 @@ f32 fn_80077330(void *arg0) {
 
 f32 fn_8007738C(void) {
     f32 fn_8039E128(f32);
-    extern f32 lbl_80571894;
+    extern const f32 lbl_80571894;
     extern f32 lbl_805718A4;
     extern const f32 lbl_805718A8;
     extern f32 lbl_805718AC;
