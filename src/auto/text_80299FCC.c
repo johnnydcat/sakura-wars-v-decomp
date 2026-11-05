@@ -127,6 +127,13 @@ struct FxHandler {
     virtual void handle(void *owner, s32 arg1, s32 arg2);
 };
 
+struct ChannelOwner {
+ virtual void slot0();
+ virtual void slot1();
+ virtual void release(void *);
+};
+static inline void ReleaseChannel(void *owner, void *channel) { ((ChannelOwner *)owner)->release(channel); }
+
 struct LiveObj {
     virtual void slot0();
     virtual void release(s32 id);
