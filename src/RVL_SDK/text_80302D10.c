@@ -831,11 +831,12 @@ void fn_80306A30(u32 arg0) {
         fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
     } else if (arg0 & 1) {
         lbl_80570508 = __OSGetSystemTime();
-        lbl_805704B4 = lbl_80570514 = 0;
+        lbl_80570514 = 0;
+        lbl_805704B4 = 0;
         OSCreateAlarm(lbl_804E5E20);
         OSSetAlarm(lbl_804E5E20, (u64)((*(u32 *)0x800000F8 / 4) / 1000 * 100), fn_803067E0);
     } else {
-        fn_803044A0(0x27, 0, 0);
+        ((void (*)(s32, s32, s32))fn_803044A0)(0x27, 0, 0);
         DVDLowRequestError(fn_80304D30);
     }
 }
@@ -2259,6 +2260,35 @@ s32 fn_8030FB50(const char *fname, s32 cb, s32 ctx) {
     M2C_FIELD(buf, s32 *, 0x104) = ctx;
     M2C_FIELD(buf, s32 *, 0x108) = 0;
     return IOS_IoctlAsync(__fsFd_8056F7A8, 7, (M2C_UNK)buf, 0x40, 0, 0, _isfsFuncCb, buf);
+}
+
+s32 fn_80310070(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 otherPerm, s32 cb, s32 ctx) {
+    extern s32 hId_805705BC;
+    extern s32 __fsFd_8056F7A8;
+    extern M2C_UNK _isfsFuncCb[];
+    u32 strnlen(const char *, u32);
+    void *iosAllocAligned(s32, s32, s32);
+    s32 IOS_IoctlAsync(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, void *);
+    void *memcpy(void *, const void *, u32);
+    u32 len;
+    u8 *buf;
+
+    if (fname == NULL || __fsFd_8056F7A8 < 0 || (len = strnlen(fname, 0x40)) == 0x40) {
+        return -0x65;
+    }
+    buf = iosAllocAligned(hId_805705BC, 0x140, 0x20);
+    if (buf == NULL) {
+        return -0x76;
+    }
+    M2C_FIELD(buf, s32 *, 0x100) = cb;
+    M2C_FIELD(buf, s32 *, 0x104) = ctx;
+    M2C_FIELD(buf, s32 *, 0x108) = 0;
+    memcpy(buf + 6, fname, len + 1);
+    buf[0x49] = attr;
+    buf[0x46] = ownerPerm;
+    buf[0x47] = groupPerm;
+    buf[0x48] = otherPerm;
+    return IOS_IoctlAsync(__fsFd_8056F7A8, 9, (M2C_UNK)buf, 0x4C, 0, 0, _isfsFuncCb, buf);
 }
 
 s32 ISFS_Open(const char *fname, s32 mode)
