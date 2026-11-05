@@ -15,17 +15,7 @@ inline void ListObj802945_release(void *obj) {
 inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" const f32 lbl_80574FB0;
-typedef struct Fade80294480 {
- f32 start, end; s32 max, cur;
- Fade80294480() : start(lbl_80574FB0), end(lbl_80574FB0), max(0), cur(0) {}
-} Fade80294480;
-struct FadePair93760 { Fade80294480 values[2]; FadePair93760() {} };
-static inline void InitFade93760(Fade80294480 *p) { p->start=lbl_80574FB0; p->end=lbl_80574FB0; p->max=0; p->cur=0; }
-inline void *operator new(unsigned long, void *p) { return p; }
-inline void *operator new[](unsigned long, void *p) { return p; }
-#pragma cplusplus reset
+typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
 
 static inline f32 fn_lerpCurrent54(const u8 *base) {
 const Fade80294480 *p=(const Fade80294480 *)(base+0x54);
@@ -187,7 +177,7 @@ f32 fn_80293720(void) {
 extern "C" void fn_80293970(void *);
 extern "C" void *fn_80293990(void *,s32);
 extern "C" void fn_80215630(void *,void (*)(void *),void *(*)(void *,s32),s32,s32);
-#pragma global_optimizer on
+#pragma global_optimizer off
 extern "C" M2C_UNK fn_80293760(void *arg0) {
 void fn_80293970(void *);
 void *fn_80293990(void *,s32);
