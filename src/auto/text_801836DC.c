@@ -1557,6 +1557,7 @@ extern "C" void fn_80186BEC(void *arg0) {
 
 extern "C" void fn_80186CA0(s32 arg0) {
 #pragma dont_inline on
+    typedef struct { u32 kind : 8; u32 b : 8; u32 pad : 8; u32 lo : 8; } Ent;
     void fn_80186BEC(void *);
     s32 fn_8001ED08(s32, u32);
     s32 fn_8001BB14(s32);
@@ -1567,24 +1568,19 @@ extern "C" void fn_80186CA0(s32 arg0) {
     extern void *lbl_8056FF7C;
     extern f32 lbl_80573308;
     s32 obj;
-    u32 temp;
     u32 i;
     s32 state;
     if (M2C_FIELD(arg0,u32*,4) & 0x20000000) {
         fn_80186BEC((void*)arg0);
         for (i=0;i<M2C_FIELD(arg0,u32*,0x5C);i++) {
-            temp=M2C_FIELD(arg0,u32**,0x58)[i];
-            if ((temp>>24)==4) {
-                s32 g = lbl_8056FF68;
-                if ((u8)temp==(u32)M2C_FIELD(g,s32*,0x204)) {
-                    temp=(temp>>16)&0xFF;
-                    if ((temp==0 || temp==(u32)(M2C_FIELD(g,s32*,8)+1)) && fn_8001ED08(M2C_FIELD(arg0,s32*,0x60),i)!=0) {
-                        obj=fn_8001BB14(0xD0);
-                        if(obj) obj=fn_8001A024((void*)obj,lbl_80573308);
-                        M2C_FIELD(arg0,s32**,0x54)[i]=obj;
-                        if(M2C_FIELD(arg0,s32**,0x54)[i]) fn_8001AC78((void*)M2C_FIELD(arg0,s32**,0x54)[i],M2C_FIELD(arg0,s32*,0x60),i,0,0,0);
-                    }
-                }
+            Ent temp = M2C_FIELD(arg0,Ent**,0x58)[i];
+            if (temp.kind==4 && temp.lo==(u32)M2C_FIELD(lbl_8056FF68,s32*,0x204)
+                && (temp.b==0 || temp.b==(u32)(M2C_FIELD(lbl_8056FF68,s32*,8)+1))
+                && fn_8001ED08(M2C_FIELD(arg0,s32*,0x60),i)!=0) {
+                obj=fn_8001BB14(0xD0);
+                if(obj) obj=fn_8001A024((void*)obj,lbl_80573308);
+                M2C_FIELD(arg0,s32**,0x54)[i]=obj;
+                if(M2C_FIELD(arg0,s32**,0x54)[i]) fn_8001AC78((void*)M2C_FIELD(arg0,s32**,0x54)[i],M2C_FIELD(arg0,s32*,0x60),i,0,0,0);
             }
         }
         lbl_8056FF70=M2C_FIELD(arg0,s32*,0xBC);
