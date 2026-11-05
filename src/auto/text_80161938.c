@@ -2572,7 +2572,7 @@ if(!M2C_FIELD(arg0,s32*,0x34)) return 1;
 a=M2C_FIELD(arg1,u32*,4); b=M2C_FIELD(arg1,u32*,8);
 a=(((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)));
 b=((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000));
-end=(u8*)(b+(a+(u32)arg1));
+end=(u8*)(b+((u32)arg1+a));
 M2C_FIELD(arg0,s32*,0x30)=fn_8000D7B8(M2C_FIELD(arg0,s32*,0x34)*4);
 if(M2C_FIELD(arg0,s32*,0x30)) {
 fn_8037EEDC(M2C_FIELD(arg0,s32*,0x30),0,M2C_FIELD(arg0,s32*,0x34)*4);
