@@ -737,7 +737,6 @@ s32 fn_80304B60(u32 arg0) {
     extern u32 lbl_80570518;
     extern s32 lbl_80570530;
     extern u32 lbl_80570534;
-    extern volatile u32 lbl_805704B8;
     u32 val;
 
     if (arg0 == 0x20400) {
@@ -2237,8 +2236,7 @@ s32 EXIDeselect(s32 arg0) {
         return 0;
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) &= ~4;
-    regs = (u8 *)(arg0 * 0x14);
-    regs += 0xCD000000;
+    regs = (u8 *)((u32)(arg0 * 0x14) + 0xCD000000U);
     reg = M2C_FIELD(regs, volatile u32 *, 0x6800);
     M2C_FIELD(regs, volatile u32 *, 0x6800) = reg & 0x405;
     if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
@@ -2865,11 +2863,13 @@ s32 fn_80311F50(void) {
     extern u8 lbl_805705E9;
     extern u8 lbl_80570600;
     M2C_UNK level;
+    u8 enabled;
     u32 pi;
     s32 diff;
 
     level = OSDisableInterrupts();
-    if (lbl_805705E8 != 0) {
+    enabled = lbl_805705E8;
+    if (enabled != 0) {
         pi = M2C_FIELD(__piReg, u32 *, 0x14);
         M2C_FIELD(lbl_804E6A84, u32 *, 0x18) = (pi & 0x1FFFFFE0) + 0x80000000;
         M2C_FIELD(lbl_804E6A84, u8 *, 0x20) = (pi >> 29) & 1;
@@ -2885,7 +2885,7 @@ s32 fn_80311F50(void) {
         M2C_FIELD(lbl_804E6A84, u32 *, 0x1C) = M2C_FIELD(lbl_804E6A60, u32 *, 0x1C);
         M2C_FIELD(lbl_804E6A60, u32 *, 0x18) = M2C_FIELD(lbl_804E6A84, u32 *, 0x18);
         M2C_FIELD(lbl_804E6A60, u8 *, 0x20) = M2C_FIELD(lbl_804E6A84, u8 *, 0x20);
-    } else if (lbl_805705E8 != 0) {
+    } else if (enabled != 0) {
         diff = M2C_FIELD(lbl_804E6A84, u32 *, 0x18) - M2C_FIELD(lbl_804E6A84, u32 *, 0x14);
         M2C_FIELD(lbl_804E6A84, u32 *, 0x1C) = diff;
         if (diff < 0) {
