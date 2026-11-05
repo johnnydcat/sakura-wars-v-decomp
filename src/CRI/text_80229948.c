@@ -6478,6 +6478,7 @@ M2C_UNK fn_80243EB8(s32 arg0) {
     fn_80244CD8();
 }
 
+#pragma global_optimizer off
 void fn_80243EF0(s32 arg0) {
     struct Entry { void *next; s32 unk4; s32 unk8; s32 unkC; };
     void fn_80244D04(void *);
