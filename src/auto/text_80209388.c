@@ -1036,6 +1036,7 @@ void fn_8020F200(void *arg0) {
     void *obj;
     s32 count;
     s32 a, b, c;
+    s32 ta, tb, tc;
     s32 p = fn_80095D1C(0x100D);
 
     switch (M2C_FIELD(arg0, s32 *, 0x2C0)) {
@@ -1053,27 +1054,12 @@ void fn_8020F200(void *arg0) {
             }
             M2C_FIELD(arg0, void **, 0x40) = NULL;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
-            a = M2C_FIELD(arg0, s32 *, 0x14);
-        } else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) {
-            a = (s32) M2C_FIELD(arg0, f32 *, 0x14);
-        } else {
-            a = 0;
-        }
-        if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-            b = M2C_FIELD(arg0, s32 *, 0x3C);
-        } else if (M2C_FIELD(arg0, s32 *, 0x4C) == 1) {
-            b = (s32) M2C_FIELD(arg0, f32 *, 0x3C);
-        } else {
-            b = 0;
-        }
-        if (M2C_FIELD(arg0, s32 *, 0x38) == 0) {
-            c = M2C_FIELD(arg0, s32 *, 0x28);
-        } else if (M2C_FIELD(arg0, s32 *, 0x38) == 1) {
-            c = (s32) M2C_FIELD(arg0, f32 *, 0x28);
-        } else {
-            c = 0;
-        }
+        ta = VariantInt((Variant *) ((u8 *) arg0 + 0x14));
+        tb = VariantInt((Variant *) ((u8 *) arg0 + 0x3C));
+        tc = VariantInt((Variant *) ((u8 *) arg0 + 0x28));
+        c = tc;
+        b = tb;
+        a = ta;
         fn_800944BC(p, 0x100D1002, &a, &b, &c);
         M2C_FIELD(arg0, s32 *, 0x2C0)++;
     case 1:
