@@ -7968,18 +7968,20 @@ void fn_800D2C44(void *arg0) {
     extern f32 lbl_8057206C;
     TaskFlags *flags;
     u32 i;
+    s32 next;
 
     switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
     case 0:
         flags = (TaskFlags *) ((u8 *) arg0 + 4);
-        flags->b31 = 0;
+        flags->b0 = 0;
         flags->b3 = 0;
         for (i = 0; i < 8; i++) {
             fn_8000B2C0(M2C_FIELD(arg0, s32 *, 0x64), i + 1);
         }
         fn_800D2D08(arg0);
-        M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(arg0, s32 *, 0x4C) + 1;
+        next = M2C_FIELD(arg0, s32 *, 0x4C) + 1;
         M2C_FIELD(arg0, f32 *, 0x44) = lbl_8057206C;
+        M2C_FIELD(arg0, s32 *, 0x4C) = next;
         break;
     case 1:
         fn_8000B2C0(M2C_FIELD(arg0, s32 *, 0x64), -1);
