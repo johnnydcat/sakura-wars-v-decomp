@@ -9141,9 +9141,11 @@ if(!M2C_FIELD(arg0,s8*,4)) { message=lbl_803CDF90+0x33; fn_80249918(sp8,64,lbl_8
 if((u32)arg1>3) { cb=M2C_FIELD(arg0,void (**)(s32,s32),0x28); if(cb) cb(M2C_FIELD(arg0,s32*,0x2C),-3); }
 else {
 count=M2C_FIELD(arg2,s32*,4);
-do { if(count<=0) break;
+if(count>0) {
 data=M2C_FIELD(arg2,u32*,0);
-if(!data) break;
+if(data) goto append;
+return;
+append:
 prev=0; link=(void**)((u8*)arg0+arg1*4+0x18);
 while((next=*link)!=0) { prev=next; link=(void**)next; }
 if((s32)M2C_FIELD(arg0,u8*,5)==1 && prev) {
@@ -9161,7 +9163,7 @@ M2C_FIELD(node,s32*,8)=address;
 M2C_FIELD(node,s32*,0xC)=length;
 *link=node;
 }
-} while(0);
+}
 }
 }
 #pragma global_optimizer reset
@@ -9511,6 +9513,27 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         HookCallback_Invoke(&state->callbacks[1]);
     }
 }
+
+#pragma use_lmw_stmw on
+M2C_UNK fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    extern const u8 lbl_803CE0E0[440];
+    HookState *state = &lbl_80460E38;
+    struct HookSlot *slot;
+
+    if ((u32)arg1 > 5) {
+        HookReportSlot(state, lbl_803CE0E0 + 0xE9);
+    } else if ((u32)arg0 > 7) {
+        HookReportSlot(state, lbl_803CE0E0 + 0x10B);
+    } else {
+        slot = &state->slots[arg0][arg1];
+        if (slot->fn != 0) HookReportSlot(state, lbl_803CE0E0 + 0x131);
+        slot->fn = (s32 (*)(s32))arg2;
+        slot->arg = arg3;
+        if (arg4 != 0) slot->unk8 = arg4;
+        else slot->unk8 = (s32)(lbl_803CE0E0 + 0x6D);
+    }
+}
+#pragma use_lmw_stmw reset
 
 #pragma push
 #pragma global_optimizer off
@@ -14896,7 +14919,7 @@ s32 fn_802598CC(s32 arg0, void *arg1) {
 s32 fn_80259A68(void);
 void fn_80286564(void *,s32,u32);
 void fn_8026C190(void *,const void *,u32);
-void fn_8025B0C0(s32);
+void fn_8025B0C0();
 void fn_80255570(s32);
 void fn_8025DE08(void);
 void fn_80259B20(void);
@@ -14929,7 +14952,7 @@ fn_80257B20();
 fn_802580C8();
 fn_80257C70();
 fn_8026B0A4();
-fn_8025B0C0((s32)(work+0x1230));
+fn_8025B0C0((s32)(work+0x1230),(s32)work);
 fn_80255570((s32)work);
 fn_8025DE08();
 fn_80255950((s32)work);
@@ -15269,44 +15292,72 @@ void fn_8025BEC4(void) {
 
 #pragma use_lmw_stmw on
 s32 fn_8025C3FC(void *arg0) {
- s16 *p=arg0; int i;
- *p++=0;
- *p++=0;
- *p++=-6391;
- *p++=-9463;
- *p++=-1271;
- *p++=-2295;
- *p++=-4343;
- *p++=-8439;
- for(i=0;i<2;i++) *p++=-17912;
- for(i=0;i<2;i++) *p++=-18936;
- for(i=0;i<2;i++) *p++=-20984;
- for(i=0;i<2;i++) *p++=-25080;
- for(i=0;i<2;i++) *p++=30984;
- for(i=0;i<2;i++) *p++=29960;
- for(i=0;i<2;i++) *p++=27912;
- for(i=0;i<2;i++) *p++=23816;
- for(i=0;i<2;i++) *p++=-23032;
- for(i=0;i<2;i++) *p++=-26104;
- for(i=0;i<2;i++) *p++=25864;
- for(i=0;i<2;i++) *p++=22792;
- for(i=0;i<2;i++) *p++=-5368;
- for(i=0;i<2;i++) *p++=-10488;
- for(i=0;i<2;i++) *p++=-3320;
- for(i=0;i<2;i++) *p++=-12536;
- for(i=0;i<2;i++) *p++=-22008;
- for(i=0;i<2;i++) *p++=-27128;
- for(i=0;i<2;i++) *p++=-19960;
- for(i=0;i<2;i++) *p++=-29176;
- for(i=0;i<2;i++) *p++=26888;
- for(i=0;i<2;i++) *p++=21768;
- for(i=0;i<2;i++) *p++=28936;
- for(i=0;i<2;i++) *p++=19720;
- for(i=0;i<2;i++) *p++=-7416;
- for(i=0;i<2;i++) *p++=-11512;
- for(i=0;i<2;i++) *p++=-13560;
- for(i=0;i<2;i++) *p++=-14584;
- return (s32)p;
+ s16 *p=arg0;
+ p[0]=0;
+ p[1]=0;
+ p[2]=-6391;
+ p[3]=-9463;
+ p[4]=-1271;
+ p[5]=-2295;
+ p[6]=-4343;
+ p[7]=-8439;
+ p[8]=-17912;
+ p[9]=-17912;
+ p[10]=-18936;
+ p[11]=-18936;
+ p[12]=-20984;
+ p[13]=-20984;
+ p[14]=-25080;
+ p[15]=-25080;
+ p[16]=30984;
+ p[17]=30984;
+ p[18]=29960;
+ p[19]=29960;
+ p[20]=27912;
+ p[21]=27912;
+ p[22]=23816;
+ p[23]=23816;
+ p[24]=-23032;
+ p[25]=-23032;
+ p[26]=-26104;
+ p[27]=-26104;
+ p[28]=25864;
+ p[29]=25864;
+ p[30]=22792;
+ p[31]=22792;
+ p[32]=-5368;
+ p[33]=-5368;
+ p[34]=-10488;
+ p[35]=-10488;
+ p[36]=-3320;
+ p[37]=-3320;
+ p[38]=-12536;
+ p[39]=-12536;
+ p[40]=-22008;
+ p[41]=-22008;
+ p[42]=-27128;
+ p[43]=-27128;
+ p[44]=-19960;
+ p[45]=-19960;
+ p[46]=-29176;
+ p[47]=-29176;
+ p[48]=26888;
+ p[49]=26888;
+ p[50]=21768;
+ p[51]=21768;
+ p[52]=28936;
+ p[53]=28936;
+ p[54]=19720;
+ p[55]=19720;
+ p[56]=-7416;
+ p[57]=-7416;
+ p[58]=-11512;
+ p[59]=-11512;
+ p[60]=-13560;
+ p[61]=-13560;
+ p[62]=-14584;
+ p[63]=-14584;
+ return (s32)(p+64);
 }
 #pragma use_lmw_stmw reset
 
