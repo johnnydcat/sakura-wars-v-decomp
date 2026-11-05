@@ -8332,6 +8332,23 @@ s32 fn_800CE9BC(void *arg0) {
 }
 
 #pragma cplusplus on
+extern "C" M2C_UNK fn_800CE9D4(void *arg0) {
+    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x64), M2C_FIELD(arg0, s32 *, 0x68) + 1, 1, 2);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x64), M2C_FIELD(arg0, s32 *, 0x68) + 0xB, 1, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x64), M2C_FIELD(arg0, s32 *, 0x68) + 0xC, 1, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x64), M2C_FIELD(arg0, s32 *, 0x68) + 0x15, 1, 2);
+    M2C_FIELD(arg0, VEntry **, 0x64)->v03(0x1F, 1);
+    if (M2C_FIELD(arg0, s32 *, 0x68) != 5) {
+        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x64), 0x1F, 0, 0);
+    } else {
+        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x64), 0x1F, 0, 0x1E);
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800CEFAC(void *arg0) {
     s32 i;
 
