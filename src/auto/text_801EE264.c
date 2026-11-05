@@ -1937,7 +1937,7 @@ void fn_801F65D0(void *arg0) {
 }
 
 void fn_801F6DBC(void *arg0,f32 *arg1) {
-M2C_UNK fn_801F6B6C(void*,f32*);s32 fn_801F616C(void*,f32*);
+void fn_801F6B6C(void*,f32*);s32 fn_801F616C(void*,f32*);
 M2C_UNK fn_803A12B0(s32,f32);M2C_UNK fn_803A1010();M2C_UNK fn_803A1100(f32*,f32*);f32 fn_803A1194(void*);
 extern const f32 lbl_8057449C,lbl_80574488;
 f32 z[4]; f32 x[4];
@@ -2119,6 +2119,40 @@ void fn_801F7ACC(void *arg0, s32 arg1) {
 
 void fn_801F7AD4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x90) = arg1;
+}
+
+void fn_801F7FE8(void *arg0){
+ s32 fn_801E7ABC(s32);
+ M2C_UNK fn_803A1240(f32*,f32*,s32);
+ f32 fn_80377728(void*,void*);
+ f32 fn_803A10FC(f32*,f32*);
+ extern const f32 lbl_803C7AF8[];
+ extern const f32 lbl_80574578,lbl_8057457C,lbl_805745A0,lbl_805745A4;
+ f32 a[4],b[4],c[4]; f32 best,dist; s32 mode,n,i; const f32 *p,*entry;
+ mode=fn_801E7ABC(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s32*,0x34));
+ best=lbl_805745A0;
+ if(mode==0){p=lbl_803C7AF8+0x10/4;n=14;}
+ else if(mode==1){p=lbl_803C7AF8+0x240/4;n=15;}
+ else if(mode==2){p=lbl_803C7AF8+0x498/4;n=16;}
+ else if(mode==3){p=lbl_803C7AF8+0x718/4;n=20;}
+ else if(mode==4){p=lbl_803C7AF8+0xA38/4;n=18;}
+ else if(mode==5){p=lbl_803C7AF8+0xD08/4;n=19;}
+ else{M2C_FIELD(arg0,u32*,4)|=0x40000000;return;}
+ entry=p+M2C_FIELD(arg0,s32*,0x60)*10;
+ c[2]=entry[1];c[0]=entry[0];c[1]=lbl_80574578;c[3]=lbl_8057457C;
+ fn_803A1240(a,c,(s32)arg0+0x3C);
+ for(i=0;i<n;i++,p+=10){
+ b[0]=p[0];b[1]=lbl_80574578;b[2]=p[1];b[3]=lbl_8057457C;
+ fn_803A1240(c,b,(s32)arg0+0x3C);
+ dist=fn_80377728((u8*)arg0+0x3C,b);
+ if(fn_803A10FC(a,c)>=lbl_805745A4 && dist<best){best=dist;M2C_FIELD(arg0,s32*,0x68)=i;}
+ }
+ switch(mode){
+ case 3:if(M2C_FIELD(arg0,s32*,0x60)!=7 && M2C_FIELD(arg0,s32*,0x68)==13)M2C_FIELD(arg0,s32*,0x68)=11;break;
+ case 5:if(M2C_FIELD(arg0,s32*,0x60)==17 && (u32)(M2C_FIELD(arg0,s32*,0x68)-4)<=1)M2C_FIELD(arg0,s32*,0x68)=3;break;
+ }
+ M2C_FIELD(arg0,s32*,0x6C)=M2C_FIELD(arg0,s32*,0x68);
+ M2C_FIELD(arg0,s32*,0x70)=M2C_FIELD(arg0,s32*,0x68);
 }
 
 void fn_801F8238(void *arg0) {
