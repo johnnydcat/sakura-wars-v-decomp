@@ -107,19 +107,6 @@ static inline void StrRef_release(void **self) {
     }
 }
 
-static inline s32 GetVariantValue(void *arg0, s32 typeOff, s32 valOff) {
-    s32 value;
-
-    if (M2C_FIELD(arg0, s32 *, typeOff) == 0) {
-        value = M2C_FIELD(arg0, s32 *, valOff);
-    } else if (M2C_FIELD(arg0, s32 *, typeOff) == 1) {
-        value = (s32) M2C_FIELD(arg0, f32 *, valOff);
-    } else {
-        value = 0;
-    }
-    return value;
-}
-
 void fn_80098F00(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -673,7 +660,7 @@ M2C_UNK fn_8009A2A0(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     M2C_UNK fn_803ACC50(void *);
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     extern const u8 lbl_803B8A28[];
-    void *temp;
+    A2A0Node *temp;
     void *obj;
     s32 count;
     s32 len;
@@ -684,13 +671,13 @@ M2C_UNK fn_8009A2A0(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
         fn_8000ED4C((const char *) lbl_803B8A28, arg2);
         return 0;
     }
-    temp = fn_8000D760(0x10);
+    temp = (A2A0Node *) fn_8000D760(0x10);
     if (temp != NULL) {
-        M2C_FIELD(temp, s32 *, 8) = 0;
+        temp->unk8 = NULL;
     }
-    M2C_FIELD(temp, s32 *, 0) = arg2;
-    M2C_FIELD(temp, s32 *, 4) = arg1;
-    obj = M2C_FIELD(temp, void **, 8);
+    temp->unk0 = arg2;
+    temp->unk4 = arg1;
+    obj = temp->unk8;
     if (obj != NULL) {
         count = M2C_FIELD(obj, s32 *, 8) - 1;
         M2C_FIELD(obj, s32 *, 8) = count;
@@ -701,15 +688,15 @@ M2C_UNK fn_8009A2A0(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     if ((arg3 != NULL) && ((s8) *arg3 != 0)) {
         len = strlen((const char *) arg3);
         if ((arg3 == NULL) || (len <= 0)) {
-            M2C_FIELD(temp, void **, 8) = NULL;
+            temp->unk8 = NULL;
         } else {
-            M2C_FIELD(temp, void **, 8) = (void *) fn_803ACD98((u8 *) temp + 8, (const char *) arg3, len, 0);
+            temp->unk8 = (void *) fn_803ACD98((u8 *) &temp->unk8, (const char *) arg3, len, 0);
         }
     } else {
-        M2C_FIELD(temp, void **, 8) = NULL;
+        temp->unk8 = NULL;
     }
-    fn_803ACC50((u8 *) ((s32 *) temp + 2));
-    M2C_FIELD(temp, void **, 0xC) = M2C_FIELD(arg0, void **, 0x34);
+    fn_803ACC50((u8 *) &temp->unk8);
+    temp->unkC = M2C_FIELD(arg0, s32 *, 0x34);
     M2C_FIELD(arg0, void **, 0x34) = temp;
     return arg2;
 }
@@ -2210,7 +2197,6 @@ void fn_800A0934(void *arg0) {
 
 #pragma global_optimizer off
 void fn_800A09F0(void *arg0) {
-#pragma global_optimizer off
 extern const f32 lbl_80571B90;
 Variant v,v2; void *obj; s32 count; f32 value; s32 iv;
 if(M2C_FIELD(arg0,s32*,0x24)==1) {
@@ -2228,7 +2214,6 @@ M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&v2);
 if(&v2.obj != NULL) { obj=v2.obj; if(obj != NULL) { count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count; if(count==0) fn_8037D0E8(obj,0); } }
 }
-#pragma global_optimizer reset
 }
 
 #pragma global_optimizer off
