@@ -8043,7 +8043,7 @@ if(M2C_FIELD(arg0,f32**,0xA4)[arg2]<M2C_FIELD(arg1,f32*,0x1C))goto fail;
 M2C_FIELD(arg0,f32**,0xA4)[arg2]-=M2C_FIELD(arg1,f32*,0x1C);
 if(!(M2C_FIELD(arg0,u32*,0x9C)&8))goto fail;
 if(!(M2C_FIELD(arg1,f32*,0x20)<lbl_80570F98)){
-if(M2C_FIELD(arg0,f32*,0x68)-M2C_FIELD(arg1,f32*,0x14)>=M2C_FIELD(arg1,f32*,0x20))goto fail;
+if(!(M2C_FIELD(arg0,f32*,0x68)-M2C_FIELD(arg1,f32*,0x14)<M2C_FIELD(arg1,f32*,0x20)))goto fail;
 }
 if(fn_8039E128(lbl_80570F9C)<M2C_FIELD(arg1,f32*,0x24))goto success;
 goto fail;
@@ -8057,7 +8057,7 @@ if(M2C_FIELD(arg3,f32*,0xB0)<M2C_FIELD(arg1,f32*,0x1C))goto fail;
 M2C_FIELD(arg3,f32*,0xB0)-=M2C_FIELD(arg1,f32*,0x1C);
 if(!(M2C_FIELD(arg0,u32*,0x9C)&8))goto fail;
 if(!(M2C_FIELD(arg1,f32*,0x20)<lbl_80570F98)){
-if(M2C_FIELD(arg3,f32*,0xAC)-M2C_FIELD(arg1,f32*,0x14)>=M2C_FIELD(arg1,f32*,0x20))goto fail;
+if(!(M2C_FIELD(arg3,f32*,0xAC)-M2C_FIELD(arg1,f32*,0x14)<M2C_FIELD(arg1,f32*,0x20)))goto fail;
 }
 if(fn_8039E128(lbl_80570F9C)<M2C_FIELD(arg1,f32*,0x24))goto success;
 }
@@ -8340,7 +8340,7 @@ fn_80379EB8(lbl_803B7808+0x39);
 fn_80379EB8(lbl_803B7808+0x75,0x131F0C6,1);
 report=M2C_FIELD(arg0,u32 *,0x10);
 swapped=report<<24;
-swapped=(swapped&~0xFF0000)|((report<<8)&0xFF0000);
+swapped=swapped|((report<<8)&0xFF0000);
 swapped=(swapped&~0xFF00)|((report>>8)&0xFF00);
 swapped=(swapped&~0xFF)|(report>>24);
 fn_80379EB8(lbl_803B7808+0x9A,swapped/100,swapped%100);
