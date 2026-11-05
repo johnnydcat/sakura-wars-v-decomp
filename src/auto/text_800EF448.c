@@ -6233,6 +6233,35 @@ void fn_80104554(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+s32 fn_801045C4(f32 *arg0) {
+    M2C_UNK fn_803A1018(f32 *, f32 *, f32 *);
+    f32 fn_803A10FC(f32 *, f32 *);
+    f32 fn_8039DF20(f32);
+    f32 fn_80293440(f32);
+    extern const f32 lbl_80572618;
+    extern const f32 lbl_80572624;
+    extern const f32 lbl_8057261C;
+    extern const f32 lbl_80572620;
+    extern const UnkVec4_1045 lbl_803BC978;
+    f32 cross[4];
+    UnkVec4_1045 v;
+    f32 dot;
+    s32 angle;
+
+    v = lbl_803BC978;
+    fn_803A1018(cross, (f32 *)&v, arg0);
+    dot = fn_803A10FC((f32 *)&v, arg0);
+    if (dot < lbl_80572618) {
+        angle = (s32) (lbl_80572620 * (lbl_8057261C * fn_80293440(-dot / fn_8039DF20(-dot * dot + lbl_80572618)))) + 0x3FFF;
+    } else {
+        return 0;
+    }
+    if (cross[1] < lbl_80572624) {
+        angle = -angle;
+    }
+    return angle;
+}
+
 extern u8 lbl_803FAAC0[];
 void *fn_801046A4(void *arg0) {
     M2C_UNK fn_801A3E10();
@@ -20211,6 +20240,37 @@ void *fn_801407F4(void *arg0) {
         *(s32 *)((char *)arg0 + 0xB0) |= 4;
     }
     return arg0;
+}
+
+M2C_UNK fn_80140850(void *arg0, s32 arg1) {
+    M2C_UNK fn_801BC2B8();
+    extern s32 lbl_8056FFBC;
+    s32 count;
+    s32 i;
+    void **list;
+
+    fn_801BC2B8(arg0, arg1);
+    switch (arg1) {
+    case 12:
+        if (M2C_FIELD(arg0, s32 *, 0x94) == 0x4E3F) {
+            count = M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0);
+            list = (void **) (lbl_8056FFBC + 0xBB4);
+            for (i = 0; i < count; i++) {
+                if (M2C_FIELD(list[i], u32 *, 0x90) == M2C_FIELD(arg0, u32 *, 0x90)) {
+                    M2C_FIELD(arg0, u32 *, 0xB0) &= ~4;
+                    M2C_FIELD(arg0, u32 *, 0x4) |= 1;
+                    break;
+                }
+            }
+        }
+        break;
+    case 13:
+        if (M2C_FIELD(arg0, s32 *, 0x94) == 0x4E3F && (M2C_FIELD(arg0, u32 *, 0x4) & 1)) {
+            M2C_FIELD(arg0, u32 *, 0xB0) |= 4;
+            M2C_FIELD(arg0, u32 *, 0x4) &= ~1;
+        }
+        break;
+    }
 }
 
 s32 fn_8014092C(void) {
