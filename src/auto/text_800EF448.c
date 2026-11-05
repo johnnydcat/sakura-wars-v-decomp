@@ -7584,13 +7584,7 @@ void fn_80103C40(void *arg0) {
     s32 value;
 
     fn_803ABC68(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x90) != 0) {
-        return;
-    }
-    switch (M2C_FIELD(arg0, u32 *, 0x60)) {
-    case 4:
-        break;
-    default:
+    if (M2C_FIELD(arg0, s32 *, 0x90) != 0 || M2C_FIELD(arg0, u32 *, 0x60) != 4) {
         return;
     }
     if (fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 0x1A) == 0) {
@@ -12758,7 +12752,7 @@ void *fn_80112A04(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 M2C_UNK fn_8018C9F0();
 void fn_80112F6C(void *);
 extern u8 lbl_803FC468[];
-void *p; s16 value; s16 size; s16 rem; s16 pad; s16 count;
+void *p; s32 pad; s16 rem; s16 size; s16 value; s16 count;
 fn_8018C9F0(arg0,arg1,arg2,arg3,arg4);
 M2C_FIELD(arg0,void**,0x10)=lbl_803FC468;
 M2C_FIELD(arg0,void**,0x34)=lbl_803FC468+0x38;
@@ -12766,7 +12760,10 @@ M2C_FIELD(arg0,s32*,0x8C)=0;
 p=M2C_FIELD(arg0,void**,0x4C);
 size=M2C_FIELD(p,s16*,0x7E);
 value=M2C_FIELD(p,s16*,0x7C);
-count=RoundUpDiv(value,size);
+pad=size;
+rem=value%size;
+if(rem) pad=rem;
+count=(s16)(value+(size-pad))/size;
 M2C_FIELD(arg0,s32*,0x88)=count;
 if(count>5) M2C_FIELD(arg0,s32*,0x88)=5;
 p=M2C_FIELD(arg0,void**,0x4C);
