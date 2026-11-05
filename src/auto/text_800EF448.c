@@ -8507,6 +8507,53 @@ s32 fn_8010B9B8(void *arg0, s32 *arg1) {
     return 4;
 }
 
+s32 fn_8010BA78(void *arg0) {
+    extern s32 lbl_8056FFBC;
+    s32 fn_801CC084(s32);
+    u32 fn_800B4718(void *);
+    void *obj;
+    void *mgr;
+    u32 count;
+    s32 used;
+    void **first;
+    void **p;
+    s32 id;
+    s32 flag;
+    s32 limit;
+    u32 i;
+    first = M2C_FIELD(lbl_8056FFBC, void ***, 0xD40);
+    if (first != NULL) {
+        obj = *first;
+    } else {
+        obj = NULL;
+    }
+    flag = fn_801CC084(M2C_FIELD(obj, s32 *, 0x94)) == 0;
+    if (!flag) {
+        return 0;
+    }
+    id = M2C_FIELD(obj, s32 *, 0x94);
+    if (id == 1 || id == 7) {
+        return 0;
+    }
+    if (M2C_FIELD(obj, u32 *, 0xAC) & 4) {
+        return 0;
+    }
+    mgr = (void *)lbl_8056FFBC;
+    used = 0;
+    count = M2C_FIELD(mgr, u32 *, 0x3B4);
+    limit = fn_800B4718((u8 *)M2C_FIELD(arg0, void **, 0x238) + 0x7AC);
+    p = (void **)((u8 *)mgr + 0x228);
+    for (i = 0; i < count; i++, p++) {
+        if (M2C_FIELD(*p, u32 *, 0xAC) & 4) {
+            used++;
+            if (used >= limit) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
 extern u8 lbl_803FB920[];
 void *fn_8010BB70(void *arg0) {
     M2C_UNK fn_8018C9F0();
