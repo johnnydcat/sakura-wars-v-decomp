@@ -1484,7 +1484,7 @@ extern "C" void fn_80167E58(void *arg0) {
     ((VSlot1 *) ((u8 *) arg0 + 0x34))->slot1(0x71);
 }
 
-s32 fn_801680F0(void *arg0) {
+extern "C" s32 fn_801680F0(void *arg0) {
     void fn_8019E74C(void *, void *);
     M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
     M2C_UNK fn_801C0A04(s32,s32);
