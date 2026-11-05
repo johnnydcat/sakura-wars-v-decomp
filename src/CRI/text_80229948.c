@@ -22934,7 +22934,7 @@ s32 enabled=1;
 s32 state=M2C_FIELD(arg0,s32*,0x34);
 if(state==100) enabled=0;
 else if(state==arg2) {
-switch(arg2) { case 4: case 5: case 1: case 21: enabled=0; break; case 2: if(fn_80287E18(M2C_FIELD(arg0,void**,0x30))!=1) enabled=0; break; }
+switch(arg2) { case 2: if(fn_80287E18(M2C_FIELD(arg0,void**,0x30))!=1) enabled=0; break; case 4: case 5: case 1: case 21: enabled=0; break; }
 }
 if(enabled==1) {
 M2C_FIELD(arg0,s32*,0x34)=arg2;
