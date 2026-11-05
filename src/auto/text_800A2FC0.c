@@ -2402,11 +2402,11 @@ extern "C" void fn_800AE0E4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x124) = -1;
 }
 
+#pragma cplusplus reset
+
 void *fn_800AE3C4(void *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
     return arg0;
 }
-
-#pragma cplusplus reset
 
 void *fn_800AE494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_800177E8(void *, s32);
