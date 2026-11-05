@@ -11928,8 +11928,8 @@ extern "C" s32 fn_800C4D7C(void *arg0) {
 s32 fn_800C4E24(void *arg0) {
     s32 fn_800C5074();
     s32 fn_800C507C(void *);
-    u32 i;
     s32 off;
+    u32 i;
 
     if (M2C_FIELD(arg0, void **, 0x18) != NULL) {
         M2C_FIELD(arg0, void **, 0x18) = (u8 *) M2C_FIELD(arg0, void **, 0x18) + (s32) arg0;
@@ -22719,6 +22719,7 @@ M2C_FIELD(arg0,u32*,4)|=0x20000000;
 M2C_FIELD(arg0,s32*,0x34)++;
 }
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus reset
 
