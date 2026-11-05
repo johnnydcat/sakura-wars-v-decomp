@@ -6873,19 +6873,20 @@ s32 fn_8019D96C(void) {
     used = size + ((lbl_80405FA0[1] + 0x3F) & ~0x3F);
     if (used > lbl_8056FFA4 + lbl_8056FFAC) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x26);
-        fn_8000ECA8(lbl_803C2668 + 0x73);
-        return 0;
+        goto fail;
     }
     lbl_80405FA0[2] = used;
     used += (lbl_80405FA0[3] + 0x3F) & ~0x3F;
     if (used > lbl_8056FFA4 + lbl_8056FFAC) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x26);
-        fn_8000ECA8(lbl_803C2668 + 0x73);
-        return 0;
+        goto fail;
     }
     lbl_8056FFA8 = used;
     fn_8000ECA8(lbl_803C2668 + 0x5B);
     return 1;
+fail:
+    fn_8000ECA8(lbl_803C2668 + 0x73);
+    return 0;
 #pragma pop
 }
 void fn_8019DB58(void) {
@@ -10848,10 +10849,10 @@ void *fn_801A9248(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     for (i = 0; i < 99; i++) {
-        ((s32 *) ((u8 *) arg0 + 0x50))[i] = 0;
-        ((s32 *) ((u8 *) arg0 + 0x1E8))[i] = 0;
-        ((s32 *) ((u8 *) arg0 + 0x378))[i] = 0;
-        ((s32 *) ((u8 *) arg0 + 0x50C))[i] = 0;
+        M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x50) = 0;
+        M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x1E8) = 0;
+        M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x378) = 0;
+        M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x50C) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0x1E0) = 0;
     M2C_FIELD(arg0, s32 *, 0x1E4) = 0;
@@ -16427,14 +16428,14 @@ extern const char lbl_803C4670[];
 extern u8 lbl_8044AF00[];
 extern void *lbl_8056FFBC;
 extern s32 lbl_8056FF68;
-s32 first;
+bool first;
 u32 i,count;
-s32 mode;
-void *obj;
 s32 off;
+void *obj;
+s32 mode;
 fn_801C319C(arg0);
 mode=fn_8019F8C0((void*)((s32)arg0+0x34));
-first=1;
+first=true;
 for(;;) {
 count=M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x4E0);
 for(i=0,off=0;i<count;off+=4,i++) {
@@ -16466,7 +16467,7 @@ fn_801C319C(arg0);
 fn_801C2FA8(arg0,M2C_FIELD(obj,s32*,0x90),1);
 return;
 }
-if(first){first=0;fn_801C319C(arg0);}else break;
+if(first){first=false;fn_801C319C(arg0);}else break;
 }
 fn_8000ED4C((char*)lbl_803C4670+0x19E);
 }
