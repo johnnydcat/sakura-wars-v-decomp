@@ -22505,6 +22505,19 @@ s32 fn_802824F0(u8 *arg0, s32 arg1) {
  return value;
 }
 
+u64 fn_802825C0(void *arg0, s32 arg1) {
+    u64 value;
+    u8 *p;
+    s32 i;
+
+    value = 0;
+    p = arg0;
+    for (i = 0; i < arg1; i++) {
+        value = (value << 8) | p[i];
+    }
+    return value;
+}
+
 s32 fn_80285C40(void *arg0, s32 arg1, s32 *arg2) {
     void *fn_8028507C(void *, s32);
     s32 fn_802824F0();
