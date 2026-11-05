@@ -6668,7 +6668,7 @@ if(p) { p->v11(); M2C_FIELD(arg0,void**,0x68)=0; }
 owned=M2C_FIELD(arg0,DelObj**,0x78);
 if(owned) { delete owned; M2C_FIELD(arg0,void**,0x78)=0; }
 lbl_8044AE00[0]=0;
-((void (*)(void))fn_8019DB58)();
+fn_8019DB58();
 }
 #pragma cplusplus reset
 
