@@ -1,7 +1,7 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 #pragma cplusplus on
-class HashCache { public: u8 pad[16]; virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 load(u32, u32, u32); };
+class HashCache { public: u8 pad[16]; virtual void v0(); virtual s32 load(u32, u32, u32); };
 #pragma cplusplus reset
 #pragma cplusplus on
 class StreamTarget;
@@ -865,28 +865,30 @@ void fn_803680E0(void *arg0, s32 *arg1) {
     fn_803677D4(arg1[0] - 4, arg1[1] - 4, -1, arg1[2], arg1[3], M2C_FIELD(arg0, s32 *, 0x20C));
 }
 
-void fn_80368424(void *arg0, s32 x, s32 arg2, s32 *rect) {
+void fn_80368424(void *object, s32 x, s32 arg2, s32 *rect) {
 void *fn_80372FA8(void);
 M2C_UNK fn_8039F0F0(void *, ...);
 extern u8 lbl_803D89E0[];
 extern u32 lbl_805709D0;
 s32 y=arg2;
-s32 size=M2C_FIELD(arg0,s32 *,0x204);
-s32 indent;
+void *arg0=object;
+u8 *messages=lbl_803D89E0;
 void *info;
+s32 indent;
+s32 size=M2C_FIELD(arg0,s32 *,0x204);
 rect[0]=x;rect[1]=y;rect[2]=size*24;rect[3]=size*4;
 info=fn_80372FA8();
 indent=M2C_FIELD(arg0,s32 *,0x204)*4;
-fn_8039F0F0(lbl_803D89E0+0xD9,(f32)x,(f32)y);
+fn_8039F0F0(messages+0xD9,(f32)x,(f32)y);
 indent=x+indent;
 y+=M2C_FIELD(arg0,s32 *,0x204);
-fn_8039F0F0(lbl_803D89E0+0xE9,(f32)indent,(f32)y,lbl_805709D0);
+fn_8039F0F0(messages+0xE9,(f32)indent,(f32)y,lbl_805709D0);
 size=M2C_FIELD(arg0,s32 *,0x204);
 y+=size;
-fn_8039F0F0(lbl_803D89E0+0xFB,(f32)indent,(f32)y,size,M2C_FIELD(info,u32 *,0),M2C_FIELD(info,u32 *,4));
+fn_8039F0F0(messages+0xFB,(f32)indent,(f32)y,size,M2C_FIELD(info,u32 *,0),M2C_FIELD(info,u32 *,4));
 size=M2C_FIELD(arg0,s32 *,0x204);
 y+=size;
-fn_8039F0F0(lbl_803D89E0+0x10D,(f32)indent,(f32)y,size,M2C_FIELD(info,u32 *,0x18),M2C_FIELD(info,u32 *,0x1C));
+fn_8039F0F0(messages+0x10D,(f32)indent,(f32)y,size,M2C_FIELD(info,u32 *,0x18),M2C_FIELD(info,u32 *,0x1C));
 }
 
 #pragma dont_inline reset
@@ -5775,8 +5777,8 @@ s32 fn_80374204(void *arg0,void *arg1,void *arg2) {
 s32 fn_80374378(void *arg0) {
     s32 fn_803983B8(void *);
     s32 fn_803983C0(void *);
-    s32 temp_r29;
     s32 temp_r30;
+    s32 temp_r29;
     void *p;
     DisplayObj *obj;
 
