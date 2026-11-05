@@ -112,11 +112,13 @@ else if(M2C_FIELD(arg0,s32*,0x24)==1) x=(s32)M2C_FIELD(arg0,f32*,0x14);
 else x=0;
 if(x!=0) {a.obj=0;a.value.i=0;a.type=0; M2C_FIELD(arg0,u16*,0x2bc)|=0x80;fn_8009AE54((s32)arg0+0x29c,&a);if(&a.obj!=NULL) { obj=a.obj; if(obj) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0) fn_8037D0E8(obj,0);}}return;}
 t=fn_800A6B68(2,1);
-x=VariantInt((Variant*)((u8*)arg0+0x14));
+if(M2C_FIELD(arg0,s32*,0x24)==0) x=M2C_FIELD(arg0,s32*,0x14);
+else if(M2C_FIELD(arg0,s32*,0x24)==1) x=(s32)M2C_FIELD(arg0,f32*,0x14);
+else x=0;
 if(t.type==0) value=(f32)t.value.i;
 else if(t.type==1) value=t.value.f;
 else value=lbl_80574948;
-n=x;f=value;
+f=value;n=x;
 fn_8009442C(p,0x10001001,&n,(s32*)&f);
 if(&t.obj!=NULL) { obj=t.obj; if(obj) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0) fn_8037D0E8(obj,0);}}
 M2C_FIELD(arg0,s32*,0x2c0)++;
