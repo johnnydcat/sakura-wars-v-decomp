@@ -3984,6 +3984,55 @@ void fn_8039740C(void *arg0, s32 arg1) {
     fn_80396C7C(arg0);
 }
 
+M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    void fn_8039EBFC();
+    void fn_8039740C(void *, s32);
+    void fn_80396D54(void *);
+    void fn_80396D58(void *);
+    void fn_80396D90(void *);
+    void fn_80396CB8(f32 *, f32, f32);
+    void fn_80396CBC(void *, f32);
+    void fn_80396D00(void *, f32, f32);
+    s32 fn_803A0DFC(const f32 *);
+    u32 fn_803A0E70(u32, u32);
+    void *out;
+
+    if (arg4 > 0) {
+        fn_8039740C((void *)arg0, arg5);
+    }
+    out = (void *)arg0;
+    while (arg4 > 0) {
+        fn_8039EBFC(out, (u8 *)arg0 + M2C_FIELD(arg2, s32 *, 8) * 0xA0, 0xA0);
+        if (!(M2C_FIELD(arg3, u32 *, 0) & 0x08000000)) {
+            fn_80396D54(out);
+        }
+        if (!(M2C_FIELD(arg3, u32 *, 0) & 0x10000000)) {
+            fn_80396D58(out);
+        }
+        if (!(M2C_FIELD(arg3, u32 *, 0) & 0x20000000)) {
+            fn_80396D90(out);
+        }
+        if (!(M2C_FIELD(arg3, u32 *, 0) & 0x80000000)) {
+            M2C_FIELD(out, s32 *, 0x94) = 0;
+        }
+        if (!(M2C_FIELD(arg3, u32 *, 0) & 0x40000000)) {
+            M2C_FIELD(out, s32 *, 0x90) = fn_803A0DFC((const f32 *)arg5);
+        }
+        fn_80396CB8((f32 *)out, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4));
+        fn_80396CBC(out, M2C_FIELD(arg1, f32 *, 8));
+        fn_80396D00(out, M2C_FIELD(arg1, f32 *, 0xC), M2C_FIELD(arg1, f32 *, 0x10));
+        M2C_FIELD(out, u32 *, 0x94) |= M2C_FIELD(arg1, u32 *, 0x18);
+        M2C_FIELD(out, u32 *, 0x90) = fn_803A0E70(M2C_FIELD(out, u32 *, 0x90), M2C_FIELD(arg1, u32 *, 0x14));
+        arg3 += 4;
+        arg4--;
+        M2C_FIELD(out, s32 *, 0x9C) = arg2;
+        arg2 += 0x20;
+        M2C_FIELD(out, s32 *, 0x98) = arg1;
+        out = (u8 *)out + 0xA0;
+        arg1 += 0x40;
+    }
+}
+
 void fn_8039759C(void *arg0, const f32 *arg1) {
     void fn_8039EB40(void *arg0, const void *arg1);
     extern const f32 lbl_80575A10;
