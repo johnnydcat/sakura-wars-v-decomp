@@ -404,10 +404,10 @@ u32 fn_80099B90(s32);
 #pragma pop
 void *tmp;
 u32 id;
-void *entry;
-void *name;
-s32 step;
 s32 empty;
+s32 step;
+void *name;
+void *entry;
 fn_80099AA4(&tmp,arg1);
 id=fn_80099B90(arg1);
 entry=*arg0;
@@ -2232,7 +2232,7 @@ void fn_800A0934(void *arg0) {
 #pragma global_optimizer off
 void fn_800A09F0(void *arg0) {
 extern const f32 lbl_80571B90;
-Variant v,v2; void *obj; s32 count; f32 value; s32 iv;
+Variant v,v2; Variant *p; void *obj; s32 count; f32 value; s32 iv;
 if(M2C_FIELD(arg0,s32*,0x24)==1) {
 if(M2C_FIELD(arg0,s32*,0x24)==0) value=(f32)M2C_FIELD(arg0,s32*,0x14); else if(M2C_FIELD(arg0,s32*,0x24)==1) value=M2C_FIELD(arg0,f32*,0x14); else value=lbl_80571B90;
 v.obj=NULL;
@@ -2245,8 +2245,9 @@ if((s32)&v.obj != 0) { obj=v.obj; if((s32)obj != 0) { count=M2C_FIELD(obj,s32*,8
 if(M2C_FIELD(arg0,s32*,0x24)==0) iv=M2C_FIELD(arg0,s32*,0x14); else if(M2C_FIELD(arg0,s32*,0x24)==1) iv=(s32)M2C_FIELD(arg0,f32*,0x14); else iv=0;
 v2.obj=NULL; v2.value.i=iv<0?-iv:iv; v2.type=0;
 M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
-fn_8009AE54((s32)arg0+0x29C,&v2);
-if((s32)&v2.obj != 0) { obj=v2.obj; if((s32)obj != 0) { count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count; if(count==0) fn_8037D0E8(obj,0); } }
+p=&v2;
+fn_8009AE54((s32)arg0+0x29C,p);
+if((s32)&p->obj != 0) { obj=v2.obj; if((s32)obj != 0) { count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count; if(count==0) fn_8037D0E8(obj,0); } }
 }
 }
 
