@@ -2784,6 +2784,82 @@ s32 fn_803603D8(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
  return 1;
 }
 
+s32 fn_8036050C(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    s32 fn_8035FE84(s32 *, s32 *);
+    void fn_8039289C(s32, s32, s32);
+    void fn_80393184(s32, s32, s32, s32, s32);
+    void fn_80392908(s32);
+    extern const f32 lbl_80575638;
+    extern const f32 lbl_8057563C;
+    extern const f32 lbl_80575640;
+    extern const f32 lbl_80575644;
+    ColorVertex vertices[4];
+    s32 spC;
+    s32 sp8;
+    u16 flags;
+    f32 scale;
+
+    spC = 0;
+    sp8 = 0;
+    if (fn_8035FE84(&spC, &sp8) == 0) {
+        return 0;
+    }
+    fn_8039289C(sp8, 8, 0);
+    flags = M2C_FIELD(arg0, u16 *, 0x1F4);
+    scale = lbl_80575638;
+    if (flags & 0x40) {
+        scale *= lbl_8057563C;
+    }
+    if (flags & 0x20) {
+        f32 d = farg0 - lbl_80575640;
+        vertices[0].x = d + scale;
+        vertices[0].y = farg1 - lbl_80575644;
+        vertices[1].x = d;
+        vertices[1].y = farg1;
+        vertices[2].x = d;
+        vertices[2].y = farg1 + farg2;
+        vertices[3].x = d + scale;
+        vertices[3].y = lbl_80575644 + (farg1 + farg2);
+        fn_80393184(sp8, (s32) vertices, 4, 4, arg1);
+        vertices[0].x = (lbl_80575640 + (farg0 + farg3)) - scale;
+        vertices[0].y = farg1 - lbl_80575644;
+        vertices[1].x = lbl_80575640 + (farg0 + farg3);
+        vertices[1].y = farg1;
+        vertices[2].x = lbl_80575640 + (farg0 + farg3);
+        vertices[2].y = farg1 + farg2;
+        vertices[3].x = (lbl_80575640 + (farg0 + farg3)) - scale;
+        vertices[3].y = lbl_80575644 + (farg1 + farg2);
+        fn_80393184(sp8, (s32) vertices, 4, 4, arg1);
+    } else {
+        f32 d;
+        f32 e;
+        e = farg0 - lbl_80575644;
+        d = farg1 - lbl_80575640;
+        vertices[0].x = e;
+        vertices[0].y = d + scale;
+        vertices[1].x = farg0;
+        vertices[1].y = d;
+        vertices[2].x = farg0 + farg2;
+        vertices[2].y = d;
+        vertices[3].x = lbl_80575644 + (farg0 + farg2);
+        vertices[3].y = d + scale;
+        fn_80393184(sp8, (s32) vertices, 4, 4, arg1);
+        vertices[0].x = farg0 - lbl_80575644;
+        vertices[0].y = (lbl_80575640 + (farg1 + farg3)) - scale;
+        vertices[1].x = farg0;
+        vertices[1].y = lbl_80575640 + (farg1 + farg3);
+        vertices[2].x = farg0 + farg2;
+        vertices[2].y = lbl_80575640 + (farg1 + farg3);
+        vertices[3].x = lbl_80575644 + (farg0 + farg2);
+        vertices[3].y = (lbl_80575640 + (farg1 + farg3)) - scale;
+        fn_80393184(sp8, (s32) vertices, 4, 4, arg1);
+    }
+    fn_80392908(sp8);
+    M2C_FIELD(arg0, s32 *, 0x124) = 1;
+    M2C_FIELD(sp8, s32 *, 0x48) = M2C_FIELD(arg0, s32 *, 0x120);
+    return 1;
+}
+
 M2C_UNK fn_80360774(void *arg0) {
     s32 fn_803603D8(void *, s32, f32, f32, f32, f32);
     s32 fn_8036050C(void *, s32, f32, f32, f32, f32);
