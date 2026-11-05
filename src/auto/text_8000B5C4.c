@@ -2917,10 +2917,10 @@ void fn_80011DB8(void) {
     fn_80013970((void *) lbl_8056FCF0);
 }
 
-void fn_80011DC0(s32 arg0) {
-    M2C_UNK fn_80013978(s32, s32);
+void fn_80011DC0(s32 arg0, f32 farg0) {
+    M2C_UNK fn_80013978(void *, s32, f32);
     extern s32 lbl_8056FCF0;
-    fn_80013978(lbl_8056FCF0, arg0);
+    fn_80013978((void *) lbl_8056FCF0, arg0, farg0);
 }
 
 s32 fn_80011DCC(s32 arg0, s32 arg1) {
@@ -6159,6 +6159,30 @@ extern "C" void fn_80020C60(void *arg0) {
     if (child != NULL) {
         child->destroy();
         M2C_FIELD(arg0, void **, 0x58) = NULL;
+    }
+}
+
+void fn_80020CB0(void *arg0) {
+    u8 fn_803634A0(void *, u16);
+    void fn_8036B730(void *);
+    void fn_8036B788(void *);
+    void fn_8036B7F8(void *);
+    void fn_8036B7C0(void *);
+    extern s32 lbl_805709A0;
+    s32 state;
+    u8 mode;
+    void *p = M2C_FIELD(arg0, void **, 0x58);
+    if (p != NULL) {
+        M2C_FIELD(p, s32 *, 0xC8) = M2C_FIELD(arg0, s32 *, 0x5C);
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), s32 *, 0x6C) == 0) {
+            fn_8036B730(M2C_FIELD(arg0, void **, 0x58));
+        } else {
+            mode = fn_803634A0((void *)lbl_805709A0, M2C_FIELD(M2C_FIELD((void *)lbl_805709A0, void **, 0x120), u16 *, 0x42));
+            state = M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), s32 *, 0x6C);
+            if (state == 1 && (u32)(mode - 1) <= 1) fn_8036B788(M2C_FIELD(arg0, void **, 0x58));
+            else if (state == 2 && mode == 2) fn_8036B7F8(M2C_FIELD(arg0, void **, 0x58));
+            else if (state == 3 && (u32)(mode - 1) <= 1) fn_8036B7C0(M2C_FIELD(arg0, void **, 0x58));
+        }
     }
 }
 
