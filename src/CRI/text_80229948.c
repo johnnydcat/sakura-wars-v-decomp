@@ -4155,9 +4155,10 @@ s32 fn_802404C0(s32,s32,s32,s32,s32);
 void fn_80240B80(void);
 #pragma use_lmw_stmw on
 void fn_8023FF6C(void *arg0) {
-s32 a=0,b=0,c=0,d=0;
+s32 a,b,c,d;
+s32 index;
 u8 *p;
-
+a=0;b=0;c=0;d=0;
 if(M2C_FIELD(arg0,s32 *,0x28)) {
 if((s32)M2C_FIELD(arg0,u8 *,3)==1) {
 p=(u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x20)<<5);
@@ -4166,8 +4167,8 @@ b=M2C_FIELD(p,s32 *,0x44);
 c=M2C_FIELD(p,s32 *,0x48);
 d=M2C_FIELD(p,s32 *,0x4C);
 }
-M2C_FIELD(arg0,s32 *,0x20)++;
-M2C_FIELD(arg0,s32 *,0x20)%=16;
+index=(M2C_FIELD(arg0,s32 *,0x20)+1)%16;
+M2C_FIELD(arg0,s32 *,0x20)=index;
 if(--M2C_FIELD(arg0,s32 *,0x24)<=0) {
 fn_80240B80();
 M2C_FIELD(arg0,u8 *,1)=1;
@@ -4857,18 +4858,18 @@ void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
 u8 sp48[64], sp8[64];
 
-
+u8 *message;
 fn_80244C90();
 if(!arg0) {
-
+message=lbl_803CDD58+12;
 fn_80249918(sp8,64,lbl_803CDD58+0x6B);
-fn_8024992C(sp8,64,lbl_803CDD58+12);
+fn_8024992C(sp8,64,message);
 fn_80244D04(sp8);
 
 } else if(!M2C_FIELD(arg0,s32*,4)) {
-
+message=lbl_803CDD58+0x77;
 fn_80249918(sp48,64,lbl_803CDD58+0x97);
-fn_8024992C(sp48,64,lbl_803CDD58+0x77);
+fn_8024992C(sp48,64,message);
 fn_80244D04(sp48);
 
 } else { memset(arg0,0,0x48); M2C_FIELD(arg0,s32*,4)=0; }
@@ -6117,7 +6118,8 @@ void fn_80249794(s32 *arg0) {
     extern u8 lbl_803CE8D8[];
     extern s32 lbl_803CE8D4;
 
-    fn_8023E840((s32) fn_8024978C, lbl_803CE8D4 * 0);
+    lbl_803CE8D4;
+    fn_8023E840((s32) fn_8024978C, 0);
     fn_8023D360(lbl_803CE8D8, fn_80240C18, 0);
     fn_8023E840((s32) fn_8024978C, 0);
     fn_8023D360(lbl_803CE8D8 + 4, fn_8023ED88, 0);
@@ -8649,7 +8651,7 @@ s32 *table;
 if(arg0==0) {
 p=(u8 *)lbl_80471F20[0x16];
 count=lbl_80471F20[0x15];
-dest=arg1*4+p;
+dest=(u8 *)(arg1*4+(s32)p);
 for(i=0;i<count;i++) {
 if(M2C_FIELD(p,s32 *,0xB08)==2) M2C_FIELD(dest,s32 *,0xB10)=arg2;
 dest+=0xDC0;
@@ -9453,6 +9455,7 @@ void fn_8026FB2C(void *arg0) {
 
 }
 
+#pragma global_optimizer on
 #pragma dont_inline off
 void fn_8026FE60(void *arg0) {
 ReleaseSlot_8026FE60(M2C_FIELD(arg0,s32 *,0x13B8),(u8 *)arg0+0x13C8);
@@ -9460,6 +9463,7 @@ ReleaseSlot_8026FE60(M2C_FIELD(arg0,s32 *,0x142C),(u8 *)arg0+0x143C);
 ReleaseSlot_8026FE60(M2C_FIELD(arg0,s32 *,0x14A0),(u8 *)arg0+0x14B0);
 }
 #pragma dont_inline reset
+#pragma global_optimizer reset
 void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     void *temp_r8;
 
@@ -11743,17 +11747,17 @@ s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 s32 fn_80272D98();
 s32 fn_802865DC(s32,s32,s32);
 s32 value;
-s32 *sub;
+s32 sub;
 if(fn_80272D98()!=0) return fn_80272BE8(0,0xFF000121);
-sub=(s32 *)((s32)arg0+0xEB0);
+sub=(s32)arg0+0xEB0;
 *arg1=M2C_FIELD(arg0,s32 *,0x1028);
 value=M2C_FIELD(arg0,s32 *,0x102C);
 *arg2=value;
 if(value==1) return 0;
 if(value==M2C_FIELD(arg0,s32 *,0xEE0)) {
 *arg1+=M2C_FIELD(arg0,s32 *,0xEDC);
-} else if(sub[0]!=0) {
-*arg1+=fn_802865DC(sub[9],value,sub[10]);
+} else if(M2C_FIELD(sub,s32 *,0)!=0) {
+*arg1+=fn_802865DC(M2C_FIELD(sub,s32 *,36),value,M2C_FIELD(sub,s32 *,40));
 }
 return 0;
 }
@@ -15202,6 +15206,28 @@ void fn_8028C410(s32 arg0) {
     fn_8028B55C(arg0);
 }
 
+s32 fn_8028C868(s32 arg0) {
+extern void *lbl_80570108;
+extern s32 lbl_8057010C;
+extern u8 lbl_803D2B50[], lbl_8048A910[];
+void fn_80291C20(s32);
+void *fn_80291C28(void);
+if(arg0==0) {
+const u8 *a=lbl_803D2B50+5;
+const u8 *b=lbl_803D2B50+0x1A;
+if(!lbl_80570108) { lbl_8057010C=-203; return -203; }
+if(M2C_FIELD(lbl_80570108,s32 *,0x40)) {
+fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-100,a,b,0x3CC);
+((void (*)(s32,void *,s32))M2C_FIELD(lbl_80570108,void **,0x40))(M2C_FIELD(lbl_80570108,s32 *,0x44),lbl_8048A910,-100);
+}
+lbl_8057010C=-100; return -100;
+}
+M2C_FIELD(lbl_80570108,s32 *,0x34)=arg0;
+fn_80291C20(arg0);
+M2C_FIELD(lbl_80570108,void **,0x38)=fn_80291C28();
+return 0;
+}
+
 u8 *fn_8028D954(void) {
     extern void *lbl_80570108;
     u8 *p;
@@ -15265,7 +15291,7 @@ s32 fn_8028E5E0(s32 arg0, s32 arg1) {
             val = 0x7FFFFFFFFFFFFFFFLL;
         }
     }
-    if (val > 0x7FFFFFFF) {
+    if (val >= 0 && val > 0x7FFFFFFF) {
         val = 0x7FFFFFFF;
     }
     return val;
