@@ -1336,12 +1336,11 @@ extern "C" M2C_UNK fn_80186EC0(void *arg0) {
                 if (M2C_FIELD(arg0, s32 **, 0x54)[i] != 0) {
                     fn_8001AC78((void *) M2C_FIELD(arg0, s32 **, 0x54)[i], M2C_FIELD(arg0, s32 *, 0x60), (s32) i, 0, 0, 0);
                     M2C_FIELD(arg0, s32 *, 0xC4) = M2C_FIELD(arg0, s32 **, 0x54)[i];
-                    return 0;
+                    return;
                 }
             }
         }
     }
-    return 0;
 }
 
 #pragma cplusplus reset
@@ -8093,9 +8092,9 @@ void fn_801AB1DC(s32 arg0, s32 arg1) {
     fn_801AB174((void *) (arg0 - 0x34), arg1);
 }
 
-void fn_801AB1E4(s32 arg0) {
-    M2C_UNK fn_801AAAB8(s32);
-    fn_801AAAB8(arg0 - 0x34);
+void fn_801AB1E4(s32 arg0, u32 arg1) {
+    void fn_801AAAB8(void *, u32);
+    fn_801AAAB8((void *)(arg0 - 0x34), arg1);
 }
 
 #pragma cplusplus on
