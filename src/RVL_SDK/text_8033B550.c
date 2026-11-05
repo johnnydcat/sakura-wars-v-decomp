@@ -46,7 +46,9 @@ static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
 }
 typedef struct SCParsedItem { u8 value[8]; u8 type, arrayType; u8 pad[2]; u32 nameLength, dataLength; u8 *name, *data; u32 length; } SCParsedItem;
 static inline u64 PlayTimeTicks(u64 frequency, u64 seconds, u64 grace) {
-    return frequency * (seconds + grace);
+    u64 duration = seconds + grace;
+    u64 ticks = duration * frequency;
+    return ticks;
 }
 typedef struct OSPanicMessages {
  char location[0x18];
@@ -4022,7 +4024,7 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf(msg->text);
+            DBPrintf(&msg->text[0]);
             while (PPCMfl2cr() & 1) {
             }
         }
@@ -4104,7 +4106,6 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     char *strcpy(char *, const char *);
     u32 strlen(const char *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    M2C_UNK memcpy(void *, void *, s32);
     u8 *base;
     u8 *top;
     u8 *s;
@@ -4121,15 +4122,16 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
         n = arg1;
         top = base + 0x2000;
         ap = arg2 + n;
-        for (i = n - 1; i >= 0; i--) {
-            s = (u8 *)ap[-1];
+        i = n;
+        while (--i >= 0) {
             ap--;
+            s = (u8 *)*ap;
             top -= strlen((char *)s) + 1;
             strcpy((char *)top, (char *)s);
             *ap = (s32)(top - base);
         }
         dst = (s32 *)(base + (((u32)(top - base)) & ~3)) - (n + 1);
-        memcpy(dst, arg2, (n + 1) * 4);
+        __builtin_memcpy(dst, arg2, (n + 1) * 4);
         dst[-1] = n;
         M2C_FIELD(arg0, s32 *, 8) = (s32)((u8 *)dst - 4 - base);
     }
@@ -6734,11 +6736,7 @@ void __OSInitPlayTime(void) {
  __OSExpireSetExpiredFlag=1;
  ret=ESP_InitLib();
  if(ret!=0) goto done;
- ret=ESP_DiGetTicketView(0,ticket);
- switch(ret) {
- case -1017: break;
- case 0: ret=__OSGetPlayTime(ticket,&type,&remain); break;
- }
+ ret=PlayTimeQuery(ticket,&type,&remain);
  switch(ret) {
  case 0:
  if(type==0) {} else if(type==1) {
