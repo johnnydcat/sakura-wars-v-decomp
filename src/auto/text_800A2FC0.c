@@ -18937,6 +18937,7 @@ void fn_800E58E0(void) {
 void fn_800E58E4(void) {
 
 }
+#define lbl_803BB5B8 lbl_803BB5B8_tbl
 
 void fn_800E5B48(void *arg0) {
 void fn_8009429C(void *,s32 *);
