@@ -10689,6 +10689,35 @@ void fn_80042718(void *arg0, s32 arg1) {
     }
 }
 
+void fn_8004277C(void *arg0, void *arg1, void *arg2) {
+    M2C_UNK fn_80042850(void *, void *, void *, void *, void *);
+    M2C_UNK fn_8039F828();
+    M2C_UNK fn_8039E750();
+    M2C_UNK fn_803A1018();
+    M2C_UNK fn_8039F728();
+    M2C_UNK fn_8039FB14();
+    extern f32 lbl_803E5D68[];
+    extern f32 lbl_803E5D58[];
+    extern const f32 lbl_805712E0, lbl_805712E4;
+    f32 matrix[12];
+    f32 result[4];
+    f32 a[4];
+    f32 b[4];
+    f32 c[4];
+    f32 d[4];
+    result[0] = lbl_805712E0;
+    result[1] = lbl_805712E0;
+    result[2] = lbl_805712E0;
+    result[3] = lbl_805712E4;
+    fn_80042850(arg0, a, lbl_803E5D68, arg1, 0);
+    fn_8039F828(matrix, a);
+    fn_8039E750(c, matrix, lbl_803E5D58);
+    fn_803A1018(d, arg1, arg2);
+    fn_80042850(arg0, b, c, d, arg2);
+    fn_8039F728(result, b, a);
+    fn_8039FB14((u8 *)arg0 + 0x40, result);
+}
+
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_80042AF4(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
