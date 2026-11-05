@@ -3199,17 +3199,22 @@ void fn_80232ED0(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern s32 lbl_80450E24[];
     struct { void *data; s32 size; } buf;
-    s32 n, m, lim, i, size;
+    s32 n, m, lim, size;
+    void *stream;
+    void *objp;
     u8 *p;
+    s32 i;
     void **obj;
 
-    n = ((s32 (*)(void *))fn_802498B8)(M2C_FIELD(arg0, void **, 0xC));
-    m = ((s32 (*)(void *))fn_802498BC)(M2C_FIELD(arg0, void **, 0xC));
+    stream = M2C_FIELD(arg0, void **, 0xC);
+    objp = M2C_FIELD(arg0, void **, 0x4);
+    n = ((s32 (*)(void *))fn_802498B8)(stream);
+    m = ((s32 (*)(void *))fn_802498BC)(stream);
     lim = M2C_FIELD(arg0, s32 *, 0x48) < 0x2000 ? M2C_FIELD(arg0, s32 *, 0x48) : 0x2000;
-    if (n >= lim || m <= fn_8022E654(M2C_FIELD(arg0, void **, 0x4)) || fn_8022D5FC(M2C_FIELD(arg0, s32 *, 0x4)) == 3) {
+    if (n >= lim || m <= fn_8022E654(objp) || fn_8022D5FC(M2C_FIELD(arg0, s32 *, 0x4)) == 3) {
         if (M2C_FIELD(arg0, s8 *, 0x70) == 0) {
             if (M2C_FIELD(arg0, s8 *, 0x72) == 0) {
-                ((void (*)(void *, s32))fn_802498B4)(M2C_FIELD(arg0, void **, 0xC), 1);
+                ((void (*)(void *, s32))fn_802498B4)(stream, 1);
                 M2C_FIELD(arg0, s32 *, 0x9C) = 0;
                 M2C_FIELD(arg0, s32 *, 0xA0) = lbl_80450E24[0];
             }
@@ -6075,7 +6080,7 @@ s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i; void *found; s32 len; u8 *entr
 if(!arg0) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2569,0); return -1; }
 if(!arg1) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2606,0); return -1; }
 len=strlen((s8*)arg0); entry=base+0x150; i=0;
-for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {found=((CriNamedTable*)base)->slots[i].object;break;} i++;entry+=16;if(i>=32) {found=0;break;} }
+for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {found=*(void**)((u32)(base+0x150)+(u8*)(i*16));break;} i++;entry+=16;if(i>=32) {found=0;break;} }
 if(!found) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2643,0); return -1; }
 memset(params,0,20);params[1]=arg1;
 if(M2C_FIELD(found,void**,0x60)) return ((s32(*)(void*,s32,s32,s32))M2C_FIELD(found,void**,0x60))(params,3,0,0);
@@ -6127,7 +6132,7 @@ u8 *fn_8023ED88(void) {
 #pragma global_optimizer off
 void fn_8023EDFC(u8 *arg0) {
  M2C_UNK DCInvalidateRange();
- s32 size, excess, bytes, total, count, limit, result, received, completed;
+ s32 size, excess, total, bytes, count, limit, result, received, completed;
  u8 *tail;
  if((s32)M2C_FIELD(arg0,u8*,2)==2) {
  result=fn_803086D0((u8*)arg0+0x28);
@@ -6143,8 +6148,8 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  size=M2C_FIELD(arg0,s32*,0x24)*M2C_FIELD(arg0,s32*,0x10);
  DCInvalidateRange(M2C_FIELD(arg0,void**,8),size);
  total=M2C_FIELD(arg0,s32*,0x1C)+M2C_FIELD(arg0,s32*,0x24);
- bytes=total*M2C_FIELD(arg0,s32*,0x10);
  limit=M2C_FIELD(arg0,s32*,0x14);
+ bytes=total*M2C_FIELD(arg0,s32*,0x10);
  M2C_FIELD(arg0,s32*,0x20)=size;
  M2C_FIELD(arg0,s32*,0x1C)=total;
  if(bytes>limit) {
@@ -23017,8 +23022,8 @@ s32 fn_80289DCC(u8 *arg0, void *arg1) {
     u8 *rec;
     s32 len;
     char *p;
-    u32 sum;
     s8 c;
+    u32 sum;
 
     if (arg0 == NULL || e == NULL) {
         return 0;
