@@ -5047,6 +5047,63 @@ void fn_8037195C(void *arg0) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x18) = arg0;
 }
 
+void fn_80371D00(void *arg0, void *arg1) {
+    typedef struct { f32 x, y, z; } V3;
+    typedef struct { f32 x, y, z, w; } Q4;
+    typedef struct { f32 m[3][4]; } M34;
+    void fn_8039E28C(u8 *);
+    void fn_8039E2A8(s32, s32, u8 *);
+    void fn_8039E338(s32, s32, void *);
+    void fn_8039E528(void *, void *);
+    void fn_8039E750(void *, void *, void *);
+    void fn_8039E97C(void *, void *, s32);
+    void fn_8039F828(void *, void *);
+    M2C_UNK fn_803A1018(s32, void *, void *);
+    f32 fn_803A10FC(f32 *, f32 *);
+    M2C_UNK fn_803A1100(f32 *, f32 *);
+    extern u8 lbl_803D9DA8[];
+    extern const f32 lbl_80575774;
+    extern const f32 lbl_80575778;
+    extern const f32 lbl_8057577C;
+    extern const f32 lbl_80575780;
+    V3 cross;
+    Q4 q;
+    V3 neg;
+    V3 trans;
+    V3 b;
+    V3 a;
+    M34 rot;
+    M34 m;
+    f32 s;
+    f32 inv;
+
+    fn_8039E28C((u8 *)&m);
+    fn_8039E750(&a, arg1, lbl_803D9DA8);
+    fn_803A1100(&a.x, &a.x);
+    fn_8039E528(&b, arg1);
+    fn_803A1100(&b.x, &b.x);
+    s = fn_8039DF20(lbl_80575774 * (lbl_80575778 + fn_803A10FC(&a.x, &b.x)));
+    if (s < lbl_8057577C) {
+        fn_8039E97C(arg0, arg1, 0x8000);
+        return;
+    }
+    inv = lbl_80575778 / s;
+    fn_803A1018((s32)&cross, &a, &b);
+    q.x = cross.x * inv;
+    q.y = cross.y * inv;
+    q.z = cross.z * inv;
+    q.w = lbl_80575780 * s;
+    fn_8039F828(&rot, &q);
+    fn_8039E528(&trans, arg1);
+    neg.x = -trans.x;
+    neg.y = -trans.y;
+    neg.z = -trans.z;
+    fn_8039E338((s32)&m, (s32)&m, &trans);
+    fn_8039E2A8((s32)&m, (s32)&m, (u8 *)&rot);
+    fn_8039E338((s32)&m, (s32)&m, &neg);
+    fn_8039E2A8((s32)arg0, (s32)&m, (u8 *)arg1);
+}
+
 void fn_80371EA0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_803A1240(void *, s32, s32);
     fn_803A1240(arg0, arg1, arg2);
@@ -5675,6 +5732,32 @@ void fn_80373558(void) {
     fn_803540A0((s32)lbl_80510138);
 }
 
+#pragma use_lmw_stmw on
+void fn_803735D4(void) {
+void fn_80354900(u64);
+s32 fn_80353460(s32);
+M2C_UNK fn_803540A0(s32);
+void fn_8037D0E8(s32,s32);
+extern u8 lbl_80510138[792];
+extern PendingEntry lbl_8050D938[0x200];
+extern void *lbl_80570A4C;
+extern s32 lbl_80570A50;
+s32 busy;
+s32 i;
+fn_803540A0((s32)lbl_80510138);
+busy=1;
+while(busy) {
+busy=0;
+for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
+fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
+}
+lbl_80570A50=0;
+while(!fn_80353460((s32)lbl_80510138))
+fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
+fn_8037D0E8((s32)lbl_80570A4C,0);
+}
+#pragma use_lmw_stmw reset
+
 static inline s32 fn_80373770_init(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8000D760(s32);
     M2C_UNK fn_8036A57C(s32, s32);
@@ -5860,6 +5943,75 @@ s32 fn_80373B24(s32 arg0, s32 arg1) {
         }
     }
     fn_8039FF94(M2C_FIELD(arg0, void **, 0x40), M2C_FIELD(arg0, s32 *, 0x3C));
+    return 1;
+}
+
+s32 fn_80373BCC(u32 arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
+    u32 type = arg0 & 0xF00;
+    *arg1 = 0;
+    switch (type) {
+    case 0x800:
+        *arg4 = 4;
+        *arg2 = 4;
+        *arg3 = 0;
+        *arg1 = 0;
+        break;
+    case 0x900:
+        *arg4 = 8;
+        *arg2 = 8;
+        *arg3 = 0;
+        *arg1 = 1;
+        break;
+    default:
+        switch (arg0 & 0xFF) {
+        case 7:
+            *arg4 = 0x10;
+            *arg1 = 2;
+            break;
+        case 2:
+            *arg4 = 0x20;
+            *arg1 = 3;
+            break;
+        case 3:
+            return 0;
+        case 0x10:
+            *arg4 = 8;
+            *arg1 = 1;
+            break;
+        case 0x11:
+            *arg4 = 0x10;
+            *arg1 = 2;
+            break;
+        case 0x12:
+            return 0;
+        case 0x13:
+            *arg4 = 0x20;
+            *arg1 = 3;
+            break;
+        default:
+            return 0;
+        }
+        if (type == 0) {
+            *arg2 = *arg4;
+            *arg3 = 0;
+        } else if (*arg1 != 0) {
+            return 0;
+        }
+        break;
+    }
+    switch (arg0 & 0xF000) {
+    case 0x2000:
+        break;
+    case 0:
+        if (*arg1 != 0) *arg1 |= 0x80;
+        break;
+    case 0x3000:
+        if (*arg1 != 0) *arg1 |= 0x40;
+        break;
+    default:
+        if (*arg1 != 0) return 0;
+        break;
+    }
     return 1;
 }
 
