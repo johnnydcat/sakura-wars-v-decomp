@@ -42,7 +42,7 @@ u32 SCCheckStatus(void) {
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
 typedef struct SCParsedItem { u8 value[8]; u8 type, arrayType; u8 pad[2]; u32 nameLength, dataLength; u8 *name, *data; u32 length; } SCParsedItem;
-static inline u64 PlayTimeTicks(u64 seconds, u64 grace, u64 frequency) {
+static inline u64 PlayTimeTicks(u64 frequency, u64 seconds, u64 grace) {
     return frequency * (seconds + grace);
 }
 typedef struct OSPanicMessages {
@@ -1542,6 +1542,7 @@ void fn_803407C0(void) {
 }
 
 void fn_80340C20(s32 arg0, s32 arg1) {
+    typedef struct { f64 a[4]; } Pair80340C20;
     extern u8 lbl_804E8200[];
     extern f64 lbl_805754E0;
     extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
@@ -1554,8 +1555,7 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     u32 off;
     u32 i;
     void (*cb)(s32, s32);
-    f64 *d1;
-    f64 *d2;
+    Pair80340C20 *q;
 
     p = lbl_804E8200 + arg0 * 0x578;
     if (arg1 == 0) {
@@ -1568,8 +1568,7 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, u8 *, 0x559) = 0;
         if (arg0 == 3) {
             v = lbl_805754E0;
-            d1 = (f64 *) (lbl_804E8200 + 0x1610);
-            d2 = (f64 *) (lbl_804E8200 + 0x1630);
+            q = (Pair80340C20 *) (lbl_804E8200 + 0x1610);
             lbl_8057067E = 0;
             lbl_8057067D = 0;
             lbl_8057067C = 0;
@@ -1577,8 +1576,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
             lbl_80570678 = 0;
             lbl_8057067B = 0;
             for (i = 0; i < 4; i++) {
-                d1[i] = v;
-                d2[i] = v;
+                q[0].a[i] = v;
+                q[1].a[i] = v;
             }
         }
     } else {
@@ -6989,30 +6988,31 @@ void fn_803579E0(void) {
 s32 fn_80357C40(void *input, u8 *arg1) {
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
  M2C_UNK memcpy(void*,void*,s32);
+ SCParsedItem *item=(SCParsedItem*)arg1;
  s32 type;
  u32 n;
  u8 *p;
  memset(arg1,0,0x20);
  type=*(u8*)input & 0xE0;
  n=(*(u8*)input & 0x1F)+1;
- M2C_FIELD(arg1,u8**,0x14)=(u8*)input+1;
+ item->name=(u8*)input+1;
  p=(u8*)input+n+1;
- M2C_FIELD(arg1,u32*,0xC)=n;
- M2C_FIELD(arg1,u8**,0x18)=p;
+ item->nameLength=n;
+ item->data=p;
  switch(type) {
- case 0x60: case 0xE0: M2C_FIELD(arg1,u32*,0x10)=1; break;
- case 0x80: M2C_FIELD(arg1,u32*,0x10)=2; break;
- case 0xA0: M2C_FIELD(arg1,u32*,0x10)=4; break;
- case 0xC0: M2C_FIELD(arg1,u32*,0x10)=8; break;
- case 0x40: M2C_FIELD(arg1,u32*,0x10)=p[0]+1; M2C_FIELD(arg1,u8**,0x18)=p+1; M2C_FIELD(arg1,u32*,0x1C)+=1; break;
- case 0x20: M2C_FIELD(arg1,u32*,0x10)=((p[0]<<8)|p[1])+1; M2C_FIELD(arg1,u8**,0x18)=p+2; M2C_FIELD(arg1,u32*,0x1C)+=2; break;
+ case 0x60: case 0xE0: item->dataLength=1; break;
+ case 0x80: item->dataLength=2; break;
+ case 0xA0: item->dataLength=4; break;
+ case 0xC0: item->dataLength=8; break;
+ case 0x40: item->dataLength=p[0]+1; item->data=p+1; item->length+=1; break;
+ case 0x20: item->dataLength=((p[0]<<8)|p[1])+1; item->data=p+2; item->length+=2; break;
  default: goto end;
  }
- if(type==0x40 || type==0x20) M2C_FIELD(arg1,u8*,9)=0x40;
- else { M2C_FIELD(arg1,u8*,8)=type; memcpy(arg1,M2C_FIELD(arg1,void**,0x18),M2C_FIELD(arg1,u32*,0x10)); }
- M2C_FIELD(arg1,u32*,0x1C)=M2C_FIELD(arg1,u32*,0xC)+M2C_FIELD(arg1,u32*,0x10)+M2C_FIELD(arg1,u32*,0x1C)+1;
+ if(type==0x40 || type==0x20) item->arrayType=0x40;
+ else { item->type=type; memcpy(arg1,item->data,item->dataLength); }
+ item->length=item->nameLength+item->dataLength+item->length+1;
  end:
- return M2C_FIELD(arg1,u32*,0x10)!=0;
+ return item->dataLength!=0;
 }
 
 M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
