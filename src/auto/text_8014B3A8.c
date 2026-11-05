@@ -826,31 +826,37 @@ void fn_8014D564(void *arg0) {
 extern "C" s32 fn_8014E7C0(void *);
 extern "C" M2C_UNK fn_8014E918(void *);
 extern "C" M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
+#pragma cplusplus on
 extern "C" void fn_8014DAE0(void *arg0){
  extern void *lbl_8056FFBC;
  extern const f32 lbl_80572F4C,lbl_80572F30,lbl_80572F40;
  void *scene=M2C_FIELD(lbl_8056FFBC,void**,0x68);
  s32 count=fn_8014E7C0(arg0);
+ s32 offset;
  u8 *p=(u8*)arg0;
  s32 j=0;
  s32 i=0;
- for(;i<count;i++){
+ offset=0;
+ for(;i<count;offset+=4,i++){
  if(i%2==0){
+ void *child=M2C_FIELD(M2C_FIELD(arg0,u8**,0x60),void**,offset);
  s32 motion=11;
  if(M2C_FIELD(arg0,s32*,0x50)!=j)motion=2;
- fn_80165394(M2C_FIELD(arg0,void***,0x60)[i],motion,lbl_80572F30,1,1,lbl_80572F30);
- void *obj=M2C_FIELD(arg0,void***,0x60)[i];
+ fn_80165394(child,motion,lbl_80572F30,1,1,lbl_80572F30);
+ void *obj=M2C_FIELD(M2C_FIELD(arg0,u8**,0x60),void**,offset);
  M2C_FIELD(obj,f32*,0x9C)=lbl_80572F4C+M2C_FIELD(obj,f32*,0x9C);
  M2C_FIELD(obj,u32*,0xF0)|=0x80000000;
  }else{
  s32 motion;
  if(M2C_FIELD(p,s32*,0x194)==2){
- void **objs=M2C_FIELD(arg0,void***,0x60)+i;
+ void **objs=(void**)(M2C_FIELD(arg0,u8**,0x60)+offset);
+ void *prev=objs[-1];
+ void *cur=objs[0];
  motion=7;
- M2C_FIELD(objs[0],f32*,0x9C)=M2C_FIELD(objs[-1],f32*,0x9C);
- M2C_FIELD(objs[0],u32*,0xF0)|=0x80000000;
+ M2C_FIELD(cur,f32*,0x9C)=M2C_FIELD(prev,f32*,0x9C);
+ M2C_FIELD(cur,u32*,0xF0)|=0x80000000;
  }else motion=6;
- fn_80165394(M2C_FIELD(arg0,void***,0x60)[i],motion,lbl_80572F30,1,-1,lbl_80572F30);
+ fn_80165394(M2C_FIELD(M2C_FIELD(arg0,u8**,0x60),void**,offset),motion,lbl_80572F30,1,-1,lbl_80572F30);
  p+=4;j++;
  }}
  fn_8014E918(arg0);
@@ -859,6 +865,7 @@ extern "C" void fn_8014DAE0(void *arg0){
  M2C_FIELD(arg0,f32*,0x54)=lbl_80572F40;
  ((SoundIface*)((u8*)arg0+0x34))->play(0x61);
  fn_801A1818(1,0,1,-1,lbl_80572F30);
+#pragma cplusplus reset
 }
 #pragma cplusplus reset
 
