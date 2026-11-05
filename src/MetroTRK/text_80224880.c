@@ -1363,8 +1363,15 @@ s32 fn_80227EBC(void *arg0) {
     void fn_80229938(s8);
     extern s32 lbl_805700D0;
     extern char lbl_8040C3A0[];
-    u8 sp8[0x40];
-    u8 zero;
+    struct {
+        s32 len;
+        u8 cmd;
+        u8 pad[3];
+        u8 err;
+        u8 pad2[3];
+        s32 id;
+        u8 rest[0x30];
+    } buf;
     s32 temp_r6;
     u8 flag;
 
@@ -1378,15 +1385,14 @@ s32 fn_80227EBC(void *arg0) {
         }
         ((void (*)(u8)) fn_80229938)(flag);
     }
-    fn_8022502C((s32 *) sp8, 0, 0x40);
-    zero = 0;
+    fn_8022502C((s32 *) &buf, 0, 0x40);
     temp_r6 = lbl_805700D0 + 1;
-    M2C_FIELD(sp8, u8 *, 4) = 0x80;
-    M2C_FIELD(sp8, s32 *, 0) = 0x40;
-    M2C_FIELD(sp8, u8 *, 8) = zero;
-    M2C_FIELD(sp8, s32 *, 0xC) = temp_r6;
+    buf.cmd = 0x80;
+    buf.len = 0x40;
+    buf.err = 0;
+    buf.id = temp_r6;
     lbl_805700D0 = temp_r6; lbl_805700D0 += 1;
-    ((s32 (*)(void *, s32, u8, s32)) fn_80225864)(sp8, 0x40, zero, temp_r6);
+    fn_80225864((s32 *) &buf, 0x40, buf.err, temp_r6);
     return 0;
 }
 
@@ -1475,7 +1481,12 @@ void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
         b = TRKReadByteAligned(src);
         __sync();
         ((void (*)(s32)) fn_8022811C)(dstMsr);
-        TRKWriteByteAligned(dst, b);
+        {
+            u32 base = dst & ~3;
+            s32 offset = dst - base;
+            *(u32 *) base = (*(u32 *) base & ~(0xFF << ((3 - offset) * 8))) |
+                            ((0xFF << ((3 - offset) * 8)) & ((u32) b << ((3 - offset) * 8)));
+        }
         __sync();
         src++;
         dst++;
@@ -1616,6 +1627,24 @@ s32 fn_8022947C(void) {
 
     M2C_FIELD(gTRKState, s32 *, 0x98) = 1;
     return 0;
+}
+
+s32 fn_80229494(s32 arg0, u32 spr, s32 isRead) {
+    s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
+    extern const u32 lbl_803CA6F0[10];
+    struct Instrs {
+        u32 data[10];
+    } instr;
+
+    instr = *(const struct Instrs *) lbl_803CA6F0;
+    if (isRead) {
+        instr.data[0] = 0x7C8002A6 | ((spr & 0x1F) << 16) | (((spr >> 5) & 0x1F) << 11);
+        instr.data[1] = 0x90830000;
+    } else {
+        instr.data[0] = 0x80830000;
+        instr.data[1] = 0x7C8003A6 | ((spr & 0x1F) << 16) | (((spr >> 5) & 0x1F) << 11);
+    }
+    return fn_80229828(arg0, (M2C_UNK (*)(s32, M2C_UNK *)) instr.data);
 }
 
 void fn_80229570(s32 arg0, s32 arg1, s32 arg2) {
