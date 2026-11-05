@@ -137,7 +137,7 @@ void fn_80074988(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *fn_8000D760(u32);
-extern "C" void *fn_80370B34(s32, s32, u32, s32, s32, s32);
+extern "C" void *fn_80370B34(void *, s32, s32, u32, s32, s32, s32);
 extern "C" void fn_800AED0C(void *, s32, s32, s32, s32);
 extern "C" void fn_800AEDE4(void *, s32);
 extern "C" void fn_8036EB8C(void *, f32 *, f32 *);
@@ -167,7 +167,7 @@ extern "C" void fn_80074A1C(void *arg0) {
     if (M2C_FIELD(arg0, void **, 0x94) == NULL) {
         p = fn_8000D760(0x40);
         if (p != NULL) {
-            p = fn_80370B34(0, 0, 0xF2000000, 0, 0, 0);
+            p = fn_80370B34(p, 0, 0, 0xF2000000, 0, 0, 0);
         }
         M2C_FIELD(arg0, void **, 0x94) = p;
     }
@@ -188,5 +188,56 @@ extern "C" void fn_80074A1C(void *arg0) {
     fn_80362428(vtx, 4, 1);
     fn_800AEDE4(state, -1);
 }
+
+void fn_80074F18(void *arg0) {
+ Pair74F18 src;
+ Value74F18 x;
+Value74F18 t0;
+Value74F18 t1;
+Value74F18 t2;
+Value74F18 t3;
+Value74F18 t4;
+Value74F18 t5;
+Value74F18 t6;
+Value74F18 t7;
+Value74F18 t8;
+Value74F18 t9;
+Value74F18 t10;
+Value74F18 t11;
+Value74F18 t12;
+Value74F18 t13;
+Value74F18 t14;
+Value74F18 t15;
+s32 zero;
+Pair74F18 *p=M2C_FIELD(arg0,Pair74F18**,0x38);
+src.hi=p->hi; src.lo=p->lo;
+t0.v=fn_803AD5E0(&src,0); x=t0;
+M2C_FIELD(arg0,u32*,4)&=0xFFFF0000;
+t1.v=fn_803AD394(&x);
+M2C_FIELD(arg0,u32*,4)|=(u16)t1.i.lo;
+t2.v=fn_803AD7F8(&x); x=t2;
+t3.v=fn_803AD394(&x);
+M2C_FIELD(arg0,s32*,152)=t3.i.lo;
+t4.v=fn_803AD7F8(&x); x=t4;
+t5.v=fn_803AD394(&x);
+M2C_FIELD(arg0,s32*,156)=t5.i.lo;
+t6.v=fn_803AD7F8(&x); x=t6;
+t7.v=fn_803AD394(&x);
+M2C_FIELD(arg0,f32*,160)=*(f32*)&t7.i.lo;
+t8.v=fn_803AD7F8(&x); x=t8;
+t9.v=fn_803AD394(&x);
+M2C_FIELD(arg0,f32*,164)=*(f32*)&t9.i.lo;
+t10.v=fn_803AD7F8(&x); x=t10;
+t11.v=fn_803AD394(&x);
+M2C_FIELD(arg0,f32*,168)=*(f32*)&t11.i.lo;
+t12.v=fn_803AD7F8(&x); x=t12;
+t13.v=fn_803AD394(&x);
+M2C_FIELD(arg0,f32*,172)=*(f32*)&t13.i.lo;
+t14.v=fn_803AD7F8(&x); x=t14;
+t15.v=fn_803AD394(&x);
+M2C_FIELD(arg0,f32*,176)=*(f32*)&t15.i.lo;
+zero=0;fn_8009429C(arg0,&zero);
+}
+
 #pragma cplusplus off
 
