@@ -11053,7 +11053,6 @@ void fn_8024B954(void *a, void *b, void *c) {
  }
 }
 
-extern f32 lbl_803CE9F0[2];
 extern f32 lbl_803CE9F0[];
 void fn_8024BAC8(void *arg0, void *arg1) {
     f32 *m = arg0;
@@ -17701,11 +17700,11 @@ s32 fn_80273D0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     if (M2C_FIELD(obj, s32 *, 0x38) != arg1) {
         return 1;
     }
-    if (arg4 != 0) {
-        if (M2C_FIELD(obj, s64 *, 0x10) != arg4) {
+    if (arg4 > 0) {
+        if (M2C_FIELD(obj, s64 *, 0x10) < arg4) {
             M2C_FIELD(obj, s64 *, 0x10) = arg4;
         }
-        if (M2C_FIELD(obj, s64 *, 0x18) != arg4) {
+        if (M2C_FIELD(obj, s64 *, 0x18) < arg4) {
             M2C_FIELD(obj, s64 *, 0x18) = arg4;
         }
     }
