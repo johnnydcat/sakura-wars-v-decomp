@@ -1,6 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
-typedef struct UnkA2FC0 { u8 pad[0x34]; s32 member[4]; } UnkA2FC0;
+typedef struct UnkA2FC0 { u8 pad[0x34]; struct { s32 a, b, c, d; } member; } UnkA2FC0;
 
 extern M2C_UNK lbl_8043B210[24];
 
@@ -2100,6 +2100,20 @@ s32 fn_800AC12C(void *arg0) {
 
     temp_r3 = M2C_FIELD(arg0, u16 *, 0xC);
     return ((((s32) temp_r3 >> 8) & ~0xFFFF00) | ((temp_r3 << 8) & 0xFFFF00)) & 0x400;
+}
+
+u32 fn_800AC140(void *arg0) {
+s32 fn_800AC12C(void *);
+M2C_UNK fn_80379A38(s32 *,s32);
+s32 size; u32 a,b;
+if(fn_800AC12C(arg0)) {
+a=M2C_FIELD(arg0,u32 *,8);
+fn_80379A38(&size,(s32)arg0+(((a>>8)&0xff00)|(a>>24)|(((a<<8)&0xff0000)|(a<<24))));
+a=M2C_FIELD(arg0,u32 *,8);
+return size+(((a>>8)&0xff00)|(a>>24)|(((a<<8)&0xff0000)|(a<<24)));
+}
+a=M2C_FIELD(arg0,u32 *,4); b=M2C_FIELD(arg0,u32 *,8);
+return (((b>>8)&0xff00)|(b>>24)|(((b<<8)&0xff0000)|(b<<24)))+(((a>>8)&0xff00)|(a>>24)|(((a<<8)&0xff0000)|(a<<24)));
 }
 
 void *fn_800AC1F0(void *arg0, s32 arg1) {
