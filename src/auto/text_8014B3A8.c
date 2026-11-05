@@ -401,13 +401,13 @@ entry+=0x1c;
 }
 
 #pragma use_lmw_stmw on
-s32 fn_8014BA5C(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
+extern "C" s32 fn_8014BA5C(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 fn_8000D760(s32); s32 fn_8000D7B8(s32);
 void fn_8014C0FC(void *); s32 fn_801682DC(s32);
 M2C_UNK fn_801685E8(s32,s32);
 s32 fn_8014BF38(void *,s32,...);
 extern const char lbl_803BFD28[];
-s32 off,i,obj,start,end; void *entry;
+s32 off,start,obj,i,end; void *entry;
 fn_8014C0FC(arg0);
 switch(arg2) {
 case 0:M2C_FIELD(arg0,s32*,0x190)=0; start=1;end=9;break;
@@ -421,7 +421,7 @@ default:return fn_8014BF38(arg0,(s32)(lbl_803BFD28+0x8E));
 M2C_FIELD(arg0,s32*,0x5C)=end-start;
 if(end-start<=0)return 0;
 M2C_FIELD(arg0,s32*,0x58)=fn_8000D7B8((end-start)*4);
-for(i=0,off=0;i<M2C_FIELD(arg0,s32*,0x5C);i++,off+=4,start++) {
+for(i=0,off=0;i<M2C_FIELD(arg0,s32*,0x5C);start++,i++,off+=4) {
 obj=fn_8000D760(0xE0);if(obj)obj=fn_801682DC(obj);
 *(s32*)(M2C_FIELD(arg0,u8**,0x58)+off)=obj;
 ((M2C_UNK (*)(s32,s32,s32))fn_801685E8)(*(s32*)(M2C_FIELD(arg0,u8**,0x58)+off),arg1,start);
