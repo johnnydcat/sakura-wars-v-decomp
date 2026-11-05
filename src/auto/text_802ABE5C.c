@@ -1212,9 +1212,10 @@ void fn_802AEEA0(void *arg0, u32 arg1, u32 arg2) {
     s32 i;
     s32 found;
     void *p;
-    s32 j;
-    s32 k;
     void *q;
+    void *r;
+    s32 k;
+    s32 j;
     void *obj;
     M2C_UNK (*callback)(void *, s32, s32);
     s32 flag;
@@ -1233,9 +1234,9 @@ void fn_802AEEA0(void *arg0, u32 arg1, u32 arg2) {
     }
     if (found) {
         if (M2C_FIELD(arg0, u8 *, 0x9E) != 0) {
-            p = arg0;
+            r = arg0;
             for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
-                q = p;
+                q = r;
                 for (k = 0; k < M2C_FIELD(arg0, s32 *, 0x90); k++) {
                     if (M2C_FIELD(q, void **, 0xC) != 0) {
                         obj = *M2C_FIELD(q, void ***, 0xC);
@@ -1249,7 +1250,7 @@ void fn_802AEEA0(void *arg0, u32 arg1, u32 arg2) {
                     }
                     q = (void *) ((char *) q + 4);
                 }
-                p = (void *) ((char *) p + 0x10);
+                r = (void *) ((char *) r + 0x10);
             }
             M2C_FIELD(arg0, u8 *, 0x9E) = 0;
         }
