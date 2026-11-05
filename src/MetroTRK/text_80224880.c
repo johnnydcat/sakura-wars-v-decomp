@@ -485,7 +485,7 @@ s32 gdev_cc_read(void *arg0, s32 arg1) {
     s32 fn_80214964(void);
     s32 fn_80214A08(void *, s32);
     s32 fn_80224B54(void *);
-    void fn_80224B80(void *, void *, s32);
+    s32 fn_80224B80(void *, void *, s32);
     s32 fn_80224C88(void *, void *, s32);
     extern s32 lbl_80570098;
     extern u8 lbl_8044C530[];
@@ -549,7 +549,7 @@ s32 gdev_cc_post_stop(void) {
 s32 gdev_cc_peek(void) {
     s32 fn_80214964(void);
     s32 fn_80214A08(void *, s32);
-    void fn_80224B80(void *, void *, s32);
+    s32 fn_80224B80(void *, void *, s32);
     extern u8 lbl_8044C530[];
     u8 buf[0x500];
     s32 size;
@@ -1945,6 +1945,35 @@ void fn_80228F9C(s32 arg0) {
     buf[3] = value;
     buf[4] = M2C_FIELD(gTRKExceptionStatus_8040C3D0, u16 *, 8);
     fn_80226C50(arg0, buf, 0x40);
+}
+
+s32 fn_80229038(void) {
+extern u8 lbl_8044DF58[24];
+extern u8 gTRKCPUState[1072];
+M2C_UNK TRKTargetSetStopped(s32);
+s32 stop;
+if(M2C_FIELD(lbl_8044DF58,s32*,0)) {
+stop=1;
+M2C_FIELD(gTRKCPUState,u32*,0x1f8)=(M2C_FIELD(gTRKCPUState,u32*,0x1f8)&~0x400)|0x8000;
+if(M2C_FIELD(lbl_8044DF58,s32*,0) && (u16)M2C_FIELD(gTRKCPUState,u32*,0x2f8)==0xd00){
+switch(M2C_FIELD(lbl_8044DF58,s32*,4)){
+case 0:
+if(M2C_FIELD(lbl_8044DF58,s32*,8)!=0) stop=0;
+break;
+case 1:
+if(M2C_FIELD(gTRKCPUState,u32*,0x80)>=M2C_FIELD(lbl_8044DF58,u32*,0xc) &&
+M2C_FIELD(gTRKCPUState,u32*,0x80)<=M2C_FIELD(lbl_8044DF58,u32*,0x10)) stop=0;
+break;
+}
+}
+if(stop) M2C_FIELD(lbl_8044DF58,s32*,0)=0;
+else {
+TRKEnableTrace();
+if(M2C_FIELD(lbl_8044DF58,s32*,4)==0 || M2C_FIELD(lbl_8044DF58,s32*,4)==0x10) M2C_FIELD(lbl_8044DF58,s32*,8)--;
+TRKTargetSetStopped(0);
+}
+}
+return M2C_FIELD(lbl_8044DF58,s32*,0);
 }
 
 s32 fn_8022915C(s32 arg0, s32 arg1) {
