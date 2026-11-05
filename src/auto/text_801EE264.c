@@ -2613,7 +2613,7 @@ M2C_UNK fn_8009AE54(s32, Variant *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 Variant v;
 void *obj;
-s32 count, type, value;
+s32 count, value, type;
 s32 p = fn_80095D1C(0x1013);
 switch (M2C_FIELD(arg0,s32*,0x2C0)) {
 case 0:
