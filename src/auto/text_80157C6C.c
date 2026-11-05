@@ -124,6 +124,12 @@ static inline void setScale18C(void *arg0, f32 value) {
     }
 }
 
+typedef struct Flags583F8 {
+    u32 high : 28;
+    u32 active : 1;
+    u32 low : 3;
+} Flags583F8;
+
 typedef struct Flags84 {
     u32 pad : 31;
     u32 bit : 1;
