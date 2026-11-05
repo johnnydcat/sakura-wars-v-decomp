@@ -971,7 +971,8 @@ s32 fn_803193D0(void *arg0) {
     return fn_803193D0((void *) fn_803194E0(arg0));
 }
 #pragma push
-#pragma inline_depth(5)
+#pragma auto_inline on
+#pragma inline_depth(8)
 s32 fn_803194F0(void *arg0) {
     return fn_803193D0(M2C_FIELD(arg0, void **, 0x2C));
 }
@@ -1398,6 +1399,35 @@ void fn_8031A900(void) {
     extern u8 fn_8031A930[];
 
     fn_802C3C90(fn_8034B500(), 4, (M2C_UNK) fn_8031A930);
+}
+
+void fn_8031A930(s32 arg0, s32 arg1) {
+    void OSSetAlarm(void *, s64, void (*)(void *, void *));
+    M2C_UNK fn_8034B0C0(void *);
+    void fn_8034B4F0(void *, s32);
+    void fn_8031A900();
+    extern void *lbl_804E7348[];
+    u8 *p;
+
+    if (lbl_804E7348[0] != NULL) {
+        switch (arg1) {
+        case 0:
+            M2C_FIELD((u8 *) lbl_804E7348[0] + arg0 * 0x68, u8 *, 0x62) = 1;
+            break;
+        case -3:
+            M2C_FIELD((u8 *) lbl_804E7348[0] + arg0 * 0x68, u8 *, 0x62) = 0;
+            break;
+        case -1:
+            M2C_FIELD((u8 *) lbl_804E7348[0] + arg0 * 0x68, u8 *, 0x62) = 0;
+            break;
+        case -2:
+            p = (u8 *) lbl_804E7348[0] + arg0 * 0x68;
+            fn_8034B4F0(p, arg0);
+            fn_8034B0C0(p);
+            OSSetAlarm(p, (*(u32 *) 0x800000F8 / 4 / 1000) * 50, fn_8031A900);
+            break;
+        }
+    }
 }
 
 void fn_8031AA20(void *arg0, s32 arg1) {
@@ -1935,6 +1965,40 @@ void *fn_80324BC0(struct { u8 pad0[4]; void *next; } *arg0, u32 arg1) {
         }
     }
     return NULL;
+}
+
+s32 fn_80324C00(char *path, char *name) {
+    void fn_802D4290(char *, char *, void *);
+    void fn_802D4230(char *, char *);
+    s32 fn_802D4310(void *, void *);
+    s32 fn_802247E0(char *, char *);
+    extern char lbl_80423CD0[];
+    extern char lbl_80423CD4[];
+    struct {
+        s32 unk0;
+        s32 entryNum;
+        s32 isDir;
+        char *name;
+    } entry;
+    u8 dir[0x18];
+    s32 result = -1;
+
+    fn_802D4290(path, lbl_80423CD0, dir);
+    while (fn_802D4310(dir, &entry) != 0) {
+        if (entry.isDir) {
+            fn_802D4230(path, entry.name);
+            result = fn_80324C00(path, name);
+            fn_802D4230(path, lbl_80423CD4);
+            if (result != -1) {
+                break;
+            }
+        } else if (fn_802247E0(name, entry.name) == 0) {
+            result = entry.entryNum;
+            break;
+        }
+    }
+    fn_802D43D0(dir);
+    return result;
 }
 
 void *fn_80324E30(struct { u8 pad[0x20]; s32 unk20; s32 unk24; void *next; void *prev; } *arg0) {
