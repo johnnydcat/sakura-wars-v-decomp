@@ -4316,7 +4316,7 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
 
 #pragma push
 #pragma global_optimizer off
-s32 fn_8034F440(u32 arg0, u32 arg1) {
+s32 fn_8034F440(s32 arg0, u16 arg1) {
     extern u16 lbl_80428640[];
     extern u16 lbl_804287C0[];
     s32 hi;
@@ -4996,7 +4996,7 @@ s32 fn_80351DD0(s32 final, u32 event) {
     return err == 0;
 }
 
-M2C_UNK __OSShutdownDevices(s32 arg0) {
+void __OSShutdownDevices(s32 arg0) {
 void __OSStopAudioSystem(void);
 s32 __PADDisableRecalibration(s32);
 s32 __OSSyncSram(void);
@@ -5056,7 +5056,7 @@ void fn_80352000(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  s32 OSDisableScheduler(void);
  s32 OSEnableScheduler(void);
- M2C_UNK __OSShutdownDevices(s32);
+ void __OSShutdownDevices(s32);
  void SCInit(void);
  u32 SCCheckStatus(void);
  void fn_80358D90(M2C_UNK);
@@ -5097,7 +5097,7 @@ void fn_80352120(s32 arg0) {
     s32 __OSUnRegisterStateEvent(void);
     s32 OSDisableScheduler(void);
     s32 OSEnableScheduler(void);
-    M2C_UNK __OSShutdownDevices(s32);
+    void __OSShutdownDevices(s32);
     M2C_UNK fn_80357050(s32);
     void fn_80351CB0(s32, s32);
     M2C_UNK __OSInitSTM(void);
@@ -5145,7 +5145,7 @@ void __OSReturnToMenu(u8 arg0) {
     s32 __OSWriteExpiredFlagIfSet(void);
     s32 OSDisableScheduler(void);
     s32 OSEnableScheduler(void);
-    M2C_UNK __OSShutdownDevices(s32);
+    void __OSShutdownDevices(s32);
     u8 flags[0x20];
     s32 expired;
     s32 remain;
@@ -6974,17 +6974,16 @@ SCControl *end;
 u8 *buf;
 SCControl *ctrl=(SCControl *)Control_804EF140;
 u8 status;
+void (*finish)(s32);
 void (*callback)(s32)=OpenCallbackFromReload;
 u32 index;
-for (;;) {
+again:
 index=ctrl->unk15A+1;
 ctrl->unk15A=index;
 if((u8)index < 2) {
 ctrl->unk159=0;
 if (NANDPrivateOpenAsync((s32)ctrl->unk164[(u8)index],(s32)ctrl->unk8,1,(s32)callback,ctrl->unk94)==0) return;
-continue;
-}
-break;
+goto again;
 }
 if (ctrl->unk160 == 0) { status=3; } else {
 buf=(u8 *)ctrl->unk16C[0];
@@ -6997,8 +6996,9 @@ status=3;
 }
 *(u8 *)0x800038FF=0;
 end=(SCControl *)Control_804EF140;
-if (M2C_FIELD(end,void **,0x15C)) {
-((void (*)(s32))M2C_FIELD(end,void **,0x15C))(end->unk160);
+finish=(void (*)(s32))M2C_FIELD(end,void **,0x15C);
+if (finish) {
+finish(end->unk160);
 M2C_FIELD(end,void **,0x15C)=0;
 }
 BgJobStatus_80570808=status;
