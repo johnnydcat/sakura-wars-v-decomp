@@ -3,6 +3,9 @@
 u32 SCCheckStatus(void);
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
+u8 lbl_804F7600[4608];
+u8 lbl_804F8800[4608];
+u8 lbl_804F9A00[3456];
 typedef struct AXBufferStorage { s32 a[1152]; s32 b[1152]; s32 c[864]; } AXBufferStorage;
 extern u8 lbl_804E9878[], lbl_804EC278[];
 extern u8 *lbl_80570690;
