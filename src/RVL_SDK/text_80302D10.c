@@ -2534,6 +2534,27 @@ if(buf!=NULL) { if(buf!=NULL) iosFree(hId_805705BC,buf); }
 return ret;
 }
 
+s32 fn_8030FD30(const char *src, const char *dst, s32 cb, s32 arg) {
+extern s32 hId_805705BC;
+extern s32 __fsFd_8056F7A8;
+extern M2C_UNK _isfsFuncCb[];
+u32 strnlen(const char *,u32);
+void *iosAllocAligned(s32,s32,s32);
+s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
+void *memcpy(void*,const void*,u32);
+u32 len,len2;
+u8 *buf;
+if(src==NULL || dst==NULL || __fsFd_8056F7A8<0 || (len=strnlen(src,0x40))==0x40 || (len2=strnlen(dst,0x40))==0x40) return -0x65;
+buf=iosAllocAligned(hId_805705BC,0x140,0x20);
+if(buf==NULL) return -0x76;
+M2C_FIELD(buf,s32*,0x100)=cb;
+M2C_FIELD(buf,s32*,0x104)=arg;
+M2C_FIELD(buf,s32*,0x108)=0;
+memcpy(buf,src,len+1);
+memcpy(buf+0x40,dst,len2+1);
+return IOS_IoctlAsync(__fsFd_8056F7A8,8,(M2C_UNK)buf,0x80,0,0,_isfsFuncCb,buf);
+}
+
 s32 fn_8030FF70(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 otherPerm) {
     extern s32 hId_805705BC;
     extern s32 __fsFd_8056F7A8;
