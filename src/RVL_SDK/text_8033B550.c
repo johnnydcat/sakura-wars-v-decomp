@@ -1169,6 +1169,32 @@ s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
+s32 iosCreateHeap(s32 base, s32 size) {
+extern u8 lbl_804E8080[128];
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+s32 index=-4;
+s32 enabled=OSDisableInterrupts();
+if(!(base&31)) {
+for(index=0;index<8;index++) {
+if(M2C_FIELD(lbl_804E8080+index*16,s32 *,0)==0) break;
+}
+if(index==8) index=-5;
+else {
+u8 *heap=lbl_804E8080+index*16;
+M2C_FIELD(heap,s32 *,0)=base;
+M2C_FIELD(heap,s32 *,8)=size;
+M2C_FIELD(heap,void **,12)=(void *)base;
+M2C_FIELD(base,u32 *,0)=0xBABE0000;
+M2C_FIELD(M2C_FIELD(heap,void **,12),u32 *,4)=size-16;
+M2C_FIELD(M2C_FIELD(heap,void **,12),u32 *,8)=0;
+M2C_FIELD(M2C_FIELD(heap,void **,12),u32 *,12)=0;
+}
+}
+OSRestoreInterrupts(enabled);
+return index;
+}
+
 void *iosAllocAligned(s32 heap, u32 size, u32 align) {
     void *fn_8033D070(s32, u32, u32);
     return fn_8033D070(heap, size, align);
