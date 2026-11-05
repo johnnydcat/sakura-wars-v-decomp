@@ -12176,23 +12176,20 @@ void *fn_80047CB0(void *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
 void fn_80022978(); M2C_UNK fn_8004822C();
 extern u8 lbl_803E6238[]; extern const f32 lbl_805713E0; extern const f32 lbl_805713E4;
 u32 raw;
-f32 one, zero;
 fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,u8 **,4)=lbl_803E6238;
 raw=**M2C_FIELD(arg0,u32 ***,0x2C);
 if((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))==0) { M2C_FIELD(arg0,u32 *,0)|=0x40000000; return arg0; }
-one=lbl_805713E0;
-zero=lbl_805713E4;
-M2C_FIELD(arg0,f32 *,0x60)=one;
-M2C_FIELD(arg0,f32 *,0x64)=one;
-M2C_FIELD(arg0,f32 *,0x68)=one;
-M2C_FIELD(arg0,f32 *,0x6C)=one;
-M2C_FIELD(arg0,f32 *,0x30)=M2C_FIELD(arg0,f32 *,0x34)=M2C_FIELD(arg0,f32 *,0x38)=zero;
-M2C_FIELD(arg0,f32 *,0x3C)=one;
+M2C_FIELD(arg0,f32 *,0x60)=lbl_805713E0;
+M2C_FIELD(arg0,f32 *,0x64)=lbl_805713E0;
+M2C_FIELD(arg0,f32 *,0x68)=lbl_805713E0;
+M2C_FIELD(arg0,f32 *,0x6C)=lbl_805713E0;
+M2C_FIELD(arg0,f32 *,0x30)=M2C_FIELD(arg0,f32 *,0x34)=M2C_FIELD(arg0,f32 *,0x38)=lbl_805713E4;
+M2C_FIELD(arg0,f32 *,0x3C)=lbl_805713E0;
 M2C_FIELD(arg0,s32 *,0x70)=0;
-M2C_FIELD(arg0,f32 *,0x7C)=zero;
+M2C_FIELD(arg0,f32 *,0x7C)=lbl_805713E4;
 M2C_FIELD(arg0,s32 *,0x74)=0;
-fn_8004822C(arg0,one); return arg0;
+fn_8004822C(arg0,lbl_805713E0); return arg0;
 }
 
 void *fn_80047D64(void *arg0, s32 arg1) {
@@ -18007,16 +18004,21 @@ f32 fn_80063374(void *arg0, void *arg1, void *arg2) {
         f32 z;
         f32 w;
     } Vec4;
-    f32 fn_803787CC(void *, void *, void *, Vec4);
+    f32 fn_803787CC();
     M2C_UNK fn_803A1240();
     Vec4 in;
     Vec4 tmp;
     Vec4 out;
+    f32 *src;
 
-    in = *(Vec4 *)arg1;
-    fn_803A1240(&out, (f32 *)arg1 + 4, (f32 *)arg1);
+    src = (f32 *)arg1;
+    in.x = src[0];
+    in.y = src[1];
+    in.z = src[2];
+    in.w = src[3];
+    fn_803A1240(&out, src + 4, src);
     tmp = out;
-    return fn_803787CC(arg2, arg0, &in, tmp) - M2C_FIELD(arg1, f32 *, 0x20);
+    return fn_803787CC(arg2, arg0, &in, tmp) - src[8];
 }
 
 #pragma push
@@ -19103,13 +19105,15 @@ extern "C" void fn_8006977C(void *arg0) {
     u32 i;
     u64 val1;
     u64 val2;
+    f32 a;
 
     count = fn_8000FC10();
     for (i = 0; i < count; i++) {
         target = M2C_FIELD(fn_8000FBB0(i), void **, 0x28);
         val1 = M2C_FIELD(arg0, VValue **, 0x10C)->v13();
+        a = fn_800B4758(&val1);
         val2 = M2C_FIELD(arg0, VValue **, 0x108)->v13();
-        fn_8036ECA4(target, fn_800B4758(&val2), fn_800B4758(&val1));
+        fn_8036ECA4(target, fn_800B4758(&val2), a);
     }
 }
 
