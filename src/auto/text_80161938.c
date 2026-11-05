@@ -3260,14 +3260,15 @@ void fn_801744B8(void *arg0) {
 void fn_801744FC(void *arg0) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FF68;
-    void *t;
     f32 *a;
+    void *t;
     s32 *e;
     s32 v;
 
     fn_8016F920(arg0, 2);
     M2C_FIELD(arg0, s32 *, 0x60) = M2C_FIELD(arg0, s32 *, 0xF4);
-    M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & ~0x40) | 2;
+    M2C_FIELD(arg0, u32 *, 4) &= ~0x40;
+    M2C_FIELD(arg0, u32 *, 4) |= 2;
     t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     if (t != NULL) e = (s32 *)(M2C_FIELD(t, s32 *, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C);
     else e = NULL;
@@ -5233,6 +5234,29 @@ void fn_80177A80(void *arg0) {
         }
     }
 }
+
+void fn_80177BF8(void *arg0) {
+M2C_UNK fn_8009AE54(void*,void*);M2C_UNK fn_8037D0E8(void*,s32);
+M2C_UNK fn_800C7FA8(s32,s32,s32);
+Tmp77540 tmpB,tmpA;
+s32 handle,x,y,type,count;
+Ref77540 *obj,*p;
+if(lbl_8056FF88) obj=(Ref77540*)M2C_FIELD(lbl_8056FF88,void**,0x98);else obj=0;
+handle=M2C_FIELD(obj,s32*,0x58);
+if(handle==0) {tmpB.ptr=0;tmpB.f0=0;tmpB.f10=0;p=tmpB.ptr;if(p){count=p->count-1;p->count=count;if(count==0) fn_8037D0E8(p,0);} tmpB.ptr=0;
+M2C_FIELD(arg0,u16*,0x2BC)|=0x80; fn_8009AE54((char*)arg0+0x29C,&tmpB);
+if((char*)&tmpB+4!=0 && tmpB.ptr!=0) {obj=tmpB.ptr;count=obj->count-1;obj->count=count;if(count==0) fn_8037D0E8(obj,0);}} else {
+y=1;if(M2C_FIELD(arg0,s32*,0x10)>1) {
+type=M2C_FIELD(arg0,s32*,0x38);
+if(type==0) y=M2C_FIELD(arg0,s32*,0x28);else if(type==1) y=(s32)M2C_FIELD(arg0,f32*,0x28);else y=0;
+}
+type=M2C_FIELD(arg0,s32*,0x24);
+if(type==0) x=M2C_FIELD(arg0,s32*,0x14);else if(type==1) x=(s32)M2C_FIELD(arg0,f32*,0x14);else x=0;
+fn_800C7FA8(handle,x,y);
+tmpA.ptr=0;tmpA.f0=1;tmpA.f10=0;p=tmpA.ptr;if(p){count=p->count-1;p->count=count;if(count==0) fn_8037D0E8(p,0);} tmpA.ptr=0;
+M2C_FIELD(arg0,u16*,0x2BC)|=0x80; fn_8009AE54((char*)arg0+0x29C,&tmpA);
+if((char*)&tmpA+4!=0 && tmpA.ptr!=0) {obj=tmpA.ptr;count=obj->count-1;obj->count=count;if(count==0) fn_8037D0E8(obj,0);}
+}}
 
 void fn_80177DB4(void *arg0) {
     typedef struct {
