@@ -9423,6 +9423,36 @@ s32 fn_800D564C(void *arg0) {
     return 1;
 }
 
+void fn_800D5694(void *arg0) {
+    M2C_UNK fn_8001788C(s32, void *, ...);
+    M2C_UNK fn_800D80E4(void *, s32);
+    void fn_800D6448(void);
+    M2C_UNK fn_8000BDBC(void *);
+    void fn_800D9C6C(s32);
+    void fn_800D96DC(s32);
+    s32 fn_800D9CAC(void);
+    s32 fn_800D971C(void);
+    extern const u8 lbl_803BA020[];
+
+    switch (M2C_FIELD(arg0, s32 *, 0x6C)) {
+    case 0:
+        fn_8001788C((s32)arg0, (void *)lbl_803BA020, 0x1B, 6, 1, 1, 0x11);
+        fn_800D6448();
+        fn_8000BDBC(arg0);
+        fn_800D9C6C((s32)arg0);
+        fn_800D96DC((s32)arg0);
+        M2C_FIELD(arg0, s32 *, 0x6C)++;
+        break;
+    case 1:
+        if (fn_800D9CAC() != 0 && (M2C_FIELD(fn_800D9CAC(), u32 *, 4) & 0x20000000) &&
+            fn_800D971C() != 0 && (M2C_FIELD(fn_800D971C(), u32 *, 4) & 0x20000000)) {
+            M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
+            fn_800D80E4(arg0, 0);
+        }
+        break;
+    }
+}
+
 #pragma push
 #pragma auto_inline off
 #pragma cplusplus on
