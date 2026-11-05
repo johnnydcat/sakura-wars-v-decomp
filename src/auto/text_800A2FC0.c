@@ -9043,6 +9043,43 @@ s32 fn_800C5074(void) {
     return 1;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_800C507C(void *arg0) {
+s32 fn_800C51C8(void*);
+u32 a,b,c,d,e,f,g;
+u32 i;
+void *p;
+if(M2C_FIELD(arg0,u32*,0x24)) {
+M2C_FIELD(arg0,u32*,0x24)+=(u32)arg0;
+for(i=0;i<M2C_FIELD(arg0,u32*,0x20);i++) {
+a=M2C_FIELD(arg0,u32**,0x24)[i];
+M2C_FIELD(arg0,u32**,0x24)[i]=__lwbrx(&a,0);
+M2C_FIELD(arg0,u32**,0x24)[i]+=(u32)arg0;
+p=M2C_FIELD(arg0,void***,0x24)[i];
+b=M2C_FIELD(p,u32*,16);
+M2C_FIELD(p,u32*,16)=__lwbrx(&b,0);
+p=M2C_FIELD(arg0,void***,0x24)[i];
+c=M2C_FIELD(p,u32*,20);
+M2C_FIELD(p,u32*,20)=__lwbrx(&c,0);
+p=M2C_FIELD(arg0,void***,0x24)[i];
+d=M2C_FIELD(p,u32*,24);
+M2C_FIELD(p,u32*,24)=__lwbrx(&d,0);
+p=M2C_FIELD(arg0,void***,0x24)[i];
+e=M2C_FIELD(p,u32*,28);
+M2C_FIELD(p,u32*,28)=__lwbrx(&e,0);
+p=M2C_FIELD(arg0,void***,0x24)[i];
+f=M2C_FIELD(p,u32*,32);
+M2C_FIELD(p,u32*,32)=__lwbrx(&f,0);
+p=M2C_FIELD(arg0,void***,0x24)[i];
+g=M2C_FIELD(p,u32*,36);
+M2C_FIELD(p,u32*,36)=__lwbrx(&g,0);
+if(!fn_800C51C8(M2C_FIELD(arg0,void***,0x24)[i])) return 0;
+}
+}
+return 1;
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_800C51C8(void *arg0) {
     return 1;
 }
