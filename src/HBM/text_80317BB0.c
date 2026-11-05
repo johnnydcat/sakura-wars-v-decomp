@@ -1,5 +1,13 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct HBMSource8031 {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[0x18];
+    s32 unk2C;
+    u8 pad30[0xC];
+    void *unk3C;
+} HBMSource8031;
 typedef struct HBMAlarmStorage {
     u8 pad[0x468];
     u8 alarmsA[4][0x30];
@@ -1119,17 +1127,17 @@ void fn_80319690(s32 arg0,s32 arg1) {
  s32 status=arg1;
  switch(status) {
  case 0:
- if(M2C_FIELD(lbl_804E7338[channel],s8*,0x40)==0) {
+ if(M2C_FIELD(lbl_804E7338[channel],char*,0x40)==0) {
  fn_802C2F60(channel,(s32)fn_803197A0);
- M2C_FIELD(lbl_804E7338[channel],s8*,0x40)=1;
+ M2C_FIELD(lbl_804E7338[channel],char*,0x40)=1;
  }
  fn_802C3C90(channel,0,0);
  break;
  case -1:
  fn_802C2F60(channel,M2C_FIELD(lbl_804E7338[channel],s32*,0x28));
- M2C_FIELD(lbl_804E7338[channel],s8*,0x40)=0;
- M2C_FIELD(lbl_804E7338[channel],s8*,0x42)=0;
- M2C_FIELD(lbl_804E7338[channel],s8*,0x43)=0;
+ M2C_FIELD(lbl_804E7338[channel],char*,0x40)=0;
+ M2C_FIELD(lbl_804E7338[channel],char*,0x42)=0;
+ M2C_FIELD(lbl_804E7338[channel],char*,0x43)=0;
  break;
  }
  callback=M2C_FIELD(lbl_804E7338[channel],void(**)(s32,s32),0x24);
@@ -1685,8 +1693,8 @@ void fn_8031B5C0(f32 vol) {
     void fn_8033B540(void *, s32);
     extern const f32 lbl_803D8070[];
     extern void *lbl_804E7350[];
-    s32 db;
     s32 i;
+    s32 db;
 
     if (lbl_804E7350[0] != NULL) {
         if (vol <= lbl_803D8070[10]) {
@@ -2145,6 +2153,39 @@ M2C_UNK fn_80323C00(void *arg0) {
     }
     return M2C_FIELD(arg0, s32 *, 0xB8);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80323C20(void *arg0, s32 arg1) {
+    HBMScale2 scale;
+    u32 enabled = arg1 != 0;
+    M2C_FIELD(arg0, u8 *, 0x2A8) = (M2C_FIELD(arg0, u8 *, 0x2A8) & ~0x20) | (enabled << 5);
+    M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
+    if (enabled) {
+        void *config = M2C_FIELD(arg0, void **, 4);
+        scale = HBMScale2(M2C_FIELD(config, f32 *, 0x34), M2C_FIELD(config, f32 *, 0x38));
+        void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10);
+        M2C_FIELD(p, f32 *, 0x44) = scale.x;
+        M2C_FIELD(p, f32 *, 0x48) = scale.y;
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x20) == 0) {
+p = M2C_FIELD(M2C_FIELD(arg0, void **, 572), void **, 0x10); M2C_FIELD(p, f32 *, 0x44) = scale.x; M2C_FIELD(p, f32 *, 0x48) = scale.y;
+p = M2C_FIELD(M2C_FIELD(arg0, void **, 576), void **, 0x10); M2C_FIELD(p, f32 *, 0x44) = scale.x; M2C_FIELD(p, f32 *, 0x48) = scale.y;
+p = M2C_FIELD(M2C_FIELD(arg0, void **, 580), void **, 0x10); M2C_FIELD(p, f32 *, 0x44) = scale.x; M2C_FIELD(p, f32 *, 0x48) = scale.y;
+p = M2C_FIELD(M2C_FIELD(arg0, void **, 584), void **, 0x10); M2C_FIELD(p, f32 *, 0x44) = scale.x; M2C_FIELD(p, f32 *, 0x48) = scale.y;
+        }
+    } else {
+        scale = HBMScale2(lbl_803D838C, lbl_803D838C);
+        void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10);
+        M2C_FIELD(p, f32 *, 0x44) = scale.x;
+        M2C_FIELD(p, f32 *, 0x48) = scale.y;
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x20) == 0) {
+p = M2C_FIELD(M2C_FIELD(arg0, void **, 572), void **, 0x10); M2C_FIELD(p, f32 *, 0x44) = scale.x; M2C_FIELD(p, f32 *, 0x48) = scale.y;
+p = M2C_FIELD(M2C_FIELD(arg0, void **, 576), void **, 0x10); M2C_FIELD(p, f32 *, 0x44) = scale.x; M2C_FIELD(p, f32 *, 0x48) = scale.y;
+p = M2C_FIELD(M2C_FIELD(arg0, void **, 580), void **, 0x10); M2C_FIELD(p, f32 *, 0x44) = scale.x; M2C_FIELD(p, f32 *, 0x48) = scale.y;
+p = M2C_FIELD(M2C_FIELD(arg0, void **, 584), void **, 0x10); M2C_FIELD(p, f32 *, 0x44) = scale.x; M2C_FIELD(p, f32 *, 0x48) = scale.y;
+        }
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80320D60(s32, s32, void *);
