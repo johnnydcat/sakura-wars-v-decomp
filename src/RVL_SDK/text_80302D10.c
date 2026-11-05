@@ -1,7 +1,7 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 
-extern volatile u32 lbl_805704B8;
+extern volatile s32 lbl_805704B8;
 
 #pragma cplusplus on
 struct VNode80325 {
@@ -1488,12 +1488,14 @@ void fn_80309980(u32 arg0) {
     extern u8 lbl_804E5EE0[];
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
+    u8 *buf;
 
     if (arg0 == 0x80) {
-        if (fn_80347230(work, &work->bufs[1], 0x80, fn_803097F0, work->block) != 0) {
-            (&work->bufs[0])->index = 1;
-            if (fn_80347320(work, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
-                if (fn_80348000(work, fn_80309440, work->block) != 0) {
+        if (fn_80347230(&work[0], &work[0].bufs[1], 0x80, fn_803097F0, work[0].block) != 0) {
+            buf = (u8 *)&work[0].bufs[0];
+            M2C_FIELD(buf, u32 *, 0x18) = 1;
+            if (fn_80347320(&work[0], buf, 0x80, fn_80309470, work[0].block) != 0) {
+                if (fn_80348000(&work[0], fn_80309440, work[0].block) != 0) {
                     cb = lbl_80570540[0];
                     if (cb != NULL) {
                         cb(2, 0);
@@ -1502,7 +1504,7 @@ void fn_80309980(u32 arg0) {
             }
         }
     } else {
-        if (fn_803473A0(work, 0, 0, fn_803098E0, work->block) != 0) {
+        if (fn_803473A0(&work[0], 0, 0, fn_803098E0, work[0].block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
@@ -2861,8 +2863,8 @@ s32 fn_80311F50(void) {
     extern u8 lbl_805705E8;
     extern u8 lbl_805705E9;
     extern u8 lbl_80570600;
-    M2C_UNK level;
     u8 enabled;
+    M2C_UNK level;
     u32 pi;
     s32 diff;
 
