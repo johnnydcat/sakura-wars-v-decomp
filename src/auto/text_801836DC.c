@@ -4995,7 +4995,7 @@ void fn_8019A698(void *arg0) {
  extern void *lbl_8056FFBC;
  s32 ctx;
  s32 flags;
- u32 value;
+ u16 value;
  s32 ready;
  void *p;
  if(!(M2C_FIELD(arg0,u32*,4)&0x40000000)) {
@@ -5019,7 +5019,7 @@ void fn_8019A698(void *arg0) {
  }
  fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=0x1770;
  fn_803633CC(ctx,M2C_FIELD(arg0,s32*,0x50),0,1);
- fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=value & 0xFFFF;
+ fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=__and(value, 0xFFFF);
  fn_80362BB0(ctx);fn_8035E06C(M2C_FIELD(ctx,s32*,0x120),0,flags);
  }
  }
@@ -8367,12 +8367,12 @@ void fn_8036B730(void *);
 M2C_UNK fn_8036B878(s32,void *);
 M2C_UNK fn_8039E28C(s32);
 extern s32 lbl_8056F518,lbl_8056FF78,lbl_805709A0;
-register s32 special;
+void *p;
+s32 special;
 void *head,*tail;
 u32 i;
 void *node;
 s32 ctx;
-void *p;
 fn_8039E28C(fn_80362980(lbl_805709A0));
 special=0;head=0;tail=0;
 for(i=0;i<M2C_FIELD(arg0,u32 *,0x4d0);i++) {
@@ -14969,6 +14969,60 @@ void fn_8019ECE0(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = 1;
     }
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_801C8110(void *arg0, s32 arg1) {
+    extern void *lbl_8056FFBC;
+    s32 result;
+
+    if (M2C_FIELD((u8 *) arg0 + arg1 * 4, s32 *, 0x60) != 0) {
+        return 0;
+    }
+    switch (arg1) {
+    case 1:
+        result = M2C_FIELD(M2C_FIELD(arg0, SelectVt **, 0x4C), s32 *, 0x54) & 1;
+        break;
+    case 2:
+        result = 0;
+        if (M2C_FIELD(arg0, s32 *, 0x54) != 0 && M2C_FIELD(arg0, SelectVt **, 0x4C)->v27() != 0) {
+            result = 1;
+        }
+        break;
+    case 3:
+        result = M2C_FIELD(arg0, SelectVt **, 0x4C)->v32(1, 0);
+        break;
+    case 4:
+        result = M2C_FIELD(arg0, SelectVt **, 0x4C)->v33(1, 0, 1);
+        break;
+    case 5:
+        result = M2C_FIELD(arg0, SelectVt **, 0x4C)->v29();
+        break;
+    case 6:
+        result = M2C_FIELD(arg0, SelectVt **, 0x4C)->v30(1, 0);
+        break;
+    case 7:
+        result = M2C_FIELD(arg0, SelectVt **, 0x4C)->v28();
+        break;
+    case 8:
+        result = 1;
+        break;
+    case 9:
+        if (M2C_FIELD(lbl_8056FFBC, u32 *, 0x224) < 0x63) {
+            result = M2C_FIELD(M2C_FIELD(arg0, SelectVt **, 0x4C), u32 *, 0x60) & 0x80;
+        } else {
+            result = 0;
+        }
+        break;
+    case 15:
+        result = 1;
+        break;
+    default:
+        result = 0;
+        break;
+    }
+    return result;
+}
+#pragma cplusplus reset
 
 s32 fn_801CC084(s32 arg0) {
     switch (arg0) {
