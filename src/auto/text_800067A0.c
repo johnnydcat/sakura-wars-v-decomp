@@ -1466,7 +1466,7 @@ void fn_8000A5D0(void) {
     extern s32 lbl_8043A180[];
     s32 base;
     s32 off;
-    u32 i;
+    unsigned i;
 
     base = fn_8000F660(6);
     off = 0;
