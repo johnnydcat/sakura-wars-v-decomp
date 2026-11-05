@@ -315,6 +315,92 @@ f32 fn_80091774(void) {
     return result;
 }
 
+f32 fn_8009195C(void) {
+    s32 fn_800914AC(void);
+    void fn_800A6B68(void *, s32, s32);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    extern const f32 lbl_80571A18, lbl_80571A30, lbl_80571A2C;
+    Variant a;
+    Variant b;
+    Variant c;
+    f32 result;
+    void *obj;
+    s32 count;
+    s32 value;
+    s32 flag;
+    s32 cond;
+
+    flag = 0;
+    cond = fn_800914AC() != 0;
+    if (cond != 0) {
+        fn_800A6B68(&a, 2, 5);
+        flag = 1;
+        if (a.type == 0) {
+            value = a.value.i;
+        } else if (a.type == 1) {
+            value = (s32) a.value.f;
+        } else {
+            value = 0;
+        }
+        cond = value == 0;
+    }
+    if (flag != 0) {
+        if (&a.obj != NULL) {
+            obj = a.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+    }
+    if (cond != 0) {
+        fn_800A6B68(&b, 2, 0xE);
+        if (b.type == 0) {
+            result = (f32) b.value.i;
+        } else if (b.type == 1) {
+            result = b.value.f;
+        } else {
+            result = lbl_80571A18;
+        }
+        if (&b.obj != NULL) {
+            obj = b.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+    } else {
+        fn_800A6B68(&c, 2, 9);
+        if (c.type == 0) {
+            result = (f32) c.value.i;
+        } else if (c.type == 1) {
+            result = c.value.f;
+        } else {
+            result = lbl_80571A18;
+        }
+        if (&c.obj != NULL) {
+            obj = c.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+    }
+    if (result <= lbl_80571A30) {
+        result = lbl_80571A2C;
+    }
+    return result;
+}
+
 #pragma fp_contract reset
 
 s32 fn_80091B58(void) {
