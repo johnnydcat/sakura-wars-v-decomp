@@ -1873,7 +1873,7 @@ extern "C" void fn_80186FD8(void *arg0) {
  if(q) {
  f32 w2,z2,y2,x2;
  void *base;
- u32 index;
+ u64 index;
  base=lbl_8056FFBC;
  index=M2C_FIELD(arg0,u32 *,0x64);
  p=(u8 *)M2C_FIELD(base,void **,0x50)+index*16;
@@ -11828,7 +11828,7 @@ void fn_801AE044(s32 arg0) {
 }
 
 void *fn_801AE04C(void *arg0) {
-    M2C_UNK fn_801AB1EC(void *);
+    M2C_UNK fn_801AB1EC();
     s32 fn_801AE55C(void *);
     void fn_801AE640(void *);
     void fn_801AE6F4(void *);
