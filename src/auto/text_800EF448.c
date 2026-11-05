@@ -25821,6 +25821,7 @@ void fn_801480E4(void) {
 void fn_801480E8(void *arg0) {
 M2C_UNK fn_8037EDD0();
 extern const f32 lbl_80572EF0, lbl_80572EF4, lbl_80572EF8, lbl_80572EFC, lbl_80572F00;
+u32 flags;
 s32 buf[6]; s32 i; void *obj; f32 b; f32 a;
 if (!(M2C_FIELD(arg0,u32*,4)&0x08000000)) {
 switch(M2C_FIELD(arg0,s32*,0x48)) {
@@ -25833,8 +25834,9 @@ break;
 case 2:
 obj=*M2C_FIELD(arg0,void***,0x60);
 M2C_FIELD(obj,f32*,0x9C)=lbl_80572EF4;
+flags=M2C_FIELD(obj,u32*,0xF0);
 M2C_FIELD(obj,f32*,0xA0)=lbl_80572EF8;
-M2C_FIELD(obj,u32*,0xF0)|=0x80000000;
+M2C_FIELD(obj,u32*,0xF0)=flags|0x80000000;
 a=lbl_80572EF0; b=lbl_80572EFC;
 for(i=0;i<M2C_FIELD(arg0,s32*,0x64);i++) {
 obj=M2C_FIELD(arg0,void***,0x60)[i];
