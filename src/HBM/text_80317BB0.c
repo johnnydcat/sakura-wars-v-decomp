@@ -1370,7 +1370,7 @@ void fn_8031A900(void) {
 
 void fn_8031AA20(void *arg0, s32 arg1) {
     M2C_UNK fn_802C3C90(s32, M2C_UNK, M2C_UNK);
-    extern u8 fn_8031A820[];
+    void fn_8031A820(s32, s32);
     void *ch;
 
     if (M2C_FIELD(arg0, u8 *, 0x1EC) != 0) {
