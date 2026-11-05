@@ -11707,6 +11707,7 @@ s32 fn_803AC888(s32 arg0, s32 buf, s32 size, const char *fmt, va_list args) {
 }
 
 #pragma use_lmw_stmw on
+#pragma inline_depth 0
 void fn_803AC938(s32 *arg0, const char *arg1, va_list arg2) {
  M2C_UNK fn_8037CF7C(s32,M2C_UNK);
  M2C_UNK fn_8037D0E8(s32,M2C_UNK);
@@ -11722,7 +11723,7 @@ void fn_803AC938(s32 *arg0, const char *arg1, va_list arg2) {
  length=fn_803AC888((s32)arg0,(s32)buffer,512,arg1,arg2);
  if(length>=0) {
  rep=*arg0;
- if(buffer == NULL || length<=0) {}
+ if(!(buffer != NULL && length>0)) {}
  else if(rep==0) rep=fn_803ACD98(arg0,buffer,length,0);
  else rep=fn_803ACF1C(arg0,rep,buffer,length);
  *arg0=rep;
@@ -11735,7 +11736,7 @@ void fn_803AC938(s32 *arg0, const char *arg1, va_list arg2) {
  length=fn_803AC888((s32)arg0,(s32)heap,size,arg1,arg2);
  if(length>=0) {
  rep=*arg0;
- if(heap == NULL || length<=0) {}
+ if(!(heap != NULL && length>0)) {}
  else if(rep==0) rep=fn_803ACD98(arg0,heap,length,0);
  else rep=fn_803ACF1C(arg0,rep,heap,length);
  *arg0=rep;
@@ -11746,6 +11747,7 @@ void fn_803AC938(s32 *arg0, const char *arg1, va_list arg2) {
  size*=2;
  }
 }
+#pragma inline_depth reset
 #pragma use_lmw_stmw reset
 
 void fn_803ACC50(void **arg0) {
@@ -12826,8 +12828,7 @@ s32 fn_803AEA3C(s32 arg0, u8 *arg1, u8 *arg2, void *arg3) {
     }
     len2 = fn_803AEB8C((void *) arg0, (s32) payload2);
     header = type | ((len2 - 1) << 2);
-    header |= ((len1 - 1) << 4) | 0x40;
-    *arg1 = (u8) header;
+    *arg1 = (u8) (header | (((len1 - 1) << 4) | 0x40));
     out = arg1 + 1;
     fn_803AEBE8((void *) arg0, out, (u32) payload1, len1);
     out += len1;
