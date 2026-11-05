@@ -571,27 +571,34 @@ extern "C" void fn_8036E3A4(void);
 extern "C" void fn_8036E4CC(s32,s32);
 extern "C" void fn_8036E770(void*,s32,s32,u32);
 #pragma push
-#pragma auto_inline off
+#pragma inline_depth(0)
 extern "C" void fn_8007BBC8(void *arg0) {
 extern const f32 lbl_805718EC,lbl_805718F8;
 f32 vertices[20];
+
 f32 outer[4],inner[4];
 void *p=M2C_FIELD(arg0,void**,0x110);
 if(p && fn_80079C30(p,outer,inner)) {
 fn_8036E2B0();
 fn_8036E4CC(8,1);
-vertices[0]=outer[0]; vertices[1]=outer[1]; vertices[2]=lbl_805718EC; vertices[3]=lbl_805718F8;
-vertices[4]=outer[0]; vertices[5]=outer[3]; vertices[6]=lbl_805718EC; vertices[7]=lbl_805718F8;
-vertices[8]=outer[2]; vertices[9]=outer[3]; vertices[10]=lbl_805718EC; vertices[11]=lbl_805718F8;
-vertices[12]=outer[2]; vertices[13]=outer[1]; vertices[14]=lbl_805718EC; vertices[15]=lbl_805718F8;
-vertices[16]=outer[0]; vertices[17]=outer[1]; vertices[18]=lbl_805718EC; vertices[19]=lbl_805718F8;
+{ f32 w,z,x,y,bottom,right;
+z=lbl_805718EC; w=lbl_805718F8; y=outer[1]; x=outer[0]; bottom=outer[3]; right=outer[2];
+vertices[0]=x; vertices[1]=y; vertices[2]=z; vertices[3]=w;
+vertices[4]=x; vertices[5]=bottom; vertices[6]=z; vertices[7]=w;
+vertices[8]=right; vertices[9]=bottom; vertices[10]=z; vertices[11]=w;
+vertices[12]=right; vertices[13]=y; vertices[14]=z; vertices[15]=w;
+vertices[16]=x; vertices[17]=y; vertices[18]=z; vertices[19]=w;
 fn_8036E770(vertices,5,5,0xff00ff00);
-vertices[0]=inner[0]; vertices[1]=inner[1]; vertices[2]=lbl_805718EC; vertices[3]=lbl_805718F8;
-vertices[4]=inner[0]; vertices[5]=inner[3]; vertices[6]=lbl_805718EC; vertices[7]=lbl_805718F8;
-vertices[8]=inner[2]; vertices[9]=inner[3]; vertices[10]=lbl_805718EC; vertices[11]=lbl_805718F8;
-vertices[12]=inner[2]; vertices[13]=inner[1]; vertices[14]=lbl_805718EC; vertices[15]=lbl_805718F8;
-vertices[16]=inner[0]; vertices[17]=inner[1]; vertices[18]=lbl_805718EC; vertices[19]=lbl_805718F8;
+}
+{ f32 w,z,x,y,bottom,right;
+z=lbl_805718EC; w=lbl_805718F8; y=inner[1]; x=inner[0]; bottom=inner[3]; right=inner[2];
+vertices[0]=x; vertices[1]=y; vertices[2]=z; vertices[3]=w;
+vertices[4]=x; vertices[5]=bottom; vertices[6]=z; vertices[7]=w;
+vertices[8]=right; vertices[9]=bottom; vertices[10]=z; vertices[11]=w;
+vertices[12]=right; vertices[13]=y; vertices[14]=z; vertices[15]=w;
+vertices[16]=x; vertices[17]=y; vertices[18]=z; vertices[19]=w;
 fn_8036E770(vertices,5,5,0xff0000ff);
+}
 fn_8036E3A4();
 }
 }
