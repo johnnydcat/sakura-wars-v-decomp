@@ -745,7 +745,7 @@ void fn_80202930(u8 *arg0) {
 
 void fn_802029A8(s32 arg0) {
     M2C_UNK fn_802029FC(s32, s32);
-    M2C_UNK fn_80203324(s32);
+    void fn_80203324(s32);
     s32 var_r31;
 
     var_r31 = 0;
@@ -830,7 +830,7 @@ M2C_FIELD(arg1,s32 *,0x24)=0;
 }
 }
 
-M2C_UNK fn_80203324(s32 arg0) {
+void fn_80203324(s32 arg0) {
     f32 fn_80203464(void *,s32,s32);
     u8 *row;
     s32 i;
