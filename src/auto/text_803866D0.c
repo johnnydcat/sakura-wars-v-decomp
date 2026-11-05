@@ -754,7 +754,7 @@ void fn_803885D4(void *arg0,void *arg1,void *arg2){
 extern s32 lbl_80570BB0;
 void fn_8039B420(s32*,s32*,s32*);
 s32 fn_80390EEC(s32,s32,s32,s32,void*);
-void fn_80390CDC(s32,s32,s32,s32,void*);
+s32 fn_80390CDC(s32,s32,s32,s32,void*);
 s32 saved[3];
 s32 bytes;
 s32 q;
@@ -1487,12 +1487,15 @@ M2C_UNK fn_8038D6C0(void *a0, void *a1, void *a2, f32 farg0, f32 farg1, f32 farg
     extern u8 lbl_8056EA30[48];
     u8 *buf;
     void *p, *q, *r;
-    ObjRef arg2 = a2, arg1 = a1, arg0 = a0;
+    ObjRef arg2, arg1, arg0;
     s32 n, size, result1, result2, idx1, idx2;
     u8 *end;
-    p = *(ObjRef)arg0;
-    q = *(ObjRef)arg1;
-    r = *(ObjRef)arg2;
+    arg0 = a0;
+    p = *arg0;
+    arg1 = a1;
+    q = *arg1;
+    arg2 = a2;
+    r = *arg2;
     fn_80388C98();
     n = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
     buf = (u8*)fn_80388CAC(n * 0x60);
