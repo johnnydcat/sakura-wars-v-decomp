@@ -21683,7 +21683,7 @@ extern u8 lbl_803D21E8[];
 u8 buf[64];
 s32 major,minor,ok,c;
 s8 *p,*q;
-s32 digit;
+s32 digit,digit2;
 *(s32*)arg1=0; *arg2=0;
 memset(buf,0,64);
 memcpy(buf,M2C_FIELD(arg0,u8 **,4)+0x40,64);
@@ -21704,9 +21704,9 @@ q=p+1; minor=0;
 for(;;) {
 c=*q;
 if(c=='.'||c==' '||c==0) break;
-digit=0;
-if((u32)(c-'0')<=9) digit=1;
-if(!digit) break;
+digit2=0;
+if((u32)(c-'0')<=9) digit2=1;
+if(!digit2) break;
 minor=c+minor*10-'0'; q++;
 }
 ok=1;
