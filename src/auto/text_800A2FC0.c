@@ -6847,7 +6847,7 @@ M2C_UNK fn_800C6094(void *arg0) {
     fn_80379D08((const char *)lbl_803B9A80 + 0xA0, id);
     idx = M2C_FIELD(arg0, s32 *, 0x4C);
     flags = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, void **, 0x54) = NULL;
     M2C_FIELD(arg0, f32 *, 0x60) = lbl_80571F78;
     M2C_FIELD(arg0, s32 *, 4) = flags | 4;
     if (idx >= 0)
@@ -9943,8 +9943,8 @@ M2C_FIELD(arg0,s32 *,0x4C)++;
 break;
 case 1:
 if(M2C_FIELD(M2C_FIELD(arg0,void **,0x54),u32 *,4)&0x20000000) {
-M2C_FIELD(arg0,s32 *,0x64)=1;
 M2C_FIELD(arg0,u32 *,4)|=0x20000000;
+M2C_FIELD(arg0,s32 *,0x64)=1;
 M2C_FIELD(arg0,Triple *,0x34)=lbl_803ED904;
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 }
