@@ -246,6 +246,7 @@ if (f < lbl_8057490C) f = lbl_8057490C;
 M2C_FIELD(arg0, f32 *, 0x98) = f;
 }
 #pragma global_optimizer reset
+#pragma opt_common_subs reset
 
 #pragma cplusplus reset
 
