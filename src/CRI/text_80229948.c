@@ -13886,11 +13886,12 @@ s32 fn_8026B0B4(void *arg0, s32 arg1p) {
         M2C_FIELD(*arg1, void (**)(void **, s32, void *), 0x1C)(arg1, 1, &range);
         if (range.size >= 4 && (fn_802573D0(range.start) & 1)) {
             u32 v = M2C_FIELD(range.start, u8 *, 3) | 0x100;
-            if (min > v) {
+            if (min <= v) {
+                min = v;
+            } else {
                 M2C_FIELD(arg0, s32 *, 0xBE8)++;
                 break;
             }
-            min = v;
             h = M2C_FIELD(arg0, s16 *, 0xC30);
             M2C_FIELD(arg0, s16 *, 0xC30) = h + 1;
             fn_8026B214(arg0, arg1, &out, h);
@@ -15439,7 +15440,7 @@ M2C_FIELD(arg2,s32*,0x24)=(((b10&31)<<5)|((b11>>3)&31))<<11;
 M2C_FIELD(arg2,void**,8)=lbl_803D1C28;
 return 1;
 }
-offset=size+((s32)p-arg0)+6; arg0+=offset;arg1-=offset;
+offset=(p-(u8*)arg0)+size+6; arg0+=offset;arg1-=offset;
 } return 0;
 }
 
