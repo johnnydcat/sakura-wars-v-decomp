@@ -4027,22 +4027,23 @@ void fn_800F8CA8(void *arg0) {
 }
 
 void fn_800F8CE0(void *arg0) {
-#pragma global_optimizer off
     extern s32 lbl_8056FFBC;
+    void *base;
+    void *obj;
     void **p;
     u32 count;
     u32 i;
     fn_8018CEA4(arg0);
     if (!(M2C_FIELD(arg0,u32*,4)&0x40000000) && M2C_FIELD(arg0,s32*,0x88)==1) {
         if (!(M2C_FIELD(arg0,f32*,0x64)<=M2C_FIELD(arg0,f32*,0x90))) {
+            base=(void*)lbl_8056FFBC;
             i=0;
-            count=M2C_FIELD((void*)lbl_8056FFBC,u32*,0xBB0);
-            p=(void**)((u8*)lbl_8056FFBC+0xBB4);
-            for(;i<count;i++) M2C_FIELD(p[i],u32*,0xB0)|=1;
+            count=M2C_FIELD(base,u32*,0xBB0);
+            p=(void**)((u8*)base+0xBB4);
+            for(;i<count;i++) { obj=p[i]; M2C_FIELD(obj,u32*,0xB0)|=1; }
             M2C_FIELD(arg0,s32*,0x88)++;
         }
     }
-#pragma global_optimizer reset
 }
 
 #pragma push
@@ -11037,6 +11038,7 @@ else dt=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
 M2C_FIELD(arg0,f32 *,0x38)+=dt;
 #pragma peephole reset
 }
+#pragma peephole reset
 void fn_8010EA5C(void *arg0) {
     M2C_UNK fn_8010C708(void *);
 
@@ -25216,12 +25218,12 @@ s32 fn_80145118(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  } return 0;
 }
 #pragma use_lmw_stmw on
-s32 fn_8014525C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5) {
+s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145B7C(void *const *,s32,s32,u32);
  extern s32 lbl_8056FF20;
- s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
+ s16 ymax,y,x,xmin,xmax;
  if(++lbl_8056FF20==0) lbl_8056FF20++;
  map=M2C_FIELD(arg0,void **,0x34);
  xmin=arg1-arg3; xmax=arg1+arg3;
