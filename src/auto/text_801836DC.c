@@ -16200,7 +16200,7 @@ void **src, **dst;
 u32 count, i;
 void *mgr;
 void *a,*b;
-u32 j, k;
+u32 k, j;
 if (!arg0 || !arg1) return 0;
 mgr=lbl_8056FFBC;
 count=0;
