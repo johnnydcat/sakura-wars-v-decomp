@@ -1,5 +1,18 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+extern "C" s32 fn_80095D1C(s32);
+extern "C" void fn_80212E0C(f32);
+extern "C" void fn_80011F40(f32);
+extern "C" void fn_800D02A8(void*);
+extern "C" void fn_800D0314(void*);
+extern "C" void fn_800D1328(void*);
+extern "C" void fn_800D0A24(void*,s32);
+extern "C" void fn_800D0CD0(void*,s32);
+extern "C" void fn_800D125C(void*,s32);
+extern "C" s32 fn_800D89B8(void);
+
+#pragma cplusplus reset
 M2C_UNK fn_8039E270();
 extern const f32 lbl_80571FDC, lbl_80571FE4, lbl_80571FF0, lbl_80571FF4;
 void *fn_800DF8F8(void *, s32);
