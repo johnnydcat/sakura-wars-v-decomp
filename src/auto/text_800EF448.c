@@ -27484,8 +27484,8 @@ extern "C" void *fn_8014026C(void *arg0, s32 arg1, s32 arg2) {
     void *obj;
     void *actor;
     s32 val;
-    u32 i;
     void **p;
+    u32 i;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_80400EAC;
@@ -27518,7 +27518,7 @@ extern "C" void *fn_8014026C(void *arg0, s32 arg1, s32 arg2) {
     fn_801C8D28(actor);
     fn_8039E270((u8 *) obj + 0x114, (u8 *) actor + 0x150);
     M2C_FIELD(obj, u32 *, 0xE8) |= 2;
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x9C) == 4) {
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x9C) == 4U) {
         val = 2;
     } else {
         val = fn_8039E1C8(2);
