@@ -12556,6 +12556,24 @@ s32 fn_800DB77C(void) {
     return lbl_8056FEE0;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_800DB9CC(void *arg0, s32 arg1) {
+VDeleteC4224 *p;
+if(arg0) {
+M2C_FIELD(arg0,void**,0x10)=lbl_803ED858;
+fn_80011E6C(M2C_FIELD(arg0,void**,0x74));
+M2C_FIELD(arg0,void**,0x74)=0;
+fn_800121F0(M2C_FIELD(arg0,void**,0x98));
+p=M2C_FIELD(arg0,VDeleteC4224**,0x80); if(p) { delete p; M2C_FIELD(arg0,void**,0x80)=0; }
+lbl_8044AE00[1]=0;
+p=M2C_FIELD(arg0,VDeleteC4224**,0x70); if(p) { delete p; M2C_FIELD(arg0,void**,0x70)=0; }
+p=M2C_FIELD(arg0,VDeleteC4224**,0x6c); if(p) { delete p; M2C_FIELD(arg0,void**,0x6c)=0; }
+if(arg0) fn_80017824(arg0,0);
+if(arg1>0) fn_80017884(arg0);
+} return arg0;
+}
+#pragma cplusplus reset
+
 void fn_800DBAE8(void *arg0) {
 #pragma dont_inline on
  s32 fn_800121E8(void);
