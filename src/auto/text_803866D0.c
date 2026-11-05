@@ -11972,7 +11972,7 @@ void fn_803A95B0(void *arg0, void *arg1) {
 
 void fn_803A9610(s32 arg0, s32 arg1) {
     void fn_803A966C(void *, void *);
-    void fn_803A5594(s32, s32, f32 (*)(s32));
+    s32 fn_803A5594(s32, s32, f32 (*)(s32));
     if ((arg0 != 0) && (arg1 != 0)) {
         fn_803A966C((void *)arg0, (void *)arg1);
         fn_803A5594(arg0, arg1 + 0x20, fn_803A57D8);
