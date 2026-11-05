@@ -1,5 +1,7 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
+u8 *fn_802AFB70(u8, s32, void *);
+typedef struct { u32 w[8]; } Blk32;
 typedef struct {
  f32 start, end;
  s32 duration, elapsed;
@@ -162,15 +164,16 @@ s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_802A7E90(void *);
     s32 fn_80353A10(void *, void *, void *, s32, s32, s32, s32);
     void fn_803540A0(void *);
+    u8 *self;
     s32 result;
     void *list1;
     void *list2;
 
     if (M2C_FIELD(arg0, u8 *, 0x394)) return 1;
-    M2C_FIELD(arg0, u8 *, 0x394) = 1;
+    result = 1;
+    M2C_FIELD(arg0, u8 *, 0x394) = result;
     M2C_FIELD(arg0, s32 *, 0x350) = arg2;
     if (lbl_805701B8 == 0) {
-        u8 *self;
         self = lbl_804A2170;
         M2C_FIELD(self, s32 *, 0x350) = 0;
         M2C_FIELD(self, s32 *, 0x36C) = 0;
@@ -189,7 +192,7 @@ s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         OSInitThreadQueue(self + 0x318);
         fn_80351990(self + 0x354);
         __register_global_object(self, fn_802A7BE0, lbl_804A2160);
-        lbl_805701B8 = 1;
+        lbl_805701B8 = result;
     }
     result = fn_80353A10(arg0, fn_802A7E90, lbl_804A2170, arg2 + arg3, arg3, arg1, 0);
     if (result) fn_803540A0(arg0);
@@ -443,9 +446,9 @@ void fn_802A8310(void *arg0) {
 
 s32 fn_802A8320(void *arg0, void *arg1) {
 u8 *fn_802AFB70(u8, s32, void *);
-void *p = M2C_FIELD(arg0, void **, 4);
-void *q = (u8*)p + 8;
-void *r = fn_802AFB70(M2C_FIELD(p,u8*,8), M2C_FIELD(q,s32*,4), q);
+u8 *p = M2C_FIELD(arg0, void **, 4);
+u8 *q = (u8*)p + 8;
+u8 *r = fn_802AFB70(M2C_FIELD(p,u8*,8), M2C_FIELD(q,s32*,4), q);
 s32 type;
 switch (M2C_FIELD(r,u8*,0)) {
 case 2: type=3; break;
@@ -705,38 +708,9 @@ M2C_FIELD(arg0,u8*,268)=0;
 M2C_FIELD(arg0,u8*,271)=0;
 M2C_FIELD(arg0,s32*,272)=0;
 M2C_FIELD(arg0,s32*,328)=0;
-M2C_FIELD(arg0,u8*,2904)=0;
-M2C_FIELD(arg0,s32*,2908)=0;
-M2C_FIELD(arg0,u8*,2960)=0;
-M2C_FIELD(arg0,s32*,2964)=0;
-M2C_FIELD(arg0,u8*,3016)=0;
-M2C_FIELD(arg0,s32*,3020)=0;
-M2C_FIELD(arg0,u8*,3072)=0;
-M2C_FIELD(arg0,s32*,3076)=0;
-M2C_FIELD(arg0,u8*,3128)=0;
-M2C_FIELD(arg0,s32*,3132)=0;
-M2C_FIELD(arg0,u8*,3184)=0;
-M2C_FIELD(arg0,s32*,3188)=0;
-M2C_FIELD(arg0,u8*,3240)=0;
-M2C_FIELD(arg0,s32*,3244)=0;
-M2C_FIELD(arg0,u8*,3296)=0;
-M2C_FIELD(arg0,s32*,3300)=0;
-M2C_FIELD(arg0,s32*,2072)=0;
-M2C_FIELD(arg0,s32*,2124)=0;
-M2C_FIELD(arg0,s32*,2176)=0;
-M2C_FIELD(arg0,s32*,2228)=0;
-M2C_FIELD(arg0,s32*,2280)=0;
-M2C_FIELD(arg0,s32*,2332)=0;
-M2C_FIELD(arg0,s32*,2384)=0;
-M2C_FIELD(arg0,s32*,2436)=0;
-M2C_FIELD(arg0,s32*,2488)=0;
-M2C_FIELD(arg0,s32*,2540)=0;
-M2C_FIELD(arg0,s32*,2592)=0;
-M2C_FIELD(arg0,s32*,2644)=0;
-M2C_FIELD(arg0,s32*,2696)=0;
-M2C_FIELD(arg0,s32*,2748)=0;
-M2C_FIELD(arg0,s32*,2800)=0;
-M2C_FIELD(arg0,s32*,2852)=0;
+{ s32 i; for(i=0;i<8;i++) { M2C_FIELD(arg0,u8*,0xB58+i*0x38)=0; M2C_FIELD(arg0,s32*,0xB5C+i*0x38)=0; }
+for(i=0;i<16;i++) M2C_FIELD(arg0,s32*,0x818+i*0x34)=0;
+}
 }
 
 s32 fn_802AA130(u8 *arg0, s32 arg1) {
@@ -785,7 +759,6 @@ void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
     void fn_802ADC00(s32, s32);
     s32 state;
     s32 *slot;
-    char *bank;
     char *entry;
     char *base;
     s32 i;
@@ -800,11 +773,7 @@ void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
             if (voice) {
                 for (ch = 0; ch < M2C_FIELD(entry, s32 *, 0xC); ch++) {
                     if (ch >= 2) slot = NULL;
-                    else {
-                        s32 index = *(u8 *)(base + ch + 0xB68);
-                        if (index >= 16) slot = NULL;
-                        else { bank = (char *)arg0 + index * 0x34; slot = (s32 *)(bank + 0x818); }
-                    }
+                    else slot = GetChannelSlot(arg0, base + 0xB58, ch);
                     fn_802ADB00(voice, ch, *slot, arg1);
                     fn_802ADB80(voice, ch, *slot, arg2);
                 }
@@ -1102,6 +1071,19 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return arg0;
 }
+
+void fn_802AB870(void *arg0) {
+ M2C_UNK fn_80298A90(void *);
+ extern const f32 lbl_80575170, lbl_80575174;
+ s32 i;
+ fn_80298A90(arg0);
+ for(i=0;i<4;i++) {
+ SoundRampInit((SoundRamp *)((char *)arg0+0xE30),lbl_80575170,lbl_80575174);
+ SoundRampInit((SoundRamp *)((char *)arg0+0xE40),lbl_80575170,lbl_80575174);
+ arg0=(char *)arg0+0x20;
+ }
+}
+
 #pragma opt_unroll_loops reset
 
 #pragma cplusplus on
