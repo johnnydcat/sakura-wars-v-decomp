@@ -31,7 +31,7 @@ extern void *lbl_8056FF40;
 s32 fn_80188764();
 static inline s32 PadHeld(u32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
-    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) != 0;
+    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) ? 1 : 0;
 }
 static inline s32 PadTrig(u32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
@@ -3932,6 +3932,55 @@ void *fn_80174E6C(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+s32 fn_80174ED8(void *arg0, void *arg1, void *arg2) {
+    s32 kind;
+    void *actor;
+    void *other;
+    s32 firstKind;
+    s32 mode;
+    s16 id;
+    s32 result;
+    s32 different;
+    if (arg0 == arg1) return 0;
+    kind = M2C_FIELD(arg1, s8 *, 0x84);
+    firstKind = M2C_FIELD(arg0, s8 *, 0x84);
+    mode = M2C_FIELD(arg2, s32 *, 0x10);
+    if (kind == 2) {
+        if (M2C_FIELD(arg1, u32 *, 0x78) & 0x20) return 0;
+        if (mode == 1) return 0;
+    }
+    if (firstKind == 3) {
+        if (kind == 2) return 0;
+    } else if (firstKind == 0 && M2C_FIELD(arg0, s16 *, 0x82) >= 0) {
+        void *manager = (u8 *)lbl_8056FFBC + 0x64;
+        if (M2C_FIELD(manager, s32 *, 0x2C) != 0) {
+            actor = lbl_8056FFE8 ? M2C_FIELD(lbl_8056FFE8, void **, 0x140) : NULL;
+        } else {
+            actor = fn_8019F284(manager, M2C_FIELD(arg0, s16 *, 0x82));
+        }
+        if (actor != NULL) {
+            if (kind == 2) {
+                u32 flags = M2C_FIELD(arg1, u32 *, 0x78);
+                if (M2C_FIELD(actor, u32 *, 0xAC) & 0x80) {
+                    if (!(flags & 0x12)) return 0;
+                } else if (!(flags & 6)) return 0;
+            } else if (kind == 0 && M2C_FIELD(arg1, s16 *, 0x82) >= 0) {
+                other = fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(arg1, s16 *, 0x82));
+                if (other != NULL) {
+                    if ((M2C_FIELD(actor, u32 *, 0x358) & 2) && M2C_FIELD(actor, s32 *, 0x3F8) == 7 && (M2C_FIELD(other, u32 *, 0x54) & 0x80)) return 0;
+                    if ((M2C_FIELD(arg0, u32 *, 0x78) & 1) && other != NULL && (M2C_FIELD(actor, u32 *, 0xAC) & 0x80) && M2C_FIELD(M2C_FIELD(other, void **, 0x8C), void **, 4) == other) return 0;
+                }
+            }
+        }
+    }
+    id = M2C_FIELD(arg0, s16 *, 0x80);
+    result = 1;
+    different = 1;
+    if (id >= 0 && M2C_FIELD(arg1, s16 *, 0x80) >= 0) different = 0;
+    if (different == 0 && id == M2C_FIELD(arg1, s16 *, 0x80)) result = 0;
+    return result;
 }
 
 s32 fn_801750D8(void *arg0, s32 arg1) {
