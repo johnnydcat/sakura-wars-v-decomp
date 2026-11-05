@@ -54,7 +54,7 @@ extern "C" s32 fn_80220720(s32);
 #pragma cplusplus off
 
 void *fn_8032B820(void *arg0, s32 arg1) {
-    void fn_8000D810(void);
+    void fn_8000D810();
 
     if ((arg0 != NULL) && (arg1 > 0)) {
         fn_8000D810();
