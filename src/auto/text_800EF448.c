@@ -7880,6 +7880,7 @@ void fn_801008E8(void *arg0, s32 arg1) {
 }
 
 #pragma opt_lifetimes off
+#pragma global_optimizer off
 M2C_UNK fn_80100944(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8018C9F0();
     f32 fn_800B4758(s32);
@@ -22926,7 +22927,8 @@ M2C_UNK fn_8012C6E0(void *arg0, s32 arg1) {
     u32 i;
     void *other;
     s32 v;
-    f32 d;
+    f32 dx;
+    f32 dz;
 
     switch (arg1) {
     case 0x3D:
@@ -22947,10 +22949,9 @@ M2C_UNK fn_8012C6E0(void *arg0, s32 arg1) {
                 fn_801C8D28(arg0);
                 fn_801C8D28(other);
                 fn_801C8D28(arg0);
-                d = fn_8039DF9C(M2C_FIELD(arg0, f32 *, 0x268) - M2C_FIELD(other, f32 *, 0x268),
-                                M2C_FIELD(arg0, f32 *, 0x270) - M2C_FIELD(other, f32 *, 0x270)) -
-                    M2C_FIELD(other, f32 *, 0x264);
-                if (d > M2C_FIELD(arg0, f32 *, 0x264)) continue;
+                dx = M2C_FIELD(arg0, f32 *, 0x268) - M2C_FIELD(other, f32 *, 0x268);
+                dz = M2C_FIELD(arg0, f32 *, 0x270) - M2C_FIELD(other, f32 *, 0x270);
+                if (fn_8039DF9C(dx, dz) - M2C_FIELD(other, f32 *, 0x264) > M2C_FIELD(arg0, f32 *, 0x264)) continue;
                 found = other;
                 if (IsTypeCategory(M2C_FIELD(other, s32 *, 0x94), 0)) break;
             }
@@ -24118,6 +24119,7 @@ void *fn_8012EAAC(void *arg0, void *arg1, s32 arg2) {
     s32 i;
     f32 f31;
     void *p;
+    void *mgr;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FEF5C;
@@ -24138,12 +24140,13 @@ void *fn_8012EAAC(void *arg0, void *arg1, s32 arg2) {
             f31 = lbl_80572BDC + fn_8039E128(lbl_80572BE0);
             fn_8039EBFC((u8 *) arg0 + 0x38, (void *) temp, 0x10);
             M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x3C) + f31;
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0x38);
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0x3C);
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0x40);
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC8) = M2C_FIELD(arg0, f32 *, 0x44);
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xA4) |= 0x02000000;
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xB0) |= 0x40;
+            mgr = M2C_FIELD(arg0, void **, 0x2C);
+            M2C_FIELD(mgr, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0x38);
+            M2C_FIELD(mgr, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0x3C);
+            M2C_FIELD(mgr, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0x40);
+            M2C_FIELD(mgr, f32 *, 0xC8) = M2C_FIELD(arg0, f32 *, 0x44);
+            M2C_FIELD(mgr, u32 *, 0xA4) |= 0x02000000;
+            M2C_FIELD(mgr, u32 *, 0xB0) |= 0x40;
             fn_801C8D28(M2C_FIELD(arg0, void **, 0x2C));
             fn_801C8F18(M2C_FIELD(arg0, void **, 0x2C));
             M2C_FIELD(arg0, s32 *, 0x50) = M2C_FIELD(temp, s32 *, 0x10);
@@ -24158,6 +24161,8 @@ void *fn_8012EAAC(void *arg0, void *arg1, s32 arg2) {
                 break;
             case 3:
                 M2C_FIELD(arg0, f32 *, 0x58) = lbl_80572BE8;
+                break;
+            default:
                 break;
             }
             break;
