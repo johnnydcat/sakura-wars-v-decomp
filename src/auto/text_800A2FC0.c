@@ -3505,9 +3505,11 @@ void fn_800AE5C0(void *arg0) {
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80020690(s32 *,s32,s32);
 extern "C" void fn_800AE768(void *,void **);
+#pragma cplusplus on
+#pragma use_lmw_stmw on
 extern "C" void fn_800AE5E8(void *arg0) {
-void *next;
 void *node;
+void *next;
 VTask *p;
 DelObj4 *obj;
 if(M2C_FIELD(arg0,s32 *,0x4C)==7) {
@@ -3535,8 +3537,9 @@ fn_80010E90(M2C_FIELD(arg0,s32 *,0x38),0);
 M2C_FIELD(arg0,s32 *,0x38)=0;
 M2C_FIELD(arg0,u32 *,4)&=~0x4000;
 }
-}
+ #pragma cplusplus reset
 #pragma use_lmw_stmw reset
+}
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
