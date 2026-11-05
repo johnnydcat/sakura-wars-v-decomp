@@ -1709,3 +1709,46 @@ extern "C" void fn_8015EE6C(void *arg0) {
 }
 #pragma cplusplus off
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8015E5FC(void *arg0) {
+    extern u32 lbl_8056F508;
+    extern u32 lbl_8056F50C;
+    extern u32 lbl_8056F510;
+    extern u32 lbl_8056F514;
+    extern const f32 lbl_805730D8;
+    extern const f32 lbl_805730E4;
+    s32 i;
+    void *leaf;
+
+    i = 0;
+    while (i < M2C_FIELD(arg0, u32 *, 0x1C4)) {
+        M2C_FIELD(M2C_FIELD(arg0, void ***, 0x1A4)[i], u32 *, 0x74) = lbl_8056F508;
+        i++;
+    }
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x6C); i++) {
+        if (i % 2 == 0) {
+            leaf = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void ***, 0x68)[i], void **, 0x50), void **, 8);
+            M2C_FIELD(leaf, f32 *, 0x18) = lbl_805730D8;
+            M2C_FIELD(leaf, f32 *, 0x1C) = lbl_805730E4;
+            leaf = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void ***, 0x68)[i + 1], void **, 0x50), void **, 0xC);
+            M2C_FIELD(leaf, f32 *, 0x18) = lbl_805730D8;
+            M2C_FIELD(leaf, f32 *, 0x1C) = lbl_805730E4;
+        }
+    }
+    for (i = 7; i < M2C_FIELD(arg0, s32 *, 0x64); i += 3) {
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60) + i, void **, 8), u32 *, 0x74) = lbl_8056F50C;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x19C) == 0) {
+        M2C_FIELD(M2C_FIELD(arg0, void ***, 0x1A4)[M2C_FIELD(arg0, s32 *, 0x1C8)], u32 *, 0x74) = lbl_8056F510;
+        leaf = M2C_FIELD(M2C_FIELD(*(void **) ((u8 *) M2C_FIELD(arg0, void ***, 0x68) + M2C_FIELD(arg0, s32 *, 0x1C8) * 8), void **, 0x50), void **, 8);
+        M2C_FIELD(leaf, f32 *, 0x18) = lbl_805730D8;
+        M2C_FIELD(leaf, f32 *, 0x1C) = lbl_805730D8;
+        leaf = M2C_FIELD(M2C_FIELD(*(void **) ((u8 *) M2C_FIELD(arg0, void ***, 0x68) + (M2C_FIELD(arg0, s32 *, 0x1C8) * 2 + 1) * 4), void **, 0x50), void **, 0xC);
+        M2C_FIELD(leaf, f32 *, 0x18) = lbl_805730D8;
+        M2C_FIELD(leaf, f32 *, 0x1C) = lbl_805730D8;
+        M2C_FIELD(*(void **) ((u8 *) M2C_FIELD(arg0, void ***, 0x60) + (M2C_FIELD(arg0, s32 *, 0x1C8) * 3 + 9) * 4), u32 *, 0x74) = lbl_8056F514;
+    }
+    ((Model *) arg0)->slot21();
+}
+#pragma cplusplus reset
+
