@@ -17,23 +17,12 @@ typedef struct { u8 pad[0x70]; Slot8009 slots[1]; } Obj8009;
 typedef struct { u8 pad[0x94]; Obj8009 *obj; s32 unk98; s32 unk9C; f32 unkA0; f32 unkA4; f32 unkA8; f32 unkAC; } Sub8009;
 
 static inline void SetElem8009(Elem8009 *d, Init8009 *s) {
-    s16 v0 = s->e.v[0];
-    s16 v1 = s->e.v[1];
-    s16 v2 = s->e.v[2];
-    s16 v3 = s->e.v[3];
-    s32 a0 = s->e.a.x;
-    s32 a1 = s->e.a.y;
-    s32 b0 = s->e.b.x;
-    s32 b1 = s->e.b.y;
-
-    d->v[0] = v0;
-    d->v[1] = v1;
-    d->v[2] = v2;
-    d->v[3] = v3;
-    d->a.x = a0;
-    d->a.y = a1;
-    d->b.x = b0;
-    d->b.y = b1;
+    d->v[0] = s->e.v[0];
+    d->v[1] = s->e.v[1];
+    d->v[2] = s->e.v[2];
+    d->v[3] = s->e.v[3];
+    d->a = s->e.a;
+    d->b = s->e.b;
 }
 
 static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
@@ -58,6 +47,7 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
     s32 i;
     s32 j;
     s32 off;
+    u8 *base;
     Sub8009 *p;
     void *obj;
 
@@ -66,13 +56,14 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
     if (lbl_8056FE18 == NULL) {
         lbl_8056FE18 = arg0;
     }
+    base = (u8 *) arg0;
     off = 0;
     for (i = 0; i < 2; i++) {
         obj = fn_8000D760(0x218);
         if (obj != NULL) {
             obj = fn_8001480C(obj, 0);
         }
-        p = (Sub8009 *) ((u8 *) arg0 + off);
+        p = (Sub8009 *) (base + off);
         *(void **) &p->obj = obj;
         M2C_FIELD(obj, const void **, 0x1B0) = lbl_803B86E8;
         for (j = 0; j < 6; j++) {
