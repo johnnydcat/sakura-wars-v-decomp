@@ -11237,11 +11237,11 @@ void fn_8003BF30(void *arg0, void *arg1, f32 dt) {
  u32 raw;
  fn_8003C5A4(arg0,arg1,dt);
  if(M2C_FIELD(arg1,s32 *,0x6C)==0) {
- M2C_FIELD(arg1,f32 *,0x54)+=dt;
  time=M2C_FIELD(arg1,f32 *,0x50)+dt;
+ M2C_FIELD(arg1,f32 *,0x54)+=dt;
  M2C_FIELD(arg1,f32 *,0x50)=time;
  raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x60);
- if(ABDA_SWAP32(raw)==1 && time>=M2C_FIELD(arg0,f32 *,0xA8))
+ if((s32)ABDA_SWAP32(raw)==1 && time>=M2C_FIELD(arg0,f32 *,0xA8))
  M2C_FIELD(arg1,f32 *,0x50)=time-M2C_FIELD(arg0,f32 *,0xA8);
  else M2C_FIELD(arg1,f32 *,0x50)=M2C_FIELD(arg0,f32 *,0xA8);
  fn_803A12B0(a,(u8 *)arg1+0x20,dt);
@@ -20847,10 +20847,12 @@ extern "C" void *fn_800659C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     extern M2C_UNK lbl_803E7260[18];
     extern char lbl_803B7D78[];
     s32 sp[10];
+    void *vt;
 
     fn_80065304(arg0, arg1, arg2, arg3, arg5);
+    vt = lbl_803E7260;
     M2C_FIELD(arg0, s32 *, 0) = 0x57534447;
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803E7260;
+    M2C_FIELD(arg0, void **, 0x10) = vt;
     sp[2] = 0;
     sp[3] = 1;
     sp[8] = 0;
@@ -22138,6 +22140,34 @@ void *fn_8006B620(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0xF0) = 0;
     M2C_FIELD(arg0, s32 *, 0xF4) = 0;
     return arg0;
+}
+
+void fn_8006B678(void *arg0) {
+s32 fn_80095D1C(s32);
+void *fn_8007F9D4(s32,s32);
+void *fn_8007FA0C(s32,void *,s32);
+void fn_803ABC68(void *);
+s32 id;
+void *p;
+id=fn_80095D1C(0x105);
+if(!id) { fn_803ABC68(arg0); return; }
+M2C_FIELD(arg0,s32 *,0xF8)=0;
+M2C_FIELD(arg0,s32 *,0xF0)=-1;
+p=fn_8007F9D4(id,-1);
+while(p) {
+if(M2C_FIELD(arg0,u32 *,0xF4)==M2C_FIELD(p,u32 *,0xA0)) M2C_FIELD(arg0,s32 *,0xF0)=M2C_FIELD(arg0,s32 *,0xF8);
+M2C_FIELD(arg0,s32 *,0xF8)++;
+p=fn_8007FA0C(id,p,-1);
+}
+if(M2C_FIELD(arg0,s32 *,0xF0)==-1) {
+p=fn_8007F9D4(id,-1);
+if(p) {
+M2C_FIELD(arg0,s32 *,0xF0)=0;
+M2C_FIELD(arg0,u32 *,0xF4)=M2C_FIELD(p,u32 *,0xA0);
+}
+}
+if(M2C_FIELD(arg0,s32 *,0xF0)==-1) M2C_FIELD(arg0,u32 *,0xF4)=0;
+fn_803ABC68(arg0);
 }
 
 #pragma push
