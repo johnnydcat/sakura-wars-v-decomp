@@ -7438,6 +7438,7 @@ f32 fn_803778A8(f32 *arg0, f32 *arg1, s32 output) {
     }
     return distance;
 }
+#pragma pop
 
 #pragma pop
 f32 fn_80377A4C(f32 *arg0, f32 *arg1, f32 *arg2) {
