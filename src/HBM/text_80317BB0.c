@@ -1,5 +1,10 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct HBMAlarmStorage {
+    u8 pad[0x468];
+    u8 alarmsA[4][0x30];
+    u8 alarmsB[4][0x30];
+} HBMAlarmStorage;
 extern const f32 lbl_803D838C;
 #pragma cplusplus on
 struct HBMScale2 {
@@ -929,6 +934,39 @@ extern "C" void fn_80318E70(VNode *arg0, void *arg1) {
     arg0->v22(M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80318E90(VNode *arg0, void *arg1) {
+void *fn_803312E0(void *,void *);
+void fn_80331270(void *,void *);
+M2C_UNK fn_803427E0(s32,s32);
+M2C_UNK fn_8000D810(void *);
+extern s32 lbl_804E71A8[];
+u8 *it=M2C_FIELD(arg1,u8**,4);
+u8 *end=(u8*)arg1+4;
+void *p;
+while(it!=end) {
+p=fn_803312E0((u8*)arg0+0x18,NULL);
+while(p!=NULL) {
+if(M2C_FIELD(p,void**,0)==it-4)break;
+p=fn_803312E0((u8*)arg0+0x18,p);
+}
+arg0->v07(M2C_FIELD(p,void**,4));
+fn_80331270((u8*)arg0+0x18,p);
+lbl_804E71A8[0]--;
+if(M2C_FIELD(arg0,s32*,0x14)!=0) {
+fn_803427E0(M2C_FIELD(arg0,s32*,0x14),M2C_FIELD(p,s32*,4));
+fn_803427E0(M2C_FIELD(arg0,s32*,0x14),(s32)p);
+} else {
+VNode *child=M2C_FIELD(p,VNode**,4);
+if(child)child->v05(1);
+fn_8000D810(p);
+}
+arg0->v22(it+12);
+it=M2C_FIELD(it,u8**,0);
+}
+}
+#pragma cplusplus reset
+
 extern "C" s32 fn_80318FB0(VLookup *arg0, u32 arg1) {
     u32 i;
 
@@ -1642,36 +1680,35 @@ void fn_8031B3E0(void) {
 }
 
 void fn_8031B5C0(f32 vol) {
+    typedef struct { u8 pad[0x2E1C]; u8 active; u8 pad2[0xF]; } Elem;
     f64 fn_80224588(f64);
     void fn_8033B540(void *, s32);
     extern const f32 lbl_803D8070[];
     extern void *lbl_804E7350[];
     s32 db;
     s32 i;
-    s32 off;
 
-    if (lbl_804E7350[0] == NULL) {
-        return;
-    }
-    if (vol <= lbl_803D8070[10]) {
-        db = -904;
-    } else {
-        db = lbl_803D8070[11] * (lbl_803D8070[12] * (f32)fn_80224588(vol));
-    }
-    if (db > 60) {
-        db = 60;
-    }
-    if (db < -904) {
-        db = -904;
-    }
-    for (i = 0, off = 0; i < 4; i++, off += 0x2E2C) {
-        if (*((u8 *)lbl_804E7350[0] + off + 0x2E1C) != 0) {
-            fn_8033B540((u8 *)lbl_804E7350[0] + off, db);
+    if (lbl_804E7350[0] != NULL) {
+        if (vol <= lbl_803D8070[10]) {
+            db = -904;
+        } else {
+            db = lbl_803D8070[11] * (lbl_803D8070[12] * (f32)fn_80224588(vol));
         }
-    }
-    for (i = 0, off = 0; i < 3; i++, off += 0x2E2C) {
-        if (*((u8 *)lbl_804E7350[0] + 0xB8B0 + off + 0x2E1C) != 0) {
-            fn_8033B540((u8 *)lbl_804E7350[0] + 0xB8B0 + off, db);
+        if (db > 60) {
+            db = 60;
+        }
+        if (db < -904) {
+            db = -904;
+        }
+        for (i = 0; i < 4; i++) {
+            if (((Elem *)lbl_804E7350[0])[i].active) {
+                fn_8033B540(&((Elem *)lbl_804E7350[0])[i], db);
+            }
+        }
+        for (i = 0; i < 3; i++) {
+            if (((Elem *)((u8 *)lbl_804E7350[0] + 0xB8B0))[i].active) {
+                fn_8033B540(&((Elem *)((u8 *)lbl_804E7350[0] + 0xB8B0))[i], db);
+            }
         }
     }
 }
@@ -1707,20 +1744,20 @@ extern u8 lbl_804E7358[];
 extern u8 lbl_80422F5C[];
 extern s32 lbl_804E73B8[];
 s32 mode;
-s32 ptr;
-if(M2C_FIELD(arg0,s32*,0x3c)) mode=0;
+void *ptr;
+if(M2C_FIELD(arg0,void**,0x3c)) mode=0;
 else {mode=2; if(M2C_FIELD(arg0,s32*,0x10)) mode=1;}
 if(mode==1) {
 fn_803427F0(lbl_804E7358,fn_80342050(M2C_FIELD(arg0,s32*,0x10),M2C_FIELD(arg0,s32*,0x2c),0),0x20);
 *(void**)lbl_80422F5C=lbl_804E7358;
 }
-ptr=M2C_FIELD(arg0,s32*,0x3c);
+ptr=M2C_FIELD(arg0,void**,0x3c);
 if(ptr) mode=0;
 else {mode=2; if(M2C_FIELD(arg0,s32*,0x10)) mode=1;}
 switch(mode) {
 case 0:
-lbl_804E73B8[0]=ptr;
-*(s32*)lbl_80422F5C=M2C_FIELD(arg0,s32*,0x3c);
+lbl_804E73B8[0]=(s32)ptr;
+*(void**)lbl_80422F5C=M2C_FIELD(arg0,void**,0x3c);
 break;
 case 1:
 lbl_804E73B8[0]=*(s32*)lbl_80422F5C;
