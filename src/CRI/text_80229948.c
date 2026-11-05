@@ -3750,6 +3750,38 @@ s32 fn_80237BC0(u16 *arg0, s32 arg1, s16 *arg2, s16 *arg3) {
     }
     return 0;
 }
+
+s32 fn_80237C90(void *arg0,s32 arg1,s32 *arg2,s16 *arg3,s16 *arg4,s32 *arg5,s32 *arg6,s32 *arg7,s32 *arg8) {
+s32 result, size, offset;
+u32 type;
+u8 *p;
+s16 value;
+*arg3=0;
+if(arg1<0x14) result=-1;
+else if(M2C_FIELD(arg0,u16 *,0)!=0x8000) result=-2;
+else if(M2C_FIELD(arg0,s16 *,2)<0x10) result=-1;
+else {type=M2C_FIELD(arg0,u8 *,0x12); result=0;}
+if(result!=0) return result;
+size=0x30;
+if(type==4) size=0x3C;
+if(arg1<size) return -1;
+if(M2C_FIELD(arg0,u16 *,0)!=0x8000) return -2;
+if(M2C_FIELD(arg0,s16 *,2)<size-4) return -1;
+offset=0x14;
+if(type==4) offset=0x20;
+p=(u8 *)arg0+offset;
+*arg2=*(s16 *)p;
+value=M2C_FIELD(p,s16 *,2);
+*arg3=value;
+if(value!=1) return -2;
+*arg4=M2C_FIELD(p,s16 *,6);
+*arg5=M2C_FIELD(p,s32 *,8);
+*arg6=M2C_FIELD(p,s32 *,0xC);
+*arg7=M2C_FIELD(p,s32 *,0x10);
+*arg8=M2C_FIELD(p,s32 *,0x14);
+return 0;
+}
+
 #pragma pop
 s32 fn_80237F30(u16 *arg0, s32 arg1, s16 *arg2) {
     if (arg1 < 0x10) {
@@ -6848,7 +6880,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_strength_reduction off
+#pragma opt_propagation off
 void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8*,...);
@@ -6858,7 +6890,8 @@ HookCallback *entry;
 void (*unlock)(s32);
 s32 offset;
 if(state->callbacks[0].fn) {
-HookCallback_Invoke(&state->callbacks[0]);
+cb=state->callbacks;
+state->callbacks[0].fn(((s32*)cb)[1]);
 if(state->depth==0) state->state=1;
 state->depth++;
 }
@@ -6874,7 +6907,8 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-HookCallback_Invoke(&state->callbacks[1]);
+cb=state->callbacks+1;
+state->callbacks[1].fn(((s32*)cb)[1]);
 }
 }
 #pragma pop
@@ -7095,11 +7129,13 @@ s32 fn_80245E70(s32 *arg0) {
     HookState *state=&lbl_80460E38;
     s32 result;
     s32 old;
+    s32 *arg;
     if (state->unk3F8) {
         result=((s32 (*)(s32 *))state->unk3F8)(arg0);
     } else {
         if(state->callbacks[0].fn) {
-            HookCallback_Invoke(&state->callbacks[0]);
+            arg=(s32 *)((u8 *)state+0x10);
+            state->callbacks[0].fn(arg[1]);
             if(state->depth==0) state->state=1;
             state->depth++;
         }
@@ -7112,7 +7148,8 @@ s32 fn_80245E70(s32 *arg0) {
                 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
                 state->state=0;
             }
-            HookCallback_Invoke(&state->callbacks[1]);
+            arg=(s32 *)((u8 *)state+0x18);
+            state->callbacks[1].fn(arg[1]);
         }
     }
     return result;
@@ -13154,7 +13191,7 @@ M2C_FIELD(arg0,s32 *,48)=-1;
 M2C_FIELD(arg0,s32 *,52)=-1;
 M2C_FIELD(arg0,s32 *,56)=-1;
 M2C_FIELD(arg0,s32 *,60)=0;
-for(i=0;i<68;i++) M2C_FIELD(arg0,s32 *,0x40+i*4)=0;
+for(i=0;i<68;i++) ((s32 *)arg0)[16+i]=0;
 M2C_FIELD(arg0,s32 *,0x150)=0;
 M2C_FIELD(arg0,s32 *,0x154)=0;
 M2C_FIELD(arg0,s32 *,0x158)=-1;
@@ -19944,6 +19981,46 @@ void fn_802929EC(void) {
     }
 }
 
+s32 fn_80292A0C(s32 *arg0, s32 arg1, void *arg2) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    s32 fn_80292438(s32, void *);
+    void fn_80291C34(u8 *, s32, u16 *, u16 *, u16 *);
+    void *ptrs[2];
+    u16 val;
+    u16 a;
+    u16 b;
+    s32 i;
+    u8 *p;
+
+    if (arg2 == NULL) {
+        return -0x64;
+    }
+    memset(arg2, 0, 8);
+    if (arg1 != 0) {
+        return fn_80292438(arg1, arg2);
+    }
+    if (arg0 != NULL) {
+        if (M2C_FIELD(arg0, u32 *, 0x30) & 0x10) {
+            ptrs[0] = (u8 *)arg0 + 0x25;
+            ptrs[1] = (u8 *)arg0 + 0x20;
+        } else {
+            ptrs[0] = NULL;
+            ptrs[1] = NULL;
+        }
+        fn_802923D8(ptrs, arg2);
+        if (ptrs[0] != NULL && ptrs[1] != NULL) {
+            for (i = 0; i < 8; i += 2) {
+                p = (u8 *)arg2 + i;
+                fn_80291C34(p, 2, &val, &a, &b);
+                p[1] = val;
+                p[0] = val >> 8;
+            }
+        }
+        return 0;
+    }
+    return -0x64;
+}
+
 s32 fn_80292B24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 fn_80292680(s32, s32, s32, s32, s32, s32);
 
@@ -20262,6 +20339,38 @@ if(value==0) return 0;
 return 1;
 #pragma use_lmw_stmw reset
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80284B8C(void *arg0, s32 arg1, s32 *arg2) {
+s32 i;
+u8 *entry;
+u8 *found;
+u32 id;
+s32 status;
+s32 ok=0;
+s32 valid;
+s32 type;
+*arg2=0;
+status=M2C_FIELD(arg0,s32 *,0)+1;
+if((((u32)status << __cntlzw(status ^ 2)) >> 31)==0) valid=0;
+else { type=M2C_FIELD(arg0,s32 *,0xC); if(type==0x6B || type>=0x6E) ok=1; valid=ok!=0; }
+if(valid==0) found=0;
+else {
+found=0; i=0; entry=M2C_FIELD(arg0,u8 **,4)+0x180;
+do {
+id=fn_80282404(entry+0x18,fn_80282748(0x18,0x19));
+if(id==(u32)arg1) { found=entry; break; }
+i++; entry+=0x40;
+} while(i<26);
+}
+if(found==0) return 0;
+id=fn_80282404(found+0x2A,fn_80282748(0x2A,0x2C));
+id=(id&0x7F)|((id>>1)&0x3F80);
+if(id==0) return 0;
+*arg2=id;
+return 1;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
 typedef struct Info8026C31C { u32 words[8]; } Info8026C31C;
