@@ -14535,6 +14535,7 @@ s32 fn_8012BADC(void *arg0) {
     extern s32 lbl_8056FFBC;
     void *p;
     void *q;
+    s32 kind;
 
     if (M2C_FIELD(arg0, s32 *, 0x4CC) != 0) {
         return 0;
@@ -14552,20 +14553,18 @@ s32 fn_8012BADC(void *arg0) {
     }
     p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x68);
     if (p != NULL) {
-        switch (M2C_FIELD(p, s32 *, 0x94)) {
-        case 0x1B58:
+        kind = M2C_FIELD(p, s32 *, 0x94);
+        if (kind == 0x1B58) {
             if ((u32) (fn_801C1BB8(p) - 0xA) <= 1U) {
                 return 0;
             }
-            break;
-        case 0x1B66:
+        } else if (kind == 0x1B66) {
             if (M2C_FIELD(p, s32 *, 0x3F8) == 0x1A) {
                 return 0;
             }
             if (fn_801C1BB8(p) == 0xA) {
                 return 0;
             }
-            break;
         }
     }
     return 1;
