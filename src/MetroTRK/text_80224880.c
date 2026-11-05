@@ -604,8 +604,9 @@ void fn_80224B5C(void *arg0, s32 arg1, s32 arg2) {
 
 s32 fn_80224C88(void *arg0, void *arg1, s32 arg2) {
 u32 remaining;
+TRKRingBuffer *ring = arg0;
 if (arg2 > M2C_FIELD(arg0,u32*,0x10)) return -1;
-fn_80224B1C((s32*)((u8*)arg0+0x18));
+fn_80224B1C(&ring->lock);
 remaining=M2C_FIELD(arg0,u32*,0xC)-(M2C_FIELD(arg0,u8**,0)-M2C_FIELD(arg0,u8**,8));
 if(arg2<remaining){
 memcpy(arg1,M2C_FIELD(arg0,u8**,0),arg2);
@@ -618,7 +619,7 @@ M2C_FIELD(arg0,u8**,0)=M2C_FIELD(arg0,u8**,8)+arg2-remaining;
 if(M2C_FIELD(arg0,u32*,0xC)==(u32)(M2C_FIELD(arg0,u8**,0)-M2C_FIELD(arg0,u8**,8))) M2C_FIELD(arg0,u8**,0)=M2C_FIELD(arg0,u8**,8);
 M2C_FIELD(arg0,u32*,0x14)+=arg2;
 M2C_FIELD(arg0,u32*,0x10)-=arg2;
-fn_80224B4C((s32*)((u8*)arg0+0x18));
+fn_80224B4C(&ring->lock);
 return 0;
 }
 
