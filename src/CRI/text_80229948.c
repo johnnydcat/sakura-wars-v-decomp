@@ -10,7 +10,7 @@ typedef struct CriUpdateState {
 extern CriUpdateState lbl_80453638;
 extern u8 lbl_80450E30[];
 static inline void CriOffsets8025E2F8(s32 *offsets, s32 x, s32 y, s16 *size) {
- s32 y16, y8, x16, x8;
+ s32 y8, y16, x16, x8;
  x8=x*8; x16=x*16; y8=y*8; y16=y*16;
  offsets[0]=y8+x8*size[0];
  offsets[1]=y16+x16*size[1];
