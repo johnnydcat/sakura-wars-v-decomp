@@ -674,6 +674,28 @@ s32 fn_8033BB40(void) {
     return var_r30;
 }
 
+s32 IOS_OpenAsync(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+ extern s32 hid_8056F814;
+ void *iosAllocAligned(s32,u32,u32); s32 __ios_Ipc2(void *,s32); M2C_UNK DCFlushRange(void *,s32);
+ void *req; void **rp; void *r; s32 ret;
+ rp=&req; ret=0;
+ if(rp==NULL) ret=-4;
+ else { r=iosAllocAligned(hid_8056F814,0x40,0x20); *rp=r;
+ if(r==NULL) ret=-0x16;
+ else { M2C_FIELD(r,s32 *,0x20)=arg2; M2C_FIELD(*rp,s32 *,0x24)=arg3; M2C_FIELD(*rp,s32 *,0x28)=0; M2C_FIELD(r,s32 *,0)=1; M2C_FIELD(r,s32 *,8)=0; }
+ }
+ if(ret==0) {
+ r=req; ret=0;
+ if(r==NULL) ret=-4;
+ else { u8 *p=arg0; s32 n=64; while(*p && n--) p++;
+ DCFlushRange(arg0,p-arg0+1);
+ M2C_FIELD(r,void **,12)=arg0+0x80000000; M2C_FIELD(r,s32 *,16)=arg1;
+ }
+ if(ret==0) ret=__ios_Ipc2(req,arg2);
+ }
+ return ret;
+}
+
 s32 fn_8033C050(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 hid_8056F814;
     void *iosAllocAligned(s32, u32, u32);
@@ -2924,8 +2946,8 @@ void fn_8034B0C0(void *alarm) {
     u64 __OSGetSystemTime(void);
     void PPCMtdec(u32);
     extern OSAlarmQueue AlarmQueue_80570700;
-    s32 enabled;
     AlarmLink *item=(AlarmLink *)alarm;
+    s32 enabled;
     AlarmLink *next;
     AlarmLink *prev;
     enabled=OSDisableInterrupts();
@@ -4722,6 +4744,37 @@ void *fn_80355070(void *arg0) {
     return temp_r29;
 }
 
+s32 __OSInitSTM(void) {
+s32 IOS_Open(const char*,s32);
+s32 IOS_IoctlAsync(s32,M2C_UNK,void*,M2C_UNK,void*,M2C_UNK,void*,M2C_UNK);
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+void __OSDefaultPowerCallback(void);
+void __OSDefaultResetCallback(void);
+void __OSStateEventHandler(void);
+extern void *PowerCallback_805707A8,*ResetCallback_805707AC;
+extern s32 ResetDown_80570790,StmReady_80570794,StmVdInUse_805707A4,StmImDesc_80570798,StmEhDesc_8057079C,StmEhRegistered_805707A0;
+extern u8 StmEhInBuf_804EED60[],StmEhOutBuf_804EED80[];
+s32 level,rc;
+PowerCallback_805707A8=(void*)__OSDefaultPowerCallback;
+ResetCallback_805707AC=(void*)__OSDefaultResetCallback;
+ResetDown_80570790=0;
+if(StmReady_80570794) return 1;
+StmVdInUse_805707A4=0;
+rc=IOS_Open("/dev/stm/immediate",0);
+StmImDesc_80570798=rc;
+if(rc<0) {StmReady_80570794=0;return 0;}
+rc=IOS_Open("/dev/stm/eventhook",0);
+StmEhDesc_8057079C=rc;
+if(rc<0) {StmReady_80570794=0;return 0;}
+level=OSDisableInterrupts();
+if(IOS_IoctlAsync(StmEhDesc_8057079C,0x1000,StmEhInBuf_804EED60,0x20,StmEhOutBuf_804EED80,0x20,(void*)__OSStateEventHandler,0)==0) StmEhRegistered_805707A0=1;
+else StmEhRegistered_805707A0=0;
+OSRestoreInterrupts(level);
+StmReady_80570794=1;
+return 1;
+}
+
 #pragma push
 #pragma dont_inline on
 void fn_80355370(void) {
@@ -5146,6 +5199,7 @@ BOOL OSPlayTimeIsLimited(void) {
     return __OSExpireTime != 0;
 }
 
+#pragma global_optimizer off
 #pragma dont_inline on
 s32 fn_80356A50(void) {
 extern char lbl_80435558[17];
@@ -5156,7 +5210,7 @@ unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
 s32 ret;
 s32 opened=0;
-ret=((s32 (*)(void *, u8, s32))fn_80346BC0)(lbl_80435558,63,0);
+ret=fn_80346BC0(lbl_80435558,63,0);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
 if(ret==0) {
@@ -5177,6 +5231,7 @@ if(ret==0) return 1;
 return 0;
 }
 #pragma dont_inline reset
+#pragma global_optimizer reset
 s32 __OSWriteExpiredFlagIfSet(void) {
     if (__OSExpireSetExpiredFlag != 0) {
         return fn_80356A50();
