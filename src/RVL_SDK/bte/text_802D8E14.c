@@ -498,6 +498,24 @@ void fn_802FB14C(s32 arg0, s32 arg1) {
     fn_802D5CB0(arg1);
 }
 
+void fn_802FB21C(void *arg0, s32 arg1) {
+    M2C_UNK fn_802F829C(void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_802FD638(void *, M2C_UNK);
+    extern u8 lbl_804DC788[];
+
+    M2C_FIELD(arg0, u8 *, 0x73) = (u8) arg1;
+    if (arg1 == 0) {
+        fn_802FD638(arg0, 0);
+    }
+    if (M2C_FIELD(lbl_804DC788, u8 *, 0x64) == 0) {
+        if (arg1 == 0) {
+            fn_802F829C(arg0, 0, 1);
+            return;
+        }
+        fn_802F829C(arg0, 0, 0);
+    }
+}
+
 void fn_802FB2A4(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 0x12) & 1) {
         M2C_FIELD(arg0, u8 *, 0) = (u8) M2C_FIELD(arg1, u8 *, 0xA);
