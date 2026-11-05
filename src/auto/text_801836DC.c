@@ -10282,6 +10282,34 @@ s32 fn_801A7D74(void *arg0, void *arg1) {
     return 0;
 }
 
+s32 fn_801A7E28(void *arg0, void *arg1) {
+s32 id,flags;
+BOOL zero;
+if(!fn_801A7D74(arg0,arg1))return 0;
+if(M2C_FIELD(arg0,s32*,0x3B4)==2 && !(M2C_FIELD(arg1,u32*,0x54)&8))return 0;
+if(!(M2C_FIELD(arg0,u32*,0x3B0)&1) && arg1==arg0)return 0;
+if(!(M2C_FIELD(arg1,u32*,0xAC)&2) && !fn_801BFF68(arg1,0))return 0;
+id=M2C_FIELD(arg0,s32*,0x94);
+if(id==5 && M2C_FIELD(arg0,s32*,0x3B8)==1 && (M2C_FIELD(arg1,u32*,0x54)&16))return 1;
+if(id==5 && M2C_FIELD(arg0,s32*,0x3B8)==1 && !(M2C_FIELD(arg1,u32*,0x54)&8))return 0;
+if(id==0x3F3 && M2C_FIELD(arg1,s32*,0x94)==1)return 0;
+flags=M2C_FIELD(arg1,u32*,0xAC);
+if((flags&8) && id!=100001 && id!=0x3F3)return 0;
+if(flags&0x1000){
+zero=isUnset(id);
+if(!zero){
+id=M2C_FIELD(arg0,s32*,0x94);
+if(id!=100000 && (id<0x2723 || id>0x2726))return 0;
+}
+}
+switch(M2C_FIELD(arg1,s32*,0x48)){
+case 0:if(!(M2C_FIELD(arg0,u32*,0x3B0)&2))return 0;break;
+case 1:if(!(M2C_FIELD(arg0,u32*,0x3B0)&4))return 0;break;
+case 2:return 0;
+}
+return 1;
+}
+
 s32 fn_801A8000(void *arg0, s32 arg1, s32 arg2) {
     extern void *lbl_8056FFBC;
     s32 state;
@@ -18040,7 +18068,7 @@ extern "C" void fn_801CF47C(void *arg0, void *arg1) {
 
 void fn_801CF53C(void *arg0) {
     M2C_UNK fn_801CF5A4();
-    M2C_UNK fn_801CFAAC(void *);
+    void fn_801CFAAC(void *);
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20000000)) {
         fn_801CF5A4();
     }
