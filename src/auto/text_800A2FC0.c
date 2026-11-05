@@ -10609,6 +10609,7 @@ M2C_UNK fn_800D1E4C(void *arg0) {
         u8 pad[0x70];
         s32 a[8];
         s32 b[6][8];
+        u8 pad2[0x300];
         s32 c[2];
     } *p = arg0;
 
