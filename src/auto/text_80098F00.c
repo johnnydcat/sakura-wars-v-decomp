@@ -48,6 +48,12 @@ static inline u32 Swap32(u32 v) {
     return ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000));
 }
 
+static inline s32 ScriptEntryNameOr(void *entry, s32 empty) {
+    if (entry != NULL) {
+        return (s32)entry + 0xC;
+    }
+    return empty;
+}
 static inline s32 ScriptEntryName(void *entry) {
     if (entry != NULL) {
         return (s32) entry + 0xC;
@@ -404,6 +410,7 @@ u32 fn_80099B90(s32);
 #pragma pop
 void *tmp;
 u32 id;
+s32 chars;
 s32 empty;
 s32 step;
 void *name;
@@ -413,10 +420,11 @@ id=fn_80099B90(arg1);
 entry=*arg0;
 name=tmp;
 empty=lbl_8056FC10;
+chars=(s32)name+0xc;
 while((step=M2C_FIELD(entry,s32*,0x20))!=0) {
 s32 str;
 s32 equal;
-if(name) str=(s32)name+0xc; else str=empty;
+if(name) str=chars; else str=empty;
 equal=fn_8021C530(str,(s32)entry)==0;
 if(equal) {
 s32 len;
@@ -2147,14 +2155,14 @@ void fn_800A064C(void *arg0) {
         M2C_FIELD(arg0,u16 *,0x2BC) |= 0x80;
         fn_8009AE54((s32)arg0 + 0x29C, r);
     } else {
-        s32 y, x;
+        s32 x, y;
         if (M2C_FIELD(arg0,Variant *,0x14).type == 0) x = M2C_FIELD(arg0,s32 *,0x14);
         else if (M2C_FIELD(arg0,Variant *,0x14).type == 1) x = (s32)M2C_FIELD(arg0,f32 *,0x14);
         else x = 0;
         if (M2C_FIELD(arg0,Variant *,0x28).type == 0) y = M2C_FIELD(arg0,s32 *,0x28);
         else if (M2C_FIELD(arg0,Variant *,0x28).type == 1) y = (s32)M2C_FIELD(arg0,f32 *,0x28);
         else y = 0;
-        if (x >= y) r = (Variant *)((s32)arg0 + 0x14);
+        if (y <= x) r = (Variant *)((s32)arg0 + 0x14);
         else r = (Variant *)((s32)arg0 + 0x28);
         M2C_FIELD(arg0,u16 *,0x2BC) |= 0x80;
         fn_8009AE54((s32)arg0 + 0x29C, r);
