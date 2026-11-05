@@ -236,6 +236,14 @@ static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 0xC) = w;
 }
 
+static inline void ScaleVec3_8005B788(f32 *p, f32 scale, f32 x, f32 y, f32 z) {
+    extern const f32 lbl_80571608;
+    p[3] = lbl_80571608;
+    p[0] = x * scale;
+    p[1] = y * scale;
+    p[2] = z * scale;
+}
+
 static inline u32 SwapU32_80048E44(u32 x) {
     return ABDA_SWAP32(x);
 }
@@ -8098,22 +8106,21 @@ void fn_8002F57C(void *arg0) {
 }
 
 void fn_8002F5BC(void *arg0) {
-    M2C_UNK fn_80022E7C();
-    u32 raw2;
-    u32 raw;
-    void *obj;
-    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) return;
-    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x10000000)) return;
-    obj = M2C_FIELD(arg0, void **, 0x2C);
-    raw = M2C_FIELD(obj, u32 *, 0x14);
-    if ((s32)(((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
-        raw2 = M2C_FIELD(obj, u32 *, 0x18);
-        fn_80022E7C(arg0, M2C_FIELD(arg0, s32 *, 0x28), ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)arg0 + 0x30, 0);
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), u16 *, 0x58) |= 2;
-    } else {
-        raw2 = M2C_FIELD(obj, u32 *, 0x18);
-        fn_80022E7C(arg0, M2C_FIELD(arg0, s32 *, 0x28) + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)arg0 + 0x30, 0);
-    }
+M2C_UNK fn_80022E7C();
+u32 raw2; u32 raw; void *obj;
+if (!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
+if (!(M2C_FIELD(arg0,u32 *,0)&0x10000000)) return;
+obj=M2C_FIELD(arg0,void **,0x2C);
+raw=M2C_FIELD(obj,u32 *,0x14);
+if ((((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))==0) {
+raw2=M2C_FIELD(obj,u32 *,0x18);
+fn_80022E7C(arg0,M2C_FIELD(arg0,s32 *,0x28),((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000)),(u8 *)arg0+0x30,0);
+M2C_FIELD(M2C_FIELD(arg0,void **,0x28),u16 *,0x58)|=2;
+} else {
+raw2=M2C_FIELD(obj,u32 *,0x18);
+fn_80022E7C(arg0,M2C_FIELD(arg0,s32 *,0x28)+0x10,((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000)),(u8 *)arg0+0x30,0);
+}
+}
 }
 
 #pragma push
