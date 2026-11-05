@@ -2076,8 +2076,9 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
     extern f32 lbl_805750EC;
-    f32 value1;
     f32 value2;
+    f32 value1;
+    s32 zero;
     s32 i;
 
     fn_80298900();
@@ -2100,8 +2101,9 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
+    zero = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
     }
 }
 
@@ -2229,8 +2231,10 @@ s32 fn_802A00A0(void *arg0, s32 arg1) {
  M2C_UNK fn_802A1520(void *);
  s32 fn_802A15F0(void *, s32);
  M2C_UNK fn_802A1450(void *);
- s32 i, busy, offset;
- void *channel, *slot, *p;
+ s32 offset;
+ void *slot, *channel;
+ s32 busy, i;
+ void *p;
  fn_803519D0(fn_802A7B20()+0x354);
  busy=0;
  i=0;
