@@ -193,7 +193,7 @@ extern "C" const PmfFn_8006063C lbl_803B7BB8[];
 extern "C" { static inline void DeleteObj10(void *p) { delete (DelObj10 *) p; } }
 extern "C" { static inline void CallObjV01(void *p) { ((Obj *) p)->v01(); } }
 extern "C" { static inline void CallVTask11(void *p) { ((VTask *) p)->v11(); } }
-extern "C" { static inline void CallVTask05(void *p) { ((VTask *) p)->v05(); } }
+extern "C" { static inline void CallVTask03(void *p) { ((VTask *) p)->v03(); } }
 #pragma cplusplus reset
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
@@ -10748,7 +10748,7 @@ void *fn_8003FA48(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  void *p;
 
  fn_80022978(arg0);
- M2C_FIELD(arg0, u32 *, 0x14) |= 0x40;
+ M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) | 0x40);
  M2C_FIELD(arg0, void **, 4) = lbl_803E5C98;
  p = M2C_FIELD(arg0, void **, 0x2C);
  M2C_FIELD(arg0, s32 *, 0x30) = 0;
