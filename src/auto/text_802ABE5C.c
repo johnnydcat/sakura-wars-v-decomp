@@ -1,6 +1,11 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct VoiceParams28 {
+    u32 words[8];
+    u16 values[4];
+} VoiceParams28;
+
 typedef struct ArchivePair { u32 a; u32 b; } ArchivePair;
 
 typedef struct UnkElem18 {
