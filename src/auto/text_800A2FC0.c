@@ -17124,15 +17124,14 @@ extern "C" void fn_800DE5B0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x64) = 2;
     case 2:
         r4 = M2C_FIELD(arg0, void **, 0x74);
-        if (r4 != 0) {
-            if ((M2C_FIELD(r4, u32 *, 4) & 0x80000000) != 0) {
-                break;
-            }
-            M2C_FIELD(arg0, s32 *, 0x64) = 3;
-        } else {
+        if (r4 == 0) {
             M2C_FIELD(arg0, s32 *, 0x64) = 1;
             break;
         }
+        if ((M2C_FIELD(r4, u32 *, 4) & 0x80000000) != 0) {
+            break;
+        }
+        M2C_FIELD(arg0, s32 *, 0x64) = 3;
     case 3:
         obj = fn_8001787C(0x46C);
         if (obj != 0) {
