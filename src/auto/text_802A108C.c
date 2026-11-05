@@ -596,6 +596,46 @@ s32 fn_802A2F00(FileView *arg0, s32 arg1, void *arg2) {
     return 1;
 }
 
+s32 fn_802A2FF0(FileView *arg0, s32 arg1, void *arg2) {
+    typedef struct {
+        u8 kind;
+        s32 id;
+    } Key;
+    s32 fn_802A2CE0();
+    s32 fn_802A3A70(FileView *, s32, void *);
+    Key key;
+    void *entry;
+    u16 v;
+
+    if (fn_802A2CE0(arg0) != 2) {
+        entry = NULL;
+    } else if (fn_802A3A70(arg0, arg1, &key) == 0) {
+        entry = NULL;
+    } else {
+        entry = fn_802AFB70(key.kind, key.id, arg0->header);
+    }
+    if (entry == NULL) {
+        return 0;
+    }
+    M2C_FIELD(arg2, s32 *, 0) = M2C_FIELD(entry, s32 *, 0);
+    M2C_FIELD(arg2, u16 *, 6) = M2C_FIELD(entry, u16 *, 6);
+    if (M2C_FIELD(arg0, u16 *, 6) >= 0x104) {
+        M2C_FIELD(arg2, u16 *, 4) = M2C_FIELD(entry, u16 *, 4);
+    } else {
+        M2C_FIELD(arg2, u16 *, 4) = 0;
+        v = M2C_FIELD(entry, u16 *, 4);
+        while (v != 0) {
+            if (v & 1) {
+                M2C_FIELD(arg2, u16 *, 4)++;
+            } else if (v != 0) {
+                return 0;
+            }
+            v = (v >> 1) & 0x7FFF;
+        }
+    }
+    return 1;
+}
+
 s32 fn_802A3100(FileView *arg0, s32 arg1, void *arg2) {
     typedef struct {
         u8 kind;
