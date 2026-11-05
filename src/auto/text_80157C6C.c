@@ -16,7 +16,8 @@ typedef struct FlagSlot {
 extern FlagSlot lbl_80402718[5];
 
 typedef struct CycleList {
-    u8 pad0[0x1C4];
+    u8 pad0[0x1A8];
+    void *items[7];
     u32 count;
     s32 index;
 } CycleList;
