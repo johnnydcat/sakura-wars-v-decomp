@@ -1,6 +1,8 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 
+typedef union GXWritePipe { u8 byte; u32 word; } GXWritePipe;
+
 static inline s32 EXIAttachInternal(s32 chan, s32 callback) {
     extern u8 Ecb_804E6320[];
     s32 __EXIProbe(s32);
@@ -3147,6 +3149,34 @@ void *fn_80310750(u32 arg0) {
         return 0;
     }
     return (u8 *) __GXData + (arg0 * 0x10) + 0x3D8;
+}
+
+void __GXInitRevisionBits(void) {
+extern void *__GXData;
+u32 i;
+u32 reg;
+for(i=0;i<8;i++) {
+M2C_FIELD((char*)__GXData+i*4,u32*,0x1C) |= 0x40000000;
+M2C_FIELD((char*)__GXData+i*4,u32*,0x3C) |= 0x80000000;
+*(volatile u8*)0xCC008000=8;
+*(volatile u8*)0xCC008000=i|0x80;
+*(volatile u32*)0xCC008000=M2C_FIELD((char*)__GXData+i*4,u32*,0x3C);
+}
+reg=0;
+reg=__rlwimi(reg,0x3F,0,26,31);
+*(volatile u8*)0xCC008000=0x10;
+*(volatile u32*)0xCC008000=0x1000;
+*(volatile u32*)0xCC008000=reg;
+reg=0;
+reg=__rlwimi(reg,1,0,31,31);
+*(volatile u8*)0xCC008000=0x10;
+*(volatile u32*)0xCC008000=0x1012;
+*(volatile u32*)0xCC008000=reg;
+reg=0;
+reg=__rlwimi(reg,0xF,0,28,31);
+reg=__rlwimi(reg,0x58,24,0,7);
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=reg;
 }
 
 #pragma global_optimizer off
