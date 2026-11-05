@@ -24001,7 +24001,6 @@ fn_8012E878(arg0,i);
 }
 
 #pragma dont_inline on
-#pragma global_optimizer off
 void *fn_8012EAAC(void *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
@@ -32320,8 +32319,9 @@ void fn_80165394(void *,s32,s32,s32,f32,f32);
 extern Entry lbl_80401440[16];
 extern void *lbl_8056FF68;
 extern const f32 lbl_80572EF0;
-s32 end,j,i,selected;
+s32 i,j,end;
 u8 *entry;
+s32 selected;
 void *mgr,*found,*obj;
 u32 n;
 s32 id, result;
@@ -32331,8 +32331,7 @@ selected=0;
 mgr=M2C_FIELD(lbl_8056FFBC,void **,0x50);
 id=M2C_FIELD(lbl_8056FF68,s32*,0xC);
 for(n=0;n<M2C_FIELD(mgr,u32*,0xB7C);n++){
-found=(u8 *)M2C_FIELD(mgr,void **,0xB80)+n*16;
-if(M2C_FIELD(found,s32*,0)==id) goto located;
+if(id==M2C_FIELD((u8 *)M2C_FIELD(mgr,void **,0xB80)+n*16,s32*,0)) { found=(u8 *)M2C_FIELD(mgr,void **,0xB80)+n*16; goto located; }
 }
 found=0;
 located:
@@ -32341,10 +32340,10 @@ result=fn_80148A1C(arg0,arg1); if(result>=0) selected=result;
 }
 end=M2C_FIELD(entry,s32*,0xC)+1;
 for(i=1,j=0;i<end;i++,j++){
-obj=M2C_FIELD(arg0,void ***,0x60)[i];
 if(j==selected){
+obj=M2C_FIELD(arg0,void ***,0x60)[i];
 if(M2C_FIELD(obj,s32*,0x114)!=1) fn_80165394(obj,1,0,-1,lbl_80572EF0,lbl_80572EF0);
-}else fn_80165394(obj,0,0,-1,lbl_80572EF0,lbl_80572EF0);
+}else fn_80165394(M2C_FIELD(arg0,void ***,0x60)[i],0,0,-1,lbl_80572EF0,lbl_80572EF0);
 obj=M2C_FIELD(arg0,void ***,0x60)[i];
 M2C_FIELD(obj,u16*,0x128)|=0x4000;
 }
