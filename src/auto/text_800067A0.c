@@ -542,6 +542,26 @@ s32 fn_8000830C(void) {
     return result;
 }
 
+s32 fn_800083A4(void) {
+M2C_UNK fn_800A6B68(void *,s32,s32); M2C_UNK fn_8037D0E8(void *,s32); M2C_UNK fn_80007BE4(s32 *,s32);
+extern const s32 lbl_803B3220[6];
+s32 list[5]; Variant v; s32 result; void *obj; s32 count; s32 selected;
+fn_800A6B68(&v,1,0x10);
+if(v.type==0) result=v.value.i; else if(v.type==1) result=(s32)v.value.f; else result=0;
+if(&v.obj!=NULL) { obj=v.obj; if(obj) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } }
+list[0]=lbl_803B3220[0]; list[1]=lbl_803B3220[1]; list[2]=lbl_803B3220[2]; list[3]=lbl_803B3220[3]; list[4]=lbl_803B3220[4];
+fn_80007BE4(list,5);
+selected=list[0];
+if(result==7) return 13;
+if(fn_800077F8(selected)) {
+if(fn_800081D0()==0 && selected==2 && fn_80007758(2)==2) return 2;
+result=(selected-2)*2+3;
+if(fn_800081D0()) result++;
+return result;
+}
+return 1;
+}
+
 #pragma dont_inline on
 s32 fn_800084E8(void) {
     s32 fn_80007FC0();
@@ -1159,6 +1179,26 @@ void fn_80009B38(void) {
 
     fn_80009C68();
     fn_80009CB8();
+}
+
+s32 fn_80009B5C(u32 arg0) {
+M2C_UNK fn_800A6B68(void *,s32,s32); M2C_UNK fn_8037D0E8(void *,s32);
+s32 v[5]; void *obj; s32 result; s32 count;
+fn_800A6B68(v,0,0x24);
+if(v[4]==0) result=v[0]; else if(v[4]==1) result=(s32)*(f32 *)v; else result=0;
+if(&v[1]!=NULL){obj=(void *)v[1];if(obj!=NULL){count=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
+switch(arg0){
+case 0:return 1;
+case 1:return 1;
+case 2:return 1;
+case 3:return (result>>0)&1;
+case 4:return (result>>1)&1;
+case 5:return (result>>2)&1;
+case 6:return (result>>3)&1;
+case 7:return (result>>4)&1;
+case 8:return (result>>5)&1;
+default:return 0;
+}
 }
 
 #pragma dont_inline on
