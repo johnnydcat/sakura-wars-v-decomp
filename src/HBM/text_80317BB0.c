@@ -220,6 +220,7 @@ struct VNode {
     virtual void v16(); virtual void v17(); virtual void v18(s32); virtual void v19();
     virtual void v20(); virtual void v21(u8 *); virtual void v22(u8 *);
 };
+struct VLookupEntry { void *key; VNode *value; };
 struct VSourceList { s32 count; u8 *next; u8 *prev; };
 struct VNodeList : VNode {
     u8 pad4[4];
@@ -1040,12 +1041,15 @@ void fn_80331270(void *,void *);
 M2C_UNK fn_803427E0(s32,s32);
 M2C_UNK fn_8000D810(void *);
 extern s32 lbl_804E71A8[];
-u8 *it=arg1->next;
+u8 *end=(u8*)&arg1->next;
+u8 *it;
+u8 *key;
 void *p;
-while(it!=(u8*)&arg1->next) {
+for(it=arg1->next;it!=end;it=M2C_FIELD(it,u8**,0)) {
 p=fn_803312E0(&arg0->list18,NULL);
+key=it-4;
 while(p!=NULL) {
-if(M2C_FIELD(p,void**,0)==it-4)break;
+if(M2C_FIELD(p,void**,0)==key)break;
 p=fn_803312E0(&arg0->list18,p);
 }
 arg0->v07(M2C_FIELD(p,void**,4));
@@ -1060,7 +1064,6 @@ if(child)child->v05(1);
 fn_8000D810(p);
 }
 arg0->v22(it+12);
-it=M2C_FIELD(it,u8**,0);
 }
 }
 #pragma cplusplus reset
@@ -2158,59 +2161,51 @@ M2C_UNK fn_8031C140(void) {
 void fn_8031C9B0(void *arg0) {
  M2C_UNK fn_8021C474(void*,void*,s32);
  s32 len;
- s32 len2;
- s32 i;
- s32 count;
- u8 *end;
- u8 *start;
- u8 *second;
- u8 *third;
- u8 *pos;
- u8 *scan;
- u8 *scan2;
- u8 c;
- u8 c2;
- u8 c3;
+ u32 end;
+ char *start;
+ char *scan;
  void *info;
  void *out;
- void *self=arg0;
+ s32 i,count;
+ char c;
+ char *pos;
  len=0;
- info=M2C_FIELD(self,void**,4);
- start=M2C_FIELD(info,u8**,12);
+ info=M2C_FIELD(arg0,void**,4);
+ start=M2C_FIELD(info,char**,12);
+ end=(u32)start+M2C_FIELD(info,s32*,0x28);
  scan=start;
- end=start+M2C_FIELD(info,s32*,0x28);
  while((c=*scan),(s8)c!=0) {
  if((s8)c==',')break;
  len++;scan++;
  }
- M2C_FIELD(self,void**,0xB0)=fn_8031B6F0(len+1);
- fn_8021C474(M2C_FIELD(self,void**,0xB0),start,len);
- second=start+len+1;
- M2C_FIELD(self,u8**,0xB0)[len]=0;
- scan2=second;len2=0;
- while((c2=*scan2),(s8)c2!=0) {
- if((s8)c2==',')break;
- len2++;scan2++;
+ M2C_FIELD(arg0,void**,0xB0)=fn_8031B6F0(len+1);
+ fn_8021C474(M2C_FIELD(arg0,void**,0xB0),start,len);
+ start=(char*)(len+(u32)start+1);
+ M2C_FIELD(arg0,char**,0xB0)[len]=0;
+ scan=start;len=0;
+ while((c=*scan),(s8)c!=0) {
+ if((s8)c==',')break;
+ len++;scan++;
  }
- M2C_FIELD(self,void**,0xB4)=fn_8031B6F0(len2+1);
- fn_8021C474(M2C_FIELD(self,void**,0xB4),second,len2);
- out=self;third=second+len2;
- M2C_FIELD(self,u8**,0xB4)[len2]=0;
+ M2C_FIELD(arg0,void**,0xB4)=fn_8031B6F0(len+1);
+ fn_8021C474(M2C_FIELD(arg0,void**,0xB4),start,len);
+ out=arg0;start+=len;
+ M2C_FIELD(arg0,char**,0xB4)[len]=0;
  i=0;count=0;
  goto test;
  loop: {
- if((s8)c3==',') {
- if(pos[1]=='1') M2C_FIELD(out,s32*,0xA0)=1;
+ if((s8)c==',') {
+ if((s32)(u8)pos[1]=='1') M2C_FIELD(out,s32*,0xA0)=1;
  else M2C_FIELD(out,s32*,0xA0)=0;
- out=(u8*)out+4;count++;
+ out=(char*)out+4;count++;
  }
  i++;
  }
  test:
- c3=third[i];pos=third+i;
- if((s8)c3!=0 && pos<end)goto loop;
- M2C_FIELD(self,s32*,12)=count;
- M2C_FIELD(self,s32*,16)=count*3;
+ c=start[i];pos=start+i;
+ if((s8)c!=0 && (u32)pos<end)goto loop;
+ M2C_FIELD(arg0,s32*,12)=count;
+ M2C_FIELD(arg0,s32*,16)=(count*4)-count;
 }
 #pragma pop
 void fn_8031CB20(void *arg0) {
@@ -2581,16 +2576,16 @@ extern "C" void *fn_803427D0(s32, s32);
 extern "C" void *memset(void *, int, unsigned long);
 extern "C" void fn_803243F0(void *arg0, void *arg1, ResAccessor *arg2) {
     extern s32 lbl_804E73B8[];
+    u16 n;
     u8 *base;
     s32 *offsets;
     s32 i;
     u16 j;
-    u16 n;
     u8 *p;
 
-    n = M2C_FIELD(arg1, u16 *, 0xC);
     M2C_FIELD(arg0, void **, 0xC) = arg1;
     M2C_FIELD(arg0, void **, 0x14) = NULL;
+    n = M2C_FIELD(arg1, u16 *, 0xC);
     if (n != 0) {
         M2C_FIELD(arg0, void **, 0x14) = fn_803427D0(lbl_804E73B8[0], n * 4);
         if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
