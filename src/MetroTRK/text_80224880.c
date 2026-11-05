@@ -1057,6 +1057,43 @@ s32 fn_80226248(void *arg0, s32 *arg1) {
     return result;
 }
 
+s32 fn_8022632C(s32 arg0,s32 *arg1,s8 arg2,s32 *arg3) {
+M2C_UNK fn_8022502C(s32 *,M2C_UNK,M2C_UNK);
+s32 fn_80226818(s32 *,s32 *);
+s32 fn_80226C50(s32,s32 *,s32);
+s32 fn_80226008(s32,s32 *);
+void fn_802268D8(s32);
+s32 buf[0x10];
+s32 sp10;
+s32 spC;
+s32 sp8;
+s32 result;
+TRKMessageBuffer *msg;
+fn_8022502C(buf,0,0x40);
+M2C_FIELD(buf,u8*,4)=0xd4;
+buf[0]=0x40;
+buf[2]=arg0;
+buf[3]=*arg1;
+M2C_FIELD(buf,u8*,0x10)=arg2;
+result=fn_80226818(&spC,&sp8);
+if(result==0) result=fn_80226C50(sp8,buf,0x40);
+if(result==0) {
+*arg3=0;
+*arg1=-1;
+result=fn_80226008(sp8,&sp10);
+if(result==0) {
+msg=TRKGetBuffer(sp10);
+if(msg!=NULL) {
+*arg3=M2C_FIELD(msg,s32*,0x1c);
+*arg1=M2C_FIELD(msg,s32*,0x24);
+}
+}
+fn_802268D8(sp10);
+}
+fn_802268D8(spC);
+return result;
+}
+
 s32 TRKTargetContinue(void) {
     M2C_UNK ReserveEXI2Port();
     M2C_UNK TRKSwapAndGo();
