@@ -4663,6 +4663,7 @@ s32 fn_8030D710(s32 chan, s32 *buf, s32 len, s32 type)
 #pragma scheduling reset
 #pragma global_optimizer reset
 #pragma peephole reset
+#pragma opt_strength_reduction reset
     s32 EXIImm(s32, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 EXISync(s32);
     s32 xlen;
@@ -6351,8 +6352,9 @@ void fn_80312380(u32 arg0, u32 arg1) {
     case 23:
     case 24:
     case 25:
-        break;
+        goto done;
     }
+done:
     if (M2C_FIELD(__GXData, u8 *, 0x524) != 0 || M2C_FIELD(__GXData, u8 *, 0x525) != 0) {
         M2C_FIELD(__GXData, u32 *, 0x14) = __rlwimi(M2C_FIELD(__GXData, u32 *, 0x14), M2C_FIELD(__GXData, u32 *, 0x520), 11, 19, 20);
     } else {
