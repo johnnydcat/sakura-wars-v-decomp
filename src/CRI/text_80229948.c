@@ -32,6 +32,7 @@ s32 unk9C;
 extern u8 lbl_804147E8[];
 typedef struct { u8 unk0, unk1, unk2; u8 pad3[5]; void *unk8; u8 padC[0x1C]; s32 unk28; u8 pad2C[0x1E]; s8 unk4A; u8 unk4B, unk4C; } State8022F2E8;
 typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
+typedef struct { u8 data[0x894]; } Unk802720B4Copy;
 #pragma push
 #pragma sdata_threshold 0
 extern void (*lbl_804761A4)(void *,s32,s32,s32);
