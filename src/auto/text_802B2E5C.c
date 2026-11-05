@@ -134,12 +134,13 @@ f32 fn_802B3840(void *arg0) {
 f32 fn_802B38C0(Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
-M2C_UNK fn_802B5230(void *);
+void fn_802B5230();
 M2C_UNK vsnprintf();
 Obj802B42E0 obj;
 f32 rect[4];
 va_list ap;
 extern const f32 lbl_80575244;
+s32 v0;
 void * v60t;
 s32 v58t;
 s32 v5Ct;
@@ -168,7 +169,6 @@ s32 v2;
 s32 v1;
 s32 n;
 char *buf;
-s32 v0;
 rect[0] = lbl_80575244;
 rect[1] = lbl_80575244;
 rect[2] = lbl_80575244;
@@ -181,7 +181,7 @@ else buf = (char *)__alloca(lbl_8056F5D8);
 n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
 if (n > lbl_8056F5D8 - 1) n = lbl_8056F5D8 - 1;
 {
-v0 = arg0->head.v[0];
+s32 v0 = arg0->head.v[0];
 v1 = arg0->head.v[1];
 v2 = arg0->head.v[2];
 v3 = arg0->head.v[3];
@@ -244,7 +244,7 @@ return rect[2] - rect[0];
 f32 fn_802B3AD0(Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
-M2C_UNK fn_802B5230(void *);
+void fn_802B5230();
 M2C_UNK vsnprintf();
 Obj802B42E0 obj;
 f32 rect[4];
@@ -354,7 +354,7 @@ return rect[3] - rect[1];
 void fn_802B3CE0(Obj802B42E0 *arg0, void *arg1, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
-M2C_UNK fn_802B5230(void *);
+void fn_802B5230();
 M2C_UNK vsnprintf();
 Obj802B42E0 obj;
 va_list ap;
@@ -366,8 +366,8 @@ f32 v50t;
 f32 v4Ct;
 void * v48t;
 f32 v44t;
-u8 v42t;
 u8 v43t;
+u8 v42t;
 u16 v40t;
 s32 v15;
 s32 v14;
@@ -456,7 +456,7 @@ fn_802B31E0(&obj, 0);
 void fn_802B3EC0(Obj802B42E0 *arg0, void *arg1, char *fmt, void *ap) {
     extern void *lbl_80570218;
     extern s32 lbl_8056F5D8;
-    M2C_UNK fn_802B5230(void *);
+    void fn_802B5230();
     M2C_UNK vsnprintf();
     Obj802B42E0 obj;
     void * v60;
@@ -560,7 +560,7 @@ void fn_802B3EC0(Obj802B42E0 *arg0, void *arg1, char *fmt, void *ap) {
 
 #pragma use_lmw_stmw off
 f32 fn_802B4040(void *arg0, s32 arg1, s32 arg2) {
- M2C_UNK fn_802B5230(void *);
+ void fn_802B5230();
  extern const f32 lbl_80575244;
  Obj802B42E0 obj;
  f32 rect[4];
@@ -656,7 +656,7 @@ f32 fn_802B4040(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma use_lmw_stmw on
 f32 fn_802B4190(Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
-M2C_UNK fn_802B5230(void *);
+void fn_802B5230();
 extern const f32 lbl_80575244;
 Obj802B42E0 obj;
 f32 rect[4];
@@ -752,7 +752,7 @@ fn_802B31E0(&obj, 0);
 return rect[3] - rect[1];
 }
 void fn_802B42E0(Obj802B42E0 *arg0) {
- M2C_UNK fn_802B5230(void *);
+ void fn_802B5230();
  Obj802B42E0 sp8;
  void * v60t;
  s32 v5Ct;
@@ -1074,7 +1074,7 @@ f32 fn_802B5220(void *arg0) {
 
 #pragma fp_contract off
 f32 fn_802B5B50(Obj802B42E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
-M2C_UNK fn_802B5230(void *);
+void fn_802B5230();
 M2C_UNK fn_802B4C60();
 extern const f32 lbl_80575244;
 extern f32 lbl_80575250;
