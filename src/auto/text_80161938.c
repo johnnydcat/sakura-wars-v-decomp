@@ -1264,7 +1264,7 @@ void fn_801676D4(void *arg0) {
 
 #pragma use_lmw_stmw on
 void fn_801677AC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_80167898(void *, s32, s32, s32, s32, s32);
+    void fn_80167898(void *, s32, s32, s32, s32, s32);
     s32 fn_801C0B18(s32);
     extern void *lbl_8056FFBC;
     s32 a;
@@ -1288,7 +1288,7 @@ void fn_801677AC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus on
 #pragma inline_depth(0)
 extern "C" void fn_80164F2C(void *,void *,s32);
-extern "C" M2C_UNK fn_80167898(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
+extern "C" void fn_80167898(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
 extern void *lbl_8056FFBC;
 extern const f32 lbl_80573194;
 extern const f32 lbl_805731B0;
