@@ -1,5 +1,10 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriConfig80 { s32 words[20]; } CriConfig80;
+extern CriConfig80 lbl_80413728, lbl_80413778, lbl_804137C8;
+extern s32 lbl_8046E67C;
+extern s32 lbl_8046E680[];
+extern s32 lbl_804124B0[];
 static inline s32 CriFloorCoefficient(f64 x) { if ((f64)(s32)x > x) return (s32)x-1; return (s32)x; }
 extern const f32 lbl_803CE9C0[12];
 typedef struct CriCoefficientTables { s32 handle; s32 pad4; f64 products[8][8]; s16 scaled1[8][8]; s16 scaled2[8][8]; } CriCoefficientTables;
@@ -3314,9 +3319,9 @@ void fn_80232460(void *arg0) {
 #pragma use_lmw_stmw on
 M2C_UNK fn_80232500(void *arg0) {
     M2C_UNK fn_80237FF8(s32);
+    s32 temp_r27;
     s32 temp_r29;
     u8 *self;
-    s32 temp_r27;
     void *temp_r31;
     void **temp_r30;
     s32 temp_r26;
@@ -3343,7 +3348,7 @@ M2C_UNK fn_80232500(void *arg0) {
     fn_8022E61C(temp_r31, temp_r27);
     fn_8022E62C(temp_r31, temp_r29);
     fn_8022E5E8(temp_r31, temp_r26);
-    if (M2C_FIELD(self, u8 *, 2) == 2) {
+    if ((s32)M2C_FIELD(self, u8 *, 2) == 2) {
         (*(void (**)(void *))((u8 *)*temp_r30 + 0x14))(temp_r30);
         (*(void (**)(void *, s32, s32, void *))((u8 *)*temp_r30 + 0x18))(temp_r30, 1, temp_r29, &buf);
         (*(void (**)(void *, s32, void *))((u8 *)*temp_r30 + 0x20))(temp_r30, 0, &buf);
@@ -10359,6 +10364,32 @@ void fn_8024B788(s32 arg0) {
     fn_8024B7D4();
 }
 
+void fn_8024B7D4(void) {
+extern u8 lbl_8046D908[3][0x400];
+extern u8 lbl_80412488[];
+extern const f32 lbl_803CE9A8[];
+void fn_8024BAC8(void *,void *);
+f32 *a,*b,*c,*m;
+s32 i;
+fn_8024BAC8(lbl_80412488,lbl_8046D908[3]);
+a=(f32*)lbl_8046D908[0];
+b=(f32*)lbl_8046D908[1];
+c=(f32*)lbl_8046D908[2];
+m=(f32*)lbl_8046D908[3];
+for(i=0;i<256;i++) {
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+1]=m[0]*a[i]+lbl_803CE9A8[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+2]=m[3]*a[i]+lbl_803CE9A8[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+3]=m[6]*a[i]+lbl_803CE9A8[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4]=lbl_803CE9A8[2];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+1]=m[1]*(b[i]-lbl_803CE9A8[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+2]=m[4]*(b[i]-lbl_803CE9A8[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+3]=m[7]*(b[i]-lbl_803CE9A8[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+1]=m[2]*(c[i]-lbl_803CE9A8[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+2]=m[5]*(c[i]-lbl_803CE9A8[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+3]=m[8]*(c[i]-lbl_803CE9A8[4]);
+}
+}
+
 void fn_8024B954(void *a, void *b, void *c) {
  f32 *arg0=a,*arg1=b,*arg2=c;
  s32 i;
@@ -14360,7 +14391,7 @@ hx=(x>>31)+x; hy=(y>>31)+y; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
 ptr=arg2[0]+(hx>>2);
 table=(u8 *)lbl_80473A20+tableoff+((y*8)&8);
-stride1=M2C_FIELD(arg3,s16 *,14); stride0=M2C_FIELD(arg3,s16 *,12);
+stride0=M2C_FIELD(arg3,s16 *,12); stride1=M2C_FIELD(arg3,s16 *,14);
 f=*(void (**)(void *,s32))((u8 *)lbl_80473A00+tableoff+((hy*4)&8)+((hx*2)&4));
 offy=(hy>>2)*stride0;
 g=*(void (**)(void *,s32))((u8 *)table+((x*4)&4));
@@ -14373,12 +14404,12 @@ off1=chromaY+offx;
 dy=x&1; dy &= mode;
 ptr=M2C_FIELD(arg3,s32 *,0)+off0;
 M2C_FIELD(sub,s32 *,0x24)=ptr;
-M2C_FIELD(sub,s32 *,0x28)=ptr+(dx+stride0);
+M2C_FIELD(sub,s32 *,0x28)=ptr+(stride0+dx);
 f(sub,ptr);
 M2C_FIELD(sub,s32 *,0x18)=arg1+0x40;
 ptr2=M2C_FIELD(arg3,s32 *,4)+off0;
 M2C_FIELD(sub,s32 *,0x24)=ptr2;
-M2C_FIELD(sub,s32 *,0x28)=ptr2+(dx+stride0);
+M2C_FIELD(sub,s32 *,0x28)=ptr2+(stride0+dx);
 f(sub,ptr2);
 M2C_FIELD(sub,s32 *,0x18)=arg1+0x80;
 M2C_FIELD(sub,s32 *,0x20)=stride1;
@@ -14615,10 +14646,10 @@ void fn_8026B7B4(void) {
  s32 v;
  products[i*8+j]=product;
  x=c[11]*product+c[10];
- v=CriFloorCoefficient(x);
+ if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
  scaled1[i*8+j]=v;
  x=c[12]*product+c[10];
- v=CriFloorCoefficient(x);
+ if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
  scaled2[i*8+j]=v;
  }
  }
