@@ -11071,6 +11071,36 @@ void fn_800E6280(void *arg0) {
     fn_80094904(arg0, M2C_FIELD(arg0, s32 *, 0xA0), 0x01051005);
 }
 
+void fn_800E62DC(void *arg0) {
+void fn_8009429C(void *,s32 *);
+extern const u8 lbl_803BB698[];
+s32 spC;
+s32 sp8;
+u32 flags;
+void *p;
+switch(M2C_FIELD(arg0,s32 *,0x58)) {
+case -1:
+cancel:
+M2C_FIELD(arg0,s32 *,0x58)=-1;
+spC=-1;
+fn_8009429C(arg0,&spC);
+return;
+case 0:
+p=fn_8001787C(0x164);
+if(p) p=fn_800AE494(p,(s32)arg0,(s32)lbl_803BB698,(s32)(lbl_803BB698+0x10),1);
+M2C_FIELD(arg0,void **,0x94)=p;
+M2C_FIELD(arg0,s32 *,0x58)++;
+case 1:
+flags=M2C_FIELD(M2C_FIELD(arg0,void **,0x94),u32 *,4);
+if(!(flags&0x80000000)) {
+if(!(flags&0x40000000) && (flags&0x20000000)) {
+sp8=0;fn_8009429C(arg0,&sp8);
+} else goto cancel;
+}
+break;
+}
+}
+
 void *fn_800E6A88(void *arg0) {
     M2C_UNK fn_800EF33C();
     extern u8 lbl_803F7508[];
