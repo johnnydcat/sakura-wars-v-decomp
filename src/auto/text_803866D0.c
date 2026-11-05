@@ -559,7 +559,6 @@ s32 fn_803882DC(void *arg0, void *arg1) {
     u8 *var_r28;
     u32 *data;
     f32 y;
-    u32 x;
     u64 *block;
 
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -571,8 +570,7 @@ s32 fn_803882DC(void *arg0, void *arg1) {
                 fn_8039AFEC(var_r28, 1);
             }
             data = (u32 *) var_r29;
-            x = data[0];
-            data[0] = SwapU32(x);
+            data[0] = SwapU32(data[0]);
             y = M2C_FIELD(data, f32 *, 4);
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
             block = (u64 *) M2C_FIELD(data, void **, 8);
@@ -1209,6 +1207,7 @@ void fn_8038D0F4(void) {
     fn_80394B80(1);
 }
 
+#pragma global_optimizer on
 #pragma scheduling on
 #pragma use_lmw_stmw on
 M2C_UNK fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
@@ -1242,6 +1241,7 @@ if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 }
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
+#pragma global_optimizer reset
 
 #pragma push
 #pragma auto_inline off
@@ -1509,7 +1509,6 @@ M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 arg3, 
  M2C_UNK fn_8039EF84(s32,s32,f32,f32);
  void fn_8039FBA4(f32 *,f32 *);
  extern const f32 lbl_80575958, lbl_8057595C;
- f32 *arg0=(f32 *)output;
  f32 one, zero;
  u8 *mat;
  u16 *flag;
@@ -1517,8 +1516,10 @@ M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 arg3, 
  void *data;
  void *base;
  u8 *src;
+ f32 *arg0;
  data=*arg2; base=*arg1;
  mat=M2C_FIELD(data,u8 **,0xC);
+ arg0=(f32 *)output;
  flag=M2C_FIELD(data,u16 **,0x10);
  count=arg3;
  src=M2C_FIELD(base,u8 **,0x10);
@@ -2359,6 +2360,60 @@ s32 fn_803920C0(void *arg0, void *arg1, f32 farg0) {
 
     temp_r31 = M2C_FIELD(arg1, s32 *, 0xF4) * fn_8039AE3C(M2C_FIELD(arg1, f32 *, 0xF8) * farg0);
     return temp_r31 + fn_8039AE3C((M2C_FIELD(arg1, f32 *, 0xFC) * farg0) + M2C_FIELD(arg0, f32 *, 0x58));
+}
+
+void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, void *arg4, void *arg5, f32 t) {
+    void fn_8039AE54();
+    f32 f4;
+    f32 f3;
+    f32 f2;
+    f32 f0;
+    f32 f31;
+    f32 *start;
+    f32 *end;
+    f32 scale;
+    f32 a;
+    f32 b;
+
+    f4 = M2C_FIELD(arg5, f32 *, 0xE4);
+    if (t < f4) {
+        f31 = t / f4;
+        start = (f32 *) ((u8 *) arg5 + 0xA4);
+        end = (f32 *) ((u8 *) arg5 + 0xB4);
+    } else {
+        f3 = M2C_FIELD(arg4, f32 *, 0x50);
+        f2 = M2C_FIELD(arg5, f32 *, 0xE8);
+        f0 = f3 - f2;
+        if (t < f0) {
+            start = (f32 *) ((u8 *) arg5 + 0xB4);
+            end = (f32 *) ((u8 *) arg5 + 0xC4);
+            f31 = (t - f4) / ((f3 - f4) - f2);
+        } else {
+            start = (f32 *) ((u8 *) arg5 + 0xC4);
+            end = (f32 *) ((u8 *) arg5 + 0xD4);
+            f31 = (t - f0) / f2;
+        }
+    }
+
+    a = start[0];
+    b = end[0];
+    scale = 255.0f * M2C_FIELD(arg5, f32 *, 0x100);
+    *arg0 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, 255.0f);
+
+    a = start[1];
+    b = end[1];
+    scale = 255.0f * M2C_FIELD(arg5, f32 *, 0x104);
+    *arg1 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, 255.0f);
+
+    a = start[2];
+    b = end[2];
+    scale = 255.0f * M2C_FIELD(arg5, f32 *, 0x108);
+    *arg2 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, 255.0f);
+
+    a = start[3];
+    b = end[3];
+    scale = 255.0f * M2C_FIELD(arg5, f32 *, 0x10C);
+    *arg3 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, 255.0f);
 }
 
 f32 fn_8039227C(f32 farg0) {
@@ -4910,9 +4965,10 @@ f32 fn_8039AE80(u32 arg0) {
 
 void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
-    u32 base=(u64)(u32)arg0+offset;
     s32 displacement;
-    s32 index=0;
+    s32 index;
+    u32 base=(u64)(u32)arg0+offset;
+    index=0;
     while(size>0 && p) {
         u32 b=*p++;
         u32 type=b&0xC0;
@@ -6661,6 +6717,71 @@ s32 fn_8039F23C(void) {
     extern s32 lbl_80570BE8;
     return lbl_80570BE8;
 }
+
+#pragma use_lmw_stmw on
+void fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+    int fn_803139F0(s32, s32, s32);
+    extern void *lbl_80570BEC;
+    s16 x0;
+    s16 x1;
+    s16 y0;
+    s16 y1;
+    s16 s0;
+    s16 s1;
+    s16 t0;
+    s16 t1;
+
+    x0 = arg0;
+    y0 = arg1;
+    x1 = x0 + arg2;
+    y1 = y0 + arg3;
+    s0 = arg8;
+    t0 = arg9;
+    s1 = arg8 + M2C_FIELD(lbl_80570BEC, u16 *, 0x10);
+    t1 = arg9 + M2C_FIELD(lbl_80570BEC, u16 *, 0x12);
+    fn_803139F0(0x80, 0, 4);
+
+    *(volatile s16 *) 0xCC008000 = x0;
+    *(volatile s16 *) 0xCC008000 = y0;
+    *(volatile s16 *) 0xCC008000 = 0;
+    *(volatile u8 *) 0xCC008000 = arg4;
+    *(volatile u8 *) 0xCC008000 = arg5;
+    *(volatile u8 *) 0xCC008000 = arg6;
+    *(volatile u8 *) 0xCC008000 = arg7;
+    *(volatile s16 *) 0xCC008000 = s0;
+    *(volatile s16 *) 0xCC008000 = t0;
+
+    *(volatile s16 *) 0xCC008000 = x1;
+    *(volatile s16 *) 0xCC008000 = y0;
+    *(volatile s16 *) 0xCC008000 = 0;
+    *(volatile u8 *) 0xCC008000 = arg4;
+    *(volatile u8 *) 0xCC008000 = arg5;
+    *(volatile u8 *) 0xCC008000 = arg6;
+    *(volatile u8 *) 0xCC008000 = arg7;
+    *(volatile s16 *) 0xCC008000 = s1;
+    *(volatile s16 *) 0xCC008000 = t0;
+
+    *(volatile s16 *) 0xCC008000 = x1;
+    *(volatile s16 *) 0xCC008000 = y1;
+    *(volatile s16 *) 0xCC008000 = 0;
+    *(volatile u8 *) 0xCC008000 = arg4;
+    *(volatile u8 *) 0xCC008000 = arg5;
+    *(volatile u8 *) 0xCC008000 = arg6;
+    *(volatile u8 *) 0xCC008000 = arg7;
+    *(volatile s16 *) 0xCC008000 = s1;
+    *(volatile s16 *) 0xCC008000 = t1;
+
+    *(volatile s16 *) 0xCC008000 = x0;
+    *(volatile s16 *) 0xCC008000 = y1;
+    *(volatile s16 *) 0xCC008000 = 0;
+    *(volatile u8 *) 0xCC008000 = arg4;
+    *(volatile u8 *) 0xCC008000 = arg5;
+    *(volatile u8 *) 0xCC008000 = arg6;
+    *(volatile u8 *) 0xCC008000 = arg7;
+    *(volatile s16 *) 0xCC008000 = s0;
+    *(volatile s16 *) 0xCC008000 = t1;
+}
+#pragma use_lmw_stmw reset
 
 void fn_8039F364(s32 arg0) {
     M2C_UNK fn_80314D70(u8 *, s32, u16, u16, s32, M2C_UNK, M2C_UNK, M2C_UNK);
