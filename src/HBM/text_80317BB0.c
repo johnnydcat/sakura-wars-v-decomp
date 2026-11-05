@@ -174,6 +174,14 @@ struct VValue {
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual s32 getValue();
 };
+struct VTyped {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void **getTypeInfo();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(s32);
+};
 struct VHolder {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -912,7 +920,7 @@ extern "C" s32 fn_80318FB0(VLookup *arg0, u32 arg1) {
     return 0;
 }
 
-void fn_80319030(struct VLookup *arg0, s32 arg1) {
+extern "C" void fn_80319030(VLookup *arg0, s32 arg1) {
     extern u8 lbl_804E7388[720];
     u32 i;
 
@@ -947,12 +955,26 @@ s32 fn_80319230(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
 
+s32 fn_803193D0(void *arg0) {
+    if (!(M2C_FIELD(arg0, u8 *, 0xCF) & 1)) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, void **, 0xC) == NULL) {
+        return 1;
+    }
+    return fn_803193D0(M2C_FIELD(arg0, void **, 0xC));
+}
+
 s32 fn_803194D0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0xCF) & 1;
 }
 
 s32 fn_803194E0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC);
+}
+
+s32 fn_803194F0(void *arg0) {
+    return fn_803193D0(M2C_FIELD(arg0, void **, 0x2C));
 }
 
 void fn_803195D0(void) {
