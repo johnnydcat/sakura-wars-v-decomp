@@ -1111,16 +1111,14 @@ void fn_8038B270(Mesh803898D0 *arg0, f32 *arg1) {
     for (i = 0; i < arg0->count; i++) {
         f32 *m = arg1 + ((s32 *)src)[3]*12;
         f32 x = src[0], y = src[1], z = src[2];
-        f32 nx = normal[0], ny = normal[1], nz = normal[2];
         f32 m0=m[0], m1=m[1], m2=m[2], m3=m[3];
         f32 m4=m[4], m5=m[5], m6=m[6], m7=m[7];
         f32 m8=m[8], m9=m[9], m10=m[10], m11=m[11];
-        f32 dx,dy,dz;
+        f32 nx = normal[0], ny = normal[1], nz = normal[2];
         src += 4;
-        dx = m3 + (m2*z + (m0*x + m1*y));
-        dy = m7 + (m6*z + (m4*x + m5*y));
-        dz = m11 + (m10*z + (m8*x + m9*y));
-        dst[0]=dx; dst[1]=dy; dst[2]=dz;
+        dst[0] = m3 + (m2*z + (m0*x + m1*y));
+        dst[1] = m7 + (m6*z + (m4*x + m5*y));
+        dst[2] = m11 + (m10*z + (m8*x + m9*y));
         out[0] = nz*m2 + (nx*m0 + ny*m1);
         out[1] = nz*m6 + (nx*m4 + ny*m5);
         out[2] = nz*m10 + (nx*m8 + ny*m9);
@@ -4990,7 +4988,7 @@ s32 fn_803984B8(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 s32 fn_80398588(void *arg0, s32 arg1) {
-    M2C_UNK fn_80398D20(void *, s32);
+    M2C_UNK fn_80398D20();
 
     M2C_FIELD(arg0, s32 *, 8) = 0;
     fn_80398D20(arg0, arg1 & 0xF);
@@ -7531,11 +7529,10 @@ f32 fn_8039EDB4(s32 arg0,s32 arg1,f32 time,f32 end) {
  u16 half0,half1;
  f32 first,second;
  double result;
- s32 frameIndex;
  u32 count,table;
+ u32 rawTable=M2C_FIELD(arg0,u32 *,8);
  s32 index;
- raw0=M2C_FIELD(arg0,u32 *,8);
- frameIndex=arg1;
+ raw0=rawTable;
  if(__lwbrx(&raw0,0)==0) {
  if(time>end) {
  first=fn_8039ECE0((u8 *)arg0,arg1);
@@ -7543,19 +7540,19 @@ f32 fn_8039EDB4(s32 arg0,s32 arg1,f32 time,f32 end) {
  result=(time-(end-lbl_80575BA8))*(second-first)+first;
  } else {
  first=fn_8039ECE0((u8 *)arg0,arg1);
- second=fn_8039ECE0((u8 *)arg0,frameIndex+1);
- fn_8039AE10(&startTime,(u32 *)&frameIndex);
+ second=fn_8039ECE0((u8 *)arg0,arg1+1);
+ fn_8039AE10(&startTime,(u32 *)&arg1);
  result=(time-startTime)*(second-first)+first;
  }
  } else {
  raw2=M2C_FIELD(arg0,u32 *,4);
  count=__lwbrx(&raw2,0);
- raw1=M2C_FIELD(arg0,u32 *,8);
+ raw1=rawTable;
  table=__lwbrx(&raw1,0);
  index=fn_8039EC84((u16 *)table,0,count,(u16)arg1);
  startTime=lbl_80575BAC;
  if(index!=0) {
- half0=M2C_FIELD(arg0,u16 **,8)[index-1];
+ { s32 previous=index-1; half0=M2C_FIELD(arg0,u16 **,8)[previous]; }
  frame=(u16)__lhbrx(&half0,0);
  fn_8039AE10(&startTime,&frame);
  }
@@ -11745,8 +11742,8 @@ void fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
 void fn_803A7E60(void *arg0, u32 *arg1) {
  u32 v3, v2, v1;
- u32 *swap2=&v2;
  u32 *swap1=&v1;
+ u32 *swap2=&v2;
  s32 again;
  u32 index=0;
  s32 done=0;
