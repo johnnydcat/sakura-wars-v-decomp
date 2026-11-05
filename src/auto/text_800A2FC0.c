@@ -3410,8 +3410,6 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
-#pragma opt_common_subs off
-#pragma global_optimizer off
 void fn_800AB130(void *arg0) {
     void fn_800AB44C(s32);
     void fn_800AB470(s32);
@@ -18522,7 +18520,9 @@ m4:
    type=7;
    goto done;
 m5:
-   if (fn_800075F8()) type=9; else type=8;
+   next = fn_800075F8();
+   type=8;
+   if (next) type=9;
 done:
   p=M2C_FIELD(self,void **,0xC8);
   if(p) { ((VTask *)p)->v11(); M2C_FIELD(self,void **,0xC8)=0; }
