@@ -453,25 +453,22 @@ void *fn_80366F68(void *arg0) {
 #pragma opt_strength_reduction off
 M2C_UNK fn_80366FC0(void *arg0) {
 typedef struct Ent66 { u16 idx; u16 a; u16 b; struct Ent66 *next; } Ent66;
-typedef struct { Ent66 *p0, *p1, *p2; } Head66;
-typedef struct { u8 pad[0x14]; Ent66 ent[256]; Head66 head[32]; s32 flag; } Pool66;
-Pool66 *p = (Pool66 *)arg0;
-Ent66 *e;
-Head66 *h;
+typedef struct { u8 pad[0x14]; Ent66 ent[256]; } Pool66;
+Pool66 *pool = (Pool66 *)arg0;
 s32 i;
-e = p->ent;
-for (i = 0; i < 256; i++, e++) {
-e->idx = i;
-e->a = 0;
-e->b = 0;
-e->next = &p->ent[i + 1];
+u8 *p = arg0;
+for (i = 0; i < 256; i++, p += 12) {
+M2C_FIELD(p, u16 *, 0x14) = i;
+M2C_FIELD(p, u16 *, 0x16) = 0;
+M2C_FIELD(p, u16 *, 0x18) = 0;
+M2C_FIELD(p, Ent66 **, 0x1C) = &pool->ent[i + 1];
 }
-h = p->head;
-for (i = 0; i < 32; i++, h++) {
-h->p2 = h->p1 = h->p0 = &p->ent[i * 8];
-p->ent[i * 8 + 7].next = NULL;
+p = arg0;
+for (i = 0; i < 32; i++, p += 12) {
+M2C_FIELD(p, Ent66 **, 0xC1C) = M2C_FIELD(p, Ent66 **, 0xC18) = M2C_FIELD(p, Ent66 **, 0xC14) = &pool->ent[i * 8];
+pool->ent[i * 8 + 7].next = NULL;
 }
-p->flag = 1;
+M2C_FIELD(arg0, s32 *, 0xD94) = 1;
 }
 #pragma opt_strength_reduction reset
 
@@ -10971,8 +10968,8 @@ void fn_8037EB04(void *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  if(t<lbl_805757E8)t=lbl_805757E8;
  else { f32 end=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);if(t>=end)t=end-lbl_805757F4; }
  if(M2C_FIELD(arg0,s32*,0x20)||M2C_FIELD(arg0,s32*,0x24)) {
- base=M2C_FIELD(arg0,u8**,0x14);
- t=M2C_FIELD(base,f32*,0)+(f32)fn_80224580(t,M2C_FIELD(base,f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58)-M2C_FIELD(base,f32*,0));
+ u8 *wrapBase=M2C_FIELD(arg0,u8**,0x14);
+ t=M2C_FIELD(wrapBase,f32*,0)+(f32)fn_80224580(t,M2C_FIELD(wrapBase,f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58)-M2C_FIELD(wrapBase,f32*,0));
  }
  base=M2C_FIELD(arg0,u8**,0x14);
  if(t<M2C_FIELD(base,f32*,0)) {
@@ -10981,9 +10978,9 @@ void fn_8037EB04(void *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  *arg3=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,0x10);return;
  }
  if(t>M2C_FIELD(base,f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58)) {
- *arg1=M2C_FIELD(base,f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58+8);
- *arg2=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58+0xC);
- *arg3=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58+0x10);return;
+ *arg1=M2C_FIELD(base+M2C_FIELD(arg0,s32*,0x1C)*0x58,f32*,8);
+ *arg2=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+M2C_FIELD(arg0,s32*,0x1C)*0x58,f32*,0xC);
+ *arg3=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+M2C_FIELD(arg0,s32*,0x1C)*0x58,f32*,0x10);return;
  }
  for(i=0;i<M2C_FIELD(arg0,s32*,0x1C)&&M2C_FIELD(base,f32*,i*0x58+0x58)<t;i++) {}
  a=i*0x58;b=(i+1)*0x58;
@@ -11000,7 +10997,6 @@ base=M2C_FIELD(arg0,u8**,0x14);
 base=M2C_FIELD(arg0,u8**,0x14);
  *arg3=h[0]*M2C_FIELD(base,f32*,a+16)+h[1]*M2C_FIELD(base,f32*,b+16)+h[2]*M2C_FIELD(base,f32*,a+48)+h[3]*M2C_FIELD(base,f32*,b+32);
 }
-
 void fn_8037ED84(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 arg_sp8) {
     f32 zero = lbl_805757E8;
 
@@ -11048,7 +11044,7 @@ u32 fn_8037EF34(u32 arg0) {
 void *fn_8037EF38(void *arg0,u32 arg1) {
  void fn_8037F57C(void*);s32 fn_8037F9D0(void);
  extern u8 lbl_80439668[],lbl_803DA528[],lbl_803DA5E8[],lbl_803DA6D8[];
- extern f32 lbl_805757F8,lbl_805757FC,lbl_80575800,lbl_80575804,lbl_80575808;
+ extern const f32 lbl_805757F8,lbl_805757FC,lbl_80575800,lbl_80575804,lbl_80575808;
  u8 *end,*p,*src,*dst;void *mgr,*prev; s32 i,zero; f32 e,d,c,b,a;
  p=(u8*)arg0+0x70;end=(u8*)((u32)arg0+0x1B0);
  M2C_FIELD(arg0,s32*,4)=0;M2C_FIELD(arg0,u32*,0)=0x45534142;
@@ -11148,7 +11144,7 @@ u64 fn_8037F52C(void *arg0, s32 arg1, u64 mask) {
 }
 
 void fn_8037F57C(void *arg0) {
-    extern f32 lbl_805757FC;
+    extern const f32 lbl_805757FC;
     f32 zero = lbl_805757FC;
     s16 izero = 0;
 
@@ -11183,7 +11179,7 @@ u64 fn_8037F598(void *arg0) {
 }
 
 f32 fn_8037F63C(s32 arg0, s16 arg1) {
-    extern f32 lbl_805757FC;
+    extern const f32 lbl_805757FC;
     f32 fn_80381560(s32);
     f32 temp_f31;
     s16 temp_r31;
