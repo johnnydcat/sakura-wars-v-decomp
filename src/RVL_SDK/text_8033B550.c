@@ -1185,6 +1185,35 @@ void fn_8033DAA0(void *arg0, f32 *arg1, f32 farg0) {
         *arg1 = cur + M2C_FIELD(arg0, f32 *, 0xCC) * (diff - th);
     }
 }
+
+void fn_8033DD00(void *arg0) {
+    extern f32 lbl_805754A8, lbl_805754C0, lbl_805754B4, lbl_8056F834;
+    f64 fn_802247DC(f32);
+    f32 xy, h, z, len, nx, nz, w, x, y;
+
+    xy = M2C_FIELD(arg0, f32 *, 0x4d8) * M2C_FIELD(arg0, f32 *, 0x4d8) +
+         M2C_FIELD(arg0, f32 *, 0x4dc) * M2C_FIELD(arg0, f32 *, 0x4dc);
+    h = fn_802247DC(xy);
+    z = -M2C_FIELD(arg0, f32 *, 0x4e0);
+    len = fn_802247DC(xy + z * z);
+    if (lbl_805754A8 == len || len >= lbl_805754C0) {
+        return;
+    }
+    nx = h / len;
+    nz = z / len;
+    if (len > lbl_805754B4) {
+        len = lbl_805754C0 - len;
+    }
+    w = len * (len * lbl_8056F834);
+    x = M2C_FIELD(arg0, f32 *, 0x54) + w * (nx - M2C_FIELD(arg0, f32 *, 0x54));
+    y = M2C_FIELD(arg0, f32 *, 0x58) + w * (nz - M2C_FIELD(arg0, f32 *, 0x58));
+    len = fn_802247DC(x * x + y * y);
+    if (lbl_805754A8 != len) {
+        M2C_FIELD(arg0, f32 *, 0x54) = x / len;
+        M2C_FIELD(arg0, f32 *, 0x58) = y / len;
+    }
+}
+
 #pragma fp_contract reset
 void fn_80340070(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_80340090(void *, void *, void *, void *, s32);
@@ -1478,8 +1507,8 @@ M2C_UNK fn_803519D0(void *);
 M2C_UNK fn_80351AB0(void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-u32 size = arg1;
 s32 align = arg2;
+u32 size = arg1;
 if(size==0) size=1;
 size=(size+3)&~3;
 if(M2C_FIELD(arg0,u32 *,0x38)&4) fn_803519D0((u8 *)arg0+0x20);
@@ -4309,6 +4338,38 @@ void fn_80352E50(s32 arg0, u16 arg1) {
     } else {
         UnlockSram(0, 0x14);
     }
+}
+
+s32 __OSGetRTCFlags(s32 *arg0) {
+    s32 EXIDeselect(M2C_UNK);
+    s32 EXIImm(M2C_UNK, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 EXILock(M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 EXISelect(M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 EXISync(M2C_UNK);
+    M2C_UNK EXIUnlock(M2C_UNK);
+    s32 sp8;
+    s32 temp_r31;
+    s32 temp_r31_2;
+    s32 temp_r31_3;
+    s32 temp_r31_4;
+    s32 temp_r31_5;
+
+    if (EXILock(0, 1, 0) == 0) {
+        return 0;
+    }
+    if (EXISelect(0, 1, 3) == 0) {
+        EXIUnlock(0);
+        return 0;
+    }
+    sp8 = 0x21000800;
+    temp_r31_2 = EXIImm(0, &sp8, 4, 1, 0) == 0;
+    temp_r31_3 = temp_r31_2 | (EXISync(0) == 0);
+    temp_r31_4 = temp_r31_3 | (EXIImm(0, &sp8, 4, 0, 0) == 0);
+    temp_r31_5 = temp_r31_4 | (EXISync(0) == 0);
+    temp_r31 = temp_r31_5 | (EXIDeselect(0) == 0);
+    EXIUnlock(0);
+    *arg0 = sp8;
+    return temp_r31 == 0;
 }
 
 s32 __OSClearRTCFlags(void) {
