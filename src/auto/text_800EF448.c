@@ -25672,7 +25672,6 @@ void fn_8013F75C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-#pragma opt_common_subs off
 void fn_8013F7CC(void) {
     s32 fn_8019F2E8();
     void fn_8039E528();
