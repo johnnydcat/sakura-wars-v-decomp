@@ -1140,6 +1140,41 @@ if(count==0) fn_8037D0E8(obj,0);
 }
 }
 
+void fn_8017DD8C(void *arg0) {
+M2C_UNK fn_8009AE54(s32,Variant *);
+M2C_UNK fn_8037D0E8(void *,M2C_UNK);
+void fn_8019FC44(u32,s32,f32);
+extern f32 lbl_805732C8;
+Variant v; void *obj; s32 count;
+s32 a,b,c,d,e; u32 color; f32 amount;
+a=VariantInt((Variant*)((u8*)arg0+0x28));
+b=VariantInt((Variant*)((u8*)arg0+0x3C));
+c=VariantInt((Variant*)((u8*)arg0+0x64));
+d=VariantInt((Variant*)((u8*)arg0+0x50));
+color=(a&255)|((b&255)<<8)|(((u32)c<<24)|((d&255)<<16));
+e=1;
+if(M2C_FIELD(arg0,s32*,0x10)>5) e=VariantInt((Variant*)((u8*)arg0+0x78));
+if(M2C_FIELD(arg0,s32*,0x24)==0) amount=(f32)M2C_FIELD(arg0,s32*,0x14);
+else if(M2C_FIELD(arg0,s32*,0x24)==1) amount=M2C_FIELD(arg0,f32*,0x14);
+else amount=lbl_805732C8;
+fn_8019FC44(color,e,amount);
+v.obj=NULL;v.value.i=1;v.type=0;
+if(v.obj!=NULL){
+if(--M2C_FIELD(v.obj,s32*,8)==0)fn_8037D0E8(0,0);
+}
+v.obj=NULL;
+M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
+fn_8009AE54((s32)arg0+0x29C,&v);
+if(&v.obj!=NULL){
+obj=v.obj;
+if(obj!=NULL){
+count=M2C_FIELD(obj,s32*,8)-1;
+M2C_FIELD(obj,s32*,8)=count;
+if(count==0)fn_8037D0E8(obj,0);
+}
+}
+}
+
 void fn_8017DFA0(void *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
