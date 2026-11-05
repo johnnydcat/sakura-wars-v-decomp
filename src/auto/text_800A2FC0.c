@@ -711,7 +711,7 @@ s32 fn_800A3F6C(void *arg0, void *arg1) {
 #pragma dont_inline off
 
 #pragma use_lmw_stmw on
-void fn_800A3FE8(void) {
+void fn_800A3FE8(void *arg0) {
     s32 fn_800A6B18(void);
     s32 fn_800A31C0(s32, s32);
     void fn_800A3304(s32, s32, s32, void *);
@@ -13105,11 +13105,11 @@ void fn_800EE71C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000CD34(s32, s32, s32);
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
     void fn_800EE604(void *, s32);
-    s32 temp_r31;
+    u32 temp_r31;
     s32 temp_r5;
     s32 temp_r0;
 
-    temp_r31 = M2C_FIELD(arg0, s32 *, 0x6C0);
+    temp_r31 = M2C_FIELD(arg0, u32 *, 0x6C0);
     do {
         temp_r5 = M2C_FIELD(arg0, s32 *, 0x6C0) + arg1;
         M2C_FIELD(arg0, s32 *, 0x6C0) = temp_r5;
