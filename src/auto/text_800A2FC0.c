@@ -2189,6 +2189,22 @@ s32 fn_800AD814(f32 arg0, f32 arg1) {
 }
 
 #pragma cplusplus on
+extern "C" void *fn_800ADF8C(void *arg0,s32 arg1) {
+extern u8 lbl_803EC290[];
+DelObj4 *p;
+if(arg0) {
+p=M2C_FIELD(arg0,DelObj4 **,0x120);
+M2C_FIELD(arg0,void **,0x10)=lbl_803EC290;
+if(p) {delete p; M2C_FIELD(arg0,void **,0x120)=0;}
+if(M2C_FIELD(arg0,void **,0x110)) fn_800AECB8(M2C_FIELD(arg0,void **,0x110),(u32)arg0);
+fn_800B6A00(arg0,0);
+if(arg1>0) fn_8000D810(arg0);
+}
+return arg0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800AE038(void *arg0,s32 arg1) {
 void *fn_8001A024(f32);
 M2C_UNK fn_8001AC78(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
