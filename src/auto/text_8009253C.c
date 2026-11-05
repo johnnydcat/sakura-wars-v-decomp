@@ -1,6 +1,12 @@
 /* Functions from 0x8009253C to 0x800954E0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Value80093760 {
+    void *obj;
+    union { s32 i; f32 f; } value;
+    s32 type;
+} Value80093760;
+
 #pragma cplusplus on
 struct VObj80092720 {
     u8 pad[0x10];
