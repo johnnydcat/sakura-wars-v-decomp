@@ -44,6 +44,69 @@ s32 fn_8008E300(void *arg0) {
     return -1;
 }
 
+void fn_8008E31C(void *arg0, void *arg1, s8 *arg2) {
+    typedef struct Event8E31C { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event8E31C;
+    Event8E31C *fn_803AF448(void *);
+    M2C_UNK fn_8037D0E8(void *, s32);
+    void *fn_803ACD98(void *, s8 *, s32, s32);
+    M2C_UNK fn_803AF53C(void *, s32, void *);
+    s32 strlen(s8 *);
+    extern s32 lbl_8056F394;
+    extern s32 lbl_8056F3A0;
+    extern s32 lbl_8056F3AC;
+    Event8E31C *p;
+    void *str;
+    s32 len;
+
+    p = fn_803AF448(arg1);
+    p->unk4 = 1;
+    p->unk10 = 2;
+    str = p->str;
+    if (str != NULL && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    if (arg2 != NULL && *arg2 != 0) {
+        len = strlen(arg2);
+        if (arg2 == NULL || len <= 0) str = NULL;
+        else str = fn_803ACD98(&p->str, arg2, len, 0);
+        p->str = str;
+    } else {
+        p->str = NULL;
+    }
+    {
+        struct { void *str; s32 value; s32 flags; } temp;
+        temp.value = M2C_FIELD(arg0, s32 *, 0x98);
+        temp.str = 0;
+        temp.flags = 0;
+        fn_803AF53C(p, lbl_8056F394, &temp);
+        if ((u32)&temp != 0) {
+            str = temp.str;
+            if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+        }
+    }
+    {
+        struct { void *str; f32 value; s32 flags; } temp;
+        temp.value = M2C_FIELD(arg0, f32 *, 0x9C);
+        temp.str = 0;
+        temp.flags = 1;
+        fn_803AF53C(p, lbl_8056F3A0, &temp);
+        if ((u32)&temp != 0) {
+            str = temp.str;
+            if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+        }
+    }
+    {
+        u16 v = M2C_FIELD(arg0, s32 *, 4);
+        struct { void *str; s32 value; s32 flags; } temp;
+        temp.str = 0;
+        temp.value = v;
+        temp.flags = 0;
+        fn_803AF53C(p, lbl_8056F3AC, &temp);
+        if ((u32)&temp != 0) {
+            str = temp.str;
+            if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+        }
+    }
+}
+
 void fn_8008E4E8(void *arg0) {
 s32 fn_80011DF4(s32,s32,s32,s32);
 s32 fn_80011F10(s32);
