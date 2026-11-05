@@ -7390,25 +7390,25 @@ s32 fn_801A0C20(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,f32 farg0) {
  extern f32 lbl_8057354C,lbl_80573554;
  extern s32 lbl_8056F520;
  s32 req[6];
- s32 result;
  s32 entry;
+ s32 result;
  if(!fn_801A0C08((void*)arg0)) return -1;
  if(arg3) fn_801A0DC8(arg0,arg1);
  if(farg0<lbl_8057354C) return -1;
- if(arg4>=0) {} else arg4=fn_801A1444((void*)arg0,arg1);
+ arg4=SoundRequest_Type((void*)arg0,arg1,arg4);
  arg1+=fn_80012194(M2C_FIELD(arg0,s32*,0x118));
  req[1]=0; req[0]=1; req[2]=arg1; *(f32*)&req[3]=farg0; req[4]=arg2; req[5]=arg4;
  result=fn_801A11C0(arg0,(s32)req);
- if(result==-1) { if(&req[1]) fn_802A6B00(&req[1]); return -1; }
+ if(result==-1) { SoundRequest_Clear(&req[1]); return -1; }
  if(*(f32*)&req[3]<=lbl_80573554) fn_801A10EC(arg0,result);
  else {
- if(!lbl_8056F520) { if(&req[1]) fn_802A6B00(&req[1]); return -1; }
+ if(!lbl_8056F520) { SoundRequest_Clear(&req[1]); return -1; }
  entry=arg0+result*0x18;
  if(!fn_80011F5C(entry+0x58,M2C_FIELD(entry,s32*,0x5C),M2C_FIELD(entry,s32*,0x68))) {
  fn_80011F78(entry+0x58); fn_801A1230(arg0,result);
  } else if(M2C_FIELD(entry,s32*,0x58)) fn_80298E00(M2C_FIELD(entry,s32*,0x58),1,0);
  }
- if(&req[1]) fn_802A6B00(&req[1]);
+ SoundRequest_Clear(&req[1]);
  return result;
 }
 
@@ -11713,7 +11713,7 @@ f32 limit, old;
 s32 done;
 flags=M2C_FIELD(arg0,u32 *,0x14);
 if (!(flags&0x40000000)) {
-switch(flags&0x20000000) { default:
+if ((flags&0x20000000)==0) goto end;
 limit=M2C_FIELD(arg0,f32 *,0x100);
 done=0;
 if (limit>lbl_80573694 && M2C_FIELD(arg0,f32 *,0xF8)>=limit) done=1;
@@ -11746,9 +11746,9 @@ fn_8001A974((s32)arg0+0x14);
 fn_80362968(lbl_805709A0);
 }
 }
-case 0: return;
 }
-}
+end:
+return;
 }
 #pragma global_optimizer reset
 void fn_801B354C(void *arg0) {
@@ -16946,7 +16946,7 @@ extern "C" void fn_801CEC60(void *arg0) {
 }
 
 extern "C" void fn_801CEF94(void *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
-f32 x0,y0,x1,y1,z,w;
+f32 w,z,x0,y0,x1,y1;
 f32 mat[12]; Vec4Copy points[2]; Vec4Copy trans,scale;
 void *obj=fn_8007F8AC(fn_80095D1C(0x105),arg3);
 if(obj){
