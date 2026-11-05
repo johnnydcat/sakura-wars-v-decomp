@@ -8506,15 +8506,14 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 }
 
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-void fn_80249920(s32,s32,s32,s32);
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
-s32 remaining;
+u32 remaining;
 s32 i;
-if ((u32)arg0>7) { { const u8 *message=lbl_803CE0E0+0x47; void *report=&state->report; if(!message) HookReportInvoke(report,0); else { fn_80249920((s32)state->message,256,(s32)message,255); if(state->report.fn) HookReportInvoke(report,state->message); } } return -1; }
+if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
-slot+=arg0*6;
+slot += (u32)arg0 * 6;
 for(remaining=6,i=0;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
@@ -8523,7 +8522,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { { const u8 *message=lbl_803CE0E0+0x75; void *report=&state->report; if(!message) HookReportInvoke(report,0); else { fn_80249920((s32)state->message,256,(s32)message,255); if(state->report.fn) HookReportInvoke(report,state->message); } } i=-1; }
+if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 
@@ -16304,8 +16303,9 @@ M2C_FIELD(arg0,s32 *,0x39A8)+=count;
 return 0;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_802732B0(void *arg0) {
-#pragma dont_inline on
+#pragma dont_inline off
 s32 fn_80273418(void *,u32 *,s32 *,s32,s32 *);
 s32 fn_8027350C(void *,u32,s32,s32 *,s32 *,s32);
 u32 sp20;
@@ -16324,18 +16324,10 @@ if(result) break;
 M2C_FIELD(arg0,s64 *,0x9A0)+=sp18;
 M2C_FIELD(arg0,s64 *,0x9A8)+=sp10;
 if(!sp18) break;
-{
-s32 count=sp18;
-s32 err=((s32 (*)(s32,s32,s32))fn_802704A8)((s32)arg0,M2C_FIELD(arg0,s32 *,0x202C),count);
-if(err) { }
-else {
-M2C_FIELD(arg0,s32 *,0x39A8)+=count;
-err=0;
-}
-result=err;
-}
+result=CriAccountInput(arg0,sp18);
 if(result) break;
-done=done+sp18+sp10;
+done+=sp18;
+done=sp10+done;
 } while(limit==-1 || done<limit);
 fn_80270A2C(M2C_FIELD(arg0,void **,0x13CC),&sp8,&spC);
 M2C_FIELD(arg0,s64 *,0x998)=fn_80270B2C(M2C_FIELD(arg0,s32 *,0x998),M2C_FIELD(arg0,u32 *,0x99C),sp8);
@@ -17383,7 +17375,7 @@ void fn_80279840(s32 arg0) {
 
 void fn_8027984C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8027A23C();
-    extern M2C_UNK fn_80279858();
+    extern void fn_80279858(void *, void *, void *);
     fn_8027A23C(arg0, arg1, arg2, fn_80279858);
 }
 
