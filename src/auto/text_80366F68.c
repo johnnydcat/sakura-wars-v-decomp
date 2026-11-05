@@ -5860,7 +5860,7 @@ s32 fn_80374204(void *arg0,void *arg1,void *arg2) {
  if((M2C_FIELD(arg0,u32*,0x40)&0xF0000)!=0x10000) fn_803740C0((ChainObj*)arg0);
  sizeA=(M2C_FIELD(arg0,s16*,0xDC)*M2C_FIELD(arg0,s16*,0xE0))/8;
  sizeB=M2C_FIELD(arg0,s16*,0xDE)*fn_803983B8((u8*)arg0+0x68);
- sizeB=(u32)(fn_803983C0((u8*)arg0+0x68)*sizeB)>>3;
+ sizeB=(u32)(sizeB*fn_803983C0((u8*)arg0+0x68))>>3;
  data=M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,u32*,0x44)*4,u8**,0x48);
  if((M2C_FIELD(arg0,u32*,0x40)&0xFF000000)==0xF4000000) data=*(u8**)data;
  if(sizeA && arg2) fn_8037EDD0(data,arg2,sizeA);
@@ -11024,7 +11024,7 @@ void fn_80382C88(void) {
     }
     lbl_80570AB0 = 3;
     lbl_80570AB4 = 0;
-    lbl_80570AB8 = NULL;
+    lbl_80570AB8 = 0;
 }
 
 void fn_80382D68(s32 arg0, s32 arg1) {
