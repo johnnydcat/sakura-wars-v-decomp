@@ -16570,11 +16570,11 @@ u32 id;
 s32 status;
 s32 ok=0;
 s32 valid;
-u32 val;
+s32 type;
 *arg2=0;
 status=M2C_FIELD(arg0,s32 *,0)+1;
 if((((u32)status << __cntlzw(status ^ 2)) >> 31)==0) valid=0;
-else { s32 type=M2C_FIELD(arg0,s32 *,0xC); if(type==0x6B || type>=0x6E) ok=1; valid=ok!=0; }
+else { type=M2C_FIELD(arg0,s32 *,0xC); if(type==0x6B || type>=0x6E) ok=1; valid=ok!=0; }
 if(valid==0) found=0;
 else {
 found=0; i=0; entry=M2C_FIELD(arg0,u8 **,4)+0x180;
@@ -16585,9 +16585,9 @@ i++; entry+=0x40;
 } while(i<26);
 }
 if(found==0) return 0;
-val=fn_80282404(found+0x1A,fn_80282748(0x1A,0x1C));
-if(val==0xFFFF) val=0;
-*arg2=val;
+id=fn_80282404(found+0x1A,fn_80282748(0x1A,0x1C));
+if(id==0xFFFF) id=0;
+*arg2=id;
 return 1;
 }
 #pragma use_lmw_stmw reset
