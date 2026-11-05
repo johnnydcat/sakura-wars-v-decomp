@@ -10537,7 +10537,7 @@ void *fn_8037DF48(s32 arg0, s32 arg1, s32 arg2) {
 
 void fn_8037DFEC(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379DBC(void *, ...);
-    M2C_UNK fn_8037D88C(s32, s32);
+    Fn_8037D88C_t fn_8037D88C;
     u32 fn_8037EF34(u32);
     M2C_UNK fn_8000D744(s32);
     extern u8 lbl_803DA3E8[];
