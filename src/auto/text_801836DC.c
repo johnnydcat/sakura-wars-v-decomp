@@ -2196,7 +2196,7 @@ void fn_80188148(void *arg0) {
  mode=entry?*entry:0;
  if(mode!=1 && mode!=2) {
  if(mode==0) {
- {f32 y=src[1], x=src[0], z=lbl_80573310, w=lbl_80573314; dst[0]=x;dst[1]=z;dst[2]=y;dst[3]=w;}
+ {f32 w; f32 y=src[1];dst[0]=src[0];dst[1]=lbl_80573310;w=lbl_80573314;dst[2]=y;dst[3]=w;}
  fn_8039E28C((s32)mat);
  angle=lbl_8056FF30?M2C_FIELD(lbl_8056FF30,s32 *,0x70):0;
  fn_8039E9C0((s32)mat,(s32)mat,-angle);
@@ -5020,7 +5020,7 @@ void fn_8019A698(void *arg0) {
  }
  fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=0x1770;
  fn_803633CC(ctx,M2C_FIELD(arg0,s32*,0x50),0,1);
- fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=__and(value, 0xFFFF);
+ fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=value & 0xFFFF;
  fn_80362BB0(ctx);fn_8035E06C(M2C_FIELD(ctx,s32*,0x120),0,flags);
  }
  }
@@ -11413,13 +11413,14 @@ extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805736A0;
-void *prev; void *e; void *next; s32 mgr; u32 level; u64 state; f32 zero;
-e=M2C_FIELD(arg0,void**,0x3E0); prev=NULL;
+void *prev; void *e; void *next; void *owner; s32 id; u32 level; u32 state; s32 mgr; f32 zero;
+owner=arg0; id=arg1;
+e=M2C_FIELD(owner,void**,0x3E0); prev=NULL;
 level=fn_8000FCE0();
 zero=lbl_805736A0;
 state=M2C_FIELD(M2C_FIELD(lbl_805709A0,void**,0x120),u16*,0x42);
 while(e) {
-if(arg1==M2C_FIELD(e,s32*,0x104)) {
+if(id==M2C_FIELD(e,s32*,0x104)) {
 if(!(M2C_FIELD(e,u32*,0xE8)&0x20) && fn_8001B544((u8*)e+0x14)) goto remove;
 {
 s32 expired=0;
@@ -11432,7 +11433,7 @@ if(expired) goto remove;
 prev=e; e=M2C_FIELD(e,void**,0xF4); continue;
 remove:
 next=M2C_FIELD(e,void**,0xF4);
-if(prev) M2C_FIELD(prev,void**,0xF4)=next; else M2C_FIELD(arg0,void**,0x3E0)=next;
+if(prev) M2C_FIELD(prev,void**,0xF4)=next; else M2C_FIELD(owner,void**,0x3E0)=next;
 delete (ListObj*)e;
 e=next;
 }
@@ -11440,7 +11441,7 @@ if(level!=fn_8000FCE0()) fn_8000FB90(level);
 mgr=lbl_805709A0;
 if(state!=M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)) {
 fn_80362BB0(mgr);
-M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=state&0xFFFF;
+M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=(u64)state&0xFFFF;
 }
 }
 M2C_UNK fn_801B3DF0(void *arg0) {
