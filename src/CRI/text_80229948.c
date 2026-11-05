@@ -3594,6 +3594,20 @@ s32 fn_8023E278(void *arg0) {
     return ret;
 }
 
+s32 fn_8023E6C0(void *arg0) {
+extern s32 lbl_80454E30[];
+extern s32 lbl_80454E34[];
+extern const u8 lbl_803CC7D0[];
+void (*cb)(s32,const u8 *,s32);
+s32 (*func)(s32);
+s32 ret=0;
+if(!arg0) { cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0+0x4D3,0); return 0; }
+func=M2C_FIELD(*(void **)arg0,s32 (**)(s32),0x30);
+if(func) ret=func(M2C_FIELD(arg0,s32 *,4));
+else {  cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0+0x4F1,0); }
+return ret;
+}
+
 s32 fn_8023E780(void *arg0) {
     extern s32 lbl_80454E30[];
     extern s32 lbl_80454E34[];
