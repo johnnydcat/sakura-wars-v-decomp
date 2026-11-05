@@ -1122,7 +1122,7 @@ f32 delta;
 if((M2C_FIELD(arg0,u32*,4)&0x20000000) && !(M2C_FIELD(arg0,u32*,0x4C)&1) && lbl_805732FC!=M2C_FIELD(M2C_FIELD(arg0,void**,0x48),f32*,8)) {
 delta=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000 ? lbl_805732FC:M2C_FIELD(lbl_8056FFC8,f32*,0x50));
 if(lbl_8056FF78) fn_8001A7F8((void*)lbl_8056FF78,delta);
-index=GroupEntry(M2C_FIELD(lbl_8056FF68,s32*,8))&15;
+index=((u32*)lbl_8056FF68)[M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0]&15;
 if(M2C_FIELD(lbl_8056FFBC,s32*,0x44)) fn_8039E28C((s32)mat);
 else {
 fn_8039E270(mat,M2C_FIELD(arg0,s32**,0x84)[index]);
@@ -16808,15 +16808,7 @@ extern "C" void fn_801CEC60(void *arg0) {
     }
 }
 
-void fn_801CEF94(void *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
-void *fn_80095D1C(s32); void *fn_8007F8AC(void *,s32);
-s32 fn_80362980(s32); M2C_UNK fn_8039E28C(s32);
-void fn_8039E338(void *,void *,void *);
-M2C_UNK fn_8039E3D0(s32,s32,void *);
-void fn_8039E2A8(s32,s32,void *);
-void fn_8039E6D0(void *,void *,void *,s32);
-extern s32 lbl_805709A0;
-extern const f32 lbl_80573930,lbl_80573934,lbl_80573964,lbl_80573968;
+extern "C" void fn_801CEF94(void *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
 f32 mat[12]; Vec4Copy points[2]; Vec4Copy trans,scale;
 void *obj=fn_8007F8AC(fn_80095D1C(0x105),arg3);
 if(obj){
@@ -16830,7 +16822,7 @@ scale.y=(M2C_FIELD(arg0,f32*,0x48)-M2C_FIELD(arg0,f32*,0x40))/lbl_80573964;
 scale.z=lbl_80573930;
 fn_8039E3D0((s32)mat,(s32)mat,&scale);
 obj=M2C_FIELD(obj,void **,0xB8);
-((void (*)(void *))M2C_FIELD(M2C_FIELD(obj,void **,0x10),void **,0x18))(obj);
+((Vt10Obj *)obj)->v04();
 fn_8039E2A8((s32)mat,(s32)mat,(u8 *)obj+0x44);
 points[0].x=arg2[0];points[0].y=arg2[1];points[0].z=lbl_80573930;points[0].w=lbl_80573934;
 points[1].x=arg2[2];points[1].y=arg2[3];points[1].z=lbl_80573930;points[1].w=lbl_80573934;
