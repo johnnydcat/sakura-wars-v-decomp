@@ -4936,7 +4936,7 @@ s32 fn_80243AC4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma dont_inline on
-#pragma opt_common_subs off
+#pragma global_optimizer off
 s32 fn_80243D20(void *arg0) {
 M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
 void fn_80244D04(void *);
@@ -4963,7 +4963,7 @@ result=0;
 fn_80244CD8();
 return result;
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 #pragma dont_inline reset
 
 M2C_UNK fn_80243EB8(s32 arg0) {
@@ -8681,6 +8681,37 @@ s32 fn_8026D9C8(void *arg0, void *arg1) {
     *(Info *) arg1 = *(Info *) ((u8 *) arg0 + 0xA8);
     return 0;
 }
+
+#pragma use_lmw_stmw on
+void fn_8026DBE0(void) {
+    extern void *lbl_80476174[];
+    s32 i;
+    s32 n;
+    s32 *p;
+    u8 *base;
+    void (*cb)(s32);
+
+    n = M2C_FIELD(lbl_80476174[0], s32 *, 0xC);
+    p = (s32 *) ((u8 *) lbl_80476174[0] + 0x10);
+    for (i = 0; i < n; i++, p = (s32 *) ((u8 *) p + 0x130)) {
+        if (*p == 1) {
+            continue;
+        }
+        if (inline_8026DDDC(p) != 0) {
+            base = lbl_80476174[0];
+            M2C_FIELD(base, u32 *, 8) = 0xFF020103;
+            cb = M2C_FIELD(base, void (**)(s32), 0);
+            if (cb != NULL) {
+                cb(M2C_FIELD(base, s32 *, 4));
+            }
+        } else {
+            *p = 1;
+        }
+    }
+    fn_8026C198();
+    fn_8026D808();
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_8026DCA4(void *arg0, s32 arg1) {
     extern void *lbl_80476174[];
@@ -13206,8 +13237,8 @@ s32 fn_80286470(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2) {
-s32 count;
 s32 a,b,c,d;
+s32 count;
 count=(arg2&15)+1;
 while(--count) {a=*arg1++; *arg0++=a;}
 count=(arg2>>4)+1;
@@ -13955,6 +13986,35 @@ s32 fn_802896A0(void *arg0, void *arg1) {
     M2C_FIELD(arg1, s32 *, 0x14) = (s32) M2C_FIELD(arg0, s32 *, 0x20);
     M2C_FIELD(arg1, s32 *, 0x20) = (s32) M2C_FIELD(arg0, s32 *, 0x2C);
     return 0;
+}
+
+s32 fn_802896F8(s32 *arg0, void *arg1) {
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+s32 fn_80289B00(void *, void *);
+s32 fn_802895A0(s32 *, void *);
+s32 *src;
+void *dst;
+s32 i;
+s32 result;
+s32 magic;
+memset(arg1,0,0x770);
+magic=*arg0;
+if(magic==0x43494D46) return fn_80289B00(arg0,arg1);
+if(magic==0x43564D48) {
+result=fn_802895A0(arg0+3,arg1);
+if(result!=0) return result;
+dst=arg1;
+src=arg0+0x40;
+i=0;
+while(i<M2C_FIELD(arg1,s32 *,0x64)) {
+i++;
+M2C_FIELD(dst,s32 *,0x70)=*src;
+dst=(u8 *)dst+4;
+src++;
+}
+return 0;
+}
+return -2;
 }
 
 #pragma dont_inline on
