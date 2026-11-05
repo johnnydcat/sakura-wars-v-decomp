@@ -5469,9 +5469,10 @@ M2C_UNK fn_800B4350(void *arg0) {
 }
 
 void fn_800B43DC(u8 *arg0, u8 arg1, u8 *arg2) {
-    u32 i, j;
-    s8 idx;
+    u32 i;
     u8 *grp;
+    u32 j;
+    s8 idx;
     u8 *e;
     s32 *tbl;
     s32 v;
