@@ -1695,6 +1695,25 @@ void fn_80298BF0(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_802A6F80(s32,void *);
+extern "C" void fn_80298C10(SoundState *arg0,s32 arg1) {
+extern const f32 lbl_80575024;
+SoundState *state=arg0->state();
+if(arg1==0 || !state->active() || !state->finish() || state->s8()) {arg0->stop();return;}
+SoundRamp *r=(SoundRamp *)((u8 *)arg0+0x64);
+s32 duration=(s32)((f32)arg1*SoundRampValue(r));
+SoundRampSet(r,lbl_80575024,duration);
+M2C_FIELD(arg0,u8 *,0x98)=0;
+if(M2C_FIELD(arg0,s32 *,0x10))fn_802A6F80(M2C_FIELD(arg0,s32 *,0x10),arg0);
+arg0->s11();
+M2C_FIELD(arg0,u8 *,0x86)=0;
+M2C_FIELD(arg0,s32 *,0x88)=0;
+M2C_FIELD(arg0,u8 *,0x8C)=0;
+M2C_FIELD(arg0,u8 *,0x87)=1;
+#pragma cplusplus reset
+}
+
 s32 fn_80299060(void *arg0) {
     s32 temp;
     s32 ret;
