@@ -184,27 +184,6 @@ struct VObj8032A3 {
     virtual void s18(s32);
 };
 
-static inline void ClearList8032A3(void *list) {
-    void *it;
-    void *end;
-    void *pos;
-    u8 *cur;
-    DtorObj8032 *obj;
-
-    end = (u8 *) list + 4;
-    for (it = M2C_FIELD(list, void **, 4); it != end;) {
-        cur = (u8 *) it;
-        it = M2C_FIELD(it, void **, 0);
-        pos = cur;
-        fn_80331160(list, &pos);
-        if (cur[0xCC] == 0) {
-            obj = (DtorObj8032 *) (cur - 4);
-            obj->~DtorObj8032();
-            fn_803427E0(lbl_804E73B8[0], (s32) obj);
-        }
-    }
-}
-
 struct ListOwner8032 {
     u8 pad[0x1C];
     u32 size;
