@@ -1609,6 +1609,44 @@ void fn_8029E880(void *arg0, s32 arg1) {
     }
 }
 
+void fn_8029EC30(s32 arg0, s32 arg1) {
+    void *fn_8029EFE0(void);
+    s32 fn_8029F080(s32, s32);
+    void *memset(void *, s32, s32);
+    void (*callback)(s32, s32);
+    void *entry;
+
+    entry = (void *) fn_8029F080((s32) fn_8029EFE0(), arg0);
+    switch (arg1) {
+    case 0:
+        M2C_FIELD(entry, u8 *, 3) = 1;
+        memset((u8 *) entry + 0x14, 0, 0x20);
+        M2C_FIELD(entry, s32 *, 8) = 2;
+        M2C_FIELD(entry, s32 *, 0x10) = 2;
+        break;
+    case -2:
+        M2C_FIELD(entry, s32 *, 0x10) = 1;
+        break;
+    case -3:
+        M2C_FIELD(entry, s32 *, 8) = 0;
+        break;
+    case -1:
+        M2C_FIELD(entry, s32 *, 8) = 0;
+        break;
+    default:
+        M2C_FIELD(entry, s32 *, 8) = 0;
+        break;
+    }
+    if (arg1 != 0 && arg1 != -2 && M2C_FIELD(entry, u8 *, 4) != 0) {
+        callback = M2C_FIELD(entry, void (**)(s32, s32), 0x38);
+        if (callback != NULL) {
+            callback(arg0, arg1);
+            M2C_FIELD(entry, void **, 0x38) = NULL;
+        }
+    }
+    M2C_FIELD(entry, u8 *, 5) = 0;
+}
+
 void fn_8029ED40(s32 arg0, s32 arg1) {
     void *fn_8029EFE0(void);
     s32 fn_8029F080(s32, s32);
