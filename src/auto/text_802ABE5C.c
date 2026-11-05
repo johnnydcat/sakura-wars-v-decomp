@@ -757,6 +757,7 @@ void fn_802AD280(void *arg0, void *arg1, s32 arg2) {
 
 #pragma dont_inline reset
 
+#pragma cplusplus reset
 void fn_802AD480(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x9D) = 1;
     M2C_FIELD(arg0, s8 *, 0x9F) = 0;
