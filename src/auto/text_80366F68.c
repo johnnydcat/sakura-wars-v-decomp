@@ -5394,7 +5394,7 @@ M2C_UNK fn_80374E8C(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039840C(void *, void *, void *);
     void *temp;
 
-    if ((u32)((M2C_FIELD(arg0, u32 *, 0x40) & 0xFF000000) + 0x0D000000) <= 0U) {
+    if ((M2C_FIELD(arg0, u32 *, 0x40) & 0xFF000000) == 0xF3000000) {
         if (M2C_FIELD(arg0, s32 *, 4) & 0x400) {
             fn_8039840C((u8 *)arg0 + 0x14, (u8 *)arg0 + 0x68, (u8 *)arg0 + 0xC4);
         } else {
@@ -5406,7 +5406,7 @@ M2C_UNK fn_80374E8C(s32 arg0, s32 arg1) {
                     (u8 *)M2C_FIELD(temp, s32 *, 0x3C) + 0x3C);
     } else if (M2C_FIELD(arg0, s32 *, 4) & 0x400) {
         fn_8039840C((u8 *)arg0 + 0x14, (u8 *)arg0 + 0x68, (u8 *)arg0 + 0xC4);
-    } else if ((u32)((M2C_FIELD(arg0, u32 *, 0x40) & 0xFF000000) + 0x0C000000) <= 0U) {
+    } else if ((M2C_FIELD(arg0, u32 *, 0x40) & 0xFF000000) == 0xF4000000) {
         M2C_FIELD(arg0, s32 *, 0x94) = fn_80374378((void *)arg0);
         fn_8039840C((u8 *)arg0 + 0x14, (u8 *)arg0 + 0x68, NULL);
         fn_803744A8((void *)arg0);
@@ -6049,24 +6049,24 @@ f32 fn_8037775C(const void *arg0, const void *arg1) {
 }
 
 f32 fn_80377790(void *a,void *b,f32 *arg2) {
- f32 *arg0=(f32*)a,*arg1=(f32*)b;
+ const CollVec4 *arg0=(const CollVec4*)a,*arg1=(const CollVec4*)b;
  M2C_UNK fn_803A1100(f32 *,f32 *);
  f32 fn_803A10FC(f32 *,f32 *);
  extern const f32 lbl_805757B4,lbl_805757B0,lbl_805757C4;
  f32 delta[4],dir[4];
  f32 len,dot,result;
  f32 x,y,z;
- y=arg0[1]-arg1[1]; x=arg0[0]-arg1[0]; z=arg0[2]-arg1[2];
+ y=arg0->y-arg1->y; x=arg0->x-arg1->x; z=arg0->z-arg1->z;
  delta[1]=y; delta[0]=x; delta[2]=z;
  delta[3]=lbl_805757B4;
  len=z*z+(x*x+y*y);
- fn_803A1100(dir,arg1+4);
+ fn_803A1100(dir,(f32*)(arg1+1));
  dot=fn_803A10FC(delta,dir);
  result=len-(f32)(dot*dot);
  if(result>lbl_805757C4) result=fn_8039DF20(result);
  else result=lbl_805757B0;
  if(!arg2) return result;
- z=dir[2]*dot+arg1[2]; y=dir[1]*dot+arg1[1]; x=dir[0]*dot+arg1[0];
+ z=dir[2]*dot+arg1->z; y=dir[1]*dot+arg1->y; x=dir[0]*dot+arg1->x;
  arg2[1]=y; arg2[0]=x; arg2[2]=z;
  arg2[3]=lbl_805757B4;
  return result;
