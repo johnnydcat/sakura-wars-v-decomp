@@ -6185,7 +6185,7 @@ extern "C" void fn_80020CB0(void *arg0) {
     void fn_8036B7C0(void *);
     extern s32 lbl_805709A0;
     s32 state;
-    u8 mode;
+    u32 mode;
     void *p = M2C_FIELD(arg0, void **, 0x58);
     if (p != NULL) {
         M2C_FIELD(p, s32 *, 0xC8) = M2C_FIELD(arg0, s32 *, 0x5C);
@@ -18519,6 +18519,27 @@ M2C_UNK fn_80063F04(void *arg0) {
     void fn_800640C4(void *, s32, s32, void *);
 
     fn_800640C4(arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x18), M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x1C), (u8 *) arg0 + 0x3C);
+}
+
+void fn_80063FF4(void *arg0, const char *arg1) {
+void fn_8039F0F0(f32,f32,const char *,...);
+u32 strlen(const char *);
+extern const char lbl_803B7D70[];
+s32 x;
+s32 width;
+u32 max;
+void *data;
+void *obj;
+obj=M2C_FIELD(arg0,void **,0x38);
+fn_8039F0F0((f32)M2C_FIELD(obj,s32 *,0x18),(f32)M2C_FIELD(obj,s32 *,0x1C),lbl_803B7D70,arg1);
+data=M2C_FIELD(arg0,void **,0x38);
+width=M2C_FIELD(data,s32 *,0xC);
+x=M2C_FIELD(data,s32 *,0x18);
+max=M2C_FIELD(data,u32 *,0x20);
+if((u32)(x+width*strlen(arg1))>max) max=x+width*strlen(arg1);
+M2C_FIELD(data,u32 *,0x20)=max;
+obj=M2C_FIELD(arg0,void **,0x38);
+M2C_FIELD(obj,s32 *,0x24)=M2C_FIELD(obj,s32 *,0x1C)+M2C_FIELD(obj,s32 *,0xC);
 }
 
 void fn_800640C4(void *arg0, s32 arg1, s32 arg2, void *arg3) {
