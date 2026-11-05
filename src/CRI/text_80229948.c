@@ -3845,16 +3845,12 @@ s32 fn_8023F390(void *arg0, s32 arg1, s32 arg2) {
         }
         return 0;
     }
-    switch (arg2) {
-    case 0:
+    if (arg2 == 0) {
         M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
-        break;
-    case 2:
+    } else if (arg2 == 2) {
         M2C_FIELD(arg0, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0x18) + arg1;
-        break;
-    case 1:
+    } else if (arg2 == 1) {
         M2C_FIELD(arg0, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0x1C) + arg1;
-        break;
     }
     limit = M2C_FIELD(arg0, s32 *, 0x18);
     value = M2C_FIELD(arg0, s32 *, 0x1C);
@@ -3931,6 +3927,7 @@ extern s32 lbl_804552BC[8];
 extern s32 lbl_804552C0[8];
 extern u8 lbl_803CD380[];
 s32 old;
+s32 count, pos;
 void (*cb)(s32,u8 *,s32);
 u8 *base;
 u8 *msg;
@@ -3947,9 +3944,11 @@ cb=(void (*)(s32,u8 *,s32))lbl_804552BC[0];
 if(cb) cb(lbl_804552C0[0],msg,0);
 return;
 }
+count = M2C_FIELD(arg0,s32 *,0x14);
+pos = M2C_FIELD(arg0,s32 *,0x1C);
 M2C_FIELD(arg0,s32 *,0x10)=arg1;
-M2C_FIELD(arg0,s32 *,0x18)=(arg1+M2C_FIELD(arg0,s32 *,0x14)-1)/arg1;
-M2C_FIELD(arg0,s32 *,0x1C)=(M2C_FIELD(arg0,s32 *,0x1C)*old)/arg1;
+M2C_FIELD(arg0,s32 *,0x18)=(arg1+count-1)/arg1;
+M2C_FIELD(arg0,s32 *,0x1C)=(pos*old)/arg1;
 M2C_FIELD(arg0,s32 *,0x20)=M2C_FIELD(arg0,s32 *,0x24)*arg1;
 }
 
@@ -4516,6 +4515,32 @@ s32 fn_80241950(s32 arg0, s32 arg1) {
     fn_80244CD8();
     return temp_r31;
 }
+
+#pragma dont_inline on
+s32 fn_80241C20(void *arg0) {
+ M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
+ void fn_80244D04(void *);
+ void fn_80249918(void *,s32,void *);
+ void fn_8024992C(void *,s32,void *);
+ extern u8 lbl_803CDBF8[336];
+ u8 sp48[64],sp8[64];
+ s32 result;
+ fn_80244C90();
+ if(!arg0) {
+ fn_80249918(sp8,64,lbl_803CDBF8+0x77);
+ fn_8024992C(sp8,64,lbl_803CDBF8+12);
+ fn_80244D04(sp8);
+ result=0;
+ } else if(!M2C_FIELD(arg0,s32 *,4)) {
+ fn_80249918(sp48,64,lbl_803CDBF8+0x83);
+ fn_8024992C(sp48,64,lbl_803CDBF8+0x33);
+ fn_80244D04(sp48);
+ result=0;
+ } else result=M2C_FIELD(arg0,s32 *,8);
+ fn_80244CD8();
+ return result;
+}
+#pragma dont_inline reset
 
 void fn_80241F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80244C90();
