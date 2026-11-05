@@ -236,6 +236,11 @@ typedef struct Id12 {
     u16 unk0[6];
 } Id12;
 
+typedef struct QuadVtx {
+    f32 x, y;
+    s32 a, b;
+} QuadVtx;
+
 typedef struct Vec12 {
     f32 x;
     f32 y;
