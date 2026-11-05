@@ -2835,6 +2835,8 @@ void fn_8031D380(void *arg0, s32 *arg1) {
 }
 
 #pragma dont_inline on
+
+#pragma global_optimizer off
 void fn_8031F2F0(void *arg0,s32 arg1) {
 extern void *lbl_80423A50[];
 extern const s32 lbl_803D8110[];
@@ -2866,6 +2868,7 @@ p=M2C_FIELD((u8 *)arg0+i*4,void **,0x2F0); fn_80317BF0(p); M2C_FIELD(p,s32 *,0x1
 }
 if(M2C_FIELD(arg0,s32 *,0x7C)<100) M2C_FIELD(arg0,s32 *,0x7C)=0;
 fn_8031A280(M2C_FIELD((u8 *)arg0+arg1*4,s32 **,0x2AC));
+#pragma global_optimizer reset
 #pragma dont_inline reset
 }
 
