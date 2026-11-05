@@ -99,6 +99,7 @@ extern "C" static inline void ActorVt_ApplyEffect(void *effect) {
 extern "C" static inline void ActorVt_v18(void *obj, s32 value) { ((ActorVt *) obj)->v18(value); }
 extern "C" static inline s32 ActorVt_IsActive(void *obj) { return ((ActorVt *) obj)->v25(); }
 extern "C" static inline s32 ActorVt_v21(void *obj) { return ((ActorVt *) obj)->v21(); }
+extern "C" static inline void ActorVt_v45(void *obj, s32 arg) { ((ActorVt *) obj)->v45(arg); }
 
 extern "C" s32 fn_801CC084(s32);
 extern "C" s32 fn_801C113C(void *);
@@ -10794,6 +10795,70 @@ void fn_8010C698(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_r3 = fn_8001787C(0x4DC);
     if (temp_r3 != NULL) {
         fn_8010C9A0(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
+void fn_8010C708(void *arg0) {
+    s32 fn_801CC49C(void *, void *);
+    void fn_801C16CC(void *, s32);
+    M2C_UNK fn_801C8D28(void *);
+    M2C_UNK fn_801CAC58(void *);
+    M2C_UNK fn_801CBE8C(s32);
+    void fn_8010C890(void *);
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_80572780, lbl_80572784;
+    struct {
+        void *items[8];
+        s32 spec[8];
+    } buf;
+    f32 f31, f30, f3;
+    u32 count, i;
+    void *p;
+    u8 *obj1;
+    u8 *obj2;
+    s32 state, t;
+
+    buf.spec[0] = 0;
+    buf.spec[1] = 0;
+    buf.spec[4] = -1;
+    buf.spec[3] = 8;
+    buf.spec[5] = 0;
+    buf.spec[6] = -1;
+    buf.spec[7] = 4;
+    buf.spec[2] = 0;
+    count = fn_801CC49C(buf.items, buf.spec);
+    f30 = lbl_80572780;
+    f31 = lbl_80572784;
+    for (i = 0; i < count; i++) {
+        p = buf.items[i];
+        state = M2C_FIELD(p, s32 *, 0x454);
+        switch (state) {
+        case 0:
+            t = 1;
+            break;
+        case 1:
+            t = 2;
+            break;
+        default:
+            continue;
+        }
+        obj1 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + state * 0x17C;
+        obj2 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + t * 0x17C;
+        fn_801C16CC(p, t);
+        f3 = M2C_FIELD(obj2, f32 *, 0x94) - M2C_FIELD(obj1, f32 *, 0x94);
+        M2C_FIELD(p, f32 *, 0xBC) = M2C_FIELD(p, f32 *, 0xBC) + f30;
+        M2C_FIELD(p, f32 *, 0xC0) = M2C_FIELD(p, f32 *, 0xC0) + f3;
+        M2C_FIELD(p, f32 *, 0xC4) = M2C_FIELD(p, f32 *, 0xC4) + f30;
+        M2C_FIELD(p, f32 *, 0xC8) = f31;
+        M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
+        M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
+        fn_801C8D28(p);
+        fn_801CAC58(p);
+        M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
+        M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
+        fn_8010C890(p);
+        fn_801C8D28(p);
+        fn_801CBE8C((s32) p);
     }
 }
 
