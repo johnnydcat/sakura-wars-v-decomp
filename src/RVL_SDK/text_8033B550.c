@@ -1362,6 +1362,56 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(p, f32 *, 0xB4) = farg1;
 }
 
+void fn_8033D860(void *arg0, u32 arg1, s32 arg2) {
+    u16 val;
+
+    if (M2C_FIELD(arg0, s32 *, 4) != 0 || M2C_FIELD(arg0, s32 *, 8) != 0) {
+        M2C_FIELD(arg0, u16 *, 0x500) = 0;
+        M2C_FIELD(arg0, u16 *, 0x502) = M2C_FIELD(arg0, u16 *, 0x504);
+        if (M2C_FIELD(arg0, s32 *, 4) != 0 && M2C_FIELD(arg0, u16 *, 0x506) != 0) {
+            M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0) | 0x80000000;
+        }
+    } else if (M2C_FIELD(arg0, s32 *, 0) != 0) {
+        M2C_FIELD(arg0, u16 *, 0x500) = M2C_FIELD(arg0, u16 *, 0x500) + arg2;
+        if (M2C_FIELD(arg0, u16 *, 0x500) >= 40000) {
+            M2C_FIELD(arg0, u16 *, 0x500) = M2C_FIELD(arg0, u16 *, 0x500) - 40000;
+        }
+        val = M2C_FIELD(arg0, u16 *, 0x500);
+        if (val >= M2C_FIELD(arg0, u16 *, 0x502)) {
+            M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0) | 0x80000000;
+            M2C_FIELD(arg0, u16 *, 0x502) = M2C_FIELD(arg0, u16 *, 0x502) + M2C_FIELD(arg0, u16 *, 0x506);
+            if (val >= 20000) {
+                M2C_FIELD(arg0, u16 *, 0x500) = val - 20000;
+                M2C_FIELD(arg0, u16 *, 0x502) = M2C_FIELD(arg0, u16 *, 0x502) - 20000;
+            }
+        }
+    }
+    if (arg1 != 2 && (u32) (arg1 - 0x10) > 1) {
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x64) != 0 || M2C_FIELD(arg0, s32 *, 0x68) != 0) {
+        M2C_FIELD(arg0, u16 *, 0x508) = 0;
+        M2C_FIELD(arg0, u16 *, 0x50A) = M2C_FIELD(arg0, u16 *, 0x504);
+        if (M2C_FIELD(arg0, s32 *, 0x64) != 0 && M2C_FIELD(arg0, u16 *, 0x506) != 0) {
+            M2C_FIELD(arg0, s32 *, 0x60) = M2C_FIELD(arg0, s32 *, 0x60) | 0x80000000;
+        }
+    } else if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
+        M2C_FIELD(arg0, u16 *, 0x508) = M2C_FIELD(arg0, u16 *, 0x508) + arg2;
+        if (M2C_FIELD(arg0, u16 *, 0x508) >= 40000) {
+            M2C_FIELD(arg0, u16 *, 0x508) = M2C_FIELD(arg0, u16 *, 0x508) - 40000;
+        }
+        val = M2C_FIELD(arg0, u16 *, 0x508);
+        if (val >= M2C_FIELD(arg0, u16 *, 0x50A)) {
+            M2C_FIELD(arg0, s32 *, 0x60) = M2C_FIELD(arg0, s32 *, 0x60) | 0x80000000;
+            M2C_FIELD(arg0, u16 *, 0x50A) = M2C_FIELD(arg0, u16 *, 0x50A) + M2C_FIELD(arg0, u16 *, 0x506);
+            if (val >= 20000) {
+                M2C_FIELD(arg0, u16 *, 0x508) = val - 20000;
+                M2C_FIELD(arg0, u16 *, 0x50A) = M2C_FIELD(arg0, u16 *, 0x50A) - 20000;
+            }
+        }
+    }
+}
+
 void fn_8033DA00(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     void fn_8033D860(void *, u32, s32);
     u32 masked;
@@ -7067,11 +7117,12 @@ void fn_80357DC0(u32 arg0) {
  u16 offset;
  u32 size;
  u16 *ids;
- u16 *item;
  u16 end;
+ u16 *item;
  u16 *first;
  u16 *last;
  u16 *p;
+ u16 v;
  u32 i;
  if(arg0<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0) {
  ids=(u16*)(base+ItemIDOffsetTblOffset_80570818);
@@ -7082,14 +7133,15 @@ void fn_80357DC0(u32 arg0) {
  last=first+ItemNumTotal_80570810;
  size=item[1]-item[0]+2;
  end=*last;
- memmove(item,item+1,item[0]-(offset+2));
+ p=item;
+ memmove(item,++p,item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
  if(p<item) *p-=2; else *p-=size;
  }
  memmove(base+item[0],item[0]+(base+size),end-(item[0]+size));
  memset(base+(end-size),0,size);
  for(i=0;i<lbl_80570814;i++) {
- u16 v=ids[-i];
+ v=ids[-i];
  if(v>=offset) {
  if(v>offset) ids[-i]=v-2; else ids[-i]=0;
  }
@@ -7835,17 +7887,19 @@ AxVoice *fn_8035A8F0(u32 priority, void (*callback)(AxVoice*), s32 context) {
  s32 level;
  AxVoice *v;
  u32 i;
+ AxVoice **heads, **tails;
  level=OSDisableInterrupts();
  v=lbl_804F7500[0];
  if(v) lbl_804F7500[0]=v->next;
  if(!v) {
- for(i=1;i<priority;i++) {
- AxVoice *prev; AxVoice *tail; AxVoice *head=lbl_804F7500[i];
+ heads=lbl_804F7500+1; tails=lbl_804F7580+1;
+ for(i=1;i<priority;i++,heads++,tails++) {
+ AxVoice *prev; AxVoice *tail; AxVoice *head=*heads;
  v=NULL;
  if(head) {
- tail=lbl_804F7580[i];
- if(head==tail) {lbl_804F7580[i]=NULL;v=head;lbl_804F7500[i]=NULL;}
- else if(tail) {prev=tail->prev;v=tail;lbl_804F7580[i]=prev;prev->next=NULL;}
+ tail=*tails;
+ if(head==tail) {*tails=NULL;v=head;*heads=NULL;}
+ else if(tail) {prev=tail->prev;v=tail;*tails=prev;prev->next=NULL;}
  }
  if(v) {if(v->unk38==1)v->unk20=1;if(v->callback)v->callback(v);break;}
  }
