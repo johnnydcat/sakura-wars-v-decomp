@@ -6284,6 +6284,30 @@ void fn_800BD298(void) {
 
 }
 
+s32 fn_800BD29C(void *arg0,s32 arg1,u32 arg2,s32 arg3) {
+ s32 fn_803AD36C(void *);
+ u64 fn_803AD394(void *);
+ u64 fn_803AD5E0(void *,s32);
+ u64 fn_803AD6E0(void *,s32,s32);
+ u64 fn_803AD888(void *,s32);
+ ScriptValue it, element, first, fetched, value, next;
+ s32 result, index;
+ if(arg1<0 || arg1>=M2C_FIELD(arg0,s32 *,0xF8) || M2C_FIELD(arg0,s32 *,0xB8+arg1*4)==0) return -1;
+ first.value=fn_803AD6E0((u8 *)arg0+0x38+arg1*8,arg3,0);
+ result=-1; index=0;
+ it.words[0]=first.words[0]; it.words[1]=first.words[1];
+ while(fn_803AD36C(&it)!=0xC0) {
+ fetched.value=fn_803AD5E0(&it,0);
+ element.words[0]=fetched.words[0]; element.words[1]=fetched.words[1];
+ value.value=fn_803AD394(&element);
+ if(value.words[1]<=arg2) result=index;
+ next.value=fn_803AD888(&it,arg3);
+ index++;
+ it.words[0]=next.words[0]; it.words[1]=next.words[1];
+ }
+ return result;
+}
+
 s32 fn_800BD3B0(s32 *arg0, s32 arg1) {
     M2C_UNK fn_803AD26C(M2C_UNK *);
     M2C_UNK fn_803AD27C(M2C_UNK *, s32 *);
@@ -7782,6 +7806,34 @@ void *fn_800C2D74(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void *fn_800C2DD4(void *arg0, void *arg1) {
+s32 fn_8000D7B8(s32); void *fn_8000D760(s32); void *fn_800C2FD4(void *,s32);
+M2C_UNK fn_8037EEDC(s32,u8,s32); extern u8 lbl_803ECA44[];
+s32 off; u32 i; void *obj;
+M2C_FIELD(arg0,u32*,4)=0;
+M2C_FIELD(arg0,u32*,8)=0;
+M2C_FIELD(arg0,u32*,0xC)=0;
+M2C_FIELD(arg0,u8**,0x10)=lbl_803ECA44;
+M2C_FIELD(arg0,u32*,0)=0x4E434241;
+M2C_FIELD(arg0,void**,0x14)=arg1;
+M2C_FIELD(arg0,void**,0x18)=0;
+if(M2C_FIELD(arg1,u32*,0x20)!=0) {
+M2C_FIELD(arg0,void**,0x18)=(void*)fn_8000D7B8(M2C_FIELD(arg1,u32*,0x20)*4);
+if(M2C_FIELD(arg0,void**,0x18)==0) goto fail;
+fn_8037EEDC(M2C_FIELD(arg0,s32*,0x18),0,M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u32*,0x20)*4);
+for(i=0,off=0;i<M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u32*,0x20);off+=4,i++){
+obj=fn_8000D760(0x18);
+if(obj!=0) obj=fn_800C2FD4(obj,*(s32*)(M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u8**,0x24)+off));
+*(void**)(M2C_FIELD(arg0,u8**,0x18)+off)=obj;
+if(*(void**)(M2C_FIELD(arg0,u8**,0x18)+off)==0) goto fail;
+}
+}
+return arg0;
+fail:
+M2C_FIELD(arg0,u32*,4)|=0x40000000;
+return arg0;
 }
 
 #pragma cplusplus on
