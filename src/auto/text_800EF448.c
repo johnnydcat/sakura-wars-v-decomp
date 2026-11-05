@@ -3951,7 +3951,7 @@ f32 fn_800F8184(s32 arg0) {
     return lbl_803BC480[arg0].id;
 }
 
-M2C_UNK fn_800F81BC(s32 arg0, s32 arg1) {
+void fn_800F81BC(s32 arg0, s32 arg1) {
 u32 fn_801B2D10(void *,s32);
 void *fn_801B3700(void *,s32,s32,s32);
 M2C_UNK fn_801B3040(void *,s32,s32);
