@@ -590,7 +590,7 @@ void *fn_800A3CB4(void *arg0, u32 arg1) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" M2C_UNK fn_800A3CDC(void *arg0, s32 arg1) {
-    M2C_UNK fn_800A3DA0(void *, void *);
+    void fn_800A3DA0(void *, void *);
     DelObj10 *prev;
     DelObj10 *node;
 
@@ -2654,9 +2654,8 @@ void fn_800AECB8(void *arg0, u32 arg1) {
     }
 }
 
-#pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FB90(s32);
     M2C_UNK fn_80362BB0(void *);
@@ -2665,29 +2664,29 @@ extern "C" M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     extern u8 lbl_803EC2B0[];
     extern void *lbl_805709A0;
     void *mgr;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC2B0;
-    M2C_FIELD(arg0, s32 *, 0) = 0x47484347;
+    void *self = arg0;
+    M2C_FIELD(self, s32 *, 4) = 0;
+    M2C_FIELD(self, s32 *, 8) = 0;
+    M2C_FIELD(self, s32 *, 0xC) = 0;
+    M2C_FIELD(self, void **, 0x10) = lbl_803EC2B0;
+    M2C_FIELD(self, s32 *, 0) = 0x47484347;
     fn_8000FC28();
     fn_8000FB90(arg1);
-    M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), u16 *, 0x42);
+    M2C_FIELD(self, s32 *, 0x14) = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), u16 *, 0x42);
     mgr = lbl_805709A0;
     fn_80362BB0(mgr);
     M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = arg2 & 0xFFFF;
     if (arg3) {
-        M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
+        M2C_FIELD(self, s32 *, 4) |= 0x8000;
         fn_80362950(lbl_805709A0);
     }
     if (arg4) {
-        M2C_FIELD(arg0, s32 *, 4) |= 0x4000;
+        M2C_FIELD(self, s32 *, 4) |= 0x4000;
         fn_80363004(lbl_805709A0);
     }
-    return (s32)arg0;
+    return (s32)self;
 }
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800AF4F4(void *arg0) {
