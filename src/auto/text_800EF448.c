@@ -24814,6 +24814,7 @@ extern "C" void fn_80138DA8(void *arg0) {
     else dt = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     M2C_FIELD(arg0, f32 *, 0x38) += dt;
 }
+#pragma opt_propagation reset
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
 
@@ -27230,6 +27231,7 @@ void fn_8013FC7C(void *arg0, s32 arg1) {
 }
 
 s32 fn_8013FE0C(void *arg0) {
+#pragma dont_inline on
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     M2C_UNK fn_80140024(void *, s32);
     M2C_UNK fn_800A6B68(void *, s32, s32);
