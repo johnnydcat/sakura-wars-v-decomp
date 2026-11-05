@@ -1,6 +1,11 @@
 /* Functions from 0x80153758 to 0x80156E50, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Motion80156A84 {
+    s32 type;
+    f32 a,b,c,x,y;
+} Motion80156A84;
+
 extern const f32 lbl_80572FF0;
 
 #pragma cplusplus on
