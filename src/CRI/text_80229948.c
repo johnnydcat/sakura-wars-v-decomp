@@ -17468,10 +17468,11 @@ static inline s32 SelectSlot_80270088(s32 arg0) {
         slot = 0;
     } else if (fn_80280CF4(arg0, 2) != 0) {
         slot = 1;
-    } else if (fn_80280CF4(arg0, 3) != 0) {
-        slot = 2;
     } else {
         slot = 0;
+        if (fn_80280CF4(arg0, 3) != 0) {
+            slot = 2;
+        }
     }
     return slot;
 }
@@ -26298,12 +26299,13 @@ s32 fn_802897BC(s32 *arg0, void *arg1) {
 }
 
 s32 fn_80289840(s32 op,s32 type,void *arg2,void *arg3) {
+ s64 a,b;
  u32 *src=(u32*)arg2, *dst=(u32*)arg3;
  M2C_UNK memset();
  s64 fn_80215D48(s64,s64);
  if(type==1) {
- s64 a=*(s64*)dst;
- s64 b=*(s64*)src;
+ a=*(s64*)dst;
+ b=*(s64*)src;
  switch(op) {case 0:memset(dst,0,8);a=b;break;case 1:a+=b;break;case 2:a-=b;break;case 3:a*=b;break;case 4:a/=b;break;case 5:a=fn_80215D48(a,b);break;default:return -1;}
  dst[1]=(u32)a;dst[0]=(u32)(a>>32);
  } else {
