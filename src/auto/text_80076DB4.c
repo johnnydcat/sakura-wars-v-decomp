@@ -290,6 +290,32 @@ s32 fn_8007816C(s32 arg0) {
     return 0;
 }
 
+void *fn_8007823C(void *arg0,s32 arg1,u32 arg2,u32 arg3) {
+s32 fn_80078364(void *,u16 *,s32,u32,u32);
+u16 key;
+s32 low,high,mid;
+u8 *table,*entries;
+u32 count,offset;
+u16 value;
+if(lbl_8056FE00==NULL || M2C_FIELD(lbl_8056FE00,u32 *,0)!=0x4D475254) return NULL;
+if(!fn_80078364(arg0,&key,arg1,arg2,arg3)) return NULL;
+low=0;
+table=lbl_8056FE00+Swap32_8007823C(M2C_FIELD(lbl_8056FE00,u32 *,8));
+count=M2C_FIELD(table,u32 *,0);
+offset=M2C_FIELD(table,u32 *,4);
+entries=table+Swap32_8007823C(offset);
+high=Swap32_8007823C(count)-1;
+while(low<=high) {
+mid=(low+high)/2;
+value=M2C_FIELD(entries,u16 *,mid*8);
+value=(value>>8)|(value<<8);
+if(key==value) return entries+mid*8;
+if(value<key) low=mid+1;
+if(value>=key) high=mid-1;
+}
+return NULL;
+}
+
 s32 fn_80078364(void *arg0, u16 *arg1, s32 arg2, u32 arg3, u32 arg4) {
     *arg1 = 0;
     switch (arg2) {
@@ -346,8 +372,8 @@ void fn_80078480(s32 arg0) {
  void *obj;
  s32 count;
  s32 value;
- s32 bit;
  s32 index;
+ s32 bit;
  s32 x;
  x = arg0 - 3000;
  if ((u32)x <= 1999) {
