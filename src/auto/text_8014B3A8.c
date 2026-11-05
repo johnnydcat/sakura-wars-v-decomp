@@ -1,6 +1,14 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Variant {
+    union { f32 f; s32 i; } value;
+    void *obj;
+    s32 unk8;
+    s32 unkC;
+    s32 type;
+} Variant;
+
 M2C_UNK fn_8037D0E8(void *, s32);
 
 static inline void releaseRef(void **slot) {
@@ -1169,9 +1177,8 @@ void fn_80151718(void *arg0) {
     extern void *lbl_8056FF88;
     extern void *lbl_8056FFBC;
     extern f32 lbl_80572F68;
-    BOOL busy;
-    void *obj;
     void *p;
+    void *obj;
     void *mgr;
 
     switch (M2C_FIELD(arg0, s32 *, 0x48)) {
@@ -1196,11 +1203,7 @@ void fn_80151718(void *arg0) {
     mgr = lbl_8056FFBC;
     if (M2C_FIELD(mgr, s32 *, 0x90) == 0) {
         obj = M2C_FIELD((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL), void **, 0x8C);
-        busy = 0;
-        if (M2C_FIELD(mgr, s32 *, 4) != 0 || M2C_FIELD(mgr, s32 *, 8) != 0) {
-            busy = 1;
-        }
-        if (!busy) {
+        if (!isMgrBusy(mgr)) {
             M2C_FIELD(obj, u32 *, 4) &= ~0x10;
         }
     }
@@ -1289,6 +1292,7 @@ void fn_80151944(void *arg0) {
 void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
     f32 fn_803819B8(s32, s32);
     extern char lbl_803BFFA0[];
+    s16 *p;
     s16 div;
     s16 i;
 
@@ -1296,14 +1300,16 @@ void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
         return;
     }
     div = fn_803819B8(10, arg2 - 1);
+    p = arg1;
     for (i = 0; i < (s16)arg2; i++) {
-        arg1[i] = (s16)arg3 / div;
-        if ((u16)arg1[i] > 9) {
+        *p = (s16)arg3 / div;
+        if ((u16)*p > 9) {
             fn_8014BF38(arg0, (s32)(lbl_803BFFA0 + 0xEB), i, arg1[i]);
             return;
         }
-        arg3 -= (s16)(div * arg1[i]);
+        arg3 -= (s16)(div * *p);
         div /= 10;
+        p++;
     }
 }
 
