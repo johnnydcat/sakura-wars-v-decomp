@@ -3459,8 +3459,8 @@ void fn_80235F98(void *arg0) {
     void fn_80235CA8(void *);
     void fn_802371DC(void);
     void fn_802371E0(void);
-    u8 *info;
     s32 i;
+    u8 *info;
 
     if (M2C_FIELD(arg0, s32 *, 0x4) == 1 && fn_802335FC(M2C_FIELD(arg0, void **, 0x8)) == 0) {
         M2C_FIELD(arg0, void (**)(void *, void *, void *, void *), 0x78)(M2C_FIELD(arg0, void **, 0x7C), (u8 *)arg0 + 0x68, (u8 *)arg0 + 0x6C, (u8 *)arg0 + 0x70);
