@@ -63,6 +63,34 @@ s32 fn_801DEF1C(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_801DEF84(void *arg0) {
+    void fn_800AED0C(void *, s32, s32, s32, s32);
+    void fn_800AEDE4(void *, s32);
+    void fn_800BA014(void *);
+    void *fn_80362980(void *);
+    void fn_8039E28C(void *);
+    void fn_8039E338(void *, void *, void *);
+    void fn_80362410(void *, s32, s32);
+    DrawQuad v;
+    u8 state[0x18];
+    s32 a[4], b[4];
+    void *m;
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        fn_800AED0C(state, 3, 0x50, 1, 1);
+        fn_8039E28C(fn_80362980(lbl_805709A0));
+        m = fn_80362980(lbl_805709A0);
+        a[2] = 0; a[0] = 0; a[1] = 0; a[3] = 0; *(f32 *)&a[2] = lbl_80573E5C;
+        fn_8039E338(m,m,&a);
+        v = lbl_803C57E0;
+        fn_80362410(&v,4,1);
+        m = fn_80362980(lbl_805709A0);
+        b[2] = 0; b[0] = 0; b[1] = 0; b[3] = 0; *(f32 *)&b[2] = lbl_80573E60;
+        fn_8039E338(m,m,&b);
+        fn_800BA014((u8 *)arg0+0x98);
+        fn_800AEDE4(state,-1);
+    }
+}
+
 void fn_801DF0E8(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
