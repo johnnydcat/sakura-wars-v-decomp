@@ -1,5 +1,12 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+static inline void releaseRef(void **slot) {
+    void fn_8037D0E8(void *, s32);
+    if (slot != NULL) {
+        void *ref = *slot;
+        if (ref != NULL && --M2C_FIELD(ref, s32 *, 8) == 0) fn_8037D0E8(ref, 0);
+    }
+}
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
 static inline s32 ValidateLanguage(void *obj,s32 n,const char *text) {
 M2C_UNK fn_800179FC(s32,void*,...);
@@ -6513,6 +6520,7 @@ void fn_800B7358(void) {
 
 s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     void fn_8039E2A8(s32, void *, void *);
+    u8 *p = arg0;
     s32 i;
     u32 c;
     u32 a;
@@ -6520,28 +6528,32 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    for (i = 0; i < 2; i++) {
+    i = 0;
+    do {
         c = M2C_FIELD(arg1, u32 *, 0x30);
         if (c != 0xFFFFFFFF) {
-            a = ((u32 *)((u8 *)arg0 + 0x84))[i * 2];
-            arg3[i * 2] = ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
+            a = M2C_FIELD(p, u32 *, 0x84);
+            arg3[0] = ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
                       (((((a >> 16) & 0xFF) * ((c >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
                       (((((a >> 8) & 0xFF) * ((c >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
                       (((a & 0xFF) * (c & 0xFF) + 0xFF) >> 8);
         } else {
-            arg3[i * 2] = ((u32 *)((u8 *)arg0 + 0x84))[i * 2];
+            arg3[0] = M2C_FIELD(p, u32 *, 0x84);
         }
         c = M2C_FIELD(arg1, u32 *, 0x30);
         if (c != 0xFFFFFFFF) {
-            a = ((u32 *)((u8 *)arg0 + 0x84))[i * 2 + 1];
-            arg3[i * 2 + 1] = ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
+            a = M2C_FIELD(p, u32 *, 0x88);
+            arg3[1] = ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
                       (((((a >> 16) & 0xFF) * ((c >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
                       (((((a >> 8) & 0xFF) * ((c >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
                       (((a & 0xFF) * (c & 0xFF) + 0xFF) >> 8);
         } else {
-            arg3[i * 2 + 1] = ((u32 *)((u8 *)arg0 + 0x84))[i * 2 + 1];
+            arg3[1] = M2C_FIELD(p, u32 *, 0x88);
         }
-    }
+        p += 8;
+        arg3 += 2;
+        i++;
+    } while (i < 2);
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
 }
