@@ -671,7 +671,7 @@ void fn_801E2B7C(void *arg0) {
     M2C_UNK fn_801E3FBC(void *, M2C_UNK *);
     void fn_801E68A0(s32, M2C_UNK *);
     void fn_801E7A54(s32);
-    extern f32 lbl_80573F54;
+    extern const f32 lbl_80573F54;
     M2C_UNK sp8;
     s32 temp_r0;
     void *temp_r3;
@@ -745,7 +745,7 @@ void fn_801E2CC8(void *arg0) {
     M2C_UNK fn_8037EB04(void *, void *, void *, void *, f32);
     void fn_801E80CC(void *);
     extern const f32 lbl_80573F0C;
-    extern f32 lbl_80573F54;
+    extern const f32 lbl_80573F54;
     extern f32 lbl_80573F70;
     Self *self = arg0;
 
@@ -781,7 +781,7 @@ extern const f32 lbl_80573F6C;
 extern const f32 lbl_80573F20;
 extern const f32 lbl_80574148;
 extern const f32 lbl_8057419C;
-extern f32 lbl_80573F54;
+extern const f32 lbl_80573F54;
 extern const f32 lbl_805741A0;
  f32 z, x;
  if (M2C_FIELD(arg0,s32*,0x9C)==1) goto state1;
@@ -844,7 +844,7 @@ M2C_UNK fn_801E3FBC(void *arg0, M2C_UNK *arg1) {
     extern const f32 lbl_80573F0C;
     extern const f32 lbl_80573F14;
     extern const f32 lbl_80573F1C;
-    extern f32 lbl_80573F54;
+    extern const f32 lbl_80573F54;
     extern const f32 lbl_80573F60;
     extern const f32 lbl_80573FF8;
     extern const f32 lbl_8057410C;
@@ -1192,7 +1192,7 @@ void *copy;
 void *obj, *res;
 s32 len, result, count;
 str=NULL;
-if(&str != NULL){obj=str; if(obj != NULL){count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count; if(count==0) fn_8037D0E8(obj,0);}}
+releaseString6010(&str);
 if(arg1 && *arg1){
 len=strlen(arg1);
 if(!arg1 || len<=0) res=NULL;
@@ -1932,13 +1932,15 @@ M2C_UNK fn_80369EA0(s32,s32,s32);
 extern u8 lbl_803C5D70[];
 extern const f32 lbl_80574238;
 f32 color[4], pos[4], params[4];
-s32 index, handle, type;
+s32 type, handle, index;
+s32 handle2;
 f32 *p;
 f32 c,b,a,w,z,y,x;
+f32 x2,y2,z2,w2;
 f32 scale;
 f32 size;
 type=fn_801E7A80(arg0)*6;
-index=type+fn_801E7ABC(arg0);
+index=fn_801E7ABC(arg0)+type;
 if(arg2){
 size=M2C_FIELD(lbl_803C5D70,f32*,index*0x30);
 fn_80362BB0(arg1);
@@ -1954,7 +1956,7 @@ handle=M2C_FIELD(arg0,s32*,0xEC);
 fn_80362C34(arg1);
 fn_80369E98(M2C_FIELD(arg1,s32*,0x180),handle);
 p=(f32 *)(index+(s32)lbl_803C5D70);
-x=p[5];y=p[6];z=p[7];w=p[8];
+x2=p[5];y2=p[6];z2=p[7];w2=p[8];
 M2C_FIELD(pos,s32*,0)=0;
 a=p[9];
 M2C_FIELD(pos,s32*,4)=0;
@@ -1963,11 +1965,11 @@ M2C_FIELD(pos,s32*,8)=0;
 c=p[11];
 M2C_FIELD(pos,s32*,12)=0;
 pos[0]=a;pos[1]=b;pos[2]=c;
-params[0]=x;params[1]=y;params[2]=z;params[3]=w;
+params[0]=x2;params[1]=y2;params[2]=z2;params[3]=w2;
 fn_80369938(M2C_FIELD(arg0,s32*,0xF0),pos,params);
-handle=M2C_FIELD(arg0,s32*,0xF0);
+handle2=M2C_FIELD(arg0,s32*,0xF0);
 fn_80362C34(arg1);
-fn_80369EA0(M2C_FIELD(arg1,s32*,0x180),0,handle);
+fn_80369EA0(M2C_FIELD(arg1,s32*,0x180),0,handle2);
 }
 #pragma dont_inline reset
 void fn_801E9B14(void *arg0, s32 arg1) {
