@@ -11413,7 +11413,7 @@ extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805736A0;
-void *prev; void *e; void *next; s32 mgr; u32 level; u16 state; f32 zero;
+void *prev; void *e; void *next; s32 mgr; u32 level; u64 state; f32 zero;
 e=M2C_FIELD(arg0,void**,0x3E0); prev=NULL;
 level=fn_8000FCE0();
 zero=lbl_805736A0;
@@ -14622,6 +14622,46 @@ extern "C" void fn_801C7EB0(ActorVt *arg0, s32 arg1) {
         return;
     } else {
         fn_801C7F0C(arg0, arg1);
+    }
+}
+
+extern "C" s32 fn_801C8110(void *arg0, s32 arg1) {
+    extern void *lbl_8056FFBC;
+
+    if (M2C_FIELD((u8 *) arg0 + arg1 * 4, s32 *, 0x60) != 0) {
+        return 0;
+    }
+    switch (arg1) {
+    case 1:
+        return M2C_FIELD(M2C_FIELD(arg0, SelectVt **, 0x4C), s32 *, 0x54) & 1;
+    case 2: {
+        s32 result = 0;
+        if (M2C_FIELD(arg0, s32 *, 0x54) != 0 && M2C_FIELD(arg0, SelectVt **, 0x4C)->v27() != 0) {
+            result = 1;
+        }
+        return result;
+    }
+    case 3:
+        return M2C_FIELD(arg0, SelectVt **, 0x4C)->v32(1, 0);
+    case 4:
+        return M2C_FIELD(arg0, SelectVt **, 0x4C)->v33(1, 0, 1);
+    case 5:
+        return M2C_FIELD(arg0, SelectVt **, 0x4C)->v29();
+    case 6:
+        return M2C_FIELD(arg0, SelectVt **, 0x4C)->v30(1, 0);
+    case 7:
+        return M2C_FIELD(arg0, SelectVt **, 0x4C)->v28();
+    case 8:
+        return 1;
+    case 9:
+        if (M2C_FIELD(lbl_8056FFBC, u32 *, 0x224) < 0x63) {
+            return M2C_FIELD(M2C_FIELD(arg0, SelectVt **, 0x4C), u32 *, 0x60) & 0x80;
+        }
+        return 0;
+    case 15:
+        return 1;
+    default:
+        return 0;
     }
 }
 
