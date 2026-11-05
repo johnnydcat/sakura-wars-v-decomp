@@ -2992,12 +2992,12 @@ void fn_80238664(void) {
 extern void (*lbl_8040E498[])(void *,s32,u8 *);
 M2C_UNK fn_8023A148(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
 void fn_80238790(s32,s32,void *);
-void *slot;
+s32 *slot;
 char *base;
 s32 n, input;
 void *dest;
-slot=(char *)arg0+arg2*4;
-base=(char *)(arg0+20)+(arg2<<12);
+slot=(s32 *)arg0+arg2;
+base=(char *)((s32 *)(arg0+20)+(arg2<<10));
 n=M2C_FIELD(slot,s32 *,4)-64;
 M2C_FIELD(slot,s32 *,4)=n&1023;
 input=M2C_FIELD(arg0,s32 *,12);
@@ -3301,16 +3301,16 @@ void fn_8023B1B8(void *arg0) {
 s32 fn_8023B1D0(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     s32 first;
-    s32 total;
+    s32 second;
 
     if (arg0 != 0) {
         memset((void *)arg0, 0, 0x2C);
         M2C_FIELD(arg0, s32 *, 4) = arg1;
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
         first = M2C_FIELD(*(void **)arg1, s32 (**)(s32, s32), 0x24)(arg1, 0);
-        total = M2C_FIELD(*(void **)arg1, s32 (**)(s32, s32), 0x24)(arg1, 1) + first;
-        M2C_FIELD(arg0, s32 *, 0x14) = total;
-        M2C_FIELD(arg0, s32 *, 0x18) = total / 4;
+        second = M2C_FIELD(*(void **)arg1, s32 (**)(s32, s32), 0x24)(arg1, 1);
+        M2C_FIELD(arg0, s32 *, 0x14) = first + second;
+        M2C_FIELD(arg0, s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x14) / 4;
         M2C_FIELD(arg0, s32 *, 0x24) = 0;
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
         M2C_FIELD(arg0, s32 *, 0x20) = 0;
@@ -3540,7 +3540,7 @@ void fn_8023D5C8(s32 arg0) {
     }
 }
 
-M2C_UNK fn_8023DE84(s32 arg) {
+CriCleanupResult fn_8023DE84(s32 arg) {
 void *arg0=(void *)arg;
 extern s32 lbl_80454E30[];
 extern s32 lbl_80454E34[];
@@ -3849,11 +3849,11 @@ s32 fn_8023F390(void *arg0, s32 arg1, s32 arg2) {
     case 0:
         M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
         break;
-    case 1:
-        M2C_FIELD(arg0, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0x1C) + arg1;
-        break;
     case 2:
         M2C_FIELD(arg0, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0x18) + arg1;
+        break;
+    case 1:
+        M2C_FIELD(arg0, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0x1C) + arg1;
         break;
     }
     limit = M2C_FIELD(arg0, s32 *, 0x18);
@@ -4007,10 +4007,12 @@ void fn_8023FBE8(const char *fmt, ...) {
 extern s32 lbl_80456378[];
 void fn_802499D0(s32,M2C_UNK,s32,s32);
 va_list ap;
+void (*callback)(s32,char *);
 s32 *base=lbl_80456378;
 __builtin_va_info(&ap);
 fn_802499D0((s32)(base+2),0x100,(s32)fmt,(s32)ap);
-if (base[0]) ((void (*)(s32,char *))base[0])(base[1],(char *)(base+2));
+callback=(void (*)(s32,char *))base[0];
+if (callback) callback(base[1],(char *)(base+2));
 }
 
 #pragma pop
@@ -11024,12 +11026,12 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 }
 
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 ms;
+    s32 a = 30000 / arg4;
+    s32 b = 1000 / arg4;
 
-    ms = 1000 / arg4;
-    *arg2 = M2C_FIELD(arg1, s16 *, 0x1E) * (ms / 2) +
-            ((30000 / arg4) * (M2C_FIELD(arg1, s32 *, 8) * 3600 + (M2C_FIELD(arg1, s32 *, 0x10) + M2C_FIELD(arg1, s32 *, 0xC) * 60)) +
-             (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * ms);
+    *arg2 = M2C_FIELD(arg1, s16 *, 0x1E) * (b / 2)
+          + (a * (M2C_FIELD(arg1, s32 *, 8) * 3600 + (M2C_FIELD(arg1, s32 *, 0x10) + M2C_FIELD(arg1, s32 *, 0xC) * 60))
+             + (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * b);
     *arg3 = arg0 / arg4;
 }
 
