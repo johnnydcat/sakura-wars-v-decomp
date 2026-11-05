@@ -8639,6 +8639,39 @@ if(v==0) fn_800C3E94(arg0,arg1,(arg3+1)*3+2,index);
 }
 return 1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_800C4034(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
+void *fn_8000D760(s32);
+extern s32 lbl_803ECABC[3];
+void *p;
+void *it;
+for (it=M2C_FIELD(arg0,void **,0x50); it!=(u8 *)arg0+0x54; it=M2C_FIELD(it,void **,0x28)) {
+if(M2C_FIELD(it,u32 *,0x14)==arg1 && M2C_FIELD(it,u32 *,0x18)==arg3 && M2C_FIELD(it,s32 *,0x20)==arg4 && arg2%3==M2C_FIELD(it,s32 *,0x1C)%3) {
+if(arg2<M2C_FIELD(it,s32 *,0x1C)) M2C_FIELD(it,s32 *,0x1C)=arg2;
+return 1;
+}}
+p=fn_8000D760(0x2C);
+if(p) {
+M2C_FIELD(p,u32 *,0)=0x45534142;
+M2C_FIELD(p,s32 *,4)=0;
+M2C_FIELD(p,s32 *,8)=0;
+M2C_FIELD(p,s32 *,12)=0;
+M2C_FIELD(p,void **,16)=lbl_803ECABC;
+}
+if(!p) return 0;
+M2C_FIELD(p,u32 *,0x14)=arg1;
+M2C_FIELD(p,u32 *,0x18)=arg3;
+M2C_FIELD(p,s32 *,0x1C)=arg2;
+M2C_FIELD(p,s32 *,0x20)=arg4;
+M2C_FIELD(p,void **,0x28)=M2C_FIELD(arg0,void **,0x50);
+M2C_FIELD(p,void **,0x24)=(u8 *)arg0+0x28;
+M2C_FIELD(arg0,void **,0x50)=p;
+M2C_FIELD(M2C_FIELD(p,void **,0x28),void **,0x24)=p;
+return 1;
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
@@ -9582,7 +9615,7 @@ extern "C" void fn_800C90B4(void *arg0) {
 
     if (M2C_FIELD(arg0, s32 *, 0x54) != -1) {
         n = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), s32 *, 0x34);
-        switch (n > 0 ? n : 0) {
+        switch (n <= 0 ? 0 : n) {
         case 0:
             off = 0xE0;
             break;
@@ -9605,7 +9638,7 @@ extern "C" void fn_800C90B4(void *arg0) {
         fn_800BC29C(M2C_FIELD(arg0, s32 *, 0xA8), M2C_FIELD(arg0, s32 *, 0xA0), M2C_FIELD(arg0, s32 *, 0x54));
         fn_800BC65C(M2C_FIELD(arg0, s32 *, 0xA8), M2C_FIELD(arg0, s32 *, 0xA0), M2C_FIELD(arg0, s32 *, 0x54));
         fn_800BBAC0(M2C_FIELD(arg0, void **, 0xA8), 1);
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0xA8), f32 *, 0x28) = (f32)off - fn_800B9EA0(M2C_FIELD(arg0, void **, 0xA8)) * lbl_80571FA4;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0xA8), f32 *, 0x28) = (f32)off - lbl_80571FA4 * fn_800B9EA0(M2C_FIELD(arg0, void **, 0xA8));
         fn_800BC65C(M2C_FIELD(arg0, s32 *, 0xA8), M2C_FIELD(arg0, s32 *, 0xA0), M2C_FIELD(arg0, s32 *, 0x54));
     }
 }
@@ -10040,6 +10073,7 @@ void fn_800CA540(void *arg0) {
 #pragma dont_inline on
 s32 fn_8000C308(void);
 extern s32 lbl_803ECB90[3];
+u8 *table=(u8 *)lbl_803ECB90;
 switch(M2C_FIELD(arg0,s32 *,0x4C)) {
 case 0:
 fn_800C9F20(M2C_FIELD(arg0,void **,0x5C),4,-1);
@@ -10048,17 +10082,17 @@ break;
 case 1:
 switch(fn_800C9FA4(M2C_FIELD(arg0,void **,0x5C))) {
 case 1:
-M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)((u8 *)lbl_803ECB90+0x30);
+M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)(table+0x30);
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 3:
-M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)((u8 *)lbl_803ECB90+0x3C);
+M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)(table+0x3C);
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 2:
-M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)((u8 *)lbl_803ECB90+0x48);
+M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)(table+0x48);
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 default:
 if(fn_8000C308()) {
-M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)((u8 *)lbl_803ECB90+0x54);
+M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)(table+0x54);
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 } break;
@@ -16732,4 +16766,30 @@ void fn_800EF3B8(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
-
+s32 fn_800AF76C(void *arg0,s32 *arg1) {
+s32 fn_800AFD60(void*,s32*);
+s32 fn_800AFEDC(void*,s32*);
+s32 fn_800B0058(void*,s32*);
+s32 fn_800B01D4(void*,s32*);
+s32 fn_800B035C(void*,s32*);
+s32 fn_800B04DC(void*,s32*);
+s32 *fn_800BE5A4(s32*);
+u32 a=arg1[1], b=arg1[2];
+s32 *p=(s32*)((u8*)arg1+((b<<24)|((b<<8)&0xff0000)|((b>>8)&0xff00)|(b>>24)));
+s32 *end=(s32*)((u8*)p+(((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000))));
+s32 result;
+while(p && p<end) {
+result=0;
+switch((u32)*p) {
+case 0x47334d44: result=fn_800AFD60(arg0,p); break;
+case 0x47334d54: result=fn_800AFEDC(arg0,p); break;
+case 0x47334d4f: result=fn_800B0058(arg0,p); break;
+case 0x47335458: result=fn_800B01D4(arg0,p); break;
+case 0x47334552: result=fn_800B035C(arg0,p); break;
+case 0x4733454e: result=fn_800B04DC(arg0,p); break;
+}
+if(!result) return 0;
+p=fn_800BE5A4(p);
+}
+return 1;
+}
