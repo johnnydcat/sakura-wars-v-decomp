@@ -3,6 +3,7 @@
 #pragma cplusplus on
 class StreamTarget;
 typedef s32 (StreamTarget::*StreamMethod)();
+class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
 extern const f32 lbl_80575740;
 void fn_8039E5C8(f32 *);
@@ -3519,18 +3520,18 @@ void fn_8036EEEC(s32 arg0, s32 arg1, s32 arg2, f32 *arg3) {
 }
 
 s32 fn_8036EF40(void *arg0, f32 farg0) {
- f32 p[3]; f32 x,y; f32 xoff, z, yoff, ys, xs, scale, inv;
+ f32 p[3]; f32 x,y; f32 xoff, z, ys, xs, scale, inv;
  fn_8039E5C8(p);
  z = p[2]-farg0;
  if(z > -M2C_FIELD(arg0,f32*,0x60) || p[2]+farg0 < -M2C_FIELD(arg0,f32*,0x64)) return 0;
  scale=M2C_FIELD(arg0,f32*,0x5C);
  inv=lbl_80575740/z;
- yoff=M2C_FIELD(arg0,f32*,0x50);
+ z=M2C_FIELD(arg0,f32*,0x50);
  xs=inv*(M2C_FIELD(arg0,f32*,0x54)*scale);
  ys=inv*-(M2C_FIELD(arg0,f32*,0x58)*scale);
  y=p[1];
- if(ys*(y-farg0)+yoff < M2C_FIELD(arg0,f32*,0x40)) return 0;
- if(ys*(y+farg0)+yoff > M2C_FIELD(arg0,f32*,0x48)) return 0;
+ if(ys*(y-farg0)+z < M2C_FIELD(arg0,f32*,0x40)) return 0;
+ if(ys*(y+farg0)+z > M2C_FIELD(arg0,f32*,0x48)) return 0;
  x=p[0];
  xoff=M2C_FIELD(arg0,f32*,0x4C);
  if(xs*(x+farg0)+xoff < M2C_FIELD(arg0,f32*,0x3C)) return 0;
