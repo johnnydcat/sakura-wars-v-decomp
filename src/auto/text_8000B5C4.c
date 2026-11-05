@@ -2480,6 +2480,29 @@ void fn_80010FF0(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+s32 fn_80011318(s32 arg0) {
+s32 fn_8037D1B4(s32,s32,s32,s32);
+extern s32 lbl_8056FCB0;
+s32 temp; s32 obj;
+if (!lbl_8056FCB0) {
+obj=fn_8000D760(0x24);
+if(obj) {
+temp=fn_8000F60C(8);
+obj=fn_8037D1B4(obj,fn_8000F660(8),temp,0x10);
+}
+lbl_8056FCB0=obj;
+if(obj) {
+if(arg0) {
+M2C_FIELD(obj,s32 *,0x18)=3;
+M2C_FIELD(lbl_8056FCB0,u8 *,0x20)=0xEA;
+M2C_FIELD(lbl_8056FCB0,u8 *,0x21)=0;
+} else M2C_FIELD(obj,s32 *,0x18)=0;
+return 1;
+}
+}
+return 0;
+}
+
 #pragma pop
 
 s32 fn_8001142C(void) {
@@ -9996,7 +10019,7 @@ void fn_8003E804(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 
 void fn_8003EFA8(void *arg0,void *arg1,f32 dt){
  f32 fn_803A1194(void *);
- extern f32 lbl_80571230;
+ extern const f32 lbl_80571230;
  u32 raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32 *,0xac);
  switch((s32)ABDA_SWAP32(raw)){
  case 0:{
@@ -10085,7 +10108,7 @@ void fn_8003F64C(void *arg0) {
 }
 
 void fn_8003F9D0(void *arg0, void *arg1, f32 farg0) {
-    extern f32 lbl_80571230;
+    extern const f32 lbl_80571230;
     extern f32 lbl_80571234;
     void *p;
     f32 y;
