@@ -167,8 +167,6 @@ struct StreamLock {
  ~StreamLock();
 };
 inline StreamLock::~StreamLock() { if(this) fn_80351AB0(mutex); }
-struct StreamLockEnd {
-};
 #pragma global_optimizer reset
 struct VStream {
     virtual void slot0();
@@ -858,7 +856,7 @@ extern "C" void fn_802A9880(void *);
 #pragma dont_inline on
 #pragma global_optimizer off
 extern "C" s32 fn_802A8F50(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
- s32 bank=arg1; s32 level; s32 zero; s32 j; u8 *base; s32 i,voice,success; u8 *p,*q; s32 n;
+ s32 level; s32 bank=arg1; s32 zero; s32 j; u8 *base; s32 i,voice,success; u8 *p,*q; s32 n;
  fn_803519D0(fn_802A7B20()+0x354);
  if(M2C_FIELD(arg0,u8*,0x100)){
  ((VObj*)arg0)->slot2();
