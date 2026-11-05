@@ -10216,6 +10216,23 @@ void *fn_800DCAA4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_800DCF7C(void *arg0,s32 arg1) {
+extern u8 lbl_803EDAB0[];
+DelObj10 *p;
+if(arg0) {
+p=M2C_FIELD(arg0,DelObj10 **,0x5C);
+M2C_FIELD(arg0,void **,0x10)=lbl_803EDAB0;
+if(p) {delete p;M2C_FIELD(arg0,void **,0x5C)=0;}
+p=M2C_FIELD(arg0,DelObj10 **,0x60);
+if(p) {delete p;M2C_FIELD(arg0,void **,0x60)=0;}
+if(arg0) fn_80017824(arg0,0);
+if(arg1>0) fn_80017884(arg0);
+}
+return arg0;
+}
+#pragma cplusplus reset
+
 void fn_800DD048(void *arg0) {
 void *fn_8001787C(s32);
 void *fn_8000A7C0(void *, void *, s32, const char *, const char *, s32);
