@@ -27,6 +27,8 @@ static inline BOOL IsTypeCategory(s32 type, s32 category) {
 
 typedef struct { s32 v[4]; } Vec4i_ED64;
 typedef struct { f32 v[4]; } Vec4f_ED64;
+extern const Vec4f_ED64 lbl_803BD4D0;
+extern f32 lbl_80572988, lbl_8057298C;
 
 extern s32 lbl_8056FF6C;
 
