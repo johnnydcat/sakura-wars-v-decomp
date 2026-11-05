@@ -10861,12 +10861,12 @@ s32 fn_8027D958(void *arg0, s32 arg1, s32 arg2) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 M2C_UNK fn_80272D98();
 M2C_UNK fn_80272BE8();
+s32 size;
 s32 aligned;
-s32 size = arg2;
 if (!arg1 || arg2 <= 0) return 0;
 if (fn_80272D98(arg0)) return fn_80272BE8(0,0xFF000165);
 aligned=(arg1+7)&~7;
-size -= aligned-arg1;
+size = arg2 - (aligned-arg1);
 memset((void *)aligned,0,size);
 M2C_FIELD(arg0,s32 *,0x1464)=aligned;
 M2C_FIELD(arg0,s32 *,0x1468)=size/16;
