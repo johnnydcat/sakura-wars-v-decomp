@@ -6288,8 +6288,9 @@ M2C_FIELD(obj,s32 *,8)=count;
 if(count==0) fn_8037D0E8(obj,0);
 }
 }
+value |= 1<<arg1;
 b.obj=NULL;
-b.value.i=value | (1<<arg1);
+b.value.i=value;
 b.type=0;
 fn_800A6BDC(1,arg0,&b);
 if(&b.obj != NULL) {
@@ -10895,7 +10896,7 @@ s32 fn_801C128C(void *arg0) {
 
 void fn_801C12AC(void *arg0) {
     extern s32 lbl_8056FF68;
-    M2C_UNK fn_801A23DC();
+    void fn_801A23DC(s32, s32);
 
     s32 fn_801CC084(s32);
     s32 fn_801CC724(s32);
