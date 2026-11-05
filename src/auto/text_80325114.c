@@ -1,5 +1,6 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_803D8448[];
 
 typedef struct {
     f32 x;
@@ -215,58 +216,54 @@ void fn_80325260(void *arg0, u8 arg1) {
 }
 
 #pragma opt_unroll_loops off
-void fn_803252F0(void *arg0, u8 arg1) {
-    typedef struct {
-        f32 x;
-        f32 y;
-    } Pt;
-    typedef struct {
-        Pt p[4];
-    } Quad;
-    typedef struct {
-        u8 cap;
-        u8 count;
-        Quad *quads;
-    } QuadBuf;
+void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     extern const f32 lbl_803D8428[];
     extern const f32 lbl_803D842C[];
     extern s8 lbl_804E7390[];
-    extern f32 lbl_804E7398[];
-    QuadBuf *buf = (QuadBuf *) arg0;
+    extern Quad32 lbl_804E7398[];
+    Quad32 *def;
     f32 v0, v1, v2, v3, v4, v5, v6, v7;
+    Pair32 *dst;
     s32 i;
 
-    if (buf->quads != NULL && arg1 <= buf->cap) {
+    if (arg0->unk4 != NULL && arg1 <= arg0->unk0) {
         if (lbl_804E7390[0] == 0) {
-            lbl_804E7398[0] = lbl_803D8428[0];
-            lbl_804E7398[1] = lbl_803D8428[0];
-            lbl_804E7398[2] = lbl_803D842C[0];
-            lbl_804E7398[3] = lbl_803D8428[0];
-            lbl_804E7398[4] = lbl_803D8428[0];
-            lbl_804E7398[5] = lbl_803D842C[0];
-            lbl_804E7398[6] = lbl_803D842C[0];
-            lbl_804E7398[7] = lbl_803D842C[0];
+            def = lbl_804E7398;
+            def->v[0].x = lbl_803D8428[0];
+            def->v[0].y = lbl_803D8428[0];
+            def->v[1].x = lbl_803D842C[0];
+            def->v[1].y = lbl_803D8428[0];
+            def->v[2].x = lbl_803D8428[0];
+            def->v[2].y = lbl_803D842C[0];
+            def->v[3].x = lbl_803D842C[0];
+            def->v[3].y = lbl_803D842C[0];
             lbl_804E7390[0] = 1;
         }
-        v0 = lbl_804E7398[0];
-        v1 = lbl_804E7398[1];
-        v2 = lbl_804E7398[2];
-        v3 = lbl_804E7398[3];
-        v4 = lbl_804E7398[4];
-        v5 = lbl_804E7398[5];
-        v6 = lbl_804E7398[6];
-        v7 = lbl_804E7398[7];
-        for (i = buf->count; i < arg1; i++) {
-            buf->quads[i].p[0].x = v0;
-            buf->quads[i].p[0].y = v1;
-            buf->quads[i].p[1].x = v2;
-            buf->quads[i].p[1].y = v3;
-            buf->quads[i].p[2].x = v4;
-            buf->quads[i].p[2].y = v5;
-            buf->quads[i].p[3].x = v6;
-            buf->quads[i].p[3].y = v7;
+        v7 = lbl_804E7398->v[0].x;
+        v6 = lbl_804E7398->v[0].y;
+        v5 = lbl_804E7398->v[1].x;
+        v4 = lbl_804E7398->v[1].y;
+        v3 = lbl_804E7398->v[2].x;
+        v2 = lbl_804E7398->v[2].y;
+        v1 = lbl_804E7398->v[3].x;
+        v0 = lbl_804E7398->v[3].y;
+        i = arg0->unk1;
+        while (i < arg1) {
+            dst = arg0->unk4[i].v;
+            dst[0].x = v7;
+            dst[0].y = v6;
+            dst = &arg0->unk4[i].v[1];
+            dst->x = v5;
+            dst->y = v4;
+            dst = &arg0->unk4[i].v[2];
+            dst->x = v3;
+            dst->y = v2;
+            dst = &arg0->unk4[i].v[3];
+            dst->x = v1;
+            dst->y = v0;
+            i++;
         }
-        buf->count = arg1;
+        arg0->unk1 = arg1;
     }
 }
 void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, u8 arg2) {
@@ -736,6 +733,27 @@ extern "C" void fn_8032A170(VNode8032A *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index) {
+    extern const f32 lbl_803D8460;
+    M2C_UNK fn_80315140(void *, s32);
+    u16 fn_80315180(void *);
+    u16 fn_80315160(void *);
+    s32 data[8];
+    s32 *p;
+    f32 y;
+    u16 x;
+    if(index >= obj->unk50_0) { out->x=lbl_803D8460; out->y=lbl_803D8460; return; }
+    p=(s32 *)(obj->unk58 + (u8)index*32);
+    { s32 a=p[0], b=p[1]; data[1]=b; data[0]=a; }
+    { s32 a=p[2], b=p[3]; data[3]=b; data[2]=a; }
+    { s32 a=p[4], b=p[5]; data[5]=b; data[4]=a; }
+    { s32 a=p[6], b=p[7]; data[7]=b; data[6]=a; }
+    fn_80315140(data,0);
+    y=fn_80315180(data);
+    x=fn_80315160(data);
+    out->y=y; out->x=x;
+}
+
 #pragma cplusplus off
 void fn_8032A530(u8 *arg0, u8 *arg1) {
     u8 *sp8;
@@ -1056,6 +1074,30 @@ extern "C" void fn_8032AFF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             node = M2C_FIELD(node, void **, 0);
         }
     }
+}
+
+void fn_8032B0B0(void *arg0, void *arg1) {
+ void fn_80345F70(void*,void*,void*);
+ void fn_80345F30(void*,void*);
+ void fn_80316FA0(void*,s32);
+ void fn_80317050(s32);
+ extern const f32 lbl_803D8478[];
+ f32 m[3][4];
+ void *p;
+ s32 neg;
+ if(M2C_FIELD(arg1,u8*,0x50)&0x80) {
+ fn_80345F70((u8*)arg1+4,(u8*)arg0+0x84,m);
+ neg=(M2C_FIELD(arg1,f32*,0x40)-M2C_FIELD(arg1,f32*,0x38))<lbl_803D8478[0];
+ if(neg) {m[0][1]=-m[0][1];m[1][1]=-m[1][1];m[2][1]=-m[2][1];}
+ p=m;
+ } else {
+ neg=(M2C_FIELD(arg1,f32*,0x40)-M2C_FIELD(arg1,f32*,0x38))<lbl_803D8478[0];
+ if(neg) {
+ fn_80345F30((u8*)arg0+0x84,m);
+ m[0][1]=-m[0][1];m[1][1]=-m[1][1];m[2][1]=-m[2][1];p=m;
+ } else p=(u8*)arg0+0x84;
+ }
+ fn_80316FA0(p,0);fn_80317050(0);
 }
 
 u64 fn_8032B1C0(void *arg0) {
