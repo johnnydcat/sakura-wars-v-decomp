@@ -1,5 +1,17 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
+typedef struct {
+ f32 start, end;
+ s32 duration, elapsed;
+} SoundRamp;
+static inline f32 SoundRampValue(SoundRamp *r) {
+ if(r->elapsed>=r->duration) return r->end;
+ return r->start + ((f32)r->elapsed * (r->end-r->start))/(f32)r->duration;
+}
+static inline void SoundRampInit(SoundRamp *r, f32 initial, f32 target) {
+ r->start=initial; r->end=initial; r->duration=0; r->elapsed=0;
+ r->start=SoundRampValue(r); r->end=target; r->duration=1; r->elapsed=0;
+}
 
 static inline s32 GetPriority(void *obj) {
     s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
@@ -150,7 +162,6 @@ s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_802A7E90(void *);
     s32 fn_80353A10(void *, void *, void *, s32, s32, s32, s32);
     void fn_803540A0(void *);
-    u8 *self;
     s32 result;
     void *list1;
     void *list2;
@@ -159,6 +170,7 @@ s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, u8 *, 0x394) = 1;
     M2C_FIELD(arg0, s32 *, 0x350) = arg2;
     if (lbl_805701B8 == 0) {
+        u8 *self;
         self = lbl_804A2170;
         M2C_FIELD(self, s32 *, 0x350) = 0;
         M2C_FIELD(self, s32 *, 0x36C) = 0;
@@ -429,6 +441,37 @@ void fn_802A8310(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+s32 fn_802A8320(void *arg0, void *arg1) {
+u8 *fn_802AFB70(u8, s32, void *);
+void *p = M2C_FIELD(arg0, void **, 4);
+void *q = (u8*)p + 8;
+void *r = fn_802AFB70(M2C_FIELD(p,u8*,8), M2C_FIELD(q,s32*,4), q);
+s32 type;
+switch (M2C_FIELD(r,u8*,0)) {
+case 2: type=3; break;
+case 1: type=1; break;
+case 0: type=2; break;
+default: type=3; break;
+}
+M2C_FIELD(arg1,s32*,0)=type;
+M2C_FIELD(arg1,u8*,4)=M2C_FIELD(r,u8*,1)!=0;
+M2C_FIELD(arg1,s32*,8)=M2C_FIELD(r,u8*,2);
+M2C_FIELD(arg1,s32*,12)=(M2C_FIELD(r,u8*,3)<<16)+M2C_FIELD(r,u16*,4);
+M2C_FIELD(arg1,u16*,16)=M2C_FIELD(r,u16*,6);
+M2C_FIELD(arg1,s32*,20)=M2C_FIELD(r,s32*,8);
+M2C_FIELD(arg1,s32*,24)=M2C_FIELD(r,s32*,12);
+M2C_FIELD(arg1,s32*,28)=M2C_FIELD(r,s32*,16);
+M2C_FIELD(arg1,s32*,32)=M2C_FIELD(r,s32*,20);
+M2C_FIELD(arg1,s32*,36)=M2C_FIELD(r,s32*,24);
+M2C_FIELD(arg1,s32*,40)=M2C_FIELD(r,s32*,28);
+M2C_FIELD(arg1,s32*,44)=M2C_FIELD(r,s32*,32);
+M2C_FIELD(arg1,s32*,48)=M2C_FIELD(r,s32*,36);
+M2C_FIELD(arg1,s32*,52)=M2C_FIELD(r,s32*,40);
+M2C_FIELD(arg1,s32*,56)=M2C_FIELD(r,s32*,44);
+M2C_FIELD(arg1,s32*,60)=M2C_FIELD(r,s32*,48);
+return 1;
+}
+
 u8 fn_802A88C0(void *arg0) {
     u8 *fn_802AFB70(u8, s32, void *);
     void *temp_r4;
@@ -643,27 +686,12 @@ void fn_802A9810(void *arg0, s32 arg1) {
 }
 
 void fn_802A9880(void *arg0) {
- void fn_80298900();
+ M2C_UNK fn_80298900();
  extern const f32 lbl_80575148;
  extern const f32 lbl_80575160;
  fn_80298900();
  M2C_FIELD(arg0,s32*,0x814)=1;
-M2C_FIELD(arg0,f32*,2952)=lbl_80575160;
-M2C_FIELD(arg0,f32*,2956)=lbl_80575148;
-M2C_FIELD(arg0,f32*,3008)=lbl_80575160;
-M2C_FIELD(arg0,f32*,3012)=lbl_80575148;
-M2C_FIELD(arg0,f32*,3064)=lbl_80575160;
-M2C_FIELD(arg0,f32*,3068)=lbl_80575148;
-M2C_FIELD(arg0,f32*,3120)=lbl_80575160;
-M2C_FIELD(arg0,f32*,3124)=lbl_80575148;
-M2C_FIELD(arg0,f32*,3176)=lbl_80575160;
-M2C_FIELD(arg0,f32*,3180)=lbl_80575148;
-M2C_FIELD(arg0,f32*,3232)=lbl_80575160;
-M2C_FIELD(arg0,f32*,3236)=lbl_80575148;
-M2C_FIELD(arg0,f32*,3288)=lbl_80575160;
-M2C_FIELD(arg0,f32*,3292)=lbl_80575148;
-M2C_FIELD(arg0,f32*,3344)=lbl_80575160;
-M2C_FIELD(arg0,f32*,3348)=lbl_80575148;
+{ s32 i; for(i=0;i<8;i++) { M2C_FIELD(arg0,f32*,0xB88+i*0x38)=lbl_80575160; M2C_FIELD(arg0,f32*,0xB8C+i*0x38)=lbl_80575148; }}
 M2C_FIELD(arg0,u8*,258)=0;
 M2C_FIELD(arg0,u8*,259)=0;
 M2C_FIELD(arg0,u8*,270)=0;
@@ -757,6 +785,7 @@ void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
     void fn_802ADC00(s32, s32);
     s32 state;
     s32 *slot;
+    char *bank;
     char *entry;
     char *base;
     s32 i;
@@ -774,7 +803,7 @@ void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
                     else {
                         s32 index = *(u8 *)(base + ch + 0xB68);
                         if (index >= 16) slot = NULL;
-                        else slot = (s32 *)((char (*)[0x34])arg0 + index) + 0x206;
+                        else { bank = (char *)arg0 + index * 0x34; slot = (s32 *)(bank + 0x818); }
                     }
                     fn_802ADB00(voice, ch, *slot, arg1);
                     fn_802ADB80(voice, ch, *slot, arg2);
