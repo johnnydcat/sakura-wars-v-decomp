@@ -1,5 +1,6 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { s32 enabled; } InterruptLock;
 
 typedef struct {
     u16 coefficients[16];
@@ -565,7 +566,7 @@ void fn_80295A50(void *arg0, u16 *arg1) {
     void *memcpy(void *, const void *, u32);
     void *memset(void *, s32, u32);
     u16 buf[20];
-    u32 d,c,b,a;
+    u16 c,b,a;
     s32 outer, inner;
     void *obj;
     outer = OSDisableInterrupts();
@@ -576,8 +577,8 @@ void fn_80295A50(void *arg0, u16 *arg1) {
     switch (M2C_FIELD(arg0,s32 *,0x14)) {
     case 3:
         memcpy(buf,arg1,0x20);
-        a=arg1[16]; b=arg1[17]; c=arg1[18]; d=arg1[19];
-        buf[16]=a; buf[17]=b; buf[18]=c; buf[19]=d;
+        a=arg1[16]; b=arg1[17]; c=arg1[18];
+        buf[19]=arg1[19]; buf[16]=a; buf[17]=b; buf[18]=c;
         break;
     case 1:
         memset(buf,0,0x20);
@@ -757,7 +758,7 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
  u32 base;
  memcpy(state,arg5,0x20);
  gain=arg5[16];ps=arg5[17];yn1=arg5[18];yn2=arg5[19];
- state[16]=gain;state[17]=ps;state[18]=yn1;state[19]=yn2;
+ state[19]=yn2;state[18]=yn1;state[17]=ps;state[16]=gain;
  base=arg4;
  if(arg4!=0)base=arg4+0x80000000;
  pos=base*2+2;
