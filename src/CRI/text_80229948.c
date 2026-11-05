@@ -6855,7 +6855,7 @@ s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3) {
         return -1;
     }
     len = strlen((s8 *)name); entry = base + 0x150; i = 0;
-    for (;;) { if (fn_8021C64C(name, (s8 *)entry + 4, len) == 0) { found = ((u8 **)(base + 0x150))[i * 4]; break; } i++; entry += 16; if (i >= 32) { found = 0; break; } }
+    for (;;) { if (fn_8021C64C(name, (s8 *)entry + 4, len) == 0) { found = *(u8 **)((u32)(i * 16) + (base + 0x150)); break; } i++; entry += 16; if (i >= 32) { found = 0; break; } }
     if (found == 0) {
         cb = M2C_FIELD(base, void (**)(s32, const u8 *, s32), 0);
         if (cb) cb(M2C_FIELD(base, s32 *, 4), lbl_803CC7D0 + 0x9E5, 0);
@@ -15284,6 +15284,7 @@ s32 fn_802584D4(void *arg0, void *arg1) {
     return M2C_FIELD(arg0, s32 *, 0xCFC);
 }
 
+#pragma global_optimizer off
 s32 fn_80258B68(void *arg0, void **arg1) {
  
  BufRange out; s32 bits; u32 word,next,value; u32 *p; u32 addr;
@@ -15315,7 +15316,7 @@ s32 fn_80258B68(void *arg0, void **arg1) {
  M2C_FIELD(*arg1,void (**)(void*,s32,void*),0x1C)(arg1,1,&out);
  return 0;
 }
-
+#pragma global_optimizer reset
 s32 fn_80259190(CriBufferOwner *arg0, void **arg1) {
 s32 fn_80259608(s32);
 BufRange rest;
@@ -15671,11 +15672,10 @@ void fn_8026B0AC();
 s32 fn_80260984();
 void fn_8026C190(void *,const void *,u32);
 s32 i;
-u8 *p10,*p9,*p8,*p7,*p6,*p11;
-s32 base,context;
-p11=arg0+0x380; p10=p11+0x180; p9=arg0+0x100;
-p8=arg0+0x180; p7=arg0+0x200; p6=arg0+0x280;
-base=lbl_80471F20[20];
+s32 p11=(s32)arg0+0x380,p10=p11+0x180,p9=(s32)arg0+0x100;
+u8 *p8=arg0+0x180,*p7=arg0+0x200,*p6=arg0+0x280;
+s32 base=lbl_80471F20[20];
+s32 context;
 M2C_FIELD(arg0,s32*,0x990)=lbl_804739FC;
 M2C_FIELD(arg0,s32*,0x994)=lbl_804739F8-16;
 M2C_FIELD(arg0,s32*,0x998)=lbl_804739F4-32;
@@ -15690,9 +15690,9 @@ context=lbl_80472380;
 M2C_FIELD(arg0,s32*,0x9C0)=context;
 M2C_FIELD(arg0,s32*,0xA90)=context;
 M2C_FIELD(arg0,u8**,0xA94)=arg0;
-M2C_FIELD(arg0,u8**,0xA98)=p11;
-M2C_FIELD(arg0,u8**,0xA9C)=p10;
-M2C_FIELD(arg0,u8**,0xD0C)=p9;
+M2C_FIELD(arg0,u8**,0xA98)=(u8*)p11;
+M2C_FIELD(arg0,u8**,0xA9C)=(u8*)p10;
+M2C_FIELD(arg0,u8**,0xD0C)=(u8*)p9;
 M2C_FIELD(arg0,u8**,0xD10)=p8;
 M2C_FIELD(arg0,u8**,0xD14)=p7;
 M2C_FIELD(arg0,u8**,0xD18)=p6;
@@ -17836,9 +17836,9 @@ void fn_80270314(void *arg0, s32 arg1, s32 arg2, void *arg3) {
 
 #pragma push
 #pragma auto_inline off
-void fn_80270348(s32 arg0, s32 arg1, s32 arg2) {
+s32 fn_80270348(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80270358();
-    fn_80270358(arg0, arg1, arg2, 0);
+    return fn_80270358(arg0, arg1, arg2, 0);
 }
 #pragma pop
 
