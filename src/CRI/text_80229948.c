@@ -7080,8 +7080,8 @@ void fn_80249608(void) {
  extern volatile s32 lbl_80462198[];
  extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
  M2C_UNK fn_803546C0(s32,s32); M2C_UNK fn_803540A0(volatile void *); void OSCancelThread(void *); s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
- s32 enabled;
  s32 *p=(s32 *)lbl_80462198;
+ s32 enabled;
  if(--p[1]==0) {
  p[0x9E8/4]=0; fn_803546C0((s32)p+0x398,1);
  while(p[0x390/4]==0) fn_803540A0((u8 *)p+0x398);
@@ -10184,19 +10184,16 @@ void fn_8026B490(void) {
     } DctTable;
     extern DctTable lbl_80473A50;
     extern const f64 lbl_803D1620[];
-    DctTable *t = &lbl_80473A50;
+    DctTable *t;
     f64 scale;
     f64 v;
     s32 i;
     s32 j;
 
+    t = &lbl_80473A50;
     t->handle = fn_8026C168();
     for (i = 0; i < 8; i++) {
-        if (i == 0) {
-            scale = lbl_803D1620[0];
-        } else {
-            scale = lbl_803D1620[1];
-        }
+        scale = (i == 0) ? lbl_803D1620[0] : lbl_803D1620[1];
         for (j = 0; j < 8; j++) {
             v = scale * fn_80224028(lbl_803D1620[2] * i * (lbl_803D1620[1] + j));
             t->fwd[i][j] = v;
@@ -14194,8 +14191,8 @@ void fn_802805C4(s32 arg0, s32 *arg1) {
 
 s32 fn_80280634(void *arg0, s32 arg1) {
 s32 result=0;
-s32 i=0;
 s32 (***p)(s32,s32,s32,s32)=(void *)arg1;
+s32 i=0;
 *(CriCallbacks60 *)arg0=*(CriCallbacks60 *)arg1;
 for(;i<15;i++,p++) {
 if(*p==0) break;
