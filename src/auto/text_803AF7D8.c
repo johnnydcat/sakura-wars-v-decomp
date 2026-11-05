@@ -427,6 +427,8 @@ void *fn_803AFF10(void *arg0) {
     return arg0;
 }
 
+#pragma push
+#pragma auto_inline off
 void *fn_803AFFB8(void *arg0, s32 arg1) {
     void fn_803B0F48(s32);
     extern u8 lbl_80439FB0[];
@@ -451,6 +453,7 @@ void *fn_803AFFB8(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma pop
 
 #pragma cplusplus on
 extern "C" void fn_803B0058(VStep *arg0) {
@@ -1596,22 +1599,22 @@ extern "C" void fn_8037413C(s32,void *,s32);
 extern "C" void fn_803B2ED4(void *arg0) {
  s32 info[18];
  void *buffer;
- if((M2C_FIELD(arg0,u32 *,4)&0x10000000) && (M2C_FIELD(arg0,s32 *,0x54)==2 || M2C_FIELD(arg0,s32 *,0x54)==0)) {
- if(M2C_FIELD(arg0,s32 *,0x80)) fn_8024C51C(M2C_FIELD(arg0,s32 *,0x7C));
- fn_8024BC74(M2C_FIELD(arg0,s32 *,0x7C),(void *)((u32)arg0+0x80));
+ if((M2C_FIELD(arg0,u32 *,4)&0x10000000) && (((VStream *)arg0)->state==2 || ((VStream *)arg0)->state==0)) {
+ if(M2C_FIELD(arg0,s32 *,0x80)) fn_8024C51C(((VStream *)arg0)->handle);
+ fn_8024BC74(((VStream *)arg0)->handle,((VStream *)arg0)->frame);
  if(M2C_FIELD(arg0,s32 *,0x80)){
- fn_8024D278(M2C_FIELD(arg0,s32 *,0x7C),info);
- fn_8024EB58(M2C_FIELD(arg0,s32 *,0x7C),info[2]*4,info[3]);
- memset(M2C_FIELD(arg0,void **,0x154),0,0x12C000);
- fn_80255344(M2C_FIELD(arg0,s32 *,0x7C),(void *)((u32)arg0+0x80),M2C_FIELD(arg0,void **,0x154));
- DCFlushRangeNoSync(M2C_FIELD(arg0,void **,0x154),0x12C000);
+ fn_8024D278(((VStream *)arg0)->handle,info);
+ fn_8024EB58(((VStream *)arg0)->handle,info[2]*4,info[3]);
+ memset(((VStream *)arg0)->buffer,0,0x12C000);
+ fn_80255344(((VStream *)arg0)->handle,((VStream *)arg0)->frame,((VStream *)arg0)->buffer);
+ DCFlushRangeNoSync(((VStream *)arg0)->buffer,0x12C000);
  if(((VStream *)arg0)->v6()!=NULL) {
- buffer=M2C_FIELD(arg0,void **,0x154);
+ buffer=((VStream *)arg0)->buffer;
  fn_8037413C(M2C_FIELD(((VStream *)arg0)->v6(),s32 *,0x3C),buffer,0);
  }
- if(M2C_FIELD(arg0,u32 *,4)&0x80000000)
+ if(M2C_FIELD(arg0,s32 *,4)&0x80000000)
  M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)&0x7fffffff)|0x20000000;
- fn_8024C51C(M2C_FIELD(arg0,s32 *,0x7C));
+ fn_8024C51C(((VStream *)arg0)->handle);
  }
  }
 }
