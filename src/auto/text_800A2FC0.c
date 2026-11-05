@@ -1139,8 +1139,9 @@ void fn_800A55E8(void *arg0,u32 arg1,s32 arg2,Elem14 *arg3) {
 s32 fn_800A6B18(void);
 M2C_UNK fn_8000ED4C(char *,...);
 M2C_UNK fn_8009AE54(void *,Elem14 *);
-switch(arg1) {
-case 0: case 1: case 2: case 3: case 4:
+if(arg1 <= 4U) goto normal;
+switch((s32)arg1) {
+normal:
 fn_800A3304(fn_800A6B18(),arg1,arg2,arg3); return;
 case 5:
 if(arg2<0 || arg2>=fn_800A31C0(fn_800A6B18(),5)) {
