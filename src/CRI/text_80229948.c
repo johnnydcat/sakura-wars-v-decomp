@@ -6182,6 +6182,7 @@ s32 fn_8024245C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return temp_r31;
 }
 
+#pragma global_optimizer off
 s32 fn_802424CC(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 void fn_80244D04(void *);
 void fn_80249918(void *,s32,void *);
@@ -6218,6 +6219,7 @@ if(cb) cb(M2C_FIELD(arg0,s32 *,0x20),-3);
 *(s32 *)arg3=result;
 return result==arg2;
 }
+#pragma global_optimizer reset
 
 #pragma dont_inline on
 #pragma global_optimizer off
