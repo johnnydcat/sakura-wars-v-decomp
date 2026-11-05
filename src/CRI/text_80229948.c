@@ -2994,13 +2994,15 @@ void fn_80238790(s32,s32,void *);
 void *slot;
 char *base;
 s32 n, input;
+void *dest;
 slot=(char *)arg0+arg2*4;
-base=(char *)arg0+(arg2<<12)+20;
+base=(char *)(arg0+(arg2<<12)+20);
 n=M2C_FIELD(slot,s32 *,4)-64;
 M2C_FIELD(slot,s32 *,4)=n&1023;
 input=M2C_FIELD(arg0,s32 *,12);
+dest=base+((n*4)&4092);
 if((arg1&31)||(input&31)) {for(;;) {}}
-fn_80238790(arg1,input,base+((n*4)&4092));
+fn_80238790(arg1,input,dest);
 n=M2C_FIELD(slot,s32 *,4);
 lbl_8040E498[n>>6](base+n*4,M2C_FIELD(arg0,s32 *,16),arg3);
 }
@@ -9303,6 +9305,33 @@ s32 fn_802740B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 fn_80274308(void) {
     return 1;
 }
+
+#pragma use_lmw_stmw on
+void fn_80274750(void *arg0, s32 *arg1, s32 *arg2) {
+    s32 buf[7];
+    s32 *p;
+    void *h;
+    s32 hmax;
+    s32 w;
+    s32 i;
+
+    hmax = 0;
+    w = 0;
+    i = 0;
+    p = M2C_FIELD(arg0, s32 **, 0x2024);
+    h = (void *) p[0];
+    do {
+        fn_8026D884(h, buf, i);
+        hmax = (hmax > buf[2]) ? hmax : buf[2];
+        w = (w > buf[3]) ? w : buf[3];
+        i++;
+    } while (i < 3);
+    p[2] = hmax;
+    p[1] = w;
+    *arg1 = hmax;
+    *arg2 = p[1];
+}
+#pragma use_lmw_stmw reset
 
 void fn_802747E8(u8 *arg0) {
     M2C_UNK fn_8026D80C();
