@@ -133,6 +133,15 @@ typedef struct TaskFlags16 {
     u32 bit8000 : 1;
     u32 pad1 : 15;
 } TaskFlags16;
+
+typedef struct AngleState {
+    u8 pad[0x3C];
+    f32 angle;
+    f32 lo;
+    f32 hi;
+    f32 rate;
+    s32 mode;
+} AngleState;
 extern "C" M2C_UNK fn_8039E28C();
 struct DelObj0 { virtual ~DelObj0(); };
 struct DelObjC {
