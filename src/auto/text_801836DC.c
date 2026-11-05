@@ -998,7 +998,7 @@ s32 fn_80185FC4(void *arg0, s32 arg1) {
     M2C_UNK fn_8001FB40(s32, s32, s32);
     M2C_UNK fn_800AF6DC(void *, s32, s32);
     M2C_UNK fn_8018609C();
-    void fn_801868B0();
+    void fn_801868B0(void *);
     extern const char lbl_803C20B8[];
     s32 *temp_r3;
     s32 var_r4;
