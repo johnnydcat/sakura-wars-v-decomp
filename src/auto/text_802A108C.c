@@ -1678,21 +1678,22 @@ extern "C" s32 fn_802A5150(s32 arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-s32 fn_802A52E0(void *arg0,s32 arg1) {
+#pragma cplusplus on
+extern "C" s32 fn_802A52E0(void *arg0,s32 arg1) {
     u32 info[8];
     u32 file[4];
     u32 entry[2];
-    u32 i;
     s32 result,base;
+    u32 i,index;
     u32 *table;
-    void *obj;
-    obj=M2C_FIELD(arg0,void **,0x1C);
-    if(obj) {
-        result=((s32 (*)(void *))M2C_FIELD(M2C_FIELD(obj,void **,0),void **,0xC))(obj);
+    VFileLookup *obj;
+    if(M2C_FIELD(arg0,VFileLookup **,0x1C)) {
+        obj=M2C_FIELD(arg0,VFileLookup **,0x1C);
+        result=obj->lookup();
         if(result) return result;
     }
-    obj=M2C_FIELD(arg0,void **,0x10);
-    result=((s32 (*)(void *,u32))M2C_FIELD(M2C_FIELD(obj,void **,0),void **,0x10))(obj,arg1);
+    obj=M2C_FIELD(arg0,VFileLookup **,0x10);
+    result=obj->lookupId(arg1);
     if(result) return result;
     table=M2C_FIELD(arg0,u32 **,0x18);
     if(!table) result=0;
@@ -1703,16 +1704,16 @@ s32 fn_802A52E0(void *arg0,s32 arg1) {
     for(i=0;i<file[3];i++) {
         if(fn_802A26F0(M2C_FIELD(arg0,void **,0x10),arg1,i,entry)) {
             table=M2C_FIELD(arg0,u32 **,0x14);
+            index=entry[0];
             if(!table) base=0;
-            else if(entry[0]>=table[0]) base=0;
-            else base=table[entry[0]*2+2];
-            if(base && fn_802A26C0(M2C_FIELD(arg0,void **,0x10),entry[0],entry[1],info)) return base+info[3];
+            else if(index>=table[0]) base=0;
+            else base=table[index*2+2];
+            if(base && fn_802A26C0(M2C_FIELD(arg0,void **,0x10),index,entry[1],info)) return base+info[3];
         }
     }
     return 0;
 }
-
-#pragma dont_inline on
+#pragma cplusplus reset
 void fn_802A5470(arg0, arg1, arg2, arg3, arg4)
 s32 arg0;
 s32 arg1;
@@ -2261,23 +2262,24 @@ void fn_802A7210(void) {
 s32 fn_802A7230(s32 arg0, void *arg1) {
 M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
 M2C_UNK fn_802B1930(s32,s32*,s32); void fn_80299BB0(void *,s32);
-s32 spC; s32 sp8; s32 priority; void *obj; s32 a,b; u8 *p;
+s32 spC; s32 sp8; s32 priority; u8 *obj;  s32 a,b; s32 sum;
 fn_803519D0(fn_802A7B20()+0x354);
 priority=GetPriority(arg1);
 if(M2C_FIELD(arg0,s32*,0x24)==0) {fn_80351AB0(fn_802A7B20()+0x354);return 0;}
 while(M2C_FIELD(arg0,s32*,0)>=M2C_FIELD(arg0,s32*,0x24)) {
-obj=(void*)(M2C_FIELD(arg0,s32*,0x10)-0x100);
+obj=(u8*)(M2C_FIELD(arg0,s32*,0x10)-0x100);
 if(!obj) {fn_80351AB0(fn_802A7B20()+0x354);return 0;}
 if(priority<GetPriority(obj)) {fn_80351AB0(fn_802A7B20()+0x354);return 0;}
 ((TaskObj*)obj)->update();
 }
 spC=arg0+4; fn_802B1930(arg0,&spC,(s32)arg1+0xF8);
 fn_803519D0(fn_802A7B20()+0x354);
-for(p=M2C_FIELD(arg0,u8**,0x10);p!=(u8*)arg0+0x10;p=M2C_FIELD(p,u8**,0)) {
-a=GetPriority((void*)(p-0x100)); b=GetPriority(arg1);
+for(obj=M2C_FIELD(arg0,u8**,0x10);obj!=(u8*)arg0+0x10;obj=M2C_FIELD(obj,u8**,0)) {
+sum=M2C_FIELD(obj,u8*,-0x68)+M2C_FIELD(obj,s32*,-0xB0); a=sum>127?127:(sum<0?0:sum);
+sum=M2C_FIELD(arg1,u8*,0x98)+M2C_FIELD(arg1,s32*,0x50); b=sum>127?127:(sum<0?0:sum);
 if(b<a) break;
 }
-sp8=(s32)p; fn_802B1930(arg0+0xC,&sp8,(s32)arg1+0x100);
+sp8=(s32)obj; fn_802B1930(arg0+0xC,&sp8,(s32)arg1+0x100);
 fn_80351AB0(fn_802A7B20()+0x354);
 fn_80299BB0(arg1,arg0);
 fn_80351AB0(fn_802A7B20()+0x354);
