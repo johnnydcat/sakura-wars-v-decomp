@@ -14499,9 +14499,9 @@ void fn_8012BFE0(s32 arg0) {
     fn_8012BF68(arg0 - 0x34);
 }
 
-void fn_8012BFE8(s32 arg0) {
+void fn_8012BFE8(s32 arg0, s32 arg1) {
     void fn_8012BE40();
-    fn_8012BE40(arg0 - 0x34);
+    fn_8012BE40(arg0 - 0x34, arg1);
 }
 
 void fn_8012BFF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
