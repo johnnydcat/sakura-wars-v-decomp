@@ -3298,6 +3298,13 @@ s32 ICFlashInvalidate(void) {
     return M2C_ERROR(/* unknown instruction: mfspr $r3, HID0 */) | 0x800;
 }
 
+f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
+if (M2C_FIELD(context,u16*,0x1A2)&1) {
+value=M2C_FIELD(context,f64*,0x98);
+}
+return value;
+}
+
 void OSSaveFPUContext(s32 arg0, s32 arg1) {
     M2C_UNK __OSSaveFPUContext(s32, s32, s32);
 
@@ -3397,6 +3404,63 @@ M2C_UNK __OSLaunchMenu(void) {
     }
 end:
     return;
+}
+
+void fn_8034EB40(s16 arg0, s16 arg1) {
+    typedef struct VIConfig8034EB40 {
+        s32 unk0;
+        s16 unk4;
+        s16 unk6;
+        s16 unk8;
+        s16 unkA;
+        s16 unkC;
+        s16 unkE;
+        s16 unk10;
+        s32 unk14;
+    } VIConfig8034EB40;
+    u32 VIGetTvFormat();
+    void fn_802BBA30(void *);
+    void fn_802BC100(s32, s32, s32, s32);
+    VIConfig8034EB40 cfg;
+
+    cfg.unk4 = arg0;
+    cfg.unk6 = 0x1E0;
+    cfg.unk8 = arg1;
+    cfg.unkA = 0x28;
+    cfg.unkE = 0x280;
+    cfg.unk10 = arg1;
+    switch (VIGetTvFormat()) {
+    case 0:
+    case 2:
+        if (*(volatile u16 *)0xCC00206C & 1) {
+            cfg.unk0 = 2;
+            cfg.unkC = 0;
+            cfg.unk14 = 0;
+        } else {
+            cfg.unk0 = 0;
+            cfg.unkC = 0;
+            cfg.unk14 = 1;
+        }
+        break;
+    case 5:
+        if (*(volatile u16 *)0xCC00206C & 1) {
+            cfg.unk0 = 0x16;
+            cfg.unkC = 0;
+            cfg.unk14 = 0;
+        } else {
+            cfg.unk0 = 0x14;
+            cfg.unkC = 0;
+            cfg.unk14 = 1;
+        }
+        break;
+    case 1:
+        cfg.unk0 = 4;
+        cfg.unkC = 0x2F;
+        cfg.unk14 = 1;
+        break;
+    }
+    fn_802BBA30(&cfg);
+    fn_802BC100(0, 0, 0x280, 0x1E0);
 }
 
 u16 fn_8034F730(void) {
@@ -5508,8 +5572,8 @@ s32 SCReloadConfFileAsync(void *buf, u32 size, void *callback) {
     ctrl->unk15A = 0;
     ctrl->unk17C[0] = 0;
     ctrl->unk17C[1] = 0;
-    M2C_FIELD(ctrl, const char **, 0x164) = ConfFileName_803D86F0;
-    M2C_FIELD(ctrl, const char **, 0x168) = ProductInfoFileName_803D8708;
+    ctrl->unk164[0] = ConfFileName_803D86F0;
+    ctrl->unk164[1] = ProductInfoFileName_803D8708;
     ctrl->unk16C[0] = (s32) buf;
     ctrl->unk16C[1] = 0x80003800;
     ctrl->unk174[0] = 0x4000;
@@ -5522,7 +5586,7 @@ s32 SCReloadConfFileAsync(void *buf, u32 size, void *callback) {
     ItemIDOffsetTblOffset_80570818 = 0;
     ItemNumTotal_80570810 = 0;
     ItemRestSize_8057080C = 0;
-    return NANDPrivateOpenAsync(M2C_FIELD(ctrl, s32 *, 0x164 + ctrl->unk15A * 4), (s32) ctrl->unk8, 1, (s32) OpenCallbackFromReload, ctrl->unk94);
+    return NANDPrivateOpenAsync((s32) ctrl->unk164[ctrl->unk15A], (s32) ctrl->unk8, 1, (s32) OpenCallbackFromReload, ctrl->unk94);
 }
 
 void OpenCallbackFromReload(s32 arg0) {
