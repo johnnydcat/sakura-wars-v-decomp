@@ -1482,8 +1482,9 @@ void fn_80341680(void) {
     lbl_80570658 = 0;
 }
 
-#pragma inline_depth 2
-#pragma global_optimizer off
+#pragma push
+#pragma inline_depth(2)
+#pragma global_optimizer on
 void *fn_80341690(void *arg0, u32 arg1) {
  s32 fn_80342910(void *,s32);
  void *node=NULL;
@@ -1497,8 +1498,7 @@ void *fn_80341690(void *arg0, u32 arg1) {
  }
  return NULL;
 }
-#pragma global_optimizer reset
-#pragma inline_depth reset
+#pragma pop
 s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80341B00(void *, void *, u32, u32, s32);
     struct {
@@ -3604,6 +3604,41 @@ s32 ICFlashInvalidate(void) {
     return M2C_ERROR(/* unknown instruction: mfspr $r3, HID0 */) | 0x800;
 }
 
+void DMAErrorHandler(u16 error, void *context, ...) {
+    extern char lbl_80427ED8[];
+    void OSReport(const char *, ...);
+    u32 PPCMfhid2(void);
+    void PPCMthid2(u32);
+    void OSDumpContext(void *);
+    void PPCHalt(void);
+    char *msg = lbl_80427ED8;
+    u32 hid2;
+
+    hid2 = PPCMfhid2();
+    OSReport(msg + 0x30);
+    OSReport(msg + 0x48, hid2, M2C_FIELD(context, u32 *, 0x19c));
+    if (!(hid2 & 0xF00000) || !(M2C_FIELD(context, u32 *, 0x19c) & 0x200000)) {
+        OSReport(msg + 0x68);
+        OSDumpContext(context);
+        PPCHalt();
+    }
+    OSReport(msg + 0x98);
+    OSReport(msg + 0xD4);
+    if (hid2 & 0x800000) {
+        OSReport(msg + 0x10C);
+    }
+    if (hid2 & 0x400000) {
+        OSReport(msg + 0x14C);
+    }
+    if (hid2 & 0x200000) {
+        OSReport(msg + 0x178);
+    }
+    if (hid2 & 0x100000) {
+        OSReport(msg + 0x198);
+    }
+    PPCMthid2(hid2);
+}
+
 f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
 if (M2C_FIELD(context,u16*,0x1A2)&1) {
 value=M2C_FIELD(context,f64*,0x98);
@@ -3668,6 +3703,25 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  }
  PPCHalt();
 }
+
+s32 fn_8034D3B0(s8 *dst, s8 *src) {
+s32 i, value;
+if(src != NULL) {
+while(src[0] != 0 || src[1] != 0) {
+for(i=0;i<4;i++) {
+value=(*src & ((i&1) ? 0x0F : 0xF0)) >> (u8)((i&1) ? 0 : 4);
+if(value>=0 && value<10) *dst=value+0x30;
+else if(value>=10 && value<16) *dst=value+0x57;
+else return 0;
+dst++;
+if(i&1) src++;
+}
+}
+*dst=0; return 1;
+}
+return 0;
+}
+
 #pragma pop
 void fn_8034D6E0(void (*entry)(void)) {
     ICFlashInvalidate();
@@ -3927,6 +3981,20 @@ M2C_UNK fn_8034FC30(s32 encode, const u8 *string, void **pfont, s32 *pglyph) {
     *pfont = font;
     *pglyph = fn_8034F440(encode, code);
     return (s32) string;
+}
+
+M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
+extern void *lbl_80570730;
+void *font; s32 glyph; s32 sheet, rem, row; M2C_UNK result;
+result = ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
+sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
+*arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
+rem = glyph - sheet*M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C);
+row = rem / M2C_FIELD(font,u16*,0x1A);
+*arg2 = (rem % M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x10);
+*arg3 = row*M2C_FIELD(font,u16*,0x12);
+if(arg4) *arg4 = *((u8*)font+M2C_FIELD(font,u16*,0x22)+glyph);
+return result;
 }
 
 s32 __OSSetInterruptHandler(s32 arg0, s32 arg1) {
@@ -4681,7 +4749,7 @@ void OSResetSystem(void) {
     OSPanic("OSReset.c", 0x4A1, "OSResetSystem() is obsoleted. It doesn't work any longer.\n");
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_80352670(void) {
 s32 EXIDeselect(M2C_UNK);
 s32 EXIImm(M2C_UNK, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -4707,8 +4775,11 @@ error|=!EXIDeselect(0);
 EXIUnlock(0);
 success=!error;
 }
-M2C_FIELD(Scb_804EE300,s32 *,0x4C)=success;
-if(success) M2C_FIELD(Scb_804EE300,s32 *,0x40)=64;
+{
+u8 *scb=Scb_804EE300;
+M2C_FIELD(scb,s32 *,0x4C)=success;
+if(success) M2C_FIELD(scb,s32 *,0x40)=64;
+}
 }
 #pragma global_optimizer reset
 s32 __OSSyncSram(void) {
@@ -6274,14 +6345,15 @@ extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808;
 SCControl *ctrl=(SCControl *)Control_804EF140;
 u8 *buf;
+SCControl *end;
 u8 status;
-u8 index;
+u32 index;
 again:
 index=ctrl->unk15A+1;
 ctrl->unk15A=index;
-if(index < 2) {
+if((u8)index < 2) {
 ctrl->unk159=0;
-if (NANDPrivateOpenAsync((s32)ctrl->unk164[index],(s32)ctrl->unk8,1,(s32)OpenCallbackFromReload,ctrl->unk94)==0) return;
+if (NANDPrivateOpenAsync((s32)ctrl->unk164[(u8)index],(s32)ctrl->unk8,1,(s32)OpenCallbackFromReload,ctrl->unk94)==0) return;
 goto again;
 }
 if (ctrl->unk160 == 0) { status=3; } else {
@@ -6294,10 +6366,10 @@ ctrl->unk17C[0]=ctrl->unk174[0];
 status=3;
 }
 *(u8 *)0x800038FF=0;
-ctrl=(SCControl *)Control_804EF140;
-if (M2C_FIELD(ctrl,void **,0x15C)) {
-((void (*)(s32))M2C_FIELD(ctrl,void **,0x15C))(ctrl->unk160);
-M2C_FIELD(ctrl,void **,0x15C)=0;
+end=(SCControl *)Control_804EF140;
+if (M2C_FIELD(end,void **,0x15C)) {
+((void (*)(s32))M2C_FIELD(end,void **,0x15C))(end->unk160);
+M2C_FIELD(end,void **,0x15C)=0;
 }
 BgJobStatus_80570808=status;
 }
