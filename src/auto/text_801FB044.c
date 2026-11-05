@@ -124,6 +124,19 @@ s32 fn_801FC2E4(void *arg0, s32 arg1) {
     return lbl_80409CE8[arg1];
 }
 
+s32 fn_801FC2F8(void *arg0, s32 arg1) {
+ s32 fn_8036FEC8(s32,M2C_UNK,M2C_UNK);
+ s32 sp18,sp14,sp10,spC,sp8; u32 value;
+ switch(M2C_FIELD(arg0,s32*,0xA4)) {
+ case 0: sp18=0x574D4141; value=__lwbrx(&sp18,0); return fn_8036FEC8(arg1,0,value);
+ case 1: sp14=0x574D4142; value=__lwbrx(&sp14,0); return fn_8036FEC8(arg1,0,value);
+ case 2: sp10=0x574D4143; value=__lwbrx(&sp10,0); return fn_8036FEC8(arg1,0,value);
+ case 3: spC=0x574D4144; value=__lwbrx(&spC,0); return fn_8036FEC8(arg1,0,value);
+ case 4: sp8=0x574D4145; value=__lwbrx(&sp8,0); return fn_8036FEC8(arg1,0,value);
+ default: return 0;
+ }
+}
+
 void *fn_801FC3FC(void *arg0, void *arg1) {
     void fn_800177E8(void *);
     void fn_8037F988(s32, s32, s32);
