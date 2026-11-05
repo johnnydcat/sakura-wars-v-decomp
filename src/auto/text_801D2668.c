@@ -347,27 +347,27 @@ void fn_801D31A4(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     }
 }
 
-#pragma push
-#pragma auto_inline off
-#pragma use_lmw_stmw on
-s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
+#pragma cplusplus on
+extern "C" s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  void fn_800943B0(void *,s32,s32 *);
  s32 id;
  s32 i;
  u8 *table;
- u8 *p;
+ s32 kind=arg2;
+ void *self=arg0;
  u8 *entry;
+ u8 *p;
  u32 offset,a,b;
- fn_801D30B4(arg0,arg2,-1);
+ fn_801D30B4(self,kind,-1);
  if(M2C_FIELD(arg1,u32 *,0)!=0x41504943) return 0;
  offset=M2C_FIELD(arg1,u32 *,8);
  table=(u8 *)arg1+BSWAP32(offset);
  p=table+M2C_FIELD(table,u32 *,0);
  for(i=0;i<M2C_FIELD(table,s32 *,4);i++) {
  entry=table+i;
- fn_801D2874(arg0,arg2,entry[8],(s32 *)p);
- if(arg2==0) {
- id=entry[8]; fn_800943B0(arg0,0x100D1001,&id);
+ fn_801D2874(self,kind,entry[8],(s32 *)p);
+ if(kind==0) {
+ id=entry[8]; fn_800943B0(self,0x100D1001,&id);
  }
  a=M2C_FIELD(p,u32 *,4);
  b=M2C_FIELD(p,u32 *,8);
@@ -375,8 +375,7 @@ s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  }
  return 1;
 }
-#pragma use_lmw_stmw reset
-#pragma pop
+#pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
 
@@ -426,6 +425,36 @@ void fn_801D3668(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+#pragma push
+#pragma inline_depth(0)
+void fn_801D3900(void *arg0) {
+ void *fn_80095D1C(s32);
+ void fn_8009429C(void *,s32 *);
+ void fn_80094E5C(void *,s32,s32 *);
+ s32 sp10,spC,sp8;
+ s32 id; s32 *data;
+ id=M2C_FIELD(arg0,s32*,0x38);
+ fn_80095D1C(0x105);
+ switch(M2C_FIELD(arg0,s32*,0x58)) {
+ case -1:
+ failed:
+ M2C_FIELD(arg0,s32*,0x58)=-1;
+ fn_801D3028(arg0);
+ sp10=-1; fn_8009429C(arg0,&sp10); break;
+ case 0:
+ if(!(M2C_FIELD(arg0,u32*,4)&0x8000)) fn_801D2F90(arg0);
+ data=fn_801D2958(arg0,M2C_FIELD(arg0,u32*,0x3C),M2C_FIELD(arg0,s32*,0x40));
+ fn_801D2874(arg0,0,M2C_FIELD(arg0,s32*,0x38),data);
+ if(data==NULL) goto failed;
+ spC=id; fn_80094E5C(arg0,0x100D1001,&spC);
+ M2C_FIELD(arg0,s32*,0x58)++;
+ break;
+ case 1:
+ fn_801D3028(arg0);
+ sp8=0; fn_8009429C(arg0,&sp8); break;
+ }
+}
+#pragma pop
 void fn_801D400C(void) {
     s32 i;
 
