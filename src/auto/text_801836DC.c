@@ -4534,7 +4534,7 @@ void fn_8019D298(void *arg0) {
     void fn_8019D3C4(void *);
     M2C_UNK fn_8016F398(s32);
     void fn_8019D67C(void *);
-    M2C_UNK fn_801C1FEC(s32);
+    void fn_801C1FEC(s32);
 
     if (fn_80188764() != 0) {
         fn_8019D3C4(arg0);
