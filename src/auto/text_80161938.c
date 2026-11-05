@@ -165,7 +165,6 @@ void fn_80161940(s32 arg0) {
     fn_80160178(arg0 - 0x34);
 }
 
-#pragma global_optimizer off
 void *fn_80161948(void *arg0) {
  void fn_8014B41C(void*);M2C_UNK fn_8037EEDC(s32,s32,s32);
  void *fn_8001787C(s32);void *fn_80147DFC(void*,void*,void*);
@@ -220,7 +219,6 @@ void *fn_80161948(void *arg0) {
  fn_8000ED4C(lbl_803C0790+0x22);
  return arg0;
 }
-#pragma global_optimizer reset
 
 #pragma dont_inline on
 void *fn_80161BC0(void *arg0, s32 arg1) {
