@@ -1569,7 +1569,7 @@ void fn_8009D7EC(void) {
 
 s32 fn_8009D7F0(s32 arg0, ScrKey *arg1, s32 arg2) {
     M2C_UNK fn_8009D0A4(s32, ScrKey *);
-    s32 fn_8009D604(s32, u16, s32, M2C_UNK);
+    s32 fn_8009D604(s32, s32, s32, M2C_UNK);
     u64 fn_803ADAB8(ScrKey *, const char *);
     extern const char lbl_803B8AD8[];
     u64 hash;
