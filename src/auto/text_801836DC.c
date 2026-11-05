@@ -6289,9 +6289,8 @@ M2C_FIELD(obj,s32*,8)=count;
 if(count==0) fn_8037D0E8(obj,0);
 }
 }
-value |= 1 << arg1;
+b.value.i=value | (1 << arg1);
 b.obj=NULL;
-b.value.i=value;
 b.type=0;
 fn_800A6BDC(0,arg0,&b);
 if(&b.obj!=NULL) {
