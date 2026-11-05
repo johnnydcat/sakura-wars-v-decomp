@@ -8,15 +8,6 @@ s32 fn_801CC084(s32);
 static inline BOOL IsTypeCategory(s32 type, s32 category) {
     return fn_801CC084(type) == category;
 }
-static inline BOOL IsType74Or75(s32 type) {
-    if (type == 0x74) {
-        return TRUE;
-    }
-    if (type == 0x75) {
-        return TRUE;
-    }
-    return FALSE;
-}
 
 typedef struct { s32 v[4]; } Vec4i_ED64;
 typedef struct { f32 v[4]; } Vec4f_ED64;
@@ -936,7 +927,6 @@ void fn_800F07E4(void *arg0) {
     void *obj;
     u32 count;
     void **list;
-    const f32 *arr;
     u32 i;
     void *actor;
     u32 j;
@@ -966,9 +956,8 @@ void fn_800F07E4(void *arg0) {
                     lbl_803BC278[M2C_FIELD(arg0, s32 *, 0x60)] + lbl_805723AC * height, distance, lbl_805723B0);
             } else {
                 height = lbl_805723AC * height;
-                arr = lbl_803BC288;
                 for (j = 0; j < 6; j++) {
-                    y = arr[j] + height;
+                    y = lbl_803BC288[j] + height;
                     if (j == 0) {
                         fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
                             y, distance, lbl_805723B0);
@@ -17213,7 +17202,6 @@ void *fn_8011A4D4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
     extern const f32 lbl_805728D8;
     extern const f32 lbl_805728DC;
     Vec4f_ED64 sp38, sp28, sp18, sp8;
-    f32 one;
 
     fn_800177E8(arg0);
     fn_8019A248((s32)arg0 + 0x34, arg1 ? arg1 + 0x34 : arg1);
@@ -17223,9 +17211,8 @@ void *fn_8011A4D4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
     M2C_FIELD(arg0, void **, 0x4C) = arg2;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     fn_8039E28C((char *)arg0 + 0x54);
-    one = lbl_805728D0;
     M2C_FIELD(arg0, s32 *, 0x84) = arg5;
-    M2C_FIELD(arg0, f32 *, 0x8C) = one;
+    M2C_FIELD(arg0, f32 *, 0x8C) = lbl_805728D0;
     M2C_FIELD(arg0, f32 *, 0x9C) = lbl_805728D4;
     M2C_FIELD(arg0, f32 *, 0x90) = lbl_805728D8;
     M2C_FIELD(arg0, f32 *, 0x94) = lbl_805728D8;
@@ -17233,7 +17220,7 @@ void *fn_8011A4D4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
     M2C_FIELD(arg0, f32 *, 0xA8) = lbl_805728D4;
     M2C_FIELD(arg0, f32 *, 0xA4) = lbl_805728D4;
     M2C_FIELD(arg0, f32 *, 0xA0) = lbl_805728D4;
-    M2C_FIELD(arg0, f32 *, 0xAC) = one;
+    M2C_FIELD(arg0, f32 *, 0xAC) = lbl_805728D0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;
     M2C_FIELD(arg0, s32 *, 0xB0) = 0;
@@ -17243,7 +17230,6 @@ void *fn_8011A4D4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
     sp28 = sp18;
     fn_803A12B0(&sp8, &sp28, lbl_805728DC);
     sp38 = sp8;
-    one = lbl_805728D0;
     M2C_FIELD(arg0, f32 *, 0xC0) = sp38.v[0];
     M2C_FIELD(arg0, f32 *, 0xC4) = sp38.v[1];
     M2C_FIELD(arg0, f32 *, 0xC8) = sp38.v[2];
@@ -17251,11 +17237,11 @@ void *fn_8011A4D4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
     M2C_FIELD(arg0, f32 *, 0xD8) = lbl_805728D4;
     M2C_FIELD(arg0, f32 *, 0xD4) = lbl_805728D4;
     M2C_FIELD(arg0, f32 *, 0xD0) = lbl_805728D4;
-    M2C_FIELD(arg0, f32 *, 0xDC) = one;
+    M2C_FIELD(arg0, f32 *, 0xDC) = lbl_805728D0;
     M2C_FIELD(arg0, f32 *, 0xE8) = lbl_805728D4;
     M2C_FIELD(arg0, f32 *, 0xE4) = lbl_805728D4;
     M2C_FIELD(arg0, f32 *, 0xE0) = lbl_805728D4;
-    M2C_FIELD(arg0, f32 *, 0xEC) = one;
+    M2C_FIELD(arg0, f32 *, 0xEC) = lbl_805728D0;
     M2C_FIELD(arg0, s32 *, 0xF0) = arg3;
     M2C_FIELD(arg0, s32 *, 0xF4) = arg4;
     M2C_FIELD(arg0, s32 *, 0xF8) = -1;
@@ -22207,6 +22193,7 @@ void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *data;
     Vec4f *v;
     Vec4f *d;
+    f32 *p;
     s32 id;
     f32 ang;
     f32 lo;
@@ -22229,10 +22216,13 @@ void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
     } else if (id == 0x2722) {
         data = M2C_FIELD(lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, u8 **, 0x8C) : NULL, u8 **, 0x50);
-        v = (Vec4f *)fn_8012CF70_pos(data);
-        d = (Vec4f *)((u8 *)arg0 + 0x8C);
-        d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
-        v = (Vec4f *)fn_8012CF70_rot(data);
+        p = fn_8012CF70_pos(data);
+        M2C_FIELD(arg0, f32 *, 0x8C) = p[0];
+        M2C_FIELD(arg0, f32 *, 0x90) = p[1];
+        M2C_FIELD(arg0, f32 *, 0x94) = p[2];
+        M2C_FIELD(arg0, f32 *, 0x98) = p[3];
+        data = (u8 *)fn_8012CF70_rot(data);
+        v = (Vec4f *)data;
         d = (Vec4f *)((u8 *)arg0 + 0xAC);
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
         v = (Vec4f *)((u8 *)arg0 + 0x8C);
