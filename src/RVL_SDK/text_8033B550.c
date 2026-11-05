@@ -682,6 +682,50 @@ s32 strnlen(const u8 *s, s32 n) {
     return p - s;
 }
 
+void IPCInterruptHandler(s32 arg0, s32 arg1) {
+#pragma dont_inline on
+    void fn_8033B670(s32,s32);
+    void fn_8033D5C0(void);
+    M2C_UNK fn_803545C0(M2C_UNK*);
+    extern s32 __mailboxAck_8056F810;
+    extern s32 lbl_80570638;
+    extern u8 *lbl_8057063C;
+    extern u32 __responses_804E7FC0[];
+    s32 ack;
+    s32 empty;
+    u8 *req;
+    if ((IPCReadReg(1)&0x14)==0x14) fn_8033B670(arg0,arg1);
+    if ((IPCReadReg(1)&0x22)==0x22) {
+        IPCWriteReg(1,(IPCReadReg(1)&0x30)|2);
+        *(volatile u32*)0xCD000030=0x40000000;
+        ack=__mailboxAck_8056F810;
+        if(ack<1) { ++ack; __mailboxAck_8056F810=ack; fn_8033D5C0(); }
+        if(ack>0) {
+            if(lbl_80570638) {
+                M2C_FIELD(lbl_8057063C,s32*,4)=0;
+                lbl_80570638=0;
+                fn_803545C0((M2C_UNK*)(lbl_8057063C+0x2C));
+                IPCWriteReg(1,(IPCReadReg(1)&0x30)|8);
+            }
+            if(__responses_804E7FC0[1]<__responses_804E7FC0[0])
+                empty=__responses_804E7FC0[1]-__responses_804E7FC0[0];
+            else empty=__responses_804E7FC0[0]==__responses_804E7FC0[1];
+            if(!empty) {
+                req=(u8*)__responses_804E7FC0[4+__responses_804E7FC0[2]];
+                if(req) {
+                    if(M2C_FIELD(req,s32*,0x28)) --__mailboxAck_8056F810;
+                    IPCWriteReg(0,(u32)req+0x80000000);
+                    ++__responses_804E7FC0[0];
+                    __responses_804E7FC0[2]=(__responses_804E7FC0[2]+1)&15;
+                    --__mailboxAck_8056F810;
+                    IPCWriteReg(1,(IPCReadReg(1)&0x30)|1);
+                }
+            }
+        }
+    }
+#pragma dont_inline reset
+}
+
 s32 IPCCltInit(void) {
     s32 iosCreateHeap(s32, M2C_UNK);
     void IPCiProfInit(void);
@@ -1482,7 +1526,7 @@ void fn_8033DB60(void *arg0) {
     extern f32 lbl_805754A8, lbl_805754C0, lbl_805754B4, lbl_8056F834, lbl_8056F83C;
     extern u16 lbl_8056F840;
     f64 fn_802247DC(f32);
-    f32 len, nx, nz, w, c, s, x, y;
+    f32 len, nx, nz, c, s, x, y;
 
     len = fn_802247DC(M2C_FIELD(arg0, f32 *, 0x4d8) * M2C_FIELD(arg0, f32 *, 0x4d8) +
                       M2C_FIELD(arg0, f32 *, 0x4dc) * M2C_FIELD(arg0, f32 *, 0x4dc));
@@ -1494,11 +1538,12 @@ void fn_8033DB60(void *arg0) {
     if (len > lbl_805754B4) {
         len = lbl_805754C0 - len;
     }
-    w = len * (len * lbl_8056F834);
-    c = M2C_FIELD(arg0, f32 *, 0x4ec) + w * ((M2C_FIELD(arg0, f32 *, 0xd4) * nx +
-        M2C_FIELD(arg0, f32 *, 0xd8) * nz) - M2C_FIELD(arg0, f32 *, 0x4ec));
-    s = M2C_FIELD(arg0, f32 *, 0x4f0) + w * ((M2C_FIELD(arg0, f32 *, 0xd8) * nx -
-        M2C_FIELD(arg0, f32 *, 0xd4) * nz) - M2C_FIELD(arg0, f32 *, 0x4f0));
+    c = M2C_FIELD(arg0, f32 *, 0x4ec) + (len * (len * lbl_8056F834)) *
+        ((M2C_FIELD(arg0, f32 *, 0xd4) * nx + M2C_FIELD(arg0, f32 *, 0xd8) * nz) -
+         M2C_FIELD(arg0, f32 *, 0x4ec));
+    s = M2C_FIELD(arg0, f32 *, 0x4f0) + (len * (len * lbl_8056F834)) *
+        ((M2C_FIELD(arg0, f32 *, 0xd8) * nx - M2C_FIELD(arg0, f32 *, 0xd4) * nz) -
+         M2C_FIELD(arg0, f32 *, 0x4f0));
     len = fn_802247DC(c * c + s * s);
     if (lbl_805754A8 == len) {
         return;
@@ -4428,6 +4473,33 @@ s32 fn_8034F440(u32 arg0, u16 arg1) {
     }
     return 0;
 }
+
+void fn_8034F580(u8 *src, u8 *dst) {
+u32 *mask=(u32*)(src+16);
+u8 *data=src+M2C_FIELD(src,u32*,12);
+s32 size=M2C_FIELD(src,s32*,4);
+s32 link=M2C_FIELD(src,s32*,8);
+s32 out=0;
+s32 bits=0;
+u32 flags;
+do {
+if(bits==0) { flags=*mask++; bits=32; }
+if(flags & 0x80000000) dst[out++]=*data++;
+else {
+s32 pair=(src[link]<<8)|src[link+1];
+s32 count=pair>>12;
+s32 from=out-(pair&0xfff);
+s32 i;
+link+=2;
+if(count==0) count=*data++ +18;
+else count+=2;
+for(i=0;i<count;i++) dst[out++]=dst[from++ -1];
+}
+flags<<=1;
+bits--;
+} while(out<size);
+}
+
 #pragma pop
 u16 fn_8034F730(void) {
     extern M2C_UNK fn_8034FC30();
@@ -5873,7 +5945,7 @@ void fn_80354900(u64 ticks) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void OSSetAlarm(void *, u64, void *);
-    void fn_80354340(s32);
+    s32 fn_80354340(s32);
     void fn_8034B0C0(void *);
     void fn_80354880(void *);
     u8 alarm[0x30];
@@ -6778,7 +6850,7 @@ s32 fn_80356B90(void) {
 #pragma dont_inline on
 void __OSPlayTimeAlarmExpired(void) {
     extern void (*__OSExpireCallback)(void);
-    void fn_80354340(s32);
+    s32 fn_80354340(s32);
     void fn_803525C0(void);
     s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
     void fn_803540A0(void *);
@@ -7107,6 +7179,7 @@ s32 fn_80357C40(void *input, u8 *arg1) {
  return item->dataLength!=0;
 }
 
+#pragma global_optimizer off
 void fn_80357DC0(u32 arg0) {
  void *memmove(void*,const void*,u32);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
@@ -7131,10 +7204,11 @@ void fn_80357DC0(u32 arg0) {
  item=(u16*)(base+offset);
  first=(u16*)(base+6);
  last=first+ItemNumTotal_80570810;
- size=item[1]-item[0]+2;
- end=*last;
  p=item;
- memmove(item,++p,item[0]-(offset+2));
+ v=*p++;
+ size=*p-v+2;
+ end=*last;
+ memmove(item,p,v-(offset+2));
  for(p=last-1;p>=first;--p) {
  if(p<item) *p-=2; else *p-=size;
  }
@@ -7153,7 +7227,7 @@ void fn_80357DC0(u32 arg0) {
  }
  }
 }
-
+#pragma global_optimizer reset
 M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
