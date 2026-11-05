@@ -6265,40 +6265,9 @@ s32 fn_801A23B4(s32 arg0, s32 arg1) {
     return fn_80200808(arg0, arg1);
 }
 
-M2C_UNK fn_801A23DC(s32 arg0,s32 arg1) {
-M2C_UNK fn_800A6B68(void*,s32,s32);
-M2C_UNK fn_800A6BDC(s32,s32,void*);
-M2C_UNK fn_8037D0E8(void*,M2C_UNK);
-Variant a,b;
-s32 value,count;
-void *obj;
-fn_800A6B68(&a,0,arg0);
-if(a.type==0) value=a.value.i;
-else if(a.type==1) value=(s32)a.value.f;
-else value=0;
-if(&a.obj!=NULL) {
-obj=a.obj;
-if(obj) {
-count=M2C_FIELD(obj,s32*,8)-1;
-M2C_FIELD(obj,s32*,8)=count;
-if(count==0) fn_8037D0E8(obj,0);
-}
-}
-b.obj=NULL;
-b.value.i=value | (1<<arg1);
-b.type=0;
-fn_800A6BDC(0,arg0,&b);
-if(&b.obj!=NULL) {
-obj=b.obj;
-if(obj) {
-count=M2C_FIELD(obj,s32*,8)-1;
-M2C_FIELD(obj,s32*,8)=count;
-if(count==0) fn_8037D0E8(obj,0);
-}
-}
-}
 
-M2C_UNK fn_801A24E0(s32 arg0,s32 arg1) {
+
+void fn_801A24E0(s32 arg0,s32 arg1) {
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_800A6BDC(s32,s32,void *);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
@@ -7301,18 +7270,21 @@ s32 fn_801A789C(void *arg0) {
 #pragma global_optimizer off
 s32 fn_801A7A0C(void *arg0) {
 s32 fn_801C0B18(const void*); extern void *lbl_8056FFBC;
-s16 rem, limit, step, adjust;
+s16 adjust, rem, limit, count, step;
+s32 index;
 if(!(M2C_FIELD(arg0,u32*,0xA8)&1)) return 0;
 if(M2C_FIELD(lbl_8056FFBC,s32*,0x10)!=0) return 0;
 if(!(M2C_FIELD(arg0,u32*,0x60)&0x20)) return 0;
 if(M2C_FIELD(arg0,u32*,0xA4)&4) return 0;
-if(M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8**,0x50)+fn_801C0B18(arg0)*16,s16*,0x222)<=0) return 0;
+index=fn_801C0B18(arg0);
+if(M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8**,0x50)+index*16,s16*,0x222)<=0) return 0;
 limit=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8**,0x50)+fn_801C0B18(arg0)*16,s16*,0x222);
 step=M2C_FIELD(arg0,s16*,0x7E);
 adjust=step;
-rem=M2C_FIELD(arg0,s16*,0x7C)%step;
+count=M2C_FIELD(arg0,s16*,0x7C);
+rem=count%step;
 if(rem!=0) adjust=rem;
-if((s16)(M2C_FIELD(arg0,s16*,0x7C)+(step-adjust))<limit) return 0;
+if((s16)(count+(step-adjust))<limit) return 0;
 return 1;
 }
 #pragma pop
