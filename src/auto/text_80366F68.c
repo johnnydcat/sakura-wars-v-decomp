@@ -5311,12 +5311,12 @@ void fn_803730B8(s32 arg0) {
 
 #pragma push
 #pragma dont_inline on
-s32 fn_803730C8(void *arg0,void *arg1,s32 arg2){
+s32 fn_803730C8(void *arg0,void *arg1,s32 arg2,s32 arg3){
 extern void *lbl_80570A44,*lbl_80570A48;
 extern f32 lbl_80570A38,lbl_80570A3C,lbl_8050D920[6];
 extern s32 lbl_80570A40;
 extern const f32 lbl_8057578C;
-s32 fn_8039FE3C(s32,void*,void*);
+s32 fn_8039FE3C(s32,void*,void*,s32);
 s32 fn_803983B8(void*);
 s32 fn_803983C0(void*);
 f32 fn_80381588(u32);
@@ -5327,7 +5327,7 @@ M2C_UNK fn_802158B4();
 f32 saved[6];
 u32 width,height;
 u8 *state=lbl_8050D7E0;
-if(!fn_8039FE3C(M2C_FIELD(state,s32*,0x74),(u8*)M2C_FIELD(arg0,void**,0x3C)+0x68,(u8*)M2C_FIELD(arg1,void**,0x3C)+0x68))return 0;
+if(!fn_8039FE3C(M2C_FIELD(state,s32*,0x74),(u8*)M2C_FIELD(arg0,void**,0x3C)+0x68,(u8*)M2C_FIELD(arg1,void**,0x3C)+0x68,arg3))return 0;
 lbl_80570A44=arg0;lbl_80570A48=arg1;
 lbl_80570A38=fn_80372FDC();lbl_80570A3C=fn_80372FEC();lbl_80570A40=fn_80372FFC();
 width=fn_803983B8((u8*)M2C_FIELD(arg0,void**,0x3C)+0x68);
@@ -11262,7 +11262,7 @@ s32 fn_80384414(void *arg0, TagTable *arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma scheduling on
-void fn_80384504(s32 a0, void *arg1, s32 a2, s32 a3, s32 flags) {
+void fn_80384504(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 flags) {
  void fn_8039E2A8(s32,s32,u8 *);
  u8 *node;
  s32 count;
@@ -11271,15 +11271,11 @@ void fn_80384504(s32 a0, void *arg1, s32 a2, s32 a3, s32 flags) {
  u16 *arg4;
  s32 n;
  s32 *indices;
- s32 arg0; s32 arg2; s32 arg3;
- arg2=a2;
  count=M2C_FIELD(arg1,s16*,4);
- arg0=a0;
  node=M2C_FIELD(arg1,u8**,12);
- arg3=a3;
  arg4=(u16*)flags;
  current=arg2;
- for(; count>0; current+=0x30,node+=0x60,count--,arg4++) {
+ while(count>0) {
  if(M2C_FIELD(node,s32*,0x18) && !(*arg4&4)) {
  if(M2C_FIELD(node,u32*,4)&0x40000000) {
  n=M2C_FIELD(node,s32*,0x40);
@@ -11296,10 +11292,11 @@ void fn_80384504(s32 a0, void *arg1, s32 a2, s32 a3, s32 flags) {
  if(!(M2C_FIELD(node,u32*,4)&0x800000)) result=fn_80384414((void*)arg0,(TagTable*)(node+0x20),arg2);
  if(!(M2C_FIELD(node,u32*,4)&0x400000)) result=fn_80384414((void*)arg0,(TagTable*)(node+0x28),arg2);
  if(!(M2C_FIELD(node,u32*,4)&0x200000)) result=fn_80384414((void*)arg0,(TagTable*)(node+0x30),arg2);
- if(result && fn_80383F80()) break;
+ if(result != 0) { if(fn_80383F80()!=0) return; }
  }
  }
  }
+ current+=0x30; node+=0x60; count--; arg4++;
  }
 }
 #pragma scheduling reset
