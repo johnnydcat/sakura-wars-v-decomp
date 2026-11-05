@@ -16325,8 +16325,8 @@ u32 raw;
 f32 t;
 fn_8005BD54(arg0);
 raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32 *,0x1c);
-if(((raw>>8)&0xff00 | raw>>24 | (raw<<8)&0xff0000 | raw<<24)!=0) {
-t=fn_80022DB8(arg0,((raw>>8)&0xff00 | raw>>24 | (raw<<8)&0xff0000 | raw<<24));
+if(((((raw << 8) | (raw >> 24)) & 0x00ff00ff) | (((raw << 24) | (raw >> 8)) & 0xff00ff00))!=0) {
+t=fn_80022DB8(arg0,((((raw << 8) | (raw >> 24)) & 0x00ff00ff) | (((raw << 24) | (raw >> 8)) & 0xff00ff00)));
 fn_803A12B0(&sp8,(char *)arg0+0x50,lbl_80571618*t*t);
 sp18=sp8;
 M2C_FIELD(arg0,f32 *,0x30)=sp18.x;
@@ -17250,6 +17250,31 @@ void fn_8005EAEC(void *arg0, void *arg1) {
             fn_8005EF70(arg0, arg1);
         }
     }
+}
+
+s32 fn_8005ECE4(void *arg0, void *arg1, void *arg2, void *arg3) {
+    M2C_UNK fn_803A1018();
+    f32 fn_803A10FC(void *, void *);
+    f32 fn_8039DF20(f32);
+    M2C_UNK fn_8039E28C();
+    M2C_UNK fn_8039F828();
+    extern const f32 lbl_80571674, lbl_80571678, lbl_8057167C, lbl_80571680;
+    f32 q[4];
+    f32 v[3];
+    f32 scale;
+
+    fn_803A1018(v, arg2, arg3);
+    scale = fn_8039DF20(lbl_80571674 * (lbl_80571678 + fn_803A10FC(arg2, arg3)));
+    if (scale < lbl_8057167C) {
+        fn_8039E28C(arg1);
+        return 0;
+    }
+    q[0] = v[0] / scale;
+    q[1] = v[1] / scale;
+    q[2] = v[2] / scale;
+    q[3] = scale * lbl_80571680;
+    fn_8039F828(arg1, q);
+    return 1;
 }
 
 M2C_UNK fn_8005F184(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
