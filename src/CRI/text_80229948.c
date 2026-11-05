@@ -9395,22 +9395,6 @@ void fn_80249608(void) {
  }
 }
 #pragma global_optimizer reset
-static inline void CriSettingsDefaults802494A4(s32 *s) {
-    M2C_FIELD(s, s32 *, 0x14) = 0x10;
-    M2C_FIELD(s, s32 *, 0x0) = 1;
-    M2C_FIELD(s, s32 *, 0x4) = 8;
-    M2C_FIELD(s, s32 *, 0xC) = 0xC;
-    M2C_FIELD(s, s32 *, 0x10) = 0xE;
-    M2C_FIELD(s, s32 *, 0x18) = 0x18;
-}
-static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
-    M2C_FIELD(s, s32 *, 0x14) = M2C_FIELD(src, s32 *, 0x10);
-    M2C_FIELD(s, s32 *, 0x0) = M2C_FIELD(src, s32 *, 0x0);
-    M2C_FIELD(s, s32 *, 0x4) = M2C_FIELD(src, s32 *, 0x4);
-    M2C_FIELD(s, s32 *, 0xC) = M2C_FIELD(src, s32 *, 0x8);
-    M2C_FIELD(s, s32 *, 0x10) = M2C_FIELD(src, s32 *, 0xC);
-    M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
-}
 s32 fn_80249700(s32 arg0, s32 arg1) {
     void fn_802494A4(s32);
     extern s32 lbl_8046C4E4[];
@@ -16131,14 +16115,13 @@ s32 fn_80278554(void *arg0, s32 arg1) {
     s32 var_r30;
     s32 temp_r29;
     void *temp_r31;
-    void *sub;
+    void *sub = (u8 *) arg0 + 0xD98;
     s32 sp14;
     s32 sp10;
     s32 spC;
     s32 sp8;
     s32 (*callback)(void *, s32, s32, s32);
 
-    sub = (u8 *) arg0 + 0xD98;
     temp_r31 = M2C_FIELD(arg0, void **, 0x2068);
     if (M2C_FIELD(arg0, s32 *, 0xEB0) == 0) {
         var_r30 = 0;
