@@ -158,7 +158,11 @@ struct VMotion {
     virtual void v05();
     virtual void v06(s32 arg1);
 };
+#pragma push
+#pragma auto_inline on
+#pragma dont_inline off
 extern "C" { static inline void MotionCall03(void *p, s32 a, s32 b) { ((VMotion *)p)->v03(a,b); } }
+#pragma pop
 struct VSwitch {
     u8 pad[4];
     virtual void v00();
@@ -12107,6 +12111,46 @@ void *fn_800D5450(void *arg0, void *arg1) {
     lbl_8056FEB0 = (s32) arg0;
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_800D5500(void *arg0, s32 arg1) {
+    extern M2C_UNK lbl_803ED288[14];
+    extern s32 lbl_8056FEB0;
+    void *p;
+
+    if (arg0 != NULL) {
+        p = M2C_FIELD(arg0, void **, 0x84);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803ED288;
+        if (p != NULL) {
+            if (p != NULL && M2C_FIELD(arg0, void **, 0x88) != NULL) {
+                fn_8037D388((s32) p, (s32) M2C_FIELD(arg0, void **, 0x88), 0);
+                M2C_FIELD(arg0, void **, 0x88) = NULL;
+            }
+            M2C_FIELD(arg0, void **, 0x84) = NULL;
+        }
+        p = M2C_FIELD(arg0, void **, 0x94);
+        if (p != NULL) {
+            if (p != NULL && M2C_FIELD(arg0, void **, 0x98) != NULL) {
+                fn_8037D388((s32) p, (s32) M2C_FIELD(arg0, void **, 0x98), 0);
+                M2C_FIELD(arg0, void **, 0x98) = NULL;
+            }
+            M2C_FIELD(arg0, void **, 0x94) = NULL;
+        }
+        p = M2C_FIELD(arg0, VDeleteC4224 **, 0x9C);
+        if (p != NULL) { delete (VDeleteC4224 *) p; M2C_FIELD(arg0, void **, 0x9C) = NULL; }
+        p = M2C_FIELD(arg0, VDeleteC4224 **, 0xA0);
+        if (p != NULL) { delete (VDeleteC4224 *) p; M2C_FIELD(arg0, void **, 0xA0) = NULL; }
+        if (lbl_8056FEB0 == (s32) arg0) {
+            lbl_8056FEB0 = 0;
+        }
+        if (arg0 != NULL) {
+            if (arg0 != NULL) fn_80017824(arg0, 0);
+        }
+        if (arg1 > 0) fn_80017884(arg0);
+    }
+    return arg0;
+}
+#pragma cplusplus reset
 
 s32 fn_800D564C(void *arg0) {
     void *temp_r3;
