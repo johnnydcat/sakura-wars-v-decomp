@@ -1138,9 +1138,9 @@ s32 fn_80226A8C(TRKBufferBody *buffer, u32 data) {
     u8 *src;
     u8 *dst;
     const u8 *p;
-    s32 err;
-    u32 len;
     u32 left;
+    u32 len;
+    s32 err;
 
     if (lbl_805700B8 != 0) {
         p = (const u8 *)&data;
@@ -1352,6 +1352,37 @@ s32 fn_80227E04(void) {
     return 0;
 }
 
+s32 fn_80227EBC(void *arg0) {
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK OSReport(const char *, ...);
+    void fn_80229938(s8);
+    extern s32 lbl_805700D0;
+    extern char lbl_8040C3A0[];
+    u8 sp8[0x40];
+    s32 temp_r6;
+    u8 flag;
+
+    flag = M2C_FIELD(arg0, u8 *, 0x18);
+    if (M2C_FIELD(arg0, u8 *, 0x14) == 1) {
+        OSReport(lbl_8040C3A0);
+        if (flag != 0) {
+            OSReport(lbl_8040C3A0 + 0x1F);
+        } else {
+            OSReport(lbl_8040C3A0 + 0x27);
+        }
+        ((void (*)(u8)) fn_80229938)(flag);
+    }
+    fn_8022502C((s32 *) sp8, 0, 0x40);
+    temp_r6 = lbl_805700D0 + 1;
+    M2C_FIELD(sp8, u8 *, 4) = 0x80;
+    M2C_FIELD(sp8, s32 *, 0) = 0x40;
+    M2C_FIELD(sp8, u8 *, 8) = 0;
+    M2C_FIELD(sp8, s32 *, 0xC) = temp_r6;
+    lbl_805700D0 = temp_r6; lbl_805700D0 += 1;
+    fn_80225864((s32 *) sp8, 0x40, 0, temp_r6);
+    return 0;
+}
+
 s32 fn_80227F88(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     u8 fn_80229940(void);
     M2C_UNK fn_80228058(s32, s32, s32, s32);
@@ -1412,8 +1443,10 @@ static inline u8 TRKReadByteAligned(u32 addr) {
 
 static inline void TRKWriteByteAligned(u32 addr, u8 b) {
     u32 base = addr & ~3;
-    u32 mask = 0xFF << ((3 - (addr - base)) * 8);
-    *(u32 *) base = (*(u32 *) base & ~mask) | (mask & (b << ((3 - (addr - base)) * 8)));
+    u32 offset = addr - base;
+    u32 mask = 0xFF << ((3 - offset) * 8);
+    u32 val = (u32) b << ((3 - offset) * 8);
+    *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
 }
 
 s32 fn_80228114(void) {
@@ -1424,32 +1457,26 @@ s32 fn_8022811C(void) {
     return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
 }
 
-#pragma push
-#pragma dont_inline on
 #pragma use_lmw_stmw on
 void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
     s32 msr;
-    u32 mask;
     u8 b;
 
     msr = fn_80228114();
-    mask = 0xFF;
-    do {
+    while (n != 0) {
         ((void (*)(s32)) fn_8022811C)(srcMsr);
-        b = *(u32 *) (src & ~3) >> ((3 - (src - (src & ~3))) * 8);
+        b = TRKReadByteAligned(src);
         __sync();
         ((void (*)(s32)) fn_8022811C)(dstMsr);
-        *(u32 *) (dst & ~3) = (*(u32 *) (dst & ~3) & ~(mask << ((3 - (dst - (dst & ~3))) * 8)))
-            | ((mask << ((3 - (dst - (dst & ~3))) * 8)) & (b << ((3 - (dst - (dst & ~3))) * 8)));
+        TRKWriteByteAligned(dst, b);
         __sync();
         src++;
         dst++;
         n--;
-    } while (n != 0);
+    }
     ((void (*)(s32)) fn_8022811C)(msr);
 }
 #pragma use_lmw_stmw reset
-#pragma pop
 
 void TRKPostInterruptEvent(void) {
     extern u8 gTRKState[164];
