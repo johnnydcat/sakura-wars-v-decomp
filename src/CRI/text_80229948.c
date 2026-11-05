@@ -4422,7 +4422,7 @@ void fn_80238C88(f32 *arg0, f32 *arg1, s16 *arg2) {
 
 #pragma opt_readonly_strings off
 #pragma optimization_level 3
-void fn_80238DD4(f32 *a, f32 *b, s16 *out) { s32 n=32; const f32 *limits=lbl_803CC6E0; f32 sum, upper=limits[1], lower=limits[2]; do { sum=limits[0]; sum=b[0]*a[0]+sum; sum=b[1]*a[96]+sum; sum=b[2]*a[128]+sum; sum=b[3]*a[224]+sum; sum=b[4]*a[256]+sum; sum=b[5]*a[352]+sum; sum=b[6]*a[384]+sum; sum=b[7]*a[480]+sum; sum=b[8]*a[512]+sum; sum=b[9]*a[608]+sum; sum=b[10]*a[640]+sum; sum=b[11]*a[736]+sum; sum=b[12]*a[768]+sum; sum=b[13]*a[864]+sum; sum=b[14]*a[896]+sum; sum=b[15]*a[-32]+sum; b+=16; a++; if(sum>upper) *out++=32767; else if(sum<lower) *out++=-32768; else *out++=(s32)sum>>16; } while(--n); }
+void fn_80238DD4(f32 *a, f32 *b, s16 *out) { s32 n=32; const f32 *limits=lbl_803CC6E0; f32 sum, upper=limits[1], lower=limits[2]; do { sum=limits[0]; sum += b[0]*a[0]; sum += b[1]*a[96]; sum += b[2]*a[128]; sum += b[3]*a[224]; sum += b[4]*a[256]; sum += b[5]*a[352]; sum += b[6]*a[384]; sum += b[7]*a[480]; sum += b[8]*a[512]; sum += b[9]*a[608]; sum += b[10]*a[640]; sum += b[11]*a[736]; sum += b[12]*a[768]; sum += b[13]*a[864]; sum += b[14]*a[896]; sum += b[15]*a[-32]; b+=16; a++; if(sum>upper) *out++=32767; else if(sum<lower) *out++=-32768; else *out++=(s32)sum>>16; } while(--n); }
 #pragma optimization_level reset
 void fn_80238F20(f32 *arg0, f32 *arg1, s16 *arg2) {
     const f32 *c = lbl_803CC6E0;
@@ -4458,8 +4458,9 @@ void fn_80238F20(f32 *arg0, f32 *arg1, s16 *arg2) {
     } while (--i);
 }
 
+#pragma optimization_level 3
 void fn_8023906C(f32 *arg0, f32 *arg1, s16 *arg2) {
- f32 *c=(f32*)lbl_803CC6E0;
+ const f32 *c=lbl_803CC6E0;
  s32 count=32;
  do {
  f32 sum=c[0];
@@ -4485,7 +4486,7 @@ sum=arg1[15]*arg0[-32]+sum;
  else *arg2++=(s32)sum>>16;
  } while(--count);
 }
-
+#pragma optimization_level reset
 void fn_802391B8(f32 *arg0,f32 *arg1,s16 *arg2) { const f32 *c=lbl_803CC6E0; s32 count=32; do { f32 sum=c[0];
 sum += arg1[0]*arg0[0];
 sum += arg1[1]*arg0[96];
@@ -15757,8 +15758,7 @@ s32 fn_80275B40(void *arg0, s32 arg1, s32 *arg2) {
 M2C_UNK memcpy();
 u8 buf[6];
 u8 *p;
-s32 last;
-s32 n,m,total,i,found,value;
+s32 n,m,last,total,i,found,value;
 *arg2=0;
 found=fn_80257470(M2C_FIELD(arg0,s32 *,0),M2C_FIELD(arg0,s32 *,4),arg1);
 if(found) { *arg2=fn_802573D0((u8 *)found); return found; }
@@ -16010,6 +16010,57 @@ s32 fn_80278488(void *arg0, s32 arg1, s32 *arg2) {
     }
     return ret;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80278554(void *arg0, s32 arg1) {
+    void fn_8027ECEC(void *, s32);
+    s32 fn_8027ED88(void *, s32);
+    s32 fn_8027F368(void *, s32 *, s32 *);
+    void fn_802802F8(void *, s32 *, s32 *);
+    s32 fn_80286470(s32, s32, s32, s32);
+    void *sub;
+    void *temp_r31;
+    s32 temp_r29;
+    s32 var_r30;
+    s32 sp14;
+    s32 sp10;
+    s32 spC;
+    s32 sp8;
+    s32 (*callback)(void *, s32, s32, s32);
+
+    sub = (u8 *) arg0 + 0xD98;
+    temp_r31 = M2C_FIELD(arg0, void **, 0x2068);
+    if (M2C_FIELD(arg0, s32 *, 0xEB0) == 0) {
+        var_r30 = 0;
+    } else {
+        var_r30 = M2C_FIELD(sub, s32 *, 0x164) + (M2C_FIELD(sub, s32 *, 0xE4) - M2C_FIELD(sub, s32 *, 0x13C));
+    }
+    callback = M2C_FIELD(sub, s32 (**)(void *, s32, s32, s32), 0x18);
+    temp_r29 = M2C_FIELD(sub, s32 *, 0xE8);
+    if (callback != NULL) {
+        return callback(arg0, arg1, var_r30, temp_r29);
+    }
+    if (arg1 == 1) {
+        fn_8027ECEC(sub, var_r30);
+    }
+    if ((u32) (arg1 - 1) <= 1U) {
+        var_r30 = fn_8027ED88(sub, var_r30);
+    }
+    fn_802802F8(arg0, &spC, &sp8);
+    if (spC <= sp8 && M2C_FIELD(temp_r31, s32 *, 0xC) >= M2C_FIELD(arg0, s32 *, 0xAB4)) {
+        return 0;
+    }
+    fn_8027F368(arg0, &sp14, &sp10);
+    if (sp14 < 0) {
+        return 0;
+    }
+    if (fn_80286470(sp14, sp10, var_r30 - (temp_r29 * M2C_FIELD(arg0, s32 *, 0xAC4)) / M2C_FIELD(arg0, s32 *, 0xAC8), temp_r29) != 0) {
+        return 0;
+    }
+    M2C_FIELD(temp_r31, s32 *, 0xC) = M2C_FIELD(temp_r31, s32 *, 0xC) + 1;
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 #pragma pop
 #pragma use_lmw_stmw reset
@@ -20677,7 +20728,7 @@ void fn_802869A4(void *arg0, s32 *arg1, s32 *arg2) {
 }
 
 void fn_802869D4(void *arg0, void *arg1) {
-    M2C_UNK fn_80287FF4();
+    void fn_80287FF4();
     fn_80287FF4(M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg1, s32 *, 0x4C));
 }
 
@@ -21106,7 +21157,7 @@ M2C_FIELD(arg0,s32 *,0x30)=output[1];
 }
 
 void fn_80288B94(void *arg0, s32 arg1, u8 *arg2) {
-    M2C_UNK fn_80287FF4();
+    void fn_80287FF4();
     void fn_80288474(void *, s32, s32, u8 *);
     void fn_80288144(void *, s32, s32, u8 *);
     void fn_80288C80(void *, u8 *, u8 *);
