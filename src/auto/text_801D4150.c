@@ -419,6 +419,6 @@ f32 fn_801D6AFC(Obj801D4150 *arg0) {
 }
 
 void fn_801D6B84(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801D6B94(s32, s32);
-    fn_801D6B94(arg1, arg0);
+    void fn_801D6B94(void *, s32);
+    fn_801D6B94((void *) arg1, arg0);
 }
