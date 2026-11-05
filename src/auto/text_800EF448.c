@@ -186,6 +186,13 @@ extern "C" M2C_UNK fn_801A47CC(s32);
 extern "C" M2C_UNK fn_8000ECA8(void *, ...);
 extern "C" M2C_UNK fn_80147574(void *, s32);
 extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" void fn_800F48E8(void *, void *);
+extern "C" void fn_800F6AAC(void *);
+extern "C" void fn_800F5154(s32);
+extern "C" M2C_UNK fn_800F4ACC(void);
+extern "C" M2C_UNK fn_800F47DC(void);
+extern "C" M2C_UNK fn_801B28A4(s32);
+extern "C" M2C_UNK fn_801A2FA0(s32, s32);
 extern "C" s32 fn_801699B4(s32);
 extern "C" M2C_UNK fn_801B2C3C(s32, s32, s32);
 
@@ -32403,13 +32410,14 @@ extern Entry lbl_80401440[16];
 extern void *lbl_8056FF68;
 extern const f32 lbl_80572EF0;
 s32 i,j,end;
-s32 i2;
 u8 *entry;
-s32 end2;
 s32 selected;
-void *mgr,*found,*obj;
+void *found,*obj;
+void *mgr;
+s32 count;
 s32 result;
 u32 n;
+
 s32 id;
 
 if(M2C_FIELD(arg0,s32*,0x198)>=0) {
@@ -32417,7 +32425,8 @@ entry=(u8 *)&lbl_80401440[M2C_FIELD(arg0,s32*,0x198)];
 selected=0;
 mgr=M2C_FIELD(lbl_8056FFBC,void **,0x50);
 id=M2C_FIELD(lbl_8056FF68,s32*,0xC);
-for(n=0;n<M2C_FIELD(mgr,u32*,0xB7C);n++){
+count=M2C_FIELD(mgr,u32*,0xB7C);
+for(n=0;n<(u32)count;n++){
 if(id==M2C_FIELD((u8 *)M2C_FIELD(mgr,void **,0xB80)+n*16,s32*,0)) { found=(u8 *)M2C_FIELD(mgr,void **,0xB80)+n*16; goto located; }
 }
 found=0;
@@ -32434,11 +32443,11 @@ if(M2C_FIELD(obj,s32*,0x114)!=1) fn_80165394(obj,1,0,-1,lbl_80572EF0,lbl_80572EF
 obj=M2C_FIELD(arg0,void ***,0x60)[i];
 M2C_FIELD(obj,u16*,0x128)|=0x4000;
 }
-i2=M2C_FIELD(entry,s32*,0xC)+1;
-end2=i2+M2C_FIELD(entry,s32*,0x14);
-for(;i2<end2;i2++){
-fn_80165394(M2C_FIELD(arg0,void ***,0x60)[i2],3,0,-1,lbl_80572EF0,lbl_80572EF0);
-obj=M2C_FIELD(arg0,void ***,0x60)[i2]; M2C_FIELD(obj,u16*,0x128)|=0x4000;
+j=M2C_FIELD(entry,s32*,0xC)+1;
+selected=j+M2C_FIELD(entry,s32*,0x14);
+for(;j<selected;j++){
+fn_80165394(M2C_FIELD(arg0,void ***,0x60)[j],3,0,-1,lbl_80572EF0,lbl_80572EF0);
+obj=M2C_FIELD(arg0,void ***,0x60)[j]; M2C_FIELD(obj,u16*,0x128)|=0x4000;
 }
 fn_80148CE8(arg0);fn_80148D34(arg0);fn_801490C0(arg0,arg1);
 M2C_FIELD(arg0,u32*,4)&=~2;
