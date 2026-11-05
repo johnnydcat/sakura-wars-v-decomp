@@ -3937,7 +3937,7 @@ void *fn_800ADEE0(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_800B694C(void *);
 void fn_800AE038(void *,s32);
 extern u8 lbl_803EC290[];
-extern f32 lbl_80571D78,lbl_80571D7C;
+extern const f32 lbl_80571D78,lbl_80571D7C;
 f32 y,x;
 fn_800B694C(arg0);
 x=lbl_80571D78; y=lbl_80571D7C;
@@ -3974,7 +3974,7 @@ extern "C" void fn_800AE038(void *arg0,s32 arg1) {
 void *fn_8001A024(f32);
 M2C_UNK fn_8001AC78(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 void *fn_8001BB14(M2C_UNK);
-extern f32 lbl_80571D78;
+extern const f32 lbl_80571D78;
 DelObj4 *owned=M2C_FIELD(arg0,DelObj4 **,0x120);
 void *p;
 if(owned) {delete owned;M2C_FIELD(arg0,void **,0x120)=NULL;}
@@ -4012,7 +4012,7 @@ M2C_UNK fn_8001A974(s32);
 M2C_UNK fn_8001AAF0(s32);
 s32 fn_8001B544(s32);
 extern void *lbl_805709A0;
-extern f32 lbl_80571D78,lbl_80571D7C,lbl_80571D80;
+extern const f32 lbl_80571D78,lbl_80571D7C,lbl_80571D80;
 u8 result[0x30],matrix[0x30];
 Vec4B111C color;
 f32 base;
