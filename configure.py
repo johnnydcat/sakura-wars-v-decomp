@@ -526,7 +526,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "CRI/text_80229948.c"),
+            Object(NonMatching, "CRI/text_80229948.c", mw_version="Wii/1.1"),
         ],
     },
     {
