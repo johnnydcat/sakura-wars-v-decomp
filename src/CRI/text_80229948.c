@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_80450E10[];
+extern u8 lbl_803CAFF8[];
 static inline s32 ThreadState80249608(s32 *p) { return p[5]; }
 typedef struct CriCallbacks60 { s32 (**entries[15])(s32,s32,s32,s32); } CriCallbacks60;
 typedef struct CriInfo8023 { s32 unk0, unk4, unk8, unkC, unk10, unk14; s32 unk18[9]; } CriInfo8023;
