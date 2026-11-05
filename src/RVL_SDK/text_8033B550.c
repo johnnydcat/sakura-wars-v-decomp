@@ -704,6 +704,7 @@ s32 strnlen(const u8 *s, s32 n) {
 }
 
 void fn_8033B670(s32 arg0, s32 context) {
+#pragma dont_inline on
     u32 IPCReadReg(u32);
     void IPCWriteReg(u32, u32);
     void DCInvalidateRange(void *, u32);
@@ -734,21 +735,21 @@ void fn_8033B670(s32 arg0, s32 context) {
     DCInvalidateRange(req, 0x20);
     switch (req->type) {
     case 3:
-        req->a0 = req->a0 ? req->a0 + 0x80000000 : 0;
+        if (req->a0) req->a0 = req->a0 + 0x80000000; else req->a0 = 0;
         if ((s32)req->result > 0) DCInvalidateRange((void *)req->a0, req->result);
         break;
     case 6:
-        req->a3 = req->a3 ? req->a3 + 0x80000000 : 0;
+        if (req->a3) req->a3 = req->a3 + 0x80000000; else req->a3 = 0;
         DCInvalidateRange((void *)req->a1, req->a2);
         DCInvalidateRange((void *)req->a3, req->a4);
         break;
     case 7: {
         IOVec *v;
-        req->a3 = req->a3 ? req->a3 + 0x80000000 : 0;
+        if (req->a3) req->a3 = req->a3 + 0x80000000; else req->a3 = 0;
         DCInvalidateRange((void *)req->a3, (req->a1 + req->a2) * 8);
         for (i = 0; i < req->a1 + req->a2; i++) {
             v = (IOVec *)req->a3;
-            v[i].base = v[i].base ? v[i].base + 0x80000000 : 0;
+            if (v[i].base) v[i].base = v[i].base + 0x80000000; else v[i].base = 0;
             v = (IOVec *)req->a3;
             DCInvalidateRange((void *)v[i].base, v[i].len);
         }
@@ -771,6 +772,7 @@ void fn_8033B670(s32 arg0, s32 context) {
     }
     IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 8);
     fn_8033D5D0((u32)req, req->type);
+#pragma dont_inline reset
 }
 
 void IPCInterruptHandler(s32 arg0, s32 arg1) {
@@ -2464,8 +2466,9 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  u8 *start; u8 *end; u8 *header;
  void *prev; void *next; u8 *base; u8 *limit;
+ u32 bytes;
  prev=M2C_FIELD(arg1,void**,8);
- end=(u8*)(arg3+arg2);
+ end=(u8*)arg2+arg3;
  header=(u8*)(arg2-16);
  next=M2C_FIELD(arg1,void**,12);
  start=header;
@@ -2494,16 +2497,20 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  M2C_FIELD(end,void**,12)=next;
  if(next) M2C_FIELD(next,void**,8)=end;else M2C_FIELD(arg0,void**,4)=end;
  }
- if(M2C_FIELD(arg0,u32*,-4)&1) memset(start,0,end-start);
+ bytes=end-start;
+ if(M2C_FIELD(arg0,u32*,-4)&1) memset(start,0,bytes);
  {
- u16 flags;
+ ExpBlockFlags flags;
+ flags.value=0;
+ flags.bits.direction=arg4;
+ flags.bits.padding=header-start;
  M2C_FIELD(header,u16*,0)=0x5544;
- flags=((arg4<<15)&0x8000)|(((header-start)<<8)&0x7F00);
+
  M2C_FIELD(header,u32*,4)=end-(header+16);
  M2C_FIELD(header,void**,8)=0;M2C_FIELD(header,void**,12)=0;
- M2C_FIELD(header,u16*,2)=flags;
- flags=(flags&~255)|(M2C_FIELD(arg0,u16*,16)&255);
- M2C_FIELD(header,u16*,2)=flags;
+ M2C_FIELD(header,u16*,2)=flags.value;
+ flags.bits.group=M2C_FIELD(arg0,u16*,16);
+ M2C_FIELD(header,u16*,2)=flags.value;
  }
  prev=M2C_FIELD(arg0,void**,12);
  M2C_FIELD(header,void**,8)=prev;
@@ -4257,6 +4264,8 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode(fn_8030FE40(fn_80348DF0(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) fn_80348F90, arg4));
 }
 
+#pragma global_optimizer off
+#pragma optimization_level 4
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
@@ -4267,7 +4276,7 @@ path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,&M2C_FIELD(arg1,u32 *,0xAC),&M2C_FIELD(arg1,u32 *,0xB0),(void*)fn_80348F90,arg1);
+arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -4295,10 +4304,7 @@ M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(0),arg1);
 } else { OSReport(lbl_80427934,lbl_8042791C); M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(-117),arg1); }
 } else M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 }
-
-#pragma pop
-#pragma push
-#pragma auto_inline off
+#pragma global_optimizer reset
 s32 reserveFileDescriptor(void) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -8917,6 +8923,96 @@ BgJobStatus_80570808=status;
 void fn_803579E0(void) {
     void fn_803578B0(void);
     fn_803578B0();
+}
+
+s32 fn_803579F0(u8 *arg0, u32 arg1) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    M2C_UNK memcpy(void *, void *, s32);
+    u32 strlen(const char *);
+    s32 fn_8021864C(void *, void *, s32);
+    s32 fn_80357C40(void *, u8 *);
+    extern u32 lbl_80570814, ItemIDOffsetTblOffset_80570818, ItemNumTotal_80570810, ItemRestSize_8057080C;
+    extern u8 lbl_80435628[];
+    u8 *end;
+    u32 pad;
+    u16 *ids;
+    u16 *p;
+    u32 i;
+    u32 offset;
+    u32 count;
+    u32 rest;
+    u32 len;
+    u16 v;
+    SCParsedItem item;
+    u8 *entry;
+    u8 *endEntry;
+    char *name;
+    s32 ok;
+
+    if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
+    lbl_80570814 = 0x25;
+    end = arg0 + arg1 - 4;
+    if (fn_8021864C(arg0, "SCv0", 4) != 0) goto fail;
+    if (fn_8021864C(end, "SCed", 4) != 0) goto fail;
+    if (arg1 < 0x4000) {
+        pad = 0x4000 - arg1;
+        memset(end, 0, pad);
+        end += pad;
+        memcpy(end, "SCed", 4);
+    }
+    if ((u32)(arg0 + 6) > (u32)end) {
+        ok = 0;
+    } else {
+        ok = 1;
+        count = *(u16 *)(arg0 + 4);
+    }
+    if (ok == 0) goto fail;
+    ids = (u16 *)(arg0 + 6);
+    offset = (u8 *)(ids + count + 1) - arg0;
+    i = 0;
+    p = ids;
+    while (i < count) {
+        if (offset > arg1) goto fail;
+        if ((u32)((u8 *)p - arg0) > arg1) goto fail;
+        if (*p != offset) goto fail;
+        if (fn_80357C40(arg0 + offset, (u8 *)&item) == 0) goto fail;
+        p++;
+        i++;
+        offset += item.length;
+    }
+    if (offset > arg1) goto fail;
+    if (ids[i] != offset) goto fail;
+    {
+        u8 *itemEnd = end - 0x48;
+        u8 *data = arg0 + offset;
+        if (data > itemEnd) goto fail;
+        rest = (u32)(itemEnd - data);
+        memset(itemEnd, 0, 0x48);
+    }
+    end -= 2;
+    entry = lbl_80435628;
+    endEntry = entry + lbl_80570814 * 8;
+    while (entry < endEntry) {
+        name = M2C_FIELD(entry, char **, 0);
+        if (name == NULL) break;
+        len = strlen(name);
+        p = ids;
+        for (i = 0; i < count; i++) {
+            v = *p;
+            if ((len == (u32)((arg0[v] & 0x1F) + 1)) && (fn_8021864C(name, arg0 + v + 1, len) == 0)) {
+                *(u16 *)((u8 *)end + (M2C_FIELD(entry, s32 *, 4) * -2)) = (u16)((u8 *)&ids[i] - (u8 *)arg0);
+                break;
+            }
+            p++;
+        }
+        entry += 8;
+    }
+    ItemIDOffsetTblOffset_80570818 = (u32)(end - arg0);
+    ItemNumTotal_80570810 = count;
+    ItemRestSize_8057080C = rest;
+    return 0;
+fail:
+    return 2;
 }
 
 s32 fn_80357C40(void *input, u8 *arg1) {
