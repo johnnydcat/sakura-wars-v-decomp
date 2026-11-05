@@ -1,5 +1,18 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriHeaderState {
+ u8 pad[0x349];
+ u8 ready;
+ u8 pad34A[2];
+ s32 state;
+ void *handle;
+ u8 pad354[4];
+ u8 header[0x30];
+ u8 info[0x3C];
+ u8 table0[0x100];
+ u8 table1[0x100];
+ u8 table2[0x100];
+} CriHeaderState;
 typedef struct Unk80236408 {
 s16 unk0, unk2;
 u8 pad4[8];
@@ -5574,22 +5587,25 @@ void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
 u8 sp48[64], sp8[64];
 u8 *message;
+u8 *arg;
 s32 result;
 fn_80244C90();
 if(!arg0) {
 message=lbl_803CDD58+12;
-fn_80249918(sp8,64,lbl_803CDD58+0x20B);
+arg=lbl_803CDD58+0x20B;
+fn_80249918(sp8,64,arg);
 fn_8024992C(sp8,64,message);
 fn_80244D04(sp8);
 result=0;
 } else if(!M2C_FIELD(arg0,s32*,4)) {
 message=lbl_803CDD58+0x77;
-fn_80249918(sp48,64,lbl_803CDD58+0x217);
+arg=lbl_803CDD58+0x217;
+fn_80249918(sp48,64,arg);
 fn_8024992C(sp48,64,message);
 fn_80244D04(sp48);
 result=0;
 } else {
-result=M2C_FIELD((u8 *)arg0+arg1*8+arg2*4,s32 *,0x28);
+result=((s32 *)((u8 *)arg0+arg1*8+0x28))[arg2];
 }
 fn_80244CD8();
 return result;
