@@ -565,6 +565,22 @@ void fn_802FB374(void *arg0, s32 arg1) {
     fn_802FA1A8(temp, 9, 0);
 }
 
+void fn_802FB3DC(void *arg0, s32 arg1, M2C_UNK arg2, u16 arg3) {
+    M2C_UNK fn_802F7EFC(void *, s32);
+    void *fn_802F88B0();
+    M2C_UNK fn_802FA1A8(void *, M2C_UNK, M2C_UNK);
+    void *temp;
+    u16 sp8;
+
+    sp8 = arg3;
+    temp = fn_802F88B0();
+    if (((u8) M2C_FIELD(arg0, u8 *, 0x6C) != 5) && ((s32) sp8 == 0)) {
+        fn_802F7EFC(arg0, arg1);
+        return;
+    }
+    fn_802FA1A8(temp, 0xB, (M2C_UNK) &sp8);
+}
+
 void fn_802FB554(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_802F7AE0(void *, s32, M2C_UNK, M2C_UNK);
     void *fn_802F88B0();
