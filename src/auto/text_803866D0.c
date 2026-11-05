@@ -4027,6 +4027,7 @@ M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     s32 fn_803A0DFC(const f32 *);
     u32 fn_803A0E70(u32, u32);
     void *out;
+    u32 c;
 
     out = (void *)arg0;
     if (arg4 > 0) {
@@ -4052,8 +4053,9 @@ M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
         fn_80396CB8((f32 *)out, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4));
         fn_80396CBC(out, M2C_FIELD(arg1, f32 *, 8));
         fn_80396D00(out, M2C_FIELD(arg1, f32 *, 0xC), M2C_FIELD(arg1, f32 *, 0x10));
+        c = M2C_FIELD(arg1, u32 *, 0x14);
         M2C_FIELD(out, u32 *, 0x94) = M2C_FIELD(out, u32 *, 0x94) | M2C_FIELD(arg1, u32 *, 0x18);
-        M2C_FIELD(out, u32 *, 0x90) = fn_803A0E70(M2C_FIELD(out, u32 *, 0x90), M2C_FIELD(arg1, u32 *, 0x14));
+        M2C_FIELD(out, u32 *, 0x90) = fn_803A0E70(M2C_FIELD(out, u32 *, 0x90), c);
         arg3 += 4;
         arg4--;
         M2C_FIELD(out, s32 *, 0x9C) = arg2;
@@ -7209,7 +7211,7 @@ void fn_8039FAA4(f32 *out, void *m) {
 
 #pragma dont_inline on
 void fn_8039FB14(s32 *out, void *q) {
-    extern f32 lbl_80575BE8;
+    extern const f32 lbl_80575BE8;
     f32 m[12];
     f32 angles[3];
     f32 scale;
@@ -7224,7 +7226,7 @@ void fn_8039FB14(s32 *out, void *q) {
 }
 
 void fn_8039FBA4(f32 *out, f32 * __restrict angles) {
-extern f32 lbl_80575BE8;
+extern const f32 lbl_80575BE8;
 extern const f32 lbl_80575BEC;
 f32 cx,cy,cz,sx,sy,sz;
 fn_8039E040(&sx,&cx,(s32)(lbl_80575BE8*(lbl_80575BEC*angles[0])));
@@ -7536,9 +7538,9 @@ void fn_803A05A4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5,
 s32 fn_803A05B4(u32 *out, void *input) {
     void fn_80382D68(s32,s32);
     void *data=M2C_FIELD(input,void**,0x2C);
-    u32 format=M2C_FIELD(input,u16*,0x4A);
-    u32 width=M2C_FIELD(input,u16*,4);
-    u32 height=M2C_FIELD(input,u16*,6);
+    u16 format=M2C_FIELD(input,u16*,0x4A);
+    u16 width=M2C_FIELD(input,u16*,4);
+    u16 height=M2C_FIELD(input,u16*,6);
     u32 a,b,c,d,e,f,g,h,j;
     u32 size;
     u32 *end;
@@ -12816,9 +12818,9 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
     void fn_8000D82C(void *);
     M2C_UNK fn_8037EDD0();
     extern u8 *lbl_8056FC10;
-    u8 *out;
     s32 i;
     u8 **entry;
+    u8 *out;
     s32 length;
     s32 *offset;
     u8 **table;
