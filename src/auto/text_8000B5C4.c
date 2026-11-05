@@ -19973,6 +19973,24 @@ void *fn_8006B9A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" void *fn_8006BDC4(void *arg0,s32 arg1) {
+DelObj0 *p;
+if(arg0) {
+p=M2C_FIELD(arg0,DelObj0 **,0x11C);
+M2C_FIELD(arg0,void **,0x10)=lbl_803E7960;
+if(p) {delete p;M2C_FIELD(arg0,void **,0x11C)=0;}
+p=M2C_FIELD(arg0,DelObj0 **,0x120);
+if(p) {delete p;M2C_FIELD(arg0,void **,0x120)=0;}
+if(arg0) fn_80063E80(arg0,0);
+if(arg1>0) fn_80017884(arg0);
+}
+return arg0;
+}
+#pragma dont_inline reset
+#pragma cplusplus reset
+
 void *fn_8006BE90(void *arg0, s32 arg1) {
     M2C_UNK fn_803AEFF4(void *, s32);
     M2C_UNK fn_8000D810(void *);
