@@ -287,6 +287,25 @@ u32 fn_80161278(void *arg0, u32 arg1) {
     return (arg1 - fn_8016125C(arg0, arg1)) / 10;
 }
 
+s32 fn_80161574(void *arg0, s32 arg1) {
+f32 fn_801AFD10(void *,void *,s32,s32,s32,s32);
+f32 fn_8039DF18(f32);
+extern void *lbl_8056FF88; extern void *lbl_8056FFBC;
+extern const f32 lbl_80573114;
+f32 zero; f32 limit; f32 total; s32 mode; s32 i; void *p;
+if(arg1==0) return -1;
+limit=(f32)M2C_FIELD(arg1,s16 *,0x6E);
+i=0; total=lbl_80573114; zero=total;
+mode=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0x68),s32 *,0x3B8);
+for(;i<5;i++){
+if(lbl_8056FF88!=NULL) p=M2C_FIELD(lbl_8056FF88,void **,0x88); else p=NULL;
+total+=fn_801AFD10(p,M2C_FIELD(lbl_8056FFBC,void **,0x68),arg1,mode,i,0);
+if(limit-fn_8039DF18(total)<=zero) return i;
+if(mode!=0) return -1;
+}
+return -1;
+}
+
 u32 fn_8016169C(void *arg0) {
     s32 fn_80161574(void *, s32);
     s32 off;
