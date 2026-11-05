@@ -12493,7 +12493,7 @@ if(M2C_FIELD(entry,s32*,0)==0) return 0;
 lbl_804761A4(handle,M2C_FIELD(entry,s32*,0xC),M2C_FIELD(entry,s32*,0x10),M2C_FIELD(entry,s32*,0x14));
 fn_8023208C(handle,0);
 M2C_FIELD(state,s32*,0x34)=1;
-M2C_FIELD(state,s32(**)(void*),0x3C)=fn_8026EAF8;
+M2C_FIELD(state,void **,0x3C)=fn_8026EAF8;
 return 0;
 }
 
@@ -19701,6 +19701,7 @@ void fn_8028AE84(void *arg0) {
     }
 }
 
+#pragma opt_propagation off
 s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  s32 size;
  void fn_8028FE80(void);
@@ -19712,14 +19713,14 @@ s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  size=M2C_FIELD(arg0,s32 *,0x18);
  switch(arg2) {
  case 0: break;
- case 1: arg1+=M2C_FIELD(arg0,s32 *,0x14); break;
- case 2: arg1+=size; break;
+ case 1: arg1=M2C_FIELD(arg0,s32 *,0x14)+arg1; break;
+ case 2: arg1=size+arg1; break;
  default: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
  }
  if(arg1<0 || arg1>size) return fn_8028FD98(lbl_803D28B0,0x149,lbl_803D28B0+0x18,0,-205);
  M2C_FIELD(arg0,s32 *,0x14)=arg1; return arg1;
 }
-
+#pragma opt_propagation reset
 s32 fn_8028B004(void *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
