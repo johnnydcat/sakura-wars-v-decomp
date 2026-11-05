@@ -4460,26 +4460,27 @@ void fn_80238F20(f32 *arg0, f32 *arg1, s16 *arg2) {
 
 #pragma optimization_level 3
 void fn_8023906C(f32 *arg0, f32 *arg1, s16 *arg2) {
- const f32 *c=lbl_803CC6E0;
+ f32 *c=(f32*)lbl_803CC6E0;
  s32 count=32;
+ f32 sum;
  do {
- f32 sum=c[0];
- sum=arg1[0]*arg0[0]+sum;
-sum=arg1[1]*arg0[96]+sum;
-sum=arg1[2]*arg0[128]+sum;
-sum=arg1[3]*arg0[224]+sum;
-sum=arg1[4]*arg0[256]+sum;
-sum=arg1[5]*arg0[352]+sum;
-sum=arg1[6]*arg0[384]+sum;
-sum=arg1[7]*arg0[480]+sum;
-sum=arg1[8]*arg0[512]+sum;
-sum=arg1[9]*arg0[608]+sum;
-sum=arg1[10]*arg0[640]+sum;
-sum=arg1[11]*arg0[736]+sum;
-sum=arg1[12]*arg0[768]+sum;
-sum=arg1[13]*arg0[-160]+sum;
-sum=arg1[14]*arg0[-128]+sum;
-sum=arg1[15]*arg0[-32]+sum;
+ sum=c[0];
+ sum += arg1[0]*arg0[0];
+sum += arg1[1]*arg0[96];
+sum += arg1[2]*arg0[128];
+sum += arg1[3]*arg0[224];
+sum += arg1[4]*arg0[256];
+sum += arg1[5]*arg0[352];
+sum += arg1[6]*arg0[384];
+sum += arg1[7]*arg0[480];
+sum += arg1[8]*arg0[512];
+sum += arg1[9]*arg0[608];
+sum += arg1[10]*arg0[640];
+sum += arg1[11]*arg0[736];
+sum += arg1[12]*arg0[768];
+sum += arg1[13]*arg0[-160];
+sum += arg1[14]*arg0[-128];
+sum += arg1[15]*arg0[-32];
  arg1+=16;arg0++;
  if(sum>c[1]) *arg2++=32767;
  else if(sum<c[2]) *arg2++=-32768;
@@ -15919,17 +15920,20 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
 #pragma use_lmw_stmw off
 void fn_802778A8(void *arg0,void *arg1) {
 s32 type,hours,minutes,seconds,frames,field,rate,half;
+hours=M2C_FIELD(arg0,s32*,8);
+minutes=M2C_FIELD(arg0,s32*,0xC);
+seconds=M2C_FIELD(arg0,s32*,0x10);
 type=M2C_FIELD(arg0,s32*,0);
 half=M2C_FIELD(arg0,s16*,0x1C)+M2C_FIELD(arg0,s16*,0x1E);
 rate=lbl_803D1C64[type];
 frames=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x18)+1;
 frames+=half/2;
 field=half%2;
-seconds=M2C_FIELD(arg0,s32*,0x10)+frames/rate;
+seconds+=frames/rate;
 frames%=rate;
-minutes=M2C_FIELD(arg0,s32*,0xC)+seconds/60;
+minutes+=seconds/60;
 seconds%=60;
-hours=M2C_FIELD(arg0,s32*,8)+minutes/60;
+hours+=minutes/60;
 minutes%=60;
 if(M2C_FIELD(arg0,s32*,4)!=0 && seconds==0 && minutes%10!=0 && (u32)frames<=1) frames=2;
 M2C_FIELD(arg1,s32*,0)=type;
