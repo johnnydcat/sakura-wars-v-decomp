@@ -88,6 +88,7 @@ struct VObj80331 {
     virtual void slot15();
     virtual void slot16();
     virtual u32 slot17();
+    virtual void glyph(void *, s32);
 };
 #pragma cplusplus reset
 
