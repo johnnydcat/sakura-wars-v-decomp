@@ -7,10 +7,12 @@ extern "C" s32 strlen(const s8 *);
 struct Event12E34 { s32 unk0,unk4; void *str; s32 unkC,unk10; };
 extern "C" Event12E34 *fn_803AF448(void *);
 extern "C" void fn_803AF53C(void *,s32,void *);
+#pragma global_optimizer off
 struct Value12E34 {
 void *str; s32 value,flags;
 ~Value12E34() { if(this) { void *p=str; if(p && --M2C_FIELD(p,s32 *,8)==0) fn_8037D0E8(p,0); } }
 };
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma cplusplus reset
 typedef struct Pair130A4 { s32 a,b; } Pair130A4;
@@ -327,7 +329,7 @@ temp.str=0; temp.flags=0;
 fn_803AF53C(p,lbl_8056F580,&temp);
 }
 cursor=(u8 *)arg0;
-for(i=0;i<M2C_FIELD(arg0,s32 *,0xD4);i++,cursor+=8) {
+for(i=0;i<M2C_FIELD(arg0,s32 *,0xD4);cursor+=8,i++) {
 v=M2C_FIELD(cursor,s32 *,0x94);
 q=fn_803AF448(p);
 q->unk4=0; q->unk10=0; q->unkC=v;
