@@ -1230,6 +1230,33 @@ void fn_801677AC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80167898(arg0, arg1, M2C_FIELD(entry, s16 *, 0x222), arg3,
                 arg1 == fn_801C0B18(M2C_FIELD(lbl_8056FFBC, s32 *, 0x68)) ? 0x12 : 0x13, b);
 }
+
+void fn_801679F0(void *arg0) {
+extern const f32 lbl_80573194;
+s32 i, second, first;
+void *obj;
+i=0;
+do {
+switch(i) {
+case 0: first=4; second=5; break;
+case 1: first=6; second=7; break;
+default: first=8; second=9; break;
+}
+if(i==M2C_FIELD(arg0,s32*,0x50)){
+obj=M2C_FIELD(arg0,void***,0x60)[first];
+if(M2C_FIELD(obj,u32*,0xF0)&0x8000) fn_80165394(obj,0x10,0,-1,lbl_80573194,lbl_80573194);
+obj=M2C_FIELD(arg0,void***,0x60)[second];
+if(M2C_FIELD(obj,u32*,0xF0)&0x8000) fn_80165394(obj,0x12,0,-1,lbl_80573194,lbl_80573194);
+}else{
+obj=M2C_FIELD(arg0,void***,0x60)[first];
+if(M2C_FIELD(obj,u32*,0xF0)&0x8000) fn_80165394(obj,0x11,0,-1,lbl_80573194,lbl_80573194);
+obj=M2C_FIELD(arg0,void***,0x60)[second];
+if(M2C_FIELD(obj,u32*,0xF0)&0x8000) fn_80165394(obj,0x13,0,-1,lbl_80573194,lbl_80573194);
+}
+i++;
+}while(i<3);
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_80167D9C(void *arg0) {
