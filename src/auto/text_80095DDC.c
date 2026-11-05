@@ -1,10 +1,6 @@
 /* Functions from 0x80095DDC to 0x80096004, found by decomp-toolkit. */
 #include "common.h"
 
-static inline s32 fn_80095EDC_CheckInput(s32 mask) {
-    s32 fn_80092B6C(s32, s32);
-    return fn_80092B6C(0, mask);
-}
 
 void fn_80095DDC(void *arg0) {
     void fn_8009429C(void *, s32 *);
