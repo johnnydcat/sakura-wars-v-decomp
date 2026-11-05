@@ -5986,7 +5986,7 @@ u8 *fn_8023ED88(void) {
 #pragma global_optimizer off
 void fn_8023EDFC(u8 *arg0) {
  M2C_UNK DCInvalidateRange();
- s32 excess, size, count, total, bytes, limit, result;
+ s32 size, excess, bytes, total, count, limit, result;
  u8 *tail;
  if((s32)M2C_FIELD(arg0,u8*,2)==2) {
  result=fn_803086D0((u8*)arg0+0x28);
@@ -21710,8 +21710,8 @@ if(callback) callback(info,arg2,params);
 
 void fn_80287340(void *arg0, void *src, void *dst) {
     s32 fn_80287C20(s32, s32, s32);
-    s32 *arg1 = src;
     s32 *arg2 = dst;
+    s32 *arg1 = src;
     memset(arg2, 0, 0x64);
     switch (arg1[0]) {
     case 1:
