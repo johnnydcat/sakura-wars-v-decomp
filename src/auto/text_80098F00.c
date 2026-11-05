@@ -374,11 +374,11 @@ void fn_80099AA4(void **arg0, s32 arg1) {
     }
 }
 
-void fn_80099B90(s32 arg0) {
+u32 fn_80099B90(s32 arg0) {
     s32 fn_800A6B60();
     M2C_UNK fn_800A41F4(s32, s32);
 
-    fn_800A41F4(fn_800A6B60(), arg0);
+    return fn_800A41F4(fn_800A6B60(), arg0);
 }
 
 s32 fn_80099BC4(s32 arg0, s32 arg1) {
@@ -604,6 +604,7 @@ M2C_UNK fn_8009A2A0(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     extern const u8 lbl_803B8A28[];
     void *temp;
     void *obj;
+    u8 *strp;
     s32 count;
     s32 len;
 
@@ -632,12 +633,14 @@ M2C_UNK fn_8009A2A0(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
         if ((arg3 == NULL) || (len <= 0)) {
             M2C_FIELD(temp, void **, 8) = NULL;
         } else {
-            M2C_FIELD(temp, void **, 8) = (void *) fn_803ACD98((u8 *) temp + 8, (const char *) arg3, len, 0);
+            strp = (u8 *) temp + 8;
+            M2C_FIELD(temp, void **, 8) = (void *) fn_803ACD98(strp, (const char *) arg3, len, 0);
         }
     } else {
         M2C_FIELD(temp, void **, 8) = NULL;
     }
-    fn_803ACC50((u8 *) temp + 8);
+    strp = (u8 *) temp + 8;
+    fn_803ACC50(strp);
     M2C_FIELD(temp, void **, 0xC) = M2C_FIELD(arg0, void **, 0x34);
     M2C_FIELD(arg0, void **, 0x34) = temp;
     return arg2;
