@@ -82,6 +82,13 @@ struct ListTask {
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
 };
 
+struct Unk4CC {
+    u8 pad[4];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(s32 arg);
+};
+
 extern "C" M2C_UNK fn_801A47CC(s32);
 extern "C" M2C_UNK fn_8000ECA8(void *, ...);
 extern "C" M2C_UNK fn_80147574(void *, s32);
@@ -14979,10 +14986,11 @@ M2C_UNK fn_8012C9E8(s32 arg0) {
     fn_801B2C3C(arg0, 2, 0x43);
     M2C_FIELD(arg0, s32 *, 0x54) |= 0x10000;
     if (fn_801BFF68(arg0, 1) != 0) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(s32), 0xC8)(arg0);
+        M2C_FIELD(arg0, void (***)(s32), 0x10)[0x32](arg0);
     }
     M2C_FIELD(arg0, s32 *, 0x48) = 1;
-    M2C_FIELD(arg0, s32 *, 0x54) |= 0x2000 | 0x80000;
+    M2C_FIELD(arg0, s32 *, 0x54) |= 0x2000;
+    M2C_FIELD(arg0, s32 *, 0x54) |= 0x80000;
     M2C_FIELD(arg0, s32 *, 0x4CC) = 1;
     M2C_FIELD(arg0, s32 *, 0x4D0) = 1;
 }
