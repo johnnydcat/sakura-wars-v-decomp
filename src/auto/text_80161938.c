@@ -2666,6 +2666,7 @@ M2C_UNK fn_8016F840(void *arg0, s32 arg1) {
     M2C_FIELD(p, f32 *, 0xE0) = arg1 != 0 ? lbl_805731F8 / fn_80381588(arg1) : lbl_805731F8;
 }
 
+#pragma dont_inline on
 void fn_8016F920(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x80) = arg1;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), s32 *, 0xA0) = arg1;
@@ -2673,6 +2674,7 @@ void fn_8016F920(void *arg0, s32 arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), s32 *, 0xBC) = arg1;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), s32 *, 0xD8) = arg1;
 }
+#pragma dont_inline off
 
 void fn_8016F948(void *arg0, s32 arg1, f32 farg0) {
     M2C_UNK fn_8016FDC8();
