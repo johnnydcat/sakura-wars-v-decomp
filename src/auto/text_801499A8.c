@@ -1,5 +1,7 @@
 /* Functions from 0x801499A8 to 0x8014B318, found by decomp-toolkit. */
 #include "common.h"
+extern void *lbl_8056FFC8;
+extern const f32 lbl_80572F10, lbl_80572F14, lbl_80572F18;
 
 #pragma cplusplus on
 struct Actor801499A8 {
@@ -399,6 +401,33 @@ mode=actor_in_mode(b);
 if(mode && !M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return 0;
 }
 return M2C_FIELD(lbl_8056FFBC,s32 *,0x10)==0;
+}
+
+void fn_8014A8C8(void *arg0) {
+ s32 fn_8019F8C0(void *);
+ extern void *lbl_8056FF68;
+ extern s32 lbl_80401940[];
+ s32 index;
+ void *obj;
+ if(group_count(M2C_FIELD(lbl_8056FFBC,void **,0x50),M2C_FIELD(lbl_8056FF68,s32 *,0xC))<=1) return;
+ if(fn_8019F8C0((u8 *)arg0+0x34)==4 && !M2C_FIELD(lbl_8056FF68,s32 *,0x248)) return;
+ if(M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return;
+ index=lbl_80401940[0];
+ obj=M2C_FIELD(arg0,void ***,0x60)[lbl_80401940[0]];
+#pragma cplusplus on
+ if(((Actor801499A8 *)M2C_FIELD(arg0,void **,0x194))->test(1)) {
+#pragma cplusplus reset
+ if(!(M2C_FIELD(arg0,u32 *,4)&2) || !(M2C_FIELD(obj,u32 *,0xF0)&0x8000)) {
+ M2C_FIELD(arg0,s32 *,0x4C)=1;
+ M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)|2)&~4;
+ }
+ } else if((M2C_FIELD(arg0,u32 *,4)&2) || (M2C_FIELD(obj,u32 *,0xF0)&0x8000)) {
+ M2C_FIELD(arg0,s32 *,0x4C)=1;
+ M2C_FIELD(arg0,u32 *,4)&=~6;
+ }
+ if(!(M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[index],u32 *,0xF0)&0x8000)) M2C_FIELD(M2C_FIELD(arg0,void ***,0x58)[0],u32 *,0xA4)|=1;
+ if(!(M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[lbl_80401940[10]],u32 *,0xF0)&0x8000)) M2C_FIELD(M2C_FIELD(arg0,void ***,0x58)[1],u32 *,0xA4)|=1;
+ if(!(M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[lbl_80401940[20]],u32 *,0xF0)&0x8000)) M2C_FIELD(M2C_FIELD(arg0,void ***,0x58)[2],u32 *,0xA4)|=1;
 }
 
 #pragma cplusplus on
