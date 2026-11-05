@@ -1,5 +1,8 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u32 lbl_805705D0;
+extern s64 lbl_805705D8;
+extern s32 lbl_805705E0;
 
 typedef struct DVDAsyncRequest {
     s32 callback;
