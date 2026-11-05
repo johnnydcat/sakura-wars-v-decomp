@@ -1906,7 +1906,9 @@ s32 ISFS_Open(const char *fname, s32 mode)
     ret = IOS_Open((M2C_UNK *) buf, mode);
 done:
     if (buf != NULL) {
-        iosFree(hId_805705BC, buf);
+        if (buf != NULL) {
+            iosFree(hId_805705BC, buf);
+        }
     }
     return ret;
 }
