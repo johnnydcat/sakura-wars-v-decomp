@@ -5077,6 +5077,32 @@ s32 fn_802429D0(void *arg0) {
 #pragma global_optimizer reset
 #pragma dont_inline reset
 
+void fn_80242A94(void *arg0, s32 arg1, s32 arg2) {
+M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
+void fn_80244D04(void *);
+void fn_80249918(void *,s32,void *);
+void fn_8024992C(void *,s32,void *);
+extern u8 lbl_803CDD58[552];
+u8 sp48[64], sp8[64];
+u8 *message;
+fn_80244C90();
+if(!arg0) {
+message=lbl_803CDD58+12;
+fn_80249918(sp8,64,lbl_803CDD58+0xBB);
+fn_8024992C(sp8,64,message);
+fn_80244D04(sp8);
+} else if(!M2C_FIELD(arg0,s32*,4)) {
+message=lbl_803CDD58+0x77;
+fn_80249918(sp48,64,lbl_803CDD58+0xC7);
+fn_8024992C(sp48,64,message);
+fn_80244D04(sp48);
+} else {
+M2C_FIELD(arg0,s32*,0x38)=arg1;
+M2C_FIELD(arg0,s32*,0x3C)=arg2;
+}
+fn_80244CD8();
+}
+
 M2C_UNK fn_80242B68(s32 arg0) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
