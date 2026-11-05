@@ -4793,12 +4793,10 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  u32 strlen(const char *);
  u32 fn_80220720(void *);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
- s32 *entry;
  u8 *s;
+ s32 *entry;
  s32 *paths;
- s32 n;
  u8 *base;
- u8 *top;
  s32 *dst;
  u32 j;
  base=(u8*)arg0;
@@ -4806,8 +4804,8 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  memset(arg0,0,0x2000);
  if(arg1==0) M2C_FIELD(base,s32*,8)=0;
  else {
- n=arg1;
- top=base+0x2000;
+ s32 n=arg1;
+ u8 *top=base+0x2000;
  entry=paths+arg1;
  while(--arg1, --entry, arg1>=0) {
  if(arg1<2 || arg1%2) {
@@ -4822,9 +4820,7 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  *entry=(s32)(top-base);
  }
  }
- {u32 offset=(u32)(top-base)&~3;
- dst=(s32*)(base+offset)-(n+1);
- }
+ dst=(s32*)(base+((u32)(top-base)&~3)-(n+1)*4);
  for(j=0;j<(u32)(n+1);j++) dst[j]=paths[j];
  dst[-1]=n;
  M2C_FIELD(base,s32*,8)=(s32)((u8*)dst-4-base);
@@ -4981,6 +4977,8 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
     fn_802BC100(0, 0, 0x280, 0x1E0);
 }
 
+typedef struct GXColor { u8 r, g, b, a; } GXColor;
+typedef struct OSFatalParam { GXColor fg; GXColor bg; const char *msg; } OSFatalParam;
 #pragma push
 #pragma dont_inline on
 void OSFatal(s32 *fg, s32 *bg, const char *msg) {
