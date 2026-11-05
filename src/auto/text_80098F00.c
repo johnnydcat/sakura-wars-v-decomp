@@ -1296,6 +1296,56 @@ if(p && *(s8 *)p){n=strlen(p);if(!p || n<=0)*arg0=0;else {s32 fn_803ACD98(void *
 }
 done:;
 }
+
+void fn_8009B50C(Variant *arg0, void *arg1) {
+typedef struct { s32 hi, lo; } PairB5;
+typedef union { u64 v; PairB5 i; } ValB5;
+u64 fn_803AD5E0(void *, s32);
+u64 fn_803AD394(ValB5 *);
+u64 fn_803AD7F8(ValB5 *);
+ValB5 x;
+ValB5 val;
+ValB5 t0;
+ValB5 t1;
+ValB5 t2;
+ValB5 t3;
+ValB5 t4;
+ValB5 t5;
+void *s;
+t0.v = fn_803AD5E0(arg1, 0); x = t0;
+t1.v = fn_803AD394(&x); val = t1;
+switch (val.i.hi) {
+case 0:
+arg0->value.i = val.i.lo;
+arg0->type = 0;
+StrRef_release(&arg0->obj);
+arg0->obj = NULL;
+break;
+case 1:
+arg0->value.f = *(f32 *)&val.i.lo;
+arg0->type = 1;
+StrRef_release(&arg0->obj);
+arg0->obj = NULL;
+break;
+case 2:
+StrRef_init(&s, (const char *)val.i.lo);
+StrRef_release(&arg0->obj);
+if (s != NULL) M2C_FIELD(s, s32 *, 8)++;
+arg0->obj = s;
+arg0->unk8 = 0;
+arg0->unkC = 0;
+arg0->type = 2;
+StrRef_release(&s);
+t2.v = fn_803AD7F8(&x); x = t2;
+t3.v = fn_803AD394(&x);
+arg0->unk8 = t3.i.lo;
+t4.v = fn_803AD7F8(&x); x = t4;
+t5.v = fn_803AD394(&x);
+arg0->unkC = t5.i.lo;
+break;
+}
+}
+
 #pragma pop
 
 void fn_8009B748(Variant *arg0,void *arg1,s32 arg2,s32 arg3) {
@@ -1444,6 +1494,46 @@ s32 fn_8009BDB0(void *arg0, s32 *arg1, s32 arg2) {
     }
     return (size + 0xF) & ~0xF;
 }
+
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+s32 fn_8009C12C(void *arg0,s32 arg1) {
+ M2C_UNK fn_8000ED4C(const char *,...);
+ s32 fn_800A9D0C(s32,void *);
+ M2C_UNK fn_8009B8D8(s32,s16,s16,Variant *);
+ extern char lbl_803B8A98[];
+ Variant v;
+ void *str;
+ s32 j;
+ u8 *base,*item,*entry;
+ s32 i;
+ void *obj;
+ if(M2C_FIELD(arg1,u32 *,0)!=0x53464C47) {fn_8000ED4C((char *)lbl_803B8A98+0x21);return 0;}
+ base=(u8 *)arg1+Swap32(M2C_FIELD(arg1,u32 *,8));
+ item=base+M2C_FIELD(base,s32 *,8);
+ entry=base+M2C_FIELD(base,s32 *,0);
+ for(i=0;i<M2C_FIELD(base,s32 *,4);entry+=16,i++) {
+ if(!fn_800A9D0C((s32)arg0,base+M2C_FIELD(entry,s32 *,0))) {fn_8000ED4C((char *)lbl_803B8A98+0x21);return 0;}
+ }
+ j=0;
+ if(M2C_FIELD(base,s32 *,12)>0) {
+ for(;j<M2C_FIELD(base,s32 *,12);item+=16,j++) {
+ v.obj=NULL;v.value.i=0;v.type=0;
+ StrRef_init(&str,(char *)base+M2C_FIELD(item,s32 *,0));
+ StrRef_release(&v.obj);
+ obj=str;
+ if(obj) M2C_FIELD(obj,s32 *,8)++;
+ v.obj=obj;v.unk8=0;v.unkC=0;v.type=2;
+ StrRef_release(&str);
+ v.unk8=M2C_FIELD(item,s32 *,8);
+ v.unkC=M2C_FIELD(item,s32 *,12);
+ fn_8009B8D8((s32)arg0,M2C_FIELD(item,s16 *,4),M2C_FIELD(item,s16 *,6),&v);
+ VariantRelease(&v);
+ }
+ }
+ return 1;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_8009C378(void *arg0, u32 *arg1) {
     extern char lbl_803B8A98[];
