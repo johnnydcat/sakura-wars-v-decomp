@@ -5087,7 +5087,7 @@ void *fn_800FC3EC(void *arg0) {
  M2C_FIELD(arg0,u32 *,0x48)|=8;
  obj=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C),s32 *,0x1A8);
  p=fn_8036B1F4(obj,7,0,0);
- v[0]=v[1]=v[2]=v[3]=0;
+ v[0]=0; v[1]=0; v[2]=0; v[3]=0;
  *(f32 *)v=lbl_805724C0;
  fn_8039E338((void *)p,(void *)p,v);
  fn_8039E28C((void *)fn_8036B1F4(obj,8,0,0));
