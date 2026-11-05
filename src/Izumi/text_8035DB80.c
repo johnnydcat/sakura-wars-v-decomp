@@ -3431,6 +3431,7 @@ M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
     fn_80362684(arg0);
     return 1;
 }
+#pragma optimization_level reset
 #pragma opt_strength_reduction reset
 
 #pragma cplusplus on
