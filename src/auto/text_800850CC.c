@@ -1,5 +1,6 @@
 /* Functions from 0x800850CC to 0x8008CB24, found by decomp-toolkit. */
 #include "common.h"
+extern f32 lbl_805719D0, lbl_805719E0;
 
 typedef struct {
     u8 unk00[0x14];
