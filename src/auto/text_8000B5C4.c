@@ -1,10 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 
-static inline s32 HasData_80025664(void *data) {
-    if (M2C_FIELD(data, s32 *, 4) == 0) return 0;
-    return 1;
-}
 
 typedef struct DebugTableLayout8006 { s32 a[4]; s32 b[4]; char rest[0x208-0x20]; } DebugTableLayout8006;
 extern const f32 lbl_8057116C;
@@ -4204,9 +4200,9 @@ if (arg1 >= 0 && arg1 < 2) {
 off=arg1*0x118; p=(u8*)arg0+off;
 if (M2C_FIELD(p,s32*,0x680)) {
 M2C_FIELD(p,f32*,0x690)=farg0*M2C_FIELD(arg0,f32*,0x150);
-prev=M2C_FIELD(p,f32*,0x68C);
 scale=(f32)(u32)lbl_8043B210[0];
 denom=scale*M2C_FIELD(lbl_8043B210,f32*,0x44);
+prev=M2C_FIELD(p,f32*,0x68C);
 M2C_FIELD((u8*)arg0+off,f32*,0x694)=(M2C_FIELD(p,f32*,0x690)-prev)/(f32)(u32)fn_8038155C(lbl_8043B210,(lbl_80570E78*farg1)/denom);
 }
 }
@@ -18722,20 +18718,24 @@ void fn_8005B174(void *arg0, s32 arg1) {
     }
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_8005B2F4(void *arg0, s32 arg1, s32 arg2) {
     void fn_8005B1CC(void *, f32);
+    u32 raw;
     u32 n;
 
     switch (arg1) {
     case 0:
-        if ((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), u32 *, 0x28)) < 0) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), u32 *, 0x28);
+        if ((s32)ABDA_SWAP32(raw) < 0) {
             return;
         }
         n = **M2C_FIELD(arg0, u32 ***, 0x2C);
-        if (ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), u32 *, 0x28)) >= ABDA_SWAP32(n)) {
+        if (ABDA_SWAP32(raw) >= ABDA_SWAP32(n)) {
             return;
         }
-        M2C_FIELD(arg0, s32 *, 0x64) = ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), u32 *, 0x28));
+        M2C_FIELD(arg0, s32 *, 0x64) = ABDA_SWAP32(raw);
         M2C_FIELD(arg0, f32 *, 0x50) = M2C_FIELD(arg0, f32 *, 0x30);
         M2C_FIELD(arg0, f32 *, 0x54) = M2C_FIELD(arg0, f32 *, 0x34);
         M2C_FIELD(arg0, f32 *, 0x58) = M2C_FIELD(arg0, f32 *, 0x38);
@@ -18759,9 +18759,7 @@ void fn_8005B2F4(void *arg0, s32 arg1, s32 arg2) {
         break;
     }
 }
-
-#pragma push
-#pragma dont_inline off
+#pragma pop
 void fn_8005B3FC(void *arg0, void *arg1, M2C_UNK *arg2, void *arg3) {
     M2C_UNK fn_8039E414(void *, void *);
     M2C_UNK fn_8039E5C8(f32 *, void *, f32 *);
