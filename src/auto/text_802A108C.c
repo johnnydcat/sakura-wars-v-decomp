@@ -24,6 +24,8 @@ typedef struct Vtbl802A2A50 {
     s32 (*s5)(void *, s32, s32, s32, s32);
 } Vtbl802A2A50;
 
+M2C_UNK fn_802A3350();
+
 #pragma cplusplus on
 struct VOpen {
     virtual void slot0();
@@ -607,6 +609,40 @@ s32 fn_802A2930(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return ((s32 (*)(void *, s32, s32, char *, s32, s32)) M2C_FIELD(*(void **) arg0, void **, 0x1C))(arg0, arg2, arg3, path, b, c);
     }
     return ((s32 (*)(void *, s32, s32, s32, s32)) M2C_FIELD(*(void **) arg0, void **, 0x18))(arg0, arg2, arg3, info.b, info.c);
+}
+
+s32 fn_802A2A50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_802A3350();
+    M2C_UNK fn_8021C474(s32, s32, s32);
+    M2C_UNK fn_8021C4E4(s32, s32, s32);
+    s32 strlen(s32);
+    Info802A2A50 info;
+    char buf[0x100];
+    Vtbl802A2A50 *vtbl;
+    char *path;
+    s32 len;
+    s32 len2;
+
+    if (fn_802A3350(M2C_FIELD(arg0, s32 *, 4), arg1, &info) == 0) {
+        return 0;
+    }
+    path = info.path;
+    if (path != NULL) {
+        if (*path != '/') {
+            len = strlen((s32) path);
+            len2 = strlen((s32) arg0 + 8);
+            if ((u32) (len + len2) >= 0x100) {
+                return 0;
+            }
+            fn_8021C474((s32) buf, (s32) arg0 + 8, len2 + 1);
+            fn_8021C4E4((s32) buf, (s32) path, len + 1);
+            path = buf;
+        }
+        vtbl = M2C_FIELD(arg0, Vtbl802A2A50 **, 0);
+        return vtbl->s4(arg0, arg2, arg3, path, info.unk10, info.unk14);
+    }
+    vtbl = M2C_FIELD(arg0, Vtbl802A2A50 **, 0);
+    return vtbl->s5(arg0, arg2, arg3, info.unk10, info.unk14);
 }
 
 void fn_802A2B70(s32 arg0, s32 arg1) {
@@ -1226,6 +1262,29 @@ s32 fn_802A45B0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5) 
  return 1;
 }
 
+s32 fn_802A46C0(void *arg0, void *arg1) {
+    s32 info[6];
+    s32 block[2];
+    u32 count;
+    u32 i;
+    s32 size;
+    s32 j;
+    count = fn_802A2600(arg1);
+    size = (count * 0x64 + 3) & ~3;
+    for (i = 0; i < count; i++) {
+        if (fn_802A2680(arg1, i, block)) {
+            for (j = block[0]; j > 0; j--) {
+                if (block[1]) size = ((size + 0x3F) & ~31) + ((block[1] + 3) & ~3);
+            }
+        }
+    }
+    size += (fn_802A2610(arg1) * 8 + 7) & ~3;
+    if (fn_802A2690(arg1, info)) {
+        size = size + ((info[0] * 0x4B4 + 3) & ~3) + ((info[2] * 0x10B4 + 3) & ~3) + ((info[5] * 0x234 + 3) & ~3) + ((info[1] * 0xD0 + 3) & ~3);
+    }
+    return size + ((fn_802A26D0(arg1) * 8 + 7) & ~3);
+}
+
 s32 fn_802A4810(void *arg0, void *arg1) {
     s32 buf[8];
     s32 var_r31;
@@ -1327,6 +1386,30 @@ s32 fn_802A63F0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5) 
     fn_802B0150(arg1, M2C_FIELD(arg3, s32 *, 4));
     fn_802B0160(arg1, M2C_FIELD(arg3, u8 *, 8));
     return 0;
+}
+
+s32 fn_802A6530(void *arg0,u32 arg1,s32 arg2,s32 arg3) {
+s32 fn_802A3BF0(void *,u32,s32,s32*,s32);
+u8 loader[0x220]; s32 size;
+void *inner; RangeTable *table; s32 result; u32 value;
+inner=M2C_FIELD(arg0,void**,0x10);
+if(inner==NULL) result=0; else result=fn_802A25B0(inner);
+if(result==0) return 0;
+if(arg1>=fn_802A2610(M2C_FIELD(arg0,void**,0x10))) return 0;
+table=M2C_FIELD(arg0,RangeTable**,0x14);
+if(table==NULL) value=0;
+else if(arg1>=table->count) value=0;
+else value=table->entries[arg1].a;
+if(value) return 1;
+if(!arg2) return 0;
+fn_802A3B70(loader,M2C_FIELD(arg0,s32*,0x10));
+result=fn_802A3BF0(loader,arg1,arg2,&size,arg3);
+if(!result) {fn_802A3BB0(loader,-1);return 0;}
+table=M2C_FIELD(arg0,RangeTable**,0x14);
+if(table) table->entries[arg1].a=result;
+table=M2C_FIELD(arg0,RangeTable**,0x14);
+if(table) table->entries[arg1].b=size;
+fn_802A3BB0(loader,-1); return 1;
 }
 
 s32 fn_802A66A0(void *arg0, u32 arg1) {
