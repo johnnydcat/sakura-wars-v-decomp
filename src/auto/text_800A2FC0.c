@@ -15,12 +15,13 @@ s32 fn_800B035C(void*,s32*);
 s32 fn_800B04DC(void*,s32*);
 s32 *fn_800BE5A4(s32*);
 s32 result;
-u32 offset;
 u32 b=arg1[2], a=arg1[1];
 u32 size;
 u32 end;
+u32 offset, hi, lo;
 s32 *p;
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
+hi=(a>>24)|((a>>8)&0xff00); lo=(a<<24)|((a<<8)&0xff0000);
+size=hi|lo;
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=(offset&0xffff00ff)|((b>>8)&0xff00);
@@ -7717,10 +7718,10 @@ M2C_UNK fn_800BF080(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, f32 *, 0x3C) = spC;
     M2C_FIELD(arg0, f32 *, 0x40) = sp8;
     M2C_FIELD(arg0, f32 *, 0x44) = spC + (sp1C / sp14);
+    M2C_FIELD(arg0, f32 *, 0x48) = sp8 + (sp18 / sp10);
     M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80571EC8;
     M2C_FIELD(arg0, f32 *, 0x50) = lbl_80571EC8;
     M2C_FIELD(arg0, f32 *, 0x54) = lbl_80571EC8;
-    M2C_FIELD(arg0, f32 *, 0x48) = sp8 + (sp18 / sp10);
     M2C_FIELD(arg0, f32 *, 0x58) = sp1C / sp1C;
     M2C_FIELD(arg0, f32 *, 0x60) = lbl_80571ECC;
     M2C_FIELD(arg0, s32 *, 0x6C) = arg2;
@@ -7732,6 +7733,7 @@ M2C_UNK fn_800BF080(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return (M2C_UNK) arg0;
 }
 
+#pragma global_optimizer reset
 #pragma cplusplus on
 extern "C" M2C_UNK fn_800BF1D8(void *arg0, s32 arg1) {
     extern u8 lbl_803EC888[];
@@ -15114,6 +15116,27 @@ extern "C" void fn_800E1084(void *arg0) {
         *(volatile s16 *) 0xCC008000 = 0;
         *(volatile s16 *) 0xCC008000 = y1;
     }
+}
+
+void fn_800E1464(s32 arg0,s32 arg1) {
+M2C_UNK strcpy(s32,s32);
+M2C_UNK fn_8021C4B8(s32,void *);
+u8 SCGetLanguage(void);
+extern u8 lbl_803BA6D8[];
+if(arg1==0) strcpy(arg0,(s32)(lbl_803BA6D8+0xD));
+else strcpy(arg0,(s32)(lbl_803BA6D8+0x15));
+switch(SCGetLanguage()) {
+case 0: fn_8021C4B8(arg0,lbl_803BA6D8+29); break;
+case 1: fn_8021C4B8(arg0,lbl_803BA6D8+37); break;
+case 2: fn_8021C4B8(arg0,lbl_803BA6D8+45); break;
+case 3: fn_8021C4B8(arg0,lbl_803BA6D8+53); break;
+case 4: fn_8021C4B8(arg0,lbl_803BA6D8+61); break;
+case 5: fn_8021C4B8(arg0,lbl_803BA6D8+69); break;
+case 6: fn_8021C4B8(arg0,lbl_803BA6D8+77); break;
+case 7: fn_8021C4B8(arg0,lbl_803BA6D8+85); break;
+case 9: fn_8021C4B8(arg0,lbl_803BA6D8+93); break;
+default: fn_8021C4B8(arg0,lbl_803BA6D8+0x1D); break;
+}
 }
 
 #pragma cplusplus reset
