@@ -16846,7 +16846,7 @@ s32 fn_8028597C(void *arg0, u64 *arg1) {
 
 s32 fn_802859F8(void *arg0, s32 arg1, s32 *arg2) {
     void *result;
-    u32 value;
+    s32 value;
     s32 out;
     void *fn_8028507C(void *, s32);
     s32 fn_80282748(s32, s32);
@@ -16959,6 +16959,26 @@ s32 fn_80285C40(void *arg0, s32 arg1, s32 *arg2) {
     }
     *arg2 = fn_802824F0(entry + 2, fn_80282748(2, 5)) & 0xFFFFF;
     return 1;
+}
+
+s32 fn_80285CB4(void *arg0, s32 arg1, s32 *arg2) {
+ void *result; u32 value; s32 out;
+ void *fn_8028507C(void *, s32);
+ s32 fn_80282748(s32, s32);
+ *arg2=0;
+ result=fn_8028507C(arg0,arg1);
+ if(result==NULL) return 0;
+ value=fn_802824F0((u8*)result+1,fn_80282748(1,2));
+ if(M2C_FIELD(arg0,s32 *,0x10)==0xC8) value=((value>>4)&15)+0x40;
+ if(value==0x41) out=1;
+ else if(value==0x42) out=3;
+ else if(value==0x43) out=4;
+ else if(value==0x47) out=5;
+ else if(value==0x48) out=6;
+ else if(value==0x49) out=7;
+ else if(value==0x4A) out=8;
+ else out=0;
+ *arg2=out; return 1;
 }
 
 s32 fn_80285DBC(void *arg0, s32 arg1, s32 *arg2) {
