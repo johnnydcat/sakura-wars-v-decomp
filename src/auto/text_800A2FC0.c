@@ -1,5 +1,9 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_803ED858[56];
+extern s32 lbl_8044AE00[4];
+void fn_80011E6C(void *);
+void fn_800121F0(void *);
 extern s32 lbl_803ECB3C[3], lbl_803ECB48[4];
 typedef union ScriptValue { u64 value; u32 words[2]; } ScriptValue;
 extern const char lbl_803B8C60[];
@@ -8536,6 +8540,44 @@ M2C_UNK fn_800C6094(void *arg0) {
         fn_800C3A38(M2C_FIELD(arg0, s32 *, 0x7C), M2C_FIELD(arg0, void **, 0x14), idx);
 }
 
+s32 fn_800C6740(void *arg0) {
+    extern const char lbl_803B9A80[];
+    extern f32 lbl_80571F78;
+    M2C_UNK fn_80379D08(const char *, ...);
+    s32 fn_800C79B4(void *);
+    M2C_UNK fn_800C685C(void *, M2C_UNK, M2C_UNK, M2C_UNK);
+    u32 idx;
+    void *obj;
+    void *entry;
+    u32 i;
+    s32 off;
+
+    idx = M2C_FIELD(arg0, u32 *, 0x4C);
+    M2C_FIELD(arg0, u32 *, 0x48) = idx;
+    obj = M2C_FIELD(arg0, void **, 0x14);
+    M2C_FIELD(arg0, s32 *, 0x4C) = -1;
+    if (idx >= M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x18)) {
+        entry = NULL;
+    } else {
+        entry = M2C_FIELD(obj, void ***, 0x1C)[idx];
+    }
+    fn_80379D08(lbl_803B9A80 + 0xBE, M2C_FIELD(M2C_FIELD(entry, void **, 0x14), s32 *, 0x10));
+    if (fn_800C79B4(arg0) == 0) {
+        return 0;
+    }
+    fn_800C685C(arg0, 0, 0, 1);
+    for (i = 0, off = 0; i < M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), u32 *, 0x18); off += 4, i++) {
+        obj = M2C_FIELD(arg0, void **, 0x14);
+        if (*(s32 *)(M2C_FIELD(obj, u8 **, 0x20) + off) != 0) {
+            fn_800C3B1C(M2C_FIELD(arg0, s32 *, 0x7C), obj, i, *(s32 *)(M2C_FIELD(obj, u8 **, 0x20) + off));
+        }
+    }
+    M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80571F78;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, u32 *, 4) &= ~4;
+    return 1;
+}
+
 s32 fn_800C7494(void *arg0, void *arg1) {
     void *elem;
     void *temp_r7;
@@ -9999,8 +10041,7 @@ void *node=M2C_FIELD(arg0,void **,0x50);
 void *obj;
 s32 value;
 s32 index;
-bool empty=ListIsEmpty(node);
-if(empty == true) value=-1;
+if((u8)ListIsEmpty(node)) value=-1;
 else value=M2C_FIELD(fn_800D85C8(node,M2C_FIELD(node,s32 *,0x1c)),s32 *,0x14);
 switch(arg1) {
 case 0:
