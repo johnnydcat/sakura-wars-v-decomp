@@ -181,24 +181,6 @@ static inline void ListCallAll(ListNode *end) {
     }
 }
 
-typedef struct { s32 count; void *first; void *last; } JobQueue;
-static inline void *JobQueue_pop(JobQueue *queue) {
-    M2C_UNK fn_802B1890(void *, void **);
-    void *node;
-    void *obj;
-    s32 level;
-    level = OSDisableInterrupts();
-    if (queue->count == 0) {
-        OSRestoreInterrupts(level);
-        return NULL;
-    }
-    node = queue->first;
-    obj = (char *)node - 4;
-    fn_802B1890(queue, &node);
-    OSRestoreInterrupts(level);
-    return obj;
-}
-
 static inline s32 ClampIndex(s32 x) {
     if (x > 0x7F) {
         return 0x7F;
@@ -1446,41 +1428,42 @@ void fn_802AF4C0(void *arg0) {
 }
 
 void fn_802AF530(void *self, void *other) {
+    typedef struct Link {
+        struct Link *next;
+        struct Link *prev;
+    } Link;
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_802B1930(void *, void **, void *);
     void *it1;
     void *it2;
-    u8 *p;
-    u8 *q;
+    Link *p;
     u8 *obj;
     u8 *arg0 = self;
     u8 *arg1 = other;
     s32 outer;
-    s32 level2;
-    s32 level3;
+    s32 inner;
     u8 *node;
 
     outer = OSDisableInterrupts();
-    level2 = OSDisableInterrupts();
+    inner = OSDisableInterrupts();
     node = arg1 + 0xFC;
     fn_802B1960((s32) arg0 + 4, (s32) node);
     it1 = arg0 + 0x14;
     fn_802B1930(arg0 + 0x10, &it1, node);
-    OSRestoreInterrupts(level2);
-    level3 = OSDisableInterrupts();
+    OSRestoreInterrupts(inner);
+    inner = OSDisableInterrupts();
     fn_802B1960((s32) arg0 + 0x10, (s32) node);
-    p = arg0 + 8;
-    while (p != M2C_FIELD(arg0, u8 **, 8)) {
-        q = M2C_FIELD(p, u8 **, 4);
-        if (M2C_FIELD(q, s32 *, -0x54) <= M2C_FIELD(arg1, s32 *, 0xA8)) {
+    p = (Link *) (arg0 + 8);
+    while (p != ((Link *) (arg0 + 8))->next) {
+        if (M2C_FIELD(p->prev, s32 *, -0x54) <= M2C_FIELD(arg1, s32 *, 0xA8)) {
             break;
         }
-        p = q;
+        p = p->prev;
     }
     it2 = p;
     fn_802B1930(arg0 + 4, &it2, node);
-    OSRestoreInterrupts(level3);
+    OSRestoreInterrupts(inner);
     while (node != arg0 + 8) {
         obj = node - 0xFC;
         if (M2C_FIELD(node, s32 *, -0x54) <= 1) {
