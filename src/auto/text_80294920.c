@@ -1045,6 +1045,7 @@ extern "C" void fn_802968E0(void *arg0,s32 arg1,f32 farg0) {
  OSRestoreInterrupts(lock.enabled);
 #pragma cplusplus reset
 }
+#pragma global_optimizer reset
 void fn_80296B10(void *arg0,s32 arg1) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 void fn_802AFAE0(s32,u16*,u16*,u16*,u16*,u16*);
@@ -2037,8 +2038,8 @@ void fn_80298E00(void *arg0,s32 arg1,s32 arg2) {
  M2C_FIELD(arg0,s32 *,0x88)=1;
  M2C_FIELD(arg0,u8 *,0x8C)=0;
  break;
- case 2: break;
- default:break;
+ case 2: return;
+ default:return;
  }
  } else {
  switch(M2C_FIELD(arg0,s32 *,0x88)) {
@@ -2049,8 +2050,8 @@ void fn_80298E00(void *arg0,s32 arg1,s32 arg2) {
  M2C_FIELD(arg0,s32 *,0x88)=3;
  M2C_FIELD(arg0,u8 *,0x8C)=1;
  break;
- case 0:break;
- default:break;
+ case 0:return;
+ default:return;
  }
  }
 }
