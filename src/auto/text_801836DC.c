@@ -3384,13 +3384,14 @@ void fn_801A5B18(void *,s32,s32,s32,s32,f32);
 extern u8 lbl_804054A0[];
 extern f32 lbl_805733A8;
 extern s32 lbl_8056FF68,lbl_8056FF6C;
-void *other; void **list; u32 count,i; void *actor; void *p; s32 value;
+void *other; void **list; u32 count,i; void *actor; void *p; s32 value; f32 zero;
 fn_801BE204(arg0,arg1,arg2);
+zero=lbl_805733A8;
 M2C_FIELD(arg0,u8 **,0x10)=lbl_804054A0;
 M2C_FIELD(arg0,u8 **,0x34)=lbl_804054A0+0x38;
 M2C_FIELD(arg0,u32 *,0)=0x4E4B5441;
 M2C_FIELD(arg0,s32 *,0x60)=0;
-M2C_FIELD(arg0,f32 *,0x64)=lbl_805733A8;
+M2C_FIELD(arg0,f32 *,0x64)=zero;
 M2C_FIELD(arg0,s32 *,0x6C)=M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x238)+0x324;
 M2C_FIELD(arg0,s32 *,0x74)=0;
 M2C_FIELD(arg0,s32 *,0x70)=arg3;
@@ -3402,7 +3403,7 @@ p=fn_800A6B60(); M2C_FIELD(p,u32 *,0x18)|=0x0EF08000;
 if(!M2C_FIELD(lbl_8056FF68,s32 *,0x284)) {
 count=M2C_FIELD(lbl_8056FFBC,u32 *,0x3B4);
 list=(void **)((u8*)lbl_8056FFBC+0x228);
-for(i=0;i<count;i++,list++) {
+for(i=0;i<count;list++,i++) {
 actor=*list;
 #pragma cplusplus on
 other=((ActorVt*)actor)->v41();
@@ -3418,7 +3419,7 @@ M2C_FIELD(arg0,void **,0x78)=actor; break;
 }
 }
 p=M2C_FIELD(lbl_8056FFBC,void **,0x50);
-value=p?M2C_FIELD(p,s32 *,0x1E4):0;
+if(p==NULL) value=0; else value=M2C_FIELD(p,s32 *,0x1E4);
 p=M2C_FIELD(arg0,void **,0x4C);
 M2C_FIELD(p,s32 *,0xA0)+=value;
 fn_801CBE8C(M2C_FIELD(arg0,void **,0x4C));
@@ -3524,6 +3525,62 @@ void fn_8018D50C(void *arg0) {
         }
         M2C_FIELD(arg0, f32 *, 0x64) = M2C_FIELD(arg0, f32 *, 0x64) + v;
     }
+}
+
+void fn_8018D578(void *arg0) {
+void *fn_801AF724(s32,s32,s32,s32,s32,f32,f32,f32);
+f32 fn_801AFD10(s32,void*,void*,s32,s32,s32);
+s32 fn_801B2D10(void*,s32);
+void *fn_801B38B0(void*,void*,s32,void*);
+void fn_801B444C(void*,s32,f32);
+s32 fn_801C113C(void*);
+s32 fn_801CC084(s32);
+f32 fn_80381588(u32);
+extern void *lbl_8056FF88;
+extern f32 lbl_805733A8;
+void **list; u32 count; void *manager; void *resource; u32 i;
+void *owner; void *actor; void *p; void *table; u32 index;
+s32 mode,enabled,check; f32 scale,amount;
+if(M2C_FIELD(arg0,u32*,0x48)&0x21) return;
+count=M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);
+list=(void**)((u8*)lbl_8056FFBC+0xbb4);
+manager=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x88):0;
+if(!manager) return;
+owner=M2C_FIELD(arg0,void**,0x4c);
+index=M2C_FIELD(arg0,s32*,0x60)+0x1b;
+if(!M2C_FIELD(owner,void**,0x21c)) resource=0;
+else {
+index=fn_801B2D10(owner,index);
+table=M2C_FIELD(owner,void**,0x21c);
+if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) p=0;
+else p=(u8*)M2C_FIELD(table,void**,0x1c)+index*12;
+if(p) { if(!M2C_FIELD(p,u8*,9)) resource=0; else resource=M2C_FIELD(p,void**,4); } else resource=0;
+}
+fn_801AF97C(manager,0);
+for(i=0;i<count;i++,list++) {
+actor=*list;
+p=M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x1bc);
+p=M2C_FIELD(p,u8*,8) ? M2C_FIELD(p,void**,0):0;
+if(p) scale=fn_80381588(M2C_FIELD(p,u32*,0x1c)>>16); else scale=lbl_805733A8;
+mode=0; enabled=1;
+check=fn_801CC084(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),s32*,0x94))==0;
+if(check) {
+check=fn_801C113C(M2C_FIELD(arg0,void**,0x4c))==1;
+if(check) { mode=1; enabled=0; }
+}
+if(M2C_FIELD(arg0,s32*,0x7c)) enabled=0;
+fn_801C128C(M2C_FIELD(arg0,void**,0x4c));
+amount=fn_801AFD10((s32)manager,M2C_FIELD(arg0,void**,0x4c),actor,0,M2C_FIELD(arg0,s32*,0x60),1);
+fn_801AF724((s32)manager,M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),s32*,0x90),M2C_FIELD(actor,s32*,0x90),mode,enabled,scale,amount,lbl_805733A8);
+if(!(M2C_FIELD(arg0,u32*,0x48)&0x81)) {
+s32 id=M2C_FIELD(arg0,s32*,0x60);
+if(id) fn_801B444C(M2C_FIELD(arg0,void**,0x4c),id+0x2773,scale);
+}
+if(!(M2C_FIELD(arg0,u32*,0x48)&9) && resource) {
+p=fn_801B38B0(M2C_FIELD(arg0,void**,0x4c),resource,M2C_FIELD(arg0,s32*,0x60)+0x2774,actor);
+if(p) M2C_FIELD(p,f32*,0xfc)=scale;
+}
+}
 }
 
 #pragma cplusplus reset
@@ -18878,7 +18935,7 @@ extern "C" s16 fn_801C8284(void *arg0, s32 arg1) {
 
 extern "C" s32 fn_80142D30(void *, s16, s32);
 extern "C" void *fn_80145C34(void *, void *);
-extern "C" s32 fn_80145D54(void *, s16, s16);
+extern "C" s32 fn_80145D54(void *, s32, s32);
 #pragma use_lmw_stmw on
 extern "C" s32 fn_801C8958(void *arg0, s16 arg1, s16 arg2) {
     extern const s16 lbl_805738A8[4];
