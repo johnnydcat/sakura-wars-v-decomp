@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern const f32 lbl_803CC6E0[4];
 static inline void CriAdvance41FF0(void *obj, void *out, s32 count) {
  s32 offset=M2C_FIELD(obj,s32*,0x10);
  s32 remaining=M2C_FIELD(obj,s32*,0xC);
@@ -4316,6 +4317,39 @@ void fn_80238668(void *arg0) {
         }
     }
     fn_80248F84();
+}
+
+void fn_80238C88(f32 *arg0, f32 *arg1, s16 *arg2) {
+    s32 i;
+    f32 s;
+    for (i = 32; i != 0; i--) {
+        s = lbl_803CC6E0[0];
+        s += arg1[0] * arg0[0];
+        s += arg1[1] * arg0[0x60];
+        s += arg1[2] * arg0[0x80];
+        s += arg1[3] * arg0[0xE0];
+        s += arg1[4] * arg0[0x100];
+        s += arg1[5] * arg0[0x160];
+        s += arg1[6] * arg0[0x180];
+        s += arg1[7] * arg0[0x1E0];
+        s += arg1[8] * arg0[0x200];
+        s += arg1[9] * arg0[0x260];
+        s += arg1[10] * arg0[0x280];
+        s += arg1[11] * arg0[0x2E0];
+        s += arg1[12] * arg0[0x300];
+        s += arg1[13] * arg0[0x360];
+        s += arg1[14] * arg0[0x380];
+        s += arg1[15] * arg0[0x3E0];
+        arg1 += 16;
+        arg0++;
+        if (s > lbl_803CC6E0[1]) {
+            *arg2++ = 0x7FFF;
+        } else if (s < lbl_803CC6E0[2]) {
+            *arg2++ = -0x8000;
+        } else {
+            *arg2++ = (s32)s >> 16;
+        }
+    }
 }
 
 extern void (*lbl_8040E498[])(void *,s32,u8 *);
@@ -20016,10 +20050,9 @@ fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0xFA));
 if(fn_80286AA8(arg0,arg1)==1) params[7]=1; else params[7]=0;
 if(fn_802869F0(arg0)==1) {
 stride=M2C_FIELD(arg2,s32*,0x10);
-offset=M2C_FIELD(arg2,s32*,4);
 value=stride*(M2C_FIELD(arg2,s32*,0xC)-1);
+M2C_FIELD(arg2,s32*,4)+=value;
 M2C_FIELD(arg2,s32*,0x10)=-stride;
-M2C_FIELD(arg2,s32*,4)=offset+value;
 }
 callback=*(void (**)(void *,void *,void *))((u8*)arg0+0x68);
 if(callback) callback(info,arg2,params);
