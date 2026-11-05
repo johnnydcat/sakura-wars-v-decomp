@@ -21122,6 +21122,29 @@ s32 fn_8006234C(s32 arg0, s32 arg1) {
     return fn_80376CE4(arg1, arg0) != 0;
 }
 
+s32 fn_80062384(void *arg0, s32 arg1, s32 arg2, void *arg3) {
+void fn_803A1100(s32,s32);
+Vec4_80048EF0 sp28, sp18, sp8;
+f32 dist = fn_803787CC(&sp28,arg0,arg1);
+if (dist > M2C_FIELD(arg0,f32 *,0x10)) return 0;
+if (arg3 != NULL) {
+fn_803A1240(&sp8,arg0,&sp28);
+sp18=sp8;
+M2C_FIELD(arg3,f32 *,0x60)=sp18.x;
+M2C_FIELD(arg3,f32 *,0x64)=sp18.y;
+M2C_FIELD(arg3,f32 *,0x68)=sp18.z;
+M2C_FIELD(arg3,f32 *,0x6C)=sp18.w;
+fn_803A1100((s32)((u8*)arg3+0x60),(s32)((u8*)arg3+0x60));
+M2C_FIELD(arg3,f32 *,0)=sp28.x;
+M2C_FIELD(arg3,f32 *,4)=sp28.y;
+M2C_FIELD(arg3,f32 *,8)=sp28.z;
+M2C_FIELD(arg3,f32 *,12)=sp28.w;
+M2C_FIELD(arg3,f32 *,0x70)=M2C_FIELD(arg0,f32 *,0x10)-dist;
+M2C_FIELD(arg3,s32 *,0x78)=arg1;
+}
+return 1;
+}
+
 s32 fn_80062990(s32 arg0, s32 arg1) {
     s32 fn_80376954(s32, s32);
     return fn_80376954(arg1, arg0) != 0;
@@ -23482,6 +23505,50 @@ void *fn_8006BE90(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_8006C970(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
+M2C_UNK fn_8006C694(void *, s32, f32 *);
+s32 fn_803AECAC();
+f32 fn_803AED40(s32);
+s32 fn_803AF2B4(s32, M2C_UNK);
+s32 fn_803AF2EC(s32, s32, M2C_UNK);
+s32 fn_803AF3A8(s32);
+s32 fn_803AF3B0(s32, s32);
+M2C_UNK fn_803AF4B4(s32, s32);
+extern s32 lbl_8056ED94, lbl_8056ED9C;
+extern const f32 lbl_80571808;
+f32 values[6];
+f32 *dst;
+s32 node, child, i, root;
+root=M2C_FIELD(arg0,s32*,0x120);
+if(root) {
+node=fn_803AF2EC(root,lbl_8056ED94,0);
+while(node) {
+if(arg1==fn_803AECAC(fn_803AF4B4(node,lbl_8056ED9C))) break;
+node=fn_803AF3B0(node,lbl_8056ED94);
+}
+if(node) {
+child=fn_803AF2B4(node,0);
+dst=values;
+i=0;
+do {
+*dst=fn_803AED40(child+8);
+child=fn_803AF3A8(child);
+i++;
+dst++;
+} while(i<6);
+fn_8006C694(arg0,arg1,values);
+return;
+}
+}
+values[0]=lbl_80571808;
+values[1]=lbl_80571808;
+values[2]=lbl_80571808;
+values[3]=lbl_80571808;
+values[4]=lbl_80571808;
+values[5]=lbl_80571808;
+fn_8006C694(arg0,arg1,values);
 }
 
 void *fn_8006CC90(void *arg0, s32 arg1) {
