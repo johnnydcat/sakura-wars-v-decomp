@@ -4742,6 +4742,7 @@ s32 fn_802429D0(void *arg0) {
     fn_80244CD8();
     return result;
 }
+#pragma global_optimizer reset
 #pragma dont_inline reset
 
 M2C_UNK fn_80242B68(s32 arg0) {
