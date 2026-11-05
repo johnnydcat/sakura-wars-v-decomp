@@ -4256,6 +4256,7 @@ void EXTIntrruptHandler(s16 interrupt, void *context) {
 }
 
 volatile u32 __EXIRegs[0x1A10] : 0xCD000000;
+volatile u32 __EXIStore[16] : 0xCD006800;
 void EXIInit(void) {
     s32 __EXIProbe(s32);
     s32 EXIGetID(s32, s32, u32 *);
@@ -4273,15 +4274,15 @@ void EXIInit(void) {
     u32 id;
     u32 zero;
 
-    if ((((volatile u32 *)0xCD006800)[3] & 1) != 1 &&
-        (((volatile u32 *)0xCD006800)[8] & 1) != 1 &&
-        (((volatile u32 *)0xCD006800)[13] & 1) != 1) {
+    if ((__EXIRegs[0x1A03] & 1) != 1 &&
+        (__EXIRegs[0x1A08] & 1) != 1 &&
+        (__EXIRegs[0x1A0D] & 1) != 1) {
         __OSMaskInterrupts(0x7F8000);
         zero = 0;
-        ((volatile u32 *)0xCD006800)[0] = zero;
-        ((volatile u32 *)0xCD006800)[5] = zero;
-        ((volatile u32 *)0xCD006800)[10] = zero;
-        ((volatile u32 *)0xCD006800)[0] = 0x2000;
+        __EXIRegs[0x1A00] = zero;
+        __EXIRegs[0x1A05] = zero;
+        __EXIRegs[0x1A0A] = zero;
+        __EXIRegs[0x1A00] = 0x2000;
         __OSSetInterruptHandler(9, EXIIntrruptHandler);
         __OSSetInterruptHandler(0xA, TCIntrruptHandler);
         __OSSetInterruptHandler(0xB, EXTIntrruptHandler);
