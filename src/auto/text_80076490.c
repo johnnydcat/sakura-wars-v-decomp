@@ -8,25 +8,6 @@ typedef struct QuadVertex {
     s32 color;
 } QuadVertex;
 
-static inline void QuadFill(QuadVertex *v, f32 x0, f32 y0, f32 x1, f32 y1, f32 z, s32 color) {
-    v[0].x = x0;
-    v[0].y = y0;
-    v[3].x = x1;
-    v[3].y = y1;
-    v[1].x = x0;
-    v[2].x = x1;
-    v[1].y = y1;
-    v[2].y = y0;
-    v[3].z = z;
-    v[2].z = z;
-    v[1].z = z;
-    v[0].z = z;
-    v[3].color = color;
-    v[2].color = color;
-    v[1].color = color;
-    v[0].color = color;
-}
-
 void *fn_80076490(void *arg0, M2C_UNK arg1) {
     void fn_80093C3C(void *, M2C_UNK, s32);
     s32 fn_8000FD20(void);
