@@ -5502,9 +5502,9 @@ void fn_8001D20C(void *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
 
 #pragma dont_inline off
 
-void fn_8001DA38(void) {
+void fn_8001DA38(void *arg0) {
     M2C_UNK fn_8001BE48();
-    fn_8001BE48();
+    fn_8001BE48(arg0);
 }
 
 void fn_80021AC0(void *);
@@ -10071,6 +10071,27 @@ void fn_80041760(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 s32 fn_800417C0(void) {
     return 0x3C;
 }
+
+#pragma global_optimizer off
+void fn_800417C8(void *arg0){
+ void *header=M2C_FIELD(arg0,void **,0x28);
+ s32 count=M2C_FIELD(header,u16 *,0x54);
+ s32 divisor, equal, delta;
+ u32 a,b;
+ void *p;
+ if(count>1U){
+ p=M2C_FIELD(arg0,void **,0x2c);
+ divisor=count-1;
+ a=M2C_FIELD(p,u32 *,4);
+ b=M2C_FIELD(p,u32 *,8);
+ equal=ABDA_SWAP32(a)==ABDA_SWAP32(b);
+ if(equal) divisor=count;
+ if(equal) delta=0x10000;
+ else delta=ABDA_SWAP32(b)-ABDA_SWAP32(a);
+ M2C_FIELD(arg0,s32 *,0x30)=ABDA_SWAP32(a)+delta*M2C_FIELD(header,u16 *,0x56)/divisor;
+ }
+}
+#pragma global_optimizer reset
 
 #pragma dont_inline on
 /* vtable setup for lbl_803E5D18 */
