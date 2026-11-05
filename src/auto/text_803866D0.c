@@ -878,6 +878,8 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
     }
 }
 
+#pragma push
+#pragma scheduling on
 void fn_8038B770(s32 arg0, s32 arg1) {
 M2C_UNK fn_80345F70(s32,s32,s32);
 f64 fn_80223C80(f64);
@@ -906,6 +908,7 @@ void fn_80346380(f32 *,f32,f32,f32,f32,f32,f32);
     }
     fn_80345F70((s32)matrix,arg1,arg0);
 }
+#pragma pop
 
 #pragma pop
 void fn_8038B884(s32 arg0, s16 arg1) {
