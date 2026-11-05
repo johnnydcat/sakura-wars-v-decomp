@@ -5148,7 +5148,6 @@ M2C_UNK fn_80362950(void *); M2C_UNK fn_80362968(void *);
 M2C_UNK fn_80362BB0(void *);
 M2C_UNK fn_8000FC28(void); M2C_UNK fn_8000FC40(void); M2C_UNK fn_8000FB90(s32);
 M2C_UNK fn_800B6D98(s32,s32,s32,const void *,s32,s32);
-void *restore;
 s32 value;
 u16 saved;
 void *mgr;
@@ -5166,8 +5165,8 @@ M2C_FIELD(M2C_FIELD(mgr,void **,0x120),u16 *,0x42)=(u64)value&0xFFFF;
 }
 fn_800B68AC((void *)lbl_8056FE70);
 if(M2C_FIELD(arg0,u32 *,0xF0)&0x1000) {
-restore=lbl_805709A0; fn_80362BB0(restore);
-M2C_FIELD(M2C_FIELD(restore,void **,0x120),u16 *,0x42)=(u64)saved&0xFFFF;
+value=(s32)lbl_805709A0; fn_80362BB0((void *)value);
+M2C_FIELD(M2C_FIELD(value,void **,0x120),u16 *,0x42)=(u64)saved&0xFFFF;
 }
 if(M2C_FIELD(arg0,u32 *,0xF0)&0x2000) { fn_80362968(lbl_805709A0); fn_8000FC40(); }
 fn_80362968(lbl_805709A0);
@@ -12263,8 +12262,8 @@ void fn_800D99A8(void *arg0) {
         default:
             if (fn_8000C308() != 0) {
                 fn_800C9F20(M2C_FIELD(arg0, void **, 0x70), 0, -1);
-                M2C_FIELD(arg0, s32 *, 0x74) = 0;
                 flags.word = M2C_FIELD(arg0, u32 *, 4);
+                M2C_FIELD(arg0, s32 *, 0x74) = 0;
                 flags.bits.b = 1;
                 M2C_FIELD(arg0, u32 *, 4) = flags.word;
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0x190;
