@@ -2490,7 +2490,7 @@ void fn_800F35AC(void *arg0, s32 arg1) {
                 }
                 if (var_r3 != NULL) {
                     if (M2C_FIELD(var_r3, u8 *, 9) == 0) {
-                        var_r4 = NULL;
+                        var_r4 = (s32 *) NULL;
                     } else {
                         var_r4 = M2C_FIELD(var_r3, s32 **, 4);
                     }
@@ -11564,6 +11564,7 @@ void fn_8010BD14(void *arg0) {
     u32 i;
     s32 mode;
     f32 lo, hi, range, t;
+    f32 a, b;
 
     count = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0xBB0);
     list = (void **) (lbl_8056FFBC + 0xBB4);
@@ -11590,9 +11591,10 @@ void fn_8010BD14(void *arg0) {
                 range = hi - lo;
                 t = fn_801AFD10(mgr, M2C_FIELD(arg0, void **, 0x4C), item, 0, mode, 1);
                 for (j = 0; j < 8; j++) {
+                    a = lo + fn_8039E128(range * lbl_8057276C);
+                    b = j == 0 ? t : lbl_80572758;
                     fn_801AF724(mgr, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(item, s32 *, 0x90), 0, 1,
-                                lo + fn_8039E128(range * lbl_8057276C),
-                                j == 0 ? t : lbl_80572758, lbl_80572758);
+                                a, b, lbl_80572758);
                     lo += range * lbl_8057276C;
                 }
                 break;
