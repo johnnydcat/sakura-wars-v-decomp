@@ -13,7 +13,11 @@ typedef struct {
 } SoundRamp;
 static inline f32 SoundRampValue(SoundRamp *r) {
  if(r->elapsed>=r->duration) return r->end;
- return r->start + ((f32)r->elapsed * (r->end-r->start))/(f32)r->duration;
+ { f32 start = r->start;
+ f32 delta = r->end - start;
+ f32 elapsed = (f32)r->elapsed;
+ f32 duration = (f32)r->duration;
+ return start + (elapsed * delta) / duration; }
 }
 static inline void SoundRampInit(SoundRamp *r, f32 initial, f32 target) {
  r->start=initial; r->end=initial; r->duration=0; r->elapsed=0;
