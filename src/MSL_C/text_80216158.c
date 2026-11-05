@@ -1256,7 +1256,6 @@ char *long2str(s32 num, char *buff, print_format *format) {
 
     return p;
 }
-#pragma peephole reset
 
 s32 fn_80218968(f64 x) {
     return *(s32 *) &x & 0x80000000;
