@@ -580,35 +580,35 @@ M2C_FIELD(arg1,s32*,60)=M2C_FIELD(r,s32*,48);
 return 1;
 }
 
-s32 fn_802A86F0(void *arg0, void *arg1, u32 arg2) {
+#pragma cplusplus on
+extern "C" s32 fn_802A86F0(void *arg0, void *arg1, u32 arg2) {
 u8 buffer[0x60];
 void *header;
 void *stream;
 u32 size;
 void *data;
 stream=M2C_FIELD(arg0,void**,0);
-((void (*)(void*,s32,s32))M2C_FIELD(*(void**)stream,void**,0x44))(stream,0,0);
+((StreamReader*)stream)->seek(0,0);
 header=(void*)(((u32)buffer+31)&~31);
 stream=M2C_FIELD(arg0,void**,0);
-if(((u32 (*)(void*,void*,u32))M2C_FIELD(*(void**)stream,void**,0x14))(stream,header,0x40)!=0x40) return 0;
+if(((StreamReader*)stream)->read(header,0x40)!=0x40) return 0;
 if(!StreamHeaderValid(header)) return 0;
 if(M2C_FIELD(header,u32*,0x18)>arg2) return 0;
 size=M2C_FIELD(header,u32*,0x10)+M2C_FIELD(header,u32*,0x14);
 stream=M2C_FIELD(arg0,void**,0);
-((void (*)(void*,s32,s32))M2C_FIELD(*(void**)stream,void**,0x44))(stream,0,0);
+((StreamReader*)stream)->seek(0,0);
 stream=M2C_FIELD(arg0,void**,0);
-if(((u32 (*)(void*,void*,u32))M2C_FIELD(*(void**)stream,void**,0x14))(stream,arg1,size)!=size) return 0;
+if(size!=((StreamReader*)stream)->read(arg1,size)) return 0;
 if(StreamHeaderValid(arg1)){
 M2C_FIELD(arg0,void**,4)=arg1;
-data=(u8*)arg1+M2C_FIELD(arg1,u32*,0x10);
+data=M2C_FIELD(arg1,u32*,0x10)+(u8*)arg1;
 M2C_FIELD(arg0,void**,8)=data;
 data=(u8*)data+8;
 fn_802AFB70(*(u8*)data,M2C_FIELD(data,s32*,4),data);
 }
 return 1;
 }
-
-#pragma scheduling reset
+#pragma cplusplus reset
 u8 fn_802A88C0(void *arg0) {
     u8 *fn_802AFB70(u8, s32, void *);
     void *temp_r4;
@@ -1020,6 +1020,62 @@ void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
     OSRestoreInterrupts(state);
 }
 
+void fn_802AAA00(void *arg0) {
+    void fn_802AA8F0(void *,s32,s32);
+    void fn_802AAC00(void *,s32);
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 fn_802AD590(void *);
+    void fn_802ADD10(void *,s32);
+    void fn_802ADA60(void *,s32,void *);
+    u16 state[3];
+    s32 level;
+    u8 *entry;
+    s32 i;
+    void *obj;
+    s32 j;
+    u8 *p;
+    s32 count;
+    M2C_FIELD(arg0,s32 *,0x13C)++;
+    if(M2C_FIELD(arg0,s32 *,0x13C)>M2C_FIELD(arg0,s32 *,0x144) && M2C_FIELD(arg0,u8 *,0xC4)) {
+        M2C_FIELD(arg0,s32 *,0x13C)=M2C_FIELD(arg0,s32 *,0x140);
+        if(M2C_FIELD(arg0,s32 *,0x110)<0x7FFFFFFF) M2C_FIELD(arg0,s32 *,0x110)++;
+        fn_802AA8F0(arg0,0,M2C_FIELD(arg0,s32 *,0x134)*M2C_FIELD(arg0,s32 *,0xE8));
+    }
+    M2C_FIELD(arg0,s32 *,0x138)++;
+    if(M2C_FIELD(arg0,s32 *,0x138)>=M2C_FIELD(arg0,s32 *,0x134)) {
+        count=M2C_FIELD(arg0,s32 *,0x128);
+        M2C_FIELD(arg0,s32 *,0x138)=0;
+        M2C_FIELD(arg0,s32 *,0x134)=count;
+        fn_802AA8F0(arg0,0,count*M2C_FIELD(arg0,s32 *,0xE8));
+    }
+    if(M2C_FIELD(arg0,s32 *,0x138)==M2C_FIELD(arg0,s32 *,0x134)-1) {
+        if(!M2C_FIELD(arg0,u8 *,0x10B) && M2C_FIELD(arg0,u8 *,0x10C)) {
+            entry=(u8 *)arg0+0xB58;
+            for(i=0;i<M2C_FIELD(arg0,s32 *,0x80C);entry+=0x38,i++) {
+                if(entry[0]) {
+                    obj=M2C_FIELD(entry,void **,4);
+                    if(obj && fn_802AD590(obj)==3) {
+                        level=OSDisableInterrupts();
+                        for(j=0;j<M2C_FIELD(entry,s32 *,0xC);j++) {
+                            if(j>=2) p=0;
+                            else { s32 index=entry[0x10+j]; if(index>=16) p=0; else p=(u8 *)arg0+index*0x34+0x818; }
+                            state[0]=M2C_FIELD(p,u16 *,0x32);
+                            state[1]=0; state[2]=0;
+                            fn_802ADA60(obj,j,state);
+                        }
+                        fn_802ADD10(obj,1);
+                        OSRestoreInterrupts(level);
+                    }
+                }
+            }
+        }
+        M2C_FIELD(arg0,u8 *,0x10C)=0;
+        M2C_FIELD(arg0,u8 *,0x10B)=0;
+    }
+    if(M2C_FIELD(arg0,s32 *,0x13C)==M2C_FIELD(arg0,s32 *,0x144)-1) fn_802AAC00(arg0,M2C_FIELD(arg0,s32 *,0x138)+1);
+}
+
 void fn_802AAC00(void *arg0, s32 arg1) {
     void fn_802AAD60(void *, s32);
     s32 OSDisableInterrupts(void);
@@ -1274,8 +1330,8 @@ extern "C" void fn_802AB5D0(VDtorObj *arg0) {
 #pragma cplusplus reset
 
 void fn_802AB710(s32 arg0) {
-    M2C_UNK fn_802AA220();
-    fn_802AA220();
+    void fn_802AA220(void *);
+    fn_802AA220((void *)arg0);
 }
 
 void fn_802AB720(s32 arg0) {
