@@ -74,6 +74,8 @@ struct VBinder {
     virtual void s12();
     virtual void *s13(void *, s32); virtual void *s14(void *, s32);
 };
+extern "C" { static inline void *CallBinder13(void *p, void *a, s32 b) { return ((VBinder *) p)->s13(a, b); } }
+extern "C" { static inline void *CallBinder14(void *p, void *a, s32 b) { return ((VBinder *) p)->s14(a, b); } }
 #pragma cplusplus reset
 static inline s32 ChanGet8BC(void *p) {
     M2C_UNK OSDisableInterrupts(void);
@@ -1798,7 +1800,6 @@ void fn_8031F660(void *alarm, void *context) {
     M2C_UNK fn_8034B0C0(void *);
     void fn_8034B4F0(void *, s32);
     void OSSetAlarm(void *, s64, void (*)(void *, void *));
-    u8 *p;
     u32 data;
     u8 *obj;
     u32 chan;
@@ -1810,10 +1811,9 @@ void fn_8031F660(void *alarm, void *context) {
     val = data;
 
     if (fn_802C3C40(chan) == 0 || fn_8031A0D0(M2C_FIELD(obj + chan * 4, void **, 0x2AC)) == 0) {
-        obj = obj + chan * 0x30 + 0x528;
-        fn_8034B4F0(obj, (chan << 16) | (chan + 2));
-        fn_8034B0C0(obj);
-        OSSetAlarm(obj, (*(u32 *) 0x800000F8 / 4 / 1000) * 50, fn_8031F660);
+        fn_8034B4F0(obj + chan * 0x30 + 0x528, (chan << 16) | (chan + 2));
+        fn_8034B0C0(obj + chan * 0x30 + 0x528);
+        OSSetAlarm(obj + chan * 0x30 + 0x528, (*(u32 *) 0x800000F8 / 4 / 1000) * 50, fn_8031F660);
     } else {
         fn_80319D80(M2C_FIELD(obj + chan * 4, void **, 0x2AC), val);
     }
