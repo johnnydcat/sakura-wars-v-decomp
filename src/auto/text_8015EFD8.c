@@ -16,6 +16,8 @@ extern "C" const char lbl_803C05A0[];
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
+struct SmallDelObj { u8 pad[4]; virtual ~SmallDelObj(); };
+extern "C" void fn_8000D82C(void *);
 extern "C" void fn_8000ECA8(const char *, ...);
 extern "C" const char lbl_803C0628[];
 #pragma cplusplus reset
@@ -208,43 +210,47 @@ extern "C" void fn_8015FCAC(void *arg0) {
     DelObj *owned;
     s32 i;
 
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0x4C) != 5) {
-        switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
-        case 0:
-            owned = M2C_FIELD(arg0, DelObj **, 0x194);
-            if (owned != NULL) {
-                delete owned;
-                M2C_FIELD(arg0, void **, 0x194) = NULL;
-            }
-            M2C_FIELD(arg0, void **, 0x194) = fn_80163DF0(M2C_FIELD(arg0, s32 *, 0x198), 0xC9);
-            fn_8014BEA0(arg0);
-            for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
-                M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], u32 *, 0xF0) &= ~0x8000;
-            }
-            if (M2C_FIELD(arg0, void **, 0x194) == NULL) {
-                break;
-            }
-            fn_80160744(arg0);
-            M2C_FIELD(arg0, s32 *, 0x4C) = 1;
-            M2C_FIELD(arg0, f32 *, 0x54) = lbl_80573108;
-        case 1:
-            if (fn_8014BFF0(arg0) == 0) {
-                break;
-            }
-            M2C_FIELD(arg0, s32 *, 0x4C) = 2;
-        case 2:
-            fn_801610A8(arg0);
-            break;
-        case 3:
-            fn_80161028(arg0);
-            M2C_FIELD(arg0, s32 *, 0x4C) = 4;
-            M2C_FIELD(arg0, f32 *, 0x54) = lbl_80573108;
-        case 4:
-            if (fn_8014BFF0(arg0) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x4C) = 5;
-            }
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    if (fn_8015FCAC_isDone(arg0)) {
+        return;
+    }
+    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
+    case 0:
+        owned = M2C_FIELD(arg0, DelObj **, 0x194);
+        if (owned != NULL) {
+            delete owned;
+            M2C_FIELD(arg0, void **, 0x194) = NULL;
+        }
+        M2C_FIELD(arg0, void **, 0x194) = fn_80163DF0(M2C_FIELD(arg0, s32 *, 0x198), 0xC9);
+        fn_8014BEA0(arg0);
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], u32 *, 0xF0) &= ~0x8000;
+        }
+        if (M2C_FIELD(arg0, void **, 0x194) == NULL) {
             break;
         }
+        fn_80160744(arg0);
+        M2C_FIELD(arg0, s32 *, 0x4C) = 1;
+        M2C_FIELD(arg0, f32 *, 0x54) = lbl_80573108;
+    case 1:
+        if (fn_8014BFF0(arg0) == 0) {
+            break;
+        }
+        M2C_FIELD(arg0, s32 *, 0x4C) = 2;
+    case 2:
+        fn_801610A8(arg0);
+        break;
+    case 3:
+        fn_80161028(arg0);
+        M2C_FIELD(arg0, s32 *, 0x4C) = 4;
+        M2C_FIELD(arg0, f32 *, 0x54) = lbl_80573108;
+    case 4:
+        if (fn_8014BFF0(arg0) != 0) {
+            M2C_FIELD(arg0, s32 *, 0x4C) = 5;
+        }
+        break;
     }
 }
 #pragma cplusplus reset
