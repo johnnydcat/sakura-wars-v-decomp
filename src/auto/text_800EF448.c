@@ -2928,6 +2928,7 @@ void fn_800F5AF4(void *arg0) {
 }
 
 void fn_800F5B58(void *arg0) {
+#pragma dont_inline on
 M2C_UNK fn_803ABC60();
 s32 fn_801B4334(s32,s32);
 M2C_UNK fn_801B3A84(s32,s32);
@@ -11897,9 +11898,9 @@ void fn_801132F0(void *arg0) {
     s32 flag;
     void *obj;
     void *data;
-    void *table;
-    void **entries;
     u32 index;
+    void **entries;
+    void *table;
     fn_8018DBE0(arg0);
     data = M2C_FIELD(arg0, void **, 0x4C);
     M2C_FIELD(data,s32*,0xEC)=M2C_FIELD(arg0,s32*,0xA4);
