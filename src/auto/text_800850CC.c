@@ -19,6 +19,18 @@ typedef struct {
     s32 unkC;
     s32 type;
 } Variant;
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+struct BoolVariant {
+    Variant v;
+    BoolVariant(s32 flag) { v.obj=NULL; v.value.i=flag!=0; v.type=0; }
+    ~BoolVariant() {
+        if (&v.obj != NULL && v.obj != NULL) {
+            if (--M2C_FIELD(v.obj,s32*,8)==0) fn_8037D0E8(v.obj,0);
+        }
+    }
+};
+#pragma cplusplus reset
 static inline Variant *VariantBoolInit(Variant *v, s32 value) {
     v->obj = NULL;
     v->value.i = value != 0;
