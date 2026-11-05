@@ -4728,13 +4728,14 @@ extern "C" void *fn_803709B8(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 
-void *fn_80370CB8(void *arg0, s32 arg1) {
+#pragma cplusplus on
+extern "C" void *fn_80370CB8(void *arg0, s32 arg1) {
+    extern u8 lbl_80439330[32];
+    extern void *lbl_80570A28;
     M2C_UNK fn_8035F2E4(void *, s32);
     M2C_UNK fn_8036A57C(s32, s32);
     void *fn_8000D760(s32);
     void *fn_80373D78(void *, void *, s32);
-    extern u8 lbl_80439330[32];
-    extern void *lbl_80570A28;
     void *owner;
     void *obj;
 
@@ -4763,9 +4764,7 @@ void *fn_80370CB8(void *arg0, s32 arg1) {
     }
     if (M2C_FIELD(obj, u32 *, 4) & 0x40000000) {
         fn_8036A57C(3, 0x24);
-        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
-            (*(void (**)(void *, s32))(M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), u8 **, 0x10) + 8))(M2C_FIELD(arg0, void **, 0x3C), 1);
-        }
+        delete M2C_FIELD(arg0, DelObj10 **, 0x3C);
         M2C_FIELD(arg0, void **, 0x3C) = NULL;
         M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
         return arg0;
@@ -4775,6 +4774,7 @@ void *fn_80370CB8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
     return arg0;
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void *fn_80370E24(void *arg0, s32 arg1) {
