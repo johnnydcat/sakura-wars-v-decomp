@@ -612,6 +612,34 @@ extern "C" M2C_UNK fn_800A3CDC(void *arg0, s32 arg1) {
         node = M2C_FIELD(node, DelObj10 **, 0x44);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A3DA0(void *arg0, void *arg1) {
+    void fn_800A3DA0(void *, void *);
+    DelObj10 *prev;
+    DelObj10 *node;
+
+    prev = 0;
+    node = M2C_FIELD(arg0, DelObj10 **, 0x38);
+    while (node != NULL) {
+        if (M2C_FIELD(node, u32 *, 0x40) == (u32) arg1) {
+            if (prev == 0) {
+                M2C_FIELD(arg0, DelObj10 **, 0x38) = M2C_FIELD(node, DelObj10 **, 0x44);
+                delete node;
+            } else {
+                M2C_FIELD(prev, DelObj10 **, 0x44) = M2C_FIELD(node, DelObj10 **, 0x44);
+                delete node;
+            }
+            fn_800A3DA0(arg0, node);
+            fn_800A3DA0(arg0, arg1);
+            return;
+        }
+        prev = node;
+        node = M2C_FIELD(node, DelObj10 **, 0x44);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 #pragma pop
 
