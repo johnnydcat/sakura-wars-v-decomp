@@ -996,6 +996,7 @@ else { memcpy((u8*)p+0xE2,s2,8); M2C_FIELD(arg0,u32*,4)|=0x80000; OSRestoreInter
 OSRestoreInterrupts(lvl);
 }
 
+#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" void fn_802968E0(void *arg0,s32 arg1,f32 farg0) {
  u16 zero[10],data[10],values[5];
@@ -1006,8 +1007,7 @@ extern "C" void fn_802968E0(void *arg0,s32 arg1,f32 farg0) {
  VoiceFilter *filter;
  s32 valid,isTwo;
  lock.enabled=OSDisableInterrupts();
- obj=M2C_FIELD(arg0,void**,0);
- if(!obj) {OSRestoreInterrupts(lock.enabled);return;}
+ if(!M2C_FIELD(arg0,void**,0)) {OSRestoreInterrupts(lock.enabled);return;}
  fn_802939F0();
  filter=lbl_8048BBA0[(u8)arg1];
  valid=1;
@@ -1178,6 +1178,47 @@ void fn_80296F90(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0xC) = 1;
     M2C_FIELD(arg0, u16 *, 0xE) = x;
     M2C_FIELD(arg0, u16 *, 0xA) = 0;
+}
+
+M2C_UNK fn_80296FC0(void *arg0, void *arg1, s32 arg2) {
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+s32 level;
+u32 mask;
+u16 *dst;
+u16 *src = (u16 *)arg1;
+level = OSDisableInterrupts();
+if (M2C_FIELD(arg0, void **, 0) == NULL) { OSRestoreInterrupts(level); return; }
+dst = (u16 *)((u8 *)M2C_FIELD(arg0, void **, 0) + 0x3c);
+mask = 0;
+if ((dst[0] = src[0]) != 0) mask |= 0x1;
+if ((dst[1] = src[1]) != 0) mask |= 0x5;
+if ((dst[2] = src[2]) != 0) mask |= 0x2;
+if ((dst[3] = src[3]) != 0) mask |= 0x6;
+if ((dst[4] = src[4]) != 0) mask |= 0x10000;
+if ((dst[5] = src[5]) != 0) mask |= 0x50000;
+if ((dst[6] = src[6]) != 0) mask |= 0x20000;
+if ((dst[7] = src[7]) != 0) mask |= 0x60000;
+if ((dst[8] = src[8]) != 0) mask |= 0x200000;
+if ((dst[9] = src[9]) != 0) mask |= 0xA00000;
+if ((dst[10] = src[10]) != 0) mask |= 0x400000;
+if ((dst[11] = src[11]) != 0) mask |= 0xC00000;
+if ((dst[12] = src[12]) != 0) mask |= 0x4000000;
+if ((dst[13] = src[13]) != 0) mask |= 0x14000000;
+if ((dst[14] = src[14]) != 0) mask |= 0x8000000;
+if ((dst[15] = src[15]) != 0) mask |= 0x18000000;
+if ((dst[16] = src[16]) != 0) mask |= 0x8;
+if ((dst[17] = src[17]) != 0) mask |= 0x18;
+if ((dst[18] = src[18]) != 0) mask |= 0x80000;
+if ((dst[19] = src[19]) != 0) mask |= 0x180000;
+if ((dst[20] = src[20]) != 0) mask |= 0x1000000;
+if ((dst[21] = src[21]) != 0) mask |= 0x3000000;
+if ((dst[22] = src[22]) != 0) mask |= 0x20000000;
+if ((dst[23] = src[23]) != 0) mask |= 0x60000000;
+M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0x34) = mask;
+if (arg2) M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0x1c) |= 0x12;
+else M2C_FIELD(arg0, u32 *, 4) |= 0x12;
+OSRestoreInterrupts(level);
 }
 
 M2C_UNK fn_80297240(void *arg0, u32 arg1) {
