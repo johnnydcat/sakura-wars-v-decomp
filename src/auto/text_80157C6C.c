@@ -426,6 +426,7 @@ extern "C" void fn_80158BFC(void*,s32);
 extern "C" void fn_8015AE78(void*);
 extern "C" M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
 extern "C" M2C_UNK fn_8000ECA8(const char*,...);
+#pragma global_optimizer off
 extern "C" M2C_UNK fn_801583F8(void *arg0){
 
 extern const f32 lbl_8057305C,lbl_80573064;extern char lbl_803C0480[];
