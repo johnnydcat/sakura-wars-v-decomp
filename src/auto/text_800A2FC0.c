@@ -372,6 +372,28 @@ s32 fn_800A31C0(s32 arg0, s32 arg1) {
         return 0;
     }
 }
+
+M2C_UNK fn_800A3228(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+M2C_UNK fn_8000ED4C(char *, ...);
+s32 fn_80099EF4(s32,s32);
+void fn_8009B748(void *,s32,s32,s32);
+extern const char lbl_803B8C60[];
+switch(arg2) {
+case 0: case 1: case 3: case 4:
+fn_8009B748(arg0,arg1+0x34,arg2,arg3); break;
+case 2:
+if(fn_80099EF4(arg1+0x4C,arg3)) fn_8009B748(arg0,arg1+0x34,2,arg3);
+else fn_8009B748(arg0,arg1+0x34,3,arg3);
+break;
+default:
+fn_8000ED4C((char *)(lbl_803B8C60+0x19));
+M2C_FIELD(arg0,s32 *,4)=0;
+M2C_FIELD(arg0,s32 *,0)=0;
+M2C_FIELD(arg0,s32 *,0x10)=0;
+break;
+}
+}
+
 #pragma pop
 
 #pragma use_lmw_stmw reset
