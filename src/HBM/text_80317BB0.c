@@ -1643,8 +1643,8 @@ void fn_8034B4F0(void *,s32);
 M2C_UNK fn_8034B0C0(void *);
 void OSSetAlarm(void *,s64,void (*)(void *,void *));
 void fn_803198B0(void);
-s32 channel;
 void *alarm;
+s32 channel;
 channel = M2C_FIELD(arg0, s32 *, 0);
 if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), channel) == 0) {
 if (M2C_FIELD(arg0, u8 *, 0x42)) {
@@ -3018,6 +3018,7 @@ void fn_8031F850(s32 arg0, s32 arg1) {
 }
 
 #pragma dont_inline off
+#pragma global_optimizer off
 void fn_803238E0(void *arg0) {
  extern const s32 lbl_803D80B0[];
  extern const s32 lbl_803D8110[];
@@ -3051,6 +3052,7 @@ void fn_803238E0(void *arg0) {
  }
  }
 }
+#pragma global_optimizer reset
 s32 fn_80323B50(void *arg0, void *arg1) {
     s32 fn_8021C530(void *, s32);
     extern s32 lbl_80422FF8[];
