@@ -3732,6 +3732,7 @@ extern "C" void fn_80198954(void *arg0) {
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x42);
 }
 
+#pragma cplusplus reset
 void fn_801989B0(void *arg0) {
     extern void *lbl_8056FFBC;
     s32 state;
@@ -3758,8 +3759,6 @@ void fn_801989B0(void *arg0) {
         if (!(M2C_FIELD(arg0,u32*,0x48)&9)) fn_80198AD4(arg0);
     }
 }
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 M2C_UNK fn_80198E04(void *arg0, s32 arg1) {
@@ -12160,7 +12159,7 @@ void fn_801C5EE0(void) {
 
 }
 
-#pragma peephole reset
+#pragma global_optimizer off
 void fn_801C5EE4(void *arg0) {
 s32 fn_801CC084(s32);
 extern void *lbl_8056FFBC;
@@ -12173,7 +12172,7 @@ M2C_FIELD(lbl_8056FFBC,s32 *,0x2FC0)=0;
 M2C_FIELD(lbl_8056FFBC,s32 *,0x2FC4)=0;
 if(lbl_80570010) M2C_FIELD(lbl_80570010,u32 *,0x58)|=2;
 id=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x48),void **,4),s32 *,0x94);
-if(!fn_801CC084(id) && !lbl_8056FF6C) ((s32 *)lbl_8056FF68)[(id<<4)|2]=0;
+if(!fn_801CC084(id) && !lbl_8056FF6C) ((s32 *)lbl_8056FF68)[id*16+2]=0;
 if(M2C_FIELD(lbl_8056FF68,s32 *,0x284)) {
 p=fn_8019F2E8((u8 *)lbl_8056FFBC+0x64,M2C_FIELD(lbl_8056FF68,s32 *,0x284),0);
 if(!p || !fn_801BD37C(p)) {
