@@ -12581,7 +12581,7 @@ u32 fn_801CC49C(void *arg0, s32 *arg1) {
     buf[7] = 4;
     p = arg1 != NULL ? arg1 : buf;
     p[2] = 0;
-    return fn_801CC50C(arg0, 7, p);
+    fn_801CC50C(arg0, 7, p);
 }
 
 s32 fn_801CC6C0(s32 arg0) {
