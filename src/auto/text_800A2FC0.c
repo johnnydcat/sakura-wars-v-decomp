@@ -230,6 +230,33 @@ static inline s32 fn_800D82F8_last(void *arg0) {
     return n - 1;
 }
 
+void *fn_800A2FC0(void *arg0, s32 arg1) {
+    M2C_UNK fn_800177E8(void *, s32);
+    M2C_UNK fn_800991B0(void *);
+    M2C_UNK fn_80099D68(void *);
+    M2C_UNK fn_800A9750(void *);
+    M2C_UNK fn_8009BBE4(void *);
+    extern u8 lbl_803EC000[];
+    extern s32 lbl_8056FE3C;
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC000;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    fn_800991B0((u8 *)arg0 + 0x44);
+    fn_80099D68((u8 *)arg0 + 0x4C);
+    fn_800A9750((u8 *)arg0 + 0x34);
+    fn_8009BBE4((u8 *)arg0 + 0x34);
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    if (!lbl_8056FE3C) lbl_8056FE3C = (s32)arg0;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    return arg0;
+}
+
 void *fn_800A3064(void *arg0, s32 arg1) {
     M2C_UNK fn_80099D7C(void *, s32);
     M2C_UNK fn_800991C0(void *, s32);
@@ -1760,6 +1787,30 @@ M2C_UNK fn_800AA77C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
     return (M2C_UNK) arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800AB44C(s32);
+extern "C" void fn_800AB470(s32);
+extern "C" void fn_800AA900(void *);
+extern "C" void fn_8000EBFC(void (*)());
+extern "C" void *fn_800AA83C(void *arg0,s32 arg1) {
+extern u8 lbl_803EC0E0[];
+extern s32 lbl_8056FE50;
+DelObj10 *p;
+if(arg0) {
+M2C_FIELD(arg0,void **,0x10)=lbl_803EC0E0;
+fn_800AB44C((s32)arg0);
+if((void *)lbl_8056FE50==arg0) {lbl_8056FE50=0;fn_8000EBFC(0);}
+fn_800AA900(arg0);
+fn_800AB470((s32)arg0);
+p=M2C_FIELD(arg0,DelObj10 **,0x5C);
+if(p) {delete p;M2C_FIELD(arg0,void **,0x5C)=NULL;}
+fn_80017824(arg0,0);
+if(arg1>0) fn_80017884(arg0);
+}
+return arg0;
+}
+#pragma cplusplus reset
 
 void *fn_800AAA60(void *arg0, s32 arg1) {
     M2C_UNK fn_800B6A00(void *, s32);
