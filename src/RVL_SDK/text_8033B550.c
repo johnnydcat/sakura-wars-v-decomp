@@ -28,6 +28,7 @@ u32 SCCheckStatus(void) {
 #pragma global_optimizer reset
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
+extern char OSPanicMessages_804282F0[];
 u8 lbl_804F7600[4608];
 u8 lbl_804F8800[4608];
 u8 lbl_804F9A00[3456];
