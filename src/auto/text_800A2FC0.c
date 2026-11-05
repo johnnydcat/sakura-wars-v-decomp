@@ -57,16 +57,7 @@ static inline void releaseRef(void **slot) {
 }
 #pragma pop
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
-static inline void SetColorAE144(Vec4B111C *v, f32 x, f32 y, f32 z, f32 w) {
-v->w=w; v->z=z; v->y=y; v->x=x;
-}
-static inline void ApplyColorAE144(void *p, const Vec4B111C *v, f32 base) {
-M2C_FIELD(p,s32*,0x90)=1;
-M2C_FIELD(p,f32*,0xA0)=base+v->w;
-M2C_FIELD(p,f32*,0x94)=base+v->x;
-M2C_FIELD(p,f32*,0x98)=base+v->y;
-M2C_FIELD(p,f32*,0x9C)=base+v->z;
-}
+
 typedef struct ItemTable803BB5B8 { s32 unk0; u8 *tbl; s32 count; } ItemTable803BB5B8;
 static inline s32 ValidateLanguage(void *obj,s32 n,const char *text) {
 M2C_UNK fn_800179FC(s32,void*,...);
@@ -3411,7 +3402,6 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
 }
 
 void fn_800AB130(void *arg0) {
-    typedef struct { u32 pad0; u32 :16; u32 active:1; u32 :15; } Flags4;
     void fn_800AB44C(s32);
     void fn_800AB470(s32);
     void fn_800AB390(void *);
@@ -3429,9 +3419,9 @@ void fn_800AB130(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x2000) {
         pad = lbl_8043B948[1];
         if ((M2C_FIELD(pad, u64 *, 0x48) & 0x20800) || M2C_FIELD(arg0, f32 *, 0x54) > lbl_80571D1C) {
-            ((Flags4 *)arg0)->active = 1;
+            M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
         } else {
-            ((Flags4 *)arg0)->active = 0;
+            M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
         }
         if ((M2C_FIELD(arg0, s32 *, 4) & 0x8000) && !(M2C_FIELD(pad, u64 *, 0x48) & 0x10400)) {
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xF0) |= 0x8000;
@@ -3439,7 +3429,7 @@ void fn_800AB130(void *arg0) {
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xF0) &= ~0x8000;
         }
         if (M2C_FIELD(arg0, f32 *, 0x54) > lbl_80571D1C) {
-            M2C_FIELD(arg0, f32 *, 0x54) -= lbl_80571D24;
+            M2C_FIELD(arg0, f32 *, 0x54) = M2C_FIELD(arg0, f32 *, 0x54) - lbl_80571D24;
         }
         if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
             if (M2C_FIELD(pad, u64 *, 0x50) & 0x80000000) {
@@ -4031,10 +4021,10 @@ M2C_FIELD(p,f32*,0x94)=lbl_80571D78;
 M2C_FIELD(p,f32*,0x98)=lbl_80571D78;
 M2C_FIELD(p,f32*,0x9C)=lbl_80571D78;
 } else {
-color.w=lbl_80571D80*((s32)(c>>24)-255);
-color.z=lbl_80571D80*((s32)((c>>16)&255)-255);
-color.y=lbl_80571D80*((s32)((c>>8)&255)-255);
-color.x=lbl_80571D80*((s32)(c&255)-255);
+color.w=((s32)(c>>24)-255)*lbl_80571D80;
+color.z=((s32)((c>>16)&255)-255)*lbl_80571D80;
+color.y=((s32)((c>>8)&255)-255)*lbl_80571D80;
+color.x=((s32)(c&255)-255)*lbl_80571D80;
 M2C_FIELD(p,s32*,0x90)=1;
 
 M2C_FIELD(p,f32*,0xA0)=lbl_80571D78+color.w;
@@ -18463,7 +18453,6 @@ break;
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
 extern "C" void fn_800DACBC(void *arg0) {
  M2C_UNK fn_800DB2A4(void *);
  void fn_800DB414(void *);
@@ -18480,7 +18469,6 @@ extern "C" void fn_800DACBC(void *arg0) {
  void *p;
  s32 next;
  s32 type;
- s32 ok;
  state = M2C_FIELD(self,s32 *,0x4C);
  if (state == 0) goto s0;
  if (state == 1) goto s1;
@@ -18522,9 +18510,9 @@ m4:
    type=7;
    goto done;
 m5:
-   ok = fn_800075F8();
+   next = fn_800075F8();
    type=8;
-   if (ok) type=9;
+   if (next) type=9;
 done:
   p=M2C_FIELD(self,void **,0xC8);
   if(p) { ((VTask *)p)->v11(); M2C_FIELD(self,void **,0xC8)=0; }
@@ -18554,7 +18542,6 @@ s4:
   M2C_FIELD(self,Vec12 *,0x34)=*(Vec12 *)lbl_803ED6C8;
   M2C_FIELD(self,s32 *,0x4C)=0;
 }
-#pragma global_optimizer reset
 #pragma cplusplus reset
 
 #pragma global_optimizer reset
