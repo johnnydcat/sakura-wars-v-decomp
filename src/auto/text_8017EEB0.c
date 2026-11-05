@@ -759,23 +759,24 @@ void fn_8018191C(void *arg0) {
  s32 fn_803767F0(void *, void *);
  extern void *lbl_8056FF88, *lbl_8056FFBC;
  u8 box[0x24]; Variant v;
- u32 total; void **list; s32 count=0; u32 mask,i; void *actor,*data; s32 id; u32 j,n; void *p,*obj; s32 ref;
+ s32 id; u32 j,n; void *data; u32 total; void **list; s32 count; s32 mask; u32 i; void *actor; void *p,*obj,*owner; s32 ref,flags;
+ count=0;
  mask=0x1000000 << (GetIntValue((u8*)arg0+0x14)-1);
  total=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);
  list=(void**)((u8*)lbl_8056FFBC+0x228);
- for(i=0;i<total;i++,list++){
+ for(i=0;i<total;list++,i++){
  actor=*list;
  if(M2C_FIELD(actor,s32*,0x94)==GetIntValue(arg0) && (M2C_FIELD(actor,u32*,0x54)&0x10000)){
  id=M2C_FIELD(actor,s32*,0x454);
- p=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x80):NULL;
- data=fn_8018667C(p,id);
+ data=fn_8018667C(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x80):NULL,id);
  if(data){
  id *= 0x17C;
  n=M2C_FIELD(data,u32*,0x30);
  for(j=0;j<n;j++){
- if(fn_800A8A70((u8*)data+0x14,i)&mask){
- p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
- p=p ? (u8*)M2C_FIELD(p,void**,0x20)+id:NULL;
+ flags=fn_800A8A70((u8*)data+0x14,i);
+ if(flags & mask){
+ owner=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+ p=owner ? (u8*)M2C_FIELD(owner,void**,0x20)+id:NULL;
  if(fn_800A8AD0((u8*)data+0x14,box,j,p?(u8*)p+0xD0:NULL)){
  fn_801C8D28(actor);
  if(fn_803767F0((u8*)actor+0x244,box)){count++;break;}
@@ -786,11 +787,11 @@ void fn_8018191C(void *arg0) {
  }
  }
  v.obj=NULL;v.value.i=count;v.type=0;
- if(v.obj!=NULL){if(--M2C_FIELD(v.obj,s32*,8)==0)fn_8037D0E8(0,0);}
+ if(v.obj!=0){if(--M2C_FIELD(v.obj,s32*,8)==0)fn_8037D0E8(0,0);}
  v.obj=NULL;
  M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
  fn_8009AE54((u8*)arg0+0x29C,&v);
- if(&v.obj!=NULL){obj=v.obj;if(obj){ref=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=ref;if(ref==0)fn_8037D0E8(obj,0);}}
+ if(&v.obj!=0){obj=v.obj;if(obj){ref=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=ref;if(ref==0)fn_8037D0E8(obj,0);}}
 }
 #pragma global_optimizer reset
 
