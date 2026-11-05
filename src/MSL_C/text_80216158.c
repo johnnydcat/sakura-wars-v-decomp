@@ -2628,6 +2628,7 @@ f64 fn_80224590(f64 x) {
  *(s32*)&z=hi;((u32*)&z)[1]=lo;
  return z;
 }
+#pragma fp_contract reset
 void fn_802247D8(void) {
 
 }
