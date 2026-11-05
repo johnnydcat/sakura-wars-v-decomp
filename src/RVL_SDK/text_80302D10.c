@@ -4656,6 +4656,8 @@ s32 EXIImm(s32 chan,s32 *buf,s32 len,s32 type,s32 callback){
 
 s32 fn_8030D710(s32 chan, s32 *buf, s32 len, s32 type)
 {
+#pragma scheduling reset
+#pragma global_optimizer reset
     s32 EXIImm(s32, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 EXISync(s32);
     s32 xlen;
