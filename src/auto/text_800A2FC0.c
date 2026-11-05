@@ -6677,6 +6677,25 @@ void *fn_800C19F8(void *arg0, s32 arg1) {
     return NULL;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_800C1B78(void *arg0,s32 arg1){
+extern u8 lbl_803ECA68[],lbl_803DF4E0[];
+s32 p;
+if(arg0){
+p=M2C_FIELD(arg0,s32*,0x1C);
+M2C_FIELD(arg0,void**,0x10)=lbl_803ECA68;
+if(p)fn_8000D82C(p);
+if(M2C_FIELD(arg0,s32*,0x24))fn_8000D82C(M2C_FIELD(arg0,s32*,0x24));
+if(M2C_FIELD(arg0,s32*,0x20))fn_8000D82C(M2C_FIELD(arg0,s32*,0x20));
+if(M2C_FIELD(arg0,s32*,0x2C))fn_8000D82C(M2C_FIELD(arg0,s32*,0x2C));
+if(M2C_FIELD(arg0,void**,0x18))delete (DelObj4*)M2C_FIELD(arg0,void**,0x18);
+if(arg0){M2C_FIELD(arg0,void**,0x10)=lbl_803DF4E0;M2C_FIELD(arg0,u32*,0)=0x44414544;}
+if(arg1>0)fn_8000D810(arg0);
+}
+return (s32)arg0;
+}
+#pragma cplusplus reset
+
 void fn_800C1C5C(void *arg0, s32 arg1) {
     M2C_UNK fn_8021C4B8(s32, void *);
     M2C_UNK strcpy(s32, s32);
