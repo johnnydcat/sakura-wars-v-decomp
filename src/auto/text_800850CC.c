@@ -164,7 +164,7 @@ void fn_800882E8(void *arg0) {
  switch(M2C_FIELD(arg0,s32*,0x2C0)) {
  case 0:
  value=VariantInt((Variant*)((u8*)arg0+0x14));
- a=value; b=1;
+ b=1; a=value;
  fn_8009442C(param,0x011F1000,&a,&b);
  M2C_FIELD(arg0,s32*,0x2C0)++;
  case 1:
