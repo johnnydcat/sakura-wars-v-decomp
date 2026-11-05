@@ -1565,7 +1565,6 @@ f32 fn_802AF6C0(s32 arg0) {
     extern const f32 lbl_803D5690[];
     f32 r;
     s32 n;
-    s32 m;
     s32 q;
 
     r = lbl_805751B8;
@@ -1587,12 +1586,12 @@ f32 fn_802AF6C0(s32 arg0) {
         n++;
     }
     q = arg0 / 256;
-    m = arg0 % 256;
+    arg0 = arg0 % 256;
     if (q != 0) {
         r *= lbl_803D5660[q];
     }
-    if (m != 0) {
-        return r * lbl_803D5690[m];
+    if (arg0 != 0) {
+        return r * lbl_803D5690[arg0];
     }
     return r;
 }
