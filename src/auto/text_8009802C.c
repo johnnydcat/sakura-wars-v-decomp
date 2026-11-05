@@ -93,6 +93,7 @@ extern "C" s32 fn_80098114(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
+#pragma cplusplus reset
 s32 fn_80098230(void *arg0, void *arg1) {
     void fn_8000ED4C(const char *, ...);
     M2C_UNK fn_80096D40(s32, s32, s32 *);
