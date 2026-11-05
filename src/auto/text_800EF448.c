@@ -229,6 +229,11 @@ typedef struct {
     f32 w;
 } Vec4;
 
+#pragma cplusplus on
+extern "C" s32 fn_801866F0(void *, s32);
+extern "C" s32 fn_80142D94(void *, Vec4 *, void *, s32, s32, s32, Vec4, f32);
+#pragma cplusplus reset
+
 typedef struct {
     u8 pad[0x4D0];
     u32 kind;
@@ -5052,7 +5057,7 @@ if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0
 else var_f1=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
 temp_r4=M2C_FIELD(arg0,void **,0x88);
 M2C_FIELD(arg0,f32 *,0x90)+=var_f1;
-if (!(M2C_FIELD(temp_r4,s32 *,0xAC)&8) && M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C),f32 *,0x1C8)>lbl_80572544) {
+if (!(M2C_FIELD(temp_r4,u64 *,0xA8)&8) && M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C),f32 *,0x1C8)>lbl_80572544) {
 M2C_FIELD(temp_r4,s32 *,0xAC)|=8;
 if(lbl_8056FF88) var_r3=M2C_FIELD(lbl_8056FF88,s32 *,0x88); else var_r3=0;
 fn_801C319C(var_r3);
