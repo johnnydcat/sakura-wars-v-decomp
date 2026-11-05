@@ -16010,12 +16010,14 @@ void fn_8005B788(void *arg0, void *arg1, f32 scale) {
     extern const f32 lbl_80571608;
     M2C_UNK fn_80022F6C(void *, void *, s32, void *, s32);
     f32 *p;
+    u32 type;
     f32 vec[4];
     if (!(M2C_FIELD(arg0, u32 *, 0) & 0x10000000) || (M2C_FIELD(arg0, u32 *, 0) & 1)) return;
     {
         p = M2C_FIELD(arg0, f32 **, 0x2C);
         ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]));
-        fn_80022F6C(arg0, arg1, ABDA_SWAP32(((u32 *)p)[3]), vec, 0);
+        type = ((u32 *)p)[3];
+        fn_80022F6C(arg0, arg1, SwapU32_80048E44(type), vec, 0);
     }
 }
 #pragma inline_depth reset
@@ -18999,6 +19001,27 @@ extern "C" void fn_80069A3C(void *arg0) {
         fn_8036ECE4(target, fn_800B4758(&val2), second);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8036ED04(void *, f32, f32);
+extern "C" void fn_80069B04(void *arg0) {
+void *target;
+u32 count;
+u32 i;
+u64 val1;
+u64 val2;
+f32 value;
+count=fn_8000FC10();
+for(i=0;i<count;i++) {
+target=M2C_FIELD(fn_8000FBB0(i),void **,0x28);
+val1=M2C_FIELD(arg0,VValue **,0x134)->v13();
+value=fn_800B4758(&val1);
+val2=M2C_FIELD(arg0,VValue **,0x130)->v13();
+fn_8036ED04(target,fn_800B4758(&val2),value);
+}
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -19463,7 +19486,7 @@ void fn_8006AB8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void *fn_8006ABC0(void *arg0) {
+void *fn_8006ABC0(void *arg0, void *parent) {
     M2C_UNK fn_800177E8();
     extern M2C_UNK lbl_803E76D0[14];
 
