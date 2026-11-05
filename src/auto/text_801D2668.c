@@ -533,6 +533,8 @@ void fn_801D36B0(void *arg0) {
 #pragma global_optimizer reset
 }
 void fn_801D3900(void *arg0) {
+#pragma inline_depth(0)
+#pragma dont_inline on
  void *fn_80095D1C(s32);
  void fn_8009429C(void *,s32 *);
  void fn_80094E5C(void *,s32,s32 *);
