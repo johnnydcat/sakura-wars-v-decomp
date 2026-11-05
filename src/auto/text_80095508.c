@@ -2,6 +2,14 @@
 #include "common.h"
 
 #pragma function_align 4
+typedef struct { s32 hi, lo; } ScriptPair;
+typedef union { u64 v; ScriptPair p; } ScriptWord;
+u64 fn_803AD5E0(ScriptPair *, s32);
+u64 fn_803AD7F8(void *);
+s32 fn_803AD36C(void *);
+s32 fn_803AD450(void *);
+void fn_8009497C(void *, void *, s32, void **);
+void fn_8009429C(void *, s32 *);
 
 
 #pragma dont_inline on
