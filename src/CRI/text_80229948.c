@@ -11958,9 +11958,9 @@ fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0x
 a=M2C_FIELD(arg0,s32*,0xCDC);
 b=M2C_FIELD(arg0,s32*,0xCE0);
 a8=a*8; a*=16; b8=b*8; b16=b*16;
-offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
+offsets[0]=a8*M2C_FIELD(arg0,s16*,0xC40)+b8;
+offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
 count=M2C_FIELD(arg0,s16*,0xC42);
-offsets[1]=b16+a*count;
 dst=(u8*)arg0+0xAA0;
 c=M2C_FIELD(arg0,s32*,0xC38);
 M2C_FIELD(dst,s32*,0x4)=M2C_FIELD(arg0,s32*,0xC34)+offsets[0];
@@ -21667,9 +21667,9 @@ void fn_8026EAF8(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
         M2C_FIELD(state,void **,0x3C)=fn_8026E948;
         return;
     }
-    limit=arg2-0x12;
+    arg2-=0x12;
     count=0;
-    while(count<limit) {
+    while(count<arg2) {
         if(fn_8021864C(arg1,(void *)lbl_803D17B4,0x12)!=0) {
             M2C_FIELD(state,void **,0x3C)=fn_8026E948;
             break;
