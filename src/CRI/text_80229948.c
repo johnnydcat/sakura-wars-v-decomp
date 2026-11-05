@@ -9224,7 +9224,7 @@ void fn_80249608(void) {
 }
 #pragma global_optimizer reset
 s32 fn_80249700(s32 arg0, s32 arg1) {
-    M2C_UNK fn_802494A4(s32);
+    void fn_802494A4(s32);
     extern s32 lbl_8046C4E4[];
     s32 var_r3;
     s32 var_r31;
