@@ -284,6 +284,21 @@ static inline s32 inline_8026DDDC(void *arg0) {
     lbl_80476178[0] = arg0;
     return 0;
 }
+static inline s32 inline_8026DCA4_global(s32 err) {
+    extern void *lbl_80476174[];
+    u8 *base = lbl_80476174[0];
+    void (*cb)(s32);
+
+    M2C_FIELD(base, s32 *, 8) = err;
+    if (err != 0) {
+        cb = M2C_FIELD(base, void (**)(s32), 0);
+        if (cb != NULL) {
+            cb(M2C_FIELD(base, s32 *, 4));
+        }
+    }
+    return err;
+}
+
 static inline void *inline_8026DE10(void) {
     extern void *lbl_80476174[];
     u8 *base = lbl_80476174[0];
