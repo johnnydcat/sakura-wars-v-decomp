@@ -18886,7 +18886,7 @@ void fn_8013381C(void *arg0) {
  extern f32 lbl_80572CA0;
  extern void *lbl_8056FF68;
  if(M2C_FIELD(arg0,s32 *,0x4F4)==0) {
- if(M2C_FIELD(M2C_FIELD(arg0,void **,0x10),s32 (**)(),0x6C)(arg0)!=0) {
+ if(ActorVt_IsActive(arg0)!=0) {
  switch(M2C_FIELD(arg0,s32 *,0x4CC)) {
  case 2:case 3:case 0:
  fn_801A1880(0x52);
