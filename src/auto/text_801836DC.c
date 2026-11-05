@@ -5565,7 +5565,6 @@ extern "C" void fn_801974BC(void *arg0) {
     void fn_801CBC9C(void *, const void *);
     s32 fn_803767F0(void *, void *);
     s32 fn_80377264(void *, void *);
-    void *actor;
     void *e;
     void **list;
     u32 n;
@@ -5591,21 +5590,20 @@ extern "C" void fn_801974BC(void *arg0) {
     for (i = 0; i < n; i++) {
         e = list[i];
         if (M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0) < 0x63) {
-            actor = M2C_FIELD(arg0, void **, 0x4C);
-            if (M2C_FIELD(actor, u32 *, 0x454) == M2C_FIELD(e, u32 *, 0x454)
+            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u32 *, 0x454) == M2C_FIELD(e, u32 *, 0x454)
                 || M2C_FIELD(e, s32 *, 0x94) == 0x7D0
                 || M2C_FIELD(e, s32 *, 0x94) == 0x7D1) {
-                if (((ActorVt *) actor)->v43(e) == 0) {
+                if (((ActorVt *) M2C_FIELD(arg0, void **, 0x4C))->v43(e) == 0) {
                     continue;
                 }
-                if (Actor_fn_801C113C_Is0(actor)) {
+                if (Actor_fn_801C113C_Is0(M2C_FIELD(arg0, void **, 0x4C))) {
                     fn_801C8D28(e);
-                    if (fn_80377264((u8 *) lbl_8056FFBC + 0x2FC8, (u8 *) e + 0x278) == 0) {
+                    if (fn_803767F0((u8 *) M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x8C) + 0x2F24, (u8 *) e + 0x278) == 0) {
                         continue;
                     }
                 } else {
                     fn_801C8D28(e);
-                    if (fn_803767F0((u8 *) M2C_FIELD(actor, void **, 0x8C) + 0x2F24, (u8 *) e + 0x278) == 0) {
+                    if (fn_80377264((u8 *) lbl_8056FFBC + 0x2FC8, (u8 *) e + 0x278) == 0) {
                         continue;
                     }
                 }
@@ -19507,6 +19505,8 @@ extern "C" void fn_801C62B0(void *arg0) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 extern "C" void fn_801C6308(void *arg0) {
 void fn_800173EC(void); void fn_8001741C(void);
 s32 fn_80144150(s32); void fn_801441C0(s32); s32 fn_80144228(s32);
@@ -19565,6 +19565,7 @@ else M2C_FIELD(arg0,s32*,0x48)=1;
 break;
 }
 }
+#pragma pop
 
 #pragma cplusplus reset
 
