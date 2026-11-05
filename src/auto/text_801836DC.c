@@ -1,7 +1,6 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-static inline void Vec4_Set(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0]=x; v[1]=y; v[2]=z; v[3]=w; }
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
 M2C_UNK fn_80362BB0();
 
@@ -12943,7 +12942,6 @@ void fn_801BE51C(void *arg0) {
     struct V4 v;
     void *obj;
     u8 *src;
-    void (*fn)(void *);
 
     if (!(M2C_FIELD(arg0, u32 *, 0xAC) & 2)) {
         return;
@@ -12977,8 +12975,7 @@ void fn_801BE51C(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0xAC) &= ~2;
     M2C_FIELD(arg0, u32 *, 0x54) |= 0x10000;
     if (fn_801BFF68(arg0, 1) != 0) {
-        fn = *(void (**)(void *)) (*(u8 **) ((u8 *) arg0 + 0x10) + 0xC8);
-        fn(arg0);
+        (*(void (**)(void *)) (*(u8 **) ((u8 *) arg0 + 0x10) + 0xC8))((void *) arg0);
     }
     fn_801BE388(arg0, 0);
     fn_801CBE8C(arg0);
