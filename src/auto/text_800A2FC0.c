@@ -18548,6 +18548,46 @@ extern "C" void fn_800DE5B0(void *arg0) {
     }
 }
 
+extern "C" M2C_UNK fn_800DE768(void *arg0) {
+    void *list;
+    void *e;
+    s32 i;
+    s32 id;
+
+    for (i = 0; i < 5; i++) {
+        list = M2C_FIELD(arg0, void **, 0x60);
+        if (__rlwnm(1, __cntlzw(M2C_FIELD(list, u32 *, 0x34)), 31, 31)) id = -1;
+        else id = M2C_FIELD(fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C)), s32 *, 0x14);
+        if (i == id) fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), i + 1, 0, 6);
+        else M2C_FIELD(arg0, VEntry **, 0x58)->v06(i + 1);
+    }
+    for (i = 0; i < 5; i++) {
+        list = M2C_FIELD(arg0, void **, 0x60);
+        if (M2C_FIELD(list, s32 *, 0x34) <= 0) e = NULL;
+        else e = fn_800D861C(list, i);
+        if (M2C_FIELD(e, s32 *, 0x18) != 0) {
+            list = M2C_FIELD(arg0, void **, 0x60);
+            if (__rlwnm(1, __cntlzw(M2C_FIELD(list, u32 *, 0x34)), 31, 31)) id = -1;
+            else id = M2C_FIELD(fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C)), s32 *, 0x14);
+            if (i == id) fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), i + 0xB, 0, 6);
+            else fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), i + 0xB, 0, 8);
+        } else {
+            fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), i + 0xB, 0, 0xA);
+        }
+    }
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x1F, 0, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x20, 0, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x21, 0, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x22, 0, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x23, 0, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x24, 0, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x15, 0, 2);
+    M2C_FIELD(arg0, VEntry **, 0x58)->v01(0x15);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x28, 0, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x29, 0, 1);
+    M2C_FIELD(arg0, VEntry **, 0x58)->v01(0x29);
+}
+
 extern "C" void fn_800DE9AC(void *arg0) {
     void *list;
     void *e;
