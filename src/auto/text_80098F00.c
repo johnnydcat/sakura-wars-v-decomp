@@ -1216,6 +1216,7 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma inline_depth(8)
+#pragma global_optimizer off
 M2C_UNK fn_8009AFF8(void **arg0,s32 value) {
 
 Variant *arg1=(Variant *)value;
