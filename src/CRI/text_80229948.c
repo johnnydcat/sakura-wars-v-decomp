@@ -3314,11 +3314,11 @@ void fn_80232460(void *arg0) {
 #pragma use_lmw_stmw on
 M2C_UNK fn_80232500(void *arg0) {
     M2C_UNK fn_80237FF8(s32);
-    void *temp_r31;
-    void **temp_r30;
     s32 temp_r29;
     u8 *self;
     s32 temp_r27;
+    void *temp_r31;
+    void **temp_r30;
     s32 temp_r26;
     struct { void *data; s32 size; } buf;
 
@@ -10348,7 +10348,7 @@ void fn_8024B6EC(void *arg0, void *arg1, s32 *arg2) {
 }
 
 void fn_8024B788(s32 arg0) {
-    M2C_UNK fn_8024B7D4();
+    void fn_8024B7D4(void);
     void fn_8024B954(void *, void *, void *);
     extern u8 lbl_8046D908[3][0x400];
 
@@ -11770,8 +11770,8 @@ void fn_80252708(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#pragma global_optimizer off
 void fn_802527C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    #pragma dont_inline on
     M2C_UNK fn_8024E658(s32, ...);
     s32 fn_80253358(s32 *);
     void fn_802546A4(s32);
@@ -11819,7 +11819,7 @@ void fn_802527C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_802546A4(0);
     fn_8024FBDC(arg0);
 }
-
+#pragma global_optimizer reset
 void fn_80252938(void *arg0, s32 arg1) {
     M2C_UNK fn_8024E658(s32, ...);
     M2C_UNK fn_802529CC();
@@ -14601,8 +14601,8 @@ void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
  s32 i,j;
- const f64 *c=lbl_803D1648;
  CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
+ const f64 *c=lbl_803D1648;
  f64 *products;
  s16 *scaled1,*scaled2;
  t->handle=fn_8026C168();
@@ -14614,10 +14614,10 @@ void fn_8026B7B4(void) {
  s32 v;
  products[i*8+j]=product;
  x=c[11]*product+c[10];
- if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
+ v=CriFloorCoefficient(x);
  scaled1[i*8+j]=v;
  x=c[12]*product+c[10];
- if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
+ v=CriFloorCoefficient(x);
  scaled2[i*8+j]=v;
  }
  }
@@ -14841,7 +14841,6 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     void fn_80286564(void *, s32, u32);
     void fn_8026C194(void);
     void fn_8026D804(void);
-    volatile s32 *h;
     s32 *p;
     s32 sp8;
     s32 i;
@@ -14853,15 +14852,13 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
             ((void (*)(void)) -1)();
         }
     }
-    lbl_80476174[0] = arg1;
+    *(void *volatile *) &lbl_80476174[0] = arg1;
     fn_80286564(arg1, 0, (u32)((arg0 - 1) * 0x130 + 0x140) >> 2);
-    h = (volatile s32 *) lbl_80476174[0];
-    h[0] = 0;
-    h[1] = 0;
-    h[2] = 0;
-    h = (volatile s32 *) lbl_80476174[0];
-    h[3] = arg0;
-    p = (s32 *) ((u8 *) lbl_80476174[0] + 0x10);
+    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0) = 0;
+    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 4) = 0;
+    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 8) = 0;
+    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
+    p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
     for (i = 0; i < arg0; i++) {
         *(s32 *) ((u8 *) p + i * 0x130) = 1;
     }
