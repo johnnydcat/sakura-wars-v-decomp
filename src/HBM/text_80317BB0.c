@@ -1988,8 +1988,8 @@ void *fn_8031BC70(void *arg0, s32 arg1) {
     M2C_UNK OSCreateAlarm(void *);
     void fn_80351990(void *);
     extern u8 lbl_804E7370[24];
-    s32 i;
     s32 offset;
+    s32 i;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0x238) = 0;
@@ -2017,10 +2017,14 @@ void *fn_8031BC70(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 0x8f) = 0;
     M2C_FIELD(arg0, u8 *, 0x90) = 0;
     M2C_FIELD(arg0, u8 *, 0x97) = 0;
-    for (i = 0, offset = 0; i < 4; i++, offset += 0x30) {
-        OSCreateAlarm(((HBMAlarmStorage *)((u8 *)arg0 + offset))->alarmsA[0]);
-        OSCreateAlarm(((HBMAlarmStorage *)((u8 *)arg0 + offset))->alarmsB[0]);
-    }
+    i = 0;
+    offset = 0;
+    do {
+        OSCreateAlarm((void *)((u32)arg0 + offset + 0x468));
+        OSCreateAlarm((void *)((u32)arg0 + offset + 0x528));
+        i++;
+        offset += 0x30;
+    } while (i < 4);
     OSCreateAlarm((u8 *)arg0 + 0x5E8);
     fn_80351990(lbl_804E7370);
     return arg0;
@@ -2103,6 +2107,7 @@ void fn_802D43E0(void*);
 void fn_8035B230(s32,void*);
 void fn_8035BEA0(u16); void fn_8035BEB0(s32); void fn_8035BEC0(s32);
 u8 fn_80358E70(void);
+const f32 *pool=lbl_803D80A8;
 void (*cb)(s32,s32);
 cb=M2C_FIELD(M2C_FIELD(arg0,void**,4),void(**)(s32,s32),0x14);
 if(cb) cb(0,0);
@@ -2112,12 +2117,12 @@ M2C_FIELD(arg0,s16*,0x628)=fn_8035BE70();
 fn_802D52F0((s32*)((u8*)arg0+0x62c),(s32*)((u8*)arg0+0x630));
 fn_8035B380((u8*)arg0+0x794,(u8*)arg0+0x798);
 fn_802D52E0((s32)fn_8031B6F0,(s32)fn_8031B700);
-M2C_FIELD(arg0,f32*,0x78c)=lbl_803D80A8[0x2e0/4];
-M2C_FIELD(arg0,f32*,0x784)=lbl_803D80A8[0x318/4];
-M2C_FIELD(arg0,f32*,0x77c)=lbl_803D80A8[0x31c/4];
-M2C_FIELD(arg0,f32*,0x788)=lbl_803D80A8[0x2e0/4];
-M2C_FIELD(arg0,f32*,0x790)=lbl_803D80A8[0x2e0/4];
-M2C_FIELD(arg0,f32*,0x780)=lbl_803D80A8[0x2e4/4];
+M2C_FIELD(arg0,f32*,0x78c)=pool[0x2e0/4];
+M2C_FIELD(arg0,f32*,0x784)=pool[0x318/4];
+M2C_FIELD(arg0,f32*,0x77c)=pool[0x31c/4];
+M2C_FIELD(arg0,f32*,0x788)=pool[0x2e0/4];
+M2C_FIELD(arg0,f32*,0x790)=pool[0x2e0/4];
+M2C_FIELD(arg0,f32*,0x780)=pool[0x2e4/4];
 fn_802D43E0((u8*)arg0+0x634);
 fn_8035B230((s32)fn_802D4480,(u8*)arg0+0x634);
 fn_8035BEA0(0x8000);
@@ -2246,10 +2251,10 @@ M2C_UNK fn_80323C00(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80323C20(void *arg0, s32 arg1) {
     HBMScale2 scale;
-    u32 enabled = arg1 != 0;
-    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
-    M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
-    if (enabled) {
+    arg1 = arg1 != 0;
+    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = arg1;
+    M2C_FIELD(arg0, u8 *, 0x8F) = arg1;
+    if (arg1) {
         void *config = M2C_FIELD(arg0, void **, 4);
         scale = HBMScale2(M2C_FIELD(config, f32 *, 0x34), M2C_FIELD(config, f32 *, 0x38));
         void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10);
@@ -2464,7 +2469,7 @@ void *fn_80324BC0(struct { u8 pad0[4]; void *next; } *arg0, u32 arg1) {
 
 s32 fn_80324C00(char *path, char *name) {
     void fn_802D4290(char *, char *, void *);
-    void fn_802D4230(char *, char *);
+    s32 fn_802D4230(char *, char *);
     s32 fn_802D4310(void *, void *);
     s32 fn_802247E0(char *, char *);
     extern char lbl_80423CD0[];
