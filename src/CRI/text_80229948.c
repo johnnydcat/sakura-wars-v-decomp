@@ -6101,20 +6101,24 @@ M2C_UNK fn_80245764(void (*arg0)(s32, void *), s32 arg1) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8 *, ...);
 HookState *state = &lbl_80460E38;
+s32 *p;
 if (state->callbacks[0].fn != NULL) {
-HookCallback_Invoke(&state->callbacks[0]);
+p = (s32 *) ((u8 *) state + 0x10);
+state->callbacks[0].fn(p[1]);
 if (state->depth == 0) state->state = 1;
 ++state->depth;
 }
+p = (s32 *) ((u8 *) state + 0x120);
 state->report.fn = arg0;
-state->report.arg = arg1;
+p[1] = arg1;
 if (state->callbacks[1].fn != NULL) {
 --state->depth;
 if (state->depth == 0) {
 if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
 state->state = 0;
 }
-HookCallback_Invoke(&state->callbacks[1]);
+p = (s32 *) ((u8 *) state + 0x18);
+state->callbacks[1].fn(p[1]);
 }
 }
 
@@ -17137,7 +17141,7 @@ s32 fn_8028C220(void *arg0, void *arg1, void *arg2, s32 *arg3) {
 s32 fn_8028F9B0(void *, s32, s32, s32 *);
 M2C_UNK fn_80292A0C(s32 *, s32, void *);
 extern void *lbl_80570108;
-s32 handle; s32 result; s32 *ctx;
+s32 handle; s32 status; s32 result; s32 *ctx;
 ctx=M2C_FIELD(lbl_80570108,s32 **,0x48);
 result=fn_8028F9B0(arg0,0,1,ctx);
 if(result!=1) { if(result==0) result=-0xCF; return result; }
@@ -17147,9 +17151,9 @@ M2C_FIELD(arg0,s32 *,0x20)=M2C_FIELD(arg1,s32 *,0x14);
 fn_80292A0C(ctx,*arg3,(u8 *)arg0+0x24);
 result=fn_8028F9B0(arg0,handle,1,ctx);
 if(result!=1) { if(result==0) result=-0xCF; return result; }
-result=fn_802897BC(ctx,arg2);
-if(result!=0) return -0x69;
-return 0;
+status=fn_802897BC(ctx,arg2);
+result=0;
+if(status!=0) result=-0x69;
 return result;
 }
 #pragma use_lmw_stmw reset
