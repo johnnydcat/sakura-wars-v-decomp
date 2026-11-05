@@ -1,5 +1,7 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+static inline u32 TaskFlagsDF6A4(void *task, u32 mask) { return M2C_FIELD(task,u32 *,4) & mask; }
+static inline u32 InputFlagsDF6A4(void *input, u32 mask) { return M2C_FIELD(input,u32 *,0x54) & mask; }
 extern char lbl_803EC038[];
 #pragma cplusplus on
 struct ScriptCommand5720 {
