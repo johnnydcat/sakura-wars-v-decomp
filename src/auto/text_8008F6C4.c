@@ -16,7 +16,7 @@ static inline f32 Variant_GetFloat(Variant *v) {
 }
 
 static inline const char *Variant_GetString(Variant *v) {
-    extern char lbl_8056ED60[];
+    extern char lbl_8056ED60[8];
     extern char *lbl_8056FC10;
     if (v->type != 2) return lbl_8056ED60;
     if (v->obj != NULL) return (const char *)v->obj + 0xC;
@@ -59,16 +59,13 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
     s32 ret;
 
     *arg0 = 0;
-    switch (arg1->type) {
-    case 0:
+    if (arg1->type == 0) {
         fn_803AC664(arg0, lbl_8056F3D8, Variant_GetInt(arg1));
         fn_803ACA8C(arg0);
-        break;
-    case 1:
+    } else if (arg1->type == 1) {
         fn_803AC664(arg0, lbl_8056F3DC, Variant_GetFloat(arg1));
         fn_803ACA8C(arg0);
-        break;
-    case 2:
+    } else if (arg1->type == 2) {
         str = Variant_GetString(arg1);
         obj = (void *)*arg0;
         if (obj != NULL) {
@@ -89,7 +86,6 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
         } else {
             *arg0 = 0;
         }
-        break;
     }
 }
 #pragma global_optimizer reset
