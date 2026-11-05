@@ -6,13 +6,40 @@ static inline void Fill80340C20(f64 *p, f64 v) {
     p[2] = v;
     p[3] = v;
 }
+void *fn_80341690(void *,u32);
 static inline void *FindContainingHeap(void *list, u32 address) {
  s32 fn_80342910(void *,s32);
  void *node=NULL;
  void *found;
  while((s32)(node=(void *)fn_80342910(list,(s32)node))!=0) {
  if(M2C_FIELD(node,u32 *,0x18)<=address && address<M2C_FIELD(node,u32 *,0x1C)) {
+ found=fn_80341690((u8 *)node+12,address);
+ if((s32)found!=0) return found;
+ return node;
+ }
+ }
+ return NULL;
+}
+static inline void *FindContainingHeap2(void *list, u32 address) {
+ s32 fn_80342910(void *,s32);
+ void *node=NULL;
+ void *found;
+ while((s32)(node=(void *)fn_80342910(list,(s32)node))!=0) {
+ if(M2C_FIELD(node,u32 *,0x18)<=address && address<M2C_FIELD(node,u32 *,0x1C)) {
  found=FindContainingHeap((u8 *)node+12,address);
+ if((s32)found!=0) return found;
+ return node;
+ }
+ }
+ return NULL;
+}
+static inline void *FindContainingHeap3(void *list, u32 address) {
+ s32 fn_80342910(void *,s32);
+ void *node=NULL;
+ void *found;
+ while((s32)(node=(void *)fn_80342910(list,(s32)node))!=0) {
+ if(M2C_FIELD(node,u32 *,0x18)<=address && address<M2C_FIELD(node,u32 *,0x1C)) {
+ found=FindContainingHeap2((u8 *)node+12,address);
  if((s32)found!=0) return found;
  return node;
  }
