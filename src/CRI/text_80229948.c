@@ -26512,6 +26512,20 @@ static inline void Error_80287920(const char *msg) {
     }
 }
 
+static inline s32 Error2_80287920(s32 arg0, s32 arg1, const char *msg) {
+    extern u8 lbl_8048A048[1320];
+    s32 (*func)(s32, const char *);
+    s32 ret;
+
+    func = M2C_FIELD(lbl_8048A048, s32 (**)(s32, const char *), 8);
+    ret = M2C_FIELD(lbl_8048A048, s32 *, 0xC);
+    M2C_FIELD(lbl_8048A048, s32 *, 0x10)++;
+    if (func != NULL) {
+        return func(ret, msg);
+    }
+    return ret;
+}
+
 static inline void Free_80287920(u8 *arg0) {
     void fn_80287EEC(s32 *);
     void fn_80287D44(s32 *);
