@@ -1,5 +1,13 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+void DCZeroRange(u8 *, u32);
+M2C_UNK DCFlushRange(void *, s32);
+static inline void ClearMEM2Range(u32 start, u32 size) {
+    u32 flush;
+    if (size > 0x40000) flush = start + (size - 0x40000); else flush = start;
+    DCZeroRange((u8 *)start, size);
+    DCFlushRange((void *)flush, 0x40000);
+}
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
@@ -6191,8 +6199,11 @@ void __OSInitSram(void) {
     void DCInvalidateRange(void *, u32);
     M2C_UNK UnlockSram(s32, s32);
     s32 sp8;
-    s32 first;
-    s32 error;
+    s32 err1;
+    s32 err2;
+    s32 err3;
+    s32 err4;
+    s32 err5;
     s32 success;
     s32 value;
     u8 *sram;
@@ -6207,13 +6218,13 @@ void __OSInitSram(void) {
         success = 0;
     } else {
         sp8 = 0x20000100;
-        first = EXIImm(0, &sp8, 4, 1, 0) == 0;
-        error = first | (EXISync(0) == 0);
-        error |= EXIDma(0, Scb_804EE300, 0x40, 0, 0) == 0;
-        error |= EXISync(0) == 0;
-        error |= EXIDeselect(0) == 0;
+        err1 = EXIImm(0, &sp8, 4, 1, 0) == 0;
+        err2 = err1 | (EXISync(0) == 0);
+        err3 = err2 | (EXIDma(0, Scb_804EE300, 0x40, 0, 0) == 0);
+        err4 = err3 | (EXISync(0) == 0);
+        err5 = err4 | (EXIDeselect(0) == 0);
         EXIUnlock(0);
-        success = error == 0;
+        success = err5 == 0;
     }
     M2C_FIELD(Scb_804EE300, s32 *, 0x4C) = success;
     M2C_FIELD(Scb_804EE300, s32 *, 0x40) = 0x40;
