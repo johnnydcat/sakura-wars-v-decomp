@@ -7945,7 +7945,7 @@ s32 idx;
 s32 result;
 u32 *value;
 if(arg1>=M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u32*,0x30)) value=0;
-else value=(u32*)M2C_FIELD(arg0,s32**,0x2C)[(u64)arg1*2+1];
+else value=(u32*)M2C_FIELD(arg0,s32**,0x2C)[(s32)(arg1*2+1)];
 idx=arg1*2+1;
 M2C_FIELD(arg0,s32**,0x1C)[idx]=fn_8001FB40(M2C_FIELD(arg0,s32**,0x18),value,0);
 result=1;
