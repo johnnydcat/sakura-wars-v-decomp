@@ -60,6 +60,11 @@ extern void *lbl_8056FF40;
 s32 fn_801CC084(s32);
 extern void *lbl_8056FF88;
 extern void *lbl_8056FFBC;
+static inline s32 actor_manager_busy(void) {
+ s32 busy=0;
+ if(M2C_FIELD(lbl_8056FFBC,s32*,4)||M2C_FIELD(lbl_8056FFBC,s32*,8)) busy=1;
+ return busy;
+}
 static inline void *active_actor(void) {
     return M2C_FIELD(lbl_8056FFBC, void **, 0x68);
 }
@@ -200,10 +205,9 @@ void fn_80149BC0(void *arg0) {
  s32 fn_8014A344(void*,s32); void fn_8014A4C4(void*); void fn_8014A8C8(void*); void fn_8014ADEC(void*); void fn_8014B02C(void*,s32); s32 fn_8014BFF0(void*); void fn_803ABC68(void*);
  f32 delta; s32 busy;
  if(M2C_FIELD(arg0,u32*,4)&0x40000000) return;
- if(M2C_FIELD(arg0,s32*,0x4C)==0) return;
- delta=lbl_80572F14;
- if(M2C_FIELD(arg0,f32*,0x198)>=delta) {
- if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)!=0x0ED00000) delta=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
+ switch(M2C_FIELD(arg0,s32*,0x4C)) {case 0:return;}
+ if(M2C_FIELD(arg0,f32*,0x198)>=lbl_80572F14) {
+ if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000) delta=lbl_80572F14; else delta=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  M2C_FIELD(arg0,f32*,0x198)-=delta;
  if(M2C_FIELD(arg0,f32*,0x198)<=lbl_80572F14) {
  M2C_FIELD(arg0,f32*,0x198)=lbl_80572F10;
@@ -214,8 +218,8 @@ void fn_80149BC0(void *arg0) {
  }
  }
  }
+ if(M2C_FIELD(arg0,s32*,0x4C)==6) return;
  switch(M2C_FIELD(arg0,s32*,0x4C)) {
- case 6: return;
  case 1:
  if(M2C_FIELD(arg0,u32*,4)&8) {
  busy=0; if(M2C_FIELD(lbl_8056FFBC,s32*,4)||M2C_FIELD(lbl_8056FFBC,s32*,8)) busy=1;
@@ -454,13 +458,13 @@ extern "C" s32 fn_8019F8C0(void *);
 extern "C" void fn_8014A8C8(void *arg0) {
  extern void *lbl_8056FF68;
  extern s32 lbl_80401940[];
- s32 index;
  void *obj;
+ s32 index;
  if(group_count(M2C_FIELD(lbl_8056FFBC,void **,0x50),M2C_FIELD(lbl_8056FF68,s32 *,0xC))<=1) return;
  if(fn_8019F8C0((u8 *)arg0+0x34)==4 && !M2C_FIELD(lbl_8056FF68,s32 *,0x248)) return;
  if(M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return;
- index=lbl_80401940[0];
  obj=M2C_FIELD(arg0,void ***,0x60)[lbl_80401940[0]];
+ index=lbl_80401940[0];
  if(((Actor801499A8 *)M2C_FIELD(arg0,void **,0x194))->test(1)) {
  if(!(M2C_FIELD(arg0,u32 *,4)&2) || !(M2C_FIELD(obj,u32 *,0xF0)&0x8000)) {
  M2C_FIELD(arg0,s32 *,0x4C)=1;
