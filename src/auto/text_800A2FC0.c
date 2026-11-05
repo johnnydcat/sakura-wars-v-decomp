@@ -36,6 +36,8 @@ struct VTask {
 extern "C" M2C_UNK fn_800B6A00(void *, s32);
 extern "C" void fn_800AECB8(void *, u32);
 extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" void *fn_8001787C(s32);
+extern "C" void *fn_8000D224(void *, void *, void *, void *);
 extern "C" M2C_UNK fn_80379D08(const char *, ...);
 extern "C" void fn_800C1C5C(void *, s32);
 extern "C" void fn_800D3114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -2569,6 +2571,34 @@ void fn_800AF8A8(void *arg0) {
     fn_800AFC38(arg0);
     fn_800AFCCC(arg0);
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
+}
+
+M2C_UNK fn_800AFAA0(void *arg0) {
+    M2C_UNK fn_8000D82C(s32);
+    void *obj;
+    s32 ofs;
+    u32 i;
+
+    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
+        for (i = 0, ofs = 0; i < M2C_FIELD(arg0, u32 *, 0x34); ofs += 4, i++) {
+            obj = *(void **)(M2C_FIELD(arg0, s32 *, 0x38) + ofs);
+            if (obj == 0) {
+                break;
+            }
+            (*(void (**)(void *))(M2C_FIELD(obj, u8 **, 0x10) + 0x14))(obj);
+        }
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x38));
+        M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x3C));
+        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x40));
+        M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    }
+    M2C_FIELD(arg0, u32 *, 0x34) = 0;
 }
 
 #pragma cplusplus on
