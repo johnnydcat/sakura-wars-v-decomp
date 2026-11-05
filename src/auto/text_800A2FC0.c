@@ -11699,10 +11699,10 @@ extern "C" void fn_800D3784(void *arg0) {
 M2C_UNK fn_800D3830(void *arg0) {
 M2C_UNK fn_8001B480(s32,s32,s32,s32);
 extern const char lbl_803B9FB0[];
-void *p; u8 *row;
+void *p; void *(*table)[8];
 fn_8001B480(M2C_FIELD((s32*)arg0+M2C_FIELD(arg0,s32*,0x54),s32*,0x70),12,1,1);
-row=(u8*)arg0+(M2C_FIELD(arg0,s32*,0x58)<<5);
-fn_800D8C1C(M2C_FIELD(row+M2C_FIELD(arg0,s32*,0x54)*4,void**,0x90),lbl_803B9FB0,1,-1,12);
+table=(void *(*)[8])((u8*)arg0+0x90);
+fn_800D8C1C(table[M2C_FIELD(arg0,s32*,0x58)][M2C_FIELD(arg0,s32*,0x54)],lbl_803B9FB0,1,-1,12);
 p=M2C_FIELD((s32*)arg0+M2C_FIELD(arg0,s32*,0x54),void**,0x70);
 ((void (*)(void*,s32,s32))M2C_FIELD(M2C_FIELD(p,void**,4),void**,0x14))(p,13,1);
 fn_8001B480(M2C_FIELD((s32*)arg0+M2C_FIELD(arg0,s32*,0x54),s32*,0x70),13,1,21);
@@ -15142,7 +15142,6 @@ void *fn_800E3FB4(void *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_80215728(void *, void *, s32, s32);
     M2C_UNK fn_800E4040(void *);
-    void fn_800B9988();
     extern u8 lbl_803F72C0[];
 
     if (arg0 != NULL) {
