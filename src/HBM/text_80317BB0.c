@@ -2278,9 +2278,9 @@ M2C_FIELD(arg0,u8*,0x97)=1;
 void fn_8031F500(void *arg0) {
 void fn_803139F0(s32,s32,s32);
 HBMColor color,black,rgb;
+u8 alpha;
 u8 *p;
 s32 i;
-u8 alpha;
 u32 word;
 fn_8031BAB0();
 DrawHBM(M2C_FIELD(arg0,void**,0x238),(u8*)arg0+0x258);
