@@ -10185,7 +10185,7 @@ void *node=M2C_FIELD(arg0,void **,0x50);
 void *obj;
 s32 value;
 s32 index;
-if((u8)ListIsEmpty(node)) value=-1;
+if (__rlwnm(1, __cntlzw(M2C_FIELD(node,u32 *,0x34)),31,31)) value=-1;
 else value=M2C_FIELD(fn_800D85C8(node,M2C_FIELD(node,s32 *,0x1c)),s32 *,0x14);
 switch(arg1) {
 case 0:
