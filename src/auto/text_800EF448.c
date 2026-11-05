@@ -12907,12 +12907,12 @@ void fn_801184DC(void *arg0) {
     M2C_UNK fn_8039E2A8(void*,void*,void*);
     extern s32 lbl_8056FFBC,lbl_805709A0;
     f32 matrix[3][4];
-    s32 count;
     s32 last;
     void *bone;
-    s32 i;
     void **p;
     void *obj;
+    s32 count;
+    s32 i;
     BOOL flag;
     fn_801A5778(arg0);
     if (!(M2C_FIELD(arg0,u32*,4)&0x40000000) && ((M2C_FIELD(arg0,u32*,0xAC)&1) || M2C_FIELD(arg0,s32*,0x4D4)!=0)) {
