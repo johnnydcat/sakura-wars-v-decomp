@@ -1006,7 +1006,7 @@ s32 fn_80225934(s32 arg0) {
     s32 fn_80226008(s32, s32 *);
     s32 fn_80226818(s32 *, s32 *);
     void fn_802268D8(s32);
-    void fn_80228D9C(s32);
+    s32 fn_80228D9C(s32);
     void fn_80228F9C(s32);
     s32 sp10;
     s32 spC;
@@ -2587,16 +2587,15 @@ void fn_8022963C(f64 *arg0) {
 #pragma use_lmw_stmw on
 s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
     s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
+    extern const u32 lbl_803CA740[10];
+    extern const u32 lbl_803CA6F0[10];
     struct Instrs {
         u32 data[10];
     };
-    extern const struct Instrs lbl_803CA740;
-    extern const u32 lbl_803CA6F0[10];
-    struct Instrs instr;
-    struct Instrs instr2;
     s32 result = 0;
+    struct Instrs instr = *(const struct Instrs *) lbl_803CA740;
+    struct Instrs instr2;
 
-    instr = lbl_803CA740;
     if (fpr < 32) {
         instr.data[0] = isRead ? (fpr << 21) | 0xD8030000 : (fpr << 21) | 0xC8030000;
         result = ((s32 (*)(u64 *, u32 *, s32)) fn_80229828)(data, instr.data, isRead);
