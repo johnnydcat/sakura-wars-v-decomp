@@ -1,6 +1,9 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+s32 fn_8036C3A0(void);
+s32 fn_803738B4(void);
+M2C_UNK fn_8037D388(s32,s32,s32);
 M2C_UNK fn_801751E8(void *);
 #pragma cplusplus on
 extern "C" void fn_8019AA40(void *, s32);
@@ -14481,6 +14484,7 @@ extern "C" s32 fn_801BFF68(void *arg0, s32 arg1) {
 extern "C" void fn_801BFFF8(void *arg0) {
 #pragma dont_inline off
 #pragma inline_depth(8)
+#pragma inline on
  extern void *lbl_8056FF88;
  s32 ready;
  void *other;
@@ -15589,7 +15593,6 @@ s32 fn_801C548C(void *arg0) {
 
 extern "C" s32 fn_801C55D4(void *arg0) {
     void *q;
-    void *t;
     void **list;
     void *item;
     s32 m;
@@ -15603,8 +15606,7 @@ extern "C" s32 fn_801C55D4(void *arg0) {
     if (fn_80020690(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), s32 *, 0x70), 0, 1) == 0) {
         return 0;
     }
-    t = M2C_FIELD(arg0, void **, 0x48);
-    q = M2C_FIELD(t, void **, 0);
+    q = *(void **)M2C_FIELD(arg0, void ***, 0x48);
     m = M2C_FIELD(M2C_FIELD(q, void **, 0x6C), s32 *, 0x14);
     for (i = 0; i < m; i++) {
         list = M2C_FIELD(M2C_FIELD(q, void **, 0x6C), void ***, 0x18);
@@ -17429,7 +17431,7 @@ void *fn_8007F9D4(void *,s32); void *fn_8007FA0C(void *,void *,s32);
 void *fn_801CE4B4(void *,u32);void *fn_801CE4DC(void *,s32);
 void fn_801CE60C(void *,s32,s32,void *);
 extern f32 lbl_8056F530,lbl_8056F534;
-void *mgr,*node,*obj,*src,*prev;
+void *mgr,*node,*obj,*src;
 mgr=fn_80095D1C(0x105);
 node=fn_8007F9D4(mgr,-1);
 while(node){
@@ -17452,12 +17454,12 @@ M2C_FIELD(obj,void **,0x158)=M2C_FIELD(arg0,void **,0x34); M2C_FIELD(arg0,void *
 }
 node=fn_8007FA0C(mgr,node,-1);
 }
-node=M2C_FIELD(arg0,void **,0x34);prev=0;
+node=M2C_FIELD(arg0,void **,0x34);obj=0;
 while(node){
 if(!fn_8007F8AC(mgr,M2C_FIELD(node,s32*,0))){
-if(prev){M2C_FIELD(prev,void **,0x158)=M2C_FIELD(node,void **,0x158);fn_8000D810(node);node=M2C_FIELD(prev,void **,0x158);}
+if(obj){M2C_FIELD(obj,void **,0x158)=M2C_FIELD(node,void **,0x158);fn_8000D810(node);node=M2C_FIELD(obj,void **,0x158);}
 else{M2C_FIELD(arg0,void **,0x34)=M2C_FIELD(node,void **,0x158);fn_8000D810(node);node=M2C_FIELD(arg0,void **,0x34);}
-}else{prev=node;node=M2C_FIELD(node,void **,0x158);}
+}else{obj=node;node=M2C_FIELD(node,void **,0x158);}
 }
 }
 
