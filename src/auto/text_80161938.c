@@ -563,6 +563,35 @@ void fn_801652EC(void *arg0, void *arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x1E0) += 1;
     }
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800B8B6C(void *, f32);
+extern "C" M2C_UNK fn_800B8A9C(void *, s32);
+extern "C" M2C_UNK fn_80165394(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
+extern const f32 lbl_80573158;
+extern const f32 lbl_8057315C;
+f32 sp48[12]; f32 sp18[12]; f32 sp8[3]; void *p;
+if(arg3 != -1) {
+((VModel *)arg0)->slot4();
+p=(u8 *)arg0+0x44;
+if(p != NULL) {
+fn_8039759C(sp48,fn_800B8BF4(arg0,arg3));
+fn_8039E2A8(sp18,p,sp48);
+fn_8039E528(sp8,sp18);
+M2C_FIELD(arg0,f32 *,0x9C)=sp8[0];
+M2C_FIELD(arg0,u32 *,0xF0)|=0x80000000;
+}}
+M2C_FIELD(arg0,u32 *,0xF0)|=0x8000;
+fn_800B8B6C(arg0,farg0);
+M2C_FIELD(arg0,u16 *,0x128)|=0x8000;
+fn_800B8A9C(arg0,arg1);
+if(lbl_80573158 != farg1) M2C_FIELD(arg0,f32 *,0x124)=farg1;
+M2C_FIELD(arg0,u32 *,0x13C)=(M2C_FIELD(arg0,u32 *,0x13C)|1)&~2;
+if(arg2 != 0) M2C_FIELD(arg0,u32 *,0x13C)|=2;
+M2C_FIELD(arg0,f32 *,0x150)=lbl_8057315C;
+}
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 
 void fn_801654C8(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
