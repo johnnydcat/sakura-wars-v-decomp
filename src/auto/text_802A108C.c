@@ -491,6 +491,41 @@ void fn_802A26F0(void *arg0) {
     fn_802A3800(M2C_FIELD(arg0, s32 *, 4));
 }
 
+s32 fn_802A2930(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK fn_802A3350();
+    M2C_UNK fn_8021C474(s32, s32, s32);
+    M2C_UNK fn_8021C4E4(s32, s32, s32);
+    s32 strlen(s32);
+    struct { s32 a; char *path; s32 b; s32 c; } info;
+    char buf[256];
+    char *path;
+    s32 c;
+    s32 b;
+    s32 len1;
+    s32 len2;
+
+    if (fn_802A3350(M2C_FIELD(arg0, s32 *, 4), arg1, &info) == 0) {
+        return 0;
+    }
+    path = info.path;
+    if (path != NULL) {
+        c = info.c;
+        b = info.b;
+        if (*path != '/') {
+            len1 = strlen((s32) path);
+            len2 = strlen((s32) arg0 + 8);
+            if ((u32) (len1 + len2) >= 0x100) {
+                return 0;
+            }
+            fn_8021C474((s32) buf, (s32) arg0 + 8, len2 + 1);
+            fn_8021C4E4((s32) buf, (s32) path, len1 + 1);
+            path = buf;
+        }
+        return ((s32 (*)(void *, s32, s32, char *, s32, s32)) M2C_FIELD(*(void **) arg0, void **, 0x1C))(arg0, arg2, arg3, path, b, c);
+    }
+    return ((s32 (*)(void *, s32, s32, s32, s32)) M2C_FIELD(*(void **) arg0, void **, 0x18))(arg0, arg2, arg3, info.b, info.c);
+}
+
 void fn_802A2B70(s32 arg0, s32 arg1) {
     M2C_UNK fn_8021C474(s32, s32, s32);
     s32 strlen(s32);
@@ -577,7 +612,7 @@ table=fn_802AFB70(h->unk0,h->unk4,h);
 if(table==NULL) e=NULL;
 else if(arg1>=table->count) e=NULL;
 else if(M2C_FIELD(arg0,u16*,6)>=0x101) e=fn_802AFB70(table->refs[arg1].type,table->refs[arg1].offset,arg0->header);
-else e=table->refs[arg1].offset+(const u8*)arg0->header;
+else { e=(const u8*)table; e=(const u8*)M2C_FIELD(e+arg1*8,s32*,8); e=e+(u32)arg0->header; }
 if(e==NULL) return 0;
 arg2[0]=M2C_FIELD(e,s32*,4);
 arg2[1]=M2C_FIELD(e,s32*,8);
