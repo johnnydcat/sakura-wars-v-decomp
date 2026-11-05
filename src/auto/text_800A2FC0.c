@@ -7139,11 +7139,7 @@ extern "C" void *fn_800C2EE4(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ECA44;
         if (M2C_FIELD(arg0, VSlot10Arg ***, 0x18) != NULL) {
-            for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u32 *, 0x20); i++) {
-                child = M2C_FIELD(arg0, VSlot10Arg ***, 0x18)[i];
-                if (child == NULL) {
-                    break;
-                }
+            for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u32 *, 0x20) && (child = M2C_FIELD(arg0, VSlot10Arg ***, 0x18)[i]) != NULL; i++) {
                 if (child != NULL) {
                     child->v00(1);
                 }
