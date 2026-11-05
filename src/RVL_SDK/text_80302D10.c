@@ -3883,6 +3883,34 @@ M2C_UNK fn_80314F80(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     M2C_FIELD(arg0, u8 *, 0x1F) &= ~2;
 }
 
+void fn_80314FD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0, f32 farg1, f32 farg2) {
+extern const f32 lbl_80575430, lbl_80575440, lbl_80575444, lbl_80575448, lbl_8057544C, lbl_80575450, lbl_80575454;
+extern u8 lbl_8056F808[8];
+u32 reg; s32 minlod, maxlod;
+if(farg2 < lbl_80575440) farg2=lbl_80575440;
+else if(farg2 >= lbl_80575448) farg2=lbl_80575444;
+reg=M2C_FIELD(arg0,u32*,0);
+reg=__rlwimi(reg,(s32)(lbl_8057544C*farg2),9,15,22);
+reg=__rlwimi(reg,arg2==1,4,27,27);
+M2C_FIELD(arg0,u32*,0)=reg;
+reg=__rlwimi(reg,lbl_8056F808[arg1],5,24,26);
+reg=__rlwimi(reg,arg4==0,8,23,23);
+reg &= ~0x60000;
+reg=__rlwimi(reg,arg5,19,11,12);
+reg=__rlwimi(reg,arg3,21,10,10);
+M2C_FIELD(arg0,u32*,0)=reg;
+if(farg0 < lbl_80575450) farg0=lbl_80575450;
+else if(farg0 > lbl_80575454) farg0=lbl_80575454;
+minlod=(s32)(lbl_80575430*farg0);
+if(farg1 < lbl_80575450) farg1=lbl_80575450;
+else if(farg1 > lbl_80575454) farg1=lbl_80575454;
+maxlod=(s32)(lbl_80575430*farg1);
+reg=M2C_FIELD(arg0,u32*,4);
+reg=__rlwimi(reg,minlod,0,24,31);
+reg=__rlwimi(reg,maxlod,8,16,23);
+M2C_FIELD(arg0,u32*,4)=reg;
+}
+
 void fn_803150E0(s32 *arg0,s32 arg1,s32 arg2) {
  ((GXPairBits *)arg0)->first=arg1;
  ((GXPairBits *)arg0)->second=arg2;
