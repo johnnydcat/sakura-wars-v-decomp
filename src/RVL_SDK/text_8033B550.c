@@ -7754,6 +7754,49 @@ void fn_8035CA50(void) {
 
 }
 
+void fn_8035CA60(void *arg0) {
+    extern s32 lbl_80570944;
+    extern s32 lbl_80570938;
+    extern s32 lbl_8057092C;
+    extern s32 lbl_80570920;
+    extern s32 lbl_80570940;
+    extern s32 lbl_80570934;
+    extern s32 lbl_80570928;
+    extern s32 lbl_8057091C;
+    extern s32 lbl_8057093C;
+    extern s32 lbl_80570930;
+    extern s32 lbl_80570924;
+    extern s32 lbl_80570918;
+    extern s32 lbl_80570914;
+    extern s32 lbl_80570910;
+    extern s32 lbl_8057090C;
+    extern s32 lbl_80570908;
+    extern s32 lbl_80570904;
+    extern s32 lbl_80570900;
+    extern s32 lbl_805708FC;
+    extern s32 lbl_805708F8;
+    lbl_80570944 += M2C_FIELD(arg0,s16 *,0x52);
+    lbl_80570938 += M2C_FIELD(arg0,s16 *,0x54);
+    lbl_8057092C += M2C_FIELD(arg0,s16 *,0x56);
+    lbl_80570920 += M2C_FIELD(arg0,s16 *,0x58);
+    lbl_80570940 += M2C_FIELD(arg0,s16 *,0x5a);
+    lbl_80570934 += M2C_FIELD(arg0,s16 *,0x5c);
+    lbl_80570928 += M2C_FIELD(arg0,s16 *,0x5e);
+    lbl_8057091C += M2C_FIELD(arg0,s16 *,0x60);
+    lbl_8057093C += M2C_FIELD(arg0,s16 *,0x62);
+    lbl_80570930 += M2C_FIELD(arg0,s16 *,0x64);
+    lbl_80570924 += M2C_FIELD(arg0,s16 *,0x66);
+    lbl_80570918 += M2C_FIELD(arg0,s16 *,0x68);
+    lbl_80570914 += M2C_FIELD(arg0,s16 *,0xfa);
+    lbl_80570910 += M2C_FIELD(arg0,s16 *,0xfc);
+    lbl_8057090C += M2C_FIELD(arg0,s16 *,0xfe);
+    lbl_80570908 += M2C_FIELD(arg0,s16 *,0x100);
+    lbl_80570904 += M2C_FIELD(arg0,s16 *,0x102);
+    lbl_80570900 += M2C_FIELD(arg0,s16 *,0x104);
+    lbl_805708FC += M2C_FIELD(arg0,s16 *,0x106);
+    lbl_805708F8 += M2C_FIELD(arg0,s16 *,0x108);
+}
+
 s32 fn_8035CBC0(void) {
     extern s32 lbl_80570958;
     return lbl_80570958;
