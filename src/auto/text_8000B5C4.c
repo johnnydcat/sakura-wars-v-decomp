@@ -2309,6 +2309,41 @@ if(q) {q->v03(); M2C_FIELD(arg0,void **,12)=0;}
 }
 #pragma cplusplus reset
 
+#pragma cplusplus off
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+s32 fn_80010104(s32 arg0, void *input, s32 arg2) {
+ s32 *arg1=(s32*)input;
+ s32 fn_80010E2C(s32,s32);
+ s32 fn_8000FD50(s32,s32,s32,s32);
+ void fn_8001026C(void *);
+ extern u8 lbl_803B3E68[];
+ s32 off;
+ u32 i;
+ M2C_FIELD(arg0,s32 *,0)=0;
+ M2C_FIELD(arg0,u32 *,4)=arg2;
+ M2C_FIELD(arg0,s32 *,8)=0;
+ M2C_FIELD(arg0,s32 *,12)=0;
+ M2C_FIELD(arg0,s32 *,16)=0;
+ M2C_FIELD(arg0,s32 *,20)=0;
+ M2C_FIELD(arg0,s32 *,24)=0;
+ if(!(M2C_FIELD(arg0,s32 *,8)=fn_80010E2C(arg2*24,0))) goto fail;
+ if(!(M2C_FIELD(arg0,s32 *,12)=fn_80010E2C(256,0))) goto fail;
+ for(i=0,off=0;i<(u32)arg2;arg1+=3,off+=24,i++) {
+ if(!fn_8000FD50(M2C_FIELD(arg0,s32 *,8)+off,arg1[0],arg1[1],arg1[2])) goto fail;
+ }
+ M2C_FIELD(arg0,s32 *,0)=1;
+ fn_8000ECA8(lbl_803B3E68);
+ return arg0;
+fail:
+ fn_8001026C((void*)arg0);
+ fn_8000ED4C(lbl_803B3E68+0x26);
+ return arg0;
+}
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 M2C_UNK fn_80010204(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_8000ECA8(const void *, ...);
