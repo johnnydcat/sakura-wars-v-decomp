@@ -121,6 +121,27 @@ static inline void SetField96(void *arg0, s16 arg1) {
     OSRestoreInterrupts(level);
 }
 
+static inline u32 CalcField9E(s32 mode, u32 arg1, u32 arg2) {
+    u32 value;
+
+    if (arg1 != 0) {
+        arg1 += 0x80000000;
+    }
+    value = 0;
+    switch (mode) {
+    case 3:
+        value = (arg2 - 1) % 14 + arg1 * 2 + ((arg2 - 1) / 14) * 16 + 2;
+        break;
+    case 2:
+        value = arg1 + arg2 - 1;
+        break;
+    case 1:
+        value = arg2 + (arg1 >> 1) - 1;
+        break;
+    }
+    return value;
+}
+
 static inline void SetField9E(void *arg0, u32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -600,8 +621,10 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
  u32 pos, end, base;
  s32 nibble;
  u8 byte;
+ u16 gain,ps,yn1,yn2;
  memcpy(state,arg5,0x20);
- state[16]=arg5[16];state[17]=arg5[17];state[18]=arg5[18];state[19]=arg5[19];
+ gain=arg5[16];ps=arg5[17];yn1=arg5[18];yn2=arg5[19];
+ state[16]=gain;state[17]=ps;state[18]=yn1;state[19]=yn2;
  base=arg4;
  if(arg4!=0)base=arg4+0x80000000;
  pos=base*2+2;
@@ -610,9 +633,7 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
  while(pos<end) {
  if(!(pos&15)) {state[17]=*(u8*)((pos>>1)+0x80000000);pos+=2;}
  byte=*(u8*)((pos>>1)+0x80000000);
- nibble=byte>>4;
- if(pos&1)nibble=byte&15;
- fn_802B1770(state,(u8)nibble);
+ fn_802B1770(state,(u8)((pos&1)?byte&15:byte>>4));
  pos++;
  }
  *arg0=state[17];*arg1=state[18];*arg2=state[19];
