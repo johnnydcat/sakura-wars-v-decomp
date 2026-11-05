@@ -11008,6 +11008,7 @@ base=M2C_FIELD(arg0,u8**,0x14);
 base=M2C_FIELD(arg0,u8**,0x14);
  *arg3=h[0]*M2C_FIELD(base+16,f32*,a)+h[1]*M2C_FIELD(base+16,f32*,b)+h[2]*M2C_FIELD(base+a,f32*,48)+h[3]*M2C_FIELD(base+b,f32*,32);
 }
+#pragma global_optimizer reset
 void fn_8037ED84(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 arg_sp8) {
     f32 zero = lbl_805757E8;
 
