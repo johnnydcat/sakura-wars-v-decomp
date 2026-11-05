@@ -34,6 +34,39 @@ static inline s32 actor_ready(void *actor) {
 }
 s32 fn_80188764(void);
 
+typedef struct GroupEntry { s32 id; u32 count; u32 *list; s32 unkC; } GroupEntry;
+static inline GroupEntry *group_find(void *mgr, s32 id) {
+    u32 i;
+    for (i = 0; i < M2C_FIELD(mgr, u32 *, 0xB7C); i++) {
+        if (id == M2C_FIELD(mgr, GroupEntry **, 0xB80)[i].id) {
+            return &M2C_FIELD(mgr, GroupEntry **, 0xB80)[i];
+        }
+    }
+    return NULL;
+}
+static inline u32 group_count(void *mgr, s32 id) {
+    GroupEntry *e = group_find(mgr, id);
+    if (e != NULL) return e->count;
+    return 0;
+}
+static inline u32 *group_list(void *mgr, s32 id) {
+    GroupEntry *e = group_find(mgr, id);
+    if (e != NULL) return e->list;
+    return NULL;
+}
+static inline s32 group_index(void *mgr, s32 id, u32 value) {
+    u32 n;
+    u32 *list;
+    u32 i;
+    if (group_count(mgr, id) <= 1) return 0;
+    n = group_count(mgr, id);
+    list = group_list(mgr, id);
+    for (i = 0; i < n; i++, list++) {
+        if (value == *list) return i;
+    }
+    return -1;
+}
+
 static inline s32 fn_8056FF40_test(s32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
@@ -96,12 +129,16 @@ void fn_80149A94(void *arg0) {
     switch (st) {
     case 0:
         break;
+    case 1:
+        break;
     case 2:
     case 3:
         if (fn_8056FF40_test2()) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 4;
             M2C_FIELD(arg0, u32 *, 4) &= ~1;
         }
+        break;
+    case 4:
         break;
     case 5:
     case 6:
@@ -282,15 +319,13 @@ s32 fn_801CC084(s32);
 extern void *lbl_8056FF88;
 extern void *lbl_8056FFBC;
 s32 defaults[2];
-void *context;
-void *owner;
 void *b,*a,*p;
 s32 *arg1;
 s32 state, busy, mode;
 arg1=(s32 *)input;
-owner=lbl_8056FF88;
+arg0=lbl_8056FF88;
 a=M2C_FIELD(lbl_8056FFBC,void **,0x68);
-if(owner) b=M2C_FIELD(owner,void **,0x88); else b=0;
+if(arg0) b=M2C_FIELD(arg0,void **,0x88); else b=0;
 if(!a || !b) return 0;
 if(!actor_ready(a)) return 0;
 if(fn_801C128C(a)) return 0;
