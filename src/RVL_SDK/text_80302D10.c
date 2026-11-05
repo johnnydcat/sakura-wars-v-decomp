@@ -1030,10 +1030,11 @@ void fn_80306230(u32 intType) {
         if (*(volatile s32 *)&lbl_805704B0 != 0) {
             u8 *block;
             void (*cb)(s32, void *);
+            u8 *def = lbl_804E5D20;
             block = (u8 *)lbl_80570530;
             lbl_805704B4 = 0;
             lbl_805704B0 = 0;
-            lbl_80570530 = (s32)lbl_804E5D20;
+            lbl_80570530 = (s32)def;
             M2C_FIELD(block, s32 *, 0xC) = 10;
             cb = M2C_FIELD(block, void (**)(s32, void *), 0x28);
             if (cb) {
@@ -4139,7 +4140,7 @@ do{
 start=OSGetTime();
 while((s64)OSGetTime()-start<=8){}
 {
-u32 lo,hi,prev;
+u32 hi,prev,lo;
 u32 mem;
 mem=(u32)__memReg;
 hi=*(volatile u16*)(mem+0x4E);
@@ -4460,10 +4461,10 @@ void fn_80313D50(void) {
 }
 
 void fn_80313D80(RenderMode80313 *src, RenderMode80313 *dst, u16 x, u16 y) {
-u16 height, xfb;
-u32 xfbMode;
-u32 mode;
 u16 dx = x * 2, dy = y * 2;
+u32 mode;
+u32 xfbMode;
+u16 xfb, height;
 if(src != dst) {
 u32 w14;
 u32 w13;
