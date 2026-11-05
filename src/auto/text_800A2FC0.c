@@ -53,6 +53,7 @@ static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32
 }
 typedef struct UnkA2FC0 { u8 pad[0x34]; struct { s32 a, b, c, d; } member; } UnkA2FC0;
 typedef struct UnkBB714 { f32 unk0, unk4, unk8; s32 unkC; u8 unk10, unk11; s16 unk12; f32 unk14; s32 unk18; } UnkBB714;
+typedef s8 BB714Arg;
 
 extern M2C_UNK lbl_8043B210[24];
 
@@ -1069,8 +1070,8 @@ void *fn_800A5FB4(void *arg0, s32 arg1) {
     M2C_UNK fn_802157A0(s32, void *);
     M2C_UNK fn_80007508();
     M2C_UNK fn_8000D810(void *);
-    Sub20 *sub;
     void *temp_r0;
+    Sub20 *sub;
 
     if (arg0 != NULL) {
         temp_r0 = M2C_FIELD(arg0, void **, 0x18);
@@ -2052,12 +2053,12 @@ s32 fn_800A9A44(void) {
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 *entry;
     s32 i;
-    s32 sum;
+    u32 sum;
 
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry[1]; i++) {
-        sum += *(s32 *) (i * 8 + entry[3]);
+        sum += ((u32 *) entry[3])[i * 2];
     }
     return sum;
 }
@@ -6367,20 +6368,14 @@ void fn_800BE2D4(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 void *fn_800BE374(void *arg0, u32 arg1, s32 arg2) {
-    u32 ao;
-    u32 bo;
-    u32 co;
     u32 *a;
-    u32 *b;
     u32 count;
+    u32 *b;
     s32 i;
 
-    ao = ((M2C_FIELD(arg0, u32 *, 0x14) >> 24) | ((M2C_FIELD(arg0, u32 *, 0x14) >> 8) & 0xFF00)) | ((M2C_FIELD(arg0, u32 *, 0x14) << 24) | ((M2C_FIELD(arg0, u32 *, 0x14) << 8) & 0xFF0000));
-    bo = ((M2C_FIELD(arg0, u32 *, 0x18) >> 24) | ((M2C_FIELD(arg0, u32 *, 0x18) >> 8) & 0xFF00)) | ((M2C_FIELD(arg0, u32 *, 0x18) << 24) | ((M2C_FIELD(arg0, u32 *, 0x18) << 8) & 0xFF0000));
-    co = ((M2C_FIELD(arg0, u32 *, 0x10) >> 24) | ((M2C_FIELD(arg0, u32 *, 0x10) >> 8) & 0xFF00)) | ((M2C_FIELD(arg0, u32 *, 0x10) << 24) | ((M2C_FIELD(arg0, u32 *, 0x10) << 8) & 0xFF0000));
-    a = (u32 *)((u8 *)arg0 + ao);
-    b = (u32 *)((u8 *)arg0 + bo);
-    count = co;
+    a = (u32 *)((u8 *)arg0 + (((M2C_FIELD(arg0, u32 *, 0x14) >> 24) | ((M2C_FIELD(arg0, u32 *, 0x14) >> 8) & 0xFF00)) | ((M2C_FIELD(arg0, u32 *, 0x14) << 24) | ((M2C_FIELD(arg0, u32 *, 0x14) << 8) & 0xFF0000))));
+    b = (u32 *)((u8 *)arg0 + (((M2C_FIELD(arg0, u32 *, 0x18) >> 24) | ((M2C_FIELD(arg0, u32 *, 0x18) >> 8) & 0xFF00)) | ((M2C_FIELD(arg0, u32 *, 0x18) << 24) | ((M2C_FIELD(arg0, u32 *, 0x18) << 8) & 0xFF0000))));
+    count = ((M2C_FIELD(arg0, u32 *, 0x10) >> 24) | ((M2C_FIELD(arg0, u32 *, 0x10) >> 8) & 0xFF00)) | ((M2C_FIELD(arg0, u32 *, 0x10) << 24) | ((M2C_FIELD(arg0, u32 *, 0x10) << 8) & 0xFF0000));
     for (i = 0; i < count; i++) {
         if ((((a[i] >> 24) | ((a[i] >> 8) & 0xFF00)) | ((a[i] << 24) | ((a[i] << 8) & 0xFF0000))) != 0
             && arg1 == ((((b[i] >> 24) | ((b[i] >> 8) & 0xFF00)) | ((b[i] << 24) | ((b[i] << 8) & 0xFF0000))))) {
