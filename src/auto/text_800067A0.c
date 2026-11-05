@@ -1,5 +1,6 @@
 /* Functions from 0x800067A0 to 0x8000B590, found by decomp-toolkit. */
 #include "common.h"
+void fn_8000A33C(s32, s32);
 
 #pragma cplusplus on
 struct ObjBase {
@@ -907,11 +908,11 @@ extern const f32 lbl_803B32C8[3],lbl_803B32D4[3][3];
 Variant a,b,c; s32 x,y,t; void *obj; s32 count;
 switch(fn_800093DC()){case 0:x=0;break;case 1:x=1;break;case 2:x=2;break;}
 switch(fn_80009614()){case 0:y=0;break;case 1:y=1;break;case 2:y=2;break;}
-a.obj=0; a.value.f=lbl_803B32C8[x]; a.type=1; fn_800A6BDC(3,8,&a);
+a.value.f=lbl_803B32C8[x]; a.obj=0; a.type=1; fn_800A6BDC(3,8,&a);
 if(&a.obj!=NULL){obj=a.obj; if(obj){count=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=count;if(!count)fn_8037D0E8(obj,0);}}
 t=fn_800094F8(); b.obj=0; b.value.i=t!=0; b.type=0; fn_800A6BDC(3,12,&b);
 if(&b.obj!=NULL){obj=b.obj; if(obj){count=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=count;if(!count)fn_8037D0E8(obj,0);}}
-c.obj=0; c.value.f=lbl_803B32D4[x][y]; c.type=1; fn_800A6BDC(3,9,&c);
+c.value.f=lbl_803B32D4[x][y]; c.obj=0; c.type=1; fn_800A6BDC(3,9,&c);
 if(&c.obj!=NULL){obj=c.obj; if(obj){count=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=count;if(!count)fn_8037D0E8(obj,0);}}
 }
 
@@ -1454,6 +1455,10 @@ extern "C" void *fn_80009FA4(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_8000A034(void *arg0) {
+    (void) arg0;
 }
 
 #pragma cplusplus reset
