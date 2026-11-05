@@ -1,5 +1,13 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern s32 DVDInitialized_805704E0, __DVDVersion, __OSInIPL;
+extern u8 __DVDTicketViewBuffer_804E1200[224], __DVDTmdBuffer_804E1300[18944];
+extern u32 __DVDNumTmdBytes_80570500;
+extern s32 MotorState_80570510, IDShouldBe_8057052C, FirstTimeInBootrom_805704C0;
+extern void *bootInfo_80570528;
+extern M2C_UNK __DVDThreadQueue;
+extern u8 __ErrorInfo[];
+extern s32 __DVDLayoutFormat;
 
 typedef union GXWritePipe { u8 byte; u32 word; } GXWritePipe;
 
@@ -4166,36 +4174,36 @@ void fn_80314430(s32 arg0) {
 
 void fn_80314450(u32 dest,s32 clear){
 extern void *__GXData;
-volatile GXWritePipe *pipe=(volatile GXWritePipe*)0xCC008000;
 u32 reg;
 s32 restore;
 u32 *pe;
 void *gx;
 void *data;
 if(clear){
+u32 z;
 data=__GXData;
-reg=M2C_FIELD(data,u32*,0x228)|15;
-pipe->byte=0x61;pipe->word=reg;
-reg=M2C_FIELD(data,u32*,0x220)&~3U;
-pipe->byte=0x61;pipe->word=reg;
+z=M2C_FIELD(data,u32*,0x228)|15;
+*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=z;
+z=M2C_FIELD(data,u32*,0x220)&~3U;
+*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=z;
 }
 restore=0;
 if(clear || ((pe=(u32*)((u8*)(gx=__GXData)+0x22C)),(*pe&7)==3)){
 pe=(u32*)((u8*)(gx=__GXData)+0x22C);
 reg=*pe;
-if(((reg>>6)&1)==1){pipe->byte=0x61;pipe->word=reg&~0x40U;restore=1;}
+if(((reg>>6)&1)==1){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=reg&~0x40U;restore=1;}
 }
-pipe->byte=0x61;data=__GXData;pipe->word=M2C_FIELD(data,u32*,0x230);
-pipe->byte=0x61;pipe->word=M2C_FIELD(data,u32*,0x234);
-pipe->byte=0x61;pipe->word=M2C_FIELD(data,u32*,0x238);
+*(volatile u8*)0xCC008000=0x61;data=__GXData;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x230);
+*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x234);
+*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x238);
 reg=0;reg=__rlwimi(reg,dest,27,8,31);reg=__rlwimi(reg,0x4B,24,0,7);
-pipe->byte=0x61;pipe->word=reg;
+*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=reg;
 reg=M2C_FIELD(data,u32*,0x23C);
 reg=__rlwimi(reg,clear,11,20,20);reg|=0x4000;reg=__rlwimi(reg,0x52,24,0,7);
 M2C_FIELD(data,u32*,0x23C)=reg;
-pipe->byte=0x61;pipe->word=M2C_FIELD(data,u32*,0x23C);
-if(clear){pipe->byte=0x61;pipe->word=M2C_FIELD(data,u32*,0x228);pipe->byte=0x61;pipe->word=M2C_FIELD(data,u32*,0x220);}
-if(restore){pipe->byte=0x61;pipe->word=*pe;}
+*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x23C);
+if(clear){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x228);*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x220);}
+if(restore){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=*pe;}
 M2C_FIELD(gx,u16*,2)=0;
 }
 
