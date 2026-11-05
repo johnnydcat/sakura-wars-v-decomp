@@ -65,6 +65,7 @@ struct VTask {
 extern "C" M2C_UNK fn_800B6A00(void *, s32);
 extern "C" void fn_800AECB8(void *, u32);
 extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" void fn_800C5EA0(void *);
 extern "C" M2C_UNK fn_8000D82C(s32);
 extern "C" void *fn_8001787C(s32);
 extern "C" void *fn_8000D224(void *, void *, void *, void *);
