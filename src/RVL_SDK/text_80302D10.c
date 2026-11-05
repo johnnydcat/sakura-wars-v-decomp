@@ -2274,6 +2274,37 @@ s32 fn_8030DB40(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
     return prev;
 }
+
+s32 fn_8030DD50(s32 chan, s32 callback) {
+extern u8 Ecb_804E6320[];
+s32 __EXIProbe(s32);
+s32 EXIGetID(s32,s32,u32*);
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+M2C_UNK __OSUnmaskInterrupts(s32);
+u32 id;
+s32 inner,outer,result;
+u8 *exi;
+volatile u32 *regs;
+exi=Ecb_804E6320+(chan<<6);
+if(__EXIProbe(chan)!=0 && M2C_FIELD(exi,s32*,0x20)==0) EXIGetID(chan,0,&id);
+outer=OSDisableInterrupts();
+if(M2C_FIELD(exi,s32*,0x20)==0) { OSRestoreInterrupts(outer); return 0; }
+inner=OSDisableInterrupts();
+if((M2C_FIELD(exi,u32*,0xC)&8) || __EXIProbe(chan)==0) {
+OSRestoreInterrupts(inner); result=0;
+} else {
+regs=(volatile u32*)(0xCD000000+chan*0x14);
+regs[0x6800/4]=(regs[0x6800/4]&0x7F5)|2;
+M2C_FIELD(exi,s32*,8)=callback;
+__OSUnmaskInterrupts(0x100000U>>(chan*3));
+M2C_FIELD(exi,u32*,0xC)|=8;
+OSRestoreInterrupts(inner); result=1;
+}
+OSRestoreInterrupts(outer);
+return result;
+}
+
 #pragma pop
 
 #pragma push
@@ -2639,6 +2670,46 @@ M2C_FIELD(buf,s32*,0x108)=0;
 memcpy(buf,src,len+1);
 memcpy(buf+0x40,dst,len2+1);
 return IOS_IoctlAsync(__fsFd_8056F7A8,8,(M2C_UNK)buf,0x80,0,0,_isfsFuncCb,buf);
+}
+
+s32 fn_8030FE40(const char *dname, void *names, u32 *num, s32 cb, s32 ctx) {
+    extern s32 hId_805705BC;
+    extern s32 __fsFd_8056F7A8;
+    extern M2C_UNK _isfsFuncCb[];
+    u32 strnlen(const char *, u32);
+    void *iosAllocAligned(s32, s32, s32);
+    s32 fn_8033CA70(s32, s32, s32, s32, void *, M2C_UNK *, void *);
+    void *memcpy(void *, const void *, u32);
+    u32 len;
+    u8 *buf;
+    u32 *vec;
+    u8 *path;
+    u8 *p2;
+
+    if (dname == NULL || __fsFd_8056F7A8 < 0 || names == NULL || num == NULL ||
+        (len = strnlen(dname, 0x40)) == 0x40) {
+        return -0x65;
+    }
+    buf = iosAllocAligned(hId_805705BC, 0x140, 0x20);
+    if (buf == NULL) {
+        return -0x76;
+    }
+    vec = (u32 *)buf;
+    M2C_FIELD(buf, s32 *, 0x100) = cb;
+    M2C_FIELD(buf, s32 *, 0x104) = ctx;
+    path = (u8 *)(((u32)buf + 0x37) & ~0x1F);
+    M2C_FIELD(buf, s32 *, 0x108) = 4;
+    M2C_FIELD(buf, void **, 0x10C) = names;
+    M2C_FIELD(buf, u32 **, 0x110) = num;
+    memcpy(path, dname, len + 1);
+    vec[0] = (u32)path;
+    vec[1] = 0x40;
+    p2 = (u8 *)(((u32)path + 0x5F) & ~0x1F);
+    vec[2] = (u32)p2;
+    vec[3] = 4;
+    vec[4] = ((u32)p2 + 0x23) & ~0x1F;
+    vec[5] = 4;
+    return fn_8033CA70(__fsFd_8056F7A8, 0xC, 1, 2, vec, _isfsFuncCb, buf);
 }
 
 s32 fn_8030FF70(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 otherPerm) {
@@ -4661,36 +4732,15 @@ void fn_80316890(s32 arg0,s32 arg1,u16 *arg2){
 extern void *__GXData;
 u32 reg;
 if(arg0){
-reg=0;
-reg=__rlwimi(reg,arg2[0],0,20,31);
-reg=__rlwimi(reg,arg2[1],12,8,19);
-reg=__rlwimi(reg,233,24,0,7);
+u32 i;
+for(i=0;i<5;i++){
+u32 reg=0;
+reg=__rlwimi(reg,arg2[i*2],0,20,31);
+reg=__rlwimi(reg,arg2[i*2+1],12,8,19);
+reg=__rlwimi(reg,0xe9+i,24,0,7);
 *(volatile u8*)0xCC008000=0x61;
 *(volatile u32*)0xCC008000=reg;
-reg=0;
-reg=__rlwimi(reg,arg2[2],0,20,31);
-reg=__rlwimi(reg,arg2[3],12,8,19);
-reg=__rlwimi(reg,234,24,0,7);
-*(volatile u8*)0xCC008000=0x61;
-*(volatile u32*)0xCC008000=reg;
-reg=0;
-reg=__rlwimi(reg,arg2[4],0,20,31);
-reg=__rlwimi(reg,arg2[5],12,8,19);
-reg=__rlwimi(reg,235,24,0,7);
-*(volatile u8*)0xCC008000=0x61;
-*(volatile u32*)0xCC008000=reg;
-reg=0;
-reg=__rlwimi(reg,arg2[6],0,20,31);
-reg=__rlwimi(reg,arg2[7],12,8,19);
-reg=__rlwimi(reg,236,24,0,7);
-*(volatile u8*)0xCC008000=0x61;
-*(volatile u32*)0xCC008000=reg;
-reg=0;
-reg=__rlwimi(reg,arg2[8],0,20,31);
-reg=__rlwimi(reg,arg2[9],12,8,19);
-reg=__rlwimi(reg,237,24,0,7);
-*(volatile u8*)0xCC008000=0x61;
-*(volatile u32*)0xCC008000=reg;
+}
 }
 reg=0;
 reg=__rlwimi(reg,arg1+0x156,0,22,31);
