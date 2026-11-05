@@ -1840,6 +1840,35 @@ s32 fn_8000F530(void) {
     return M2C_FIELD(lbl_8043B210, s32 *, 0x54);
 }
 
+s32 fn_8000F540(void *arg0, void *arg1) {
+    s32 fn_8000F60C(u32);
+    s32 fn_8000F660(u32);
+    s32 fn_80372650(void *);
+    extern const f32 lbl_80570CB8;
+    s32 ret;
+
+    M2C_FIELD(arg0, f32 *, 0xC) = lbl_80570CB8;
+    M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg1, u16 *, 4);
+    M2C_FIELD(arg0, u32 *, 8) = M2C_FIELD(arg1, u16 *, 6);
+    M2C_FIELD(arg0, u32 *, 0x10) = M2C_FIELD(arg1, u32 *, 0);
+    M2C_FIELD(arg0, u32 *, 0x14) = 1;
+    M2C_FIELD(arg0, u32 *, 0x18) = M2C_FIELD(arg1, u32 *, 0x1C);
+    M2C_FIELD(arg0, u32 *, 0x1C) = M2C_FIELD(arg1, u32 *, 0x20);
+    M2C_FIELD(arg0, u32 *, 0x20) = M2C_FIELD(arg1, u32 *, 0x24);
+    M2C_FIELD(arg0, s32 *, 0x24) = fn_8000F60C(0xF);
+    M2C_FIELD(arg0, s32 *, 0x28) = fn_8000F660(0xF);
+    M2C_FIELD(arg0, u32 *, 0x2C) = 0x100000;
+    M2C_FIELD(arg0, u32 *, 0x34) = M2C_FIELD(arg1, u32 *, 0x34);
+    M2C_FIELD(arg0, u32 *, 0x38) = M2C_FIELD(arg1, u32 *, 0x38);
+    M2C_FIELD(arg0, u32 *, 0x3C) = M2C_FIELD(arg1, u32 *, 0x2C);
+    M2C_FIELD(arg0, u32 *, 0x30) = M2C_FIELD(arg1, u32 *, 0x30);
+    ret = fn_80372650(arg0);
+    if ((ret & 0x1F) != 0) {
+        ret = ret - (ret & 0x1F) + 0x20;
+    }
+    return ret;
+}
+
 s32 fn_8000F60C(u32 arg0) {
     M2C_UNK fn_8000ED4C(void *, ...);
     extern char lbl_803B3DD0[];
