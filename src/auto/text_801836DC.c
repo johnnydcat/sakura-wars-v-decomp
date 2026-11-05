@@ -13557,6 +13557,9 @@ area+=fn_801CEB3C(arg0,rect,arg2+(i+1)*4,arg3-i-1,inverse);
 return area;
 }
 
+void fn_801CEC60(void *arg0) {
+}
+
 void *fn_801CF340(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
     extern M2C_UNK lbl_80407358[14];
