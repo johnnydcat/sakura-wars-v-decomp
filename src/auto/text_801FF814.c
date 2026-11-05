@@ -1,5 +1,8 @@
 /* Functions from 0x801FF814 to 0x802006B8, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_805746C8[2];
+extern const f32 lbl_805746F4, lbl_80574718, lbl_8057471C, lbl_80574720;
+extern s32 lbl_805709A0;
 
 #pragma cplusplus on
 struct ObjBase {
