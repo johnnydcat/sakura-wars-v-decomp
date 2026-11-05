@@ -397,6 +397,10 @@ typedef struct Triple {
     s32 unk4;
     s32 unk8;
 } Triple;
+static inline void SetStateDA7B8(void *obj, const Triple *state) {
+ M2C_FIELD(obj,Triple*,0x34)=*state;
+ M2C_FIELD(obj,s32*,0x4C)=0;
+}
 
 typedef struct Sub20 {
     s32 unk0;
