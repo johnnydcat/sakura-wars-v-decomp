@@ -6797,7 +6797,7 @@ M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_800A6BDC(s32,s32,void *);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 Variant a; Variant b; Variant c;
-s32 index; s32 value; s32 base; void *obj; s32 count;
+s32 base; s32 value; s32 index; void *obj; s32 count;
 base=arg0*16;
 a.obj=NULL; a.value.i=1; a.type=0;
 fn_800A6BDC(1,base+10,&a);
@@ -7701,8 +7701,8 @@ void fn_801A694C(void *arg0) {
     extern void *lbl_8056FF88;
     extern void *lbl_8056FFBC;
     void *obj;
-    void *p;
     u32 r;
+    s32 v;
 
     obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     if (obj == NULL) {
@@ -7728,6 +7728,7 @@ void fn_801A694C(void *arg0) {
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0x54) == 0) {
+        void *p;
         if (lbl_8056FF88 != NULL) {
             p = M2C_FIELD(lbl_8056FF88, void **, 0x80);
         } else {
@@ -7735,7 +7736,11 @@ void fn_801A694C(void *arg0) {
         }
         if (p != NULL) {
             M2C_FIELD(p, s32 *, 0x4C) |= 4;
-            M2C_FIELD(p, s32 *, 0x64) = fn_801A6F24(arg0) ? 4 : 5;
+            v = 5;
+            if (fn_801A6F24(arg0)) {
+                v = 4;
+            }
+            M2C_FIELD(p, s32 *, 0x64) = v;
         }
         fn_801A6F84(arg0);
     } else {
