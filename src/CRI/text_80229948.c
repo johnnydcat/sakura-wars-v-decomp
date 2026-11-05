@@ -3082,6 +3082,7 @@ void fn_80233404(void) {
 void *fn_80233418(void) {
     M2C_UNK fn_802378A4(s32, s32, s32, s32);
     extern u8 lbl_804536C8[];
+    u8 *result;
     s32 count;
     u8 *p;
     s32 i, j;
@@ -3091,23 +3092,23 @@ void *fn_80233418(void) {
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {
             if (M2C_FIELD(p, s32 *, 0) == 0) goto done;
-            count++;
             p += 0x3C;
+            count++;
         }
     }
 done:
     if (count == 0x10) {
         return NULL;
     }
-    p = lbl_804536C8 + count * 0x3C;
-    memset(p, 0, 0x3C);
-    M2C_FIELD(p, s32 *, 0) = 1;
-    M2C_FIELD(p, s32 *, 4) = count;
-    M2C_FIELD(p, s32 *, 8) = 0;
-    M2C_FIELD(p, s32 *, 0xC) = 0;
-    fn_802378A4(0x1F4, 0xAC44, (s32) (p + 0x30), (s32) (p + 0x32));
-    memset(p + 0x28, 0, 8);
-    return p;
+    result = lbl_804536C8 + count * 0x3C;
+    memset(result, 0, 0x3C);
+    M2C_FIELD(result, s32 *, 0) = 1;
+    M2C_FIELD(result, s32 *, 4) = count;
+    M2C_FIELD(result, s32 *, 8) = 0;
+    M2C_FIELD(result, s32 *, 0xC) = 0;
+    fn_802378A4(0x1F4, 0xAC44, (s32) (result + 0x30), (s32) (result + 0x32));
+    memset(result + 0x28, 0, 8);
+    return result;
 }
 #pragma pop
 void fn_80233554(s32 arg0, s32 arg1, s32 arg2) {
@@ -4996,9 +4997,10 @@ void fn_8023D67C(void *arg0) {
  u32 strlen(s8 *);
  M2C_UNK memcpy();
  s32 fn_8021C64C(void *,s8 *,s32);
- s32 length, found, i;
- u8 *entry;
  u8 *base=(u8*)lbl_80454E30;
+ s32 found, i;
+ u8 *entry;
+ s32 length;
  u8 *p; u32 n;
  void (*cb)(s32,const u8*,s32);
  if(arg0==0) {
@@ -5008,7 +5010,7 @@ void fn_8023D67C(void *arg0) {
  length=strlen((s8*)arg0);
  if(length==0) {base[0x350]=0;return;}
  n=strlen((s8*)arg0)+1;p=arg0;
- if(n>0) do {u8 c=*p;if((u8)(c-'a')<=25) *p=c-32; p++;} while(--n);
+ if(n>0) {do {u8 c=*p;if((u8)(c-'a')<=25) *p=c-32; p++; n--;} while(n!=0);}
  entry=base+0x150;
  i=0;
  for(;;) {
@@ -8631,15 +8633,17 @@ void fn_8024935C(void) {
     M2C_UNK OSDisableScheduler(void);
     M2C_UNK OSEnableScheduler(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 *p = (s32 *)lbl_80462198;
-    s32 *thread = p + 4;
+    s32 *thread;
+    s32 *p;
     s32 enabled;
     s32 priority;
 
-    fn_80353A10((u8 *)p + 0x78, fn_80249158, 0, (u8 *)p + 0x19F8, 0x1000, thread[1], 1);
-    fn_80353A10((u8 *)p + 0x19F8, fn_80249188, 0, (u8 *)p + 0x3D10, 0x2000, thread[3], 1);
-    fn_80353A10((u8 *)p + 0x3D10, fn_80249230, 0, (u8 *)p + 0x6028, 0x2000, thread[4], 1);
-    fn_80353A10((u8 *)p + 0x398, fn_80249288, 0, (u8 *)p + 0x8028, 0x2000, thread[6], 1);
+    p = (s32 *)lbl_80462198;
+    thread = p + 4;
+    fn_80353A10((u8 *)p + 0x78, fn_80249158, 0, (u8 *)p + 0x9F8 + 0x1000, 0x1000, thread[1], 1);
+    fn_80353A10((u8 *)p + 0x19F8, fn_80249188, 0, (u8 *)p + 0x1D10 + 0x2000, 0x2000, thread[3], 1);
+    fn_80353A10((u8 *)p + 0x3D10, fn_80249230, 0, (u8 *)p + 0x4028 + 0x2000, 0x2000, thread[4], 1);
+    fn_80353A10((u8 *)p + 0x398, fn_80249288, 0, (u8 *)p + 0x6028 + 0x2000, 0x2000, thread[6], 1);
     lbl_8046A1C0[0] = fn_80353450();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
@@ -11314,12 +11318,12 @@ void fn_802559B8(void *arg0) {
 
 #pragma use_lmw_stmw on
 s32 fn_80255EA0(void *arg0) {
-    s32 res[6];
-    s32 i;
-    s32 mask;
     u8 *p;
     s32 *r;
     u8 *ctx;
+    s32 mask;
+    s32 i;
+    s32 res[6];
 
     ctx = (u8 *)arg0 + 0x9C4;
     r = res;
@@ -13588,6 +13592,42 @@ s32 fn_80270350(s32 arg0, s32 arg1, s32 arg2) {
     return fn_80270358(arg0, arg1, arg2, 1);
 }
 
+#pragma use_lmw_stmw on
+s32 fn_80270358(u8 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    s32 b[2];
+    s32 a[2];
+    s32 n;
+    void ***o;
+    arg0 += arg1 * 0x74;
+    arg2[0] = 0;
+    arg2[1] = 0;
+    arg2[2] = 0;
+    arg2[3] = 0;
+    arg2[4] = 0;
+    arg2[5] = 0;
+    arg2[6] = 0;
+    o = *(void ****)(arg0 + 0x13CC);
+    if (*(s32 *)(arg0 + 0x13BC) == 0 || o == NULL) {
+        return 0;
+    }
+    n = ((s32 (*)(void *, s32))(*o)[9])(o, arg3);
+    ((void (*)(void *, s32, s32, s32 *))(*o)[6])(o, arg3, 0x7FFFFFFF, b);
+    if (b[1] < n) {
+        ((void (*)(void *, s32, s32, s32 *))(*o)[6])(o, arg3, 0x7FFFFFFF, a);
+        ((void (*)(void *, s32, s32 *))(*o)[7])(o, arg3, a);
+    } else {
+        a[0] = 0;
+        a[1] = 0;
+    }
+    ((void (*)(void *, s32, s32 *))(*o)[7])(o, arg3, b);
+    arg2[0] = b[0];
+    arg2[1] = b[1];
+    arg2[2] = a[0];
+    arg2[3] = a[1];
+    return 0;
+}
+#pragma use_lmw_stmw reset
+
 #pragma push
 #pragma auto_inline off
 void fn_802704A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -13936,7 +13976,7 @@ s32 fn_80271B58(s32 arg0, s32 arg1, void *arg2) {
     extern u8 lbl_803D1C28[];
     u8 *p;
     u8 b7, b4, b5, b6, b8, b9, b10, b11, type;
-    s32 offset;
+    u32 offset;
 
     while (arg1 > 0) {
         p = (u8 *) fn_80257470(arg0, arg1, 0x40);
@@ -13945,7 +13985,7 @@ s32 fn_80271B58(s32 arg0, s32 arg1, void *arg2) {
         }
         b7 = p[7];
         b4 = p[4];
-        offset = (s32)(p - (u8 *) arg0);
+        offset = (u32)(p - (u8 *) arg0);
         arg0 = arg0 + offset + 1;
         arg1 -= offset + 1;
         b5 = p[5];
