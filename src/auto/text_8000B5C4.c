@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_805714B4, lbl_805714B8;
 typedef struct Unk80015350Entry { s32 unk0, unk4; u64 unk8, unk10; } Unk80015350Entry;
 extern const Unk80015350Entry lbl_803B7148[];
 f32 fn_8037F7C4(void *);
@@ -9579,15 +9580,14 @@ s32 fn_8001BAA0(s32);
 void fn_803629D0(s32,s32,s32,s32,void *);
 extern s32 lbl_805709A0;
 extern const f32 lbl_80571098;
-s32 a;
-s32 b;
-s32 c;
+s32 a,b,c,ctx;
 s32 sp8[6];
 if (!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
 a=fn_8001BAA0(0);
 b=fn_8001BAA0(1);
 c=fn_8001BAA0(2);
 if (a==0 || b==0) return;
+ctx=lbl_805709A0;
 sp8[0]=(s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x0));
 M2C_FIELD(sp8,f32 *,4)=M2C_FIELD(arg0,f32 *,0x30);
 M2C_FIELD(sp8,f32 *,8)=M2C_FIELD(arg0,f32 *,0x34);
@@ -9598,8 +9598,7 @@ sp8[5]=1;
 } else {
 sp8[5]=0;
 }
-if (M2C_FIELD(sp8,f32 *,0x10)==lbl_80571098) c=0;
-fn_803629D0(lbl_805709A0,a,b,c,sp8);
+fn_803629D0(ctx,a,b,lbl_80571098==M2C_FIELD(sp8,f32 *,0x10)?0:c,sp8);
 M2C_FIELD(arg0,u32 *,0)|=1;
 }
 }
@@ -14896,6 +14895,40 @@ void fn_8004747C(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x50) = z;
     M2C_FIELD(arg0, f32 *, 0x44) = sumC;
     M2C_FIELD(arg0, s32 *, 0) |= 0x10000000;
+}
+
+void fn_80047690(void *arg0) {
+    s32 fn_80381544(f32);
+    M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
+    void fn_803A12B0(void *, void *, f32);
+    f32 fn_80022DB8(void *, u32);
+    extern f32 lbl_805713CC;
+    Vec4_8003EB0C sp40, sp30, sp20, sp10;
+    u32 spC;
+    f32 sp8;
+    void *obj;
+    u32 raw;
+    s32 z;
+    s32 y;
+    f32 t;
+    obj = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(obj, u32 *, 0x20);
+    t = fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
+    sp8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x1C);
+    spC = __lwbrx(&sp8, 0);
+    fn_8039DFA8(fn_80381544(lbl_805713CC * (M2C_FIELD(arg0, f32 *, 0x40) * t + *(f32 *)&spC)));
+    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *)arg0 + 0x54);
+    sp30 = sp20;
+    fn_803A11D0(&sp10, (char *)arg0 + 0x44, &sp30, M2C_FIELD(&sp30,s32 *,8), M2C_FIELD(&sp30,s32 *,4), M2C_FIELD(&sp30,s32 *,0));
+    sp40 = sp10;
+    t = sp40.z;
+    z = fn_80381544(lbl_805713CC * t);
+    t = sp40.y;
+    y = fn_80381544(lbl_805713CC * t);
+    t = sp40.x;
+    M2C_FIELD(arg0,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
+    M2C_FIELD(arg0,s32 *,0x34) = y;
+    M2C_FIELD(arg0,s32 *,0x38) = z;
 }
 
 #pragma dont_inline on
