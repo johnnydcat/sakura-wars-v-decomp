@@ -409,6 +409,11 @@ typedef struct Sub20 {
     void *unk4;
 } Sub20;
 
+typedef struct VoiceEntry18 {
+    u8 pad[0x14];
+    u32 field14;
+} VoiceEntry18;
+
 static inline void DebugNop(void) {
 }
 
