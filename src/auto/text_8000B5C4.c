@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct DebugTableLayout8006 { s32 a[4]; s32 b[4]; char rest[0x208-0x20]; } DebugTableLayout8006;
 extern const f32 lbl_8057116C;
 typedef struct Unk80033D30 { u8 pad[0x98]; f32 mtx[12]; } Unk80033D30;
 typedef struct Unk80064A44Value { u32 value; s32 type; } Unk80064A44Value;
@@ -6514,6 +6515,33 @@ void fn_8001DC68(void *arg0, s32 arg1, s32 arg2) {
                 M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, s32 *, 4) = arg2;
             }
             off += 0xC;
+        }
+    }
+}
+
+void fn_8001DD18(void *arg0, u32 arg1, s8 arg2) {
+    void fn_80020A60(void *, s8, s8);
+    void *node;
+    u32 offset;
+
+    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000) && arg1 < M2C_FIELD(arg0, u32 *, 0xAC) && M2C_FIELD(arg0, void **, 0xB0)) {
+        offset = arg1 * 12;
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + offset, s8 *, 8) = arg2;
+        if (M2C_FIELD(arg0, void **, 0x98)) {
+            fn_8001F110(M2C_FIELD(arg0, void **, 0x8C), arg1);
+            if (M2C_FIELD(arg0, void **, 0xB0)) {
+                if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), u32 *, 0) & 0x100) {
+                    node = *M2C_FIELD(arg0, void ***, 0x98);
+                    while (M2C_FIELD(node, u32 *, 0xB4) != arg1) node = M2C_FIELD(node, void **, 0xA4);
+                } else {
+                    node = M2C_FIELD(arg0, void ***, 0x98)[arg1];
+                }
+                while (node) {
+                    u8 *entry = M2C_FIELD(arg0, u8 **, 0xB0) + offset;
+                    fn_80020A60(node, (s8) entry[8], (s8) entry[9]);
+                    node = M2C_FIELD(node, void **, 0x9C);
+                }
+            }
         }
     }
 }
