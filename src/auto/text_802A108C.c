@@ -583,12 +583,9 @@ void fn_802A26F0(void *arg0) {
     fn_802A3800(M2C_FIELD(arg0, s32 *, 4));
 }
 
-s32 fn_802A2930(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_802A3350();
-    M2C_UNK fn_8021C474(s32, s32, s32);
-    M2C_UNK fn_8021C4E4(s32, s32, s32);
-    s32 strlen(s32);
-    struct { s32 a; char *path; s32 b; s32 c; } info;
+#pragma cplusplus on
+extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    struct { s32 a; char *path; s32 b; s32 c; s32 d; s32 e; } info;
     char buf[256];
     char *path;
     s32 c;
@@ -603,21 +600,23 @@ s32 fn_802A2930(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (path != NULL) {
         c = info.c;
         b = info.b;
-        if (*path != '/') {
-            len1 = strlen((s32) path);
-            len2 = strlen((s32) arg0 + 8);
-            if ((u32) (len1 + len2) >= 0x100) {
-                return 0;
-            }
-            fn_8021C474((s32) buf, (s32) arg0 + 8, len2 + 1);
-            fn_8021C4E4((s32) buf, (s32) path, len1 + 1);
-            path = buf;
+        if (*path == '/') {
+            goto call;
         }
-        return ((s32 (*)(void *, s32, s32, char *, s32, s32)) M2C_FIELD(*(void **) arg0, void **, 0x1C))(arg0, arg2, arg3, path, b, c);
+        len1 = strlen((s32) path);
+        len2 = strlen((s32) arg0 + 8);
+        if ((u32) (len1 + len2) >= 0x100) {
+            return 0;
+        }
+        fn_8021C474((s32) buf, (s32) arg0 + 8, len2 + 1);
+        fn_8021C4E4((s32) buf, (s32) path, len1 + 1);
+        path = buf;
+call:
+        return arg0->openPath(arg2, arg3, path, b, c);
     }
-    return ((s32 (*)(void *, s32, s32, s32, s32)) M2C_FIELD(*(void **) arg0, void **, 0x18))(arg0, arg2, arg3, info.b, info.c);
+    return arg0->openId(arg2, arg3, info.b, info.c);
 }
-
+#pragma cplusplus reset
 s32 fn_802A2A50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_802A3350();
     M2C_UNK fn_8021C474(s32, s32, s32);
@@ -1418,7 +1417,8 @@ if(!result) {fn_802A3BB0(loader,-1);return 0;}
 table=M2C_FIELD(arg0,RangeTable**,0x14);
 if(table) table->entries[arg1].a=result;
 table=M2C_FIELD(arg0,RangeTable**,0x14);
-if(table) table->entries[arg1].b=size;
+value=size;
+if(table) table->entries[arg1].b=value;
 fn_802A3BB0(loader,-1); return 1;
 }
 
