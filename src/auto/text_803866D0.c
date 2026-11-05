@@ -1589,18 +1589,18 @@ s32 fn_8038DB3C(void*,f32);
 extern u8 lbl_8056EA30[];
 f32 mtx[12];
 u8 *end,*buf;
-s32 idx1,idx2,n,index;
+s32 idx1,idx2,idx,index;
 s16 *p;
 void *node;
-s32 size,idx;
+s32 n;
 p=M2C_FIELD(arg0,s16**,0x10);
 node=arg1;
 fn_80388C98();
 n=p[2]+p[10];
 buf=(u8*)fn_80388CAC(n*96);
-size=(p[2]*2+63)&~63;
-idx1=fn_80388CAC(size);
-idx2=fn_80388CAC(size);
+idx=(p[2]*2+63)&~63;
+idx1=fn_80388CAC(idx);
+idx2=fn_80388CAC(idx);
 fn_8038E668((u16*)idx1,M2C_FIELD(p,u16**,8),p[2]);
 end=buf+n*48;
 index=0;
@@ -1621,7 +1621,7 @@ s32 i;u16 *flag;u8 *entry;
 fn_8038E668((u16*)idx2,(u16*)idx1,p[2]);
 entry=M2C_FIELD(p,u8**,12);flag=(u16*)idx2;
 for(i=0;i<p[2];i++,entry+=96,flag++) {
-if((M2C_FIELD(node,u32*,16)|(M2C_FIELD(entry,u32*,0x54)&M2C_FIELD(node,u32*,12)))==M2C_FIELD(node,u32*,20)) *flag&=0xFFFB;
+if(((M2C_FIELD(entry,u32*,0x54)&M2C_FIELD(node,u32*,12))|M2C_FIELD(node,u32*,16))==M2C_FIELD(node,u32*,20)) *flag&=0xFFFB;
 else *flag|=4;
 }
 idx=idx2;
@@ -3773,8 +3773,8 @@ M2C_UNK fn_80393EFC(void) {
     extern s32 lbl_8056FB90;
     extern s32 lbl_8056FBA4;
     extern u8 lbl_8056FBA0;
-    s32 temp;
     s32 value;
+    s32 temp;
 
     value = 0;
     if ((u32)lbl_8056FB90 > 1) value = lbl_8056FBA4;
@@ -4314,7 +4314,7 @@ void fn_80395B20(f32 *arg0, f32 *arg1) {
 void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     s32 fn_80382DEC(u32);
     void fn_80382E20(s32);
-    M2C_UNK fn_8039722C(s32, s32, void *, f32);
+    void fn_8039722C(s32, s32, void *, f32);
     M2C_UNK fn_80397450(s32, s32, s32, s32, s32, s32);
     void fn_80395B64(void *, void **, s32, s32, s32, s32, f32);
     void *entry;
@@ -4342,7 +4342,7 @@ void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f
 void fn_803968D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {
     s32 fn_80382DEC(u32);
     void fn_80382E20(s32);
-    M2C_UNK fn_8039722C(s32, s32, void *, f32);
+    void fn_8039722C(s32, s32, void *, f32);
     M2C_UNK fn_80397450(s32, s32, s32, s32, s32, s32);
     void fn_80396190();
     void *entry;
@@ -4371,7 +4371,7 @@ void fn_803968D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, s32 arg4, f3
 
 #pragma use_lmw_stmw on
 void fn_803969DC(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
-    M2C_UNK fn_8039722C(s32, s32, void *, f32);
+    void fn_8039722C(s32, s32, void *, f32);
     M2C_UNK fn_80397450(s32, s32, s32, s32, s32, s32);
     void *entry;
     void *p;
@@ -4654,7 +4654,7 @@ s32 fn_80397160(void *arg0, void *arg1, u32 arg2, f32 farg0) {
     return 0;
 }
 
-M2C_UNK fn_8039722C(s32 arg0, s32 arg1, void *obj, f32 time) {
+void fn_8039722C(s32 arg0, s32 arg1, void *obj, f32 time) {
 #pragma dont_inline on
     void fn_8039ADDC(s32 *, const f32 *);
     void fn_8039AE10(f32 *, const u32 *);
@@ -5365,11 +5365,12 @@ s32 fn_80399ADC(void *arg0, s32 arg1, void *arg2) {
     void fn_80382D68(s32,s32);
     u32 x;
     u16 y,z;
-    u32 low, index;
-    s32 flags;
-    u16 height,width;
+    u32 index, low;
+    u32 bit;
     u8 *data;
-    u32 bit, format, type;
+    u16 width,height;
+    s32 flags;
+    u32 format, type;
     M2C_FIELD(arg0,u32*,0x1c)=0;
     M2C_FIELD(arg1,u32*,8)=0;
     x=M2C_FIELD(arg2,u32*,8);
@@ -7998,14 +7999,14 @@ M2C_UNK fn_8039F3DC(void) {
  extern void *lbl_80570BEC;
  extern const f32 lbl_80575BB0,lbl_80575BB4,lbl_80575BB8;
  u8 sp68[0x40],sp38[0x30],sp8[0x30];
- u16 height, horizontal; f32 y;
+ u16 height; void *mode; f32 y;
  f32 width=fn_8039C84C();
  fn_80346660(sp68,lbl_80575BB0,fn_8039C854(),lbl_80575BB0,width,lbl_80575BB0,lbl_80575BB4);
  fn_80316EE0(sp68,1);fn_80345F00(sp38);fn_80316FA0(sp38,0);fn_80317050(0);fn_80316A50(1,7,1);
- height=M2C_FIELD(lbl_80570BEC,u16*,0x20);
- horizontal=M2C_FIELD(lbl_80570BEC,u16*,0x1E);
+ mode=lbl_80570BEC;
+ height=M2C_FIELD(mode,u16*,0x20);
  y=lbl_80575BB8/(f32)height;
- fn_80346350(sp8,lbl_80575BB8/(f32)horizontal,y,lbl_80575BB8);
+ fn_80346350(sp8,lbl_80575BB8/(f32)M2C_FIELD(mode,u16*,0x1E),y,lbl_80575BB8);
  fn_80317070(sp8,30,1);fn_80312EA0(1);fn_80312C50(0,1,4,30,0,125);
  fn_80314AA0(1);fn_80316630(1);fn_80315F90(0,0);fn_803164D0(0,0,0,4);fn_803169A0(1,4,5,0);fn_803127D0();
  fn_80312380(9,1);fn_80312380(11,1);fn_80312380(13,1);
