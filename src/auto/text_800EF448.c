@@ -1487,6 +1487,56 @@ void *fn_800F2020(void *arg0) {
     return arg0;
 }
 
+s32 fn_800F206C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_800F25D4();
+    void *fn_800F2414();
+    void *fn_800F283C();
+    extern s32 lbl_8056FFBC;
+    s32 *temp_r3;
+    s32 var_r0;
+    s32 var_r3_2;
+    void *p;
+
+    switch (arg1) {
+    case 14:
+        temp_r3 = M2C_FIELD((void *) lbl_8056FFBC, s32 **, 0xD40);
+        if (temp_r3 != NULL) {
+            var_r0 = *temp_r3;
+        } else {
+            var_r0 = 0;
+        }
+        if (var_r0 != 0) {
+            if (temp_r3 != NULL) {
+                var_r3_2 = *temp_r3;
+            } else {
+                var_r3_2 = 0;
+            }
+            if (M2C_FIELD(var_r3_2, s32 *, 0x94) == 0x4E23) {
+                p = fn_8001787C(0x64);
+                if (p) {
+                    p = fn_800F25D4(p, arg0, arg1, arg2, arg3);
+                }
+                return (s32) p;
+            }
+        }
+        return 0;
+    case 7:
+        p = fn_8001787C(0x64);
+        if (p) {
+            p = fn_800F2414(p, arg0, arg1, arg2, arg3);
+        }
+        return (s32) p;
+    case 21:
+        p = fn_8001787C(0x74);
+        if (p) {
+            p = fn_800F283C(p, arg0, arg1, arg2, arg3);
+        }
+        return (s32) p;
+    }
+    return 0;
+}
+
 s32 fn_800F2194(void *arg0, s32 *arg1) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x4CC);
     return 4;
