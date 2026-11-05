@@ -14865,6 +14865,7 @@ void fn_801BCDCC(void *arg0) {
 #pragma cplusplus reset
 
 void fn_801BCFC8(void) {
+#pragma global_optimizer reset
     extern void *lbl_8056FFBC;
     M2C_FIELD(lbl_8056FFBC, s32 *, 0x44) = 0;
 }
