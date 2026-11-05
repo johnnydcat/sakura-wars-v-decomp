@@ -4878,6 +4878,7 @@ for(i=0;i<8;i++) if(!M2C_FIELD(arg0,s32 **,0x3F8+i*4)) { M2C_FIELD(arg0,s32 *,0x
 }
 }
 
+#pragma dont_inline on
 M2C_UNK fn_80014458(s32 arg0) {
     void OSPanic(void *, s32, void *, ...);
     s32 fn_8000D7B8(s32);
