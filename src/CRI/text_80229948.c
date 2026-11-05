@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+s32 fn_8027E748(s32, s32);
 extern s32 lbl_805700FC, lbl_805700F8, lbl_805700F4, lbl_805700F0;
 extern const s32 lbl_803D1C64[25];
 extern u8 lbl_804552C4[12];
@@ -8142,6 +8143,26 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  }
  return result;
 }
+
+s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern const u8 lbl_803CE0E0[440];
+HookState *state=&lbl_80460E38;
+struct HookSlot *slot;
+s32 i;
+if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
+slot=state->slots[arg0];
+for(i=0;i<6;i++,slot++) {
+if(slot->fn==0) {
+slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
+if(arg3) slot->unk8=(s32)arg3;
+else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
+break;
+}
+}
+if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
+return i;
+}
+
 #pragma use_lmw_stmw reset
 
 M2C_UNK fn_802451B4(M2C_UNK arg0, s32 arg1) {
