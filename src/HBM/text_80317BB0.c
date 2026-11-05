@@ -204,6 +204,10 @@ struct VNode {
     virtual void v16(); virtual void v17(); virtual void v18(s32); virtual void v19();
     virtual void v20(); virtual void v21(u8 *); virtual void v22(u8 *);
 };
+struct VNodeList : VNode {
+    u8 pad4[0x14];
+    u8 list18[8];
+};
 struct VValue {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
