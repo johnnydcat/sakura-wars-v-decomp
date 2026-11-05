@@ -5097,7 +5097,7 @@ void fn_801978C4(s32 arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80198684(void *, s32, s32, s32);
+extern "C" void fn_80198684(void *, s32, void *, s32);
 extern "C" void *fn_801978CC(void *arg0) {
 M2C_UNK fn_801B1148(s32,s32,s32,s32);
 void fn_801C02F0(void *,s32);
