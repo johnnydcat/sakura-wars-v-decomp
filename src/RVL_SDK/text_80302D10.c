@@ -4641,17 +4641,17 @@ s32 EXIImm(s32 chan,s32 *buf,s32 len,s32 type,s32 callback){
  if((M2C_FIELD(exi,volatile u32*,12)&3)||!(M2C_FIELD(exi,volatile u32*,12)&4)){OSRestoreInterrupts(level);return 0;}
  M2C_FIELD(exi,s32*,4)=callback;
  if(callback){
- M2C_FIELD((u32)(chan*20)+0xCD000000,volatile u32*,0x6800)=(M2C_FIELD((u32)(chan*20)+0xCD000000,volatile u32*,0x6800)&0x7F5)|8;
+ ((volatile u32 (*)[5])0xCD006800)[chan][0]=(((volatile u32 (*)[5])0xCD006800)[chan][0]&0x7F5)|8;
  __OSUnmaskInterrupts(0x200000U>>(chan*3));
  }
  M2C_FIELD(exi,volatile u32*,12)|=2;
  if(type!=0){
  data=0;for(i=0;i<len;i++)data|=((u8*)buf)[i]<<((3-i)*8);
- M2C_FIELD((u32)(chan*20)+0xCD000000,volatile u32*,0x6810)=data;
+ ((volatile u32 (*)[5])0xCD006800)[chan][4]=data;
  }
  M2C_FIELD(exi,s32**,20)=buf;
  M2C_FIELD(exi,s32*,16)=type!=1?len:0;
- M2C_FIELD((u32)(chan*20)+0xCD000000,volatile u32*,0x680C)=(type<<2)|1|((len-1)<<4);
+ ((volatile u32 (*)[5])0xCD006800)[chan][3]=(type<<2)|1|((len-1)<<4);
  OSRestoreInterrupts(level);return 1;
 }
 
@@ -4661,6 +4661,7 @@ s32 fn_8030D710(s32 chan, s32 *buf, s32 len, s32 type)
 {
 #pragma scheduling reset
 #pragma global_optimizer reset
+#pragma peephole reset
     s32 EXIImm(s32, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 EXISync(s32);
     s32 xlen;
@@ -6923,7 +6924,7 @@ if(mask&512) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4107; *
 if(mask&1024) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4108; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,176);}
 if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,180);}
 }
- {u32 mask; u32 reg; u8 *p; mask=dirty&0x100F000;
+ {u32 bits; u32 mask; u32 reg; u8 *p; mask=dirty&0x100F000;
  if(mask) {
  reg=0x100E;
  if(mask&0x1000000) {
@@ -6931,25 +6932,25 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
  *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x1009; *(volatile u32*)0xCC008000=(value>>4)&7;
  }
  p=gx;
- mask=(mask>>12)&15;
- while(mask) {
- if(mask&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xB8);}
- mask>>=1; p+=4;reg++;
+ bits=(mask>>12)&15;
+ while(bits) {
+ if(bits&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xB8);}
+ bits>>=1; p+=4;reg++;
  }
  }}
- {u32 mask; u32 reg; u8 *p; mask=dirty&0x2FF0000;
+ {u32 bits; u32 mask; u32 reg; u8 *p; mask=dirty&0x2FF0000;
  if(mask) {
  reg=0x1040;
  if(mask&0x2000000) {
  u32 value=M2C_FIELD(gx,u32*,0x254);
  *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x103F; *(volatile u32*)0xCC008000=value&15;
  }
- p=gx;mask=(mask>>16)&255;
- while(mask) {
+ p=gx;bits=(mask>>16)&255;
+ while(bits) {
  u32 reg2=reg+16;
- if(mask&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xC8);
+ if(bits&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xC8);
  *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg2; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xE8);}
- mask>>=1;reg++;p+=4;
+ bits>>=1;reg++;p+=4;
  }
  }}
  if(dirty&0x4000000) {fn_803172F0(0);fn_803172F0(5);}
