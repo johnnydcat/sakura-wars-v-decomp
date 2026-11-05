@@ -2671,29 +2671,6 @@ extern "C" M2C_UNK fn_800AFAA0(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x34) = 0;
 }
 #pragma cplusplus reset
-extern "C" M2C_UNK fn_800AFB6C(void *arg0) {
-    M2C_UNK fn_8000D82C(s32);
-    u32 i;
-
-    if (M2C_FIELD(arg0, void **, 0x48) != NULL) {
-        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x44); i++) {
-            if (M2C_FIELD(arg0, VTask ***, 0x48)[i] != NULL) {
-                M2C_FIELD(arg0, VTask ***, 0x48)[i]->v03();
-            }
-        }
-        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x48));
-        M2C_FIELD(arg0, void **, 0x48) = NULL;
-    }
-    if (M2C_FIELD(arg0, void **, 0x4C) != NULL) {
-        fn_8000D82C((s32) M2C_FIELD(arg0, void **, 0x4C));
-        M2C_FIELD(arg0, void **, 0x4C) = NULL;
-    }
-    if (M2C_FIELD(arg0, void **, 0x50) != NULL) {
-        fn_8000D82C((s32) M2C_FIELD(arg0, void **, 0x50));
-        M2C_FIELD(arg0, void **, 0x50) = NULL;
-    }
-    M2C_FIELD(arg0, u32 *, 0x44) = 0;
-}
 #pragma cplusplus reset
 
 void fn_800AFC38(void *arg0) {
