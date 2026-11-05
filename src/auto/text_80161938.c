@@ -844,11 +844,11 @@ s32 done; f32 v;
 if(i==0){M2C_FIELD(p,f32*,4)+=M2C_FIELD(p,f32*,8);
 if(M2C_FIELD(p,f32*,4)>=hi || M2C_FIELD(p,f32*,4)<=lo) done=1; else done=0;
 if(done){M2C_FIELD(p,s32*,0)=0;v=M2C_FIELD(p,f32*,0x14);}
-else {f32 b=M2C_FIELD(p,f32*,0x14);f32 a=M2C_FIELD(p,f32*,0x10);f32 t=M2C_FIELD(p,f32*,4);v=t*(b-a)+a;}
+else {f32 b,t,a;b=M2C_FIELD(p,f32*,0x14);a=M2C_FIELD(p,f32*,0x10);t=M2C_FIELD(p,f32*,4);v=t*(b-a)+a;}
 M2C_FIELD(arg0,f32*,0xB0)=v;}else{M2C_FIELD(p,f32*,4)+=M2C_FIELD(p,f32*,8);
 if(M2C_FIELD(p,f32*,4)>=hi || M2C_FIELD(p,f32*,4)<=lo) done=1; else done=0;
 if(done){M2C_FIELD(p,s32*,0)=0;v=M2C_FIELD(p,f32*,0x14);}
-else {f32 b=M2C_FIELD(p,f32*,0x14);f32 a=M2C_FIELD(p,f32*,0x10);f32 t=M2C_FIELD(p,f32*,4);v=t*(b-a)+a;}
+else {f32 b,t,a;b=M2C_FIELD(p,f32*,0x14);a=M2C_FIELD(p,f32*,0x10);t=M2C_FIELD(p,f32*,4);v=t*(b-a)+a;}
 M2C_FIELD(arg0,f32*,0xB4)=v;}
 changed=1;
 }i++;p+=0x18;}while(i<2);
