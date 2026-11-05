@@ -18457,6 +18457,27 @@ extern "C" void fn_800696C4(void *arg0) {
         fn_8036EBB0(target, (s32) (182.04445f * fn_800B4758(&val)));
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8036ED24(void *, f32);
+extern "C" void fn_8036ED34(void *, f32);
+extern "C" void fn_80069BCC(void *arg0) {
+void *target;
+u32 count;
+u32 i;
+u64 val1;
+u64 val2;
+count=fn_8000FC10();
+for(i=0;i<count;i++) {
+target=M2C_FIELD(fn_8000FBB0(i),void **,0x28);
+val1=M2C_FIELD(arg0,VValue **,0x138)->v13();
+fn_8036ED24(target,fn_800B4758(&val1));
+val2=M2C_FIELD(arg0,VValue **,0x13c)->v13();
+fn_8036ED34(target,fn_800B4758(&val2));
+}
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 #pragma pop
 
