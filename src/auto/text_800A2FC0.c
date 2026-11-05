@@ -14620,7 +14620,7 @@ void fn_800E21C8(void *arg0) {
     s32 fn_80019FEC();
 
     M2C_UNK fn_800E1EC4(void *);
-    M2C_UNK fn_800E2080(void *);
+    void fn_800E2080(void *);
 
     if (fn_80019FEC() != 0) {
     } else if (fn_800193A4() != 0) {
