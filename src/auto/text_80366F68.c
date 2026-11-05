@@ -3204,9 +3204,11 @@ f32 delta[4];
 s32 angles[4];
 void *ctx;
 s32 color,result;
-u8 *buf,*p;
-s32 angle,i,mat,ready;
-f32 negHeight,zero,height,y,radius,len;
+u8 *buf;
+s32 mat;
+u8 *p;
+s32 angle,i,ready;
+f32 negHeight,zero,y,height,radius,len;
 ctx=(void*)lbl_805709A0;
 ready=fn_8036D230((void*)arg0,arg1,arg2);
 if(!ready) return ready;
@@ -12170,12 +12172,7 @@ void fn_80383D20(void *arg0, s32 arg1) {
 }
 
 s32 fn_80383D94(s32 arg0) {
-    typedef struct {
-        u8 pad0[0x28];
-        s32 unk28;
-        s32 unk2C;
-        u8 data[0x30];
-    } Entry60;
+
     typedef struct {
         s32 unk0;
         u32 unk4;
