@@ -5947,9 +5947,10 @@ case -1: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  DCInvalidateRange(M2C_FIELD(arg0,void**,8),size);
  bytes=M2C_FIELD(arg0,s32*,0x10);
  count=size/bytes;
+ total=M2C_FIELD(arg0,s32*,0x1C)+count;
  bytes*=count;
  M2C_FIELD(arg0,u8*,2)=0;
- M2C_FIELD(arg0,s32*,0x1C)+=count;
+ M2C_FIELD(arg0,s32*,0x1C)=total;
  M2C_FIELD(arg0,s32*,0x20)=bytes;
  lbl_804552C4[4]=0;
 
@@ -10013,9 +10014,9 @@ void fn_8024CDC4(void *arg0, void *arg1) {
     s32 spC;
     s32 sp8;
     s32 val;
-    u32 i;
-    u8 id;
     u8 *e;
+    u8 id;
+    u32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0x2A0) != 1) {
         for (i = 0; i < 0x20; i++) {
