@@ -8833,13 +8833,14 @@ s32 fn_80248100(u8 *arg0) {
 
 #pragma use_lmw_stmw on
 void fn_8024815C(void *arg0) {
+    u8 *entry;
+    s32 cur;
+    s32 target;
     s32 buf[2];
     u8 *p;
     s32 i;
     s32 delta;
-    s32 cur;
-    s32 target;
-    u8 *entry;
+    s32 step;
 
     cur = M2C_FIELD(arg0, s32 *, 4);
     entry = (u8 *) arg0 + (((s8) M2C_FIELD(arg0, u8 *, 3) - 1) * 4);
@@ -8868,8 +8869,9 @@ void fn_8024815C(void *arg0) {
         delta = delta / 0x800 * 0x800;
         if (delta > 0) {
             p = (u8 *) arg0;
+            step = delta * 2;
             for (i = 0; i < M2C_FIELD(arg0, s8 *, 3); i++) {
-                ((void (*)(void *, s32, s32, void *)) M2C_FIELD(*(void **) M2C_FIELD(p, void **, 0x30), void **, 0x18))(M2C_FIELD(p, void **, 0x30), 1, delta * 2, buf);
+                ((void (*)(void *, s32, s32, void *)) M2C_FIELD(*(void **) M2C_FIELD(p, void **, 0x30), void **, 0x18))(M2C_FIELD(p, void **, 0x30), 1, step, buf);
                 ((void (*)(void *, s32, void *)) M2C_FIELD(*(void **) M2C_FIELD(p, void **, 0x30), void **, 0x20))(M2C_FIELD(p, void **, 0x30), 0, buf);
                 p += 4;
             }
@@ -20720,6 +20722,21 @@ s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
     return product;
 }
 
+s64 fn_80286634(s64 a, s64 b, s64 c) {
+ s32 sign=1;
+ s64 result;
+ if(c==0) {
+ if((a^b)>=0) return 0x7FFFFFFFFFFFFFFFLL;
+ return (-0x7FFFFFFFFFFFFFFFLL-1);
+ }
+ if(a<0) {a=-a;sign=-1;}
+ if(b<0) {b=-b;sign=-sign;}
+ if(c<0) {c=-c;sign=-sign;}
+ result=(a*b+c/2)/c;
+ if(sign<0) result=-result;
+ return result;
+}
+
 void fn_8028678C(s32 arg0) {
     struct Timer {
         volatile s32 value;
@@ -21643,7 +21660,7 @@ s32 fn_80289B00(void *arg0, void *arg1) {
 
 #pragma use_lmw_stmw on
 s32 fn_80289B5C(s32 *arg0, void *arg1) {
- u32 mode; s32 a,b,c,d,result; u8 type;
+ u32 mode; s32 c,d,a,b,result; u8 type;
  M2C_FIELD(arg1,s32*,0)=3; M2C_FIELD(arg1,u8*,4)=0;
  mode=M2C_FIELD(arg0,u32*,0x10);
  switch(mode) { case 1:type=0;result=0;break; case 2:type=1;result=-3;break; case 4:type=2;result=-3;break; default:return -4; }
