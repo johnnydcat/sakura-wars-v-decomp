@@ -8945,15 +8945,15 @@ void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80243010(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
-    void fn_80243068(void *, s32, s32);
+    void fn_80243068(void *, s32, void *);
 
     fn_80244C90();
-    fn_80243068(arg0, arg1, arg2);
+    fn_80243068(arg0, arg1, (void*)arg2);
     fn_80244CD8();
 }
 
 #pragma global_optimizer off
-void fn_80243068(void *arg0,s32 mode,s32 arg2) {
+void fn_80243068(void *arg0,s32 mode,void *arg2) {
  void fn_80249918(void*,s32,void*);void fn_8024992C(void*,s32,void*);void fn_80244D04(void*);M2C_UNK memcpy();
  extern u8 lbl_803CDD58[552];
  u8 first[64],second[64];u8 *message;
