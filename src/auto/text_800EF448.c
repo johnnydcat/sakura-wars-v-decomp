@@ -4971,7 +4971,8 @@ void fn_800FAC98(s32 arg0, s32 arg1) {
         value = M2C_FIELD(arg0,f32 *,0x3D8);
         if (value < lbl_80572470) delta = -(f32)fn_802240F0(-value);
         else delta = (f32)fn_802240F0(value);
-        total = fn_80381560(M2C_FIELD(arg0,s16 *,0x6E)) + delta;
+        total = fn_80381560(M2C_FIELD(arg0,s16 *,0x6E));
+        total += delta;
         if (total <= lbl_80572470) state = 3;
         else {
             ratio = total / fn_80381560(M2C_FIELD(arg0,s16 *,0x6C));
@@ -5899,6 +5900,7 @@ M2C_UNK fn_800FEBF4(void *arg0) {
     void *temp_r3;
     void *temp_r3_2;
     void *temp_r4;
+    void *owner;
     s32 var_r30;
     u32 temp;
     s32 obj;
@@ -5914,7 +5916,11 @@ M2C_UNK fn_800FEBF4(void *arg0) {
         }
         if (var_r30 != 0) {
             a = lbl_803BC850;
-            b = *(Vec4 *) ((u8 *) M2C_FIELD(arg0, void **, 0x46C) + 0xBC);
+            owner = M2C_FIELD(arg0, void **, 0x46C);
+            b.x = M2C_FIELD(owner, f32 *, 0xBC);
+            b.y = M2C_FIELD(owner, f32 *, 0xC0);
+            b.z = M2C_FIELD(owner, f32 *, 0xC4);
+            b.w = M2C_FIELD(owner, f32 *, 0xC8);
             fn_803A11D0(&a.x, &a.x, (s32) &b.x);
             M2C_FIELD(temp_r3, u32 *, 0xAC) &= ~8;
             temp = M2C_FIELD(temp_r3, u32 *, 0xB0);
@@ -5923,8 +5929,8 @@ M2C_UNK fn_800FEBF4(void *arg0) {
             M2C_FIELD(temp_r3, f32 *, 0xC0) = a.y;
             M2C_FIELD(temp_r3, f32 *, 0xC4) = a.z;
             M2C_FIELD(temp_r3, f32 *, 0xC8) = a.w;
-            M2C_FIELD(temp_r3, s32 *, 0xEC) = 0;
             M2C_FIELD(temp_r3, u32 *, 0xA4) |= 0x02000000;
+            M2C_FIELD(temp_r3, s32 *, 0xEC) = 0;
             M2C_FIELD(temp_r3, s32 *, 0xF0) = 0;
             M2C_FIELD(temp_r3, s32 *, 0xF4) = 0;
             M2C_FIELD(temp_r3, u32 *, 0xB0) = temp | 0x48;
