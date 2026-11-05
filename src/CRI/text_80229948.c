@@ -722,7 +722,8 @@ f64 fn_80224500(f64 x);
 void fn_80224578(void);
 void fn_8022457C(void);
 void fn_80224580(void);
-void fn_80224584(void);
+f64 fn_80224584(f32);
+extern const u8 lbl_803D1778[];
 void fn_80224588(void);
 void fn_8022458C(void);
 void fn_802247D8(void);
@@ -2162,15 +2163,16 @@ void fn_8022EE88(void *arg0) {
     fn_802371E0();
     fn_802371E8();
     for (;;) {
-        if (M2C_FIELD(arg0, u8 *, 1) != 1) {
-            fn_802371E8();
-            fn_802371E4();
-            break;
+        if ((s32) M2C_FIELD(arg0, u8 *, 1) == 1) {
+            if (M2C_FIELD(arg0, s32 *, 0x28) == 0) {
+                break;
+            }
+            fn_8022CC3C();
+            continue;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x28) == 0) {
-            break;
-        }
-        fn_8022CC3C();
+        fn_802371E8();
+        fn_802371E4();
+        break;
     }
     fn_802371E4();
     fn_802371DC();
@@ -2191,7 +2193,10 @@ void fn_8022EE88(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x49) = 0;
     fn_802371E0();
     fn_802371E8();
-    while ((s8) M2C_FIELD(arg0, u8 *, 0x4D) != 0 || (s8) M2C_FIELD(arg0, u8 *, 0x4A) != 0) {
+    for (;;) {
+        if ((s8) M2C_FIELD(arg0, u8 *, 0x4D) == 0 && (s8) M2C_FIELD(arg0, u8 *, 0x4A) == 0) {
+            break;
+        }
         fn_8022CC3C();
     }
     fn_802371E8();
@@ -4289,6 +4294,63 @@ s32 fn_80235B18(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x90);
 }
 
+void fn_80235B20(void *arg0) {
+    s32 size;
+    s32 end60;
+    s32 base;
+    s32 last;
+    s32 first;
+    s32 rem;
+    s32 count;
+    s32 cur;
+    s32 cur2;
+
+    size = M2C_FIELD(arg0, s32 *, 0x58);
+    end60 = M2C_FIELD(arg0, s32 *, 0x60);
+    base = M2C_FIELD(arg0, s32 *, 0x68);
+    last = (M2C_FIELD(arg0, s32 *, 0x70) + size - 1) / size;
+    first = (size + (end60 - base) - 1) / size;
+    rem = (size - 1) - ((M2C_FIELD(arg0, s32 *, 0x70) + size - 1) % size);
+    count = M2C_FIELD(arg0, s32 *, 0x4C) / M2C_FIELD(arg0, s32 *, 0x50);
+    cur = M2C_FIELD(arg0, s32 *, 0x6C);
+    if (last < first && (base + first * size - rem) < end60) {
+        first += 1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x70) < cur) {
+        cur += rem;
+    }
+    cur2 = cur / size;
+    if (count > cur2) {
+        count = cur2;
+    }
+    if (count > last) {
+        count = last;
+    }
+    if (count > first) {
+        count = first;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x50) == 2) {
+        void *a = (void *) M2C_FIELD(arg0, s32 *, 8);
+        s32 b = M2C_FIELD(arg0, s32 *, 0x5C) + M2C_FIELD(arg0, s32 *, 0x68) * 2;
+        fn_80233638(a, M2C_FIELD(arg0, s32 *, 0x48), count * 2, b, b + M2C_FIELD(arg0, s32 *, 0x64) * 2);
+        fn_802336A0(a);
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xE0) != 0) {
+        void *a = (void *) M2C_FIELD(arg0, s32 *, 8);
+        s32 b = M2C_FIELD(arg0, s32 *, 0x5C) + M2C_FIELD(arg0, s32 *, 0x68) * 2;
+        fn_8023366C(a, M2C_FIELD(arg0, s32 *, 0x48), count, b, b + M2C_FIELD(arg0, s32 *, 0x64) * 2);
+        fn_802336A0(a);
+        return;
+    }
+    {
+        void *a = (void *) M2C_FIELD(arg0, s32 *, 8);
+        s32 b = M2C_FIELD(arg0, s32 *, 0x5C) + M2C_FIELD(arg0, s32 *, 0x68) * 2;
+        fn_80233604(a, M2C_FIELD(arg0, s32 *, 0x48), count, b, 0);
+        fn_802336A0(a);
+    }
+}
+
 #pragma push
 #pragma sdata_threshold 0
 #pragma use_lmw_stmw on
@@ -4714,6 +4776,36 @@ if(value!=1) return -2;
 *arg8=M2C_FIELD(p,s32 *,0x14);
 return 0;
 }
+
+#pragma global_optimizer off
+s32 fn_80237DAC(u8 *arg0, s32 arg1, s32 *arg2, void *arg3, s16 *arg4, s16 *arg5) {
+ M2C_UNK memcpy();
+ s32 err, offset, size;
+ u32 version;
+ u8 *p;
+ *arg2=0;
+ if(arg1<20) err=-1;
+ else if(*(u16*)arg0!=0x8000) err=-2;
+ else if(*(s16*)(arg0+2)<16) err=-1;
+ else {version=arg0[18];err=0;}
+ if(err) return err;
+ size=60; if(version==4) size=72;
+ if(arg1<size) return -1;
+ if(*(u16*)arg0!=0x8000) return -2;
+ if(*(s16*)(arg0+2)<size-4) return -1;
+ offset=20;if(version==4) offset=32;
+ p=offset+arg0;offset+=4;
+ if(*(s16*)(p+2)) offset+=20;
+ p=arg0+offset;
+ if(((p[3]|(p[2]<<8))|((p[0]<<24)|(p[1]<<16)))!=0x41494E46) return -2;
+ *arg2=*(s32*)(p+4);
+ memcpy(arg3,p+8,16);
+ p=arg0+offset;
+ *arg4=*(s16*)(p+24);
+ arg5[0]=*(s16*)(p+28);arg5[1]=*(s16*)(p+30);
+ return 0;
+}
+#pragma global_optimizer reset
 s32 fn_80237F30(u16 *arg0, s32 arg1, s16 *arg2) {
     if (arg1 < 0x10) {
         return -1;
