@@ -12580,7 +12580,7 @@ else {
 end=M2C_FIELD(p,f32*,8);
 start=M2C_FIELD(p,f32*,4);
 value=M2C_FIELD(p,f32*,0xC);
-M2C_FIELD(p,f32*,0)=value*(end-start)+start;
+M2C_FIELD(p,f32*,0)=(end-start)*value+start;
 }
 }
 }
@@ -13094,14 +13094,14 @@ s32 fn_801BA7E0(void *arg0, void *arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     void fn_801BAAD8(void *);
     extern const char lbl_803C3550[];
-    s32 size;
-    void *p;
     void *q;
+    void *p;
+    s32 size;
     M2C_FIELD(arg0, u32 *, 0x4) &= ~0x40000000;
     size = fn_801CCFB4(arg1, 1);
     M2C_FIELD(arg0, void **, 0x5C) = fn_8037CF7C(size, 0);
     if (M2C_FIELD(arg0, void **, 0x5C) != NULL) {
-        fn_8037EDD0((s32)arg1, (s32)M2C_FIELD(arg0, void **, 0x5C), size);
+        fn_8037EDD0((s32)M2C_FIELD(arg0, void **, 0x5C), (s32)arg1, size);
         p = fn_8000D760(0x7C);
         if (p != NULL) {
             q = fn_800BE474(arg1, 2);
@@ -14296,8 +14296,8 @@ extern "C" void fn_801BFFF8(void *arg0) {
  }
  }
  }
-#pragma pop
 }
+#pragma pop
 #pragma cplusplus reset
 
 #pragma cplusplus off
@@ -16183,6 +16183,51 @@ void fn_801CC49C(void *arg0, s32 *arg1) {
     p[2] = 0;
     fn_801CC50C(arg0, 7, p);
 }
+
+#pragma use_lmw_stmw on
+M2C_UNK fn_801CC50C(void *arg0, s32 arg1, s32 *arg2) {
+s32 fn_801CC084(s32);
+s32 fn_801CC724(s32);
+void fn_8037EEDC(void *, s32, s32);
+extern void *lbl_8056FFBC;
+void *mgr;
+u32 count, total, i, j;
+void **src, **dst;
+void *a,*b;
+if (!arg0 || !arg1) return 0;
+mgr=lbl_8056FFBC;
+count=0;
+total=M2C_FIELD(mgr,u32 *,0x3B4);
+fn_8037EEDC(arg0,0,arg1*4);
+src=(void **)((u8 *)mgr+0x228);
+dst=arg0;
+for(i=0;i<total;i++,src++){
+a=*src;
+if(M2C_FIELD(a,u32 *,0xAC)&arg2[0]) continue;
+if(arg2[1]==M2C_FIELD(a,s32 *,0x94)) continue;
+if(arg2[2]!=-1 && arg2[2]!=fn_801CC084(M2C_FIELD(a,s32 *,0x94))) continue;
+if(arg2[3]!=8 && arg2[3]!=fn_801CC724(M2C_FIELD(*src,s32 *,0x94))) continue;
+if(arg2[4]!=-1 && (u32)arg2[4]!=M2C_FIELD(*src,u32 *,0x454)) continue;
+a=*src;
+if(arg2[6]!=M2C_FIELD(a,s32 *,0x4A4)) continue;
+if(arg2[7]!=4 && arg2[7]!=M2C_FIELD(a,s32 *,0x48)) continue;
+count++;
+*dst++=a;
+if(count>=(u32)arg1) break;
+}
+if(arg2[5]) {
+for(i=0;i<count;i++) {
+for(j=i+1;j<count;j++) {
+b=((void **)arg0)[j]; a=((void **)arg0)[i];
+if(M2C_FIELD(a,s32 *,0x94)>M2C_FIELD(b,s32 *,0x94)) {
+((void **)arg0)[i]=b; ((void **)arg0)[j]=a;
+}
+}
+}
+}
+return count;
+}
+#pragma use_lmw_stmw reset
 
 void fn_8019ECE0(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     extern void fn_8019EE44(void *);
