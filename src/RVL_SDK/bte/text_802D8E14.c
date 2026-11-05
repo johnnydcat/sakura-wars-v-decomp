@@ -634,6 +634,34 @@ s32 fn_802FDA14(void *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
+s32 fn_802FDA70(void *arg0, s32 arg1, s32 arg2) {
+    ConnEntry *fn_80300CC0(void *);
+    ConnEntry *p;
+
+    p = fn_80300CC0(arg0);
+    if (p == NULL) {
+        return 0;
+    }
+    M2C_FIELD(p, s8 *, 0x474) = 0;
+    M2C_FIELD(p, s32 *, 0x410) = arg1;
+    M2C_FIELD(p, s32 *, 0x414) = arg2;
+    M2C_FIELD(p, s8 *, 0x475) = 1;
+    return 1;
+}
+
+void *fn_802FDAD4(void **arg0, u32 arg1) {
+    void *p;
+
+    p = *arg0;
+    while (p != NULL) {
+        if (M2C_FIELD(p, u16 *, 4) == arg1) {
+            return p;
+        }
+        p = M2C_FIELD(p, void **, 0);
+    }
+    return NULL;
+}
+
 void *fn_802FFE10(void *arg0, const void *addr) {
     void *memcpy(void *, const void *, u32);
     void *node;
