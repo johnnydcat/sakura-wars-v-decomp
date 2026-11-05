@@ -48,12 +48,6 @@ static inline u32 Swap32(u32 v) {
     return ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000));
 }
 
-static inline s32 ScriptEntryNameOr(void *entry, s32 empty) {
-    if (entry != NULL) {
-        return (s32)entry + 0xC;
-    }
-    return empty;
-}
 static inline s32 ScriptEntryName(void *entry) {
     if (entry != NULL) {
         return (s32) entry + 0xC;
