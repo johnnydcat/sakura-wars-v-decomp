@@ -48,19 +48,22 @@ typedef struct Table801FCCDC {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 extern "C" void *fn_801FB1C8(void *arg0, s32 arg1) {
     extern u8 lbl_80409D10[];
     M2C_UNK fn_80010E90(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
+    s32 off;
     s32 i;
 
     if (arg0) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_80409D10;
-        for (i = 0; i < 0x15; i++) {
-            if (M2C_FIELD(arg0, DelObj801F10 **, 0x3C + i * 4)) {
-                delete M2C_FIELD(arg0, DelObj801F10 **, 0x3C + i * 4);
-                M2C_FIELD(arg0, void **, 0x3C + i * 4) = 0;
+        for (i = 0, off = 0; i < 0x15; i++, off += 4) {
+            if (M2C_FIELD((u8 *)arg0 + off, DelObj801F10 **, 0x3C)) {
+                delete M2C_FIELD((u8 *)arg0 + off, DelObj801F10 **, 0x3C);
+                M2C_FIELD((u8 *)arg0 + off, void **, 0x3C) = 0;
             }
         }
         if (M2C_FIELD(arg0, DelObj801F4 **, 0x9C)) {
@@ -83,6 +86,8 @@ extern "C" void *fn_801FB1C8(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma opt_common_subs reset
+#pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
