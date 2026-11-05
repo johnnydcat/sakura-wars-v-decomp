@@ -1159,6 +1159,37 @@ default: fn_8000ED4C((char *)lbl_803B8C60+0x19); return;
 }
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void *fn_800A5950(void *arg0,s32 arg1) {
+void *fn_8000D760(s32);
+void *fn_800A4924(void *,s32,s32,s32);
+M2C_UNK fn_8000ED4C(char *,...);
+s32 fn_800A6B18(void);
+void *p;
+s32 count,i;
+Elem14 entry;
+p=fn_8000D760(0x6A8);
+if(p) p=fn_800A4924(p,M2C_FIELD(arg0,s32 *,0x14),arg1,M2C_FIELD(arg0,s32 *,0x650));
+if(!p) {fn_8000ED4C((char *)lbl_803B8C60+0x5D); M2C_FIELD(arg0,u32 *,4)|=0x40000000; return NULL;}
+if(M2C_FIELD(p,u32 *,4)&0x40000000) {if(p) delete (DelObj10 *)p; return NULL;}
+count=fn_800A31C0(fn_800A6B18(),5);
+i=0;
+if(count>0) {
+while(i<count) {
+M2C_FIELD(&entry,void **,4)=NULL;
+M2C_FIELD(&entry,s32 *,0)=0;
+M2C_FIELD(&entry,s32 *,0x10)=0;
+fn_800A55E8(p,5,i,&entry);
+fn_800A3FE8_release((void **)((u8 *)&entry+4));
+i++;
+}}
+M2C_FIELD(arg0,void **,0x654)=p;
+return p;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 void *fn_800A5A90(void *arg0, s32 arg1) {
     s32 mgr;
     u8 *temp_r3;
@@ -5057,6 +5088,33 @@ void fn_800B6758(void *arg0) {
 
 s32 fn_800B6764(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x3C);
+}
+
+M2C_UNK fn_800B676C(void *arg0,s32 arg1,s32 arg2) {
+u32 *keys=(u32 *)((u8 *)arg0+0x484);
+u32 *items=(u32 *)((u8 *)arg0+0x84);
+s32 left=arg1;
+s32 right=arg2;
+u32 pivot=keys[arg1+(arg2-arg1)/2];
+u32 temp;
+while(left<right) {
+if(keys[left]<pivot) left++;
+else if(keys[right]>pivot) right--;
+else {
+temp=items[left]; items[left]=items[right]; items[right]=temp;
+temp=keys[left]; keys[left]=keys[right]; keys[right]=temp;
+left++; right--;
+}
+}
+if(left==right) {
+if(arg2-arg1==1) return;
+{ s32 less=pivot>keys[left];
+if(less) left++;
+if(!less) right--;
+}
+}
+if(arg1<right) fn_800B676C(arg0,arg1,right);
+if(left<arg2) fn_800B676C(arg0,left,arg2);
 }
 
 #pragma cplusplus on
@@ -9665,7 +9723,7 @@ extern "C" void fn_800C91EC(void *arg0) {
     }
 }
 
-extern "C" M2C_UNK fn_800C9264(void *arg0, s32 arg1, s32 *arg2) {
+extern "C" void fn_800C9264(void *arg0, s32 *arg1, s32 *arg2) {
     M2C_UNK fn_800179FC(void *, const char *, ...);
     s32 fn_800B0A58(s32, s32, M2C_UNK, M2C_UNK);
     extern const char lbl_803B9B58[];
@@ -9709,8 +9767,8 @@ extern "C" M2C_UNK fn_800C9264(void *arg0, s32 arg1, s32 *arg2) {
         a = 4; b = 0;
         break;
     }
-    if (arg1 != 0) {
-        *(s32 *)arg1 = a;
+    if (arg1 != NULL) {
+        *arg1 = a;
     }
     if (arg2 != NULL) {
         *arg2 = b;
