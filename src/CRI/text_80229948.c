@@ -1,5 +1,8 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern s32 lbl_80415778[6];
+extern u8 lbl_8048AA20[4160];
+extern u8 *lbl_80570114;
 static inline s32 WorkerPriority80249288(volatile s32 *settings) { return settings[6]; }
 static inline s32 WorkerArg80249288(volatile s32 *callback) { return callback[1]; }
 typedef struct { s32 unk0, unk4; void (*unk8)(s32); s32 unkC; void (*unk10)(s32); s32 unk14; } Unk8022CC64;
@@ -8841,7 +8844,6 @@ s32 fn_8025A244(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_80257BE8(void *,s32);
 void fn_80260990();
 extern s32 lbl_80471F20[];
-s32 offset;
 s32 count;
 u8 *p;
 u8 *dest;
@@ -8850,8 +8852,7 @@ s32 *table;
 if(arg0==0) {
 p=(u8 *)lbl_80471F20[0x16];
 count=lbl_80471F20[0x15];
-offset=arg1*4;
-dest=p+offset;
+dest=arg1*4+p;
 for(i=0;i<count;i++) {
 if(M2C_FIELD(p,s32 *,0xB08)==2) M2C_FIELD(dest,s32 *,0xB10)=arg2;
 dest+=0xDC0;
