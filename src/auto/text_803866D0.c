@@ -1008,6 +1008,20 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
     arg0[3] = arg1[3];
 }
 
+#pragma use_lmw_stmw on
+void fn_803898D0(Mesh803898D0 *dst, Mesh803898D0 *src) {
+#pragma dont_inline on
+void fn_8039EBFC();
+*dst=*src;
+if(src->vertices) { dst->vertices=(void*)fn_80388CF0(src->count*16); fn_8039EBFC(dst->vertices,src->vertices,src->count*16); }
+if(src->colors) { dst->colors=(void*)fn_80388CF0(src->count*4); fn_8039EBFC(dst->colors,src->colors,src->count*4); }
+if(src->texcoords) { dst->texcoords=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->texcoords,src->texcoords,src->count*8); }
+if(src->unk14) { dst->unk14=(void*)fn_80388CF0(src->count*16); fn_8039EBFC(dst->unk14,src->unk14,src->count*16); }
+if(src->unk18) { dst->unk18=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->unk18,src->unk18,src->count*8); }
+if(src->items) { dst->items=(void*)fn_80388CAC(src->count24*24); fn_8039EBFC(dst->items,src->items,src->count24*24); }
+}
+#pragma use_lmw_stmw reset
+
 void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8038B430(void *, s32, s32, s32);
     fn_8038B430(arg0, 0, arg1, arg2);
@@ -2301,6 +2315,35 @@ s32 fn_80390154(void *arg0, void *const *arg1, void *const *arg2, f32 farg0) {
     fn_8038E8B8(M2C_FIELD(arg0, s32 *, 4), buf, M2C_FIELD(a, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 8), count, lbl_803DB7A0);
     return 1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80390234(void *arg0,void *const *arg1,void *const *arg2,void *const *arg3,f32 farg0,f32 farg1,f32 farg2) {
+extern s32 lbl_80570BB0;
+extern s32 lbl_803DB7A0[12];
+void fn_8038E8B8(s32,s32,s32,s32,s32,s32*);
+s32 buf,count,other,first,second,idx1,idx2,size,remaining;
+void *a,*b,*c;
+a=*arg1;b=*arg2;c=*arg3;
+count=M2C_FIELD(a,s16*,4);
+buf=lbl_80570BB0;
+size=count*2+63;
+remaining=0x4000-((size*2)&~127);
+idx1=buf+remaining*4;
+idx2=idx1+((size*4)&~255);
+if((u32)count>(u32)remaining/96)buf=(s32)__alloca(count*96);
+other=buf+count*48;
+first=fn_8038E7DC(a,b);second=fn_8038E7DC(a,c);
+fn_8038E6EC(idx1,M2C_FIELD(a,s32*,8),count,M2C_FIELD(b,s32*,16),first);
+fn_8038E6EC(idx2,M2C_FIELD(a,s32*,8),count,M2C_FIELD(c,s32*,16),second);
+fn_8038E594(M2C_FIELD(arg0,s32*,8),idx1,idx2,count);
+fn_8038DE88(buf,arg1,arg2,first,farg0);
+fn_8038DE88(other,arg1,arg3,second,farg1);
+fn_8038E078(other,buf,other,count,farg2);
+fn_8038E8B8(M2C_FIELD(arg0,s32*,4),other,M2C_FIELD(a,s32*,12),M2C_FIELD(arg0,s32*,8),count,lbl_803DB7A0);
+return 1;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 s32 fn_803903D4(void *arg0, s32 arg1, s32 arg2) {
@@ -3678,9 +3721,9 @@ void fn_8039544C(void *arg0, f32 *arg1, u32 arg2) {
 }
 
 void fn_80395500(void *arg0, f32 *arg1, u32 arg2) {
-u32 color; f32 x,y,z;
+s32 i; u32 color; f32 x,y,z;
 fn_803139F0(0x98,0,(u16)arg2);
-while(arg2>0) {
+for(i=0;i<arg2;i++) {
 z=arg1[2]; y=arg1[1]; x=arg1[0];
 *(volatile f32*)0xCC008000=x;
 *(volatile f32*)0xCC008000=y;
@@ -3690,7 +3733,6 @@ color=((u32*)arg1)[3]; arg1+=4;
 *(volatile u8*)0xCC008000=color>>8;
 *(volatile u8*)0xCC008000=color>>16;
 *(volatile u8*)0xCC008000=color>>24;
-arg2--;
 }
 }
 
@@ -10799,6 +10841,41 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
     fn_803A7A7C((u8 *) arg0 + 0x2C);
     fn_803A7B8C(arg0, arg1, arg2);
 }
+
+#pragma use_lmw_stmw on
+void fn_803A780C(void *, void *, u32);
+void fn_803A7E60(void *arg0, u32 *arg1) {
+ u32 index=0;
+ s32 done=0;
+ u32 size1=M2C_FIELD(arg0,u32*,0x1D0);
+ u32 size2=M2C_FIELD(arg0,u32*,0x1D4);
+ do {
+  u32 *p=arg1+index;
+  u32 cmd=0x9000;
+  u32 kind;
+  s32 valid=1;
+  if(p) cmd=SwapU32(p[3]);
+  if((cmd&0x9000)==0x9000) done=1;
+  kind=cmd&15;
+  switch(kind) {
+   case 0: break;
+   case 1: {u32 *q; u32 n=0; index+=4; q=arg1+index; if(q)n=SwapU32(*q); index+=n*4; break;}
+   case 2: index+=16; break;
+   case 3: {u32 *q; u32 n=0; index+=8; q=arg1+index; if(q)n=SwapU32(*q); index+=n*16; break;}
+   case 4: index+=24; break;
+   case 8: index+=size1; break;
+   case 9: case 10: index+=size2; break;
+   default: valid=0; break;
+  }
+  if(!valid) break;
+  switch(kind) {
+   case 2: fn_803A780C(arg0,p,cmd); break;
+   case 8: if(!fn_803A5154(arg0,(s32)p,cmd,0)) return; break;
+   case 9: case 10: if(!fn_803A5154(arg0,(s32)p,cmd,1)) return; break;
+  }
+ } while(!done && index<0x1000);
+}
+#pragma use_lmw_stmw reset
 
 #pragma dont_inline off
 s32 fn_803A8CBC(void *arg0) {
