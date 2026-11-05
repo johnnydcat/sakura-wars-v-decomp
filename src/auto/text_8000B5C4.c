@@ -110,14 +110,6 @@ extern const f64 lbl_805716A8;
 extern const f32 lbl_805716B0;
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 #define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
-static inline u32 ByteSwapReport(u32 x) {
-    u32 r;
-    r = x << 24;
-    r = (r & ~0xFF0000) | ((x << 8) & 0xFF0000);
-    r = (r & ~0xFF00) | ((x >> 8) & 0xFF00);
-    r = (r & ~0xFF) | (x >> 24);
-    return r;
-}
 
 typedef struct Unk8000D224Sub {
     s32 unk0;
@@ -8378,6 +8370,47 @@ void fn_8001CDC8(void *arg0, void *arg1, void *arg2, u32 arg3) {
         }
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_8001CE78(void *arg0, void **arg1) {
+ M2C_UNK fn_8036C18C();
+ void *cur=*arg1;
+ void *old, *prev, *next, *data, *p;
+ u32 index;
+ while(cur) {
+ if(M2C_FIELD(cur,void **,0xA4)) fn_8001CE78(arg0,(void **)((u8 *)cur+0xA4));
+ if(M2C_FIELD(cur,void **,0xA4)) {cur=M2C_FIELD(cur,void **,0x9C); continue;}
+ if(M2C_FIELD(cur,u32 *,0)&0x08000000) {
+ prev=M2C_FIELD(cur,void **,0x98); old=cur;
+ if(!prev) {next=M2C_FIELD(cur,void **,0x9C); *arg1=next; cur=M2C_FIELD(cur,void **,0x9C); if(next) M2C_FIELD(next,void **,0x98)=0;}
+ else {
+ next=M2C_FIELD(cur,void **,0x9C);
+ if(!next) {M2C_FIELD(prev,void **,0x9C)=0;cur=0;}
+ else {M2C_FIELD(prev,void **,0x9C)=next;M2C_FIELD(M2C_FIELD(cur,void **,0x9C),void **,0x98)=M2C_FIELD(cur,void **,0x98);cur=M2C_FIELD(cur,void **,0x9C);}
+ }
+ data=M2C_FIELD(old,void **,0x94);
+ if(M2C_FIELD(data,u32 *,0)&0x200) {
+ if(M2C_FIELD(M2C_FIELD(arg0,void **,0x90),u32 *,0)&0x100) {
+ index=M2C_FIELD(data,u32 *,0x68);
+ if(index>=M2C_FIELD(old,u32 *,0xB4)) continue;
+ p=old;while(M2C_FIELD(p,u32 *,0xB4)!=index) p=M2C_FIELD(p,void **,0xA0);
+ if(M2C_FIELD(data,s32 *,0x80)==0 && M2C_FIELD(M2C_FIELD(p,void **,0x94),s32 *,0x80)==0 && M2C_FIELD(p,void **,0x58)) fn_8036C18C(M2C_FIELD(p,void **,0x58),M2C_FIELD(old,void **,0x58));
+ M2C_FIELD(old,void **,0xA8)=0;
+ } else {
+ if(M2C_FIELD(data,s32 *,0x80)==0) {
+ p=M2C_FIELD(arg0,void ***,0x98)[M2C_FIELD(data,u32 *,0x68)];
+ if(M2C_FIELD(M2C_FIELD(p,void **,0x94),s32 *,0x80)==0 && M2C_FIELD(p,void **,0x58)) fn_8036C18C(M2C_FIELD(p,void **,0x58),M2C_FIELD(old,void **,0x58));
+ }
+ M2C_FIELD(old,void **,0xA8)=0;
+ }
+ }
+ #pragma cplusplus on
+ delete (DelObj4 *)old;
+ #pragma cplusplus reset
+ } else cur=M2C_FIELD(cur,void **,0x9C);
+ }
+}
+#pragma use_lmw_stmw reset
 
 void fn_8001D20C(void *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
     s32 i;
