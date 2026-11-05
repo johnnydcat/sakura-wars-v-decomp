@@ -2,18 +2,19 @@
 #include "common.h"
 typedef struct { u32 words[4]; } Resource80326;
 #pragma cplusplus on
-struct Type80326 { Type80326 *parent; u32 info[2]; };
-extern Type80326 lbl_804E73D0;
+struct Type80326 { Type80326 *parent; u32 info; };
+extern Type80326 lbl_804E73D0[];
 struct Tree80326 {
  virtual void s0();
  virtual Type80326 *type();
 };
 extern "C" void fn_803263C0(void *, s32);
 static inline void SetTree80326(void *obj, s32 value) {
+ Type80326 *wanted = lbl_804E73D0;
  Type80326 *type = ((Tree80326 *)obj)->type();
  int found;
  while (type) {
-  if (type == &lbl_804E73D0) { found = 1; goto done; }
+  if (type == wanted) { found = 1; goto done; }
   type = type->parent;
  }
  found = 0;
@@ -451,6 +452,7 @@ void fn_80325CD0(u64 *arg0, void *arg1, s32 *arg2) {
     f32 temp_f1;
     f32 temp_f2;
     f32 temp_f3;
+    f32 width;
 
     fn_803127D0();
     fn_80312380(9, 1);
@@ -472,9 +474,10 @@ void fn_80325CD0(u64 *arg0, void *arg1, s32 *arg2) {
     fn_80313C20(6, 0);
     fn_803139F0(0xB0, 0, 5);
     temp_f1 = M2C_FIELD(arg0, f32 *, 0);
-    temp_f3 = temp_f1 + M2C_FIELD(arg1, f32 *, 0);
+    width = M2C_FIELD(arg1,f32*,0);
     *(volatile f32 *)0xCC008000 = temp_f1;
     temp_f2 = M2C_FIELD(arg0, f32 *, 4);
+    temp_f3 = temp_f1+width;
     *(volatile f32 *)0xCC008000 = temp_f2;
     temp_f0 = temp_f2 + M2C_FIELD(arg1, f32 *, 4);
     *(volatile f32 *)0xCC008000 = temp_f3;
@@ -639,6 +642,7 @@ void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
     return NULL;
 }
 
+#pragma inline_depth(3)
 #pragma cplusplus on
 extern "C" void fn_803263C0(void *arg0,s32 arg1) {
  SetTree80326(arg0,arg1);
