@@ -10217,17 +10217,18 @@ void fn_800CF910(void *arg0) {
     }
 }
 
-void fn_800D0180(void *arg0) {
-M2C_UNK fn_8001B480(s32,s32,s32,s32);
-M2C_UNK fn_8000B2C0(s32,s32);
-void fn_800D0A24(void*,s32);
-void fn_800D125C(void*,s32);
-s32 fn_80095D1C(s32);
-void fn_80212E0C(f32);
-void fn_80011F40(f32);
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8001B480(s32,s32,s32,s32);
+extern "C" M2C_UNK fn_8000B2C0(s32,s32);
+extern "C" void fn_800D0A24(void*,s32);
+extern "C" void fn_800D125C(void*,s32);
+extern "C" s32 fn_80095D1C(s32);
+extern "C" void fn_80212E0C(f32);
+extern "C" void fn_80011F40(f32);
+extern "C" void fn_800D0180(void *arg0) {
 extern const f32 lbl_80572050, lbl_80572054;
 extern Triple lbl_803ECFF4;
-void *p;
+VObj4 *p;
 switch(M2C_FIELD(arg0,s32*,0x4c)) {
 case 0:
 fn_8001B480(M2C_FIELD(arg0,s32*,0x68),1,1,1);
@@ -10238,10 +10239,11 @@ M2C_FIELD(arg0,f32*,0x44)=lbl_80572054;
 M2C_FIELD(arg0,s32*,0x4c)++;
 break;
 case 1:
-p=M2C_FIELD(arg0,void**,0x68);
-M2C_FIELD(M2C_FIELD(p,void**,4),void (**)(void*,s32),0x20)(p,4);
+p=M2C_FIELD(arg0,VObj4**,0x68);
+p->v06(4);
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572054;
-M2C_FIELD(arg0,u32*,4)=M2C_FIELD(arg0,u32*,4)&0x7fffffff&0xefffffff;
+M2C_FIELD(arg0,TaskFlags*,4).b0=0;
+M2C_FIELD(arg0,TaskFlags*,4).b3=0;
 M2C_FIELD(arg0,s32*,0x4c)++;
 break;
 case 2:
@@ -10251,8 +10253,6 @@ M2C_FIELD(arg0,s32*,0x4c)=0;
 break;
 }
 }
-
-#pragma cplusplus on
 extern "C" M2C_UNK fn_8000B2C0(s32, s32);
 extern "C" void fn_800D02A8(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x50);
@@ -15498,6 +15498,37 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     mask = fn_800ED0C0(width);
     return mask & (value >> shift);
 }
+
+#pragma use_lmw_stmw on
+s32 fn_800ED274(s32 base,s32 size,void *info,u32 arg3) {
+s32 fn_800ED0C0(u32);
+u8 *arg0=(u8 *)base;
+u32 arg1=(u32)size;
+u32 *arg2=(u32 *)info;
+u32 value=0;
+u32 shift,mask;
+u32 pos=arg2[0];
+u8 *p=arg0+pos;
+if(pos<arg1) value=p[0];
+pos++; value<<=8;
+if(pos<arg1) value|=p[1];
+pos++; value<<=8;
+if(pos<arg1) value|=p[2];
+pos++; value<<=8;
+if(pos<arg1) value|=p[3];
+shift=(arg2[1]+24)-(arg2[2]-1);
+mask=fn_800ED0C0(arg2[2]);
+value=(value&~(mask<<shift))|((arg3&mask)<<shift);
+if(arg2[0]+3<arg1) arg0[arg2[0]+3]=value;
+value>>=8;
+if(arg2[0]+2<arg1) arg0[arg2[0]+2]=value;
+value>>=8;
+if(arg2[0]+1<arg1) arg0[arg2[0]+1]=value;
+value>>=8;
+if(arg2[0]<arg1) arg0[arg2[0]]=value;
+return 1;
+}
+#pragma use_lmw_stmw reset
 
 M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
     struct Entry { u32 id; u32 size; };
