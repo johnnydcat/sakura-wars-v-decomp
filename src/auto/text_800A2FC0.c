@@ -15120,11 +15120,11 @@ if(alpha<0)alpha=0;
 p=arg0->image;
 arg0->alpha=alpha;
 if(p) {
-color=alpha<<24;
+
 M2C_FIELD(p,u32 *,0x74)=(M2C_FIELD(p,u32 *,0x74)&0xFFFFFF)|(alpha<<24);
-M2C_FIELD(p,u32 *,0x78)=(color&0xFF000000)|(M2C_FIELD(p,u32 *,0x78)&0xFFFFFF);
-M2C_FIELD(p,u32 *,0x7C)=(color&0xFF000000)|(M2C_FIELD(p,u32 *,0x7C)&0xFFFFFF);
-M2C_FIELD(p,u32 *,0x80)=(color&0xFF000000)|(M2C_FIELD(p,u32 *,0x80)&0xFFFFFF);
+M2C_FIELD(p,u32 *,0x78)=(alpha<<24)|(M2C_FIELD(p,u32 *,0x78)&0xFFFFFF);
+M2C_FIELD(p,u32 *,0x7C)=(alpha<<24)|(M2C_FIELD(p,u32 *,0x7C)&0xFFFFFF);
+M2C_FIELD(p,u32 *,0x80)=(alpha<<24)|(M2C_FIELD(p,u32 *,0x80)&0xFFFFFF);
 }
 }
 void fn_800E60F4(void) {
