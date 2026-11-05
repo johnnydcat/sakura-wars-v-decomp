@@ -3726,6 +3726,7 @@ void fn_80013978(void *arg0, s32 arg1, f32 farg0) {
     extern const f32 lbl_80570E78;
     extern M2C_UNK lbl_8043B210[24];
     f32 scale;
+    f32 denom;
 
     if (M2C_FIELD(arg0, void **, 0x6C) == NULL) {
         return;
@@ -3734,7 +3735,8 @@ void fn_80013978(void *arg0, s32 arg1, f32 farg0) {
         fn_803B269C(M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x6C), s32 *, 0), fn_80381544((f32) arg1), (void *) M2C_FIELD(arg0, s32 *, 0x6C));
     } else {
         scale = (f32) (u32) lbl_8043B210[0];
-        M2C_FIELD(arg0, s32 *, 0xD0) = fn_8038155C(lbl_8043B210, lbl_8043B210[0], (lbl_80570E78 * farg0) / (scale * M2C_FIELD(lbl_8043B210, f32 *, 0x44)));
+        denom = scale * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+        M2C_FIELD(arg0, s32 *, 0xD0) = fn_8038155C(lbl_8043B210, lbl_8043B210[0], (lbl_80570E78 * farg0) / denom);
         M2C_FIELD(arg0, f32 *, 0xD4) = fn_80381560(arg1);
     }
 }
