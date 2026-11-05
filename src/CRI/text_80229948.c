@@ -7176,6 +7176,43 @@ void fn_8023FD20(void) {
     fn_80240C14(lock);
 }
 
+void fn_8023FDC0(void *arg) {
+    extern u8 lbl_803CD5B0[88];
+    u32 strlen(s8 *);
+    u8 *arg0 = arg;
+    u8 *e;
+    s8 *name;
+    u32 len;
+    u32 sum;
+    u32 i;
+
+    e = arg0 + (M2C_FIELD(arg0, s32 *, 0x20) << 5);
+    if (M2C_FIELD(arg0, s32 *, 0x24) > 0) {
+        fn_8022F270(M2C_FIELD(arg0, void **, 0x28));
+        fn_8022EDE4(M2C_FIELD(arg0, s32 *, 0x28));
+        name = M2C_FIELD(e, s8 **, 0x3C);
+        len = strlen(name);
+        sum = 0;
+        for (i = 0; i < len; i++) {
+            sum += (u8)name[i];
+        }
+        if (sum != M2C_FIELD(e, u32 *, 0x40)) {
+            fn_8023FBE8((const char *)lbl_803CD5B0, name);
+            return;
+        }
+        fn_8022ECA4(M2C_FIELD(arg0, void **, 0x28), (s32)name, M2C_FIELD(e, s32 *, 0x44), M2C_FIELD(e, s32 *, 0x48), (s64)M2C_FIELD(e, s32 *, 0x4C) << 11);
+        fn_8022F418(M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(e, s32 *, 0x4C));
+        M2C_FIELD(arg0, s32 *, 0x2C) = M2C_FIELD(e, s32 *, 0x4C);
+        M2C_FIELD(e, s32 *, 0x54) = 0;
+        M2C_FIELD(arg0, u8 *, 2) = 0;
+        fn_8022FCC0(M2C_FIELD(arg0, void **, 0x28), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18));
+        fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
+        fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
+        M2C_FIELD(arg0, u8 *, 2) = 1;
+        M2C_FIELD(e, s32 *, 0x50) = 1;
+    }
+}
+
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 void fn_80240B80(void);
 #pragma use_lmw_stmw on
@@ -26349,24 +26386,12 @@ s32 fn_8028FEF0(s32 op,s32 type,s32 *arg2,void *arg3) {
  if(type==1) {
  s64 a=((s64)dst[1]<<32)+dst[0];
  s64 b=((s64)src[1]<<32)+src[0];
- if(op==0) a=b;
- else if(op==1) a+=b;
- else if(op==2) a-=b;
- else if(op==3) a*=b;
- else if(op==4) a/=b;
- else if(op==5) a=fn_80215D48(a,b);
- else return -1;
+ switch(op) {case 0:a=b;break;case 1:a+=b;break;case 2:a-=b;break;case 3:a*=b;break;case 4:a/=b;break;case 5:a=fn_80215D48(a,b);break;default:return -1;}
  dst[1]=(u32)a;dst[0]=(u32)(a>>32);
  } else {
  u32 a=dst[0],b;
  if(type==0) b=src[0];else if(type==2) b=src[0];else return 0;
- if(op==0) a=b;
- else if(op==1) a+=b;
- else if(op==2) a-=b;
- else if(op==3) a*=b;
- else if(op==4) a/=b;
- else if(op==5) a%=b;
- else return -1;
+ switch(op) {case 0:a=b;break;case 1:a+=b;break;case 2:a-=b;break;case 3:a*=b;break;case 4:a/=b;break;case 5:a%=b;break;default:return -1;}
  dst[0]=a;
  }
  return 0;
