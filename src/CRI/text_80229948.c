@@ -11808,8 +11808,9 @@ void fn_802527C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             fn_8024E658((s32) (lbl_803D0380 + 0x300));
             return;
         }
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x534) = arg2;
     }
-    M2C_FIELD(arg0, s32 *, 0x534) = arg2;
     obj = M2C_FIELD(arg0, void **, 0x524);
     M2C_FIELD(*(void **) obj, void (**)(void *), 0x14)(obj);
     obj = M2C_FIELD(arg0, void **, 0x524);
@@ -14852,11 +14853,12 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
             ((void (*)(void)) -1)();
         }
     }
-    *(void *volatile *) &lbl_80476174[0] = arg1;
+    lbl_80476174[0] = arg1;
     fn_80286564(arg1, 0, (u32)((arg0 - 1) * 0x130 + 0x140) >> 2);
-    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0) = 0;
-    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 4) = 0;
-    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 8) = 0;
+    p = (s32 *) lbl_80476174[0];
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
     M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
     p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
     for (i = 0; i < arg0; i++) {
