@@ -2,6 +2,9 @@
 #include "common.h"
 extern const f32 lbl_80571FDC, lbl_80571FE4, lbl_80571FF0, lbl_80571FF4;
 void *fn_800DF8F8(void *, s32);
+#pragma push
+#pragma inline on
+#pragma auto_inline on
 static inline void releaseRef(void **slot) {
     void fn_8037D0E8(void *, s32);
     if (slot != NULL) {
@@ -13991,6 +13994,48 @@ void fn_800D5694(void *arg0) {
         }
         break;
     }
+}
+
+void fn_800D5774(void *arg0) {
+#pragma dont_inline on
+void *fn_8001787C(s32);
+void fn_800D6588(void);
+M2C_UNK fn_800D80E4(void*,s32);
+s32 fn_800D8794(s32,s32);
+extern const u8 lbl_803BA020[];
+s32 busy;
+void *p;
+s32 value;
+switch(M2C_FIELD(arg0,s32*,0x6c)) {
+case 0:
+if(lbl_8044AE00[0] && M2C_FIELD(lbl_8044AE00[0],u32*,0x3c)==1 && M2C_FIELD(lbl_8044AE00[0],s32*,0x40)==0) busy=1;
+else if(lbl_8044AE00[1] && M2C_FIELD(lbl_8044AE00[1],u32*,0x3c)==1 && M2C_FIELD(lbl_8044AE00[1],s32*,0x40)==0) busy=1;
+else if(lbl_8044AE00[2] && M2C_FIELD(lbl_8044AE00[2],u32*,0x3c)==1 && M2C_FIELD(lbl_8044AE00[2],s32*,0x40)==0) busy=1;
+else if(lbl_8044AE00[3] && M2C_FIELD(lbl_8044AE00[3],u32*,0x3c)==1 && M2C_FIELD(lbl_8044AE00[3],s32*,0x40)==0) busy=1;
+else busy=0;
+if(!busy) {
+value=M2C_FIELD(arg0,s32*,0x84);
+if(value && M2C_FIELD(arg0,s32*,0x88)) {
+fn_8037D388(value,M2C_FIELD(arg0,s32*,0x88),0);
+M2C_FIELD(arg0,s32*,0x88)=0;
+}
+value=fn_800D8794(M2C_FIELD(arg0,s32*,0x84),0x53100);
+M2C_FIELD(arg0,s32*,0x88)=value;
+if(value) {
+p=fn_8001787C(0xc8);
+if(p) p=fn_800C83A8(p,(s32)arg0,(s32)(lbl_803BA020+0x65),(s32)(lbl_803BA020+0x74),M2C_FIELD(arg0,s32*,0x90));
+M2C_FIELD(arg0,void**,0x8c)=p;
+M2C_FIELD(arg0,s32*,0x6c)++;
+}
+}
+break;
+case 1:
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x8c),u32*,4)&0x20000000) {
+fn_800D6588();
+fn_800D80E4(arg0,0);
+}
+break;
+}
 }
 
 #pragma push
