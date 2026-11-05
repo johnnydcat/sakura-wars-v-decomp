@@ -82,6 +82,9 @@ s32 fn_8032B870(void) {
     return 0;
 }
 
+#pragma push
+#pragma sdata_threshold 0
+#pragma sdata2_threshold 0
 #pragma cplusplus on
 extern "C" void *fn_8032BB40(void *arg0,s32 arg1) {
 extern u8 lbl_8042408C[];
@@ -94,7 +97,7 @@ if((M2C_FIELD(arg0,u8 *,0xFD)>>7)&1) {
 p=M2C_FIELD(arg0,Base8032B814 **,0xE0);
 p->v00(-1);
 fn_803427E0(lbl_804E73B8[0],M2C_FIELD(arg0,s32 *,0xE0));
-M2C_FIELD(arg0,u8 *,0xFD)&=~0x80;
+M2C_FIELD(arg0,Flags8032B814 *,0xFD).owned=0;
 }
 M2C_FIELD(arg0,Base8032B814 **,0xE0)=0;
 if(M2C_FIELD(arg0,Base8032B814 **,0xE0)) {
@@ -117,6 +120,7 @@ if(arg1>0) ((void (*)(void *))fn_8000D810)(arg0);
 }return arg0;
 #pragma cplusplus reset
 }
+#pragma pop
 void fn_8032BCD0(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + ((arg2 * 2) & 0xFFFFFFFC)), s32 *, 0xD8);
 }
