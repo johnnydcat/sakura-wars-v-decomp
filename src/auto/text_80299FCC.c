@@ -1,6 +1,12 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 extern s8 lbl_80570188;
+static inline void ClearWords16(s32 *p) {
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        p[i] = 0;
+    }
+}
 typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
 extern s32 lbl_8048BF24[3];
 extern u8 lbl_8048BF18[12];
