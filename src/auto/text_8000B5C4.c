@@ -8999,13 +8999,14 @@ void fn_800269C0(void *arg0, s32 arg1, Vec4_8003EB0C *arg2) {
  void fn_8037ED84(void *, f32,f32,f32,f32,f32,f32,f32,f32,f32);
  extern const f32 lbl_80571008;
  Vec4_8003EB0C delta;
- s32 count, i, off, index;
+ s32 index, off;
  Vec4_8003EB0C *p;
+ s32 i, count;
  if (arg1 == 0) {
  delta=*arg2;
  p=M2C_FIELD(arg0,Vec4_8003EB0C **,0x84);
  count=M2C_FIELD(arg0,s32 *,0x40);
- for (i=0,index=0,off=0;i<count;i++,index+=4,off+=0x58,p++) {
+ for (i=0,index=0,off=0;i<count;index+=4,off+=0x58,i++,p++) {
  p->x+=delta.x; p->y+=delta.y; p->z+=delta.z;
  if (M2C_FIELD(arg0,s32 *,0x6C)) {
  fn_8037ED84(M2C_FIELD(arg0,u8 **,0x7C)+off,M2C_FIELD(M2C_FIELD(arg0,u8 **,0x8C),f32 *,index),p->x,p->y,p->z,lbl_80571008,lbl_80571008,lbl_80571008,lbl_80571008,lbl_80571008);
