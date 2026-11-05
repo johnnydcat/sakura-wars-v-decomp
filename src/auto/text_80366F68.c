@@ -10237,7 +10237,7 @@ if(!block){fail:return NULL;}
  return alloc+0x30;
 }
 
-M2C_UNK fn_8037D88C_OLD(s32 arg0, s32 arg1) {
+void fn_8037D88C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_80379DBC(void *, ...);
     extern u8 lbl_803DA3E8[];
@@ -10246,7 +10246,6 @@ M2C_UNK fn_8037D88C_OLD(s32 arg0, s32 arg1) {
     u8 *node;
     u32 magic;
     u8 *next;
-    u8 **link;
 
     if (arg0 == 0) {
         fn_80379D08(lbl_803DA3E8 + 0x49);
@@ -10322,18 +10321,22 @@ M2C_UNK fn_8037D88C_OLD(s32 arg0, s32 arg1) {
     M2C_FIELD(heap, u32 *, 0x24)--;
     M2C_FIELD(heap, u32 *, 0x28)++;
     M2C_FIELD(node, u8 **, 0x8) = NULL;
-    link = (u8 **)(heap + 0x18);
-    while ((block = *link) != NULL) {
-        if (M2C_FIELD(block, u32 *, 0x1C) >= M2C_FIELD(node, u32 *, 0x1C)) break;
-        M2C_FIELD(node, u8 **, 0x8) = block;
-        link = (u8 **)(*link + 0xC);
+    {
+        u8 **link;
+        link = (u8 **)(heap + 0x18);
+        while ((block = *link) != NULL) {
+            if (M2C_FIELD(block, u32 *, 0x1C) >= M2C_FIELD(node, u32 *, 0x1C)) break;
+            M2C_FIELD(node, u8 **, 0x8) = block;
+            link = (u8 **)(*link + 0xC);
+        }
+        M2C_FIELD(node, u8 **, 0xC) = block;
+        if (block != NULL) {
+            M2C_FIELD(block, u8 **, 0x8) = node;
+        }
+        *link = node;
     }
-    M2C_FIELD(node, u8 **, 0xC) = block;
-    if (block != NULL) {
-        M2C_FIELD(block, u8 **, 0x8) = node;
-    }
-    *link = node;
 }
+
 
 M2C_UNK fn_8037DAC4(void *arg0, s32 arg1) {
     M2C_UNK fn_80379EB8(void *, ...);
