@@ -22,10 +22,7 @@ static inline Word *SetWordValue(Word *dst, Word src) {
     *dst = src;
     return dst;
 }
-static inline Word CopyWordInline(Word *dst, const Word *src) {
-    *dst = *src;
-    return *dst;
-}
+
 
 static inline u64 AssignWord(Word *dst, const Word *src) {
     *dst = *src;
@@ -206,11 +203,10 @@ s32 id, value, delta;
 f32 old, next;
 if (M2C_FIELD(arg0,u32 *,4)&8) {
 mgr=fn_80095D1C(0x105);
-next=(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
 old=M2C_FIELD(arg0,f32 *,0xA0);
-next=old+next;
+next=M2C_FIELD(arg0,f32 *,0xA0)+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
 M2C_FIELD(arg0,f32 *,0xA0)=next;
-delta=(s32)next-(s32)old;
+delta=(s32)M2C_FIELD(arg0,f32 *,0xA0)-(s32)old;
 if(delta>0) fn_8006F7E4((u8*)arg0+0xCC,delta);
 value=fn_8006F794((u8*)arg0+0xCC);
 if(value==6) value=-1;
@@ -371,8 +367,7 @@ void fn_80206CB4(void *arg0) {
  x=t3;
  if(fn_803AD36C(&x)!=0xC0) {
  obj=M2C_FIELD(M2C_FIELD(arg0,void **,0xB0),void **,0x38);
- t4=CopyWordInline((Word *)((u8 *)obj+0x88),&x);
- param=(u8 *)obj+0x88;
+ param=SetWordValue((Word *)((u8 *)obj+0x88),x);
  fn_8009497C(arg0,obj,3,&param);
  }
  M2C_FIELD(arg0,s32 *,0x58)++;
