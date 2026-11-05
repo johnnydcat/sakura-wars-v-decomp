@@ -22626,7 +22626,7 @@ fn_8037EDD0((s32)digits,arg0,arg1);
 fn_8037EEDC((s32)bits,0,size);
 write=bits; first=digits; end=arg1-1; count=0; start=0;
 do {
-for(j=start;j<end;j++) {
+for(j=start;j<arg1-1;j++) {
 digit=digits+j;
 if(*digit&1) { carry=digit[1]; digit[1]=carry+10; }
 *digit=(u32)*digit>>1;
