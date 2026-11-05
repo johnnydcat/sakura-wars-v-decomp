@@ -7340,7 +7340,7 @@ s32 fn_800C3328(void *arg0, s32 arg1, u32 arg2) {
     return arg2 < info[6];
 }
 
-void fn_800C3374(void *arg0, s32 arg1, s32 arg2) {
+void *fn_800C3374(void *arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_803ECAB0[3];
     extern s32 lbl_803ECABC[3];
 
