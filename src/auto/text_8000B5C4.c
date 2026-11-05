@@ -833,13 +833,15 @@ s32 fn_8000C6F4(void *arg0,s32 arg1) {
  s32 fn_80213CA4(void*,s32);
  u32 fn_80213EA0();
  s32 flag;
+ s32 value;
  void *p;
  if(arg0==0 || arg1<0 || arg1>0x30) return 0;
  p=(char*)arg0+0x10000+arg1*0x11CC;
  M2C_FIELD(p,u16*,-0x2C3C)=1;
  M2C_FIELD(p,u8*,-0x2C38)=1;
  flag=fn_80008090()!=0;
- M2C_FIELD(p,u8*,-0x2C37)=flag+fn_80008058();
+ value=fn_80008058();
+ M2C_FIELD(p,u8*,-0x2C37)=value+flag;
  M2C_FIELD(p,u8*,-0x2C36)=fn_800083A4();
  M2C_FIELD(p,s32*,-0x2C34)=fn_800D9CCC();
  M2C_FIELD(p,u8*,-0x2C35)=fn_800081D0()!=0;
