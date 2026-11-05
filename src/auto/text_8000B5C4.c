@@ -13945,6 +13945,7 @@ void fn_80030700(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x34) = f1;
     M2C_FIELD(arg0, f32 *, 0x38) = f2;
 }
+#pragma dont_inline on
 
 f32 fn_800308DC(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     f32 fn_800233F0(s32);
