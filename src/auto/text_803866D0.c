@@ -5452,13 +5452,13 @@ extern u8 lbl_8056DF70[],lbl_8056DFE8[];
 extern s32 lbl_80570B98,lbl_80570B9C,lbl_8056FBD0;
 extern const Color4f lbl_803DB790;
 extern f32 lbl_80575A38;
-f32 v[4];
+f32 v[6];
 Color4f c;
 if(!lbl_80570B98) {
 lbl_80570B98=1;
 fn_80399CA8(v);
-fn_80313F20((u16)(s32)v[0],(u16)(s32)v[1],(u16)(s32)v[2],(u16)(s32)v[3]);
-fn_80313F90((u16)(s32)v[2],(u16)(s32)v[3],0x27,0);
+fn_80313F20((u16)v[0],(u16)v[1],(u16)v[2],(u16)v[3]);
+fn_80313F90((u16)v[2],(u16)v[3],0x27,0);
 M2C_FIELD(lbl_8056DF70,s32*,0x28)=fn_802158B4(v[2]);
 M2C_FIELD(lbl_8056DF70,s32*,0x2C)=fn_802158B4(v[3]);
 c=lbl_803DB790;
