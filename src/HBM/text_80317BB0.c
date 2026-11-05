@@ -977,7 +977,14 @@ if(child) child->v05(1);
 fn_8000D810(p);
 }
 }
-fn_803182F0((VGroup*)arg0,0);
+if(arg0) {
+M2C_FIELD(arg0,u8**,0)=lbl_80422A68;
+for(p=fn_803312E0(&arg0->list8,0);p;p=fn_803312E0(&arg0->list8,0)) {
+fn_80331270(&arg0->list8,p);
+if(M2C_FIELD(arg0,s32*,0x14)) fn_803427E0(M2C_FIELD(arg0,s32*,0x14),(s32)p);
+else fn_8000D810(p);
+}
+}
 if(arg1>0) fn_8000D810(arg0);
 }
 return arg0;
