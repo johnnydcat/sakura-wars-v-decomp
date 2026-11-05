@@ -169,6 +169,16 @@ typedef struct UnkFlagWord {
     u32 bit0 : 1;
 } UnkFlagWord;
 
+typedef struct ActorState {
+    u8 pad0[4];
+    u32 flags;
+    u8 pad8[0x88];
+    u32 unk90;
+    u32 unk94;
+    u8 pad98[0x18];
+    u32 unkB0;
+} ActorState;
+
 static inline void Actor_ClearBit2Call(void *arg0, s32 arg1) {
     M2C_UNK fn_801BE438(s32, s32);
     M2C_FIELD(arg0, s32 *, 0xAC) &= ~2;
@@ -5057,8 +5067,8 @@ if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0
 else var_f1=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
 temp_r4=M2C_FIELD(arg0,void **,0x88);
 M2C_FIELD(arg0,f32 *,0x90)+=var_f1;
-if (!(M2C_FIELD(temp_r4,u64 *,0xA8)&8) && M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C),f32 *,0x1C8)>lbl_80572544) {
-M2C_FIELD(temp_r4,s32 *,0xAC)|=8;
+if (!(M2C_FIELD(temp_r4,s32 *,0xAC)&8) && M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C),f32 *,0x1C8)>lbl_80572544) {
+M2C_FIELD(M2C_FIELD(arg0,void **,0x88),s32 *,0xAC)|=8;
 if(lbl_8056FF88) var_r3=M2C_FIELD(lbl_8056FF88,s32 *,0x88); else var_r3=0;
 fn_801C319C(var_r3);
 }
@@ -22058,6 +22068,45 @@ void fn_801443A8(void *arg0) {
     M2C_UNK fn_8001169C();
     fn_8001169C(arg0);
 }
+
+#pragma use_lmw_stmw on
+s32 fn_801453A0(void *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 arg5, s32 arg6) {
+    void *fn_8037D2CC(s32 a, s32 b, s32 c);
+    M2C_UNK fn_8000ED4C(char *a, ...);
+    extern const u8 lbl_803BF800[];
+    u8 *node;
+
+    node = (u8 *)fn_8037D2CC(M2C_FIELD(arg0, s32 *, 0x186A54), 0x10, 0);
+    if (node == NULL) {
+        fn_8000ED4C((char *)(lbl_803BF800 + 0x38));
+        return 0;
+    }
+    *(void **)(node + 0) = NULL;
+    *(s16 *)(node + 8) = arg1;
+    *(s16 *)(node + 0xA) = arg2;
+    *(s32 *)(node + 4) = arg4;
+    *(s8 *)(node + 0xE) = arg3;
+    *(s16 *)(node + 0xC) = arg5;
+    if (arg6 != 0) {
+        if (M2C_FIELD(arg0, u8 **, 0x186A5C) != NULL) {
+            *(u8 **)M2C_FIELD(arg0, u8 **, 0x186A5C) = node;
+        }
+        M2C_FIELD(arg0, u8 **, 0x186A5C) = node;
+        if (M2C_FIELD(arg0, u8 **, 0x186A58) == NULL) {
+            M2C_FIELD(arg0, u8 **, 0x186A58) = node;
+        }
+    } else {
+        if (M2C_FIELD(arg0, u8 **, 0x186A64) != NULL) {
+            *(u8 **)M2C_FIELD(arg0, u8 **, 0x186A64) = node;
+        }
+        M2C_FIELD(arg0, u8 **, 0x186A64) = node;
+        if (M2C_FIELD(arg0, u8 **, 0x186A60) == NULL) {
+            M2C_FIELD(arg0, u8 **, 0x186A60) = node;
+        }
+    }
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 void fn_801455C0(s32 arg0) {
     M2C_UNK fn_801443AC(s32);
