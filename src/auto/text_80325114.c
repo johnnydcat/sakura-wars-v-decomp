@@ -758,7 +758,7 @@ extern "C" void fn_80326C40(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" void fn_80327060(f32 *out, f32 *in) {
+extern "C" void fn_80327060(f32 *out, const Transform32 *in) {
 f32 fn_8032F250(f32);
 f32 fn_8032F1D0(f32);
 Pair32 origin;
@@ -766,19 +766,20 @@ f32 c,s;
 f32 angle;
 origin.x=lbl_803D8448[4];
 origin.y=lbl_803D8448[4];
-angle=in[2];
+angle=in->angle;
 c=fn_8032F250(lbl_803D8448[5]*angle);
-angle=in[2];
+angle=in->angle;
 s=fn_8032F1D0(lbl_803D8448[5]*angle);
 {
-f32 x,y,nx,z,d,e,a,b,ny;
+f32 nx,x,oy,ny,z,d,e,a,b;
+f32 sy=in->sy, sx=in->sx;
 z=lbl_803D8448[6];
-d=s*in[3]; a=c*in[3]; b=-s*in[4]; e=c*in[4];
-y=in[1]+origin.y; x=in[0]+origin.x;
-nx=-origin.x; ny=-origin.y;
+d=s*sx; a=c*sx; b=-s*sy; e=c*sy;
+oy=origin.y; x=in->x+origin.x;
+nx=-origin.x; ny=-oy;
 out[0]=a;out[1]=b;out[2]=z;
 out[4]=d;out[5]=e;out[6]=z;
-out[3]=b*ny+(x+a*nx);out[7]=e*ny+(y+d*nx);
+out[3]=b*ny+(x+a*nx);out[7]=e*ny+(in->y+oy+d*nx);
 out[8]=z;out[9]=z;out[10]=lbl_803D8448[7];out[11]=z;
 }
 }
@@ -1464,7 +1465,7 @@ M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2) {
     void *fn_802B8B90(void *, s32);
     M2C_UNK fn_80314D70(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
     M2C_UNK fn_80314F80(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80314FD0(void *, s32, s32, s32, u8, s32, f32, f32, f32);
+    M2C_UNK fn_80314FD0(void *, s32, s32, s32, f32, f32, f32, u8, s32);
     M2C_UNK fn_80315140(void *, s32);
     void *result;
     void *node;
@@ -1483,10 +1484,6 @@ M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2) {
         fn_80314D70(arg0, M2C_FIELD(node, s32 *, 8), M2C_FIELD(node, u16 *, 2), M2C_FIELD(node, u16 *, 0), M2C_FIELD(node, s32 *, 4), M2C_FIELD(node, s32 *, 0xC), M2C_FIELD(node, s32 *, 0x10), flag);
     }
     node = M2C_FIELD(result, void **, 0);
-    {
-        f32 fa = M2C_FIELD(node, u8 *, 0x21);
-        f32 fb = M2C_FIELD(node, u8 *, 0x22);
-        fn_80314FD0(arg0, M2C_FIELD(node, s32 *, 0x14), M2C_FIELD(node, s32 *, 0x18), 0, M2C_FIELD(node, u8 *, 0x20), 0, fa, fb, M2C_FIELD(node, f32 *, 0x1C));
-    }
+    fn_80314FD0(arg0, M2C_FIELD(node, s32 *, 0x14), M2C_FIELD(node, s32 *, 0x18), 0, (f32) M2C_FIELD(node, u8 *, 0x21), (f32) M2C_FIELD(node, u8 *, 0x22), M2C_FIELD(node, f32 *, 0x1C), M2C_FIELD(node, u8 *, 0x20), 0);
 }
 
