@@ -67,6 +67,13 @@ struct VSlots {
 extern "C" { static inline void CallSlot00(void *p) { ((VSlots *) p)->s00(); } }
 extern "C" { static inline void CallSlot01(void *p) { ((VSlots *) p)->s01(); } }
 extern "C" { static inline void CallSlot20(void *p, void *a, s32 b, s32 c) { ((VSlots *) p)->s20(a, b, c); } }
+struct VBinder {
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14();
+    virtual void *s15(void *, s32); virtual void *s16(void *, s32);
+};
 #pragma cplusplus reset
 static inline s32 ChanGet8BC(void *p) {
     M2C_UNK OSDisableInterrupts(void);
@@ -1782,6 +1789,8 @@ void fn_8031CB20(void *arg0) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_8031F660(void *alarm, void *context) {
     extern M2C_UNK lbl_804E7368[24];
     s32 fn_8034B500();
@@ -1804,7 +1813,7 @@ void fn_8031F660(void *alarm, void *context) {
         fn_80319D80(M2C_FIELD(obj + chan * 4, void **, 0x2AC), val);
     }
 }
-
+#pragma pop
 void fn_8031F750(void) {
     M2C_UNK fn_8034B500(void);
     void fn_8031A160(void *);
@@ -1927,25 +1936,24 @@ M2C_UNK fn_80324000(void *arg0) {
     }
 }
 
-u16 fn_80324050(u8 *arg0, u32 n, f32 f) {
-    extern const f32 lbl_803D8408;
+u16 fn_80324050(FKey *arg0, u32 n, f32 f) {
+    extern const f32 lbl_803D8408[];
     extern const f32 lbl_803D840C[];
-    s32 hi, lo, mid;
-    BOOL c;
+    s32 hi, lo;
     f32 d;
     BOOL near;
 
-    if (n == 1 || f <= M2C_FIELD(arg0, f32 *, 0)) {
-        return M2C_FIELD(arg0, u16 *, 4);
+    if (n == 1 || f <= arg0[0].key) {
+        return arg0[0].value;
     }
-    if (f >= M2C_FIELD(arg0 + n * 8, f32 *, -8)) {
-        return M2C_FIELD(arg0 + n * 8, u16 *, -4);
+    if (f >= arg0[n - 1].key) {
+        return arg0[n - 1].value;
     }
     hi = n - 1;
     lo = 0;
     while (lo != hi - 1 && lo != hi) {
-        mid = (lo + hi) / 2;
-        c = f < M2C_FIELD(arg0 + mid * 8, f32 *, 0);
+        s32 mid = (lo + hi) / 2;
+        BOOL c = f < arg0[mid].key;
         if (c) {
             hi = mid;
         }
@@ -1953,15 +1961,15 @@ u16 fn_80324050(u8 *arg0, u32 n, f32 f) {
             lo = mid;
         }
     }
-    d = f - M2C_FIELD(arg0 + hi * 8, f32 *, 0);
+    d = f - arg0[hi].key;
     near = FALSE;
-    if (lbl_803D8408 < d && d < lbl_803D840C[0]) {
+    if (lbl_803D8408[0] < d && d < lbl_803D840C[0]) {
         near = TRUE;
     }
     if (near) {
-        return M2C_FIELD(arg0 + hi * 8, u16 *, 4);
+        return arg0[hi].value;
     }
-    return M2C_FIELD(arg0 + lo * 8, u16 *, 4);
+    return arg0[lo].value;
 }
 
 #pragma dont_inline off
@@ -2005,7 +2013,7 @@ void *fn_80324360(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80324540(void *arg0, void **arg1, s32 arg2) {
+void fn_80324540(void *arg0, void *(***arg1)(void *, void *, s32), s32 arg2) {
     M2C_UNK fn_8032AF30(void *, void *);
     M2C_UNK fn_8032A120(void *, void *);
     u8 *hdr;
@@ -2020,7 +2028,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
+            r = (*arg1)[15](arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -2029,7 +2037,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
+            r = (*arg1)[16](arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
