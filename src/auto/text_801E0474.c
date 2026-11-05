@@ -1546,6 +1546,7 @@ void fn_801E8F64(void *arg0, f32 *arg1) {
 }
 
 #pragma dont_inline on
+#pragma global_optimizer off
 void fn_801E9030(void *arg0) {
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
