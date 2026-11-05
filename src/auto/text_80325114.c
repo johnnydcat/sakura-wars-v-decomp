@@ -345,6 +345,26 @@ void fn_80325540(s32 arg0, s32 arg1) {
     }
 }
 
+void fn_80325B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Color32 *colors, u32 alpha) {
+void fn_80325630(s32,s32,s32,s32,Color32 *);
+Color32 out[4] = { -1, -1, -1, -1 };
+Color32 tmp;
+Color32 src;
+s32 i;
+if(colors != NULL) {
+for(i=0;i<4;i++) {
+src.word=colors[i].word;
+tmp.word=src.word;
+if(alpha != 255) tmp.channel.a = (src.channel.a * (s32)alpha) / 255;
+out[i].channel.r=tmp.channel.r;
+out[i].channel.g=tmp.channel.g;
+out[i].channel.b=tmp.channel.b;
+out[i].channel.a=tmp.channel.a;
+}
+}
+fn_80325630(arg0,arg1,arg2,arg3,colors ? out : NULL);
+}
+
 void *fn_80325FB0(void *arg0) {
     M2C_UNK memset(void *, s32, s32);
     M2C_UNK fn_80345F00(void *);
@@ -819,7 +839,8 @@ extern "C" void fn_8032A170(VNode8032A *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index) {
+#pragma cplusplus on
+extern "C" void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index) {
     extern const f32 lbl_803D8460;
     M2C_UNK fn_80315140(void *, s32);
     u16 fn_80315180(void *);
@@ -839,7 +860,7 @@ void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index) {
     x=fn_80315160(data);
     out->y=y; out->x=x;
 }
-
+#pragma cplusplus on
 void *fn_8032A2D0(void *arg0, void *arg1) {
     extern const f32 lbl_803D8478[];
     extern u8 lbl_80423F68[];
@@ -1212,7 +1233,7 @@ void fn_8032B0B0(void *arg0, void *arg1) {
  f32 m[3][4];
  void *p;
  s32 neg;
- if(M2C_FIELD(arg1,u8*,0x50)&0x80) {
+ if((M2C_FIELD(arg1,u8*,0x50)>>7)&1) {
  fn_80345F70((u8*)arg1+4,(u8*)arg0+0x84,m);
  neg=(M2C_FIELD(arg1,f32*,0x40)-M2C_FIELD(arg1,f32*,0x38))<lbl_803D8478[0];
  if(neg) {m[0][1]=-m[0][1];m[1][1]=-m[1][1];m[2][1]=-m[2][1];}
