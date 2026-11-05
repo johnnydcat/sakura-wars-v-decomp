@@ -10743,10 +10743,11 @@ u8 *fn_803AB950(u8 *arg0, u8 *arg1) {
     return arg0;
 }
 
+#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" void *fn_803ABA38(void *arg0, s32 arg1) {
- s32 next; s32 node; void *prev; void *after;
- if (arg0 != NULL) {
+ s32 node; s32 next; void *prev; void *after;
+ if ((s32)arg0 != 0) {
  node = M2C_FIELD(arg0,s32 *,0x20);
  M2C_FIELD(arg0,void **,0x10)=lbl_80439F30;
  while(node != 0) {
@@ -10756,13 +10757,13 @@ extern "C" void *fn_803ABA38(void *arg0, s32 arg1) {
  }
  prev=M2C_FIELD(arg0,void **,0x28);
  M2C_FIELD(arg0,void **,0x20)=NULL;
- if(prev != NULL) {
+ if((s32)prev != 0) {
  if(M2C_FIELD(prev,void **,0x20)==arg0) M2C_FIELD(prev,void **,0x20)=M2C_FIELD(arg0,void **,0x24);
  else M2C_FIELD(prev,void **,0x24)=M2C_FIELD(arg0,void **,0x24);
  } else M2C_FIELD(M2C_FIELD(arg0,void **,0x30),void **,0x18)=M2C_FIELD(arg0,void **,0x24);
  after=M2C_FIELD(arg0,void **,0x24);
- if(after != NULL) M2C_FIELD(after,void **,0x28)=M2C_FIELD(arg0,void **,0x28);
- if(arg0 != NULL) {
+ if((s32)after != 0) M2C_FIELD(after,void **,0x28)=M2C_FIELD(arg0,void **,0x28);
+ if((s32)arg0 != 0) {
  M2C_FIELD(arg0,void **,0x10)=lbl_803DF4E0;
  M2C_FIELD(arg0,s32 *,0)=0x44414544;
  }
@@ -10771,6 +10772,7 @@ extern "C" void *fn_803ABA38(void *arg0, s32 arg1) {
  return arg0;
 }
 #pragma cplusplus reset
+#pragma global_optimizer reset
 
 #pragma push
 #pragma dont_inline on
