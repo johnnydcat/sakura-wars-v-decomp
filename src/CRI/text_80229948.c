@@ -68,6 +68,12 @@ typedef struct { void (*func)(s32); s32 argument; } WorkerCallback80249288;
 typedef struct { s32 unk0, unk4; void (*unk8)(s32); s32 unkC; void (*unk10)(s32); s32 unk14; } Unk8022CC64;
 extern Unk8022CC64 lbl_80450DF8[1];
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC; u8 pad10[0x18]; } Unk802580C8A;
+typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x18]; void *unk2C, *unk30, *unk34, *unk38; u8 pad3C[0x14]; } Unk802580C8B;
+typedef struct { u8 pad8[8]; void *unk8, *unkC; u8 pad10[0x18]; } Unk802580C8C;
+typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8D;
+typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8E;
+typedef struct { Unk802580C8A a; Unk802580C8B b; Unk802580C8C c; Unk802580C8D d; Unk802580C8E e; } Unk802580C8;
 static inline void ReleaseSlot_8026FE60(s32 type, void *slot) {
 void *obj;
 if(type==5) {
@@ -19354,5 +19360,31 @@ void fn_80293250(void) {
     }
 }
 #pragma use_lmw_stmw on
-s32 fn_8028462C(void *arg0, s32 arg1, s32 *arg2) { return 0; }
+s32 fn_8028462C(void *arg0, s32 arg1, s32 *arg2) {
+#pragma dont_inline on
+    void *found;
+    u8 *entry;
+    s32 i;
+    s32 valid;
+    s32 flag = 0;
+    *arg2 = 0;
+    if (!((u32)(M2C_FIELD(arg0,s32 *,0)+1) > 2)) valid = 0;
+    else {
+        s32 kind = M2C_FIELD(arg0,s32 *,0xC);
+        if (kind == 0x6B || kind >= 0x6E) flag = 1;
+        valid = flag != 0;
+    }
+    if (!valid) found = NULL;
+    else {
+        found = NULL; i = 0;
+        entry = M2C_FIELD(arg0,u8 **,4)+0x180;
+        do {
+            if (fn_80282404(entry+0x18,fn_80282748(0x18,0x19)) == (u32)arg1) { found=entry; break; }
+            i++; entry+=0x40;
+        } while (i<0x1A);
+    }
+    if (!found) return 0;
+    *arg2=fn_80282404((u8 *)found+0x24,fn_80282748(0x24,0x25));
+    return 1;
+}
 #pragma use_lmw_stmw reset
