@@ -8342,7 +8342,7 @@ u8 fn_800233DC(s32 arg0) {
 #pragma push
 #pragma auto_inline off
 f32 fn_800233F0(s32 arg0) {
-    f32 fn_80381588(u8);
+    f32 fn_80381588(u32);
     extern const u8 lbl_803B7918[256];
     extern const f32 lbl_80570FDC;
     return lbl_80570FDC * fn_80381588(lbl_803B7918[(u8) arg0]);
@@ -8360,7 +8360,7 @@ void fn_8002346C(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0) {
 #pragma dont_inline on
 s32 fn_8000D7B8(s32);
 void fn_8000D82C(s32);
-f32 fn_80381588(u8);
+f32 fn_80381588(u32);
 M2C_UNK fn_8037EAF8(void *, void *, f32);
 M2C_UNK fn_80362BB0(void *);
 M2C_UNK fn_80362950(void *);
