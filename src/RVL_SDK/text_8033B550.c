@@ -35,6 +35,14 @@ u32 SCCheckStatus(void) {
 #pragma global_optimizer reset
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
+static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
+    s32 ESP_DiGetTicketView(s32, void *);
+    M2C_UNK __OSGetPlayTime(void *, s32 *, s32 *);
+    s32 ret = ESP_DiGetTicketView(0, ticket);
+    if (ret == -1017) return ret;
+    if (ret == 0) return __OSGetPlayTime(ticket, type, remain);
+    return ret;
+}
 typedef struct SCParsedItem { u8 value[8]; u8 type, arrayType; u8 pad[2]; u32 nameLength, dataLength; u8 *name, *data; u32 length; } SCParsedItem;
 static inline u64 PlayTimeTicks(u64 frequency, u64 seconds, u64 grace) {
     return frequency * (seconds + grace);
