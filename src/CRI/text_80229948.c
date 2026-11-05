@@ -15162,6 +15162,19 @@ M2C_UNK fn_80292F14(void) {
     return fn_80244D70();
 }
 
+M2C_UNK fn_80292F18(void) {
+s64 OSGetTime(void);
+u32 start;
+u32 now;
+s32 elapsed;
+start=(OSGetTime()*8)/((*(u32 *)0x800000F8 >> 2)/125000);
+do {
+now=(OSGetTime()*8)/((*(u32 *)0x800000F8 >> 2)/125000);
+elapsed=now-start;
+if(start>now) elapsed=now+(-1-start);
+}while(elapsed<=100);
+}
+
 #pragma dont_inline on
 void fn_80292FDC(void) {
 
