@@ -1546,6 +1546,7 @@ again:
 }
 #pragma use_lmw_stmw reset
 
+#pragma global_optimizer reset
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void *fn_800A5950(void *arg0,s32 arg1) {
