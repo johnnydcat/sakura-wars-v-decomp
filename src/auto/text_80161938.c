@@ -2170,7 +2170,6 @@ s32 fn_8016CFC0(void *arg0, void *arg1, s32 arg2) {
     s32 flag;
     s32 list;
     s32 node;
-    s32 next;
     s32 *saved;
 
     flag = arg2;
@@ -2183,12 +2182,11 @@ s32 fn_8016CFC0(void *arg0, void *arg1, s32 arg2) {
         goto fail;
     }
     saved = fn_800BE5A4((s32 *) node);
-    next = fn_800BE474(list, 2);
-    if (fn_8016DBA4(arg0, fn_800BE474(list, 1), next) == 0) {
+    node = fn_800BE474(list, 2);
+    if (fn_8016DBA4(arg0, fn_800BE474(list, 1), node) == 0) {
         goto fail;
     }
-    saved = fn_800BE5A4(saved);
-    node = (s32) fn_800BE5A4(saved);
+    node = (s32) fn_800BE5A4(fn_800BE5A4(saved));
     if (fn_8016DF24(arg0, node) == 0) {
         goto fail;
     }
