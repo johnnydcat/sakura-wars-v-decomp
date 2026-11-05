@@ -153,6 +153,29 @@ typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
 typedef struct CriInfo44 { s32 words[11]; } CriInfo44;
 typedef struct { u8 data[0x894]; } Unk802720B4Copy;
 typedef struct { s32 unk0; s32 unk4; } Unk8027E224Sub;
+#pragma global_optimizer off
+static inline void CriInsert445A4(s32 arg0,s32 arg1,s32 arg2) {
+void *slot,*node; s32 size; u8 *data; void *head;
+size=M2C_FIELD(arg2,s32*,4);
+if(size>0) {
+data=M2C_FIELD(arg2,u8**,0); if(data) goto insert; else return;
+insert:
+slot=(u8*)arg0+arg1*4;head=M2C_FIELD(slot,void**,0x18);
+if((s32)M2C_FIELD(arg0,u8*,5)==1 && head && data+size==M2C_FIELD(head,u8**,8)) {
+M2C_FIELD(head,u8**,8)=data;M2C_FIELD(head,s32*,12)+=M2C_FIELD(arg2,s32*,4);return;
+}
+node=M2C_FIELD(arg0,void**,0x14);
+if(!node) {if(M2C_FIELD(arg0,void(**)(s32,s32),0x28))M2C_FIELD(arg0,void(**)(s32,s32),0x28)(M2C_FIELD(arg0,s32*,0x2C),-3);}
+else {
+M2C_FIELD(arg0,void**,0x14)=M2C_FIELD(node,void**,0);
+M2C_FIELD(node,void**,0)=0;
+M2C_FIELD(node,Unk8027E224Sub*,8)=*(Unk8027E224Sub*)arg2;
+M2C_FIELD(node,void**,0)=M2C_FIELD(slot,void**,0x18);
+M2C_FIELD(slot,void**,0x18)=node;
+}
+}
+}
+#pragma global_optimizer reset
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_804761A0;
