@@ -9,10 +9,10 @@ static inline BOOL IsTypeCategory(s32 type, s32 category) {
     return fn_801CC084(type) == category;
 }
 static inline BOOL IsType74Or75(s32 type) {
-    switch (type) {
-    case 0x74:
+    if (type == 0x74) {
         return TRUE;
-    case 0x75:
+    }
+    if (type == 0x75) {
         return TRUE;
     }
     return FALSE;
@@ -22230,10 +22230,10 @@ void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
     } else if (id == 0x2722) {
         data = M2C_FIELD(lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, u8 **, 0x8C) : NULL, u8 **, 0x50);
-        v = M2C_FIELD(data, s32 *, 0xE8) != 0 ? (Vec4f *)(data + 0x100) : (Vec4f *)(data + 0x50);
+        v = (Vec4f *)fn_8012CF70_pos(data);
         d = (Vec4f *)((u8 *)arg0 + 0x8C);
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
-        v = M2C_FIELD(data, s32 *, 0xE8) != 0 ? (Vec4f *)(data + 0x110) : (Vec4f *)(data + 0x90);
+        v = (Vec4f *)fn_8012CF70_rot(data);
         d = (Vec4f *)((u8 *)arg0 + 0xAC);
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
         v = (Vec4f *)((u8 *)arg0 + 0x8C);
