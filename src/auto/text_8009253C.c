@@ -1,6 +1,12 @@
 /* Functions from 0x8009253C to 0x800954E0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Event80093760 {
+    s32 unk0, unk4;
+    void *str;
+    s32 unkC, unk10;
+} Event80093760;
+
 typedef struct Value80093760 {
     void *obj;
     union { s32 i; f32 f; } value;
@@ -335,6 +341,54 @@ void *fn_80092E20(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_80093760(void *arg0,void *arg1) {
+void *fn_803AF448(void *);
+void fn_8037D0E8(void *,s32);
+void *fn_803ACD98(void *,s8 *,s32,s32);
+s32 strlen(const char *);
+extern s8 lbl_8056F430[8];
+Value80093760 a,b;
+void *root,*node,*obj;
+s8 *str;
+s32 len,i;
+root=fn_803AF448(arg1);
+M2C_FIELD(root,s32 *,4)=1;M2C_FIELD(root,s32 *,16)=2;
+str=lbl_8056F430;
+obj=M2C_FIELD(root,void **,8);
+if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);
+if(str && *str) {
+len=strlen((char *)str);
+if(!str || len<=0) obj=NULL;
+else obj=fn_803ACD98((u8 *)root+8,str,len,0);
+M2C_FIELD(root,void **,8)=obj;
+} else M2C_FIELD(root,void **,8)=NULL;
+node=fn_803AF448(root);
+a.value.i=M2C_FIELD(arg0,s32 *,0x14);a.obj=NULL;a.type=0;
+M2C_FIELD(node,s32 *,4)=0;
+M2C_FIELD(node,s32 *,16)=a.type;
+M2C_FIELD(node,s32 *,12)=a.value.i;
+obj=M2C_FIELD(node,void **,8);
+if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);
+obj=a.obj;
+if(obj) M2C_FIELD(obj,s32 *,8)++;
+M2C_FIELD(node,void **,8)=obj;
+if(&a.obj!=NULL) {obj=a.obj;if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);}
+for(i=0;i<7;i++) {
+node=fn_803AF448(root);
+b.value.f=M2C_FIELD(arg0,f32 *,0x18);b.type=1;b.obj=NULL;
+M2C_FIELD(node,s32 *,4)=0;
+M2C_FIELD(node,s32 *,16)=b.type;
+M2C_FIELD(node,s32 *,12)=b.value.i;
+obj=M2C_FIELD(node,void **,8);
+if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);
+obj=b.obj;
+if(obj) M2C_FIELD(obj,s32 *,8)++;
+M2C_FIELD(node,void **,8)=obj;
+if(&b.obj!=NULL) {obj=b.obj;if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);}
+arg0=(u8 *)arg0+4;
+}
 }
 
 void fn_80093B40(void *, void *);
