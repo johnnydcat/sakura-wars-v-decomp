@@ -4272,11 +4272,10 @@ if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
-void *blocks=(u8*)arg1+0xAC;
-void *files=(u8*)arg1+0xB0;
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,blocks,files,(void*)fn_80348F90,arg1);
-if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
+arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+if(arg0==0) return;
+M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
 a=M2C_FIELD(arg1,u32 *,0x90);
@@ -4553,14 +4552,15 @@ u64 __OSGetSystemTime(void);
 void PPCMtdec(u32);
 extern OSAlarmQueue AlarmQueue_80570700;
 
-register s64 now;
+s64 now;
+s64 period;
 AlarmLink *next;
 register AlarmLink *alarm=arg;
 
 if(M2C_FIELD(alarm,s64 *,0x18)>0) {
 now=__OSGetSystemTime();
 tick=M2C_FIELD(alarm,s64 *,0x20);
-if(M2C_FIELD(alarm,s64 *,0x20)<now) tick=M2C_FIELD(alarm,s64 *,0x20)+M2C_FIELD(alarm,s64 *,0x18)*((now-M2C_FIELD(alarm,s64 *,0x20))/M2C_FIELD(alarm,s64 *,0x18)+1);
+if(M2C_FIELD(alarm,s64 *,0x20)<now) { period=M2C_FIELD(alarm,s64 *,0x18); tick=M2C_FIELD(alarm,s64 *,0x20)+((now-M2C_FIELD(alarm,s64 *,0x20))/period+1)*period; }
 }
 alarm->handler=handler;
 alarm->fire=tick;
@@ -5805,6 +5805,30 @@ if((u16)ch) {encoding=1;font=lbl_80570738;}
 *arg2=(s32)font;
 *arg3=fn_8034F440(encoding,(u16)ch);
 return (s32)p;
+}
+
+void fn_8034BE40(void *, s32);
+void fn_80350180(void *obj, void *srcp, void *dstp) {
+    u8 *arg0 = obj;
+    u8 *src = srcp;
+    u8 *dst = dstp;
+    u8 *pal = arg0 + 0x2C;
+    s32 i;
+
+    if (*(u16 *)(arg0 + 0x18) == 0) {
+        for (i = *(s32 *)(arg0 + 0x28) / 2 - 1; i >= 0; i--) {
+            dst[i * 2] = (pal[(src[i] >> 6) & 3] & 0xF0) | (pal[(src[i] >> 4) & 3] & 0xF);
+            dst[i * 2 + 1] = (pal[(src[i] >> 2) & 3] & 0xF0) | (pal[src[i] & 3] & 0xF);
+        }
+    } else if (*(u16 *)(arg0 + 0x18) == 2) {
+        for (i = *(s32 *)(arg0 + 0x28) / 4 - 1; i >= 0; i--) {
+            dst[i * 4] = pal[(src[i] >> 6) & 3];
+            dst[i * 4 + 1] = pal[(src[i] >> 4) & 3];
+            dst[i * 4 + 2] = pal[(src[i] >> 2) & 3];
+            dst[i * 4 + 3] = pal[src[i] & 3];
+        }
+    }
+    fn_8034BE40(dst, *(s32 *)(arg0 + 0x28));
 }
 
 s32 fn_803503F0(void *arg0) {
@@ -8950,6 +8974,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     char *name;
     s32 ok;
 
+    entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
     lbl_80570814 = 0x25;
     end = arg0 + arg1 - 4;
@@ -8965,7 +8990,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         ok = 0;
     } else {
         ok = 1;
-        count = *(u16 *)(arg0 + 4);
+        count = (arg0[4] << 8) | arg0[5];
     }
     if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
@@ -8975,7 +9000,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     while (i < count) {
         if (offset > arg1) goto fail;
         if ((u32)((u8 *)p - arg0) > arg1) goto fail;
-        if (*p != offset) goto fail;
+        if (offset != *p) goto fail;
         if (fn_80357C40(arg0 + offset, (u8 *)&item) == 0) goto fail;
         p++;
         i++;
@@ -8991,7 +9016,6 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         memset(itemEnd, 0, 0x48);
     }
     end -= 2;
-    entry = lbl_80435628;
     endEntry = entry + lbl_80570814 * 8;
     while (entry < endEntry) {
         name = M2C_FIELD(entry, char **, 0);
@@ -9320,6 +9344,7 @@ u8 *ctrl=(u8*)Control_804EF140;
 u8 *end;
 void (*callback)(s32);
 s32 level;
+void (*operation)(s32,void*);
 u8 status;
 s32 dirty;u32 zero;
 level=OSDisableInterrupts();
@@ -9340,8 +9365,9 @@ return;
 lbl_8057081D=0;
 memcpy(base+0x41A0,base+0x1A0,0x4000);
 OSRestoreInterrupts(level);
+operation=fn_803589D0;
 M2C_FIELD(ctrl,u8*,0x158)=0;
-if(fn_80348D20((s32)ConfFileName_803D86F0,(s32)(ctrl+0x150),(s32)fn_803589D0,ctrl+0x94)!=0){
+if(fn_80348D20((s32)ConfFileName_803D86F0,(s32)(ctrl+0x150),(s32)operation,ctrl+0x94)!=0){
 end=(u8*)Control_804EF140;
 M2C_FIELD(end,s32*,0x188)=2;
 if(M2C_FIELD(end,u8*,0x159)){
