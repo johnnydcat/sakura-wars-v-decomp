@@ -106,6 +106,8 @@ static inline void *Mgr_get(void) {
     return lbl_8056FF88;
 }
 
+static inline void *Mgr_get80(void) { if (Mgr_get()) return M2C_FIELD(Mgr_get(),void**,0x80); return NULL; }
+static inline void *Mgr_get88(void) { if (Mgr_get()) return M2C_FIELD(Mgr_get(),void**,0x88); return NULL; }
 static inline void *Mgr_getSub2(void) {
     if (Mgr_get() != NULL) {
         return M2C_FIELD(Mgr_get(), void **, 0x90);
