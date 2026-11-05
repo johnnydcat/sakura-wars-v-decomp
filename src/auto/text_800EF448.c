@@ -6409,7 +6409,7 @@ s32 fn_800FC034(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
         return var_r3;
     default:
-        return 0;
+        break;
     }
     return 0;
 }
