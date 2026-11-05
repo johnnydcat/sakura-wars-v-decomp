@@ -9416,6 +9416,8 @@ M2C_UNK fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void
 #pragma use_lmw_stmw reset
 }
 
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 void fn_803A2EE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A288C();
