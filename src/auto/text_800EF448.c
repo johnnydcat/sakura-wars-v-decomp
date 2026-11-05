@@ -21811,9 +21811,9 @@ void fn_8013DE48(s32 arg0) {
     fn_8013DD60(arg0 - 0x34);
 }
 
-void fn_8013DE50(s32 arg0) {
-    M2C_UNK fn_8013DBF8(s32);
-    fn_8013DBF8(arg0 - 0x34);
+void fn_8013DE50(s32 arg0, s32 arg1) {
+    void fn_8013DBF8(void *, s32);
+    fn_8013DBF8((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_8013DE58(s32 arg0) {
