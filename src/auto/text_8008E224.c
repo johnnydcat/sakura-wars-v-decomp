@@ -202,7 +202,10 @@ sp8=0; fn_8009429C(arg0,&sp8);
 break;
 }
 }
-#pragma fp_contract reset
+#pragma fp_contract off
+#pragma push
+#pragma global_optimizer off
+#pragma fp_contract off
 void fn_8008E838(void *arg0) {
 M2C_UNK fn_80011F1C(s32,f32);
 void fn_8009429C(void *,s32 *);
@@ -211,7 +214,7 @@ M2C_UNK fn_8037D0E8(void *,s32);
 extern const f32 lbl_80571A00,lbl_80571A04;
 extern u8 lbl_8043B210[];
 s32 temp[5],zero0,zero2;
-f32 duration,current,target,elapsed;
+f32 duration,current,elapsed,target,delta;
 s32 state,done;
 void *str;
 state=M2C_FIELD(arg0,s32*,0x58);
@@ -236,10 +239,11 @@ if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
 }
 if(duration<lbl_80571A00) duration=lbl_80571A00;
 done=0;
-elapsed=M2C_FIELD(arg0,f32*,0x94)+(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);
-M2C_FIELD(arg0,f32*,0x94)=elapsed;
 target=M2C_FIELD(arg0,f32*,0x38);
 current=M2C_FIELD(arg0,f32*,0x9C);
+delta=(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);
+elapsed=M2C_FIELD(arg0,f32*,0x94)+delta;
+M2C_FIELD(arg0,f32*,0x94)=elapsed;
 if(target>current) {
 current+=elapsed/duration;
 if(current>=target) {current=target; done=1;}
@@ -255,7 +259,7 @@ M2C_FIELD(arg0,f32*,0x9C)=M2C_FIELD(arg0,f32*,0x38);
 zero2=0; fn_8009429C(arg0,&zero2);
 }
 }
-
+#pragma pop
 void fn_8008EA48(void *arg0) {
 s32 fn_80011DF4(s32,s32,s32,s32);
 s32 fn_80011F10(s32);
