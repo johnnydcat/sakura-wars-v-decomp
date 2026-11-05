@@ -13776,6 +13776,8 @@ void fn_800488C8(void *arg0) {
     }
 }
 
+#pragma dont_inline off
+
 s32 fn_80048934(void *arg0, f32 farg0) {
     extern const f32 lbl_805713E8;
     extern const f32 lbl_805713EC;
