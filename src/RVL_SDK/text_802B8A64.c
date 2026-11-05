@@ -979,18 +979,18 @@ s32 fn_802BECB0(void) {
     u8 *p = buf;
     s32 n;
     u32 crc;
-    buf[0] = v[0] >> 8; buf[1] = v[0];
-    buf[2] = v[3] >> 8; buf[3] = v[3];
-    buf[4] = v[6] >> 8; buf[5] = v[6];
-    buf[6] = v[9] >> 8; buf[7] = v[9];
-    buf[8] = v[1] >> 8; buf[9] = v[1];
-    buf[10] = v[4] >> 8; buf[11] = v[4];
-    buf[12] = v[7] >> 8; buf[13] = v[7];
-    buf[14] = v[10] >> 8; buf[15] = v[10];
-    buf[16] = v[2] >> 8; buf[17] = v[2];
-    buf[18] = v[5] >> 8; buf[19] = v[5];
-    buf[20] = v[8] >> 8; buf[21] = v[8];
-    buf[22] = v[11] >> 8; buf[23] = v[11];
+    buf[0] = (v[0] >> 8) & 0xFF; buf[1] = v[0] & 0xFF;
+    buf[2] = (v[3] >> 8) & 0xFF; buf[3] = v[3] & 0xFF;
+    buf[4] = (v[6] >> 8) & 0xFF; buf[5] = v[6] & 0xFF;
+    buf[6] = (v[9] >> 8) & 0xFF; buf[7] = v[9] & 0xFF;
+    buf[8] = (v[1] >> 8) & 0xFF; buf[9] = v[1] & 0xFF;
+    buf[10] = (v[4] >> 8) & 0xFF; buf[11] = v[4] & 0xFF;
+    buf[12] = (v[7] >> 8) & 0xFF; buf[13] = v[7] & 0xFF;
+    buf[14] = (v[10] >> 8) & 0xFF; buf[15] = v[10] & 0xFF;
+    buf[16] = (v[2] >> 8) & 0xFF; buf[17] = v[2] & 0xFF;
+    buf[18] = (v[5] >> 8) & 0xFF; buf[19] = v[5] & 0xFF;
+    buf[20] = (v[8] >> 8) & 0xFF; buf[21] = v[8] & 0xFF;
+    buf[22] = (v[11] >> 8) & 0xFF; buf[23] = v[11] & 0xFF;
     buf[24] = e[0];
     buf[25] = e[1];
     buf[26] = e[2];
@@ -1172,18 +1172,17 @@ u32 fn_802BF4D0(void *arg0, f64 *arg1, u32 arg2) {
 extern s32 lbl_80570310,lbl_80570328;
 extern u8 lbl_804A6B78[],lbl_804A6BA8[];
 extern const f64 lbl_80575270,lbl_805752A0;
-s32 index; u16 *table; f64 *coef; s32 sum; s32 i; u16 raw; f64 value, scale, offset;
+u16 *table; f64 *coef; s32 index; f64 *segment; s32 sum; s32 i; s32 channel; u16 raw; f64 value, scale, offset, adjusted;
 if(!lbl_80570310) return -2;
 if(arg2<4 || !arg0 || !arg1) return -4;
 table=(u16*)lbl_804A6B78; coef=(f64*)lbl_804A6BA8; sum=0;
-for(i=0;i<4;i++) {
+for(channel=0;channel<4;channel++) {
 raw=M2C_FIELD(arg0,u16*,0x2A); index=0;
-if(raw>table[1]) index=1;
-if(raw>table[2]) index++;
+for(index=0,i=0;i<2;i++) { if(raw>table[i+1]) index++; }
 if(index==2) index--;
-scale=coef[index]; offset=coef[index+3]; value=(f64)(u32)raw; value-=offset; value-=coef[6];
-if(lbl_80575270==scale || lbl_80575270==value) *arg1=lbl_80575270;
-else *arg1=(value/scale)/lbl_805752A0;
+segment=coef+index; scale=segment[0]; offset=segment[3]; value=(f64)(u32)raw; value-=offset; adjusted=value-coef[6];
+if(lbl_80575270==scale || lbl_80575270==adjusted) *arg1=lbl_80575270;
+else *arg1=(adjusted/scale)/lbl_805752A0;
 sum+=raw-table[0]; arg0=(u8*)arg0+2; table+=3; coef+=7; arg1++;
 }
 lbl_80570328=sum;
