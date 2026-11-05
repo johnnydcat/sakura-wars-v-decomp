@@ -720,6 +720,7 @@ void fn_80317BB0(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
     M2C_FIELD(arg0, f32 *, 0xC) = v;
 }
 
+#pragma dont_inline on
 void fn_80317BF0(void *arg0) {
     f32 var_f0;
 
@@ -730,6 +731,7 @@ void fn_80317BF0(void *arg0) {
     }
     M2C_FIELD(arg0, f32 *, 0xC) = var_f0;
 }
+#pragma dont_inline reset
 
 #pragma dont_inline reset
 void fn_80317C10(void *arg0) {
@@ -1605,7 +1607,7 @@ void fn_80319E80(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x43) = 0;
 }
 
-M2C_UNK fn_80319E90(s32 arg0) {
+void fn_80319E90(s32 arg0) {
 extern u8 lbl_804E7278[];
 s32 fn_8031AB50(s32, s32);
 u64 OSGetTime();
@@ -2073,15 +2075,13 @@ s32 fn_8031ADD0(void) {
  void fn_8033B340(void*);void fn_8033B3E0(void*,s32);
  s32 fn_8033B530(void*);s32 fn_80351040(void*,u32*,s32);
  extern void *lbl_804E7350[];
- void *list; HBMVoice *next,*obj;
- HBMVoice *obj2,*next2;void *list2;
  u32 zero=0; u32 msg=zero;
  for(;;) {
  fn_80351040((u8*)lbl_804E7350[0]+0x14680,&msg,1);
  if(msg==1) {
  fn_8033B120();fn_803396D0();fn_80338960();
  if(lbl_804E7350[0]) {
- {
+ {void *list; HBMVoice *next,*obj;
  obj=M2C_FIELD(lbl_804E7350[0],HBMVoice**,0x14334);
  while(obj) {
  next=obj->next;
@@ -2100,20 +2100,20 @@ s32 fn_8031ADD0(void) {
  obj=next;
  }
  }
- {
+ {HBMVoice *obj2,*next2;
  obj2=M2C_FIELD(lbl_804E7350[0],HBMVoice**,0x1433C);
  while(obj2) {
  next2=obj2->next;
  if(obj2->active && fn_8033B530(obj2)==0 && M2C_FIELD(obj2,s32*,0x418)==0) {
- s32 type=obj2->type; HBMVoice *p;
- if(type==4||type==23||type==25)list2=(u8*)lbl_804E7350[0]+0x1433C;
- else list2=(u8*)lbl_804E7350[0]+0x14334;
+ void *list; s32 type=obj2->type; HBMVoice *p;
+ if(type==4||type==23||type==25)list=(u8*)lbl_804E7350[0]+0x1433C;
+ else list=(u8*)lbl_804E7350[0]+0x14334;
  fn_8033B3E0(obj2,0);fn_8033B340(obj2);
  obj2->active=zero;
  p=obj2->prev;
- if(!p)M2C_FIELD(list2,void**,0)=obj2->next;else p->next=obj2->next;
+ if(!p)M2C_FIELD(list,void**,0)=obj2->next;else p->next=obj2->next;
  p=obj2->next;
- if(!p)M2C_FIELD(list2,void**,4)=obj2->prev;else p->prev=obj2->prev;
+ if(!p)M2C_FIELD(list,void**,4)=obj2->prev;else p->prev=obj2->prev;
  obj2->next=(HBMVoice*)zero;obj2->prev=(HBMVoice*)zero;
  }
  obj2=next2;
@@ -2792,6 +2792,46 @@ cb=M2C_FIELD(M2C_FIELD(arg0,void**,4),void(**)(s32,s32),0x14);
 if(cb) cb(1,0);
 ((void(*)(u8))fn_8031B6E0)(fn_80358E70());
 M2C_FIELD(arg0,u8*,0x97)=1;
+}
+
+void fn_8031D380(void *arg0, s32 *arg1) {
+    extern void *lbl_80422FB8;
+    extern const s32 lbl_803D8110[];
+    extern void *lbl_80423A50[];
+    s32 i, j, k;
+    void *p;
+
+    for (i = 0; i < 4; i++) {
+        if (arg1[i * 4] != 0) {
+            if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x20) == 0) {
+                p = CallBinder13(M2C_FIELD(M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x23C), void **, 0x10), lbl_80422FB8, 1);
+                M2C_FIELD(p, HBMPaneVisibility *, 0xCF).visible = 1;
+            }
+            k = FindHBMEntry(lbl_803D8110, i + 0x1F, 0x11);
+            p = M2C_FIELD((u8 *) arg0 + k * 4, void **, 0x2F0);
+            fn_80317BF0(p);
+            M2C_FIELD(p, s32 *, 0x14) = 1;
+            M2C_FIELD((u8 *) arg0 + i, u8 *, 0x80) = 1;
+            fn_8031A190(M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x2AC), (s32) ((u8 *) arg0 + 0x1AC + i * 0x18));
+        } else {
+            if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x20) == 0) {
+                p = CallBinder13(M2C_FIELD(M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x23C), void **, 0x10), lbl_80422FB8, 1);
+                M2C_FIELD(p, HBMPaneVisibility *, 0xCF).visible = 0;
+            }
+            k = FindHBMEntry(lbl_803D8110, i + 0x1F, 0x10);
+            p = M2C_FIELD((u8 *) arg0 + k * 4, void **, 0x2F0);
+            fn_80317BF0(p);
+            M2C_FIELD(p, s32 *, 0x14) = 1;
+            M2C_FIELD((u8 *) arg0 + i, u8 *, 0x80) = 0;
+        }
+    }
+    for (j = 0; j < 4; j++) {
+        for (k = 0; k < 4; k++) {
+            p = CallBinder13(M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10), lbl_80423A50[j * 4 + k], 1);
+            M2C_FIELD(p, HBMPaneVisibility *, 0xCF).visible = 0;
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
 }
 
 #pragma dont_inline on
