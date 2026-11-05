@@ -15449,7 +15449,7 @@ extern "C" void fn_800E1084(void *arg0) {
     }
 }
 
-void fn_800E1464(s32 arg0,s32 arg1) {
+extern "C" void fn_800E1464(s32 arg0,s32 arg1) {
 M2C_UNK strcpy(s32,s32);
 M2C_UNK fn_8021C4B8(s32,void *);
 u8 SCGetLanguage(void);
