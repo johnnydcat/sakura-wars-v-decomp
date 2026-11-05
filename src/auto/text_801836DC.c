@@ -5,6 +5,7 @@ M2C_UNK fn_801751E8(void *);
 #pragma cplusplus on
 extern "C" void fn_8019AA40(void *, s32);
 extern "C" s32 fn_8019A894(void *);
+extern "C" s32 fn_801B3688(const void *, s32);
 #pragma cplusplus reset
 static inline void SoundRequest_Clear(void *p) { M2C_UNK fn_802A6B00(void *); if (p) fn_802A6B00(p); }
 static inline s32 SoundRequest_Type(void *p, s32 id, s32 kind) { s32 fn_801A1444(void *,s32); if(kind>=0) return kind; return fn_801A1444(p,id); }
