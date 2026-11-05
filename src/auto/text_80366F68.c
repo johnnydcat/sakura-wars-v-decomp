@@ -4972,23 +4972,29 @@ void *fn_8037343C(void *arg) {
     extern PendingEntry lbl_8050D938[0x200];
     extern s32 lbl_80570A50;
     s32 i;
+    PendingEntry *q;
+    PendingEntry *p;
 
     while (lbl_80570A50 == 0) {
+        p = lbl_8050D938;
+        q = p;
         for (i = 0; i < 0x200; i++) {
-            switch (lbl_8050D938[i].active) {
+            switch (p->active) {
             case 1:
-                if (fn_8035F774(&lbl_8050D938[i].a) != 0) {
-                    *(s32 *)(lbl_8050D938[i].a + 0x90) = 1;
-                    lbl_8050D938[i].active = 0;
+                if (fn_8035F774(&q->a) != 0) {
+                    *(s32 *)(p->a + 0x90) = 1;
+                    p->active = 0;
                 }
                 break;
             case 2:
-                if (fn_80375028(&lbl_8050D938[i].c) != 0) {
-                    *(s32 *)(lbl_8050D938[i].c + 0xE4) = 1;
-                    lbl_8050D938[i].active = 0;
+                if (fn_80375028(&q->c) != 0) {
+                    *(s32 *)(p->c + 0xE4) = 1;
+                    p->active = 0;
                 }
                 break;
             }
+            q++;
+            p++;
         }
         fn_80354900((s64)10 * ((*(u32 *)0x800000F8 / 4) / 1000));
     }
@@ -5899,7 +5905,7 @@ u32 v;
 sprintf(buf,lbl_803D9FB8+2,0);
 fn_80379BA0((s32)(buf+strlen((s32)buf)-9));
 v=*arg0;
-fn_80376478(buf,((v>>8)&0xff00)|(v>>24)|((v<<8)&0xff0000)|(v<<24));
+fn_80376478(buf,__rlwimi((v>>8)&0xff00,v,8,24,31)|__rlwimi((v<<8)&0xff0000,v,24,0,7));
 fn_80379BA0((s32)buf);
 fn_80379BCC(buf,arg1);
 fn_80379BA0((s32)buf);
