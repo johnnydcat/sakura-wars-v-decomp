@@ -179,7 +179,7 @@ struct VValue {
 extern "C" void fn_80013358(s32, s32);
 extern "C" void fn_80013BF8(void *, s32);
 extern "C" s32 fn_803B0F64(void);
-extern "C" M2C_UNK fn_80063770(void *);
+extern "C" void fn_80063770(void *);
 extern "C" void fn_8006905C(void *);
 extern "C" void fn_8006965C(void *);
 extern "C" s32 fn_800B4718(void *);
