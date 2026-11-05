@@ -1406,9 +1406,9 @@ void *fn_8022CBF0(s32 arg0) {
 
 #pragma use_lmw_stmw reset
 
-void fn_8022CC38(void) {
+void fn_8022CC38(s32 arg0, s32 arg1) {
     M2C_UNK DCInvalidateRange();
-    DCInvalidateRange();
+    DCInvalidateRange(arg0, arg1);
 }
 
 #pragma dont_inline on
