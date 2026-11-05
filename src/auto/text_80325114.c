@@ -386,11 +386,11 @@ Color32 out[4];
 Color32 tmp;
 Color32 src;
 s32 i;
-Color32 *dst;
 Color32 *input;
+Color32 *dst;
 out[0].word=-1; out[1].word=-1; out[2].word=-1; out[3].word=-1;
 if(colors != NULL) {
-for(i=0, dst=out, input=colors;i<4;i++,dst++,input++) {
+for(i=0, dst=out, input=colors;i<4;input++,i++,dst++) {
 src.word=input->word;
 tmp.word=src.word;
 if(alpha != 255) tmp.channel.a = (src.channel.a * (s32)alpha) / 255;
@@ -431,6 +431,7 @@ void *fn_80326030(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma global_optimizer off
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 fn_803427D0(s32,s32);
 int fn_803311B0();
@@ -450,7 +451,7 @@ M2C_FIELD(arg0,void**,0x14)=(u8*)arg0+0x10;
 M2C_FIELD(arg0,u8*,0x28)=0;
 memcpy((u8*)arg0+0x18,(u8*)arg1+8,0x10);
 entries=(u8*)arg1+0x1C;
-for(i=0,offset=0;i<M2C_FIELD(arg1,u16*,0x18);i++,offset+=0x10) {
+for(i=0,offset=0;i<M2C_FIELD(arg1,u16*,0x18);offset+=0x10,i++) {
 value=Lookup80326(arg2,(s32)(entries+offset));
 if(value!=NULL) {
 node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
@@ -463,8 +464,7 @@ fn_803311B0((u8*)arg0+0xC,&end,node);
 }
 return arg0;
 }
-
-#pragma cplusplus off
+#pragma global_optimizer reset
 void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0, s32 arg1) {
     extern u8 lbl_80423E68[];
     void fn_8000D810();
