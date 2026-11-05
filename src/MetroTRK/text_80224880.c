@@ -701,6 +701,17 @@ void TRKNubMainLoop(void)
     }
 }
 
+static inline u8 TRKReadByteAligned(u32);
+static inline void TRKWriteByteAligned(u32, u8);
+M2C_UNK fn_80224EF0(void *dest, const void *source, M2C_UNK n) {
+    u32 dst = (u32)dest;
+    u32 src = (u32)source;
+    while (n--) {
+        TRKWriteByteAligned(dst++, TRKReadByteAligned(src++));
+    }
+    return (M2C_UNK)dest;
+}
+
 s32 TRKDispatchMessage(TRKMessageBuffer *msg) {
     s32 fn_80226928(void *, u32);
     s32 fn_8022700C();
@@ -782,6 +793,36 @@ u8 *fn_802253A4(u8 *arg0) {
     return arg0;
 }
 
+#pragma use_lmw_stmw on
+void fn_8022540C(void) {
+    M2C_UNK fn_80224D90(void *, M2C_UNK);
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
+    extern u8 gTRKCPUState[1072];
+    extern s32 lbl_805700A8;
+    extern u32 lbl_8040C168[];
+    extern u8 gTRKInterruptVectorTable[];
+    u32 mask;
+    u32 *table;
+    s32 i;
+    u32 value;
+    u8 *mapped;
+
+    mask = *(u32 *) fn_802253A4((u8 *) 0x44);
+    table = lbl_8040C168;
+    i = 0;
+    do {
+        if ((mask & (1 << i)) && (i != 4)) {
+            value = *table;
+            mapped = fn_802253A4((u8 *) value);
+            fn_80224EF0((void *) mapped, gTRKInterruptVectorTable + value, 0x100);
+            fn_80224D90((void *) mapped, 0x100);
+        }
+        i++;
+        table++;
+    } while (i <= 0xE);
+}
+#pragma use_lmw_stmw reset
+
 #pragma push
 #pragma auto_inline off
 s32 TRKInitializeTarget(void) {
@@ -807,6 +848,32 @@ void TRKEXICallBack(s16 arg0, void *ctx) {
     void TRKLoadContext(void *, s32);
     OSEnableScheduler();
     TRKLoadContext(ctx, 0x500);
+}
+
+s32 InitMetroTRKCommTable(s32 arg0) {
+    M2C_UNK OSReport(const char *, ...);
+    OSReport("Devkit set to : %ld\n",arg0);
+    OSReport("MetroTRK : Sizeof Reply - %ld bytes\n",0x40);
+    TRK_Use_BBA=0;
+    if(arg0==2) return 0;
+    if(arg0==1) {
+        OSReport("MetroTRK : Set to NDEV hardware\n");
+        gDBCommTable.unk0=(void *)gdev_cc_initialize;
+        gDBCommTable.unk18[0]=(void *)gdev_cc_open;
+        gDBCommTable.unk18[1]=(void *)gdev_cc_close;
+        gDBCommTable.unk10=gdev_cc_read;
+        gDBCommTable.unk14=(s32 (*)(void *,s32))gdev_cc_write;
+        gDBCommTable.unk8=(void *)gdev_cc_shutdown;
+        gDBCommTable.unkC=gdev_cc_peek;
+        gDBCommTable.unk18[2]=(void *)gdev_cc_pre_continue;
+        gDBCommTable.unk18[3]=(void *)gdev_cc_post_stop;
+        gDBCommTable.unk4=(void (*)(void))gdev_cc_initinterrupts;
+        return 0;
+    }
+    OSReport("MetroTRK : Set to UNKNOWN hardware. (%ld)\n",arg0);
+    OSReport("MetroTRK : Invalid hardware ID passed from OS\n");
+    OSReport("MetroTRK : Defaulting to GDEV Hardware\n");
+    return 1;
 }
 
 #pragma dont_inline off
@@ -1960,6 +2027,38 @@ void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
     ((void (*)(s32)) fn_8022811C)(msr);
 }
 
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+s32 fn_802282E8(s32 *buffer, s32 addr, s32 *size, M2C_UNK unused, M2C_UNK read) {
+extern u8 gTRKExceptionStatus_8040C3D0[16];
+extern u8 gTRKCPUState[1072];
+M2C_UNK fn_80224D90(void *, M2C_UNK);
+TRKExcStatus saved;
+s32 err;
+u8 *translated;
+s32 msr, targetMsr;
+saved = *(TRKExcStatus *)gTRKExceptionStatus_8040C3D0;
+gTRKExceptionStatus_8040C3D0[13] = 0;
+translated = fn_802253A4((u8 *)addr);
+err = fn_80228124(translated, *size, read == 0);
+if (err) *size = 0;
+else {
+msr = fn_80228114();
+targetMsr = msr | (M2C_FIELD(gTRKCPUState,u32*,0x1F8) & 0x10);
+if(read) fn_8022821C((u32)buffer,(u32)translated,*size,msr,targetMsr);
+else {
+fn_8022821C((u32)translated,(u32)buffer,*size,targetMsr,msr);
+fn_80224D90(translated,*size);
+if((u32)addr != (u32)translated) fn_80224D90((void*)addr,*size);
+}
+}
+if(gTRKExceptionStatus_8040C3D0[13]) { *size=0; err=0x702; }
+*(TRKExcStatus *)gTRKExceptionStatus_8040C3D0 = saved;
+return err;
+}
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+
 s32 fn_80228438(u32 first, u32 last, TRKBufferBody *buffer, u32 *size, s32 read) {
     typedef struct { u32 a, b, c, d; } ExcStatus;
     extern u8 gTRKExceptionStatus_8040C3D0[16];
@@ -2103,19 +2202,8 @@ extern u8 gTRKCPUState[1072];
 M2C_UNK TRKTargetSetStopped(s32);
 s32 stop;
 if(M2C_FIELD(lbl_8044DF58,s32*,0)) {
-stop=1;
-M2C_FIELD(gTRKCPUState,u32*,0x1f8)=(M2C_FIELD(gTRKCPUState,u32*,0x1f8)&~0x400)|0x8000;
-if(M2C_FIELD(lbl_8044DF58,s32*,0) && (u16)M2C_FIELD(gTRKCPUState,u32*,0x2f8)==0xd00){
-switch(M2C_FIELD(lbl_8044DF58,s32*,4)){
-case 0:
-if(M2C_FIELD(lbl_8044DF58,s32*,8)!=0) stop=0;
-break;
-case 1:
-if(M2C_FIELD(gTRKCPUState,u32*,0x80)>=M2C_FIELD(lbl_8044DF58,u32*,0xc) &&
-M2C_FIELD(gTRKCPUState,u32*,0x80)<=M2C_FIELD(lbl_8044DF58,u32*,0x10)) stop=0;
-break;
-}
-}
+TRKDisableTrace803();
+stop=TRKStepFinished803();
 if(stop) M2C_FIELD(lbl_8044DF58,s32*,0)=0;
 else {
 TRKEnableTrace();
