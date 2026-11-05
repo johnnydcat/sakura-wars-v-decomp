@@ -1,5 +1,60 @@
 /* Functions from 0x8017EEB0 to 0x80183204, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct VActor8018119C {
+ u8 pad[0x10];
+ virtual void v00();
+ virtual void v01();
+ virtual void v02();
+ virtual void v03();
+ virtual void v04();
+ virtual void v05();
+ virtual void v06();
+ virtual void v07();
+ virtual void v08();
+ virtual void v09();
+ virtual void v10();
+ virtual void v11();
+ virtual void v12();
+ virtual void v13();
+ virtual void v14();
+ virtual void v15();
+ virtual void v16();
+ virtual void v17();
+ virtual void v18();
+ virtual void v19();
+ virtual void v20();
+ virtual void v21();
+ virtual void v22();
+ virtual void v23();
+ virtual void v24();
+ virtual void v25();
+ virtual void v26();
+ virtual void v27();
+ virtual void v28();
+ virtual void v29();
+ virtual void v30();
+ virtual void v31();
+ virtual void v32();
+ virtual void v33();
+ virtual void v34();
+ virtual void v35();
+ virtual void v36();
+ virtual void v37();
+ virtual void v38();
+ virtual void v39();
+ virtual void v40();
+ virtual void v41();
+ virtual void v42();
+ virtual void v43();
+ virtual void v44();
+ virtual void v45();
+ virtual void v46();
+ virtual s32 v47(s32,s32);
+};
+extern "C" static inline s32 ActorValue8018119C(void *obj,s32 a,s32 b) { return ((VActor8018119C *)obj)->v47(a,b); }
+#pragma cplusplus reset
+
 typedef struct {
     u8 pad[4];
     void *field;
@@ -545,6 +600,26 @@ M2C_FIELD(arg0,u16 *,0x2BC) |= 0x80;
 fn_8009AE54((u8*)arg0+0x29C,&b);
 if (&b.obj != NULL) { obj=b.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } } else { a.obj = NULL; a.value.i = 0; a.type = 0; a.value.i=M2C_FIELD(value,s32*,0x4C0); a.type=0;
 if (a.obj != NULL) { if (--M2C_FIELD(a.obj, s32 *, 8) == 0) fn_8037D0E8(0, 0); }
+a.obj = NULL;
+M2C_FIELD(arg0,u16 *,0x2BC) |= 0x80;
+fn_8009AE54((u8*)arg0+0x29C,&a);
+if (&a.obj != NULL) { obj=a.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } }
+}
+
+void fn_8018119C(void *arg0) {
+M2C_UNK fn_8009AE54(void *, void *);
+M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+void *fn_8019F284(void *,s32);
+extern void *lbl_8056FFBC;
+Variant b; Variant a; void *obj; s32 count; void *value;
+value=fn_8019F284((u8*)lbl_8056FFBC+0x64,GetIntValue(arg0));
+if(value == NULL) { b.obj = NULL; b.value.i = -1; b.type = 0;
+if (b.obj != NULL) { if (--M2C_FIELD(b.obj, s32 *, 8) == 0) fn_8037D0E8(0, 0); }
+b.obj = NULL;
+M2C_FIELD(arg0,u16 *,0x2BC) |= 0x80;
+fn_8009AE54((u8*)arg0+0x29C,&b);
+if (&b.obj != NULL) { obj=b.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } } else { a.obj = NULL; a.value.i = 0; a.type = 0; a.value.i=(*(s32 (**)(void *,s32,s32))(M2C_FIELD(value,u8 **,0x10)+0xC4))(value,GetIntValue((u8 *)arg0+0x14),GetIntValue((u8 *)arg0+0x28)); a.type=0;
+obj=a.obj; if (obj != NULL) { if (--M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
 a.obj = NULL;
 M2C_FIELD(arg0,u16 *,0x2BC) |= 0x80;
 fn_8009AE54((u8*)arg0+0x29C,&a);
