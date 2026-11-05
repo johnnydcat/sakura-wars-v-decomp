@@ -8380,7 +8380,7 @@ extern s32 lbl_8056FEA4;
 u32 flags; u32 i; void *p;
 flags=M2C_FIELD(arg0,u32*,4);
 if(!(flags&0x40000000) && (flags&2)) {
-flags=M2C_FIELD(arg0,u32*,4);
+flags=M2C_FIELD(arg0,s32*,4);
 M2C_FIELD(arg0,u32*,4)=flags&0xFFFFFF87;
 if(flags&0x10000000) {
 for(i=0;i<M2C_FIELD(arg0,u32*,0x78);i++) {
@@ -8396,8 +8396,6 @@ if(M2C_FIELD(p,u32*,4)==M2C_FIELD(p,u32*,8)) M2C_FIELD(p,s32*,0xC)=1;
 M2C_FIELD(arg0,f32*,0x5C)+=M2C_FIELD(arg0,f32*,0x68);
 }}
 }
-
-#pragma cplusplus reset
 
 s32 fn_800C5DE0(void *arg0, s32 arg1) {
     void *fn_8000D760(M2C_UNK);
@@ -10239,7 +10237,6 @@ void fn_800D28EC(void *arg0) {
 
 void fn_800D2C44(void *arg0) {
     M2C_UNK fn_8000B2C0(s32, s32);
-    M2C_UNK fn_800D2D08(void *);
     extern Triple lbl_803ED114;
     extern f32 lbl_8057206C;
     TaskFlags *flags;
