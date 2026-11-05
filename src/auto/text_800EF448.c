@@ -14498,7 +14498,7 @@ void fn_8012BFE0(s32 arg0) {
 }
 
 void fn_8012BFE8(s32 arg0) {
-    M2C_UNK fn_8012BE40(s32);
+    M2C_UNK fn_8012BE40();
     fn_8012BE40(arg0 - 0x34);
 }
 
