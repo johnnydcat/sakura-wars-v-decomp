@@ -362,6 +362,7 @@ void *fn_80092E20(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma function_align 4
 void fn_80092E80(s32 arg0,s32 *arg1) {
 void *fn_8037EDD0(void *,const void *,u32);
 void *fn_8037EEDC(void *,s32,u32);
@@ -400,7 +401,7 @@ fn_8037EEDC(table,(u8)(s32)M2C_FIELD(dst,f32*,0x18),256);
 break;
 }
 }
-
+#pragma function_align reset
 void fn_80093760(void *arg0,void *arg1) {
 Event80093760 *fn_803AF448(void *);
 void fn_8037D0E8(void *,s32);
