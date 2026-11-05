@@ -726,6 +726,7 @@ void IPCInterruptHandler(s32 arg0, s32 arg1) {
 #pragma dont_inline reset
 }
 
+#pragma dont_inline reset
 s32 IPCCltInit(void) {
     s32 iosCreateHeap(s32, M2C_UNK);
     void IPCiProfInit(void);
@@ -5783,6 +5784,60 @@ OSRestoreInterrupts(level);return 1;
 }
 OSRestoreInterrupts(level);return 0;
 }
+
+s32 fn_80354340(s32 arg0) {
+    void *thread=(void*)arg0;
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void *fn_803535C0(void *, s32);
+    void *SelectThread(s32);
+    extern volatile s32 RunQueueHint_8057077C;
+    s32 enabled, previous, effective;
+    void *next, *prev, *queue, *owner, *mutex, *head;
+    enabled=OSDisableInterrupts();
+    previous=M2C_FIELD(thread,s32*,0x2CC);
+    M2C_FIELD(thread,s32*,0x2CC)=previous+1;
+    if(previous==0) {
+        switch(M2C_FIELD(thread,u16*,0x2C8)) {
+        case 2: RunQueueHint_8057077C=1; M2C_FIELD(thread,u16*,0x2C8)=1; break;
+        case 1: fn_80353510(thread); break;
+        case 4:
+            next=M2C_FIELD(thread,void**,0x2E0);
+            prev=M2C_FIELD(thread,void**,0x2E4);
+            if(next==NULL) M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,4)=prev;
+            else M2C_FIELD(next,void**,0x2E4)=prev;
+            if(prev==NULL) M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,0)=next;
+            else M2C_FIELD(prev,void**,0x2E0)=next;
+            M2C_FIELD(thread,s32*,0x2D0)=32;
+            queue=M2C_FIELD(thread,void**,0x2DC);
+            prev=M2C_FIELD(queue,void**,4);
+            if(prev==NULL) M2C_FIELD(queue,void**,0)=thread;
+            else M2C_FIELD(prev,void**,0x2E0)=thread;
+            M2C_FIELD(thread,void**,0x2E4)=prev;
+            M2C_FIELD(thread,void**,0x2E0)=NULL;
+            M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,4)=thread;
+            mutex=M2C_FIELD(thread,void**,0x2F0);
+            if(mutex) {
+                owner=M2C_FIELD(mutex,void**,8);
+                do {
+                    if(M2C_FIELD(owner,s32*,0x2CC)>0) break;
+                    effective=M2C_FIELD(owner,s32*,0x2D4);
+                    for(mutex=M2C_FIELD(owner,void**,0x2F4);mutex;mutex=M2C_FIELD(mutex,void**,0x10)) {
+                        head=M2C_FIELD(mutex,void**,0);
+                        if(head && M2C_FIELD(head,s32*,0x2D0)<effective) effective=M2C_FIELD(head,s32*,0x2D0);
+                    }
+                    if(M2C_FIELD(owner,s32*,0x2D0)==effective) break;
+                    owner=fn_803535C0(owner,effective);
+                } while(owner);
+            }
+            break;
+        }
+        if(RunQueueHint_8057077C) SelectThread(0);
+    }
+    OSRestoreInterrupts(enabled);
+    return previous;
+}
+
 #pragma global_optimizer reset
 M2C_UNK OSSleepThread(void *queue) {
     extern volatile s32 RunQueueHint_8057077C;
