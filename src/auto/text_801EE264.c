@@ -2278,6 +2278,7 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
 }
 
 #pragma global_optimizer off
+#pragma dont_inline off
 void fn_801F7FE8(void *arg0){
  s32 fn_801E7ABC(s32);
  M2C_UNK fn_803A1240(f32*,f32*,s32);
@@ -2320,6 +2321,7 @@ void fn_801F7FE8(void *arg0){
  M2C_FIELD(arg0,s32*,0x6C)=M2C_FIELD(arg0,s32*,0x68);
  M2C_FIELD(arg0,s32*,0x70)=M2C_FIELD(arg0,s32*,0x68);
 }
+#pragma dont_inline reset
 #pragma global_optimizer reset
 
 void fn_801F8238(void *arg0) {
