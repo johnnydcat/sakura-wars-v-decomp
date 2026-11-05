@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+M2C_UNK fn_8039EF84(s32, s32, f32, f32);
 typedef struct { f32 x, y, z, u, v; u32 c; } Vertex8039318C;
 typedef struct { f32 x, y, z; } Vec8039318C;
 extern u8 lbl_80439F30[];
@@ -1493,7 +1494,7 @@ void fn_8038DE78(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 arg3, f32 arg4) {
+M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputCount, f32 arg4) {
  void fn_8039EBFC();
  M2C_UNK fn_8039EF84(s32,s32,f32,f32);
  void fn_8039FBA4(f32 *,f32 *);
@@ -1505,6 +1506,7 @@ M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 arg3, 
  void *data;
  void *base;
  u8 *src;
+ s32 arg3=inputCount;
  f32 *arg0;
  data=*arg2; base=*arg1;
  mat=M2C_FIELD(data,u8 **,0xC);
