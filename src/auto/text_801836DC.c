@@ -2638,6 +2638,84 @@ void fn_8018A458(void *arg0) {
     fn_801BE2D0(arg0);
 }
 
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void *lbl_8056FF88;
+extern "C" s32 lbl_8056FFD0;
+extern "C" void fn_8018A820(void *);
+extern "C" void fn_8018C740(void *, s32);
+extern "C" M2C_UNK fn_801A2748(void *);
+extern "C" M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+extern "C" void fn_800B4568(void *, u32);
+extern "C" void fn_800B469C(void *, u32);
+extern "C" M2C_UNK fn_8018A680(void *arg0) {
+    s32 value;
+    void *var_r30;
+    void *temp_r28;
+    s32 var_r29;
+    DelObj *p228;
+    DelObj4 *p234;
+    Vt10Obj *p94;
+    Vt10Actor *p64;
+
+    fn_8018A820(arg0);
+    value = (lbl_8056FF88 != NULL) ? M2C_FIELD(lbl_8056FF88, s32 *, 0xB4) : 0;
+    if (value != 0 && lbl_8056FFD0 != 0) {
+        fn_801A2748((void *) lbl_8056FFD0);
+    }
+    switch (M2C_FIELD(arg0, s32 *, 0x60)) {
+    case 2:
+        fn_8018C740(arg0, 0);
+        break;
+    case 5:
+        fn_8018C740(arg0, 1);
+        break;
+    case 8:
+        fn_8018C740(arg0, 2);
+        break;
+    }
+    var_r30 = arg0;
+    var_r29 = 0;
+    do {
+        temp_r28 = M2C_FIELD(var_r30, void **, 0x88);
+        if (temp_r28 != NULL) {
+            if (M2C_FIELD(temp_r28, void **, 0x21C) != NULL) {
+                fn_800B4568(M2C_FIELD(temp_r28, void **, 0x21C), 3);
+                fn_800B469C(M2C_FIELD(temp_r28, void **, 0x21C), 3);
+            }
+            p228 = M2C_FIELD(temp_r28, DelObj **, 0x228);
+            if (p228 != NULL) {
+                delete p228;
+                M2C_FIELD(temp_r28, void **, 0x228) = NULL;
+            }
+            p234 = M2C_FIELD(temp_r28, DelObj4 **, 0x234);
+            if (p234 != NULL) {
+                delete p234;
+                M2C_FIELD(temp_r28, void **, 0x234) = NULL;
+            }
+            if (M2C_FIELD(var_r30, void **, 0x7C) != NULL) {
+                fn_8037D0E8(M2C_FIELD(var_r30, void **, 0x7C), 0);
+                M2C_FIELD(var_r30, void **, 0x7C) = NULL;
+            }
+            p94 = M2C_FIELD(var_r30, Vt10Obj **, 0x94);
+            if (p94 != NULL) {
+                p94->v03();
+                M2C_FIELD(var_r30, void **, 0x94) = NULL;
+            }
+            M2C_FIELD(var_r30, void **, 0x88) = NULL;
+        }
+        var_r29++;
+        var_r30 = (u8 *) var_r30 + 4;
+    } while (var_r29 < 3);
+    p64 = M2C_FIELD(arg0, Vt10Actor **, 0x64);
+    if (p64 != NULL) {
+        p64->v0B();
+        M2C_FIELD(arg0, void **, 0x64) = NULL;
+    }
+}
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
 void fn_8018A820(void *arg0) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
     s32 temp_r31;
