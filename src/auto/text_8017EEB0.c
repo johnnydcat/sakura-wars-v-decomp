@@ -736,6 +736,7 @@ void fn_80181490(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 void fn_8018191C(void *arg0) {
  M2C_UNK fn_8009AE54(void *, void *);
  M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -781,6 +782,7 @@ void fn_8018191C(void *arg0) {
  fn_8009AE54((u8*)arg0+0x29C,&v);
  if(&v.obj!=NULL){obj=v.obj;if(obj){ref=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=ref;if(ref==0)fn_8037D0E8(obj,0);}}
 }
+#pragma global_optimizer reset
 
 void fn_80181B48(void *arg0) {
     M2C_UNK fn_8009AE54(void *, void *);
