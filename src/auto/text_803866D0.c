@@ -1094,7 +1094,7 @@ void fn_8038BBFC(void *arg0) {
         *(volatile f32 *)0xCC008000 = x1;
         *(volatile f32 *)0xCC008000 = y1;
         *(volatile f32 *)0xCC008000 = z1;
-        *(volatile u32 *)0xCC008000 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC) + idx * 4, u32 *, 0);
+        *(volatile u32 *)0xCC008000 = ((u32 *) M2C_FIELD(arg0, u8 **, 0xC))[idx];
         if (uv != NULL) {
             u = ((f32 *) uv)[idx * 2];
             t = ((f32 *) uv)[idx * 2 + 1];
@@ -4153,7 +4153,6 @@ M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
         arg1 += 0x40;
     }
 }
-#pragma scheduling reset
 
 void fn_8039759C(void *arg0, const f32 *arg1) {
     void fn_8039EB40(void *arg0, const void *arg1);
@@ -10046,6 +10045,7 @@ Color4f color;
 u32 x;
 u32 *p;
 s32 i;
+f32 a,r,g,b;
 if(arg0 && arg1 && arg2) {
 fn_8039EBFC(t,arg1,0x30);
 p=t;
@@ -10055,7 +10055,8 @@ M2C_FIELD(arg0,f32*,4)=*(f32*)&t[1];
 M2C_FIELD(arg0,f32*,8)=*(f32*)&t[2];
 fn_803A5810(arg0+0x10);
 fn_803A5824((void*)arg0,fn_803A326C((void*)arg2));
-color.a=*(f32*)&t[7]; color.r=*(f32*)&t[4]; color.g=*(f32*)&t[5]; color.b=*(f32*)&t[6];
+a=*(f32*)&t[7]; g=*(f32*)&t[5]; r=*(f32*)&t[4]; b=*(f32*)&t[6];
+color.a=a; color.r=r; color.g=g; color.b=b;
 M2C_FIELD(arg0,u32*,0x38)=((((s32)(lbl_80575C38*color.g)<<8)&0xFF00) | (u8)(s32)(lbl_80575C38*color.r)) | (((s32)(lbl_80575C38*color.a)<<24) | (((s32)(lbl_80575C38*color.b)&255)<<16));
 fn_803A580C(arg0);
 fn_803A57F4(arg0);
@@ -13029,7 +13030,7 @@ end:
 }
 
 #pragma use_lmw_stmw on
-s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
+s32 fn_803AE348(StringBucketTable *arg0, s32 arg1) {
     void *fn_8000D7B8(u32);
     void fn_8000D82C(void *);
     M2C_UNK fn_8037EDD0();
@@ -13042,10 +13043,9 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
     u8 **table;
     u8 *node;
     u8 *src;
-    u8 *header;
     offset=(s32 *)(arg1+4);
     *(s32 *)arg1=arg0->count;
-    out=arg1+arg0->count*4+4;
+    out=(u8 *)(arg1+arg0->count*4+4);
     table=fn_8000D7B8(arg0->count*4);
     for(i=0;i<64;i++) {
         node=arg0->buckets[i];
@@ -13055,10 +13055,10 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
         }
     }
     for(i=0;i<arg0->count;i++) {
-        *offset=out-arg1;
+        *offset=(s32)out-arg1;
         node=table[i];
-        header=*(u8 **)node;
-        src=header ? header+12 : lbl_8056FC10;
+        src=*(u8 **)node;
+        src=src ? src+12 : lbl_8056FC10;
         node=(u8 *)*(s32 *)node;
         length=node ? M2C_FIELD(node,s32 *,4) : 0;
         fn_8037EDD0(out,src,length+1);
@@ -13066,7 +13066,7 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
         out=out+length+1;
     }
     fn_8000D82C(table);
-    return out-arg1;
+    return (s32)out-arg1;
 }
 #pragma use_lmw_stmw reset
 
