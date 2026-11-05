@@ -1,6 +1,15 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    u32 magic, flags;
+    u8 pad8[0x18];
+    void *buffer;
+    s32 size;
+    void *child;
+    s32 timer, heap;
+} Load70814;
+
 void fn_8039289C(s32, s32, s32);
 
 static inline s32 EntryOwned(void *entry) {
@@ -4978,14 +4987,15 @@ void *fn_8037343C(void *arg) {
     void *fn_80375028(s32 *);
     extern PendingEntry lbl_8050D938[0x200];
     extern s32 lbl_80570A50;
-    s32 i;
-    PendingEntry *q;
     PendingEntry *p;
+    PendingEntry *q;
+    s32 i;
 
-    while (lbl_80570A50 == 0) {
+    while (lbl_80570A50 != 0) {
         p = lbl_8050D938;
+        i = 0;
         q = p;
-        for (i = 0; i < 0x200; i++) {
+        for (; i < 0x200; i++) {
             switch (p->active) {
             case 1:
                 if (fn_8035F774(&q->a) != 0) {
@@ -6049,7 +6059,7 @@ f32 fn_80377790(void *a,void *b,f32 *arg2) {
  y=arg0[1]-arg1[1]; x=arg0[0]-arg1[0]; z=arg0[2]-arg1[2];
  delta[1]=y; delta[0]=x; delta[2]=z;
  delta[3]=lbl_805757B4;
- len=delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
+ len=z*z+(x*x+y*y);
  fn_803A1100(dir,arg1+4);
  dot=fn_803A10FC(delta,dir);
  result=len-(f32)(dot*dot);
