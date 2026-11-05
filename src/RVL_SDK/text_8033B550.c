@@ -159,18 +159,7 @@ typedef struct SCControl {
     s32 unk174[2];
     s32 unk17C[5];
 } SCControl;
-static inline void SCFinishReload(u8 status) {
-extern M2C_UNK Control_804EF140[100];
-extern u8 BgJobStatus_80570808;
-SCControl *ctrl;
-*(u8 *)0x800038FF=0;
-ctrl=(SCControl *)Control_804EF140;
-if (M2C_FIELD(ctrl,void **,0x15C)) {
-((void (*)(s32))M2C_FIELD(ctrl,void **,0x15C))(ctrl->unk160);
-M2C_FIELD(ctrl,void **,0x15C)=0;
-}
-BgJobStatus_80570808=status;
-}
+
 typedef struct {
     void *head;
     void *tail;
@@ -4110,33 +4099,33 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     u32 strlen(const char *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     u8 *base;
-    u8 *top;
+    s32 *paths;
     u8 *s;
-    s32 i;
+    u8 *top;
     s32 n;
     u32 j;
     s32 *dst;
 
     base = (u8 *)arg0;
+    paths = arg2;
     memset(arg0, 0, 0x2000);
     if (arg1 == 0) {
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        M2C_FIELD(base, s32 *, 8) = 0;
     } else {
         n = arg1;
         top = base + 0x2000;
-        i = n;
-        while (--i >= 0) {
-            s = (u8 *)arg2[i];
+        while (--arg1 >= 0) {
+            s = (u8 *)paths[arg1];
             top -= strlen((char *)s) + 1;
             strcpy((char *)top, (char *)s);
-            arg2[i] = (s32)(top - base);
+            paths[arg1] = (s32)(top - base);
         }
         dst = (s32 *)(base + (((u32)(top - base)) & ~3)) - (n + 1);
         for (j = 0; j < (u32)n + 1; j++) {
-            dst[j] = arg2[j];
+            dst[j] = paths[j];
         }
         dst[-1] = n;
-        M2C_FIELD(arg0, s32 *, 8) = (s32)((u8 *)dst - 4 - base);
+        M2C_FIELD(base, s32 *, 8) = (s32)((u8 *)dst - 4 - base);
     }
     return 1;
 }
