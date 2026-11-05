@@ -295,6 +295,49 @@ s32 fn_80387F88(void *arg0, s32 arg1) {
     return 1;
 }
 
+s32 fn_80387FCC(void *arg0, u8 *arg1) {
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    void fn_8039EBFC();
+    s32 fn_8039B1D0(s32 *);
+    u8 *fn_8039B1D8(u8 *);
+    void fn_80382D68(s32, s32);
+    extern f32 lbl_805758D0;
+    u8 *var_r31;
+    u32 type;
+    f32 a;
+    f32 aa;
+    f32 bb;
+    f32 b;
+
+    fn_8039EBF0((M2C_UNK) arg0, 0x50);
+    M2C_FIELD(arg0, void **, 0x50) = NULL;
+    if (fn_8039B1D0((s32 *) arg1) == 0x484C4954) {
+        var_r31 = fn_8039B1D8(arg1);
+        if (fn_8039B1D0((s32 *) var_r31) == 0x4B464C49) {
+            fn_8039EBFC(arg0, fn_8039B1D8(var_r31), 0x50);
+            type = M2C_FIELD(arg0, u32 *, 0xC) & 0xFF;
+            if (type == 1) {
+                M2C_FIELD(arg0, f32 *, 0) = -M2C_FIELD(arg0, f32 *, 0);
+                M2C_FIELD(arg0, f32 *, 4) = -M2C_FIELD(arg0, f32 *, 4);
+                M2C_FIELD(arg0, f32 *, 8) = -M2C_FIELD(arg0, f32 *, 8);
+            } else if (type == 2 || type == 0x12) {
+                a = M2C_FIELD(arg0, f32 *, 0x20);
+                b = M2C_FIELD(arg0, f32 *, 0x24);
+                aa = a * a;
+                bb = b * b;
+                M2C_FIELD(arg0, f32 *, 0x28) = aa;
+                M2C_FIELD(arg0, f32 *, 0x20) = lbl_805758D0 / a;
+                M2C_FIELD(arg0, f32 *, 0x24) = lbl_805758D0 / b;
+                M2C_FIELD(arg0, f32 *, 0x2C) = bb;
+            }
+            M2C_FIELD(arg0, void **, 0x50) = arg1;
+            return 1;
+        }
+    }
+    fn_80382D68(3, 0xC);
+    return 0;
+}
+
 void fn_803880F0(void) {
 
 }
@@ -876,7 +919,7 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
 }
 
 #pragma use_lmw_stmw on
-void fn_8038C190(void *arg0, void *arg1, s32 arg2, u32 arg3) {
+void fn_8038C190(void *arg0, void *arg1, s32 arg2) {
 M2C_UNK fn_80393AFC(s32);
 s32 fn_80389E04(s32,s32,const u8*,void*);
 M2C_UNK fn_8038BE18(s32,s32,s32,s32);
@@ -4026,24 +4069,28 @@ base=0;
 for(y=0;y<height;y+=64) {
 row=base;
 for(a=0;a<64;a+=16) {
+b=0;
 offset=0;
-for(b=0;b<8;b++) {
+do {
 col=row+offset;
-for(x=0;x<width;x+=64) {
+for(x=0;x<width;) {
 pos=col;
 for(c=0;c<64;c+=8) {
 table=lbl_803DB770;
-for(d=0;d<16;d++) {
+for(d=0;d<16;) {
 callback(arg0,pos+*table,arg1,index);
+d++;
 table++;
 index++;
 }
 pos+=width*8;
 }
+x+=64;
 col+=64;
 }
+b++;
 offset+=width;
-}
+} while(b<8);
 row+=16;
 }
 base+=width*64;
