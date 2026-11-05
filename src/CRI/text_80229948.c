@@ -16399,6 +16399,42 @@ s32 fn_80283C64(void *arg0,s32 arg1,s32 *arg2) {
     *arg2=fn_80282404((void *)(found+0x1C),fn_80282748(0x1C,0x20));
     return 1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80284214(void *arg0, s32 arg1, s32 *arg2) {
+    s32 ok=0;
+    s32 status;
+    s32 valid;
+    u8 *found;
+    u8 *entry;
+    s32 i;
+    *arg2=0;
+    status=M2C_FIELD(arg0,s32*,0)+1;
+    if (((u32)status << __cntlzw(status ^ 2)) >> 31) {
+        status=M2C_FIELD(arg0,s32*,0xC);
+        if (status==0x6B || status>=0x6E) ok=1;
+        valid=ok!=0;
+    } else valid=0;
+    if (!valid) found=0;
+    else {
+        found=0;
+        i=0;
+        entry=M2C_FIELD(arg0,u8**,4)+0x180;
+        do {
+            if(fn_80282404(entry+0x18,fn_80282748(0x18,0x19))==arg1) {
+                found=entry; break;
+            }
+            i++;
+            entry+=0x40;
+        } while(i<0x1A);
+    }
+    if (!found) return 0;
+    *arg2=fn_80282404(found+0x21,fn_80282748(0x21,0x22));
+    return 1;
+#pragma use_lmw_stmw reset
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -18562,11 +18598,11 @@ void fn_8028AE84(void *);
 void fn_802929EC(void);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern void *lbl_80570108;
-u8 *p;
 s32 i;
+u8 *p;
 void *q;
 void *obj;
-if (lbl_80570108 == NULL || M2C_FIELD(lbl_80570108, s32 *, 0) != 1) return;
+if (lbl_80570108 != NULL && M2C_FIELD(lbl_80570108, s32 *, 0) == 1) {
 fn_802929EC();
 i = 0;
 p = (u8 *)lbl_80570108 + 0x108C;
@@ -18588,6 +18624,7 @@ obj = M2C_FIELD(lbl_80570108, void **, 0x38);
 M2C_FIELD(lbl_80570108, s32 *, 0) = 0;
 memset(lbl_80570108, 0, M2C_FIELD(lbl_80570108, s32 *, 0x10));
 lbl_80570108 = NULL;
+}
 }
 
 s32 fn_8028C868(s32 arg0) {
