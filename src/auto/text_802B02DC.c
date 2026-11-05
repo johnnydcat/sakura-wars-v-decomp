@@ -128,17 +128,21 @@ s32 fn_802B03B0(const WsdReader *arg0, u8 *arg1, s32 arg2) {
     return 1;
 }
 
-s32 fn_802B04D0(WsdReader *arg0,WsdNoteInfo *arg1,s32 arg2,s32 arg3) {
+#pragma cplusplus on
+extern "C" s32 fn_802B04D0(WsdReader *arg0,WsdNoteInfo *arg1,s32 arg2,s32 arg3) {
 void *fn_802AFB70(u8,s32,void *);
 extern const f32 lbl_805751E8;
 s32 index=arg3;
+WsdReader *self=arg0;
+WsdHeader *header;
 void *a; void *b; void *c; void *d;
-a=arg0->unk4;
+a=self->unk4;
 b=(u8 *)a+arg2*8;
 c=fn_802AFB70(M2C_FIELD(b,u8 *,0xC),M2C_FIELD(b,s32 *,0x10),(u8 *)a+8);
-d=(u8 *)fn_802AFB70(M2C_FIELD(c,u8 *,0x10),M2C_FIELD(c,s32 *,0x14),(u8 *)arg0->unk4+8)+index*8;
-c=fn_802AFB70(M2C_FIELD(d,u8 *,4),M2C_FIELD(d,s32 *,8),(u8 *)arg0->unk4+8);
+d=(u8 *)fn_802AFB70(M2C_FIELD(c,u8 *,0x10),M2C_FIELD(c,s32 *,0x14),(u8 *)self->unk4+8)+index*8;
+c=fn_802AFB70(M2C_FIELD(d,u8 *,4),M2C_FIELD(d,s32 *,8),(u8 *)self->unk4+8);
 arg1->unk0=M2C_FIELD(c,s32 *,0);
+header=self->unk0;
 arg1->unk4=M2C_FIELD(c,u8 *,4);
 arg1->unk5=M2C_FIELD(c,u8 *,8);
 arg1->unk6=M2C_FIELD(c,u8 *,5);
@@ -146,7 +150,7 @@ arg1->unk7=M2C_FIELD(c,u8 *,6);
 arg1->unk8=M2C_FIELD(c,u8 *,7);
 arg1->unk9=M2C_FIELD(c,u8 *,12);
 arg1->unkC=M2C_FIELD(c,u8 *,13);
-if(arg0->unk0->version>=0x101) {
+if(header->version>=0x101) {
 arg1->unkA=M2C_FIELD(c,u8 *,14);
 arg1->unkB=M2C_FIELD(c,u8 *,15);
 arg1->unk10=M2C_FIELD(c,f32 *,16);
@@ -157,7 +161,7 @@ arg1->unk10=lbl_805751E8;
 }
 return 1;
 }
-
+#pragma cplusplus reset
 s32 fn_802B05F0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
     void fn_802AFBA0(void *, s32);
     s32 fn_802AFC20(void *, u32);
@@ -354,7 +358,7 @@ void fn_802B1710(s32 arg0) {
 #pragma dont_inline off
 
 void fn_802B1720(s32 arg0) {
-    M2C_UNK fn_802B0C30(s32);
+    void fn_802B0C30();
     fn_802B0C30(arg0 - 0xB4);
 }
 
