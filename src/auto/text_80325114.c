@@ -1,5 +1,6 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
+int fn_803311B0();
 #pragma cplusplus on
 struct Anim803269 {
  virtual void s0();
@@ -442,12 +443,13 @@ u8 *entries;
 s32 i;
 void *value;
 void *node;
+void *insert;
 M2C_FIELD(arg0,s32*,4)=0;
 M2C_FIELD(arg0,void**,0)=lbl_80423E68;
 M2C_FIELD(arg0,s32*,8)=0;
 M2C_FIELD(arg0,s32*,0xC)=0;
-M2C_FIELD(arg0,void**,0x10)=(void*)((s32)arg0+0x10);
-M2C_FIELD(arg0,void**,0x14)=(void*)((s32)arg0+0x10);
+M2C_FIELD(arg0,void**,0x10)=(u8*)arg0+0x10;
+M2C_FIELD(arg0,void**,0x14)=(u8*)arg0+0x10;
 M2C_FIELD(arg0,u8*,0x28)=0;
 memcpy((u8*)arg0+0x18,(u8*)arg1+8,0x10);
 entries=(u8*)arg1+0x1C;
@@ -456,9 +458,10 @@ value=Lookup80326(arg2,(s32)(entries+offset));
 if((s32)value!=0) {
 node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
-node=InitListNode8032(node,value);
-end=(void*)((s32)arg0+0x10);
-fn_803311B0((s32)arg0+0xC,&end,node);
+insert=node;
+if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
+end=(u8*)arg0+0x10;
+fn_803311B0((u8*)arg0+0xC,&end,insert);
 }
 }
 }
