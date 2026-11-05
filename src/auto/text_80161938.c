@@ -1,9 +1,6 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
 
-static inline s32 CameraTypeWithinUpperBound(s32 type) {
-    return type <= 2;
-}
 
 typedef struct { s32 zero, owner, id; f32 value; s32 enabled, tail; } Event6678C;
 extern u8 lbl_804034D0[];
