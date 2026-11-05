@@ -46,12 +46,12 @@ static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
     return ret;
 }
 typedef struct SCParsedItem { u8 value[8]; u8 type, arrayType; u8 pad[2]; u32 nameLength, dataLength; u8 *name, *data; u32 length; } SCParsedItem;
-static inline u64 PlayTimeTicks(u64 seconds, u64 grace, u64 frequency) {
+static inline u64 PlayTimeTicks(u64 frequency, u64 seconds, u64 grace) {
     u64 duration;
     u64 rate;
     rate = frequency;
     duration = seconds + grace;
-    return duration * rate;
+    return rate * duration;
 }
 typedef struct OSPanicMessages {
  char location[0x18];
