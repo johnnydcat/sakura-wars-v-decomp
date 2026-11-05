@@ -111,6 +111,7 @@ typedef struct TaskFlags {
     u32 b31 : 1;
 } TaskFlags;
 extern "C" M2C_UNK fn_8039E28C();
+struct DelObj0 { virtual ~DelObj0(); };
 struct DelObjC {
     u8 pad[0xC];
     virtual ~DelObjC();
@@ -10673,6 +10674,30 @@ void *fn_800E15CC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 4) | 0x80000000) & 0xEFFFFFFF;
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_800E164C(void *arg0, s32 arg1) {
+f32 value;
+VTask *obj;
+if(arg0 != NULL) {
+M2C_FIELD(arg0,void **,0x10)=lbl_803EDC48;
+if(M2C_FIELD(arg0,void **,0x44)!=NULL) {
+fn_80011CE8(0,M2C_FIELD(arg0,f32 *,0x48));
+fn_80011CE8(1,M2C_FIELD(arg0,f32 *,0x4C));
+value=M2C_FIELD(arg0,f32 *,0x50);
+fn_80294250(fn_802939F0(),0,value);
+obj=M2C_FIELD(arg0,VTask **,0x44);
+if(obj!=NULL) {
+obj->v13();
+M2C_FIELD(arg0,void **,0x44)=NULL;
+}
+}
+fn_80017824(arg0,0);
+if(arg1>0) fn_80017884(arg0);
+}
+return arg0;
+}
+#pragma cplusplus reset
 
 void fn_800E21C8(void *arg0) {
     s32 fn_800193A4();
