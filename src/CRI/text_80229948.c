@@ -8705,21 +8705,23 @@ s32 fn_8026D9C8(void *arg0, void *arg1) {
 #pragma use_lmw_stmw on
 void fn_8026DBE0(void) {
     extern void *lbl_80476174[];
-    s32 i;
-    s32 n;
     s32 *p;
+    s32 n;
+    s32 i;
     u8 *base;
+    s32 err;
     void (*cb)(s32);
 
     n = M2C_FIELD(lbl_80476174[0], s32 *, 0xC);
     p = (s32 *) ((u8 *) lbl_80476174[0] + 0x10);
-    for (i = 0; i < n; i++, p = (s32 *) ((u8 *) p + 0x130)) {
+    for (i = 0; i < n; p = (s32 *) ((u8 *) p + 0x130), i++) {
         if (*p == 1) {
             continue;
         }
         if (inline_8026DDDC(p) != 0) {
+            err = 0xFF020103;
             base = lbl_80476174[0];
-            M2C_FIELD(base, u32 *, 8) = 0xFF020103;
+            M2C_FIELD(base, u32 *, 8) = err;
             cb = M2C_FIELD(base, void (**)(s32), 0);
             if (cb != NULL) {
                 cb(M2C_FIELD(base, s32 *, 4));
@@ -14012,9 +14014,9 @@ s32 fn_802896F8(s32 *arg0, void *arg1) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 s32 fn_80289B00(void *, void *);
 s32 fn_802895A0(s32 *, void *);
+s32 i;
 s32 *src;
 void *dst;
-s32 i;
 s32 result;
 s32 magic;
 memset(arg1,0,0x770);
