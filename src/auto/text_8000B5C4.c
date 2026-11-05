@@ -20390,13 +20390,13 @@ s32 fn_8004A3AC(void) {
 }
 
 void fn_8004A3B4(s32 *arg0) {
-    M2C_UNK fn_8004A524();
+    void fn_8004A524();
     fn_8004A524();
     *arg0 |= 0x10000000;
 }
 
 void fn_8004A3EC(void *arg0, f32 farg0) {
-    M2C_UNK fn_8004A524(void *);
+    void fn_8004A524(void *);
     void fn_803A12B0(void *, void *, f32);
     extern f32 lbl_8057141C;
     typedef struct {
@@ -22985,33 +22985,45 @@ void fn_80053218(void *arg0, void *arg1, f32 farg0) {
 s32 fn_800532E0(void *arg0) {
 s32 fn_8039E1C8(s32);
 s32 mode=M2C_FIELD(arg0,s32 *,0x84);
-u32 start,end;
+u32 end;
+u32 start;
+s32 low,high;
+s32 limit;
 s32 result;
 void *data;
-if(mode==0) {
+switch(mode) { case 0: {
 data=M2C_FIELD(arg0,void **,0x2c);
 start=M2C_FIELD(data,u32 *,0xc8);
 end=M2C_FIELD(data,u32 *,0xcc);
-return fn_8039E1C8(ABDA_SWAP32(end)-ABDA_SWAP32(start)+1)+ABDA_SWAP32(start);
-} else if(mode==1) {
+low=ABDA_SWAP32(start);
+high=ABDA_SWAP32(end);
+result=fn_8039E1C8(high-low+1);
+return result+(s32)ABDA_SWAP32(start);
+} case 1: {
 data=M2C_FIELD(arg0,void **,0x2c);
 start=M2C_FIELD(data,u32 *,0xc8);
 end=M2C_FIELD(data,u32 *,0xcc);
 result=ABDA_SWAP32(start)+fn_8039E1C8(ABDA_SWAP32(end)+(M2C_FIELD(arg0,s32 *,0x80)-ABDA_SWAP32(start))+1);
-if(result>=M2C_FIELD(arg0,s32 *,0x80)) return result-M2C_FIELD(arg0,s32 *,0x80);
+limit=M2C_FIELD(arg0,s32 *,0x80);
+if(result>=limit) return result-limit;
 return result;
-} else if(mode==2) {
+} case 2: {
 data=M2C_FIELD(arg0,void **,0x2c);
 start=M2C_FIELD(data,u32 *,0xcc);
 end=M2C_FIELD(data,u32 *,0xc8);
 result=ABDA_SWAP32(start)+fn_8039E1C8(ABDA_SWAP32(end)+(M2C_FIELD(arg0,s32 *,0x80)-ABDA_SWAP32(start))+1);
-if(result>=M2C_FIELD(arg0,s32 *,0x80)) return result-M2C_FIELD(arg0,s32 *,0x80);
+limit=M2C_FIELD(arg0,s32 *,0x80);
+if(result>=limit) return result-limit;
 return result;
-} else if(mode==3) {
+} case 3: {
 data=M2C_FIELD(arg0,void **,0x2c);
 start=M2C_FIELD(data,u32 *,0xcc);
 end=M2C_FIELD(data,u32 *,0xc8);
-return fn_8039E1C8(ABDA_SWAP32(end)-ABDA_SWAP32(start)+1)+ABDA_SWAP32(start);
+low=ABDA_SWAP32(start);
+high=ABDA_SWAP32(end);
+result=fn_8039E1C8(high-low+1);
+return result+(s32)ABDA_SWAP32(start);
+}
 }
 return 1;
 }
