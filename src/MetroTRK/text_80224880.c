@@ -1901,6 +1901,44 @@ s32 fn_80227104(void) {
     return 0;
 }
 
+s32 fn_80227620(void *arg0) {
+ extern s32 lbl_805700D0;
+ s32 fn_80228438(u32,u32,TRKBufferBody*,u32*,s32);
+ s32 fn_80228530(u32,u32,TRKBufferBody*,u32*,s32);
+ s32 fn_8022866C(u32,u32,TRKBufferBody*,u32*,s32);
+ s32 fn_802287D0(u32,u32,TRKBufferBody*,u32*,s32);
+ u8 header[64],bad[64],err[64];
+ u32 size;
+ s32 id,result; u8 code;
+ if(M2C_FIELD(arg0,u16*,0x18)>M2C_FIELD(arg0,u16*,0x1C)){
+ fn_8022502C((s32*)bad,0,64);id=lbl_805700D0+1;
+ bad[4]=128;M2C_FIELD(bad,s32*,0)=64;bad[8]=20;M2C_FIELD(bad,s32*,12)=id;lbl_805700D0=id+1;
+ ((s32(*)(void*,s32))fn_80225864)(bad,64);return 0;
+ }
+ header[4]=128;M2C_FIELD(header,s32*,0)=0x468;M2C_FIELD(header,s32*,12)=lbl_805700D0++;
+ fn_80226900((TRKMessageBuffer*)arg0,0);
+ fn_80226C50((s32)arg0,(s32*)header,64);
+ result=fn_80228438(0,36,(TRKBufferBody*)arg0,&size,1);
+ if(!result)result=fn_80228530(0,33,(TRKBufferBody*)arg0,&size,1);
+ if(!result)result=fn_8022866C(0,96,(TRKBufferBody*)arg0,&size,1);
+ if(!result)result=fn_802287D0(0,31,(TRKBufferBody*)arg0,&size,1);
+ if(result){
+ switch(result){
+ case 0x703:code=18;break;
+ case 0x701:code=20;break;
+ case 0x702:code=21;break;
+ case 0x704:code=33;break;
+ case 0x705:code=34;break;
+ case 0x706:code=32;break;
+ default:code=3;break;
+ }
+ fn_8022502C((s32*)err,0,64);id=lbl_805700D0+1;
+ err[4]=128;M2C_FIELD(err,s32*,0)=64;err[8]=code;M2C_FIELD(err,s32*,12)=id;lbl_805700D0=id+1;
+ ((s32(*)(void*,s32))fn_80225864)(err,64);return 0;
+ }
+ return fn_80226794(arg0);
+}
+
 s32 fn_80227ABC(void) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     s32 TRKTargetStopped(void);
@@ -2444,6 +2482,45 @@ s32 fn_80229258(void) {
     return M2C_FIELD(gTRKCPUState, s32 *, 0x80);
 }
 
+s32 TRKTargetSupportRequest(void) {
+extern u8 gTRKCPUState[1072];
+M2C_UNK fn_80224D90(void *,M2C_UNK);
+
+u8 event[12];
+s32 status,position;
+u32 *count;
+s32 command,result;
+command=M2C_FIELD(gTRKCPUState,s32 *,12);
+if((u32)(command-0xD0)<=1)goto io;
+if(command==0xD2)goto open;
+if(command==0xD3)goto close;
+if(command==0xD4)goto seek;
+fn_80225B40(event,4);fn_80225A74(event);return 0;
+open:
+result=fn_80226130(M2C_FIELD(gTRKCPUState,u8 **,16),(u8)M2C_FIELD(gTRKCPUState,u32 *,20),M2C_FIELD(gTRKCPUState,s32 **,24),&status);
+if(status==0 && result!=0)status=1;
+M2C_FIELD(gTRKCPUState,s32 *,12)=status;goto done;
+close:
+result=fn_80226248(M2C_FIELD(gTRKCPUState,void **,16),&status);
+if(status==0 && result!=0)status=1;
+M2C_FIELD(gTRKCPUState,s32 *,12)=status;goto done;
+seek:
+position=*M2C_FIELD(gTRKCPUState,s32 **,20);
+result=fn_8022632C(M2C_FIELD(gTRKCPUState,s32 *,16),&position,(u8)M2C_FIELD(gTRKCPUState,u32 *,24),&status);
+if(status==0 && result!=0)status=1;
+M2C_FIELD(gTRKCPUState,s32 *,12)=status;
+*M2C_FIELD(gTRKCPUState,s32 **,20)=position;goto done;
+io:
+count=M2C_FIELD(gTRKCPUState,u32 **,20);
+result=fn_80225E14(M2C_FIELD(gTRKCPUState,s32 *,16),M2C_FIELD(gTRKCPUState,u8 **,24),count,&status,1,command==0xD1);
+if(status==0 && result!=0)status=1;
+M2C_FIELD(gTRKCPUState,s32 *,12)=status;
+if(command==0xD1)fn_80224D90(M2C_FIELD(gTRKCPUState,void **,24),*count);
+done:
+M2C_FIELD(gTRKCPUState,s32 *,128)+=4;
+return result;
+}
+
 s32 TRKTargetStopped(void) {
     extern u8 gTRKState[164];
 
@@ -2507,15 +2584,16 @@ void fn_8022963C(f64 *arg0) {
 #pragma use_lmw_stmw on
 s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
     s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
-    extern const u32 lbl_803CA740[10];
-    extern const u32 lbl_803CA6F0[10];
     struct Instrs {
         u32 data[10];
     };
-    s32 result = 0;
-    struct Instrs instr = *(const struct Instrs *) lbl_803CA740;
+    extern const struct Instrs lbl_803CA740;
+    extern const u32 lbl_803CA6F0[10];
+    struct Instrs instr;
     struct Instrs instr2;
+    s32 result = 0;
 
+    instr = lbl_803CA740;
     if (fpr < 32) {
         instr.data[0] = isRead ? (fpr << 21) | 0xD8030000 : (fpr << 21) | 0xC8030000;
         result = ((s32 (*)(u64 *, u32 *, s32)) fn_80229828)(data, instr.data, isRead);
