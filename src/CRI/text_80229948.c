@@ -4,7 +4,7 @@
 typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
 static inline s32 CriBlockCount(s64 size) { return (size + 0x7FF) / 0x800; }
 typedef struct Unk8022CEE0 { s32 count, unk4, unk8, unkC, unk10; u8 pad14[12]; u8 records[16][0xC4]; } Unk8022CEE0;
-extern u8 lbl_80450E10[];
+extern Unk8022CEE0 lbl_80450E10[1];
 extern u8 lbl_803CAFF8[];
 static inline s32 ThreadState80249608(s32 *p) { return p[5]; }
 typedef struct CriCallbacks60 { s32 (**entries[15])(s32,s32,s32,s32); } CriCallbacks60;
@@ -1123,7 +1123,7 @@ s32 fn_8022CD8C(void) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_8022CEE0(void) {
 void fn_80230878(void);
 void fn_80249860(void);
@@ -1142,17 +1142,14 @@ void fn_802371B0(void);
 void fn_80244ED8(s32);
 M2C_UNK fn_802305E0(s32);
 
+Unk8022CEE0 *state=(Unk8022CEE0 *)lbl_80450E10;
 u8 *p;
 s32 i;
-s32 count;
-p=lbl_80450E10;
-count=M2C_FIELD(p,s32 *,0);
-if(count<=0) {
+if(state->count<=0) {
 fn_80244ED8((s32)(lbl_803CAFF8+0x33));
 return;
 }
-M2C_FIELD(p,s32 *,0)=--count;
-if(count==0) {
+if(--state->count==0) {
 fn_80230878();
 fn_80249860();
 fn_802299FC();
@@ -1160,8 +1157,8 @@ fn_8022E7CC();
 fn_8023FD20();
 fn_802371DC();
 fn_802451B4(2,1);
-fn_802451B4(4,M2C_FIELD(p,s32 *,0x10));
-fn_802451B4(5,M2C_FIELD(p,s32 *,8));
+fn_802451B4(4,state->unk10);
+fn_802451B4(5,state->unk8);
 fn_80245DA8();
 fn_8022D2CC();
 fn_80237FB0();
@@ -1170,7 +1167,7 @@ fn_80242720();
 fn_80243A74();
 fn_802371E0();
 fn_802371B0();
-p+=0x20;
+p=state->records[0];
 i=0;
 do {
 if((s8)*p!=0) {
@@ -18071,15 +18068,13 @@ void fn_8028E498(void) {
 s32 fn_8028E4E0(s32 arg0) {
     extern void *lbl_80570108;
     extern s32 lbl_8048AA10[];
-    s64 (*cb)(s32);
-    s64 ret;
     s32 temp;
+    s64 ret;
 
     if (arg0 == 0) return 0;
     temp = M2C_FIELD(lbl_80570108, s32 *, 0x14);
     if ((u32)(temp - M2C_FIELD(lbl_8048AA10, s32 *, 8)) > (u32)M2C_FIELD(lbl_80570108, s32 *, 0x1C)) {
-        cb = M2C_FIELD(M2C_FIELD(lbl_80570108, void **, 0x38), s64 (**)(s32), 0x38);
-        ret = cb(arg0);
+        ret = ((s64 (*)(s32))M2C_FIELD(M2C_FIELD(lbl_80570108, void **, 0x38), void **, 0x38))(arg0);
         if (!(ret < M2C_FIELD(lbl_8048AA10, s64 *, 0))) return 0;
         M2C_FIELD(lbl_8048AA10, s32 *, 8) = temp;
         M2C_FIELD(lbl_8048AA10, s64 *, 0) = ret;
