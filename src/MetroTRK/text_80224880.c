@@ -1471,6 +1471,7 @@ s32 fn_8022811C(void) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
     s32 msr;
     u8 b;
@@ -1481,12 +1482,7 @@ void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
         b = TRKReadByteAligned(src);
         __sync();
         ((void (*)(s32)) fn_8022811C)(dstMsr);
-        {
-            u32 base = dst & ~3;
-            s32 offset = dst - base;
-            *(u32 *) base = (*(u32 *) base & ~(0xFF << ((3 - offset) * 8))) |
-                            ((0xFF << ((3 - offset) * 8)) & ((u32) b << ((3 - offset) * 8)));
-        }
+        TRKWriteByteAligned(dst, b);
         __sync();
         src++;
         dst++;
@@ -1494,6 +1490,7 @@ void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
     }
     ((void (*)(s32)) fn_8022811C)(msr);
 }
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 void TRKPostInterruptEvent(void) {
@@ -1638,13 +1635,13 @@ s32 fn_80229494(s32 arg0, u32 spr, s32 isRead) {
 
     instr = *(const struct Instrs *) lbl_803CA6F0;
     if (isRead) {
-        instr.data[0] = 0x7C8002A6 | ((spr & 0x1F) << 16) | (((spr >> 5) & 0x1F) << 11);
+        instr.data[0] = ((spr << 6) & 0x3F800) | 0x7C800000 | (((spr << 16) & 0x1F0000) | 0x2A6);
         instr.data[1] = 0x90830000;
     } else {
         instr.data[0] = 0x80830000;
-        instr.data[1] = 0x7C8003A6 | ((spr & 0x1F) << 16) | (((spr >> 5) & 0x1F) << 11);
+        instr.data[1] = ((spr << 6) & 0x3F800) | 0x7C800000 | (((spr << 16) & 0x1F0000) | 0x3A6);
     }
-    return fn_80229828(arg0, (M2C_UNK (*)(s32, M2C_UNK *)) instr.data);
+    return ((s32 (*)(s32, u32 *, s32)) fn_80229828)(arg0, instr.data, isRead);
 }
 
 void fn_80229570(s32 arg0, s32 arg1, s32 arg2) {
