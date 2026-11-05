@@ -823,7 +823,7 @@ s32 fn_8000C684(void *arg0) {
     return 1;
 }
 
-s32 fn_8000C6F4(void *arg0,s8 arg1) {
+s32 fn_8000C6F4(void *arg0,s32 arg1) {
  s32 fn_80008090();
  s32 fn_80008058();
  s32 fn_800081D0();
@@ -7218,31 +7218,35 @@ s32 fn_80022E70(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14) & 0x20;
 }
 
+#pragma push
+#pragma scheduling 750
 M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, f32 *arg3, f32 *arg4) {
-    s32 i;
-
     if (arg4 == NULL) {
         arg4 = arg1;
     }
     if (arg2 == 0) {
-        for (i = 0; i < 4; i++) {
-            arg1[i] = arg4[i] * arg3[i];
-        }
+        arg1[0] = arg4[0] * arg3[0];
+        arg1[1] = arg4[1] * arg3[1];
+        arg1[2] = arg4[2] * arg3[2];
+        arg1[3] = arg4[3] * arg3[3];
         return;
     }
     if (arg2 == 1) {
-        for (i = 0; i < 4; i++) {
-            arg1[i] = arg4[i] + arg3[i];
-        }
+        arg1[0] = arg4[0] + arg3[0];
+        arg1[1] = arg4[1] + arg3[1];
+        arg1[2] = arg4[2] + arg3[2];
+        arg1[3] = arg4[3] + arg3[3];
         return;
     }
     if (arg2 == 2) {
-        for (i = 0; i < 4; i++) {
-            arg1[i] = arg4[i] - arg3[i];
-        }
+        arg1[0] = arg4[0] - arg3[0];
+        arg1[1] = arg4[1] - arg3[1];
+        arg1[2] = arg4[2] - arg3[2];
+        arg1[3] = arg4[3] - arg3[3];
         return;
     }
 }
+#pragma pop
 
 f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     f64 fn_8022458C(f32, f32);
