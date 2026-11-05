@@ -3624,6 +3624,8 @@ void __OSInitAlarm(void) {
     }
 }
 #pragma dont_inline reset
+#pragma push
+#pragma dont_inline on
 void OSCreateAlarm(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -3641,6 +3643,7 @@ void OSSetAlarm(void *alarm, u64 tick, void *handler) {
     InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
     OSRestoreInterrupts(level);
 }
+#pragma pop
 
 void fn_8034B030(void *alarm, u64 start, u64 period, void *handler) {
     s32 OSDisableInterrupts();
