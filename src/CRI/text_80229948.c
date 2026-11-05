@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriPlaybackStatus { s8 unk0, state, mode; u8 pad3[0x5D]; s16 error; } CriPlaybackStatus;
 static inline s32 CriZeroBytes73898(u8 *p, s32 n) { while(n>0) { if((s8)*p++ != 0) return 0; n--; } return 1; }
 extern u8 lbl_803CBC18[];
 extern s32 lbl_804536C4[];
@@ -13800,6 +13801,45 @@ M2C_FIELD(dst,s32*,0x24)=e;
 M2C_FIELD(dst,s32*,0x2c)=e+8;
 fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 }
+
+#pragma use_lmw_stmw on
+void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
+extern void *lbl_80473A00[8];
+extern void *lbl_80473A20[8];
+void (*f)(void *),(*g)(void *);
+s32 x,y,mode,hx,hy,off0,off1,dx,dy,stride0,stride1;
+void *sub;
+s32 ptr;
+sub=(u8 *)arg0+0xA4C;
+y=M2C_FIELD(arg4,s32 *,0x1C); x=M2C_FIELD(arg4,s32 *,0x18);
+mode=M2C_FIELD(arg0,s32 *,0xB1C);
+hx=x/2; hy=y/2;
+stride0=M2C_FIELD(arg3,s16 *,12); stride1=M2C_FIELD(arg3,s16 *,14);
+f=(void (*)(void *))lbl_80473A00[mode*4+(hy&1)*2+(hx&1)];
+g=(void (*)(void *))lbl_80473A20[mode*4+(y&1)*2+(x&1)];
+off0=(hy>>1)*stride0+(arg2[0]+(hx>>1));
+off1=(y>>1)*stride1+(arg2[1]+(x>>1));
+dx=(hx&1)&mode; dy=(x&1)&mode;
+M2C_FIELD(sub,s32 *,0x20)=stride0;
+M2C_FIELD(sub,s32 *,0x18)=arg1;
+ptr=M2C_FIELD(arg3,s32 *,0)+off0;
+M2C_FIELD(sub,s32 *,0x24)=ptr;
+M2C_FIELD(sub,s32 *,0x28)=ptr+(dx+stride0);
+f(sub);
+M2C_FIELD(sub,s32 *,0x18)=arg1+0x40;
+ptr=M2C_FIELD(arg3,s32 *,4)+off0;
+M2C_FIELD(sub,s32 *,0x24)=ptr;
+M2C_FIELD(sub,s32 *,0x28)=ptr+(dx+stride0);
+f(sub);
+M2C_FIELD(sub,s32 *,0x18)=arg1+0x80;
+M2C_FIELD(sub,s32 *,0x20)=stride1;
+ptr=M2C_FIELD(arg3,s32 *,8)+off1;
+M2C_FIELD(sub,s32 *,0x24)=ptr;
+M2C_FIELD(sub,s32 *,0x28)=ptr+(stride1+dy);
+g(sub);
+}
+#pragma use_lmw_stmw reset
+
 #pragma global_optimizer reset
 void fn_8025ED50(void *arg0, s32 arg1) {
 void fn_8025EE60(s32 *, void *, void *);
