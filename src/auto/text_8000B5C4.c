@@ -3085,8 +3085,8 @@ void fn_80012D2C(void *arg0) {
     void fn_80012DF4(s32, s32, f32);
     f32 zero = lbl_80570E5C;
     s32 *h = (s32 *) ((u8 *) arg0 + 0x680);
-    f32 speed;
     f32 v;
+    f32 speed;
 
     if (*h != 0 && fn_80230D1C(*h) == 3) {
         speed = M2C_FIELD(arg0, f32 *, 0x694);
@@ -13734,6 +13734,20 @@ void fn_8004DB74(void *arg0) {
     } else {
         M2C_FIELD(arg0, s32 *, 0) |= 0x40000000;
     }
+}
+
+void fn_8004DC2C(void *arg0,f32 farg0) {
+void fn_8004DE4C(void *); extern const f32 lbl_80571488;
+s32 flags; u32 raw;
+flags=M2C_FIELD(arg0,s32 *,0);
+if(!(flags&0x40000000)) {
+if(flags&1) {
+raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xC);
+if((s32)(((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))==3 && lbl_80571488!=farg0) fn_8004DE4C(arg0);
+M2C_FIELD(arg0,f32 *,0x34)=M2C_FIELD(arg0,f32 *,0x38)*farg0+M2C_FIELD(arg0,f32 *,0x34);
+}
+M2C_FIELD(arg0,s32 *,0)|=1;
+}
 }
 
 #pragma dont_inline on
