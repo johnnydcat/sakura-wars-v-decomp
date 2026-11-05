@@ -1260,47 +1260,47 @@ s32 fn_8037EEDC(void *, s32, s32);
 s32 strlen(const char *);
 char *strcpy(char *, const char *);
 s32 fn_8037C158(void *, void *, void *);
-void *node;
-void *p;
+StreamEntry *node;
+StreamEntry *p;
 u32 flags = M2C_FIELD(arg0,u32 *,4);
 if (flags & 0x40000000) return 0;
 if (flags & 0x10000000) return 0;
 if (!arg2) return 0;
-node=fn_8037CF7C(0x24,0);
+node=(StreamEntry *)fn_8037CF7C(0x24,0);
 if (!node) return 0;
 fn_8037EEDC(node,0,0x24);
-M2C_FIELD(node,s32 *,0)=0;
+node->kind=0;
 if(arg1) {
 char *str=(char *)fn_8037CF7C(strlen(arg1)+1,0);
-M2C_FIELD(node,char **,4)=str;
+node->name=str;
 if(!str) goto fail;
 strcpy(str,arg1);
 } else {
 char *str=(char *)fn_8037CF7C(1,0);
-M2C_FIELD(node,char **,4)=str;
+node->name=str;
 if(!str) goto fail;
 *str=0;
 }
 {
 char *str=(char *)fn_8037CF7C(strlen(arg2)+1,0);
-M2C_FIELD(node,char **,8)=str;
+node->value=str;
 if(!str) goto fail;
 strcpy(str,arg2);
 }
-if(fn_8037C158((u8 *)node+12,M2C_FIELD(node,void **,4),M2C_FIELD(node,void **,8))==-1) goto fail;
-if(!M2C_FIELD(node,void **,12)) goto fail;
-p=M2C_FIELD(arg0,void **,32);
+if(fn_8037C158(&node->data,node->name,node->value)==-1) goto fail;
+if(!node->data) goto fail;
+p=M2C_FIELD(arg0,StreamEntry **,32);
 if(!p) M2C_FIELD(arg0,void **,32)=node;
 else {
-while(M2C_FIELD(p,void **,32)) p=M2C_FIELD(p,void **,32);
-M2C_FIELD(p,void **,32)=node;
+while(p->next) p=p->next;
+p->next=node;
 }
 return 1;
 fail:
 if(node) {
-if(M2C_FIELD(node,void **,4)) fn_8037D0E8(M2C_FIELD(node,void **,4),0);
-if(M2C_FIELD(node,void **,8)) fn_8037D0E8(M2C_FIELD(node,void **,8),0);
-if(M2C_FIELD(node,void **,12)) fn_8037D0E8(M2C_FIELD(node,void **,12),0);
+if(node->name) fn_8037D0E8(node->name,0);
+if(node->value) fn_8037D0E8(node->value,0);
+if(node->data) fn_8037D0E8(node->data,0);
 fn_8037D0E8(node,0);
 }
 M2C_FIELD(arg0,s32 *,28)=1;
