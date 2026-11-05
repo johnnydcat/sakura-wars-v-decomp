@@ -3672,18 +3672,22 @@ s32 fn_800B47D8(void *arg0, void *arg1) {
     s32 fn_800B47BC(void *);
     s32 fn_8021C530(void *, void *);
     f32 temp_f31;
+    f32 temp_f1;
     s32 temp_r31;
+    s32 temp_r3;
 
     if (M2C_FIELD(arg0, s32 *, 4) == 2 || M2C_FIELD(arg1, s32 *, 4) == 2) {
         temp_f31 = fn_800B4758((s32) arg1);
-        return temp_f31 == fn_800B4758((s32) arg0);
+        temp_f1 = fn_800B4758((s32) arg0);
+        return temp_f1 == temp_f31;
     }
     if (M2C_FIELD(arg0, s32 *, 4) == 3 && M2C_FIELD(arg1, s32 *, 4) == 3) {
         return fn_8021C530((void *) M2C_FIELD(arg0, s32 *, 0), (void *) fn_800B47BC(arg1)) == 0;
     }
     if (M2C_FIELD(arg0, s32 *, 4) != 0) {
         temp_r31 = fn_800B4718((s32) arg1);
-        return temp_r31 == fn_800B4718((s32) arg0);
+        temp_r3 = fn_800B4718((s32) arg0);
+        return temp_r3 == temp_r31;
     }
     return 0;
 }
@@ -12647,10 +12651,12 @@ s32 arg0;
 }
 
 void fn_800EE2A0(u8 *arg0, u32 arg1, void *arg2) {
+    u32 exp;
+    u32 mod;
     u32 i;
-    u32 exp, mod;
-    u32 result, base;
     u32 bit;
+    u32 result;
+    u32 base;
     u32 r;
 
     if (arg1 < 1) {
