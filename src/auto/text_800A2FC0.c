@@ -2519,7 +2519,7 @@ s32 fn_800A9D0C(void *arg0, void *arg1) {
 M2C_UNK fn_8000ED4C(char *,...);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 extern char lbl_803B8E98[];
-s32 i, offset;
+s32 offset, i;
 s32 j, offset2;
 void *entry;
 if(!arg1 || M2C_FIELD(arg1,u32 *,0)!=0x47434152) {
