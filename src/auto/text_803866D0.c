@@ -6376,6 +6376,7 @@ s32 fn_8039F23C(void) {
 
 #pragma use_lmw_stmw on
 M2C_UNK fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+    int fn_803139F0(s32, s32, s32);
     extern void *lbl_80570BEC;
     s16 x0;
     s16 x1;
@@ -7241,7 +7242,7 @@ void fn_803A15F8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  s32 fn_8039B1D0(s32 *); u8 *fn_8039B1D8(u8 *); void fn_8039AFEC(u8 *, s32); void fn_80382D68(s32,s32);
  u8 *header; u8 *data; u32 x; f32 y; u64 *p;
@@ -9923,7 +9924,7 @@ s32 fn_803AA5C4(void *arg0, u32 arg1, void *arg2) {
 
 s32 fn_803AA668(void *arg0, u32 arg1, s32 arg2) {
     void fn_803A87C8(void *, void *);
-    void fn_803A8D24(void *, void *);
+    s32 fn_803A8D24(void *, void *);
     void fn_803AA400(void *, void *);
 
     switch (arg1) {
