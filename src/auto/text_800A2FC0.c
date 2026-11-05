@@ -6,13 +6,6 @@ extern const char lbl_803BBC90[];
 static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
 #pragma pop
 static inline void BeginTaskDF6A4(void *task) { u32 flags=M2C_FIELD(task,u32 *,4); M2C_FIELD(task,s32 *,0x34)=1; M2C_FIELD(task,u32 *,4)=(flags|0x80000000)&~0x30000000; M2C_FIELD(task,s32 *,0x38)=0; }
-static inline void RestoreContextOffsetC5698(u64 value) {
-    M2C_UNK fn_80362BB0(void *);
-    extern void *lbl_805709A0;
-    void *context=lbl_805709A0;
-    fn_80362BB0(context);
-    M2C_FIELD(M2C_FIELD(context,void **,0x120),u16 *,0x42)=value&0xFFFF;
-}
 typedef struct TaskStateDF6A4 { u32 unk0, flags; u8 pad8[0x2C]; s32 state, timer; void *input; s32 alternate, first, second; void *child; } TaskStateDF6A4;
 typedef struct TaskFlagsDF6A4Bits { u32 reserved:3; u32 requested:1; u32 remaining:28; } TaskFlagsDF6A4Bits;
 static inline u32 TaskFlagsDF6A4(void *task, u32 mask) { return M2C_FIELD(task,u32 *,4) & mask; }
