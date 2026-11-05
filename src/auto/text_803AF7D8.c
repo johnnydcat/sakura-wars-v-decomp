@@ -138,6 +138,15 @@ struct VOpen {
     u8 file[0x4C];
     s32 handle;
 };
+struct VLoad {
+    u8 pad[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void reset();
+    virtual void v3();
+    virtual void v4();
+    virtual s32 load();
+};
 extern "C" s32 fn_8024F868(void *);
 extern "C" s32 fn_80250A2C(void *);
 extern "C" M2C_UNK fn_80251710(void (*)(VStream *, void *), void (*)(VStream *, void *), void *);
