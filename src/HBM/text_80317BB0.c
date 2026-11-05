@@ -1,5 +1,18 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern const f32 lbl_803D8424;
+typedef struct HBMPaneVisibility { u8 other : 7; u8 visible : 1; } HBMPaneVisibility;
+#pragma cplusplus on
+struct HBMAnimatedPane {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9();
+    virtual void SetColorElement(u32, u8);
+};
+extern "C" { static inline void SetHBMPaneColor(void *pane,u32 index,u8 value) {
+    ((HBMAnimatedPane*)pane)->SetColorElement(index,value);
+} }
+#pragma cplusplus reset
 typedef struct HBMVoice { u8 pad[0x2E1C]; u8 active; u8 pad2[3]; struct HBMVoice *next,*prev; s32 type; } HBMVoice;
 typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
 static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 y, f32 x) { p->x=x; p->y=y; }
