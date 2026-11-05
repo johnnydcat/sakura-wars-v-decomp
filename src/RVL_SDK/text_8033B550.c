@@ -34,6 +34,9 @@ u32 SCCheckStatus(void) {
 #pragma global_optimizer reset
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
+static inline u64 PlayTimeTicks(u64 seconds, u64 grace, u64 frequency) {
+    return (seconds + grace) * frequency;
+}
 typedef struct OSPanicMessages {
  char location[0x18];
  char heading[0x28];
