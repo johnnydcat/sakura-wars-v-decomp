@@ -4254,7 +4254,6 @@ void EXTIntrruptHandler(s16 interrupt, void *context) {
     }
 }
 
-#pragma global_optimizer off
 void EXIInit(void) {
     s32 __EXIProbe(s32);
     s32 EXIGetID(s32, s32, u32 *);
@@ -6484,7 +6483,6 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
 void fn_80314240(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
 u32 reg0,reg1,reg2,reg3,filter0,filter1;
 void *gx;
-u32 command=0x61;
 volatile GXWritePipe *pipe=(volatile GXWritePipe*)0xCC008000;
 if(arg0) {
 reg0=0;
@@ -6520,10 +6518,10 @@ reg3=__rlwimi(reg3,arg1[22],16,12,15);
 reg3=__rlwimi(reg3,arg1[23],20,8,11);
 reg3=__rlwimi(reg3,4,24,0,7);
 } else { reg0=0x01666666;reg1=0x02666666;reg2=0x03666666;reg3=0x04666666; }
-pipe->byte=command;pipe->word=reg0;
-pipe->byte=command;pipe->word=reg1;
-pipe->byte=command;pipe->word=reg2;
-pipe->byte=command;pipe->word=reg3;
+pipe->byte=0x61;pipe->word=reg0;
+pipe->byte=0x61;pipe->word=reg1;
+pipe->byte=0x61;pipe->word=reg2;
+pipe->byte=0x61;pipe->word=reg3;
 filter0=0;filter1=0;
 filter0=__rlwimi(filter0,0x53,24,0,7);
 filter1=__rlwimi(filter1,0x54,24,0,7);
@@ -6544,10 +6542,10 @@ filter1=__rlwimi(filter1,21,0,26,31);
 filter1=__rlwimi(filter1,0,6,20,25);
 filter1=__rlwimi(filter1,0,12,14,19);
 }
-pipe->byte=command;
+pipe->byte=0x61;
 gx=__GXData;
 pipe->word=filter0;
-pipe->byte=command;pipe->word=filter1;
+pipe->byte=0x61;pipe->word=filter1;
 M2C_FIELD(gx,u16*,2)=0;
 }
 
