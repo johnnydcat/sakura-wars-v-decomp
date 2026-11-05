@@ -616,6 +616,24 @@ s32 fn_80304010(void) {
     return 1;
 }
 
+s32 fn_80304210(void *fileInfo, void *addr, s32 length, s32 offset, void *callback, s32 prio) {
+    void OSPanic(const char *, int, const char *, ...);
+    M2C_UNK fn_80308500(void *, void *, s32, s32, void *, s32);
+    void fn_803042E0();
+    extern char lbl_804202C8[];
+    extern char lbl_8056F750[8];
+
+    if (!(0 <= offset && offset <= M2C_FIELD(fileInfo, u32 *, 0x34))) {
+        OSPanic(lbl_8056F750, 0x337, lbl_804202C8);
+    }
+    if (!(0 <= offset + length && offset + length < M2C_FIELD(fileInfo, u32 *, 0x34) + 0x20)) {
+        OSPanic(lbl_8056F750, 0x33D, lbl_804202C8);
+    }
+    M2C_FIELD(fileInfo, void **, 0x38) = callback;
+    fn_80308500(fileInfo, addr, length, M2C_FIELD(fileInfo, s32 *, 0x30) + (offset >> 2), fn_803042E0, prio);
+    return 1;
+}
+
 void fn_803042E0(s32 arg0, void *arg1) {
     s32 fn;
 
@@ -962,6 +980,7 @@ s32 __DVDGetCoverStatus(void) {
     extern s32 lbl_805704E4;
     extern s64 lbl_80570508;
     s32 status;
+    s64 now;
 
     lbl_805704E4 = 0;
     fn_8030C400((void (*)(void))fn_80308E30);
@@ -971,7 +990,8 @@ s32 __DVDGetCoverStatus(void) {
         return 0;
     }
     status = fn_8030C3D0();
-    if (__OSGetSystemTime() - lbl_80570508 < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) {
+    now = __OSGetSystemTime();
+    if (now - lbl_80570508 < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) {
         return 0;
     }
     return (status & 1) ? 1 : 2;
@@ -1775,6 +1795,36 @@ u32 fn_8030ECA0(s32 arg0, s32 arg1, s32 *arg2) {
         return 0;
     }
     return *arg2 != -1;
+}
+
+s32 ISFS_Open(const char *fname, s32 mode)
+{
+    extern s32 hId_805705BC;
+    u32 strnlen(const char *, u32);
+    void *iosAllocAligned(s32, s32, s32);
+    s32 IOS_Open(M2C_UNK *, M2C_UNK);
+    void *memcpy(void *, const void *, u32);
+    M2C_UNK iosFree(s32, void *);
+    u32 len;
+    u8 *buf;
+    s32 ret;
+
+    buf = NULL;
+    if (fname == NULL || (len = strnlen(fname, 0x40)) == 0x40) {
+        ret = -0x65;
+    } else {
+        buf = iosAllocAligned(hId_805705BC, 0x140, 0x20);
+        if (buf == NULL) {
+            ret = -0x16;
+        } else {
+            memcpy(buf, fname, len + 1);
+            ret = IOS_Open((M2C_UNK *) buf, mode);
+        }
+    }
+    if (buf != NULL) {
+        iosFree(hId_805705BC, buf);
+    }
+    return ret;
 }
 
 s32 ISFS_OpenAsync(const char *fname, s32 mode, s32 cb, s32 ctx)
