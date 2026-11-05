@@ -1,5 +1,14 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void Report_80243D20(void *prefix, void *message) {
+void fn_80249918(void *,s32,void *);
+void fn_8024992C(void *,s32,void *);
+void fn_80244D04(void *);
+u8 buffer[64];
+fn_80249918(buffer,64,prefix);
+fn_8024992C(buffer,64,message);
+fn_80244D04(buffer);
+}
 
 #include "stdarg.h"
 #pragma push
@@ -11318,6 +11327,14 @@ void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     t += (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * b;
     t = M2C_FIELD(arg1, s16 *, 0x1E) * (b / 2) + t;
     *arg2 = t;
+    *arg3 = arg0 / arg4;
+}
+
+void fn_8027FAE4(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+    s32 temp_r0;
+
+    temp_r0 = 0x3E8 / arg4;
+    *arg2 = ((M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18) + (((M2C_FIELD(arg1, s32 *, 0xC) / 10) * 2) + (M2C_FIELD(arg1, s32 *, 8) * 0x15114) + ((M2C_FIELD(arg1, s32 *, 0x10) * 0x18) + (M2C_FIELD(arg1, s32 *, 0xC) * 0x59E)))) * temp_r0) + (M2C_FIELD(arg1, s16 *, 0x1E) * ((s32) (((u32) temp_r0 >> 0x1FU) + temp_r0) >> 1));
     *arg3 = arg0 / arg4;
 }
 
