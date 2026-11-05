@@ -1112,6 +1112,29 @@ s32 fn_80226958(TRKBufferBody *buffer, const u8 *arg1, u32 arg2) {
     return err;
 }
 
+static inline s32 TRKAppendBufferInline(TRKBufferBody *buffer, const void *data, u32 length) {
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
+    s32 err = 0;
+    u32 left;
+
+    if (length == 0) {
+        return 0;
+    }
+    left = 0x880 - buffer->position;
+    if (left < length) {
+        err = 0x301;
+        length = left;
+    }
+    if (length == 1) {
+        buffer->data[buffer->position] = *(const u8 *)data;
+    } else {
+        fn_80224EF0(buffer->data + buffer->position, data, length);
+    }
+    buffer->position += length;
+    buffer->length = buffer->position;
+    return err;
+}
+
 s32 fn_802269FC(TRKBufferBody *buffer, void *arg1, u32 arg2) {
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
     s32 err;
@@ -1138,9 +1161,9 @@ s32 fn_80226A8C(TRKBufferBody *buffer, u32 data) {
     u8 *src;
     u8 *dst;
     const u8 *p;
-    u32 left;
     u32 len;
     s32 err;
+    u32 left;
 
     if (lbl_805700B8 != 0) {
         p = (const u8 *)&data;
@@ -1156,14 +1179,14 @@ s32 fn_80226A8C(TRKBufferBody *buffer, u32 data) {
     len = 4;
     err = 0;
     left = 0x880 - buffer->position;
-    if (left < len) {
+    if (len > left) {
         err = 0x301;
         len = left;
     }
     if (len == 1) {
         buffer->data[buffer->position] = *p;
     } else {
-        fn_80224EF0(buffer->data + buffer->position, p, len);
+        fn_80224EF0(&buffer->data[buffer->position], p, len);
     }
     buffer->position += len;
     buffer->length = buffer->position;
@@ -1359,6 +1382,7 @@ s32 fn_80227EBC(void *arg0) {
     extern s32 lbl_805700D0;
     extern char lbl_8040C3A0[];
     u8 sp8[0x40];
+    u8 zero;
     s32 temp_r6;
     u8 flag;
 
@@ -1373,13 +1397,14 @@ s32 fn_80227EBC(void *arg0) {
         ((void (*)(u8)) fn_80229938)(flag);
     }
     fn_8022502C((s32 *) sp8, 0, 0x40);
+    zero = 0;
     temp_r6 = lbl_805700D0 + 1;
     M2C_FIELD(sp8, u8 *, 4) = 0x80;
     M2C_FIELD(sp8, s32 *, 0) = 0x40;
-    M2C_FIELD(sp8, u8 *, 8) = 0;
+    M2C_FIELD(sp8, u8 *, 8) = zero;
     M2C_FIELD(sp8, s32 *, 0xC) = temp_r6;
     lbl_805700D0 = temp_r6; lbl_805700D0 += 1;
-    fn_80225864((s32 *) sp8, 0x40, 0, temp_r6);
+    ((s32 (*)(void *, s32, u8, s32)) fn_80225864)(sp8, 0x40, zero, temp_r6);
     return 0;
 }
 
