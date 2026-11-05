@@ -18203,14 +18203,14 @@ M2C_UNK fn_80063F04(void *arg0) {
 }
 
 void fn_800640C4(void *arg0, s32 arg1, s32 arg2, void *arg3) {
-    void fn_8039F0F0(const char *, ...);
+    void fn_8039F0F0(f32, f32, const char *, ...);
     u32 strlen(const char *);
     extern const char lbl_803B7D70[];
+    void *data;
     s32 width;
     u32 max;
-    void *data;
     void *obj;
-    fn_8039F0F0(lbl_803B7D70, arg3, (f32)arg1, (f32)arg2);
+    fn_8039F0F0((f32)arg1, (f32)arg2, lbl_803B7D70, arg3);
     data = M2C_FIELD(arg0, void **, 0x38);
     width = M2C_FIELD(data, s32 *, 0xC);
     max = M2C_FIELD(data, u32 *, 0x20);
