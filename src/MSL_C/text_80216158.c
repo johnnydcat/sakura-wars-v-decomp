@@ -17,6 +17,9 @@ static u8 s_saved28[8];
 static u8 s_saved30[0x40];
 #pragma pop
 void fn_80292FDC(void);
+static inline s32 countTrailingBits(u32 value) {
+    return 32 - __cntlzw((value - 1) & ~value);
+}
 typedef struct decimal {
     char sign;
     char unk1;
