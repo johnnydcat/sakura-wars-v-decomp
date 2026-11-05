@@ -1838,6 +1838,7 @@ extern "C" void fn_80186EC0(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 extern "C" void fn_80186FD8(void *arg0) {
  M2C_UNK fn_8001A7F8(void *,f32);
  extern s32 lbl_805709A0;
@@ -1878,6 +1879,7 @@ extern "C" void fn_80186FD8(void *arg0) {
  M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=old&65535;
  }
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -14193,6 +14195,7 @@ f32 fn_801BC04C(const void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), f32 *, 0xC) * scale;
 }
 
+#pragma global_optimizer off
 M2C_UNK fn_801BC0DC(void *arg0) {
     extern void *lbl_8056FF88;
     extern const f32 lbl_80573790;
@@ -14233,9 +14236,7 @@ M2C_UNK fn_801BC0DC(void *arg0) {
             fn_801C123C(arg0);
             return;
         }
-        if (kind == 7) goto near;
-        if (kind == 6) {
-near:
+        if (kind == 7 || kind == 6) {
             if (M2C_FIELD(leader, void **, 0x454) == M2C_FIELD(arg0, void **, 0x454)) {
                 if (M2C_FIELD(arg0, s32 *, 0x94) == 0x4E3F) {
                     range = lbl_80573790;
@@ -14258,8 +14259,8 @@ near:
             }
         }
     }
+#pragma global_optimizer reset
 }
-
 M2C_UNK fn_801BC2B8(void *arg0, s32 arg1) {
     void fn_801BC3E8(void);
     void fn_801BC3EC(void *);
