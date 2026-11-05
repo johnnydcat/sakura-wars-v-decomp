@@ -1,6 +1,10 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus on
+extern "C" void fn_8019AA40(void *, s32);
+extern "C" s32 fn_8019A894(void *);
+#pragma cplusplus reset
 static inline void SoundRequest_Clear(void *p) { M2C_UNK fn_802A6B00(void *); if (p) fn_802A6B00(p); }
 static inline s32 SoundRequest_Type(void *p, s32 id, s32 kind) { s32 fn_801A1444(void *,s32); if(kind>=0) return kind; return fn_801A1444(p,id); }
 s32 fn_80020690(s32,s32,s32);
