@@ -16489,6 +16489,7 @@ M2C_UNK fn_80135548(void *arg0) {
     extern s32 lbl_8056FF6C;
     void *mgr;
     s32 tmp;
+    BOOL idle;
 
     fn_80194B70(arg0);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FFB4C;
@@ -16500,7 +16501,8 @@ M2C_UNK fn_80135548(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x70) = tmp;
     mgr = M2C_FIELD(arg0, void **, 0x4C);
     if (M2C_FIELD(mgr, s32 *, 0x94) == 0x2728 && tmp != 0) {
-        if (fn_801C113C(mgr) == 0) {
+        idle = fn_801C113C(mgr) == 0;
+        if (idle) {
             if (lbl_8056FF6C == 0) {
                 M2C_FIELD(lbl_8056FF68, s32 *, 0x248) = 1;
             }
