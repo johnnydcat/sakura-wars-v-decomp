@@ -1206,9 +1206,9 @@ s32 fn_8021E40C(s32 str) {
     M2C_UNK fn_8021DAA8(s32, s32, void *, s32 *, s32 *, s32 *, s32 *);
     extern s32 lbl_80570068;
     s32 info[2];
-    s32 count;
-    s32 negative;
     s32 overflow;
+    s32 negative;
+    s32 count;
     u32 value;
 
     info[0] = str;
