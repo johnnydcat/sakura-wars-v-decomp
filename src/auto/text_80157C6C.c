@@ -836,6 +836,11 @@ struct Actor : ActorBase {
 
 extern "C" M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
 extern "C" M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
+extern "C" {
+static inline void Actor_Slot19(void *actor) {
+    ((Actor *) actor)->slot19();
+}
+}
 #pragma cplusplus off
 
 
@@ -1395,11 +1400,12 @@ M2C_UNK fn_8015E774(void *arg0) {
     extern const f32 lbl_805730F0;
     extern const f32 lbl_805730F4;
     extern const f32 lbl_805730FC;
-    Motion8015E774 second;
     Motion8015E774 first;
+    Motion8015E774 second;
     void *obj;
     f32 y;
     f32 x;
+    void (**vt)(void *);
 
     fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0), 9, 0, -1, lbl_805730D8, lbl_805730D8);
     y = M2C_FIELD(arg0, f32 *, 0x1CC);
@@ -1656,4 +1662,42 @@ M2C_UNK fn_8015EE58(void *arg0) {
     fn = M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void (**)(void *, s32), 0xC);
     fn((u8 *) arg0 + 0x34, 0x74);
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8019E74C(void *, void *, s32, void *, s32);
+extern "C" M2C_UNK fn_80164FE4(void *, void *);
+extern "C" void fn_8015EE6C(void *arg0) {
+    extern void *lbl_8056FFB0;
+    extern s32 lbl_8056FF6C;
+    extern void *lbl_8056FF68;
+    extern const f32 lbl_805730D8;
+    s32 buf[6];
+    s32 sp8;
+    s32 temp_r31;
+    s32 temp_r7;
+    void *temp_r6;
+    Model *model;
+    u32 key;
+
+    temp_r7 = M2C_FIELD(arg0, s32 *, 0x1D0);
+    temp_r6 = M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x1C8) * 4, void **, 0x1A8);
+    temp_r31 = M2C_FIELD(temp_r6, s32 *, 0x94);
+    buf[0] = 1;
+    buf[1] = temp_r7;
+    buf[2] = temp_r31;
+    M2C_FIELD(buf, f32 *, 8) = lbl_805730D8;
+    buf[4] = 1;
+    buf[5] = 0;
+    fn_8019E74C(lbl_8056FFB0, buf, 1, temp_r6, temp_r7);
+    fn_80164FE4(M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(arg0, s32 *, 0x1D4) * 3 + 7], M2C_FIELD(arg0, void ***, 0x60)[6]);
+    sp8 = 0x534C4B43;
+    model = (Model *) M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(arg0, s32 *, 0x1C8) * 3 + 7];
+    key = __lwbrx(&sp8, 0);
+    fn_80164F2C(model, M2C_FIELD(arg0, void ***, 0x60)[6], model->find(key));
+    M2C_FIELD(arg0, s32 *, 0x4C) = 9;
+    if (lbl_8056FF6C == 0) {
+        M2C_FIELD(lbl_8056FF68, s32 *, 0x34) = temp_r31 == 1 ? 0 : temp_r31;
+    }
+}
+#pragma cplusplus off
 
