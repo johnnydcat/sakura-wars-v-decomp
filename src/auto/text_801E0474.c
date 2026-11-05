@@ -1,5 +1,7 @@
 /* Functions from 0x801E0474 to 0x801ED024, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Block6648 { s32 a,b,c,d; } Block6648;
+extern const Block6648 lbl_803C6300, lbl_803C6310;
 
 typedef struct String6010 { s32 length; s32 capacity; s32 refs; } String6010;
 
@@ -146,6 +148,44 @@ void *fn_801E0550(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_801E0874(void *arg0) {
+s32 fn_80095D1C(s32);
+s32 fn_802065C0(void *);
+s32 fn_800DB500(void);
+void *fn_8000FBB0(s32);
+M2C_UNK fn_8000FC28(void);
+M2C_UNK fn_8000FB90(s32);
+M2C_UNK fn_80362BB0(void *);
+void fn_800B6C20(void *);
+M2C_UNK fn_8000FC40(void);
+s32 fn_801E0EEC(void *);
+extern f32 lbl_80573EE0;
+void *a,*b,*p;
+s32 flags,kind,equal;
+if (M2C_FIELD(arg0,s32*,0xB4)<7 || !fn_801E0EEC(arg0)) return;
+if (M2C_FIELD(arg0,f32*,0xF4)<lbl_80573EE0) return;
+a=(void*)fn_80095D1C(0x1000); b=(void*)fn_80095D1C(0x1003);
+if(a && fn_802065C0(a)) return;
+if(b && (M2C_FIELD(b,u32*,4)&0x1000)) return;
+if(fn_800DB500()) return;
+a=fn_8000FBB0(2);
+fn_8000FC28(); fn_8000FB90(2);
+flags=M2C_FIELD(arg0,s32*,0xD4);
+fn_80362BB0(a);
+M2C_FIELD(M2C_FIELD(a,void**,0x120),u16*,0x42)=flags&0xFFFF;
+p=M2C_FIELD(arg0,void**,0x9C);
+kind=M2C_FIELD(p,s32*,0x114);
+equal=M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124);
+if ((kind>=0 && kind<7)||(kind>=15 && kind<20)||((kind==7||kind==20)&&!equal)) {
+if(kind==1||kind==2||kind==16) M2C_FIELD(p,u16*,0x128)|=0x4000;
+else M2C_FIELD(p,u16*,0x128)&=0xBFFF;
+fn_800B6C20(M2C_FIELD(arg0,void**,0x9C));
+} else fn_800B6C20(M2C_FIELD(arg0,void**,0x98));
+fn_800B6C20(M2C_FIELD(arg0,void**,0xA0));
+fn_800B6C20(M2C_FIELD(arg0,void**,0xAC));
+fn_8000FC40();
 }
 
 void fn_801E0A14(void *arg0,s32 arg1,s32 arg2){
@@ -2199,6 +2239,36 @@ extern "C" void fn_801EBB88(void *arg0) {
         q += 0x24;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_801EAC8C(void*);
+extern "C" M2C_UNK fn_80010E90(void*,s32);
+#pragma cplusplus on
+extern "C" void fn_801EBCCC(void *arg0) {
+u8 *iter;
+s32 i,j;
+u8 *base=(u8*)arg0;
+VChild *p;
+VDel *owned;
+p=M2C_FIELD(base,VChild**,0xE4); if(p) {p->v3(); M2C_FIELD(base,void**,0xE4)=NULL;}
+p=M2C_FIELD(base,VChild**,0xE8); if(p) {p->v3(); M2C_FIELD(base,void**,0xE8)=NULL;}
+p=M2C_FIELD(base,VChild**,0x98); if(p) {p->destroy(); M2C_FIELD(base,void**,0x98)=NULL;}
+p=M2C_FIELD(base,VChild**,0x94); if(p) {p->destroy(); M2C_FIELD(base,void**,0x94)=NULL;}
+p=M2C_FIELD(base,VChild**,0xB0); if(p) {p->destroy(); M2C_FIELD(base,void**,0xB0)=NULL;}
+fn_801EAC8C(base);
+iter=base;
+for(i=0;i<3;i++,iter+=4) {
+p=M2C_FIELD(iter,VChild**,0xA0); if(p) {p->destroy(); M2C_FIELD(iter,void**,0xA0)=NULL;}
+}
+fn_801EC764(base,-1);
+for(j=0;j<0x36;j++,base+=0x10) {
+owned=M2C_FIELD(base,VDel**,0xFC);
+if(owned) {delete owned; M2C_FIELD(base,void**,0xFC)=NULL;}
+if(M2C_FIELD(base,void**,0x100)) {fn_80010E90(M2C_FIELD(base,void**,0x100),0); M2C_FIELD(base,void**,0x100)=NULL;}
+}
+}
+#pragma cplusplus reset
+
 #pragma dont_inline reset
 #pragma cplusplus off
 #pragma use_lmw_stmw reset
