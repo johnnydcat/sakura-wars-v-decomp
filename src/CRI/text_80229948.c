@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
 extern void (*lbl_804761A4)(void *,s32,s32,s32);
 s32 fn_8026EAF8(void *);
 extern u8 lbl_803D1550[];
