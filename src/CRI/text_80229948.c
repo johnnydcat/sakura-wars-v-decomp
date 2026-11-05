@@ -17989,28 +17989,28 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     void fn_8027D944(void *);
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
-    s32 flag;
     u8 *entry;
-    u8 *dst;
+    s32 flag;
+    Cfg24 *dst;
 
     if (CheckCfg_80270088(arg1) != 0) {
         return fn_80272BE8(arg0, 0xFF000408);
     }
     entry = (u8 *)arg0 + SelectSlot_80270088(arg0) * 0x74;
-    dst = entry + 0x13C8;
+    dst = (Cfg24 *)(entry + 0x13C8);
     if (M2C_FIELD(entry, s32 *, 0x13B8) != 4) {
         return fn_80272BE8(arg0, 0xFF000409);
     }
     flag = (u32)arg1[1] != 0;
     fn_80272DCC(&sp8);
     M2C_FIELD(entry, s32 *, 0x13BC) = flag;
-    *(Cfg24 *)dst = *(Cfg24 *)arg1;
+    dst[0] = *(Cfg24 *)arg1;
     M2C_FIELD(dst, s32 *, 0x18) = 0;
     M2C_FIELD(dst, s32 *, 0x1C) = 0;
     M2C_FIELD(dst, s32 *, 0x20) = 0;
     M2C_FIELD(dst, s32 *, 0x24) = 0;
     fn_80272DD0(&sp8);
-    fn_8027D944(dst + 0x28);
+    fn_8027D944((u8 *)dst + 0x28);
     return 0;
 }
 #pragma pop
@@ -20111,6 +20111,7 @@ s32 fn_80278554(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
+#pragma opt_propagation off
 s32 fn_802786A8(void *arg0, s32 arg1) {
     s32 fn_80243920(void *, s32, s32);
     void fn_80257DA4(s32, s32);
@@ -27862,22 +27863,27 @@ s32 fn_80290738(s32 arg0, s32 arg1, s32 *arg2) {
 }
 
 u8 *fn_80290C60(u8 *arg0) {
-lbl_80570114=arg0;
-memcpy(lbl_8048AA20,arg0+lbl_80415738[0],lbl_80415738[1]-lbl_80415738[0]);
-memcpy(lbl_8048AA20+1,lbl_80570114+lbl_80415738[1],lbl_80415738[2]-lbl_80415738[1]);
-memcpy(lbl_8048AA20+4,lbl_80570114+lbl_80415738[2],lbl_80415738[3]-lbl_80415738[2]);
-memcpy(lbl_8048AA20+8,lbl_80570114+lbl_80415738[3],lbl_80415738[4]-lbl_80415738[3]);
-memcpy(lbl_8048AA20+12,lbl_80570114+lbl_80415738[4],lbl_80415738[5]-lbl_80415738[4]);
-memcpy(lbl_8048AA20+16,lbl_80570114+lbl_80415738[5],lbl_80415738[6]-lbl_80415738[5]);
-memcpy(lbl_8048AA20+20,lbl_80570114+lbl_80415738[6],lbl_80415738[7]-lbl_80415738[6]);
-memcpy(lbl_8048AA20+27,lbl_80570114+lbl_80415738[7],lbl_80415738[8]-lbl_80415738[7]);
-memcpy(lbl_8048AA20+28,lbl_80570114+lbl_80415738[8],lbl_80415738[9]-lbl_80415738[8]);
-memcpy(lbl_8048AA20+29,lbl_80570114+lbl_80415738[9],lbl_80415738[10]-lbl_80415738[9]);
-memcpy(lbl_8048AA20+30,lbl_80570114+lbl_80415738[10],lbl_80415738[11]-lbl_80415738[10]);
-memcpy(lbl_8048AA20+32,lbl_80570114+lbl_80415738[11],lbl_80415738[12]-lbl_80415738[11]);
-memcpy(lbl_8048AA20+34,lbl_80570114+lbl_80415738[12],lbl_80415738[13]-lbl_80415738[12]);
-memcpy(lbl_8048AA20+35,lbl_80570114+lbl_80415738[13],lbl_80415738[14]-lbl_80415738[13]);
-return lbl_8048AA20;
+s32 address=(s32)arg0;
+s32 *offset=lbl_80415738;
+u8 *dst=lbl_8048AA20;
+s32 begin=offset[0];
+s32 size=offset[1]-begin;
+lbl_80570114=(u8 *)address;
+memcpy(dst,(u8 *)(address+begin),size);
+memcpy(dst+1,lbl_80570114+offset[1],offset[2]-offset[1]);
+memcpy(dst+4,lbl_80570114+offset[2],offset[3]-offset[2]);
+memcpy(dst+8,lbl_80570114+offset[3],offset[4]-offset[3]);
+memcpy(dst+12,lbl_80570114+offset[4],offset[5]-offset[4]);
+memcpy(dst+16,lbl_80570114+offset[5],offset[6]-offset[5]);
+memcpy(dst+20,lbl_80570114+offset[6],offset[7]-offset[6]);
+memcpy(dst+27,lbl_80570114+offset[7],offset[8]-offset[7]);
+memcpy(dst+28,lbl_80570114+offset[8],offset[9]-offset[8]);
+memcpy(dst+29,lbl_80570114+offset[9],offset[10]-offset[9]);
+memcpy(dst+30,lbl_80570114+offset[10],offset[11]-offset[10]);
+memcpy(dst+32,lbl_80570114+offset[11],offset[12]-offset[11]);
+memcpy(dst+34,lbl_80570114+offset[12],offset[13]-offset[12]);
+memcpy(dst+35,lbl_80570114+offset[13],offset[14]-offset[13]);
+return dst;
 }
 
 void *fn_80290E2C(s32 arg0) {
