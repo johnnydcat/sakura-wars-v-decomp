@@ -11,6 +11,15 @@ extern s32 lbl_805705F0;
 extern volatile u16 *__memReg;
 extern void *__cpReg;
 extern void *__GXData;
+typedef enum {
+    GXVA80312380_0 = 0, GXVA80312380_1, GXVA80312380_2, GXVA80312380_3,
+    GXVA80312380_4, GXVA80312380_5, GXVA80312380_6, GXVA80312380_7,
+    GXVA80312380_8, GXVA80312380_9, GXVA80312380_10, GXVA80312380_11,
+    GXVA80312380_12, GXVA80312380_13, GXVA80312380_14, GXVA80312380_15,
+    GXVA80312380_16, GXVA80312380_17, GXVA80312380_18, GXVA80312380_19,
+    GXVA80312380_20, GXVA80312380_21, GXVA80312380_22, GXVA80312380_23,
+    GXVA80312380_24, GXVA80312380_25, GXVA80312380_MAX
+} GXVA80312380;
 u64 OSGetTime(void);
 s32 fn_80312110(s32);
 s32 fn_80313550(s32);
@@ -3035,22 +3044,22 @@ s32 __DVDCheckDevice(void) {
  if(*(u8*)0x8000319C==0x81)offset=0x7ED40000;
  lowDone_8056F778=0;
  DVDLowUnencryptedRead(CheckBuffer_804E6140,32,offset,(void(*)(u32))lowCallback);
- while(!lowDone_8056F778){}
+ do {} while(!lowDone_8056F778);
  switch(lowIntType_80570550){
  case 2:
  lowDone_8056F778=0;DVDLowRequestError((void(*)(void))lowCallback);
- while(!lowDone_8056F778){}
+ do {} while(!lowDone_8056F778);
  DVDLowGetImmBufferReg();
  switch(lowIntType_80570550){case 1:break;default:goto fatal;}
  if((u32)DVDLowGetImmBufferReg()&0xFF000000)goto unavailable;
  switch((s32)((u32)DVDLowGetImmBufferReg()&0xFFFFFF)){case 0x52100:break;default:goto device;}
  lowDone_8056F778=0;
  DVDLowReportKey((s32)CheckBuffer_804E6140,0x40000,0,(s32)lowCallback);
- while(!lowDone_8056F778){}
+ do {} while(!lowDone_8056F778);
  switch(lowIntType_80570550) {
  case 2:
  lowDone_8056F778=0;DVDLowRequestError((void(*)(void))lowCallback);
- while(!lowDone_8056F778){}
+ do {} while(!lowDone_8056F778);
  DVDLowGetImmBufferReg();
  switch(lowIntType_80570550){case 1:break;default:goto fatal;}
  if((u32)DVDLowGetImmBufferReg()&0xFF000000)goto unavailable;
@@ -3065,7 +3074,7 @@ s32 __DVDCheckDevice(void) {
  default:goto fatal;
  }
  device: {
- Color bg={0,0,0,0};Color fg={255,255,255,0};const char *msg;const char **msgs;
+ Color fg={255,255,255,0};Color bg={0,0,0,0};const char *msg;const char **msgs;
  if(SCGetLanguage()==0)OSSetFontEncode(1);else OSSetFontEncode(0);
  msgs=__DVDDeviceErrorMessage;
  if(SCGetLanguage()>6)msg=msgs[1];else msg=msgs[SCGetLanguage()];
@@ -6348,13 +6357,9 @@ void fn_80312380(u32 arg0, u32 arg1) {
         M2C_FIELD(gx, u32 *, 0x18) = __rlwimi(M2C_FIELD(gx, u32 *, 0x18), arg1, 14, 16, 17);
         break;
     }
-    case 22:
-    case 23:
-    case 24:
     case 25:
-        goto done;
+        break;
     }
-done:
     if (M2C_FIELD(__GXData, u8 *, 0x524) != 0 || M2C_FIELD(__GXData, u8 *, 0x525) != 0) {
         M2C_FIELD(__GXData, u32 *, 0x14) = __rlwimi(M2C_FIELD(__GXData, u32 *, 0x14), M2C_FIELD(__GXData, u32 *, 0x520), 11, 19, 20);
     } else {
