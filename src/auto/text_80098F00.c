@@ -1036,7 +1036,7 @@ void fn_8009ABAC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x22C) = 0;
 }
 
-void fn_8009ABB8(void) {
+void fn_8009ABB8(void *arg0) {
 
 }
 
