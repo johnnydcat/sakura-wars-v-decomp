@@ -2,8 +2,9 @@
 #include "common.h"
 #include "stdarg.h"
 static inline s32 TextureFlags(s32 enabled) {
-    if (enabled) return 2;
-    return 0;
+    s32 flags = 0;
+    if (enabled) flags = 2;
+    return flags;
 }
 static inline void Init_80361BE4(s32 obj, s32 mode, s32 enabled) {
     void fn_8039289C(s32, s32, s32);
@@ -2993,15 +2994,17 @@ extern s32 lbl_805709A0;
 s32 ctx = lbl_805709A0;
 s32 obj;
 s32 node;
+s32 mode;
 s32 flags;
 if (!arg0) return 0;
 if (arg1 <= 2) return 0;
 if (arg2 <= 2) return 0;
 obj = fn_80372F34(0x64);
 if (!obj) return 0;
+mode=2;
 flags=0;
 if(arg3 != 0) flags=2;
-fn_8039289C(obj,2,flags);
+fn_8039289C(obj,mode,flags);
 fn_80393174(obj,arg0,arg1,arg2);
 fn_80392908(obj);
 M2C_FIELD(ctx,s32*,0x124)=1;
@@ -3057,7 +3060,7 @@ M2C_FIELD(M2C_FIELD(node,void**,8),void**,4)=(void*)fn_80361B54;
 M2C_FIELD(M2C_FIELD(node,void**,8),s32*,0)=obj;
 return 1;
 }
-#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw on
 s32 fn_803622B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -3072,7 +3075,8 @@ if (arg1<=2) return 0;
 if (arg2<=2) return 0;
 obj=fn_80372F34(0x64);
 if (!obj) return 0;
-flags=0; if(arg3) flags=2;
+flags=0;
+if(arg3) flags=2;
 fn_8039289C(obj,3,flags);
 fn_8039316C(obj,arg0,arg1,arg2);
 fn_80392908(obj);
@@ -3396,8 +3400,8 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_UNK fn_8039E270();
  void *p;
  s32 m;
- s32 mask;
- s32 flags;
+ u32 flags;
+ u32 mask;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
  p=(void*)(arg0->unk1A4+arg0->unk1B0*16);
  M2C_FIELD(p,s32*,4)=0;
@@ -3407,9 +3411,10 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
  arg0->unk1B0++;
- mask=0xFFFF;
+
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)|=M2C_FIELD(arg0->unk120,u32*,0x10);
+ mask=0xFFFF;
  flags=M2C_FIELD(p,u32*,0)|((M2C_FIELD(arg0->unk120,u16*,0x42)&mask)<<12);
  flags|=arg1<<28;
  M2C_FIELD(p,u32*,0)=flags|((arg2&15)<<8);
@@ -4193,6 +4198,41 @@ M2C_FIELD(arg0,u16*,0xDE6)=result*16;
 return 1;
 }
 
+#pragma dont_inline on
+s32 fn_80364F88(s32 arg0,s32 arg1) {
+void fn_8037EDD0(s32,s32,s32);
+u16 a,b;
+u32 c,d,e;
+s32 result;
+if(arg1==0) return 0;
+M2C_FIELD(arg0,s32*,0xDA0)=arg1;
+fn_8037EDD0((s32)arg0+0xDC0,arg1+0x14,4);
+fn_8037EDD0((s32)arg0+0xDC4,M2C_FIELD(arg0,s32*,0xDA0)+0x18,4);
+fn_8037EDD0((s32)arg0+0xDE2,M2C_FIELD(arg0,s32*,0xDA0)+0x10,2);
+fn_8037EDD0((s32)arg0+0xDE0,M2C_FIELD(arg0,s32*,0xDA0)+0x12,2);
+fn_8037EDD0((s32)arg0+0xDD8,M2C_FIELD(arg0,s32*,0xDA0)+0x1C,4);
+a=M2C_FIELD(arg0,u16*,0xDE2);
+b=M2C_FIELD(arg0,u16*,0xDE0);
+c=M2C_FIELD(arg0,u32*,0xDC0);
+d=M2C_FIELD(arg0,u32*,0xDC4);
+e=M2C_FIELD(arg0,u32*,0xDD8);
+a=(a>>8)|(a<<8);
+b=(b>>8)|(b<<8);
+c=((c>>24)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000));
+d=((d>>24)|((d>>8)&0xFF00))|((d<<24)|((d<<8)&0xFF0000));
+e=((e>>24)|((e>>8)&0xFF00))|((e<<24)|((e<<8)&0xFF0000));
+M2C_FIELD(arg0,u32*,0xDC0)=c;
+M2C_FIELD(arg0,u32*,0xDC4)=d;
+M2C_FIELD(arg0,u16*,0xDE2)=a;
+M2C_FIELD(arg0,u16*,0xDE0)=b;
+M2C_FIELD(arg0,u32*,0xDD8)=e;
+if(b>a) a=b;
+result=fn_80363DDC(a);
+M2C_FIELD(arg0,u16*,0xDE8)=result;
+M2C_FIELD(arg0,u16*,0xDE6)=result*16;
+return 1;
+}
+#pragma dont_inline reset
 s32 fn_80365220(s32 arg0, s32 arg1) {
  s32 fn_80365758(void*);
  void *fn_8037CF7C(s32,s32);
