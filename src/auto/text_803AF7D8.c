@@ -1178,19 +1178,21 @@ extern "C" s32 fn_803B1F90(void *arg0, s32 arg1) {
         }
         fn_803B27B8((s32) arg0);
         node = M2C_FIELD(arg0, void **, 0x20);
-        while (node != NULL) {
-            cur = node;
-            node = M2C_FIELD(node, void **, 0x20);
-            if (M2C_FIELD(cur, void **, 4) != NULL) {
-                fn_8037D0E8(M2C_FIELD(cur, void **, 4), 0);
+        if (node != NULL) {
+            while (node != NULL) {
+                cur = node;
+                node = M2C_FIELD(node, void **, 0x20);
+                if (M2C_FIELD(cur, void **, 4) != NULL) {
+                    fn_8037D0E8(M2C_FIELD(cur, void **, 4), 0);
+                }
+                if (M2C_FIELD(cur, void **, 8) != NULL) {
+                    fn_8037D0E8(M2C_FIELD(cur, void **, 8), 0);
+                }
+                if (M2C_FIELD(cur, void **, 0xC) != NULL) {
+                    fn_8037D0E8(M2C_FIELD(cur, void **, 0xC), 0);
+                }
+                fn_8037D0E8(cur, 0);
             }
-            if (M2C_FIELD(cur, void **, 8) != NULL) {
-                fn_8037D0E8(M2C_FIELD(cur, void **, 8), 0);
-            }
-            if (M2C_FIELD(cur, void **, 0xC) != NULL) {
-                fn_8037D0E8(M2C_FIELD(cur, void **, 0xC), 0);
-            }
-            fn_8037D0E8(cur, 0);
         }
         fn_803AFFB8(arg0, 0);
         if (arg1 > 0) {
@@ -1595,6 +1597,8 @@ extern "C" void fn_80255344(s32,void *,void *);
 extern "C" void DCFlushRangeNoSync(void *,u32);
 extern "C" void *memset(void *,int,u32);
 extern "C" void fn_8037413C(s32,void *,s32);
+#pragma push
+#pragma optimization_level 2
 #pragma cplusplus on
 extern "C" void fn_803B2ED4(void *arg0) {
  s32 info[18];
@@ -1618,6 +1622,7 @@ extern "C" void fn_803B2ED4(void *arg0) {
  }
  }
 }
+#pragma pop
 #pragma cplusplus off
 
 void fn_803B3008(void *arg0, s32 arg1) {
