@@ -831,8 +831,7 @@ void fn_80306A30(u32 arg0) {
         fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
     } else if (arg0 & 1) {
         lbl_80570508 = __OSGetSystemTime();
-        lbl_80570514 = 0;
-        lbl_805704B4 = 0;
+        lbl_805704B4 = lbl_80570514 = 0;
         OSCreateAlarm(lbl_804E5E20);
         OSSetAlarm(lbl_804E5E20, (u64)((*(u32 *)0x800000F8 / 4) / 1000 * 100), fn_803067E0);
     } else {
@@ -1347,6 +1346,38 @@ void fn_80309730(u32 arg0) {
     }
 }
 
+void fn_803097F0(u32 arg0) {
+    s32 fn_80347320(void *, void *, s32, void *, void *);
+    s32 fn_803473A0(void *, s32, s32, void *, void *);
+    s32 fn_80348000(void *, void *, void *);
+    extern void (*lbl_80570540[2])(s32, s32);
+    extern u8 lbl_804E5EE0[];
+    extern s32 lbl_8057053C;
+    void (*cb)(s32, s32);
+    NandState *work = (NandState *) lbl_804E5EE0;
+    s32 i = 0;
+
+    if (arg0 == 0x80) {
+        lbl_8057053C = work->bufs[1].index;
+        if (fn_803473A0(&work[i], 0x80, 0, fn_80309730, work->block) != 0) {
+            cb = lbl_80570540[0];
+            if (cb != NULL) {
+                cb(2, 0);
+            }
+        }
+    } else {
+        work->bufs[0].index = 1;
+        if (fn_80347320(&work[i], &work[i].bufs[0], 0x80, fn_80309470, work->block) != 0) {
+            if (fn_80348000(&work[i], fn_80309440, work->block) != 0) {
+                cb = lbl_80570540[0];
+                if (cb != NULL) {
+                    cb(2, 0);
+                }
+            }
+        }
+    }
+}
+
 void fn_803098E0(s32 arg0) {
     s32 fn_80347320(void *, void *, s32, void *, void *);
     void fn_803095D0();
@@ -1486,6 +1517,27 @@ void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32)) {
     M2C_FIELD(__ErrorInfo, u32 *, 0xC) = __div2i(OSGetTime(), *(u32 *) 0x800000F8 >> 2);
     lbl_80570540[0] = arg1;
     fn_8030C570(fn_80309D70);
+}
+
+s32 fn_80309E60(const char *a, const char *b)
+{
+    s32 fn_8021C64C(const char *, const char *, u32);
+
+    if (a[0] != 0 && b[0] != 0) {
+        if (fn_8021C64C(a, b, 4) != 0) {
+            return 0;
+        }
+    }
+    if (a[4] == 0 || b[4] == 0 || fn_8021C64C(a + 4, b + 4, 2) != 0) {
+        return 0;
+    }
+    if (((const u8 *)a)[6] != 0xFF && ((const u8 *)b)[6] != 0xFF && ((const u8 *)a)[6] != ((const u8 *)b)[6]) {
+        return 0;
+    }
+    if (((const u8 *)a)[7] != 0xFF && ((const u8 *)b)[7] != 0xFF && ((const u8 *)a)[7] != ((const u8 *)b)[7]) {
+        return 0;
+    }
+    return 1;
 }
 
 void __DVDShowFatalMessage(void) {
@@ -2316,20 +2368,20 @@ u8 *fn_80310660(s32 arg0, s32 arg1) {
     s32 fn_803151A0(void *);
     s32 fn_803151D0(void *);
     s32 stage;
-    u8 ret;
+    s32 ret;
     s32 idx;
 
     stage = fn_803151A0((void *)arg0);
-    ret = (u8)fn_803151D0((void *)arg0);
+    ret = fn_803151D0((void *)arg0);
     idx = arg1 % 8;
     if ((u32)(stage - 8) > 2U) {
         if (stage == 6) {
-            if (ret != 0) {
+            if ((u8)ret != 0) {
                 return (u8 *)__GXData + idx * 0x10 + 0x358;
             }
             return (u8 *)__GXData + idx * 0x10 + 0x2D8;
         }
-        if (ret != 0) {
+        if ((u8)ret != 0) {
             return (u8 *)__GXData + idx * 0x10 + 0x2D8;
         }
         return (u8 *)__GXData + idx * 0x10 + 0x258;
