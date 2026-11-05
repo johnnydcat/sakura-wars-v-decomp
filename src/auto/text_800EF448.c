@@ -10419,6 +10419,44 @@ void fn_8010D63C(void) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_8010D6E4(s32 arg0) {
+    s32 fn_8010D838(s32, s32);
+    s32 fn_801B4334(s32, s32);
+    s32 tbl[6] = { 0x44C, 0x4B0, 0x514, 0x578, 0x5DC, 0x640 };
+    s32 count;
+    UnkSelectionOwner *obj;
+
+    count = 0;
+    if (fn_8010D838(arg0, 0x1B5F) != 0) {
+        count = 1;
+    }
+    if (fn_8010D838(arg0, 0x1B60) != 0) {
+        count++;
+    }
+    if (fn_8010D838(arg0, 0x1B61) != 0) {
+        count++;
+    }
+    if (fn_8010D838(arg0, 0x1B62) != 0) {
+        count++;
+    }
+    if (fn_8010D838(arg0, 0x1B63) != 0) {
+        count++;
+    }
+    if (fn_8010D838(arg0, 0x1B64) != 0) {
+        count++;
+    }
+    obj = (UnkSelectionOwner *) fn_801B4334(arg0, 0x186A0);
+    if (obj != NULL) {
+        if (count != 0) {
+            obj->selection.v03(tbl[count - 1], 1);
+        } else {
+            fn_801B3A84(arg0, 0x186A0);
+        }
+    }
+}
+#pragma cplusplus reset
+
 s32 fn_8010D9A0(s32 arg0, s32 arg1) {
     switch (arg1) {
     case 0x1B5F:
@@ -20791,10 +20829,10 @@ void fn_801349E4(void *arg0) {
     u64 saved;
     s32 gfx;
     s32 mat;
+    BOOL check;
 
     fn_80196964(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x68) &&
-        ((s32 (*)(void *))M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x58))(arg0)) {
+    if (M2C_FIELD(arg0, s32 *, 0x68) && ((struct ActorVt *)arg0)->v20()) {
         gfx = lbl_805709A0;
         saved = M2C_FIELD(M2C_FIELD(gfx, void **, 0x120), u16 *, 0x42);
         fn_80362BB0((void *)gfx);
@@ -20804,7 +20842,8 @@ void fn_801349E4(void *arg0) {
         fn_8036AFF0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4c), s32 *, 0x1A8), mtx, 2);
         mat = fn_80362980(lbl_805709A0);
         fn_8039E2A8((void *)mat, (void *)mat, mtx);
-        if (fn_801C113C(M2C_FIELD(arg0, void **, 0x4c)) == 0) {
+        check = fn_801C113C(M2C_FIELD(arg0, void **, 0x4c)) == 0;
+        if (check) {
             mat = fn_80362980(lbl_805709A0);
             v = lbl_803BF2D0;
             v.y = lbl_80572CE0;
@@ -24803,13 +24842,13 @@ void fn_801443A8(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_80145118(void *arg0,s16 arg1,s16 arg2,s16 arg3,s16 arg4,s32 arg5) {
+s32 fn_80145118(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
  map=M2C_FIELD(arg0,void **,0x34);
- xmin=arg1-arg3; xmax=arg1+arg3;
+ xmax=arg1+arg3; xmin=arg1-arg3;
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
