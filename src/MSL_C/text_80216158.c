@@ -1653,6 +1653,29 @@ f64 fn_80220964(f64 x, s32 arg0) {
 }
 
 #pragma fp_contract off
+f64 fn_802214FC(f64 x) {
+f64 fn_80221248(f64);
+extern s32 lbl_80570068;
+extern f64 lbl_80570090;
+extern const f64 lbl_80574C48,lbl_80574C50,lbl_80574C58,lbl_80574C60,lbl_80574C68;
+s32 k, hi; u32 low, i; f64 y, z;
+hi=*(s32*)&x; low=((u32*)&x)[1]; k=0;
+if(hi<0x100000){
+if(((hi&0x7fffffff)|low)==0){lbl_80570068=33;return lbl_80574C48/lbl_80570090;}
+if(hi<0){lbl_80570068=33;return (x-x)/lbl_80570090;}
+k=-54; x*=lbl_80574C50; hi=*(s32*)&x;
+}
+if(hi>=0x7ff00000) return x+x;
+k+=(hi>>20)-1023;
+i=(u32)k>>31;
+*(s32*)&x=(hi&0xfffff)|((1023-i)<<20);
+y=(s32)(k+i);
+z=lbl_80574C58*y+lbl_80574C60*fn_80221248(x);
+return z+lbl_80574C68*y;
+}
+#pragma fp_contract reset
+
+#pragma fp_contract off
 f64 fn_802221A8(f64 x, f64 y) {
 extern f64 lbl_80574DE0, lbl_80574DE8, lbl_80574DF0, lbl_80574DF8, lbl_80574E00, lbl_80574E08, lbl_80574E10, lbl_80574E18, lbl_80574E20;
 f64 z,r,qx,a,hz;
