@@ -6507,7 +6507,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma global_optimizer off
 void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8*,...);
@@ -7047,7 +7047,7 @@ u8 *p;
 u32 i;
 fn_8024750C();
 for(i=0,p=lbl_80461350;i<16;i++,p+=0xE4) {
-if(p[0]==1 && p!=0) {
+if((s32)p[0]==1 && p!=0) {
 if((p==0?-1:((p[1]>>1)&1))==1) fn_8024815C(p);
 if((p==0?-1:(p[1]&1))==1) {
 if(M2C_FIELD(p,s32 *,0xB4)==1) fn_802484B8(p); else fn_802482AC(p);
@@ -10069,6 +10069,42 @@ s32 fn_80258054(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0xC54);
     *arg2 = M2C_FIELD(arg0, s32 *, 0xC58);
     return 0;
+}
+
+void fn_802580C8(void) {
+    extern void fn_8025DFF0();
+    extern void fn_8025E1F4();
+    extern void fn_8025E2F8();
+    extern void fn_8025E3FC();
+    extern void fn_8025ED50();
+    extern void fn_8025F704();
+    extern u8 lbl_80471E28[];
+    u8 *a = lbl_80471E28;
+    u8 *b = lbl_80471E28 + 0x28;
+    u8 *c = lbl_80471E28 + 0x78;
+    u8 *d = lbl_80471E28 + 0xA0;
+    u8 *e = lbl_80471E28 + 0xC8;
+
+    memset(a, 0, 0x28);
+    memset(b, 0, 0x50);
+    memset(c, 0, 0x28);
+    memset(d, 0, 0x28);
+    memset(e, 0, 0x28);
+    M2C_FIELD(a, void **, 0x4) = fn_8025ED50;
+    M2C_FIELD(a, void **, 0x8) = fn_8025ED50;
+    M2C_FIELD(a, void **, 0xC) = fn_8025F704;
+    M2C_FIELD(b, void **, 0x4) = fn_8025DFF0;
+    M2C_FIELD(b, void **, 0x8) = fn_8025DFF0;
+    M2C_FIELD(b, void **, 0xC) = fn_8025DFF0;
+    M2C_FIELD(b, void **, 0x10) = fn_8025DFF0;
+    M2C_FIELD(b, void **, 0x2C) = fn_8025DFF0;
+    M2C_FIELD(b, void **, 0x30) = fn_8025DFF0;
+    M2C_FIELD(b, void **, 0x34) = fn_8025DFF0;
+    M2C_FIELD(b, void **, 0x38) = fn_8025DFF0;
+    M2C_FIELD(c, void **, 0x8) = fn_8025E1F4;
+    M2C_FIELD(c, void **, 0xC) = fn_8025E1F4;
+    M2C_FIELD(d, void **, 0xC) = fn_8025E2F8;
+    M2C_FIELD(e, void **, 0xC) = fn_8025E3FC;
 }
 
 void fn_802581CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
