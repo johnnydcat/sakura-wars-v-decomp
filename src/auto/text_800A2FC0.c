@@ -115,6 +115,7 @@ struct VMotion {
     virtual void v05();
     virtual void v06(s32 arg1);
 };
+extern "C" { static inline void MotionCall03(void *p, s32 a, s32 b) { ((VMotion *)p)->v03(a,b); } }
 struct VSwitch {
     u8 pad[4];
     virtual void v00();
@@ -9626,6 +9627,59 @@ extern "C" void fn_800C91EC(void *arg0) {
         fn_800BB2C4(next, 0);
     }
 }
+
+M2C_UNK fn_800C9264(void *arg0, s32 arg1, s32 *arg2) {
+    M2C_UNK fn_800179FC(void *, const char *, ...);
+    s32 fn_800B0A58(s32, s32, M2C_UNK, M2C_UNK);
+    extern const char lbl_803B9B58[];
+    s32 a;
+    s32 b;
+    s32 r;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x50)) {
+    case 0:
+        r = fn_800B0A58(M2C_FIELD(arg0, s32 *, 0xA4), M2C_FIELD(arg0, s32 *, 0x54), 0x13, 0);
+        switch (r) {
+        default:
+            fn_800179FC(arg0, lbl_803B9B58 + 0xB4, M2C_FIELD(arg0, s32 *, 0x54), r);
+        case 0:
+            a = 1; b = 1;
+            break;
+        case 1:
+            a = 1; b = 0;
+            break;
+        case 2:
+            a = 1; b = 2;
+            break;
+        case 3:
+            a = 3; b = 1;
+            break;
+        case 4:
+            a = 3; b = 0;
+            break;
+        case 5:
+            a = 3; b = 2;
+            break;
+        }
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        a = 2; b = 1;
+        break;
+    case 5:
+        a = 4; b = 0;
+        break;
+    }
+    if (arg1 != 0) {
+        *(s32 *)arg1 = a;
+    }
+    if (arg2 != NULL) {
+        *arg2 = b;
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_800C9520(void *arg0) {
@@ -14809,6 +14863,30 @@ if(arg1>0) fn_80017884(arg0);
 }
 return arg0;
 }
+
+void fn_800E5FB8(void *arg0) {
+s32 fn_80092B34(M2C_UNK,M2C_UNK);
+extern const f32 lbl_80572274;
+s32 alpha;
+u32 color;
+void *p;
+if ((M2C_FIELD(arg0,s32 *,4)&0x8000) && (fn_80092B34(0,0x410)||fn_80092B34(0,0x800)))
+M2C_FIELD(arg0,s32 *,0xB4)-=lbl_80572274;
+else M2C_FIELD(arg0,s32 *,0xB4)+=lbl_80572274;
+alpha=M2C_FIELD(arg0,s32 *,0xB4);
+if(alpha>255)alpha=255;
+if(alpha<0)alpha=0;
+p=M2C_FIELD(arg0,void **,0x98);
+M2C_FIELD(arg0,s32 *,0xB4)=alpha;
+if(p) {
+color=alpha<<24;
+M2C_FIELD(p,u32 *,0x74)=(M2C_FIELD(p,u32 *,0x74)&0xFFFFFF)|(alpha<<24);
+M2C_FIELD(p,u32 *,0x78)=color|(M2C_FIELD(p,u32 *,0x78)&0xFFFFFF);
+M2C_FIELD(p,u32 *,0x7C)=color|(M2C_FIELD(p,u32 *,0x7C)&0xFFFFFF);
+M2C_FIELD(p,u32 *,0x80)=color|(M2C_FIELD(p,u32 *,0x80)&0xFFFFFF);
+}
+}
+
 #pragma cplusplus reset
 
 void fn_800E60F4(void) {
