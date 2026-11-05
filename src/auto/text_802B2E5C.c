@@ -90,27 +90,30 @@ f32 fn_802B32E0(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x28) * (f32) fn(obj);
 }
 
-f32 fn_802B3340(void *arg0,s32 arg1) {
+#pragma cplusplus on
+#pragma fp_contract off
+extern "C" f32 fn_802B3340(void *arg0,s32 arg1) {
 void fn_802B3470(void *,void *,f32,f32,f32);
 extern const f32 lbl_80575230;
-u8 glyph[24]; f32 scale; f32 offset; f32 width; void *font;
-font=M2C_FIELD(arg0,void **,0x48);
-M2C_FIELD(M2C_FIELD(font,void **,0),void (**)(void *,void *,s32),0x50)(font,glyph,arg1);
+u8 glyph[24]; f32 centered; f32 offset; f32 width; Font802B3340 *font;
+font=M2C_FIELD(arg0,Font802B3340 **,0x48);
+font->glyph(glyph,arg1);
 if(M2C_FIELD(arg0,u8 *,0x43)) {
-scale=M2C_FIELD(arg0,f32 *,0x24);
+
 width=M2C_FIELD(arg0,f32 *,0x44);
-offset=(width-(f32)(s8)glyph[6]*scale)*lbl_80575230+(f32)(s8)glyph[4]*scale;
+centered=width-(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
+offset=centered*lbl_80575230+(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
 } else {
-scale=M2C_FIELD(arg0,f32 *,0x24);
-width=(f32)(s8)glyph[6]*scale;
-offset=(f32)(s8)glyph[4]*scale;
+
+width=(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
+offset=(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
 }
 fn_802B3470(arg0,glyph,M2C_FIELD(arg0,f32 *,0x2C)+offset,M2C_FIELD(arg0,f32 *,0x30),M2C_FIELD(arg0,f32 *,0x34));
 M2C_FIELD(arg0,f32 *,0x2C)+=width;
 return width;
 }
-
-#pragma dont_inline off
+#pragma fp_contract reset
+#pragma cplusplus reset
 
 void *fn_802B36F0(void *arg0) {
     M2C_UNK fn_802B2E60();
