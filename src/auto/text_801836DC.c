@@ -6834,7 +6834,7 @@ void *fn_801A150C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x54) = fn_800121E8();
     tbl = lbl_803C2BA0;
     p = tbl.a;
-    for (i = 0, off = 0; i < 3; i++, off += 4, p++) {
+    for (i = 0, off = 0; i < 3; i++, p++, off += 4) {
         mem = fn_8001787C(0x120);
         if (mem != 0) {
             sub = arg0;
@@ -13435,14 +13435,14 @@ extern "C" s32 fn_801C42F8(void *arg0, u8 *arg1) {
     return pos;
 }
 
+extern "C" s32 fn_803767F0(void *,void *);
+extern "C" s32 fn_80377264(void *,void *);
 #pragma use_lmw_stmw on
 s32 fn_801C548C(void *arg0) {
  extern void *lbl_8056FFBC;
  extern void *lbl_80570010;
  s32 fn_801C8D28(void *);
- s32 fn_803767F0(void *,void *);
- s32 fn_80377264(void *,void *);
- u32 *count;
+ s32 *count;
  void **out;
  void *actor;
  u32 n,i;
@@ -13453,7 +13453,7 @@ s32 fn_801C548C(void *arg0) {
  if(actor && M2C_FIELD(actor,s32 *,0x3B4)==1) {
  s32 enabled=0;
  M2C_FIELD(global,s32 *,0xBB0)=0;
- count=(u32 *)((u8 *)global+0xBB0);
+ count=(s32 *)((u8 *)global+0xBB0);
  out=(void **)((u8 *)global+0xBB4);
  if(lbl_80570010) enabled=M2C_FIELD(lbl_80570010,u32 *,0x58)&1;
  if(enabled) {
