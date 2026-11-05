@@ -116,8 +116,8 @@ struct Unk4CC {
     virtual void v08(s32 arg);
 };
 
-static inline void CallUnk4CCV08(void *obj, s32 arg) {
-    ((Unk4CC *) obj)->v08(arg);
+static inline void CallUnk4CCV06(void *obj, s32 arg) {
+    ((Unk4CC *) obj)->v06(arg);
 }
 
 extern "C" M2C_UNK fn_801A47CC(s32);
@@ -11393,20 +11393,21 @@ M2C_UNK fn_801C0370(s32);
 M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
 extern s32 lbl_8056FFBC;
 extern const f32 lbl_805728B0,lbl_805728B4,lbl_805728B8,lbl_805728BC;
-f32 q[4]; void *p; s32 zero;
+f32 q[4]; void *p; s32 zero; void *self;
+self=arg0;
 if (arg1==0x2C) {
-fn_801C0370(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x46C));
+fn_801C0370(M2C_FIELD(M2C_FIELD(self,void **,0x4C),s32 *,0x46C));
 zero=0;
 p=M2C_FIELD(lbl_8056FFBC,void **,0xBB4);
 M2C_FIELD(p,s32 *,0xEC)=zero;
 M2C_FIELD(p,s32 *,0xA4)|=0x2000000;
 M2C_FIELD(p,s32 *,0xB0)|=0x40;
 q[0]=lbl_805728B0; q[1]=lbl_805728B4; q[2]=lbl_805728B8; q[3]=lbl_805728BC;
-fn_803A11D0(q,q,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x46C)+0xBC);
+fn_803A11D0(q,q,M2C_FIELD(M2C_FIELD(self,void **,0x4C),s32 *,0x46C)+0xBC);
 M2C_FIELD(p,f32 *,0xBC)=q[0]; M2C_FIELD(p,f32 *,0xC0)=q[1]; M2C_FIELD(p,f32 *,0xC4)=q[2]; M2C_FIELD(p,f32 *,0xC8)=q[3];
 M2C_FIELD(p,s32 *,0xA4)|=0x2000000;
 M2C_FIELD(p,s32 *,0xB0)|=0x40;
-M2C_FIELD(arg0,s32 *,0x88)=zero;
+M2C_FIELD(self,s32 *,0x88)=zero;
 }
 }
 #pragma global_optimizer reset
