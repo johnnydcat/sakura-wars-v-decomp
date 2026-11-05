@@ -1,5 +1,17 @@
 /* Functions from 0x8021213C to 0x802131C4, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+extern "C" void fn_8037D0E8(void *,s32);
+extern "C" void *fn_803ACD98(void *,const s8 *,s32,s32);
+extern "C" s32 strlen(const s8 *);
+struct Event12E34 { s32 unk0,unk4; void *str; s32 unkC,unk10; };
+extern "C" Event12E34 *fn_803AF448(void *);
+extern "C" void fn_803AF53C(void *,s32,void *);
+struct Value12E34 {
+void *str; s32 value,flags;
+~Value12E34() { if(this && str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0); }
+};
+#pragma cplusplus reset
 typedef struct Pair130A4 { s32 a,b; } Pair130A4;
 typedef union Wide130A4 { u64 v; Pair130A4 p; } Wide130A4;
 extern s32 lbl_8056F580;
@@ -331,5 +343,36 @@ void fn_8021302C(void *arg0) {
         fn_8009429C(arg0, &sp8);
     }
 }
+
+void fn_802130A4(void *arg0) {
+u64 fn_803ADAB8(Pair130A4 *, s32);
+u64 fn_803AD5E0(Pair130A4 *, s32);
+u64 fn_803AD394(Pair130A4 *);
+u64 fn_803AD7F8(Pair130A4 *);
+s32 fn_803AD36C(Pair130A4 *);
+void fn_80094E5C(void *, s32, s32 *);
+M2C_UNK fn_8009429C(void *, s32 *);
+
+Pair130A4 base, value;
+Wide130A4 a,b,c,d;
+s32 out,zero;
+Pair130A4 *src=M2C_FIELD(arg0,Pair130A4 **,0x38);
+base.a=src->a; base.b=src->b;
+switch(M2C_FIELD(arg0,s32*,0x58)){
+case 0:
+fn_8021291C(arg0);
+a.v=fn_803ADAB8(&base,lbl_8056F580);
+if(a.p.b>=0) {out=a.p.b; fn_80094E5C(arg0,0x100F1000,&out); M2C_FIELD(arg0,s32*,0x58)++; break;}
+M2C_FIELD(arg0,s32*,0x58)++;
+case 1:
+b.v=fn_803AD5E0(&base,0); value=b.p;
+while(fn_803AD36C(&value)!=0xC0){
+c.v=fn_803AD394(&value); fn_80212B20(arg0,c.p.b);
+d.v=fn_803AD7F8(&value);value=d.p;
+}
+zero=0;fn_8009429C(arg0,&zero);break;
+}
+}
+
 #pragma dont_inline off
 
