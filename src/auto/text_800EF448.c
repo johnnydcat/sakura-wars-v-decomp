@@ -10264,6 +10264,38 @@ void fn_80112698(void) {
     fn_801A47CC();
 }
 
+s32 fn_8011269C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_80112A04();
+    void *fn_80113214();
+    void *fn_8011361C();
+    void *obj;
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return 0;
+    }
+    switch (arg1) {
+    case 14:
+        obj = fn_8001787C(0x1CC);
+        if (obj != NULL) {
+            obj = fn_80112A04(obj, arg0, arg1, arg2, arg3);
+        }
+        return (s32)obj;
+    case 15:
+        obj = fn_8001787C(0xC0);
+        if (obj != NULL) {
+            obj = fn_80113214(obj, arg0, arg1, arg2, arg3);
+        }
+        return (s32)obj;
+    case 21:
+        obj = fn_8001787C(0x78);
+        if (obj != NULL) {
+            obj = fn_8011361C(obj, arg0, arg1, arg2, arg3);
+        }
+        return (s32)obj;
+    }
+    return 0;
+}
+
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801B3A84(s32, s32);
 extern "C" void fn_80112B80(void *arg0) {
