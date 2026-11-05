@@ -1,7 +1,8 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 static inline void CriOffsets8025E2F8(s32 *offsets, s32 x, s32 y, s16 *size) {
- s32 x8=x*8, x16=x*16, y8=y*8, y16=y*16;
+ s32 y16, y8, x16, x8;
+ x8=x*8; x16=x*16; y8=y*8; y16=y*16;
  offsets[0]=y8+x8*size[0];
  offsets[1]=y16+x16*size[1];
 }
