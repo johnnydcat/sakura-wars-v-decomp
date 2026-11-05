@@ -3467,3 +3467,28 @@ void *fn_803250F0(void) {
 
     return &lbl_804E7388;
 }
+#pragma cplusplus on
+extern "C" s32 fn_80318040(VItem80318 *arg0, s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,f32 x,f32 y) {
+ s32 result=0;
+ s32 id;
+ if(arg0->s20()) {
+ if(arg0->s21(x,y)) {
+ if(arg0->s07(arg1)) {
+ arg0->s12(x,y);
+ id=arg0->s06();
+ M2C_FIELD(arg0,VNode**,0x28)->v11(id,3,arg5);
+ } else {
+ arg0->s08(arg1,1); arg0->s09();
+ id=arg0->s06();
+ M2C_FIELD(arg0,VNode**,0x28)->v11(id,1,arg5);
+ }
+ result=1;
+ } else if(arg0->s07(arg1)) {
+ arg0->s08(arg1,0); arg0->s10();
+ id=arg0->s06();
+ M2C_FIELD(arg0,VNode**,0x28)->v11(id,2,arg5);
+ }
+ }
+ return result;
+}
+#pragma cplusplus reset
