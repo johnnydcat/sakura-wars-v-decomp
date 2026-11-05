@@ -1342,6 +1342,18 @@ void fn_80309030(void) {
     lbl_805704E8 = 1;
 }
 
+void __DVDPrepareReset(void) {
+    s32 OSDisableInterrupts(void);
+    void OSEnableInterrupts(void);
+    extern s32 lbl_805704E8;
+    OSDisableInterrupts();
+    lbl_805704E8 = 0;
+    fn_80308F10((void (*)(s32, void *))fn_80309030);
+    OSEnableInterrupts();
+    while (*(volatile s32 *)&lbl_805704E8 != 1) {
+    }
+}
+
 s32 fn_80309180(void *arg0) {
     s32 fn_8030C9F0(void);
     extern u8 lbl_804E5E20[];
@@ -3155,12 +3167,13 @@ void __GXInitRevisionBits(void) {
 extern void *__GXData;
 u32 i;
 u32 reg;
+void *gx=__GXData;
 for(i=0;i<8;i++) {
-M2C_FIELD((char*)__GXData+i*4,u32*,0x1C) |= 0x40000000;
-M2C_FIELD((char*)__GXData+i*4,u32*,0x3C) |= 0x80000000;
+M2C_FIELD((char*)gx+i*4,u32*,0x1C) |= 0x40000000;
+M2C_FIELD((char*)gx+i*4,u32*,0x3C) |= 0x80000000;
 *(volatile u8*)0xCC008000=8;
 *(volatile u8*)0xCC008000=i|0x80;
-*(volatile u32*)0xCC008000=M2C_FIELD((char*)__GXData+i*4,u32*,0x3C);
+*(volatile u32*)0xCC008000=M2C_FIELD((char*)gx+i*4,u32*,0x3C);
 }
 reg=0;
 reg=__rlwimi(reg,0x3F,0,26,31);
@@ -3389,6 +3402,8 @@ void fn_803125F0(void) {
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_803126A0(void) {
 extern void *__GXData;
 extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
@@ -3400,6 +3415,7 @@ n=1; if(((M2C_FIELD(gx,u32*,0x1C)>>9)&1)==1)n=3;
 M2C_FIELD(gx,u16*,6)=((lo>>0)&1)+((lo>>1)&1)+((lo>>2)&1)+((lo>>3)&1)+((lo>>4)&1)+((lo>>5)&1)+((lo>>6)&1)+((lo>>7)&1)+((lo>>8)&1)+lbl_8056F7C8[(lo>>9)&3]+lbl_8056F7C8[(lo>>11)&3]*n+lbl_8056F7C0[(lo>>13)&3]+lbl_8056F7C0[(lo>>15)&3]+lbl_8056F7C4[(hi>>0)&3]+lbl_8056F7C4[(hi>>2)&3]+lbl_8056F7C4[(hi>>4)&3]+lbl_8056F7C4[(hi>>6)&3]+lbl_8056F7C4[(hi>>8)&3]+lbl_8056F7C4[(hi>>10)&3]+lbl_8056F7C4[(hi>>12)&3]+lbl_8056F7C4[(hi>>14)&3];
 }
 }
+#pragma pop
 
 void fn_803127D0(void) {
     extern void *__GXData;
@@ -4940,7 +4956,6 @@ void fn_80316630(s32 arg0) {
 void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
 extern void *__GXData;
 u32 reg;
-volatile u32 * __restrict fifo=(volatile u32*)0xCC008000;
 if(arg0){
 u32 i;
 for(i=0;i<5;i++){
@@ -4948,16 +4963,16 @@ reg=0;
 reg=__rlwimi(reg,arg2[i*2],0,20,31);
 reg=__rlwimi(reg,arg2[i*2+1],12,8,19);
 reg=__rlwimi(reg,0xe9+i,24,0,7);
-*(volatile u8*)fifo=0x61;
-*fifo=reg;
+((volatile GXWritePipe*)0xCC008000)->byte=0x61;
+((volatile GXWritePipe*)0xCC008000)->word=reg;
 }
 }
 reg=0;
 reg=__rlwimi(reg,arg1+0x156,0,22,31);
 reg=__rlwimi(reg,arg0,10,21,21);
 reg=__rlwimi(reg,0xE8,24,0,7);
-*(volatile u8*)fifo=0x61;
-*fifo=reg;
+((volatile GXWritePipe*)0xCC008000)->byte=0x61;
+((volatile GXWritePipe*)0xCC008000)->word=reg;
 M2C_FIELD(__GXData,u16*,2)=0;
 }
 
