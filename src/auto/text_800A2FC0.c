@@ -6014,10 +6014,9 @@ M2C_UNK fn_800BBD30(s32 arg0) {
         ElemBBD30 *array;
         ElemBBD30 *elem;
 
-        i--;
+        M2C_FIELD(arg0, s32 *, 0x84) = i - 1;
         array = M2C_FIELD(arg0, ElemBBD30 **, 0x18);
-        M2C_FIELD(arg0, s32 *, 0x84) = i;
-        elem = &array[i];
+        elem = &array[i - 1];
         M2C_FIELD(arg0, s32 *, 0x70) -= elem->unk12;
         M2C_FIELD(arg0, s32 *, 0x6C) -= elem->unk14;
         first = array[0].unk0;
@@ -9664,7 +9663,7 @@ extern "C" void fn_800CED80(void *arg0) {
             fn_8001B480(M2C_FIELD(arg0, s32 *, 0x64), i + 0x15, 1, 6);
         } else {
             fn_8001B480(M2C_FIELD(arg0, s32 *, 0x64), i + 0x15, 1,
-                        (M2C_FIELD(arg0, s32 *, 0x54) != 0 && i == 0) ? 0xA : 8);
+                        !(M2C_FIELD(arg0, s32 *, 0x54) != 0 && i == 0) ? 8 : 0xA);
         }
     }
     fn_8001B480(M2C_FIELD(arg0, s32 *, 0x64), 0x1F, 0, 2);
