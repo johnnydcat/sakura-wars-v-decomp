@@ -8287,7 +8287,7 @@ typedef struct Obj800D1D80 {
     u8 pad0[0x70];
     s32 a[8];
     s32 b[6][8];
-    u8 pad390[0x450 - 0x390];
+    u8 pad150[0x450 - 0x150];
     s32 c[2];
 } Obj800D1D80;
 
