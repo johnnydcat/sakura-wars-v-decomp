@@ -718,6 +718,53 @@ void fn_80304C60(void) {
     fn_8030B5C0(0, 0, fn_80305500);
 }
 
+void fn_80306710(void) {
+    extern u32 lbl_80570524;
+    extern s32 MotorState_80570510;
+    extern s32 lbl_80570530;
+    extern u8 lbl_804E5D20[];
+    extern s32 __OSInIPL;
+    void __DVDClearWaitingQueue(void);
+    M2C_UNK fn_80307250(void);
+    void fn_80307570(void *);
+    void fn_80306A30();
+    s32 fn_8030BA40(s32);
+    extern void fn_8030BA50(void *);
+    u8 *block;
+    void (*cb)(s32, void *);
+
+    MotorState_80570510 = 1;
+    switch (lbl_80570524) {
+    case 4:
+    case 5:
+    case 13:
+    case 15:
+        __DVDClearWaitingQueue();
+        block = (u8 *)lbl_80570530;
+        lbl_80570530 = (s32)lbl_804E5D20;
+        cb = M2C_FIELD(block, void (**)(s32, void *), 0x28);
+        if (cb) {
+            cb(-4, block);
+        }
+        fn_80307250();
+        return;
+    case 42:
+        MotorState_80570510 = 0;
+        M2C_FIELD(lbl_80570530, s32 *, 0xC) = 1;
+        fn_80307570((void *)lbl_80570530);
+        return;
+    case 1:
+    case 2:
+        if (__OSInIPL != 0) {
+            return;
+        }
+        break;
+    }
+    MotorState_80570510 = 0;
+    fn_8030BA40(1);
+    fn_8030BA50(fn_80306A30);
+}
+
 void fn_80307220(void) {
     M2C_UNK fn_8030C400(void (*)(void));
     void fn_80307090(void);
@@ -1601,6 +1648,31 @@ u32 fn_8030ECA0(s32 arg0, s32 arg1, s32 *arg2) {
     return *arg2 != -1;
 }
 
+s32 ISFS_OpenAsync(const char *fname, s32 mode, s32 cb, s32 ctx)
+{
+    extern s32 hId_805705BC;
+    extern M2C_UNK _isfsFuncCb[];
+    u32 strnlen(const char *, u32);
+    void *iosAllocAligned(s32, s32, s32);
+    s32 IOS_OpenAsync(void *, s32, void *, void *);
+    void *memcpy(void *, const void *, u32);
+    u32 len;
+    u8 *buf;
+
+    if (fname == NULL || (len = strnlen(fname, 0x40)) == 0x40) {
+        return -0x65;
+    }
+    buf = iosAllocAligned(hId_805705BC, 0x140, 0x20);
+    if (buf == NULL) {
+        return -0x76;
+    }
+    M2C_FIELD(buf, s32 *, 0x100) = cb;
+    M2C_FIELD(buf, s32 *, 0x104) = ctx;
+    M2C_FIELD(buf, s32 *, 0x108) = 0;
+    memcpy(buf, fname, len + 1);
+    return IOS_OpenAsync(buf, mode, _isfsFuncCb, buf);
+}
+
 s32 fn_80310300(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_8033C5E0(s32, s32, s32, M2C_UNK *, void *);
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
@@ -1727,21 +1799,20 @@ void GXInitFifoBase(void *fifo, void *base, u32 size)
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
     s32 enabled;
-    s32 rdwt;
+    s32 rdwt = 0;
 
     M2C_FIELD(fifo, void **, 0x0) = base;
     M2C_FIELD(fifo, u8 **, 0x4) = (u8 *)base + size - 4;
     M2C_FIELD(fifo, u32 *, 0x8) = size;
-    M2C_FIELD(fifo, s32 *, 0x1C) = 0;
+    M2C_FIELD(fifo, s32 *, 0x1C) = rdwt;
     M2C_FIELD(fifo, u32 *, 0xC) = size - 0x4000;
     M2C_FIELD(fifo, u32 *, 0x10) = (size >> 1) & ~0x1F;
     enabled = OSDisableInterrupts();
     M2C_FIELD(fifo, void **, 0x14) = base;
     M2C_FIELD(fifo, void **, 0x18) = base;
-    rdwt = (u8 *)base - (u8 *)base;
     M2C_FIELD(fifo, s32 *, 0x1C) = rdwt;
     if (rdwt < 0) {
-        M2C_FIELD(fifo, s32 *, 0x1C) += M2C_FIELD(fifo, s32 *, 0x8);
+        M2C_FIELD(fifo, s32 *, 0x1C) = M2C_FIELD(fifo, s32 *, 0x8);
     }
     OSRestoreInterrupts(enabled);
 }
