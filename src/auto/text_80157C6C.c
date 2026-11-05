@@ -1,5 +1,7 @@
 /* Functions from 0x80157C6C to 0x8015EF98, found by decomp-toolkit. */
 #include "common.h"
+extern s32 lbl_8056FFBC;
+extern const s32 lbl_803C0250[][4];
 
 typedef struct SlotPair {
     s32 a;
@@ -1297,6 +1299,56 @@ extern "C" void fn_8015DCDC(void *arg0) {
 
 void fn_8015E364(void) {
 
+}
+
+M2C_UNK fn_8015E774(void *arg0) {
+    typedef struct Motion8015E774 {
+        s32 type;
+        f32 a;
+        f32 b;
+        f32 c;
+        f32 x;
+        f32 y;
+    } Motion8015E774;
+    M2C_UNK fn_8037EDD0();
+    f32 fn_80381588(u32);
+    extern const f32 lbl_805730DC;
+    extern const f32 lbl_805730EC;
+    extern const f32 lbl_805730F0;
+    extern const f32 lbl_805730F4;
+    extern const f32 lbl_805730FC;
+    Motion8015E774 second;
+    Motion8015E774 first;
+    void *obj;
+    f32 y;
+    f32 x;
+
+    fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0), 9, 0, -1, lbl_805730D8, lbl_805730D8);
+    y = M2C_FIELD(arg0, f32 *, 0x1CC);
+    obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0xC);
+    x = M2C_FIELD(obj, f32 *, 0x9C);
+    first.a = lbl_805730D8;
+    first.type = 1;
+    first.x = x;
+    first.y = y;
+    first.b = lbl_805730F0;
+    first.c = lbl_805730D8;
+    fn_8037EDD0((u8 *) obj + 0x16C, &first, 0x18);
+    if (M2C_FIELD(arg0, s32 *, 0x19C) == 0) {
+        y = lbl_805730FC + (lbl_805730EC * fn_80381588(M2C_FIELD(arg0, u32 *, 0x1C8)) + (lbl_805730F4 + M2C_FIELD(arg0, f32 *, 0x1CC)));
+        obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x14);
+        x = M2C_FIELD(obj, f32 *, 0x9C);
+        second.a = lbl_805730D8;
+        second.type = 1;
+        second.x = x;
+        second.y = y;
+        second.b = lbl_805730F0;
+        second.c = lbl_805730D8;
+        fn_8037EDD0((u8 *) obj + 0x16C, &second, 0x18);
+    }
+    M2C_FIELD(arg0, s32 *, 0x4C) = 6;
+    M2C_FIELD(arg0, f32 *, 0x54) = lbl_805730DC;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(void *), 0x54)(arg0);
 }
 
 void fn_8015E898(void) {
