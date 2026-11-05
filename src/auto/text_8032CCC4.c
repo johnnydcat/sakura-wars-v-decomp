@@ -85,7 +85,36 @@ extern "C" Vec2f8032 fn_8032A1C0(void *arg0, s32 arg1);
 #pragma cplusplus reset
 
 #pragma cplusplus on
+extern "C" void *fn_8032CEE0(void *arg0, s32 arg1) {
+s32 ofs,i;
+Pooled8032CCC4 *child;
+void *colors;
+if(arg0 != NULL) {
+M2C_FIELD(arg0,void**,0)=lbl_80424174;
+if(M2C_FIELD(arg0,void**,0xfc)!=NULL) {
+for(i=0,ofs=0;i<M2C_FIELD(arg0,u8*,0x100);ofs+=8,i++) {
+child=M2C_FIELD(M2C_FIELD(arg0,u8**,0xfc)+ofs,Pooled8032CCC4**,4);
+child->~Pooled8032CCC4();
+fn_803427E0(lbl_804E73B8[0],M2C_FIELD(M2C_FIELD(arg0,u8**,0xfc)+ofs,void**,4));
+}
+fn_803427E0(lbl_804E73B8[0],M2C_FIELD(arg0,void**,0xfc));
+}
+child=M2C_FIELD(arg0,Pooled8032CCC4**,0x28);
+if(child!=NULL && M2C_FIELD(child,u8*,0x54)==0) {
+child->~Pooled8032CCC4();
+fn_803427E0(lbl_804E73B8[0],M2C_FIELD(arg0,void**,0x28));
+M2C_FIELD(arg0,void**,0x28)=NULL;
+}
+fn_80325210((u8*)arg0+0xf4);
+colors=(u8*)arg0+0xe4;
+if(colors!=NULL) fn_80215728(colors,fn_803250B0,4,4);
+fn_8032A3F0(arg0,0);
+if(arg1>0) fn_8000D810(arg0);
+}
+return arg0;
+}
 #pragma cplusplus on
+
 extern "C" s32 fn_8032D030(void *arg0, s32 arg1, s32 arg2) {
     u8 *end;
     u8 *it;
@@ -162,6 +191,25 @@ u8 fn_8032D2D0(Obj8032CCC4 *arg0, u32 arg1) {
 void fn_8032D2F0(void *arg0, u32 arg1, u8 arg2) {
     ((u8 *)((s32 *)((u8 *)arg0 + 0xE4) + (arg1 >> 2)))[arg1 & 3] = arg2;
 }
+
+#pragma cplusplus on
+extern "C" Rect8032 fn_8032F060(void *, s32, void *);
+extern "C" u64 fn_8032B1C0(void *);
+extern "C" void fn_8032D310(void *arg0) {
+Rect8032 rect;
+u64 value, temp;
+((VObj8032 *)arg0)->slot22();
+rect=fn_8032F060(arg0,M2C_FIELD(arg0,u8 *,0x100),M2C_FIELD(arg0,void **,0xFC));
+temp=fn_8032B1C0(arg0);
+value=temp;
+((VObj8032 *)arg0)->slot25(&value,&rect,M2C_FIELD(arg0,u8 *,0xCE));
+switch(M2C_FIELD(arg0,u8 *,0x100)) {
+case 1: ((VObj8032 *)arg0)->slot26(&value,M2C_FIELD(arg0,void **,0xFC),&rect,M2C_FIELD(arg0,u8 *,0xCE));break;
+case 4: ((VObj8032 *)arg0)->slot27(&value,M2C_FIELD(arg0,void **,0xFC),&rect,M2C_FIELD(arg0,u8 *,0xCE));break;
+case 8: ((VObj8032 *)arg0)->slot28(&value,M2C_FIELD(arg0,void **,0xFC),&rect,M2C_FIELD(arg0,u8 *,0xCE));break;
+}
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_8032D450(void *arg0, s32 arg1) {
