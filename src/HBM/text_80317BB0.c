@@ -1146,20 +1146,20 @@ void fn_80319690(s32 arg0,s32 arg1) {
  s32 status=arg1;
  switch(status) {
  case 0:
- if(M2C_FIELD(lbl_804E7338[channel],char*,0x40)==0) {
+ if((u8)M2C_FIELD(((u32*)lbl_804E7338)[channel],s8*,0x40)==0) {
  fn_802C2F60(channel,(s32)fn_803197A0);
- M2C_FIELD(lbl_804E7338[channel],char*,0x40)=1;
+ M2C_FIELD(((u32*)lbl_804E7338)[channel],s8*,0x40)=1;
  }
  fn_802C3C90(channel,0,0);
  break;
  case -1:
- fn_802C2F60(channel,M2C_FIELD(lbl_804E7338[channel],s32*,0x28));
- M2C_FIELD(lbl_804E7338[channel],char*,0x40)=0;
- M2C_FIELD(lbl_804E7338[channel],char*,0x42)=0;
- M2C_FIELD(lbl_804E7338[channel],char*,0x43)=0;
+ fn_802C2F60(channel,M2C_FIELD(((u32*)lbl_804E7338)[channel],s32*,0x28));
+ M2C_FIELD(((u32*)lbl_804E7338)[channel],s8*,0x40)=0;
+ M2C_FIELD(((u32*)lbl_804E7338)[channel],s8*,0x42)=0;
+ M2C_FIELD(((u32*)lbl_804E7338)[channel],s8*,0x43)=0;
  break;
  }
- callback=M2C_FIELD(lbl_804E7338[channel],void(**)(s32,s32),0x24);
+ callback=M2C_FIELD(((u32*)lbl_804E7338)[channel],void(**)(s32,s32),0x24);
  if(callback && callback!=fn_80319690) callback(channel,status);
 }
 
