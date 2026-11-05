@@ -1,5 +1,15 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void CriDispatchInvalidMode(void *arg0, s32 arg1, s32 arg2) {
+ void (*callback)(s32,s32);
+ if(M2C_FIELD(arg2,s32 *,0)==0) return;
+ if(arg1!=0 && arg1!=1) {
+ M2C_FIELD(arg2,s32 *,4)=0;
+ M2C_FIELD(arg2,s32 *,0)=0;
+ callback=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
+ if(callback!=0) callback(M2C_FIELD(arg0,s32 *,0x20),-3);
+ }
+}
 typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
 static inline s32 CriBlockCount(s64 size) { return (size + 0x7FF) / 0x800; }
 extern u8 lbl_80450E10[];
@@ -12444,11 +12454,10 @@ s32 fn_802754C0(void *arg0) {
     }
     flag = fn_80280CF4((s32) arg0, 1) == 0;
     t = fn_802707E8((s32) arg0, flag);
-    if (fn_80270808(arg0, flag) >= t) {
-        return 1;
-    } else {
+    if (fn_80270808(arg0, flag) < t) {
         return 0;
     }
+    return 1;
 }
 
 #pragma use_lmw_stmw on
