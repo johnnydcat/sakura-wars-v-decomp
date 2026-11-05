@@ -5175,7 +5175,6 @@ void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     M2C_UNK fn_8036AFF0(void *, void *, s32);
     M2C_UNK fn_8039E414(void *, void *);
     extern s32 lbl_8056FF50;
-    void *temp;
     f32 sp8[12];
     void *entry;
     void *table;
@@ -5185,6 +5184,7 @@ void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 var;
     s32 id;
     s32 type;
+    void *temp;
 
     temp = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xF0));
     if (temp == NULL) {
@@ -17448,8 +17448,8 @@ M2C_UNK fn_801C8D28(void *arg0) {
             }
         }
     }
-#pragma pop
 }
+#pragma pop
 s32 fn_801CA40C(void *arg0, f32 *arg1) {
 void fn_80174E00(void*,s32);
 M2C_UNK fn_80174E6C(void*,s32);
