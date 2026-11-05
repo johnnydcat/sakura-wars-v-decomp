@@ -10044,7 +10044,7 @@ void fn_80040410(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_80040420(void) {
-    M2C_UNK fn_803A1194();
+    f32 fn_803A1194();
     fn_803A1194();
 }
 
