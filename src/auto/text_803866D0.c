@@ -12279,8 +12279,9 @@ s32 fn_803A922C(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
 #pragma dont_inline on
     f32 a,b,c;
     s32 d,e,f,g,h;
-    u32 i;
     s32 *out;
+    u32 i;
+    s32 *swap;
     if (!arg0 || !arg1 || !*arg1 || !arg2 || !*arg2 || !arg3) return 0;
     M2C_FIELD(arg0,s32*,0) = fn_803A2B38(0,(s32**)arg1);
     M2C_FIELD(arg0,s32*,4) = fn_803A2B38(0,(s32**)arg1);
@@ -12305,8 +12306,8 @@ s32 fn_803A922C(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     e = M2C_FIELD(arg0,s32*,16); M2C_FIELD(arg0,u32*,16)=__lwbrx(&e,0);
     f = M2C_FIELD(arg0,s32*,20); M2C_FIELD(arg0,u32*,20)=__lwbrx(&f,0);
     g = M2C_FIELD(arg0,s32*,24); M2C_FIELD(arg0,u32*,24)=__lwbrx(&g,0);
-    out = (s32*)((u8*)arg0+32);
-    for(i=0;i<4;i++,out++,arg0=(u8*)arg0+4) { h=M2C_FIELD(arg0,s32*,32); *out=__lwbrx(&h,0); }
+    swap = (s32*)((u8*)arg0+32);
+    for(i=0;i<4;i++,swap++,arg0=(u8*)arg0+4) { h=M2C_FIELD(arg0,s32*,32); *swap=__lwbrx(&h,0); }
     return 1;
 #pragma dont_inline reset
 }
