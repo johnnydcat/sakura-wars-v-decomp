@@ -10814,7 +10814,8 @@ s32 fn_8037D2CC(s32,s32,s32);
 extern M2C_UNK lbl_803E51E0[16];
 extern f32 lbl_80570FF8;
 s32 off,i;
-void *data,*p,*checks;
+void *data,*p;
+u32 checks;
 u32 c,a,b,raw, swapped,raw2,raw3,raw4;
 f32 zero;
 s32 count,mem;
@@ -10843,7 +10844,7 @@ M2C_FIELD(p,f32*,0x70)=zero;
 fn_80024ABC(arg0,i);
 i++; off+=0x24;
 } while(i<4);
-checks=M2C_FIELD(arg0,void**,0x2C);
+checks=M2C_FIELD(arg0,u32*,0x2C);
 raw=M2C_FIELD(M2C_FIELD(checks,void**,20),u32*,0); swapped=(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)); if (swapped==0) goto fail;
 raw2=M2C_FIELD(M2C_FIELD(checks,void**,24),u32*,0); swapped=(((raw2>>24)&0xFF)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000)); if (swapped==0) goto fail;
 raw3=M2C_FIELD(M2C_FIELD(checks,void**,28),u32*,0); swapped=(((raw3>>24)&0xFF)|((raw3>>8)&0xFF00))|((raw3<<24)|((raw3<<8)&0xFF0000)); if (swapped==0) goto fail;
@@ -13692,7 +13693,7 @@ s32 fn_80030568(void) {
 }
 
 void fn_80030570(void *arg0) {
-    M2C_UNK fn_80030700();
+    void fn_80030700(void *);
     u32 raw;
 
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x20);
@@ -13703,7 +13704,7 @@ void fn_80030570(void *arg0) {
 }
 
 void fn_800305CC(void *arg0, f32 farg0) {
-    M2C_UNK fn_80030700();
+    void fn_80030700(void *);
     extern const f32 lbl_80571114;
     u32 raw;
 
