@@ -1634,13 +1634,14 @@ s32 fn_800A490C(s32,u32);
 s32 fn_800A6B60(void);
 extern const char lbl_803B8AD8[];
 extern const u8 lbl_80571B88[8];
+s32 *p;
 Variant v;
 s32 context[4];
 u64 a,b,c,d,e;
 const char *str;
 void *obj;
-s32 count,i,len;
 s32 dest;
+s32 count,i,len;
 a=fn_803ADAB8((ScrKey*)arg1,lbl_803B8AD8+0x19);
 M2C_FIELD(arg0,u32*,0x298)=((u32*)&a)[1];
 b=fn_803ADAB8((ScrKey*)arg1,lbl_803B8AD8+0x1e);
@@ -1667,7 +1668,7 @@ fn_8009B748(&v,context,0,i);
 fn_8009AE54(dest,&v);
 if(&v.obj!=0) {obj=v.obj;if(obj) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(!count) fn_8037D0E8(obj,0);}}
 }
-{s32 *p=context;
+{p=context;
 fn_800A9750(p);
 fn_8009BBE4(p);
 if(p!=0) fn_800A9750(p);}
