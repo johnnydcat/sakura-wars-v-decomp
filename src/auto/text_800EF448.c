@@ -19570,7 +19570,7 @@ void fn_80128C74(s32 arg0) {
 }
 
 void fn_80128C7C(s32 arg0) {
-    M2C_UNK fn_8012841C();
+    void fn_8012841C();
     fn_8012841C(arg0 - 0x34);
 }
 
