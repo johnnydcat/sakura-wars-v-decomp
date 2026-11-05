@@ -3953,6 +3953,33 @@ void *fn_80015DA8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
+#pragma cplusplus on
+void *fn_80015E3C(void *arg0, s32 arg1) {
+    extern u8 lbl_803DFD28[];
+    VTask *obj;
+
+    if (arg0 != NULL) {
+        obj = M2C_FIELD(arg0, VTask **, 0x44);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFD28;
+        if (obj != NULL) {
+            obj->v11();
+            M2C_FIELD(arg0, void **, 0x44) = NULL;
+        }
+        obj = M2C_FIELD(arg0, VTask **, 0x40);
+        if (obj != NULL) {
+            obj->v11();
+            M2C_FIELD(arg0, void **, 0x40) = NULL;
+        }
+        fn_8000ECA8(lbl_803B72F0 + 0x77);
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void fn_80016094(void *arg0) {
     void fn_800169C8(void *);
     void *temp;
@@ -14941,6 +14968,24 @@ void fn_80057348(void *arg0) {
     fn_80057480(arg0);
 }
 
+M2C_UNK fn_8005735C(void *arg0) {
+    void *fn_8001FE80(void *, s32);
+    void *data;
+    u32 raw;
+    data = M2C_FIELD(arg0, void **, 0x28);
+    switch (M2C_FIELD(data, s32 *, 0x2C)) {
+    case 8:
+        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 4)[M2C_FIELD(arg0, s32 *, 0x3C)];
+        M2C_FIELD(arg0, void **, 0x30) = fn_8001FE80(M2C_FIELD(arg0, void **, 8), (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        break;
+    case 0:
+        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 0x1C)[M2C_FIELD(arg0, s32 *, 0x3C)];
+        M2C_FIELD(arg0, void **, 0x30) = fn_8001FE80(M2C_FIELD(arg0, void **, 8), (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        break;
+    }
+    M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), s32 *, 0x3C);
+}
+
 s32 fn_80057420(void *arg0) {
     void *obj;
     s32 type;
@@ -15762,6 +15807,8 @@ void fn_8005B748(void *arg0) {
     }
 }
 
+#pragma dont_inline off
+#pragma inline_depth(8)
 void fn_8005B788(void *arg0, void *arg1, f32 scale) {
     extern const f32 lbl_80571608;
     M2C_UNK fn_80022F6C(void *, void *, s32, void *, s32);
@@ -15774,7 +15821,8 @@ void fn_8005B788(void *arg0, void *arg1, f32 scale) {
         fn_80022F6C(arg0, arg1, ABDA_SWAP32(((u32 *)p)[3]), vec, 0);
     }
 }
-
+#pragma inline_depth reset
+#pragma dont_inline reset
 M2C_UNK fn_8005B918(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
     extern u8 lbl_803E6D78[];
