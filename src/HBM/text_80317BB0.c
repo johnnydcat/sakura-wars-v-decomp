@@ -1745,16 +1745,15 @@ void fn_8031B5C0(f32 vol) {
     typedef struct { u8 pad[0x2E1C]; u8 active; u8 pad2[0xF]; } Elem;
     f64 fn_80224588(f64);
     void fn_8033B540(void *, s32);
-    extern const f32 lbl_803D8070[];
     extern void *lbl_804E7350[];
-    s32 i;
     s32 db;
+    s32 i;
 
     if (lbl_804E7350[0] != NULL) {
-        if (vol <= lbl_803D8070[10]) {
+        if (vol <= 0.0f) {
             db = -904;
         } else {
-            db = lbl_803D8070[11] * (lbl_803D8070[12] * (f32)fn_80224588(vol));
+            db = 10.0f * (20.0f * (f32)fn_80224588(vol));
         }
         if (db > 60) {
             db = 60;
@@ -2503,6 +2502,44 @@ s32 fn_80324C00(char *path, char *name) {
     fn_802D43D0(dir);
     return result;
 }
+
+#pragma dont_inline on
+s32 fn_80324CE0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 unused) {
+s32 fn_802D3DA0(char*,char*);
+s32 fn_802D4230(char*,char*);
+M2C_UNK fn_802D3D50(void*,s32,void*);
+s32 fn_802D4210(void*);
+M2C_UNK fn_802D4220(void*);
+extern char lbl_80423CD4[];
+u8 info[0x10];
+char tag[5];
+s32 id=-1;
+s32 result;
+if(fn_802D3DA0((char*)arg0,(char*)arg1)!=-1 && fn_802D4230((char*)arg0,(char*)arg1)!=0) {
+if(arg2==0) id=fn_80324C00((char*)arg0,(char*)arg3);
+else {
+tag[0]=(u32)arg2>>24;
+tag[1]=(u32)arg2>>16;
+tag[2]=(u32)arg2>>8;
+tag[3]=arg2;
+tag[4]=0;
+if(fn_802D3DA0((char*)arg0,tag)!=-1 && fn_802D4230((char*)arg0,tag)!=0) {
+id=fn_802D3DA0((char*)arg0,(char*)arg3);
+fn_802D4230((char*)arg0,lbl_80423CD4);
+}
+}
+fn_802D4230((char*)arg0,lbl_80423CD4);
+}
+if(id!=-1) {
+fn_802D3D50((void*)arg0,id,info);
+result=fn_802D41F0(info);
+if(arg4) *(s32*)arg4=fn_802D4210(info);
+fn_802D4220(info);
+return result;
+}
+return 0;
+}
+#pragma dont_inline reset
 
 void *fn_80324E30(struct { u8 pad[0x20]; s32 unk20; s32 unk24; void *next; void *prev; } *arg0) {
     M2C_UNK fn_8032B860(void *);
