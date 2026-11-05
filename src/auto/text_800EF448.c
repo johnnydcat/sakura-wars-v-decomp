@@ -18345,20 +18345,22 @@ void *fn_801B437C(s32 a);
 M2C_UNK fn_801C8D28(void *a);
 M2C_UNK fn_8039E270(void *a, void *b);
 M2C_UNK fn_8039E2A8(void *a, void *b, void *c);
+#pragma cplusplus on
 #pragma push
 #pragma dont_inline on
-void fn_80134BDC(void *arg0, s32 arg1) {
+extern "C" s32 fn_8039E1C8(s32 a);
+extern "C" void fn_80134BDC(void *arg0, s32 arg1) {
     u8 mtx[0x30];
+    UnkSelectionOwner *owner;
     u8 *obj;
     u8 *cam;
     void *p;
+    s32 t;
 
     if (arg1 == 0x2C) {
-        obj = (u8 *)fn_801B4334(*(s32 *)((u8 *)arg0 + 0x4C), 0x16);
-        {
-            s32 t = fn_8039E1C8(2);
-            (*(void (**)(void *, s32, s32))(*(u8 **)(obj + 0x18) + 0x14))(obj + 0x14, t + 100000, 1);
-        }
+        owner = (UnkSelectionOwner *)fn_801B4334(*(s32 *)((u8 *)arg0 + 0x4C), 0x16);
+        t = fn_8039E1C8(2);
+        owner->selection.v03(t + 100000, 1);
         obj = (u8 *)fn_801B437C(*(s32 *)((u8 *)arg0 + 0x4C));
         cam = *(u8 **)((u8 *)arg0 + 0x4C);
         fn_801C8D28(cam);
@@ -18372,6 +18374,7 @@ void fn_80134BDC(void *arg0, s32 arg1) {
     }
 }
 #pragma pop
+#pragma cplusplus reset
 
 void *fn_80134FBC(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
