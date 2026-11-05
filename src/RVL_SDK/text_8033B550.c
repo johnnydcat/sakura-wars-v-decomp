@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
+typedef struct AXBufferStorage { s32 a[1152]; s32 b[1152]; s32 c[864]; } AXBufferStorage;
 extern u8 lbl_804E9878[], lbl_804EC278[];
 extern u8 *lbl_80570690;
 extern s32 lbl_80570694;
