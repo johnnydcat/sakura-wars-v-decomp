@@ -186,6 +186,7 @@ typedef struct Color4b {
     u8 b;
     u8 a;
 } Color4b;
+typedef union PackedColor32 { u32 value; struct { u32 a:8, b:8, g:8, r:8; } channels; } PackedColor32;
 
 static inline s16 SwapS16(s16 v) {
     return __lhbrx(&v, 0);
@@ -1048,6 +1049,56 @@ void fn_8038B8A8(s32 arg0, s16 arg1) {
 void fn_8038BBF8(void) {
     M2C_UNK fn_8038B8B4();
     fn_8038B8B4();
+}
+
+void fn_8038BBFC(void *arg0) {
+    M2C_UNK fn_80313CE0(s32);
+    int fn_803139F0(s32, s32, s32);
+    u32 i;
+    u32 offset;
+    u8 *v;
+    u8 *w;
+    s32 idx;
+    u8 *uv;
+    f32 x0, y0, z0;
+    f32 x1, y1, z1;
+
+    fn_803127D0();
+    fn_80312810(0, 9, 1, 4, 0);
+    fn_80312810(0, 10, 0, 4, 0);
+    fn_80312810(0, 11, 1, 5, 0);
+    fn_80312380(9, 1);
+    fn_80312380(10, 1);
+    fn_80312380(11, 1);
+    if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
+        fn_80312810(0, 13, 1, 4, 0);
+        fn_80312380(13, 1);
+    }
+    fn_80313CE0(0);
+    fn_803139F0(0x90, 0, (u16) M2C_FIELD(arg0, u32 *, 0));
+    for (i = 0, offset = 0; i < M2C_FIELD(arg0, u32 *, 0); i++, offset += 0x10) {
+        v = M2C_FIELD(arg0, u8 **, 8) + offset;
+        idx = M2C_FIELD(v, s32 *, 0xC);
+        z0 = M2C_FIELD(v, f32 *, 8);
+        y0 = M2C_FIELD(v, f32 *, 4);
+        x0 = M2C_FIELD(v, f32 *, 0);
+        *(volatile f32 *)0xCC008000 = x0;
+        *(volatile f32 *)0xCC008000 = y0;
+        *(volatile f32 *)0xCC008000 = z0;
+        w = M2C_FIELD(arg0, u8 **, 0x14) + offset;
+        z1 = M2C_FIELD(w, f32 *, 8);
+        y1 = M2C_FIELD(w, f32 *, 4);
+        x1 = M2C_FIELD(w, f32 *, 0);
+        *(volatile f32 *)0xCC008000 = x1;
+        *(volatile f32 *)0xCC008000 = y1;
+        *(volatile f32 *)0xCC008000 = z1;
+        *(volatile u32 *)0xCC008000 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC) + idx * 4, u32 *, 0);
+        uv = M2C_FIELD(arg0, u8 **, 0x10);
+        if (uv != NULL) {
+            *(volatile f32 *)0xCC008000 = M2C_FIELD(uv + idx * 8, f32 *, 0);
+            *(volatile f32 *)0xCC008000 = M2C_FIELD(uv + idx * 8, f32 *, 4);
+        }
+    }
 }
 
 #pragma use_lmw_stmw on
@@ -10444,6 +10495,41 @@ s32 fn_803A752C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         fn_803A7484(arg0 + 4, arg1, arg3);
     }
     return 1;
+}
+
+M2C_UNK fn_803A75E4(s32 arg0, s32 arg1, s32 arg2) {
+    void fn_8039EBFC();
+    void fn_803A57F4();
+    void fn_803A5854();
+    f32 fn_803A58AC();
+    extern f32 lbl_80575C2C;
+    u32 x;
+    u32 t[24];
+    u32 *p;
+    s32 i;
+
+    if (arg0 != 0 && arg1 != 0 && arg2 != 0) {
+        fn_8039EBFC(t, arg1, 0x60);
+        p = t;
+        for (i = 0; i < 24; i++) {
+            x = *p;
+            *p = __lwbrx(&x, 0);
+            p++;
+        }
+        M2C_FIELD(arg0, f32 *, 0) = *(f32 *) &t[0];
+        M2C_FIELD(arg0, f32 *, 4) = *(f32 *) &t[1];
+        M2C_FIELD(arg0, f32 *, 8) = *(f32 *) &t[2];
+        M2C_FIELD(arg0, f32 *, 0x10) = (f32) (s32) t[4] / lbl_80575C2C;
+        M2C_FIELD(arg0, f32 *, 0x14) = (f32) (s32) t[5] / lbl_80575C2C;
+        M2C_FIELD(arg0, f32 *, 0x18) = (f32) (s32) t[6] / lbl_80575C2C;
+        fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
+        M2C_FIELD(arg0, u32 *, 0x38) = ((t[8] & 0xFF) | ((t[9] & 0xFF) << 8)) | ((t[11] << 24) | ((t[10] & 0xFF) << 16));
+        fn_803A57F4(arg0);
+        M2C_FIELD(arg0, f32 *, 0x3C) = fn_803A58AC(t[20], 1);
+        M2C_FIELD(arg0, f32 *, 0x40) = fn_803A58AC(t[21], 1);
+        M2C_FIELD(arg0, u32 *, 0x4C) = t[3];
+        fn_803A5854(arg0);
+    }
 }
 
 s32 fn_803A7760(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
