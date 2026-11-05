@@ -1,12 +1,13 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma global_optimizer off
 u32 SCCheckStatus(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_803579F0(void *,s32);
  M2C_UNK memcpy(void *,void *,s32); M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  extern u8 BgJobStatus_80570808, lbl_8057081D;
  extern M2C_UNK Control_804EF140[100]; extern u8 ConfBuf_804EF2E0[];
- u8 status; s32 enabled; u8 *buf; u32 size;
+ u32 status; s32 enabled; u8 *buf; u32 size;
  enabled=OSDisableInterrupts(); status=BgJobStatus_80570808;
  if(status==3) {
  BgJobStatus_80570808=1; OSRestoreInterrupts(enabled);
@@ -24,6 +25,7 @@ u32 SCCheckStatus(void) {
  } else OSRestoreInterrupts(enabled);
  return status;
 }
+#pragma global_optimizer reset
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
 u8 lbl_804F7600[4608];
@@ -720,6 +722,46 @@ s32 IOS_OpenAsync(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(r,void **,12)=arg0+0x80000000; M2C_FIELD(r,s32 *,16)=arg1;
  }
  if(ret==0) ret=__ios_Ipc2(req,arg2);
+ }
+ return ret;
+}
+
+s32 IOS_Open(const char *arg0, s32 arg1) {
+ extern s32 hid_8056F814;
+ void *iosAllocAligned(s32,u32,u32);
+ s32 __ios_Ipc2(void*,s32);
+
+ M2C_UNK DCFlushRange(void*,s32);
+ void *req;
+ void **rp;
+ void *r;
+ s32 ret;
+ const char *p;
+ s32 n;
+ rp=&req; ret=0;
+ if(rp==NULL) ret=-4;
+ else {
+ r=iosAllocAligned(hid_8056F814,0x40,0x20); *rp=r;
+ if(r==NULL) ret=-22;
+ else {
+ M2C_FIELD(r,s32*,0x20)=0;
+ M2C_FIELD(*rp,s32*,0x24)=0;
+ M2C_FIELD(*rp,s32*,0x28)=0;
+ M2C_FIELD(r,s32*,0)=1;
+ M2C_FIELD(r,s32*,8)=0;
+ }
+ }
+ if(ret==0) {
+ r=req; ret=0;
+ if(r==NULL) ret=-4;
+ else {
+ p=arg0; n=64;
+ while(*(const u8*)p && n--) p++;
+ DCFlushRange((void*)arg0,p-arg0+1);
+ M2C_FIELD(r,const char**,0xC)=arg0+0x80000000;
+ M2C_FIELD(r,s32*,0x10)=arg1;
+ }
+ if(ret==0) ret=__ios_Ipc2(req,0);
  }
  return ret;
 }
@@ -1525,12 +1567,13 @@ s32 fn_80342420(s32 arg0) {
     return arg0;
 }
 
-u32 fn_80342450(void *arg0, u32 arg1, s32 align) {
+u32 fn_80342450(void *arg0, s32 arg1, s32 arg2) {
 M2C_UNK fn_803519D0(void *);
 M2C_UNK fn_80351AB0(void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-u32 size = arg1;
+s32 size = arg1;
+s32 align = arg2;
 if(size==0) size=1;
 size=(size+3)&~3;
 if(M2C_FIELD(arg0,u32 *,0x38)&4) fn_803519D0((u8 *)arg0+0x20);
@@ -1538,7 +1581,7 @@ if(align>=0) {
 u32 start=M2C_FIELD(arg0,u32 *,0x3C);
 align=(align+start-1)&~(align-1);
 size+=align;
-if(size>M2C_FIELD(arg0,u32 *,0x40)) align=0;
+if((u32)size>M2C_FIELD(arg0,u32 *,0x40)) align=0;
 else {
 u32 count=size-start;
 if(M2C_FIELD(arg0,u32 *,0x38)&1) memset((void *)start,0,count);
