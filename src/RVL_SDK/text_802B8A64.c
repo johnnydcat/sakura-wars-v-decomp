@@ -455,9 +455,10 @@ void fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 }
 
 #pragma global_optimizer off
-#pragma peephole off
 s32 fn_802BA1E0(s32 arg0,s32 arg1) {
     extern u16 lbl_804A65E8[];
+extern u8 lbl_804A6660[];
+extern u8 lbl_804A66D8[];
     extern volatile u32 lbl_80570280;
     extern volatile u32 lbl_80570270;
     extern volatile u32 lbl_80570288;
@@ -468,10 +469,10 @@ s32 fn_802BA1E0(s32 arg0,s32 arg1) {
     extern u64 fn_80215E54(u64, int);
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    VideoRegisterBank* base = (VideoRegisterBank*)lbl_804A65E8;
+    u16* base = lbl_804A65E8;
     M2C_UNK level;
-    u16* src;
     u16* dst;
+    u16* src;
     u32 mask;
     u64 x;
     s32 hi;
@@ -493,8 +494,8 @@ active:
 if(lbl_8056F5FC) {
 fn_802BE6C0();
     level = OSDisableInterrupts();
-    src = base->shadow;
-    dst = base->regs;
+    src = (u16*)lbl_804A6660;
+    dst = lbl_804A65E8;
     lbl_80570280 |= lbl_80570270;
     mask = 0xFFFFFFFF;
     lbl_80570270 = 0;
@@ -513,7 +514,7 @@ fn_802BE6C0();
     }
     lbl_805702E8 = 1;
     lbl_805702E4 = 1;
-    lbl_805702AC = *(u32*)(base->state + 0x30);
+    lbl_805702AC = *(u32*)(lbl_804A66D8+0x30);
     OSRestoreInterrupts(level);
 
 lbl_80570298=lbl_805702EC;
@@ -528,7 +529,6 @@ return 1;
 }
 return 1;
 }
-#pragma peephole reset
 #pragma global_optimizer reset
 s32 fn_802BAB90(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
