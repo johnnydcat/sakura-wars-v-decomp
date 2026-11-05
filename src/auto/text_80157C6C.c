@@ -244,14 +244,15 @@ void fn_80158664(void *arg0) {
 M2C_UNK fn_80165394(void *,s32,s32,s32,f32,f32);
 s32 fn_8019F284(s32,s32);
 extern s32 lbl_8056FFBC;
-void *model; void *obj; void *active; s32 flag;
+void *model; void *obj; void *active; s32 flag; s32 manager;
 model=M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,0x58);
 obj=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
 flag=1;
-active=M2C_FIELD(lbl_8056FFBC,void**,0x68);
+manager=lbl_8056FFBC+0x64;
+active=M2C_FIELD(manager,void**,4);
 if(obj!=NULL && active!=NULL) {
 if(obj!=active) flag=0;
-if(ModelCheck((void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),flag)!=0) {
+if(ModelCheck((void*)fn_8019F284(manager,M2C_FIELD(arg0,s32*,0x198)),flag)!=0) {
 if(M2C_FIELD(model,s32*,0x114)!=0x37) {
 fn_80165394(model,0x37,0,-1,lbl_80573054,lbl_80573054);
 M2C_FIELD(model,u16*,0x128)|=0x4000;
