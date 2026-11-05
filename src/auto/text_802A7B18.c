@@ -16,10 +16,12 @@ static inline f32 SoundRampValue(SoundRamp *r) {
  if(r->elapsed>=r->duration) return r->end;
  return r->start + ((f32)r->elapsed * (r->end-r->start))/(f32)r->duration;
 }
+static inline void SoundRampSet(SoundRamp *r, f32 target, s32 duration) {
+ r->start=SoundRampValue(r); r->end=target; r->duration=duration; r->elapsed=0;
+}
 static inline void SoundRampInit(SoundRamp *r, f32 initial, f32 target) {
-
  r->start=initial; r->end=initial; r->duration=0; r->elapsed=0;
- r->start=SoundRampValue(r); r->end=target; r->duration=1; r->elapsed=0;
+ SoundRampSet(r,target,1);
 }
 
 static inline void SoundRampPairInit(SoundRamp *r, f32 initial, f32 target) {
@@ -1245,10 +1247,10 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_802AB870(void *arg0) {
  M2C_UNK fn_80298A90(void *);
  extern const f32 lbl_80575170, lbl_80575174;
- s32 i,j;
+ s32 i;
  fn_80298A90(arg0);
  for(i=0;i<4;i++) {
- for(j=0;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
+ SoundRampPairInit(((SoundRamps *)arg0)->ramps[i],lbl_80575170,lbl_80575174);
  }
 }
 #pragma pop
