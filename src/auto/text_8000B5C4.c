@@ -564,8 +564,8 @@ int i;
 M2C_FIELD(lbl_8056FC30,s32 *,0x84)=a;
 M2C_FIELD(lbl_8056FC30,s32 *,0x88)=b;
 for(i=0;i<9;i++) {
-M2C_FIELD(lbl_8056FC30+i*4,s32 *,0x8C)=c[i];
-M2C_FIELD(lbl_8056FC30+i*4,s32 *,0xB0)=d[i];
+((s32 *)(lbl_8056FC30+0x8C))[i]=c[i];
+((s32 *)(lbl_8056FC30+0xB0))[i]=d[i];
 }
 tmp[1]=lbl_803DDC54;
 tmp[0]=tmp[1];
