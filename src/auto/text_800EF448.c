@@ -29,6 +29,17 @@ static inline void UnkVec3_Set(UnkVec3 *v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 
+typedef struct {
+    union {
+        f32 f;
+        s32 i;
+    } value;
+    void *obj;
+    s32 unk8;
+    s32 unkC;
+    s32 type;
+} Variant;
+
 M2C_UNK fn_8018CC3C();
 M2C_UNK fn_801978CC();
 M2C_UNK fn_8018CEA4();
@@ -11885,6 +11896,35 @@ void fn_8011ECAC(M2C_UNK arg0, Vec4 *arg1) {
     }
 }
 
+void fn_8011EE10(void) {
+    s32 fn_801CC084(s32);
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_80572970;
+
+    if (fn_801CC084(M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4), s32 *, 0x94)) != 3) {
+        u32 var_r29 = 0U;
+        f32 temp_f31 = lbl_80572970;
+        u32 temp_r30 = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0xBB0);
+        void **var_r31 = (void **) ((u8 *) lbl_8056FFBC + 0xBB4);
+        s32 temp_r3;
+        void *temp_r3_2;
+        void *temp_r3_3;
+
+        while (var_r29 < temp_r30) {
+            temp_r3 = fn_801CC084(M2C_FIELD(*var_r31, s32 *, 0x94));
+            if ((temp_r3 != 0) && (temp_r3 != 3)) {
+                temp_r3_2 = *var_r31;
+                M2C_FIELD(temp_r3_2, f32 *, 0xC0) = (f32) (M2C_FIELD(temp_r3_2, f32 *, 0xC0) + temp_f31);
+                temp_r3_3 = *var_r31;
+                M2C_FIELD(temp_r3_3, u32 *, 0xA4) |= 0x02000000;
+                M2C_FIELD(temp_r3_3, u32 *, 0xB0) |= 0x40;
+            }
+            var_r31++;
+            var_r29++;
+        }
+    }
+}
+
 void fn_8011EEE4(void) {
 
 }
@@ -14796,8 +14836,8 @@ extern "C" M2C_UNK fn_8012CB4C(void *arg0) {
     fn_801B2C3C((s32) arg0, 2, 2);
     M2C_FIELD(arg0, s32 *, 0x54) &= ~0x10000;
     ((ActorVt *) arg0)->v49();
-    M2C_FIELD(arg0, s32 *, 0x54) = M2C_FIELD(arg0, s32 *, 0x54) & ~0x2000;
-    M2C_FIELD(arg0, s32 *, 0x54) = M2C_FIELD(arg0, s32 *, 0x54) & ~0x80000;
+    M2C_FIELD(arg0, s32 *, 0x54) &= ~0x2000;
+    M2C_FIELD(arg0, s32 *, 0x54) &= ~0x80000;
     M2C_FIELD(arg0, s32 *, 0x48) = 2;
     M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
     M2C_FIELD(arg0, s32 *, 0x4D0) = 0;
@@ -21245,9 +21285,10 @@ s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern Entry lbl_80401440[];
     extern s32 lbl_8056FFBC;
     extern f32 lbl_80572EF0;
-    Entry *e = &lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
+    s32 idx = M2C_FIELD(arg0, s32 *, 0x198);
+    Entry *e = &lbl_80401440[idx];
 
-    if ((arg2 == e->pairs[arg1].a && arg3 == e->pairs[arg1].b) || (arg2 == e->pairs[arg1].b && arg3 == e->pairs[arg1].a)) {
+    if ((e->pairs[arg1].a == arg2 && e->pairs[arg1].b == arg3) || (e->pairs[arg1].b == arg2 && e->pairs[arg1].a == arg3)) {
         if (M2C_FIELD(arg0, s32 *, 0x19C) == 0x12) {
             if (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x194)), f32 *, 0xC0) >= lbl_80572EF0) {
                 if (arg1 == 0) {
