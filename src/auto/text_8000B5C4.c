@@ -6531,7 +6531,7 @@ void fn_8001DE18(void *arg0, u32 arg1, s8 arg2) {
                     while (M2C_FIELD(node,u32 *,0xB4) != arg1) node = M2C_FIELD(node,void **,0xA4);
                 } else node = M2C_FIELD(arg0,void ***,0x98)[arg1];
                 while (node) {
-                    u8 *entry = offset + M2C_FIELD(arg0,u8 **,0xB0);
+                    u8 *entry = (u8 *)(offset + M2C_FIELD(arg0,u32 *,0xB0));
                     fn_80020A60(node,(s8)entry[8],(s8)entry[9]);
                     node = M2C_FIELD(node,void **,0x9C);
                 }
