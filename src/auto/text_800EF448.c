@@ -165,6 +165,7 @@ typedef struct UnkFlags {
 } UnkFlags;
 
 typedef struct UnkFlagWord {
+    u32 pad : 31;
     u32 bit0 : 1;
 } UnkFlagWord;
 
