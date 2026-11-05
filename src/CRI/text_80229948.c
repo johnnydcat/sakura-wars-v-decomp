@@ -26526,6 +26526,16 @@ static inline s32 Error2_80287920(s32 arg0, s32 arg1, const char *msg) {
     return ret;
 }
 
+static inline void Error3_80287920(const char *msg) {
+    extern u8 lbl_8048A048[1320];
+    s32 (*func)(s32, const char *) = M2C_FIELD(lbl_8048A048, s32 (**)(s32, const char *), 8);
+
+    M2C_FIELD(lbl_8048A048, s32 *, 0x10)++;
+    if (func != NULL) {
+        func(M2C_FIELD(lbl_8048A048, s32 *, 0xC), msg);
+    }
+}
+
 static inline void Free_80287920(u8 *arg0) {
     void fn_80287EEC(s32 *);
     void fn_80287D44(s32 *);
@@ -26552,7 +26562,6 @@ void fn_8028790C(void *arg0, s32 arg1) {
 #pragma dont_inline off
 s32 fn_80287920(u8 *arg0, s32 arg1) {
     extern u8 lbl_8048A048[1320];
-    extern u8 lbl_803D2494[108];
     u8 *fn_80287E70(void);
     u8 *fn_80287CB8(void);
     void fn_80287B1C(s32 *, u8 *, s32);
@@ -26564,20 +26573,20 @@ s32 fn_80287920(u8 *arg0, s32 arg1) {
         return (s32)p;
     }
     if (CheckSize_80287920(arg1) != 1) {
-        Error_80287920((const char *)lbl_803D2494);
+        Error2_80287920(0, 0, "E201194: sfx_InitHn: work size is short.");
         return 0;
     }
     fn_80287B1C((s32 *)p, arg0, arg1);
     r = fn_80287E70();
     if (r == NULL) {
-        Error_80287920((const char *)(lbl_803D2494 + 0x29));
+        Error2_80287920(0, 0, "E201281: SfxZHn: can't create.");
         Free_80287920(p);
         return 0;
     }
     M2C_FIELD(p, u8 **, 0x24) = r;
     r = fn_80287CB8();
     if (r == NULL) {
-        Error_80287920((const char *)(lbl_803D2494 + 0x48));
+        Error2_80287920(0, 0, "E202011: SfxAHn: can't create.");
         Free_80287920(p);
         return 0;
     }
