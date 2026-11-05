@@ -14,7 +14,7 @@ typedef struct {
 } Obj802B2490;
 
 extern u8 lbl_80415FB8[];
-typedef struct { u32 words[15]; } FileInfo802B;
+typedef struct { u32 a,b,c,d,e,f,g,h,i,j,k,l,m,n,o; } FileInfo802B;
 
 s32 fn_80304210(void *, void *, u32, u32, void *, s32);
 void fn_802B2430();
@@ -106,6 +106,34 @@ Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
         M2C_FIELD(arg0, u8 *, 4) = 1;
     }
     return arg0;
+}
+
+Obj802B2490 *fn_802B2550(Obj802B2490 *arg0, FileInfo802B *arg1, u8 arg2) {
+ M2C_UNK fn_802B2390();
+ u8 *vt=lbl_80415FB8;
+ arg0->unk6C=0;
+ *(u8**)arg0=vt;
+ M2C_FIELD(arg0,s32*,0x14)=0;
+ M2C_FIELD(arg0,s32*,0x18)=0;
+ M2C_FIELD(arg0,u8*,0x6d)=0;
+ M2C_FIELD(arg0,u8*,0x6e)=0;
+ M2C_FIELD(arg0,u8*,4)=0;
+ arg0->unk68=2;
+ M2C_FIELD(arg0,s32*,0xc)=0;
+ M2C_FIELD(arg0,s32*,0x10)=0;
+ M2C_FIELD(arg0,s32*,8)=0;
+ arg0->cb1C=NULL;
+ M2C_FIELD(arg0,u8*,0x24)=0;
+ M2C_FIELD(arg0,s32*,0x20)=0;
+ M2C_FIELD(arg0,void**,0x64)=arg0;
+ if(arg0->cb1C != NULL) arg0->cb1C();
+ M2C_FIELD(arg0,FileInfo802B*,0x28)=*arg1;
+ M2C_FIELD(arg0,s32*,0x14)=arg0->unk5C;
+ fn_802B2390(arg0->sub14,0,0);
+ M2C_FIELD(arg0,u8*,0x6d)=0;
+ M2C_FIELD(arg0,u8*,0x6e)=arg2;
+ M2C_FIELD(arg0,u8*,4)=1;
+ return arg0;
 }
 
 #pragma cplusplus on
