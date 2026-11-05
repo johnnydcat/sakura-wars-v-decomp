@@ -16274,9 +16274,9 @@ void fn_8011D678(s32 arg0, s32 arg1) {
     fn_8011D578((void *)(arg0 - 0x34), arg1);
 }
 
-void fn_8011D680(s32 arg0) {
-    M2C_UNK fn_8011D234(s32);
-    fn_8011D234(arg0 - 0x34);
+void fn_8011D680(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8011D234(void *, s32);
+    fn_8011D234((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_8011D688(s32 arg0, s32 arg1) {
@@ -20894,42 +20894,37 @@ M2C_UNK fn_8012E650(void *arg0) {
 
     a = fn_8001B7A4(M2C_FIELD(arg0, void **, 0x52C), 0);
     b = fn_8001B7A4(M2C_FIELD(arg0, void **, 0x52C), 1);
-    if (a == 0 || b == 0) {
-        return;
-    }
-    obj = fn_8018667C(lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, s32 *, 0x80) : 0, 0);
-    for (i = 1; i < 0x1A; i++) {
-        if (M2C_FIELD(arg0, u32 *, 0x524) & (1 << i)) {
-            fn_8036BD48(a, i, 1);
-            fn_8036BD48(b, i, 1);
-            idx = fn_800A8BDC((u8 *)obj + 0x14, i, 0);
-        again:
-            if (M2C_FIELD(obj, void ***, 0x3C) == NULL) {
-                e = NULL;
-            } else {
-                e = M2C_FIELD(obj, void ***, 0x3C)[idx];
-            }
-            fn_80175294(e);
-            M2C_FIELD(e, u32 *, 0x78) |= 4;
-            switch (idx) {
-            case 0: idx = 1; goto again;
-            case 2: idx = 3; goto again;
-            case 3: idx = 4; goto again;
-            case 8: idx = 9; goto again;
-            case 9: idx = 10; goto again;
-            case 12: idx = 13; goto again;
-            case 13: idx = 14; goto again;
-            case 16: idx = 17; goto again;
-            case 17: idx = 18; goto again;
-            case 20: idx = 21; goto again;
-            case 24: idx = 25; goto again;
-            case 29: idx = 30; goto again;
-            case 31: idx = 32; goto again;
-            case 32: idx = 33; goto again;
+    if (a != 0 && b != 0) {
+        obj = fn_8018667C(lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, s32 *, 0x80) : 0, 0);
+        for (i = 1; i < 0x1A; i++) {
+            if (M2C_FIELD(arg0, u32 *, 0x524) & (1 << i)) {
+                fn_8036BD48(a, i, 1);
+                fn_8036BD48(b, i, 1);
+                idx = fn_800A8BDC((u8 *)obj + 0x14, i, 0);
+            again:
+                e = M2C_FIELD(obj, void ***, 0x3C) != NULL ? M2C_FIELD(obj, void ***, 0x3C)[idx] : NULL;
+                fn_80175294(e);
+                M2C_FIELD(e, u32 *, 0x78) |= 4;
+                switch (idx) {
+                case 0: idx = 1; goto again;
+                case 2: idx = 3; goto again;
+                case 3: idx = 4; goto again;
+                case 8: idx = 9; goto again;
+                case 9: idx = 10; goto again;
+                case 12: idx = 13; goto again;
+                case 13: idx = 14; goto again;
+                case 16: idx = 17; goto again;
+                case 17: idx = 18; goto again;
+                case 20: idx = 21; goto again;
+                case 24: idx = 25; goto again;
+                case 29: idx = 30; goto again;
+                case 31: idx = 32; goto again;
+                case 32: idx = 33; goto again;
+                }
             }
         }
+        M2C_FIELD(arg0, s32 *, 0x548) = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x548) = 0;
 }
 #pragma use_lmw_stmw reset
 
