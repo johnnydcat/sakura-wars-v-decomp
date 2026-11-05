@@ -708,6 +708,7 @@ void *fn_802FFE10(void *arg0, const void *addr) {
     return node;
 }
 
+#pragma global_optimizer off
 void fn_80300448(void) {
     void fn_802D8780(void *, const void *);
     u8 fn_802E6338(s32, const u8 *, s32, s32, s32, s32, s32);
