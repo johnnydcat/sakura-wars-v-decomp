@@ -26727,9 +26727,9 @@ M2C_UNK fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80061D94(PmfObj *arg0, PmfObj *arg1, s32 arg2, s32 arg3) {
+extern "C" s32 fn_80061D94(PmfObj *arg0, PmfObj *arg1, s32 arg2, s32 arg3) {
     extern const PmfFn3 lbl_803B7BF8[][5];
-    (arg0->*lbl_803B7BF8[arg0->id][arg1->id])(arg1, arg2, arg3);
+    return (arg0->*lbl_803B7BF8[arg0->id][arg1->id])(arg1, arg2, arg3);
 }
 #pragma cplusplus reset
 
