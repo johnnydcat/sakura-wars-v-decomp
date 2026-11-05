@@ -2,6 +2,15 @@
 #include "common.h"
 
 #pragma cplusplus on
+struct Pooled8032CCC4 { virtual ~Pooled8032CCC4(); };
+extern "C" void fn_803427E0(void *, void *);
+extern "C" void *lbl_804E73B8[];
+extern "C" u8 lbl_80424174[];
+extern "C" void fn_80325210(void *);
+extern "C" void fn_803250B0(void *);
+extern "C" void fn_80215728(void *, void (*)(void *), s32, s32);
+extern "C" void fn_8032A3F0(void *, s32);
+extern "C" M2C_UNK fn_8000D810(void *);
 struct VObj8032 {
     virtual void slot0();
     virtual void slot1();
