@@ -69,7 +69,7 @@ extern s32 lbl_804761A8[];
 extern s32 lbl_804761AC[];
 extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
-s32 fn_8026EAF8(void *);
+void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern u8 lbl_803D1550[];
 extern u8 lbl_80472390[];
 extern s32 lbl_80415778[6];
@@ -11617,7 +11617,7 @@ void fn_8025E3FC(void *arg0) {
 void fn_8025E518(void *,s32,s32 *,void *,void *);
 void fn_8025E83C(void *,void *,s32);
 s32 offsets[2];
-s32 a,b,c,e,d;
+s32 b,a,c,e,d;
 s32 a8,a16,b8,b16;
 s16 count;
 u8 *dst;
@@ -12429,12 +12429,13 @@ s32 fn_8026F49C(void *arg0,s32 *arg1) {
  case 0: {
  void *q;
  void *p;
+ s32 h;
  M2C_FIELD(sub,s32 *,0x30)=0;
  p=M2C_FIELD(arg0,void **,0x20AC);
  q=(u8 *)arg0+0x1098;
- handle=*(void **)p;
+ h=*(s32 *)p;
  if(M2C_FIELD(p,s32 *,0x2C)!=1) {
- fn_80231B9C((s32)handle,0);
+ fn_80231B9C(h,0);
  fn_80281624(q,0);
  } break;
  }
