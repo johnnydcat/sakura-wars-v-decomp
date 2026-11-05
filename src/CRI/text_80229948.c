@@ -4662,38 +4662,31 @@ void fn_80244ED8(s32 arg0) {
 }
 
 M2C_UNK fn_802451B4(M2C_UNK arg0, s32 arg1) {
-    extern const u8 lbl_803CE0E0[440];
-    void fn_80244E00(const u8 *, ...);
-    HookState *state = &lbl_80460E38;
-    struct HookSlot *slot;
-
-    if (state->callbacks[0].fn != NULL) {
-        HookCallback_Invoke(&state->callbacks[0]);
-        if (state->depth == 0) {
-            state->state = 1;
-        }
-        state->depth = state->depth + 1;
-    }
-    if ((u32) arg1 > 5) {
-        HookReport(state, lbl_803CE0E0 + 0xA3);
-    } else if ((u32) arg0 > 7) {
-        HookReport(state, lbl_803CE0E0 + 0xC3);
-    } else {
-        state->slots[arg0][arg1].fn = NULL;
-        slot = &state->slots[arg0][arg1];
-        slot->arg = 0;
-        slot->unk8 = 0;
-    }
-    if (state->callbacks[1].fn != NULL) {
-        state->depth = state->depth - 1;
-        if (state->depth == 0) {
-            if (state->state != 1) {
-                fn_80244E00(lbl_803CE0E0, state->state, 1);
-            }
-            state->state = 0;
-        }
-        HookCallback_Invoke(&state->callbacks[1]);
-    }
+extern const u8 lbl_803CE0E0[440];
+void fn_80244E00(const u8 *, ...);
+HookState *state = &lbl_80460E38;
+struct HookSlot *slot;
+if (state->callbacks[0].fn != NULL) {
+HookCallback_Invoke(&state->callbacks[0]);
+if (state->depth == 0) state->state = 1;
+++state->depth;
+}
+if ((u32)arg1 > 5) HookReport(state, lbl_803CE0E0 + 0xA3);
+else if ((u32)arg0 > 7) HookReport(state, lbl_803CE0E0 + 0xC3);
+else {
+slot = &state->slots[0][0] + arg1 + arg0 * 6;
+slot->fn = NULL;
+slot->arg = 0;
+slot->unk8 = 0;
+}
+if (state->callbacks[1].fn != NULL) {
+--state->depth;
+if (state->depth == 0) {
+if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
+state->state = 0;
+}
+HookCallback_Invoke(&state->callbacks[1]);
+}
 }
 
 M2C_UNK fn_80245738(M2C_UNK arg0) {
@@ -6786,6 +6779,32 @@ void fn_8025494C(s32 *arg0) {
             temp_r12 = M2C_FIELD(temp_r5, void (**)(s32, s32), 0x14);
             if (temp_r12 != NULL) {
                 temp_r12(temp_r0, temp_r4);
+            }
+        }
+    }
+}
+
+void fn_802549CC(s32 *arg0) {
+    extern void *lbl_80471D98[];
+    void (*temp_r12)(s32);
+    s32 var_r0;
+    s32 temp_r5;
+    s32 temp_r0;
+
+    if (lbl_80471D98[arg0[1] * 2] == NULL) {
+        var_r0 = 0;
+    } else if (arg0[0] != 1) {
+        var_r0 = 0;
+    } else {
+        var_r0 = arg0[9] != 0;
+    }
+    if (var_r0 == 1) {
+        temp_r0 = arg0[9];
+        temp_r5 = arg0[2];
+        if (temp_r0 != 0 && temp_r5 != 0) {
+            temp_r12 = M2C_FIELD(temp_r5, void (**)(s32), 0x18);
+            if (temp_r12 != NULL) {
+                temp_r12(temp_r0);
             }
         }
     }
