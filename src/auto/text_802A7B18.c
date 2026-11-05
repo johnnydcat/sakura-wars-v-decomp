@@ -164,7 +164,7 @@ extern "C" M2C_UNK fn_80351AB0(s32);
 struct StreamLock {
  s32 mutex;
  StreamLock(s32 p):mutex(p) { fn_803519D0(p); }
- ~StreamLock() { fn_80351AB0(mutex); }
+ ~StreamLock() { if(this) fn_80351AB0(mutex); }
 };
 #pragma global_optimizer reset
 struct VStream {
