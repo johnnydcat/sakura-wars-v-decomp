@@ -1,5 +1,9 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void *GetHBMController(s32 channel) {
+ extern void *lbl_804E7338[];
+ return lbl_804E7338[channel];
+}
 extern s32 lbl_80422EA0[28];
 typedef struct HBMSource8031 {
     u8 pad0[0x10];
@@ -2000,8 +2004,8 @@ void *fn_8031BC70(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 0x90) = 0;
     M2C_FIELD(arg0, u8 *, 0x97) = 0;
     for (i = 0, offset = 0; i < 4; i++, offset += 0x30) {
-        OSCreateAlarm((u8 *)arg0 + offset + 0x468);
-        OSCreateAlarm((u8 *)arg0 + offset + 0x528);
+        OSCreateAlarm(((HBMAlarmStorage *)((u8 *)arg0 + offset))->alarmsA[0]);
+        OSCreateAlarm(((HBMAlarmStorage *)((u8 *)arg0 + offset))->alarmsB[0]);
     }
     OSCreateAlarm((u8 *)arg0 + 0x5E8);
     fn_80351990(lbl_804E7370);
@@ -2191,11 +2195,13 @@ M2C_UNK fn_80323C00(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xB8);
 }
 
+#pragma push
+#pragma sdata_threshold 0
 #pragma cplusplus on
 extern "C" void fn_80323C20(void *arg0, s32 arg1) {
     HBMScale2 scale;
     u32 enabled = arg1 != 0;
-    M2C_FIELD(arg0, u8 *, 0x2A8) = (M2C_FIELD(arg0, u8 *, 0x2A8) & ~0x20) | (enabled << 5);
+    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
     M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
     if (enabled) {
         void *config = M2C_FIELD(arg0, void **, 4);
@@ -2223,6 +2229,7 @@ p = M2C_FIELD(M2C_FIELD(arg0, void **, 584), void **, 0x10); M2C_FIELD(p, f32 *,
     }
 }
 #pragma cplusplus reset
+#pragma pop
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80320D60(s32, s32, void *);
