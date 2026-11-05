@@ -1973,6 +1973,31 @@ s32 fn_80346BC0(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+s32 fn_80346CB0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+s32 nandConvertErrorCode();
+s32 nandIsInitialized(void);
+s32 nandIsPrivatePath(const char*);
+void nandGenerateAbsPath(char*,const char*);
+void fn_803477E0(s32,s32*,s32*,s32*);
+s32 fn_80310070(const char*,s32,s32,s32,s32,void*,void*);
+M2C_UNK fn_80348A00();
+if(!nandIsInitialized()) return -0x80;
+M2C_FIELD(arg4,s32*,4)=arg3;
+{
+char path[64]="";
+s32 other,group,owner,rc;
+owner=0; group=0; other=0;
+nandGenerateAbsPath(path,arg0);
+if(nandIsPrivatePath(path)) rc=-0x66;
+else if(!(arg1&0x10)) rc=-0x65;
+else {
+fn_803477E0(arg1,&owner,&group,&other);
+rc=fn_80310070(path,arg2,owner,group,other,(void*)fn_80348A00,arg4);
+}
+return nandConvertErrorCode(rc);
+}
+}
+
 s32 fn_80346DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
