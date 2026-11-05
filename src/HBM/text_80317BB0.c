@@ -923,6 +923,7 @@ extern "C" void fn_80319030(VLookup *arg0, s32 arg1) {
     extern u8 lbl_804E7388[720];
     VTyped **e;
     VTyped *obj;
+    void **ti = (void **) lbl_804E7388;
     u32 i;
     void **t;
     int found;
@@ -931,7 +932,7 @@ extern "C" void fn_80319030(VLookup *arg0, s32 arg1) {
         e = (VTyped **) fn_80331300(&arg0->list, i);
         obj = e[0];
         for (t = obj->getTypeInfo(); t != NULL; t = (void **) *t) {
-            if (t == (void **) lbl_804E7388) {
+            if (t == ti) {
                 found = 1;
                 goto done;
             }
