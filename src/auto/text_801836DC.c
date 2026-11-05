@@ -6778,8 +6778,8 @@ void *fn_801A150C(void *arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_80406210[];
     extern const Tbl3 lbl_803C2BA0;
     extern const char lbl_803C2BB0[];
-    Tbl3 tbl;
     s32 *p;
+    Tbl3 tbl;
     u32 i;
     void *mem;
     void *sub;
@@ -6792,8 +6792,7 @@ void *fn_801A150C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x54) = -1;
     M2C_FIELD(arg0, s32 *, 0x54) = fn_800121E8();
     tbl = lbl_803C2BA0;
-    p = tbl.a;
-    for (i = 0; i < 3; i++, p++) {
+    for (p = tbl.a, i = 0; i < 3; i++, p++) {
         mem = fn_8001787C(0x120);
         if (mem != 0) {
             sub = arg0;
@@ -7016,7 +7015,7 @@ extern "C" void fn_801A1B04(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
 
-s32 fn_801A1DEC(void) {
+extern "C" s32 fn_801A1DEC(void) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FFC8;
     s32 fn_801CC084(s32);
@@ -11162,6 +11161,47 @@ void fn_801B6CA4(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+void fn_801B6D88(void *arg0,u32 arg1,s32 arg2,s32 arg3) {
+#pragma dont_inline on
+    void fn_8036FD1C(s32,s32);
+    void fn_8036FDD4(s32,f32);
+    s32 fn_8036FEC8(s32,u32,s32);
+    s32 fn_8036FE6C(s32,s32);
+    void fn_8039759C(void*,s32);
+    void fn_803A0C68(void*,void*);
+    s32 fn_80362950(s32);
+    s32 fn_80362980(s32);
+    void fn_8039E2A8(s32,s32,void*);
+    void fn_8036FED8(s32,s32);
+    s32 fn_80362968(s32);
+    extern s32 lbl_805709A0;
+    extern f32 lbl_805736D4,lbl_80573700,lbl_80573704,lbl_80573708,lbl_8057370C;
+    f32 vec[4];
+    f32 mat[12];
+    s32 p;
+    fn_8036FD1C(M2C_FIELD(arg0,s32*,0x80),arg1);
+    fn_8036FDD4(M2C_FIELD(arg0,s32*,0x80),M2C_FIELD(arg0,f32*,0x9C));
+    p=fn_8036FEC8(M2C_FIELD(arg0,s32*,0x80),arg1,arg3);
+    switch(arg1) {
+    case 0:case 2:case 4:
+        vec[3]=lbl_805736D4;vec[0]=lbl_805736D4;vec[1]=lbl_80573700;vec[2]=lbl_80573704;break;
+    case 1:case 3:case 5:
+        vec[3]=lbl_805736D4;vec[0]=lbl_80573708;vec[1]=lbl_805736D4;vec[2]=lbl_80573704;break;
+    case 6:case 7:case 8:
+        vec[3]=lbl_805736D4;vec[0]=lbl_80573704;vec[1]=lbl_8057370C;vec[2]=lbl_805736D4;break;
+    }
+    fn_8039759C(mat,fn_8036FE6C(M2C_FIELD(arg0,s32*,0x80),p));
+    fn_8036FD1C(M2C_FIELD(arg0,s32*,0x80),arg2+9);
+    p=M2C_FIELD(arg0,s32*,0x80);
+    M2C_FIELD(p,s32*,0x74)=1;
+    fn_803A0C68((u8*)p+0x5C,vec);
+    fn_80362950(lbl_805709A0);
+    p=fn_80362980(lbl_805709A0);
+    fn_8039E2A8(p,p,mat);
+    fn_8036FED8(M2C_FIELD(arg0,s32*,0x80),1);
+    fn_80362968(lbl_805709A0);
+}
+
 #pragma dont_inline on
 M2C_UNK fn_801B73A0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
@@ -13341,7 +13381,7 @@ s32 fn_801C548C(void *arg0) {
  s32 fn_801C8D28(void *);
  s32 fn_803767F0(void *,void *);
  s32 fn_80377264(void *,void *);
- s32 *count;
+ u32 *count;
  void **out;
  void *actor;
  u32 n,i;
@@ -13351,8 +13391,8 @@ s32 fn_801C548C(void *arg0) {
  actor=M2C_FIELD(global,void **,0x68);
  if(actor && M2C_FIELD(actor,s32 *,0x3B4)==1) {
  s32 enabled=0;
- count=(s32 *)((u8 *)global+0xBB0);
- *count=0;
+ M2C_FIELD(global,s32 *,0xBB0)=0;
+ count=(u32 *)((u8 *)global+0xBB0);
  out=(void **)((u8 *)global+0xBB4);
  if(lbl_80570010) enabled=M2C_FIELD(lbl_80570010,u32 *,0x58)&1;
  if(enabled) {
