@@ -335,6 +335,41 @@ void fn_8015A8C0(void *arg0) {
     M2C_FIELD(p, f32 *, 0x1C) = lbl_80573054;
 }
 
+void fn_8015A98C(void *arg0, s32 arg1) {
+s32 fn_8019F284(s32,s32);
+f32 fn_80381560(s32);
+extern s32 lbl_8056FFBC;
+extern const f32 lbl_8057305C, lbl_80573064;
+f32 denom, ratio;
+void *p; void *data;
+s16 maximum, current;
+p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x68),void **,0),void **,0x50),void **,4);
+data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32 *,0x198));
+maximum=M2C_FIELD(data,s16 *,0x6C);
+if(maximum<=0) ratio=lbl_80573054;
+else {
+current=M2C_FIELD(data,s16 *,0x6E);
+denom=fn_80381560(maximum);
+ratio=fn_80381560(current)/denom;
+if(ratio>lbl_8057305C) ratio=lbl_8057305C;
+if(ratio<lbl_80573054) ratio=lbl_80573054;
+}
+if(arg1){
+f32 start=M2C_FIELD(p,f32 *,0x1C);
+M2C_FIELD(p,s32 *,0x20)=0;
+M2C_FIELD(p,f32 *,0x24)=lbl_80573054;
+M2C_FIELD(p,s32 *,0x20)=1;
+M2C_FIELD(p,f32 *,0x30)=start;
+M2C_FIELD(p,f32 *,0x34)=ratio;
+M2C_FIELD(p,f32 *,0x28)=lbl_80573064;
+M2C_FIELD(p,f32 *,0x2C)=lbl_80573054;
+}else{
+M2C_FIELD(p,f32 *,0x18)=lbl_80573054;
+M2C_FIELD(p,f32 *,0x1C)=ratio;
+}
+fn_8015D2A8(M2C_FIELD(M2C_FIELD(arg0,void **,0x68),void **,0),fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32 *,0x198)));
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_8015AE78(void *arg0) {
