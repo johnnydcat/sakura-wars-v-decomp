@@ -2115,7 +2115,7 @@ void fn_8009F50C(void *arg0) {
 Variant a,b;
 s32 x,y,t=M2C_FIELD(arg0,s32 *,0x38);
 if(M2C_FIELD(arg0,s32 *,0x24)!=0 || t!=0)goto zero;
-if(t==0)x=M2C_FIELD(arg0,s32 *,0x28);else if(t==1)x=(s32)M2C_FIELD(arg0,f32 *,0x28);else x=0;
+x=VariantInt((Variant *)((u8 *)arg0+0x28));
 if(x==0) {
 zero:
 a.obj=0;a.value.i=0;a.type=0;
@@ -2123,8 +2123,8 @@ M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&a);
 if(&a.obj!=0 && a.obj!=0){void *obj=a.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
 } else {
-if(M2C_FIELD(arg0,s32 *,0x24)==0)x=M2C_FIELD(arg0,s32 *,0x14);else if(M2C_FIELD(arg0,s32 *,0x24)==1)x=(s32)M2C_FIELD(arg0,f32 *,0x14);else x=0;
-if(t==0)y=M2C_FIELD(arg0,s32 *,0x28);else if(t==1)y=(s32)M2C_FIELD(arg0,f32 *,0x28);else y=0;
+x=VariantInt((Variant *)((u8 *)arg0+0x14));
+y=VariantInt((Variant *)((u8 *)arg0+0x28));
 b.obj=0;b.type=0;b.value.i=x%y;
 M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&b);
