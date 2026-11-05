@@ -1,6 +1,7 @@
 /* Functions from 0x8035DB80 to 0x80365A94, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #include "stdarg.h"
+typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry803634;
 
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
@@ -4320,7 +4321,7 @@ s32 fn_803650D4(s32 arg0, s32 arg1, s32 arg2) {
  void fn_8037EDD0(s32,s32,s32);
  u32 sp8;
  s32 count;
- u32 offset;
+ s32 offset;
  s32 i;
  u32 *allocated;
  u32 *p;
