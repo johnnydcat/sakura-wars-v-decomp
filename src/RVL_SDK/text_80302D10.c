@@ -3014,7 +3014,7 @@ void lowCallback(s32 arg0) {
     lowDone_8056F778 = 1;
 }
 
-#pragma optimization_level 3
+#pragma peephole off
 s32 __DVDCheckDevice(void) {
  void OSFatal(Color,Color,const char*);
  u32 OSGetPhysicalMem2Size(void);void __OSGetIOSRev(void*);
@@ -3073,7 +3073,7 @@ s32 __DVDCheckDevice(void) {
  unavailable:return 0;
  fatal:__DVDShowFatalMessage();return 0;
 }
-#pragma optimization_level reset
+#pragma peephole reset
 
 s32 fn_8030A350(s32 arg0, void *arg1) {
     M2C_UNK OSReport(const void *, ...);
@@ -4641,17 +4641,17 @@ s32 EXIImm(s32 chan,s32 *buf,s32 len,s32 type,s32 callback){
  if((M2C_FIELD(exi,volatile u32*,12)&3)||!(M2C_FIELD(exi,volatile u32*,12)&4)){OSRestoreInterrupts(level);return 0;}
  M2C_FIELD(exi,s32*,4)=callback;
  if(callback){
- ((volatile u32 (*)[5])0xCD006800)[chan][0]=(((volatile u32 (*)[5])0xCD006800)[chan][0]&0x7F5)|8;
+ M2C_FIELD(0xCD000000 | (u32)(chan*20),volatile u32*,0x6800)=(M2C_FIELD(0xCD000000 | (u32)(chan*20),volatile u32*,0x6800)&0x7F5)|8;
  __OSUnmaskInterrupts(0x200000U>>(chan*3));
  }
  M2C_FIELD(exi,volatile u32*,12)|=2;
  if(type!=0){
  data=0;for(i=0;i<len;i++)data|=((u8*)buf)[i]<<((3-i)*8);
- ((volatile u32 (*)[5])0xCD006800)[chan][4]=data;
+ M2C_FIELD(0xCD000000 | (u32)(chan*20),volatile u32*,0x6810)=data;
  }
  M2C_FIELD(exi,s32**,20)=buf;
  M2C_FIELD(exi,s32*,16)=type!=1?len:0;
- ((volatile u32 (*)[5])0xCD006800)[chan][3]=(type<<2)|1|((len-1)<<4);
+ M2C_FIELD(0xCD000000 | (u32)(chan*20),volatile u32*,0x680C)=(type<<2)|1|((len-1)<<4);
  OSRestoreInterrupts(level);return 1;
 }
 
