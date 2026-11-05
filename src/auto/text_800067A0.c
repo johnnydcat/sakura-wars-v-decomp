@@ -372,9 +372,12 @@ void fn_80007BE4(s32 *arg0, s32 arg1) {
  s32 fn_800077F8(s32);
  s32 fn_800078F0(s32);
  Variant v;
- s32 a, b, i, changed;
- s32 *p;
  s32 selected;
+ s32 *p;
+ s32 changed;
+ s32 i;
+ s32 a,b;
+ s32 *base=arg0;
  void *obj;
  fn_800A6B68(&v,1,0x10);
  if(v.type==0) selected=v.value.i;
@@ -383,13 +386,15 @@ void fn_80007BE4(s32 *arg0, s32 arg1) {
  if(&v.obj!=NULL) { obj=v.obj; if(obj!=NULL) { if(--M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }}
  changed=1;
  while(changed) {
- p=arg0; changed=0;
+ p=base; changed=0;
  for(i=0;i<arg1-1;i++,p++){
  a=fn_800077F8(p[0])?fn_800078F0(p[0]):-1000000;
  b=fn_800077F8(p[1])?fn_800078F0(p[1]):-1000000;
  if(selected==p[0]) a=1000000;
  if(selected==p[1]) b=1000000;
- if(b*10+(9-p[1])>a*10+(9-p[0])) {
+ a=a*10+(9-p[0]);
+ b=b*10+(9-p[1]);
+ if(b>a) {
  s32 tmp=p[0]; changed=1; p[0]=p[1]; p[1]=tmp;
  }
  }
@@ -1458,13 +1463,13 @@ void fn_8000A5D0(void) {
     extern char *lbl_803DCD3C[];
     extern char lbl_803DCD60[];
     extern s32 lbl_8043A180[];
-    s32 off;
     s32 base;
+    s32 off;
     u32 i;
 
     base = fn_8000F660(6);
     off = 0;
-    lbl_8043A180[0x11] = off;
+    lbl_8043A180[0x11] = 0;
     lbl_8043A180[1] = 0x5000;
     lbl_8043A180[3] = 0x2000;
     lbl_8043A180[5] = 0xCC00;
@@ -1709,7 +1714,7 @@ p[12]=fn_8000A770(6);p[13]=fn_8000A718(6);
 p[14]=fn_8000A770(7);p[15]=fn_8000A718(7);
 p[16]=0;p[17]=0;
 }
-#pragma always_inline reset
+#pragma dont_inline on
 void main(s32 arg0,s32 arg1){
 M2C_UNK fn_80017BA8(void *); M2C_UNK fn_803A0088(); M2C_UNK fn_8000F800(); M2C_UNK fn_8000F8D8();
 s32 fn_8000F660(s32);s32 fn_8000F60C(s32);
@@ -1717,15 +1722,15 @@ M2C_UNK fn_8000EF2C(void *,s32); M2C_UNK fn_800117D0(s32,s32);
 extern u8 lbl_803DDB98[32]; extern u8 lbl_803DDBC4[20]; extern s32 lbl_8043A1C8[18];
 s32 *p;
 fn_80017BA8(lbl_803DDB98);fn_803A0088();fn_8000F800();fn_8000F8D8();fn_8000A5D0();p=lbl_8043A1C8;
-p[0]=fn_8000F660(5);p[1]=fn_8000F60C(5);
-p[2]=fn_8000A770(3);p[3]=fn_8000A718(3);
-p[4]=fn_8000A770(4);p[5]=fn_8000A718(4);
-p[6]=fn_8000F660(7);p[7]=fn_8000F60C(7);
-p[8]=fn_8000A770(1);p[9]=fn_8000A718(1);
-p[10]=fn_8000A770(5);p[11]=fn_8000A718(5);
-p[12]=fn_8000A770(6);p[13]=fn_8000A718(6);
-p[14]=fn_8000A770(7);p[15]=fn_8000A718(7);
-p[16]=0;p[17]=0;fn_8000EF2C(lbl_803DDBC4,5);fn_800117D0(arg0,arg1);
+*p++=fn_8000F660(5);*p++=fn_8000F60C(5);
+*p++=fn_8000A770(3);*p++=fn_8000A718(3);
+*p++=fn_8000A770(4);*p++=fn_8000A718(4);
+*p++=fn_8000F660(7);*p++=fn_8000F60C(7);
+*p++=fn_8000A770(1);*p++=fn_8000A718(1);
+*p++=fn_8000A770(5);*p++=fn_8000A718(5);
+*p++=fn_8000A770(6);*p++=fn_8000A718(6);
+*p++=fn_8000A770(7);*p++=fn_8000A718(7);
+*p++=0;*p++=0;fn_8000EF2C(lbl_803DDBC4,5);fn_800117D0(arg0,arg1);
 }
 #pragma dont_inline reset
 
