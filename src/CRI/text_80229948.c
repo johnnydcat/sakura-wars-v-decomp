@@ -1,5 +1,9 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma sdata_threshold 0
+extern s32 (*lbl_80489FE4)(void *, void *);
+#pragma pop
 static inline s32 CriTimeDifference76340(s32 *base, s32 *sub) {
 void fn_802778A8(void *,void *);
 void fn_8027F824(s32 *,s32 *,s32 *);
@@ -6898,7 +6902,6 @@ s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3) {
     u32 strlen(s8 *);
     s32 fn_8021C64C(void *, s8 *, s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    struct Ent { u8 *p; s8 name[12]; };
     u8 *base = (u8 *)lbl_80454E30;
     void (*cb)(s32, const u8 *, s32);
     s32 (*fn)(s32 *, s32, s32, s32);
@@ -6924,7 +6927,7 @@ s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3) {
         return -1;
     }
     len = strlen((s8 *)name); entry = base + 0x150; i = 0;
-    for (;;) { if (fn_8021C64C(name, (s8 *)entry + 4, len) == 0) { found = ((struct Ent *)(base + 0x150))[i].p; break; } i++; entry += 16; if (i >= 32) { found = 0; break; } }
+    for (;;) { if (fn_8021C64C(name, (s8 *)entry + 4, len) == 0) { u8 *tbl = base + 0x150; found = *(u8 **)(tbl + i * 16); break; } i++; entry += 16; if (i >= 32) { found = 0; break; } }
     if (found == 0) {
         cb = M2C_FIELD(base, void (**)(s32, const u8 *, s32), 0);
         if (cb) cb(M2C_FIELD(base, s32 *, 4), lbl_803CC7D0 + 0x9E5, 0);
@@ -15357,7 +15360,7 @@ s32 fn_802584D4(void *arg0, void *arg1) {
 #pragma global_optimizer off
 s32 fn_80258B68(void *arg0, void **arg1) {
  
- BufRange out; u32 value; u32 *p; u32 word; s32 bits; u32 next; u32 first; u32 *aligned; u32 addr;
+ BufRange out; u32 next; s32 bits; u32 word; u32 *p; u32 value; u32 *aligned; u32 first; u32 addr;
  M2C_FIELD(arg0,s32*,0xD58)=2;
  M2C_FIELD(arg0,s32*,0xB8C)++;
  M2C_FIELD(arg0,s32*,0xD9C)=0; M2C_FIELD(arg0,s32*,0xDA0)=0; M2C_FIELD(arg0,s32*,0xBC4)=0;
@@ -15368,7 +15371,7 @@ s32 fn_80258B68(void *arg0, void **arg1) {
  next=aligned[2]; p=aligned+3;
  if(bits>=7) {
  bits-=7;
- if(bits!=0) { value=(first|(next>>(25-bits)))>>7; word=next<<bits; }
+ if(bits!=0) { word=first|(next>>(25-bits)); value=word>>7; word=next<<bits; }
  else {value=first>>7; word=next;}
  next=*p++;
  } else {value=first>>7; word=first<<25; bits+=25;}
