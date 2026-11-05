@@ -912,6 +912,36 @@ extern "C" s32 fn_80318FB0(VLookup *arg0, u32 arg1) {
     return 0;
 }
 
+void fn_80319030(struct VLookup *arg0, s32 arg1) {
+    extern u8 lbl_804E7388[720];
+    u32 i;
+
+    for (i = 0; i < arg0->count; i++) {
+        void **e = (void **) fn_80331300(&arg0->list, i);
+        void *obj = e[0];
+        void **t = (*(void **(***)(void *)) obj)[3](obj);
+        int found;
+        for (;;) {
+            if (t == NULL) {
+                found = 0;
+                break;
+            }
+            if (t == (void **) lbl_804E7388) {
+                found = 1;
+                break;
+            }
+            t = (void **) *t;
+        }
+        if (!found) {
+            obj = NULL;
+        }
+        if (obj != NULL) {
+            void *o = e[1];
+            (*(void (***)(void *, s32)) o)[20](o, arg1);
+        }
+    }
+}
+
 #pragma cplusplus reset
 s32 fn_80319230(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
@@ -1647,14 +1677,14 @@ void fn_8031F750(void) {
     fn_8031A160((void *) fn_8034B500());
 }
 
-void fn_8031F780(void) {
+void fn_8031F780(void *alarm, void *context) {
     extern M2C_UNK lbl_804E7368[24];
-    s32 fn_8034B500(void);
+    s32 fn_8034B500();
     M2C_UNK fn_8034B0C0(void *);
     void fn_8034B4F0(void *, s32);
-    void OSSetAlarm(void *, s64, void (*)());
+    void OSSetAlarm(void *, s64, void (*)(void *, void *));
     u8 *obj = *(u8 **) lbl_804E7368;
-    s32 ctx = fn_8034B500();
+    s32 ctx = ((s32 (*)(void *)) fn_8034B500)(alarm);
     s32 done = 0;
 
     if (ctx == 0) {
