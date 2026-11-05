@@ -71,6 +71,26 @@ void *fn_8017EEC0(s32 arg0) {
     return temp_r3;
 }
 
+void fn_8017F0A0(void *arg0) {
+M2C_UNK fn_8009AE54(void *, void *);
+M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+M2C_UNK fn_80011EB8(s32);
+extern void *lbl_8056FFBC;
+Variant b; Variant a; void *obj; s32 count; void *value;
+value=M2C_FIELD(lbl_8056FFBC,void **,0x68);
+if(value == NULL) { b.obj = NULL; b.value.i = 0; b.type = 0;
+if (b.obj != NULL) { if (--M2C_FIELD(b.obj, s32 *, 8) == 0) fn_8037D0E8(0, 0); }
+b.obj = NULL;
+M2C_FIELD(arg0,u16 *,0x2BC) |= 0x80;
+fn_8009AE54((u8*)arg0+0x29C,&b);
+if (&b.obj != NULL) { obj=b.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } } else { a.obj = NULL; a.value.i = 0; a.type = 0; a.value.i=M2C_FIELD(value,s32*,0x94); a.type=0;
+if (a.obj != NULL) { if (--M2C_FIELD(a.obj, s32 *, 8) == 0) fn_8037D0E8(0, 0); }
+a.obj = NULL;
+M2C_FIELD(arg0,u16 *,0x2BC) |= 0x80;
+fn_8009AE54((u8*)arg0+0x29C,&a);
+if (&a.obj != NULL) { obj=a.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } }
+}
+
 void fn_8017FFF8(void *arg0) {
     typedef struct {
         s32 f0;
@@ -213,7 +233,6 @@ void fn_80181390(void *arg0) {
     extern void *lbl_8056FFBC;
     Variant v;
     void *obj;
-    s32 value;
     s32 count;
     s32 total;
     void *item;
@@ -222,14 +241,7 @@ void fn_80181390(void *arg0) {
     total = 0;
     for (i = 0; i < M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4); i++) {
         item = ((void **) ((char *) lbl_8056FFBC + 0x228))[i];
-        if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
-            value = M2C_FIELD(arg0, s32 *, 0x14);
-        } else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) {
-            value = (s32) M2C_FIELD(arg0, f32 *, 0x14);
-        } else {
-            value = 0;
-        }
-        if (M2C_FIELD(item, s32 *, 0x94) == value) {
+        if (M2C_FIELD(item, s32 *, 0x94) == GetIntValue(arg0)) {
             total++;
         }
     }
