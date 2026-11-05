@@ -380,39 +380,34 @@ M2C_UNK fn_8015AAB8(void *arg0, s32 arg1) {
     f32 fn_80381560(s32);
     void fn_8015D550(void *, s32);
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_80573054;
-    extern const f32 lbl_8057305C;
-    extern const f32 lbl_80573064;
-    void *obj;
-    void *p;
-    f32 d;
-    f32 v;
-    s16 b;
-    s16 a;
+    extern const f32 lbl_8057305C, lbl_80573064;
+    f32 denom, ratio;
+    void *p; void *data;
+    s16 maximum, current;
 
-    obj = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 4), void **, 0x50), void **, 4);
-    p = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
-    a = M2C_FIELD(p, s16 *, 0x72);
-    if (a <= 0) {
-        v = lbl_80573054;
-    } else {
-        b = M2C_FIELD(p, s16 *, 0x74);
-        d = fn_80381560(a);
-        v = fn_80381560(b) / d;
-        if (v > lbl_8057305C) v = lbl_8057305C;
-        if (v < lbl_80573054) v = lbl_80573054;
+    p = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 4), void **, 0x50), void **, 4);
+    data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+    maximum = M2C_FIELD(data, s16 *, 0x72);
+    if (maximum <= 0) ratio = lbl_80573054;
+    else {
+        current = M2C_FIELD(data, s16 *, 0x74);
+        denom = fn_80381560(maximum);
+        ratio = fn_80381560(current) / denom;
+        if (ratio > lbl_8057305C) ratio = lbl_8057305C;
+        if (ratio < lbl_80573054) ratio = lbl_80573054;
     }
-    if (arg1 != 0) {
-        M2C_FIELD(obj, s32 *, 0x20) = 0;
-        M2C_FIELD(obj, f32 *, 0x24) = lbl_80573054;
-        M2C_FIELD(obj, s32 *, 0x20) = 1;
-        M2C_FIELD(obj, f32 *, 0x30) = M2C_FIELD(obj, f32 *, 0x1C);
-        M2C_FIELD(obj, f32 *, 0x34) = v;
-        M2C_FIELD(obj, f32 *, 0x28) = lbl_80573064;
-        M2C_FIELD(obj, f32 *, 0x2C) = lbl_80573054;
+    if (arg1) {
+        f32 start = M2C_FIELD(p, f32 *, 0x1C);
+        M2C_FIELD(p, s32 *, 0x20) = 0;
+        M2C_FIELD(p, f32 *, 0x24) = lbl_80573054;
+        M2C_FIELD(p, s32 *, 0x20) = 1;
+        M2C_FIELD(p, f32 *, 0x30) = start;
+        M2C_FIELD(p, f32 *, 0x34) = ratio;
+        M2C_FIELD(p, f32 *, 0x28) = lbl_80573064;
+        M2C_FIELD(p, f32 *, 0x2C) = lbl_80573054;
     } else {
-        M2C_FIELD(obj, f32 *, 0x18) = lbl_80573054;
-        M2C_FIELD(obj, f32 *, 0x1C) = v;
+        M2C_FIELD(p, f32 *, 0x18) = lbl_80573054;
+        M2C_FIELD(p, f32 *, 0x1C) = ratio;
     }
     fn_8015D550(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 4), fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)));
 }
