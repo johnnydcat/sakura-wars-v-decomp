@@ -146,6 +146,23 @@ void fn_801DF678(void) {
     M2C_FIELD(temp_r3_5, s32 *, 4) = (s32) (M2C_FIELD(temp_r3_5, s32 *, 4) | 0x1000);
 }
 
+s32 fn_801DF6F8(void) {
+ void *fn_80095D1C(M2C_UNK);
+ void *p;
+ s32 ready;
+ p=M2C_FIELD(fn_80095D1C(4100),void **,228);
+ if(p) ready=M2C_FIELD(p,f32 *,0x3C)>=M2C_FIELD(p,f32 *,0x38); else ready=1;
+ if(!ready) return 0;
+ p=M2C_FIELD(fn_80095D1C(4101),void **,156);
+ if(p) ready=M2C_FIELD(p,f32 *,0x3C)>=M2C_FIELD(p,f32 *,0x38); else ready=1;
+ if(!ready) return 0;
+ p=M2C_FIELD(fn_80095D1C(4108),void **,156);
+ if(p) ready=M2C_FIELD(p,f32 *,0x3C)>=M2C_FIELD(p,f32 *,0x38); else ready=1;
+ if(!ready) return 0;
+ if(M2C_FIELD(fn_80095D1C(0x100A),u32 *,4)&0x80000000) return 0;
+ return (M2C_FIELD(fn_80095D1C(0x1009),u32 *,4)>>31)^1;
+}
+
 void fn_801DF810(s32 arg0) {
     fn_80011F78(arg0 + 0xAC);
 }
