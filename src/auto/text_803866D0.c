@@ -1,6 +1,7 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
 typedef struct { f32 x, y, z, u, v; u32 c; } Vertex8039318C;
+typedef struct { f32 x, y, z; } Vec8039318C;
 extern u8 lbl_80439F30[];
 extern s32 lbl_80570BC0;
 extern const f32 lbl_80575AC0;
@@ -345,8 +346,8 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
     f32 a;
     f32 one;
     f32 aa;
-    f32 b;
     f32 bb;
+    f32 b;
 
     fn_8039EBF0((M2C_UNK) arg0, 0x50);
     M2C_FIELD(arg0, void **, 0x50) = NULL;
@@ -2221,7 +2222,7 @@ x=M2C_FIELD(src,f32*,0x10);
 y=M2C_FIELD(src,f32*,0x14);
 z=M2C_FIELD(src,f32*,0x18);
 w=M2C_FIELD(src,f32*,0x1C);
-Quat_Set(q,x,y,z,w);
+q[1]=y; q[2]=z; q[3]=w; q[0]=x;
 fn_8039F7B4(q,q);
 fn_8039F828(m,q);
 fn_8039E2A8(dst,dst,(s32)m);
@@ -2352,6 +2353,7 @@ s32 fn_803920C0(void *arg0, void *arg1, f32 farg0) {
 
 void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, void *arg4, void *arg5, f32 t) {
     void fn_8039AE54();
+    extern const f32 lbl_805759AC;
     f32 f4;
     f32 f3;
     f32 f2;
@@ -2383,25 +2385,25 @@ void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, void *arg4, void *arg5,
         }
     }
 
-    a = start[0];
     b = end[0];
-    scale = 255.0f * M2C_FIELD(arg5, f32 *, 0x100);
-    *arg0 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, 255.0f);
+    a = start[0];
+    scale = lbl_805759AC * M2C_FIELD(arg5, f32 *, 0x100);
+    *arg0 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, lbl_805759AC);
 
-    a = start[1];
     b = end[1];
-    scale = 255.0f * M2C_FIELD(arg5, f32 *, 0x104);
-    *arg1 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, 255.0f);
+    a = start[1];
+    scale = lbl_805759AC * M2C_FIELD(arg5, f32 *, 0x104);
+    *arg1 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, lbl_805759AC);
 
-    a = start[2];
     b = end[2];
-    scale = 255.0f * M2C_FIELD(arg5, f32 *, 0x108);
-    *arg2 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, 255.0f);
+    a = start[2];
+    scale = lbl_805759AC * M2C_FIELD(arg5, f32 *, 0x108);
+    *arg2 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, lbl_805759AC);
 
-    a = start[3];
     b = end[3];
-    scale = 255.0f * M2C_FIELD(arg5, f32 *, 0x10C);
-    *arg3 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, 255.0f);
+    a = start[3];
+    scale = lbl_805759AC * M2C_FIELD(arg5, f32 *, 0x10C);
+    *arg3 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, lbl_805759AC);
 }
 
 f32 fn_8039227C(f32 farg0) {
@@ -7539,11 +7541,11 @@ void fn_803A1458(f32 *arg0, f32 *arg1) {
     f32 *z;
     f32 dot;
     f32 a,b,c;
-    y=arg0+4;
-    z=arg0+8;
     a=arg1[0]-arg1[4];
     b=arg1[1]-arg1[5];
     c=arg1[2]-arg1[6];
+    y=arg0+4;
+    z=arg0+8;
     arg0[8]=a; arg0[9]=b; z[2]=c;
     fn_803A1100(z,z);
     dot=fn_803A10FC(z,arg1+8);
