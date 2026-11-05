@@ -10416,6 +10416,7 @@ extern "C" s32 fn_801A62EC(void *arg0, void *arg1) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 extern "C" s32 fn_801A64EC(void *arg0, s32 arg1) {
 s32 fn_80169A2C(s32,s32,s32);
 s32 category;
@@ -10442,7 +10443,7 @@ if(id==M2C_FIELD(p,u32*,0x454)) {
 others=0;
 count=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);
 cursor=(void**)((u8*)lbl_8056FFBC+0x228);
-for(i=0;i<count;i++,cursor++) {
+for(i=0;i<count;cursor++,i++) {
 child=*cursor;
 if(isUnset(M2C_FIELD(child,s32*,0x94)) && M2C_FIELD(child,s32*,0x94)!=7 && id!=M2C_FIELD(child,u32*,0x454) && !(M2C_FIELD(child,u32*,0xAC)&5)) others++;
 }
@@ -10462,6 +10463,7 @@ return (s32)((u8*)M2C_FIELD(lbl_8056FFBC,void**,0x50)+arg1*0x48+(col+row*3)*8+0x
 if(!lbl_8056FFD8) { lbl_8056FFE0[0]=0;lbl_8056FFE0[1]=1;lbl_8056FFD8=1; }
 return (s32)lbl_8056FFE0;
 }
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
@@ -12045,6 +12047,7 @@ s32 fn_801AC0AC(void *arg0, void *arg1) {
     struct Quat m18;
     struct Quat v8;
     void *p;
+    s32 *q;
     void *base;
     void *cam;
     void *part;
@@ -12054,8 +12057,8 @@ s32 fn_801AC0AC(void *arg0, void *arg1) {
 
     if (fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8)) != 0) {
         p = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-        base = p != NULL ? (void *) (M2C_FIELD(p, s32 *, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C) : NULL;
-        if ((base != NULL ? *(s32 *) base : 0) == 0) {
+        q = p != NULL ? (s32 *) (M2C_FIELD(p, s32 *, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C) : NULL;
+        if ((q != NULL ? *q : 0) == 0) {
             return 0;
         }
         if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0xBC), u32 *, 0x1C) & 1)) {
@@ -14725,7 +14728,7 @@ void fn_801B7408(s32 arg0, s32 arg1) {
 
 #pragma global_optimizer off
 s32 fn_801B8144(void *arg0, s32 arg1) {
-    s32 fn_801B7A40(void *);
+    s32 fn_801B7A40();
     void fn_801A5B18(void *, s32, s32, s32, s32, f32);
     extern const f32 lbl_80573730;
     s32 ret;
