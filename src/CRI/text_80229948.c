@@ -6189,7 +6189,7 @@ s32 fn_80241E7C(void *arg0,s32 arg1) {
 void fn_80241F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
-    M2C_UNK fn_80241FF0(s32, s32, s32, s32);
+    void fn_80241FF0(s32, s32, s32, s32);
 
     fn_80244C90();
     fn_80241FF0(arg0, arg1, arg2, arg3);
@@ -11796,6 +11796,52 @@ void fn_8025DE08(void) {
 
 void fn_8025DEB8(void) {
 
+}
+
+void fn_8025DEBC(void *arg0) {
+    s32 v0, v5, v6, v7, s9, s10;
+    s32 q9, q10, w9, w10;
+    s32 h9, h10, base;
+    s16 a, b;
+
+    v5 = M2C_FIELD(arg0, s32 *, 0xC18);
+    v0 = M2C_FIELD(arg0, s32 *, 0xC20);
+    s9 = M2C_FIELD(arg0, s32 *, 0xB5C);
+    s10 = M2C_FIELD(arg0, s32 *, 0xB60);
+    if (v5 != 0) {
+        v6 = M2C_FIELD(arg0, s32 *, 0xC10);
+        if (v6 != 0) {
+            v7 = M2C_FIELD(arg0, s32 *, 0xC14);
+            if (v7 != 0) {
+                if (!(v5 & 0x1F) && !(v6 & 0x1F) && !(v7 & 0x1F) &&
+                    (u32) v5 != (u32) v6 && (u32) v5 != (u32) v7 && (u32) v6 != (u32) v7) {
+                    a = M2C_FIELD(arg0, s16 *, 0xC1E);
+                    if (a > 0) {
+                        b = M2C_FIELD(arg0, s16 *, 0xC1C);
+                        if (b > 0 && a <= 0x4000 && b <= 0x4000 && !(a & 0x1F) && !(b & 0x1F)) {
+                            M2C_FIELD(arg0, s32 *, 0xC34) = v6;
+                            M2C_FIELD(arg0, s32 *, 0xC38) = v7;
+                            M2C_FIELD(arg0, s32 *, 0xC3C) = v5;
+                            M2C_FIELD(arg0, s32 *, 0xC40) = M2C_FIELD(arg0, s32 *, 0xC1C);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    q9 = (s9 + 0xF) / 0x10;
+    w9 = q9 * 0x10;
+    M2C_FIELD(arg0, s32 *, 0xC3C) = v0;
+    h9 = (w9 + 0x1F) / 0x20 * 0x20;
+    h10 = (w9 / 2 + 0x1F) / 0x20 * 0x20;
+    q10 = (s10 + 0xF) / 0x10;
+    w10 = q10 * 0x10;
+    M2C_FIELD(arg0, s16 *, 0xC42) = h9;
+    M2C_FIELD(arg0, s16 *, 0xC40) = h10;
+    base = v0 + w10 * h9;
+    M2C_FIELD(arg0, s32 *, 0xC34) = base;
+    M2C_FIELD(arg0, s32 *, 0xC38) = base + (w10 / 2) * h10;
 }
 
 void fn_8025DFEC(void) {
