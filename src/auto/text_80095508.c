@@ -4,6 +4,8 @@
 #pragma function_align 4
 typedef struct { s32 hi, lo; } ScriptPair;
 typedef union { u64 v; ScriptPair p; } ScriptWord;
+typedef struct { u8 pad[0x9c]; ScriptPair value; } ScriptOwner;
+typedef struct { u8 pad[0x88]; ScriptPair value; } ScriptChild;
 u64 fn_803AD5E0(ScriptPair *, s32);
 u64 fn_803AD7F8(void *);
 s32 fn_803AD36C(void *);
@@ -220,6 +222,45 @@ s32 fn_800958D0(void *arg0, s32 arg1) {
     fn_8000ED4C(lbl_803EAC08);
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_803AF448(s32);
+extern "C" M2C_UNK fn_8037D0E8(void *, s32);
+extern "C" void *fn_803ACD98(void *, s8 *, s32, s32);
+extern "C" s32 strlen(s8 *);
+#pragma use_lmw_stmw on
+extern "C" void fn_8009598C(void *arg0, s32 arg1, s8 *arg2) {
+ s32 ofs4;
+ s32 ofs;
+ void *node;
+ s32 i;
+ void *data;
+ void *str;
+ void *res;
+ s32 len;
+ Obj *obj;
+ data = fn_803AF448(arg1);
+ M2C_FIELD(data,s32 *,4)=1;
+ M2C_FIELD(data,s32 *,0x10)=2;
+ str=M2C_FIELD(data,void **,8);
+ if(str != NULL) { if(--M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0); }
+ if(arg2 != NULL && *arg2 != 0) {
+ len=strlen(arg2);
+ if(arg2==NULL || len<=0) res=NULL;
+ else res=fn_803ACD98((u8 *)data+8,arg2,len,0);
+ M2C_FIELD(data,void **,8)=res;
+ } else M2C_FIELD(data,void **,8)=NULL;
+ node=M2C_FIELD(arg0,void **,0x94);
+ while(node != NULL) {
+ for(i=0,ofs=0,ofs4=0;i<M2C_FIELD(node,s32 *,4);ofs+=12,ofs4+=4,i++) {
+ obj=*(Obj **)(M2C_FIELD(node,u8 **,8)+ofs4);
+ obj->configure(data,M2C_FIELD(M2C_FIELD(node,u8 **,0)+ofs,s32 *,8));
+ }
+ node=M2C_FIELD(node,void **,12);
+ }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void fn_80095AB4(void *arg0) {
  ScriptPair src;
