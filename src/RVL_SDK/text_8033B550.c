@@ -3870,6 +3870,36 @@ DCZeroRange((u8*)start,size);DCFlushRange((void*)flush,0x40000);
 }
 }
 }
+
+void ClearMEM2Arena(void){
+extern s32 __OSRebootParams[7];
+u32 OSGetResetCode(void);
+s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
+void DCZeroRange(u8*,u32);
+M2C_UNK DCFlushRange(void*,s32);
+u32 size,start,flush;
+if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();start=(u32)OSGetMEM2ArenaLo();
+if(size>0x40000)flush=start+(size-0x40000);else flush=start;
+DCZeroRange((u8*)start,size);DCFlushRange((void*)flush,0x40000);return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();start=(u32)OSGetMEM2ArenaLo();
+if(size>0x40000)flush=start+(size-0x40000);else flush=start;
+DCZeroRange((u8*)start,size);DCFlushRange((void*)flush,0x40000);return;}
+if((u32)OSGetMEM2ArenaLo()<(u32)__OSRebootParams[3]){
+if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();start=(u32)OSGetMEM2ArenaLo();
+if(size>0x40000)flush=start+(size-0x40000);else flush=start;
+DCZeroRange((u8*)start,size);DCFlushRange((void*)flush,0x40000);return;}
+size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();start=(u32)OSGetMEM2ArenaLo();
+if(size>0x40000)flush=start+(size-0x40000);else flush=start;
+DCZeroRange((u8*)start,size);DCFlushRange((void*)flush,0x40000);
+start=(u32)__OSRebootParams[4];
+if((u32)OSGetMEM2ArenaHi()>start){
+size=(u32)OSGetMEM2ArenaHi()-start;
+if(size>0x40000)flush=start+(size-0x40000);else flush=start;
+DCZeroRange((u8*)start,size);DCFlushRange((void*)flush,0x40000);
+}
+}
+}
+
 #pragma pop
 
 void InquiryCallback(s32 result, void *block) {
