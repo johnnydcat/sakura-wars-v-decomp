@@ -299,6 +299,14 @@ static inline s32 inline_8026DCA4_global(s32 err) {
     return err;
 }
 
+static inline s32 inline_8026DFA8(s32 *arg0) {
+    if (inline_8026DDDC(arg0) != 0) {
+        return inline_8026DCA4_global(0xFF020103);
+    }
+    *arg0 = 1;
+    return 0;
+}
+
 static inline void *inline_8026DE10(void) {
     extern void *lbl_80476174[];
     u8 *base = lbl_80476174[0];
