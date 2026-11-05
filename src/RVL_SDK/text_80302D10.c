@@ -729,6 +729,41 @@ void fn_80304B20(void) {
     lbl_805704B4 = 0;
 }
 
+s32 fn_80304B60(u32 arg0) {
+    void fn_80306B20(void);
+    extern u32 lbl_80570518;
+    extern s32 lbl_80570530;
+    extern u32 lbl_80570534;
+    extern volatile u32 lbl_805704B8;
+    u32 val;
+
+    if (arg0 == 0x20400) {
+        lbl_80570518 = arg0;
+        return 1;
+    }
+    val = arg0 & 0xFFFFFF;
+    if (val == 0x62800 || val == 0x23A00 || val == 0x53000 || val == 0xB5A01) {
+        return 0;
+    }
+    if (val == 0x52000 && (M2C_FIELD(lbl_80570530, u32 *, 0x8) == 0x25 || lbl_80570534 == (u32) fn_80306B20)) {
+        return 0;
+    }
+    lbl_805704B8 = lbl_805704B8 + 1;
+    if (lbl_805704B8 == 2) {
+        if (val == lbl_80570518) {
+            lbl_80570518 = val;
+            return 1;
+        }
+        lbl_80570518 = val;
+        return 2;
+    }
+    lbl_80570518 = val;
+    if (val == 0x31100 || M2C_FIELD(lbl_80570530, u32 *, 0x8) == 5) {
+        return 2;
+    }
+    return 3;
+}
+
 void fn_80304C60(void) {
     void fn_80305500();
     M2C_UNK fn_8030B5C0(s32, s32, void *);
@@ -2069,6 +2104,7 @@ s32 fn_8030D710(s32 chan, s32 *buf, s32 len, s32 type)
 
 #pragma push
 #pragma scheduling off
+#pragma peephole off
 s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     extern u8 Ecb_804E6320[];
     s32 OSDisableInterrupts();
@@ -2152,6 +2188,41 @@ s32 fn_8030DE70(s32 arg0) {
     return 1;
 }
 
+s32 EXIDeselect(s32 arg0) {
+    extern u8 Ecb_804E6320[];
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
+    s32 __EXIProbe(s32);
+    u8 *exi;
+    u8 *regs;
+    s32 level;
+    u32 reg;
+
+    exi = Ecb_804E6320 + (arg0 << 6);
+    level = OSDisableInterrupts();
+    if (!(M2C_FIELD(exi, volatile u32 *, 0xC) & 4)) {
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    M2C_FIELD(exi, volatile u32 *, 0xC) &= ~4;
+    regs = (u8 *)(0xCD000000 + arg0 * 0x14);
+    reg = M2C_FIELD(regs, volatile u32 *, 0x6800);
+    M2C_FIELD(regs, volatile u32 *, 0x6800) = reg & 0x405;
+    if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
+        if (arg0 == 0) {
+            __OSUnmaskInterrupts(0x100000);
+        } else if (arg0 == 1) {
+            __OSUnmaskInterrupts(0x20000);
+        }
+    }
+    OSRestoreInterrupts(level);
+    if (arg0 != 2 && (reg & 0x80)) {
+        return __EXIProbe(arg0) != 0;
+    }
+    return 1;
+}
+
 void EXIIntrruptHandler(s32 arg0, void *arg1) {
     extern u8 Ecb_804E6320[];
     M2C_UNK OSClearContext(void *);
@@ -2197,6 +2268,42 @@ void EXTIntrruptHandler(s16 interrupt, void *context) {
         OSClearContext(exceptionContext);
         OSSetCurrentContext(context);
     }
+}
+
+s32 EXILock(s32 arg0, s32 arg1, M2C_UNK arg2) {
+    extern u8 Ecb_804E6320[];
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void SetExiInterruptMask(s32, void *);
+    u8 *exi;
+    u8 *p;
+    s32 level;
+    s32 i;
+
+    exi = Ecb_804E6320 + (arg0 << 6);
+    level = OSDisableInterrupts();
+    if (M2C_FIELD(exi, volatile u32 *, 0xC) & 0x10) {
+        if (arg2 != 0) {
+            p = exi;
+            for (i = 0; i < M2C_FIELD(exi, s32 *, 0x24); i++) {
+                if (arg1 == M2C_FIELD(p, u32 *, 0x28)) {
+                    OSRestoreInterrupts(level);
+                    return 0;
+                }
+                p += 8;
+            }
+            M2C_FIELD(exi + M2C_FIELD(exi, s32 *, 0x24) * 8, s32 *, 0x2C) = arg2;
+            M2C_FIELD(exi + M2C_FIELD(exi, s32 *, 0x24) * 8, s32 *, 0x28) = arg1;
+            M2C_FIELD(exi, s32 *, 0x24) = M2C_FIELD(exi, s32 *, 0x24) + 1;
+        }
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    M2C_FIELD(exi, volatile u32 *, 0xC) |= 0x10;
+    M2C_FIELD(exi, s32 *, 0x18) = arg1;
+    SetExiInterruptMask(arg0, exi);
+    OSRestoreInterrupts(level);
+    return 1;
 }
 
 s32 EXIUnlock(s32 arg0) {
