@@ -19291,10 +19291,10 @@ void fn_80128138(void *arg0) {
     fn_801AF97C(obj, 0);
 }
 
-void fn_801285CC(void *arg0) {
-    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
-    s32 fn_801CC084(s32);
-    f32 fn_8039E128(f32);
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+extern "C" f32 fn_8039E128(f32);
+extern "C" void fn_801285CC(void *arg0) {
     extern M2C_UNK lbl_8056FF88;
     extern const f32 lbl_80572A6C, lbl_80572A90, lbl_80572AAC, lbl_80572AB0, lbl_80572AF4, lbl_80572AF8, lbl_80572AFC;
     void *owner;
@@ -19315,9 +19315,9 @@ void fn_801285CC(void *arg0) {
     for (i = 0; i < (u32) M2C_FIELD(arg0, s32 *, 0xA8); i++) {
         if ((M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x94) != 0x1770 ||
              (M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0xAC) & 2)) &&
-            ((fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x94)) == 0) ||
-             ((fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x94)) - 7) == 0) ||
-             ((fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x94)) - 3) == 0))) {
+            (SelectionIsInactive(M2C_FIELD(arg0, void ***, 0xA4)[i]) ||
+             SelectionCodeIs(M2C_FIELD(arg0, void ***, 0xA4)[i], 7) ||
+             SelectionCodeIs(M2C_FIELD(arg0, void ***, 0xA4)[i], 3))) {
             for (x = lbl_80572A6C; x <= lim; x += step) {
                 a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90);
                 b = M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x90);
@@ -19327,6 +19327,7 @@ void fn_801285CC(void *arg0) {
         }
     }
 }
+#pragma cplusplus reset
 
 void *fn_80128778(void *arg0) {
     M2C_UNK fn_8018D934(void *);
