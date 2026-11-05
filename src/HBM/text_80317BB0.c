@@ -286,6 +286,12 @@ typedef struct FKey {
     f32 key;
     u16 value;
 } FKey;
+typedef struct HBMHKey {
+    f32 key;
+    f32 value;
+    f32 slope;
+} HBMHKey;
+extern const f32 lbl_803D8408[];
 
 s32 fn_802B8B90(void *arg0, u32 arg1);
 s32 fn_802B8EF0(void);
@@ -2568,20 +2574,22 @@ void fn_80319D70(void *, f32);
 void fn_8031D050(void *arg0) {
     const f32 *pool = lbl_803D80A8;
     void *p;
-    s32 i, j, k;
+    s32 j, k;
+    s32 i;
+    void **q;
     f32 t;
     t = pool[194] * fn_802C5290();
     M2C_FIELD(arg0, s32 *, 0x84) = (s32)(pool[193] + t);
     fn_802C52D0(0x7F, t);
-    for (i = 0; i < 4; i++) {
-        fn_80319D70(M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x2AC), M2C_FIELD(arg0, s32 *, 0x84) / pool[195]);
-        fn_80319D50(M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x2AC));
+    q = (void **)arg0;
+    for (i = 0; i < 4; i++, q++) {
+        fn_80319D70(q[0xAB], M2C_FIELD(arg0, s32 *, 0x84) / pool[195]);
+        fn_80319D50(q[0xAB]);
     }
     for (j = 0; j < 10; j++) {
         if (j < M2C_FIELD(arg0, s32 *, 0x84)) {
             for (k = 0; k < 74; k++) {
-                if (j + 0x15 != ((const s32 *)(pool + 26))[k * 2] || ((const s32 *)(pool + 26))[k * 2 + 1] != 10) continue;
-                goto found1;
+                if (j + 0x15 == ((const s32 *)(pool + 26))[k * 2] && ((const s32 *)(pool + 26))[k * 2 + 1] == 10) goto found1;
             }
             k = -1;
 found1:
@@ -2590,8 +2598,7 @@ found1:
             M2C_FIELD(p, s32 *, 0x14) = 1;
         } else {
             for (k = 0; k < 74; k++) {
-                if (j + 0x15 != ((const s32 *)(pool + 26))[k * 2] || ((const s32 *)(pool + 26))[k * 2 + 1] != 9) continue;
-                goto found2;
+                if (j + 0x15 == ((const s32 *)(pool + 26))[k * 2] && ((const s32 *)(pool + 26))[k * 2 + 1] == 9) goto found2;
             }
             k = -1;
 found2:
