@@ -11701,6 +11701,7 @@ extern f32 lbl_8057376C;
 void *actor,*data,*record;
 u32 index;
 s32 value;
+u32 flags;
 actor=M2C_FIELD(arg0,void**,0x48);
 if(M2C_FIELD(lbl_8056FFBC,void**,0x68)==actor) {
 switch(arg1) {
@@ -11717,10 +11718,11 @@ else value=M2C_FIELD(record,s32*,4);
 } else value=0;
 }
 if(value==0 || (M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0xAC)&4)) { M2C_FIELD(arg0,s32*,0x50)=0; break; }
+flags=M2C_FIELD(arg0,u32*,4);
 M2C_FIELD(arg0,f32*,0x58)=lbl_8057376C;
 M2C_FIELD(arg0,s32*,0x4C)=0;
 M2C_FIELD(arg0,s32*,0x50)=3;
-M2C_FIELD(arg0,u32*,4)&=~0x08000000;
+M2C_FIELD(arg0,u32*,4)=flags&~0x08000000;
 break;
 case 0x40: M2C_FIELD(arg0,u32*,4)&=~1; fn_801BACF8(arg0); break;
 case 0x42: fn_801BACF8(arg0); break;
@@ -13570,6 +13572,8 @@ s32 fn_801C548C(void *arg0) {
  extern void *lbl_8056FFBC;
  extern void *lbl_80570010;
  s32 fn_801C8D28(void *);
+ s32 fn_803767F0(void *,void *);
+ s32 fn_80377264(void *,void *);
  s32 *count;
  void **out;
  void *actor;
