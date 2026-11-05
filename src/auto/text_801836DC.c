@@ -2180,6 +2180,7 @@ void fn_8018A820(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 void fn_8018C1BC(void *arg0) {
 void fn_801AF724(s32,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(s32,void *,void *,s32,s32,s32);
@@ -2193,14 +2194,16 @@ u32 count;
 s32 obj;
 u32 i;
 void *actor;
+void *world;
 if(!(M2C_FIELD(arg0,u32 *,0x48)&0x21)) {
-count=M2C_FIELD(lbl_8056FFBC,u32 *,0xBB0);
-list=(void **)((u8*)lbl_8056FFBC+0xBB4);
+world=lbl_8056FFBC;
+count=M2C_FIELD(world,u32 *,0xBB0);
+list=(void **)((u8*)world+0xBB4);
 if(lbl_8056FF88) obj=M2C_FIELD(lbl_8056FF88,s32 *,0x88);
 else obj=0;
 if(obj) {
-base=lbl_80573388[M2C_FIELD(lbl_8056FFBC,s32 *,0x2F74)];
-pos=*(struct Quat*)((u8*)M2C_FIELD(lbl_8056FFBC,void **,0xBB4)+0xBC);
+base=lbl_80573388[M2C_FIELD(world,s32 *,0x2F74)];
+pos=*(struct Quat*)((u8*)M2C_FIELD(world,void **,0xBB4)+0xBC);
 scale=lbl_80573390;
 for(i=0;i<count;list++,i++) {
 actor=*list;
@@ -2210,7 +2213,7 @@ fn_801AF724(obj,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x90),M2C_FIELD(act
 }
 }
 }
-
+#pragma global_optimizer reset
 s32 fn_8018C2FC(void *arg0, s32 arg1) {
     s32 fn_800116AC();
     void *fn_8001787C(s32);
@@ -13706,6 +13709,37 @@ char *fn_801CD270(s32 arg0, s32 arg1, s32 arg2) {
         return lbl_8044B738;
     }
     return NULL;
+}
+
+#pragma cplusplus reset
+s32 fn_801CD344(s32 arg0, s32 arg1) {
+    void fn_8021C474(s32,s32,s32);
+    M2C_UNK fn_8021AD08(char*,s32,const char*,...);
+    extern char lbl_8044B638[256];
+    extern char lbl_8044B738[256];
+    extern const char lbl_803C4B0C[];
+    s32 name;
+    void *table;
+    char *p;
+    table=M2C_FIELD(arg0,void**,0x18);
+    if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
+    else name=M2C_FIELD(table,s32**,0)[(u8)arg1];
+    fn_8021C474((s32)lbl_8044B738,name,0xFF);
+    if ((s8)lbl_8044B738[0]==0) {
+        table=M2C_FIELD(arg0,void**,0x18);
+        if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
+        else name=M2C_FIELD(table,s32**,4)[(u8)arg1];
+        fn_8021C474((s32)lbl_8044B738,name,0xFF);
+    }
+    if ((s8)lbl_8044B738[0]==0) {
+        lbl_8044B638[0]=0;
+        return 0;
+    }
+    p=lbl_8044B738;
+    while ((s8)*p!='.' && (s8)*p!=0) ++p;
+    *p=0;
+    fn_8021AD08(lbl_8044B638,0xFF,lbl_803C4B0C+0xA4,lbl_8044B738);
+    return (s32)lbl_8044B638;
 }
 
 char *fn_801CD488(s32 arg0) {
