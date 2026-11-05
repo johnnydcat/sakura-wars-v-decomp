@@ -1692,6 +1692,9 @@ M2C_FIELD(arg0,s32*,0x500)=0x13;
 done: return;
 }
 #pragma cplusplus on
+extern "C" M2C_UNK fn_800A6B68(void *,s32,s32);
+extern "C" M2C_UNK fn_8037D0E8(void *,s32);
+extern "C" M2C_UNK fn_8000CD34(s32,s32,s32);
 extern "C" void fn_801E916C(void *arg0) {
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,s32);
