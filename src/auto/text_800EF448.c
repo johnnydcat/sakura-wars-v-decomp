@@ -913,6 +913,7 @@ void *fn_800F0778(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma opt_lifetimes off
 #pragma fp_contract off
 void fn_800F07E4(void *arg0) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
@@ -3159,7 +3160,10 @@ void fn_800F48E8(void *arg0, void *arg1) {
     Vec4 v;
 
     idx = fn_800F4C0C(arg0);
-    if (arg1 != NULL && M2C_FIELD(arg1, void **, 0x184) != NULL) {
+    if (arg1 == NULL) {
+        return;
+    }
+    if (M2C_FIELD(arg1, void **, 0x184) != NULL) {
         M2C_FIELD(arg1, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(arg1, u32 *, 0xB0) |= 0x40;
         sel = fn_8039E28C(M2C_FIELD(arg1, void **, 0x184));
@@ -3218,6 +3222,8 @@ void fn_800F48E8(void *arg0, void *arg1) {
         M2C_FIELD(arg1, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(arg1, u32 *, 0xB0) |= 0x40;
         fn_801CAC58(arg1);
+    } else {
+        return;
     }
 }
 
@@ -15038,9 +15044,9 @@ void fn_80113434(void *arg0) {
     extern void *lbl_8056FF68;
     extern const f32 lbl_805727E8, lbl_805727EC, lbl_805727F0;
     u8 sp8[0x38];
+    void **p;
     s32 count;
     s32 i;
-    void **p;
     s32 flag;
     void *obj;
     void *data;
