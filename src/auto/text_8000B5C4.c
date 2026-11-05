@@ -4821,6 +4821,66 @@ void fn_80019C60(void *arg0, void *arg1, u32 arg2) {
     }
 }
 
+void fn_80019D98(f32 farg0, f32 farg1) {
+    M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803127D0();
+    M2C_UNK fn_80312810(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80312C50(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80312EA0(M2C_UNK);
+    M2C_UNK fn_80313CE0(M2C_UNK);
+    M2C_UNK fn_80314AA0(M2C_UNK);
+    M2C_UNK fn_80314AD0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80315F90(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316340(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316380(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803164D0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316630(M2C_UNK);
+    M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316A50(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316EE0(void *, M2C_UNK);
+    M2C_UNK fn_80316FA0(void *, M2C_UNK);
+    M2C_UNK fn_80317050(M2C_UNK);
+    M2C_UNK fn_80317070(void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80345F00(void *);
+    M2C_UNK fn_80346350(void *, f32, f32, f32);
+    M2C_UNK fn_80346660(void *, f32, f32, f32, f32, f32, f32);
+    extern const f32 lbl_80570F60;
+    extern const f32 lbl_80570F6C;
+    extern const f32 lbl_80570F80;
+    extern const f32 lbl_80570F84;
+    extern const f32 lbl_80570F88;
+    u8 sp68[0x40];
+    u8 sp38[0x30];
+    u8 sp8[0x30];
+
+    fn_80316380(0, 0, 1, 2, 3);
+    fn_80316340(0, 0, 0);
+    fn_80346660(sp68, lbl_80570F60, lbl_80570F80, lbl_80570F60, lbl_80570F84, lbl_80570F60, lbl_80570F88);
+    fn_80316EE0(sp68, 1);
+    fn_80345F00(sp38);
+    fn_80316FA0(sp38, 0);
+    fn_80317050(0);
+    fn_80316A50(1, 7, 1);
+    fn_80314AA0(1);
+    fn_80316630(1);
+    fn_80315F90(0, 0);
+    fn_80314AD0(4, 0, 1, 1, 0, 0, 2);
+    fn_803164D0(0, 0, 0, 4);
+    fn_803169A0(1, 4, 5, 0);
+    fn_803127D0();
+    fn_80312380(9, 1);
+    fn_80312380(0xB, 1);
+    fn_80312380(0xD, 1);
+    fn_80312810(0, 9, 1, 3, 0);
+    fn_80312810(0, 0xB, 1, 5, 0);
+    fn_80312810(0, 0xD, 1, 3, 0);
+    fn_80346350(sp8, lbl_80570F6C / farg0, lbl_80570F6C / farg1, lbl_80570F6C);
+    fn_80317070(sp8, 0x1E, 1);
+    fn_80312EA0(1);
+    fn_80312C50(0, 1, 4, 0x1E, 0, 0x7D);
+    fn_80313CE0(0);
+}
+
 void fn_80019F80(void) {
     extern void *lbl_8056FD88;
     s32 temp_r3;
