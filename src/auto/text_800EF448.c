@@ -13758,6 +13758,55 @@ void *fn_801173A0(void *arg0) {
     return arg0;
 }
 
+void fn_801173F8(void *arg0) {
+    M2C_UNK fn_803ABC68(void *);
+    s32 fn_801B4334(s32, s32);
+    M2C_UNK fn_8039E270(void *, void *);
+    M2C_UNK fn_801B2D98(s32, s32, s32);
+    extern void *lbl_8056FFC8;
+    extern const f32 lbl_80572898;
+    void *p;
+    void *obj;
+    void *node;
+    f32 v;
+    f32 cur;
+
+    fn_803ABC68(arg0);
+    p = (void *) fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 4);
+    if (M2C_FIELD(arg0, s32 *, 0x78) == 0 && p != NULL
+        && M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x184) != NULL) {
+        fn_8039E270((u8 *) p + 0x114, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x184));
+        M2C_FIELD(p, s32 *, 0xE8) |= 2;
+        M2C_FIELD(arg0, s32 *, 0x78) = 1;
+    }
+    if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+        v = lbl_8057287C;
+    } else {
+        v = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+    }
+    cur = M2C_FIELD(arg0, f32 *, 0x74) + v;
+    M2C_FIELD(arg0, f32 *, 0x74) = cur;
+    if (M2C_FIELD(arg0, s32 *, 0x7C) == 0 && cur > lbl_80572898) {
+        obj = M2C_FIELD(arg0, void **, 0x4C);
+        node = M2C_FIELD(obj, void **, 0x46C);
+        switch (M2C_FIELD(obj, s32 *, 0x94)) {
+        case 0xFAE:
+            fn_801B2D98((s32) node, 0x4F, 1);
+            fn_801B2D98((s32) node, 0x57, 0);
+            break;
+        case 0xFAF:
+            fn_801B2D98((s32) node, 0x4D, 1);
+            fn_801B2D98((s32) node, 0x55, 0);
+            break;
+        case 0xFB0:
+            fn_801B2D98((s32) node, 0x4E, 1);
+            fn_801B2D98((s32) node, 0x56, 0);
+            break;
+        }
+        M2C_FIELD(arg0, s32 *, 0x7C) = 1;
+    }
+}
+
 void fn_80117844(void *arg0) {
     M2C_UNK fn_801B3A84(s32, s32);
     M2C_UNK fn_801A1880(s32);
@@ -23891,7 +23940,7 @@ return arg0;
 }
 
 void fn_8013D62C(void *arg0,s32 arg1) {
-#pragma dont_inline on
+#pragma dont_inline off
  M2C_UNK fn_801BC2B8(s32);
  extern void *lbl_8056FF68;
  extern s32 lbl_8056FF6C,lbl_8056FFBC;
@@ -23906,7 +23955,7 @@ void fn_8013D62C(void *arg0,s32 arg1) {
  flags=M2C_FIELD(manager,s32*,0x248);
  if(flags&0x100) {
  if(lbl_8056FF6C==0) {
- if(!lbl_8056FF6C) M2C_FIELD(manager,s32*,0x248)=flags-0x100;
+ ClearManagerFlag(manager,flags);
  }
  }
  break;
