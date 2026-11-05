@@ -3014,7 +3014,7 @@ void lowCallback(s32 arg0) {
     lowDone_8056F778 = 1;
 }
 
-#pragma opt_dead_code off
+#pragma opt_strength_reduction off
 s32 __DVDCheckDevice(void) {
  void OSFatal(Color,Color,const char*);
  u32 OSGetPhysicalMem2Size(void);void __OSGetIOSRev(void*);
@@ -3073,7 +3073,7 @@ s32 __DVDCheckDevice(void) {
  unavailable:return 0;
  fatal:__DVDShowFatalMessage();return 0;
 }
-#pragma opt_dead_code reset
+#pragma opt_strength_reduction reset
 
 s32 fn_8030A350(s32 arg0, void *arg1) {
     M2C_UNK OSReport(const void *, ...);
