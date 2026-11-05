@@ -7366,6 +7366,7 @@ void *fn_800C3374(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xC0) = 0;
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
     M2C_FIELD(arg0, s32 *, 0xC8) = 0;
+    return arg0;
 }
 
 void *fn_800C3420(void *arg0, s32 arg1) {
