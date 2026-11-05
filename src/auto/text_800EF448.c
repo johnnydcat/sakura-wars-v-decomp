@@ -9501,7 +9501,7 @@ s32 fn_8010D9A0(s32 arg0, s32 arg1) {
     }
 }
 
-s32 fn_8010DA0C(void *arg0) {
+s32 fn_8010DA0C(void) {
     s32 fn_801C1BB8();
     extern s32 lbl_8056FFBC;
     void *p;
