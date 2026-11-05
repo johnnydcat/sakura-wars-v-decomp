@@ -1464,6 +1464,8 @@ void fn_8033DD00(void *arg0) {
     }
 }
 
+#pragma push
+#pragma global_optimizer off
 s32 fn_8033E870(void *arg0) {
 Point8033E870 *p, *q, *bestP, *bestQ;
 f32 best, dx, dy, dist, x, y, c, s, scale, rx, ry;
@@ -1502,6 +1504,7 @@ M2C_FIELD(arg0,s8*,0x129)=-1;
 if(M2C_FIELD(arg0,s8*,0x5E)<0) return -1;
 return 1;
 }
+#pragma pop
 
 #pragma fp_contract off
 void fn_8033F440(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
