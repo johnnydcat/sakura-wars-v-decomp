@@ -1,6 +1,12 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
 
+static inline s32 StreamHeaderValid(void *p) {
+    if (M2C_FIELD(p,u32*,0) != 0x5253544D) return 0;
+    if (M2C_FIELD(p,u16*,6) < 0x100) return 0;
+    return M2C_FIELD(p,u16*,6) <= 0x100;
+}
+
 typedef struct BankRef {
     u32 unk0;
     u8 *data;
@@ -591,6 +597,34 @@ s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     }
     return 1;
 }
+
+extern "C" s32 fn_802A8AE0(void *arg0, u16 *arg1, u16 *arg2, s32 arg3, s32 arg4) {
+    u16 buf[16] __attribute__((aligned(32)));
+    void *p;
+    void *f;
+    BOOL ok;
+    s32 base;
+    s32 i;
+
+    p = M2C_FIELD(arg0, void **, 4);
+    ok = p != NULL;
+    if (!ok) {
+        return 0;
+    }
+    base = ok ? M2C_FIELD(p, s32 *, 0x18) : 0;
+    f = M2C_FIELD(arg0, void **, 0);
+    M2C_FIELD(*(void **)f, void (**)(void *, s32, s32), 0x44)(f, base + arg3 * arg4 * 4 + 8, 0);
+    f = M2C_FIELD(arg0, void **, 0);
+    if (M2C_FIELD(*(void **)f, u32 (**)(void *, void *, s32), 0x14)(f, buf, 0x20) != 0x20) {
+        return 0;
+    }
+    for (i = 0; i < arg4; i++) {
+        arg1[i] = buf[i * 2];
+        arg2[i] = buf[i * 2 + 1];
+    }
+    return 1;
+}
+
 #pragma cplusplus reset
 void *fn_802A8CA0(void *arg0) {
     typedef struct {
@@ -1247,10 +1281,10 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_802AB870(void *arg0) {
  M2C_UNK fn_80298A90(void *);
  extern const f32 lbl_80575170, lbl_80575174;
- s32 i;
+ u32 i,j;
  fn_80298A90(arg0);
  for(i=0;i<4;i++) {
- SoundRampPairInit(((SoundRamps *)arg0)->ramps[i],lbl_80575170,lbl_80575174);
+ for(j=0;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
  }
 }
 #pragma pop
