@@ -1,5 +1,12 @@
 /* Functions from 0x8032B2C0 to 0x8032B800, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_803D8498;
+void fn_80328D20(void *, u8);
+void fn_80328FA0(void *, u32, s32);
+void fn_80328DB0(void *, u32);
+u8 *fn_80328CA0(void *);
+void fn_803252F0(void *, u32);
+void fn_8032A1C0(f32 *, void *, s32);
 
 typedef struct Color8032B2C0 {
     u8 c[4];
