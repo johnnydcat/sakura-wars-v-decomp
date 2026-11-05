@@ -3491,8 +3491,8 @@ M2C_FIELD(arg0,s32 *,0x3C)=0;
 M2C_FIELD(arg0,u32 *,0x34)++;
 break;
 case 1:
-obj->v05();
-obj->v09();
+obj->v03();
+obj->v07();
 if(M2C_FIELD(arg0,s32 *,0x38) && fn_803B0F64()==0) {
 if(M2C_FIELD(arg0,DelObj10 **,0x44)) {
 delete M2C_FIELD(arg0,DelObj10 **,0x44);
@@ -16741,7 +16741,9 @@ void fn_80052014(void *arg0, void *arg1) {
  u32 raw;
  void *p;
  if(!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
- if(M2C_FIELD(arg0,void **,0x38)==0) return;
+ if(M2C_FIELD(arg0,void **,0x38)!=0) goto draw;
+ return;
+ draw:
  if(arg1) {
  fn_8039E270(matrix,arg1);
  fn_8039E28C(arg1);
@@ -20421,10 +20423,10 @@ void fn_80061B38(void *arg0) {
 
 M2C_UNK fn_80061C28(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
-    union {
-        f32 f[4];
-        u32 u[4];
-    } qb;
+    u32 t0;
+    u32 t1;
+    u32 t2;
+    u32 t3;
     u8 tmp[0x60];
     f32 t70;
     f32 t74;
@@ -20433,18 +20435,18 @@ M2C_UNK fn_80061C28(void *arg0, void *arg1, void *arg2) {
     fn_8037EDD0(tmp, arg1, 0x60);
     fn_8037EDD0(arg1, arg2, 0x60);
     fn_8037EDD0(arg2, tmp, 0x60);
-    qb.u[0] = M2C_FIELD(arg1, u32 *, 0x60);
-    qb.u[1] = M2C_FIELD(arg1, u32 *, 0x64);
-    qb.u[2] = M2C_FIELD(arg1, u32 *, 0x68);
-    qb.u[3] = M2C_FIELD(arg1, u32 *, 0x6C);
+    t0 = M2C_FIELD(arg1, u32 *, 0x60);
+    t1 = M2C_FIELD(arg1, u32 *, 0x64);
+    t2 = M2C_FIELD(arg1, u32 *, 0x68);
+    t3 = M2C_FIELD(arg1, u32 *, 0x6C);
     M2C_FIELD(arg1, f32 *, 0x60) = M2C_FIELD(arg2, f32 *, 0x60);
     M2C_FIELD(arg1, f32 *, 0x64) = M2C_FIELD(arg2, f32 *, 0x64);
     M2C_FIELD(arg1, f32 *, 0x68) = M2C_FIELD(arg2, f32 *, 0x68);
     M2C_FIELD(arg1, f32 *, 0x6C) = M2C_FIELD(arg2, f32 *, 0x6C);
-    M2C_FIELD(arg2, f32 *, 0x60) = qb.f[0];
-    M2C_FIELD(arg2, f32 *, 0x64) = qb.f[1];
-    M2C_FIELD(arg2, f32 *, 0x68) = qb.f[2];
-    M2C_FIELD(arg2, f32 *, 0x6C) = qb.f[3];
+    M2C_FIELD(arg2, f32 *, 0x60) = *(f32 *)&t0;
+    M2C_FIELD(arg2, f32 *, 0x64) = *(f32 *)&t1;
+    M2C_FIELD(arg2, f32 *, 0x68) = *(f32 *)&t2;
+    M2C_FIELD(arg2, f32 *, 0x6C) = *(f32 *)&t3;
     t70 = M2C_FIELD(arg1, f32 *, 0x70);
     M2C_FIELD(arg1, f32 *, 0x70) = M2C_FIELD(arg2, f32 *, 0x70);
     M2C_FIELD(arg2, f32 *, 0x70) = t70;
