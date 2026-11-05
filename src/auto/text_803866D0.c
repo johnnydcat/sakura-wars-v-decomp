@@ -3354,6 +3354,43 @@ void fn_80395050(f32 *arg0, f32 *arg1) {
     arg0[2] = k + (f32)m;
     arg0[2] = arg0[2] * lbl_8056FBB4;
 }
+
+#pragma push
+#pragma auto_inline off
+void fn_80395104(s32 arg0, f32 *arg1, u32 arg2) {
+    f32 v[3];
+    u32 i;
+    u32 alpha;
+    u32 color;
+    f32 x,y,z,u,t;
+    fn_803127D0();
+    fn_80312810(0,9,1,4,0);
+    fn_80312810(0,11,1,5,0);
+    fn_80312810(0,13,1,4,0);
+    fn_80312380(9,1);
+    fn_80312380(11,1);
+    fn_80312380(13,1);
+    fn_803139F0(0x98,0,(u16)arg2);
+    for(i=0;i<arg2;i++,arg1+=6) {
+        alpha = ((u32 *)arg1)[5] >> 24;
+        if(arg0) fn_80395050(v,arg1);
+        else {v[0]=arg1[0]; v[1]=arg1[1]; v[2]=arg1[2];}
+        z=v[2]; y=v[1]; x=v[0];
+        *(volatile f32 *)0xCC008000=x;
+        *(volatile f32 *)0xCC008000=y;
+        *(volatile f32 *)0xCC008000=z;
+        color=((u32 *)arg1)[5];
+        *(volatile u8 *)0xCC008000=color;
+        *(volatile u8 *)0xCC008000=color>>8;
+        *(volatile u8 *)0xCC008000=color>>16;
+        *(volatile u8 *)0xCC008000=alpha;
+        t=arg1[4]; u=arg1[3];
+        *(volatile f32 *)0xCC008000=u;
+        *(volatile f32 *)0xCC008000=t;
+    }
+}
+#pragma pop
+
 #pragma pop
 
 void fn_8039544C(void *arg0, f32 *arg1, u32 arg2) {
