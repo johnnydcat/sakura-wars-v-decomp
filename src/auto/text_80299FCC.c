@@ -59,6 +59,8 @@ lbl_80570188=1;
 }
 return (NotifyList*)lbl_8048BF24;
 }
+static inline RangeNode *RangeBegin() { return (RangeNode*)GetRangeList()->next; }
+static inline RangeNode *RangeEnd() { return (RangeNode*)&GetRangeList()->next; }
 #pragma cplusplus reset
 
 static inline void *GetChannel0210(void *obj, s32 index) {
@@ -871,10 +873,11 @@ extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
 RangeNode *node;
+RangeNode *cur;
 fn_803519D0(fn_802A7B20()+0x354);
 node=(RangeNode*)GetRangeList()->next;
 while(node!=(RangeNode*)&GetRangeList()->next) {
-RangeNode *cur=node;
+cur=node;
 node=(RangeNode*)node->next;
 cur->notify(begin,end);
 }
@@ -1664,7 +1667,6 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     u8 c;
     s32 idx;
     s16 *p;
-    u8 *s;
 
     switch (arg4) {
     case 1:
@@ -1694,14 +1696,10 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         }
         return (s32)p;
     case 4:
-        s = (*arg1)++;
-        c = *s;
-        s = (*arg1)++;
-        lo = (u16)((c << 8) | *s);
-        s = (*arg1)++;
-        c = *s;
-        s = (*arg1)++;
-        hi = (c << 8) | *s;
+        c = *(*arg1)++;
+        lo = (u16)((c << 8) | *(*arg1)++);
+        c = *(*arg1)++;
+        hi = (u16)((c << 8) | *(*arg1)++);
         val = fn_802AFB40();
         val = (val * ((s16)hi - lo + 1)) >> 16;
         return val + lo;
