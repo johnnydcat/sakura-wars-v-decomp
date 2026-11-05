@@ -5944,7 +5944,7 @@ void fn_80199E80(void) {
 }
 
 void fn_80199E84(void *arg0) {
-    M2C_UNK fn_801C0CC0();
+    ActorUpdateReturn fn_801C0CC0();
     M2C_UNK fn_803ABC68();
     fn_803ABC68();
     if (!(M2C_FIELD(arg0, s32 *, 0x48) & 3) && !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xAC) & 1)) {
