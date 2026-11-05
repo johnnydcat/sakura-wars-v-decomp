@@ -1,6 +1,9 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma sdata_threshold 0
 extern const f32 lbl_803D8424;
+#pragma pop
 typedef struct HBMPaneVisibility { u8 other : 7; u8 visible : 1; } HBMPaneVisibility;
 #pragma cplusplus on
 struct HBMAnimatedPane {
@@ -2851,11 +2854,16 @@ extern "C" void OSSetAlarm(void *, s64, void (*)(void *, void *));
 #pragma push
 #pragma sdata2_threshold 0
 extern "C" void fn_80323E10(void *arg0) {
+    extern const f64 lbl_803D83B8;
     void (*cb)(s32, s32);
     f32 f;
     s32 state;
     u8 *p;
     s32 i;
+    union {
+        f64 d;
+        s32 w[2];
+    } u;
 
     if (M2C_FIELD(arg0, u8 *, 0x9A) == 0) {
         M2C_FIELD(arg0, u8 *, 0x9A) = 1;
@@ -2895,8 +2903,10 @@ extern "C" void fn_80323E10(void *arg0) {
             M2C_FIELD(arg0, u8 *, 0x99) = 1;
             break;
         }
+        u.w[1] = M2C_FIELD(arg0, s32 *, 0x458) ^ 0x80000000;
+        u.w[0] = 0x43300000;
         M2C_FIELD(arg0, s32 *, 0x14) = 0x13;
-        f = (f32) M2C_FIELD(arg0, s32 *, 0x458);
+        f = (f32) (u.d - lbl_803D83B8);
         M2C_FIELD(arg0, s32 *, 0x45C) = 1;
         M2C_FIELD(arg0, s32 *, 0xB8) = 2;
         M2C_FIELD(arg0, f32 *, 0x79C) = f;
