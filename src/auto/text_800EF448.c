@@ -568,6 +568,7 @@ extern f32 lbl_805723A0;
     f32 temp_f31;
     f32 temp_f30;
     s32 var_r3;
+    s32 inactive;
     void *var_r6;
     void *var_r6_2;
     void *temp_r27;
@@ -613,7 +614,7 @@ for (;var_r26<temp_r25;var_r26++) {
 for (; var_r25 < temp_r29; var_r30++, var_r25++) {
         temp_r27 = *var_r30;
 #pragma cplusplus on
-        if (((u32) M2C_FIELD(temp_r27, u32 *, 0x454) == (u32) M2C_FIELD(arg0, u32 *, 0x454)) && ((s32)SelectionIsInactive(temp_r27) > 0 || ((s32) M2C_FIELD(temp_r27, s32 *, 0x94) == 0x4E25)) && (((u32) (fn_801CC084(M2C_FIELD(temp_r27, s32 *, 0x94)) == 0) != 1) || (temp_r27 == temp_r31) || (arg0 == temp_r31)) && (((s32) M2C_FIELD(temp_r31, s32 *, 0x94) != 0x75) || (arg0 == temp_r31)) && (M2C_FIELD(temp_r27, u32 *, 0x54) & 0x10000)) {
+        if (((u32) M2C_FIELD(temp_r27, u32 *, 0x454) == (u32) M2C_FIELD(arg0, u32 *, 0x454)) && ((inactive = SelectionIsInactive(temp_r27)) != 0 || ((s32) M2C_FIELD(temp_r27, s32 *, 0x94) == 0x4E25)) && (((u32) (fn_801CC084(M2C_FIELD(temp_r27, s32 *, 0x94)) == 0) != 1) || (temp_r27 == temp_r31) || (arg0 == temp_r31)) && (((s32) M2C_FIELD(temp_r31, s32 *, 0x94) != 0x75) || (arg0 == temp_r31)) && (M2C_FIELD(temp_r27, u32 *, 0x54) & 0x10000)) {
             fn_801C8D28(temp_r27);
             fn_801C8D28(arg0);
             temp_f1 = M2C_FIELD(arg0, f32 *, 0x264);
