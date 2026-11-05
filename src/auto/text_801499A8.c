@@ -34,11 +34,11 @@ static inline s32 actor_ready(void *actor) {
 }
 s32 fn_80188764(void);
 
-static inline s32 fn_8056FF40_test(u32 mask) {
+static inline s32 fn_8056FF40_test(s32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
     }
-    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) > 0;
+    return (M2C_FIELD(lbl_8056FF40, s32 *, 0x84) & mask) != 0;
 }
 
 static inline s32 fn_8056FF40_test2(void) {
@@ -282,12 +282,15 @@ s32 fn_801CC084(s32);
 extern void *lbl_8056FF88;
 extern void *lbl_8056FFBC;
 s32 defaults[2];
+void *context;
+void *owner;
 void *b,*a,*p;
 s32 *arg1;
 s32 state, busy, mode;
 arg1=(s32 *)input;
-a=active_actor();
-b=current_actor();
+owner=lbl_8056FF88;
+a=M2C_FIELD(lbl_8056FFBC,void **,0x68);
+if(owner) b=M2C_FIELD(owner,void **,0x88); else b=0;
 if(!a || !b) return 0;
 if(!actor_ready(a)) return 0;
 if(fn_801C128C(a)) return 0;
