@@ -174,12 +174,6 @@ static inline void Actor_ResetMove(void *arg0) {
     M2C_FIELD(actor, s32 *, 0xB0) |= 0x40;
 }
 
-static inline void SetGroupValue(s32 index, s32 value) {
-    extern s32 lbl_8056FF68;
-    extern s32 lbl_8056FF6C;
-    if (!lbl_8056FF6C) ((s32 *)lbl_8056FF68)[index] = value;
-}
-
 static inline u32 GroupEntry(s32 id) {
     extern s32 lbl_8056FF68;
     return ((u32 *) lbl_8056FF68)[id + 0xB0];
@@ -7925,6 +7919,22 @@ call:
         fn_801A9764(arg0, arg1);
     }
 }
+
+void fn_801AAAB8(void *arg0,u32 arg1) {
+#pragma dont_inline on
+void fn_801AABD8(void *);
+M2C_UNK fn_801AA414(void *,s32);
+void fn_801AA7DC(void *,s32);
+extern void *lbl_8056FFBC;
+void *p=M2C_FIELD(lbl_8056FFBC,void **,0x68);
+switch(arg1) {
+case 9: fn_801AABD8(arg0); break;
+case 2: fn_801AA7DC(arg0,1); break;
+case 3: fn_801AA7DC(arg0,0); break;
+case 10: fn_801AA414(arg0,7); break;
+}
+}
+
 #pragma pop
 void fn_801AABD8(void *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
