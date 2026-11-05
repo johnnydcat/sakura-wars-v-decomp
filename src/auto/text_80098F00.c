@@ -1006,14 +1006,14 @@ do { fn_8009AB04(arg0); } while(fn_8009ABBC(arg0)!=0);
 fn_8009AB08(arg0);
 changed=lbl_80571B50;
 p=(u8*)arg0;
-zero=lbl_80571B54;
 q=(u8*)arg0;
 dest=(Variant*)((u8*)arg0+0xF0);
+zero=lbl_80571B54;
 for(i=0;i<10 && i<M2C_FIELD(arg0,s32*,0x1E0);p+=4,q+=0x14,dest++,i++) {
 fn_8009AB0C(&v,arg0,M2C_FIELD(p,s32*,0xA0),M2C_FIELD(p,s32*,0xC8));
 a=VariantInt((Variant*)(q+0xF0));
 b=VariantInt(&v);
-if(b!=a) {
+if(a!=b) {
 fn_8009AE54((s32)dest,&v);
 M2C_FIELD(p,f32*,0x1B8)=changed;
 }
@@ -1292,7 +1292,7 @@ goto def;
 c0: {s32 n;if(arg1->type==0)n=arg1->value.i;else if(arg1->type==1)n=(s32)arg1->value.f;else n=0;fn_803AC664(arg0,lbl_803B8A98,n);} goto done;
 c1: {extern const f32 lbl_80571B70;f32 f;if(arg1->type==0)f=(f32)arg1->value.i;else if(arg1->type==1)f=arg1->value.f;else f=lbl_80571B70;fn_803AC664(arg0,lbl_803B8A98+3,f);} goto done;
 c2: {const char *p;if(arg1->type!=2)p=(char *)lbl_8056ED60;else if(arg1->obj)p=(char *)arg1->obj+12;else p=(char *)lbl_8056FC10;fn_803AC664(arg0,lbl_803B8A98+6,p);} goto done;
-def: {const char *p=lbl_803B8A98+11;void *obj=*arg0;s32 n;
+def: {void *obj=*arg0;const char *p=lbl_803B8A98+11;s32 n;
 if(obj){n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(!n)fn_8037D0E8(obj,0);}
 if(p && *(s8 *)p){n=strlen(p);if(!p || n<=0)*arg0=0;else {s32 fn_803ACD98(void *,const char *,s32,M2C_UNK);*arg0=(void *)fn_803ACD98(arg0,p,n,0);}}else *arg0=0;}
 }
@@ -1632,9 +1632,9 @@ extern "C" s32 fn_8000ED4C(const char *,...);
 extern "C" s32 fn_8009D604(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern const char lbl_803B8AD8[];
  s32 count=M2C_FIELD(arg0,s32*,4);
- 
+ s32 hash=(arg1+(arg1>>8))%17;
  s32 offset=0;
- for(s32 i=count;i>0;--i,offset+=0x54){
+ for(s32 i=0;i<count;++i,offset+=0x54){
  u8 *entry=M2C_FIELD(arg0,u8**,0)+offset;
  u32 key=M2C_FIELD(entry,u32*,8);
  if(key){
@@ -1642,7 +1642,6 @@ extern "C" s32 fn_8009D604(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  if(M2C_FIELD(entry,u16*,0)<=(u32)arg1 && M2C_FIELD(entry,u16*,2)>=(u32)arg1) range=1;
  if(range && !M2C_FIELD(entry,s32*,4))continue;
  if(!range && M2C_FIELD(entry,s32*,4))continue;
- s32 hash=(arg1+(arg1>>8))%17;
  for(u8 *node=M2C_FIELD(entry+hash*4,u8**,12);node;node=M2C_FIELD(node,u8**,24)){
  if(M2C_FIELD(node,u16*,0)==(u32)arg1){
  ScriptDispatch *obj=0;
