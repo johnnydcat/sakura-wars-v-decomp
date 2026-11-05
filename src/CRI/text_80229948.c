@@ -8888,8 +8888,8 @@ s32 fn_8024E658(s32 fmt, ...) {
  }
  fn_80244ED8((s32)lbl_8046E578);
  obj=lbl_8046E738[0];
- if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_80413050+0x6C);
- return 0;
+ if(obj) return M2C_FIELD(*(void **)obj,s32 (**)(void *,void *),0x24)(obj,lbl_80413050+0x6C);
+ return (s32)obj;
 }
 
 void fn_8024E774(void) {
@@ -11474,8 +11474,8 @@ void fn_8025AF9C(void *arg0) {
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
-        s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
-        s32 a0=a[0], b0=b[0];
+        u32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
+        u32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
         cur=a[1]+b[1]; p0=cur+prev; prev=cur;
@@ -14128,19 +14128,9 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
  fn_802776D0(time,a,b,index,(u8*)sub+0x1C);
  return;
  }
- switch(M2C_FIELD(sub,s32*,0x68)) {
- case 0:
- if(M2C_FIELD(arg0,s32*,0x2670)==0) {
- M2C_FIELD(sub,s32*,0x1C)=a;
- M2C_FIELD(sub,s32*,0x20)=0;
- M2C_FIELD(sub,s32*,0x24)=0;
- M2C_FIELD(sub,s32*,0x28)=0;
- M2C_FIELD(sub,s32*,0x2C)=0;
- M2C_FIELD(sub,s32*,0x30)=0;
- return;
- }
- break;
- default:
+ if(M2C_FIELD(sub,s32*,0x68)==0) {
+ CriInit775AC(sub,arg0,a);
+ } else {
  if(flag) {
  s16 v;
  fn_802778A8((u8*)sub+0x6C,(u8*)sub+0x1C);
