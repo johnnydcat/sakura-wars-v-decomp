@@ -3410,10 +3410,6 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
-static inline BOOL Cursor_IsEnabled(void *obj) {
-    return (M2C_FIELD(obj, s32 *, 4) & 0x2000) != 0;
-}
-
 void fn_800AB130(void *arg0) {
     typedef struct { u32 pad0; u32 :16; u32 active:1; u32 :15; } Flags4;
     void fn_800AB44C(s32);
@@ -4004,6 +4000,7 @@ extern "C" void fn_800AE0E4(void *arg0) {
 }
 
 #pragma cplusplus off
+#pragma global_optimizer off
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
 void fn_800B3CA0(void*,s32,s32,void*,void*);
@@ -4019,8 +4016,8 @@ s32 fn_8001B544(s32);
 extern void *lbl_805709A0;
 extern const f32 lbl_80571D78,lbl_80571D7C,lbl_80571D80;
 u8 result[0x30],matrix[0x30];
-Vec4B111C color;
 f32 base;
+Vec4B111C color;
 s32 enabled;
 u32 flags,c;
 void *mgr,*p;
@@ -4029,22 +4026,21 @@ if(p) {
 c=M2C_FIELD(arg0,u32*,0x84);
 if(c==0xFFFFFFFF) {
 M2C_FIELD(p,s32*,0x90)=0;
-base=lbl_80571D78;
-M2C_FIELD(p,f32*,0xA0)=base;
-M2C_FIELD(p,f32*,0x94)=base;
-M2C_FIELD(p,f32*,0x98)=base;
-M2C_FIELD(p,f32*,0x9C)=base;
+M2C_FIELD(p,f32*,0xA0)=lbl_80571D78;
+M2C_FIELD(p,f32*,0x94)=lbl_80571D78;
+M2C_FIELD(p,f32*,0x98)=lbl_80571D78;
+M2C_FIELD(p,f32*,0x9C)=lbl_80571D78;
 } else {
 color.w=lbl_80571D80*((s32)(c>>24)-255);
 color.z=lbl_80571D80*((s32)((c>>16)&255)-255);
 color.y=lbl_80571D80*((s32)((c>>8)&255)-255);
 color.x=lbl_80571D80*((s32)(c&255)-255);
 M2C_FIELD(p,s32*,0x90)=1;
-base=lbl_80571D78;
-M2C_FIELD(p,f32*,0xA0)=base+color.w;
-M2C_FIELD(p,f32*,0x94)=base+color.x;
-M2C_FIELD(p,f32*,0x98)=base+color.y;
-M2C_FIELD(p,f32*,0x9C)=base+color.z;
+
+M2C_FIELD(p,f32*,0xA0)=lbl_80571D78+color.w;
+M2C_FIELD(p,f32*,0x94)=lbl_80571D78+color.x;
+M2C_FIELD(p,f32*,0x98)=lbl_80571D78+color.y;
+M2C_FIELD(p,f32*,0x9C)=lbl_80571D78+color.z;
 }
 fn_8039E28C(matrix);
 fn_800B3CA0(result,M2C_FIELD(lbl_805709A0,s32*,0x28),M2C_FIELD(lbl_805709A0,s32*,0x24),matrix,(u8*)arg0+0x14);
@@ -4070,6 +4066,7 @@ M2C_FIELD(arg0,f32*,0x118)=lbl_80571D7C;
 fn_80362968(mgr);
 }
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -18466,6 +18463,7 @@ break;
 }
 
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" void fn_800DACBC(void *arg0) {
  M2C_UNK fn_800DB2A4(void *);
  void fn_800DB414(void *);
@@ -18556,6 +18554,7 @@ s4:
   M2C_FIELD(self,Vec12 *,0x34)=*(Vec12 *)lbl_803ED6C8;
   M2C_FIELD(self,s32 *,0x4C)=0;
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 #pragma global_optimizer reset
