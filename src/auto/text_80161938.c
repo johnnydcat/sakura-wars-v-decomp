@@ -999,14 +999,15 @@ extern "C" void fn_80166294(void) {
 extern void *lbl_8056FFBC;
 extern void *lbl_8056FF68;
 extern const f32 lbl_80573178,lbl_80573184;
-void *data,*entry,*sub;
+void *data,*entry,*sub,*manager;
 s32 flag;
 f32 x,y,z;
-if(Mgr_getSub2()!=NULL) {
+manager=Mgr_get();
+if((manager ? M2C_FIELD(manager,void**,0x90) : NULL)!=NULL) {
 data=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 entry=data ? (u8*)M2C_FIELD(data,void**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C : NULL;
 flag=entry ? M2C_FIELD(entry,s32*,0) : 0;
-if(flag==0) { sub=Mgr_getSub();
+if(flag==0) { if(manager) sub=M2C_FIELD(Mgr_get(),void**,0x90); else sub=NULL;
 y=M2C_FIELD(data,f32*,2412); x=M2C_FIELD(data,f32*,2408);
 z=M2C_FIELD(sub,f32*,0xB0);
 M2C_FIELD(sub,s32*,0x78)=0;
@@ -1017,7 +1018,7 @@ M2C_FIELD(sub,f32*,0x8C)=x;
 M2C_FIELD(sub,f32*,0x80)=lbl_80573184;
 M2C_FIELD(sub,f32*,0x84)=lbl_80573178;
 Ramp_set((u8*)sub+0x90,y,M2C_FIELD(sub,f32*,0xB4),lbl_80573178,lbl_80573184); return; }
-sub=Mgr_getSub();
+if(manager) sub=M2C_FIELD(Mgr_get(),void**,0x90); else sub=NULL;
 y=M2C_FIELD(data,f32*,2420); x=M2C_FIELD(data,f32*,2416);
 z=M2C_FIELD(sub,f32*,0xB0);
 M2C_FIELD(sub,s32*,0x78)=0;
@@ -2826,7 +2827,7 @@ void fn_801711A0(void *arg0) {
     void fn_80171E40(void *, void *, void *, void *);
     void fn_80171EE4(void *, void *, void *, void *);
     M2C_UNK fn_801C8D28(void *);
-    double fn_8022457C(double, double);
+    double fn_8022457C(f32, f32);
     s32 fn_80381544(f32);
     extern void *lbl_8056FF68;
     extern void *lbl_8056FFBC;
@@ -3029,9 +3030,9 @@ void fn_801741E8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
 }
 
-void fn_80174280(void) {
-    M2C_UNK fn_80170408();
-    fn_80170408();
+void fn_80174280(void *arg0) {
+    void fn_80170408(void *);
+    fn_80170408(arg0);
 }
 
 #pragma dont_inline on
