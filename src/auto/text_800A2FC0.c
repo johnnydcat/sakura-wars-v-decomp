@@ -31,6 +31,7 @@ struct StateObj {
     s32 unk68;
     s32 unk6C;
 };
+struct VDeleteC4224 { u8 pad[0x10]; virtual ~VDeleteC4224(); };
 struct VTask {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -4079,7 +4080,7 @@ f32 v[4]; f32 x,y,z;
 fn_8039E28C(&arg0->matrix);
 fn_8039E338(&arg0->matrix,&arg0->matrix,&arg0->position);
 fn_8039E338(&arg0->matrix,&arg0->matrix,&arg0->pivot);
-if(arg0->rotation[2]) Transform7230_Rotate(arg0);
+if(M2C_FIELD(arg0,u32 *,0xD4)!=0) fn_8039EA48(&arg0->matrix,&arg0->matrix,arg0->rotation[0],arg0->rotation[1],arg0->rotation[2]);
 fn_8039E3D0(&arg0->matrix,&arg0->matrix,&arg0->scale);
 z=-M2C_FIELD(arg0,f32 *,0xB4); y=-M2C_FIELD(arg0,f32 *,0xB0); x=-M2C_FIELD(arg0,f32 *,0xAC);
 ((u32 *)v)[1]=0; ((u32 *)v)[0]=0; ((u32 *)v)[2]=0; ((u32 *)v)[3]=0;
@@ -8086,6 +8087,25 @@ extern "C" void fn_800D02A8(void *arg0) {
         fn_8000B2C0(M2C_FIELD(arg0, s32 *, 0x60), 0);
     }
 }
+
+void fn_800D125C(void *arg0, s32 arg1) {
+void fn_800D0DDC(void *, s32, s32);
+void *node;
+void *list;
+s32 id;
+node=M2C_FIELD(M2C_FIELD(arg0,void **,0x50),void **,0x30);
+while(node) {
+if(arg1==1) {
+list=M2C_FIELD(arg0,void **,0x50);
+if(M2C_FIELD(list,s32 *,0x34)==0) id=-1;
+else id=M2C_FIELD(fn_800D85C8(list,M2C_FIELD(list,s32 *,0x1C)),s32 *,0x14);
+if(M2C_FIELD(node,s32 *,0x14)==id) fn_800D0DDC(arg0,M2C_FIELD(node,s32 *,0x14),1);
+else fn_800D0DDC(arg0,M2C_FIELD(node,s32 *,0x14),2);
+} else fn_800D0DDC(arg0,M2C_FIELD(node,s32 *,0x14),arg1);
+node=M2C_FIELD(node,void **,0x3C);
+}
+}
+
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
