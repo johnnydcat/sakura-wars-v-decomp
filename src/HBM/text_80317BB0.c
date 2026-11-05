@@ -31,6 +31,11 @@ virtual void draw(void *);
 extern "C" { static inline void DrawHBM(void *p,void *ctx) { ((HBMDrawable*)p)->draw(ctx); } }
 #pragma cplusplus reset
 extern const f32 lbl_803D80A8[];
+static inline s32 FindHBMEntryCount(const s32 *tbl, s32 count, s32 id, s32 type) {
+ s32 k;
+ for(k=0;k<count;k++,tbl+=2) { if(id==tbl[0] && tbl[1]==type) return k; }
+ return -1;
+}
 static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
     s32 k;
     for (k = 0; k < 74; k++) {
