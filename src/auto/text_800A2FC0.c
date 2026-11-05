@@ -1,5 +1,14 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Transform7230 {
+u8 pad[0x44];
+f32 matrix[12];
+u8 pad74[0x28];
+f32 position[4];
+f32 pivot[4];
+f32 scale[4];
+s32 rotation[3];
+} Transform7230;
 typedef struct UnkC6094 { u8 pad0[4]; u32 flags; u8 pad8[0x44]; s32 index; u8 pad50[4]; s32 state; u8 pad58[8]; f32 timer; } UnkC6094;
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32 v, u32 color) {
@@ -2561,6 +2570,32 @@ void fn_800AF8A8(void *arg0) {
     fn_800AFCCC(arg0);
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800AFB6C(void *arg0) {
+    M2C_UNK fn_8000D82C(s32);
+    u32 i;
+
+    if (M2C_FIELD(arg0, void **, 0x48) != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x44); i++) {
+            if (M2C_FIELD(arg0, VTask ***, 0x48)[i] != NULL) {
+                M2C_FIELD(arg0, VTask ***, 0x48)[i]->v05();
+            }
+        }
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x48));
+        M2C_FIELD(arg0, void **, 0x48) = NULL;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x4C));
+        M2C_FIELD(arg0, void **, 0x4C) = NULL;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x50) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x50));
+        M2C_FIELD(arg0, void **, 0x50) = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 0x44) = 0;
+}
+#pragma cplusplus reset
 
 void fn_800AFC38(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
