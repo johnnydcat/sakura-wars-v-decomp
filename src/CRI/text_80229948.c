@@ -12846,7 +12846,7 @@ void fn_802546A4(s32 arg0) {
 #pragma dont_inline on
 void fn_802546D4(void) {
  void *fn_802519D4(void);
- M2C_UNK fn_80252AF8();
+ void fn_80252AF8();
  s32 fn_80253930(void *);
  extern s32 lbl_8046E734;
  void *base;
@@ -13147,7 +13147,7 @@ M2C_UNK fn_8025511C(void *arg0, s32 arg1) {
 
 void fn_80255130(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8025511C(void *, s32);
-    M2C_UNK fn_80252AF8();
+    void fn_80252AF8();
     M2C_UNK fn_80254CD4(s32, s32, s32, s32, s32);
     extern u8 lbl_804136F0[];
 
@@ -13157,7 +13157,7 @@ void fn_80255130(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_802551AC(s32 arg0) {
-    M2C_UNK fn_80252AF8();
+    void fn_80252AF8();
     M2C_UNK fn_80254F70(s32);
     fn_80252AF8();
     fn_80254F70(arg0 + 0x600);
