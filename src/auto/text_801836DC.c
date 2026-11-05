@@ -3869,8 +3869,8 @@ extern "C" M2C_UNK fn_80196AF4(void *,s32);
 extern "C" M2C_UNK fn_801974BC(void *);
 extern "C" M2C_UNK fn_801BD3B4(void *,s32);
 extern "C" void fn_801C02F0(void *,s32);
-extern "C" void *fn_801963BC(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 #pragma global_optimizer off
+extern "C" void *fn_801963BC(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 extern u8 lbl_80405B68[];
 ActorVt *obj;
 s32 state,kind;
@@ -3895,8 +3895,8 @@ else fn_801C02F0(obj,5);
 M2C_FIELD(arg0,ActorVt**,0x4C)->v18(0x1C);
 fn_801BD3B4(M2C_FIELD(arg0,void**,0x4C),arg3);
 return arg0;
-#pragma global_optimizer reset
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -14126,16 +14126,16 @@ s32 fn_801CD344(s32 arg0, s32 arg1) {
     extern char lbl_8044B738[256];
     extern const char lbl_803C4B0C[];
     s32 name;
-    void *fallback;
-    void *table=M2C_FIELD(arg0,void**,0x18);
+    void *table;
     char *p;
+    table=M2C_FIELD(arg0,void**,0x18);
     if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
     else name=M2C_FIELD(table,s32**,0)[(u8)arg1];
     fn_8021C474((s32)lbl_8044B738,name,0xFF);
     if ((s8)lbl_8044B738[0]==0) {
-        fallback=M2C_FIELD(arg0,void**,0x18);
-        if (fallback==0 || (u8)arg1>=M2C_FIELD(fallback,u8*,0xC)) name=0;
-        else name=M2C_FIELD(fallback,s32**,4)[(u8)arg1];
+        table=M2C_FIELD(arg0,void**,0x18);
+        if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
+        else name=M2C_FIELD(table,s32**,4)[(u8)arg1];
         fn_8021C474((s32)lbl_8044B738,name,0xFF);
     }
     if ((s8)lbl_8044B738[0]==0) {
