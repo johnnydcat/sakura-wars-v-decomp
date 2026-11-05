@@ -704,9 +704,9 @@ n = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
 buf = (u8*)fn_80388CAC(n*0x60);
 idx = fn_80388CAC(M2C_FIELD(p,s16*,4)*2);
 fn_8038E668((u16*)idx,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
+end = buf+n*0x30;
 scale = M2C_FIELD(lbl_8056E500,f32*,0x40);
 M2C_FIELD(lbl_8056E500,f32*,0x40)=lbl_8056FB08;
-end = buf+n*0x30;
 ((void (*)(void*))fn_8038D0F4)(lbl_8056EA30);
 while(arg2>0) {
 fn_8039E2A8((s32)mtx,(s32)lbl_8056EA30,arg1);
@@ -957,7 +957,7 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
 }
 
 #pragma use_lmw_stmw on
-void fn_8038C190(void *arg0, u32 *arg1, s32 arg2) {
+void fn_8038C190(void *arg0, u32 * __restrict arg1, s32 arg2) {
 M2C_UNK fn_80393AFC(s32);
 s32 fn_80389E04(s32,s32,const u8*,void*);
 M2C_UNK fn_8038BE18(s32,s32,s32,s32);
@@ -4402,9 +4402,8 @@ s32 fn_8039A8B0(s32 arg0, s32 arg1) {
     s32 fn_80392878(s32);
     extern u8 lbl_8056DF70[];
     extern u8 lbl_8056DFE8[];
-    extern s32 lbl_8056FBE4;
-    s32 enabled = lbl_8056FBE4;
-    if (enabled != 0 && fn_80392878(M2C_FIELD(lbl_8056DF70, s32 *, 0xC)) != 0) {
+    extern void *lbl_8056FBE4;
+    if (lbl_8056FBE4 != NULL && fn_80392878(M2C_FIELD(lbl_8056DF70, s32 *, 0xC)) != 0) {
         fn_80316340(arg0, 0, 0);
         fn_803164D0(arg0, arg1, 7, 0xFF);
         fn_80312C50(arg1, 0, 0, 0x30, 0, 0x7D);
