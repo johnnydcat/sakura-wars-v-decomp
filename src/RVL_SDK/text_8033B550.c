@@ -39,8 +39,9 @@ static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
     s32 ESP_DiGetTicketView(s32, void *);
     M2C_UNK __OSGetPlayTime(void *, s32 *, s32 *);
     s32 ret = ESP_DiGetTicketView(0, ticket);
-    if (ret == -1017) return ret;
-    if (ret == 0) return __OSGetPlayTime(ticket, type, remain);
+    if (ret != -1017) {
+        if (ret == 0) ret = __OSGetPlayTime(ticket, type, remain);
+    }
     return ret;
 }
 typedef struct SCParsedItem { u8 value[8]; u8 type, arrayType; u8 pad[2]; u32 nameLength, dataLength; u8 *name, *data; u32 length; } SCParsedItem;
@@ -3995,16 +3996,16 @@ void __OSCacheInit(void) {
     void ICEnable(void);
     void DCEnable(void);
     void OSSetErrorHandler(s32, void (*)(u16, void *, ...));
-    char *msg = lbl_80427ED8;
+    CacheMsgPool *msg = (CacheMsgPool *)lbl_80427ED8;
     u32 msr;
 
     if (!(PPCMfhid0() & 0x8000)) {
         ICEnable();
-        DBPrintf(msg + 0x1B4);
+        DBPrintf(msg->text + 0x1B4);
     }
     if (!(PPCMfhid0() & 0x4000)) {
         DCEnable();
-        DBPrintf(msg + 0x1D0);
+        DBPrintf(msg->text + 0x1D0);
     }
     if (!(PPCMfl2cr() & 0x80000000)) {
         msr = PPCMfmsr();
@@ -4021,16 +4022,16 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf(&msg[0]);
+            DBPrintf(msg->text);
             while (PPCMfl2cr() & 1) {
             }
         }
         PPCMtmsr(msr);
         PPCMtl2cr((PPCMfl2cr() | 0x80000000) & 0xFFDFFFFF);
-        DBPrintf(msg + 0x1EC);
+        DBPrintf(msg->text + 0x1EC);
     }
     OSSetErrorHandler(1, DMAErrorHandler);
-    DBPrintf(msg + 0x204);
+    DBPrintf(msg->text + 0x204);
 }
 
 f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
@@ -7000,10 +7001,10 @@ s32 fn_80357C40(void *input, u8 *arg1) {
  u8 header;
  u8 *name;
  memset(arg1,0,0x20);
+ name=(u8*)input+1;
  header=*(u8*)input;
  type=header & 0xE0;
  n=(header & 0x1F)+1;
- name=(u8*)input+1;
  item->name=name;
  p=(u8*)input+n+1;
  item->nameLength=n;
