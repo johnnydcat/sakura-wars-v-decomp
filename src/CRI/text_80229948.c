@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriCoefficientTables { s32 handle; s32 pad4; f64 products[8][8]; s16 scaled1[8][8]; s16 scaled2[8][8]; } CriCoefficientTables;
 extern u8 lbl_80473E58[];
 extern const f64 lbl_803D1648[];
 typedef struct CriNamedSlot { void *object; s8 name[12]; } CriNamedSlot;
@@ -2789,8 +2790,8 @@ void fn_802313D4(void *arg0, s32 arg1, s32 arg2) {
     s16 fn_8022E6FC(void *, s32);
     s32 fn_8022E644(void *);
     extern const u8 lbl_803CB488[];
+    s32 val;
     s32 var;
-    s16 val;
     s32 amount;
 
     var = arg2;
@@ -2820,11 +2821,7 @@ void fn_802313D4(void *arg0, s32 arg1, s32 arg2) {
     if (lbl_80450E1C == 0) {
         if (var == -0x80) {
             if (fn_8022E644((void *) M2C_FIELD(arg0, s32 *, 4)) == 2) {
-                if (arg1 == 0) {
-                    amount = -0xF;
-                } else {
-                    amount = 0xF;
-                }
+                amount = (arg1 != 0) ? 0xF : -0xF;
             } else {
                 amount = 0;
             }
@@ -3303,8 +3300,8 @@ void fn_80232ED0(void *arg0) {
     }
     if (fn_8022D5FC(M2C_FIELD(arg0, s32 *, 0x4)) == 3) {
         n = fn_80231304(arg0);
-        p = arg0;
         i = 0;
+        p = arg0;
         size = M2C_FIELD(arg0, s32 *, 0x48) * n * 2;
         for (; i < n; i++) {
             obj = M2C_FIELD(p, void ***, 0x18);
@@ -6214,7 +6211,7 @@ u8 *fn_8023ED88(void) {
 #pragma global_optimizer off
 void fn_8023EDFC(u8 *arg0) {
  M2C_UNK DCInvalidateRange();
- s32 size, excess, total, bytes, count, limit, result, received, completed;
+ s32 size, excess, bytes, total, count, limit, result, received, completed;
  u8 *tail;
  if((s32)M2C_FIELD(arg0,u8*,2)==2) {
  result=fn_803086D0((u8*)arg0+0x28);
@@ -8591,11 +8588,11 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
-u32 remaining;
+s32 remaining;
 s32 i;
 if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
-slot += (u32)arg0 * 6;
+slot+=arg0*6;
 for(remaining=6,i=0;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
@@ -8604,7 +8601,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
+if(i==6) { HookReport(state,lbl_803CE0E0+0x75); return -1; }
 return i;
 }
 
@@ -14103,43 +14100,43 @@ extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
 s32 mode,tableoff,hy,hx,ptr,ptr2,ptr3,offy,offx,chromaY;
 u32 y,x;
 void *table;
-s32 dx,dy;
-void (*g)(void *); void (*f)(void *);
+s16 stride0,stride1;
+s32 off0,off1;
 void *sub;
-s32 off1,off0;
-s16 stride1,stride0;
+void (*f)(void *,s32); void (*g)(void *,s32);
+s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
 y=M2C_FIELD(arg4,u32 *,0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
 hx=(x>>31)+x; hy=(y>>31)+y; tableoff=mode*16;
 table=(u8 *)lbl_80473A20+tableoff+((y*8)&8);
 stride0=M2C_FIELD(arg3,s16 *,12); stride1=M2C_FIELD(arg3,s16 *,14);
-f=*(void (**)(void *))((u8 *)lbl_80473A00+tableoff+((hy*4)&8)+((hx*2)&4));
+f=*(void (**)(void *,s32))((u8 *)lbl_80473A00+tableoff+((hy*4)&8)+((hx*2)&4));
 offy=(hy>>2)*stride0;
-g=*(void (**)(void *))((u8 *)table+((x*4)&4));
+g=*(void (**)(void *,s32))((u8 *)table+((x*4)&4));
 offx=arg2[1]+((s32)x>>1);
 M2C_FIELD(sub,s32 *,0x20)=stride0;
-dx=((u32)hx>>1)&1&mode;
+dx=(((u32)hx>>1)&1); dx &= mode;
 chromaY=((s32)y>>1)*stride1;
 M2C_FIELD(sub,s32 *,0x18)=arg1;
 off0=offy+(arg2[0]+(hx>>2));
 off1=chromaY+offx;
-dy=x&1&mode;
+dy=x&1; dy &= mode;
 ptr=M2C_FIELD(arg3,s32 *,0)+off0;
 M2C_FIELD(sub,s32 *,0x24)=ptr;
 M2C_FIELD(sub,s32 *,0x28)=ptr+(dx+stride0);
-f(sub);
+f(sub,ptr);
 M2C_FIELD(sub,s32 *,0x18)=arg1+0x40;
 ptr2=M2C_FIELD(arg3,s32 *,4)+off0;
 M2C_FIELD(sub,s32 *,0x24)=ptr2;
 M2C_FIELD(sub,s32 *,0x28)=ptr2+(dx+stride0);
-f(sub);
+f(sub,ptr2);
 M2C_FIELD(sub,s32 *,0x18)=arg1+0x80;
 M2C_FIELD(sub,s32 *,0x20)=stride1;
 ptr3=M2C_FIELD(arg3,s32 *,8)+off1;
 M2C_FIELD(sub,s32 *,0x24)=ptr3;
 M2C_FIELD(sub,s32 *,0x28)=ptr3+(stride1+dy);
-g(sub);
+g(sub,ptr3);
 }
 #pragma use_lmw_stmw reset
 
