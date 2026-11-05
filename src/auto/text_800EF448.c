@@ -18027,7 +18027,8 @@ s32 fn_80122904(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *p;
     s32 flag;
 
-    if (fn_801C113C(arg0) == 1 && M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0x4) == arg0) {
+    flag = fn_801C113C(arg0) == 1;
+    if (flag && M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0x4) == arg0) {
         if (arg1 == 7 || arg1 == 14 || arg1 == 0x18) {
             fn_801B41DC((s32) arg0, 0x283C);
         } else {
