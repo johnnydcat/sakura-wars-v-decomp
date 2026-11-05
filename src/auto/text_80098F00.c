@@ -1069,7 +1069,7 @@ void fn_8009AC14(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x244) = 0;
 }
 
-void fn_8009AC60(void) {
+void fn_8009AC60(void *arg0) {
     M2C_UNK fn_80360EA0();
     fn_80360EA0();
 }
