@@ -12909,7 +12909,7 @@ if(M2C_FIELD(scan,s32*,12)==3 && M2C_FIELD(scan,s16*,8)==arg1 && M2C_FIELD(scan,
 entry=(u8*)arg0+0xA0;
 for(i=0;i<count;i++,entry+=16) {
 if(M2C_FIELD(entry,s32*,12)==3 && arg3>M2C_FIELD(entry,s32*,4)) {
-dest=(u8*)((s32)arg0+count*16)+0xA0;
+dest=(u8*)arg0+0xA0+count*16;
 while(count>i) {
 fn_8037EDD0((s32)dest,(s32)arg0+(count-1)*16+0xA0,16);
 dest-=16;
