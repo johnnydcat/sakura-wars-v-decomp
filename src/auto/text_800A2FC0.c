@@ -1200,6 +1200,7 @@ extern "C" M2C_UNK fn_802157A0(s32, void *);
 extern "C" void fn_8037D0E8(void *,s32);
 #pragma push
 #pragma opt_strength_reduction off
+#pragma global_optimizer off
 extern "C" void *fn_800A5030(void *arg0,s32 arg1) {
 extern u8 lbl_803EBFB0[],lbl_803DF4E0[];
 s32 i,offset;
