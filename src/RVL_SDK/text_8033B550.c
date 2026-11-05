@@ -777,6 +777,50 @@ s32 fn_8033C1C0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
+s32 fn_8033C2C0(s32 arg0, void *arg1, s32 arg2) {
+    extern s32 hid_8056F814;
+    void *iosAllocAligned(s32, u32, u32);
+    s32 __ios_Ipc2(void *, s32);
+    void DCInvalidateRange(void *, u32);
+    void *req;
+    void **rp;
+    void *r;
+    s32 ret;
+
+    rp = &req;
+    ret = 0;
+    if (rp == NULL) {
+        ret = -4;
+    } else {
+        r = iosAllocAligned(hid_8056F814, 0x40, 0x20);
+        *rp = r;
+        if (r == NULL) {
+            ret = -0x16;
+        } else {
+            M2C_FIELD(r, s32 *, 0x20) = 0;
+            M2C_FIELD(*rp, s32 *, 0x24) = 0;
+            M2C_FIELD(*rp, s32 *, 0x28) = 0;
+            M2C_FIELD(r, s32 *, 0) = 3;
+            M2C_FIELD(r, s32 *, 8) = arg0;
+        }
+    }
+    if (ret == 0) {
+        r = req;
+        ret = 0;
+        if (r == NULL) {
+            ret = -4;
+        } else {
+            DCInvalidateRange(arg1, arg2);
+            M2C_FIELD(r, void **, 0xC) = arg1 != NULL ? (u8 *) arg1 + 0x80000000 : NULL;
+            M2C_FIELD(r, s32 *, 0x10) = arg2;
+        }
+        if (ret == 0) {
+            ret = __ios_Ipc2(req, 0);
+        }
+    }
+    return ret;
+}
+
 s32 fn_8033C3D0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 hid_8056F814;
     void *iosAllocAligned(s32, u32, u32);
@@ -5218,6 +5262,47 @@ s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     }
     OSRestoreInterrupts(level);
     return found;
+}
+
+s32 fn_80358690(s32 arg0,u32 arg1) {
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 fn_80357C40(void*,u8*);
+M2C_UNK memcpy(void*,void*,s32);
+s32 fn_8021864C(void*,void*,s32);
+void fn_80357DC0(u32);
+s32 fn_80357F60(u32,s32,void*,s32);
+extern u8 ConfBuf_804EF2E0[];
+extern u32 ItemIDOffsetTblOffset_80570818,lbl_80570814;
+extern u8 lbl_8057081D;
+u8 buf[0x20];
+s8 value=arg0;
+u8 *base;
+s32 level;
+u32 id;
+s32 result;
+u16 offset;
+id=arg1;
+level=OSDisableInterrupts();
+base=ConfBuf_804EF2E0;
+if(id<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (offset=((u16*)(base+ItemIDOffsetTblOffset_80570818))[-id])!=0)
+result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
+else result=0;
+if(result) {
+if(buf[8]==0x60) {
+if(fn_8021864C(M2C_FIELD(buf,void**,0x18),&value,M2C_FIELD(buf,s32*,0x10))) {
+memcpy(M2C_FIELD(buf,void**,0x18),&value,M2C_FIELD(buf,s32*,0x10));
+lbl_8057081D=1;
+}
+result=1;
+goto done;
+}
+fn_80357DC0(id);
+}
+result=fn_80357F60(id,0x60,&value,0);
+done:
+OSRestoreInterrupts(level);
+return result;
 }
 
 #pragma dont_inline off
