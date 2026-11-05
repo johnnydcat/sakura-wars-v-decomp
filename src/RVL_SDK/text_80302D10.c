@@ -1019,8 +1019,9 @@ void fn_80306230(u32 intType) {
         s32 cancelled;
         lbl_805704B8 = 0;
         if (*(volatile s32 *)&lbl_805704B0 != 0) {
-            u8 *block = (u8 *)lbl_80570530;
+            u8 *block;
             void (*cb)(s32, void *);
+            block = (u8 *)lbl_80570530;
             lbl_805704B4 = 0;
             lbl_805704B0 = 0;
             lbl_80570530 = (s32)lbl_804E5D20;
@@ -2270,7 +2271,6 @@ s32 fn_8030A4D0(void) {
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
 s32 EXISelect(s32 chan, s32 dev, s32 freq) {
     extern u8 Ecb_804E6320[];
     s32 OSDisableInterrupts();
@@ -2278,6 +2278,7 @@ s32 EXISelect(s32 chan, s32 dev, s32 freq) {
     s32 __EXIProbe(s32);
     void __OSMaskInterrupts(u32);
     u8 *exi;
+    u8 *regs;
     s32 level;
 
     exi = Ecb_804E6320 + (chan << 6);
@@ -2291,8 +2292,9 @@ s32 EXISelect(s32 chan, s32 dev, s32 freq) {
         return 0;
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) |= 4;
-    ((volatile u32 *)0xCD006800)[chan * 5] =
-        (((volatile u32 *)0xCD006800)[chan * 5] & 0x405) | (freq << 4) | ((1 << dev) << 7);
+    regs = (u8 *)((u32)(chan * 0x14) + 0xCD000000U);
+    M2C_FIELD(regs, volatile u32 *, 0x6800) =
+        (M2C_FIELD(regs, volatile u32 *, 0x6800) & 0x405) | (freq << 4) | ((1 << dev) << 7);
     if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
         switch (chan) {
         case 0:
@@ -3656,35 +3658,34 @@ extern s32 lbl_805705F4;
 u8 localContext[0x2C8];
 void *gx=__GXData;
 u32 value;
-M2C_FIELD(gx,u32 *,0xC)=M2C_FIELD(__cpReg,u16 *,0);
+M2C_FIELD(gx,u32 *,0xC)=M2C_FIELD(__cpReg,volatile u16 *,0);
 if(((M2C_FIELD(gx,u32 *,8)>>3)&1) && ((M2C_FIELD(gx,u32 *,0xC)>>1)&1)) {
 fn_803540A0(lbl_805705FC);
 lbl_805705F8=0;
 value=M2C_FIELD(__GXData,u32 *,0x10)|3;
 M2C_FIELD(__GXData,u32 *,0x10)=value;
-M2C_FIELD(__cpReg,u16 *,4)=value;
+M2C_FIELD(__cpReg,volatile u16 *,4)=value;
 value=(M2C_FIELD(gx,u32 *,8)|4)&~8;
 M2C_FIELD(gx,u32 *,8)=value;
-M2C_FIELD(__cpReg,u16 *,2)=value;
+M2C_FIELD(__cpReg,volatile u16 *,2)=value;
 }
 if(((M2C_FIELD(gx,u32 *,8)>>2)&1) && (M2C_FIELD(gx,u32 *,0xC)&1)) {
 void *data=__GXData;
 lbl_805705EC++;
-value=M2C_FIELD(gx,u32 *,8);
-value &= ~4;
+value=M2C_FIELD(gx,u32 *,8)&~4;
 value |= 8;
 M2C_FIELD(gx,u32 *,8)=value;
-M2C_FIELD(__cpReg,u16 *,2)=value;
+M2C_FIELD(__cpReg,volatile u16 *,2)=value;
 value=(M2C_FIELD(data,u32 *,0x10)|1)&~2;
 M2C_FIELD(data,u32 *,0x10)=value;
-M2C_FIELD(__cpReg,u16 *,4)=value;
+M2C_FIELD(__cpReg,volatile u16 *,4)=value;
 lbl_805705F8=1;
 fn_80354340(lbl_805705FC);
 }
 if(((M2C_FIELD(gx,u32 *,8)>>5)&1) && ((M2C_FIELD(gx,u32 *,0xC)>>4)&1)) {
 value=M2C_FIELD(gx,u32 *,8)&~0x20;
 M2C_FIELD(gx,u32 *,8)=value;
-M2C_FIELD(__cpReg,u16 *,2)=value;
+M2C_FIELD(__cpReg,volatile u16 *,2)=value;
 if(lbl_805705F4 != 0) {
 OSClearContext(localContext);
 OSSetCurrentContext(localContext);
@@ -4517,8 +4518,8 @@ void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp8;
     s32 shift;
     u32 *reg;
-    void *gx;
     u32 v;
+    void *gx;
 
     gx = __GXData;
     shift = arg2 & 0xF;
@@ -4947,6 +4948,8 @@ u32 fn_80314B80(u16 width, u16 height, u32 format, u32 mipmap, u32 max_lod) {
     u32 tileShiftX;
     u32 tileShiftY;
     u32 tileSize;
+    u32 widthTiles;
+    u32 heightTiles;
     u32 bufferSize;
     u32 level;
 
@@ -5002,8 +5005,9 @@ u32 fn_80314B80(u16 width, u16 height, u32 format, u32 mipmap, u32 max_lod) {
     if (mipmap == 1) {
         bufferSize = 0;
         for (level = 0; level < max_lod; level++) {
-            bufferSize += tileSize * ((width + (1 << tileShiftX) - 1) >> tileShiftX) *
-                          ((height + (1 << tileShiftY) - 1) >> tileShiftY);
+            widthTiles = (width + (1 << tileShiftX) - 1) >> tileShiftX;
+            heightTiles = (height + (1 << tileShiftY) - 1) >> tileShiftY;
+            bufferSize += tileSize * widthTiles * heightTiles;
             if (width == 1 && height == 1) {
                 break;
             }
@@ -5011,8 +5015,9 @@ u32 fn_80314B80(u16 width, u16 height, u32 format, u32 mipmap, u32 max_lod) {
             height = (height > 1) ? (height >> 1) : 1;
         }
     } else {
-        bufferSize = tileSize * ((width + (1 << tileShiftX) - 1) >> tileShiftX) *
-                     ((height + (1 << tileShiftY) - 1) >> tileShiftY);
+        widthTiles = (width + (1 << tileShiftX) - 1) >> tileShiftX;
+        heightTiles = (height + (1 << tileShiftY) - 1) >> tileShiftY;
+        bufferSize = tileSize * widthTiles * heightTiles;
     }
     return bufferSize;
 }
@@ -5314,6 +5319,40 @@ void fn_803155E0(u32 arg0, u32 arg1) {
     gx->bpSentNot = 0;
 }
 
+#pragma dont_inline on
+void fn_80315670(void){
+extern void *__GXData;
+void fn_803155E0(u32,u32);
+u32 coord,map;
+u32 count,indcount;
+u32 i;
+void *gx=__GXData;
+if(M2C_FIELD(gx,u32*,0x5E4)!=255){
+u32 gen=M2C_FIELD(gx,u32*,0x254);
+indcount=(gen>>16)&7;
+count=((gen>>10)&15)+1;
+for(i=0;i<indcount;i++){
+switch(i){case 0:map=M2C_FIELD(gx,u32*,0x170)&7;coord=(M2C_FIELD(gx,u32*,0x170)>>3)&7;break;
+case 1:map=(M2C_FIELD(gx,u32*,0x170)>>6)&7;coord=(M2C_FIELD(gx,u32*,0x170)>>9)&7;break;
+case 2:map=(M2C_FIELD(gx,u32*,0x170)>>12)&7;coord=(M2C_FIELD(gx,u32*,0x170)>>15)&7;break;
+case 3:map=(M2C_FIELD(gx,u32*,0x170)>>18)&7;coord=(M2C_FIELD(gx,u32*,0x170)>>21)&7;break;}
+if(!(M2C_FIELD(gx,u32*,0x5E4)&(1<<coord)))fn_803155E0(map,coord);
+}
+{
+void *data=__GXData;
+u8 *p=data;
+u8 *orders=(u8*)data+0x150;
+u32 j;
+for(j=0;j<count;j++,p+=4){
+map=M2C_FIELD(p,u32*,0x5A4)&~0x100;
+if(j&1)coord=(M2C_FIELD(orders,u32*,(j*2)&~3)>>15)&7;
+else coord=(M2C_FIELD(orders,u32*,(j*2)&~3)>>3)&7;
+if(map!=255 && !(M2C_FIELD(gx,u32*,0x5E4)&(1<<coord)) && (M2C_FIELD(data,u32*,0x5E8)&(1<<j)))fn_803155E0(map,coord);
+}
+}
+}
+}
+#pragma dont_inline reset
 void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
     extern void *__GXData;
     void *gx;
@@ -5335,6 +5374,52 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     reg = __rlwimi(reg, id, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+void fn_80315BA0(s32 arg0, f32 *arg1, s32 arg2) {
+    extern void *__GXData;
+    extern const f32 lbl_80575458;
+    u32 offset;
+    u32 scale;
+    u32 reg;
+
+    offset = arg0 - 1;
+    if (offset > 2U) {
+        offset = arg0 - 5;
+        if (offset > 2U) {
+            offset = arg0 - 9;
+            if (offset > 2U) {
+                offset = 0;
+            }
+        }
+    }
+    scale = arg2 + 0x11;
+
+    reg = 0;
+    reg = __rlwimi(reg, (s32) (lbl_80575458 * arg1[0]), 0, 21, 31);
+    reg = __rlwimi(reg, (s32) (lbl_80575458 * arg1[3]), 11, 10, 20);
+    reg = __rlwimi(reg, scale, 22, 8, 9);
+    reg = __rlwimi(reg, offset * 3 + 6, 24, 0, 7);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+
+    reg = 0;
+    reg = __rlwimi(reg, (s32) (lbl_80575458 * arg1[1]), 0, 21, 31);
+    reg = __rlwimi(reg, (s32) (lbl_80575458 * arg1[4]), 11, 10, 20);
+    reg = __rlwimi(reg, scale, 20, 8, 9);
+    reg = __rlwimi(reg, offset * 3 + 7, 24, 0, 7);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+
+    reg = 0;
+    reg = __rlwimi(reg, (s32) (lbl_80575458 * arg1[2]), 0, 21, 31);
+    reg = __rlwimi(reg, (s32) (lbl_80575458 * arg1[5]), 11, 10, 20);
+    reg = __rlwimi(reg, scale, 18, 8, 9);
+    reg = __rlwimi(reg, offset * 3 + 8, 24, 0, 7);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg;
+
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 void fn_80315CE0(s32 arg0, s32 arg1, s32 arg2) {
