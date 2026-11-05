@@ -3,6 +3,7 @@
 
 
 #include "stdarg.h"
+typedef struct Unk80257F8C { u8 pad[0xC48]; s32 rate, blocks; u8 padC50[12]; s32 count; } Unk80257F8C;
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_8046E734;
