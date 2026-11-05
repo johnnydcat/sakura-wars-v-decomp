@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef union ScriptValue { u64 value; u32 words[2]; } ScriptValue;
 extern const char lbl_803B8C60[];
 void fn_80011CE8(s32, f32);
 void *fn_802939F0(void);
