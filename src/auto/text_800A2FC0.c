@@ -7235,7 +7235,7 @@ extern "C" M2C_UNK fn_800C3548(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_800C3A38(s32 arg0, void *arg1, u32 arg2) {
+extern "C" s32 fn_800C3A38(s32 arg0, void *arg1, u32 arg2) {
 M2C_UNK fn_800C3C08(s32,s32,s32);
 extern const char lbl_803B9898[];
 void *p, *q, *t;
@@ -8331,6 +8331,20 @@ void fn_800CB04C(void *arg0) {
 void fn_800CB8B8(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CB8BC(void *arg0) {
+u32 i;
+M2C_FIELD(arg0,VMotion **,0x54)->v03(2,1);
+fn_8001B480(M2C_FIELD(arg0,s32 *,0x54),2,1,1);
+M2C_FIELD(arg0,VMotion **,0x54)->v03(0xC8,1);
+fn_8001B480(M2C_FIELD(arg0,s32 *,0x54),0xC8,1,1);
+for(i=0;i<5;i++) {
+M2C_FIELD(arg0,VMotion **,0x54)->v03(i+0x15,1);
+fn_8001B480(M2C_FIELD(arg0,s32 *,0x54),i+0x15,1,M2C_FIELD((u8 *)arg0+i*4,s32 *,0x80)*2);
+}
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800CB9A0(void *arg0, s32 arg1) {
@@ -11255,9 +11269,9 @@ void fn_800E1CC0(void *arg0) {
 
     M2C_FIELD(arg0, f32 *, 0xC) -= lbl_805721C4;
     if (M2C_FIELD(arg0, f32 *, 0xC) <= lbl_805721C0) {
-        switch (M2C_FIELD(arg0, u32 *, 4)) {
-        case 0xFFFFFFFF:
-            M2C_FIELD(arg0, u32 *, 4) = 0;
+        switch (M2C_FIELD(arg0, s32 *, 4)) {
+        case -1:
+            M2C_FIELD(arg0, s32 *, 4) = 0;
             M2C_FIELD(arg0, s32 *, 0x28) = 0;
             M2C_FIELD(arg0, f32 *, 0xC) = lbl_805721CC / M2C_FIELD(arg0, f32 *, 0x14);
             break;
@@ -11266,17 +11280,17 @@ void fn_800E1CC0(void *arg0) {
         case 2:
         case 3:
         case 4:
-            M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) + 1;
+            M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) + 1;
             M2C_FIELD(arg0, s32 *, 0x28) = M2C_FIELD(arg0, s32 *, 0x28) + 1;
             M2C_FIELD(arg0, f32 *, 0xC) = lbl_805721CC / M2C_FIELD(arg0, f32 *, 0x14);
             break;
         case 5:
-            M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) + 1;
+            M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) + 1;
             M2C_FIELD(arg0, s32 *, 0x28) = M2C_FIELD(arg0, s32 *, 0x28) + 1;
             M2C_FIELD(arg0, f32 *, 0xC) = lbl_805721D0 / M2C_FIELD(arg0, f32 *, 0x14);
             break;
         case 6:
-            M2C_FIELD(arg0, u32 *, 4) = 0xFFFFFFFF;
+            M2C_FIELD(arg0, s32 *, 4) = -1;
             M2C_FIELD(arg0, s32 *, 0x28) = 0;
             M2C_FIELD(arg0, f32 *, 0xC) = lbl_805721CC / M2C_FIELD(arg0, f32 *, 0x14);
             break;
