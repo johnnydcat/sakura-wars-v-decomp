@@ -1,5 +1,8 @@
 /* Functions from 0x8021213C to 0x802131C4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Pair130A4 { s32 a,b; } Pair130A4;
+typedef union Wide130A4 { u64 v; Pair130A4 p; } Wide130A4;
+extern s32 lbl_8056F580;
 
 #pragma function_align 4
 
@@ -207,16 +210,17 @@ void fn_80212C0C(Owner80212C0C *obj, s32 arg1) {
     M2C_UNK fn_80011F78(s32);
     void fn_8037EDD0(void *, void *, s32);
     s32 i;
+    s32 id;
+    s32 data;
+    s32 last;
 
     i = 0;
     while (i < obj->count) {
         if (arg1 == obj->entries[i].id || arg1 < 0) {
             fn_80011F78(obj->entries[i].data);
             if (i < obj->count - 1) {
-                s32 id = obj->entries[i].id;
-                s32 data = obj->entries[i].data;
-                s32 last;
-
+                id = obj->entries[i].id;
+                data = obj->entries[i].data;
                 fn_8037EDD0(&obj->entries[i], &obj->entries[obj->count - 1], 8);
                 last = obj->count - 1;
                 obj->entries[last].id = id;
