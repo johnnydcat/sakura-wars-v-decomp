@@ -179,8 +179,12 @@ static inline u32 SwapU32(u32 v) {
 
 static inline u64 SwapU64Words(u64 v) {
     union { u64 q; u32 w[2]; } r;
-    r.w[1] = SwapU32(((u32 *)&v)[0]);
-    r.w[0] = SwapU32(((u32 *)&v)[1]);
+    u32 b;
+    u32 a;
+    a = ((u32 *)&v)[0];
+    b = ((u32 *)&v)[1];
+    r.w[1] = __lwbrx(&a, 0);
+    r.w[0] = __lwbrx(&b, 0);
     return r.q;
 }
 
