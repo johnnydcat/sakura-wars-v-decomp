@@ -14361,6 +14361,7 @@ void *fn_8012BCAC(void *arg0) {
     u32 temp_r3;
     s32 var_r4;
     void *var_r3;
+    void *p;
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FE7B8;
@@ -14385,7 +14386,8 @@ void *fn_8012BCAC(void *arg0) {
             var_r4 = 0;
         }
     }
-    M2C_FIELD(fn_801B3700(arg0, var_r4, 0x186A0, 0), u32 *, 0x110) = 0xBB8;
+    p = fn_801B3700(arg0, var_r4, 0x186A0, 0);
+    M2C_FIELD(p, u32 *, 0x110) = 0xBB8;
     return arg0;
 }
 
