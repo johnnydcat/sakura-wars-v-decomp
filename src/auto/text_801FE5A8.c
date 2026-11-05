@@ -7,8 +7,9 @@ extern "C" M2C_UNK fn_80017884(void*);
 extern "C" s32 fn_800B4718(u64*);
 #pragma cplusplus reset
 
-void *fn_801FEBB8(void *arg0,s32 arg1) {
-M2C_UNK fn_80017824(void*,M2C_UNK);M2C_UNK fn_80017884(void*);s32 fn_800B4718(u64*);
+#pragma cplusplus on
+extern "C" void *fn_801FEBB8(void *arg0,s32 arg1) {
+
 extern u8 lbl_80409E90[];
 extern s32 lbl_80570020;
 extern s32 lbl_80570024;
@@ -17,18 +18,18 @@ extern s32 lbl_8057002C;
 extern s32 lbl_80570030;
 extern s32 lbl_80570038;
 extern s32 lbl_80570034;
-u64 a,b,c,d,e,f,g; void *obj;
+u64 a,b,c,d,e,f,g; VChild *obj;
 if(arg0) { M2C_FIELD(arg0,void**,0x10)=lbl_80409E90;
-obj=M2C_FIELD(arg0,void**,68); a=M2C_FIELD(M2C_FIELD(obj,void**,0x10),u64(**)(void*),0x3C)(obj); lbl_80570020=fn_800B4718(&a)!=0;
-obj=M2C_FIELD(arg0,void**,60); b=M2C_FIELD(M2C_FIELD(obj,void**,0x10),u64(**)(void*),0x3C)(obj); lbl_80570024=fn_800B4718(&b)!=0;
-obj=M2C_FIELD(arg0,void**,64); c=M2C_FIELD(M2C_FIELD(obj,void**,0x10),u64(**)(void*),0x3C)(obj); lbl_80570028=fn_800B4718(&c)!=0;
-obj=M2C_FIELD(arg0,void**,56); d=M2C_FIELD(M2C_FIELD(obj,void**,0x10),u64(**)(void*),0x3C)(obj); lbl_8057002C=fn_800B4718(&d)!=0;
-obj=M2C_FIELD(arg0,void**,92); e=M2C_FIELD(M2C_FIELD(obj,void**,0x10),u64(**)(void*),0x3C)(obj); lbl_80570030=fn_800B4718(&e)!=0;
-obj=M2C_FIELD(arg0,void**,96); f=M2C_FIELD(M2C_FIELD(obj,void**,0x10),u64(**)(void*),0x3C)(obj); lbl_80570038=fn_800B4718(&f)!=0;
-obj=M2C_FIELD(arg0,void**,100); g=M2C_FIELD(M2C_FIELD(obj,void**,0x10),u64(**)(void*),0x3C)(obj); lbl_80570034=fn_800B4718(&g)!=0;
+obj=M2C_FIELD(arg0,VChild**,68); a=obj->get(); lbl_80570020=fn_800B4718(&a)!=0;
+obj=M2C_FIELD(arg0,VChild**,60); b=obj->get(); lbl_80570024=fn_800B4718(&b)!=0;
+obj=M2C_FIELD(arg0,VChild**,64); c=obj->get(); lbl_80570028=fn_800B4718(&c)!=0;
+obj=M2C_FIELD(arg0,VChild**,56); d=obj->get(); lbl_8057002C=fn_800B4718(&d)!=0;
+obj=M2C_FIELD(arg0,VChild**,92); e=obj->get(); lbl_80570030=fn_800B4718(&e)!=0;
+obj=M2C_FIELD(arg0,VChild**,96); f=obj->get(); lbl_80570038=fn_800B4718(&f)!=0;
+obj=M2C_FIELD(arg0,VChild**,100); g=obj->get(); lbl_80570034=fn_800B4718(&g)!=0;
 fn_80017824(arg0,0);if(arg1>0)fn_80017884(arg0);
 } return arg0; }
-
+#pragma cplusplus reset
 void fn_801FF160(void) {
 
 }
