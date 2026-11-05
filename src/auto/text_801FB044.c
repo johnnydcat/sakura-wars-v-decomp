@@ -24,6 +24,14 @@ struct Obj : ObjBase {
     virtual void slot10();
     virtual void destroy();
 };
+struct DelObj801F10 {
+    u8 pad[0x10];
+    virtual ~DelObj801F10();
+};
+struct DelObj801F4 {
+    u8 pad[0x4];
+    virtual ~DelObj801F4();
+};
 #pragma cplusplus reset
 
 typedef struct Entry801FCCDC {
