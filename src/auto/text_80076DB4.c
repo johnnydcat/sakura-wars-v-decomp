@@ -9,6 +9,12 @@ typedef struct ObjBits {
     u32 flag13 : 1;
     u32 pad2 : 13;
 } ObjBits;
+static inline void SetObjectFlags(void *obj, u32 mask) {
+M2C_FIELD(obj,u32*,4) |= mask;
+}
+static inline void ClearObjectFlags(void *obj, u32 mask) {
+M2C_FIELD(obj,u32*,4) &= ~mask;
+}
 extern u8 *lbl_8056FE00;
 static inline u32 Swap32_8007823C(u32 x) {
 return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
@@ -83,7 +89,7 @@ value=M2C_FIELD(arg0,f32*,0x38)-fn_800773EC(arg0);
 M2C_FIELD(arg0,f32*,0x38)=value;
 if(value<lbl_80571890) {
 M2C_FIELD(arg0,f32*,0x3C)=lbl_80571894;
-((ObjBits *)arg0)->flag15=1;
+M2C_FIELD(arg0,u32*,4)|=0x8000;
 }
 }
 }
@@ -95,7 +101,7 @@ if(M2C_FIELD(arg0,f32*,0x3C)>=fn_80077330(arg0)) {
 M2C_FIELD(arg0,f32*,0x38)=fn_8007738C(arg0);
 M2C_FIELD(arg0,f32*,0x3C)=lbl_80571890;
 M2C_FIELD(arg0,s32*,0x34)=3;
-((ObjBits *)arg0)->flag15=0;
+M2C_FIELD(arg0,u32*,4)&=~0x8000;
 }
 break;
 case 1:
@@ -105,7 +111,7 @@ if(M2C_FIELD(arg0,f32*,0x3C)>=fn_800772DC(arg0)) {
 M2C_FIELD(arg0,f32*,0x38)=lbl_80571890;
 M2C_FIELD(arg0,f32*,0x3C)=fn_800772DC(arg0);
 M2C_FIELD(arg0,s32*,0x34)=4;
-((ObjBits *)arg0)->flag15=0;
+M2C_FIELD(arg0,u32*,4)&=~0x8000;
 }
 break;
 case 2:
@@ -113,15 +119,15 @@ M2C_FIELD(arg0,f32*,0x3C)+=fn_800773EC(arg0);
 if(M2C_FIELD(arg0,f32*,0x3C)>=fn_80077330(arg0)) {
 M2C_FIELD(arg0,f32*,0x3C)=lbl_80571890;
 M2C_FIELD(arg0,s32*,0x34)=5;
-((ObjBits *)arg0)->flag15=0;
+M2C_FIELD(arg0,u32*,4)&=~0x8000;
 }
 break;
 default:
-((ObjBits *)arg0)->flag15=0;
+M2C_FIELD(arg0,u32*,4)&=~0x8000;
 }
 }
 flags=M2C_FIELD(arg0,s32*,4);
-if((flags&0x4000) && !(flags&0x8000)) ((ObjBits *)arg0)->flag13=1;
+if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,u32*,4)|=0x2000;
 }
 #pragma switch_tables reset
 
