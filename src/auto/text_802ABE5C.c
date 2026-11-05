@@ -181,6 +181,24 @@ static inline void ListCallAll(ListNode *end) {
     }
 }
 
+typedef struct { s32 count; void *first; void *last; } JobQueue;
+static inline void *JobQueue_pop(JobQueue *queue) {
+    M2C_UNK fn_802B1890(void *, void **);
+    void *node;
+    void *obj;
+    s32 level;
+    level = OSDisableInterrupts();
+    if (queue->count == 0) {
+        OSRestoreInterrupts(level);
+        return NULL;
+    }
+    node = queue->first;
+    obj = (char *)node - 4;
+    fn_802B1890(queue, &node);
+    OSRestoreInterrupts(level);
+    return obj;
+}
+
 static inline s32 ClampIndex(s32 x) {
     if (x > 0x7F) {
         return 0x7F;
