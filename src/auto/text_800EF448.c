@@ -22269,6 +22269,7 @@ void *fn_8012585C(void *arg0) {
 }
 
 void *fn_801258A8(void *arg0, s32 arg1) {
+#pragma global_optimizer reset
     M2C_UNK fn_8037E394(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
