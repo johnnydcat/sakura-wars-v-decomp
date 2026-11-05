@@ -52,9 +52,7 @@ static inline NotifyList *GetRangeList(void) {
 RangeInterruptGuard guard;
 if(lbl_80570188==0){
 NotifyList *list=(NotifyList*)lbl_8048BF24;
-list->count=0;
-list->next=&list->next;
-list->prev=&list->next;
+InitRangeList(list);
 __register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
 lbl_80570188=1;
 }
