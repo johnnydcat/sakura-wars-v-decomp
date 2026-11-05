@@ -504,6 +504,8 @@ else fn_800179FC(arg0,lbl_803C5B50+0xC7);
 #pragma global_optimizer reset
 #pragma dont_inline reset
 #pragma global_optimizer reset
+#pragma dont_inline off
+#pragma global_optimizer on
 void fn_801E1F7C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800B8A9C(void *, s32);
     M2C_UNK fn_800B8B6C(f32, void *);
