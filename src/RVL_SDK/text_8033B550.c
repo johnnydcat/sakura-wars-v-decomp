@@ -1822,15 +1822,16 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_80341EE0(void *list, u32 *range) {
 MemoryRange block=*(MemoryRange *)range;
+void *node;
+void *p;
+void *n;
 void *prev=0;
-void *node=M2C_FIELD(list,void **,0);
 void *next;
+node=M2C_FIELD(list,void **,0);
 while(node) {
 if((u32)node<range[0]) prev=node;
 else {
 if((u32)node==range[1]) {
-void *n;
-void *p;
 block.end=(u32)node+M2C_FIELD(node,u32 *,4)+16;
 p=M2C_FIELD(node,void **,8);
 n=M2C_FIELD(node,void **,12);
@@ -4014,12 +4015,14 @@ void __OSCacheInit(void) {
         PPCMtl2cr(PPCMfl2cr() & 0x7FFFFFFF);
         __sync();
         PPCMtl2cr(PPCMfl2cr() | 0x00200000);
-        if (PPCMfl2cr() & 1) {
+        if (!(PPCMfl2cr() & 1)) {
+            PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
+        } else {
             DBPrintf(msg);
             while (PPCMfl2cr() & 1) {
             }
-            PPCMtmsr(msr);
         }
+        PPCMtmsr(msr);
         PPCMtl2cr((PPCMfl2cr() | 0x80000000) & 0xFFDFFFFF);
         DBPrintf(msg + 0x1EC);
     }
@@ -4076,18 +4079,18 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- OSPanicMessages *messages = (OSPanicMessages*)lbl_804282F0;
+ char *messages = lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(messages->location,file,line);
- OSReport(messages->heading);
+ OSReport(messages,file,line);
+ OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
  while(frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16) {
- OSReport(messages->frame,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
+ OSReport(messages+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
  frame=M2C_FIELD(frame,void**,0);
  }
  PPCHalt();
@@ -4967,16 +4970,16 @@ s32 __OSSyncSram(void);
 M2C_UNK OSDisableInterrupts(void);
 void LCDisable(void);
 void OSCancelThread(void*);
-s32 recalibrate,enabled;
-OSShutdownFunctionInfo *info;
 s32 err;
+OSShutdownFunctionInfo *info;
+s32 enabled,recalibrate;
 u32 priority;
 void *thread,*next;
 if((u32)(arg0-5)<=1 || arg0==0) recalibrate=0;else recalibrate=1;
 __OSStopAudioSystem();
 if(!recalibrate) enabled=__PADDisableRecalibration(1);
 do {
-err=0;priority=0;
+priority=0;err=0;
 for(info=ShutdownFunctionQueue_80570770.head;info;info=info->next) {
 if(err && priority!=info->priority) break;
 err |= !info->func(0,arg0);
@@ -4988,8 +4991,8 @@ while(!__OSSyncSram()) {}
 OSDisableInterrupts();
 {
 OSShutdownFunctionInfo *info2;
-s32 err2=0;
 u32 priority2=0;
+s32 err2=0;
 for(info2=ShutdownFunctionQueue_80570770.head;info2;info2=info2->next) {
 if(err2 && priority2!=info2->priority) break;
 err2 |= !info2->func(1,arg0);
@@ -6948,13 +6951,15 @@ SCControl *ctrl=(SCControl *)Control_804EF140;
 u8 status;
 void (*callback)(s32)=OpenCallbackFromReload;
 u32 index;
-again:
+for (;;) {
 index=ctrl->unk15A+1;
 ctrl->unk15A=index;
 if((u8)index < 2) {
 ctrl->unk159=0;
 if (NANDPrivateOpenAsync((s32)ctrl->unk164[(u8)index],(s32)ctrl->unk8,1,(s32)callback,ctrl->unk94)==0) return;
-goto again;
+continue;
+}
+break;
 }
 if (ctrl->unk160 == 0) { status=3; } else {
 buf=(u8 *)ctrl->unk16C[0];
