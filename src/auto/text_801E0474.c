@@ -1748,6 +1748,8 @@ void fn_801EB190(void *arg0) {
     } while (i < 3);
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_801EB238(void *arg0) {
     extern s32 lbl_803C5C98[];
     s32 fn_801F50DC(s32);
@@ -1771,8 +1773,7 @@ void fn_801EB238(void *arg0) {
         fn_801E64AC(arg0);
     }
 }
-
-#pragma use_lmw_stmw reset
+#pragma pop
 
 void fn_801EB34C(void *arg0) {
     M2C_UNK fn_801EC764(void *, s32);
