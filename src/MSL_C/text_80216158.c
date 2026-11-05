@@ -626,14 +626,14 @@ void fn_80217094(decimal *dst, f64 x) {
 }
 
 void fn_802171F8(void *f, f64 x, decimal *d) {
- s16 digits = M2C_FIELD(f, s16 *, 2);
  int i;
+ s16 digits = M2C_FIELD(f, s16 *, 2);
  fn_80217094(d, x);
  if (d->sig.text[0] > 9) return;
  if (digits > 36) digits = 36;
  __rounddec(d, digits);
  while (d->sig.length < digits) d->sig.text[d->sig.length++] = 0;
- d->exp -= d->sig.length - 1;
+ d->exp -= (s16)(d->sig.length - 1);
  for (i = 0; i < d->sig.length; i++) d->sig.text[i] += '0';
 }
 
@@ -756,12 +756,13 @@ s32 fn_80218168(MslFile *file) {
 #pragma dont_inline on
 s32 _fseek(MslFile *file,u32 offset,s32 whence) {
  extern s32 lbl_80570068;
+ u32 start;
  if(file->file_kind!=1 || file->error){lbl_80570068=40;return -1;}
  if(file->io_state==1 && __flush_buffer(file,0)!=0){file->error=1;file->buffer_len=0;lbl_80570068=40;return -1;}
  if(whence==1){whence=0;offset+=fn_802180C0(file);}
  if(whence!=2 && file->io_mode!=3 && (u32)(file->io_state-2)<=1){
- if(offset>=(u32)file->position || offset<(u32)file->buffer_pos)file->io_state=0;
- else {file->buffer_ptr=file->buffer+(offset-file->buffer_pos);file->buffer_len=file->position-offset;file->io_state=2;}
+ if(offset>=(u32)file->position || offset<(start=(u32)file->buffer_pos))file->io_state=0;
+ else {file->buffer_ptr=file->buffer+(offset-start);file->buffer_len=file->position-offset;file->io_state=2;}
  }else file->io_state=0;
  if(file->io_state==0){
  s32 (*seek)(u32,u32*,s32,void*)=M2C_FIELD(file,s32 (**)(u32,u32*,s32,void*),0x38);
