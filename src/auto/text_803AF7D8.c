@@ -816,14 +816,14 @@ extern "C" void fn_803B1190(void *arg0) {
 extern "C" s32 fn_803B126C(s32 arg0, s32 arg1) {
 extern const char lbl_803DBEC0[];
 u32 flags=M2C_FIELD(arg0,u32*,4);
-u32 count,i;
+u32 count,i; char *p;
 if(flags&0x40000000) return 0;
 if(!(flags&0x20000000)) return 0;
 if(!arg1) return 0;
 count=M2C_FIELD(arg0,u32*,0x14);
-for(i=0;i<count;i++) if(M2C_FIELD(arg0,s32*,0x18+i*4)==arg1) {fn_80379EB8(lbl_803DBEC0+0xA6); return 1;}
-for(i=0;i<count;i++) if(!M2C_FIELD(arg0,s32*,0x18+i*4)) {
-M2C_FIELD(arg0,s32*,0x18+i*4)=arg1;
+for(i=0,p=(char*)arg0;i<count;i++,p+=4) if(M2C_FIELD(p,u32*,0x18)==(u32)arg1) {fn_80379EB8(lbl_803DBEC0+0xA6); return 1;}
+for(i=0,p=(char*)arg0;i<count;i++,p+=4) if(!M2C_FIELD(p,s32*,0x18)) {
+M2C_FIELD((char*)arg0+i*4,s32*,0x18)=arg1;
 fn_803B00DC((void*)arg1,M2C_FIELD(arg0,s32*,0x58));
 M2C_FIELD(arg0,s32*,0x58)++; return 1;
 }
@@ -1196,7 +1196,7 @@ void fn_803B26D4(FlagObj *arg0) {
     s32 fn_80253370(s32);
     void fn_803AFD60(void *);
     M2C_UNK fn_803B2CF8(void *);
-    M2C_UNK fn_803B2ED4(void *);
+    void fn_803B2ED4(void *);
     s32 state;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
