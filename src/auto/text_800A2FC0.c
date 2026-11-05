@@ -25,6 +25,12 @@ struct VSlot10Arg {
 };
 #pragma cplusplus reset
 struct Unk803ED228 { s32 a, b, c; };
+static inline void Mtx44_Ortho2D(f32 *m, f32 sx, f32 sy, f32 tx, f32 ty, f32 zero, f32 one, f32 z) {
+    m[0] = sx; m[1] = zero; m[2] = zero; m[3] = zero;
+    m[4] = zero; m[5] = sy; m[6] = zero; m[7] = zero;
+    m[8] = tx; m[10] = zero; m[9] = ty; m[11] = one;
+    m[12] = zero; m[13] = zero; m[14] = z; m[15] = zero;
+}
 void *fn_800D85C8(void *, s32);
 typedef struct Transform7230 {
 u8 pad[0x44];
