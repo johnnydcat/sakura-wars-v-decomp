@@ -428,10 +428,13 @@ void fn_802A25E0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 9) = 0;
 }
 
-void fn_802A2600(void *arg0) {
+#pragma push
+#pragma auto_inline off
+u32 fn_802A2600(void *arg0) {
     s32 fn_802A3630();
-    fn_802A3630(M2C_FIELD(arg0, s32 *, 4));
+    return fn_802A3630(M2C_FIELD(arg0, s32 *, 4));
 }
+#pragma pop
 
 void fn_802A2610(void *arg0) {
     s32 fn_802A3670(const void *);
