@@ -2224,8 +2224,10 @@ f32 unk8;
 u16 unk6;
 Unk8000F39C *dest;
 u16 unk4;
+s32 *base;
 u32 unk0;
-dest=(Unk8000F39C*)lbl_8043B210;
+base=lbl_8043B210;
+dest=(Unk8000F39C*)base;
 unk0=M2C_FIELD(arg0,u32*,0);
 unk4=M2C_FIELD(arg0,u16*,4);
 unk6=M2C_FIELD(arg0,u16*,6);
@@ -2247,7 +2249,7 @@ unk50=M2C_FIELD(arg0,u32*,80);
 unk54=M2C_FIELD(arg0,u32*,84);
 unk58=M2C_FIELD(arg0,u32*,88);
 unk5C=M2C_FIELD(arg0,u32*,92);
-M2C_FIELD(lbl_8043B210,u32*,0)=unk0;
+*base=unk0;
 dest->unk4=unk4;
 dest->unk6=unk6;
 dest->unk8=unk8;
@@ -22430,6 +22432,30 @@ void fn_80064F38(void *arg0) {
         M2C_FIELD(temp_r4, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x1C) + M2C_FIELD(temp_r4, s32 *, 0xC));
     }
 }
+
+#pragma cplusplus on
+extern "C" void *fn_80064FA0(void *arg0,void *arg1,s32 arg2,const u8 *arg3,const u8 *arg4,s32 arg5,f32 farg0,f32 farg1,f32 farg2,f32 farg3) {
+ extern u8 lbl_803E72F0[];
+ Unk80064A44 *self=(Unk80064A44*)arg0;
+ Unk80064A44Value t0,t1,t2,t3,c1,c2;
+ fn_800647E0(arg0,(s32)arg1,arg2,(s32)arg3,(char*)arg4,arg5);
+ M2C_FIELD(&t0,f32*,0)=farg0; t0.type=2;
+ M2C_FIELD(arg0,void**,0x10)=lbl_803E72F0;
+ M2C_FIELD(arg0,u32*,0)=0x47464447;
+ self->lower=t0;
+ c1=self->current;
+ ((VTask*)arg0)->v14(&c1);
+ M2C_FIELD(&t1,f32*,0)=farg1; t1.type=2;
+ self->upper=t1;
+ c2=self->current;
+ ((VTask*)arg0)->v14(&c2);
+ M2C_FIELD(&t2,f32*,0)=farg2; t2.type=2;
+ ((VTask*)arg0)->v14(&t2);
+ M2C_FIELD(&t3,f32*,0)=farg3; t3.type=2;
+ *(Unk80064A44Value*)&self->unkD4=t3;
+ return arg0;
+}
+#pragma cplusplus reset
 
 void *fn_80065304(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8006540C(void *);
