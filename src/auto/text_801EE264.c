@@ -1,5 +1,6 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
+static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 extern u8 lbl_803C6C70[];
 extern u8 lbl_803C6C84[];
