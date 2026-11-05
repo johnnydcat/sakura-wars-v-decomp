@@ -2897,6 +2897,7 @@ fn_8031A280(M2C_FIELD((u8 *)arg0+arg1*4,s32 **,0x2AC));
 #pragma dont_inline reset
 }
 
+#pragma dont_inline reset
 #pragma global_optimizer off
 void fn_8031F500(void *arg0) {
 void fn_803139F0(s32,s32,s32);
@@ -3013,7 +3014,6 @@ void fn_8031F850(s32 arg0, s32 arg1) {
 }
 
 #pragma dont_inline off
-#pragma global_optimizer off
 void fn_803238E0(void *arg0) {
  extern const s32 lbl_803D80B0[];
  extern const s32 lbl_803D8110[];
@@ -3046,7 +3046,6 @@ void fn_803238E0(void *arg0) {
  }
  }
 }
-#pragma global_optimizer reset
 s32 fn_80323B50(void *arg0, void *arg1) {
     s32 fn_8021C530(void *, s32);
     extern s32 lbl_80422FF8[];
