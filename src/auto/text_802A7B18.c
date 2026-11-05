@@ -11,6 +11,7 @@ typedef struct {
  f32 start, end;
  s32 duration, elapsed;
 } SoundRamp;
+typedef struct { u8 pad[0xE30]; SoundRamp ramps[4][2]; } SoundRamps;
 static inline f32 SoundRampValue(SoundRamp *r) {
  if(r->elapsed>=r->duration) return r->end;
  return r->start + ((f32)r->elapsed * (r->end-r->start))/(f32)r->duration;
@@ -560,28 +561,26 @@ s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     u8 *q;
     char *b;
 
-    if (!M2C_FIELD(arg0, s32 *, 4)) {
+    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
         return 0;
     }
     b = M2C_FIELD(arg0, char **, 8) + 8;
-    if (*fn_802AFB70(*(u8 *)b, M2C_FIELD(b, s32 *, 4), b) != 2) {
-        return 1;
+    if (*fn_802AFB70(*(u8 *)b, M2C_FIELD(b, s32 *, 4), b) == 2) {
+        p = fn_802AFB70(M2C_FIELD(arg0, u8 **, 8)[0x18], M2C_FIELD(M2C_FIELD(arg0, char **, 8), s32 *, 0x1C), M2C_FIELD(arg0, char **, 8) + 8);
+        if (arg3 < *p) {
+            p += arg3 * 8;
+            q = fn_802AFB70(p[4], M2C_FIELD(p, s32 *, 8), M2C_FIELD(arg0, char **, 8) + 8);
+            q = fn_802AFB70(q[0], M2C_FIELD(q, s32 *, 4), M2C_FIELD(arg0, char **, 8) + 8);
+            *(Blk32 *)arg1 = *(Blk32 *)q;
+            M2C_FIELD(arg1, u16 *, 0x20) = M2C_FIELD(q, u16 *, 0x20);
+            M2C_FIELD(arg1, u16 *, 0x22) = M2C_FIELD(q, u16 *, 0x22);
+            M2C_FIELD(arg1, u16 *, 0x24) = M2C_FIELD(q, u16 *, 0x24);
+            M2C_FIELD(arg1, u16 *, 0x26) = M2C_FIELD(q, u16 *, 0x26);
+            arg2[0] = M2C_FIELD(q, u16 *, 0x28);
+            arg2[1] = M2C_FIELD(q, u16 *, 0x2A);
+            arg2[2] = M2C_FIELD(q, u16 *, 0x2C);
+        }
     }
-    p = fn_802AFB70(M2C_FIELD(arg0, u8 **, 8)[0x18], M2C_FIELD(M2C_FIELD(arg0, char **, 8), s32 *, 0x1C), M2C_FIELD(arg0, char **, 8) + 8);
-    if (arg3 >= *p) {
-        return 1;
-    }
-    p += arg3 * 8;
-    q = fn_802AFB70(p[4], M2C_FIELD(p, s32 *, 8), M2C_FIELD(arg0, char **, 8) + 8);
-    q = fn_802AFB70(q[0], M2C_FIELD(q, s32 *, 4), M2C_FIELD(arg0, char **, 8) + 8);
-    *(Blk32 *)arg1 = *(Blk32 *)q;
-    M2C_FIELD(arg1, u16 *, 0x20) = M2C_FIELD(q, u16 *, 0x20);
-    M2C_FIELD(arg1, u16 *, 0x22) = M2C_FIELD(q, u16 *, 0x22);
-    M2C_FIELD(arg1, u16 *, 0x24) = M2C_FIELD(q, u16 *, 0x24);
-    M2C_FIELD(arg1, u16 *, 0x26) = M2C_FIELD(q, u16 *, 0x26);
-    arg2[0] = M2C_FIELD(q, u16 *, 0x28);
-    arg2[1] = M2C_FIELD(q, u16 *, 0x2A);
-    arg2[2] = M2C_FIELD(q, u16 *, 0x2C);
     return 1;
 }
 #pragma cplusplus reset
@@ -1240,11 +1239,10 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_802AB870(void *arg0) {
  M2C_UNK fn_80298A90(void *);
  extern const f32 lbl_80575170, lbl_80575174;
- s32 i;
+ s32 i,j;
  fn_80298A90(arg0);
  for(i=0;i<4;i++) {
- SoundRampInit((SoundRamp *)((char *)arg0+0xE30),lbl_80575170,lbl_80575174);
- SoundRampInit((SoundRamp *)((char *)arg0+0xE40),lbl_80575170,lbl_80575174);
+ for(j=0;j<2;j++) SoundRampInit((SoundRamp *)((char *)arg0+0xE30+j*16),lbl_80575170,lbl_80575174);
  arg0=(char *)arg0+0x20;
  }
 }
