@@ -931,8 +931,8 @@ s32 __ios_Ipc2(void *arg0, s32 arg1) {
                             --__mailboxAck_8056F810;
                         }
                         IPCWriteReg(0, (u32) req + 0x80000000);
-                        __responses_804E7FC0[0] += 1;
                         __responses_804E7FC0[2] = (__responses_804E7FC0[2] + 1) & 15;
+                        __responses_804E7FC0[0] += 1;
                         --__mailboxAck_8056F810;
                         IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 1);
                     }
@@ -4262,13 +4262,12 @@ s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
 void OSReport(const char *, ...);
 u32 path;
-void *work=arg1;
 if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)work+0xB0,(void*)fn_80348F90,arg1);
+arg0=fn_8030FE40((void*)path,&M2C_FIELD(arg1,u32 *,0xAC),&M2C_FIELD(arg1,u32 *,0xB0),(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
