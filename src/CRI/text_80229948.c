@@ -6706,8 +6706,8 @@ M2C_UNK fn_80248B08(void *arg0, s32 arg1) {
     void fn_8035D760(s32, s32);
     void fn_8035D980(s32, u16 *);
     extern const u8 lbl_803CE2E0[];
-    s16 buf[7];
     void *p;
+    s16 buf[7];
     s32 i;
 
     if (arg0 != NULL) {
@@ -14369,6 +14369,30 @@ u64 fn_8028111C(void *arg0) {
     return (u64)((s32)M2C_FIELD(lbl_80477270, s32 *, 0x19C) * (s32)M2C_FIELD(lbl_80477270, s32 *, 0x1AC));
 }
 
+static inline u64 GetTime802811F4(void *arg0) {
+s32 fn_802868B4(void);
+u64 fn_802868E4(void);
+u64 fn_80286870(void);
+extern u64 lbl_8048A000;
+extern u8 lbl_80477270[804];
+s32 sp8;
+s32 spC;
+void (*cb)(s32,s32 *,s32 *);
+if(fn_802868B4()==0) {
+lbl_8048A000=fn_802868E4();
+return fn_80286870();
+}
+if(arg0 && M2C_FIELD(arg0,s32 *,0x54)!=0) {
+cb=M2C_FIELD(arg0,void (**)(s32,s32 *,s32 *),0x107C);
+if(cb) {
+cb(M2C_FIELD(arg0,s32 *,0x1090),&sp8,&spC);
+lbl_8048A000=(u64)spC;
+return (u64)sp8;
+}
+}
+lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
+return (u64)(M2C_FIELD(lbl_80477270,s32 *,0x19C)*M2C_FIELD(lbl_80477270,s32 *,0x1AC));
+}
 static inline u64 GetFallbackTime802811F4(void) {
 extern u64 lbl_8048A000;
 extern u8 lbl_80477270[804];
