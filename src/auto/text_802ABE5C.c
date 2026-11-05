@@ -941,7 +941,7 @@ void fn_802AD8E0(void *arg0,s32 arg1,volatile void *arg2){
 void fn_802AD930(void *arg0, s32 arg1) {
     M2C_UNK fn_80295380(s32, s32);
     void *fn_802AF000();
-    void fn_802AF530(void *, void *);
+    void fn_802AF530();
     void *p;
     void *q;
     s32 j;
@@ -1427,6 +1427,8 @@ void fn_802AF4C0(void *arg0) {
     OSRestoreInterrupts(level);
 }
 
+#pragma push
+#pragma opt_loop_invariants off
 void fn_802AF530(void *self, void *other) {
     typedef struct Link {
         struct Link *next;
@@ -1476,7 +1478,7 @@ void fn_802AF530(void *self, void *other) {
     }
     OSRestoreInterrupts(outer);
 }
-
+#pragma pop
 void fn_802AF640(void *arg0, u32 arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
