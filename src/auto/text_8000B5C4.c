@@ -21551,6 +21551,46 @@ void fn_8005021C(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x44) = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
 }
 
+void fn_800502AC(void *arg0) {
+    f32 fn_80022DB8(void *, u32);
+    void *obj;
+    void (*cb)(s32, s32, s32, f32);
+    f32 a, b, c, val;
+    u32 flags;
+
+    flags = M2C_FIELD(arg0, u32 *, 0);
+    if ((flags & 0x40000000) || (flags & 0x08000000)) {
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x30) < -1) {
+        return;
+    }
+    obj = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void ***, 0x2C), void ***, 4), void ***, 4)[M2C_FIELD(arg0, s32 *, 0x34)], void **, 4);
+    val = fn_80022DB8(arg0, ABDA_SWAP32(M2C_FIELD(obj, u32 *, 0xC)));
+    M2C_FIELD(arg0, f32 *, 0x40) = val;
+    if (M2C_FIELD(arg0, f32 *, 0x44) <= M2C_FIELD(arg0, f32 *, 0x3C)
+        && val >= M2C_FIELD(arg0, f32 *, 0x3C)) {
+        cb = M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void **, 0x74);
+        if (cb != NULL) {
+            a = ReadSwapF32(&M2C_FIELD(obj, f32 *, 8));
+            b = ReadSwapF32(&M2C_FIELD(obj, f32 *, 4));
+            c = ReadSwapF32(&M2C_FIELD(obj, f32 *, 0));
+            cb(3, (s32) b, (s32) a, c);
+        }
+        if (++M2C_FIELD(arg0, s32 *, 0x34) >= M2C_FIELD(arg0, u32 *, 0x38)) {
+            if (M2C_FIELD(arg0, s32 *, 0x30) != -1) {
+                if (--M2C_FIELD(arg0, s32 *, 0x30) < 0) {
+                    M2C_FIELD(arg0, u32 *, 0) |= 0x08000000;
+                }
+            }
+            M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        }
+        obj = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void ***, 0x2C), void ***, 4), void ***, 4)[M2C_FIELD(arg0, s32 *, 0x34)], void **, 4);
+        M2C_FIELD(arg0, f32 *, 0x3C) += ReadSwapF32(&M2C_FIELD(obj, f32 *, 0));
+        M2C_FIELD(arg0, f32 *, 0x44) = M2C_FIELD(arg0, f32 *, 0x40);
+    }
+}
+
 void *fn_80050468(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 fn_8037D2CC(s32, s32, s32);
     extern s32 lbl_8056FDA0;
@@ -25162,7 +25202,7 @@ s32 fn_8005EAE4(void) {
 
 void fn_8005EAEC(void *arg0, void *arg1) {
     void fn_8005EB34(void *, void *);
-    M2C_UNK fn_8005EDB0(void *, void *);
+    void fn_8005EDB0(void *, void *);
     M2C_UNK fn_8005EF70(void *, void *);
     extern s32 lbl_805709A0;
     u32 raw;
