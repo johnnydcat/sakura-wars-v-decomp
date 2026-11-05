@@ -96,6 +96,15 @@ typedef struct {
 } MsgHook;
 extern u8 lbl_80460E58[];
 extern MsgHook lbl_80460F58[];
+typedef struct Unk8026F320Slot {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+} Unk8026F320Slot;
 extern u8 lbl_8040B970[72];
 static inline s32 ctypeLower2(s32 c, u8 *table) {
     s32 out;
@@ -1546,11 +1555,12 @@ void fn_8022F2E8(s32 arg0) {
  fn_802371E4();
  if(p->unk8 && !p->unk4A) fn_8023E184(p->unk8);
  fn_802371DC();
- p->unk1=1; p->unk2=0; p->unk28=0;
+ p->unk1=1; p->unk28=p->unk2=0;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
  if((s32)p->unk1==2 && (s32)p->unk2==1) {
+ s32 state = p->unk4B;
  p->unk4C=1;
- if((s32)p->unk4B==1) p->unk4B=0;
+ if(state==1) p->unk4B=0;
  } else p->unk1=1;
  fn_802371E0(); fn_802371E8();
  for (;;) { if((s32)p->unk1==1 && p->unk28==0) break; fn_8022CC3C(); }
@@ -12741,7 +12751,9 @@ if(fn_8027E748((s32)arg0,0x47)==1) {
 delta=M2C_FIELD(arg0,s32 *,0x1044)-M2C_FIELD(arg0,s32 *,0x1070);
 divisor=M2C_FIELD(lbl_80477270,s32 *,0x1A8);
 } else {
-delta=M2C_FIELD(arg0,s32 *,0x1084)-M2C_FIELD(arg0,s32 *,0x1070);
+s32 end = M2C_FIELD(arg0,s32 *,0x1084);
+s32 start = M2C_FIELD(arg0,s32 *,0x1070);
+delta=end-start;
 divisor=M2C_FIELD(arg0,s32 *,0x1088);
 }
 result=limit < delta/divisor;
