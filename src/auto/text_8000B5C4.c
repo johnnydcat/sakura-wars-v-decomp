@@ -20609,7 +20609,6 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     }
     return 1;
 }
-#pragma opt_common_subs reset
 
 f32 fn_80063374(void *arg0, void *arg1, void *arg2) {
     Vec4_80048EF0 in;
