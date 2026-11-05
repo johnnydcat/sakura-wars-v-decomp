@@ -178,7 +178,7 @@ struct VLookup {
 };
 struct VNode {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v04(); virtual void v05(s32); virtual void v06(); virtual void v07(void *);
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(s32); virtual void v19();
@@ -966,6 +966,28 @@ extern "C" void fn_80319030(VLookup *arg0, s32 arg1) {
             e[1]->v20(arg1);
         }
     }
+}
+
+s32 fn_80319100(void *arg0,f32 x,f32 y) {
+ void fn_80346090(void *,void *);
+ void fn_80346510(void *,void *,void *);
+ void fn_8032A580(void *,void *,s32);
+ extern const f32 lbl_803D8050[4];
+ f32 matrix[12];
+ f32 point[3];
+ f32 rect[4];
+ f32 input[3];
+ s32 item;
+ void *obj=M2C_FIELD(arg0,void**,0x28);
+ if(obj==NULL) return 0;
+ item=CallSlot18(obj);
+ if(item==0) return 0;
+ fn_80346090((u8*)M2C_FIELD(arg0,void**,0x2C)+0x84,matrix);
+ input[0]=x;input[1]=y;input[2]=lbl_803D8050[0];
+ fn_80346510(matrix,input,point);
+ fn_8032A580(rect,M2C_FIELD(arg0,void**,0x2C),item);
+ if(rect[0]<=point[0] && point[0]<=rect[2] && rect[3]<=point[1] && point[1]<=rect[1]) return 1;
+ return 0;
 }
 
 #pragma cplusplus reset
