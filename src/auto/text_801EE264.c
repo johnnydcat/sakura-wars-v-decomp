@@ -1827,6 +1827,7 @@ if(temp_r0<0) fn_801F4F70(arg0,9,0);
 }
 }
 
+#pragma global_optimizer off
 #pragma dont_inline on
 void fn_801F56C8(void *arg0) {
  M2C_UNK fn_8000CD34(M2C_UNK,M2C_UNK,M2C_UNK);
@@ -1865,7 +1866,6 @@ void fn_801F56C8(void *arg0) {
  M2C_FIELD(arg0,f32*,0xD0)=M2C_FIELD(arg0,f32*,0xD4);fn_801F5328(arg0,0);
  }
 }
-
 void fn_801F5FDC(void *arg0) {
 #pragma global_optimizer reset
     extern void *lbl_8043B948[4];
