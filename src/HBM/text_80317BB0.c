@@ -1,10 +1,7 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 extern const f32 lbl_803D80A8[];
-static inline void *GetHBMController(s32 channel) {
- extern void *lbl_804E7338[];
- return lbl_804E7338[channel];
-}
+
 extern s32 lbl_80422EA0[28];
 typedef struct HBMSource8031 {
     u8 pad0[0x10];
