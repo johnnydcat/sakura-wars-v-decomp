@@ -1721,7 +1721,6 @@ void fn_80187508(s32 arg0, s32 arg1) {
 #pragma dont_inline off
 
 void fn_8018754C(s32 arg0) {
-    M2C_UNK fn_80186CA0(s32);
     fn_801869F4((void *) arg0);
     fn_80186CA0(arg0);
 }
@@ -2638,8 +2637,8 @@ void fn_8018D7CC(void *arg0) {
     f32 fn_8039E128(s32);
     extern void *lbl_8056FF88;
     extern const f32 lbl_805733AC,lbl_805733B0;
+    register void *self;
     register void *selected;
-    void *self;
     void *b;
     void *a;
     void *obj;
@@ -7189,6 +7188,7 @@ extern "C" s32 fn_801A1DEC(void) {
     extern void *lbl_8056FF88;
     s32 fn_801CC084(s32);
     s32 fn_801C128C(void *);
+    void *game;
     BOOL busy;
     BOOL check;
     void *p;
@@ -7197,11 +7197,12 @@ extern "C" s32 fn_801A1DEC(void) {
     void *actor;
     s32 inRange;
 
-    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 0) {
+    game = lbl_8056FFBC;
+    if (M2C_FIELD(game, s32 *, 0x10) != 0) {
         return 0;
     }
     busy = FALSE;
-    if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
+    if (M2C_FIELD(game, s32 *, 4) != 0 || M2C_FIELD(game, s32 *, 8) != 0) {
         busy = TRUE;
     }
     if (busy) {
@@ -7227,7 +7228,7 @@ extern "C" s32 fn_801A1DEC(void) {
     if (inRange != 0) {
         return 0;
     }
-    actor = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    actor = M2C_FIELD(game, void **, 0x68);
     if (actor == NULL) {
         return 0;
     }
@@ -8756,6 +8757,44 @@ adjust=rem ? rem : step;
 if((s16)(count+(step-adjust))<limit) return 0;
 return 1;
 }
+
+s32 fn_801A7B10(void *arg0, s32 arg1, s32 arg2) {
+    s32 fn_801C0B18(const void *);
+    extern void *lbl_8056FFBC;
+    s16 step;
+
+    if (arg2 != 0) {
+        if (!(M2C_FIELD(arg0, u32 *, 0xA8) & 1)) {
+            return 0;
+        }
+        if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 0) {
+            return 0;
+        }
+    }
+    if (!(M2C_FIELD(arg0, u32 *, 0x60) & 4)) {
+        return 0;
+    }
+    if (fn_801C0B18(arg0) == 0) {
+        return 0;
+    }
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) == arg0) {
+        if (M2C_FIELD(arg0, u32 *, 0xA4) & 1) {
+            return 0;
+        }
+        step = M2C_FIELD(arg0, s16 *, 0x7E);
+        if (RoundUpDiv(M2C_FIELD(arg0, s16 *, 0x7A), step) <= 0) {
+            return 0;
+        }
+        if (M2C_FIELD(arg0, s16 *, 0x74) < M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), s16 *, 0x250)) {
+            return 0;
+        }
+        if (arg1 != 0 && RoundUpDiv(M2C_FIELD(arg0, s16 *, 0x7C), step) <= 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 #pragma pop
 
 #pragma cplusplus on
