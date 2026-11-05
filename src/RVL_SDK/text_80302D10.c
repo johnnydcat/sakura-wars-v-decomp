@@ -41,6 +41,11 @@ static inline u32 DVDLayoutOffset(u32 offset) { return offset >> __DVDLayoutForm
 typedef union GXWritePipe { u8 byte; u32 word; } GXWritePipe;
 typedef struct GXTexRegs { u32 mode0, mode1, image0, image3, user, format, tlut; u16 load; u8 type, flags; } GXTexRegs;
 typedef struct GXTexRegionRegs { u32 image1, image2; } GXTexRegionRegs;
+static inline u32 GXStageCoord(void *orders, u32 stage) {
+u32 offset=__rlwinm(stage,1,0,29);
+if(stage&1) return (M2C_FIELD(orders,u32*,offset)>>15)&7;
+return (M2C_FIELD(orders,u32*,offset)>>3)&7;
+}
 static inline s32 GXHasDirtyState(void *gx) { return M2C_FIELD(gx,s32*,0x5FC); }
 static inline void GXFlushPrimitive(void *gx) {
     extern void *__GXData;
@@ -896,8 +901,8 @@ lbl_80570534=(u32)fn_803046D0;
 if(M2C_FIELD(bootInfo_80570528,u32*,0x3C)<lbl_804E5D00[2])
 OSPanic(lbl_8056F764,0x442,lbl_80420378);
 fn_8030C880(0);
-size=((lbl_804E5D00[2] << (~__DVDLayoutFormat & 2))+31)&~31;
 position=lbl_804E5D00[1]>>__DVDLayoutFormat;
+size=((lbl_804E5D00[2] << (~__DVDLayoutFormat & 2))+31)&~31;
 level=OSDisableInterrupts();
 if(lbl_805704A0>=5) lbl_805704A0=0;
 info=__ErrorInfo;
@@ -2579,6 +2584,52 @@ s32 fn_8030BA40(s32 arg0) {
     extern s32 lbl_80570568;
     lbl_80570568 = arg0;
     return 1;
+}
+
+s32 fn_8030BA50(void *arg0) {
+extern char lbl_804210D0[];
+extern DVDAsyncRequest lbl_804E6160[4];
+extern s32 lbl_8056F780, lbl_8057055C, lbl_80570560, lbl_80570568;
+extern u8 *lbl_80570574;
+extern u8 lbl_80570558;
+M2C_UNK OSReport(const void *, ...);
+s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
+DVDAsyncRequest *entry;
+s32 offset, index;
+DVDAsyncRequest *block;
+s32 result, next;
+char *messages=lbl_804210D0;
+index=lbl_80570560;
+lbl_80570558=1;
+offset=index<<5;
+entry=(DVDAsyncRequest *)((u8 *)lbl_804E6160+offset);
+if((u32)(entry->busy!=0)==1) {
+OSReport(messages+0x240,index);
+OSReport(messages+0x278);
+while(1) {}
+}
+if(entry->magic!=0xFEEBDAED) {
+OSReport(messages+0x2A8);
+while(1) {}
+}
+*(s32 *)((u32)lbl_804E6160+offset)=(s32)arg0;
+entry->active=1;
+entry->busy=1;
+lbl_80570560=index+1;
+if(lbl_80570560>=4) lbl_80570560=0;
+block=&lbl_804E6160[index];
+next=lbl_8057055C+1;
+lbl_8057055C=next;
+if(next>=4) { next=0; lbl_8057055C=0; }
+lbl_80570574[next<<5]=0x8A;
+M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=lbl_80570568;
+result=IOS_IoctlAsync(lbl_8056F780,0x8A,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x20,0,0,(M2C_UNK*)fn_8030A350,block);
+if(result!=0) {
+OSReport(messages+0x860,result);
+block->busy=0;
+return 0;
+}
+return 1;
 }
 
 s32 fn_8030C3D0(void) {
