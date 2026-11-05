@@ -6735,15 +6735,12 @@ void __OSInitPlayTime(void) {
  }
  switch(ret) {
  case 0:
- switch(type) {
- case 0: break;
- case 1:
+ if(type==0) {} else if(type==1) {
  if(remain==0) OSPanic("OSPlayTime.c",0x2E1,"Expired");
  OSCreateAlarm(__OSExpireAlarm);
  OSSetAlarm(__OSExpireAlarm,PlayTimeTicks((u32)remain,20,(*(u32 *)0x800000F8>>2)),__OSPlayTimeAlarmExpired);
  __OSExpireTime=M2C_FIELD(__OSExpireAlarm,s64 *,8);
  OSReport("PlayTime: %d seconds left\n",remain);
- break;
  }
  break;
  case -1017: break;
@@ -8339,6 +8336,7 @@ void fn_8035C800(s32 *arg0, s32 *arg1, s16 *arg2) {
 
 extern s32 lbl_80570944, lbl_80570940, lbl_8057093C, lbl_80570938, lbl_80570934, lbl_80570930, lbl_8057092C, lbl_80570928, lbl_80570924, lbl_80570920, lbl_8057091C, lbl_80570918, lbl_80570914, lbl_80570910, lbl_8057090C, lbl_80570908, lbl_80570904, lbl_80570900, lbl_805708FC, lbl_805708F8;
 void fn_8035C870(void) {
+#pragma dont_inline on
     extern u8 lbl_804FB680[720];
     M2C_UNK DCFlushRange(void *, s32);
     fn_8035C790(&lbl_80570944, (s32*)(lbl_804FB680 + 0), (s16*)(lbl_804FB680 + 4));
