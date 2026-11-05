@@ -10,7 +10,7 @@ struct VObj {
 };
 struct ObjBase10 {
     u8 pad[0x10];
-    virtual void v08();
+    virtual void v08(s32);
     virtual void v0C();
     virtual void v10();
     virtual void v14();
