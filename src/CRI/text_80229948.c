@@ -1263,6 +1263,7 @@ s32 fn_8022BEFC(s32 arg0, s32 arg1, s32 arg2) {
     return var_r31;
 }
 
+#pragma global_optimizer off
 s32 fn_8022BF7C(void *arg0) {
  void fn_8022F2E8(s32); void fn_802371DC(void); void fn_802371E0(void);
  s32 fn_8022F108(void*); void fn_8022CC38(s32,s32);
@@ -1294,7 +1295,7 @@ s32 fn_8022BF7C(void *arg0) {
  lbl_8044ED58=index+1;
  return M2C_FIELD(arg0,s32*,0x10);
 }
-
+#pragma global_optimizer reset
 void fn_8022C3B4(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -20364,8 +20365,8 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     s32 fn_80272BE8(s32, s32);
     void fn_8027C910(void *, s32, s32);
     struct Copy44 { s32 w[11]; };
-    register u8 *src = (u8 *)arg0 + 0xE58;
-    register u8 *dst = (u8 *)arg0 + 0xE84;
+    struct Copy44 *src = (struct Copy44 *)((u8 *)arg0 + 0xE58);
+    struct Copy44 *dst = (struct Copy44 *)((u8 *)arg0 + 0xE84);
     s32 *state = M2C_FIELD(arg0, s32 **, 0x2068);
     s32 prev = *state;
     s32 t0;
@@ -20374,7 +20375,7 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     s32 err;
 
     if (M2C_FIELD(arg0, s32 *, 0xE7C) < M2C_FIELD(arg0, s32 *, 0xED4)) {
-        *(struct Copy44 *)dst = *(struct Copy44 *)src;
+        *dst = *src;
     }
     t0 = fn_80243920((void *)arg1, 0, 1);
     t1 = ((s32 (*)(s32, s32))fn_80257DA4)(prev, arg1);
@@ -26098,6 +26099,30 @@ void fn_80286FF4(void *arg0, s32 arg1) {
 
 void fn_80287000(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x70) = arg1;
+}
+
+void fn_80287008(void *arg0,void *arg1,void *arg2) {
+ s32 fn_80287828();
+ void fn_80287204(void *,void *,void *,s32);
+ void fn_802874A4(void *,s32 *,s32 *);
+ s32 fn_80287C20(s32,s32,s32);
+ s32 mode=M2C_FIELD(arg0,s32*,4); s32 kind;
+ if(mode==0) { s32 value=fn_80287828(arg1,lbl_803D2230+0xBA); mode=value; M2C_FIELD(arg0,s32*,4)=value; }
+ switch(mode) {
+ case 0x11:
+ if(M2C_FIELD(arg1,s32*,0x90)!=1) {fn_80287204(arg0,arg1,arg2,0);return;}
+ case 0x1001:
+ fn_80286B6C(arg0,arg1,0x15); fn_80287204(arg0,arg1,arg2,1); return;
+ case 0x21:
+ fn_80286B6C(arg0,arg1,1); fn_80287204(arg0,arg1,arg2,0);fn_802874A4(arg0,arg1,arg2);return;
+ case 0x31:
+ fn_80286B6C(arg0,arg1,2); fn_80287204(arg0,arg1,arg2,1);return;
+ case 0x51: case 0x61: case 0x41:
+ if(mode==0x51) kind=4; else if(mode==0x61) kind=5; else {kind=5;if(M2C_FIELD(arg1,s32*,0x94)==0x51)kind=4;}
+ fn_80286B6C(arg0,arg1,kind);fn_80287204(arg0,arg1,arg2,1);return;
+ case 0x101: fn_80287204(arg0,arg1,arg2,0);return;
+ default: fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0xC0));return;
+ }
 }
 
 s32 fn_80287C20(s32,s32,s32);
