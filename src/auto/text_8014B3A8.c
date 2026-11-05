@@ -1689,8 +1689,7 @@ s32 fn_801532E4(const struct { u8 pad[0x1B8]; void *items[0x63]; s32 index; } *a
 extern "C" void fn_8015334C(void *arg0,s32 arg1,s32 arg2,f32 farg0) {
 void fn_80153488(void*,s32);
 extern const f32 lbl_80572F68;
-f32 volume=lbl_80572F68;
-fn_801A1818(8,0,1,-1,volume);
+fn_801A1818(8,0,1,-1,lbl_80572F68);
 M2C_FIELD(arg0,s32*,0x48)=arg2;
 M2C_FIELD(arg0,s32*,0x4C)=arg1;
 M2C_FIELD(arg0,f32*,0x54)=farg0;
