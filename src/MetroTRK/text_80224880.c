@@ -1,6 +1,7 @@
 /* Functions from 0x80224880 to 0x80229948, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #include "stdarg.h"
+extern char lbl_8040C2D0[];
 typedef struct TRKRingBuffer { u8 *read, *write, *base; u32 size, used, free; s32 lock; } TRKRingBuffer;
 #pragma function_align 4
 #pragma push
