@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern const s16 lbl_803B77E0[4][2];
 typedef struct ConfigTable_8006633C { u32 words[84]; } ConfigTable_8006633C;
 extern const f32 lbl_80571590;
 extern const char lbl_803B7D90[256];
