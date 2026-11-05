@@ -3658,9 +3658,9 @@ void fn_8023C0A8(void *arg0) {
 M2C_UNK fn_8023C0FC(s32 arg0) {
     M2C_UNK fn_8023A534(s32);
     void *fn_8023A4D0(void *, s32);
-    u8 *p = (u8 *) arg0;
-    void *heap;
     s32 cur;
+    void *heap;
+    u8 *p = (u8 *) arg0;
 
     heap = M2C_FIELD(p, void **, 0x354);
     memset(p + 0x358, 0, 0x30);
@@ -6842,6 +6842,29 @@ void fn_8024CAB8(void *arg0) {
 
     fn_8027E758(M2C_FIELD(arg0, s32 *, 0x58), fn_8024CACC, arg0);
 }
+
+#pragma use_lmw_stmw on
+void fn_8024D19C(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
+s32 fn_802829DC(void *,s32,s32 *);
+s32 fn_80282D1C();
+s32 fn_80282EAC(void *,s32,s32 *);
+s32 fn_80282ED0(void *,s32,s32 *);
+s32 type, first, second;
+*arg1=0;
+*arg2=0;
+*arg3=0;
+*arg4=0;
+if(fn_802829DC(arg0,0xE0,&type)==1) {
+if(type!=1) return;
+if(fn_80282D1C(arg0,0xE0,&first,&second)==1) {
+*arg1=first;
+*arg2=second;
+if(fn_80282EAC(arg0,0xE0,&first)!=0) *arg3=first;
+if(fn_80282ED0(arg0,0xE0,&second)!=0) *arg4=second;
+}
+}
+}
+#pragma use_lmw_stmw reset
 
 void fn_8024D4BC(void *arg0, s32 arg1) {
     void fn_8026F6D0();
@@ -16484,4 +16507,4 @@ void fn_80293250(void) {
         M2C_FIELD(lbl_8057013C, s8 *, 0x22) = 0;
     }
 }
-typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
+
