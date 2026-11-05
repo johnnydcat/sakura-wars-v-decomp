@@ -4147,6 +4147,33 @@ void fn_80014B64(void) {
     fn_80014C50();
 }
 
+s32 fn_80014B68(void *arg0, s32 arg1, f32 farg0) {
+M2C_UNK fn_80014C50();
+void *fn_8037EEDC(void *, s32, u32);
+s32 off;
+u32 i;
+void *p;
+fn_80014C50(arg0);
+M2C_FIELD(arg0,s32 *,0x200)=1;
+M2C_FIELD(arg0,s32 *,0x204)=arg1;
+M2C_FIELD(arg0,f32 *,0x208)=farg0;
+p=(void *)fn_8000D7B8(0x18);
+M2C_FIELD(arg0,void **,0x20C)=p;
+if(p) {
+fn_8037EEDC(p,0,0x18);
+for(i=0,off=0;i<3;i++,off+=8) {
+*(s32 *)(M2C_FIELD(arg0,u8 **,0x20C)+off)=fn_8000D7B8(M2C_FIELD(arg0,s32 *,0x204)*16);
+if(!*(void **)(M2C_FIELD(arg0,u8 **,0x20C)+off)) goto fail;
+fn_8037EEDC(*(void **)(M2C_FIELD(arg0,u8 **,0x20C)+off),0,M2C_FIELD(arg0,s32 *,0x204)*16);
+}
+return 1;
+}
+fail:
+M2C_FIELD(arg0,u32 *,4)|=0x40000000;
+fn_80014C50(arg0);
+return 0;
+}
+
 #pragma push
 #pragma dont_inline on
 M2C_UNK fn_80014C50(void *arg0) {
@@ -6844,8 +6871,7 @@ void fn_80022864(void *arg0) {
             M2C_FIELD(M2C_FIELD(self, u8 **, 8) + offset, void **, 0) = (void *)zero;
         }
         for (j = 0, inner = 0; j < 8; j++, inner += 4) {
-            s32 index = inner + offset;
-            obj = M2C_FIELD(M2C_FIELD(self, u8 **, 8) + index, void **, 4);
+            obj = M2C_FIELD(M2C_FIELD(self, u8 **, 8) + (inner + offset), void **, 4);
             if (obj != NULL) {
                 CallVTask03(obj);
                 M2C_FIELD(M2C_FIELD(self, u8 **, 8) + inner + offset, void **, 4) = (void *)zero;
@@ -8059,6 +8085,7 @@ void fn_80029390(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 void fn_800293D0(void *arg0) {
  M2C_UNK fn_8035E844(s32,f32*);
  M2C_UNK fn_8035E898(s32,void*);
@@ -8086,7 +8113,7 @@ void fn_800293D0(void *arg0) {
  if(fn_80029930(arg0,&((Obj800293D0*)arg0)->unk40,lbl_803B7AF8,sp10)==0)
  fn_8039E9C0(&((Obj800293D0*)arg0)->unk40,&((Obj800293D0*)arg0)->unk40,0x8000);
 }
-
+#pragma global_optimizer reset
 s32 fn_80029930(void *arg0,void *arg1,void *arg2,void *arg3) {
 M2C_UNK fn_803A1018(); f32 fn_803A10FC(void *,void *);
 f32 fn_8039DF20(f32); M2C_UNK fn_8039E28C(); M2C_UNK fn_8039F828();
