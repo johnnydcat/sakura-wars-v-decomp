@@ -16774,30 +16774,4 @@ void fn_800EF3B8(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
-s32 fn_800AF76C(void *arg0,s32 *arg1) {
-s32 fn_800AFD60(void*,s32*);
-s32 fn_800AFEDC(void*,s32*);
-s32 fn_800B0058(void*,s32*);
-s32 fn_800B01D4(void*,s32*);
-s32 fn_800B035C(void*,s32*);
-s32 fn_800B04DC(void*,s32*);
-s32 *fn_800BE5A4(s32*);
-u32 a=arg1[1], b=arg1[2];
-s32 *p=(s32*)((u8*)arg1+((b<<24)|((b<<8)&0xff0000)|((b>>8)&0xff00)|(b>>24)));
-s32 *end=(s32*)((u8*)p+(((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000))));
-s32 result;
-while(p && p<end) {
-result=0;
-switch((u32)*p) {
-case 0x47334d44: result=fn_800AFD60(arg0,p); break;
-case 0x47334d54: result=fn_800AFEDC(arg0,p); break;
-case 0x47334d4f: result=fn_800B0058(arg0,p); break;
-case 0x47335458: result=fn_800B01D4(arg0,p); break;
-case 0x47334552: result=fn_800B035C(arg0,p); break;
-case 0x4733454e: result=fn_800B04DC(arg0,p); break;
-}
-if(!result) return 0;
-p=fn_800BE5A4(p);
-}
-return 1;
-}
+
