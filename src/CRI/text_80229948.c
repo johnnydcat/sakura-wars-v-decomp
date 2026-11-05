@@ -4568,19 +4568,16 @@ void fn_80241DB8(void *arg0) {
  void fn_8024992C(void *,s32,void *);
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
- u8 *p;
  u8 *message;
  fn_80244C90();
  if(!arg0) {
- p=lbl_803CDBF8+0x27;
- message=lbl_803CDBF8+0xc;
- fn_80249918(sp8,64,p);
+ message=(u8 *)((u32)lbl_803CDBF8+0xc);
+ fn_80249918(sp8,64,lbl_803CDBF8+0x27);
  fn_8024992C(sp8,64,message);
  fn_80244D04(sp8);
  } else if(!M2C_FIELD(arg0,s32 *,4)) {
- p=lbl_803CDBF8+0x53;
- message=lbl_803CDBF8+0x33;
- fn_80249918(sp48,64,p);
+ message=(u8 *)((u32)lbl_803CDBF8+0x33);
+ fn_80249918(sp48,64,lbl_803CDBF8+0x53);
  fn_8024992C(sp48,64,message);
  fn_80244D04(sp48);
  } else {
@@ -4938,6 +4935,7 @@ s32 fn_80243AC4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma dont_inline on
+#pragma opt_common_subs off
 s32 fn_80243D20(void *arg0) {
 M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
 void fn_80244D04(void *);
@@ -4964,6 +4962,7 @@ result=0;
 fn_80244CD8();
 return result;
 }
+#pragma opt_common_subs reset
 #pragma dont_inline reset
 
 M2C_UNK fn_80243EB8(s32 arg0) {
@@ -10812,13 +10811,14 @@ M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 M2C_UNK fn_80272D98();
 M2C_UNK fn_80272BE8();
 s32 aligned;
+s32 size = arg2;
 if (!arg1 || arg2 <= 0) return 0;
 if (fn_80272D98(arg0)) return fn_80272BE8(0,0xFF000165);
 aligned=(arg1+7)&~7;
-arg2 -= aligned-arg1;
-memset((void *)aligned,0,arg2);
+size -= aligned-arg1;
+memset((void *)aligned,0,size);
 M2C_FIELD(arg0,s32 *,0x1464)=aligned;
-M2C_FIELD(arg0,s32 *,0x1468)=arg2/16;
+M2C_FIELD(arg0,s32 *,0x1468)=size/16;
 M2C_FIELD(arg0,s32 *,0x146C)=0;
 M2C_FIELD(arg0,s32 *,0x1470)=0;
 M2C_FIELD(arg0,s32 *,0x1474)=0;
@@ -13402,6 +13402,26 @@ void fn_802869F8(void *arg0, u32 arg1, u32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
     M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
 }
+
+#pragma push
+#pragma dont_inline on
+s32 fn_80286AA8(void *arg0, void *arg1) {
+M2C_UNK *fn_80287C64(void);
+s32 fn_802890B8(void *,s32);
+s32 result;
+if((s32)fn_80287C64()==1) return 0;
+switch(fn_802869E0(arg0)) {
+case -1:
+result=0;
+if(M2C_FIELD(arg1,void**,0x88) && fn_802890B8(M2C_FIELD(arg1,void**,0x88),M2C_FIELD(arg1,s32*,0x8C))==1 && fn_802869E8(arg0)==0) result=1;
+break;
+case 0: result=0; break;
+case 1: result=1; break;
+default: result=0; break;
+}
+return result;
+}
+#pragma pop
 
 void fn_80286FCC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = arg1;
