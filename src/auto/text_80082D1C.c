@@ -153,13 +153,13 @@ void fn_80083314(void *arg0) {
 extern "C" void *fn_8001167C(u32, s32);
 extern "C" void fn_8001169C(void *);
 extern "C" void fn_8036CDEC(void *, void *);
-void fn_80083388(void *arg0, s32 arg1) {
+extern "C" void fn_80083388(void *arg0, s32 arg1) {
  u32 *data; s32 i; u32 index;
  if(M2C_FIELD(arg0,void**,0x3C)!=NULL) {
  data=(u32*)fn_8001167C(0x400,0);
  if(data!=NULL) {
  for(i=0;i<256;i++) {
- index=(i&0xE7)|(((u32)i>>1)&8)|((i<<1)&16);
+ index=(i&0xE7)|((i&16)>>1)|((i&8)<<1);
  if(i==arg1) data[index]=0x80FFFFFF; else data[index]=0xFFFFFF;
  }
  fn_8036CDEC(M2C_FIELD(M2C_FIELD(arg0,void**,0x3C),void**,0x3C),data);
