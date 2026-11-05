@@ -6466,7 +6466,7 @@ M2C_UNK fn_80244058(s32 arg0, s32 arg1) {
     } else {
         result = 0;
         node = M2C_FIELD((u8 *) arg0 + arg1 * 4, void **, 0x18);
-        while (node != NULL) {
+        while (node) {
             result += M2C_FIELD(node, s32 *, 0xC);
             node = M2C_FIELD(node, void **, 0);
         }
