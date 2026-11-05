@@ -13380,6 +13380,20 @@ void fn_802816B4(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x19C) = arg2;
 }
 
+void fn_802816C0(void *arg0, U64Pair *arg1, s32 arg2, U64Pair *arg3) {
+void fn_802817A0(void *,U64Pair *,s32,U64Pair *);
+U64Pair scaled;
+U64Pair output;
+s32 numerator=M2C_FIELD(arg0,s32*,0x198);
+s32 denominator=M2C_FIELD(arg0,s32*,0x19C);
+if(numerator==denominator) { fn_802817A0(arg0,arg1,arg2,arg3); return; }
+scaled.a=arg1->a;
+scaled.b=(s64)arg1->b*numerator/denominator;
+fn_802817A0(arg0,&scaled,arg2,&output);
+arg3->a=output.a;
+arg3->b=arg1->b;
+}
+
 void fn_802822F0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
