@@ -858,7 +858,6 @@ void *fn_80369714(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8036A57C(s32, s32);
     extern u8 lbl_80438C20[32];
     s32 state;
-    u8 *sub;
 
     fn_8035F2E4(arg0, arg1);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_80438C20;
@@ -866,13 +865,12 @@ void *fn_80369714(void *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
         return arg0;
     }
-    if (fn_80387FCC((u8 *) arg0 + 0x3C, M2C_FIELD(arg0, s32 *, 0x20)) == 0) {
+    if (fn_80387FCC((s8 *) arg0 + 0x3C, M2C_FIELD(arg0, s32 *, 0x20)) == 0) {
         M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
         fn_8036A57C(3, 0x4D);
         return arg0;
     }
-    sub = (u8 *) arg0 + 0x3C;
-    state = fn_80388290(sub);
+    state = fn_80388290((u8 *) arg0 + 0x3C);
     if (state == 3) {
         fn_80369D3C(arg0, 2);
     } else if (state == 4) {
@@ -2464,6 +2462,31 @@ void *fn_8036C3C8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     return arg0;
 }
+
+#pragma dont_inline on
+#pragma cplusplus on
+extern "C" void *fn_8036C40C(void *arg0,s32 arg1){
+extern u8 lbl_80439260[];
+extern u8 lbl_803DF4E0[];
+TimedNode *node,*next;
+if(arg0){
+M2C_FIELD(arg0,u8**,0x10)=lbl_80439260;
+fn_8036C3C4();
+node=M2C_FIELD(arg0,TimedNode**,0x1C);
+while(node){
+next=node->next;
+delete node;
+M2C_FIELD(arg0,s64*,0x28)--;
+node=next;
+}
+M2C_FIELD(arg0,void**,0x1C)=0;
+if(M2C_FIELD(arg0,s32*,0x18) || M2C_FIELD(arg0,s64*,0x28)!=0)fn_8036A57C(3,0x14);
+if(arg0){M2C_FIELD(arg0,u8**,0x10)=lbl_803DF4E0;M2C_FIELD(arg0,s32*,0)=0x44414544;}
+if(arg1>0)fn_8000D810(arg0);
+}
+return arg0;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_8036C51C(void *arg0) {
