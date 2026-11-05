@@ -304,6 +304,39 @@ extern "C" void fn_800704E4(void *arg0) {
     sp8 = 0;
     fn_8009429C(self, &sp8);
 }
+
+extern "C" u64 fn_803AD394(ScriptWord *);
+extern "C" u64 fn_803AD5E0(ScriptPair *, s32);
+extern "C" u64 fn_803AD7F8(ScriptWord *);
+extern "C" void fn_80094FEC(void *, s32, s32 *, s32 *, s32 *, s32 *);
+extern "C" void fn_80094DF4(void *, s32);
+extern "C" void fn_800705D4(void *arg0) {
+ ScriptPair src;
+ ScriptWord x, t1,t2,t3,t4,t5,t6,t7,t8;
+ s32 a,b,c,d,zero;
+ ScriptPair *p;
+ switch(M2C_FIELD(arg0,s32*,0x58)) {
+ case 0:
+ p=M2C_FIELD(arg0,ScriptPair**,0x38);
+ src.hi=p->hi; src.lo=p->lo;
+ t1.v=fn_803AD5E0(&src,0); x=t1;
+ t2.v=fn_803AD394(&x);
+ t3.v=fn_803AD7F8(&x); x=t3;
+ t4.v=fn_803AD394(&x);
+ t5.v=fn_803AD7F8(&x); x=t5;
+ t6.v=fn_803AD394(&x);
+ t7.v=fn_803AD7F8(&x); x=t7;
+ t8.v=fn_803AD394(&x);
+ d=t8.i.lo; c=t6.i.lo; b=t4.i.lo; a=t2.i.lo;
+ fn_80094FEC(arg0,0x1131000,&a,&b,&c,&d);
+ fn_80094DF4(arg0,0x1131001);
+ fn_80094DF4(arg0,0x1131002);
+ M2C_FIELD(arg0,s32*,0x58)++;
+ break;
+ case 1: zero=0; fn_8009429C(arg0,&zero); break;
+ }
+}
+
 #pragma dont_inline off
 #pragma cplusplus reset
 
