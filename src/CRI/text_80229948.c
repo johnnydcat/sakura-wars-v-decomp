@@ -2394,8 +2394,8 @@ void fn_8023317C(void *arg0) {
     extern s32 lbl_804536C0[];
     typedef s32 (*Fn)(void *, s32);
     s32 n;
-    s32 i;
     u8 *p;
+    s32 i;
     void *obj;
 
     if (M2C_FIELD(arg0, s8 *, 0x6C) == 0 && M2C_FIELD(arg0, s32 *, 0xC0) != 0 &&
@@ -3881,10 +3881,10 @@ s32 fn_8023C3CC(s32 arg0) {
  if(status==-1) return -1;
  if(status!=1) return 1;
  if(fn_8023B4D8(M2C_FIELD(arg0,void **,0x350),20)==0) return -1;
- if(fn_8023C5BC(M2C_FIELD(arg0,void **,0x350),(u8 *)arg0+0x358)<0) return -1;
- fn_8023C6DC((u8 *)arg0+0x358,(u8 *)arg0+0x388);
- fn_8023C7D0(M2C_FIELD(arg0,void **,0x350),(u8 *)arg0+0x388,(u8 *)arg0+0x3C4);
- fn_8023C960(M2C_FIELD(arg0,void **,0x350),(u8 *)arg0+0x388,(u8 *)arg0+0x3C4,(u8 *)arg0+0x4C4,(u8 *)arg0+0x5C4);
+ if(fn_8023C5BC(M2C_FIELD(arg0,void **,0x350),&((CriHeaderState *)arg0)->header)<0) return -1;
+ fn_8023C6DC(&((CriHeaderState *)arg0)->header,&((CriHeaderState *)arg0)->info);
+ fn_8023C7D0(M2C_FIELD(arg0,void **,0x350),&((CriHeaderState *)arg0)->info,&((CriHeaderState *)arg0)->table0);
+ fn_8023C960(M2C_FIELD(arg0,void **,0x350),&((CriHeaderState *)arg0)->info,&((CriHeaderState *)arg0)->table0,&((CriHeaderState *)arg0)->table1,&((CriHeaderState *)arg0)->table2);
  M2C_FIELD(arg0,u8 *,0x349)=1;
  M2C_FIELD(arg0,s32 *,0x34C)=0;
  return 0;
