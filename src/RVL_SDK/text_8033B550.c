@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct IPCResponseQueue { u32 sent, queued, head, tail; void *requests[16]; } IPCResponseQueue;
 
 typedef struct Point8033E870 { f32 x, y; s8 state, valid; u8 pad[2]; } Point8033E870;
 extern f32 lbl_8056F860;
@@ -7027,6 +7028,47 @@ void fn_803540A0(void *);
 s32 fn_80356B90(void);
 BOOL OSPlayTimeIsLimited(void) {
     return __OSExpireTime != 0;
+}
+
+void fn_80356890(void) {
+ extern void *lbl_805707E8;
+ extern f32 lbl_805755B8;
+ M2C_UNK DCFlushRange(void *,s32); void DCInvalidateRange(void *,u32);
+ s32 fn_802D3550(void); s32 fn_802D3570(void);
+ M2C_UNK fn_802D3480(void *,s32);
+ void (*callback)(void);
+ s16 *source;
+ u8 *buffer;
+ s16 *cursor;
+ s32 size,remaining;
+ callback=M2C_FIELD(lbl_805707E8,void (**)(void),0x490);
+ if(callback) callback();
+ if(M2C_FIELD(lbl_805707E8,s32 *,0x488)==0) M2C_FIELD(lbl_805707E8,s16 **,0x484)=(s16 *)(fn_802D3550()+0x80000000);
+ if(M2C_FIELD(lbl_805707E8,u32 *,0x488)==1) {
+ DCInvalidateRange(M2C_FIELD(lbl_805707E8,s16 **,0x484),4);
+ source=M2C_FIELD(lbl_805707E8,s16 **,0x484);
+ M2C_FIELD(lbl_805707E8,s16 *,0x48c)=*source++;
+ M2C_FIELD(lbl_805707E8,s16 **,0x484)=source;
+ M2C_FIELD(lbl_805707E8,s16 *,0x48e)=*M2C_FIELD(lbl_805707E8,s16 **,0x484);
+ }
+ if(M2C_FIELD(lbl_805707E8,u32 *,0x488)>=1) {
+ buffer=(u8 *)lbl_805707E8+M2C_FIELD(lbl_805707E8,s32 *,0x480)*0x240;
+ cursor=(s16 *)buffer;
+ size=fn_802D3570();
+ remaining=size;
+ while(remaining!=0) {
+ remaining-=4;
+ cursor[0]=M2C_FIELD(lbl_805707E8,s16 *,0x48c);
+ cursor[1]=M2C_FIELD(lbl_805707E8,s16 *,0x48e);
+ cursor+=2;
+ M2C_FIELD(lbl_805707E8,s16 *,0x48c)=(f32)M2C_FIELD(lbl_805707E8,s16 *,0x48c)*lbl_805755B8;
+ M2C_FIELD(lbl_805707E8,s16 *,0x48e)=(f32)M2C_FIELD(lbl_805707E8,s16 *,0x48e)*lbl_805755B8;
+ }
+ DCFlushRange(buffer,size); fn_802D3480(buffer,size);
+ M2C_FIELD(lbl_805707E8,s32 *,0x480)++;
+ M2C_FIELD(lbl_805707E8,s32 *,0x480)&=1;
+ }
+ M2C_FIELD(lbl_805707E8,s32 *,0x488)++;
 }
 
 #pragma dont_inline on
