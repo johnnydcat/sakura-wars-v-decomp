@@ -856,7 +856,7 @@ extern "C" void fn_802A9880(void *);
 #pragma dont_inline on
 #pragma global_optimizer off
 extern "C" s32 fn_802A8F50(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
- s32 level; s32 bank=arg1; s32 zero; s32 j; u8 *base; s32 i,voice,success; u8 *p,*q; s32 n;
+ s32 bank=arg1; s32 level; s32 clear; s32 zero; s32 j; u8 *base; s32 i,voice,success; u8 *p,*q; s32 n;
  fn_803519D0(fn_802A7B20()+0x354);
  if(M2C_FIELD(arg0,u8*,0x100)){
  ((VObj*)arg0)->slot2();
@@ -885,10 +885,10 @@ extern "C" s32 fn_802A8F50(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
  while(i<M2C_FIELD(arg0,s32*,0x810)){
  voice=fn_802A81A0(M2C_FIELD(arg0,BitPool**,0x804));
  if(voice==0){
- p=(u8*)arg0;
- for(j=0;j<i;j++){
+ p=(u8*)arg0;j=0;clear=0;
+ for(;j<i;j++){
  fn_802A8290(M2C_FIELD(arg0,void**,0x804),M2C_FIELD(p,s32*,0x818));
- M2C_FIELD(p,s32*,0x818)=0;p+=0x34;
+ M2C_FIELD(p,s32*,0x818)=clear;p+=0x34;
  }
  success=0;goto done;
  }
@@ -1465,19 +1465,20 @@ void fn_802AAD60(void *arg0, s32 arg1) {
 void fn_802AAE50(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 fn_8029CE60(void *);
+    void *fn_8029CE60(void *);
     M2C_UNK fn_802B1930(s32, s32 *, s32);
     s32 fn_802ABEE0();
     M2C_UNK fn_802AC070(s32, s32, s32);
     extern M2C_UNK lbl_80415E48[6];
     void *sp8;
-    s32 node;
+    void *node;
     s32 temp_r27;
     s32 temp_r26;
     s32 var_r31;
     s32 var_r30;
     s32 level;
     s32 temp_r5;
+    s32 temp_r6;
     s32 temp_r7;
 
     M2C_FIELD(arg0, s32 *, 0x148) += 1;
@@ -1497,7 +1498,7 @@ void fn_802AAE50(void *arg0) {
         var_r30 = 1;
     }
     node = fn_8029CE60((u8 *) arg0 + 0x180);
-    if (node != 0) {
+    if (node != NULL) {
         M2C_FIELD(node, s32 *, 4) = 0;
         M2C_FIELD(node, s32 *, 8) = 0;
         M2C_FIELD(node, s8 *, 0xC) = 0;
@@ -1521,12 +1522,12 @@ void fn_802AAE50(void *arg0) {
     M2C_FIELD(node, s8 *, 0x28) = var_r30;
     level = OSDisableInterrupts();
     sp8 = (u8 *) arg0 + 0x178;
-    fn_802B1930((s32) arg0 + 0x174, (s32 *) &sp8, node + 0x2C);
+    fn_802B1930((s32) arg0 + 0x174, (s32 *) &sp8, (s32) node + 0x2C);
     var_r31 = 1;
     if (M2C_FIELD(arg0, u8 *, 0x102) != 0) {
         var_r31 = 2;
     }
-    fn_802AC070(fn_802ABEE0(), node, var_r31);
+    fn_802AC070(fn_802ABEE0(), (s32) node, var_r31);
     M2C_FIELD(arg0, s32 *, 0x130) += 1;
     if (M2C_FIELD(arg0, s32 *, 0x130) > M2C_FIELD(arg0, s32 *, 0x144)) {
         if (M2C_FIELD(arg0, u8 *, 0xC4) != 0) {
@@ -1540,7 +1541,8 @@ void fn_802AAE50(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x12C) += 1;
     if (M2C_FIELD(arg0, s32 *, 0x12C) >= M2C_FIELD(arg0, s32 *, 0x128)) {
         temp_r5 = M2C_FIELD(arg0, s32 *, 0x144);
-        temp_r7 = M2C_FIELD(arg0, s32 *, 0x124) + 1;
+        temp_r6 = M2C_FIELD(arg0, s32 *, 0x124);
+        temp_r7 = temp_r6 + 1;
         M2C_FIELD(arg0, s32 *, 0x12C) = 0;
         if ((temp_r7 - ((temp_r5 - M2C_FIELD(arg0, s32 *, 0x130)) + 1)) %
             ((temp_r5 - M2C_FIELD(arg0, s32 *, 0x140)) + 1) == 0) {
