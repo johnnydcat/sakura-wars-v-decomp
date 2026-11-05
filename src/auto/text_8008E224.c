@@ -106,3 +106,30 @@ void fn_8008EB50(void *arg0) {
     }
 }
 
+void fn_8008EC04(void *arg0) {
+typedef struct Pair { s32 hi,lo; } Pair;
+typedef union Word { u64 v; s32 i[2]; f32 f[2]; } Word;
+u64 fn_803ADAB8(Pair *,s32);
+void fn_80094E5C(void *,s32,s32 *);
+void fn_8009429C(void *,s32 *);
+extern s32 lbl_8056F394,lbl_8056F3A0,lbl_8056F3AC;
+Pair src;
+Word a,b,c;
+s32 out1,out2,zero;
+s32 id;
+f32 value;
+Pair *p;
+switch(M2C_FIELD(arg0,s32 *,0x58)) {
+case 0:
+p=M2C_FIELD(arg0,Pair **,0x38); src.hi=p->hi; src.lo=p->lo;
+a.v=fn_803ADAB8(&src,lbl_8056F394); id=a.i[1];
+b.v=fn_803ADAB8(&src,lbl_8056F3A0); value=b.f[1];
+c.v=fn_803ADAB8(&src,lbl_8056F3AC);
+M2C_FIELD(arg0,f32 *,0x9C)=value;
+if(c.i[1]&0x8000) {out1=id; fn_80094E5C(arg0,0x1201000,&out1);}
+else if(c.i[1]&0x4000) {out2=id; fn_80094E5C(arg0,0x1201003,&out2);}
+M2C_FIELD(arg0,s32 *,0x58)++; break;
+case 1: zero=0; fn_8009429C(arg0,&zero); break;
+}
+}
+
