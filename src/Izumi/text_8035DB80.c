@@ -3113,12 +3113,12 @@ void fn_803623F8(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_80362408(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_8036217C(s32, s32, s32, s32, s32);
+    s32 fn_8036217C(s32, s32, s32, s32, s32);
     fn_8036217C(arg0, arg1, arg2, arg3, 6);
 }
 
 void fn_80362410(s32 arg0, s32 arg1, s32 arg2) {
-    void fn_8036217C(s32, s32, s32, s32, s32);
+    s32 fn_8036217C(s32, s32, s32, s32, s32);
     fn_8036217C(arg0, arg1, arg1, arg2, 7);
 }
 
@@ -3410,11 +3410,11 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
  arg0->unk1B0++;
-
+ mask=0xFFFF;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)|=M2C_FIELD(arg0->unk120,u32*,0x10);
- mask=0xFFFF;
- flags=M2C_FIELD(p,u32*,0)|((M2C_FIELD(arg0->unk120,u16*,0x42)&mask)<<12);
+ mask=(M2C_FIELD(arg0->unk120,u16*,0x42)&mask)<<12;
+ flags=M2C_FIELD(p,u32*,0)|mask;
  flags|=arg1<<28;
  M2C_FIELD(p,u32*,0)=flags|((arg2&15)<<8);
  return (s32)p;
