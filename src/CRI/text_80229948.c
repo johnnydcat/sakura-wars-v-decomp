@@ -7819,9 +7819,9 @@ void fn_802498D4(void) {
 }
 
 #pragma dont_inline on
-void fn_802498D8(void) {
-    M2C_UNK fn_80248D74();
-    fn_80248D74();
+s32 fn_802498D8(s32 arg0, s32 arg1) {
+    s32 fn_80248D74();
+    return fn_80248D74(arg0, arg1);
 }
 #pragma dont_inline off
 
@@ -11463,23 +11463,26 @@ void fn_8026E5B8(void *arg0, void *arg1, s32 arg2, s32 *arg3) {
  s32 size;
  void *obj;
  void *state;
+ s32 count=arg2;
+ void *data;
  state=M2C_FIELD(arg0,void **,0x20AC);
  obj=M2C_FIELD(state,void **,4);
  M2C_FIELD(*(void **)obj,void (**)(void *,s32,s32,BufRange *),0x18)(obj,0,M2C_FIELD(state,s32 *,8),&range);
+ data=(void *)range.start;
  size=range.size;
- if(arg2<size) size=arg2;
- arg2=0x19000;
- if(size<arg2) arg2=size;
- fn_8026C190((void *)range.start,arg1,arg2);
- if(arg2==0) {
+ if(count<size) size=count;
+ count=0x19000;
+ if(size<count) count=size;
+ fn_8026C190(data,arg1,count);
+ if(count==0) {
  M2C_FIELD(*(void **)obj,void (**)(void *,s32,BufRange *),0x1C)(obj,0,&range);
  } else {
- fn_802449D0(&range,arg2,&range,&rest);
+ fn_802449D0(&range,count,&range,&rest);
  M2C_FIELD(*(void **)obj,void (**)(void *,s32,BufRange *),0x20)(obj,1,&range);
  M2C_FIELD(*(void **)obj,void (**)(void *,s32,BufRange *),0x1C)(obj,0,&rest);
  }
- M2C_FIELD(state,s32 *,0x48)+=arg2;
- *arg3=arg2;
+ M2C_FIELD(state,s32 *,0x48)+=count;
+ *arg3=count;
 }
 #pragma use_lmw_stmw reset
 
