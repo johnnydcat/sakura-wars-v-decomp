@@ -3490,7 +3490,7 @@ void fn_800F4EEC(void *arg0) {
  s32 fn_800F4C0C(void *); M2C_UNK fn_801B27DC(void *,s32);
  u32 fn_801B2D10(void *,s32); void *fn_801B3700(void *,s32,s32,s32); M2C_UNK fn_801B3040(void *,s32,s32);
  M2C_UNK fn_801C8D28(void *); M2C_UNK fn_8039E270(void *,void *);
- void *table; void *entry; u32 index; s32 value; void *item; void *owner; void *effect; void *parent; void *pos; s32 type;
+ void *table; void *entry; u32 index; s32 value; void *item; s32 type; void *effect; void *parent; void *pos; void *owner;
  type=fn_800F4C0C(arg0); if(type>2) type=2; if(type<0) type=0;
  if(!M2C_FIELD(arg0,void **,0x21C)) entry=NULL; else {index=fn_801B2D10(arg0,0x45); table=M2C_FIELD(arg0,void **,0x21C);
  if(index>=M2C_FIELD(M2C_FIELD(table,void **,0x18),u32 *,8)) entry=NULL;
