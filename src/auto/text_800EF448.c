@@ -230,13 +230,6 @@ extern "C" M2C_UNK fn_801B4214(s32, s32);
 extern "C" M2C_UNK fn_801B41DC(s32, s32);
 #pragma cplusplus reset
 
-M2C_UNK fn_8035E844(s32, f32 *);
-M2C_UNK fn_8035E898(s32, f32 *);
-static inline void CameraGetInfoPos(s32 cam, f32 *info, f32 *pos) {
-    fn_8035E844(cam, info);
-    fn_8035E898(cam, pos);
-}
-
 static inline void Actor_SetF0(void *arg0, s32 x) {
     M2C_FIELD(arg0, s32 *, 0xF0) = x;
     M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
@@ -17098,6 +17091,44 @@ s32 fn_8011488C(s32 arg0, s32 arg1) {
 void fn_80114900(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4CC) = arg1;
 }
+
+M2C_UNK fn_80114908(void *arg0) {
+M2C_UNK fn_8036B1F4();
+M2C_UNK fn_8039E750();
+M2C_UNK fn_8039E28C();
+void fn_8039E9C0(void *, void *, s32);
+M2C_UNK fn_801CAC58();
+UnkVec4_1045 local;
+void *p;
+p=(void*)fn_8036B1F4(M2C_FIELD(arg0,void**,0x1A8),0x48,0,0);
+local=lbl_803BCF60;
+fn_8039E750(&local,p,&local);
+if(local.z < lbl_80572820) M2C_FIELD(arg0,u32*,0x4D4)=0;
+else if(local.z < lbl_80572824 && local.x > lbl_80572828) M2C_FIELD(arg0,u32*,0x4D4)=1;
+else if(local.x > lbl_8057282C) M2C_FIELD(arg0,u32*,0x4D4)=2;
+else if(local.z > lbl_80572828 && local.x > lbl_80572828) M2C_FIELD(arg0,u32*,0x4D4)=3;
+else if(local.z > lbl_8057282C) M2C_FIELD(arg0,u32*,0x4D4)=4;
+else if(local.z > lbl_80572828 && local.x < lbl_80572824) M2C_FIELD(arg0,u32*,0x4D4)=5;
+else if(local.x < lbl_80572820) M2C_FIELD(arg0,u32*,0x4D4)=6;
+else M2C_FIELD(arg0,u32*,0x4D4)=7;
+if(M2C_FIELD(arg0,void**,0x184)) {
+fn_8039E28C(M2C_FIELD(arg0,void**,0x184));
+switch(M2C_FIELD(arg0,u32*,0x4D4)) {
+case 0: fn_8039E9C0(M2C_FIELD(arg0,void**,0x184),M2C_FIELD(arg0,void**,0x184),32768); break;
+case 1: fn_8039E9C0(M2C_FIELD(arg0,void**,0x184),M2C_FIELD(arg0,void**,0x184),24576); break;
+case 2: fn_8039E9C0(M2C_FIELD(arg0,void**,0x184),M2C_FIELD(arg0,void**,0x184),16384); break;
+case 3: fn_8039E9C0(M2C_FIELD(arg0,void**,0x184),M2C_FIELD(arg0,void**,0x184),8192); break;
+case 4: fn_8039E9C0(M2C_FIELD(arg0,void**,0x184),M2C_FIELD(arg0,void**,0x184),0); break;
+case 5: fn_8039E9C0(M2C_FIELD(arg0,void**,0x184),M2C_FIELD(arg0,void**,0x184),57344); break;
+case 6: fn_8039E9C0(M2C_FIELD(arg0,void**,0x184),M2C_FIELD(arg0,void**,0x184),49152); break;
+case 7: fn_8039E9C0(M2C_FIELD(arg0,void**,0x184),M2C_FIELD(arg0,void**,0x184),40960); break;
+}
+M2C_FIELD(arg0,u32*,0xA4)|=0x2000000;
+M2C_FIELD(arg0,u32*,0xB0)|=0x40;
+}
+fn_801CAC58(arg0);
+}
+
 #pragma pop
 
 void *fn_80114B64(void *arg0) {
