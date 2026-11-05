@@ -16489,6 +16489,7 @@ s32 fn_80284214(void *arg0, s32 arg1, s32 *arg2) {
     s32 i;
     u8 *entry;
     u8 *found;
+    u32 id;
     *arg2=0;
     status=M2C_FIELD(arg0,s32*,0)+1;
     if (!(((u32)status << __cntlzw(status ^ 2)) >> 31)) valid=0;
@@ -16503,7 +16504,8 @@ s32 fn_80284214(void *arg0, s32 arg1, s32 *arg2) {
         i=0;
         entry=M2C_FIELD(arg0,u8**,4)+0x180;
         do {
-            if((u32)arg1==fn_80282404(entry+0x18,fn_80282748(0x18,0x19))) {
+            id=fn_80282404(entry+0x18,fn_80282748(0x18,0x19));
+            if(id==(u32)arg1) {
                 found=entry; break;
             }
             i++;
