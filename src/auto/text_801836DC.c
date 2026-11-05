@@ -1330,8 +1330,8 @@ extern "C" void fn_801868B0(void *arg0) {
     extern s32 lbl_8056FF68;
     extern f32 lbl_80573308;
     u32 i;
-    u32 tag;
     u32 temp;
+    u32 tag;
     s32 temp_r3;
 
     if ((M2C_FIELD(arg0, u32 *, 4) & 0x20000000) != 0) {
