@@ -2279,6 +2279,7 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 #pragma dont_inline off
+#pragma scheduling off
 void fn_801F7FE8(void *arg0){
  s32 fn_801E7ABC(s32);
  M2C_UNK fn_803A1240(f32*,f32*,s32);
@@ -2305,9 +2306,8 @@ void fn_801F7FE8(void *arg0){
  invalid:M2C_FIELD(arg0,u32*,4)|=0x40000000;return;
  selected:
  offset=M2C_FIELD(arg0,s32*,0x60)*0x28;
- y=lbl_80574578;w=lbl_8057457C;
- entry=(const f32*)((u8*)p+offset);x=*(const f32*)((u8*)p+offset);z=entry[1];
- c[2]=z;c[0]=x;c[1]=y;c[3]=w;
+ entry=(const f32*)((u8*)p+offset);
+ SetPoint801F7FE8(c,entry[0],lbl_80574578,entry[1]);
  fn_803A1240(a,c,(s32)arg0+0x3C);
  for(i=0;i<n;p+=10,i++){
  z=p[1];x=p[0];b[0]=x;b[1]=lbl_80574578;b[2]=z;b[3]=lbl_8057457C;
@@ -2315,12 +2315,18 @@ void fn_801F7FE8(void *arg0){
  dist=fn_80377728((u8*)arg0+0x3C,b);
  if(fn_803A10FC(a,c)>=lbl_805745A4 && dist<best){best=dist;M2C_FIELD(arg0,s32*,0x68)=i;}
  }
- if(mode==3){if(M2C_FIELD(arg0,s32*,0x60)!=7 && M2C_FIELD(arg0,s32*,0x68)==13)M2C_FIELD(arg0,s32*,0x68)=11;}
- else if(mode==5){if(M2C_FIELD(arg0,s32*,0x60)==17 && (u32)(M2C_FIELD(arg0,s32*,0x68)-4)<=1)M2C_FIELD(arg0,s32*,0x68)=3;}
+ if(mode==3)goto adjust3;
+ if(mode==5)goto adjust5;
+ goto adjusted;
+ adjust3: {if(M2C_FIELD(arg0,s32*,0x60)!=7 && M2C_FIELD(arg0,s32*,0x68)==13)M2C_FIELD(arg0,s32*,0x68)=11;}
+ goto adjusted;
+ adjust5: {if(M2C_FIELD(arg0,s32*,0x60)==17 && (u32)(M2C_FIELD(arg0,s32*,0x68)-4)<=1)M2C_FIELD(arg0,s32*,0x68)=3;}
  
+ adjusted:
  M2C_FIELD(arg0,s32*,0x6C)=M2C_FIELD(arg0,s32*,0x68);
  M2C_FIELD(arg0,s32*,0x70)=M2C_FIELD(arg0,s32*,0x68);
 }
+#pragma scheduling reset
 #pragma dont_inline reset
 #pragma global_optimizer reset
 
