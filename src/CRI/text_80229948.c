@@ -6331,18 +6331,18 @@ M2C_UNK fn_80244058(s32 arg0, s32 arg1) {
         fn_80249918(sp48, 64, lbl_803CDF90 + 0xA7);
         fn_8024992C(sp48, 64, message);
         fn_80244D04(sp48);
-        result = 0;
+        return 0;
     } else if (!M2C_FIELD(arg0, s8 *, 4)) {
         message = lbl_803CDF90 + 0x33;
         fn_80249918(sp8, 64, lbl_803CDF90 + 0xB3);
         fn_8024992C(sp8, 64, message);
         fn_80244D04(sp8);
-        result = 0;
+        return 0;
     } else if (arg1 > 3U) {
         if (M2C_FIELD(arg0, void **, 0x28) != 0) {
             ((void (*)(void *, s32)) M2C_FIELD(arg0, void **, 0x28))(M2C_FIELD(arg0, void **, 0x2C), -3);
         }
-        result = 0;
+        return 0;
     } else {
         result = 0;
         node = M2C_FIELD((u8 *) arg0 + arg1 * 4, void **, 0x18);
@@ -6625,7 +6625,6 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 #pragma push
-#pragma opt_propagation off
 #pragma global_optimizer off
 void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 extern const u8 lbl_803CE0E0[440];
@@ -6633,15 +6632,17 @@ void fn_80244E00(const u8*,...);
 HookState *state=&lbl_80460E38;
 HookCallback *cb;
 HookCallback *entry;
+void (*unlock)(s32);
 if(state->callbacks[0].fn) {
 cb=&state->callbacks[0]; cb->fn(cb->arg);
 if(state->depth==0) state->state=1;
 state->depth++;
 }
+unlock=state->callbacks[1].fn;
 entry=(HookCallback*)state->pad368;
 entry[arg0].fn=arg1;
 entry[arg0].arg=arg2;
-if(state->callbacks[1].fn) {
+if(unlock) {
 state->depth--;
 if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
@@ -16595,6 +16596,45 @@ return 1;
 #pragma use_lmw_stmw reset
 }
 
+#pragma use_lmw_stmw on
+s32 fn_80284524(void *arg0,s32 arg1,s32 *arg2) {
+u32 fn_80282404(void *,s32);
+s32 fn_80282748(s32,s32);
+s32 i;
+u8 *entry;
+void *found;
+u32 id;
+s32 valid=0;
+s32 state;
+s32 allowed;
+*arg2=0;
+state=M2C_FIELD(arg0,s32 *,0)+1;
+if((((u32)state << __cntlzw(state^2))>>31)==0) {
+allowed=0;
+} else {
+state=M2C_FIELD(arg0,s32 *,0xC);
+if(state==0x6B || state>=0x6E) valid=1;
+allowed=valid!=0;
+}
+if(allowed==0) found=0;
+else {
+found=0;
+i=0;
+entry=M2C_FIELD(arg0,u8 **,4)+0x180;
+do {
+id=fn_80282404(entry+0x18,fn_80282748(0x18,0x19));
+if(id==(u32)arg1) {
+found=entry; break;
+}
+i++; entry+=0x40;
+} while(i<0x1A);
+}
+if(found==0) return 0;
+*arg2=(fn_80282404((u8 *)found+0x23,fn_80282748(0x23,0x24)) >> 4) & 1;
+return 1;
+#pragma use_lmw_stmw reset
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -18230,6 +18270,37 @@ s32 fn_8028AA5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     temp_r31 = fn_8028A7F0(arg0, arg1, arg2, arg3, arg4);
     fn_80291C14();
     return temp_r31;
+}
+
+s32 fn_8028AAD4(void *arg0) {
+    void fn_8028E498(void);
+    void fn_8028B868(void);
+    void fn_80291BC4(void);
+    s32 fn_8028E4E0(s32 arg0);
+    s32 fn_8028B2B4(void *arg0);
+
+    fn_8028E498();
+    for (;;) {
+        void *obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8), void **, 0x38);
+        (*(void (**)(void *))((u8 *)obj + 0x18))(obj);
+        fn_8028B868();
+        fn_80291BC4();
+        switch (fn_8028B2B4(arg0)) {
+        case 0:
+            return -0xCC;
+        case 1:
+            return 0;
+        case 3:
+            return M2C_FIELD(arg0, s16 *, 0x3A);
+        case 2:
+            break;
+        default:
+            return -0x3E8;
+        }
+        if (fn_8028E4E0(*M2C_FIELD(arg0, s32 **, 0x1C)) != 1) {
+            return -0xC9;
+        }
+    }
 }
 
 void fn_8028ABDC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6) {
