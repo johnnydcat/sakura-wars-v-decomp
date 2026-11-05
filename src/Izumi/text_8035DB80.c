@@ -1386,6 +1386,8 @@ void fn_8035E150(void *arg0) {
     fn_8035E0C8(arg0);
 }
 
+#pragma push
+#pragma dont_inline off
 void fn_8035E1D4(void *arg0) {
 M2C_UNK fn_8039B6E0(M2C_UNK,M2C_UNK);
 M2C_UNK fn_8039B744(s32,M2C_UNK);
@@ -1427,6 +1429,7 @@ fn_8039D388(((M2C_FIELD(arg0,u32 *,0x10)>>16)&1)^1);
 fn_8039D398(M2C_FIELD(arg0,f32 *,0x3C));
 fn_8039D3AC((M2C_FIELD(arg0,u32 *,0x10)>>22)&1);
 }
+#pragma pop
 
 #pragma pop
 
