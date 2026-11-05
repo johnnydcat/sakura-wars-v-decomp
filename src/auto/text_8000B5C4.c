@@ -26476,7 +26476,7 @@ void *fn_80060D60(void *arg0) {
 #pragma pop
 void fn_80060E00(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80060CE8();
-    M2C_UNK fn_80060E50(void *);
+    void *fn_80060E50(void *);
     M2C_FIELD(arg0, s32 *, 0) = arg4;
     M2C_FIELD(arg0, s32 *, 8) = arg1;
     M2C_FIELD(arg0, s32 *, 0xC) = arg3;
