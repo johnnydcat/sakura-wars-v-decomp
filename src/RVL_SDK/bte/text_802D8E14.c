@@ -525,6 +525,20 @@ void fn_802FB2A4(void *arg0, void *arg1) {
     }
 }
 
+void fn_802FB374(void *arg0, s32 arg1) {
+    M2C_UNK fn_802F784C(void *, s32, M2C_UNK, M2C_UNK);
+    void *fn_802F88B0();
+    M2C_UNK fn_802FA1A8(void *, M2C_UNK, M2C_UNK);
+    void *temp;
+
+    temp = fn_802F88B0();
+    if ((u8) M2C_FIELD(arg0, u8 *, 0x6C) != 5) {
+        fn_802F784C(arg0, arg1, 0, 1);
+        return;
+    }
+    fn_802FA1A8(temp, 9, 0);
+}
+
 void fn_802FB554(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_802F7AE0(void *, s32, M2C_UNK, M2C_UNK);
     void *fn_802F88B0();
