@@ -1064,9 +1064,8 @@ M2C_UNK fn_803427E0(s32,s32);
 M2C_UNK fn_8000D810(void *);
 extern s32 lbl_804E71A8[];
 u8 *it=arg1->next;
-u8 *end=(u8*)&arg1->next;
 void *p;
-while(it!=end) {
+while(it!=(u8*)&arg1->next) {
 p=fn_803312E0(&arg0->list18,NULL);
 while(p!=NULL) {
 if(M2C_FIELD(p,void**,0)==it-4)break;
@@ -1980,10 +1979,9 @@ void fn_8031B8D0(s32 arg0) {
 
 void fn_8031B910(void) {
     M2C_UNK fn_8031C140(void);
-    M2C_UNK fn_8031F500(void);
+    void fn_8031F500(void *);
 
-    fn_8031C140();
-    fn_8031F500();
+    fn_8031F500((void *)fn_8031C140());
 }
 
 void fn_8031B940(void) {
@@ -2398,12 +2396,12 @@ M2C_UNK fn_80323C00(void *arg0) {
 #pragma push
 #pragma sdata_threshold 0
 #pragma cplusplus on
-extern "C" void fn_80323C20(void *arg0, s32 arg1) {
+extern "C" void fn_80323C20(void *arg0, u32 arg1) {
     HBMScale2 scale;
-    bool enabled = !!arg1;
+    u8 enabled = arg1 != 0;
     ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
     M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
-    if (enabled != false) {
+    if (enabled) {
         void *config = M2C_FIELD(arg0, void **, 4);
         scale = HBMScale2(M2C_FIELD(config, f32 *, 0x34), M2C_FIELD(config, f32 *, 0x38));
         void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10);
