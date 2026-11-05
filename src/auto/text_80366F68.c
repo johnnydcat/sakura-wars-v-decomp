@@ -10236,7 +10236,7 @@ if(!block){fail:return NULL;}
  return alloc+0x30;
 }
 
-M2C_UNK fn_8037D88C(s32 arg0, s32 arg1) {
+M2C_UNK fn_8037D88C_OLD(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_80379DBC(void *, ...);
     extern u8 lbl_803DA3E8[];
@@ -10974,14 +10974,15 @@ void fn_8037EAF8(void *arg0, void *arg1, f32 t) {
 void fn_8037EB04(void *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  f64 fn_80224580(f32,f32);
  extern f32 lbl_805757E8,lbl_805757F4,lbl_805757D4,lbl_805757D8,lbl_805757E0,lbl_805757D0;
- f32 h[4],t2,t3,threeT2,startTime,endTime,result;
+ f32 h[4],t2,t3,threeT2,startTime,endTime;
  u8 *base;
  f32 *pos;
+ u8 *wrapBase;
  s32 i;
  if(t<lbl_805757E8)t=lbl_805757E8;
  else { f32 end=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);if(t>=end)t=end-lbl_805757F4; }
  if(M2C_FIELD(arg0,s32*,0x20)||M2C_FIELD(arg0,s32*,0x24)) {
- u8 *wrapBase=M2C_FIELD(arg0,u8**,0x14);
+ wrapBase=M2C_FIELD(arg0,u8**,0x14);
  t=M2C_FIELD(wrapBase,f32*,0)+(f32)fn_80224580(t,M2C_FIELD(wrapBase,f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58)-M2C_FIELD(wrapBase,f32*,0));
  }
  base=M2C_FIELD(arg0,u8**,0x14);
@@ -10999,11 +11000,11 @@ void fn_8037EB04(void *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
 
  startTime=M2C_FIELD(base,f32*,i*0x58);
  endTime=M2C_FIELD(base,f32*,(i+1)*0x58);
- result=((f32(*)(void*,void*,void*,f32,f32,f32,f32))fn_8037E5C4)(arg0,base+(i+1)*0x58,base+i*0x58,(t-startTime)/(endTime-startTime),M2C_FIELD(base+i*0x58,f32*,0x54),M2C_FIELD(base+(i+1)*0x58,f32*,0x50),endTime);
- t2=result*result;t3=t2*result;threeT2=lbl_805757D4*t2;
+ t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))fn_8037E5C4)(arg0,base+(i+1)*0x58,base+i*0x58,(t-startTime)/(endTime-startTime),M2C_FIELD(base+i*0x58,f32*,0x54),M2C_FIELD(base+(i+1)*0x58,f32*,0x50),endTime);
+ t2=t*t;t3=t2*t;threeT2=lbl_805757D4*t2;
  h[0]=lbl_805757D0+(lbl_805757D8*t3-threeT2);
  h[1]=lbl_805757E0*t3+threeT2;
- h[2]=result+(t3-lbl_805757D8*t2);
+ h[2]=t+(t3-lbl_805757D8*t2);
  h[3]=t3-t2;
 base=M2C_FIELD(arg0,u8**,0x14);pos=(f32*)(base+8);
  *arg1=h[0]*M2C_FIELD(pos,f32*,(i*0x58))+h[1]*M2C_FIELD(pos,f32*,((i+1)*0x58))+h[2]*M2C_FIELD(base+(i*0x58),f32*,40)+h[3]*M2C_FIELD(base+((i+1)*0x58),f32*,24);
