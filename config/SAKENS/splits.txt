@@ -541,8 +541,17 @@ Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.dtors      start:0x803B3204 end:0x803B3208 rename:.dtors$15
 	.sdata      start:0x8056F590 end:0x8056F598
 
-auto/text_802160E4.c:
-	.text       start:0x802160E4 end:0x80293270
+Runtime.PPCEABI.H/text_802160E4.c:
+	.text       start:0x802160E4 end:0x80216158
+
+MSL_C/text_80216158.c:
+	.text       start:0x80216158 end:0x80224880
+
+MetroTRK/text_80224880.c:
+	.text       start:0x80224880 end:0x80229948
+
+CRI/text_80229948.c:
+	.text       start:0x80229948 end:0x80293270
 
 auto/text_80293270.c:
 	.text       start:0x80293270 end:0x8029327C
@@ -632,8 +641,17 @@ auto/text_802B89E0.c:
 	.text       start:0x802B89E0 end:0x802B8A64
 	.ctors      start:0x803B31CC end:0x803B31D0
 
-auto/text_802B8A64.c:
-	.text       start:0x802B8A64 end:0x80325100
+RVL_SDK/text_802B8A64.c:
+	.text       start:0x802B8A64 end:0x802D8E14
+
+RVL_SDK/bte/text_802D8E14.c:
+	.text       start:0x802D8E14 end:0x80302D10
+
+RVL_SDK/text_80302D10.c:
+	.text       start:0x80302D10 end:0x80317BB0
+
+HBM/text_80317BB0.c:
+	.text       start:0x80317BB0 end:0x80325100
 
 auto/text_80325100.c:
 	.text       start:0x80325100 end:0x80325114
@@ -697,3 +715,12 @@ auto/text_803AF6FC.c:
 
 auto/text_803AF7D8.c:
 	.text       start:0x803AF7D8 end:0x803B3068
+
+Runtime.PPCEABI.H/__mem.c:
+	.init       start:0x80004000 end:0x80004380
+
+RVL_SDK/os/__start.c:
+	.init       start:0x800062C0 end:0x800065C0
+
+RVL_SDK/os/__ppc_eabi_init.c:
+	.init       start:0x800065C0 end:0x80006624
