@@ -9078,6 +9078,33 @@ void fn_80254C5C(s32 *arg0) {
     }
 }
 
+void fn_80254E74(s32 arg0, s32 arg1) {
+extern void *lbl_80471D98[];
+s32 *p=(s32 *)(arg0+arg1*0x28);
+void **obj=(void **)p[0x5EC/4];
+void *entry=lbl_80471D98[p[0x5DC/4]*2];
+s32 valid;
+void *cbobj;
+void (*cb)(s32);
+if(entry==NULL) valid=0;
+else if(p[0x5D8/4]!=1) valid=0;
+else valid=p[0x5FC/4]!=0;
+if(valid==1) {
+if(entry==NULL) valid=0;
+else if(p[0x5D8/4]!=1) valid=0;
+else valid=p[0x5FC/4]!=0;
+if(valid==1) {
+s32 handle=p[0x5FC/4];
+cbobj=(void *)p[0x5E0/4];
+if(handle!=0 && cbobj!=NULL) {
+cb=M2C_FIELD(cbobj,void (**)(s32),0x18);
+if(cb!=NULL) cb(handle);
+}
+}
+M2C_FIELD(*obj,void (**)(void *),0x14)(obj);
+}
+}
+
 M2C_UNK fn_8025511C(void *arg0, s32 arg1) {
     extern void *lbl_80471D98[];
 
