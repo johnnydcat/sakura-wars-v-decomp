@@ -10807,6 +10807,24 @@ void fn_8027D944(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
 
+s32 fn_8027D958(void *arg0, s32 arg1, s32 arg2) {
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+M2C_UNK fn_80272D98();
+M2C_UNK fn_80272BE8();
+s32 aligned;
+if (!arg1 || arg2 <= 0) return 0;
+if (fn_80272D98(arg0)) return fn_80272BE8(0,0xFF000165);
+aligned=(arg1+7)&~7;
+arg2 -= aligned-arg1;
+memset((void *)aligned,0,arg2);
+M2C_FIELD(arg0,s32 *,0x1464)=aligned;
+M2C_FIELD(arg0,s32 *,0x1468)=arg2/16;
+M2C_FIELD(arg0,s32 *,0x146C)=0;
+M2C_FIELD(arg0,s32 *,0x1470)=0;
+M2C_FIELD(arg0,s32 *,0x1474)=0;
+return 0;
+}
+
 s32 fn_8027DC7C(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     s32 idx;
     s32 i;
