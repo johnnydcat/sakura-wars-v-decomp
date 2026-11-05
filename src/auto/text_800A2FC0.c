@@ -5734,8 +5734,9 @@ void *fn_800B78EC(void *arg0, s32 arg1) {
 }
 
 void fn_800B7980(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    f32 dy, dx;
-    f32 x1, y1, x2, y2, x3, y3, x4, y4;
+    f32 dx;
+    f32 dy;
+    f32 y4, x4, y3, x3, y2, x2, y1, x1;
     f32 d;
 
     if (M2C_FIELD(arg0, s32 *, 0x1C) < M2C_FIELD(arg0, s32 *, 0x18)) {
@@ -6389,6 +6390,7 @@ extern u8 lbl_803EC724[],lbl_803DF4E0[];
 extern s32 lbl_8056FE78;
 s32 offset,count,i;
 s8 value;
+struct {u8 pad[0x90]; void *ref;} *self=arg0;
 if(arg0) {
 M2C_FIELD(arg0,void **,0x10)=lbl_803EC724;
 if(M2C_FIELD(arg0,void **,0x14)) {
@@ -6402,8 +6404,8 @@ if(M2C_FIELD(arg0,void **,0x14)) {fn_8000D82C(M2C_FIELD(arg0,s32 *,0x14)); M2C_F
 if(M2C_FIELD(arg0,void **,0x18)) {fn_8000D82C(M2C_FIELD(arg0,s32 *,0x18)); M2C_FIELD(arg0,void **,0x18)=NULL;}
 if(lbl_8056FE78) fn_800B94D8((void *)lbl_8056FE78,arg0);
 if(M2C_FIELD(arg0,void **,0x68)) fn_800BC238(M2C_FIELD(arg0,void **,0x68),arg0);
-if((u8 *)arg0+0x90 != NULL) {
-void *ptr=M2C_FIELD(arg0,void **,0x90);
+if(&self->ref != NULL) {
+void *ptr=self->ref;
 if(ptr && --M2C_FIELD(ptr,s32 *,8)==0) fn_8037D0E8(ptr,0);
 }
 if(arg0) {M2C_FIELD(arg0,void **,0x10)=lbl_803DF4E0; M2C_FIELD(arg0,s32 *,0)=0x44414544;}
