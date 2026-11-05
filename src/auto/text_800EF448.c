@@ -4946,6 +4946,7 @@ void *fn_800F83C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return NULL;
 }
+#pragma use_lmw_stmw reset
 
 void fn_800F862C(s32 arg0) {
     M2C_UNK fn_801B3A84(s32, s32);
