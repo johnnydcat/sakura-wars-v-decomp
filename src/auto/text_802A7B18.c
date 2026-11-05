@@ -158,6 +158,13 @@ return 0;
 struct VDtorObj {
     virtual void destroy(s32);
 };
+extern "C" M2C_UNK fn_803519D0(s32);
+extern "C" M2C_UNK fn_80351AB0(s32);
+struct StreamLock {
+ s32 mutex;
+ StreamLock(s32 p):mutex(p) { fn_803519D0(p); }
+ ~StreamLock() { fn_80351AB0(mutex); }
+};
 struct VStream {
     virtual void slot0();
     virtual void slot1();
