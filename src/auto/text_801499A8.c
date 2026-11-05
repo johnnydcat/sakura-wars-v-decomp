@@ -13,6 +13,10 @@ struct VObj801499A8 {
 extern void *lbl_8056FF40;
 s32 fn_801CC084(s32);
 extern void *lbl_8056FF88;
+extern void *lbl_8056FFBC;
+static inline void *active_actor(void) {
+    return M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+}
 static inline void *current_actor(void) {
     if (lbl_8056FF88) return M2C_FIELD(lbl_8056FF88, void **, 0x88);
     return 0;
