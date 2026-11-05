@@ -164,18 +164,19 @@ M2C_UNK fn_8000FC40(void);
 s32 fn_801E0EEC(void *);
 extern f32 lbl_80573EE0;
 void *self=arg0;
-void *a,*b,*p,*context;
-s32 flags,equal,kind;
+void *a,*b,*p;
+u32 flags;
+s32 equal,kind;
 if (M2C_FIELD(self,s32*,0xB4)>=7 && fn_801E0EEC(arg0)) {
 if (M2C_FIELD(self,f32*,0xF4)<lbl_80573EE0) return;
 a=(void*)fn_80095D1C(0x1000); b=(void*)fn_80095D1C(0x1003);
 if((!a || !fn_802065C0(a)) && (!b || !(M2C_FIELD(b,u32*,4)&0x1000))) {
 if(fn_800DB500()) return;
-context=fn_8000FBB0(2);
+a=fn_8000FBB0(2);
 fn_8000FC28(); fn_8000FB90(2);
 flags=M2C_FIELD(self,s32*,0xD4);
-fn_80362BB0(context);
-M2C_FIELD(M2C_FIELD(context,void**,0x120),u16*,0x42)=flags&0xFFFF;
+fn_80362BB0(a);
+M2C_FIELD(M2C_FIELD(a,void**,0x120),u16*,0x42)=flags % 65536;
 p=M2C_FIELD(self,void**,0x9C);
 kind=M2C_FIELD(p,s32*,0x114);
 equal=M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124);
@@ -1771,6 +1772,36 @@ s32 fn_801E8A24(s32 arg0, s32 arg1) {
 
 s32 fn_801E8A34(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x24)), s32 *, 0x490);
+}
+
+s32 fn_801E8D98(void *arg0) {
+#pragma dont_inline on
+s32 fn_801ECF74(void*,s32);
+s32 fn_801EE7A8(s32,void**,s32,s32);
+s32 fn_801EEAF0(s32,void**);
+M2C_UNK fn_8037D0E8(void*,s32);
+void *value=0;
+void *copy;
+void *manager;
+s32 id,result;
+String6010 *obj;
+manager=fn_801E61BC(arg0);
+id=fn_801E7A9C(arg0);
+if(!M2C_FIELD(arg0,s32*,0xB0) || id%100==0) {
+obj=(String6010*)value; if(obj && --obj->refs==0) fn_8037D0E8(obj,0); return 0;
+}
+if(fn_801EE7A8(M2C_FIELD(arg0,s32*,0xB0),&value,id,fn_801E0B18(manager))<0) {
+obj=(String6010*)value; if(obj && --obj->refs==0) fn_8037D0E8(obj,0); return 0;
+}
+if(fn_801ECF74(arg0,id)) result=6;
+else {
+obj=(String6010*)value; if(obj) ++obj->refs;
+copy=obj;
+result=fn_801EEAF0(M2C_FIELD(arg0,s32*,0xB0),&copy);
+obj=(String6010*)copy; if(obj && --obj->refs==0) fn_8037D0E8(obj,0);
+}
+if(result>=5) { obj=(String6010*)value; if(obj && --obj->refs==0) fn_8037D0E8(obj,0); return 1; }
+obj=(String6010*)value; if(obj && --obj->refs==0) fn_8037D0E8(obj,0); return 0;
 }
 
 #pragma push
