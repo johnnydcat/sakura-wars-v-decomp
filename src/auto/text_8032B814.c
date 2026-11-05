@@ -20,6 +20,7 @@ static inline void setColor8032B814(Obj8032B814 *obj, u32 index, Color8032B814 c
 }
 
 #pragma cplusplus on
+struct Flags8032B814 { u8 owned:1; u8 rest:7; };
 struct Size8032B814 {
     f32 x,y;
     Size8032B814(f32 a,f32 b) : x(a), y(b) {}
@@ -97,10 +98,8 @@ M2C_FIELD(arg0,u8 *,0xFD)&=~0x80;
 }
 M2C_FIELD(arg0,Base8032B814 **,0xE0)=0;
 if(M2C_FIELD(arg0,Base8032B814 **,0xE0)) {
-f32 dim[2];
-dim[1]=(f32)M2C_FIELD(arg0,Base8032B814 **,0xE0)->v08();
-dim[0]=(f32)M2C_FIELD(arg0,Base8032B814 **,0xE0)->v04();
-M2C_FIELD(arg0,f32 *,0xE8)=dim[1]; M2C_FIELD(arg0,f32 *,0xE4)=dim[0];
+Size8032B814 dim((f32)M2C_FIELD(arg0,Base8032B814 **,0xE0)->v04(),(f32)M2C_FIELD(arg0,Base8032B814 **,0xE0)->v08());
+M2C_FIELD(arg0,f32 *,0xE8)=dim.y; M2C_FIELD(arg0,f32 *,0xE4)=dim.x;
 } else {
 size[0]=lbl_803D84A0[0];size[1]=lbl_803D84A0[0];
 M2C_FIELD(arg0,f32 *,0xE4)=size[0];M2C_FIELD(arg0,f32 *,0xE8)=size[1];
