@@ -1,5 +1,8 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+
+extern volatile u32 lbl_805704B8;
+
 #pragma cplusplus on
 struct VNode80325 {
     virtual void s0();
@@ -1487,14 +1490,12 @@ void fn_80309980(u32 arg0) {
     extern u8 lbl_804E5EE0[];
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
-    u8 *buf;
 
     if (arg0 == 0x80) {
-        if (fn_80347230(work->file, work->bufs[1].pad_00, 0x80, fn_803097F0, work->block) != 0) {
-            buf = work->bufs[0].pad_00;
-            M2C_FIELD(buf, u32 *, 0x18) = 1;
-            if (fn_80347320(work->file, buf, 0x80, fn_80309470, work->block) != 0) {
-                if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
+        if (fn_80347230(work, &work->bufs[1], 0x80, fn_803097F0, work->block) != 0) {
+            (&work->bufs[0])->index = 1;
+            if (fn_80347320(work, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
+                if (fn_80348000(work, fn_80309440, work->block) != 0) {
                     cb = lbl_80570540[0];
                     if (cb != NULL) {
                         cb(2, 0);
@@ -1503,7 +1504,7 @@ void fn_80309980(u32 arg0) {
             }
         }
     } else {
-        if (fn_803473A0(work->file, 0, 0, fn_803098E0, work->block) != 0) {
+        if (fn_803473A0(work, 0, 0, fn_803098E0, work->block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
@@ -2851,6 +2852,49 @@ s32 fn_803119E0(void) {
     }
     return 0;
 }
+
+#pragma global_optimizer off
+s32 fn_80311F50(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern void *__piReg;
+    extern void *__cpReg;
+    extern u8 lbl_804E6A84[];
+    extern u8 lbl_804E6A60[];
+    extern u8 lbl_805705E8;
+    extern u8 lbl_805705E9;
+    extern u8 lbl_80570600;
+    M2C_UNK level;
+    u32 pi;
+    s32 diff;
+
+    level = OSDisableInterrupts();
+    if (lbl_805705E8 != 0) {
+        pi = M2C_FIELD(__piReg, u32 *, 0x14);
+        M2C_FIELD(lbl_804E6A84, u32 *, 0x18) = (pi & 0x1FFFFFE0) + 0x80000000;
+        M2C_FIELD(lbl_804E6A84, u8 *, 0x20) = (pi >> 29) & 1;
+    }
+    if (lbl_805705E9 != 0) {
+        M2C_FIELD(lbl_804E6A60, u32 *, 0x14) =
+            ((M2C_FIELD(__cpReg, u16 *, 0x3A) << 16) | M2C_FIELD(__cpReg, u16 *, 0x38)) + 0x80000000;
+        M2C_FIELD(lbl_804E6A60, u32 *, 0x1C) =
+            (M2C_FIELD(__cpReg, u16 *, 0x32) << 16) | M2C_FIELD(__cpReg, u16 *, 0x30);
+    }
+    if (lbl_80570600 != 0) {
+        M2C_FIELD(lbl_804E6A84, u32 *, 0x14) = M2C_FIELD(lbl_804E6A60, u32 *, 0x14);
+        M2C_FIELD(lbl_804E6A84, u32 *, 0x1C) = M2C_FIELD(lbl_804E6A60, u32 *, 0x1C);
+        M2C_FIELD(lbl_804E6A60, u32 *, 0x18) = M2C_FIELD(lbl_804E6A84, u32 *, 0x18);
+        M2C_FIELD(lbl_804E6A60, u8 *, 0x20) = M2C_FIELD(lbl_804E6A84, u8 *, 0x20);
+    } else if (lbl_805705E8 != 0) {
+        diff = M2C_FIELD(lbl_804E6A84, u32 *, 0x18) - M2C_FIELD(lbl_804E6A84, u32 *, 0x14);
+        M2C_FIELD(lbl_804E6A84, u32 *, 0x1C) = diff;
+        if (diff < 0) {
+            M2C_FIELD(lbl_804E6A84, u32 *, 0x1C) = diff + M2C_FIELD(lbl_804E6A84, u32 *, 0x8);
+        }
+    }
+    OSRestoreInterrupts(level);
+}
+#pragma global_optimizer reset
 
 #pragma global_optimizer reset
 u8 fn_80312050(void) {
