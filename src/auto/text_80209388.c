@@ -1313,14 +1313,14 @@ void fn_802112E8(void *arg0) {
  M2C_UNK fn_8009442C(s32,s32,s32*,s32*);
  M2C_UNK fn_8009AE54(s32,Variant*);
  M2C_UNK fn_8037D0E8(void*,M2C_UNK);
- Variant v; s32 one; s32 b; s32 a; s32 x; s32 y; s32 p; void *obj; s32 count;
+ Variant v; s32 one; s32 a; s32 b; s32 x; s32 y; s32 p; void *obj; s32 count;
  p=fn_80095D1C(0x1010);
  if(M2C_FIELD(arg0,s32*,0x10)==1) {
- if(M2C_FIELD(arg0,s32*,36)==0) x=M2C_FIELD(arg0,s32*,20); else if(M2C_FIELD(arg0,s32*,36)==1) x=(s32)M2C_FIELD(arg0,f32*,20); else x=0;
+ x=VariantInt((Variant*)((u8*)arg0+20));
  one=x; fn_800943B0(p,0x10101000,&one);
  } else {
- if(M2C_FIELD(arg0,s32*,36)==0) x=M2C_FIELD(arg0,s32*,20); else if(M2C_FIELD(arg0,s32*,36)==1) x=(s32)M2C_FIELD(arg0,f32*,20); else x=0;
- if(M2C_FIELD(arg0,s32*,56)==0) y=M2C_FIELD(arg0,s32*,40); else if(M2C_FIELD(arg0,s32*,56)==1) y=(s32)M2C_FIELD(arg0,f32*,40); else y=0;
+ x=VariantInt((Variant*)((u8*)arg0+20));
+ y=VariantInt((Variant*)((u8*)arg0+40));
 
  b=y; a=x; fn_8009442C(p,0x10101000,&a,&b);
  }
