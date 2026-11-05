@@ -1787,10 +1787,10 @@ void EXTIntrruptHandler(s16 interrupt, void *context) {
     M2C_UNK OSSetCurrentContext(void *);
     void __OSMaskInterrupts(u32);
     extern u8 Ecb_804E6320[];
-    u8 exceptionContext[0x2C8];
-    void (*callback)(s32, void *);
     s32 chan;
     u8 *exi;
+    void (*callback)(s32, void *);
+    u8 exceptionContext[0x2C8];
 
     chan = (interrupt - 11) / 3;
     __OSMaskInterrupts(0x500000U >> (chan * 3));
