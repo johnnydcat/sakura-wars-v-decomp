@@ -2939,10 +2939,38 @@ s32 fn_80237B70(u16 *arg0, s32 arg1, u8 *arg2, u8 *arg3) {
     return 0;
 }
 
+#pragma push
+#pragma dont_inline off
 s32 fn_80237BC0(u16 *arg0, s32 arg1, s16 *arg2, s16 *arg3) {
+    u8 ver;
+    u8 sub;
+
+    if (inline_80237B70(arg0, arg1, &ver, &sub) != 0) {
+        return -1;
+    }
+    if (ver >= 4) {
+        if (arg1 < 0x20) {
+            return -1;
+        }
+        if (arg0[0] != 0x8000) {
+            return -2;
+        }
+        if (((s16 *) arg0)[1] < 0x1C) {
+            return -1;
+        }
+        arg2[0] = ((s16 *) arg0)[0xC];
+        arg3[0] = ((s16 *) arg0)[0xD];
+        arg2[1] = ((s16 *) arg0)[0xE];
+        arg3[1] = ((s16 *) arg0)[0xF];
+    } else {
+        arg3[1] = 0;
+        arg2[1] = 0;
+        arg3[0] = 0;
+        arg2[0] = 0;
+    }
     return 0;
 }
-
+#pragma pop
 s32 fn_80237F30(u16 *arg0, s32 arg1, s16 *arg2) {
     if (arg1 < 0x10) {
         return -1;
