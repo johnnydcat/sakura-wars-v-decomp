@@ -1,5 +1,6 @@
 /* Functions from 0x8021213C to 0x802131C4, found by decomp-toolkit. */
 #include "common.h"
+extern const char lbl_803C9674[];
 #pragma cplusplus on
 extern "C" void fn_8037D0E8(void *,s32);
 extern "C" void *fn_803ACD98(void *,const s8 *,s32,s32);
