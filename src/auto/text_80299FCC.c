@@ -873,13 +873,12 @@ extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
 RangeNode *node;
-RangeNode *cur;
 fn_803519D0(fn_802A7B20()+0x354);
 node=(RangeNode*)GetRangeList()->next;
 while(node!=(RangeNode*)&GetRangeList()->next) {
-cur=node;
-node=(RangeNode*)node->next;
-cur->notify(begin,end);
+RangeNode *next=(RangeNode*)node->next;
+node->notify(begin,end);
+node=next;
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
@@ -2273,6 +2272,55 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     return (M2C_UNK) arg0;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8029F510(s32 input,s32 arg1) {
+s32 fn_802A7B20(void);
+M2C_UNK fn_803519D0(s32);
+M2C_UNK fn_80351AB0(s32);
+M2C_UNK fn_802A7FC0(s32,void*);
+void *fn_8029B430(void);
+M2C_UNK fn_802A1450(void*);
+M2C_UNK fn_8000D810(void*);
+extern u8 lbl_80415C70[];
+s32 i,offset; void *part; void *p; void *arg0=(void*)input;
+if(arg0) {
+M2C_FIELD(arg0,void**,0)=lbl_80415C70;
+M2C_FIELD(arg0,void**,0xBC)=lbl_80415C70+0x24;
+M2C_FIELD(arg0,void**,0xC8)=lbl_80415C70+0x38;
+fn_803519D0(fn_802A7B20()+0x354);
+fn_803519D0(fn_802A7B20()+0x354);
+if(M2C_FIELD(arg0,u8*,0xCD)) {
+part=arg0; if(arg0) part=(u8*)arg0+0xC0;
+fn_802A7FC0(fn_802A7B20(),part);
+M2C_FIELD(arg0,u8*,0xCD)=0;
+}
+if(M2C_FIELD(arg0,u8*,0xCC)) {
+part=arg0; if(arg0) part=(u8*)arg0+0xB4;
+((void (*)(void*,void*))fn_8029B550)(fn_8029B430(),part);
+M2C_FIELD(arg0,u8*,0xCC)=0;
+}
+i=0; offset=0;
+do {
+fn_803519D0(fn_802A7B20()+0x354);
+if(i>15) p=NULL; else p=M2C_FIELD((u8*)arg0+offset,void**,0x100);
+if(!p) fn_80351AB0(fn_802A7B20()+0x354);
+else {
+fn_802A1450(p);
+M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD((u8*)arg0+offset,void**,0x100));
+M2C_FIELD((u8*)arg0+offset,void**,0x100)=NULL;
+fn_80351AB0(fn_802A7B20()+0x354);
+}
+++i;offset+=4;
+}while(i<16);
+fn_80351AB0(fn_802A7B20()+0x354);
+fn_80351AB0(fn_802A7B20()+0x354);
+if(arg1>0) fn_8000D810(arg0);
+}
+return (s32)arg0;
+#pragma cplusplus reset
+}
+
+#pragma opt_strength_reduction reset
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
