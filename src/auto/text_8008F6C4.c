@@ -2,6 +2,27 @@
 #include "common.h"
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 
+static inline s32 Variant_GetInt(Variant *v) {
+    if (v->type == 0) return v->value.i;
+    if (v->type == 1) return (s32)v->value.f;
+    return 0;
+}
+
+static inline f32 Variant_GetFloat(Variant *v) {
+    extern const f32 lbl_80571A18;
+    if (v->type == 0) return (f32)v->value.i;
+    if (v->type == 1) return v->value.f;
+    return lbl_80571A18;
+}
+
+static inline const char *Variant_GetString(Variant *v) {
+    extern char lbl_8056ED60[];
+    extern char *lbl_8056FC10;
+    if (v->type != 2) return lbl_8056ED60;
+    if (v->obj != NULL) return (const char *)v->obj + 0xC;
+    return lbl_8056FC10;
+}
+
 s32 fn_8008F6C4(const void *arg0) {
     typedef struct Entry {
         u8 c;
@@ -20,6 +41,76 @@ s32 fn_8008F6C4(const void *arg0) {
         }
     }
     return -1;
+}
+
+void fn_8008F73C(s32 *arg0, Variant *arg1) {
+    M2C_UNK fn_803AC664(s32 *, const char *, ...);
+    M2C_UNK fn_803ACA8C(s32 *);
+    s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    s32 strlen(s32);
+    extern char lbl_8056F3D8[];
+    extern char lbl_8056F3DC[];
+    extern char lbl_8056ED60[];
+    extern char *lbl_8056FC10;
+    extern const f32 lbl_80571A18;
+    const char *str;
+    void *obj;
+    s32 count;
+    s32 len;
+    s32 ret;
+    s32 type;
+
+    type = arg1->type;
+    *arg0 = 0;
+    switch (type) {
+    case 0: {
+        s32 v;
+        if (type == 0) v = arg1->value.i;
+        else if (type == 1) v = (s32)arg1->value.f;
+        else v = 0;
+        fn_803AC664(arg0, lbl_8056F3D8, v);
+        fn_803ACA8C(arg0);
+        break;
+    }
+    case 1: {
+        f32 f;
+        if (type == 0) f = (f32)arg1->value.i;
+        else if (type == 1) f = arg1->value.f;
+        else f = lbl_80571A18;
+        fn_803AC664(arg0, lbl_8056F3DC, f);
+        fn_803ACA8C(arg0);
+        break;
+    }
+    case 2:
+        if (type != 2) {
+            str = lbl_8056ED60;
+        } else if (arg1->obj != NULL) {
+            str = (const char *)arg1->obj + 0xC;
+        } else {
+            str = lbl_8056FC10;
+        }
+        obj = (void *)*arg0;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+        if (str != NULL && *str != 0) {
+            len = strlen((s32)str);
+            if (str == NULL || len <= 0) {
+                ret = 0;
+            } else {
+                ret = fn_803ACD98(arg0, (s32)str, len, 0);
+            }
+            *arg0 = ret;
+        } else {
+            *arg0 = 0;
+        }
+        break;
+    }
 }
 
 #pragma push
