@@ -10770,8 +10770,7 @@ M2C_FIELD(arg0,s32*,0xACC)=e+8;
 fn_8025E67C((u8*)arg0+0xA90,(u8*)arg0+0xAA0,M2C_FIELD(arg0,s32*,0xCEC));
 }
 
-#pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_8025E2F8(void *arg0) {
  void fn_8025E518(void *,s32,s32 *,void *,void *);
  void fn_8025E67C(void *,void *,s32);
@@ -10795,6 +10794,7 @@ void fn_8025E2F8(void *arg0) {
  M2C_FIELD(arg0,s32*,0xACC)=d+8;
  fn_8025E67C((u8*)arg0+0xA90,(u8*)arg0+0xAA0,M2C_FIELD(arg0,s32*,0xCEC));
 }
+#pragma global_optimizer reset
 void fn_8025F704(void *arg0, s32 arg1) {
     s32 limit;
     void (*cb)(void *);
@@ -16502,7 +16502,7 @@ s32 fn_80284214(void *arg0, s32 arg1, s32 *arg2) {
         i=0;
         entry=M2C_FIELD(arg0,u8**,4)+0x180;
         do {
-            if(fn_80282404(entry+0x18,fn_80282748(0x18,0x19))==(u32)arg1) {
+            if((u32)arg1==fn_80282404(entry+0x18,fn_80282748(0x18,0x19))) {
                 found=entry; break;
             }
             i++;
@@ -16801,6 +16801,53 @@ s32 fn_8028597C(void *arg0, u64 *arg1) {
         return 0;
     }
     *arg1 = fn_802825C0(M2C_FIELD(arg0, u8 **, 4) + 0xE0, fn_80282748(0xE0, 0xE8));
+    return 1;
+}
+
+s32 fn_802859F8(void *arg0, s32 arg1, s32 *arg2) {
+    void *result;
+    u32 value;
+    s32 out;
+    void *fn_8028507C(void *, s32);
+    s32 fn_80282748(s32, s32);
+    s32 fn_802824F0(s32, s32);
+
+    *arg2 = 0;
+    result = fn_8028507C(arg0, arg1);
+    if (result == NULL) {
+        return 0;
+    }
+    value = fn_802824F0((s32) result + 1, fn_80282748(1, 2));
+    if (M2C_FIELD(arg0, s32 *, 0x10) == 0xC8) {
+        value = ((value >> 4) & 0xF) + 0x20;
+    }
+    switch (value) {
+    case 0x21:
+        out = 1;
+        break;
+    case 0x22:
+        out = 7;
+        break;
+    case 0x23:
+        out = 8;
+        break;
+    case 0x24:
+        out = 3;
+        break;
+    case 0x25:
+        out = 4;
+        break;
+    case 0x26:
+        out = 5;
+        break;
+    case 0x27:
+        out = 6;
+        break;
+    default:
+        out = 0;
+        break;
+    }
+    *arg2 = out;
     return 1;
 }
 
@@ -19477,13 +19524,16 @@ void fn_80293250(void) {
 #pragma use_lmw_stmw on
 s32 fn_8028462C(void *arg0, s32 arg1, s32 *arg2) {
 #pragma dont_inline on
-    void *found;
-    u8 *entry;
     s32 i;
+    u8 *entry;
+    void *found;
+    u32 id;
+    s32 status;
     s32 valid;
     s32 flag = 0;
     *arg2 = 0;
-    if (!((u32)(M2C_FIELD(arg0,s32 *,0)+1) > 2)) valid = 0;
+    status=M2C_FIELD(arg0,s32 *,0)+1;
+    if (!(((u32)status << __cntlzw(status ^ 2)) >> 31)) valid = 0;
     else {
         s32 kind = M2C_FIELD(arg0,s32 *,0xC);
         if (kind == 0x6B || kind >= 0x6E) flag = 1;
@@ -19494,7 +19544,8 @@ s32 fn_8028462C(void *arg0, s32 arg1, s32 *arg2) {
         found = NULL; i = 0;
         entry = M2C_FIELD(arg0,u8 **,4)+0x180;
         do {
-            if (fn_80282404(entry+0x18,fn_80282748(0x18,0x19)) == (u32)arg1) { found=entry; break; }
+            id=fn_80282404(entry+0x18,fn_80282748(0x18,0x19));
+            if (id == (u32)arg1) { found=entry; break; }
             i++; entry+=0x40;
         } while (i<0x1A);
     }
