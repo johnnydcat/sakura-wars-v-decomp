@@ -1,5 +1,9 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_804552C4[12];
+s32 fn_80304440(void *);
+s32 fn_803086D0(void *);
+void fn_8034BE40(void *, u32);
 extern const f32 lbl_803CC6E0[4];
 static inline void CriAdvance41FF0(void *obj, void *out, s32 count) {
  s32 offset=M2C_FIELD(obj,s32*,0x10);
