@@ -726,6 +726,8 @@ s32 strnlen(const u8 *s, s32 n) {
     return p - s;
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_8033B670(s32 arg0, s32 context) {
 #pragma dont_inline on
     u32 IPCReadReg(u32);
@@ -778,11 +780,6 @@ void fn_8033B670(s32 arg0, s32 context) {
             if (__mailboxAck_8056F810 < 1) __mailboxAck_8056F810++;
         }
         break;
-    case 1:
-    case 2:
-    case 4:
-    case 5:
-        break;
     }
     if (req->cb) {
         OSClearContext(ctx);
@@ -798,6 +795,7 @@ void fn_8033B670(s32 arg0, s32 context) {
     fn_8033D5D0((u32)req, req->type);
 #pragma dont_inline reset
 }
+#pragma pop
 
 void IPCInterruptHandler(s32 arg0, s32 arg1) {
 #pragma dont_inline on
