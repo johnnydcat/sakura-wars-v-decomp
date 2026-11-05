@@ -147,14 +147,12 @@ extern "C" void fn_80362428(void *, s32, s32);
 extern "C" void fn_80074A1C(void *arg0) {
     extern void *lbl_805709A0;
     extern const f32 lbl_80571860;
-    struct Vtx { f32 x, y, z, u, v; u32 color; } vtx[4];
+    struct Vtx { f32 x, y, z, u, v; u32 color; };
     u8 state[0x18];
     f32 w, h, sw, sh, x, y;
     void *screen;
     VChild *child;
     void *p;
-    f32 u1, v1, x1, y1;
-    u32 color;
 
     if (M2C_FIELD(arg0, f32 *, 0xA0) <= lbl_80571860) {
         child = M2C_FIELD(arg0, VChild **, 0x94);
@@ -176,19 +174,41 @@ extern "C" void fn_80074A1C(void *arg0) {
     fn_8036EB8C(screen, &w, &h);
     fn_8036ED10(screen, &sw, &sh);
     fn_8036ECD0(screen, &x, &y);
-    u1 = w / w;
-    v1 = h / h;
-    x1 = x + w / sw;
-    y1 = y + h / sh;
-    color = ((s32)M2C_FIELD(arg0, f32 *, 0xA0) << 24) | 0xFFFFFF;
-    vtx[0].x = x;  vtx[0].y = y;  vtx[0].z = lbl_80571860; vtx[0].u = lbl_80571860; vtx[0].v = lbl_80571860; vtx[0].color = color;
-    vtx[1].x = x;  vtx[1].y = y1; vtx[1].z = lbl_80571860; vtx[1].u = lbl_80571860; vtx[1].v = v1; vtx[1].color = color;
-    vtx[2].x = x1; vtx[2].y = y;  vtx[2].z = lbl_80571860; vtx[2].u = u1; vtx[2].v = lbl_80571860; vtx[2].color = color;
-    vtx[3].x = x1; vtx[3].y = y1; vtx[3].z = lbl_80571860; vtx[3].u = u1; vtx[3].v = v1; vtx[3].color = color;
-    fn_80362428(vtx, 4, 1);
+    {
+        struct Vtx vtx[4];
+        f32 u1 = w / w;
+        f32 v1 = h / h;
+        u32 color = ((s32)M2C_FIELD(arg0, f32 *, 0xA0) << 24) | 0xFFFFFF;
+        vtx[0].x = x;
+        vtx[0].y = y;
+        vtx[0].z = lbl_80571860;
+        vtx[0].u = lbl_80571860;
+        vtx[0].v = lbl_80571860;
+        vtx[0].color = color;
+        vtx[1].x = x;
+        vtx[1].y = y + h / sh;
+        vtx[1].z = lbl_80571860;
+        vtx[1].u = lbl_80571860;
+        vtx[1].v = v1;
+        vtx[1].color = color;
+        vtx[2].x = x + w / sw;
+        vtx[2].y = y;
+        vtx[2].z = lbl_80571860;
+        vtx[2].u = u1;
+        vtx[2].v = lbl_80571860;
+        vtx[2].color = color;
+        vtx[3].x = vtx[2].x;
+        vtx[3].y = vtx[1].y;
+        vtx[3].z = lbl_80571860;
+        vtx[3].u = u1;
+        vtx[3].v = v1;
+        vtx[3].color = color;
+        fn_80362428(vtx, 4, 1);
+    }
     fn_800AEDE4(state, -1);
 }
 
+#pragma cplusplus off
 void fn_80074F18(void *arg0) {
  Pair74F18 src;
  Value74F18 x;
@@ -238,6 +258,4 @@ t15.v=fn_803AD394(&x);
 M2C_FIELD(arg0,f32*,176)=*(f32*)&t15.i.lo;
 zero=0;fn_8009429C(arg0,&zero);
 }
-
-#pragma cplusplus off
 
