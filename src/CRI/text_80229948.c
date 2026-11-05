@@ -11566,7 +11566,9 @@ u8 *dst;
 CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xBFC));
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
-CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xC40));
+a=M2C_FIELD(arg0,s32*,0xCDC);
+b=M2C_FIELD(arg0,s32*,0xCE0);
+CriOffsets8025E2F8(offsets,a,b,(s16*)((u8*)arg0+0xC40));
 count=M2C_FIELD(arg0,s16*,0xC42);
 dst=(u8*)arg0+0xAA0;
 c=M2C_FIELD(arg0,s32*,0xC38);
@@ -12366,14 +12368,15 @@ s32 fn_8026F49C(void *arg0,s32 *arg1) {
  s32 rate, amount,total;
  switch(*arg1) {
  case 0: {
+ void *q;
  void *p;
  M2C_FIELD(sub,s32 *,0x30)=0;
  p=M2C_FIELD(arg0,void **,0x20AC);
- amount=(s32)((u8 *)arg0+0x1098);
+ q=(u8 *)arg0+0x1098;
  handle=*(void **)p;
  if(M2C_FIELD(p,s32 *,0x2C)!=1) {
  fn_80231B9C((s32)handle,0);
- fn_80281624((void *)amount,0);
+ fn_80281624(q,0);
  } break;
  }
  case 1: fn_80231B9C((s32)handle,1);fn_80281624((u8 *)arg0+0x1098,1);break;
@@ -13923,7 +13926,7 @@ ret0:
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
  void fn_802776D0(s64,s32,s32,s32,void *);
  void fn_802778A8(void *,void *);
