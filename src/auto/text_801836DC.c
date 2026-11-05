@@ -17864,6 +17864,8 @@ void fn_801CDD3C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void fn_8039EA04(void *, void *, s32);
     extern const struct Quat lbl_803C4928;
     extern const f32 lbl_80573928;
+    u8 *p10;
+    u8 *p20;
     struct V4 out;
     struct Quat cp1;
     struct Quat cp2;
@@ -17872,28 +17874,29 @@ void fn_801CDD3C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     struct Quat tmp2;
     struct Quat tmp3;
 
+    p10 = (u8 *) arg0 + 0x10;
+    p20 = (u8 *) arg0 + 0x20;
     fn_803A1240(&tmp1, (s32) arg1, arg2);
     cp1 = tmp1;
-    M2C_FIELD(arg0, f32 *, 0x20) = ((struct V4 *) &cp1)->x;
-    M2C_FIELD(arg0, f32 *, 0x24) = ((struct V4 *) &cp1)->y;
-    M2C_FIELD(arg0, f32 *, 0x28) = ((struct V4 *) &cp1)->z;
-    M2C_FIELD(arg0, f32 *, 0x2C) = ((struct V4 *) &cp1)->w;
-    fn_803A1100((struct Quat *) ((u8 *) arg0 + 0x20), (struct Quat *) ((u8 *) arg0 + 0x20));
-    fn_803A12B0(&tmp2, (struct Quat *) ((u8 *) arg0 + 0x20),
-                 fn_803A10FC((f32 *) ((u8 *) arg0 + 0x20), (void *) &lbl_803C4928));
+    M2C_FIELD(p20, f32 *, 0x0) = ((struct V4 *) &cp1)->x;
+    M2C_FIELD(p20, f32 *, 0x4) = ((struct V4 *) &cp1)->y;
+    M2C_FIELD(p20, f32 *, 0x8) = ((struct V4 *) &cp1)->z;
+    M2C_FIELD(p20, f32 *, 0xC) = ((struct V4 *) &cp1)->w;
+    fn_803A1100((struct Quat *) p20, (struct Quat *) p20);
+    fn_803A12B0(&tmp2, (struct Quat *) p20, fn_803A10FC((f32 *) p20, (void *) &lbl_803C4928));
     cp0 = tmp2;
     fn_803A1240(&tmp3, (s32) &lbl_803C4928, (s32) &cp0);
     cp2 = tmp3;
-    M2C_FIELD(arg0, f32 *, 0x10) = ((struct V4 *) &cp2)->x;
-    M2C_FIELD(arg0, f32 *, 0x14) = ((struct V4 *) &cp2)->y;
-    M2C_FIELD(arg0, f32 *, 0x18) = ((struct V4 *) &cp2)->z;
-    M2C_FIELD(arg0, f32 *, 0x1C) = ((struct V4 *) &cp2)->w;
-    fn_803A1100((struct Quat *) ((u8 *) arg0 + 0x10), (struct Quat *) ((u8 *) arg0 + 0x10));
-    fn_803A1018((f32 *) arg0, (u8 *) arg0 + 0x10, (u8 *) arg0 + 0x20);
+    M2C_FIELD(p10, f32 *, 0x0) = ((struct V4 *) &cp2)->x;
+    M2C_FIELD(p10, f32 *, 0x4) = ((struct V4 *) &cp2)->y;
+    M2C_FIELD(p10, f32 *, 0x8) = ((struct V4 *) &cp2)->z;
+    M2C_FIELD(p10, f32 *, 0xC) = ((struct V4 *) &cp2)->w;
+    fn_803A1100((struct Quat *) p10, (struct Quat *) p10);
+    fn_803A1018((f32 *) arg0, p10, p20);
     Vec4Copy_Set((Vec4Copy *) &out,
                  -fn_803A10FC((f32 *) arg0, arg1),
-                 -fn_803A10FC((f32 *) ((u8 *) arg0 + 0x10), arg1),
-                 -fn_803A10FC((f32 *) ((u8 *) arg0 + 0x20), arg1),
+                 -fn_803A10FC((f32 *) p10, arg1),
+                 -fn_803A10FC((f32 *) p20, arg1),
                  lbl_80573928);
     fn_8039E508(arg0, arg0);
     fn_8039E544((s32) arg0, &out);
