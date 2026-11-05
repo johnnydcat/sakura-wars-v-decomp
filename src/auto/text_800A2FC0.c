@@ -3378,7 +3378,7 @@ extern "C" void *fn_800B0E2C(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 void fn_800B1034(void *arg0){
 extern void *lbl_805709A0;
-extern f32 lbl_80571DA4;
+extern const f32 lbl_80571DA4;
 s32 fn_80362950(void *);
 s32 fn_80362980(void *);
 M2C_UNK fn_80362968(void *);
@@ -3407,7 +3407,7 @@ fn_8036DAF8(&p,0);fn_80362968(lbl_805709A0);
 s32 fn_800B12AC(void *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta){
  s32 fn_80381544(f32);
  f32 fn_80381560(s32);
- extern f32 lbl_80571DA4;
+ extern const f32 lbl_80571DA4;
  s32 done=0;
  s32 base=start;
  f32 one=lbl_80571DA4;
