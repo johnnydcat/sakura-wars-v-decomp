@@ -1,5 +1,11 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+static inline void SetRandomVector(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
+    dst[3] = w;
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+}
 struct SaveEntry8000 { u16 id; u8 pad2[2]; u8 used; u8 pad5[3]; s32 val; u8 body[0x11CC - 0xC]; };
 struct SaveData8000 { u8 pad[0xD3C4]; struct SaveEntry8000 e[0x31]; };
 
@@ -21604,6 +21610,44 @@ void *fn_800636FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         fn_80063A78(arg0);
     }
     return arg0;
+}
+
+s32 fn_80063770(void *arg0) {
+    void fn_800643CC(void *);
+    void fn_80063A94(void *, s32);
+    void *temp_r31;
+    void *temp_r3_2;
+    void *temp_r4;
+    void *temp_r5;
+
+    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+        return;
+    }
+    fn_800643CC(arg0);
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x20000000)) {
+        M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
+        return;
+    }
+    temp_r31 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 8);
+    if (temp_r31 != NULL) {
+        fn_80063A94(temp_r31, M2C_FIELD(temp_r31, s32 *, 0xF0));
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x48) != 0
+            && M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x28) != 0
+            && !(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0), u32 *, 0x18) & 0x8000)) {
+            M2C_FIELD(M2C_FIELD(temp_r31, void **, 0x10), void (**)(void *), 0x38)(temp_r31);
+        }
+    }
+    temp_r4 = M2C_FIELD(arg0, void **, 0x38);
+    temp_r3_2 = M2C_FIELD(temp_r4, void **, 4);
+    if (temp_r3_2 != NULL) {
+        temp_r5 = M2C_FIELD(arg0, void **, 0x38);
+        if (M2C_FIELD(temp_r5, s32 *, 0x38) == 0
+            && M2C_FIELD(temp_r4, s32 *, 0x48) != 0
+            && M2C_FIELD(temp_r5, s32 *, 0x28) != 0
+            && !(M2C_FIELD(M2C_FIELD(temp_r5, void **, 0), u32 *, 0x18) & 0x8000)) {
+            M2C_FIELD(M2C_FIELD(temp_r3_2, void **, 0x10), void (**)(void *), 0x38)(temp_r3_2);
+        }
+    }
 }
 
 void fn_800639E0(void *arg0) {
