@@ -1994,6 +1994,33 @@ s32 fn_8030D710(s32 chan, s32 *buf, s32 len, s32 type)
     return 1;
 }
 
+s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
+    extern u8 Ecb_804E6320[];
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
+    u8 *exi;
+    s32 level;
+
+    exi = Ecb_804E6320 + (chan << 6);
+    level = OSDisableInterrupts();
+    if ((M2C_FIELD(exi, volatile u32 *, 0xC) & 3) || !(M2C_FIELD(exi, volatile u32 *, 0xC) & 4)) {
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    M2C_FIELD(exi, s32 *, 0x4) = callback;
+    if (callback != 0) {
+        *(volatile u32 *)(0xCD006800 + chan * 0x14) = (*(volatile u32 *)(0xCD006800 + chan * 0x14) & 0x7F5) | 8;
+        __OSUnmaskInterrupts(0x200000U >> (chan * 3));
+    }
+    M2C_FIELD(exi, volatile u32 *, 0xC) |= 1;
+    *(volatile u32 *)(0xCD006804 + chan * 0x14) = (u32)buf & ~0x1F;
+    *(volatile u32 *)(0xCD006808 + chan * 0x14) = len;
+    *(volatile u32 *)(0xCD00680C + chan * 0x14) = (type << 2) | 3;
+    OSRestoreInterrupts(level);
+    return 1;
+}
+
 #pragma push
 #pragma scheduling off
 s32 fn_8030DB40(s32 arg0, s32 arg1) {
@@ -2260,6 +2287,43 @@ s32 fn_8030FB50(const char *fname, s32 cb, s32 ctx) {
     M2C_FIELD(buf, s32 *, 0x104) = ctx;
     M2C_FIELD(buf, s32 *, 0x108) = 0;
     return IOS_IoctlAsync(__fsFd_8056F7A8, 7, (M2C_UNK)buf, 0x40, 0, 0, _isfsFuncCb, buf);
+}
+
+s32 fn_8030FF70(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 otherPerm) {
+    extern s32 hId_805705BC;
+    extern s32 __fsFd_8056F7A8;
+    u32 strnlen(const char *, u32);
+    void *iosAllocAligned(s32, s32, s32);
+    s32 fn_8033C800(s32, s32, void *, s32, void *, s32);
+    void *memcpy(void *, const void *, u32);
+    M2C_UNK iosFree(s32, void *);
+    u32 len;
+    u8 *buf;
+    s32 ret;
+
+    buf = NULL;
+    if (fname == NULL || __fsFd_8056F7A8 < 0 || (len = strnlen(fname, 0x40)) == 0x40) {
+        ret = -0x65;
+        goto done;
+    }
+    buf = iosAllocAligned(hId_805705BC, 0x140, 0x20);
+    if (buf == NULL) {
+        ret = -0x16;
+        goto done;
+    }
+    memcpy(buf + 6, fname, len + 1);
+    buf[0x49] = attr;
+    buf[0x46] = ownerPerm;
+    buf[0x47] = groupPerm;
+    buf[0x48] = otherPerm;
+    ret = fn_8033C800(__fsFd_8056F7A8, 9, buf, 0x4C, NULL, 0);
+done:
+    if (buf != NULL) {
+        if (buf != NULL) {
+            iosFree(hId_805705BC, buf);
+        }
+    }
+    return ret;
 }
 
 s32 fn_80310070(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 otherPerm, s32 cb, s32 ctx) {
