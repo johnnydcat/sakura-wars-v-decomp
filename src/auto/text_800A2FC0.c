@@ -4225,8 +4225,9 @@ void fn_800B5660(void *arg0) {
                     s->angle = s->angle - (s->hi - s->lo);
                 }
             } else {
+                u32 *p = (u32 *) ((u8 *) arg0 + 4);
                 s->angle = s->hi;
-                M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+                *p &= ~0x8000;
             }
         }
         fn_800B5078(arg0);
@@ -9915,9 +9916,9 @@ fn_800D80E4(arg0,10);
 }
 }
 
-void fn_800D7A74(void) {
-    M2C_UNK fn_800D7A78();
-    fn_800D7A78();
+void fn_800D7A74(void *arg0) {
+    M2C_UNK fn_800D7A78(void *);
+    fn_800D7A78(arg0);
 }
 
 void *fn_800D7E14(void *arg0, s32 arg1) {
@@ -13466,6 +13467,40 @@ s32 arg0;
     extern M2C_UNK lbl_803BC040[18];
 
     return lbl_803BC040[arg0];
+}
+
+void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
+    u32 i;
+    u32 bit;
+    u32 base;
+    u32 result;
+    u32 v;
+    u32 exp;
+    u32 mod;
+
+    if (arg1 < 1) {
+        return;
+    }
+    exp = M2C_FIELD(arg2, u32 *, 0);
+    mod = M2C_FIELD(arg2, u32 *, 4);
+    for (i = 0; i < arg1; i++, arg0++) {
+        v = *arg0 + 1;
+        result = 1;
+        if (exp & 1) {
+            result = v % mod;
+        }
+        base = (v * v) % mod;
+        for (bit = 1; bit < 32; bit++) {
+            if (exp & (1 << bit)) {
+                result = (result * base) % mod;
+            }
+            base = (base * base) % mod;
+        }
+        *arg0 = result % mod;
+        if (*arg0 == 10) {
+            *arg0 = 0;
+        }
+    }
 }
 
 void fn_800EE2A0(u8 *arg0, u32 arg1, void *arg2) {
