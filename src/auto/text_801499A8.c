@@ -24,6 +24,10 @@ static inline s32 fn_8056FF40_test(u32 mask) {
     return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) != 0;
 }
 
+static inline s32 fn_8056FF40_test2(void) {
+    return fn_8056FF40_test(0x20800);
+}
+
 void fn_801499A8(s32 arg0) {
     M2C_UNK fn_80147E80(s32);
     fn_80147E80(arg0 - 0x34);
