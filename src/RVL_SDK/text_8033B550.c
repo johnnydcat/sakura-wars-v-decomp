@@ -1,5 +1,18 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static void *FindContainingHeap(void *list, u32 address) {
+ s32 fn_80342910(void *,s32);
+ void *node=NULL;
+ void *found;
+ while((s32)(node=(void *)fn_80342910(list,(s32)node))!=0) {
+ if(M2C_FIELD(node,u32 *,0x18)<=address && address<M2C_FIELD(node,u32 *,0x1C)) {
+ found=FindContainingHeap((u8 *)node+12,address);
+ if((s32)found!=0) return found;
+ return node;
+ }
+ }
+ return NULL;
+}
 typedef struct Point8033E870 { f32 x, y; s8 state, valid; u8 pad[2]; } Point8033E870;
 extern f32 lbl_8056F860;
 static inline s32 nandIsPrivateError(s32 error) {
