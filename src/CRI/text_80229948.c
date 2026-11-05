@@ -2084,8 +2084,8 @@ void fn_802308DC(void *arg0, s32 arg1) {
     void fn_802371E8(void);
     void fn_80231A88(void *, s32);
     void fn_80233834(void *);
-    s32 i;
     u8 *p;
+    s32 i;
     void **obj;
 
     i = 0;
