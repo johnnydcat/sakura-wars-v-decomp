@@ -189,6 +189,7 @@ struct FxObj {
     virtual void slot16();
 };
 
+extern "C" inline void UpdatePriorityObj(void *obj) { ((FxObj*)obj)->slot2(); }
 struct FxHandler {
     virtual void slot0();
     virtual void handle(void *owner, s32 arg1, s32 arg2);
@@ -2320,6 +2321,7 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     return (M2C_UNK) arg0;
 }
 
+#pragma scheduling reset
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma global_optimizer off
@@ -2334,9 +2336,9 @@ M2C_UNK fn_8000D810(void*);
 extern u8 lbl_80415C70[];
 s32 i; void *part; void *part2; s32 offset; void *p; 
 if(arg0) {
-M2C_FIELD(arg0,u32*,0)=(u32)lbl_80415C70;
-M2C_FIELD(arg0,u32*,0xBC)=(u32)lbl_80415C70+0x24;
-M2C_FIELD(arg0,u32*,0xC8)=(u32)lbl_80415C70+0x38;
+M2C_FIELD(arg0,void**,0)=lbl_80415C70;
+M2C_FIELD(arg0,void**,0xBC)=(u8*)M2C_FIELD(arg0,void**,0)+0x24;
+M2C_FIELD(arg0,void**,0xC8)=(u8*)M2C_FIELD(arg0,void**,0)+0x38;
 fn_803519D0(fn_802A7B20()+0x354);
 fn_803519D0(fn_802A7B20()+0x354);
 if(M2C_FIELD(arg0,u8*,0xCD)) {
