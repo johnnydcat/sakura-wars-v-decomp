@@ -1086,6 +1086,7 @@ void fn_8038BBFC(void *arg0) {
         y0 = M2C_FIELD(v, f32 *, 4);
         x0 = M2C_FIELD(v, f32 *, 0);
         *(volatile f32 *)0xCC008000 = x0;
+        v = M2C_FIELD(arg0, u8 **, 0xC);
         *(volatile f32 *)0xCC008000 = y0;
         *(volatile f32 *)0xCC008000 = z0;
         z1 = M2C_FIELD(w, f32 *, 8);
@@ -1094,7 +1095,7 @@ void fn_8038BBFC(void *arg0) {
         *(volatile f32 *)0xCC008000 = x1;
         *(volatile f32 *)0xCC008000 = y1;
         *(volatile f32 *)0xCC008000 = z1;
-        *(volatile u32 *)0xCC008000 = ((u32 *) M2C_FIELD(arg0, u8 **, 0xC))[idx];
+        *(volatile u32 *)0xCC008000 = M2C_FIELD(v + idx * 4, u32 *, 0);
         if (uv != NULL) {
             u = ((f32 *) uv)[idx * 2];
             t = ((f32 *) uv)[idx * 2 + 1];
@@ -13042,7 +13043,7 @@ end:
 
 #pragma use_lmw_stmw on
 s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
-    void *fn_8000D7B8(u32);
+    s32 fn_8000D7B8(s32);
     void fn_8000D82C(void *);
     M2C_UNK fn_8037EDD0();
     extern u8 *lbl_8056FC10;
@@ -13057,7 +13058,7 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
     offset=(s32 *)(arg1+4);
     *(s32 *)arg1=arg0->count;
     out=arg1+arg0->count*4+4;
-    table=fn_8000D7B8(arg0->count*4);
+    table=(u8 **)fn_8000D7B8(arg0->count*4);
     for(i=0;i<64;i++) {
         node=arg0->buckets[i];
         while(node) {
@@ -13066,14 +13067,13 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
         }
     }
     for(i=0;i<arg0->count;i++) {
-        *offset=out-arg1;
+        offset[i]=out-arg1;
         node=table[i];
-        src=(u8 *)*(s32 *)node;
+        src=*(u8 **)node;
         src=src ? src+12 : lbl_8056FC10;
-        node=*(u8 **)node;
+        node=(u8 *)*(s32 *)node;
         length=node ? M2C_FIELD(node,s32 *,4) : 0;
         fn_8037EDD0(out,src,length+1);
-        offset++;
         out=out+length+1;
     }
     fn_8000D82C(table);
