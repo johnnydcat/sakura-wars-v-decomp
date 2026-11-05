@@ -1561,13 +1561,12 @@ void fn_8033D690(void *arg0) {
     u32 g0,g1;
     f32 sensitivity;
     extern u32 lbl_8057066C;
+    s8 *end;
     s32 invalid=-1;
-    u32 end;
     s8 *p;
-    s32 clear;
-    clear=0;
+    s32 clear=0;
     minus=lbl_805754B0; one=lbl_805754B4; lo=lbl_805754B8;
-    end=(u32)arg0+0xf0;
+    end=(s8 *)arg0+0xf0;
     p = (s8 *)arg0 + 0x114;
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
     hi=lbl_805754BC;
@@ -1625,7 +1624,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *, 0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=clear;
-    do { p[8]=invalid; p-=12; } while((u32)p >= end);
+    do { p[8]=invalid; p-=12; } while((u32)p >= (u32)end);
     p=(s8 *)arg0+0x12c;
     do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0x120);
     M2C_FIELD(arg0, u8 *, 0x13b)=clear;
@@ -4465,6 +4464,23 @@ void *OSAllocFromMEM1ArenaLo(u32 size, u32 align) {
     return (void *) ptr;
 }
 
+void __AIClockInit(s32 mode){
+ s32 OSGetTick(void);u32 start0,start1,start2,start3,start4;
+ *(volatile u32*)0xCD800180=((*(volatile u32*)0xCD800180&~0x100)|(mode<<8))&~0x80;
+ *(volatile u32*)0xCD8001D0&=0x3fffffff;
+ start0=OSGetTick();
+ while(((OSGetTick()-start0)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100){}
+ if(mode==0)*(volatile u32*)0xCD8001CC=(((*(volatile u32*)0xCD8001CC&0xfffc003f)|0xfc0)&0xf803ffc0)|0x04640000;
+ else *(volatile u32*)0xCD8001CC=((((*(volatile u32*)0xCD8001CC&0xfffc003f)|0xffc0)&0xffffffc0)|0xe)&0xf803ffff|0x04b00000;
+ start1=OSGetTick();while(((OSGetTick()-start1)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100){}
+ *(volatile u32*)0xCD8001D0&=~0x10000000;
+ start2=OSGetTick();while(((OSGetTick()-start2)*8)/((*(volatile u32*)0x800000F8/4)/125000)<1000){}
+ *(volatile u32*)0xCD8001D0=(*(volatile u32*)0xCD8001D0&~0x40000000)|0x40000000;
+ start3=OSGetTick();while(((OSGetTick()-start3)*8)/((*(volatile u32*)0x800000F8/4)/125000)<1000){}
+ *(volatile u32*)0xCD8001D0=(*(volatile u32*)0xCD8001D0&~0x80000000)|0x80000000;
+ start4=OSGetTick();while(((OSGetTick()-start4)*8)/((*(volatile u32*)0x800000F8/4)/125000)<1000){}
+}
+
 #pragma push
 #pragma dont_inline on
 void __OSInitAudioSystem(void) {
@@ -5977,7 +5993,7 @@ void fn_80352120(s32 arg0) {
     s32 OSDisableScheduler(void);
     s32 OSEnableScheduler(void);
     void __OSShutdownDevices(s32);
-    M2C_UNK fn_80357050(s32);
+    void fn_80357050(s32);
     void fn_80351CB0(s32, s32);
     M2C_UNK __OSInitSTM(void);
     M2C_UNK __OSHotReset(void);
@@ -6183,7 +6199,6 @@ if(success) M2C_FIELD(scb,s32 *,0x40)=64;
 }
 
 #pragma global_optimizer off
-#pragma opt_lifetimes off
 void __OSInitSram(void) {
     s32 EXIDeselect(s32);
     s32 EXIDma(s32, void *, s32, s32, s32);
@@ -6195,7 +6210,6 @@ void __OSInitSram(void) {
     void DCInvalidateRange(void *, u32);
     M2C_UNK UnlockSram(s32, s32);
     s32 sp8;
-    s32 first;
     s32 error;
     s32 success;
     s32 value;
@@ -6211,8 +6225,7 @@ void __OSInitSram(void) {
         success = 0;
     } else {
         sp8 = 0x20000100;
-        first = EXIImm(0, &sp8, 4, 1, 0) == 0;
-        error = first | (EXISync(0) == 0);
+        error = (EXISync(0) == 0) | (EXIImm(0, &sp8, 4, 1, 0) == 0);
         error |= EXIDma(0, Scb_804EE300, 0x40, 0, 0) == 0;
         error |= EXISync(0) == 0;
         error |= EXIDeselect(0) == 0;
@@ -6235,7 +6248,6 @@ void __OSInitSram(void) {
         UnlockSram(1, 0x14);
     }
 }
-#pragma opt_lifetimes reset
 #pragma global_optimizer reset
 s32 __OSSyncSram(void) {
     return M2C_FIELD(Scb_804EE300, s32 *, 0x4C);
@@ -9607,9 +9619,9 @@ void fn_8035C360(s32 arg0) {
     void fn_802D3500(void);
     void fn_8035B420(void*,void*,void*);
     void *buffers[4];
-    u32 i, index;
+    u32 i;
     u32 *p,*q,*r;
-    u8 *output;
+    u32 output;
     u8 *base=lbl_804FA880;
     lbl_805708F0=0; lbl_805708EC=0; lbl_805708C8=arg0; lbl_805708D8=0;
     p=(u32*)(base+0x8e0); for(i=0;i<288;i++) *p++=0;
@@ -9622,11 +9634,11 @@ void fn_8035C360(s32 arg0) {
     fn_802D3430((s32)fn_8035C130);
     buffers[0]=base+0x40; buffers[1]=(u8*)buffers[0]+0x168; buffers[2]=(u8*)buffers[0]+0x2d0; buffers[3]=(u8*)buffers[0]+0x438;
     lbl_805708BC=18; lbl_805708C0=18; lbl_805708C4=180;
-    if(lbl_805708C8==1) { output=base+0x8e0; fn_8035B420(base+0x5e0,output+0x300,buffers); }
-    else { output=base+0x8e0; fn_8035B420(base+0x5e0,output+0x180,buffers); }
+    if(lbl_805708C8==1) { output=(u32)base+0x8e0; fn_8035B420(base+0x5e0,(void*)(output+0x300),buffers); }
+    else { output=(u32)base+0x8e0; fn_8035B420(base+0x5e0,(void*)(output+0x180),buffers); }
     lbl_805708E8=1; lbl_805708E4=0;
-    if(lbl_805708C8==1) { index=lbl_805708EC; output=base+0x8e0; fn_802D3480(output+index*0x180,0x180); lbl_805708EC++; }
-    else { index=lbl_805708F0; output=base+0x8e0; fn_802D3480(output+index*0x180,0x180); }
+    if(lbl_805708C8==1) { output=(u32)base+0x8e0; fn_802D3480((void*)(output+lbl_805708EC*0x180),0x180); lbl_805708EC++; }
+    else { output=(u32)base+0x8e0; fn_802D3480((void*)(output+lbl_805708F0*0x180),0x180); }
     fn_802D3500(); lbl_805708B8=0;
 }
 #pragma global_optimizer reset
