@@ -1040,7 +1040,7 @@ void fn_8009ABB8(void *arg0) {
 
 }
 
-s32 fn_8009ABBC(void) {
+s32 fn_8009ABBC(void *arg0) {
     return 0;
 }
 
