@@ -7769,7 +7769,7 @@ void fn_8001D20C(void *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
 void fn_8001D2AC(void *arg0, Unk8001D20CEntry *arr, u32 count) {
 #pragma dont_inline on
 extern const f32 lbl_80570FA4;
-s32 highs[32], lows[32];
+s32 lows[32], highs[32];
 s32 top,lo,hi,i,j;
 Unk8001D20CEntry tmp;
 if(count>1) {
@@ -7788,7 +7788,7 @@ arr[i].unk0=arr[j].unk0; arr[i].unk4=arr[j].unk4;
 arr[j].unk0=tmp.unk0; arr[j].unk4=tmp.unk4;
 i++; j--;
 }
-if(i<=hi && j>=lo && i!=j) { highs[top]=hi; lows[top]=i; top++; hi=i-1; continue; }
+if(i<=hi && j>=lo && i!=j) { lows[top]=i; highs[top]=hi; top++; hi=i-1; continue; }
 }
 if(top==0) break;
 top--; lo=lows[top]; hi=highs[top];
