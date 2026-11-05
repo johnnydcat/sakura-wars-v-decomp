@@ -3887,7 +3887,7 @@ if(i<high) fn_803634F0(arg0,i,high);
 #pragma use_lmw_stmw reset
 
 void fn_8036365C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803634F0(s32, s32, s32);
+    
     if (arg1 > 1) {
         fn_803634F0(arg0, 0, arg1 - 1);
     }
