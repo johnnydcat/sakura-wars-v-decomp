@@ -1450,6 +1450,55 @@ void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  fn_802355A8(M2C_FIELD(arg0,void **,4));
 }
 
+void fn_8022E0C8(void *arg0) {
+    void fn_802371DC(void);
+    void fn_802371E0(void);
+    void fn_8022E1F8(void *);
+    void fn_8022E330(void *);
+    void fn_8022D6A8(void *);
+    void fn_8022DAEC(void *);
+    void fn_8022DF10(void *);
+    s32 fn_802359E0(void *);
+    s32 fn_80235B10(void *);
+    s32 fn_80235B18(void *);
+    void fn_802360C0(void *);
+    void *obj;
+    s16 kind;
+    s32 a, b;
+
+    if (M2C_FIELD(arg0, s32 *, 0xA8) > 0) {
+        fn_802371DC();
+        fn_8022E1F8(arg0);
+        fn_802371E0();
+    }
+    if (M2C_FIELD(arg0, s8 *, 0x1) == 2) {
+        obj = M2C_FIELD(arg0, void **, 0x4);
+        if (fn_802359E0(obj) == 0) {
+            fn_8022DAEC(arg0);
+        }
+        fn_802360C0(obj);
+        if (fn_802359E0(obj) == 3) {
+            fn_8022DF10(arg0);
+        }
+        kind = M2C_FIELD(obj, s16 *, 0x98);
+        if (((u16) (kind - 0xA) <= 2) || (kind == 0x14) || (kind == 0xF)) {
+            obj = M2C_FIELD(arg0, void **, 0x4);
+            a = fn_80235B10(obj);
+            b = fn_80235B18(obj);
+            M2C_FIELD(arg0, s32 *, 0x2C) += b;
+            M2C_FIELD(arg0, s32 *, 0x30) += a;
+            M2C_FIELD(arg0, s32 *, 0x34) += b;
+        }
+    } else if (M2C_FIELD(arg0, s8 *, 0x1) == 1) {
+        fn_8022D6A8(arg0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xAC) > 0) {
+        fn_802371DC();
+        fn_8022E330(arg0);
+        fn_802371E0();
+    }
+}
+
 #pragma use_lmw_stmw on
 void fn_8022E330(void *arg0) {
     BufRange range;
