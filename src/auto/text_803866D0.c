@@ -1579,6 +1579,55 @@ void fn_8038D420(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+void fn_8038D4F8(void *arg0, void *arg1) {
+void fn_8039E2A8(s32,s32,s32);
+void fn_8038E8B8(s32,s32,s32,s32,s32,s32*);
+void fn_8038E668(u16*,u16*,s32);
+s32 fn_8038DB3C(void*,f32);
+extern u8 lbl_8056EA30[];
+f32 mtx[12];
+void *p=M2C_FIELD(arg0,void**,0x10);
+void *node=arg1;
+s32 n,size,index=0,idx1,idx2,idx;
+u8 *buf,*end;
+fn_80388C98();
+n=M2C_FIELD(p,s16*,4)+M2C_FIELD(p,s16*,0x14);
+buf=(u8*)fn_80388CAC(n*96);
+size=(M2C_FIELD(p,s16*,4)*2+63)&~63;
+idx1=fn_80388CAC(size);
+idx2=fn_80388CAC(size);
+fn_8038E668((u16*)idx1,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
+end=buf+n*48;
+while(node) {
+if(M2C_FIELD(node,s32*,8)) {
+fn_8039E2A8((s32)mtx,(s32)lbl_8056EA30,M2C_FIELD(node,s32*,8));
+if(M2C_FIELD(arg0,s32*,8)) {
+s32 next=fn_8038DB3C(arg0,mtx[11]);
+if(index!=next) {
+index=next;
+p=M2C_FIELD(arg0,void**,0x10+next*4);
+fn_8038E668((u16*)idx1,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
+}
+}
+if(!(M2C_FIELD(node,u32*,0)&0x40000000)) idx=idx1;
+else {
+u8 *entry;u16 *flag;s32 i;
+fn_8038E668((u16*)idx2,(u16*)idx1,M2C_FIELD(p,s16*,4));
+entry=M2C_FIELD(p,u8**,12);flag=(u16*)idx2;
+for(i=0;i<M2C_FIELD(p,s16*,4);i++,entry+=96,flag++) {
+if((M2C_FIELD(node,u32*,16)|(M2C_FIELD(entry,u32*,0x54)&M2C_FIELD(node,u32*,12)))==M2C_FIELD(node,u32*,20)) *flag&=0xFFFB;
+else *flag|=4;
+}
+idx=idx2;
+}
+((void (*)(void*))fn_8038D0F4)(mtx);
+fn_8038E8B8((s32)buf,M2C_FIELD(p,s32*,16),M2C_FIELD(p,s32*,12),idx,M2C_FIELD(p,s16*,4),(s32*)mtx);
+fn_8038D124(p,buf,end,idx);
+}
+node=M2C_FIELD(node,void**,4);
+}
+}
+
 #pragma use_lmw_stmw on
 M2C_UNK fn_8038D6C0(void *a0, void *a1, void *a2, f32 farg0, f32 farg1, f32 farg2) {
     void fn_8038E078(s32, s32, s32, s32, f32);
@@ -2032,6 +2081,54 @@ void fn_8038E8AC(s32 arg0, s32 arg1) {
     lbl_80570B38 = arg0;
     lbl_80570B3C = arg1;
 }
+
+#pragma use_lmw_stmw on
+void fn_8038E8B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
+#pragma dont_inline on
+void fn_8039E270();
+void fn_8039E2BC(s32,s32);
+M2C_UNK fn_8039E37C(s32,s32);
+void fn_8039E2A8(s32,s32,s32);
+void fn_8039F7B4(f32*,const f32*);
+void fn_8039F828(f32*,const f32*);
+void fn_803A0730();
+void fn_803A0768();
+void fn_803A091C();
+void fn_803A0AD0();
+extern s32 lbl_80570B38,lbl_80570B3C,lbl_80570AE8;
+f32 m[12];
+f32 q[4];
+s32 dst=arg0;
+s32 index;
+u16 mask;
+if(arg4>0) fn_8039E270(arg0,arg5);
+while(arg4>0) {
+ if(lbl_80570B38 && (M2C_FIELD(arg3,u16*,0)&1) && (index=fn_8038DAF8((void**)lbl_80570B38,M2C_FIELD(arg2,u32*,0x54)))>=0) {
+ fn_8039E2A8(dst,(s32)arg5,M2C_FIELD(lbl_80570B3C,s32*,4)+index*0x30);
+ } else {
+ fn_8039E270(dst,arg0+M2C_FIELD(arg2,s32*,0x14)*0x30);
+ if(M2C_FIELD(arg3,u16*,0)&0x8000) fn_8039E2BC(dst,arg1);
+ if(M2C_FIELD(arg3,u16*,0)&0x4000) {
+ fn_8039F7B4(q,(f32*)(arg1+0x10));
+ fn_8039F828(m,q);
+ fn_8039E2A8(dst,dst,(s32)m);
+ }
+ if(M2C_FIELD(arg3,u16*,0)&0x2000) fn_8039E37C(dst,arg1+0x20);
+ mask=M2C_FIELD(arg3,u16*,0);
+ if(mask&0xF0) {
+ if(mask&0x80) fn_803A0730(dst,dst);
+ else {
+ if(mask&0x40) fn_803A0768(dst,dst);
+ if(M2C_FIELD(arg3,u16*,0)&0x20) fn_803A091C(dst,dst);
+ if(M2C_FIELD(arg3,u16*,0)&0x10) fn_803A0AD0(dst,dst);
+ }
+ }
+ if((M2C_FIELD(arg2,u32*,4)&0xC0000)&&lbl_80570AE8) ((void(*)(s32,s32,s32))lbl_80570AE8)(M2C_FIELD(arg2,s32*,0),dst,M2C_FIELD(arg2,s32*,0x50));
+ }
+ arg2+=0x60; dst+=0x30; arg1+=0x30; arg3+=2; arg4--;
+}
+}
+#pragma use_lmw_stmw reset
 
 void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039E270();
@@ -9451,13 +9548,14 @@ M2C_UNK fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void
     void (*callback4)() = arg4;
     s32 obj2 = arg2;
     s32 obj1 = arg1;
+    s32 fallback;
+    s32 i;
     s32 stream;
     s32 dest;
     s32 remaining;
     s32 width;
     s32 count;
     s32 table;
-    s32 i;
     if (!arg0 || !obj1 || !obj2 || !arg3 || !callback4 || !callback5) return;
     {
         stream = arg3 + 4;
@@ -9475,11 +9573,12 @@ M2C_UNK fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void
             } while (remaining>0);
             return;
         }
+        fallback = (s32)fn_803A2C60;
         do {
             for (i=0; i<width && remaining>0; i++,remaining--,dest+=16)
                 fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)callback5);
             for (; i<count && remaining>0; i++,remaining--,dest+=16)
-                fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
+                fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,fallback);
         } while (remaining>0);
     }
 #pragma dont_inline reset
