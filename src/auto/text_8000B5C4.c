@@ -26013,7 +26013,6 @@ extern "C" void fn_80068F5C(void *arg0) {
 }
 #pragma cplusplus reset
 void fn_80069018(void *arg0) {
-    M2C_UNK fn_80063884(void *);
     void *p;
 
     fn_80063884(arg0);
