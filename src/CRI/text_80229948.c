@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriInfo72 { s32 words[18]; } CriInfo72;
 extern u8 lbl_80411FB8[], lbl_803CDBE8[];
 extern const u8 lbl_803D1110[128];
 extern u8 lbl_80471F18[];
@@ -1096,8 +1097,8 @@ extern const u8 lbl_803CA7C8[];
 void *handle;
 
 s32 status;
-s32 serial; void *entry; s32 index;
-s32 index2; void *entry2;
+void *entry; s32 index; s32 serial;
+void *entry2; s32 index2;
 fn_802371E4();
 index=lbl_8044ED58%16;
 serial=M2C_FIELD(lbl_8044ED38,u16*,6)+1;
@@ -1801,6 +1802,43 @@ void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  else *arg3=0x1FFFFFFF;
  fn_802355A8(M2C_FIELD(arg0,void **,4));
 }
+
+#pragma use_lmw_stmw on
+void fn_8022DF10(void *arg0) {
+ s32 fn_802356A0(void *); s32 fn_80235B10(void *);s32 fn_80235B18(void *);
+ s32 fn_802355B0(s32);s32 fn_802355C0(s32);void fn_80235AC8(void *);
+ void fn_802449D0(BufRange *,s32,BufRange *,BufRange *);
+ BufRange first,rest;
+ void *handle=M2C_FIELD(arg0,void**,4);
+ void *stream=M2C_FIELD(arg0,void**,8);
+ s32 total=fn_802356A0(handle);
+ s32 bytes=fn_80235B10(handle);
+ s32 samples=fn_80235B18(handle);
+ void *p; BufRange *range; s32 i; s32 size;
+ if(fn_802355B0((s32)handle)!=1||M2C_FIELD(arg0,s32*,0xB0)!=1) {
+ s32 remain=total-M2C_FIELD(arg0,s32*,0x34);
+ if(samples<remain)remain=samples;
+ samples=remain;
+ }
+ fn_802449D0((BufRange*)((u8*)arg0+0x14),bytes,&first,&rest);
+ M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&first);
+ M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&rest);
+ p=arg0;range=(BufRange*)((u8*)arg0+0x1C);size=samples*2;
+ for(i=0;i<fn_802355C0(M2C_FIELD(arg0,s32*,4));i++,range++,p=(u8*)p+4) {
+ void (*callback)(s32,s32,s32,s32);
+ fn_802449D0(range,size,&first,&rest);
+ callback=M2C_FIELD(arg0,void (**)(s32,s32,s32,s32),0x58);
+ if(callback)callback(M2C_FIELD(arg0,s32*,0x5C),i,M2C_FIELD(&first,s32*,0),M2C_FIELD(&first,s32*,4));
+ stream=M2C_FIELD(p,void**,0xC);
+ M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,1,&first);
+ stream=M2C_FIELD(p,void**,0xC);
+ M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,0,&rest);
+ }
+ M2C_FIELD(arg0,s32*,0x2C)+=samples;M2C_FIELD(arg0,s32*,0x30)+=bytes;
+ M2C_FIELD(arg0,s32*,0x34)+=samples;M2C_FIELD(arg0,s32*,0x40)+=samples;M2C_FIELD(arg0,s32*,0x44)+=bytes;
+ fn_80235AC8(handle);
+}
+#pragma use_lmw_stmw reset
 
 void fn_8022E0C8(void *arg0) {
     void fn_802371DC(void);
@@ -12941,6 +12979,7 @@ void fn_80252554(void *arg0, s8 *arg1) {
     extern u8 lbl_80412808[];
     extern const char lbl_803D0380[1552];
     void **obj;
+    s32 zero;
 
     obj = lbl_8046E738[0];
     if (obj != NULL) {
@@ -12966,12 +13005,13 @@ void fn_80252554(void *arg0, s8 *arg1) {
         } else {
             strcpy(M2C_FIELD(arg0, void **, 0x4E8), arg1);
         }
-        M2C_FIELD(arg0, s32 *, 0x4F4) = 0;
-        M2C_FIELD(arg0, s32 *, 0x4F8) = 0;
+        zero = 0;
+        M2C_FIELD(arg0, s32 *, 0x4F4) = zero;
+        M2C_FIELD(arg0, s32 *, 0x4F8) = zero;
         M2C_FIELD(arg0, s32 *, 0x4FC) = 0xFFFFF;
         M2C_FIELD(arg0, s32 *, 0x4F0) = 1;
-        fn_8024E8F4(arg0, 0, -1, 0xFFFFF, 0);
-        fn_8024E8F8(arg0, 0, -1);
+        fn_8024E8F4(arg0, zero, -1, 0xFFFFF, zero);
+        fn_8024E8F8(arg0, zero, -1);
     }
     obj = lbl_8046E738[0];
     if (obj != NULL) {
