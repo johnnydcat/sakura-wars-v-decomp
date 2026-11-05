@@ -1,12 +1,6 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 extern s8 lbl_80570188;
-static inline void ClearWords16(s32 *p) {
-    s32 i;
-    for (i = 0; i < 16; i++) {
-        p[i] = 0;
-    }
-}
 typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
 extern s32 lbl_8048BF24[3];
 extern u8 lbl_8048BF18[12];
@@ -860,20 +854,20 @@ s32 begin=start;
 fn_803519D0(fn_802A7B20()+0x354);
 node=(NotifyNode*)GetNotifyList()->next;
 while(node!=(NotifyNode*)&GetNotifyList()->next) {
-NotifyNode *cur=node;
-node=node->next;
-cur->notify(begin,end);
+NotifyNode *next=node->next;
+node->notify(begin,end);
+node=next;
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
+#pragma cplusplus on
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
-s32 end;
 s32 begin=start;
-end=begin+size;
+s32 end=begin+size;
 RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
 node=(RangeNode*)GetRangeList()->next;
-while(node!=(RangeNode*)&GetRangeList()[1]) {
+while(node!=(RangeNode*)&GetRangeList()->next) {
 RangeNode *cur=node;
 node=(RangeNode*)node->next;
 cur->notify(begin,end);
@@ -1697,7 +1691,7 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         lo = (u16)((c << 8) | *(*arg1)++);
         c = *(*arg1)++;
         hi = (u16)((c << 8) | *(*arg1)++);
-        return ((fn_802AFB40() * ((s16)hi - lo + 1)) >> 16) + lo;
+        return lo + ((((s16)hi - lo + 1) * fn_802AFB40()) >> 16);
     }
     return arg0;
 }
