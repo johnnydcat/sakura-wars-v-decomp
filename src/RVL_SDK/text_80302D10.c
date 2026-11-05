@@ -2916,7 +2916,7 @@ void *iosAllocAligned(s32, s32, s32);
 s32 IOS_Ioctlv(s32,s32,s32,s32,void *);
 M2C_UNK iosFree(s32,void *);
 void *memcpy(void *,const void *,u32);
-s32 result; u32 len; u8 *buf=NULL; u32 *vec; u8 *path; u32 *p2; s32 in,out;
+s32 result; u32 len; u8 *path; u32 *p2; u32 *vec; u8 *buf=NULL; s32 in,out;
 if(dname==NULL || num==NULL || __fsFd_8056F7A8<0 || ((u32)names&0x1F) || (len=strnlen(dname,0x40))==0x40) {result=-0x65; goto done;}
 buf=iosAllocAligned(hId_805705BC,0x140,0x20);
 if(buf==NULL){result=-0x16; goto done;}
@@ -4036,7 +4036,7 @@ void __GXPEInit(void) {
 void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
-void *gx=__GXData;
+register void *gx=__GXData;
 if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
 GXFlushPrimitive(gx);
