@@ -206,7 +206,7 @@ extern "C" s32 fn_80092B34(s32, s32);
 extern "C" M2C_UNK fn_80096C94(s32);
 extern "C" void fn_800A6B68(void *, s32, s32);
 extern "C" s32 fn_8037D0E8(void *, s32);
-#pragma global_optimizer off
+#pragma opt_common_subs off
 extern "C" void fn_80205CD8(void *arg0) {
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 extern const f32 lbl_8057491C, lbl_80574910, lbl_8057490C, lbl_80574920;
