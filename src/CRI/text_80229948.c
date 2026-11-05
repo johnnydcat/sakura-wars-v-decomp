@@ -2740,6 +2740,39 @@ s32 fn_80233D38(s32 arg0) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_80233DA8(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, u8 *arg4, s8 *arg5, u8 *arg6, s32 *arg7, s32 *arg_sp8, s32 *arg_spC) {
+    s32 fn_80233AD4(s32, s32 *, s32 *, s32 *, s32 *);
+    s32 sp14;
+    s32 sp10;
+    s32 spC;
+    s32 sp8;
+    s16 temp_r0;
+    s32 temp_r3;
+    sp14 = 0;
+    sp10 = 0;
+    spC = 0;
+    sp8 = 0;
+    if (arg1 < 0x1000) {
+        *arg2 = 0;
+        return -1;
+    }
+    temp_r3 = fn_80233AD4(arg0, &sp14, &sp10, &spC, &sp8);
+    if (temp_r3 == 0) return -1;
+    temp_r0 = temp_r3 - arg0;
+    *arg2 = temp_r0;
+    if (temp_r0 <= 0) return -1;
+    *arg7 = sp14;
+    *arg6 = (u8) sp10;
+    *arg4 = (u8) spC;
+    *arg_sp8 = sp8;
+    *arg3 = -1;
+    *arg5 = (s8) ((s32) ((s8) *arg6 * (s8) *arg4) / 8);
+    *arg_spC = 1;
+    return 0;
+}
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline on
 void fn_80233FB0(void *arg0) {
  s32 fn_802335FC();
@@ -6182,7 +6215,7 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  HookState *state=&lbl_80460E38;
  s32 result;
  if(state->callbacks[0].fn) {
- state->callbacks[0].fn(lbl_80460E48[1]);
+ HookCallback_Invoke(&state->callbacks[0]);
  if(state->depth==0) state->state=1;
  ++state->depth;
  }
@@ -6193,7 +6226,7 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
  state->state=0;
  }
- state->callbacks[1].fn(lbl_80460E48[3]);
+ HookCallback_Invoke(&state->callbacks[1]);
  }
  return result;
 }
