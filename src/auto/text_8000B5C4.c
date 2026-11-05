@@ -5631,6 +5631,33 @@ extern "C" void *fn_800175B8(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_80017668(void *arg0) {
+M2C_UNK fn_80367690(M2C_UNK);
+u32 state=M2C_FIELD(arg0,u32 *,0x34);
+if(state==0) {
+if(--M2C_FIELD(arg0,u32 *,0x38)==0) M2C_FIELD(arg0,u32 *,0x34)=1;
+} else if(state==1) {
+if(M2C_FIELD(arg0,s32 *,0x3C)) M2C_FIELD(arg0,u32 *,0x34)=2;
+} else if(state==2) {
+if(M2C_FIELD(M2C_FIELD(arg0,void **,0x48),u32 *,0x54)&0x100) {
+if(M2C_FIELD(arg0,s32 *,0x40)) M2C_FIELD(arg0,s32 *,0x40)=0;
+else M2C_FIELD(arg0,s32 *,0x40)=1;
+}
+if(M2C_FIELD(arg0,s32 *,0x40)) fn_80367690(1);
+if(M2C_FIELD(M2C_FIELD(arg0,void **,0x48),u32 *,0x54)&0x80) {
+if(fn_8000F1C8()) fn_8000F1C0(0); else fn_8000F1C0(1);
+}
+if(M2C_FIELD(M2C_FIELD(arg0,void **,0x48),u32 *,0x4C)&0x80) {
+if(++M2C_FIELD(arg0,u32 *,0x44)>60) {
+fn_80015D90();
+M2C_FIELD(arg0,u32 *,0x44)=0;
+}
+} else M2C_FIELD(arg0,u32 *,0x44)=0;
+if(!M2C_FIELD(arg0,s32 *,0x3C)) M2C_FIELD(arg0,u32 *,0x34)=1;
+}
+}
+
 #pragma cplusplus reset
 void fn_800177A8(void) {
 
@@ -22898,9 +22925,9 @@ void *fn_800636FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
+#pragma cplusplus on
+
 void fn_80063770(void *arg0) {
-    void fn_800643CC(void *);
-    void fn_80063A94(void *, s32);
     void *temp_r31;
     void *temp_r3;
     void *temp_r3_2;
@@ -22922,7 +22949,7 @@ void fn_80063770(void *arg0) {
             temp_r3 = M2C_FIELD(arg0, void * volatile *, 0x38);
             if (M2C_FIELD(temp_r3, s32 *, 0x28) != 0
                 && !(M2C_FIELD(M2C_FIELD(temp_r3, void **, 0), u32 *, 0x18) & 0x8000)) {
-                ((void (**)(void *)) M2C_FIELD(temp_r31, void **, 0x10))[14](temp_r31);
+                ((VTask *) temp_r31)->v12();
             }
         }
     }
@@ -22934,10 +22961,12 @@ void fn_80063770(void *arg0) {
             && M2C_FIELD(temp_r4, s32 *, 0x48) != 0
             && M2C_FIELD(temp_r5, s32 *, 0x28) != 0
             && !(M2C_FIELD(M2C_FIELD(temp_r5, void **, 0), u32 *, 0x18) & 0x8000)) {
-            ((void (**)(void *)) M2C_FIELD(temp_r3_2, void **, 0x10))[14](temp_r3_2);
+            ((VTask *) temp_r3_2)->v12();
         }
     }
 }
+
+#pragma cplusplus reset
 
 #pragma opt_common_subs off
 
