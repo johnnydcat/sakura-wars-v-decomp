@@ -3737,6 +3737,7 @@ extern "C" void fn_80191518(void *arg0) {
 
 #pragma cplusplus reset
 
+#pragma cplusplus reset
 void fn_80191700(s32 arg0) {
     M2C_UNK fn_800F40EC(s32);
     fn_800F40EC(arg0 - 0x34);
