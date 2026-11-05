@@ -1,5 +1,6 @@
 /* Functions from 0x801D2668 to 0x801D406C, found by decomp-toolkit. */
 #include "common.h"
+typedef union ScriptWord { u64 v; struct { u32 hi, lo; } i; struct { u32 hi; f32 lo; } f; } ScriptWord;
 
 #define BSWAP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -347,8 +348,62 @@ void fn_801D31A4(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+s32 fn_801D3280(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    s32 fn_801D3580(void *, s32);
+    void *memset(void *, int, unsigned long);
+    void fn_8037EDD0(s32 *, s32 *, s32);
+    s32 n, j;
+    u8 *p;
+    s32 count;
+    u8 *table, *entry;
+    u32 offset, a, b, total;
+    u32 a2, b2, offset2;
+    s32 result;
+    if (fn_801D3580(arg0,arg2)>arg3) {
+        fn_800179FC(arg0,lbl_803C4F40+0x4C);
+        return -1;
+    }
+    n=lbl_803C4F28[arg2];
+    count=0;
+    for(arg3=0;arg3<n;arg3++) if(fn_801D2958(arg0,arg2,arg3)) count++;
+    arg3=(count+0x17)&~0xF;
+    offset=0x10000000;
+    M2C_FIELD(arg1,u32 *,0)=0x41504943;
+    table=(u8 *)arg1+BSWAP32(offset);
+    M2C_FIELD(arg1,u32 *,8)=offset;
+    M2C_FIELD(arg1,u16 *,14)=0;
+    M2C_FIELD(arg1,u16 *,12)=0;
+    memset(table,0,arg3);
+    M2C_FIELD(table,s32 *,0)=arg3;
+    p=table+arg3;
+    arg3=0;
+    M2C_FIELD(table,s32 *,4)=count;
+    for(j=0;j<n;j++) {
+        entry=(u8 *)fn_801D2958(arg0,arg2,j);
+        if(entry) {
+            (table+arg3)[8]=j;
+            b=M2C_FIELD(entry,u32 *,8);
+            a=M2C_FIELD(entry,u32 *,4);
+            fn_8037EDD0((s32 *)p,(s32 *)entry,BSWAP32(a)+BSWAP32(b));
+            a2=M2C_FIELD(p,u32 *,4);
+            b2=M2C_FIELD(p,u32 *,8);
+            arg3++;
+            p=BSWAP32(b2)+(BSWAP32(a2)+p);
+        }
+    }
+    offset2=M2C_FIELD(arg1,u32 *,8);
+    result=p-(u8 *)arg1;
+    total=result-BSWAP32(offset2);
+    M2C_FIELD(arg1,u32 *,4)=BSWAP32(total);
+    return result;
+}
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus on
-extern "C" s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
+s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  void fn_800943B0(void *,s32,s32 *);
  s32 id;
  s32 i;
