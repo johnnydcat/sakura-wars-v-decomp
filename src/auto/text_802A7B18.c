@@ -13,11 +13,7 @@ typedef struct {
 } SoundRamp;
 static inline f32 SoundRampValue(SoundRamp *r) {
  if(r->elapsed>=r->duration) return r->end;
- { f32 start = r->start;
- f32 delta = r->end - start;
- f32 elapsed = (f32)r->elapsed;
- f32 duration = (f32)r->duration;
- return start + (elapsed * delta) / duration; }
+ return r->start + ((f32)r->elapsed * (r->end-r->start))/(f32)r->duration;
 }
 static inline void SoundRampInit(SoundRamp *r, f32 initial, f32 target) {
  r->start=initial; r->end=initial; r->duration=0; r->elapsed=0;
@@ -559,31 +555,33 @@ s32 fn_802A8950(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
+s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     u8 *p;
     u8 *q;
     char *b;
 
-    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
+    if (!M2C_FIELD(arg0, s32 *, 4)) {
         return 0;
     }
     b = M2C_FIELD(arg0, char **, 8) + 8;
-    if (*fn_802AFB70(*(u8 *)b, M2C_FIELD(b, s32 *, 4), b) == 2) {
-        p = fn_802AFB70(M2C_FIELD(arg0, u8 **, 8)[0x18], M2C_FIELD(M2C_FIELD(arg0, char **, 8), s32 *, 0x1C), M2C_FIELD(arg0, char **, 8) + 8);
-        if (arg3 < *p) {
-            p += arg3 * 8;
-            q = fn_802AFB70(p[4], M2C_FIELD(p, s32 *, 8), M2C_FIELD(arg0, char **, 8) + 8);
-            q = fn_802AFB70(q[0], M2C_FIELD(q, s32 *, 4), M2C_FIELD(arg0, char **, 8) + 8);
-            *(Blk32 *)arg1 = *(Blk32 *)q;
-            M2C_FIELD(arg1, u16 *, 0x20) = M2C_FIELD(q, u16 *, 0x20);
-            M2C_FIELD(arg1, u16 *, 0x22) = M2C_FIELD(q, u16 *, 0x22);
-            M2C_FIELD(arg1, u16 *, 0x24) = M2C_FIELD(q, u16 *, 0x24);
-            M2C_FIELD(arg1, u16 *, 0x26) = M2C_FIELD(q, u16 *, 0x26);
-            arg2[0] = M2C_FIELD(q, u16 *, 0x28);
-            arg2[1] = M2C_FIELD(q, u16 *, 0x2A);
-            arg2[2] = M2C_FIELD(q, u16 *, 0x2C);
-        }
+    if (*fn_802AFB70(*(u8 *)b, M2C_FIELD(b, s32 *, 4), b) != 2) {
+        return 1;
     }
+    p = fn_802AFB70(M2C_FIELD(arg0, u8 **, 8)[0x18], M2C_FIELD(M2C_FIELD(arg0, char **, 8), s32 *, 0x1C), M2C_FIELD(arg0, char **, 8) + 8);
+    if (arg3 >= *p) {
+        return 1;
+    }
+    p += arg3 * 8;
+    q = fn_802AFB70(p[4], M2C_FIELD(p, s32 *, 8), M2C_FIELD(arg0, char **, 8) + 8);
+    q = fn_802AFB70(q[0], M2C_FIELD(q, s32 *, 4), M2C_FIELD(arg0, char **, 8) + 8);
+    *(Blk32 *)arg1 = *(Blk32 *)q;
+    M2C_FIELD(arg1, u16 *, 0x20) = M2C_FIELD(q, u16 *, 0x20);
+    M2C_FIELD(arg1, u16 *, 0x22) = M2C_FIELD(q, u16 *, 0x22);
+    M2C_FIELD(arg1, u16 *, 0x24) = M2C_FIELD(q, u16 *, 0x24);
+    M2C_FIELD(arg1, u16 *, 0x26) = M2C_FIELD(q, u16 *, 0x26);
+    arg2[0] = M2C_FIELD(q, u16 *, 0x28);
+    arg2[1] = M2C_FIELD(q, u16 *, 0x2A);
+    arg2[2] = M2C_FIELD(q, u16 *, 0x2C);
     return 1;
 }
 #pragma cplusplus reset
