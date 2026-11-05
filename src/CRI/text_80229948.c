@@ -10388,14 +10388,15 @@ m=(f32*)lbl_8046D908[3];
 for(i=0;i<256;i++) {
 M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+1]=m[0]**a+k[5];
 M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+2]=m[3]**a+k[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+3]=*a++*m[6]+k[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+3]=m[6]**a+k[5];
 M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4]=k[2];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+1]=(*b-k[4])*m[1];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+2]=(*b-k[4])*m[4];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+3]=(*b++-k[4])*m[7];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+1]=(*c-k[4])*m[2];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+2]=(*c-k[4])*m[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+3]=(*c++-k[4])*m[8];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+1]=m[1]*(*b-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+2]=m[4]*(*b-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+3]=m[7]*(*b-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+1]=m[2]*(*c-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+2]=m[5]*(*c-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+3]=m[8]*(*c-k[4]);
+a++; b++; c++;
 }
 }
 
@@ -14426,18 +14427,18 @@ s32 stride0,stride1;
 s32 off1,off0;
 void *sub;
 void (*f)(void *,s32); void (*g)(void *,s32);
-s32 dx,dy;
+s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
 y=M2C_FIELD(arg4,u32 *,0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
-hx=(x>>31)+x; hy=(y>>31)+y; tableoff=mode*16;
+hx=(x>>31)+x; hy=(y>>31)+y; tableoff=mode<<4;
 offx=arg2[1]+((s32)x>>1);
 ptr=arg2[0]+(hx>>2);
-table=(u8 *)lbl_80473A20+tableoff+((y*8)&8);
+table=(u8 *)lbl_80473A20+tableoff+((y&1)<<3);
 stride0=M2C_FIELD(arg3,s16 *,12); stride1=M2C_FIELD(arg3,s16 *,14);
-f=*(void (**)(void *,s32))((u8 *)lbl_80473A00+tableoff+((hy*4)&8)+((hx*2)&4));
+f=*(void (**)(void *,s32))((u8 *)lbl_80473A00+tableoff+((hy&2)<<2)+((hx&2)<<1));
 offy=(hy>>2)*stride0;
-g=*(void (**)(void *,s32))((u8 *)table+((x*4)&4));
+g=*(void (**)(void *,s32))((u8 *)table+((x&1)<<2));
 M2C_FIELD(sub,s32 *,0x20)=stride0;
 dx=(((u32)hx>>1)&1); dx &= mode;
 chromaY=((s32)y>>1)*stride1;
@@ -25641,4 +25642,9 @@ if(!M2C_FIELD(obj,s32 *,0x48)) fn_802709C0(arg0,M2C_FIELD(arg0,s32 *,0x20B8),1);
 #pragma pop
 
 #pragma use_lmw_stmw reset
-
+typedef struct {
+    float a[256], b[256], c[256];
+    float m[18];
+    float *outA, *outB, *outC;
+    int unkC54;
+} CriColorTables;
