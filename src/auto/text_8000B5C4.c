@@ -7638,6 +7638,7 @@ void fn_8001AAF0(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 #pragma use_lmw_stmw on
 s32 fn_8001AC78(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 s32 fn_8001EA6C(void *,u32);
@@ -7645,8 +7646,8 @@ s32 fn_8001ED50(void *,u32);
 s32 fn_80022970(void);
 s32 fn_80023BA8(void);
 s32 fn_8037D2CC(s32,s32,s32);
-u32 i;
 s32 off4,off38;
+u32 i;
 void *p;
 u32 flags=M2C_FIELD(arg0,u32*,0);
 if (!(flags&0x10000000) && !(flags&0x80000000) && !(flags&0x08000000) && arg1) {
@@ -7679,6 +7680,7 @@ return 1;
 return 0;
 }
 #pragma use_lmw_stmw reset
+#pragma global_optimizer reset
 
 s32 fn_8001AE30(void *arg0) {
     void fn_8001A298(void *);
@@ -20206,6 +20208,48 @@ s32 fn_8004CAB0(void) {
     return 0x2C4;
 }
 
+void fn_8004CAB8(void *arg0) {
+    f32 fn_80022DB8(void *, u32);
+    s32 fn_80022E70(void *);
+    f64 fn_80224580(f32, f32);
+    extern const f32 lbl_80571470;
+    void *p; void *q;
+    u32 i; u32 raw; u32 count;
+    f32 sum; u32 u0; f32 v0; s32 ok; void *obj;
+    M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(arg0, void **, 0x1C);
+    while (M2C_FIELD(arg0, void **, 0x30) && fn_80022E70(M2C_FIELD(arg0, void **, 0x30))) {
+        M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void **, 0x1C);
+    }
+    if (M2C_FIELD(arg0, void **, 0x30)) {
+    q = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(q, u32 *, 0x8);
+    p = M2C_FIELD(q, void **, 0);
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    M2C_FIELD(arg0, f32 *, 0x4C) = fn_80022DB8(arg0, count);
+    sum = lbl_80571470; ok = 1;
+    raw = M2C_FIELD(p, u32 *, 0);
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    for (i = 0; i < count; i++) {
+        obj = M2C_FIELD(((void **) M2C_FIELD(p, void **, 4))[i], void **, 4);
+        u0 = M2C_FIELD(obj, u32 *, 0x14);
+        if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
+        u0 = M2C_FIELD(obj, u32 *, 0x8);
+        if ((u0 < 0x80760720 || u0 > 0x817E3840) && (u0 < 0x90000800 || u0 > 0x93E00800)) {
+            v0 = M2C_FIELD(obj, f32 *, 0x8);
+            u0 = __lwbrx(&v0, 0);
+            sum += *(f32 *) &u0;
+        }
+    }
+    if (ok != 0) {
+        if (!(M2C_FIELD(arg0, f32 *, 0x4C) <= sum)) {
+            v0 = fn_80224580(M2C_FIELD(arg0, f32 *, 0x4C), sum);
+            M2C_FIELD(arg0, f32 *, 0x4C) = v0 + sum;
+        }
+    }
+    M2C_FIELD(arg0, u32 *, 0) |= 0x10000000;
+    } else { M2C_FIELD(arg0, u32 *, 0) |= 0x40000000; }
+}
+
 #pragma dont_inline on
 void fn_8004CE70(void *arg0) {
     M2C_UNK fn_80022D84(void *);
@@ -28609,7 +28653,7 @@ void fn_8006A728(s32 arg0) {
 
 void *fn_8006A734(void *arg0) {
     M2C_UNK fn_800177E8(void *);
-    M2C_UNK fn_800179FC(void *, ...);
+    M2C_UNK fn_800179FC(void *, void *, ...);
     extern u8 lbl_803E75E8[];
     extern u8 lbl_803E757C[];
     extern s32 lbl_8056FDE0;
@@ -28707,7 +28751,7 @@ void *fn_8006A9A4(s32 arg0) {
  M2C_UNK fn_800177E8();
  s32 fn_800A6B60(void);
  s32 fn_800A4098(void *,void *);
- M2C_UNK fn_800179FC(void *,...);
+ M2C_UNK fn_800179FC(void *, void *, ...);
  extern M2C_UNK lbl_803E75B0[14];
  extern u8 lbl_803E9F68[],lbl_803E7598[];
  void *obj,*manager,*result,*p;
@@ -28925,7 +28969,7 @@ void fn_8006AE00(void *arg0, void **arg1, s32 arg2) {
 void *fn_8006B188(void *arg0, void *arg1) {
 void fn_80093C3C(void *,void *,s32);
 s32 fn_800A6B60(void);
-M2C_UNK fn_800179FC(void *,...);
+M2C_UNK fn_800179FC(void *, void *, ...);
 M2C_UNK fn_8001788C(void *, void *, ...);
 void *fn_8006ABC0(void *,void *);
 void fn_8006AB8C(s32,s32,s32,s32);
@@ -28950,7 +28994,7 @@ return arg0;
 #pragma dont_inline reset
 void *fn_8006B250(void *arg0, s32 arg1) {
     M2C_UNK fn_8001788C(void *, void *, ...);
-    M2C_UNK fn_800179FC(void *, ...);
+    M2C_UNK fn_800179FC(void *, void *, ...);
     M2C_UNK fn_80093D04(void *, s32);
     s32 fn_800A6B60();
     extern u8 lbl_803E7690[];
