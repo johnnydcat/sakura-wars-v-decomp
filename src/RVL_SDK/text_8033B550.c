@@ -2306,13 +2306,16 @@ M2C_UNK fn_80341990(u32 *arg0) {
 #pragma global_optimizer on
 s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
- u8 *end=(u8*)(arg3+arg2);
- u8 *header=(u8*)(arg2-16);
- u8 *start=header;
+ u8 *start;
+ u8 *end;
+ u8 *header;
  void *prev=M2C_FIELD(arg1,void**,8);
  void *next=M2C_FIELD(arg1,void**,12);
  u8 *base=(u8*)arg1-((M2C_FIELD(arg1,u16*,2)>>8)&127);
  u8 *limit=(u8*)arg1+M2C_FIELD(arg1,u32*,4)+16;
+ end=(u8*)(arg3+arg2);
+ header=(u8*)(arg2-16);
+ start=header;
  if(prev) M2C_FIELD(prev,void**,12)=next; else M2C_FIELD(arg0,void**,0)=next;
  if(next) M2C_FIELD(next,void**,8)=prev; else M2C_FIELD(arg0,void**,4)=prev;
  if((u32)(header-base)<20 || (arg4==0 && !((M2C_FIELD(arg0,u16*,18)>>1)&1))) start=base;
@@ -4111,17 +4114,16 @@ if(path) {
 M2C_FIELD(arg1,u32 **,0xB4)++;
 arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
-} else if(M2C_FIELD(arg1, u32 *, 0x7C)==20) {
+} else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
+u32 a=M2C_FIELD(arg1, u32 *, 0x90), f=M2C_FIELD(arg1, u32 *, 0xA8), e=M2C_FIELD(arg1, u32 *, 0xA4), d=M2C_FIELD(arg1, u32 *, 0xA0), b=M2C_FIELD(arg1, u32 *, 0x94), c=M2C_FIELD(arg1, u32 *, 0x9C);
 u32 bits=0;
-u32 a=M2C_FIELD(arg1, u32 *, 0x90),b=M2C_FIELD(arg1, u32 *, 0x94);
-u32 c=M2C_FIELD(arg1, u32 *, 0x9C),d=M2C_FIELD(arg1, u32 *, 0xA0),e=M2C_FIELD(arg1, u32 *, 0xA4),f=M2C_FIELD(arg1, u32 *, 0xA8);
 if(c+a>0x400) bits|=1;
 if(d+b>33) bits|=2;
 if(e+a>0x4400) bits|=4;
 if(f+b>4000) bits|=8;
 *M2C_FIELD(arg1,u32 **,0x98)=bits;
 M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(0),arg1);
-} else if(M2C_FIELD(arg1, u32 *, 0x7C)==21) {
+} else if(M2C_FIELD(arg1, s32 *, 0x7C)==21) {
 u32 a=M2C_FIELD(arg1, u32 *, 0xA4),b=M2C_FIELD(arg1, u32 *, 0xA8),c=M2C_FIELD(arg1, u32 *, 0x9C),d=M2C_FIELD(arg1, u32 *, 0xA0);
 u32 e=a>0x4400?0:0x4400-a, f=b>4000?0:4000-b;
 u32 g=c>0x400?0:0x400-c, h=d>33?0:33-d;
@@ -4197,6 +4199,38 @@ void __OSGetIOSRev(void *arg0)
   *((s8 *) (((char *) arg0) + 4)) = (s8) (((temp_r10 >> 0x10U) & 0xF) + (((temp_r10 >> 0x14U) & 0xF) * 0xA));
   *((s8 *) (((char *) arg0) + 5)) = (s8) (((temp_r10 >> 8U) & 0xF) + (((temp_r10 >> 0xCU) & 0xF) * 0xA));
   *((s16 *) (((char *) arg0) + 6)) = (s16) (((temp_r10 & 0xF) + (((temp_r10 >> 4U) & 0xF) * 0xA)) + 0x7D0);
+}
+
+s32 OSGetPhysicalMem2Size(void);
+s32 OSGetConsoleType(void) {
+ u32 revision, memory;
+ if (BootInfo_805706F0 == 0 || M2C_FIELD(BootInfo_805706F0,s32 *,0x2C)==0) return 0x10000002;
+ revision=*(u32 *)0x80003138;
+ if (*(volatile u16 *)0x800030E6 & 0x8000) {
+ switch (*(volatile u16 *)0x800030E6 & ~0x8000) {
+ case 2: case 3: case 0x203:
+ switch(revision) {
+ case 0:return 0x10; case 1:return 0x11; case 2:return 0x12; case 16:return 0x20; case 17:return 0x21;
+ default: if(revision>17) return 0x21;
+ }
+ case 0x201: case 0x202:
+ switch(revision) {
+ case 0:return 0x10000010; case 1:return 0x10000011; case 2:return 0x10000012; case 16:return 0x10000020; case 17:return 0x10000021;
+ default: if(revision>17) return 0x10000021;
+ }
+ case 0x300:return 0x100;
+ }
+ }
+ memory=OSGetPhysicalMem2Size();
+ switch(revision) {
+ case 0:return memory==0x4000000 ? 0x10:0x10000010;
+ case 1:return memory==0x4000000 ? 0x11:0x10000011;
+ case 2:return memory==0x4000000 ? 0x12:0x10000012;
+ case 16:return memory==0x4000000 ? 0x20:0x10000020;
+ case 17:return memory==0x4000000 ? 0x21:0x10000021;
+ default:if(revision>17) return memory==0x4000000 ? 0x21:0x10000021;
+ }
+ return M2C_FIELD(BootInfo_805706F0,s32 *,0x2C);
 }
 
 #pragma push
@@ -4356,16 +4390,16 @@ extern OSAlarmQueue AlarmQueue_80570700;
 AlarmLink *alarm=arg;
 AlarmLink *next;
 s64 now;
-s64 fire=tick;
+
 if(M2C_FIELD(alarm,s64 *,0x18)>0) {
 now=__OSGetSystemTime();
-fire=M2C_FIELD(alarm,s64 *,0x20);
-if(fire<now) fire+=M2C_FIELD(alarm,s64 *,0x18)*((now-fire)/M2C_FIELD(alarm,s64 *,0x18)+1);
+tick=M2C_FIELD(alarm,s64 *,0x20);
+if((s64)tick<now) tick+=M2C_FIELD(alarm,s64 *,0x18)*((now-(s64)tick)/M2C_FIELD(alarm,s64 *,0x18)+1);
 }
 alarm->handler=handler;
-alarm->fire=fire;
+alarm->fire=tick;
 for(next=AlarmQueue_80570700.head;next;next=next->next) {
-if(fire<next->fire) {
+if((s64)tick<next->fire) {
 alarm->prev=next->prev;
 next->prev=alarm;
 alarm->next=next;
@@ -6801,6 +6835,7 @@ void fn_80353770(void *arg0, s32 arg1) {
     } while (arg0 != NULL);
 }
 
+#pragma dont_inline on
 void *SelectThread(s32 yield) {
  s32 fn_8034C4D0(void); s32 fn_8034C4E0(void *);
  void OSSetCurrentContext(void *); void OSLoadContext(void *); void OSClearContext(void *);
@@ -6809,12 +6844,13 @@ void *SelectThread(s32 yield) {
  extern volatile s32 RunQueueBits_80570780;
  extern u8 lbl_804EE670[256], lbl_804EE770[712];
  extern void (*SwitchThreadCallback_8056F950)(void *, void *);
- void *thread; void *next; void *tail; u8 *queue; s32 priority;
+ void *thread; s32 priority; u8 *queue; void *tail; void *next; s32 context;
  if (Reschedule_80570778 > 0) return NULL;
- if (fn_8034C4D0() != (u32)(thread = *(void **)0x800000E4)) return NULL;
+ context=fn_8034C4D0(); thread=*(void **)0x800000E4;
+ if ((u32)context != (u32)thread) return NULL;
  if (thread != NULL) {
   if (M2C_FIELD(thread,u16 *,0x2C8)==2) {
-   if (!yield && M2C_FIELD(thread,s32 *,0x2D0) <= (s32)__cntlzw(RunQueueBits_80570780)) return NULL;
+   if (!yield && (s32)__cntlzw(RunQueueBits_80570780) >= M2C_FIELD(thread,s32 *,0x2D0)) return NULL;
    M2C_FIELD(thread,u16 *,0x2C8)=1;
    queue=lbl_804EE670+M2C_FIELD(thread,s32 *,0x2D0)*8;
    M2C_FIELD(thread,void **,0x2DC)=queue;
@@ -6852,7 +6888,7 @@ void *SelectThread(s32 yield) {
  OSSetCurrentContext(thread); OSLoadContext(thread);
  return thread;
 }
-
+#pragma dont_inline reset
 void __OSReschedule(void) {
     extern volatile s32 RunQueueHint_8057077C;
     void *SelectThread(s32);
