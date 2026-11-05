@@ -10167,7 +10167,7 @@ void fn_800D1A28(void *arg0) {
 
 #pragma cplusplus on
 extern "C" u8 lbl_803ED120[];
-extern "C" M2C_UNK fn_800D2D08(void *);
+extern "C" void fn_800D2D08(void *);
 extern "C" void *fn_800D1CE0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ED120;
