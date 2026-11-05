@@ -178,22 +178,19 @@ s32 fn_8006F64C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     raw = M2C_FIELD(arg1, u32 *, 8);
     lo = 0;
     base = (u8 *) arg1 + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-    hi = M2C_FIELD(base, s32 *, 0) - 1;
     table = (s32 *) (base + M2C_FIELD(base, s32 *, 4));
-    mid = (lo + hi) / 2;
-    while (lo <= hi) {
-        id = table[mid * 2];
-        if (id == arg2) {
-            break;
-        }
+    hi = M2C_FIELD(base, s32 *, 0) - 1;
+    mid = (hi + lo) / 2;
+    while (lo <= hi && arg2 != (id = table[mid * 2])) {
         if (id > arg2) {
             hi = mid - 1;
-        } else {
+        }
+        if (id <= arg2) {
             lo = mid + 1;
         }
-        mid = (lo + hi) / 2;
+        mid = (hi + lo) / 2;
     }
-    if (lo > hi) {
+    if (hi < lo) {
         fn_8000ED4C(&lbl_803E7BF8, arg2);
         M2C_FIELD(arg0, void **, 0) = NULL;
         M2C_FIELD(arg0, s32 *, 4) = 0;
