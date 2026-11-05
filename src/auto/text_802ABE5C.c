@@ -391,8 +391,10 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
 
 #pragma cplusplus reset
 s32 fn_802AC250(void *arg0) {
-    s32 result;
     s32 level;
+    s32 result;
+    s32 result2;
+    s32 result3;
     s32 inner;
     level=OSDisableInterrupts();
     inner=OSDisableInterrupts();
@@ -410,31 +412,30 @@ s32 fn_802AC250(void *arg0) {
     inner=OSDisableInterrupts();
     if(M2C_FIELD(arg0,u32 *,12)==0) {
         OSRestoreInterrupts(inner);
-        result=0;
+        result2=0;
     } else {
-        result=M2C_FIELD(arg0,s32 *,16)-4;
+        result2=M2C_FIELD(arg0,s32 *,16)-4;
         OSRestoreInterrupts(inner);
     }
-    if(result) {
+    if(result2) {
         OSRestoreInterrupts(level);
-        return result;
+        return result2;
     }
     inner=OSDisableInterrupts();
     if(M2C_FIELD(arg0,u32 *,0)==0) {
         OSRestoreInterrupts(inner);
-        result=0;
+        result3=0;
     } else {
-        result=M2C_FIELD(arg0,s32 *,4)-4;
+        result3=M2C_FIELD(arg0,s32 *,4)-4;
         OSRestoreInterrupts(inner);
     }
-    if(result) {
+    if(result3) {
         OSRestoreInterrupts(level);
-        return result;
+        return result3;
     }
     OSRestoreInterrupts(level);
     return 0;
 }
-
 void fn_802AC4E0(void *arg0) {
     typedef struct {
         u8 pad0[0x28];
