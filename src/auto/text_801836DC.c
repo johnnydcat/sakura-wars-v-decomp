@@ -4,7 +4,7 @@
 extern s8 lbl_8056FFD8;
 extern s32 lbl_8056FFE0[2];
 extern u8 lbl_80405310[];
-extern f32 lbl_80573310, lbl_80573314, lbl_80573318;
+extern const f32 lbl_80573310, lbl_80573314, lbl_80573318;
 extern void *lbl_8056FF40;
 extern const char lbl_803C21B0[];
 s32 fn_801C128C(void *);
@@ -2556,7 +2556,7 @@ void fn_801880A0(void *arg0, u32 arg1) {
 void fn_80188148(void *arg0) {
  extern void *lbl_8056FFBC,*lbl_8056FF30,*lbl_8056FFE8;
  extern s32 lbl_8056FF68;
- extern f32 lbl_80573310,lbl_80573314;
+ extern const f32 lbl_80573310,lbl_80573314;
  M2C_UNK fn_8039E28C(s32);
  M2C_UNK fn_8039E9C0(s32,s32,s32);
  M2C_UNK fn_8039E750(void *,void *,void *);
@@ -2607,7 +2607,7 @@ s32 fn_80188764(void) {
 
 s32 fn_801887C4(void) {
     extern void *lbl_8056FFBC;
-    extern f32 lbl_80573310;
+    extern const f32 lbl_80573310;
     s32 fn_80188764(void);
 
     if (fn_80188764() == 0) {
@@ -2619,7 +2619,7 @@ s32 fn_801887C4(void) {
 s32 fn_80188810(void) {
     extern void *lbl_8056FF40;
     extern void *lbl_8056FFBC;
-    extern f32 lbl_80573310;
+    extern const f32 lbl_80573310;
     s32 fn_80188764(void);
     s32 var_r0;
     s32 var_r3;
@@ -18663,6 +18663,111 @@ extern "C" s16 fn_801C8284(void *arg0, s32 arg1) {
         return 0;
     }
 }
+
+extern "C" s32 fn_80142D30(void *, s16, s32);
+extern "C" void *fn_80145C34(void *, void *);
+extern "C" s32 fn_80145D54(void *, s16, s16);
+#pragma use_lmw_stmw on
+extern "C" s32 fn_801C8958(void *arg0, s16 arg1, s16 arg2) {
+    extern const s16 lbl_805738A8[4];
+    extern const s16 lbl_805738B0[4];
+    extern const char lbl_803C48B8[];
+    void *map;
+    void *obj;
+    void *entry;
+    s32 idx, flag;
+    s16 best, x, y, nx, ny;
+    u8 i;
+
+    map = M2C_FIELD(arg0, void **, 0x54);
+    idx = fn_80142D30(map, arg1, arg2);
+    if (idx < 0 || idx >= M2C_FIELD(map, s32 *, 0x48)) {
+        entry = NULL;
+    } else {
+        entry = (u8 *) M2C_FIELD(map, void **, 0x4C) + idx * 0x10;
+    }
+    if (M2C_FIELD(entry, s16 *, 0xE) < 0) {
+        return 0;
+    }
+    fn_801C8B90(arg0);
+    obj = fn_8000D760(0x24);
+    if (obj != NULL) {
+        obj = fn_80145C34(obj, M2C_FIELD(arg0, void **, 0x54));
+    }
+    M2C_FIELD(arg0, void **, 0x58) = obj;
+    if (obj == NULL) {
+        return 0;
+    }
+    map = M2C_FIELD(arg0, void **, 0x54);
+    flag = M2C_FIELD(map, s32 *, 0x7C);
+    idx = fn_80142D30(map, arg1, arg2);
+    if (idx < 0 || idx >= M2C_FIELD(map, s32 *, 0x48)) {
+        entry = NULL;
+    } else {
+        entry = (u8 *) M2C_FIELD(map, void **, 0x4C) + idx * 0x10;
+    }
+    best = M2C_FIELD(entry, s16 *, 0xE);
+    x = arg1;
+    y = arg2;
+    do {
+        fn_80145D54(M2C_FIELD(arg0, void **, 0x58), x, y);
+        for (i = 0; i < 4; i++) {
+            ny = (s16) (y + lbl_805738B0[i]);
+            nx = (s16) (x + lbl_805738A8[i]);
+            if (ny < 0) {
+                continue;
+            }
+            map = M2C_FIELD(arg0, void **, 0x54);
+            if (ny >= M2C_FIELD(map, s16 *, 0x7A)) {
+                continue;
+            }
+            if (flag == 0) {
+                if (nx < 0) {
+                    continue;
+                }
+                if (nx >= M2C_FIELD(map, s16 *, 0x78)) {
+                    continue;
+                }
+            }
+            idx = fn_80142D30(map, nx, ny);
+            if (idx < 0 || idx >= M2C_FIELD(map, s32 *, 0x48)) {
+                entry = NULL;
+            } else {
+                entry = (u8 *) M2C_FIELD(map, void **, 0x4C) + idx * 0x10;
+            }
+            if (entry == NULL) {
+                continue;
+            }
+            if (!(M2C_FIELD(entry, u32 *, 4) & 0x02000000)) {
+                continue;
+            }
+            if (M2C_FIELD(entry, u32 *, 4) & 0x0C000000) {
+                continue;
+            }
+            if (M2C_FIELD(entry, u32 *, 4) & 4) {
+                continue;
+            }
+            if (M2C_FIELD(entry, s16 *, 0xE) == 0) {
+                goto success;
+            }
+            if (best > M2C_FIELD(entry, s16 *, 0xE)) {
+                best = M2C_FIELD(entry, s16 *, 0xE);
+                x = nx;
+                y = ny;
+                M2C_FIELD(entry, u32 *, 4) |= 0x80000000;
+                break;
+            }
+        }
+    } while (i < 4);
+    if (best != 0) {
+        fn_801C8B90(arg0);
+        return 0;
+    }
+success:
+    fn_8000ECA8(lbl_803C48B8 + 0x37, x, y);
+    return 1;
+}
+#pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
 extern "C" M2C_UNK fn_801C8B90(void *arg0) {
