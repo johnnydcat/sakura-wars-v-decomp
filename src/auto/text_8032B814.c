@@ -20,6 +20,10 @@ static inline void setColor8032B814(Obj8032B814 *obj, u32 index, Color8032B814 c
 }
 
 #pragma cplusplus on
+struct Size8032B814 {
+    f32 x,y;
+    Size8032B814(f32 a,f32 b) : x(a), y(b) {}
+};
 struct Base8032B814 {
     virtual void v00(s32);
     virtual s32 v04();
@@ -77,40 +81,43 @@ s32 fn_8032B870(void) {
     return 0;
 }
 
-void *fn_8032BB40(void *arg0,s32 arg1) {
+#pragma cplusplus on
+extern "C" void *fn_8032BB40(void *arg0,s32 arg1) {
 extern u8 lbl_8042408C[];
 extern s32 lbl_804E73B8[];
-M2C_UNK fn_803427E0(s32,s32);
-void fn_803250B0(void *);
-void fn_80215728(void *,void (*)(void *),s32,s32);
-void fn_8032A3F0(void *,s32);
-void fn_8000D810();
-void *p;
+Base8032B814 *p;
 f32 size[2];
 if(arg0) {
 M2C_FIELD(arg0,void **,0)=lbl_8042408C;
-if(M2C_FIELD(arg0,u8 *,0xFD)&0x80) {
-p=M2C_FIELD(arg0,void **,0xE0);
-(*(void (**)(void *,s32))(*(u8 **)p+8))(p,-1);
+if((M2C_FIELD(arg0,u8 *,0xFD)>>7)&1) {
+p=M2C_FIELD(arg0,Base8032B814 **,0xE0);
+p->v00(-1);
 fn_803427E0(lbl_804E73B8[0],M2C_FIELD(arg0,s32 *,0xE0));
 M2C_FIELD(arg0,u8 *,0xFD)&=~0x80;
 }
-M2C_FIELD(arg0,void **,0xE0)=0;
+M2C_FIELD(arg0,Base8032B814 **,0xE0)=0;
+if(M2C_FIELD(arg0,Base8032B814 **,0xE0)) {
+f32 dim[2];
+dim[1]=(f32)M2C_FIELD(arg0,Base8032B814 **,0xE0)->v08();
+dim[0]=(f32)M2C_FIELD(arg0,Base8032B814 **,0xE0)->v04();
+M2C_FIELD(arg0,f32 *,0xE8)=dim[1]; M2C_FIELD(arg0,f32 *,0xE4)=dim[0];
+} else {
 size[0]=lbl_803D84A0[0];size[1]=lbl_803D84A0[0];
 M2C_FIELD(arg0,f32 *,0xE4)=size[0];M2C_FIELD(arg0,f32 *,0xE8)=size[1];
-p=M2C_FIELD(arg0,void **,0x28);
-if(p && !M2C_FIELD(p,u8 *,0x54)) {
-(*(void (**)(void *,s32))(*(u8 **)p+8))(p,-1);
-fn_803427E0(lbl_804E73B8[0],M2C_FIELD(arg0,s32 *,0x28));
-M2C_FIELD(arg0,void **,0x28)=0;
 }
-(*(void (**)(void *))(*(u8 **)arg0+0x68))(arg0);
+p=M2C_FIELD(arg0,Base8032B814 **,0x28);
+if(p && !M2C_FIELD(p,u8 *,0x54)) {
+p->v00(-1);
+fn_803427E0(lbl_804E73B8[0],M2C_FIELD(arg0,s32 *,0x28));
+M2C_FIELD(arg0,Base8032B814 **,0x28)=0;
+}
+((Base8032B814 *)arg0)->fn68();
 fn_80215728((u8 *)arg0+0xD8,fn_803250B0,4,2);
 fn_8032A3F0(arg0,0);
-if(arg1>0) fn_8000D810(arg0);
+if(arg1>0) ((void (*)(void *))fn_8000D810)(arg0);
 }return arg0;
+#pragma cplusplus reset
 }
-
 void fn_8032BCD0(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + ((arg2 * 2) & 0xFFFFFFFC)), s32 *, 0xD8);
 }
