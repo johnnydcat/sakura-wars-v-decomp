@@ -1,5 +1,11 @@
 /* Functions from 0x800747B8 to 0x800750F8, found by decomp-toolkit. */
 #include "common.h"
+typedef union Value74F18 { u64 v; struct { s32 hi, lo; } i; } Value74F18;
+typedef struct Pair74F18 { s32 hi, lo; } Pair74F18;
+u64 fn_803AD5E0(void *, s32);
+u64 fn_803AD394(void *);
+u64 fn_803AD7F8(void *);
+void fn_8009429C(void *, s32 *);
 
 #pragma cplusplus on
 struct VChild {
@@ -128,4 +134,59 @@ void fn_80074988(void *arg0) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void *fn_8000D760(u32);
+extern "C" void *fn_80370B34(s32, s32, u32, s32, s32, s32);
+extern "C" void fn_800AED0C(void *, s32, s32, s32, s32);
+extern "C" void fn_800AEDE4(void *, s32);
+extern "C" void fn_8036EB8C(void *, f32 *, f32 *);
+extern "C" void fn_8036ED10(void *, f32 *, f32 *);
+extern "C" void fn_8036ECD0(void *, f32 *, f32 *);
+extern "C" void fn_80362428(void *, s32, s32);
+extern "C" void fn_80074A1C(void *arg0) {
+    extern void *lbl_805709A0;
+    extern const f32 lbl_80571860;
+    struct Vtx { f32 x, y, z, u, v; u32 color; } vtx[4];
+    u8 state[0x18];
+    f32 w, h, sw, sh, x, y;
+    void *screen;
+    VChild *child;
+    void *p;
+    f32 u1, v1, x1, y1;
+    u32 color;
+
+    if (M2C_FIELD(arg0, f32 *, 0xA0) <= lbl_80571860) {
+        child = M2C_FIELD(arg0, VChild **, 0x94);
+        if (child != NULL) {
+            child->destroy();
+            M2C_FIELD(arg0, void **, 0x94) = NULL;
+        }
+        return;
+    }
+    if (M2C_FIELD(arg0, void **, 0x94) == NULL) {
+        p = fn_8000D760(0x40);
+        if (p != NULL) {
+            p = fn_80370B34(0, 0, 0xF2000000, 0, 0, 0);
+        }
+        M2C_FIELD(arg0, void **, 0x94) = p;
+    }
+    fn_800AED0C(state, M2C_FIELD(arg0, s32 *, 0x98), M2C_FIELD(arg0, s32 *, 0x9C), 1, 1);
+    screen = M2C_FIELD(lbl_805709A0, void **, 0x28);
+    fn_8036EB8C(screen, &w, &h);
+    fn_8036ED10(screen, &sw, &sh);
+    fn_8036ECD0(screen, &x, &y);
+    u1 = w / w;
+    v1 = h / h;
+    x1 = x + w / sw;
+    y1 = y + h / sh;
+    color = ((s32)M2C_FIELD(arg0, f32 *, 0xA0) << 24) | 0xFFFFFF;
+    vtx[0].x = x;  vtx[0].y = y;  vtx[0].z = lbl_80571860; vtx[0].u = lbl_80571860; vtx[0].v = lbl_80571860; vtx[0].color = color;
+    vtx[1].x = x;  vtx[1].y = y1; vtx[1].z = lbl_80571860; vtx[1].u = lbl_80571860; vtx[1].v = v1; vtx[1].color = color;
+    vtx[2].x = x1; vtx[2].y = y;  vtx[2].z = lbl_80571860; vtx[2].u = u1; vtx[2].v = lbl_80571860; vtx[2].color = color;
+    vtx[3].x = x1; vtx[3].y = y1; vtx[3].z = lbl_80571860; vtx[3].u = u1; vtx[3].v = v1; vtx[3].color = color;
+    fn_80362428(vtx, 4, 1);
+    fn_800AEDE4(state, -1);
+}
+#pragma cplusplus off
 
