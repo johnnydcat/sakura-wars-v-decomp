@@ -2785,9 +2785,8 @@ void fn_800F4744(s32 arg0) {
     fn_800F4580(arg0 - 0x34);
 }
 
-void fn_800F474C(s32 arg0) {
-    M2C_UNK fn_800F33B8(s32);
-    fn_800F33B8(arg0 - 0x34);
+void fn_800F474C(s32 arg0, s32 arg1) {
+    fn_800F33B8((void *) (arg0 - 0x34), arg1);
 }
 
 void fn_800F4754(s32 arg0) {
@@ -4058,6 +4057,53 @@ void fn_800F7F44(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         fn_800F8378(temp_r3, arg0, arg1, arg2, arg3);
     }
+}
+
+s32 fn_800F7FB4(void *arg0, void *arg1) {
+    M2C_UNK fn_803A1240(void *, void *, void *);
+    M2C_UNK fn_80371F58(void *, void *);
+    f32 fn_80381560(s32);
+    extern void *lbl_8056FF68;
+    extern const f32 lbl_80572438, lbl_8057243C;
+    s32 angles[4];
+    f32 vec[4];
+    UnkVec4_1045 copy;
+    UnkVec4_1045 delta;
+    void *p;
+    s32 state;
+    s32 offset;
+    s32 n;
+    f32 deg;
+
+    if (arg0 == NULL || (p = M2C_FIELD(arg0, void **, 0x46C)) == NULL || arg1 == NULL) return 0;
+    fn_803A1240(&delta, (u8 *) arg1 + 0xBC, (u8 *) p + 0xBC);
+    copy = delta;
+    vec[0] = copy.x;
+    vec[1] = copy.y;
+    vec[2] = copy.z;
+    vec[3] = copy.w;
+    fn_80371F58(angles, vec);
+    deg = lbl_80572438 * fn_80381560(angles[1]);
+    angles[1] = (s32) (lbl_8057243C + deg) % 360;
+    if (angles[1] < 0) angles[1] += 360;
+    state = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
+    offset = angles[1] / 45;
+    if (state != 0) {
+        if (state < 3) {
+            offset = offset + state * 5 + 8;
+        } else {
+            n = 0;
+            switch (offset) {
+            case 5: n = 3; break;
+            case 6: n = 2; break;
+            case 7: n = 1; break;
+            }
+            offset = n + (state - 3) * 5 + 0x17;
+        }
+    }
+    if (offset > 0x25) offset = 0x25;
+    if (offset < 0) offset = 0;
+    return offset;
 }
 
 f32 fn_800F8154(s32 arg0) {
@@ -5598,9 +5644,7 @@ void fn_800FC24C(void *arg0) {
         && M2C_FIELD(lbl_8056FFBC, u32 *, 0x68) == (u32)arg0
         && M2C_FIELD(arg0, s32 *, 0x3F8) == 9
         && M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x4D0) != 0) {
-            return;
-        } else {
+        if (M2C_FIELD(arg0, s32 *, 0x4D0) == 0) {
             if (fn_801B4334((s32)arg0, 0x28) == 0) {
                 if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
                     var_r4 = 0;
