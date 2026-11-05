@@ -9590,6 +9590,8 @@ extern "C" void fn_801A1B04(void *arg0) {
 }
 
 #pragma cplusplus reset
+#pragma push
+#pragma global_optimizer off
 void fn_801A1B70(void *arg0) {
 s32 fn_801A1DEC(void); void fn_801A1F48(void); void fn_801A1FB8(void);
 s32 fn_800D9798(void); s32 fn_800D97D4(void);
@@ -9605,11 +9607,7 @@ switch(M2C_FIELD(arg0,s32 *,0x48)) {
 case 0:
 if(!fn_801A1DEC()) break;
 if(!lbl_8056FF40 || !fn_80188764()) active=0;
-else {
-#pragma cplusplus on
-active=(M2C_FIELD(lbl_8056FF40,u32 *,0x84)&0x41000)!=0;
-#pragma cplusplus reset
-}
+else active=(M2C_FIELD(lbl_8056FF40,u32 *,0x84)&0x41000)>0;
 if(!active) break;
 p=M2C_FIELD(lbl_8056FFC8,void **,0x5C);
 if(p) {
@@ -9663,6 +9661,7 @@ M2C_FIELD(arg0,s32 *,0x48)=0;
 }
 break;
 }
+#pragma pop
 #pragma cplusplus on
 }
 extern "C" s32 fn_801A1DEC(void) {
@@ -12932,7 +12931,13 @@ if(!flags && !(M2C_FIELD(actor,u32*,0xA8)&1)) return;
 state=M2C_FIELD(actor,s32*,0x3F8);
 if((u32)(state-6)>3) return;
 if(!flags) {
-if(RoundUpDiv(M2C_FIELD(actor,s16*,0x7A),M2C_FIELD(actor,s16*,0x7E))<=0) return;
+s16 remainder, divisor, value, padding;
+divisor=M2C_FIELD(actor,s16*,0x7E);
+value=M2C_FIELD(actor,s16*,0x7A);
+padding=divisor;
+remainder=value%divisor;
+if(remainder!=0) padding=remainder;
+if((s16)((s16)(value+(divisor-padding))/divisor)<=0) return;
 }
 if(!(M2C_FIELD(actor,u32*,0x54)&0x100000)) return;
 kind=M2C_FIELD(arg0,s32*,0x48);
@@ -13080,7 +13085,6 @@ void fn_801ACBC8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4CC) = 1;
 }
 
-#pragma global_optimizer off
 void fn_801ACBDC(void *arg0) {
  s32 fn_801887C4(void);
  void fn_801ACEB4(void *, void *);
@@ -15201,8 +15205,9 @@ void fn_801B444C(void *arg0, s32 arg1, f32 farg0) {
 s32 fn_801B447C(void *arg0,void *arg1,Vec4Copy *out,Vec4Copy *pos){
 s32 fn_801C113C(void*);s32 fn_801CB5FC(void*,s32,void*,s32,s32,s32);f32 fn_80377728(void*,void*);
 extern void *lbl_8056FF88;extern f32 lbl_805736A8;
-Vec4Copy proposed,saved;f32 x,y,z,w;void *obj,*mgr,*table,*model,*other;u32 index,i;void **list;s32 result;
-proposed=*pos;
+Vec4Copy proposed,saved;f32 w,z,y,x;u32 a,b,c,d;void *obj,*mgr,*table,*model,*other;void **list;u32 index,i;s32 result;
+a=((u32*)pos)[0];b=((u32*)pos)[1];c=((u32*)pos)[2];d=((u32*)pos)[3];
+((u32*)&proposed)[0]=a;((u32*)&proposed)[1]=b;((u32*)&proposed)[2]=c;((u32*)&proposed)[3]=d;
 if(!fn_801CB5FC(arg0,M2C_FIELD(arg1,s32*,0x454),&proposed,0,0,0))return 0;
 if(lbl_8056FF88)mgr=M2C_FIELD(lbl_8056FF88,void**,0x80);else mgr=0;
 obj=(void*)fn_801866F0(mgr,M2C_FIELD(arg1,s32*,0x454));
@@ -18157,7 +18162,8 @@ u32 fn_801C1CD4(void *arg0, void *arg1) {
     return (u32) ((1 - temp_r4) | (temp_r4 - 1)) >> 0x1FU;
 }
 
-void *fn_801C1D1C(void *arg0,s32 arg1,s32 arg2) {
+#pragma global_optimizer off
+void *fn_801C1D1C(void *arg0,s32 arg1,void *arg2) {
 M2C_UNK fn_800177E8(void *,s32);
 M2C_UNK fn_8019A248(s32,s32);
 void *fn_8000D760(s32);
@@ -18170,18 +18176,19 @@ extern u8 lbl_80406FD8[];
 extern const char lbl_803C4670[];
 extern f32 lbl_80573868,lbl_8057386C;
 extern void *lbl_80570010;
-void *p; s32 parent;
+void *p; s32 parent; f32 one, zero;
 fn_800177E8(arg0,arg1);
-fn_8019A248((s32)arg0+0x34,arg2);
+fn_8019A248((s32)arg0+0x34,(s32)arg2);
 M2C_FIELD(arg0,void**,0x10)=lbl_80406FD8;
 M2C_FIELD(arg0,void**,0x34)=lbl_80406FD8+0x38;
+one=lbl_80573868; zero=lbl_8057386C;
 M2C_FIELD(arg0,u32*,0)=0x534E5553;
 lbl_80570010=arg0;
 M2C_FIELD(arg0,void**,0x48)=(u8*)lbl_8056FFBC+0x64;
-M2C_FIELD(arg0,f32*,0xAC)=lbl_80573868;
-M2C_FIELD(arg0,f32*,0xB0)=lbl_80573868;
-M2C_FIELD(arg0,f32*,0xA4)=lbl_80573868;
-M2C_FIELD(arg0,f32*,0xA8)=lbl_8057386C;
+M2C_FIELD(arg0,f32*,0xAC)=one;
+M2C_FIELD(arg0,f32*,0xB0)=one;
+M2C_FIELD(arg0,f32*,0xA4)=one;
+M2C_FIELD(arg0,f32*,0xA8)=zero;
 M2C_FIELD(arg0,s32*,0x58)=0;
 M2C_FIELD(arg0,s32*,0x50)=0;
 M2C_FIELD(arg0,s32*,0x60)=0;
@@ -18197,7 +18204,7 @@ M2C_FIELD(arg0,s32*,0x68)=0;
 M2C_FIELD(arg0,s32*,0x94)=0;
 M2C_FIELD(arg0,s32*,0x70)=0;
 M2C_FIELD(arg0,s32*,0x98)=0;
-M2C_FIELD(arg0,f32*,0x64)=lbl_8057386C;
+M2C_FIELD(arg0,f32*,0x64)=zero;
 fn_8037EEDC(M2C_FIELD(arg0,void**,0x48),0,0x3020);
 M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x2F10)=0;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x48),f32*,0xC)=lbl_80573868;
@@ -18225,7 +18232,7 @@ fn_8000ED4C((char*)lbl_803C4670+0x1C);
 M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return arg0;
 }
-
+#pragma global_optimizer reset
 void fn_801C1F98(void *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     void fn_801C577C(void *);
