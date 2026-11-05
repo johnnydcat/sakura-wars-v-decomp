@@ -1,6 +1,7 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
 
+
 typedef struct VoiceParamsScalar28 {
     u32 word0, word1, word2, word3, word4, word5, word6, word7;
     u16 value0, value1, value2, value3;
@@ -713,7 +714,7 @@ void fn_802AD280(void *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_80295CD0(s32,s32);
     void fn_80296CA0(u16 *,u16 *,u16 *,s32,s32,void *);
     extern f32 lbl_80575180,lbl_80575184;
-    VoiceParams28 params;
+    VoiceParamsScalar28 params;
     u8 *outer=arg0;
     u8 *src=arg1;
     u8 *extra=(u8 *)arg1+0x44;
@@ -726,8 +727,8 @@ void fn_802AD280(void *arg0, void *arg1, s32 arg2) {
         if(M2C_FIELD(outer,s32 *,0xC)) {
             value=M2C_FIELD(src,s32 *,0x18);
             if(M2C_FIELD(arg1,s32 *,0)==3) {
-                params=*(VoiceParams28 *)(src+0x1C);
-                fn_80296CA0(&params.values[1],&params.values[2],&params.values[3],arg2,value,&params);
+                params=*(VoiceParamsScalar28 *)(src+0x1C);
+                fn_80296CA0(&params.value1,&params.value2,&params.value3,arg2,value,&params);
             }
             for(j=0,inner=outer;j<M2C_FIELD(arg0,s32 *,0x90);j++,inner+=4) {
                 voice=M2C_FIELD(inner,s32 *,0xC);
