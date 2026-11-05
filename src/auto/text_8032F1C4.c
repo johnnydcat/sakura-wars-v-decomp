@@ -88,6 +88,8 @@ struct VObj80331 {
     virtual void slot15();
     virtual void slot16();
     virtual u32 slot17();
+    virtual void slot18();
+    virtual s32 slot19();
     virtual void glyph(void *, s32);
 };
 #pragma cplusplus reset
@@ -323,6 +325,25 @@ void fn_80330360(u8 *arg0, const u8 *arg1, const u8 *arg2) {
     arg0[7] = arg2[3];
 }
 
+void fn_803303B0(void *arg0, s32 arg1) {
+u8 *p = arg0;
+u8 *c;
+u8 alpha;
+M2C_FIELD(p,s32*,0x20)=arg1;
+M2C_FIELD(p,Byte4*,8)=M2C_FIELD(p,Byte4*,0x18);
+c = arg1 != 1 ? p+0x18 : p+0x1C;
+p[12]=c[0]; p[13]=c[1]; p[14]=c[2]; p[15]=c[3];
+c = M2C_FIELD(p,s32*,0x20)!=2 ? p+0x18 : p+0x1C;
+p[16]=c[0]; p[17]=c[1]; p[18]=c[2]; p[19]=c[3];
+c = M2C_FIELD(p,s32*,0x20)==0 ? p+0x18 : p+0x1C;
+p[20]=c[0]; p[21]=c[1]; p[22]=c[2]; p[23]=c[3];
+alpha=p[0x42];
+p[11]=p[11]*alpha/255;
+p[15]=p[15]*alpha/255;
+p[19]=p[19]*alpha/255;
+p[23]=p[23]*alpha/255;
+}
+
 f32 fn_80330680(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x24);
 }
@@ -374,6 +395,29 @@ s32 fn_803308C0(void *arg0) {
 f32 fn_803308D0(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x44);
 }
+
+#pragma fp_contract off
+#pragma cplusplus on
+extern "C" f32 fn_803308E0(void *arg0,s32 arg1) {
+void fn_80330A90(void *,void *,f32,f32,f32);
+extern const f32 lbl_803D8508[4];
+u8 glyph[24]; f32 centered; f32 offset; f32 width; VObj80331 *font;
+font=M2C_FIELD(arg0,VObj80331 **,0x48);
+font->glyph(glyph,arg1);
+if(M2C_FIELD(arg0,u8 *,0x43)) {
+width=M2C_FIELD(arg0,f32 *,0x44);
+centered=width-(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
+offset=centered*lbl_803D8508[0]+(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
+} else {
+width=(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
+offset=(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
+}
+fn_80330A90(arg0,glyph,M2C_FIELD(arg0,f32 *,0x2C)+offset,M2C_FIELD(arg0,f32 *,0x30),M2C_FIELD(arg0,f32 *,0x34));
+M2C_FIELD(arg0,f32 *,0x2C)+=width;
+return width;
+}
+#pragma cplusplus reset
+#pragma fp_contract reset
 
 #pragma dont_inline on
 void fn_80330A20(void *arg0, f32 farg0, f32 farg1) {
@@ -850,15 +894,13 @@ M2C_UNK fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
     u32 rem;
     u32 px;
     u32 py;
-    u16 perRow;
 
     font = M2C_FIELD(arg0, void **, 0x14);
     sheet = M2C_FIELD(font, u8 **, 8);
-    perRow = M2C_FIELD(sheet, u16 *, 0xC);
-    cellsPerSheet = perRow * M2C_FIELD(sheet, u16 *, 0xE);
+    cellsPerSheet = M2C_FIELD(sheet, u16 *, 0xC) * M2C_FIELD(sheet, u16 *, 0xE);
     rem = arg2 % cellsPerSheet;
-    px = (rem % perRow) * (sheet[0] + 1);
-    py = (rem / perRow) * (sheet[1] + 1);
+    px = (rem % M2C_FIELD(sheet, u16 *, 0xC)) * (sheet[0] + 1);
+    py = (rem / M2C_FIELD(sheet, u16 *, 0xC)) * (sheet[1] + 1);
     M2C_FIELD(arg1, u32 *, 0) = M2C_FIELD(sheet, u32 *, 0x14) + (arg2 / cellsPerSheet) * M2C_FIELD(sheet, u32 *, 4);
     for (blk = M2C_FIELD(font, void **, 0xC); blk != NULL; blk = M2C_FIELD(blk, void **, 4)) {
         if (M2C_FIELD(blk, u16 *, 0) <= arg2 && arg2 <= M2C_FIELD(blk, u16 *, 2)) {
