@@ -2661,10 +2661,10 @@ extern "C" M2C_UNK fn_8018A680(void *arg0) {
     fn_8018A820(arg0);
     {
         void *g = lbl_8056FF88;
-        s32 v = (g != NULL) ? M2C_FIELD(g, s32 *, 0xB4) : 0;
-        if (v != 0) {
+        s32 v = g ? M2C_FIELD(g, s32 *, 0xB4) : 0;
+        if (v) {
             s32 q = lbl_8056FFD0;
-            if (q != 0) {
+            if (q) {
                 fn_801A2748((void *) q);
             }
         }
@@ -2684,36 +2684,36 @@ extern "C" M2C_UNK fn_8018A680(void *arg0) {
     var_r29 = 0;
     do {
         temp_r28 = M2C_FIELD(var_r30, void **, 0x88);
-        if (temp_r28 != NULL) {
+        if (temp_r28) {
             void *p21 = M2C_FIELD(temp_r28, void **, 0x21C);
-            if (p21 != NULL) {
+            if (p21) {
                 fn_800B4568(p21, 3);
                 fn_800B469C(M2C_FIELD(temp_r28, void **, 0x21C), 3);
             }
             {
                 DelObj *p228 = M2C_FIELD(temp_r28, DelObj **, 0x228);
-                if (p228 != NULL) {
+                if (p228) {
                     delete p228;
                     M2C_FIELD(temp_r28, void **, 0x228) = NULL;
                 }
             }
             {
                 DelObj4 *p234 = M2C_FIELD(temp_r28, DelObj4 **, 0x234);
-                if (p234 != NULL) {
+                if (p234) {
                     delete p234;
                     M2C_FIELD(temp_r28, void **, 0x234) = NULL;
                 }
             }
             {
                 void *p7c = M2C_FIELD(var_r30, void **, 0x7C);
-                if (p7c != NULL) {
+                if (p7c) {
                     fn_8037D0E8(p7c, 0);
                     M2C_FIELD(var_r30, void **, 0x7C) = NULL;
                 }
             }
             {
                 Vt10Obj *p94 = M2C_FIELD(var_r30, Vt10Obj **, 0x94);
-                if (p94 != NULL) {
+                if (p94) {
                     p94->v03();
                     M2C_FIELD(var_r30, void **, 0x94) = NULL;
                 }
@@ -2725,7 +2725,7 @@ extern "C" M2C_UNK fn_8018A680(void *arg0) {
     } while (var_r29 < 3);
     {
         Vt10Actor *p64 = M2C_FIELD(arg0, Vt10Actor **, 0x64);
-        if (p64 != NULL) {
+        if (p64) {
             p64->v0B();
             M2C_FIELD(arg0, void **, 0x64) = NULL;
         }
@@ -12544,7 +12544,8 @@ if(value>limit) M2C_FIELD(p,f32*,0)=M2C_FIELD(p,f32*,8);
 else {
 end=M2C_FIELD(p,f32*,8);
 start=M2C_FIELD(p,f32*,4);
-M2C_FIELD(p,f32*,0)=M2C_FIELD(p,f32*,0xC)*(end-start)+start;
+value=M2C_FIELD(p,f32*,0xC);
+M2C_FIELD(p,f32*,0)=value*(end-start)+start;
 }
 }
 }
@@ -17187,8 +17188,7 @@ extern "C" void fn_801CEC60(void *arg0) {
     }
 }
 
-extern "C" void fn_801CEF94(void *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
-#pragma global_optimizer off
+extern "C" void fn_801CEF94(void *arg0, f32 *arg1, const f32 *arg2, s32 arg3) {
 f32 w,z,x0,y0,x1,y1;
 f32 mat[12]; Vec4Copy points[2]; Vec4Copy trans,scale;
 void *obj=fn_8007F8AC(fn_80095D1C(0x105),arg3);
@@ -17207,7 +17207,6 @@ Vec4Copy_Set(&points[1],x1,y1,z,w);
 fn_8039E6D0(points,mat,points,2);
 arg1[0]=points[0].x;arg1[1]=points[0].y;arg1[2]=points[1].x;arg1[3]=points[1].y;
 }
-#pragma global_optimizer reset
 }
 
 #pragma cplusplus reset
