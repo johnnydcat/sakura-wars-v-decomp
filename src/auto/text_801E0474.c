@@ -1893,6 +1893,28 @@ M2C_UNK fn_801EC764(void *arg0, s32 arg1) {
     }
 }
 
+#pragma dont_inline on
+s32 fn_801EC908(void *arg0,f32 *arg1,s32 arg2) {
+s32 fn_801E6AF0(void *,s32,void *,s32);
+M2C_UNK fn_803A1010();
+M2C_UNK fn_803A1100(void *,void *);
+M2C_UNK fn_803A1240(void *,void *,void *);
+M2C_UNK fn_803A12B0(void *,void *,f32);
+extern const f32 lbl_8057429C,lbl_8057424C;
+f32 v[4],hit[4]; s32 count; s32 type;
+type=fn_801E7A80(arg0);
+if(type==0) { fn_801E9850(arg0,arg1); return 1; }
+if(type==1) {
+count=0; fn_803A1010((s32)v,arg2);
+v[1]+=lbl_8057429C;
+if(fn_801E6AF0(arg0,arg2,hit,0)!=0) {
+fn_803A1240(arg1,v,hit); fn_803A1100(arg1,arg1); fn_803A12B0(arg1,arg1,lbl_8057424C);
+count++; if(count>=1) return 1;
+}
+return count;
+}
+fn_801E9850(arg0,arg1); return 1;
+}
 #pragma dont_inline reset
 void fn_801ECA0C(void *arg0) {
     M2C_UNK fn_80095D1C(M2C_UNK);
