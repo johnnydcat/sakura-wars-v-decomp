@@ -12301,11 +12301,11 @@ void fn_801C2F74(void *arg0) {
 }
 
 M2C_UNK fn_801C3858(void *arg0) {
-    s32 count;
-    s32 i;
+    u32 count;
+    u32 i;
     void *p;
 
-    count = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x1C0);
+    count = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), u32 *, 0x1C0);
     for (i = 0; i < count; i++) {
         p = M2C_FIELD((u8 *) M2C_FIELD(arg0, void **, 0x48) + i * 4, void **, 0x34);
         M2C_FIELD(p, u32 *, 0xB0) &= 0xFFFFFFFE;
@@ -12838,7 +12838,7 @@ if(M2C_FIELD(scan,s32*,12)==3 && M2C_FIELD(scan,s16*,8)==arg1 && M2C_FIELD(scan,
 entry=(u8*)arg0+0xA0;
 for(i=0;i<count;i++,entry+=16) {
 if(M2C_FIELD(entry,s32*,12)==3 && arg3>M2C_FIELD(entry,s32*,4)) {
-dest=(u8*)arg0+count*16+0xA0;
+dest=(u8*)((s32)arg0+count*16)+0xA0;
 while(count>i) {
 fn_8037EDD0((s32)dest,(s32)arg0+(count-1)*16+0xA0,16);
 dest-=16;
