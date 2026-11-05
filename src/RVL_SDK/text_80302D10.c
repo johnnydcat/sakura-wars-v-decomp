@@ -1697,6 +1697,41 @@ s32 ESP_DiGetTicketView(void *ticket, void *view) {
     return IOS_Ioctlv(__esFd_8056F790, 0x1B, 1, 1, vec);
 }
 
+s32 ESP_DiGetTmd(void *tmd, u32 *size)
+{
+    extern s32 __esFd_8056F790;
+    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
+    u8 stack[0x100] __attribute__((aligned(32)));
+    u32 *vec = (u32 *)(stack + 0xD0);
+    u32 *buf = (u32 *)stack;
+    s32 ret;
+
+    if (__esFd_8056F790 < 0 || size == NULL) {
+        return -0x3F9;
+    }
+    if ((u32)tmd & 0x1F) {
+        return -0x3F9;
+    }
+    if (tmd == NULL) {
+        vec[0] = (u32)buf;
+        vec[1] = 4;
+        ret = IOS_Ioctlv(__esFd_8056F790, 0x39, 0, 1, vec);
+        if (ret == 0) {
+            *size = *buf;
+        }
+        return ret;
+    }
+    if (*size == 0) {
+        return -0x3F9;
+    }
+    vec[2] = (u32)tmd;
+    *buf = *size;
+    vec[0] = (u32)buf;
+    vec[1] = 4;
+    vec[3] = *size;
+    return IOS_Ioctlv(__esFd_8056F790, 0x3A, 1, 1, vec);
+}
+
 s32 ESP_GetDataDir(u64 titleId, void *path) {
     extern s32 __esFd_8056F790;
     s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
@@ -2211,6 +2246,32 @@ s32 fn_803105D0(s32 arg0, s32 arg1) {
     return IOS_IoctlAsync(__fsFd_8056F7A8, 0xD, 0, 0, 0, 0, _isfsFuncCb, temp_r3);
 }
 
+u8 *fn_80310660(s32 arg0, s32 arg1) {
+    extern void *__GXData;
+    s32 fn_803151A0(void *);
+    s32 fn_803151D0(void *);
+    s32 stage;
+    u8 ret;
+    s32 idx;
+
+    stage = fn_803151A0((void *)arg0);
+    ret = (u8)fn_803151D0((void *)arg0);
+    idx = arg1 % 8;
+    if ((u32)(stage - 8) > 2U) {
+        if (stage == 6) {
+            if (ret != 0) {
+                return (u8 *)__GXData + idx * 0x10 + 0x358;
+            }
+            return (u8 *)__GXData + idx * 0x10 + 0x2D8;
+        }
+        if (ret != 0) {
+            return (u8 *)__GXData + idx * 0x10 + 0x2D8;
+        }
+        return (u8 *)__GXData + idx * 0x10 + 0x258;
+    }
+    return (u8 *)__GXData + idx * 0x10 + 0x258;
+}
+
 void *fn_80310750(u32 arg0) {
     extern void *__GXData;
 
@@ -2468,13 +2529,11 @@ void fn_80313320(void) {
     extern M2C_UNK lbl_80570608;
     M2C_UNK level;
     void *gx;
-    u32 cmd;
 
     level = OSDisableInterrupts();
     *(volatile u8 *)0xCC008000 = 0x61;
-    cmd = 0x45000002;
     gx = __GXData;
-    *(volatile u32 *)0xCC008000 = cmd;
+    *(volatile u32 *)0xCC008000 = 0x45000002;
     if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
@@ -2821,17 +2880,18 @@ u32 fn_803140F0(f32 farg0) {
     extern void *__GXData;
     extern f32 lbl_80575418;
     u32 fn_802158B4(f32);
-    void *gx = __GXData;
+    void *gx;
     u32 scale;
     u32 reg;
     u32 height;
     u32 lines;
 
     scale = (u32) (lbl_80575418 / farg0) & 0x1FF;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    gx = __GXData;
     reg = 0;
     reg = __rlwimi(reg, scale, 0, 23, 31);
     reg = __rlwimi(reg, 0x4E, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
     M2C_FIELD(gx, u32 *, 0x23C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x23C),
@@ -3001,10 +3061,10 @@ void fn_80314860(void *arg0, u32 arg1) {
 void fn_803148E0(s32 arg0, u32 *arg1)
 {
     extern void *__GXData;
-    void *gx;
-    s32 idx;
     union { u32 w; struct { u32 hi : 24; u32 lo : 8; } b; } val;
     union { u32 w; struct { u32 hi : 24; u32 lo : 8; } b; } *src = (void *)arg1;
+    s32 idx;
+    void *gx;
 
     switch (arg0) {
     case 0:
