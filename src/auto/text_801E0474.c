@@ -1,6 +1,8 @@
 /* Functions from 0x801E0474 to 0x801ED024, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct String6010 { s32 length; s32 capacity; s32 refs; } String6010;
+
 static inline void releaseString6010(void **self) {
  M2C_UNK fn_8037D0E8(void *, s32);
  if(self) { void *obj=*self; if(obj) { s32 count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count; if(count==0) fn_8037D0E8(obj,0); } }
@@ -808,7 +810,6 @@ state1:
  if(M2C_FIELD(arg1,f32*,0)>lbl_80573F08) {
  M2C_FIELD(arg0,s32*,0x8C)=1; goto state0;
  }
-x=lbl_80573F54;
 M2C_FIELD(arg0,f32*,0x50)=lbl_80573F40;
 M2C_FIELD(arg0,f32*,0x54)=lbl_80573F6C;
 M2C_FIELD(arg0,f32*,0x58)=lbl_80573F20;
@@ -817,7 +818,7 @@ M2C_FIELD(arg0,f32*,0x60)=lbl_80574148;
 M2C_FIELD(arg0,f32*,0x64)=lbl_80573F6C;
 M2C_FIELD(arg0,f32*,0x68)=lbl_8057419C;
 M2C_FIELD(arg0,f32*,0x6C)=lbl_80573F0C;
- x=x+M2C_FIELD(arg1,f32*,0);
+ x=M2C_FIELD(arg1,f32*,0)+lbl_80573F54;
  M2C_FIELD(arg0,f32*,0x50)=lbl_805741A0*x+lbl_80573F40;
  M2C_FIELD(arg0,f32*,0x60)=lbl_805741A0*x+lbl_80574148;
 }
@@ -1932,15 +1933,14 @@ M2C_UNK fn_80369EA0(s32,s32,s32);
 extern u8 lbl_803C5D70[];
 extern const f32 lbl_80574238;
 f32 color[4], pos[4], params[4];
-s32 type, handle, index;
-s32 handle2;
+s32 type, handle, handle2, index;
 f32 *p;
-f32 c,b,a,w,z,y,x;
-f32 x2,y2,z2,w2;
+f32 w2,z2,y2,x2,c,b,a;
+f32 w,z,y,x;
 f32 scale;
 f32 size;
 type=fn_801E7A80(arg0)*6;
-index=fn_801E7ABC(arg0)+type;
+index=type+fn_801E7ABC(arg0);
 if(arg2){
 size=M2C_FIELD(lbl_803C5D70,f32*,index*0x30);
 fn_80362BB0(arg1);
