@@ -198,6 +198,75 @@ void fn_8017C350(void *arg0) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8017C3E4(void *arg0) {
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    void fn_8000ED4C(const char *, ...);
+    s32 fn_800D987C(void);
+    M2C_UNK fn_8019ADDC(void);
+    M2C_UNK fn_801C4808(s32);
+    extern const char lbl_803C1AC0[];
+    extern void *lbl_8056FFBC;
+    extern s32 lbl_8056FF88;
+    Variant v;
+    void *obj;
+    s32 count;
+    s32 value;
+    s32 param;
+
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 0) != 0) {
+        fn_8000ED4C(lbl_803C1AC0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
+        if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
+            value = M2C_FIELD(arg0, s32 *, 0x14);
+        } else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) {
+            value = (s32) M2C_FIELD(arg0, f32 *, 0x14);
+        } else {
+            value = 0;
+        }
+        if (value != 1) {
+            goto skip;
+        }
+    }
+    if (fn_800D987C() == 0) {
+        fn_8000ED4C(lbl_803C1AC0 + 0x28, lbl_803C1AC0 + 0x3A, 0x19F);
+        *(s32 *) 0 = -1;
+    }
+    fn_8019ADDC();
+skip:
+    ((VSlotObj *) ((s8 *) arg0 + 0x2C0))->v0C(0);
+    if (lbl_8056FF88 != 0) {
+        param = M2C_FIELD(lbl_8056FF88, s32 *, 0x88);
+    } else {
+        param = 0;
+    }
+    fn_801C4808(param);
+    v.obj = NULL;
+    v.value.i = 1;
+    v.type = 0;
+    if (v.obj != NULL) {
+        if (--M2C_FIELD(v.obj, s32 *, 8) == 0) {
+            fn_8037D0E8(0, 0);
+        }
+    }
+    v.obj = NULL;
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8017C554(void *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
