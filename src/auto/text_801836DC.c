@@ -6810,6 +6810,8 @@ void fn_8019D88C(void *arg0) {
     }
 }
 
+#pragma push
+#pragma global_optimizer off
 s32 fn_8019D96C(void) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_8000ED4C(char *, ...);
@@ -6881,8 +6883,8 @@ s32 fn_8019D96C(void) {
     lbl_8056FFA8 = used;
     fn_8000ECA8(lbl_803C2668 + 0x5B);
     return 1;
+#pragma pop
 }
-
 void fn_8019DB58(void) {
     void fn_8019DEB4(void);
     extern s32 *lbl_8056FF90;
@@ -16284,6 +16286,8 @@ fn_801A5B18(obj,3,0,0,1,lbl_8057386C);
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer reset
+#pragma cplusplus reset
 void fn_801C319C(void *arg0) {
 #pragma dont_inline on
 extern void *lbl_8056FFBC;
