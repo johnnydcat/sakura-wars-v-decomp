@@ -17331,6 +17331,20 @@ void *fn_801343E4(void *arg0) {
     return arg0;
 }
 
+s32 fn_80134438(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *fn_8001787C(s32);
+void *fn_801345D8();
+void *fn_80134B8C();
+void *fn_80134EB4();
+void *p;
+switch(arg1) {
+case 9: p=fn_8001787C(0x84); if(p) p=fn_801345D8(p,arg0,arg1,arg2,arg3); return (s32)p;
+case 14: p=fn_8001787C(0x88); if(p) p=fn_80134B8C(p,arg0,arg1,arg2,arg3); return (s32)p;
+case 5: p=fn_8001787C(0x74); if(p) p=fn_80134EB4(p,arg0,arg1,arg2,arg3); return (s32)p;
+}
+return 0;
+}
+
 s32 fn_8013451C(void *arg0, void *arg1) {
     s32 fn_801A7E28();
     extern s32 lbl_8056FFBC;
