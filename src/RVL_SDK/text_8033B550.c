@@ -3075,8 +3075,6 @@ s32 fn_80347550(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
 s32 fn_80347700(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
-    s32 fn_80347550(s32, s32, void *, s32, s32);
-
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
