@@ -2,21 +2,6 @@
 #include "common.h"
 extern char lbl_8040C1A8[];
 #include "stdarg.h"
-#ifndef TRK_ALIGNED_BYTE_HELPERS
-#define TRK_ALIGNED_BYTE_HELPERS
-static inline u8 TRKReadByteAligned(u32 addr) {
-    u32 base = addr & ~3;
-    return *(u32 *) base >> ((3 - (addr - base)) * 8);
-}
-
-static inline void TRKWriteByteAligned(u32 addr, u8 b) {
-    u32 base = addr & ~3;
-    u32 offset = addr - base;
-    u32 mask = 0xFF << ((3 - offset) * 8);
-    u32 val = (u32) b << ((3 - offset) * 8);
-    *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
-}
-#endif
 static inline void TRKStoreByte(s32 addr, u8 b) {
     u32 base = (u32) addr & ~3;
     u32 offset = (u32) addr - base;
@@ -731,70 +716,42 @@ void TRKNubMainLoop(void)
 
 static inline u8 TRKReadByteAligned(u32);
 static inline void TRKWriteByteAligned(u32, u8);
+#pragma push
+#pragma dont_inline on
 M2C_UNK fn_80224EF0(void *dest, const void *source, M2C_UNK n) {
     u32 dst = (u32)dest;
     u32 src = (u32)source;
-    while (n--) {
-        TRKWriteByteAligned(dst++, TRKReadByteAligned(src++));
+    for (; n != 0; n--) {
+        u32 db = dst & ~3;
+        u32 sb = src & ~3;
+        u32 offset = dst - db;
+        u8 b = *(u32 *)sb >> ((3 - (src - sb)) * 8);
+        u32 mask = 255U << ((3 - offset) * 8);
+        u32 val = (u32)b << ((3 - offset) * 8);
+        *(u32 *)db = (*(u32 *)db & ~mask) | (mask & val);
+        dst++;
+        src++;
     }
     return (M2C_UNK)dest;
 }
-
+#pragma pop
 s32 fn_8022502C(s32 *arg0, s32 arg1, s32 arg2) {
     u32 addr;
-    u32 n;
-    u32 base;
-    u32 offset;
-    u32 mask;
-    u32 val;
     u8 value;
+    u32 count;
 
-    value = arg1;
-    if (arg2 == 0) {
-        return;
-    }
     addr = (u32) arg0;
-    n = (u32) arg2 >> 2;
-    if (n != 0) {
-        do {
-            base = addr & ~3;
-            offset = addr - base;
-            mask = 0xFF << ((3 - offset) * 8);
-            val = (u32) value << ((3 - offset) * 8);
-            *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
-            addr++;
-            base = addr & ~3;
-            offset = addr - base;
-            mask = 0xFF << ((3 - offset) * 8);
-            val = (u32) value << ((3 - offset) * 8);
-            *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
-            addr++;
-            base = addr & ~3;
-            offset = addr - base;
-            mask = 0xFF << ((3 - offset) * 8);
-            val = (u32) value << ((3 - offset) * 8);
-            *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
-            addr++;
-            base = addr & ~3;
-            offset = addr - base;
-            mask = 0xFF << ((3 - offset) * 8);
-            val = (u32) value << ((3 - offset) * 8);
-            *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
-            addr++;
-        } while (--n != 0);
-    }
-    arg2 &= 3;
-    if (arg2 == 0) {
-        return;
-    }
-    do {
-        base = addr & ~3;
-        offset = addr - base;
-        mask = 0xFF << ((3 - offset) * 8);
-        val = (u32) value << ((3 - offset) * 8);
+    value = arg1;
+    count = arg2;
+    while (count != 0) {
+        u32 base = addr & ~3;
+        u32 offset = addr - base;
+        u32 mask = 0xFF << ((3 - offset) * 8);
+        u32 val = (u32) value << ((3 - offset) * 8);
         *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
         addr++;
-    } while (--arg2 != 0);
+        count--;
+    }
 }
 
 s32 TRKDispatchMessage(TRKMessageBuffer *msg) {
