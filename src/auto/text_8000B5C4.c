@@ -19513,6 +19513,22 @@ void fn_80060674(void *arg0, const void *arg1) {
     SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x10), M2C_FIELD(arg1, f32 *, 0) + r, M2C_FIELD(arg1, f32 *, 4) + r, M2C_FIELD(arg1, f32 *, 8) + r, lbl_805716D0);
 }
 
+void fn_800606C4(void *arg0,void *arg1) {
+M2C_UNK fn_803A11D0();
+void fn_803A12B0(void *,void *,f32);
+f32 fn_80377728(void *,void *);
+extern const f32 lbl_805716D0,lbl_805716D4;
+Vec4_80048EF0 sp38,sp28,sp18,sp8;
+f32 r;
+fn_803A11D0(&sp18,arg1,(char *)arg1+0x10);
+sp28=sp18;
+fn_803A12B0(&sp8,&sp28,lbl_805716D4);
+sp38=sp8;
+r=M2C_FIELD(arg1,f32 *,0x20)+fn_80377728(arg1,&sp38);
+SetVec4_80046DF0((f32 *)arg0,sp38.x-r,sp38.y-r,sp38.z-r,lbl_805716D0);
+SetVec4_80046DF0(&M2C_FIELD(arg0,f32 *,0x10),sp38.x+r,sp38.y+r,sp38.z+r,lbl_805716D0);
+}
+
 void fn_800607BC(void *arg0, void *arg1) {
     M2C_UNK fn_8039E528(f32 *, void *);
     f32 fn_8035F70C(s32);
