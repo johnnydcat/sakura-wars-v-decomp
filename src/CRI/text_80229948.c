@@ -9726,7 +9726,7 @@ s32 fn_80272F0C(void) {
 #pragma pop
 
 s32 fn_80272F64(void) {
-    M2C_UNK fn_8026DBE0();
+    void fn_8026DBE0(void);
     fn_8026DBE0();
     return 0;
 }
@@ -13202,6 +13202,25 @@ s32 fn_802863EC(void *arg0, s32 arg1, s32 *arg2) {
 
 s32 fn_80286470(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return (s64) arg0 * arg3 <= (s64) arg2 * arg1;
+}
+
+void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2) {
+s32 count;
+s32 a,b,c,d;
+count=(arg2&15)+1;
+while(--count) {a=*arg1++; *arg0++=a;}
+count=(arg2>>4)+1;
+while(--count) {
+a=arg1[0]; b=arg1[1]; c=arg1[2]; d=arg1[3];
+arg0[0]=a; arg0[1]=b; arg0[2]=c; arg0[3]=d;
+a=arg1[4]; b=arg1[5]; c=arg1[6]; d=arg1[7];
+arg0[4]=a; arg0[5]=b; arg0[6]=c; arg0[7]=d;
+a=arg1[8]; b=arg1[9]; c=arg1[10]; d=arg1[11];
+arg0[8]=a; arg0[9]=b; arg0[10]=c; arg0[11]=d;
+a=arg1[12]; b=arg1[13]; c=arg1[14]; d=arg1[15];
+arg0[12]=a; arg0[13]=b; arg0[14]=c; arg0[15]=d;
+arg1+=16; arg0+=16;
+}
 }
 
 void fn_80286564(void *arg0, s32 arg1, u32 arg2) {
