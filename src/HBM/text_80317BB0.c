@@ -187,6 +187,10 @@ struct VHolder {
     virtual VValue *getValue();
 };
 #pragma cplusplus reset
+typedef struct FKey {
+    f32 key;
+    u16 value;
+} FKey;
 s32 fn_802B8B90(void *arg0, u32 arg1);
 s32 fn_802B8EF0(void);
 void fn_802B99E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, M2C_UNK arg_sp0);
@@ -971,8 +975,7 @@ s32 fn_803193D0(void *arg0) {
     return fn_803193D0((void *) fn_803194E0(arg0));
 }
 #pragma push
-#pragma auto_inline on
-#pragma inline_depth(8)
+#pragma inline_depth(4)
 s32 fn_803194F0(void *arg0) {
     void *p = M2C_FIELD(arg0, void **, 0x2C);
 
@@ -1779,6 +1782,29 @@ void fn_8031CB20(void *arg0) {
     }
 }
 
+void fn_8031F660(void *alarm, void *context) {
+    extern M2C_UNK lbl_804E7368[24];
+    s32 fn_8034B500();
+    s32 fn_802C3C40(s32);
+    M2C_UNK fn_8034B0C0(void *);
+    void fn_8034B4F0(void *, s32);
+    void OSSetAlarm(void *, s64, void (*)(void *, void *));
+    u32 data = ((u32 (*)(void *)) fn_8034B500)(alarm);
+    u32 chan = data >> 16;
+    u8 *obj = *(u8 **) lbl_804E7368;
+    u16 val = data;
+    u8 *p;
+
+    if (fn_802C3C40(chan) == 0 || fn_8031A0D0(M2C_FIELD(obj + chan * 4, void **, 0x2AC)) == 0) {
+        p = obj + chan * 0x30 + 0x528;
+        fn_8034B4F0(p, (chan << 16) | (chan + 2));
+        fn_8034B0C0(p);
+        OSSetAlarm(p, (*(u32 *) 0x800000F8 / 4 / 1000) * 50, fn_8031F660);
+    } else {
+        fn_80319D80(M2C_FIELD(obj + chan * 4, void **, 0x2AC), val);
+    }
+}
+
 void fn_8031F750(void) {
     M2C_UNK fn_8034B500(void);
     void fn_8031A160(void *);
@@ -1900,6 +1926,44 @@ M2C_UNK fn_80324000(void *arg0) {
         arg0 = (char *) arg0 + 4;
     }
 }
+
+u16 fn_80324050(u8 *arg0, u32 n, f32 f) {
+    extern const f32 lbl_803D8408;
+    extern const f32 lbl_803D840C[];
+    s32 hi, lo, mid;
+    BOOL c;
+    f32 d;
+    BOOL near;
+
+    if (n == 1 || f <= M2C_FIELD(arg0, f32 *, 0)) {
+        return M2C_FIELD(arg0, u16 *, 4);
+    }
+    if (f >= M2C_FIELD(arg0 + n * 8, f32 *, -8)) {
+        return M2C_FIELD(arg0 + n * 8, u16 *, -4);
+    }
+    hi = n - 1;
+    lo = 0;
+    while (lo != hi - 1 && lo != hi) {
+        mid = (lo + hi) / 2;
+        c = f < M2C_FIELD(arg0 + mid * 8, f32 *, 0);
+        if (c) {
+            hi = mid;
+        }
+        if (!c) {
+            lo = mid;
+        }
+    }
+    d = f - M2C_FIELD(arg0 + hi * 8, f32 *, 0);
+    near = FALSE;
+    if (lbl_803D8408 < d && d < lbl_803D840C[0]) {
+        near = TRUE;
+    }
+    if (near) {
+        return M2C_FIELD(arg0 + hi * 8, u16 *, 4);
+    }
+    return M2C_FIELD(arg0 + lo * 8, u16 *, 4);
+}
+
 #pragma dont_inline off
 
 u16 fn_80324310(void *arg0) {
@@ -1939,6 +2003,42 @@ void *fn_80324360(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_80324540(void *arg0, void **arg1, s32 arg2) {
+    M2C_UNK fn_8032AF30(void *, void *);
+    M2C_UNK fn_8032A120(void *, void *);
+    u8 *hdr;
+    u8 *p;
+    s32 *table;
+    void *r;
+    u16 i;
+
+    i = 0;
+    hdr = M2C_FIELD(arg0, u8 **, 0xC);
+    table = (s32 *)(hdr + M2C_FIELD(hdr, s32 *, 0x10));
+    for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
+        p += table[i];
+        if (p[0x15] == 0) {
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
+            if (r != NULL) {
+                s32 off = i * 16;
+                p = M2C_FIELD(arg0, u8 **, 0x18) + off;
+                M2C_FIELD(p, void **, 8) = arg0;
+                M2C_FIELD(p, u16 *, 0xC) = i;
+                fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
+            }
+        } else {
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
+            if (r != NULL) {
+                s32 off = i * 16;
+                p = M2C_FIELD(arg0, u8 **, 0x18) + off;
+                M2C_FIELD(p, void **, 8) = arg0;
+                M2C_FIELD(p, u16 *, 0xC) = i;
+                fn_8032A120(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
+            }
+        }
+    }
 }
 
 void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
