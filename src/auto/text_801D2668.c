@@ -1,5 +1,6 @@
 /* Functions from 0x801D2668 to 0x801D406C, found by decomp-toolkit. */
 #include "common.h"
+void fn_800943B0(void *,s32,s32 *);
 typedef union ScriptWord { u64 v; struct { u32 hi, lo; } i; struct { u32 hi; f32 lo; } f; } ScriptWord;
 
 #define BSWAP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
@@ -478,6 +479,53 @@ void fn_801D3668(void *arg0) {
     fn_801D2738(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
+}
+
+#pragma dont_inline on
+void fn_801D36B0(void *arg0) {
+    void *fn_80095D1C(s32);
+    void fn_8009429C(void *,s32 *);
+    void fn_800943B0(void *,s32,s32 *);
+    void fn_80094F68(void *,s32,s32 *,f32 *,s32 *);
+    void fn_803AD26C(ScriptWord *);
+    void fn_803AD31C(ScriptWord *,void *);
+    u64 fn_803AD6E0(ScriptWord *,const char *,s32);
+    u64 fn_803ADAB8(ScriptWord *,const char *);
+    ScriptWord src1,x1,y1,src2,x2,t1,t2,t3,t4,copy;
+    s32 error,idparam; f32 value; s32 zero,done; void *param;
+    s32 id;
+    void *obj;
+    id=M2C_FIELD(arg0,s32*,0x38);
+    obj=fn_80095D1C(0x105);
+    switch(M2C_FIELD(arg0,s32*,0x58)) {
+    case 0:
+        if(!(M2C_FIELD(arg0,u32*,4)&0x8000)) fn_801D2F90(arg0);
+        if(!fn_801D2958(arg0,0,id)) {
+            fn_800179FC(arg0,lbl_803C4F40+0x63,id);
+            error=-1; fn_8009429C(arg0,&error); return;
+        }
+        M2C_FIELD(arg0,s32*,0x58)++;
+    case 1:
+        fn_803AD26C(&src1);
+        fn_803AD31C(&src1,fn_801D2958(arg0,0,id));
+        t1.v=fn_803AD6E0(&src1,lbl_803C4F40+0x71,0); x1=t1;
+        t2.v=fn_803AD6E0(&x1,lbl_803C4F40+0x7F,0); y1=t2;
+        copy=y1; M2C_FIELD(obj,ScriptWord*,0x88)=copy;
+        param=(u8*)obj+0x88; fn_800943B0(obj,3,(s32*)&param);
+        M2C_FIELD(arg0,s32*,0x58)++; break;
+    case 2:
+        if(!(M2C_FIELD(obj,u32*,4)&0x80000000)) {
+            fn_803AD26C(&src2);
+            fn_803AD31C(&src2,fn_801D2958(arg0,0,id));
+            t3.v=fn_803AD6E0(&src2,lbl_803C4F40+0x71,0); x2=t3;
+            t4.v=fn_803ADAB8(&x2,lbl_803C4F40+0x85);
+            zero=0; value=t4.f.lo; idparam=id;
+            fn_80094F68(arg0,0x100D1000,&idparam,&value,&zero);
+            M2C_FIELD(arg0,s32*,0x58)++;
+        } break;
+    case 3:
+        fn_801D3028(arg0); done=0; fn_8009429C(arg0,&done); break;
+    }
 }
 
 #pragma push
