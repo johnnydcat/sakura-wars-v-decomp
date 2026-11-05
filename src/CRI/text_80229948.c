@@ -9271,7 +9271,7 @@ void fn_802551F8(void) {
 }
 
 void fn_802551FC(void) {
-    M2C_UNK fn_8022CEE0();
+    void fn_8022CEE0(void);
     fn_8022CEE0();
 }
 
@@ -10788,7 +10788,7 @@ s32 fn_8026E2C4(void) {
 #pragma push
 #pragma dont_inline on
 s32 fn_8026E300(void) {
-    M2C_UNK fn_8022CEE0();
+    void fn_8022CEE0(void);
 
     fn_8022D264();
     fn_8022CEE0();
