@@ -4103,6 +4103,17 @@ void fn_8039740C(void *arg0, s32 arg1) {
     fn_80396C7C(arg0);
 }
 
+typedef struct {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    f32 fC;
+    f32 f10;
+    u32 u14;
+    u32 u18;
+    u8 pad1C[0x24];
+} Src97450;
+
 M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_8039EBFC();
     void fn_8039740C(void *, s32);
@@ -13030,7 +13041,7 @@ end:
 }
 
 #pragma use_lmw_stmw on
-s32 fn_803AE348(StringBucketTable *arg0, s32 arg1) {
+s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
     void *fn_8000D7B8(u32);
     void fn_8000D82C(void *);
     M2C_UNK fn_8037EDD0();
@@ -13045,7 +13056,7 @@ s32 fn_803AE348(StringBucketTable *arg0, s32 arg1) {
     u8 *src;
     offset=(s32 *)(arg1+4);
     *(s32 *)arg1=arg0->count;
-    out=(u8 *)(arg1+arg0->count*4+4);
+    out=arg1+arg0->count*4+4;
     table=fn_8000D7B8(arg0->count*4);
     for(i=0;i<64;i++) {
         node=arg0->buckets[i];
@@ -13055,18 +13066,18 @@ s32 fn_803AE348(StringBucketTable *arg0, s32 arg1) {
         }
     }
     for(i=0;i<arg0->count;i++) {
-        *offset=(s32)out-arg1;
+        *offset=out-arg1;
         node=table[i];
-        src=*(u8 **)node;
+        src=(u8 *)*(s32 *)node;
         src=src ? src+12 : lbl_8056FC10;
-        node=(u8 *)*(s32 *)node;
+        node=*(u8 **)node;
         length=node ? M2C_FIELD(node,s32 *,4) : 0;
         fn_8037EDD0(out,src,length+1);
         offset++;
         out=out+length+1;
     }
     fn_8000D82C(table);
-    return (s32)out-arg1;
+    return out-arg1;
 }
 #pragma use_lmw_stmw reset
 
