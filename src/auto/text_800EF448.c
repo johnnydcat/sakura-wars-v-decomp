@@ -1966,7 +1966,7 @@ M2C_UNK fn_800F3858(void *arg0, s32 arg1, s32 arg2) {
             }
             temp_r3 = M2C_FIELD(arg0, void **, 0x4CC);
             if (temp_r3 != NULL) {
-                CallUnk4CCV08(temp_r3, M2C_FIELD(temp_r31, s32 *, 4));
+                CallUnk4CCV06(temp_r3, M2C_FIELD(temp_r31, s32 *, 4));
             }
         }
         obj = fn_80175CC0(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60), M2C_FIELD(arg0, s32 *, 0x454), 0);
