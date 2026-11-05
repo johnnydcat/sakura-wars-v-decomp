@@ -1,6 +1,9 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma sdata_threshold 0
 extern s16 *lbl_804728A0, *lbl_804729A8;
+#pragma pop
 typedef struct {
     float a[256], b[256], c[256];
     float m[18];
@@ -7859,6 +7862,38 @@ void fn_80242278(void *arg0, s32 arg1, s32 arg2) {
     fn_80244CD8();
 }
 
+M2C_UNK fn_802422D0(void *arg0,s32 arg1,s32 arg2) {
+void fn_80244D04(void *);
+void fn_80249918(void *,s32,void *);
+void fn_8024992C(void *,s32,void *);
+extern u8 lbl_803CDBF8[336];
+u8 sp48[64],sp8[64];
+u8 *message;
+s32 n,remain,total,limit;
+void (*cb)(s32,s32);
+if(!arg0) { message=lbl_803CDBF8+12; fn_80249918(sp48,64,lbl_803CDBF8+0xEF); fn_8024992C(sp48,64,message); fn_80244D04(sp48); return; }
+if(!M2C_FIELD(arg0,s32*,4)) { message=lbl_803CDBF8+0x33; fn_80249918(sp8,64,lbl_803CDBF8+0xFB); fn_8024992C(sp8,64,message); fn_80244D04(sp8); return; }
+n=M2C_FIELD(arg2,s32*,4);
+if(n>0) {
+if(!M2C_FIELD(arg2,s32*,0)) return;
+if(arg1==0) { cb=M2C_FIELD(arg0,void (**)(s32,s32),0x1C); if(cb) cb(M2C_FIELD(arg0,s32*,0x20),-3); }
+else if(arg1==1) {
+remain=M2C_FIELD(arg0,s32*,0x10)-n;
+total=M2C_FIELD(arg0,s32*,0xC);
+limit=M2C_FIELD(arg0,s32*,0x18);
+remain=remain<0?0:remain;
+M2C_FIELD(arg0,s32*,0x10)=remain;
+total+=M2C_FIELD(arg2,s32*,4);
+if(limit<total) total=limit;
+M2C_FIELD(arg0,s32*,0xC)=total;
+if(remain!=M2C_FIELD(arg2,s32*,0)-M2C_FIELD(arg0,s32*,0x14)) { cb=M2C_FIELD(arg0,void (**)(s32,s32),0x1C); if(cb) cb(M2C_FIELD(arg0,s32*,0x20),-3); }
+} else {
+M2C_FIELD(arg2,s32*,4)=0; M2C_FIELD(arg2,s32*,0)=0;
+cb=M2C_FIELD(arg0,void (**)(s32,s32),0x1C); if(cb) cb(M2C_FIELD(arg0,s32*,0x20),-3);
+}
+}
+}
+
 s32 fn_8024245C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
@@ -13553,6 +13588,51 @@ void fn_80256B18(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xCF0) = 0x400;
 }
 
+s32 fn_80256B2C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
+ s32 result=0;
+ s32 bits=M2C_FIELD(arg0,s32*,0x988);
+ u32 word=M2C_FIELD(arg0,u32*,0x980);
+ u32 next=M2C_FIELD(arg0,u32*,0x984);
+ u32 *ptr=M2C_FIELD(arg0,u32**,0x98c);
+ u32 code=word>>21;
+ s32 width=arg1[1], shift=arg1[2];
+ s16 entry;
+ s32 value;
+ u32 extra;
+ if(bits>21) code|=next>>(53-bits);
+ if((code>>7)==0) entry=lbl_804728A0[code];
+ else entry=lbl_804729A8[code>>6];
+ value=(s8)entry;
+ if(value==127) result=-1;
+ else {
+ u32 n=(u8)(entry>>8);
+ bits+=n;
+ if(bits>=32) {bits-=32; word=next<<bits; next=*ptr++;}
+ else word<<=n;
+ if(value==0) *arg2=*arg3;
+ else {
+ if(width!=0) {
+ s32 remain=32-width;
+ if(bits>=remain) {
+ bits-=remain;
+ if(bits!=0) {word|=next>>(width-bits);extra=word>>remain;word=next<<bits;}
+ else {extra=word>>remain;word=next;}
+ next=*ptr++;
+ } else {extra=word>>remain;bits+=width;word<<=width;}
+ {s32 delta; s32 adjusted; value<<=width;delta=(arg1[3]-1)-extra;adjusted=value+delta;if(value>0) adjusted=value-delta;value=adjusted;}
+ }
+ value=(s32)((value+*arg3)<<shift)>>shift;
+ *arg2=value;*arg3=value;
+ }
+ if(arg1[0]) *arg2*=2;
+ }
+ M2C_FIELD(arg0,u32*,0x980)=word;
+ M2C_FIELD(arg0,u32*,0x984)=next;
+ M2C_FIELD(arg0,s32*,0x988)=bits;
+ M2C_FIELD(arg0,u32**,0x98c)=ptr;
+ return result;
+}
+
 void fn_802572E4(u8 *table) {
     s32 i;
     u32 c;
@@ -15357,12 +15437,12 @@ if(handle) {
 if(arg2==0) {arg1=1;arg2=1;}
 if(arg1==arg2) {whole=0;frac=0;}
 else {
-value=M2C_FIELD(lbl_803D1778,const f32*,0x50)*(f32)fn_80224584((f32)arg1/(f32)arg2);
-whole=(s32)(M2C_FIELD(lbl_803D1778,const f32*,0x54)*value);
+value=1731.2340087890625f*(f32)fn_80224584((f32)arg1/(f32)arg2);
+whole=(s32)(0.01f*value);
 n=whole*100;
-if((f32)(s32)(M2C_FIELD(lbl_803D1778,const f32*,0x58)+(value-(f32)n)) > M2C_FIELD(lbl_803D1778,const f32*,0x58)+(value-(f32)n))
-frac=(s32)(M2C_FIELD(lbl_803D1778,const f32*,0x58)+(value-(f32)n))-1;
-else frac=(s32)(M2C_FIELD(lbl_803D1778,const f32*,0x58)+(value-(f32)n));
+if((f32)(s32)(0.5f+(value-(f32)n)) > 0.5f+(value-(f32)n))
+frac=(s32)(0.5f+(value-(f32)n))-1;
+else frac=(s32)(0.5f+(value-(f32)n));
 }
 fn_80231EF4(handle,whole,frac);
 fn_802816B4((char*)arg0+0x1098,arg1,arg2);
