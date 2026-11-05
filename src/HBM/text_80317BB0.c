@@ -14,6 +14,10 @@ typedef struct HBMSource8031 {
     u8 pad30[0xC];
     void *unk3C;
 } HBMSource8031;
+static inline s32 HBMSourceType(HBMSource8031 *source) {
+    if(source->unk3C != NULL) return 0;
+    return source->unk10 != 0 ? 1 : 2;
+}
 typedef struct HBMAlarmStorage {
     u8 pad[0x468];
     u8 alarmsA[4][0x30];
@@ -676,6 +680,29 @@ void fn_80317BF0(void *arg0) {
         var_f0 = M2C_FIELD(arg0, f32 *, 8);
     }
     M2C_FIELD(arg0, f32 *, 0xC) = var_f0;
+}
+
+void fn_80317C10(void *arg0) {
+ extern const f32 lbl_803D8048[];
+ f32 limit, value;
+ if (M2C_FIELD(arg0, s32 *, 0x14) != 1) return;
+switch (M2C_FIELD(arg0, s32 *, 0x18)) { case 0: {
+limit = M2C_FIELD(arg0, f32 *, 4) - lbl_803D8048[0]; value = M2C_FIELD(arg0, f32 *, 12) + M2C_FIELD(arg0, f32 *, 16); M2C_FIELD(arg0, f32 *, 12) = value; if(value >= limit) { M2C_FIELD(arg0, f32 *, 12) = limit; M2C_FIELD(arg0, s32 *, 0x14) = 0; }
+}
+break; case 1: {
+value = M2C_FIELD(arg0, f32 *, 12) - M2C_FIELD(arg0, f32 *, 16); limit = M2C_FIELD(arg0, f32 *, 8); M2C_FIELD(arg0, f32 *, 12) = value; if(value <= limit) { M2C_FIELD(arg0, f32 *, 12) = limit; M2C_FIELD(arg0, s32 *, 0x14) = 0; }
+}
+break; case 2: {
+value = M2C_FIELD(arg0, f32 *, 12) + M2C_FIELD(arg0, f32 *, 16); limit = M2C_FIELD(arg0, f32 *, 4); M2C_FIELD(arg0, f32 *, 12) = value; if(value >= limit) M2C_FIELD(arg0, f32 *, 12) = value - (limit - M2C_FIELD(arg0, f32 *, 8));
+}
+break; case 3: {
+if (M2C_FIELD(arg0, u8 *, 0x1C) == 0) {
+limit = M2C_FIELD(arg0, f32 *, 4) - lbl_803D8048[0]; value = M2C_FIELD(arg0, f32 *, 12) + M2C_FIELD(arg0, f32 *, 16); M2C_FIELD(arg0, f32 *, 12) = value; if(value >= limit) { M2C_FIELD(arg0, f32 *, 12) = limit; M2C_FIELD(arg0, u8 *, 0x1C) = 1; }
+} else {
+value = M2C_FIELD(arg0, f32 *, 12) - M2C_FIELD(arg0, f32 *, 16); limit = M2C_FIELD(arg0, f32 *, 8); M2C_FIELD(arg0, f32 *, 12) = value; if(value <= limit) { M2C_FIELD(arg0, f32 *, 12) = limit; M2C_FIELD(arg0, u8 *, 0x1C) = 0; }
+}
+}
+}
 }
 
 void fn_80317D60(void *arg0) {
