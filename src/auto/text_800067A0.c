@@ -366,6 +366,7 @@ s32 fn_80007BA4(void) {
 
 #pragma push
 #pragma inline off
+#pragma optimization_level 3
 void fn_80007BE4(s32 *arg0, s32 arg1) {
  M2C_UNK fn_800A6B68(void *, s32, s32);
  M2C_UNK fn_8037D0E8(void *, s32);
@@ -387,7 +388,7 @@ void fn_80007BE4(s32 *arg0, s32 arg1) {
  changed=1;
  while(changed) {
  p=base; changed=0;
- for(i=0;i<arg1-1;i++,p++){
+ for(i=0;i<arg1-1;p++,i++){
  a=fn_800077F8(p[0])?fn_800078F0(p[0]):-1000000;
  b=fn_800077F8(p[1])?fn_800078F0(p[1]):-1000000;
  if(selected==p[0]) a=1000000;
@@ -1700,20 +1701,6 @@ void fn_8000B440(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 #pragma dont_inline reset
-#pragma always_inline on
-static inline void InitMainRanges(s32 *p) {
-s32 fn_8000F660(s32); s32 fn_8000F60C(s32);
-s32 fn_8000A770(u32); s32 fn_8000A718(u32);
-p[0]=fn_8000F660(5);p[1]=fn_8000F60C(5);
-p[2]=fn_8000A770(3);p[3]=fn_8000A718(3);
-p[4]=fn_8000A770(4);p[5]=fn_8000A718(4);
-p[6]=fn_8000F660(7);p[7]=fn_8000F60C(7);
-p[8]=fn_8000A770(1);p[9]=fn_8000A718(1);
-p[10]=fn_8000A770(5);p[11]=fn_8000A718(5);
-p[12]=fn_8000A770(6);p[13]=fn_8000A718(6);
-p[14]=fn_8000A770(7);p[15]=fn_8000A718(7);
-p[16]=0;p[17]=0;
-}
 #pragma dont_inline on
 void main(s32 arg0,s32 arg1){
 M2C_UNK fn_80017BA8(void *); M2C_UNK fn_803A0088(); M2C_UNK fn_8000F800(); M2C_UNK fn_8000F8D8();
