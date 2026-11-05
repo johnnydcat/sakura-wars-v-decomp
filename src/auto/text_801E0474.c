@@ -61,6 +61,25 @@ extern "C" { static inline void CallVChildV3(void *p) { ((VChild *) p)->v3(); } 
 extern "C" void fn_801E9400(void *arg0, s32 arg1, s32 arg2);
 extern "C" void fn_801EBB88(void *arg0);
 extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" s32 fn_8000FD20();
+extern "C" s32 fn_8001787C(s32);
+extern "C" M2C_UNK fn_800BF600(s32, s32, s32, s32);
+extern "C" M2C_UNK fn_800BF724(s32, s32, s32, f32, f32, f32);
+extern "C" s32 fn_800C136C();
+extern "C" s32 fn_800C11D4(void *);
+extern "C" s32 fn_800C11BC(void *);
+extern "C" s32 fn_800C11A4(void *);
+extern "C" s32 fn_800C124C(void *, void *);
+extern "C" M2C_UNK fn_800C1188(void *, s32);
+extern "C" void fn_801F1C08(void *, s32, s32);
+extern "C" M2C_UNK fn_801F1B84(void *, s32, s32, s32, s32);
+extern "C" void fn_801F5194(void *, void *);
+extern "C" s32 fn_801E9438(void *, s32);
+extern "C" s32 fn_801E7ABC(void *);
+extern "C" s32 fn_801EDA78(void *);
+extern "C" void fn_801E1258(void *, s32);
+extern "C" void *fn_801E61BC(void *);
+extern "C" void fn_801EC084(void *);
 #pragma cplusplus off
 
 typedef struct SlotRec {
