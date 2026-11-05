@@ -1,5 +1,9 @@
 /* Functions from 0x80076DB4 to 0x80078960, found by decomp-toolkit. */
 #include "common.h"
+extern u8 *lbl_8056FE00;
+static inline u32 Swap32_8007823C(u32 x) {
+return ((x >> 8) & 0xFF00 | (x >> 24)) | ((x << 8) & 0xFF0000 | (x << 24));
+}
 
 #pragma cplusplus on
 struct VChild {
@@ -331,6 +335,35 @@ void fn_800783EC(void) {
             }
         }
     }
+}
+
+void fn_80078480(s32 arg0) {
+ M2C_UNK fn_800A6B68(void *, s32, s32);
+ M2C_UNK fn_800A6BDC(s32, s32, Variant *);
+ M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+ Variant v;
+ Variant out;
+ void *obj;
+ s32 count;
+ s32 value;
+ s32 bit;
+ s32 index;
+ s32 x;
+ x = arg0 - 3000;
+ if ((u32)x <= 1999) {
+ index = x / 32 + 0xC0;
+ bit = x % 32;
+ fn_800A6B68(&v, 0, index);
+ if (v.type == 0) value = v.value.i;
+ else if (v.type == 1) value = (s32)v.value.f;
+ else value = 0;
+ out.obj = NULL;
+ out.value.i = (1 << bit) | value;
+ out.type = 0;
+ fn_800A6BDC(0,index,&out);
+ if (&out.obj != NULL) { obj=out.obj; if(obj != NULL) {count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0);}}
+ if (&v.obj != NULL) { obj=v.obj; if(obj != NULL) {count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0);}}
+ }
 }
 
 s32 fn_800785A0(s32 arg0) {
