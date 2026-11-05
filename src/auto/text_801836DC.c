@@ -7151,10 +7151,13 @@ extern "C" s32 fn_801A1DEC(void) {
     if (fn_801C128C(actor) != 0) {
         return 0;
     }
-    if (M2C_FIELD(actor, s32 *, 0x3F8) == 6 || M2C_FIELD(actor, s32 *, 0x3F8) == 9) {
+    switch (M2C_FIELD(actor, s32 *, 0x3F8)) {
+    case 6:
+    case 9:
         return 1;
+    default:
+        return 0;
     }
-    return 0;
 }
 
 extern "C" void fn_801A1F48(void) {
@@ -7678,7 +7681,7 @@ fn_8000ED4C((char*)lbl_803C2D68+0x60,arg1);
 for(i=0;i<2;i++,arg0=(u8*)arg0+4) {
 p=M2C_FIELD(arg0,void **,0x34);
 if(p) {
-switch(M2C_FIELD(p,u32 *,0x38)) {
+switch(M2C_FIELD(p,s32 *,0x38)) {
 case 0: fn_8000ED4C((char*)lbl_803C2D68+0x8A,i,M2C_FIELD(p,s32 *,0x40)); break;
 case 1: fn_8000ED4C((char*)lbl_803C2D68+0xAC,i,(u8*)p+0x44); break;
 }
@@ -8769,13 +8772,12 @@ extern "C" s32 fn_801A82DC(void *arg0) {
     return fn_801699B4(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50)) == 3;
 }
 
-s32 fn_801A8578(void *arg0) {
-    void *fn_8019F630(void *, s32);
-    s32 fn_80169A2C(s32, s32, s32);
-    M2C_UNK fn_801C8D28(void *);
-    M2C_UNK fn_803A1240(struct Quat *, s32, s32);
-    f32 fn_803A1194(struct Quat *);
-    f32 fn_8039E128(f32);
+extern "C" void *fn_8019F630(void *, s32);
+extern "C" s32 fn_80169A2C(s32, s32, s32);
+extern "C" M2C_UNK fn_803A1240(struct Quat *, s32, s32);
+extern "C" f32 fn_803A1194(struct Quat *);
+extern "C" f32 fn_8039E128(f32);
+extern "C" s32 fn_801A8578(void *arg0) {
     extern void *lbl_8056FFBC;
     extern f32 lbl_805735C0;
     struct Quat a;
