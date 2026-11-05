@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 WorkerPriority80249288(volatile s32 *settings) { return settings[6]; }
+static inline s32 WorkerArg80249288(volatile s32 *callback) { return callback[1]; }
 typedef struct { s32 unk0, unk4; void (*unk8)(s32); s32 unkC; void (*unk10)(s32); s32 unk14; } Unk8022CC64;
 extern Unk8022CC64 lbl_80450DF8;
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
