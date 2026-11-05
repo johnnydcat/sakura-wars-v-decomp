@@ -1,5 +1,15 @@
 /* Functions from 0x80205688 to 0x80209288, found by decomp-toolkit. */
 #include "common.h"
+typedef struct StringNode { s32 unk0, unk4; void *str; s32 unkC, unk10; } StringNode;
+#pragma cplusplus on
+struct ScriptObject {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(void *, const u8 *);
+};
+#pragma cplusplus reset
 extern u8 lbl_8043B210[96];
 extern const f32 lbl_8057490C, lbl_80574918;
 
@@ -188,11 +198,12 @@ void fn_8006F7E4(void *, s32);
 void *mgr;
 void *p;
 s32 id, value, delta;
-f32 old, next;
+f32 old, next, step;
 if (M2C_FIELD(arg0,u32 *,4)&8) {
 mgr=fn_80095D1C(0x105);
 old=M2C_FIELD(arg0,f32 *,0xA0);
-next=old+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
+step=(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
+next=old+step;
 M2C_FIELD(arg0,f32 *,0xA0)=next;
 delta=(s32)next-(s32)old;
 if(delta>0) fn_8006F7E4((u8*)arg0+0xCC,delta);
@@ -355,7 +366,7 @@ void fn_80206CB4(void *arg0) {
  x=t3;
  if(fn_803AD36C(&x)!=0xC0) {
  obj=M2C_FIELD(M2C_FIELD(arg0,void **,0xB0),void **,0x38);
- t4.v=AssignWord((Word *)((u8 *)obj+0x88),&x);
+ t4=CopyWordInline((Word *)((u8 *)obj+0x88),&x);
  param=(u8 *)obj+0x88;
  fn_8009497C(arg0,obj,3,&param);
  }
