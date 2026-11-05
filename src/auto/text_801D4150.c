@@ -98,6 +98,27 @@ void fn_801D4290(void *arg0) {
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801D42DC(void *arg0) {
+CleanupObj *a,*b,*c,*d,*e;
+a=M2C_FIELD(arg0,CleanupObj **,148);
+if(a) { a->destroy(); M2C_FIELD(arg0,void **,148)=0; }
+b=M2C_FIELD(arg0,CleanupObj **,152);
+if(b) { b->destroy(); M2C_FIELD(arg0,void **,152)=0; }
+c=M2C_FIELD(arg0,CleanupObj **,156);
+if(c) { c->destroy(); M2C_FIELD(arg0,void **,156)=0; }
+d=M2C_FIELD(arg0,CleanupObj **,480);
+if(d) { d->destroy(); M2C_FIELD(arg0,void **,480)=0; }
+e=M2C_FIELD(arg0,CleanupObj **,484);
+if(e) { e->destroy(); M2C_FIELD(arg0,void **,484)=0; }
+fn_80011F78((s32)((u8 *)arg0+0x1F0));
+fn_800121FC((s32)arg0+0x1F0);
+fn_80011F78((s32)((u8 *)arg0+0x1F4));
+fn_800121FC((s32)arg0+0x1F4);
+M2C_FIELD(arg0,u32 *,4)&=0xFFFF0000;
+}
+#pragma cplusplus reset
+
 extern const f32 lbl_80573B2C;
 extern const f32 lbl_80573B30;
 
@@ -222,8 +243,7 @@ void fn_801D4A54(void *arg0, f32 t) {
     s32 i;
     void *obj;
     void *o;
-    f32 x;
-    f32 y;
+    f32 x0, y0, s0;
     f32 s;
 
     if (M2C_FIELD(arg0, s32 *, 0x1D4) != 0) {
@@ -234,12 +254,13 @@ void fn_801D4A54(void *arg0, f32 t) {
             Entry *e = (Entry *)(p + 0xF4);
             obj = fn_8007F8AC(mgr, e->id);
             if (obj != NULL) {
-                x = t * (e->x1 - e->x0) + e->x0;
-                y = t * (e->y1 - e->y0) + e->y0;
-                s = t * (e->s1 - e->s0) + e->s0;
+                x0 = e->x0;
+                y0 = e->y0;
+                s0 = e->s0;
                 o = M2C_FIELD(obj, void **, 0xB8);
-                M2C_FIELD(o, f32 *, 0x9C) = x;
-                M2C_FIELD(o, f32 *, 0xA0) = y;
+                M2C_FIELD(o, f32 *, 0x9C) = t * (e->x1 - x0) + x0;
+                M2C_FIELD(o, f32 *, 0xA0) = t * (e->y1 - y0) + y0;
+                s = t * (e->s1 - s0) + s0;
                 M2C_FIELD(o, f32 *, 0xBC) = s;
                 M2C_FIELD(o, f32 *, 0xC0) = s;
                 M2C_FIELD(o, u32 *, 0xF0) |= 0x80000000;
