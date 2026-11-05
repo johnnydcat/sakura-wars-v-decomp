@@ -6511,9 +6511,9 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
+    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
     *(s32 *)(arg0 + 0x4CC) = 0;
     *(s32 *)(arg0 + 0x4D8) = 0;
-    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -24773,6 +24773,7 @@ extern "C" void fn_80138DA8(void *arg0) {
     else dt = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     M2C_FIELD(arg0, f32 *, 0x38) += dt;
 }
+#pragma opt_common_subs reset
 
 #pragma cplusplus reset
 #pragma pop
