@@ -3020,7 +3020,7 @@ s32 fn_800F6100(void *arg0, s32 arg1) {
         if (var_r3 != 0 && fn_800F4C0C((void *) var_r3) >= 0) {
             return 0;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x60 + arg1 * 4) != 0) {
+        if (M2C_FIELD((s8 *) arg0 + arg1 * 4, s32 *, 0x60) != 0) {
             return 0;
         }
         if (fn_800F4C0C(M2C_FIELD(arg0, void **, 0x4C)) >= 0) {
