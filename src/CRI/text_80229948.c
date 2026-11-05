@@ -313,6 +313,21 @@ static inline s32 inline_8026DCA4_global(s32 err) {
     return err;
 }
 
+static inline s32 inline_80237B70(u16 *arg0, s32 arg1, u8 *arg2, u8 *arg3) {
+    if (arg1 < 0x14) {
+        return -1;
+    }
+    if (arg0[0] != 0x8000) {
+        return -2;
+    }
+    if (((s16 *) arg0)[1] < 0x10) {
+        return -1;
+    }
+    *arg2 = ((u8 *) arg0)[0x12];
+    *arg3 = ((u8 *) arg0)[0x13];
+    return 0;
+}
+
 static inline s32 inline_8026DCA4(void *arg0, s32 arg1) {
     extern void *lbl_80476174[];
     void (*temp_r12)(s32);
@@ -11749,17 +11764,17 @@ s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 s32 fn_80272D98();
 s32 fn_802865DC(s32,s32,s32);
 s32 value;
-s32 sub;
+s32 *sub;
 if(fn_80272D98()!=0) return fn_80272BE8(0,0xFF000121);
-sub=(s32)arg0+0xEB0;
+sub=(s32 *)((char *)arg0+0xEB0);
 *arg1=M2C_FIELD(arg0,s32 *,0x1028);
 value=M2C_FIELD(arg0,s32 *,0x102C);
 *arg2=value;
 if(value==1) return 0;
-if(value==M2C_FIELD(arg0,s32 *,0xEE0)) {
-*arg1+=M2C_FIELD(arg0,s32 *,0xEDC);
-} else if(M2C_FIELD(sub,s32 *,0)!=0) {
-*arg1+=fn_802865DC(M2C_FIELD(sub,s32 *,36),value,M2C_FIELD(sub,s32 *,40));
+if(value==sub[12]) {
+*arg1+=sub[11];
+} else if(sub[0]!=0) {
+*arg1+=fn_802865DC(sub[9],value,sub[10]);
 }
 return 0;
 }
