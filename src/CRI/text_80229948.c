@@ -5445,7 +5445,7 @@ void fn_80244D04(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDBF8[];
-u8 sp8[64], sp48[64];
+u8 sp48[64], sp8[64];
 u8 *message;
 u8 *arg;
 void (*callback)(s32,s32);
@@ -5466,12 +5466,13 @@ fn_80244D04(sp8);
 return;
 }
 if(M2C_FIELD(arg2,s32 *,4)>0) {
-if(M2C_FIELD(arg2,s32 *,0)==0) return;
+if(M2C_FIELD(arg2,s32 *,0)==0) { return; } else {
 if(arg1!=0 && arg1!=1) {
 M2C_FIELD(arg2,s32 *,4)=0;
 M2C_FIELD(arg2,s32 *,0)=0;
 callback=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
-if(callback!=NULL) callback(M2C_FIELD(arg0,s32 *,0x20),-3);
+if(callback!=0) callback(M2C_FIELD(arg0,s32 *,0x20),-3);
+}
 }
 }
 }
@@ -8475,7 +8476,7 @@ void fn_80253048(void *arg0) {
  M2C_UNK fn_8024E658(s32,...);
  s32 fn_80253358(s32 *);
  void fn_80254634(void *);
- M2C_UNK fn_8027D3B8(s32);
+ void fn_8027D3B8(s32);
  extern void *lbl_8046E738[];
  extern u8 lbl_80412F7C[];
  extern const char lbl_803D0380[];
