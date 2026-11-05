@@ -899,7 +899,7 @@ extern "C" void fn_803B1190(void *arg0) {
 extern "C" s32 fn_803B126C(s32 arg0, s32 arg1) {
 extern const char lbl_803DBEC0[];
 u32 flags=M2C_FIELD(arg0,u32*,4);
-char *p,*q; s32 i; u32 count; u32 k;
+char *p,*q; u32 count; s32 i; u32 k;
 if(flags&0x40000000) return 0;
 if(!(flags&0x20000000)) return 0;
 if(!arg1) return 0;
