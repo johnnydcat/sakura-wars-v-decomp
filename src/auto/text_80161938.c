@@ -180,7 +180,6 @@ void *fn_80161BC0(void *arg0, s32 arg1) {
 }
 
 s32 fn_80162DF4(void*);
-#pragma dont_inline off
 #pragma global_optimizer off
 void fn_80161C18(void *arg0) {
  void fn_80186400(void*,f32,f32); void fn_801C3994(void*,f32,f32); void fn_8019CE94(void*,f32,f32);
@@ -223,7 +222,6 @@ void fn_80161C18(void *arg0) {
  fn_8000ECA8(lbl_803C0790+0x56);
  M2C_FIELD(arg0,u32*,0x18)|=0x80000000;
 }
-#pragma global_optimizer reset
 
 #pragma dont_inline off
 #pragma global_optimizer reset
@@ -2755,13 +2753,13 @@ M2C_UNK fn_8037D0E8(void *,s32);
 M2C_UNK fn_8000E67C(s32,s32);
 M2C_UNK fn_801B4B80(void *,void *);
 extern const u8 lbl_803C0D70[];
-u32 a,b,j;
+u32 a,b;
 s32 offset;
 void *buf=0;
 void *input;
 u32 i;
 void *p,*obj;
-u32 size;
+u32 size,j;
 if(M2C_FIELD(arg1,u32*,0)==0x55494E46) {
 input=(void*)arg1;
 a=M2C_FIELD(arg1,u32*,0x10);
@@ -2777,8 +2775,8 @@ if(obj) obj=fn_801B49EC(obj);
 *(void**)((u8*)M2C_FIELD(arg0,void**,0x38)+offset)=obj;
 if(!M2C_FIELD(arg0,void***,0x38)[i]) goto fail;
 p=(void*)fn_800BE474((s32)input,i);
-b=M2C_FIELD(p,u32*,8); a=M2C_FIELD(p,u32*,4);
-size=(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)))+(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)));
+a=M2C_FIELD(p,u32*,8); b=M2C_FIELD(p,u32*,4);
+size=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
 if(!size) goto fail;
 buf=fn_8037CF7C(size,0);
 if(!buf) goto fail;
@@ -2808,6 +2806,66 @@ M2C_FIELD(arg0,u32*,0x3C)=0;
 if(buf) fn_8037D0E8(buf,0);
 return 0;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" s32 fn_8016E150(void *arg0, void *arg1) {
+s32 fn_8000D7B8(s32);
+s32 *fn_800BE5A4(s32 *);
+void *fn_8037D2CC(s32,s32,s32);
+M2C_UNK fn_8037EEDC(s32,s32,s32);
+M2C_UNK fn_8037EDD0(s32,s32,s32);
+extern s32 lbl_8056FF98;
+extern const u8 lbl_803C0D70[];
+u32 a,b,size,i;
+s32 offset;
+u8 *end;
+void *mem;
+if(M2C_FIELD(arg1,u32*,0)==0x55475233) {
+if(!M2C_FIELD(arg0,s32*,0x34)) return 1;
+a=M2C_FIELD(arg1,u32*,4); b=M2C_FIELD(arg1,u32*,8);
+a=(((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)));
+b=((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000));
+end=(u8*)(b+((u32)arg1+a));
+M2C_FIELD(arg0,s32*,0x20)=fn_8000D7B8(M2C_FIELD(arg0,s32*,0x34)*4);
+if(M2C_FIELD(arg0,s32*,0x20)) {
+fn_8037EEDC(M2C_FIELD(arg0,s32*,0x20),0,M2C_FIELD(arg0,s32*,0x34)*4);
+M2C_FIELD(arg0,s32*,0x24)=fn_8000D7B8(M2C_FIELD(arg0,s32*,0x34)*4);
+if(M2C_FIELD(arg0,s32*,0x24)) {
+fn_8037EEDC(M2C_FIELD(arg0,s32*,0x24),0,M2C_FIELD(arg0,s32*,0x34)*4);
+b=M2C_FIELD(arg1,u32*,8);
+arg1=(u8*)arg1+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000)));
+offset=0;
+while(arg1 && arg1<end) {
+b=M2C_FIELD(arg1,u32*,8); a=M2C_FIELD(arg1,u32*,4);
+size=(((((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))))+15)&~15;
+*(void**)((u8*)M2C_FIELD(arg0,void**,0x20)+offset)=fn_8037D2CC(lbl_8056FF98,size,0);
+if(!*(void**)((u8*)M2C_FIELD(arg0,void**,0x20)+offset)) goto fail;
+fn_8037EDD0(*(s32*)((u8*)M2C_FIELD(arg0,void**,0x20)+offset),(s32)arg1,size);
+mem=fn_8000D760(0x7C);
+if(mem) mem=fn_800AF588(mem,0,0);
+*(void**)((u8*)M2C_FIELD(arg0,void**,0x24)+offset)=mem;
+if(!*(void**)((u8*)M2C_FIELD(arg0,void**,0x24)+offset)) goto fail;
+fn_800AF6DC(*(void**)((u8*)M2C_FIELD(arg0,void**,0x24)+offset),*(void**)((u8*)M2C_FIELD(arg0,void**,0x20)+offset),0);
+offset+=4; arg1=(u8*)fn_800BE5A4((s32*)arg1);
+}
+return 1;
+}
+}
+}
+fail:
+fn_8000ED4C((const char*)lbl_803C0D70+0x18B);
+if(M2C_FIELD(arg0,s32*,0x38)) {
+for(i=0;i<M2C_FIELD(arg0,u32*,0x34);i++){
+if(M2C_FIELD(arg0,DelObj10***,0x24)[i]) { delete M2C_FIELD(arg0,DelObj10***,0x24)[i]; M2C_FIELD(arg0,DelObj10***,0x24)[i]=0; }
+}
+if(M2C_FIELD(arg0,s32*,0x24)) {fn_8000D82C(M2C_FIELD(arg0,s32*,0x24));M2C_FIELD(arg0,s32*,0x24)=0;}
+}
+return 0;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -3084,7 +3142,7 @@ extern "C" s32 fn_8016ED70(void *arg0, void *arg1) {
     void *fn_80370FFC(void *, void *, s32);
     void *fn_8036FC04(void *, void *, void *);
     u32 raw;
-    u32 e, f;
+    u32 f, e;
     u8 *p1, *p2, *p3, *p4, *p5;
     void *mem;
 
