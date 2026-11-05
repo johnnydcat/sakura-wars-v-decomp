@@ -19951,7 +19951,10 @@ if(self->unkDC) value=fn_800B4758(&self->lower);
 else value=fn_800B4758(&self->upper);
 *(f32*)&self->current.value=value;
 self->current.type=2;
-} else self->current=*(Unk80064A44Value*)arg1;
+} else {
+self->current.value=((Unk80064A44Value*)arg1)->value;
+self->current.type=((Unk80064A44Value*)arg1)->type;
+}
 }
 }
 #pragma cplusplus reset
