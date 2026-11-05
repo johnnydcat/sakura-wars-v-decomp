@@ -11289,8 +11289,7 @@ void fn_8011102C(s32 arg0, s32 arg1) {
 }
 
 void fn_80111034(s32 arg0) {
-    void *fn_80110400();
-    fn_80110400(arg0 - 0x14);
+    ((void *(*)(s32))fn_80110400)(arg0 - 0x14);
 }
 
 void fn_8011103C(s32 arg0, s32 arg1) {
