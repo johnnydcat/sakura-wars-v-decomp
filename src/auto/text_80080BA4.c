@@ -4,3 +4,20 @@
 typedef struct InitMember80080BA4 { s32 a, b, c; } InitMember80080BA4;
 extern u8 lbl_803E8D78[];
 extern InitMember80080BA4 lbl_803C9750;
+static inline void CopyInitMember80080BA4(InitMember80080BA4 *dst, const InitMember80080BA4 *src) { *dst=*src; }
+
+#pragma use_lmw_stmw on
+void fn_80080BA4(void) {
+ *(InitMember80080BA4*)(lbl_803E8D78+0x8)=*(InitMember80080BA4*)(lbl_803E8D78+0x130);
+ *(InitMember80080BA4*)(lbl_803E8D78+0x1c)=*(InitMember80080BA4*)(lbl_803E8D78+0x13c);
+ *(InitMember80080BA4*)(lbl_803E8D78+0x30)=*(InitMember80080BA4*)(lbl_803E8D78+0x148);
+ *(InitMember80080BA4*)(lbl_803E8D78+0x44)=*(InitMember80080BA4*)(lbl_803E8D78+0x154);
+ *(InitMember80080BA4*)(lbl_803E8D78+0x58)=*(InitMember80080BA4*)(lbl_803E8D78+0x160);
+ *(InitMember80080BA4*)(lbl_803E8D78+0x6c)=*(InitMember80080BA4*)(lbl_803E8D78+0x16c);
+ *(InitMember80080BA4*)(lbl_803E8D78+0x80)=*(InitMember80080BA4*)(lbl_803E8D78+0x178);
+ *(InitMember80080BA4*)(lbl_803E8D78+0x94)=*(InitMember80080BA4*)(lbl_803E8D78+0x184);
+ *(InitMember80080BA4*)(lbl_803E8D78+0xa8)=*(InitMember80080BA4*)(lbl_803E8D78+0x190);
+ *(InitMember80080BA4*)(lbl_803E8D78+0xbc)=*(InitMember80080BA4*)(lbl_803E8D78+0x19c);
+ *(InitMember80080BA4*)(lbl_803E8D78+0xd0)=lbl_803C9750;
+}
+#pragma use_lmw_stmw reset
