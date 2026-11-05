@@ -427,15 +427,16 @@ extern "C" void fn_8015AE78(void*);
 extern "C" M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
 extern "C" M2C_UNK fn_8000ECA8(const char*,...);
 #pragma global_optimizer reset
+#pragma opt_common_subs off
 extern "C" void fn_801583F8(void *arg0){
 
 extern const f32 lbl_8057305C,lbl_80573064;extern char lbl_803C0480[];
-Motion8015 motion;void *obj,*data;f32 inv,x;s16 pad,rem,count,step;s32 start;
-if(!(M2C_FIELD(arg0,u32*,4)&8)){
+Motion8015 motion;void *obj,*data;f32 inv,x;s16 rem,pad,count,step;s32 start;
+if(!(M2C_FIELD(arg0,s32*,4)&8)){
 M2C_FIELD(arg0,u32*,4)|=8;
 data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
 step=M2C_FIELD(data,s16*,0x7E);count=M2C_FIELD(data,s16*,0x78);
-pad=step;rem=count%step;if(rem)pad=rem;
+rem=count%step;pad=rem ? rem : step;
 inv=lbl_8057305C/fn_80381560((s16)((s16)(count+(step-pad))/step));
 obj=M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,0x24);
 x=M2C_FIELD(obj,f32*,0x9C);
@@ -470,6 +471,7 @@ M2C_FIELD(obj,u32*,4)|=4;
 fn_8000ECA8(lbl_803C0480);
 }
 }
+#pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma cplusplus reset
 
