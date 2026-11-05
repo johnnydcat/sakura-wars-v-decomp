@@ -45,6 +45,7 @@ extern u8 lbl_803ED858[56];
 extern s32 lbl_8044AE00[4];
 void fn_80011E6C(void *);
 void fn_800121F0(void *);
+M2C_UNK fn_8037D388(s32, s32, s32);
 extern s32 lbl_803ECB3C[3], lbl_803ECB48[4];
 typedef union ScriptValue { u64 value; u32 words[2]; } ScriptValue;
 extern const char lbl_803B8C60[];
