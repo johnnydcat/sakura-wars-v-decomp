@@ -251,6 +251,34 @@ typedef struct FKey {
     f32 key;
     u16 value;
 } FKey;
+#pragma cplusplus on
+static inline void RemoveNode80318(VNodeList *arg0, void *key) {
+void *fn_803312E0(void *,void *);
+void fn_80331270(void *,void *);
+M2C_UNK fn_803427E0(s32,s32);
+M2C_UNK fn_8000D810(void *);
+extern s32 lbl_804E71A8[];
+void *p;
+p=fn_803312E0(&arg0->list18,NULL);
+while(p!=NULL) {
+if(M2C_FIELD(p,void**,0)==key)break;
+p=fn_803312E0(&arg0->list18,p);
+}
+arg0->v07(M2C_FIELD(p,void**,4));
+fn_80331270(&arg0->list18,p);
+lbl_804E71A8[0]--;
+if(M2C_FIELD(arg0,s32*,0x14)!=0) {
+fn_803427E0(M2C_FIELD(arg0,s32*,0x14),M2C_FIELD(p,s32*,4));
+fn_803427E0(M2C_FIELD(arg0,s32*,0x14),(s32)p);
+} else {
+VNode *child=M2C_FIELD(p,VNode**,4);
+if(child)child->v05(1);
+fn_8000D810(p);
+}
+
+}
+#pragma cplusplus reset
+
 s32 fn_802B8B90(void *arg0, u32 arg1);
 s32 fn_802B8EF0(void);
 void fn_802B99E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, M2C_UNK arg_sp0);
@@ -946,6 +974,43 @@ extern "C" void fn_803188F0(VGroup *arg0, s32 arg1) {
 void fn_80318970(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x24) = arg1;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_80318980(VNodeList *arg0,s32 arg1) {
+void *fn_803312E0(void*,void*);
+void fn_80331270(void*,void*);
+M2C_UNK fn_803427E0(s32,s32);
+M2C_UNK fn_8000D810(void*);
+extern u8 lbl_804229C8[];
+extern u8 lbl_80422A68[];
+void *p;
+VNode *child;
+if(arg0) {
+M2C_FIELD(arg0,u8**,0)=lbl_804229C8;
+for(p=fn_803312E0(&arg0->list18,0);p;p=fn_803312E0(&arg0->list18,0)) {
+fn_80331270(&arg0->list18,p);
+if(M2C_FIELD(arg0,s32*,0x14)) {
+fn_803427E0(M2C_FIELD(arg0,s32*,0x14),M2C_FIELD(p,s32*,4));
+fn_803427E0(M2C_FIELD(arg0,s32*,0x14),(s32)p);
+} else {
+child=M2C_FIELD(p,VNode**,4);
+if(child) child->v05(1);
+fn_8000D810(p);
+}
+}
+if(arg0) {
+M2C_FIELD(arg0,u8**,0)=lbl_80422A68;
+for(p=fn_803312E0(&((VGroup*)arg0)->list,0);p;p=fn_803312E0(&((VGroup*)arg0)->list,0)) {
+fn_80331270(&((VGroup*)arg0)->list,p);
+if(M2C_FIELD(arg0,s32*,0x14)) fn_803427E0(M2C_FIELD(arg0,s32*,0x14),(s32)p);
+else fn_8000D810(p);
+}
+}
+if(arg1>0) fn_8000D810(arg0);
+}
+return arg0;
+}
+#pragma cplusplus reset
 
 void *fn_80318AE0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
@@ -1779,13 +1844,15 @@ void fn_8031B5C0(f32 vol) {
     f64 fn_80224588(f64);
     void fn_8033B540(void *, s32);
     extern void *lbl_804E7350[];
+    extern const f32 lbl_803D8070[];
+    const f32 *tbl = lbl_803D8070;
     s32 db;
 
     if (lbl_804E7350[0] != NULL) {
-        if (vol <= 0.0f) {
+        if (vol <= tbl[10]) {
             db = -904;
         } else {
-            db = 10.0f * (20.0f * (f32)fn_80224588(vol));
+            db = tbl[11] * (tbl[12] * (f32)fn_80224588(vol));
         }
         if (db > 60) {
             db = 60;
@@ -2058,8 +2125,8 @@ void *fn_8031BC70(void *arg0, s32 arg1) {
     i = 0;
     offset = 0;
     do {
-        OSCreateAlarm((void *)((u32)arg0 + offset + 0x468));
-        OSCreateAlarm((void *)((u32)arg0 + offset + 0x528));
+        OSCreateAlarm((void *)((offset + 0x468) + (u32)arg0));
+        OSCreateAlarm((void *)((offset + 0x528) + (u32)arg0));
         i++;
         offset += 0x30;
     } while (i < 4);
