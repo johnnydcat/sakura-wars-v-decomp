@@ -10091,13 +10091,17 @@ void fn_801B9B68(s32 arg0) {
 void fn_801B9DB8(void *,void *);
 extern void *lbl_8056FFBC;
 extern const f32 lbl_80573758;
-f32 limit; s32 take; void *obj; void *sub; void *p; void *q;
+f32 limit; s32 take; s32 ready; void *obj; void *sub; void *p; void *q;
 limit=lbl_80573758;
 p=M2C_FIELD(arg0,void **,0x44);
 while(p) {
 if(M2C_FIELD(p,f32 *,0)<=limit && M2C_FIELD(p,s32 *,0x18)==0) {
 obj=(void*)fn_8019F1A4((u8*)lbl_8056FFBC+0x64,M2C_FIELD(p,u32 *,4));
-if(obj==NULL || (sub=M2C_FIELD(obj,void **,0x400), M2C_FIELD(M2C_FIELD(sub,void **,0x10),s32 (**)(void *),0x50)(sub)!=0)) {
+if(obj) {
+sub=M2C_FIELD(obj,void **,0x400);
+ready=M2C_FIELD(M2C_FIELD(sub,void **,0x10),s32 (**)(void *),0x50)(sub);
+} else ready=1;
+if(ready) {
 q=M2C_FIELD(p,void **,0x1C); take=1;
 while(q) {
 if(M2C_FIELD(q,u32 *,4)==M2C_FIELD(p,u32 *,4) && M2C_FIELD(q,s32 *,0x18)==0) {
@@ -12610,7 +12614,7 @@ void fn_801CC03C(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw reset
-u32 fn_801CC49C(void *arg0, s32 *arg1) {
+void fn_801CC49C(void *arg0, s32 *arg1) {
     M2C_UNK fn_801CC50C(void *, s32, s32 *);
     s32 buf[8];
     s32 *p;
