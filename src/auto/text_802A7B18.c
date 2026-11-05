@@ -843,6 +843,7 @@ extern "C" M2C_UNK fn_802A8E50(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_802A9880(void *);
+#pragma dont_inline on
 extern "C" s32 fn_802A8F50(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
  s32 zero,level,i,j,voice,success,n; u8 *p,*base,*q;
  fn_803519D0(fn_802A7B20()+0x354);
@@ -890,6 +891,7 @@ extern "C" s32 fn_802A8F50(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
  OSRestoreInterrupts(level);M2C_FIELD(arg0,u8*,0x100)=1;
  fn_80351AB0(fn_802A7B20()+0x354);return 0;
 }
+#pragma dont_inline reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
