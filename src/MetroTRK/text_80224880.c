@@ -616,6 +616,44 @@ void TRK_main(void) {
     TRK_mainError_805700A0 = TRKTerminateNub();
 }
 
+void TRKNubMainLoop(void)
+{
+    extern s32 gTRKInputPendingPtr;
+    s32 event[3];
+    s32 isShutdownRequested = 0;
+    s32 isNewInput = 0;
+
+    while (isShutdownRequested == 0) {
+        if (TRKGetNextEvent(event) != 0) {
+            isNewInput = 0;
+            switch (event[0]) {
+            case 2:
+                TRKDispatchMessage(TRKGetBuffer(event[2]));
+                break;
+            case 1:
+                isShutdownRequested = 1;
+                break;
+            case 3:
+            case 4:
+                TRKTargetInterrupt(event);
+                break;
+            case 5:
+                TRKTargetSupportRequest();
+                break;
+            }
+            TRKDestructEvent(event);
+        } else if (isNewInput == 0 || *(u8 *)gTRKInputPendingPtr != 0) {
+            isNewInput = 1;
+            TRKGetInput();
+        } else {
+            if (TRKTargetStopped() == 0) {
+                TRKTargetContinue();
+            }
+            isNewInput = 0;
+        }
+    }
+}
+
 #pragma pop
 
 void EnableMetroTRKInterrupts(void) {
