@@ -9363,7 +9363,7 @@ void fn_800DB638(void *arg0) {
     s32 fn_8001BA3C(s32);
     M2C_UNK fn_800D7EF0(void *, void *, f32);
     M2C_UNK fn_800D7F0C(void *);
-    M2C_UNK fn_800DAFC4(void *);
+
     extern M2C_UNK lbl_8043B210[24];
 
     M2C_FIELD(arg0, s32 *, 0xC4) = fn_8001BA34();
