@@ -16226,13 +16226,13 @@ void fn_80041B9C(void *arg0) {
     M2C_UNK fn_803A1308();
     f32 fn_80381588(u32);
     extern const f32 lbl_805712D8, lbl_805712DC;
+    void *data;
     Vec4_80048EF0 a;
     Vec4_80048EF0 b;
     Vec4_80048EF0 c;
     Vec4_80048EF0 d;
     Vec4_80048EF0 e;
     Vec4_80048EF0 f;
-    void *data;
     void *obj;
     u16 count;
     u16 cnt2;
@@ -20365,15 +20365,17 @@ void fn_8004CAB8(void *arg0) {
     q = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(q, u32 *, 0x8);
     p = M2C_FIELD(q, void **, 0);
-    M2C_FIELD(arg0, f32 *, 0x4C) = fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    M2C_FIELD(arg0, f32 *, 0x4C) = fn_80022DB8(arg0, count);
     sum = lbl_80571470; ok = 1;
     raw = M2C_FIELD(p, u32 *, 0);
-    for (i = 0; i < (((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)); i++) {
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    for (i = 0; i < count; i++) {
         obj = M2C_FIELD(((void **) M2C_FIELD(p, void **, 4))[i], void **, 4);
         u0 = M2C_FIELD(obj, u32 *, 0x14);
         if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
         a = M2C_FIELD(obj, u8 **, 0x8);
-        if ((a < (u8 *)0x80760720 || a > (u8 *)0x817E3840) && (a < (u8 *)0x90000800 || a > (u8 *)0x93E00800)) {
+        if (!((a >= (u8 *)0x80760720 && a <= (u8 *)0x817E3840) || (a >= (u8 *)0x90000800 && a <= (u8 *)0x93E00800))) {
             v0 = M2C_FIELD(obj, f32 *, 0x8);
             u0 = __lwbrx(&v0, 0);
             sum += *(f32 *) &u0;
@@ -22412,7 +22414,8 @@ void fn_80055F40(void *arg0, f32 dt) {
  if (!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
  u32 start;
  s32 changed;
- if (M2C_FIELD(arg0,u32*,0)&0x08000000) { goto done; } else {
+ if (M2C_FIELD(arg0,u32*,0)&0x08000000) goto done;
+ {
  start=M2C_FIELD(arg0,u32*,0x34); changed=0;
  while(M2C_FIELD(arg0,f32*,0x3C)>=M2C_FIELD(arg0,f32*,0x38)) {
  data=M2C_FIELD(arg0,void**,0x2C);
@@ -25008,7 +25011,7 @@ s32 fn_8005EAE4(void) {
 }
 
 void fn_8005EAEC(void *arg0, void *arg1) {
-    M2C_UNK fn_8005EB34(void *, void *);
+    void fn_8005EB34(void *, void *);
     M2C_UNK fn_8005EDB0(void *, void *);
     M2C_UNK fn_8005EF70(void *, void *);
     extern s32 lbl_805709A0;
@@ -25028,7 +25031,7 @@ void fn_8005EAEC(void *arg0, void *arg1) {
     }
 }
 
-M2C_UNK fn_8005EB34(void *arg0, void *arg1) {
+void fn_8005EB34(void *arg0, void *arg1) {
 M2C_UNK fn_8039E2A8();
 M2C_UNK fn_8039E414();
 M2C_UNK fn_8039E528(f32 *,void *);
@@ -29709,7 +29712,8 @@ fn_8021AD08(buffer,511,lbl_803B75B8,0);
 buffer[511]=0;
 len=strlen(buffer);
 buffer[len]='(';
-end=(char *)(len+(u32)buffer);
+end=buffer;
+end+=len;
 raw=*(u32 *)arg0;
 c1=ABDA_SWAP32(raw)>>24;
 c2=(ABDA_SWAP32(raw)>>16)&255;
@@ -29722,7 +29726,7 @@ __builtin_va_info(&list);
 vsnprintf(buffer+len,511-len,(const char *)fmt,list);
 tail=(char *)strlen(buffer);
 buffer[(u32)tail]='\n';
-tail=(char *)((u32)tail+(u32)buffer);
+tail=buffer+(u32)tail;
 tail[1]=0;
 fn_8000EC04(0,(s32)buffer);
 }
