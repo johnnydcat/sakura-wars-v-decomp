@@ -72,6 +72,7 @@ struct VSlots {
     virtual void s16(); virtual void s17(); virtual s32 s18(); virtual void s19();
     virtual void s20(void *, s32, s32);
 };
+extern "C" { static inline s32 CallSlot18(void *p) { return ((VSlots *) p)->s18(); } }
 extern "C" { static inline void CallSlot00(void *p) { ((VSlots *) p)->s00(); } }
 extern "C" { static inline void CallSlot01(void *p) { ((VSlots *) p)->s01(); } }
 extern "C" { static inline void CallSlot20(void *p, void *a, s32 b, s32 c) { ((VSlots *) p)->s20(a, b, c); } }
