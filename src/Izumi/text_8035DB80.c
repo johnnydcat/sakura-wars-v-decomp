@@ -1657,7 +1657,7 @@ void fn_8035E954(s32 arg0, void *arg1) {
 
 #pragma global_optimizer off
 #pragma dont_inline on
-M2C_UNK fn_8035E96C(void *arg0,s32 *arg1) {
+void fn_8035E96C(void *arg0,s32 *arg1) {
 M2C_UNK fn_80371EA0(void*,void*,void*);
 M2C_UNK fn_803A1018(void*,void*,void*);
 M2C_UNK fn_8039F67C(void*,void*,s32);
@@ -1688,7 +1688,7 @@ M2C_FIELD(arg0,s32*,0xF4)=1;
 #pragma global_optimizer reset
 
 void fn_8035EA8C(void *arg0, s32 arg1) {
-    M2C_UNK fn_8035E96C(void *, s32 *);
+    void fn_8035E96C(void *, s32 *);
     s32 sp8[3];
 
     sp8[0] = arg1;
@@ -1698,7 +1698,7 @@ void fn_8035EA8C(void *arg0, s32 arg1) {
 }
 
 void fn_8035EAC0(void *arg0, s32 arg1) {
-    M2C_UNK fn_8035E96C(void *, s32 *);
+    void fn_8035E96C(void *, s32 *);
     s32 sp8[3];
 
     sp8[0] = 0;
@@ -2851,6 +2851,39 @@ s32 fn_80361B54(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
+s32 fn_80361BE4(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
+s32 fn_80362AA4(s32,s32,s32);
+s32 fn_80372F34(s32);
+void fn_8039289C(s32,s32,s32);
+void fn_80393184(s32,s32,s32,s32,s32);
+void fn_80392908(s32);
+extern s32 lbl_805709A0;
+s32 ctx=lbl_805709A0;
+s32 obj,task,flags;
+if (!arg0 || arg1<=1 || arg2<=1) return 0;
+obj=fn_80372F34(0x64);
+if (!obj) return 0;
+flags=0; if(arg3) flags=2;
+fn_8039289C(obj,6,flags);
+fn_80393184(obj,arg0,arg1,arg2,M2C_FIELD(M2C_FIELD(ctx,s32*,0x120),s32*,0x20));
+fn_80392908(obj);
+M2C_FIELD(ctx,s32*,0x124)=1;
+M2C_FIELD(obj,s32*,0x48)=M2C_FIELD(ctx,s32*,0x120);
+M2C_FIELD(obj,s32*,0x50)=0;
+M2C_FIELD(obj,s32*,0x4c)=0;
+M2C_FIELD(obj,s32*,0x54)=arg4;
+M2C_FIELD(obj,s32*,0x58)=arg2;
+M2C_FIELD(obj,s32*,0x5c)=arg1;
+M2C_FIELD(obj,s32*,0x60)=arg3;
+task=fn_80362AA4(ctx,7,2);
+if(!task) return 0;
+M2C_FIELD(M2C_FIELD(task,s32*,8),s32*,4)=(s32)fn_80361B54;
+M2C_FIELD(M2C_FIELD(task,s32*,8),s32*,0)=obj;
+return 1;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 s32 fn_80361D00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -3185,6 +3218,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  void *p;
  s32 m;
  u32 mask;
+ u32 flags;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
  p=(void*)(arg0->unk1A4+arg0->unk1B0*16);
  M2C_FIELD(p,s32*,4)=0;
@@ -3197,7 +3231,10 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  mask=0xFFFF;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)|=M2C_FIELD(arg0->unk120,u32*,0x10);
- M2C_FIELD(p,u32*,0)=M2C_FIELD(p,u32*,0)|((M2C_FIELD(arg0->unk120,u16*,0x42)&mask)<<12)|(arg1<<28)|((arg2&15)<<8);
+ flags=M2C_FIELD(p,u32*,0)|((M2C_FIELD(arg0->unk120,u16*,0x42)&mask)<<12);
+ flags|=arg1<<28;
+ flags|=(arg2&15)<<8;
+ M2C_FIELD(p,u32*,0)=flags;
  return (s32)p;
 }
 #pragma use_lmw_stmw reset
