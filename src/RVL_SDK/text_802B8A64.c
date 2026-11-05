@@ -442,6 +442,57 @@ void fn_802BB7B0(u8 *arg0, s32 arg1, s32 arg2) {
     lbl_80570278 = flags | 0x08000000;
 }
 
+void fn_802BC460(void) {
+    extern u16 lbl_804A65E8[];
+    extern volatile u32 lbl_80570280;
+    extern volatile u32 lbl_80570270;
+    extern volatile u32 lbl_80570288;
+    extern volatile u32 lbl_8057028C;
+    extern volatile u32 lbl_80570278;
+    extern volatile u32 lbl_8057027C;
+    extern volatile u32 lbl_805702E8;
+    extern volatile u32 lbl_805702E4;
+    extern volatile u32 lbl_805702AC;
+    extern u64 fn_80215E54(u64, int);
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    u16* base = lbl_804A65E8;
+    M2C_UNK level;
+    u16* src;
+    u16* dst;
+    u32 mask;
+    int n;
+    u64 bit;
+
+    level = OSDisableInterrupts();
+    src = base + 0x3C;
+    dst = base;
+    lbl_80570280 |= lbl_80570270;
+    mask = 0xFFFFFFFF;
+    lbl_80570270 = 0;
+    {
+        u32 h = lbl_80570288 | lbl_80570278;
+        lbl_8057028C = lbl_8057028C | lbl_8057027C;
+        lbl_80570288 = h;
+    }
+    while ((lbl_8057027C | lbl_80570278) != 0) {
+        u32 lo;
+        n = __cntlzw(lbl_80570278);
+        lo = lbl_8057027C & mask;
+        if (n >= 32) {
+            n = __cntlzw(lo) + 32;
+        }
+        dst[n] = src[n];
+        bit = fn_80215E54(1, 63 - n);
+        lbl_80570278 &= ~(u32)(bit >> 32);
+        lbl_8057027C &= ~(u32)bit;
+    }
+    lbl_805702E8 = 1;
+    lbl_805702E4 = 1;
+    lbl_805702AC = *(u32*)((u8*)base + 0x120);
+    OSRestoreInterrupts(level);
+}
+
 void fn_802BC580(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -978,6 +1029,28 @@ s32 fn_802BF470(f64 *arg0, u32 arg1) {
     return 0;
 }
 
+u32 fn_802BF4D0(void *arg0, f64 *arg1, u32 arg2) {
+extern s32 lbl_80570310,lbl_80570328;
+extern u8 lbl_804A6B78[],lbl_804A6BA8[];
+extern const f64 lbl_80575270,lbl_805752A0;
+u16 *table; f64 *coef; s32 sum; s32 i; s32 index; u16 raw; f64 scale, value;
+if(!lbl_80570310) return -2;
+if(arg2<4 || !arg0 || !arg1) return -4;
+table=(u16*)lbl_804A6B78; coef=(f64*)lbl_804A6BA8; sum=0;
+for(i=0;i<4;i++) {
+raw=M2C_FIELD(arg0,u16*,0x2A); index=0;
+if(raw>table[1]) index=1;
+if(raw>table[2]) index++;
+if(index==2) index--;
+scale=coef[index]; value=((f64)(u32)raw-coef[index+3])-coef[6];
+if(lbl_80575270==scale || lbl_80575270==value) *arg1=lbl_80575270;
+else *arg1=(value/scale)/lbl_805752A0;
+arg0=(u8*)arg0+2; sum+=raw-table[0]; table+=3; coef+=7; arg1++;
+}
+lbl_80570328=sum;
+return sum<1000;
+}
+
 s32 fn_802BF600(u8 arg0) {
     s32 x = arg0 * 2;
 
@@ -1072,24 +1145,34 @@ extern void *lbl_804A6CD0[];
 extern u16 lbl_80570332;
 u8 *p=lbl_804A6CD0[arg0];
 if(lbl_80570332==10) {
-u16 value=100;
-u16 avg=(u16)((u16)(p[0x983]*9)+(u16)((u32)(M2C_FIELD(p,u16 *,0x984)*100)>>1))/10;
-if(avg<=100U) value=avg;
+u16 avg;
+u16 value;
+u16 old;
+u16 sample;
+old=p[0x983]*9;
+sample=(u32)(M2C_FIELD(p,u16 *,0x984)*100)>>1;
+avg=old;
+avg+=sample;
+avg/=10;
+value = avg > 100U ? 100 : avg;
 p[0x983]=value;
 M2C_FIELD(p,u16 *,0x984)=0;
+{
+u32 level=value;
 if(p[0x8CD]) {
-if(value>85U) { p[0x8CD]=0; p[0x8CE]=0; return; }
-if(value>80U) {
+if(level>85U) { p[0x8CD]=0; p[0x8CE]=0; return; }
+if(level>80U) {
 u8 count=p[0x8CE]+1;
 p[0x8CE]=count;
 if(count>=20U) { p[0x8CD]=0; p[0x8CE]=0; }
 }
 } else {
-if(value<75U) { p[0x8CD]=1; p[0x8CE]=0; return; }
-if(value<80U) {
+if(level<75U) { p[0x8CD]=1; p[0x8CE]=0; return; }
+if(level<80U) {
 u8 count=p[0x8CE]+1;
 p[0x8CE]=count;
 if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
+}
 }
 }
 }
