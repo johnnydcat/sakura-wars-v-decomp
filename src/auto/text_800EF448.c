@@ -19696,9 +19696,9 @@ void fn_80134154(s32 arg0) {
     fn_8013406C(arg0 - 0x34);
 }
 
-void fn_8013415C(s32 arg0) {
-    M2C_UNK fn_80133DC0(s32);
-    fn_80133DC0(arg0 - 0x34);
+void fn_8013415C(s32 arg0, s32 arg1) {
+    void fn_80133DC0(void *, s32);
+    fn_80133DC0((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_80134164(s32 arg0) {
@@ -23686,26 +23686,26 @@ void fn_8014549C(void *arg0, void *arg1, s16 *arg2, s16 *arg3) {
     extern const f32 lbl_80572ED8;
     f64 fn_80223EB0(f64);
     s32 fn_80381544(f32);
-    void *hand;
+    void *hand = M2C_FIELD(arg0, void **, 0x34);
+    s32 mode = M2C_FIELD(arg1, s32 *, 0x45C);
     void *obj;
-    f32 coef;
+    f32 f3;
     f32 f0;
     f32 f1;
     f32 f2;
-    f32 f3;
 
-    hand = M2C_FIELD(arg0, void **, 0x34);
     if (M2C_FIELD(hand, s32 *, 0x7C) == 0) {
-        coef = M2C_FIELD(hand, f32 *, 0x70);
-    } else if (M2C_FIELD(arg1, s32 *, 0x45C) == 1) {
-        coef = M2C_FIELD(hand, f32 *, 0x58);
+        f3 = M2C_FIELD(hand, f32 *, 0x70);
+    } else if (mode == 1) {
+        f3 = M2C_FIELD(hand, f32 *, 0x58);
     } else {
-        coef = M2C_FIELD(hand, f32 *, 0x54);
+        f3 = M2C_FIELD(hand, f32 *, 0x54);
     }
     obj = M2C_FIELD(arg0, void **, 0x38);
     f2 = M2C_FIELD(obj, f32 *, 0x264);
-    f0 = f2 - lbl_80572ED0 * coef;
-    f1 = M2C_FIELD(obj, f32 *, 0x264) / coef;
+    f0 = f2 - lbl_80572ED0 * f3;
+    f0 = lbl_80572ED8 <= f0 ? f0 : lbl_80572ED8;
+    f1 = M2C_FIELD(obj, f32 *, 0x264) / f3;
     if (f1 < lbl_80572ED8) {
         f1 = -(f32) fn_80223EB0(-f1);
     } else {
@@ -23718,9 +23718,7 @@ void fn_8014549C(void *arg0, void *arg1, s16 *arg2, s16 *arg3) {
     f2 = M2C_FIELD(obj, f32 *, 0x264);
     f0 = f2 - lbl_80572ED0 * f1;
     f3 = lbl_80572ED8;
-    if (f3 <= f0) {
-        f3 = f0;
-    }
+    f3 = f3 > f0 ? f3 : f0;
     f1 = f3 / M2C_FIELD(hand, f32 *, 0x74);
     if (f1 < lbl_80572ED8) {
         f1 = -(f32) fn_80223EB0(-f1);
