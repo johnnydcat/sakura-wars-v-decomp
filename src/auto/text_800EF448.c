@@ -39,6 +39,8 @@ typedef struct { u8 pad[0x28]; Pair pairs[10]; } Entry;
 typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 extern const UnkVec4_1045 lbl_803BD4B0, lbl_803BD4C0;
 extern u8 lbl_803FD9C8[];
+extern u8 lbl_803F84EC[];
+M2C_UNK fn_801BE204(void *, void *);
 
 typedef struct UnkVec3 {
     f32 x;
@@ -15600,6 +15602,31 @@ void fn_80122434(void *arg0) {
             }
         }
     }
+}
+
+void fn_8012248C(void *arg0) {
+#pragma dont_inline on
+ extern s32 lbl_8056FF88, lbl_8056FFBC;
+ extern const f32 lbl_8057299C,lbl_80572998,lbl_805729D4,lbl_80572990,lbl_805729F0,lbl_80572994;
+ M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+ f32 fn_8039E128(f32);
+ f32 x;
+ void *owner;
+ void *obj;
+ s32 b,a;
+ void *o;
+ if(lbl_8056FF88) owner=M2C_FIELD(lbl_8056FF88,void**,0x88); else owner=0;
+ obj=M2C_FIELD(lbl_8056FFBC,void**,0xBB4);
+ for(x=lbl_8057299C;x<=lbl_80572990;x+=lbl_8057299C) {
+ b=M2C_FIELD(obj,s32*,0x90);
+ a=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x90);
+ fn_801AF724(owner,a,b,0,1,lbl_80572998*x+lbl_805729D4+fn_8039E128(lbl_805729F0),lbl_80572994,lbl_80572994);
+ }
+ o = M2C_FIELD(arg0, void **, 0x4C);
+ M2C_FIELD(M2C_FIELD(o, void **, 0x10), s32 (**)(void *, s32, s32, s32), 0xB8)(o, 0x19, 1, -1);
+ o = M2C_FIELD(arg0, void **, 0x4C);
+ M2C_FIELD(M2C_FIELD(o, void **, 0x10), s32 (**)(void *, s32, s32, s32), 0xB8)(o, 0x1A, 1, -1);
+ M2C_FIELD(arg0, s32 *, 0xA4) = 0x8C;
 }
 
 #pragma dont_inline on
