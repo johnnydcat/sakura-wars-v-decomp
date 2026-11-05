@@ -13,6 +13,10 @@ fn_80244D04(buffer);
 #include "stdarg.h"
 #pragma push
 #pragma sdata_threshold 0
+extern s32 lbl_8046E734;
+#pragma pop
+#pragma push
+#pragma sdata_threshold 0
 extern s32 lbl_8040C3F8;
 #pragma pop
 void fn_802308DC(void *, s32);
@@ -4564,14 +4568,20 @@ void fn_80241DB8(void *arg0) {
  void fn_8024992C(void *,s32,void *);
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
+ u8 *p;
+ u8 *message;
  fn_80244C90();
  if(!arg0) {
- fn_80249918(sp8,64,lbl_803CDBF8+0x27);
- fn_8024992C(sp8,64,lbl_803CDBF8+0xc);
+ p=lbl_803CDBF8+0x27;
+ message=lbl_803CDBF8+0xc;
+ fn_80249918(sp8,64,p);
+ fn_8024992C(sp8,64,message);
  fn_80244D04(sp8);
  } else if(!M2C_FIELD(arg0,s32 *,4)) {
- fn_80249918(sp48,64,lbl_803CDBF8+0x53);
- fn_8024992C(sp48,64,lbl_803CDBF8+0x33);
+ p=lbl_803CDBF8+0x53;
+ message=lbl_803CDBF8+0x33;
+ fn_80249918(sp48,64,p);
+ fn_8024992C(sp48,64,message);
  fn_80244D04(sp48);
  } else {
  M2C_FIELD(arg0,s32 *,0xC)=M2C_FIELD(arg0,s32 *,0x18);
