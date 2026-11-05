@@ -56,6 +56,15 @@ struct VSlot {
     virtual void v5();
     virtual void set(s32 arg);
 };
+
+struct DelObj4 {
+    u8 pad[0x4];
+    virtual ~DelObj4();
+};
+
+extern "C" { static inline void CallVChildV3(void *p) { ((VChild *) p)->v3(); } }
+extern "C" { static inline void DeleteObj4(void *p) { delete (DelObj4 *) p; } }
+
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK lbl_80408AB8[14];
@@ -636,22 +645,22 @@ void fn_801F0420(void *arg0,s32 arg1){
  M2C_UNK fn_800179FC(void*,void*,...);
  M2C_UNK fn_8001788C(void*,void*,...);
  extern u8 lbl_803C6EC8[];
- F0420Tables *tables=(F0420Tables*)lbl_80408A38;
+ u8 *tables=(u8*)lbl_80408A38;
  s32 kind;
  if(M2C_FIELD(arg0,s32*,0x3C)){fn_800179FC(arg0,lbl_803C6EC8+13);return;}
  kind=fn_801E7A80(M2C_FIELD(arg0,s32*,0x34));
  switch(kind){
  case 0:{
  s32 p=fn_8001787C(0x168);
- if(p){s32 *table=tables->a;s32 name=table[arg1];p=fn_800AEEC0(p,arg0,lbl_803C6EC8,name,0,0,0);}
+ if(p)p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)(tables+(arg1*4)),0,0,0);
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
 case 1:{
  s32 p=fn_8001787C(0x168);
- if(p){s32 *table=tables->b;s32 name=table[arg1];p=fn_800AEEC0(p,arg0,lbl_803C6EC8,name,0,0,0);}
+ if(p)p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)((tables+0x1C)+(arg1*4)),0,0,0);
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
 case 2:{
  s32 p=fn_8001787C(0x168);
- if(p){s32 *table=tables->c;s32 name=table[arg1];p=fn_800AEEC0(p,arg0,lbl_803C6EC8,name,0,0,0);}
+ if(p)p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)((tables+0x38)+(arg1*4)),0,0,0);
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
  default:M2C_FIELD(arg0,s32*,0x3C)=0;fn_800179FC(arg0,lbl_803C6EC8+0x2E);break;
  }
