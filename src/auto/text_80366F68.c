@@ -7280,7 +7280,7 @@ void fn_80375EE8(void *arg0, s32 arg1) {
     }
 }
 
-void fn_80375F08(void *arg0) {
+void *fn_80375F08(void *arg0) {
     extern u8 lbl_804393E8[];
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 4) = 0;
