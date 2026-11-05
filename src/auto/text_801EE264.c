@@ -2094,10 +2094,9 @@ void fn_801F7020(void *arg0, void *arg1) {
     s32 handle;
 
     type = fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6;
-    index = (fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34)) + type) * 0x30;
+    index = (type + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34))) * 0x30;
     r31 = 1;
     d = *(AnimData7708 *)((u8 *)lbl_803C7708 + index);
-    f31 = d.f[0];
     params[0] = d.f[5];
     params[1] = d.f[6];
     params[2] = d.f[7];
@@ -2106,6 +2105,7 @@ void fn_801F7020(void *arg0, void *arg1) {
     params[5] = d.f[2];
     params[6] = d.f[3];
     params[7] = d.f[4];
+    f31 = d.f[0];
     if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) == 1) {
         r31 = fn_801E6AF0(M2C_FIELD(arg0, s32 *, 0x34), (u8 *)arg0 + 0xE0, sp10, &sp8);
         if (r31 != 0) {
@@ -2281,7 +2281,6 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 #pragma dont_inline off
-#pragma peephole off
 void fn_801F7FE8(void *arg0){
  s32 fn_801E7ABC(s32);
  M2C_UNK fn_803A1240(f32*,f32*,s32);
