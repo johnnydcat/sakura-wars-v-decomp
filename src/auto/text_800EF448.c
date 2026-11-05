@@ -22090,6 +22090,59 @@ s32 fn_8013451C(void *arg0, void *arg1) {
     return 1;
 }
 
+void fn_80134858(void *arg0) {
+    M2C_UNK fn_803ABC60();
+    s32 fn_801341DC(void *, s32, void *, void *);
+    f32 fn_800B4758(s32);
+    s32 fn_801B4334(s32, s32);
+    M2C_UNK fn_8039E270(void *, void *);
+    void fn_8036AFF0(s32, void *, s32);
+    M2C_UNK fn_8039E29C(void *);
+    M2C_UNK fn_8039E2A8(void *, void *, void *);
+    extern const f32 lbl_80572CCC;
+    f32 sp38[12];
+    f32 sp8[12];
+    f32 f1;
+    u8 *obj;
+
+    fn_803ABC60();
+    switch (M2C_FIELD(arg0, s32 *, 0x70)) {
+    case 0:
+        if (fn_801341DC(M2C_FIELD(arg0, void **, 0x4C), M2C_FIELD(arg0, s32 *, 0x78),
+                        (u8 *) M2C_FIELD(arg0, void **, 0x4C) + 0x4CC, (u8 *) arg0 + 0x7C) != 0) {
+            ActorVt_v45(M2C_FIELD(arg0, void **, 0x4C), 0x19);
+            M2C_FIELD(arg0, u32 *, 4) &= 0xDFFFFFFF;
+            M2C_FIELD(arg0, s32 *, 0x70) = 1;
+            M2C_FIELD(arg0, f32 *, 0x80) = lbl_80572CCC;
+        }
+        break;
+    case 1:
+        if (!(M2C_FIELD(arg0, f32 *, 0x80)
+              < fn_800B4758(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x238) + 0x7B4))) {
+            M2C_FIELD(arg0, s32 *, 0x74) = 1;
+        }
+        break;
+    }
+    obj = (u8 *) (s32) fn_801B4334((s32) M2C_FIELD(arg0, void **, 0x4C), 0x2A94);
+    if (obj != NULL) {
+        fn_8039E270(sp38, (u8 *) M2C_FIELD(arg0, void **, 0x4C) + 0x368);
+        fn_8036AFF0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x1A8), sp8, 2);
+        fn_8039E29C(sp8);
+        fn_8039E2A8(sp38, sp38, sp8);
+        fn_8039E270(obj + 0x114, sp38);
+        M2C_FIELD(obj, u32 *, 0xE8) |= 2;
+    }
+    if (ActorVt_v21(arg0) != 0) {
+        M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
+    }
+    if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+        f1 = lbl_80572CCC;
+    } else {
+        f1 = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+    }
+    M2C_FIELD(arg0, f32 *, 0x80) = M2C_FIELD(arg0, f32 *, 0x80) + f1;
+}
+
 void fn_801349E4(void *arg0) {
     struct Vec4_801349E4 { f32 x, y, z, w; };
     extern const struct Vec4_801349E4 lbl_803BF2D0;
