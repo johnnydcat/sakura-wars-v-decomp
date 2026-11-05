@@ -497,7 +497,7 @@ config.libs = [
         "cflags": cflags_runtime,
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "Runtime.PPCEABI.H/__mem.c", extra_cflags=["-func_align 4"]),
+            Object(Matching, "Runtime.PPCEABI.H/__mem.c", extra_cflags=["-func_align 4"]),
             Object(NonMatching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp"),
             Object(NonMatching, "Runtime.PPCEABI.H/text_802160E4.c", cflags=cflags_base),
         ],
@@ -546,7 +546,7 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(NonMatching, "RVL_SDK/os/__start.c"),
-            Object(NonMatching, "RVL_SDK/os/__ppc_eabi_init.c"),
+            Object(Matching, "RVL_SDK/os/__ppc_eabi_init.c"),
             Object(NonMatching, "RVL_SDK/text_802B8A64.c"),
             Object(NonMatching, "RVL_SDK/bte/text_802D8E14.c", mw_version="Wii/1.0", cflags=cflags_base),
             Object(NonMatching, "RVL_SDK/text_80302D10.c"),
