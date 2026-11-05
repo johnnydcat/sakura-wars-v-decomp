@@ -6217,7 +6217,7 @@ temp.g=out[1]*M2C_FIELD(state,f32*,0x64);
 temp.b=out[2]*M2C_FIELD(state,f32*,0x68);
 temp.a=out[3]*M2C_FIELD(state,f32*,0x6c);
 mul=temp;
-{ f32 r=mul.r,g=mul.g,b=mul.b,a=mul.a; out[0]=r;out[1]=g;out[2]=b;out[3]=a; }
+{ f32 a=mul.a,b=mul.b,g=mul.g,r=mul.r; out[0]=r;out[1]=g;out[2]=b;out[3]=a; }
 }
 if(flags & 0x400) {
 Color4f temp;
@@ -6226,7 +6226,7 @@ temp.g=out[1]+M2C_FIELD(state,f32*,0xa4);
 temp.b=out[2]+M2C_FIELD(state,f32*,0xa8);
 temp.a=out[3]+M2C_FIELD(state,f32*,0xac);
 add=temp;
-{ f32 r=add.r,g=add.g,b=add.b,a=add.a; out[0]=r;out[1]=g;out[2]=b;out[3]=a; }
+{ f32 a=add.a,b=add.b,g=add.g,r=add.r; out[0]=r;out[1]=g;out[2]=b;out[3]=a; }
 }
 }
 
