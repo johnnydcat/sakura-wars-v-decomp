@@ -721,6 +721,25 @@ void fn_80203EC4(void *arg0) {
     fn_8009429C(arg0, &sp8, temp_r5);
 }
 
+void fn_80203F10(void *arg0) {
+u64 fn_803AD5E0(Pair *,s32); u64 fn_803AD394(Word *); u64 fn_803AD7F8(Word *); s32 fn_803AD36C(Word *);
+M2C_UNK fn_8009429C();
+Pair src; Word x; Word t1; Word t2; Word t3; Word t4; Word t5; s32 zero; Pair *p;
+p=M2C_FIELD(arg0,Pair **,0x38);src.hi=p->hi;src.lo=p->lo;
+t1.v=fn_803AD5E0(&src,0);x=t1;
+M2C_FIELD(arg0,s32 *,0x1170)=0;
+while(fn_803AD36C(&x)!=0xC0){
+t2.v=fn_803AD394(&x);
+M2C_FIELD((char *)arg0+M2C_FIELD(arg0,s32 *,0x1170)*4,s16 *,0x1158)=t2.i.lo;
+t3.v=fn_803AD7F8(&x);x=t3;
+t4.v=fn_803AD394(&x);
+M2C_FIELD((char *)arg0+M2C_FIELD(arg0,s32 *,0x1170)*4,s16 *,0x115A)=t4.i.lo;
+t5.v=fn_803AD7F8(&x);x=t5;
+M2C_FIELD(arg0,s32 *,0x1170)++;
+}
+fn_80094348((s32)arg0,2);zero=0;fn_8009429C(arg0,&zero);
+}
+
 void fn_802054BC(s32 arg0) {
     M2C_UNK fn_80070F78(s32, void *);
     s32 fn_8007100C(s32, s32);
