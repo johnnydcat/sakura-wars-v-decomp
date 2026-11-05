@@ -1762,7 +1762,6 @@ void fn_8031A280(s32 *arg0) {
 }
 
 #pragma global_optimizer off
-#pragma peephole off
 void fn_8031A2A0(void){
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_802C3C40(s32);s32 fn_802C5460(s32);
