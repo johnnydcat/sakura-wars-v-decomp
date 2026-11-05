@@ -1303,7 +1303,9 @@ if(M2C_FIELD(p,u32 *,4)&0x40000000) {
 fn_8000ED4C((char *)lbl_803B8C60+0x1D6);
 p=M2C_FIELD(arg0,void **,0x18);
 if(p) {
-if(p) ((void (*)(void *,s32))M2C_FIELD(M2C_FIELD(p,void **,0x10),void **,8))(p,1);
+#pragma cplusplus on
+delete (DelObj10 *)p;
+#pragma cplusplus reset
 M2C_FIELD(arg0,void **,0x18)=0;
 }
 M2C_FIELD(arg0,u32 *,4)|=0x40000000;
@@ -7633,6 +7635,7 @@ void *fn_800BE6E0(void *arg0) {
 }
 
 void fn_800BE8E4(void *arg0, char *arg1, char *arg2, f32 a, f32 b) {
+#pragma global_optimizer off
     struct Str { u8 pad[8]; s32 ref; };
     void fn_8037D0E8(void *, s32);
     struct Str *fn_803ACD98(void *, char *, s32, s32);
@@ -7674,6 +7677,7 @@ void fn_800BE8E4(void *arg0, char *arg1, char *arg2, f32 a, f32 b) {
     } else {
         M2C_FIELD(arg0, struct Str **, 0x690) = 0;
     }
+#pragma global_optimizer reset
 }
 
 #pragma cplusplus on
@@ -13993,10 +13997,36 @@ s32 fn_800DA240(void) {
 }
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 extern "C" void *fn_800DA3B0(void *arg0, s32 arg1) {
+    extern u8 lbl_803ED6F0[];
+    extern s32 lbl_8056FED8;
+    DelObj10 *p;
+    VTask *q;
+    s32 i;
+    if (arg0) {
+        p = M2C_FIELD(arg0, DelObj10 **, 0x50);
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803ED6F0;
+        if (p) { delete p; M2C_FIELD(arg0, void **, 0x50) = 0; }
+        q = M2C_FIELD(arg0, VTask **, 0xC8);
+        if (q) { q->v11(); M2C_FIELD(arg0, void **, 0xC8) = 0; }
+        M2C_FIELD(arg0, s32 *, 0xC4) = fn_8001BA34();
+        fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0x58));
+        q = M2C_FIELD(arg0, VTask **, 0x5C);
+        if (q) { q->v11(); M2C_FIELD(arg0, void **, 0x5C) = 0; }
+        fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0xC4));
+        M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+        for (i = 0; i < 12; i++) {
+            p = M2C_FIELD(arg0, DelObj10 **, 0x70 + i * 4);
+            if (p) { delete p; M2C_FIELD(arg0, DelObj10 **, 0x70 + i * 4) = 0; }
+        }
+        if ((u32)lbl_8056FED8 == (u32)arg0) lbl_8056FED8 = 0;
+        if (arg0) fn_80017824(arg0, 0);
+        if (arg1 > 0) fn_80017884(arg0);
+    }
     return arg0;
 }
-#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 extern "C" void fn_800DB120(void*);
