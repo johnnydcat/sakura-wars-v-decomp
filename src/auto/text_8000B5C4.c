@@ -16654,11 +16654,13 @@ extern f32 lbl_80571618;
 Vec4_80048EF0 sp18,sp8;
 u32 raw;
 f32 t;
+f32 scaled;
 fn_8005BD54(arg0);
 raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32 *,0x1c);
 if((((raw >> 24) | ((raw >> 8) & 0xff00)) | ((raw << 24) | ((raw << 8) & 0xff0000)))!=0) {
 t=fn_80022DB8(arg0,(((raw >> 24) | ((raw >> 8) & 0xff00)) | ((raw << 24) | ((raw << 8) & 0xff0000))));
-fn_803A12B0(&sp8,(char *)arg0+0x50,lbl_80571618*t*t);
+scaled=lbl_80571618*t;
+fn_803A12B0(&sp8,(char *)arg0+0x50,scaled*t);
 sp18=sp8;
 M2C_FIELD(arg0,f32 *,0x30)=sp18.x;
 M2C_FIELD(arg0,f32 *,0x34)=sp18.y;
@@ -17031,7 +17033,6 @@ void fn_8005CF6C(void *arg0, f32 *arg1, void *arg2, f32 *arg3) {
     f32 mtx[12];
     s32 cond;
     u32 raw;
-    f32 w, z, y, x;
 
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), u32 *, 0x30);
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
@@ -17047,14 +17048,7 @@ void fn_8005CF6C(void *arg0, f32 *arg1, void *arg2, f32 *arg3) {
             fn_8039E5C8(arg1, mtx, arg3);
         }
     } else {
-        x = arg3[0];
-        y = arg3[1];
-        z = arg3[2];
-        w = arg3[3];
-        arg1[0] = x;
-        arg1[1] = y;
-        arg1[2] = z;
-        arg1[3] = w;
+        SetVec4_80046DF0(arg1, arg3[0], arg3[1], arg3[2], arg3[3]);
     }
 }
 
