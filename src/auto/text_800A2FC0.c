@@ -1079,9 +1079,10 @@ void *fn_800A5FB4(void *arg0, s32 arg1) {
     Sub20 *sub;
 
     if (arg0 != NULL) {
+        void *temp_r0 = M2C_FIELD(arg0, void **, 0x18);
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EBFBC;
-        if (M2C_FIELD(arg0, void **, 0x18) != NULL) {
-            ReleaseChild(M2C_FIELD(arg0, void **, 0x18));
+        if (temp_r0 != NULL) {
+            ReleaseChild(temp_r0);
             M2C_FIELD(arg0, void **, 0x18) = NULL;
         }
         if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
@@ -11748,9 +11749,7 @@ void fn_800DC004(void *arg0) {
     case 4:
         if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x58), s32 *, 4) & 0x80000000)) {
             M2C_FIELD(arg0, s32 *, 0x90) = 0;
-            M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(&lbl_803ED7FC, s32 *, 4);
-            M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(&lbl_803ED7FC, s32 *, 0);
-            M2C_FIELD(arg0, s32 *, 0x3C) = M2C_FIELD(&lbl_803ED7FC, s32 *, 8);
+            M2C_FIELD(arg0, UnkDC004 *, 0x34) = lbl_803ED7FC;
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         }
         return;
