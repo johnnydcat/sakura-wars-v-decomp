@@ -4063,7 +4063,8 @@ u32 OSGetResetCode(void);
 s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
 void DCZeroRange(u8*,u32);
 M2C_UNK DCFlushRange(void*,s32);
-u32 size,flush,start;
+u32 size,flush;
+register u32 start;
 if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();start=(u32)OSGetMEM2ArenaLo();
 if(size>0x40000)flush=start+(size-0x40000);else flush=start;
 DCZeroRange((u8*)start,size);DCFlushRange((void*)flush,0x40000);return;}
@@ -4792,10 +4793,11 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  u32 strlen(const char *);
  u32 fn_80220720(void *);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
- u8 *s;
  s32 *entry;
  s32 *paths;
+ s32 n;
  u8 *base;
+ u8 *top;
  s32 *dst;
  u32 j;
  base=(u8*)arg0;
@@ -4803,17 +4805,17 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  memset(arg0,0,0x2000);
  if(arg1==0) M2C_FIELD(base,s32*,8)=0;
  else {
- s32 n=arg1;
- u8 *top=base+0x2000;
+ n=arg1;
+ top=base+0x2000;
  entry=paths+arg1;
  while(--arg1, --entry, arg1>=0) {
  if(arg1<2 || arg1%2) {
- s=(u8*)*entry;
+ u8 *s=(u8*)*entry;
  top-=strlen((char*)s)+1;
  strcpy((char*)top,(char*)s);
  *entry=(s32)(top-base);
  } else {
- s=(u8*)*entry;
+ u8 *s=(u8*)*entry;
  top-=fn_80220720(s)*4+1;
  fn_8034D3B0((s8*)top,(s8*)s);
  *entry=(s32)(top-base);
@@ -7326,13 +7328,9 @@ void __OSStartPlayRecord(void) {
         PlayRecordRetry_805707C8 = 0;
         PlayRecordTerminated_805707C4 = 0;
         PlayRecordLastError_805707CC = 0;
-#pragma push
-#pragma dont_inline on
-#pragma opt_unroll_loops off
         PlayRecordCallback_80355790(0, 0);
     }
 }
-#pragma pop
 
 M2C_UNK __OSStopPlayRecord(void) {
     M2C_UNK OSDisableInterrupts(void);
@@ -9589,14 +9587,15 @@ void fn_8035C360(s32 arg0) {
     void fn_802D3500(void);
     void fn_8035B420(void*,void*,void*);
     void *buffers[4];
+    M2C_UNK memset(void*,s32,s32);
     u32 i;
     u8 *base=lbl_804FA880;
     lbl_805708F0=0; lbl_805708EC=0; lbl_805708C8=arg0; lbl_805708D8=0;
-    for(i=0;i<288;i++) ((u32*)(base+0x8e0))[i]=0;
+    memset(base+0x8e0,0,0x480);
     DCFlushRange(base+0x8e0,0x480);
-    for(i=0;i<192;i++) ((u32*)(base+0x5e0))[i]=0;
+    memset(base+0x5e0,0,0x300);
     DCFlushRange(base+0x5e0,0x300);
-    for(i=0;i<360;i++) ((u32*)(base+0x40))[i]=0;
+    memset(base+0x40,0,0x5a0);
     DCFlushRange(base+0x40,0x5a0);
     fn_8035C270();
     fn_802D3430((s32)fn_8035C130);
