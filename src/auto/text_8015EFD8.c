@@ -106,6 +106,42 @@ void *fn_8015F164(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8015F1BC(void *arg0) {
+if(M2C_FIELD(arg0,TaskObj***,0x3c)) {
+for(u32 i=0;i<M2C_FIELD(arg0,u32*,0x40);i++) {
+TaskObj *p=M2C_FIELD(arg0,TaskObj***,0x3c)[i];
+if(p) {p->v11();M2C_FIELD(arg0,TaskObj***,0x3c)[i]=0;}
+}
+if(M2C_FIELD(arg0,void**,0x3c)) {fn_8000D82C(M2C_FIELD(arg0,void**,0x3c));M2C_FIELD(arg0,void**,0x3c)=0;}
+M2C_FIELD(arg0,u32*,0x40)=0;
+}
+if(M2C_FIELD(arg0,DelObj***,0x44)) {
+for(u32 i=0;i<M2C_FIELD(arg0,u32*,0x48);i++) {
+DelObj *p=M2C_FIELD(arg0,DelObj***,0x44)[i];
+if(p) {delete p;M2C_FIELD(arg0,DelObj***,0x44)[i]=0;}
+}
+if(M2C_FIELD(arg0,void**,0x44)) {fn_8000D82C(M2C_FIELD(arg0,void**,0x44));M2C_FIELD(arg0,void**,0x44)=0;}
+M2C_FIELD(arg0,u32*,0x48)=0;
+}
+if(M2C_FIELD(arg0,SmallDelObj***,0x4c)) {
+for(u32 i=0;i<M2C_FIELD(arg0,u32*,0x50);i++) {
+SmallDelObj *p=M2C_FIELD(arg0,SmallDelObj***,0x4c)[i];
+if(p) {delete p;M2C_FIELD(arg0,SmallDelObj***,0x4c)[i]=0;}
+}
+if(M2C_FIELD(arg0,void**,0x4c)) {fn_8000D82C(M2C_FIELD(arg0,void**,0x4c));M2C_FIELD(arg0,void**,0x4c)=0;}
+M2C_FIELD(arg0,u32*,0x50)=0;
+}
+if(M2C_FIELD(arg0,void**,0x54)) {
+if(M2C_FIELD(arg0,void**,0x54)) {fn_8000D82C(M2C_FIELD(arg0,void**,0x54));M2C_FIELD(arg0,void**,0x54)=0;}
+M2C_FIELD(arg0,u32*,0x58)=0;
+}
+TaskObj *p=M2C_FIELD(arg0,TaskObj**,0x38);
+if(p) {p->v11();M2C_FIELD(arg0,TaskObj**,0x38)=0;}
+M2C_FIELD(arg0,u32*,0x18)|=0x80000000;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8015F3C8(void *arg0) {
     void **entries;
     void *child;
