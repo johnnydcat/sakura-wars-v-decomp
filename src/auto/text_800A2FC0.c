@@ -2508,6 +2508,34 @@ s32 fn_800A9BEC(void **arg0, s32 arg1, void *arg2, s32 arg3) {
     fn_8037EDD0((s32)arg2 + 0x20, M2C_FIELD(entry, s32 *, 0xC), M2C_FIELD(entry, s32 *, 4) * 8);
     return size;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_800A9D0C(void *arg0, void *arg1) {
+M2C_UNK fn_8000ED4C(char *,...);
+M2C_UNK fn_8037EDD0(s32,s32,s32);
+extern char lbl_803B8E98[];
+s32 i, offset;
+void *entry;
+if(!arg1 || M2C_FIELD(arg1,u32 *,0)!=0x47434152) {
+fn_8000ED4C(lbl_803B8E98+0x6B); return 0;
+}
+entry=fn_800A9994(arg0,M2C_FIELD(arg1,s32 *,0x10));
+if(!entry || M2C_FIELD(entry,s32 *,4)!=M2C_FIELD(arg1,s32 *,0x14)) {
+fn_8000ED4C(lbl_803B8E98+0x26,M2C_FIELD(arg1,s32 *,0x10)); return 0;
+}
+fn_8037EDD0(M2C_FIELD(entry,s32 *,0xC),(s32)arg1+0x20,M2C_FIELD(entry,s32 *,4)*8);
+if(M2C_FIELD(arg1,s32 *,0x1C)!=0 && (u32)M2C_FIELD(arg1,s32 *,0x1C)!=(u32)fn_800A9A78(arg0,M2C_FIELD(entry,s32 *,0))) {
+fn_8000ED4C(lbl_803B8E98+0x8B);
+for(i=0,offset=0;i<M2C_FIELD(entry,s32 *,4);offset+=8,i++)
+fn_800A8F28((void *)(M2C_FIELD(entry,s32 *,0xC)+offset),0);
+M2C_FIELD(entry,s32 *,8)=fn_800A9A78(arg0,M2C_FIELD(entry,s32 *,0)); return 0;
+}
+for(i=0,offset=0;i<M2C_FIELD(arg1,s32 *,0x14);offset+=8,i++)
+fn_800A9220((s32 *)(M2C_FIELD(entry,s32 *,0xC)+offset),M2C_FIELD(arg1,s32 *,0x18));
+M2C_FIELD(entry,s32 *,8)=fn_800A9A78(arg0,M2C_FIELD(entry,s32 *,0)); return 1;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 void *fn_800AA028(void *arg0, s32 arg1) {
@@ -5861,10 +5889,10 @@ void *fn_800B78EC(void *arg0, s32 arg1) {
 }
 
 void fn_800B7980(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    f32 dy;
-    f32 dx;
     f32 y4, x4, y3, x3, y2, x2, y1, x1;
     f32 d;
+    f32 dx;
+    f32 dy;
 
     if (M2C_FIELD(arg0, s32 *, 0x1C) < M2C_FIELD(arg0, s32 *, 0x18)) {
         dy = M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
@@ -16136,6 +16164,7 @@ s32 fn_800E33E4(void *arg0, s32 arg1) {
     extern const u8 lbl_803BA9B8[];
     extern void *lbl_8056FC10;
     struct Str *str;
+    struct Str *s;
     void *p;
     void *text;
     void **slot;
@@ -16175,8 +16204,9 @@ s32 fn_800E33E4(void *arg0, s32 arg1) {
             p = fn_800BC744(p, (s32)arg0, (s32)(lbl_803BA9B8 + 0x13), (s32)text, 0);
         }
         M2C_FIELD(slot, void **, 0xAC) = p;
-        if (str != NULL && --str->ref == 0) {
-            fn_8037D0E8(str, 0);
+        s = str;
+        if (s != NULL && --s->ref == 0) {
+            fn_8037D0E8(s, 0);
         }
     }
     return (M2C_FIELD(M2C_FIELD(slot, void **, 0xAC), u32 *, 4) >> 0x1D) & 1;
