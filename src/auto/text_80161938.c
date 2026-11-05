@@ -620,18 +620,17 @@ M2C_FIELD(arg0,u32*,0xF0)|=0x80000000;
 M2C_FIELD(arg0,f32*,0xC0)=value;
 }
 if(M2C_FIELD(arg0,u32*,0x13C)&8) {
-s32 value=-(s32)(lbl_80573170*M2C_FIELD(M2C_FIELD(bone,void**,0x98),f32*,8));
+f32 angle=M2C_FIELD(M2C_FIELD(bone,void**,0x98),f32*,8);
 M2C_FIELD(arg0,u32*,0xF0)|=0x80000000;
-M2C_FIELD(arg0,s32*,0xD4)=value;
+M2C_FIELD(arg0,s32*,0xD4)=-(s32)(lbl_80573170*angle);
 }
 if(M2C_FIELD(arg0,u32*,0x13C)&16) M2C_FIELD(arg0,u32*,0x74)=M2C_FIELD(M2C_FIELD(bone,void**,0x98),u32*,0x14);
 break;
-case 2:
-pos[0]=M2C_FIELD(arg1,f32*,0x9C);
-pos[1]=M2C_FIELD(arg1,f32*,0xA0);
-pos[2]=M2C_FIELD(arg1,f32*,0xA4);
-pos[3]=lbl_80573160;
+case 2: {
+f32 z=M2C_FIELD(arg1,f32*,0xA4),y=M2C_FIELD(arg1,f32*,0xA0),x=M2C_FIELD(arg1,f32*,0x9C);
+pos[0]=x;pos[1]=y;pos[2]=z;pos[3]=lbl_80573160;
 break;
+}
 default: fn_8000ED4C(lbl_803C0888); return;
 }
 {
