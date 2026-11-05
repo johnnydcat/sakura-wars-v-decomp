@@ -1955,7 +1955,7 @@ s32 fn_80168760(void *,void *,...);
 void fn_800B9C4C(void *);
 s32 fn_800BC29C(void *,s32,s32);
 s32 fn_800BC65C(void *,s32,s32);
-void fn_800B071C(void *,s32);
+s32 fn_800B071C(void *,s32);
 s32 fn_800B0A58(void *,s32,s32,s32);
 extern char lbl_803C0B80[];
 s32 tmp[2]; s32 result; s32 resource;
