@@ -2495,7 +2495,7 @@ void fn_800F35AC(void *arg0, s32 arg1) {
                         var_r4 = M2C_FIELD(var_r3, s32 **, 4);
                     }
                 } else {
-                    var_r4 = NULL;
+                    var_r4 = (s32 *) NULL;
                 }
             }
             fn_8001AC78(M2C_FIELD(arg0, void **, 0x4CC), *var_r4, 0, 0, 0, 0);
@@ -6426,6 +6426,50 @@ void *fn_800FDA28(void *arg0) {
     *(void **)((char *)arg0 + 0x34) = lbl_803F9BE0 + 0x38;
     *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 8;
     return arg0;
+}
+
+void fn_800FDA78(void *arg0) {
+    f32 fn_80377728(void *, void *);
+    M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
+    M2C_UNK fn_803A1240(void *, void *, void *);
+    M2C_UNK fn_803ABC68(void *);
+    extern s32 lbl_8056FFBC;
+    extern const Vec4 lbl_803BC840;
+    extern const f32 lbl_805724F0, lbl_805724F4;
+    Vec4 q, tmp, result;
+    void **list;
+    void *actor;
+    u32 count, i, j;
+    s32 bestIndex;
+    f32 best, limit, d;
+
+    q = lbl_803BC840;
+    best = lbl_805724F0;
+    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    fn_803A11D0(&q.x, &q.x, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C) + 0xBC);
+    limit = lbl_805724F4;
+    list = (void **) (lbl_8056FFBC + 0xBB4);
+    for (i = 0; i < count; i++) {
+        actor = list[i];
+        tmp = M2C_FIELD(actor, Vec4 *, 0xBC);
+        d = fn_80377728(&tmp, &q);
+        if (d >= best && best < limit) {
+            best = d;
+            bestIndex = i;
+        }
+    }
+    actor = list[bestIndex];
+    tmp = M2C_FIELD(actor, Vec4 *, 0xBC);
+    fn_803A1240(&result, &q, &tmp);
+    for (j = 0; j < count; j++) {
+        actor = list[j];
+        tmp = M2C_FIELD(actor, Vec4 *, 0xBC);
+        fn_803A11D0(&tmp.x, &tmp.x, (s32) &result);
+        M2C_FIELD(actor, Vec4 *, 0xBC) = tmp;
+        M2C_FIELD(actor, s32 *, 0xA4) |= 0x2000000;
+        M2C_FIELD(actor, s32 *, 0xB0) |= 0x40;
+    }
+    fn_803ABC68(arg0);
 }
 
 void *fn_800FE194(void *arg0) {
@@ -16943,7 +16987,7 @@ void *fn_8011A4D4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
     Vec4f_ED64 sp38, sp28, sp18, sp8;
 
     fn_800177E8(arg0);
-    fn_8019A248((s32)arg0 + 0x34, arg1 ? arg1 + 0x34 : 0);
+    fn_8019A248((s32)arg0 + 0x34, arg1 ? arg1 + 0x34 : arg1);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FD3A0;
     M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FD3A0 + 0x38;
     M2C_FIELD(arg0, s32 *, 0x48) = arg1;
