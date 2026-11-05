@@ -2,6 +2,15 @@
 #include "common.h"
 typedef struct { u32 a, b, c, d; } Resource80326;
 #pragma cplusplus on
+extern "C" s32 fn_803427D0(s32,s32);
+extern "C" void *fn_8032A2D0(void *,void *);
+extern "C" void *fn_8032B2C0(void *,void *,void *);
+extern "C" void *fn_8032B880(void *,void *,void *);
+extern "C" void *fn_8032CCD0(void *,void *,void *);
+extern "C" void *fn_80324FA0(void *,void *,void *);
+
+#pragma cplusplus reset
+#pragma cplusplus on
 struct Type80326 { Type80326 *parent; u32 info; };
 extern Type80326 lbl_804E73D0[];
 struct Tree80326 {
@@ -452,7 +461,6 @@ void fn_80325CD0(u64 *arg0, void *arg1, s32 *arg2) {
     f32 temp_f1;
     f32 temp_f2;
     f32 temp_f3;
-    f32 width;
 
     fn_803127D0();
     fn_80312380(9, 1);
@@ -474,10 +482,9 @@ void fn_80325CD0(u64 *arg0, void *arg1, s32 *arg2) {
     fn_80313C20(6, 0);
     fn_803139F0(0xB0, 0, 5);
     temp_f1 = M2C_FIELD(arg0, f32 *, 0);
-    width = M2C_FIELD(arg1,f32*,0);
+    temp_f3 = temp_f1 + M2C_FIELD(arg1, f32 *, 0);
     *(volatile f32 *)0xCC008000 = temp_f1;
     temp_f2 = M2C_FIELD(arg0, f32 *, 4);
-    temp_f3 = temp_f1+width;
     *(volatile f32 *)0xCC008000 = temp_f2;
     temp_f0 = temp_f2 + M2C_FIELD(arg1, f32 *, 4);
     *(volatile f32 *)0xCC008000 = temp_f3;
@@ -1054,7 +1061,7 @@ void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
             if (arg1 <= 3) {
                 if (((M2C_FIELD(arg0, u32 *, 0x50) >> 7) & 1) >= 1) {
                     v = M2C_FIELD(arg0, u32 *, 0x4C);
-                    p = (u8 *)((((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
+                    p = (u8 *)((((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14) + (u32)(M2C_FIELD(arg0, u8 **, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
                     c = arg2 < 0 ? 0 : arg2;
                     b = (s16)c > 0xFF ? 0xFF : c;
                     switch (arg1 & 3) {
