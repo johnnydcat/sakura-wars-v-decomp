@@ -5694,6 +5694,15 @@ M2C_UNK fn_80244D70(void) {
     }
 }
 
+void fn_80244E00(const u8 *fmt, ...) {
+ void fn_802499D0(s32,M2C_UNK,s32,s32);
+ va_list ap;
+ memset(lbl_80460E58, 0, 0x100);
+ __builtin_va_info(&ap);
+ fn_802499D0((s32)lbl_80460E58, 0x100, (s32)fmt, (s32)ap);
+ if (lbl_80460F58->func != NULL) lbl_80460F58->func(lbl_80460F58->arg, lbl_80460E58);
+}
+
 void fn_80244ED8(s32 arg0) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     extern MsgHook lbl_80460F58[];
@@ -6872,7 +6881,7 @@ s32 type, first, second;
 *arg3=0;
 *arg4=0;
 if(fn_802829DC(arg0,0xE0,&type)==1) {
-if(type!=1) return;
+switch(type) { case 1: break; default: return; }
 if(fn_80282D1C(arg0,0xE0,&first,&second)==1) {
 *arg1=first;
 *arg2=second;
