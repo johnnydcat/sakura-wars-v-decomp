@@ -699,6 +699,64 @@ void TRKNubMainLoop(void)
     }
 }
 
+s32 TRKDispatchMessage(TRKMessageBuffer *msg) {
+    s32 fn_80226928(void *, u32);
+    s32 fn_8022700C();
+    s32 fn_8022707C();
+    s32 fn_80227104();
+    s32 fn_80227170();
+    s32 fn_802271DC();
+    s32 fn_80227410();
+    s32 fn_80227620();
+    s32 fn_8022781C();
+    s32 fn_80227ABC();
+    s32 fn_80227B80();
+    s32 fn_80227E04();
+    s32 fn_80227EBC();
+    s32 result = 0x500;
+
+    fn_80226928(msg, 0);
+    switch (*((u8 *)msg + 0x10)) {
+    case 1:
+        result = fn_8022700C(msg);
+        break;
+    case 2:
+        result = fn_8022707C(msg);
+        break;
+    case 3:
+        result = fn_80227104(msg);
+        break;
+    case 7:
+        result = fn_80227170(msg);
+        break;
+    case 0x10:
+        result = fn_802271DC(msg);
+        break;
+    case 0x11:
+        result = fn_80227410(msg);
+        break;
+    case 0x12:
+        result = fn_80227620(msg);
+        break;
+    case 0x13:
+        result = fn_8022781C(msg);
+        break;
+    case 0x18:
+        result = fn_80227ABC(msg);
+        break;
+    case 0x19:
+        result = fn_80227B80(msg);
+        break;
+    case 0x1A:
+        result = fn_80227E04(msg);
+        break;
+    case 0x17:
+        result = fn_80227EBC(msg);
+        break;
+    }
+    return result;
+}
+
 #pragma pop
 
 void EnableMetroTRKInterrupts(void) {
