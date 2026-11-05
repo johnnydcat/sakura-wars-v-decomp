@@ -14422,23 +14422,23 @@ void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
 extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
 s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr,ptr2,ptr3;
 u32 y,x;
-void *table;
+u8 *table;
 s32 stride0,stride1;
 s32 off1,off0;
-void *sub;
+u8 *sub;
 void (*f)(void *,s32); void (*g)(void *,s32);
 s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
 y=M2C_FIELD(arg4,u32 *,0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
-hx=(x>>31)+x; hy=(y>>31)+y; tableoff=mode<<4;
+hx=(x>>31)+x; hy=(y>>31)+y; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
 ptr=arg2[0]+(hx>>2);
-table=(u8 *)lbl_80473A20+tableoff+((y&1)<<3);
+table=(u8 *)lbl_80473A20+tableoff+((y*8)&8);
 stride0=M2C_FIELD(arg3,s16 *,12); stride1=M2C_FIELD(arg3,s16 *,14);
-f=*(void (**)(void *,s32))((u8 *)lbl_80473A00+tableoff+((hy&2)<<2)+((hx&2)<<1));
+f=*(void (**)(void *,s32))((u8 *)lbl_80473A00+tableoff+((hy*4)&8)+((hx*2)&4));
 offy=(hy>>2)*stride0;
-g=*(void (**)(void *,s32))((u8 *)table+((x&1)<<2));
+g=*(void (**)(void *,s32))((u8 *)table+((x*4)&4));
 M2C_FIELD(sub,s32 *,0x20)=stride0;
 dx=(((u32)hx>>1)&1); dx &= mode;
 chromaY=((s32)y>>1)*stride1;
@@ -25642,9 +25642,3 @@ if(!M2C_FIELD(obj,s32 *,0x48)) fn_802709C0(arg0,M2C_FIELD(arg0,s32 *,0x20B8),1);
 #pragma pop
 
 #pragma use_lmw_stmw reset
-typedef struct {
-    float a[256], b[256], c[256];
-    float m[18];
-    float *outA, *outB, *outC;
-    int unkC54;
-} CriColorTables;
