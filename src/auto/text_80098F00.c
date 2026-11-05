@@ -2603,8 +2603,10 @@ if(&r.obj!=NULL) { obj=r.obj; if(obj!=NULL) { count=M2C_FIELD(obj,s32*,8)-1; M2C
 
 void fn_8009F294(void *arg0) {
  Variant c,a,b;
- s32 t=M2C_FIELD(arg0,s32 *,0x38);
- s32 u=M2C_FIELD(arg0,s32 *,0x24);
+ s32 u;
+ s32 t;
+ t=M2C_FIELD(arg0,s32 *,0x38);
+ u=M2C_FIELD(arg0,s32 *,0x24);
  if(0.0f==VariantFloat((Variant *)((u8*)arg0+0x28))) {
  c.obj=0; c.value.i=0; c.type=0;
  M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
