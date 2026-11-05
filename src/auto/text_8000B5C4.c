@@ -18869,7 +18869,7 @@ void fn_8005B174(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_common_subs off
 void fn_8005B2F4(void *arg0, s32 arg1, s32 arg2) {
     void fn_8005B1CC(void *, f32);
     u32 n;
@@ -18906,8 +18906,6 @@ void fn_8005B2F4(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 0x58) = M2C_FIELD(arg0, f32 *, 0x38);
         M2C_FIELD(arg0, f32 *, 0x5C) = M2C_FIELD(arg0, f32 *, 0x3C);
         ((void (*)(void *))fn_8005B1CC)(arg0);
-        return;
-    default:
         return;
     }
 }
