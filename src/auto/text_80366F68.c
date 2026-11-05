@@ -2230,6 +2230,8 @@ void fn_8036B3BC(void *arg0) {
     }
 }
 
+#pragma dont_inline on
+#pragma global_optimizer off
 #pragma use_lmw_stmw on
 s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  s32 fn_8036BF48();
@@ -2279,6 +2281,8 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  return (s32)arg5;
 }
 #pragma use_lmw_stmw reset
+#pragma global_optimizer reset
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -7289,6 +7293,7 @@ void *fn_80375F08(void *arg0) {
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_804393E8;
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    return arg0;
 }
 
 void *fn_80375F40(void *arg0, s32 arg1) {
