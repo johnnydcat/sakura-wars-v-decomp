@@ -11326,6 +11326,20 @@ break;
 }
 }
 
+extern "C" void fn_800DECD8(void *arg0) {
+s32 i, selected;
+void *p;
+for(i=0;i<5;i++) {
+p=M2C_FIELD(arg0,void**,0x60);
+if(ListIsEmpty(p)) selected=-1;
+else selected=M2C_FIELD(fn_800D85C8(p,M2C_FIELD(p,s32*,0x1C)),s32*,0x14);
+if(i!=selected) M2C_FIELD(arg0,VSwitch**,0x58)->v05(i+1);
+}
+for(i=0;i<5;i++) M2C_FIELD(arg0,VSwitch**,0x58)->v05(i+0xB);
+M2C_FIELD(arg0,VSwitch**,0x58)->v05(0x28);
+M2C_FIELD(arg0,VSwitch**,0x58)->v05(0x29);
+}
+
 extern "C" void fn_800DF420(void *arg0) {
 s32 i;
 void *a, *b;
@@ -11598,12 +11612,12 @@ void fn_800E1CC0(void *arg0) {
     extern f32 lbl_805721C4;
     extern f32 lbl_805721CC;
     extern f32 lbl_805721D0;
-    f32 timer;
+    s32 state;
 
-    timer = M2C_FIELD(arg0, f32 *, 0xC) - lbl_805721C4;
-    M2C_FIELD(arg0, f32 *, 0xC) = timer;
-    if (timer <= lbl_805721C0) {
-        switch (M2C_FIELD(arg0, s32 *, 4)) {
+    M2C_FIELD(arg0, f32 *, 0xC) -= lbl_805721C4;
+    if (M2C_FIELD(arg0, f32 *, 0xC) <= lbl_805721C0) {
+        state = M2C_FIELD(arg0, s32 *, 4);
+        switch (state) {
         case -1:
             M2C_FIELD(arg0, s32 *, 4) = 0;
             M2C_FIELD(arg0, s32 *, 0x28) = 0;
@@ -11614,12 +11628,12 @@ void fn_800E1CC0(void *arg0) {
         case 2:
         case 3:
         case 4:
-            M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) + 1;
+            M2C_FIELD(arg0, s32 *, 4) = state + 1;
             M2C_FIELD(arg0, s32 *, 0x28) = M2C_FIELD(arg0, s32 *, 0x28) + 1;
             M2C_FIELD(arg0, f32 *, 0xC) = lbl_805721CC / M2C_FIELD(arg0, f32 *, 0x14);
             break;
         case 5:
-            M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) + 1;
+            M2C_FIELD(arg0, s32 *, 4) = state + 1;
             M2C_FIELD(arg0, s32 *, 0x28) = M2C_FIELD(arg0, s32 *, 0x28) + 1;
             M2C_FIELD(arg0, f32 *, 0xC) = lbl_805721D0 / M2C_FIELD(arg0, f32 *, 0x14);
             break;
@@ -11804,7 +11818,7 @@ M2C_UNK fn_800EF33C();
 s32 fn_8000D7B8(s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 extern u8 lbl_803F7158[];
-extern f32 lbl_805721E8;
+extern const f32 lbl_805721E8;
 s32 size;
 s32 *p;
 fn_800EF33C(arg0,arg1);
