@@ -909,9 +909,11 @@ extern "C" void fn_802A9640(void *arg0) {
     fn_80351AB0(fn_802A7B20() + 0x354);
     fn_802AC3E0(fn_802ABEE0(), (s32) ((u8 *) arg0 + 0x154));
     enabled = OSDisableInterrupts();
-    while (M2C_FIELD(arg0, s32 *, 0x174)) {
-        v = M2C_FIELD(arg0, s32 *, 0x17C) - 0x2C;
-        fn_802AC3E0(fn_802ABEE0(), v);
+    if (M2C_FIELD(arg0, s32 *, 0x174) != 0) {
+        while (M2C_FIELD(arg0, s32 *, 0x174) != 0) {
+            v = M2C_FIELD(arg0, s32 *, 0x17C) - 0x2C;
+            fn_802AC3E0(fn_802ABEE0(), v);
+        }
     }
     OSRestoreInterrupts(enabled);
     p = (u8 *) arg0;
@@ -1166,8 +1168,10 @@ if(M2C_FIELD(entry,u8*,0) && !M2C_FIELD(entry,s32*,4)) {
 }
 }
 if(M2C_FIELD(arg0,u8*,0x109) && !M2C_FIELD(arg0,s32*,0x174)) {
-SoundTyped *obj=M2C_FIELD(arg0,SoundTyped**,0x808);
-const SoundTypeNode *wanted=&lbl_805701F8;
+const SoundTypeNode *wanted;
+SoundTyped *obj;
+obj=M2C_FIELD(arg0,SoundTyped**,0x808);
+wanted=&lbl_805701F8;
 obj=SoundTypeCast(obj,wanted);
 if(obj==0) active=false;
 else active=fn_803087A0()>1U;
