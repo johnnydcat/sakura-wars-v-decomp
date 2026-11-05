@@ -850,6 +850,52 @@ void *fn_802A3BB0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_802A41D0(void *arg0) {
+    extern s32 lbl_80415D58[], lbl_80415D98[], lbl_80415D88[], lbl_80415C48[], lbl_80415C28[];
+    M2C_UNK fn_80351990(void *);
+    s32 fn_8029B430(void);
+    void fn_8029B520(s32, void *);
+    M2C_FIELD(arg0, s32 *, 0x0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4) = 0;
+    M2C_FIELD(arg0, void **, 0x8) = lbl_80415D58;
+    M2C_FIELD(arg0, void **, 0xc) = lbl_80415D58 + 5;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1c) = 0;
+    M2C_FIELD(arg0, void **, 0x20) = lbl_80415D98;
+    M2C_FIELD(arg0, void **, 0x24) = arg0;
+    M2C_FIELD(arg0, void **, 0x28) = lbl_80415D88;
+    M2C_FIELD(arg0, void **, 0x2c) = arg0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3c) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, void **, 0x4c) = (u8 *)arg0 + 0x4C;
+    M2C_FIELD(arg0, void **, 0x50) = (u8 *)arg0 + 0x4C;
+    fn_80351990((u8 *)arg0 + 0x54);
+    M2C_FIELD(arg0, s32 *, 0x6c) = 0;
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    M2C_FIELD(arg0, void **, 0x74) = (u8 *)arg0 + 0x74;
+    M2C_FIELD(arg0, void **, 0x78) = (u8 *)arg0 + 0x74;
+    fn_80351990((u8 *)arg0 + 0x7c);
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    M2C_FIELD(arg0, void **, 0x9c) = (u8 *)arg0 + 0x9c;
+    M2C_FIELD(arg0, void **, 0xa0) = (u8 *)arg0 + 0x9c;
+    fn_80351990((u8 *)arg0 + 0xa4);
+    M2C_FIELD(arg0, void **, 0xBC) = lbl_80415C48;
+    M2C_FIELD(arg0, void **, 0xC0) = (u8 *)arg0 + 0xE0;
+    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+    M2C_FIELD(arg0, void **, 0xE0) = lbl_80415C28;
+    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
+    fn_8029B520(fn_8029B430(), arg0);
+    return arg0;
+}
+
 void *fn_802A42F0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
