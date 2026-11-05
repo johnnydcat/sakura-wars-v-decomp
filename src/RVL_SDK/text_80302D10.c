@@ -598,6 +598,51 @@ void fn_803030B0(s32 arg0, ...) {
 
 }
 
+void fn_803036E0(void *arg0) {
+    extern u8 lbl_80420088[];
+    volatile u32 mail;
+
+    while (!fn_80302E20()) {
+    }
+    mail = fn_80302E30();
+    fn_80302E50(0x80F3A001);
+    while (fn_80302E10() != 0) {
+    }
+    fn_80302E50(M2C_FIELD(arg0, u32 *, 0xC));
+    while (fn_80302E10() != 0) {
+    }
+    fn_80302E50(0x80F3C002);
+    while (fn_80302E10() != 0) {
+    }
+    fn_80302E50((u16) M2C_FIELD(arg0, u32 *, 0x14));
+    while (fn_80302E10() != 0) {
+    }
+    fn_80302E50(0x80F3A002);
+    while (fn_80302E10() != 0) {
+    }
+    fn_80302E50(M2C_FIELD(arg0, u32 *, 0x10));
+    while (fn_80302E10() != 0) {
+    }
+    fn_80302E50(0x80F3B002);
+    while (fn_80302E10() != 0) {
+    }
+    fn_80302E50(0);
+    while (fn_80302E10() != 0) {
+    }
+    fn_80302E50(0x80F3D001);
+    while (fn_80302E10() != 0) {
+    }
+    fn_80302E50(M2C_FIELD(arg0, u16 *, 0x24));
+    while (fn_80302E10() != 0) {
+    }
+    fn_803030B0((s32) lbl_80420088, arg0);
+    fn_803030B0((s32) (lbl_80420088 + 0x20), M2C_FIELD(arg0, u32 *, 0xC));
+    fn_803030B0((s32) (lbl_80420088 + 0x50), M2C_FIELD(arg0, u32 *, 0x14));
+    fn_803030B0((s32) (lbl_80420088 + 0x80), M2C_FIELD(arg0, u32 *, 0x10));
+    fn_803030B0((s32) (lbl_80420088 + 0xB0), M2C_FIELD(arg0, u32 *, 0x1C));
+    fn_803030B0((s32) (lbl_80420088 + 0xE0), M2C_FIELD(arg0, u16 *, 0x24));
+}
+
 void fn_80303870(void *arg0) {
     extern void *lbl_8057046C;
     extern void *lbl_80570470;
@@ -1340,7 +1385,7 @@ void fn_80306E30(void) {
  void fn_80307570(void *);
  s32 fn_8030C880(s32);
  void fn_80306FB0(u32);
- void fn_8030A790(void *, void (*)(u32));
+ s32 fn_8030A790(void *, void (*)(u32));
  extern volatile u32 lbl_805704A0;
  extern u32 lbl_80570524;
  extern s32 lbl_805704B0, lbl_805704B4, lbl_80570530;
@@ -1420,6 +1465,32 @@ void fn_80306FB0(u32 intType) {
         DVDLowRequestError((void (*)(void))fn_80304D30);
     }
 }
+
+#pragma global_optimizer off
+void fn_80307090(void) {
+s32 fn_8030C3D0(void);
+s32 fn_8030C880(s32);
+void fn_8034B0C0(void*);
+s32 DVDLowMaskCoverInterrupt(void);
+extern u8 lbl_804E5D80[];
+extern u32 lbl_80570524;
+extern s32 lbl_805704D8,lbl_805704CC,lbl_805704D4,lbl_80570530,lbl_805704B4,lbl_805704C8;
+lbl_805704D8=0;
+if(lbl_805704CC){
+if(!(fn_8030C3D0()&1)){
+fn_8034B0C0(lbl_804E5D80);lbl_805704CC=0;lbl_805704CC=0;
+if(lbl_80570524==3)lbl_805704D4=1;
+if((u32)MotorState_80570510==2){if(lbl_80570530)M2C_FIELD(lbl_80570530,s32*,12)=12;}
+else {DVDLowMaskCoverInterrupt();if(lbl_80570530){M2C_FIELD(lbl_80570530,s32*,12)=3;fn_80306710();return;}lbl_805704B4=7;}
+}
+}else{
+if(fn_8030C3D0()&1){lbl_805704C8=0;lbl_805704CC=1;if((u32)MotorState_80570510==2){M2C_FIELD(lbl_80570530,s32*,12)=12;return;}M2C_FIELD(lbl_80570530,s32*,12)=5;return;}
+if(fn_8030C3D0()&4){fn_8034B0C0(lbl_804E5D80);lbl_805704C8=0;fn_8030C880(0);lbl_805704CC=0;if(lbl_80570524==3)lbl_805704D4=1;
+if((u32)MotorState_80570510==2){if(lbl_80570530)M2C_FIELD(lbl_80570530,s32*,12)=12;}
+else {DVDLowMaskCoverInterrupt();if(lbl_80570530){M2C_FIELD(lbl_80570530,s32*,12)=3;fn_80306710();return;}lbl_805704B4=7;}}
+}
+}
+#pragma global_optimizer reset
 void fn_80307220(void) {
     M2C_UNK fn_8030C400(void (*)(void));
     void fn_80307090(void);
@@ -2817,17 +2888,16 @@ u8 *requests=(u8*)lbl_804E6160;
 DVDAsyncRequest *entry;
 char *messages=lbl_804210D0;
 index=lbl_80570560;lbl_80570558=1;offset=index<<5;
-entry=(DVDAsyncRequest *)(requests+offset);
+entry=&lbl_804E6160[index];
 if((u32)(entry->busy!=0)==1){OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED){OSReport(messages+0x2A8);while(1){}}
 *(s32*)((u32)requests+offset)=(s32)arg1;
 entry->active=1;entry->busy=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4)lbl_80570560=0;
-n=lbl_8057055C+1;lbl_8057055C=n;
-block=(u8*)lbl_804E6160+(index<<5);
-if(n<4){}else{n=0;lbl_8057055C=0;}
-lbl_80570574[n<<5]=0xDD;
+block=(u8*)&lbl_804E6160[index];
+if (++lbl_8057055C >= 4) lbl_8057055C=0;
+lbl_80570574[lbl_8057055C<<5]=0xDD;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=((u32)arg0>>16)&3;
 result=IOS_IoctlAsync(lbl_8056F780,0xDD,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x20,0,0,(M2C_UNK*)fn_8030A350,block);
 if(result!=0){OSReport(messages+0xC4C,result);block[8]=0;return 0;}
