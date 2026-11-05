@@ -651,14 +651,14 @@ void fn_802F1544(void *,s32,u16,s32,s32);
 void fn_802F16D4(u16,void *);
 extern u8 lbl_804DCBA0[];
 extern char lbl_8041FBD0[];
-ConnEntry *p=fn_80301D54();
+void *p=fn_80301D54();
 if(p) {
-p->state=2;
+M2C_FIELD(p,u8 *,0)=2;
 memcpy((u8*)p+2,arg0,6);
-p->handle=arg1;
+M2C_FIELD(p,u16 *,0x22)=arg1;
 fn_802F1544(arg0,arg3,arg1,0,0);
 fn_802F16D4(arg1,lbl_804DCBA0);
-if(lbl_804DCBA0[0x4630]>=4) fn_802D87A0((void*)0xa0003,lbl_8041FBD0,p->handle);
+if(lbl_804DCBA0[0x4630]>=4) fn_802D87A0((void*)0xa0003,lbl_8041FBD0,M2C_FIELD(p,u16 *,0x22));
 }
 }
 
@@ -773,6 +773,45 @@ void fn_80301DC8(ConnEntry *conn) {
 
     fn_802D8E00((u8 *) conn + 8);
     conn->state = 0;
+}
+
+u8 *fn_80302800(u8 *p, u8 type, u32 *len) {
+    switch (type & 7) {
+    case 0:
+        *len = 1;
+        break;
+    case 1:
+        *len = 2;
+        break;
+    case 2:
+        *len = 4;
+        break;
+    case 3:
+        *len = 8;
+        break;
+    case 4:
+        *len = 16;
+        break;
+    case 5:
+        *len = *p++;
+        break;
+    case 6:
+        *len = (u16)((p[0] << 8) + p[1]);
+        p += 2;
+        break;
+    case 7:
+        *len = (u16)(((p[0] << 24) + (p[1] << 16)) + (p[3] + (p[2] << 8)));
+        p += 4;
+        break;
+    }
+    return p;
+}
+
+s32 fn_803028D0(const u8 *arg0) {
+extern const u8 lbl_803D7FE0[];
+u16 i;
+for(i=4;i<16;i++) {if(lbl_803D7FE0[i]!=arg0[i]) return 0;}
+return 1;
 }
 
 u8 fn_80302C24(void *arg0, void *arg1) {
