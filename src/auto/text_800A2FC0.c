@@ -11824,17 +11824,22 @@ s32 fn_8001B764(s32,s32);
 void fn_800C1508(void *);
 M2C_UNK fn_80362BB0(void *);
 extern void *lbl_805709A0;
-void *saved,*current,*item,*info,*parent,*mgr;
-s32 offset,handle,key,newOffset;
+void *saved;
+s32 byteOffset;
+void *current;
+s32 offset;
 u16 base;
-u32 i,flags;
+u32 i;
+void *item,*info,*parent,*mgr;
+s32 handle,key,newOffset;
+u32 flags;
 if(M2C_FIELD(arg0,u32 *,4)&1) fn_800C59B0(arg0);
 flags=M2C_FIELD(arg0,u32 *,4);
 if(!(flags&0x40000000) && (flags&2) && (flags&0x10000000)) {
 saved=lbl_805709A0;
 current=0; offset=0; base=0;
-for(i=0;i<M2C_FIELD(arg0,u32 *,0x78);i++) {
-item=M2C_FIELD(arg0,void ***,0x74)[i];
+for(i=0,byteOffset=0;i<M2C_FIELD(arg0,u32 *,0x78);i++,byteOffset+=4) {
+item=M2C_FIELD(M2C_FIELD(arg0,void **,0x74),void **,byteOffset);
 if(!item) continue;
 info=M2C_FIELD(M2C_FIELD(item,void **,0x18),void **,0x14);
 key=M2C_FIELD(info,s32 *,0x1C);
@@ -22255,7 +22260,7 @@ s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
 }
 
 s32 fn_800EE138(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
-    s32 fn_800EDEF0(s32, s32);
+    s32 fn_800EDEF0();
     s32 temp_r3;
 
     temp_r3 = fn_800EDEF0(arg0, arg1);
