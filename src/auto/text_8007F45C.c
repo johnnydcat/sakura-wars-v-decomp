@@ -230,9 +230,9 @@ void *fn_8007F920(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return NULL;
 }
 
-void fn_8007FCE8(s32 arg0) {
-    M2C_UNK fn_80092E80(s32);
-    fn_80092E80(arg0 + 0x9C);
+void fn_8007FCE8(void *arg0, void *arg1) {
+    M2C_UNK fn_80092E80(void *, void *);
+    fn_80092E80((u8 *)arg0 + 0x9C, arg1);
 }
 
 void fn_8007FCF0(void *arg0) {
