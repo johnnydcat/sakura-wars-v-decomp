@@ -1,5 +1,9 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+static inline void *GetChannel0210(void *obj, s32 index) {
+if(index>15) return NULL;
+return M2C_FIELD(obj,void**,0x100+index*4);
+}
 
 typedef struct CallbackNode {
     struct CallbackNode *prev;
@@ -1068,6 +1072,7 @@ void fn_8029C4B0(void *arg0) {
     p[3] = (s32) ((char *) arg0 + 8);
 }
 
+#pragma global_optimizer off
 #pragma cplusplus off
 void *fn_8029C4D0(GroupList *arg0, s32 arg1) {
  M2C_UNK fn_802B1800(void*,s32);
@@ -1105,6 +1110,7 @@ void *fn_8029C4D0(GroupList *arg0, s32 arg1) {
  return arg0;
 }
 #pragma cplusplus reset
+#pragma global_optimizer reset
 
 void fn_8029C780(GroupList *arg0) {
     M2C_UNK fn_802B1800(void *, s32);
@@ -1994,6 +2000,32 @@ u16 *fn_802A01D0(void *arg0, s32 arg1) {
         return &lbl_8048C208[arg1 - 0x10];
     }
     return NULL;
+}
+
+void fn_802A0210(void *arg0) {
+s32 fn_802A7B20();
+M2C_UNK fn_803519D0(s32);
+M2C_UNK fn_80351AB0(s32);
+M2C_UNK fn_802A0590(void *);
+M2C_UNK fn_802A0320(void *,s32);
+M2C_UNK fn_802A18B0(void *);
+extern f32 lbl_805750EC;
+s32 i;
+void *p;
+fn_803519D0(fn_802A7B20()+0x354);
+if(M2C_FIELD(arg0,u8*,0xCC)==0) {fn_80351AB0(fn_802A7B20()+0x354);return;}
+if(M2C_FIELD(arg0,u8*,0xCD)==0) {fn_80351AB0(fn_802A7B20()+0x354);return;}
+if(M2C_FIELD(arg0,s32*,0xDC)!=0 || M2C_FIELD(arg0,f32*,0xE0)>lbl_805750EC) fn_802A0590(arg0);
+else if(M2C_FIELD(arg0,u8*,0xCE)==0) fn_802A0320(arg0,3);
+fn_803519D0(fn_802A7B20()+0x354);
+for(i=0;i<16;i++){
+if(i>15) p=NULL;
+else p=M2C_FIELD(arg0,void**,0x100);
+if(p) fn_802A18B0(p);
+arg0=(u8*)arg0+4;
+}
+fn_80351AB0(fn_802A7B20()+0x354);
+fn_80351AB0(fn_802A7B20()+0x354);
 }
 
 #pragma cplusplus on
