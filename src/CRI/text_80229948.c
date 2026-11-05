@@ -6,6 +6,25 @@ typedef struct CriNamedSlot { void *object; s8 name[12]; } CriNamedSlot;
 typedef struct CriNamedTable { void (*callback)(s32,const u8*,s32); s32 context; u8 pad[0x148]; CriNamedSlot slots[32]; } CriNamedTable;
 
 typedef struct { s32 f0, f4, f8, fC, f10, f14; } CriStreamInfo;
+
+s32 fn_80242770(s32, s32, s32);
+s32 fn_80272BE8();
+
+static inline s32 CriStreamInfo_Init(CriStreamInfo *info, s32 addr, s32 len, s32 align) {
+    info->f0 = 0;
+    info->f8 = addr;
+    info->fC = len;
+    if (len <= 0) {
+        return fn_80272BE8(0, 0xFF00040C);
+    }
+    info->f10 = align;
+    info->f14 = 0;
+    info->f4 = fn_80242770(addr, len, align);
+    if (info->f4 == 0) {
+        return fn_80272BE8(0, 0xFF00040A);
+    }
+    return 0;
+}
 static inline void CriSetPlaybackError(void *p, s16 error, s8 state) { M2C_FIELD(p,s16*,0x60)=error; M2C_FIELD(p,s8*,1)=state; }
 typedef struct CriPlaybackStatus { s8 unk0, state, mode; u8 pad3[0x5D]; s16 error; } CriPlaybackStatus;
 static inline s32 CriZeroBytes73898(u8 *p, s32 n) { while(n>0) { if((s8)*p++ != 0) return 0; n--; } return 1; }
