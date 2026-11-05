@@ -34,6 +34,10 @@ struct VChild {
 extern "C" M2C_UNK fn_80017824(void *, M2C_UNK);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK fn_8001788C(void *, const char *, ...);
+extern "C" u32 fn_8000EF38(void);
+extern "C" s32 fn_801E9438(void *, s32);
+extern "C" s32 fn_801E6198(void *);
+extern "C" f32 fn_8037F78C(void *, s32);
 #pragma cplusplus off
 
 static inline void VObject_destroy(VObject *obj) {
@@ -65,6 +69,50 @@ extern "C" void *fn_801ED4F0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_801ED598(void *arg0) {
+    u32 fn_8000EF38();
+    s32 fn_801E9438(void *, s32);
+    s32 fn_801E6198(void *);
+    f32 fn_8037F78C(void *, s32);
+    extern void *lbl_8043B948[];
+    extern const f32 lbl_805743A0;
+    extern const f32 lbl_805743A4;
+    void *temp_r4;
+
+    if (M2C_FIELD(arg0, void **, 0x34) == NULL) {
+        return;
+    }
+    if (fn_8000EF38() != 3U || fn_801E9438(M2C_FIELD(arg0, void **, 0x38), 7) == 0 ||
+        fn_801E6198(M2C_FIELD(arg0, void **, 0x38)) != 0) {
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x48) = 0;
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x4C) = 0;
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x28) = 0;
+        return;
+    }
+    if ((M2C_FIELD(lbl_8043B948[1], s32 *, 0x4C) & 0x400000) &&
+        (M2C_FIELD(lbl_8043B948[1], s32 *, 0x54) & 0x400)) {
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x48) =
+            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x48) == 0;
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x4C) =
+            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x48);
+    }
+    temp_r4 = M2C_FIELD(arg0, void **, 0x34);
+    if ((M2C_FIELD(temp_r4, u32 *, 0x18) & 0x0EF08000) == 0x0EF08000) {
+        return;
+    }
+    if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x38), s32 *, 0x48) == 0) {
+        return;
+    }
+    M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x38), void **, 0x28) = lbl_8043B948[1];
+    if (M2C_FIELD(lbl_8043B948[1], s32 *, 0x4C) & 0x400000) {
+        M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x38), s32 *, 0x10) +=
+            (s32) (lbl_805743A4 * fn_8037F78C(lbl_8043B948[1], 1));
+        M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x38), s32 *, 0x14) +=
+            (s32) (lbl_805743A0 * fn_8037F78C(lbl_8043B948[1], 0));
+    }
+}
+
 extern "C" VChild *fn_8006418C(void *, s32);
 extern "C" s32 fn_800B4718(u64 *);
 extern "C" s32 fn_801EDA78(void *arg0) {
