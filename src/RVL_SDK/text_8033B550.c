@@ -7,7 +7,7 @@ u32 SCCheckStatus(void) {
  M2C_UNK memcpy(void *,void *,s32); M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  extern u8 BgJobStatus_80570808, lbl_8057081D;
  extern M2C_UNK Control_804EF140[100]; extern u8 ConfBuf_804EF2E0[];
- u8 *buf; u32 size; u32 status; s32 enabled;
+ u8 *buf; u32 size; s32 enabled; u32 status;
  enabled=OSDisableInterrupts(); status=BgJobStatus_80570808;
  if(status==3) {
  BgJobStatus_80570808=1; OSRestoreInterrupts(enabled);
@@ -1278,6 +1278,31 @@ void fn_8033DD00(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x58) = y / len;
     }
 }
+
+#pragma fp_contract off
+void fn_8033F440(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    f64 fn_802247DC(f32);
+    extern f32 lbl_805754A8;
+    f32 v1, v2, v3, v4, d, t;
+
+    v1 = (f32) arg1;
+    v2 = (f32) arg2;
+    v3 = (f32) arg3;
+    v4 = (f32) arg4;
+    d = (f32) fn_802247DC(v1 * v1 + v2 * v2);
+    if (d <= v3) {
+        M2C_FIELD(arg0, f32 *, 4) = lbl_805754A8;
+        M2C_FIELD(arg0, f32 *, 0) = lbl_805754A8;
+    } else if (d >= v4) {
+        M2C_FIELD(arg0, f32 *, 0) = v1 / d;
+        M2C_FIELD(arg0, f32 *, 4) = v2 / d;
+    } else {
+        t = (d - v3) / (v4 - v3) / d;
+        M2C_FIELD(arg0, f32 *, 0) = v1 * t;
+        M2C_FIELD(arg0, f32 *, 4) = v2 * t;
+    }
+}
+#pragma fp_contract reset
 
 #pragma fp_contract reset
 void fn_80340070(void *arg0, void *arg1, void *arg2) {
@@ -5829,6 +5854,33 @@ void fn_80357820(s32 arg0) {
     if (ctrl->unk159 == 0 || fn_80348000(ctrl->unk8, (s32) fn_803579E0, ctrl->unk94) != 0) {
         fn_803578B0();
     }
+}
+
+M2C_UNK fn_803578B0(void) {
+M2C_UNK memcpy(void *, void *, s32);
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+extern M2C_UNK Control_804EF140[100];
+extern u8 BgJobStatus_80570808;
+SCControl *ctrl=(SCControl *)Control_804EF140;
+u8 *buf;
+while (++ctrl->unk15A < 2) {
+ctrl->unk159=0;
+if (NANDPrivateOpenAsync((s32)ctrl->unk164[ctrl->unk15A],(s32)ctrl->unk8,1,(s32)OpenCallbackFromReload,ctrl->unk94)==0) return;
+}
+if (ctrl->unk160 != 0) {
+buf=(u8 *)ctrl->unk16C[0];
+memset(buf,0,0x4000);
+memcpy(buf,"SCv0",4);
+memcpy(buf+0x3FFC,"SCed",4);
+*(u16 *)(buf+6)=8;
+ctrl->unk17C[0]=ctrl->unk174[0];
+}
+*(u8 *)0x800038FF=0;
+if (M2C_FIELD(ctrl,void **,0x15C)) {
+((void (*)(s32))M2C_FIELD(ctrl,void **,0x15C))(ctrl->unk160);
+M2C_FIELD(ctrl,void **,0x15C)=0;
+}
+BgJobStatus_80570808=3;
 }
 
 #pragma pop
