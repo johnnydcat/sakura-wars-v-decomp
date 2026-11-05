@@ -635,22 +635,22 @@ void fn_801F0420(void *arg0,s32 arg1){
  M2C_UNK fn_800179FC(void*,void*,...);
  M2C_UNK fn_8001788C(void*,void*,...);
  extern u8 lbl_803C6EC8[];
- s32 (*tables)[7]=(s32(*)[7])lbl_80408A38;
+ F0420Tables *tables=(F0420Tables*)lbl_80408A38;
  s32 kind;
  if(M2C_FIELD(arg0,s32*,0x3C)){fn_800179FC(arg0,lbl_803C6EC8+13);return;}
  kind=fn_801E7A80(M2C_FIELD(arg0,s32*,0x34));
  switch(kind){
  case 0:{
  s32 p=fn_8001787C(0x168);
- if(p)p=fn_800AEEC0(p,arg0,lbl_803C6EC8,tables[0][arg1],0,0,0);
+ if(p){s32 *table=tables->a;s32 name=table[arg1];p=fn_800AEEC0(p,arg0,lbl_803C6EC8,name,0,0,0);}
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
 case 1:{
  s32 p=fn_8001787C(0x168);
- if(p)p=fn_800AEEC0(p,arg0,lbl_803C6EC8,tables[1][arg1],0,0,0);
+ if(p){s32 *table=tables->b;s32 name=table[arg1];p=fn_800AEEC0(p,arg0,lbl_803C6EC8,name,0,0,0);}
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
 case 2:{
  s32 p=fn_8001787C(0x168);
- if(p)p=fn_800AEEC0(p,arg0,lbl_803C6EC8,tables[2][arg1],0,0,0);
+ if(p){s32 *table=tables->c;s32 name=table[arg1];p=fn_800AEEC0(p,arg0,lbl_803C6EC8,name,0,0,0);}
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
  default:M2C_FIELD(arg0,s32*,0x3C)=0;fn_800179FC(arg0,lbl_803C6EC8+0x2E);break;
  }
