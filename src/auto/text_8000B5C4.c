@@ -11466,11 +11466,11 @@ void fn_80029C64(void *arg0) {
 void fn_8002A190(void *arg0, s32 arg1) {
 extern const f32 lbl_8057108C;
 extern const f32 lbl_80571078;
+f32 d;
 u32 index;
 void *track=M2C_FIELD(arg0,void ***,0x2c)[arg1+3];
 void *state=(u8 *)arg0+arg1*0x24;
 f32 *data=M2C_FIELD(M2C_FIELD(track,void ***,4)[M2C_FIELD(state,u32 *,0x60)],f32 **,4);
-f32 d;
 M2C_FIELD(state,f32 **,0x64)=data;
 M2C_FIELD(state,f32 *,0x68)=ReadSwapF32(data);
 M2C_FIELD(state,f32 *,0x54)=ReadSwapF32(M2C_FIELD(state,f32 **,0x64)+1);
@@ -22039,7 +22039,7 @@ s32 fn_80055F00(void) {
 }
 
 void fn_80055F08(void *arg0) {
-    M2C_UNK fn_800560E0(void);
+    M2C_UNK fn_800560E0();
     f32 fn_80022D94(void *);
 
     fn_800560E0();
