@@ -1668,6 +1668,40 @@ s32 fn_802A5150(s32 arg0, s32 arg1_) {
     return 0;
 }
 
+s32 fn_802A52E0(void *arg0,s32 arg1) {
+    u32 info[8];
+    u32 file[4];
+    u32 entry[2];
+    u32 i;
+    s32 result,base;
+    u32 *table;
+    void *obj;
+    obj=M2C_FIELD(arg0,void **,0x1C);
+    if(obj) {
+        result=((s32 (*)(void *))M2C_FIELD(M2C_FIELD(obj,void **,0),void **,0xC))(obj);
+        if(result) return result;
+    }
+    obj=M2C_FIELD(arg0,void **,0x10);
+    result=((s32 (*)(void *,u32))M2C_FIELD(M2C_FIELD(obj,void **,0),void **,0x10))(obj,arg1);
+    if(result) return result;
+    table=M2C_FIELD(arg0,u32 **,0x18);
+    if(!table) result=0;
+    else if((u32)arg1>=table[0]) result=0;
+    else result=table[arg1*2+2];
+    if(result) return result;
+    if(!fn_802A26E0(M2C_FIELD(arg0,void **,0x10),arg1,file)) return 0;
+    for(i=0;i<file[3];i++) {
+        if(fn_802A26F0(M2C_FIELD(arg0,void **,0x10),arg1,i,entry)) {
+            table=M2C_FIELD(arg0,u32 **,0x14);
+            if(!table) base=0;
+            else if(entry[0]>=table[0]) base=0;
+            else base=table[entry[0]*2+2];
+            if(base && fn_802A26C0(M2C_FIELD(arg0,void **,0x10),entry[0],entry[1],info)) return base+info[3];
+        }
+    }
+    return 0;
+}
+
 #pragma dont_inline on
 void fn_802A5470(arg0, arg1, arg2, arg3, arg4)
 s32 arg0;
@@ -2379,7 +2413,7 @@ extern "C" s32 fn_802A77E0(VOpen *arg0, s32 *arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus off
 
 void fn_802A7840(s32 arg0, s32 arg1) {
-    M2C_UNK fn_802A7890(s32 *, u8 *, s32);
+    void fn_802A7890(s32 *, u8 *, s32);
     extern u8 lbl_8048CB80[];
     s32 sp8[4];
 
