@@ -1049,6 +1049,32 @@ s32 fn_8033C5E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
+s32 IOS_IoctlAsync(s32 arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, s32 arg5, void *arg6, s32 arg7) {
+ extern s32 hid_8056F814;
+ void *iosAllocAligned(s32,u32,u32); s32 __ios_Ipc2(void *,s32); M2C_UNK DCFlushRange(void *,s32);
+ void *req; void **rp; void *r; s32 ret;
+ rp=&req; ret=0;
+ if(rp==NULL) ret=-4;
+ else { r=iosAllocAligned(hid_8056F814,0x40,0x20); *rp=r;
+ if(r==NULL) ret=-0x16;
+ else { M2C_FIELD(r,void **,0x20)=arg6; M2C_FIELD(*rp,s32 *,0x24)=arg7; M2C_FIELD(*rp,s32 *,0x28)=0; M2C_FIELD(r,s32 *,0)=6; M2C_FIELD(r,s32 *,8)=arg0; }
+ }
+ if(ret==0) {
+ r=req; ret=0;
+ if(r==NULL) ret=-4;
+ else {
+ M2C_FIELD(r,s32 *,12)=arg1;
+ M2C_FIELD(r,void **,24)=arg4 ? (u8 *)arg4+0x80000000 : NULL;
+ M2C_FIELD(r,s32 *,28)=arg5;
+ M2C_FIELD(r,void **,16)=arg2 ? (u8 *)arg2+0x80000000 : NULL;
+ M2C_FIELD(r,s32 *,20)=arg3;
+ DCFlushRange(arg2,arg3); DCFlushRange(arg4,arg5);
+ }
+ if(ret==0) ret=__ios_Ipc2(req,(s32)arg6);
+ }
+ return ret;
+}
+
 s32 fn_8033C800(s32 arg0, u32 arg1, void *arg2, u32 arg3, void *arg4, u32 arg5) {
     extern s32 hid_8056F814;
     void *iosAllocAligned(s32, u32, u32);
@@ -3564,6 +3590,27 @@ void fn_8034CB60(void) {
     vprintf();
 }
 
+void OSPanic(const char *file, s32 line, const char *fmt, ...) {
+ M2C_UNK vprintf();
+ M2C_UNK OSDisableInterrupts(void);
+ void PPCHalt(void);
+ va_list ap;
+ u32 i;
+ void *frame;
+ OSDisableInterrupts();
+ __builtin_va_info(&ap);
+ vprintf(fmt,ap);
+ OSReport(lbl_804282F0,file,line);
+ OSReport(lbl_804282F0+0x18);
+ i=0;
+ frame=OSGetStackPointer();
+ while(frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16) {
+ OSReport(lbl_804282F0+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
+ frame=M2C_FIELD(frame,void**,0);
+ }
+ PPCHalt();
+}
+
 void fn_8034D6E0(void (*entry)(void)) {
     ICFlashInvalidate();
     __sync();
@@ -5432,6 +5479,7 @@ s32 __OSReadStateFlags(void *arg0) {
     u8 file[0x8C];
     u32 result;
     u32 sum;
+    s32 i;
     if(fn_80347CF0((s32)lbl_804353A8,file,1)==0) {
         result=fn_803471C0((s32 *)file,(s32)lbl_804EF020,0x20);
         fn_80347F90(file);
@@ -5444,12 +5492,8 @@ s32 __OSReadStateFlags(void *arg0) {
         memset(arg0,0,0x20);
         return 0;
     }
-    sum=lbl_804EF020[1]+lbl_804EF020[2];
-    sum+=lbl_804EF020[3];
-    sum+=lbl_804EF020[4];
-    sum+=lbl_804EF020[5];
-    sum+=lbl_804EF020[6];
-    sum+=lbl_804EF020[7];
+    sum=0;
+    for(i=1;i<8;i++) sum+=lbl_804EF020[i];
     if(lbl_804EF020[0]!=sum) {
         memset(arg0,0,0x20);
         return 0;
