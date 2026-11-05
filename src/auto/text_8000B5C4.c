@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_803E5E38[];
 static inline void SetRandomVector(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[3] = w;
     dst[0] = x;
@@ -17763,7 +17764,6 @@ void fn_80053DBC(void *arg0, s32 arg1, s32 arg2) {
     u8 mtx[0x30];
     f32 rot[4];
     u8 res[0x10];
-    f32 v[4] = {0};
     s32 h;
     u32 raw;
     void *data;
@@ -17774,11 +17774,14 @@ void fn_80053DBC(void *arg0, s32 arg1, s32 arg2) {
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x10);
         fn_8036B194(h, mtx, mtx, ABDA_SWAP32(raw));
         fn_8039E528(rot, mtx);
-        data = M2C_FIELD(arg0, void **, 0x2C);
-        v[0] = ReadSwapF32(&M2C_FIELD(data, f32 *, 0x14));
-        v[1] = ReadSwapF32(&M2C_FIELD(data, f32 *, 0x18));
-        v[2] = ReadSwapF32(&M2C_FIELD(data, f32 *, 0x1C));
-        fn_8039E750(res, mtx, v);
+        {
+            f32 v[4] = {0};
+            data = M2C_FIELD(arg0, void **, 0x2C);
+            v[0] = ReadSwapF32(&M2C_FIELD(data, f32 *, 0x14));
+            v[1] = ReadSwapF32(&M2C_FIELD(data, f32 *, 0x18));
+            v[2] = ReadSwapF32(&M2C_FIELD(data, f32 *, 0x1C));
+            fn_8039E750(res, mtx, v);
+        }
         fn_803A11D0(arg1, rot, res);
     }
 }
