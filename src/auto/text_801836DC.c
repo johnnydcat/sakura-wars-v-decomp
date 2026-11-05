@@ -190,7 +190,7 @@ struct ActorVt {
     virtual void v23(); virtual s32 v24(); virtual s32 v25(); virtual void v26();
     virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
     virtual s32 v31(); virtual void v32(); virtual s32 v33(); virtual void v34();
-    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
+    virtual s32 v35(s32, s32); virtual void v36(); virtual void v37(); virtual void v38();
     virtual void v39(); virtual void v40(); virtual void v41();
     virtual void v42();
     virtual void v43(); virtual void v44();
@@ -8912,19 +8912,21 @@ void *fn_801AF86C(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     extern s32 lbl_8056FF6C;
     void *p;
     void *q;
+    s32 idx;
     f32 z;
 
     p = fn_8000D760(0x20);
     if (p != NULL) {
         M2C_FIELD(p, s32 *, 4) = arg1;
         z = lbl_80573638;
+        idx = arg1;
         M2C_FIELD(p, s32 *, 0) = arg2;
         M2C_FIELD(p, f32 *, 0xC) = farg0;
         M2C_FIELD(p, f32 *, 0x10) = z;
         M2C_FIELD(p, f32 *, 0x14) = z;
         M2C_FIELD(p, s32 *, 0x18) = 0;
         M2C_FIELD(p, s32 *, 8) = 0;
-        q = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, arg1);
+        q = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, idx);
         if (q != NULL) {
             M2C_FIELD(p, s32 *, 8) = M2C_FIELD(q, s32 *, 0x94);
         }
