@@ -12003,7 +12003,7 @@ void fn_8024DB5C(void *arg0, s32 arg1, s32 arg2) {
     extern const char lbl_803CED70[];
     extern u8 lbl_80412DD4[];
     extern void *lbl_8046E738[];
-    s32 a, b, c;
+    s32 c, b, a;
     s32 p;
     s32 sp8;
     void *q;
@@ -19121,12 +19121,12 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Unk10 sp18;
     BufRange sp10;
     BufRange sp8;
-    void (*cb1)(void *, s32);
-    void (*cb2)(s32, s32);
-    s32 cbarg;
     s32 obj;
     s32 remaining;
     s32 result;
+    s32 cbarg;
+    void (*cb1)(void *, s32);
+    void (*cb2)(s32, s32);
 
     if (M2C_FIELD(arg0, s32 *, 0x2038) == 8) return 1;
     fn_80270314((void *)arg0, M2C_FIELD(arg0, s32 *, 0x2038), arg1, &sp18);
