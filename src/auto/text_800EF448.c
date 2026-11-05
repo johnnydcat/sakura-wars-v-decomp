@@ -11213,7 +11213,9 @@ extern "C" void *fn_80110400(void *arg0,s32 arg1) {
 
 #pragma cplusplus reset
 
+#pragma cplusplus reset
 s32 fn_80110E58(s32 arg0, s32 arg1) {
+#pragma cplusplus reset
     M2C_UNK fn_801C8284();
 
     if (arg1 == 0xA) {
