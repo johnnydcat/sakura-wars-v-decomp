@@ -1,5 +1,14 @@
 /* Functions from 0x8006EF18 to 0x8006F894, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event6F450;
+extern s32 lbl_8056EF2C;
+#pragma cplusplus on
+extern "C" void fn_8037D0E8(void *, s32);
+struct Value6F450 {
+ void *str; s32 value, type;
+ ~Value6F450() { if (str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0); }
+};
+#pragma cplusplus reset
 
 #pragma function_align 4
 
@@ -134,10 +143,12 @@ s32 fn_8006F794(u8 **arg0) {
 s32 fn_8006F7E4(s32 *arg0, s32 arg1) {
     void fn_8000ED4C(void *, ...);
     extern u8 lbl_803E7C10[23];
-    struct Bits { u8 type : 3; u8 len : 5; } *p, b;
+    u8 *p;
     s32 i;
-    s32 type;
+    s32 n;
     s32 len;
+    s32 type;
+    u8 v;
 
     if (arg0 == NULL || arg0[0] == 0) {
         fn_8000ED4C(lbl_803E7C10);
@@ -146,19 +157,21 @@ s32 fn_8006F7E4(s32 *arg0, s32 arg1) {
     for (i = 0; i < arg1; i++) {
         arg0[1]++;
         while (1) {
-            p = (struct Bits *) arg0[0];
-            b = *p;
-            type = b.type;
-            len = b.len;
+            p = (u8 *) arg0[0];
+            v = *p;
+            type = (v >> 5) & 7;
+            len = v & 0x1F;
             if (type == 6) {
                 arg0[1] = 0;
                 return 0;
             }
-            if (arg0[1] < len) {
+            n = arg0[1];
+            if (n >= len) {
+                arg0[1] = n - len;
+                arg0[0] = (s32) (p + 1);
+            } else {
                 break;
             }
-            arg0[1] -= len;
-            arg0[0] = (s32) (p + 1);
         }
     }
     return 0;
