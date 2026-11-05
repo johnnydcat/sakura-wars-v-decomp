@@ -1,5 +1,7 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_80572010, lbl_80572014, lbl_80572018;
+extern s32 lbl_803ECECC[3];
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80007508();
 extern "C" M2C_UNK fn_800735AC();
@@ -7244,6 +7246,62 @@ void fn_800B8CB0(void *arg0) {
     }
 }
 
+void fn_800B8D14(void *arg0) {
+    extern const f32 lbl_80571E28;
+    extern const f32 lbl_80571E38;
+    extern const f32 lbl_803B9510[4];
+    extern void *lbl_805709A0;
+    void fn_803A0C68(void *, const f32 *);
+    M2C_UNK fn_80362BB0(void *);
+    M2C_UNK fn_80363004(void *);
+    M2C_UNK fn_80363074(void *);
+    M2C_UNK fn_8035E06C(void *, s32, s32);
+    void fn_8036E890(void *, void *, s32, f32);
+    void fn_8036E7F8(void *, s32, f32);
+    void *obj;
+    void *mgr;
+    u32 color;
+    f32 c[4];
+
+    if (M2C_FIELD(arg0, void **, 0x110) != NULL && (M2C_FIELD(arg0, u32 *, 0x74) >> 24) != 0) {
+        obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), void **, 0x48);
+        fn_800B8394(M2C_FIELD(arg0, void **, 0x110), M2C_FIELD(arg0, s32 *, 0x114));
+        fn_800B83F4(M2C_FIELD(arg0, void **, 0x110), M2C_FIELD(arg0, f32 *, 0x118));
+        color = M2C_FIELD(arg0, u32 *, 0x84);
+        if (color != 0xFFFFFFFF) {
+            c[3] = lbl_80571E38 * (f32)(color >> 24);
+            c[2] = lbl_80571E38 * (f32)((color >> 16) & 0xFF);
+            c[1] = lbl_80571E38 * (f32)((color >> 8) & 0xFF);
+            c[0] = lbl_80571E38 * (f32)(color & 0xFF);
+            M2C_FIELD(obj, s32 *, 0x74) = 1;
+            fn_803A0C68((u8 *)obj + 0x5C, c);
+        }
+        if (M2C_FIELD(arg0, u16 *, 0x128) & 0x2000) {
+            mgr = lbl_805709A0;
+            fn_80363004(mgr);
+            fn_80362BB0(mgr);
+            fn_8035E06C(M2C_FIELD(mgr, void **, 0x120), -1, 0x02000000);
+            fn_80362BB0(mgr);
+            M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u8 *, 0x4C) = 4;
+            if (((s32 (*)(void *))fn_800B7538)(arg0) != 0) {
+                fn_8036E890(obj, (u8 *)arg0 + 0x14, 0, lbl_80571E28);
+            } else {
+                fn_8036E7F8(obj, 0, lbl_80571E28);
+            }
+            fn_80363074(mgr);
+        } else if (((s32 (*)(void *))fn_800B7538)(arg0) != 0) {
+            fn_8036E890(obj, (u8 *)arg0 + 0x14, 1, lbl_80571E28);
+        } else {
+            fn_8036E7F8(obj, 1, lbl_80571E28);
+        }
+        ((void (*)(void *))fn_800B7530)(arg0);
+        if (color != 0xFFFFFFFF) {
+            M2C_FIELD(obj, s32 *, 0x74) = 1;
+            fn_803A0C68((u8 *)obj + 0x5C, lbl_803B9510);
+        }
+    }
+}
+
 void fn_800B8F0C(void *arg0, void *arg1, s32 arg2) {
     void fn_8039759C(void *, s32);
     s32 temp_r3;
@@ -14379,6 +14437,41 @@ void fn_800D3F40(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x58) = 5;
     }
     fn_800D3C6C(arg0, 0);
+}
+
+void fn_800D3F94(void *arg0) {
+extern const char lbl_803B9FB0[],lbl_803B9FD4[];
+u32 i;
+s32 off;
+u8 *p;
+void *child;
+fn_8001B480(M2C_FIELD(arg0,s32 *,0x6C),10,1,5);
+i=0;off=0;
+do {
+if(i==M2C_FIELD(arg0,u32 *,0x54))
+fn_800D8C1C(M2C_FIELD((u8*)arg0+off+(M2C_FIELD(arg0,s32 *,0x58)<<5),void **,0x90),lbl_803B9FB0,1,-1,5);
+else
+fn_800D8C1C(M2C_FIELD((u8*)arg0+off+(M2C_FIELD(arg0,s32 *,0x58)<<5),void **,0x90),lbl_803B9FB0,1,-1,11);
+i++;off+=4;
+}while(i<8);
+p=(u8*)arg0;i=0;
+do {
+if(i==M2C_FIELD(arg0,u32 *,0x54)) {
+fn_8001B480(M2C_FIELD((s32*)arg0+M2C_FIELD(arg0,u32 *,0x54),s32 *,0x70),12,1,5);
+fn_8001B480(M2C_FIELD((s32*)arg0+M2C_FIELD(arg0,u32 *,0x54),s32 *,0x70),13,1,5);
+} else {
+fn_8001B480(M2C_FIELD(p,s32 *,0x70),12,1,11);
+fn_8001B480(M2C_FIELD(p,s32 *,0x70),13,1,11);
+}
+i++;p+=4;
+}while(i<8);
+fn_8001B480(M2C_FIELD(arg0,s32 *,0x6C),14,1,10);
+fn_8001B480(M2C_FIELD(arg0,s32 *,0x6C),10,0,5);
+fn_8001B480(M2C_FIELD(arg0,s32 *,0x6C),19,0,5);
+fn_800D8C1C(M2C_FIELD((s32*)arg0+M2C_FIELD(arg0,s32 *,0x5C),void **,0x450),lbl_803B9FD4,1,-1,5);
+M2C_FIELD(arg0,s32 *,0x5C)=(M2C_FIELD(arg0,s32 *,0x5C)+1)%2;
+child=M2C_FIELD((s32*)arg0+M2C_FIELD(arg0,s32 *,0x5C),void **,0x450);
+((void (*)(void *,s32))M2C_FIELD(M2C_FIELD(child,void **,4),void **,0x20))(child,-1);
 }
 
 void fn_800D4190(void) {
