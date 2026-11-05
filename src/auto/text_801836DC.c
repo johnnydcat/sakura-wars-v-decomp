@@ -3889,7 +3889,7 @@ void fn_801912AC(void *arg0) {
     void fn_8019EE44(void *);
     void fn_801C12AC(void *);
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    M2C_UNK fn_801C0CC0();
+    ActorUpdateReturn fn_801C0CC0();
     void fn_801A5B18(void *, s32, s32, s32, s32, f32);
     void fn_801C04AC(void *, s32, s32);
     M2C_UNK fn_801BFC14(s32);
