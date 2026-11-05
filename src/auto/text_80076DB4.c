@@ -40,7 +40,7 @@ typedef struct {
 
 void *fn_80076DB4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     M2C_UNK fn_800177E8();
-    M2C_UNK fn_8007711C(void *, s32);
+    void fn_8007711C(void *, s32);
     f32 fn_8007738C();
     extern M2C_UNK lbl_803E8588[14];
     extern const f32 lbl_80571890;
@@ -293,10 +293,10 @@ s32 fn_8007816C(s32 arg0) {
 void *fn_8007823C(void *arg0,s32 arg1,u32 arg2,u32 arg3) {
 s32 fn_80078364(void *,u16 *,s32,u32,u32);
 u16 key;
-s32 low,high,mid;
-u8 *table,*entries;
 u32 count,offset;
-u16 value;
+u8 *table,*entries;
+s32 mid,high,low;
+u32 value;
 if(lbl_8056FE00==NULL || M2C_FIELD(lbl_8056FE00,u32 *,0)!=0x4D475254) return NULL;
 if(!fn_80078364(arg0,&key,arg1,arg2,arg3)) return NULL;
 low=0;
@@ -308,10 +308,10 @@ high=Swap32_8007823C(count)-1;
 while(low<=high) {
 mid=(low+high)/2;
 value=M2C_FIELD(entries,u16 *,mid*8);
-value=(value>>8)|(value<<8);
-if(key==value) return entries+mid*8;
-if(value<key) low=mid+1;
-if(value>=key) high=mid-1;
+value=((s32)value>>8)|(value<<8);
+if(key==(u16)value) return entries+mid*8;
+if((u16)value<key) low=mid+1;
+if((u16)value>=key) high=mid-1;
 }
 return NULL;
 }
