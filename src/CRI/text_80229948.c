@@ -9071,7 +9071,8 @@ if(M2C_FIELD(arg0,s8*,4)==0) {message=lbl_803CDF90+0x33;fn_80249918(sp8,64,lbl_8
 if((u32)arg1>3) {if(M2C_FIELD(arg0,void(**)(s32,s32),0x28))M2C_FIELD(arg0,void(**)(s32,s32),0x28)(M2C_FIELD(arg0,s32*,0x2C),-3);}
 else {
 size=M2C_FIELD(arg2,s32*,4);
-if(size>0 && (data=M2C_FIELD(arg2,u8**,0))!=0) {
+if(size<=0 || (data=M2C_FIELD(arg2,u8**,0))==0) return;
+{
 slot=(u8*)arg0+arg1*4;head=M2C_FIELD(slot,void**,0x18);
 if((s32)M2C_FIELD(arg0,u8*,5)==1 && head && data+size==M2C_FIELD(head,u8**,8)) {
 M2C_FIELD(head,u8**,8)=data;M2C_FIELD(head,s32*,12)+=M2C_FIELD(arg2,s32*,4);return;
@@ -14121,7 +14122,6 @@ s32 fn_80256B2C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  register s32 width=arg1[1]; s32 shift=arg1[2];
  s16 entry;
  u32 extra;
- s32 remain;
  result=0;
  if(bits>21) value|=next>>(53-bits);
  if(((u32)value>>7)==0) entry=lbl_804728A0[value];
@@ -14136,14 +14136,14 @@ s32 fn_80256B2C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  if(value==0) *arg2=*arg3;
  else {
  if(width!=0) {
- remain=32-width;
+ s32 remain=32-width;
  if(bits>=remain) {
  bits-=remain;
- if(bits!=0) {word|=next>>(width-bits);remain=word>>remain;word=next<<bits;}
- else {remain=word>>remain;word=next;}
+ if(bits!=0) {word|=next>>(width-bits);extra=word>>remain;word=next<<bits;}
+ else {extra=word>>remain;word=next;}
  next=*ptr++;
- } else {remain=word>>remain;bits+=width;word<<=width;}
- {s32 adjusted; s32 delta; value<<=width;delta=(arg1[3]-1)-(u32)remain;adjusted=value+delta;if(value>0) adjusted=value-delta;value=adjusted;}
+ } else {extra=word>>remain;bits+=width;word<<=width;}
+ {s32 adjusted; s32 delta; value<<=width;delta=(arg1[3]-1)-extra;value=value>0 ? value-delta : value+delta;}
  }
  value+=*arg3;
  shift=(s32)(value<<shift)>>shift;
