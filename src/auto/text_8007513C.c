@@ -124,29 +124,26 @@ struct VObj80076368 {
 };
 extern "C" M2C_UNK fn_8000D810(void *);
 #pragma cplusplus reset
-void fn_80075484(void *arg0, u32 arg1) {
-    void *outer;
-    void *inner;
-    void *prev;
+void fn_80075480(void) {}
+void fn_80075484(u8 *arg0, u32 arg1) {
+    u8 *group;
+    u8 *cur;
+    u8 *prev;
 
-    outer = M2C_FIELD(arg0, void **, 0x98);
-    while (outer != NULL) {
-        inner = M2C_FIELD(outer, void **, 8);
+    for (group = *(u8 **)(arg0 + 0x98); group != NULL; group = *(u8 **)(group + 0x10)) {
         prev = NULL;
-        while (inner != NULL) {
-            if (M2C_FIELD(inner, u32 *, 4) == arg1) {
+        for (cur = *(u8 **)(group + 8); cur != NULL; cur = *(u8 **)(cur + 0xC)) {
+            if (*(u32 *)(cur + 4) == arg1) {
                 if (prev == NULL) {
-                    M2C_FIELD(outer, void **, 8) = M2C_FIELD(inner, void **, 0xC);
+                    *(u32 *)(group + 8) = *(u32 *)(cur + 0xC);
                 } else {
-                    M2C_FIELD(prev, void **, 0xC) = M2C_FIELD(inner, void **, 0xC);
+                    *(u32 *)(prev + 0xC) = *(u32 *)(cur + 0xC);
                 }
-                fn_80076368(inner, 1);
+                fn_80076368(cur, 1);
                 return;
             }
-            prev = inner;
-            inner = M2C_FIELD(inner, void **, 0xC);
+            prev = cur;
         }
-        outer = M2C_FIELD(outer, void **, 0x10);
     }
 }
 
