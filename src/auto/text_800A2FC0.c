@@ -4645,7 +4645,7 @@ s32 fn_800B065C(void *arg0) {
 
 M2C_UNK fn_800B071C(void *arg0, s32 arg1) {
 void *fn_800B09F4(void*,u32);
-u32 count,i,x;
+u32 i,count,x,n;
 u32 *base;
 u32 *entry;
 s8 *p;
@@ -4656,17 +4656,17 @@ if(arg1 && M2C_FIELD(arg1,u32*,0)==0x47545041){
 flags=M2C_FIELD(arg1,u16*,0xC);
 if((((s32)flags>>8)|(flags<<8))&0x100){
 x=M2C_FIELD(arg1,u32*,8);
-M2C_FIELD(arg0,s32*,4)=arg1+((((x >> 8) & 0xFF00) | (x >> 24)) | (((x << 8) & 0xFF0000) | (x << 24)));
+M2C_FIELD(arg0,s32*,4)=arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
 } else {
 x=M2C_FIELD(arg1,u32*,8);
-M2C_FIELD(arg0,s32*,4)=arg1+((((x >> 8) & 0xFF00) | (x >> 24)) | (((x << 8) & 0xFF0000) | (x << 24)));
+M2C_FIELD(arg0,s32*,4)=arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
 x=M2C_FIELD(M2C_FIELD(arg0,void**,4),u32*,0);
-count=(((x >> 8) & 0xFF00) | (x >> 24)) | (((x << 8) & 0xFF0000) | (x << 24));
-for(i=0;i<count;i++){
+count=(x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
+for(i=0,n=count;n>0;n--,i++){
 base=M2C_FIELD(arg0,u32**,4);
 entry=base+i;
 x=entry[1];
-entry[1]=(u32)base+((((x >> 8) & 0xFF00) | (x >> 24)) | (((x << 8) & 0xFF0000) | (x << 24)));
+entry[1]=(u32)base+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
 }
 flags=M2C_FIELD(arg1,u16*,0xE);
 if((((s32)flags>>8)|(flags<<8))&1){
@@ -11723,7 +11723,7 @@ extern "C" void *fn_800C52C8(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
-void fn_800C5698(void *arg0) {
+extern "C" void fn_800C5698(void *arg0) {
 void fn_800C59B0(void *);
 s32 fn_8001B7A4(s32,s32);
 s32 fn_8001B764(s32,s32);
