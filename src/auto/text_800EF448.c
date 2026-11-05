@@ -2525,6 +2525,8 @@ void fn_800F35AC(void *arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus reset
+
 void fn_800F3778(void *arg0, u32 arg1, s32 arg2) {
 s32 fn_8019F8C0(s32);
 extern u8 lbl_803BC2D0[];
