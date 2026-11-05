@@ -145,6 +145,21 @@ struct DelObj10 {
     u8 pad[0x10];
     virtual ~DelObj10();
 };
+struct VObj10 {
+    u8 pad[0x10];
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+};
 struct VEntry {
     u8 pad[4];
     virtual void v00();
@@ -7218,6 +7233,30 @@ extern "C" M2C_UNK fn_800C3548(void *arg0) {
     M2C_FIELD(arg0, void **, 0x78) = (u8 *) arg0 + 0x28;
     fn_800C4360(arg0, 1);
 }
+
+#pragma use_lmw_stmw on
+s32 fn_800C3A38(s32 arg0, void *arg1, u32 arg2) {
+M2C_UNK fn_800C3C08(s32,s32,s32);
+extern const char lbl_803B9898[];
+void *p, *q, *t;
+u32 i, idx;
+s32 entry;
+if(arg2>=M2C_FIELD(M2C_FIELD(arg1,void**,0x14),u32*,0x18)) p=NULL;
+else p=M2C_FIELD(arg1,void***,0x1C)[arg2];
+fn_80379D08(lbl_803B9898+0xF5,M2C_FIELD(M2C_FIELD(p,void**,0x14),s32*,0x10),lbl_803B9898);
+for(i=0;i<M2C_FIELD(M2C_FIELD(p,void**,0x14),u32*,0x14);i++) {
+if(i>=M2C_FIELD(M2C_FIELD(p,void**,0x14),u32*,0x14)) q=NULL;
+else q=M2C_FIELD(p,void***,0x18)[i];
+t=M2C_FIELD(q,void**,0x14);
+idx=M2C_FIELD(t,u32*,0x10);
+if(idx>=M2C_FIELD(M2C_FIELD(arg1,void**,0x14),u32*,0x10)) entry=0;
+else entry=M2C_FIELD(arg1,s32**,0x18)[idx];
+fn_800C3C08(arg0,entry,M2C_FIELD(t,s32*,0x14));
+}
+return 1;
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus reset
 
 void fn_800C4170(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
