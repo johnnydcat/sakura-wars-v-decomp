@@ -10771,6 +10771,7 @@ s32 fn_801101E0(s32 arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
     void **p;
     s32 found;
+    s32 unset;
     u32 count;
     u32 i;
     void *obj;
@@ -10790,9 +10791,12 @@ s32 fn_801101E0(s32 arg0, s32 arg1) {
         p = (void **) ((u8 *) lbl_8056FFBC + 0x228);
         for (i = 0; i < count; i++) {
             obj = p[i];
-            if (M2C_FIELD(obj, u32 *, 0x454) == 1 && !fn_801CC084(M2C_FIELD(obj, s32 *, 0x94))) {
-                found = 1;
-                break;
+            if (M2C_FIELD(obj, u32 *, 0x454) == 1) {
+                unset = fn_801CC084(M2C_FIELD(obj, s32 *, 0x94)) == 0;
+                if (unset) {
+                    found = 1;
+                    break;
+                }
             }
         }
         if (found == 0) {
