@@ -2385,6 +2385,66 @@ s32 TRKTargetInterrupt(s32 *arg0) {
     return var_r31;
 }
 
+s32 fn_802298A0(s32);
+static inline s32 *fn_802298A0p(s32 arg0) {
+    return (s32 *) (u32) fn_802298A0(arg0);
+}
+
+s32 fn_80228D9C(s32 arg0) {
+    s32 fn_802298A0(s32);
+    void fn_802298A8(s32 *, s32 *);
+    extern u8 gTRKCPUState[1072];
+    s32 reply[0x100];
+    s32 header[0x10];
+    s32 value;
+    s32 threadCount;
+    s32 threadIndex;
+    s32 size2;
+    s32 size;
+    s32 i;
+    s32 err;
+    u32 *state;
+
+    fn_8022502C(header, 0, 0x40);
+    state = (u32 *) gTRKCPUState;
+    header[0] = 0x4e8;
+    *(u8 *) &header[1] = 0x90;
+    header[2] = state[0x20];
+    fn_802298A8(&threadCount, &threadIndex);
+    header[5] = threadCount;
+    header[6] = *(s32 *) (u32) fn_802298A0(0xe4);
+    size = 4;
+    fn_802282E8(&value, state[0x20], &size, 0, 1);
+    header[3] = value;
+    header[4] = (u16) state[0xbe];
+    err = fn_80226C50(arg0, header, 0x40);
+    if (err == 0) {
+        for (i = 0; i < 0x20; i++) {
+            fn_80226A8C((TRKBufferBody *) arg0, *state);
+            state++;
+        }
+        state = (u32 *) gTRKCPUState;
+        fn_80226A8C((TRKBufferBody *) arg0, state[0x20]);
+        fn_80226A8C((TRKBufferBody *) arg0, state[0x21]);
+        fn_80226A8C((TRKBufferBody *) arg0, state[0x22]);
+        fn_80226A8C((TRKBufferBody *) arg0, state[0x23]);
+        err = fn_80226A8C((TRKBufferBody *) arg0, state[0x24]);
+    }
+    if (err == 0) {
+        fn_80226A8C((TRKBufferBody *) arg0, *(s32 *) (u32) fn_802298A0(0xd4));
+        fn_80226A8C((TRKBufferBody *) arg0, *(s32 *) (u32) fn_802298A0(0xd8));
+        fn_80226A8C((TRKBufferBody *) arg0, *(s32 *) (u32) fn_802298A0(0xdc));
+        fn_80226A8C((TRKBufferBody *) arg0, *(s32 *) (u32) fn_802298A0(0xe0));
+        err = fn_80226A8C((TRKBufferBody *) arg0, *(s32 *) (u32) fn_802298A0(0xe4));
+    }
+    if (err == 0) {
+        size2 = 0x400;
+        err = fn_802282E8(reply, M2C_FIELD(gTRKCPUState, s32 *, 0x80) & ~0x3FF, &size2, 0, 1);
+        fn_80226958((TRKBufferBody *) arg0, (const u8 *) reply, 0x400);
+    }
+    return err;
+}
+
 void fn_80228F9C(s32 arg0) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80226C50(s32, s32 *, M2C_UNK);
