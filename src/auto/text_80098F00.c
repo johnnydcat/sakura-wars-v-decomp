@@ -1173,6 +1173,8 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
     arg0->unkC = arg2;
 }
 
+#pragma push
+#pragma inline_depth(8)
 M2C_UNK fn_8009AFF8(void **arg0,s32 value) {
 Variant *arg1=(Variant *)value;
 M2C_UNK fn_803AC664(void **,const char *,...);
@@ -1185,6 +1187,7 @@ case 2: fn_803AC664(arg0,lbl_803B8A98+6,VariantFormatString(arg1)); break;
 default: {StrRef_release(arg0);StrRef_init(arg0,lbl_803B8A98+11);}
 }
 }
+#pragma pop
 
 void fn_8009B748(Variant *arg0,void *arg1,s32 arg2,s32 arg3) {
 s32 fn_8009BB84(void*,s32,s32);
