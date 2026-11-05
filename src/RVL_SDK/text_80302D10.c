@@ -2027,6 +2027,8 @@ s32 fn_8030D710(s32 chan, s32 *buf, s32 len, s32 type)
     return 1;
 }
 
+#pragma push
+#pragma scheduling off
 s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     extern u8 Ecb_804E6320[];
     s32 OSDisableInterrupts();
@@ -2626,14 +2628,14 @@ s32 fn_803119E0(void) {
     extern u8 lbl_805705E9;
     extern u8 lbl_804222A0[];
     extern u8 lbl_804222B8[];
-    u32 same;
-    u32 aStart;
-    u32 bStart;
-    u32 aEnd;
-    u32 bEnd;
-    s32 d1;
-    s32 d2;
     s32 overlap;
+    s32 d2;
+    s32 d1;
+    u32 bEnd;
+    u32 aEnd;
+    u32 bStart;
+    u32 aStart;
+    u32 same;
 
     same = 0;
     if (lbl_805705E8 == 0 || lbl_805705E9 == 0) {
