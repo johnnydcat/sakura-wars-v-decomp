@@ -28842,6 +28842,7 @@ M2C_UNK fn_80135548(void *arg0) {
     return (M2C_UNK) arg0;
 }
 
+#pragma global_optimizer off
 s32 fn_8013560C(void *arg0, void *arg1) {
 extern M2C_UNK lbl_8056FF88;
 extern u8 lbl_803BF320[];
@@ -28927,6 +28928,7 @@ s32 flag;
     fn_8000ECA8(&lbl_803BF320, temp_r29_2, fn_801CE0D8(temp_r29_2), M2C_FIELD(arg0, s32 *, 0x6C));
     return 1;
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80135548(void *);
