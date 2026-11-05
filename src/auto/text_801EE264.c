@@ -358,6 +358,36 @@ u32 fn_801EEF38(s32 arg0) {
     return t2.i.lo;
 }
 
+s32 fn_801EEF90(void *arg0, void **arg1) {
+typedef union { u64 v; struct { s32 hi; u32 lo; } i; } Word;
+u64 fn_801EFA84(void *, void **);
+M2C_UNK fn_8037D0E8(void *, s32);
+u64 fn_803ADAB8(u64 *, void *);
+extern u8 lbl_803C6B18[];
+extern void *lbl_8056FC10;
+Word x, t1, t2;
+void *ref;
+void *p = *arg1;
+s32 key;
+key=(s32)(lbl_803C6B18+265);
+if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return M2C_FIELD(arg0,s32*,84);
+key=(s32)(lbl_803C6B18+275);
+if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return M2C_FIELD(arg0,s32*,88);
+key=(s32)(lbl_803C6B18+286);
+if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return M2C_FIELD(arg0,s32*,92);
+key=(s32)(lbl_803C6B18+299);
+if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return M2C_FIELD(arg0,s32*,96);
+if (!M2C_FIELD(arg0,void**,0x40)) return 0;
+if(p) M2C_FIELD(p,s32*,8) += 1;
+ref=p;
+t1.v=fn_801EFA84(arg0,&ref);
+x=t1;
+p=ref;
+if(p && (M2C_FIELD(p,s32*,8)-=1)==0) fn_8037D0E8(p,0);
+t2.v=fn_803ADAB8(&x.v,lbl_803C6B18+0x96);
+return M2C_FIELD(arg0,u8**,0x40)[t2.i.lo];
+}
+
 u8 fn_801EF138(void *arg0, s32 arg1) {
     u8 *p;
 
@@ -2595,14 +2625,16 @@ type=M2C_FIELD(arg0,s32*,0x24);
 if(type==0) value=M2C_FIELD(arg0,s32*,0x14);
 else if(type==1) value=(s32)M2C_FIELD(arg0,f32*,0x14);
 else value=0;
-if ((u32)value<=2 || value==6) {
+switch(value) { case 0: case 1: case 2: case 6:
 if(type==0) value=M2C_FIELD(arg0,s32*,0x14);
 else if(type==1) value=(s32)M2C_FIELD(arg0,f32*,0x14);
 else value=0;
 fn_801E0DE8(p,value); fn_801E1258(p,0);
-} else if(value==3) fn_801E1258(p,1);
-else if(value==4) fn_801E0EC4(p,1);
-else if(value==5) fn_801E0EC4(p,0);
+break;
+case 3: fn_801E1258(p,1); break;
+case 4: fn_801E0EC4(p,1); break;
+case 5: fn_801E0EC4(p,0); break;
+}
 v.obj=NULL; v.value.i=0; v.type=0;
 M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&v);
