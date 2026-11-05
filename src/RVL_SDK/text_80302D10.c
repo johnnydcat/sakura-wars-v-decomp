@@ -2900,22 +2900,24 @@ char *messages=lbl_804210D0;
 DVDAsyncRequest *block;
 s32 result,index,next;
 DVDAsyncRequest *entry;
+u8 *requests;
 if(!arg1||!arg2) {OSReport(messages+0x560,messages+0x544);return 0;}
 if(arg1&31) {OSReport(messages+0x584,messages+0x544);return 0;}
 if(arg2&31) {OSReport(messages+0x5AC,messages+0x544);return 0;}
 index=lbl_80570560;
 lbl_80570558=1;
-entry=(DVDAsyncRequest*)((u8*)lbl_804E6160+(index<<5));
+requests=(u8*)lbl_804E6160;
+entry=(DVDAsyncRequest*)(requests+(index<<5));
 if((u32)(entry->busy!=0)==1) {OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
-*(s32*)((u8*)lbl_804E6160+(index<<5))=arg3;
+*(s32*)(requests+(index<<5))=arg3;
 entry->active=1;entry->busy=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
-next=lbl_8057055C+1;lbl_8057055C=next;
-if(next>=4) {next=0;lbl_8057055C=0;}
-lbl_80570574[next<<5]=0x92;
+lbl_8057055C++;
+if(lbl_8057055C>=4) lbl_8057055C=0;
+lbl_80570574[lbl_8057055C<<5]=0x92;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=arg0;
 lbl_804E6220[2]=arg1;lbl_804E6220[4]=arg2;
 lbl_804E6220[0]=(u32)(lbl_80570574+(lbl_8057055C<<5));
@@ -7039,7 +7041,7 @@ void fn_80314CB0(s32 fmt, s32 wd, s32 ht, s32 *rowTiles, s32 *colTiles, s32 *cmp
 }
 
 M2C_UNK memset(void*,s32,s32);
-M2C_UNK fn_80314D70(void *obj,s32 image,s32 width,s32 height,s32 format,s32 wrapS,s32 wrapT,s32 mipmap){
+void fn_80314D70(void *obj,s32 image,s32 width,s32 height,s32 format,s32 wrapS,s32 wrapT,s32 mipmap){
  extern const f32 lbl_80575430;
  u32 *w=obj;u8 *b=obj;u32 level; s32 x,y;
  memset(obj,0,32);
@@ -7070,7 +7072,7 @@ M2C_UNK fn_80314D70(void *obj,s32 image,s32 width,s32 height,s32 format,s32 wrap
 }
 
 M2C_UNK fn_80314F80(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    M2C_UNK fn_80314D70(void *, s32, s32, s32, s32, s32, s32, s32);
+    void fn_80314D70(void *, s32, s32, s32, s32, s32, s32, s32);
 
     fn_80314D70(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
     M2C_FIELD(arg0, s32 *, 0x18) = arg8;
