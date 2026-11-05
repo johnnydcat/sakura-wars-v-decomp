@@ -18,14 +18,13 @@ s32 result;
 u32 b=arg1[2], a=arg1[1];
 u32 size;
 u32 end;
-u32 offset, hi, lo;
+u32 offset;
 s32 *p;
-hi=(a>>24)|((a>>8)&0xff00); lo=(a<<24)|((a<<8)&0xff0000);
-size=hi|lo;
+size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
-offset=(offset&0xffff00ff)|((b>>8)&0xff00);
-offset=(offset&0xffffff00)|(b>>24);
+offset=((b>>8)&0xff00)|(offset&0xffff00ff);
+offset=(b>>24)|(offset&0xffffff00);
 p=(s32*)((u8*)arg1+offset);
 end=size+(u32)p;
 
@@ -1180,6 +1179,43 @@ s32 fn_800A51CC(Obj638 *arg0, s32 arg1) {
     fn_80098F10(arg0->unk628, arg0, arg0->unk18);
     fn_80098FDC(arg0->unk630, arg0, arg0->unk18);
     return 1;
+}
+
+void fn_800A5464(void *arg0,void *arg1,u32 arg2,s32 arg3) {
+s32 fn_800A6B18(void);
+void fn_800A55D0(void *,void *,s32);
+M2C_UNK fn_8009AE54(void *,Elem14 *);
+M2C_UNK fn_8000ED4C(char *,...);
+if(arg2<=4U) goto normal;
+switch((s32)arg2) {
+normal:
+fn_800A3228(arg0,fn_800A6B18(),arg2,arg3); return;
+case 5:
+if(arg3<0 || arg3>=fn_800A31C0(fn_800A6B18(),5)) {
+fn_8000ED4C((char *)lbl_803B8C60+0x18B,arg3);
+M2C_FIELD(arg0,s32 *,4)=0;
+M2C_FIELD(arg0,s32 *,0)=0;
+M2C_FIELD(arg0,s32 *,16)=0; return;
+}
+{
+Elem14 *p=(Elem14 *)(M2C_FIELD(arg1,u8 **,0x658)+arg3*20);
+M2C_FIELD(arg0,s32 *,4)=0;
+fn_8009AE54(arg0,p);
+} return;
+case 6:
+if(arg3<0 || arg3>=fn_800A31C0(fn_800A6B18(),6)) {
+fn_8000ED4C((char *)lbl_803B8C60+0x1A0,arg3);
+M2C_FIELD(arg0,s32 *,4)=0;
+M2C_FIELD(arg0,s32 *,0)=0;
+M2C_FIELD(arg0,s32 *,16)=0; return;
+}
+fn_800A55D0(arg0,M2C_FIELD(arg1,void **,0x650),arg3); return;
+default:
+fn_8000ED4C((char *)lbl_803B8C60+0x19);
+M2C_FIELD(arg0,s32 *,4)=0;
+M2C_FIELD(arg0,s32 *,0)=0;
+M2C_FIELD(arg0,s32 *,16)=0; return;
+}
 }
 
 void fn_800A55D0(void *arg0, void *arg1, s32 arg2) {
