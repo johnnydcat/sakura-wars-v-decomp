@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_803D27E8[];
+void fn_80289840(s32, s32, void *, void *);
 typedef struct CriHeaderState {
  u8 pad[0x349];
  u8 ready;
