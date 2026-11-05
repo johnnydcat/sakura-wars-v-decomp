@@ -14314,6 +14314,21 @@ void fn_80118AEC(void *arg0) {
     }
 }
 
+void fn_80118FF8(void *arg0, s32 arg1) {
+ M2C_UNK fn_801B2D98(s32,s32,s32);
+ s32 obj=M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x46C);
+ switch(arg1) {
+case 4006: fn_801B2D98(obj,57,0); fn_801B2D98(obj,59,0); break;
+case 4007: fn_801B2D98(obj,53,0); fn_801B2D98(obj,55,0); break;
+case 4008: fn_801B2D98(obj,49,0); fn_801B2D98(obj,51,0); break;
+case 4009: fn_801B2D98(obj,45,0); fn_801B2D98(obj,47,0); break;
+case 4010: fn_801B2D98(obj,41,0); fn_801B2D98(obj,43,0); break;
+case 4011: fn_801B2D98(obj,69,0); fn_801B2D98(obj,71,0); break;
+case 4012: fn_801B2D98(obj,65,0); fn_801B2D98(obj,67,0); break;
+case 4013: fn_801B2D98(obj,61,0); fn_801B2D98(obj,63,0); break;
+ }
+}
+
 s32 fn_80119164(void *arg0, s32 arg1) {
     s32 fn_801C8110(void *, s32);
     s32 count;
