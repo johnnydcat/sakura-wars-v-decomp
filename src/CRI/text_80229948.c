@@ -822,9 +822,10 @@ void *fn_8022B1B4(void) {
     M2C_UNK fn_80237FF8(s32);
     void fn_8022E908(s32,s32);
     s32 i;
+    u8 *scan;
     u8 *p = 0;
-    for (i=0;i<16;i++) {
-        if (*(s8 *)(lbl_8044E4F8+i*0x34)==0) {
+    for (i=0,scan=lbl_8044E4F8;i<16;i++,scan+=0x34) {
+        if (*(s8 *)scan==0) {
             p=lbl_8044E4F8+i*0x34;
             break;
         }
@@ -11233,8 +11234,8 @@ void fn_802747E8(u8 *arg0) {
 
 void fn_8027488C(void *arg0) {
     u8 *var_r5;
-    u8 *temp_r8;
     s64 time;
+    u8 *temp_r8;
 
     var_r5 = M2C_FIELD(arg0, u8 **, 0x2670);
     if (var_r5 == NULL) {
