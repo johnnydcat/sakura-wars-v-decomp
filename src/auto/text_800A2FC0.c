@@ -9215,6 +9215,30 @@ s32 fn_800DA240(void) {
     return M2C_FIELD(lbl_8056FED0, s32 *, 0x5C);
 }
 
+void fn_800DAF28(void *arg0) {
+M2C_UNK fn_800DB2A4(void *);
+extern f32 lbl_805720A0;
+s32 state=M2C_FIELD(arg0,s32 *,0x4C);
+s32 next;
+switch(state) {
+case 0:
+M2C_FIELD(arg0,s32 *,0x68)=3;
+fn_800DB2A4(arg0);
+next=M2C_FIELD(arg0,s32 *,0x4C)+1;
+M2C_FIELD(arg0,f32 *,0x44)=lbl_805720A0;
+M2C_FIELD(arg0,s32 *,0x4C)=next;
+break;
+case 1:
+M2C_FIELD(arg0,f32 *,0x44)=lbl_805720A0;
+M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)&0xDFFFFFFF)|0x80000000;
+M2C_FIELD(arg0,s32 *,0x4C)=state+1;
+break;
+case 2:
+M2C_FIELD(arg0,u32 *,4)|=0x08000000;
+break;
+}
+}
+
 M2C_UNK fn_800DAFC4(void *arg0) {
 void *fn_8001787C(s32);
 void *fn_800CF5F4(void *, void *, s32);
