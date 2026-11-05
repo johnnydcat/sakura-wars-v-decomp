@@ -1135,6 +1135,45 @@ static inline s32 TRKAppendBufferInline(TRKBufferBody *buffer, const void *data,
     return err;
 }
 
+static inline s32 TRKReadBufferInline(TRKBufferBody *buffer, void *data, u32 length) {
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
+    s32 err = 0;
+    u32 left;
+
+    if (length == 0) {
+        return 0;
+    }
+    left = buffer->length - buffer->position;
+    if (length > left) {
+        err = 0x302;
+        length = left;
+    }
+    fn_80224EF0(data, buffer->data + buffer->position, length);
+    buffer->position += length;
+    return err;
+}
+
+static inline s32 TRKReadBuffer1_ui32Inline(TRKBufferBody *buffer, u32 *data) {
+    extern s32 lbl_805700B8;
+    u32 swapped;
+    u8 *p;
+    s32 err;
+
+    if (lbl_805700B8 != 0) {
+        p = (u8 *) data;
+    } else {
+        p = (u8 *) &swapped;
+    }
+    err = TRKReadBufferInline(buffer, p, 4);
+    if (lbl_805700B8 == 0 && err == 0) {
+        ((u8 *) data)[0] = p[3];
+        ((u8 *) data)[1] = p[2];
+        ((u8 *) data)[2] = p[1];
+        ((u8 *) data)[3] = p[0];
+    }
+    return err;
+}
+
 s32 fn_802269FC(TRKBufferBody *buffer, void *arg1, u32 arg2) {
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
     s32 err;
@@ -1254,6 +1293,48 @@ s32 fn_80226E84(void *arg0, u8 *arg1, s32 arg2) {
     }
     return err;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80226F1C(TRKBufferBody *buffer, u8 *data, s32 count) {
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
+    extern s32 lbl_805700B8;
+    u8 swapped[4];
+    s32 err;
+    s32 i;
+    u8 *p;
+    u32 size;
+    u32 left;
+
+    i = 0;
+    err = 0;
+    while (err == 0 && i < count) {
+        if (lbl_805700B8 != 0) {
+            p = data;
+        } else {
+            p = swapped;
+        }
+        size = 4;
+        err = 0;
+        left = buffer->length - buffer->position;
+        if (left < 4) {
+            err = 0x302;
+            size = left;
+        }
+        fn_80224EF0(p, buffer->data + buffer->position, size);
+        buffer->position += size;
+        if (lbl_805700B8 == 0 && err == 0) {
+            data[0] = p[3];
+            data[1] = p[2];
+            data[2] = p[1];
+            data[3] = p[0];
+        }
+        data += 4;
+        i++;
+    }
+    return err;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 s32 fn_80227004(void) {
@@ -1511,8 +1592,8 @@ s32 fn_8022811C(void) {
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
-    u8 b;
     s32 msr;
+    u8 b;
 
     msr = fn_80228114();
     while (n != 0) {
