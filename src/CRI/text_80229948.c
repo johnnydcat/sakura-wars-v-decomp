@@ -4528,12 +4528,14 @@ s32 fn_80240CB8(u8 *arg0) {
     void (*cb)(s32, u8 *, s32);
     s32 result;
     u8 *p;
+    s32 *base;
 
+    base = lbl_8045AB98;
     if (strlen((s8 *) arg0) >= 0x12) {
-        fn_80249940((s32) &lbl_8045AB98[2], 0x12C, (s32) lbl_803CD9D4, arg0, 0x12);
-        cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
+        fn_80249940((s32) (base + 2), 0x12C, (s32) lbl_803CD9D4, arg0, 0x12);
+        cb = (void (*)(s32, u8 *, s32)) base[0];
         if (cb != NULL) {
-            cb(lbl_8045AB98[1], (u8 *) &lbl_8045AB98[2], 0);
+            cb(base[1], (u8 *) (base + 2), 0);
         }
     }
     p = arg0;
