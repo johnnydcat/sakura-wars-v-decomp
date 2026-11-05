@@ -8155,19 +8155,24 @@ void fn_800292A4(void *arg0,s32 arg1) {
  M2C_UNK fn_8039E2A8(s32,s32,void *);
  u32 x=*M2C_FIELD(arg0,u32**,0x2C);
  s32 type=ABDA_SWAP32(x);
- if(type==0) {
+ switch(type) {
+ case 0:
  fn_800293D0(arg0);
  fn_8039E338(arg1,arg1,(s32)arg0+0x30);
  fn_8039E2A8(arg1,arg1,(u8*)arg0+0x40);
- } else if(type==1) {
+ break;
+ case 1:
  fn_800294B4(arg0);
  fn_8039E338(arg1,arg1,(s32)arg0+0x30);
  fn_8039E2A8(arg1,arg1,(u8*)arg0+0x40);
- } else if(type==2) {
+ break;
+ case 2:
  fn_800295E8(arg0);
  fn_8039E338(arg1,arg1,(s32)arg0+0x30);
  fn_8039E2A8(arg1,arg1,(u8*)arg0+0x40);
- } else if(type==3) fn_8002970C(arg0,arg1);
+ break;
+ case 3: fn_8002970C(arg0,arg1); break;
+ }
 }
 #pragma pop
 
@@ -8637,9 +8642,11 @@ void fn_8002B340(void *arg0, void *arg1) {
     if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
         fn_8039EBA4(mtx);
         p = M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x10);
-        v[14] = v[1] = v[4] = lbl_805710A8;
-        v[11] = lbl_805710AC;
+        v[14] = lbl_805710A8;
         obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s32 *, 0x40);
+        v[1] = lbl_805710A8;
+        v[4] = lbl_805710A8;
+        v[11] = lbl_805710AC;
         switch ((s16) M2C_FIELD(p, s32 *, 0x18)) {
         case 1:
             if (obj != 0) {
