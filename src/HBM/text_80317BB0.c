@@ -921,13 +921,15 @@ extern "C" s32 fn_80318FB0(VLookup *arg0, u32 arg1) {
 
 extern "C" void fn_80319030(VLookup *arg0, s32 arg1) {
     extern u8 lbl_804E7388[720];
+    VTyped **e;
+    VTyped *obj;
     u32 i;
+    void **t;
+    int found;
 
     for (i = 0; i < arg0->count; i++) {
-        VTyped **e = (VTyped **) fn_80331300(&arg0->list, i);
-        VTyped *obj = e[0];
-        void **t;
-        int found;
+        e = (VTyped **) fn_80331300(&arg0->list, i);
+        obj = e[0];
         for (t = obj->getTypeInfo(); t != NULL; t = (void **) *t) {
             if (t == (void **) lbl_804E7388) {
                 found = 1;
@@ -1352,7 +1354,7 @@ void fn_8031A790(void *arg0) {
 void fn_8031A7F0(void) {
     s32 fn_8034B500(void);
     M2C_UNK fn_802C3C90(s32, M2C_UNK, M2C_UNK);
-    extern u8 fn_8031A820[];
+    void fn_8031A820(s32, s32);
 
     fn_802C3C90(fn_8034B500(), 1, (M2C_UNK) fn_8031A820);
 }
