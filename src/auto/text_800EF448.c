@@ -14499,6 +14499,25 @@ void *fn_8011FEEC(void *arg0) {
     return arg0;
 }
 
+s32 fn_8011FF30(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *fn_8001787C(s32);
+void *fn_80120054(); void *fn_8012080C(); void *fn_80121E34(); void *fn_8012233C();
+void *p; s32 flag;
+switch(arg1) {
+case 14:
+flag=fn_801C113C(arg0)==0;
+if(flag) { p=fn_8001787C(0x88); if(p) p=fn_80120054(p,arg0,arg1,arg2,arg3); }
+else { p=fn_8001787C(0xDC); if(p) p=fn_8012080C(p,arg0,arg1,arg2,arg3); }
+return (s32)p;
+case 15:
+flag=fn_801C113C(arg0)==0;
+if(flag) { p=fn_8001787C(0xB0); if(p) p=fn_80121E34(p,arg0,arg1,arg2,arg3); }
+else { p=fn_8001787C(0xA8); if(p) p=fn_8012233C(p,arg0,arg1,arg2,arg3); }
+return (s32)p;
+}
+return 0;
+}
+
 void *fn_80120054(void *arg0) {
     M2C_UNK fn_8018C9F0();
     extern u8 lbl_803FDC20[];
