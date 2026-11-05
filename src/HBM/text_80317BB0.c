@@ -1730,6 +1730,7 @@ s32 fn_8031A190(void *arg0, s32 arg1) {
     }
     return fn_802C3130(M2C_FIELD(arg0, s32 *, 0), arg1, fn_8031A220);
 }
+#pragma pop
 
 void fn_8031A220(s32 arg0, s32 arg1) {
     extern u8 lbl_804E71B0[];
@@ -2875,15 +2876,15 @@ s32 i;
 void *p;
 names=(s32 *)lbl_80423A50+arg1*4;
 
-for(i=0;i<4;i++,names++) {
+for(i=0;i<4;i++) {
 if(i<M2C_FIELD((u8 *)arg0+arg1*24,u8 *,0x1C0)) {
 #pragma cplusplus on
-p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13((void *)*names,1);
+p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13((void *)names[i],1);
 #pragma cplusplus reset
 M2C_FIELD(p,u8 *,0xCF)=(M2C_FIELD(p,u8 *,0xCF)&0xFE)|1;
 } else {
 #pragma cplusplus on
-p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13((void *)*names,1);
+p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13((void *)names[i],1);
 #pragma cplusplus reset
 M2C_FIELD(p,u8 *,0xCF)=M2C_FIELD(p,u8 *,0xCF)&0xFE;
 }
@@ -2898,7 +2899,7 @@ names=M2C_FIELD((u8 *)arg0+i*4,s32 **,0x2F0); fn_80317BF0(names); M2C_FIELD(name
 if(M2C_FIELD(arg0,s32 *,0x7C)<100) M2C_FIELD(arg0,s32 *,0x7C)=0;
 fn_8031A280(M2C_FIELD((u8 *)arg0+arg1*4,s32 **,0x2AC));
 #pragma global_optimizer reset
-#pragma dont_inline reset
+
 }
 
 #pragma dont_inline reset
