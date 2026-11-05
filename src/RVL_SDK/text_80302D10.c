@@ -1,5 +1,10 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+
+typedef struct GXTevOrderRegs {
+    u8 pad[0x150];
+    u32 order;
+} GXTevOrderRegs;
 typedef struct RenderMode80313 { u32 tvMode; u16 fbWidth, efbHeight, xfbHeight, viXOrigin, viYOrigin, viWidth, viHeight; u32 xfbMode; u8 fieldRendering, aa, samplePattern[12][2], vfilter[7]; } RenderMode80313;
 extern s32 DVDInitialized_805704E0, __DVDVersion, __OSInIPL;
 extern u8 __DVDTicketViewBuffer_804E1200[224], __DVDTmdBuffer_804E1300[18944];
@@ -836,7 +841,7 @@ void DVDInit(void) {
     if (magic != 0xE5207C22 && magic != 0x0D15EA5E) FirstTimeInBootrom_805704C0 = 1;
     info = __ErrorInfo;
     memset(info, 0, 0x80);
-    disc = (u8 *)0x80000000;
+    disc = (u8 *)bootInfo_80570528;
     memcpy(info, disc, 4);
     info[4] = disc[6];
     info[5] = disc[7];
@@ -1783,15 +1788,15 @@ void fn_803095D0(u32 arg0) {
     u32 count;
 
     if (arg0 == 0x80) {
-        if (fn_803473A0(work->file, (lbl_8057053C + 1) * 0x80, 0, fn_803094D0, work->block) != 0) {
+        if (fn_803473A0(&work->file[0], (lbl_8057053C + 1) * 0x80, 0, fn_803094D0, work->block) != 0) {
             count = lbl_8057053C + 1;
             if ((u32) -1 == count * 0x80) {
                 if (lbl_8057053C == 0) {
-                    work->bufs[0].index = count % 7;
+                    (&work->bufs[0])->index = count % 7;
                 }
                 DCFlushRange(&work->bufs[0], 0x80);
-                if (fn_80347320(work->file, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
-                    if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
+                if (fn_80347320(&work->file[0], &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
+                    if (fn_80348000(&work->file[0], fn_80309440, work->block) != 0) {
                         cb = lbl_80570540[0];
                         if (cb != NULL) {
                             cb(2, 0);
@@ -2270,7 +2275,6 @@ s32 EXISelect(s32 chan, s32 dev, s32 freq) {
     s32 __EXIProbe(s32);
     void __OSMaskInterrupts(u32);
     u8 *exi;
-    u8 *regs;
     s32 level;
 
     exi = Ecb_804E6320 + (chan << 6);
@@ -2284,9 +2288,8 @@ s32 EXISelect(s32 chan, s32 dev, s32 freq) {
         return 0;
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) |= 4;
-    regs = (u8 *)((u32)(chan * 0x14) + 0xCD000000U);
-    M2C_FIELD(regs, volatile u32 *, 0x6800) =
-        (M2C_FIELD(regs, volatile u32 *, 0x6800) & 0x405) | (freq << 4) | ((1 << dev) << 7);
+    ((volatile u32 *)0xCD006800)[chan * 5] =
+        (((volatile u32 *)0xCD006800)[chan * 5] & 0x405) | (freq << 4) | ((1 << dev) << 7);
     if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
         switch (chan) {
         case 0:
@@ -3662,12 +3665,13 @@ M2C_FIELD(gx,u32 *,8)=value;
 M2C_FIELD(__cpReg,u16 *,2)=value;
 }
 if(((M2C_FIELD(gx,u32 *,8)>>2)&1) && (M2C_FIELD(gx,u32 *,0xC)&1)) {
+void *data=__GXData;
 lbl_805705EC++;
 value=(M2C_FIELD(gx,u32 *,8)&~4)|8;
 M2C_FIELD(gx,u32 *,8)=value;
 M2C_FIELD(__cpReg,u16 *,2)=value;
-value=(M2C_FIELD(__GXData,u32 *,0x10)|1)&~2;
-M2C_FIELD(__GXData,u32 *,0x10)=value;
+value=(M2C_FIELD(data,u32 *,0x10)|1)&~2;
+M2C_FIELD(data,u32 *,0x10)=value;
 M2C_FIELD(__cpReg,u16 *,4)=value;
 lbl_805705F8=1;
 fn_80354340(lbl_805705FC);
@@ -4485,28 +4489,30 @@ void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp8;
     s32 shift;
     u32 *reg;
+    void *gx;
     u32 v;
 
+    gx = __GXData;
     shift = arg2 & 0xF;
-    M2C_FIELD(__GXData, u8 *, 0x250) = 0;
+    M2C_FIELD(gx, u8 *, 0x250) = 0;
     if (arg2 == 0x13) {
         shift = 0xB;
     }
     if ((u32) arg2 <= 3 || arg2 == 0x26) {
-        M2C_FIELD(__GXData, u32 *, 0x24C) = __rlwimi(M2C_FIELD(__GXData, u32 *, 0x24C), 3, 15, 15, 16);
-        reg = (u32 *) ((u8 *) __GXData + 0x24C);
+        M2C_FIELD(gx, u32 *, 0x24C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x24C), 3, 15, 15, 16);
+        reg = (u32 *) ((u8 *) gx + 0x24C);
     } else {
-        M2C_FIELD(__GXData, u32 *, 0x24C) = __rlwimi(M2C_FIELD(__GXData, u32 *, 0x24C), 2, 15, 15, 16);
-        reg = (u32 *) ((u8 *) __GXData + 0x24C);
+        M2C_FIELD(gx, u32 *, 0x24C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x24C), 2, 15, 15, 16);
+        reg = (u32 *) ((u8 *) gx + 0x24C);
     }
-    M2C_FIELD(__GXData, u8 *, 0x250) = (arg2 >> 4) & 1;
+    M2C_FIELD(gx, u8 *, 0x250) = (arg2 >> 4) & 1;
     *reg = __rlwimi(*reg, shift, 0, 28, 28);
     fn_80314CB0(arg2, arg0, arg1, &sp10, &spC, &sp8);
-    M2C_FIELD(__GXData, u32 *, 0x248) = 0;
+    M2C_FIELD(gx, u32 *, 0x248) = 0;
     v = 0;
     v = __rlwimi(v, sp10 * sp8, 0, 22, 31);
     v = __rlwimi(v, 0x4D, 24, 0, 7);
-    M2C_FIELD(__GXData, u32 *, 0x248) = v;
+    M2C_FIELD(gx, u32 *, 0x248) = v;
     *reg = __rlwimi(*reg, arg3, 9, 22, 22);
     *reg = __rlwimi(*reg, shift, 4, 25, 27);
 }
@@ -4959,30 +4965,26 @@ u32 fn_80314B80(u16 width, u16 height, u32 format, u32 mipmap, u32 max_lod) {
         break;
     }
 
-    tileSize = (format == 6 || format == 0x16) ? 64 : 32;
+    if (format == 6 || format == 0x16) {
+        tileSize = 64;
+    } else {
+        tileSize = 32;
+    }
 
     if (mipmap == 1) {
         bufferSize = 0;
         for (level = 0; level < max_lod; level++) {
-            bufferSize += tileSize * (((width + (1 << tileShiftX) - 1) >> tileShiftX) *
-                                      ((height + (1 << tileShiftY) - 1) >> tileShiftY));
+            bufferSize += tileSize * ((width + (1 << tileShiftX) - 1) >> tileShiftX) *
+                          ((height + (1 << tileShiftY) - 1) >> tileShiftY);
             if (width == 1 && height == 1) {
                 break;
             }
-            if (width > 1) {
-                width >>= 1;
-            } else {
-                width = 1;
-            }
-            if (height > 1) {
-                height >>= 1;
-            } else {
-                height = 1;
-            }
+            width = (width > 1) ? (width >> 1) : 1;
+            height = (height > 1) ? (height >> 1) : 1;
         }
     } else {
-        bufferSize = tileSize * (((width + (1 << tileShiftX) - 1) >> tileShiftX) *
-                                 ((height + (1 << tileShiftY) - 1) >> tileShiftY));
+        bufferSize = tileSize * ((width + (1 << tileShiftX) - 1) >> tileShiftX) *
+                     ((height + (1 << tileShiftY) - 1) >> tileShiftY);
     }
     return bufferSize;
 }
