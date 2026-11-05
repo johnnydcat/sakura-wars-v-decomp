@@ -1057,6 +1057,44 @@ extern "C" void fn_801E5770(void *arg0, s32 arg1, s32 arg2) {
     fn_801E9400(arg0, 8, 0);
     M2C_FIELD(arg0, s32 *, 0x500) = 1;
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801EC764(void*,s32);
+#pragma use_lmw_stmw on
+extern "C" void fn_801E5834(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
+u32 type;
+if(M2C_FIELD(arg0,s32*,0xB0)==0) {
+M2C_FIELD(arg0,u32*,0x18)&=0xFF0FFFFF;
+fn_801E9400(arg0,13,1);fn_801E9400(arg0,7,0);fn_801E9400(arg0,11,0);fn_801E9400(arg0,8,0);
+type=arg1/100-1;M2C_FIELD(arg0,u32*,0x468)=type;
+if(type>6) {M2C_FIELD(arg0,s32*,0x500)=-1;return;}
+M2C_FIELD(arg0,s32*,0x478)=arg3;fn_801EC764(arg0,-1);
+if(arg4!=-1) {
+M2C_FIELD(arg0,s32*,0x48C)=arg4;
+M2C_FIELD(arg0,s32*,0x490)=4;
+M2C_FIELD(arg0,s32*,0x494)=arg1;
+M2C_FIELD(arg0,s32*,0x498)=arg2;
+M2C_FIELD(arg0,u32*,0x49C)|=0x82;
+if(arg7) M2C_FIELD(arg0,u32*,0x49C)|=0x400;
+}
+if(arg5!=-1) {
+M2C_FIELD(arg0,s32*,0x4b0)=arg5;
+M2C_FIELD(arg0,s32*,0x4b4)=2;
+M2C_FIELD(arg0,s32*,0x4b8)=arg1;
+M2C_FIELD(arg0,s32*,0x4bc)=0;
+M2C_FIELD(arg0,u32*,0x4E4)|=2;
+}
+if(arg6!=-1) {
+M2C_FIELD(arg0,s32*,0x4d4)=arg6;
+M2C_FIELD(arg0,s32*,0x4d8)=2;
+M2C_FIELD(arg0,s32*,0x4dc)=arg1;
+M2C_FIELD(arg0,s32*,0x4e0)=0;
+M2C_FIELD(arg0,u32*,0x4E4)|=2;
+}
+fn_801E9400(arg0,4,1);fn_801E9400(arg0,25,1);M2C_FIELD(arg0,s32*,0x500)=3;
+}}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus off
 
 void fn_801E59C8(void *arg0) {
