@@ -213,3 +213,65 @@ void fn_8007F210(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+#pragma dont_inline on
+void fn_8007F23C(void *arg0) {
+    typedef union {
+        u64 v;
+        struct { s32 hi; s32 lo; } i;
+    } Word;
+    typedef struct { s32 hi; s32 lo; } Pair;
+    u64 fn_803AD394(Word *);
+    u64 fn_803AD5E0(Pair *, s32);
+    u64 fn_803AD7F8(Word *);
+    void fn_8009429C(void *, s32 *);
+    Pair src;
+    Word x;
+    Word t0;
+    Word t1;
+    Word t2;
+    Word t3;
+    Word t4;
+    Word t5;
+    Word t6;
+    Word t7;
+    Word t8;
+    Word t9;
+    Word t10;
+    Word t11;
+    s32 sp8;
+    Pair *p;
+
+    fn_8007E928();
+    fn_8007E8AC(arg0);
+    p = M2C_FIELD(arg0, Pair **, 0x38);
+    src.hi = p->hi;
+    src.lo = p->lo;
+    t0.v = fn_803AD5E0(&src, 0);
+    x = t0;
+    t1.v = fn_803AD394(&x);
+    M2C_FIELD(arg0, f32 *, 0x94) = *(f32 *)&t1.i.lo;
+    t2.v = fn_803AD7F8(&x);
+    x = t2;
+    t3.v = fn_803AD394(&x);
+    M2C_FIELD(arg0, f32 *, 0x98) = *(f32 *)&t3.i.lo;
+    t4.v = fn_803AD7F8(&x);
+    x = t4;
+    t5.v = fn_803AD394(&x);
+    M2C_FIELD(arg0, s32 *, 0x9C) = t5.i.lo;
+    t6.v = fn_803AD7F8(&x);
+    x = t6;
+    t7.v = fn_803AD394(&x);
+    M2C_FIELD(arg0, s32 *, 0xA0) = t7.i.lo;
+    t8.v = fn_803AD7F8(&x);
+    x = t8;
+    t9.v = fn_803AD394(&x);
+    M2C_FIELD(arg0, f32 *, 0xA4) = *(f32 *)&t9.i.lo;
+    t10.v = fn_803AD7F8(&x);
+    x = t10;
+    t11.v = fn_803AD394(&x);
+    M2C_FIELD(arg0, u32 *, 4) |= (u16)t11.i.lo;
+    sp8 = 0;
+    fn_8009429C(arg0, &sp8);
+}
+#pragma dont_inline reset
+
