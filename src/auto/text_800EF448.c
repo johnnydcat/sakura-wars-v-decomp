@@ -2801,6 +2801,7 @@ void fn_800F72F4(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+#pragma dont_inline on
 void fn_800F732C(void *arg0, s32 arg1) {
     s32 fn_800F6F0C(void *);
     M2C_UNK fn_801C8D28(void *);
@@ -2839,7 +2840,7 @@ void fn_800F732C(void *arg0, s32 arg1) {
         ((M2C_UNK (*)(void *, s32)) fn_801BC388)(arg0, arg1);
     }
 }
-
+#pragma dont_inline off
 void fn_800F7408(void *arg0) {
     M2C_UNK fn_801B7410(void *);
     M2C_UNK fn_8039E270(void *, void *);
@@ -20103,7 +20104,7 @@ void fn_8014076C(s32 arg0) {
 }
 
 void fn_80140774(s32 arg0) {
-    M2C_UNK fn_80140420(s32);
+    void *fn_80140420();
     fn_80140420(arg0 - 0x14);
 }
 
