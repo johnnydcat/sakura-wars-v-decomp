@@ -16793,16 +16793,17 @@ void fn_80119944(void *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
-    Vec4f out;
-    Vec4f q;
-    F5 a;
-    V5 b;
     void *owner;
+    Vec4f *bp;
+    void **objs;
+    f32 *ap;
     u32 i;
     s32 j;
-    void **objs;
-    Vec4f *bp;
-    f32 *ap;
+    void *p;
+    Vec4f q;
+    Vec4f out;
+    F5 a;
+    V5 b;
 
     a = lbl_803BD028;
     b = lbl_803BD040;
@@ -16814,15 +16815,17 @@ void fn_80119944(void *arg0, s32 arg1) {
         objs = (void **)(lbl_8056FFBC + 0xBB4);
         for (i = 0; i < M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0); i++) {
             fn_803A11D0(&out.x, &q.x, (s32)bp);
-            M2C_FIELD(*objs, f32 *, 0xBC) = out.x;
-            M2C_FIELD(*objs, f32 *, 0xC0) = out.y;
-            M2C_FIELD(*objs, f32 *, 0xC4) = out.z;
-            M2C_FIELD(*objs, f32 *, 0xC8) = out.w;
-            M2C_FIELD(*objs, u32 *, 0xA4) |= 0x02000000;
-            M2C_FIELD(*objs, u32 *, 0xB0) |= 0x40;
-            M2C_FIELD(*objs, s32 *, 0xEC) = 0;
-            M2C_FIELD(*objs, u32 *, 0xA4) |= 0x02000000;
-            M2C_FIELD(*objs, u32 *, 0xB0) |= 0x40;
+            p = *objs;
+            M2C_FIELD(p, f32 *, 0xBC) = out.x;
+            M2C_FIELD(p, f32 *, 0xC0) = out.y;
+            M2C_FIELD(p, f32 *, 0xC4) = out.z;
+            M2C_FIELD(p, f32 *, 0xC8) = out.w;
+            M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
+            M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
+            p = *objs;
+            M2C_FIELD(p, s32 *, 0xEC) = 0;
+            M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
+            M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
             ap = a.v;
             for (j = 0; j < 5; j++) {
                 fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90),
