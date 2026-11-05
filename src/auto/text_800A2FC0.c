@@ -514,6 +514,8 @@ void *fn_800A3CB4(void *arg0, u32 arg1) {
     return NULL;
 }
 
+#pragma push
+#pragma dont_inline on
 #pragma cplusplus on
 extern "C" M2C_UNK fn_800A3CDC(void *arg0, s32 arg1) {
     M2C_UNK fn_800A3DA0(void *, void *);
@@ -526,24 +528,20 @@ extern "C" M2C_UNK fn_800A3CDC(void *arg0, s32 arg1) {
         if (arg1 == M2C_FIELD(node, u32 *, 0x14)) {
             if (prev == 0) {
                 M2C_FIELD(arg0, DelObj10 **, 0x38) = M2C_FIELD(node, DelObj10 **, 0x44);
-                if (node != NULL) {
-                    delete node;
-                }
+                delete node;
             } else {
                 M2C_FIELD(prev, DelObj10 **, 0x44) = M2C_FIELD(node, DelObj10 **, 0x44);
-                if (node != NULL) {
-                    delete node;
-                }
+                delete node;
             }
             fn_800A3DA0(arg0, node);
-            return 0;
+            break;
         }
         prev = node;
         node = M2C_FIELD(node, DelObj10 **, 0x44);
     }
-    return 0;
 }
 #pragma cplusplus reset
+#pragma pop
 
 void fn_800A3E7C(void *arg0) {
     M2C_UNK fn_800A3CDC(void *, s32);
