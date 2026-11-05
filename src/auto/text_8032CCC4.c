@@ -25,6 +25,13 @@ struct VObj8032 {
     virtual void slot19();
     virtual void slot20();
     virtual void slot21();
+    virtual void slot22();
+    virtual void slot23();
+    virtual void slot24();
+    virtual void slot25(void *, void *, u8);
+    virtual void slot26(void *, void *, void *, u8);
+    virtual void slot27(void *, void *, void *, u8);
+    virtual void slot28(void *, void *, void *, u8);
 };
 extern "C" M2C_UNK fn_8032AD00(void *, s32);
 extern "C" M2C_UNK fn_8032AE90(void *, s32);
