@@ -713,6 +713,51 @@ void fn_803049E0(void) {
     fn_8030A0A0();
 }
 
+void fn_803049F0(u32 arg0) {
+    void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32));
+    M2C_UNK OSCreateAlarm(u8 *);
+    M2C_UNK OSSetAlarm(u8 *, u64, void (*)(void));
+    M2C_UNK fn_80307250(void);
+    s32 fn_8030A080(void);
+    void fn_803049E0(void);
+    void fn_80304B20(void);
+    extern u8 lbl_804E5D50[];
+    extern u8 lbl_804E5D20[];
+    extern s32 lbl_80570530;
+    extern s32 lbl_805704AC;
+    extern s32 lbl_805704B0;
+    extern void (*lbl_80570520)(s32, void *);
+    u8 *block;
+    void (*cb)(s32, void *);
+
+    if (fn_8030A080() != 0) {
+        OSCreateAlarm(lbl_804E5D50);
+        OSSetAlarm(lbl_804E5D50, 1, fn_803049E0);
+        return;
+    }
+    M2C_FIELD(lbl_80570530, s32 *, 0xC) = -1;
+    if (arg0 == 0x10) {
+        fn_80309DF0(0x01234568, (void (*)(s32, s32))fn_80304B20);
+    } else if (arg0 == 0x20) {
+        fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
+    } else {
+        block = (u8 *)lbl_80570530;
+        lbl_805704AC = 1;
+        lbl_80570530 = (s32)lbl_804E5D20;
+        cb = M2C_FIELD(block, void (**)(s32, void *), 0x28);
+        if (cb) {
+            cb(-1, block);
+        }
+        if (lbl_805704B0 != 0) {
+            lbl_805704B0 = 0;
+            if (lbl_80570520) {
+                lbl_80570520(0, block);
+            }
+        }
+        fn_80307250();
+    }
+}
+
 void fn_80304B00(void) {
     M2C_UNK fn_8030B5C0(M2C_UNK, M2C_UNK, void *);
     void fn_803049F0();
@@ -1895,6 +1940,47 @@ s32 fn_8030CAB0(u64 titleId, u32 arg2) {
     rc = fn_8033CC40(__esFd_8056F790, 8, 2, 0, vec);
     __esFd_8056F790 = -1;
     return rc;
+}
+
+s32 fn_8030CB50(u64 titleId, void *views, u32 *count)
+{
+    extern s32 __esFd_8056F790;
+    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
+    u8 stack[0x100] __attribute__((aligned(32)));
+    u32 *vec = (u32 *)(stack + 0xD0);
+    u64 *tid = (u64 *)stack;
+    u32 *buf = (u32 *)(stack + 0x20);
+    s32 ret;
+
+    if (__esFd_8056F790 < 0 || count == NULL) {
+        return -0x3F9;
+    }
+    if ((u32)views & 0x1F) {
+        return -0x3F9;
+    }
+    *tid = titleId;
+    if (views == NULL) {
+        vec[1] = 8;
+        vec[0] = (u32)tid;
+        vec[2] = (u32)buf;
+        vec[3] = 4;
+        ret = IOS_Ioctlv(__esFd_8056F790, 0x12, 1, 1, vec);
+        if (ret == 0) {
+            *count = *buf;
+        }
+        return ret;
+    }
+    if (*count == 0) {
+        return -0x3F9;
+    }
+    vec[4] = (u32)views;
+    *buf = *count;
+    vec[1] = 8;
+    vec[0] = (u32)tid;
+    vec[2] = (u32)buf;
+    vec[3] = 4;
+    vec[5] = *count * 0xD8;
+    return IOS_Ioctlv(__esFd_8056F790, 0x13, 2, 1, vec);
 }
 
 s32 ESP_DiGetTicketView(void *ticket, void *view) {
