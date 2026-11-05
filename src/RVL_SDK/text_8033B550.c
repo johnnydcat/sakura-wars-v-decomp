@@ -1138,10 +1138,10 @@ s32 fn_8033C800(s32 arg0, u32 arg1, void *arg2, u32 arg3, void *arg4, u32 arg5) 
 s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK DCFlushRange(void *, s32);
     u32 *e;
+    void *v;
     s32 i;
     s32 p;
     s32 off;
-    s32 v;
     s32 ret;
 
     ret = 0;
@@ -1158,26 +1158,18 @@ s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p + off);
             DCFlushRange((void *)e[0], e[1]);
             e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p + off);
-            v = e[0];
-            if (v != 0) {
-                v = v + (s32)0x80000000;
-            } else {
-                v = 0;
-            }
-            e[0] = v;
+            v = (void *)e[0];
+            v = v != NULL ? (void *)((u8 *)v + 0x80000000) : NULL;
+            e[0] = (u32)v;
         }
         p = 0;
         for (i = 0; (u32)i < M2C_FIELD(arg0, u32 *, 0x10); i++, p += 8) {
             e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p);
             DCFlushRange((void *)e[0], e[1]);
             e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p);
-            v = e[0];
-            if (v != 0) {
-                v = v + (s32)0x80000000;
-            } else {
-                v = 0;
-            }
-            e[0] = v;
+            v = (void *)e[0];
+            v = v != NULL ? (void *)((u8 *)v + 0x80000000) : NULL;
+            e[0] = (u32)v;
         }
         DCFlushRange(M2C_FIELD(arg0, void **, 0x18), (M2C_FIELD(arg0, u32 *, 0x10) + M2C_FIELD(arg0, u32 *, 0x14)) * 8);
         M2C_FIELD(arg0, s32 *, 0x18) = arg4 ? arg4 + (s32)0x80000000 : 0;
@@ -2659,6 +2651,35 @@ void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     }
     if (arg0 & 2) {
         *arg3 |= 2;
+    }
+}
+
+s32 fn_80347870(void *arg0, void *arg1v, s32 arg2v, s32 arg3, s32 arg4) {
+    void nandGenerateAbsPath(char *, const char *);
+    s32 fn_803484D0(const char *);
+    s32 fn_8030F930(const char *, void *, void *, void *, void *, void *, void *, void *, void *);
+    s32 fn_8030F7D0(const char *, void *, void *, u32 *, u32 *, u32 *, u32 *);
+    void fn_803479D0(s32, void *);
+    u8 *arg1 = arg1v;
+    u8 *arg2 = (u8 *) arg2v;
+    char path[64] = "";
+
+    nandGenerateAbsPath(path, arg0);
+    if (arg4 == 0 && fn_803484D0(path) != 0) {
+        return -0x66;
+    }
+    if (arg3 != 0) {
+        return fn_8030F930(path, arg1, arg1 + 4, arg2 + 0x20, arg2 + 0x24, arg2 + 0x28, arg2 + 0x2C, (void *) fn_803479D0, arg2);
+    } else {
+        u32 a = 0, b = 0, c = 0, d = 0;
+        s32 ret;
+
+        ret = fn_8030F7D0(path, arg1, arg1 + 4, &a, &b, &c, &d);
+        if (ret == 0) {
+            fn_80347780(arg1 + 7, b, c, d);
+            arg1[6] = a;
+        }
+        return ret;
     }
 }
 
@@ -5719,6 +5740,50 @@ void __OSDefaultResetCallback(void) {
 void __OSDefaultPowerCallback(void) {
 
 }
+
+#pragma global_optimizer off
+s32 __OSStateEventHandler(s32 arg0) {
+void OSPanic(const char*,s32,const char*,...);
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+void __OSDefaultResetCallback(void);
+void __OSDefaultPowerCallback(void);
+void fn_802BCB50(void);
+extern char lbl_804352C0[],lbl_8043533C[];
+extern u8 StmEhInBuf_804EED60[],StmEhOutBuf_804EED80[];
+extern s32 StmEhRegistered_805707A0,ResetDown_80570790,StmEhDesc_8057079C;
+extern void *ResetCallback_805707AC,*PowerCallback_805707A8;
+s32 level;
+void (*callback)(void);
+s32 down;
+if(arg0) OSPanic(lbl_804352C0,0x334,lbl_8043533C);
+StmEhRegistered_805707A0=0;
+if(*(u32*)StmEhOutBuf_804EED80==0x20000) {
+if(!(*(u32*)0xCC003000&0x10000)) down=1;else down=0;
+if(down) {
+level=OSDisableInterrupts();
+callback=(void(*)(void))ResetCallback_805707AC;
+ResetDown_80570790=1;
+ResetCallback_805707AC=(void*)__OSDefaultResetCallback;
+callback();
+OSRestoreInterrupts(level);
+fn_802BCB50();
+}
+level=OSDisableInterrupts();
+if(IOS_IoctlAsync(StmEhDesc_8057079C,0x1000,StmEhInBuf_804EED60,0x20,StmEhOutBuf_804EED80,0x20,(void*)__OSStateEventHandler,0)==0) StmEhRegistered_805707A0=1;
+else StmEhRegistered_805707A0=0;
+OSRestoreInterrupts(level);
+}
+if(*(u32*)StmEhOutBuf_804EED80==0x800) {
+level=OSDisableInterrupts();
+callback=(void(*)(void))PowerCallback_805707A8;
+PowerCallback_805707A8=(void*)__OSDefaultPowerCallback;
+callback();
+OSRestoreInterrupts(level);
+}
+return 0;
+}
+#pragma global_optimizer reset
 
 void fn_80355780(void) {
     M2C_UNK PlayRecordCallback_80355790(M2C_UNK, M2C_UNK);
