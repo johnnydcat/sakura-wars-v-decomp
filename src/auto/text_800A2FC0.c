@@ -1581,8 +1581,10 @@ s32 fn_800A84D0(s32 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
+#pragma push
 #pragma global_optimizer off
 s32 fn_800A8570(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
+
 M2C_UNK fn_8021C474(void *,s32,s32);
 extern void *lbl_8056FE40;
 void *p;
@@ -1612,7 +1614,7 @@ M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)&0x7fffffff)|0x40000000;
 } else fn_800A809C(lbl_8056FE40,arg0);
 return 1;
 }
-#pragma global_optimizer reset
+#pragma pop
 
 s32 fn_800A8688(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x80000000) {
@@ -8624,6 +8626,14 @@ s32 fn_800C6740(void *arg0) {
     void *obj;
     void *entry;
     u32 i;
+    union {
+        u32 word;
+        struct {
+            u32 a : 29;
+            u32 b : 1;
+            u32 c : 2;
+        } bits;
+    } flags;
 
     idx = M2C_FIELD(arg0, u32 *, 0x4C);
     M2C_FIELD(arg0, u32 *, 0x48) = idx;
@@ -8645,9 +8655,11 @@ s32 fn_800C6740(void *arg0) {
             fn_800C3B1C(M2C_FIELD(arg0, s32 *, 0x7C), obj, i, M2C_FIELD(obj, s32 **, 0x20)[i]);
         }
     }
+    flags.word = M2C_FIELD(arg0, u32 *, 4);
     M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80571F78;
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, u32 *, 4) &= ~4;
+    flags.bits.b = 0;
+    M2C_FIELD(arg0, u32 *, 4) = flags.word;
     return 1;
 }
 
