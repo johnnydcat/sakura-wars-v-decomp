@@ -1,12 +1,7 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-static inline s16 RoundUpDiv(s16 value, s16 size) {
-    s16 pad = size;
-    s16 rem = value % size;
-    if (rem != 0) pad = rem;
-    return (s16)(value + (size - pad)) / size;
-}
+
 extern s32 lbl_8056FF6C;
 
 extern u8 lbl_803F98F8[];
@@ -24360,6 +24355,7 @@ extern "C" void fn_8013BD84(void *arg0) {
     extern const f32 lbl_80572DB8;
     extern const f32 lbl_80572DBC;
     Vec4 q;
+    f32 z;
     f64 t;
     s32 v;
     u32 a4;
@@ -24369,9 +24365,10 @@ extern "C" void fn_8013BD84(void *arg0) {
     q.x = M2C_FIELD(arg0, f32 *, 0xBC);
     q.y = M2C_FIELD(arg0, f32 *, 0xC0);
     q.w = M2C_FIELD(arg0, f32 *, 0xC8);
-    q.z = M2C_FIELD(arg0, f32 *, 0xC4);
+    z = M2C_FIELD(arg0, f32 *, 0xC4);
     t = ((f64 (*)(f32)) fn_8039E128)(lbl_80572DBC);
     q.y = t;
+    q.z = z;
     q.w = lbl_80572DBC;
     M2C_FIELD(arg0, f32 *, 0xBC) = q.x;
     M2C_FIELD(arg0, f32 *, 0xC0) = q.y;
