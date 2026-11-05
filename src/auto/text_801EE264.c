@@ -477,6 +477,7 @@ extern u8 lbl_803C6B18[];
 Word list, group, item, best;
 Word t1,t2,t3,t4,t5,t6,copy,t7,t8,t9,t10;
 s32 ok, better, inRange;
+s32 go;
 s32 i;
 s32 j;
 s32 bestPrio;
@@ -511,12 +512,12 @@ found=1;
 best=item;
 }
 }
-better=0;
+go=0;
 if(found){
 t8.v=fn_803ADAB8(&best.v,lbl_803C6B18+0xA0);
-if(t8.i.lo==2) better=1;
+if(t8.i.lo==2) go=1;
 }
-if(better){
+if(go){
 t9.v=fn_803ADAB8(&group.v,lbl_803C6B18+0x7E);
 id=fn_801F0184((s32)arg0,arg1,t9.i.lo);
 t10.v=fn_803ADAB8(&best.v,lbl_803C6B18+0x139);
