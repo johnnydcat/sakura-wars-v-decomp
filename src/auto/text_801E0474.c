@@ -55,6 +55,7 @@ struct VDel {
     virtual ~VDel();
 };
 
+extern "C" { static inline void CallVChildV3(VChild *p) { p->v3(); } }
 extern "C" void fn_801E9400(void *arg0, s32 arg1, s32 arg2);
 extern "C" void fn_801EBB88(void *arg0);
 extern "C" M2C_UNK fn_8000D810(void *);
