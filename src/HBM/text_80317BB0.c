@@ -21,7 +21,7 @@ typedef struct HBMAlarmStorage {
 } HBMAlarmStorage;
 #pragma push
 #pragma sdata_threshold 0
-extern const f32 lbl_803D838C;
+extern const f32 lbl_803D838C[5];
 #pragma pop
 typedef struct HBMFlags { u8 high : 2; u8 enabled : 1; u8 low : 5; } HBMFlags;
 #pragma cplusplus on
@@ -962,14 +962,14 @@ extern "C" void fn_80318E70(VNode *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80318E90(VNodeList *arg0, void *arg1) {
+extern "C" void fn_80318E90(VNodeList *arg0, VSourceList *arg1) {
 void *fn_803312E0(void *,void *);
 void fn_80331270(void *,void *);
 M2C_UNK fn_803427E0(s32,s32);
 M2C_UNK fn_8000D810(void *);
 extern s32 lbl_804E71A8[];
-u8 *it=M2C_FIELD(arg1,u8**,4);
-u8 *end=(u8*)arg1+4;
+u8 *it=arg1->next;
+u8 *end=(u8*)&arg1->next;
 void *p;
 while(it!=end) {
 p=fn_803312E0(&arg0->list18,NULL);
@@ -2251,10 +2251,11 @@ M2C_UNK fn_80323C00(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80323C20(void *arg0, s32 arg1) {
     HBMScale2 scale;
-    arg1 = arg1 != 0;
-    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = arg1;
-    M2C_FIELD(arg0, u8 *, 0x8F) = arg1;
-    if (arg1) {
+    u32 bits = -arg1 | arg1;
+    u32 enabled = bits >> 31;
+    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
+    M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
+    if (enabled) {
         void *config = M2C_FIELD(arg0, void **, 4);
         scale = HBMScale2(M2C_FIELD(config, f32 *, 0x34), M2C_FIELD(config, f32 *, 0x38));
         void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10);
@@ -2267,7 +2268,7 @@ p = M2C_FIELD(M2C_FIELD(arg0, void **, 580), void **, 0x10); M2C_FIELD(p, f32 *,
 p = M2C_FIELD(M2C_FIELD(arg0, void **, 584), void **, 0x10); M2C_FIELD(p, f32 *, 0x44) = scale.x; M2C_FIELD(p, f32 *, 0x48) = scale.y;
         }
     } else {
-        scale = HBMScale2(lbl_803D838C, lbl_803D838C);
+        scale = HBMScale2(((const f32 *)&lbl_803D838C)[0], ((const f32 *)&lbl_803D838C)[0]);
         void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10);
         M2C_FIELD(p, f32 *, 0x44) = scale.x;
         M2C_FIELD(p, f32 *, 0x48) = scale.y;
