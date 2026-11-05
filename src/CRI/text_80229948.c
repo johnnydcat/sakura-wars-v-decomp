@@ -1246,10 +1246,13 @@ void fn_8022D670(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+void fn_8022D9F4(void *object, s32 *arg1, s32 *out2, s32 *out3) {
  s32 fn_802355A8(void *);
  s32 fn_802355C0(s32);
  s32 fn_802436D4(void *);
+ void *arg0 = object;
+ s32 *arg3 = out3;
+ s32 *arg2 = out2;
  s32 info;
  u8 *objects;
  void *first;
