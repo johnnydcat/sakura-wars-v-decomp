@@ -9555,9 +9555,11 @@ extern "C" void *fn_801B3780(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 s32 fn_8001BB14(s32);
 extern void *lbl_8056FFBC;
 void *p=(void*)fn_8001BB14(0x150);
-void *prev,*cur,*table;
-s32 value;
+void *prev,*cur;
 u32 index;
+void *table;
+s32 *data;
+s32 value;
 if(p) p=fn_801B2EB4((EmbeddedAt14*)p,arg0,arg1,arg2,arg3);
 if(p) {
 M2C_FIELD(p,s32*,0x104)=arg4;
@@ -9572,7 +9574,7 @@ M2C_FIELD(p,void**,0xF4)=cur;
 index=M2C_FIELD(fn_801C116C(arg0),u32*,0x13C);
 table=M2C_FIELD(lbl_8056FFBC,void**,0x54);
 if(table) {
-s32 *data=M2C_FIELD(table,s32**,0x48);
+data=M2C_FIELD(table,s32**,0x48);
 if(!data || index>=M2C_FIELD(table,u32*,0x44)) value=0;
 else value=data[index];
 } else value=0;
