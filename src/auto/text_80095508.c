@@ -2,6 +2,7 @@
 #include "common.h"
 
 #pragma function_align 4
+typedef struct { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event9598C;
 typedef struct { s32 hi, lo; } ScriptPair;
 typedef union { u64 v; ScriptPair p; } ScriptWord;
 typedef struct { u8 pad[0x9c]; ScriptPair value; } ScriptOwner;
