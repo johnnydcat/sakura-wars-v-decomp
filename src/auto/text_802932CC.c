@@ -153,6 +153,24 @@ void fn_802940D0(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(temp_r31);
 }
 
+void fn_80294130(void *arg0,s32 arg1) {
+s32 OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts(s32);
+void fn_8035BE40(s32); void *fn_802AF000(void); M2C_UNK fn_802AF640(void *,s32);
+s32 irq; void *node; void *end; char *list; s32 i;
+if(M2C_FIELD(arg0,s32 *,0)!=arg1){
+irq=OSDisableInterrupts(); M2C_FIELD(arg0,s32 *,0)=arg1;
+switch(arg1){case 0: fn_8035BE40(0); break; case 1: fn_8035BE40(1); break; case 2: fn_8035BE40(2); break; case 3: fn_8035BE40(0); break;}
+fn_802AF640(fn_802AF000(),0x10);
+list=(char *)arg0+0xB4;
+for(i=0;i<3;i++,list+=12){
+node=M2C_FIELD(list,void **,4); end=list+4;
+while(node!=end){ ListObj802945_mode((char *)node-4); node=M2C_FIELD(node,void **,0); }
+}
+if(arg1==2) M2C_FIELD(arg0,s32 *,0xFC)=0;
+OSRestoreInterrupts(irq);
+}
+}
+
 s32 fn_80294240(s32 *arg0) {
     return *arg0;
 }
