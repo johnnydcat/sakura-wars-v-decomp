@@ -1,5 +1,6 @@
 /* Functions from 0x8008D290 to 0x8008E15C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event8D58C;
 
 #pragma cplusplus on
 struct ActorVt {
