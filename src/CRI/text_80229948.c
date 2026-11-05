@@ -837,7 +837,7 @@ void *fn_8022B1B4(void) {
     s32 i;
     u8 *scan;
     u8 *p = 0;
-    for (i=0,scan=lbl_8044E4F8;i<16;i++,scan+=0x34) {
+    for (i=0,scan=lbl_8044E4F8;i<16;scan+=0x34,i++) {
         if (*(s8 *)scan==0) {
             p=lbl_8044E4F8+i*0x34;
             break;
@@ -2390,8 +2390,8 @@ void fn_80232680(void *arg0) {
 void fn_8023317C(void *arg0) {
     void fn_80233038(void *);
     void fn_802498B0();
-    extern s32 lbl_804536BC;
-    extern s32 lbl_804536C0;
+    extern s32 lbl_804536BC[];
+    extern s32 lbl_804536C0[];
     typedef s32 (*Fn)(void *, s32);
     s32 n;
     s32 i;
@@ -2404,12 +2404,12 @@ void fn_8023317C(void *arg0) {
     }
     if (fn_8022D5FC(M2C_FIELD(arg0, s32 *, 4)) == 3) {
         n = fn_8022E644(M2C_FIELD(arg0, void **, 4));
-        lbl_804536BC = n;
+        lbl_804536BC[0] = n;
         p = arg0;
         for (i = 0; i < n; i++) {
             obj = M2C_FIELD(p, void **, 0x18);
-            lbl_804536C0 = M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, 1);
-            if (lbl_804536C0 >= 0x40) {
+            lbl_804536C0[0] = M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, 1);
+            if (lbl_804536C0[0] >= 0x40) {
                 break;
             }
             p += 4;
@@ -6150,10 +6150,9 @@ memset(&state->report,0,8);
 }
 }
 
-s16 fn_802460A4(void *arg0, s32 arg1, s32 arg2) {
+s16 fn_802460A4(u8 *p, s32 arg1, s32 arg2) {
  s32 fn_80245F84(s32,s32,s16 *,void *,void *,void *,void *,void *,void *,void *,void *);
  s16 result;
- u8 *p=arg0;
  M2C_FIELD(p,s16 *,2)=1;
  if(fn_80245F84(arg1,arg2,&result,p+0xC,p+0xD,p+0xF,p+0xE,p+0x14,p+0x18,p+0x10,p+0x9C)<0) return 0;
  M2C_FIELD(p,s16 *,28)=0;
