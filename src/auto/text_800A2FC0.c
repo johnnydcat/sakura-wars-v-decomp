@@ -2293,7 +2293,7 @@ M2C_UNK fn_800B694C(void *);
 void fn_800AE038(void *,s32);
 extern u8 lbl_803EC290[];
 extern f32 lbl_80571D78,lbl_80571D7C;
-f32 x,y;
+f32 y,x;
 fn_800B694C(arg0);
 x=lbl_80571D78; y=lbl_80571D7C;
 M2C_FIELD(arg0,void **,0x10)=lbl_803EC290;
