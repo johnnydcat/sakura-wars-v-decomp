@@ -7132,6 +7132,32 @@ s32 fn_80022E70(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14) & 0x20;
 }
 
+M2C_UNK fn_80022E7C(void *arg0, void *arg1, s32 arg2, void *arg3, void *arg4) {
+    if (arg4 == NULL) {
+        arg4 = arg1;
+    }
+    switch (arg2) {
+    case 0:
+        M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(arg4, f32 *, 0) * M2C_FIELD(arg3, f32 *, 0);
+        M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(arg4, f32 *, 4) * M2C_FIELD(arg3, f32 *, 4);
+        M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(arg4, f32 *, 8) * M2C_FIELD(arg3, f32 *, 8);
+        M2C_FIELD(arg1, f32 *, 0xC) = M2C_FIELD(arg4, f32 *, 0xC) * M2C_FIELD(arg3, f32 *, 0xC);
+        return;
+    case 1:
+        M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(arg4, f32 *, 0) + M2C_FIELD(arg3, f32 *, 0);
+        M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(arg4, f32 *, 4) + M2C_FIELD(arg3, f32 *, 4);
+        M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(arg4, f32 *, 8) + M2C_FIELD(arg3, f32 *, 8);
+        M2C_FIELD(arg1, f32 *, 0xC) = M2C_FIELD(arg4, f32 *, 0xC) + M2C_FIELD(arg3, f32 *, 0xC);
+        return;
+    case 2:
+        M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(arg4, f32 *, 0) - M2C_FIELD(arg3, f32 *, 0);
+        M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(arg4, f32 *, 4) - M2C_FIELD(arg3, f32 *, 4);
+        M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(arg4, f32 *, 8) - M2C_FIELD(arg3, f32 *, 8);
+        M2C_FIELD(arg1, f32 *, 0xC) = M2C_FIELD(arg4, f32 *, 0xC) - M2C_FIELD(arg3, f32 *, 0xC);
+        return;
+    }
+}
+
 f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     f64 fn_8022458C(f32, f32);
     s32 fn_80381544(f32);
