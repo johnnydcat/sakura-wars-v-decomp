@@ -10074,9 +10074,10 @@ s32 fn_800417C0(void) {
 
 #pragma global_optimizer off
 void fn_800417C8(void *arg0){
+ s32 divisor;
  void *header=M2C_FIELD(arg0,void **,0x28);
  s32 count=M2C_FIELD(header,u16 *,0x54);
- s32 divisor, equal, delta;
+ s32 equal, delta;
  u32 a,b;
  void *p;
  if(count>1U){
@@ -15066,6 +15067,25 @@ M2C_UNK fn_80058134(void *arg0) {
     }
 }
 
+M2C_UNK fn_800581C8(void *arg0) {
+    void *fn_8001FE80(void *, s32);
+    void *data;
+    u32 raw;
+
+    data = M2C_FIELD(arg0, void **, 0x28);
+    switch (M2C_FIELD(data, s32 *, 0x2C)) {
+    case 8:
+        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 4)[M2C_FIELD(arg0, s32 *, 0x38)];
+        M2C_FIELD(arg0, void **, 0x34) = fn_8001FE80(M2C_FIELD(arg0, void **, 8), (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        break;
+    case 0:
+        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 0x1C)[M2C_FIELD(arg0, s32 *, 0x38)];
+        M2C_FIELD(arg0, void **, 0x34) = fn_8001FE80(M2C_FIELD(arg0, void **, 8), (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        break;
+    }
+    M2C_FIELD(arg0, s32 *, 0x3C) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), s32 *, 0x3C);
+}
+
 s32 fn_8005828C(void *arg0) {
     void *obj;
     s32 type;
@@ -15671,6 +15691,19 @@ void fn_8005B748(void *arg0) {
 
     if (fn_80022D84(arg0) == 0) {
         M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+
+void fn_8005B788(void *arg0, void *arg1, f32 scale) {
+    extern const f32 lbl_80571608;
+    M2C_UNK fn_80022F6C(void *, void *, s32, void *, s32);
+    f32 vec[4];
+    f32 *p;
+    if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
+        if (M2C_FIELD(arg0, u32 *, 0) & 1) return;
+        p = M2C_FIELD(arg0, f32 **, 0x2C);
+        SetVec4_80031B38(vec, SwapF32p_8004747C(&p[0]) * scale, SwapF32p_8004747C(&p[1]) * scale, SwapF32p_8004747C(&p[2]) * scale, lbl_80571608);
+        fn_80022F6C(arg0, arg1, ABDA_SWAP32(((u32 *)p)[3]), vec, 0);
     }
 }
 
