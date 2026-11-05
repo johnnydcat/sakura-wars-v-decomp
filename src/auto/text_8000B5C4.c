@@ -8587,9 +8587,9 @@ M2C_UNK fn_800310B8(s32 *arg0) {
     temp_f1 = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     temp_f1 = lbl_80571118 + fn_8039DFA8(fn_80381544(lbl_80571128 * (M2C_FIELD(arg0, f32 *, 0x40) * temp_f1 + M2C_FIELD(arg0, f32 *, 0x64))));
     M2C_FIELD(arg0, f32 *, 0x3C) = temp_f1 * M2C_FIELD(arg0, f32 *, 0x60) + M2C_FIELD(arg0, f32 *, 0x50);
+    M2C_FIELD(arg0, f32 *, 0x38) = temp_f1 * M2C_FIELD(arg0, f32 *, 0x5C) + M2C_FIELD(arg0, f32 *, 0x4C);
     M2C_FIELD(arg0, f32 *, 0x34) = temp_f1 * M2C_FIELD(arg0, f32 *, 0x58) + M2C_FIELD(arg0, f32 *, 0x48);
     M2C_FIELD(arg0, f32 *, 0x30) = temp_f1 * M2C_FIELD(arg0, f32 *, 0x54) + M2C_FIELD(arg0, f32 *, 0x44);
-    M2C_FIELD(arg0, f32 *, 0x38) = temp_f1 * M2C_FIELD(arg0, f32 *, 0x5C) + M2C_FIELD(arg0, f32 *, 0x4C);
 }
 
 #pragma dont_inline on
@@ -18961,6 +18961,27 @@ val2=M2C_FIELD(arg0,VValue **,0x110)->v13();
 fn_8036ECC4(target,fn_800B4758(&val2),value);
 }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8036ECE4(void *, f32, f32);
+extern "C" void fn_80069A3C(void *arg0) {
+    void *target;
+    u32 count;
+    u32 i;
+    u64 val2;
+    u64 val1;
+    f32 second;
+    count = fn_8000FC10();
+    for (i = 0; i < count; i++) {
+        target = M2C_FIELD(fn_8000FBB0(i), void **, 0x28);
+        val1 = M2C_FIELD(arg0, VValue **, 0x12C)->v13();
+        second = fn_800B4758(&val1);
+        val2 = M2C_FIELD(arg0, VValue **, 0x128)->v13();
+        fn_8036ECE4(target, fn_800B4758(&val2), second);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 extern "C" void fn_8036ECA4(void *, f32, f32);
