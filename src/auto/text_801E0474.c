@@ -236,7 +236,7 @@ M2C_FIELD(p,u32*,0xF0)|=0x80000000;
 void fn_801E0C38(void *arg0,s32 arg1){
 s32 fn_801E0EAC(void *);
 void *p;
-s32 value,sum,value2,seconds;
+s32 seconds,value2,sum,value;
 void *q;
 seconds=M2C_FIELD(arg0,s32*,0xC8)%100+(M2C_FIELD(arg0,s32*,0xC8)/100)*60;
 sum=seconds+arg1%100;
@@ -778,7 +778,7 @@ fn_801E2A58(arg0);
 #pragma dont_inline reset
 
 void fn_801E2B7C(void *arg0) {
-    M2C_UNK fn_801E3710(void *, M2C_UNK *);
+    void fn_801E3710(void *, M2C_UNK *);
     M2C_UNK fn_801E3944(void *, M2C_UNK *);
     void fn_801E3BB4(void *, M2C_UNK *);
     M2C_UNK fn_801E3CD0(void *, M2C_UNK *);
