@@ -950,22 +950,22 @@ s32 fn_80319230(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
 
-s32 fn_803193D0(void *arg0) {
-    if (!(M2C_FIELD(arg0, u8 *, 0xCF) & 1)) {
-        return 0;
-    }
-    if (M2C_FIELD(arg0, void **, 0xC) == NULL) {
-        return 1;
-    }
-    return fn_803193D0(M2C_FIELD(arg0, void **, 0xC));
-}
-
 s32 fn_803194D0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0xCF) & 1;
 }
 
 s32 fn_803194E0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC);
+}
+
+s32 fn_803193D0(void *arg0) {
+    if (!fn_803194D0(arg0)) {
+        return 0;
+    }
+    if (fn_803194E0(arg0) == 0) {
+        return 1;
+    }
+    return fn_803193D0((void *) fn_803194E0(arg0));
 }
 
 s32 fn_803194F0(void *arg0) {
