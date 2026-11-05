@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 typedef struct Vec3D690 { f32 x, y, z; } Vec3D690;
 extern Vec2D690 lbl_80570668;
@@ -1353,9 +1354,137 @@ OSRestoreInterrupts(enabled);
 return index;
 }
 
+void *fn_8033D070(s32 heapIndex,u32 size,u32 align) {
+extern u8 lbl_804E8080[128];
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+u8 *result=0;
+s32 enabled=OSDisableInterrupts();
+if(size && align && !(align&(align-1))) {
+u8 *heap;
+if(align<32)align=32;
+size=(size+31)&~31;
+heap=lbl_804E8080+heapIndex*16;
+if((u32)heapIndex>7 || !M2C_FIELD(heap,u32*,0))result=0;
+else {
+u8 *best=0,*block=M2C_FIELD(heap,u8**,12);
+u32 mask=align-1;
+while(block) {
+u32 available=M2C_FIELD(block,u32*,4);
+u32 pad=(align-((u32)(block+16)&mask))&mask;
+if(available==size && !pad){best=block;break;}
+if(available>=size+pad && (!best || available<M2C_FIELD(best,u32*,4)))best=block;
+block=M2C_FIELD(block,u8**,12);
+}
+if(best) {
+u32 pad=(align-((u32)(best+16)&(align-1)))&(align-1);
+u32 used=size+pad;
+if(M2C_FIELD(best,u32*,4)>used+16) {
+u8 *split=best+size+pad;
+M2C_FIELD(split,u32*,16)=0xBABE0000;
+M2C_FIELD(split,u32*,20)=M2C_FIELD(best,u32*,4)-size-pad-16;
+M2C_FIELD(split,u8**,28)=M2C_FIELD(best,u8**,12);
+split+=16;
+if(M2C_FIELD(best,u8**,12))M2C_FIELD(M2C_FIELD(best,u8**,12),u8**,8)=split;
+M2C_FIELD(best,u8**,12)=split;
+M2C_FIELD(best,u32*,4)=used;
+}
+M2C_FIELD(best,u32*,0)=0xBABE0001;
+if(M2C_FIELD(best,u8**,8)) M2C_FIELD(M2C_FIELD(best,u8**,8),u8**,12)=M2C_FIELD(best,u8**,12);
+else M2C_FIELD(heap,u8**,12)=M2C_FIELD(best,u8**,12);
+if(M2C_FIELD(best,u8**,12))M2C_FIELD(M2C_FIELD(best,u8**,12),u8**,8)=M2C_FIELD(best,u8**,8);
+M2C_FIELD(best,u8**,12)=0;
+M2C_FIELD(best,u8**,8)=0;
+result=best+pad+16;
+if(pad) {M2C_FIELD(result,u32*,-16)=0xBABE0002;M2C_FIELD(result,u8**,-8)=best;}
+}
+}
+}
+OSRestoreInterrupts(enabled);
+return result;
+}
+
 void *iosAllocAligned(s32 heap, u32 size, u32 align) {
     void *fn_8033D070(s32, u32, u32);
     return fn_8033D070(heap, size, align);
+}
+
+s32 iosFree(u32 id, void *ptr) {
+    typedef struct IOSChunk {
+        u32 magic;
+        u32 size;
+        struct IOSChunk *prev;
+        struct IOSChunk *next;
+    } IOSChunk;
+    typedef struct {
+        u8 *base;
+        u32 unk4;
+        u32 size;
+        IOSChunk *free;
+    } IOSHeap;
+    extern u8 lbl_804E8080[128];
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 ret = -4;
+    s32 enabled;
+    IOSHeap *heap;
+    IOSChunk *c;
+    IOSChunk *p;
+    IOSChunk *n;
+
+    enabled = OSDisableInterrupts();
+    if (ptr != NULL) {
+        if (id > 7 || ((IOSHeap *)lbl_804E8080)[id].base == NULL) {
+            ret = -4;
+        } else {
+            heap = &((IOSHeap *)lbl_804E8080)[id];
+            if ((u8 *)ptr >= heap->base + 0x10 && (u8 *)ptr <= heap->base + heap->size) {
+                c = (IOSChunk *)((u8 *)ptr - 0x10);
+                if (c->magic == 0xBABE0002) {
+                    c = c->prev;
+                }
+                if (c->magic == 0xBABE0001) {
+                    c->magic = 0xBABE0000;
+                    p = heap->free;
+                    while (p != NULL) {
+                        if (p->next == NULL || p->next > c) break;
+                        p = p->next;
+                    }
+                    if (p != NULL && c > p) {
+                        c->prev = p;
+                        c->next = p->next;
+                        p->next = c;
+                        if (c->next != NULL) c->next->prev = c;
+                    } else {
+                        c->next = heap->free;
+                        heap->free = c;
+                        c->prev = NULL;
+                        if (c->next != NULL) c->next->prev = c;
+                    }
+                    if (c != NULL) {
+                        n = c->next;
+                        if (n == (IOSChunk *)((u8 *)c + c->size + 0x10)) {
+                            c->next = n->next;
+                            if (c->next != NULL) c->next->prev = c;
+                            c->size = n->size + c->size + 0x10;
+                        }
+                    }
+                    p = c->prev;
+                    if (p != NULL) {
+                        n = p->next;
+                        if (n == (IOSChunk *)((u8 *)p + p->size + 0x10)) {
+                            p->next = n->next;
+                            if (p->next != NULL) p->next->prev = p;
+                            p->size = n->size + p->size + 0x10;
+                        }
+                    }
+                    ret = 0;
+                }
+            }
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return ret;
 }
 
 void IPCiProfInit(void) {
@@ -1419,13 +1548,13 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
 }
 
 void fn_8033D690(void *arg0) {
-    u8 *p;
+    s8 *p;
     f32 scale, inv;
     u32 size0, size1;
-    f32 one=lbl_805754B4, minus=lbl_805754B0, zero=lbl_805754A8, lo=lbl_805754B8, hi=lbl_805754BC;
+    f32 zero=lbl_805754A8, hi=lbl_805754BC, lo=lbl_805754B8, one=lbl_805754B4, minus=lbl_805754B0;
     f32 sensitivity;
     extern u32 lbl_8057066C;
-    p = (u8 *)arg0 + 0x114;
+    p = (s8 *)arg0 + 0x114;
     M2C_FIELD(arg0, u8 *, 0x554)=0;
     M2C_FIELD(arg0, f32 *, 0x528)=minus+lbl_8056F844;
     M2C_FIELD(arg0, f32 *, 0x530)=one-lbl_8056F844;
@@ -1475,9 +1604,9 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *, 0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=0;
-    do { p[8]=-1; p-=12; } while(p >= (u8 *)arg0+0xf0);
-    p=(u8 *)arg0+0x12c;
-    do { p[8]=-1; p-=12; } while(p >= (u8 *)arg0+0x120);
+    for (; p >= (s8 *)arg0+0xf0; p-=12) p[8]=-1;
+    p=(s8 *)arg0+0x12c;
+    for (; p >= (s8 *)arg0+0x120; p-=12) p[8]=-1;
     M2C_FIELD(arg0, u8 *, 0x13b)=0;
     M2C_FIELD(arg0, u8 *, 0x555)=1;
 }
@@ -1669,14 +1798,17 @@ void fn_8033DD00(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 #pragma fp_contract off
 s32 fn_8033E290(void *arg0) {
     f64 fn_802247DC(f32);
     extern f32 lbl_8056F850, lbl_8056F848;
     Point8033E870 *p,*q,*bestP,*bestQ;
     Vec2D690 v;
-    f32 best,dx,dy,scale,ratio,x,y,dot;
+    f32 one, best, zero, dy, dx, scale,ratio,x,y,dot;
     best=lbl_8056F850;
+    zero=lbl_805754A8;
+    one=lbl_805754B4;
     p=(Point8033E870*)((u8*)arg0+0xF0);
     do {
         if(p->state==0) {
@@ -1684,14 +1816,14 @@ s32 fn_8033E290(void *arg0) {
             do {
                 if(q->state==0) {
                     dx=q->x-p->x; dy=q->y-p->y;
-                    scale=lbl_805754B4/(f32)fn_802247DC(dx*dx+dy*dy);
+                    scale=one/(f32)fn_802247DC(dx*dx+dy*dy);
+                    x=M2C_FIELD(arg0,f32*,0xDC); y=M2C_FIELD(arg0,f32*,0xE0);
                     dx*=scale; dy*=scale;
                     ratio=M2C_FIELD(arg0,f32*,0x544)*scale;
-                    x=M2C_FIELD(arg0,f32*,0xDC); y=M2C_FIELD(arg0,f32*,0xE0);
                     v.x=x*dx+y*dy; v.y=y*dx-x*dy;
                     if (!(ratio<=M2C_FIELD(arg0,f32*,0x548)) && !(ratio>=lbl_8056F848)) {
                         dot=M2C_FIELD(arg0,f32*,0x4EC)*v.x+M2C_FIELD(arg0,f32*,0x4F0)*v.y;
-                        if(dot<lbl_805754A8) {
+                        if(dot<zero) {
                             dot=-dot;
                             if(dot>best) {best=dot;bestP=q;bestQ=p;}
                         } else if(dot>best) {best=dot;bestP=p;bestQ=q;}
@@ -1707,6 +1839,7 @@ s32 fn_8033E290(void *arg0) {
     *(Point8033E870*)((u8*)arg0+0x12C)=*bestQ;
     return 2;
 }
+#pragma global_optimizer reset
 #pragma fp_contract reset
 
 #pragma push
@@ -3917,7 +4050,7 @@ u32 OSGetResetCode(void);
 s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
 void DCZeroRange(u8*,u32);
 M2C_UNK DCFlushRange(void*,s32);
-u32 size,start,flush;
+u32 size,flush,start;
 if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();start=(u32)OSGetMEM2ArenaLo();
 if(size>0x40000)flush=start+(size-0x40000);else flush=start;
 DCZeroRange((u8*)start,size);DCFlushRange((void*)flush,0x40000);return;}
@@ -4641,18 +4774,22 @@ return 0;
 
 #pragma push
 #pragma global_optimizer on
-s32 fn_8034D510(u8 *base,s32 arg1,s32 *paths) {
+s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  char *strcpy(char *,const char *);
  u32 strlen(const char *);
  u32 fn_80220720(void *);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
- s32 n;
- u8 *top;
- s32 *entry;
  u8 *s;
- u32 j;
+ s32 *entry;
+ s32 *paths;
+ s32 n;
+ u8 *base;
+ u8 *top;
  s32 *dst;
- memset(base,0,0x2000);
+ u32 j;
+ base=(u8*)arg0;
+ paths=arg2;
+ memset(arg0,0,0x2000);
  if(arg1==0) M2C_FIELD(base,s32*,8)=0;
  else {
  n=arg1;
@@ -4672,7 +4809,7 @@ s32 fn_8034D510(u8 *base,s32 arg1,s32 *paths) {
  }
  }
  dst=(s32*)(base+((u32)(top-base)&~3)-(n+1)*4);
- for(j=0;j<(u32)n+1;j++) dst[j]=paths[j];
+ for(j=0;j<(u32)(n+1);j++) dst[j]=paths[j];
  dst[-1]=n;
  M2C_FIELD(base,s32*,8)=(s32)((u8*)dst-4-base);
  }
@@ -4829,6 +4966,8 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
 }
 
 void OSFatal(s32 *fg, s32 *bg, const char *msg) {
+#pragma push
+#pragma dont_inline on
     s32 OSDisableInterrupts(void);
     s32 OSEnableInterrupts(void);
     s32 OSDisableScheduler(void);
@@ -4904,6 +5043,7 @@ void OSFatal(s32 *fg, s32 *bg, const char *msg) {
     lbl_804EE2E8[1] = *bg;
     lbl_804EE2E8[2] = (s32)msg;
     fn_8034C650(fn_8034EE50, OSGetArenaHi());
+#pragma pop
 }
 
 #pragma push
@@ -4972,8 +5112,8 @@ s32 size;
 s32 i, from, out, link, count, bits;
 u32 flags;
 s32 pair;
-register u8 *data;
-register u32 *mask;
+u8 *data;
+u32 *mask;
 mask=(u32*)(src+16);
 data=src+M2C_FIELD(src,u32*,12);
 size=M2C_FIELD(src,s32*,4);
@@ -4981,13 +5121,13 @@ link=M2C_FIELD(src,s32*,8);
 out=0; bits=0;
 do {
 if(bits==0) { flags=*mask++; bits=32; }
-if(flags & 0x80000000) dst[out++]=*data++;
+if(flags & 0x80000000) { dst[out]=*data; data++; out++; }
 else {
 pair=(src[link]<<8)|src[link+1];
 count=pair>>12;
 from=out-(pair&0xfff);
 link+=2;
-if(count==0) count=*data++ +18;
+if(count==0) { count=*data+18; data++; }
 else count+=2;
 for(i=0;i<count;i++,out++,from++) { dst[out]=dst[from-1]; }
 }
@@ -5136,38 +5276,42 @@ s32 fn_803503F0(void *arg0) {
  lbl_8057073C=arg0;
  if(!fn_8034F800((s32)arg0+0x1D120,0,arg0))return 0;
  {
- s32 offset=M2C_FIELD(lbl_8057073C,s32*,0x24);
- u8 *old=(u8*)lbl_8057073C+offset;
- M2C_FIELD(lbl_8057073C,s32*,0x24)=(offset+31)&~31;
- fn_80350180(lbl_8057073C,old,(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,s32*,0x24));
+ u8 *base=lbl_8057073C;
+ u32 offset=M2C_FIELD(base,u32*,0x24);
+ u8 *old=base+offset;
+ M2C_FIELD(base,u32*,0x24)=(offset+31)&~31;
+ fn_80350180(lbl_8057073C,old,(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24));
 }
  break;
  case 1:
  lbl_80570738=arg0;
  if(!fn_8034F800((s32)arg0+0xD3F00,1,arg0))return 0;
  {
- s32 offset=M2C_FIELD(lbl_80570738,s32*,0x24);
- u8 *old=(u8*)lbl_80570738+offset;
- M2C_FIELD(lbl_80570738,s32*,0x24)=(offset+31)&~31;
- fn_80350180(lbl_80570738,old,(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,s32*,0x24));
+ u8 *base=lbl_80570738;
+ u32 offset=M2C_FIELD(base,u32*,0x24);
+ u8 *old=base+offset;
+ M2C_FIELD(base,u32*,0x24)=(offset+31)&~31;
+ fn_80350180(lbl_80570738,old,(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24));
 }
  break;
  case 3:case 4:case 5:
  lbl_8057073C=arg0; buffer=(u8*)arg0+0xF4020;
  if(!fn_8034F800((s32)buffer,0,arg0))return 0;
  {
- s32 offset=M2C_FIELD(lbl_8057073C,s32*,0x24);
- u8 *old=(u8*)lbl_8057073C+offset;
- M2C_FIELD(lbl_8057073C,s32*,0x24)=(offset+31)&~31;
- fn_80350180(lbl_8057073C,old,(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,s32*,0x24));
+ u8 *base=lbl_8057073C;
+ u32 offset=M2C_FIELD(base,u32*,0x24);
+ u8 *old=base+offset;
+ M2C_FIELD(base,u32*,0x24)=(offset+31)&~31;
+ fn_80350180(lbl_8057073C,old,(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24));
 }
  lbl_80570738=(u8*)lbl_8057073C+0x20120;
  if(!fn_8034F800((s32)buffer,1,lbl_80570738))return 0;
  {
- s32 offset=M2C_FIELD(lbl_80570738,s32*,0x24);
- u8 *old=(u8*)lbl_80570738+offset;
- M2C_FIELD(lbl_80570738,s32*,0x24)=(offset+31)&~31;
- fn_80350180(lbl_80570738,old,(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,s32*,0x24));
+ u8 *base=lbl_80570738;
+ u32 offset=M2C_FIELD(base,u32*,0x24);
+ u8 *old=base+offset;
+ M2C_FIELD(base,u32*,0x24)=(offset+31)&~31;
+ fn_80350180(lbl_80570738,old,(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24));
 }
  break;
  }
@@ -7126,6 +7270,57 @@ void __OSStartPlayRecord(void) {
         PlayRecordLastError_805707CC = 0;
         PlayRecordCallback_80355790(0, 0);
     }
+}
+
+M2C_UNK __OSStopPlayRecord(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    u64 OSGetTime(void);
+    void fn_8034B0C0(void *);
+    extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
+    extern u8 lbl_804EEE20[];
+    s32 enabled;
+    s64 start;
+    u32 sum, *p;
+    s32 i;
+    enabled=OSDisableInterrupts();
+    PlayRecordTerminate_805707C0=1;
+    if(PlayRecordState_8056F960==7 || PlayRecordState_8056F960==0 || PlayRecordState_8056F960==9 || PlayRecordState_8056F960==8) {
+        OSRestoreInterrupts(enabled);
+        goto done;
+    }
+    if(PlayRecordState_8056F960==4) {
+        fn_8034B0C0(lbl_804EEE20+0x80);
+        OSRestoreInterrupts(enabled);
+        M2C_FIELD(lbl_804EEE20,s64*,0x60)=OSGetTime();
+        p=(u32*)(lbl_804EEE20+4);
+        sum=0;
+        for(i=31;i;i--) sum+=*p++;
+        M2C_FIELD(lbl_804EEE20,u32*,0)=sum;
+        fn_803472B0((s32*)(lbl_804EEE20+0xB0),(s32)lbl_804EEE20,0x80);
+        fn_80347F90(lbl_804EEE20+0xB0);
+        goto done;
+    }
+    if(PlayRecordRetry_805707C8) {
+        fn_8034B0C0(lbl_804EEE20+0x80);
+        OSRestoreInterrupts(enabled);
+    } else {
+        OSRestoreInterrupts(enabled);
+        start=OSGetTime();
+        while(!PlayRecordTerminated_805707C4) {
+            if((s64)(OSGetTime()-start) > (s64)(((*(u32*)0x800000F8/4)/1000)*500)) {
+                PlayRecordState_8056F960=8;
+                return;
+            }
+        }
+    }
+    switch(PlayRecordState_8056F960) {
+    case 2: case 3: case 5: fn_80347F90(lbl_804EEE20+0xB0); break;
+    case 1: if(!PlayRecordLastError_805707CC && !PlayRecordRetry_805707C8) fn_80347F90(lbl_804EEE20+0xB0); break;
+    case 6: if(PlayRecordRetry_805707C8) fn_80347F90(lbl_804EEE20+0xB0); break;
+    }
+done:
+    PlayRecordState_8056F960=9;
 }
 
 #pragma dont_inline on
