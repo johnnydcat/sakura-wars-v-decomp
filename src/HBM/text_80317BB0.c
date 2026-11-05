@@ -1989,10 +1989,12 @@ s32 fn_80324C00(char *path, char *name) {
             fn_802D4230(path, entry.name);
             result = fn_80324C00(path, name);
             fn_802D4230(path, lbl_80423CD4);
-            if (result != -1) {
-                break;
+            if (result == -1) {
+                continue;
             }
-        } else if (fn_802247E0(name, entry.name) == 0) {
+            break;
+        }
+        if (fn_802247E0(name, entry.name) == 0) {
             result = entry.entryNum;
             break;
         }
