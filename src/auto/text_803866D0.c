@@ -7882,7 +7882,7 @@ s32 fn_803A3450(s32 arg0, s32 arg1) {
     u8 *p;
     u32 state;
 
-    ret = fn_803A33DC(arg0, arg1, fn_803A32C4);
+    ret = fn_803A33DC(arg0, arg1, (void (*)()) fn_803A32C4);
     if (ret != 0) {
         idx = fn_803A3290((void *) (arg0 + 0x2C));
         p = (u8 *) arg0 + idx * 0xB4;
@@ -10993,6 +10993,41 @@ u64 fn_803AD5E0(s32 *arg0, s32 arg1) {
     }
     return *(u64 *) fn_803AD26C(&c);
 }
+
+#pragma use_lmw_stmw on
+u64 fn_803AD6E0(s32 *arg0, s32 arg1, s32 arg2) {
+    void *fn_803ADFC8(void *, u32);
+    s32 fn_8021C530(u8 *, s32);
+    s32 fn_803ADD20(s32 *, s32 *, s32);
+    s32 fn_803ADEE8(s32 *, s32 *, s32);
+    union { u64 v; s32 w[2]; } ret;
+    u64 a;
+    u64 b;
+    u64 c;
+    s32 info[4];
+    s32 entry[6];
+    s32 n;
+    s32 next;
+    if (arg2 < 0) return *(u64 *)fn_803AD26C(&a);
+    if (fn_803ADD20(arg0, info, *arg0) == 0) return *(u64 *)fn_803AD26C(&b);
+    next = info[2];
+    n = 0;
+    for (;;) {
+        if (fn_803ADEE8(arg0, entry, next) == 0 || entry[0] == 0xC0) break;
+        if (entry[0] == 0 && (unsigned char)(fn_8021C530((u8 *)arg1, (s32)fn_803ADFC8(arg0, entry[1])) == 0)) {
+            if (n == arg2) {
+                fn_803AD26C(&ret);
+                ret.w[0] = next;
+                ret.w[1] = arg0[1];
+                return ret.v;
+            }
+            n++;
+        }
+        next = entry[5];
+    }
+    return *(u64 *)fn_803AD26C(&c);
+}
+#pragma use_lmw_stmw reset
 
 u64 fn_803AD7F8(s32 *arg0) {
     s32 fn_803ADEE8(s32 *, s32 *, s32);
