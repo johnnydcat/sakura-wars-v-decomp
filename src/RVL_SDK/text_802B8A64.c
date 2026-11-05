@@ -765,6 +765,7 @@ static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
     s8 c;
     f64 scale;
 
+    *value = 0.0;
     if (lbl_80570310 == 0) {
         return -2;
     }
@@ -782,11 +783,9 @@ static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
 
 s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     extern s32 lbl_80570310;
-    extern u8 lbl_804A6B90[];
     extern f64 lbl_80570320;
     s32 result;
     f64 value;
-    s8 c;
 
     if (lbl_80570310 == 0) {
         return -2;
@@ -795,19 +794,7 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
         return -4;
     }
     value = 0.0;
-    if (lbl_80570310 == 0) {
-        result = -2;
-    } else if (p == NULL) {
-        result = -4;
-    } else {
-        c = (s8)p[0x32];
-        if (c == 0x7F || c == -0x80) {
-            result = -3;
-        } else {
-            result = 0;
-            value = x * (1.0 - 0.007f * ((f64)(c - (s8)lbl_804A6B90[2]) / 10.0));
-        }
-    }
+    result = CalcAdjusted(p, x, &value);
     if (result < 0) {
         return result;
     }
