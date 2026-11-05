@@ -19436,8 +19436,8 @@ void fn_80063F18(void *arg0, void *fmt, ...) {
     void *obj;
     s32 v;
 
-    __builtin_va_info(&list);
     buf[0x3F] = 0;
+    __builtin_va_info(&list);
     vsnprintf(buf, 0x3F, (const char *)fmt, list);
     obj = M2C_FIELD(arg0, void **, 0x38);
     v = M2C_FIELD(obj, s32 *, 0x18);
