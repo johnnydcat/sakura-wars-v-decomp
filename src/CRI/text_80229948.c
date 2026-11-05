@@ -1,5 +1,22 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void CriFilter8_8026077C(u8 *a, u8 *b, u32 *out) {
+    u32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
+    u32 a0=a[0], b0=b[0];
+    prev=b0+a0;
+    cur=a[1]+b[1]; p0=cur+prev; prev=cur;
+    cur=a[2]+b[2]; p1=cur+prev; prev=cur;
+    cur=a[3]+b[3]; p2=cur+prev; prev=cur;
+    cur=a[4]+b[4]; p3=cur+prev; prev=cur;
+    cur=a[5]+b[5]; p4=cur+prev; prev=cur;
+    cur=a[6]+b[6]; p5=cur+prev; prev=cur;
+    cur=a[7]+b[7]; p6=cur+prev; prev=cur;
+    p7=a[8]+cur+b[8];
+    out[0]=__rlwimi(((p2+2)<<6)&0xFF00,p3+2,30,24,31)
+         | __rlwimi(((p1+2)<<14)&0xFF0000,p0+2,22,0,7);
+    out[1]=__rlwimi(((p6+2)<<6)&0xFF00,p7+2,30,24,31)
+         | __rlwimi(((p5+2)<<14)&0xFF0000,p4+2,22,0,7);
+}
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_8044ED5C;
