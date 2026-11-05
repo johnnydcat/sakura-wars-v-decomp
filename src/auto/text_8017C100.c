@@ -314,7 +314,7 @@ extern "C" void fn_8017C554(void *arg0) {
     }
 }
 
-void fn_8017C630(void *arg0) {
+extern "C" void fn_8017C630(void *arg0) {
     M2C_UNK fn_8019AD9C(s32, s32);
     M2C_UNK fn_801849BC(void *, void *);
     M2C_UNK fn_8009AE54(s32, Variant *);
@@ -582,6 +582,46 @@ void fn_8017CD04(void *arg0) {
                 fn_8037D0E8(obj, 0);
             }
         }
+    }
+}
+
+void fn_8017CDEC(void *arg0) {
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK fn_8019CDD4(s32, s32);
+    extern void *lbl_8056FF68;
+    extern s32 lbl_8056FF88;
+    Variant b;
+    Variant a;
+    void *obj;
+    s32 count;
+    s32 value;
+
+    if (!(M2C_FIELD(arg0, s32 *, 0x2D4) & 1)) {
+        if (M2C_FIELD(arg0, s32 *, 0x24) == 0) value = M2C_FIELD(arg0, s32 *, 0x14);
+        else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) value = (s32)M2C_FIELD(arg0, f32 *, 0x14);
+        else value = 0;
+        if (M2C_FIELD(lbl_8056FF68, s32 *, 4) == value) {
+            b.obj = NULL; b.value.i = 1; b.type = 0;
+            if (b.obj != NULL) { if (--M2C_FIELD(b.obj, s32 *, 8) == 0) fn_8037D0E8(0, 0); }
+            b.obj = NULL;
+            M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+            fn_8009AE54((s32)arg0 + 0x29C, &b);
+            if (&b.obj != NULL) { obj = b.obj; if (obj != NULL) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
+        } else {
+            if (M2C_FIELD(arg0, s32 *, 0x24) == 0) value = M2C_FIELD(arg0, s32 *, 0x14);
+            else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) value = (s32)M2C_FIELD(arg0, f32 *, 0x14);
+            else value = 0;
+            fn_8019CDD4(lbl_8056FF88, value);
+            M2C_FIELD(arg0, s32 *, 0x2D4) |= 1;
+        }
+    } else if (M2C_FIELD(lbl_8056FF88, s32 *, 4) & 0x20000000) {
+        a.obj = NULL; a.value.i = 1; a.type = 0;
+        if (a.obj != NULL) { if (--M2C_FIELD(a.obj, s32 *, 8) == 0) fn_8037D0E8(0, 0); }
+        a.obj = NULL;
+        M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+        fn_8009AE54((s32)arg0 + 0x29C, &a);
+        if (&a.obj != NULL) { obj = a.obj; if (obj != NULL) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
     }
 }
 
