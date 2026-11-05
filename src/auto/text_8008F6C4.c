@@ -106,7 +106,6 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
         break;
     }
 }
-#pragma global_optimizer reset
 
 #pragma push
 #pragma dont_inline on
