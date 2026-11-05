@@ -2397,6 +2397,11 @@ extern "C" void fn_800AE0E4(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x124) = -1;
 }
+
+void *fn_800AE3C4(void *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
+    return arg0;
+}
+
 #pragma cplusplus reset
 
 void *fn_800AE494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -7635,6 +7640,26 @@ void fn_800C95B0(void *arg0) {
     fn_800C9264(arg0, 0, &next);
     M2C_FIELD(arg0, s32 *, 0x60) = next;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C9A94(void *arg0) {
+s32 *p;
+s32 i;
+fn_800C91EC(arg0);
+p=(s32*)arg0;
+for(i=0;i<(M2C_FIELD(M2C_FIELD(arg0,void**,0x68),s32*,0x34)<=0?0:M2C_FIELD(M2C_FIELD(arg0,void**,0x68),s32*,0x34));i++){
+if(M2C_FIELD(p,s32*,0x6C)>=0) fn_8001B480(M2C_FIELD(arg0,s32*,0x8C),M2C_FIELD(p,s32*,0x6C),1,(i==M2C_FIELD(M2C_FIELD(arg0,void**,0x68),s32*,0x1C))+5);
+p++;
+}
+if(M2C_FIELD(arg0,void**,0x68)){
+delete (VDeleteC4224*)M2C_FIELD(arg0,void**,0x68);
+M2C_FIELD(arg0,void**,0x68)=0;
+}
+M2C_FIELD(arg0,s32*,0x6C)=-1;
+M2C_FIELD(arg0,s32*,0x70)=-1;
+M2C_FIELD(arg0,s32*,0x74)=-1;
+}
+#pragma cplusplus reset
 
 void fn_800C9C98(void *arg0) {
     M2C_UNK fn_8000CD34(s32, s32, s32);
