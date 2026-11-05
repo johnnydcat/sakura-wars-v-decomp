@@ -3246,31 +3246,32 @@ s32 fn_8023223C(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_8023229C(s32 arg0, s32 arg1, s32 arg2) {
     void fn_802449D0(BufRange *, s32, BufRange *, BufRange *);
-    void *obj;
-    BufRange range, rest;
-    s32 n;
     s32 block;
+    void *obj;
+    s32 pos;
+    s32 second;
     s32 first;
+    BufRange range, rest;
 
     obj = M2C_FIELD(arg0, void **, 0x14);
     if (obj == NULL) {
         return 0;
     }
     block = arg1 * 0x12;
-    n = (arg2 / 32) * block;
-    M2C_FIELD(*(void **)obj, void (**)(void *, s32, s32, BufRange *), 0x18)(obj, 0, n, &range);
+    pos = (arg2 / 32) * block;
+    M2C_FIELD(*(void **)obj, void (**)(void *, s32, s32, BufRange *), 0x18)(obj, 0, pos, &range);
     first = block * (range.size / block);
     memset((void *)range.start, 0, first);
     fn_802449D0(&range, first, &range, &rest);
     M2C_FIELD(*(void **)obj, void (**)(void *, s32, BufRange *), 0x20)(obj, 1, &range);
     M2C_FIELD(*(void **)obj, void (**)(void *, s32, BufRange *), 0x1C)(obj, 0, &rest);
-    M2C_FIELD(*(void **)obj, void (**)(void *, s32, s32, BufRange *), 0x18)(obj, 0, n - first, &range);
-    n = block * (range.size / block);
-    memset((void *)range.start, 0, n);
-    fn_802449D0(&range, n, &range, &rest);
+    M2C_FIELD(*(void **)obj, void (**)(void *, s32, s32, BufRange *), 0x18)(obj, 0, pos - first, &range);
+    second = block * (range.size / block);
+    memset((void *)range.start, 0, second);
+    fn_802449D0(&range, second, &range, &rest);
     M2C_FIELD(*(void **)obj, void (**)(void *, s32, BufRange *), 0x20)(obj, 1, &range);
     M2C_FIELD(*(void **)obj, void (**)(void *, s32, BufRange *), 0x1C)(obj, 0, &rest);
-    return ((first + n) / block) << 5;
+    return ((first + second) / block) << 5;
 }
 
 #pragma push
