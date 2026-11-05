@@ -2318,6 +2318,9 @@ void fn_80232680(void *arg0) {
 
 #pragma pop
 
+void fn_8023317C(void *arg0) {
+}
+
 M2C_UNK fn_80233268(s32 arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -11056,18 +11059,17 @@ void fn_802747E8(u8 *arg0) {
 }
 
 void fn_8027488C(void *arg0) {
-    u8 *temp_r5;
+    u8 *var_r5;
     u8 *temp_r8;
     s64 time;
-    u8 *var_r5;
 
-    temp_r5 = M2C_FIELD(arg0, u8 **, 0x2670);
-    if (temp_r5 == NULL) {
+    var_r5 = M2C_FIELD(arg0, u8 **, 0x2670);
+    if (var_r5 == NULL) {
         var_r5 = NULL;
     } else if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2024), s32 *, 0x20) > 0) {
         var_r5 = NULL;
     } else {
-        var_r5 = temp_r5 + 0x8A0;
+        var_r5 = var_r5 + 0x8A0;
     }
     if (var_r5 == NULL) {
         return;
