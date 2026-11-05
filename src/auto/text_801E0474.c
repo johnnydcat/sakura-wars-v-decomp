@@ -1934,13 +1934,15 @@ extern u8 lbl_803C5D70[];
 extern const f32 lbl_80574238;
 f32 color[4], pos[4], params[4];
 s32 type, handle, handle2, index;
+s32 subtype;
 f32 *p;
 f32 w2,z2,y2,x2,c,b,a;
 f32 w,z,y,x;
 f32 scale;
 f32 size;
 type=fn_801E7A80(arg0)*6;
-index=type+fn_801E7ABC(arg0);
+subtype=fn_801E7ABC(arg0);
+index=subtype+type;
 if(arg2){
 size=M2C_FIELD(lbl_803C5D70,f32*,index*0x30);
 fn_80362BB0(arg1);
