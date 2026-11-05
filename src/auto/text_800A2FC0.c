@@ -4644,6 +4644,44 @@ fn_8036DAF8(&p,0);fn_80362968(lbl_805709A0);
 }
 }
 
+s32 fn_800B111C(void *self,void *out,void *progress,s32 mode,void *start,void *end,f32 speed) {
+ void fn_803A1308(void *,void *,void *,f32);
+ void fn_803A1240(void *,void *,void *);
+ void fn_803A12B0(void *,void *,f32);
+ void fn_803A11D0(void *,void *,void *);
+ extern const f32 lbl_80571DA4;
+ Vec4B111C result,scaled,delta,tmpDelta,tmpScaled,tmpResult;
+ f32 t,ease;
+ s32 done=0;
+ *(f32 *)progress=speed*M2C_FIELD(self,f32 *,0x1c)+*(f32 *)progress;
+ if(*(f32 *)progress>lbl_80571DA4) {*(f32 *)progress=lbl_80571DA4;done=1;}
+ switch(mode) {
+ default: {
+ f32 w,z,y,x;
+ y=M2C_FIELD(end,f32 *,4);z=M2C_FIELD(end,f32 *,8);w=M2C_FIELD(end,f32 *,12);x=M2C_FIELD(end,f32 *,0);
+ M2C_FIELD(out,f32 *,0)=x;M2C_FIELD(out,f32 *,4)=y;M2C_FIELD(out,f32 *,8)=z;M2C_FIELD(out,f32 *,12)=w;
+ *(f32 *)progress=lbl_80571DA4;
+ done=1;break;
+ }
+ case 1: fn_803A1308(out,start,end,*(f32 *)progress);break;
+ case 2:
+ t=lbl_80571DA4-*(f32 *)progress;
+ ease=lbl_80571DA4-t*t;
+ fn_803A1240(&tmpDelta,end,start);
+ delta=tmpDelta;
+ fn_803A12B0(&tmpScaled,&delta,ease);
+ scaled=tmpScaled;
+ fn_803A11D0(&tmpResult,start,&scaled);
+ result=tmpResult;
+ {f32 w,z,y,x;
+ x=result.x;y=result.y;z=result.z;w=result.w;
+ M2C_FIELD(out,f32 *,0)=x;M2C_FIELD(out,f32 *,4)=y;M2C_FIELD(out,f32 *,8)=z;M2C_FIELD(out,f32 *,12)=w;
+ }
+ break;
+ }
+ return done;
+}
+
 s32 fn_800B12AC(void *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta){
  s32 fn_80381544(f32);
  f32 fn_80381560(s32);
