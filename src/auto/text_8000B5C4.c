@@ -14708,7 +14708,7 @@ void fn_800447E8(s32 arg0, s32 arg1) {
 
 M2C_UNK fn_800447F0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
-    void fn_80044D10(void *);
+    s32 fn_80044D10(void *);
     extern u8 lbl_803E5FB8[];
     extern const f32 lbl_80571360;
     u32 raw;
@@ -14821,7 +14821,7 @@ void fn_80044CE8(void *arg0, s32 arg1) {
 #pragma push
 #pragma global_optimizer off
 void fn_80044E5C(void *arg0,s32 arg1,s32 arg2) {
- void fn_80044D10(void *);
+ s32 fn_80044D10(void *);
  u32 raw;
  u32 count;
  if(arg1==0) goto first;
