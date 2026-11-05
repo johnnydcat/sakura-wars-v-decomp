@@ -2167,13 +2167,11 @@ void fn_8022EE88(void *arg0) {
             if (M2C_FIELD(arg0, s32 *, 0x28) == 0) {
                 break;
             }
-            fn_8022CC3C();
-            continue;
         }
-        fn_802371E8();
-        fn_802371E4();
-        break;
+        fn_8022CC3C();
     }
+    fn_802371E8();
+    fn_802371E4();
     fn_802371E4();
     fn_802371DC();
     if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
