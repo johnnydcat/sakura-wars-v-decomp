@@ -150,6 +150,7 @@ static inline void Mtx44_Ortho2D(f32 *m, f32 sx, f32 sy, f32 tx, f32 ty, f32 zer
     m[12] = zero; m[13] = zero; m[14] = z; m[15] = zero;
 }
 void *fn_800D85C8(void *, s32);
+void *fn_800D861C(void *, s32);
 typedef struct Transform7230 {
 u8 pad[0x44];
 f32 matrix[12];
