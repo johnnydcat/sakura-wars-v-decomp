@@ -1865,7 +1865,7 @@ s32 fn_8033E480(void *arg0){
  extern f32 lbl_805754C0,lbl_805754A8,lbl_805754B4,lbl_8056F848,lbl_8056F854;
  Point8033E870 *p,*q,*bestP,*bestQ;
  Vec2D690 v;
- f32 one,best,zero,dy,dx,scale,ratio,dot;
+ f32 best,one,zero,dx,dy,scale,dot;
  s32 reverse;
  best=lbl_805754C0;zero=lbl_805754A8;one=lbl_805754B4;
  p=(Point8033E870*)((u8*)arg0+0xF0);
@@ -1877,17 +1877,17 @@ s32 fn_8033E480(void *arg0){
  dx=q->x-p->x;dy=q->y-p->y;
  scale=one/(f32)fn_802247DC(dx*dx+dy*dy);
  v.x=dx*scale;v.y=dy*scale;
- ratio=scale*M2C_FIELD(arg0,f32*,0x544);
- if(!(ratio<=M2C_FIELD(arg0,f32*,0x548))&&!(ratio>=lbl_8056F848)){
- ratio-=M2C_FIELD(arg0,f32*,0x4D0);
- if(ratio<zero)ratio*=M2C_FIELD(arg0,f32*,0x53C);
- else ratio*=M2C_FIELD(arg0,f32*,0x538);
- if(!(ratio>=one)){
+ scale*=M2C_FIELD(arg0,f32*,0x544);
+ if(!(scale<=M2C_FIELD(arg0,f32*,0x548))&&!(scale>=lbl_8056F848)){
+ scale-=M2C_FIELD(arg0,f32*,0x4D0);
+ if(scale<zero)scale*=M2C_FIELD(arg0,f32*,0x53C);
+ else scale*=M2C_FIELD(arg0,f32*,0x538);
+ if(!(scale>=one)){
  dot=M2C_FIELD(arg0,f32*,0x4C8)*v.x+M2C_FIELD(arg0,f32*,0x4CC)*v.y;
  if(dot<zero){dot=-dot;reverse=1;}else reverse=0;
  if(!(dot<=lbl_8056F854)){
- ratio+=(one-dot)/(one-lbl_8056F854);
- if(ratio<best){best=ratio;if(reverse){bestP=q;bestQ=p;}else{bestP=p;bestQ=q;}}
+ scale+=(one-dot)/(one-lbl_8056F854);
+ if(scale<best){best=scale;if(reverse){bestP=q;bestQ=p;}else{bestP=p;bestQ=q;}}
  }}}
  }
  q++;
