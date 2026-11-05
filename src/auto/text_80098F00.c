@@ -410,22 +410,20 @@ u32 fn_80099B90(s32);
 #pragma pop
 void *tmp;
 u32 id;
-s32 chars;
 s32 empty;
 s32 step;
-void *name;
+s32 name;
 void *entry;
 fn_80099AA4(&tmp,arg1);
 id=fn_80099B90(arg1);
 entry=*arg0;
-name=tmp;
+name=(s32)tmp;
 empty=lbl_8056FC10;
-chars=(s32)name+0xc;
 while((step=M2C_FIELD(entry,s32*,0x20))!=0) {
-s32 str;
+const char *str;
 s32 equal;
-if(name) str=chars; else str=empty;
-equal=fn_8021C530(str,(s32)entry)==0;
+if(name) str=(const char*)name+0xc; else str=(const char*)empty;
+equal=fn_8021C530((s32)str,(s32)entry)==0;
 if(equal) {
 s32 len;
 if(M2C_FIELD(entry,u32*,0x18)==id) {
@@ -2140,8 +2138,9 @@ void fn_800A064C(void *arg0) {
     M2C_UNK fn_8009AE54(s32,Variant *);
     extern const f32 lbl_80571B90;
     Variant *r;
-    s32 ta = M2C_FIELD(arg0,s32 *,0x24);
-    s32 tb = M2C_FIELD(arg0,s32 *,0x38);
+    s32 tb, ta;
+    ta = M2C_FIELD(arg0,s32 *,0x24);
+    tb = M2C_FIELD(arg0,s32 *,0x38);
     if (ta == 1 || tb == 1) {
         f32 x, y;
         if (M2C_FIELD(arg0,Variant *,0x14).type == 0) x = (f32)M2C_FIELD(arg0,s32 *,0x14);
