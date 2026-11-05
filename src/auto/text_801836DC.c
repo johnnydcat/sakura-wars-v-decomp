@@ -12093,17 +12093,14 @@ void fn_801C5D5C(void *arg0, s32 arg1) {
     case 1:
         fn_801C6070(arg0);
         break;
-    case 3:
-        fn_801C6048();
-        break;
     case 6:
         fn_801C5E74(arg0);
         break;
     case 7:
         fn_801C5EE0();
         break;
-    case 8:
-        fn_801C604C();
+    case 3:
+        fn_801C6048();
         break;
     case 0xC:
         fn_801C5EE4(arg0);
@@ -12116,6 +12113,9 @@ void fn_801C5D5C(void *arg0, s32 arg1) {
         break;
     case 0xF:
         fn_801C602C(arg0);
+        break;
+    case 8:
+        fn_801C604C();
         break;
     case 0x10:
         fn_801C6050(arg0);
