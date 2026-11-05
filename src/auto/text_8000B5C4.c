@@ -2,12 +2,7 @@
 #include "common.h"
 extern u8 lbl_803E7338[];
 extern u8 lbl_803E5E38[];
-static inline void SetRandomVector(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
-    dst[3] = w;
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-}
+
 
 
 typedef struct Unk8000F39C {
