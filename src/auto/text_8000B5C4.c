@@ -3505,7 +3505,7 @@ void fn_80011C54(s32 arg0) {
 }
 
 void fn_80011C60(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_80012F34(s32, s32, s32, s32, s32);
+    s32 fn_80012F34(s32, s32, s32, s32, s32);
     extern s32 lbl_8056FCF0;
     fn_80012F34(lbl_8056FCF0, arg0, arg1, arg2, arg3);
 }
