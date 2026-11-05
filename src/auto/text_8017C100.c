@@ -1039,20 +1039,21 @@ extern "C" M2C_UNK fn_80215728(void *, void *, s32, s32);
 extern "C" M2C_UNK fn_80007508();
 extern "C" M2C_UNK lbl_80404750[12];
 extern "C" void *fn_8017E8B0(void *arg0, s32 arg1) {
+    Obj_8017E8B0 *p = (Obj_8017E8B0 *) arg0;
     VDtorObj *child;
     void *obj;
     s32 count;
     Inner_80178FB4 *temp;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, VDtorObj **, 0x2E0);
-        M2C_FIELD(arg0, void **, 0) = lbl_80404750;
-        M2C_FIELD(arg0, void **, 0x2C0) = (char *) lbl_80404750 + 0x1C;
+        child = (VDtorObj *) p->child;
+        p->vt = lbl_80404750;
+        p->subVt = (char *) lbl_80404750 + 0x1C;
         if (child != NULL) {
             child->destroy();
-            M2C_FIELD(arg0, void **, 0x2E0) = NULL;
+            p->child = NULL;
         }
-        fn_8019A2F0((char *) arg0 + 0x2C0, 0);
+        fn_8019A2F0(&p->subVt, 0);
         if (arg0 != NULL) {
             if (&((Obj_80178FB4 *) arg0)->field2B0 != NULL) {
                 obj = M2C_FIELD(arg0, void **, 0x2B0);
