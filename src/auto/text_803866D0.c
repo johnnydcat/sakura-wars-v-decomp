@@ -6241,10 +6241,10 @@ void fn_8039C5B4(Color4f *out, Color4f *in) {
     out->b = (flags & 0x1000 ? (Color4f*)(state+0x30) : in)->b;
     out->a = (flags & 0x1000 ? (Color4f*)(state+0x30) : in)->a;
     if(flags & 0x2000) {
-        tmpMul.a = out->a * M2C_FIELD(state,f32*,0x7C);
-        tmpMul.g = out->g * M2C_FIELD(state,f32*,0x74);
         tmpMul.r = out->r * M2C_FIELD(state,f32*,0x70);
+        tmpMul.g = out->g * M2C_FIELD(state,f32*,0x74);
         tmpMul.b = out->b * M2C_FIELD(state,f32*,0x78);
+        tmpMul.a = out->a * M2C_FIELD(state,f32*,0x7C);
         mul = tmpMul;
         out->r=mul.r; out->g=mul.g; out->b=mul.b; out->a=mul.a;
     }
