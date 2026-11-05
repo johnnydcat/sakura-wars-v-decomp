@@ -8536,19 +8536,17 @@ void fn_8002B340(void *arg0, void *arg1) {
     M2C_UNK fn_8039EBA4();
     extern f32 lbl_805710A8;
     extern f32 lbl_805710AC;
-    f32 mtx[12];
     f32 v[16];
+    f32 mtx[12];
     void *p;
     s32 obj;
 
     if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
         fn_8039EBA4(mtx);
         p = M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x10);
-        v[14] = lbl_805710A8;
-        obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s32 *, 0x40);
-        v[1] = lbl_805710A8;
-        v[4] = lbl_805710A8;
+        v[14] = v[1] = v[4] = lbl_805710A8;
         v[11] = lbl_805710AC;
+        obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s32 *, 0x40);
         switch ((s16) M2C_FIELD(p, s32 *, 0x18)) {
         case 1:
             if (obj != 0) {
@@ -11068,12 +11066,10 @@ void *fn_8003FA48(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  f32 fn_8039E128(f32);
  extern M2C_UNK lbl_803E5C98[16];
  extern const f32 lbl_805712A8;
- u32 flags;
 
  fn_80022978(arg0);
- flags = M2C_FIELD(arg0, u32 *, 0x14) | 0x40;
- M2C_FIELD(arg0, u32 *, 0x14) = flags;
  M2C_FIELD(arg0, void **, 4) = lbl_803E5C98;
+ M2C_FIELD(arg0, u32 *, 0x14) = M2C_FIELD(arg0, u32 *, 0x14) | 0x40;
  M2C_FIELD(arg0, s32 *, 0x30) = 0;
  M2C_FIELD(arg0, s32 *, 0x34) = 0;
  M2C_FIELD(arg0, s32 *, 0x38) = 0;
