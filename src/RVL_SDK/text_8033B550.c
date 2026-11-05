@@ -1140,8 +1140,8 @@ s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK DCFlushRange(void *, s32);
     u32 *e;
     void *v;
+    void *q;
     s32 i;
-    s32 p;
     s32 off;
     s32 ret;
 
@@ -1155,25 +1155,25 @@ s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         M2C_FIELD(arg0, s32 *, 0x10) = arg2;
         M2C_FIELD(arg0, s32 *, 0x14) = arg3;
         M2C_FIELD(arg0, s32 *, 0x18) = arg4;
-        for (p = 0; (u32)i < M2C_FIELD(arg0, u32 *, 0x14); i++, p += 8) {
-            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p + off);
+        for (; (u32)i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
+            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + i * 8 + off);
             DCFlushRange((void *)e[0], e[1]);
-            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p + off);
+            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + i * 8 + off);
             v = (void *)e[0];
             v = v != NULL ? (void *)((u8 *)v + 0x80000000) : NULL;
             e[0] = (u32)v;
         }
-        p = 0;
-        for (i = 0; (u32)i < M2C_FIELD(arg0, u32 *, 0x10); i++, p += 8) {
-            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p);
+        for (i = 0; (u32)i < M2C_FIELD(arg0, u32 *, 0x10); i++) {
+            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + i * 8);
             DCFlushRange((void *)e[0], e[1]);
-            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p);
+            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + i * 8);
             v = (void *)e[0];
             v = v != NULL ? (void *)((u8 *)v + 0x80000000) : NULL;
             e[0] = (u32)v;
         }
         DCFlushRange(M2C_FIELD(arg0, void **, 0x18), (M2C_FIELD(arg0, u32 *, 0x10) + M2C_FIELD(arg0, u32 *, 0x14)) * 8);
-        M2C_FIELD(arg0, s32 *, 0x18) = arg4 ? arg4 + (s32)0x80000000 : 0;
+        q = (void *)arg4;
+        M2C_FIELD(arg0, s32 *, 0x18) = q != NULL ? (s32)((u8 *)q + 0x80000000) : 0;
     }
     return ret;
 }
@@ -4070,14 +4070,15 @@ M2C_UNK fn_8034FC30(s32 encode, const u8 *string, void **pfont, s32 *pglyph) {
 
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-void *font; s32 glyph; s32 rem, sheet, row; u16 cols; M2C_UNK result;
+void *font; s32 glyph; s32 row, sheet, rem; s32 cols; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
 *arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
 cols = M2C_FIELD(font,u16*,0x1A);
 rem = glyph - sheet*cols*M2C_FIELD(font,u16*,0x1C);
+
 row = rem / cols;
-*arg2 = (rem % cols)*M2C_FIELD(font,u16*,0x10);
+*arg2 = (rem - row*cols)*M2C_FIELD(font,u16*,0x10);
 *arg3 = row*M2C_FIELD(font,u16*,0x12);
 if(arg4) *arg4 = ((u8*)font+M2C_FIELD(font,u16*,0x22))[glyph];
 return result;
@@ -6163,6 +6164,8 @@ s32 fn_80356660(void) {
     return 1;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_80356710(s32 *arg0) {
     extern u8 lbl_80435538[];
     u8 file[0x8C];
@@ -6174,16 +6177,16 @@ s32 fn_80356710(s32 *arg0) {
         sum += *p++;
     }
     arg0[0] = sum;
-    if (fn_80347D80((s32)lbl_80435538, file, 2) != 0) {
-        return 0;
+    if (fn_80347D80((s32)lbl_80435538, file, 2) == 0) {
+        if ((u32)fn_803472B0((s32 *)file, (s32)arg0, 0x1020) != 0x1020) {
+            fn_80347F90(file);
+            return 0;
+        }
+        return fn_80347F90(file) == 0;
     }
-    if ((u32)fn_803472B0((s32 *)file, (s32)arg0, 0x1020) != 0x1020) {
-        fn_80347F90(file);
-        return 0;
-    }
-    return fn_80347F90(file) == 0;
+    return 0;
 }
-
+#pragma pop
 extern s64 __OSExpireTime;
 extern s32 __OSExpireSetExpiredFlag;
 extern void (*__OSExpireCallback)(void);
@@ -6304,6 +6307,7 @@ void __OSPlayTimeAlarmExpired(void) {
 
 #pragma push
 #pragma inline_depth(0)
+#pragma global_optimizer off
 void __OSInitPlayTime(void) {
  s32 ESP_InitLib(void);
  void ESP_CloseLib(void);
@@ -6313,8 +6317,8 @@ void __OSInitPlayTime(void) {
  void OSReport(const char *,...);
  extern u8 __OSExpireAlarm[48];
  u8 ticket[0xD8] __attribute__((aligned(32)));
- s32 type;
  s32 remain;
+ s32 type;
  s32 ret;
  __OSExpireTime=0;
  __OSExpireCallback=NULL;
@@ -6542,10 +6546,10 @@ M2C_UNK memcpy(void *, void *, s32);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808;
-u8 status;
 SCControl *end;
 u8 *buf;
 SCControl *ctrl=(SCControl *)Control_804EF140;
+u8 status;
 u32 index;
 again:
 index=ctrl->unk15A+1;
