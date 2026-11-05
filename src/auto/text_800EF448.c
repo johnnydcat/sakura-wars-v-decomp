@@ -2467,9 +2467,8 @@ extern "C" void fn_800F35AC(void *arg0, s32 arg1) {
     if (fn_8019F8C0((s32) arg0 + 0x34) == 0xD) {
         if (M2C_FIELD(arg0, void **, 0x4CC) != NULL) {
             if (M2C_FIELD(arg0, void **, 0x4CC) != NULL) {
-                void *child = M2C_FIELD(arg0, void **, 0x4CC);
-                vtable = M2C_FIELD(child, void (***)(void *, s32), 4);
-                vtable[2](child, 1);
+                DelObj *child = M2C_FIELD(arg0, DelObj **, 0x4CC);
+                delete child;
             }
             M2C_FIELD(arg0, void **, 0x4CC) = NULL;
         }
@@ -6442,7 +6441,7 @@ void fn_800FDA78(void *arg0) {
     void *actor;
     u32 count, i, j;
     s32 bestIndex;
-    f32 best, limit, d;
+    f32 limit, best, d;
 
     q = lbl_803BC840;
     best = lbl_805724F0;
@@ -6452,21 +6451,33 @@ void fn_800FDA78(void *arg0) {
     list = (void **) (lbl_8056FFBC + 0xBB4);
     for (i = 0; i < count; i++) {
         actor = list[i];
-        tmp = M2C_FIELD(actor, Vec4 *, 0xBC);
+        tmp.x = M2C_FIELD(actor, f32 *, 0xBC);
+        tmp.y = M2C_FIELD(actor, f32 *, 0xC0);
+        tmp.z = M2C_FIELD(actor, f32 *, 0xC4);
+        tmp.w = M2C_FIELD(actor, f32 *, 0xC8);
         d = fn_80377728(&tmp, &q);
-        if (d >= best && best < limit) {
+        if (!(d < best) && best < limit) {
             best = d;
             bestIndex = i;
         }
     }
     actor = list[bestIndex];
-    tmp = M2C_FIELD(actor, Vec4 *, 0xBC);
+    tmp.x = M2C_FIELD(actor, f32 *, 0xBC);
+    tmp.y = M2C_FIELD(actor, f32 *, 0xC0);
+    tmp.z = M2C_FIELD(actor, f32 *, 0xC4);
+    tmp.w = M2C_FIELD(actor, f32 *, 0xC8);
     fn_803A1240(&result, &q, &tmp);
     for (j = 0; j < count; j++) {
         actor = list[j];
-        tmp = M2C_FIELD(actor, Vec4 *, 0xBC);
+        tmp.x = M2C_FIELD(actor, f32 *, 0xBC);
+        tmp.y = M2C_FIELD(actor, f32 *, 0xC0);
+        tmp.z = M2C_FIELD(actor, f32 *, 0xC4);
+        tmp.w = M2C_FIELD(actor, f32 *, 0xC8);
         fn_803A11D0(&tmp.x, &tmp.x, (s32) &result);
-        M2C_FIELD(actor, Vec4 *, 0xBC) = tmp;
+        M2C_FIELD(actor, f32 *, 0xBC) = tmp.x;
+        M2C_FIELD(actor, f32 *, 0xC0) = tmp.y;
+        M2C_FIELD(actor, f32 *, 0xC4) = tmp.z;
+        M2C_FIELD(actor, f32 *, 0xC8) = tmp.w;
         M2C_FIELD(actor, s32 *, 0xA4) |= 0x2000000;
         M2C_FIELD(actor, s32 *, 0xB0) |= 0x40;
     }
@@ -11610,7 +11621,7 @@ void fn_8010BD14(void *arg0) {
     s32 mode;
     f32 lo, hi, range, t;
     f32 a, b;
-    f32 one;
+    f32 step, one;
 
     count = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0xBB0);
     list = (void **) (lbl_8056FFBC + 0xBB4);
@@ -11621,11 +11632,12 @@ void fn_8010BD14(void *arg0) {
     }
     if (mgr != NULL) {
         fn_801AF97C(mgr, 0);
+        step = lbl_8057276C;
         one = lbl_80572770;
         for (i = 0; i < count; i++) {
             mode = M2C_FIELD(arg0, s32 *, 0x60);
             item = *list;
-            switch (mode) {
+            switch ((u32) mode) {
             case 0:
             case 1:
                 if (mode == 0) {
@@ -11638,11 +11650,11 @@ void fn_8010BD14(void *arg0) {
                 range = hi - lo;
                 t = fn_801AFD10(mgr, M2C_FIELD(arg0, void **, 0x4C), item, 0, mode, 1);
                 for (j = 0; j < 8; j++) {
-                    a = lo + fn_8039E128(range * lbl_8057276C);
+                    a = lo + fn_8039E128(range * step);
                     b = j == 0 ? t : lbl_80572758;
                     fn_801AF724(mgr, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(item, s32 *, 0x90), 0, 1,
                                 a, b, lbl_80572758);
-                    lo += range * lbl_8057276C;
+                    lo += range * step;
                 }
                 break;
             case 2:
