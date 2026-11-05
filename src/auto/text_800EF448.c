@@ -67,6 +67,16 @@ struct ActorVt {
     virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
 };
 
+struct UnkSelection {
+    u8 pad[4];
+    virtual void v00(); virtual void v01(); virtual void v02();
+    virtual void v03(s32, s32); virtual void v04(); virtual void v05();
+    virtual void v06(s32);
+};
+struct UnkSelectionOwner {
+    u8 pad[0x14];
+    UnkSelection selection;
+};
 struct DelObj {
     u8 pad[4];
     virtual ~DelObj();
@@ -4725,18 +4735,17 @@ s32 fn_800FF940(void *arg0, s32 arg1) {
     x = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
     switch (arg1) {
     case 3:
-        if (x != 0) {
-            return 0;
-        }
-        b = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s16 *, 0x7E);
-        a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s16 *, 0x7C);
-        v = b;
-        rem = a % b;
-        if (rem != 0) {
-            v = rem;
-        }
-        if ((s16) (a + (b - v)) > 0) {
-            return 1;
+        if (x == 0) {
+            b = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s16 *, 0x7E);
+            a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s16 *, 0x7C);
+            v = b;
+            rem = a % b;
+            if (rem != 0) {
+                v = rem;
+            }
+            if ((s16) (a + (b - v)) > 0) {
+                return 1;
+            }
         }
         return 0;
     case 10:
@@ -15131,8 +15140,8 @@ extern "C" M2C_UNK fn_8012C9E8(s32 arg0) {
     if (fn_801BFF68(arg0, 1) != 0) {
         ((ActorVt *) arg0)->v48();
     }
-    M2C_FIELD(arg0, s32 *, 0x48) = 1;
     M2C_FIELD(arg0, s32 *, 0x54) |= 0x2000;
+    M2C_FIELD(arg0, s32 *, 0x48) = 1;
     M2C_FIELD(arg0, s32 *, 0x54) |= 0x80000;
     M2C_FIELD(arg0, s32 *, 0x4CC) = 1;
     M2C_FIELD(arg0, s32 *, 0x4D0) = 1;
