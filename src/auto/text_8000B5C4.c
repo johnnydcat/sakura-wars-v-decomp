@@ -17969,6 +17969,25 @@ s32 fn_80062D1C(void) {
     return 0;
 }
 
+f32 fn_80063374(void *arg0, void *arg1, void *arg2) {
+    typedef struct {
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 w;
+    } Vec4;
+    f32 fn_803787CC(void *, void *, void *, Vec4);
+    M2C_UNK fn_803A1240();
+    Vec4 in;
+    Vec4 tmp;
+    Vec4 out;
+
+    in = *(Vec4 *)arg1;
+    fn_803A1240(&out, (f32 *)arg1 + 4, (f32 *)arg1);
+    tmp = out;
+    return fn_803787CC(arg2, arg0, &in, tmp) - M2C_FIELD(arg1, f32 *, 0x20);
+}
+
 #pragma push
 #pragma dont_inline on
 void *fn_8006343C(void *arg0, u32 arg1) {
@@ -18949,8 +18968,8 @@ extern "C" void fn_80069844(void *arg0) {
 void *target;
 u32 count;
 u32 i;
-u64 val1;
 u64 val2;
+u64 val1;
 f32 value;
 count=fn_8000FC10();
 for(i=0;i<count;i++) {
