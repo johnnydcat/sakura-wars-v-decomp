@@ -1281,6 +1281,7 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma global_optimizer off
+#pragma use_frame_pointer off
 M2C_UNK fn_8009AFF8(void **arg0,s32 value) {
 
 Variant *arg1=(Variant *)value;
