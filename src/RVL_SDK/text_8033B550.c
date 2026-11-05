@@ -6122,6 +6122,7 @@ M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return found;
 }
 
+#pragma global_optimizer off
 s32 fn_803582C0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -6164,8 +6165,7 @@ done:
 OSRestoreInterrupts(level);
 return found;
 }
-
-#pragma dont_inline on
+#pragma global_optimizer reset
 s32 fn_803583F0(u8 *arg0, M2C_UNK arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
