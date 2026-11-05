@@ -20179,6 +20179,7 @@ void fn_8004D894(void *arg0) {
 }
 
 void *fn_8004DAB4(void *arg0, s32 arg1) {
+#pragma auto_inline off
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
 
@@ -20264,16 +20265,22 @@ void fn_8004DE4C(void *arg0) {
     f32 end;
     f32 diff;
     f32 base;
-    f32 v;
-    u32 u;
 
     data = M2C_FIELD(arg0, void **, 0x2C);
-    v = M2C_FIELD(data, f32 *, 0x4);
-    u = __lwbrx(&v, 0);
-    start = *(f32 *) &u;
-    v = M2C_FIELD(data, f32 *, 0x8);
-    u = __lwbrx(&v, 0);
-    end = *(f32 *) &u;
+    {
+        f32 v;
+        u32 u;
+        v = M2C_FIELD(data, f32 *, 0x4);
+        u = __lwbrx(&v, 0);
+        start = *(f32 *) &u;
+    }
+    {
+        f32 v;
+        u32 u;
+        v = M2C_FIELD(data, f32 *, 0x8);
+        u = __lwbrx(&v, 0);
+        end = *(f32 *) &u;
+    }
     diff = end - start;
     raw = M2C_FIELD(data, u32 *, 0xC);
     type = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
@@ -20284,9 +20291,13 @@ void fn_8004DE4C(void *arg0) {
         fn_80022D94(arg0);
         off = fn_8038155C() + tmp;
         data = M2C_FIELD(arg0, void **, 0x2C);
-        v = M2C_FIELD(data, f32 *, 0x4);
-        u = __lwbrx(&v, 0);
-        base = *(f32 *) &u;
+        {
+            f32 v;
+            u32 u;
+            v = M2C_FIELD(data, f32 *, 0x4);
+            u = __lwbrx(&v, 0);
+            base = *(f32 *) &u;
+        }
         M2C_FIELD(arg0, f32 *, 0x38) = diff * fn_800233F0(off) + base;
         break;
     case 1:
@@ -20295,21 +20306,33 @@ void fn_8004DE4C(void *arg0) {
         tmp = M2C_FIELD(obj, u16 *, 0x56);
         off = fn_8038155C(obj, other, M2C_FIELD(other, f32 *, 0x30)) + tmp;
         data = M2C_FIELD(arg0, void **, 0x2C);
-        v = M2C_FIELD(data, f32 *, 0x4);
-        u = __lwbrx(&v, 0);
-        base = *(f32 *) &u;
+        {
+            f32 v;
+            u32 u;
+            v = M2C_FIELD(data, f32 *, 0x4);
+            u = __lwbrx(&v, 0);
+            base = *(f32 *) &u;
+        }
         M2C_FIELD(arg0, f32 *, 0x38) = diff * fn_800233F0(off) + base;
         break;
     case 2:
-        v = M2C_FIELD(data, f32 *, 0x4);
-        u = __lwbrx(&v, 0);
-        base = *(f32 *) &u;
+        {
+            f32 v;
+            u32 u;
+            v = M2C_FIELD(data, f32 *, 0x4);
+            u = __lwbrx(&v, 0);
+            base = *(f32 *) &u;
+        }
         M2C_FIELD(arg0, f32 *, 0x38) = fn_8039E128(diff) + base;
         break;
     case 3:
-        v = M2C_FIELD(data, f32 *, 0x4);
-        u = __lwbrx(&v, 0);
-        base = *(f32 *) &u;
+        {
+            f32 v;
+            u32 u;
+            v = M2C_FIELD(data, f32 *, 0x4);
+            u = __lwbrx(&v, 0);
+            base = *(f32 *) &u;
+        }
         M2C_FIELD(arg0, f32 *, 0x38) = fn_8039E128(diff) + base;
         break;
     }
@@ -20544,10 +20567,10 @@ M2C_UNK fn_8004ECC4(void *arg0) {
 s32 fn_8038155C();
 f32 fn_800233F0(s32);
 f32 fn_8039E128(f32);
-f32 diff,base;
+f32 diff,base,value;
 s32 index;
 u16 offset;
-void *data=M2C_FIELD(arg0,void **,0x2C);
+u8 *data=M2C_FIELD(arg0,u8 **,0x2C);
 diff=SwapF32p_8004747C(&M2C_FIELD(data,f32*,8))-SwapF32p_8004747C(&M2C_FIELD(data,f32*,4));
 switch((s32)SwapU32_80048E44(M2C_FIELD(data,u32*,12))){
 case 0:
@@ -20563,10 +20586,10 @@ base=SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32*,4));
 M2C_FIELD(arg0,f32*,0x34)=diff*fn_800233F0(index)+base;break;
 case 2:
 base=SwapF32p_8004747C(&M2C_FIELD(data,f32*,4));
-M2C_FIELD(arg0,f32*,0x34)=base+fn_8039E128(diff);break;
+value=fn_8039E128(diff);value+=base;M2C_FIELD(arg0,f32*,0x34)=value;break;
 case 3:
 base=SwapF32p_8004747C(&M2C_FIELD(data,f32*,4));
-M2C_FIELD(arg0,f32*,0x34)=base+fn_8039E128(diff);break;
+value=fn_8039E128(diff);value+=base;M2C_FIELD(arg0,f32*,0x34)=value;break;
 }
 }
 
@@ -25753,13 +25776,14 @@ void fn_800619A4(void *arg0) {
  f32 fn_8039DF18(f32);
  f32 fn_803A10FC(void *,void *);
  extern const f32 lbl_805716E4,lbl_805716E8;
- void *cur,*candidate,*previous,*next;
- void *vec,*othervec;
+ void *cur,*vec,*candidate,*previous,*next,*othervec;
  void *candidate2,*previous2,*next2;
+ f32 epsilon;
+ f32 one;
  f32 height,height2;
- f32 one=lbl_805716E4;
- f32 epsilon=lbl_805716E8;
  f32 epsilon2;
+ one=lbl_805716E4;
+ epsilon=lbl_805716E8;
  cur=arg0;
  while(cur && (candidate=M2C_FIELD(cur,void**,0x80))!=0) {
  height=M2C_FIELD(cur,f32*,0x70); previous=cur; vec=(u8*)cur+0x60;
