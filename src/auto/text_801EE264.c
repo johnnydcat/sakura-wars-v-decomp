@@ -1,6 +1,6 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
-static inline void SetPoint801F7FE8(f32 *v, f32 x, f32 y, f32 z) { extern const f32 lbl_8057457C; v[2]=z; v[0]=x; v[1]=y; v[3]=lbl_8057457C; }
+static inline void SetPoint801F7FE8(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[2]=z; v[0]=x; v[1]=y; v[3]=w; }
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
