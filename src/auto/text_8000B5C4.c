@@ -7014,7 +7014,8 @@ void fn_800180E4(void *arg0,char *arg1,s32 arg2) {
 char *strcpy(char *,const char *);
 s8 SCGetLanguage();
 extern u8 lbl_803B7618[];
-if(arg2==0) {
+switch(arg2) {
+case 0: {
 u32 language=(u8)SCGetLanguage();
 M2C_FIELD(arg0,u32 *,0x1C)=language;
 switch(language) {
@@ -7029,12 +7030,13 @@ case 7: strcpy(arg1,(char *)lbl_803B7618+278);break;
 case 9: strcpy(arg1,(char *)lbl_803B7618+294);break;
 default:M2C_FIELD(arg0,u32 *,0x1C)=0;strcpy(arg1,(char *)lbl_803B7618+0xAA);break;
 }
+} break;
+case 1: strcpy(arg1,(char *)lbl_803B7618+310); break;
+case 2: strcpy(arg1,(char *)lbl_803B7618+324); break;
+case 3: strcpy(arg1,(char *)lbl_803B7618+333); break;
+case 4: strcpy(arg1,(char *)lbl_803B7618+344); break;
+case 5: strcpy(arg1,(char *)lbl_803B7618+361); break;
 }
-else if(arg2==1) strcpy(arg1,(char *)lbl_803B7618+310);
-else if(arg2==2) strcpy(arg1,(char *)lbl_803B7618+324);
-else if(arg2==3) strcpy(arg1,(char *)lbl_803B7618+333);
-else if(arg2==4) strcpy(arg1,(char *)lbl_803B7618+344);
-else if(arg2==5) strcpy(arg1,(char *)lbl_803B7618+361);
 }
 
 #pragma pop
@@ -11477,20 +11479,20 @@ void fn_800271A4(void *arg0,s32 arg1,f32 dt) {
  data=M2C_FIELD(arg0,void**,0x2C);
  if(SwapU32_80048E44(M2C_FIELD(data,u32*,0))) {
  raw=M2C_FIELD(data,f32*,4);time=M2C_FIELD(owner,f32*,0x4C);
- if(time<SwapF32_8004747C(raw))return;
- if(time<=lbl_80571040+SwapF32_8004747C(raw))fn_80027540(arg0);
+ if(time<SwapF32p_8004747C(&raw))return;
+ if(time<=lbl_80571040+SwapF32p_8004747C(&raw))fn_80027540(arg0);
  }else {
  time=fn_80022D94(arg0);raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,4);
- if(time<SwapF32_8004747C(raw))return;
- if(time<=lbl_80571040+SwapF32_8004747C(raw))fn_80027540(arg0);
+ if(time<SwapF32p_8004747C(&raw))return;
+ if(time<=lbl_80571040+SwapF32p_8004747C(&raw))fn_80027540(arg0);
  }
  M2C_FIELD(arg0,f32*,0x7C)=(f32)fn_802240F0(M2C_FIELD(arg0,f32*,0x78));
  data=M2C_FIELD(arg0,void**,0x2C);
  time=M2C_FIELD(arg0,f32*,0x78)+dt;
  M2C_FIELD(arg0,f32*,0x78)=time;
  raw=M2C_FIELD(data,f32*,8);
- if(time<=SwapF32_8004747C(raw)||SwapF32_8004747C(raw)<lbl_80571030)fn_80027A10(arg0,arg1,dt);
- else if(time<=SwapF32_8004747C(raw)+SwapF32_8004747C(M2C_FIELD(data,f32*,0xC))) {
+ if(time<=SwapF32p_8004747C(&raw)||SwapF32p_8004747C(&raw)<lbl_80571030)fn_80027A10(arg0,arg1,dt);
+ else if(time<=SwapF32p_8004747C(&raw)+SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))) {
  fn_80027A10(arg0,arg1,dt);fn_800282CC(arg0);
  }
  }
@@ -13839,7 +13841,7 @@ s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     f32 fn_800303C4(void *, s32, f32, f32);
     f32 fn_80022D94(void *);
     s32 fn_8038155C();
-    s32 off = 0;
+    s32 off;
     void *obj;
     void *other;
     void *item;
@@ -19932,7 +19934,7 @@ void *obj;
 void *other;
 void *p;
 u32 raw;
-s32 off = 0;
+u32 off = 0;
 s32 kind;
 u32 uH; f32 vH;
 u32 uG; f32 vG;
@@ -19983,19 +19985,17 @@ vA = M2C_FIELD(p, f32 *, 8);
 uA = __lwbrx(&vA, 0);
 fa = *(f32 *)&uA;
 res58 = fn_80049288(arg0, off + 2, fa, fb);
-p = M2C_FIELD(arg0, void **, 0x2C);
-vC = M2C_FIELD(p, f32 *, 0x10);
+vC = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10);
 uC = __lwbrx(&vC, 0);
 fb = *(f32 *)&uC;
-vD = M2C_FIELD(p, f32 *, 4);
+vD = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4);
 uD = __lwbrx(&vD, 0);
 fa = *(f32 *)&uD;
 res54 = fn_80049288(arg0, off + 1, fa, fb);
-p = M2C_FIELD(arg0, void **, 0x2C);
-vF = M2C_FIELD(p, f32 *, 0xC);
+vF = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC);
 uF = __lwbrx(&vF, 0);
 fb = *(f32 *)&uF;
-vE = M2C_FIELD(p, f32 *, 0);
+vE = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0);
 uE = __lwbrx(&vE, 0);
 fa = *(f32 *)&uE;
 res50 = fn_80049288(arg0, off, fa, fb);
@@ -23792,32 +23792,30 @@ s32 fn_80056F2C(void *arg0) {
 s32 fn_8039E1C8(s32 n);
 s32 fn_80056F8C(void *arg0) {
     u32 a, b;
-    s32 lo, r, m;
+    s32 r, m;
     switch (*(s32 *)((u8 *)arg0 + 0x44)) {
     case 0:
         a = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x14);
         b = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x18);
-        return fn_8039E1C8((s32)((((b >> 8) & 0xFF00) | (b >> 24) | (((b << 8) & 0xFF0000) | (b << 24))) - (((a >> 8) & 0xFF00) | (a >> 24) | (((a << 8) & 0xFF0000) | (a << 24)))) + 1)
-            + (s32)(((a >> 8) & 0xFF00) | (a >> 24) | (((a << 8) & 0xFF0000) | (a << 24)));
+        return fn_8039E1C8((s32)(ABDA_SWAP32(b) - ABDA_SWAP32(a)) + 1) + (s32)ABDA_SWAP32(a);
     case 1:
         a = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x14);
         b = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x18);
-        r = (s32)(((a >> 8) & 0xFF00) | (a >> 24) | (((a << 8) & 0xFF0000) | (a << 24))) + fn_8039E1C8((s32)(((b >> 8) & 0xFF00) | (b >> 24) | (((b << 8) & 0xFF0000) | (b << 24))) + (*(s32 *)((u8 *)arg0 + 0x38) - (s32)(((a >> 8) & 0xFF00) | (a >> 24) | (((a << 8) & 0xFF0000) | (a << 24)))) + 1);
+        r = (s32)ABDA_SWAP32(a) + fn_8039E1C8((s32)ABDA_SWAP32(b) + (*(s32 *)((u8 *)arg0 + 0x38) - (s32)ABDA_SWAP32(a)) + 1);
         m = *(s32 *)((u8 *)arg0 + 0x38);
         if (r >= m) r -= m;
         return r;
     case 2:
         a = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x18);
         b = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x14);
-        r = (s32)(((a >> 8) & 0xFF00) | (a >> 24) | (((a << 8) & 0xFF0000) | (a << 24))) + fn_8039E1C8((s32)(((b >> 8) & 0xFF00) | (b >> 24) | (((b << 8) & 0xFF0000) | (b << 24))) + (*(s32 *)((u8 *)arg0 + 0x38) - (s32)(((a >> 8) & 0xFF00) | (a >> 24) | (((a << 8) & 0xFF0000) | (a << 24)))) + 1);
+        r = (s32)ABDA_SWAP32(a) + fn_8039E1C8((s32)ABDA_SWAP32(b) + (*(s32 *)((u8 *)arg0 + 0x38) - (s32)ABDA_SWAP32(a)) + 1);
         m = *(s32 *)((u8 *)arg0 + 0x38);
         if (r >= m) r -= m;
         return r;
     case 3:
         a = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x18);
         b = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0x14);
-        return fn_8039E1C8((s32)((((b >> 8) & 0xFF00) | (b >> 24) | (((b << 8) & 0xFF0000) | (b << 24))) - (((a >> 8) & 0xFF00) | (a >> 24) | (((a << 8) & 0xFF0000) | (a << 24)))) + 1)
-            + (s32)(((a >> 8) & 0xFF00) | (a >> 24) | (((a << 8) & 0xFF0000) | (a << 24)));
+        return fn_8039E1C8((s32)(ABDA_SWAP32(b) - ABDA_SWAP32(a)) + 1) + (s32)ABDA_SWAP32(a);
     }
     return 1;
 }
