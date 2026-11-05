@@ -1,6 +1,8 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+extern s8 lbl_8056FFD8;
+extern s32 lbl_8056FFE0[2];
 extern u8 lbl_80405310[];
 extern f32 lbl_80573310, lbl_80573314, lbl_80573318;
 extern void *lbl_8056FF40;
@@ -11462,10 +11464,10 @@ s32 fn_801C113C(void*);
 M2C_UNK fn_801A9A14(void*,s32,s32);
 
 void *world=(u8*)lbl_8056FFBC+0x64;
+void *actor;
 void *entry; void *p; void **ref; 
 u8 *outer,*inner;
 u32 i,j; s32 found,check;
-void *actor;
 actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
 if(actor) {
 switch(M2C_FIELD(actor,s32*,0x3b4)) {
