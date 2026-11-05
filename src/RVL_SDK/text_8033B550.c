@@ -1832,8 +1832,8 @@ s32 fn_8033E290(void *arg0) {
                     dx=q->x-p->x; dy=q->y-p->y;
                     scale=one/(f32)fn_802247DC(dx*dx+dy*dy);
                     dx*=scale; dy*=scale;
-                    ratio=M2C_FIELD(arg0,f32*,0x544)*scale;
                     RotatePairD690(&v,(Vec2D690*)((u8*)arg0+0xDC),dx,dy);
+                    ratio=M2C_FIELD(arg0,f32*,0x544)*scale;
                     if (!(ratio<=M2C_FIELD(arg0,f32*,0x548)) && !(ratio>=lbl_8056F848)) {
                         dot=M2C_FIELD(arg0,f32*,0x4EC)*v.x+M2C_FIELD(arg0,f32*,0x4F0)*v.y;
                         if(dot<zero) {
