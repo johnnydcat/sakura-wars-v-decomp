@@ -1338,7 +1338,7 @@ return result;
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-s32 fn_80226130(u8 *arg0, s8 arg1, s32 *arg2, s32 *arg3) {
+s32 fn_80226130(u8 *arg0, u8 arg1, s32 *arg2, s32 *arg3) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     
     s32 fn_80226818(s32 *, s32 *);
