@@ -8571,6 +8571,12 @@ s32 fn_800C275C(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 **, 0x1C)[M2C_FIELD(inner, s32 **, 0x3C)[arg1] * 2] != 0;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_800C2B9C(void *arg0, s32 arg1) {
+    return arg0;
+}
+#pragma cplusplus reset
+
 s32 fn_800C2CF0(void *arg0, s32 arg1) {
     u32 i;
 
