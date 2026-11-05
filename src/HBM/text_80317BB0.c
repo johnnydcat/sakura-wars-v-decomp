@@ -105,10 +105,11 @@ struct VNode80325 {
 };
 struct VItem80318 {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual s32 s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s04(); virtual void s05(); virtual s32 s06(); virtual s32 s07(s32);
+    virtual void s08(s32,s32); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12(f32,f32); virtual void s13(); virtual void s14(); virtual void s15();
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(void *);
+    virtual s32 s20(); virtual s32 s21(f32,f32);
 };
 #pragma cplusplus reset
 static inline void WriteMTXPS4x3(const __vec2x32float__ *src, volatile __vec2x32float__ *dst) {
@@ -2643,6 +2644,33 @@ if(cb) cb(1,0);
 M2C_FIELD(arg0,u8*,0x97)=1;
 }
 
+void fn_8031F2F0(void *arg0,s32 arg1) {
+extern void *lbl_80423A50[];
+extern const s32 lbl_803D8110[];
+void **names=lbl_80423A50+arg1*4;
+u8 *channel=(u8 *)arg0+arg1*24;
+s32 i;
+void *p;
+for(i=0;i<4;i++,names++) {
+if(i<M2C_FIELD(channel,u8 *,0x1C0)) {
+p=CallBinder13(M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10),*names,1);
+M2C_FIELD(p,HBMPaneVisibility *,0xCF).visible=1;
+} else {
+p=CallBinder13(M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10),*names,1);
+M2C_FIELD(p,HBMPaneVisibility *,0xCF).visible=0;
+}
+}
+if(M2C_FIELD(channel,u8 *,0x1C0)<2) {
+i=FindHBMEntry(lbl_803D8110,arg1+31,21);
+p=M2C_FIELD((u8 *)arg0+i*4,void **,0x2F0); fn_80317BF0(p); M2C_FIELD(p,s32 *,0x14)=1;
+} else {
+i=FindHBMEntry(lbl_803D8110,arg1+31,17);
+p=M2C_FIELD((u8 *)arg0+i*4,void **,0x2F0); fn_80317BF0(p); M2C_FIELD(p,s32 *,0x14)=1;
+}
+if(M2C_FIELD(arg0,s32 *,0x7C)<100) M2C_FIELD(arg0,s32 *,0x7C)=0;
+fn_8031A280(M2C_FIELD((u8 *)arg0+arg1*4,s32 **,0x2AC));
+}
+
 #pragma global_optimizer off
 void fn_8031F500(void *arg0) {
 void fn_803139F0(s32,s32,s32);
@@ -3207,7 +3235,6 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
     f32 frame, bias;
-    u8 color;
     u8 *resource;
     u8 *track;
     u8 *animation;
@@ -3217,6 +3244,7 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     s32 i;
     s32 j;
     u16 visible;
+    u8 color;
     resource=M2C_FIELD(arg0,u8**,0xC);
     bias=((const f32*)&lbl_803D8424)[0];
     animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
@@ -3246,7 +3274,7 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
             if(group[4]>0) {
                 for(;j<group[4];tracks++,j++) {
                     track=group+*tracks;
-                    StoreHBMColorByte(&color,fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame)+bias);
+                    color=(u8)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame)+bias);
                     SetHBMPaneColor(arg2,track[1],color);
                 }
             }
