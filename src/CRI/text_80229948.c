@@ -9876,6 +9876,36 @@ s32 fn_80253E64(s32 arg0) {
  return result;
 }
 
+s32 fn_802540AC(void *arg0) {
+    M2C_UNK fn_8024E658(s32, ...);
+    void *fn_802519D4(void);
+    s32 fn_802541D8(void *);
+    extern const char lbl_803D1050[];
+    extern u8 lbl_80413548[];
+    extern s32 lbl_8046E734;
+    extern void *lbl_8046E738[];
+    s32 ret;
+    void *p;
+    if (lbl_8046E734 != 1) return 0;
+    if (arg0 == NULL) { fn_8024E658((s32)(lbl_803D1050 + 0x29)); return 0; }
+    if (M2C_FIELD(arg0, s32 *, 0) != 1) return 0;
+    if (M2C_FIELD(arg0, s32 *, 0x7C) == 1) return 0;
+    if (M2C_FIELD(fn_802519D4(), s32 *, 0x24) == 1) return 0;
+    if (M2C_FIELD(arg0, s32 *, 0x678) == 1) return 0;
+    p = lbl_8046E738[0];
+    if (p != NULL) {
+        M2C_FIELD(lbl_80413548, void **, 0xC) = arg0;
+        M2C_FIELD(*(void **)p, void (**)(void *, u8 *), 0x24)(p, lbl_80413548 + 4);
+    }
+    ret = fn_802541D8(arg0);
+    p = lbl_8046E738[0];
+    if (p != NULL) {
+        M2C_FIELD(lbl_80413548, s32 **, 0x74) = &ret;
+        M2C_FIELD(*(void **)p, void (**)(void *, u8 *), 0x24)(p, lbl_80413548 + 0x6C);
+    }
+    return ret;
+}
+
 void fn_8025446C(s32 arg0) {
     M2C_FIELD(fn_802519D4(), s32 *, 0x58) = arg0;
 }
@@ -11299,21 +11329,22 @@ void fn_8025AF9C(void *arg0) {
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
-        s32 s0,s1,s2,s3,s4,s5,s6,s7,s8;
-        s0=b[0]+a[0];
+        s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
+        s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
-        s1=b[1]+a[1];
-        s2=b[2]+a[2];
-        s3=b[3]+a[3];
-        s4=b[4]+a[4];
-        s7=b[7]+a[7];
-        s5=b[5]+a[5];
-        s6=b[6]+a[6];
-        s8=a[8]+s7+b[8];
-        out[0]=__rlwimi(((s3+s2+2)<<6)&0xFF00,s4+s3+2,30,24,31)
-             | __rlwimi(((s2+s1+2)<<14)&0xFF0000,s1+s0+2,22,0,7);
-        out[1]=__rlwimi(((s7+s6+2)<<6)&0xFF00,s8+2,30,24,31)
-             | __rlwimi(((s6+s5+2)<<14)&0xFF0000,s5+s4+2,22,0,7);
+        prev=b0+a0;
+        cur=a[1]+b[1]; p0=cur+prev; prev=cur;
+        cur=a[2]+b[2]; p1=cur+prev; prev=cur;
+        cur=a[3]+b[3]; p2=cur+prev; prev=cur;
+        cur=a[4]+b[4]; p3=cur+prev; prev=cur;
+        cur=a[5]+b[5]; p4=cur+prev; prev=cur;
+        cur=a[6]+b[6]; p5=cur+prev; prev=cur;
+        cur=a[7]+b[7]; p6=cur+prev;
+        p7=a[8]+cur+b[8];
+        out[0]=__rlwimi(((p2+2)<<6)&0xFF00,p3+2,30,24,31)
+             | __rlwimi(((p1+2)<<14)&0xFF0000,p0+2,22,0,7);
+        out[1]=__rlwimi(((p6+2)<<6)&0xFF00,p7+2,30,24,31)
+             | __rlwimi(((p5+2)<<14)&0xFF0000,p4+2,22,0,7);
         a+=stride; b+=stride; out+=2;
     }
 }
