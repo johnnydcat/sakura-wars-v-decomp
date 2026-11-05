@@ -3580,6 +3580,33 @@ s32 fn_8023E278(void *arg0) {
     return ret;
 }
 
+s32 fn_8023E780(void *arg0) {
+    extern s32 lbl_80454E30[];
+    extern s32 lbl_80454E34[];
+    extern const u8 lbl_803CC7D0[];
+    s32 (*func)(s32);
+    void (*cb)(s32, const u8 *, s32);
+    s32 ret = 0;
+
+    if (arg0 == NULL) {
+        cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
+        if (cb != NULL) {
+            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x547, 0);
+        }
+        return 0;
+    }
+    func = M2C_FIELD(*(void **) arg0, s32 (**)(s32), 0x38);
+    if (func != NULL) {
+        ret = func(M2C_FIELD(arg0, s32 *, 4));
+    } else {
+        cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
+        if (cb != NULL) {
+            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x564, 0);
+        }
+    }
+    return ret;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -10727,6 +10754,16 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     hours = hours * 3600;
     *arg2 = sub * (ms / 2) + (ticks * (hours + (secs + mins)) + a * ms);
     *arg3 = ticks;
+}
+
+void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+    s32 ms;
+
+    ms = 1000 / arg4;
+    *arg2 = M2C_FIELD(arg1, s16 *, 0x1E) * (ms / 2) +
+            ((30000 / arg4) * (M2C_FIELD(arg1, s32 *, 8) * 3600 + (M2C_FIELD(arg1, s32 *, 0x10) + M2C_FIELD(arg1, s32 *, 0xC) * 60)) +
+             (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * ms);
+    *arg3 = arg0 / arg4;
 }
 
 void fn_8027FC4C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
