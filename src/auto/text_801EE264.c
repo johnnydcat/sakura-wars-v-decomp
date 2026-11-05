@@ -2423,18 +2423,19 @@ void fn_801F9F5C(void *arg0) {
 void fn_801FA0A0(void *arg0) {
 s32 fn_80095D1C(s32); u8 *fn_801E6A6C(s32);
 M2C_UNK fn_8009AE54(s32,Variant*); M2C_UNK fn_8037D0E8(void*,M2C_UNK);
-Variant v,v2; void *obj; u8 *p; s32 value,count;
+Variant v,v2; void *obj; u8 *p; s32 type; s32 value,count;
 p=fn_801E6A6C(fn_80095D1C(0x1014));
-if(M2C_FIELD(arg0,s32*,0x24)==0)value=M2C_FIELD(arg0,s32*,0x14);
-else if(M2C_FIELD(arg0,s32*,0x24)==1)value=(s32)M2C_FIELD(arg0,f32*,0x14);
+type=M2C_FIELD(arg0,s32*,0x24);
+if(type==0)value=M2C_FIELD(arg0,s32*,0x14);
+else if(type==1)value=(s32)M2C_FIELD(arg0,f32*,0x14);
 else value=0;
 if(value<0)goto invalid;
-if(M2C_FIELD(arg0,s32*,0x24)==0)value=M2C_FIELD(arg0,s32*,0x14);
-else if(M2C_FIELD(arg0,s32*,0x24)==1)value=(s32)M2C_FIELD(arg0,f32*,0x14);
+if(type==0)value=M2C_FIELD(arg0,s32*,0x14);
+else if(type==1)value=(s32)M2C_FIELD(arg0,f32*,0x14);
 else value=0;
 if(value>=3)goto invalid;
-if(M2C_FIELD(arg0,s32*,0x24)==0)value=M2C_FIELD(arg0,s32*,0x14);
-else if(M2C_FIELD(arg0,s32*,0x24)==1)value=(s32)M2C_FIELD(arg0,f32*,0x14);
+if(type==0)value=M2C_FIELD(arg0,s32*,0x14);
+else if(type==1)value=(s32)M2C_FIELD(arg0,f32*,0x14);
 else value=0;
 v.value.i=M2C_FIELD(p+value*0x24,s32*,0x30);v.obj=NULL;v.type=0;
 M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
