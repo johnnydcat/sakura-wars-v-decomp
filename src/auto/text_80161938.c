@@ -2916,6 +2916,32 @@ void fn_80170C50(void *arg0) {
     fn_800B15F8(M2C_FIELD(arg0, s32 *, 0x50), sp8);
 }
 
+void fn_80170FD4(void *arg0,s32 arg1) {
+s32 fn_8019F8C0(void*);
+extern void *lbl_8056FF68;
+void *p,*limits;
+s32 value,x,y,offset=0,zero=0,kind,lo,hi;
+p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+if(p) limits=(u8*)M2C_FIELD(p,void**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C;else limits=0;
+value=M2C_FIELD(arg0,s32*,0x6C);x=(value&0xFFFF)|0xFFFF0000;if(value>=0) x=value&0xFFFF;if(x>=0x8000) x-=0xFFFF;else if(x< -0x8000) x+=0xFFFF;M2C_FIELD(arg0,s32*,0x6C)=x;
+if(x< -M2C_FIELD(limits,s32*,0x138)) M2C_FIELD(arg0,s32*,0x6C)=-M2C_FIELD(limits,s32*,0x138);
+else if(x> -M2C_FIELD(limits,s32*,0x134)) M2C_FIELD(arg0,s32*,0x6C)=-M2C_FIELD(limits,s32*,0x134);
+if(M2C_FIELD(arg0,s32*,0x60)==8) {
+kind=fn_8019F8C0((u8*)arg0+0x34);
+lo=M2C_FIELD(limits,s32*,0x134);hi=M2C_FIELD(limits,s32*,0x138);
+offset=0;
+if(kind==4) offset=0x8000;
+else if(kind==18) {
+offset=-0x4000;if(M2C_FIELD(lbl_8056FF68,s32*,8)==0) offset=0x4000;
+value=M2C_FIELD(arg0,s32*,0x70);y=(value&0xFFFF)|0xFFFF0000;if(value>=0) y=value&0xFFFF;if(y>=0x8000) y-=0xFFFF;else if(y< -0x8000) y+=0xFFFF;M2C_FIELD(arg0,s32*,0x70)=y;
+}
+hi+=offset;lo+=offset;
+value=M2C_FIELD(arg0,s32*,0x70);
+if(value>hi) M2C_FIELD(arg0,s32*,0x70)=hi;else if(value<lo) M2C_FIELD(arg0,s32*,0x70)=lo;
+}
+if(arg1) {M2C_FIELD(arg0,s32*,0x6C)=zero;M2C_FIELD(arg0,s32*,0x70)=offset;M2C_FIELD(arg0,s32*,0x74)=0;M2C_FIELD(arg0,void**,0x78)=limits;}
+}
+
 void fn_801711A0(void *arg0) {
     M2C_UNK fn_800B15F8(s32, void *);
     M2C_UNK fn_800B167C(s32, void *);
@@ -3266,8 +3292,8 @@ void fn_801744FC(void *arg0) {
     s32 v;
 
     fn_8016F920(arg0, 2);
-    M2C_FIELD(arg0, s32 *, 0x60) = M2C_FIELD(arg0, s32 *, 0xF4);
     M2C_FIELD(arg0, u32 *, 4) &= ~0x40;
+    M2C_FIELD(arg0, s32 *, 0x60) = M2C_FIELD(arg0, s32 *, 0xF4);
     M2C_FIELD(arg0, u32 *, 4) |= 2;
     t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     if (t != NULL) e = (s32 *)(M2C_FIELD(t, s32 *, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C);
