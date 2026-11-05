@@ -12918,7 +12918,7 @@ void *fn_800CC838(void *arg0, s32 arg1, s32 arg2) {
 void *fn_800CC898(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void fn_800CC95C();
+    void fn_800CC95C(void *, void *);
     extern M2C_UNK lbl_803ECDB8[14];
 
     if (arg0 != NULL) {
