@@ -1908,12 +1908,14 @@ M2C_UNK fn_800F3858(void *arg0, s32 arg1, s32 arg2) {
     void *temp_r31;
     void *temp_r3;
     s32 obj;
+    u32 v;
 
     if (fn_8019F8C0((s32) ((u8 *) arg0 + 0x34)) == 0xD && (u32) arg1 < 6U) {
         temp_r31 = lbl_803BC2D0 + arg1 * 0xC;
         if (arg2 == 0) {
+            v = M2C_FIELD(lbl_8056FF68, u32 *, 0x248) & ~M2C_FIELD(temp_r31, u32 *, 8);
             if (lbl_8056FF6C == 0) {
-                M2C_FIELD(lbl_8056FF68, u32 *, 0x248) &= ~M2C_FIELD(temp_r31, u32 *, 8);
+                M2C_FIELD(lbl_8056FF68, u32 *, 0x248) = v;
             }
             temp_r3 = M2C_FIELD(arg0, void **, 0x4CC);
             if (temp_r3 != NULL) {
@@ -21947,4 +21949,5 @@ s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 0;
 }
-
+extern u8 lbl_803F9958[];
+extern f32 lbl_805724C0;
