@@ -1,5 +1,19 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+extern char lbl_803EC038[];
+#pragma cplusplus on
+struct ScriptCommand5720 {
+    virtual void destroy(s32);
+    virtual void v0C();
+    virtual void finish();
+    virtual void start(s32, s32);
+    virtual void record();
+    void (ScriptCommand5720::*state)();
+};
+extern "C" u16 fn_80098F94(void *);
+extern "C" void *fn_8009D604(s32, u16, void *, s32);
+extern "C" M2C_UNK fn_8000ED4C(char *, ...);
+#pragma cplusplus reset
 void *fn_800C7C00(void *, u32);
 extern const f32 lbl_80572010, lbl_80572014, lbl_80572018;
 extern s32 lbl_803ECECC[3];
