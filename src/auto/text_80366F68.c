@@ -5306,6 +5306,81 @@ s32 fn_803721C4(void *arg0) {
     return 1;
 }
 
+s32 fn_80372228(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, f32 *arg6) {
+    typedef struct {
+        s32 a0;
+        void *a4;
+        s32 a8;
+        s32 aC;
+        f32 v[4];
+        s32 a20;
+    } Blk;
+    s32 fn_80374F9C();
+    s32 fn_80372F34(s32);
+    void *fn_80362AA4(s32, s32, s32);
+    M2C_UNK fn_8036A57C(s32, s32);
+    u32 type;
+    s32 kind;
+    Blk *buf;
+    void *o1;
+    void *o2;
+    void *o3;
+
+    if (M2C_FIELD(arg5, s32 *, 0x3C) != 0) {
+        type = fn_80374F9C(M2C_FIELD(arg5, s32 *, 0x3C));
+        if ((type & 0xFF000000) == 0xF3000000) {
+            if ((u8)type == 0x13) {
+                kind = 0;
+            } else if ((u8)type == 0x11) {
+                kind = 1;
+            } else {
+                goto fail;
+            }
+            buf = (Blk *)fn_80372F34(0x6C);
+            if (buf == NULL) {
+                return 0;
+            }
+            o1 = fn_80362AA4(arg0, 7, 4);
+            o2 = fn_80362AA4(arg0, 7, 8);
+            o3 = fn_80362AA4(arg0, 7, 0xC);
+            if (o1 == NULL || o2 == NULL || o3 == NULL) {
+                return 0;
+            }
+            buf[0].a0 = arg2;
+            buf[0].a4 = arg5;
+            buf[0].a8 = kind;
+            buf[0].aC = arg4;
+            buf[0].a20 = arg3;
+            buf[1].a0 = arg2;
+            buf[1].a4 = arg5;
+            buf[1].a8 = kind;
+            buf[1].aC = arg4;
+            buf[1].a20 = arg3;
+            buf[2].a0 = arg2;
+            buf[2].a4 = arg5;
+            buf[2].a8 = kind;
+            buf[2].aC = arg4;
+            buf[2].a20 = arg3;
+            M2C_FIELD(M2C_FIELD(o1, void **, 8), void **, 4) = (void *)fn_80372128;
+            M2C_FIELD(M2C_FIELD(o1, void **, 8), void **, 0) = &buf[0];
+            M2C_FIELD(M2C_FIELD(o2, void **, 8), void **, 4) = (void *)fn_80372184;
+            M2C_FIELD(M2C_FIELD(o2, void **, 8), void **, 0) = &buf[1];
+            if (arg6 != NULL) {
+                buf[2].v[0] = arg6[0];
+                buf[2].v[1] = arg6[1];
+                buf[2].v[2] = arg6[2];
+                buf[2].v[3] = arg6[3];
+            }
+            M2C_FIELD(M2C_FIELD(o3, void **, 8), void **, 4) = (void *)fn_803721C4;
+            M2C_FIELD(M2C_FIELD(o3, void **, 8), void **, 0) = &buf[2];
+            return 1;
+        }
+    }
+fail:
+    fn_8036A57C(3, 0x60);
+    return 0;
+}
+
 s32 fn_803723F0(void) {
     extern s32 lbl_80570A30;
     lbl_80570A30 = 0;
