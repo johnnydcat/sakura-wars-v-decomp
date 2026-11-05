@@ -1659,9 +1659,9 @@ fn_8006063C((u8*)dest+0x4C);
 #pragma cplusplus reset
 }
 
-#pragma dont_inline off
-
+void fn_80187CE8(s32, s32);
 #pragma global_optimizer on
+#pragma dont_inline off
 void fn_80187CE8(s32 arg0, s32 arg1) {
     void *fn_80187768(void *, s32);
     fn_80187768((void *) (arg0 - 0x14), arg1);
@@ -4690,12 +4690,18 @@ extern void *lbl_8056FF94;
 extern s32 lbl_8056FFA0,lbl_8056FF9C,lbl_8056FF98,lbl_8056FF68,lbl_8056FF6C;
 void *p=lbl_8056FF94;
 DelObj *obj;
+s32 value;
+s32 zero=0;
 if(p) {
-if(M2C_FIELD(p,s32 *,0)) M2C_FIELD(p,s32 *,0)=0;
-if(M2C_FIELD(p,s32 *,8)) M2C_FIELD(p,s32 *,8)=0;
+value=M2C_FIELD(p,s32 *,0);
+if(value) M2C_FIELD(p,s32 *,0)=zero;
+value=M2C_FIELD(p,s32 *,8);
+if(value) M2C_FIELD(p,s32 *,8)=zero;
 p=(u8*)p+0x10;
-if(M2C_FIELD(p,s32 *,0)) M2C_FIELD(p,s32 *,0)=0;
-if(M2C_FIELD(p,s32 *,8)) M2C_FIELD(p,s32 *,8)=0;
+value=M2C_FIELD(p,s32 *,0);
+if(value) M2C_FIELD(p,s32 *,0)=zero;
+value=M2C_FIELD(p,s32 *,8);
+if(value) M2C_FIELD(p,s32 *,8)=zero;
 obj=(DelObj *)lbl_8056FFA0;
 if(obj) {delete obj; lbl_8056FFA0=0;}
 obj=(DelObj *)lbl_8056FF9C;
