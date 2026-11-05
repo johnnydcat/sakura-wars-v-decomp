@@ -738,6 +738,63 @@ M2C_UNK fn_80224EF0(void *dest, const void *source, M2C_UNK n) {
     return (M2C_UNK)dest;
 }
 
+s32 fn_8022502C(s32 *arg0, s32 arg1, s32 arg2) {
+    u32 addr;
+    u32 n;
+    u32 base;
+    u32 offset;
+    u32 mask;
+    u32 val;
+    u8 value;
+
+    value = arg1;
+    if (arg2 == 0) {
+        return;
+    }
+    addr = (u32) arg0;
+    n = (u32) arg2 >> 2;
+    if (n != 0) {
+        do {
+            base = addr & ~3;
+            offset = addr - base;
+            mask = 0xFF << ((3 - offset) * 8);
+            val = (u32) value << ((3 - offset) * 8);
+            *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
+            addr++;
+            base = addr & ~3;
+            offset = addr - base;
+            mask = 0xFF << ((3 - offset) * 8);
+            val = (u32) value << ((3 - offset) * 8);
+            *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
+            addr++;
+            base = addr & ~3;
+            offset = addr - base;
+            mask = 0xFF << ((3 - offset) * 8);
+            val = (u32) value << ((3 - offset) * 8);
+            *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
+            addr++;
+            base = addr & ~3;
+            offset = addr - base;
+            mask = 0xFF << ((3 - offset) * 8);
+            val = (u32) value << ((3 - offset) * 8);
+            *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
+            addr++;
+        } while (--n != 0);
+    }
+    arg2 &= 3;
+    if (arg2 == 0) {
+        return;
+    }
+    do {
+        base = addr & ~3;
+        offset = addr - base;
+        mask = 0xFF << ((3 - offset) * 8);
+        val = (u32) value << ((3 - offset) * 8);
+        *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
+        addr++;
+    } while (--arg2 != 0);
+}
+
 s32 TRKDispatchMessage(TRKMessageBuffer *msg) {
     s32 fn_80226928(void *, u32);
     s32 fn_8022700C();
@@ -2292,6 +2349,8 @@ extern u8 lbl_8044DF58[24];
 extern u8 gTRKCPUState[1072];
 M2C_UNK TRKTargetSetStopped(s32);
 s32 stop;
+u32 pc;
+s32 mode;
 if(M2C_FIELD(lbl_8044DF58,s32*,0)) {
 stop=1;
 M2C_FIELD(gTRKCPUState,u32*,0x1f8)=(M2C_FIELD(gTRKCPUState,u32*,0x1f8)&~0x400)|0x8000;
@@ -2301,8 +2360,9 @@ case 0:
 if(M2C_FIELD(lbl_8044DF58,s32*,8)!=0) stop=0;
 break;
 case 1:
-if(M2C_FIELD(gTRKCPUState,u32*,0x80)>=M2C_FIELD(lbl_8044DF58,u32*,0xc) &&
-M2C_FIELD(gTRKCPUState,u32*,0x80)<=M2C_FIELD(lbl_8044DF58,u32*,0x10)) stop=0;
+pc=M2C_FIELD(gTRKCPUState,u32*,0x80);
+if(pc>=M2C_FIELD(lbl_8044DF58,u32*,0xc) &&
+pc<=M2C_FIELD(lbl_8044DF58,u32*,0x10)) stop=0;
 break;
 }
 }
@@ -2310,7 +2370,8 @@ if(stop) M2C_FIELD(lbl_8044DF58,s32*,0)=0;
 else {
 M2C_FIELD(lbl_8044DF58,s32*,0)=1;
 M2C_FIELD(gTRKCPUState,u32*,0x1f8)=(M2C_FIELD(gTRKCPUState,u32*,0x1f8)|0x400)&~0x8000;
-if(M2C_FIELD(lbl_8044DF58,s32*,4)==0 || M2C_FIELD(lbl_8044DF58,s32*,4)==0x10) M2C_FIELD(lbl_8044DF58,s32*,8)--;
+mode=M2C_FIELD(lbl_8044DF58,s32*,4);
+if(mode==0 || mode==0x10) M2C_FIELD(lbl_8044DF58,s32*,8)--;
 TRKTargetSetStopped(0);
 }
 }
