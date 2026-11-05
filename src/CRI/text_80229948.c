@@ -17423,10 +17423,7 @@ static inline s32 SelectSlot_80270088(s32 arg0) {
     if (fn_80280CF4(arg0, 2) != 0) {
         return 1;
     }
-    if (fn_80280CF4(arg0, 3) != 0) {
-        return 2;
-    }
-    return 0;
+    return fn_80280CF4(arg0, 3) != 0 ? 2 : 0;
 }
 
 s32 fn_8026F470(void *arg0) {
@@ -19093,39 +19090,39 @@ s32 fn_802740B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return fn_8027414C(arg0, arg1, arg2, arg3);
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma use_lmw_stmw on
+s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern s32 lbl_80477F28[];
     Unk10 sp18;
     Unk10 sp10;
     Unk10 sp8;
-    CriSvmStreamVt *obj;
+    void *obj;
     void (*cb1)(void *, s32);
     void (*cb2)(s32, s32);
     s32 cbarg;
-    s32 remaining;
     s32 result;
+    s32 remaining;
 
     if (M2C_FIELD(arg0, s32 *, 0x2038) == 8) return 1;
     fn_80270314((void *)arg0, M2C_FIELD(arg0, s32 *, 0x2038), arg1, &sp18);
-    obj = (CriSvmStreamVt *)sp18.unk0;
+    obj = (void *)sp18.unk0;
     cb1 = (void (*)(void *, s32))sp18.unk4;
     if (obj == NULL) return 1;
     cb2 = (void (*)(s32, s32))sp18.unk8;
     cbarg = sp18.unkC;
-    if (obj->v7(0) >= arg3) {
-        obj->v4(0, arg3, &sp8);
+    if (((s32 (*)(void *, s32))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x24))(obj, 0) >= arg3) {
+        ((void (*)(void *, s32, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x18))(obj, 0, arg3, &sp8);
         fn_8026C190((void *)sp8.unk0, (void *)arg2, sp8.unk4);
-        obj->v6(1, &sp8);
+        ((void (*)(void *, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x20))(obj, 1, &sp8);
         if (sp8.unk4 == 0) {
             result = 0;
         } else {
             remaining = arg3 - sp8.unk4;
             arg2 += sp8.unk4;
             if (remaining > 0) {
-                obj->v4(0, remaining, &sp10);
+                ((void (*)(void *, s32, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x18))(obj, 0, remaining, &sp10);
                 fn_8026C190((void *)sp10.unk0, (void *)arg2, sp10.unk4);
-                obj->v6(1, &sp10);
+                ((void (*)(void *, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x20))(obj, 1, &sp10);
                 if (sp10.unk4 != remaining) lbl_80477F28[0]++;
             }
             result = 1;
@@ -19139,7 +19136,7 @@ extern "C" s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return result;
 }
-#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 
 s32 fn_80274308(void) {
     return 1;
