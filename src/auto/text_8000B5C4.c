@@ -1574,7 +1574,7 @@ void fn_8000E97C(void) {
     lbl_8056FC64 = 3;
 }
 
-void fn_8000EA84(void) {
+void fn_8000EA84(s32 arg0) {
 
 }
 
