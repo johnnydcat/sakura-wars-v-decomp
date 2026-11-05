@@ -3335,7 +3335,7 @@ void fn_8016F948(void *arg0, s32 arg1, f32 farg0) {
     fn_8016FDC8();
 }
 
-M2C_UNK fn_8016F954(s32 arg0) {
+void fn_8016F954(s32 arg0) {
  M2C_UNK fn_80173150(void*);M2C_UNK fn_801C8D28(void*);
  void fn_8035E898(void*,void*); M2C_UNK fn_803A1240();
  void *fn_80174E00(void*,s8);void *fn_80174E6C(void*,s32);
@@ -3344,7 +3344,7 @@ M2C_UNK fn_8016F954(s32 arg0) {
  extern void *lbl_8056FF30,*lbl_8056FF68;
  u8 shape[0x88];
  s32 hit[5];
- QuatA040 origin,direction,camera,position,copy,tmp;
+ QuatA040 direction,origin,camera,position,copy,tmp;
  void *actor,*world,*p;
  if(!lbl_8056FF30)return;
  M2C_FIELD(lbl_8056FF30,u32*,4)&=~0x10;
