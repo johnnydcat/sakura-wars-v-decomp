@@ -18691,7 +18691,7 @@ extern "C" void fn_80134BDC(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus reset
-void *fn_80134EB4(void *arg0) {
+void *fn_80134EB4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80193AF0(void *);
     s32 fn_80381544(f32);
     f32 fn_80381560(s32);
