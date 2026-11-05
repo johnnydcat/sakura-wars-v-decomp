@@ -89,6 +89,8 @@ extern "C" s32 fn_8000D760(s32);
 extern "C" M2C_UNK fn_8000D82C(s32);
 extern "C" void fn_8011A8CC(void *);
 extern "C" s32 fn_801B4334(s32, s32);
+extern "C" s32 lbl_8056FFBC;
+extern "C" void *fn_8001787C(s32);
 struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
 struct ActorVt {
     u8 pad[0x10];
@@ -14575,15 +14577,13 @@ void *fn_801143CC(void *arg0) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     s32 temp_r31;
-    s32 v;
 
     fn_801A3E10(arg0);
-    v = -1;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FC734;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FC734 + 0x38;
-    M2C_FIELD(arg0, s32 *, 0x4D0) = v;
+    M2C_FIELD(arg0, s32 *, 0x4D0) = -1;
     M2C_FIELD(arg0, s32 *, 0x4D4) = 7;
-    ((M2C_UNK (*)(void *, s32)) fn_801C1B48)(arg0, v);
+    fn_801C1B48(arg0, (u8 *) M2C_FIELD(arg0, s32 *, 0x4D0));
     fn_801B2D98((s32) arg0, 0x1D, 1);
     fn_801B2D98((s32) arg0, 0x20, 1);
     fn_801B2D98((s32) arg0, 0x24, 1);
