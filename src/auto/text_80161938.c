@@ -25,6 +25,16 @@ extern char lbl_803C0B38[];
 extern void *lbl_8056FFBC;
 extern void *lbl_8056FFB0;
 extern const f32 lbl_80573190;
+extern void *lbl_8056FF40;
+s32 fn_80188764();
+static inline s32 PadHeld(u32 mask) {
+    if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
+    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) != 0;
+}
+static inline s32 PadTrig(u32 mask) {
+    if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
+    return ((M2C_FIELD(lbl_8056FF40, u32 *, 0x94) & mask) | (M2C_FIELD(lbl_8056FF40, u32 *, 0x90) & mask)) != 0;
+}
 
 typedef struct InitPair { s32 a, b; } InitPair;
 typedef struct InitOwner { u8 pad[0x7C0]; InitPair pairs[53]; } InitOwner;
@@ -3426,6 +3436,49 @@ case 2: fn_8016F920(arg0,0); break;
 } else M2C_FIELD(arg0,void**,0x58)=(char*)M2C_FIELD(arg0,void**,0x54)+0x54;
 fn_8016F840(arg0,M2C_FIELD(M2C_FIELD(arg0,void**,0x54),s32*,4));
 }
+}
+
+void fn_80174140(void *);
+void fn_80174190(void *);
+void fn_801741D8(void *);
+void fn_801741E8(void *);
+void fn_80174280(void *);
+void fn_801742D4(void);
+void fn_801742D8(void);
+void fn_801742DC(void *);
+void fn_801742EC(void *);
+void fn_80173F5C(void *arg0, u32 arg1) {
+extern void *lbl_8056FF68;
+void *mgr, *data, *entry, *obj;
+switch(arg1) {
+case 0: goto clear;
+case 1: goto set;
+case 2: fn_80174140(arg0); return;
+case 3: fn_80174190(arg0); return;
+case 10: fn_801741D8(arg0); return;
+case 11: fn_801741E8(arg0); return;
+case 8: fn_80174280(arg0); return;
+case 16: fn_801742D4(); return;
+case 17: fn_801742D8(); return;
+case 12: fn_801742DC(arg0); return;
+case 13: fn_801742EC(arg0); return;
+case 4: M2C_FIELD(arg0,u32*,4)|=1;return;
+case 5: M2C_FIELD(arg0,u32*,4)&=~1;return;
+default: return;
+}
+clear:
+M2C_FIELD(arg0,u32*,4)&=~0x40;
+mgr=lbl_8056FFBC;
+data=M2C_FIELD(mgr,void**,0x50);
+entry=data ? M2C_FIELD(data,u8**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17c : NULL;
+if(entry ? M2C_FIELD(entry,s32*,0) : 0) return;
+obj=M2C_FIELD(mgr,s32*,0x224) ? M2C_FIELD(mgr,void**,0x98) : NULL;
+if(obj) {
+obj=M2C_FIELD(mgr,s32*,0x224) ? M2C_FIELD(mgr,void**,0x98) : NULL;
+M2C_FIELD(arg0,u32*,0x11c)=M2C_FIELD(obj,u32*,0xf0)+0x8000;
+}
+return;
+set: M2C_FIELD(arg0,u32*,4)|=0x40;
 }
 
 #pragma dont_inline on
