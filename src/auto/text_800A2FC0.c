@@ -8068,6 +8068,26 @@ void fn_800CF0F8(void *arg0) {
     fn_800CE920(arg0);
 }
 
+void *fn_800CF168(void *arg0, s32 arg1) {
+M2C_UNK fn_800177E8(void *, s32);
+extern M2C_UNK lbl_803ECF68[];
+s32 i;
+fn_800177E8(arg0,arg1);
+M2C_FIELD(arg0,void **,0x10)=lbl_803ECF68;
+M2C_FIELD(arg0,s32 *,0x34)=0;
+M2C_FIELD(arg0,s32 *,0x38)=0;
+M2C_FIELD(arg0,s32 *,0x3C)=0;
+M2C_FIELD(arg0,s32 *,0x40)=0;
+for(i=0;i<9;i++) {
+M2C_FIELD(arg0,s32 *,0x44+i*4)=0;
+M2C_FIELD(arg0,s32 *,0x68+i*4)=0;
+M2C_FIELD(arg0,s32 *,0x8C+i*4)=0;
+}
+M2C_FIELD(arg0,s32 *,0xB0)=0;
+M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)&0xDFFFFFFF)|0x80000000;
+return arg0;
+}
+
 #pragma use_lmw_stmw on
 void *fn_800CF238(u8 *arg0, s32 arg1) {
     M2C_UNK fn_80010E90(s32, s32);
@@ -8926,7 +8946,7 @@ M2C_FIELD(p,void **,0x10)=lbl_803ED250;
 M2C_FIELD(p,u32 *,0)=0x494C5353;
 fn_8001788C((s32)p,lbl_803ED2C0);
 fn_800D5FA4(lbl_8056FEB0,arg1,arg2);
-old=(VTask *)lbl_8056FEB4;
+old=*(VTask **)&lbl_8056FEB4;
 if(old) old->v11();
 lbl_8056FEB4=(u32)p;
 M2C_FIELD(p,u32 *,4)|=0x80000000;
