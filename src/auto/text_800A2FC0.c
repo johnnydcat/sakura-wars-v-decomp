@@ -2187,6 +2187,24 @@ s32 fn_800AD814(f32 arg0, f32 arg1) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800AE038(void *arg0,s32 arg1) {
+void *fn_8001A024(f32);
+M2C_UNK fn_8001AC78(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
+void *fn_8001BB14(M2C_UNK);
+extern f32 lbl_80571D78;
+DelObj4 *owned=M2C_FIELD(arg0,DelObj4 **,0x120);
+void *p;
+if(owned) {delete owned;M2C_FIELD(arg0,void **,0x120)=NULL;}
+p=fn_8001BB14(0xD0);
+if(p) p=fn_8001A024(lbl_80571D78);
+M2C_FIELD(arg0,void **,0x120)=p;
+M2C_FIELD(arg0,s32 *,0x124)=arg1;
+M2C_FIELD(p,s32 *,0xA4)=1;
+fn_8001AC78(M2C_FIELD(arg0,void **,0x120),M2C_FIELD(M2C_FIELD(arg0,void **,0x110),s32 *,0x34),M2C_FIELD(arg0,s32 *,0x124),0,0,0);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800AE0E4(void *arg0) {
     DelObj4 *owned = M2C_FIELD(arg0, DelObj4 **, 0x120);
 
@@ -9195,6 +9213,23 @@ s32 fn_800DA230(void) {
 s32 fn_800DA240(void) {
     extern void *lbl_8056FED0;
     return M2C_FIELD(lbl_8056FED0, s32 *, 0x5C);
+}
+
+M2C_UNK fn_800DAFC4(void *arg0) {
+void *fn_8001787C(s32);
+void *fn_800CF5F4(void *, void *, s32);
+void *p;
+switch (M2C_FIELD(arg0,u32 *,0xA0)) {
+case 1:
+p=fn_8001787C(0x74);
+if(p) p=fn_800CF5F4(p,arg0,M2C_FIELD(arg0,s32 *,0x58));
+M2C_FIELD(arg0,void **,0xA4)=p;
+M2C_FIELD(arg0,u32 *,0xA0)=2;
+case 2:
+p=M2C_FIELD(arg0,void **,0xA4);
+if(!p) {M2C_FIELD(arg0,u32 *,0xA0)=1; return;}
+if(!(M2C_FIELD(p,u32 *,4)&0x80000000)) M2C_FIELD(arg0,u32 *,0xA0)=3;
+}
 }
 
 void fn_800DB120(void *arg0) {
