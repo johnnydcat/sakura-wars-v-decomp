@@ -208,7 +208,8 @@ struct ActorVt {
     virtual void v52(); virtual s32 v53(void *arg);
 };
 
-extern "C" { static inline void Actor_v45(void *p, s32 arg) { ((ActorVt *) p)->v45(arg); } }
+extern "C" { static inline void Actor_v45(void *p, s32 arg) { ((ActorVt *) p)->v45(arg); }
+static inline s32 Actor_v20(void *p) { return ((ActorVt *)p)->v20(); } }
 extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v18(arg); } }
 
 struct FrameActor : ActorVt {
