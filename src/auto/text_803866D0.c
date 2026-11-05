@@ -6156,6 +6156,7 @@ void *fn_8039C074(void) {
 
 void fn_8039C080(Color4f *out, Color4f *input) {
  void *fn_8039C068(void); void *fn_8039C074(void);
+ Color4f u, v, t, w;
  s32 flags=M2C_FIELD(fn_8039C068(),s32*,0x3C);
  Color4f *p=(Color4f*)fn_8039C074();
  out->r=(flags&1?p:input)->r;
@@ -6163,14 +6164,39 @@ void fn_8039C080(Color4f *out, Color4f *input) {
  out->b=(flags&1?p:input)->b;
  out->a=(flags&1?p:input)->a;
  if(flags&2) {
- Color4f t, u;
- t.a=out->a*p[4].a; t.g=out->g*p[4].g; t.r=out->r*p[4].r; t.b=out->b*p[4].b;
+
+ t.r=out->r*p[4].r; t.g=out->g*p[4].g; t.b=out->b*p[4].b; t.a=out->a*p[4].a;
  u=t; out->r=u.r;out->g=u.g;out->b=u.b;out->a=u.a;
  }
  if(flags&4) {
- Color4f t,u;
- t.r=out->r+p[8].r;t.g=out->g+p[8].g;t.b=out->b+p[8].b;t.a=out->a+p[8].a;
- u=t;out->r=u.r;out->g=u.g;out->b=u.b;out->a=u.a;
+ w.r=out->r+p[8].r;w.g=out->g+p[8].g;w.b=out->b+p[8].b;w.a=out->a+p[8].a;
+ v=w;out->r=v.r;out->g=v.g;out->b=v.b;out->a=v.a;
+ }
+}
+
+void fn_8039C23C(Color4f *out, Color4f *in) {
+ u32 flags=M2C_FIELD(fn_8039C068(),u32 *,0x3c);
+ u8 *state=fn_8039C074();
+ Color4f mul, add, tempMul, tempAdd;
+ out->r=(flags&0x10 ? (Color4f *)(state+0x10):in)->r;
+ out->g=(flags&0x10 ? (Color4f *)(state+0x10):in)->g;
+ out->b=(flags&0x10 ? (Color4f *)(state+0x10):in)->b;
+ out->a=(flags&0x10 ? (Color4f *)(state+0x10):in)->a;
+ if(flags&0x20) {
+ tempMul.a=out->a*M2C_FIELD(state,f32 *,0x5c);
+ tempMul.g=out->g*M2C_FIELD(state,f32 *,0x54);
+ tempMul.r=out->r*M2C_FIELD(state,f32 *,0x50);
+ tempMul.b=out->b*M2C_FIELD(state,f32 *,0x58);
+ mul=tempMul;
+ Quat_Set((f32 *)out,mul.r,mul.g,mul.b,mul.a);
+ }
+ if(flags&0x40) {
+ tempAdd.r=out->r+M2C_FIELD(state,f32 *,0x90);
+ tempAdd.g=out->g+M2C_FIELD(state,f32 *,0x94);
+ tempAdd.b=out->b+M2C_FIELD(state,f32 *,0x98);
+ tempAdd.a=out->a+M2C_FIELD(state,f32 *,0x9c);
+ add=tempAdd;
+ Quat_Set((f32 *)out,add.r,add.g,add.b,add.a);
  }
 }
 
@@ -6186,16 +6212,50 @@ out[2] = (flags & 0x100 ? (f32*)(state+0x20):input)[2];
 out[3] = (flags & 0x100 ? (f32*)(state+0x20):input)[3];
 if(flags & 0x200) {
 Color4f temp;
-Quat_Set((f32*)&temp, out[0]*M2C_FIELD(state,f32*,0x60),out[1]*M2C_FIELD(state,f32*,0x64),out[2]*M2C_FIELD(state,f32*,0x68),out[3]*M2C_FIELD(state,f32*,0x6c));
+temp.r=out[0]*M2C_FIELD(state,f32*,0x60);
+temp.g=out[1]*M2C_FIELD(state,f32*,0x64);
+temp.b=out[2]*M2C_FIELD(state,f32*,0x68);
+temp.a=out[3]*M2C_FIELD(state,f32*,0x6c);
 mul=temp;
-Quat_Set(out,mul.r,mul.g,mul.b,mul.a);
+{ f32 r=mul.r,g=mul.g,b=mul.b,a=mul.a; out[0]=r;out[1]=g;out[2]=b;out[3]=a; }
 }
 if(flags & 0x400) {
 Color4f temp;
-Quat_Set((f32*)&temp, out[0]+M2C_FIELD(state,f32*,0xa0),out[1]+M2C_FIELD(state,f32*,0xa4),out[2]+M2C_FIELD(state,f32*,0xa8),out[3]+M2C_FIELD(state,f32*,0xac));
+temp.r=out[0]+M2C_FIELD(state,f32*,0xa0);
+temp.g=out[1]+M2C_FIELD(state,f32*,0xa4);
+temp.b=out[2]+M2C_FIELD(state,f32*,0xa8);
+temp.a=out[3]+M2C_FIELD(state,f32*,0xac);
 add=temp;
-Quat_Set(out,add.r,add.g,add.b,add.a);
+{ f32 r=add.r,g=add.g,b=add.b,a=add.a; out[0]=r;out[1]=g;out[2]=b;out[3]=a; }
 }
+}
+
+void fn_8039C5B4(Color4f *out, Color4f *in) {
+#pragma dont_inline on
+    Color4f mul, add;
+    Color4f tmpMul, tmpAdd;
+    u32 flags = M2C_FIELD(fn_8039C068(),u32*,0x3C);
+    u8 *state = fn_8039C074();
+    out->r = (flags & 0x1000 ? (Color4f*)(state+0x30) : in)->r;
+    out->g = (flags & 0x1000 ? (Color4f*)(state+0x30) : in)->g;
+    out->b = (flags & 0x1000 ? (Color4f*)(state+0x30) : in)->b;
+    out->a = (flags & 0x1000 ? (Color4f*)(state+0x30) : in)->a;
+    if(flags & 0x2000) {
+        tmpMul.a = out->a * M2C_FIELD(state,f32*,0x7C);
+        tmpMul.g = out->g * M2C_FIELD(state,f32*,0x74);
+        tmpMul.r = out->r * M2C_FIELD(state,f32*,0x70);
+        tmpMul.b = out->b * M2C_FIELD(state,f32*,0x78);
+        mul = tmpMul;
+        out->r=mul.r; out->g=mul.g; out->b=mul.b; out->a=mul.a;
+    }
+    if(flags & 0x4000) {
+        tmpAdd.r = out->r + M2C_FIELD(state,f32*,0xB0);
+        tmpAdd.g = out->g + M2C_FIELD(state,f32*,0xB4);
+        tmpAdd.b = out->b + M2C_FIELD(state,f32*,0xB8);
+        tmpAdd.a = out->a + M2C_FIELD(state,f32*,0xBC);
+        add = tmpAdd;
+        out->r=add.r; out->g=add.g; out->b=add.b; out->a=add.a;
+    }
 }
 
 void fn_8039C770(void) {
@@ -7887,6 +7947,7 @@ void fn_803A0088(void) {
     u8 sp18[16], sp8[16];
     u32 size;
     s32 lo, hi;
+    s32 base, remaining;
     DVDInit(); fn_802BAF50(); fn_802BB4A0();
     lo=OSGetMEM1ArenaLo(); hi=OSGetMEM1ArenaHi(); size=hi-lo;
     fn_8021AAB4(lbl_803DB890,lo,hi,size,size>>20);
@@ -7901,11 +7962,15 @@ void fn_803A0088(void) {
     lbl_80570C1C=fn_803422B0(lo,4);
     lbl_80570C18=fn_803427D0(sp8,lbl_80570C1C);
     if(fn_8034F730()==1) {
-        lbl_80570BEC=(void *)lbl_80570C18;
-        lbl_80570C18+=0x120F00; lbl_80570C1C-=0x120F00;
+        base=lbl_80570C18;
+        remaining=lbl_80570C1C;
+        lbl_80570BEC=(void *)base;
+        lbl_80570C18=base+0x120F00; lbl_80570C1C=remaining-0x120F00;
     } else {
-        lbl_80570BEC=(void *)lbl_80570C18;
-        lbl_80570C18+=0x20120; lbl_80570C1C-=0x20120;
+        base=lbl_80570C18;
+        remaining=lbl_80570C1C;
+        lbl_80570BEC=(void *)base;
+        lbl_80570C18=base+0x20120; lbl_80570C1C=remaining-0x20120;
     }
     fn_803503F0(); fn_8039C770();
 }
