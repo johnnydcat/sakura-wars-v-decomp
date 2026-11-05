@@ -398,7 +398,7 @@ void fn_80093988(s32 arg0, s32 arg1) {
         struct { s32 hi; s32 lo; } i;
         struct { s32 hi; f32 lo; } f;
     } Word;
-    M2C_UNK fn_80092E80(s32, s32 *);
+    void fn_80092E80(s32, s32 *);
     u64 fn_803AD394(Word *);
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803AD7F8(Word *);
