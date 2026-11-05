@@ -805,6 +805,28 @@ s32 fn_8014E7C0(void *arg0) {
     }
 }
 
+void fn_8014E7F0(void *arg0) {
+    void fn_800A6B68(void *, s32, s32);
+    Variant a;
+    Variant b;
+    s32 value;
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 4)) {
+        fn_800A6B68(&a, 2, 6);
+        if (a.type == 0) value = a.value.i;
+        else if (a.type == 1) value = (s32)a.value.f;
+        else value = 0;
+        M2C_FIELD(arg0, s32 *, 0x1EC) = value;
+        releaseRef(&a.obj);
+        fn_800A6B68(&b, 2, 7);
+        if (b.type == 0) value = b.value.i;
+        else if (b.type == 1) value = (s32)b.value.f;
+        else value = 0;
+        M2C_FIELD(arg0, s32 *, 0x1F0) = value;
+        releaseRef(&b.obj);
+        M2C_FIELD(arg0, u32 *, 4) |= 4;
+    }
+}
+
 M2C_UNK fn_8014E918(void *arg0) {
     s32 fn_800A6BDC(s32, s32, void *);
     struct {
