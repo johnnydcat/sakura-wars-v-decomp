@@ -14145,15 +14145,13 @@ void fn_8012B4E4(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern void *lbl_8056FF68;
     extern f32 lbl_80572B70;
-    M2C_UNK fn_803ABC68();
+    M2C_UNK fn_803ABC68(void *);
     s32 fn_801A18C8();
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     s32 fn_8039E1C8();
-    s32 id;
 
-    fn_803ABC68();
-    id = M2C_FIELD(arg0, s32 *, 0x4CC);
-    if (id >= 0 && M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) == 0 &&
+    fn_803ABC68(arg0);
+    if (0 <= M2C_FIELD(arg0, s32 *, 0x4CC) && M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) == 0 &&
         M2C_FIELD(arg0, s32 *, 0x4D8) == 0) {
         M2C_FIELD(arg0, s32 *, 0x4D4) = M2C_FIELD(arg0, s32 *, 0x4D4) + 1;
         if (M2C_FIELD(lbl_8056FF68, s32 *, 0xC) == 0) {
@@ -16708,7 +16706,7 @@ extern "C" void fn_80135E0C(void *arg0) {
 
 s32 fn_80136194(s32 arg0, s32 arg1) {
     s32 fn_801361F0();
-    s32 fn_801C8110(s32, s32);
+    s32 fn_801C8110();
 
     if ((arg1 == 9) && (fn_801361F0() == 0)) {
         return 0;
