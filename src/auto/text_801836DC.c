@@ -4629,9 +4629,9 @@ case -1:
  fn_801C8D28(obj);
  count=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);
  cursor=(void**)((u8*)lbl_8056FFBC+0x228);
- for(i=0;i<count;i++,cursor++) {
+ for(i=0;i<count;cursor++,i++) {
  void *other=*cursor;
- if(other!=obj && M2C_FIELD(other,u32*,0x4C8)==M2C_FIELD(obj,u32*,0x90)) fn_801CAC58(other);
+ if(obj!=other && M2C_FIELD(other,u32*,0x4C8)==M2C_FIELD(obj,u32*,0x90)) fn_801CAC58(other);
  }
  }
  }
