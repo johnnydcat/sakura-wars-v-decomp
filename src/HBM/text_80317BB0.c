@@ -1,5 +1,6 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
 extern f32 lbl_803D83A0[6];
 extern f32 lbl_803D83D8[12];
 typedef union HBMColor { u32 word; struct { u8 r,g,b,a; } c; } HBMColor;
@@ -1806,12 +1807,14 @@ s32 fn_8031ABA0(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x68)), u8 *, 0x62) != 0;
 }
 
+#pragma global_optimizer off
 void *fn_8031ABC0(s32 arg0) {
 void fn_8033B3E0(void*,s32);
 void fn_8033B340(void*);
 extern void *lbl_804E7350[];
-s32 count,i,type;
+s32 count,type;
 u8 *base,*scan;
+s32 i;
 void *obj;
 void *list;
 void *next,*prev;
@@ -1822,7 +1825,7 @@ count=4; base=(u8*)lbl_804E7350[0];
 }
 obj=NULL;
 scan=base;
-for(i=0;i<count;i++,scan+=0x2E2C) {
+for(i=0;i<count;scan+=0x2E2C,i++) {
 if(M2C_FIELD(scan,u8*,0x2E1C)==0) {
 obj=base+i*0x2E2C;
 M2C_FIELD(obj,u8*,0x2E1C)=1;
@@ -1851,7 +1854,7 @@ M2C_FIELD(obj,u8*,0x2E1C)=1;
 }
 return obj;
 }
-
+#pragma global_optimizer reset
 void fn_8031AD60(void) {
     extern void *lbl_804E7350[];
     M2C_UNK fn_80350F70(void *, M2C_UNK, M2C_UNK);
