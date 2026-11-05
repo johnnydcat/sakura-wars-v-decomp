@@ -11,6 +11,11 @@ typedef struct {
     s32 unkC;
     s32 type;
 } Variant;
+static inline s32 VariantInt(const Variant *v) {
+    if (v->type == 0) return v->value.i;
+    if (v->type == 1) return (s32) v->value.f;
+    return 0;
+}
 
 #pragma cplusplus on
 struct VSlotObj {
@@ -1094,6 +1099,45 @@ void fn_8017E044(void *arg0) {
                 fn_8037D0E8(obj, 0);
             }
         }
+    }
+}
+
+void fn_8017E4C8(void *arg0) {
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    void fn_8000ED4C(const char *, ...);
+    void fn_8000ECA8(const char *, ...);
+    s32 fn_800D9798(void);
+    u32 fn_800D97D4(void);
+    s32 fn_8019CEF0(s32, s32);
+    extern const char lbl_803C1AC0[];
+    extern s32 lbl_8056FF88;
+    extern s32 lbl_8056FF6C;
+    Variant b;
+    Variant a;
+    void *obj;
+    s32 count;
+    u32 size;
+
+    size = fn_8019CEF0(lbl_8056FF88, fn_800D9798() + 0x980) + 0x980;
+    if (size > fn_800D97D4()) {
+        fn_8000ED4C(lbl_803C1AC0 + 0xD7, size, fn_800D97D4());
+        b.obj = NULL; b.value.i = 0; b.type = 0;
+        if (b.obj != NULL) { if (--M2C_FIELD(b.obj, s32 *, 8) == 0) fn_8037D0E8(0, 0); }
+        b.obj = NULL;
+        M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+        fn_8009AE54((s32)arg0 + 0x29C, &b);
+        if (&b.obj != NULL) { obj = b.obj; if (obj != NULL) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
+    } else {
+        lbl_8056FF6C = 1;
+        M2C_FIELD(lbl_8056FF88, s32 *, 4) |= 8;
+        fn_8000ECA8(lbl_803C1AC0 + 0x113, size, fn_800D97D4());
+        a.obj = NULL; a.value.i = 1; a.type = 0;
+        if (a.obj != NULL) { if (--M2C_FIELD(a.obj, s32 *, 8) == 0) fn_8037D0E8(0, 0); }
+        a.obj = NULL;
+        M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+        fn_8009AE54((s32)arg0 + 0x29C, &a);
+        if (&a.obj != NULL) { obj = a.obj; if (obj != NULL) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
     }
 }
 
