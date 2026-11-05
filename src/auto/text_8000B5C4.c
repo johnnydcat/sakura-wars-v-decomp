@@ -110,6 +110,14 @@ extern const f64 lbl_805716A8;
 extern const f32 lbl_805716B0;
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 #define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
+static inline u32 ByteSwapReport(u32 x) {
+    u32 r;
+    r = x << 24;
+    r = (r & ~0xFF0000) | ((x << 8) & 0xFF0000);
+    r = (r & ~0xFF00) | ((x >> 8) & 0xFF00);
+    r = (r & ~0xFF) | (x >> 24);
+    return r;
+}
 
 typedef struct Unk8000D224Sub {
     s32 unk0;
@@ -4744,7 +4752,8 @@ s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Tbl7 tbl;
     void *obj;
     void *buf;
-    s32 *p;
+    s32 *base;
+    s32 i;
 
     fn_800137A0(arg0);
     obj = (void *)fn_8000D760(0x1D0);
@@ -4772,8 +4781,9 @@ s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     fn_800138F0(arg0, fn_8000FBD0());
     tbl = *(Tbl7 *) lbl_803B6F50;
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 0;
-    for (p = tbl.w; *p != 0; p++) {
-        if (fn_8021C530(arg2, *p) == 0) {
+    base = tbl.w;
+    for (i = 0; base[i] != 0; i++) {
+        if (fn_8021C530(arg2, base[i]) == 0) {
             M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 1;
             break;
         }
