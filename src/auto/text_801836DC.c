@@ -233,6 +233,10 @@ extern "C" M2C_UNK fn_80175CA0(s32, void *, s32, s32);
 extern "C" M2C_UNK fn_80143794(void *, u8 *, s32, s32, s32);
 extern "C" s32 fn_801866F0(void *, s32);
 
+static inline s32 ActorHasFlag10(const void *arg0) {
+    return M2C_FIELD(arg0, const s32 *, 0xAC) & 0x10;
+}
+
 static inline s32 ActorHasFlag100(const void *arg0) {
     return M2C_FIELD(arg0, const s32 *, 0xAC) & 0x100;
 }
