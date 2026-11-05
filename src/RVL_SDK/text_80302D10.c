@@ -1,5 +1,6 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct RenderMode80313 { u32 tvMode; u16 fbWidth, efbHeight, xfbHeight, viXOrigin, viYOrigin, viWidth, viHeight; u32 xfbMode; u8 fieldRendering, aa, samplePattern[12][2], vfilter[7]; } RenderMode80313;
 extern s32 DVDInitialized_805704E0, __DVDVersion, __OSInIPL;
 extern u8 __DVDTicketViewBuffer_804E1200[224], __DVDTmdBuffer_804E1300[18944];
 extern u32 __DVDNumTmdBytes_80570500;
@@ -792,6 +793,51 @@ void fn_80304560(void) {
 
 }
 
+void DVDInit(void) {
+    void __DVDClearWaitingQueue(void);
+    s32 DVDLowInit(void);
+    s32 DVDLowUnmaskStatusInterrupts(void);
+    s32 DVDLowMaskCoverInterrupt(void);
+    s32 ESP_InitLib(void);
+    s32 ESP_CloseLib(void);
+    s32 ESP_DiGetTicketView(void *, void *);
+    s32 ESP_DiGetTmd(void *, u32 *);
+    s32 DVDSetAutoFatalMessaging(s32);
+    void *memcpy(void *, const void *, u32);
+    M2C_UNK memset(void *, s32, s32);
+    s32 result;
+    u32 magic;
+    M2C_UNK OSRegisterVersion(s32);
+    M2C_UNK OSInitThreadQueue(M2C_UNK *);
+    if (DVDInitialized_805704E0 != 0) return;
+    OSRegisterVersion(__DVDVersion);
+    DVDInitialized_805704E0 = 1;
+    DVDLowInit();
+    if (__OSInIPL == 0 && *(u8 *)0x80003187 == 0x80) {
+        result = ESP_InitLib();
+        if (result == 0) result = ESP_DiGetTicketView(0, __DVDTicketViewBuffer_804E1200);
+        if (result == 0) result = ESP_DiGetTmd(0, &__DVDNumTmdBytes_80570500);
+        if (result == 0) ESP_DiGetTmd(__DVDTmdBuffer_804E1300, &__DVDNumTmdBytes_80570500);
+        ESP_CloseLib();
+    }
+    __DVDFSInit();
+    __DVDClearWaitingQueue();
+    MotorState_80570510 = 0;
+    bootInfo_80570528 = (void *)0x80000000;
+    IDShouldBe_8057052C = 0x80000000;
+    OSInitThreadQueue(&__DVDThreadQueue);
+    DVDLowUnmaskStatusInterrupts();
+    DVDLowMaskCoverInterrupt();
+    magic = M2C_FIELD(bootInfo_80570528, u32 *, 0x20);
+    if (magic != 0xE5207C22 && magic != 0x0D15EA5E) FirstTimeInBootrom_805704C0 = 1;
+    memset(__ErrorInfo, 0, 0x80);
+    memcpy(__ErrorInfo, (void *)0x80000000, 4);
+    __ErrorInfo[4] = *(u8 *)0x80000006;
+    __ErrorInfo[5] = *(u8 *)0x80000007;
+    __DVDLayoutFormat = 0;
+    DVDSetAutoFatalMessaging(1);
+}
+
 void fn_803049E0(void) {
     M2C_UNK fn_8030A0A0();
     fn_8030A0A0();
@@ -1435,7 +1481,7 @@ void __DVDPrepareReset(void) {
     __DVDClearWaitingQueue();
     if (lbl_805704B0 != 0) lbl_80570520 = (void (*)(s32, void *))fn_80309030;
     else {
-        s32 inner, level;
+        s32 inner;
         void *block;
         if (lbl_80570530 != 0) M2C_FIELD(lbl_80570530, s32 *, 0x28) = 0;
         inner = OSDisableInterrupts();
@@ -1448,10 +1494,12 @@ void __DVDPrepareReset(void) {
         while ((block = (void *)fn_80309270()) != 0) fn_803088A0(block, 0);
         if (lbl_80570530 != 0) fn_803088A0((void *)lbl_80570530, fn_80309030);
         else if (fn_80309030) lbl_805704E8 = 1;
-        level = OSDisableInterrupts();
-        lbl_805704A4 = 0;
-        if (lbl_805704A8 != 0) { lbl_805704A8 = 0; fn_80307250(); }
-        OSRestoreInterrupts(level);
+        {
+            s32 l = OSDisableInterrupts();
+            lbl_805704A4 = 0;
+            if (lbl_805704A8 != 0) { lbl_805704A8 = 0; fn_80307250(); }
+            OSRestoreInterrupts(l);
+        }
         OSRestoreInterrupts(inner);
     }
     OSRestoreInterrupts(outer);
@@ -1641,6 +1689,51 @@ void fn_803094D0(u32 arg0) {
         DCFlushRange(work->bufs[0].pad_00, 0x80);
         if (fn_80347320((u8 *) work, work->bufs[0].pad_00, 0x80, fn_80309470, work->block) != 0) {
             if (fn_80348000((u8 *) work, fn_80309440, work->block) != 0) {
+                cb = lbl_80570540[0];
+                if (cb != NULL) {
+                    cb(2, 0);
+                }
+            }
+        }
+    } else {
+        cb = lbl_80570540[0];
+        if (cb != NULL) {
+            cb(2, 0);
+        }
+    }
+}
+
+void fn_803095D0(u32 arg0) {
+    M2C_UNK DCFlushRange(void *, s32);
+    s32 fn_80347320(void *, void *, s32, void *, void *);
+    s32 fn_803473A0(void *, s32, s32, void *, void *);
+    s32 fn_80348000(void *, void *, void *);
+    extern void (*lbl_80570540[2])(s32, s32);
+    extern u8 lbl_804E5EE0[];
+    extern s32 lbl_8057053C;
+    void (*cb)(s32, s32);
+    NandState *work = (NandState *) lbl_804E5EE0;
+    u8 *buf;
+    u32 count;
+
+    if (arg0 == 0x80) {
+        if (fn_803473A0(work->file, (lbl_8057053C + 1) * 0x80, 0, fn_803094D0, work->block) != 0) {
+            count = lbl_8057053C + 1;
+            if ((u32) -1 == count * 0x80) {
+                if (lbl_8057053C == 0) {
+                    buf = (u8 *) &work->bufs[0];
+                    M2C_FIELD(buf, u32 *, 0x18) = count % 7;
+                }
+                DCFlushRange(&work->bufs[0], 0x80);
+                if (fn_80347320(work->file, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
+                    if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
+                        cb = lbl_80570540[0];
+                        if (cb != NULL) {
+                            cb(2, 0);
+                        }
+                    }
+                }
+            } else {
                 cb = lbl_80570540[0];
                 if (cb != NULL) {
                     cb(2, 0);
@@ -3687,7 +3780,7 @@ void fn_803125F0(void) {
 void fn_803126A0(void) {
 extern void *__GXData;
 extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
-u32 lo,hi; u32 normal; s32 nbt; s32 n; u32 size;
+u32 lo,hi; s32 nbt; u8 normal; s32 n; u32 size;
 void *gx=__GXData;
 if(M2C_FIELD(gx,u16*,4)!=0){
 lo=M2C_FIELD(gx,u32*,0x14); hi=M2C_FIELD(gx,u32*,0x18);
@@ -4036,12 +4129,15 @@ void __GXPEInit(void) {
 void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
-register void *gx=__GXData;
+void *gx=__GXData;
+s32 primitive=arg0;
+s32 format=arg1;
+s16 count=arg2;
 if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
 GXFlushPrimitive(gx);
 }
-*(volatile u8*)0xCC008000=arg1|arg0;
+*(volatile u8*)0xCC008000=format|primitive;
 *(volatile u16*)0xCC008000=arg2;
 }
 
@@ -4309,6 +4405,41 @@ M2C_FIELD(data,u32*,0x23C)=reg;
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x23C);
 if(clear){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x228);*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x220);}
 if(restore){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=*pe;}
+M2C_FIELD(gx,u16*,2)=0;
+}
+
+void fn_80314590(u32 arg0, s32 arg1) {
+extern void *__GXData;
+void *gx;
+void *copy;
+s32 changed;
+u32 reg, dest;
+if(arg1) {
+gx=__GXData;
+reg=M2C_FIELD(gx,u32*,0x228); reg |= 15;
+*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg;
+reg=M2C_FIELD(gx,u32*,0x220); reg &= ~3;
+*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg;
+}
+gx=__GXData;
+changed=0;
+reg=M2C_FIELD(gx,u32*,0x22C);
+if(M2C_FIELD(gx,u8*,0x250) && (reg&7)!=3) { changed=1; reg=__rlwimi(reg,3,0,29,31); }
+if((arg1 || (reg&7)==3) && ((reg>>6)&1)==1) { changed=1; reg &= ~0x40; }
+if(changed) { *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg; }
+copy=__GXData;
+*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIELD(copy,u32*,0x240);
+*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIELD(copy,u32*,0x244);
+*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIELD(copy,u32*,0x248);
+dest=0; dest=__rlwimi(dest,arg0,27,8,31); dest=__rlwimi(dest,0x4B,24,0,7);
+*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=dest;
+reg=M2C_FIELD(copy,u32*,0x24C); reg=__rlwimi(reg,arg1,11,20,20); reg &= ~0x4000; reg=__rlwimi(reg,0x52,24,0,7); M2C_FIELD(copy,u32*,0x24C)=reg;
+*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIELD(copy,u32*,0x24C);
+if(arg1) {
+*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIELD(copy,u32*,0x228);
+*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIELD(copy,u32*,0x220);
+}
+if(changed) { *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,0x22C); }
 M2C_FIELD(gx,u16*,2)=0;
 }
 
