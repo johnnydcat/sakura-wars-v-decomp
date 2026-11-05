@@ -17,7 +17,33 @@ struct VSlotObj {
     virtual void v08();
     virtual void v0C(s32);
 };
+struct VDtorObj {
+    u8 pad[0x10];
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void destroy();
+};
 #pragma cplusplus reset
+
+typedef struct {
+    u8 pad[4];
+    void *field;
+} Inner_80178FB4;
+typedef struct {
+    u8 pad0[0x29C];
+    Inner_80178FB4 inner;
+    u8 pad1[0xC];
+    void *field2B0;
+} Obj_80178FB4;
 
 void fn_8017C100(s32 arg0) {
     M2C_UNK fn_8017BDE4(s32);
