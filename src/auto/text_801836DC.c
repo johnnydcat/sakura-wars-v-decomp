@@ -15811,7 +15811,7 @@ for(pos=0,posoff=0;pos<M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x4E0) && (oth
 for(j=M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x4E0);j>pos;j--) {
 M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,s32*,0x354)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,s32*,0x350);
 }
-M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x354+pos*4)=M2C_FIELD(item,s32*,0x90);
+M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+pos*4,s32*,0x354)=M2C_FIELD(item,s32*,0x90);
 M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x4E0)++;
 }
 }
