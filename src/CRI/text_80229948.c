@@ -14005,6 +14005,12 @@ u64 fn_8028111C(void *arg0) {
     return (u64)((s32)M2C_FIELD(lbl_80477270, s32 *, 0x19C) * (s32)M2C_FIELD(lbl_80477270, s32 *, 0x1AC));
 }
 
+static inline u64 GetFallbackTime802811F4(void) {
+extern u64 lbl_8048A000;
+extern u8 lbl_80477270[804];
+lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
+return (u64)(M2C_FIELD(lbl_80477270,s32 *,0x19C)*M2C_FIELD(lbl_80477270,s32 *,0x1AC));
+}
 u64 fn_802811F4(void *arg0) {
 s32 fn_802868B4(void);
 u64 fn_802868E4(void);
