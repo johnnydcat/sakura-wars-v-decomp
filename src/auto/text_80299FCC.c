@@ -35,6 +35,34 @@ typedef struct GroupList {
     GroupLink head;
 } GroupList;
 
+static inline void ClearGroupList(GroupList *arg0) {
+ M2C_UNK fn_802B1800(void*,s32);
+ M2C_UNK fn_802B1960(s32,s32);
+ M2C_UNK fn_80342420(s32);
+ M2C_UNK fn_80342570(s32,s32);
+ GroupLink *link;
+ CallbackGroup *group;
+ CallbackNode *node;
+ if(arg0->handle!=0) {
+ link=&arg0->head;
+ while(arg0->count!=0) {
+ group=link->next;
+ if(group!=NULL) {
+ node=&group->head;
+ while(node!=group->head.prev) {
+ node=node->next;
+ if(node!=NULL && node->func!=NULL) node->func(node->arg0,node->arg1,node->arg2);
+ }
+ if(&group->count!=NULL)fn_802B1800(&group->count,0);
+ }
+ fn_802B1960((s32)&arg0->count,(s32)group);
+ }
+ fn_80342570(arg0->handle,3);
+ fn_80342420(arg0->handle);
+ arg0->handle=0;
+ }
+}
+
 static inline s32 GetPriority(void *obj) {
     s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
@@ -721,6 +749,46 @@ void fn_8029B520(s32 arg0, void *arg1) {
 void fn_8029B550(void) {
     M2C_UNK fn_802B1960();
     fn_802B1960();
+}
+
+M2C_UNK fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
+M2C_UNK __register_global_object(void *, void *, void *);
+s32 fn_802A7B20(void);
+M2C_UNK fn_803519D0(s32);
+M2C_UNK fn_80351AB0(s32);
+s32 end = start + size;
+s32 irq;
+void *node;
+fn_803519D0(fn_802A7B20()+0x354);
+irq=OSDisableInterrupts();
+if(lbl_80570188==0) {
+lbl_8048BF24[0]=0;
+lbl_8048BF24[1]=(s32)&lbl_8048BF24[1];
+lbl_8048BF24[2]=(s32)&lbl_8048BF24[1];
+__register_global_object(lbl_8048BF24,fn_8029B4C0,lbl_8048BF18);
+lbl_80570188=1;
+}
+OSRestoreInterrupts(irq);
+node=(void*)lbl_8048BF24[1];
+for(;;) {
+irq=OSDisableInterrupts();
+if(lbl_80570188==0) {
+lbl_8048BF24[0]=0;
+lbl_8048BF24[1]=(s32)&lbl_8048BF24[1];
+lbl_8048BF24[2]=(s32)&lbl_8048BF24[1];
+__register_global_object(lbl_8048BF24,fn_8029B4C0,lbl_8048BF18);
+lbl_80570188=1;
+}
+OSRestoreInterrupts(irq);
+if(node==&lbl_8048BF24[1]) break;
+{
+void *cur=node;
+void (*call)(void*,s32,s32)=M2C_FIELD(M2C_FIELD(node,void**,8),void(**)(void*,s32,s32),12);
+node=M2C_FIELD(node,void**,0);
+call(cur,start,end);
+}
+}
+fn_80351AB0(fn_802A7B20()+0x354);
 }
 
 void *fn_8029B7C0(void *arg0) {
@@ -1939,13 +2007,19 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
     extern f32 lbl_805750EC;
+    f32 value1;
+    f32 value2;
+    s32 i;
+
     fn_80298900();
+    value1 = lbl_805750E8;
+    value2 = lbl_805750EC;
     M2C_FIELD(arg0, s8 *, 0xCD) = 0;
     M2C_FIELD(arg0, s8 *, 0xCE) = 0;
-    M2C_FIELD(arg0, f32 *, 0xD4) = (f32) lbl_805750E8;
+    M2C_FIELD(arg0, f32 *, 0xD4) = value1;
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, f32 *, 0xE0) = (f32) lbl_805750EC;
-    M2C_FIELD(arg0, f32 *, 0xD0) = (f32) lbl_805750E8;
+    M2C_FIELD(arg0, f32 *, 0xE0) = value2;
+    M2C_FIELD(arg0, f32 *, 0xD0) = value1;
     M2C_FIELD(arg0, s32 *, 0x160) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
     M2C_FIELD(arg0, s16 *, 0xEC) = 0x78;
@@ -1953,39 +2027,13 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s8 *, 0xE8) = 0x7F;
     M2C_FIELD(arg0, s8 *, 0xE9) = 0x40;
     M2C_FIELD(arg0, s32 *, 0xF0) = arg2;
-    M2C_FIELD(arg0, f32 *, 0xD8) = (f32) lbl_805750EC;
-    M2C_FIELD(arg0, s16 *, 0x140) = -1;
-    M2C_FIELD(arg0, s16 *, 0x142) = -1;
-    M2C_FIELD(arg0, s16 *, 0x144) = -1;
-    M2C_FIELD(arg0, s16 *, 0x146) = -1;
-    M2C_FIELD(arg0, s16 *, 0x148) = -1;
-    M2C_FIELD(arg0, s16 *, 0x14A) = -1;
-    M2C_FIELD(arg0, s16 *, 0x14C) = -1;
-    M2C_FIELD(arg0, s16 *, 0x14E) = -1;
-    M2C_FIELD(arg0, s16 *, 0x150) = -1;
-    M2C_FIELD(arg0, s16 *, 0x152) = -1;
-    M2C_FIELD(arg0, s16 *, 0x154) = -1;
-    M2C_FIELD(arg0, s16 *, 0x156) = -1;
-    M2C_FIELD(arg0, s16 *, 0x158) = -1;
-    M2C_FIELD(arg0, s16 *, 0x15A) = -1;
-    M2C_FIELD(arg0, s16 *, 0x15C) = -1;
-    M2C_FIELD(arg0, s16 *, 0x15E) = -1;
-    M2C_FIELD(arg0, s32 *, 0x100) = 0;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    M2C_FIELD(arg0, s32 *, 0x108) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x110) = 0;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s32 *, 0x118) = 0;
-    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x120) = 0;
-    M2C_FIELD(arg0, s32 *, 0x124) = 0;
-    M2C_FIELD(arg0, s32 *, 0x128) = 0;
-    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x130) = 0;
-    M2C_FIELD(arg0, s32 *, 0x134) = 0;
-    M2C_FIELD(arg0, s32 *, 0x138) = 0;
-    M2C_FIELD(arg0, s32 *, 0x13C) = 0;
+    M2C_FIELD(arg0, f32 *, 0xD8) = value2;
+    for (i = 0; i < 16; i++) {
+        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
+    }
+    for (i = 0; i < 16; i++) {
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0;
+    }
 }
 
 void fn_8029FA60(void *arg0, s32 arg1, s32 arg2) {
