@@ -1302,6 +1302,18 @@ s32 fn_800A7DA8(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     return end1 > arg1;
 }
 
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+s32 fn_800A7DD4(void *arg0, u32 arg1, void *arg2, u32 arg3, void *arg4) {
+ if(fn_800A7DA8(arg0,arg1,M2C_FIELD(arg2,s32*,4)+0x118,arg3,M2C_FIELD(arg4,s32*,4)+0x118)) return 1;
+ if(M2C_FIELD(arg2,s32*,0xC)!=0 && fn_800A7DA8(arg0,arg1+M2C_FIELD(arg2,s32*,0xC),M2C_FIELD(arg2,s32*,8),arg3,M2C_FIELD(arg4,s32*,4)+0x118)) return 1;
+ if(M2C_FIELD(arg4,s32*,0xC)!=0 && fn_800A7DA8(arg0,arg1,M2C_FIELD(arg2,s32*,4)+0x118,arg3+M2C_FIELD(arg4,s32*,0xC),M2C_FIELD(arg4,s32*,8))) return 1;
+ if(M2C_FIELD(arg2,s32*,0xC)!=0 && M2C_FIELD(arg4,s32*,0xC)!=0 && fn_800A7DA8(arg0,arg1+M2C_FIELD(arg2,s32*,0xC),M2C_FIELD(arg2,s32*,8),arg3+M2C_FIELD(arg4,s32*,0xC),M2C_FIELD(arg4,s32*,8))) return 1;
+ return 0;
+}
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+
 s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, u8 *arg3) {
     u32 dataEnd;
     u32 start;
@@ -5848,6 +5860,46 @@ M2C_UNK fn_800BBCE0(void *arg0) {
         temp_f1 = (f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
         M2C_FIELD(arg0, f32 *, 0x94) = M2C_FIELD(arg0, f32 *, 0x94) + temp_f1;
     }
+}
+
+M2C_UNK fn_800BBD30(s32 arg0) {
+    typedef struct ElemBBD30 {
+        u8 *unk0;
+        u8 pad4[0xA];
+        u16 unkE;
+        u16 unk10;
+        u16 unk12;
+        u16 unk14;
+        u16 unk16;
+    } ElemBBD30;
+    f32 fn_800BB714(void *, u8 *, BB714Arg, s32, s32);
+    M2C_UNK fn_8037EDD0(s32, s32, s32);
+    ElemBBD30 *array;
+    ElemBBD30 *elem;
+    u8 *first;
+    s32 i;
+
+    array = M2C_FIELD(arg0, ElemBBD30 **, 0x18);
+    array[M2C_FIELD(arg0, s32 *, 0x84)].unk0[M2C_FIELD(arg0, s32 *, 0x88) * 2] = 0xA;
+    i = M2C_FIELD(arg0, s32 *, 0x84) + 1;
+    M2C_FIELD(arg0, s32 *, 0x84) = i;
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    if (i == M2C_FIELD(arg0, s32 *, 0x20)) {
+        i--;
+        M2C_FIELD(arg0, s32 *, 0x84) = i;
+        elem = &array[i];
+        M2C_FIELD(arg0, s32 *, 0x70) -= elem->unk12;
+        M2C_FIELD(arg0, s32 *, 0x6C) -= elem->unk14;
+        first = array[0].unk0;
+        fn_8037EDD0((s32) array, (s32) (array + 1), (M2C_FIELD(arg0, s32 *, 0x20) - 1) * 0x18);
+        array[i].unk0 = first;
+    }
+    elem = &array[M2C_FIELD(arg0, s32 *, 0x84)];
+    fn_800BB714((void *) arg0, elem->unk0, 0, 0, 0);
+    elem->unkE = 0;
+    elem->unk10 = 0;
+    elem->unk12 = 0;
+    elem->unk14 = 0;
 }
 
 M2C_UNK fn_800BBE38(void *arg0) {
