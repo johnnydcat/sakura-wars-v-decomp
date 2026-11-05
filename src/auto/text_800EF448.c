@@ -2975,7 +2975,7 @@ void fn_800F7F04(s32 arg0, s32 arg1) {
 }
 
 void fn_800F7F0C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_800F732C(void *, s32);
+    void fn_800F732C(void *, s32);
     fn_800F732C((void *)(arg0 - 0x34), arg1);
 }
 
@@ -17106,13 +17106,13 @@ void fn_80134BDC(void *arg0, s32 arg1) {
     u8 *obj;
     u8 *cam;
     void *p;
+    s32 t;
 
     if (arg1 == 0x2C) {
         obj = (u8 *)fn_801B4334(*(s32 *)((u8 *)arg0 + 0x4C), 0x16);
-        {
-            s32 t = fn_8039E1C8(2);
-            (*(void (**)(void *, s32, s32))(*(u8 **)(obj + 0x18) + 0x14))(obj + 0x14, t + 100000, 1);
-        }
+        t = fn_8039E1C8(2);
+        t += 100000;
+        (*(void (**)(void *, s32, s32))(*(u8 **)(obj + 0x18) + 0x14))(obj + 0x14, t, 1);
         obj = (u8 *)fn_801B437C(*(s32 *)((u8 *)arg0 + 0x4C));
         cam = *(u8 **)((u8 *)arg0 + 0x4C);
         fn_801C8D28(cam);
