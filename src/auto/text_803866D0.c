@@ -815,6 +815,44 @@ void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
     }
 }
 
+#pragma use_lmw_stmw on
+void fn_803887BC(void *arg0, void *arg1, void *arg2) {
+#pragma dont_inline on
+extern s32 lbl_80570BB0, lbl_80570C00;
+extern s32 lbl_8056EB40[];
+void fn_8039B500(s32*,s32*,s32*);
+s32 fn_80390EEC(s32,s32,s32,s32,void*);
+s32 fn_80390CDC(s32,s32,s32,s32,void*);
+
+s32 saved[4];
+s32 bytes;
+u8 *p,*end;
+s32 q;
+s32 context=lbl_80570BB0+0xFC00;
+s32 n,result;
+saved[3]=lbl_80570C00;
+if(lbl_8056E020[250]==30) {
+if(M2C_FIELD(lbl_8056E4A0,s32*,12)&1) fn_8039B500(saved,saved+1,saved+2);
+else saved[0]=saved[1]=saved[2]=M2C_FIELD(lbl_8056EB40,s32*,4);
+} else fn_8039B500(saved,saved+1,saved+2);
+p=M2C_FIELD(arg0,u8**,12); q=(s32)arg1;
+end=p+M2C_FIELD(arg0,s16*,4)*0x60;
+while(p!=end){
+result=fn_80390EEC(context,q,M2C_FIELD(p,s32*,0x5C),M2C_FIELD(p,s16*,0x5A),lbl_8056E420);
+if(result==1){s32 n; n=M2C_FIELD(p,s16*,0x58)+1;p+=n*0x60;q+=n*0x30;}
+else if(result==0){n=M2C_FIELD(p,s16*,0x58)+1;bytes=n*0x60;fn_80388700(p,p+bytes,(void**)saved,(s32)arg1,result);p+=bytes;q+=n*0x30;}
+else{
+if(M2C_FIELD(p,s32*,0x18)){
+result=fn_80390CDC(context,q,M2C_FIELD(p,s32*,0x1C),M2C_FIELD(p,s32*,0x18),lbl_8056E420);
+if(result==0)fn_80388700(p,p+0x60,(void**)saved,(s32)arg1,result);
+else if(result!=1)fn_80388700(p,p+0x60,(void**)saved,(s32)arg1,result);
+}
+p+=0x60;q+=0x30;
+}
+}
+}
+#pragma use_lmw_stmw reset
+
 void fn_80388968(void **arg0) {
 void fn_80388C98(void);
 s32 fn_80388CAC(s32);
@@ -1490,8 +1528,8 @@ M2C_UNK fn_8038D6C0(void *a0, void *a1, void *a2, f32 farg0, f32 farg1, f32 farg
     u8 *buf;
     void *p, *q, *r;
     ObjRef arg2, arg1, arg0;
-    s32 n;
     s32 size, result1, result2, idx1, idx2;
+    s32 n;
     u8 *end;
 
     arg0 = a0;
@@ -3554,6 +3592,35 @@ void fn_803941C8(void) {
         fn_80316110(temp_r30, 0, 0, 0, 1, 0);
         M2C_FIELD(base, s32 *, 0x94) += 1;
     }
+}
+
+M2C_UNK fn_80394B80(s32 arg0) {
+void *fn_8039C840(void);
+f64 fn_80223C80(f64);
+void fn_80346570(void *,f32,f32,f32,f32);
+M2C_UNK fn_80346660(u8 *,f32,f32,f32,f32,f32,f32);
+M2C_UNK fn_80316EE0(u8 *,s32);
+f32 x,y,aspect,near,far,angle,ox,oy,sx,sy;
+f32 *p=(f32*)lbl_8056E500;
+fn_8039C840();
+x=p[2]/p[19]; y=p[3]/p[20];
+if(arg0) {
+aspect=x/y; near=-p[15]; far=-p[16];
+angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
+if(lbl_80570B6C) angle=lbl_805759C0;
+sx=lbl_8056FBC8*p[20]; sy=lbl_8056FBC4*p[19];
+ox=lbl_805759C4-lbl_8056FBC4/x;
+oy=lbl_805759C4-lbl_8056FBC8/y;
+x=p[11]/sx; y=p[10]/sy;
+oy=lbl_805759B4-oy;
+ox=lbl_805759B4-ox;
+fn_80346570(lbl_8056DF30,angle,aspect,near,far);
+lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
+fn_80316EE0((u8*)lbl_8056DF30,0);
+} else {
+fn_80346660((u8*)lbl_8056DEF0,lbl_805759B0,y,lbl_805759B0,x,lbl_8056FBB8,lbl_8056FBBC);
+fn_80316EE0((u8*)lbl_8056DEF0,1);
+}
 }
 
 void fn_80394D28(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -7773,8 +7840,8 @@ void fn_803A0088(void) {
     extern void *lbl_80570BEC;
     extern s32 lbl_80570C10, lbl_80570C14, lbl_80570C18, lbl_80570C1C;
     u8 sp18[16], sp8[16];
-    s32 hi, lo;
     u32 size;
+    s32 lo, hi;
     DVDInit(); fn_802BAF50(); fn_802BB4A0();
     lo=OSGetMEM1ArenaLo(); hi=OSGetMEM1ArenaHi(); size=hi-lo;
     fn_8021AAB4(lbl_803DB890,lo,hi,size,size>>20);
@@ -9159,15 +9226,16 @@ void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, voi
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 M2C_UNK fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)()) {
 #pragma dont_inline on
     extern u8 lbl_803DB958[];
     s32 stream;
-    s32 table;
+    s32 dest;
+    s32 remaining;
     s32 width;
     s32 count;
-    s32 remaining;
-    s32 dest;
+    s32 table;
     s32 i;
     if (arg0 && arg1 && arg2 && arg3 && arg4) {
         if (!arg5) return;
@@ -9194,10 +9262,9 @@ M2C_UNK fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void
         } while (remaining>0);
     }
 #pragma dont_inline reset
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 }
-
-#pragma use_lmw_stmw reset
 
 void fn_803A2EE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
@@ -11216,9 +11283,9 @@ void fn_803A7E60(void *arg0, u32 *arg1) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2=*q; n=__lwbrx(&v2,0);} index+=n*4; goto valid_command;}
+   case 1: {u32 *q; s32 n; index+=4; n=0; q=arg1+index; if(q) {v2=*q; n=__lwbrx(&v2,0);} index+=n<<2; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; u32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
+   case 3: {u32 *q; s32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
