@@ -8327,23 +8327,8 @@ void fn_8002359C(void *arg0) {
 }
 
 void fn_80023640(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
-M2C_UNK fn_8036ED10(s32, f32 *, f32 *);
-s32 fn_80372FFC(void);
-f32 fn_80381588(u8);
-u8 fn_803983B8(void *);
-u8 fn_803983C0(void *);
-extern s32 lbl_805709A0;
-extern const f32 lbl_80570FE4;
-f32 spC; f32 sp8; f32 temp_f31; f32 var_f30;
-u8 var_r3; u8 var_r3_2;
-if (M2C_FIELD(arg0,s32*,0x3C)>0) var_r3=fn_803983B8((u8*)**(void ***)((u8*)arg0+0x44)+0x68); else var_r3=0;
-temp_f31=fn_80381588(var_r3);
-if (M2C_FIELD(arg0,s32*,0x3C)>0) var_r3_2=fn_803983C0((u8*)**(void ***)((u8*)arg0+0x44)+0x68); else var_r3_2=0;
-var_f30=fn_80381588(var_r3_2);
-if(fn_80372FFC()==0) var_f30*=lbl_80570FE4;
-fn_8036ED10(M2C_FIELD(lbl_805709A0,s32*,0x28),&spC,&sp8);
-*(f32 *)arg1=spC*(farg0/temp_f31);
-*(f32 *)arg2=sp8*(farg1/var_f30);
+*(f32 *)arg1 = farg0;
+*(f32 *)arg2 = farg1;
 }
 
 f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
