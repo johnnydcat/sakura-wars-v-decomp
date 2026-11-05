@@ -1231,7 +1231,7 @@ void fn_80151718(void *arg0) {
     fn_80151944(arg0);
     mgr = lbl_8056FFBC;
     if (M2C_FIELD(mgr, s32 *, 0x90) == 0) {
-        obj = M2C_FIELD((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL), void **, 0x8C);
+        obj = M2C_FIELD(getScene88(lbl_8056FF88), void **, 0x8C);
         if (!isMgrBusy(mgr)) {
             M2C_FIELD(obj, u32 *, 4) &= ~0x10;
         }
@@ -1402,6 +1402,34 @@ void fn_80152358(void *arg0, s32 arg1) {
     }
 }
 
+void fn_801525B4(s32 arg0) {
+ M2C_UNK fn_801528EC(s32);
+ M2C_UNK fn_80152B84(s32);
+ M2C_UNK fn_80152EF0(s32);
+ s32 fn_801526FC(s32);
+ s32 fn_80152990(s32);
+ s32 fn_80152C04(s32);
+ extern void *lbl_8056FF68;
+ extern void *lbl_8056FFC8;
+ s32 obj;
+ s32 state;
+ void *p;
+ obj=M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,s32*,0x344)*4,s32*,0x1B8);
+ fn_801528EC(arg0);fn_80152B84(arg0);fn_80152EF0(arg0);
+ state=M2C_FIELD(arg0,s32*,0x48);
+ if((state==3 && (M2C_FIELD(obj,u32*,0x60)&1))||(state==4 && (M2C_FIELD(obj,u32*,0x60)&2))) {
+ if(isNotReady(obj)) {
+ if(!fn_801526FC(arg0) && !fn_80152C04(arg0)) {fn_801528EC(arg0);fn_80152EF0(arg0);}
+ }else{
+ if(!fn_80152990(arg0) && !fn_80152C04(arg0)) {fn_80152B84(arg0);fn_80152EF0(arg0);}
+ if(M2C_FIELD(lbl_8056FF68,s32*,0x248)!=0 && M2C_FIELD(obj,s32*,0x94)==0x7D1 && fn_801526FC(arg0)) {
+ if(lbl_8056FFC8) p=M2C_FIELD(lbl_8056FFC8,void**,0x6C); else p=NULL;
+ M2C_FIELD(p,u32*,0x48)|=8;
+ }
+ }
+ }
+}
+
 #pragma cplusplus on
 extern "C" void fn_801528EC(void *arg0) {
     extern void *lbl_8056FF88;
@@ -1505,14 +1533,14 @@ M2C_FIELD(arg0,s32*,0x48)=arg2;
 M2C_FIELD(arg0,s32*,0x4C)=arg1;
 M2C_FIELD(arg0,f32*,0x54)=farg0;
 fn_80153488(arg0,M2C_FIELD(arg0,s32*,0x194));
-if(M2C_FIELD(arg0,s32*,0x48)==0) ((SoundIface*)((u8*)arg0+0x34))->play(0x65);
-else if(M2C_FIELD(arg0,s32*,0x48)==1) ((SoundIface*)((u8*)arg0+0x34))->play(0x67);
-else if(M2C_FIELD(arg0,s32*,0x48)==2) ((SoundIface*)((u8*)arg0+0x34))->play(0x69);
-else if(M2C_FIELD(arg0,s32*,0x48)==3) ((SoundIface*)((u8*)arg0+0x34))->play(0x6B);
-else if(M2C_FIELD(arg0,s32*,0x48)==4) ((SoundIface*)((u8*)arg0+0x34))->play(0x6D);
+switch(M2C_FIELD(arg0,s32*,0x48)) {
+case 0: ((SoundIface*)((u8*)arg0+0x34))->play(101); break;
+case 1: ((SoundIface*)((u8*)arg0+0x34))->play(103); break;
+case 2: ((SoundIface*)((u8*)arg0+0x34))->play(105); break;
+case 3: ((SoundIface*)((u8*)arg0+0x34))->play(107); break;
+case 4: ((SoundIface*)((u8*)arg0+0x34))->play(109); break;
 }
-
-#pragma cplusplus on
+}
 extern "C" void fn_80153488(void *arg0, s32 arg1) {
     if (arg1 == 0) {
         goto case0;
