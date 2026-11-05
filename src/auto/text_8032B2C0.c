@@ -48,7 +48,8 @@ extern "C" void fn_80325B90(u64 *, void *, u8, s32, void *, u8);
 
 typedef struct Obj8032B2C0 {
     u8 pad0[0xD4];
-    Color8032B2C0 colors[1];
+    Color8032B2C0 colors[4];
+    u8 sub[12];
 } Obj8032B2C0;
 
 #pragma cplusplus on
@@ -69,7 +70,7 @@ extern "C" void fn_803253F0(void *, void *, u8);
 extern "C" void *fn_803427D0(void *, int);
 extern "C" void *fn_803273A0(void *, void *, void *);
 extern "C" char fn_80327390[];
-void *fn_8032B2C0(void *arg0, void *arg1, void *arg2) {
+extern "C" void *fn_8032B2C0(void *arg0, void *arg1, void *arg2) {
 u8 n;
 void *p;
 void *base;
