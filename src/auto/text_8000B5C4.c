@@ -7683,6 +7683,27 @@ void fn_800282CC(void *arg0) {
     }
 }
 
+#pragma dont_inline off
+#pragma inline_depth(8)
+void fn_800286B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    extern s32 lbl_805709A0;
+    s32 fn_8035EB38(s32);
+    void fn_8036ED9C(s32, s32, s32, f32 *, f32 *);
+    void fn_80023640(s32, s32, s32, f32, f32);
+    s32 fn_800241D8(void *);
+    f32 x, y;
+    void *p;
+    s32 manager = M2C_FIELD((void *)lbl_805709A0, s32 *, 0x28);
+
+    fn_8036ED9C(manager, fn_8035EB38(M2C_FIELD((void *)lbl_805709A0, s32 *, 0x24)), arg1, &x, &y);
+    p = M2C_FIELD(arg0, void **, 0x2C);
+    x = x * (M2C_FIELD(arg0, f32 *, 0x88) / M2C_FIELD(arg0, f32 *, 0x80)) + SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0x80));
+    y = y * (M2C_FIELD(arg0, f32 *, 0x8C) / M2C_FIELD(arg0, f32 *, 0x84)) + SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0x88));
+    fn_80023640(fn_800241D8(M2C_FIELD(arg0, void **, 0x28)), arg2, arg3, x, y);
+}
+#pragma inline_depth reset
+#pragma dont_inline reset
+
 void fn_80028ACC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8039E270();
     M2C_UNK fn_8039E28C();
@@ -10415,6 +10436,40 @@ void fn_80036E14(s32 *arg0, s32 arg1, f32 farg0) {
         fn_80036B18();
         fn_80036E70(arg0, arg1);
     }
+}
+
+void fn_800373F4(void *arg0) {
+ extern s32 lbl_805709A0;
+ M2C_UNK fn_803623F8(s32,s32,s32);
+ M2C_UNK fn_80362950(void *);
+ M2C_UNK fn_80362968(void *);
+ M2C_UNK fn_8036298C(void *,void *);
+ M2C_UNK fn_803629A8(void *,s32,s32);
+ M2C_UNK fn_80362BB0(void *);
+ M2C_UNK fn_8039E28C(void *);
+ f32 matrix[12];
+ s32 slot;
+ s8 old;
+ void *ctx;
+ if (!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
+ ctx=(void *)lbl_805709A0;
+ fn_8039E28C(matrix);
+ slot=M2C_FIELD(arg0,s32 *,0x5C);
+ old=M2C_FIELD(M2C_FIELD(lbl_805709A0,void **,0x120),s8 *,0x4C);
+ fn_80362BB0(ctx);
+ M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s8 *,0x4C)=slot;
+ fn_80362950(ctx);
+ fn_8036298C(ctx,matrix);
+ slot=M2C_FIELD(arg0,s32 *,0x5C);
+ fn_80362BB0(ctx);
+ M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s8 *,0x4C)=slot;
+ fn_803629A8(ctx,M2C_FIELD(arg0,s32 *,0x30),0);
+ fn_803623F8(M2C_FIELD(arg0,s32 *,0x34),M2C_FIELD(arg0,s32 *,0x50)*2,1);
+ fn_80362968(ctx);
+ ctx=(void *)lbl_805709A0;
+ fn_80362BB0(ctx);
+ M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s8 *,0x4C)=old;
+ }
 }
 
 void *fn_800375F0(void *arg0, s32 arg1) {
@@ -19454,6 +19509,7 @@ void fn_80063A94(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma dont_inline on
+#pragma opt_strength_reduction off
 void fn_80063B44(void *arg0) {
  void fn_80063A78(struct VTask *);
  void fn_80063A94(void *,s32);
