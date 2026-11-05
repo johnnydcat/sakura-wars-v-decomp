@@ -20,6 +20,53 @@ typedef struct {
     s32 type;
 } Variant;
 
+void fn_800852C8(void *arg0) {
+    s32 fn_80095D1C(s32);
+    M2C_UNK fn_800943B0(s32, s32, s32 *);
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    s32 arg;
+    Variant v;
+    void *obj;
+    s32 count;
+    s32 value;
+    s32 param;
+
+    param = fn_80095D1C(0x105);
+    switch (M2C_FIELD(arg0, s32 *, 0x2C0)) {
+    case 0:
+        if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
+            value = M2C_FIELD(arg0, s32 *, 0x14);
+        } else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) {
+            value = (s32) M2C_FIELD(arg0, f32 *, 0x14);
+        } else {
+            value = 0;
+        }
+        arg = value;
+        fn_800943B0(param, 0x01051004, &arg);
+        M2C_FIELD(arg0, s32 *, 0x2C0) += 1;
+    case 1:
+        if (!(M2C_FIELD(param, u32 *, 4) & 0x80000000)) {
+            v.obj = NULL;
+            v.value.i = 1;
+            v.type = 0;
+            M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+            fn_8009AE54((s32) arg0 + 0x29C, &v);
+            if (&v.obj != NULL) {
+                obj = v.obj;
+                if (obj != NULL) {
+                    count = M2C_FIELD(obj, s32 *, 8) - 1;
+                    M2C_FIELD(obj, s32 *, 8) = count;
+                    if (count == 0) {
+                        fn_8037D0E8(obj, 0);
+                    }
+                }
+            }
+        }
+        break;
+    }
+}
+
 void fn_800856A4(void *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_8007FA44();
