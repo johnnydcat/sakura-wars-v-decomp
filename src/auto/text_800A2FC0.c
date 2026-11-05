@@ -9083,7 +9083,7 @@ extern "C" void fn_800D3BC8(void *arg0, s32 arg1) {
     fn_800D8C1C(M2C_FIELD((s32 *) arg0 + M2C_FIELD(arg0, s32 *, 0x5C), void **, 0x450), lbl_803B9FD4, 1, -1, arg1 ? 1 : 2);
 }
 
-M2C_UNK fn_800D3C6C(void *arg0,s32 arg1) {
+extern "C" M2C_UNK fn_800D3C6C(void *arg0,s32 arg1) {
 void fn_800D3AC0(void *,u32,s32);
 u32 i;
 fn_8001B480(M2C_FIELD(arg0,s32 *,0x6C),0x13,0,1);
