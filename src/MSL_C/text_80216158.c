@@ -579,6 +579,41 @@ u32 wcstombs(u8 *dst, u16 *src, u32 n) {
     return count;
 }
 
+void fn_80218698(void* dst, const void* src, unsigned long n);
+void fn_80218754(void* dst, const void* src, unsigned long n);
+void fn_802187FC(void* dst, const void* src, unsigned long n);
+void fn_802188BC(void* dst, const void* src, unsigned long n);
+void* memmove(void* dst, const void* src, unsigned long n)
+{
+    const unsigned char* p;
+    unsigned char* q;
+    int rev = ((unsigned long)src < (unsigned long)dst);
+
+    if (n >= 32) {
+        if (((unsigned long)dst ^ (unsigned long)src) & 3) {
+            if (!rev)
+                fn_802187FC(dst, src, n);
+            else
+                fn_802188BC(dst, src, n);
+        } else {
+            if (!rev)
+                fn_80218698(dst, src, n);
+            else
+                fn_80218754(dst, src, n);
+        }
+        return dst;
+    }
+
+    if (!rev) {
+        for (p = (const unsigned char*)src - 1, q = (unsigned char*)dst - 1, n++; --n;)
+            *++q = *++p;
+    } else {
+        for (p = (const unsigned char*)src + n, q = (unsigned char*)dst + n, n++; --n;)
+            *--q = *--p;
+    }
+    return dst;
+}
+
 void *memchr(const void *ptr, s32 ch, u32 count) {
     const u8 *p;
     u32 val = (u8)ch;
@@ -1167,6 +1202,28 @@ s32 fn_8021E364(s32 str, s32 *end, s32 base) {
     return value;
 }
 
+s32 fn_8021E40C(s32 str) {
+    M2C_UNK fn_8021DAA8(s32, s32, void *, s32 *, s32 *, s32 *, s32 *);
+    extern s32 lbl_80570068;
+    s32 info[2];
+    s32 count;
+    s32 negative;
+    s32 overflow;
+    u32 value;
+
+    info[0] = str;
+    info[1] = 0;
+    value = fn_8021DAA8(10, 0x7FFFFFFF, fn_8021C1FC, info, &count, &negative, &overflow);
+    if (overflow || (!negative && value > 0x7FFFFFFF) || (negative && value > 0x80000000)) {
+        lbl_80570068 = 0x22;
+        return negative ? 0x80000000 : 0x7FFFFFFF;
+    }
+    if (negative) {
+        value = -value;
+    }
+    return value;
+}
+
 M2C_UNK fn_8021E4D0(M2C_UNK arg0, M2C_UNK arg1, u32 arg2) {
     M2C_UNK memcpy();
 
@@ -1456,6 +1513,35 @@ f64 fn_80223970(f64 x, f64 y, s32 iy) {
 f64 fn_80223FFC(f64 x, f64 y) {
     *(s32 *)&x = (*(s32 *)&x & 0x7FFFFFFF) | (*(s32 *)&y & 0x80000000);
     return x;
+}
+
+f64 fn_80224028(f64 x) {
+    extern const f64 lbl_80574F10;
+    f64 fn_802221A8(f64, f64);
+    f64 fn_80223970(f64, f64, s32);
+    s32 fn_80221E24(f64, f64 *);
+    f64 y[2];
+    f64 z = lbl_80574F10;
+    s32 n, ix;
+
+    ix = *(s32 *)&x & 0x7FFFFFFF;
+    if (ix <= 0x3FE921FB) {
+        return fn_802221A8(x, z);
+    } else if (ix >= 0x7FF00000) {
+        return x - x;
+    } else {
+        n = fn_80221E24(x, y);
+        switch (n & 3) {
+        case 0:
+            return fn_802221A8(y[0], y[1]);
+        case 1:
+            return -fn_80223970(y[0], y[1], 1);
+        case 2:
+            return -fn_802221A8(y[0], y[1]);
+        default:
+            return fn_80223970(y[0], y[1], 1);
+        }
+    }
 }
 
 f64 fn_80224240(f64 x, s32 *eptr) {
