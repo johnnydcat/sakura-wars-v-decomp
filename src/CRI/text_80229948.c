@@ -1552,6 +1552,7 @@ void fn_8022E330(void *arg0) {
     BufRange range;
     void *p;
     s32 i;
+    s32 j;
     s32 size;
     s32 half;
     s32 whole;
@@ -1565,7 +1566,7 @@ void fn_8022E330(void *arg0) {
     half = size / 2;
     whole = half * 2;
     if (whole > 0) {
-        for (i = 0, p = arg0; i < M2C_FIELD(arg0, s8 *, 2); p = (u8 *)p + 4, i++) {
+        for (j = 0, p = arg0; j < M2C_FIELD(arg0, s8 *, 2); p = (u8 *)p + 4, j++) {
             ((void (*)(void *,s32,s32,BufRange *))M2C_FIELD(*(void **)M2C_FIELD(p,void **,0xC),void **,0x18))(M2C_FIELD(p,void **,0xC),1,whole,&range);
             ((void (*)(void *,s32,BufRange *))M2C_FIELD(*(void **)M2C_FIELD(p,void **,0xC),void **,0x20))(M2C_FIELD(p,void **,0xC),0,&range);
         }
@@ -6206,7 +6207,6 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 *p=(s32*)arg0;
  s32 n;
  void (*cb)(s32,s32);
  if(!arg0) {
@@ -6229,12 +6229,13 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  return;
  }
  if(arg1==1) {
- n=p[3];
+ n=M2C_FIELD(arg0,s32*,0xC);
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
- M2C_FIELD(arg3,s32*,0)=p[5]+p[4];
- p[4]+=arg2;
- p[3]-=M2C_FIELD(arg3,s32*,4);
+ M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
+ n=M2C_FIELD(arg0,s32*,0xC);
+ M2C_FIELD(arg0,s32*,0x10)+=arg2;
+ M2C_FIELD(arg0,s32*,0xC)=n-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -8170,13 +8171,14 @@ void fn_80248D7C(void *arg0, u32 arg1, s32 arg2) {
 void fn_803442E0(s32,s32);
 void fn_803459B0(s32,s32,s32,s32,s32,s32,s32,s32,s32,s32);
 void fn_8035DAE0(s32,s32);
+#pragma use_lmw_stmw on
 void fn_80248E40(void *arg0, s32 arg1) {
- s32 a,b,c,d,i; u8 *p;
- a=b=c=d=-960;
+ u8 *p; s32 i,d,c,b,a;
+ a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0;
- for(i=0;i<M2C_FIELD(arg0,s8*,2);i++,p+=4) {
+ p=arg0; i=0;
+ for(;i<M2C_FIELD(arg0,s8*,2);i++,p+=4) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
  if(arg1&16) fn_803442E0(M2C_FIELD(p,s32*,8),M2C_FIELD(arg0,s32*,0x98));
