@@ -119,6 +119,12 @@ typedef struct TaskFlags {
     u32 b30 : 1;
     u32 b31 : 1;
 } TaskFlags;
+
+typedef struct TaskFlags16 {
+    u32 pad0 : 16;
+    u32 bit8000 : 1;
+    u32 pad1 : 15;
+} TaskFlags16;
 extern "C" M2C_UNK fn_8039E28C();
 struct DelObj0 { virtual ~DelObj0(); };
 struct DelObjC {
@@ -2747,12 +2753,13 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return (s32)self;
 }
 
+#pragma global_optimizer off
 s32 fn_800AEDE4(void *arg0, s32 arg1) {
 extern u8 lbl_803EC2B0[], lbl_803DF4E0[];
 extern void *lbl_805709A0;
 M2C_UNK fn_80363074(void *); M2C_UNK fn_80362968(void *); M2C_UNK fn_80362BB0(void *); M2C_UNK fn_8000FC40(void); M2C_UNK fn_8000D810(void *);
-void *p;
 s32 value;
+void *p;
 if(arg0){
 M2C_FIELD(arg0,void**,0x10)=lbl_803EC2B0;
 if(M2C_FIELD(arg0,u32*,4)&0x4000) fn_80363074(lbl_805709A0);
@@ -2767,8 +2774,7 @@ if(arg1>0) fn_8000D810(arg0);
 }
 return (s32)arg0;
 }
-
-#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" void fn_800AF4F4(void *arg0) {
@@ -8111,6 +8117,35 @@ extern "C" void *fn_800CA170(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+void fn_800CA210(void *arg0) {
+void *fn_8001787C(s32);
+void *fn_8000A7C0(void *, void *, s32, const char *, const char *, s32);
+extern const char lbl_803B9C90[];
+extern Triple lbl_803ECB9C;
+void *p;
+switch(M2C_FIELD(arg0,s32 *,0x4C)) {
+case 0:
+p=M2C_FIELD(arg0,void **,0x60);
+if(p) {
+((void (*)(void *))M2C_FIELD(M2C_FIELD(p,void **,0x10),void **,0x34))(p);
+M2C_FIELD(arg0,void **,0x60)=NULL;
+}
+p=fn_8001787C(0x80);
+if(p) p=fn_8000A7C0(p,arg0,M2C_FIELD(arg0,s32 *,0x58),lbl_803B9C90,lbl_803B9C90+0xD,2);
+M2C_FIELD(arg0,void **,0x60)=p;
+M2C_FIELD(arg0,s32 *,0x4C)++;
+break;
+case 1:
+if(M2C_FIELD(M2C_FIELD(arg0,void **,0x60),u32 *,4)&0x20000000) {
+M2C_FIELD(arg0,s32 *,0x64)=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),s32 *,0x64);
+M2C_FIELD(arg0,Triple *,0x34)=lbl_803ECB9C;
+M2C_FIELD(arg0,s32 *,0x4C)=0;
+}
+break;
+}
+}
+
 #pragma cplusplus reset
 
 void fn_800CA2F0(void *arg0) {
@@ -10841,6 +10876,26 @@ extern "C" void fn_800DE28C(void *arg0) {
         break;
     }
 }
+
+void fn_800DF420(void *arg0) {
+s32 i;
+void *a, *b;
+void *p = M2C_FIELD(arg0, void **, 0x60);
+if (M2C_FIELD(p, s32 *, 0x34) <= 0) a = NULL;
+else a = fn_800D861C(p, 1);
+p = M2C_FIELD(arg0, void **, 0x60);
+if (M2C_FIELD(p, s32 *, 0x34) <= 0) b = NULL;
+else b = fn_800D861C(p, 2);
+M2C_FIELD(a, s32 *, 0x18) = 0;
+for (i = 0; i < 0x30; i++) {
+if (M2C_FIELD((void *)fn_800D63E4(i), u8 *, 4)) {
+M2C_FIELD(a, s32 *, 0x18) = 1; break;
+}
+}
+M2C_FIELD(b, s32 *, 0x18) = 0;
+if (M2C_FIELD(fn_800D6420(), u8 *, 4)) M2C_FIELD(b, s32 *, 0x18) = 1;
+}
+
 #pragma cplusplus reset
 void fn_800DF4FC(void *arg0) {
     M2C_UNK fn_800D7EF0(void *, void *, f32);
