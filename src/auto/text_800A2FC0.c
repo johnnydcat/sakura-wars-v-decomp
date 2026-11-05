@@ -3486,6 +3486,7 @@ void fn_800AB130(void *arg0) {
 }
 
 #pragma opt_common_subs reset
+#pragma global_optimizer reset
 void fn_800AB390(void *arg0) {
     void fn_800B9C4C();
     M2C_UNK fn_800BB240();
