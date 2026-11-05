@@ -9943,7 +9943,7 @@ extern "C" void fn_801A5B68(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (M2C_FIELD(arg0, s32 *, 0x3B4) == 3) {
         if ((u32) (M2C_FIELD(arg0, s32 *, 0x3F8) - 6) <= 3U) {
             if (fn_801B4334(arg0, 0x27D8) == NULL) {
-                if (Actor_IsType3(M2C_FIELD(arg0, s32 *, 0x94))) {
+                if (!Actor_IsType3(M2C_FIELD(arg0, s32 *, 0x94))) {
                     check = Actor_IsZero(arg0);
                     obj = fn_801B3780(arg0, M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x64), s32 *, 0x70),
                                       check ? 0xC : 0xD, 0x27D8, 0);
