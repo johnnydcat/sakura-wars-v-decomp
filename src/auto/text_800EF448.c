@@ -20891,12 +20891,6 @@ void *fn_8013DA50(void *arg0) {
     extern f32 lbl_80572E20;
     extern f32 lbl_80572E24;
     extern f32 lbl_80572E28;
-    u8 *base;
-    u8 *base38;
-    u32 type;
-    u32 flagsAC;
-    u32 flagsA4;
-    u32 flagsB0;
     f32 f0;
     f32 f1;
     f32 f2;
@@ -20904,14 +20898,8 @@ void *fn_8013DA50(void *arg0) {
     f32 f4;
 
     fn_801A3E10(arg0);
-    base = lbl_8040096C;
-    base38 = lbl_8040096C + 0x38;
-    type = M2C_FIELD(arg0, u32 *, 0x454);
-    flagsAC = M2C_FIELD(arg0, u32 *, 0xAC) | 0x2000;
-    flagsA4 = M2C_FIELD(arg0, u32 *, 0xA4) | 0x02000000;
-    flagsB0 = M2C_FIELD(arg0, u32 *, 0xB0) | 0x08000040;
-    f1 = lbl_80572E20;
     f2 = M2C_FIELD(arg0, f32 *, 0xC4);
+    f1 = lbl_80572E20;
     f0 = M2C_FIELD(arg0, f32 *, 0xBC);
     f3 = f2 + f1;
     f4 = f0 + f1;
@@ -20919,16 +20907,16 @@ void *fn_8013DA50(void *arg0) {
     f2 = M2C_FIELD(arg0, f32 *, 0xC0);
     f1 = lbl_80572E24;
     f1 = f2 + f1;
-    M2C_FIELD(arg0, void **, 0x10) = base;
-    M2C_FIELD(arg0, void **, 0x34) = base38;
-    M2C_FIELD(arg0, u32 *, 0xAC) = flagsAC;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_8040096C;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_8040096C + 0x38;
+    M2C_FIELD(arg0, u32 *, 0xAC) |= 0x2000;
     M2C_FIELD(arg0, f32 *, 0xBC) = f4;
     M2C_FIELD(arg0, f32 *, 0xC0) = f1;
     M2C_FIELD(arg0, f32 *, 0xC4) = f3;
     M2C_FIELD(arg0, f32 *, 0xC8) = f0;
-    M2C_FIELD(arg0, u32 *, 0xA4) = flagsA4;
-    M2C_FIELD(arg0, u32 *, 0xB0) = flagsB0;
-    switch (type) {
+    M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(arg0, u32 *, 0xB0) = (M2C_FIELD(arg0, u32 *, 0xB0) | 0x08000000) | 0x40;
+    switch (M2C_FIELD(arg0, u32 *, 0x454)) {
     case 1:
         M2C_FIELD(arg0, s32 *, 0x4CC) = 0x40;
         break;
@@ -22008,6 +21996,7 @@ void fn_80143EE0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s
     s16 x;
     s16 i;
     u8 *e;
+    s32 v;
 
     for (y = arg7; y <= arg8; y++) {
         for (x = arg5; x <= arg6; x++) {
@@ -22020,7 +22009,9 @@ void fn_80143EE0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s
             if (e != NULL) {
                 if (arg3 != 0) {
                     if (arg2 != 0) {
-                        M2C_FIELD(e, s32 *, 4) = arg4 | M2C_FIELD(e, s32 *, 4);
+                        v = arg4;
+                        v |= M2C_FIELD(e, s32 *, 4);
+                        M2C_FIELD(e, s32 *, 4) = v;
                     } else {
                         M2C_FIELD(e, s32 *, 4) &= ~arg4;
                     }
