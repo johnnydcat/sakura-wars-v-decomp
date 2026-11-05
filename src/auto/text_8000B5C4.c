@@ -1781,7 +1781,7 @@ len=strlen(buffer);
 vsnprintf(buffer+len,510-len,arg2,arg3);
 len=strlen(buffer);
 buffer[len]='\n';
-buffer[len+1]=0;
+(buffer+len)[1]=0;
 fn_8000EC04(arg0,(s32)buffer);
 }
 
@@ -3478,6 +3478,34 @@ void *fn_80012554(void *arg0, s32 arg1) {
  }
  return arg0;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_80012638(void *arg0) {
+VTask *obj = (VTask *)arg0;
+switch(M2C_FIELD(arg0,u32 *,0x34)) {
+case 0:
+fn_80013BF8(arg0,0);
+fn_80013358((s32)arg0,0);
+fn_80013358((s32)arg0,1);
+M2C_FIELD(arg0,s32 *,0x3C)=0;
+M2C_FIELD(arg0,u32 *,0x34)++;
+break;
+case 1:
+obj->v05();
+obj->v09();
+if(M2C_FIELD(arg0,s32 *,0x38) && fn_803B0F64()==0) {
+if(M2C_FIELD(arg0,DelObj10 **,0x44)) {
+delete M2C_FIELD(arg0,DelObj10 **,0x44);
+M2C_FIELD(arg0,DelObj10 **,0x44)=0;
+}
+M2C_FIELD(arg0,u32 *,0x34)++;
+} else break;
+case 2: return 1;
+}
+return 0;
+}
+#pragma cplusplus reset
+
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" void fn_80012C40(void *arg0) {
@@ -22801,3 +22829,4 @@ M2C_UNK fn_80017824(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 #pragma dont_inline off
+typedef struct DebugTables8006 { s32 a[4]; s32 b[4]; char rest[0x208-0x20]; } DebugTables8006;
