@@ -1,5 +1,15 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void CriInit775AC(void *sub, void *obj, s32 value) {
+ if(M2C_FIELD(obj,s32*,0x2670)==0) {
+ M2C_FIELD(sub,s32*,0x1C)=value;
+ M2C_FIELD(sub,s32*,0x20)=0;
+ M2C_FIELD(sub,s32*,0x24)=0;
+ M2C_FIELD(sub,s32*,0x28)=0;
+ M2C_FIELD(sub,s32*,0x2C)=0;
+ M2C_FIELD(sub,s32*,0x30)=0;
+ }
+}
 extern u8 lbl_803CAFA0[];
 typedef struct CriState24 { s32 words[6]; } CriState24;
 typedef struct CriUpdateState {
