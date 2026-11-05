@@ -102,6 +102,42 @@ void fn_802061D0(void *arg0) {
 }
 
 #pragma dont_inline on
+void fn_8020624C(void *arg0) {
+void *fn_80095D1C(M2C_UNK);
+M2C_UNK fn_8007FFAC(void *, s32, s32);
+s32 fn_8006F794(void *);
+void fn_8006F7E4(void *, s32);
+void *mgr;
+void *p;
+s32 id, value, delta;
+f32 old, next;
+if (M2C_FIELD(arg0,u32 *,4)&8) {
+mgr=fn_80095D1C(0x105);
+old=M2C_FIELD(arg0,f32 *,0xA0);
+next=old+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
+M2C_FIELD(arg0,f32 *,0xA0)=next;
+delta=(s32)next-(s32)old;
+if(delta>0) fn_8006F7E4((u8*)arg0+0xCC,delta);
+value=fn_8006F794((u8*)arg0+0xCC);
+if(value==6) value=-1;
+id=M2C_FIELD(arg0,s32 *,0x10C);
+if(id==0) {
+p=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0xB0),void **,0x38),void **,0xB0);
+if(p) id=M2C_FIELD(p,u16 *,8); else id=0;
+}
+if(id!=-2) fn_8007FFAC(mgr,id,value);
+} else {
+next=M2C_FIELD(arg0,f32 *,0xA0)+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
+M2C_FIELD(arg0,f32 *,0xA0)=next;
+if(next>lbl_8057490C) {
+M2C_FIELD(arg0,f32 *,0xA0)=next-lbl_80574918;
+fn_802061D0(arg0);
+}
+}
+}
+#pragma dont_inline reset
+
+#pragma dont_inline on
 void fn_802063A0(void *arg0) {
     void *fn_80095D1C(M2C_UNK);
     M2C_UNK fn_8007FFAC(void *, s32, s32);
@@ -284,4 +320,7 @@ s32 fn_8020923C(void) {
     }
     return 0;
 }
-
+static inline Word CopyWord(Word *dst, const Word *src) {
+    *dst = *src;
+    return *dst;
+}
