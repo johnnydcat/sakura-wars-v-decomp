@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+static inline void BeginTaskDF6A4(void *task) { u32 flags=M2C_FIELD(task,u32 *,4); M2C_FIELD(task,s32 *,0x34)=1; M2C_FIELD(task,u32 *,4)=(flags|0x80000000)&~0x30000000; M2C_FIELD(task,s32 *,0x38)=0; }
 static inline void RestoreContextOffsetC5698(u64 value) {
     M2C_UNK fn_80362BB0(void *);
     extern void *lbl_805709A0;
