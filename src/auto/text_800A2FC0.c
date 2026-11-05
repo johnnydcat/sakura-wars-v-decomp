@@ -172,8 +172,13 @@ struct VTask {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13();
+    virtual void v12(); virtual void v13(); virtual void v14();
 };
+#pragma push
+#pragma auto_inline on
+#pragma dont_inline off
+extern "C" { static inline void TaskCall14(void *p) { ((VTask *)p)->v14(); } }
+#pragma pop
 extern "C" M2C_UNK fn_800B6A00(void *, s32);
 extern "C" void fn_800AECB8(void *, u32);
 extern "C" M2C_UNK fn_8000D810(void *);
@@ -10647,6 +10652,7 @@ extern "C" s32 fn_800C4034(void *, u32, s32, u32, s32);
 extern "C" s32 fn_800C3E94(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 v;
     s32 result;
+    s32 idx2;
     void *p;
 
     if (arg2 % 3 == 0) {
@@ -10656,7 +10662,7 @@ extern "C" s32 fn_800C3E94(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     } else {
         p = M2C_FIELD(arg1, void **, 0x14);
         if (M2C_FIELD(p, s32 *, 0x40) != 0) {
-            s32 idx2 = arg3 * 2;
+            idx2 = arg3 * 2;
             if (M2C_FIELD(M2C_FIELD(arg1, void **, 0x1C), s32 *, arg3 * 8) == 0) {
                 if (arg3 >= M2C_FIELD(p, u32 *, 0x30)) v = 0;
                 else v = M2C_FIELD(M2C_FIELD(arg1, void **, 0x2C), s32 *, arg3 * 8);
