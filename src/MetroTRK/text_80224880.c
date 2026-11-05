@@ -1341,8 +1341,6 @@ s32 fn_80226CB4(TRKBufferBody *buffer, u32 *data, s32 count) {
     extern s32 lbl_805700B8;
     u32 value;
     u32 swapped;
-    u8 *src;
-    u8 *dst;
     const u8 *p;
     s32 err;
     s32 i;
@@ -1354,12 +1352,10 @@ s32 fn_80226CB4(TRKBufferBody *buffer, u32 *data, s32 count) {
         if (lbl_805700B8 != 0) {
             p = (const u8 *) &value;
         } else {
-            src = (u8 *) &value;
-            dst = (u8 *) &swapped;
-            dst[0] = src[3];
-            dst[1] = src[2];
-            dst[2] = src[1];
-            dst[3] = src[0];
+            ((u8 *) &swapped)[0] = ((u8 *) &value)[3];
+            ((u8 *) &swapped)[1] = ((u8 *) &value)[2];
+            ((u8 *) &swapped)[2] = ((u8 *) &value)[1];
+            ((u8 *) &swapped)[3] = ((u8 *) &value)[0];
             p = (const u8 *) &swapped;
         }
         err = TRKAppendBufferInline(buffer, p, 4);
@@ -1766,10 +1762,10 @@ s32 fn_80228438(u32 first, u32 last, TRKBufferBody *buffer, u32 *size, s32 read)
     if (last > 0x24) {
         return 0x701;
     }
-    count = last - first + 1;
-    data = (u32 *)gTRKCPUState + first;
     saved = *(ExcStatus *)gTRKExceptionStatus_8040C3D0;
     gTRKExceptionStatus_8040C3D0[0xD] = 0;
+    data = (u32 *)gTRKCPUState + first;
+    count = last - first + 1;
     *size = count * 4;
     if (read) {
         err = fn_80226CB4(buffer, data, count);
