@@ -418,6 +418,49 @@ s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
     return result;
 }
 
+s32 fn_80295100(void *arg0) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 fn_80294A30(void *);
+    s32 enabled,format,result;
+    u32 pos,address,offset;
+    void *p;
+    enabled=OSDisableInterrupts();
+    if(!M2C_FIELD(arg0,void **,0)) { OSRestoreInterrupts(enabled); return 0; }
+    if(!M2C_FIELD(arg0,s32 *,0x10)) { OSRestoreInterrupts(enabled); return 0; }
+    if(fn_80294A30(arg0)) {
+ s32 samples;
+ s32 total;
+        p=M2C_FIELD(arg0,void **,0);
+        if(p) pos=(M2C_FIELD(p,u16 *,0x9E)<<16)+M2C_FIELD(p,u16 *,0xA0); else pos=0;
+        address=M2C_FIELD(arg0,u32 *,0x10);
+        format=M2C_FIELD(arg0,s32 *,0x14);
+        if(address) address+=0x80000000;
+        samples=0;
+        switch(format) {
+        case 3: offset=pos-address*2; samples=(offset&15)+(offset>>4)*14-2; break;
+        case 2: samples=pos-address; break;
+        case 1: samples=pos-(address>>1); break;
+        }
+        total=samples+1;
+        OSRestoreInterrupts(enabled);
+        return total;
+    }
+    p=M2C_FIELD(arg0,void **,0);
+    if(p) pos=(M2C_FIELD(p,u16 *,0xA2)<<16)+M2C_FIELD(p,u16 *,0xA4); else pos=0;
+    address=M2C_FIELD(arg0,u32 *,0x10);
+    format=M2C_FIELD(arg0,s32 *,0x14);
+    if(address) address+=0x80000000;
+    result=0;
+    switch(format) {
+    case 3: offset=pos-address*2; result=(offset&15)+(offset>>4)*14-2; break;
+    case 2: result=pos-address; break;
+    case 1: result=pos-(address>>1); break;
+    }
+    OSRestoreInterrupts(enabled);
+    return result;
+}
+
 void fn_802952B0(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -758,6 +801,81 @@ OSRestoreInterrupts(second);
 OSRestoreInterrupts(first);
 }
 
+void fn_80296750(void *arg0, u32 arg1) {
+s32 OSDisableInterrupts(void);
+s32 OSRestoreInterrupts(s32);
+void *memcpy(void *, const void *, unsigned long);
+void fn_8035DA10(u32, u16 *, u16 *);
+s32 lvl2;
+void *p;
+s32 flag;
+u16 s1[4];
+u16 s2[4];
+u16 a;
+u16 b;
+u16 x;
+u16 y;
+s32 lvl;
+lvl=OSDisableInterrupts();
+p=M2C_FIELD(arg0,void**,0);
+if(p==NULL) { OSRestoreInterrupts(lvl); return; }
+if(arg1>=0x3E80) {
+s1[0]=0; s1[1]=0;
+lvl2=OSDisableInterrupts();
+p=M2C_FIELD(arg0,void**,0);
+if(p==NULL) { OSRestoreInterrupts(lvl2); }
+else { memcpy((u8*)p+0xE2,s1,8); M2C_FIELD(arg0,u32*,4)|=0x80000; OSRestoreInterrupts(lvl2); }
+} else {
+flag=0;
+if(p!=NULL && M2C_FIELD(p,u16*,0xE2)==1) flag=1;
+if(flag) {
+fn_8035DA10(arg1,&a,&b);
+y=b; x=a;
+lvl2=OSDisableInterrupts();
+p=M2C_FIELD(arg0,void**,0);
+if(p==NULL) { OSRestoreInterrupts(lvl2); }
+else { M2C_FIELD(p,u16*,0xE6)=x; M2C_FIELD(M2C_FIELD(arg0,void**,0),u16*,0xE8)=y; M2C_FIELD(arg0,u32*,4)|=0x100000; OSRestoreInterrupts(lvl2); }
+} else {
+s2[0]=1; s2[1]=0;
+fn_8035DA10(arg1,&s2[2],&s2[3]);
+lvl2=OSDisableInterrupts();
+p=M2C_FIELD(arg0,void**,0);
+if(p==NULL) { OSRestoreInterrupts(lvl2); }
+else { memcpy((u8*)p+0xE2,s2,8); M2C_FIELD(arg0,u32*,4)|=0x80000; OSRestoreInterrupts(lvl2); }
+}
+}
+OSRestoreInterrupts(lvl);
+}
+
+void fn_80296B10(void *arg0,s32 arg1) {
+s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+void fn_802AFAE0(s32,u16*,u16*,u16*,u16*,u16*);
+void fn_80297510(void*,s32,...); void *memcpy(void*,const void*,u32);
+u16 zero[10]; u16 data[10]; u16 a,b,c,d,e; InterruptLock lock; s32 inner; void *obj; s32 isTwo;
+lock.enabled=OSDisableInterrupts(); obj=M2C_FIELD(arg0,void**,0);
+if(!obj) {OSRestoreInterrupts(lock.enabled);return;}
+if(!arg1) {
+zero[0]=0;
+inner=OSDisableInterrupts();obj=M2C_FIELD(arg0,void**,0);
+if(!obj) OSRestoreInterrupts(inner);
+else {memcpy((u8*)obj+0x13C,zero,20); M2C_FIELD(arg0,u32*,4)|=0x10000000; OSRestoreInterrupts(inner);}
+} else {
+isTwo=0;
+if(obj && M2C_FIELD(obj,u16*,0x13C)==2) isTwo=1;
+if(isTwo) {
+fn_802AFAE0(arg1,&a,&b,&c,&d,&e);
+fn_80297510(arg0,2,a,b,c,d,e);
+} else {
+data[0]=2; data[1]=0;data[2]=0;data[3]=0;data[4]=0;
+fn_802AFAE0(arg1,&data[5],&data[6],&data[7],&data[8],&data[9]);
+inner=OSDisableInterrupts();obj=M2C_FIELD(arg0,void**,0);
+if(!obj) OSRestoreInterrupts(inner);
+else {memcpy((u8*)obj+0x13C,data,20);M2C_FIELD(arg0,u32*,4)|=0x10000000;OSRestoreInterrupts(inner);}
+}
+}
+OSRestoreInterrupts(lock.enabled);
+}
+
 #pragma global_optimizer off
 void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
  void *memcpy(void*,const void*,u32);
@@ -1066,6 +1184,48 @@ s32 fn_80298140(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(p->kind!=1) {p=fn_802983F0(arg0,p,arg3);if(p==NULL)return 0;}
  if(p->kind!=1)return 0;
  return fn_802AFB70(p->type,p->offset,(u8*)M2C_FIELD(arg0,void**,4)+8);
+}
+
+s32 fn_80298250(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+ extern f32 lbl_80575010;
+ void *p=(void*)fn_80298140(arg0,arg2,arg3,arg4);
+ u8 type;
+ if(!p) return 0;
+ type=M2C_FIELD(p,u8*,9);
+ if(type==0) {
+  if(M2C_FIELD(p,s32*,0)<0) return 0;
+  M2C_FIELD(arg1,s32*,0)=0;
+  M2C_FIELD(arg1,s32*,4)=M2C_FIELD(p,s32*,0);
+ } else if(type==1) {
+  if(M2C_FIELD(p,s32*,0)==0) return 0;
+  M2C_FIELD(arg1,s32*,0)=1;
+  M2C_FIELD(arg1,s32*,4)=M2C_FIELD(p,s32*,0);
+ } else if(type==2) {
+  if(M2C_FIELD(p,s32*,0)==0) return 0;
+  M2C_FIELD(arg1,s32*,0)=2;
+  M2C_FIELD(arg1,s32*,4)=M2C_FIELD(p,s32*,0);
+ } else return 0;
+ M2C_FIELD(arg1,u8*,8)=M2C_FIELD(p,u8*,4);
+ M2C_FIELD(arg1,u8*,9)=M2C_FIELD(p,u8*,8);
+ M2C_FIELD(arg1,u8*,10)=M2C_FIELD(p,u8*,5);
+ M2C_FIELD(arg1,u8*,11)=M2C_FIELD(p,u8*,6);
+ M2C_FIELD(arg1,u8*,12)=M2C_FIELD(p,u8*,7);
+ M2C_FIELD(arg1,u8*,0x15)=M2C_FIELD(p,u8*,0xC);
+ M2C_FIELD(arg1,u8*,0x16)=M2C_FIELD(p,u8*,0xE);
+ if(M2C_FIELD(*arg0,u16*,6)>=0x101) {
+  M2C_FIELD(arg1,u8*,0x17)=M2C_FIELD(p,u8*,0xD);
+  M2C_FIELD(arg1,f32*,0x18)=M2C_FIELD(p,f32*,0x10);
+ } else {
+  M2C_FIELD(arg1,u8*,0x17)=0x7F;
+  M2C_FIELD(arg1,f32*,0x18)=lbl_80575010;
+ }
+ switch(M2C_FIELD(p,u8*,10)) {
+ case 0: M2C_FIELD(arg1,s32*,0x10)=0;break;
+ case 1: M2C_FIELD(arg1,s32*,0x10)=1;break;
+ default: return 0;
+ }
+ M2C_FIELD(arg1,u8*,0x14)=M2C_FIELD(p,u8*,11);
+ return 1;
 }
 
 #pragma cplusplus on
