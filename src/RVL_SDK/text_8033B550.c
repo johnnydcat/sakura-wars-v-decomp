@@ -3450,6 +3450,7 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
         s16 unkE;
         s16 unk10;
         s32 unk14;
+        u8 pad[0x30];
     } VIConfig8034EB40;
     u32 VIGetTvFormat();
     void fn_802BBA30(void *);
