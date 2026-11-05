@@ -3,6 +3,9 @@
 #include "common.h"
 extern const f32 lbl_80572EA0, lbl_80572EA8, lbl_80572EAC;
 extern void *lbl_8056FF40;
+extern void *lbl_8056FFC8;
+s32 fn_80188764(void);
+void fn_801BFED8(void *, s16);
 extern u8 lbl_803FC3E0[];
 extern u8 lbl_803FCC94[];
 extern const f32 lbl_80572878, lbl_8057287C, lbl_80572880, lbl_80572884;
