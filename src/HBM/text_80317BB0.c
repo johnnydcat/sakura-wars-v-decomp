@@ -744,15 +744,16 @@ void fn_80318420(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xB) = 0;
 }
 
-void fn_80318450(struct VGroup *arg0, void *arg1) {
+#pragma cplusplus on
+extern "C" void fn_80318450(VGroup *arg0, VItem80318 *arg1) {
     void *fn_803427D0(s32, s32);
     void *fn_8000D760(s32);
     void fn_80331200(void *, void *);
     s32 id;
     void *p;
 
-    id = (*(s32 (***)(void *)) arg1)[8](arg1);
-    (*(void (***)(void *, void *)) arg1)[0x15](arg1, arg0);
+    id = arg1->s06();
+    arg1->s19(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         p = fn_803427D0(M2C_FIELD(arg0, s32 *, 0x14), 0x10);
         if (p != NULL) {
@@ -769,7 +770,7 @@ void fn_80318450(struct VGroup *arg0, void *arg1) {
         fn_80331200(&arg0->list, p);
     }
 }
-
+#pragma cplusplus reset
 void fn_80318520(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
 }
@@ -1652,22 +1653,19 @@ void fn_8031F780(void) {
     M2C_UNK fn_8034B0C0(void *);
     void fn_8034B4F0(void *, s32);
     void OSSetAlarm(void *, s64, void (*)());
-    u8 *obj;
-    s32 ctx;
-    s32 done;
+    u8 *obj = *(u8 **) lbl_804E7368;
+    s32 ctx = fn_8034B500();
+    s32 done = 0;
 
-    obj = *(u8 **) lbl_804E7368;
-    ctx = fn_8034B500();
-    done = 0;
     if (ctx == 0) {
-        if (fn_802C1A00() != 0) {
+        if (fn_802C1A00()) {
             obj[0x91] = 1;
             done = 1;
         }
-    } else if (fn_802C1A10() != 0) {
+    } else if (fn_802C1A10()) {
         done = 1;
     }
-    if (done == 0) {
+    if (!done) {
         fn_8034B0C0(obj + 0x5E8);
         fn_8034B4F0(obj + 0x5E8, ctx);
         OSSetAlarm(obj + 0x5E8, (*(u32 *) 0x800000F8 / 4 / 1000) * 100, fn_8031F780);
