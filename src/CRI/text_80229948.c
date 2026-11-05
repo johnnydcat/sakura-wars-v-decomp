@@ -45,6 +45,8 @@ typedef struct { u8 data[0x894]; } Unk802720B4Copy;
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_804761A0;
+extern s32 lbl_804761A8[];
+extern s32 lbl_804761AC[];
 extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 s32 fn_8026EAF8(void *);
