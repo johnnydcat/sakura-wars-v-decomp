@@ -2844,6 +2844,64 @@ if(M2C_FIELD(arg0,s32*,0x24)){fn_8000D82C(M2C_FIELD(arg0,s32*,0x24)); M2C_FIELD(
 }
 return 0;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" s32 fn_8016E520(void *arg0, void *arg1) {
+s32 fn_8000D7B8(s32);
+s32 *fn_800BE5A4(s32 *);
+void *fn_8037D2CC(s32,s32,s32);
+M2C_UNK fn_8037EEDC(s32,s32,s32);
+M2C_UNK fn_8037EDD0(s32,s32,s32);
+extern s32 lbl_8056FF98;
+extern const u8 lbl_803C0D70[];
+u32 a,b,size,i;
+s32 offset;
+u8 *end;
+void *mem;
+if(M2C_FIELD(arg1,u32*,0)==0x55414352) {
+a=M2C_FIELD(arg1,u32*,4); b=M2C_FIELD(arg1,u32*,8);
+a=(((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)));
+b=((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000));
+end=(u8*)(b+((u32)arg1+a));
+M2C_FIELD(arg0,s32*,0x28)=fn_8000D7B8(M2C_FIELD(arg0,s32*,0x34)*4);
+if(M2C_FIELD(arg0,s32*,0x28)) {
+fn_8037EEDC(M2C_FIELD(arg0,s32*,0x28),0,M2C_FIELD(arg0,s32*,0x34)*4);
+M2C_FIELD(arg0,s32*,0x2C)=fn_8000D7B8(M2C_FIELD(arg0,s32*,0x34)*4);
+if(M2C_FIELD(arg0,s32*,0x2C)) {
+fn_8037EEDC(M2C_FIELD(arg0,s32*,0x2C),0,M2C_FIELD(arg0,s32*,0x34)*4);
+b=M2C_FIELD(arg1,u32*,8);
+arg1=(u8*)arg1+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000)));
+offset=0;
+while(arg1 && arg1<end) {
+b=M2C_FIELD(arg1,u32*,8); a=M2C_FIELD(arg1,u32*,4);
+size=(((((a>>24)|((a>>8)&0xFF00)) | ((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00)) | ((b<<24)|((b<<8)&0xFF0000))))+15)&~15;
+*(void**)((u8*)M2C_FIELD(arg0,void**,0x28)+offset)=fn_8037D2CC(lbl_8056FF98,size,0);
+if(!*(void**)((u8*)M2C_FIELD(arg0,void**,0x28)+offset)) goto fail;
+fn_8037EDD0(*(s32*)((u8*)M2C_FIELD(arg0,void**,0x28)+offset),(s32)arg1,size);
+mem=fn_8001BB14(0x3C);
+if(mem) mem=fn_8001E1F0(mem,*(void**)((u8*)M2C_FIELD(arg0,void**,0x28)+offset));
+*(void**)((u8*)M2C_FIELD(arg0,void**,0x2C)+offset)=mem;
+if(!*(void**)((u8*)M2C_FIELD(arg0,void**,0x2C)+offset)) goto fail;
+offset+=4; arg1=(u8*)fn_800BE5A4((s32*)arg1);
+}
+return 1;
+}
+}
+}
+fail:
+fn_8000ED4C((const char*)lbl_803C0D70+0x1E3);
+if(M2C_FIELD(arg0,s32*,0x38)) {
+for(i=0;i<M2C_FIELD(arg0,u32*,0x34);i++){
+if(M2C_FIELD(arg0,DelObj4***,0x2C)[i]) { delete M2C_FIELD(arg0,DelObj4***,0x2C)[i]; M2C_FIELD(arg0,DelObj4***,0x2C)[i]=0; }
+}
+if(M2C_FIELD(arg0,s32*,0x2C)) {fn_8000D82C(M2C_FIELD(arg0,s32*,0x2C));M2C_FIELD(arg0,s32*,0x2C)=0;}
+}
+return 0;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
