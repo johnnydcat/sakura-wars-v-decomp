@@ -389,12 +389,15 @@ void fn_80099AA4(void **arg0, s32 arg1) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 u32 fn_80099B90(s32 arg0) {
     s32 fn_800A6B60();
     M2C_UNK fn_800A41F4(s32, s32);
 
     return fn_800A41F4(fn_800A6B60(), arg0);
 }
+#pragma pop
 
 s32 fn_80099BC4(s32 arg0, s32 arg1) {
     M2C_UNK fn_8037EEDC(s32, s32, s32);
