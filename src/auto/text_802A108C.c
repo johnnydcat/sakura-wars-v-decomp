@@ -80,6 +80,10 @@ typedef struct RangeTable {
     RangeEntry entries[1];
 } RangeTable;
 
+static inline void SetRangeSize(RangeTable *table, u32 index, u32 size) {
+    if (table != NULL) table->entries[index].b = size;
+}
+
 typedef struct RangeOwner {
     u8 pad00[0x14];
     RangeTable *table14;
