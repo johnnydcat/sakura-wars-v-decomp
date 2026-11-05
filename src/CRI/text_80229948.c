@@ -1815,24 +1815,23 @@ void fn_8022E7F8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void **arg4) {
 }
 
 void fn_8022E908(s32 arg0, s32 arg1) {
-    extern s32 lbl_8040C3E8[];
-    extern s32 lbl_804525E4;
-    extern u8 lbl_804525F0[];
     void fn_802371E4(void);
     void fn_802371E8(void);
+    s32 *stats;
     u8 *result;
     s32 count;
     s32 offset;
     s32 i;
 
+    stats = lbl_8040C3E8;
     fn_802371E4();
     if (arg1 < 0x100) {
-        count = lbl_8040C3E8[0];
+        count = stats[0];
         offset = lbl_804525E4 * 0x68;
         result = NULL;
         for (i = 0; i < count; i++) {
             result = lbl_804525F0 + offset;
-            if (M2C_FIELD(result, s8 *, 0) == 0) {
+            if ((s8) lbl_804525F0[offset] == 0) {
                 break;
             }
             offset += 0x68;
@@ -1844,12 +1843,12 @@ void fn_8022E908(s32 arg0, s32 arg1) {
             M2C_FIELD(result, u8 *, 3) = 1;
         }
     } else {
-        offset = lbl_8040C3E8[1] * 0x68;
-        count = lbl_8040C3E8[2];
+        offset = stats[1] * 0x68;
+        count = stats[2];
         result = NULL;
         for (i = 0; i < count; i++) {
             result = lbl_804525F0 + offset;
-            if (M2C_FIELD(result, s8 *, 0) == 0) {
+            if ((s8) lbl_804525F0[offset] == 0) {
                 break;
             }
             offset += 0x68;
@@ -4410,7 +4409,7 @@ void fn_80238C88(f32 *arg0, f32 *arg1, s16 *arg2) {
     } while (--i);
 }
 
-void fn_80238DD4(f32 *a, f32 *b, s16 *out) { s32 n=32; const f32 *limits=lbl_803CC6E0; f32 sum; do { sum=limits[0]; sum=b[0]*a[0]+sum; sum=b[1]*a[96]+sum; sum=b[2]*a[128]+sum; sum=b[3]*a[224]+sum; sum=b[4]*a[256]+sum; sum=b[5]*a[352]+sum; sum=b[6]*a[384]+sum; sum=b[7]*a[480]+sum; sum=b[8]*a[512]+sum; sum=b[9]*a[608]+sum; sum=b[10]*a[640]+sum; sum=b[11]*a[736]+sum; sum=b[12]*a[768]+sum; sum=b[13]*a[864]+sum; sum=b[14]*a[896]+sum; sum=b[15]*a[-32]+sum; b+=16; a++; if(sum>limits[1]) *out++=32767; else if(sum<limits[2]) *out++=-32768; else *out++=(s32)sum>>16; } while(--n); }
+void fn_80238DD4(f32 *a, f32 *b, s16 *out) { s32 n=32; f32 *limits=(f32*)lbl_803CC6E0; f32 sum; do { sum=limits[0]; sum=b[0]*a[0]+sum; sum=b[1]*a[96]+sum; sum=b[2]*a[128]+sum; sum=b[3]*a[224]+sum; sum=b[4]*a[256]+sum; sum=b[5]*a[352]+sum; sum=b[6]*a[384]+sum; sum=b[7]*a[480]+sum; sum=b[8]*a[512]+sum; sum=b[9]*a[608]+sum; sum=b[10]*a[640]+sum; sum=b[11]*a[736]+sum; sum=b[12]*a[768]+sum; sum=b[13]*a[864]+sum; sum=b[14]*a[896]+sum; sum=b[15]*a[-32]+sum; b+=16; a++; if(sum>limits[1]) *out++=32767; else if(sum<limits[2]) *out++=-32768; else *out++=(s32)sum>>16; } while(--n); }
 
 void fn_80238F20(f32 *arg0, f32 *arg1, s16 *arg2) {
     const f32 *c = lbl_803CC6E0;
@@ -4457,7 +4456,7 @@ void fn_8023906C(f32 *arg0, f32 *arg1, s16 *arg2) {
  } while(--count);
 }
 
-void fn_802391B8(f32 *arg0,f32 *arg1,s16 *arg2) { const f32 *c=lbl_803CC6E0; s32 count=32; do { f32 sum=c[0];
+void fn_802391B8(f32 *arg0,f32 *arg1,s16 *arg2) { f32 *c=(f32*)lbl_803CC6E0; s32 count=32; do { f32 sum=c[0];
 sum=arg1[0]*arg0[0]+sum;
 sum=arg1[1]*arg0[96]+sum;
 sum=arg1[2]*arg0[128]+sum;
@@ -15579,9 +15578,9 @@ u8 *fn_80275C88(void *arg0, s32 arg1, s32 *arg2) {
 M2C_UNK memcpy();
 u8 buf[6];
 u8 *p;
-s32 n,m;
+s32 n,m,total;
 u8 *last;
-s32 total,i;
+s32 i;
 u8 *found;
 *arg2=0;
 if(M2C_FIELD(arg0,s32 *,12)) {
@@ -16053,6 +16052,32 @@ void fn_80279B8C(void) {
     memset(s_savedInfo, 0, 0x24);
     memset(s_saved28, 0, 8);
     memset(s_saved30, 0, 0x40);
+}
+
+void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
+    extern SavedState lbl_80489F58;
+    s32 *out;
+    s32 i;
+    lbl_80489F58.info.words[0] = arg0[0];
+    lbl_80489F58.info.words[1] = arg0[1];
+    lbl_80489F58.info.words[2] = arg0[2];
+    lbl_80489F58.info.words[3] = arg0[3];
+    lbl_80489F58.info.words[4] = arg0[4];
+    lbl_80489F58.info.words[5] = arg0[5];
+    lbl_80489F58.info.words[6] = arg0[6];
+    lbl_80489F58.info.words[7] = arg0[7];
+    lbl_80489F58.info.words[4] = 0;
+    lbl_80489F58.info.words[8] = 0;
+    ((s32 *) lbl_80489F58.unk28)[0] = (arg1[0] + 0x1F) & ~0x1F;
+    ((s32 *) lbl_80489F58.unk28)[1] = (arg1[1] + 0x1F) & ~0x1F;
+    out = (s32 *) lbl_80489F58.unk30;
+    for (i = 0; i < 16; i++) {
+        if (i < arg0[7]) {
+            out[i] = (arg2[i] + 0x1F) & ~0x1F;
+        } else {
+            out[i] = 0;
+        }
+    }
 }
 
 void fn_802799C8_placeholder_unused(void);
