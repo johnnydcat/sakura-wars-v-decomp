@@ -45,20 +45,22 @@ s32 fn_802A7B20();
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
 }
+struct RangeInterruptGuard {
+s32 level;
+RangeInterruptGuard() { level=OSDisableInterrupts(); }
+~RangeInterruptGuard() { OSRestoreInterrupts(level); }
+};
 static inline NotifyList *GetRangeList(void) {
-s32 level=OSDisableInterrupts();
-NotifyList *list;
+RangeInterruptGuard guard;
 if(lbl_80570188==0){
-list=(NotifyList*)lbl_8048BF24;
+NotifyList *list=(NotifyList*)lbl_8048BF24;
 list->count=0;
 list->next=&list->next;
 list->prev=&list->next;
 __register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
 lbl_80570188=1;
 }
-list=(NotifyList*)lbl_8048BF24;
-OSRestoreInterrupts(level);
-return list;
+return (NotifyList*)lbl_8048BF24;
 }
 #pragma cplusplus reset
 
@@ -2262,10 +2264,10 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xE9) = 0x40;
     M2C_FIELD(arg0, s32 *, 0xF0) = 0;
     for (i = 0; i < 16; i++) {
-        ((s16 *) ((u8 *) arg0 + 0x140))[i] = -1;
+        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
     for (i = 0; i < 16; i++) {
-        ((s32 *) ((u8 *) arg0 + 0x100))[i] = 0;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0U;
     }
     return (M2C_UNK) arg0;
 }
