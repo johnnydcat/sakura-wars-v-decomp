@@ -3792,10 +3792,10 @@ void fn_801989B0(void *arg0) {
 #pragma dont_inline on
     extern void *lbl_8056FFBC;
     s32 state;
-    s32 x;
     s32 sign;
-    void *flags;
     void *obj;
+    s32 x;
+    void *flags;
     fn_803ABC60();
     if (!(M2C_FIELD(arg0,u32*,4)&0x40000000) && !(M2C_FIELD(arg0,u32*,0x48)&3)) {
         state=*fn_801C116C(M2C_FIELD(arg0,void**,0x4C));
