@@ -1,5 +1,11 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+extern s32 lbl_8056E020[];
+extern u8 lbl_8056E4A0[720];
+extern u8 lbl_8056E420[128];
+extern const f32 lbl_803DB860[4];
+extern const f32 lbl_80575AA8, lbl_80575AAC, lbl_80575AB0, lbl_80575AB4, lbl_80575AB8, lbl_80575ABC;
+void fn_8039CEF4(f32, f32, f32, f32);
 #pragma function_align 4
 #include "stdarg.h"
 
@@ -2759,6 +2765,45 @@ void fn_80394E74(s32 arg0) {
     fn_80312EA0((u8) M2C_FIELD(p, s32 *, 0x88));
     fn_80316630((u8) M2C_FIELD(p, s32 *, 0x94));
 }
+
+#pragma use_lmw_stmw on
+void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
+    void fn_80393BDC(void);
+    M2C_UNK fn_80393EFC();
+    void fn_803941C8(void);
+    void fn_803940E4(void);
+    M2C_UNK fn_803942C4(M2C_UNK,s32,M2C_UNK);
+    s32 fn_8039A8B0(s32,s32);
+    M2C_UNK fn_80314AA0(M2C_UNK);
+    M2C_UNK fn_80312EA0(u8);
+    M2C_UNK fn_80316630(u8);
+    extern s32 lbl_8056E020[];
+    extern u8 lbl_8056DE54[156];
+    s32 a;
+    u8 *base;
+    s32 i, all=1;
+    fn_80393BDC();
+    for(i=0;i<count;flags++,values++,i++) {
+        if(*flags==0x80) all=0;
+        fn_803942C4(i,*values,*flags);
+    }
+    if(all) fn_80393EFC();
+    fn_803941C8();
+    fn_803940E4();
+    if(lbl_8056E020[0x58/4]) {
+        base=lbl_8056DE54;
+        a=fn_80393C0C(0,M2C_FIELD(base,s32*,0x88));
+        if(fn_8039A8B0(fn_80393BFC(0,M2C_FIELD(base,s32*,0x94)),a)) {
+            M2C_FIELD(base,s32*,0x88)++;
+            M2C_FIELD(base,s32*,0x94)++;
+        }
+    }
+    fn_80314AA0(1);
+    fn_80312EA0((u8)M2C_FIELD(lbl_8056DE54,s32*,0x88));
+    fn_80316630((u8)M2C_FIELD(lbl_8056DE54,s32*,0x94));
+}
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline off
 
 void fn_80394FE8(s32 arg0, s32 arg1) {
@@ -3194,6 +3239,26 @@ u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     }
     return arg1;
 }
+
+#pragma use_lmw_stmw off
+f32 fn_80396E24(void *arg0,u32 arg1,f32 time) {
+extern f32 lbl_805759F8,lbl_805759FC,lbl_80575A00,lbl_80575A04;
+u32 fn_80396DC8(u16*,u32,u32,u32);
+f32 fn_8039AE80(u32);
+void *p;
+f32 lo,k,t,t2,t3;
+p=(void*)(M2C_FIELD(arg0,s32*,12)+fn_80396DC8(M2C_FIELD(arg0,u16**,8),0,M2C_FIELD(arg0,u32*,4),(u16)arg1)*16);
+lo=fn_8039AE80(M2C_FIELD(p,u16*,2));
+if(M2C_FIELD(p,u16*,0)==2) return M2C_FIELD(p,f32*,8)*(time-lo)+M2C_FIELD(p,f32*,4);
+if(M2C_FIELD(p,u16*,0)==3) {
+t=(time-lo)/(fn_8039AE80(M2C_FIELD(p,u16*,0x12))-lo);
+t2=t*t; t3=t2*t; k=lbl_80575A00*t2;
+return M2C_FIELD(p,f32*,12)*(t3-t2)+(M2C_FIELD(p,f32*,8)*(t+(t3-lbl_805759FC*t2))+(M2C_FIELD(p,f32*,4)*(lbl_805759F8+(lbl_805759FC*t3-k))+M2C_FIELD(p,f32*,0x14)*(lbl_80575A04*t3+k)));
+}
+return M2C_FIELD(p,f32*,4);
+}
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline off
 
 static inline void *fn_80396DC8_entry(void *anim, u16 key) {
@@ -4416,8 +4481,8 @@ M2C_UNK fn_8039B318(void) {
     M2C_UNK fn_8039BBA8(void *);
     u8 *base = (u8 *)lbl_8056E020;
 
-    if (M2C_FIELD(lbl_8056E020, s32 *, 0xB0) != 0) {
-        fn_8039BBA8(lbl_8056E020);
+    if (M2C_FIELD(base, s32 *, 0xB0) != 0) {
+        fn_8039BBA8(base + 0);
     }
     if (fn_8039B2F8(0x10) == 0) {
         fn_8039B2E4(0x10);
