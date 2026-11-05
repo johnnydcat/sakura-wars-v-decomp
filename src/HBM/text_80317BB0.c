@@ -227,7 +227,9 @@ struct VNode {
 };
 struct VSourceList { s32 count; u8 *next; u8 *prev; };
 struct VNodeList : VNode {
-    u8 pad4[0x14];
+    u8 pad4[4];
+    u8 list8[8];
+    u8 pad10[8];
     u8 list18[8];
 };
 struct VValue {
@@ -2278,6 +2280,47 @@ cb=M2C_FIELD(M2C_FIELD(arg0,void**,4),void(**)(s32,s32),0x14);
 if(cb) cb(1,0);
 ((void(*)(u8))fn_8031B6E0)(fn_80358E70());
 M2C_FIELD(arg0,u8*,0x97)=1;
+}
+
+void fn_8031F500(void *arg0) {
+void fn_803139F0(s32,s32,s32);
+HBMColor color,black,rgb;
+s32 i;
+u8 *p;
+u8 alpha;
+fn_8031BAB0();
+DrawHBM(M2C_FIELD(arg0,void**,0x238),(u8*)arg0+0x258);
+if(M2C_FIELD(M2C_FIELD(arg0,void**,4),s32*,0x20)==0) {
+p=(u8*)arg0+12;
+i=3;
+do {
+DrawHBM(M2C_FIELD(p,void**,0x23C),(u8*)arg0+0x258);
+--i;p-=4;
+} while(i>=0);
+}
+alpha=(M2C_FIELD(arg0,s32*,0x454)*255)/M2C_FIELD(arg0,s32*,0x458);
+fn_8031BAB0();
+if(M2C_FIELD(arg0,u8*,0x460)) {
+rgb.c.r=M2C_FIELD(arg0,u8*,0x461);
+rgb.c.g=M2C_FIELD(arg0,u8*,0x462);
+rgb.c.b=M2C_FIELD(arg0,u8*,0x463);
+rgb.c.a=alpha;
+color.word=rgb.word;
+} else {
+black.word=0;
+black.c.a=alpha;
+color.word=black.word;
+}
+fn_80316170(1,&color.word);
+fn_803139F0(0x80,0,4);
+*(volatile f32*)0xCC008000=lbl_803D83A0[0];
+*(volatile f32*)0xCC008000=lbl_803D83A0[0];
+*(volatile f32*)0xCC008000=lbl_803D83A0[0];
+*(volatile f32*)0xCC008000=lbl_803D83D8[0];
+*(volatile f32*)0xCC008000=lbl_803D83D8[0];
+*(volatile f32*)0xCC008000=lbl_803D83D8[0];
+*(volatile f32*)0xCC008000=lbl_803D83D8[0];
+*(volatile f32*)0xCC008000=lbl_803D83A0[0];
 }
 
 #pragma push
