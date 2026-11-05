@@ -2,16 +2,7 @@
 #pragma function_align 4
 #include "common.h"
 extern s32 lbl_8056FF6C;
-typedef struct TalkBlockInit {
-    u32 tag;
-    u8 pad04[12];
-    void *vtable10;
-    void *vtable14;
-    u8 pad18[0x1C];
-    s32 state34;
-    f32 timer38;
-    s32 state3C;
-} TalkBlockInit;
+
 extern u8 lbl_803F98F8[];
 void fn_8039E528(void *, const void *);
 extern const f32 lbl_80572EA0, lbl_80572EA8, lbl_80572EAC;
@@ -24068,20 +24059,18 @@ extern "C" void fn_8013BD84(void *arg0) {
     extern const f32 lbl_80572DB8;
     extern const f32 lbl_80572DBC;
     Vec4 q;
-    f64 t;
     s32 v;
     u32 a4;
     u32 b0;
 
     fn_803ABC68(arg0);
-    q = *(Vec4 *) ((u8 *) arg0 + 0xBC);
-    t = ((f64 (*)(f32)) fn_8039E128)(lbl_80572DBC);
-    q.y = t;
+    q.x = M2C_FIELD(arg0, f32 *, 0xBC);
+    q.y = M2C_FIELD(arg0, f32 *, 0xC0);
+    q.z = M2C_FIELD(arg0, f32 *, 0xC4);
+    q.w = M2C_FIELD(arg0, f32 *, 0xC8);
+    q.y = ((f64 (*)(f32)) fn_8039E128)(lbl_80572DBC);
     q.w = lbl_80572DBC;
-    M2C_FIELD(arg0, f32 *, 0xBC) = q.x;
-    M2C_FIELD(arg0, f32 *, 0xC0) = q.y;
-    M2C_FIELD(arg0, f32 *, 0xC4) = q.z;
-    M2C_FIELD(arg0, f32 *, 0xC8) = q.w;
+    *(Vec4 *) ((u8 *) arg0 + 0xBC) = q;
     a4 = M2C_FIELD(arg0, u32 *, 0xA4) | 0x02000000;
     b0 = M2C_FIELD(arg0, u32 *, 0xB0) | 0x40;
     M2C_FIELD(arg0, u32 *, 0xA4) = a4;
