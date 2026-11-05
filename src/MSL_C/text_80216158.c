@@ -2063,7 +2063,7 @@ f64 fn_802242C8(f64 x,s32 n){
 s32 fn_80218980(f64);
 f64 fn_80223FFC(f64,f64);
 extern const f64 lbl_80574F30,lbl_80574F38,lbl_80574F40,lbl_80574F48,lbl_80574F50;
-s32 hi,k;u32 lo;
+s32 k,hi;u32 lo;
 if(fn_80218980(x)<=2 || lbl_80574F30==x)return x;
 hi=*(s32*)&x;lo=((u32*)&x)[1];
 k=(hi>>20)&0x7ff;
