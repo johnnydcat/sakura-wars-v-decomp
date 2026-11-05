@@ -38,11 +38,7 @@ return n;
 }
 #pragma cplusplus on
 static inline bool TaskIsReady(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
-#pragma push
-#pragma dont_inline off
-#pragma auto_inline on
-static inline bool TaskHasFinished(void *p) { return (M2C_FIELD(p,u32*,4)&0x20000000)!=0; }
-#pragma pop
+
 #pragma cplusplus reset
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 extern struct Unk803ED228 lbl_803ED158;
@@ -13834,6 +13830,41 @@ void fn_800D3434(void *arg0) {
     }
 #pragma pop
 }
+
+#pragma cplusplus on
+extern "C" VMotion *fn_8000B3AC(s32,s32);
+extern "C" M2C_UNK fn_8039E338(void*,void*,void*);
+extern "C" void fn_800D35D8(void *arg0) {
+    extern const f32 lbl_80572074, lbl_80572078, lbl_8057207C;
+    f32 matrix[12];
+    Vec4B111C position;
+    f32 x=lbl_80572074, y=x;
+    s32 i;
+    u8 *p;
+    ((M2C_UNK (*)(void*))fn_8039E28C)(matrix);
+    p=(u8*)arg0;
+    for(i=0;i<8;i++,p+=4) {
+        s32 child=(s32)fn_8000B3AC(M2C_FIELD(arg0,s32*,0x64),2);
+        M2C_FIELD(p,s32*,0x70)=child;
+        fn_8001B480(child,12,1,6);
+        ((M2C_UNK (*)(s32,s32))fn_8039E270)(M2C_FIELD(p,s32*,0x70)+0x10,(s32)matrix);
+        x-=lbl_80572078;
+        y-=lbl_8057207C;
+        ((M2C_UNK (*)(void*))fn_8039E28C)(matrix);
+        ((u32*)&position)[0]=0;
+        ((u32*)&position)[1]=0;
+        ((u32*)&position)[2]=0;
+        ((u32*)&position)[3]=0;
+        position.x=x; position.y=y; position.z=lbl_80572074;
+        fn_8039E338(matrix,matrix,&position);
+    }
+    MotionCall03(M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,s32*,0x54)*4,void**,0x70),13,1);
+    fn_8001B480(M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,s32*,0x54)*4,s32*,0x70),12,1,0);
+    MotionCall03(M2C_FIELD(arg0,void**,0x6C),14,1);
+    fn_8001B480(M2C_FIELD(arg0,s32*,0x6C),14,1,M2C_FIELD(arg0,s32*,0x54));
+}
+#pragma cplusplus reset
+
 #pragma global_optimizer reset
 
 #pragma cplusplus on
