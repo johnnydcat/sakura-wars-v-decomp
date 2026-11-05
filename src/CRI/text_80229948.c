@@ -3306,15 +3306,18 @@ void fn_8023B1B8(void *arg0) {
     memset(arg0, 0, 0x2C);
 }
 
+typedef struct Unk8023B1D0 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; s32 unk20; s32 unk24; s32 unk28; } Unk8023B1D0;
 s32 fn_8023B1D0(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    s32 total;
 
     if (arg0 != 0) {
         memset((void *)arg0, 0, 0x2C);
         M2C_FIELD(arg0, s32 *, 4) = arg1;
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
-        M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(*(void **)arg1, s32 (**)(s32, s32), 0x24)(arg1, 0) + M2C_FIELD(*(void **)arg1, s32 (**)(s32, s32), 0x24)(arg1, 1);
-        M2C_FIELD(arg0, s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x14) / 4;
+        total = M2C_FIELD(*(void **)arg1, s32 (**)(s32, s32), 0x24)(arg1, 1) + M2C_FIELD(*(void **)arg1, s32 (**)(s32, s32), 0x24)(arg1, 0);
+        M2C_FIELD(arg0, s32 *, 0x14) = total;
+        M2C_FIELD(arg0, s32 *, 0x18) = total / 4;
         M2C_FIELD(arg0, s32 *, 0x24) = 0;
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
         M2C_FIELD(arg0, s32 *, 0x20) = 0;
@@ -11216,9 +11219,9 @@ void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 b = 1000 / arg4;
     s32 t;
 
-    t = a * (M2C_FIELD(arg1, s32 *, 8) * 3600 + M2C_FIELD(arg1, s32 *, 0xC) * 60 + M2C_FIELD(arg1, s32 *, 0x10));
-    t += b * (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18));
-    t += M2C_FIELD(arg1, s16 *, 0x1E) * (b / 2);
+    t = a * (M2C_FIELD(arg1, s32 *, 8) * 3600 + (M2C_FIELD(arg1, s32 *, 0x10) + M2C_FIELD(arg1, s32 *, 0xC) * 60));
+    t += (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * b;
+    t = M2C_FIELD(arg1, s16 *, 0x1E) * (b / 2) + t;
     *arg2 = t;
     *arg3 = arg0 / arg4;
 }
