@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_80571590;
 extern const char lbl_803B7D90[256];
 static inline void SetFlags8001AC78(void *p, u32 mask) { M2C_FIELD(p,u32*,0) |= mask; }
 M2C_UNK fn_8039E28C(void *);
@@ -10815,8 +10816,8 @@ s32 fn_8037D2CC(s32,s32,s32);
 extern M2C_UNK lbl_803E51E0[16];
 extern f32 lbl_80570FF8;
 s32 off,i;
-void *data,*p;
-u32 c,a,b,raw, swapped;
+void *data,*p,*checks;
+u32 c,a,b,raw, swapped,raw2,raw3,raw4;
 f32 zero;
 s32 count,mem;
 fn_80022978(arg0);
@@ -10844,11 +10845,11 @@ M2C_FIELD(p,f32*,0x70)=zero;
 fn_80024ABC(arg0,i);
 i++; off+=0x24;
 } while(i<4);
-data=M2C_FIELD(arg0,void**,0x2C);
-raw=M2C_FIELD(M2C_FIELD(data,void**,20),u32*,0); swapped=(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)); if (swapped==0) goto fail;
-raw=M2C_FIELD(M2C_FIELD(data,void**,24),u32*,0); swapped=(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)); if (swapped==0) goto fail;
-raw=M2C_FIELD(M2C_FIELD(data,void**,28),u32*,0); swapped=(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)); if (swapped==0) goto fail;
-raw=M2C_FIELD(M2C_FIELD(data,void**,32),u32*,0); swapped=(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)); if (swapped==0) goto fail;
+checks=M2C_FIELD(arg0,void**,0x2C);
+raw=M2C_FIELD(M2C_FIELD(checks,void**,20),u32*,0); swapped=(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)); if (swapped==0) goto fail;
+raw2=M2C_FIELD(M2C_FIELD(checks,void**,24),u32*,0); swapped=(((raw2>>24)&0xFF)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000)); if (swapped==0) goto fail;
+raw3=M2C_FIELD(M2C_FIELD(checks,void**,28),u32*,0); swapped=(((raw3>>24)&0xFF)|((raw3>>8)&0xFF00))|((raw3<<24)|((raw3<<8)&0xFF0000)); if (swapped==0) goto fail;
+raw4=M2C_FIELD(M2C_FIELD(checks,void**,32),u32*,0); swapped=(((raw4>>24)&0xFF)|((raw4>>8)&0xFF00))|((raw4<<24)|((raw4<<8)&0xFF0000)); if (swapped==0) goto fail;
 zero=lbl_80570FF8;
 M2C_FIELD(arg0,f32*,0x50)=zero;
 M2C_FIELD(arg0,f32*,0x4C)=zero;
