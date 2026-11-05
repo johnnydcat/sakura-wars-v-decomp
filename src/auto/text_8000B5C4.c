@@ -11376,10 +11376,10 @@ void fn_8002F724(void *arg0, s32 arg1, u32 arg2) {
  case 0: {
   u8 *e; u32 i; s32 v;
   e = (u8 *)arg0 + 0x40;
-  for (i = 0; i < 4; i++, e += 0x1C) {
+  for (i = 0; i < 4; e += 0x1C, i++) {
    if (arg2 & (1 << i)) {
     v = ABDA_SWAP32(M2C_FIELD(M2C_FIELD(e, void **, 0), u32 *, 0x18));
-    if (v >= 0 && (u32)v < ABDA_SWAP32(M2C_FIELD(arg0, u32 ***, 0x2C)[i][0])) {
+    if (v >= 0 && (u32)v < ABDA_SWAP32(*M2C_FIELD(arg0, u32 ***, 0x2C)[i])) {
      M2C_FIELD(e, s32 *, 0x10) = v;
      M2C_FIELD(e, f32 *, 0xC) = M2C_FIELD(e, f32 *, 4);
      fn_8002F684(arg0, i);
@@ -11392,8 +11392,8 @@ void fn_8002F724(void *arg0, s32 arg1, u32 arg2) {
   s32 hi; u8 *e; u32 i;
   e = (u8 *)arg0 + 0x40;
   hi = arg2 >> 16;
-  for (i = 0; i < 4; i++, e += 0x1C) {
-   if ((arg2 & (1 << i)) && hi >= 0 && (u32)hi < ABDA_SWAP32(M2C_FIELD(arg0, u32 ***, 0x2C)[i][0])) {
+  for (i = 0; i < 4; e += 0x1C, i++) {
+   if ((arg2 & (1 << i)) && hi >= 0 && (u32)hi < ABDA_SWAP32(*M2C_FIELD(arg0, u32 ***, 0x2C)[i])) {
     M2C_FIELD(e, s32 *, 0x10) = hi;
     M2C_FIELD(e, f32 *, 0xC) = M2C_FIELD(e, f32 *, 4);
     fn_8002F684(arg0, i);
@@ -24139,7 +24139,7 @@ void fn_80063770(void *arg0) {
 
 #pragma opt_common_subs reset
 void fn_800639E0(void *arg0) {
-    M2C_UNK fn_800635A4(u32, f32, f32, f32, f32);
+    void fn_800635A4(u32, f32, f32, f32, f32);
     M2C_UNK fn_80360EA0();
     void *temp_r5;
 
