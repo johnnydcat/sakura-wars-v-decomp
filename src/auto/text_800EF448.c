@@ -24591,6 +24591,7 @@ extern "C" void fn_80138DA8(void *arg0) {
     else dt = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     M2C_FIELD(arg0, f32 *, 0x38) += dt;
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus reset
 #pragma pop
