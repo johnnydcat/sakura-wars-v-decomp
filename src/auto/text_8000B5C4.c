@@ -18141,7 +18141,7 @@ M2C_UNK fn_80063E80(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_80063F04(void *arg0) {
-    M2C_UNK fn_800640C4(void *, s32, s32, void *);
+    void fn_800640C4(void *, s32, s32, void *);
 
     fn_800640C4(arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x18), M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x1C), (u8 *) arg0 + 0x3C);
 }
