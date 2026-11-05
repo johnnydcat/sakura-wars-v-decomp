@@ -1,5 +1,8 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct InitPair { s32 a, b; } InitPair;
+typedef struct InitOwner { u8 pad[0x7C0]; InitPair pairs[53]; } InitOwner;
 #pragma function_align 4
 
 typedef struct YsasObj {
