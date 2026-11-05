@@ -214,7 +214,7 @@ struct ActorVt {
     virtual s32 v35(s32, s32); virtual void v36(); virtual void v37(); virtual void v38();
     virtual s32 v39(); virtual void v40(); virtual void v41();
     virtual void v42();
-    virtual void v43(); virtual void v44();
+    virtual void v43(); virtual void v44(s32, s32, s32);
     virtual void v45(s32 arg);
     virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
     virtual void v50(); virtual s32 v51(void *arg);
