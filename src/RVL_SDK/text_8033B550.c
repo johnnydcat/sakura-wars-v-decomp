@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
 extern u8 lbl_804E9878[], lbl_804EC278[];
 extern u8 *lbl_80570690;
@@ -2917,6 +2918,34 @@ void fn_8034B030(void *alarm, u64 start, u64 period, void *handler) {
     OSRestoreInterrupts(level);
 }
 
+void fn_8034B0C0(void *alarm) {
+    s32 OSDisableInterrupts(void);
+    s32 OSRestoreInterrupts(s32);
+    u64 __OSGetSystemTime(void);
+    void PPCMtdec(u32);
+    extern OSAlarmQueue AlarmQueue_80570700;
+    s32 enabled=OSDisableInterrupts();
+    void *next;
+    void *prev;
+    if(M2C_FIELD(alarm,u32*,0)==0) { OSRestoreInterrupts(enabled); return; }
+    next=M2C_FIELD(alarm,void**,0x14);
+    if(next==NULL) AlarmQueue_80570700.tail=M2C_FIELD(alarm,void**,0x10);
+    else M2C_FIELD(next,void**,0x10)=M2C_FIELD(alarm,void**,0x10);
+    prev=M2C_FIELD(alarm,void**,0x10);
+    if(prev) M2C_FIELD(prev,void**,0x14)=next;
+    else {
+        AlarmQueue_80570700.head=next;
+        if(next) {
+            s64 delta=M2C_FIELD(next,s64*,8)-__OSGetSystemTime();
+            if(delta<0) PPCMtdec(0);
+            else if(delta<0x80000000LL) PPCMtdec((u32)delta);
+            else PPCMtdec(0x7FFFFFFF);
+        }
+    }
+    M2C_FIELD(alarm,u32*,0)=0;
+    OSRestoreInterrupts(enabled);
+}
+
 s32 fn_8034B460(s32 arg0) {
     s32 fn_80309180(void *);
     void fn_8034B0C0(void *);
@@ -3343,6 +3372,30 @@ u16 OSSetFontEncode(u16 encode) {
         }
     }
     return old;
+}
+
+s32 fn_8034FB10(void *arg0, s32 arg1) {
+ M2C_UNK fn_8034FC30();
+ extern u16 lbl_8056F948;
+ extern void *lbl_80570730, *lbl_8057073C, *lbl_80570738;
+ s32 fn_8034F800(s32,s32,void*);
+ u16 enc;
+ s32 result;
+ if (lbl_8056F948 != 0xFFFF) enc=lbl_8056F948;
+ else {
+ if (*(s32*)0x800000CC == 0) lbl_8056F948 = enc = (*(u16*)0xCC00206E >> 1) & 1;
+ else lbl_8056F948 = enc = 0;
+ lbl_80570730 = fn_8034FC30;
+ }
+ switch(enc) {
+ case 0: lbl_8057073C=arg0; result=fn_8034F800(arg1,0,arg0); break;
+ case 1: lbl_80570738=arg0; result=fn_8034F800(arg1,1,arg0); break;
+ case 3: case 4: case 5:
+ lbl_8057073C=arg0; result=fn_8034F800(arg1,0,arg0);
+ if(result) { lbl_80570738=(u8*)lbl_8057073C+result; result+=fn_8034F800(arg1,1,lbl_80570738); } break;
+ default: result=0;
+ }
+ return result;
 }
 
 M2C_UNK fn_8034FC30(s32 encode, const u8 *string, void **pfont, s32 *pglyph) {
@@ -5096,6 +5149,37 @@ BOOL OSPlayTimeIsLimited(void) {
     return __OSExpireTime != 0;
 }
 
+#pragma dont_inline on
+s32 fn_80356A50(void) {
+extern char lbl_80435558[17];
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+s32 ESP_InitLib(void);
+s32 ESP_GetTitleId(void *);
+unsigned char title[32] __attribute__((aligned(32)));
+unsigned char file[0x8C];
+s32 ret;
+s32 opened=0;
+ret=fn_80346BC0(lbl_80435558,63,0);
+if(ret==0 || ret==-6) {
+ret=fn_80347D80((s32)lbl_80435558,file,2);
+if(ret==0) {
+opened=1;
+ret=ESP_InitLib();
+if(ret==0) {
+memset(title,0,32);
+ret=ESP_GetTitleId(title);
+if(ret==0) {
+ret=fn_803472B0((s32 *)file,(s32)title,32);
+if(ret>=0) { if(ret!=32) ret=-8; else ret=0; }
+}
+}
+}
+}
+if(opened) fn_80347F90(file);
+if(ret==0) return 1;
+return 0;
+}
+#pragma dont_inline reset
 s32 __OSWriteExpiredFlagIfSet(void) {
     if (__OSExpireSetExpiredFlag != 0) {
         return fn_80356A50();
@@ -5958,6 +6042,24 @@ void fn_8035AA80(AxVoice *vpb, s32 priority) {
     }
     vpb->priority = priority;
     OSRestoreInterrupts(level);
+}
+
+void fn_8035AB20(void) {
+ extern u8 lbl_804F7600[4608];
+ extern s32 lbl_80570880,lbl_8057087C,lbl_80570878,lbl_80570874,lbl_80570870,lbl_8057086C,lbl_80570850,lbl_8057084C,lbl_80570848;
+ extern u8 lbl_8057088C,lbl_80570888,lbl_80570884;
+ M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+ s32 i;
+ s32 *a=(s32 *)lbl_804F7600;
+ s32 *b=(s32 *)(lbl_804F7600+0x1200);
+ s32 *c=(s32 *)(lbl_804F7600+0x2400);
+ lbl_80570880=0; lbl_8057087C=0; lbl_80570878=0;
+ lbl_80570874=0; lbl_80570870=0; lbl_8057086C=0;
+ lbl_80570850=0; lbl_8057084C=1; lbl_80570848=2;
+ for(i=0;i<288;i++) {a[i]=0; b[i]=0; c[i]=0;}
+ memset(&lbl_8057088C,0,3);
+ memset(&lbl_80570888,0,3);
+ memset(&lbl_80570884,0,3);
 }
 
 void fn_8035AC40(void) {
