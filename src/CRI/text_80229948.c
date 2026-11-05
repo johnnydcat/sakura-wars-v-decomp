@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriState24 { s32 words[6]; } CriState24;
 typedef struct CriUpdateState {
     void (*begin)(s32); s32 begin_arg;
     void (*end)(s32); s32 end_arg;
