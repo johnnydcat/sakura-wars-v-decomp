@@ -162,8 +162,6 @@ extern "C" s32 strlen(s32);
 extern "C" void fn_8037D0E8(void *, s32);
 #pragma use_lmw_stmw on
 extern "C" void fn_8006FBD4(void *arg0, void *arg1, s8 *arg2) {
-    s32 v;
-    u8 *q;
     u8 *p;
     void *str;
     s32 len;
@@ -179,30 +177,10 @@ extern "C" void fn_8006FBD4(void *arg0, void *arg1, s8 *arg2) {
         else str = (void *)fn_803ACD98((s32 *)(p + 8), (s32)arg2, len, 0);
         M2C_FIELD(p, void **, 8) = str;
     } else M2C_FIELD(p, void **, 8) = NULL;
-    v = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 8);
-    q = (u8 *)fn_803AF448(p);
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
-    v = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 0xA);
-    q = (u8 *)fn_803AF448(p);
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
-    v = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 0xC);
-    q = (u8 *)fn_803AF448(p);
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
-    v = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 0xE);
-    q = (u8 *)fn_803AF448(p);
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
+    PushIntArg6FBD4(p, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 8));
+    PushIntArg6FBD4(p, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 0xA));
+    PushIntArg6FBD4(p, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 0xC));
+    PushIntArg6FBD4(p, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 0xE));
 }
 #pragma use_lmw_stmw reset
 
