@@ -1,11 +1,6 @@
 /* Functions from 0x8035DB80 to 0x80365A94, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #include "stdarg.h"
-static inline s32 TextureFlags(s32 enabled) {
-    s32 flags = 0;
-    if (enabled) flags = 2;
-    return flags;
-}
 
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
@@ -3453,8 +3448,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  mask=0xFFFF;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)|=M2C_FIELD(arg0->unk120,u32*,0x10);
- mask=(M2C_FIELD(arg0->unk120,u16*,0x42)&mask)<<12;
- flags=M2C_FIELD(p,u32*,0)|mask;
+ flags=M2C_FIELD(p,u32*,0)|((M2C_FIELD(arg0->unk120,u16*,0x42)&mask)<<12);
  flags|=arg1<<28;
  M2C_FIELD(p,u32*,0)=flags|((arg2&15)<<8);
  return (s32)p;
