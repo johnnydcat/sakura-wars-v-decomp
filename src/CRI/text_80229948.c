@@ -8340,11 +8340,9 @@ void fn_80248E40(void *arg0, s32 arg1) {
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0;
-#pragma scheduling off
- m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
- #pragma scheduling reset
- while(i<M2C_FIELD(arg0,s8*,2)) {
+ p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ goto test;
+ loop: {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
  if(m16) fn_803442E0(M2C_FIELD(p,s32*,8),M2C_FIELD(arg0,s32*,0x98));
@@ -8359,6 +8357,9 @@ void fn_80248E40(void *arg0, s32 arg1) {
  } else fn_8035DAE0(M2C_FIELD(p,s32*,8),0);
  }
  fn_80247510(); p+=4; i++;
+ }
+ test: if(i<M2C_FIELD(arg0,s8*,2)) goto loop; 
+ {
  }
  }
 }
@@ -14983,27 +14984,6 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
     *arg3 = var_r8;
 }
 
-typedef struct { s32 v[8]; } Blk802790B4;
-static inline void inline_802790B4(u8 *arg0, s32 *src, s32 *base, s32 *dst) {
-void fn_8027F824(s32 *, s32 *, s32 *);
-Blk802790B4 tmp;
-s32 t, n;
-s32 flag;
-if (*dst == 0) {
-flag = 0;
-tmp = *(Blk802790B4 *)(src + 1);
-switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
-case 2: flag = 1; break;
-case 3: flag = 1; break;
-}
-if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
-fn_8027F824(tmp.v, &t, &n);
-*(Blk802790B4 *)(dst + 1) = tmp;
-dst[9] = t - base[9];
-dst[10] = n;
-dst[0] = 1;
-}
-}
 
 void fn_802790B4(u8 *arg0) {
 typedef struct { s32 v[8]; } Blk20;
@@ -19689,6 +19669,32 @@ void fn_80286FF4(void *arg0, s32 arg1) {
 
 void fn_80287000(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x70) = arg1;
+}
+
+s32 fn_80287C20(s32,s32,s32);
+void fn_80287204(void *arg0, void *arg1, void *arg2, s32 arg3) {
+u8 info[0x64];
+s32 params[8];
+s32 value, stride, offset;
+void (*callback)(void *,void *,void *);
+memset(info,0,0x64);
+fn_80287340(arg0,arg1,info);
+params[0] = arg3 == 1 ? M2C_FIELD(arg0,s32*,0x38) : 0;
+params[1] = M2C_FIELD(arg0,s32*,0x50);
+value=M2C_FIELD(arg0,s32*,0xC);
+if(value==0) {
+params[6]=M2C_FIELD(arg1,s32*,0x48);
+fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0xFA));
+} else params[6]=value;
+if(fn_80286AA8(arg0,arg1)==1) params[7]=1; else params[7]=0;
+if(fn_802869F0(arg0)==1) {
+stride=M2C_FIELD(arg2,s32*,0x10);
+offset=M2C_FIELD(arg2,s32*,4)+stride*(M2C_FIELD(arg2,s32*,0xC)-1);
+M2C_FIELD(arg2,s32*,0x10)=-stride;
+M2C_FIELD(arg2,s32*,4)=offset;
+}
+callback=*(void (**)(void *,void *,void *))((u8*)arg0+0x68);
+if(callback) callback(info,arg2,params);
 }
 
 void fn_80287618(void *arg0, s32 arg1) {
