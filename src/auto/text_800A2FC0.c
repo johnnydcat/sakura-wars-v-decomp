@@ -221,6 +221,7 @@ struct VMotion {
     virtual void v05();
     virtual void v06(s32 arg1);
 };
+extern "C" VMotion *fn_8000B3AC(s32,s32);
 #pragma push
 #pragma auto_inline on
 #pragma dont_inline off
