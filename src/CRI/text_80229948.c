@@ -18158,7 +18158,6 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
 
 #pragma push
 #pragma dont_inline off
-#pragma global_optimizer off
 s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 fn_80272BE8(s32, s32);
     M2C_UNK fn_80272DCC(M2C_UNK *);
@@ -18167,7 +18166,6 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
     u8 *entry;
-    s32 flag;
     CfgSlot_80270088 *dst;
 
     if (CheckCfg_80270088(arg1) != 0) {
@@ -18178,9 +18176,9 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     if (M2C_FIELD(entry, s32 *, 0x13B8) != 4) {
         return fn_80272BE8(arg0, 0xFF000409);
     }
-    flag = (u32)arg1[1] != 0;
+    arg0 = (u32)arg1[1] != 0;
     fn_80272DCC(&sp8);
-    M2C_FIELD(entry, s32 *, 0x13BC) = flag;
+    M2C_FIELD(entry, s32 *, 0x13BC) = arg0;
     SetCfg_80270088(dst, (Cfg24_80270088 *)arg1);
     fn_80272DD0(&sp8);
     fn_8027D944(dst + 1);
@@ -28520,20 +28518,21 @@ s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
 s32 (*cb)(s32);
 s32 (*seek)(s32,s32,s32);
 s32 size, ret, err;
+s32 pos;
 if (!arg0 || !arg3) return fn_8028FD98(lbl_803D2DD8,0x132,lbl_803D2DD8+0x56,0,-100);
 if(lbl_80570120 && (cb=M2C_FIELD(lbl_80570120,s32 (**)(s32),0x30))!=0) size=cb(arg0);
 else size=fn_8028FD98(lbl_803D2DD8,0xF6,lbl_803D2DD8+0x2F,0,-203);
 if(size<=0) return fn_8028FD98(lbl_803D2DD8,0x137,lbl_803D2DD8+0x2F,0,-202);
 if(arg1<0) err=-100;
 else {
-arg1=((s64)arg1<<11)/size;
-if(lbl_80570120 && (seek=M2C_FIELD(lbl_80570120,s32 (**)(s32,s32,s32),0x18))!=0) ret=seek(arg0,arg1,0);
+pos=((s64)arg1<<11)/size;
+if(lbl_80570120 && (seek=M2C_FIELD(lbl_80570120,s32 (**)(s32,s32,s32),0x18))!=0) ret=seek(arg0,pos,0);
 else ret=fn_8028FD98(lbl_803D2DD8,0xA2,lbl_803D2DD8+0xB,0,-203);
-err=ret==arg1?0:-205;
+err=ret!=pos?-205:0;
 }
 if(err) return fn_8028FD98(lbl_803D2DD8,0x13D,lbl_803D2DD8+0x62,0,err);
-arg2=(arg2<<11)/size;
-if(lbl_80570120 && (seek=M2C_FIELD(lbl_80570120,s32 (**)(s32,s32,s32),0x20))!=0) ret=seek(arg0,arg2,arg3);
+ret=(arg2<<11)/size;
+if(lbl_80570120 && (seek=M2C_FIELD(lbl_80570120,s32 (**)(s32,s32,s32),0x20))!=0) ret=seek(arg0,ret,arg3);
 else ret=fn_8028FD98(lbl_803D2DD8,0xBF,lbl_803D2DD8+0x1B,0,-203);
 if(ret<=0) return ret;
 return (ret*size)/2048;
