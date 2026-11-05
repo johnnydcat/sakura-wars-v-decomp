@@ -2932,8 +2932,8 @@ s32 fn_80309E60(const char *a, const char *b)
     return 1;
 }
 
+typedef struct { u8 r, g, b, a; } Color;
 void __DVDShowFatalMessage(void) {
-    typedef struct { u8 r, g, b, a; } Color;
     void OSFatal(Color, Color, const char *);
     M2C_UNK OSSetFontEncode(M2C_UNK);
     u8 SCGetLanguage();
@@ -4642,6 +4642,42 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     OSRestoreInterrupts(level);
     return 1;
 }
+
+s32 EXISync(s32 channel) {
+ extern u8 Ecb_804E6320[];
+ s32 OSDisableInterrupts(void);
+ s32 OSGetConsoleType(void);
+ M2C_UNK OSRestoreInterrupts(s32);
+ u32 fn_8034AC30(void);
+ u8 *ecb=Ecb_804E6320+(channel<<6);
+ s32 result=0;
+ s32 offset=channel*0x14;
+ s32 enabled;
+ while(M2C_FIELD(ecb,volatile u32*,0xC)&4) {
+ if(!(M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x680C)&1)) {
+ enabled=OSDisableInterrupts();
+ if(M2C_FIELD(ecb,volatile u32*,0xC)&4) {
+ if(M2C_FIELD(ecb,volatile u32*,0xC)&3) {
+ if(M2C_FIELD(ecb,volatile u32*,0xC)&2) {
+ s32 len=M2C_FIELD(ecb,s32*,0x10);
+ if(len) {
+ u8 *dst=M2C_FIELD(ecb,u8**,0x14);
+ u32 data=M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x6810);
+ s32 i;
+ for(i=0;i<len;i++) *dst++=data>>((3-i)*8);
+ }
+ }
+ M2C_FIELD(ecb,volatile u32*,0xC)&=~3;
+ }
+ if(fn_8034AC30()!=255 || (OSGetConsoleType()&0xF0000000)==0x20000000 || M2C_FIELD(ecb,s32*,0x10)!=4 || (M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x6800)&0x70) || (M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x6810)!=0x01010000 && M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x6810)!=0x05070000 && M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x6810)!=0x04220001) || *(u16*)0x800030E6==0x8200) result=1;
+ }
+ OSRestoreInterrupts(enabled);
+ break;
+ }
+ }
+ return result;
+}
+
 #pragma pop
 
 #pragma push
