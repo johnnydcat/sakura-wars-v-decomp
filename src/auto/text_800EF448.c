@@ -8436,7 +8436,7 @@ void fn_8010A780(void *arg0, s32 arg1) {
     struct { s32 x; s32 y; s32 z; s32 w; } v;
     void *owner;
     void *temp;
-    void *base;
+    s32 base;
 
     if (arg1 == 0x10) {
         owner = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
@@ -8451,12 +8451,12 @@ void fn_8010A780(void *arg0, s32 arg1) {
         v.w = 0;
         *(f32 *) &v.z = lbl_80572718;
         fn_8039E338(matrix, matrix, &v);
-        base = (void *) lbl_8056FFBC;
-        fn_8039E28C((u8 *) base + 0xB80);
-        fn_8039E338((u8 *) base + 0xB80, (u8 *) base + 0xB80, (u8 *) owner + 0xBC);
-        fn_8039EA48((u8 *) base + 0xB80, (u8 *) base + 0xB80, M2C_FIELD(owner, s32 *, 0xEC), M2C_FIELD(owner, s32 *, 0xF0), M2C_FIELD(owner, s32 *, 0xF4));
-        fn_8039E414((u8 *) base + 0xB80, (u8 *) base + 0xB80);
-        fn_8039E2A8((u8 *) base + 0xB80, matrix, (u8 *) base + 0xB80);
+        base = lbl_8056FFBC;
+        fn_8039E28C((u8 *) (base + 0xB80));
+        fn_8039E338((u8 *) (base + 0xB80), (u8 *) (base + 0xB80), (u8 *) owner + 0xBC);
+        fn_8039EA48((u8 *) (base + 0xB80), (u8 *) (base + 0xB80), M2C_FIELD(owner, s32 *, 0xEC), M2C_FIELD(owner, s32 *, 0xF0), M2C_FIELD(owner, s32 *, 0xF4));
+        fn_8039E414((u8 *) (base + 0xB80), (u8 *) (base + 0xB80));
+        fn_8039E2A8((u8 *) (base + 0xB80), matrix, (u8 *) (base + 0xB80));
         fn_8019A3D0((u8 *) arg0 + 0x34, arg1);
         return;
     }
