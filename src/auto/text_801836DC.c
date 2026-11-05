@@ -879,6 +879,31 @@ void fn_80184C34(s32 arg0) {
     fn_8000EC04(4, arg0);
 }
 
+void fn_80184E94(void *arg0, void *arg1) {
+ u32 a,b,c,d,e,f,g,h,i,j,k,l,m;
+ u32 x=M2C_FIELD(arg1,u32*,8);
+ u32 *p=(u32*)((u8*)arg1+(((x>>8)&0xFF00)|(x>>24)|((x<<8)&0xFF0000)|(x<<24)));
+ u32 *q;
+ s32 n;
+a=p[0]; p[0]=__lwbrx(&a,0);
+b=p[1]; p[1]=__lwbrx(&b,0);
+c=p[2]; p[2]=__lwbrx(&c,0);
+d=p[3]; p[3]=__lwbrx(&d,0);
+e=p[4]; p[4]=__lwbrx(&e,0);
+f=p[5]; p[5]=__lwbrx(&f,0);
+g=p[6]; p[6]=__lwbrx(&g,0);
+h=p[7]; p[7]=__lwbrx(&h,0);
+q=(u32*)((u8*)p+p[4]);
+ for(n=0;n<(s32)p[5];n++,q+=4) {
+ i=q[1];q[1]=__lwbrx(&i,0);
+ j=q[2];q[2]=__lwbrx(&j,0);
+ k=q[3];q[3]=__lwbrx(&k,0);
+ l=q[0];q[0]=__lwbrx(&l,0);
+ }
+ q=(u32*)((u8*)p+p[2]);
+ for(n=0;n<(s32)p[3];n++,q++) {m=*q;*q=__lwbrx(&m,0);}
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80185004(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
@@ -2672,9 +2697,9 @@ void fn_8018D7CC(void *arg0) {
     f32 fn_8039E128(s32);
     extern void *lbl_8056FF88;
     extern const f32 lbl_805733AC,lbl_805733B0;
-    register void *selected=0;
-    void *b;
-    void *a;
+    s32 *selected=0;
+    s32 *b;
+    s32 *a;
     void *obj;
     u8 *data;
     s32 first,second;
@@ -2688,13 +2713,13 @@ void fn_8018D7CC(void *arg0) {
         if (mode==2) goto two;
         if (mode==4) goto four;
         goto chosen;
-        zero: selected=data+0x554; goto chosen;
+        zero: selected=(s32*)(data+0x554); goto chosen;
         two: first=1; second=2; goto choose;
         four: first=3; second=4;
         {
         choose:
-            a=data+first*8+0x554;
-            b=data+second*8+0x554;
+            a=(s32*)(data+first*8+0x554);
+            b=(s32*)(data+second*8+0x554);
             if (M2C_FIELD(a,s32*,0)>=0) {
                 if (M2C_FIELD(b,s32*,0)>=0) {
                     a=((f32 (*)(f32))fn_8039E128)(lbl_805733AC)<lbl_805733B0 ? a:b;
@@ -7220,14 +7245,14 @@ extern "C" s32 fn_801A1DEC(void) {
     extern void *lbl_8056FF88;
     s32 fn_801CC084(s32);
     s32 fn_801C128C(void *);
-    void *game;
     BOOL busy;
     BOOL check;
+    s32 inRange;
     void *p;
     void *q;
     void *r;
     void *actor;
-    s32 inRange;
+    void *game;
 
     game = lbl_8056FFBC;
     if (M2C_FIELD(game, s32 *, 0x10) != 0) {
@@ -14622,7 +14647,7 @@ void fn_8019ECE0(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_FIELD(arg0, s32 *, 0x54) = -1;
     M2C_FIELD(arg0, s32 *, 0x58) = -1;
     M2C_FIELD(arg0, s32 *, 0x44) = arg1;
-    M2C_FIELD(arg0, u32 *, 4) &= ~2;
+    M2C_FIELD(arg0, u32 *, 4) &= ~4;
     if (lbl_80573514 != farg0) {
         M2C_FIELD(arg0, u32 *, 4) |= 1;
     } else {
