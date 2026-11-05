@@ -6522,6 +6522,39 @@ void *fn_801046A4(void *arg0) {
     return arg0;
 }
 
+s32 fn_801046E8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_801048D4(void *, void *, s32, s32, s32);
+    void *fn_80104A1C(void *, void *, s32, s32, s32);
+    void *fn_80104AD4(void *, void *, s32, s32, s32);
+    void *p;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return 0;
+    }
+    switch (arg1) {
+    case 9:
+        p = fn_8001787C(0x70);
+        if (p) {
+            p = fn_801048D4(p, arg0, arg1, arg2, arg3);
+        }
+        return (s32) p;
+    case 14:
+        p = fn_8001787C(0x88);
+        if (p) {
+            p = fn_80104A1C(p, arg0, arg1, arg2, arg3);
+        }
+        return (s32) p;
+    case 21:
+        p = fn_8001787C(0x7C);
+        if (p) {
+            p = fn_80104AD4(p, arg0, arg1, arg2, arg3);
+        }
+        return (s32) p;
+    }
+    return 0;
+}
+
 extern u8 lbl_803FAA60[];
 void *fn_801048D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801963BC();
