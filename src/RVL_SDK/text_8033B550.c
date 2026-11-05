@@ -1955,6 +1955,39 @@ void fn_8033F440(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         M2C_FIELD(arg0, f32 *, 4) = v2 * t;
     }
 }
+
+void fn_8033F570(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
+ f64 fn_802247DC(f32);
+ f32 x,y,len;
+
+ if(arg1<0) {
+ s32 mag=-arg1;
+ if(mag<=arg3) M2C_FIELD(arg0,f32*,0)=lbl_805754A8;
+ else if(mag>=arg4) M2C_FIELD(arg0,f32*,0)=lbl_805754B4;
+ else M2C_FIELD(arg0,f32*,0)=(f32)-(arg1+arg3)/(f32)(arg4-arg3);
+ M2C_FIELD(arg0,f32*,0)=-M2C_FIELD(arg0,f32*,0);
+ } else if(arg1<=arg3) M2C_FIELD(arg0,f32*,0)=lbl_805754A8;
+ else if(arg1>=arg4) M2C_FIELD(arg0,f32*,0)=lbl_805754B4;
+ else M2C_FIELD(arg0,f32*,0)=(f32)(arg1-arg3)/(f32)(arg4-arg3);
+
+ if(arg2<0) {
+ s32 mag=-arg2;
+ if(mag<=arg3) M2C_FIELD(arg0,f32*,4)=lbl_805754A8;
+ else if(mag>=arg4) M2C_FIELD(arg0,f32*,4)=lbl_805754B4;
+ else M2C_FIELD(arg0,f32*,4)=(f32)-(arg2+arg3)/(f32)(arg4-arg3);
+ M2C_FIELD(arg0,f32*,4)=-M2C_FIELD(arg0,f32*,4);
+ } else if(arg2<=arg3) M2C_FIELD(arg0,f32*,4)=lbl_805754A8;
+ else if(arg2>=arg4) M2C_FIELD(arg0,f32*,4)=lbl_805754B4;
+ else M2C_FIELD(arg0,f32*,4)=(f32)(arg2-arg3)/(f32)(arg4-arg3);
+x=M2C_FIELD(arg0,f32*,0);y=M2C_FIELD(arg0,f32*,4);len=x*x+y*y;
+ if(len>lbl_805754B4) {
+ len=(f32)fn_802247DC(len);
+ x=M2C_FIELD(arg0,f32*,0);y=M2C_FIELD(arg0,f32*,4);
+ M2C_FIELD(arg0,f32*,0)=x/len;
+ M2C_FIELD(arg0,f32*,4)=y/len;
+ }
+}
+
 #pragma fp_contract reset
 
 #pragma fp_contract reset
@@ -4465,12 +4498,12 @@ void *OSAllocFromMEM1ArenaLo(u32 size, u32 align) {
 }
 
 void __AIClockInit(s32 mode){
- s32 OSGetTick(void);u32 start0,start1,start2,start3,start4;
- *(volatile u32*)0xCD800180=((*(volatile u32*)0xCD800180&~0x100)|(mode<<8))&~0x80;
+ s32 OSGetTick(void);u32 reg;u32 start0,start1,start2,start3,start4;
+ reg=*(volatile u32*)0xCD800180;reg&=~0x100;reg|=mode<<8;reg&=~0x80;*(volatile u32*)0xCD800180=reg;
  *(volatile u32*)0xCD8001D0&=0x3fffffff;
  start0=OSGetTick();
  while(((OSGetTick()-start0)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100){}
- if(mode==0)*(volatile u32*)0xCD8001CC=(((*(volatile u32*)0xCD8001CC&0xfffc003f)|0xfc0)&0xf803ffc0)|0x04640000;
+ if(mode==0){reg=*(volatile u32*)0xCD8001CC;reg&=0xfffc003f;reg|=0xfc0;reg&=0xf803ffc0;reg|=0x04640000;*(volatile u32*)0xCD8001CC=reg;}
  else *(volatile u32*)0xCD8001CC=((((*(volatile u32*)0xCD8001CC&0xfffc003f)|0xffc0)&0xffffffc0)|0xe)&0xf803ffff|0x04b00000;
  start1=OSGetTick();while(((OSGetTick()-start1)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100){}
  *(volatile u32*)0xCD8001D0&=~0x10000000;
