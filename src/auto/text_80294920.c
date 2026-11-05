@@ -1,5 +1,22 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
+static inline void SetVoiceAddress(void *arg0, u32 value) {
+ s32 OSDisableInterrupts(void);
+ M2C_UNK OSRestoreInterrupts(s32);
+ s32 inner;
+ void *obj;
+    inner=OSDisableInterrupts();
+    obj=M2C_FIELD(arg0,void **,0);
+    if(!obj) OSRestoreInterrupts(inner);
+    else {
+        M2C_FIELD(obj,u16 *,0x9A)=value>>16;
+        M2C_FIELD(M2C_FIELD(arg0,void **,0),u16 *,0x9C)=value;
+        obj=M2C_FIELD(arg0,void **,0);
+        if(!(M2C_FIELD(obj,u32 *,0x1C)&0x400)) M2C_FIELD(obj,u32 *,0x1C)|=0x1000;
+        OSRestoreInterrupts(inner);
+    }
+}
+
 
 typedef struct {
     u8 type;
@@ -216,6 +233,36 @@ void fn_80294B70(void *arg0, u32 arg1, u32 arg2) {
         if(!(M2C_FIELD(obj,u32 *,0x1C)&0x400)) M2C_FIELD(obj,u32 *,0x1C)|=0x1000;
         OSRestoreInterrupts(inner);
     }
+    OSRestoreInterrupts(level);
+}
+
+void fn_80294C90(void *arg0, u32 arg1, u32 arg2) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+    u32 value;
+
+    level = OSDisableInterrupts();
+    if (M2C_FIELD(arg0, void **, 0) == NULL) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    if (arg1 != 0) {
+        arg1 += 0x80000000;
+    }
+    value = 0;
+    switch (M2C_FIELD(arg0, s32 *, 0x14)) {
+    case 3:
+        value = (arg2 - 1) % 14 + arg1 * 2 + ((arg2 - 1) / 14) * 16 + 2;
+        break;
+    case 2:
+        value = arg1 + arg2 - 1;
+        break;
+    case 1:
+        value = arg2 + (arg1 >> 1) - 1;
+        break;
+    }
+    SetField9E(arg0, value);
     OSRestoreInterrupts(level);
 }
 
@@ -744,6 +791,35 @@ s32 fn_80298140(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(p->kind!=1) {p=fn_802983F0(arg0,p,arg3);if(p==NULL)return 0;}
  if(p->kind!=1)return 0;
  return fn_802AFB70(p->type,p->offset,(u8*)M2C_FIELD(arg0,void**,4)+8);
+}
+
+BankEntry *fn_802983F0(void *arg0, BankEntry *arg1, s32 arg2) {
+s32 fn_802AFB70(u8,s32,void*);
+s32 i;
+u8 *p;
+u8 kind=M2C_FIELD(arg1,u8*,1);
+void *result=NULL;
+switch(kind) {
+case 1: result=arg1; break;
+case 2:
+p=(u8 *)fn_802AFB70(M2C_FIELD(arg1,u8*,0),M2C_FIELD(arg1,s32*,4),(u8*)M2C_FIELD(arg0,void**,4)+8);
+if(p==NULL) return NULL;
+i=0;
+while(arg2>p[i+1]) {
+i++;
+if(i>=p[0]) return NULL;
+}
+result=(p+i*8)+((p[0]+4)&~3);
+break;
+case 3:
+p=(u8 *)fn_802AFB70(M2C_FIELD(arg1,u8*,0),M2C_FIELD(arg1,s32*,4),(u8*)M2C_FIELD(arg0,void**,4)+8);
+if(p==NULL) return NULL;
+if(arg2<p[0] || arg2>p[1]) return NULL;
+p += (arg2-p[0])*8;
+result=p+4;
+break;
+}
+return result;
 }
 
 M2C_UNK fn_80298770(s32 arg0) {
