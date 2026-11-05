@@ -903,6 +903,7 @@ s32 fn_803185D0(void *arg0, u32 arg1) {
     return M2C_FIELD(fn_80331300((u8 *) arg0 + 8, arg1), s32 *, 4);
 }
 
+#pragma cplusplus off
 u8 fn_803187B0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x24);
 }
