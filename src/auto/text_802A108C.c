@@ -1686,7 +1686,6 @@ extern "C" s32 fn_802A5150(s32 arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-#pragma scheduling on
 extern "C" s32 fn_802A52E0(void *arg0,s32 arg1) {
     u32 info[8];
     u32 file[4];
@@ -1695,7 +1694,7 @@ extern "C" s32 fn_802A52E0(void *arg0,s32 arg1) {
     u32 i,index;
     u32 *table;
     VFileLookup *obj;
-    obj=M2C_FIELD(arg0,VFileLookup **,0x1C);
+    obj=((FileLookupOwner *)arg0)->overrideReader;
     if(obj) {
         result=obj->lookup();
         if(result) return result;
