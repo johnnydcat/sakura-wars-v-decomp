@@ -1800,6 +1800,7 @@ M2C_UNK vsnprintf(char *, M2C_UNK, const char *, void *);
 u32 strlen(const char *);
 char buffer[512];
 char *end;
+s32 length;
 s32 len=0;
 s32 prefix=1;
 if(lbl_8056EC58 && arg0>=0 && arg0<lbl_8056EC5C && *(s32*)(lbl_8056EC58+arg0*8+4)==0) prefix=0;
@@ -1809,9 +1810,9 @@ buffer[511]=0;
 len=strlen(buffer);
 }
 vsnprintf(buffer+len,510-len,arg2,arg3);
-len=strlen(buffer);
-buffer[len]='\n';
-end=(char *)(len+(s32)buffer);
+length=strlen(buffer);
+buffer[length]='\n';
+end=(char *)(length+(s32)buffer);
 end[1]=0;
 fn_8000EC04(arg0,(s32)buffer);
 }
@@ -20604,6 +20605,7 @@ s32 fn_80062D1C(void) {
     return 0;
 }
 
+#pragma global_optimizer off
 s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     f32 fn_80377D60(void *, void *, void *, s32);
     f32 fn_803A1194(void *);
@@ -20628,12 +20630,13 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
         M2C_FIELD(arg3, f32 *, 4) = sp38.y;
         M2C_FIELD(arg3, f32 *, 8) = sp38.z;
         M2C_FIELD(arg3, f32 *, 0xC) = sp38.w;
-        M2C_FIELD(arg3, f32 *, 0x70) = fn_803A1194((f32 *) arg3 + 0x18);
+        M2C_FIELD(arg3, f32 *, 0x70) = fn_803A1194((u8 *) arg3 + 0x60);
         fn_803A1100((s32) ((u8 *) arg3 + 0x60), (s32) ((u8 *) arg3 + 0x60));
         M2C_FIELD(arg3, s32 *, 0x78) = arg1;
     }
     return 1;
 }
+#pragma global_optimizer reset
 
 f32 fn_80063374(void *arg0, void *arg1, void *arg2) {
     Vec4_80048EF0 in;
