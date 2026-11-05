@@ -2,6 +2,8 @@
 #include "common.h"
 extern char str_8040C1A8[];
 #include "stdarg.h"
+typedef struct TRKExcStatus { u32 a,b,c,d; } TRKExcStatus;
+s32 fn_80229660(u64 *, u32, s32);
 extern char lbl_8040C2D0[];
 typedef struct TRKRingBuffer { u8 *read, *write, *base; u32 size, used, free; s32 lock; } TRKRingBuffer;
 #pragma function_align 4
@@ -1123,6 +1125,42 @@ s32 fn_80225DF8(u8 *arg0) {
     } while (*++p != 0);
     return len;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80226008(s32 arg0,s32 *arg1) {
+s32 fn_80226794(void*);
+s32 fn_80226928(void*,u32);
+void fn_802268D8(s32);
+M2C_UNK OSReport(const char*,...);
+s32 bad;
+s32 result;
+TRKMessageBuffer *buf;
+u8 command;
+s32 status;
+result=fn_80226794((void*)arg0);
+if(result==0) {
+bad=0; status=-1;
+for(;;) {
+s32 id=fn_80225CB0();
+*arg1=id;
+if(id==-1) continue;
+buf=TRKGetBuffer(id);
+fn_80226928(buf,0);
+command=M2C_FIELD(buf,u8*,0x10);
+if(command<0x80) { fn_80225DA8(*arg1); *arg1=-1; continue; }
+break;
+}
+if(*arg1!=-1) {
+if(M2C_FIELD(buf,u32*,4)<0x40) { OSReport(lbl_8040C2D0); bad=1; }
+if(result==0 && bad==0) status=M2C_FIELD(buf,u8*,0x14);
+if(result==0 && bad==0 && (command!=0x80 || status!=0)) bad=1;
+if(result!=0 || bad!=0) { fn_802268D8(*arg1); *arg1=-1; }
+}
+}
+if(*arg1==-1) { OSReport(lbl_8040C2D0+0x1f); result=0x800; }
+return result;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 s32 fn_80226130(u8 *arg0, s8 arg1, s32 *arg2, s32 *arg3) {
