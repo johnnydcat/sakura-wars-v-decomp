@@ -11558,10 +11558,7 @@ void fn_8027B9F4(s32 arg0) {
  case 2: val = 2; break;
  case 3:
   val = fn_8027E748(arg0, 0x19);
-  if (val == 0) {
-   if (fn_802868B4() != 0) val = 3;
-   else if (fn_8027E748(arg0, 0x48) == 0) val = 3;
-  }
+  if (val == 0 && (fn_802868B4() != 0 || fn_8027E748(arg0, 0x48) == 0)) val = 3;
   break;
  default: val = 3; break;
  }
