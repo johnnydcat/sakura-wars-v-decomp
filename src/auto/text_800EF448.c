@@ -3764,7 +3764,7 @@ M2C_UNK fn_800F87CC(void *arg0) {
  start=-1;
  mode=M2C_FIELD(lbl_8056FF68,s32 *,0x240);
  if(mode!=0) {start=1;if(mode-0x48<=2) start=5;}
- if(M2C_FIELD(arg0,void **,0x21C)==NULL) p=NULL;
+ if(M2C_FIELD(arg0,s32 *,0x21C)==0) p=NULL;
  else {
  index=fn_801B2D10(arg0,0x29);
  table=M2C_FIELD(arg0,void **,0x21C);
