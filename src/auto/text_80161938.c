@@ -1,5 +1,9 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
+static inline void *GetIndexedEntry76(void *list,u32 index) {
+if(index>=M2C_FIELD(M2C_FIELD(list,void**,0x14),u32*,0x18)) return NULL;
+return M2C_FIELD(list,void***,0x1C)[index];
+}
 
 
 typedef struct { s32 zero, owner, id; f32 value; s32 enabled, tail; } Event6678C;
