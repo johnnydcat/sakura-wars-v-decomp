@@ -10013,6 +10013,7 @@ if(arg0 != 0) { obj->selection.v03(lbl_803BCD68[(u32)(arg0-1)],1); }
 }
 }
 }
+#pragma dont_inline off
 #pragma cplusplus reset
 void *fn_80111190(void *arg0) {
     M2C_UNK fn_801A3E10();
