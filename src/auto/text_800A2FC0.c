@@ -7370,7 +7370,7 @@ return 1;
 }
 
 #pragma use_lmw_stmw on
-s32 fn_800C3B1C(s32 arg0, void *arg1, u32 arg2, s32 arg3) {
+extern "C" s32 fn_800C3B1C(s32 arg0, void *arg1, u32 arg2, s32 arg3) {
 M2C_UNK fn_800C3D5C(s32,s32,s32,s32);
 extern const char lbl_803B9898[];
 void *p, *q, *t;
@@ -11373,7 +11373,8 @@ s32 i, selected;
 void *p;
 for(i=0;i<5;i++) {
 p=M2C_FIELD(arg0,void**,0x60);
-if(ListIsEmpty(p)) selected=-1;
+bool empty=ListIsEmpty(p);
+if(empty == true) selected=-1;
 else selected=M2C_FIELD(fn_800D85C8(p,M2C_FIELD(p,s32*,0x1C)),s32*,0x14);
 if(i!=selected) M2C_FIELD(arg0,VSwitch**,0x58)->v05(i+1);
 }
