@@ -5808,6 +5808,23 @@ void fn_8001FEB8(void *arg0) {
     fn_8001E134(M2C_FIELD(arg0, s32 *, 8));
 }
 
+s32 fn_80020690(void *arg0) {
+s32 fn_803718D8(void *);
+u32 i;
+for(i=0;i<M2C_FIELD(arg0,u32 *,0x30);i++) {
+switch(M2C_FIELD(arg0,u32 **,0x20)[i]) {
+case 0x484d444c:
+case 0x48425350:
+if(M2C_FIELD(M2C_FIELD(arg0,void ***,0x1c)[i],s32 *,0x90)==0) return 0;
+break;
+case 0x48544558:
+if(fn_803718D8(M2C_FIELD(arg0,void ***,0x1c)[i])==0) return 0;
+break;
+}
+}
+return 1;
+}
+
 void fn_80020A60(void *arg0, s8 arg1, s8 arg2) {
     void fn_80020AB4(void *, s8, s8);
     void fn_80020D7C(void *, s8);
