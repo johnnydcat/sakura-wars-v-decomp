@@ -16367,6 +16367,7 @@ void *fn_80111D88(void *arg0) {
     f32 vec[4];
     UnkVec4_1045 copy, delta;
     void *p;
+    void *res;
     void *obj;
     void *owner;
     void *table;
@@ -16416,9 +16417,9 @@ void *fn_80111D88(void *arg0) {
             value = 0;
         }
     }
-    p = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), value, 0x2710, 0);
-    fn_8039E270((u8 *) p + 0x114, matrix);
-    M2C_FIELD(p, u32 *, 0xE8) |= 0x22;
+    res = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), value, 0x2710, 0);
+    fn_8039E270((u8 *) res + 0x114, matrix);
+    M2C_FIELD(res, u32 *, 0xE8) |= 0x22;
     obj = M2C_FIELD(arg0, void **, 0x4C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
@@ -16440,7 +16441,7 @@ void *fn_80111D88(void *arg0) {
             value = 0;
         }
     }
-    p = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), value, 0x2711, 0);
+    res = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), value, 0x2711, 0);
     owner = M2C_FIELD(arg0, void **, 0x4C);
     other = M2C_FIELD(owner, void **, 0x46C);
     if (other != NULL) {
@@ -16450,8 +16451,8 @@ void *fn_80111D88(void *arg0) {
         fn_801C8D28(owner);
         src = (u8 *) owner + 0x150;
     }
-    fn_8039E270((u8 *) p + 0x114, src);
-    M2C_FIELD(p, u32 *, 0xE8) |= 0x22;
+    fn_8039E270((u8 *) res + 0x114, src);
+    M2C_FIELD(res, u32 *, 0xE8) |= 0x22;
     return arg0;
 }
 
@@ -34006,7 +34007,7 @@ void fn_801443AC(void *arg0) {
  s32 fn_801453A0(void *,s16,s16,s8,s32,s16,s32);
  void fn_80144624(void *,void *);
  extern s32 lbl_8056FFBC;
- void *actor,*data,*heap,*obj; u32 count; void **list,**cursor; void *owner; u32 i,j; void *owner2,*currentActor;
+ void *actor,*data,*heap,*obj; u32 count; void **list,**cursor; void *owner; u32 i; void *owner2; u32 j; void *currentActor;
  obj=M2C_FIELD(lbl_8056FFBC,void **,0x68); M2C_FIELD(arg0,void **,0x38)=obj;
  data=M2C_FIELD(obj,void **,0x23C); M2C_FIELD(arg0,void **,0x44)=data;
  M2C_FIELD(arg0,s32 *,0x48)=M2C_FIELD(data,s32 *,0x1C);
