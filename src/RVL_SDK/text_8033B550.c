@@ -2956,7 +2956,7 @@ void nandGenerateAbsPath(char *absPath, const char *path) {
     }
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 s32 NANDInit(void) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 s32 ISFS_OpenLib(void); s32 ESP_InitLib(void); s32 ESP_GetTitleId(void *); s32 ESP_GetDataDir(u32,u32,void *); void ESP_CloseLib(void);
