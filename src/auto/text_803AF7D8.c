@@ -1027,6 +1027,49 @@ extern "C" M2C_UNK fn_803B1ECC(void *arg0) {
     return (M2C_UNK) arg0;
 }
 #pragma dont_inline reset
+extern "C" s32 fn_803B1F90(void *arg0, s32 arg1) {
+    void fn_803B27B8(s32);
+    extern u8 lbl_8043A0E0[];
+    VDel *child;
+    void *node;
+    void *cur;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, VDel **, 0x2C);
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_8043A0E0;
+        if (child != NULL) {
+            if (child != NULL) {
+                child->release(1);
+            }
+            M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x154) != 0) {
+            M2C_FIELD(arg0, s32 *, 0x154) = 0;
+        }
+        fn_803B27B8((s32) arg0);
+        node = M2C_FIELD(arg0, void **, 0x20);
+        while (node != NULL) {
+            cur = node;
+            node = M2C_FIELD(node, void **, 0x20);
+            if (M2C_FIELD(cur, void **, 4) != NULL) {
+                fn_8037D0E8(M2C_FIELD(cur, void **, 4), 0);
+            }
+            if (M2C_FIELD(cur, void **, 8) != NULL) {
+                fn_8037D0E8(M2C_FIELD(cur, void **, 8), 0);
+            }
+            if (M2C_FIELD(cur, void **, 0xC) != NULL) {
+                fn_8037D0E8(M2C_FIELD(cur, void **, 0xC), 0);
+            }
+            fn_8037D0E8(cur, 0);
+        }
+        fn_803AFFB8(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return (s32) arg0;
+}
+
 extern "C" s32 fn_803B2280(void *arg0) {
     if (fn_803B27F4(arg0) == 0) {
         return 0;
