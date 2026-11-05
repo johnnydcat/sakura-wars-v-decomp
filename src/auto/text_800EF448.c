@@ -230,6 +230,13 @@ extern "C" M2C_UNK fn_801B4214(s32, s32);
 extern "C" M2C_UNK fn_801B41DC(s32, s32);
 #pragma cplusplus reset
 
+M2C_UNK fn_8035E844(s32, f32 *);
+M2C_UNK fn_8035E898(s32, f32 *);
+static inline void CameraGetInfoPos(s32 cam, f32 *info, f32 *pos) {
+    fn_8035E844(cam, info);
+    fn_8035E898(cam, pos);
+}
+
 static inline void Actor_SetF0(void *arg0, s32 x) {
     M2C_FIELD(arg0, s32 *, 0xF0) = x;
     M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
