@@ -5020,7 +5020,7 @@ void fn_8019A698(void *arg0) {
  }
  fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=0x1770;
  fn_803633CC(ctx,M2C_FIELD(arg0,s32*,0x50),0,1);
- fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=value & 0xFFFF;
+ fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=__and(value, 0xFFFF);
  fn_80362BB0(ctx);fn_8035E06C(M2C_FIELD(ctx,s32*,0x120),0,flags);
  }
  }
@@ -11413,7 +11413,7 @@ extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805736A0;
-void *prev; void *e; void *next; void *owner; s32 id; u32 level; u32 state; s32 mgr; f32 zero;
+register u32 state; register u32 level; void *next; void *e; void *prev; void *owner; s32 id; s32 mgr; f32 zero;
 owner=arg0; id=arg1;
 e=M2C_FIELD(owner,void**,0x3E0); prev=NULL;
 level=fn_8000FCE0();
@@ -12985,7 +12985,6 @@ void fn_801BE51C(void *arg0) {
     fn_801C8D28(arg0);
 }
 
-#pragma cplusplus reset
 s32 fn_801BE694(void *arg0, void *arg1) {
     if (arg1 == NULL) {
         return 0;
@@ -12995,6 +12994,8 @@ s32 fn_801BE694(void *arg0, void *arg1) {
     }
     return 0;
 }
+
+#pragma cplusplus reset
 
 #pragma push
 #pragma cplusplus on
