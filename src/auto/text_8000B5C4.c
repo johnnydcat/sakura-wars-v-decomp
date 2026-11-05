@@ -2626,28 +2626,30 @@ s32 fn_80011434(s32 arg0) {
     s32 obj;
 
     if (fn_8000D5AC() != 0 && fn_8000D5BC() != 0) {
-        if (lbl_8056FCB8 == 0) {
-            obj = fn_8000D760(0x24);
-            if (obj != 0) {
-                obj = fn_8037D1B4(obj, fn_8000F660(0x11), fn_8000F60C(0x11), 0x20);
-            }
-            lbl_8056FCB8 = obj;
-            if (obj != 0) {
-                if (arg0 != 0) {
-                    u8 *p;
-                    M2C_FIELD(obj, s32 *, 0x18) = 3;
-                    p = (u8 *) lbl_8056FCB8;
-                    p[0x20] = 0xEA;
-                    p[0x21] = 0;
-                } else {
-                    M2C_FIELD(obj, s32 *, 0x18) = 0;
-                }
-                return 1;
-            }
+        if (lbl_8056FCB8 != 0) {
+            goto fail;
         }
-        return 0;
+        obj = fn_8000D760(0x24);
+        if (obj != 0) {
+            obj = fn_8037D1B4(obj, fn_8000F660(0x11), fn_8000F60C(0x11), 0x20);
+        }
+        lbl_8056FCB8 = obj;
+        if (obj == 0) {
+            goto fail;
+        }
+        if (arg0 != 0) {
+            u8 *p;
+            M2C_FIELD(obj, s32 *, 0x18) = 3;
+            p = (u8 *) lbl_8056FCB8;
+            p[0x20] = 0xEA;
+            p[0x21] = 0;
+        } else {
+            M2C_FIELD(obj, s32 *, 0x18) = 0;
+        }
     }
     return 1;
+fail:
+    return 0;
 }
 #pragma pop
 s32 fn_80011560(void) {
