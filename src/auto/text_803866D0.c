@@ -11990,7 +11990,7 @@ s32 fn_803AA5C4(void *arg0, u32 arg1, void *arg2) {
 s32 fn_803AA668(void *arg0, u32 arg1, s32 arg2) {
     void fn_803A87C8(void *, void *);
     s32 fn_803A8D24(void *, void *);
-    void fn_803AA400(void *, void *);
+    s32 fn_803AA400(void *, void *);
 
     switch (arg1) {
     default:
