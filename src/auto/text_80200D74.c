@@ -676,7 +676,7 @@ extern f32 lbl_8057485C,lbl_80574860,lbl_80574864;
 void *p=M2C_FIELD(arg1,void **,0);
 void *q;
 if(p!=NULL) {
-switch(M2C_FIELD(p,s16 *,2)) { case 0: break; default: return; }
+switch(M2C_FIELD(p,s16 *,2)) { case 0:
 if(M2C_FIELD(arg1,void **,12)==NULL) {
 q=fn_8000D760(0x134);
 if(q) q=fn_800B8988(q,M2C_FIELD(M2C_FIELD(arg0,void **,0x1140),void **,0x38));
@@ -698,6 +698,9 @@ M2C_FIELD(q,u16 *,0x128)|=0x4000;
 }
 M2C_FIELD(arg1,f32 *,0x20)=lbl_80574864;
 M2C_FIELD(arg1,s32 *,0x24)=1;
+break;
+default: break;
+}
 }
 }
 
@@ -737,6 +740,48 @@ M2C_FIELD(arg1,f32 *,0x20)=lbl_80574864;
 M2C_FIELD(arg1,s32 *,0x24)=0;
 }
 }
+
+M2C_UNK fn_80203324(s32 arg0) {
+    f32 fn_80203464(void *,s32,s32);
+    u8 *base=(u8 *)arg0;
+    s32 i;
+    u8 *row;
+    void *p;
+    f32 delta;
+    M2C_FIELD(base,f32 *,0x188)=lbl_8057486C;
+    row=base+0xA0;
+    for(i=4;i>=0;i--) {
+        delta=fn_80203464(base,i,i+1);
+        M2C_FIELD(row,f32 *,0xC0)=M2C_FIELD(row,f32 *,0xE8)-delta;
+        row-=0x28;
+    }
+    row=base+0xF0;
+    for(i=6;i<11;i++) {
+        delta=fn_80203464(base,i-1,i);
+        M2C_FIELD(row,f32 *,0xC0)=M2C_FIELD(row,f32 *,0x98)+delta;
+        row+=0x28;
+    }
+    for(i=0;i<11;i++,base+=0x28) {
+        M2C_FIELD(M2C_FIELD(base,void **,0xA8),f32 *,0x28)=M2C_FIELD(base,f32 *,0xC0);
+        M2C_FIELD(M2C_FIELD(base,void **,0xAC),f32 *,0x28)=M2C_FIELD(base,f32 *,0xC0);
+        p=M2C_FIELD(base,void **,0xB0);
+        if(p) {
+            M2C_FIELD(p,f32 *,0xA0)=M2C_FIELD(base,f32 *,0xC0)-lbl_8057486C;
+            M2C_FIELD(p,u32 *,0xF0)|=0x80000000;
+        }
+        p=M2C_FIELD(base,void **,0xB8);
+        if(p) {
+            M2C_FIELD(p,f32 *,0xA0)=lbl_80574870+M2C_FIELD(base,f32 *,0xC0);
+            M2C_FIELD(p,u32 *,0xF0)|=0x80000000;
+        }
+        p=M2C_FIELD(base,void **,0xB4);
+        if(p) {
+            M2C_FIELD(p,f32 *,0xA0)=lbl_80574870+M2C_FIELD(base,f32 *,0xC0);
+            M2C_FIELD(p,u32 *,0xF0)|=0x80000000;
+        }
+    }
+}
+
 #pragma global_optimizer reset
 f32 fn_80203544(void *arg0, void *arg1, void *arg2);
 f32 fn_80203464(void *arg0, s32 arg1, s32 arg2) {
