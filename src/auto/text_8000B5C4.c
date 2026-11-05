@@ -17518,7 +17518,7 @@ return arg0;
 
 void *fn_80051344(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
-    M2C_UNK fn_800513B0();
+    void fn_800513B0();
     void fn_8001BB1C();
     extern M2C_UNK lbl_803E6978[16];
 
@@ -17533,7 +17533,7 @@ void *fn_80051344(void *arg0, s32 arg1) {
     return arg0;
 }
 
-M2C_UNK fn_800513B0(void *arg0) {
+void fn_800513B0(void *arg0) {
  M2C_UNK fn_8037D388(s32,s32,s32);
  extern s32 lbl_8056FDA0;
  void *p; void *q; void *r;
@@ -17561,7 +17561,7 @@ s32 fn_80051528(void) {
 }
 
 void fn_80052010(void) {
-    M2C_UNK fn_800513B0();
+    void fn_800513B0();
     fn_800513B0();
 }
 
