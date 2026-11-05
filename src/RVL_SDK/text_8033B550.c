@@ -4253,38 +4253,6 @@ s32 __OSClearRTCFlags(void) {
     return temp_r31 == 0;
 }
 
-s32 __OSGetRTCFlags(s32 *arg0) {
-    s32 EXIDeselect(M2C_UNK);
-    s32 EXIImm(M2C_UNK, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
-    s32 EXILock(M2C_UNK, M2C_UNK, M2C_UNK);
-    s32 EXISelect(M2C_UNK, M2C_UNK, M2C_UNK);
-    s32 EXISync(M2C_UNK);
-    M2C_UNK EXIUnlock(M2C_UNK);
-    s32 sp8;
-    s32 temp_r31;
-    s32 temp_r31_2;
-    s32 temp_r31_3;
-    s32 temp_r31_4;
-    s32 temp_r31_5;
-
-    if (EXILock(0, 1, 0) == 0) {
-        return 0;
-    }
-    if (EXISelect(0, 1, 3) == 0) {
-        EXIUnlock(0);
-        return 0;
-    }
-    sp8 = 0x21000800;
-    temp_r31_2 = EXIImm(0, &sp8, 4, 1, 0) == 0;
-    temp_r31_3 = temp_r31_2 | (EXISync(0) == 0);
-    temp_r31_4 = temp_r31_3 | (EXIImm(0, &sp8, 4, 0, 0) == 0);
-    temp_r31_5 = temp_r31_4 | (EXISync(0) == 0);
-    temp_r31 = temp_r31_5 | (EXIDeselect(0) == 0);
-    EXIUnlock(0);
-    *arg0 = sp8;
-    return temp_r31 == 0;
-}
-
 void __OSInitSystemCall(void) {
     extern u8 __OSSystemCallVectorStart[];
     extern u8 __OSSystemCallVectorEnd[];
