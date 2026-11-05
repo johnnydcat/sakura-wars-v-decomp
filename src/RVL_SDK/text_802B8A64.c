@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
 
 #pragma cplusplus on
 struct VNode80325 {
@@ -193,6 +194,34 @@ struct VHolder {
 
 s32 fn_802B8B90(void *arg0, u32 arg1) {
     return M2C_FIELD(arg0, s32 *, 8) + ((arg1 % M2C_FIELD(arg0, u32 *, 4)) * 8);
+}
+
+void fn_802B8C90(const char *fmt, ...) {
+    M2C_UNK OSReport();
+    M2C_UNK vprintf();
+    extern char lbl_8056F5F0[];
+    extern u8 lbl_80570238;
+    va_list ap;
+
+    if (lbl_80570238 != 0) {
+        OSReport(lbl_8056F5F0);
+        __builtin_va_info(&ap);
+        vprintf(fmt, ap);
+    }
+}
+
+void fn_802B8D40(const char *fmt, ...) {
+    M2C_UNK OSReport();
+    M2C_UNK vprintf();
+    extern char lbl_804160B8[];
+    extern u8 lbl_8056F5EC;
+    va_list ap;
+
+    if (lbl_8056F5EC != 0) {
+        OSReport(lbl_804160B8);
+        __builtin_va_info(&ap);
+        vprintf(fmt, ap);
+    }
 }
 
 s32 fn_802B8EF0(void) {
@@ -575,6 +604,27 @@ void __VISetRGBModeImm(void) {
     buf[1] = 3;
     fn_802BCF60(0xE0, buf, 2);
     fn_802BCB80(2);
+}
+
+void fn_802BEBD0(void) {
+    extern u32 lbl_804A6778[];
+    extern s32 lbl_80570314;
+    s32 i;
+    u32 crc;
+    s32 j;
+
+    for (i = 0; i < 256; i++) {
+        crc = i;
+        for (j = 0; j < 8; j++) {
+            if (crc & 1) {
+                crc = (crc >> 1) ^ 0xEDB88320;
+            } else {
+                crc >>= 1;
+            }
+        }
+        lbl_804A6778[i] = crc;
+    }
+    lbl_80570314 = 1;
 }
 
 void fn_802BF030(s32 arg0, s32 arg1) {
