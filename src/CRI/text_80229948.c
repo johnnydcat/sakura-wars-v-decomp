@@ -13824,13 +13824,13 @@ s32 fn_80274CC0(void *arg0) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 spC;
     s32 sp8;
-    s32 r28;
     s32 r31;
+    u8 *p;
+    u8 *r29;
+    s32 r28;
+    u8 *r27;
     s32 r3;
     s32 err;
-    u8 *r27;
-    u8 *r29;
-    u8 *p;
 
     if (M2C_FIELD(arg0, u8 **, 0x2670) == NULL) {
         p = NULL;
