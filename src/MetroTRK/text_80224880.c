@@ -1990,6 +1990,35 @@ s32 fn_80228438(u32 first, u32 last, TRKBufferBody *buffer, u32 *size, s32 read)
     return err;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_80228530(u32 first, u32 last, TRKBufferBody *buffer, u32 *size, s32 read) {
+extern u8 gTRKExceptionStatus_8040C3D0[16];
+TRKExcStatus saved;
+u64 value;
+s32 err;
+if(last>0x21) return 0x701;
+saved=*(TRKExcStatus*)gTRKExceptionStatus_8040C3D0;
+gTRKExceptionStatus_8040C3D0[13]=0;
+((void (*)(s32))fn_8022811C)(fn_80228114() | 0x2000);
+*size=0;
+err=0;
+while(first<=last && err==0) {
+if(read) {
+fn_80229660(&value,first,read);
+err=fn_80226B5C(buffer,value);
+}else{
+fn_80226DA4(buffer,(u8*)&value);
+err=fn_80229660(&value,first,read);
+}
+first++;
+*size+=8;
+}
+if(gTRKExceptionStatus_8040C3D0[13]) { *size=0; err=0x702; }
+*(TRKExcStatus*)gTRKExceptionStatus_8040C3D0=saved;
+return err;
+}
+#pragma use_lmw_stmw reset
+
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
