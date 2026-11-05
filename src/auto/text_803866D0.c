@@ -1,5 +1,7 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+extern s32 lbl_8056E500[];
+extern const f32 lbl_80575908;
 extern u32 lbl_8056D620[6];
 extern f32 lbl_8056FB34, lbl_8056FB38, lbl_8056FB3C, lbl_8056FB40, lbl_8056FB44, lbl_8056FB48, lbl_8056FB4C, lbl_8056FB50, lbl_8056FB58, lbl_8056FB5C;
 extern s32 lbl_8056FB54;
@@ -828,6 +830,36 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     }
     return lbl_8056D908;
 }
+
+#pragma use_lmw_stmw on
+void fn_8038C190(void *arg0, void *arg1, s32 arg2, u32 arg3) {
+M2C_UNK fn_80393AFC(s32);
+s32 fn_80389E04(s32,s32,const u8*,void*);
+M2C_UNK fn_8038BE18(s32,s32,s32,s32);
+s32 id, offset;
+u32 i, n;
+void *entry;
+if(M2C_FIELD(arg1,s32*,0)!=0) {
+fn_80393AFC((s32)arg0);
+i=0;lbl_8056D620[4]=0;offset=0;
+while(i<M2C_FIELD(arg1,u32*,0)) {
+entry=M2C_FIELD(arg1,u8**,4)+offset;
+n=1;id=-1;
+if(M2C_FIELD(entry,u32*,0)<1) n=M2C_FIELD(entry,u32*,0);
+if(n!=0) id=fn_80389E04((s32)arg0,n,M2C_FIELD(entry,const u8**,4),0);
+if(id!=-1) {
+lbl_8056D620[3]=0;
+while(lbl_8056D620[3]<M2C_FIELD(entry,u32*,8)) {
+fn_8038BE18((s32)arg0,M2C_FIELD(entry,s32*,12)+lbl_8056D620[3]*12,arg2,id);
+lbl_8056D620[4]++;lbl_8056D620[3]++;
+}
+} else lbl_8056D620[4]+=M2C_FIELD(entry,u32*,8);
+offset+=16;i++;
+}
+}
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 void fn_8038C2A4(void) {
@@ -11200,7 +11232,7 @@ end:
 }
 
 #pragma use_lmw_stmw on
-s32 fn_803AE6B4(s32 arg0,s32 buffer,u8 *arg2) {
+s32 fn_803AE6B4(s32 arg0,s32 arg1,u8 *arg2) {
 s32 fn_803AE4B4(void *,void *);
 s32 fn_803AEB8C(void *,s32);
 void fn_803AEBE8(void *,u8 *,u32,s32);
@@ -11208,11 +11240,10 @@ s32 fn_803AECAC(void *);
 f32 fn_803AED40(void *);
 M2C_UNK fn_803AEDE8(void *);
 extern u8 *lbl_8056FC10;
-u8 *arg1=(u8 *)buffer;
 f32 f;
 s32 type;
 s32 len;
-u8 *out;
+s32 out;
 u8 *p;
 switch((s32)(M2C_FIELD(arg2,u32 *,8)&0x7FFFFFFF)) {
 case 0:
@@ -11234,8 +11265,8 @@ break;
 }
 len=fn_803AEB8C((void *)arg0,(s32)arg2);
 out=arg1+1;
-*arg1=((len-1)<<2)|(type|0x80);
-fn_803AEBE8((void *)arg0,out,(u32)arg2,len);
+*(u8 *)arg1=((len-1)<<2)|(type|0x80);
+fn_803AEBE8((void *)arg0,(u8 *)out,(u32)arg2,len);
 out+=len;
 return out-arg1;
 }
