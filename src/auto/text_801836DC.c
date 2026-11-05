@@ -9186,7 +9186,7 @@ void fn_801AF714(s32 arg0, s32 arg1) {
 }
 
 void fn_801AF71C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801AF258(s32, s32);
+    void fn_801AF258(s32, s32);
     fn_801AF258(arg0 - 0x34, arg1);
 }
 
