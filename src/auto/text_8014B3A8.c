@@ -253,6 +253,59 @@ update:
     }
 }
 
+M2C_UNK fn_8014B6A0(void *arg0) {
+    M2C_UNK fn_8000FC28();
+    M2C_UNK fn_8000FCF8();
+    s32 fn_80164D80(void *);
+    M2C_UNK fn_80164E5C(void *);
+    M2C_UNK fn_8015CD40(void *);
+    M2C_UNK fn_801684B0(void *);
+    M2C_UNK fn_800B6C78(void *);
+    s32 i;
+    s32 off;
+    void *obj;
+    void *p;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
+        goto update;
+    }
+    return;
+update:
+    fn_8000FC28();
+    fn_8000FCF8();
+    if (M2C_FIELD(arg0, u32 *, 0x188) & 1) {
+        if (M2C_FIELD(arg0, u32 *, 0x188) & 2) {
+            for (i = 0, off = 0; i < M2C_FIELD(arg0, s32 *, 0x64); off += 4, i++) {
+                obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x60) + off);
+                if (obj != NULL) {
+                    if (fn_80164D80(obj) != 0) {
+                        obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x60) + off);
+                        M2C_FIELD(obj, u32 *, 0xF0) &= ~0x8000;
+                    } else {
+                        for (p = M2C_FIELD(obj, void **, 0x1DC); p != NULL; p = M2C_FIELD(p, void **, 0x14)) {
+                            fn_8015CD40(p);
+                        }
+                        for (p = M2C_FIELD(obj, void **, 0x1D4); p != NULL; p = M2C_FIELD(p, void **, 0xA0)) {
+                            fn_801684B0(p);
+                        }
+                    }
+                }
+            }
+            fn_800B6C78((u8 *) arg0 + 0x78);
+        } else {
+            for (i = 0, off = 0; i < M2C_FIELD(arg0, s32 *, 0x64); off += 4, i++) {
+                obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x60) + off);
+                if (obj != NULL) {
+                    fn_80164E5C(obj);
+                }
+            }
+        }
+    }
+}
+
 #pragma auto_inline reset
 
 #pragma dont_inline on
@@ -664,7 +717,7 @@ s32 fn_8014D488(void *arg0, s32 arg1) {
 }
 
 s32 fn_8014D518(void *arg0, s32 arg1) {
-    M2C_UNK fn_8014B810(void *, s32, s32, s32);
+    s32 fn_8014B810(void *, s32, s32, s32);
     void fn_8014D564(void *);
 
     fn_8014B810(arg0, 0x10, arg1, 0);
@@ -1306,11 +1359,7 @@ void fn_80151718(void *arg0) {
     fn_80151944(arg0);
     mgr = lbl_8056FFBC;
     if (M2C_FIELD(mgr, s32 *, 0x90) == 0) {
-        void *obj = M2C_FIELD(getScene88(lbl_8056FF88), void **, 0x8C);
-        BOOL busy = isMgrBusy(mgr);
-        if (!busy) {
-            M2C_FIELD(obj, u32 *, 4) &= ~0x10;
-        }
+        clearIdleFlag(mgr, lbl_8056FF88);
     }
     fn_801666F4();
     fn_801A1818(3, 0, 1, -1, lbl_80572F68);
