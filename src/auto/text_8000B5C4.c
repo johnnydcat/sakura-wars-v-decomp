@@ -19852,6 +19852,10 @@ void fn_80054184(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x58) = lbl_80571548;
 }
 
+static inline f32 Step80054214(f32 from, f32 to, f32 t) {
+    return (to - from) * t;
+}
+
 void fn_80054214(void *arg0, s32 arg1, f32 farg0) {
     f32 t;
     s32 i;
