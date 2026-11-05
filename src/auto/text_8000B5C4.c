@@ -3961,7 +3961,7 @@ void fn_800117D0(s32 arg0, s32 arg1) {
             if (fn_800160B0() != -2) {
                 continue;
             }
-            break;
+            return;
         }
         fn_8000ED4C(lbl_803B4130 + 0x16);
         break;
