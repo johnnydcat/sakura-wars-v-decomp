@@ -13622,14 +13622,17 @@ extern "C" void fn_80035AAC(void *arg0) {
     void *manager;
     s32 type,index;
     type=M2C_FIELD(M2C_FIELD(arg0,void **,0x28),s32 *,0x2C);
-    switch(type) {
-    case 5:
+    if(type==5) goto type5;
+    if(type==7) goto type7;
+    if(type==6) goto type6;
+    goto done;
+type5:
         if(M2C_FIELD(lbl_805709A0,void **,0x24)==M2C_FIELD(arg0,void **,0x6C))
             M2C_FIELD(lbl_805709A0,void **,0x24)=0;
         if(M2C_FIELD(arg0,u32 *,0)&4) ((Obj *)M2C_FIELD(arg0,void **,0x6C))->destroy();
         M2C_FIELD(arg0,void **,0x6C)=0;
-    break;
-    case 7:
+    goto done;
+type7:
         index=M2C_FIELD(arg0,s32 *,0x58);
         if(index>=0) {
             manager=(void *)lbl_805709A0;
@@ -13640,13 +13643,13 @@ extern "C" void fn_80035AAC(void *arg0) {
         }
         if(M2C_FIELD(arg0,u32 *,0)&4) ((Obj *)M2C_FIELD(arg0,void **,0x6C))->destroy();
         M2C_FIELD(arg0,void **,0x6C)=0;
-    break;
-    case 6:
+    goto done;
+type6:
         if(M2C_FIELD(lbl_805709A0,void **,0x28)==M2C_FIELD(arg0,void **,0x6C))
             M2C_FIELD(lbl_805709A0,void **,0x28)=0;
         if(M2C_FIELD(arg0,u32 *,0)&4) ((Obj *)M2C_FIELD(arg0,void **,0x6C))->destroy();
         M2C_FIELD(arg0,void **,0x6C)=0;
-    }
+done:
     M2C_FIELD(arg0,u32 *,0)&=~4;
 #pragma cplusplus off
 }
