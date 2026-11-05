@@ -10053,7 +10053,7 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
 }
 
 void fn_8010ED2C(s32 arg0) {
-    M2C_UNK fn_8010E7F8(s32);
+    M2C_UNK fn_8010E7F8();
     fn_8010E7F8(arg0 - 0x14);
 }
 
