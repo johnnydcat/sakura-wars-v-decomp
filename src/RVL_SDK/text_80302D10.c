@@ -1664,11 +1664,12 @@ void fn_80309A80(s32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
+    s32 i = 0;
 
     if (arg0 == 0) {
         if (lbl_80570538 != 0) {
-            if (fn_803473A0(work->file, 0x80, 0, fn_80309980, work->block) != 0) {
-                if (fn_803473A0(work->file, 0, 0, fn_803098E0, work->block) != 0) {
+            if (fn_803473A0(&work[i], 0x80, 0, fn_80309980, work->block) != 0) {
+                if (fn_803473A0(&work[i], 0, 0, fn_803098E0, work->block) != 0) {
                     cb = lbl_80570540[0];
                     if (cb != NULL) {
                         cb(2, 0);
@@ -1677,8 +1678,8 @@ void fn_80309A80(s32 arg0) {
             }
         } else {
             lbl_8057053C = 0;
-            work->bufs[0].index = 1;
-            if (fn_80347320(work->file, &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
+            work[i].bufs[i].index = 1;
+            if (fn_80347320(&work[i], &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
                 cb = lbl_80570540[0];
                 if (cb != NULL) {
                     cb(2, 0);
@@ -2707,6 +2708,32 @@ s32 fn_8030F420(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 other
     return IOS_IoctlAsync(__fsFd_8056F7A8, 3, (M2C_UNK)buf, 0x4C, 0, 0, _isfsFuncCb, buf);
 }
 
+s32 fn_8030F930(const char *src,s32 a,s32 b,s32 c,s32 d,s32 e,s32 f,s32 cb,s32 arg){
+extern s32 hId_805705BC;
+extern s32 __fsFd_8056F7A8;
+extern M2C_UNK _isfsFuncCb[];
+u32 strnlen(const char *,u32);
+void *iosAllocAligned(s32,s32,s32);
+s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
+void *memcpy(void*,const void*,u32);
+u32 len;
+u8 *buf;
+if(!src || __fsFd_8056F7A8<0 || (len=strnlen(src,0x40))==0x40 || !a || !b || !c || !d || !e || !f) return -101;
+buf=iosAllocAligned(hId_805705BC,0x140,0x20);
+if(!buf) return -118;
+M2C_FIELD(buf,s32*,0x10C)=a;
+M2C_FIELD(buf,s32*,0x110)=b;
+M2C_FIELD(buf,s32*,0x114)=c;
+M2C_FIELD(buf,s32*,0x118)=d;
+M2C_FIELD(buf,s32*,0x11C)=e;
+M2C_FIELD(buf,s32*,0x120)=f;
+M2C_FIELD(buf,s32*,0x100)=cb;
+M2C_FIELD(buf,s32*,0x104)=arg;
+M2C_FIELD(buf,s32*,0x108)=3;
+memcpy(buf,src,len+1);
+return IOS_IoctlAsync(__fsFd_8056F7A8,6,(M2C_UNK)buf,0x40,((u32)(buf+0x5F))&~31U,0x4C,_isfsFuncCb,buf);
+}
+
 s32 fn_8030FA70(const char *fname)
 {
     extern s32 hId_805705BC;
@@ -3330,6 +3357,18 @@ void fn_803125F0(void) {
     *(volatile u32 *) 0xCC008000 = 0x1008;
     *(volatile u32 *) 0xCC008000 = (tex << 4) | cols | (nrm << 2);
     M2C_FIELD(gx, u16 *, 2) = 1;
+}
+
+void fn_803126A0(void) {
+extern void *__GXData;
+extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
+u32 lo,hi; s32 n;
+void *gx=__GXData;
+if(M2C_FIELD(gx,u16*,4)!=0){
+lo=M2C_FIELD(gx,u32*,0x14); hi=M2C_FIELD(gx,u32*,0x18);
+n=1; if(((M2C_FIELD(gx,u32*,0x1C)>>9)&1)==1)n=3;
+M2C_FIELD(gx,u16*,6)=((lo>>0)&1)+((lo>>1)&1)+((lo>>2)&1)+((lo>>3)&1)+((lo>>4)&1)+((lo>>5)&1)+((lo>>6)&1)+((lo>>7)&1)+((lo>>8)&1)+lbl_8056F7C8[(lo>>9)&3]+lbl_8056F7C8[(lo>>11)&3]*n+lbl_8056F7C0[(lo>>13)&3]+lbl_8056F7C0[(lo>>15)&3]+lbl_8056F7C4[(hi>>0)&3]+lbl_8056F7C4[(hi>>2)&3]+lbl_8056F7C4[(hi>>4)&3]+lbl_8056F7C4[(hi>>6)&3]+lbl_8056F7C4[(hi>>8)&3]+lbl_8056F7C4[(hi>>10)&3]+lbl_8056F7C4[(hi>>12)&3]+lbl_8056F7C4[(hi>>14)&3];
+}
 }
 
 void fn_803127D0(void) {
@@ -4871,6 +4910,7 @@ void fn_80316630(s32 arg0) {
 void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
 extern void *__GXData;
 u32 reg;
+volatile u32 * __restrict fifo=(volatile u32*)0xCC008000;
 if(arg0){
 u32 i;
 for(i=0;i<5;i++){
@@ -4878,16 +4918,16 @@ reg=0;
 reg=__rlwimi(reg,arg2[i*2],0,20,31);
 reg=__rlwimi(reg,arg2[i*2+1],12,8,19);
 reg=__rlwimi(reg,0xe9+i,24,0,7);
-*(volatile u8*)0xCC008000=0x61;
-*(volatile u32*)0xCC008000=reg;
+*(volatile u8*)fifo=0x61;
+*fifo=reg;
 }
 }
 reg=0;
 reg=__rlwimi(reg,arg1+0x156,0,22,31);
 reg=__rlwimi(reg,arg0,10,21,21);
 reg=__rlwimi(reg,0xE8,24,0,7);
-*(volatile u8*)0xCC008000=0x61;
-*(volatile u32*)0xCC008000=reg;
+*(volatile u8*)fifo=0x61;
+*fifo=reg;
 M2C_FIELD(__GXData,u16*,2)=0;
 }
 
