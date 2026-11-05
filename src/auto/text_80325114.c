@@ -1,7 +1,7 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
 #pragma cplusplus on
-struct Type80326 { Type80326 *parent; };
+struct Type80326 { Type80326 *parent; u32 info[2]; };
 extern Type80326 lbl_804E73D0;
 struct Tree80326 {
  virtual void s0();
@@ -471,12 +471,12 @@ void fn_80325CD0(u64 *arg0, void *arg1, s32 *arg2) {
     fn_80313C20(6, 0);
     fn_803139F0(0xB0, 0, 5);
     temp_f1 = M2C_FIELD(arg0, f32 *, 0);
+    temp_f3 = temp_f1 + M2C_FIELD(arg1, f32 *, 0);
     *(volatile f32 *)0xCC008000 = temp_f1;
     temp_f2 = M2C_FIELD(arg0, f32 *, 4);
-    temp_f3 = temp_f1 + M2C_FIELD(arg1, f32 *, 0);
     *(volatile f32 *)0xCC008000 = temp_f2;
-    *(volatile f32 *)0xCC008000 = temp_f3;
     temp_f0 = temp_f2 + M2C_FIELD(arg1, f32 *, 4);
+    *(volatile f32 *)0xCC008000 = temp_f3;
     *(volatile f32 *)0xCC008000 = temp_f2;
     *(volatile f32 *)0xCC008000 = temp_f3;
     *(volatile f32 *)0xCC008000 = temp_f0;
@@ -637,6 +637,16 @@ void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
     }
     return NULL;
 }
+
+#pragma cplusplus on
+extern "C" void fn_803263C0(void *arg0,s32 arg1) {
+ SetTree80326(arg0,arg1);
+ for(void *it=M2C_FIELD(arg0,void**,0x14);it!=(u8*)arg0+0x14;it=*(void**)it) {
+ fn_803263C0((u8*)it-4,arg1);
+ }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus off
 void fn_80326560(struct { u8 *vtbl; s32 unk4; void *next; void *prev; s32 unk10; s32 unk14; f32 unk18; f32 unk1C; u8 unk20; } *arg0) {
     extern const f32 lbl_803D8440[];
@@ -839,6 +849,27 @@ extern "C" void fn_80326C40(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_80326CB0(void *arg0, s32 value) {
+ u8 *obj = M2C_FIELD(arg0, u8 **, 0x10);
+ u8 *a, *b, *c;
+ u8 *end1=obj+0x14, *end2, *end3;
+ SetTree80326(obj,value);
+ for (a=M2C_FIELD(obj,u8 **,0x14); a!=end1; a=*(u8 **)a) {
+  obj=a-4;
+  end2=obj+0x14;
+  SetTree80326(obj,value);
+  for (b=M2C_FIELD(obj,u8 **,0x14); b!=end2; b=*(u8 **)b) {
+   obj=b-4;
+   end3=obj+0x14;
+   SetTree80326(obj,value);
+   for(c=M2C_FIELD(obj,u8 **,0x14); c!=end3; c=*(u8 **)c)
+    fn_803263C0(c-4,value);
+  }
+ }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 #pragma fp_contract off
 extern "C" void fn_80327060(f32 *out, const Transform32 *in) {
 f32 fn_8032F250(f32);
@@ -981,6 +1012,50 @@ void fn_80328FA0(void *arg0, u8 arg1, const s32 *arg2) {
     dst[6] = arg2[6];
     dst[7] = arg2[7];
     fn_80315140(dst, 0);
+}
+
+void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
+    u32 v;
+    u8 *p;
+    s16 c;
+    u8 b;
+
+    if (arg1 - 0x10 > 0xF) {
+        if (arg1 - 4 > 0xB) {
+            if (arg1 <= 3) {
+                if (((M2C_FIELD(arg0, u32 *, 0x50) >> 7) & 1) >= 1) {
+                    v = M2C_FIELD(arg0, u32 *, 0x4C);
+                    p = ((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14 + (M2C_FIELD(arg0, u8 **, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)));
+                    c = arg2 < 0 ? 0 : arg2;
+                    b = c > 0xFF ? 0xFF : c;
+                    switch (arg1 & 3) {
+                    case 0: p[0] = b; return;
+                    case 1: p[1] = b; return;
+                    case 2: p[2] = b; return;
+                    case 3: p[3] = b; return;
+                    }
+                }
+            }
+        } else {
+            u32 idx = (arg1 - 4) >> 2;
+            switch ((arg1 - 4) & 3) {
+            case 0: M2C_FIELD((u8 *)arg0 + idx * 8, s16 *, 0x24) = arg2; return;
+            case 1: M2C_FIELD((u8 *)arg0 + idx * 8, s16 *, 0x26) = arg2; return;
+            case 2: M2C_FIELD((u8 *)arg0 + idx * 8, s16 *, 0x28) = arg2; return;
+            case 3: M2C_FIELD((u8 *)arg0 + idx * 8, s16 *, 0x2A) = arg2; return;
+            }
+        }
+    } else {
+        u32 idx = (arg1 - 0x10) >> 2;
+        c = arg2 < 0 ? 0 : arg2;
+        b = c > 0xFF ? 0xFF : c;
+        switch ((arg1 - 0x10) & 3) {
+        case 0: M2C_FIELD((u8 *)arg0 + idx * 4, u8 *, 0x3C) = b; return;
+        case 1: M2C_FIELD((u8 *)arg0 + idx * 4, u8 *, 0x3D) = b; return;
+        case 2: M2C_FIELD((u8 *)arg0 + idx * 4, u8 *, 0x3E) = b; return;
+        case 3: M2C_FIELD((u8 *)arg0 + idx * 4, u8 *, 0x3F) = b; return;
+        }
+    }
 }
 
 #pragma cplusplus on
