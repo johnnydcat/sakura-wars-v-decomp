@@ -1187,7 +1187,7 @@ s32 fn_80298140(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 s32 fn_80298250(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
- extern f32 lbl_80575010;
+ extern const f32 lbl_80575010;
  void *p=(void*)fn_80298140(arg0,arg2,arg3,arg4);
  u8 type;
  if(!p) return 0;
