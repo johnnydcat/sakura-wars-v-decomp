@@ -22868,8 +22868,8 @@ void fn_80143FE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_80144038(void *arg0) {
-    s32 count = M2C_FIELD(arg0, s32 *, 0x48);
     s32 i;
+    s32 count = M2C_FIELD(arg0, s32 *, 0x48);
     u8 *p = M2C_FIELD(arg0, u8 **, 0x4C);
     for (i = 0; i < count; i++, p += 0x10) {
         M2C_FIELD(p, u32 *, 4) &= 0xFFFFF;
