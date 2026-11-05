@@ -17044,14 +17044,16 @@ s32 fn_80285CB4(void *arg0, s32 arg1, s32 *arg2) {
  if(result==NULL) return 0;
  value=fn_802824F0((u8*)result+1,fn_80282748(1,2));
  if(M2C_FIELD(arg0,s32 *,0x10)==0xC8) value=((value>>4)&15)+0x40;
- if(value==0x41) out=1;
- else if(value==0x42) out=3;
- else if(value==0x43) out=4;
- else if(value==0x47) out=5;
- else if(value==0x48) out=6;
- else if(value==0x49) out=7;
- else if(value==0x4A) out=8;
- else out=0;
+ switch(value) {
+ case 0x41: out=1; break;
+ case 0x42: out=3; break;
+ case 0x43: out=4; break;
+ case 0x47: out=5; break;
+ case 0x48: out=6; break;
+ case 0x49: out=7; break;
+ case 0x4A: out=8; break;
+ default: out=0; break;
+ }
  *arg2=out; return 1;
 }
 
