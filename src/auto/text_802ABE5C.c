@@ -338,6 +338,7 @@ OSRestoreInterrupts(irq);return NULL;
 }
 
 #pragma cplusplus on
+#pragma dont_inline on
 s32 fn_802AC360(void *arg0) {
     VJob *temp_r3;
 
@@ -352,6 +353,7 @@ s32 fn_802AC360(void *arg0) {
     fn_803545C0((u8 *) arg0 + 0x34);
     return (s32) temp_r3;
 }
+#pragma dont_inline reset
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_802B1890(void *, void **);
@@ -1223,6 +1225,7 @@ if(M2C_FIELD(arg2,void(**)(void*,s32,s32),0x94)) M2C_FIELD(arg2,void(**)(void*,s
 void fn_802AEEA0(void *arg0, u32 arg1, u32 arg2) {
     s32 fn_80295060(void *, u32, u32);
     M2C_UNK fn_8035D820(void *, s32);
+    u32 hi;
     s32 i;
     s32 found;
     void *p;
@@ -1233,11 +1236,12 @@ void fn_802AEEA0(void *arg0, u32 arg1, u32 arg2) {
     M2C_UNK (*callback)(void *, s32, s32);
     s32 flag;
 
+    hi = arg2;
     found = 0;
     p = arg0;
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x8C); i++) {
         if (M2C_FIELD(p, void **, 0xC) != 0) {
-            if (fn_80295060(M2C_FIELD(p, void **, 0xC), arg1, arg2) != 0) {
+            if (fn_80295060(M2C_FIELD(p, void **, 0xC), arg1, hi) != 0) {
                 found = 1;
                 break;
             }
@@ -1440,45 +1444,50 @@ void fn_802AF4C0(void *arg0) {
     OSRestoreInterrupts(level);
 }
 
-void fn_802AF530(void *arg0, void *arg1) {
+void fn_802AF530(void *self, void *other) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_802B1930(void *, void **, void *);
     void *it1;
     void *it2;
-    void *p;
-    void *q;
-    void *obj;
-    void *node;
+    u8 *p;
+    u8 *q;
+    u8 *obj;
+    u8 *arg0 = self;
+    u8 *arg1 = other;
     s32 inner;
     s32 outer;
+    u8 *node;
 
     outer = OSDisableInterrupts();
     inner = OSDisableInterrupts();
-    node = (u8 *) arg1 + 0xFC;
+    node = arg1 + 0xFC;
     fn_802B1960((s32) arg0 + 4, (s32) node);
-    it1 = (u8 *) arg0 + 0x14;
-    fn_802B1930((u8 *) arg0 + 0x10, &it1, node);
+    it1 = arg0 + 0x14;
+    fn_802B1930(arg0 + 0x10, &it1, node);
     OSRestoreInterrupts(inner);
     inner = OSDisableInterrupts();
     fn_802B1960((s32) arg0 + 0x10, (s32) node);
-    for (p = (u8 *) arg0 + 8; p != M2C_FIELD(arg0, void **, 8); p = q) {
-        q = M2C_FIELD(p, void **, 4);
+    p = arg0 + 8;
+    while (p != M2C_FIELD(arg0, u8 **, 8)) {
+        q = M2C_FIELD(p, u8 **, 4);
         if (M2C_FIELD(q, s32 *, -0x54) <= M2C_FIELD(arg1, s32 *, 0xA8)) {
             break;
         }
+        p = q;
     }
     it2 = p;
-    fn_802B1930((u8 *) arg0 + 4, &it2, node);
+    fn_802B1930(arg0 + 4, &it2, node);
     OSRestoreInterrupts(inner);
-    for (; node != (u8 *) arg0 + 8; node = M2C_FIELD(node, void **, 0)) {
-        obj = (u8 *) node - 0xFC;
+    while (node != arg0 + 8) {
+        obj = node - 0xFC;
         if (M2C_FIELD(node, s32 *, -0x54) <= 1) {
             break;
         }
         if (M2C_FIELD(node, s32 *, -0x54) != 0xFF) {
             fn_802AD9D0(obj);
         }
+        node = M2C_FIELD(node, u8 **, 0);
     }
     OSRestoreInterrupts(outer);
 }
