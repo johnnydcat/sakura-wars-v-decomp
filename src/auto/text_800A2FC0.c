@@ -6760,7 +6760,8 @@ M2C_UNK fn_800C6094(void *arg0) {
     void *entry;
     void *table;
     s32 id;
-    s32 idx = ((UnkC6094 *)arg0)->index;
+    s32 flags;
+    s32 idx = M2C_FIELD(arg0, s32 *, 0x4C);
     if (idx < 0) entry = NULL;
     else {
         table = M2C_FIELD(arg0, void **, 0x14);
@@ -6770,10 +6771,11 @@ M2C_UNK fn_800C6094(void *arg0) {
     if (entry) id = M2C_FIELD(M2C_FIELD(entry, void **, 0x14), s32 *, 0x10);
     else id = -1;
     fn_80379D08((const char *)lbl_803B9A80 + 0xA0, id);
-    idx = ((UnkC6094 *)arg0)->index;
-    ((UnkC6094 *)arg0)->state = 0;
-    ((UnkC6094 *)arg0)->timer = lbl_80571F78;
-    ((UnkC6094 *)arg0)->flags |= 4;
+    idx = M2C_FIELD(arg0, s32 *, 0x4C);
+    flags = M2C_FIELD(arg0, s32 *, 4);
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, f32 *, 0x60) = lbl_80571F78;
+    M2C_FIELD(arg0, s32 *, 4) = flags | 4;
     if (idx >= 0)
         fn_800C3A38(M2C_FIELD(arg0, s32 *, 0x7C), M2C_FIELD(arg0, void **, 0x14), idx);
 }
@@ -7952,9 +7954,7 @@ void fn_800D28EC(void *arg0) {
     case 2:
         if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x468), u32 *, 4) & 0x80000000)) {
             M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
-            M2C_FIELD(arg0, s32 *, 0x38) = lbl_803ED0F0[1];
-            M2C_FIELD(arg0, s32 *, 0x34) = lbl_803ED0F0[0];
-            M2C_FIELD(arg0, s32 *, 0x3C) = lbl_803ED0F0[2];
+            M2C_FIELD(arg0, Vec12 *, 0x34) = *(Vec12 *)lbl_803ED0F0;
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         }
         break;
