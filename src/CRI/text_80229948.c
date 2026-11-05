@@ -1623,7 +1623,7 @@ void fn_8022E7F8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void **arg4) {
     s32 total;
 
     fn_802371DC();
-    blocks = CriBlockCount(arg3);
+    blocks = (s64) arg3 >> 11;
     M2C_FIELD(arg0, s8 *, 0x1) = 1;
     M2C_FIELD(arg0, s8 *, 0x2) = 0;
     M2C_FIELD(arg0, void **, 0x4) = arg4;
@@ -2602,10 +2602,11 @@ s32 fn_80231A30(void *arg0) {
     return var_r31;
 }
 
+#pragma global_optimizer off
 void fn_80231A88(void *arg0,s32 arg1) {
     s32 fn_80237FF8(s32);
     extern const u8 lbl_803CB488[];
-    s32 position,start,length,current;
+    s32 start,position,length,current;
     void *obj;
     if(!arg0) {
         fn_80237FF8((s32)(lbl_803CB488+0x594));
@@ -2614,7 +2615,7 @@ void fn_80231A88(void *arg0,s32 arg1) {
     obj=M2C_FIELD(arg0,void **,0x14);
     if(!obj) current=0;
     else current=M2C_FIELD(M2C_FIELD(obj,void **,0),s32 (**)(void *,s32),0x24)(obj,1);
-    if(M2C_FIELD(arg0,u8 *,2)!=4 && M2C_FIELD(arg0,u8 *,0x6C)==1 && arg1==0) {
+    if((s32)M2C_FIELD(arg0,u8 *,2)!=4 && (s32)M2C_FIELD(arg0,u8 *,0x6C)==1 && arg1==0) {
         position=current+fn_8022E5D8(M2C_FIELD(arg0,void **,4));
         start=((fn_8022E674(M2C_FIELD(arg0,void **,4))+2047)/2048)<<11;
         length=(((fn_8022E698(M2C_FIELD(arg0,void **,4))+2047)/2048)<<11)-start;
@@ -2623,7 +2624,7 @@ void fn_80231A88(void *arg0,s32 arg1) {
     }
     M2C_FIELD(arg0,u8 *,0x6C)=arg1;
 }
-
+#pragma global_optimizer reset
 M2C_UNK fn_80231B9C(s32 arg0, s32 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -15301,9 +15302,9 @@ M2C_UNK fn_80280070(void *, s32, s32, s32, s32, s32 *);
 s32 fn_80286470(s32, s32, s32, s32);
 extern u8 lbl_80477270[804];
 u8 *g;
-s32 temp_r11;
-s32 temp_r10;
 s32 temp_r9;
+s32 temp_r10;
+s32 temp_r11;
 g = lbl_80477270;
 temp_r9 = M2C_FIELD(arg0, s32 *, 0xA58);
 if (temp_r9 == 0) {
@@ -20035,7 +20036,8 @@ else {
 found=0; i=0;
 entry=M2C_FIELD(arg0,u8 **,4)+0x180;
 do {
-if(fn_80282404(entry+0x18,fn_80282748(0x18,0x19))==(u32)arg1) {found=entry; break;}
+value=fn_80282404(entry+0x18,fn_80282748(0x18,0x19));
+if((u32)value==(u32)arg1) {found=entry; break;}
 i++; entry+=0x40;
 } while(i<0x1A);
 }
@@ -20046,8 +20048,6 @@ if(value>0x3F) *arg2=-1;
 return 1;
 #pragma use_lmw_stmw reset
 }
-
-#pragma use_lmw_stmw on
 s32 fn_80284844(void *arg0, s32 arg1, s32 *arg2) {
 s32 i;
 u8 *entry;
