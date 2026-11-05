@@ -7404,3 +7404,4 @@ void *fn_8035DB40(void) {
     return NULL;
 }
 extern char lbl_80435558[17];
+extern u8 lbl_804E8080[128];
