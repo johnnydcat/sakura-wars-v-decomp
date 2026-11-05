@@ -4614,19 +4614,20 @@ M2C_UNK fn_8039722C(s32 arg0, s32 arg1, void *obj, f32 time) {
     void fn_8039ADDC(s32 *, const f32 *);
     void fn_8039AE10(f32 *, const u32 *);
     void fn_8039EBFC();
-    f64 fn_80224580(f64, f64);
+    f64 fn_80224580(f32, f32);
     s32 frame;
     u32 duration;
     f32 length;
-    f32 *out=(f32*)arg0;
-    u32 *flags=(u32*)arg1;
     u8 *base;
     u32 *baseFlags, *masks;
     u8 *track;
     s32 count, channel;
-    u32 mask, index;
     f32 *dst;
-    void *a, *b;
+    u32 mask;
+    u32 *flags=(u32*)arg1;
+    f32 *out=(f32*)arg0;
+    u32 index;
+    void *b, *a;
     fn_8039ADDC(&frame,&time);
     b=M2C_FIELD(obj,void**,0x1C);
     a=M2C_FIELD(obj,void**,0x14);
@@ -11858,6 +11859,7 @@ void fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
 void fn_803A7E60(void *arg0, u32 *arg1) {
  u32 v3, v2, v1;
+ u32 defaultCmd=0x9000;
  u32 *swap1=&v1;
  u32 *swap2=&v2;
  s32 again;
@@ -11867,7 +11869,7 @@ void fn_803A7E60(void *arg0, u32 *arg1) {
  u32 size2=M2C_FIELD(arg0,u32*,0x1D4);
  do {
   u32 *p=arg1+index;
-  u32 cmd=0x9000;
+  u32 cmd=defaultCmd;
   u32 kind;
   s32 valid;
   if(p) {v1=p[3]; cmd=__lwbrx(swap1,0);}
@@ -12298,6 +12300,9 @@ s32 fn_803AA360(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) {
     return 1;
 }
 
+#pragma push
+#pragma scheduling on
+#pragma global_optimizer on
 s32 fn_803AA400(void *arg0, void *arg1) {
 #pragma dont_inline on
 s32 fn_803A9C20(s32,s32,s32,const u8*,s32);
@@ -12349,6 +12354,7 @@ if(!fn_803A9B84((s32)arg0,(s32)buffer,(s32)state,entry)) return 0;
 }
 return fn_803A9C20((s32)arg0,(s32)buffer,(s32)state,M2C_FIELD(arg1,const u8**,16),M2C_FIELD(arg1,s32*,12)) != 0;
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
