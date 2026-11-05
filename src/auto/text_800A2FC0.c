@@ -3853,7 +3853,11 @@ blue=arg0&255;
 f=fn_8039DFA8(angle);
 delta=fn_80381560((arg1&255)-blue);
 b=blue+fn_80381544(delta*f);
-return (((g<<8)&0xFF00)&~0xFF)|(b&255)|((((r<<16)&0xFF0000)&~0xFF000000)|(a<<24));
+g=(g&255)<<8;
+g=(g&~255)|(b&255);
+r=(r&255)<<16;
+r=(r&0xFFFFFF)|(a<<24);
+return g|r;
 }
 
 #pragma cplusplus on
@@ -17117,7 +17121,6 @@ void *fn_800EE378(void *arg0) {
     M2C_UNK fn_800EF33C();
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
     void fn_800E3FA8(void *);
-    void fn_800B9988();
     extern u8 lbl_803F7948[];
 
     fn_800EF33C(arg0);
