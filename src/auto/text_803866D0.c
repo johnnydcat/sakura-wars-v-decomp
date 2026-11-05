@@ -4985,9 +4985,9 @@ f32 fn_8039AE80(u32 arg0) {
 #pragma cplusplus on
 void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
-    u32 base=(u32)((u64)(u32)arg0+offset);
-    u32 displacement;
-    u32 index=0;
+    u32 base=(u64)(u32)arg0+offset;
+    s32 displacement;
+    s32 index=0;
     while(size>0 && p) {
         u32 b=*p++;
         u32 type=b&0xC0;
@@ -9267,7 +9267,7 @@ M2C_FIELD(arg0,s32*,0x20)=0;
 if(M2C_FIELD(arg0,s32*,8)>0) {
 switch(fn_803A504C(arg0,arg1,arg2,arg3)) {
 case 1:
-if((arg2&0xA000)==0xA000) return fn_803A4FF4(arg0);
+if((u32)(arg2&0xA000)==0xA000U) return fn_803A4FF4(arg0);
 return 1;
 case 2:
 if(M2C_FIELD(arg0,s32*,0x10)>=3) fn_803A4AE8(arg0);
@@ -9278,7 +9278,7 @@ default:return 0;
 }
 }
 if(!fn_803A4F18(arg0,arg1,arg2,arg3)) return 0;
-if((arg2&0xA000)==0xA000) return fn_803A4FF4(arg0);
+if((u32)(arg2&0xA000)==0xA000U) return fn_803A4FF4(arg0);
 if(M2C_FIELD(arg0,s32*,0x10)>=0xFFFF && !fn_803A4BB0(arg0)) return 0;
 return 1;
 }
