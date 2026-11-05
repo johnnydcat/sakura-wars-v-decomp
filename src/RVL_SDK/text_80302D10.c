@@ -954,6 +954,29 @@ void fn_80308E30(s32 arg0) {
     lbl_805704E4 = arg0;
 }
 
+s32 __DVDGetCoverStatus(void) {
+    M2C_UNK fn_8030C400(void (*)(void));
+    s32 fn_8030C3D0(void);
+    s64 __OSGetSystemTime(void);
+    void fn_80308E30(s32);
+    extern s32 lbl_805704E4;
+    extern s64 lbl_80570508;
+    s32 status;
+
+    lbl_805704E4 = 0;
+    fn_8030C400((void (*)(void))fn_80308E30);
+    while (*(volatile s32 *)&lbl_805704E4 == 0) {
+    }
+    if (!(*(volatile s32 *)&lbl_805704E4 & 1)) {
+        return 0;
+    }
+    status = fn_8030C3D0();
+    if (__OSGetSystemTime() - lbl_80570508 < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) {
+        return 0;
+    }
+    return (status & 1) ? 1 : 2;
+}
+
 void fn_80309030(void) {
     extern s32 lbl_805704E8;
     lbl_805704E8 = 1;
@@ -1284,6 +1307,46 @@ void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32)) {
     M2C_FIELD(__ErrorInfo, u32 *, 0xC) = __div2i(OSGetTime(), *(u32 *) 0x800000F8 >> 2);
     lbl_80570540[0] = arg1;
     fn_8030C570(fn_80309D70);
+}
+
+void __DVDShowFatalMessage(void) {
+    typedef struct { u8 r, g, b, a; } Color;
+    void OSFatal(Color, Color, const char *);
+    M2C_UNK OSSetFontEncode(M2C_UNK);
+    u8 SCGetLanguage();
+    s8 fn_80359300();
+    extern const char *lbl_803D7FF0[];
+    extern const char *lbl_803D800C[];
+    extern const char *lbl_8056F770[2];
+    extern const Color lbl_805753D8;
+    Color bg = {0, 0, 0, 0};
+    Color fg = lbl_805753D8;
+    const char **msgs;
+    const char *msg;
+
+    if (SCGetLanguage() == 0) {
+        OSSetFontEncode(1);
+    } else {
+        OSSetFontEncode(0);
+    }
+    switch (fn_80359300()) {
+    default:
+        msgs = lbl_803D7FF0;
+        break;
+    case 2:
+        msgs = lbl_803D800C;
+        break;
+    case 4:
+    case 5:
+        msgs = lbl_8056F770;
+        break;
+    }
+    if (SCGetLanguage() > 6) {
+        msg = msgs[1];
+    } else {
+        msg = msgs[SCGetLanguage()];
+    }
+    OSFatal(fg, bg, msg);
 }
 
 s32 DVDSetAutoFatalMessaging(s32 arg0) {
