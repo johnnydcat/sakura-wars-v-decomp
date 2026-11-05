@@ -44,6 +44,13 @@ typedef struct {
     u8 pad1[0xC];
     void *field2B0;
 } Obj_80178FB4;
+typedef struct {
+    void *vt;
+    u8 pad[0x2BC];
+    void *subVt;
+    u8 pad2[0x1C];
+    void *child;
+} Obj_8017E8B0;
 
 void fn_8017C100(s32 arg0) {
     M2C_UNK fn_8017BDE4(s32);
@@ -1023,6 +1030,60 @@ void fn_8017E810(void *arg0) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8019A2F0(void *, s32);
+extern "C" M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" M2C_UNK fn_80215728(void *, void *, s32, s32);
+extern "C" M2C_UNK fn_80007508();
+extern "C" M2C_UNK lbl_80404750[12];
+extern "C" void *fn_8017E8B0(void *arg0, s32 arg1) {
+    VDtorObj *child;
+    void *obj;
+    s32 count;
+    Inner_80178FB4 *temp;
+
+    if (arg0 != NULL) {
+        child = M2C_FIELD(arg0, VDtorObj **, 0x2E0);
+        M2C_FIELD(arg0, void **, 0) = lbl_80404750;
+        M2C_FIELD(arg0, void **, 0x2C0) = (char *) lbl_80404750 + 0x1C;
+        if (child != NULL) {
+            child->destroy();
+            M2C_FIELD(arg0, void **, 0x2E0) = NULL;
+        }
+        fn_8019A2F0((char *) arg0 + 0x2C0, 0);
+        if (arg0 != NULL) {
+            if (&((Obj_80178FB4 *) arg0)->field2B0 != NULL) {
+                obj = M2C_FIELD(arg0, void **, 0x2B0);
+                if (obj != NULL) {
+                    count = M2C_FIELD(obj, s32 *, 8) - 1;
+                    M2C_FIELD(obj, s32 *, 8) = count;
+                    if (count == 0) {
+                        fn_8037D0E8(obj, 0);
+                    }
+                }
+            }
+            temp = (Inner_80178FB4 *) ((char *) arg0 + 0x29C);
+            if ((temp != NULL) && (&temp->field)) {
+                obj = temp->field;
+                if (obj != NULL) {
+                    count = M2C_FIELD(obj, s32 *, 8) - 1;
+                    M2C_FIELD(obj, s32 *, 8) = count;
+                    if (count == 0) {
+                        fn_8037D0E8(obj, 0);
+                    }
+                }
+            }
+            fn_80215728((char *) arg0 + 0x14, (void *) fn_80007508, 0x14, 0x20);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus reset
 
 void fn_8017E9C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2D4) = 0;
