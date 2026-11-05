@@ -12248,7 +12248,7 @@ void fn_801AB468(void *arg0) {
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_801AB808(void *arg0) {
-    M2C_UNK fn_801AC5E4(void *);
+    void fn_801AC5E4(void *);
     M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
     M2C_UNK fn_800AEDE4(void *, s32);
     M2C_UNK fn_8001A974(s32);
