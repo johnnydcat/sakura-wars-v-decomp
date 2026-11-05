@@ -6531,7 +6531,7 @@ void fn_8019D6C4(void *arg0) {
         c.obj = NULL;
         c.value.i = 1;
         c.type = 0;
-        fn_800A6BDC(2, 6, &c, 0);
+        fn_800A6BDC(2, 6, &c, NULL);
         if (&c.obj != NULL) {
             obj = c.obj;
             if (obj != NULL) {
@@ -6543,7 +6543,7 @@ void fn_8019D6C4(void *arg0) {
         d.obj = NULL;
         d.value.i = 1;
         d.type = 0;
-        fn_800A6BDC(2, 7, &d, 0);
+        fn_800A6BDC(2, 7, &d, NULL);
         if (&d.obj != NULL) {
             obj = d.obj;
             if (obj != NULL) {
@@ -13718,6 +13718,7 @@ void fn_801BBE88(void *arg0) {
     f32 g3, g2, g1, g0;
     s32 i3, i2, i1, i0;
     void *src;
+    f32 y;
 
     state = *fn_801C116C(arg0);
     if ((u32) (state - 1) > 1U) {
@@ -13735,11 +13736,12 @@ void fn_801BBE88(void *arg0) {
         fn_8039EA04(mtx, (u8 *) fn_801C116C(arg0) + 0xA0,
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x240), s32 *, 0x48));
         if (!(M2C_FIELD(arg0, u32 *, 0x54) & 0x400)) {
+            y = M2C_FIELD(fn_801C1198(arg0), f32 *, 0x20);
             rot[1] = 0;
             rot[0] = 0;
             rot[2] = 0;
             rot[3] = 0;
-            *(f32 *) &rot[1] = M2C_FIELD(fn_801C1198(arg0), f32 *, 0x20);
+            *(f32 *) &rot[1] = y;
             fn_8039E338(mtx, mtx, rot);
         }
         fn_8039E5C8((u8 *) arg0 + 0xCC, mtx, (u8 *) M2C_FIELD(arg0, void **, 0x240) + 0x18);
