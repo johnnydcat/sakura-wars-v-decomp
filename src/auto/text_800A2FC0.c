@@ -2011,7 +2011,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 i;
     s32 sum = 0;
     for (i = 0; i < M2C_FIELD(p, s32 *, 4); i++) {
-        sum += *(s32 *)(M2C_FIELD(p, u8 **, 0xC) + i * 8);
+        sum = sum + *(s32 *)(M2C_FIELD(p, u8 **, 0xC) + i * 8);
     }
     return sum;
 }
