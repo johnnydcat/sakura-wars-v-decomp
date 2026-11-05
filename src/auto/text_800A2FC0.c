@@ -1163,6 +1163,25 @@ void *fn_800A81E0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_800A824C(void *arg0, s32 arg1) {
+extern u8 lbl_803EC050[];
+extern void *lbl_8056FE40;
+DelObj10 *p;
+if(arg0) {
+p=M2C_FIELD(arg0,DelObj10 **,0x150);
+M2C_FIELD(arg0,void **,0x10)=lbl_803EC050;
+if(p) {delete p;M2C_FIELD(arg0,void **,0x150)=0;}
+p=M2C_FIELD(arg0,DelObj10 **,0x154);
+if(p) {delete p;M2C_FIELD(arg0,void **,0x154)=0;}
+if(lbl_8056FE40) fn_800A80CC(lbl_8056FE40,arg0);
+fn_80017824(arg0,0);
+if(arg1>0) fn_80017884(arg0);
+}
+return arg0;
+}
+#pragma cplusplus reset
+
 #pragma global_optimizer off
 s32 fn_800A8400(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 M2C_UNK fn_8021C474(void *,s32,s32);
