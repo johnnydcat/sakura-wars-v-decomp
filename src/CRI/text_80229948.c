@@ -5,15 +5,7 @@ extern s32 lbl_80415738[16];
 #pragma sdata_threshold 0
 extern s32 (*lbl_80489FE4)(void *, void *);
 #pragma pop
-static inline s32 CriTimeDifference76340(s32 *base, s32 *sub) {
-void fn_802778A8(void *,void *);
-void fn_8027F824(s32 *,s32 *,s32 *);
-s32 tmp[8]; s32 t,n;
-if(sub[0]==0) return 0;
-fn_802778A8(sub+1,tmp); tmp[6]=0;
-fn_8027F824(tmp,&t,&n);
-return t-base[9];
-}
+
 #pragma cplusplus on
 struct CriSvmStreamVt {
     virtual void s0();
