@@ -11173,6 +11173,32 @@ s32 fn_8027C098(void *arg0) {
     return var_r31;
 }
 
+s32 fn_8027C124(void *arg0) {
+    M2C_UNK fn_8027C1F0(void *, s32);
+    s32 fn_8027F2D0(void *, s32 *, s32 *);
+    void fn_802805C4(s32, s32 *);
+    s32 fn_80286470(s32, s32, s32, s32);
+    s32 sp10;
+    s32 spC;
+    s32 sp8;
+
+    if ((M2C_FIELD(arg0, s32 *, 0x54) != 4) || (M2C_FIELD(arg0, s32 *, 0x5C) == 1) || (M2C_FIELD(arg0, s32 *, 0x980) == 1)) {
+        return 0;
+    }
+    if (fn_8027F2D0(arg0, &sp10, &spC) != 0) {
+        return 0;
+    }
+    if (sp10 < 0) {
+        return 0;
+    }
+    fn_8027C1F0(arg0, spC);
+    fn_802805C4((s32) arg0, &sp8);
+    if (sp8 == -1) {
+        return 0;
+    }
+    return fn_80286470(sp8, 0x3E8, sp10, spC) != 0;
+}
+
 void fn_8027C818(void *arg0) {
 void fn_80286564(void *,s32,u32);
 fn_80286564(arg0,0,0x2A);
