@@ -16414,6 +16414,7 @@ if(found==0) return 0;
 return 1;
 }
 #pragma cplusplus on
+#pragma global_optimizer off
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80283C64(void *arg0,s32 arg1,s32 *arg2) {
     u32 fn_80282404(void *,s32);
@@ -16449,8 +16450,8 @@ extern "C" s32 fn_80283C64(void *arg0,s32 arg1,s32 *arg2) {
     return 1;
 #pragma cplusplus off
 }
-
-#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
 s32 fn_8028410C(void *arg0, s32 arg1, s32 *arg2) {
 s32 fn_80284CA4(s32);
 s32 i;
