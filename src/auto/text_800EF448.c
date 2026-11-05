@@ -15058,6 +15058,39 @@ void *fn_8012D81C(void *arg0) {
     return arg0;
 }
 
+#pragma use_lmw_stmw on
+void *fn_8012D860(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_8012D998();
+    M2C_UNK fn_80192BB8();
+    extern u8 lbl_803FEC34[];
+    void *obj;
+    void *mgr;
+
+    switch (arg1) {
+    case 14:
+        obj = fn_8001787C(0x88);
+        if (obj != NULL) {
+            return fn_8012D998(obj, arg0, arg1, arg2, arg3);
+        }
+        return obj;
+    case 21:
+        obj = fn_8001787C(0x74);
+        if (obj != NULL) {
+            fn_80192BB8(obj, arg0, arg1, arg2, arg3);
+            M2C_FIELD(obj, u8 **, 0x10) = lbl_803FEC34;
+            M2C_FIELD(obj, u8 **, 0x34) = lbl_803FEC34 + 0x38;
+            mgr = M2C_FIELD(obj, void **, 0x4C);
+            if (M2C_FIELD(mgr, u32 *, 0xAC) & 0x40) {
+                M2C_FIELD(obj, s32 *, 0x48) |= 0x18;
+            }
+        }
+        return obj;
+    }
+    return NULL;
+}
+#pragma use_lmw_stmw reset
+
 void *fn_8012D934(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
