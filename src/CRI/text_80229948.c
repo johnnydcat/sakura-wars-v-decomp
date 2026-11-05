@@ -21435,14 +21435,15 @@ if(value==3) goto case3;
 if(value==4) goto case4;
 if(value==5) goto case5;
 if(value==6) goto case6;
-value=0; goto done;
+goto other;
 case0: value=1; goto done;
 case1: value=3; goto done;
 case2: value=3; goto done;
 case3: value=4; goto done;
 case4: value=5; goto done;
 case5: value=6; goto done;
-case6: value=7;
+case6: value=7; goto done;
+other: value=0;
 done:
 *arg2=value;
 return 1;
