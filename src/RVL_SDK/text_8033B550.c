@@ -7283,8 +7283,9 @@ s32 fn_80353A10(void *arg0, void *arg1, void *arg2, void *arg3, u32 arg4, s32 ar
     s32 enabled;
     s32 i;
 
-    if (arg5 < 0) return 0;
-    if (arg5 > 0x1F) return 0;
+    if (!(0 <= arg5 && arg5 <= 0x1F)) {
+        return 0;
+    }
     M2C_FIELD(arg0, u16 *, 0x2C8) = 1;
     M2C_FIELD(arg0, u16 *, 0x2CA) = arg6 & 1;
     M2C_FIELD(arg0, s32 *, 0x2D4) = arg5;
