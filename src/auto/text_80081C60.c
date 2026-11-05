@@ -99,3 +99,57 @@ void fn_80081DEC(void *arg0) {
     fn_803629D4(lbl_805709A0, &sp8);
 }
 
+void fn_803AD26C(void *);
+u64 fn_803AD394(Value82114 *);
+u64 fn_803AD5E0(Pair82114 *, s32);
+u64 fn_803AD7F8(Value82114 *);
+void fn_8009429C(void *, s32 *);
+void fn_80082114(void *arg0) {
+ Pair82114 src;
+ Value82114 x;
+ Value82114 t0;
+ Value82114 t1;
+ Value82114 t2;
+ Value82114 t3;
+ Value82114 t4;
+ Value82114 t5;
+ Value82114 t6;
+ Value82114 t7;
+ Value82114 t8;
+ Value82114 t9;
+ Value82114 t10;
+ Value82114 t11;
+ s32 zero;
+ Pair82114 *p=M2C_FIELD(arg0,Pair82114 **,0x38);
+ src.hi=p->hi;
+ src.lo=p->lo;
+ fn_803AD26C(&x);
+ t0.v=fn_803AD5E0(&src,0);
+ x=t0;
+ M2C_FIELD(arg0,u32*,4)&=0xFFFF0000;
+ t1.v=fn_803AD394(&x);
+ M2C_FIELD(arg0,u32*,4)|=(u16)t1.i.lo;
+t2.v=fn_803AD7F8(&x);
+ x=t2;
+ t3.v=fn_803AD394(&x);
+ M2C_FIELD(arg0,f32*,0x94)=*(f32*)&t3.i.lo;
+t4.v=fn_803AD7F8(&x);
+ x=t4;
+ t5.v=fn_803AD394(&x);
+ M2C_FIELD(arg0,f32*,0x98)=*(f32*)&t5.i.lo;
+t6.v=fn_803AD7F8(&x);
+ x=t6;
+ t7.v=fn_803AD394(&x);
+ M2C_FIELD(arg0,f32*,0x9c)=*(f32*)&t7.i.lo;
+t8.v=fn_803AD7F8(&x);
+ x=t8;
+ t9.v=fn_803AD394(&x);
+ M2C_FIELD(arg0,f32*,0xa0)=*(f32*)&t9.i.lo;
+t10.v=fn_803AD7F8(&x);
+ x=t10;
+ t11.v=fn_803AD394(&x);
+ M2C_FIELD(arg0,f32*,0xa4)=*(f32*)&t11.i.lo;
+zero=0;
+ fn_8009429C(arg0,&zero);
+}
+
