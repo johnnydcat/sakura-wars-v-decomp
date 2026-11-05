@@ -11,6 +11,11 @@ typedef struct {
     s32 unkC;
     s32 type;
 } Variant;
+static inline s32 VariantInt(const Variant *v) {
+ if(v->type==0) return v->value.i;
+ if(v->type==1) return (s32)v->value.f;
+ return 0;
+}
 
 #pragma cplusplus on
 struct VChild {
