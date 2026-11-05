@@ -29,6 +29,11 @@ u32 SCCheckStatus(void) {
 #pragma global_optimizer reset
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
+typedef struct OSPanicMessages {
+ char location[0x18];
+ char heading[0x28];
+ char frame[1];
+} OSPanicMessages;
 extern char lbl_804282F0[];
 u8 lbl_804F7600[4608];
 u8 lbl_804F8800[4608];
@@ -1141,8 +1146,8 @@ s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 *e;
     void *v;
     void *q;
-    s32 i;
     s32 off;
+    s32 i;
     s32 ret;
 
     ret = 0;
@@ -1634,6 +1639,47 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
         return fn_80341B00(list, found, addr, arg1, 1);
     }
     return 0;
+}
+
+s32 fn_80341EE0(void *list, u32 *range) {
+MemoryRange block=*(MemoryRange *)range;
+void *prev=0;
+void *node=M2C_FIELD(list,void **,0);
+void *next;
+while(node) {
+if((u32)node<range[0]) prev=node;
+else {
+if((u32)node==range[1]) {
+void *p=M2C_FIELD(node,void **,8);
+void *n=M2C_FIELD(node,void **,12);
+block.end=(u32)node+M2C_FIELD(node,u32 *,4)+16;
+if(p) M2C_FIELD(p,void **,12)=n; else M2C_FIELD(list,void **,0)=n;
+if(n) M2C_FIELD(n,void **,8)=p; else M2C_FIELD(list,void **,4)=p;
+}
+break;
+}
+node=M2C_FIELD(node,void **,12);
+}
+if(prev && (u32)prev+M2C_FIELD(prev,u32 *,4)+16==range[0]) {
+void *p=M2C_FIELD(prev,void **,8);
+void *n=M2C_FIELD(prev,void **,12);
+block.start=(u32)prev;
+if(p) M2C_FIELD(p,void **,12)=n; else M2C_FIELD(list,void **,0)=n;
+if(n) M2C_FIELD(n,void **,8)=p; else M2C_FIELD(list,void **,4)=p;
+prev=p;
+}
+if(block.end-block.start<16) return 0;
+node=(void *)block.start;
+M2C_FIELD(node,u16 *,0)=0x4652;
+M2C_FIELD(node,u16 *,2)=0;
+M2C_FIELD(node,u32 *,4)=block.end-(block.start+16);
+M2C_FIELD(node,void **,12)=0;
+M2C_FIELD(node,void **,8)=prev;
+if(prev) { next=M2C_FIELD(prev,void **,12); M2C_FIELD(prev,void **,12)=node; }
+else { next=M2C_FIELD(list,void **,0); M2C_FIELD(list,void **,0)=node; }
+M2C_FIELD(node,void **,12)=next;
+if(next) M2C_FIELD(next,void **,8)=node; else M2C_FIELD(list,void **,4)=node;
+return 1;
 }
 
 u32 fn_80342050(s32 arg0, s32 arg1, s32 arg2) {
@@ -3790,16 +3836,19 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
 #pragma dont_inline on
 #pragma global_optimizer off
 s32 fn_8034D3B0(s8 *dst, s8 *src) {
-s32 i, value;
-if(src != NULL) {
+s32 i, value, odd, mask; u8 shift;
+if(src != 0) {
 while(src[0] != 0 || src[1] != 0) {
 for(i=0;i<4;i++) {
-value=(*src & ((i&1) ? 0x0F : 0xF0)) >> (u8)((i&1) ? 0 : 4);
+odd=i&1;
+mask=odd ? 0x0F : 0xF0;
+shift=odd ? 0 : 4;
+value=(*src & mask) >> shift;
 if(value>=0 && value<10) *dst=value+0x30;
 else if(value>=10 && value<16) *dst=value+0x57;
 else return 0;
 dst++;
-if(i&1) src++;
+if(odd) src++;
 }
 }
 *dst=0; return 1;
