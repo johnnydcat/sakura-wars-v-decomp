@@ -1859,6 +1859,48 @@ s32 fn_8033E290(void *arg0) {
     *(Point8033E870*)((u8*)arg0+0x12C)=*bestQ;
     return 2;
 }
+
+s32 fn_8033E480(void *arg0){
+ f64 fn_802247DC(f32);
+ extern f32 lbl_805754C0,lbl_805754A8,lbl_805754B4,lbl_8056F848,lbl_8056F854;
+ Point8033E870 *p,*q,*bestP,*bestQ;
+ Vec2D690 v;
+ f32 one,best,zero,dy,dx,scale,ratio,dot;
+ s32 reverse;
+ best=lbl_805754C0;zero=lbl_805754A8;one=lbl_805754B4;
+ p=(Point8033E870*)((u8*)arg0+0xF0);
+ do{
+ if(p->state==0){
+ q=p+1;
+ do{
+ if(q->state==0){
+ dx=q->x-p->x;dy=q->y-p->y;
+ scale=one/(f32)fn_802247DC(dx*dx+dy*dy);
+ v.x=dx*scale;v.y=dy*scale;
+ ratio=scale*M2C_FIELD(arg0,f32*,0x544);
+ if(!(ratio<=M2C_FIELD(arg0,f32*,0x548))&&!(ratio>=lbl_8056F848)){
+ ratio-=M2C_FIELD(arg0,f32*,0x4D0);
+ if(ratio<zero)ratio*=M2C_FIELD(arg0,f32*,0x53C);
+ else ratio*=M2C_FIELD(arg0,f32*,0x538);
+ if(!(ratio>=one)){
+ dot=M2C_FIELD(arg0,f32*,0x4C8)*v.x+M2C_FIELD(arg0,f32*,0x4CC)*v.y;
+ if(dot<zero){dot=-dot;reverse=1;}else reverse=0;
+ if(!(dot<=lbl_8056F854)){
+ ratio+=(one-dot)/(one-lbl_8056F854);
+ if(ratio<best){best=ratio;if(reverse){bestP=q;bestQ=p;}else{bestP=p;bestQ=q;}}
+ }}}
+ }
+ q++;
+ }while(q<=(Point8033E870*)((u8*)arg0+0x114));
+ }
+ p++;
+ }while(p<(Point8033E870*)((u8*)arg0+0x114));
+ if(lbl_805754C0==best)return 0;
+ *(Point8033E870*)((u8*)arg0+0x120)=*bestP;
+ *(Point8033E870*)((u8*)arg0+0x12C)=*bestQ;
+ return 2;
+}
+
 #pragma global_optimizer reset
 #pragma fp_contract reset
 
@@ -8073,13 +8115,13 @@ void fn_80357050(s32 arg0) {
  if(ESP_InitLib()!=0)fn_80352510();
  if(ESP_GetTitleId(title)!=0)fn_80352510();
  ticket=OSAllocFromMEM1ArenaLo(0xE0,32);
- if((u32)ticket==0)fn_80352510();
+ if(ticket==NULL)fn_80352510();
  memset(ticket,0,0xE0);
  ret=ESP_DiGetTicketView(0,ticket);
  if(ret==-1017){
  if(fn_8030CB50(title[0],NULL,&count)!=0)fn_80352510();
  views=OSAllocFromMEM1ArenaLo((count*0xD8+31)&~31,32);
- if((u32)views==0)fn_80352510();
+ if(views==NULL)fn_80352510();
  if(fn_8030CB50(title[0],views,&count)!=0)fn_80352510();
  memcpy(ticket,views,0xD8);
  }else if(ret!=0)fn_80352510();
