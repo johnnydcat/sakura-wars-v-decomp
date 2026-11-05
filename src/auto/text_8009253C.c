@@ -21,13 +21,19 @@ static inline void SetElem8009(Elem8009 *d, Init8009 *s) {
     s16 v1 = s->e.v[1];
     s16 v2 = s->e.v[2];
     s16 v3 = s->e.v[3];
+    s32 a0 = s->e.a.x;
+    s32 a1 = s->e.a.y;
+    s32 b0 = s->e.b.x;
+    s32 b1 = s->e.b.y;
 
     d->v[0] = v0;
     d->v[1] = v1;
     d->v[2] = v2;
     d->v[3] = v3;
-    d->a = s->e.a;
-    d->b = s->e.b;
+    d->a.x = a0;
+    d->a.y = a1;
+    d->b.x = b0;
+    d->b.y = b1;
 }
 
 static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
