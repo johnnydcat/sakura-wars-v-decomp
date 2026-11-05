@@ -442,6 +442,11 @@ typedef struct {
     s32 unkC;
     s32 type;
 } Variant;
+static inline void VariantInitInt(Variant *v, s32 value) {
+    v->obj = NULL;
+    v->value.i = value;
+    v->type = 0;
+}
 
 void fn_801BE33C();
 void fn_8019EF7C();
