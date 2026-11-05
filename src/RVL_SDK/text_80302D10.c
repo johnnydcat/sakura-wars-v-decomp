@@ -915,6 +915,56 @@ OSRestoreInterrupts(level);
 fn_8030C0A0(M2C_FIELD(bootInfo_80570528,void**,0x38),((lbl_804E5D00[2] << (~__DVDLayoutFormat & 2))+31)&~31,lbl_804E5D00[1]>>__DVDLayoutFormat,fn_80304850);
 }
 
+void fn_80304850(u32 arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32));
+    void fn_80304B20(void);
+    void fn_80304D30(void);
+    M2C_UNK DVDLowRequestError(void (*)(void));
+    M2C_UNK fn_80307250(void);
+    void fn_803044A0(s32, s32, s32);
+    extern volatile u32 lbl_805704A0;
+    extern u8 __ErrorInfo[];
+    extern u8 lbl_804E5D20[];
+    extern s32 lbl_80570530;
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    if (lbl_805704A0 == 0) {
+        M2C_FIELD(__ErrorInfo, u32 *, 0x78) = arg0;
+    } else {
+        M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, u32 *, 0x14) = arg0;
+    }
+    OSRestoreInterrupts(level);
+    if (arg0 == 0x10) {
+        fn_80309DF0(0x01234568, (void (*)(s32, s32))fn_80304B20);
+        return;
+    }
+    if (arg0 == 0x20) {
+        fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
+        return;
+    }
+    if (arg0 & 1) {
+        u8 *block;
+        void (*cb)(s32, void *);
+
+        lbl_805704B8 = 0;
+        __DVDFSInit();
+        block = (u8 *)lbl_80570530;
+        lbl_80570530 = (s32)lbl_804E5D20;
+        M2C_FIELD(block, s32 *, 0xC) = 0;
+        cb = M2C_FIELD(block, void (**)(s32, void *), 0x28);
+        if (cb) {
+            cb(0, block);
+        }
+        fn_80307250();
+        return;
+    }
+    fn_803044A0(0x27, 0, 0);
+    DVDLowRequestError((void (*)(void))fn_80304D30);
+}
+
 #pragma dont_inline reset
 void fn_803049E0(void) {
     M2C_UNK fn_8030A0A0();
@@ -1069,7 +1119,7 @@ s32 level,tick,offset;
 u8 *info;
 level=OSDisableInterrupts();
 if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
-else M2C_FIELD(((u8 (*)[20])__ErrorInfo)[lbl_805704A0-1],u32*,0x28)=arg0;
+else {info=__ErrorInfo; offset=lbl_805704A0; M2C_FIELD(info+(offset-1)*0x14,u32*,0x28)=arg0;}
 OSRestoreInterrupts(level);
 if(arg0==0x10)fn_80309DF0(0x1234568,(void(*)(s32,s32))fn_80304B20);
 else if(arg0==0x20)fn_80309DF0(0x1234569,(void(*)(s32,s32))fn_80304B20);
@@ -2745,14 +2795,14 @@ u8 *block;
 u32 offset;
 s32 index;
 u8 *requests=(u8*)lbl_804E6160;
-u8 *entry;
+DVDAsyncRequest *entry;
 char *messages=lbl_804210D0;
 index=lbl_80570560;lbl_80570558=1;offset=index<<5;
-entry=requests+offset;
-if((u32)(entry[8]!=0)==1){OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
-if(M2C_FIELD(entry,u32*,12)!=0xFEEBDAED){OSReport(messages+0x2A8);while(1){}}
+entry=(DVDAsyncRequest *)(requests+offset);
+if((u32)(entry->busy!=0)==1){OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
+if(entry->magic!=0xFEEBDAED){OSReport(messages+0x2A8);while(1){}}
 *(s32*)((u32)requests+offset)=(s32)arg1;
-M2C_FIELD(entry,s32*,4)=1;entry[8]=1;
+entry->active=1;entry->busy=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4)lbl_80570560=0;
 n=lbl_8057055C+1;lbl_8057055C=n;
@@ -3670,6 +3720,54 @@ u32 fn_8030ECA0(s32 arg0, s32 arg1, s32 *arg2) {
         return 0;
     }
     return *arg2 != -1;
+}
+
+s32 fn_8030EFE0(s32 chan, s32 dev, u32 addr, u8 *buf, s32 size)
+{
+  s32 EXIDeselect(s32);
+  s32 EXIImm(s32, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
+  s32 EXILock(s32, s32, M2C_UNK);
+  s32 EXISelect(s32, s32, M2C_UNK);
+  s32 EXISync(s32);
+  s32 EXIUnlock(s32);
+  s32 data;
+  s32 cmd;
+  s32 err;
+  cmd = addr;
+  switch (size)
+  {
+    case 1:
+      data = *(u8 *)buf << 24;
+      break;
+    case 2:
+      {
+        u16 v = *(u16 *)buf;
+        data = (v << 24) | ((v << 8) & 0xFF0000);
+      }
+      break;
+    default:
+      {
+        u32 v = *(u32 *)buf;
+        data = ((v << 24) | ((v << 8) & 0xFF0000)) | ((v >> 24) | ((v >> 8) & 0xFF00));
+      }
+      break;
+  }
+  err = EXILock(chan, dev, 0) == 0;
+  if (err)
+    return 0;
+  err |= EXISelect(chan, dev, 4) == 0;
+  if (err)
+  {
+    EXIUnlock(chan);
+    return 0;
+  }
+  err |= EXIImm(chan, &cmd, 4, 1, 0) == 0;
+  err |= EXISync(chan) == 0;
+  err |= EXIImm(chan, &data, 4, 1, 0) == 0;
+  err |= EXISync(chan) == 0;
+  err |= EXIDeselect(chan) == 0;
+  err |= EXIUnlock(chan) == 0;
+  return err == 0;
 }
 
 s32 ISFS_OpenLib(void) {
