@@ -1,5 +1,13 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct BankVoiceInfo {
+ s32 type, address;
+ u8 attack, decay, sustain, release, hold;
+ u8 padD[3];
+ s32 mode;
+ u8 key, priority, pan, volume;
+ f32 pitch;
+} BankVoiceInfo;
 
 #pragma cplusplus on
 struct SoundState {
