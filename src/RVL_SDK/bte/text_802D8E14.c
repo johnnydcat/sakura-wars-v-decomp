@@ -620,6 +620,20 @@ void fn_802FD5FC(void *arg0) {
     }
 }
 
+s32 fn_802FDA14(void *arg0, s32 arg1, s32 arg2) {
+    ConnEntry *fn_80300CC0(void *);
+    ConnEntry *p;
+
+    p = fn_80300CC0(arg0);
+    if (p == NULL) {
+        return 0;
+    }
+    M2C_FIELD(p, s8 *, 0x474) = 0;
+    M2C_FIELD(p, s32 *, 0x410) = arg1;
+    M2C_FIELD(p, s32 *, 0x414) = arg2;
+    return 1;
+}
+
 void *fn_802FFE10(void *arg0, const void *addr) {
     void *memcpy(void *, const void *, u32);
     void *node;
@@ -671,6 +685,7 @@ void fn_8030083C(u32 handle, u8 *arg1) {
     void fn_802D8D90(void *, s16, s32);
     extern u8 lbl_804DCBA0[], lbl_8041FC90[], lbl_8041FCBC[];
     ConnEntry *conn = fn_80301CC4(handle);
+    u8 x;
 
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) {
@@ -691,14 +706,59 @@ void fn_8030083C(u32 handle, u8 *arg1) {
         if (lbl_804DCBA0[0x4630] >= 4) {
             fn_802D87A0((void *) 0xA0003, lbl_8041FCBC, handle);
         }
-        M2C_FIELD(conn, u8 *, 1) |= 2;
-        if (M2C_FIELD(conn, u8 *, 1) & 4) {
+        x = M2C_FIELD(conn, u8 *, 1);
+        M2C_FIELD(conn, u8 *, 1) = x | 2;
+        if ((x | 2) & 4) {
             M2C_FIELD(conn, u8 *, 0) = 3;
             if (M2C_FIELD(conn, u8 *, 1) & 1) {
                 fn_802FF3EC(conn);
             } else {
                 fn_802D8D90((u8 *) conn + 8, 5, 0x1E);
             }
+        }
+    }
+}
+
+void fn_80300978(u32 handle, u16 *arg1) {
+    ConnEntry *fn_80301CC4(u32);
+    void fn_80301DC8(ConnEntry *);
+    void fn_802FF3EC(ConnEntry *);
+    void fn_802D8D90(void *, s16, s32);
+    M2C_UNK fn_802F185C(u16);
+    extern u8 lbl_804DCBA0[];
+    extern u8 lbl_8041FB58[];
+    u8 *msg = lbl_8041FB58;
+    ConnEntry *conn;
+
+    if (lbl_804DCBA0[0x4630] >= 4) {
+        fn_802D87C0((void *) 0xA0003, msg + 0x190, handle, *arg1);
+    }
+    conn = fn_80301CC4(handle);
+    if (conn == NULL) {
+        if (lbl_804DCBA0[0x4630] >= 2) {
+            fn_802D87A0((void *) 0xA0001, msg + 0x138, handle);
+        }
+    } else if (*arg1 == 0) {
+        if ((conn->pad_01[0] |= 4) & 2) {
+            conn->state = 3;
+            if (conn->pad_01[0] & 1) {
+                fn_802FF3EC(conn);
+            } else {
+                fn_802D8D90((u8 *) conn + 8, 5, 0x1E);
+            }
+        }
+    } else {
+        if (lbl_804DCBA0[0x4630] >= 4) {
+            fn_802D87A0((void *) 0xA0003, msg + 0x1BC, conn->handle);
+        }
+        if (conn->state != 1) {
+            fn_802F185C(conn->handle);
+            conn->status = 0xFFF2;
+        } else {
+            if (conn->callback != NULL) {
+                conn->callback(0xFFF2);
+            }
+            fn_80301DC8(conn);
         }
     }
 }
@@ -760,8 +820,8 @@ ConnEntry *fn_80300CC0(void *addr) {
     }
     conn->pad_01[0] |= 1;
     memcpy(conn->pad_01 + 1, addr, 6);
-    conn->state = 1;
-    if ((handle = fn_802F1310(1, addr)) != 0) {
+    handle = fn_802F1310(conn->state = 1, addr);
+    if (handle != 0) {
         conn->handle = handle;
         return conn;
     }
@@ -901,6 +961,62 @@ void fn_80301DC8(ConnEntry *conn) {
     conn->state = 0;
 }
 
+u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
+    typedef struct { s32 len; u8 *data; u16 unk8; u8 type; } In80301FD0;
+    In80301FD0 *in = (In80301FD0 *) arg1;
+    s32 i;
+    u8 *p;
+    u8 type;
+
+    arg0[0] = 9;
+    arg0[1] = (u8) (in->unk8 >> 8);
+    arg0[2] = (u8) in->unk8;
+    type = in->type;
+    if (type != 5 && type >= 4 && type < 9) {
+        arg0[3] = (type << 3) | 5;
+        arg0[4] = (u8) in->len;
+        p = arg0 + 5;
+        for (i = 0; i < in->len; i++) {
+            *p++ = in->data[i];
+        }
+        return p;
+    }
+    switch (in->len) {
+    case 0:
+    case 3:
+    case 5 ... 7:
+    case 9 ... 15:
+        break;
+    case 1:
+        arg0[3] = type << 3;
+        p = arg0 + 4;
+        break;
+    case 2:
+        arg0[3] = (type << 3) | 1;
+        p = arg0 + 4;
+        break;
+    case 4:
+        arg0[3] = (type << 3) | 2;
+        p = arg0 + 4;
+        break;
+    case 8:
+        arg0[3] = (type << 3) | 3;
+        p = arg0 + 4;
+        break;
+    case 16:
+        arg0[3] = (type << 3) | 4;
+        p = arg0 + 4;
+        break;
+    }
+    arg0[3] = (type << 3) | 5;
+    arg0[4] = (u8) in->len;
+    p = arg0 + 5;
+    for (i = 0; i < in->len; i++) {
+        *p++ = in->data[i];
+    }
+    return p;
+}
+
 #pragma global_optimizer on
 void fn_80302124(void *arg0, s32 arg1, u32 arg2, char *arg3) {
 void *fn_802D5BC0(s32);
@@ -918,8 +1034,8 @@ buffer=fn_802D5BC0(2);
 if(!buffer) {
 if(lbl_804DCBA0[0x4630]>=1) fn_802D8780((void*)0xA0000,lbl_8041FF74);
 } else {
-M2C_FIELD(buffer,u16*,4)=9;
 start=buffer+0x11;
+M2C_FIELD(buffer,u16*,4)=9;
 out=start;
 *out++=1;
 *out++=arg1>>8;
@@ -931,7 +1047,7 @@ out+=2;
 if(arg3) {
 in=arg3;
 i=0;
-while(i<strlen(arg3)) { c=*in; i++; in++; *out=c; out++; }
+while(i<strlen(arg3)) { c=*in; ++i; ++in; *out++=c; }
 }
 size=out-length-2;
 length[0]=size>>8;
