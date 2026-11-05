@@ -367,6 +367,10 @@ struct Obj : ObjBase {
     virtual void slot5();
     virtual void slot6();
 };
+struct ChildDel {
+    u8 pad[0x10];
+    virtual void release(s32);
+};
 extern "C" s32 fn_8037C364(void *arg0);
 extern "C" void fn_8037D0E8(s32, s32);
 extern "C" void *fn_8000D760(s32);
