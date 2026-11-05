@@ -8585,11 +8585,11 @@ void fn_80102964(void *arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_805725B8, lbl_805725BC, lbl_805725C0, lbl_805725C4, lbl_805725C8,
         lbl_805725CC, lbl_805725D0, lbl_805725D4, lbl_805725D8;
-    u32 i;
-    void *obj;
-    void **objs;
-    u32 n;
     void *owner;
+    u32 n;
+    void **objs;
+    void *obj;
+    u32 i;
 
     owner = lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
     n = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
@@ -15044,6 +15044,7 @@ void fn_80113434(void *arg0) {
     extern void *lbl_8056FF68;
     extern const f32 lbl_805727E8, lbl_805727EC, lbl_805727F0;
     u8 sp8[0x38];
+    s32 table;
     void **p;
     s32 count;
     s32 i;
@@ -15052,7 +15053,6 @@ void fn_80113434(void *arg0) {
     void *data;
     u32 index;
     void **entries;
-    s32 table;
     void *base;
 
     fn_803ABC68();
