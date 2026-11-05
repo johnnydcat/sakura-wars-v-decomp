@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 typedef struct UnkA2FC0 { u8 pad[0x34]; struct { s32 a, b, c, d; } member; } UnkA2FC0;
 
 extern M2C_UNK lbl_8043B210[24];
