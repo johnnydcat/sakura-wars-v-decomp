@@ -2947,7 +2947,7 @@ s32 fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
 s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
     typedef struct { u8 pad[0x20]; s32 unk20; } Sub;
     typedef struct { u8 pad[0x120]; Sub *unk120; } Obj;
-    void fn_80362BB0(Obj *);
+    void fn_80362BB0(void *);
     s32 fn_8036DB68(const s32 *, s32, s32, s32, s32, f32);
     extern s32 lbl_805709A0;
     extern const f32 lbl_80575718;
