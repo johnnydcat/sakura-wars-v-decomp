@@ -1039,6 +1039,13 @@ s32 fn_8021AC84(char *s, const char *format, va_list arg) {
     return vsnprintf(s, 0xFFFFFFFF, format, arg);
 }
 
+s32 fn_8021AD08(char *s, u32 n, const char *format, ...) {
+    va_list args;
+
+    __builtin_va_info(&args);
+    return vsnprintf(s, n, format, args);
+}
+
 #pragma use_lmw_stmw on
 s32 sprintf(char *s, const char *format, ...) {
     va_list args;
