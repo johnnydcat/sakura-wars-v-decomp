@@ -69,6 +69,14 @@ typedef struct Req {
     s32 one;
 } Req;
 
+static inline void SetReqBounds(void *dest, ReqA a, f32 radius) {
+    void fn_8006063C(void *, void *);
+    *(ReqA *)dest = a;
+    M2C_FIELD(dest, f32 *, 0x20) = radius;
+    M2C_FIELD(dest, s32 *, 0x40) = 1;
+    fn_8006063C((u8 *)dest + 0x4C, dest);
+}
+
 static inline s32 postReq(ReqA a, ReqB b) {
     s32 fn_800629C8(void *, void *, s32);
     Req req;
@@ -2669,9 +2677,9 @@ void *fn_80191708(void *arg0) {
     s32 var_r0;
 
     fn_801BE204(arg0);
-    flags = M2C_FIELD(arg0, u32 *, 4) | 0x80000000;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_804056D0;
     M2C_FIELD(arg0, u8 **, 0x34) = lbl_804056D0 + 0x38;
+    flags = M2C_FIELD(arg0, u32 *, 4) | 0x80000000;
     M2C_FIELD(arg0, u32 *, 0) = 0x544F4F42;
     M2C_FIELD(arg0, u32 *, 4) = flags;
     M2C_FIELD(arg0, u32 *, 0x60) = 0;
@@ -4963,7 +4971,8 @@ value=M2C_FIELD(p,void **,0);
 if(value) M2C_FIELD(p,s32 *,0)=zero;
 value=M2C_FIELD(p,void **,8);
 if(value) M2C_FIELD(p,s32 *,8)=zero;
-value=*(void **)(p=(u8*)p+0x10);
+p=(u8*)p+0x10;
+value=M2C_FIELD(p,void **,0);
 if(value) M2C_FIELD(p,s32 *,0)=zero;
 value=M2C_FIELD(p,void **,8);
 if(value) M2C_FIELD(p,s32 *,8)=zero;
@@ -12581,12 +12590,13 @@ void fn_801C6608(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 s32 fn_801C7A68(void *arg0,u32 arg1,u32 arg2,s32 arg3) {
 M2C_UNK fn_8037EDD0(s32,s32,s32);
-u32 i;
-u8 *entry;
-u8 *dest;
 u32 count;
+u8 *dest;
+u8 *entry;
+u32 i;
 u8 *p;
 count=M2C_FIELD(arg0,u32 *,0x280);
 if(count>=30) return 0;
@@ -12617,16 +12627,14 @@ M2C_FIELD(entry,u32 *,0xC)=arg2;
 M2C_FIELD(arg0,u32 *,0x280)++;
 return 1;
 }
-
-#pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma use_lmw_stmw reset
 s32 fn_801C7B98(void *arg0,s16 arg1,s16 arg2,s32 arg3) {
 M2C_UNK fn_8037EDD0(s32,s32,s32);
-u32 count;
-u8 *dest;
-u8 *entry;
-u32 i;
 u8 *scan;
+u32 i;
+u8 *entry;
+u8 *dest;
+u32 count;
 count=M2C_FIELD(arg0,u32*,0x280);
 if(count>=30) return 0;
 scan=(u8*)arg0+0xA0;
