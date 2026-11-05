@@ -3265,7 +3265,7 @@ M2C_UNK fn_8036CD14(ListObj *arg0, s32 arg1) {
 s32 fn_8036CDEC(void *arg0,void *arg1){
 M2C_UNK fn_8037EDD0(void*,void*,s32);M2C_UNK fn_8039EBFC(void*,s32,s32);void DCFlushRange(void*,u32);s32 fn_803725FC(void*);
 extern const f32 lbl_805756F8,lbl_805756FC;
-u8 first[512],second[512];u8 *p,*q,*base,*pixel;u16 *dest;u32 i,index; s32 a,r,g,b;u16 color,result,count;f32 alpha;
+u8 first[512],second[512];u8 *p,*q,*base,*pixel;u16 *dest;u32 i,index; s32 a,b,g,r;u16 color,result,count;f32 alpha;
 u32 flags=M2C_FIELD(arg0,u32*,4);
 if(flags&0x40000000)return 0;
 if(flags&0x80000000){fn_8036A57C(3,0x3A);return 0;}
@@ -3285,7 +3285,7 @@ fn_8039EBFC(M2C_FIELD(arg0,void**,0x4C),(s32)second,(s32)(((u32)M2C_FIELD(arg0,u
 dest=M2C_FIELD(arg0,u16**,0x48);
 for(i=0;i<M2C_FIELD(arg0,u16*,0x52);i++){
 color=*dest;a=color&0x8000;
-if((s32)(color>>15)>=0xE0){
+if((s32)(((u32)color>>15)&1)>=0xE0){
 r=(((u32)color>>7)&0xF8)|3;g=(((u32)color>>2)&0xF8)|3;b=((color<<3)&0xF8)|3;
 result=0x8000|((b&0xF8)<<7)|((g&0xF8)<<2)|((r&0xF8)>>3U);
 }else{
@@ -11051,9 +11051,9 @@ void *fn_8037EF38(void *arg0,u32 arg1) {
  void fn_8037F57C(void*);s32 fn_8037F9D0(void);
  extern u8 lbl_80439668[],lbl_803DA528[],lbl_803DA5E8[],lbl_803DA6D8[];
  extern const f32 lbl_805757F8,lbl_805757FC,lbl_80575800,lbl_80575804,lbl_80575808;
- u8 *p,*end,*src,*dst;void *mgr,*prev; s32 i,zero;
+ u8 *end,*p,*src,*dst;void *mgr,*prev; s32 i,zero;
  p=(u8*)arg0+0x70;end=(u8*)((u32)arg0+0x1B0);
- M2C_FIELD(arg0,s32*,4)=0;M2C_FIELD(arg0,u32*,0)=0x45534142;
+ M2C_FIELD(arg0,u32*,0)=0x45534142;M2C_FIELD(arg0,s32*,4)=0;
  M2C_FIELD(arg0,s32*,8)=0;M2C_FIELD(arg0,s32*,0xC)=0;M2C_FIELD(arg0,void**,0x10)=lbl_80439668;
  do {fn_8037F57C(p);p+=0x28;}while(p<end);
  M2C_FIELD(arg0,u32*,0)=0x43444150;zero=0;
