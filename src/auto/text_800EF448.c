@@ -7387,9 +7387,16 @@ void *fn_801078EC(void *arg0) {
 #pragma dont_inline on
 M2C_UNK fn_80107B44(s32 arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(void *, s32);
+    M2C_UNK fn_8019F2E8();
+    extern s32 lbl_8056FFBC;
 
     fn_801BC2B8((void *) arg0, arg1);
-    if (arg1 == 0xF && FindObject(0x7D5) == NULL && FindObject(0x7D6) == NULL && FindObject(0x7D7) == NULL && FindObject(0x7D8) == NULL && FindObject(0x7D9) == NULL) {
+    if (arg1 == 0xF
+        && fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D5, 0) == 0
+        && fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D6, 0) == 0
+        && fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D7, 0) == 0
+        && fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D8, 0) == 0
+        && fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D9, 0) == 0) {
         M2C_FIELD(arg0, u32 *, 0xAC) |= 0x200;
     }
 }
@@ -15228,6 +15235,7 @@ s32 fn_8012C95C(s32 arg0, s32 *arg1) {
 extern "C" M2C_UNK fn_8012C9E8(s32 arg0) {
     M2C_UNK fn_801B2C3C(s32, s32, s32);
     s32 fn_801BFF68(s32, s32);
+    ActorVt *self = (ActorVt *) arg0;
 
     fn_801B2C3C(arg0, 6, 6);
     fn_801B2C3C(arg0, 7, 7);
@@ -15237,13 +15245,13 @@ extern "C" M2C_UNK fn_8012C9E8(s32 arg0) {
     fn_801B2C3C(arg0, 2, 0x43);
     M2C_FIELD(arg0, s32 *, 0x54) |= 0x10000;
     if (fn_801BFF68(arg0, 1) != 0) {
-        ((ActorVt *) arg0)->v48();
+        self->v48();
     }
-    M2C_FIELD(arg0, s32 *, 0x54) |= 0x2000;
-    M2C_FIELD(arg0, s32 *, 0x48) = 1;
-    M2C_FIELD(arg0, s32 *, 0x54) |= 0x80000;
-    M2C_FIELD(arg0, s32 *, 0x4CC) = 1;
-    M2C_FIELD(arg0, s32 *, 0x4D0) = 1;
+    M2C_FIELD(self, s32 *, 0x54) |= 0x2000;
+    M2C_FIELD(self, s32 *, 0x48) = 1;
+    M2C_FIELD(self, s32 *, 0x54) |= 0x80000;
+    M2C_FIELD(self, s32 *, 0x4CC) = 1;
+    M2C_FIELD(self, s32 *, 0x4D0) = 1;
 }
 #pragma cplusplus reset
 M2C_UNK fn_8012CAC0(s32 arg0) {
@@ -17205,13 +17213,13 @@ void fn_80134BDC(void *arg0, s32 arg1) {
     u8 *obj;
     u8 *cam;
     void *p;
-    s32 t;
 
     if (arg1 == 0x2C) {
         obj = (u8 *)fn_801B4334(*(s32 *)((u8 *)arg0 + 0x4C), 0x16);
-        t = fn_8039E1C8(2);
-        t += 100000;
-        (*(void (**)(void *, s32, s32))(*(u8 **)(obj + 0x18) + 0x14))(obj + 0x14, t, 1);
+        {
+            s32 t = fn_8039E1C8(2);
+            (*(void (**)(void *, s32, s32))(*(u8 **)(obj + 0x18) + 0x14))(obj + 0x14, t + 100000, 1);
+        }
         obj = (u8 *)fn_801B437C(*(s32 *)((u8 *)arg0 + 0x4C));
         cam = *(u8 **)((u8 *)arg0 + 0x4C);
         fn_801C8D28(cam);
