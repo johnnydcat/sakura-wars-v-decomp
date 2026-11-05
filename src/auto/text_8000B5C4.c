@@ -5117,7 +5117,7 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 }
 
 #pragma global_optimizer off
-#pragma scheduling off
+#pragma scheduling on
 #pragma dont_inline on
 M2C_UNK fn_80014458(s32 arg0) {
     void OSPanic(void *, s32, void *, ...);
