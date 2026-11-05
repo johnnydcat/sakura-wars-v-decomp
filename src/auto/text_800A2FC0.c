@@ -6741,7 +6741,7 @@ void fn_800C1508(void *arg0) {
 }
 
 void fn_800C152C(void *arg0) {
-    s32 fn_800C15BC();
+    s32 fn_800C15BC(void *);
     M2C_UNK fn_8001AAF0(s32);
     s32 fn_8001B544(s32);
     u32 flags;
