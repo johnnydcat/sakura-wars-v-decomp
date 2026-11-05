@@ -479,6 +479,33 @@ break;
 }
 }
 
+#pragma use_lmw_stmw on
+void fn_800A3304(s32 arg0,s32 arg1,s32 arg2,void *arg3) {
+ void fn_8009B748(void *,s32,s32,s32);
+ void fn_8009B8D8(s32,s32,s32,void *);
+ void fn_80099E74(s32,s32,s32);
+ M2C_UNK fn_8000ED4C(char *,...);
+ u32 entry[8];
+ s32 manager;
+ void (*callback)(s32,s32,void *,void *);
+ manager=fn_800A6B60();
+ if(manager) {
+ fn_8009B748(entry,arg0+0x34,arg1,arg2);
+ callback=M2C_FIELD(manager,void (**)(s32,s32,void *,void *),0x44);
+ if(callback) callback(arg1,arg2,entry,arg3);
+ fn_800A3FE8_release((void **)&entry[1]);
+ }
+ switch(arg1) {
+ case 0: case 1: case 3: case 4:
+ fn_8009B8D8(arg0+0x34,arg1,arg2,arg3); break;
+ case 2:
+ fn_80099E74(arg0+0x4C,arg2,1);
+ fn_8009B8D8(arg0+0x34,arg1,arg2,arg3); break;
+ default: fn_8000ED4C((char *)lbl_803B8C60+0x19); break;
+ }
+}
+#pragma use_lmw_stmw reset
+
 #pragma pop
 
 #pragma use_lmw_stmw reset
