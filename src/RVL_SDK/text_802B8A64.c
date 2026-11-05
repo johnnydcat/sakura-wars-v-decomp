@@ -192,6 +192,32 @@ struct VHolder {
 };
 #pragma cplusplus reset
 
+void fn_802B8A70(void *arg0) {
+void OSPanic(const char*,s32,const char*,...);
+extern char lbl_8056F5E0[6],lbl_80416088[];
+u16 i; void **entry; void *p;
+if(M2C_FIELD(arg0,u32*,0)!=0x20AF30) OSPanic(lbl_8056F5E0,0x19,lbl_80416088);
+M2C_FIELD(arg0,u8**,8) += (u32)arg0;
+for(i=0;i<M2C_FIELD(arg0,u32*,4);i++) {
+entry=M2C_FIELD(arg0,void***,8);
+if(entry[i*2]) {
+entry[i*2]=(u8*)arg0+(u32)entry[i*2];
+p=M2C_FIELD(arg0,void***,8)[i*2];
+if(!M2C_FIELD(p,u8*,0x23)) {
+M2C_FIELD(p,u8**,8)=(u8*)arg0+M2C_FIELD(p,u32*,8);
+M2C_FIELD(M2C_FIELD(arg0,void***,8)[i*2],u8*,0x23)=1;
+}}
+entry=M2C_FIELD(arg0,void***,8)+i*2;
+if(entry[1]) {
+entry[1]=(u8*)arg0+(u32)entry[1];
+p=(M2C_FIELD(arg0,void***,8)+i*2)[1];
+if(!M2C_FIELD(p,u8*,2)) {
+M2C_FIELD(p,u8**,8)=(u8*)arg0+M2C_FIELD(p,u32*,8);
+M2C_FIELD((M2C_FIELD(arg0,void***,8)+i*2)[1],u8*,2)=1;
+}}
+}
+}
+
 s32 fn_802B8B90(void *arg0, u32 arg1) {
     return M2C_FIELD(arg0, s32 *, 8) + ((arg1 % M2C_FIELD(arg0, u32 *, 4)) * 8);
 }
@@ -1039,6 +1065,34 @@ s32 fn_802BFA70(void) {
 s32 fn_802BFA80(void) {
     extern s32 lbl_80570364;
     return lbl_80570364;
+}
+
+void fn_802BFE40(s32 arg0) {
+extern void *lbl_804A6CD0[];
+extern u16 lbl_80570332;
+u8 *p=lbl_804A6CD0[arg0];
+if(lbl_80570332==10) {
+u16 value=100;
+u16 avg=(u16)((u16)(p[0x983]*9)+(u16)((u32)(M2C_FIELD(p,u16 *,0x984)*100)>>1))/10;
+if(avg<=100U) value=avg;
+p[0x983]=value;
+M2C_FIELD(p,u16 *,0x984)=0;
+if(p[0x8CD]) {
+if(value>85U) { p[0x8CD]=0; p[0x8CE]=0; return; }
+if(value>80U) {
+u8 count=p[0x8CE]+1;
+p[0x8CE]=count;
+if(count>=20U) { p[0x8CD]=0; p[0x8CE]=0; }
+}
+} else {
+if(value<75U) { p[0x8CD]=1; p[0x8CE]=0; return; }
+if(value<80U) {
+u8 count=p[0x8CE]+1;
+p[0x8CE]=count;
+if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
+}
+}
+}
 }
 
 void fn_802C0850(u32 arg0, void *arg1) {
