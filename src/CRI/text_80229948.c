@@ -8,6 +8,12 @@ static inline void CriAdvance41FF0(void *obj, void *out, s32 count) {
  M2C_FIELD(obj,s32*,0xC)=remaining-M2C_FIELD(out,s32*,4);
 }
 extern u8 lbl_803D2230[];
+extern s32 lbl_8040C3E8[];
+extern u8 lbl_804525F0[];
+#pragma push
+#pragma sdata_threshold 0
+extern s32 lbl_804525E4;
+#pragma pop
 extern const f32 lbl_803CC6E0[4];
 void fn_80287340(void *, void *, void *);
 static inline void CriInit775AC(void *sub, void *obj, s32 value) {
@@ -15572,9 +15578,10 @@ u8 *fn_80275C88(void *arg0, s32 arg1, s32 *arg2) {
 #pragma dont_inline on
 M2C_UNK memcpy();
 u8 buf[6];
-u8 *last;
 u8 *p;
-s32 n,m,total,i;
+s32 n,m;
+u8 *last;
+s32 total,i;
 u8 *found;
 *arg2=0;
 if(M2C_FIELD(arg0,s32 *,12)) {
