@@ -105,6 +105,24 @@ struct VObj {
 struct VDtorObj {
     virtual void destroy(s32);
 };
+struct VStream {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual u32 read(void *, s32);
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void slot13();
+    virtual void slot14();
+    virtual void seek(s32, s32);
+};
 extern "C" M2C_UNK fn_802B1800(void *, s32);
 extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" s32 OSDisableInterrupts(void);
