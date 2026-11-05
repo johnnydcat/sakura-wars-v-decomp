@@ -4,6 +4,8 @@
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
 M2C_UNK fn_80362BB0();
 
+typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
+
 typedef struct Pair8 {
     u32 unk0;
     u32 unk4;
