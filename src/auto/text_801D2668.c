@@ -2,6 +2,7 @@
 #include "common.h"
 void fn_800943B0(void *,s32,s32 *);
 typedef union ScriptWord { u64 v; struct { u32 hi, lo; } i; struct { u32 hi; f32 lo; } f; } ScriptWord;
+static inline ScriptWord *SetScriptWord(ScriptWord *dst, ScriptWord src) { *dst = src; return dst; }
 
 #define BSWAP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -481,7 +482,10 @@ void fn_801D3668(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+#pragma push
+#pragma inline_depth(0)
 #pragma dont_inline on
+#pragma global_optimizer off
 void fn_801D36B0(void *arg0) {
     void *fn_80095D1C(s32);
     void fn_8009429C(void *,s32 *);
@@ -526,10 +530,8 @@ void fn_801D36B0(void *arg0) {
     case 3:
         fn_801D3028(arg0); done=0; fn_8009429C(arg0,&done); break;
     }
+#pragma global_optimizer reset
 }
-
-#pragma push
-#pragma inline_depth(0)
 void fn_801D3900(void *arg0) {
  void *fn_80095D1C(s32);
  void fn_8009429C(void *,s32 *);
