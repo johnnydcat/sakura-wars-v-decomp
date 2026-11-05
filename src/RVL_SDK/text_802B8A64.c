@@ -464,7 +464,7 @@ s32 fn_802BA1E0(s32 arg0,s32 arg1) {
     extern u64 fn_80215E54(u64, int);
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    u16* base = lbl_804A65E8;
+    VideoRegisterBank* base = (VideoRegisterBank*)lbl_804A65E8;
     M2C_UNK level;
     u16* src;
     u16* dst;
@@ -489,8 +489,8 @@ active:
 if(lbl_8056F5FC) {
 fn_802BE6C0();
     level = OSDisableInterrupts();
-    src = base + 0x3C;
-    dst = base;
+    src = base->shadow;
+    dst = base->regs;
     lbl_80570280 |= lbl_80570270;
     mask = 0xFFFFFFFF;
     lbl_80570270 = 0;
@@ -509,7 +509,7 @@ fn_802BE6C0();
     }
     lbl_805702E8 = 1;
     lbl_805702E4 = 1;
-    lbl_805702AC = *(u32*)((u8*)(base + 0x78) + 0x30);
+    lbl_805702AC = *(u32*)(base->state + 0x30);
     OSRestoreInterrupts(level);
 
 lbl_80570298=lbl_805702EC;
@@ -600,7 +600,7 @@ if(!lbl_805702B8){
 *(volatile u16*)0xCC002074=M2C_FIELD(p,u16*,36);
 }
 *(volatile u16*)0xCC002000=M2C_FIELD(p,u8*,0);
-format=((tv-1)<=2)?tv:0;
+tv=((tv-1)<=2)?tv:0;
 *(volatile u16*)0xCC00200E=M2C_FIELD(p,u16*,4)+M2C_FIELD(p,u16*,2)*2-2;
 *(volatile u16*)0xCC00200C=M2C_FIELD(p,u16*,8)+2;
 *(volatile u16*)0xCC002012=M2C_FIELD(p,u16*,6)+M2C_FIELD(p,u16*,2)*2-2;
@@ -616,10 +616,10 @@ format=((tv-1)<=2)?tv:0;
 *(volatile u16*)0xCC002032=M2C_FIELD(p,u16*,26)+1;
 *(volatile u16*)0xCC002030=half|0x1000;}
 if(mode<=1){
-*(volatile u16*)0xCC002002=(((format<<8)|1)&~4)|((mode<<2)&4);
+*(volatile u16*)0xCC002002=(((tv<<8)|1)&~4)|((mode<<2)&4);
 *(volatile u16*)0xCC00206C=0;
 }else{
-*(volatile u16*)0xCC002002=(format<<8)|5;
+*(volatile u16*)0xCC002002=(tv<<8)|5;
 *(volatile u16*)0xCC00206C=1;
 }
 }
@@ -1544,20 +1544,22 @@ s32 fn_802BFA90(s32 arg0,s32 arg1) {
  extern u8 lbl_80570375;
  extern u8 lbl_804A6CA0[48];
  extern char lbl_80417520[39];
- s32 status,level2,i,level;
+ s32 status,i,level;
  u32 mode;
  status=fn_802D0020();
  if(arg0!=0 || status==0) return 1;
  if(status==4 || (u32)(status-1)<=1) return 0;
  if(fn_802D1B10()!=0) {fn_802D02F0();return 0;}
  mode=arg1-2;
- if(mode>1) {
+ if(mode<=1) goto activate;
+ {
  switch((u32)arg1) {
- case 0: fn_802CFDA0((s32)fn_802BFA30,(s32)fn_802BFA40);goto activate;
+ case 0: fn_802CFDA0((s32)fn_802BFA30,(s32)fn_802BFA40);
+ activate: mode=1;break;
  case 1: case 4: case 6: mode=0;break;
  case 5: mode=lbl_8057076C!=0;break;
  }
- } else {activate: mode=1;}
+ }
  if(mode) {
  level=OSDisableInterrupts();
  if(lbl_80570375) OSRestoreInterrupts(level);
@@ -1570,13 +1572,13 @@ s32 fn_802BFA90(s32 arg0,s32 arg1) {
  OSRestoreInterrupts(level);
  }
  } else {
- level2=OSDisableInterrupts();
- if(lbl_80570340==0) OSRestoreInterrupts(level2);
- else if(lbl_80570375) OSRestoreInterrupts(level2);
+ arg1=OSDisableInterrupts();
+ if(lbl_80570340==0) OSRestoreInterrupts(arg1);
+ else if(lbl_80570375) OSRestoreInterrupts(arg1);
  else {
  lbl_80570375=1;lbl_8056F644=1;
  fn_802CC980((s32)lbl_80417520,lbl_80570344);
- OSRestoreInterrupts(level2);
+ OSRestoreInterrupts(arg1);
  }
  }
  return 0;
