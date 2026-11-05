@@ -1161,6 +1161,45 @@ void fn_8000D2C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8001169C(s32);
+extern "C" s32 fn_80011F48(s32,s32);
+extern "C" s32 fn_80354860();
+extern "C" void fn_80308CE0();
+extern "C" void fn_803547C0(s32,s32,s32,s32);
+extern "C" void OSReport(const char *,...);
+extern "C" void *fn_8000D2F0(void *arg0,s32 arg1) {
+extern u8 lbl_803DE048[];
+extern char lbl_803DE080[];
+extern void *lbl_8056FC40;
+DelObjC *child;
+if(arg0 != NULL) {
+M2C_FIELD(arg0,u8 **,0x10)=lbl_803DE048;
+child=M2C_FIELD(arg0,DelObjC **,0x44);
+if(child != NULL) {
+delete child;
+M2C_FIELD(arg0,void **,0x44)=NULL;
+}
+if(M2C_FIELD(arg0,s32 *,0x38)==0 && M2C_FIELD(arg0,s32 *,0x4C)!=0) {
+fn_8001169C(M2C_FIELD(arg0,s32 *,0x4C));
+M2C_FIELD(arg0,s32 *,0x4C)=0;
+}
+if(lbl_8056FC40==arg0) {
+if(M2C_FIELD(arg0,u32 *,0x34)==2) {
+if(fn_80354860()!=0) { fn_80308CE0(); fn_803547C0(0,0,0,0); }
+fn_80011F48(M2C_FIELD(arg0,s32 *,0x58),0);
+OSReport(lbl_803DE080,M2C_FIELD(arg0,s32 *,0x58));
+M2C_FIELD(arg0,u32 *,0x34)=5;
+}
+lbl_8056FC40=NULL;
+}
+fn_80017824(arg0,0);
+if(arg1>0) fn_80017884(arg0);
+}
+return arg0;
+}
+#pragma cplusplus reset
+
 void fn_8000D544(void *arg0) {
     void fn_80011C4C(void);
     s32 fn_80011F48(s32, s32);
@@ -2202,8 +2241,7 @@ s32 fn_8000F2F4(s32 arg0) {
 
 void fn_8000F39C(s32 arg0) {
 extern s32 lbl_8043B210[24];
-extern const f32 lbl_80570CA0, lbl_80570CA4, lbl_80570CA8;
-f32 zero, scale, ratio;
+
 u32 unk5C;
 u32 unk58;
 u32 unk54;
@@ -2228,9 +2266,6 @@ u16 unk4;
 u32 unk0;
 dest=(Unk8000F39C*)lbl_8043B210;
 unk0=M2C_FIELD(arg0,u32*,0);
-ratio=lbl_80570CA0/(f32)unk0;
-scale=lbl_80570CA4;
-zero=lbl_80570CA8;
 unk4=M2C_FIELD(arg0,u16*,4);
 unk6=M2C_FIELD(arg0,u16*,6);
 unk8=M2C_FIELD(arg0,f32*,8);
@@ -2272,10 +2307,10 @@ dest->unk50=unk50;
 dest->unk54=unk54;
 dest->unk58=unk58;
 dest->unk5C=unk5C;
-dest->unk40=ratio;
-dest->unk44=scale;
-dest->unk48=zero;
-dest->unk4C=zero;
+dest->unk40=60.0f/(f32)unk0;
+dest->unk44=1.0f;
+dest->unk48=0.0f;
+dest->unk4C=0.0f;
 }
 
 void fn_8000F4B0(s32 arg0) {
