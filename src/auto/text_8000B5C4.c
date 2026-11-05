@@ -3992,7 +3992,7 @@ void *fn_80015DA8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma cplusplus on
-void *fn_80015E3C(void *arg0, s32 arg1) {
+extern "C" void *fn_80015E3C(void *arg0, s32 arg1) {
     extern u8 lbl_803DFD28[];
     VTask *obj;
 
@@ -15876,6 +15876,7 @@ void fn_8005B748(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 #pragma dont_inline off
 #pragma inline_depth(8)
 void fn_8005B788(void *arg0, void *arg1, f32 scale) {
@@ -15886,12 +15887,13 @@ void fn_8005B788(void *arg0, void *arg1, f32 scale) {
     if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
         if (M2C_FIELD(arg0, u32 *, 0) & 1) return;
         p = M2C_FIELD(arg0, f32 **, 0x2C);
-        SetVec4_80031B38(vec, SwapF32p_8004747C(&p[0]) * scale, SwapF32p_8004747C(&p[1]) * scale, SwapF32p_8004747C(&p[2]) * scale, lbl_80571608);
+        ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]));
         fn_80022F6C(arg0, arg1, ABDA_SWAP32(((u32 *)p)[3]), vec, 0);
     }
 }
 #pragma inline_depth reset
 #pragma dont_inline reset
+#pragma global_optimizer reset
 M2C_UNK fn_8005B918(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
     extern u8 lbl_803E6D78[];
