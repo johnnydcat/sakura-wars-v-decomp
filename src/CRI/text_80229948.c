@@ -1540,18 +1540,19 @@ M2C_UNK fn_8022F270(void *arg0) {
 }
 
 void fn_8022F2E8(s32 arg0) {
+ State8022F2E8 *p = (State8022F2E8 *)arg0;
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
  fn_802371E4();
- if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
+ if(p->unk8 && !p->unk4A) fn_8023E184(p->unk8);
  fn_802371DC();
- M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=0; M2C_FIELD(arg0,s32 *,0x28)=0;
+ p->unk1=1; p->unk2=0; p->unk28=0;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
- if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
- M2C_FIELD(arg0,u8 *,0x4C)=1;
- if((s32)M2C_FIELD(arg0,u8 *,0x4B)==1) M2C_FIELD(arg0,u8 *,0x4B)=0;
- } else M2C_FIELD(arg0,u8 *,1)=1;
+ if((s32)p->unk1==2 && (s32)p->unk2==1) {
+ p->unk4C=1;
+ if((s32)p->unk4B==1) p->unk4B=0;
+ } else p->unk1=1;
  fn_802371E0(); fn_802371E8();
- for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
+ for (;;) { if((s32)p->unk1==1 && p->unk28==0) break; fn_8022CC3C(); }
  fn_802371E8();
 }
 
@@ -10916,20 +10917,23 @@ s32 fn_80272F64(void) {
 }
 
 s32 fn_80273418(void *arg0, u32 *arg1, s32 *arg2, s32 arg3, s32 *arg4) {
-    s32 info[6];
+    s32 info[8];
     s32 result;
     void (*callback)(s32, u32, s32);
+    s32 stream = M2C_FIELD(arg0,s32 *,0x202C);
+    s32 context;
     *arg1 = 0;
     *arg2 = 0;
     *arg4 = 0;
-    result = fn_80270350((s32)arg0, M2C_FIELD(arg0,s32 *,0x202C), (s32)info);
+    result = fn_80270350((s32)arg0, stream, (s32)info);
     if (result != 0) return result;
     *arg1 = info[0];
     *arg2 = info[1];
     *arg4 = info[1] + info[3];
     if (*arg2 >= 0x800 && *arg1 != M2C_FIELD(arg0,u32 *,0x39AC) && !(M2C_FIELD(arg0,u32 *,0x39A8) & 0x7FF)) {
         callback = M2C_FIELD(arg0,void (**)(s32,u32,s32),0x39A0);
-        if (callback) callback(M2C_FIELD(arg0,s32 *,0x39A4),*arg1,*arg2);
+        context = M2C_FIELD(arg0,s32 *,0x39A4);
+        if (callback) callback(context,*arg1,*arg2);
         M2C_FIELD(arg0,u32 *,0x39AC) = *arg1;
     }
     return 0;
