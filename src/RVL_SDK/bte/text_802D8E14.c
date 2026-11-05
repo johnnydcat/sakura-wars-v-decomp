@@ -644,6 +644,40 @@ void *fn_802FFE10(void *arg0, const void *addr) {
     return node;
 }
 
+void fn_803005E8(void *arg0,u16 arg1,s32 arg2,s32 arg3) {
+ConnEntry *fn_80301D54(void);
+void *memcpy(void *,const void *,u32);
+void fn_802F1544(void *,s32,u16,s32,s32);
+void fn_802F16D4(u16,void *);
+extern u8 lbl_804DCBA0[];
+extern char lbl_8041FBD0[];
+ConnEntry *p=fn_80301D54();
+if(p) {
+p->state=2;
+memcpy((u8*)p+2,arg0,6);
+p->handle=arg1;
+fn_802F1544(arg0,arg3,arg1,0,0);
+fn_802F16D4(arg1,lbl_804DCBA0);
+if(lbl_804DCBA0[0x4630]>=4) fn_802D87A0((void*)0xa0003,lbl_8041FBD0,p->handle);
+}
+}
+
+void fn_80300BEC(u32 handle, s32 arg1) {
+ConnEntry *fn_80301CC4(u32);
+void fn_802FF420(ConnEntry *,s32);
+void fn_80300FB4(ConnEntry *,s32);
+M2C_UNK fn_802D5CB0(s32);
+extern u8 lbl_804DCBA0[], lbl_8041FD80[], lbl_8041FDB8[];
+ConnEntry *conn=fn_80301CC4(handle);
+if(conn) {
+if(conn->state==3) {
+if(conn->pad_01[0]&1) fn_802FF420(conn,arg1);
+else fn_80300FB4(conn,arg1);
+} else if(lbl_804DCBA0[0x4630]>=2) fn_802D87C0((void *)0xa0001,lbl_8041FD80,conn->state,handle);
+} else if(lbl_804DCBA0[0x4630]>=2) fn_802D87A0((void *)0xa0001,lbl_8041FDB8,handle);
+fn_802D5CB0(arg1);
+}
+
 void fn_80300DD4(ConnEntry *conn, u16 status) {
     M2C_UNK fn_802F185C(u16);
     void fn_80301DC8(ConnEntry *);
