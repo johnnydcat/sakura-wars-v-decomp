@@ -747,28 +747,53 @@ void fn_80306710(void) {
             cb(-4, block);
         }
         fn_80307250();
-        break;
+        return;
     case 42:
         MotorState_80570510 = 0;
         M2C_FIELD(lbl_80570530, s32 *, 0xC) = 1;
         fn_80307570((void *)lbl_80570530);
-        break;
+        return;
     case 1:
     case 2:
         if (__OSInIPL != 0) {
-            break;
+            return;
         }
-    case 0: case 3: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
-    case 14: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23:
-    case 24: case 25: case 26: case 27: case 28: case 29: case 30: case 31:
-    case 32: case 33: case 34: case 35: case 36: case 37: case 38: case 39:
-    case 40: case 41:
-    default:
-        MotorState_80570510 = 0;
-        fn_8030BA40(1);
-        fn_8030BA50(fn_80306A30);
         break;
     }
+    MotorState_80570510 = 0;
+    fn_8030BA40(1);
+    fn_8030BA50(fn_80306A30);
+}
+
+void fn_80306B20(void) {
+    M2C_UNK fn_8030C880(s32);
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 OSGetTick(void);
+    M2C_UNK fn_8030BF10(s32, void *);
+    void fn_80306BF0();
+    extern volatile u32 lbl_805704A0;
+    extern u8 __ErrorInfo[];
+    s32 offset;
+    s32 tick;
+    u8 *info;
+    s32 level;
+
+    fn_8030C880(0);
+    level = OSDisableInterrupts();
+    if (lbl_805704A0 >= 5) {
+        lbl_805704A0 = 0;
+    }
+    info = __ErrorInfo;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = 0x25;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = 0;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = 0;
+    tick = OSGetTick();
+    offset = lbl_805704A0 * 0x14;
+    lbl_805704A0 = lbl_805704A0 + 1;
+    M2C_FIELD(info + offset, s32 *, 0x2C) = tick;
+    OSRestoreInterrupts(level);
+    fn_8030BF10(0x20000, fn_80306BF0);
 }
 
 void fn_80307220(void) {
