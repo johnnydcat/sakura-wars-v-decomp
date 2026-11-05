@@ -30,6 +30,14 @@ struct VOpen {
     virtual s32 open(s32 *, s32, s32, s32);
 };
 extern "C" M2C_UNK fn_80298BF0(s32);
+struct VFileSys {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual s32 openId(s32, s32, s32, s32);
+    virtual s32 openPath(s32, s32, char *, s32, s32);
+};
 #pragma cplusplus off
 
 typedef struct FileHeader {
