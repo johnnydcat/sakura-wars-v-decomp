@@ -281,9 +281,6 @@ struct StreamOwner : StreamBase {
     virtual s32 open(s32);
     virtual void close();
 };
-extern "C" static inline void StreamOwner_open(s32 p, s32 a) { ((StreamOwner *)p)->open(a); }
-extern "C" static inline void StreamOwner_close(s32 p) { ((StreamOwner *)p)->close(); }
-extern "C" static inline void StreamOwner_destroy(s32 p, s32 a) { ((StreamOwner *)p)->destroy(a); }
 struct StreamRef {
     s32 magic;
     s32 flags;
@@ -6154,7 +6151,7 @@ f32 fn_80377790(void *a,void *b,f32 *arg2) {
  y=arg0[1]-arg1[1]; x=arg0[0]-arg1[0]; z=arg0[2]-arg1[2];
  delta[1]=y; delta[0]=x; delta[2]=z;
  delta[3]=lbl_805757B4;
- len=z*z+(x*x+y*y);
+ len=delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
  fn_803A1100(dir,arg1+4);
  dot=fn_803A10FC(delta,dir);
  result=len-(f32)(dot*dot);
