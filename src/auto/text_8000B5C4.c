@@ -14396,8 +14396,8 @@ void *fn_8004F900(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  void fn_8037E2BC(void *);
  extern u8 lbl_803E67B8[];
  extern const f32 lbl_805714C0;
- u32 **p;
  u32 x;
+ u32 **p;
  fn_80022978(arg0);
  M2C_FIELD(arg0,void**,4)=lbl_803E67B8;
  fn_8037E2BC((u8*)arg0+0x38);
