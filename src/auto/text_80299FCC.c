@@ -520,6 +520,60 @@ void fn_8029A5A0(ListHead *arg0) {
     }
 }
 
+void fn_8029A600(void *arg0,s32 arg1,s32 arg2){
+void fn_8029BE60(void *,f32);
+void fn_8029CF10(void *);
+extern const f32 lbl_80575040,lbl_80575044,lbl_80575068;
+M2C_FIELD(arg0,s32 *,0xd4)=0;
+M2C_FIELD(arg0,s32 *,0xc0)=arg1;
+M2C_FIELD(arg0,s32 *,0xc4)=arg2;
+M2C_FIELD(arg0,s32 *,0xc8)=0;
+M2C_FIELD(arg0,s32 *,0xcc)=0;
+M2C_FIELD(arg0,u8 *,0x35)=0;
+M2C_FIELD(arg0,u8 *,0x38)=1;
+M2C_FIELD(arg0,u8 *,0x39)=0;
+M2C_FIELD(arg0,u8 *,0x3a)=0;
+M2C_FIELD(arg0,s32 *,0xb0)=0;
+M2C_FIELD(arg0,s32 *,0xa8)=60;
+M2C_FIELD(arg0,s32 *,0xac)=60;
+M2C_FIELD(arg0,f32 *,0x90)=lbl_80575044;
+M2C_FIELD(arg0,f32 *,0x94)=lbl_80575040;
+M2C_FIELD(arg0,f32 *,0x98)=lbl_80575040;
+M2C_FIELD(arg0,f32 *,0x9c)=lbl_80575044;
+M2C_FIELD(arg0,f32 *,0x40)=lbl_80575044;
+M2C_FIELD(arg0,f32 *,0x80)=lbl_80575040;
+M2C_FIELD(arg0,f32 *,0x44)=lbl_80575044;
+M2C_FIELD(arg0,f32 *,0x48)=lbl_80575040;
+M2C_FIELD(arg0,f32 *,0x4c)=lbl_80575040;
+M2C_FIELD(arg0,f32 *,0x50)=lbl_80575040;
+M2C_FIELD(arg0,u8 *,0x3b)=0;
+M2C_FIELD(arg0,f32 *,0x54)=lbl_80575040;
+M2C_FIELD(arg0,u8 *,0x3c)=0;
+M2C_FIELD(arg0,s32 *,0x58)=1;
+M2C_FIELD(arg0,f32 *,0x5c)=lbl_80575044;
+M2C_FIELD(arg0,f32 *,0x60)=lbl_80575040;
+M2C_FIELD(arg0,f32 *,0x64)=lbl_80575040;
+M2C_FIELD(arg0,f32 *,0x68)=lbl_80575040;
+M2C_FIELD(arg0,f32 *,0x6c)=lbl_80575040;
+M2C_FIELD(arg0,f32 *,0x70)=lbl_80575044;
+M2C_FIELD(arg0,f32 *,0x74)=lbl_80575044;
+M2C_FIELD(arg0,f32 *,0x78)=lbl_80575044;
+M2C_FIELD(arg0,f32 *,0x7c)=lbl_80575044;
+M2C_FIELD(arg0,u8 *,0xa0)=255;
+M2C_FIELD(arg0,u8 *,0xa1)=255;
+M2C_FIELD(arg0,u16 *,0xa2)=0;
+M2C_FIELD(arg0,u16 *,0xa4)=0;
+M2C_FIELD(arg0,f32 *,0x84)=lbl_80575040;
+M2C_FIELD(arg0,s32 *,0x8c)=0;
+M2C_FIELD(arg0,s32 *,0x88)=0;
+fn_8029BE60(arg0,lbl_80575068);
+fn_8029CF10((u8*)arg0+0x1c);
+M2C_FIELD(arg0,u8 *,0x34)=0;
+M2C_FIELD(arg0,s32 *,0xb4)=0;
+M2C_FIELD(arg0,s32 *,0xb8)=0;
+M2C_FIELD(arg0,s32 *,0xbc)=0;
+}
+
 void fn_8029ADF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_8029CF40(void *);
     void fn_8029BEA0(void *, f32);
@@ -1019,13 +1073,15 @@ void fn_8029C780(GroupList *arg0) {
     M2C_UNK fn_802B1960(s32, s32);
     M2C_UNK fn_80342420(s32);
     M2C_UNK fn_80342570(s32, s32);
+    GroupLink *link;
     CallbackGroup *group;
     CallbackNode *node;
 
     if (arg0->handle != 0) {
         if (arg0->count != 0) {
+            link = &arg0->head;
             while (arg0->count != 0) {
-                group = ((GroupLink *) &arg0->head)->next;
+                group = link->next;
                 if (group != NULL) {
                     node = &group->head;
                     while (node != group->head.prev) {
