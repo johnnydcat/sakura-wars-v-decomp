@@ -8,6 +8,7 @@ extern const u8 lbl_803D1498[], lbl_803D14F0[];
 #pragma sdata_threshold 0
 extern s32 lbl_8044ED58;
 #pragma pop
+typedef struct CriLogEntry { u8 type, phase; u16 serial; void *object; s32 arg0, arg1; } CriLogEntry;
 extern u8 lbl_8044EC38[256];
 extern u8 lbl_8044ED38[32];
 #pragma push
