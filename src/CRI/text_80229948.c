@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 CriFloorCoefficient(f64 x) { if ((f64)(s32)x > x) return (s32)x-1; return (s32)x; }
 extern const f32 lbl_803CE9C0[12];
 typedef struct CriCoefficientTables { s32 handle; s32 pad4; f64 products[8][8]; s16 scaled1[8][8]; s16 scaled2[8][8]; } CriCoefficientTables;
 extern u8 lbl_80473E58[];
@@ -11726,6 +11727,7 @@ void fn_80252708(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_802527C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    #pragma dont_inline on
     M2C_UNK fn_8024E658(s32, ...);
     s32 fn_80253358(s32 *);
     void fn_802546A4(s32);
