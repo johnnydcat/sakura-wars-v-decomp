@@ -57,6 +57,25 @@ static inline void *Actor_FindById(void *manager, u32 id) {
 }
 static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==1; }
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
+s32 fn_801B2D10(void *, s32);
+static inline void *Actor_SubResource(void *p, s32 id) {
+    void *table;
+    void *entry;
+    u32 index;
+    if (!M2C_FIELD(p, void **, 0x21C)) return NULL;
+    index = fn_801B2D10(p, id);
+    table = M2C_FIELD(p, void **, 0x21C);
+    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
+    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+    if (!entry) return NULL;
+    if (!M2C_FIELD(entry, u8 *, 9)) return NULL;
+    return M2C_FIELD(entry, void **, 4);
+}
+static inline void *Actor_LinkedObject(void *p) {
+    void *q;
+    q = M2C_FIELD(p, void **, 0x1BC);
+    return M2C_FIELD(q, u8 *, 8) ? M2C_FIELD(q, void **, 0) : NULL;
+}
 M2C_UNK fn_80362BB0();
 
 typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
@@ -12531,18 +12550,22 @@ void fn_801AC52C(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x88) = lbl_805735DC;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_801AC5E4(void *arg0) {
 void *actor,*list;
 s32 state,flags,kind;
 u32 active;
 if(M2C_FIELD(arg0,u32*,4)&0x08000000) return;
-if(!(M2C_FIELD(arg0,u32*,4)&0x20000000)) return;
-if(Game_IsBusy()) return;
+active=0;
+if(M2C_FIELD(arg0,u32*,4)&0x20000000) active=1;
+if(!active) return;
+active=0;
+if(M2C_FIELD(lbl_8056FFBC,s32*,4)!=0 || M2C_FIELD(lbl_8056FFBC,s32*,8)!=0) active=1;
+if(active) return;
 if(M2C_FIELD(lbl_8056FFBC,s32*,0x10)!=0) return;
 if(!fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0xD8))) return;
+actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
 list=(u8*)lbl_8056FFBC+0x64;
-actor=M2C_FIELD(list,void**,4);
 if(!actor) return;
 flags=M2C_FIELD(M2C_FIELD(arg0,void**,0xBC),u32*,0x1C)&4;
 if(!flags && !(M2C_FIELD(actor,u32*,0xA8)&1)) return;
@@ -12551,7 +12574,6 @@ if((u32)(state-6)>3) return;
 if(!flags && RoundUpDiv(M2C_FIELD(actor,s16*,0x7A),M2C_FIELD(actor,s16*,0x7E))<=0) return;
 if(!(M2C_FIELD(actor,u32*,0x54)&0x100000)) return;
 kind=M2C_FIELD(arg0,s32*,0x48);
-if((u32)(kind-2)>1) {
 switch(kind) {
 case 0:
 if(M2C_FIELD(fn_8019F284(list,M2C_FIELD(arg0,s32*,0xD8)),s32*,0x3B4)==0) {
@@ -12563,9 +12585,9 @@ break;
 case 8:
 if(!(M2C_FIELD(fn_8019F284(list,M2C_FIELD(arg0,s32*,0xD8)),u32*,0x60)&4)) return;
 break;
-}
-} else {
+case 2: case 3:
 if(!(M2C_FIELD(fn_8019F284(list,M2C_FIELD(arg0,s32*,0xD8)),u32*,0x60)&8)) return;
+break;
 }
 M2C_FIELD(arg0,u32*,0xD4)|=3;
 if((M2C_FIELD(M2C_FIELD(arg0,void**,0xBC),u32*,0x1C)&8) &&
