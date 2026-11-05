@@ -1,6 +1,10 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+extern s32 lbl_8056FF6C;
+static inline void ClearManagerFlag(void *manager, s32 flags) {
+    if (lbl_8056FF6C == 0) M2C_FIELD(manager, s32 *, 0x248) = flags - 0x100;
+}
 typedef struct TalkBlockInit {
     u32 tag;
     u8 pad04[12];
