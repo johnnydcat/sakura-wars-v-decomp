@@ -2400,6 +2400,7 @@ void fn_80313320(void) {
     extern M2C_UNK lbl_80570608;
     M2C_UNK level;
     void *gx;
+    M2C_UNK level2;
 
     level = OSDisableInterrupts();
     *(volatile u8 *)0xCC008000 = 0x61;
@@ -2420,11 +2421,11 @@ void fn_80313320(void) {
     lbl_80570610 = 0;
     OSRestoreInterrupts(level);
     M2C_FIELD(gx, u16 *, 2) = 0;
-    level = OSDisableInterrupts();
+    level2 = OSDisableInterrupts();
     while (lbl_80570610 == 0) {
         OSSleepThread(&lbl_80570608);
     }
-    OSRestoreInterrupts(level);
+    OSRestoreInterrupts(level2);
 }
 
 void fn_803133F0(void) {
@@ -2582,6 +2583,22 @@ void __GXPEInit(void) {
     __OSUnmaskInterrupts(0x2000);
     __OSUnmaskInterrupts(0x1000);
     __peReg[5] |= 0xF;
+}
+
+void fn_80313B40(void)
+{
+    extern void *__GXData;
+    void *gx = __GXData;
+    u32 i;
+    u32 n;
+
+    n = M2C_FIELD(gx, u16 *, 0x4) * M2C_FIELD(gx, u16 *, 0x6);
+    *(volatile u8 *)0xCC008000 = 0x98;
+    *(volatile u16 *)0xCC008000 = M2C_FIELD(gx, u16 *, 0x4);
+    for (i = 0; i < n; i += 4) {
+        *(volatile s32 *)0xCC008000 = 0;
+    }
+    M2C_FIELD(gx, u16 *, 0x2) = 1;
 }
 
 void fn_80313C20(u32 arg0, u32 arg1) {
@@ -2751,7 +2768,7 @@ u32 fn_803140F0(f32 farg0) {
     M2C_FIELD(gx, u16 *, 2) = 0;
     M2C_FIELD(gx, u32 *, 0x23C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x23C),
         (0x100 - scale) | (scale - 0x100), 11, 21, 21);
-    height = ((M2C_FIELD(gx, u32 *, 0x234) >> 12) & 0x3FF) + 1;
+    height = ((M2C_FIELD(gx, u32 *, 0x234) >> 10) & 0x3FF) + 1;
     lines = (((height - 1) << 8) / scale) + 1;
     if ((u32) (scale - 0x81) <= 0x7E) {
         while ((scale & 1) == 0) {
