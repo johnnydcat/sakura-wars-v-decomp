@@ -1,5 +1,10 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline u8 *CriFindFrameSlot(void *obj, void *frame) {
+ s32 i, n=M2C_FIELD(obj,s32*,0x27EC); u8 *entry=(u8*)obj+0x27F8;
+ for(i=0;i<n;i++,entry+=0x110) { if(entry==frame) return (u8*)obj+i*0x88+0x1758; }
+ return 0;
+}
 typedef struct CriConfig80 { s32 words[20]; } CriConfig80;
 extern CriConfig80 lbl_80413728, lbl_80413778, lbl_804137C8;
 extern s32 lbl_8046E67C;
@@ -3319,9 +3324,9 @@ void fn_80232460(void *arg0) {
 #pragma use_lmw_stmw on
 M2C_UNK fn_80232500(void *arg0) {
     M2C_UNK fn_80237FF8(s32);
+    u8 *self;
     s32 temp_r27;
     s32 temp_r29;
-    u8 *self;
     void *temp_r31;
     void **temp_r30;
     s32 temp_r26;
@@ -14376,7 +14381,7 @@ fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 #pragma use_lmw_stmw on
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
 extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
-s32 mode,tableoff,hy,hx,ptr,ptr2,ptr3,offy,offx,chromaY;
+s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr,ptr2,ptr3;
 u32 y,x;
 void *table;
 s32 stride0,stride1;
@@ -14893,7 +14898,7 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
     p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
     for (i = 0; i < arg0; i++) {
-        *(s32 *) ((u8 *) p + i * 0x130) = 1;
+        p[i * 0x4C] = 1;
     }
     fn_8026C194();
     fn_8026D804();
