@@ -27,12 +27,7 @@ typedef struct HBMAlarmStorage {
     u8 alarmsA[4][0x30];
     u8 alarmsB[4][0x30];
 } HBMAlarmStorage;
-static inline void *HBMAlarmA(void *p, s32 offset) {
-    return (u8 *)p + offset + 0x468;
-}
-static inline void *HBMAlarmB(void *p, s32 offset) {
-    return (u8 *)p + offset + 0x528;
-}
+
 #pragma push
 #pragma sdata_threshold 0
 extern const f32 lbl_803D838C[5];
@@ -2178,8 +2173,9 @@ void fn_8031C9B0(void *arg0) {
  u8 c3;
  void *info;
  void *out;
+ void *self=arg0;
  len=0;
- info=M2C_FIELD(arg0,void**,4);
+ info=M2C_FIELD(self,void**,4);
  start=M2C_FIELD(info,u8**,12);
  scan=start;
  end=start+M2C_FIELD(info,s32*,0x28);
@@ -2187,19 +2183,19 @@ void fn_8031C9B0(void *arg0) {
  if((s8)c==',')break;
  len++;scan++;
  }
- M2C_FIELD(arg0,void**,0xB0)=fn_8031B6F0(len+1);
- fn_8021C474(M2C_FIELD(arg0,void**,0xB0),start,len);
+ M2C_FIELD(self,void**,0xB0)=fn_8031B6F0(len+1);
+ fn_8021C474(M2C_FIELD(self,void**,0xB0),start,len);
  second=start+len+1;
- M2C_FIELD(arg0,u8**,0xB0)[len]=0;
+ M2C_FIELD(self,u8**,0xB0)[len]=0;
  scan2=second;len2=0;
  while((c2=*scan2),(s8)c2!=0) {
  if((s8)c2==',')break;
  len2++;scan2++;
  }
- M2C_FIELD(arg0,void**,0xB4)=fn_8031B6F0(len2+1);
- fn_8021C474(M2C_FIELD(arg0,void**,0xB4),second,len2);
- out=arg0;third=second+len2;
- M2C_FIELD(arg0,u8**,0xB4)[len2]=0;
+ M2C_FIELD(self,void**,0xB4)=fn_8031B6F0(len2+1);
+ fn_8021C474(M2C_FIELD(self,void**,0xB4),second,len2);
+ out=self;third=second+len2;
+ M2C_FIELD(self,u8**,0xB4)[len2]=0;
  i=0;count=0;
  goto test;
  loop: {
@@ -2213,8 +2209,8 @@ void fn_8031C9B0(void *arg0) {
  test:
  c3=third[i];pos=third+i;
  if((s8)c3!=0 && pos<end)goto loop;
- M2C_FIELD(arg0,s32*,12)=count;
- M2C_FIELD(arg0,s32*,16)=count*3;
+ M2C_FIELD(self,s32*,12)=count;
+ M2C_FIELD(self,s32*,16)=count*3;
 }
 #pragma pop
 void fn_8031CB20(void *arg0) {
