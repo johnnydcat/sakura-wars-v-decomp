@@ -1,5 +1,6 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern s32 lbl_80422EA0[28];
 typedef struct HBMSource8031 {
     u8 pad0[0x10];
     s32 unk10;
@@ -1742,7 +1743,7 @@ void fn_8031B700(s32 arg0) {
     fn_803427E0(*(s32 *) lbl_80422F5C, arg0);
 }
 
-void fn_8031B710(void *arg0) {
+void fn_8031B710(HBMSource8031 *arg0) {
 void fn_8031C0A0(s32);
 s32 fn_8031C140(void);
 void fn_8031C150(void);
@@ -1753,19 +1754,19 @@ extern u8 lbl_80422F5C[];
 extern s32 lbl_804E73B8[];
 s32 mode;
 void *ptr;
-if(M2C_FIELD(arg0,void**,0x3c)) mode=0;
-else {mode=2; if(M2C_FIELD(arg0,s32*,0x10)) mode=1;}
+if(arg0->unk3C) mode=0;
+else {mode=2; if(arg0->unk10) mode=1;}
 if(mode==1) {
-fn_803427F0(lbl_804E7358,fn_80342050(M2C_FIELD(arg0,s32*,0x10),M2C_FIELD(arg0,s32*,0x2c),0),0x20);
+fn_803427F0(lbl_804E7358,fn_80342050(arg0->unk10,arg0->unk2C,0),0x20);
 *(void**)lbl_80422F5C=lbl_804E7358;
 }
-ptr=M2C_FIELD(arg0,void**,0x3c);
+ptr=arg0->unk3C;
 if(ptr) mode=0;
-else {mode=2; if(M2C_FIELD(arg0,s32*,0x10)) mode=1;}
+else {mode=2; if(arg0->unk10) mode=1;}
 switch(mode) {
 case 0:
 lbl_804E73B8[0]=(s32)ptr;
-*(void**)lbl_80422F5C=M2C_FIELD(arg0,void**,0x3c);
+*(void**)lbl_80422F5C=arg0->unk3C;
 break;
 case 1:
 lbl_804E73B8[0]=*(s32*)lbl_80422F5C;
