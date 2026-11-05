@@ -178,9 +178,13 @@ typedef struct RangeOwner {
 #pragma cplusplus on
 struct TaskObj {
     virtual void slot0();
-    virtual void slot1();
+    virtual s32 slot1(s32);
     virtual void update();
 };
+
+static inline s32 TaskObjSlot1(void *obj, s32 arg) {
+    return ((TaskObj *) obj)->slot1(arg);
+}
 
 struct TaskQueue {
     s32 count;
