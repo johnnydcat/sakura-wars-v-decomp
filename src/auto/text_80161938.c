@@ -26,6 +26,7 @@ typedef struct YsasObj {
 } YsasObj;
 
 #pragma cplusplus on
+extern "C" M2C_UNK fn_8000D82C(s32);
 struct DelBase4 { u8 pad[4]; };
 struct DelObj4 : DelBase4 { virtual ~DelObj4(); };
 struct DelBase10 { u8 pad[0x10]; };
@@ -1452,6 +1453,42 @@ extern "C" void fn_80167E58(void *arg0) {
     M2C_FIELD(temp, u32 *, 0xF0) &= ~0x8000;
     ((VSlot1 *) ((u8 *) arg0 + 0x34))->slot1(0x71);
 }
+
+s32 fn_801680F0(void *arg0) {
+    void fn_8019E74C(void *, void *);
+    M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
+    M2C_UNK fn_801C0A04(s32,s32);
+    s32 fn_801C0B18(s32);
+    extern const f32 lbl_80573194;
+    extern const f32 lbl_805731C0;
+    Event6678C a,b,c;
+    s32 owner, selection, manager;
+    void *p;
+    manager=M2C_FIELD(lbl_8056FFBC,s32*,0x68);
+    selection=fn_80167254(arg0);
+    if(selection==fn_801C0B18(manager)) {
+        fn_801A1818(4,0,1,-1,lbl_80573194); return 0;
+    }
+    fn_801C0A04(manager,selection);
+    fn_80165394(M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,4),M2C_FIELD(arg0,s32*,0x50)+5,0,-1,lbl_80573194,lbl_80573194);
+    p=M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,4);
+    M2C_FIELD(p,u16*,0x128)&=0xBFFF;
+    p=M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,8);
+    M2C_FIELD(p,u16*,0x128)&=0xBFFF;
+    p=M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,12);
+    M2C_FIELD(p,u32*,0xF0)&=0xFFFF7FFF;
+    M2C_FIELD(arg0,s32*,0x4C)=10;
+    M2C_FIELD(arg0,f32*,0x54)=lbl_805731C0;
+    owner=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x64),s32*,0x64);
+    switch(selection) {
+    case 0: a.zero=1; a.owner=owner; a.id=0x117; a.value=lbl_80573194; a.enabled=1; a.tail=0; fn_8019E74C(lbl_8056FFB0,&a); break;
+    case 1: b.zero=1; b.owner=owner; b.id=0x118; b.value=lbl_80573194; b.enabled=1; b.tail=0; fn_8019E74C(lbl_8056FFB0,&b); break;
+    case 2: c.zero=1; c.owner=owner; c.id=0x119; c.value=lbl_80573194; c.enabled=1; c.tail=0; fn_8019E74C(lbl_8056FFB0,&c); break;
+    }
+    fn_801A1818(2,0,1,-1,lbl_80573194);
+    return 1;
+}
+
 #pragma cplusplus reset
 
 void fn_801682CC(s32 arg0, s32 arg1) {
@@ -3020,12 +3057,11 @@ void fn_80170C50(void *arg0) {
 }
 
 #pragma global_optimizer off
-void fn_80170FD4(void *self,s32 reset) {
+void fn_80170FD4(void *arg0,s32 arg1) {
 s32 fn_8019F8C0(void*);
 extern void *lbl_8056FF68;
-void *p,*limits;
-void *arg0=self;
-s32 arg1=reset;
+void *p;
+void *limits;
 s32 value,x,y,zero,kind,lo,hi,offset;
 p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(p) limits=(u8*)M2C_FIELD(p,void**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C;else limits=0;
