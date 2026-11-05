@@ -1843,6 +1843,58 @@ void *fn_800A6CB0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_800A6D68(void *arg0) {
+void *fn_800A7F5C(void*,ResKey*,s32,ResKey*);
+void fn_800A8010(void*,void*);
+M2C_UNK fn_800A806C(s32,void*);
+M2C_UNK fn_800A80CC(void*,void*);
+void *fn_800A812C(void*,ResKey*);
+void fn_800A7038(s32,void*);
+void fn_800A73C4(s32,void*);
+void fn_800A78AC(s32,void*);
+void fn_800A7A28(s32,void*);
+void fn_800A7D3C(s32,void*);
+ResKey *p;
+void *cur;
+for(;;) {
+if(M2C_FIELD(arg0,void**,0x44)==NULL && M2C_FIELD(arg0,void**,0x40)!=NULL) {
+p=fn_800A7F5C(arg0,M2C_FIELD(arg0,ResKey**,0x40),3,NULL);
+if(p) fn_800A8010(arg0,p);
+else {
+p=fn_800A7F5C(arg0,M2C_FIELD(arg0,ResKey**,0x40),4,NULL);
+while(p) {
+if(fn_800A812C(arg0,p)) { fn_800A8010(arg0,p); goto selected; }
+if(!fn_800A7F5C(arg0,M2C_FIELD(arg0,ResKey**,0x40),1,p)) {
+fn_800A806C((s32)arg0,p);
+p=fn_800A7F5C(arg0,(ResKey*)fn_800A80CC(arg0,p),4,NULL);
+} else p=fn_800A7F5C(arg0,M2C_FIELD(p,ResKey**,0x144),4,NULL);
+}
+p=fn_800A7F5C(arg0,M2C_FIELD(arg0,ResKey**,0x40),2,NULL);
+while(p) {
+if(fn_800A812C(arg0,p)) { fn_800A8010(arg0,p); goto selected; }
+if(!fn_800A7F5C(arg0,M2C_FIELD(arg0,ResKey**,0x40),1,p)) {
+fn_800A806C((s32)arg0,p);
+p=fn_800A7F5C(arg0,(ResKey*)fn_800A80CC(arg0,p),2,NULL);
+} else p=fn_800A7F5C(arg0,M2C_FIELD(p,ResKey**,0x144),2,NULL);
+}
+fn_800A8010(arg0,M2C_FIELD(arg0,void**,0x40));
+}
+}
+selected:
+cur=M2C_FIELD(arg0,void**,0x44);
+if(!cur) break;
+switch(M2C_FIELD(cur,s32*,0x13C)) {
+case 1: fn_800A7038((s32)arg0,cur); break;
+case 2: fn_800A78AC((s32)arg0,cur); break;
+case 3: fn_800A7A28((s32)arg0,cur); break;
+case 4: fn_800A7D3C((s32)arg0,cur); break;
+case 5: fn_800A73C4((s32)arg0,cur); break;
+}
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x44),u32*,4)&0x80000000) break;
+M2C_FIELD(arg0,void**,0x44)=NULL;
+}
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_800A6FDC(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
