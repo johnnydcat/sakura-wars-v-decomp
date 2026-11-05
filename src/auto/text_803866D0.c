@@ -1593,6 +1593,27 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
     return 1;
 }
 
+M2C_UNK fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
+ f32 *out=(f32 *)arg0, *a=(f32 *)arg1, *b=(f32 *)arg2;
+ extern const f32 lbl_80575958, lbl_8057595C;
+ f32 s;
+ if(t>lbl_8057595C) t=lbl_8057595C; else if(t<lbl_80575958) t=lbl_80575958;
+ s=lbl_8057595C-t;
+ for(;count>0;count--,out+=12,a+=12,b+=12) {
+ f32 ax=a[4], ay=a[5], az=a[6], aw=a[7];
+ f32 bx=b[4], by=b[5], bz=b[6], bw=b[7];
+ f32 x=a[0]*s+b[0]*t, y=a[1]*s+b[1]*t, z=a[2]*s+b[2]*t;
+ out[0]=x; out[1]=y; out[2]=z;
+ if(aw*bw+(az*bz+(ax*bx+ay*by))>lbl_80575958) {
+ out[4]=ax*s+bx*t; out[5]=ay*s+by*t; out[6]=az*s+bz*t; out[7]=aw*s+bw*t;
+ } else {
+ out[4]=ax*s-bx*t; out[5]=ay*s-by*t; out[6]=az*s-bz*t; out[7]=aw*s-bw*t;
+ }
+ x=a[8]*s+b[8]*t; y=a[9]*s+b[9]*t; z=a[10]*s+b[10]*t;
+ out[8]=x;out[9]=y;out[10]=z;
+ }
+}
+
 #pragma use_lmw_stmw on
 void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
     typedef struct { s32 a; s32 b; s32 c; } Link;
@@ -4007,10 +4028,10 @@ M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     u32 fn_803A0E70(u32, u32);
     void *out;
 
+    out = (void *)arg0;
     if (arg4 > 0) {
         fn_8039740C((void *)arg0, arg5);
     }
-    out = (void *)arg0;
     while (arg4 > 0) {
         fn_8039EBFC(out, (u8 *)arg0 + M2C_FIELD(arg2, s32 *, 8) * 0xA0, 0xA0);
         if (!(M2C_FIELD(arg3, u32 *, 0) & 0x08000000)) {
@@ -4031,7 +4052,7 @@ M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
         fn_80396CB8((f32 *)out, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4));
         fn_80396CBC(out, M2C_FIELD(arg1, f32 *, 8));
         fn_80396D00(out, M2C_FIELD(arg1, f32 *, 0xC), M2C_FIELD(arg1, f32 *, 0x10));
-        M2C_FIELD(out, u32 *, 0x94) |= M2C_FIELD(arg1, u32 *, 0x18);
+        M2C_FIELD(out, u32 *, 0x94) = M2C_FIELD(out, u32 *, 0x94) | M2C_FIELD(arg1, u32 *, 0x18);
         M2C_FIELD(out, u32 *, 0x90) = fn_803A0E70(M2C_FIELD(out, u32 *, 0x90), M2C_FIELD(arg1, u32 *, 0x14));
         arg3 += 4;
         arg4--;
@@ -9878,6 +9899,7 @@ void fn_803A5810();
 void fn_803A580C();
 void fn_803A57F4();
 void fn_803A5854();
+extern const f32 lbl_80575C38;
 u32 t[12];
 Color4f color;
 u32 x;
@@ -9893,7 +9915,7 @@ M2C_FIELD(arg0,f32*,8)=*(f32*)&t[2];
 fn_803A5810(arg0+0x10);
 fn_803A5824((void*)arg0,fn_803A326C((void*)arg2));
 color.r=*(f32*)&t[4]; color.g=*(f32*)&t[5]; color.b=*(f32*)&t[6]; color.a=*(f32*)&t[7];
-M2C_FIELD(arg0,u32*,0x38)=PackColor4f(&color);
+M2C_FIELD(arg0,u32*,0x38)=((u8)(s32)(lbl_80575C38*color.r) | ((u8)(s32)(lbl_80575C38*color.g)<<8)) | (((u8)(s32)(lbl_80575C38*color.b)<<16) | ((s32)(lbl_80575C38*color.a)<<24));
 fn_803A580C(arg0);
 fn_803A57F4(arg0);
 M2C_FIELD(arg0,f32*,0x3C)=*(f32*)&t[8];
@@ -11782,6 +11804,7 @@ void fn_803AC664(s32 arg0, s32 arg1, ...) {
     va_end(ap);
 }
 
+#pragma dont_inline on
 s32 fn_803AC888(s32 arg0, s32 buf, s32 size, const char *fmt, va_list args) {
     s32 vsnprintf(s32, s32, const char *, va_list);
 
@@ -12784,7 +12807,7 @@ end:
 }
 
 #pragma use_lmw_stmw on
-s32 fn_803AE348(u8 *arg0, u8 *arg1) {
+s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
     void *fn_8000D7B8(u32);
     void fn_8000D82C(void *);
     M2C_UNK fn_8037EDD0();
@@ -12793,23 +12816,23 @@ s32 fn_803AE348(u8 *arg0, u8 *arg1) {
     s32 i;
     u8 **entry;
     s32 length;
-    u8 **table;
     s32 *offset;
+    u8 **table;
     u8 *node;
     u8 *src;
     offset=(s32 *)(arg1+4);
-    *(s32 *)arg1=M2C_FIELD(arg0,s32 *,8);
-    out=arg1+M2C_FIELD(arg0,s32 *,8)*4+4;
-    table=fn_8000D7B8(M2C_FIELD(arg0,s32 *,8)*4);
+    *(s32 *)arg1=arg0->count;
+    out=arg1+arg0->count*4+4;
+    table=fn_8000D7B8(arg0->count*4);
     for(i=0;i<64;i++) {
-        node=((u8 **)(arg0+12))[i];
+        node=arg0->buckets[i];
         while(node) {
             table[M2C_FIELD(node,s32 *,8)]=node;
             node=M2C_FIELD(node,u8 **,4);
         }
     }
     entry=table;
-    for(i=0;i<M2C_FIELD(arg0,s32 *,8);i++) {
+    for(i=0;i<arg0->count;i++) {
         *offset=out-arg1;
         node=*entry;
         src=*(u8 **)node;
