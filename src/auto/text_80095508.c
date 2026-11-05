@@ -273,14 +273,18 @@ extern "C" void fn_80095AB4(void *arg0) {
  void *ptr;
  ScriptPair *p;
  void *obj;
- switch(M2C_FIELD(arg0,s32*,0x58)) {
- case 0:
+ s32 state=M2C_FIELD(arg0,s32*,0x58);
+ if(state==0) goto state0;
+ if(state==1) goto state1;
+ if(state==2) goto state2;
+ return;
+ state0:
  p=M2C_FIELD(arg0,ScriptPair**,0x38);
  src.hi=p->hi; src.lo=p->lo;
  t1.v=fn_803AD5E0(&src,0);
  ((ScriptOwner*)arg0)->value=t1.p;
  M2C_FIELD(arg0,s32*,0x58)++;
- case 1:
+ state1:
  if(fn_803AD36C(&((ScriptOwner*)arg0)->value)!=0xc0) {
  obj=(void*)fn_800958D0(arg0,fn_803AD450(&((ScriptOwner*)arg0)->value));
  if(obj) {
@@ -291,12 +295,11 @@ extern "C" void fn_80095AB4(void *arg0) {
  }
  t2.v=fn_803AD7F8(&((ScriptOwner*)arg0)->value);
  ((ScriptOwner*)arg0)->value=t2.p;
- break;
+ return;
  }
  M2C_FIELD(arg0,s32*,0x58)++;
- case 2:
+ state2:
  zero=0; fn_8009429C(arg0,&zero);
- }
 }
 #pragma cplusplus reset
 #pragma global_optimizer reset
