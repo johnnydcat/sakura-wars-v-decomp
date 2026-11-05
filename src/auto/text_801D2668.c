@@ -319,6 +319,7 @@ void fn_801D30B4(void *arg0, u32 arg1, s32 arg2) {
     }
 }
 
+#pragma dont_inline reset
 void fn_801D3144(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_801D2874(void *, s32, s32, s32 *);
 
