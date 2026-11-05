@@ -42,6 +42,8 @@ struct VFileSys {
     virtual void s3();
     virtual s32 openId(s32, s32, s32, s32);
     virtual s32 openPath(s32, s32, char *, s32, s32);
+    s32 unk4;
+    char root[256];
 };
 #pragma cplusplus off
 
