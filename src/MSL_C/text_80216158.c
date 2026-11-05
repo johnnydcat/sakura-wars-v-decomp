@@ -970,6 +970,16 @@ s32 vsnprintf(char *s, u32 n, const char *format, va_list arg) {
 s32 fn_8021AC84(char *s, const char *format, va_list arg) {
     return vsnprintf(s, 0xFFFFFFFF, format, arg);
 }
+
+#pragma use_lmw_stmw on
+s32 sprintf(char *s, const char *format, ...) {
+    va_list args;
+
+    __builtin_va_info(&args);
+    return vsnprintf(s, 0xFFFFFFFF, format, args);
+}
+#pragma use_lmw_stmw reset
+
 #pragma pop
 
 s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
@@ -1567,6 +1577,35 @@ f64 fn_80224240(f64 x, s32 *eptr) {
     hx = (hx & 0x800FFFFF) | 0x3FE00000;
     *(s32 *)&x = hx;
     return x;
+}
+
+f64 fn_80224434(f64 x) {
+    extern const f64 lbl_80574F58;
+    f64 fn_802221A8(f64, f64);
+    f64 fn_80223970(f64, f64, s32);
+    s32 fn_80221E24(f64, f64 *);
+    f64 y[2];
+    f64 z = lbl_80574F58;
+    s32 n, ix;
+
+    ix = *(s32 *)&x & 0x7FFFFFFF;
+    if (ix <= 0x3FE921FB) {
+        return fn_80223970(x, z, 0);
+    } else if (ix >= 0x7FF00000) {
+        return x - x;
+    } else {
+        n = fn_80221E24(x, y);
+        switch (n & 3) {
+        case 0:
+            return fn_80223970(y[0], y[1], 1);
+        case 1:
+            return fn_802221A8(y[0], y[1]);
+        case 2:
+            return -fn_80223970(y[0], y[1], 1);
+        default:
+            return -fn_802221A8(y[0], y[1]);
+        }
+    }
 }
 
 f64 fn_80224500(f64 x) {
