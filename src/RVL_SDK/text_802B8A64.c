@@ -759,6 +759,27 @@ s32 fn_802BF600(u8 arg0) {
     return x >= 0xD4 ? -1 : 0;
 }
 
+static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
+    extern s32 lbl_80570310;
+    extern u8 lbl_804A6B90[];
+    s8 c;
+    f64 scale;
+
+    if (lbl_80570310 == 0) {
+        return -2;
+    }
+    if (p == NULL) {
+        return -4;
+    }
+    c = (s8)p[0x32];
+    if (c == 0x7F || c == -0x80) {
+        return -3;
+    }
+    scale = 0.007f * ((f64)(c - (s8)lbl_804A6B90[2]) / 10.0);
+    *value = x * (1.0 - scale);
+    return 0;
+}
+
 s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     extern s32 lbl_80570310;
     extern u8 lbl_804A6B90[];
