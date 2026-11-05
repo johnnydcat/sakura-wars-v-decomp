@@ -5233,6 +5233,26 @@ void fn_8001B53C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x84) = arg1;
 }
 
+#pragma use_lmw_stmw on
+void fn_8001B6A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 fn_8001EA6C(void *, u32);
+    s32 fn_8001ED50(void *, u32);
+    void fn_8001DA7C(void *, s32, s32, s32);
+    u32 i;
+    void *obj;
+    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0xAC) != 0) {
+        fn_8001EA6C(M2C_FIELD(arg0, void **, 0x70), M2C_FIELD(arg0, u32 *, 8));
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xB0); i++) {
+            fn_8001ED50(M2C_FIELD(arg0, void **, 0x70), i);
+            if (arg1 == M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), void **, 0x10), s32 *, 4) || arg1 == -1) {
+                obj = M2C_FIELD(arg0, void ***, 0xAC)[i];
+                if (obj != NULL) fn_8001DA7C(obj, arg2, arg3, arg4);
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_8001B764(s32 *arg0) {
     s32 fn_8001A470();
     s32 fn_8001DBB4();
