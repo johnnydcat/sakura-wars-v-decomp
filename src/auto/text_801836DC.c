@@ -7190,8 +7190,9 @@ void fn_801CE068(void*,s32);
 void fn_8039E5C8(void*,void*,void*);
 extern const f32 lbl_80573570,lbl_80573574;
 s32 id;
+s16 shortId;
 f32 radius;
-s32 a,b,c,d,e,f,g,h;
+s32 h,g,f,e,d,c,b,a;
 void fn_8006063C(void*,void*);
 fn_80174E00((u8*)arg0+0x5C,0);
 M2C_FIELD(arg0,u8*,0)=0;
@@ -7233,7 +7234,8 @@ fn_8006063C((u8*)arg0+0xA8,(u8*)arg0+0x5C);
 id=M2C_FIELD(arg1,s32*,0x90);
 M2C_FIELD(arg0,s16*,0xDE)=id;
 M2C_FIELD(arg0,s16*,0xDC)=id;
-if((s16)id<0) M2C_FIELD(arg0,s16*,0xDE)=(s16)id;
+shortId=id;
+if(shortId<0) M2C_FIELD(arg0,s16*,0xDE)=shortId;
 return arg0;
 }
 #pragma global_optimizer reset
