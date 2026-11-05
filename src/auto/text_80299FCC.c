@@ -142,6 +142,19 @@ static inline void *FindLowestPriority(void *arg0) {
  }
  return result;
 }
+static inline void InitCallbackLinks(GroupLink *link) {
+    link->prev=0;
+    link->next=0;
+}
+static inline void InitCallbackList(NotifyList *list) {
+    InitCallbackLinks((GroupLink *)&list->next);
+    list->count=0;
+    list->next=&list->next;
+    list->prev=&list->next;
+}
+static inline GroupLink *CallbackListHead(GroupList *list) {
+    return &list->head;
+}
 static inline void *initListNode(void *node) {
     s32 *p = (s32 *) node;
 
@@ -1349,9 +1362,8 @@ void fn_8029C140(void *arg0, s32 arg1) {
 #pragma opt_common_subs off
 s32 fn_8029C1E0(void *arg0,void *arg1) {
  s32 pos;
- s32 sum;
  u8 *node;
- s32 priority,best,p;
+ s32 priority,best,p,sum;
  u8 *obj,*candidate;
  fn_803519D0(fn_802A7B20()+0x354);
  sum=M2C_FIELD(arg1,u8*,0x98)+M2C_FIELD(arg1,s32*,0x50);
@@ -1454,9 +1466,14 @@ s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
     s32 fn_80342390(u32,u32,s32);
     u32 start,end;
     s32 handle;
-    GroupLink *link;
-    CallbackGroup *group;
+    void *block;
+    void *newNode;
+    s32 position;
+    s32 result;
+    s32 *p;
     CallbackNode *node;
+    CallbackGroup *group;
+    GroupLink *link;
     M2C_UNK fn_802B1800(void*,s32);
     M2C_UNK fn_802B1960(s32,s32);
     M2C_UNK fn_80342420(s32);
@@ -1464,9 +1481,9 @@ s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
     if(arg0->handle) {
  if(arg0->handle!=0) {
  if(arg0->count!=0) {
- link=&arg0->head;
+ link=(GroupLink*)((u32)arg0+8);
  while(arg0->count!=0) {
- group=link->next;
+ group=M2C_FIELD(link,CallbackGroup **,4);
  if(group!=0) {
  node=&group->head;
  while(node!=group->head.prev) {
@@ -1493,21 +1510,22 @@ s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
     {
         void *fn_80342450(s32,s32,s32);
         M2C_UNK fn_802B1930(s32,s32*,void*);
-        void *block;
-        void *newNode;
-        s32 end;
-        s32 result;
         block=fn_80342450(arg0->handle,0x14,4);
         if(!block) result=0;
         else {
-            s32 *p=(s32*)block;
+            p=(s32*)block;
             newNode=block;
             if(p) {
-                p[0]=0; p[1]=0; p[3]=0; p[4]=0; p[2]=0;
-                p[3]=(s32)(p+3);p[4]=(s32)(p+3);
+                M2C_FIELD(p,s32*,0)=0;
+                M2C_FIELD(p,s32*,4)=0;
+                M2C_FIELD(p,void**,0xC)=0;
+                M2C_FIELD(p,void**,0x10)=0;
+                M2C_FIELD(p,s32*,8)=0;
+                M2C_FIELD(p,void**,0xC)=(void*)((u32)p+0xC);
+                M2C_FIELD(p,void**,0x10)=(void*)((u32)p+0xC);
             }
-            end=(s32)arg0+8;
-            fn_802B1930((s32)arg0+4,&end,newNode);
+            position=(s32)arg0+8;
+            fn_802B1930((s32)arg0+4,&position,newNode);
             result=1;
         }
         if(!result) return 0;
