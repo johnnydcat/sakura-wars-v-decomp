@@ -2462,7 +2462,6 @@ extern "C" void fn_800F35AC(void *arg0, s32 arg1) {
     u32 idx;
     u32 i;
     s32 flag;
-    void (**vtable)(void *, s32);
 
     if (fn_8019F8C0((s32) arg0 + 0x34) == 0xD) {
         if (M2C_FIELD(arg0, void **, 0x4CC) != NULL) {
