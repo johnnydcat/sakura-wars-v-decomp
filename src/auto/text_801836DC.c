@@ -1662,7 +1662,7 @@ fn_8006063C((u8*)dest+0x4C);
 
 #pragma dont_inline off
 
-#pragma global_optimizer reset
+#pragma global_optimizer on
 void fn_80187CE8(s32 arg0, s32 arg1) {
     void *fn_80187768(void *, s32);
     fn_80187768((void *) (arg0 - 0x14), arg1);
