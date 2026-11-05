@@ -9981,7 +9981,7 @@ extern "C" void fn_8010C2CC(void *arg0) {
             obj=M2C_FIELD(arg0,void**,0x2C);
             fn_801AF724(owner,M2C_FIELD(obj,s32*,0x90),M2C_FIELD(M2C_FIELD(obj,void**,0x46C),s32*,0x90),0,1,lbl_80572758,angle,lbl_80572758);
             obj=M2C_FIELD(arg0,void**,0x2C);
-            M2C_FIELD(M2C_FIELD(obj,void**,0x10),void (**)(void*,s32),0x50)(obj,0xE);
+            ((ActorVt *)obj)->v18(0xE);
             M2C_FIELD(arg0,s32*,0x34)++;
         }
         break;
