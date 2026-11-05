@@ -10307,7 +10307,7 @@ s32 fn_8026F320(void *arg0) {
         return 0;
     }
     *(Unk8026F320Slot *) lbl_80476180 = *(Unk8026F320Slot *) (p + 8);
-    if (fn_8027CDE8(((Unk8026F320Slot *) (p + 8))->unk10, lbl_80476180) != 1) {
+    if (fn_8027CDE8(((Unk8026F320Slot *) lbl_80476180)->unk10, lbl_80476180) != 1) {
         fn_802305E0(v);
         ret = 0;
     } else {
@@ -16869,6 +16869,27 @@ M2C_UNK fn_8028BC40(void *arg0) {
     fn_8028FE80();
     fn_8028B4C8(arg0);
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8028C220(void *arg0, void *arg1, void *arg2, s32 *arg3) {
+s32 fn_8028F9B0(void *, s32, s32, s32 *);
+M2C_UNK fn_80292A0C(s32 *, s32, void *);
+extern void *lbl_80570108;
+s32 handle; s32 result; s32 *ctx;
+ctx=M2C_FIELD(lbl_80570108,s32 **,0x48);
+result=fn_8028F9B0(arg0,0,1,ctx);
+if(result!=1) { if(result==0) return -0xCF; return result; }
+if(fn_802896F8(ctx,arg1)!=0) return -0x69;
+handle=M2C_FIELD(arg1,s32 *,0x70+M2C_FIELD(arg1,s32 *,0x68)*4);
+M2C_FIELD(arg0,s32 *,0x20)=M2C_FIELD(arg1,s32 *,0x14);
+fn_80292A0C(ctx,*arg3,(u8 *)arg0+0x24);
+result=fn_8028F9B0(arg0,handle,1,ctx);
+if(result!=1) { if(result==0) return -0xCF; return result; }
+result=0;
+if(fn_802897BC(ctx,arg2)!=0) result=-0x69;
+return result;
+}
+#pragma use_lmw_stmw reset
 
 void fn_8028C410(s32 arg0) {
     M2C_UNK fn_8028B55C(s32);
