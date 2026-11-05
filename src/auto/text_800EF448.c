@@ -5562,9 +5562,10 @@ for(i=0;i<7;i++,p+=0x10){
 if(!(M2C_FIELD(p,f32 *,0x8C)<zero)){
 obj=(void *)fn_8019F2E8(lbl_8056FFBC+0x64,i+1,0);
 if(obj){
+f32 dy=M2C_FIELD(arg0,f32 *,0xFC);
 f32 x=M2C_FIELD(obj,f32 *,0xBC)+zero;
 f32 z=M2C_FIELD(obj,f32 *,0xC4)+zero;
-f32 y=M2C_FIELD(obj,f32 *,0xC0)+M2C_FIELD(arg0,f32 *,0xFC);
+f32 y=M2C_FIELD(obj,f32 *,0xC0)+dy;
 M2C_FIELD(obj,f32 *,0xBC)=x;
 M2C_FIELD(obj,f32 *,0xC0)=y;
 M2C_FIELD(obj,f32 *,0xC4)=z;
