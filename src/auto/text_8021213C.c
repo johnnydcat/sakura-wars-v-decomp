@@ -405,7 +405,7 @@ M2C_FIELD(arg0,s32*,0x58)++;
 case 1:
 b.v=fn_803AD5E0(&base,0); value=b.p;
 while(fn_803AD36C(&value)!=0xC0){
-c.v=fn_803AD394(&value); fn_80212B20(arg0,c.p.b);
+c.v=fn_803AD394(&value); ((s32 (*)(void *,s32,s32))fn_80212B20)(arg0,c.p.b,0);
 d.v=fn_803AD7F8(&value);value=d.p;
 }
 zero=0;fn_8009429C(arg0,&zero);break;
