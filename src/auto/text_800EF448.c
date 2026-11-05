@@ -6965,10 +6965,10 @@ obj=fn_8001787C(0xB8);
 if(obj) obj=fn_80103E00(obj,arg0,arg1,arg2,arg3);
 return (s32)obj;
 case 5:
-for(i=1,offset=4;i<8;i++,offset+=4) {
+for(i=1;i<8;i++) {
 obj=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,i,0);
 if(obj) {
-p=(u8*)arg0+offset;
+p=(u8*)arg0+i*4;
 if(M2C_FIELD(p,s32*,0x4CC)==1) {
 if(lbl_8056FF6C==0) {
 s32 sum=(1<<i)+M2C_FIELD(lbl_8056FF68,s32*,0x248);
