@@ -2279,7 +2279,6 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 #pragma dont_inline off
-#pragma scheduling off
 void fn_801F7FE8(void *arg0){
  s32 fn_801E7ABC(s32);
  M2C_UNK fn_803A1240(f32*,f32*,s32);
