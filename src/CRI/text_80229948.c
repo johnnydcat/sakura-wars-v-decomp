@@ -11419,7 +11419,8 @@ extern u8 lbl_804131F8[],lbl_8041361C[];
 extern void *lbl_8046E738[];
 extern s32 lbl_80471D88,lbl_80471D8C;
 s32 result;
-void *obj,*p;
+void *obj;
+s32 p;
 obj=lbl_8046E738[0];
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804131F8+4);
 result=0;
@@ -11428,8 +11429,8 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_8041361C+
 lbl_80471D88++;
 lbl_80471D8C++;
 if(lbl_8046E734==1) {
-p=fn_802519D4();
-if(((s32 (*)(void *))fn_8024E654)((u8 *)p+0x5C)==1) {
+p=(s32)fn_802519D4();
+if(((s32 (*)(void *))fn_8024E654)((void *)(p+0x5C))==1) {
 if(lbl_8046E734==1) fn_8027B104();
 M2C_FIELD(p,s32 *,0x5C)=0;
 }
@@ -16050,7 +16051,9 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
  M2C_FIELD(sub,CriState24*,0x1C)=M2C_FIELD(sub,CriState24*,0x6C);
 }
 
+#pragma push
 #pragma use_lmw_stmw off
+#pragma global_optimizer off
 void fn_802778A8(void *arg0,void *arg1) {
 s32 type,hours,minutes,seconds,frames,field,rate,half;
 hours=M2C_FIELD(arg0,s32*,8);
@@ -16077,7 +16080,7 @@ M2C_FIELD(arg1,s32*,0x10)=seconds;
 M2C_FIELD(arg1,s32*,0x14)=frames;
 M2C_FIELD(arg1,s16*,0x1E)=field;
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 s32 fn_802779F8(void *arg0, void *arg1, void *arg2, s32 arg3) {
     s32 fn_8027E748(s32,s32);
     s32 fn_80272BE8(s32,s32);
