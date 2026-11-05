@@ -25,6 +25,9 @@ typedef struct Vtbl802A2A50 {
 } Vtbl802A2A50;
 
 M2C_UNK fn_802A3350();
+M2C_UNK fn_8021C474();
+M2C_UNK fn_8021C4E4();
+s32 strlen();
 
 #pragma cplusplus on
 struct VOpen {
