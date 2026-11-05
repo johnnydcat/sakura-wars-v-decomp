@@ -102,6 +102,12 @@ struct VObj {
     virtual void slot5();
     virtual void slot6();
 };
+struct SoundTypeNode { SoundTypeNode *parent; u32 unk4; };
+struct SoundTyped { virtual SoundTypeNode *type(); };
+extern "C" SoundTypeNode lbl_805701F8;
+extern "C" s32 fn_803087A0(void);
+extern "C" void fn_802AA3E0(void *, void *);
+extern "C" M2C_UNK fn_802AB080(void *);
 struct VDtorObj {
     virtual void destroy(s32);
 };
