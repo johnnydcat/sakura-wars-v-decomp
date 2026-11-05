@@ -2482,6 +2482,8 @@ s32 fn_80229258(void) {
     return M2C_FIELD(gTRKCPUState, s32 *, 0x80);
 }
 
+#pragma push
+#pragma global_optimizer off
 s32 TRKTargetSupportRequest(void) {
 extern u8 gTRKCPUState[1072];
 M2C_UNK fn_80224D90(void *,M2C_UNK);
@@ -2520,6 +2522,7 @@ done:
 M2C_FIELD(gTRKCPUState,s32 *,128)+=4;
 return result;
 }
+#pragma pop
 
 s32 TRKTargetStopped(void) {
     extern u8 gTRKState[164];
