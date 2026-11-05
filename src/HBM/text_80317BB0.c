@@ -1612,6 +1612,26 @@ void fn_80319E80(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x43) = 0;
 }
 
+static inline void StartRumbleAlarm_80319E90(s32 obj) {
+extern u8 lbl_804E7278[];
+s32 fn_802C3C40(s32);
+M2C_UNK fn_802C3C90(s32,s32,s32);
+void fn_8034B4F0(void *,s32);
+M2C_UNK fn_8034B0C0(void *);
+void OSSetAlarm(void *,s64,void (*)(void *,void *));
+void fn_803198B0(void);
+s32 channel = M2C_FIELD(obj, s32 *, 0);
+void *alarm;
+if (fn_802C3C40(channel) != 0) {
+fn_802C3C90(channel, 2, 0);
+alarm = lbl_804E7278 + channel * 0x30;
+fn_8034B4F0(alarm, channel);
+fn_8034B0C0(alarm);
+OSSetAlarm(alarm, (*(u32*)0x800000F8/4/1000)*1000, (void (*)(void *,void *))fn_803198B0);
+M2C_FIELD(obj, u8 *, 0x41) = 1;
+}
+}
+
 void fn_80319E90(s32 arg0) {
 extern u8 lbl_804E7278[];
 s32 fn_8031AB50(s32, s32);
