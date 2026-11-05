@@ -18351,6 +18351,40 @@ s32 fn_80283854(void *arg0, u32 *arg1) {
     return 1;
 }
 
+s32 fn_802838C8(void *,s32,s32 *);
+#pragma use_lmw_stmw on
+s32 fn_80283A24(void *arg0, s32 arg1, s32 *arg2) {
+s32 check;
+s32 i;
+u8 *entry;
+u8 *found;
+u32 id;
+s32 status;
+s32 ok=0;
+s32 valid;
+s32 type;
+s32 value;
+*arg2=0;
+status=M2C_FIELD(arg0,s32 *,0)+1;
+if((((u32)status << __cntlzw(status ^ 2)) >> 31)==0) valid=0;
+else { type=M2C_FIELD(arg0,s32 *,0xC); if(type==0x6B || type>=0x6E) ok=1; valid=ok!=0; }
+if(valid==0) found=0;
+else {
+found=0; i=0; entry=M2C_FIELD(arg0,u8 **,4)+0x180;
+do {
+id=fn_80282404(entry+0x18,fn_80282748(0x18,0x19));
+if(id==(u32)arg1) { found=entry; break; }
+i++; entry+=0x40;
+} while(i<26);
+}
+if(found==0) return 0;
+if(fn_802838C8(arg0,arg1,&check)==0) return 0;
+if(check!=2) return 0;
+*arg2=fn_80282404(found+0x1A,fn_80282748(0x1A,0x1B));
+return 1;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw on
 s32 fn_80283B60(void *arg0, s32 arg1, s32 *arg2) {
 s32 i;
