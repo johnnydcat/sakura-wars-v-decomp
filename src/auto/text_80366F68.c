@@ -9581,6 +9581,15 @@ void *fn_8038215C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_8038224C(void *,s32);
+extern "C" void fn_8038255C(void *);
+extern "C" void fn_8038239C(void *);
+extern "C" s32 fn_803827A4(void *);
+extern "C" void fn_803828B0(void *);
+extern "C" M2C_UNK OSCancelThread(s32);
+extern "C" M2C_UNK fn_8000D744(s32);
+extern "C" M2C_UNK fn_8021AAB4(void *,...);
 #pragma dont_inline on
 void *fn_8038224C(void *arg0,s32 arg1){
 extern u8 lbl_8043978C[];
@@ -9600,7 +9609,7 @@ fn_8038255C(arg0);
 fn_8038239C(arg0);
 fn_80382794(arg0);
 fn_80382704(arg0);
-M2C_FIELD(M2C_FIELD(arg0,void**,0x10),void(**)(void*,void*),0x18)(arg0,arg0);
+((Obj*)arg0)->slot4(arg0);
 if(M2C_FIELD(arg0,s32*,0x54)){
 if(!fn_803827A4(arg0))OSCancelThread(M2C_FIELD(arg0,s32*,0x54));
 thread=M2C_FIELD(arg0,s32*,0x54);
@@ -9620,6 +9629,7 @@ if(arg1>0)fn_8000D810(arg0);
 return arg0;
 }
 #pragma dont_inline reset
+#pragma cplusplus reset
 
 #pragma pop
 
