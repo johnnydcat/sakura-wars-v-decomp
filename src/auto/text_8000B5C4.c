@@ -5492,6 +5492,7 @@ void fn_800160D0(s32 arg0) {
     lbl_8056FD34 = arg0;
 }
 
+#pragma push
 void *fn_800160D8(void *arg0, s32 arg1, s32 arg2) {
  M2C_UNK fn_800177E8(void*);
  void *fn_80010EB8(void*);
@@ -5538,6 +5539,7 @@ void *fn_800160D8(void *arg0, s32 arg1, s32 arg2) {
  M2C_FIELD(arg0,s32*,0x34)=1;
  return arg0;
 }
+#pragma pop
 
 void *fn_80016240(void *arg0, s32 arg1) {
     M2C_UNK fn_80010EF4(s32, s32);
@@ -22781,6 +22783,7 @@ extern const f32 lbl_80571668;
 extern const f32 lbl_8057166C;
 void *data;
 u32 raw;
+s32 kind;
 fn_80022978(arg0);
 M2C_FIELD(arg0,u8**,4)=lbl_803E6EF8;
 fn_8037E2BC((u8 *)arg0+0x30);
@@ -22800,7 +22803,8 @@ M2C_FIELD(arg0,u32*,0x14)|=0x40;
 }
 if(fn_80022E30(arg0)!=0) M2C_FIELD(arg0,u32*,0x14)|=0x40;
 data=M2C_FIELD(arg0,void**,0x2C);
-switch((s32)ABDA_SWAP32(M2C_FIELD(data,u32*,8))) {
+kind=(s32)ABDA_SWAP32(M2C_FIELD(data,u32*,8));
+switch(kind) {
 case -1: M2C_FIELD(arg0,s32*,0x9C)=0; break;
 case 0: M2C_FIELD(arg0,s32*,0x9C)=2; break;
 case 1: M2C_FIELD(arg0,s32*,0x9C)=1; break;
