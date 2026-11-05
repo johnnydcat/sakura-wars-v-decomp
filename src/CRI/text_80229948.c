@@ -17350,9 +17350,9 @@ s32 fn_8026EE44(void *arg0) {
     void fn_8027E608(s32, s32, s32);
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 fn_8026F228(void *, s32 *, s32 *);
-    u8 *self = arg0;
     u8 *cfg;
     u8 *obj;
+    u8 *self = arg0;
     s32 ret;
     u8 *t;
 
@@ -17981,6 +17981,7 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
 
 #pragma push
 #pragma dont_inline off
+#pragma opt_propagation off
 s32 fn_80270088(s32 arg0, s32 arg1raw) {
     typedef struct { s32 v[6]; } Cfg24;
     s32 fn_80272BE8(s32, s32);
@@ -19186,7 +19187,7 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 obj;
     s32 remaining;
     s32 result;
-    s32 cbarg;
+    void *cbarg;
     void (*cb1)(void *, s32);
     void (*cb2)(s32, s32);
 
@@ -19196,7 +19197,7 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     cb1 = (void (*)(void *, s32))sp18.unk4;
     if (obj == 0) return 1;
     cb2 = (void (*)(s32, s32))sp18.unk8;
-    cbarg = sp18.unkC;
+    cbarg = (void *)sp18.unkC;
     if (((s32 (*)(void *, s32))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x24))((void *)obj, 0) < arg3) {
         result = 0;
     } else {
@@ -19219,7 +19220,7 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     if (result == 1) {
         if (cb1) cb1((void *)arg0, arg1);
-        if (cb2) cb2(cbarg, arg1);
+        if (cb2) cb2((s32)cbarg, arg1);
     }
     return result;
 }
@@ -20173,7 +20174,7 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     return 0;
 }
 
-#pragma pop
+#pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
 void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
