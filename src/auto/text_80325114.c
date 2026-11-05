@@ -116,6 +116,7 @@ struct VObj80326 {
     virtual void s19();
     virtual void s20(s32, s32, s32);
 };
+static inline void *Lookup80326(void *obj, s32 key) { return ((VObj80326 *)obj)->s13(key, 1); }
 struct VDtor80328 {
     virtual void s0();
     virtual void s1();
@@ -524,10 +525,10 @@ void fn_80326560(struct { u8 *vtbl; s32 unk4; void *next; void *prev; s32 unk10;
 
 #pragma cplusplus on
 extern "C" void *fn_80326230(void *, s32);
+#pragma cplusplus on
 extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
     extern u8 lbl_80423E90[];
-    void *node;
-    void *end;
+    struct It { void *p; } it, end;
     void *current;
     void *sp8;
     DtorObj8032 *child;
@@ -542,13 +543,13 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
             child->~DtorObj8032();
             fn_803427E0(lbl_804E73B8[0], M2C_FIELD(arg0,s32 *,0x10));
         }
-        node = M2C_FIELD(arg0,void **,8);
-        end = (char *)arg0 + 8;
-        while (node != end) {
-            current = node;
-            node = *(void **)node;
+        it.p = M2C_FIELD(arg0,void **,8);
+        end.p = (char *)arg0 + 8;
+        while (it.p != end.p) {
+            current = it.p;
+            it.p = *(void **)it.p;
             sp8 = current;
-            fn_80331160((char *)arg0 + 4, &sp8);
+            fn_80331160((void *)((s32)arg0 + 4), &sp8);
             child = (DtorObj8032 *)((char *)current - 4);
             child->~DtorObj8032();
             fn_803427E0(lbl_804E73B8[0], (s32)child);
