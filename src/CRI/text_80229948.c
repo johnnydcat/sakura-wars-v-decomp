@@ -8879,15 +8879,15 @@ s32 fn_802584D4(void *arg0, void *arg1) {
     return M2C_FIELD(arg0, s32 *, 0xCFC);
 }
 
-s32 fn_80259190(void *arg0, void **arg1) {
+s32 fn_80259190(CriBufferOwner *arg0, void **arg1) {
 s32 fn_80259608(s32);
 BufRange rest;
 s32 ptr, aligned;
-((void (*)(void *,s32,s32,void *))M2C_FIELD(*arg1,void **,0x18))(arg1,1,0x7FFFFFFF,(u8 *)arg0+0xD2C);
-ptr=M2C_FIELD(arg0,s32 *,0xD2C);
+((void (*)(void *,s32,s32,void *))M2C_FIELD(*arg1,void **,0x18))(arg1,1,0x7FFFFFFF,&arg0->range);
+ptr=arg0->range.start;
 aligned=ptr&~3;
-fn_802449D0((BufRange *)((u8 *)arg0+0xD2C),aligned+(((ptr-aligned)*8+7)>>3)+4-ptr,(BufRange *)((u8 *)arg0+0xD2C),&rest);
-((void (*)(void *,s32,void *))M2C_FIELD(*arg1,void **,0x20))(arg1,0,(u8 *)arg0+0xD2C);
+fn_802449D0((BufRange *)(&arg0->range),aligned+(((ptr-aligned)*8+7)>>3)+4-ptr,(BufRange *)(&arg0->range),&rest);
+((void (*)(void *,s32,void *))M2C_FIELD(*arg1,void **,0x20))(arg1,0,&arg0->range);
 ((void (*)(void *,s32,void *))M2C_FIELD(*arg1,void **,0x1C))(arg1,1,&rest);
 fn_80259608((s32)arg1);
 return 0;
