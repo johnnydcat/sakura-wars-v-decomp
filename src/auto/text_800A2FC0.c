@@ -7210,8 +7210,9 @@ it.words[0]=first.words[0];it.words[1]=first.words[1];
 while(fn_803AD36C(&it)!=0xC0) {
 value.value=fn_803ADAB8(&it,lbl_803B9708+0x27);
 if(arg1==(s32)value.words[1]) {
-M2C_FIELD((u8 *)arg0+M2C_FIELD(arg0,s32 *,0xF8)*8,u32 *,0x38)=it.words[0];
-M2C_FIELD((u8 *)arg0+M2C_FIELD(arg0,s32 *,0xF8)*8,u32 *,0x3C)=it.words[1];
+u8 *entry=(u8 *)arg0+M2C_FIELD(arg0,s32 *,0xF8)*8;
+M2C_FIELD(entry,u32 *,0x38)=it.words[0];
+M2C_FIELD(entry,u32 *,0x3C)=it.words[1];
 M2C_FIELD((u8 *)arg0+M2C_FIELD(arg0,s32 *,0xF8)*4,s32 *,0xB8)=1;
 M2C_FIELD(arg0,s32 *,0xF8)++;
 return;
