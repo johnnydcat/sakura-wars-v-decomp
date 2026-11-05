@@ -1161,9 +1161,9 @@ void *fn_800D9798();
 void *fn_800D980C();
 M2C_UNK fn_800D9CB4(s32);
 extern u8 lbl_803DDD20[];
+u8 *p;
 void *dst;
 void *src;
-u8 *p;
 s32 value;
 u32 size;
 if (arg0 == NULL) return 0;
@@ -5117,7 +5117,7 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 }
 
 #pragma global_optimizer off
-#pragma scheduling on
+#pragma scheduling off
 #pragma dont_inline on
 M2C_UNK fn_80014458(s32 arg0) {
     void OSPanic(void *, s32, void *, ...);
@@ -21299,6 +21299,34 @@ void fn_80056C4C(void *arg0) {
             fn_8036B2A0(v, M2C_FIELD(arg0, f32 *, 0x4C), M2C_FIELD(arg0, f32 *, 0x50));
         }
     }
+}
+
+void fn_80056CC4(void *arg0) {
+    M2C_UNK fn_8036AF20(s32, s32);
+    M2C_UNK fn_8036B8D0(s32, s32);
+    f32 fn_80381560(s32);
+    f32 f29, f30, f31;
+    f32 q;
+
+    M2C_FIELD(arg0, f32 *, 0x48) = lbl_805715A8 + SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C));
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x2C) == 8) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x30);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), u32 *, 0x38) =
+            ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x10));
+    } else if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20) != 0) {
+        fn_8036AF20(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x30));
+        fn_8036B8D0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20),
+                    ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x10)));
+    }
+    f30 = lbl_805715A4 / fn_80381560(M2C_FIELD(arg0, s32 *, 0x3C));
+    f29 = lbl_805715A4 / fn_80381560(M2C_FIELD(arg0, s32 *, 0x40));
+    f31 = fn_80381560(M2C_FIELD(arg0, s32 *, 0x34) % M2C_FIELD(arg0, s32 *, 0x3C));
+    q = fn_80381560(M2C_FIELD(arg0, s32 *, 0x34) / M2C_FIELD(arg0, s32 *, 0x3C));
+    M2C_FIELD(arg0, f32 *, 0x4C) = f30 * f31;
+    M2C_FIELD(arg0, f32 *, 0x50) = f29 * q;
+    M2C_FIELD(arg0, f32 *, 0x54) = f30 * (lbl_805715A4 + f31);
+    M2C_FIELD(arg0, f32 *, 0x58) = f29 * (lbl_805715A4 + q);
+    M2C_FIELD(arg0, u32 *, 0x0) &= ~0x40000000;
 }
 
 void fn_80056E44(void *arg0) {
