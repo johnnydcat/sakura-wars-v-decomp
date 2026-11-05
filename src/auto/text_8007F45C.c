@@ -309,8 +309,32 @@ s32 fn_8007FAB4(void *arg0) {
     return count;
 }
 
+void fn_8007FB18(void *arg0,s32 arg1) {
+void *fn_8007F9D4(void *,s32); void *fn_8007FA0C(void *,void *,s32);
+void fn_8007FCE8(void *,void *); void fn_8007FCF0(void *); void *memcpy(void *,const void *,u32);
+u32 data[8]; u32 zero[8]; u32 tmp; f32 f;
+void *self=arg0; void *found=NULL; s32 mode=arg1; f32 *src; u32 *dst; void *p; void *q; s32 empty; s32 i; u32 x;
+for(p=fn_8007F9D4(self,-1);p;p=fn_8007FA0C(self,p,-1)) {
+if(M2C_FIELD(p,s32*,0x9C)==0 && ((mode && (M2C_FIELD(p,u32*,4)&0x40)) || (!mode && !(M2C_FIELD(p,u32*,4)&0x40)))) {
+q=M2C_FIELD(p,void**,0xB8); empty=1;
+if(M2C_FIELD(q,u32*,0x74)>>24) empty=0;
+else if(M2C_FIELD(q,u32*,0x78)>>24) empty=0;
+else if(M2C_FIELD(q,u32*,0x7C)>>24) empty=0;
+else if(M2C_FIELD(q,u32*,0x80)>>24) empty=0;
+if(!empty) {q=M2C_FIELD(p,void**,0xC8); found=q?M2C_FIELD(q,void**,0xE0):NULL; if(found) break;}
+}}
+if(found) { x=M2C_FIELD(found,u32*,8);
+memcpy(data,(u8*)found+(((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000))),32);
+tmp=data[0]; data[0]=__lwbrx(&tmp,0);
+src=(f32*)data; dst=data+1; for(i=0;i<7;i++) {f=*++src; *dst++=__lwbrx(&f,0);}
+fn_8007FCE8(self,data);
+} else {zero[0]=0; zero[1]=0; zero[2]=0; zero[3]=0; zero[4]=0; zero[5]=0; zero[6]=0; zero[7]=0; fn_8007FCE8(self,zero);}
+fn_8007FCF0(self);
+}
+
 #pragma dont_inline off
 
+#pragma global_optimizer reset
 void fn_8007FFAC(void *arg0, s32 arg1, s32 arg2) {
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);
