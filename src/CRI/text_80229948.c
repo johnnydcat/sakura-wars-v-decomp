@@ -9316,6 +9316,22 @@ void fn_8024935C(void) {
     }
 }
 
+static inline void CriSettingsDefaults802494A4(s32 *s) {
+    M2C_FIELD(s, s32 *, 0x14) = 0x10;
+    M2C_FIELD(s, s32 *, 0x0) = 1;
+    M2C_FIELD(s, s32 *, 0x4) = 8;
+    M2C_FIELD(s, s32 *, 0xC) = 0xC;
+    M2C_FIELD(s, s32 *, 0x10) = 0xE;
+    M2C_FIELD(s, s32 *, 0x18) = 0x18;
+}
+static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
+    M2C_FIELD(s, s32 *, 0x14) = M2C_FIELD(src, s32 *, 0x10);
+    M2C_FIELD(s, s32 *, 0x0) = M2C_FIELD(src, s32 *, 0x0);
+    M2C_FIELD(s, s32 *, 0x4) = M2C_FIELD(src, s32 *, 0x4);
+    M2C_FIELD(s, s32 *, 0xC) = M2C_FIELD(src, s32 *, 0x8);
+    M2C_FIELD(s, s32 *, 0x10) = M2C_FIELD(src, s32 *, 0xC);
+    M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
+}
 void fn_802494A4(s32 arg0) {
     M2C_UNK fn_80245CF0(void);
     void fn_80245854(s32, s32);
