@@ -124,7 +124,6 @@ struct VObj80076368 {
 };
 extern "C" M2C_UNK fn_8000D810(void *);
 #pragma cplusplus reset
-void fn_80075480(void) {}
 void fn_80075484(u8 *arg0, u32 arg1) {
     u8 *group;
     u8 *cur;
