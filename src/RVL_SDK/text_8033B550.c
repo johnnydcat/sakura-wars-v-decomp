@@ -1129,7 +1129,7 @@ s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 i;
     s32 p;
     s32 off;
-    u32 v;
+    s32 v;
     s32 ret;
 
     ret = 0;
@@ -1147,7 +1147,12 @@ s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             DCFlushRange((void *)e[0], e[1]);
             e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p + off);
             v = e[0];
-            e[0] = v ? v + 0x80000000 : 0;
+            if (v != 0) {
+                v = v + (s32)0x80000000;
+            } else {
+                v = 0;
+            }
+            e[0] = v;
         }
         p = 0;
         for (i = 0; (u32)i < M2C_FIELD(arg0, u32 *, 0x10); i++, p += 8) {
@@ -1155,10 +1160,15 @@ s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             DCFlushRange((void *)e[0], e[1]);
             e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p);
             v = e[0];
-            e[0] = v ? v + 0x80000000 : 0;
+            if (v != 0) {
+                v = v + (s32)0x80000000;
+            } else {
+                v = 0;
+            }
+            e[0] = v;
         }
         DCFlushRange(M2C_FIELD(arg0, void **, 0x18), (M2C_FIELD(arg0, u32 *, 0x10) + M2C_FIELD(arg0, u32 *, 0x14)) * 8);
-        M2C_FIELD(arg0, s32 *, 0x18) = arg4 ? arg4 + 0x80000000 : 0;
+        M2C_FIELD(arg0, s32 *, 0x18) = arg4 ? arg4 + (s32)0x80000000 : 0;
     }
     return ret;
 }
@@ -3730,20 +3740,20 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  va_list ap;
  u32 i;
  void *frame;
+ char *messages = lbl_804282F0;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(lbl_804282F0,file,line);
- OSReport(lbl_804282F0+0x18);
+ OSReport(messages,file,line);
+ OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
  while(frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16) {
- OSReport(lbl_804282F0+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
+ OSReport(messages+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
  frame=M2C_FIELD(frame,void**,0);
  }
  PPCHalt();
 }
-
 s32 fn_8034D3B0(s8 *dst, s8 *src) {
 s32 i, value;
 if(src != NULL) {
@@ -3887,7 +3897,7 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
     fn_802BC100(0, 0, 0x280, 0x1E0);
 }
 
-s32 fn_8034F440(s32 arg0, u16 arg1) {
+s32 fn_8034F440(u32 arg0, u32 arg1) {
     extern u16 lbl_80428640[];
     extern u16 lbl_804287C0[];
     u32 hi;
@@ -5505,7 +5515,7 @@ void *fn_80355070(void *arg0) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     s32 IOS_IoctlAsync(s32, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK);
     void __OSDefaultResetCallback(void);
-    void __OSStateEventHandler(void);
+    s32 __OSStateEventHandler(s32);
     extern void *ResetCallback_805707AC;
     extern s32 StmEhRegistered_805707A0;
     extern s32 StmEhDesc_8057079C;
@@ -5548,7 +5558,7 @@ M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
 void __OSDefaultPowerCallback(void);
 void __OSDefaultResetCallback(void);
-void __OSStateEventHandler(void);
+s32 __OSStateEventHandler(s32);
 extern void *PowerCallback_805707A8,*ResetCallback_805707AC;
 extern s32 ResetDown_80570790,StmReady_80570794,StmVdInUse_805707A4,StmImDesc_80570798,StmEhDesc_8057079C,StmEhRegistered_805707A0;
 extern u8 StmEhInBuf_804EED60[],StmEhOutBuf_804EED80[];
@@ -6069,6 +6079,26 @@ s32 fn_80356660(void) {
         return 0;
     }
     return 1;
+}
+
+s32 fn_80356710(s32 *arg0) {
+    extern u8 lbl_80435538[];
+    u8 file[0x8C];
+    s32 sum = 0;
+    s32 i;
+
+    for (i = 1; i < 0x1020 / 4; i++) {
+        sum += arg0[i];
+    }
+    arg0[0] = sum;
+    if (fn_80347D80((s32)lbl_80435538, file, 2) != 0) {
+        return 0;
+    }
+    if ((u32)fn_803472B0((s32 *)file, (s32)arg0, 0x1020) != 0x1020) {
+        fn_80347F90(file);
+        return 0;
+    }
+    return fn_80347F90(file) == 0;
 }
 
 extern s64 __OSExpireTime;
