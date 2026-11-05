@@ -5632,14 +5632,18 @@ extern "C" void *fn_800175B8(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80017668(void *arg0) {
+extern "C" void fn_80017668(void *arg0) {
+#pragma dont_inline on
 M2C_UNK fn_80367690(M2C_UNK);
 u32 state=M2C_FIELD(arg0,u32 *,0x34);
-if(state==0) {
+switch(state) {
+case 0:
 if(--M2C_FIELD(arg0,u32 *,0x38)==0) M2C_FIELD(arg0,u32 *,0x34)=1;
-} else if(state==1) {
+break;
+case 1:
 if(M2C_FIELD(arg0,s32 *,0x3C)) M2C_FIELD(arg0,u32 *,0x34)=2;
-} else if(state==2) {
+break;
+case 2:
 if(M2C_FIELD(M2C_FIELD(arg0,void **,0x48),u32 *,0x54)&0x100) {
 if(M2C_FIELD(arg0,s32 *,0x40)) M2C_FIELD(arg0,s32 *,0x40)=0;
 else M2C_FIELD(arg0,s32 *,0x40)=1;
