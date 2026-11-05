@@ -27375,6 +27375,7 @@ fn_8000E950(fn_800B4758(&e),x,y,z);
 }
 #pragma cplusplus reset
 
+#pragma cplusplus off
 void *fn_800662E0(void *arg0, s32 arg1) {
     M2C_UNK fn_80063E80(void *, s32);
     M2C_UNK fn_80017884(void *);
