@@ -4,6 +4,16 @@
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
 typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
+static inline void CameraSetVectors(void *obj, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h) {
+ M2C_FIELD(obj,f32*,0xC0)=a;
+ M2C_FIELD(obj,f32*,0xC4)=b;
+ M2C_FIELD(obj,f32*,0xC8)=c;
+ M2C_FIELD(obj,f32*,0xCC)=d;
+ M2C_FIELD(obj,f32*,0xD0)=e;
+ M2C_FIELD(obj,f32*,0xD4)=f;
+ M2C_FIELD(obj,f32*,0xD8)=g;
+ M2C_FIELD(obj,f32*,0xDC)=h;
+}
 volatile u32 __IPCRegs[8] : 0xCD000000;
 extern u8 Scb_804EE300[84];
 typedef struct AlarmEntry {
