@@ -1,13 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
-static inline u32 Color_Modulate(u32 a, u32 c) {
-    if (c == 0xFFFFFFFF) return a;
-    return ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
-           (((((a >> 16) & 0xFF) * ((c >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
-           (((((a >> 8) & 0xFF) * ((c >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
-           (((a & 0xFF) * (c & 0xFF) + 0xFF) >> 8);
-}
 static inline s32 ValidateLanguage(void *obj,s32 n,const char *text) {
 M2C_UNK fn_800179FC(s32,void*,...);
 if(n<0 || n>8) { fn_800179FC((s32)obj,(void*)(text+0x1b),text+0x33,n); return 0; }
@@ -8686,9 +8679,9 @@ fn_8036E4CC(3,1);
 fn_8036E4D0(M2C_FIELD(arg0,s32*,0x680),0);
 fn_8036E664(4);
 QuadVertex_Set(&v[0],M2C_FIELD(arg0,f32*,0x3c)-lbl_80571EC0,M2C_FIELD(arg0,f32*,0x40)-lbl_80571EC0,M2C_FIELD(arg0,f32*,0x4c),lbl_80571EA0,lbl_80571EA0,-1);
-QuadVertex_Set(&v[1],M2C_FIELD(arg0,f32*,0x3c)-lbl_80571EC0,M2C_FIELD(arg0,f32*,0x48)+lbl_80571EC0,M2C_FIELD(arg0,f32*,0x4c),lbl_80571EA0,lbl_80571EAC,-1);
-QuadVertex_Set(&v[2],M2C_FIELD(arg0,f32*,0x44)+lbl_80571EC0,M2C_FIELD(arg0,f32*,0x40)-lbl_80571EC0,M2C_FIELD(arg0,f32*,0x4c),lbl_80571EAC,lbl_80571EA0,-1);
-QuadVertex_Set(&v[3],M2C_FIELD(arg0,f32*,0x44)+lbl_80571EC0,M2C_FIELD(arg0,f32*,0x48)+lbl_80571EC0,M2C_FIELD(arg0,f32*,0x4c),lbl_80571EAC,lbl_80571EAC,-1);
+QuadVertex_Set(&v[1],M2C_FIELD(arg0,f32*,0x3c)-lbl_80571EC0,lbl_80571EC0+M2C_FIELD(arg0,f32*,0x48),M2C_FIELD(arg0,f32*,0x4c),lbl_80571EA0,lbl_80571EAC,-1);
+QuadVertex_Set(&v[2],lbl_80571EC0+M2C_FIELD(arg0,f32*,0x44),M2C_FIELD(arg0,f32*,0x40)-lbl_80571EC0,M2C_FIELD(arg0,f32*,0x4c),lbl_80571EAC,lbl_80571EA0,-1);
+QuadVertex_Set(&v[3],lbl_80571EC0+M2C_FIELD(arg0,f32*,0x44),lbl_80571EC0+M2C_FIELD(arg0,f32*,0x48),M2C_FIELD(arg0,f32*,0x4c),lbl_80571EAC,lbl_80571EAC,-1);
 fn_8036E6F8((s32)v,4,4);
 fn_8036E564(M2C_FIELD(arg0,s32*,0x34));
 QuadVertex_Set(&v[0],M2C_FIELD(arg0,f32*,0x3c),M2C_FIELD(arg0,f32*,0x40),M2C_FIELD(arg0,f32*,0x4c),M2C_FIELD(arg0,f32*,0x50),M2C_FIELD(arg0,f32*,0x54),-1);
