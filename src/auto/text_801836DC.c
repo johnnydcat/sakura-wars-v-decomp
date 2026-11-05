@@ -1,6 +1,8 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+extern f32 lbl_8057360C;
+static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==1; }
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
 M2C_UNK fn_80362BB0();
 
@@ -6532,12 +6534,12 @@ extern const f32 lbl_80573528;
 DrawQuad v;
 f32 rect[4];
 f32 z;
-s32 i;
-u32 color;
-s32 ctx;
-u32 old;
-s32 mode;
 u8 *p=arg0;
+u16 old;
+u32 color;
+s32 mode;
+s32 ctx;
+s32 i;
 fn_8000FC28();
 z=lbl_80573528;
 i=0;
