@@ -160,6 +160,46 @@ s32 fn_80149E6C(void *arg0) {
     return 1;
 }
 
+void fn_8014A114(void *arg0, u32 arg1) {
+ void fn_8014A22C(void *);
+ void fn_8014A244(void *,s32);
+ void fn_8014A2C4(void *,f32);
+ void fn_8014A30C(void *);
+ extern void *lbl_8056FF88;
+ extern void *lbl_8056FFBC;
+ extern const f32 lbl_80572F1C, lbl_80572F20;
+ s32 first[2], second[2];
+ void *p;
+ s32 state;
+ if(M2C_FIELD(arg0,u32 *,4)&0x80000000) return;
+ switch(arg1) {
+case 2: case 12: case 16: case 33: case 35: case 39: case 50: case 55: case 57: case 82: case 92: case 120: case 121:
+fn_8014A22C(arg0); break;
+case 98:
+if(lbl_8056FF88) p=M2C_FIELD(lbl_8056FF88,void **,0x88); else p=NULL;
+state=M2C_FIELD(M2C_FIELD(p,void **,0x80),s32 *,0x50);
+switch(state) {
+case 1: fn_8014A30C(arg0); break;
+case 0: case 2: case 3: case 4: case 5: case 6: case 7: fn_8014A22C(arg0); break;
+}
+break;
+case 34: case 36: case 40: case 56: case 60: case 95:
+fn_8014A244(arg0,0); break;
+case 74:
+first[0]=1; first[1]=0; fn_8014A244(arg0,(s32)first); break;
+case 3: case 15: case 83:
+fn_8014A2C4(arg0,lbl_80572F1C); break;
+case 72:
+fn_8014A2C4(arg0,lbl_80572F20); break;
+case 79: case 91: case 100: case 113: case 116: case 118:
+second[1]=1; second[0]=0; fn_8014A244(arg0,(s32)second); break;
+case 11:
+if(M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) fn_8014A30C(arg0); break;
+case 119:
+fn_8014A30C(arg0); break;
+}
+}
+
 void fn_8014A22C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 1) {
         M2C_FIELD(arg0, s32 *, 0x4C) = 4;
@@ -246,7 +286,7 @@ void *b,*a,*p;
 s32 *arg1;
 s32 state, busy, mode;
 arg1=(s32 *)input;
-a=M2C_FIELD(lbl_8056FFBC,void **,0x68);
+a=active_actor();
 b=current_actor();
 if(!a || !b) return 0;
 if(!actor_ready(a)) return 0;
