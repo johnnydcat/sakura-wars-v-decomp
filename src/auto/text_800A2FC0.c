@@ -3262,7 +3262,6 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
-#pragma global_optimizer off
 void fn_800AB130(void *arg0) {
     void fn_800AB44C(s32);
     void fn_800AB470(s32);
@@ -15163,7 +15162,7 @@ s32 state;
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,100,(s8)(number/10));
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,101,(s8)(number%10));
 row=arg1*128; col=arg2*16;
-entry=(u32)arg0+row+col;
+entry=col+(row+(u32)arg0);
 state=M2C_FIELD(entry,s32*,0x150);
 if(state==0) goto empty;
 if(state==8) goto special;
@@ -15180,7 +15179,7 @@ normal:
 fn_8001B7E4(M2C_FIELD(base,s32*,offset),1,102,(s8)(state-1));
 digits:
 if(M2C_FIELD(entry,s32*,0x150)) {
-entry=(u32)arg0+row+col;
+entry=col+(row+(u32)arg0);
 a=fn_800D9CD8(M2C_FIELD(entry,u32*,0x154));
 b=fn_800D9D00(M2C_FIELD(entry,u32*,0x154));
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,103,(s8)(a/10));
@@ -19312,7 +19311,7 @@ void *fn_800DF564(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-#pragma dont_inline off
+#pragma dont_inline on
 #pragma global_optimizer off
 void fn_800DF6A4(void *arg0) {
  M2C_UNK fn_80011D50(s32,s32,s32); M2C_UNK fn_8001941C(M2C_UNK);
@@ -19323,8 +19322,10 @@ void fn_800DF6A4(void *arg0) {
  void *p; u32 inputFlags; u32 inputMask; u32 flags;
  switch(M2C_FIELD(arg0,s32 *,0x34)) {
  case 0:
- if(!(M2C_FIELD(arg0,u32 *,4)&0x10000000)) return;
- BeginTaskDF6A4(arg0);
+ if(!(M2C_FIELD(arg0,s32 *,4)&0x10000000)) return;
+ M2C_FIELD(arg0,s32 *,0x34)=1;
+ M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)|0x80000000)&~0x30000000;
+ M2C_FIELD(arg0,s32 *,0x38)=0;
  case 1:
  if(++M2C_FIELD(arg0,s32 *,0x38)<10) break;
  if(M2C_FIELD(arg0,s32 *,0x40)) fn_80011D50(M2C_FIELD(arg0,s32 *,0x44),1,0);
