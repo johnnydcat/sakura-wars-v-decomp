@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+typedef M2C_UNK ActorUpdateReturn;
 extern s8 lbl_8056FFD8;
 extern s32 lbl_8056FFE0[2];
 extern u8 lbl_80405310[];
