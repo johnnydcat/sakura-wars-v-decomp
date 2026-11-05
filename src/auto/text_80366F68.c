@@ -455,8 +455,8 @@ M2C_UNK fn_80366FC0(void *arg0) {
 typedef struct Ent66 { u16 idx; u16 a; u16 b; struct Ent66 *next; } Ent66;
 typedef struct { u8 pad[0x14]; Ent66 ent[256]; } Pool66;
 Pool66 *pool = (Pool66 *)arg0;
-s32 i;
 u8 *p = arg0;
+s32 i;
 for (i = 0; i < 256; i++, p += 12) {
 M2C_FIELD(p, u16 *, 0x14) = i;
 M2C_FIELD(p, u16 *, 0x16) = 0;
@@ -6897,6 +6897,11 @@ void *fn_80373D78(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 4) |= 0x1000;
     return arg0;
 }
+
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
+
 void fn_80373FB8(ChainObj *arg0) {
     ChainObj *temp_r4;
 
