@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct TaskStateDF6A4 { u32 unk0, flags; u8 pad8[0x2C]; s32 state, timer; void *input; s32 alternate, first, second; void *child; } TaskStateDF6A4;
 typedef struct TaskFlagsDF6A4Bits { u32 reserved:3; u32 requested:1; u32 remaining:28; } TaskFlagsDF6A4Bits;
 static inline u32 TaskFlagsDF6A4(void *task, u32 mask) { return M2C_FIELD(task,u32 *,4) & mask; }
 static inline u32 InputFlagsDF6A4(void *input, u32 mask) { return M2C_FIELD(input,u32 *,0x54) & mask; }
@@ -1506,7 +1507,7 @@ M2C_UNK fn_8009AE54(void *, Elem14 *);
     ScriptCommand5720 *p;
     u32 flags=M2C_FIELD(arg0,u32*,4);
     if(flags & 0x20000000) {
-        if(flags & 0x08000000) return;
+        if(!(flags & 0x08000000)) {
         M2C_FIELD(arg0,s32*,0x65C)=arg1;
 do {
         if(!M2C_FIELD(arg0,void**,0x1C)) {
@@ -1548,6 +1549,7 @@ do {
         }
         break;
         } while(1);
+        }
     }
 #pragma cplusplus reset
 }
@@ -14416,6 +14418,62 @@ else fn_800D0DDC(arg0,M2C_FIELD(node,s32 *,0x14),2);
 } else fn_800D0DDC(arg0,M2C_FIELD(node,s32 *,0x14),arg1);
 node=M2C_FIELD(node,void **,0x3C);
 }
+}
+
+void fn_800D1594(void *arg0) {
+    M2C_UNK fn_80009360(s32);
+    M2C_UNK fn_80009480(s32);
+    M2C_UNK fn_80009598(s32);
+    M2C_UNK fn_800096B8(s32);
+    M2C_UNK fn_800097E0(s32);
+    M2C_UNK fn_800098F4(s32);
+    M2C_UNK fn_80009A1C(s32);
+    void *list;
+    void *e;
+    s32 id;
+
+    list = M2C_FIELD(arg0, void **, 0x50);
+    if (M2C_FIELD(list, s32 *, 0x34) <= 0) e = NULL;
+    else e = fn_800D861C(list, 0);
+    if (__rlwnm(1, __cntlzw(M2C_FIELD(e, u32 *, 0x34)), 31, 31)) id = -1;
+    else id = M2C_FIELD(fn_800D85C8(e, M2C_FIELD(e, s32 *, 0x1C)), s32 *, 0x14);
+    fn_80009360(id);
+    list = M2C_FIELD(arg0, void **, 0x50);
+    if (M2C_FIELD(list, s32 *, 0x34) <= 0) e = NULL;
+    else e = fn_800D861C(list, 1);
+    if (__rlwnm(1, __cntlzw(M2C_FIELD(e, u32 *, 0x34)), 31, 31)) id = -1;
+    else id = M2C_FIELD(fn_800D85C8(e, M2C_FIELD(e, s32 *, 0x1C)), s32 *, 0x14);
+    fn_80009480(id);
+    list = M2C_FIELD(arg0, void **, 0x50);
+    if (M2C_FIELD(list, s32 *, 0x34) <= 0) e = NULL;
+    else e = fn_800D861C(list, 2);
+    if (__rlwnm(1, __cntlzw(M2C_FIELD(e, u32 *, 0x34)), 31, 31)) id = -1;
+    else id = M2C_FIELD(fn_800D85C8(e, M2C_FIELD(e, s32 *, 0x1C)), s32 *, 0x14);
+    fn_80009598(id);
+    list = M2C_FIELD(arg0, void **, 0x50);
+    if (M2C_FIELD(list, s32 *, 0x34) <= 0) e = NULL;
+    else e = fn_800D861C(list, 3);
+    if (__rlwnm(1, __cntlzw(M2C_FIELD(e, u32 *, 0x34)), 31, 31)) id = -1;
+    else id = M2C_FIELD(fn_800D85C8(e, M2C_FIELD(e, s32 *, 0x1C)), s32 *, 0x14);
+    fn_800096B8(id);
+    list = M2C_FIELD(arg0, void **, 0x50);
+    if (M2C_FIELD(list, s32 *, 0x34) <= 0) e = NULL;
+    else e = fn_800D861C(list, 4);
+    if (__rlwnm(1, __cntlzw(M2C_FIELD(e, u32 *, 0x34)), 31, 31)) id = -1;
+    else id = M2C_FIELD(fn_800D85C8(e, M2C_FIELD(e, s32 *, 0x1C)), s32 *, 0x14);
+    fn_800097E0(id);
+    list = M2C_FIELD(arg0, void **, 0x50);
+    if (M2C_FIELD(list, s32 *, 0x34) <= 0) e = NULL;
+    else e = fn_800D861C(list, 5);
+    if (__rlwnm(1, __cntlzw(M2C_FIELD(e, u32 *, 0x34)), 31, 31)) id = -1;
+    else id = M2C_FIELD(fn_800D85C8(e, M2C_FIELD(e, s32 *, 0x1C)), s32 *, 0x14);
+    fn_800098F4(id);
+    list = M2C_FIELD(arg0, void **, 0x50);
+    if (M2C_FIELD(list, s32 *, 0x34) <= 0) e = NULL;
+    else e = fn_800D861C(list, 6);
+    if (__rlwnm(1, __cntlzw(M2C_FIELD(e, u32 *, 0x34)), 31, 31)) id = -1;
+    else id = M2C_FIELD(fn_800D85C8(e, M2C_FIELD(e, s32 *, 0x1C)), s32 *, 0x14);
+    fn_80009A1C(id);
 }
 
 #pragma cplusplus reset
