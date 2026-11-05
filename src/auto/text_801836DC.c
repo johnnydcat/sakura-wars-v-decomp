@@ -2612,12 +2612,12 @@ void fn_80189FD8(s32 arg0, s32 arg1) {
 }
 
 void fn_8018A458(void *arg0) {
-    M2C_UNK fn_8018A680(void);
+    M2C_UNK fn_8018A680(void *);
     void *fn_800A6B60(void);
     M2C_UNK fn_801BE2D0(void *);
     void *obj;
 
-    fn_8018A680();
+    fn_8018A680(arg0);
     obj = fn_800A6B60();
     M2C_FIELD(obj, s32 *, 0x18) = (s32) (M2C_FIELD(obj, s32 *, 0x18) & 0xF10F7FFF);
     fn_801BE2D0(arg0);
@@ -11581,7 +11581,9 @@ f32 limit, old;
 s32 done;
 flags=M2C_FIELD(arg0,u32 *,0x14);
 if (!(flags&0x40000000)) {
-switch(flags&0x20000000) { case 0: return; default: break; }
+if(flags&0x20000000) goto active;
+return;
+active:
 limit=M2C_FIELD(arg0,f32 *,0x100);
 done=0;
 if (limit>lbl_80573694 && M2C_FIELD(arg0,f32 *,0xF8)>=limit) done=1;
