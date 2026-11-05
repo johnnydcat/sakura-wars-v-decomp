@@ -86,6 +86,72 @@ void fn_802B0320(void *arg0, void *arg1) {
     }
 }
 
+s32 fn_802B03B0(WsdReader *arg0, u8 *arg1, s32 arg2) {
+    void *fn_802AFB70(u8, s32, void *);
+    extern const f32 lbl_805751E8;
+    u8 *ref;
+    u8 *info;
+
+    ref = (u8 *)arg0->unk4 + arg2 * 8;
+    ref = fn_802AFB70(ref[0xC], M2C_FIELD(ref, s32 *, 0x10), (u8 *)arg0->unk4 + 8);
+    info = fn_802AFB70(ref[0], M2C_FIELD(ref, s32 *, 4), (u8 *)arg0->unk4 + 8);
+    if (arg0->unk0->version >= 0x102) {
+        M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(info, f32 *, 0);
+        arg1[4] = info[4];
+        arg1[5] = info[5];
+        arg1[6] = info[6];
+        arg1[7] = info[7];
+        arg1[8] = info[8];
+        arg1[9] = info[9];
+    } else if (arg0->unk0->version >= 0x101) {
+        M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(info, f32 *, 0);
+        arg1[4] = info[4];
+        arg1[5] = info[5];
+        arg1[6] = 0;
+        arg1[7] = 0;
+        arg1[8] = 0;
+        arg1[9] = 0x7F;
+    } else {
+        M2C_FIELD(arg1, f32 *, 0) = lbl_805751E8;
+        arg1[4] = 0x40;
+        arg1[5] = 0;
+        arg1[6] = 0;
+        arg1[7] = 0;
+        arg1[8] = 0;
+        arg1[9] = 0x7F;
+    }
+    return 1;
+}
+
+s32 fn_802B04D0(WsdReader *arg0,void *arg1,s32 arg2,s32 arg3) {
+void *fn_802AFB70(u8,s32,void *);
+extern const f32 lbl_805751E8;
+void *a; void *b; void *c; void *d;
+a=arg0->unk4;
+b=(u8 *)a+arg2*8;
+c=fn_802AFB70(M2C_FIELD(b,u8 *,0xC),M2C_FIELD(b,s32 *,0x10),(u8 *)a+8);
+d=(u8 *)fn_802AFB70(M2C_FIELD(c,u8 *,0x10),M2C_FIELD(c,s32 *,0x14),(u8 *)arg0->unk4+8)+arg3*8;
+c=fn_802AFB70(M2C_FIELD(d,u8 *,4),M2C_FIELD(d,s32 *,8),(u8 *)arg0->unk4+8);
+M2C_FIELD(arg1,s32 *,0)=M2C_FIELD(c,s32 *,0);
+M2C_FIELD(arg1,u8 *,4)=M2C_FIELD(c,u8 *,4);
+M2C_FIELD(arg1,u8 *,5)=M2C_FIELD(c,u8 *,8);
+M2C_FIELD(arg1,u8 *,6)=M2C_FIELD(c,u8 *,5);
+M2C_FIELD(arg1,u8 *,7)=M2C_FIELD(c,u8 *,6);
+M2C_FIELD(arg1,u8 *,8)=M2C_FIELD(c,u8 *,7);
+M2C_FIELD(arg1,u8 *,9)=M2C_FIELD(c,u8 *,12);
+M2C_FIELD(arg1,u8 *,12)=M2C_FIELD(c,u8 *,13);
+if(arg0->unk0->version>=0x101) {
+M2C_FIELD(arg1,u8 *,10)=M2C_FIELD(c,u8 *,14);
+M2C_FIELD(arg1,u8 *,11)=M2C_FIELD(c,u8 *,15);
+M2C_FIELD(arg1,f32 *,16)=M2C_FIELD(c,f32 *,16);
+} else {
+M2C_FIELD(arg1,u8 *,10)=0x40;
+M2C_FIELD(arg1,u8 *,11)=0;
+M2C_FIELD(arg1,f32 *,16)=lbl_805751E8;
+}
+return 1;
+}
+
 s32 fn_802B05F0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
     void fn_802AFBA0(void *, s32);
     s32 fn_802AFC20(void *, u32);
@@ -167,6 +233,48 @@ void fn_802B0760(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_8029CF10((u8 *) arg0 + 0xF8);
     M2C_FIELD(arg0, u8 *, 0xCF) = 0;
     M2C_FIELD(arg0, s32 *, 0x114) = 0;
+}
+
+void fn_802B0A20(void *arg0) {
+ s32 fn_802A7B20(void);
+ M2C_UNK fn_803519D0(s32);
+ M2C_UNK fn_80351AB0(s32);
+ M2C_UNK fn_802A7FC0(s32,void *);
+ s32 fn_8029B430(void);
+ M2C_UNK fn_8029B550(s32,void *);
+ M2C_UNK fn_802B1200(void *);
+ M2C_UNK fn_8029AE70(void *);
+ M2C_UNK fn_8029B410(s32);
+ void *part;
+ void *node;
+ s32 flag;
+ fn_803519D0(fn_802A7B20()+0x354);
+ fn_803519D0(fn_802A7B20()+0x354);
+ if(M2C_FIELD(arg0,u8 *,0xCD)!=0) {
+ part=arg0;
+ if(arg0!=NULL) part=(u8 *)arg0+0xC0;
+ fn_802A7FC0(fn_802A7B20(),part);
+ M2C_FIELD(arg0,u8 *,0xCD)=0;
+ }
+ if(M2C_FIELD(arg0,u8 *,0xCC)!=0) {
+ part=arg0;
+ if(arg0!=NULL) part=(u8 *)arg0+0xB4;
+ fn_8029B550(fn_8029B430(),part);
+ M2C_FIELD(arg0,u8 *,0xCC)=0;
+ }
+ fn_803519D0(fn_802A7B20()+0x354);
+ node=M2C_FIELD(arg0,void **,0x114);
+ flag=0;
+ if(node!=NULL && M2C_FIELD(node,u8 *,0x36)!=0) flag=1;
+ if(flag) {
+ fn_802B1200(arg0);
+ fn_8029AE70(M2C_FIELD(arg0,void **,0x114));
+ }
+ if(M2C_FIELD(arg0,void **,0x114)!=NULL) fn_8029B410(M2C_FIELD(arg0,s32 *,0x114));
+ M2C_FIELD(arg0,void **,0x114)=NULL;
+ fn_80351AB0(fn_802A7B20()+0x354);
+ fn_80351AB0(fn_802A7B20()+0x354);
+ fn_80351AB0(fn_802A7B20()+0x354);
 }
 
 void fn_802B0B50(void *arg0, u32 arg1) {
@@ -269,22 +377,20 @@ void fn_802B1760(s32 arg0) {
 
 s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
     s32 result;
-    s32 c1;
-    s32 c0;
+    s16 c1;
+    s16 c0;
     s32 idx;
-    s16 scale;
-    u16 yn1;
-    s16 sample;
+    s32 yn1;
+    s32 ps;
 
-    sample = arg1 << 12;
+    ps = arg0->ps;
     yn1 = arg0->yn1;
-    idx = arg0->ps >> 4;
-    scale = 1 << (arg0->ps & 0xF);
+    idx = ps >> 4;
     c0 = arg0->coef[idx][0];
     c1 = arg0->coef[idx][1];
-    result = (s16) yn1 * c0;
-    result += arg0->yn2 * c1;
-    result += (sample >> 1) * scale;
+    result = c0 * (s16) yn1;
+    result += c1 * arg0->yn2;
+    result += (s16) (1 << (ps & 0xF)) * ((s16) (arg1 << 12) >> 1);
     result >>= 10;
     result += 1;
     result >>= 1;
