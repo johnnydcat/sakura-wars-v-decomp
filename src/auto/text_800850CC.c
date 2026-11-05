@@ -41,8 +41,9 @@ void fn_800850CC(void *arg0) {
     s32 a,b,c,d;
     void *obj;
     s32 count;
+    s32 p;
     s32 result;
-    s32 p=fn_80095D1C(0x105);
+    p=fn_80095D1C(0x105);
     if(!p) {
         empty.obj=NULL; empty.value.i=0; empty.type=0;
         M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
@@ -660,8 +661,7 @@ if(count==0) fn_8037D0E8(obj,0);
 }
 return;
 }
-v=&b;
-v->obj=NULL; v->value.i=result!=0; v->type=0;
+v=VariantBoolInit(&b,result);
 M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,v);
 if(&v->obj!=NULL) {
