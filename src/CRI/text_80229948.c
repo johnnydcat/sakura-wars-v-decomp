@@ -19854,12 +19854,14 @@ i++; entry+=0x40;
 }
 if(found==0) return 0;
 value=fn_80282404(found+0x19,fn_80282748(0x19,0x1A));
-if(value==0) value=1;
-else if(value==1) value=2;
-else if(value==2) value=6;
-else if(value==3) value=7;
-else if(value==4) value=8;
-else value=0;
+switch(value) {
+case 0: value=1;break;
+case 1: value=2;break;
+case 2: value=6;break;
+case 3: value=7;break;
+case 4: value=8;break;
+default:value=0;break;
+}
 *arg2=value;
 return 1;
 }
