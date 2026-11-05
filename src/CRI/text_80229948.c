@@ -77,6 +77,10 @@ typedef struct {
     s32 size;
 } BufRange;
 typedef struct {
+    u8 pad[0xD2C];
+    BufRange range;
+} CriBufferOwner;
+typedef struct {
     void (*func)(s32, u8 *);
     s32 arg;
 } MsgHook;
@@ -15683,6 +15687,16 @@ s32 fn_80290738(s32 arg0, s32 arg1, s32 *arg2) {
         return -100;
     }
     return 0;
+}
+
+void *fn_80290E2C(u8 *arg0) {
+lbl_80570114 = arg0;
+memcpy(lbl_8048AA20, arg0 + lbl_80415778[0], lbl_80415778[1]-lbl_80415778[0]);
+memcpy(lbl_8048AA20+1, lbl_80570114 + lbl_80415778[1], lbl_80415778[2]-lbl_80415778[1]);
+memcpy(lbl_8048AA20+4, lbl_80570114 + lbl_80415778[2], lbl_80415778[3]-lbl_80415778[2]);
+memcpy(lbl_8048AA20+8, lbl_80570114 + lbl_80415778[3], lbl_80415778[4]-lbl_80415778[3]);
+memcpy(lbl_8048AA20+10, lbl_80570114 + lbl_80415778[4], lbl_80415778[5]-lbl_80415778[4]);
+return lbl_8048AA20;
 }
 
 s32 fn_80290EFC(void) {
