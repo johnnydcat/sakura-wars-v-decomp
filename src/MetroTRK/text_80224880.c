@@ -1184,6 +1184,40 @@ s32 fn_80227104(void) {
     return 0;
 }
 
+s32 fn_80227ABC(void) {
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    s32 TRKTargetStopped(void);
+    s32 TRKTargetContinue(void);
+    extern s32 lbl_805700D0;
+    s32 id;
+
+    if (TRKTargetStopped() == 0) {
+        s32 buf[0x10];
+
+        fn_8022502C(buf, 0, 0x40);
+        id = lbl_805700D0 + 1;
+        *(u8 *) &buf[1] = 0x80;
+        buf[0] = 0x40;
+        *(u8 *) &buf[2] = 0x16;
+        buf[3] = id;
+        lbl_805700D0 = id; lbl_805700D0 += 1;
+        ((s32 (*)(void *, s32)) fn_80225864)(buf, 0x40);
+        return 0;
+    } else {
+        s32 buf[0x10];
+
+        fn_8022502C(buf, 0, 0x40);
+        id = lbl_805700D0 + 1;
+        *(u8 *) &buf[1] = 0x80;
+        buf[0] = 0x40;
+        *(u8 *) &buf[2] = 0;
+        buf[3] = id;
+        lbl_805700D0 = id; lbl_805700D0 += 1;
+        ((s32 (*)(void *, s32)) fn_80225864)(buf, 0x40);
+        return TRKTargetContinue();
+    }
+}
+
 s32 fn_80227E04(void) {
     s32 fn_8022947C(void);
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
