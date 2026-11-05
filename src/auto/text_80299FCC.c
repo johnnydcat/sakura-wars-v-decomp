@@ -79,13 +79,13 @@ static inline void ClearGroupList(GroupList *arg0) {
  link=&arg0->head;
  while(arg0->count!=0) {
  group=link->next;
- if(group!=NULL) {
+ if(group!=0) {
  node=&group->head;
  while(node!=group->head.prev) {
  node=node->next;
- if(node!=NULL && node->func!=NULL) node->func(node->arg0,node->arg1,node->arg2);
+ if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
  }
- if(&group->count!=NULL)fn_802B1800(&group->count,0);
+ if(&group->count!=0)fn_802B1800(&group->count,0);
  }
  fn_802B1960((s32)&arg0->count,(s32)group);
  }
@@ -829,14 +829,14 @@ void *node;
 fn_803519D0(fn_802A7B20()+0x354);
 irq=OSDisableInterrupts();
 if(lbl_80570188==0) {
-lbl_8048BF24[0]=0;
-lbl_8048BF24[1]=(s32)&lbl_8048BF24[1];
-lbl_8048BF24[2]=(s32)&lbl_8048BF24[1];
+((NotifyList*)lbl_8048BF24)->count=0;
+((NotifyList*)lbl_8048BF24)->next=&((NotifyList*)lbl_8048BF24)->next;
+((NotifyList*)lbl_8048BF24)->prev=&((NotifyList*)lbl_8048BF24)->next;
 __register_global_object(lbl_8048BF24,fn_8029B4C0,lbl_8048BF18);
 lbl_80570188=1;
 }
 OSRestoreInterrupts(irq);
-node=(void*)lbl_8048BF24[1];
+node=(void*)((NotifyList*)lbl_8048BF24)->next;
 goto check;
 loop:
 {
@@ -849,16 +849,16 @@ check:
 {
 s32 irq2=OSDisableInterrupts();
 if(lbl_80570188==0) {
-s32 *list=lbl_8048BF24;
-list[0]=0;
-list[1]=(s32)&list[1];
-list[2]=(s32)&list[1];
+NotifyList *list=(NotifyList*)lbl_8048BF24;
+list->count=0;
+list->next=&list->next;
+list->prev=&list->next;
 __register_global_object(list,fn_8029B4C0,lbl_8048BF18);
 lbl_80570188=1;
 }
 OSRestoreInterrupts(irq2);
 }
-if(node!=&lbl_8048BF24[1]) goto loop;
+if(node!=&((NotifyList*)lbl_8048BF24)->next) goto loop;
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 
@@ -926,14 +926,14 @@ s32 fn_8029B8A0(void *arg0, const char *arg1) {
  s32 entry, ok, i;
  entry=fn_803039D0((s32)arg1);
  if(entry<0) return 0;
- if(!fn_80303CE0(entry,(u8 *)arg0+0x14C)) ok=0;
+ if(!fn_80303CE0(entry,(void *)((u32)arg0+0x14C))) ok=0;
  else {
  aligned=(void *)(((u32)buffer+31)&~31);
  M2C_FIELD(arg0,u8 *,0x188)=1;
- if(fn_80304300((u8 *)arg0+0x14C,aligned,0x40,0,2)!=0x40) ok=0;
+ if(fn_80304300((void *)((u32)arg0+0x14C),aligned,0x40,0,2)!=0x40) ok=0;
  else {
- fn_802A2C20((u8 *)arg0+0x108,aligned);
- fn_802A25D0(arg0,(u8 *)arg0+0x108);
+ fn_802A2C20((void *)((u32)arg0+0x108),aligned);
+ fn_802A25D0(arg0,(void *)((u32)arg0+0x108));
  ok=1;
  }
  }
@@ -2328,12 +2328,14 @@ s32 fn_802A00A0(void *arg0, s32 arg1) {
  s32 fn_802A15F0(void *, s32);
  M2C_UNK fn_802A1450(void *);
  s32 offset;
+ void *empty;
  void *slot, *channel;
  s32 busy, i;
  void *p;
  fn_803519D0(fn_802A7B20()+0x354);
  busy=0;
  i=0;
+ empty=NULL;
  offset=0;
  do {
  slot=(void *)((u32)arg0+offset);
@@ -2347,7 +2349,7 @@ s32 fn_802A00A0(void *arg0, s32 arg1) {
  else {
  fn_802A1450(p);
  ReleaseChannel(M2C_FIELD(arg0,void**,0xF4),M2C_FIELD(slot,void**,0x100));
- M2C_FIELD(slot,void**,0x100)=NULL;
+ M2C_FIELD(slot,void**,0x100)=empty;
  fn_80351AB0(fn_802A7B20()+0x354);
  }
  }
