@@ -1642,7 +1642,7 @@ extern "C" void fn_80187B08(void *arg0) {
 #pragma global_optimizer off
 extern "C" void fn_80187BE0(void *arg0) {
 s32 fn_800A8AD0(void*,ReqB*,u32,void*);
-void fn_8006063C(void*);
+void fn_8006063C(void*,void*);
 extern void *lbl_8056FFBC;
 extern s32 lbl_8056FF68;
 ReqB value;
@@ -1660,7 +1660,7 @@ dest=*(void**)((u8*)M2C_FIELD(arg0,void**,0x3C)+offset);
 *(ReqA*)dest=*(ReqA*)&value;
 M2C_FIELD(dest,f32*,0x20)=value.i;
 M2C_FIELD(dest,s32*,0x40)=1;
-fn_8006063C((u8*)dest+0x4C);
+fn_8006063C((u8*)dest+0x4C,dest);
 }
 }
 #pragma cplusplus reset
