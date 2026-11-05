@@ -11052,6 +11052,7 @@ void fn_8002DAFC(void) {
     fn_8002D2E4();
 }
 
+#pragma global_optimizer off
 void fn_8002DB00(void *arg0) {
     M2C_UNK fn_8036E2B0();
     M2C_UNK fn_8036E3A4();
@@ -11095,7 +11096,7 @@ void fn_8002DB00(void *arg0) {
         fn_8036E3A4();
     }
 }
-
+#pragma global_optimizer reset
 void fn_8002E9B0(s32 *arg0) {
     M2C_UNK fn_8002D2E4();
     fn_8002D2E4();
@@ -23147,13 +23148,14 @@ s32 fn_8006103C(void *arg0,s32 arg1) {
     void fn_8035F194(s32);
     void fn_8035F18C(s32);
     s32 fn_8035DE9C(s32,s32,void *,s32,s32,s32);
-    void *node;
-    u32 offset,count;
     void *end;
+    u32 count,offset;
+    void *node;
     void *self;
-    s32 context;
+    s32 old1;
+    s32 old2;
     u32 i;
-    s32 old2,old1;
+    s32 context;
     void *group;
     self=arg0; context=arg1;
     old1=fn_8035F198();
