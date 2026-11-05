@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+void *fn_800DF8F8(void *, s32);
 static inline void releaseRef(void **slot) {
     void fn_8037D0E8(void *, s32);
     if (slot != NULL) {
