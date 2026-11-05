@@ -3599,7 +3599,7 @@ void fn_801907C8(void *arg0) {
  extern void *lbl_8056FFC8;
  extern const f32 lbl_805733D8,lbl_805733E8;
  s32 fn_8036AF70(s32);
- f32 current1,delta1,delta2,current2,value,step,elapsed;
+ f32 current1,delta1,current2,delta2,value,step,elapsed;
  void *obj;
  fn_801BE340(arg0);
  if(!(M2C_FIELD(arg0,u32*,0x48)&3)) {
@@ -3607,14 +3607,14 @@ void fn_801907C8(void *arg0) {
  obj=M2C_FIELD(arg0,void**,0x7C); if(obj) {
  delta1=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000 ? lbl_805733D8 : M2C_FIELD(lbl_8056FFC8,f32*,0x50)); current1=M2C_FIELD(obj,f32*,0x4C);
  if(current1+delta1<((f32(*)(s32))fn_8036AF70)((s32)obj)-lbl_805733E8) {
- step=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000 ? lbl_805733D8 : M2C_FIELD(lbl_8056FFC8,f32*,0x50)); value=M2C_FIELD(M2C_FIELD(arg0,void**,0x7C),f32*,0x4C)+step;
+ step=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000 ? lbl_805733D8 : M2C_FIELD(lbl_8056FFC8,f32*,0x50)); value=M2C_FIELD(M2C_FIELD(arg0,void**,0x7C),f32*,0x4C); value+=step;
  } else value=((f32(*)(s32))fn_8036AF70)(M2C_FIELD(arg0,s32*,0x7C))-lbl_805733E8;
  fn_8036AF3C(M2C_FIELD(arg0,s32*,0x7C),value);
  }
  obj=M2C_FIELD(arg0,void**,0x80); if(obj) {
  delta2=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000 ? lbl_805733D8 : M2C_FIELD(lbl_8056FFC8,f32*,0x50)); current2=M2C_FIELD(obj,f32*,0x4C);
  if(current2+delta2<((f32(*)(s32))fn_8036AF70)((s32)obj)-lbl_805733E8) {
- step=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000 ? lbl_805733D8 : M2C_FIELD(lbl_8056FFC8,f32*,0x50)); value=M2C_FIELD(M2C_FIELD(arg0,void**,0x80),f32*,0x4C)+step;
+ step=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000 ? lbl_805733D8 : M2C_FIELD(lbl_8056FFC8,f32*,0x50)); value=M2C_FIELD(M2C_FIELD(arg0,void**,0x80),f32*,0x4C); value+=step;
  } else value=((f32(*)(s32))fn_8036AF70)(M2C_FIELD(arg0,s32*,0x80))-lbl_805733E8;
  fn_8036AF3C(M2C_FIELD(arg0,s32*,0x80),value);
  }
@@ -3817,6 +3817,7 @@ extern "C" void fn_80191518(void *arg0) {
 
 #pragma cplusplus reset
 void fn_80191700(s32 arg0) {
+#pragma cplusplus reset
 #pragma global_optimizer reset
     M2C_UNK fn_800F40EC(s32);
     fn_800F40EC(arg0 - 0x34);
