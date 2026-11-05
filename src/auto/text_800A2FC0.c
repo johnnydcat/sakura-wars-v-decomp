@@ -11484,7 +11484,7 @@ extern "C" void fn_800DEBEC(void *arg0) {
  for(i=0;i<5;i++){
  list=M2C_FIELD(arg0,void **,0x60);
  shift=__cntlzw(M2C_FIELD(list,u32 *,0x34));
- if((((1U << (shift & 31)) | (1U >> (32-(shift & 31)))) & 1) != 0) id=-1;
+ if(__rlwnm(1U, shift, 31, 31) != 0) id=-1;
  else id=M2C_FIELD(fn_800D85C8(list,M2C_FIELD(list,s32 *,0x1c)),s32 *,0x14);
  if(i!=id) M2C_FIELD(arg0,VSwitch **,0x58)->v04(i+1);
  }
@@ -12571,8 +12571,8 @@ void fn_800E7468(void *arg0) {
 
 M2C_UNK fn_800E74D4(void *arg0){
 M2C_UNK fn_8001FFA0(s32,s32,s32,s32,s32,s32);
-s32 i;
 s32 handle;
+s32 i;
 s32 value;
 u32 index;
 void *p;
