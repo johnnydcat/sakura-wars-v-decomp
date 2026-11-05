@@ -17,11 +17,12 @@ inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
 
-static inline f32 fn_lerpCurrent54(const u8 *p) {
-s32 max=*(const s32 *)(p+0x5C);
-s32 cur=*(const s32 *)(p+0x60);
-if(cur>=max) return *(const f32 *)(p+0x58);
-return *(const f32 *)(p+0x54)+(f32)cur*(*(const f32 *)(p+0x58)-*(const f32 *)(p+0x54))/(f32)max;
+static inline f32 fn_lerpCurrent54(const u8 *base) {
+const Fade80294480 *p=(const Fade80294480 *)(base+0x54);
+s32 max=p->max;
+s32 cur=p->cur;
+if(cur>=max) return p->end;
+return p->start+(f32)cur*(p->end-p->start)/(f32)max;
 }
 
 static inline void *List802943_next(void **node) {
@@ -376,17 +377,15 @@ extern const f32 lbl_80574FB0;
 void fn_802945E0(void *,s32);
 if(arg2==0) {
 fn_802945E0(arg0,arg1);
-if(M2C_FIELD((char *)arg0+arg1*16,s32 *,0x60)<M2C_FIELD((char *)arg0+arg1*16,s32 *,0x5C)) {
-M2C_FIELD((char *)arg0+arg1*16,f32 *,0x54)=fn_lerpCurrent54((u8 *)arg0+arg1*16);
-M2C_FIELD((char *)arg0+arg1*16,f32 *,0x58)=lbl_80574FB0;
-M2C_FIELD((char *)arg0+arg1*16,s32 *,0x5C)=0;
-M2C_FIELD((char *)arg0+arg1*16,s32 *,0x60)=0;
+if(((Fade80294480 *)((char *)arg0+0x54))[arg1].cur < ((Fade80294480 *)((char *)arg0+0x54))[arg1].max) {
+f32 v=fn_lerpCurrent54((u8 *)arg0+arg1*16);
+Fade80294480 *p=&((Fade80294480 *)((char *)arg0+0x54))[arg1];
+p->start=v; p->end=lbl_80574FB0; p->max=0; p->cur=0;
 }
 } else {
-M2C_FIELD((char *)arg0+arg1*16,f32 *,0x54)=fn_lerpCurrent54((u8 *)arg0+arg1*16);
-M2C_FIELD((char *)arg0+arg1*16,f32 *,0x58)=lbl_80574FB0;
-M2C_FIELD((char *)arg0+arg1*16,s32 *,0x5C)=(arg2+2)/3;
-M2C_FIELD((char *)arg0+arg1*16,s32 *,0x60)=0;
+f32 v=fn_lerpCurrent54((u8 *)arg0+arg1*16);
+Fade80294480 *p=&((Fade80294480 *)((char *)arg0+0x54))[arg1];
+p->start=v; p->end=lbl_80574FB0; p->max=(arg2+2)/3; p->cur=0;
 }
 }
 
@@ -455,7 +454,6 @@ void fn_802947B0(void) {
     extern u8 lbl_8057016D;
     extern const f32 lbl_80574FB0;
     u8 *p;
-    s32 n;
     f32 var_f1;
 
     if (lbl_8057016C == 0) {
@@ -477,8 +475,7 @@ void fn_802947B0(void) {
         }
     }
     if (M2C_FIELD(p, s32 *, 0x50) > 0) {
-        n = M2C_FIELD(p, s32 *, 0x50);
-        M2C_FIELD(p, s32 *, 0x50) = n - 1;
+        M2C_FIELD(p, s32 *, 0x50) = M2C_FIELD(p, u32 *, 0x50) - 1;
     }
 }
 
