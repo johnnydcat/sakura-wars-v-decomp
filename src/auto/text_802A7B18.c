@@ -4,6 +4,26 @@ extern u8 lbl_804A2520[0x4000];
 extern u8 lbl_804A6520[];
 void DCInvalidateRange(void *, u32);
 void DCFlushRange(void *, u32);
+extern M2C_UNK lbl_80415E48[6];
+static inline void *CriInitNodeAAE50(void *node) {
+    if (node == NULL) {
+        return NULL;
+    }
+    M2C_FIELD(node, s32 *, 4) = 0;
+    M2C_FIELD(node, s32 *, 8) = 0;
+    M2C_FIELD(node, s8 *, 0xC) = 0;
+    M2C_FIELD(node, M2C_UNK **, 0) = lbl_80415E48;
+    M2C_FIELD(node, s32 *, 0x10) = 0;
+    M2C_FIELD(node, s32 *, 0x14) = 0;
+    M2C_FIELD(node, s32 *, 0x18) = 0;
+    M2C_FIELD(node, s32 *, 0x1C) = 0;
+    M2C_FIELD(node, s32 *, 0x20) = 0;
+    M2C_FIELD(node, s32 *, 0x24) = -1;
+    M2C_FIELD(node, s8 *, 0x28) = 0;
+    M2C_FIELD(node, s32 *, 0x2C) = 0;
+    M2C_FIELD(node, s32 *, 0x30) = 0;
+    return node;
+}
 typedef struct LoopAdpcmState { u16 predScale; s16 yn1; s16 yn2; } LoopAdpcmState;
 #pragma cplusplus on
 struct StreamReader {
@@ -1478,7 +1498,6 @@ void fn_802AAE50(void *arg0) {
     s32 var_r30;
     s32 level;
     s32 temp_r5;
-    s32 temp_r6;
     s32 temp_r7;
 
     M2C_FIELD(arg0, s32 *, 0x148) += 1;
@@ -1498,7 +1517,9 @@ void fn_802AAE50(void *arg0) {
         var_r30 = 1;
     }
     node = fn_8029CE60((u8 *) arg0 + 0x180);
-    if (node != NULL) {
+    if (node == NULL) {
+        node = NULL;
+    } else {
         M2C_FIELD(node, s32 *, 4) = 0;
         M2C_FIELD(node, s32 *, 8) = 0;
         M2C_FIELD(node, s8 *, 0xC) = 0;
@@ -1541,8 +1562,7 @@ void fn_802AAE50(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x12C) += 1;
     if (M2C_FIELD(arg0, s32 *, 0x12C) >= M2C_FIELD(arg0, s32 *, 0x128)) {
         temp_r5 = M2C_FIELD(arg0, s32 *, 0x144);
-        temp_r6 = M2C_FIELD(arg0, s32 *, 0x124);
-        temp_r7 = temp_r6 + 1;
+        temp_r7 = M2C_FIELD(arg0, s32 *, 0x124) + 1;
         M2C_FIELD(arg0, s32 *, 0x12C) = 0;
         if ((temp_r7 - ((temp_r5 - M2C_FIELD(arg0, s32 *, 0x130)) + 1)) %
             ((temp_r5 - M2C_FIELD(arg0, s32 *, 0x140)) + 1) == 0) {
@@ -1993,24 +2013,25 @@ extern "C" void *memcpy(void *, const void *, u32);
 extern "C" s32 fn_802A9CC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6) {
  u16 samples[16];
  
- s32 offset,n,j,i;
+ s32 offset,i,n;
  u32 bytes;
+ s32 j;
  void *dst;
  const SoundTypeNode *type=&lbl_805701F8;
  SoundTyped *typed=SoundTypeCast((SoundTyped*)arg1,type);
  if(typed) M2C_FIELD(typed,s32*,0x68)=1;
- StreamLock lock((s32)lbl_804A6520);
+ s32 lock=(s32)lbl_804A6520; fn_803519D0(lock);
  DCInvalidateRange(lbl_804A2520,0x4000);
  i=0; offset=arg2+M2C_FIELD(arg0,u16*,0xD0);
  while(i<M2C_FIELD(arg0,s32*,0x810)) {
  n=2; if(i+2>M2C_FIELD(arg0,s32*,0x810)) n=M2C_FIELD(arg0,s32*,0x810)-i;
  bytes=arg4*n;
  ((VStream*)arg1)->seek(offset,0);
- if(((VStream*)arg1)->read(lbl_804A2520,bytes)!=bytes) {  return 0; }
- for(j=0;j<n;j++,i++) {
+ if(((VStream*)arg1)->read(lbl_804A2520,bytes)!=bytes) {  if(&lock) fn_80351AB0(lock); return 0; }
+ for(j=0;j<n;j++) {
  if(arg6) samples[i]=lbl_804A2520[arg4*j];
  dst=(u8*)M2C_FIELD((u8*)arg0+i*0x34,void**,0x818)+M2C_FIELD(arg0,s32*,0x11C)*arg5;
- memcpy(dst,lbl_804A2520+arg4*j,arg4); DCFlushRange(dst,arg4);
+ memcpy(dst,lbl_804A2520+arg4*j,arg4); DCFlushRange(dst,arg4); i++;
  }
  offset+=bytes;
  }
@@ -2020,5 +2041,5 @@ extern "C" s32 fn_802A9CC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
  }
  if(!M2C_FIELD(arg0,u8*,0x103)) { if(--M2C_FIELD(arg0,s32*,0x114)==0) M2C_FIELD(arg0,u8*,0x103)=1; }
  
- return 1;
+ if(&lock) fn_80351AB0(lock); return 1;
 }
