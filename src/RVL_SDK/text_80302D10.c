@@ -35,6 +35,12 @@ extern void *bootInfo_80570528;
 extern M2C_UNK __DVDThreadQueue;
 extern u8 __ErrorInfo[];
 extern s32 __DVDLayoutFormat;
+static inline u32 DVDLayoutSize(u32 size) {
+return ((size << (~__DVDLayoutFormat & 2)) + 31) & ~31;
+}
+static inline u32 DVDLayoutOffset(u32 offset) {
+return offset >> __DVDLayoutFormat;
+}
 
 typedef union GXWritePipe { u8 byte; u32 word; } GXWritePipe;
 typedef struct GXTexRegs { u32 mode0, mode1, image0, image3, user, format, tlut; u16 load; u8 type, flags; } GXTexRegs;
@@ -4992,6 +4998,73 @@ void fn_803127D0(void) {
     M2C_FIELD(gx, u8 *, 0x524) = 0;
     M2C_FIELD(gx, u8 *, 0x525) = 0;
     M2C_FIELD(gx, u32 *, 0x5FC) |= 8;
+}
+
+void fn_80312810(u32 format, s32 attr, u32 count, u32 type, u32 frac) {
+u8 *gx=(u8 *)__GXData+format*4;
+switch(attr) {
+case 9:
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0x1U) | ((count << 0) & 0x1U);
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0xeU) | ((type << 1) & 0xeU);
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0x1f0U) | ((frac << 4) & 0x1f0U);
+break;
+case 10: case 25:
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0x1c00U) | ((type << 10) & 0x1c00U);
+if(count==2) { M2C_FIELD(gx,u32*,0x1c) |= 0x200; M2C_FIELD(gx,u32*,0x1c) |= 0x80000000; } else {
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0x200U) | ((count << 9) & 0x200U);
+M2C_FIELD(gx,u32*,0x1c) &= 0x7fffffff; }
+break;
+case 11:
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0x2000U) | ((count << 13) & 0x2000U);
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0x1c000U) | ((type << 14) & 0x1c000U);
+break;
+case 12:
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0x20000U) | ((count << 17) & 0x20000U);
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0x1c0000U) | ((type << 18) & 0x1c0000U);
+break;
+case 13:
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0x200000U) | ((count << 21) & 0x200000U);
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0x1c00000U) | ((type << 22) & 0x1c00000U);
+M2C_FIELD(gx,u32*,0x1c)=(M2C_FIELD(gx,u32*,0x1c) & ~0x3e000000U) | ((frac << 25) & 0x3e000000U);
+break;
+case 14:
+M2C_FIELD(gx,u32*,0x3c)=(M2C_FIELD(gx,u32*,0x3c) & ~0x1U) | ((count << 0) & 0x1U);
+M2C_FIELD(gx,u32*,0x3c)=(M2C_FIELD(gx,u32*,0x3c) & ~0xeU) | ((type << 1) & 0xeU);
+M2C_FIELD(gx,u32*,0x3c)=(M2C_FIELD(gx,u32*,0x3c) & ~0x1f0U) | ((frac << 4) & 0x1f0U);
+break;
+case 15:
+M2C_FIELD(gx,u32*,0x3c)=(M2C_FIELD(gx,u32*,0x3c) & ~0x200U) | ((count << 9) & 0x200U);
+M2C_FIELD(gx,u32*,0x3c)=(M2C_FIELD(gx,u32*,0x3c) & ~0x1c00U) | ((type << 10) & 0x1c00U);
+M2C_FIELD(gx,u32*,0x3c)=(M2C_FIELD(gx,u32*,0x3c) & ~0x3e000U) | ((frac << 13) & 0x3e000U);
+break;
+case 16:
+M2C_FIELD(gx,u32*,0x3c)=(M2C_FIELD(gx,u32*,0x3c) & ~0x40000U) | ((count << 18) & 0x40000U);
+M2C_FIELD(gx,u32*,0x3c)=(M2C_FIELD(gx,u32*,0x3c) & ~0x380000U) | ((type << 19) & 0x380000U);
+M2C_FIELD(gx,u32*,0x3c)=(M2C_FIELD(gx,u32*,0x3c) & ~0x7c00000U) | ((frac << 22) & 0x7c00000U);
+break;
+case 17:
+M2C_FIELD(gx,u32*,0x3c)=(M2C_FIELD(gx,u32*,0x3c) & ~0x8000000U) | ((count << 27) & 0x8000000U);
+M2C_FIELD(gx,u32*,0x3c)=(M2C_FIELD(gx,u32*,0x3c) & ~0x70000000U) | ((type << 28) & 0x70000000U);
+M2C_FIELD(gx,u32*,0x5c)=(M2C_FIELD(gx,u32*,0x5c) & ~0x1fU) | ((frac << 0) & 0x1fU);
+break;
+case 18:
+M2C_FIELD(gx,u32*,0x5c)=(M2C_FIELD(gx,u32*,0x5c) & ~0x20U) | ((count << 5) & 0x20U);
+M2C_FIELD(gx,u32*,0x5c)=(M2C_FIELD(gx,u32*,0x5c) & ~0x1c0U) | ((type << 6) & 0x1c0U);
+M2C_FIELD(gx,u32*,0x5c)=(M2C_FIELD(gx,u32*,0x5c) & ~0x3e00U) | ((frac << 9) & 0x3e00U);
+break;
+case 19:
+M2C_FIELD(gx,u32*,0x5c)=(M2C_FIELD(gx,u32*,0x5c) & ~0x4000U) | ((count << 14) & 0x4000U);
+M2C_FIELD(gx,u32*,0x5c)=(M2C_FIELD(gx,u32*,0x5c) & ~0x38000U) | ((type << 15) & 0x38000U);
+M2C_FIELD(gx,u32*,0x5c)=(M2C_FIELD(gx,u32*,0x5c) & ~0x7c0000U) | ((frac << 18) & 0x7c0000U);
+break;
+case 20:
+M2C_FIELD(gx,u32*,0x5c)=(M2C_FIELD(gx,u32*,0x5c) & ~0x800000U) | ((count << 23) & 0x800000U);
+M2C_FIELD(gx,u32*,0x5c)=(M2C_FIELD(gx,u32*,0x5c) & ~0x7000000U) | ((type << 24) & 0x7000000U);
+M2C_FIELD(gx,u32*,0x5c)=(M2C_FIELD(gx,u32*,0x5c) & ~0xf8000000U) | ((frac << 27) & 0xf8000000U);
+break;
+}
+M2C_FIELD(__GXData,u32*,0x5fc)|=0x10;
+M2C_FIELD(__GXData,u8*,0x5fb)|=(u8)(1 << (u8)format);
 }
 
 void fn_80312B80(void) {
