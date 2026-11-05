@@ -475,10 +475,10 @@ first=OSDisableInterrupts();
 if(M2C_FIELD(arg0,s32*,0)==0) {OSRestoreInterrupts(first);return;}
 x=(s32)(lbl_80574FEC*farg0);
 y=(s32)(lbl_80574FEC*farg1);
-a=65535;
-if(x<=65535) a=x<0?0:x;
-b=65535;
-if(y<=65535) b=y<0?0:y;
+if(x>65535) a=65535;
+else a=x<0?0:x;
+if(y>65535) b=65535;
+else b=y<0?0:y;
 second=OSDisableInterrupts();
 if(M2C_FIELD(arg0,s32*,0)==0) OSRestoreInterrupts(second);
 else {
