@@ -6,6 +6,13 @@ struct VFileLookup {
     virtual s32 lookup();
     virtual s32 lookupId(u32);
 };
+struct FileLookupOwner {
+    u8 pad[0x10];
+    VFileLookup *reader;
+    u32 *archives;
+    u32 *files;
+    VFileLookup *overrideReader;
+};
 #pragma cplusplus reset
 static inline s32 LookupCachedFile(u32 *table, u32 index) {
     if (!table) return 0;
