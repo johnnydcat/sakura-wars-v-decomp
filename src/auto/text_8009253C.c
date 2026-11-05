@@ -1234,10 +1234,10 @@ void fn_80095428(void *arg0, void *arg1) {
     }
 }
 
+#pragma function_align 4
 void fn_80095484(u8 *arg0, u8 *arg1) {
     u8 *cur = *(u8 **)(arg0 + 0x60);
     u8 *prev = NULL;
-
     while (cur != NULL) {
         if (cur == arg1) {
             if (prev == NULL) {
@@ -1255,4 +1255,4 @@ void fn_80095484(u8 *arg0, u8 *arg1) {
         *(u32 *)(arg1 + 0x3C) = 0;
     }
 }
-
+#pragma function_align reset
