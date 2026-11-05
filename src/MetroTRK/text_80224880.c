@@ -791,6 +791,29 @@ s32 TRKGetNextEvent(void *arg0) {
     return result;
 }
 
+s32 fn_80225A74(void *arg0) {
+    M2C_UNK OSReport(const char *, ...);
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
+    extern s32 lbl_8044C578[];
+    extern char lbl_8040C290[];
+    s32 result = 0;
+    int idx;
+
+    if (lbl_8044C578[0] == 2) {
+        result = 0x100;
+        OSReport(lbl_8040C290);
+    } else {
+        idx = (lbl_8044C578[1] + lbl_8044C578[0]) % 2;
+        fn_80224EF0((u8 *) lbl_8044C578 + idx * 0xC + 8, arg0, 0xC);
+        *(u32 *) ((u8 *) lbl_8044C578 + idx * 0xC + 0xC) = lbl_8044C578[8];
+        if ((u32) ++lbl_8044C578[8] < 0x100) {
+            lbl_8044C578[8] = 0x100;
+        }
+        lbl_8044C578[0]++;
+    }
+    return result;
+}
+
 void fn_80225B40(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -878,6 +901,42 @@ s32 TRKInitializeEndian(void) {
     return err;
 }
 
+#pragma push
+#pragma dont_inline on
+s32 fn_80225CB0(void) {
+    s32 fn_80226818(s32 *, s32 *);
+    void fn_802268D8(s32);
+    s32 fn_80226928(void *, u32);
+    s32 fn_80226C50(s32, s32 *, s32);
+    s32 data[0x220];
+    s32 buf[0x10];
+    s32 spC;
+    s32 sp8;
+    s32 id;
+
+    if (fn_80225814() <= 0) {
+        return -1;
+    }
+    id = fn_80226818(&spC, &sp8);
+    fn_80226928((void *) sp8, 0);
+    if (fn_80225828(buf, 0x40) == 0) {
+        fn_80226C50(sp8, buf, 0x40);
+        id = spC;
+        if (buf[0] - 0x40 > 0) {
+            if (fn_80225828(data, buf[0] - 0x40) == 0) {
+                fn_80226C50(sp8, data, buf[0]);
+            } else {
+                fn_802268D8(id);
+                id = -1;
+            }
+        }
+    } else {
+        fn_802268D8(id);
+        id = -1;
+    }
+    return id;
+}
+#pragma pop
 void TRKGetInput(void) {
     s32 fn_80225CB0();
     M2C_UNK fn_80225DA8();
