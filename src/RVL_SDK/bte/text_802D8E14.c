@@ -671,7 +671,6 @@ void fn_8030083C(u32 handle, u8 *arg1) {
     void fn_802D8D90(void *, s16, s32);
     extern u8 lbl_804DCBA0[], lbl_8041FC90[], lbl_8041FCBC[];
     ConnEntry *conn = fn_80301CC4(handle);
-    u8 x;
 
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) {
@@ -692,9 +691,8 @@ void fn_8030083C(u32 handle, u8 *arg1) {
         if (lbl_804DCBA0[0x4630] >= 4) {
             fn_802D87A0((void *) 0xA0003, lbl_8041FCBC, handle);
         }
-        x = M2C_FIELD(conn, u8 *, 1) | 2;
-        M2C_FIELD(conn, u8 *, 1) = x;
-        if (x & 4) {
+        M2C_FIELD(conn, u8 *, 1) |= 2;
+        if (M2C_FIELD(conn, u8 *, 1) & 4) {
             M2C_FIELD(conn, u8 *, 0) = 3;
             if (M2C_FIELD(conn, u8 *, 1) & 1) {
                 fn_802FF3EC(conn);
@@ -742,7 +740,7 @@ fn_802D5CB0(arg1);
 ConnEntry *fn_80300CC0(void *addr) {
     ConnEntry *fn_80301D54(void);
     void fn_80301DC8(ConnEntry *);
-    u16 fn_802F1310(u8, void *);
+    u16 fn_802F1310(s32, void *);
     void *memcpy(void *, const void *, u32);
     extern u8 lbl_804DCBA0[];
     extern u8 lbl_8041FB58[];
@@ -763,8 +761,7 @@ ConnEntry *fn_80300CC0(void *addr) {
     conn->pad_01[0] |= 1;
     memcpy(conn->pad_01 + 1, addr, 6);
     conn->state = 1;
-    handle = fn_802F1310(1, addr);
-    if (handle != 0) {
+    if ((handle = fn_802F1310(1, addr)) != 0) {
         conn->handle = handle;
         return conn;
     }
@@ -834,6 +831,38 @@ void fn_80300F2C(ConnEntry *conn) {
     fn_80301DC8(conn);
 }
 
+void fn_802D8D90(void *,s16,s32);
+void fn_80302124(void *,s32,u32,char *);
+void fn_80301108(void *,u16,u16,u8 *,u8 *);
+void fn_80301518(void *,u16,u16,u8 *,u8 *);
+void fn_803018A8(void *,u16,u16,u8 *,u8 *);
+#pragma global_optimizer off
+void fn_80300FB4(ConnEntry *arg0, s32 arg1) {
+ u8 *p, *end, *base;
+ u8 opcode;
+ u16 id, length;
+ base=(u8*)arg1+M2C_FIELD(arg1,u16*,4);
+ p=base+8;
+ end=p+M2C_FIELD(arg1,u16*,2);
+ fn_802D8D90((u8*)arg0+8,5,30);
+ opcode=*p++;
+ id=(p[0]<<8)+p[1];
+ length=(p[2]<<8)+p[3];
+ if(p+length+4>end) {
+ fn_80302124(arg0,id,4,0);
+ return;
+ }
+ switch((s32)opcode) {
+ case 2: fn_80301108(arg0,id,length,p+4,end); return;
+ case 4: fn_80301518(arg0,id,length,p+4,end); return;
+ case 6: fn_803018A8(arg0,id,length,p+4,end); return;
+ default:
+ fn_80302124(arg0,id,3,0);
+ if(lbl_804DCBA0[0x4630]>=2) fn_802D87A0((void*)0xA0001,lbl_8041FEB8,opcode);
+ return;
+ }
+}
+#pragma global_optimizer reset
 ConnEntry *fn_80301CC4(u32 arg0) {
     extern u8 lbl_804DCBA0[];
     ConnEntry *conn = (ConnEntry *) (lbl_804DCBA0 + 0x3C);
@@ -872,7 +901,7 @@ void fn_80301DC8(ConnEntry *conn) {
     conn->state = 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_80302124(void *arg0, s32 arg1, u32 arg2, char *arg3) {
 void *fn_802D5BC0(s32);
 void fn_802D8780(void *,const void *);
