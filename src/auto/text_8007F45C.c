@@ -1,5 +1,8 @@
 /* Functions from 0x8007F45C to 0x80080BA4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { s32 hi,lo; } ScriptPair;
+typedef union { u64 v; ScriptPair i; } ScriptWord;
+extern u8 lbl_8056F1B8[8], lbl_8056F1AC[6];
 
 #pragma cplusplus on
 struct ObjBase {
@@ -310,6 +313,7 @@ s32 fn_8007FAB4(void *arg0) {
 }
 
 #pragma global_optimizer off
+#pragma loop_align 4
 void fn_8007FB18(void *arg0,s32 arg1) {
 void *fn_8007F9D4(void *,s32); void *fn_8007FA0C(void *,void *,s32);
 void fn_8007FCE8(void *,void *); void fn_8007FCF0(void *); void *memcpy(void *,const void *,u32);
@@ -332,9 +336,9 @@ fn_8007FCE8(self,data);
 } else {zero[0]=0; zero[1]=0; zero[2]=0; zero[3]=0; zero[4]=0; zero[5]=0; zero[6]=0; zero[7]=0; fn_8007FCE8(self,zero);}
 fn_8007FCF0(self);
 }
-
-#pragma global_optimizer reset
 #pragma loop_align reset
+#pragma global_optimizer reset
+#pragma dont_inline off
 void fn_8007FFAC(void *arg0, s32 arg1, s32 arg2) {
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);
