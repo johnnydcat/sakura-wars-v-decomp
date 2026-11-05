@@ -142,6 +142,41 @@ s32 fn_80206450(void) {
     return !(M2C_FIELD(b, s32 *, 4) & 0x200);
 }
 
+void fn_802064AC(s32 arg0,s32 *arg1,s32 *arg2) {
+s32 fn_80008168(void);
+s32 fn_800081A4(void);
+void *fn_8007F920(void *,u16,s32,s32);
+void *fn_80095D1C(M2C_UNK);
+s32 fn_801A2034(void);
+s32 fn_801A20D0(void);
+extern const u16 lbl_803C92BC[];
+const u16 *p;
+void *value;
+u32 i;
+void *obj;
+if(fn_80008168()!=0) {
+*arg2=0;
+if(fn_801A2034()!=0) *arg1=4;
+else if(fn_801A20D0()!=0) *arg1=5;
+else *arg1=4;
+} else {
+*arg1=0;
+if(fn_800081A4()!=0) *arg2=0;
+else {
+*arg2=1;
+value=fn_80095D1C(0x105);
+p=lbl_803C92BC;
+for(i=0;i<14;i++,p++) {
+obj=fn_8007F920(value,*p,0,0);
+if(obj!=NULL && !(M2C_FIELD(obj,u32 *,4)&0x40)) {
+*arg2=0;
+break;
+}
+}
+}
+}
+}
+
 s32 fn_802065C0(void *arg0) {
     void *fn_80095D1C(M2C_UNK);
     void *temp_r3;
@@ -164,6 +199,49 @@ void fn_80206C74(void *arg0) {
     fn_8020596C(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
+}
+
+void fn_80206CB4(void *arg0) {
+ u64 fn_803AD5E0(Pair *,s32);
+ u64 fn_803AD394(Word *);
+ u64 fn_803AD6E0(Pair *,const void *,s32);
+ s32 fn_803AD36C(Word *);
+ void fn_80208E28(void *,s32);
+ void fn_8009497C(void *,void *,s32,void **);
+ M2C_UNK fn_8009429C(void *,s32 *);
+ extern const u8 lbl_803C92E8[176];
+ Pair src;
+ Word x;
+ Word t1;
+ Word t2;
+ Word t3;
+ Word t4;
+ s32 zero;
+ void *param;
+ Pair *p;
+ void *obj;
+ switch(M2C_FIELD(arg0,s32 *,0x58)) {
+ case 0:
+ p=M2C_FIELD(arg0,Pair **,0x38);
+ src.hi=p->hi; src.lo=p->lo;
+ t1.v=fn_803AD5E0(&src,0);
+ x=t1;
+ t2.v=fn_803AD394(&x);
+ M2C_FIELD(arg0,s32 *,0xD4)=t2.i.lo;
+ fn_80208E28(arg0,0);
+ t3.v=fn_803AD6E0(&src,lbl_803C92E8+1,0);
+ x=t3;
+ if(fn_803AD36C(&x)!=0xC0) {
+ obj=M2C_FIELD(M2C_FIELD(arg0,void **,0xB0),void **,0x38);
+ M2C_FIELD(obj,Word *,0x88)=x;
+ t4=x;
+ param=(u8 *)obj+0x88;
+ fn_8009497C(arg0,obj,3,&param);
+ }
+ M2C_FIELD(arg0,s32 *,0x58)++;
+ break;
+ case 1: zero=0; fn_8009429C(arg0,&zero); break;
+ }
 }
 
 void fn_80209170(void *arg0) {
