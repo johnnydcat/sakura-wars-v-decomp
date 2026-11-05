@@ -23809,6 +23809,10 @@ return result;
 }
 
 #pragma use_lmw_stmw on
+static inline void CriReadVersion831D4(void *obj, s32 *major, s32 *minor) {
+*major=fn_80282404(M2C_FIELD(obj,u8**,4)+0x38,fn_80282748(0x38,0x39));
+*minor=fn_80282404(M2C_FIELD(obj,u8**,4)+0x39,fn_80282748(0x39,0x3A));
+}
 s32 fn_802831D4(void *arg0,s32 arg1,s32 *arg2) {
 extern const u8 lbl_803D21C8[];
 u8 buf[80];
