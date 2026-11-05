@@ -11787,7 +11787,7 @@ void fn_800C6050(void *arg0) {
 }
 
 M2C_UNK fn_800C6094(void *arg0) {
-    M2C_UNK fn_800C3A38();
+    s32 fn_800C3A38(s32, void *, u32);
     extern const char lbl_803B9A80[];
     extern f32 lbl_80571F78;
     void *entry;
