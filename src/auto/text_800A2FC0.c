@@ -2673,9 +2673,9 @@ void *fn_800A99EC(void*,s32);
 M2C_UNK fn_8000ED4C(char*,...);
 extern char lbl_803B8E98[];
 void *p;
+s32 i;
 u32 *entries;
 u32 sum;
-s32 i;
 if(!arg1 || arg1[0]!=0x47434152) { fn_8000ED4C(lbl_803B8E98+0x6b); return 0; }
 p=fn_800A99EC(arg0,arg1[4]);
 if(!p || M2C_FIELD(p,s32*,4)!=(s32)arg1[5]) { fn_8000ED4C(lbl_803B8E98+0x26,arg1[4]); return 0; }
@@ -9194,7 +9194,8 @@ u32 color;
 if (M2C_FIELD(arg0,s32*,0x78)>0 || M2C_FIELD(arg0,s32*,0x7c)>0) {
 fn_8036E2B0();
 if(M2C_FIELD(arg0,s32*,0x78)>0) {
-color=((M2C_FIELD(arg0,u32*,0x78)<<24)&0xff000000)|(M2C_FIELD(arg0,u32*,0x90)&0xffffff);
+color=M2C_FIELD(arg0,u32*,0x78)<<24;
+color |= M2C_FIELD(arg0,u32*,0x90)&0xffffff;
 fn_8036E4CC(3,1); fn_8036E564(M2C_FIELD(arg0,s32*,0x34));
 QuadVertex_Set(&tex[0],M2C_FIELD(arg0,f32*,0x3c),M2C_FIELD(arg0,f32*,0x40),M2C_FIELD(arg0,f32*,0x4c),M2C_FIELD(arg0,f32*,0x50),M2C_FIELD(arg0,f32*,0x54),color);
 QuadVertex_Set(&tex[1],M2C_FIELD(arg0,f32*,0x3c),M2C_FIELD(arg0,f32*,0x48),M2C_FIELD(arg0,f32*,0x4c),M2C_FIELD(arg0,f32*,0x50),M2C_FIELD(arg0,f32*,0x5c),color);
@@ -9205,7 +9206,8 @@ QuadVertex_Set(&tex[3],M2C_FIELD(arg0,f32*,0x44),M2C_FIELD(arg0,f32*,0x48),M2C_F
 fn_8036E6F8((s32)tex,4,4);
 }
 if(M2C_FIELD(arg0,s32*,0x7c)>0) {
-color=((M2C_FIELD(arg0,u32*,0x7c)<<24)&0xff000000)|(M2C_FIELD(arg0,u32*,0x90)&0xffffff);
+color=M2C_FIELD(arg0,u32*,0x7c)<<24;
+color |= M2C_FIELD(arg0,u32*,0x90)&0xffffff;
 fn_8036E4CC(4,1);
 ColorVertex_Set(&plain[0],M2C_FIELD(arg0,f32*,0x3c),M2C_FIELD(arg0,f32*,0x40),M2C_FIELD(arg0,f32*,0x4c),color);
 ColorVertex_Set(&plain[1],M2C_FIELD(arg0,f32*,0x3c),M2C_FIELD(arg0,f32*,0x48),M2C_FIELD(arg0,f32*,0x4c),color);
