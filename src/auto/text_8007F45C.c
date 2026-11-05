@@ -313,6 +313,31 @@ void fn_800800E0(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+#pragma dont_inline on
+void fn_80080854(void *arg0) {
+ void fn_8009429C(void *, s32 *);
+ void fn_80094904(void *, void *, s32);
+ s32 sp8;
+ s32 n;
+ s32 b;
+ s32 c;
+ s32 a;
+ void *node;
+ n=M2C_FIELD(arg0,s32 *,0x34);
+ a=M2C_FIELD(arg0,s32 *,0x38);
+ if(n>=2) b=M2C_FIELD(arg0,s32 *,0x3C); else b=0;
+ if(n>=3) c=M2C_FIELD(arg0,s32 *,0x40); else c=b!=0;
+ switch(M2C_FIELD(arg0,s32 *,0x58)) {
+ case 0:
+ node=fn_8007F920(arg0,a,b,c);
+ if(node==NULL) node=fn_8007F8AC(arg0,fn_8007F764(arg0,a,b,c));
+ fn_80094904(arg0,node,0x01061000);
+ M2C_FIELD(arg0,s32 *,0x58)++;
+ break;
+ case 1: sp8=0; fn_8009429C(arg0,&sp8); break;
+ }
+}
+#pragma dont_inline reset
 void fn_8008095C(void *arg0) {
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);
