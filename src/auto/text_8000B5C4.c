@@ -23483,9 +23483,9 @@ void fn_800615F8(void) {
     fn_80061F68();
 }
 
-void fn_800615FC(void) {
-    M2C_UNK fn_80061E10();
-    fn_80061E10();
+s32 fn_800615FC(void *arg0, void *arg1, void *arg2, void *arg3) {
+    s32 fn_80061E10(void *, void *, void *, void *);
+    return fn_80061E10(arg0, arg1, arg2, arg3);
 }
 
 void fn_80061600(void *arg0, const void *arg1) {
