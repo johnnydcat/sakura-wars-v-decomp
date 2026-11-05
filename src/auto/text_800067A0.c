@@ -364,20 +364,23 @@ s32 fn_80007BA4(void) {
     return var_r3;
 }
 
+#pragma push
+#pragma inline off
 void fn_80007BE4(s32 *arg0, s32 arg1) {
  M2C_UNK fn_800A6B68(void *, s32, s32);
  M2C_UNK fn_8037D0E8(void *, s32);
  s32 fn_800077F8(s32);
  s32 fn_800078F0(s32);
  Variant v;
- s32 selected, changed, i, a, b;
+ s32 a, b, i, changed;
  s32 *p;
+ s32 selected;
+ void *obj;
  fn_800A6B68(&v,1,0x10);
  if(v.type==0) selected=v.value.i;
  else if(v.type==1) selected=(s32)v.value.f;
  else selected=0;
- if((void *)((char *)(unsigned)&v+4)!=NULL && v.obj!=NULL)
-   if(--M2C_FIELD(v.obj,s32 *,8)==0) fn_8037D0E8(v.obj,0);
+ if(&v.obj!=NULL) { obj=v.obj; if(obj!=NULL) { if(--M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }}
  changed=1;
  while(changed) {
  p=arg0; changed=0;
@@ -392,7 +395,7 @@ void fn_80007BE4(s32 *arg0, s32 arg1) {
  }
  }
 }
-
+#pragma pop
 s32 fn_80007D5C(void) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -1326,6 +1329,7 @@ extern "C" void *fn_80009FA4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus reset
 void fn_8000A1E8(void *arg0) {
 s32 fn_8000F1B8();
 s32 fn_80010EB0(); s32 fn_800117C8(); s32 fn_8001142C(); s32 fn_800116AC(); s32 fn_8036C3A0(); s32 fn_803738B4();
@@ -1454,8 +1458,8 @@ void fn_8000A5D0(void) {
     extern char *lbl_803DCD3C[];
     extern char lbl_803DCD60[];
     extern s32 lbl_8043A180[];
-    s32 base;
     s32 off;
+    s32 base;
     u32 i;
 
     base = fn_8000F660(6);
