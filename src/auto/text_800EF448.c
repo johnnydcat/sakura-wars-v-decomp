@@ -6810,6 +6810,29 @@ void fn_80105878(void) {
     fn_80192CA0();
 }
 
+void fn_8010587C(void *arg0) {
+M2C_UNK fn_803ABC68();
+s32 fn_801B4334(s32, s32);
+s32 fn_8019F2E8();
+M2C_UNK fn_801B4074(s32,s32,s32,s32);
+extern s32 lbl_8056FFBC;
+extern void *lbl_8056FFC8;
+extern const f32 lbl_80572634;
+void *p; s32 result; f32 dt;
+fn_803ABC68();
+p=M2C_FIELD(arg0,void **,0x4C);
+M2C_FIELD(p,u32 *,0xB0)|=0x8000000;
+result=fn_801B4334(M2C_FIELD(arg0,s32 *,0x4C),4);
+if (M2C_FIELD(arg0,s32 *,0x74)==0 && result) {
+if(fn_8019F2E8(lbl_8056FFBC+0x64,0x7D1,0)) fn_801B4074(M2C_FIELD(arg0,s32 *,0x4C),4,0xC8,1);
+if(fn_8019F2E8(lbl_8056FFBC+0x64,0x7D2,0)) fn_801B4074(M2C_FIELD(arg0,s32 *,0x4C),4,0x64,1);
+M2C_FIELD(arg0,s32 *,0x74)=1;
+}
+if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0xED00000)==0xED00000) dt=lbl_80572634;
+else dt=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
+M2C_FIELD(arg0,f32 *,0x78)+=dt;
+}
+
 #pragma push
 #pragma auto_inline off
 void *fn_80105A74(void *arg0, s32 arg1) {
