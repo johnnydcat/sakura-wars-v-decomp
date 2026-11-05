@@ -1,6 +1,11 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+
+typedef struct Pair8 {
+    u32 unk0;
+    u32 unk4;
+} Pair8;
 typedef struct DrawQuad { u32 words[16]; } DrawQuad;
 extern const DrawQuad lbl_803C4DF0;
 M2C_UNK fn_801BC0DC(void *);
@@ -11136,7 +11141,6 @@ s32 fn_801BD37C(void *arg0) {
 }
 
 void fn_801BD6F0(void *arg0) {
-#pragma global_optimizer off
     extern s32 lbl_8056FF68;
     extern void *lbl_8056FF88;
     extern void *lbl_8056FFBC;
@@ -11175,7 +11179,6 @@ void fn_801BD6F0(void *arg0) {
             }
         }
     }
-#pragma global_optimizer on
 }
 
 s32 fn_801BD820(void *arg0) {
