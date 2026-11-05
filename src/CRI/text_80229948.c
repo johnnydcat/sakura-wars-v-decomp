@@ -11219,6 +11219,8 @@ s32 fn_80272050(s32 arg0, s32 arg1) {
     return sp8;
 }
 
+#pragma dont_inline on
+#pragma global_optimizer off
 void fn_802720B4(void *arg0) {
     void *fn_80282778(s32, s32, void *);
     void fn_80272210(void *, void *);
@@ -11250,6 +11252,8 @@ void fn_802720B4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x948) = M2C_FIELD(arg0, s32 *, 0xB4);
     }
 }
+#pragma global_optimizer reset
+#pragma dont_inline reset
 
 void fn_802721A0(void *arg0) {
     void *fn_80282778(s32, s32, void *);
