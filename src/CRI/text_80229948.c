@@ -1559,12 +1559,12 @@ void fn_8022F2E8(s32 arg0) {
  fn_802371DC();
  M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=0; M2C_FIELD(arg0,s32 *,0x28)=0;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
- if(M2C_FIELD(arg0,u8 *,1)==2 && M2C_FIELD(arg0,u8 *,2)==1) {
+ if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
  M2C_FIELD(arg0,u8 *,0x4C)=1;
- if(M2C_FIELD(arg0,u8 *,0x4B)==1) M2C_FIELD(arg0,u8 *,0x4B)=0;
+ if((s32)M2C_FIELD(arg0,u8 *,0x4B)==1) M2C_FIELD(arg0,u8 *,0x4B)=0;
  } else M2C_FIELD(arg0,u8 *,1)=1;
  fn_802371E0(); fn_802371E8();
- while(M2C_FIELD(arg0,u8 *,1)!=1 || M2C_FIELD(arg0,s32 *,0x28)!=0) fn_8022CC3C();
+ for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
  fn_802371E8();
 }
 
@@ -9486,6 +9486,37 @@ void fn_8026C298(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     }
     M2C_FIELD(arg0, void (**)(void *, s32, s32, s32 *, s32 *), 0xD4)(arg0, arg1, arg2, arg3, arg4);
 }
+
+s32 fn_8026C428(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+    void fn_8026C508(void *, u8 *, s32 *);
+    void fn_8026C77C(void *, u8 *, s32 *);
+    void fn_8026CC70(void *, u8 *, s32 *, s32);
+    s32 fn_8026D440(u8 *);
+    s32 result;
+    s32 value;
+    void (*cb)(s32, u8, s32, s32);
+
+    result = 0;
+    *arg3 = 0;
+    value = fn_8026D440(arg1);
+    *arg4 = value;
+    if (value == 0x10000) {
+        fn_8026C508(arg0, arg1, arg3);
+        result = 1;
+    } else if (value == 0x20000) {
+        fn_8026C77C(arg0, arg1, arg3);
+        result = 1;
+    } else if (value == 0x40000) {
+        fn_8026CC70(arg0, arg1, arg3, M2C_FIELD(arg0, s32 *, 0x10));
+        cb = M2C_FIELD(arg0, void (**)(s32, u8, s32, s32), 0xF4);
+        if (cb != NULL) {
+            cb(M2C_FIELD(arg0, s32 *, 0xF8), (u8) M2C_FIELD(arg0, s32 *, 0xB8),
+               M2C_FIELD(arg0, s32 *, 0xA8), M2C_FIELD(arg0, s32 *, 0xAC));
+        }
+    }
+    return result;
+}
+
 #pragma pop
 #pragma use_lmw_stmw reset
 
@@ -10486,6 +10517,10 @@ void *fn_802728C4(void) {
 
 s32 fn_802728D4(M2C_UNK arg0, s32 arg1) {
     return arg1 == 0x39B0;
+}
+
+s32 fn_802728E4(s32 *arg0) {
+    return 0;
 }
 
 s32 fn_802729C4(s32 *arg0) {
