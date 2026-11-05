@@ -3,8 +3,8 @@
 extern s32 lbl_80415778[6];
 extern u8 lbl_8048AA20[4160];
 extern u8 *lbl_80570114;
-static inline s32 WorkerPriority80249288(volatile s32 *settings) { return settings[6]; }
-static inline s32 WorkerArg80249288(volatile s32 *callback) { return callback[1]; }
+typedef struct { s32 values[6]; s32 priority; } WorkerSettings80249288;
+typedef struct { void (*func)(s32); s32 argument; } WorkerCallback80249288;
 typedef struct { s32 unk0, unk4; void (*unk8)(s32); s32 unkC; void (*unk10)(s32); s32 unk14; } Unk8022CC64;
 extern Unk8022CC64 lbl_80450DF8;
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -4297,13 +4297,13 @@ s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #pragma use_lmw_stmw reset
 
+#pragma global_optimizer off
 M2C_UNK fn_80240878(s32 arg0) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
     void fn_8023FBE8(const char *, ...);
     void fn_8022F2E8(s32);
     extern const char lbl_803CD608[920];
-    s32 zero;
 
     fn_80240C08();
     if (arg0 == 0) {
@@ -4314,16 +4314,15 @@ M2C_UNK fn_80240878(s32 arg0) {
         }
         M2C_FIELD(arg0, u8 *, 2) = 0;
         if (M2C_FIELD(arg0, s8 *, 1) != 0) {
-            zero = 0;
-            M2C_FIELD(arg0, u8 *, 1) = zero;
-            M2C_FIELD(arg0, s32 *, 0x2C) = zero;
+            M2C_FIELD(arg0, u8 *, 1) = 0;
+            M2C_FIELD(arg0, s32 *, 0x2C) = 0;
             fn_80240C08();
             if (arg0 == 0) {
                 fn_8023FBE8(lbl_803CD608 + 0x88);
             } else if (M2C_FIELD(arg0, s8 *, 1) == 0) {
-                M2C_FIELD(arg0, s32 *, 0x1C) = zero;
-                M2C_FIELD(arg0, s32 *, 0x20) = zero;
-                M2C_FIELD(arg0, s32 *, 0x24) = zero;
+                M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+                M2C_FIELD(arg0, s32 *, 0x20) = 0;
+                M2C_FIELD(arg0, s32 *, 0x24) = 0;
             }
             fn_80240C0C();
             M2C_FIELD(arg0, s32 *, 0x34) = 0;
@@ -4331,7 +4330,7 @@ M2C_UNK fn_80240878(s32 arg0) {
     }
     fn_80240C0C();
 }
-
+#pragma global_optimizer reset
 M2C_UNK fn_80240948(void *arg0, s32 arg1) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
