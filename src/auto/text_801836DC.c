@@ -1873,14 +1873,10 @@ extern "C" void fn_80186FD8(void *arg0) {
  q=M2C_FIELD(arg0,s32 *,0x64)==3 ? M2C_FIELD(arg0,void **,0xCC):M2C_FIELD(arg0,void **,0xB8);
  if(q) {
  f32 w2,z2,y2,x2;
- void *base;
- u32 index;
- void *coords;
- base=lbl_8056FFBC;
- index=M2C_FIELD(arg0,u32 *,0x64);
- coords=(u8 *)M2C_FIELD(base,void **,0x50)+index*16;
+ p=M2C_FIELD(lbl_8056FFBC,void **,0x50);
+ p=(Vec4Copy *)p+M2C_FIELD(arg0,u32 *,0x64);
  M2C_FIELD(q,s32 *,0x90)=1;
- z2=M2C_FIELD(coords,f32 *,0x9AC); y2=M2C_FIELD(coords,f32 *,0x9A8); x2=M2C_FIELD(coords,f32 *,0x9A4); w2=M2C_FIELD(coords,f32 *,0x9B0);
+ z2=M2C_FIELD(p,f32 *,0x9AC); y2=M2C_FIELD(p,f32 *,0x9A8); x2=M2C_FIELD(p,f32 *,0x9A4); w2=M2C_FIELD(p,f32 *,0x9B0);
  M2C_FIELD(q,f32 *,0xA0)=w2; M2C_FIELD(q,f32 *,0x94)=x2; M2C_FIELD(q,f32 *,0x98)=y2; M2C_FIELD(q,f32 *,0x9C)=z2;
  delta=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0ED00000 ? lbl_8057330C:M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
  fn_8001A7F8(q,delta);
@@ -16457,6 +16453,7 @@ fn_801A5B18(obj,3,0,0,1,lbl_8057386C);
 #pragma use_lmw_stmw on
 #pragma global_optimizer reset
 #pragma cplusplus reset
+#pragma opt_strength_reduction reset
 void fn_801C319C(void *arg0) {
 #pragma dont_inline on
 extern void *lbl_8056FFBC;
