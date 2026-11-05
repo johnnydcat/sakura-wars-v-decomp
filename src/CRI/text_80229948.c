@@ -4490,12 +4490,13 @@ if(sum>lbl_803CC6E0[1]) *arg2++=32767; else if(sum<lbl_803CC6E0[2]) *arg2++=-327
 
 void fn_80239304(f32 *arg0, f32 *arg1, s16 *arg2) {
     extern const f32 lbl_803CC6E0[];
+    const f32 *c = lbl_803CC6E0;
     s32 n;
     f32 sum;
 
     n = 0x20;
     do {
-        sum = lbl_803CC6E0[0];
+        sum = c[0];
         sum += arg1[0] * arg0[0];
         sum += arg1[1] * M2C_FIELD(arg0, f32 *, 0x180);
         sum += arg1[2] * M2C_FIELD(arg0, f32 *, 0x200);
@@ -4514,9 +4515,9 @@ void fn_80239304(f32 *arg0, f32 *arg1, s16 *arg2) {
         sum += arg1[15] * M2C_FIELD(arg0, f32 *, -0x80);
         arg0++;
         arg1 += 16;
-        if (sum > lbl_803CC6E0[1]) {
+        if (sum > c[1]) {
             *arg2++ = 0x7FFF;
-        } else if (sum < lbl_803CC6E0[2]) {
+        } else if (sum < c[2]) {
             *arg2++ = -0x8000;
         } else {
             *arg2++ = (s16)((s32)sum >> 16);
