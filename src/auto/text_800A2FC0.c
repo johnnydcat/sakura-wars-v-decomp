@@ -13058,14 +13058,16 @@ void fn_800CC904(void *arg0) {
 extern "C" void fn_800CC95C(void *arg0, void *unused) {
 u8 *p;
 s32 i;
+u8 *q;
+s32 j;
 VDeleteC4224 *obj;
 for(i=0,p=(u8*)arg0;i<11;i++,p+=4) {
 obj=M2C_FIELD(p,VDeleteC4224**,0x4C);
 if(obj) { delete obj; M2C_FIELD(p,void**,0x4C)=0; }
 }
-for(i=0,p=(u8*)arg0;i<2;i++,p+=4) {
-obj=M2C_FIELD(p,VDeleteC4224**,0x40);
-if(obj) { delete obj; M2C_FIELD(p,void**,0x40)=0; }
+for(j=0,q=(u8*)arg0;j<2;j++,q+=4) {
+obj=M2C_FIELD(q,VDeleteC4224**,0x40);
+if(obj) { delete obj; M2C_FIELD(q,void**,0x40)=0; }
 }
 obj=M2C_FIELD(arg0,VDeleteC4224**,0x48);
 if(obj) { delete obj; M2C_FIELD(arg0,void**,0x48)=0; }
