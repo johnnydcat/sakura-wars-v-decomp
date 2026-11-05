@@ -2301,6 +2301,8 @@ M2C_UNK fn_80341990(u32 *arg0) {
  *arg0=0;
 }
 
+#pragma push
+#pragma global_optimizer on
 s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  u8 *end=(u8*)(arg3+arg2);
@@ -2352,6 +2354,7 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  if(next) M2C_FIELD(next,void**,8)=header;else M2C_FIELD(arg0,void**,12)=header;
  return arg2;
 }
+#pragma pop
 
 #pragma pop
 s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
