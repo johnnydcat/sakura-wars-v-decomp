@@ -21305,7 +21305,7 @@ void fn_80056CC4(void *arg0) {
     M2C_UNK fn_8036AF20(s32, s32);
     M2C_UNK fn_8036B8D0(s32, s32);
     f32 fn_80381560(s32);
-    f32 f29, f30, f31;
+    f32 f30, f29, f31;
     f32 q;
 
     M2C_FIELD(arg0, f32 *, 0x48) = lbl_805715A8 + SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C));
