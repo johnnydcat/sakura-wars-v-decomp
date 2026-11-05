@@ -164,6 +164,10 @@ struct VBase4Idx {
     u8 pad[4];
     virtual void v00(); virtual void v01(); virtual void v02(u32);
 };
+struct VBase4Set {
+    u8 pad[4];
+    virtual void v00(); virtual void v01(s32, u32, s32); virtual void v02(u32);
+};
 struct PmfObj {
     u8 pad[0x40];
     s32 id;
@@ -560,8 +564,8 @@ int i;
 M2C_FIELD(lbl_8056FC30,s32 *,0x84)=a;
 M2C_FIELD(lbl_8056FC30,s32 *,0x88)=b;
 for(i=0;i<9;i++) {
-M2C_FIELD(lbl_8056FC30,s32 *,0x8C+i*4)=c[i];
-M2C_FIELD(lbl_8056FC30,s32 *,0xB0+i*4)=d[i];
+M2C_FIELD(lbl_8056FC30+i*4,s32 *,0x8C)=c[i];
+M2C_FIELD(lbl_8056FC30+i*4,s32 *,0xB0)=d[i];
 }
 tmp[1]=lbl_803DDC54;
 tmp[0]=tmp[1];
