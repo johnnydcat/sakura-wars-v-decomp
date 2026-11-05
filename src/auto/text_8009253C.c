@@ -36,6 +36,10 @@ static inline void SetElem8009(Elem8009 *d, Init8009 *s) {
     d->b.y = b1;
 }
 
+static inline void CopyElem8009(Elem8009 *d, s16 a, s16 b, s16 c, s16 e, s32 y, s32 x, s32 w, s32 z) {
+d->v[0]=a; d->v[1]=b; d->v[2]=c; d->v[3]=e;
+d->a.y=y; d->a.x=x; d->b.y=w; d->b.x=z;
+}
 static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
     if (v > max) {
         v = max;
@@ -78,7 +82,16 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
         *(void **) &p->obj = obj;
         M2C_FIELD(obj, const void **, 0x1B0) = lbl_803B86E8;
         for (j = 0; j < 6; j++) {
-            SetElem8009(&p->obj->slots[lbl_803B8778[j].idx].e, &lbl_803B8778[j]);
+            const Init8009 * __restrict src = &lbl_803B8778[j];
+            Elem8009 * __restrict dst = &p->obj->slots[src->idx].e;
+            dst->v[0] = src->e.v[0];
+            dst->v[1] = src->e.v[1];
+            dst->v[2] = src->e.v[2];
+            dst->v[3] = src->e.v[3];
+            dst->a.y = src->e.a.y;
+            dst->a.x = src->e.a.x;
+            dst->b.y = src->e.b.y;
+            dst->b.x = src->e.b.x;
         }
         p->unk98 = 2;
         off += 0x1C;
