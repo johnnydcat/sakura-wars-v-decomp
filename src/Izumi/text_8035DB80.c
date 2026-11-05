@@ -2642,7 +2642,7 @@ void *fn_8035FF34(void *arg0, s32 arg1) {
     M2C_UNK fn_803624D8();
     void fn_803600DC(void *);
     void fn_8036011C(void *);
-    M2C_UNK fn_80360198(void *, s32);
+    void fn_80360198(void *, s32);
     s32 fn_80372FCC(void);
     extern u8 lbl_80438AC8[];
 
@@ -3053,6 +3053,62 @@ s32 fn_80361814(void *arg0) {
  fn_8039FE84((u8*)M2C_FIELD(arg0,void**,12)+0x30);
  fn_80399D0C(q);
  fn_8039A03C(c5+0x40,a);
+ }
+ return 1;
+}
+
+s32 fn_803619AC(void *arg0,s32 arg1) {
+ M2C_UNK fn_8038D268(s32);
+ M2C_UNK fn_8038D420(s32,s32,s32);
+ M2C_UNK fn_8038D328(s32,s32,f32);
+ M2C_UNK fn_8038D6C0(s32,s32,s32,f32,f32,f32);
+ M2C_UNK fn_8038D85C(s32,s32);
+ M2C_UNK fn_8039B944(s32,s32);
+ M2C_UNK fn_8039FE84(void*);
+ s32 fn_80362CB8(void*,void*);
+ s32 fn_80362DC8(s32,s32,s32);
+ f32 x,y,z;
+ s32 a2,c1,c2;
+ s32 d,c3,c4,c5;
+ s32 a,b,b2;
+ void *p;
+ p=*M2C_FIELD(arg0,void***,8);
+ fn_8039B944(M2C_FIELD(p,s32*,0xA4),M2C_FIELD(p,s32*,0xA8));
+ fn_80362CB8((void*)arg1,M2C_FIELD(p,void**,0x88));
+ fn_80362DC8(arg1,M2C_FIELD(p,s32*,0x8C),M2C_FIELD(p,s32*,0));
+ if(M2C_FIELD(p,s32*,0xA0)==0) {
+ a=M2C_FIELD(p,s32*,0x94);
+ if(a==0) {
+ a2=M2C_FIELD(p,s32*,0xC);
+ if(a2==0) {
+ b=M2C_FIELD(p,s32*,0x98);
+ if(b!=0) {
+ d=M2C_FIELD(p,s32*,0x9C);c2=M2C_FIELD(p,s32*,4);
+ fn_8039FE84((u8*)M2C_FIELD(arg0,void**,12)+0x30);
+ fn_8038D420(c2+0x40,b,d);
+ } else {
+ c1=M2C_FIELD(p,s32*,4);
+ fn_8039FE84((u8*)M2C_FIELD(arg0,void**,12)+0x30);
+ fn_8038D268(c1+0x40);
+ }
+ } else {
+ b2=M2C_FIELD(p,s32*,0x24);
+ if(b2==0) {
+ x=M2C_FIELD(p,f32*,0x10);c3=M2C_FIELD(p,s32*,4);
+ fn_8039FE84((u8*)M2C_FIELD(arg0,void**,12)+0x30);
+ fn_8038D328(c3+0x40,a2+0x3C,x);
+ } else {
+ z=M2C_FIELD(p,f32*,0x2C);y=M2C_FIELD(p,f32*,0x10);x=M2C_FIELD(p,f32*,0x28);
+ c4=M2C_FIELD(p,s32*,4);
+ fn_8039FE84((u8*)M2C_FIELD(arg0,void**,12)+0x30);
+ fn_8038D6C0(c4+0x40,b2+0x3C,a2+0x3C,x,y,z);
+ }
+ }
+ } else {
+ c5=M2C_FIELD(p,s32*,4);
+ fn_8039FE84((u8*)M2C_FIELD(arg0,void**,12)+0x30);
+ fn_8038D85C(c5+0x40,a);
+ }
  }
  return 1;
 }
@@ -4536,12 +4592,16 @@ ret -= ((c >> 8) << 6) * size;
 } else if (code >= 0x8890 && code <= 0x8FFF) {
 c = code - 0x8800;
 size = M2C_FIELD(arg0, u16 *, 0xDE0) * M2C_FIELD(arg0, u16 *, 0xDE2) / div;
-ret = (c >> 8) * (size * 0xC0) + ((u8)c * size + (M2C_FIELD(arg0, s32 *, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC0)));
+ret = M2C_FIELD(arg0, s32 *, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC0);
+ret += (u8)c * size;
+ret += (c >> 8) * (size * 0xC0);
 ret -= size * 0x90;
 } else if (code >= 0x9040 && code <= 0x987F) {
 c = code - 0x9000;
 size = M2C_FIELD(arg0, u16 *, 0xDE0) * M2C_FIELD(arg0, u16 *, 0xDE2) / div;
-ret = (c >> 8) * (size * 0xC0) + ((u8)c * size + (M2C_FIELD(arg0, s32 *, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC4)));
+ret = M2C_FIELD(arg0, s32 *, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC4);
+ret += (u8)c * size;
+ret += (c >> 8) * (size * 0xC0);
 ret -= size << 6;
 } else {
 e = M2C_FIELD(arg0, u32 **, 0xDB4);
