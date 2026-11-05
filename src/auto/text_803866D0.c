@@ -513,7 +513,7 @@ void fn_803884F4(s32 *arg0) {
 #pragma push
 #pragma auto_inline off
 void fn_80388528(void *arg0, void *arg1, s32 arg2, u32 arg3) {
-    void fn_8038C190(void *, void *, s32, u32);
+    void fn_8038C190();
     fn_8038C190(arg0, arg1, arg2, arg3);
 }
 
@@ -813,7 +813,13 @@ void fn_80346380(f32 *,f32,f32,f32,f32,f32,f32);
         y=M2C_FIELD(lbl_8056E500,f32*,12)/M2C_FIELD(lbl_8056E500,f32*,0x50);
         x=M2C_FIELD(lbl_8056E500,f32*,8)/M2C_FIELD(lbl_8056E500,f32*,0x4C);
         aspect=x/y;
-        fn_80346380(matrix,lbl_80575914*(lbl_80575910*(f32)fn_80223C80((y*lbl_80575908)/M2C_FIELD(lbl_8056E500,f32*,0x38))),aspect,lbl_8056FB44,lbl_8056FB48,lbl_8056FB4C,lbl_8056FB50);
+        {
+            f32 angle=(f32)fn_80223C80((y*lbl_80575908)/M2C_FIELD(lbl_8056E500,f32*,0x38));
+            f32 f=lbl_8056FB50,e=lbl_8056FB4C,d=lbl_8056FB48,c=lbl_8056FB44;
+            angle=lbl_80575910*angle;
+            angle=lbl_80575914*angle;
+            fn_80346380(matrix,angle,aspect,c,d,e,f);
+        }
         matrix[0]*=lbl_8056FB58;
         matrix[5]*=lbl_8056FB5C;
     }
@@ -9174,67 +9180,68 @@ s32 fn_803A7760(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 extern const f32 lbl_80575C20, lbl_80575C24;
 M2C_UNK fn_803A7A7C(void *arg0) {
-    u8 *p = arg0;
     s32 i;
+    u8 (*e)[0xb4];
 
-    M2C_FIELD(p, u8 *, 0x0) = 0;
-    M2C_FIELD(p, s32 *, 0x4) = 0;
-    M2C_FIELD(p, s32 *, 0x8) = 0;
-    M2C_FIELD(p, s32 *, 0x10) = 0;
-    M2C_FIELD(p, s32 *, 0x24) = 0;
-    M2C_FIELD(p, s32 *, 0x2c) = 0;
-    M2C_FIELD(p, s32 *, 0xc) = 0;
-    M2C_FIELD(p, s32 *, 0x14) = 0;
-    M2C_FIELD(p, s32 *, 0x28) = 0;
-    M2C_FIELD(p, s32 *, 0x30) = 0;
-    M2C_FIELD(p, s32 *, 0x18) = 0;
-    M2C_FIELD(p, u8 *, 0x1c) = 0;
-    M2C_FIELD(p, s32 *, 0x20) = 0;
-    M2C_FIELD(p, s32 *, 0x34) = 0;
-    for (i = 0; i < 2; i++, p += 0xb4) {
-        M2C_FIELD(p, u16 *, 0x38) = 0;
-        M2C_FIELD(p, u16 *, 0x3a) = 0;
-        M2C_FIELD(p, u16 *, 0x3c) = 0;
-        M2C_FIELD(p, u8 *, 0xe8) = 0x7f;
-        M2C_FIELD(p, s32 *, 0xd4) = 5;
-        M2C_FIELD(p, s32 *, 0x4c) = 0;
-        M2C_FIELD(p, s32 *, 0x44) = 0;
-        M2C_FIELD(p, s32 *, 0x48) = 0;
-        M2C_FIELD(p, s32 *, 0x50) = 0;
-        M2C_FIELD(p, f32 *, 0x60) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x54) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x58) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x5c) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x80) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x74) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x78) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x7c) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x70) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x64) = lbl_80575C20;
-        M2C_FIELD(p, f32 *, 0x68) = lbl_80575C20;
-        M2C_FIELD(p, f32 *, 0x6c) = lbl_80575C20;
-        M2C_FIELD(p, f32 *, 0x90) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x84) = lbl_80575C20;
-        M2C_FIELD(p, f32 *, 0x88) = lbl_80575C20;
-        M2C_FIELD(p, f32 *, 0x8c) = lbl_80575C20;
-        M2C_FIELD(p, f32 *, 0xa4) = lbl_80575C20;
-        M2C_FIELD(p, f32 *, 0xa0) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x94) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x98) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0x9c) = lbl_80575C24;
-        M2C_FIELD(p, s32 *, 0xb8) = 1;
-        M2C_FIELD(p, s32 *, 0xbc) = 1;
-        M2C_FIELD(p, s32 *, 0xc0) = 1;
-        M2C_FIELD(p, s32 *, 0xac) = 1;
-        M2C_FIELD(p, s32 *, 0xb0) = 0;
-        M2C_FIELD(p, s32 *, 0xb4) = 1;
-        M2C_FIELD(p, f32 *, 0xc4) = lbl_80575C20;
-        M2C_FIELD(p, f32 *, 0xc8) = lbl_80575C20;
-        M2C_FIELD(p, f32 *, 0xcc) = lbl_80575C24;
-        M2C_FIELD(p, f32 *, 0xd0) = lbl_80575C24;
-        M2C_FIELD(p, s32 *, 0xdc) = 0;
-        M2C_FIELD(p, s32 *, 0xe0) = 0;
-        M2C_FIELD(p, f32 *, 0xe4) = lbl_80575C20;
+    M2C_FIELD(arg0, u8 *, 0x0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2c) = 0;
+    M2C_FIELD(arg0, s32 *, 0xc) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, u8 *, 0x1c) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    e = arg0;
+    for (i = 0; i < 2; i++) {
+        M2C_FIELD(e[i], u16 *, 0x38) = 0;
+        M2C_FIELD(e[i], u16 *, 0x3a) = 0;
+        M2C_FIELD(e[i], u16 *, 0x3c) = 0;
+        M2C_FIELD(e[i], u8 *, 0xe8) = 0x7f;
+        M2C_FIELD(e[i], s32 *, 0xd4) = 5;
+        M2C_FIELD(e[i], s32 *, 0x4c) = 0;
+        M2C_FIELD(e[i], s32 *, 0x44) = 0;
+        M2C_FIELD(e[i], s32 *, 0x48) = 0;
+        M2C_FIELD(e[i], s32 *, 0x50) = 0;
+        M2C_FIELD(e[i], f32 *, 0x60) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x54) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x58) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x5c) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x80) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x74) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x78) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x7c) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x70) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x64) = lbl_80575C20;
+        M2C_FIELD(e[i], f32 *, 0x68) = lbl_80575C20;
+        M2C_FIELD(e[i], f32 *, 0x6c) = lbl_80575C20;
+        M2C_FIELD(e[i], f32 *, 0x90) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x84) = lbl_80575C20;
+        M2C_FIELD(e[i], f32 *, 0x88) = lbl_80575C20;
+        M2C_FIELD(e[i], f32 *, 0x8c) = lbl_80575C20;
+        M2C_FIELD(e[i], f32 *, 0xa4) = lbl_80575C20;
+        M2C_FIELD(e[i], f32 *, 0xa0) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x94) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x98) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0x9c) = lbl_80575C24;
+        M2C_FIELD(e[i], s32 *, 0xb8) = 1;
+        M2C_FIELD(e[i], s32 *, 0xbc) = 1;
+        M2C_FIELD(e[i], s32 *, 0xc0) = 1;
+        M2C_FIELD(e[i], s32 *, 0xac) = 1;
+        M2C_FIELD(e[i], s32 *, 0xb0) = 0;
+        M2C_FIELD(e[i], s32 *, 0xb4) = 1;
+        M2C_FIELD(e[i], f32 *, 0xc4) = lbl_80575C20;
+        M2C_FIELD(e[i], f32 *, 0xc8) = lbl_80575C20;
+        M2C_FIELD(e[i], f32 *, 0xcc) = lbl_80575C24;
+        M2C_FIELD(e[i], f32 *, 0xd0) = lbl_80575C24;
+        M2C_FIELD(e[i], s32 *, 0xdc) = 0;
+        M2C_FIELD(e[i], s32 *, 0xe0) = 0;
+        M2C_FIELD(e[i], f32 *, 0xe4) = lbl_80575C20;
     }
 }
 
