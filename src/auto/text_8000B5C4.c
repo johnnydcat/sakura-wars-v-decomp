@@ -4152,8 +4152,7 @@ s32 fn_80016904(void *arg0) {
         } else {
             p = M2C_FIELD(fn_80017BB0(), s32 **, 8);
             M2C_FIELD(arg0, s32 **, 0x3C) = p;
-            M2C_FIELD(arg0, s32 *, 0x44) = lbl_8056EC68;
-            lbl_8056EC70 = lbl_8056EC68;
+            lbl_8056EC70 = M2C_FIELD(arg0, s32 *, 0x44) = lbl_8056EC68;
             while (*p != -1) {
                 p += 7;
                 M2C_FIELD(arg0, s32 *, 0x40)++;
