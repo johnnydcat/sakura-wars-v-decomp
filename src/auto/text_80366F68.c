@@ -3548,24 +3548,23 @@ void fn_8036ED78(void *arg0, void *arg1, void *arg2) {
 
 s32 fn_8036ED9C(s32 arg0,s32 arg1,s32 arg2,f32 *outX,f32 *outY) {
  extern const f32 lbl_8057572C;
- f32 p[3],x,y,z;
+ f32 p[3],x,y;
  s32 result;
  ((void (*)(f32 *,s32,s32))fn_8039E5C8)(p,arg1,arg2);
- z=p[2];
- if(z>-M2C_FIELD(arg0,f32*,0x60) || -M2C_FIELD(arg0,f32*,0x64)>z) {
+ if(p[2]>-M2C_FIELD(arg0,f32*,0x60) || -M2C_FIELD(arg0,f32*,0x64)>p[2]) {
  *outX=lbl_8057572C; *outY=lbl_8057572C; return 0;
  }
- if(lbl_8057572C!=z) {
- f32 sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
- f32 sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
- sx/=z; sy/=z;
- x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*sx);
- y=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
+ if(lbl_8057572C!=p[2]) {
+ x=p[0]*M2C_FIELD(arg0,f32*,0x5C);
+ y=p[1]*M2C_FIELD(arg0,f32*,0x5C);
+ x/=p[2]; y/=p[2];
+ x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*x);
+ y=M2C_FIELD(arg0,f32*,0x58)*y+M2C_FIELD(arg0,f32*,0x50);
  } else {
- f32 sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
- f32 sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
- x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*sx);
- y=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
+ x=p[0]*M2C_FIELD(arg0,f32*,0x5C);
+ y=p[1]*M2C_FIELD(arg0,f32*,0x5C);
+ x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*x);
+ y=M2C_FIELD(arg0,f32*,0x58)*y+M2C_FIELD(arg0,f32*,0x50);
  }
  result=0;
  if(M2C_FIELD(arg0,f32*,0x3C)<=x && x<=M2C_FIELD(arg0,f32*,0x44) && M2C_FIELD(arg0,f32*,0x40)<=y && y<=M2C_FIELD(arg0,f32*,0x48)) result=1;
@@ -5993,6 +5992,42 @@ void fn_80375A18(void *arg0) {
 
 void fn_80375A28(void *arg0) {
     (*(void (**)(void *))((char *) M2C_FIELD(arg0, void **, 0x10) + 0x28))(arg0);
+}
+
+s32 fn_80375A38(void *arg0) {
+s32 fn_8037AA3C(void *,s32);
+M2C_UNK fn_80379EB8(void *,...);
+void fn_8022BEFC(s32,u32,s32);
+s32 fn_8022C808(s32);
+M2C_UNK fn_80248F78();
+M2C_UNK fn_80248F7C();
+extern u8 lbl_803D9E58[];
+void *p;
+s32 ret=0;
+switch(M2C_FIELD(arg0,s32 *,0x38)) {
+default: return fn_8037AA3C(arg0,1);
+case 0:
+p=M2C_FIELD(arg0,void **,0x8C);
+M2C_FIELD(arg0,s32 *,0x84)=2;
+if(p) {
+if(!(M2C_FIELD(p,u32 *,4)&0x20000000)) return fn_8037AA3C(arg0,10);
+} else {
+if(M2C_FIELD(arg0,u32 *,0x54)&0x7FF) fn_80379EB8(lbl_803D9E58+0x41);
+fn_8022BEFC(M2C_FIELD(arg0,s32 *,0x88),(M2C_FIELD(arg0,u32 *,0x54)+0x7FF)>>11,M2C_FIELD(arg0,s32 *,0x4C));
+}
+M2C_FIELD(arg0,s32 *,0x38)++;
+case 1:
+switch(fn_8022C808(M2C_FIELD(arg0,s32 *,0x88))) {
+default: M2C_FIELD(arg0,s32 *,0x84)=-1; return fn_8037AA3C(arg0,12);
+case 1: M2C_FIELD(arg0,s32 *,0x84)=1; ret=1; break;
+case 2: M2C_FIELD(arg0,s32 *,0x84)=2; break;
+case 3: M2C_FIELD(arg0,s32 *,0x84)=3; ret=1; break;
+case 4: M2C_FIELD(arg0,s32 *,0x84)=4; return fn_8037AA3C(arg0,12);
+}
+}
+fn_80248F78();
+fn_80248F7C();
+return ret;
 }
 
 s32 fn_80375B8C(void) {
@@ -8565,6 +8600,37 @@ f32 fn_8037E0B4(void *arg0, f32 farg0)
   temp_f5 = lbl_805757D0;
   temp_f5 = temp_f5 - farg0;
   return (farg0 * ((*((f32 *) (((char *) arg0) + 8))) * farg0)) + ((temp_f5 * ((*((f32 *) (((char *) arg0) + 0))) * temp_f5)) + (temp_f5 * ((lbl_805757D8 * farg0) * (*(new_var = (f32 *) (((char *) arg0) + (4 ^ 0)))))));
+}
+
+void fn_8037E0EC(f32 *dst, f32 *src, f32 x, f32 y) {
+extern f32 lbl_805757D0, lbl_805757D8, lbl_805757E0, lbl_805757E4, lbl_805757E8;
+f32 a[3], b[3], c[3];
+f32 xx=x*x, yy=y*y;
+f32 twoX=lbl_805757D8*x, twoYY=lbl_805757D8*yy;
+f32 cross=twoX*y+yy;
+f32 *ap=a, *bp=b, *cp=c, *p=src;
+int i;
+a[2]=xx;
+b[2]=cross;
+a[0]=lbl_805757D0+(xx-lbl_805757D8*x);
+a[1]=lbl_805757E0*xx+twoX;
+b[0]=cross-lbl_805757D8*y;
+b[1]=lbl_805757D8*y+(lbl_805757E4*x*y-twoYY);
+c[0]=twoYY;
+c[1]=lbl_805757E4*yy;
+c[2]=twoYY;
+dst[0]=dst[1]=dst[2]=dst[4]=dst[5]=dst[6]=dst[8]=dst[9]=dst[10]=lbl_805757E8;
+for(i=0;i<3;i++) {
+f32 av=*ap++, bv=*bp++, cv=*cp++;
+f32 d0=av*p[0]+dst[0], d4=bv*p[0]+dst[4], d8=cv*p[0]+dst[8];
+f32 d1=av*p[1]+dst[1], d5=bv*p[1]+dst[5], d9=cv*p[1]+dst[9];
+f32 d2=av*p[2]+dst[2], d6=bv*p[2]+dst[6], d10=cv*p[2]+dst[10];
+p+=4;
+dst[0]=d0; dst[4]=d4; dst[8]=d8;
+dst[1]=d1; dst[5]=d5; dst[9]=d9;
+dst[2]=d2; dst[6]=d6; dst[10]=d10;
+}
+dst[15]=src[3];
 }
 
 #pragma dont_inline off
