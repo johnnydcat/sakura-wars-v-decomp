@@ -10,6 +10,15 @@ static u8 s_saved28[8];
 static u8 s_saved30[0x40];
 #pragma pop
 void fn_80292FDC(void);
+typedef struct decimal {
+    char sign;
+    char unk1;
+    s16 exp;
+    struct {
+        u8 length;
+        u8 text[36];
+    } sig;
+} decimal;
 typedef struct U64Pair {
     u64 a;
     u64 b;
@@ -452,6 +461,40 @@ s32 fn_802169D4(u8 *x, u8 *y) {
         return 1;
     }
     return 0;
+}
+
+s32 fn_80216AB8(u8 *x, u8 *y) {
+    s32 i, n;
+
+    if (x[5] == 0) {
+        return y[5] != 0;
+    }
+    if (y[5] == 0) {
+        return 0;
+    }
+    if (*(s16 *)(x + 2) == *(s16 *)(y + 2)) {
+        n = x[4];
+        if (n > y[4]) {
+            n = y[4];
+        }
+        for (i = 0; i < n; i++) {
+            if (x[5 + i] < y[5 + i]) {
+                return 1;
+            }
+            if (y[5 + i] < x[5 + i]) {
+                return 0;
+            }
+        }
+        if (n == x[4]) {
+            for (; i < y[4]; i++) {
+                if (y[5 + i] != 0) {
+                    return 1;
+                }
+            }
+        }
+        return 0;
+    }
+    return *(s16 *)(x + 2) < *(s16 *)(y + 2);
 }
 
 void __prep_buffer(MslFile *file) {
