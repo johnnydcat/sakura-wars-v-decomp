@@ -6663,7 +6663,7 @@ s32 fn_800C136C(void) {
 }
 
 void *fn_800C1374(void *arg0, void *arg1, void *arg2, s32 arg3) {
-    s32 fn_800C15BC();
+    s32 fn_800C15BC(void *);
     extern u8 lbl_803ECA28[];
     s32 var_r9;
     u32 temp_r7;
