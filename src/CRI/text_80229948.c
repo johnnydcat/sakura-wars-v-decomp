@@ -3189,6 +3189,41 @@ M2C_UNK fn_80233268(s32 arg0) {
     fn_802371E8();
 }
 
+void fn_802332A0(s32 arg) {
+ M2C_UNK fn_80237FF8(s32);
+ void fn_80232AA0(void *);
+ void fn_80232ED0(void *);
+ s32 fn_80240A34(void *);
+ void *arg0=(void*)arg;
+ s32 state;
+ if(arg0==0) {fn_80237FF8((s32)(lbl_803CBC18+0x69));return;}
+ state=M2C_FIELD(arg0,s8*,1);
+ if(state==3) fn_8023317C(arg0);
+ else if(state==1) fn_80232AA0(arg0);
+ else if(state==2) fn_80232ED0(arg0);
+ else if(state==4) {
+ lbl_804536C4[0]=((s32 (*)(void*))fn_802498B8)(M2C_FIELD(arg0,void**,12));
+ if(((s32 (*)(void*))fn_802498B8)(M2C_FIELD(arg0,void**,12))<=0) {
+ ((void (*)(void*,s32))fn_802498B4)(M2C_FIELD(arg0,void**,12),0);
+ M2C_FIELD(arg0,s8*,1)=5;
+ }
+ }
+ if(M2C_FIELD(arg0,void**,8)!=0 && fn_80230D1C(arg0)!=0) {
+ switch(M2C_FIELD(arg0,s8*,2)) {
+ case 0:case 1:
+ if(fn_8022F074(M2C_FIELD(arg0,void**,8))==3) fn_8022D620(M2C_FIELD(arg0,void**,4));
+ break;
+ case 2:fn_8022D620(M2C_FIELD(arg0,void**,4));break;
+ }
+ }
+ if(M2C_FIELD(arg0,void**,8)!=0 && fn_8022F074(M2C_FIELD(arg0,void**,8))==4) {
+ M2C_FIELD(arg0,s16*,0x60)=-1;M2C_FIELD(arg0,s8*,1)=6;
+ }
+ if(M2C_FIELD(arg0,void**,0x94)!=0 && fn_80240A34(M2C_FIELD(arg0,void**,0x94))==3) {
+ M2C_FIELD(arg0,s16*,0x60)=-1;M2C_FIELD(arg0,s8*,1)=6;
+ }
+}
+
 void fn_80233404(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_804536C8[0x3C0];
@@ -5885,7 +5920,6 @@ u8 *fn_8023ED88(void) {
 void fn_8023EDFC(u8 *arg0) {
  M2C_UNK DCInvalidateRange();
  s32 excess, size, count, total, bytes, limit, result;
- s32 blockSize;
  u8 *tail;
  if((s32)M2C_FIELD(arg0,u8*,2)==2) {
  result=fn_803086D0((u8*)arg0+0x28);
@@ -5911,11 +5945,12 @@ case -1: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  case 10:
  size=fn_80304440((u8*)arg0+0x28);
  DCInvalidateRange(M2C_FIELD(arg0,void**,8),size);
- blockSize=M2C_FIELD(arg0,s32*,0x10);
- count=size/blockSize;
+ bytes=M2C_FIELD(arg0,s32*,0x10);
+ count=size/bytes;
+ bytes*=count;
  M2C_FIELD(arg0,u8*,2)=0;
  M2C_FIELD(arg0,s32*,0x1C)+=count;
- M2C_FIELD(arg0,s32*,0x20)=blockSize*count;
+ M2C_FIELD(arg0,s32*,0x20)=bytes;
  lbl_804552C4[4]=0;
 
  }
@@ -8257,9 +8292,10 @@ extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 i;
-if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
-slot=state->slots[arg0];
-for(i=0;i<6;i++,slot++) {
+if ((u32)arg0>7) { HookReportSlot(state,lbl_803CE0E0+0x47); return -1; }
+slot=state->slots[0];
+slot+=arg0*6;
+for(i=0;i<6;slot++,i++) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
 if(arg3) slot->unk8=(s32)arg3;
@@ -8267,7 +8303,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
+if(i==6) { HookReportSlot(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 
@@ -9032,7 +9068,7 @@ void fn_80248894(void *arg0_) {
             if (size == 0) {
                 return;
             }
-            ((BufRange *)(arg0 + 0x48))[i] = range;
+            M2C_FIELD(arg0 + i * 8, BufRange *, 0x48) = range;
             M2C_FIELD(arg0, u32 *, 0x70) = (u32)size >> 1;
             M2C_FIELD(arg0 + i * 4, s32 *, 0x68) = 1;
             memset((void *)range.start, 0, size);
@@ -10607,9 +10643,9 @@ s32 fn_8024FA7C(void *arg0) {
     M2C_UNK fn_8024E658(s32, ...);
     extern const char lbl_803CF5AC[];
     s32 ok = 1;
+    s32 *ptr = M2C_FIELD(arg0, s32 **, 0x30);
     s32 count = M2C_FIELD(arg0, s32 *, 0x28);
     s32 size = M2C_FIELD(arg0, s32 *, 0x2C);
-    s32 *ptr = M2C_FIELD(arg0, s32 **, 0x30);
     s32 w = M2C_FIELD(arg0, s32 *, 8);
     s32 h = M2C_FIELD(arg0, s32 *, 0xC);
     s32 q9, w9, h9, h10, q10, w10;
@@ -15882,6 +15918,8 @@ s32 fn_80274308(void) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer reset
+#pragma optimization_level 4
 void fn_80274750(void *arg0, s32 *arg1, s32 *arg2) {
     s32 buf[7];
     s32 *p;
@@ -16418,8 +16456,7 @@ hours=M2C_FIELD(arg0,s32*,8);
 minutes=M2C_FIELD(arg0,s32*,0xC);
 seconds=M2C_FIELD(arg0,s32*,0x10);
 type=M2C_FIELD(arg0,s32*,0);
-field=M2C_FIELD(arg0,s16*,0x1C);
-half=M2C_FIELD(arg0,s16*,0x1E)+field;
+half=M2C_FIELD(arg0,s16*,0x1E)+M2C_FIELD(arg0,s16*,0x1C);
 rate=lbl_803D1C64[type];
 frames=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x18)+1;
 frames+=half/2;
