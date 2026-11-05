@@ -1,5 +1,7 @@
 /* Functions from 0x80200D74 to 0x802055AC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { s32 hi; s32 lo; } Pair;
+typedef union { u64 v; Pair i; } Word;
 
 #pragma cplusplus on
 struct VObj {
