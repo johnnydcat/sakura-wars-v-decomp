@@ -11075,6 +11075,7 @@ M2C_FIELD(arg0,f32 *,0x38)+=dt;
 }
 #pragma peephole reset
 void fn_8010EA5C(void *arg0) {
+#pragma peephole on
     M2C_UNK fn_8010C708(void *);
 
     if (Obj_IsStarted(arg0)) {
