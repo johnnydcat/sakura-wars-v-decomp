@@ -1299,6 +1299,7 @@ done:;
 
 #pragma pop
 #pragma push
+#pragma dont_inline off
 
 void fn_8009B50C(Variant *arg0, void *arg1) {
 typedef struct { s32 hi, lo; } PairB5;
@@ -1622,7 +1623,7 @@ void fn_8009CB30(void *arg0) {
     }
 }
 
-void fn_8009D0A4(s32 arg0,s32 arg1) {
+void fn_8009D0A4(s32 arg0,s32 key) {
 u64 fn_803ADAB8(ScrKey*,const char*);
 M2C_UNK fn_800A9274(void*,const void*,s32,s32);
 M2C_UNK fn_800A9750(void*);
@@ -1631,6 +1632,7 @@ s32 fn_800A490C(s32,u32);
 s32 fn_800A6B60(void);
 extern const char lbl_803B8AD8[];
 extern const u8 lbl_80571B88[8];
+s32 arg1=key;
 Variant v;
 s32 context[4];
 u64 a,b,c,d,e;
@@ -2600,14 +2602,15 @@ if(&r.obj!=NULL) { obj=r.obj; if(obj!=NULL) { count=M2C_FIELD(obj,s32*,8)-1; M2C
 }
 
 void fn_8009F294(void *arg0) {
- Variant a,b,c;
+ Variant c,a,b;
  s32 t=M2C_FIELD(arg0,s32 *,0x38);
+ s32 u=M2C_FIELD(arg0,s32 *,0x24);
  if(0.0f==VariantFloat((Variant *)((u8*)arg0+0x28))) {
  c.obj=0; c.value.i=0; c.type=0;
  M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
  fn_8009AE54((s32)arg0+0x29C,&c);
  if(&c.obj!=0 && c.obj!=0){void *obj=c.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
- } else if(M2C_FIELD(arg0,s32 *,0x24)==1 || t==1) {
+ } else if(u==1 || t==1) {
  f32 x=VariantFloat((Variant *)((u8*)arg0+0x14));
  f32 y=VariantFloat((Variant *)((u8*)arg0+0x28));
  a.obj=0; a.value.f=x/y; a.type=1;
