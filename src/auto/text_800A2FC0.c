@@ -21,7 +21,11 @@ return n;
 }
 #pragma cplusplus on
 static inline bool TaskIsReady(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
 static inline bool TaskHasFinished(void *p) { return (M2C_FIELD(p,u32*,4)&0x20000000)!=0; }
+#pragma pop
 #pragma cplusplus reset
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 extern struct Unk803ED228 lbl_803ED158;
@@ -17886,7 +17890,8 @@ void fn_8037D0E8(void *, s32);
 void fn_800A6B68(void *, s32, s32);
 Variant a, b;
 s32 value, first, second;
-if (arg1[0]<0 || arg1[1]<0 || arg1[2]<0) return 3;
+s32 initial=arg1[0];
+if (initial<0 || arg1[1]<0 || arg1[2]<0) return 3;
 fn_800A6B68(&a,0,arg1[2]);
 if(a.type==0) value=a.value.i;
 else if(a.type==1) value=(s32)a.value.f;
