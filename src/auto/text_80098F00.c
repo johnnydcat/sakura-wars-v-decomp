@@ -427,7 +427,10 @@ entry=*arg0;
 name=tmp;
 empty=lbl_8056FC10;
 while((step=M2C_FIELD(entry,s32*,0x20))!=0) {
-s32 equal=fn_8021C530((name ? (s32)name+0xc : empty),(s32)entry)==0;
+s32 str;
+s32 equal;
+if(name) str=(s32)name+0xc; else str=empty;
+equal=fn_8021C530(str,(s32)entry)==0;
 if(equal) {
 s32 len;
 if(M2C_FIELD(entry,u32*,0x18)==id) {
@@ -2144,11 +2147,11 @@ void fn_800A064C(void *arg0) {
     s32 tb = M2C_FIELD(arg0,s32 *,0x38);
     if (ta == 1 || tb == 1) {
         f32 x, y;
-        if (M2C_FIELD(arg0,s32 *,0x24) == 0) x = (f32)M2C_FIELD(arg0,s32 *,0x14);
-        else if (M2C_FIELD(arg0,s32 *,0x24) == 1) x = M2C_FIELD(arg0,f32 *,0x14);
+        if (M2C_FIELD(arg0,Variant *,0x14).type == 0) x = (f32)M2C_FIELD(arg0,s32 *,0x14);
+        else if (M2C_FIELD(arg0,Variant *,0x14).type == 1) x = M2C_FIELD(arg0,f32 *,0x14);
         else x = lbl_80571B90;
-        if (M2C_FIELD(arg0,s32 *,0x38) == 0) y = (f32)M2C_FIELD(arg0,s32 *,0x28);
-        else if (M2C_FIELD(arg0,s32 *,0x38) == 1) y = M2C_FIELD(arg0,f32 *,0x28);
+        if (M2C_FIELD(arg0,Variant *,0x28).type == 0) y = (f32)M2C_FIELD(arg0,s32 *,0x28);
+        else if (M2C_FIELD(arg0,Variant *,0x28).type == 1) y = M2C_FIELD(arg0,f32 *,0x28);
         else y = lbl_80571B90;
         if (x >= y) r = (Variant *)((s32)arg0 + 0x14);
         else r = (Variant *)((s32)arg0 + 0x28);
@@ -2156,11 +2159,11 @@ void fn_800A064C(void *arg0) {
         fn_8009AE54((s32)arg0 + 0x29C, r);
     } else {
         s32 x, y;
-        if (M2C_FIELD(arg0,s32 *,0x24) == 0) x = M2C_FIELD(arg0,s32 *,0x14);
-        else if (M2C_FIELD(arg0,s32 *,0x24) == 1) x = (s32)M2C_FIELD(arg0,f32 *,0x14);
+        if (M2C_FIELD(arg0,Variant *,0x14).type == 0) x = M2C_FIELD(arg0,s32 *,0x14);
+        else if (M2C_FIELD(arg0,Variant *,0x14).type == 1) x = (s32)M2C_FIELD(arg0,f32 *,0x14);
         else x = 0;
-        if (M2C_FIELD(arg0,s32 *,0x38) == 0) y = M2C_FIELD(arg0,s32 *,0x28);
-        else if (M2C_FIELD(arg0,s32 *,0x38) == 1) y = (s32)M2C_FIELD(arg0,f32 *,0x28);
+        if (M2C_FIELD(arg0,Variant *,0x28).type == 0) y = M2C_FIELD(arg0,s32 *,0x28);
+        else if (M2C_FIELD(arg0,Variant *,0x28).type == 1) y = (s32)M2C_FIELD(arg0,f32 *,0x28);
         else y = 0;
         if (x >= y) r = (Variant *)((s32)arg0 + 0x14);
         else r = (Variant *)((s32)arg0 + 0x28);
@@ -2205,6 +2208,7 @@ void fn_800A0934(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 void fn_800A09F0(void *arg0) {
 #pragma global_optimizer off
 extern const f32 lbl_80571B90;
