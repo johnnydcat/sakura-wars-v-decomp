@@ -1482,6 +1482,20 @@ void fn_80341680(void) {
     lbl_80570658 = 0;
 }
 
+void *fn_80341690(void *arg0, u32 arg1) {
+ s32 fn_80342910(void *,s32);
+ void *node=NULL;
+ void *found;
+ while((node=(void *)fn_80342910(arg0,(s32)node))!=NULL) {
+ if(M2C_FIELD(node,u32 *,0x18)<=arg1 && arg1<M2C_FIELD(node,u32 *,0x1C)) {
+ found=fn_80341690((u8 *)node+0xC,arg1);
+ if(found!=NULL) return found;
+ return node;
+ }
+ }
+ return NULL;
+}
+
 s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80341B00(void *, void *, u32, u32, s32);
     struct {
@@ -2842,6 +2856,44 @@ void fn_803482B0(char *dst, const char *path) {
     strcpy(dst, path + i + 1);
 }
 
+void nandConvertPath(char *out, const char *cur, const char *path) {
+    u32 strlen(const char *);
+    char *strcpy(char *, const char *);
+    s32 fn_8021C530(const char *, const char *);
+    int sprintf(char *, const char *, ...);
+    void fn_803481D0(char *, char *, const char *);
+    void fn_803480F0(char *, const char *);
+    char head[128];
+    char rest[128];
+    char parent[128];
+    char buf[128];
+
+    if (strlen(path) == 0) {
+        strcpy(out, cur);
+        return;
+    }
+    fn_803481D0(head, rest, path);
+    if (fn_8021C530(head, ".") == 0) {
+        nandConvertPath(out, cur, rest);
+        return;
+    }
+    if (fn_8021C530(head, "..") == 0) {
+        fn_803480F0(parent, cur);
+        nandConvertPath(out, parent, rest);
+        return;
+    }
+    if (head[0] != 0) {
+        if (fn_8021C530(cur, "/") == 0) {
+            sprintf(buf, "/%s", head);
+        } else {
+            sprintf(buf, "%s/%s", cur, head);
+        }
+        nandConvertPath(out, buf, rest);
+        return;
+    }
+    strcpy(out, cur);
+}
+
 s32 nandIsPrivatePath(const char *path) {
     s32 fn_8021C64C(const char *, const char *, s32);
     extern char lbl_804277D0[];
@@ -2901,13 +2953,14 @@ void nandGenerateAbsPath(char *absPath, const char *path) {
     }
 }
 
+#pragma global_optimizer on
 s32 NANDInit(void) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 s32 ISFS_OpenLib(void); s32 ESP_InitLib(void); s32 ESP_GetTitleId(void *); s32 ESP_GetDataDir(u32,u32,void *); void ESP_CloseLib(void);
 void OSRegisterShutdownFunction(void *); void OSRegisterVersion(const char *); void OSReport(const char *,...);
 char *strcpy(char *,const char *); s32 nandConvertErrorCode(s32);
 extern s32 s_libState_805706A8; extern u8 s_homeDir_804EDC00[720]; extern char *__NANDVersion; extern char lbl_80427720[];
-u32 title[2]; s32 ret; s32 enabled;
+u32 title[2]; s32 ret; s32 enabled; char *base=lbl_80427720;
 enabled=OSDisableInterrupts();
 if(s_libState_805706A8==1) { OSRestoreInterrupts(enabled); return -3; }
 if(s_libState_805706A8==2) { OSRestoreInterrupts(enabled); return 0; }
@@ -2917,17 +2970,17 @@ if(ret==0) {
 ret=ESP_InitLib();
 if(ret==0) ret=ESP_GetTitleId(title);
 if(ret==0) ret=ESP_GetDataDir(title[0],title[1],s_homeDir_804EDC00);
-if(ret==0) strcpy(lbl_80427720+0x60,(char *)s_homeDir_804EDC00);
+if(ret==0) strcpy(base+0x60,(char *)s_homeDir_804EDC00);
 ESP_CloseLib();
-if(ret!=0) OSReport(lbl_80427720+0x130);
-OSRegisterShutdownFunction(lbl_80427720+0xA0);
+if(ret!=0) OSReport(base+0x130);
+OSRegisterShutdownFunction(base+0xA0);
 enabled=OSDisableInterrupts(); s_libState_805706A8=2; OSRestoreInterrupts(enabled);
 OSRegisterVersion(__NANDVersion); return 0;
 }
 enabled=OSDisableInterrupts(); s_libState_805706A8=0; OSRestoreInterrupts(enabled);
 return nandConvertErrorCode(ret);
 }
-
+#pragma global_optimizer reset
 s32 fn_803488C0(s32 arg0, u32 arg1) {
     u64 OSGetTime(void);
     M2C_UNK fn_803105D0(void (*)(s32, s32 *), s32 *);
@@ -4573,6 +4626,36 @@ void OSResetSystem(void) {
     OSPanic("OSReset.c", 0x4A1, "OSResetSystem() is obsoleted. It doesn't work any longer.\n");
 }
 
+#pragma global_optimizer off
+void fn_80352670(void) {
+s32 EXIDeselect(M2C_UNK);
+s32 EXIImm(M2C_UNK, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
+s32 EXILock(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 EXISelect(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 EXISync(M2C_UNK);
+M2C_UNK EXIUnlock(M2C_UNK);
+s32 fn_8030D710(s32,void *,s32,s32);
+s32 command;
+s32 offset=M2C_FIELD(Scb_804EE300,s32 *,0x40);
+s32 size=64-offset;
+void *data=Scb_804EE300+offset;
+s32 success;
+if(!EXILock(0,1,(s32)fn_80352670)) success=0;
+else if(!EXISelect(0,1,3)) { EXIUnlock(0); success=0; }
+else {
+s32 error;
+command=((offset<<6)+0x100)|0xA0000000;
+error=!EXIImm(0,&command,4,1,0);
+error|=!EXISync(0);
+error|=!fn_8030D710(0,data,size,1);
+error|=!EXIDeselect(0);
+EXIUnlock(0);
+success=!error;
+}
+M2C_FIELD(Scb_804EE300,s32 *,0x4C)=success;
+if(success) M2C_FIELD(Scb_804EE300,s32 *,0x40)=64;
+}
+#pragma global_optimizer reset
 s32 __OSSyncSram(void) {
     return M2C_FIELD(Scb_804EE300, s32 *, 0x4C);
 }
