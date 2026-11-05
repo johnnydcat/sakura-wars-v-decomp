@@ -3311,6 +3311,49 @@ void *fn_8036E988(void *arg0) {
     return arg0;
 }
 
+#pragma dont_inline on
+void *fn_8036E9F8(void *arg0, s32 arg1) {
+ M2C_UNK fn_8035F2E4(void *,s32);
+ M2C_UNK fn_8036F064(void *,u8 *);
+ void fn_8036EBB0(void *,s32);
+ void fn_8036ECA4(void *,f32,f32);
+ void fn_8036ECE4(void *,f32,f32);
+ void fn_8036ED24(void *,f32);
+ void fn_8036ED34(void *,f32);
+ s32 fn_80395880(void *,s32);
+ void fn_80395928(void *);
+ f32 fn_80395978(void *);
+ f32 fn_80395980(void *);
+ void fn_80395988(f32 *,f32 *,void *);
+ void fn_803959B8(f32 *,f32 *,void *);
+ f32 fn_803959CC(void *);
+ extern u8 lbl_804392A0[32];
+ extern f32 lbl_80575728;
+ u8 buf[0x28];
+ f32 x,y;
+ fn_8035F2E4(arg0,arg1);
+ M2C_FIELD(arg0,u8**,0x10)=lbl_804392A0;
+ fn_8036F064(arg0,lbl_804392A0);
+ if(M2C_FIELD(arg0,u32*,4)&0x40000000) return arg0;
+ if(!fn_80395880(buf,M2C_FIELD(arg0,s32*,0x20))) {
+ M2C_FIELD(arg0,u32*,4)|=0x40000000;
+ fn_8036A57C(3,0x50);
+ return arg0;
+ }
+ fn_8036ED24(arg0,-fn_80395978(buf));
+ fn_8036ED34(arg0,-fn_80395980(buf));
+ fn_80395988(&x,&y,buf);
+ fn_8036ECA4(arg0,x,y);
+ fn_803959B8(&x,&y,buf);
+ fn_8036ECE4(arg0,x,y);
+ fn_8036EBB0(arg0,(s32)(lbl_80575728*fn_803959CC(buf)));
+ fn_80395928(buf);
+ M2C_FIELD(arg0,s32*,0x1C)=0;
+ M2C_FIELD(arg0,u32*,4)|=0x20000000;
+ return arg0;
+}
+#pragma dont_inline reset
+
 void *fn_8036EB2C(void *arg0, s32 arg1) {
     M2C_UNK fn_8035F3D4(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -5011,6 +5054,8 @@ void fn_803730B8(s32 arg0) {
     M2C_FIELD(lbl_8050D8F8, s32 *, 4) = arg0;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_80373240(void){
 extern void *lbl_80570A44;
 extern s32 lbl_80570A40;
@@ -5036,7 +5081,7 @@ fn_803171C0(lbl_8050D920[0],lbl_8050D920[1],lbl_8050D920[2],lbl_8050D920[3],lbl_
 fn_80317210(fn_802158B4(lbl_8050D920[0]),fn_802158B4(lbl_8050D920[1]),fn_802158B4(lbl_8050D920[2]),fn_802158B4(lbl_8050D920[3]));
 fn_8039FE44(M2C_FIELD(state,s32*,0x74));
 }
-
+#pragma pop
 void fn_80373368(s32 arg0, s32 arg1) {
     void OSReport(const char *, ...);
     extern PendingEntry lbl_8050D938[0x200];
