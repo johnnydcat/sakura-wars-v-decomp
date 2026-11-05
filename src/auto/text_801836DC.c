@@ -5718,12 +5718,12 @@ void fn_8019D88C(void *arg0) {
     }
 }
 
-void fn_8019DB58(void *arg0) {
-    void fn_8019DEB4(void *);
+void fn_8019DB58(void) {
+    void fn_8019DEB4(void);
     extern s32 *lbl_8056FF90;
     s32 *p;
 
-    fn_8019DEB4(arg0);
+    fn_8019DEB4();
     p = lbl_8056FF90;
     if (p[0] != 0) {
         p[0] = 0;
