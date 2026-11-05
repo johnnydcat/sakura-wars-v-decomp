@@ -3118,7 +3118,7 @@ s32 fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
         s32 unk18;
         s32 unk1C;
     } params;
-    void fn_8036D664(struct Params *, s32);
+    s32 fn_8036D664(void *, s32);
     extern s32 lbl_805709A0;
     extern const f32 lbl_80575718;
 
