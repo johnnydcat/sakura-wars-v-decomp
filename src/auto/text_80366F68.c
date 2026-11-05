@@ -5047,6 +5047,64 @@ void fn_8037195C(void *arg0) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x18) = arg0;
 }
 
+void fn_80371988(void *arg0, void *arg1) {
+    void fn_8039E28C(u8 *);
+    void fn_8039E2A8(s32, s32, u8 *);
+    void fn_8039E338(s32, s32, void *);
+    void fn_8039E528(void *, void *);
+    void fn_8039E750(void *, void *, void *);
+    void fn_8039E9C0(void *, void *, s32);
+    void fn_8039F828(void *, void *);
+    M2C_UNK fn_803A1018(s32, void *, void *);
+    f32 fn_803A10FC(f32 *, f32 *);
+    M2C_UNK fn_803A1100(f32 *, f32 *);
+    extern u8 lbl_803D9D28[];
+    extern u8 lbl_803D9D38[];
+    extern const f32 lbl_80575770;
+    extern const f32 lbl_80575774;
+    extern const f32 lbl_80575778;
+    extern const f32 lbl_8057577C;
+    extern const f32 lbl_80575780;
+    f32 m[3][4];
+    f32 rot[3][4];
+    CollVec4 a;
+    CollVec4 b;
+    CollVec4 trans;
+    CollVec4 neg;
+    CollVec4 q;
+    CollVec4 cross;
+    f32 s;
+    f32 inv;
+
+    fn_8039E28C((u8 *)&m);
+    fn_8039E750(&a, arg1, lbl_803D9D28);
+    fn_803A1100(&a.x, &a.x);
+    fn_8039E528(&b, arg1);
+    b.y=lbl_80575770;
+    fn_803A1100(&b.x, &b.x);
+    fn_8039E750(&b, lbl_803D9D38, &b);
+    s = fn_8039DF20(lbl_80575774 * (lbl_80575778 + fn_803A10FC(&a.x, &b.x)));
+    if (s < lbl_8057577C) {
+        fn_8039E9C0(arg0, arg1, 0x8000);
+        return;
+    }
+    inv = lbl_80575778 / s;
+    fn_803A1018((s32)&cross, &a, &b);
+    q.x = cross.x * inv;
+    q.y = cross.y * inv;
+    q.z = cross.z * inv;
+    q.w = lbl_80575780 * s;
+    fn_8039F828(&rot, &q);
+    fn_8039E528(&trans, arg1);
+    neg.x = -trans.x;
+    neg.y = -trans.y;
+    neg.z = -trans.z;
+    fn_8039E338((s32)&m, (s32)&m, &trans);
+    fn_8039E2A8((s32)&m, (s32)&m, (u8 *)&rot);
+    fn_8039E338((s32)&m, (s32)&m, &neg);
+    fn_8039E2A8((s32)arg0, (s32)&m, (u8 *)arg1);
+}
+
 void fn_80371D00(void *arg0, void *arg1) {
     typedef struct { f32 x, y, z, w; } Q4;
     typedef struct { f32 m[3][4]; } M34;
@@ -5773,10 +5831,9 @@ s32 busy;
 s32 i;
 fn_803540A0((s32)lbl_80510138);
 busy=1;
-while(busy != 0) {
+while(busy) {
 busy=0;
-i=0;
-while(i<512) { if(lbl_8050D938[i].active) {busy=1;break;} i++; }
+for(i=0;i!=512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
 fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 }
 lbl_80570A50=0;
