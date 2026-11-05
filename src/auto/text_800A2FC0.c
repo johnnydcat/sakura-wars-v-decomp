@@ -4706,6 +4706,7 @@ s32 fn_800B065C(void *arg0) {
     return 1;
 }
 
+#pragma global_optimizer off
 M2C_UNK fn_800B071C(void *arg0, void *arg1) {
 void *fn_800B09F4(void*,u32);
 u32 count,x,i,n;
@@ -4743,6 +4744,7 @@ M2C_FIELD(arg1,u16*,0xC)=1;
 }
 return (s32)arg0;
 }
+#pragma global_optimizer reset
 
 #pragma push
 #pragma auto_inline off
@@ -11840,7 +11842,7 @@ flags=M2C_FIELD(arg0,u32 *,4);
 if(!(flags&0x40000000) && (flags&2) && (flags&0x10000000)) {
 saved=lbl_805709A0;
 current=0; offset=0; base=0;
-for(i=0,byteOffset=0;i<M2C_FIELD(arg0,u32 *,0x78);i++,byteOffset+=4) {
+for(i=0,byteOffset=0;i<M2C_FIELD(arg0,u32 *,0x78);byteOffset+=4,i++) {
 item=M2C_FIELD(M2C_FIELD(arg0,void **,0x74),void **,byteOffset);
 if(!item) continue;
 info=M2C_FIELD(M2C_FIELD(item,void **,0x18),void **,0x14);
@@ -11856,8 +11858,8 @@ if(!fn_8001B764(handle,key)) continue;
 }
 if(!current || M2C_FIELD(current,u32 *,0)!=M2C_FIELD(M2C_FIELD(M2C_FIELD(item,void **,0x18),void **,0x14),u32 *,0x24)) {
 if(offset) {
-mgr=lbl_805709A0; fn_80362BB0(mgr);
-M2C_FIELD(M2C_FIELD(mgr,void **,0x120),u16 *,0x42)=(u64)base&0xFFFF;
+void *restore=lbl_805709A0; fn_80362BB0(restore);
+M2C_FIELD(M2C_FIELD(restore,void **,0x120),u16 *,0x42)=(u64)base&0xFFFF;
 }
 current=fn_800C7C00(arg0,M2C_FIELD(M2C_FIELD(M2C_FIELD(item,void **,0x18),void **,0x14),u32 *,0x24));
 mgr=M2C_FIELD(current,void **,4);
@@ -11878,8 +11880,8 @@ M2C_FIELD(M2C_FIELD(mgr,void **,0x120),u16 *,0x42)=(u64)(base+newOffset)&0xFFFF;
 fn_800C1508(item);
 }
 if(offset) {
-mgr=lbl_805709A0; fn_80362BB0(mgr);
-M2C_FIELD(M2C_FIELD(mgr,void **,0x120),u16 *,0x42)=(u64)base&0xFFFF;
+void *restore=lbl_805709A0; fn_80362BB0(restore);
+M2C_FIELD(M2C_FIELD(restore,void **,0x120),u16 *,0x42)=(u64)base&0xFFFF;
 }
 lbl_805709A0=saved;
 }
@@ -22316,6 +22318,49 @@ s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
     temp_r31 = fn_800ED0C0(M2C_FIELD(arg2, s32 *, 8));
     return temp_r31 == fn_800ED670(arg0, arg1, arg2);
 }
+
+#pragma use_lmw_stmw on
+s32 fn_800EDEF0(s32 arg0,u32 arg1,u8 *arg2) {
+s32 fn_8000D7B8(s32);
+M2C_UNK fn_8037EDD0(s32,s32,s32);
+M2C_UNK fn_8037EEDC(s32,u8,s32);
+u8 *digits,*bits,*write,*first;
+u32 size,start,j;
+s32 count,n,k,pos;
+u8 value;
+if(arg1<1) return 0;
+digits=(u8*)fn_8000D7B8(arg1);
+if(!digits) return 0;
+size=arg1*4;
+bits=(u8*)fn_8000D7B8(size);
+if(!bits) return 0;
+fn_8037EDD0((s32)digits,arg0,arg1);
+fn_8037EEDC((s32)bits,0,size);
+write=bits; first=digits; count=0; start=0;
+do {
+for(j=start;j<arg1-1;j++) {
+if(digits[j]&1) digits[j+1]+=10;
+digits[j]>>=1;
+}
+*write++=digits[j]&1; count++;
+digits[j]>>=1;
+if(*first==0) {start++; first++;}
+} while(start!=arg1);
+pos=0;
+n=(count-1)/8+1;
+for(k=n-1;k>=0;k--) {
+value=0;
+for(j=0;j<8;j++) {
+if(bits[pos++]) value|=(u8)(1<<j);
+if(pos==count) break;
+}
+arg2[k]=value;
+}
+fn_8000D82C((s32)digits);
+fn_8000D82C((s32)bits);
+return n;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_800EE138(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
     s32 fn_800EDEF0();
