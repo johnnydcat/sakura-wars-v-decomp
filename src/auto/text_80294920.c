@@ -1,6 +1,18 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct {
+    u8 type;
+    u8 kind;
+    u8 pad[2];
+    s32 offset;
+} BankEntry;
+typedef struct {
+    u32 unk0, unk4;
+    s32 count;
+    BankEntry entries[1];
+} BankTable;
+
 typedef struct Color6 {
     f32 a;
     f32 b;
@@ -156,6 +168,34 @@ void fn_802949B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg3;
     memset((char *) arg0 + 0x1E, 0, 0x18);
     M2C_FIELD(arg0, u8 *, 0x1C) = 1;
+    OSRestoreInterrupts(level);
+}
+
+void fn_80294B70(void *arg0, u32 arg1, u32 arg2) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level, inner;
+    u32 value;
+    void *obj;
+    level=OSDisableInterrupts();
+    if (!M2C_FIELD(arg0,void **,0)) { OSRestoreInterrupts(level); return; }
+    if(arg1) arg1+=0x80000000;
+    value=0;
+    switch(M2C_FIELD(arg0,s32 *,0x14)) {
+    case 3: value=arg1*2 + arg2%14 + (arg2/14)*16 + 2; break;
+    case 2: value=arg1+arg2; break;
+    case 1: value=(arg1>>1)+arg2; break;
+    }
+    inner=OSDisableInterrupts();
+    obj=M2C_FIELD(arg0,void **,0);
+    if(!obj) OSRestoreInterrupts(inner);
+    else {
+        M2C_FIELD(obj,u16 *,0x9A)=value>>16;
+        M2C_FIELD(M2C_FIELD(arg0,void **,0),u16 *,0x9C)=value;
+        obj=M2C_FIELD(arg0,void **,0);
+        if(!(M2C_FIELD(obj,u32 *,0x1C)&0x400)) M2C_FIELD(obj,u32 *,0x1C)|=0x1000;
+        OSRestoreInterrupts(inner);
+    }
     OSRestoreInterrupts(level);
 }
 
@@ -424,6 +464,34 @@ void fn_802963D0(void *arg0, u16 *arg1) {
     fn_80297320(arg0, buf);
 }
 
+void fn_80296630(void *arg0, f32 farg0, f32 farg1) {
+s32 OSDisableInterrupts(void);
+s32 OSRestoreInterrupts(s32);
+extern f32 lbl_80574FEC;
+s32 first, second;
+s32 a,b;
+s32 x,y;
+first=OSDisableInterrupts();
+if(M2C_FIELD(arg0,s32*,0)==0) {OSRestoreInterrupts(first);return;}
+x=(s32)(lbl_80574FEC*farg0);
+y=(s32)(lbl_80574FEC*farg1);
+a=65535;
+if(x<=65535) a=x<0?0:x;
+b=65535;
+if(y<=65535) b=y<0?0:y;
+second=OSDisableInterrupts();
+if(M2C_FIELD(arg0,s32*,0)==0) OSRestoreInterrupts(second);
+else {
+if(M2C_FIELD(arg0,u8*,0xC)!=0) {
+M2C_FIELD(arg0,u16*,8)=b;
+M2C_FIELD(arg0,u8*,0xC)=0;
+}
+M2C_FIELD(arg0,u16*,0xE)=a;
+OSRestoreInterrupts(second);
+}
+OSRestoreInterrupts(first);
+}
+
 void fn_80296F90(void *arg0, s32 arg1) {
     u32 x = 0x8000;
 
@@ -640,6 +708,26 @@ M2C_UNK fn_802980B0(void *arg0, void *arg1) {
             self->unk8 = (void *) (self->unk0->unk18 + (u32) self->unk0);
         }
     }
+}
+
+s32 fn_80298140(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+ void *fn_802983F0(void*,void*,s32);
+ s32 fn_802AFB70(u8,s32,void*);
+ void *table;
+ void *p;
+ if(M2C_FIELD(arg0,s32*,0)==0) return 0;
+ if(arg1<0 || arg1>=M2C_FIELD(table=M2C_FIELD(arg0,void**,4),s32*,8)) return 0;
+ p=(u8*)table+arg1*8+12;
+ if(M2C_FIELD(p,u8*,1)==4) return 0;
+ if(M2C_FIELD(p,u8*,1)!=1) {
+ p=fn_802983F0(arg0,p,arg2);if(p==NULL)return 0;
+ }
+ if(M2C_FIELD(p,u8*,1)==4)return 0;
+ if(M2C_FIELD(p,u8*,1)!=1) {
+ p=fn_802983F0(arg0,p,arg3);if(p==NULL)return 0;
+ }
+ if(M2C_FIELD(p,u8*,1)!=1)return 0;
+ return fn_802AFB70(M2C_FIELD(p,u8*,0),M2C_FIELD(p,s32*,4),(u8*)M2C_FIELD(arg0,void**,4)+8);
 }
 
 M2C_UNK fn_80298770(s32 arg0) {
