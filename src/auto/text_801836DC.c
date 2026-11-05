@@ -8,6 +8,10 @@ typedef struct Pair8 {
     u32 unk0;
     u32 unk4;
 } Pair8;
+
+typedef struct Big72 {
+    u32 w[18];
+} Big72;
 typedef struct DrawQuad { u32 words[16]; } DrawQuad;
 extern const DrawQuad lbl_803C4DF0;
 M2C_UNK fn_801BC0DC(void *);
