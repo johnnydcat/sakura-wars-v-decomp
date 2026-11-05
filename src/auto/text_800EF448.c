@@ -19726,6 +19726,41 @@ void *fn_8013A9F8(s32 arg0) {
     return temp_r3;
 }
 
+#pragma push
+#pragma dont_inline on
+void fn_8013AA5C(void *arg0, s32 arg1) {
+    M2C_UNK fn_801BC2B8(s32 a);
+    M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
+    M2C_UNK fn_801A1880(s32);
+    s32 fn_801A18C8(s32);
+    extern f32 lbl_80572D98;
+
+    ((void (*)(void *, s32)) fn_801BC2B8)(arg0, arg1);
+    switch (arg1) {
+    case 0x0:
+    case 0xD:
+    case 0x48:
+        if (fn_801A18C8(0x3D) == 0) {
+            fn_801A1818(0x3D, 1, 1, -1, lbl_80572D98);
+        }
+        if (fn_801A18C8(0x3E) == 0) {
+            fn_801A1818(0x3E, 1, 1, -1, lbl_80572D98);
+        }
+        break;
+    case 0x8:
+        if (fn_801A18C8(0x3D) == 0) {
+            fn_801A1818(0x3D, 1, 1, -1, lbl_80572D98);
+        }
+        break;
+    case 0xC:
+    case 0x47:
+        fn_801A1880(0x3D);
+        fn_801A1880(0x3E);
+        break;
+    }
+}
+#pragma pop
+
 void *fn_8013AB4C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
