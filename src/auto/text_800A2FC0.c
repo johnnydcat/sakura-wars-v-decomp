@@ -8412,6 +8412,7 @@ extern "C" void fn_800D591C(void *arg0) {
     }
 }
 
+#pragma cplusplus reset
 void fn_800D5FA4(s32 arg0, s32 arg1, s32 arg2) {
 M2C_UNK __ptmf_test(s32);
 M2C_UNK fn_800179FC(s32, void *, ...);
