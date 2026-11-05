@@ -4709,11 +4709,11 @@ f32 fn_800BBAF8(void *arg0,u8 **arg1) {
 extern const f32 lbl_80571E40,lbl_80571E68,lbl_80571E78,lbl_80571E7C;
 f32 value;
 f32 scale;
+u8 ch;
+s32 digit;
 s32 decimal;
 s32 negative;
-s32 digit;
 u8 *p;
-u8 ch;
 decimal=0;
 value=lbl_80571E40;
 negative=0;
