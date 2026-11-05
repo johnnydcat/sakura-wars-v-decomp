@@ -23750,6 +23750,8 @@ void fn_80281310(void *arg0, s64 arg1) {
 }
 
 #pragma global_optimizer on
+#pragma push
+#pragma global_optimizer off
 void fn_802813A4(void *arg0) {
 M2C_UNK memset(void *,s32,s32);
 M2C_UNK strcpy(void *,void *);
@@ -23804,6 +23806,7 @@ log[2]+=strlen((s8*)&header);
 log[3]=log[2];
 }
 }
+#pragma pop
 #pragma global_optimizer reset
 void fn_8028157C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
