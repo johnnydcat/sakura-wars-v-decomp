@@ -1,5 +1,10 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct BankRef {
+    u32 unk0;
+    u8 *data;
+} BankRef;
 u8 *fn_802AFB70(u8, s32, void *);
 typedef struct { u32 w[8]; } Blk32;
 typedef struct {
@@ -549,15 +554,14 @@ s32 fn_802A8950(void *arg0) {
 s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     u8 *p;
     u8 *q;
-    char *base;
+    char *b;
 
     if (M2C_FIELD(arg0, s32 *, 4) == 0) {
         return 0;
     }
-    base = M2C_FIELD(arg0, char **, 8);
-    if (*fn_802AFB70(M2C_FIELD(base, u8 *, 8), M2C_FIELD(base, s32 *, 0xC), base + 8) == 2) {
-        base = M2C_FIELD(arg0, char **, 8);
-        p = fn_802AFB70(M2C_FIELD(base, u8 *, 0x18), M2C_FIELD(base, s32 *, 0x1C), base + 8);
+    b = M2C_FIELD(arg0, char **, 8) + 8;
+    if (*fn_802AFB70(*(u8 *)b, M2C_FIELD(b, s32 *, 4), b) == 2) {
+        p = fn_802AFB70(M2C_FIELD(arg0, u8 **, 8)[0x18], M2C_FIELD(M2C_FIELD(arg0, char **, 8), s32 *, 0x1C), M2C_FIELD(arg0, char **, 8) + 8);
         if (arg3 < *p) {
             p += arg3 * 8;
             q = fn_802AFB70(p[4], M2C_FIELD(p, s32 *, 8), M2C_FIELD(arg0, char **, 8) + 8);
@@ -754,10 +758,10 @@ void fn_802A9810(void *arg0, s32 arg1) {
 }
 
 void fn_802A9880(void *arg0) {
- M2C_UNK fn_80298900();
+ M2C_UNK fn_80298900(void *);
  extern const f32 lbl_80575148;
  extern const f32 lbl_80575160;
- fn_80298900();
+ fn_80298900(arg0);
  M2C_FIELD(arg0,s32*,0x814)=1;
 { s32 i; for(i=0;i<8;i++) { M2C_FIELD(arg0,f32*,0xB88+i*0x38)=lbl_80575160; M2C_FIELD(arg0,f32*,0xB8C+i*0x38)=lbl_80575148; }}
 M2C_FIELD(arg0,u8*,258)=0;
