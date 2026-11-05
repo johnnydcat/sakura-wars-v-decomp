@@ -6329,6 +6329,33 @@ s32 fn_802466FC(void *arg0) {
     return 0;
 }
 
+s16 fn_80246874(Unk80236408 *arg0,s32 arg1,s32 arg2) {
+s32 fn_8024676C(s32,s32,s16 *,s8 *,s8 *,s8 *,s8 *,s32 *,s32 *,s32 *,s32 *);
+s32 extra;
+s16 value;
+arg0->unk2=1;
+if(fn_8024676C(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&extra)<0) return 0;
+arg0->unk1C=0;
+arg0->unk26=0;
+arg0->unk24=0;
+arg0->unk34=0;
+arg0->unk30=0;
+arg0->unk2C=0;
+arg0->unk28=0;
+arg0->unk20=0;
+arg0->unk50=arg0->unkE;
+arg0->unk54=arg0->unkF;
+arg0->unk58=arg0->unk10;
+arg0->unk5C=arg0->unk3C;
+arg0->unk60=arg0->unk40;
+arg0->unk64=arg0->unk44;
+arg0->unk8C=0;
+arg0->unk88=0;
+arg0->unk98=4;
+*(s16 *)&arg0->unk9C=extra;
+return value;
+}
+
 #pragma dont_inline on
 void fn_80246D60(void *arg0) {
  s32 fn_802335FC();
@@ -14051,8 +14078,8 @@ u64 fn_802868E4(void);
 u64 fn_80286870(void);
 extern u64 lbl_8048A000;
 extern u8 lbl_80477270[804];
-s32 spC;
 s32 sp8;
+s32 spC;
 void (*cb)(s32,s32 *,s32 *);
 if(lbl_8048A000==0) {
 if(fn_802868B4()==0) {
@@ -14062,7 +14089,7 @@ fn_80286870();
 cb(M2C_FIELD(arg0,s32 *,0x1090),&spC,&sp8);
 lbl_8048A000=(u64)sp8;
 } else {
-lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
+GetFallbackTime802811F4();
 }
 }
 return lbl_8048A000;
@@ -16946,15 +16973,15 @@ extern void *lbl_80570108;
 s32 handle; s32 result; s32 *ctx;
 ctx=M2C_FIELD(lbl_80570108,s32 **,0x48);
 result=fn_8028F9B0(arg0,0,1,ctx);
-if(result!=1) { if(result==0) return -0xCF; return result; }
+if(result!=1) { if(result==0) result=-0xCF; return result; }
 if(fn_802896F8(ctx,arg1)!=0) return -0x69;
-handle=M2C_FIELD(arg1,s32 *,0x70+M2C_FIELD(arg1,s32 *,0x68)*4);
+handle=M2C_FIELD(arg1,s32 *,M2C_FIELD(arg1,s32 *,0x68)*4+0x70);
 M2C_FIELD(arg0,s32 *,0x20)=M2C_FIELD(arg1,s32 *,0x14);
 fn_80292A0C(ctx,*arg3,(u8 *)arg0+0x24);
 result=fn_8028F9B0(arg0,handle,1,ctx);
-if(result!=1) { if(result==0) return -0xCF; return result; }
-result=0;
+if(result!=1) { if(result==0) result=-0xCF; return result; }
 if(fn_802897BC(ctx,arg2)!=0) result=-0x69;
+else result=0;
 return result;
 }
 #pragma use_lmw_stmw reset
