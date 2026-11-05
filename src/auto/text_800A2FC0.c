@@ -215,6 +215,8 @@ extern "C" M2C_UNK fn_800179FC(s32, void *, ...);
 extern "C" M2C_UNK fn_80093D04(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK fn_8001B480(s32, s32, s32, s32);
+extern "C" void fn_800D8980(u32, s32, s32);
+extern "C" M2C_UNK fn_8000CD34(s32, s32, s32);
 extern "C" M2C_UNK fn_80010E90(s32, s32);
 extern "C" M2C_UNK fn_80011F34(s32, f32, f32);
 extern "C" M2C_UNK fn_800DF138(void *);
