@@ -164,6 +164,10 @@ typedef struct UnkFlags {
     u32 bit31 : 1;
 } UnkFlags;
 
+typedef struct UnkFlagWord {
+    u32 bit0 : 1;
+} UnkFlagWord;
+
 static inline void Actor_ClearBit2Call(void *arg0, s32 arg1) {
     M2C_UNK fn_801BE438(s32, s32);
     M2C_FIELD(arg0, s32 *, 0xAC) &= ~2;
@@ -8418,6 +8422,47 @@ void fn_8010A584(s32 arg0) {
 
     fn_801B3A84(arg0, 0x186A6);
     fn_801A47CC(arg0);
+}
+
+void fn_8010A780(void *arg0, s32 arg1) {
+    M2C_UNK fn_8039E28C(void *);
+    M2C_UNK fn_8039E338(void *, void *, void *);
+    M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
+    M2C_UNK fn_8039E414(void *, void *);
+    M2C_UNK fn_8039E2A8(void *, void *, void *);
+    M2C_UNK fn_8019A3D0(void *, s32);
+    M2C_UNK fn_801BC388(s32);
+    extern s32 lbl_8056FFBC;
+    extern f32 lbl_80572718;
+    f32 matrix[12];
+    struct { s32 x; s32 y; s32 z; s32 w; } v;
+    void *owner;
+    void *temp;
+    void *base;
+
+    if (arg1 == 0x10) {
+        owner = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
+        temp = M2C_FIELD(owner, void **, 0x46C);
+        if (temp != NULL) {
+            owner = temp;
+        }
+        fn_8039E28C(matrix);
+        v.z = 0;
+        v.x = 0;
+        v.y = 0;
+        v.w = 0;
+        *(f32 *) &v.z = lbl_80572718;
+        fn_8039E338(matrix, matrix, &v);
+        base = (void *) lbl_8056FFBC;
+        fn_8039E28C((u8 *) base + 0xB80);
+        fn_8039E338((u8 *) base + 0xB80, (u8 *) base + 0xB80, (u8 *) owner + 0xBC);
+        fn_8039EA48((u8 *) base + 0xB80, (u8 *) base + 0xB80, M2C_FIELD(owner, s32 *, 0xEC), M2C_FIELD(owner, s32 *, 0xF0), M2C_FIELD(owner, s32 *, 0xF4));
+        fn_8039E414((u8 *) base + 0xB80, (u8 *) base + 0xB80);
+        fn_8039E2A8((u8 *) base + 0xB80, matrix, (u8 *) base + 0xB80);
+        fn_8019A3D0((u8 *) arg0 + 0x34, arg1);
+        return;
+    }
+    ((M2C_UNK (*)(void *, s32)) fn_801BC388)(arg0, arg1);
 }
 
 void *fn_8010A87C(void *arg0) {
