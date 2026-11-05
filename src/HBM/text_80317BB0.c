@@ -211,6 +211,7 @@ struct VNode {
     virtual void v16(); virtual void v17(); virtual void v18(s32); virtual void v19();
     virtual void v20(); virtual void v21(u8 *); virtual void v22(u8 *);
 };
+struct VSourceList { s32 count; u8 *next; u8 *prev; };
 struct VNodeList : VNode {
     u8 pad4[0x14];
     u8 list18[8];
