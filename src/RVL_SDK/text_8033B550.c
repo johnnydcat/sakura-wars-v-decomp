@@ -1,5 +1,9 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static u8 lbl_804FA880[64];
+static s16 lbl_804FA8C0[4][180];
+static u8 lbl_804FAE60[0x300];
+static u8 lbl_804FB160[0x480];
 extern u8 __OSEVStart[], __OSEVEnd[], __OSDBINTSTART[], __OSDBINTEND[], __OSDBJUMPSTART[], __OSDBJUMPEND[];
 extern __declspec(section ".text") u32 __OSEVSetNumber;
 extern u32 __DBVECTOR[];
@@ -4495,14 +4499,17 @@ M2C_UNK DCFlushRangeNoSync(void *,u32);
 void ICInvalidateRange(void *,u32);
 void OSDefaultExceptionHandler(void);
 extern void **OSExceptionTable_805706C8;
+char *messages=OSMessages_804279A0;
+u8 *vector=__OSEVStart;
+u32 *numbers=(u32 *)(messages+0x3D0);
 u32 saved=__OSEVSetNumber;
-u32 size=__OSEVEnd-__OSEVStart;
+u32 size=__OSEVEnd-vector;
 u32 jump;
 u32 i,j;
 u32 *p;
 void *dest;
 if(*(u32 *)0x80000060==0) {
-DBPrintf(OSMessages_804279A0+0x40C);
+DBPrintf(messages+0x40C);
 jump=__OSDBINTEND-__OSDBINTSTART;
 memcpy((void *)0x80000060,__OSDBINTSTART,jump);
 DCFlushRangeNoSync((void *)0x80000060,jump);
@@ -4512,18 +4519,18 @@ ICInvalidateRange((void *)0x80000060,jump);
 jump=__OSDBJUMPEND-__OSDBJUMPSTART;
 for(i=0;i<15;i++) {
 if(BI2DebugFlag_805706EC && *BI2DebugFlag_805706EC>=2 && __DBIsExceptionMarked((u8)i)) {
-DBPrintf(OSMessages_804279A0+0x428,(u8)i);
+DBPrintf(messages+0x428,(u8)i);
 } else {
 __OSEVSetNumber=saved|(u8)i;
 if(__DBIsExceptionMarked((u8)i)) {
-DBPrintf(OSMessages_804279A0+0x458,(u8)i);
+DBPrintf(messages+0x458,(u8)i);
 memcpy(__DBVECTOR,__OSDBJUMPSTART,jump);
 } else {
 p=__DBVECTOR;
-for(j=0;j<jump;j+=4) *p++=0x60000000;
+for(j=jump;j>0;j-=4) *p++=0x60000000;
 }
-dest=(void *)(M2C_FIELD(OSMessages_804279A0,u32 *,0x3D0+4*(u8)i)+0x80000000);
-memcpy(dest,__OSEVStart,size);
+dest=(void *)(numbers[(u8)i]+0x80000000);
+memcpy(dest,vector,size);
 DCFlushRangeNoSync(dest,size);
 __sync();
 ICInvalidateRange(dest,size);
@@ -4532,7 +4539,7 @@ ICInvalidateRange(dest,size);
 OSExceptionTable_805706C8=(void **)0x80003000;
 for(i=0;i<15;i++) OSExceptionTable_805706C8[i]=(void *)OSDefaultExceptionHandler;
 __OSEVSetNumber=saved;
-DBPrintf(OSMessages_804279A0+0x488);
+DBPrintf(messages+0x488);
 }
 
 void *__OSSetExceptionHandler(u8 exception, void *handler) {
