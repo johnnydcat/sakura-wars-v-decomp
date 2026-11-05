@@ -236,9 +236,11 @@ M2C_FIELD(p,u32*,0xF0)|=0x80000000;
 void fn_801E0C38(void *arg0,s32 arg1){
 s32 fn_801E0EAC(void *);
 void *p;
-s32 value,sum,value2;
+s32 value,sum,value2,seconds;
 void *q;
-sum=(M2C_FIELD(arg0,s32*,0xC8)%100+(M2C_FIELD(arg0,s32*,0xC8)/100)*60+arg1%100)+(arg1/100)*60;
+seconds=M2C_FIELD(arg0,s32*,0xC8)%100+(M2C_FIELD(arg0,s32*,0xC8)/100)*60;
+sum=seconds+arg1%100;
+sum=(arg1/100)*60+sum;
 M2C_FIELD(arg0,s32*,0xC8)=sum%60+(sum/60)*100;
 if(M2C_FIELD(arg0,s32*,0xC8)<M2C_FIELD(arg0,s32*,0xC0)) M2C_FIELD(arg0,s32*,0xC8)=M2C_FIELD(arg0,s32*,0xC0);
 if(fn_801E0EAC(arg0)!=0){
@@ -507,6 +509,8 @@ else fn_800179FC(arg0,lbl_803C5B50+0xC7);
 #pragma dont_inline off
 #pragma global_optimizer on
 void fn_801E1F7C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma dont_inline off
+#pragma global_optimizer on
     M2C_UNK fn_800B8A9C(void *, s32);
     M2C_UNK fn_800B8B6C(f32, void *);
     extern f32 lbl_80573EDC;
