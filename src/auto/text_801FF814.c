@@ -233,6 +233,55 @@ void fn_801FFFA8(void *arg0) {
     }
 }
 
+#pragma dont_inline on
+void fn_802002D8(void *arg0) {
+    M2C_UNK fn_800179FC(void *, const char *, ...);
+    M2C_UNK fn_8009429C(void *, s32 *);
+    M2C_UNK fn_8009497C(void *, s32, s32, s32 *);
+    s32 fn_8006FE78(void *, void **);
+    M2C_UNK fn_80208E28(s32, s32);
+    M2C_UNK fn_8037D0E8(void *, s32);
+    void *sp14;
+    s32 sp10;
+    s32 spC;
+    s32 sp8;
+    void *p;
+    void *obj;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    case 0:
+        sp10 = M2C_FIELD(arg0, s32 *, 0x38);
+        fn_8009497C(arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), s32 *, 0x38), 0x01131001, &sp10);
+        M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58) + 1;
+        break;
+    case 1:
+        p = M2C_FIELD(arg0, void **, 0x98);
+        if (M2C_FIELD(M2C_FIELD(p, void **, 0x38), s32 *, 0x80) < 0) {
+            fn_800179FC(arg0, lbl_803C9024 + 0xD);
+            spC = -1;
+            fn_8009429C(arg0, &spC);
+            break;
+        }
+        sp14 = NULL;
+        if (fn_8006FE78(M2C_FIELD(p, void **, 0x38), &sp14) != 0) {
+            fn_801FFA18(arg0, &sp14);
+        } else {
+            fn_801FFA1C(arg0);
+        }
+        obj = sp14;
+        if (obj != NULL) {
+            if (--M2C_FIELD(obj, s32 *, 8) == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+        fn_80208E28(M2C_FIELD(arg0, s32 *, 0x9C), M2C_FIELD(arg0, s32 *, 0x38));
+        sp8 = 0;
+        fn_8009429C(arg0, &sp8);
+        break;
+    }
+}
+#pragma dont_inline reset
+
 void fn_80200400(void *arg0) {
     M2C_UNK fn_8009429C(void *, s32 *);
     M2C_UNK fn_80094904(void *, void *, s32);
