@@ -1,5 +1,10 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
+
+typedef union Color32 {
+    u32 word;
+    struct { u8 r, g, b, a; } channel;
+} Color32;
 extern const f32 lbl_803D8448[];
 
 typedef struct {
@@ -473,6 +478,45 @@ void fn_80326560(struct { u8 *vtbl; s32 unk4; void *next; void *prev; s32 unk10;
     arg0->unk1C = lbl_803D8440[0];
     arg0->unk20 = 0;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_80326230(void *, s32);
+extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
+    extern u8 lbl_80423E90[];
+    void *node;
+    void *end;
+    void *current;
+    void *sp8;
+    DtorObj8032 *child;
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0,void **,0) = lbl_80423E90;
+        if (M2C_FIELD(arg0,void **,0x14) != NULL) {
+            fn_80326230(M2C_FIELD(arg0,void **,0x14), -1);
+            fn_803427E0(lbl_804E73B8[0], M2C_FIELD(arg0,s32 *,0x14));
+        }
+        child = M2C_FIELD(arg0,DtorObj8032 **,0x10);
+        if (child != NULL && M2C_FIELD(child,u8 *,0xD0) == 0) {
+            child->~DtorObj8032();
+            fn_803427E0(lbl_804E73B8[0], M2C_FIELD(arg0,s32 *,0x10));
+        }
+        node = M2C_FIELD(arg0,void **,8);
+        end = (char *)arg0 + 8;
+        while (node != end) {
+            current = node;
+            node = *(void **)node;
+            sp8 = current;
+            fn_80331160((char *)arg0 + 4, &sp8);
+            child = (DtorObj8032 *)((char *)current - 4);
+            child->~DtorObj8032();
+            fn_803427E0(lbl_804E73B8[0], (s32)child);
+        }
+        if ((char *)arg0 + 4 != NULL) fn_803310D0((char *)arg0 + 4,0);
+        if (arg1 > 0) fn_8000D810(arg0);
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
