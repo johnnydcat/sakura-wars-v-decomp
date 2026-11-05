@@ -1798,11 +1798,16 @@ void fn_8031F660(void *alarm, void *context) {
     M2C_UNK fn_8034B0C0(void *);
     void fn_8034B4F0(void *, s32);
     void OSSetAlarm(void *, s64, void (*)(void *, void *));
-    u32 data = ((u32 (*)(void *)) fn_8034B500)(alarm);
-    u32 chan = data >> 16;
-    u8 *obj = *(u8 **) lbl_804E7368;
-    u16 val = data;
     u8 *p;
+    u32 data;
+    u8 *obj;
+    u32 chan;
+    u16 val;
+
+    data = ((u32 (*)(void *)) fn_8034B500)(alarm);
+    chan = data >> 16;
+    obj = *(u8 **) lbl_804E7368;
+    val = data;
 
     if (fn_802C3C40(chan) == 0 || fn_8031A0D0(M2C_FIELD(obj + chan * 4, void **, 0x2AC)) == 0) {
         p = obj + chan * 0x30 + 0x528;
@@ -1952,8 +1957,9 @@ u16 fn_80324050(FKey *arg0, u32 n, f32 f) {
     hi = n - 1;
     lo = 0;
     while (lo != hi - 1 && lo != hi) {
+        BOOL c;
         s32 mid = (lo + hi) / 2;
-        BOOL c = f < arg0[mid].key;
+        c = f < arg0[mid].key;
         if (c) {
             hi = mid;
         }
