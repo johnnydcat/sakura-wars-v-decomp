@@ -910,15 +910,15 @@ s32 fn_8029B8A0(void *arg0, const char *arg1) {
  void *fn_8021C474(void *, const void *, u32);
  u32 strlen(const char *);
  char path[256];
- u8 buffer[0x60];
+ u8 buffer[0x64];
  void *aligned;
  s32 entry, ok, i;
  entry=fn_803039D0((s32)arg1);
  if(entry<0) return 0;
  if(!fn_80303CE0(entry,(u8 *)arg0+0x14C)) ok=0;
  else {
- aligned=(void *)(((u32)buffer+31)&~31);
  M2C_FIELD(arg0,u8 *,0x188)=1;
+ aligned=(void *)(((u32)buffer+31)&~31);
  if(fn_80304300((u8 *)arg0+0x14C,aligned,0x40,0,2)!=0x40) ok=0;
  else {
  fn_802A2C20((u8 *)arg0+0x108,aligned);
@@ -2315,17 +2315,15 @@ s32 fn_802A00A0(void *arg0, s32 arg1) {
  s32 fn_802A15F0(void *, s32);
  M2C_UNK fn_802A1450(void *);
  s32 offset;
- void *empty;
  void *slot, *channel;
  s32 busy, i;
  void *p;
  fn_803519D0(fn_802A7B20()+0x354);
  busy=0;
  i=0;
- empty=NULL;
  offset=0;
  do {
- slot=(void *)((u32)arg0+offset);
+ slot=(void *)((u32)arg0+i*4);
  channel=M2C_FIELD(slot,void**,0x100);
  if(channel) {
  fn_802A1520(channel);
@@ -2336,7 +2334,7 @@ s32 fn_802A00A0(void *arg0, s32 arg1) {
  else {
  fn_802A1450(p);
  ReleaseChannel(M2C_FIELD(arg0,void**,0xF4),M2C_FIELD(slot,void**,0x100));
- M2C_FIELD(slot,void**,0x100)=empty;
+ M2C_FIELD(slot,void**,0x100)=NULL;
  fn_80351AB0(fn_802A7B20()+0x354);
  }
  }
