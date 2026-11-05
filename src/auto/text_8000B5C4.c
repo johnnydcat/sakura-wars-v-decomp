@@ -6157,7 +6157,7 @@ f32 fn_80018CC0(f32 farg0, f32 farg1) {
     return var_f2;
 }
 
-s32 fn_80018CE8(void *arg0, f32 farg0, f32 farg1) {
+s32 fn_80018CE8(void *arg0, void *arg1, f32 farg0, f32 farg1) {
     f32 fn_80018CC0(f32, f32);
     extern const f32 lbl_80570F08;
     extern const f32 lbl_80570F18;
