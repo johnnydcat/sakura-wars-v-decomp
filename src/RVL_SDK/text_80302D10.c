@@ -667,6 +667,48 @@ void fn_803042E0(s32 arg0, void *arg1) {
     }
 }
 
+s32 fn_80304300(void *fileInfo, void *addr, s32 length, s32 offset, s32 prio) {
+    void OSPanic(const char *, int, const char *, ...);
+    M2C_UNK fn_80308500(void *, void *, s32, s32, void *, s32);
+    void fn_80304430();
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK OSSleepThread(void *);
+    extern char lbl_804202FC[];
+    extern char lbl_8056F750[8];
+    extern M2C_UNK __DVDThreadQueue;
+    s32 enabled;
+    s32 result;
+    s32 state;
+
+    if (!(0 <= offset && offset <= M2C_FIELD(fileInfo, u32 *, 0x34))) {
+        OSPanic(lbl_8056F750, 0x37D, lbl_804202FC);
+    }
+    if (!(0 <= offset + length && offset + length < M2C_FIELD(fileInfo, u32 *, 0x34) + 0x20)) {
+        OSPanic(lbl_8056F750, 0x383, lbl_804202FC);
+    }
+    if (!fn_80308500(fileInfo, addr, length, M2C_FIELD(fileInfo, s32 *, 0x30) + (offset >> 2), fn_80304430, prio)) {
+        return -1;
+    }
+    enabled = OSDisableInterrupts();
+    while (1) {
+        state = M2C_FIELD(fileInfo, s32 *, 0xC);
+        if (state == 0) {
+            result = M2C_FIELD(fileInfo, s32 *, 0x20);
+            break;
+        } else if (state == -1) {
+            result = -1;
+            break;
+        } else if (state == 10) {
+            result = -3;
+            break;
+        }
+        OSSleepThread(&__DVDThreadQueue);
+    }
+    OSRestoreInterrupts(enabled);
+    return result;
+}
+
 void fn_80304430(void) {
     M2C_UNK fn_803545C0(M2C_UNK *);
     extern M2C_UNK __DVDThreadQueue;
