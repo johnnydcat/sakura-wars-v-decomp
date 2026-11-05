@@ -2448,8 +2448,8 @@ void *actor;
 u32 i;
 u32 count;
 void **list;
-void *owner;
 f32 step, zero;
+void *owner;
 owner=arg0;
 step=lbl_80572408;
 i=0;
@@ -4183,7 +4183,7 @@ void fn_800F8CE0(void *arg0) {
 #pragma push
 #pragma dont_inline on
 void fn_800F8E3C(void *arg0, s32 arg1) {
-    M2C_UNK fn_800F81BC(s32, s32);
+
 
     if (arg1 == 0x2C) {
         M2C_FIELD(arg0, f32 *, 0x68) = fn_800F8154(M2C_FIELD(arg0, s32 *, 0x8C));
