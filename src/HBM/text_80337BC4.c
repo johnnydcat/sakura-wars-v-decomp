@@ -837,35 +837,36 @@ void fn_80339E10(void *arg0) {
     o->unk3FC = o->unkFC;
 }
 
-void fn_8033A150(void *arg0) {
+void fn_8033A150(void *ptr) {
+EnvelopeState *arg0=ptr;
 extern s32 lbl_80426528[];
-s32 state=M2C_FIELD(arg0,s32 *,0x30);
+u32 state=arg0->state;
 s32 value, limit;
 switch(state) {
 case 0:
-value=M2C_FIELD(arg0,s32 *,0x38)+M2C_FIELD(arg0,s32 *,0x3C);
-M2C_FIELD(arg0,s32 *,0x38)=value;
-if(value>=0x630000) M2C_FIELD(arg0,s32 *,0x34)=0;
-else M2C_FIELD(arg0,s32 *,0x34)=lbl_80426528[value>>16];
-if(M2C_FIELD(arg0,s32 *,0x34)==0) M2C_FIELD(arg0,s32 *,0x30)=1;
+value=arg0->position+arg0->step;
+arg0->position=value;
+if(value>=0x630000) arg0->value=0;
+else arg0->value=lbl_80426528[value>>16];
+if(arg0->value==0) arg0->state=1;
 return;
 case 1:
-limit=M2C_FIELD(arg0,s32 *,0x44);
-value=M2C_FIELD(arg0,s32 *,0x34)+M2C_FIELD(arg0,s32 *,0x40);
-M2C_FIELD(arg0,s32 *,0x34)=value;
+limit=arg0->sustain;
+value=arg0->value+arg0->decay;
+arg0->value=value;
 if(value<=limit) {
-M2C_FIELD(arg0,s32 *,0x34)=limit;
-M2C_FIELD(arg0,s32 *,0x30)=2;
+arg0->value=limit;
+arg0->state=2;
 }
-if(M2C_FIELD(arg0,s32 *,0x34)<=(s32)0xFD300000) {
-M2C_FIELD(arg0,s32 *,0x30)=4;
-M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+(M2C_FIELD(arg0,u8 *,12)<<9)+(M2C_FIELD(arg0,u8 *,13)*4),s32 *,0x408)=0;
+if(arg0->value<=(s32)0xFD300000) {
+arg0->state=4;
+((s32 (*)[128])(arg0->owner+0x408))[arg0->channel][arg0->voice]=0;
 }
 return;
 case 3:
-value=M2C_FIELD(arg0,s32 *,0x34);
-if(value<=(s32)0xFD300000) {M2C_FIELD(arg0,s32 *,0x30)=4;return;}
-M2C_FIELD(arg0,s32 *,0x34)=value+M2C_FIELD(arg0,s32 *,0x48);
+value=arg0->value;
+if(value<=(s32)0xFD300000) {arg0->state=4;return;}
+arg0->value=value+arg0->release;
 return;
 }
 }
