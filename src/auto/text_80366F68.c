@@ -3546,15 +3546,14 @@ void fn_8036EEEC(s32 arg0, s32 arg1, s32 arg2, f32 *arg3) {
 }
 
 s32 fn_8036EF40(void *arg0, f32 farg0) {
- f32 p[3]; f32 scale, inv, xs, ys, z;
+ f32 p[3]; f32 inv, xs, ys, z;
  fn_8039E5C8(p);
  z = p[2]-farg0;
  if(z > -M2C_FIELD(arg0,f32*,0x60) || p[2]+farg0 < -M2C_FIELD(arg0,f32*,0x64)) return 0;
- scale=M2C_FIELD(arg0,f32*,0x5C);
  inv=lbl_80575740/z;
 
- xs=inv*(M2C_FIELD(arg0,f32*,0x54)*scale);
- ys=inv*-(M2C_FIELD(arg0,f32*,0x58)*scale);
+ xs=inv*(M2C_FIELD(arg0,f32*,0x54)*M2C_FIELD(arg0,f32*,0x5C));
+ ys=inv*-(M2C_FIELD(arg0,f32*,0x58)*M2C_FIELD(arg0,f32*,0x5C));
  if(ys*(p[1]-farg0)+M2C_FIELD(arg0,f32*,0x50) < M2C_FIELD(arg0,f32*,0x40)) return 0;
  if(ys*(p[1]+farg0)+M2C_FIELD(arg0,f32*,0x50) > M2C_FIELD(arg0,f32*,0x48)) return 0;
 
@@ -8746,8 +8745,7 @@ fn_8037E640(arg0,p+(n-1)*0x58,p+n*0x58,p+0x58);
 p=M2C_FIELD(arg0,u8 **,0x14);
 fn_8037E794(arg0,p,p+0x58,p+0xB0);
 n=M2C_FIELD(arg0,s32 *,0x1C); p=M2C_FIELD(arg0,u8 **,0x14);
-{ u8 *a=p+(n-2)*0x58; u8 *b=p+(n-1)*0x58; u8 *c=p+n*0x58;
-fn_8037E858(arg0,a,b,c); }
+fn_8037E858(arg0,p+(n-2)*0x58U,p+(n-1)*0x58U,p+n*0x58U);
 }
 } else {
 p=M2C_FIELD(arg0,u8 **,0x14);
