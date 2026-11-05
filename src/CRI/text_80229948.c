@@ -7,6 +7,7 @@ s32 fn_80304440(void *);
 s32 fn_803086D0(void *);
 void fn_8034BE40(void *, u32);
 s32 fn_802554A0(void *, s32);
+extern const char lbl_803CF5AC[];
 extern const f32 lbl_803CC6E0[4];
 static inline void CriAdvance41FF0(void *obj, void *out, s32 count) {
  s32 offset=M2C_FIELD(obj,s32*,0x10);
@@ -21656,6 +21657,24 @@ s32 fn_80289B00(void *arg0, void *arg1) {
     M2C_FIELD(arg1, s32 *, 0x70) = 0;
     return 0;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80289B5C(s32 *arg0, void *arg1) {
+ u32 mode; s32 a,b,c,d,result; u8 type;
+ M2C_FIELD(arg1,s32*,0)=3; M2C_FIELD(arg1,u8*,4)=0;
+ mode=M2C_FIELD(arg0,u32*,0x10);
+ switch(mode) { case 1:type=0;result=0;break; case 2:type=1;result=-3;break; case 4:type=2;result=-3;break; default:return -4; }
+ M2C_FIELD(arg1,u8*,5)=type;
+ M2C_FIELD(arg1,u8*,6)=4; M2C_FIELD(arg1,u8*,7)=0xF8; M2C_FIELD(arg1,u8*,8)=1;
+ M2C_FIELD(arg1,s32*,0xC)=0x930; M2C_FIELD(arg1,s32*,0x10)=0x992;
+ a=M2C_FIELD(arg0,s32*,0x1C)+0x10; b=a%2048; a=a/2048;
+ M2C_FIELD(arg1,s32*,0x14)=a; mode=0; fn_80289840(0,0,&mode,(u8*)arg1+0x18);
+ lbl_805700FC=a; lbl_805700F8=b;
+ c=M2C_FIELD(arg0,s32*,0x20)+0x56230; d=c%2048; c=c/2048;
+ M2C_FIELD(arg1,s32*,0x20)=c; mode=0; fn_80289840(0,0,&mode,(u8*)arg1+0x24);
+ lbl_805700F4=c; lbl_805700F0=d; return result;
+}
+#pragma use_lmw_stmw reset
 
 void fn_80289CB0(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8023E004(s32, s32, s32);
