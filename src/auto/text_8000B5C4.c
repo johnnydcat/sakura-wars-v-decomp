@@ -1,5 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Unk80064A44Value { u32 value; s32 type; } Unk80064A44Value;
+typedef struct Unk80064A44 { u8 pad[0xBC]; Unk80064A44Value current, lower, upper; u32 unkD4, unkD8; s32 unkDC; } Unk80064A44;
 static inline void SetSlot_800373F4(void *ctx, s32 slot) {
  M2C_UNK fn_80362BB0(void *);
  fn_80362BB0(ctx);
