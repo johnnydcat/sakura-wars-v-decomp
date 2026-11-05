@@ -2310,7 +2310,7 @@ void fn_8018C740(void *arg0, s32 arg1) {
  s32 fn_800B065C(s32);
  void *fn_800BE474(void *,u32);
  void fn_80354900(s64);
- void *p = M2C_FIELD(arg0, void **, 0x88 + arg1*4);
+ void *p = M2C_FIELD((u8 *)arg0 + arg1*4, void **, 0x88);
  void *q;
  void *handle;
  if(p) {
@@ -11489,7 +11489,7 @@ void fn_801BD6F0(void *arg0) {
     if (temp == M2C_FIELD(arg0, s32 *, 0x94)) {
         if (fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, temp, 0) == arg0) {
             if (fn_801BD37C(arg0) != 0) {
-                if (!(M2C_FIELD(arg0, u32 *, 0xA4) & 0x400000)) {
+                if ((M2C_FIELD(arg0, u32 *, 0xA4) & 0x400000) == 0) {
                     M2C_FIELD(arg0, s32 *, 0xA4) |= 0x400000;
                     p = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL;
                     fn_801A0C20(M2C_FIELD(p, s32 *, 0x48), 0x1C, 0, 1, -1, lbl_805737A0);
@@ -13898,9 +13898,8 @@ s32 fn_801CD344(s32 arg0, s32 arg1) {
     extern char lbl_8044B738[256];
     extern const char lbl_803C4B0C[];
     s32 name;
-    void *table;
+    void *table=M2C_FIELD(arg0,void**,0x18);
     char *p;
-    table=M2C_FIELD(arg0,void**,0x18);
     if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
     else name=M2C_FIELD(table,s32**,0)[(u8)arg1];
     fn_8021C474((s32)lbl_8044B738,name,0xFF);
