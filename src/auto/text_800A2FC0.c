@@ -2578,7 +2578,7 @@ return arg0;
 #pragma use_lmw_stmw off
 extern "C" void fn_800AA900(void *arg0) {
 extern s32 lbl_8056F49C;
-s32 i,offset;
+s32 offset,i;
 if(M2C_FIELD(arg0,DelObj10 **,52)) { delete M2C_FIELD(arg0,DelObj10 **,52); M2C_FIELD(arg0,void **,52)=0; }
 if(M2C_FIELD(arg0,DelObj10 **,56)) { delete M2C_FIELD(arg0,DelObj10 **,56); M2C_FIELD(arg0,void **,56)=0; }
 if(M2C_FIELD(arg0,DelObj10 **,60)) { delete M2C_FIELD(arg0,DelObj10 **,60); M2C_FIELD(arg0,void **,60)=0; }
