@@ -759,8 +759,6 @@ void fn_80300448(void) {
     }
 }
 
-#pragma global_optimizer reset
-
 void fn_803005E8(void *arg0,u16 arg1,s32 arg2,s32 arg3) {
 ConnEntry *fn_80301D54(void);
 void *memcpy(void *,const void *,u32);
