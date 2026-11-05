@@ -12831,13 +12831,13 @@ s32 arg0;
 }
 
 void fn_800EE2A0(u8 *arg0, u32 arg1, void *arg2) {
-    u32 exp;
-    u32 mod;
     u32 i;
     u32 bit;
     u32 base;
     u32 result;
     u32 r;
+    u32 exp;
+    u32 mod;
 
     if (arg1 < 1) {
         return;
