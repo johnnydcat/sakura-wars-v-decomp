@@ -16326,6 +16326,7 @@ fn_801B7C8C((s32)arg0);
 #pragma cplusplus reset
 }
 
+#pragma pop
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801C548C(void *);
 extern "C" void fn_801C06D0(ActorVt *arg0, s32 arg1) {
