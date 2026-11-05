@@ -3229,7 +3229,7 @@ s32 fn_80231E98(void *arg0) {
     return var_r31;
 }
 
-void fn_80231EF4(void) {
+void fn_80231EF4(s32 arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
 
