@@ -591,7 +591,9 @@ extern "C" M2C_UNK fn_8020244C(void *arg0) {
         for (j = 0; j < 3; j++) {
             p = M2C_FIELD(cur, ObjBase10 **, 0xB0);
             if (p) {
-                p->v08(1);
+                if (p) {
+                    p->v08(1);
+                }
                 M2C_FIELD(cur, void **, 0xB0) = NULL;
             }
             cur += 4;
