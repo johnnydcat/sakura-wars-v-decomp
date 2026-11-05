@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_803E5148[24];
 extern const f32 lbl_803B80B8[2][4];
 extern const f32 lbl_803B80D8[2][4];
 
@@ -549,6 +550,22 @@ void fn_8000BE78(void) {
     sp8[0] = lbl_803DDC30;
     sp8[1] = lbl_803DDC30;
     fn_800D8064(lbl_8056FC30, &sp8[0], 0, sp8[1].y, sp8[1].x, &lbl_803DDC30);
+}
+
+void fn_8000BF74(s32 a, s32 b, s32 *c, s32 *d) {
+extern s32 lbl_8056FC30;
+extern S lbl_803DDC54;
+S tmp[2];
+int i;
+M2C_FIELD(lbl_8056FC30,s32 *,0x84)=a;
+M2C_FIELD(lbl_8056FC30,s32 *,0x88)=b;
+for(i=0;i<9;i++) {
+M2C_FIELD(lbl_8056FC30,s32 *,0x8C+i*4)=c[i];
+M2C_FIELD(lbl_8056FC30,s32 *,0xB0+i*4)=d[i];
+}
+tmp[1]=lbl_803DDC54;
+tmp[0]=tmp[1];
+fn_800D8064(lbl_8056FC30,&tmp[0],0,tmp[1].y,tmp[1].x,&lbl_803DDC54);
 }
 
 void fn_8000C054(s32 arg0, s32 arg1) {
@@ -14359,6 +14376,27 @@ M2C_FIELD(arg0,f32 *,0x34)=M2C_FIELD(arg0,f32 *,0x3c)*(scaled*t);
 M2C_FIELD(arg0,u32 *,0)|=0x10000000;
 } else M2C_FIELD(arg0,u32 *,0)|=0x40000000;
 }
+
+void fn_8004D638(void *arg0, f32 farg0) {
+    void fn_8004D894(void *);
+    f32 fn_80022DB8(void *, u32);
+    extern const f32 lbl_80571480;
+    extern f32 lbl_80571484;
+    u32 raw;
+    f32 t, next, delta;
+    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 12);
+        if ((s32)ABDA_SWAP32(raw) == 3 && lbl_80571480 != farg0) fn_8004D894(arg0);
+        M2C_FIELD(arg0, f32 *, 0x34) += M2C_FIELD(arg0, f32 *, 0x38);
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 16);
+        t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
+        next = t + farg0;
+        delta = next * next - t * t;
+        M2C_FIELD(arg0, u32 *, 0) |= 1;
+        M2C_FIELD(arg0, f32 *, 0x38) = M2C_FIELD(arg0, f32 *, 0x3C) * (lbl_80571484 * delta);
+    }
+}
+
 #pragma global_optimizer reset
 
 void fn_8004D714(void *arg0) {
