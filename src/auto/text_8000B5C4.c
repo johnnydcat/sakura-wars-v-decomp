@@ -223,7 +223,7 @@ typedef struct Unk659C0 { s32 a, b; u8 pad[0x10]; s32 c, d; } Unk659C0;
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 typedef struct { u8 pad[0x30]; Vec4_80048EF0 unk30; Vec4_80048EF0 unk40; } Obj800293D0;
 
-f32 fn_803787CC(void *, void *, void *, Vec4_80048EF0);
+f32 fn_803787CC();
 M2C_UNK fn_803A1240(void *, void *, void *);
 
 typedef struct UnkStack80021FC4 {
