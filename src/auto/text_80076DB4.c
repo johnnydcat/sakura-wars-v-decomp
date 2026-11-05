@@ -333,13 +333,18 @@ s32 fn_8007816C(s32 arg0) {
 void *fn_8007823C(void *arg0,s32 arg1,u32 arg2,u32 arg3) {
 s32 fn_80078364(void *,u16 *,s32,u32,u32);
 u16 key;
-u32 count,offset;
-u8 *table,*entries;
-s32 mid,high,low;
+u16 raw;
 u32 value;
+u8 *entries;
+s32 high;
+u32 searchKey;
+s32 mid,low;
+u32 count,offset;
+u8 *table;
 if(lbl_8056FE00==NULL || M2C_FIELD(lbl_8056FE00,u32 *,0)!=0x4D475254) return NULL;
 if(!fn_80078364(arg0,&key,arg1,arg2,arg3)) return NULL;
 low=0;
+searchKey=key;
 table=lbl_8056FE00+Swap32_8007823C(M2C_FIELD(lbl_8056FE00,u32 *,8));
 count=M2C_FIELD(table,u32 *,0);
 offset=M2C_FIELD(table,u32 *,4);
@@ -347,11 +352,11 @@ entries=table+Swap32_8007823C(offset);
 high=Swap32_8007823C(count)-1;
 while(low<=high) {
 mid=(low+high)/2;
-value=M2C_FIELD(entries,u16 *,mid*8);
-value=((s32)value>>8)|(value<<8);
-if(key==(u16)value) return entries+mid*8;
-if((u16)value<key) low=mid+1;
-if((u16)value>=key) high=mid-1;
+raw=M2C_FIELD(entries,u16 *,mid*8);
+value=(raw>>8)|(raw<<8);
+if(searchKey==(u16)value) return entries+mid*8;
+if((u16)value<searchKey) low=mid+1;
+if((u16)value>=searchKey) high=mid-1;
 }
 return NULL;
 }
