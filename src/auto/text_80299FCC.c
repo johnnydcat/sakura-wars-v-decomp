@@ -1,6 +1,13 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 extern s8 lbl_80570188;
+static inline u8 ReadU8(u8 **pp) {
+    return *(*pp)++;
+}
+static inline u16 ReadU16(u8 **pp) {
+    u8 hi = ReadU8(pp);
+    return (hi << 8) | ReadU8(pp);
+}
 typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
 extern s32 lbl_8048BF24[3];
 extern u8 lbl_8048BF18[12];
@@ -864,9 +871,8 @@ fn_80351AB0(fn_802A7B20()+0x354);
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
-RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-node=(RangeNode*)GetRangeList()->next;
+RangeNode *node=(RangeNode*)GetRangeList()->next;
 while(node!=(RangeNode*)&GetRangeList()->next) {
 RangeNode *cur=node;
 node=(RangeNode*)node->next;
@@ -1690,8 +1696,10 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         c = *(*arg1)++;
         lo = (u16)((c << 8) | *(*arg1)++);
         c = *(*arg1)++;
-        hi = (u16)((c << 8) | *(*arg1)++);
-        return lo + ((((s16)hi - lo + 1) * fn_802AFB40()) >> 16);
+        hi = (c << 8) | *(*arg1)++;
+        val = fn_802AFB40();
+        val = (val * ((s16)hi - lo + 1)) >> 16;
+        return val + lo;
     }
     return arg0;
 }
@@ -2225,7 +2233,6 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     f32 value2;
     f32 value1;
     s32 i;
-    s32 j;
     fn_80298840(arg0);
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
@@ -2255,10 +2262,10 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xE9) = 0x40;
     M2C_FIELD(arg0, s32 *, 0xF0) = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
+        ((s16 *) ((u8 *) arg0 + 0x140))[i] = -1;
     }
-    for (j = 0; j < 16; j++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + j * 4) = 0;
+    for (i = 0; i < 16; i++) {
+        ((s32 *) ((u8 *) arg0 + 0x100))[i] = 0;
     }
     return (M2C_UNK) arg0;
 }
@@ -2269,6 +2276,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
+    s16 fill;
     s32 i;
 
     fn_80298900();
@@ -2288,11 +2296,13 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s8 *, 0xE9) = 0x40;
     M2C_FIELD(arg0, s32 *, 0xF0) = arg2;
     M2C_FIELD(arg0, f32 *, 0xD8) = value2;
+    fill = -1;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
+        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = fill;
     }
+    fill = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, void **, 0x100 + i * 4) = NULL;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = fill;
     }
 }
 
