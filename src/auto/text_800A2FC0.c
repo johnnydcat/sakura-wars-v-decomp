@@ -6579,7 +6579,7 @@ f32 fn_800BB714(void *arg0,u8 *arg1,BB714Arg arg2,s32 arg3,s32 arg4){
 extern s32 lbl_8056FE78;
 extern const f32 lbl_80571E40;
 void fn_800B972C(void *,s8);
-f32 fn_800BB2F8(void *,u8,f32);
+
 
 UnkBB714 sp;
 s8 temp;
