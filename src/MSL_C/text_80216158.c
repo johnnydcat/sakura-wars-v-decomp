@@ -1164,7 +1164,6 @@ void __stdio_atexit(void) {
     __stdio_exit = __close_all;
 }
 
-#pragma peephole off
 char *long2str(s32 num, char *buff, print_format *format) {
     u32 unsigned_num, base;
     char *p;
@@ -2583,10 +2582,9 @@ f64 fn_80224590(f64 x) {
  f64 z;
  s32 hi;
  u32 r;
- s32 t1;
+ register u32 t1;
  u32 s1,q1;
- s32 s0,q,m,i,t0;
- u32 t;
+ s32 s0,q,m,i,t,t0;
  u32 lo;
  hi=*(s32*)&x;lo=((u32*)&x)[1];
  if((hi&0x7FF00000)==0x7FF00000){lbl_80570068=33;return x*x+x;}
@@ -2612,11 +2610,11 @@ f64 fn_80224590(f64 x) {
  }
  r=0x80000000;
  while(r!=0){
- t=s0;t1=s1+r;
- if((s32)t<hi || ((s32)t==hi && (u32)t1<=lo)){
+ t1=s1+r;t=s0;
+ if(t<hi || (t==hi && t1<=lo)){
  s1=t1+r;
  if((t1&0x80000000)==0x80000000 && !(s1&0x80000000))s0++;
- hi-=t;if(lo<(u32)t1)hi--;lo-=t1;q1+=r;
+ hi-=t;if(lo<t1)hi--;lo-=t1;q1+=r;
  }
  hi+=hi+(lo>>31);lo+=lo;r>>=1;
  }
