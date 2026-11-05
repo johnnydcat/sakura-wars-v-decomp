@@ -801,9 +801,9 @@ void fn_8022540C(void) {
     extern s32 lbl_805700A8;
     extern u32 lbl_8040C168[];
     extern u8 gTRKInterruptVectorTable[];
-    u32 mask;
     u32 *table;
     s32 i;
+    u32 mask;
     u32 value;
     u8 *mapped;
 
@@ -2116,6 +2116,35 @@ if(gTRKExceptionStatus_8040C3D0[13]) { *size=0; err=0x702; }
 *(TRKExcStatus*)gTRKExceptionStatus_8040C3D0=saved;
 return err;
 }
+
+s32 fn_8022866C(u32 first,u32 last,TRKBufferBody *buffer,u32 *size,s32 read) {
+extern u8 gTRKExceptionStatus_8040C3D0[16];
+extern u8 gTRKCPUState[1072];
+extern u8 gTRKRestoreFlags[9];
+TRKExcStatus saved;
+u32 count;
+u32 *data;
+s32 err;
+if(last>0x60) return 0x701;
+saved=*(TRKExcStatus*)gTRKExceptionStatus_8040C3D0;
+gTRKExceptionStatus_8040C3D0[13]=0;
+*size=0;
+if(first<=last){
+count=last-first+1;
+*size=count*4;
+data=(u32*)(gTRKCPUState+0x1A8)+first;
+if(read) err=fn_80226CB4(buffer,data,count);
+else {
+if(data<=(u32*)(gTRKCPUState+0x1EC) && data+count-1>=(u32*)(gTRKCPUState+0x1E8)) gTRKRestoreFlags[0]=1;
+if(data<=(u32*)(gTRKCPUState+0x278) && data+count-1>=(u32*)(gTRKCPUState+0x278)) gTRKRestoreFlags[1]=1;
+err=fn_80226F1C(buffer,data,count);
+}
+}
+if(gTRKExceptionStatus_8040C3D0[13]) { *size=0; err=0x702; }
+*(TRKExcStatus*)gTRKExceptionStatus_8040C3D0=saved;
+return err;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma global_optimizer reset
