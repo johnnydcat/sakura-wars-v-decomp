@@ -1960,8 +1960,8 @@ s32 fn_8030CB50(u64 titleId, void *views, u32 *count)
     }
     *tid = titleId;
     if (views == NULL) {
-        vec[1] = 8;
         vec[0] = (u32)tid;
+        vec[1] = 8;
         vec[2] = (u32)buf;
         vec[3] = 4;
         ret = IOS_Ioctlv(__esFd_8056F790, 0x12, 1, 1, vec);
@@ -1975,8 +1975,8 @@ s32 fn_8030CB50(u64 titleId, void *views, u32 *count)
     }
     vec[4] = (u32)views;
     *buf = *count;
-    vec[1] = 8;
     vec[0] = (u32)tid;
+    vec[1] = 8;
     vec[2] = (u32)buf;
     vec[3] = 4;
     vec[5] = *count * 0xD8;
@@ -4655,6 +4655,50 @@ void fn_80316630(s32 arg0) {
 
     M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0 - 1, 10, 18, 21);
     M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
+}
+
+void fn_80316890(s32 arg0,s32 arg1,u16 *arg2){
+extern void *__GXData;
+u32 reg;
+if(arg0){
+reg=0;
+reg=__rlwimi(reg,arg2[0],0,20,31);
+reg=__rlwimi(reg,arg2[1],12,8,19);
+reg=__rlwimi(reg,233,24,0,7);
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=reg;
+reg=0;
+reg=__rlwimi(reg,arg2[2],0,20,31);
+reg=__rlwimi(reg,arg2[3],12,8,19);
+reg=__rlwimi(reg,234,24,0,7);
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=reg;
+reg=0;
+reg=__rlwimi(reg,arg2[4],0,20,31);
+reg=__rlwimi(reg,arg2[5],12,8,19);
+reg=__rlwimi(reg,235,24,0,7);
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=reg;
+reg=0;
+reg=__rlwimi(reg,arg2[6],0,20,31);
+reg=__rlwimi(reg,arg2[7],12,8,19);
+reg=__rlwimi(reg,236,24,0,7);
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=reg;
+reg=0;
+reg=__rlwimi(reg,arg2[8],0,20,31);
+reg=__rlwimi(reg,arg2[9],12,8,19);
+reg=__rlwimi(reg,237,24,0,7);
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=reg;
+}
+reg=0;
+reg=__rlwimi(reg,arg1+0x156,0,22,31);
+reg=__rlwimi(reg,arg0,10,21,21);
+reg=__rlwimi(reg,0xE8,24,0,7);
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=reg;
+M2C_FIELD(__GXData,u16*,2)=0;
 }
 
 void fn_803169A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
