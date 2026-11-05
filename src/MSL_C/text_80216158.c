@@ -1830,7 +1830,7 @@ void fn_80224584(void) {
 }
 
 void fn_80224588(void) {
-    M2C_UNK fn_802214FC();
+    f64 fn_802214FC();
     fn_802214FC();
 }
 
