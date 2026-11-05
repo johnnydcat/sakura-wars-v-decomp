@@ -8048,7 +8048,7 @@ return -1;
 }
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset
-#pragma global_optimizer off
+#pragma opt_strength_reduction off
 extern "C" s32 fn_801A2E48(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
     void fn_801A302C(void *, s32);
     void *fn_8001787C(s32);
@@ -8085,7 +8085,7 @@ extern "C" s32 fn_801A2E48(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
     }
     return -1;
 }
-#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
 
 #pragma cplusplus reset
 
