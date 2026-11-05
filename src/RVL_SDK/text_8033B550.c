@@ -2924,25 +2924,27 @@ void fn_8034B0C0(void *alarm) {
     u64 __OSGetSystemTime(void);
     void PPCMtdec(u32);
     extern OSAlarmQueue AlarmQueue_80570700;
-    s32 enabled=OSDisableInterrupts();
-    void *next;
-    void *prev;
-    if(M2C_FIELD(alarm,u32*,0)==0) { OSRestoreInterrupts(enabled); return; }
-    next=M2C_FIELD(alarm,void**,0x14);
-    if(next==NULL) AlarmQueue_80570700.tail=M2C_FIELD(alarm,void**,0x10);
-    else M2C_FIELD(next,void**,0x10)=M2C_FIELD(alarm,void**,0x10);
-    prev=M2C_FIELD(alarm,void**,0x10);
-    if(prev) M2C_FIELD(prev,void**,0x14)=next;
+    s32 enabled;
+    AlarmLink *item=(AlarmLink *)alarm;
+    AlarmLink *next;
+    AlarmLink *prev;
+    enabled=OSDisableInterrupts();
+    if(item->handler==0) { OSRestoreInterrupts(enabled); return; }
+    next=item->next;
+    if(next==NULL) AlarmQueue_80570700.tail=item->prev;
+    else next->prev=item->prev;
+    prev=item->prev;
+    if(prev) prev->next=next;
     else {
         AlarmQueue_80570700.head=next;
         if(next) {
-            s64 delta=M2C_FIELD(next,s64*,8)-__OSGetSystemTime();
+            s64 delta=next->fire-__OSGetSystemTime();
             if(delta<0) PPCMtdec(0);
             else if(delta<0x80000000LL) PPCMtdec((u32)delta);
             else PPCMtdec(0x7FFFFFFF);
         }
     }
-    M2C_FIELD(alarm,u32*,0)=0;
+    item->handler=0;
     OSRestoreInterrupts(enabled);
 }
 
@@ -3381,12 +3383,7 @@ s32 fn_8034FB10(void *arg0, s32 arg1) {
  s32 fn_8034F800(s32,s32,void*);
  u16 enc;
  s32 result;
- if (lbl_8056F948 != 0xFFFF) enc=lbl_8056F948;
- else {
- if (*(s32*)0x800000CC == 0) lbl_8056F948 = enc = (*(u16*)0xCC00206E >> 1) & 1;
- else lbl_8056F948 = enc = 0;
- lbl_80570730 = fn_8034FC30;
- }
+ enc = fn_8034F730();
  switch(enc) {
  case 0: lbl_8057073C=arg0; result=fn_8034F800(arg1,0,arg0); break;
  case 1: lbl_80570738=arg0; result=fn_8034F800(arg1,1,arg0); break;
@@ -5159,7 +5156,7 @@ unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
 s32 ret;
 s32 opened=0;
-ret=fn_80346BC0(lbl_80435558,63,0);
+ret=((s32 (*)(void *, u8, s32))fn_80346BC0)(lbl_80435558,63,0);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
 if(ret==0) {
