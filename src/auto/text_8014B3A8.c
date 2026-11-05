@@ -245,7 +245,7 @@ update:
     }
 }
 
-M2C_UNK fn_8014B6A0(void *arg0) {
+void fn_8014B6A0(void *arg0) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FCF8();
     s32 fn_80164D80(void *);
