@@ -7756,6 +7756,7 @@ void fn_803A0070(void) {
     lbl_8056EB50[1] = 0;
 }
 
+#pragma global_optimizer off
 void fn_803A0088(void) {
     void DVDInit();
     s32 OSGetMEM1ArenaHi(), OSGetMEM1ArenaLo(), OSGetMEM2ArenaHi(), OSGetMEM2ArenaLo();
@@ -7796,7 +7797,7 @@ void fn_803A0088(void) {
     }
     fn_803503F0(); fn_8039C770();
 }
-
+#pragma global_optimizer reset
 s32 fn_803A0434(s32 arg0, s32 arg1) {
     M2C_UNK fn_80382C88();
     M2C_UNK fn_80382DC0(s32, s32);
@@ -7929,6 +7930,45 @@ void fn_803A0730(s32 arg0) {
     void fn_803A0AD0();
     fn_803A0AD0();
     fn_803A091C(arg0, arg0);
+}
+
+void fn_803A0768(void *arg0, void *arg1) {
+#pragma dont_inline on
+    void fn_8039E28C();
+    void fn_803A1018(f32 *, f32 *, f32 *);
+    f32 fn_803A10FC(const f32 *, const f32 *);
+    M2C_UNK fn_803A1100(f32 *, f32 *);
+    extern f32 lbl_803DB8B8[], lbl_803DB8E8[];
+    extern const f32 lbl_80575BF0, lbl_80575BF4, lbl_80575BF8, lbl_80575BFC, lbl_80575C00;
+    f32 m[12], rot[12], a[4], b[4], trans[4], neg[4], q[4], cross[4];
+    f32 s, inv;
+    fn_8039E28C(m);
+    fn_8039E750(a, arg1, lbl_803DB8B8);
+    fn_803A1100(a, a);
+    fn_8039E528(b, arg1);
+    b[1] = lbl_80575BF0;
+    fn_803A1100(b, b);
+    fn_8039E750(b, lbl_803DB8E8, b);
+    s = fn_8039DF20(lbl_80575BF4 * (lbl_80575BF8 + fn_803A10FC(a, b)));
+    if (s < lbl_80575BFC) {
+        fn_8039E9C0((s32)arg0, (s32)arg1, 0x8000);
+        return;
+    }
+    inv = lbl_80575BF8 / s;
+    fn_803A1018(cross, a, b);
+    q[0] = cross[0] * inv;
+    q[1] = cross[1] * inv;
+    q[2] = cross[2] * inv;
+    q[3] = lbl_80575C00 * s;
+    fn_8039F828(rot, q);
+    fn_8039E528(trans, arg1);
+    neg[0] = -trans[0];
+    neg[1] = -trans[1];
+    neg[2] = -trans[2];
+    fn_8039E2BC((s32)m, (s32)trans);
+    fn_8039E2A8((s32)m, (s32)m, (s32)rot);
+    fn_8039E2BC((s32)m, (s32)neg);
+    fn_8039E2A8((s32)arg0, (s32)m, (s32)arg1);
 }
 
 void fn_803A0AD0(void *arg0, void *arg1) {
@@ -11160,7 +11200,7 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 void fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
 void fn_803A7E60(void *arg0, u32 *arg1) {
- u32 swapped[3];
+ u32 v3, v2, v1;
  s32 again;
  u32 index=0;
  s32 done=0;
@@ -11171,14 +11211,14 @@ void fn_803A7E60(void *arg0, u32 *arg1) {
   u32 cmd=0x9000;
   u32 kind;
   s32 valid;
-  if(p) {swapped[0]=p[3]; cmd=__lwbrx(&swapped[0],0);}
+  if(p) {v1=p[3]; cmd=__lwbrx(&v1,0);}
   if((cmd&0x9000)==0x9000) done=1;
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 n; u32 *q; index+=4; q=arg1+index; n=0; if(q) {swapped[1]=*q; n=__lwbrx(&swapped[1],0);} index+=n*4; goto valid_command;}
+   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2=*q; n=__lwbrx(&v2,0);} index+=n*4; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 n; u32 *q; index+=8; q=arg1+index; n=0; if(q) {swapped[2]=*q; n=__lwbrx(&swapped[2],0);} index+=n*16; goto valid_command;}
+   case 3: {u32 *q; u32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
