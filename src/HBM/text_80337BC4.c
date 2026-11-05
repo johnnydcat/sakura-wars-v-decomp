@@ -736,6 +736,40 @@ void fn_803396D0(void) {
     }
 }
 
+void fn_80339740(void *arg0, s32 data, s32 arg2, s32 arg3) {
+    void fn_803399E0(void *);
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern void *lbl_804E7AE8[];
+    void *arg1=(void *)data;
+    u32 address=arg2+0x80000000;
+    u8 *p,*q;
+    u32 i,j;
+    s32 level;
+    M2C_FIELD(arg0,void **,4)=(u8 *)arg1+M2C_FIELD(arg1,u32 *,0);
+    M2C_FIELD(arg0,void **,8)=(u8 *)arg1+M2C_FIELD(arg1,u32 *,4);
+    M2C_FIELD(arg0,void **,12)=(u8 *)arg1+M2C_FIELD(arg1,u32 *,8);
+    M2C_FIELD(arg0,void **,16)=(u8 *)arg1+M2C_FIELD(arg1,u32 *,12);
+    M2C_FIELD(arg0,void **,20)=(u8 *)arg1+M2C_FIELD(arg1,u32 *,16);
+    M2C_FIELD(arg0,void **,24)=(u8 *)arg1+M2C_FIELD(arg1,u32 *,20);
+    M2C_FIELD(arg0,u32 *,0x1C)=address>>1;
+    M2C_FIELD(arg0,u32 *,0x20)=address;
+    M2C_FIELD(arg0,u32 *,0x24)=address<<1;
+    M2C_FIELD(arg0,u32 *,0x68)=0;
+    fn_803399E0(arg0);
+    M2C_FIELD(arg0,void **,0x3FC)=(u8 *)arg0+0xFC;
+    M2C_FIELD(arg0,u32 *,0x400)=0;
+    M2C_FIELD(arg0,u32 *,0x404)=0;
+    for(i=0,p=arg0;i<16;i++,p+=0x200)
+        for(j=0,q=p;j<128;j++,q+=4)
+            M2C_FIELD(q,u32 *,0x408)=0;
+    level=OSDisableInterrupts();
+    if(lbl_804E7AE8[0]) M2C_FIELD(arg0,void **,0)=lbl_804E7AE8[0];
+    else M2C_FIELD(arg0,void **,0)=NULL;
+    lbl_804E7AE8[0]=arg0;
+    OSRestoreInterrupts(level);
+}
+
 #pragma push
 #pragma auto_inline off
 void fn_803398D0(void *arg0) {
@@ -1299,6 +1333,41 @@ void fn_8033B100(void) {
     lbl_804E7FBC[0] = 0;
 }
 
+#pragma global_optimizer off
+void fn_8033B120(void) {
+void fn_8033AC50(void *,void *); void fn_8033B3E0(void *,s32);
+u32 remaining; u32 i; ModNode *node; u8 *track; u8 byte; s32 value; u32 delay;
+node=lbl_804E7FB8[0];
+if(lbl_804E7FBC[0]==0) return;
+while(node) {
+if((u32)(node->unk4-1)<=1) {
+track=(u8*)node+0x241C; i=0;
+while(i<node->unk8) {
+if((u32)(M2C_FIELD(track,u32*,0x24)-1)<=1) {
+remaining=M2C_FIELD(track,u32*,0x1C);
+delay=M2C_FIELD(track,u32*,0x20);
+if(delay>remaining) M2C_FIELD(track,u32*,0x20)=delay-remaining;
+else {
+while(remaining>=M2C_FIELD(track,u32*,0x20)) {
+remaining-=M2C_FIELD(track,u32*,0x20);
+fn_8033AC50((u8*)node+0x14,track);
+if(!M2C_FIELD(track,s32*,0x24)) break;
+byte=*M2C_FIELD(track,u8**,0xC); value=byte&0x7F;
+while(byte&0x80) { byte=*++M2C_FIELD(track,u8**,0xC); value=(value<<7)+(byte&0x7F); }
+++M2C_FIELD(track,u8**,0xC);
+M2C_FIELD(track,u32*,0x20)=value<<16;
+}
+M2C_FIELD(track,u32*,0x20)-=remaining;
+}}
+track+=0x28; ++i;
+}}
+if(M2C_FIELD(node,s32*,0x10)) {
+if((u32)node->unk4==2) {fn_8033B3E0(node,0);fn_8033B3E0(node,2);} else fn_8033B3E0(node,0);
+}
+node=node->next;
+}
+}
+#pragma global_optimizer reset
 void fn_8033B2B0(ModNode *node, ModHeader *hdr, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80339740(void *, s32, s32, s32);
 
