@@ -10653,12 +10653,14 @@ void fn_8011864C(void *arg0) {
         temp_r31 = (void *) fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
         temp_r30 = M2C_FIELD(lbl_8056FFBC, void **, 0xBB4);
         if (temp_r31 != NULL && temp_r30 != NULL) {
+            f32 y;
             fn_8039EBA4(mat);
+            y = M2C_FIELD(temp_r30, f32 *, 0xC0);
             M2C_FIELD(a, s32 *, 4) = 0;
             M2C_FIELD(a, s32 *, 0) = 0;
             M2C_FIELD(a, s32 *, 8) = 0;
             M2C_FIELD(a, s32 *, 12) = 0;
-            a[1] = M2C_FIELD(temp_r30, f32 *, 0xC0);
+            a[1] = y;
             fn_8039E338(mat, mat, a);
             fn_8039E270((u8 *) temp_r31 + 0x114, mat);
             M2C_FIELD(temp_r31, s32 *, 0xE8) |= 2;
