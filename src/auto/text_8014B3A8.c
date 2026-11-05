@@ -1040,7 +1040,7 @@ extern "C" M2C_UNK fn_80150158(void *arg0) {
 #pragma cplusplus off
 
 void fn_80150858(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801525B4(s32);
+    void fn_801525B4(s32);
     M2C_UNK fn_801528EC(s32);
     M2C_UNK fn_80152B84(s32);
     M2C_UNK fn_80152EF0(s32);
