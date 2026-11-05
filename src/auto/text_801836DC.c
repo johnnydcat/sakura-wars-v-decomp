@@ -12545,7 +12545,7 @@ void fn_801B5FE4(void *arg0) {
 extern void *lbl_8056FFC8;
 extern f32 lbl_805736C0,lbl_805736CC,lbl_805736D0,lbl_805736D4;
 f32 fn_8039DF18(f32);
-f32 limit, rate, threshold, zero, dt, start, value, end, current;
+f32 limit, rate, threshold, zero, dt, start, value, end, current, progress;
 u8 *p;
 s32 i;
 if (!(M2C_FIELD(arg0,u32*,4)&0x40000000) && M2C_FIELD(arg0,s32*,0xAC)!=0) {
@@ -12574,8 +12574,8 @@ if(value>limit) M2C_FIELD(p,f32*,0)=M2C_FIELD(p,f32*,8);
 else {
 end=M2C_FIELD(p,f32*,8);
 start=M2C_FIELD(p,f32*,4);
-value=M2C_FIELD(p,f32*,0xC);
-M2C_FIELD(p,f32*,0)=(end-start)*value+start;
+progress=M2C_FIELD(p,f32*,0xC);
+M2C_FIELD(p,f32*,0)=progress*(end-start)+start;
 }
 }
 }
@@ -15370,6 +15370,7 @@ extern "C" s32 fn_801C55D4(void *arg0) {
     void *item;
     s32 n;
     s32 i;
+    s32 j;
 
     if (fn_80020690(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), s32 *, 0x74), 0, 1) == 0) {
         return 0;
@@ -15390,21 +15391,21 @@ extern "C" s32 fn_801C55D4(void *arg0) {
         }
     }
     n = M2C_FIELD(q, s32 *, 0x34);
-    for (i = 0; i < n; i++) {
+    for (j = 0; j < n; j++) {
         list = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), void ***, 0x2C);
-        if (list == NULL || (u32)i >= M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), u32 *, 0x34)) {
+        if (list == NULL || (u32)j >= M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), u32 *, 0x34)) {
             item = NULL;
         } else {
-            item = list[i];
+            item = list[j];
         }
         if (fn_80020690((s32)item, 0, 1) == 0) {
             return 0;
         }
         list = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), void ***, 0x24);
-        if (list == NULL || (u32)i >= M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), u32 *, 0x34)) {
+        if (list == NULL || (u32)j >= M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), u32 *, 0x34)) {
             item = NULL;
         } else {
-            item = list[i];
+            item = list[j];
         }
         if (fn_800B065C((s32)item) == 0) {
             return 0;
