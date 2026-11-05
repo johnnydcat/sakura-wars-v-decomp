@@ -1,7 +1,7 @@
 /* Functions from 0x80213264 to 0x80214264, found by decomp-toolkit. */
 #include "common.h"
 static inline u32 swapSaveWord(u32 v) {
- return ((v >> 8) & 0xff00 | v >> 24) | ((v << 8) & 0xff0000 | v << 24);
+ return (((v >> 8) & 0xff00 & ~0xff) | (v >> 24)) | (((v << 8) & 0xff0000 & ~0xff000000) | (v << 24));
 }
 
 static inline u8 *findSpeChunk(u8 *data) {
@@ -93,6 +93,30 @@ void fn_802133B4(void *arg0) {
 
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
+}
+
+s32 fn_80213CA4(void *arg0, s32 arg1) {
+s32 fn_800A6B18();
+s32 fn_800A3494(s32,void*,s32);
+s32 fn_80095D1C(s32);
+s32 fn_801D3280(s32,void*,s32,s32);
+M2C_UNK fn_8000ED4C(char*,...);
+extern char lbl_803C96B0[];
+s32 total=0;
+u8 *data=(u8*)arg0+0x10;
+s32 result;
+M2C_FIELD(arg0,u32*,0)=0x41535647;
+M2C_FIELD(arg0,u32*,8)=0x10000000;
+M2C_FIELD(arg0,u16*,0xe)=0;
+M2C_FIELD(arg0,u16*,0xc)=0;
+result=fn_800A3494(fn_800A6B18(),data,arg1-0x10);
+if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
+total=result+0x10;
+result=fn_801D3280(fn_80095D1C(0x100d),data+swapSaveWord(M2C_FIELD(data,u32*,4))+swapSaveWord(M2C_FIELD(data,u32*,8)),2,arg1-total);
+if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
+total+=result;
+M2C_FIELD(arg0,u32*,4)=swapSaveWord(total-swapSaveWord(M2C_FIELD(arg0,u32*,8)));
+return total;
 }
 
 s32 fn_80213DF0(const s32 *arg0) {
