@@ -16407,7 +16407,7 @@ M2C_FIELD(arg0,s64 *,0x9A8)+=sp10;
 if(!sp18) break;
 result=CriAccountInput(arg0,sp18);
 if(result) break;
-done=sp10+(done+sp18);
+done=sp18+(done+sp10);
 } while(limit==-1 || done<limit);
 fn_80270A2C(M2C_FIELD(arg0,void **,0x13CC),&sp8,&spC);
 M2C_FIELD(arg0,s64 *,0x998)=fn_80270B2C(M2C_FIELD(arg0,s32 *,0x998),M2C_FIELD(arg0,u32 *,0x99C),sp8);
