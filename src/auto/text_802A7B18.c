@@ -588,6 +588,33 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
     return 1;
 }
 
+void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
+    void fn_802ADB00(s32, s32, s32, s32);
+    void fn_802ADB80(s32, s32, s32, s32);
+    void fn_802ADC00(s32, s32);
+    s32 state = OSDisableInterrupts();
+    char *base = (char *)arg0;
+    char *entry = base + 0xB58;
+    s32 i;
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x80C); i++, entry += 0x38, base += 0x38) {
+        if (*entry) {
+            s32 voice = M2C_FIELD(entry, s32 *, 4);
+            if (voice) {
+                s32 ch;
+                for (ch = 0; ch < M2C_FIELD(entry, s32 *, 0xC); ch++) {
+                    s32 *slot;
+                    if (ch >= 2) slot = NULL;
+                    else slot = GetBankSlot(arg0, *(u8 *)(base + ch + 0xB68));
+                    fn_802ADB00(voice, ch, *slot, arg1);
+                    fn_802ADB80(voice, ch, *slot, arg2);
+                }
+                fn_802ADC00(voice, 1);
+            }
+        }
+    }
+    OSRestoreInterrupts(state);
+}
+
 void fn_802AAD60(void *arg0, s32 arg1) {
     M2C_UNK fn_802ADC90(void *, s32, s32, s32);
     s32 i;
@@ -641,6 +668,26 @@ M2C_UNK fn_802AB080(void *arg0) {
         M2C_FIELD(arg0, u8 *, 0x108) = on;
     }
     OSRestoreInterrupts(level);
+}
+
+s32 fn_802AB140(void *arg0, s32 *arg1, u32 *arg2, s32 *arg3) {
+ u32 value; s32 delta; s32 length; s32 start;
+ if(M2C_FIELD(arg0,s32*,0xE8)==0) return 0;
+ if(M2C_FIELD(arg0,s32*,0x14C)==0) value=M2C_FIELD(arg0,u32*,0x150);
+ else if(M2C_FIELD(arg0,s32*,0x14C)==1) value=((s64)M2C_FIELD(arg0,s32*,0x150)*M2C_FIELD(arg0,s32*,0xCC))/1000;
+ *arg3=0;
+ if(value>=M2C_FIELD(arg0,u32*,0xD8)) {
+ if(M2C_FIELD(arg0,u8*,0xC4)) {
+ start=M2C_FIELD(arg0,s32*,0xD4);
+ delta=value-M2C_FIELD(arg0,u32*,0xD8);
+ length=M2C_FIELD(arg0,u32*,0xD8)-start;
+ *arg3=delta/length+1;
+ value=start+delta%length;
+ } else return 0;
+ }
+ *arg1=(s32)value/M2C_FIELD(arg0,s32*,0xE8);
+ *arg2=value%M2C_FIELD(arg0,u32*,0xE8);
+ return 1;
 }
 
 void fn_802AB250(s32 arg0, u32 arg1, void *arg2) {
