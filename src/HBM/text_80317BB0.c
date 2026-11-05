@@ -26,6 +26,13 @@ struct VNode80325 {
     virtual void s21();
     virtual void s22(void *);
 };
+struct VItem80318 {
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual s32 s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(void *);
+};
 #pragma cplusplus reset
 static inline void WriteMTXPS4x3(const __vec2x32float__ *src, volatile __vec2x32float__ *dst) {
     __vec2x32float__ f, e, d, c, b, a;
@@ -735,6 +742,32 @@ void fn_80318420(void *arg0) {
     M2C_FIELD(arg0, s8 *, 9) = 0;
     M2C_FIELD(arg0, s8 *, 0xA) = 0;
     M2C_FIELD(arg0, s8 *, 0xB) = 0;
+}
+
+void fn_80318450(struct VGroup *arg0, void *arg1) {
+    void *fn_803427D0(s32, s32);
+    void *fn_8000D760(s32);
+    void fn_80331200(void *, void *);
+    s32 id;
+    void *p;
+
+    id = (*(s32 (***)(void *)) arg1)[8](arg1);
+    (*(void (***)(void *, void *)) arg1)[0x15](arg1, arg0);
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        p = fn_803427D0(M2C_FIELD(arg0, s32 *, 0x14), 0x10);
+        if (p != NULL) {
+            M2C_FIELD(p, s32 *, 0) = id;
+            M2C_FIELD(p, void **, 4) = arg1;
+        }
+        fn_80331200(&arg0->list, p);
+    } else {
+        p = fn_8000D760(0x10);
+        if (p != NULL) {
+            M2C_FIELD(p, s32 *, 0) = id;
+            M2C_FIELD(p, void **, 4) = arg1;
+        }
+        fn_80331200(&arg0->list, p);
+    }
 }
 
 void fn_80318520(void *arg0, s32 arg1) {
@@ -1611,6 +1644,34 @@ void fn_8031F750(void) {
     void fn_8031A160(void *);
 
     fn_8031A160((void *) fn_8034B500());
+}
+
+void fn_8031F780(void) {
+    extern M2C_UNK lbl_804E7368[24];
+    s32 fn_8034B500(void);
+    M2C_UNK fn_8034B0C0(void *);
+    void fn_8034B4F0(void *, s32);
+    void OSSetAlarm(void *, s64, void (*)());
+    u8 *obj;
+    s32 ctx;
+    s32 done;
+
+    obj = *(u8 **) lbl_804E7368;
+    ctx = fn_8034B500();
+    done = 0;
+    if (ctx == 0) {
+        if (fn_802C1A00() != 0) {
+            obj[0x91] = 1;
+            done = 1;
+        }
+    } else if (fn_802C1A10() != 0) {
+        done = 1;
+    }
+    if (done == 0) {
+        fn_8034B0C0(obj + 0x5E8);
+        fn_8034B4F0(obj + 0x5E8, ctx);
+        OSSetAlarm(obj + 0x5E8, (*(u32 *) 0x800000F8 / 4 / 1000) * 100, fn_8031F780);
+    }
 }
 
 void fn_8031F850(s32 arg0, s32 arg1) {
