@@ -70,6 +70,10 @@ extern "C" void *fn_801ED4F0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+static inline void *getChild38(void *obj) {
+    return M2C_FIELD(obj, void **, 0x38);
+}
+
 #pragma global_optimizer off
 extern "C" void fn_801ED598(void *arg0) {
     extern void *lbl_8043B948[];
