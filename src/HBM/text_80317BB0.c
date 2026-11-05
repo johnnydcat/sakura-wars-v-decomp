@@ -937,6 +937,7 @@ s32 fn_803185D0(void *arg0, u32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" s32 fn_80318600(VNode *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,f32 farg0,f32 farg1) {
 f32 a[3],b[3];
 s32 result=0;
