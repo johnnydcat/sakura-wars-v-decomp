@@ -7274,9 +7274,7 @@ s32 fn_80022E70(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14) & 0x20;
 }
 
-#pragma push
-#pragma scheduling 750
-M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, f32 *arg3, f32 *arg4) {
+M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4) {
     if (arg4 == NULL) {
         arg4 = arg1;
     }
@@ -7302,7 +7300,6 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, f32 *arg3, f32 *arg4) {
         return;
     }
 }
-#pragma pop
 
 f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     f64 fn_8022458C(f32, f32);
