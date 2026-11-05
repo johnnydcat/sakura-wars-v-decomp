@@ -171,17 +171,21 @@ void fn_802949B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     OSRestoreInterrupts(level);
 }
 
-void fn_80294B70(void *arg0, u32 arg1, u32 arg2) {
+void fn_80294B70(void *self, u32 arg1, u32 arg2) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 level, inner;
+    void *arg0 = self;
+    s32 inner;
+    s32 format;
+    s32 level;
     u32 value;
     void *obj;
     level=OSDisableInterrupts();
     if (!M2C_FIELD(arg0,void **,0)) { OSRestoreInterrupts(level); return; }
+    format=M2C_FIELD(arg0,s32 *,0x14);
     if(arg1) arg1+=0x80000000;
     value=0;
-    switch(M2C_FIELD(arg0,s32 *,0x14)) {
+    switch(format) {
     case 3: value=arg1*2 + arg2%14 + (arg2/14)*16 + 2; break;
     case 2: value=arg1+arg2; break;
     case 1: value=(arg1>>1)+arg2; break;
@@ -711,23 +715,19 @@ M2C_UNK fn_802980B0(void *arg0, void *arg1) {
 }
 
 s32 fn_80298140(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
- void *fn_802983F0(void*,void*,s32);
+ BankEntry *fn_802983F0(void*,BankEntry*,s32);
  s32 fn_802AFB70(u8,s32,void*);
- void *table;
- void *p;
+ BankTable *table;
+ BankEntry *p;
  if(M2C_FIELD(arg0,s32*,0)==0) return 0;
- if(arg1<0 || arg1>=M2C_FIELD(table=M2C_FIELD(arg0,void**,4),s32*,8)) return 0;
- p=(u8*)table+arg1*8+12;
- if(M2C_FIELD(p,u8*,1)==4) return 0;
- if(M2C_FIELD(p,u8*,1)!=1) {
- p=fn_802983F0(arg0,p,arg2);if(p==NULL)return 0;
- }
- if(M2C_FIELD(p,u8*,1)==4)return 0;
- if(M2C_FIELD(p,u8*,1)!=1) {
- p=fn_802983F0(arg0,p,arg3);if(p==NULL)return 0;
- }
- if(M2C_FIELD(p,u8*,1)!=1)return 0;
- return fn_802AFB70(M2C_FIELD(p,u8*,0),M2C_FIELD(p,s32*,4),(u8*)M2C_FIELD(arg0,void**,4)+8);
+ if(arg1<0 || arg1>=(table=M2C_FIELD(arg0,BankTable**,4))->count) return 0;
+ p=&table->entries[arg1];
+ if(p->kind==4) return 0;
+ if(p->kind!=1) {p=fn_802983F0(arg0,p,arg2);if(p==NULL)return 0;}
+ if(p->kind==4)return 0;
+ if(p->kind!=1) {p=fn_802983F0(arg0,p,arg3);if(p==NULL)return 0;}
+ if(p->kind!=1)return 0;
+ return fn_802AFB70(p->type,p->offset,(u8*)M2C_FIELD(arg0,void**,4)+8);
 }
 
 M2C_UNK fn_80298770(s32 arg0) {
