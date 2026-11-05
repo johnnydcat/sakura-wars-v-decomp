@@ -10647,8 +10647,8 @@ void fn_801063DC(s32 arg0, s32 arg1) {
 }
 
 void fn_801063E4(s32 arg0) {
-    M2C_UNK fn_801052E4(s32);
-    fn_801052E4(arg0 - 0x34);
+    void fn_801052E4();
+    fn_801052E4((void *)(arg0 - 0x34));
 }
 
 void fn_801063EC(s32 arg0, s32 arg1) {
@@ -25851,7 +25851,8 @@ s32 list[6];
 Vec4f_ED64 end,start,b,a,c,t1,t2,t3;
 void *actor=M2C_FIELD(arg0,void**,0x2C);
 void *world,*hit,*base;
-s32 id, group;
+s16 id;
+s32 group;
 list[4]=0; list[0]=0;list[1]=0;list[2]=0;list[3]=0;
 fn_803A12B0(&t1,lbl_803C4928,lbl_80572C78);
 a=t1;
