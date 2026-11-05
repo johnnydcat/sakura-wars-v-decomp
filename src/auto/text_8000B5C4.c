@@ -1,6 +1,11 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 
+static inline s32 HasData_80025664(void *data) {
+    if (M2C_FIELD(data, s32 *, 4) == 0) return 0;
+    return 1;
+}
+
 typedef struct DebugTableLayout8006 { s32 a[4]; s32 b[4]; char rest[0x208-0x20]; } DebugTableLayout8006;
 extern const f32 lbl_8057116C;
 typedef struct Unk80033D30 { u8 pad[0x98]; f32 mtx[12]; } Unk80033D30;
@@ -18563,32 +18568,38 @@ void fn_8005B174(void *arg0, s32 arg1) {
 void fn_8005B2F4(void *arg0, s32 arg1, s32 arg2) {
     void fn_8005B1CC(void *, f32);
     u32 raw;
-    s32 idx;
+    u32 n;
 
-    switch (arg1) {
-    case 0:
+    if (arg1 == 0) {
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), u32 *, 0x28);
-        idx = ABDA_SWAP32(raw);
-        break;
-    case 1:
-        idx = arg2;
-        break;
-    default:
-        return;
+        if ((s32)ABDA_SWAP32(raw) < 0) {
+            return;
+        }
+        n = **M2C_FIELD(arg0, u32 ***, 0x2C);
+        if (ABDA_SWAP32(raw) >= ABDA_SWAP32(n)) {
+            return;
+        }
+        M2C_FIELD(arg0, s32 *, 0x64) = ABDA_SWAP32(raw);
+        M2C_FIELD(arg0, f32 *, 0x50) = M2C_FIELD(arg0, f32 *, 0x30);
+        M2C_FIELD(arg0, f32 *, 0x54) = M2C_FIELD(arg0, f32 *, 0x34);
+        M2C_FIELD(arg0, f32 *, 0x58) = M2C_FIELD(arg0, f32 *, 0x38);
+        M2C_FIELD(arg0, f32 *, 0x5C) = M2C_FIELD(arg0, f32 *, 0x3C);
+        ((void (*)(void *))fn_8005B1CC)(arg0);
+    } else if (arg1 == 1) {
+        if (arg2 < 0) {
+            return;
+        }
+        n = **M2C_FIELD(arg0, u32 ***, 0x2C);
+        if ((u32)arg2 >= ABDA_SWAP32(n)) {
+            return;
+        }
+        M2C_FIELD(arg0, s32 *, 0x64) = arg2;
+        M2C_FIELD(arg0, f32 *, 0x50) = M2C_FIELD(arg0, f32 *, 0x30);
+        M2C_FIELD(arg0, f32 *, 0x54) = M2C_FIELD(arg0, f32 *, 0x34);
+        M2C_FIELD(arg0, f32 *, 0x58) = M2C_FIELD(arg0, f32 *, 0x38);
+        M2C_FIELD(arg0, f32 *, 0x5C) = M2C_FIELD(arg0, f32 *, 0x3C);
+        ((void (*)(void *))fn_8005B1CC)(arg0);
     }
-    if (idx < 0) {
-        return;
-    }
-    raw = **M2C_FIELD(arg0, u32 ***, 0x2C);
-    if ((u32)idx >= ABDA_SWAP32(raw)) {
-        return;
-    }
-    M2C_FIELD(arg0, s32 *, 0x64) = idx;
-    M2C_FIELD(arg0, f32 *, 0x50) = M2C_FIELD(arg0, f32 *, 0x30);
-    M2C_FIELD(arg0, f32 *, 0x54) = M2C_FIELD(arg0, f32 *, 0x34);
-    M2C_FIELD(arg0, f32 *, 0x58) = M2C_FIELD(arg0, f32 *, 0x38);
-    M2C_FIELD(arg0, f32 *, 0x5C) = M2C_FIELD(arg0, f32 *, 0x3C);
-    fn_8005B1CC(arg0, M2C_FIELD(arg0, f32 *, 0x58));
 }
 
 #pragma push
