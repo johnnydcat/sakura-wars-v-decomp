@@ -17759,7 +17759,7 @@ M2C_UNK fn_80135548(void *arg0) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80135548(void *);
-extern "C" void *fn_80135870(void *arg0) {
+extern "C" void *fn_80135870(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
     extern u8 lbl_803FFAF8[];
 
     fn_80135548(arg0);
