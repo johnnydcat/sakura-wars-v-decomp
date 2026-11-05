@@ -3014,6 +3014,31 @@ s32 fn_802379C8(u8 *arg0, s32 arg1, s16 *arg2) {
     return -1;
 }
 
+s32 fn_80237A40(u16 *arg0, s32 arg1, s16 *arg2, u8 *arg3, u8 *arg4, u8 *arg5, u8 *arg6, s32 *arg7, s32 *arg8, s32 *arg9) {
+    u8 temp_r0;
+
+    if (arg1 < 0x10) {
+        return -1;
+    }
+    if ((u32) ((M2C_FIELD(arg0, u8 *, 1) & ~0xFF00) | ((M2C_FIELD(arg0, u8 *, 0) << 8) & 0xFF00)) != -0x8000U) {
+        return -2;
+    }
+    *arg2 = ((M2C_FIELD(arg0, u8 *, 3) & ~0xFF00) | ((M2C_FIELD(arg0, u8 *, 2) << 8) & 0xFF00)) + 4;
+    *arg3 = M2C_FIELD(arg0, u8 *, 4);
+    *arg5 = M2C_FIELD(arg0, u8 *, 5);
+    *arg4 = M2C_FIELD(arg0, u8 *, 6);
+    *arg6 = M2C_FIELD(arg0, u8 *, 7);
+    *arg7 = (M2C_FIELD(arg0, u8 *, 0xB) & ~0xFF00) | ((M2C_FIELD(arg0, u8 *, 0xA) << 8) & 0xFF00) | (((M2C_FIELD(arg0, u8 *, 9) << 0x10) & ~0xFF000000) | (M2C_FIELD(arg0, u8 *, 8) << 0x18));
+    *arg8 = (M2C_FIELD(arg0, u8 *, 0xF) & ~0xFF00) | ((M2C_FIELD(arg0, u8 *, 0xE) << 8) & 0xFF00) | (((M2C_FIELD(arg0, u8 *, 0xD) << 0x10) & ~0xFF000000) | (M2C_FIELD(arg0, u8 *, 0xC) << 0x18));
+    temp_r0 = *arg4;
+    if ((s8) temp_r0 == 0) {
+        *arg9 = 0;
+    } else {
+        *arg9 = (s32) (((s8) *arg5 - 2) * 8) / (s8) temp_r0;
+    }
+    return 0;
+}
+
 s32 fn_80237B28(u16 *arg0, s32 arg1, s16 *arg2) {
     if (arg1 < 0x12) {
         return -1;
@@ -7479,7 +7504,7 @@ fn_8025071C(arg0); return 0;
 
 M2C_UNK fn_80251514(void *arg0) {
     void *fn_802519D4();
-    M2C_UNK fn_80253048();
+    void fn_80253048();
     M2C_UNK fn_802515B4(void *);
     extern u8 lbl_80412734[];
     extern void *lbl_8046E738[];
@@ -7730,7 +7755,7 @@ void fn_80252FCC(void *arg0, s8 *arg1) {
     }
 }
 
-M2C_UNK fn_80253048(void *arg0) {
+void fn_80253048(void *arg0) {
  M2C_UNK fn_8024E658(s32,...);
  s32 fn_80253358(s32 *);
  void fn_80254634(void *);
@@ -12696,11 +12721,11 @@ limit=fn_8027E748((s32)arg0,0x33);
 if(limit==0) result=0;
 else {
 if(fn_8027E748((s32)arg0,0x47)==1) {
-divisor=M2C_FIELD(lbl_80477270,s32 *,0x1A8);
 delta=M2C_FIELD(arg0,s32 *,0x1044)-M2C_FIELD(arg0,s32 *,0x1070);
+divisor=M2C_FIELD(lbl_80477270,s32 *,0x1A8);
 } else {
-divisor=M2C_FIELD(arg0,s32 *,0x1088);
 delta=M2C_FIELD(arg0,s32 *,0x1084)-M2C_FIELD(arg0,s32 *,0x1070);
+divisor=M2C_FIELD(arg0,s32 *,0x1088);
 }
 result=limit < delta/divisor;
 }
