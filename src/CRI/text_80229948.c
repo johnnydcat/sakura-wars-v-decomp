@@ -621,7 +621,7 @@ void fn_80224584(void);
 void fn_80224588(void);
 void fn_8022458C(void);
 void fn_802247D8(void);
-void fn_802247DC(void);
+f64 fn_802247DC(f64);
 s32 fn_802247E0(s8 *arg0, s8 *arg1);
 void fn_80224880(void);
 s32 gdev_cc_initialize(void);
