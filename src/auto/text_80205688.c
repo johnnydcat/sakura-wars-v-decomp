@@ -8,7 +8,10 @@ typedef union {
     struct { s32 hi; s32 lo; } i;
 } Word;
 typedef struct { s32 hi; s32 lo; } Pair;
-static inline Word CopyWord(Word *dst, const Word *src);
+static inline Word CopyWordInline(Word *dst, const Word *src) {
+    *dst = *src;
+    return *dst;
+}
 
 static inline u64 AssignWord(Word *dst, const Word *src) {
     *dst = *src;
