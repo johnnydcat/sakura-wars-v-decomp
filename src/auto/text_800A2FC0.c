@@ -6153,7 +6153,7 @@ extern s32 lbl_8056FE78;
 extern const f32 lbl_80571E40;
 void fn_800B972C(void *,s8);
 f32 fn_800BB2F8(void *,u8,f32);
-u8 fn_800B95F0(void *,UnkBB714 *,u8);
+
 UnkBB714 sp;
 s8 temp;
 
