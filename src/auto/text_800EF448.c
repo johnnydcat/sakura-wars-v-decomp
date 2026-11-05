@@ -14541,7 +14541,7 @@ s32 fn_8012C94C(void *arg0, s32 *arg1) {
 s32 fn_8012C95C(s32 arg0, s32 *arg1) {
     M2C_UNK fn_8012C9E8();
     M2C_UNK fn_8012CAC0(s32);
-    M2C_UNK fn_8012CB4C();
+    M2C_UNK fn_8012CB4C(void *);
     M2C_UNK fn_8012CC14(s32);
     M2C_UNK fn_801B1148(s32, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 temp_r0;
@@ -14550,7 +14550,7 @@ s32 fn_8012C95C(s32 arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0x4CC) = temp_r0;
     switch (temp_r0) {
     case 2:
-        fn_8012CB4C(arg0);
+        fn_8012CB4C((void *) arg0);
         fn_8012CC14(arg0);
         fn_801B1148(arg0, 2, 0, -1);
         break;
@@ -15009,6 +15009,46 @@ extern "C" void fn_8012E074(s32 arg0) {
         M2C_FIELD(arg0, s32 *, 0x530) = 0;
     }
 }
+
+void fn_8012E114(void *arg0) {
+    extern M2C_UNK lbl_8056FF88;
+    extern const u8 lbl_803BF1D8[];
+    M2C_UNK fn_803ABC68(void *);
+    M2C_UNK fn_8012E650(void *);
+    void *fn_8018667C(s32, s32);
+    s32 fn_8001B7A4(void *, s32);
+    M2C_UNK fn_80187BE0(void *);
+    M2C_UNK fn_8000ECA8(void *, ...);
+    M2C_UNK fn_8001A7F8(void *, f32);
+    void *temp_r31;
+    s32 temp_r3;
+    void *temp_r3_2;
+
+    fn_803ABC68(arg0);
+    if (M2C_FIELD(arg0, s32 *, 0x548) != 0) {
+        fn_8012E650(arg0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x544) == 0) {
+        if (lbl_8056FF88 != 0) {
+            temp_r3 = M2C_FIELD((void *) lbl_8056FF88, s32 *, 0x80);
+        } else {
+            temp_r3 = 0;
+        }
+        temp_r31 = fn_8018667C(temp_r3, 0);
+        temp_r3 = fn_8001B7A4((void *) M2C_FIELD(arg0, s32 *, 0x52C), 0);
+        if (temp_r31 != NULL && temp_r3 != 0) {
+            M2C_FIELD(temp_r31, s32 *, 0x34) = temp_r3;
+            fn_80187BE0(temp_r31);
+            M2C_FIELD(arg0, s32 *, 0x544) = 1;
+            fn_8000ECA8((void *) lbl_803BF1D8);
+        }
+    }
+    temp_r3_2 = (void *) M2C_FIELD(arg0, s32 *, 0x52C);
+    if (temp_r3_2 != NULL) {
+        fn_8001A7F8(temp_r3_2, M2C_FIELD(temp_r3_2, f32 *, 0x88));
+    }
+}
+
 #pragma cplusplus reset
 
 s32 fn_8012E454(s32 arg0, s32 arg1) {
