@@ -50,6 +50,11 @@ return offset >> __DVDLayoutFormat;
 }
 
 typedef union GXWritePipe { u8 byte; u32 word; } GXWritePipe;
+static inline void GXWriteFogRegID(u32 value, u32 id) {
+ value=__rlwimi(value,id,24,0,7);
+ ((volatile GXWritePipe*)0xCC008000)->byte=0x61;
+ ((volatile GXWritePipe*)0xCC008000)->word=value;
+}
 static inline void GXWriteFogReg(u32 value) {
  ((volatile GXWritePipe*)0xCC008000)->byte=0x61;
  ((volatile GXWritePipe*)0xCC008000)->word=value;
@@ -1722,11 +1727,13 @@ lbl_80570534=(u32)fn_80306E30;
 if(lbl_80570524==0x28) {
 s32 cancelled;
 lbl_805704B8=0;
-if(lbl_805704B0) {
+if(*(volatile s32*)&lbl_805704B0) {
+void *def;
 void *block=(void*)lbl_80570530;
 void (*cb)(s32,void *);
 lbl_805704B4=0;lbl_805704B0=0;
-lbl_80570530=(s32)lbl_804E5D20;
+def=&lbl_804E5D20[0];
+lbl_80570530=(s32)def;
 M2C_FIELD(block,s32*,0xC)=10;
 cb=M2C_FIELD(block,void (**)(s32,void *),0x28);
 if(cb) cb(-3,block);
