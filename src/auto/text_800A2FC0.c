@@ -1,5 +1,8 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+extern const s32 lbl_803BB958[2][5];
+extern const char lbl_803BB980[];
+extern s32 lbl_8056F4D0[2];
 #pragma cplusplus on
 extern "C" s32 fn_80095D1C(s32);
 extern "C" void fn_80212E0C(f32);
@@ -8956,6 +8959,58 @@ void fn_800BF2A4(void) {
 void fn_800BF2A8(void) {
     M2C_UNK fn_800BF56C();
     fn_800BF56C();
+}
+
+void fn_800BF2AC(void *arg0) {
+M2C_UNK fn_8000FC28(void); M2C_UNK fn_8000FC40(void); M2C_UNK fn_8000FB90(s32);
+M2C_UNK fn_80363004(void *); M2C_UNK fn_80363074(void *);
+M2C_UNK fn_80362BB0(void *); M2C_UNK fn_80362998(void *,s32);
+M2C_UNK fn_80362950(void *); M2C_UNK fn_80362980(void *); M2C_UNK fn_80362968(void *);
+M2C_UNK fn_8039E28C(void);
+M2C_UNK fn_80362420(QuadVertex *,s32,s32,s32);
+extern void *lbl_805709A0;
+QuadVertex v[4];
+void *mgr;
+s32 value;
+u16 saved;
+fn_8000FC28();
+fn_8000FB90(M2C_FIELD(arg0,s32 *,0x6c));
+fn_80363004(lbl_805709A0);
+mgr=lbl_805709A0;
+value=M2C_FIELD(arg0,s32 *,0x70);
+saved=M2C_FIELD(M2C_FIELD(mgr,void* *,0x120),u16 *,0x42);
+fn_80362BB0(mgr);
+M2C_FIELD(M2C_FIELD(mgr,void* *,0x120),u16 *,0x42)=(u64)value&0xffff;
+{
+void *p=lbl_805709A0;
+fn_80362BB0(p);
+M2C_FIELD(M2C_FIELD(p,void* *,0x120),u8 *,0x4d)&=0xf8;
+}
+fn_80362998(lbl_805709A0,M2C_FIELD(arg0,s32 *,0x34));
+fn_80362950(lbl_805709A0);
+fn_80362980(lbl_805709A0);
+fn_8039E28C();
+switch(M2C_FIELD(arg0,u32 *,0x64)) {
+case 0: case 1: case 2: case 3:
+if(M2C_FIELD(arg0,s32 *,0x68)!=0) {
+QuadVertex_Set(&v[0],M2C_FIELD(arg0,f32 *,0x3c),M2C_FIELD(arg0,f32 *,0x40),M2C_FIELD(arg0,f32 *,0x4c),M2C_FIELD(arg0,f32 *,0x50),M2C_FIELD(arg0,f32 *,0x54),-1);
+QuadVertex_Set(&v[1],M2C_FIELD(arg0,f32 *,0x3c),M2C_FIELD(arg0,f32 *,0x48),M2C_FIELD(arg0,f32 *,0x4c),M2C_FIELD(arg0,f32 *,0x50),M2C_FIELD(arg0,f32 *,0x5c),-1);
+QuadVertex_Set(&v[2],M2C_FIELD(arg0,f32 *,0x44),M2C_FIELD(arg0,f32 *,0x40),M2C_FIELD(arg0,f32 *,0x4c),M2C_FIELD(arg0,f32 *,0x58),M2C_FIELD(arg0,f32 *,0x54),-1);
+QuadVertex_Set(&v[3],M2C_FIELD(arg0,f32 *,0x44),M2C_FIELD(arg0,f32 *,0x48),M2C_FIELD(arg0,f32 *,0x4c),M2C_FIELD(arg0,f32 *,0x58),M2C_FIELD(arg0,f32 *,0x5c),-1);
+fn_80362420(v,4,4,1);
+}
+break;
+case 4: TaskCall14(arg0); break;
+}
+fn_80362968(lbl_805709A0);
+{
+void *p=lbl_805709A0;
+u64 old=saved;
+fn_80362BB0(p);
+M2C_FIELD(M2C_FIELD(p,void* *,0x120),u16 *,0x42)=old&0xffff;
+}
+fn_80363074(lbl_805709A0);
+fn_8000FC40();
 }
 
 void fn_800BF474(void) {
