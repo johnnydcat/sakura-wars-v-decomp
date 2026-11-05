@@ -1,5 +1,8 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 nandIsPrivateError(s32 error) {
+    return error < -23 && error > -100;
+}
 typedef struct MemoryRange { u32 start, end; } MemoryRange;
 #pragma global_optimizer off
 u32 SCCheckStatus(void) {
@@ -1761,9 +1764,10 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_80341EE0(void *list, u32 *range) {
 MemoryRange block=*(MemoryRange *)range;
-void *prev=0;
-void *node=M2C_FIELD(list,void **,0);
+void *node;
 void *next;
+void *prev=0;
+node=M2C_FIELD(list,void **,0);
 while(node) {
 if((u32)node<range[0]) prev=node;
 else {
@@ -7129,14 +7133,14 @@ s32 fn_803590F0(s32 arg0) {
 }
 
 s32 fn_80359100(char *key, char *out, s32 size) {
-u32 i; u32 seed; s32 found; s32 pos; u32 n; u8 ch;
+s32 found; u32 i; u32 seed; s32 pos; u32 n; u8 ch;
 seed=0x73B5DBFA; found=0; pos=0; n=0;
 for(i=0;i<256;i++) {
 ch=*((u8*)0x80000000+i+0x3800);
 if(ch) {
 ch^=seed;
 if(key[pos]==0 && ch=='=') { found=1; break; }
-pos=(pos+1)&-(((ch^key[pos])&0xDF)==0);
+pos=(((ch^key[pos])&0xDF)==0) ? pos+1 : 0;
 }
 seed=(seed>>31)|(seed<<1);
 }
