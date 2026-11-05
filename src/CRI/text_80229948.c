@@ -6930,7 +6930,7 @@ s32 fn_8023EFBC(s32 arg0) {
 }
 
 void fn_8023F33C(u8 *arg0) {
-    M2C_UNK fn_8023F7E4(void);
+    void fn_8023F7E4();
     M2C_UNK fn_80304010(void *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
