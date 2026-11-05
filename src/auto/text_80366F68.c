@@ -865,11 +865,12 @@ void fn_803680E0(void *arg0, s32 *arg1) {
     fn_803677D4(arg1[0] - 4, arg1[1] - 4, -1, arg1[2], arg1[3], M2C_FIELD(arg0, s32 *, 0x20C));
 }
 
-void fn_80368424(void *arg0, s32 x, s32 y, s32 *rect) {
+void fn_80368424(void *arg0, s32 x, s32 arg2, s32 *rect) {
 void *fn_80372FA8(void);
 M2C_UNK fn_8039F0F0(void *, ...);
 extern u8 lbl_803D89E0[];
 extern u32 lbl_805709D0;
+s32 y=arg2;
 s32 size=M2C_FIELD(arg0,s32 *,0x204);
 s32 indent;
 void *info;
@@ -5731,8 +5732,8 @@ s32 fn_80374378(void *arg0) {
         return 0;
     }
     temp_r29 = (M2C_FIELD(arg0, s16 *, 0xDC) * M2C_FIELD(arg0, s16 *, 0xE0)) / 8;
-    temp_r30 = M2C_FIELD(arg0, s16 *, 0xDE) * fn_803983B8(((DisplayObj *) arg0)->unk68);
-    if (((u32) (fn_803983C0(((DisplayObj *) arg0)->unk68) * temp_r30) >> 3) == 0) {
+    temp_r30 = M2C_FIELD(arg0, s16 *, 0xDE) * fn_803983B8(&((DisplayObj *) arg0)->unk68);
+    if (((u32) (fn_803983C0(&((DisplayObj *) arg0)->unk68) * temp_r30) >> 3) == 0) {
         goto err;
     }
     if ((M2C_FIELD(arg0, u32 *, 0x40) & 0xF0000) != 0x10000) {
@@ -5803,16 +5804,16 @@ extern "C" void *fn_80374CF4(void *arg0, s32 arg1) {
     extern u8 lbl_80439390[];
     extern u8 lbl_803DF4E0[];
     Obj *child;
-    u32 offset;
+    s32 offset;
     s32 i;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439390;
         for (i = 0, offset = 0; i < 2; i++, offset += 4) {
-            if (M2C_FIELD(arg0, s32 *, 0x48 + offset) != 0) {
+            if (M2C_FIELD((void *)((u32)arg0 + offset), s32 *, 0x48) != 0) {
                 fn_80373B0C(M2C_FIELD(arg0, s32 *, 0x3C),
-                            M2C_FIELD(arg0, s32 *, 0x48 + offset)
-                                - M2C_FIELD(arg0, s32 *, 0x58 + offset));
+                            M2C_FIELD((void *)((u32)arg0 + offset), s32 *, 0x48)
+                                - M2C_FIELD((void *)((u32)arg0 + offset), s32 *, 0x58));
             }
         }
         child = M2C_FIELD(arg0, Obj **, 0x64);
@@ -8962,9 +8963,10 @@ f32 temp_f0,temp_f0_2,temp_f10,temp_f10_2,temp_f11,temp_f12,temp_f12_2,temp_f13,
 temp_f1=M2C_FIELD(arg1,f32*,0x0);var_f4=M2C_FIELD(arg2,f32*,0x0);var_f5=M2C_FIELD(arg3,f32*,0x0);
 if(temp_f1>var_f4){temp_f0=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);var_f4+=temp_f0;var_f5+=temp_f0;}
 else if(var_f4>var_f5)var_f5+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);
+temp_f0=var_f4-temp_f1;
 temp_f2=var_f5-temp_f1;
 temp_f3=M2C_FIELD(arg2,f32*,0x48);
-temp_f4=(var_f4-temp_f1)/temp_f2;
+temp_f4=temp_f0/temp_f2;
 temp_f13=M2C_FIELD(arg2,f32*,0x4C);
 temp_f7=M2C_FIELD(arg2,f32*,0x8);
 temp_f9=M2C_FIELD(arg2,f32*,0xC);
@@ -11114,15 +11116,16 @@ s32 fn_80384414(void *arg0, TagTable *arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma scheduling on
-void fn_80384504(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 flags) {
+void fn_80384504(s32 a0, void *arg1, s32 a2, s32 a3, s32 flags) {
  void fn_8039E2A8(s32,s32,u8 *);
- register u8 *node;
- register s32 count;
+ u8 *node;
+ s32 count;
  s32 current;
  s32 result;
  u16 *arg4;
  s32 n;
  s32 *indices;
+ s32 arg0=a0; s32 arg2=a2; s32 arg3=a3;
  count=M2C_FIELD(arg1,s16*,4);
  node=M2C_FIELD(arg1,u8**,12);
  arg4=(u16*)flags;
