@@ -43,6 +43,7 @@ s32 fn_8008F6C4(const void *arg0) {
     return -1;
 }
 
+#pragma global_optimizer off
 void fn_8008F73C(s32 *arg0, Variant *arg1) {
     M2C_UNK fn_803AC664(s32 *, const char *, ...);
     M2C_UNK fn_803ACA8C(s32 *);
@@ -58,13 +59,16 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
     s32 ret;
 
     *arg0 = 0;
-    if (arg1->type == 0) {
+    switch (arg1->type) {
+    case 0:
         fn_803AC664(arg0, lbl_8056F3D8, Variant_GetInt(arg1));
         fn_803ACA8C(arg0);
-    } else if (arg1->type == 1) {
+        break;
+    case 1:
         fn_803AC664(arg0, lbl_8056F3DC, Variant_GetFloat(arg1));
         fn_803ACA8C(arg0);
-    } else if (arg1->type == 2) {
+        break;
+    case 2:
         str = Variant_GetString(arg1);
         obj = (void *)*arg0;
         if (obj != NULL) {
@@ -85,8 +89,10 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
         } else {
             *arg0 = 0;
         }
+        break;
     }
 }
+#pragma global_optimizer reset
 
 #pragma push
 #pragma dont_inline on
