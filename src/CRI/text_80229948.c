@@ -16697,19 +16697,19 @@ M2C_UNK fn_8025F7F0(s32 *arg0) {
 
 #pragma use_lmw_stmw on
 void fn_8026077C(void *arg0) {
+    s32 count;
     u32 *out;
     u8 *a;
     u8 *b;
     s32 stride;
-    s32 count;
     a=M2C_FIELD(arg0,u8**,0x24);
     b=M2C_FIELD(arg0,u8**,0x28);
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<16;count++) {
-        u32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15;
-        u32 a0=a[0], b0=b[0];
+        u32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,a0,b0;
         __dcbt(b,stride);
+        a0=a[0]; b0=b[0];
         prev=b0+a0;
         cur=a[1]+b[1]; p0=cur+prev; prev=cur;
         cur=a[2]+b[2]; p1=cur+prev; prev=cur;
@@ -24723,10 +24723,6 @@ return result;
 }
 
 #pragma use_lmw_stmw on
-static inline void CriReadVersion831D4(void *obj, s32 *major, s32 *minor) {
-*major=fn_80282404(M2C_FIELD(obj,u8**,4)+0x38,fn_80282748(0x38,0x39));
-*minor=fn_80282404(M2C_FIELD(obj,u8**,4)+0x39,fn_80282748(0x39,0x3A));
-}
 #pragma use_lmw_stmw on
 s32 fn_802831D4(void *arg0,s32 arg1,s32 *arg2) {
 extern const u8 lbl_803D21C8[];
