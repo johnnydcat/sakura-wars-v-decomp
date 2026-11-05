@@ -20311,10 +20311,10 @@ extern const f32 lbl_805728E8,lbl_805728F0,lbl_805728F4;
 u8 matrix[0x30]; f32 vec[4];
 void *bone,*obj,*table,*entry,*item;
 s32 id;
-u8 *values,*mat,*mat2;
-s32 j;
-u8 *p;
-s32 i; u32 index;
+u8 *values,*mat;
+s32 i;
+u8 *p,*mat2;
+s32 j; u32 index;
 p=(u8*)arg0;
 for(i=0;i<6;i++,p+=4) {
 obj=M2C_FIELD(p,void**,0x88);
@@ -22425,6 +22425,66 @@ extern "C" void fn_801249C0(void *arg0) {
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x1C, 1, -1);
     }
 }
+
+void fn_80124A20(void *arg0) {
+    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+    f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
+    s32 fn_801C113C(void *);
+    M2C_UNK fn_8018E66C(void *);
+    s32 fn_80381544(f32);
+    f32 fn_80381560(s32);
+    f32 fn_8039DF9C(f32, f32);
+    extern M2C_UNK lbl_8056FF88;
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_803BE198[5][5];
+    extern const f32 lbl_80572A48, lbl_80572A4C, lbl_80572A50, lbl_80572A00, lbl_80572A54, lbl_80572A58, lbl_80572A04;
+    void *obj;
+    u32 count;
+    void **list;
+    u32 i;
+    void *actor;
+    s32 xi;
+    s32 zi;
+    f32 distance;
+    f32 base;
+    f32 x;
+    BOOL c;
+
+    c = fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 0;
+    if (c) {
+        M2C_FIELD(arg0, u32 *, 0x48) |= 0x20;
+    }
+    fn_8018E66C(arg0);
+    c = fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 1;
+    if (c) return;
+    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    list = (void **) (lbl_8056FFBC + 0xBB4);
+    if ((void *) lbl_8056FF88 != NULL) {
+        obj = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
+    } else {
+        obj = NULL;
+    }
+    if (obj == NULL) return;
+    for (i = 0; i < count; list++, i++) {
+        actor = *list;
+        distance = fn_801AFD10(obj, M2C_FIELD(arg0, void **, 0x4C), actor, 1, 0, 1);
+        xi = fn_80381544((lbl_80572A48 + M2C_FIELD(actor, f32 *, 0xBC)) / lbl_80572A4C);
+        if (xi > 4) xi = 4;
+        if (xi < 0) xi = 0;
+        zi = fn_80381544((lbl_80572A48 + M2C_FIELD(actor, f32 *, 0xC4)) / lbl_80572A4C);
+        if (zi > 4) zi = 4;
+        if (zi < 0) zi = 0;
+        base = lbl_803BE198[xi][zi];
+        x = lbl_80572A4C * fn_80381560(xi) - lbl_80572A50;
+        fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 1, 1,
+            base + lbl_80572A00 * fn_8039DF9C(x - M2C_FIELD(actor, f32 *, 0xBC), (lbl_80572A4C * fn_80381560(zi) - lbl_80572A50) - M2C_FIELD(actor, f32 *, 0xC4)),
+            distance, lbl_80572A04);
+        fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 1, 1,
+            lbl_80572A58 + lbl_80572A54 * fn_8039DF9C(M2C_FIELD(actor, f32 *, 0xBC), M2C_FIELD(actor, f32 *, 0xC4)),
+            lbl_80572A04, lbl_80572A04);
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -26004,6 +26064,7 @@ i++; p30=(u8*)p30+4; p29=(u8*)p29+28; p31=(u8*)p31+28;
 }while(i<3);
 }
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus reset
 
