@@ -850,7 +850,7 @@ OSRestoreInterrupts(lvl);
 void fn_80296B10(void *arg0,s32 arg1) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 void fn_802AFAE0(s32,u16*,u16*,u16*,u16*,u16*);
-void fn_80297510(void*,s32,...); void *memcpy(void*,const void*,u32);
+void fn_80297510(void*,u32,...); void *memcpy(void*,const void*,u32);
 u16 zero[10]; u16 data[10]; u16 a,b,c,d,e; InterruptLock lock; s32 inner; void *obj; s32 isTwo;
 lock.enabled=OSDisableInterrupts(); obj=M2C_FIELD(arg0,void**,0);
 if(!obj) {OSRestoreInterrupts(lock.enabled);return;}
