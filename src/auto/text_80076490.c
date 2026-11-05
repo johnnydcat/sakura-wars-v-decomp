@@ -1,5 +1,7 @@
 /* Functions from 0x80076490 to 0x80076D70, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { s32 hi,lo; } Pair76;
+typedef union { u64 v; Pair76 i; } Value76;
 
 typedef struct QuadVertex {
     f32 x;
