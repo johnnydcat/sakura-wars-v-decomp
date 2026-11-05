@@ -81,6 +81,7 @@ void *fn_802056EC(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma global_optimizer off
 void fn_802057B0(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, char *, s32, s32);
@@ -146,6 +147,7 @@ void fn_802057B0(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
     M2C_FIELD(arg0, s32 *, 0x104) = 0;
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" void fn_8020596C(void *arg0) {
