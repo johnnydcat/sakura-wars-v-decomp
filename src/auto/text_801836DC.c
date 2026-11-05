@@ -27,6 +27,7 @@ int abs(int);
 
 void fn_800B4568(void *, u32);
 void fn_800B469C(void *, u32);
+M2C_UNK fn_801BF154(u8 *);
 void fn_801A67E0(void *);
 void fn_801B417C(void *, s32);
 
@@ -2630,46 +2631,56 @@ void fn_8018D50C(void *arg0) {
 }
 
 #pragma cplusplus reset
+#pragma global_optimizer off
 void fn_8018D7CC(void *arg0) {
     void fn_801A2FA0(void*,s32);
     s32 fn_801A2CF0(void*,s32,s32,f32);
     f32 fn_8039E128(s32);
     extern void *lbl_8056FF88;
     extern const f32 lbl_805733AC,lbl_805733B0;
-    void *selected;
+    register void *selected;
     void *self;
     void *b;
     void *a;
     void *obj;
     u8 *data;
     s32 first,second;
+    u32 mode;
+    void *old;
     selected=0;
     self=arg0;
     obj=M2C_FIELD(self,void**,0x4C);
     data=M2C_FIELD(obj,u8**,0x238);
     if (!(M2C_FIELD(obj,u32*,0xAC)&4)) {
-        switch (M2C_FIELD(self,u32*,0x60)) {
-        case 0: selected=data+0x554; break;
-        case 2: first=1; second=2; goto choose;
-        case 4: first=3; second=4;
+        mode=M2C_FIELD(self,u32*,0x60);
+        if (mode==0) goto zero;
+        if (mode==2) goto two;
+        if (mode==4) goto four;
+        goto chosen;
+        zero: selected=data+0x554; goto chosen;
+        two: first=1; second=2; goto choose;
+        four: first=3; second=4;
+        {
         choose:
             a=data+first*8+0x554;
             b=data+second*8+0x554;
             if (M2C_FIELD(a,s32*,0)>=0) {
                 if (M2C_FIELD(b,s32*,0)>=0) {
-                    selected=((f32 (*)(f32))fn_8039E128)(lbl_805733AC)<lbl_805733B0 ? a:b;
+                    a=((f32 (*)(f32))fn_8039E128)(lbl_805733AC)<lbl_805733B0 ? a:b;
+                    selected=a;
                 } else selected=a;
             } else if (M2C_FIELD(b,s32*,0)>=0) selected=b;
-            break;
         }
+        chosen:
         if (selected) {
-            a=M2C_FIELD(self,void**,0x80);
-            if (a) fn_801A2FA0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,M2C_FIELD(a,s32*,0));
+            old=M2C_FIELD(self,void**,0x80);
+            if (old) fn_801A2FA0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,M2C_FIELD(old,s32*,0));
             fn_801A2CF0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,M2C_FIELD(selected,s32*,0),0,M2C_FIELD(selected,f32*,4));
             M2C_FIELD(self,void**,0x80)=selected;
         }
     }
 }
+#pragma global_optimizer reset
 void fn_8018D92C(s32 arg0) {
     M2C_UNK fn_800F0778(s32);
     fn_800F0778(arg0 - 0x34);
@@ -7145,11 +7156,11 @@ extern "C" s32 fn_801A1DEC(void) {
     s32 fn_801C128C(void *);
     BOOL busy;
     BOOL check;
-    s32 inRange;
     void *p;
     void *q;
     void *r;
     void *actor;
+    s32 inRange;
 
     if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 0) {
         return 0;
@@ -7192,13 +7203,10 @@ extern "C" s32 fn_801A1DEC(void) {
     if (fn_801C128C(actor) != 0) {
         return 0;
     }
-    switch (M2C_FIELD(actor, s32 *, 0x3F8)) {
-    case 6:
-    case 9:
-        return 1;
-    default:
+    if (M2C_FIELD(actor, s32 *, 0x3F8) != 6 && M2C_FIELD(actor, s32 *, 0x3F8) != 9) {
         return 0;
     }
+    return 1;
 }
 
 extern "C" void fn_801A1F48(void) {
