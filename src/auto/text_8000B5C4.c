@@ -18558,10 +18558,10 @@ void fn_80063FF4(void *arg0, const char *arg1) {
 void fn_8039F0F0(f32,f32,const char *,...);
 u32 strlen(const char *);
 extern const char lbl_803B7D70[];
-s32 x;
-s32 width;
-u32 max;
 void *data;
+s32 width;
+s32 x;
+u32 max;
 void *obj;
 obj=M2C_FIELD(arg0,void **,0x38);
 fn_8039F0F0((f32)M2C_FIELD(obj,s32 *,0x18),(f32)M2C_FIELD(obj,s32 *,0x1C),lbl_803B7D70,arg1);
