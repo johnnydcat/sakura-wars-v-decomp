@@ -1,5 +1,21 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct Unk80236408 {
+s16 unk0, unk2;
+u8 pad4[8];
+s8 unkC,unkD,unkE,unkF;
+s32 unk10,unk14,unk18;
+s16 unk1C,unk1E;
+s32 unk20;
+s16 unk24,unk26;
+s32 unk28,unk2C,unk30,unk34,unk38,unk3C,unk40,unk44,unk48,unk4C;
+s32 unk50,unk54,unk58,unk5C,unk60,unk64;
+u8 pad68[0x20];
+s32 unk88,unk8C;
+u8 pad90[8];
+s16 unk98,unk9A;
+s32 unk9C;
+} Unk80236408;
 extern u8 lbl_804147E8[];
 typedef struct { u8 unk0, unk1, unk2; u8 pad3[5]; void *unk8; u8 padC[0x1C]; s32 unk28; u8 pad2C[0x1E]; s8 unk4A; u8 unk4B, unk4C; } State8022F2E8;
 typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
@@ -6116,6 +6132,31 @@ state->unk3F8=0;
 memset(&state->report,0,8);
 }
 }
+
+s16 fn_802460A4(void *arg0, s32 arg1, s32 arg2) {
+ s32 fn_80245F84(s32,s32,s16 *,void *,void *,void *,void *,void *,void *,void *,void *);
+ s16 result;
+ u8 *p=arg0;
+ M2C_FIELD(p,s16 *,2)=1;
+ if(fn_80245F84(arg1,arg2,&result,p+0xC,p+0xD,p+0xF,p+0xE,p+0x14,p+0x18,p+0x10,p+0x9C)<0) return 0;
+ M2C_FIELD(p,s16 *,28)=0;
+ M2C_FIELD(p,s16 *,38)=0;
+ M2C_FIELD(p,s16 *,36)=0;
+ M2C_FIELD(p,s32 *,52)=0;
+ M2C_FIELD(p,s32 *,48)=0;
+ M2C_FIELD(p,s32 *,44)=0;
+ M2C_FIELD(p,s32 *,40)=0;
+ M2C_FIELD(p,s32 *,32)=0;
+ M2C_FIELD(p,s32 *,80)=M2C_FIELD(p,s8 *,14);
+ M2C_FIELD(p,s32 *,84)=M2C_FIELD(p,s8 *,15);
+ M2C_FIELD(p,s32 *,88)=M2C_FIELD(p,s32 *,16);
+ M2C_FIELD(p,s32 *,92)=M2C_FIELD(p,s32 *,60);
+ M2C_FIELD(p,s32 *,96)=M2C_FIELD(p,s32 *,64);
+ M2C_FIELD(p,s32 *,100)=M2C_FIELD(p,s32 *,68);
+ M2C_FIELD(p,s32 *,0x8C)=0; M2C_FIELD(p,s32 *,0x88)=0; M2C_FIELD(p,s16 *,0x98)=2;
+ return result;
+}
+
 #pragma pop
 
 #pragma use_lmw_stmw reset
@@ -13233,7 +13274,7 @@ extern const s32 lbl_803D1EE0[];
 extern u8 lbl_80477270[];
 s32 fn_802865DC(s32,s32,s32);
 M2C_UNK lock1, lock2;
-s32 rate, scale, result;
+s32 scale, rate, result;
 s32 index;
 if(arg1==2) {
 index=M2C_FIELD(arg0,s32 *,0x930);
@@ -13241,7 +13282,7 @@ if(index==0) {scale=0;rate=0x7512;}
 else {scale=1000;rate=lbl_803D1EE0[index];}
 result=fn_802865DC(M2C_FIELD(lbl_80477270,s32 *,0x1A8),scale,rate);
 fn_80272DCC(&lock1);
-M2C_FIELD(arg0,s32 *,0x1044)+=result;
+M2C_FIELD(arg0,s32 *,0x1044)=M2C_FIELD(arg0,s32 *,0x1044)+result;
 M2C_FIELD(arg0,s32 *,0x106C)+=result;
 fn_80272DD0(&lock1);
 result=fn_802865DC(M2C_FIELD(arg0,s32 *,0x1088),scale,rate);
