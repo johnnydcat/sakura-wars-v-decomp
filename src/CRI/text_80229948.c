@@ -3322,7 +3322,7 @@ s32 fn_8023B1D0(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 4) = arg1;
         total = M2C_FIELD(*(void **)arg1, s32 (**)(s32, s32), 0x24)(arg1, 1) + M2C_FIELD(*(void **)arg1, s32 (**)(s32, s32), 0x24)(arg1, 0);
         M2C_FIELD(arg0, s32 *, 0x14) = total;
-        M2C_FIELD(arg0, s32 *, 0x18) = total / 4;
+        M2C_FIELD(arg0, s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x14) / 4;
         M2C_FIELD(arg0, s32 *, 0x24) = 0;
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
         M2C_FIELD(arg0, s32 *, 0x20) = 0;
@@ -3421,6 +3421,25 @@ void fn_8023BFC4(void) {
         fn_8023A4BC();
     }
 }
+
+#pragma dont_inline on
+void *fn_8023BFE0(void *arg0,u32 arg1) {
+ M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
+ extern s32 lbl_80454C1C[];
+ u32 aligned=((u32)arg0+7)&~7;
+ void *next;
+ memset((void*)aligned,0,0xBCC);
+ next=(void*)((aligned+0xBD3)&~7);
+ if((u32)next+0x101C<arg1) return 0;
+ if(!(M2C_FIELD(arg0,void **,0x354)=fn_8023A4D0(next,0x101C))) return 0;
+ M2C_FIELD(arg0,u32 *,0)=((u32)arg0+0x23)&~31;
+ memset((u8*)arg0+0x388,0,8);
+ M2C_FIELD(arg0,s32 *,0x344)=lbl_80454C1C[0];
+ M2C_FIELD(arg0,u8 *,0x34B)=16;
+ M2C_FIELD(arg0,u8 *,0x348)=1;
+ return arg0;
+}
+#pragma dont_inline reset
 
 void fn_8023C0A8(void *arg0) {
     M2C_UNK fn_8023A534(s32);
