@@ -56,6 +56,7 @@ s32 fn_800160C8(void);
 s32 fn_8001F110(void *, u32);
 void fn_80021AC0(void *);
 extern const f32 lbl_80571338;
+extern const f32 lbl_805715A4, lbl_805715A8;
 
 typedef struct Unk80028F88 {
     u8 pad0[0x2C];
@@ -9260,8 +9261,8 @@ M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
  if(type==0) {fn_8039E338((s32)arg1,(s32)arg1,(s32)arg3);return;}
  if(type==2) {fn_8039E544(arg1,arg3);return;}
  if(type==4) {
- u32 obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
- if(obj != 0) {
+ s32 obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
+ if(obj) {
  fn_8039E508(m4,fn_8035EB38(obj));
  fn_8039E750(v4,m4,arg3);
  fn_8039E544(arg1,v4);
@@ -9270,8 +9271,8 @@ M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
  fn_8039E528(v,arg1);
  if(type==1) {f32 x=v[0]+src[0], y=v[1]+src[1], z=src[2]+v[2];v[0]=x;v[1]=y;v[2]=z;}
  else if(type==3) {
- u32 obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
- if(obj == 0)return;
+ s32 obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
+ if(!obj)return;
  fn_8039E508(m3,fn_8035EB38(obj));
  fn_8039E750(v3,m3,arg3);
  {f32 x=v[0]+v3[0], y=v[1]+v3[1], z=v[2]+v3[2];v[0]=x;v[1]=y;v[2]=z;}
@@ -28069,10 +28070,10 @@ buffer[5]=')';buffer[6]='/';buffer[7]=0;
 len=strlen(buffer);
 __builtin_va_info(&list);
 vsnprintf(buffer+len,510-len,(const char*)fmt,list);
-len=strlen(buffer);
-buffer[len]='\n';
-len+=(s32)buffer;
-*(char*)(len+1)=0;
+end=(char*)strlen(buffer);
+buffer[(u32)end]='\n';
+end+=(u32)buffer;
+end[1]=0;
 fn_8000EC04(1,(s32)buffer);
 }
 #pragma pop
