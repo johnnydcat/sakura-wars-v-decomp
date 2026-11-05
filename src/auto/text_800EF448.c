@@ -84,6 +84,10 @@ extern "C" void *fn_8000D7B8(s32);
 extern "C" void *fn_8036A790(void *);
 extern "C" M2C_UNK fn_8036AFA8(void *, s32, s32);
 extern "C" void *fn_801C116C(void);
+extern "C" M2C_UNK fn_8037EDD0(s32, s32, s32);
+extern "C" s32 fn_8000D760(s32);
+extern "C" M2C_UNK fn_8000D82C(s32);
+extern "C" void fn_8011A8CC(void *);
 struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
 struct ActorVt {
     u8 pad[0x10];
@@ -4070,9 +4074,9 @@ s32 fn_800F7FB4(void *arg0, void *arg1) {
     UnkVec4_1045 copy;
     UnkVec4_1045 delta;
     void *p;
+    s32 n;
     s32 state;
     s32 offset;
-    s32 n;
     f32 deg;
 
     if (arg0 == NULL || (p = M2C_FIELD(arg0, void **, 0x46C)) == NULL || arg1 == NULL) return 0;
