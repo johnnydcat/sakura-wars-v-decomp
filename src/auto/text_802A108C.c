@@ -1636,14 +1636,13 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
     return 1;
 }
 
-s32 fn_802A5150(s32 arg0, s32 arg1_) {
+#pragma cplusplus on
+extern "C" s32 fn_802A5150(s32 arg0, s32 arg1_) {
 #pragma dont_inline on
-    typedef struct { void *a; void *b; s32 (*get)(void *); s32 (*get1)(void *, u32); } VT;
-    typedef struct { VT *vt; } VObj;
     u32 sp20[8];
     u32 sp10[4];
     u32 sp8[2];
-    VObj *obj;
+    VLookup *obj;
     u32 *table;
     s32 r;
     s32 base;
@@ -1651,13 +1650,13 @@ s32 fn_802A5150(s32 arg0, s32 arg1_) {
     u32 idx;
     u32 arg1 = arg1_;
 
-    obj = M2C_FIELD(arg0, VObj **, 0x1C);
+    obj = M2C_FIELD(arg0, VLookup **, 0x1C);
     if (obj != NULL) {
-        r = obj->vt->get(obj);
+        r = obj->get();
         if (r != 0) return r;
     }
-    obj = M2C_FIELD(arg0, VObj **, 0x10);
-    r = obj->vt->get1(obj, arg1);
+    obj = M2C_FIELD(arg0, VLookup **, 0x10);
+    r = obj->get1(arg1);
     if (r != 0) return r;
     table = M2C_FIELD(arg0, u32 **, 0x18);
     if (table == NULL) r = 0;
@@ -1679,6 +1678,7 @@ s32 fn_802A5150(s32 arg0, s32 arg1_) {
     }
     return 0;
 }
+#pragma cplusplus reset
 
 s32 fn_802A52E0(void *arg0,s32 arg1) {
     u32 info[8];
