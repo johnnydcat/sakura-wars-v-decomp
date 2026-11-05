@@ -204,6 +204,7 @@ struct ActorVt {
 };
 
 extern "C" { static inline void Actor_v45(void *p, s32 arg) { ((ActorVt *) p)->v45(arg); } }
+extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v18(arg); } }
 
 struct FrameActor : ActorVt {
     u8 pad14[0x7A - 0x14];
@@ -3727,12 +3728,13 @@ extern "C" void fn_80198954(void *arg0) {
 }
 
 #pragma cplusplus reset
+#pragma global_optimizer off
 void fn_801989B0(void *arg0) {
 #pragma dont_inline on
     extern void *lbl_8056FFBC;
     s32 state;
-    void *obj;
     s32 x;
+    void *obj;
     fn_803ABC60();
     if (!(M2C_FIELD(arg0,u32*,4)&0x40000000) && !(M2C_FIELD(arg0,u32*,0x48)&3)) {
         state=*fn_801C116C(M2C_FIELD(arg0,void**,0x4C));
@@ -3740,10 +3742,10 @@ void fn_801989B0(void *arg0) {
             obj=M2C_FIELD(arg0,void**,0x4C);
             x=M2C_FIELD(obj,s32*,0xEC);
             if (x!=0 || M2C_FIELD(obj,s32*,0xF4)!=0) {
-                if (((x ^ (x >> 31)) - (x >> 31))<0) M2C_FIELD(obj,s32*,0xEC)=0;
+                if ((((x >> 31) ^ x) - (x >> 31))<0) M2C_FIELD(obj,s32*,0xEC)=0;
                 else M2C_FIELD(obj,s32*,0xEC)/=2;
                 x=M2C_FIELD(obj,s32*,0xF4);
-                if (((x ^ (x >> 31)) - (x >> 31))<0) M2C_FIELD(obj,s32*,0xF4)=0;
+                if ((((x >> 31) ^ x) - (x >> 31))<0) M2C_FIELD(obj,s32*,0xF4)=0;
                 else M2C_FIELD(obj,s32*,0xF4)=x/2;
                 obj=M2C_FIELD(arg0,void**,0x4C);
                 M2C_FIELD(obj,u32*,0xA4)|=0x02000000;
@@ -3754,6 +3756,7 @@ void fn_801989B0(void *arg0) {
         if (!(M2C_FIELD(arg0,u32*,0x48)&9)) fn_80198AD4(arg0);
     }
 }
+#pragma global_optimizer reset
 M2C_UNK fn_80198E04(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
@@ -4844,7 +4847,6 @@ extern s32 lbl_8056FFA0,lbl_8056FF9C,lbl_8056FF98,lbl_8056FF68,lbl_8056FF6C;
 s32 zero;
 void *value;
 DelObj *obj;
-void *q;
 void *p=lbl_8056FF94;
 if(p) {
 zero=0;
@@ -4852,11 +4854,10 @@ value=M2C_FIELD(p,void **,0);
 if(value) M2C_FIELD(p,s32 *,0)=zero;
 value=M2C_FIELD(p,void **,8);
 if(value) M2C_FIELD(p,s32 *,8)=zero;
-q=(u8*)p+0x10;
-value=M2C_FIELD(q,void **,0);
-if(value) M2C_FIELD(q,s32 *,0)=zero;
-value=M2C_FIELD(q,void **,8);
-if(value) M2C_FIELD(q,s32 *,8)=zero;
+value=*(void **)(p=(u8*)p+0x10);
+if(value) M2C_FIELD(p,s32 *,0)=zero;
+value=M2C_FIELD(p,void **,8);
+if(value) M2C_FIELD(p,s32 *,8)=zero;
 obj=(DelObj *)lbl_8056FFA0;
 if(obj) {delete obj; lbl_8056FFA0=0;}
 obj=(DelObj *)lbl_8056FF9C;
