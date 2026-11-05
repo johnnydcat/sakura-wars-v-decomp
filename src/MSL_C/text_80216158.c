@@ -1182,9 +1182,7 @@ char *long2str(s32 num, char *buff, print_format *format) {
     case 'i':
         base = 10;
         if (num < 0) {
-            s32 sign = num >> 31;
-            s32 mask = 0x80000000;
-            if ((num | (sign ^ mask)) != 0)
+            if ((num | ((s32) 0x80000000 ^ (num >> 31))) != 0)
                 num = -num;
             minus = 1;
         }
@@ -2579,12 +2577,9 @@ f64 fn_80224590(f64 x) {
  extern s32 lbl_80570068;
  extern f32 lbl_8056F5A0[];
  f64 z;
- s32 hi;
- u32 r;
- register u32 t1;
- u32 s1,q1;
- s32 s0,q,m,i,t,t0;
- u32 lo;
+ s32 hi,m,t,i;
+ u32 r,t1,s1,lo,q1;
+ s32 s0,q;
  hi=*(s32*)&x;lo=((u32*)&x)[1];
  if((hi&0x7FF00000)==0x7FF00000){lbl_80570068=33;return x*x+x;}
  if(hi<=0){
@@ -2603,8 +2598,8 @@ f64 fn_80224590(f64 x) {
  s1=0;s0=0;q1=0;q=0;
  r=0x200000;
  while(r!=0){
- t0=s0+r;
- if(t0<=hi){s0=t0+r;hi-=t0;q+=r;}
+ t=s0+r;
+ if(t<=hi){s0=t+r;hi-=t;q+=r;}
  hi+=hi+(lo>>31);lo+=lo;r>>=1;
  }
  r=0x80000000;
