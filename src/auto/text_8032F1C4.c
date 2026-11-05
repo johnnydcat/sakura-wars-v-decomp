@@ -2396,6 +2396,27 @@ f32 fn_80333FF0(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma dont_inline on
+M2C_UNK fn_80334540(void *arg0, f32 *out, u8 *text, s32 count) {
+extern const f32 lbl_803D8520[4];
+s32 fn_80334160(void *, f32 *, u8 *, s32);
+f32 box[4];
+s32 n;
+f32 minx;
+out[0]=lbl_803D8520[0];out[2]=lbl_803D8520[0];out[1]=lbl_803D8520[0];out[3]=lbl_803D8520[0];
+fn_80330A20(arg0,lbl_803D8520[0],lbl_803D8520[0]);
+do {
+box[0]=lbl_803D8520[0];box[1]=lbl_803D8520[0];box[2]=lbl_803D8520[0];box[3]=lbl_803D8520[0];
+n=fn_80334160(arg0,box,text,count);
+minx=box[0];text+=n;count-=n;
+out[0]=out[0]>minx?minx:out[0];
+out[1]=out[1]>box[1]?box[1]:out[1];
+out[2]=out[2]<box[2]?box[2]:out[2];
+out[3]=out[3]<box[3]?box[3]:out[3];
+}while(count>0);
+}
+#pragma dont_inline reset
+
+#pragma dont_inline on
 f32 fn_80334C10(Obj80333770 *arg0, f32 *x, f32 *y, s32 arg3, s32 arg4) {
 M2C_UNK fn_80334540();
 M2C_UNK fn_80334160();
