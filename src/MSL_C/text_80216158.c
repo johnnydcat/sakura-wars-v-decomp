@@ -409,8 +409,9 @@ void fn_80216268(u8 *d, u64 x) {
     d[0] = 0;
     d[4] = 0;
     while (x != 0) {
-        d[5 + d[4]++] = __mod2u(x, 10);
-        x = __div2u(x, 10);
+        d[5 + d[4]] = x % 10;
+        d[4]++;
+        x /= 10;
     }
     p = d + 5;
     q = d + 5 + d[4];
@@ -420,6 +421,38 @@ void fn_80216268(u8 *d, u64 x) {
         *q = t;
     }
     *(s16 *)(d + 2) = d[4] - 1;
+}
+
+s32 fn_802169D4(u8 *x, u8 *y) {
+    s32 i, n;
+
+    if (x[5] == 0) {
+        return y[5] == 0;
+    }
+    if (y[5] == 0) {
+        return x[5] == 0;
+    }
+    if (*(s16 *)(x + 2) == *(s16 *)(y + 2)) {
+        n = x[4];
+        if (n > y[4]) {
+            n = y[4];
+        }
+        for (i = 0; i < n; i++) {
+            if (x[5 + i] != y[5 + i]) {
+                return 0;
+            }
+        }
+        if (n == x[4]) {
+            x = y;
+        }
+        for (; i < x[4]; i++) {
+            if (x[5 + i] != 0) {
+                return 0;
+            }
+        }
+        return 1;
+    }
+    return 0;
 }
 
 void __prep_buffer(MslFile *file) {
