@@ -9785,6 +9785,7 @@ M2C_FIELD(arg0,s32*,0x74)=-1;
 #pragma cplusplus on
 extern "C" void fn_800D8980(u32, s32, s32);
 extern "C" M2C_UNK fn_8000CD34(s32, s32, s32);
+#pragma cplusplus on
 extern "C" void fn_800C9B68(void *arg0) {
 s32 *p;
 s32 i;
@@ -9796,7 +9797,7 @@ else fn_8000CD34(v,0,0);
 fn_800C91EC(arg0);
 p=(s32*)arg0;
 for(i=0;i<(M2C_FIELD(M2C_FIELD(arg0,void**,0x68),s32*,0x34)<=0?0:M2C_FIELD(M2C_FIELD(arg0,void**,0x68),s32*,0x34));i++){
-if(M2C_FIELD(p,s32*,0x6C)>=0) fn_8001B480(M2C_FIELD(arg0,s32*,0x8C),M2C_FIELD(p,s32*,0x6C),1,(i!=M2C_FIELD(M2C_FIELD(arg0,void**,0x68),s32*,0x1C))+4);
+if(M2C_FIELD(p,s32*,0x6C)>=0) fn_8001B480(M2C_FIELD(arg0,s32*,0x8C),M2C_FIELD(p,s32*,0x6C),1,i==M2C_FIELD(M2C_FIELD(arg0,void**,0x68),s32*,0x1C)?4:5);
 p++;
 }
 if(M2C_FIELD(arg0,void**,0x68)){
@@ -9807,7 +9808,6 @@ M2C_FIELD(arg0,s32*,0x6C)=-1;
 M2C_FIELD(arg0,s32*,0x70)=-1;
 M2C_FIELD(arg0,s32*,0x74)=-1;
 }
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
