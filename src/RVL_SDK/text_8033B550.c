@@ -4017,7 +4017,7 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf(msg + 0);
+            DBPrintf(&msg[0]);
             while (PPCMfl2cr() & 1) {
             }
         }
@@ -4330,9 +4330,10 @@ s32 fn_8034F440(u32 arg0, u16 arg1) {
             }
             return lbl_804287C0[hi + idx];
         }
-    }
-    if ((u16) (arg1 + 0xFFDF) <= 0xDE) {
-        return arg1 - 0x20;
+    } else {
+        if ((u16) (arg1 + 0xFFDF) <= 0xDE) {
+            return arg1 - 0x20;
+        }
     }
     return 0;
 }
@@ -6738,7 +6739,7 @@ void __OSInitPlayTime(void) {
  if(type==0) {} else if(type==1) {
  if(remain==0) OSPanic("OSPlayTime.c",0x2E1,"Expired");
  OSCreateAlarm(__OSExpireAlarm);
- OSSetAlarm(__OSExpireAlarm,PlayTimeTicks((u32)remain,20,(*(u32 *)0x800000F8>>2)),__OSPlayTimeAlarmExpired);
+ OSSetAlarm(__OSExpireAlarm,PlayTimeTicks((*(u32 *)0x800000F8>>2),(u32)remain,20),__OSPlayTimeAlarmExpired);
  __OSExpireTime=M2C_FIELD(__OSExpireAlarm,s64 *,8);
  OSReport("PlayTime: %d seconds left\n",remain);
  }
