@@ -514,7 +514,7 @@ s32 fn_802A15F0(void *arg0, s32 arg1) {
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-        while (TaskObjReady(arg0)) {
+        while (M2C_FIELD(arg0, s32 *, 0x44) == 0 && M2C_FIELD(arg0, u8 *, 0x4A) == 0) {
             if (TaskObjSlot1(arg0, arg1) == 1) {
                 fn_80351AB0(fn_802A7B20() + 0x354);
                 return -1;
