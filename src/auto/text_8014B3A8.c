@@ -31,10 +31,7 @@ static inline u32 swap32(s32 tag) {
 #pragma function_align 4
 
 static inline void *getScene88(void *scene) {
-    if (scene != NULL) {
-        return M2C_FIELD(scene, void **, 0x88);
-    }
-    return NULL;
+    return scene != NULL ? M2C_FIELD(scene, void **, 0x88) : NULL;
 }
 
 static inline BOOL isMgrBusy(void *mgr) {
@@ -953,6 +950,38 @@ extern "C" void fn_8014EB9C(void *arg0) {
 
 void fn_8014EC24(s32 arg0) {
     (*(void (**)(s32, s32)) (*(s32 *) (arg0 + 0x34) + 0xC))(arg0 + 0x34, 0x76);
+}
+
+void fn_8014EC38(void *arg0) {
+    void fn_800A6B68(void *, s32, s32);
+    s32 fn_800A6BDC(s32, s32, void *);
+    extern void *lbl_8056FF68;
+    extern s32 lbl_8056FF6C;
+    extern const f32 lbl_80572F64;
+    Variant w;
+    Variant r;
+    s32 id;
+    s32 value;
+
+    if (lbl_8056FF6C == 0) {
+        M2C_FIELD(lbl_8056FF68, s32 *, 0x294)--;
+    }
+    id = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A8 + M2C_FIELD(arg0, s32 *, 0x1C8) * 4), s32 *, 0x94) * 16 + 8;
+    fn_800A6B68(&r, 1, id);
+    if (r.type == 0) value = r.value.i;
+    else if (r.type == 1) value = (s32)r.value.f;
+    else value = 0;
+    releaseRef(&r.obj);
+    w.obj = NULL;
+    w.value.i = value + 1;
+    w.type = 0;
+    fn_800A6BDC(1, id, &w);
+    releaseRef(&w.obj);
+    if (lbl_8056FF6C == 0) {
+        M2C_FIELD(lbl_8056FF68, s32 *, 0x2A0) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A8 + M2C_FIELD(arg0, s32 *, 0x1C8) * 4), s32 *, 0x94);
+    }
+    M2C_FIELD(arg0, s32 *, 0x4C) = 9;
+    M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F64;
 }
 
 void fn_8014EDA0(void) {
