@@ -4150,8 +4150,8 @@ table=lbl_803DB770;
 for(d=0;d<16;) {
 callback(arg0,pos+*table,arg1,index);
 d++;
-table++;
 index++;
+table++;
 }
 pos+=width*8;
 }
