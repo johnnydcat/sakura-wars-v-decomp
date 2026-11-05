@@ -88,7 +88,7 @@ struct VObj80331 {
     virtual void slot15();
     virtual void slot16();
     virtual u32 slot17();
-    virtual void slot18();
+    virtual void slot18(void *, s32);
     virtual s32 slot19();
     virtual void glyph(void *, s32);
 };
@@ -329,8 +329,9 @@ void fn_803303B0(void *arg0, s32 arg1) {
 u8 *p = arg0;
 u8 *c;
 u8 alpha;
+u8 a,b,d,e;
 M2C_FIELD(p,s32*,0x20)=arg1;
-M2C_FIELD(p,Byte4*,8)=M2C_FIELD(p,Byte4*,0x18);
+p[8]=p[24]; p[9]=p[25]; p[10]=p[26]; p[11]=p[27];
 c = arg1 != 1 ? p+0x18 : p+0x1C;
 p[12]=c[0]; p[13]=c[1]; p[14]=c[2]; p[15]=c[3];
 c = M2C_FIELD(p,s32*,0x20)!=2 ? p+0x18 : p+0x1C;
