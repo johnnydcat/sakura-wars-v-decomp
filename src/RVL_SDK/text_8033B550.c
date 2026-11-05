@@ -1,5 +1,11 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void Fill80340C20(f64 *p, f64 v) {
+    p[0] = v;
+    p[1] = v;
+    p[2] = v;
+    p[3] = v;
+}
 static inline void *FindContainingHeap(void *list, u32 address) {
  s32 fn_80342910(void *,s32);
  void *node=NULL;
