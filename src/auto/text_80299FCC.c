@@ -850,24 +850,27 @@ M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
 NotifyNode *node;
 s32 end=start+size;
+s32 begin=start;
 fn_803519D0(fn_802A7B20()+0x354);
 node=(NotifyNode*)GetNotifyList()->next;
 while(node!=(NotifyNode*)&GetNotifyList()->next) {
 NotifyNode *cur=node;
 node=node->next;
-cur->notify(start,end);
+cur->notify(begin,end);
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
-s32 end=start+size;
+s32 end;
+s32 begin=start;
+end=begin+size;
 RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-node=(RangeNode*)GetNotifyList()->next;
+node=(RangeNode*)GetRangeList()->next;
 while(node!=(RangeNode*)&GetRangeList()[1]) {
 RangeNode *cur=node;
 node=(RangeNode*)node->next;
-cur->notify(start,end);
+cur->notify(begin,end);
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
@@ -2341,6 +2344,7 @@ extern "C" void fn_8029FB50(void *arg0) {
  M2C_UNK fn_802A1450(void *);
  s32 i;
  void *part;
+ void *part2;
  void *p;
  void *walk;
  fn_803519D0(fn_802A7B20()+0x354);
@@ -2351,8 +2355,8 @@ extern "C" void fn_8029FB50(void *arg0) {
  M2C_FIELD(arg0,u8*,0xCD)=0;
  }
  if(M2C_FIELD(arg0,u8*,0xCC)!=0) {
- part=arg0; if(arg0) part=(u8*)arg0+0xB4;
- ((void (*)(void *,void *))fn_8029B550)(fn_8029B430(),part);
+ part2=arg0; if(arg0) part2=(u8*)arg0+0xB4;
+ ((void (*)(void *,void *))fn_8029B550)(fn_8029B430(),part2);
  M2C_FIELD(arg0,u8*,0xCC)=0;
  }
  walk=arg0; i=0;
