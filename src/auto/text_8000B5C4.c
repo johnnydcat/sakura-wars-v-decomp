@@ -9443,7 +9443,7 @@ void fn_8003362C(void *arg0) {
         obj = M2C_FIELD(arg0, void **, 0x28);
         off = M2C_FIELD(obj, u16 *, 0x56);
         fn_80022D94(arg0);
-        M2C_FIELD(arg0, u32 *, 0x30) = fn_800233DC(fn_8038155C() + off) % M2C_FIELD(arg0, u32 *, 0x34);
+        M2C_FIELD(arg0, u32 *, 0x30) = fn_800233DC(((s32 (*)()) fn_8038155C)() + off) % M2C_FIELD(arg0, u32 *, 0x34);
         break;
     case 1:
         other = M2C_FIELD(arg0, void **, 0x24);
