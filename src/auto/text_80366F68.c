@@ -1,7 +1,9 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
-extern u8 lbl_80510450[];
+static u8 lbl_80510450[0x100];
+static u8 lbl_80510550[0x100];
+static Init75B94 init75B94;
 extern char lbl_803D9ED8[];
 extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
 extern void *lbl_80570A60;
@@ -8005,15 +8007,15 @@ f32 x,y,z,t;
 fn_803A1100(a,arg0+4);
 fn_803A1100(b,arg0+8);
 fn_803A1100(c,arg0+12);
-d[0]=arg1[0]-((arg0[12]+(arg0[4]+arg0[8]))*lbl_805757B8+arg0[0]);
-d[1]=arg1[1]-((arg0[13]+(arg0[5]+arg0[9]))*lbl_805757B8+arg0[1]);
-d[2]=arg1[2]-((arg0[14]+(arg0[6]+arg0[10]))*lbl_805757B8+arg0[2]);
+d[0]=arg1[0]-((arg0[12]+(arg0[4]+arg0[8]))*0.5f+arg0[0]);
+d[1]=arg1[1]-((arg0[13]+(arg0[5]+arg0[9]))*0.5f+arg0[1]);
+d[2]=arg1[2]-((arg0[14]+(arg0[6]+arg0[10]))*0.5f+arg0[2]);
 q[0]=a[2]*d[2]+(a[0]*d[0]+a[1]*d[1]);
 q[1]=b[2]*d[2]+(b[0]*d[0]+b[1]*d[1]);
 q[2]=c[2]*d[2]+(c[0]*d[0]+c[1]*d[1]);
-x=lbl_805757B8*fn_8039DF20(arg0[6]*arg0[6]+(arg0[4]*arg0[4]+arg0[5]*arg0[5]));
-y=lbl_805757B8*fn_8039DF20(arg0[10]*arg0[10]+(arg0[8]*arg0[8]+arg0[9]*arg0[9]));
-z=lbl_805757B8*fn_8039DF20(arg0[14]*arg0[14]+(arg0[12]*arg0[12]+arg0[13]*arg0[13]));
+x=fn_8039DF20(arg0[6]*arg0[6]+(arg0[4]*arg0[4]+arg0[5]*arg0[5]))*0.5f;
+y=fn_8039DF20(arg0[10]*arg0[10]+(arg0[8]*arg0[8]+arg0[9]*arg0[9]))*0.5f;
+z=fn_8039DF20(arg0[14]*arg0[14]+(arg0[12]*arg0[12]+arg0[13]*arg0[13]))*0.5f;
 if(q[0]<-x) {t=q[0]+x;total+=t*t;} else if(q[0]>x) {t=q[0]-x;total+=t*t;}
 if(q[1]<-y) {t=q[1]+y;total+=t*t;} else if(q[1]>y) {t=q[1]-y;total+=t*t;}
 if(q[2]<-z) {t=q[2]+z;total+=t*t;} else if(q[2]>z) {t=q[2]-z;total+=t*t;}
