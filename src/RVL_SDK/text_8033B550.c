@@ -1970,17 +1970,17 @@ c=NULL;
 while((s32)(c=(void *)fn_80342910((u8 *)b+12,(s32)c))!=0) {
 if(M2C_FIELD(c,u32 *,0x18)<=arg0 && arg0<M2C_FIELD(c,u32 *,0x1C)) {
 found=fn_80341690((u8 *)c+12,arg0);
-if((s32)found!=0) { goto doneC; } else { found=c; goto doneC; }
+found=HeapSelectContaining(found,c); goto doneC;
 }
 }
 found=NULL;
 doneC:
-if((s32)found!=0) { goto doneB; } else { found=b; goto doneB; }
+found=HeapSelectContaining(found,b); goto doneB;
 }
 }
 found=NULL;
 doneB:
-if((s32)found!=0) { goto doneA; } else { found=a; goto doneA; }
+found=HeapSelectContaining(found,a); goto doneA;
 }
 }
 found=NULL;
