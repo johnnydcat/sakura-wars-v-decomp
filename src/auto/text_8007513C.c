@@ -318,12 +318,13 @@ void fn_80075FE8(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-void fn_80076298(void *arg0) {
+void *fn_80076298(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    return arg0;
 }
 
 #pragma cplusplus on
