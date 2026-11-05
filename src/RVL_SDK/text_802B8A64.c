@@ -851,6 +851,34 @@ void fn_802BD650(void) {
     fn_802BCB80(2);
 }
 
+M2C_UNK fn_802BE440(void *arg0) {
+ void fn_802BCB80(s32);
+ M2C_UNK fn_802BCF60(M2C_UNK,u8 *,M2C_UNK);
+ u8 data[34]; u16 value;
+ data[0]=0x10;
+value=M2C_FIELD(arg0,u16 *,0); data[2]=value; data[1]=(u32)value>>8;
+value=M2C_FIELD(arg0,u16 *,2); data[4]=value; data[3]=(u32)value>>8;
+value=M2C_FIELD(arg0,u16 *,4); data[6]=value; data[5]=(u32)value>>8;
+value=M2C_FIELD(arg0,u16 *,6); data[8]=value; data[7]=(u32)value>>8;
+value=M2C_FIELD(arg0,u16 *,8); data[10]=value; data[9]=(u32)value>>8;
+value=M2C_FIELD(arg0,u16 *,10); data[12]=value; data[11]=(u32)value>>8;
+data[13]=M2C_FIELD(arg0,u8 *,12);
+data[14]=M2C_FIELD(arg0,u8 *,13);
+data[15]=M2C_FIELD(arg0,u8 *,14);
+data[16]=M2C_FIELD(arg0,u8 *,15);
+data[17]=M2C_FIELD(arg0,u8 *,16);
+data[18]=M2C_FIELD(arg0,u8 *,17);
+data[19]=M2C_FIELD(arg0,u8 *,18);
+value=M2C_FIELD(arg0,u16 *,20); data[20]=(u32)value>>8; data[21]=value&0xC0;
+value=M2C_FIELD(arg0,u16 *,22); data[22]=(u32)value>>8; data[23]=value&0xC0;
+value=M2C_FIELD(arg0,u16 *,24); data[24]=(u32)value>>8; data[25]=value&0xC0;
+value=M2C_FIELD(arg0,u16 *,26); data[26]=(u32)value>>8; data[27]=value&0xC0;
+value=M2C_FIELD(arg0,u16 *,28); data[28]=(u32)value>>8; data[29]=value&0xC0;
+value=M2C_FIELD(arg0,u16 *,30); data[30]=(u32)value>>8; data[31]=value&0xC0;
+value=M2C_FIELD(arg0,u16 *,32); data[32]=(u32)value>>8; data[33]=value&0xC0;
+fn_802BCF60(0xE0,data,34); fn_802BCB80(2);
+}
+
 void fn_802BE5A0(void) {
     M2C_UNK fn_802BE440(void *);
     extern u8 lbl_80416E40[];
@@ -1144,7 +1172,7 @@ u32 fn_802BF4D0(void *arg0, f64 *arg1, u32 arg2) {
 extern s32 lbl_80570310,lbl_80570328;
 extern u8 lbl_804A6B78[],lbl_804A6BA8[];
 extern const f64 lbl_80575270,lbl_805752A0;
-s32 index; u16 *table; f64 *coef; s32 sum; s32 i; u16 raw; f64 value, scale;
+s32 index; u16 *table; f64 *coef; s32 sum; s32 i; u16 raw; f64 value, scale, offset;
 if(!lbl_80570310) return -2;
 if(arg2<4 || !arg0 || !arg1) return -4;
 table=(u16*)lbl_804A6B78; coef=(f64*)lbl_804A6BA8; sum=0;
@@ -1153,7 +1181,7 @@ raw=M2C_FIELD(arg0,u16*,0x2A); index=0;
 if(raw>table[1]) index=1;
 if(raw>table[2]) index++;
 if(index==2) index--;
-scale=coef[index]; value=((f64)(u32)raw-coef[index+3])-coef[6];
+scale=coef[index]; offset=coef[index+3]; value=(f64)(u32)raw; value-=offset; value-=coef[6];
 if(lbl_80575270==scale || lbl_80575270==value) *arg1=lbl_80575270;
 else *arg1=(value/scale)/lbl_805752A0;
 sum+=raw-table[0]; arg0=(u8*)arg0+2; table+=3; coef+=7; arg1++;
