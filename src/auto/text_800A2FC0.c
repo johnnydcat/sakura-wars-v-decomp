@@ -3439,14 +3439,15 @@ s32 fn_800B12AC(void *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta)
 void fn_800B14F4(void *arg0) {
 extern const f32 lbl_80571DA4;
 f32 temp_f1,temp_f2,temp_f3,temp_f4,temp_f5,temp_f6,temp_f7,temp_f8;
-s32 temp_r4,temp_r3;
+
 void *temp_r0;
 temp_r0=M2C_FIELD(arg0,void **,0xE8);
 if(temp_r0) {
-M2C_FIELD(M2C_FIELD(temp_r0,void **,0x10),void (**)(void *),0x14)(temp_r0);
+M2C_FIELD(M2C_FIELD(temp_r0,void **,0x10),void (**)(void *),0x14)(M2C_FIELD(arg0,void **,0xE8));
 M2C_FIELD(arg0,void **,0xE8)=0;
 }
 if(M2C_FIELD(arg0,s32 *,0xEC)) {
+s32 temp_r4,temp_r3;
 temp_f8=M2C_FIELD(arg0,f32 *,0x100);
 temp_f7=M2C_FIELD(arg0,f32 *,0x104);
 temp_f6=M2C_FIELD(arg0,f32 *,0x108);
@@ -5979,6 +5980,24 @@ void fn_800BC8F0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800BC90C(void *arg0, void *unused) {
+ VTask *p;
+ if(M2C_FIELD(arg0,s32 *,0x44)==5) {
+ while(fn_803718D8(M2C_FIELD(arg0,void **,0x3C))==0)
+ fn_80354900(((s64)5 * ((*(u32 *)0x800000F8 / 4) / 125000))/8);
+ }
+ p=M2C_FIELD(arg0,VTask **,0x34);
+ if(p) {p->v11(); M2C_FIELD(arg0,void **,0x34)=0;}
+ p=M2C_FIELD(arg0,VTask **,0x38);
+ if(p) {p->v11(); M2C_FIELD(arg0,void **,0x38)=0;}
+ p=M2C_FIELD(arg0,VTask **,0x3C);
+ if(p) {p->v03(); M2C_FIELD(arg0,void **,0x3C)=0;}
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void *fn_800BCC64(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
