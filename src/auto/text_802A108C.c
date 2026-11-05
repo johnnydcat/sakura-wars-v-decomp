@@ -67,6 +67,22 @@ static inline s32 VFileSys_openPathChecked(VFileSys *fs, s32 arg2, s32 arg3, cha
     fn_8021C4E4(buf, path, len1 + 1);
     return fs->openPath(arg2, arg3, buf, b, c);
 }
+static inline char *VFileSys_fullPath2(VFileSys *fs, char *buf, char *path) {
+    s32 len1;
+    s32 len2;
+
+    if (*path == '/') {
+        return path;
+    }
+    len1 = strlen(path);
+    len2 = strlen(fs->root);
+    if ((u32) (len1 + len2) >= 0x100) {
+        return 0;
+    }
+    fn_8021C474(buf, fs->root, len2 + 1);
+    fn_8021C4E4(buf, path, len1 + 1);
+    return buf;
+}
 #pragma cplusplus off
 
 typedef struct FileHeader {
@@ -1046,10 +1062,9 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     void *node;
     s32 index;
     s32 key;
-    s32 offset;
     s32 len;
-    s32 bit;
     s32 *table;
+    char *path;
 
     if (arg1 == 0) {
         return -1;
@@ -1061,8 +1076,7 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     node = (void *) (arg1 + index * 0x14 + 8);
     len = strlen(arg2);
     while (!(M2C_FIELD(node, u16 *, 0) & 1)) {
-        bit = M2C_FIELD(node, u16 *, 2);
-        if ((bit >> 3) < len && ((1 << (7 - (bit & 7))) & ((s8 *) arg2)[bit >> 3])) {
+        if ((s32) (M2C_FIELD(node, u16 *, 2) >> 3) < len && ((1 << (7 - (M2C_FIELD(node, u16 *, 2) & 7))) & ((s8 *) arg2)[M2C_FIELD(node, u16 *, 2) >> 3])) {
             index = M2C_FIELD(node, s32 *, 8);
         } else {
             index = M2C_FIELD(node, s32 *, 4);
@@ -1071,18 +1085,21 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     }
     key = M2C_FIELD(node, s32 *, 0xC);
     if ((u32) (key + 0x10000) == 0xFFFF) {
-        offset = 0;
+        path = NULL;
     } else {
         table = M2C_FIELD(arg0, s32 **, 0x30);
         if (table == NULL) {
-            offset = 0;
-        } else if (table[key + 1] == 0) {
-            offset = 0;
+            path = NULL;
         } else {
-            offset = M2C_FIELD(arg0, s32 *, 0x2C) + table[key + 1];
+            path = (char *) M2C_FIELD(arg0, s32 *, 0x2C);
+            if (table[key + 1] == 0) {
+                path = NULL;
+            } else {
+                path = path + table[key + 1];
+            }
         }
     }
-    if (fn_8021C530(arg2, offset) == 0) {
+    if (fn_8021C530(arg2, (s32) path) == 0) {
         return M2C_FIELD(node, s32 *, 0x10);
     }
     return -1;
