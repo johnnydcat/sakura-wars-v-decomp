@@ -2127,7 +2127,9 @@ M2C_UNK fn_800F4ACC(void) {
     fn_800F4BA8((void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x138B, 0));
     fn_800F4BA8((void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x138E, 0));
     if (lbl_8056FF6C == 0) {
-        M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = 0;
+        void *p = lbl_8056FF68;
+        M2C_FIELD(p, s32 *, 0x240) = 0;
+        return (M2C_UNK) p;
     }
 }
 
