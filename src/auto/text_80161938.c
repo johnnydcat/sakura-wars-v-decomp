@@ -3500,6 +3500,46 @@ void fn_801763D4(void *arg0) {
     }
 }
 
+void fn_801767A0(void *arg0) {
+    typedef struct { s32 f0; void *ptr; s32 f8; s32 fC; void *f10; } Tmp;
+    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    extern void *lbl_8056FF88;
+    Tmp v;
+    void *obj;
+    s32 count;
+    s32 value; s32 b;
+ s32 fn_80184964(void *,s32,s32);
+ void fn_801849A0(void *);
+    void *target = (lbl_8056FF88 != NULL) ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL;
+    if (M2C_FIELD(arg0, s32 *, 0x24) == 0) value = M2C_FIELD(arg0, s32 *, 0x14);
+    else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) value = (s32) M2C_FIELD(arg0, f32 *, 0x14);
+    else value = 0;
+    if(M2C_FIELD(arg0,s32*,0x38)==0) b=M2C_FIELD(arg0,s32*,0x28);
+    else if(M2C_FIELD(arg0,s32*,0x38)==1) b=(s32)M2C_FIELD(arg0,f32*,0x28);
+    else b=0;
+    if(fn_80184964(target,value,b)!=0) {
+    fn_801849A0(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void **,0x98) : NULL);
+    v.ptr = NULL;
+    v.f0 = 1;
+    v.f10 = NULL;
+    if (v.ptr != NULL) {
+        if (--M2C_FIELD(v.ptr, s32 *, 8) == 0) fn_8037D0E8(NULL, 0);
+    }
+    v.ptr = NULL;
+    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+    fn_8009AE54((u8 *) arg0 + 0x29C, &v);
+    if (&v.ptr != NULL) {
+        obj = v.ptr;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) fn_8037D0E8(obj, 0);
+        }
+    }
+}
+}
+
 void fn_801768EC(void *arg0) {
     typedef struct {
         s32 f0;
