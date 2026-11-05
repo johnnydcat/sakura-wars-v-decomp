@@ -76,7 +76,9 @@ typedef struct {
     u32 unk4C_26 : 1;
     u32 unk4C_27 : 5;
     u32 unk50_0 : 4;
-    u32 unk50_4 : 28;
+    u32 unk50_4 : 4;
+    u32 unk50_8 : 4;
+    u32 unk50_12 : 20;
     u8 pad54[4];
     u8 *unk58;
 } BitObj;
@@ -369,24 +371,27 @@ void fn_80325540(s32 arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_80325630(s32,s32,s32,s32,Color32 *);
-extern "C" void fn_80325B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Color32 *colors, u32 alpha) {
+void fn_80325630(s32,s32,s32,s32,Color32 *);
+void fn_80325B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Color32 *colors, u32 alpha) {
 Color32 out[4];
 Color32 tmp;
 Color32 src;
 s32 i;
-out[0].word=out[1].word=out[2].word=out[3].word=-1;
+Color32 *dst;
+Color32 *input;
+out[0].word=-1; out[1].word=-1; out[2].word=-1; out[3].word=-1;
 if(colors != NULL) {
-for(i=0;i<4;i++) {
-src.word=colors[i].word;
+for(i=0, dst=out, input=colors;i<4;i++,dst++,input++) {
+src.word=input->word;
 tmp.word=src.word;
 if(alpha != 255) tmp.channel.a = (src.channel.a * (s32)alpha) / 255;
-out[i].channel.r=tmp.channel.r;
-out[i].channel.g=tmp.channel.g;
-out[i].channel.b=tmp.channel.b;
-out[i].channel.a=tmp.channel.a;
+dst->channel.r=tmp.channel.r;
+dst->channel.g=tmp.channel.g;
+dst->channel.b=tmp.channel.b;
+dst->channel.a=tmp.channel.a;
 }
 }
-fn_80325630(arg0,arg1,arg2,arg3,colors ? out : (Color32 *)0);
+fn_80325630(arg0,arg1,arg2,arg3,(Color32 *)(colors ? (u32)out : 0));
 }
 #pragma cplusplus reset
 void *fn_80325FB0(void *arg0) {
@@ -525,6 +530,7 @@ void fn_80326560(struct { u8 *vtbl; s32 unk4; void *next; void *prev; s32 unk10;
 
 #pragma cplusplus on
 extern "C" void *fn_80326230(void *, s32);
+#pragma opt_strength_reduction off
 #pragma cplusplus on
 extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
     extern u8 lbl_80423E90[];
@@ -560,6 +566,7 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus reset
+#pragma opt_strength_reduction reset
 
 #pragma cplusplus reset
 
@@ -681,11 +688,14 @@ extern "C" void fn_80327060(f32 *out, f32 *in) {
 f32 fn_8032F250(f32);
 f32 fn_8032F1D0(f32);
 Pair32 origin;
-f32 c,s,a,b,d,e,x,y,nx,ny;
+f32 c,s,d,e,a,b,x,y,nx,ny;
+f32 angle;
 origin.x=lbl_803D8448[4];
 origin.y=lbl_803D8448[4];
-c=fn_8032F250(lbl_803D8448[5]*in[2]);
-s=fn_8032F1D0(lbl_803D8448[5]*in[2]);
+angle=in[2];
+c=fn_8032F250(lbl_803D8448[5]*angle);
+angle=in[2];
+s=fn_8032F1D0(lbl_803D8448[5]*angle);
 a=c*in[3]; b=-s*in[4]; d=s*in[3]; e=c*in[4];
 x=in[0]+origin.x; y=in[1]+origin.y;
 nx=-origin.x; ny=-origin.y;
@@ -765,6 +775,20 @@ void fn_80328D20(BitObj *arg0, u32 arg1) {
         arg0->unk50_0 = arg1;
     }
 }
+
+#pragma cplusplus off
+void fn_80328DB0(BitObj *arg0, u32 arg1) {
+ u8 *p;
+ u32 i;
+ if(arg1!=0) {
+ p=arg0->unk58 + arg0->unk4C_4*0x14 + arg0->unk4C_0*0x20;
+ for(i=(M2C_FIELD(arg0,u32*,0x50)>>20)&15;i<arg1;i++) {
+ p[i*4]=1;p[i*4+1]=4;p[i*4+2]=60;p[i*4+3]=0;
+ }
+ M2C_FIELD(arg0,u32*,0x50)=(M2C_FIELD(arg0,u32*,0x50)&~0xF00000)|((arg1<<20)&0xF00000);
+ }
+}
+#pragma cplusplus reset
 
 void fn_80328F10(BitObj *arg0, u8 arg1, s32 arg2) {
     M2C_UNK fn_803150E0(u8 *, s32, s32);
@@ -869,7 +893,8 @@ extern "C" void fn_8032A170(VNode8032A *arg0, s32 arg1, s32 arg2) {
 #pragma sdata_threshold 0
 #pragma cplusplus on
 extern "C" void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index) {
-    extern const f32 lbl_803D8460;
+    extern const f32 lbl_803D8460[];
+    extern const f64 lbl_803D8470[];
     M2C_UNK fn_80315140(void *, s32);
     u16 fn_80315180(void *);
     u16 fn_80315160(void *);
@@ -877,12 +902,13 @@ extern "C" void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index) {
     s32 *p;
     f32 y;
     u16 x;
-    if(index >= obj->unk50_0) { out->x=lbl_803D8460; out->y=lbl_803D8460; return; }
+    union { f64 d; u32 w[2]; } cy, cx;
+    if(index >= obj->unk50_0) { out->x=lbl_803D8460[0]; out->y=lbl_803D8460[0]; return; }
     data = *(Quad32 *)(obj->unk58 + (u8)index*32);
     fn_80315140(&data,0);
-    y=fn_80315180(&data);
+    cy.w[1]=fn_80315180(&data); cy.w[0]=0x43300000; y=cy.d-lbl_803D8470[0];
     x=fn_80315160(&data);
-    out->y=y; out->x=x;
+    cx.w[1]=x; cx.w[0]=0x43300000; out->y=y; out->x=cx.d-lbl_803D8470[0];
 }
 #pragma cplusplus on
 #pragma pop
