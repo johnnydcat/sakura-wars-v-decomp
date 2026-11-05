@@ -10,10 +10,11 @@ extern u8 lbl_80407A80[];
 extern u32 lbl_8044B848[];
 extern InitTriple lbl_803C9750;
 static inline u32 SwapInitTag(u32 tag) { return __lwbrx(&tag,0); }
+static inline void CopyInitTriple(InitTriple *dst, const InitTriple *src) { *dst = *src; }
 
-#pragma cplusplus on
+#pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
-extern "C" void fn_801D9B80(void) {
+void fn_801D9B80(void) {
 u8 *base=lbl_80407A80;
 u8 *table=base+0x218;
 lbl_8044B848[0]=SwapInitTag(0x4E464142);
@@ -31,4 +32,4 @@ lbl_8044B848[8]=SwapInitTag(0x4E464143);
 *(InitTriple *)(base+0x25C)=lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
+#pragma opt_strength_reduction reset
