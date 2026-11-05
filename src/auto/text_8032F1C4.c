@@ -847,6 +847,8 @@ M2C_UNK fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
     void *blk;
     u32 cellsPerSheet;
     u32 rem;
+    u32 px;
+    u32 py;
     u16 perRow;
 
     font = M2C_FIELD(arg0, void **, 0x14);
@@ -854,6 +856,8 @@ M2C_UNK fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
     perRow = M2C_FIELD(sheet, u16 *, 0xC);
     cellsPerSheet = perRow * M2C_FIELD(sheet, u16 *, 0xE);
     rem = arg2 % cellsPerSheet;
+    px = (rem % perRow) * (sheet[0] + 1);
+    py = (rem / perRow) * (sheet[1] + 1);
     M2C_FIELD(arg1, u32 *, 0) = M2C_FIELD(sheet, u32 *, 0x14) + (arg2 / cellsPerSheet) * M2C_FIELD(sheet, u32 *, 4);
     for (blk = M2C_FIELD(font, void **, 0xC); blk != NULL; blk = M2C_FIELD(blk, void **, 4)) {
         if (M2C_FIELD(blk, u16 *, 0) <= arg2 && arg2 <= M2C_FIELD(blk, u16 *, 2)) {
@@ -870,8 +874,8 @@ found:
     M2C_FIELD(arg1, u32 *, 8) = M2C_FIELD(sheet, u16 *, 0xA);
     M2C_FIELD(arg1, u16 *, 0xC) = M2C_FIELD(sheet, u16 *, 0x10);
     M2C_FIELD(arg1, u16 *, 0xE) = M2C_FIELD(sheet, u16 *, 0x12);
-    M2C_FIELD(arg1, u16 *, 0x10) = (rem % perRow) * (sheet[0] + 1) + 1;
-    M2C_FIELD(arg1, u16 *, 0x12) = (rem / perRow) * (sheet[1] + 1) + 1;
+    M2C_FIELD(arg1, u16 *, 0x10) = px + 1;
+    M2C_FIELD(arg1, u16 *, 0x12) = py + 1;
 }
 
 void fn_80331CA0(void **arg0) {
@@ -2836,7 +2840,7 @@ f32 fn_803369B0(void *arg0, s32 arg1, s32 arg2) {
 }
 
 f32 fn_80337610(Obj80333770 *arg0, f32 *x, f32 *y, s32 arg3, s32 arg4) {
-M2C_UNK fn_80336F20();
+void fn_80336F20(void *, f32 *, s32, s32);
 M2C_UNK fn_80336B20();
 f32 fn_80330850(void *);
 extern const f32 lbl_803D8520[4];
