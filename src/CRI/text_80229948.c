@@ -19867,9 +19867,11 @@ frames=frames&((-frames & ~frames)>>31);
 M2C_FIELD(out,s32*,0)=index;
 M2C_FIELD(out,s32*,4)=drop;
 if(drop) {
-if(rate==29970) table=(s32*)(lbl_803D1C28+0x60);
-else if((u32)rate==59940) table=(s32*)(lbl_803D1C28+0x80);
-else goto normal;
+switch((u32)rate) {
+case 29970: table=(s32*)(lbl_803D1C28+0x60);break;
+case 59940: table=(s32*)(lbl_803D1C28+0x80);break;
+default: goto normal;
+}
 hours=frames/table[0];
 remain=frames%table[0];
 blocks=remain/table[1];
@@ -22837,7 +22839,7 @@ loop_1:
 }
 
 s32 fn_802807A4(s32 arg0, s32 *arg1, s32 **arg2) {
-s32 fn_80280898(s32, s32 *);
+s32 fn_80280898(void *, void *);
 s32 fn_80272BE8(s32,s32);
 s32 *src;
 s32 *base=*arg2;
@@ -22852,7 +22854,7 @@ arg1[3]=value;
 arg1[4]=8;arg1[5]=8;arg1[6]=8;arg1[7]=8;
 arg1[8]=-1;
 }
-if(fn_80280898(arg0,base)!=0) return fn_80272BE8(arg0,0xFF000302);
+if(fn_80280898((void*)arg0,base)!=0) return fn_80272BE8(arg0,0xFF000302);
 return 0;
 }
 
