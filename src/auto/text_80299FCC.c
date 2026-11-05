@@ -1,5 +1,9 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+extern s8 lbl_80570188;
+extern s32 lbl_8048BF24[3];
+extern u8 lbl_8048BF18[12];
+
 static inline void *GetChannel0210(void *obj, s32 index) {
 if(index>15) return NULL;
 return M2C_FIELD(obj,void**,0x100+index*4);
@@ -620,8 +624,10 @@ void fn_8029AF60(void *arg0) {
     M2C_UNK fn_802AD4A0(s32);
     M2C_UNK fn_802AD1B0(s32);
     M2C_UNK fn_802B1960(void *, void *);
+    struct CbVt { void *f0, *f4, *f8; void (*fC)(void *, s32); };
+    struct CbObj { struct CbVt *vt; };
     void (*cb)(void *, s32, s32);
-    void ***obj;
+    struct CbObj *obj;
     char *pool;
 
     if (M2C_FIELD(arg0, s32 *, 0xD0) != 0) {
@@ -634,9 +640,9 @@ void fn_8029AF60(void *arg0) {
         if (cb != NULL) {
             cb(arg0, 0, M2C_FIELD(arg0, s32 *, 0xC4));
         }
-        obj = M2C_FIELD(arg0, void ****, 0xC8);
+        obj = M2C_FIELD(arg0, struct CbObj **, 0xC8);
         if (obj != NULL) {
-            ((void (*)(void *, s32))(*obj)[3])(obj, M2C_FIELD(arg0, s32 *, 0xCC));
+            obj->vt->fC(obj, M2C_FIELD(arg0, s32 *, 0xCC));
         }
         if (M2C_FIELD(arg0, u8 *, 0x37) != 0) {
             M2C_FIELD(arg0, u8 *, 0x37) = 0;
@@ -1327,6 +1333,8 @@ block_4:
     M2C_FIELD(arg0, f32 *, 0x14) = (f32) (temp_f1 - (f32) (s32) temp_f1);
 }
 
+#pragma push
+#pragma optimization_level 3
 f32 fn_8029D000(void *arg0) {
  extern f32 lbl_80575098;
  extern const f32 lbl_805750B0, lbl_805750B4, lbl_805750B8;
@@ -1346,7 +1354,7 @@ f32 fn_8029D000(void *arg0) {
  result*=(f32)M2C_FIELD(arg0,u8 *,0xC);
  return result;
 }
-
+#pragma pop
 void fn_8029D120(void) {
     void fn_802A0210();
     fn_802A0210();
