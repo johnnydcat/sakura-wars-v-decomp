@@ -120,7 +120,6 @@ extern "C" void fn_801ED598(void *arg0) {
     }
 }
 
-#pragma peephole on
 #pragma global_optimizer reset
 extern "C" VChild *fn_8006418C(void *, s32);
 extern "C" s32 fn_800B4718(u64 *);
