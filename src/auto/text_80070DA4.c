@@ -192,7 +192,7 @@ void fn_800712C0(void *arg0) {
 s32 fn_8007160C(void *arg0, u32 *arg1) {
     extern char lbl_803E7F68[];
     M2C_UNK fn_800179FC(void *, char *, ...);
-    void fn_8007100C(void *, void *);
+    s32 fn_8007100C(void *, void *);
     u32 v;
     u8 *hdr;
     s32 i;
