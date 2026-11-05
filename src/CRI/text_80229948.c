@@ -893,6 +893,7 @@ s32 fn_8022B43C(void *arg0) {
     return var_r31;
 }
 
+#pragma global_optimizer off
 s32 fn_8022BB2C(void *arg0, s32 arg1, void *arg2) {
     s32 fn_8022F074(void *);
     s32 fn_8022F0B0(void *, s32);
@@ -937,7 +938,7 @@ s32 fn_8022BB2C(void *arg0, s32 arg1, void *arg2) {
     fn_802371E0();
     return ret;
 }
-
+#pragma global_optimizer reset
 s32 fn_8022BEFC(s32 arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -8951,6 +8952,7 @@ s32 fn_802537B4(void *arg0) {
     return 0;
 }
 
+#pragma global_optimizer off
 void fn_8025382C(void *arg0) {
  s32 fn_8027E3D0(void *);
  s32 fn_80254A50(void *);
@@ -8977,7 +8979,7 @@ void fn_8025382C(void *arg0) {
  fn_80254AF4((s32*)((u8*)arg0+0x600),0);
  }
 }
-
+#pragma global_optimizer reset
 s32 fn_80253930(void *arg0) {
  M2C_UNK fn_8024E658(s32, ...);
  void fn_8024FBDC(void *);
