@@ -2721,6 +2721,7 @@ void fn_800AAE68(s32 arg0, void *arg1, s32 arg2) {
     void fn_800AB050(void *, void *);
     void fn_800AB0A8(s32, void *, s32, s32, s32);
     s8 *p;
+    s8 ch;
 
     if (arg2 != 0) {
         p = (s8 *) arg2;
@@ -2733,7 +2734,8 @@ void fn_800AAE68(s32 arg0, void *arg1, s32 arg2) {
                     if (M2C_FIELD(arg1, s32 *, 0xC) >= M2C_FIELD(arg1, s32 *, 4)) {
                         fn_800AAFC8(arg0, arg1);
                     }
-                    fn_800AB0A8(arg0, arg1, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), *p);
+                    ch = p[0];
+                    fn_800AB0A8(arg0, arg1, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), ch);
                     p++;
                     M2C_FIELD(arg1, s32 *, 0xC) = M2C_FIELD(arg1, s32 *, 0xC) + 1;
                 }
@@ -2741,8 +2743,10 @@ void fn_800AAE68(s32 arg0, void *arg1, s32 arg2) {
                 if (M2C_FIELD(arg1, s32 *, 0xC) + 1 >= M2C_FIELD(arg1, s32 *, 4)) {
                     fn_800AAFC8(arg0, arg1);
                 }
-                fn_800AB0A8(arg0, arg1, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), p[0]);
-                fn_800AB0A8(arg0, arg1, M2C_FIELD(arg1, s32 *, 0xC) + 1, M2C_FIELD(arg1, s32 *, 0x10), p[1]);
+                ch = p[0];
+                fn_800AB0A8(arg0, arg1, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), ch);
+                ch = p[1];
+                fn_800AB0A8(arg0, arg1, M2C_FIELD(arg1, s32 *, 0xC) + 1, M2C_FIELD(arg1, s32 *, 0x10), ch);
                 p += 2;
                 M2C_FIELD(arg1, s32 *, 0xC) = M2C_FIELD(arg1, s32 *, 0xC) + 2;
             }
@@ -5875,11 +5879,11 @@ void fn_800B7980(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
         y1 = M2C_FIELD(arg1, f32 *, 4);
         x2 = M2C_FIELD(arg2, f32 *, 0);
         y2 = M2C_FIELD(arg2, f32 *, 4);
+        M2C_FIELD((u8 *) M2C_FIELD(arg0, void **, 0x14) + M2C_FIELD(arg0, s32 *, 0x1C) * 0x4C, f32 *, 4) = d;
         x3 = M2C_FIELD(arg3, f32 *, 0);
         y3 = M2C_FIELD(arg3, f32 *, 4);
         x4 = M2C_FIELD(arg4, f32 *, 0);
         y4 = M2C_FIELD(arg4, f32 *, 4);
-        M2C_FIELD((u8 *) M2C_FIELD(arg0, void **, 0x14) + M2C_FIELD(arg0, s32 *, 0x1C) * 0x4C, f32 *, 4) = d;
         Vec2_Set((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x14) + M2C_FIELD(arg0, s32 *, 0x1C) * 0x4C + 8), x1, y1);
         Vec2_Set((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x14) + M2C_FIELD(arg0, s32 *, 0x1C) * 0x4C + 0x10), x2, y2);
         Vec2_Set((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x14) + M2C_FIELD(arg0, s32 *, 0x1C) * 0x4C + 0x18), x3, y3);
@@ -7802,6 +7806,7 @@ void fn_800BE8E4(void *arg0, char *arg1, char *arg2, f32 a, f32 b) {
     s32 strlen(s32);
     struct Str *s;
     struct Str *r;
+    struct Str *t;
     s32 len;
     if (b > a) {
         b = a;
@@ -7823,9 +7828,9 @@ void fn_800BE8E4(void *arg0, char *arg1, char *arg2, f32 a, f32 b) {
     } else {
         M2C_FIELD(arg0, struct Str **, 0x68C) = 0;
     }
-    s = M2C_FIELD(arg0, struct Str **, 0x690);
-    if (s != 0 && --s->ref == 0) {
-        fn_8037D0E8(s, 0);
+    t = M2C_FIELD(arg0, struct Str **, 0x690);
+    if (t != 0 && --t->ref == 0) {
+        fn_8037D0E8(t, 0);
     }
     if (arg2 != 0 && *arg2 != 0) {
         len = strlen((s32)arg2);
@@ -14310,7 +14315,9 @@ return arg0;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 extern "C" void *fn_800DA3B0(void *arg0, s32 arg1) {
+    struct Arr70 { u8 pad[0x70]; DelObj10 *arr[12]; };
     extern u8 lbl_803ED6F0[];
     extern s32 lbl_8056FED8;
     DelObj10 *p;
@@ -14329,10 +14336,8 @@ extern "C" void *fn_800DA3B0(void *arg0, s32 arg1) {
         fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0xC4));
         M2C_FIELD(arg0, s32 *, 0xC4) = 0;
         for (i = 0; i < 12; i++) {
-            if (M2C_FIELD(arg0, DelObj10 **, 0x70 + i * 4)) {
-                delete M2C_FIELD(arg0, DelObj10 **, 0x70 + i * 4);
-                M2C_FIELD(arg0, DelObj10 **, 0x70 + i * 4) = 0;
-            }
+            p = ((Arr70 *)arg0)->arr[i];
+            if (p) { delete p; ((Arr70 *)arg0)->arr[i] = 0; }
         }
         if ((u32)lbl_8056FED8 == (u32)arg0) lbl_8056FED8 = 0;
         if (arg0) fn_80017824(arg0, 0);
@@ -14340,6 +14345,7 @@ extern "C" void *fn_800DA3B0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
