@@ -14,7 +14,9 @@ typedef struct {
 } Obj802B2490;
 
 extern u8 lbl_80415FB8[];
+#pragma cplusplus on
 typedef struct { u32 a,b,c,d,e,f,g,h,i,j,k,l,m,n,o; } FileInfo802B;
+#pragma cplusplus reset
 
 s32 fn_80304210(void *, void *, u32, u32, void *, s32);
 void fn_802B2430();
