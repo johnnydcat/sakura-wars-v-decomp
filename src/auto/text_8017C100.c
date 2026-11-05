@@ -596,10 +596,12 @@ void fn_8017CDEC(void *arg0) {
     void *obj;
     s32 count;
     s32 value;
+    s32 type;
 
     if (!(M2C_FIELD(arg0, s32 *, 0x2D4) & 1)) {
-        if (M2C_FIELD(arg0, s32 *, 0x24) == 0) value = M2C_FIELD(arg0, s32 *, 0x14);
-        else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) value = (s32)M2C_FIELD(arg0, f32 *, 0x14);
+        type = M2C_FIELD(arg0, s32 *, 0x24);
+        if (type == 0) value = M2C_FIELD(arg0, s32 *, 0x14);
+        else if (type == 1) value = (s32)M2C_FIELD(arg0, f32 *, 0x14);
         else value = 0;
         if (M2C_FIELD(lbl_8056FF68, s32 *, 4) == value) {
             b.obj = NULL; b.value.i = 1; b.type = 0;
@@ -609,8 +611,8 @@ void fn_8017CDEC(void *arg0) {
             fn_8009AE54((s32)arg0 + 0x29C, &b);
             if (&b.obj != NULL) { obj = b.obj; if (obj != NULL) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
         } else {
-            if (M2C_FIELD(arg0, s32 *, 0x24) == 0) value = M2C_FIELD(arg0, s32 *, 0x14);
-            else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) value = (s32)M2C_FIELD(arg0, f32 *, 0x14);
+            if (type == 0) value = M2C_FIELD(arg0, s32 *, 0x14);
+            else if (type == 1) value = (s32)M2C_FIELD(arg0, f32 *, 0x14);
             else value = 0;
             fn_8019CDD4(lbl_8056FF88, value);
             M2C_FIELD(arg0, s32 *, 0x2D4) |= 1;
