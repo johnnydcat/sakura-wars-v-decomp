@@ -611,7 +611,7 @@ fn_801E2A58(arg0);
 void fn_801E2B7C(void *arg0) {
     M2C_UNK fn_801E3710(void *, M2C_UNK *);
     M2C_UNK fn_801E3944(void *, M2C_UNK *);
-    M2C_UNK fn_801E3BB4(void *, M2C_UNK *);
+    void fn_801E3BB4(void *, M2C_UNK *);
     M2C_UNK fn_801E3CD0(void *, M2C_UNK *);
     void fn_801E3F30(void *, M2C_UNK *);
     M2C_UNK fn_801E3FBC(void *, M2C_UNK *);
