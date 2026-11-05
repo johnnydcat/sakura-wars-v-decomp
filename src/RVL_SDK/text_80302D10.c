@@ -3557,8 +3557,6 @@ void fn_803125F0(void) {
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 
-#pragma push
-#pragma global_optimizer off
 void fn_803126A0(void) {
 extern void *__GXData;
 extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
@@ -3590,7 +3588,6 @@ size+=lbl_8056F7C4[(hi>>14)&3];
 M2C_FIELD(gx,u16*,6)=size;
 }
 }
-#pragma pop
 
 void fn_803127D0(void) {
     extern void *__GXData;
