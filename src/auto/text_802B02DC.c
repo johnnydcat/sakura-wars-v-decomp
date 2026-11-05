@@ -1,5 +1,10 @@
 /* Functions from 0x802B02DC to 0x802B2310, found by decomp-toolkit. */
 #include "common.h"
+typedef struct {
+    s32 unk0;
+    u8 unk4, unk5, unk6, unk7, unk8, unk9, unkA, unkB, unkC;
+    f32 unk10;
+} WsdNoteInfo;
 
 typedef struct {
     u32 signature;
