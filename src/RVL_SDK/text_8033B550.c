@@ -886,58 +886,64 @@ s32 __ios_Ipc2(void *arg0, s32 arg1) {
     s32 result;
     M2C_UNK level;
     s32 empty;
+    s32 full;
     u8 *req;
 
     if (arg0 == NULL) {
-        return -4;
-    }
-    if (arg1 == 0) {
-        OSInitThreadQueue((u8 *) arg0 + 0x2C);
-    }
-    DCFlushRange(arg0, 0x20);
-    level = OSDisableInterrupts();
-    result = 0;
-    if (__responses_804E7FC0[1] < __responses_804E7FC0[0] ||
-        __responses_804E7FC0[1] - __responses_804E7FC0[0] >= 0x10) {
-        result = -8;
+        result = -4;
     } else {
-        __responses_804E7FC0[4 + __responses_804E7FC0[3]] = (u32) arg0;
-        __responses_804E7FC0[3] = (__responses_804E7FC0[3] + 1) & 15;
-        __responses_804E7FC0[1] += 1;
-        IPCiProfQueueReq((u32) arg0, M2C_FIELD(arg0, s32 *, 0x8));
-    }
-    if (result != 0) {
-        OSRestoreInterrupts(level);
-        if (arg1 != 0) {
-            iosFree(hid_8056F814, arg0);
+        if (arg1 == 0) {
+            OSInitThreadQueue((u8 *) arg0 + 0x2C);
         }
-    } else {
-        if (__mailboxAck_8056F810 > 0) {
-            if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-                empty = __responses_804E7FC0[1] - __responses_804E7FC0[0];
-            } else {
-                empty = __responses_804E7FC0[0] == __responses_804E7FC0[1];
+        DCFlushRange(arg0, 0x20);
+        level = OSDisableInterrupts();
+        result = 0;
+        if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
+            full = __responses_804E7FC0[1] - __responses_804E7FC0[0];
+        } else {
+            full = __responses_804E7FC0[1] - __responses_804E7FC0[0] >= 0x10;
+        }
+        if (full != 0) {
+            result = -8;
+        } else {
+            __responses_804E7FC0[4 + __responses_804E7FC0[3]] = (u32) arg0;
+            __responses_804E7FC0[3] = (__responses_804E7FC0[3] + 1) & 15;
+            __responses_804E7FC0[1] += 1;
+            IPCiProfQueueReq((u32) arg0, M2C_FIELD(arg0, s32 *, 0x8));
+        }
+        if (result != 0) {
+            OSRestoreInterrupts(level);
+            if (arg1 != 0) {
+                iosFree(hid_8056F814, arg0);
             }
-            if (!empty) {
-                req = (u8 *) __responses_804E7FC0[4 + __responses_804E7FC0[2]];
-                if (req != NULL) {
-                    if (M2C_FIELD(req, s32 *, 0x28)) {
+        } else {
+            if (__mailboxAck_8056F810 > 0) {
+                if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
+                    empty = __responses_804E7FC0[1] - __responses_804E7FC0[0];
+                } else {
+                    empty = __responses_804E7FC0[0] == __responses_804E7FC0[1];
+                }
+                if (!empty) {
+                    req = (u8 *) __responses_804E7FC0[4 + __responses_804E7FC0[2]];
+                    if (req != NULL) {
+                        if (M2C_FIELD(req, s32 *, 0x28)) {
+                            --__mailboxAck_8056F810;
+                        }
+                        IPCWriteReg(0, (u32) req + 0x80000000);
+                        __responses_804E7FC0[0] += 1;
+                        __responses_804E7FC0[2] = (__responses_804E7FC0[2] + 1) & 15;
                         --__mailboxAck_8056F810;
+                        IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 1);
                     }
-                    IPCWriteReg(0, (u32) req + 0x80000000);
-                    __responses_804E7FC0[0] += 1;
-                    __responses_804E7FC0[2] = (__responses_804E7FC0[2] + 1) & 15;
-                    --__mailboxAck_8056F810;
-                    IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 1);
                 }
             }
-        }
-        if (arg1 == 0) {
-            OSSleepThread((u8 *) arg0 + 0x2C);
-        }
-        OSRestoreInterrupts(level);
-        if (arg1 == 0) {
-            result = M2C_FIELD(arg0, s32 *, 0x4);
+            if (arg1 == 0) {
+                OSSleepThread((u8 *) arg0 + 0x2C);
+            }
+            OSRestoreInterrupts(level);
+            if (arg1 == 0) {
+                result = M2C_FIELD(arg0, s32 *, 0x4);
+            }
         }
     }
     if (arg0 != NULL && arg1 == 0) {
@@ -4536,11 +4542,11 @@ void OSCreateAlarm(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-void InsertAlarm(void *arg, u64 tick, void *handler) {
+void InsertAlarm(register void *arg, u64 tick, register void *handler) {
 u64 __OSGetSystemTime(void);
 void PPCMtdec(u32);
 extern OSAlarmQueue AlarmQueue_80570700;
-s64 start;
+register s64 start;
 s64 now;
 AlarmLink *next;
 AlarmLink *alarm=arg;
@@ -5876,6 +5882,70 @@ void __OSInterruptInit(void) {
     OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
+
+u32 SetInterruptMask(u32 mask, u32 current) {
+ u32 reg;
+ switch(__cntlzw(mask)) {
+case 0:case 1:case 2:case 3:case 4:
+ reg=0;
+ if(!(current & 0x80000000)) reg |= 1;
+ if(!(current & 0x40000000)) reg |= 2;
+ if(!(current & 0x20000000)) reg |= 4;
+ if(!(current & 0x10000000)) reg |= 8;
+ if(!(current & 0x8000000)) reg |= 16;
+ *(volatile u16 *)0xCC00401C=reg;
+ return mask & 0x07FFFFFF;
+case 5:case 6:case 7:
+ reg=*(volatile u16 *)0xCC00500A & ~0x1F8;
+ if(!(current & 0x4000000)) reg |= 16;
+ if(!(current & 0x2000000)) reg |= 64;
+ if(!(current & 0x1000000)) reg |= 256;
+ *(volatile u16 *)0xCC00500A=reg;
+ return mask & 0xF8FFFFFF;
+case 8:
+ reg=*(volatile u32 *)0xCD006C00 & ~0x2C;
+ if(!(current & 0x800000)) reg |= 4;
+ *(volatile u32 *)0xCD006C00=reg;
+ return mask & 0xFF7FFFFF;
+case 9:case 10:case 11:
+ reg=*(volatile u32 *)0xCD006800 & ~0x2C0F;
+ if(!(current & 0x400000)) reg |= 1;
+ if(!(current & 0x200000)) reg |= 4;
+ if(!(current & 0x100000)) reg |= 1024;
+ *(volatile u32 *)0xCD006800=reg;
+ return mask & 0xFF8FFFFF;
+case 12:case 13:case 14:
+ reg=*(volatile u32 *)0xCD006814 & ~0xC0F;
+ if(!(current & 0x80000)) reg |= 1;
+ if(!(current & 0x40000)) reg |= 4;
+ if(!(current & 0x20000)) reg |= 1024;
+ *(volatile u32 *)0xCD006814=reg;
+ return mask & 0xFFF1FFFF;
+case 15:case 16:
+ reg=*(volatile u32 *)0xCD006828 & ~0xF;
+ if(!(current & 0x10000)) reg |= 1;
+ if(!(current & 0x8000)) reg |= 4;
+ *(volatile u32 *)0xCD006828=reg;
+ return mask & 0xFFFE7FFF;
+case 17:case 18:case 19:case 20:case 21:case 22:case 23:case 24:case 25:case 26:case 27:
+ reg=0xF0;
+ if(!(current & 0x4000)) reg |= 2048;
+ if(!(current & 0x800)) reg |= 8;
+ if(!(current & 0x400)) reg |= 4;
+ if(!(current & 0x200)) reg |= 2;
+ if(!(current & 0x100)) reg |= 1;
+ if(!(current & 0x80)) reg |= 256;
+ if(!(current & 0x40)) reg |= 4096;
+ if(!(current & 0x2000)) reg |= 512;
+ if(!(current & 0x1000)) reg |= 1024;
+ if(!(current & 0x20)) reg |= 8192;
+ if(!(current & 0x10)) reg |= 16384;
+ *(volatile u32 *)0xCC003004=reg;
+ return mask & 0xFFFF800F;
+ }
+ return mask;
+}
+
 #pragma dont_inline off
 
 #pragma push
@@ -9096,6 +9166,22 @@ void fn_803587A0(void) {
 }
 
 #pragma global_optimizer off
+static inline void FinishConfSave587B0(void) {
+    extern u8 BgJobStatus_80570808,lbl_8057081D;
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    u8 *end=(u8*)Control_804EF140;
+    void (*callback)(s32);
+    u32 zero;
+    if(M2C_FIELD(end,s32*,0x188))lbl_8057081D=1;
+    callback=M2C_FIELD(end,void (**)(s32),0x184);
+    if(callback){
+        zero=0;
+        M2C_FIELD(end,void (**)(s32),0x184)=(void (*)(s32))zero;
+        callback(M2C_FIELD(end,s32*,0x188));
+        if(M2C_FIELD(end,u32*,0)!=zero)fn_803545C0((M2C_UNK*)end);
+    }
+    BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
+}
 void fn_803587B0(s32 callbackAddress){
 extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808,lbl_8057081D;
