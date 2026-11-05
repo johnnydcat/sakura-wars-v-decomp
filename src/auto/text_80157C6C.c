@@ -48,8 +48,8 @@ static inline s32 GetGaugeLevel(void *data, s32 kind) {
     s32 fn_801C0B18(s32);
     extern s32 lbl_8056FFBC;
     if (data == NULL) return 0;
-    if (kind == 0) return (s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + fn_801C0B18((s32)data) * 16, s16 *, 0x220) / M2C_FIELD(data, s16 *, 0x7E));
-    if (kind == 1) return (s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + fn_801C0B18((s32)data) * 16, s16 *, 0x222) / M2C_FIELD(data, s16 *, 0x7E));
+    if (kind == 0) return (s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 (**)[16], 0x50)[fn_801C0B18((s32)data)], s16 *, 0x220) / M2C_FIELD(data, s16 *, 0x7E));
+    if (kind == 1) return (s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 (**)[16], 0x50)[fn_801C0B18((s32)data)], s16 *, 0x222) / M2C_FIELD(data, s16 *, 0x7E));
     return 0;
 }
 
@@ -322,6 +322,48 @@ s32 fn_801581B0(void *arg0) {
     return 1;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80158268(void *arg0) {
+ extern const f32 lbl_8057305C,lbl_80573060;
+ Motion8015 motion;
+ void *data,*obj;
+ s16 pad,rem,count,step;
+ f32 inv,n,x,y;
+ if(!(M2C_FIELD(arg0,u32*,4)&0x200)) {
+  data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
+  step=M2C_FIELD(data,s16*,0x7E);
+  count=M2C_FIELD(data,s16*,0x78);
+  pad=step;
+  rem=count%step;
+  if(rem) pad=rem;
+  n=fn_80381560((s16)((s16)(count+(step-pad))/step));
+  inv=lbl_8057305C/n;
+  obj=M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,0x24);
+  x=M2C_FIELD(obj,f32*,0x9C);
+  y=lbl_80573060*n;
+  motion.a=lbl_80573054;
+  motion.type=1;
+  motion.x=x;
+  motion.y=y;
+  motion.b=inv;
+  motion.c=lbl_80573054;
+  fn_8037EDD0((u8*)obj+0x16C,&motion,0x18);
+  fn_80158A6C(arg0,0);
+  fn_80158A6C(arg0,1);
+  obj=M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,0x2C);
+  M2C_FIELD(obj,u32*,0xF0)|=0x8000;
+  fn_8015A98C(arg0,1);
+  fn_8015AAB8(arg0,1);
+  if((M2C_FIELD(fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),u32*,0x54)&0x100000)
+   && !(M2C_FIELD(arg0,u32*,4)&0x10)
+   && (M2C_FIELD(arg0,u32*,0x188)&1)
+   && fn_801A18C8(6)==0) fn_801A1818(6,0,1,-1,lbl_80573054);
+  ((EventSink8015*)((u8*)arg0+0x34))->send(0x72);
+  M2C_FIELD(arg0,u32*,4)|=0x80;
+ }
+}
+#pragma cplusplus reset
+
 void fn_80158664(void *arg0) {
 M2C_UNK fn_80165394(void *,s32,s32,s32,f32,f32);
 s32 fn_8019F284(s32,s32);
@@ -360,7 +402,7 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057305C, lbl_80573048;
     Entry *e;
-    s16 level;
+    s32 level;
     f32 t;
     void *obj;
 
