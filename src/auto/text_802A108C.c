@@ -840,6 +840,7 @@ extern "C" s32 fn_802A2700(s32 self,s32 arg1,s32 arg2,s32 arg3) {
  return arg0->openId(arg2,arg3,b,c);
 }
 extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma global_optimizer reset
     struct { s32 a; char *path; s32 b; s32 c; s32 d; s32 e; } info;
     char buf[256];
     s32 len1;
