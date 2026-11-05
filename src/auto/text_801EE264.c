@@ -1,6 +1,11 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
 
+static inline s32 StringEquals(s32 a, s32 b) {
+    s32 fn_8021C530(s32, s32);
+    return fn_8021C530(a, b) == 0;
+}
+
 #pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
