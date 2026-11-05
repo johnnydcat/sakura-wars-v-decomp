@@ -1,5 +1,6 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
+extern s32 lbl_80408A38[22];
 
 static inline s32 StringEquals(s32 a, s32 b) {
     s32 fn_8021C530(s32, s32);
