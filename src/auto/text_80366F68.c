@@ -1007,7 +1007,7 @@ s32 fn_80369468(void *arg0) {
         if (mode != 0) fn_80360E0C();
         else fn_80360E08();
         M2C_FIELD(arg0, struct Obj **, 0x28) = lbl_805709BC;
-        M2C_FIELD(arg0, void (***)(void *, s32), 0x10)[3](arg0, 1);
+        ((struct DrawObj *)arg0)->draw(1);
         lbl_805709A0 = saved;
     }
     return 1;
