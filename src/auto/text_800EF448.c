@@ -6610,23 +6610,24 @@ void *fn_80104F7C(s32 arg0) {
     return temp_r3;
 }
 
-void fn_80105200(void *arg0) {
-s32 fn_8019F2E8(); s32 fn_801C113C(void *); s32 fn_801CC084(s32); M2C_UNK fn_803ABC68();
+#pragma cplusplus on
+extern "C" void fn_80105200(void *arg0) {
+
 extern s32 lbl_8056FFBC;
 s32 found; void *obj;
 fn_803ABC68(arg0);
 if (!(M2C_FIELD(arg0,u32 *,4)&0x40000000)) {
-found=fn_8019F2E8(lbl_8056FFBC+0x64,0x7D2,0);
+found=(s32)FindObject(0x7D2);
 obj=M2C_FIELD(lbl_8056FFBC,void **,0x68);
-if(obj != NULL && (u8)(fn_801CC084(M2C_FIELD(obj,s32 *,0x94))==0)) {
-if((u8)(fn_801C113C(obj)==0)) { M2C_FIELD(arg0,s32 *,0x48)=1; return; }
-if((u8)(fn_801C113C(obj)==1) && found==0) { M2C_FIELD(arg0,s32 *,0x48)=1; return; }
+if(obj != NULL && SelectionIsInactive(obj)) {
+if(SelectionStateIs(obj,0)) { M2C_FIELD(arg0,s32 *,0x48)=1; return; }
+if(SelectionStateIs(obj,1) && found==0) { M2C_FIELD(arg0,s32 *,0x48)=1; return; }
 M2C_FIELD(arg0,s32 *,0x48)=2; return;
 }
 M2C_FIELD(arg0,s32 *,0x48)=2;
 }
 }
-
+#pragma cplusplus reset
 void *fn_80105520(void *arg0) {
     M2C_UNK fn_8018D934();
     extern u8 lbl_803FAC00[];
