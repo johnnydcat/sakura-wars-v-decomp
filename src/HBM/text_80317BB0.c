@@ -974,7 +974,15 @@ s32 fn_803193D0(void *arg0) {
 #pragma auto_inline on
 #pragma inline_depth(8)
 s32 fn_803194F0(void *arg0) {
-    return fn_803193D0(M2C_FIELD(arg0, void **, 0x2C));
+    void *p = M2C_FIELD(arg0, void **, 0x2C);
+
+    if (!fn_803194D0(p)) {
+        return 0;
+    }
+    if (fn_803194E0(p) == 0) {
+        return 1;
+    }
+    return fn_803193D0((void *) fn_803194E0(p));
 }
 #pragma pop
 void fn_803195D0(void) {
@@ -1183,9 +1191,9 @@ void fn_80319E80(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x43) = 0;
 }
 
-void fn_8031A0D0(void *arg0) {
+s32 fn_8031A0D0(void *arg0) {
     M2C_UNK fn_8031ABA0(s32, s32);
-    fn_8031ABA0(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0));
+    return fn_8031ABA0(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0));
 }
 
 void fn_8031A0E0(void) {
