@@ -1,7 +1,10 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #include "stdarg.h"
+#pragma push
+#pragma sdata_threshold 0
 extern s32 lbl_8040C3F8;
+#pragma pop
 void fn_802308DC(void *, s32);
 #pragma function_align 4
 #pragma push
