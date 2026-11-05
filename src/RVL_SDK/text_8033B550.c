@@ -1148,6 +1148,7 @@ s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *q;
     s32 off;
     s32 i;
+    s32 o;
     s32 ret;
 
     ret = 0;
@@ -1161,9 +1162,11 @@ s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         M2C_FIELD(arg0, s32 *, 0x14) = arg3;
         M2C_FIELD(arg0, s32 *, 0x18) = arg4;
         for (; (u32)i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
-            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + i * 8 + off);
+            o = i * 8;
+            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + off + o);
             DCFlushRange((void *)e[0], e[1]);
-            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + i * 8 + off);
+            o = i * 8;
+            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + off + o);
             v = (void *)e[0];
             v = v != NULL ? (void *)((u8 *)v + 0x80000000) : NULL;
             e[0] = (u32)v;
@@ -1480,6 +1483,77 @@ void fn_803407C0(void) {
     fn_803407D0(0, 0);
 }
 
+void fn_80340C20(s32 arg0, s32 arg1) {
+    extern u8 lbl_804E8200[];
+    extern f64 lbl_805754E0;
+    extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
+    extern u16 lbl_80570678;
+    void fn_80340F00(void);
+    void fn_802C2E40(s32, void (*)(void));
+    void fn_802C7410(s32);
+    u8 *p;
+    f64 v;
+    u32 i;
+    u32 off;
+    void (*cb)(s32, s32);
+
+    p = lbl_804E8200 + arg0 * 0x578;
+    if (arg1 == 0) {
+        M2C_FIELD(p, u32 *, 0x570) = 0;
+        M2C_FIELD(p, u8 *, 0x574) = 1;
+        fn_802C7410(0);
+        fn_802C2E40(arg0, fn_80340F00);
+        fn_802C7410(1);
+        M2C_FIELD(p, u8 *, 0x557) = 0;
+        M2C_FIELD(p, u8 *, 0x559) = 0;
+        if (arg0 == 3) {
+            v = lbl_805754E0;
+            lbl_8057067E = 0;
+            lbl_8057067D = 0;
+            lbl_8057067C = 0;
+            lbl_8057067A = 0;
+            lbl_80570678 = 0;
+            lbl_8057067B = 0;
+            M2C_FIELD(lbl_804E8200, f64 *, 0x1610) = v;
+            M2C_FIELD(lbl_804E8200, f64 *, 0x1630) = v;
+            M2C_FIELD(lbl_804E8200, f64 *, 0x1618) = v;
+            M2C_FIELD(lbl_804E8200, f64 *, 0x1638) = v;
+            M2C_FIELD(lbl_804E8200, f64 *, 0x1620) = v;
+            M2C_FIELD(lbl_804E8200, f64 *, 0x1640) = v;
+            M2C_FIELD(lbl_804E8200, f64 *, 0x1628) = v;
+            M2C_FIELD(lbl_804E8200, f64 *, 0x1648) = v;
+        }
+    } else {
+        M2C_FIELD(p, s8 *, 0x165) = -1;
+        M2C_FIELD(p, s8 *, 0x19D) = -1;
+        M2C_FIELD(p, s8 *, 0x1D5) = -1;
+        M2C_FIELD(p, s8 *, 0x20D) = -1;
+        M2C_FIELD(p, s8 *, 0x245) = -1;
+        M2C_FIELD(p, s8 *, 0x27D) = -1;
+        M2C_FIELD(p, s8 *, 0x2B5) = -1;
+        M2C_FIELD(p, s8 *, 0x2ED) = -1;
+        M2C_FIELD(p, s8 *, 0x325) = -1;
+        M2C_FIELD(p, s8 *, 0x35D) = -1;
+        M2C_FIELD(p, s8 *, 0x395) = -1;
+        M2C_FIELD(p, s8 *, 0x3CD) = -1;
+        M2C_FIELD(p, s8 *, 0x405) = -1;
+        M2C_FIELD(p, s8 *, 0x43D) = -1;
+        M2C_FIELD(p, s8 *, 0x475) = -1;
+        M2C_FIELD(p, s8 *, 0x4AD) = -1;
+        i = 0;
+        off = 0;
+        while (i < M2C_FIELD(p, u32 *, 0x4C0)) {
+            M2C_FIELD(M2C_FIELD(p, u8 **, 0x4BC) + off, s8 *, 0x29) = -1;
+            i++;
+            off += 0x38;
+        }
+    }
+    cb = M2C_FIELD(p, void (**)(s32, s32), 0x550);
+    if (cb != NULL) {
+        cb(arg0, arg1);
+    }
+}
+
 void fn_80340D90(s32 arg0, s32 arg1) {
     extern u8 lbl_8057067D;
     extern u8 lbl_8057067E;
@@ -1558,6 +1632,50 @@ void *fn_80341690(void *arg0, u32 arg1) {
  }
  return NULL;
 }
+
+M2C_UNK fn_80341990(u32 *arg0) {
+ M2C_UNK fn_803519D0(void *); M2C_UNK fn_80351AB0(void *);
+ void fn_803428A0(void *,s32);
+ extern u8 lbl_804E9860[],lbl_804E9850[];
+ void *list;
+ void *found;
+ void *a=NULL,*b,*c;
+ s32 fn_80342910(void *,s32);
+ fn_803519D0(lbl_804E9860);
+ list=lbl_804E9850;
+ while((s32)(a=(void *)fn_80342910(lbl_804E9850,(s32)a))!=0) {
+ if(M2C_FIELD(a,u32 *,0x18)<=(u32)arg0 && (u32)arg0<M2C_FIELD(a,u32 *,0x1C)) {
+ b=NULL;
+ while((s32)(b=(void *)fn_80342910((u8 *)a+12,(s32)b))!=0) {
+ if(M2C_FIELD(b,u32 *,0x18)<=(u32)arg0 && (u32)arg0<M2C_FIELD(b,u32 *,0x1C)) {
+ c=NULL;
+ while((s32)(c=(void *)fn_80342910((u8 *)b+12,(s32)c))!=0) {
+ if(M2C_FIELD(c,u32 *,0x18)<=(u32)arg0 && (u32)arg0<M2C_FIELD(c,u32 *,0x1C)) {
+ found=fn_80341690((u8 *)c+12,(u32)arg0);
+ if((s32)found!=0) goto doneC;
+ found=c; goto doneC;
+ }
+ }
+ found=NULL;
+ doneC:
+ if((s32)found!=0) goto doneB;
+ found=b; goto doneB;
+ }
+ }
+ found=NULL;
+ doneB:
+ if((s32)found!=0) goto doneA;
+ found=a; goto doneA;
+ }
+ }
+ found=NULL;
+ doneA:
+ if((s32)found!=0) list=(u8 *)found+0xC;
+ fn_803428A0(list,(s32)arg0);
+ fn_80351AB0(lbl_804E9860);
+ *arg0=0;
+}
+
 #pragma pop
 s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80341B00(void *, void *, u32, u32, s32);
@@ -1650,9 +1768,11 @@ while(node) {
 if((u32)node<range[0]) prev=node;
 else {
 if((u32)node==range[1]) {
-void *p=M2C_FIELD(node,void **,8);
-void *n=M2C_FIELD(node,void **,12);
+void *n;
+void *p;
 block.end=(u32)node+M2C_FIELD(node,u32 *,4)+16;
+p=M2C_FIELD(node,void **,8);
+n=M2C_FIELD(node,void **,12);
 if(p) M2C_FIELD(p,void **,12)=n; else M2C_FIELD(list,void **,0)=n;
 if(n) M2C_FIELD(n,void **,8)=p; else M2C_FIELD(list,void **,4)=p;
 }
@@ -1660,10 +1780,12 @@ break;
 }
 node=M2C_FIELD(node,void **,12);
 }
-if(prev && (u32)prev+M2C_FIELD(prev,u32 *,4)+16==range[0]) {
-void *p=M2C_FIELD(prev,void **,8);
-void *n=M2C_FIELD(prev,void **,12);
+if(prev && range[0]==(u32)prev+M2C_FIELD(prev,u32 *,4)+16) {
+void *n;
+void *p;
 block.start=(u32)prev;
+p=M2C_FIELD(prev,void **,8);
+n=M2C_FIELD(prev,void **,12);
 if(p) M2C_FIELD(p,void **,12)=n; else M2C_FIELD(list,void **,0)=n;
 if(n) M2C_FIELD(n,void **,8)=p; else M2C_FIELD(list,void **,4)=p;
 prev=p;
@@ -3045,6 +3167,36 @@ s32 nandIsInitialized(void) {
     return s_libState_805706A8 == 2 ? 1 : 0;
 }
 
+#pragma global_optimizer off
+s32 nandConvertErrorCode(s32 arg0) {
+int sprintf(char*,const char*,...);
+void OSReport(const char*,...);
+s32 NANDLoggingAddMessageAsync(void (*)(s32),const char*,...);
+extern char lbl_80427720[];
+char *base=lbl_80427720;
+s32 table[82]={0,0,-102,-1,-103,-4,-114,-5,-105,-6,-116,-15,-101,-8,-108,-9,-109,-10,-107,-11,-110,-16,-106,-12,-115,-13,-104,-64,-111,-14,-117,-64,-118,-3,-119,-128,-1,-1,-2,-6,-3,-64,-4,-8,-5,-64,-6,-12,-7,-64,-8,-3,-9,-64,-10,-64,-11,-64,-12,-5,-13,-64,-14,-64,-15,-64,-16,-64,-17,-64,-18,-64,-19,-64,-20,-64,-21,-64,-22,-2,-23,-64};
+char buf[128] __attribute__((aligned(64)));
+char unknown[128] __attribute__((aligned(64)));
+s32 i=0;
+if(arg0>=0) return arg0;
+for(;i<82;i+=2) {
+if(arg0==table[i]) {
+if(arg0==-114 || arg0==-116 || arg0==-117 || arg0==-9 || arg0==-12) {
+sprintf(buf,base+0xC8,arg0);
+NANDLoggingAddMessageAsync(0,buf);
+}
+if(arg0 < -23 && arg0 > -100) {}
+return table[i+1];
+}
+}
+OSReport(base+0xDC,arg0);
+sprintf(unknown,base+0x110,arg0);
+NANDLoggingAddMessageAsync(0,unknown);
+if(arg0 < -23 && arg0 > -100) {}
+return -64;
+}
+#pragma global_optimizer reset
+
 static inline s32 nandIsRelativePath(const char *path) {
     s32 ret;
 
@@ -3816,18 +3968,18 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- char *messages = lbl_804282F0;
+ OSPanicMessages *messages = (OSPanicMessages*)lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(messages,file,line);
- OSReport(messages+0x18);
+ OSReport(messages->location,file,line);
+ OSReport(messages->heading);
  i=0;
  frame=OSGetStackPointer();
  while(frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16) {
- OSReport(messages+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
+ OSReport(messages->frame,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
  frame=M2C_FIELD(frame,void**,0);
  }
  PPCHalt();
@@ -3981,10 +4133,13 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
     fn_802BC100(0, 0, 0x280, 0x1E0);
 }
 
+#pragma push
+#pragma global_optimizer off
 s32 fn_8034F440(u32 arg0, u32 arg1) {
     extern u16 lbl_80428640[];
     extern u16 lbl_804287C0[];
-    u32 hi;
+    s32 hi;
+    s32 idx;
     u32 lo;
     BOOL valid;
 
@@ -3993,36 +4148,36 @@ s32 fn_8034F440(u32 arg0, u32 arg1) {
             return lbl_80428640[arg1 - 0x20];
         }
         if (arg1 > 0x889E && arg1 <= 0x9872) {
-            valid = FALSE;
-            hi = (arg1 >> 8) & 0xFF;
+            hi = ((arg1 >> 8) & 0xFF) - 0x88;
             lo = arg1 & 0xFF;
+            valid = FALSE;
             if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
                 valid = TRUE;
             }
-            if (valid == 0) {
+            if (!valid) {
                 return 0;
             }
-            lo -= 0x40;
-            if (lo >= 0x40) {
-                lo--;
+            idx = lo - 0x40;
+            if (idx >= 0x40) {
+                idx--;
             }
-            return (hi - 0x88) * 0xBC + lo + 0x2BE;
+            return hi * 0xBC + idx + 0x2BE;
         }
-        if (arg1 >= 0x8140 && arg1 <= 0x879D) {
-            valid = FALSE;
-            hi = (arg1 >> 8) & 0xFF;
+        if (arg1 >= 0x8140 && arg1 < 0x879E) {
+            hi = ((arg1 >> 8) & 0xFF) - 0x81;
             lo = arg1 & 0xFF;
+            valid = FALSE;
             if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
                 valid = TRUE;
             }
-            if (valid == 0) {
+            if (!valid) {
                 return 0;
             }
-            lo -= 0x40;
-            if (lo >= 0x40) {
-                lo--;
+            idx = lo - 0x40;
+            if (idx >= 0x40) {
+                idx--;
             }
-            return lbl_804287C0[(hi - 0x81) * 0xBC + lo];
+            return lbl_804287C0[hi * 0xBC + idx];
         }
     }
     if ((u16) (arg1 + 0xFFDF) <= 0xDE) {
@@ -4030,7 +4185,7 @@ s32 fn_8034F440(u32 arg0, u32 arg1) {
     }
     return 0;
 }
-
+#pragma pop
 u16 fn_8034F730(void) {
     extern M2C_UNK fn_8034FC30();
     extern u16 lbl_8056F948;
@@ -6973,6 +7128,30 @@ s32 fn_803590F0(s32 arg0) {
     return fn_80358690(arg0, 0x1F);
 }
 
+s32 fn_80359100(char *key, char *out, s32 size) {
+u32 i; u32 seed; s32 found; s32 pos; u32 n; u8 ch;
+seed=0x73B5DBFA; found=0; pos=0; n=0;
+for(i=0;i<256;i++) {
+ch=*((u8*)0x80000000+i+0x3800);
+if(ch) {
+ch^=seed;
+if(key[pos]==0 && ch=='=') { found=1; break; }
+pos=(pos+1)&-(((ch^key[pos])&0xDF)==0);
+}
+seed=(seed>>31)|(seed<<1);
+}
+if(found) {
+for(i++;i<256 && n<(u32)size;i++) {
+ch=*((u8*)0x80000000+i+0x3800);
+seed=(seed>>31)|(seed<<1);
+if(ch) { ch^=seed; if(ch=='\r'||ch=='\n') ch=0; }
+*out=ch; n++; out++;
+if(ch==0) return 1;
+}
+}
+return 0;
+}
+
 s8 fn_80359270(void) {
     typedef struct {
         s8 code;
@@ -7060,6 +7239,49 @@ void fn_80359D50(void *alarm, void *context) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
+s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBytes, void *callback, s64 delay) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void OSSetAlarm(void *, u64, void *);
+    s32 fn_80359B40(s32, void *, s32, void *, s32, void *);
+    void fn_80359D50(void *, void *);
+    SiPacket *packet;
+    s32 enabled;
+    s64 now;
+    s64 fire;
+
+    packet = &Packet_804F72E0[chan];
+    enabled = OSDisableInterrupts();
+    if (packet->chan != -1 || Si_80435820[0] == chan) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    now = __OSGetSystemTime();
+    if (delay == 0) {
+        fire = now;
+    } else {
+        fire = ((s64 *) ((u8 *) Packet_804F72E0 + 0x80))[chan] + delay;
+    }
+    if (now < fire) {
+        delay = fire - now;
+        OSSetAlarm((u8 *) Packet_804F72E0 + 0xC0 + chan * 0x30, delay, fn_80359D50);
+    } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback)) {
+        OSRestoreInterrupts(enabled);
+        return 1;
+    }
+    packet->chan = chan;
+    packet->output = output;
+    packet->outputBytes = outputBytes;
+    packet->input = input;
+    packet->inputBytes = inputBytes;
+    packet->callback = callback;
+    *(s64 *) packet->pad18 = fire;
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+#pragma pop
 M2C_UNK SISetSamplingRate(s32 msec) {
     typedef struct SiXY {
         u16 line;
