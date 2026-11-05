@@ -1,6 +1,11 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+M2C_UNK fn_803ABC60();
+M2C_UNK fn_801BFC14(s32);
+void fn_80198AD4(void *);
+s32 *fn_801C116C(void *);
+int abs(int);
 
 void fn_800B4568(void *, u32);
 void fn_800B469C(void *, u32);
