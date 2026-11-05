@@ -16006,8 +16006,9 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
         if (p != NULL) {
             cfg = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0x238);
             if (M2C_FIELD(cfg, s32 *, 0x39C) == 3) {
-                idx = M2C_FIELD(fn_801C116C(), u32 *, 0x13C);
+                p = fn_801C116C();
                 list = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x54);
+                idx = M2C_FIELD(p, u32 *, 0x13C);
                 if (list != NULL) {
                     if (M2C_FIELD(list, void **, 0x48) == NULL || idx >= M2C_FIELD(list, u32 *, 0x44)) {
                         item = NULL;
@@ -24547,8 +24548,6 @@ extern "C" void *fn_80138CF4(void *arg0, s32 arg1) {
 }
 
 extern "C" void fn_8001B480(void *, s32, s32, s32);
-#pragma peephole off
-#pragma global_optimizer off
 extern "C" void fn_80138DA8(void *arg0) {
     extern const f32 lbl_80572D58, lbl_80572D70, lbl_80572D74;
     f32 dt;
