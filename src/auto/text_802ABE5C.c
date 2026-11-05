@@ -316,15 +316,16 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
         JobList lists[3];
         VJob *current;
         u8 unk28;
+        u8 pad29[3];
         u8 unk2C[8];
         u8 unk34[8];
     } Self;
     Self *self = (Self *) arg0;
     void *sp8;
-    s32 i;
     s32 level;
-    VJob *job;
+    s32 i;
     ListNode *it;
+    VJob *job;
     ListNode *cur;
 
     level = OSDisableInterrupts();
@@ -335,17 +336,21 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
         }
     } else {
         for (i = 0; i < 3; i++) {
-            for (it = self->lists[i].head.next; it != &self->lists[i].head;) {
+            JobList *list = (JobList *) Sched_list(self, i);
+            ListNode *end = &list->head;
+
+            for (it = end->next; it != end;) {
                 cur = it;
                 it = it->next;
                 job = (VJob *) ((u8 *) cur - 4);
-                if (job == arg1) {
-                    sp8 = cur;
-                    fn_802B1890(&self->lists[i], &sp8);
-                    job->unkC = 0;
-                    job->slot2();
-                    break;
+                if (job != arg1) {
+                    continue;
                 }
+                sp8 = cur;
+                fn_802B1890(list, &sp8);
+                job->unkC = 0;
+                job->slot2();
+                break;
             }
         }
     }
@@ -856,7 +861,7 @@ void fn_802AD8E0(void *arg0,s32 arg1,volatile void *arg2){
 void fn_802AD930(void *arg0, s32 arg1) {
     M2C_UNK fn_80295380(s32, s32);
     void *fn_802AF000();
-    M2C_UNK fn_802AF530(void *, void *);
+    void fn_802AF530(void *, void *);
     void *p;
     void *q;
     s32 j;
