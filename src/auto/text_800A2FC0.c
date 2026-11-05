@@ -11900,8 +11900,8 @@ return arg0;
 void fn_800E1CC0(void *arg0) {
     extern const f32 lbl_805721C0;
     extern const f32 lbl_805721C4;
-    extern f32 lbl_805721CC;
-    extern f32 lbl_805721D0;
+    extern const f32 lbl_805721CC;
+    extern const f32 lbl_805721D0;
     f32 timer;
 
     timer = M2C_FIELD(arg0, f32 *, 0xC) - lbl_805721C4;
