@@ -18,6 +18,10 @@ typedef union {
     struct { s32 hi; s32 lo; } i;
 } Word;
 typedef struct { s32 hi; s32 lo; } Pair;
+static inline Word *SetWordValue(Word *dst, Word src) {
+    *dst = src;
+    return dst;
+}
 static inline Word CopyWordInline(Word *dst, const Word *src) {
     *dst = *src;
     return *dst;
@@ -115,44 +119,45 @@ M2C_FIELD(obj,u32 *,552)=flags;
 }
 }
 
-void fn_80206068(void *arg0, void *arg1, char *arg2) {
-void *fn_803AF448(void *);
+#pragma cplusplus on
+extern "C" void fn_80206068(void *arg0, void *arg1, char *arg2) {
+StringNode *fn_803AF448(void *);
 M2C_UNK fn_8037D0E8(void *,s32);
 void *fn_803ACD98(void *,char *,s32,s32);
 s32 strlen(const char *);
 extern const u8 lbl_803C92E8[176];
-void *p;
-void *q;
+StringNode *p;
+StringNode *q;
 void *s;
 s32 len;
 s32 value;
 void *obj;
 p=fn_803AF448(arg1);
-M2C_FIELD(p,s32 *,4)=1;
-M2C_FIELD(p,s32 *,0x10)=2;
+p->unk4=1;
+p->unk10=2;
 s=M2C_FIELD(p,void **,8);
 if(s!=NULL && --M2C_FIELD(s,s32 *,8)==0) fn_8037D0E8(s,0);
 if(arg2!=NULL && *arg2!=0) {
 len=strlen(arg2);
 if(arg2==NULL || len<=0) s=NULL;
-else s=fn_803ACD98((char *)p+8,arg2,len,0);
+else s=fn_803ACD98(&p->str,arg2,len,0);
 M2C_FIELD(p,void **,8)=s;
 } else M2C_FIELD(p,void **,8)=NULL;
 value=M2C_FIELD(arg0,s32 *,0xD4);
 q=fn_803AF448(p);
-M2C_FIELD(q,s32 *,4)=0;
-M2C_FIELD(q,s32 *,0x10)=0;
-M2C_FIELD(q,s32 *,0xC)=value;
+q->unk4=0;
+q->unk10=0;
+q->unkC=value;
 s=M2C_FIELD(q,void **,8);
 if(s!=NULL && --M2C_FIELD(s,s32 *,8)==0) fn_8037D0E8(s,0);
 M2C_FIELD(q,void **,8)=NULL;
 obj=M2C_FIELD(arg0,void **,0xB0);
 if(obj!=NULL) {
 obj=M2C_FIELD(obj,void **,0x38);
-((void (*)(void *,void *,const u8 *))M2C_FIELD(M2C_FIELD(obj,void **,0x10),void **,0x38))(obj,p,lbl_803C92E8+1);
+((ScriptObject *)obj)->v12(p,lbl_803C92E8+1);
 }
 }
-
+#pragma cplusplus reset
 void fn_802061C0(void *arg0) {
     M2C_UNK fn_80096C94(s32);
     fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xA4), void **, 0x38), s32 *, 0x1C));
@@ -198,12 +203,12 @@ void fn_8006F7E4(void *, s32);
 void *mgr;
 void *p;
 s32 id, value, delta;
-f32 old, next, step;
+f32 old, next;
 if (M2C_FIELD(arg0,u32 *,4)&8) {
 mgr=fn_80095D1C(0x105);
+next=(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
 old=M2C_FIELD(arg0,f32 *,0xA0);
-step=(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
-next=old+step;
+next=old+next;
 M2C_FIELD(arg0,f32 *,0xA0)=next;
 delta=(s32)next-(s32)old;
 if(delta>0) fn_8006F7E4((u8*)arg0+0xCC,delta);
