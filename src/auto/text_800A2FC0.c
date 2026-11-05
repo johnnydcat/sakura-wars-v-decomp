@@ -6458,6 +6458,7 @@ void fn_800BB2C4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r0 & 0xFFFFF7FF);
 }
 
+#pragma global_optimizer off
 f32 fn_800BB2F8(void *arg0, u8 arg1, f32 farg0) {
 void *fn_80363EEC(void *);
 u8 fn_803653D4(void *, u8);
@@ -6468,14 +6469,14 @@ void *temp_r3;
 temp_r3 = fn_80363EEC(arg0);
 if (!temp_r3) return lbl_80571E40;
 var_r4=0;
-if(arg1>=0x20U && arg1<=0x7EU) var_r4=1;
+if((u8)arg1>=0x20U && (u8)arg1<=0x7EU) var_r4=1;
 if(var_r4) var_r0=0;
 else {
 var_r5=1; var_r4_2=0;
-if(arg1>=0x81U && arg1<=0x9FU) var_r4_2=1;
+if((u8)arg1>=0x81U && (u8)arg1<=0x9FU) var_r4_2=1;
 if(!var_r4_2) {
 var_r4_3=0;
-if(arg1>=0xE0U) var_r4_3=1;
+if((u8)arg1>=0xE0U) var_r4_3=1;
 if(!var_r4_3) var_r5=0;
 }
 var_r0=3; if(var_r5) var_r0=1;
@@ -6489,7 +6490,7 @@ var_f0=(f32)M2C_FIELD(temp_r3,u16*,0xDE2);
 }
 return var_f1*(farg0/var_f0);
 }
-
+#pragma global_optimizer reset
 f32 fn_800BB714(void *arg0,u8 *arg1,BB714Arg arg2,s32 arg3,s32 arg4){
 extern s32 lbl_8056FE78;
 extern const f32 lbl_80571E40;
@@ -7543,6 +7544,50 @@ void *fn_800BE6E0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x684) = 0;
     M2C_FIELD(arg0, s32 *, 0x688) = 0;
     return arg0;
+}
+
+void fn_800BE8E4(void *arg0, char *arg1, char *arg2, f32 a, f32 b) {
+    struct Str { u8 pad[8]; s32 ref; };
+    void fn_8037D0E8(void *, s32);
+    struct Str *fn_803ACD98(void *, char *, s32, s32);
+    s32 strlen(s32);
+    struct Str *s;
+    s32 len;
+    if (b > a) {
+        b = a;
+    }
+    M2C_FIELD(arg0, f32 *, 0x678) = a;
+    M2C_FIELD(arg0, f32 *, 0x67C) = b;
+    s = M2C_FIELD(arg0, struct Str **, 0x68C);
+    if (s != 0 && --s->ref == 0) {
+        fn_8037D0E8(s, 0);
+    }
+    if (arg1 != 0 && *arg1 != 0) {
+        len = strlen((s32)arg1);
+        if (arg1 == 0 || len <= 0) {
+            s = 0;
+        } else {
+            s = fn_803ACD98((u8 *)arg0 + 0x68C, arg1, len, 0);
+        }
+        M2C_FIELD(arg0, struct Str **, 0x68C) = s;
+    } else {
+        M2C_FIELD(arg0, struct Str **, 0x68C) = 0;
+    }
+    s = M2C_FIELD(arg0, struct Str **, 0x690);
+    if (s != 0 && --s->ref == 0) {
+        fn_8037D0E8(s, 0);
+    }
+    if (arg2 != 0 && *arg2 != 0) {
+        len = strlen((s32)arg2);
+        if (arg2 == 0 || len <= 0) {
+            s = 0;
+        } else {
+            s = fn_803ACD98((u8 *)arg0 + 0x690, arg2, len, 0);
+        }
+        M2C_FIELD(arg0, struct Str **, 0x690) = s;
+    } else {
+        M2C_FIELD(arg0, struct Str **, 0x690) = 0;
+    }
 }
 
 #pragma cplusplus on
@@ -12238,7 +12283,7 @@ extern "C" void *fn_800D5500(void *arg0, s32 arg1) {
         if (p != NULL) { delete (VDeleteC4224 *) p; M2C_FIELD(arg0, void **, 0x9C) = NULL; }
         p = M2C_FIELD(arg0, VDeleteC4224 **, 0xA0);
         if (p != NULL) { delete (VDeleteC4224 *) p; M2C_FIELD(arg0, void **, 0xA0) = NULL; }
-        if (lbl_8056FEB0 == (s32) arg0) {
+        if ((u32) lbl_8056FEB0 == (u32) arg0) {
             lbl_8056FEB0 = 0;
         }
         if (arg0 != NULL) {
