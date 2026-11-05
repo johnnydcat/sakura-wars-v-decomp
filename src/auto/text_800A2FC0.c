@@ -2522,7 +2522,7 @@ s32 fn_800AF6DC(void *arg0, s32 *arg1, s32 *arg2) {
 }
 
 void fn_800AF8A8(void *arg0) {
-    M2C_UNK fn_800AF908(void *);
+    void fn_800AF908(void *);
     M2C_UNK fn_800AF9D4(void *);
     M2C_UNK fn_800AFAA0(void *);
     M2C_UNK fn_800AFB6C(void *);
