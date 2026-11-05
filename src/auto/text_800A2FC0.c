@@ -14621,6 +14621,64 @@ default: return;
 }
 }
 }
+
+#pragma cplusplus off
+void fn_800E2080(void *arg0) {
+M2C_UNK fn_800E11BC(M2C_UNK *,s32,M2C_UNK);
+M2C_UNK fn_800E12F4();
+M2C_UNK fn_80315350(M2C_UNK *,M2C_UNK);
+M2C_UNK fn_803139F0(M2C_UNK,M2C_UNK,M2C_UNK);
+extern s32 lbl_803EDC80[];
+M2C_UNK tex[8];
+u8 alpha;
+if(M2C_FIELD(arg0,s32 *,0x24) && M2C_FIELD(arg0,s32 *,4)>=0) {
+fn_800E11BC(tex,lbl_803EDC80[M2C_FIELD(arg0,s32 *,0x28)*3+2],0);
+fn_800E12F4();
+fn_80315350(tex,0);
+fn_803139F0(0x80,0,4);
+*(volatile s16 *)0xCC008000=416;
+*(volatile s16 *)0xCC008000=393;
+*(volatile s16 *)0xCC008000=0;
+alpha=M2C_FIELD(arg0,u8 *,0x2C);
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=alpha;
+*(volatile s16 *)0xCC008000=0;
+*(volatile s16 *)0xCC008000=0;
+*(volatile s16 *)0xCC008000=576;
+*(volatile s16 *)0xCC008000=393;
+*(volatile s16 *)0xCC008000=0;
+alpha=M2C_FIELD(arg0,u8 *,0x2C);
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=alpha;
+*(volatile s16 *)0xCC008000=640;
+*(volatile s16 *)0xCC008000=0;
+*(volatile s16 *)0xCC008000=576;
+*(volatile s16 *)0xCC008000=425;
+*(volatile s16 *)0xCC008000=0;
+alpha=M2C_FIELD(arg0,u8 *,0x2C);
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=alpha;
+*(volatile s16 *)0xCC008000=640;
+*(volatile s16 *)0xCC008000=480;
+*(volatile s16 *)0xCC008000=416;
+*(volatile s16 *)0xCC008000=425;
+*(volatile s16 *)0xCC008000=0;
+alpha=M2C_FIELD(arg0,u8 *,0x2C);
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=255;
+*(volatile u8 *)0xCC008000=alpha;
+*(volatile s16 *)0xCC008000=0;
+*(volatile s16 *)0xCC008000=480;
+}
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_800E21C8(void *arg0) {
