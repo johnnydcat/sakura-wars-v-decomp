@@ -15256,9 +15256,9 @@ M2C_FIELD(arg0,VSwitch**,0x58)->v05(0x29);
 extern "C" s32 fn_800DF2B0(void *arg0) {
 #pragma dont_inline on
 void *p, *parent;
-VChild *old=M2C_FIELD(arg0,VChild**,0x60);
+VSlot10Arg *old=M2C_FIELD(arg0,VSlot10Arg**,0x60);
 if(old) {
-if(old) old->v01(1);
+if(old) old->v00(1);
 M2C_FIELD(arg0,void**,0x60)=0;
 }
 p=fn_8000D760(0x40);
