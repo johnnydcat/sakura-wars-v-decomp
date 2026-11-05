@@ -6840,6 +6840,7 @@ s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3) {
     u32 strlen(s8 *);
     s32 fn_8021C64C(void *, s8 *, s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    struct Ent { u8 *p; s8 name[12]; };
     u8 *base = (u8 *)lbl_80454E30;
     void (*cb)(s32, const u8 *, s32);
     s32 (*fn)(s32 *, s32, s32, s32);
@@ -6865,7 +6866,7 @@ s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3) {
         return -1;
     }
     len = strlen((s8 *)name); entry = base + 0x150; i = 0;
-    for (;;) { if (fn_8021C64C(name, (s8 *)entry + 4, len) == 0) { found = *(u8 **)((u32)(i * 16) + (base + 0x150)); break; } i++; entry += 16; if (i >= 32) { found = 0; break; } }
+    for (;;) { if (fn_8021C64C(name, (s8 *)entry + 4, len) == 0) { found = ((struct Ent *)(base + 0x150))[i].p; break; } i++; entry += 16; if (i >= 32) { found = 0; break; } }
     if (found == 0) {
         cb = M2C_FIELD(base, void (**)(s32, const u8 *, s32), 0);
         if (cb) cb(M2C_FIELD(base, s32 *, 4), lbl_803CC7D0 + 0x9E5, 0);
@@ -7162,11 +7163,12 @@ s32 fn_8023F454(void *arg0) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-void fn_8023F7E4(void *arg0) {
+void fn_8023F7E4(void *object) {
 extern u8 lbl_804552B8[], lbl_803CD380[];
 u32 OSGetTick(void);
 void fn_803087A0(void);
 s32 fn_80308C10(void *);
+void *arg0=object;
 u32 start;
 u8 *p=lbl_804552B8;
 u8 *msg, *sub;
@@ -15297,21 +15299,21 @@ s32 fn_802584D4(void *arg0, void *arg1) {
 #pragma global_optimizer off
 s32 fn_80258B68(void *arg0, void **arg1) {
  
- BufRange out; s32 bits; u32 word,next,value; u32 *p; u32 addr;
+ BufRange out; u32 value; u32 *p; u32 word; s32 bits; u32 next; u32 first; u32 *aligned; u32 addr;
  M2C_FIELD(arg0,s32*,0xD58)=2;
  M2C_FIELD(arg0,s32*,0xB8C)++;
  M2C_FIELD(arg0,s32*,0xD9C)=0; M2C_FIELD(arg0,s32*,0xDA0)=0; M2C_FIELD(arg0,s32*,0xBC4)=0;
  M2C_FIELD(*arg1,void (**)(void*,s32,s32,void*),0x18)(arg1,1,0x7FFFFFFF,(u8*)arg0+0xD2C);
- addr=M2C_FIELD(arg0,u32*,0xD2C); p=(u32*)(addr&~3);
- word=p[1]; bits=(addr-(u32)p)*8;
- if(bits!=0) word<<=bits;
- next=p[2]; p+=3;
+ addr=M2C_FIELD(arg0,u32*,0xD2C); aligned=(u32*)(addr&~3);
+ first=aligned[1]; bits=(addr-(u32)aligned)*8;
+ if(bits!=0) first<<=bits;
+ next=aligned[2]; p=aligned+3;
  if(bits>=7) {
  bits-=7;
- if(bits!=0) { value=(word|(next>>(25-bits)))>>7; word=next<<bits; }
- else {value=word>>7; word=next;}
+ if(bits!=0) { value=(first|(next>>(25-bits)))>>7; word=next<<bits; }
+ else {value=first>>7; word=next;}
  next=*p++;
- } else {value=word>>7; word<<=25; bits+=25;}
+ } else {value=first>>7; word=first<<25; bits+=25;}
  M2C_FIELD(arg0,u32*,0xB88)=value&63; value>>=6;
  M2C_FIELD(arg0,u32*,0xB84)=value&63; value>>=7;
  M2C_FIELD(arg0,u32*,0xB80)=value&63; value>>=6;
@@ -17340,17 +17342,16 @@ static inline s32 CheckCfg_80270088(s32 *cfg) {
     if (cfg[1] == 0) {
         return -1;
     }
-    if (cfg[0] != 0) {
-        return 0;
-    }
-    if (cfg[2] == 0) {
-        return -1;
-    }
-    if (cfg[3] <= 0) {
-        return -1;
-    }
-    if (cfg[5] > 0) {
-        return -1;
+    if (cfg[0] == 0) {
+        if (cfg[2] == 0) {
+            return -1;
+        }
+        if (cfg[3] <= 0) {
+            return -1;
+        }
+        if (cfg[5] > 0) {
+            return -1;
+        }
     }
     return 0;
 }
