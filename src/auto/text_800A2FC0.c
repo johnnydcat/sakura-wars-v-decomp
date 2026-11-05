@@ -10541,6 +10541,8 @@ void fn_800D2C44(void *arg0) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma global_optimizer off
 extern "C" void fn_800D2D08(void *ptr) {
 u32 i,j; void *arg0=ptr;
 M2C_FIELD(arg0,u32*,0x54)=0;
@@ -10567,6 +10569,7 @@ M2C_FIELD((u8*)arg0+i*4,DelObj4**,0x450)=0;
 }
 }
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
