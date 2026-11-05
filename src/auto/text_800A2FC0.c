@@ -2670,6 +2670,31 @@ extern "C" M2C_UNK fn_800AFAA0(void *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 0x34) = 0;
 }
+
+extern "C" void fn_800AFB6C(void *arg0) {
+    M2C_UNK fn_8000D82C(s32);
+    u32 i;
+
+    if (M2C_FIELD(arg0, s32 *, 0x48) != 0) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x44); i++) {
+            if (M2C_FIELD(arg0, VTask ***, 0x48)[i] != NULL) {
+                M2C_FIELD(arg0, VTask ***, 0x48)[i]->v03();
+            }
+        }
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x48));
+        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x4C));
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x50) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x50));
+        M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    }
+    M2C_FIELD(arg0, u32 *, 0x44) = 0;
+}
+
 #pragma cplusplus reset
 #pragma cplusplus reset
 
@@ -8272,8 +8297,8 @@ typedef struct Obj800D1D80 {
 #pragma use_lmw_stmw on
 M2C_UNK fn_800D1D80(void *arg0, f32 arg1) {
     M2C_UNK fn_8001A7F8(s32, f32);
-    Obj800D1D80 *p = arg0;
     u32 i, j;
+    Obj800D1D80 *p = arg0;
 
     for (i = 0; i < 8; i++) {
         if (p->a[i]) {
@@ -12204,6 +12229,29 @@ s32 fn_800ED5C4(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4, u32 ar
         fn_800ED274(arg0, arg1, sp8, arg5 >> remaining);
     }
     return 1;
+}
+
+s32 fn_800ED670(s32 arg0, s32 arg1, void *arg2) {
+    s32 fn_800ED0C0();
+    s32 sum;
+    s32 mask;
+    s32 sp8[3];
+
+    sum = 0;
+    sp8[0] = 0;
+    sp8[1] = 7;
+    sp8[2] = M2C_FIELD(arg2, s32 *, 8);
+    while ((u32)sp8[0] < (u32)arg1) {
+        sum += fn_800ED1C8((u8 *)arg0, arg1, (u32 *)sp8);
+        sp8[1] -= sp8[2];
+        if (sp8[1] < 0) {
+            sp8[1] += 8;
+            sp8[0]++;
+        }
+    }
+    mask = fn_800ED0C0(M2C_FIELD(arg2, s32 *, 8));
+    sum = (sum & mask) + ((u32)sum >> M2C_FIELD(arg2, s32 *, 8));
+    return (sum & mask) + ((u32)sum >> M2C_FIELD(arg2, s32 *, 8));
 }
 
 M2C_UNK fn_800ED740(s32 arg0, M2C_UNK arg1, void *arg2) {
