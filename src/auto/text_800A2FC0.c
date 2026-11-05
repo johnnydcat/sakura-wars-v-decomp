@@ -11286,13 +11286,12 @@ extern "C" void fn_800C93A0(void *arg0) {
     s32 value;
 
     if (M2C_FIELD(arg0, s32 *, 0x58) == 0) {
-        value = 1;
-        M2C_FIELD(arg0, s32 *, 0x58) = value;
+        M2C_FIELD(arg0, s32 *, 0x58) = 1;
         fn_8000CD34(4, 0, 0);
         fn_800C9264(arg0, &mode, 0);
         switch (mode) {
         case 0: M2C_FIELD(arg0, s32 *, 0x64) = 0; break;
-        case 1: M2C_FIELD(arg0, s32 *, 0x64) = value; break;
+        case 1: M2C_FIELD(arg0, s32 *, 0x64) = 1; break;
         case 2: M2C_FIELD(arg0, s32 *, 0x64) = 0xA; break;
         case 3: M2C_FIELD(arg0, s32 *, 0x64) = 0xB; break;
         case 4: M2C_FIELD(arg0, s32 *, 0x64) = 0x1E; break;
