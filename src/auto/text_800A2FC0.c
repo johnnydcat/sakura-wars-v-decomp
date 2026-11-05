@@ -22930,6 +22930,7 @@ p=fn_800BE5A4(p);
 return 1;
 }
 
+#pragma global_optimizer reset
 void *fn_800ED068(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
