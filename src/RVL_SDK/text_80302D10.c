@@ -841,8 +841,7 @@ void fn_80306B20(void) {
     fn_8030BF10(0x20000, fn_80306BF0);
 }
 
-#pragma push
-#pragma auto_inline off
+#pragma global_optimizer off
 void fn_80306FB0(u32 intType) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -874,7 +873,7 @@ void fn_80306FB0(u32 intType) {
         DVDLowRequestError((void (*)(void))fn_80304D30);
     }
 }
-#pragma pop
+#pragma global_optimizer reset
 void fn_80307220(void) {
     M2C_UNK fn_8030C400(void (*)(void));
     void fn_80307090(void);
@@ -2819,14 +2818,13 @@ u32 fn_803140F0(f32 farg0) {
     extern void *__GXData;
     extern f32 lbl_80575418;
     u32 fn_802158B4(f32);
-    void *gx;
+    void *gx = __GXData;
     u32 scale;
     u32 reg;
     u32 height;
     u32 lines;
 
     scale = (u32) (lbl_80575418 / farg0) & 0x1FF;
-    gx = __GXData;
     reg = 0;
     reg = __rlwimi(reg, scale, 0, 23, 31);
     reg = __rlwimi(reg, 0x4E, 24, 0, 7);
@@ -3000,6 +2998,50 @@ void fn_80314860(void *arg0, u32 arg1) {
 void fn_803148E0(s32 arg0, u32 *arg1)
 {
     extern void *__GXData;
+    union { u32 w; struct { u32 hi : 24; u32 lo : 8; } b; } val;
+    union { u32 w; struct { u32 hi : 24; u32 lo : 8; } b; } *src = (void *)arg1;
+    s32 idx;
+    void *gx;
+
+    switch (arg0) {
+    case 0:
+        idx = 0;
+        val.w = M2C_FIELD(__GXData, u32 *, 0xA8);
+        val.b.hi = src->b.hi;
+        break;
+    case 1:
+        idx = 1;
+        val.w = M2C_FIELD(__GXData, u32 *, 0xAC);
+        val.b.hi = src->b.hi;
+        break;
+    case 2:
+        idx = 0;
+        val.w = M2C_FIELD(__GXData, u32 *, 0xA8);
+        val.b.lo = ((u8 *)arg1)[3];
+        break;
+    case 3:
+        idx = 1;
+        val.w = M2C_FIELD(__GXData, u32 *, 0xAC);
+        val.b.lo = ((u8 *)arg1)[3];
+        break;
+    case 4:
+        val.w = *arg1;
+        idx = 0;
+        break;
+    case 5:
+        val.w = *arg1;
+        idx = 1;
+        break;
+    default:
+        return;
+    }
+    gx = __GXData;
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 0x100 << idx;
+    M2C_FIELD((u8 *)gx + idx * 4, u32 *, 0xA8) = val.w;
+}
+
+void fn_803149C0(s32 arg0, u32 *arg1) {
+    extern void *__GXData;
     u32 val;
     s32 idx;
     void *gx;
@@ -3007,23 +3049,19 @@ void fn_803148E0(s32 arg0, u32 *arg1)
     switch (arg0) {
     case 0:
         idx = 0;
-        val = M2C_FIELD(__GXData, u32 *, 0xA8);
-        val = (*arg1 & 0xFFFFFF00) | (val & ~0xFFFFFF00);
+        val = __rlwimi(M2C_FIELD(__GXData, u32 *, 0xB0), *arg1, 0, 0, 23);
         break;
     case 1:
         idx = 1;
-        val = M2C_FIELD(__GXData, u32 *, 0xAC);
-        val = (*arg1 & 0xFFFFFF00) | (val & ~0xFFFFFF00);
+        val = __rlwimi(M2C_FIELD(__GXData, u32 *, 0xB4), *arg1, 0, 0, 23);
         break;
     case 2:
         idx = 0;
-        val = M2C_FIELD(__GXData, u32 *, 0xA8);
-        val = ((u8 *)arg1)[3] | (val & ~0xFF);
+        val = __rlwimi(M2C_FIELD(__GXData, u32 *, 0xB0), ((u8 *)arg1)[3], 0, 24, 31);
         break;
     case 3:
         idx = 1;
-        val = M2C_FIELD(__GXData, u32 *, 0xAC);
-        val = ((u8 *)arg1)[3] | (val & ~0xFF);
+        val = __rlwimi(M2C_FIELD(__GXData, u32 *, 0xB4), ((u8 *)arg1)[3], 0, 24, 31);
         break;
     case 4:
         val = *arg1;
@@ -3037,8 +3075,8 @@ void fn_803148E0(s32 arg0, u32 *arg1)
         return;
     }
     gx = __GXData;
-    M2C_FIELD(gx, u32 *, 0x5FC) |= 0x100 << idx;
-    M2C_FIELD((u8 *)gx + idx * 4, u32 *, 0xA8) = val;
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 0x400 << idx;
+    M2C_FIELD((u8 *)gx + idx * 4, u32 *, 0xB0) = val;
 }
 
 M2C_UNK fn_80314AA0(M2C_UNK arg0) {
