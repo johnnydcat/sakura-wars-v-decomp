@@ -9257,19 +9257,18 @@ void fn_8010BBF4(void *arg0,s32 arg1) {
  M2C_UNK fn_801B4074(s32,s32,s32,s32);
  M2C_UNK fn_801C8D28(void*);
  M2C_UNK fn_8039E270(void*,void*);
- void *actor;
- void *node;
+  void *node;
  void *p;
  void *q;
  u32 index;
  s32 id;
  if((u32)(arg1-0x2C)<=2) {
  fn_801B3A84(M2C_FIELD(arg0,s32*,0x4C),100000);
- actor=M2C_FIELD(arg0,void**,0x4C);
- if(M2C_FIELD(actor,void**,0x21C)==0) id=0;
+ node=M2C_FIELD(arg0,void**,0x4C);
+ if(M2C_FIELD(node,void**,0x21C)==0) id=0;
  else {
- index=fn_801B2D10(actor,0x43);
- p=M2C_FIELD(actor,void**,0x21C);
+ index=fn_801B2D10(node,0x43);
+ p=M2C_FIELD(node,void**,0x21C);
  if(index>=M2C_FIELD(M2C_FIELD(p,void**,0x18),u32*,8)) q=0;
  else q=(u8*)M2C_FIELD(p,void**,0x1C)+index*12;
  if(q) {if(M2C_FIELD(q,u8*,9)==0) id=0; else id=M2C_FIELD(q,s32*,4);}else id=0;
@@ -9277,9 +9276,9 @@ void fn_8010BBF4(void *arg0,s32 arg1) {
  node=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),id,100000,1);
  if(node) {
  fn_801B4074(M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(node,s32*,0xEC),M2C_FIELD(arg0,s32*,0x60)*10+300,1);
- actor=M2C_FIELD(arg0,void**,0x4C);
- fn_801C8D28(actor);
- fn_8039E270((u8*)node+0x114,(u8*)actor+0x150);
+ arg0=M2C_FIELD(arg0,void**,0x4C);
+ fn_801C8D28(arg0);
+ fn_8039E270((u8*)node+0x114,(u8*)arg0+0x150);
  M2C_FIELD(node,u32*,0xE8)|=2;
  }
  }
@@ -10745,9 +10744,13 @@ void *fn_801100C0(void *arg0) {
     UnkVec4_1045 tmp;
     s32 manager;
     void *p;
-    fn_803A11D0(&tmp.x, (f32 *)((u8 *)M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C)+0xBC), (s32)(lbl_803BCCB0 + M2C_FIELD(arg0,s32 *,0x6C)*5+1));
+    void *owner;
+    owner = M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C);
+    fn_803A11D0(&tmp.x, (f32 *)((u8 *)owner+0xBC), (s32)(lbl_803BCCB0 + M2C_FIELD(arg0,s32 *,0x6C)*5+1));
     vec = tmp;
-    rot[2] = rot[1] = rot[0] = 0;
+    rot[2] = 0;
+    rot[1] = 0;
+    rot[0] = 0;
     if (lbl_8056FF88 != 0) manager = M2C_FIELD(lbl_8056FF88,s32 *,0x88);
     else manager = 0;
     p = fn_801C39F0(manager,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x90),0,1,&vec,rot,-1);
