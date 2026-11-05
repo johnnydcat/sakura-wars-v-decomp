@@ -164,7 +164,10 @@ extern "C" M2C_UNK fn_80351AB0(s32);
 struct StreamLock {
  s32 mutex;
  StreamLock(s32 p):mutex(p) { fn_803519D0(p); }
- ~StreamLock() { if(this) fn_80351AB0(mutex); }
+ ~StreamLock();
+};
+inline StreamLock::~StreamLock() { if(this) fn_80351AB0(mutex); }
+struct StreamLockEnd {
 };
 #pragma global_optimizer reset
 struct VStream {
@@ -1990,10 +1993,11 @@ extern "C" void *memcpy(void *, const void *, u32);
 extern "C" s32 fn_802A9CC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6) {
  u16 samples[16];
  
- s32 i,j,n,offset;
+ s32 offset,n,j,i;
  u32 bytes;
  void *dst;
- SoundTyped *typed=SoundTypeCast(&lbl_805701F8,(SoundTyped*)arg1);
+ const SoundTypeNode *type=&lbl_805701F8;
+ SoundTyped *typed=SoundTypeCast((SoundTyped*)arg1,type);
  if(typed) M2C_FIELD(typed,s32*,0x68)=1;
  StreamLock lock((s32)lbl_804A6520);
  DCInvalidateRange(lbl_804A2520,0x4000);
