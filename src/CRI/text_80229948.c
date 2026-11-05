@@ -3082,8 +3082,8 @@ void fn_80233404(void) {
 void *fn_80233418(void) {
     M2C_UNK fn_802378A4(s32, s32, s32, s32);
     extern u8 lbl_804536C8[];
-    u8 *result;
     s32 count;
+    u8 *result;
     u8 *p;
     s32 i, j;
 
