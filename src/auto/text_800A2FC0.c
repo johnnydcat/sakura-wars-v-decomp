@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+void *fn_800C7C00(void *, u32);
 extern const f32 lbl_80572010, lbl_80572014, lbl_80572018;
 extern s32 lbl_803ECECC[3];
 #pragma cplusplus on
@@ -17054,7 +17055,7 @@ void fn_800DB414(void*);
 M2C_UNK fn_800160A8(s32);
 void fn_8001595C();
 void *p;
-f32 t;
+f32 t, elapsed, duration;
 u32 next;
 switch(((StateDAAB4*)arg0)->state){
 case 0:
@@ -17086,8 +17087,10 @@ case 10:
 ((VMotion*)M2C_FIELD(arg0,void**,0x60))->v03(0x33,1);
 #pragma cplusplus reset
 next=((StateDAAB4*)arg0)->state+1;
-((StateDAAB4*)arg0)->duration=lbl_805720B8;
-((StateDAAB4*)arg0)->elapsed=lbl_805720BC;
+duration=lbl_805720B8;
+elapsed=lbl_805720BC;
+((StateDAAB4*)arg0)->duration=duration;
+((StateDAAB4*)arg0)->elapsed=elapsed;
 ((StateDAAB4*)arg0)->state=next;
 break;
 case 11:
@@ -17829,6 +17832,60 @@ void fn_800DD110(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         break;
     }
+}
+
+void fn_800DDBB4(void *arg0) {
+ M2C_UNK fn_800086F8(void); M2C_UNK fn_800160A8(s32); M2C_UNK fn_800DE768(void*);
+ s32 fn_80008B0C(void); M2C_UNK fn_80008BB0(void);
+ extern const f32 lbl_80572130,lbl_80572134,lbl_80572138,lbl_8057213C;
+ switch(M2C_FIELD(arg0,u32 *,0x4C)) {
+ case 0:
+ fn_800D8848(1); fn_800086F8(); fn_800D9CB4(0); fn_800160A8(0x3F2);
+ if(fn_80008B0C()) M2C_FIELD(arg0,s32 *,0x4C)=10;
+ else M2C_FIELD(arg0,s32 *,0x4C)=40;
+ break;
+ case 10:
+ fn_800C9F20(M2C_FIELD(arg0,void **,0x74),0,10);
+ M2C_FIELD(arg0,s32 *,0x4C)++;break;
+ case 11:
+ if(fn_800C9FA4(M2C_FIELD(arg0,void **,0x74))) {
+ if(fn_800C9FA4(M2C_FIELD(arg0,void **,0x74))==1) M2C_FIELD(arg0,s32 *,0x4C)=20;
+ else M2C_FIELD(arg0,s32 *,0x4C)=30;
+ } break;
+ case 20:
+ fn_80008BB0();
+ fn_800C9F20(M2C_FIELD(arg0,void **,0x74),0,11);
+ M2C_FIELD(arg0,s32 *,0x4C)++;break;
+ case 21:
+ if(fn_800C9FA4(M2C_FIELD(arg0,void **,0x74))) {
+ fn_800C9F70(M2C_FIELD(arg0,s32 *,0x74));
+ M2C_FIELD(arg0,s32 *,0x4C)++;
+ } break;
+ case 22:
+ if(!(M2C_FIELD(M2C_FIELD(arg0,void **,0x74),u32 *,4)&0x80000000)) M2C_FIELD(arg0,s32 *,0x4C)=40;
+ break;
+ case 30:
+ fn_800C9F20(M2C_FIELD(arg0,void **,0x74),0,12);
+ M2C_FIELD(arg0,s32 *,0x4C)++;break;
+ case 31:
+ if(fn_800C9FA4(M2C_FIELD(arg0,void **,0x74))) {
+ fn_800C9F70(M2C_FIELD(arg0,s32 *,0x74));
+ M2C_FIELD(arg0,s32 *,0x4C)++;
+ } break;
+ case 32:
+ if(!(M2C_FIELD(M2C_FIELD(arg0,void **,0x74),u32 *,4)&0x80000000)) M2C_FIELD(arg0,s32 *,0x4C)=40;
+ break;
+ case 40:
+ fn_80011F34(M2C_FIELD(arg0,s32 *,0x50),lbl_80572130,lbl_80572134);
+ MotionCall03(M2C_FIELD(arg0,void **,0x58),50,1);
+ M2C_FIELD(arg0,f32 *,0x44)=lbl_80572138;
+ fn_800DE768(arg0);
+ M2C_FIELD(arg0,s32 *,0x4C)++;break;
+ case 41:
+ fn_800DF138(arg0);M2C_FIELD(arg0,f32 *,0x44)=lbl_8057213C;
+ M2C_FIELD(arg0,s32 *,0x4C)++;break;
+ case 42:M2C_FIELD(arg0,u32 *,4)&=0x7FFFFFFF;break;
+ }
 }
 
 #pragma cplusplus on
