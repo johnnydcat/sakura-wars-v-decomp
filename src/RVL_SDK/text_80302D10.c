@@ -2136,7 +2136,6 @@ s32 fn_8030D710(s32 chan, s32 *buf, s32 len, s32 type)
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
 s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     extern u8 Ecb_804E6320[];
     s32 OSDisableInterrupts();
@@ -2238,8 +2237,7 @@ s32 EXIDeselect(s32 arg0) {
         return 0;
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) &= ~4;
-    regs = (u8 *)0xCD000000;
-    regs += arg0 * 0x14;
+    regs = (u8 *)((u32)(arg0 * 0x14) + 0xCD000000U);
     reg = M2C_FIELD(regs, volatile u32 *, 0x6800);
     M2C_FIELD(regs, volatile u32 *, 0x6800) = reg & 0x405;
     if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
