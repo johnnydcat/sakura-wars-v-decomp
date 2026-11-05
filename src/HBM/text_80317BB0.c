@@ -2579,7 +2579,8 @@ void fn_8031D050(void *arg0) {
     for (j = 0; j < 10; j++) {
         if (j < M2C_FIELD(arg0, s32 *, 0x84)) {
             for (k = 0; k < 74; k++) {
-                if (j + 0x15 == ((const s32 *)(pool + 26))[k * 2] && ((const s32 *)(pool + 26))[k * 2 + 1] == 10) goto found1;
+                if (j + 0x15 != ((const s32 *)(pool + 26))[k * 2] || ((const s32 *)(pool + 26))[k * 2 + 1] != 10) continue;
+                goto found1;
             }
             k = -1;
 found1:
@@ -2588,7 +2589,8 @@ found1:
             M2C_FIELD(p, s32 *, 0x14) = 1;
         } else {
             for (k = 0; k < 74; k++) {
-                if (j + 0x15 == ((const s32 *)(pool + 26))[k * 2] && ((const s32 *)(pool + 26))[k * 2 + 1] == 9) goto found2;
+                if (j + 0x15 != ((const s32 *)(pool + 26))[k * 2] || ((const s32 *)(pool + 26))[k * 2 + 1] != 9) continue;
+                goto found2;
             }
             k = -1;
 found2:
@@ -2853,6 +2855,7 @@ extern "C" void fn_8034B4F0(void *, s32);
 extern "C" void OSSetAlarm(void *, s64, void (*)(void *, void *));
 #pragma push
 #pragma sdata2_threshold 0
+#pragma opt_common_subs off
 extern "C" void fn_80323E10(void *arg0) {
     extern const f64 lbl_803D83B8;
     void (*cb)(s32, s32);
@@ -3187,29 +3190,34 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
     u8 color;
-    f32 frame, bias;
-    s32 i,j;
-    u32 *offsets,*tracks;
-    u8 *resource,*animation,*group,*track;
+    f32 bias, frame;
+    u8 *resource;
+    u8 *track;
+    s32 j;
+    s32 i;
+    u32 *tracks;
+    u32 *offsets;
+    u8 *group;
+    u8 *animation;
     u16 visible;
     resource=M2C_FIELD(arg0,u8**,0xC);
     bias=lbl_803D8424;
     animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
     offsets=(u32*)(animation+0x18);
-    for(i=0;i<animation[0x14];i++,offsets++) {
+    for(i=0;i<animation[0x14];offsets++,i++) {
         group=animation+*offsets;
         tracks=(u32*)(group+8);
         switch(*(u32*)group) {
         case 0x524C5041:
             frame=M2C_FIELD(arg0,f32*,0x10);
-            for(j=0;j<group[4];j++,tracks++) {
+            for(j=0;j<group[4];tracks++,j++) {
                 track=group+*tracks;
-                M2C_FIELD(arg2,f32*,0x2C+track[1]*4)=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
+                M2C_FIELD((u8*)arg2+track[1]*4,f32*,0x2C)=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
             }
             break;
         case 0x524C5649:
             frame=M2C_FIELD(arg0,f32*,0x10);
-            for(j=0;j<group[4];j++,tracks++) {
+            for(j=0;j<group[4];tracks++,j++) {
                 track=group+*tracks;
                 visible=fn_80324050((FKey*)(track+M2C_FIELD(track,u32*,8)),M2C_FIELD(track,u16*,4),frame);
                 ((HBMPaneVisibility*)((u8*)arg2+0xCF))->visible=visible!=0;
@@ -3219,7 +3227,7 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
             frame=M2C_FIELD(arg0,f32*,0x10);
             j=0;
             if(group[4]>0) {
-                for(;j<group[4];j++,tracks++) {
+                for(;j<group[4];tracks++,j++) {
                     track=group+*tracks;
                     color=(u8)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame)+bias);
                     SetHBMPaneColor(arg2,track[1],color);
