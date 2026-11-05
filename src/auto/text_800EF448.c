@@ -4180,6 +4180,36 @@ void *fn_800FA468(void *arg0) {
     return arg0;
 }
 
+void fn_800FA4C0(void *arg0) {
+ M2C_UNK fn_80192DD4(void *);
+ M2C_UNK fn_801B1148(s32,s32,s32,s32);
+ void *fn_801B3700(void *,s32,s32,s32);
+ M2C_UNK fn_801B3040(void *,s32,s32);
+ M2C_UNK fn_801B3630(void *,void *);
+ M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
+ extern M2C_UNK fn_80193834();
+ extern const f32 lbl_80572450;
+ void *temp_r5; void *var_r4; s32 var_r4_2; void *temp_r30;
+ fn_80192DD4(arg0);
+ if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x1B4)==5)
+ fn_801B1148(M2C_FIELD(arg0,s32*,0x4C),9,0,-1);
+ if(M2C_FIELD(arg0,s32 *,0x74)==0 && (M2C_FIELD(arg0,s32*,4)&1)) {
+ temp_r5=M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x21C);
+ if(M2C_FIELD(M2C_FIELD(temp_r5,void **,0x18),u32 *,8)<=4U) var_r4=NULL;
+ else var_r4=(u8 *)M2C_FIELD(temp_r5,void **,0x1C)+0x30;
+ if(var_r4) {
+ if(M2C_FIELD(var_r4,u8 *,9)==0) var_r4_2=0;
+ else var_r4_2=M2C_FIELD(var_r4,s32 *,4);
+ } else var_r4_2=0;
+ temp_r30=fn_801B3700(M2C_FIELD(arg0,void **,0x4C),var_r4_2,4,1);
+ fn_801B3040(temp_r30,M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C),s32 *,0x90),-1);
+ fn_801B3630(temp_r30,&fn_80193834);
+ M2C_FIELD(temp_r30,s32 *,0xE8)|=1;
+ fn_801A1818(0x20,0,1,-1,lbl_80572450);
+ M2C_FIELD(arg0,s32 *,0x74)+=1;
+ }
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_800F92E0();
 extern "C" s32 fn_800F95D4();
@@ -10664,6 +10694,42 @@ void fn_8010FE14(void *arg0) {
 
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2C24);
     fn_80194C34(arg0);
+}
+
+s32 fn_801101E0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8019F2E8(s32, s32, M2C_UNK, s32);
+    s32 fn_801C8110(void *, s32);
+    s32 fn_801CC084(s32);
+    extern s32 lbl_8056FFBC;
+    void **p;
+    s32 found;
+    u32 i;
+    u32 count;
+    void *obj;
+
+    switch (arg1) {
+    case 9:
+        if (((s32 (*)(void *, s32, s32)) fn_8019F2E8)((u8 *) lbl_8056FFBC + 0x64, 0x271A, 0) != 0) {
+            return 0;
+        }
+        break;
+    case 10:
+        if (((s32 (*)(void *, s32, s32)) fn_8019F2E8)((u8 *) lbl_8056FFBC + 0x64, 0x271A, 0) == 0) {
+            return 0;
+        }
+        found = 0;
+        count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
+        p = (void **) ((u8 *) lbl_8056FFBC + 0x228);
+        for (i = 0; i < count; i++) {
+            obj = p[i];
+            if (M2C_FIELD(obj, u32 *, 0x454) == 1 && fn_801CC084(M2C_FIELD(obj, s32 *, 0x94)) == 0) {
+                found = 1;
+                break;
+            }
+        }
+        return found != 0;
+    }
+    return fn_801C8110((void *) arg0, arg1);
 }
 
 #pragma cplusplus on
