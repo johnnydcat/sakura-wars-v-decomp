@@ -935,6 +935,29 @@ void fn_802C2CF0(s32 arg0) {
     fn_802C34A0(arg0, 0, fn_802C2CC0);
 }
 
+s32 fn_802C2DB0(s32 chan, s32 *type) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts();
+    extern void *lbl_804A6CD0[];
+    u8 *p = lbl_804A6CD0[chan];
+    s32 ret;
+    M2C_UNK level = OSDisableInterrupts();
+
+    if (type != NULL) {
+        *type = p[0x8C1];
+    }
+    ret = *(s32 *)(p + 0x8BC);
+    if (ret != -1) {
+        if (p[0x8C1] == 0xFD) {
+            ret = -1;
+        } else if (*(s32 *)(p + 0x8DC) == 0) {
+            ret = -2;
+        }
+    }
+    OSRestoreInterrupts(level);
+    return ret;
+}
+
 void fn_802C3420(s32 arg0) {
     M2C_UNK OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts();
