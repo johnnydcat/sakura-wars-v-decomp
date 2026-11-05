@@ -1488,14 +1488,12 @@ void fn_80309980(u32 arg0) {
     extern u8 lbl_804E5EE0[];
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
-    u8 *buf;
 
     if (arg0 == 0x80) {
-        if (fn_80347230(&work[0], &work[0].bufs[1], 0x80, fn_803097F0, work[0].block) != 0) {
-            buf = (u8 *)&work[0].bufs[0];
-            M2C_FIELD(buf, u32 *, 0x18) = 1;
-            if (fn_80347320(&work[0], buf, 0x80, fn_80309470, work[0].block) != 0) {
-                if (fn_80348000(&work[0], fn_80309440, work[0].block) != 0) {
+        if (fn_80347230(work->file, &work->bufs[1], 0x80, fn_803097F0, work->block) != 0) {
+            work->bufs[0].index = 1;
+            if (fn_80347320(work->file, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
+                if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
                     cb = lbl_80570540[0];
                     if (cb != NULL) {
                         cb(2, 0);
@@ -1504,7 +1502,7 @@ void fn_80309980(u32 arg0) {
             }
         }
     } else {
-        if (fn_803473A0(&work[0], 0, 0, fn_803098E0, work[0].block) != 0) {
+        if (fn_803473A0(work->file, 0, 0, fn_803098E0, work->block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
@@ -2511,6 +2509,31 @@ s32 fn_8030FB50(const char *fname, s32 cb, s32 ctx) {
     return IOS_IoctlAsync(__fsFd_8056F7A8, 7, (M2C_UNK)buf, 0x40, 0, 0, _isfsFuncCb, buf);
 }
 
+s32 fn_8030FC20(const char *src, const char *dst) {
+extern s32 hId_805705BC;
+extern s32 __fsFd_8056F7A8;
+u32 strnlen(const char *,u32);
+void *iosAllocAligned(s32,s32,s32);
+s32 fn_8033C800(s32,s32,void*,s32,void*,s32);
+void *memcpy(void*,const void*,u32);
+M2C_UNK iosFree(s32,void*);
+u32 len,len2;
+u8 *buf;
+s32 ret;
+buf=NULL;
+if(src==NULL || dst==NULL || __fsFd_8056F7A8<0 || (len=strnlen(src,0x40))==0x40 || (len2=strnlen(dst,0x40))==0x40) {
+ret=-0x65; goto done;
+}
+buf=iosAllocAligned(hId_805705BC,0x140,0x20);
+if(buf==NULL) { ret=-0x16; goto done; }
+memcpy(buf,src,len+1);
+memcpy(buf+0x40,dst,len2+1);
+ret=fn_8033C800(__fsFd_8056F7A8,8,buf,0x80,NULL,0);
+done:
+if(buf!=NULL) { if(buf!=NULL) iosFree(hId_805705BC,buf); }
+return ret;
+}
+
 s32 fn_8030FF70(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 otherPerm) {
     extern s32 hId_805705BC;
     extern s32 __fsFd_8056F7A8;
@@ -2863,8 +2886,8 @@ s32 fn_80311F50(void) {
     extern u8 lbl_805705E8;
     extern u8 lbl_805705E9;
     extern u8 lbl_80570600;
-    u8 enabled;
     M2C_UNK level;
+    u8 enabled;
     u32 pi;
     s32 diff;
 
