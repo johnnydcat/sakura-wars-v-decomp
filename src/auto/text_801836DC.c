@@ -1497,7 +1497,7 @@ void fn_80187580(s32 arg0) {
 }
 
 void fn_801875B4(void) {
-    M2C_UNK fn_80186EC0();
+    void fn_80186EC0();
     fn_80186EC0();
 }
 
@@ -1510,7 +1510,7 @@ void fn_801875B8(void *arg0) {
 void fn_801875BC(void *arg0) {
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
-    M2C_UNK fn_80186EC0(void *);
+    void fn_80186EC0(void *);
     M2C_UNK fn_80187A18(void *, s32);
     void fn_80187B08(void *);
     s32 index;
@@ -9506,6 +9506,45 @@ void *fn_801B3700(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(temp_r3, f32 *, 0xFC) = fn_80381588(temp_r31 >> 16);
     return temp_r3;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+extern "C" void *fn_801B3780(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
+#pragma dont_inline on
+s32 fn_8001BB14(s32);
+extern void *lbl_8056FFBC;
+void *p=(void*)fn_8001BB14(0x150);
+void *prev,*cur,*table;
+s32 value;
+u32 index;
+if(p) p=fn_801B2EB4((EmbeddedAt14*)p,arg0,arg1,arg2,arg3);
+if(p) {
+M2C_FIELD(p,s32*,0x104)=arg4;
+prev=0;
+cur=M2C_FIELD(arg0,void**,0x3E0);
+while(cur && arg4<=M2C_FIELD(cur,s32*,0x104)) {
+prev=cur; cur=M2C_FIELD(cur,void**,0xF4);
+}
+if(!prev) M2C_FIELD(arg0,void**,0x3E0)=p;
+else M2C_FIELD(prev,void**,0xF4)=p;
+M2C_FIELD(p,void**,0xF4)=cur;
+index=M2C_FIELD(fn_801C116C(arg0),u32*,0x13C);
+table=M2C_FIELD(lbl_8056FFBC,void**,0x54);
+if(table) {
+s32 *data=M2C_FIELD(table,s32**,0x48);
+if(!data || index>=M2C_FIELD(table,u32*,0x44)) value=0;
+else value=data[index];
+} else value=0;
+fn_801B3608(p,value);
+return p;
+}
+if(p) delete (ListObj*)p;
+return 0;
+}
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void *fn_801B38B0(void *arg0, void *arg1, s32 arg2, void *arg3) {
 void *fn_801B3780(void *,s32,s32,s32,s32);
