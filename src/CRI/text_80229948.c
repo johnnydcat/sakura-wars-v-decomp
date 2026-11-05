@@ -20162,10 +20162,12 @@ s32 fn_80292A0C(s32 *arg0, s32 arg1, void *arg2) {
         fn_802923D8(ptrs, arg2);
         if (ptrs[0] != NULL && ptrs[1] != NULL) {
             for (i = 0; i < 8; i += 2) {
+                s32 v;
                 p = (u8 *)arg2 + i;
                 fn_80291C34(p, 2, &val, &a, &b);
-                p[1] = (s32)val;
-                p[0] = (s32)val >> 8;
+                v = val;
+                p[1] = v;
+                p[0] = v >> 8;
             }
         }
         return 0;
