@@ -1,5 +1,13 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+static inline void ReleaseRefAEFF4(void **slot) {
+ M2C_UNK fn_8037D0E8(s32,M2C_UNK);
+ if(slot) { void *ref=*slot; if(ref && --M2C_FIELD(ref,s32 *,8)==0) fn_8037D0E8((s32)ref,0); }
+}
+static inline void ReleaseStringAEFF4(void **slot) { if(slot) ReleaseRefAEFF4(slot); }
+#pragma cplusplus on
+struct ChildAEFF4 { virtual ~ChildAEFF4(); };
+#pragma cplusplus reset
 typedef struct Cfg803A0234 { s32 v[6]; } Cfg803A0234;
 typedef struct Table803AA400 { u16 count; u16 pad2; u8 *entries; u32 unk8; s32 size; const u8 *data; } Table803AA400;
 typedef struct StringRep803AC148 { s32 capacity, length, refcount; u8 data[1]; } StringRep803AC148;
@@ -1878,12 +1886,8 @@ void fn_8038DC5C(void *arg0, s32 arg1, f32 farg0) {
     }
 }
 
-#pragma opt_dead_code off
-#pragma dont_inline off
-#pragma inline_depth 8
+#pragma optimization_level 3
 s32 fn_8038DC78(void *arg0, u8 *arg1) {
-#pragma dont_inline off
-#pragma auto_inline on
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
 void fn_8039AFEC(u8 *,s32);
@@ -1921,10 +1925,10 @@ M2C_FIELD(p,u64*,0)=output;
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
 }
 }
-for(i=0;i<M2C_FIELD(data,s16*,6);i++) {
-u8 *p=M2C_FIELD(data,u8**,24)+i*16;
+for(i=0,off=0;i<M2C_FIELD(data,s16*,6);i++,off+=16) {
+u8 *p=M2C_FIELD(data,u8**,24)+off;
 h3=M2C_FIELD(p,s16*,0); M2C_FIELD(p,s16*,0)=__lhbrx(&h3,0);
-for(j=0;j<14;j++) {p[j+2]=p[j+2];}
+/* The remaining fourteen byte fields require no endian conversion. */
 }
 *(void**)arg0=data; M2C_FIELD(arg0,void**,4)=arg1;
 return 1;
@@ -1932,8 +1936,7 @@ return 1;
 }
 fn_80382D68(3,7); return 0;
 }
-#pragma inline_depth reset
-#pragma opt_dead_code reset
+#pragma optimization_level reset
 void fn_8038DE78(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -3858,7 +3861,6 @@ M2C_UNK fn_80393EFC(void) {
     u8 *base;
     s32 value;
     s32 temp;
-    s32 n;
 
     value = 0;
     if ((u32)lbl_8056FB90 > 1) value = lbl_8056FBA4;
@@ -3874,17 +3876,17 @@ M2C_UNK fn_80393EFC(void) {
         fn_80316070(temp, 7, 5, 6, 7);
     }
     fn_803160B0(temp, 0, 0, value, lbl_8056FBA0, 0);
-    fn_80316110(temp, 0, 0, 0, 1, 0);
+    (void)fn_80316110(temp, 0, 0, 0, 1, 0);
     base = lbl_8056DE54;
-    n = ++M2C_FIELD(base, s32 *, 0x94);
+    M2C_FIELD(base, s32 *, 0x94) += 1;
     if (M2C_FIELD(base, s32 *, 0x98) == 5) {
-        value = fn_80393BFC(0, n);
+        value = fn_80393BFC(0, M2C_FIELD(base, s32 *, 0x94));
         fn_803164D0(value, 0xFF, 0xFF, 0xFF);
         fn_80316340(value, 0, 0);
         fn_80316030(value, 0xF, 0, 1, 0xF);
         fn_80316070(value, 7, 6, 0, 7);
         fn_803160B0(value, 0, 0, 0, 1, 0);
-        fn_80316110(value, 0, 0, 0, 1, 0);
+        (void)fn_80316110(value, 0, 0, 0, 1, 0);
     }
     M2C_FIELD(base, s32 *, 0x94) += 1;
 }
