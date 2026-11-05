@@ -1,5 +1,9 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Vec4_150C { f32 x,y,z,w; } Vec4_150C;
+extern const Vec4_150C lbl_803BFF80, lbl_803BFF90;
+extern f32 lbl_80572F88, lbl_80572F8C;
+extern void *lbl_805709A0;
 
 typedef struct Variant {
     union { f32 f; s32 i; } value;
@@ -790,7 +794,7 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
     case 0x16:
         if (M2C_FIELD(arg0, s32 *, 0x4C) != 1) {
             flag = 0;
-            temp = M2C_FIELD(arg0, u32 *, 0x4C);
+            temp = M2C_FIELD(arg0, s32 *, 0x4C);
             if ((u32) (temp - 1) <= 0xE) {
                 flag = 1;
             }
@@ -802,7 +806,7 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
         break;
     case 0x19:
         if (M2C_FIELD(arg0, u32 *, 4) & 8) {
-            M2C_FIELD(arg0, u32 *, 4) &= ~8u;
+            M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFF7;
             M2C_FIELD(arg0, s32 *, 0x1E8) = -1;
             M2C_FIELD(arg0, s32 *, 0x4C) = 2;
             M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F30;
