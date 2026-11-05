@@ -422,6 +422,30 @@ s32 fn_802BABE0(s32 arg0) {
     return old;
 }
 
+char *fn_802BAC30(u32 arg0) {
+extern char lbl_80416930[];
+extern char *lbl_80570294;
+switch(arg0) {
+case 0: return lbl_80416930;
+case 1: return lbl_80416930+0x26;
+case 4: return lbl_80416930+0x4c;
+case 5: return lbl_80416930+0x72;
+case 20: return lbl_80416930;
+case 21: return lbl_80416930+0x26;
+case 8: return lbl_80416930+0x98;
+case 9: return lbl_80416930+0xbe;
+case 2: case 10: case 22: case 26: return lbl_80416930+0xe4;
+case 3: return lbl_80416930+0x10a;
+case 16: return lbl_80416930+0x4c;
+case 17: return lbl_80416930+0x72;
+case 24: return lbl_80416930+0x130;
+case 25: return lbl_80416930+0x156;
+case 6: return lbl_80416930+0x17c;
+case 34: return lbl_80570294;
+default: return 0;
+}
+}
+
 void fn_802BB4A0(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -1049,7 +1073,7 @@ u32 fn_802BF4D0(void *arg0, f64 *arg1, u32 arg2) {
 extern s32 lbl_80570310,lbl_80570328;
 extern u8 lbl_804A6B78[],lbl_804A6BA8[];
 extern const f64 lbl_80575270,lbl_805752A0;
-u16 *table; f64 *coef; s32 sum; s32 i; s32 index; u16 raw; f64 scale, value;
+s32 index; u16 *table; f64 *coef; s32 sum; s32 i; u16 raw; f64 value, scale;
 if(!lbl_80570310) return -2;
 if(arg2<4 || !arg0 || !arg1) return -4;
 table=(u16*)lbl_804A6B78; coef=(f64*)lbl_804A6BA8; sum=0;
@@ -1061,10 +1085,10 @@ if(index==2) index--;
 scale=coef[index]; value=((f64)(u32)raw-coef[index+3])-coef[6];
 if(lbl_80575270==scale || lbl_80575270==value) *arg1=lbl_80575270;
 else *arg1=(value/scale)/lbl_805752A0;
-arg0=(u8*)arg0+2; sum+=raw-table[0]; table+=3; coef+=7; arg1++;
+sum+=raw-table[0]; arg0=(u8*)arg0+2; table+=3; coef+=7; arg1++;
 }
 lbl_80570328=sum;
-return sum<1000;
+return sum>1000;
 }
 
 s32 fn_802BF600(u8 arg0) {
