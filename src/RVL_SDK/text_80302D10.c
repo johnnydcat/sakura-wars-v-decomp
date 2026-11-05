@@ -4712,7 +4712,6 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
 
 #pragma push
 #pragma scheduling off
-#pragma global_optimizer off
 s32 EXISync(s32 channel) {
  extern u8 Ecb_804E6320[];
  s32 OSDisableInterrupts(void);
@@ -7066,33 +7065,33 @@ if(mask&512) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4107; *
 if(mask&1024) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4108; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,176);}
 if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,180);}
 }
- {u32 mask; u32 reg; u32 *p; mask=dirty&0x100F000;
+ {u32 mask; u32 reg; u8 *p; mask=dirty&0x100F000;
  if(mask) {
  reg=0x100E;
  if(mask&0x1000000) {
  u32 value=M2C_FIELD(gx,u32*,0x254);
  *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x1009; *(volatile u32*)0xCC008000=(value>>4)&7;
  }
- p=(u32*)gx;
+ p=gx;
  mask=(mask>>12)&15;
  while(mask) {
  if(mask&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xB8);}
- mask>>=1; p++;reg++;
+ mask>>=1; p+=4;reg++;
  }
  }}
- {u32 mask; u32 reg; u32 *p; mask=dirty&0x2FF0000;
+ {u32 mask; u32 reg; u8 *p; mask=dirty&0x2FF0000;
  if(mask) {
  reg=0x1040;
  if(mask&0x2000000) {
  u32 value=M2C_FIELD(gx,u32*,0x254);
  *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x103F; *(volatile u32*)0xCC008000=value&15;
  }
- p=(u32*)gx;mask=(mask>>16)&255;
+ p=gx;mask=(mask>>16)&255;
  while(mask) {
  u32 reg2=reg+16;
  if(mask&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xC8);
  *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg2; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xE8);}
- mask>>=1;reg++;p++;
+ mask>>=1;reg++;p+=4;
  }
  }}
  if(dirty&0x4000000) {fn_803172F0(0);fn_803172F0(5);}
