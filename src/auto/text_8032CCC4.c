@@ -239,6 +239,35 @@ extern "C" void fn_8032D4E0(void *arg0, s32 arg1) {
     fn_8032AE90(arg0, arg1);
 }
 
+struct Sub8032D570 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual s32 v0C(s32, u8);
+};
+extern "C" s32 fn_80325490(void *, u8);
+extern "C" void fn_80325540(s32, u8);
+extern "C" void fn_80325B90(void *, void *, u8, s32, void *, u8);
+
+extern "C" void fn_8032D570(void *arg0, Vec2f8032 *arg1, Rect8032 *arg2, u8 arg3) {
+    f32 sp[4];
+    void *p;
+    s32 ret;
+
+    ret = M2C_FIELD(arg0, Sub8032D570 **, 0x28)->v0C(fn_80325490((u8 *) arg0 + 0xE4, arg3), arg3);
+    fn_80325540(ret, M2C_FIELD(arg0, u8 *, 0xF5));
+    if (ret != 0) {
+        p = (u8 *) arg0 + 0xE4;
+    } else {
+        p = NULL;
+    }
+    sp[2] = (arg1->x + arg2->x0) - M2C_FIELD(arg0, f32 *, 0xD4);
+    sp[3] = (arg1->y + arg2->y0) - M2C_FIELD(arg0, f32 *, 0xDC);
+    sp[0] = M2C_FIELD(arg0, f32 *, 0xD8) + ((M2C_FIELD(arg0, f32 *, 0xD4) + (M2C_FIELD(arg0, f32 *, 0x4C) - arg2->x0)) - arg2->x1);
+    sp[1] = M2C_FIELD(arg0, f32 *, 0xE0) + ((M2C_FIELD(arg0, f32 *, 0xDC) + (M2C_FIELD(arg0, f32 *, 0x50) - arg2->y0)) - arg2->y1);
+    fn_80325B90(&sp[2], &sp[0], M2C_FIELD(arg0, u8 *, 0xF5), M2C_FIELD(arg0, s32 *, 0xF8), p, arg3);
+}
+
 extern "C" Rect8032 fn_8032F060(void *arg0, s32 arg1, void *arg2) {
     Rect8032 r = {0.0f, 0.0f, 0.0f, 0.0f};
 
