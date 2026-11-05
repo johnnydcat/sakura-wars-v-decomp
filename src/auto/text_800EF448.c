@@ -14058,6 +14058,30 @@ void *fn_80125EF8(void *arg0) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_80125F4C(void *arg0) {
+    ActorVt *p;
+    s32 i;
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2710);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x271A);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2724);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x272E);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2738);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0xC350);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0xC35A);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0xC364);
+    for (i = 0; i < 5; i++) {
+        p = ((ActorVt **) arg0)[i + 0x88 / 4];
+        if (p != NULL) {
+            p->v11();
+            ((ActorVt **) arg0)[i + 0x88 / 4] = 0;
+        }
+    }
+    fn_8018CC3C(arg0);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_80126034(void *arg0) {
     M2C_UNK fn_80127F70(void *);
     M2C_UNK fn_8018CEA4(void *);
