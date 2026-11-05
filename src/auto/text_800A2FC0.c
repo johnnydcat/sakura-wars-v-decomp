@@ -10651,10 +10651,10 @@ return 1;
 extern "C" s32 fn_800C4034(void *, u32, s32, u32, s32);
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800C3E94(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    void *p;
     s32 v;
     s32 result;
     s32 idx2;
-    void *p;
 
     if (arg2 % 3 == 0) {
         if (M2C_FIELD(arg1, s32 *, 0x18) == 0 && M2C_FIELD(arg1, s32 *, 0x28) == 0) {
@@ -11250,7 +11250,6 @@ s32 fn_800C79B4(void *arg0) {
  M2C_UNK fn_8000D82C(s32);
  s32 fn_8001B544(s32);
  M2C_UNK fn_8037EEDC(s32,u8,s32);
- void **array=0;
  void *self;
  void *group;
  u32 count;
@@ -11260,7 +11259,9 @@ s32 fn_800C79B4(void *arg0) {
  s32 bytes;
  void *owner;
  u32 index;
+ void **array;
  self=arg0;
+ array=0;
  owner=M2C_FIELD(self,void**,0x14);
  index=M2C_FIELD(self,u32*,0x48);
  if(index>=M2C_FIELD(M2C_FIELD(owner,void**,0x14),u32*,0x18)) group=0;
@@ -12429,6 +12430,7 @@ extern "C" void fn_800CA67C(void *arg0) {
 
 #pragma cplusplus reset
 void fn_800CA81C(void *arg0) {
+    typedef struct { s32 x, y, z; } Vec;
     s32 fn_800C9FA4(void *);
     s32 fn_8000C308(void);
     s32 fn_800D62DC(void);
@@ -12438,8 +12440,7 @@ void fn_800CA81C(void *arg0) {
     M2C_UNK fn_800C9F70(s32);
     void fn_800D66FC(void);
     void fn_800D63C0(s32);
-    extern s32 lbl_803ECC08[3];
-    extern s32 lbl_803ECC14[3];
+    extern Vec lbl_803ECC08, lbl_803ECC14;
 
     switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
     case 0:
@@ -12452,9 +12453,7 @@ void fn_800CA81C(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 0x64;
             break;
         case 2:
-            M2C_FIELD(arg0, s32 *, 0x38) = lbl_803ECC08[1];
-            M2C_FIELD(arg0, s32 *, 0x34) = lbl_803ECC08[0];
-            M2C_FIELD(arg0, s32 *, 0x3C) = lbl_803ECC08[2];
+            M2C_FIELD(arg0, Vec *, 0x34) = lbl_803ECC08;
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
             break;
         default:
@@ -12491,16 +12490,11 @@ void fn_800CA81C(void *arg0) {
         }
         break;
     case 0xC8:
-        M2C_FIELD(arg0, s32 *, 0x38) = lbl_803ECC14[1];
-        M2C_FIELD(arg0, s32 *, 0x34) = lbl_803ECC14[0];
-        M2C_FIELD(arg0, s32 *, 0x3C) = lbl_803ECC14[2];
+        M2C_FIELD(arg0, Vec *, 0x34) = lbl_803ECC14;
         M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         break;
     }
 }
-
-#pragma global_optimizer reset
-#pragma cplusplus reset
 void fn_800CA9D8(void *arg0) {
     M2C_UNK fn_800C9F70(s32);
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
@@ -12752,6 +12746,7 @@ void fn_800CC904(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
 }
 
+#pragma opt_propagation off
 #pragma dont_inline off
 #pragma inline_depth 8
 void fn_800CCE88(void *arg0) {
@@ -12793,6 +12788,7 @@ fn_80363074(mgr); fn_80362968(mgr); fn_8000FC40();
 }
 }
 #pragma inline_depth reset
+#pragma opt_propagation reset
 void fn_800CD034(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_800CD074(void *, s32);
