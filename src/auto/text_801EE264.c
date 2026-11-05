@@ -55,6 +55,8 @@ typedef struct {
     s32 type;
 } Variant;
 
+#pragma push
+#pragma inline all
 static inline void SetVariantResult(void *arg0, s32 value) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -422,6 +424,36 @@ u64 fn_801EF9A0(s32 arg0, s32 arg1) {
     }
     return result.v;
 }
+
+#pragma use_lmw_stmw on
+u64 fn_801EFA84(void *arg0, void **arg1) {
+typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
+M2C_UNK fn_803AD26C(void *);
+u64 fn_803AD5E0(s32,s32);
+u64 fn_803ADAB8(u64 *,void *);
+s32 fn_803AD4A0(u64 *);
+s32 fn_8021C530(s32,s32);
+extern u8 lbl_803C6B18[];
+extern void *lbl_8056FC10;
+Word list, group, entries, item, result;
+Word t1,t2,t3,t4,t5;
+s32 i,j,k;
+s32 str;
+fn_803AD26C(&list); fn_803AD26C(&group); fn_803AD26C(&entries); fn_803AD26C(&item); fn_803AD26C(&result);
+t1.v=fn_803AD5E0((s32)arg0+0x48,0); list=t1;
+for(i=0;i<fn_803AD4A0(&list.v);i++){
+t2.v=fn_803AD5E0((s32)&list,i);group=t2;
+for(j=0;j<fn_803AD4A0(&group.v);j++){
+t3.v=fn_803AD5E0((s32)&group,j);entries=t3;
+for(k=0;k<fn_803AD4A0(&entries.v);k++){
+t4.v=fn_803AD5E0((s32)&entries,k);item=t4;
+t5.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x9B);
+str=*arg1 ? (s32)*arg1+0xC : (s32)lbl_8056FC10;
+if((u8)(fn_8021C530(t5.i.lo,str)==0)) return item.v;
+}}}
+return result.v;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_801F0184(s32 arg0, s32 arg1, s32 arg2) {
     return arg2 + ((arg1 + 1) * 0x64);
