@@ -19373,8 +19373,9 @@ void fn_8009429C(void *,s32 *);
 M2C_UNK fn_80094904(void *,s32,s32);
 void *fn_800E3D24(void *,void *,const char *,s32,void *,s32,s32,s32,s32,s32,s32,s32);
 s32 a,b;
-s32 i,offset;
+s32 offset;
 u8 *p;
+s32 i;
 void *obj;
 const s32 *t;
 const s8 *entry;
@@ -19386,8 +19387,7 @@ if(M2C_FIELD(arg0,s32 *,0x34)<1) M2C_FIELD(arg0,s32 *,0x38)=0;
 M2C_FIELD(arg0,s32 *,0x318)=M2C_FIELD(arg0,s32 *,0x38);
 M2C_FIELD(arg0,s32 *,0x94)=0;
 p=(u8*)arg0; i=0; offset=0;
-while(i<lbl_803BB958[M2C_FIELD(arg0,s32 *,0x318)][1]) {
-t=lbl_803BB958[M2C_FIELD(arg0,s32 *,0x318)];
+while((t=lbl_803BB958[M2C_FIELD(arg0,s32 *,0x318)]),i<t[1]) {
 entry=(const s8*)t[0]+offset;
 if(*(const s16*)entry<0) {M2C_FIELD(p,s32 *,0xA0)=3;M2C_FIELD(p,s32 *,0x98)=-1;M2C_FIELD(p,s32 *,0x9C)=-1;}
 else {
