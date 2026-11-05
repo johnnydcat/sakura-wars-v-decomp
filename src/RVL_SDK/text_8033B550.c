@@ -1805,7 +1805,7 @@ s32 fn_8033E290(void *arg0) {
     extern f32 lbl_8056F850, lbl_8056F848;
     Point8033E870 *p,*q,*bestP,*bestQ;
     Vec2D690 v;
-    f32 one, best, zero, dy, dx, scale,ratio,x,y,dot;
+    f32 one, best, zero, dy, dx, ratio,x,scale,y,dot;
     best=lbl_8056F850;
     zero=lbl_805754A8;
     one=lbl_805754B4;
@@ -4965,9 +4965,9 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
     fn_802BC100(0, 0, 0x280, 0x1E0);
 }
 
-void OSFatal(s32 *fg, s32 *bg, const char *msg) {
 #pragma push
 #pragma dont_inline on
+void OSFatal(s32 *fg, s32 *bg, const char *msg) {
     s32 OSDisableInterrupts(void);
     s32 OSEnableInterrupts(void);
     s32 OSDisableScheduler(void);
@@ -6168,6 +6168,58 @@ M2C_FIELD(scb,s32 *,0x4C)=success;
 if(success) M2C_FIELD(scb,s32 *,0x40)=64;
 }
 }
+
+void __OSInitSram(void) {
+    s32 EXIDeselect(s32);
+    s32 EXIDma(s32, void *, s32, s32, s32);
+    s32 EXIImm(s32, s32 *, s32, s32, s32);
+    s32 EXILock(s32, s32, s32);
+    s32 EXISelect(s32, s32, s32);
+    s32 EXISync(s32);
+    s32 EXIUnlock(s32);
+    void DCInvalidateRange(void *, u32);
+    M2C_UNK UnlockSram(s32, s32);
+    s32 sp8;
+    s32 error;
+    s32 success;
+    u16 value;
+    u8 *sram;
+
+    M2C_FIELD(Scb_804EE300, s32 *, 0x44) = 0;
+    M2C_FIELD(Scb_804EE300, s32 *, 0x48) = 0;
+    DCInvalidateRange(Scb_804EE300, 0x40);
+    if (EXILock(0, 1, 0) == 0) {
+        success = 0;
+    } else if (EXISelect(0, 1, 3) == 0) {
+        EXIUnlock(0);
+        success = 0;
+    } else {
+        sp8 = 0x20000100;
+        error = EXIImm(0, &sp8, 4, 1, 0) == 0;
+        error |= EXISync(0) == 0;
+        error |= EXIDma(0, Scb_804EE300, 0x40, 0, 0) == 0;
+        error |= EXISync(0) == 0;
+        error |= EXIDeselect(0) == 0;
+        EXIUnlock(0);
+        success = error == 0;
+    }
+    M2C_FIELD(Scb_804EE300, s32 *, 0x4C) = success;
+    M2C_FIELD(Scb_804EE300, s32 *, 0x40) = 0x40;
+    sram = LockSramEx();
+    value = M2C_FIELD(sram, u16 *, 0x28);
+    UnlockSram(0, 0x14);
+    if ((value & 0x7C00) == 0x5000 || (value & 0xC0) == 0xC0) {
+        value = 0;
+    }
+    sram = LockSramEx();
+    if (value == M2C_FIELD(sram, u16 *, 0x28)) {
+        UnlockSram(0, 0x14);
+    } else {
+        M2C_FIELD(sram, u16 *, 0x28) = value;
+        UnlockSram(1, 0x14);
+    }
+}
+
 #pragma global_optimizer reset
 s32 __OSSyncSram(void) {
     return M2C_FIELD(Scb_804EE300, s32 *, 0x4C);
