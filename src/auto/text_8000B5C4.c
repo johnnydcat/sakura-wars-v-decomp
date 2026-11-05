@@ -2886,8 +2886,8 @@ low += (f32)(u32)fn_8000F60C(i) * lbl_80570CC4 * lbl_80570CC4;
 fn_8000ECA8(lbl_803B3DD0 + 0x41, low);
 fn_8000ECA8(lbl_803B3DD0 + 0x58, high);
 fn_8000ECA8(lbl_803B3DD0 + 0x6F, total);
-#pragma dont_inline reset
 }
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw reset
 
