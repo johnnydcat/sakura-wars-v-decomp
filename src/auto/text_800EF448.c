@@ -19523,7 +19523,6 @@ extern "C" void fn_801285CC(void *arg0) {
     extern M2C_UNK lbl_8056FF88;
     extern const f32 lbl_80572A6C, lbl_80572A90, lbl_80572AAC, lbl_80572AB0, lbl_80572AF4, lbl_80572AF8, lbl_80572AFC;
     void *owner;
-    void *obj;
     u32 i;
     s32 b, a;
     f32 lim, step, sub, add, mul, x;
@@ -19545,9 +19544,8 @@ extern "C" void fn_801285CC(void *arg0) {
              SelectionCodeIs(M2C_FIELD(arg0, void ***, 0xA4)[i], 7) ||
              SelectionCodeIs(M2C_FIELD(arg0, void ***, 0xA4)[i], 3))) {
             for (x = lbl_80572A6C; x <= lim; x += step) {
-                obj = M2C_FIELD(arg0, void **, 0x4C);
-                a = M2C_FIELD(obj, s32 *, 0x90);
                 b = M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x90);
+                a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90);
                 fn_801AF724(owner, a, b, 0, 1,
                     (mul * x + add) + fn_8039E128(lbl_80572AF4) - sub, lbl_80572A90, lbl_80572A90);
             }
