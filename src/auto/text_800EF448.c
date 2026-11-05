@@ -80,6 +80,7 @@ struct ActorVt {
     virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
     virtual void v45(s32 arg);
     virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
+    virtual void v50();
 };
 extern "C" static inline void ActorVt_v44_19(void *obj) { ((ActorVt *) obj)->v44(0x19, 1, -1); }
 
@@ -22059,16 +22060,16 @@ void *fn_80140420(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
-void fn_801404FC(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_801404FC(void *arg0) {
  f32 t, dt;
- s32 active;
+ bool active;
  void *p;
  if (M2C_FIELD(arg0,s32*,0x34)==0) {
  t=M2C_FIELD(arg0,f32*,0x38);
  if (t < lbl_80572EA8) {
  if (t >= lbl_80572EAC) {
- if (!lbl_8056FF40 || !fn_80188764()) active=0;
+ if (!lbl_8056FF40 || !fn_80188764()) active=false;
  else active=(M2C_FIELD(lbl_8056FF40,s32*,0x84)&0x200020)!=0;
  if(active) goto start;
  }
@@ -22085,7 +22086,7 @@ void fn_801404FC(void *arg0) {
  else dt=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  M2C_FIELD(arg0,f32*,0x38)+=dt;
 }
-#pragma global_optimizer reset
+#pragma cplusplus reset
 s32 fn_80140608(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
@@ -24064,8 +24065,8 @@ s32 fn_8014924C(void *arg0,s32 arg1,s32 arg2) {
     extern s32 lbl_803BFB08[6][4];
     extern s32 lbl_8056FFBC;
     extern void *lbl_8056FF68;
-    u32 value;
     u32 count;
+    u32 value;
     s32 *entry;
     u32 i;
     u32 j;
