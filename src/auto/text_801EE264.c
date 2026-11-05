@@ -1265,11 +1265,10 @@ x=-M2C_FIELD(p,f32*,0x23C);
 v[0]=x;
 fn_8039E338(m,m,v);
 fn_8039EA04(m,m,M2C_FIELD(p,s32*,0x234));
-i++;pos+=0x6C;p+=0x6C;m+=0x6C;
+i++;p+=0x6C;m+=0x6C;pos+=0x6C;
 }while(i<3);
 }
 #pragma global_optimizer reset
-#pragma global_optimizer off
 void *fn_801F3EF4(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
 #pragma dont_inline on
 M2C_UNK fn_800177E8(void *);
