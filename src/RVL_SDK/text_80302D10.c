@@ -669,8 +669,8 @@ void fn_803036E0(void *arg0) {
     fn_803030B0((s32) base, arg0);
     fn_803030B0((s32) (base + 0x20), M2C_FIELD(arg0, u32 *, 0xC));
     fn_803030B0((s32) (base + 0x50), M2C_FIELD(arg0, u32 *, 0x14));
-    fn_803030B0((s32) (base + 0x80), M2C_FIELD(arg0, u32 *, 0x10));
     fn_803030B0((s32) (base + 0xB0), M2C_FIELD(arg0, u32 *, 0x1C));
+    fn_803030B0((s32) (base + 0x80), M2C_FIELD(arg0, u32 *, 0x10));
     fn_803030B0((s32) (base + 0xE0), M2C_FIELD(arg0, u16 *, 0x24));
 }
 #pragma dont_inline reset
