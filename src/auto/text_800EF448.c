@@ -23570,9 +23570,9 @@ fn_8012E878(arg0,i);
 }
 }
 
+#pragma dont_inline on
+#pragma global_optimizer off
 void *fn_8012EAAC(void *arg0, void *arg1, s32 arg2) {
-    #pragma global_optimizer off
-    #pragma dont_inline on
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
     s32 fn_8012E640(s32, s32);
