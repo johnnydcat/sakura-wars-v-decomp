@@ -1501,7 +1501,7 @@ void fn_8033DD00(void *arg0) {
 #pragma global_optimizer off
 s32 fn_8033E870(void *arg0) {
 Point8033E870 *p, *q, *bestP, *bestQ;
-f32 best, dx, dy, dist, c, s, scale, rx, ry, outX, outY, y, x;
+f32 best, dx, dy, dist, scale, c, s, ry, outX, rx, outY, y, x;
 best=lbl_8056F860*lbl_8056F860;
 p=(Point8033E870*)((u8*)arg0+0x120); do {
 if(p->state==0 && p->valid==0) {
@@ -4051,7 +4051,7 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf(msg);
+            DBPrintf(msg + 0);
             while (PPCMfl2cr() & 1) {
             }
         }
@@ -5005,9 +5005,10 @@ void LCDisable(void);
 void OSCancelThread(void*);
 s32 err;
 OSShutdownFunctionInfo *info;
+void *next;
 s32 enabled,recalibrate;
 u32 priority;
-void *thread,*next;
+void *thread;
 if((u32)(arg0-5)<=1 || arg0==0) recalibrate=0;else recalibrate=1;
 __OSStopAudioSystem();
 if(!recalibrate) enabled=__PADDisableRecalibration(1);
@@ -5023,9 +5024,10 @@ err |= !__OSSyncSram();
 while(!__OSSyncSram()) {}
 OSDisableInterrupts();
 {
+s32 err2;
 OSShutdownFunctionInfo *info2;
 u32 priority2=0;
-s32 err2=0;
+err2=0;
 for(info2=ShutdownFunctionQueue_80570770.head;info2;info2=info2->next) {
 if(err2 && priority2!=info2->priority) break;
 err2 |= !info2->func(1,arg0);
@@ -5036,7 +5038,7 @@ __OSSyncSram();
 LCDisable();
 if(!recalibrate) __PADDisableRecalibration(enabled);
 for(thread=*(void**)0x800000DC;thread;thread=next) {
-u16 state=M2C_FIELD(thread,u16*,0x2C8);
+s32 state=M2C_FIELD(thread,u16*,0x2C8);
 next=M2C_FIELD(thread,void**,0x2FC);
 if(state==1 || state==4) OSCancelThread(thread);
 }
@@ -7007,6 +7009,35 @@ BgJobStatus_80570808=status;
 void fn_803579E0(void) {
     void fn_803578B0(void);
     fn_803578B0();
+}
+
+s32 fn_80357C40(void *input, u8 *arg1) {
+ M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
+ M2C_UNK memcpy(void*,void*,s32);
+ u8 *arg0=input;
+ u32 type;
+ u32 n;
+ u8 *p;
+ memset(arg1,0,0x20);
+ type=*arg0 & 0xE0;
+ n=(*arg0 & 0x1F)+1;
+ M2C_FIELD(arg1,u8**,0x14)=arg0+1;
+ p=arg0+n+1;
+ M2C_FIELD(arg1,u32*,0xC)=n;
+ M2C_FIELD(arg1,u8**,0x18)=p;
+ switch(type) {
+ case 0x60: case 0xE0: M2C_FIELD(arg1,u32*,0x10)=1; break;
+ case 0x80: M2C_FIELD(arg1,u32*,0x10)=2; break;
+ case 0xA0: M2C_FIELD(arg1,u32*,0x10)=4; break;
+ case 0xC0: M2C_FIELD(arg1,u32*,0x10)=8; break;
+ case 0x40: M2C_FIELD(arg1,u32*,0x10)=p[0]+1; M2C_FIELD(arg1,u8**,0x18)=p+1; M2C_FIELD(arg1,u32*,0x1C)+=1; break;
+ case 0x20: M2C_FIELD(arg1,u32*,0x10)=((p[0]<<8)|p[1])+1; M2C_FIELD(arg1,u8**,0x18)=p+2; M2C_FIELD(arg1,u32*,0x1C)+=2; break;
+ default: return M2C_FIELD(arg1,u32*,0x10)!=0;
+ }
+ if(type==0x40 || type==0x20) M2C_FIELD(arg1,u8*,9)=0x40;
+ else { M2C_FIELD(arg1,u8*,8)=type; memcpy(arg1,M2C_FIELD(arg1,void**,0x18),M2C_FIELD(arg1,u32*,0x10)); }
+ M2C_FIELD(arg1,u32*,0x1C)=M2C_FIELD(arg1,u32*,0xC)+M2C_FIELD(arg1,u32*,0x10)+M2C_FIELD(arg1,u32*,0x1C)+1;
+ return M2C_FIELD(arg1,u32*,0x10)!=0;
 }
 
 M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
