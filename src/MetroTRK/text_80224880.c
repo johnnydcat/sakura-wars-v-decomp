@@ -1155,15 +1155,11 @@ s32 fn_802269FC(TRKBufferBody *buffer, void *arg1, u32 arg2) {
 }
 
 s32 fn_80226A8C(TRKBufferBody *buffer, u32 data) {
-    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
     extern s32 lbl_805700B8;
     u32 swapped;
     u8 *src;
     u8 *dst;
     const u8 *p;
-    u32 len;
-    s32 err;
-    u32 left;
 
     if (lbl_805700B8 != 0) {
         p = (const u8 *)&data;
@@ -1176,21 +1172,7 @@ s32 fn_80226A8C(TRKBufferBody *buffer, u32 data) {
         dst[3] = src[0];
         p = (const u8 *)&swapped;
     }
-    len = 4;
-    err = 0;
-    left = 0x880 - buffer->position;
-    if (len > left) {
-        err = 0x301;
-        len = left;
-    }
-    if (len == 1) {
-        buffer->data[buffer->position] = *p;
-    } else {
-        fn_80224EF0(&buffer->data[buffer->position], p, len);
-    }
-    buffer->position += len;
-    buffer->length = buffer->position;
-    return err;
+    return TRKAppendBufferInline(buffer, p, 4);
 }
 
 s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) {
