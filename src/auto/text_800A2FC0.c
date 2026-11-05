@@ -2059,12 +2059,13 @@ s32 fn_800A9A44(void) {
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 *entry;
     s32 i;
-    u32 sum;
+    s32 sum;
 
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry[1]; i++) {
-        sum += ((u32 *) entry[3])[i * 2];
+        s32 *item = (s32 *) entry[3] + i * 2;
+        sum += *item;
     }
     return sum;
 }
@@ -5500,7 +5501,7 @@ u16 fn_800B97C4(void *arg0, u16 *arg1) {
 }
 
 void fn_800B9C4C(void *arg0) {
-    f32 fn_800BB714(void *, u8 *, s8, s32, s32);
+    f32 fn_800BB714(void *, u8 *, BB714Arg, s32, s32);
     s32 *temp_r4;
 
     temp_r4 = M2C_FIELD(arg0, s32 **, 0x18);
