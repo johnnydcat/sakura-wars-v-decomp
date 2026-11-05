@@ -3771,9 +3771,9 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
+ char *messages = lbl_804282F0;
  u32 i;
  void *frame;
- char *messages = lbl_804282F0;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
@@ -3787,6 +3787,9 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  }
  PPCHalt();
 }
+#pragma push
+#pragma dont_inline on
+#pragma global_optimizer off
 s32 fn_8034D3B0(s8 *dst, s8 *src) {
 s32 i, value;
 if(src != NULL) {
@@ -3804,6 +3807,7 @@ if(i&1) src++;
 }
 return 0;
 }
+#pragma pop
 
 #pragma pop
 void fn_8034D6E0(void (*entry)(void)) {
@@ -6298,6 +6302,50 @@ void __OSPlayTimeAlarmExpired(void) {
     }
     fn_803540A0(stack);
 }
+
+#pragma push
+#pragma inline_depth(0)
+void __OSInitPlayTime(void) {
+ s32 ESP_InitLib(void);
+ void ESP_CloseLib(void);
+ s32 ESP_DiGetTicketView(s32,void *);
+ M2C_UNK __OSGetPlayTime(void *,s32 *,s32 *);
+ void OSPanic(const char *,s32,const char *,...);
+ void OSReport(const char *,...);
+ extern u8 __OSExpireAlarm[48];
+ u8 ticket[0xD8] __attribute__((aligned(32)));
+ s32 type;
+ s32 remain;
+ s32 ret;
+ __OSExpireTime=0;
+ __OSExpireCallback=NULL;
+ __OSExpireSetExpiredFlag=1;
+ ret=ESP_InitLib();
+ if(ret!=0) goto done;
+ ret=ESP_DiGetTicketView(0,ticket);
+ switch(ret) {
+ case -1017: break;
+ case 0: ret=__OSGetPlayTime(ticket,&type,&remain); break;
+ }
+ switch(ret) {
+ case 0:
+ switch(type) {
+ case 0: break;
+ case 1:
+ if(remain==0) OSPanic("OSPlayTime.c",0x2E1,"Expired");
+ OSCreateAlarm(__OSExpireAlarm);
+ OSSetAlarm(__OSExpireAlarm,((u64)(u32)remain+20)*(*(u32 *)0x800000F8>>2),__OSPlayTimeAlarmExpired);
+ __OSExpireTime=M2C_FIELD(__OSExpireAlarm,s64 *,8);
+ OSReport("PlayTime: %d seconds left\n",remain);
+ break;
+ }
+ break;
+ case -1017: break;
+ }
+done:
+ ESP_CloseLib();
+}
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
