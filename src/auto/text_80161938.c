@@ -241,8 +241,8 @@ void *fn_80163FB0(void *arg0, s32 arg1) {
 #pragma dont_inline off
 
 void fn_80164018(void *arg0) {
-    M2C_UNK fn_80164050();
-    fn_80164050();
+    void fn_80164050(void *);
+    fn_80164050(arg0);
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
