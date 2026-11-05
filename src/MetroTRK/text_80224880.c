@@ -1345,10 +1345,8 @@ s32 fn_80226CB4(TRKBufferBody *buffer, u32 *data, s32 count) {
     s32 err;
     s32 i;
 
-    i = 0;
-    err = 0;
-    while (err == 0 && i < count) {
-        value = *data;
+    for (i = 0, err = 0; err == 0 && i < count; i++) {
+        value = data[i];
         if (lbl_805700B8 != 0) {
             p = (const u8 *) &value;
         } else {
@@ -1359,8 +1357,6 @@ s32 fn_80226CB4(TRKBufferBody *buffer, u32 *data, s32 count) {
             p = (const u8 *) &swapped;
         }
         err = TRKAppendBufferInline(buffer, p, 4);
-        data++;
-        i++;
     }
     return err;
 }
