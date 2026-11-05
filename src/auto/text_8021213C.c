@@ -11,6 +11,7 @@ struct Value12E34 {
 void *str; s32 value,flags;
 ~Value12E34() { if(this) { void *p=str; if(p && --M2C_FIELD(p,s32 *,8)==0) fn_8037D0E8(p,0); } }
 };
+#pragma global_optimizer reset
 #pragma cplusplus reset
 typedef struct Pair130A4 { s32 a,b; } Pair130A4;
 typedef union Wide130A4 { u64 v; Pair130A4 p; } Wide130A4;
