@@ -920,6 +920,27 @@ M2C_UNK fn_8022CC3C(void) {
 }
 #pragma dont_inline off
 
+void fn_802371DC(void);
+void fn_802371E0(void);
+void fn_8022FC94(void);
+void fn_8022FC10(void);
+void fn_8022FCBC(void);
+void fn_8022CC64(void) {
+fn_802371DC();
+if (lbl_80450DF8.unk0 != 0) { fn_802371E0(); return; }
+lbl_80450DF8.unk0=1;
+fn_802371E0();
+if(lbl_80450DF8.unk8) lbl_80450DF8.unk8(lbl_80450DF8.unkC);
+lbl_80450DF8.unk0=3; fn_8022FC94();
+lbl_80450DF8.unk0=4; fn_8022FC10();
+lbl_80450DF8.unk0=5; fn_8022C3B4();
+lbl_80450DF8.unk0=6; fn_8022FC10();
+lbl_80450DF8.unk0=7; fn_8022FC94();
+lbl_80450DF8.unk0=9; fn_8022FCBC();
+lbl_80450DF8.unk0=0;
+if(lbl_80450DF8.unk10) lbl_80450DF8.unk10(lbl_80450DF8.unk14);
+}
+
 void fn_8022CD34(s32 arg0, s32 arg1) {
     M2C_UNK fn_80237FF8(s32);
     fn_80237FF8(arg1);
