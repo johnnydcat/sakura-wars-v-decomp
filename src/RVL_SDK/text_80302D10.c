@@ -1174,7 +1174,7 @@ M2C_UNK OSRestoreInterrupts(M2C_UNK);
 s32 OSGetTick(void);
 void fn_80309DF0(s32,void(*)(s32,s32));
 void fn_80304D30(void);
-void fn_80306570(void);
+void fn_80306570(u32);
 M2C_UNK DVDLowRequestError(void(*)(void));
 s32 fn_8030C880(s32);
 void fn_8030C0A0(void*,u32,u32,void(*)(void));
