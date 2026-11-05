@@ -7208,6 +7208,30 @@ void fn_800C31C8(void *arg0) {
     M2C_FIELD(arg0, void **, 0x14) = NULL;
 }
 
+s32 fn_800C3220(void *arg0, s32 arg1, s32 arg2) {
+s32 fn_800C3328(void *,s32,u32);
+s32 fn_8037D2CC(s32,s32,s32);
+s32 base, aligned;
+u32 size;
+void *node;
+node=M2C_FIELD(arg0,void **,0x14);
+if(!node) return 0;
+size=arg1+0x4C;
+while(node) {
+if((arg2 || M2C_FIELD(node,s32 *,0xC)==0) && size<(u32)(M2C_FIELD(node,s32 *,4)-M2C_FIELD(node,s32 *,8)) && fn_800C3328(arg0,M2C_FIELD(node,s32 *,0),size)) {
+base=fn_8037D2CC(M2C_FIELD(node,s32 *,0),size,0);
+aligned=(base+0x4C)&~0x3F;
+M2C_FIELD(aligned,s32 *,-4)=base;
+M2C_FIELD(aligned,void **,-12)=node;
+M2C_FIELD(aligned,u32 *,-8)=size;
+M2C_FIELD(node,u32 *,8)+=size;
+return aligned;
+}
+node=M2C_FIELD(node,void **,0x10);
+}
+return 0;
+}
+
 void fn_800C3308(s32 arg0, s32 arg1) {
     void fn_8037D0E8(void *, s32);
     void *heap = M2C_FIELD(arg1, void **, -0xC);
