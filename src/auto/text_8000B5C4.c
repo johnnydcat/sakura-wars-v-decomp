@@ -4276,6 +4276,8 @@ void fn_8001595C(void) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_80015970(s32 a,s32 b) {
 s32 fn_803AB584(s32);
 void *fn_8001787C(s32);
@@ -4297,6 +4299,7 @@ fn_8000ECA8(lbl_803B72F0);return 1;
 }}
 fn_8000ED4C(lbl_803B72F0+0x20);return 0;
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
