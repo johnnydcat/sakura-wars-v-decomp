@@ -12172,7 +12172,6 @@ void fn_8011AFD0(void *arg0, f32 arg1) {
     void *p;
     f32 y;
     f32 z;
-    f32 x;
 
     p = M2C_FIELD(arg0, void **, 0x4C);
     fn_801C8D28(p);
@@ -12184,11 +12183,11 @@ void fn_8011AFD0(void *arg0, f32 arg1) {
     }
     z = M2C_FIELD(arg0, f32 *, 0xC8) + fn_8039E128(lbl_805728E4 * arg1) - arg1;
     y = M2C_FIELD(arg0, f32 *, 0xC4) + fn_8039E128(lbl_805728E4 * arg1) - arg1;
-    x = M2C_FIELD(arg0, f32 *, 0xC0) + fn_8039E128(lbl_805728E4 * arg1);
+    M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC0) + fn_8039E128(lbl_805728E4 * arg1);
     M2C_FIELD(arg0, f32 *, 0xC4) = y;
     M2C_FIELD(arg0, f32 *, 0xC8) = z;
     M2C_FIELD(arg0, f32 *, 0xCC) = lbl_805728D0;
-    M2C_FIELD(arg0, f32 *, 0xC0) = x - arg1;
+    M2C_FIELD(arg0, f32 *, 0xC0) -= arg1;
 }
 
 M2C_UNK fn_8011A454(void *arg0, s32 arg1) {
@@ -19727,9 +19726,9 @@ void fn_8013B448(s32 arg0) {
     fn_8013B364(arg0 - 0x34);
 }
 
-void fn_8013B450(s32 arg0) {
-    M2C_UNK fn_8013AA5C(s32);
-    fn_8013AA5C(arg0 - 0x34);
+void fn_8013B450(s32 arg0, s32 arg1) {
+    void fn_8013AA5C(void *, s32);
+    fn_8013AA5C((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_8013B458(s32 arg0, s32 arg1) {
