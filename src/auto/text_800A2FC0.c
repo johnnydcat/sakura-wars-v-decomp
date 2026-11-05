@@ -383,6 +383,7 @@ typedef struct Vec12 {
     f32 z;
 } Vec12;
 extern Vec12 lbl_803ED664;
+typedef struct { u8 pad0[0x44]; f32 timer; u32 unk48; u32 state; u8 pad50[0x6C]; f32 duration, elapsed; } StateDAAB4;
 extern void *lbl_8056FEDC;
 extern f32 lbl_805720B0, lbl_805720B4, lbl_805720B8, lbl_805720BC, lbl_805720C0, lbl_805720C4;
 
