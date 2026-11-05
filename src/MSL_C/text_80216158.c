@@ -548,6 +548,38 @@ s32 fn_80216AB8(u8 *x, u8 *y) {
     return *(s16 *)(x + 2) < *(s16 *)(y + 2);
 }
 
+void fn_80217094(decimal *d, f64 x) {
+    decimal a;
+    decimal b;
+    union { f64 d; u32 w[2]; } bits;
+    s32 exponent;
+    s32 n;
+    s8 sign = fn_80218968(x) != 0;
+    if (x == 0.0) {
+        d->sign = sign; d->exp = 0; d->sig.length = 1; d->sig.text[0] = 0;
+        return;
+    }
+    if (fn_80218980(x) <= 2) {
+        d->sign = sign; d->exp = 0; d->sig.length = 1;
+        d->sig.text[0] = fn_80218980(x) == 1 ? 'N' : 'I';
+        return;
+    }
+    if (sign) x = -x;
+    x = fn_80224240(x, &exponent);
+    bits.d = x;
+    {
+        u32 high = bits.w[0] | 0x100000;
+        u32 low = bits.w[1];
+        n = 32 - __cntlzw((low - 1) & ~low);
+        if (low == 0) n = 32 - __cntlzw((high - 1) & ~high) + 32;
+    }
+    n = 53 - n;
+    fn_802166B8(&b, exponent - n);
+    fn_80216268((u8 *)&a, fn_80215FCC(fn_802242C8(x, n)));
+    fn_80216344(d, &a, &b);
+    d->sign = sign;
+}
+
 void __prep_buffer(MslFile *file) {
     file->buffer_ptr = file->buffer;
     file->buffer_len = file->buffer_size;
@@ -1872,7 +1904,7 @@ f64 fn_802240F0(f64 x) {
  if(exponent<0) {
  if(lbl_80574F18+x>lbl_80574F20) {
  if(high>=0) {low=0;high=0;}
- else if((high&0x7FFFFFFF)|low) {high=0xBFF00000;low=0;}
+ else if(((high&0x7FFFFFFF)|low)!=0) {high=0xBFF00000;low=0;}
  }
  } else {
  mask=0xFFFFF>>exponent;
