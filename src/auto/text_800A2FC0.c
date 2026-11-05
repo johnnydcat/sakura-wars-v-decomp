@@ -5906,6 +5906,19 @@ s32 fn_800C218C(void *arg0, s32 arg1) {
     return 0;
 }
 
+void fn_800C2208(void *arg0,s32 arg1) {
+M2C_UNK fn_8001FDAC(s32,s32,s32);
+M2C_UNK fn_80379D08(const char *,...);
+extern const u8 lbl_803B97A8[];
+void fn_800C2338(void *,s32);
+char buf[0x28];
+if(M2C_FIELD(M2C_FIELD(arg0,void **,0x14),s32 *,0x40)==0) {fn_800C2338(arg0,arg1);return;}
+fn_8001FDAC(M2C_FIELD(arg0,s32 *,0x18),M2C_FIELD(arg0,s32 **,0x1C)[arg1*2],0);
+M2C_FIELD(arg0,s32 **,0x1C)[arg1*2]=0;
+fn_800C1D2C(arg0,(s32)buf,arg1);
+fn_80379D08((const char *)lbl_803B97A8+0x8B,buf);
+}
+
 void fn_800C22A8(void *arg0, s32 arg1) {
     M2C_UNK fn_8001FDAC(s32, s32, s32);
     M2C_UNK fn_80379D08(const char *, ...);
