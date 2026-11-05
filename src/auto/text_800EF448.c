@@ -15024,7 +15024,7 @@ s32 fn_8012C94C(void *arg0, s32 *arg1) {
 }
 
 s32 fn_8012C95C(s32 arg0, s32 *arg1) {
-    M2C_UNK fn_8012C9E8();
+    M2C_UNK fn_8012C9E8(s32);
     M2C_UNK fn_8012CAC0(s32);
     M2C_UNK fn_8012CB4C(void *);
     M2C_UNK fn_8012CC14(s32);
