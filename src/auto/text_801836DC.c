@@ -44,12 +44,7 @@ typedef struct Big72 {
     u32 w[18];
 } Big72;
 typedef struct DrawQuad { u32 words[16]; } DrawQuad;
-static inline void Draw_SetIndex(void *ctx, u32 value) {
- if (M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)!=value) {
- fn_80362BB0((s32)ctx);
- M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=value&65535;
- }
-}
+
 extern const DrawQuad lbl_803C4DF0;
 M2C_UNK fn_801BC0DC(void *);
 M2C_UNK fn_8036AF3C(s32, f32);
