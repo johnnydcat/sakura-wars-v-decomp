@@ -7,7 +7,7 @@ typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry80363
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
 typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
-static inline void CopyMaterialColor(CameraVec4 *v, f32 x, f32 y, f32 z, f32 w) { v->w=w; v->x=x; v->y=y; v->z=z; }
+static inline void CopyMaterialColor(CameraVec4 *v, f32 z, f32 y, f32 x, f32 w) { v->x=x; v->y=y; v->z=z; v->w=w; }
 typedef struct ColorVertex { f32 x, y, z; s32 color; } ColorVertex;
 typedef struct TextureHeaderOwner {
  u8 pad0[0xDA0]; s32 data;
@@ -2783,6 +2783,43 @@ s32 fn_803603D8(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
  M2C_FIELD(sp8,s32*,0x48)=M2C_FIELD(arg0,s32*,0x120);
  return 1;
 }
+
+M2C_UNK fn_80360774(void *arg0) {
+    s32 fn_803603D8(void *, s32, f32, f32, f32, f32);
+    s32 fn_8036050C(void *, s32, f32, f32, f32, f32);
+    u64 *fn_80372FA8(void);
+    f32 fn_80381560(s32);
+    extern const f32 lbl_8057563C;
+    extern const f32 lbl_80575648;
+    f32 x, y, h, len, w;
+    f32 scale;
+    u16 flags;
+
+    if (M2C_FIELD(arg0, s32 *, 0x1F8) == 0) {
+        return;
+    }
+    scale = fn_80381560(M2C_FIELD(fn_80372FA8(), s32 *, 0x1C));
+    len = scale / (lbl_80575648 * fn_80381560(M2C_FIELD(arg0, s32 *, 0x224)));
+    x = (f32) M2C_FIELD(arg0, s32 *, 0x214);
+    y = (f32) M2C_FIELD(arg0, s32 *, 0x218);
+    h = (f32) (-(M2C_FIELD(arg0, s32 *, 0x21C) * 2));
+    len *= (f32) M2C_FIELD(arg0, s32 *, 0x20C) * M2C_FIELD(arg0, f32 *, 0x220);
+    flags = M2C_FIELD(arg0, u16 *, 0x1F4);
+    if (flags & 0x40) {
+        len *= lbl_8057563C;
+    }
+    if (flags & 0x20) {
+        fn_803603D8(arg0, 0xFF0000FF, x, y, x + len, y + h);
+    } else {
+        fn_803603D8(arg0, 0xFF0000FF, x, y, x + h, y + len);
+    }
+    w = (f32) M2C_FIELD(arg0, s32 *, 0x20C) * M2C_FIELD(arg0, f32 *, 0x220);
+    if (flags & 0x40) {
+        w *= lbl_8057563C;
+    }
+    fn_8036050C(arg0, -1, x, y, (f32) ((M2C_FIELD(arg0, s32 *, 0x228) + 1) * M2C_FIELD(arg0, s32 *, 0x21C)), w);
+}
+
 #pragma dont_inline reset
 void fn_80360E08(void) {
     M2C_UNK fn_8039F204();
@@ -4607,22 +4644,15 @@ case 16: div = 2; break;
 if (code >= 0x8140 && code <= 0x839F) {
 c = code - 0x8140;
 size = M2C_FIELD(arg0, u16 *, 0xDE0) * M2C_FIELD(arg0, u16 *, 0xDE2) / div;
-ret = M2C_FIELD(arg0, u8 **, 0xDA0) + c * size + 0x20;
-ret -= ((c >> 8) << 6) * size;
+ret = M2C_FIELD(arg0, u8 **, 0xDA0) + c * size + 0x20 - ((c >> 8) << 6) * size;
 } else if (code >= 0x8890 && code <= 0x8FFF) {
 c = code - 0x8800;
 size = M2C_FIELD(arg0, u16 *, 0xDE0) * M2C_FIELD(arg0, u16 *, 0xDE2) / div;
-ret = M2C_FIELD(arg0, u8 **, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC0);
-ret += (u8)c * size;
-ret += (c >> 8) * (size * 0xC0);
-ret -= size * 0x90;
+ret = M2C_FIELD(arg0, u8 **, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC0) + (u8)c * size + (c >> 8) * (size * 0xC0) - size * 0x90;
 } else if (code >= 0x9040 && code <= 0x987F) {
 c = code - 0x9000;
 size = M2C_FIELD(arg0, u16 *, 0xDE0) * M2C_FIELD(arg0, u16 *, 0xDE2) / div;
-ret = M2C_FIELD(arg0, u8 **, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC4);
-ret += (u8)c * size;
-ret += (c >> 8) * (size * 0xC0);
-ret -= size << 6;
+ret = M2C_FIELD(arg0, u8 **, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC4) + (u8)c * size + (c >> 8) * (size * 0xC0) - (size << 6);
 } else {
 e = M2C_FIELD(arg0, u32 **, 0xDB4);
 for (i = 0; i < M2C_FIELD(arg0, s32 *, 0xDC8); i++, e += 2) {
