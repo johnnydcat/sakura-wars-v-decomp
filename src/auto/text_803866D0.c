@@ -280,7 +280,6 @@ void fn_80386A20(const Color4f *arg0) {
 }
 
 void fn_80386C4C(Color4f *arg0, s32 width, s32 height, f32 x, f32 y) {
-    extern const f32 lbl_805758B4;
 #pragma dont_inline on
 
     fn_80386A20(arg0);
@@ -291,16 +290,16 @@ void fn_80386C4C(Color4f *arg0, s32 width, s32 height, f32 x, f32 y) {
 
     *(volatile f32 *)0xCC008000 = x;
     *(volatile f32 *)0xCC008000 = y;
-    *(volatile f32 *)0xCC008000 = lbl_805758B4;
+    *(volatile f32 *)0xCC008000 = 1.0f;
     *(volatile f32 *)0xCC008000 = (f32)width + x;
     *(volatile f32 *)0xCC008000 = y;
-    *(volatile f32 *)0xCC008000 = lbl_805758B4;
+    *(volatile f32 *)0xCC008000 = 1.0f;
     *(volatile f32 *)0xCC008000 = (f32)width + x;
     *(volatile f32 *)0xCC008000 = (f32)height + y;
-    *(volatile f32 *)0xCC008000 = lbl_805758B4;
+    *(volatile f32 *)0xCC008000 = 1.0f;
     *(volatile f32 *)0xCC008000 = x;
     *(volatile f32 *)0xCC008000 = (f32)height + y;
-    *(volatile f32 *)0xCC008000 = lbl_805758B4;
+    *(volatile f32 *)0xCC008000 = 1.0f;
 }
 
 void fn_80387F70(void) {
@@ -10604,6 +10603,35 @@ u8 *fn_803AB950(u8 *arg0, u8 *arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_803ABA38(void *arg0, s32 arg1) {
+ s32 next; s32 node; void *prev; void *after;
+ if (arg0 != NULL) {
+ node = M2C_FIELD(arg0,s32 *,0x20);
+ M2C_FIELD(arg0,void **,0x10)=lbl_80439F30;
+ while(node != 0) {
+ next=M2C_FIELD(node,s32 *,0x24);
+ if (!(M2C_FIELD(node,u32 *,0x18)&0x80000000)) ((VNode *)node)->onRemove();
+ delete (VNode *)node; node=next;
+ }
+ prev=M2C_FIELD(arg0,void **,0x28);
+ M2C_FIELD(arg0,void **,0x20)=NULL;
+ if(prev != NULL) {
+ if(M2C_FIELD(prev,void **,0x20)==arg0) M2C_FIELD(prev,void **,0x20)=M2C_FIELD(arg0,void **,0x24);
+ else M2C_FIELD(prev,void **,0x24)=M2C_FIELD(arg0,void **,0x24);
+ } else M2C_FIELD(M2C_FIELD(arg0,void **,0x30),void **,0x18)=M2C_FIELD(arg0,void **,0x24);
+ after=M2C_FIELD(arg0,void **,0x24);
+ if(after != NULL) M2C_FIELD(after,void **,0x28)=M2C_FIELD(arg0,void **,0x28);
+ if(arg0 != NULL) {
+ M2C_FIELD(arg0,void **,0x10)=lbl_803DF4E0;
+ M2C_FIELD(arg0,s32 *,0)=0x44414544;
+ }
+ if(arg1>0) fn_8000D810(arg0);
+ }
+ return arg0;
+}
+#pragma cplusplus reset
 
 #pragma push
 #pragma dont_inline on
