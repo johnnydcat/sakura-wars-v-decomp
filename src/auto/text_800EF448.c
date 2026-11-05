@@ -239,11 +239,6 @@ typedef struct {
     f32 w;
 } Vec4;
 
-#pragma cplusplus on
-extern "C" s32 fn_801866F0(void *, s32);
-extern "C" s32 fn_80142D94(void *, Vec4 *, void *, s32, s32, s32, Vec4, f32);
-#pragma cplusplus reset
-
 typedef struct {
     u8 pad[0x4D0];
     u32 kind;
@@ -22007,7 +22002,7 @@ void fn_80143EE0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s
     s16 y;
     s16 x;
     s16 i;
-    u32 *e;
+    u8 *e;
 
     for (y = arg7; y <= arg8; y++) {
         for (x = arg5; x <= arg6; x++) {
@@ -22015,13 +22010,14 @@ void fn_80143EE0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s
             if (x < 0) {
                 i = x + M2C_FIELD(arg0, s16 *, 0x78);
             }
-            e = M2C_FIELD(arg0, u32 **, 0x4C) + (i + y * M2C_FIELD(arg0, s16 *, 0x78)) * 4;
+            e = M2C_FIELD(arg0, u8 **, 0x4C);
+            e += (i + y * M2C_FIELD(arg0, s16 *, 0x78)) * 0x10;
             if (e != NULL) {
                 if (arg3 != 0) {
                     if (arg2 != 0) {
-                        e[1] |= arg4;
+                        M2C_FIELD(e, s32 *, 4) |= arg4;
                     } else {
-                        e[1] &= ~arg4;
+                        M2C_FIELD(e, s32 *, 4) &= ~arg4;
                     }
                 } else if (arg2 != 0) {
                     fn_801750D8(arg1);
