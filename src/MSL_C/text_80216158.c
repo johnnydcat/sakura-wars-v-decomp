@@ -590,6 +590,29 @@ s32 fn_80217ED0(MslFile *file) {
     return (flush_result || close_result) ? -1 : 0;
 }
 
+s32 fn_80217F8C(MslFile *file) {
+ s32 fn_802161FC(void);
+ s32 fn_80218168(MslFile *);
+ s32 pos;
+ if(file==NULL) return fn_802161FC();
+ if(file->error || file->file_kind==0) return -1;
+ if(file->io_mode==1) return 0;
+ if(file->io_state>=3) file->io_state=2;
+ if(file->io_state==2) file->buffer_len=0;
+ if(file->io_state!=1) {file->io_state=0;return 0;}
+ if(file->file_kind!=1) pos=0;
+ else pos=fn_80218168(file);
+ if(__flush_buffer(file,NULL)!=0) {
+ file->error=1;
+ file->buffer_len=0;
+ return -1;
+ }
+ file->position=pos;
+ file->io_state=0;
+ file->buffer_len=0;
+ return 0;
+}
+
 s32 fn_802180C0(MslFile *file) {
     extern s32 lbl_80570068;
     u8 kind;
@@ -1753,7 +1776,7 @@ f64 fn_80223970(f64 x, f64 y, s32 iy) {
 
 f64 fn_80223EB0(f64 x) {
 extern const f64 lbl_80574F00,lbl_80574F08;
-s32 hi,j; u32 lo,mask,tmp;
+s32 hi; u32 lo; s32 j; u32 mask,tmp;
 hi=*(s32*)&x;lo=((u32*)&x)[1];
 j=((hi>>20)&0x7ff)-1023;
 if(j<20){
