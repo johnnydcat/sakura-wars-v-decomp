@@ -3151,6 +3151,7 @@ extern "C" void fn_801EC150(void *arg0) {
 }
 
 #pragma cplusplus off
+#pragma dont_inline on
 void fn_801EC22C(void *arg0) {
     extern const f32 lbl_80574228;
     extern const f32 lbl_8057422C;
