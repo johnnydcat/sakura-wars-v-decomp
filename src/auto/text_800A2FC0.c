@@ -17117,7 +17117,6 @@ extern const f32 lbl_805720AC;
     void *arg0=input;
     u8 *base=(u8*)lbl_803ED5F8;
     s32 temp_r0;
-    s32 temp_r5_2;
     s32 var_r29;
     void *temp_r3;
     void *temp_r3_2;
@@ -17126,6 +17125,7 @@ extern const f32 lbl_805720AC;
     void *temp_r3_5;
     void *temp_r4;
     s32 temp_r5;
+    s32 temp_r5_2;
 
     if ((s32) M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
         temp_r4 = M2C_FIELD(arg0, void **, 0x50);
@@ -17162,22 +17162,23 @@ extern const f32 lbl_805720AC;
             }
             fn_8000CD34(1, 0, 0);
             temp_r0 = M2C_FIELD(arg0, s32 *, 0x68);
-            if(temp_r0==0) {
+            switch ((u32)temp_r0) {                      /* irregular */
+            case 0:
                 temp_r3_2 = (u8*)base + 0x30;
                 SetStateDA7B8(arg0,(Triple*)temp_r3_2);
                 return;
-            } else if(temp_r0==1) {
+            case 1:
                 temp_r3_3 = (u8*)base + 0x3C;
                 SetStateDA7B8(arg0,(Triple*)temp_r3_3);
                 return;
-            } else if(temp_r0==2) {
+            case 2:
                 temp_r3_4 = (u8*)base + 0x48;
                 SetStateDA7B8(arg0,(Triple*)temp_r3_4);
                 return;
-            } else {
+            default:
                 temp_r3_5 = (u8*)base + 0x54;
                 SetStateDA7B8(arg0,(Triple*)temp_r3_5);
-
+                break;
             }
         }
     }
@@ -17225,7 +17226,7 @@ void fn_800DB414(void*);
 M2C_UNK fn_800160A8(s32);
 void fn_8001595C();
 void *p;
-f32 t, elapsed, duration;
+f32 t;
 u32 next;
 switch(((StateDAAB4*)arg0)->state){
 case 0:
@@ -17257,10 +17258,8 @@ case 10:
 ((VMotion*)M2C_FIELD(arg0,void**,0x60))->v03(0x33,1);
 #pragma cplusplus reset
 next=((StateDAAB4*)arg0)->state+1;
-duration=lbl_805720B8;
-elapsed=lbl_805720BC;
-((StateDAAB4*)arg0)->duration=duration;
-((StateDAAB4*)arg0)->elapsed=elapsed;
+((StateDAAB4*)arg0)->duration=lbl_805720B8;
+((StateDAAB4*)arg0)->elapsed=lbl_805720BC;
 ((StateDAAB4*)arg0)->state=next;
 break;
 case 11:
