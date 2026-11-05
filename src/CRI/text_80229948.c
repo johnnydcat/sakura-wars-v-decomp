@@ -15826,7 +15826,7 @@ s32 fn_80275B40(void *arg0, s32 arg1, s32 *arg2) {
 M2C_UNK memcpy();
 u8 buf[6];
 u8 *p;
-s32 n,m,last,total,i,found,value;
+s32 n,m,total,last,i,found,value;
 *arg2=0;
 found=fn_80257470(M2C_FIELD(arg0,s32 *,0),M2C_FIELD(arg0,s32 *,4),arg1);
 if(found) { *arg2=fn_802573D0((u8 *)found); return found; }
