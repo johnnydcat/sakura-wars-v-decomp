@@ -1,5 +1,14 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void Report80241C20(void *message, void *prefix) {
+ void fn_80249918(void *,s32,void *);
+ void fn_8024992C(void *,s32,void *);
+ void fn_80244D04(void *);
+ u8 buffer[64];
+ fn_80249918(buffer,64,prefix);
+ fn_8024992C(buffer,64,message);
+ fn_80244D04(buffer);
+}
 #include "stdarg.h"
 #pragma push
 #pragma sdata_threshold 0
@@ -3922,6 +3931,7 @@ s32 fn_8023F9F8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
 
+#pragma global_optimizer off
 void fn_8023FA58(void *arg0, s32 arg1) {
 extern s32 lbl_804552BC[8];
 extern s32 lbl_804552C0[8];
@@ -3951,7 +3961,7 @@ M2C_FIELD(arg0,s32 *,0x18)=(arg1+count-1)/arg1;
 M2C_FIELD(arg0,s32 *,0x1C)=(pos*old)/arg1;
 M2C_FIELD(arg0,s32 *,0x20)=M2C_FIELD(arg0,s32 *,0x24)*arg1;
 }
-
+#pragma global_optimizer reset
 s32 fn_8023FB1C(void *arg0) {
     extern s32 lbl_804552BC[8];
     extern s32 lbl_804552C0[8];
@@ -11090,14 +11100,14 @@ void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 }
 
 void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 a;
-    s32 b;
+    s32 a = 60000 / arg4;
+    s32 b = 1000 / arg4;
+    s32 t;
 
-    a = 60000 / arg4;
-    b = 1000 / arg4;
-    *arg2 = a * (M2C_FIELD(arg1, s32 *, 8) * 3600 + M2C_FIELD(arg1, s32 *, 0xC) * 60 + M2C_FIELD(arg1, s32 *, 0x10))
-          + b * (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18))
-          + M2C_FIELD(arg1, s16 *, 0x1E) * (b / 2);
+    t = a * (M2C_FIELD(arg1, s32 *, 8) * 3600 + M2C_FIELD(arg1, s32 *, 0xC) * 60 + M2C_FIELD(arg1, s32 *, 0x10));
+    t += b * (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18));
+    t += M2C_FIELD(arg1, s16 *, 0x1E) * (b / 2);
+    *arg2 = t;
     *arg3 = arg0 / arg4;
 }
 
