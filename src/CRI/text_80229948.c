@@ -7038,6 +7038,9 @@ memset(&state->report,0,8);
 }
 }
 
+#pragma push
+#pragma global_optimizer off
+#pragma peephole off
 s32 fn_80245E70(s32 *arg0) {
     extern const u8 lbl_803CE0E0[440];
     HookState *state=&lbl_80460E38;
@@ -7065,6 +7068,7 @@ s32 fn_80245E70(s32 *arg0) {
     }
     return result;
 }
+#pragma pop
 
 s32 fn_802460A4(u8 *p, s32 arg1, s32 arg2) {
  s32 fn_80245F84(s32,s32,s16 *,void *,void *,void *,void *,void *,void *,void *,void *);
