@@ -3450,6 +3450,8 @@ s32 fn_80235B18(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x90);
 }
 
+#pragma push
+#pragma sdata_threshold 0
 #pragma use_lmw_stmw on
 void fn_80235F98(void *arg0) {
     extern void (*lbl_80453AA8)(void *, s32, s16 *, s16 *);
@@ -3484,6 +3486,7 @@ void fn_80235F98(void *arg0) {
     }
 }
 #pragma use_lmw_stmw reset
+#pragma pop
 
 void fn_80235F98(void *);
 void fn_802370B4(void *);
@@ -7243,7 +7246,7 @@ s32 fn_80245E70(s32 *arg0) {
 #pragma opt_propagation on
 s32 fn_80245F84(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8, void *aC, void *a10) {
  s8 *arg3=a3, *arg4=a4;
- u8 *arg5=a5,*arg6=a6;
+ s8 *arg5=a5,*arg6=a6;
  s32 *arg7=a7,*arg_sp8=a8,*arg_spC=aC;
  s16 *arg_sp10=a10;
  u8 type;
@@ -8656,8 +8659,7 @@ s32 fn_8024E658(s32 fmt, ...) {
   M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_80413050+4);
  }
  fn_80244ED8((s32)lbl_8046E578);
- obj=lbl_8046E738[0];
- if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_80413050+0x6C);
+ if(lbl_8046E738[0]) M2C_FIELD(*(void **)lbl_8046E738[0],void (**)(void *,void *),0x24)(lbl_8046E738[0],lbl_80413050+0x6C);
 }
 
 void fn_8024E774(void) {
@@ -13704,6 +13706,40 @@ s32 fn_802754C0(void *arg0) {
     return 1;
 ret0:
     return 0;
+}
+
+void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
+ void fn_802776D0(s64,s32,s32,s32,void *);
+ void fn_802778A8(void *,void *);
+ void *sub=(u8*)arg0+0xD98;
+ s32 a=M2C_FIELD(arg1,s32*,0x10);
+ s32 b=M2C_FIELD(arg1,s32*,0x1C);
+ s32 index=M2C_FIELD(arg1,s32*,0x14);
+ if(time>=0) {
+ fn_802776D0(time,a,b,index,(u8*)sub+0x1C);
+ return;
+ }
+ if(M2C_FIELD(sub,s32*,0x68)==0) {
+ if(M2C_FIELD(arg0,s32*,0x2670)==0) {
+ M2C_FIELD(sub,s32*,0x1C)=a;
+ M2C_FIELD(sub,s32*,0x20)=0;
+ M2C_FIELD(sub,s32*,0x24)=0;
+ M2C_FIELD(sub,s32*,0x28)=0;
+ M2C_FIELD(sub,s32*,0x2C)=0;
+ M2C_FIELD(sub,s32*,0x30)=0;
+ return;
+ }
+ } else {
+ if(flag) {
+ s16 v;
+ fn_802778A8((u8*)sub+0x6C,(u8*)sub+0x1C);
+ v=M2C_FIELD(sub,s16*,0x3A);
+ M2C_FIELD(sub,s16*,0x4D2)=v;
+ M2C_FIELD((u8*)sub+(index%64)*4,s16*,0x4D2)=v;
+ return;
+ }
+ M2C_FIELD(sub,CriState24*,0x1C)=M2C_FIELD(sub,CriState24*,0x6C);
+ }
 }
 
 #pragma use_lmw_stmw on
