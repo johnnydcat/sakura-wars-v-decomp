@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern const s32 lbl_803D1C64[25];
 extern u8 lbl_804552C4[12];
 s32 fn_80304440(void *);
 s32 fn_803086D0(void *);
@@ -10717,6 +10718,52 @@ extern const char lbl_803D0380[1552];
  }
 }
 
+void fn_80252DB8(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8024E658(s32, ...);
+    void fn_8024D714(void *, s32);
+    void fn_8024DF1C(void *, s32);
+    M2C_UNK fn_802522BC(void *, s32);
+    M2C_UNK fn_802529CC(void *);
+    s32 fn_80253358(s32 *);
+    s32 fn_8025367C(void *);
+    void fn_802546A4(s32);
+    s32 fn_8022C920(s32, s32, s32, s32, s32, s32);
+    extern const char lbl_803D0380[1552];
+    s32 sp10;
+    s32 sp8;
+    s32 spC;
+    s32 temp_r31;
+
+    if (fn_80253358((s32 *) arg0) != 1) {
+        fn_8024E658((s32) (lbl_803D0380 + 0x465));
+        return;
+    }
+    temp_r31 = fn_8025367C(arg0);
+    fn_8024D714(arg0, 0);
+    fn_8024DF1C(arg0, 0);
+    if (fn_80253358((s32 *) arg0) != 1) {
+        fn_8024E658((s32) (lbl_803D0380 + 0x336));
+    } else {
+        fn_802546A4(1);
+        fn_802529CC(arg0);
+        M2C_FIELD(arg0, s32 *, 0x500) = temp_r31;
+        M2C_FIELD(arg0, s32 *, 0x514) = 2;
+        M2C_FIELD(arg0, s32 *, 0x518) = 0;
+        M2C_FIELD(arg0, s32 *, 0x51C) = 0;
+        M2C_FIELD(arg0, s32 *, 0x520) = 0;
+        fn_802522BC(arg0, 2);
+        fn_802546A4(0);
+    }
+    if (fn_8022C920(arg1, arg2, M2C_FIELD(arg0, s32 *, 0x4E8), (s32) &sp10, (s32) &sp8, (s32) &spC) == 0) {
+        M2C_FIELD(arg0, s32 *, 0x4F4) = sp10;
+        M2C_FIELD(arg0, s32 *, 0x4F8) = sp8;
+        M2C_FIELD(arg0, s32 *, 0x4FC) = spC;
+        M2C_FIELD(arg0, s32 *, 0x4F0) = 1;
+        return;
+    }
+    fn_8024E658((s32) (lbl_803D0380 + 0x490));
+}
+
 void fn_80252F08(void *arg0) {
     void fn_80253310();
     s32 temp_r5;
@@ -15578,6 +15625,32 @@ s32 fn_802754C0(void *arg0) {
 ret0:
     return 0;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80275B40(void *arg0, s32 arg1, s32 *arg2) {
+#pragma dont_inline on
+M2C_UNK memcpy();
+u8 buf[6];
+u8 *p;
+s32 n,m,total,i,found,value;
+*arg2=0;
+found=fn_80257470(M2C_FIELD(arg0,s32 *,0),M2C_FIELD(arg0,s32 *,4),arg1);
+if(found) { *arg2=fn_802573D0((u8 *)found); return found; }
+if(M2C_FIELD(arg0,s32 *,12)==0) return 0;
+n=3; if(M2C_FIELD(arg0,s32 *,4)<3) n=M2C_FIELD(arg0,s32 *,4);
+m=3; if(M2C_FIELD(arg0,s32 *,12)<3) m=M2C_FIELD(arg0,s32 *,12);
+memcpy(buf,M2C_FIELD(arg0,u8 **,0)+M2C_FIELD(arg0,s32 *,4)-n,n);
+memcpy(buf+n,M2C_FIELD(arg0,u8 **,8),m);
+total=n+m-3; p=buf;
+for(i=0;i<total;i++,p++) {
+value=fn_802573D0(p);
+if(value&arg1) { *arg2=value; return (s32)(M2C_FIELD(arg0,u8 **,0)+M2C_FIELD(arg0,s32 *,4)-n+i); }
+}
+found=fn_80257470(M2C_FIELD(arg0,s32 *,8),M2C_FIELD(arg0,s32 *,12),arg1);
+if(found) { *arg2=fn_802573D0((u8 *)found); return found; }
+return 0;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 u8 *fn_80275C88(void *arg0, s32 arg1, s32 *arg2) {
