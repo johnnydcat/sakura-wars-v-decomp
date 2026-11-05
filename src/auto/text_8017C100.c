@@ -18,6 +18,11 @@ static inline s32 VariantInt(const Variant *v) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8017E66C(void *);
+extern "C" void *fn_8001787C(s32);
+extern "C" void *fn_801C1D1C(void *,s32,void *);
+extern "C" void fn_8019C7D0(void *,s32,s32);
+extern "C" void fn_800A6BDC(s32,s32,Variant *);
 struct VSlotObj {
     virtual void v08();
     virtual void v0C(s32);
