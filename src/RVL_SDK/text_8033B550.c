@@ -1,11 +1,5 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static inline void Fill80340C20(f64 *p, f64 v) {
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        p[i] = v;
-    }
-}
 
 typedef struct Point8033E870 { f32 x, y; s8 state, valid; u8 pad[2]; } Point8033E870;
 extern f32 lbl_8056F860;
@@ -6990,17 +6984,19 @@ s32 fn_80357C40(void *input, u8 *arg1) {
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
  M2C_UNK memcpy(void*,void*,s32);
  SCParsedItem *item=(SCParsedItem*)arg1;
- s32 type;
- u32 n;
+ u32 type;
  u8 *p;
+ u32 n;
+ u8 header;
  memset(arg1,0,0x20);
- type=*(u8*)input & 0xE0;
- n=(*(u8*)input & 0x1F)+1;
+ header=*(u8*)input;
+ type=header & 0xE0;
+ n=(header & 0x1F)+1;
  item->name=(u8*)input+1;
  p=(u8*)input+n+1;
  item->nameLength=n;
  item->data=p;
- switch(type) {
+ switch((s32)type) {
  case 0x60: case 0xE0: item->dataLength=1; break;
  case 0x80: item->dataLength=2; break;
  case 0xA0: item->dataLength=4; break;
