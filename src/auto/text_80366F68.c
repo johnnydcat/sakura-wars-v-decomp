@@ -1,9 +1,9 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
-static u8 lbl_80510450[0x100];
-static u8 lbl_80510550[0x100];
-static Init75B94 init75B94;
+extern u8 lbl_80510450[];
+#define lbl_80510550 (lbl_80510450 + 0x100)
+#define init75B94 (*(Init75B94 *)(lbl_80510450 + 0x200))
 extern char lbl_803D9ED8[];
 extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
 extern void *lbl_80570A60;
