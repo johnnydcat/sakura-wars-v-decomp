@@ -188,13 +188,13 @@ void *fn_8007FA0C(void *,void *,s32);
 s32 fn_80083A9C(s32,s32,void **);
 extern char lbl_803E92B0[];
 void *items[65];
-void *item;
-void *group;
-s32 count;
 void **dst;
-s32 n,i;
+s32 count;
+void *group;
+void *item;
 void **p;
-void *a,*b;
+void *b,*a;
+s32 n,i;
 count=0;
 group=fn_8007F9D4(M2C_FIELD(arg0,void **,0x34),-1);
 dst=items;
@@ -209,7 +209,7 @@ group=fn_8007FA0C(M2C_FIELD(arg0,void **,0x34),group,-1);
 }
 for(n=count;n>=0;n--) {
 p=items+1;
-for(i=n-1;i>0;i--) {
+for(i=1;i<n;i++) {
 a=p[0]; b=p[-1];
 if(M2C_FIELD(M2C_FIELD(b,void **,0xA8),u32 *,0xE8)<M2C_FIELD(M2C_FIELD(a,void **,0xA8),u32 *,0xE8)) {
 p[-1]=a;p[0]=b;
