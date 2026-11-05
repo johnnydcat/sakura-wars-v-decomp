@@ -17165,9 +17165,9 @@ void fn_8012DDD0(s32 arg0, s32 arg1) {
     fn_8012DC7C((void *)(arg0 - 0x34), arg1);
 }
 
-void fn_8012DDD8(s32 arg0) {
-    M2C_UNK fn_8012DA98(s32);
-    fn_8012DA98(arg0 - 0x34);
+void fn_8012DDD8(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8012DA98(s32, s32);
+    fn_8012DA98(arg0 - 0x34, arg1);
 }
 
 void fn_8012DDE0(s32 arg0, s32 arg1) {
