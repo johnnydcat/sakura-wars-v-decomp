@@ -6710,6 +6710,7 @@ s32 fn_801A1444(void *arg0, s32 arg1) {
     return 0;
 }
 
+#pragma global_optimizer off
 void *fn_801A150C(void *arg0, s32 arg1, s32 arg2) {
     typedef struct { s32 a[3]; } Tbl3;
     M2C_UNK fn_800177E8(void *, s32);
@@ -6755,6 +6756,7 @@ fail:
     M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
     return arg0;
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_800121F0(s32);
