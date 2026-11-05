@@ -6637,6 +6637,30 @@ s32 fn_80243AC4(s32 arg0, s32 arg1, s32 arg2) {
     return temp_r31;
 }
 
+s32 fn_80243B24(s32 arg0, s32 arg1, s32 arg2) {
+void fn_80243EF0(s32);
+extern u8 lbl_80460228[];
+extern u8 lbl_80412018[48];
+extern const u8 lbl_803CDF80[16];
+s32 i;
+u8 *e;
+for (i = 0; i < 64; i++) {
+if (*(s8 *)(lbl_80460228 + i * 0x30 + 4) == 0) break;
+}
+if (i == 64) return 0;
+e = lbl_80460228 + i * 0x30;
+M2C_FIELD(e, s8 *, 4) = 1;
+M2C_FIELD(e, void **, 0) = lbl_80412018;
+M2C_FIELD(e, s8 *, 5) = arg0;
+M2C_FIELD(e, const void **, 8) = lbl_803CDF80;
+M2C_FIELD(e, s32 *, 0xC) = arg1;
+M2C_FIELD(e, s32 *, 0x10) = arg2 / 16;
+M2C_FIELD(e, void **, 0x28) = fn_80243A0C;
+M2C_FIELD(e, void **, 0x2C) = e;
+fn_80243EF0((s32)e);
+return (s32)e;
+}
+
 #pragma dont_inline on
 #pragma global_optimizer off
 void fn_80243C54(void *arg0) {
