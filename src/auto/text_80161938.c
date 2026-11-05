@@ -1000,7 +1000,7 @@ extern void *lbl_8056FF68;
 extern const f32 lbl_80573178,lbl_80573184;
 void *data,*entry,*sub;
 s32 flag;
-f32 z,y,x;
+f32 x,y,z;
 if(Mgr_getSub2()!=NULL) {
 data=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 entry=data ? (u8*)M2C_FIELD(data,void**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C : NULL;
@@ -1394,6 +1394,16 @@ extern "C" void fn_801683D0(void *arg0) {
 extern "C" M2C_UNK fn_80362BB0(void *);
 extern "C" M2C_UNK fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);
 extern "C" M2C_UNK fn_800BA014(void *);
+extern "C" M2C_UNK fn_80362BB0(void *);
+extern "C" M2C_UNK fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);
+extern "C" M2C_UNK fn_800BA014(void *);
+static inline void SndSetVolume(void *mgr, u32 vol) {
+    fn_80362BB0(mgr);
+    M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = vol & 0xFFFF;
+}
+static inline void SndPlay(void *obj, s32 id, s32 ch) {
+    fn_800B9CC8(obj, 0, 0, M2C_FIELD(obj, s32 *, 0x1C), M2C_FIELD(obj, s32 *, 0x20), id, ch);
+}
 M2C_UNK fn_801684B0(void *arg0) {
     extern void *lbl_805709A0;
     void *mgr;
@@ -2069,6 +2079,44 @@ void *fn_8016CD18(void *arg0, s32 arg1) {
         }
     }
     return NULL;
+}
+
+s32 fn_8016CFC0(void *arg0, void *arg1, s32 arg2) {
+    M2C_UNK fn_800BE474(s32, M2C_UNK);
+    s32 *fn_800BE5A4(s32 *);
+    M2C_UNK fn_8016D854(void *, s32);
+    M2C_UNK fn_8016DBA4(void *, s32, s32);
+    M2C_UNK fn_8016DF24(void *, s32);
+    M2C_UNK fn_8016F07C(void *, void *);
+    s32 fn_8016D0F0(s32, s32 *);
+    s32 node;
+    s32 *saved;
+    s32 next;
+
+    node = fn_800BE474((s32) arg1, 0);
+    if (arg2 == 0) {
+        if (fn_8016D854(arg0, node) != 0) {
+            saved = fn_800BE5A4((s32 *) node);
+            next = fn_800BE474((s32) arg1, 2);
+            if (fn_8016DBA4(arg0, fn_800BE474((s32) arg1, 1), next) != 0) {
+                node = (s32) fn_800BE5A4(fn_800BE5A4(saved));
+                if (fn_8016DF24(arg0, node) != 0) {
+                    node = (s32) fn_800BE5A4((s32 *) node);
+                    if (fn_8016F07C(arg0, (void *) node) != 0) {
+                        node = (s32) fn_800BE5A4((s32 *) node);
+                        goto verify;
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+verify:
+    if (fn_8016D0F0((s32) arg0, (s32 *) node) != 0) {
+        M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
+        return 1;
+    }
+    return 0;
 }
 
 s32 fn_8016D0F0(s32 arg0, s32 *arg1) {
