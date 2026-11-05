@@ -6,11 +6,10 @@ static inline s32 TextureFlags(s32 enabled) {
     if (enabled) flags = 2;
     return flags;
 }
-static inline void Init_80361BE4(s32 obj, s32 mode, s32 enabled) {
-    void fn_8039289C(s32, s32, s32);
+static inline s32 Flags_80361BE4(s32 enabled) {
     s32 flags = 0;
     if (enabled) flags = 2;
-    fn_8039289C(obj, mode, flags);
+    return flags;
 }
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
@@ -4232,6 +4231,41 @@ M2C_FIELD(arg0,u16*,0xDE8)=result;
 M2C_FIELD(arg0,u16*,0xDE6)=result*16;
 return 1;
 }
+
+s32 fn_803650D4(s32 arg0, s32 arg1, s32 arg2) {
+ void *fn_8037CF7C(s32,s32);
+ void fn_8037EDD0(s32,s32,s32);
+ u32 sp8;
+ s32 count;
+ s32 i;
+ s32 offset;
+ u32 *allocated;
+ u32 *p;
+ u32 v;
+ if(arg1==0 || arg2==0) return 0;
+ M2C_FIELD(arg0,s32*,0xDA4)=arg1;
+ M2C_FIELD(arg0,s32*,0xDA8)=arg2;
+ fn_8037EDD0((s32)&sp8,arg2+4,4);
+ v=sp8;
+ sp8=(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)));
+ count=(s32)sp8/8;
+ M2C_FIELD(arg0,s32*,0xDC8)=count;
+ allocated=fn_8037CF7C(count*8,0);
+ M2C_FIELD(arg0,u32**,0xDB4)=allocated;
+ if(!allocated)return 0;
+ p=allocated; i=0; offset=0;
+ while(i<M2C_FIELD(arg0,s32*,0xDC8)) {
+ fn_8037EDD0((s32)p,M2C_FIELD(arg0,s32*,0xDA8)+offset+0x10,4);
+ fn_8037EDD0((s32)(p+1),M2C_FIELD(arg0,s32*,0xDA8)+offset+0x14,4);
+ v=p[0]; offset+=8; i++;
+ p[0]=(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)));
+ v=p[1];
+ p[1]=(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)));
+ p+=2;
+ }
+ return 1;
+}
+
 #pragma dont_inline reset
 s32 fn_80365220(s32 arg0, s32 arg1) {
  s32 fn_80365758(void*);
@@ -4316,6 +4350,31 @@ s32 fn_80365744(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 s32 fn_80365758(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 0xE56) & 2;
+}
+
+s32 fn_80365764(void *arg0, f32 *out, u32 c) {
+    s32 fn_80365758(void *);
+    s32 fn_80365460(void *);
+    if (M2C_FIELD(arg0, s32 *, 0xE40) == 0) return 0;
+    if (fn_80365758(arg0)) {
+        if (c < 0x20) return 0;
+    } else if ((u8)(c + 0xE0) > 0x5F) return 0;
+    c -= 0x20;
+    if (fn_80365460(arg0) == 0) {
+        u16 w = M2C_FIELD(arg0, u16 *, 0xDDC);
+        u16 h = M2C_FIELD(arg0, u16 *, 0xDDE);
+        f32 x = (f32)((c & 15) * w);
+        f32 y = (f32)(((c >> 4) & 15) * h);
+        out[0] = x * M2C_FIELD(arg0, f32 *, 0xE58);
+        out[1] = y * M2C_FIELD(arg0, f32 *, 0xE5C);
+        out[2] = M2C_FIELD(arg0, f32 *, 0xE58) * (x + (f32)w);
+        out[3] = M2C_FIELD(arg0, f32 *, 0xE5C) * (y + (f32)h);
+        return M2C_FIELD(arg0, s32 *, 0xE40);
+    } else {
+        f32 *p = M2C_FIELD(arg0, f32 **, 0xE50) + (u8)c * 4;
+        out[0] = p[0]; out[1] = p[1]; out[2] = p[2]; out[3] = p[3];
+        return M2C_FIELD(arg0, s32 *, 0xE40);
+    }
 }
 
 s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
