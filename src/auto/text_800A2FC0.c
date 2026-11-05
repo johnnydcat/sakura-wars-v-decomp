@@ -3330,7 +3330,6 @@ void fn_800AB130(void *arg0) {
     fn_800AB470((s32)arg0);
 }
 
-#pragma global_optimizer reset
 void fn_800AB390(void *arg0) {
     void fn_800B9C4C();
     M2C_UNK fn_800BB240();
