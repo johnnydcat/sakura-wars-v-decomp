@@ -1,6 +1,6 @@
 /* Functions from 0x8032B814 to 0x8032CCB0, found by decomp-toolkit. */
 #include "common.h"
-extern const f32 lbl_803D84A0;
+extern const f32 lbl_803D84A0[];
 extern u16 lbl_80424088[];
 
 typedef struct Color8032B814 {
@@ -157,6 +157,26 @@ void *fn_8032CAF0(void *arg0, s32 arg1) {
         fn_8000D810();
     }
     return arg0;
+}
+
+void fn_8032CB30(f32 *out, void *arg1, u16 *text, s32 count, f32 scale) {
+s32 fn_8032C490(f32 *,void *,u16 *,s32,u8 *,f32);
+void fn_80330A20(void *,f32,f32);
+f32 box[4];
+u8 flag;
+s32 n;
+out[0]=lbl_803D84A0[0];out[2]=lbl_803D84A0[0];out[1]=lbl_803D84A0[0];out[3]=lbl_803D84A0[0];
+fn_80330A20(arg1,lbl_803D84A0[0],lbl_803D84A0[0]);
+do {
+box[0]=lbl_803D84A0[0];box[1]=lbl_803D84A0[0];box[2]=lbl_803D84A0[0];box[3]=lbl_803D84A0[0];
+n=fn_8032C490(box,arg1,text,count,&flag,scale);
+if(flag) fn_8032C490(box,arg1,lbl_80424088,1,&flag,scale);
+text+=n;count-=n;
+out[0]=out[0]>box[0]?box[0]:out[0];
+out[1]=out[1]>box[1]?box[1]:out[1];
+out[2]=out[2]<box[2]?box[2]:out[2];
+out[3]=out[3]<box[3]?box[3]:out[3];
+}while(count>0);
 }
 
 void *fn_8032CCA0(void) {
