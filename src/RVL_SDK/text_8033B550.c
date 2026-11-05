@@ -1123,6 +1123,46 @@ s32 fn_8033C800(s32 arg0, u32 arg1, void *arg2, u32 arg3, void *arg4, u32 arg5) 
     return ret;
 }
 
+s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK DCFlushRange(void *, s32);
+    u32 *e;
+    s32 i;
+    s32 p;
+    s32 off;
+    u32 v;
+    s32 ret;
+
+    ret = 0;
+    if (arg0 == NULL) {
+        ret = -4;
+    } else {
+        M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+        off = arg2 * 8;
+        i = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) = arg2;
+        M2C_FIELD(arg0, s32 *, 0x14) = arg3;
+        M2C_FIELD(arg0, s32 *, 0x18) = arg4;
+        for (p = 0; (u32)i < M2C_FIELD(arg0, u32 *, 0x14); i++, p += 8) {
+            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p + off);
+            DCFlushRange((void *)e[0], e[1]);
+            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p + off);
+            v = e[0];
+            e[0] = v ? v + 0x80000000 : 0;
+        }
+        p = 0;
+        for (i = 0; (u32)i < M2C_FIELD(arg0, u32 *, 0x10); i++, p += 8) {
+            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p);
+            DCFlushRange((void *)e[0], e[1]);
+            e = (u32 *)((u8 *)M2C_FIELD(arg0, void **, 0x18) + p);
+            v = e[0];
+            e[0] = v ? v + 0x80000000 : 0;
+        }
+        DCFlushRange(M2C_FIELD(arg0, void **, 0x18), (M2C_FIELD(arg0, u32 *, 0x10) + M2C_FIELD(arg0, u32 *, 0x14)) * 8);
+        M2C_FIELD(arg0, s32 *, 0x18) = arg4 ? arg4 + 0x80000000 : 0;
+    }
+    return ret;
+}
+
 s32 fn_8033CA70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     extern s32 hid_8056F814;
     void *iosAllocAligned(s32, u32, u32);
@@ -1484,15 +1524,15 @@ void fn_80341680(void) {
 
 #pragma push
 #pragma inline_depth(2)
-#pragma global_optimizer on
+#pragma global_optimizer off
 void *fn_80341690(void *arg0, u32 arg1) {
  s32 fn_80342910(void *,s32);
  void *node=NULL;
  void *found;
- while((node=(void *)fn_80342910(arg0,(s32)node))!=NULL) {
+ while((s32)(node=(void *)fn_80342910(arg0,(s32)node))!=0) {
  if(M2C_FIELD(node,u32 *,0x18)<=arg1 && arg1<M2C_FIELD(node,u32 *,0x1C)) {
  found=fn_80341690((u8 *)node+0xC,arg1);
- if(found!=NULL) return found;
+ if((s32)found!=0) return found;
  return node;
  }
  }
@@ -3985,15 +4025,16 @@ M2C_UNK fn_8034FC30(s32 encode, const u8 *string, void **pfont, s32 *pglyph) {
 
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-void *font; s32 glyph; s32 sheet, rem, row; M2C_UNK result;
+void *font; s32 glyph; s32 rem, sheet, row; u16 cols; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
 *arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
-rem = glyph - sheet*M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C);
-row = rem / M2C_FIELD(font,u16*,0x1A);
-*arg2 = (rem % M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x10);
+cols = M2C_FIELD(font,u16*,0x1A);
+rem = glyph - sheet*cols*M2C_FIELD(font,u16*,0x1C);
+row = rem / cols;
+*arg2 = (rem % cols)*M2C_FIELD(font,u16*,0x10);
 *arg3 = row*M2C_FIELD(font,u16*,0x12);
-if(arg4) *arg4 = *((u8*)font+M2C_FIELD(font,u16*,0x22)+glyph);
+if(arg4) *arg4 = ((u8*)font+M2C_FIELD(font,u16*,0x22))[glyph];
 return result;
 }
 
