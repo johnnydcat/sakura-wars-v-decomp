@@ -1,5 +1,6 @@
 /* Functions from 0x802B2E5C to 0x802B89E0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct TextureState3470 { s32 kind; u32 image; s32 wrapS,wrapT; } TextureState3470;
 #include "stdarg.h"
 #pragma cplusplus on
 struct Font802B3340 {
@@ -112,6 +113,66 @@ fn_802B3470(arg0,glyph,M2C_FIELD(arg0,f32 *,0x2C)+offset,M2C_FIELD(arg0,f32 *,0x
 M2C_FIELD(arg0,f32 *,0x2C)+=width;
 return width;
 }
+
+#pragma fp_contract off
+extern "C" void fn_802B3470(void *arg0,void *arg1,f32 x,f32 y,f32 z) {
+void fn_803139F0(s32,s32,s32);
+void fn_80314D70(void *,u32,u16,u16,u32,s32,s32,s32);
+void fn_80314FD0(void *,s32,s32,s32,s32,s32,f32,f32,f32);
+void fn_80315350(void *,s32);
+extern s32 lbl_804A65C0[4];
+extern const f32 lbl_80575220;
+u8 tex[32];
+s32 state[4];
+f32 right,bottom;
+u16 u0,v0,u1,v1;
+u8 width,height;
+u16 tx,ty,tw,th;
+s32 changed=0;
+width=M2C_FIELD(arg1,u8*,5); height=M2C_FIELD(arg1,u8*,7);
+tx=M2C_FIELD(arg1,u16*,0x10); ty=M2C_FIELD(arg1,u16*,0x12);
+tw=M2C_FIELD(arg1,u16*,0xC); th=M2C_FIELD(arg1,u16*,0xE);
+u0=((u32)tx<<15)/tw;
+v0=((u32)ty<<15)/th;
+u1=((u32)(tx+width)<<15)/tw;
+v1=((u32)(ty+height)<<15)/th;
+right=x+(f32)width*M2C_FIELD(arg0,f32*,0x24);
+bottom=y+(f32)height*M2C_FIELD(arg0,f32*,0x28);
+state[0]=0; state[1]=M2C_FIELD(arg1,s32*,0); state[2]=M2C_FIELD(arg0,s32*,0x38); state[3]=M2C_FIELD(arg0,s32*,0x3C);
+if(state[0]!=lbl_804A65C0[0] || (u32)state[1]!=(u32)lbl_804A65C0[1] || state[2]!=lbl_804A65C0[2] || state[3]!=lbl_804A65C0[3]) changed=1;
+if(changed) {
+fn_80314D70(tex,state[1],tw,th,M2C_FIELD(arg1,u32*,8),0,0,0);
+fn_80314FD0(tex,M2C_FIELD(arg0,s32*,0x38),M2C_FIELD(arg0,s32*,0x3C),0,0,0,lbl_80575220,lbl_80575220,lbl_80575220);
+fn_80315350(tex,0);
+lbl_804A65C0[0]=state[0];lbl_804A65C0[1]=state[1];lbl_804A65C0[2]=state[2];lbl_804A65C0[3]=state[3];
+}
+fn_803139F0(0x80,0,4);
+*(volatile f32*)0xCC008000=x;
+*(volatile f32*)0xCC008000=y;
+*(volatile f32*)0xCC008000=z;
+*(volatile u32*)0xCC008000=M2C_FIELD(arg0,u32*,8);
+*(volatile u16*)0xCC008000=u0;
+*(volatile u16*)0xCC008000=v0;
+*(volatile f32*)0xCC008000=right;
+*(volatile f32*)0xCC008000=y;
+*(volatile f32*)0xCC008000=z;
+*(volatile u32*)0xCC008000=M2C_FIELD(arg0,u32*,12);
+*(volatile u16*)0xCC008000=u1;
+*(volatile u16*)0xCC008000=v0;
+*(volatile f32*)0xCC008000=right;
+*(volatile f32*)0xCC008000=bottom;
+*(volatile f32*)0xCC008000=z;
+*(volatile u32*)0xCC008000=M2C_FIELD(arg0,u32*,20);
+*(volatile u16*)0xCC008000=u1;
+*(volatile u16*)0xCC008000=v1;
+*(volatile f32*)0xCC008000=x;
+*(volatile f32*)0xCC008000=bottom;
+*(volatile f32*)0xCC008000=z;
+*(volatile u32*)0xCC008000=M2C_FIELD(arg0,u32*,16);
+*(volatile u16*)0xCC008000=u0;
+*(volatile u16*)0xCC008000=v1;
+}
+
 #pragma fp_contract reset
 #pragma cplusplus reset
 
