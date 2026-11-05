@@ -627,9 +627,8 @@ s32 fn_802180C0(MslFile *file) {
     return pos;
 }
 
-void fn_80218168(void) {
-    M2C_UNK fn_802180C0();
-    fn_802180C0();
+s32 fn_80218168(MslFile *file) {
+    return fn_802180C0(file);
 }
 
 s32 fn_80218330(u16 *arg0, u8 *arg1, s32 arg2) {
