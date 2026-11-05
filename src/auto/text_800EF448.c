@@ -1,6 +1,21 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline f32 ActorRatio40024(void *actor) {
+f32 fn_80381560(s32);
+extern const f32 lbl_80572EA0,lbl_80572EA4;
+s32 max,current;
+f32 denom,ratio;
+if(!actor) return lbl_80572EA0;
+max=M2C_FIELD(actor,s16*,0x6C);
+if(max<=0) return lbl_80572EA0;
+current=M2C_FIELD(actor,s16*,0x6E);
+denom=fn_80381560(max);
+ratio=fn_80381560(current)/denom;
+if(ratio>lbl_80572EA4) ratio=lbl_80572EA4;
+if(ratio<lbl_80572EA0) ratio=lbl_80572EA0;
+return ratio;
+}
 
 extern u8 lbl_803FC1E0[];
 
