@@ -1512,9 +1512,9 @@ void fn_8022E0C8(void *arg0) {
 #pragma use_lmw_stmw on
 void fn_8022E330(void *arg0) {
     BufRange range;
-    s32 i;
     s32 size;
     void *p;
+    s32 i;
     s32 split;
 
     size = M2C_FIELD(arg0, s32 *, 0xAC) * 2;
@@ -12506,8 +12506,7 @@ s32 fn_8026F49C(void *arg0,s32 *arg1) {
  void fn_80281634(void *,void *);
  s32 fn_802865DC(s32,s32,s32);
  s32 fn_80231F74(void *,s32);
- s32 b,a;
- s64 pair[2];
+
  void *sub=M2C_FIELD(arg0,void **,0x20AC);
  void *handle=*(void **)sub;
  switch(*arg1) {
@@ -12526,6 +12525,8 @@ s32 fn_8026F49C(void *arg0,s32 *arg1) {
  }
  case 1: fn_80231B9C((s32)handle,1);fn_80281624((u8 *)arg0+0x1098,1);break;
  case 2: {
+ s32 b,a;
+ s64 pair[2];
  s32 rate, amount,total;
  if((u32)fn_80230D1C(handle)>1) {
  rate=fn_8023128C(handle);
@@ -15100,9 +15101,9 @@ M2C_UNK fn_8027C1F0(void *arg0, s32 arg1) {
     s32 fn_8027E748(s32, s32);
     void fn_8027E608(s32, s32, s32);
     extern u8 lbl_80477270[804];
+    s32 t;
     s32 v;
     s32 v2;
-    s32 t;
 
     if ((fn_8027E748((s32) arg0, 0x36) == -1) && (arg1 != 1)) {
         if (arg1 >= 0x3E8) {
@@ -21290,4 +21291,7 @@ s32 fn_8026C31C(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     }
     return 0;
 }
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw on
+void fn_8026EAF8(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {}
 #pragma use_lmw_stmw reset
