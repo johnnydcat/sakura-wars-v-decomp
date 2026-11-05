@@ -4422,7 +4422,7 @@ void fn_80238C88(f32 *arg0, f32 *arg1, s16 *arg2) {
 
 #pragma opt_readonly_strings off
 #pragma optimization_level 3
-void fn_80238DD4(f32 *a, f32 *b, s16 *out) { s32 n=32; const f32 *limits=lbl_803CC6E0; f32 sum, upper=limits[1], lower=limits[2]; do { sum=limits[0]; sum += b[0]*a[0]; sum += b[1]*a[96]; sum += b[2]*a[128]; sum += b[3]*a[224]; sum += b[4]*a[256]; sum += b[5]*a[352]; sum += b[6]*a[384]; sum += b[7]*a[480]; sum += b[8]*a[512]; sum += b[9]*a[608]; sum += b[10]*a[640]; sum += b[11]*a[736]; sum += b[12]*a[768]; sum += b[13]*a[864]; sum += b[14]*a[896]; sum += b[15]*a[-32]; b+=16; a++; if(sum>upper) *out++=32767; else if(sum<lower) *out++=-32768; else *out++=(s32)sum>>16; } while(--n); }
+void fn_80238DD4(f32 *a, f32 *b, s16 *out) { const f32 *limits=lbl_803CC6E0; s32 n=32; f32 sum, lower=limits[2], upper=limits[1]; do { sum=limits[0]; sum += b[0]*a[0]; sum += b[1]*a[96]; sum += b[2]*a[128]; sum += b[3]*a[224]; sum += b[4]*a[256]; sum += b[5]*a[352]; sum += b[6]*a[384]; sum += b[7]*a[480]; sum += b[8]*a[512]; sum += b[9]*a[608]; sum += b[10]*a[640]; sum += b[11]*a[736]; sum += b[12]*a[768]; sum += b[13]*a[864]; sum += b[14]*a[896]; sum += b[15]*a[-32]; b+=16; a++; if(sum>upper) *out++=32767; else if(sum<lower) *out++=-32768; else *out++=(s32)sum>>16; } while(--n); }
 #pragma optimization_level reset
 void fn_80238F20(f32 *arg0, f32 *arg1, s16 *arg2) {
     const f32 *c = lbl_803CC6E0;
