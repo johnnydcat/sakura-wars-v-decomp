@@ -2878,6 +2878,7 @@ extern "C" void fn_80323E10(void *arg0) {
         }
     }
 }
+#pragma pop
 
 #pragma cplusplus reset
 
