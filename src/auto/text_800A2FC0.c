@@ -1131,7 +1131,7 @@ void fn_800A41EC(void *arg0) {
 }
 
 void fn_800A41F4(void *arg0) {
-    M2C_UNK fn_8009A5AC(s32);
+    M2C_UNK fn_8009A5AC();
     fn_8009A5AC(M2C_FIELD(arg0, s32 *, 0x48));
 }
 
