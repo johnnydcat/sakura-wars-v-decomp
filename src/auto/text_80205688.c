@@ -1,5 +1,7 @@
 /* Functions from 0x80205688 to 0x80209288, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_8043B210[96];
+extern const f32 lbl_8057490C, lbl_80574918;
 
 typedef union {
     u64 v;
@@ -238,8 +240,7 @@ void fn_80206CB4(void *arg0) {
  x=t3;
  if(fn_803AD36C(&x)!=0xC0) {
  obj=M2C_FIELD(M2C_FIELD(arg0,void **,0xB0),void **,0x38);
- M2C_FIELD(obj,Word *,0x88)=x;
- t4=x;
+ t4.v=AssignWord((Word *)((u8 *)obj+0x88),&x);
  param=(u8 *)obj+0x88;
  fn_8009497C(arg0,obj,3,&param);
  }
