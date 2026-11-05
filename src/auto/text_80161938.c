@@ -1,6 +1,10 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
 
+static inline s32 CameraTypeWithinUpperBound(s32 type) {
+    return type <= 2;
+}
+
 typedef struct { s32 zero, owner, id; f32 value; s32 enabled, tail; } Event6678C;
 extern u8 lbl_804034D0[];
 extern char lbl_803C0B38[];
@@ -2186,7 +2190,8 @@ s32 fn_8016CFC0(void *arg0, void *arg1, s32 arg2) {
     if (fn_8016DBA4(arg0, fn_800BE474(list, 1), next) == 0) {
         goto fail;
     }
-    node = (s32) fn_800BE5A4(fn_800BE5A4(saved));
+    saved = fn_800BE5A4(saved);
+    node = (s32) fn_800BE5A4(saved);
     if (fn_8016DF24(arg0, node) == 0) {
         goto fail;
     }
@@ -3083,7 +3088,7 @@ s32 index;
 f32 *data;
 void *actor;
 index=M2C_FIELD(lbl_8056FF68,s32*,8);
-data=M2C_FIELD(M2C_FIELD(arg0,s32*,0x64)*4+(char*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+(index & ~(index>>31))*0x17C,f32**,0x140);
+data=M2C_FIELD((char*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+((index & ~(index>>31))*0x17C+M2C_FIELD(arg0,s32*,0x64)*4),f32**,0x140);
 M2C_FIELD(arg0,f32**,0x54)=data;
 if(data) {
 M2C_FIELD(M2C_FIELD(arg0,void**,0x50),f32*,0x20)=*data;
