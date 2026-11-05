@@ -277,6 +277,7 @@ s32 fn_80007758(s32 arg0) {
     return result;
 }
 
+#pragma dont_inline on
 s32 fn_800077F8(s32 arg0) {
     s32 fn_80007758(s32);
 
