@@ -14103,7 +14103,6 @@ void fn_800488C8(void *arg0) {
 s32 fn_80048934(void *arg0, f32 farg0) {
     extern const f32 lbl_805713E8;
     extern const f32 lbl_805713EC;
-    void *entry;
     void *data;
     void *header;
     void **arr;
@@ -14115,13 +14114,12 @@ s32 fn_80048934(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x48) = M2C_FIELD(arg0, f32 *, 0x58);
     M2C_FIELD(arg0, f32 *, 0x4C) = M2C_FIELD(arg0, f32 *, 0x5C);
     arr = M2C_FIELD(header, void ***, 4);
-    entry = M2C_FIELD(arr[M2C_FIELD(arg0, s32 *, 0x60)], void **, 4);
-    M2C_FIELD(arg0, void **, 0x64) = entry;
-    M2C_FIELD(arg0, f32 *, 0x68) = SwapF32p_8004747C(&M2C_FIELD(entry, f32 *, 0x10));
+    M2C_FIELD(arg0, void **, 0x64) = M2C_FIELD(arr[M2C_FIELD(arg0, s32 *, 0x60)], void **, 4);
+    M2C_FIELD(arg0, f32 *, 0x68) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x64), f32 *, 0x10));
     SetVec4_80031B38((char *) arg0 + 0x50,
-                     SwapF32p_8004747C(&M2C_FIELD(entry, f32 *, 0)),
-                     SwapF32p_8004747C(&M2C_FIELD(entry, f32 *, 4)),
-                     SwapF32p_8004747C(&M2C_FIELD(entry, f32 *, 8)),
+                     SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x64), f32 *, 0)),
+                     SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x64), f32 *, 4)),
+                     SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x64), f32 *, 8)),
                      lbl_805713E8);
     if (lbl_805713EC == M2C_FIELD(arg0, f32 *, 0x68)) {
         SetVec4_80031B38((char *) arg0 + 0x30,
