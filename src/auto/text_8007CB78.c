@@ -178,7 +178,7 @@ void fn_8007D044(void *arg0) {
 }
 
 void fn_8007D070(void *arg0) {
-    void fn_8007CD44(void);
+    void fn_8007CD44();
     void fn_8007CBF8(void *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
@@ -225,6 +225,39 @@ void *fn_8007E540(void *arg0, s32 arg1) {
 void fn_8007E5E0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
+
+#pragma push
+#pragma dont_inline on
+void *fn_8007E5F0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *var_r3;
+    void *var_r7;
+
+    var_r7 = M2C_FIELD(arg0, void **, 0x94);
+    while (var_r7 != NULL) {
+        if (arg1 == M2C_FIELD(var_r7, s32 *, 0x94) && arg2 == M2C_FIELD(var_r7, s32 *, 0x98) && arg3 == M2C_FIELD(var_r7, s32 *, 0x9C)) {
+            break;
+        }
+        var_r7 = M2C_FIELD(var_r7, void **, 0x54C);
+    }
+    if (var_r7 == NULL) {
+        var_r3 = fn_8001787C(0x550);
+        if (var_r3 != NULL) {
+            s32 id = M2C_FIELD(arg0, s32 *, 0x98);
+            M2C_FIELD(arg0, s32 *, 0x98) = id + 1;
+            var_r3 = fn_8007CB78(var_r3, (s32)arg0, id);
+        }
+        M2C_FIELD(var_r3, s32 *, 0x94) = arg1;
+        var_r7 = var_r3;
+        M2C_FIELD(var_r3, s32 *, 0x98) = arg2;
+        M2C_FIELD(var_r3, s32 *, 0x9C) = arg3;
+        M2C_FIELD(var_r3, void **, 0x54C) = M2C_FIELD(arg0, void **, 0x94);
+        M2C_FIELD(arg0, void **, 0x94) = var_r3;
+    }
+    M2C_FIELD(var_r7, s32 *, 0x548) += 1;
+    return var_r7;
+}
+#pragma pop
 
 #pragma cplusplus on
 void fn_8007E6CC(void *arg0, Node8007E *arg1) {
