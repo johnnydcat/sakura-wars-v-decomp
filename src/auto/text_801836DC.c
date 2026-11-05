@@ -18179,7 +18179,7 @@ s32 fn_801C3EDC(void *unused, s32 arg1, void *arg2) {
     u32 count;
     u32 i;
     void *item;
-    u32 keys[9];
+    u32 keys[8];
     u32 j;
     u32 k;
     u32 d;
