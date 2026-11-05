@@ -3812,6 +3812,7 @@ s32 fn_800B12AC(void *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta)
  return done;
 }
 
+#pragma global_optimizer off
 void fn_800B13AC(void *arg0) {
     void fn_800B14F4(void *);
     M2C_UNK fn_8035E844(s32, void *);
@@ -3852,8 +3853,7 @@ void fn_800B13AC(void *arg0) {
         }
     }
 }
-
-#pragma global_optimizer on
+#pragma global_optimizer reset
 void fn_800B14F4(void *arg0) {
 extern const f32 lbl_80571DA4;
 f32 temp_f1,temp_f2,temp_f3,temp_f4,temp_f5,temp_f6,temp_f7,temp_f8;
