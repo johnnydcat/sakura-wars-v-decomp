@@ -384,6 +384,24 @@ struct Vt10Obj {
     virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
 };
 
+struct Vt10Actor {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
+    virtual void v1C(); virtual void v1D();
+    virtual s32 v1E(s32 arg0, s32 arg1);
+    virtual void v1F();
+    virtual s32 v20(s32 arg0, s32 arg1);
+    virtual s32 v21(s32 arg0, s32 arg1, s32 arg2);
+    virtual void v22();
+    virtual s32 v23(s32 arg0, s32 arg1);
+};
+
 struct FlagObj {
     u8 pad[4];
     u32 flag31 : 1;
@@ -10334,12 +10352,13 @@ M2C_UNK fn_801BF154(u8 *arg0) {
     extern s32 lbl_8056FF68;
     s32 temp_r31;
     s32 flag;
+    s32 kind;
 
     temp_r31 = M2C_FIELD(lbl_8056FFBC, s32 *, 0x50);
     flag = fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) == 0;
     if (flag && !(M2C_FIELD(arg0, u32 *, 0x54) & 0x100)) {
-        if (M2C_FIELD(arg0, s32 *, 0x94) == 7 && *(s32 *)lbl_8056FF68 == 0xA) {
-        } else {
+        kind = M2C_FIELD(arg0, s32 *, 0x94);
+        if (kind != 7 || *(s32 *)lbl_8056FF68 != 0xA) {
             M2C_FIELD(arg0, s16 *, 0x6C) = fn_801697F4(temp_r31, M2C_FIELD(arg0, s32 *, 0x94));
             M2C_FIELD(arg0, s16 *, 0x70) = fn_801698D4(temp_r31, M2C_FIELD(arg0, s32 *, 0x94));
             M2C_FIELD(arg0, s16 *, 0x72) = fn_80169864(temp_r31, M2C_FIELD(arg0, s32 *, 0x94));
@@ -10347,9 +10366,9 @@ M2C_UNK fn_801BF154(u8 *arg0) {
             M2C_FIELD(arg0, s16 *, 0x78) = M2C_FIELD(arg0, s16 *, 0x7E) * fn_80169784(temp_r31, M2C_FIELD(arg0, s32 *, 0x94));
         }
     }
-    (*(void (**)(u8 *))(*(u8 **)(arg0 + 0x10) + 0x60))(arg0);
+    M2C_FIELD(arg0, void (***)(u8 *), 0x10)[0x18](arg0);
     fn_801B8538((s32)arg0);
-    (*(void (**)(u8 *))(*(u8 **)(arg0 + 0x10) + 0x64))(arg0);
+    M2C_FIELD(arg0, void (***)(u8 *), 0x10)[0x19](arg0);
 }
 
 void fn_801BFB38(void *arg0) {
