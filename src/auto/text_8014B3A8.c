@@ -265,11 +265,11 @@ s32 fn_8014B7F0(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_8014B938(void *arg0, void *arg1) {
 extern const f32 lbl_80572F28;
-u8 *entry=(u8*)arg1;
 void *child;
 AttachObj8014 *parent;
-s32 index;
-while ((index=M2C_FIELD(entry,s32*,0)) != -1) {
+u8 *entry=(u8*)arg1;
+u32 index;
+while ((index=M2C_FIELD(entry,u32*,0)) != 0xffffffff) {
 child=M2C_FIELD(arg0,void***,0x60)[index];
 if(child != NULL) {
 s32 motion=M2C_FIELD(entry,s32*,4);
@@ -1461,34 +1461,35 @@ s32 fn_80151CFC(void *arg0, s32 arg1, s32 arg2) {
     off = arg1 * 4;
     obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x58) + off);
     saved = M2C_FIELD(obj, s32 *, 0xC0);
-    if (arg2 < 0) {
+    if (arg2 >= 0) {
+        fn_801685E8(obj, M2C_FIELD(arg0, s32 *, 0x1B4));
+        obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x58) + off);
+        M2C_FIELD(obj, s32 *, 0xA4) &= ~1;
+        obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x58) + off);
+        M2C_FIELD(obj, s32 *, 0xA4) |= 0x40;
+    } else {
         M2C_FIELD(obj, s32 *, 0xA4) |= 1;
         obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x58) + off);
         M2C_FIELD(obj, s32 *, 0xA4) &= ~0x40;
         return;
     }
-    fn_801685E8(obj, M2C_FIELD(arg0, s32 *, 0x1B4));
-    obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x58) + off);
-    M2C_FIELD(obj, s32 *, 0xA4) &= ~1;
-    obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x58) + off);
-    M2C_FIELD(obj, s32 *, 0xA4) |= 0x40;
     obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x58) + off);
     cur = M2C_FIELD(obj, s32 *, 0xC0);
     next = M2C_FIELD(obj, s32 *, 0xC4);
-    if (saved >= 0) {
+    if (saved < 0) {
         scaled = cur * 4;
-        M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x60) + scaled), s32 *, 0x13C) |= 1;
+        M2C_FIELD(obj, s32 *, 0xBC) = *(s32 *)(M2C_FIELD(arg0, u8 **, 0x60) + scaled);
+        if (cur != -1) {
+            M2C_FIELD(obj, s32 *, 0xC0) = cur;
+        }
+        if (next != -1) {
+            M2C_FIELD(obj, s32 *, 0xC4) = next;
+        }
+        fn_80165234(*(s32 *)(M2C_FIELD(arg0, u8 **, 0x60) + scaled), *(s32 *)(M2C_FIELD(arg0, u8 **, 0x58) + off));
         return;
     }
     scaled = cur * 4;
-    M2C_FIELD(obj, s32 *, 0xBC) = *(s32 *)(M2C_FIELD(arg0, u8 **, 0x60) + scaled);
-    if (cur != -1) {
-        M2C_FIELD(obj, s32 *, 0xC0) = cur;
-    }
-    if (next != -1) {
-        M2C_FIELD(obj, s32 *, 0xC4) = next;
-    }
-    fn_80165234(*(s32 *)(M2C_FIELD(arg0, u8 **, 0x60) + scaled), *(s32 *)(M2C_FIELD(arg0, u8 **, 0x58) + off));
+    M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x60) + scaled), s32 *, 0x13C) |= 1;
 }
 
 void fn_80151FD4(void *arg0, s32 arg1) {
