@@ -6,11 +6,7 @@ static inline s32 TextureFlags(s32 enabled) {
     if (enabled) flags = 2;
     return flags;
 }
-static inline s32 Flags_80361BE4(s32 enabled) {
-    s32 flags = 0;
-    if (enabled) flags = 2;
-    return flags;
-}
+
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
 typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
