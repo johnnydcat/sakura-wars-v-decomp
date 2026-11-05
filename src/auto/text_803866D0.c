@@ -545,17 +545,18 @@ void fn_8039B420(s32*,s32*,s32*);
 s32 fn_80390EEC(s32,s32,s32,s32,void*);
 void fn_80390CDC(s32,s32,s32,s32,void*);
 s32 saved[3];
-s32 context=lbl_80570BB0+0xFC00;
-u8 *end,*p;
+s32 bytes;
 s32 q;
-s32 n,bytes,result;
+u8 *p,*end;
+s32 context=lbl_80570BB0+0xFC00;
+s32 n,result;
 fn_8039B420(&saved[0],&saved[1],&saved[2]);
 p=M2C_FIELD(arg0,u8**,0xC);
 q=(s32)arg1;
 end=p+M2C_FIELD(arg0,s16*,4)*0x60;
 while(p!=end){
 result=fn_80390EEC(context,q,M2C_FIELD(p,s32*,0x5C),M2C_FIELD(p,s16*,0x5A),lbl_8056E420);
-if(result==1){n=M2C_FIELD(p,s16*,0x58)+1;p+=n*0x60;q+=n*0x30;}
+if(result==1){s32 n; n=M2C_FIELD(p,s16*,0x58)+1;p+=n*0x60;q+=n*0x30;}
 else if(result==0){n=M2C_FIELD(p,s16*,0x58)+1;bytes=n*0x60;fn_8038852C(p,p+bytes,saved,(s32)arg1);p+=bytes;q+=n*0x30;}
 else{
 if(M2C_FIELD(p,s32*,0x18)){
