@@ -499,6 +499,47 @@ void fn_80155EC8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 2;
 }
 
+void fn_80156A84(void *arg0) {
+M2C_UNK fn_8037EDD0(void *,void *,s32);
+extern const f32 lbl_80573008;
+extern const f32 lbl_8057300C;
+extern const f32 lbl_8057301C;
+Motion80156A84 first,second,third;
+void *obj;
+s32 offset,i;
+f32 x;
+for(i=0,offset=0;i<10;i++,offset+=4) {
+obj=M2C_FIELD((u8 *)M2C_FIELD(arg0,void **,0x60)+offset,void **,0);
+if(obj){
+first.x=M2C_FIELD(obj,f32 *,0x9C);
+first.a=lbl_80573008;
+first.type=1;
+first.y=lbl_8057300C;
+first.b=lbl_8057301C;
+first.c=lbl_80573008;
+fn_8037EDD0((u8 *)obj+0x16C,&first,0x18);
+}
+}
+obj=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,0x50);
+x=M2C_FIELD(obj,f32 *,0x9C);
+second.a=lbl_80573008;
+second.type=1;
+second.x=x;
+second.y=lbl_8057300C;
+second.b=lbl_8057301C;
+second.c=lbl_80573008;
+fn_8037EDD0((u8 *)obj+0x16C,&second,0x18);
+obj=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,0x54);
+x=M2C_FIELD(obj,f32 *,0x9C);
+third.a=lbl_80573008;
+third.type=1;
+third.x=x;
+third.y=lbl_8057300C;
+third.b=lbl_8057301C;
+third.c=lbl_80573008;
+fn_8037EDD0((u8 *)obj+0x16C,&third,0x18);
+}
+
 #pragma cplusplus on
 void fn_80156BDC(void *arg0) {
     OwnerObj *self = (OwnerObj *) arg0;
