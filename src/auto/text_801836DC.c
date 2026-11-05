@@ -1656,9 +1656,9 @@ M2C_FIELD(dest,s32*,0x40)=1;
 fn_8006063C((u8*)dest+0x4C);
 }
 }
-#pragma global_optimizer reset
 #pragma cplusplus reset
 }
+#pragma global_optimizer reset
 
 #pragma dont_inline off
 
