@@ -88,6 +88,20 @@ typedef struct {
 } MsgHook;
 extern u8 lbl_80460E58[];
 extern MsgHook lbl_80460F58[];
+typedef struct Unk80242BA0 {
+    u8 pad0[0xC];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 pad1C[4];
+    s32 unk20;
+    u8 pad24[4];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+} Unk80242BA0;
 extern u8 lbl_8040B970[72];
 static inline s32 ctypeLower2(s32 c, u8 *table) {
     s32 out;
