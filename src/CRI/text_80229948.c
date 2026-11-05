@@ -2559,9 +2559,9 @@ void fn_80231920(void) {
     void fn_8022E458(void);
     M2C_UNK fn_80233268(s32);
     void fn_802498C0(void);
-    s32 i;
-    u8 *entry;
     CriUpdateState *state=&lbl_80453638;
+    u8 *entry;
+    s32 i;
     fn_802371DC();
     if(state->state) { fn_802371E0(); return; }
     state->state=1;
@@ -2572,7 +2572,7 @@ void fn_80231920(void) {
     entry=lbl_80450E30;
     i=0;
     do {
-        if(*entry==1) fn_80233268((s32)entry);
+        if((s32)*entry==1) fn_80233268((s32)entry);
         i++;
         entry+=0xC4;
     } while(i<16);
