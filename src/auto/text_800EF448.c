@@ -8070,6 +8070,33 @@ M2C_UNK fn_80107B44(s32 arg0, s32 arg1) {
         M2C_FIELD(arg0, u32 *, 0xAC) |= 0x200;
     }
 }
+
+void fn_80107C1C(void *arg0) {
+    M2C_UNK fn_8019F2E8();
+    void fn_8038DAB0(s32, s32, s32);
+    extern s32 lbl_8056FFBC;
+    s32 obj;
+
+    obj = *M2C_FIELD(arg0, s32 **, 0x398);
+    if (obj != 0) {
+        if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D5, 0) == 0) {
+            fn_8038DAB0(obj + 0x40, 0, 4);
+        }
+        if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D6, 0) == 0) {
+            fn_8038DAB0(obj + 0x40, 1, 4);
+        }
+        if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D7, 0) == 0) {
+            fn_8038DAB0(obj + 0x40, 2, 4);
+        }
+        if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D8, 0) == 0) {
+            fn_8038DAB0(obj + 0x40, 3, 4);
+        }
+        if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D9, 0) == 0) {
+            fn_8038DAB0(obj + 0x40, 4, 4);
+        }
+    }
+}
+
 #pragma pop
 
 void *fn_80107D2C(void *arg0) {
