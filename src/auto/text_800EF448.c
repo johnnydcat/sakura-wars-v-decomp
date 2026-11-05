@@ -1,6 +1,7 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+extern u8 lbl_803FC3E0[];
 
 typedef struct UnkTblEntry {
     s32 id;
@@ -17027,7 +17028,10 @@ void fn_80134BDC(void *arg0, s32 arg1) {
 
     if (arg1 == 0x2C) {
         obj = (u8 *)fn_801B4334(*(s32 *)((u8 *)arg0 + 0x4C), 0x16);
-        (*(void (**)(void *, s32, s32))(*(u8 **)(obj + 0x14 + 4) + 0x14))(obj + 0x14, 100000 + fn_8039E1C8(2), 1);
+        {
+            s32 t = fn_8039E1C8(2);
+            (*(void (**)(void *, s32, s32))(*(u8 **)(obj + 0x18) + 0x14))(obj + 0x14, t + 100000, 1);
+        }
         obj = (u8 *)fn_801B437C(*(s32 *)((u8 *)arg0 + 0x4C));
         cam = *(u8 **)((u8 *)arg0 + 0x4C);
         fn_801C8D28(cam);
