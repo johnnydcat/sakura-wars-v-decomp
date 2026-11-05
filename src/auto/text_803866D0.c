@@ -149,6 +149,10 @@ typedef struct Color4b {
     u8 a;
 } Color4b;
 
+static inline s16 SwapS16(s16 v) {
+    return __lhbrx(&v, 0);
+}
+
 static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
@@ -565,8 +569,8 @@ void fn_803887BC(void *,void *,void *);
 extern s32 lbl_8056E500[];
 extern u8 lbl_8056EA30[48];
 extern f32 lbl_8056FB08;
-u8 *buf;
 u8 *end;
+u8 *buf;
 s32 n;
 s32 idx;
 void *p;
@@ -579,12 +583,12 @@ end=buf+n*0x30;
 idx=fn_80388CAC(M2C_FIELD(p,s16*,4)*2);
 fn_8038E668((u16*)idx,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
 fn_8038E8B8((s32)buf,M2C_FIELD(p,s32*,0x10),M2C_FIELD(p,s32*,0xC),idx,M2C_FIELD(p,s16*,4),(s32*)lbl_8056EA30);
-saved=M2C_FIELD(lbl_8056E500,f32*,0x40);
-M2C_FIELD(lbl_8056E500,f32*,0x40)=lbl_8056FB08;
+saved=((f32*)lbl_8056E500)[16];
+((f32*)lbl_8056E500)[16]=lbl_8056FB08;
 ((void (*)(void*))fn_8038D0F4)(buf+M2C_FIELD(p,s16*,0x16)*0x30);
 if(M2C_FIELD(p,u32*,0)&0x8000) fn_803887BC(p,buf,end);
 else fn_803885D4(p,buf,end);
-M2C_FIELD(lbl_8056E500,f32*,0x40)=saved;
+((f32*)lbl_8056E500)[16]=saved;
 }
 
 #pragma use_lmw_stmw reset
