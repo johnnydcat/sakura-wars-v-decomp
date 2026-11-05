@@ -1409,7 +1409,7 @@ s32 fn_80226248(void *arg0, s32 *arg1) {
     return result;
 }
 
-s32 fn_8022632C(s32 arg0,s32 *arg1,s8 arg2,s32 *arg3) {
+s32 fn_8022632C(s32 arg0,s32 *arg1,u8 arg2,s32 *arg3) {
 M2C_UNK fn_8022502C(s32 *,M2C_UNK,M2C_UNK);
 s32 fn_80226818(s32 *,s32 *);
 s32 fn_80226C50(s32,s32 *,s32);
