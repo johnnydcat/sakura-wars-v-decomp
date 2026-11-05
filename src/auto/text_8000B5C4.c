@@ -8377,8 +8377,8 @@ M2C_UNK fn_8002AEFC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern f32 lbl_805710A8;
     extern f32 lbl_805710AC;
     extern M2C_UNK lbl_803E55A0[16];
-    f32 one;
     f32 other;
+    f32 one;
     u32 flags;
 
     fn_80022978(arg0);
@@ -12116,6 +12116,31 @@ s32 fn_80045068(void) {
 
 void fn_80045070(s32 *arg0) {
     *arg0 |= 0x10000000;
+}
+
+void fn_80045080(void *arg0, f32 farg0) {
+    s32 fn_80381544(f32);
+    extern const f32 lbl_80571368;
+    f32 v8;
+    u32 b8;
+    f32 v4;
+    u32 b4;
+    f32 v0;
+    u32 b0;
+    s32 r30;
+    s32 r31;
+
+    v8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8);
+    b8 = __lwbrx(&v8, 0);
+    r30 = fn_80381544(lbl_80571368 * (farg0 * *(f32 *) &b8));
+    v4 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x4);
+    b4 = __lwbrx(&v4, 0);
+    r31 = fn_80381544(lbl_80571368 * (farg0 * *(f32 *) &b4));
+    v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x0);
+    b0 = __lwbrx(&v0, 0);
+    M2C_FIELD(arg0, s32 *, 0x30) = fn_80381544(lbl_80571368 * (farg0 * *(f32 *) &b0));
+    M2C_FIELD(arg0, s32 *, 0x34) = r31;
+    M2C_FIELD(arg0, s32 *, 0x38) = r30;
 }
 
 void fn_80045164(void *arg0) {
@@ -19768,6 +19793,30 @@ void *fn_80064450(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5
     return arg0;
 }
 
+void fn_800646FC(void *arg0, void *arg1) {
+s32 fn_800B4718(void *);
+s32 bound;
+s32 value;
+bound = fn_800B4718((u8 *)arg0 + 0xC4);
+if (fn_800B4718(arg1) < bound) {
+if (M2C_FIELD(arg0,s32 *,0xDC)) value = fn_800B4718((u8 *)arg0 + 0xCC);
+else value = fn_800B4718((u8 *)arg0 + 0xC4);
+M2C_FIELD(arg0,s32 *,0xBC) = value;
+M2C_FIELD(arg0,s32 *,0xC0) = 1;
+return;
+}
+bound = fn_800B4718((u8 *)arg0 + 0xCC);
+if (fn_800B4718(arg1) > bound) {
+if (M2C_FIELD(arg0,s32 *,0xDC)) value = fn_800B4718((u8 *)arg0 + 0xC4);
+else value = fn_800B4718((u8 *)arg0 + 0xCC);
+M2C_FIELD(arg0,s32 *,0xBC) = value;
+M2C_FIELD(arg0,s32 *,0xC0) = 1;
+return;
+}
+M2C_FIELD(arg0,s32 *,0xBC) = M2C_FIELD(arg1,s32 *,0);
+M2C_FIELD(arg0,s32 *,0xC0) = M2C_FIELD(arg1,s32 *,4);
+}
+
 void *fn_800647E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5) {
     void fn_80063CA8(void *, s32, s32, s32, char *);
     extern u8 lbl_803E7140[];
@@ -19777,6 +19826,28 @@ void *fn_800647E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5
     M2C_FIELD(arg0, s32 *, 0) = 0x464D4447;
     M2C_FIELD(arg0, s32 *, 0xDC) = arg5;
     return arg0;
+}
+
+void fn_80064A44(void *arg0, void *arg1) {
+f32 bound = fn_800B4758((u8*)arg0+0xC4);
+f32 value;
+if(fn_800B4758(arg1)<bound) {
+if(M2C_FIELD(arg0,s32*,0xDC)) value=fn_800B4758((u8*)arg0+0xCC);
+else value=fn_800B4758((u8*)arg0+0xC4);
+M2C_FIELD(arg0,f32*,0xBC)=value;
+M2C_FIELD(arg0,s32*,0xC0)=2;
+} else {
+bound=fn_800B4758((u8*)arg0+0xCC);
+if(fn_800B4758(arg1)>bound) {
+if(M2C_FIELD(arg0,s32*,0xDC)) value=fn_800B4758((u8*)arg0+0xC4);
+else value=fn_800B4758((u8*)arg0+0xCC);
+M2C_FIELD(arg0,f32*,0xBC)=value;
+M2C_FIELD(arg0,s32*,0xC0)=2;
+} else {
+M2C_FIELD(arg0,u32*,0xBC)=M2C_FIELD(arg1,u32*,0);
+M2C_FIELD(arg0,u32*,0xC0)=M2C_FIELD(arg1,u32*,4);
+}
+}
 }
 
 void *fn_80064B28(void *arg0, s32 arg1) {
@@ -21135,6 +21206,41 @@ void fn_8006AD34(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 void fn_8006ADF4(s32 *arg0) {
     *arg0 = 0;
 }
+
+#pragma use_lmw_stmw on
+void fn_8006AE00(void *arg0, void **arg1, s32 arg2) {
+    M2C_UNK fn_8037D0E8(void *, s32);
+    u8 *base;
+    s32 off;
+    void *old;
+    void *obj;
+
+    base = M2C_FIELD(arg0, u8 **, 0x34);
+    if (base != NULL) {
+        off = M2C_FIELD(arg0, s32 *, 0x40) * 8;
+        old = *(void **)(base + off);
+        if (old != NULL) {
+            if (--M2C_FIELD(old, s32 *, 8) == 0) {
+                fn_8037D0E8(old, 0);
+            }
+        }
+        obj = *arg1;
+        if (obj != NULL) {
+            M2C_FIELD(obj, s32 *, 8)++;
+        }
+        *(void **)(base + off) = obj;
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34) + M2C_FIELD(arg0, s32 *, 0x40) * 8, s32 *, 4) = arg2;
+        if (++M2C_FIELD(arg0, s32 *, 0x40) >= M2C_FIELD(arg0, s32 *, 0x38)) {
+            M2C_FIELD(arg0, s32 *, 0x40) = 0;
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x40) == M2C_FIELD(arg0, s32 *, 0x3C)) {
+            if (++M2C_FIELD(arg0, s32 *, 0x3C) >= M2C_FIELD(arg0, s32 *, 0x38)) {
+                M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 #pragma dont_inline on
 void *fn_8006B188(void *arg0, void *arg1) {
