@@ -971,7 +971,7 @@ void fn_80304B00(void) {
 
 void fn_80304B20(void) {
     s32 fn_8030BA40(s32);
-    extern void fn_8030BA50(void *);
+    extern s32 fn_8030BA50(void *);
     extern s32 lbl_80570514;
     extern s32 lbl_805704B4;
     void fn_803049F0();
@@ -1124,7 +1124,7 @@ void fn_80306710(void) {
     void fn_80307570(void *);
     void fn_80306A30();
     s32 fn_8030BA40(s32);
-    extern void fn_8030BA50(void *);
+    extern s32 fn_8030BA50(void *);
     u8 *block;
     void (*cb)(s32, void *);
 
@@ -1238,14 +1238,15 @@ void fn_80306E30(void) {
  extern u8 lbl_804E5D20[], lbl_804E5DC0[];
  extern void (*lbl_80570520)(s32, void *);
  if (lbl_80570524 == 0x28) {
- s32 cancelled;
+ int cancelled;
  lbl_805704B8=0;
  if (*(volatile s32 *)&lbl_805704B0 != 0) {
- u8 *def;
- u8 *block=(u8 *)lbl_80570530;
+ void *def;
+ void *block=(void *)lbl_80570530;
  void (*cb)(s32,void *);
- lbl_805704B4=lbl_805704B0=0;
- def=lbl_804E5D20;
+ lbl_805704B4=0;
+ lbl_805704B0=0;
+ def=&lbl_804E5D20[0];
  lbl_80570530=(s32)def;
  M2C_FIELD(block,s32*,0xC)=10;
  cb=M2C_FIELD(block,void (**)(s32,void *),0x28);
@@ -2619,9 +2620,9 @@ command=lbl_8057055C+1;
 lbl_8057055C=command;
 if(command>=4) { command=0; lbl_8057055C=0; }
 lbl_80570574[command<<5]=0x7A;
-index=lbl_80570560;
 active=1;
 lbl_80570558=active;
+index=lbl_80570560;
 base=(u32)lbl_804E6160;
 offset=index<<5;
 entry=(u32)&lbl_804E6160[index];
