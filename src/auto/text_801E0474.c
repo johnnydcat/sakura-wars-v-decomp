@@ -491,6 +491,26 @@ void *fn_801E234C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80010E90(void *, s32);
+extern "C" M2C_UNK fn_80017824(void *, s32);
+extern "C" M2C_UNK fn_80017884(void *);
+extern "C" void *fn_801E241C(void *arg0, s32 arg1) {
+extern M2C_UNK lbl_80408820[14];
+VDel *p;
+if(arg0) {
+M2C_FIELD(arg0,void**,0x10)=lbl_80408820;
+fn_80010E90(M2C_FIELD(arg0,void**,0x48),0);
+fn_80010E90(M2C_FIELD(arg0,void**,0x4C),0);
+p=M2C_FIELD(arg0,VDel**,64); if(p) { delete p; M2C_FIELD(arg0,void**,64)=NULL; }
+p=M2C_FIELD(arg0,VDel**,68); if(p) { delete p; M2C_FIELD(arg0,void**,68)=NULL; }
+p=M2C_FIELD(arg0,VDel**,56); if(p) { delete p; M2C_FIELD(arg0,void**,56)=NULL; }
+fn_80017824(arg0,0);
+if(arg1>0) fn_80017884(arg0);
+} return arg0;
+}
+#pragma cplusplus reset
+
 void fn_801E2960(void *arg0) {
     M2C_UNK fn_800B1034(void *);
     void *temp;
