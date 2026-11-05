@@ -11492,7 +11492,8 @@ M2C_FIELD(arg0,s32 *,100)=0;
  p=M2C_FIELD(arg0,void **,0x48);
  M2C_FIELD(p,f32 *,0x30)=lbl_80572174;
  M2C_FIELD(p,f32 *,0x34)=lbl_80572178;
- M2C_FIELD(arg0,u32 *,4)=0x80000000;
+ M2C_FIELD(arg0,u32 *,4)=0;
+ M2C_FIELD(arg0,u32 *,4)|=0x80000000;
  return arg0;
 }
 
