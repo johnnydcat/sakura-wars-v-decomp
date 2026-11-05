@@ -375,6 +375,48 @@ M2C_FIELD(p,f32 *,0x1C)=ratio;
 fn_8015D2A8(M2C_FIELD(M2C_FIELD(arg0,void **,0x68),void **,0),fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32 *,0x198)));
 }
 
+M2C_UNK fn_8015AAB8(void *arg0, s32 arg1) {
+    s32 fn_8019F284(s32, s32);
+    f32 fn_80381560(s32);
+    void fn_8015D550(void *, s32);
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_80573054;
+    extern const f32 lbl_8057305C;
+    extern const f32 lbl_80573064;
+    void *obj;
+    void *p;
+    f32 d;
+    f32 v;
+    s16 b;
+    s16 a;
+
+    obj = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 4), void **, 0x50), void **, 4);
+    p = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+    a = M2C_FIELD(p, s16 *, 0x72);
+    if (a <= 0) {
+        v = lbl_80573054;
+    } else {
+        b = M2C_FIELD(p, s16 *, 0x74);
+        d = fn_80381560(a);
+        v = fn_80381560(b) / d;
+        if (v > lbl_8057305C) v = lbl_8057305C;
+        if (v < lbl_80573054) v = lbl_80573054;
+    }
+    if (arg1 != 0) {
+        M2C_FIELD(obj, s32 *, 0x20) = 0;
+        M2C_FIELD(obj, f32 *, 0x24) = lbl_80573054;
+        M2C_FIELD(obj, s32 *, 0x20) = 1;
+        M2C_FIELD(obj, f32 *, 0x30) = M2C_FIELD(obj, f32 *, 0x1C);
+        M2C_FIELD(obj, f32 *, 0x34) = v;
+        M2C_FIELD(obj, f32 *, 0x28) = lbl_80573064;
+        M2C_FIELD(obj, f32 *, 0x2C) = lbl_80573054;
+    } else {
+        M2C_FIELD(obj, f32 *, 0x18) = lbl_80573054;
+        M2C_FIELD(obj, f32 *, 0x1C) = v;
+    }
+    fn_8015D550(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 4), fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)));
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_8015AE78(void *arg0) {
@@ -1428,6 +1470,8 @@ void fn_8015EBE0(void *arg0) {
     }
 }
 
+#pragma push
+#pragma function_align 4
 #pragma cplusplus on
 extern "C" void fn_8015EC8C(void *arg0) {
  s32 fn_801CC084(s32);
@@ -1460,6 +1504,8 @@ extern "C" void fn_8015EC8C(void *arg0) {
  M2C_FIELD(obj,u32 *,0xA4)&=~1;
  ((EventSink8015 *)((u8 *)arg0+0x34))->send(0x73);
 }
+#pragma cplusplus on
+#pragma pop
 #pragma cplusplus on
 extern "C" void fn_8015ED9C(void *arg0) {
     u32 tag;
