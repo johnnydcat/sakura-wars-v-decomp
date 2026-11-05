@@ -1919,8 +1919,10 @@ void *selection;
 if (fn_8019F8C0((s32)arg0 + 0x34) == 13 && arg1 < 6) {
 entry = (const s32 *)(lbl_803BC2D0 + arg1 * 12);
 if (arg2 == 0) {
-u32 flags = M2C_FIELD(lbl_8056FF68, u32 *, 0x248) | entry[2];
-if (lbl_8056FF6C == 0) M2C_FIELD(lbl_8056FF68, u32 *, 0x248) = flags;
+void *save = lbl_8056FF68;
+u32 flags = M2C_FIELD(save, u32 *, 0x248);
+flags |= entry[2];
+if (lbl_8056FF6C == 0) M2C_FIELD(save, u32 *, 0x248) = flags;
 selection = M2C_FIELD(arg0, void **, 0x4CC);
 if (selection) (*(void (**)(void *, s32, s32))((u8 *)M2C_FIELD(selection, void **, 4)+0x14))(selection, entry[1], 1);
 }
@@ -10833,6 +10835,41 @@ void fn_80116D1C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         fn_80116D8C(temp_r3, arg0, arg1, arg2, arg3);
     }
+}
+
+void *fn_80116D8C(void *arg0) {
+    M2C_UNK fn_801A3E10(void *);
+    M2C_UNK fn_801C1B48(void *, u8 *);
+    M2C_UNK fn_80117164(void *);
+    s32 id;
+    fn_801A3E10(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803FCC94;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_803FCC94 + 0x38;
+    fn_801C1B48(arg0, lbl_803FCC94);
+    id = M2C_FIELD(arg0, s32 *, 0x94);
+    M2C_FIELD(arg0, s32 *, 0x4CC) = -1;
+    switch (id) {
+    case 0xFAE:
+        M2C_FIELD(arg0, f32 *, 0x4D4) = lbl_80572878;
+        M2C_FIELD(arg0, f32 *, 0x4D8) = lbl_8057287C;
+        M2C_FIELD(arg0, f32 *, 0x4DC) = lbl_80572880;
+        M2C_FIELD(arg0, f32 *, 0x4E0) = lbl_80572884;
+        break;
+    case 0xFAF:
+        M2C_FIELD(arg0, f32 *, 0x4D4) = lbl_80572880;
+        M2C_FIELD(arg0, f32 *, 0x4D8) = lbl_8057287C;
+        M2C_FIELD(arg0, f32 *, 0x4DC) = lbl_80572880;
+        M2C_FIELD(arg0, f32 *, 0x4E0) = lbl_80572884;
+        break;
+    case 0xFB0:
+        M2C_FIELD(arg0, f32 *, 0x4D4) = lbl_80572880;
+        M2C_FIELD(arg0, f32 *, 0x4D8) = lbl_8057287C;
+        M2C_FIELD(arg0, f32 *, 0x4DC) = lbl_80572878;
+        M2C_FIELD(arg0, f32 *, 0x4E0) = lbl_80572884;
+        break;
+    }
+    fn_80117164(arg0);
+    return arg0;
 }
 
 void *fn_80116E6C(s32 arg0) {
