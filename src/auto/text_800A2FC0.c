@@ -1,5 +1,9 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80007508();
+extern "C" M2C_UNK fn_800735AC();
+#pragma cplusplus reset
 extern const s32 lbl_803BB958[2][5];
 extern const char lbl_803BB980[];
 extern s32 lbl_8056F4D0[2];
@@ -12998,6 +13002,41 @@ void fn_800CC904(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800CC95C(void *arg0, void *unused) {
+s32 i;
+u8 *p;
+VDeleteC4224 *obj;
+for(i=0,p=(u8*)arg0;i<11;i++,p+=4) {
+obj=M2C_FIELD(p,VDeleteC4224**,0x4C);
+if(obj) { delete obj; M2C_FIELD(p,void**,0x4C)=0; }
+}
+for(i=0,p=(u8*)arg0;i<2;i++,p+=4) {
+obj=M2C_FIELD(p,VDeleteC4224**,0x40);
+if(obj) { delete obj; M2C_FIELD(p,void**,0x40)=0; }
+}
+obj=M2C_FIELD(arg0,VDeleteC4224**,0x48);
+if(obj) { delete obj; M2C_FIELD(arg0,void**,0x48)=0; }
+obj=M2C_FIELD(arg0,VDeleteC4224**,0x78);
+if(obj) { delete obj; M2C_FIELD(arg0,void**,0x78)=0; }
+if(M2C_FIELD(arg0,void**,0x80)) {
+while(!fn_803718D8(M2C_FIELD(arg0,void**,0x80)))
+fn_80354900((s64)5*((*(u32*)0x800000F8/4)/1000));
+M2C_FIELD(arg0,VTask**,0x80)->v03();
+M2C_FIELD(arg0,void**,0x80)=0;
+}
+if(M2C_FIELD(arg0,VTask**,0x3C)) {
+M2C_FIELD(arg0,VTask**,0x3C)->v11(); M2C_FIELD(arg0,void**,0x3C)=0;
+}
+if(M2C_FIELD(arg0,VTask**,0x7C)) {
+M2C_FIELD(arg0,VTask**,0x7C)->v11(); M2C_FIELD(arg0,void**,0x7C)=0;
+}
+M2C_FIELD(arg0,u32*,4)&=0xFFFF0000;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma opt_common_subs off
 #pragma opt_propagation off
