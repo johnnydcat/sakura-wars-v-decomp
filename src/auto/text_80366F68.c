@@ -2019,6 +2019,7 @@ void fn_8036B3BC(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma dont_inline on
 void *fn_8036B608(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
  s32 fn_8036BF48();
  s32 fn_80372F34(s32);
@@ -2057,6 +2058,7 @@ void *fn_8036B608(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
  M2C_FIELD(arg0,s32*,0xFC)=0;
  return out;
 }
+#pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
 s32 fn_8036B730(void *arg0) {
