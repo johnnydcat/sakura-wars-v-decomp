@@ -4789,7 +4789,6 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
     return lbl_80570E5C;
 }
 
-#pragma global_optimizer off
 s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *fn_803B0BC0(void *, s32, s32, s32);
     void *fn_8001787C(s32);
@@ -4847,7 +4846,6 @@ s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
     return 1;
 }
-#pragma global_optimizer reset
 
 M2C_UNK fn_800136A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 lbl_8056FCF4;
