@@ -16346,7 +16346,7 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
  u64 *d=(u64*)dst;
  u64 *p=(u64*)src;
  u64 a,b,c,e;
- s32 step=stride>>3;
+ u32 step=stride>>3;
  delta+=64;
  for(i=0;i<2;i++) {
  b=p[1];c=p[2];e=p[3];a=p[0];p+=4;
@@ -19120,6 +19120,47 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 fn_80274308(void) {
     return 1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80274310(void *arg0,s32 arg1,s32 arg2,s32 arg3,s64 arg4) {
+s32 fn_8027DD24(s32,s32);
+s32 fn_8027DA1C(void *,s32,CriQueueEntry *,s32 *);
+s32 info[7];
+CriQueueEntry entry, cb1, cb2;
+s32 out;
+s32 p1,n1,p2,n2,extra;
+s32 ret;
+ret=fn_80270348((s32)arg0,arg1,(s32)info);
+if(ret!=0) return ret;
+p1=info[0];n1=info[1];p2=info[2];n2=info[3];extra=info[5];
+if(arg3>n1+n2) return 0;
+if(arg1==1) {
+if(lbl_80489FE4) {
+cb1.time=arg4;cb1.value=arg3;
+if(lbl_80489FE4((u8 *)arg0+0x1374,&cb1)==-1) return 0;
+}
+if(arg4>=0) {
+if(fn_8027DD24((s32)arg0,arg1)!=0) return 0;
+entry.time=arg4;entry.value=p1;entry.flags=arg3;
+ret=fn_8027DA1C(arg0,arg1,&entry,&out);
+if(ret!=0) return ret;
+}
+} else if(arg1==2) {
+if(lbl_80489FE4) {
+cb2.time=arg4;cb2.value=arg3;
+if(lbl_80489FE4((u8 *)arg0+0x1368,&cb2)==-1) return 0;
+}
+}
+if(arg3<=n1) fn_8026C190((void *)p1,(void *)arg2,arg3);
+else {
+fn_8026C190((void *)p1,(void *)arg2,n1);
+fn_8026C190((void *)p2,(void *)(arg2+n1),arg3-n1);
+}
+ret=fn_802704A0((s32)arg0,arg1,arg3,extra);
+if(ret!=0) return ret;
+return 1;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer reset
