@@ -30,6 +30,17 @@ typedef struct wprint_format {
     s32 field_width;
     s32 precision;
 } wprint_format;
+typedef struct print_format {
+    u8 justification_options;
+    u8 sign_options;
+    u8 precision_specified;
+    u8 alternate_form;
+    u8 argument_options;
+    u8 conversion_char;
+    u8 unk6, unk7;
+    s32 field_width;
+    s32 precision;
+} print_format;
 static inline s32 countTrailingBits(u32 value) {
     return 32 - __cntlzw((value - 1) & ~value);
 }
