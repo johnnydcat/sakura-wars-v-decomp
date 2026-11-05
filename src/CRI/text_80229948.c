@@ -17697,6 +17697,59 @@ s32 fn_80270DE8(s32 arg0, s32 *arg1, s32 *arg2) {
     return result;
 }
 
+s32 fn_802713E4(void *arg0, s32 arg1, s32 *arg2) {
+    s32 fn_8026D440(u8 *);
+    s32 fn_8026D4B4(s32, s32, s32);
+    s32 p1;
+    s32 p2;
+    s32 p3;
+    s32 base;
+    s32 stride;
+    s32 kind;
+
+    *arg2 = 0;
+    base = (s32) arg0;
+    if (arg1 >= 0x1004
+        && fn_8026D440((u8 *) arg0) == 0x10000
+        && fn_8026D440((u8 *) arg0 + 0x800) == 0x10000
+        && fn_8026D440((u8 *) arg0 + 0x1000) == 0x10000) {
+        p1 = base;
+        stride = 0x800;
+    } else {
+        p1 = fn_8026D4B4(base, arg1, 0x10000);
+        if (p1 == 0) {
+            return 0;
+        }
+        p2 = fn_8026D4B4(p1 + 1, arg1 - (p1 - base) - 1, 0x10000);
+        if (p2 == 0) {
+            return 0;
+        }
+        p3 = fn_8026D4B4(p2 + 1, arg1 - (p2 - base) - 1, 0x10000);
+        if (p3 == 0) {
+            return 0;
+        }
+        if (p2 - p1 != p3 - p2) {
+            return -1;
+        }
+        if ((p1 - base) % (p2 - p1) != 0) {
+            return -1;
+        }
+        stride = p2 - p1;
+    }
+    kind = M2C_FIELD((void *) p1, u8 *, 0x4) >> 6;
+    *arg2 = 0;
+    if (kind == 0) {
+        if (arg1 - (p1 - base) >= 0xC) {
+            *arg2 = ((M2C_FIELD((void *) p1, u8 *, 0x9) << 16) | (M2C_FIELD((void *) p1, u8 *, 0xA) << 8) | M2C_FIELD((void *) p1, u8 *, 0xB)) >> 1 & 0x3FFFFF;
+        }
+    } else if ((u8) kind == 1) {
+        if (arg1 - (p1 - base) >= 0xD) {
+            *arg2 = ((M2C_FIELD((void *) p1, u8 *, 0xA) << 16) | (M2C_FIELD((void *) p1, u8 *, 0xB) << 8) | M2C_FIELD((void *) p1, u8 *, 0xC)) >> 2 & 0x3FFFFF;
+        }
+    }
+    return stride;
+}
+
 #pragma use_lmw_stmw on
 void fn_80271598(s32 arg0, s32 arg1, void *arg2) {
     extern u8 lbl_804769C4[];
