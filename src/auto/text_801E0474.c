@@ -3176,6 +3176,7 @@ extern "C" void fn_801EC22C(void *arg0) {
     extern const f32 lbl_8057422C;
     extern const f32 lbl_8057423C;
     s32 i;
+    u8 *base;
     void *p;
     void *q;
 
@@ -3195,9 +3196,7 @@ extern "C" void fn_801EC22C(void *arg0) {
         }
         q = M2C_FIELD(arg0, void **, 0xD4);
         if (q != NULL) {
-#pragma always_inline on
-            CallVChildV3(q);
-#pragma always_inline reset
+            ((VChild *)q)->v3();
             M2C_FIELD(arg0, void **, 0xD4) = NULL;
         }
         fn_801EC084(arg0);
@@ -3236,11 +3235,13 @@ extern "C" void fn_801EC22C(void *arg0) {
         }
         if (fn_801E9438(arg0, 7) != 0) {
             M2C_FIELD(arg0, s32 *, 0x500) = 0x12;
+            base = (u8 *)arg0;
             for (i = 0; i < 3; i++) {
-                if (M2C_FIELD((u8 *)arg0 + i * 4, void **, 0xA0) != NULL) {
-                    fn_801F5194(M2C_FIELD((u8 *)arg0 + i * 4, void **, 0xA0),
-                                M2C_FIELD((u8 *)arg0 + i * 0x24, void **, 0x494));
+                if (M2C_FIELD(arg0, void **, 0xA0) != NULL) {
+                    fn_801F5194(M2C_FIELD(arg0, void **, 0xA0), M2C_FIELD(base, void **, 0x494));
                 }
+                arg0 = (void *)((u8 *)arg0 + 4);
+                base += 0x24;
             }
         } else {
             M2C_FIELD(arg0, s32 *, 0x500) = 0x1F;
