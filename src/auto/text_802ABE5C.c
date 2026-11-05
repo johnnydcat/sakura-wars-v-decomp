@@ -1377,20 +1377,6 @@ void fn_802AF370(u8 *arg0, u8 *arg1) {
     OSRestoreInterrupts(level);
 }
 
-static inline void fn_802AF530_moveToActive(u8 *arg0, u8 *node) {
-    s32 OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_802B1930(void *, void **, void *);
-    void *sp8;
-    s32 level;
-
-    level = OSDisableInterrupts();
-    fn_802B1960((s32) arg0 + 4, (s32) node);
-    sp8 = arg0 + 0x14;
-    fn_802B1930(arg0 + 0x10, &sp8, node);
-    OSRestoreInterrupts(level);
-}
-
 void fn_802AF410(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
