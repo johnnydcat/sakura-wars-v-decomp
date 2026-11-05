@@ -1,5 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_8043BA28[48];
+extern void *lbl_8056FDA8, *lbl_8056FDAC, *lbl_8056FDB0;
 typedef struct UpdateState80022AC8 { u8 pad[0xC]; void *data; u32 unk10; s32 flags; f32 time; } UpdateState80022AC8;
 #include "stdarg.h"
 typedef struct Unk800142F0 { u8 pad[0x3F8]; s32 *slots[8]; u8 pad418[0x24]; s32 index; } Unk800142F0;
