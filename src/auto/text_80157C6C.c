@@ -59,6 +59,13 @@ static inline s32 GetGaugeLevel(void *data, s32 kind) {
     return 0;
 }
 
+static inline s16 GaugeTotal(void *data) {
+s16 adjust,rem,count,step;
+step=M2C_FIELD(data,s16*,0x7E); count=M2C_FIELD(data,s16*,0x78);
+adjust=step; rem=count%step; if(rem) adjust=rem;
+return (s16)(count+(step-adjust))/step;
+}
+
 static inline BOOL isZeroScale(f64 value) {
     return lbl_80573054 == (f32) value;
 }
@@ -415,18 +422,19 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     if (lbl_804027B8[arg1].enabled == 0) return;
     level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), arg1);
     if (level < 1) return;
-    if (level > 10) return;
-    t = fn_80381560(level) - lbl_8057305C;
-    fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
-    obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
-    M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
-    M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
-    if (arg1 == 1) fn_8015927C(arg0, t);
-    else if (arg1 == 0) fn_801590DC(arg0, t);
+    if (level <= 10) {
+        t = fn_80381560(level) - lbl_8057305C;
+        fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
+        obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
+        M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
+        M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
+        if (arg1 == 1) fn_8015927C(arg0, t);
+        else if (arg1 == 0) fn_801590DC(arg0, t);
+    }
 }
 
 M2C_UNK fn_801654C8(void*,s32,s32,f32,f32,f32);
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_80158BFC(void *arg0,s32 arg1) {
 extern struct Entry804027B8 lbl_804027B8[];
 extern const f32 lbl_80573068;
@@ -434,9 +442,10 @@ M2C_UNK fn_801654C8(void*,s32,s32,f32,f32,f32);
 f32 scale=lbl_80573068;
 struct Entry804027B8 *e=&lbl_804027B8[arg1];
 void *obj=M2C_FIELD(arg0,void***,0x60)[e->index];
+s32 fn_801C0B18(s32);
 s32 level;
 void *data;
-s16 n,d,r,adjust,total;
+s16 adjust,total,r,n,d;
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[e->index],f32*,0x150)=scale;
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[M2C_FIELD(e,s32*,8)],f32*,0x150)=scale;
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[M2C_FIELD(e,s32*,0x14)],f32*,0x150)=scale;
@@ -445,15 +454,19 @@ M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[e->index],u32*,0xF0)&=~0x8000;
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[M2C_FIELD(e,s32*,8)],u32*,0xF0)&=~0x8000;
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[M2C_FIELD(e,s32*,0x14)],u32*,0xF0)&=~0x8000;
 return;
-#pragma global_optimizer reset
 }
-level=GetGaugeLevel((void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),arg1);
+data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
+if(!data) level=0;
+else if(arg1==0) { s32 id=fn_801C0B18((s32)data); level=(s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8**,0x50)+id*16,s16*,0x220)/M2C_FIELD(data,s16*,0x7E)); }
+else if(arg1==1) { s32 id=fn_801C0B18((s32)data); level=(s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8**,0x50)+id*16,s16*,0x222)/M2C_FIELD(data,s16*,0x7E)); }
+else level=0;
 data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
 d=M2C_FIELD(data,s16*,0x7E); n=M2C_FIELD(data,s16*,0x78);
-adjust=d; r=n%d; if(r) adjust=r;
+adjust=d; if((s16)(n%d)) adjust=(s16)(n%d);
 total=(s16)(n+(d-adjust))/d;
 fn_801654C8(obj,5,0,fn_80381560(total-level),lbl_80573054,lbl_80573054);
 }
+#pragma global_optimizer reset
 M2C_UNK fn_801590DC(void *arg0,f32 arg1) {
  M2C_UNK fn_80159420(void*,s32,s32,f32);
  void *data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
@@ -510,19 +523,16 @@ M2C_UNK fn_80159420(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
     extern struct Entry804027B8 lbl_804027B8[];
-    extern const f32 lbl_80573054, lbl_80573070;
-    extern const f32 lbl_80573068;
-    void **list;
+    extern const f32 lbl_80573054, lbl_80573068, lbl_80573070;
     void *obj1;
     void *obj2;
     s32 i1;
     s32 i2;
     struct Entry804027B8 *e;
 
-    list = M2C_FIELD(arg0, void ***, 0x60);
     e = &lbl_804027B8[arg1];
-    obj1 = list[M2C_FIELD(e, s32 *, 0x8)];
-    obj2 = list[M2C_FIELD(e, s32 *, 0x14)];
+    obj1 = M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(e, s32 *, 0x8)];
+    obj2 = M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(e, s32 *, 0x14)];
     if (e->enabled == 0) {
         return;
     }
