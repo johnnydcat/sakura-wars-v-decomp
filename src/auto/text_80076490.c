@@ -1,6 +1,13 @@
 /* Functions from 0x80076490 to 0x80076D70, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct QuadVertex {
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 color;
+} QuadVertex;
+
 void *fn_80076490(void *arg0, M2C_UNK arg1) {
     void fn_80093C3C(void *, M2C_UNK, s32);
     s32 fn_8000FD20(void);
@@ -53,7 +60,7 @@ void fn_80076590(void *arg0, f32 farg0, f64 farg1) {
     extern const f32 lbl_80571878;
     extern const f32 lbl_8057187C;
     extern const f32 lbl_80571880;
-    f32 temp_f2;
+    f32 temp_f3;
     f32 var_f3;
 
     var_f3 = M2C_FIELD(arg0, f32 *, 0x9C);
@@ -71,13 +78,13 @@ void fn_80076590(void *arg0, f32 farg0, f64 farg1) {
         farg0 = lbl_80571878;
     }
     M2C_FIELD(arg0, f32 *, 0xA0) = farg0;
-    temp_f2 = (f32) farg1;
+    temp_f3 = (f32) farg1;
     M2C_FIELD(arg0, f32 *, 0xA8) = farg1;
-    if (temp_f2 < lbl_80571880) {
+    if (temp_f3 < lbl_80571880) {
         M2C_FIELD(arg0, f32 *, 0xA8) = lbl_80571880;
     }
     M2C_FIELD(arg0, f32 *, 0xAC) = lbl_80571878;
-    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) | 0x8000;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x8000);
 }
 
 void fn_8007660C(void *arg0) {
