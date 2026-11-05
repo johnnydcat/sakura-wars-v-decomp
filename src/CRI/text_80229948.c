@@ -9025,7 +9025,7 @@ M2C_FIELD(arg3,s32*,0)=0; M2C_FIELD(arg3,s32*,4)=0;
 void fn_8024435C(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
-    M2C_UNK fn_802443B4(s32, s32, s32);
+    void fn_802443B4(s32, s32, s32);
 
     fn_80244C90();
     fn_802443B4(arg0, arg1, arg2);
@@ -9033,7 +9033,7 @@ void fn_8024435C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma global_optimizer off
-M2C_UNK fn_802443B4(s32 arg0,s32 arg1,s32 arg2) {
+void fn_802443B4(s32 arg0,s32 arg1,s32 arg2) {
 void fn_80244D04(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
@@ -10953,8 +10953,8 @@ void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2) {
 
 M2C_UNK fn_8024B348(s32 *arg0, s32 *arg1) {
     u32 *dest;
-    u8 *src;
-    u8 *p;
+    u32 *src;
+    u32 *p;
     s32 stride;
     s32 inner;
     s32 outer;
@@ -10965,8 +10965,8 @@ M2C_UNK fn_8024B348(s32 *arg0, s32 *arg1) {
     u32 w;
 
     dest = (u32 *) arg1[0];
-    src = (u8 *) arg0[0];
-    stride = arg0[3] & ~3;
+    src = (u32 *) arg0[0];
+    stride = arg0[3] >> 2;
     inner = arg1[1] / 4;
     outer = arg1[2] / 4;
     extra = (arg1[3] - arg1[1]) / 4;
@@ -10974,15 +10974,15 @@ M2C_UNK fn_8024B348(s32 *arg0, s32 *arg1) {
         for (i = 0; i < inner; i++) {
             p = src;
             for (r = 0; r < 4; r++) {
-                w = *(u32 *) p;
+                w = *p;
                 dest[r * 2] &= ((w >> 8) & 0xFF00) | (w & 0xFF000000) | 0x00FF00FF;
                 dest[r * 2 + 1] &= ((w << 8) & 0xFF00) | ((w << 16) & 0xFF000000) | 0x00FF00FF;
                 p += stride;
             }
-            src += 4;
+            src += 1;
             dest += 16;
         }
-        src += (stride - inner) * 4;
+        src += stride * 4 - inner;
         dest += extra * 16;
     }
 }
