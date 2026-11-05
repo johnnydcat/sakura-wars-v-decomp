@@ -431,6 +431,50 @@ void fn_80216268(u8 *d, u64 x) {
     *(s16 *)(d + 2) = d[4] - 1;
 }
 
+void fn_802165CC(decimal *d, const char *s, s16 exp) {
+    int i;
+    d->exp = exp;
+    d->sign = 0;
+    for (i = 0; i < 36 && *s; ) {
+        d->sig.text[i++] = *s++ - '0';
+    }
+    d->sig.length = i;
+    if (*s == 0)
+        return;
+    if (*s < 5)
+        return;
+    if (*s > 5)
+        goto round;
+    {
+        const char *p = s + 1;
+        while (*p) {
+            if (*p != '0')
+                goto round;
+            p++;
+        }
+        if ((d->sig.text[i - 1] & 1) == 0)
+            return;
+    }
+round:
+    {
+        u8 *p;
+        u8 *b = d->sig.text;
+        p = b + d->sig.length - 1;
+        while (1) {
+            if (*p < 9) {
+                (*p)++;
+                return;
+            }
+            if (p == b) {
+                *p = 1;
+                d->exp++;
+                return;
+            }
+            *p-- = 0;
+        }
+    }
+}
+
 s32 fn_802169D4(u8 *x, u8 *y) {
     s32 i, n;
 
@@ -486,8 +530,9 @@ s32 fn_80216AB8(u8 *x, u8 *y) {
             }
         }
         if (n == x[4]) {
-            for (; i < y[4]; i++) {
-                if (y[5 + i] != 0) {
+            x = y;
+            for (; i < x[4]; i++) {
+                if (x[5 + i] != 0) {
                     return 1;
                 }
             }
