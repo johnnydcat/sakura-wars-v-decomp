@@ -108,6 +108,51 @@ extern "C" void fn_801D1CF8(VOwner *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
+
+extern "C" void fn_801D1DA4(void *arg0, void *arg1, char *arg2) {
+    struct Str { u8 pad[8]; s32 ref; };
+    struct Node { s32 unk0; s32 unk4; Str *str; s32 unkC; s32 unk10; };
+    Node *fn_803AF448(void *);
+    void fn_8037D0E8(void *, s32);
+    Str *fn_803ACD98(Str **, char *, s32, s32);
+    s32 strlen(const char *);
+    Node *p;
+    Str *s;
+    s32 len;
+    s32 v;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        p = fn_803AF448(arg1);
+        p->unk4 = 1;
+        p->unk10 = 2;
+        s = p->str;
+        if (s != 0 && --s->ref == 0) {
+            fn_8037D0E8(s, 0);
+        }
+        if (arg2 != 0 && *arg2 != 0) {
+            len = strlen(arg2);
+            if (arg2 == 0 || len <= 0) {
+                s = 0;
+            } else {
+                s = fn_803ACD98(&p->str, arg2, len, 0);
+            }
+            p->str = s;
+        } else {
+            p->str = 0;
+        }
+        v = M2C_FIELD(arg0, s32 *, 0xA4);
+        p = fn_803AF448(p);
+        p->unk4 = 0;
+        p->unk10 = 0;
+        p->unkC = v;
+        s = p->str;
+        if (s != 0 && --s->ref == 0) {
+            fn_8037D0E8(s, 0);
+        }
+        p->str = 0;
+    }
+}
+
 #pragma cplusplus reset
 void fn_801D1ED0(void *arg0) {
     M2C_UNK fn_80095D1C(M2C_UNK);
