@@ -230,8 +230,9 @@ void fn_80158064(void *arg0) {
     M2C_UNK fn_80159B94(void *, s32, f32);
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80573058;
-    s32 cur;
-    s32 total;
+    void *r;
+    s16 cur;
+    s16 total;
     s32 q;
     f32 scale;
     void *obj;
@@ -240,11 +241,13 @@ void fn_80158064(void *arg0) {
     fn_8015AEB4(arg0);
     lbl_80402718[1].flag = 1;
     fn_801595B4(arg0);
-    total = (s16) M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s16 *, 0x7E);
-    cur = (s16) M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s16 *, 0x7A);
+    M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s16 *, 0x7E);
+    r = (void *) fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+    total = M2C_FIELD(r, s16 *, 0x7E);
+    cur = M2C_FIELD(r, s16 *, 0x7A);
     q = total;
     if ((s16) (cur % total) != 0) {
-        q = (cur + (total - (s16) (cur % total))) / total;
+        q = (s16) (cur + (total - (s16) (cur % total))) / total;
     }
     q = (s16) q;
     scale = fn_80381560(q) / lbl_80573058;
@@ -1384,6 +1387,7 @@ void fn_8015E364(void) {
 
 }
 
+
 M2C_UNK fn_8015E774(void *arg0) {
     typedef struct Motion8015E774 {
         s32 type;
@@ -1665,6 +1669,7 @@ M2C_UNK fn_8015EE58(void *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8019E74C(void *, void *, s32, void *, s32);
 extern "C" M2C_UNK fn_80164FE4(void *, void *);
+#pragma cplusplus on
 extern "C" void fn_8015EE6C(void *arg0) {
     extern void *lbl_8056FFB0;
     extern s32 lbl_8056FF6C;
@@ -1672,6 +1677,8 @@ extern "C" void fn_8015EE6C(void *arg0) {
     extern const f32 lbl_805730D8;
     s32 buf[6];
     s32 sp8;
+    s32 idx;
+    s32 idx2;
     s32 temp_r31;
     s32 temp_r7;
     void *temp_r6;
@@ -1684,13 +1691,15 @@ extern "C" void fn_8015EE6C(void *arg0) {
     buf[0] = 1;
     buf[1] = temp_r7;
     buf[2] = temp_r31;
-    M2C_FIELD(buf, f32 *, 8) = lbl_805730D8;
+    M2C_FIELD(buf, f32 *, 0xC) = lbl_805730D8;
     buf[4] = 1;
     buf[5] = 0;
     fn_8019E74C(lbl_8056FFB0, buf, 1, temp_r6, temp_r7);
-    fn_80164FE4(M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(arg0, s32 *, 0x1D4) * 3 + 7], M2C_FIELD(arg0, void ***, 0x60)[6]);
+    idx = M2C_FIELD(arg0, s32 *, 0x1D4) * 3 + 7;
+    fn_80164FE4(M2C_FIELD(arg0, void ***, 0x60)[idx], M2C_FIELD(arg0, void ***, 0x60)[6]);
+    idx2 = M2C_FIELD(arg0, s32 *, 0x1C8) * 3 + 7;
+    model = (Model *) M2C_FIELD(arg0, void ***, 0x60)[idx2];
     sp8 = 0x534C4B43;
-    model = (Model *) M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(arg0, s32 *, 0x1C8) * 3 + 7];
     key = __lwbrx(&sp8, 0);
     fn_80164F2C(model, M2C_FIELD(arg0, void ***, 0x60)[6], model->find(key));
     M2C_FIELD(arg0, s32 *, 0x4C) = 9;
