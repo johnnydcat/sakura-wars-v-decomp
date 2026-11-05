@@ -10050,7 +10050,7 @@ void *fn_801B9A90(void *arg0, s32 arg1) {
     return arg0;
 }
 
-M2C_UNK fn_801B9B68(s32 arg0) {
+void fn_801B9B68(s32 arg0) {
 #pragma dont_inline on
 void fn_801B9DB8(void *,void *);
 extern void *lbl_8056FFBC;
@@ -11663,7 +11663,7 @@ if(!fn_801C128C(owner)) fn_801A4B90(owner);
 void fn_801C20F4(void *arg0) {
     extern void *lbl_8056FFBC;
     M2C_UNK fn_801AFA4C(void *);
-    M2C_UNK fn_801B9B68(s32);
+    void fn_801B9B68(s32);
     s32 fn_801C5910(void *);
     void fn_801C5D58();
     M2C_UNK fn_801C548C(void *);
@@ -11695,7 +11695,7 @@ void fn_801C20F4(void *arg0) {
 
 void fn_801C21A0(void *arg0) {
     M2C_UNK fn_801AFA4C(void *);
-    M2C_UNK fn_801B9B68(s32);
+    void fn_801B9B68(s32);
     s32 fn_801C4220();
     M2C_UNK fn_801C5960(void *);
     s32 temp_r4;
