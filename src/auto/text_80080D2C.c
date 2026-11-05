@@ -60,7 +60,7 @@ void *fn_80080D7C(void *arg0, s32 arg1) {
 void fn_80080E10(void *arg0) {
     s32 fn_80081054(s32, s32);
     s32 fn_800810A8(void *);
-    M2C_UNK fn_800810D0(void *);
+    void fn_800810D0(void *);
     void *var_r31;
     void *var_r30;
 
