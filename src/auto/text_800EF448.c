@@ -1186,6 +1186,7 @@ void *fn_800F1068(void *arg0) {
     return arg0;
 }
 
+#pragma fp_contract off
 void fn_800F10B8(void *arg0) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
@@ -1196,10 +1197,11 @@ void fn_800F10B8(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_803BC2A0[];
     extern const f32 lbl_805723C4, lbl_805723C8, lbl_805723CC;
-    void *obj;
-    void *actor;
     void **list;
-    u32 count, i;
+    u32 count;
+    void *obj;
+    u32 i;
+    void *actor;
     s32 kind;
     f32 scale, height, distance, base;
 
@@ -1227,6 +1229,7 @@ void fn_800F10B8(void *arg0) {
         }
     }
 }
+#pragma fp_contract reset
 
 #pragma dont_inline on
 M2C_UNK fn_800F1260(void *arg0, s32 arg1) {
