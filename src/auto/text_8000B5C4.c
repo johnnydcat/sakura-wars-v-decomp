@@ -1,5 +1,33 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+static inline void Clear_80022370(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+M2C_UNK fn_80362C34(void *);
+M2C_UNK fn_80369EA0(s32,s32,s32);
+M2C_UNK fn_80369E98(s32,s32);
+M2C_UNK fn_80369B04(void *,M2C_UNK);
+extern const f32 lbl_80570FC0,lbl_80570FC4;
+f32 v[4];
+s32 value;
+s32 off;
+if(!arg1) return;
+if(arg2<8) {
+fn_80362C34((void *)arg1);
+fn_80369EA0(M2C_FIELD(arg1,s32 *,0x180),arg2,0);
+{ u8 *entry=M2C_FIELD(arg0,u8 **,8)+arg3*0x6C;
+((s32 *)(entry+0x2C))[arg2]=0; }
+} else {
+off=arg3*0x6C;
+v[3]=lbl_80570FC0;
+v[0]=lbl_80570FC4;
+v[1]=lbl_80570FC4;
+v[2]=lbl_80570FC4;
+fn_80369B04(*(void **)(M2C_FIELD(arg0,u8 **,8)+off),(s32)v);
+value=*M2C_FIELD(arg0,s32 **,0xC);
+fn_80362C34((void *)arg1);
+fn_80369E98(M2C_FIELD(arg1,s32 *,0x180),value);
+M2C_FIELD(M2C_FIELD(arg0,u8 **,8)+off,s32 *,0x28)=0;
+}
+}
 typedef struct DebugTableLayout8006 { s32 a[4]; s32 b[4]; char rest[0x208-0x20]; } DebugTableLayout8006;
 extern const f32 lbl_8057116C;
 typedef struct Unk80033D30 { u8 pad[0x98]; f32 mtx[12]; } Unk80033D30;
@@ -1772,7 +1800,7 @@ M2C_UNK vsnprintf(char *, M2C_UNK, const char *, void *);
 u32 strlen(const char *);
 char buffer[512];
 char *end;
-u32 len=0;
+s32 len=0;
 s32 prefix=1;
 if(lbl_8056EC58 && arg0>=0 && arg0<lbl_8056EC5C && *(s32*)(lbl_8056EC58+arg0*8+4)==0) prefix=0;
 if(prefix) {
@@ -1783,7 +1811,7 @@ len=strlen(buffer);
 vsnprintf(buffer+len,510-len,arg2,arg3);
 len=strlen(buffer);
 buffer[len]='\n';
-end=(char *)(len+(u32)buffer);
+end=(char *)(len+(s32)buffer);
 end[1]=0;
 fn_8000EC04(arg0,(s32)buffer);
 }
@@ -20600,8 +20628,8 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
         M2C_FIELD(arg3, f32 *, 4) = sp38.y;
         M2C_FIELD(arg3, f32 *, 8) = sp38.z;
         M2C_FIELD(arg3, f32 *, 0xC) = sp38.w;
-        M2C_FIELD(arg3, f32 *, 0x70) = fn_803A1194((u8 *) arg3 + 0x60);
-        fn_803A1100((s32) arg3 + 0x60, (s32) arg3 + 0x60);
+        M2C_FIELD(arg3, f32 *, 0x70) = fn_803A1194((f32 *) arg3 + 0x18);
+        fn_803A1100((s32) ((u8 *) arg3 + 0x60), (s32) ((u8 *) arg3 + 0x60));
         M2C_FIELD(arg3, s32 *, 0x78) = arg1;
     }
     return 1;
