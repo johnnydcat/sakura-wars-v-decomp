@@ -13258,11 +13258,11 @@ s32 fn_80286470(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2) {
 s32 a,b,c,d;
-s32 count;
+s32 count, blocks;
 count=(arg2&15)+1;
 while(--count) {a=*arg1++; *arg0++=a;}
-count=(arg2>>4)+1;
-while(--count) {
+blocks=(arg2>>4)+1;
+while(--blocks) {
 a=arg1[0]; b=arg1[1]; c=arg1[2]; d=arg1[3];
 arg0[0]=a; arg0[1]=b; arg0[2]=c; arg0[3]=d;
 a=arg1[4]; b=arg1[5]; c=arg1[6]; d=arg1[7];
