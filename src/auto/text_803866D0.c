@@ -3507,7 +3507,7 @@ void fn_80395B04(s32 *arg0) {
 }
 
 void fn_80395B10(s32 arg0, void **arg1, f32 farg2) {
-    M2C_UNK fn_8039EF84(s32, s32, f32, f32);
+    
     void *temp_r5;
 
     temp_r5 = *arg1;
