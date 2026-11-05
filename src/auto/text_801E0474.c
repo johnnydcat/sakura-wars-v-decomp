@@ -1723,9 +1723,8 @@ if(fn_801E9438(arg0,2)!=0 || fn_801E9438(arg0,3)!=0) return;
 M2C_FIELD(arg0,s32*,0x504)=M2C_FIELD(arg0,s32*,0x500);
 M2C_FIELD(arg0,s32*,0x500)=0x17;
 }
-#pragma cplusplus reset
-void fn_801E92A8(void *arg0) {
-    M2C_UNK fn_800A6B68(void *,s32,s32);
+#pragma cplusplus on
+extern "C" void fn_801E92A8(void *arg0) {
     M2C_UNK fn_8037D0E8(void *,M2C_UNK);
     M2C_UNK fn_8000CD34(s32,s32,s32);
     s32 fn_80095D1C(s32);
@@ -1760,8 +1759,7 @@ void fn_801E92A8(void *arg0) {
         M2C_FIELD(arg0,s32 *,0x500)=0x1D;
     }
 }
-
-#pragma dont_inline reset
+#pragma cplusplus reset
 
 #pragma pop
 void fn_801E9400(void *arg0, s32 arg1, s32 arg2) {
