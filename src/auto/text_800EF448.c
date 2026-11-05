@@ -6698,7 +6698,7 @@ void fn_80104DA4(s32 arg0, s32 arg1) {
 }
 
 void fn_80104DAC(s32 arg0) {
-    M2C_UNK fn_801047E0(s32);
+    M2C_UNK fn_801047E0();
     fn_801047E0(arg0 - 0x34);
 }
 
