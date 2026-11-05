@@ -6523,7 +6523,7 @@ void *fn_801046A4(void *arg0) {
 }
 
 extern u8 lbl_803FAA60[];
-void *fn_801048D4(void *arg0) {
+void *fn_801048D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801963BC();
     fn_801963BC();
     *(void **)((char *)arg0 + 0x10) = lbl_803FAA60;
@@ -20893,20 +20893,23 @@ void *fn_801407F4(void *arg0) {
 void fn_80140850(void *arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8();
     extern s32 lbl_8056FFBC;
+    void **list;
+    u32 count;
+    u32 i;
 
     fn_801BC2B8(arg0, arg1);
     switch (arg1) {
     case 12:
         if (M2C_FIELD(arg0, s32 *, 0x94) == 0x4E3F) {
-            void **list = (void **) (lbl_8056FFBC + 0xBB4);
-            u32 count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
-            u32 i;
+            count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+            list = (void **) (lbl_8056FFBC + 0xBB4);
             for (i = 0; i < count; i++) {
-                if (M2C_FIELD(list[i], u32 *, 0x90) == M2C_FIELD(arg0, u32 *, 0x90)) {
+                if (M2C_FIELD(*list, u32 *, 0x90) == M2C_FIELD(arg0, u32 *, 0x90)) {
                     M2C_FIELD(arg0, u32 *, 0xB0) &= ~4;
                     M2C_FIELD(arg0, u32 *, 0x4) |= 1;
                     break;
                 }
+                list++;
             }
         }
         break;
