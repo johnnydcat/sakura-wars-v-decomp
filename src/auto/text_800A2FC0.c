@@ -6547,7 +6547,7 @@ void fn_800BB2C4(void *arg0, s32 arg1) {
 }
 
 #pragma global_optimizer off
-f32 fn_800BB2F8(void *arg0, u8 arg1, f32 farg0) {
+f32 fn_800BB2F8(void *arg0, u32 arg1, f32 farg0) {
 void *fn_80363EEC(void *);
 u8 fn_803653D4(void *, u8);
 extern const f32 lbl_80571E40;
