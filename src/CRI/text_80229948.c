@@ -16554,6 +16554,46 @@ if(found==0) return 0;
 *arg2=fn_80282404((u8 *)found+0x22,fn_80282748(0x22,0x23));
 return 1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8028441C(void *arg0,s32 arg1,s32 *arg2) {
+u32 fn_80282404(void *,s32);
+s32 fn_80282748(s32,s32);
+s32 i;
+u8 *entry;
+void *found;
+u32 id;
+s32 valid=0;
+s32 state;
+s32 allowed;
+*arg2=0;
+state=M2C_FIELD(arg0,s32 *,0)+1;
+if((((u32)state << __cntlzw(state^2))>>31)==0) {
+allowed=0;
+} else {
+state=M2C_FIELD(arg0,s32 *,0xC);
+if(state==0x6B || state>=0x6E) valid=1;
+allowed=valid!=0;
+}
+if(allowed==0) found=0;
+else {
+found=0;
+i=0;
+entry=M2C_FIELD(arg0,u8 **,4)+0x180;
+do {
+id=fn_80282404(entry+0x18,fn_80282748(0x18,0x19));
+if(id==(u32)arg1) {
+found=entry; break;
+}
+i++; entry+=0x40;
+} while(i<0x1A);
+}
+if(found==0) return 0;
+*arg2=fn_80282404((u8 *)found+0x23,fn_80282748(0x23,0x24)) & 1;
+return 1;
+#pragma use_lmw_stmw reset
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
