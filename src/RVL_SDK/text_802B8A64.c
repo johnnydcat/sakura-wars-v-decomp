@@ -533,7 +533,7 @@ s32 fn_802BCA50(s32 arg0) {
     old = lbl_805702D8;
     lbl_805702D8 = arg0;
     level = OSDisableInterrupts();
-    switch (tv = CurrTvMode_805702B0) {
+    switch (CurrTvMode_805702B0) {
     case 0:
     case 3:
     case 6:
@@ -547,6 +547,7 @@ s32 fn_802BCA50(s32 arg0) {
         break;
     case 2:
     case 5:
+        tv = CurrTvMode_805702B0;
         break;
     }
     OSRestoreInterrupts(level);
@@ -983,12 +984,11 @@ static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
 }
 
 s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
-    extern s32 lbl_80570310;
     extern f64 lbl_80570320;
     s32 result;
     f64 value;
 
-    if (lbl_80570310 == 0) {
+    if (fn_802BF460() == 0) {
         return -2;
     }
     if (p == NULL) {
