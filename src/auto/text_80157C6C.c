@@ -4,6 +4,9 @@ typedef struct Motion8015 {
  s32 type;
  f32 a,b,c,x,y;
 } Motion8015;
+static inline u32 MaskBits(u32 v, s32 bits) {
+ return v & ((1 << bits) - 1);
+}
 #pragma cplusplus on
 extern "C" {
 s32 fn_8019F284(s32,s32);
@@ -455,7 +458,8 @@ M2C_UNK fn_8015927C(void *arg0, f32 farg0) {
     s16 unit, value, rem, mod;
 
     self = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
-    level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), 1);
+    data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+    level = GetGaugeLevel(data, 1);
     if ((M2C_FIELD(self, u32 *, 0x60) & 0x20) && !(M2C_FIELD(self, u32 *, 0xA4) & 4)) {
         data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
         unit = M2C_FIELD(data, s16 *, 0x7E);
@@ -521,6 +525,53 @@ void fn_80159EE8(void *arg0, f32 farg0) {
     lbl_80402718[1].flag = saved;
     fn_801590DC(arg0, lbl_80573054);
     fn_8015927C(arg0, lbl_80573054);
+}
+
+M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
+    s32 fn_8015B594(const void *);
+    M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
+    M2C_UNK fn_8015A0F0(void *, s32, s32, f32);
+    void fn_8015ABE4(void *, s32);
+    extern const f32 lbl_8057305C;
+    void *temp;
+    s32 state;
+    s32 dir;
+    s32 offset;
+
+    state = fn_8015B594(arg0);
+    dir = M2C_FIELD(arg0, s32 *, 0x220) % 4;
+    M2C_FIELD(arg0, s32 *, 0x50) = dir;
+    if (dir != state) {
+        M2C_FIELD(arg0, s32 *, 0x210) = dir;
+        temp = M2C_FIELD(arg0, void **, 0x60);
+        M2C_FIELD(arg0, s32 *, 0x50) = state;
+        fn_80165394(M2C_FIELD(temp, void **, 0x2C), 0x24, 0, -1, lbl_80573054, lbl_80573054);
+        dir = M2C_FIELD(arg0, s32 *, 0x210);
+        offset = 0;
+        do {
+            if (isFlagged84()) {
+                offset++;
+                dir--;
+            } else {
+                offset--;
+                dir++;
+            }
+            if (dir == 4) {
+                dir = 0;
+            } else if (dir == -1) {
+                dir = 3;
+            }
+        } while (dir != M2C_FIELD(arg0, s32 *, 0x50));
+        fn_8015A0F0(arg0, offset * 0x2D, 0, farg0);
+        if (lbl_8057305C != farg0) {
+            if (offset < 0) {
+                fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x5C), 0x3A, 0, -1, lbl_80573054, lbl_80573054);
+            } else if (offset > 0) {
+                fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x5C), 0x39, 0, -1, lbl_80573054, lbl_80573054);
+            }
+        }
+        fn_8015ABE4(arg0, 0);
+    }
 }
 
 void fn_8015A74C(void *arg0) {
@@ -1213,13 +1264,13 @@ void fn_80362950(void *);
 void fn_80362968(void *);
 void fn_8036298C(void *, void *);
 void fn_80362BB0(void *);
-void *e;
-s32 tmp;
-s32 old;
-s32 off;
-u32 i;
-void *g;
 u32 saved;
+s32 off;
+void *g;
+u32 i;
+s32 old;
+s32 tmp;
+void *e;
 s32 flags;
 f32 zero;
 flags = M2C_FIELD(arg0, s32 *, 4);
