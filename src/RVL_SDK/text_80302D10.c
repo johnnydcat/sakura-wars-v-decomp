@@ -3305,7 +3305,7 @@ return 1;
 
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
-s32 fn_8030A920(s32 arg0,void *arg1,s32 arg2,void *arg3,void *arg4,s32 arg5){
+s32 fn_8030A920(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5){
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
 extern s32 lbl_8056F780,lbl_8057055C,lbl_80570560;
@@ -3318,9 +3318,9 @@ DVDAsyncRequest *block,*entry;
 u32 *vec;
 s32 offset,index,result;
 s32 active;
-if(arg1 && ((u32)arg1&31)){OSReport(messages+0x360);return 0;}
-if(arg3 && ((u32)arg3&31)){OSReport(messages+0x398);return 0;}
-if(arg4 && ((u32)arg4&31)){OSReport(messages+0x398);return 0;}
+if(arg1 && (arg1&31)){OSReport(messages+0x360);return 0;}
+if(arg3 && (arg3&31)){OSReport(messages+0x398);return 0;}
+if(arg4 && (arg4&31)){OSReport(messages+0x398);return 0;}
 index=lbl_80570560;active=1;lbl_80570558=active;
 offset=index<<5;entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1){OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
@@ -3333,9 +3333,9 @@ lbl_80570574[lbl_8057055C<<5]=0x8B;
 vec=(u32*)(base+0xC0);
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=arg0;
 vec[1]=0x20;vec[0]=(u32)(lbl_80570574+(lbl_8057055C<<5));
-vec[2]=(u32)arg1;if(arg1==0)vec[3]=0;else vec[3]=0x2A4;
-vec=(u32*)(base+0xC0);vec[4]=(u32)arg3;if(arg3==0)vec[5]=0;else vec[5]=arg2;
-vec=(u32*)(base+0xC0);vec[6]=(u32)arg4;vec[7]=0x49E4;vec[8]=(u32)(base+0x120);vec[9]=0x20;
+vec[2]=arg1;if(arg1==0)vec[3]=0;else vec[3]=0x2A4;
+vec=(u32*)(base+0xC0);vec[4]=arg3;if(arg3==0)vec[5]=0;else vec[5]=arg2;
+vec=(u32*)(base+0xC0);vec[6]=arg4;vec[7]=0x49E4;vec[8]=(u32)(base+0x120);vec[9]=0x20;
 result=fn_8033CA70(lbl_8056F780,0x8B,3,2,vec,(M2C_UNK*)fn_8030A350,block);
 if(result){OSReport(messages+0x3D0,result);block->busy=0;return 0;}
 return 1;
@@ -4711,7 +4711,7 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
+#pragma global_optimizer off
 s32 EXISync(s32 channel) {
  extern u8 Ecb_804E6320[];
  s32 OSDisableInterrupts(void);
