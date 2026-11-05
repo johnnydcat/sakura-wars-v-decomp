@@ -4426,7 +4426,7 @@ s32 fn_80016F4C(void) {
 }
 
 #pragma push
-#pragma auto_inline off
+#pragma dont_inline on
 s32 fn_80016F70(void *arg0) {
     void fn_80017C04(void);
     void fn_80017370(void);
@@ -6174,7 +6174,8 @@ extern "C" void fn_80020C60(void *arg0) {
     }
 }
 
-void fn_80020CB0(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_80020CB0(void *arg0) {
     u8 fn_803634A0(void *, u16);
     void fn_8036B730(void *);
     void fn_8036B788(void *);
@@ -6197,8 +6198,7 @@ void fn_80020CB0(void *arg0) {
         }
     }
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_80020F0C(void *arg0) {
     DelObj4 *child = M2C_FIELD(arg0, DelObj4 **, 0x60);
 
