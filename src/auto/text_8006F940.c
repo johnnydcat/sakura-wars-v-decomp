@@ -6,6 +6,16 @@ extern const Quad70748 lbl_803B84F8;
 extern s32 lbl_805709A0;
 typedef struct { s32 hi,lo; } ScriptPair;
 typedef union { u64 v; ScriptPair i; } ScriptWord;
+void *fn_803AF448(void *);
+void fn_8037D0E8(void *, s32);
+static inline void PushIntArg6FBD4(void *list, s32 v) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
 
 #pragma cplusplus on
 struct ObjBase {
@@ -145,6 +155,57 @@ void fn_8006FB64(void *arg0, void *arg1) {
         M2C_FIELD(arg1, void **, 4) = NULL;
     }
 }
+
+extern "C" void *fn_803AF448(void *);
+extern "C" s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+extern "C" s32 strlen(s32);
+extern "C" void fn_8037D0E8(void *, s32);
+#pragma use_lmw_stmw on
+extern "C" void fn_8006FBD4(void *arg0, void *arg1, s8 *arg2) {
+    s32 v;
+    u8 *q;
+    u8 *p;
+    void *str;
+    s32 len;
+
+    if (M2C_FIELD(arg0, void **, 0xB0) == NULL) return;
+    p = (u8 *)fn_803AF448(arg1);
+    M2C_FIELD(p, s32 *, 4) = 1; M2C_FIELD(p, s32 *, 0x10) = 2;
+    str = M2C_FIELD(p, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    if (arg2 && *arg2) {
+        len = strlen((s32)arg2);
+        if (!arg2 || len <= 0) str = NULL;
+        else str = (void *)fn_803ACD98((s32 *)(p + 8), (s32)arg2, len, 0);
+        M2C_FIELD(p, void **, 8) = str;
+    } else M2C_FIELD(p, void **, 8) = NULL;
+    v = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 8);
+    q = (u8 *)fn_803AF448(p);
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+    v = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 0xA);
+    q = (u8 *)fn_803AF448(p);
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+    v = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 0xC);
+    q = (u8 *)fn_803AF448(p);
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+    v = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), u16 *, 0xE);
+    q = (u8 *)fn_803AF448(p);
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus reset
 
 void fn_8006FDD8(s32 *arg0, void *arg1, u16 arg2, u16 arg3, u16 arg4) {
@@ -338,6 +399,43 @@ extern "C" void fn_800705D4(void *arg0) {
  M2C_FIELD(arg0,s32*,0x58)++;
  break;
  case 1: zero=0; fn_8009429C(arg0,&zero); break;
+ }
+}
+
+extern "C" void fn_80070748(void *arg0) {
+ void fn_803629A8(s32,void *,s32);
+ u32 fn_803983B8(void *);
+ u32 fn_803983C0(void *);
+ void fn_80362428(void *,s32,s32);
+ Quad70748 quad;
+ f32 height,width;
+ u32 n,color;
+ void *owner,*obj,*texture;
+ void **holder;
+ owner=M2C_FIELD(arg0,void **,0x110);
+ if(owner != NULL) {
+ holder=M2C_FIELD(owner,void ***,0xB0);
+ if(holder==NULL || (obj=*holder)==NULL || !(M2C_FIELD(owner,u32 *,4)&0x20000000)) texture=NULL;
+ else if(M2C_FIELD(obj,u32 *,4)&0x20000000) texture=M2C_FIELD(obj,void **,0x3C);
+ else texture=NULL;
+ if(texture) {
+ fn_803629A8(lbl_805709A0,texture,0);
+ if(M2C_FIELD(texture,s32 *,0x3C)>0) n=fn_803983B8((u8 *)*M2C_FIELD(texture,void ***,0x44)+0x68); else n=0;
+ width=(f32)n;
+ if(M2C_FIELD(texture,s32 *,0x3C)>0) n=fn_803983C0((u8 *)*M2C_FIELD(texture,void ***,0x44)+0x68); else n=0;
+ height=(f32)n;
+ quad=lbl_803B84F8;
+ color=M2C_FIELD(arg0,u32 *,0x84);
+ quad.v[0].color=color;
+ quad.v[1].y=height;
+ quad.v[1].color=color;
+ quad.v[2].x=width;
+ quad.v[2].color=color;
+ quad.v[3].x=width;
+ quad.v[3].y=height;
+ quad.v[3].color=color;
+ fn_80362428(&quad,4,1);
+ }
  }
 }
 
