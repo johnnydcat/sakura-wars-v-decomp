@@ -21587,7 +21587,7 @@ s32 fn_8004EF9C(void) {
 
 void fn_8004EFA4(void *arg0) {
     s32 fn_80022E70(void *);
-    M2C_UNK fn_8004F1D0(void *);
+    void fn_8004F1D0(void *);
     void fn_8004F454(void *);
 
     M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(arg0, void **, 0x1C);
@@ -21604,7 +21604,7 @@ void fn_8004EFA4(void *arg0) {
 }
 
 void fn_8004F034(void *arg0, f32 farg0) {
-M2C_UNK fn_8004F1D0(); void fn_8004F454(void *);
+void fn_8004F1D0(); void fn_8004F454(void *);
 extern const f32 lbl_805714A0;
 s32 flags; u32 raw;
 flags=M2C_FIELD(arg0,s32 *,0);
@@ -29681,10 +29681,10 @@ M2C_UNK fn_8006A040(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8039E750();
     M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
     extern const f32 lbl_805717D8, lbl_805717DC, lbl_805717E4, lbl_805717E8;
-    f32 v[4];
-    u8 v18[0x10];
-    u8 m28[0x30];
     u8 m58[0x30];
+    u8 m28[0x30];
+    u8 v18[0x10];
+    f32 v[4];
     s32 obj;
     s32 ry;
     f32 t;
