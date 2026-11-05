@@ -4139,6 +4139,34 @@ s32 fn_800165BC(void *arg0) {
     return -1;
 }
 
+s32 fn_80016904(void *arg0) {
+    extern s32 lbl_8056EC68;
+    extern s32 lbl_8056EC70;
+    s32 fn_80017BB0(void);
+    s32 *p;
+
+    if (M2C_FIELD(arg0, s32 *, 0x34) != 0 && M2C_FIELD(arg0, s32 *, 0x38) == 0) {
+        if (lbl_8056EC68 == -1) {
+            M2C_FIELD(arg0, s32 *, 0x50) = 2;
+            M2C_FIELD(arg0, s32 *, 0x54) = 1;
+        } else {
+            p = M2C_FIELD(fn_80017BB0(), s32 **, 8);
+            M2C_FIELD(arg0, s32 **, 0x3C) = p;
+            M2C_FIELD(arg0, s32 *, 0x44) = lbl_8056EC68;
+            lbl_8056EC70 = lbl_8056EC68;
+            while (*p != -1) {
+                p += 7;
+                M2C_FIELD(arg0, s32 *, 0x40)++;
+            }
+            fn_80016300(arg0, M2C_FIELD(arg0, s32 *, 0x44), (s32 *)((u8 *)arg0 + 0x70), (s32 *)((u8 *)arg0 + 0x74));
+            M2C_FIELD(arg0, s32 *, 0x38) = 1;
+            M2C_FIELD(arg0, s32 *, 0x50) = 1;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 void fn_800169C8(void *arg0) {
     if (((s32) M2C_FIELD(arg0, s32 *, 0x34) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x38) != 0)) {
         M2C_FIELD(arg0, s32 *, 0x60) = 1;
@@ -8269,6 +8297,25 @@ void fn_80030B44(void *arg0) {
 
     if (fn_80022D84(arg0) == 0) {
         M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+    }
+}
+
+void fn_80030B84(void *arg0) {
+    M2C_UNK fn_80022E7C();
+    u32 raw2;
+    u32 raw;
+    void *obj;
+    if (M2C_FIELD(arg0, s32 *, 0) & 0x10000000) {
+        obj = M2C_FIELD(arg0, void **, 0x2C);
+        raw = M2C_FIELD(obj, u32 *, 0x58);
+        if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+            raw2 = M2C_FIELD(obj, u32 *, 0x5C);
+            fn_80022E7C(arg0, M2C_FIELD(arg0, s32 *, 0x28), ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
+            M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), u16 *, 0x58) |= 2;
+        } else {
+            raw2 = M2C_FIELD(obj, u32 *, 0x5C);
+            fn_80022E7C(arg0, M2C_FIELD(arg0, s32 *, 0x28) + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
+        }
     }
 }
 
