@@ -878,12 +878,12 @@ void TRKEXICallBack(s16 arg0, void *ctx) {
 
 s32 InitMetroTRKCommTable(s32 arg0) {
     M2C_UNK OSReport(const char *, ...);
-    OSReport("Devkit set to : %ld\n",arg0);
-    OSReport("MetroTRK : Sizeof Reply - %ld bytes\n",0x40);
+    OSReport(lbl_8040C1A8,arg0);
+    OSReport(lbl_8040C1A8+0x15,0x40);
     TRK_Use_BBA=0;
     if(arg0==2) return 0;
     if(arg0==1) {
-        OSReport("MetroTRK : Set to NDEV hardware\n");
+        OSReport(lbl_8040C1A8+0x3A);
         gDBCommTable.unk0=(void *)gdev_cc_initialize;
         gDBCommTable.unk18[0]=(void *)gdev_cc_open;
         gDBCommTable.unk18[1]=(void *)gdev_cc_close;
@@ -896,9 +896,9 @@ s32 InitMetroTRKCommTable(s32 arg0) {
         gDBCommTable.unk4=(void (*)(void))gdev_cc_initinterrupts;
         return 0;
     }
-    OSReport("MetroTRK : Set to UNKNOWN hardware. (%ld)\n",arg0);
-    OSReport("MetroTRK : Invalid hardware ID passed from OS\n");
-    OSReport("MetroTRK : Defaulting to GDEV Hardware\n");
+    OSReport(lbl_8040C1A8+0x5B,arg0);
+    OSReport(lbl_8040C1A8+0x86);
+    OSReport(lbl_8040C1A8+0xB5);
     return 1;
 }
 
