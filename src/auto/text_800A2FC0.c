@@ -1,6 +1,13 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
+static inline u32 Color_Modulate(u32 a, u32 c) {
+    if (c == 0xFFFFFFFF) return a;
+    return ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
+           (((((a >> 16) & 0xFF) * ((c >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
+           (((((a >> 8) & 0xFF) * ((c >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
+           (((a & 0xFF) * (c & 0xFF) + 0xFF) >> 8);
+}
 static inline s32 ValidateLanguage(void *obj,s32 n,const char *text) {
 M2C_UNK fn_800179FC(s32,void*,...);
 if(n<0 || n>8) { fn_800179FC((s32)obj,(void*)(text+0x1b),text+0x33,n); return 0; }
@@ -5816,8 +5823,10 @@ M2C_UNK fn_8000ED4C(char *,...);
 f32 fn_800B4E48(void *,void *,f32);
 extern char lbl_803B9430[];
 extern const f32 lbl_80571DD0;
-u8 *p,*base;
-s32 off,count,i,n;
+u8 *base;
+s32 off;
+u8 *p;
+s32 count,i,n;
 f32 d,duration,end,start;
 count=M2C_FIELD(arg0,s32*,16);
 if(count==0) {fn_8000ED4C(lbl_803B9430+24); return lbl_80571DD0;}
@@ -14330,6 +14339,101 @@ s32 fn_800D82F8(void *arg0, s32 arg1) {
     }
     return 0;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_800D8434(void *arg0, s32 arg1) {
+    void *fn_800D85C8(void *, s32);
+    s32 temp_r3;
+    s32 temp_r3_2;
+    s32 temp_r3_3;
+    s32 temp_r3_4;
+    s32 var_r0;
+    s32 var_r0_2;
+    s32 var_r0_3;
+    s32 var_r0_4;
+    s32 var_r29;
+    s32 var_r30;
+    s32 var_r31;
+    s32 var_r3;
+
+    var_r30 = 0;
+    var_r29 = arg1;
+    var_r31 = M2C_FIELD(arg0, s32 *, 0x1C);
+    if (arg1 == 0) {
+        return 1;
+    }
+loop_2:
+    var_r31 += var_r29;
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x24) != 0) {
+        if (var_r31 < 0) {
+            temp_r3 = M2C_FIELD(arg0, s32 *, 0x34);
+            if (temp_r3 <= 0) {
+                var_r0 = M2C_FIELD(arg0, s32 *, 0x20);
+            } else {
+                var_r0 = temp_r3 - 1;
+            }
+            var_r31 = var_r0 + var_r31 + 1;
+        }
+        temp_r3_2 = M2C_FIELD(arg0, s32 *, 0x34);
+        if (temp_r3_2 <= 0) {
+            var_r0_2 = M2C_FIELD(arg0, s32 *, 0x20);
+        } else {
+            var_r0_2 = temp_r3_2 - 1;
+        }
+        if (var_r0_2 < var_r31) {
+            if (temp_r3_2 <= 0) {
+                var_r3 = M2C_FIELD(arg0, s32 *, 0x20);
+            } else {
+                var_r3 = temp_r3_2 - 1;
+            }
+            var_r31 -= var_r3 + 1;
+        }
+    }
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x28) != 0) {
+        if (var_r31 < 0) {
+            var_r31 = 0;
+        }
+        temp_r3_3 = M2C_FIELD(arg0, s32 *, 0x34);
+        if (temp_r3_3 <= 0) {
+            var_r0_3 = M2C_FIELD(arg0, s32 *, 0x20);
+        } else {
+            var_r0_3 = temp_r3_3 - 1;
+        }
+        if (var_r0_3 < var_r31) {
+            if (temp_r3_3 <= 0) {
+                var_r31 = M2C_FIELD(arg0, s32 *, 0x20);
+            } else {
+                var_r31 = temp_r3_3 - 1;
+            }
+        }
+    }
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x34) <= 0) {
+        M2C_FIELD(arg0, s32 *, 0x1C) = var_r31;
+        return 1;
+    }
+    if (((s32) M2C_FIELD(arg0, s32 *, 0x2C) == 0) || ((s32) M2C_FIELD(fn_800D85C8(arg0, var_r31), s32 *, 0x18) != 0)) {
+        M2C_FIELD(arg0, s32 *, 0x1C) = var_r31;
+        return 1;
+    }
+    var_r30 += 1;
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x24) == 0) {
+        var_r29 = 1;
+        if (arg1 > 0) {
+            var_r29 = -1;
+        }
+    }
+    temp_r3_4 = M2C_FIELD(arg0, s32 *, 0x34);
+    if (temp_r3_4 <= 0) {
+        var_r0_4 = M2C_FIELD(arg0, s32 *, 0x20);
+    } else {
+        var_r0_4 = temp_r3_4 - 1;
+    }
+    if (var_r30 > var_r0_4) {
+        return 0;
+    }
+    goto loop_2;
+}
+#pragma use_lmw_stmw reset
 
 void *fn_800D85C8(void *arg0, s32 arg1) {
     void *p;
