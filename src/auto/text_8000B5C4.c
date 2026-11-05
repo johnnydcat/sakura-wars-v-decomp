@@ -151,6 +151,9 @@ struct VValue {
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual u64 v13();
 };
+extern "C" void fn_80013358(s32, s32);
+extern "C" void fn_80013BF8(void *, s32);
+extern "C" s32 fn_803B0F64(void);
 extern "C" M2C_UNK fn_80063770(void *);
 extern "C" void fn_8006905C(void *);
 extern "C" void fn_8006965C(void *);
@@ -2688,6 +2691,36 @@ void fn_80010FF0(s32 arg0, s32 arg1, s32 arg2) {
         }
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_80011094(s32 arg0) {
+s32 fn_8037D184(s32,s32);
+s32 fn_8037D194(s32,s32);
+s32 fn_8037D1A4(s32,s32);
+s32 fn_8037D4B4(s32,s32);
+s32 fn_8037D2CC(s32,s32,s32);
+s32 item, e, tail, node;
+if (M2C_FIELD(arg0,s32 *,4)) {
+for(node=M2C_FIELD(arg0,s32 *,0);node;node=M2C_FIELD(node,s32 *,12)) {
+fn_80010F94(arg0,M2C_FIELD(node,s32 *,8));
+M2C_FIELD(node,s32 *,8)=0;
+}
+for(node=M2C_FIELD(arg0,s32 *,0);node;node=M2C_FIELD(node,s32 *,12)) {
+tail=M2C_FIELD(node,s32 *,8);
+for(item=fn_8037D4B4(M2C_FIELD(node,s32 *,0),0);item;item=fn_8037D1A4(item,0)) {
+e=fn_8037D2CC(M2C_FIELD(arg0,s32 *,4),20,0);
+M2C_FIELD(e,s32 *,0)=item;
+M2C_FIELD(e,s32 *,4)=fn_8037D184(item,0);
+M2C_FIELD(e,s32 *,8)=fn_8037D194(item,0);
+M2C_FIELD(e,s32 *,12)=0;
+M2C_FIELD(e,s32 *,16)=0;
+if(!tail) {M2C_FIELD(node,s32 *,8)=e;tail=e;}
+else {M2C_FIELD(tail,s32 *,16)=e;tail=e;}
+}
+}
+}
+}
+#pragma use_lmw_stmw reset
 
 #pragma dont_inline on
 s32 fn_80011318(s32 arg0) {
@@ -16613,6 +16646,7 @@ void fn_80052010(void) {
     fn_800513B0();
 }
 
+#pragma global_optimizer off
 void fn_80052014(void *arg0, void *arg1) {
  M2C_UNK fn_80052E50(void *,void *,void *,f32);
  M2C_UNK fn_8036E2B0(void);
@@ -16648,7 +16682,7 @@ void fn_80052014(void *arg0, void *arg1) {
  if(arg1) fn_8039E270(arg1,matrix);
  }
 }
-
+#pragma global_optimizer reset
 f32 fn_8005263C(f32 farg0, f32 farg1) {
     f32 fn_80023428();
     return ((farg1 - farg0) * fn_80023428()) + farg0;
