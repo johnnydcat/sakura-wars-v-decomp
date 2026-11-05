@@ -12729,10 +12729,10 @@ s32 fn_8027AA7C(void *,void *);
 u8 *entry;
 s32 total, count, i, state;
 entry=(u8 *)arg0+0x27F8;
-count=0;
-i=0;
 total=M2C_FIELD(arg0,s32 *,0x27EC);
 *arg1=0; *arg2=NULL;
+count=0;
+i=0;
 for(;i<total;i++,entry+=0x110) {
 state=M2C_FIELD(entry,s32 *,0);
 if((state==2 || state==4) && M2C_FIELD(entry,s32 *,0x64)==-1) {
