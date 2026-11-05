@@ -5188,6 +5188,7 @@ void OSClearContext(void *arg0) {
 }
 
 #pragma dont_inline off
+#pragma global_optimizer off
 void OSDumpContext(void *arg0) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); extern char lbl_80428110[];
@@ -5213,6 +5214,7 @@ void OSDumpContext(void *arg0) {
  OSReport(lbl_80428110+0x174);
  for(frame=M2C_FIELD(arg0,void **,4),i=0;frame && frame!=(void *)-1 && i++<16;frame=*(void **)frame) OSReport(lbl_80428110+0x19C,frame,*(u32 *)frame,M2C_FIELD(frame,u32 *,4));
 }
+#pragma global_optimizer reset
 
 void OSReport(const char *fmt, ...) {
     M2C_UNK vprintf();
