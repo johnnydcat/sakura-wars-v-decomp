@@ -2207,15 +2207,16 @@ s32 fn_80390434(void *arg0, void *const *arg1, void *const *arg2, f32 farg0) {
 #pragma use_lmw_stmw on
 s32 fn_803904C0(void *arg0,void *const *arg1,void *const *arg2,void *const *arg3,f32 farg0,f32 farg1,f32 farg2) {
 extern s32 lbl_80570BB0;
-s32 buf,count,first,second,other,idx1,idx2,size;
+s32 buf,count,other,first,second,idx1,idx2,size,remaining;
 void *a,*b,*c;
 a=*arg1;b=*arg2;c=*arg3;
 count=M2C_FIELD(a,s16*,4);
 buf=lbl_80570BB0;
 size=count*2+63;
-idx1=buf+(0x4000-((size*2)&~127))*4;
+remaining=0x4000-((size*2)&~127);
+idx1=buf+remaining*4;
 idx2=idx1+((size*4)&~255);
-if((u32)count>(u32)(0x4000-((size*2)&~127))/96)buf=(s32)__alloca(count*96);
+if((u32)count>(u32)remaining/96)buf=(s32)__alloca(count*96);
 other=buf+count*48;
 first=fn_8038E7DC(a,b);second=fn_8038E7DC(a,c);
 fn_8038E6EC(idx1,M2C_FIELD(a,s32*,8),count,M2C_FIELD(b,s32*,16),first);
