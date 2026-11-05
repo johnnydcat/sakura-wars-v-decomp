@@ -10694,14 +10694,19 @@ s32 fn_8024FA7C(void *arg0) {
     M2C_UNK fn_8024E658(s32, ...);
     extern const char lbl_803CF5AC[];
     s32 ok = 1;
-    s32 *ptr = M2C_FIELD(arg0, s32 **, 0x30);
-    s32 count = M2C_FIELD(arg0, s32 *, 0x28);
-    s32 size = M2C_FIELD(arg0, s32 *, 0x2C);
-    s32 w = M2C_FIELD(arg0, s32 *, 8);
-    s32 h = M2C_FIELD(arg0, s32 *, 0xC);
+    s32 *ptr;
+    s32 count;
+    s32 size;
+    s32 w;
+    s32 h;
     s32 q9, w9, h9, h10, q10, w10;
     s32 i;
 
+    count = M2C_FIELD(arg0, s32 *, 0x28);
+    size = M2C_FIELD(arg0, s32 *, 0x2C);
+    ptr = M2C_FIELD(arg0, s32 **, 0x30);
+    w = M2C_FIELD(arg0, s32 *, 8);
+    h = M2C_FIELD(arg0, s32 *, 0xC);
     if (count > 0 || size > 0 || ptr != NULL) {
         q9 = (w + 0xF) / 0x10;
         w9 = q9 * 0x10;
@@ -13857,10 +13862,10 @@ s32 fn_8026B0B4(void *arg0, s32 arg1p) {
     typedef struct { u8 *start; s32 size; } Range8026B0B4;
     typedef struct { s32 unk0, unk4, unk8, unkC, unk10, unk14; } Out8026B0B4;
     void fn_8026B214(void *, void **, void *, s16);
+    u32 min;
     void **arg1 = (void **) arg1p;
     Range8026B0B4 range;
     Out8026B0B4 out;
-    u32 min;
     s32 sum;
     s32 ret;
     s16 h;
@@ -13880,17 +13885,17 @@ s32 fn_8026B0B4(void *arg0, s32 arg1p) {
         M2C_FIELD(*arg1, void (**)(void **, s32, void *), 0x1C)(arg1, 1, &range);
         if (range.size >= 4 && (fn_802573D0(range.start) & 1)) {
             u32 v = M2C_FIELD(range.start, u8 *, 3) | 0x100;
-            if (min <= v) {
-                min = v;
-                h = M2C_FIELD(arg0, s16 *, 0xC30);
-                M2C_FIELD(arg0, s16 *, 0xC30) = h + 1;
-                fn_8026B214(arg0, arg1, &out, h);
-                sum += out.unk8;
-                if (out.unk14 == 0) {
-                    continue;
-                }
-            } else {
+            if (min > v) {
                 M2C_FIELD(arg0, s32 *, 0xBE8)++;
+                break;
+            }
+            min = v;
+            h = M2C_FIELD(arg0, s16 *, 0xC30);
+            M2C_FIELD(arg0, s16 *, 0xC30) = h + 1;
+            fn_8026B214(arg0, arg1, &out, h);
+            sum += out.unk8;
+            if (out.unk14 == 0) {
+                continue;
             }
         }
         break;
@@ -15928,6 +15933,7 @@ void fn_80273844(void *arg0, u8 arg1, s64 arg2) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 void fn_80273898(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
  s32 count,n,ok; u8 *p; void *q;
  *arg3=0; n=M2C_FIELD(arg0,s32*,0x2C);
@@ -18617,6 +18623,55 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
 
 void fn_8027F514(void) {
 
+}
+
+s32 fn_8027F518(void *arg0, s32 *arg1, s32 *arg2) {
+    s32 spC;
+    s32 sp8;
+    s32 (*temp_r12)(s32, s32 *, s32 *);
+    s32 temp_r0;
+    s32 temp_r3;
+    s32 var_r0;
+    s32 var_r4;
+    register s32 var_r6;
+
+    temp_r0 = (*(s32 *)((char *)(arg0) + 0x54));
+    if ((temp_r0 != 4) && (temp_r0 != -4) && (temp_r0 != 6) && (temp_r0 != -6)) {
+        *arg1 = -1;
+        var_r6 = 0;
+        *arg2 = 1;
+    } else {
+        var_r6 = 1;
+    }
+    if (!var_r6) {
+        return 0;
+    }
+    temp_r12 = (*(s32 (**)(s32, s32 *, s32 *))((char *)(arg0) + 0x107C));
+    if (temp_r12 == NULL) {
+        *arg1 = -2;
+        *arg2 = 1;
+        return 0;
+    }
+    temp_r3 = temp_r12((*(s32 *)((char *)(arg0) + 0x1090)), &spC, &sp8);
+    if ((s32) (*(s32 *)((char *)(arg0) + 0x54)) != 4) {
+        var_r0 = 0;
+    } else if ((s32) (*(s32 *)((char *)(arg0) + 0x5C)) != 0) {
+        var_r0 = 0;
+    } else {
+        var_r0 = (*(s32 *)((char *)(arg0) + 0x980)) == 0;
+    }
+    if ((var_r0 != 0) && ((s32) (*(s32 *)((char *)(arg0) + 0x1080)) != -5)) {
+        var_r4 = spC - (*(s32 *)((char *)(arg0) + 0x1080));
+        if (0 > var_r4) {
+            var_r4 = var_r4 + (*(s32 *)((char *)(arg0) + 0x108C)) + 1;
+        }
+        (*(s32 *)((char *)(arg0) + 0x1084)) = (s32) ((*(s32 *)((char *)(arg0) + 0x1084)) + var_r4);
+    }
+    (*(s32 *)((char *)(arg0) + 0x1080)) = spC;
+    *arg2 = (*(s32 *)((char *)(arg0) + 0x1088));
+    *arg1 = (*(s32 *)((char *)(arg0) + 0x1084));
+    (*(s32 *)((char *)(arg0) + 0x1088)) = sp8;
+    return temp_r3;
 }
 
 s32 fn_8027F670(void *arg0, s32 *arg1, s32 *arg2) {
