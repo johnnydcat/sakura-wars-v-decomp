@@ -6500,7 +6500,7 @@ void *fn_8019FD64(void *arg0, s32 arg1) {
 }
 #pragma global_optimizer reset
 void fn_8019FE9C(void *arg0) {
-    M2C_UNK fn_8019FEE4();
+    void fn_8019FEE4(void *);
     M2C_UNK fn_80372EEC(const char *);
     extern const char lbl_803C4968[];
 
