@@ -7418,8 +7418,8 @@ void fn_8001AAF0(void *arg0) {
     u32 i;
     s32 offset;
     void *p;
-    f32 t;
     f32 limit;
+    f32 t;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
     if ((flags & 0x10000000) && (flags & 0x80000000) && !(flags & 0x08000000) && !(flags & 0x40000000)) {
