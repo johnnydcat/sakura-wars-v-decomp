@@ -13448,7 +13448,7 @@ void fn_800429C0(void *arg0, void *arg1, f32 *axis, s32 angle) {
  extern const f32 lbl_805712E0, lbl_805712E4;
  f32 m[3][4];
  u8 tmp[0x30];
- f32 x, y, z, c, s, t;
+ f32 c, z, y, x, s, t;
  x = axis[0];
  y = axis[1];
  z = axis[2];
@@ -20204,7 +20204,7 @@ void fn_8005B4CC(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3)
  }
  break;
  }
- case 0: case 1: { f32 w,z,y,x; w=arg3->w; z=arg3->z; y=arg3->y; x=arg3->x; arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w; break; }
+ case 0: case 1: { f32 w,z,y,x; x=arg3->x; y=arg3->y; z=arg3->z; w=arg3->w; arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w; break; }
  case 2: {
  f32 z,y,x;
  fn_8039E528((f32 *)arg1,(void *)arg2);
@@ -21369,6 +21369,7 @@ void fn_8005E8CC(void *arg0, void *arg1) {
     void fn_8002346C(void *, void *, u32, s32, f32);
     extern const f32 lbl_80571668;
     extern char lbl_804396A0[];
+    u32 ofs;
     void *p;
     u32 raw;
     f32 sum;
@@ -21385,8 +21386,8 @@ void fn_8005E8CC(void *arg0, void *arg1) {
     fn_800230DC(arg0, arg1, M2C_FIELD(arg0, s32 *, 0x9C), (u8 *) arg0 + 0x5C, ABDA_SWAP32(raw));
     if (fn_80022E30(arg0) != 0) {
         sum = lbl_80571668;
-        for (i = 0; p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0), i < ABDA_SWAP32(M2C_FIELD(p, u32 *, 0)); i++) {
-            v0 = *M2C_FIELD(((void **) M2C_FIELD(p, void **, 4))[i], f32 **, 4);
+        for (i = 0, ofs = 0; p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0), i < ABDA_SWAP32(M2C_FIELD(p, u32 *, 0)); ofs += 4, i++) {
+            v0 = *M2C_FIELD(M2C_FIELD((u8 *) M2C_FIELD(p, void **, 4) + ofs, void **, 0), f32 **, 4);
             u0 = __lwbrx(&v0, 0);
             sum += *(f32 *) &u0;
         }
