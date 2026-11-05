@@ -5852,7 +5852,7 @@ s32 fn_80374204(void *arg0,void *arg1,void *arg2) {
  M2C_UNK fn_8037EDD0(void *,void *,s32);
  s32 fn_803983B8(void *);
  s32 fn_803983C0(void *);
- s32 sizeA,sizeB;
+ s32 sizeB,sizeA;
  u8 *data;
  if(!M2C_FIELD(arg0,u32*,0x40) || !M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,u32*,0x44)*4,s32*,0x48)) {fn_8036A57C(3,0x2B);return 0;}
  if(arg1 && (M2C_FIELD(arg0,u32*,4)&0x8000)) {fn_8036A57C(3,0x1F);return 0;}
@@ -5860,8 +5860,7 @@ s32 fn_80374204(void *arg0,void *arg1,void *arg2) {
  if((M2C_FIELD(arg0,u32*,0x40)&0xF0000)!=0x10000) fn_803740C0((ChainObj*)arg0);
  sizeA=(M2C_FIELD(arg0,s16*,0xDC)*M2C_FIELD(arg0,s16*,0xE0))/8;
  sizeB=M2C_FIELD(arg0,s16*,0xDE)*fn_803983B8((u8*)arg0+0x68);
- sizeB=fn_803983C0((u8*)arg0+0x68)*sizeB;
- sizeB=(u32)sizeB>>3;
+ sizeB=(u32)(fn_803983C0((u8*)arg0+0x68)*sizeB)>>3;
  data=M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,u32*,0x44)*4,u8**,0x48);
  if((M2C_FIELD(arg0,u32*,0x40)&0xFF000000)==0xF4000000) data=*(u8**)data;
  if(sizeA && arg2) fn_8037EDD0(data,arg2,sizeA);
