@@ -55,14 +55,14 @@ static inline u32 *group_list(void *mgr, s32 id) {
     return NULL;
 }
 static inline s32 group_index(void *mgr, s32 id, u32 value) {
+    u32 i;
     u32 n;
     u32 *list;
-    u32 i;
     if (group_count(mgr, id) <= 1) return 0;
     n = group_count(mgr, id);
     list = group_list(mgr, id);
-    for (i = 0; i < n; i++, list++) {
-        if (value == *list) return i;
+    for (i = 0; i < n; i++) {
+        if (value == list[i]) return i;
     }
     return -1;
 }
@@ -441,6 +441,31 @@ void fn_8014B02C(void *arg0, s32 arg1) {
             }
         }
     }
+}
+
+s32 fn_8014B0F8(void *arg0, u32 arg1) {
+    s32 fn_8019F8C0(void *);
+    extern void *lbl_8056FF68;
+    extern const s32 lbl_803BFC10[26][2];
+    s32 kind;
+    s32 idx;
+    s32 i;
+    void *mgr;
+    s32 id;
+
+    kind = fn_8019F8C0((u8 *)arg0 + 0x34);
+    mgr = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    id = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
+    idx = group_index(mgr, id, arg1);
+    if (idx < 0) {
+        return -1;
+    }
+    for (i = 0; i < 26; i++) {
+        if (lbl_803BFC10[i][0] == kind) {
+            return lbl_803BFC10[i][1] + idx;
+        }
+    }
+    return -1;
 }
 
 void *fn_8014B2C0(void *arg0, s32 arg1) {
