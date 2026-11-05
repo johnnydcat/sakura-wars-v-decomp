@@ -6316,6 +6316,54 @@ s32 fn_80102468(s32 arg0, void *arg1) {
     }
 }
 
+s32 fn_801024F8(s32 arg0, void *arg1) {
+    M2C_UNK fn_8039E750(void *, void *, void *);
+    extern const Vec4 lbl_803BC950;
+    extern const f32 lbl_805725B0;
+    extern const f32 lbl_805725B4;
+    Vec4 q;
+
+    if (arg1 == NULL) {
+        return 0;
+    }
+    q = lbl_803BC950;
+    if (M2C_FIELD(arg1, s32 *, 0x184) != 0) {
+        fn_8039E750(&q, M2C_FIELD(arg1, void **, 0x184), &q);
+    }
+    switch (M2C_FIELD(arg1, s32 *, 0x94)) {
+    case 1000:
+    case 1008:
+        return 0x2BC;
+    case 1002:
+        return 0x2C6;
+    case 1003:
+    case 1011:
+        return 0x2D0;
+    case 1005:
+        return 0x2DA;
+    case 1001:
+        return 0x302;
+    case 1004:
+        return 0x30C;
+    case 1007:
+    case 1009:
+    case 1010:
+    case 1013:
+        if (M2C_FIELD(arg1, s32 *, 0x184) == 0 || q.z > lbl_805725B0) {
+            return 0x2E4;
+        }
+        if (q.x > lbl_805725B0) {
+            return 0x2EE;
+        }
+        if (q.x < lbl_805725B4) {
+            return 0x2F8;
+        }
+        return 0x316;
+    default:
+        return 0x30C;
+    }
+}
+
 s32 fn_8010261C(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80101B00();
     s32 fn_801C7CC8();
@@ -18319,8 +18367,9 @@ void fn_80130404(void *arg0, s32 arg1) {
  M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
  f32 fn_8039E128(f32);
  f32 x;
- s32 a,b,owner;
+ s32 a,b;
  void *obj;
+ s32 owner;
  if(arg1==0x2C) {
  if(lbl_8056FF88) owner=M2C_FIELD(lbl_8056FF88,s32*,0x88); else owner=0;
  obj=M2C_FIELD(lbl_8056FFBC,void**,0xBB4);
