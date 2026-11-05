@@ -104,6 +104,23 @@ static inline void SetField96(void *arg0, s16 arg1) {
     OSRestoreInterrupts(level);
 }
 
+static inline void SetField9E(void *arg0, u32 arg1) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level = OSDisableInterrupts();
+
+    if (M2C_FIELD(arg0, void **, 0) == NULL) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), u16 *, 0x9E) = arg1 >> 16;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), u16 *, 0xA0) = arg1;
+    if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0x1C) & 0x400)) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0x1C) |= 0x2000;
+    }
+    OSRestoreInterrupts(level);
+}
+
 static inline s32 InRangeU32(u32 lo, u32 x, u32 hi) {
     return lo <= x && x <= hi;
 }
@@ -171,15 +188,14 @@ void fn_802949B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     OSRestoreInterrupts(level);
 }
 
-void fn_80294B70(void *self, u32 arg1, u32 arg2) {
+void fn_80294B70(void *arg0, u32 arg1, u32 arg2) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    void *arg0 = self;
     s32 inner;
     s32 format;
-    s32 level;
     u32 value;
     void *obj;
+    s32 level;
     level=OSDisableInterrupts();
     if (!M2C_FIELD(arg0,void **,0)) { OSRestoreInterrupts(level); return; }
     format=M2C_FIELD(arg0,s32 *,0x14);
