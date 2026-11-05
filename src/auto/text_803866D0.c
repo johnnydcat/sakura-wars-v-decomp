@@ -162,6 +162,10 @@ typedef struct Color4f {
     f32 b;
     f32 a;
 } Color4f;
+static inline u32 PackColor4f(const Color4f *c) {
+ extern const f32 lbl_80575C38;
+ return ((u8)(s32)(lbl_80575C38*c->r) | ((u8)(s32)(lbl_80575C38*c->g)<<8)) | (((u8)(s32)(lbl_80575C38*c->b)<<16) | ((s32)(lbl_80575C38*c->a)<<24));
+}
 
 typedef struct Color4b {
     u8 r;
@@ -9809,8 +9813,11 @@ M2C_UNK fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 8) = *(f32 *) &t[2];
         fn_803A5810(arg0 + 0x10);
         fn_803A5454(arg0, &t[4], fn_803A5324(t[4]), fn_803A5770);
-        c = *(Col *) &t[8];
-        M2C_FIELD(arg0, u32 *, 0x38) = (((s32)(lbl_80575C38 * c.r) & 0xFF) | (((s32)(lbl_80575C38 * c.g) & 0xFF) << 8)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
+        c.r = *(f32 *) &t[8];
+        c.g = *(f32 *) &t[9];
+        c.b = *(f32 *) &t[10];
+        c.a = *(f32 *) &t[11];
+        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
