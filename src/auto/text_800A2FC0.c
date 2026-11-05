@@ -16,6 +16,7 @@ return n;
 }
 #pragma cplusplus on
 static inline bool TaskIsReady(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
+static inline bool TaskHasFinished(void *p) { return (M2C_FIELD(p,u32*,4)&0x20000000)!=0; }
 #pragma cplusplus reset
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 extern struct Unk803ED228 lbl_803ED158;
@@ -6542,15 +6543,14 @@ void fn_800B7358(void) {
 s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     void fn_8039E2A8(s32, void *, void *);
     u8 *p = arg0;
-    s32 i;
+    u8 i;
     u32 c;
     u32 a;
 
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    i = 0;
-    do {
+    for (i = 0; i < 2; i++) {
         c = M2C_FIELD(arg1, u32 *, 0x30);
         if (c != 0xFFFFFFFF) {
             a = M2C_FIELD(p, u32 *, 0x84);
@@ -6573,7 +6573,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
         }
         p += 8;
         arg3 += 2;
-    } while (++i < 2);
+    }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
 }
@@ -11106,7 +11106,7 @@ s32 fn_800C79B4(void *arg0) {
  if((s32)index>=0) {
  bytes=count*4;
  array=(void**)fn_8000D7B8(bytes);
- if(!array) {if(array)fn_8000D82C((s32)array); return 0;}
+ if(!array) goto fail;
  fn_8037EEDC((s32)array,0,bytes);
  out=array;
  for(i=0,offset=0;i<count;i++,offset+=4,out++) {
@@ -11130,6 +11130,9 @@ s32 fn_800C79B4(void *arg0) {
  if(!array)return 1;
  M2C_FIELD(arg0,u32*,0x78)=count;
  return 1;
+fail:
+ if(array)fn_8000D82C((s32)array);
+ return 0;
 }
 #pragma use_lmw_stmw reset
 
@@ -17539,6 +17542,7 @@ void fn_800E24F0(void) {
 s32 fn_800E2514(void *arg0, s8 *arg1) {
  #pragma inline_depth(1024)
 #pragma inline on
+#pragma dont_inline off
 void fn_800A6B68(void *, s32, s32);
 Variant a, b;
 s32 value, first, second;
