@@ -620,6 +620,26 @@ void fn_802FD5FC(void *arg0) {
     }
 }
 
+#pragma opt_common_subs off
+M2C_UNK fn_802FD638(void *arg0, s32 arg1) {
+    M2C_UNK fn_802D60E0(void *);
+    void *fn_802D6360(void *);
+    void fn_802F19A4(u16, void *);
+    void *p;
+
+    if (arg1 != 0) {
+        fn_802D60E0((u8 *) arg0 + 0x18);
+    }
+    while (M2C_FIELD(arg0, u8 *, 0x73) == 0) {
+        p = fn_802D6360((u8 *) arg0 + 0x18);
+        if (p == NULL) {
+            break;
+        }
+        fn_802F19A4(M2C_FIELD(arg0, u16 *, 0x68), p);
+    }
+}
+#pragma opt_common_subs reset
+
 s32 fn_802FDA14(void *arg0, s32 arg1, s32 arg2) {
     ConnEntry *fn_80300CC0(void *);
     ConnEntry *p;
@@ -642,10 +662,10 @@ s32 fn_802FDA70(void *arg0, s32 arg1, s32 arg2) {
     if (p == NULL) {
         return 0;
     }
-    M2C_FIELD(p, s8 *, 0x474) = 0;
+    M2C_FIELD(p, u8 *, 0x474) = 0;
     M2C_FIELD(p, s32 *, 0x410) = arg1;
     M2C_FIELD(p, s32 *, 0x414) = arg2;
-    M2C_FIELD(p, s8 *, 0x475) = 1;
+    M2C_FIELD(p, u8 *, 0x475) = 1;
     return 1;
 }
 
