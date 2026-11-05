@@ -11375,13 +11375,13 @@ void fn_80112E48(void *arg0) {
  extern s32 lbl_8056FF88;
  extern s32 lbl_8056FFBC;
  extern const f32 lbl_805727EC;
- s32 j; void *context; u32 count; u32 i; void **list; void *obj; void *row;
+ void **list; void *row; void *context; u32 count; u32 i; void *obj; s32 j;
  M2C_FIELD(arg0,s32 *,0x48)|=0x20;
  fn_8018D578(arg0);
  context=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x88):NULL;
  count=M2C_FIELD(lbl_8056FFBC,u32 *,0xBB0);
  list=(void **)(lbl_8056FFBC+0xBB4);
- for(i=0;i<count;i++,list++) {
+ for(i=0;i<count;list++,i++) {
  obj=*list;row=arg0;
  for(j=0;j<7;j++,row=(u8 *)row+0x2C) {
  if(M2C_FIELD(row,s32 *,0x98)==M2C_FIELD(obj,s32 *,0x94)) {
