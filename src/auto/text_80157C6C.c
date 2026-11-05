@@ -53,6 +53,12 @@ static inline s32 GetGaugeLevel(void *data, s32 kind) {
     return 0;
 }
 
+static inline BOOL isGaugeLevelValid(s32 level) {
+    if (level < 1) return FALSE;
+    if (level > 10) return FALSE;
+    return TRUE;
+}
+
 static inline BOOL isZeroScale(f64 value) {
     return lbl_80573054 == (f32) value;
 }
