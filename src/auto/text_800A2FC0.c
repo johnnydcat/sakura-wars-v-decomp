@@ -776,7 +776,7 @@ void *fn_800A6164(void *arg0) {
 
 void fn_800A6AD8(s32 arg0) {
     void *fn_8001787C(s32);
-    M2C_UNK fn_800A2FC0();
+    void *fn_800A2FC0(void *, s32);
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x68);
