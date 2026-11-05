@@ -2767,7 +2767,7 @@ if(M2C_FIELD(arg0,u32*,4)&0x8000) fn_80362968(lbl_805709A0);
 p=lbl_805709A0;
 value=M2C_FIELD(arg0,s32*,0x14);
 fn_80362BB0(p);
-M2C_FIELD(M2C_FIELD(p,void**,0x120),u16*,0x42)=value&0xFFFF;
+M2C_FIELD(M2C_FIELD(p,void**,0x120),u16*,0x42)=(u16)value;
 fn_8000FC40();
 if(arg0){M2C_FIELD(arg0,void**,0x10)=lbl_803DF4E0;M2C_FIELD(arg0,u32*,0)=0x44414544;}
 if(arg1>0) fn_8000D810(arg0);
@@ -9633,6 +9633,7 @@ M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_800D7F0C(void *ptr) {
+s32 prev4C;
 StateObj34 *arg0=(StateObj34 *)ptr;
 extern const f32 lbl_80572090;
 if(arg0->unk48>0) arg0->unk48--;
@@ -9640,7 +9641,7 @@ while(arg0->state) {
 if(arg0->unk48>0) break;
 if(arg0->unk40 && lbl_80572090 < arg0->unk44) break;
 void (StateObj34::*prev)()=arg0->state;
-s32 prev4C=arg0->unk4C;
+prev4C=arg0->unk4C;
 (arg0->*arg0->state)();
 if(prev==arg0->state && prev4C==arg0->unk4C) break;
 }
