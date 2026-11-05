@@ -12506,12 +12506,13 @@ s32 fn_8026F49C(void *arg0,s32 *arg1) {
  void fn_80281634(void *,void *);
  s32 fn_802865DC(s32,s32,s32);
  s32 fn_80231F74(void *,s32);
-
+ s32 b,a;
+ s64 pair[2];
+ void *q;
  void *sub=M2C_FIELD(arg0,void **,0x20AC);
  void *handle=*(void **)sub;
  switch(*arg1) {
  case 0: {
- void *q;
  void *p;
  s32 h;
  M2C_FIELD(sub,s32 *,0x30)=0;
@@ -12525,8 +12526,6 @@ s32 fn_8026F49C(void *arg0,s32 *arg1) {
  }
  case 1: fn_80231B9C((s32)handle,1);fn_80281624((u8 *)arg0+0x1098,1);break;
  case 2: {
- s32 b,a;
- s64 pair[2];
  s32 rate, amount,total;
  if((u32)fn_80230D1C(handle)>1) {
  rate=fn_8023128C(handle);
