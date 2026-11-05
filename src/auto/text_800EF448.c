@@ -21418,6 +21418,47 @@ M2C_UNK fn_8014895C(void *arg0) {
     }
 }
 
+s32 fn_80148A1C(void *arg0, s32 arg1) {
+    extern Entry lbl_80401440[16];
+    Entry *e;
+    s32 idx;
+
+    idx = M2C_FIELD(arg0, s32 *, 0x198);
+    if (idx < 0) {
+        return -1;
+    }
+    e = &lbl_80401440[idx];
+    if (e->pairs[7].a >= 0) {
+        if (arg1 == e->pairs[7].a) {
+            return 0;
+        }
+        if (e->pairs[7].b >= 0) {
+            if (arg1 == e->pairs[7].b) {
+                return 1;
+            }
+            if (e->pairs[8].a >= 0) {
+                if (arg1 == e->pairs[8].a) {
+                    return 2;
+                }
+                if (e->pairs[8].b >= 0) {
+                    if (arg1 == e->pairs[8].b) {
+                        return 3;
+                    }
+                    if (e->pairs[9].a >= 0) {
+                        if (arg1 == e->pairs[9].a) {
+                            return 4;
+                        }
+                        if (e->pairs[9].b >= 0 && arg1 == e->pairs[9].b) {
+                            return 5;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return -1;
+}
+
 void fn_80148CE8(void *arg0) {
     void fn_80165394(void *, s32, s32, s32, f32, f32);
     extern void *lbl_8056FF68;
