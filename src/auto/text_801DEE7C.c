@@ -1,5 +1,10 @@
 /* Functions from 0x801DEE7C to 0x801DF368, found by decomp-toolkit. */
 #include "common.h"
+typedef struct DrawQuad { u32 words[16]; } DrawQuad;
+typedef struct DrawRotation { s32 x, y; f32 z; s32 w; } DrawRotation;
+extern const DrawQuad lbl_803C57E0;
+extern void *lbl_805709A0;
+extern const f32 lbl_80573E5C, lbl_80573E60;
 
 extern u8 lbl_803C5830[];
 extern u8 lbl_804083F0[];
