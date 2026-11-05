@@ -9292,7 +9292,6 @@ void fn_8010F5C4(void *arg0, s32 arg1) {
     M2C_UNK fn_801B27DC(void *, s32);
     void *obj;
     s32 idx;
-    void *owner;
     void *entry;
     void *var;
 
@@ -9304,12 +9303,12 @@ void fn_8010F5C4(void *arg0, s32 arg1) {
     if (obj == NULL) {
         return;
     }
-    owner = M2C_FIELD(arg0, void **, 0x4C);
-    if (M2C_FIELD(owner, void **, 0x21C) == NULL) {
+    arg0 = M2C_FIELD(arg0, void **, 0x4C);
+    if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
         entry = NULL;
     } else {
-        u32 n = fn_801B2D10(owner, 0x43);
-        void *table = M2C_FIELD(owner, void **, 0x21C);
+        u32 n = fn_801B2D10(arg0, 0x43);
+        void *table = M2C_FIELD(arg0, void **, 0x21C);
         if (n >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
             entry = NULL;
         } else {
@@ -14653,10 +14652,12 @@ s32 fn_80128D44(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_80129314();
     void *fn_8012AB4C();
     void *p;
+    s32 flag;
 
     switch (arg1) {
     case 14:
-        if (!fn_801C113C(arg0)) {
+        flag = fn_801C113C(arg0) == 0;
+        if (flag) {
             p = fn_8001787C(0x88);
             if (p != NULL) {
                 p = fn_80129214(p, arg0, arg1, arg2, arg3);
