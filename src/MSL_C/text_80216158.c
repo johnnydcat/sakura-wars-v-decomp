@@ -1515,6 +1515,8 @@ f64 fn_80223FFC(f64 x, f64 y) {
     return x;
 }
 
+#pragma push
+#pragma dont_inline on
 f64 fn_80224028(f64 x) {
     extern const f64 lbl_80574F10;
     f64 fn_802221A8(f64, f64);
@@ -1543,7 +1545,7 @@ f64 fn_80224028(f64 x) {
         }
     }
 }
-
+#pragma pop
 f64 fn_80224240(f64 x, s32 *eptr) {
     extern const f64 lbl_80574F28;
     s32 hx, ix, lx;
