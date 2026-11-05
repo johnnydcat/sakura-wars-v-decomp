@@ -1,6 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static void *FindContainingHeap(void *list, u32 address) {
+static inline void *FindContainingHeap(void *list, u32 address) {
  s32 fn_80342910(void *,s32);
  void *node=NULL;
  void *found;
@@ -1470,17 +1470,17 @@ s32 fn_8033E870(void *arg0) {
 Point8033E870 *p, *q, *bestP, *bestQ;
 f32 best, dx, dy, dist, x, y, c, s, scale, rx, ry;
 best=lbl_8056F860*lbl_8056F860;
-for(p=(Point8033E870*)((u8*)arg0+0x120);p<(Point8033E870*)((u8*)arg0+0x138);p++) {
+p=(Point8033E870*)((u8*)arg0+0x120); do {
 if(p->state==0 && p->valid==0) {
-for(q=(Point8033E870*)((u8*)arg0+0xF0);q<(Point8033E870*)((u8*)arg0+0x120);q++) {
+q=(Point8033E870*)((u8*)arg0+0xF0); do {
 if(q->state==0) {
 dx=p->x-q->x; dy=p->y-q->y;
 dist=dx*dx+dy*dy;
 if(dist<best) {best=dist;bestP=p;bestQ=q;}
 }
+q++; } while(q<(Point8033E870*)((u8*)arg0+0x120));
 }
-}
-}
+p++; } while(p<(Point8033E870*)((u8*)arg0+0x138));
 if(best==lbl_8056F860*lbl_8056F860) return 0;
 *bestP=*bestQ;
 x=M2C_FIELD(arg0,f32*,0xDC); y=M2C_FIELD(arg0,f32*,0xE0);
@@ -1822,10 +1822,9 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_80341EE0(void *list, u32 *range) {
 MemoryRange block=*(MemoryRange *)range;
-void *node;
-void *next;
 void *prev=0;
-node=M2C_FIELD(list,void **,0);
+void *node=M2C_FIELD(list,void **,0);
+void *next;
 while(node) {
 if((u32)node<range[0]) prev=node;
 else {
@@ -1842,7 +1841,7 @@ break;
 }
 node=M2C_FIELD(node,void **,12);
 }
-if(prev && range[0]==(u32)prev+M2C_FIELD(prev,u32 *,4)+16) {
+if(prev && (u8 *)prev+M2C_FIELD(prev,u32 *,4)+16==(u8 *)range[0]) {
 void *n;
 void *p;
 block.start=(u32)prev;
@@ -4093,6 +4092,43 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  }
  PPCHalt();
 }
+
+s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
+    char *strcpy(char *, const char *);
+    u32 strlen(const char *);
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    M2C_UNK memcpy(void *, void *, s32);
+    u8 *base;
+    u8 *top;
+    u8 *s;
+    s32 i;
+    s32 n;
+    s32 *ap;
+    s32 *dst;
+
+    base = (u8 *)arg0;
+    memset(arg0, 0, 0x2000);
+    if (arg1 == 0) {
+        M2C_FIELD(arg0, s32 *, 8) = 0;
+    } else {
+        n = arg1;
+        top = base + 0x2000;
+        ap = arg2 + n;
+        for (i = n - 1; i >= 0; i--) {
+            s = (u8 *)ap[-1];
+            ap--;
+            top -= strlen((char *)s) + 1;
+            strcpy((char *)top, (char *)s);
+            *ap = (s32)(top - base);
+        }
+        dst = (s32 *)(base + (((u32)(top - base)) & ~3)) - (n + 1);
+        memcpy(dst, arg2, (n + 1) * 4);
+        dst[-1] = n;
+        M2C_FIELD(arg0, s32 *, 8) = (s32)((u8 *)dst - 4 - base);
+    }
+    return 1;
+}
+
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
@@ -4248,8 +4284,8 @@ s32 fn_8034F440(u32 arg0, u32 arg1) {
     extern u16 lbl_80428640[];
     extern u16 lbl_804287C0[];
     s32 hi;
-    s32 idx;
     u32 lo;
+    s32 idx;
     BOOL valid;
 
     if (arg0 == 1) {
@@ -4258,8 +4294,8 @@ s32 fn_8034F440(u32 arg0, u32 arg1) {
         }
         if (arg1 > 0x889E && arg1 <= 0x9872) {
             hi = (arg1 >> 8) & 0xFF;
-            lo = arg1 & 0xFF;
             hi -= 0x88;
+            lo = arg1 & 0xFF;
             valid = FALSE;
             if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
                 valid = TRUE;
@@ -4275,8 +4311,8 @@ s32 fn_8034F440(u32 arg0, u32 arg1) {
         }
         if (arg1 >= 0x8140 && arg1 < 0x879E) {
             hi = (arg1 >> 8) & 0xFF;
-            lo = arg1 & 0xFF;
             hi -= 0x81;
+            lo = arg1 & 0xFF;
             valid = FALSE;
             if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
                 valid = TRUE;
@@ -4922,6 +4958,52 @@ s32 fn_80351DD0(s32 final, u32 event) {
     }
     err |= !__OSSyncSram();
     return err == 0;
+}
+
+M2C_UNK __OSShutdownDevices(s32 arg0) {
+void __OSStopAudioSystem(void);
+s32 __PADDisableRecalibration(s32);
+s32 __OSSyncSram(void);
+M2C_UNK OSDisableInterrupts(void);
+void LCDisable(void);
+void OSCancelThread(void*);
+s32 recalibrate,enabled;
+OSShutdownFunctionInfo *info;
+s32 err;
+u32 priority;
+void *thread,*next;
+if((u32)(arg0-5)<=1 || arg0==0) recalibrate=0;else recalibrate=1;
+__OSStopAudioSystem();
+if(!recalibrate) enabled=__PADDisableRecalibration(1);
+do {
+err=0;priority=0;
+for(info=ShutdownFunctionQueue_80570770.head;info;info=info->next) {
+if(err && priority!=info->priority) break;
+err |= !info->func(0,arg0);
+priority=info->priority;
+}
+err |= !__OSSyncSram();
+}while(err);
+while(!__OSSyncSram()) {}
+OSDisableInterrupts();
+{
+OSShutdownFunctionInfo *info2;
+s32 err2=0;
+u32 priority2=0;
+for(info2=ShutdownFunctionQueue_80570770.head;info2;info2=info2->next) {
+if(err2 && priority2!=info2->priority) break;
+err2 |= !info2->func(1,arg0);
+priority2=info2->priority;
+}
+__OSSyncSram();
+}
+LCDisable();
+if(!recalibrate) __PADDisableRecalibration(enabled);
+for(thread=*(void**)0x800000DC;thread;thread=next) {
+u16 state=M2C_FIELD(thread,u16*,0x2C8);
+next=M2C_FIELD(thread,void**,0x2FC);
+if(state==1 || state==4) OSCancelThread(thread);
+}
 }
 
 #pragma push
@@ -7241,7 +7323,7 @@ s32 fn_803590F0(s32 arg0) {
 }
 
 s32 fn_80359100(char *key, char *out, s32 size) {
-s32 found; u32 i; u32 seed; s32 pos; u32 n; u8 ch;
+u8 value; s32 found; u32 i; u32 seed; s32 pos; u32 n; u8 ch;
 seed=0x73B5DBFA; found=0; pos=0; n=0;
 for(i=0;i<256;i++) {
 ch=*((u8*)0x80000000+i+0x3800);
@@ -7254,11 +7336,11 @@ seed=(seed>>31)|(seed<<1);
 }
 if(found) {
 for(i++;i<256 && n<(u32)size;i++) {
-ch=*((u8*)0x80000000+i+0x3800);
+value=*((u8*)0x80000000+i+0x3800);
 seed=(seed>>31)|(seed<<1);
-if(ch) { ch^=seed; if(ch=='\r'||ch=='\n') ch=0; }
-*out=ch; n++; out++;
-if(ch==0) return 1;
+if(value) { value^=seed; if(value=='\r'||value=='\n') value=0; }
+*out=value; n++; out++;
+if(value==0) return 1;
 }
 }
 return 0;
