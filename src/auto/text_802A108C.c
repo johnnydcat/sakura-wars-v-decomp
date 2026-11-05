@@ -1,5 +1,9 @@
 /* Functions from 0x802A108C to 0x802A7AD0, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_805701B0;
+extern s32 lbl_805701B4;
+extern s32 lbl_8056F5C8;
+extern u8 lbl_8048C850[816];
 
 static inline s32 GetPriority(void *obj) {
     s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
@@ -1552,25 +1556,26 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
 
 s32 fn_802A5150(s32 arg0, s32 arg1_) {
 #pragma dont_inline on
-    typedef s32 (*GetFn)(void *);
-    typedef s32 (*GetFn1)(void *, u32);
-    u32 sp20[4];
+    typedef struct { void *a; void *b; s32 (*get)(void *); s32 (*get1)(void *, u32); } VT;
+    typedef struct { VT *vt; } VObj;
+    u32 sp20[8];
     u32 sp10[4];
     u32 sp8[2];
-    void *obj;
+    VObj *obj;
     u32 *table;
     s32 r;
     s32 base;
     u32 i;
+    u32 idx;
     u32 arg1 = arg1_;
 
-    obj = M2C_FIELD(arg0, void **, 0x1C);
+    obj = M2C_FIELD(arg0, VObj **, 0x1C);
     if (obj != NULL) {
-        r = ((GetFn)M2C_FIELD(*(void **)obj, void **, 8))(obj);
+        r = obj->vt->get(obj);
         if (r != 0) return r;
     }
-    obj = M2C_FIELD(arg0, void **, 0x10);
-    r = ((GetFn1)M2C_FIELD(*(void **)obj, void **, 0xC))(obj, arg1);
+    obj = M2C_FIELD(arg0, VObj **, 0x10);
+    r = obj->vt->get1(obj, arg1);
     if (r != 0) return r;
     table = M2C_FIELD(arg0, u32 **, 0x18);
     if (table == NULL) r = 0;
@@ -1581,10 +1586,11 @@ s32 fn_802A5150(s32 arg0, s32 arg1_) {
     for (i = 0; i < sp10[3]; i++) {
         if (((s32 (*)(void *, u32, u32, void *))fn_802A26F0)(M2C_FIELD(arg0, void **, 0x10), arg1, i, sp8) != 0) {
             table = M2C_FIELD(arg0, u32 **, 0x14);
+            idx = sp8[0];
             if (table == NULL) base = 0;
-            else if (sp8[0] >= table[0]) base = 0;
-            else base = table[sp8[0] * 2 + 1];
-            if (base != 0 && ((s32 (*)(void *, u32, void *))fn_802A26C0)(M2C_FIELD(arg0, void **, 0x10), sp8[1], sp20) != 0) {
+            else if (idx >= table[0]) base = 0;
+            else base = table[idx * 2 + 1];
+            if (base != 0 && ((s32 (*)(void *, u32, u32, void *))fn_802A26C0)(M2C_FIELD(arg0, void **, 0x10), idx, sp8[1], sp20) != 0) {
                 return base + sp20[1];
             }
         }
