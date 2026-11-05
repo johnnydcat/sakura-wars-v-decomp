@@ -6,6 +6,13 @@ typedef struct {
     u16 gain, predScale, yn1, yn2;
 } VoiceAdpcm;
 
+static inline void SetAdpcmState(VoiceAdpcm *dst, u16 gain, u16 predScale, u16 yn1, u16 yn2) {
+    dst->gain = gain;
+    dst->predScale = predScale;
+    dst->yn1 = yn1;
+    dst->yn2 = yn2;
+}
+
 typedef struct SoundRamp {
     f32 start, end;
     s32 duration, elapsed;
@@ -485,13 +492,14 @@ void fn_80295400(void *arg0, s16 arg1) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma optimization_level 1
 void fn_80295460(void *arg0) {
  s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
  M2C_UNK fn_80296FC0(void *,void *,s32);
  U16Pair buf[12];
- s32 outer,inner;
+ s32 inner;
+ s32 outer;
  void *obj;
  outer=OSDisableInterrupts();
  if(M2C_FIELD(arg0,void **,0)==NULL) {OSRestoreInterrupts(outer); return;}
@@ -499,7 +507,7 @@ void fn_80295460(void *arg0) {
  obj=M2C_FIELD(arg0,void **,0);
  if(obj==NULL) OSRestoreInterrupts(inner);
  else {
- M2C_FIELD(arg0,u16 *,8)+=M2C_FIELD(obj,s16 *,0x94)*0x60;
+ M2C_FIELD(arg0,s16 *,8)=M2C_FIELD(arg0,u16 *,8)+M2C_FIELD(obj,s16 *,0x94)*0x60;
  M2C_FIELD(M2C_FIELD(arg0,void **,0),u16 *,0x92)=M2C_FIELD(arg0,u16 *,8);
  M2C_FIELD(M2C_FIELD(arg0,void **,0),u16 *,0x94)=0;
  obj=M2C_FIELD(arg0,void **,0);
@@ -742,10 +750,11 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
  void *memcpy(void*,const void*,u32);
  s32 fn_802B1770(void*,u8);
  u16 state[20];
- u32 pos, end, base;
+ u32 pos, end;
  s32 nibble;
  u8 byte;
- u16 gain,ps,yn1,yn2;
+ u16 yn1,ps,gain,yn2;
+ u32 base;
  memcpy(state,arg5,0x20);
  gain=arg5[16];ps=arg5[17];yn1=arg5[18];yn2=arg5[19];
  state[16]=gain;state[17]=ps;state[18]=yn1;state[19]=yn2;
