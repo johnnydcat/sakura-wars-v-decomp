@@ -3788,6 +3788,56 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
     fn_802BC100(0, 0, 0x280, 0x1E0);
 }
 
+s32 fn_8034F440(s32 arg0, u16 arg1) {
+    extern u16 lbl_80428640[];
+    extern u16 lbl_804287C0[];
+    u32 hi;
+    u32 lo;
+    BOOL valid;
+
+    if (arg0 == 1) {
+        if (arg1 >= 0x20 && arg1 <= 0xDF) {
+            return lbl_80428640[arg1 - 0x20];
+        }
+        if (arg1 > 0x889E && arg1 <= 0x9872) {
+            valid = FALSE;
+            hi = (arg1 >> 8) & 0xFF;
+            lo = arg1 & 0xFF;
+            if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
+                valid = TRUE;
+            }
+            if (valid == 0) {
+                return 0;
+            }
+            lo -= 0x40;
+            if (lo >= 0x40) {
+                lo--;
+            }
+            return (hi - 0x88) * 0xBC + lo + 0x2BE;
+        }
+        if (arg1 >= 0x8140 && arg1 <= 0x879D) {
+            valid = FALSE;
+            hi = (arg1 >> 8) & 0xFF;
+            lo = arg1 & 0xFF;
+            if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
+                valid = TRUE;
+            }
+            if (valid == 0) {
+                return 0;
+            }
+            lo -= 0x40;
+            if (lo >= 0x40) {
+                lo--;
+            }
+            return lbl_804287C0[(hi - 0x81) * 0xBC + lo];
+        }
+    }
+    if ((u16) (arg1 + 0xFFDF) <= 0xDE) {
+        return arg1 - 0x20;
+    }
+    return 0;
+}
+
 u16 fn_8034F730(void) {
     extern M2C_UNK fn_8034FC30();
     extern u16 lbl_8056F948;
@@ -6107,7 +6157,7 @@ s32 SCReloadConfFileAsync(void *buf, u32 size, void *callback) {
 }
 
 void OpenCallbackFromReload(s32 arg0) {
-    M2C_UNK fn_803578B0();
+    void fn_803578B0(void);
     void fn_803579E0(void);
     void fn_80357730(s32);
     s32 fn_80348000(void *, s32, void *);
@@ -6131,7 +6181,7 @@ void OpenCallbackFromReload(s32 arg0) {
 }
 
 void fn_80357730(s32 arg0) {
-    M2C_UNK fn_803578B0();
+    void fn_803578B0(void);
     void fn_803579E0(void);
     void fn_80357820(s32);
     s32 fn_80348000(void *, s32, void *);
@@ -6156,7 +6206,7 @@ void fn_80357730(s32 arg0) {
 }
 
 void fn_80357820(s32 arg0) {
-    M2C_UNK fn_803578B0();
+    void fn_803578B0(void);
     void fn_803579E0(void);
     s32 fn_80348000(void *, s32, void *);
     extern M2C_UNK Control_804EF140[100];
@@ -6177,7 +6227,7 @@ void fn_80357820(s32 arg0) {
 }
 
 #pragma global_optimizer off
-M2C_UNK fn_803578B0(void) {
+void fn_803578B0(void) {
 M2C_UNK memcpy(void *, void *, s32);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern M2C_UNK Control_804EF140[100];
@@ -6212,7 +6262,7 @@ BgJobStatus_80570808=status;
 }
 #pragma global_optimizer reset
 void fn_803579E0(void) {
-    M2C_UNK fn_803578B0();
+    void fn_803578B0(void);
     fn_803578B0();
 }
 
