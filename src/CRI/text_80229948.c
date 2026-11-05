@@ -7942,12 +7942,13 @@ s32 fn_802434EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return temp_r31;
 }
 
+#pragma global_optimizer off
 s32 fn_8024355C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80244D04(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
-u8 sp8[64], sp48[64];
+u8 sp48[64], sp8[64];
 s32 result, available, limit;
 u8 *message;
 void (*cb)(s32,s32);
@@ -7985,7 +7986,7 @@ if(cb) cb(M2C_FIELD(arg0,s32*,0x3C),-3);
 *(s32 *)arg3=result;
 return result==arg2;
 }
-
+#pragma global_optimizer reset
 s32 fn_802436D4(void *arg0) {
 M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
 void fn_80244D04(void *);
