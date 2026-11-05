@@ -62,15 +62,16 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
     extern const f32 lbl_80571A50;
     extern u8 lbl_803EAA08[];
     extern const u8 lbl_803B86E8[];
-    extern Init8009 lbl_803B8778[];
-    s32 i;
+    extern const Init8009 lbl_803B8778[];
     s32 j;
- Init8009 *src;
- Elem8009 *dst;
+    const Init8009 *index;
+ const Init8009 *src;
+ Obj8009 *dst;
     s32 off;
     u8 *base;
     Sub8009 *p;
     void *obj;
+    s32 i;
 
     fn_80093C3C(arg0, arg1, 0x101);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EAA08;
@@ -78,29 +79,28 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
         lbl_8056FE18 = arg0;
     }
     base = (u8 *) arg0;
-    off = 0;
     for (i = 0; i < 2; i++) {
         obj = fn_8000D760(0x218);
         if (obj != NULL) {
             obj = fn_8001480C(obj, 0);
         }
-        p = (Sub8009 *) (base + off);
+        p = (Sub8009 *) ((u32)base + i * 0x1C);
         *(void **) &p->obj = obj;
         M2C_FIELD(obj, const void **, 0x1B0) = lbl_803B86E8;
-        for (j = 0; j < 6; j++) {
-            src = &lbl_803B8778[j];
-            dst = &p->obj->slots[src->idx].e;
-            dst->v[0] = src->e.v[0];
-            dst->v[1] = src->e.v[1];
-            dst->v[2] = src->e.v[2];
-            dst->v[3] = src->e.v[3];
-            dst->a.y = src->e.a.y;
-            dst->a.x = src->e.a.x;
-            dst->b.y = src->e.b.y;
-            dst->b.x = src->e.b.x;
+        index = lbl_803B8778;
+        src = index;
+        for (j = 0; j < 6; j++, src++, index++) {
+            dst = (Obj8009 *)((u8 *)p->obj + index->idx * 0x28);
+            dst->slots[0].e.v[0] = src->e.v[0];
+            dst->slots[0].e.v[1] = src->e.v[1];
+            dst->slots[0].e.v[2] = src->e.v[2];
+            dst->slots[0].e.v[3] = src->e.v[3];
+            dst->slots[0].e.a.y = src->e.a.y;
+            dst->slots[0].e.a.x = src->e.a.x;
+            dst->slots[0].e.b.y = src->e.b.y;
+            dst->slots[0].e.b.x = src->e.b.x;
         }
         p->unk98 = 2;
-        off += 0x1C;
         p->unk9C = 2;
         p->unkA0 = lbl_80571A50;
         p->unkA4 = lbl_80571A50;
