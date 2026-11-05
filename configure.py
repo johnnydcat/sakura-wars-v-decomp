@@ -240,6 +240,13 @@ cflags_runtime = [
     "-inline auto",
 ]
 
+# Wii SDK, NintendoWare and Home Button Menu flags: Nintendo built them with 16-byte function alignment
+# (every function in those parts of the game starts on a 16-byte boundary, with padding between).
+cflags_sdk = [
+    *cflags_base,
+    "-func_align 16",
+]
+
 # REL flags
 cflags_rel = [
     *cflags_base,
@@ -364,7 +371,6 @@ config.libs = [
             Object(NonMatching, "auto/text_80213264.c"),
             Object(NonMatching, "auto/text_80214310.c"),
             Object(NonMatching, "auto/text_80215820.c"),
-            Object(NonMatching, "auto/text_802160E4.c"),
             Object(NonMatching, "auto/text_8029327C.c"),
             Object(NonMatching, "auto/text_802932CC.c"),
             Object(NonMatching, "auto/text_80294920.c"),
@@ -377,7 +383,6 @@ config.libs = [
             Object(NonMatching, "auto/text_802B242C.c"),
             Object(NonMatching, "auto/text_802B2A6C.c"),
             Object(NonMatching, "auto/text_802B2E5C.c"),
-            Object(NonMatching, "auto/text_802B8A64.c", mw_version="Wii/1.0a"),
             Object(NonMatching, "auto/text_80325114.c", mw_version="Wii/1.0a"),
             Object(NonMatching, "auto/text_8032B2C0.c", mw_version="Wii/1.0a"),
             Object(NonMatching, "auto/text_8032B814.c", mw_version="Wii/1.0a"),
@@ -484,6 +489,66 @@ config.libs = [
             Object(NonMatching, "auto/text_80365A94.c"),
             Object(NonMatching, "auto/text_8038669C.c"),
             Object(NonMatching, "auto/text_803AF6FC.c"),
+        ],
+    },
+    {
+        "lib": "Runtime.PPCEABI.H",
+        "mw_version": "Wii/1.0",
+        "cflags": cflags_runtime,
+        "progress_category": "sdk",
+        "objects": [
+            Object(NonMatching, "Runtime.PPCEABI.H/__mem.c", extra_cflags=["-func_align 4"]),
+            Object(NonMatching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp"),
+            Object(NonMatching, "Runtime.PPCEABI.H/text_802160E4.c", cflags=cflags_base),
+        ],
+    },
+    {
+        "lib": "MSL_C",
+        "mw_version": "Wii/1.0",
+        "cflags": cflags_base,
+        "progress_category": "sdk",
+        "objects": [
+            Object(NonMatching, "MSL_C/text_80216158.c"),
+        ],
+    },
+    {
+        "lib": "MetroTRK",
+        "mw_version": "Wii/1.0",
+        "cflags": cflags_base,
+        "progress_category": "sdk",
+        "objects": [
+            Object(NonMatching, "MetroTRK/text_80224880.c"),
+        ],
+    },
+    {
+        "lib": "CRI",
+        "mw_version": "Wii/1.0",
+        "cflags": cflags_base,
+        "progress_category": "sdk",
+        "objects": [
+            Object(NonMatching, "CRI/text_80229948.c"),
+        ],
+    },
+    {
+        "lib": "HBM",
+        "mw_version": "Wii/1.0a",
+        "cflags": cflags_base,
+        "progress_category": "sdk",
+        "objects": [
+            Object(NonMatching, "HBM/text_80317BB0.c", mw_version="Wii/1.0a"),
+        ],
+    },
+    {
+        "lib": "RVL_SDK",
+        "mw_version": "Wii/1.0",
+        "cflags": cflags_sdk,
+        "progress_category": "sdk",
+        "objects": [
+            Object(NonMatching, "RVL_SDK/os/__start.c"),
+            Object(NonMatching, "RVL_SDK/os/__ppc_eabi_init.c"),
+            Object(NonMatching, "RVL_SDK/text_802B8A64.c"),
+            Object(NonMatching, "RVL_SDK/bte/text_802D8E14.c", mw_version="Wii/1.0", cflags=cflags_base),
+            Object(NonMatching, "RVL_SDK/text_80302D10.c"),
         ],
     },
 ]
