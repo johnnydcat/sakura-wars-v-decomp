@@ -12282,9 +12282,9 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     void *table;
     u32 index;
     void *entry;
-    void *obj;
     void *p;
     void *res;
+    void *obj;
 
     fn_801474CC((void *) self, (s32) arg1, 0xB, arg2);
     M2C_FIELD(self, u8 **, 0x10) = lbl_803FBAC4;
@@ -12306,10 +12306,10 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
                 entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 12;
             }
         }
-        if (M2C_FIELD(entry, u8 *, 8) != 0) {
-            p = M2C_FIELD(entry, void **, 0);
-        } else {
+        if (M2C_FIELD(entry, u8 *, 8) == 0) {
             p = NULL;
+        } else {
+            p = M2C_FIELD(entry, void **, 0);
         }
         fn_801B27DC(res, M2C_FIELD(p, s32 *, 4));
     }
@@ -24696,7 +24696,6 @@ extern "C" void fn_80138DA8(void *arg0) {
     else dt = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     M2C_FIELD(arg0, f32 *, 0x38) += dt;
 }
-#pragma global_optimizer reset
 
 #pragma cplusplus reset
 #pragma pop
