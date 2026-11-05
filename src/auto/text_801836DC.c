@@ -234,6 +234,22 @@ struct ActorVt {
     virtual void v52(); virtual s32 v53(void *arg);
 };
 
+struct SelectVt {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual s32 v17();
+    virtual void v18(s32 arg);
+    virtual void v19(); virtual s32 v20(); virtual s32 v21();
+    virtual void v22();
+    virtual void v23(); virtual s32 v24(); virtual s32 v25(); virtual void v26();
+    virtual s32 v27(); virtual s32 v28(); virtual s32 v29(); virtual s32 v30();
+    virtual s32 v31(); virtual s32 v32(s32 arg0, s32 arg1);
+    virtual s32 v33(s32 arg0, s32 arg1, s32 arg2);
+};
+
 extern "C" { static inline void Actor_v45(void *p, s32 arg) { ((ActorVt *) p)->v45(arg); }
 static inline s32 Actor_v20(void *p) { return ((ActorVt *)p)->v20(); } }
 extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v18(arg); } }
@@ -2806,7 +2822,7 @@ void fn_8018D7CC(void *arg0) {
     f32 fn_8039E128(s32);
     extern void *lbl_8056FF88;
     extern const f32 lbl_805733AC,lbl_805733B0;
-    s32 *selected=0;
+    s32 *selected;
     s32 *b;
     s32 *a;
     void *obj;
@@ -2814,6 +2830,7 @@ void fn_8018D7CC(void *arg0) {
     s32 first,second;
     u32 mode;
     void *old;
+    selected=NULL;
     obj=M2C_FIELD(arg0,void**,0x4C);
     data=M2C_FIELD(obj,u8**,0x238);
     if (!(M2C_FIELD(obj,u32*,0xAC)&4)) {
@@ -2831,7 +2848,8 @@ void fn_8018D7CC(void *arg0) {
             b=(s32*)(data+second*8+0x554);
             if (M2C_FIELD(a,s32*,0)>=0) {
                 if (M2C_FIELD(b,s32*,0)>=0) {
-                    a=((f32 (*)(f32))fn_8039E128)(lbl_805733AC)<lbl_805733B0 ? a:b;
+                    if (((f32 (*)(f32))fn_8039E128)(lbl_805733AC)<lbl_805733B0) selected=a;
+                    else a=b;
                     selected=a;
                 } else selected=a;
             } else if (M2C_FIELD(b,s32*,0)>=0) selected=b;
