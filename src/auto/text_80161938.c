@@ -1272,6 +1272,37 @@ s32 fn_80169180(s32 arg0, s32 arg1) {
     return arg0 + (var_r0 * 0x10) + 0x258;
 }
 
+void *fn_801691DC(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800A6B68(void *, s32, s32);
+    s32 fn_801A21D0(s32);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    Variant v;
+    s32 temp;
+    s32 value;
+    s32 result;
+    void *obj;
+    s32 count;
+
+    temp = fn_801A21D0(arg1);
+    fn_800A6B68(&v, 1, 0x10);
+    if (v.type == 0) value = v.value.i;
+    else if (v.type == 1) value = (s32) v.value.f;
+    else value = 0;
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) fn_8037D0E8(obj, 0);
+        }
+    }
+    if (arg1 == value) result = 0x16;
+    else if (temp < 0) result = 0;
+    else if (temp < 0xC8) result = temp / 10 + 1;
+    else result = 0x15;
+    return (void *) (arg0 + result * 0x14 + 0x3B8);
+}
+
 #pragma dont_inline on
 s32 fn_80169420(s32 arg0, s32 arg1) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
