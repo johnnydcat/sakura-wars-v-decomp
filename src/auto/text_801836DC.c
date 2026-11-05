@@ -2127,7 +2127,6 @@ void fn_8018CC3C(void *arg0) {
     BOOL zero;
     s32 base;
     s32 i;
-    void *obj;
     void *p;
 
     if (M2C_FIELD(arg0, s32 *, 0x78) == 0) {
@@ -2142,8 +2141,7 @@ void fn_8018CC3C(void *arg0) {
             fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), i + 0x2774);
         }
         if (M2C_FIELD(arg0, u32 *, 0x60) < M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), u32 *, 4)) {
-            obj = M2C_FIELD(arg0, void **, 0x4C);
-            M2C_FIELD(obj, void (***)(void *, u32), 0x10)[0xBC / 4](obj, M2C_FIELD(arg0, u32 *, 0x60) + 0xA);
+            Actor_v45(M2C_FIELD(arg0, void **, 0x4C), M2C_FIELD(arg0, u32 *, 0x60) + 0xA);
         }
         fn_801C19FC(M2C_FIELD(arg0, void **, 0x4C));
         p = fn_800A6B60();
