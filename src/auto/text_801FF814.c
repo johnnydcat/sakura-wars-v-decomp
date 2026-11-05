@@ -306,7 +306,7 @@ void fn_80200400(void *arg0) {
 }
 
 void fn_802006A8(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80200490(s32, s32);
+    void fn_80200490(s32, s32);
     fn_80200490(arg1, arg0);
 }
 
