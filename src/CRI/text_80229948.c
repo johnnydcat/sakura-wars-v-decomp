@@ -11,25 +11,6 @@ typedef struct { s32 f0, f4, f8, fC, f10, f14; } CriStreamInfo;
 s32 fn_80242770(s32, s32, s32);
 s32 fn_80272BE8();
 
-static inline s32 CriStreamInfo_Init(CriStreamInfo *info, s32 addr, s32 len, s32 align) {
-    s32 err;
-    info->f0 = 0;
-    info->f8 = addr;
-    info->fC = len;
-    if (len <= 0) {
-        err = fn_80272BE8(0, 0xFF00040C);
-    } else {
-        info->f10 = align;
-        info->f14 = 0;
-        info->f4 = fn_80242770(addr, len, align);
-        if (info->f4 == 0) {
-            err = fn_80272BE8(0, 0xFF00040A);
-        } else {
-            err = 0;
-        }
-    }
-    return err;
-}
 static inline void CriSetPlaybackError(void *p, s16 error, s8 state) { M2C_FIELD(p,s16*,0x60)=error; M2C_FIELD(p,s8*,1)=state; }
 typedef struct CriPlaybackStatus { s8 unk0, state, mode; u8 pad3[0x5D]; s16 error; } CriPlaybackStatus;
 static inline s32 CriZeroBytes73898(u8 *p, s32 n) { while(n>0) { if((s8)*p++ != 0) return 0; n--; } return 1; }
@@ -7961,6 +7942,50 @@ s32 fn_802434EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return temp_r31;
 }
 
+s32 fn_8024355C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_80244D04(void *);
+void fn_80249918(void *,s32,void *);
+void fn_8024992C(void *,s32,void *);
+extern u8 lbl_803CDD58[552];
+u8 sp8[64], sp48[64];
+s32 result, available, limit;
+u8 *message;
+void (*cb)(s32,s32);
+if(!arg0) {
+message=lbl_803CDD58+0xC;
+fn_80249918(sp48,64,lbl_803CDD58+0x193);
+fn_8024992C(sp48,64,message);
+fn_80244D04(sp48);
+return 0;
+}
+if(!M2C_FIELD(arg0,s32*,4)) {
+message=lbl_803CDD58+0x77;
+fn_80249918(sp8,64,lbl_803CDD58+0x19F);
+fn_8024992C(sp8,64,message);
+fn_80244D04(sp8);
+return 0;
+}
+if(arg1==0) {
+available=M2C_FIELD(arg0,s32*,0x24)+(M2C_FIELD(arg0,s32*,0x20)-M2C_FIELD(arg0,s32*,0x14));
+limit=M2C_FIELD(arg0,s32*,0x10);
+if(limit<available) available=limit;
+result=arg2;
+if(available<arg2) result=available;
+} else if(arg1==1) {
+available=M2C_FIELD(arg0,s32*,0x24)+(M2C_FIELD(arg0,s32*,0x20)-M2C_FIELD(arg0,s32*,0x18));
+limit=M2C_FIELD(arg0,s32*,0xC);
+if(limit<available) available=limit;
+result=arg2;
+if(available<arg2) result=available;
+} else {
+cb=M2C_FIELD(arg0,void(**)(s32,s32),0x38);
+result=0;
+if(cb) cb(M2C_FIELD(arg0,s32*,0x3C),-3);
+}
+*(s32 *)arg3=result;
+return result==arg2;
+}
+
 s32 fn_802436D4(void *arg0) {
 M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
 void fn_80244D04(void *);
@@ -10200,6 +10225,21 @@ void fn_8024B788(s32 arg0) {
     *(s32 *) (lbl_8046D908[3] + 0x50) = arg0 + 0x2000;
     fn_8024B954(lbl_8046D908[0], lbl_8046D908[1], lbl_8046D908[2]);
     fn_8024B7D4();
+}
+
+void fn_8024B954(void *a, void *b, void *c) {
+ f32 *arg0=a,*arg1=b,*arg2=c;
+ s32 i;
+ for(i=0;i<256;i++,arg0++,arg1++,arg2++) {
+ if(i<16) *arg0=3.0f*(f32)i*0.5f;
+ else if(i<176) *arg0=(f32)i*0.5f+16.0f;
+ else if(i<192) *arg0=(f32)i-72.0f;
+ else *arg0=2.0f*(f32)i-264.0f;
+ if(i<=104) *arg1=15.0f*(f32)i/13.0f;
+ else if(i<152) *arg1=120.0f+(f32)(i-104)/3.0f;
+ else *arg1=136.0f+15.0f*(f32)(i-152)/13.0f;
+ *arg2=*arg1;
+ }
 }
 
 void fn_8024BC5C(void) {
@@ -14380,19 +14420,22 @@ void fn_8026B7B4(void) {
  s32 i,j;
  CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
  const f64 *c=lbl_803D1648;
+ f64 *products;
+ s16 *scaled1,*scaled2;
  t->handle=fn_8026C168();
+ products=&t->products[0][0];scaled1=&t->scaled1[0][0];scaled2=&t->scaled2[0][0];
  for(i=0;i<8;i++) {
  for(j=0;j<8;j++) {
  f64 product=c[i]*c[j];
  f64 x;
  s32 v;
- t->products[i][j]=product;
+ products[i*8+j]=product;
  x=c[11]*product+c[10];
  if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
- t->scaled1[i][j]=v;
+ scaled1[i*8+j]=v;
  x=c[12]*product+c[10];
  if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
- t->scaled2[i][j]=v;
+ scaled2[i*8+j]=v;
  }
  }
  fn_8026B944();
