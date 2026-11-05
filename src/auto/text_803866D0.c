@@ -333,6 +333,18 @@ s32 fn_80387F88(void *arg0, s32 arg1) {
     return 1;
 }
 
+static inline void fn_80387FCC_adjust(void *arg0, f32 one) {
+    f32 a = M2C_FIELD(arg0, f32 *, 0x20);
+    f32 b = M2C_FIELD(arg0, f32 *, 0x24);
+    f32 aa = a * a;
+    f32 bb = b * b;
+
+    M2C_FIELD(arg0, f32 *, 0x28) = aa;
+    M2C_FIELD(arg0, f32 *, 0x20) = one / a;
+    M2C_FIELD(arg0, f32 *, 0x24) = one / b;
+    M2C_FIELD(arg0, f32 *, 0x2C) = bb;
+}
+
 s32 fn_80387FCC(void *arg0, u8 *arg1) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
     void fn_8039EBFC();
