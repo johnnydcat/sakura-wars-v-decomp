@@ -124,6 +124,9 @@ struct UnkSelectionOwner {
     u8 pad[0x14];
     UnkSelection selection;
 };
+extern "C" static inline void SelectionSet(void *obj, s32 value) {
+    ((UnkSelectionOwner *)obj)->selection.v03(value, 1);
+}
 extern "C" static inline void SelectionChange(void *obj, s32 oldValue, s32 newValue) {
     ((UnkSelectionOwner *)obj)->selection.v06(oldValue);
     ((UnkSelectionOwner *)obj)->selection.v03(newValue, 1);
@@ -2385,6 +2388,50 @@ void fn_800F3C10(void *arg0) {
     if (temp_r4 != 2) {
         fn_800F3858(arg0, temp_r4 - 0x47, 0);
     }
+}
+
+void fn_800F3C7C(void *arg0) {
+f32 fn_800B4758(s32);
+s32 fn_800F3F4C(void *,void *,s32,Vec4 *);
+M2C_UNK fn_801CAC58(void *);
+M2C_UNK fn_801CBE8C(s32);
+M2C_UNK fn_801C8D28(void *);
+extern s32 lbl_8056FFBC;
+extern void *lbl_8056FF68;
+extern const f32 lbl_80572408, lbl_80572400;
+Vec4 pos, result;
+u32 count, attempt, i;
+void **list;
+void *actor;
+f32 step, zero;
+step=lbl_80572408;
+i=0;
+count=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0);
+list=(void **)(lbl_8056FFBC+0xBB4);
+zero=lbl_80572400;
+for(;i<count;list++,i++) {
+actor=*list;
+if(M2C_FIELD(actor,s32*,0x94)!=M2C_FIELD(lbl_8056FF68,s32*,0x288)) {
+pos=M2C_FIELD(actor,Vec4*,0xBC);
+pos.y-=fn_800B4758(M2C_FIELD(arg0,s32*,0x238)+0x7AC);
+if(pos.y<zero) pos.y=zero;
+for(attempt=0;attempt<5;attempt++) {
+if(fn_800F3F4C(arg0,actor,(s32)&pos,&result)==0) pos.y+=step;
+else {
+M2C_FIELD(actor,f32*,0xBC)=result.x;
+M2C_FIELD(actor,f32*,0xC0)=result.y;
+M2C_FIELD(actor,f32*,0xC4)=result.z;
+M2C_FIELD(actor,f32*,0xC8)=result.w;
+M2C_FIELD(actor,u32*,0xA4)|=0x2000000;
+M2C_FIELD(actor,u32*,0xB0)|=0x40;
+fn_801CAC58(actor);
+fn_801CBE8C((s32)actor);
+fn_801C8D28(actor);
+break;
+}
+}
+}
+}
 }
 
 s32 fn_800F3F4C(void *arg0, void *arg1, s32 arg2, Vec4 *arg3) {
@@ -4913,6 +4960,7 @@ void fn_800FAC98(s32 arg0, s32 arg1) {
     f64 fn_802240F0(f64);
     f32 fn_80381560(s32);
     extern const f32 lbl_80572470, lbl_80572474, lbl_80572478, lbl_8057247C;
+    f32 total;
     f32 delta;
     f32 value;
     f32 ratio;
@@ -4923,10 +4971,10 @@ void fn_800FAC98(s32 arg0, s32 arg1) {
         value = M2C_FIELD(arg0,f32 *,0x3D8);
         if (value < lbl_80572470) delta = -(f32)fn_802240F0(-value);
         else delta = (f32)fn_802240F0(value);
-        delta = fn_80381560(M2C_FIELD(arg0,s16 *,0x6E)) + delta;
-        if (delta <= lbl_80572470) state = 3;
+        total = fn_80381560(M2C_FIELD(arg0,s16 *,0x6E)) + delta;
+        if (total <= lbl_80572470) state = 3;
         else {
-            ratio = delta / fn_80381560(M2C_FIELD(arg0,s16 *,0x6C));
+            ratio = total / fn_80381560(M2C_FIELD(arg0,s16 *,0x6C));
             if (ratio > lbl_80572474) ratio = lbl_80572474;
             if (ratio < lbl_80572470) ratio = lbl_80572470;
             if (lbl_80572478 >= ratio) state = 2;
