@@ -3321,7 +3321,7 @@ void *fn_80310750(u32 arg0) {
 void __GXInitRevisionBits(void) {
 extern void *__GXData;
 u32 i;
-u32 reg, reg2, reg3;
+u32 reg;
 void *gx=__GXData;
 for(i=0;i<8;i++) {
 M2C_FIELD((char*)gx+i*4,u32*,0x1C) = __rlwimi(M2C_FIELD((char*)gx+i*4,u32*,0x1C),1,30,1,1);
@@ -3331,20 +3331,28 @@ M2C_FIELD((char*)gx+i*4,u32*,0x3C) = __rlwimi(M2C_FIELD((char*)gx+i*4,u32*,0x3C)
 *(volatile u32*)0xCC008000=M2C_FIELD((char*)gx+i*4,u32*,0x3C);
 }
 reg=0;
-reg=__rlwimi(reg,0x3F,0,26,31);
+reg=__rlwimi(reg,1,0,31,31);
+reg=__rlwimi(reg,1,1,30,30);
+reg=__rlwimi(reg,1,2,29,29);
+reg=__rlwimi(reg,1,3,28,28);
+reg=__rlwimi(reg,1,4,27,27);
+reg=__rlwimi(reg,1,5,26,26);
 *(volatile u8*)0xCC008000=0x10;
 *(volatile u32*)0xCC008000=0x1000;
 *(volatile u32*)0xCC008000=reg;
-reg2=0;
-reg2=__rlwimi(reg2,1,0,31,31);
+reg=0;
+reg=__rlwimi(reg,1,0,31,31);
 *(volatile u8*)0xCC008000=0x10;
 *(volatile u32*)0xCC008000=0x1012;
-*(volatile u32*)0xCC008000=reg2;
-reg3=0;
-reg3=__rlwimi(reg3,0xF,0,28,31);
-reg3=__rlwimi(reg3,0x58,24,0,7);
+*(volatile u32*)0xCC008000=reg;
+reg=0;
+reg=__rlwimi(reg,1,0,31,31);
+reg=__rlwimi(reg,1,1,30,30);
+reg=__rlwimi(reg,1,2,29,29);
+reg=__rlwimi(reg,1,3,28,28);
+reg=__rlwimi(reg,0x58,24,0,7);
 *(volatile u8*)0xCC008000=0x61;
-*(volatile u32*)0xCC008000=reg3;
+*(volatile u32*)0xCC008000=reg;
 }
 
 #pragma global_optimizer off
@@ -3560,10 +3568,12 @@ void fn_803125F0(void) {
 void fn_803126A0(void) {
 extern void *__GXData;
 extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
-u32 lo,hi; s32 n; u32 size;
+u32 lo,hi; s32 nbt; u32 normal; s32 n; u32 size;
 void *gx=__GXData;
 if(M2C_FIELD(gx,u16*,4)!=0){
 lo=M2C_FIELD(gx,u32*,0x14); hi=M2C_FIELD(gx,u32*,0x18);
+nbt=(M2C_FIELD(gx,u32*,0x1C)>>9)&1;
+normal=lbl_8056F7C8[(lo>>11)&3];
 size=lo&1;
 size+=((lo>>1)&1);
 size+=((lo>>2)&1);
@@ -3574,7 +3584,7 @@ size+=((lo>>6)&1);
 size+=((lo>>7)&1);
 size+=((lo>>8)&1);
 size+=lbl_8056F7C8[(lo>>9)&3];
-size+=lbl_8056F7C8[(lo>>11)&3]*(((s32)((M2C_FIELD(gx,u32*,0x1C)>>9)&1)==1)?3:1);
+size+=normal*(nbt==1?3:1);
 size+=lbl_8056F7C0[(lo>>13)&3];
 size+=lbl_8056F7C0[(lo>>15)&3];
 size+=lbl_8056F7C4[(hi>>0)&3];
@@ -3910,8 +3920,8 @@ void fn_80313770(void);
 void *gx=__GXData;
 if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
+u32 n,i;
 void *data=__GXData;
-u32 i,n;
 n=M2C_FIELD(data,u16*,4)*M2C_FIELD(data,u16*,6);
 *(volatile u8*)0xCC008000=0x98;
 *(volatile u16*)0xCC008000=M2C_FIELD(data,u16*,4);
