@@ -3029,9 +3029,9 @@ void *fn_800F5CA0(void *arg0) {
 void fn_800F5CFC(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057241C;
-    u32 i;
-    u32 n;
     void **list;
+    u32 n;
+    u32 i;
 
     fn_8018CEA4(arg0);
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) {
@@ -3043,9 +3043,10 @@ void fn_800F5CFC(void *arg0) {
     if (M2C_FIELD(arg0, f32 *, 0x64) <= lbl_8057241C) {
         return;
     }
+    i = 0;
     n = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
     list = (void **)(lbl_8056FFBC + 0xBB4);
-    for (i = 0; i < n; i++) {
+    for (; i < n; i++) {
         M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
@@ -9302,13 +9303,14 @@ extern u8 lbl_803FB560[],lbl_803BC9E8[];
 extern const f32 lbl_805726D0;
 extern s32 lbl_8056FFBC;
 void *obj; BOOL inactive;
+TalkBlockInit *self=(TalkBlockInit*)arg0;
 fn_801474CC((void*)arg0,(s32)arg1,10,arg2);
-M2C_FIELD(arg0,u8**,0x10)=lbl_803FB560;
-M2C_FIELD(arg0,u8**,0x14)=lbl_803FB560+12;
-M2C_FIELD(arg0,u32*,0)=0x4C544B42;
-M2C_FIELD(arg0,s32*,0x34)=0;
-M2C_FIELD(arg0,f32*,0x38)=lbl_805726D0;
-M2C_FIELD(arg0,s32*,0x3C)=0;
+self->vtable10=lbl_803FB560;
+self->vtable14=lbl_803FB560+12;
+self->tag=0x4C544B42;
+self->state34=0;
+self->timer38=lbl_805726D0;
+self->state3C=0;
 obj=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,1,0);
 if(obj && SelectionStateIs(obj,0)) M2C_FIELD(arg0,s32*,240)=1; else M2C_FIELD(arg0,s32*,240)=0;
 obj=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,3,0);
@@ -23694,9 +23696,9 @@ void fn_8013D9D0(s32 arg0) {
     fn_8013D958(arg0 - 0x34);
 }
 
-void fn_8013D9D8(s32 arg0) {
-    M2C_UNK fn_8013D62C(s32);
-    fn_8013D62C(arg0 - 0x34);
+void fn_8013D9D8(s32 arg0, s32 arg1) {
+    void fn_8013D62C(void *, s32);
+    fn_8013D62C((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
