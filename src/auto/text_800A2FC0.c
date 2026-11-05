@@ -105,6 +105,11 @@ static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32
  p->x=x; p->y=y; p->z=z; p->u=u; p->v=v; p->color=color;
 }
 static inline void Vec2_Set(f32 *p, f32 x, f32 y) { p[0]=x; p[1]=y; }
+static inline f32 Vec2_Dist2(const f32 *a, const f32 *b) {
+    f32 dx = a[0] - b[0];
+    f32 dy = a[1] - b[1];
+    return dx * dx + dy * dy;
+}
 typedef struct UnkA2FC0 { u8 pad[0x34]; struct { s32 a, b, c, d; } member; } UnkA2FC0;
 typedef struct UnkBB714 { f32 unk0, unk4, unk8; s32 unkC; u8 unk10, unk11; s16 unk12; f32 unk14; s32 unk18; } UnkBB714;
 typedef u8 BB714Arg;
@@ -14454,7 +14459,7 @@ M2C_FIELD(arg0,void **,0x10)=lbl_803ED6F0;
 M2C_FIELD(arg0,s32 *,0x54)=arg3;
 M2C_FIELD(arg0,s32 *,0x58)=arg2;
 M2C_FIELD(arg0,s32 *,4)=0;
-M2C_FIELD(arg0,void **,0x50)=0;
+M2C_FIELD(arg0,s32 *,80)=0;
 M2C_FIELD(arg0,s32 *,92)=0;
 M2C_FIELD(arg0,s32 *,96)=0;
 M2C_FIELD(arg0,s32 *,100)=0;
@@ -14991,7 +14996,9 @@ p=M2C_FIELD(arg0,void **,0x5C);
 if(!(M2C_FIELD(p,u32 *,4)&0x80000000)) {
 fn_8001595C(p);
 M2C_FIELD(arg0,s32 *,0x40)=1;
-M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)(s32 *)&lbl_803C9750;
+#pragma cplusplus on
+((StateObj34 *)arg0)->state=*(void (StateObj34::**)())&lbl_803C9750;
+#pragma cplusplus reset
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 }
