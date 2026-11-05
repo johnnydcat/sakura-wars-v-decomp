@@ -10221,11 +10221,13 @@ ReleaseSlot_8026FE60(M2C_FIELD(arg0,s32 *,0x14A0),(u8 *)arg0+0x14B0);
 #pragma global_optimizer reset
 void fn_8026FF2C(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     void *temp_r10;
+    s32 flag;
     s32 i;
 
+    flag = arg3[arg4] != 0;
     temp_r10 = (u8 *)arg1 + (arg4 * 0x74);
-    M2C_FIELD(temp_r10, s32 *, 0x4) = arg3[arg4] != 0;
     M2C_FIELD(temp_r10, s32 *, 0x0) = 1;
+    M2C_FIELD(temp_r10, s32 *, 0x4) = flag;
     M2C_FIELD(temp_r10, s32 *, 0x8) = 0;
     M2C_FIELD(temp_r10, s32 *, 0xC) = 0;
     M2C_FIELD(temp_r10, s32 *, 0x4C) = 9;
