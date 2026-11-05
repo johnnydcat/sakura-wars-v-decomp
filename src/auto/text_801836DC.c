@@ -19573,10 +19573,10 @@ M2C_FIELD(&quad,f32*,48)=x1; M2C_FIELD(&quad,f32*,52)=y1; M2C_FIELD(&quad,f32*,5
 fn_80362410(&quad,4,1);
 value=fn_801CF128(arg0,M2C_FIELD(node,u32*,0),i);
 fn_80360E3C(); fn_80360E18(12);
-fn_8039F0F0(lbl_803C4D3C+0x4C,i,(s32)value,lbl_80573960+rect[0],lbl_80573960+rect[1]);
+fn_8039F0F0(lbl_803C4D3C+0x4C,lbl_80573960+rect[0],lbl_80573960+rect[1],i,(s32)value);
 fn_80360EA0();
 }
-i++; colors++; item=(u8*)item+20; bounds+=5;
+i++; item=(u8*)item+20; bounds+=5; colors++;
 }while(i<16);
 node=M2C_FIELD(node,void**,0x158);
 }
