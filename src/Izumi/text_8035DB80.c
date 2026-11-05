@@ -1,6 +1,10 @@
 /* Functions from 0x8035DB80 to 0x80365A94, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #include "stdarg.h"
+static inline s32 TextureFlags(s32 enabled) {
+    if (enabled) return 2;
+    return 0;
+}
 static inline void Init_80361BE4(s32 obj, s32 mode, s32 enabled) {
     void fn_8039289C(s32, s32, s32);
     s32 flags = 0;
@@ -2977,7 +2981,7 @@ M2C_FIELD(M2C_FIELD(task,s32*,8),s32*,4)=(s32)fn_80361B54;
 M2C_FIELD(M2C_FIELD(task,s32*,8),s32*,0)=obj;
 return 1;
 }
-#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw on
 s32 fn_80361F30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -2989,8 +2993,10 @@ extern s32 lbl_805709A0;
 s32 ctx = lbl_805709A0;
 s32 obj;
 s32 node;
-register s32 flags;
-if (!arg0 || arg1 <= 2 || arg2 <= 2) return 0;
+s32 flags;
+if (!arg0) return 0;
+if (arg1 <= 2) return 0;
+if (arg2 <= 2) return 0;
 obj = fn_80372F34(0x64);
 if (!obj) return 0;
 flags=0;
