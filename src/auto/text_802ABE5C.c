@@ -318,25 +318,26 @@ void fn_802AC070(void *arg0, void *arg1, s32 arg2) {
     OSRestoreInterrupts(level);
 }
 
+#pragma global_optimizer off
 struct VJob *fn_802AC0F0(void *arg0) {
 s32 OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts(s32); M2C_UNK fn_802B1890(void *,void **);
-void *a;void *b;void *c; s32 irq; s32 level; void *obj;
+void *a;void *b;void *c; s32 irq; s32 level; s32 obj;
 irq=OSDisableInterrupts();
 level=OSDisableInterrupts();
-if(M2C_FIELD(arg0,s32 *,24)==0){OSRestoreInterrupts(level);obj=NULL;}
-else{a=M2C_FIELD(arg0,void **,28);obj=(char *)a-4;fn_802B1890((char *)arg0+24,&a);OSRestoreInterrupts(level);}
-if(obj!=NULL){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
+if(M2C_FIELD(arg0,s32 *,24)==0){OSRestoreInterrupts(level);obj=0;}
+else{a=M2C_FIELD(arg0,void **,28);obj=(s32)a-4;fn_802B1890((char *)arg0+24,&a);OSRestoreInterrupts(level);}
+if(obj!=0){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
 level=OSDisableInterrupts();
-if(M2C_FIELD(arg0,s32 *,12)==0){OSRestoreInterrupts(level);obj=NULL;}
-else{b=M2C_FIELD(arg0,void **,16);obj=(char *)b-4;fn_802B1890((char *)arg0+12,&b);OSRestoreInterrupts(level);}
-if(obj!=NULL){OSRestoreInterrupts(irq);return obj;}
+if(M2C_FIELD(arg0,s32 *,12)==0){OSRestoreInterrupts(level);obj=0;}
+else{b=M2C_FIELD(arg0,void **,16);obj=(s32)b-4;fn_802B1890((char *)arg0+12,&b);OSRestoreInterrupts(level);}
+if(obj!=0){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
 level=OSDisableInterrupts();
-if(M2C_FIELD(arg0,s32 *,0)==0){OSRestoreInterrupts(level);obj=NULL;}
-else{c=M2C_FIELD(arg0,void **,4);obj=(char *)c-4;fn_802B1890((char *)arg0+0,&c);OSRestoreInterrupts(level);}
-if(obj!=NULL){OSRestoreInterrupts(irq);return obj;}
+if(M2C_FIELD(arg0,s32 *,0)==0){OSRestoreInterrupts(level);obj=0;}
+else{c=M2C_FIELD(arg0,void **,4);obj=(s32)c-4;fn_802B1890((char *)arg0+0,&c);OSRestoreInterrupts(level);}
+if(obj!=0){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
 OSRestoreInterrupts(irq);return NULL;
 }
-
+#pragma global_optimizer reset
 #pragma cplusplus on
 #pragma dont_inline on
 s32 fn_802AC360(void *arg0) {
@@ -1455,18 +1456,19 @@ void fn_802AF530(void *self, void *other) {
     u8 *obj;
     u8 *arg0 = self;
     u8 *arg1 = other;
-    s32 inner;
     s32 outer;
+    s32 level2;
+    s32 level3;
     u8 *node;
 
     outer = OSDisableInterrupts();
-    inner = OSDisableInterrupts();
+    level2 = OSDisableInterrupts();
     node = arg1 + 0xFC;
     fn_802B1960((s32) arg0 + 4, (s32) node);
     it1 = arg0 + 0x14;
     fn_802B1930(arg0 + 0x10, &it1, node);
-    OSRestoreInterrupts(inner);
-    inner = OSDisableInterrupts();
+    OSRestoreInterrupts(level2);
+    level3 = OSDisableInterrupts();
     fn_802B1960((s32) arg0 + 0x10, (s32) node);
     p = arg0 + 8;
     while (p != M2C_FIELD(arg0, u8 **, 8)) {
@@ -1478,7 +1480,7 @@ void fn_802AF530(void *self, void *other) {
     }
     it2 = p;
     fn_802B1930(arg0 + 4, &it2, node);
-    OSRestoreInterrupts(inner);
+    OSRestoreInterrupts(level3);
     while (node != arg0 + 8) {
         obj = node - 0xFC;
         if (M2C_FIELD(node, s32 *, -0x54) <= 1) {
