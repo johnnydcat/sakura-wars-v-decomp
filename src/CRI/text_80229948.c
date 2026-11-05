@@ -3,6 +3,7 @@
 
 typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
 static inline s32 CriBlockCount(s64 size) { return (size + 0x7FF) / 0x800; }
+typedef struct Unk8022CEE0 { s32 count, unk4, unk8, unkC, unk10; u8 pad14[12]; u8 records[16][0xC4]; } Unk8022CEE0;
 extern u8 lbl_80450E10[];
 extern u8 lbl_803CAFF8[];
 static inline s32 ThreadState80249608(s32 *p) { return p[5]; }
@@ -1121,6 +1122,67 @@ s32 fn_8022CD8C(void) {
     return 0;
 }
 
+#pragma push
+#pragma global_optimizer off
+void fn_8022CEE0(void) {
+void fn_80230878(void);
+void fn_80249860(void);
+void fn_8022E7CC(void);
+void fn_8023FD20(void);
+void fn_802371DC(void);
+M2C_UNK fn_802451B4(M2C_UNK,s32);
+M2C_UNK fn_80245DA8(void);
+void fn_8022D2CC(void);
+void fn_80237FB0(void);
+void fn_80241900(void);
+M2C_UNK fn_80242720(void);
+void fn_80243A74(void);
+void fn_802371E0(void);
+void fn_802371B0(void);
+void fn_80244ED8(s32);
+M2C_UNK fn_802305E0(s32);
+
+u8 *p;
+s32 i;
+s32 count;
+p=lbl_80450E10;
+count=M2C_FIELD(p,s32 *,0);
+if(count<=0) {
+fn_80244ED8((s32)(lbl_803CAFF8+0x33));
+return;
+}
+M2C_FIELD(p,s32 *,0)=--count;
+if(count==0) {
+fn_80230878();
+fn_80249860();
+fn_802299FC();
+fn_8022E7CC();
+fn_8023FD20();
+fn_802371DC();
+fn_802451B4(2,1);
+fn_802451B4(4,M2C_FIELD(p,s32 *,0x10));
+fn_802451B4(5,M2C_FIELD(p,s32 *,8));
+fn_80245DA8();
+fn_8022D2CC();
+fn_80237FB0();
+fn_80241900();
+fn_80242720();
+fn_80243A74();
+fn_802371E0();
+fn_802371B0();
+p+=0x20;
+i=0;
+do {
+if((s8)*p!=0) {
+fn_80244ED8((s32)(lbl_803CAFF8+0x7E));
+fn_802305E0((s32)p);
+}
+i++;
+p+=0xC4;
+} while(i<16);
+}
+}
+#pragma pop
 void fn_8022D148(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -13756,7 +13818,7 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
 M2C_UNK fn_8027E224(void *arg0) {
     s32 fn_80270BDC(s32);
     void fn_8027E31C(void *);
-    Unk8027E224Sub *temp_r29;
+    register u8 *temp_r29;
     u8 *temp_r30;
     u8 *temp_r4;
     s32 temp_r0;
@@ -13765,12 +13827,12 @@ M2C_UNK fn_8027E224(void *arg0) {
     s32 var_r5;
     s32 var_r6;
 
-    temp_r29 = (Unk8027E224Sub *) ((u8 *) arg0 + 0x2674);
+    temp_r29 = (u8 *) arg0 + 0x2674;
     temp_r30 = M2C_FIELD(arg0, u8 **, 0x2670);
     if (fn_80270BDC((s32) arg0) == 0) {
         var_r5 = 0;
         if (M2C_FIELD(temp_r30, s32 *, 0xDAC) <= 0) {
-            if (temp_r29->unk4 == -3) {
+            if (M2C_FIELD(temp_r29, s32 *, 4) == -3) {
                 var_r6 = 0;
             } else {
                 var_r6 = M2C_FIELD(temp_r30, s32 *, 0xDD4);
