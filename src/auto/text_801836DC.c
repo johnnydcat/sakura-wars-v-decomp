@@ -918,7 +918,7 @@ void fn_80184C34(s32 arg0) {
 void fn_80184E94(void *arg0, void *arg1) {
  u32 a,b,c,d,e,f,g,h,i,j,k,l,m;
  u32 x=M2C_FIELD(arg1,u32*,8);
- u32 *p=(u32*)((u8*)arg1+(((x>>8)&0xFF00)|(x>>24)|((x<<8)&0xFF0000)|(x<<24)));
+ u32 *p=(u32*)((u8*)arg1+(__rlwimi((x>>8)&0xFF00,x,8,24,31)|__rlwimi((x<<8)&0xFF0000,x,24,0,7)));
  u32 *q;
  s32 n;
 a=p[0]; p[0]=__lwbrx(&a,0);
