@@ -1164,6 +1164,7 @@ void __stdio_atexit(void) {
     __stdio_exit = __close_all;
 }
 
+#pragma opt_propagation off
 char *long2str(s32 num, char *buff, print_format *format) {
     u32 unsigned_num, base;
     char *p;
