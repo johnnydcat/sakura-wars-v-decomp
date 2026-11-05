@@ -14817,8 +14817,8 @@ void fn_80291C18(void);
 void fn_80291C1C(void);
 extern void *lbl_80570108;
 extern s32 lbl_80570110;
-s32 i;
 u8 *p;
+s32 i;
 fn_80291C18();
 if(!lbl_80570108) { fn_80291C1C(); return; }
 if(!M2C_FIELD(lbl_80570108,s32 *,0)) { fn_80291C1C(); return; }
