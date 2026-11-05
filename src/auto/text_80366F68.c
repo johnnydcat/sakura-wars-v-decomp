@@ -5048,7 +5048,6 @@ void fn_8037195C(void *arg0) {
 }
 
 void fn_80371D00(void *arg0, void *arg1) {
-    typedef struct { f32 x, y, z; } V3;
     typedef struct { f32 x, y, z, w; } Q4;
     typedef struct { f32 m[3][4]; } M34;
     void fn_8039E28C(u8 *);
@@ -5066,14 +5065,14 @@ void fn_80371D00(void *arg0, void *arg1) {
     extern const f32 lbl_80575778;
     extern const f32 lbl_8057577C;
     extern const f32 lbl_80575780;
-    V3 cross;
-    Q4 q;
-    V3 neg;
-    V3 trans;
-    V3 b;
-    V3 a;
-    M34 rot;
     M34 m;
+    M34 rot;
+    Q4 a;
+    Q4 b;
+    Q4 trans;
+    Q4 neg;
+    Q4 q;
+    Q4 cross;
     f32 s;
     f32 inv;
 
