@@ -17246,6 +17246,39 @@ s32 fn_8026F410(void *arg0) {
     return 0;
 }
 
+static inline s32 CheckCfg_80270088(s32 *cfg) {
+    if (cfg[1] == 0) {
+        return -1;
+    }
+    if (cfg[0] != 0) {
+        return 0;
+    }
+    if (cfg[2] == 0) {
+        return -1;
+    }
+    if (cfg[3] <= 0) {
+        return -1;
+    }
+    if (cfg[5] > 0) {
+        return -1;
+    }
+    return 0;
+}
+
+static inline s32 SelectSlot_80270088(s32 arg0) {
+    s32 fn_80280CF4(s32, s32);
+    if (fn_80280CF4(arg0, 1) != 0) {
+        return 0;
+    }
+    if (fn_80280CF4(arg0, 2) != 0) {
+        return 1;
+    }
+    if (fn_80280CF4(arg0, 3) != 0) {
+        return 2;
+    }
+    return 0;
+}
+
 s32 fn_8026F470(void *arg0) {
     M2C_UNK fn_80230C80();
 
