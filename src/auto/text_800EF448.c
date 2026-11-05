@@ -24661,7 +24661,6 @@ extern "C" void *fn_80138CF4(void *arg0, s32 arg1) {
 }
 
 extern "C" void fn_8001B480(void *, s32, s32, s32);
-#pragma global_optimizer off
 extern "C" void fn_80138DA8(void *arg0) {
     extern const f32 lbl_80572D58, lbl_80572D70, lbl_80572D74;
     f32 dt;
