@@ -4191,6 +4191,7 @@ s32 count, ptr, size, offset;
 s32 data;
 u32 b,hi,lo,off,end,a;
 s32 *p;
+u32 chunkSize;
 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x54)=count;
 if(count==0) return 1;
@@ -4217,8 +4218,8 @@ off=((b<<8)&0xff0000)|(off&0xff00ffff);
 off=(off&0xffff00ff)|((b>>8)&0xff00);
 off=(off&0xffffff00)|(b>>24);
 p=(s32*)((u8*)arg1+off);
-size=hi|lo;
-end=size+(u32)p;
+chunkSize=hi|lo;
+end=chunkSize+(u32)p;
 offset=0;
 while(p && (u32)p<end) {
 if((u32)*p==0x4E554C4C) {
@@ -13001,7 +13002,7 @@ void fn_800D3DE4(s32 arg0, s32 arg1) {
 
 void fn_800D3E4C(void *arg0) {
     M2C_UNK fn_800D3830(void *);
-    M2C_UNK fn_800D3968();
+    void fn_800D3968();
     s32 temp_r0;
 
     fn_800D3968();
@@ -13015,7 +13016,7 @@ void fn_800D3E4C(void *arg0) {
 
 void fn_800D3E9C(void *arg0) {
     M2C_UNK fn_800D3830(void *);
-    M2C_UNK fn_800D3968();
+    void fn_800D3968();
     s32 temp_r0;
 
     fn_800D3968();
