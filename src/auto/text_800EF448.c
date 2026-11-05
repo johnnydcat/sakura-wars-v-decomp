@@ -17,6 +17,9 @@ typedef struct UnkOffsetEntry {
 
 extern const UnkOffsetEntry lbl_803BCB28[12];
 
+typedef struct { s32 a; s32 b; } Pair;
+typedef struct { u8 pad[0x28]; Pair pairs[10]; } Entry;
+
 typedef struct UnkVec3 {
     f32 x;
     f32 y;
@@ -11939,7 +11942,7 @@ void fn_8011EE10(void) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572970;
 
-    if ((fn_801CC084(M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4), s32 *, 0x94)) - 3) != 0) {
+    if ((u32) fn_801CC084(M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4), s32 *, 0x94)) - 3) {
         f32 temp_f31;
         void **var_r31;
         s32 temp_r3;
