@@ -12349,8 +12349,8 @@ void fn_8003305C(void *arg0) {
  M2C_UNK fn_80033738();
  f32 fn_8035FA74(void *);
  extern const f32 lbl_80571168, lbl_8057116C;
- f32 t;
  f32 len;
+ f32 t;
  s32 n;
  if (M2C_FIELD(arg0, u32*, 0) & 0x40000000) return;
  M2C_FIELD(arg0, s32*, 0x4C) = M2C_FIELD(M2C_FIELD(arg0, void**, 0x28), s32*, 0x30);
