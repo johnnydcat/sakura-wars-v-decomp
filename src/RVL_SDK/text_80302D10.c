@@ -1487,11 +1487,13 @@ void fn_80309980(u32 arg0) {
     extern u8 lbl_804E5EE0[];
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
+    u8 *buf;
 
     if (arg0 == 0x80) {
-        if (fn_80347230(work->file, &work->bufs[1], 0x80, fn_803097F0, work->block) != 0) {
-            work->bufs[0].index = 1;
-            if (fn_80347320(work->file, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
+        if (fn_80347230(work->file, work->bufs[1].pad_00, 0x80, fn_803097F0, work->block) != 0) {
+            buf = work->bufs[0].pad_00;
+            M2C_FIELD(buf, u32 *, 0x18) = 1;
+            if (fn_80347320(work->file, buf, 0x80, fn_80309470, work->block) != 0) {
                 if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
                     cb = lbl_80570540[0];
                     if (cb != NULL) {
@@ -2143,7 +2145,6 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
     u8 *exi;
     s32 level;
-    volatile u32 *regs;
 
     exi = Ecb_804E6320 + (chan << 6);
     level = OSDisableInterrupts();
@@ -2153,15 +2154,13 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     }
     M2C_FIELD(exi, s32 *, 0x4) = callback;
     if (callback != 0) {
-        regs = (volatile u32 *)((u8 *)0xCD006800 + chan * 0x14);
-        regs[0] = (regs[0] & 0x7F5) | 8;
+        ((volatile u32 *)0xCD006800)[chan * 5 + 0] = (((volatile u32 *)0xCD006800)[chan * 5 + 0] & 0x7F5) | 8;
         __OSUnmaskInterrupts(0x200000U >> (chan * 3));
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) |= 1;
-    regs = (volatile u32 *)((u8 *)0xCD006800 + chan * 0x14);
-    regs[1] = (u32)buf & ~0x1F;
-    regs[2] = len;
-    regs[3] = (type << 2) | 3;
+    ((volatile u32 *)0xCD006800)[chan * 5 + 1] = (u32)buf & ~0x1F;
+    ((volatile u32 *)0xCD006800)[chan * 5 + 2] = len;
+    ((volatile u32 *)0xCD006800)[chan * 5 + 3] = (type << 2) | 3;
     OSRestoreInterrupts(level);
     return 1;
 }
@@ -2237,7 +2236,8 @@ s32 EXIDeselect(s32 arg0) {
         return 0;
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) &= ~4;
-    regs = (u8 *)((u32)(arg0 * 0x14) + 0xCD000000U);
+    regs = (u8 *)(arg0 * 0x14);
+    regs += 0xCD000000;
     reg = M2C_FIELD(regs, volatile u32 *, 0x6800);
     M2C_FIELD(regs, volatile u32 *, 0x6800) = reg & 0x405;
     if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
@@ -4019,6 +4019,43 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     reg = __rlwimi(reg, id, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+void fn_80315CE0(s32 arg0, s32 arg1, s32 arg2) {
+    extern void *__GXData;
+    void *gx;
+
+    switch (arg0) {
+    case 0:
+        gx = __GXData;
+        M2C_FIELD(gx, u32 *, 0x178) = __rlwimi(__rlwimi(__rlwimi(
+            M2C_FIELD(gx, u32 *, 0x178), arg1, 0, 28, 31), arg2, 4, 24, 27), 0x25, 24, 0, 7);
+        *(volatile u8 *) 0xCC008000 = 0x61;
+        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x178);
+        break;
+    case 1:
+        gx = __GXData;
+        M2C_FIELD(gx, u32 *, 0x178) = __rlwimi(__rlwimi(__rlwimi(
+            M2C_FIELD(gx, u32 *, 0x178), arg1, 8, 20, 23), arg2, 12, 16, 19), 0x25, 24, 0, 7);
+        *(volatile u8 *) 0xCC008000 = 0x61;
+        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x178);
+        break;
+    case 2:
+        gx = __GXData;
+        M2C_FIELD(gx, u32 *, 0x17C) = __rlwimi(__rlwimi(__rlwimi(
+            M2C_FIELD(gx, u32 *, 0x17C), arg1, 0, 28, 31), arg2, 4, 24, 27), 0x26, 24, 0, 7);
+        *(volatile u8 *) 0xCC008000 = 0x61;
+        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x17C);
+        break;
+    case 3:
+        gx = __GXData;
+        M2C_FIELD(gx, u32 *, 0x17C) = __rlwimi(__rlwimi(__rlwimi(
+            M2C_FIELD(gx, u32 *, 0x17C), arg1, 8, 20, 23), arg2, 12, 16, 19), 0x26, 24, 0, 7);
+        *(volatile u8 *) 0xCC008000 = 0x61;
+        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x17C);
+        break;
+    }
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 void fn_80315DE0(s32 stage, s32 coord, s32 map) {
