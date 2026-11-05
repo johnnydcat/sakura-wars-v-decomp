@@ -1,5 +1,17 @@
 /* Functions from 0x802A108C to 0x802A7AD0, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct VFileLookup {
+    virtual void slot0();
+    virtual s32 lookup();
+    virtual s32 lookupId(u32);
+};
+#pragma cplusplus reset
+static inline s32 LookupCachedFile(u32 *table, u32 index) {
+    if (!table) return 0;
+    if (index >= table[0]) return 0;
+    return table[index * 2 + 2];
+}
 extern u8 lbl_805701B0;
 extern s32 lbl_805701B4;
 extern s32 lbl_8056F5C8;
@@ -2194,13 +2206,14 @@ M2C_UNK fn_802A7080(void *self) {
     extern u8 lbl_8048C228[];
     extern s8 lbl_805701A8;
     u8 *arg0 = self;
-    u8 *tbl;
-    u8 *node;
-    u8 *p8;
-    u8 *pC;
-    u8 *p10;
     u8 *p14;
+    u8 *p10;
+    u8 *pC;
+    u8 *p8;
+    u8 *node2;
     u8 *e;
+    u8 *node;
+    u8 *tbl;
     s32 v;
     s32 i;
 
@@ -2227,11 +2240,11 @@ M2C_UNK fn_802A7080(void *self) {
     for (i = 0, e = lbl_8048C238; i < 0x80; i++, e += 0xC) {
         if (M2C_FIELD(e, s32 *, 0) != 0) {
             while (M2C_FIELD(e, s32 *, 0) != 0) {
-                node = M2C_FIELD(e, u8 **, 4);
-                pC = node;
+                node2 = M2C_FIELD(e, u8 **, 4);
+                pC = node2;
                 fn_802B1890((s32)e, (s32 *)&pC);
                 p8 = arg0 + 0x10;
-                fn_802B1930((s32)(arg0 + 0xC), (s32 *)&p8, (s32)node);
+                fn_802B1930((s32)(arg0 + 0xC), (s32 *)&p8, (s32)node2);
             }
         }
     }
@@ -2422,6 +2435,58 @@ void fn_802A7840(s32 arg0, s32 arg1) {
     sp8[1] = 0x4000;
     sp8[3] = 0x4000;
     fn_802A7890(sp8, lbl_8048CB80, 0x155E0);
+}
+
+void fn_802A7890(s32 *arg0, u8 *arg1, s32 arg2) {
+    void *fn_802939F0();
+    void *fn_802976A0();
+    void *fn_802AF000();
+    void *fn_8029A410();
+    s32 fn_802A7B20();
+    u32 SCCheckStatus();
+    u8 fn_80358E70();
+    s32 fn_8035DB30();
+    s32 fn_802977C0();
+    s32 fn_802AF0F0();
+    s32 fn_8029A4F0();
+    s32 size;
+    u8 *cursor, *base, *block;
+    u8 mode;
+    if (!lbl_805701B0) {
+        lbl_805701B0 = 1;
+        OSRegisterVersion(lbl_8056F5C8);
+        fn_802939F0();
+        fn_80293AE0();
+        SCInit();
+        while (SCCheckStatus() == 1U) {}
+        mode = fn_80358E70();
+        switch (mode) {
+        case 0: fn_80294130(fn_802939F0(), 3); break;
+        case 1: fn_80294130(fn_802939F0(), 0); break;
+        case 2: fn_80294130(fn_802939F0(), 2); break;
+        default: fn_80294130(fn_802939F0(), 0); break;
+        }
+        fn_8029EFE0();
+        fn_8029F090();
+        cursor = arg1 + arg0[3];
+        base = cursor;
+        cursor += arg0[1];
+        lbl_805701B4 = fn_8035DB30();
+        block = cursor;
+        cursor += fn_802977C0(fn_802976A0(), lbl_805701B4);
+        size = fn_802977C0(fn_802976A0(), lbl_805701B4);
+        fn_802977D0(fn_802976A0(), block, size);
+        block = cursor;
+        cursor += fn_802AF0F0(fn_802AF000(), lbl_805701B4);
+        size = fn_802AF0F0(fn_802AF000(), lbl_805701B4);
+        fn_802AF100(fn_802AF000(), block, size);
+        fn_8029A4F0(fn_8029A410(), lbl_805701B4);
+        size = fn_8029A4F0(fn_8029A410(), lbl_805701B4);
+        fn_8029A500(fn_8029A410(), cursor, size);
+        fn_8029F370();
+        fn_802AC640(lbl_8048C850, arg0[2], arg1, arg0[3]);
+        fn_802A7C50(fn_802A7B20(), arg0[0], base, arg0[1]);
+    }
 }
 
 s32 fn_802A7A40(void) {
