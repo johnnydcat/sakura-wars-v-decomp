@@ -9886,7 +9886,7 @@ s32 fn_800C0DF0(void *arg0, f32 *p, f32 *d, f32 *out) {
     extern u8 lbl_803B9788[];
     typedef struct { f32 x, y; } Pt;
     Pt tmp;
-    s32 n = 0;
+    u32 n = 0;
     f32 xmin = M2C_FIELD(arg0, f32 *, 0x3C) - lbl_80571F48;
     f32 ymin = M2C_FIELD(arg0, f32 *, 0x40) - lbl_80571F48;
     f32 xmax = lbl_80571F48 + M2C_FIELD(arg0, f32 *, 0x44);
@@ -9934,7 +9934,8 @@ s32 fn_800C0DF0(void *arg0, f32 *p, f32 *d, f32 *out) {
         tmp = ((Pt *)out)[0];
         out[0] = out[2];
         out[1] = out[3];
-        ((Pt *)out)[1] = tmp;
+        out[2] = tmp.x;
+        out[3] = tmp.y;
     }
     return 1;
 }
