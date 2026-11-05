@@ -88,6 +88,7 @@ extern "C" M2C_UNK fn_8037EDD0(s32, s32, s32);
 extern "C" s32 fn_8000D760(s32);
 extern "C" M2C_UNK fn_8000D82C(s32);
 extern "C" void fn_8011A8CC(void *);
+extern "C" s32 fn_801B4334(s32, s32);
 struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
 struct ActorVt {
     u8 pad[0x10];
@@ -12669,6 +12670,7 @@ extern "C" void fn_8010E498(void *arg0) {
     extern const f32 lbl_80572780, lbl_805727A0, lbl_805727A8;
     f32 dt;
     s32 flag;
+    s32 active;
     void *p;
     void *obj;
 
@@ -12678,7 +12680,7 @@ extern "C" void fn_8010E498(void *arg0) {
             if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
                 flag = 0;
             } else {
-                flag = (M2C_FIELD(lbl_8056FF40, s32 *, 0x84) & (0x200000 | 0x20)) != 0;
+                flag = (M2C_FIELD(lbl_8056FF40, s32 *, 0x84) & 0x200020) != 0;
             }
             if (flag) {
                 obj = (void *) fn_801B4334((s32) M2C_FIELD(arg0, void **, 0x2C), 0x1ADB2);
@@ -12702,12 +12704,12 @@ extern "C" void fn_8010E498(void *arg0) {
         if (lbl_8056FF6C == 0) {
             M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = 0;
         }
-        flag = 0;
+        active = 0;
         if (M2C_FIELD((void *) lbl_8056FFBC, u32 *, 4) != 0
             || M2C_FIELD((void *) lbl_8056FFBC, u32 *, 8) != 0) {
-            flag = 1;
+            active = 1;
         }
-        if (flag == 0) {
+        if (active == 0) {
             M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
         }
         break;
@@ -14573,13 +14575,15 @@ void *fn_801143CC(void *arg0) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     s32 temp_r31;
+    s32 v;
 
     fn_801A3E10(arg0);
+    v = -1;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FC734;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FC734 + 0x38;
-    M2C_FIELD(arg0, s32 *, 0x4D0) = -1;
+    M2C_FIELD(arg0, s32 *, 0x4D0) = v;
     M2C_FIELD(arg0, s32 *, 0x4D4) = 7;
-    ((M2C_UNK (*)(void *, s32)) fn_801C1B48)(arg0, -1);
+    ((M2C_UNK (*)(void *, s32)) fn_801C1B48)(arg0, v);
     fn_801B2D98((s32) arg0, 0x1D, 1);
     fn_801B2D98((s32) arg0, 0x20, 1);
     fn_801B2D98((s32) arg0, 0x24, 1);
