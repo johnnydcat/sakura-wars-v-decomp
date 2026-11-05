@@ -897,7 +897,7 @@ void fn_80229948(void) {
 
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8022B988();
+    void fn_8022B988(void);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
