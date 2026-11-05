@@ -18169,6 +18169,46 @@ s32 fn_80130D84(void *arg0, void *arg1) {
     return 0x14;
 }
 
+s32 fn_80131008(void *arg0) {
+    u32 fn_801B2D10(void *, s32);
+    void *fn_801B3700(void *, s32, s32, s32);
+    M2C_UNK fn_8039E28C(void *);
+    M2C_UNK fn_8039E544(void *, void *);
+    M2C_UNK fn_8039E270(void *, void *);
+    extern const f32 lbl_80572C38;
+    f32 mat[12];
+    UnkVec4_1045 vec;
+    void *temp_r5;
+    u32 temp_r3;
+    s32 var_r4;
+    void *var_r3;
+    void *p;
+    if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
+        var_r4 = 0;
+    } else {
+        temp_r3 = fn_801B2D10(arg0, 0x43);
+        temp_r5 = M2C_FIELD(arg0, void **, 0x21C);
+        if (temp_r3 >= M2C_FIELD(M2C_FIELD(temp_r5, void **, 0x18), u32 *, 8)) {
+            var_r3 = NULL;
+        } else {
+            var_r3 = (u8 *) M2C_FIELD(temp_r5, void **, 0x1C) + temp_r3 * 0xC;
+        }
+        if (var_r3 != NULL) {
+            if (M2C_FIELD(var_r3, u8 *, 9) == 0) var_r4 = 0;
+            else var_r4 = M2C_FIELD(var_r3, s32 *, 4);
+        } else var_r4 = 0;
+    }
+    p = fn_801B3700(arg0, var_r4, 0x2BC0, 0);
+    if (p == NULL) return 0;
+    vec = M2C_FIELD(arg0, UnkVec4_1045 *, 0x4D0);
+    vec.y = lbl_80572C38;
+    fn_8039E28C(mat);
+    fn_8039E544(mat, &vec);
+    fn_8039E270((u8 *)p + 0x114, mat);
+    M2C_FIELD(p,u32 *,0xE8) |= 2;
+    return 1;
+}
+
 void *fn_80131120(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
