@@ -4196,7 +4196,7 @@ s32 count, ptr, size, offset;
 s32 data;
 u32 b,hi,lo,off,end,a;
 s32 *p;
-u32 chunkSize;
+u32 start;
 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x54)=count;
 if(count==0) return 1;
@@ -4222,9 +4222,10 @@ off=b<<24;
 off=((b<<8)&0xff0000)|(off&0xff00ffff);
 off=(off&0xffff00ff)|((b>>8)&0xff00);
 off=(off&0xffffff00)|(b>>24);
-p=(s32*)((u8*)arg1+off);
-chunkSize=hi|lo;
-end=chunkSize+(u32)p;
+start=(u32)arg1+off;
+p=(s32*)start;
+size=hi|lo;
+end=size+(u32)p;
 offset=0;
 while(p && (u32)p<end) {
 if((u32)*p==0x4E554C4C) {
@@ -15444,6 +15445,7 @@ void fn_800DBBF0(void *arg0) {
         break;
     }
 #pragma cplusplus reset
+    ;
 }
 typedef struct UnkDC004 { s32 a, b, c; } UnkDC004;
 extern UnkDC004 lbl_803ED7FC;
