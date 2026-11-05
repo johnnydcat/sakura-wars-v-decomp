@@ -8882,7 +8882,7 @@ void *fn_8037E2BC(void *arg0) {
 
 void *fn_8037E314(void *arg0, s32 arg1, s32 arg2) {
     void fn_8037E42C(void *);
-    void fn_8037E458(void *, s32, s32);
+    s32 fn_8037E458(void *, s32, s32);
     extern u8 lbl_80439658[];
 
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
