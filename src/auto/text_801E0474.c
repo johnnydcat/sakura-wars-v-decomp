@@ -3151,7 +3151,6 @@ extern "C" void fn_801EC150(void *arg0) {
 }
 
 #pragma cplusplus off
-#pragma dont_inline on
 void fn_801EC22C(void *arg0) {
     extern const f32 lbl_80574228;
     extern const f32 lbl_8057422C;
@@ -3176,9 +3175,9 @@ void fn_801EC22C(void *arg0) {
     void fn_801E1258(void *, s32);
     void fn_801EC084(void *);
     void *fn_801E61BC(void *);
+    s32 i;
     void *p;
     void *q;
-    s32 i;
 
     switch (M2C_FIELD(arg0, s32 *, 0x524)) {
     case 0:
@@ -3196,7 +3195,9 @@ void fn_801EC22C(void *arg0) {
         }
         q = M2C_FIELD(arg0, void **, 0xD4);
         if (q != NULL) {
+#pragma always_inline on
             CallVChildV3(q);
+#pragma always_inline reset
             M2C_FIELD(arg0, void **, 0xD4) = NULL;
         }
         fn_801EC084(arg0);
