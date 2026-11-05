@@ -1169,10 +1169,7 @@ void fn_8038B270(Mesh803898D0 *arg0, f32 *arg1) {
     OSRestoreInterrupts(level);
 }
 
-M2C_UNK fn_8038B430(void *arg0, s32 p1, s32 p2, s32 p3) {
- f32 *arg1=(f32*)p1;
- Mesh803898D0 *arg2=(Mesh803898D0*)p2;
- f32 (*arg3)[12]=(f32(*)[12])p3;
+void fn_8038B430(f32 *arg0, f32 *arg1, Mesh803898D0 *arg2, f32 (*arg3)[12]) {
  M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
  void fn_8039EBFC();
  M2C_UNK fn_8039E5C8(f32*,s32,f32*);
@@ -1210,7 +1207,7 @@ M2C_UNK fn_8038B430(void *arg0, s32 p1, s32 p2, s32 p3) {
 #pragma use_lmw_stmw reset
 
 void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8038B430(void *, s32, s32, s32);
+    void fn_8038B430();
     fn_8038B430(arg0, 0, arg1, arg2);
 }
 
@@ -2972,12 +2969,12 @@ s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     f32 limitX;
     f32 limitY;
     f32 *dst;
-    f32 *src;
-    f32 *clip;
-    f32 *p;
     s32 i;
     s32 mask;
+    f32 *clip;
     s32 j;
+    f32 *src;
+    f32 *p;
     f32 v;
     f32 w;
     f32 negX;
@@ -13397,13 +13394,29 @@ void fn_803AB0E0(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 s32 fn_803AB124(void *arg0) {
+    typedef struct EntryAB124 { u32 a, b, c, off; } EntryAB124;
+    typedef struct BlockAB124 { u32 count, unk4, unk8, unkC; EntryAB124 entries[1]; } BlockAB124;
+    u32 sp44;
+    u32 sp40;
+    u32 sp3C;
+    u32 sp38;
+    u32 sp34;
+    u32 sp30;
+    u32 sp2C;
+    u32 sp28;
+    u32 sp24;
+    u32 sp20;
+    u32 sp1C;
+    u32 sp18;
+    u32 sp14;
+    u32 sp10;
+    u32 spC;
+    u32 sp8;
+    BlockAB124 *p;
+    BlockAB124 *q;
     u32 off;
     u32 i;
     u32 j;
-    u8 *p;
-    u8 *q;
-    u8 *e;
-    u8 *e2;
     u16 v;
 
     if (arg0 == NULL) {
@@ -13418,30 +13431,44 @@ s32 fn_803AB124(void *arg0) {
     }
     off = M2C_FIELD(arg0, u32 *, 8);
     off = ((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000));
-    p = (u8 *)arg0 + off;
-    M2C_FIELD(p, u32 *, 0) = SwapU32(M2C_FIELD(p, u32 *, 0));
-    M2C_FIELD(p, u32 *, 4) = SwapU32(M2C_FIELD(p, u32 *, 4));
-    M2C_FIELD(p, u32 *, 8) = SwapU32(M2C_FIELD(p, u32 *, 8));
-    M2C_FIELD(p, u32 *, 0xC) = SwapU32(M2C_FIELD(p, u32 *, 0xC));
-    for (i = 0; i < M2C_FIELD(p, u32 *, 0); i++) {
-        e = p + 0x10 + i * 0x10;
-        M2C_FIELD(e, u32 *, 0) = SwapU32(M2C_FIELD(e, u32 *, 0));
-        M2C_FIELD(e, u32 *, 4) = SwapU32(M2C_FIELD(e, u32 *, 4));
-        M2C_FIELD(e, u32 *, 8) = SwapU32(M2C_FIELD(e, u32 *, 8));
-        M2C_FIELD(e, u32 *, 0xC) = SwapU32(M2C_FIELD(e, u32 *, 0xC));
-        M2C_FIELD(e, u32 *, 0xC) = (u32)arg0 + M2C_FIELD(e, u32 *, 0xC);
-        q = (u8 *)arg0 + M2C_FIELD(e, u32 *, 0xC);
-        M2C_FIELD(q, u32 *, 0) = SwapU32(M2C_FIELD(q, u32 *, 0));
-        M2C_FIELD(q, u32 *, 4) = SwapU32(M2C_FIELD(q, u32 *, 4));
-        M2C_FIELD(q, u32 *, 8) = SwapU32(M2C_FIELD(q, u32 *, 8));
-        M2C_FIELD(q, u32 *, 0xC) = SwapU32(M2C_FIELD(q, u32 *, 0xC));
-        for (j = 0; j < M2C_FIELD(q, u32 *, 0); j++) {
-            e2 = q + 0x10 + j * 0x10;
-            M2C_FIELD(e2, u32 *, 0) = SwapU32(M2C_FIELD(e2, u32 *, 0));
-            M2C_FIELD(e2, u32 *, 4) = SwapU32(M2C_FIELD(e2, u32 *, 4));
-            M2C_FIELD(e2, u32 *, 8) = SwapU32(M2C_FIELD(e2, u32 *, 8));
-            M2C_FIELD(e2, u32 *, 0xC) = SwapU32(M2C_FIELD(e2, u32 *, 0xC));
-            M2C_FIELD(e2, u32 *, 0xC) = (u32)arg0 + M2C_FIELD(e2, u32 *, 0xC);
+    p = (BlockAB124 *)((u8 *)arg0 + off);
+    sp44 = p->count;
+    p->count = __lwbrx(&sp44, 0);
+    sp40 = p->unk4;
+    p->unk4 = __lwbrx(&sp40, 0);
+    sp3C = p->unk8;
+    p->unk8 = __lwbrx(&sp3C, 0);
+    sp38 = p->unkC;
+    p->unkC = __lwbrx(&sp38, 0);
+    for (i = 0; i < p->count; i++) {
+        sp34 = p->entries[i].a;
+        p->entries[i].a = __lwbrx(&sp34, 0);
+        sp30 = p->entries[i].b;
+        p->entries[i].b = __lwbrx(&sp30, 0);
+        sp2C = p->entries[i].c;
+        p->entries[i].c = __lwbrx(&sp2C, 0);
+        sp28 = p->entries[i].off;
+        p->entries[i].off = __lwbrx(&sp28, 0);
+        p->entries[i].off = (u32)arg0 + p->entries[i].off;
+        q = (BlockAB124 *)((u8 *)arg0 + p->entries[i].off);
+        sp24 = q->count;
+        q->count = __lwbrx(&sp24, 0);
+        sp20 = q->unk4;
+        q->unk4 = __lwbrx(&sp20, 0);
+        sp1C = q->unk8;
+        q->unk8 = __lwbrx(&sp1C, 0);
+        sp18 = q->unkC;
+        q->unkC = __lwbrx(&sp18, 0);
+        for (j = 0; j < q->count; j++) {
+            sp14 = q->entries[j].a;
+            q->entries[j].a = __lwbrx(&sp14, 0);
+            sp10 = q->entries[j].b;
+            q->entries[j].b = __lwbrx(&sp10, 0);
+            spC = q->entries[j].c;
+            q->entries[j].c = __lwbrx(&spC, 0);
+            sp8 = q->entries[j].off;
+            q->entries[j].off = __lwbrx(&sp8, 0);
+            q->entries[j].off = (u32)arg0 + q->entries[j].off;
         }
     }
     v = M2C_FIELD(arg0, u16 *, 0xC);
@@ -15553,7 +15580,8 @@ return out-arg1;
 }
 
 #pragma use_lmw_stmw on
-s32 fn_803AE7C4(s32 arg0,s32 arg1,u8 *arg2) {
+#pragma dont_inline on
+s32 fn_803AE7C4(s32 self,s32 buffer,u8 *element) {
 s32 fn_803AE4B4(void *,void *);
 s32 fn_803AEB8C(void *,s32);
 void fn_803AEBE8(void *,u8 *,u32,s32);
@@ -15564,8 +15592,18 @@ void *fn_803AF2B4(void *,s32);
 s32 fn_803AF3A8(void *);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 extern u8 *lbl_8056FC10;
-u8 *p,*out,*sizepos,*endpos,*attrs,*tail,*node;
-s32 id,len,tag,attrsize,attrlen,totalsize,totallen,childsize,childlen,shift;
+u8 *out;
+s32 attrlen;
+u8 *sizepos,*endpos;
+u8 *arg2=element;
+s32 arg1=buffer,arg0=self;
+s32 tag,attrsize,len;
+u8 *node;
+u8 *attrs;
+s32 childsize,childlen;
+u8 *tail;
+s32 totalsize,totallen,shift,id;
+u8 *p;
 p=M2C_FIELD(arg2,u8**,8);
 if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
@@ -15615,6 +15653,7 @@ fn_803AEBE8((void*)arg0,sizepos,attrsize,attrlen);
 fn_803AEBE8((void*)arg0,endpos,totalsize,totallen);
 return out-(u8*)arg1;
 }
+#pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
