@@ -55,14 +55,14 @@ static inline u32 *group_list(void *mgr, s32 id) {
     return NULL;
 }
 static inline s32 group_index(void *mgr, s32 id, u32 value) {
-    u32 i;
     u32 n;
     u32 *list;
+    u32 i;
     if (group_count(mgr, id) <= 1) return 0;
     n = group_count(mgr, id);
     list = group_list(mgr, id);
-    for (i = 0; i < n; i++) {
-        if (value == list[i]) return i;
+    for (i = 0; i < n; i++, list++) {
+        if (value == *list) return i;
     }
     return -1;
 }
