@@ -3813,6 +3813,54 @@ s32 fn_800F6100(void *arg0, s32 arg1) {
     return fn_801C8110(arg0, arg1);
 }
 
+void *fn_800F64F4(void *arg0, s32 arg1) {
+    void fn_800F48E8(void *, void *);
+    void fn_800F6AAC(void *);
+    void fn_800F5154(s32);
+    M2C_UNK fn_800F4ACC();
+    M2C_UNK fn_800F47DC();
+    M2C_UNK fn_801B28A4(s32);
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_801A2FA0(s32, s32);
+    M2C_UNK fn_8000D810(void *);
+    extern u8 lbl_803F89F4[];
+    extern u8 lbl_803BC430[];
+
+    if (arg0 == NULL) {
+        return arg0;
+    }
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803F89F4;
+    M2C_FIELD(arg0, u8 **, 0x14) = lbl_803F89F4 + 0xC;
+    if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
+        fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), FindObject(0x138C));
+        fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), FindObject(0x138D));
+        fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), FindObject(0x138A));
+        fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), FindObject(0x138B));
+        fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), FindObject(0x138E));
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x46C) != 0) {
+            fn_801B28A4(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x46C));
+        }
+        fn_801B3A84((s32)M2C_FIELD(arg0, void **, 0x2C), 0x55F0);
+        ActorVt_v45(M2C_FIELD(arg0, void **, 0x2C), 0x19);
+        if (GetFieldA8() != 0) {
+            fn_801A2FA0(GetFieldA8(), M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x238), s32 *, 0x5E4));
+        }
+    } else {
+        fn_800F6AAC(arg0);
+        fn_800F5154((s32)M2C_FIELD(arg0, void **, 0x2C));
+        fn_800F4ACC();
+        fn_800F47DC();
+        fn_801B3A84(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x46C), 0x4E20);
+        ActorVt_v45(M2C_FIELD(arg0, void **, 0x2C), 0xA);
+    }
+    fn_8000ECA8(lbl_803BC430 + 0x2C);
+    fn_80147574(arg0, 0);
+    if (arg1 > 0) {
+        fn_8000D810(arg0);
+    }
+    return arg0;
+}
+
 void fn_800F69DC(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056FFBC;
     M2C_UNK fn_8019F2E8();
@@ -10438,7 +10486,7 @@ void fn_80106E78(s32 arg0) {
 }
 
 void fn_80106E80(s32 arg0) {
-    M2C_UNK fn_801069BC(s32);
+    void fn_801069BC();
     fn_801069BC(arg0 - 0x34);
 }
 
