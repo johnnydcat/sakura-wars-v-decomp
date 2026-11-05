@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+extern const char lbl_803B8C60[];
 void fn_80011CE8(s32, f32);
 void *fn_802939F0(void);
 void fn_80294250(void *, s32, f32);
@@ -2585,8 +2586,9 @@ void fn_800AECB8(void *arg0, u32 arg1) {
     }
 }
 
+#pragma cplusplus on
 #pragma use_lmw_stmw on
-M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FB90(s32);
     M2C_UNK fn_80362BB0(void *);
@@ -2617,6 +2619,7 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return (s32)arg0;
 }
 #pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800AF4F4(void *arg0) {
@@ -12513,9 +12516,9 @@ s32 fn_800ED670(s32 arg0, s32 arg1, void *arg2) {
     s32 mask;
     s32 sp8[3];
 
-    sp8[0] = 0;
-    sp8[1] = 7;
     sp8[2] = M2C_FIELD(arg2, s32 *, 8);
+    sp8[1] = 7;
+    sp8[0] = 0;
     sum = 0;
     while ((u32)sp8[0] < (u32)arg1) {
         sum += fn_800ED1C8((u8 *)arg0, arg1, (u32 *)sp8);
@@ -12573,6 +12576,35 @@ s32 arg0;
     extern M2C_UNK lbl_803BC040[18];
 
     return lbl_803BC040[arg0];
+}
+
+void fn_800EE2A0(u8 *arg0, u32 arg1, void *arg2) {
+    u32 i;
+    u32 exp, mod;
+    u32 result, base;
+    u32 bit;
+    u32 r;
+
+    if (arg1 < 1) {
+        return;
+    }
+    exp = M2C_FIELD(arg2, u32 *, 8);
+    mod = M2C_FIELD(arg2, u32 *, 4);
+    for (i = 0; i < arg1; i++, arg0++) {
+        result = 1;
+        if (exp & 1) {
+            result = *arg0 % mod;
+        }
+        base = (*arg0 * *arg0) % mod;
+        for (bit = 1; bit < 32; bit++) {
+            if (exp & (1 << bit)) {
+                result = (result * base) % mod;
+            }
+            base = (base * base) % mod;
+        }
+        r = result % mod;
+        *arg0 = r != 0 ? r - 1 : 9;
+    }
 }
 
 void *fn_800EE378(void *arg0) {
