@@ -9237,7 +9237,7 @@ void fn_801B2E58(void *arg0) {
 
 EmbeddedAt14 *fn_801B2EB4(EmbeddedAt14 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8019A248(s32, s32);
-    void fn_8001A024(void *, f32);
+          M2C_UNK fn_8001A024(void *, f32);
     M2C_UNK fn_8039E28C(s32);
     void fn_8001AC78(void *, s32, s32, s32, s32, s32);
     extern u8 lbl_80406AA8[];
