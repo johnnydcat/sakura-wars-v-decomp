@@ -1,6 +1,12 @@
 /* Functions from 0x8035DB80 to 0x80365A94, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #include "stdarg.h"
+static inline void Init_80361BE4(s32 obj, s32 mode, s32 enabled) {
+    void fn_8039289C(s32, s32, s32);
+    s32 flags = 0;
+    if (enabled) flags = 2;
+    fn_8039289C(obj, mode, flags);
+}
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
 typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
@@ -2974,6 +2980,43 @@ M2C_FIELD(M2C_FIELD(task,s32*,8),s32*,4)=(s32)fn_80361B54;
 M2C_FIELD(M2C_FIELD(task,s32*,8),s32*,0)=obj;
 return 1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80361F30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 fn_80362AA4(s32,s32,s32);
+s32 fn_80372F34(s32);
+void fn_8039289C(s32,s32,s32);
+void fn_80393174(s32,s32,s32,s32);
+void fn_80392908(s32);
+
+extern s32 lbl_805709A0;
+s32 ctx = lbl_805709A0;
+s32 obj;
+s32 node;
+register s32 flags;
+if (!arg0 || arg1 <= 2 || arg2 <= 2) return 0;
+obj = fn_80372F34(0x64);
+if (!obj) return 0;
+flags=0;
+if(arg3 != 0) flags=2;
+fn_8039289C(obj,2,flags);
+fn_80393174(obj,arg0,arg1,arg2);
+fn_80392908(obj);
+M2C_FIELD(ctx,s32*,0x124)=1;
+M2C_FIELD(obj,s32*,0x48)=M2C_FIELD(ctx,s32*,0x120);
+M2C_FIELD(obj,s32*,0x50)=0;
+M2C_FIELD(obj,s32*,0x4c)=0;
+M2C_FIELD(obj,s32*,0x54)=arg4;
+M2C_FIELD(obj,s32*,0x58)=arg2;
+M2C_FIELD(obj,s32*,0x5c)=arg1;
+M2C_FIELD(obj,s32*,0x60)=arg3;
+node=fn_80362AA4(ctx,7,2);
+if(!node)return 0;
+M2C_FIELD(M2C_FIELD(node,void**,8),void**,4)=(void*)fn_80361B54;
+M2C_FIELD(M2C_FIELD(node,void**,8),s32*,0)=obj;
+return 1;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 s32 fn_80362054(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
