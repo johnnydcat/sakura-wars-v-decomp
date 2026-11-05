@@ -37,6 +37,18 @@ if(v->type==0) return (f32)v->value.i;
 if(v->type==1) return v->value.f;
 return lbl_80571B90;
 }
+static inline f32 VariantFormatFloat(Variant *v) {
+extern const f32 lbl_80571B70;
+if(v->type==0)return (f32)v->value.i;
+if(v->type==1)return v->value.f;
+return lbl_80571B70;
+}
+static inline const char *VariantFormatString(Variant *v) {
+extern u8 lbl_8056ED60[8];
+if(v->type!=2)return (const char *)lbl_8056ED60;
+if(v->obj)return (const char *)v->obj+12;
+return (const char *)lbl_8056FC10;
+}
 static inline s32 VariantInt(Variant *v) {
 if(v->type==0) return v->value.i;
 if(v->type==1) return (s32)v->value.f;
