@@ -334,6 +334,7 @@ struct SelectVt {
 };
 
 extern "C" { static inline void Actor_v44(void *p, s32 a, s32 b, s32 c) { ((ActorVt *) p)->v44(a, b, c); }
+static inline void Actor_v50(void *p) { ((ActorVt *) p)->v50(); }
 static inline void Actor_v45(void *p, s32 arg) { ((ActorVt *) p)->v45(arg); }
 static inline s32 Actor_v20(void *p) { return ((ActorVt *)p)->v20(); }
 static inline void Actor_v19(void *p) { ((ActorVt *)p)->v19(); } }
