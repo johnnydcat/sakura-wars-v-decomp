@@ -170,7 +170,14 @@ extern "C" void fn_80083388(void *arg0, s32 arg1) {
  }
 }
 
-#pragma cplusplus reset
+#pragma cplusplus on
+extern "C" void fn_80083740(void *, s32, s32);
+extern "C" void fn_800179FC(void *,char *,...);
+extern "C" void *fn_80079A30(void *,s32);
+extern "C" void *fn_80079A64(void *,void *,s32);
+extern "C" void *fn_8007F9D4(void *,s32);
+extern "C" void *fn_8007FA0C(void *,void *,s32);
+extern "C" s32 fn_80083A9C(s32,s32,void **);
 #pragma use_lmw_stmw on
 void fn_80083740(void *arg0, s32 arg1, s32 arg2) {
 void fn_800179FC(void *,char *,...);
@@ -214,6 +221,7 @@ items[count]=0;
 fn_80083A9C(arg1,arg2,items);
 }
 #pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -247,8 +255,11 @@ union { f32 f[4]; u32 u[4]; } v;
 void **p=arg2;
 void *obj;
 void *q;
+void *current;
+void *offset;
 s32 result;
 f32 y,x;
+void *child;
 for(;;) {
 obj=*p;
 if(!obj) return 0x3F;
@@ -256,10 +267,12 @@ v.u[0]=0;v.u[1]=0;v.u[2]=0;v.u[3]=0;
 v.f[0]=(f32)arg0;v.f[1]=(f32)arg1;
 q=M2C_FIELD(obj,void **,0xA8);
 if(q) {fn_8039E414(mat,(char*)q+0x14);fn_8039E5C8(&v,mat,&v);}
-obj=*p;
-q=M2C_FIELD(M2C_FIELD(obj,void**,0xA4),void**,0xC8);
-y=M2C_FIELD(q,f32*,0xBC);x=M2C_FIELD(q,f32*,0xB8);
-result=fn_80083914((s32)(v.f[0]+x),(s32)(v.f[1]+y),M2C_FIELD(obj,void**,0xB8));
+current=*p;
+offset=M2C_FIELD(current,void**,0xA4);
+offset=M2C_FIELD(offset,void**,0xC8);
+child=M2C_FIELD(current,void**,0xB8);
+y=M2C_FIELD(offset,f32*,0xBC);x=M2C_FIELD(offset,f32*,0xB8);
+result=fn_80083914((s32)(v.f[0]+x),(s32)(v.f[1]+y),child);
 if(result!=0x3F && result!=0xFF) return result;
 p++;
 }
