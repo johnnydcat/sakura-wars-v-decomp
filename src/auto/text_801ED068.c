@@ -120,7 +120,7 @@ extern "C" void fn_801ED598(void *arg0) {
     }
 }
 
-#pragma global_optimizer reset
+#pragma optimization_level 4
 extern "C" VChild *fn_8006418C(void *, s32);
 extern "C" s32 fn_800B4718(u64 *);
 extern "C" s32 fn_801EDA78(void *arg0) {
