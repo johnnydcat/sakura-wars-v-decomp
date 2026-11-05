@@ -17209,7 +17209,6 @@ void *fn_8011A4D4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     void fn_803A12B0(void *, void *, f32);
     extern u8 lbl_803FD3A0[];
-    extern f32 lbl_805728D0;
     extern const f32 lbl_805728D4;
     extern const f32 lbl_805728D8;
     extern const f32 lbl_805728DC;
