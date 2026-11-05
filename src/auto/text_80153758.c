@@ -507,6 +507,25 @@ void fn_80156BDC(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_80156C54(void *arg0,s32 arg1) {
+DelObj *p;
+s32 index;
+index=arg1;
+p=M2C_FIELD(arg0,DelObj ***,0x60)[index];
+if(p){delete p;M2C_FIELD(arg0,DelObj ***,0x60)[index]=0;}
+index=arg1+5;
+p=M2C_FIELD(arg0,DelObj ***,0x60)[index];
+if(p){delete p;M2C_FIELD(arg0,DelObj ***,0x60)[index]=0;}
+index=arg1+10;
+p=M2C_FIELD(arg0,DelObj ***,0x60)[index];
+if(p){delete p;M2C_FIELD(arg0,DelObj ***,0x60)[index]=0;}
+index=arg1+15;
+p=M2C_FIELD(arg0,DelObj ***,0x60)[index];
+if(p){delete p;M2C_FIELD(arg0,DelObj ***,0x60)[index]=0;}
+}
+#pragma cplusplus reset
+
 extern "C" s32 fn_80156D7C(void *arg0, s32 arg1) {
     extern const s32 lbl_803C01C8[5];
     s32 a = lbl_803C01C8[0];
