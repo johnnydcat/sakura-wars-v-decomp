@@ -2781,7 +2781,7 @@ void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
     extern u8 lbl_8056DE54[156];
     s32 a;
     u8 *base;
-    s32 i, all=1;
+    s32 all=1, i;
     fn_80393BDC();
     for(i=0;i<count;flags++,values++,i++) {
         if(*flags==0x80) all=0;
