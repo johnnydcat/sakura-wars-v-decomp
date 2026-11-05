@@ -1,6 +1,9 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+extern void *lbl_8056FFBC;
+extern f32 lbl_805736C0, lbl_805736F8, lbl_805736FC;
+f32 fn_80381560(s32);
 extern f32 lbl_8057360C;
 static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==1; }
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
@@ -2511,9 +2514,9 @@ void fn_8018C038(void *arg0) {
 extern void *lbl_8056FFC8;
 extern const f32 lbl_80573348, lbl_8057334C;
 s32 fn_8036AF70(s32);
-f32 base, delta, current, value;
-s32 i;
+f32 current, delta, base, value, step;
 u8 *p;
+s32 i;
 void *obj;
 fn_801BE340(arg0);
 if (!(M2C_FIELD(arg0,u32*,0x48)&3)) {
@@ -2527,8 +2530,8 @@ if(obj) {
 delta=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000 ? lbl_8057334C : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50));
 current=M2C_FIELD(obj,f32*,0x4C);
 if(current+delta < ((f32 (*)(s32))fn_8036AF70)((s32)obj)-base) {
-delta=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000 ? lbl_8057334C : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50));
-value=M2C_FIELD(M2C_FIELD(p,void**,0x94),f32*,0x4C)+delta;
+step=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000 ? lbl_8057334C : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50));
+value=M2C_FIELD(M2C_FIELD(p,void**,0x94),f32*,0x4C)+step;
 } else value=((f32 (*)(s32))fn_8036AF70)(M2C_FIELD(p,s32*,0x94))-base;
 fn_8036AF3C(M2C_FIELD(p,s32*,0x94),value);
 }
