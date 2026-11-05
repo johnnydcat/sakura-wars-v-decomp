@@ -2300,7 +2300,9 @@ p=fn_801B3700(obj,(void*)resource,0x28a2,0);
 if(p) {
 M2C_FIELD(p,s32 *,0x10c)=2;
 if(arg1!=2) {
-((ClipObj *)((u8*)p+0x14))->v03((M2C_FIELD(arg0,s32 *,0x74)!=0)+arg1*2,1);
+s32 frame=arg1*2;
+s32 enabled=M2C_FIELD(arg0,s32 *,0x74)!=0;
+((ClipObj *)((u8*)p+0x14))->v03(frame+enabled,1);
 } else {
 ((ClipObj *)((u8*)p+0x14))->v03(arg1*2,1);
 }
@@ -4563,7 +4565,7 @@ extern "C" void fn_8019A814(void *arg0) {
     fn_8001BA88(0, 0, 0);
 }
 
-s32 fn_8019A894(void *arg0) {
+extern "C" s32 fn_8019A894(void *arg0) {
 void *fn_8000D760(s32);
 void *fn_80370B34(void *,s32,s32,u32,s32,s32,s32);
 s32 enabled,width,height;
@@ -11566,9 +11568,8 @@ void fn_801BD6F0(void *arg0) {
     temp = M2C_FIELD((void *) lbl_8056FF68, s32 *, 0x284);
     if (temp == M2C_FIELD(arg0, s32 *, 0x94)) {
         if (fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, temp, 0) == arg0) {
-            if (fn_801BD37C(arg0) != 0) {
-                temp = M2C_FIELD(arg0, s32 *, 0xA4);
-                if (!(temp & 0x400000)) {
+            if (fn_801BD37C(arg0)) {
+                if (!(M2C_FIELD(arg0, s32 *, 0xA4) & 0x400000)) {
                     M2C_FIELD(arg0, s32 *, 0xA4) |= 0x400000;
                     p = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL;
                     fn_801A0C20(M2C_FIELD(p, s32 *, 0x48), 0x1C, 0, 1, -1, lbl_805737A0);
