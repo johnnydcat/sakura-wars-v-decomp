@@ -19,7 +19,10 @@ typedef struct HBMAlarmStorage {
     u8 alarmsA[4][0x30];
     u8 alarmsB[4][0x30];
 } HBMAlarmStorage;
+#pragma push
+#pragma sdata_threshold 0
 extern const f32 lbl_803D838C;
+#pragma pop
 typedef struct HBMFlags { u8 high : 2; u8 enabled : 1; u8 low : 5; } HBMFlags;
 #pragma cplusplus on
 struct HBMScale2 {
