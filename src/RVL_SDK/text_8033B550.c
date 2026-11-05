@@ -1805,7 +1805,7 @@ s32 fn_8033E290(void *arg0) {
     extern f32 lbl_8056F850, lbl_8056F848;
     Point8033E870 *p,*q,*bestP,*bestQ;
     Vec2D690 v;
-    f32 one, best, zero, dy, dx, ratio,x,scale,y,dot;
+    f32 one, best, zero, dy, dx, scale,ratio,x,y,dot;
     best=lbl_8056F850;
     zero=lbl_805754A8;
     one=lbl_805754B4;
@@ -1819,8 +1819,8 @@ s32 fn_8033E290(void *arg0) {
                     scale=one/(f32)fn_802247DC(dx*dx+dy*dy);
                     x=M2C_FIELD(arg0,f32*,0xDC); y=M2C_FIELD(arg0,f32*,0xE0);
                     dx*=scale; dy*=scale;
-                    ratio=M2C_FIELD(arg0,f32*,0x544)*scale;
                     v.x=x*dx+y*dy; v.y=y*dx-x*dy;
+                    ratio=M2C_FIELD(arg0,f32*,0x544)*scale;
                     if (!(ratio<=M2C_FIELD(arg0,f32*,0x548)) && !(ratio>=lbl_8056F848)) {
                         dot=M2C_FIELD(arg0,f32*,0x4EC)*v.x+M2C_FIELD(arg0,f32*,0x4F0)*v.y;
                         if(dot<zero) {
@@ -5121,15 +5121,15 @@ link=M2C_FIELD(src,s32*,8);
 out=0; bits=0;
 do {
 if(bits==0) { flags=*mask++; bits=32; }
-if(flags & 0x80000000) { dst[out]=*data; data++; out++; }
+if(flags & 0x80000000) dst[out++]=*data++;
 else {
 pair=(src[link]<<8)|src[link+1];
 count=pair>>12;
 from=out-(pair&0xfff);
 link+=2;
-if(count==0) { count=*data+18; data++; }
+if(count==0) count=*data++ +18;
 else count+=2;
-for(i=0;i<count;i++,out++,from++) { dst[out]=dst[from-1]; }
+i=0; while(i<count) { dst[out]=dst[from-1]; i++;out++;from++; }
 }
 flags<<=1;
 bits--;
@@ -5276,10 +5276,8 @@ s32 fn_803503F0(void *arg0) {
  lbl_8057073C=arg0;
  if(!fn_8034F800((s32)arg0+0x1D120,0,arg0))return 0;
  {
- u8 *base=lbl_8057073C;
- u32 offset=M2C_FIELD(base,u32*,0x24);
- u8 *old=base+offset;
- M2C_FIELD(base,u32*,0x24)=(offset+31)&~31;
+ u8 *old=(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24);
+ M2C_FIELD(lbl_8057073C,u32*,0x24)=(M2C_FIELD(lbl_8057073C,u32*,0x24)+31)&~31;
  fn_80350180(lbl_8057073C,old,(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24));
 }
  break;
@@ -5287,10 +5285,8 @@ s32 fn_803503F0(void *arg0) {
  lbl_80570738=arg0;
  if(!fn_8034F800((s32)arg0+0xD3F00,1,arg0))return 0;
  {
- u8 *base=lbl_80570738;
- u32 offset=M2C_FIELD(base,u32*,0x24);
- u8 *old=base+offset;
- M2C_FIELD(base,u32*,0x24)=(offset+31)&~31;
+ u8 *old=(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24);
+ M2C_FIELD(lbl_80570738,u32*,0x24)=(M2C_FIELD(lbl_80570738,u32*,0x24)+31)&~31;
  fn_80350180(lbl_80570738,old,(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24));
 }
  break;
@@ -5298,19 +5294,15 @@ s32 fn_803503F0(void *arg0) {
  lbl_8057073C=arg0; buffer=(u8*)arg0+0xF4020;
  if(!fn_8034F800((s32)buffer,0,arg0))return 0;
  {
- u8 *base=lbl_8057073C;
- u32 offset=M2C_FIELD(base,u32*,0x24);
- u8 *old=base+offset;
- M2C_FIELD(base,u32*,0x24)=(offset+31)&~31;
+ u8 *old=(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24);
+ M2C_FIELD(lbl_8057073C,u32*,0x24)=(M2C_FIELD(lbl_8057073C,u32*,0x24)+31)&~31;
  fn_80350180(lbl_8057073C,old,(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24));
 }
  lbl_80570738=(u8*)lbl_8057073C+0x20120;
  if(!fn_8034F800((s32)buffer,1,lbl_80570738))return 0;
  {
- u8 *base=lbl_80570738;
- u32 offset=M2C_FIELD(base,u32*,0x24);
- u8 *old=base+offset;
- M2C_FIELD(base,u32*,0x24)=(offset+31)&~31;
+ u8 *old=(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24);
+ M2C_FIELD(lbl_80570738,u32*,0x24)=(M2C_FIELD(lbl_80570738,u32*,0x24)+31)&~31;
  fn_80350180(lbl_80570738,old,(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24));
 }
  break;
@@ -7325,12 +7317,15 @@ void __OSStartPlayRecord(void) {
 }
 
 M2C_UNK __OSStopPlayRecord(void) {
+#pragma dont_inline on
+#pragma opt_unroll_loops off
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     u64 OSGetTime(void);
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
     extern u8 lbl_804EEE20[];
+    u8 *base=lbl_804EEE20;
     s32 enabled;
     s64 start;
     u32 sum, *p;
@@ -7342,19 +7337,19 @@ M2C_UNK __OSStopPlayRecord(void) {
         goto done;
     }
     if(PlayRecordState_8056F960==4) {
-        fn_8034B0C0(lbl_804EEE20+0x80);
+        fn_8034B0C0(base+0x80);
         OSRestoreInterrupts(enabled);
-        M2C_FIELD(lbl_804EEE20,s64*,0x60)=OSGetTime();
-        p=(u32*)(lbl_804EEE20+4);
+        M2C_FIELD(base,s64*,0x60)=OSGetTime();
+        p=(u32*)(base+4);
         sum=0;
         for(i=31;i;i--) sum+=*p++;
-        M2C_FIELD(lbl_804EEE20,u32*,0)=sum;
-        fn_803472B0((s32*)(lbl_804EEE20+0xB0),(s32)lbl_804EEE20,0x80);
-        fn_80347F90(lbl_804EEE20+0xB0);
+        M2C_FIELD(base,u32*,0)=sum;
+        fn_803472B0((s32*)(base+0xB0),(s32)base,0x80);
+        fn_80347F90(base+0xB0);
         goto done;
     }
     if(PlayRecordRetry_805707C8) {
-        fn_8034B0C0(lbl_804EEE20+0x80);
+        fn_8034B0C0(base+0x80);
         OSRestoreInterrupts(enabled);
     } else {
         OSRestoreInterrupts(enabled);
@@ -7367,12 +7362,14 @@ M2C_UNK __OSStopPlayRecord(void) {
         }
     }
     switch(PlayRecordState_8056F960) {
-    case 2: case 3: case 5: fn_80347F90(lbl_804EEE20+0xB0); break;
-    case 1: if(!PlayRecordLastError_805707CC && !PlayRecordRetry_805707C8) fn_80347F90(lbl_804EEE20+0xB0); break;
-    case 6: if(PlayRecordRetry_805707C8) fn_80347F90(lbl_804EEE20+0xB0); break;
+    case 2: case 3: case 5: fn_80347F90(base+0xB0); break;
+    case 1: if(!PlayRecordLastError_805707CC && !PlayRecordRetry_805707C8) fn_80347F90(base+0xB0); break;
+    case 6: if(PlayRecordRetry_805707C8) fn_80347F90(base+0xB0); break;
     }
 done:
     PlayRecordState_8056F960=9;
+#pragma dont_inline reset
+#pragma opt_unroll_loops reset
 }
 
 #pragma dont_inline on
