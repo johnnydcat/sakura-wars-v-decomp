@@ -9258,7 +9258,7 @@ break;
 }
 }
 
-M2C_UNK fn_800DAFC4(void *arg0) {
+void fn_800DAFC4(void *arg0) {
 void *fn_8001787C(s32);
 void *fn_800CF5F4(void *, void *, s32);
 void *p;
