@@ -409,11 +409,11 @@ void *fn_803ACD98(void *,s8 *,s32,s32);
 s32 strlen(const char *);
 extern s8 lbl_8056F430[8];
 Value80093760 a,b;
-Event80093760 *root;
+Event80093760 *root,*node;
 void *obj;
 s8 *str;
+Value80093760 *value;
 s32 len,i;
-Event80093760 *node;
 root=fn_803AF448(arg1);
 root->unk4=1;root->unk10=2;
 str=lbl_8056F430;
@@ -427,27 +427,14 @@ M2C_FIELD(root,void **,8)=obj;
 } else M2C_FIELD(root,void **,8)=NULL;
 node=fn_803AF448(root);
 a.value.i=M2C_FIELD(arg0,s32 *,0x14);a.obj=NULL;a.type=0;
-node->unk4=0;
-node->unk10=a.type;
-node->unkC=a.value.i;
-obj=M2C_FIELD(node,void **,8);
-if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);
-obj=a.obj;
-if(obj) M2C_FIELD(obj,s32 *,8)++;
-M2C_FIELD(node,void **,8)=obj;
-if(&a.obj!=NULL) {obj=a.obj;if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);}
+AssignEvent80093760(node,&a);
+ReleaseValue80093760(&a);
+value=&b;
 for(i=0;i<7;i++) {
 node=fn_803AF448(root);
-b.value.f=M2C_FIELD(arg0,f32 *,0x18);b.type=1;b.obj=NULL;
-node->unk4=0;
-node->unk10=b.type;
-node->unkC=b.value.i;
-obj=M2C_FIELD(node,void **,8);
-if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);
-obj=b.obj;
-if(obj) M2C_FIELD(obj,s32 *,8)++;
-M2C_FIELD(node,void **,8)=obj;
-if(&b.obj!=NULL) {obj=b.obj;if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);}
+b.value.f=M2C_FIELD(arg0,f32 *,0x18);b.obj=NULL;b.type=1;
+AssignEvent80093760(node,&b);
+ReleaseValue80093760(value);
 arg0=(u8 *)arg0+4;
 }
 }
