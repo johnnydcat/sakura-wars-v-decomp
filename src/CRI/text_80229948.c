@@ -9795,7 +9795,7 @@ void fn_8026ED68(void *arg0) {
  if(p && M2C_FIELD(p,s32 *,0)==0) {
  handle=M2C_FIELD(ctx,void **,0);
  { s32 status=fn_80230D1C(handle);
- if(status & (status==1)) {
+ if(((u32)status << __cntlzw(status ^ 1)) >> 31) {
  M2C_FIELD(p,s32 *,0x10)=fn_8023128C(handle);
  M2C_FIELD(p,s32 *,0x14)=fn_80231214(handle);
  M2C_FIELD(p,s32 *,0xC)=fn_80231304(handle);
