@@ -2456,7 +2456,7 @@ void fn_80224578(void) {
 }
 
 void fn_8022457C(void) {
-    M2C_UNK fn_80220C70();
+    f64 fn_80220C70();
     fn_80220C70();
 }
 
