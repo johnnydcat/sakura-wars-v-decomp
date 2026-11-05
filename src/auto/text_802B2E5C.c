@@ -115,6 +115,7 @@ return width;
 }
 
 #pragma fp_contract off
+#pragma global_optimizer off
 extern "C" void fn_802B3470(void *arg0,void *arg1,f32 x,f32 y,f32 z) {
 void fn_803139F0(s32,s32,s32);
 void fn_80314D70(void *,u32,u16,u16,u32,s32,s32,s32);
@@ -172,6 +173,7 @@ fn_803139F0(0x80,0,4);
 *(volatile u16*)0xCC008000=u0;
 *(volatile u16*)0xCC008000=v1;
 }
+#pragma global_optimizer reset
 #pragma fp_contract reset
 #pragma cplusplus reset
 
