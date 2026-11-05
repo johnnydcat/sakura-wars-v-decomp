@@ -3,8 +3,8 @@
 static inline u32 swapSaveWord(u32 v) {
  u32 a = (v >> 8) & 0xff00;
  u32 b = (v << 8) & 0xff0000;
- a |= v >> 24;
- b |= v << 24;
+ a = __rlwimi(a, v, 8, 24, 31);
+ b = __rlwimi(b, v, 24, 0, 7);
  return a | b;
 }
 
@@ -99,6 +99,7 @@ void fn_802133B4(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+#pragma global_optimizer off
 s32 fn_80213CA4(void *arg0, s32 arg1) {
 s32 fn_800A6B18();
 s32 fn_800A3494(s32,void*,s32);
@@ -124,7 +125,7 @@ total+=result;
 M2C_FIELD(arg0,u32*,4)=swapSaveWord(total-swapSaveWord(M2C_FIELD(arg0,u32*,8)));
 return total;
 }
-
+#pragma global_optimizer reset
 s32 fn_80213DF0(const s32 *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_800A34AC(s32, u8 *);
@@ -160,6 +161,35 @@ s32 fn_80213EA0(void) {
     fn_800A6B18();
     temp_r31 = (0, fn_800A3484() + 0x10);
     return temp_r31 + fn_801D3580(temp_r30, 2);
+}
+
+s32 fn_80213EF4(void *arg0,s32 arg1) {
+s32 fn_800A6B18(void);
+s32 fn_800A3458(s32,void *,s32);
+s32 fn_80095D1C(s32);
+s32 fn_801D3280(s32,void *,s32,s32);
+M2C_UNK fn_8000ED4C(char *,...);
+extern char lbl_803C96B0[];
+s32 total=0;
+u8 *data=(u8 *)arg0+16;
+s32 n,h;
+u32 a,b,size;
+M2C_FIELD(arg0,u32 *,0)=0x41535653;
+M2C_FIELD(arg0,u32 *,8)=0x10000000;
+M2C_FIELD(arg0,u16 *,14)=total;
+M2C_FIELD(arg0,u16 *,12)=total;
+n=fn_800A3458(fn_800A6B18(),data,arg1-16);
+if(n<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
+total=n+16;
+h=fn_80095D1C(0x100D);
+a=((u32 *)data)[1]; b=((u32 *)data)[2];
+n=fn_801D3280(h,(void *)((((b >> 8) & 0xFF00) | (b >> 24) | (((b << 8) & 0xFF0000) | (b << 24)))+((((a >> 8) & 0xFF00) | (a >> 24) | (((a << 8) & 0xFF0000) | (a << 24)))+(u32)data)),1,arg1-total);
+if(n<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
+a=M2C_FIELD(arg0,u32 *,8);
+total+=n;
+size=total-(((a >> 8) & 0xFF00) | (a >> 24) | (((a << 8) & 0xFF0000) | (a << 24)));
+M2C_FIELD(arg0,u32 *,4)=(((size >> 8) & 0xFF00) | (size >> 24) | (((size << 8) & 0xFF0000) | (size << 24)));
+return total;
 }
 
 s32 fn_80214040(const s32 *arg0) {
