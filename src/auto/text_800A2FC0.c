@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+static inline u8 ListIsEmpty(void *list) { return M2C_FIELD(list, s32 *, 0x34) == 0; }
 void *fn_800D85C8(void *, s32);
 typedef struct Transform7230 {
 u8 pad[0x44];
