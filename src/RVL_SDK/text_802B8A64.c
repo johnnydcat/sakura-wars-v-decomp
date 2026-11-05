@@ -324,6 +324,39 @@ s32 fn_802B8EF0(void) {
     return 0;
 }
 
+s32 fn_802B8F00(s32 result,void *request) {
+ extern char lbl_804160B8[];
+ extern s32 lbl_8056F5E8;
+ s32 iosFree(s32,void *);
+ char *base=lbl_804160B8;
+ void *buffer;
+ u8 *p;
+ u32 i;
+ s32 error;
+ u32 count;
+ fn_802B8C90(base+0x88,result);
+ fn_802B8C90(base+0xa8,M2C_FIELD(request,u32 *,0x34));
+ count=M2C_FIELD(request,u32 *,0x34);
+ if(count-2>2 && count!=7 && count!=0) fn_802B8D40(base+0xc8);
+ else {
+ p=request;
+ for(i=0;i<M2C_FIELD(request,u32 *,0x34);p+=4,i++) {
+ fn_802B8C90(base+0xf0,i,M2C_FIELD(p,void **,0x14));
+ buffer=M2C_FIELD(p,void **,0x14);
+ if(buffer) {error=iosFree(lbl_8056F5E8,buffer);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,buffer,error);}
+ }
+ M2C_FIELD(request,u32 *,0x34)=0;
+ }
+ fn_802B8C90(base+0x128,M2C_FIELD(request,u32 *,0),M2C_FIELD(request,u32 *,8));
+ if(M2C_FIELD(request,void (**)(s32,void *),0)) M2C_FIELD(request,void (**)(s32,void *),0)(result,M2C_FIELD(request,void **,8));
+ else if(M2C_FIELD(request,u32 *,4)) {
+ fn_802B8C90(base+0x13c);
+ M2C_FIELD(request,void (**)(s32,s32,void *),4)(result,M2C_FIELD(request,s32 *,0xc),M2C_FIELD(request,void **,8));
+ }
+ if(request) {error=iosFree(lbl_8056F5E8,request);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,request,error);}
+ return result;
+}
+
 s32 fn_802B90A0(s32 arg0,s32 arg1,s32 arg2,s32 *arg3) {
 extern char lbl_804160B8[]; extern s32 lbl_8056F5E8;
 void *iosAllocAligned(s32,u32,u32); s32 iosFree(s32,void *); M2C_UNK memset(void*,s32,s32);
@@ -417,6 +450,7 @@ void fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     fn_802B9BA0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, 1);
 }
 
+#pragma global_optimizer off
 s32 fn_802BA1E0(s32 arg0,s32 arg1) {
     extern u16 lbl_804A65E8[];
     extern volatile u32 lbl_80570280;
@@ -435,7 +469,7 @@ s32 fn_802BA1E0(s32 arg0,s32 arg1) {
     u16* dst;
     u32 mask;
     u64 x;
-    u32 hi;
+    s32 hi;
     u32 lo;
     int n;
 
@@ -488,7 +522,7 @@ return arg0;
 }
 return 1;
 }
-
+#pragma global_optimizer reset
 s32 fn_802BAB90(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
