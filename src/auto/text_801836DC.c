@@ -328,7 +328,8 @@ struct SelectVt {
 
 extern "C" { static inline void Actor_v44(void *p, s32 a, s32 b, s32 c) { ((ActorVt *) p)->v44(a, b, c); }
 static inline void Actor_v45(void *p, s32 arg) { ((ActorVt *) p)->v45(arg); }
-static inline s32 Actor_v20(void *p) { return ((ActorVt *)p)->v20(); } }
+static inline s32 Actor_v20(void *p) { return ((ActorVt *)p)->v20(); }
+static inline void Actor_v19(void *p) { ((ActorVt *)p)->v19(); } }
 extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v18(arg); } }
 extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(); } }
 
@@ -1842,9 +1843,9 @@ extern "C" void fn_80186FD8(void *arg0) {
  extern void *lbl_8056FFBC, *lbl_8056FFC8;
  extern s32 lbl_8056FF68;
  extern f32 lbl_8057330C;
- void *ctx; u32 old; void *p; void *q; f32 w,z,y,x,delta;
+ s32 ctx; u32 old; void *p; void *q; f32 w,z,y,x,delta;
  if(M2C_FIELD(arg0,void **,0xB8)) {
- ctx=(void *)lbl_805709A0;
+ ctx=lbl_805709A0;
  old=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42);
  if(M2C_FIELD(arg0,s32 *,0x68) && M2C_FIELD(arg0,void **,0xC8)) {
  fn_80362BB0((s32)ctx);
@@ -1858,7 +1859,7 @@ extern "C" void fn_80186FD8(void *arg0) {
  delta=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0ED00000 ? lbl_8057330C:M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
  fn_8001A7F8(M2C_FIELD(arg0,void **,0xC8),delta);
  }
- ctx=(void *)lbl_805709A0;
+ ctx=lbl_805709A0;
  fn_80362BB0((s32)ctx);
  M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=0x1770;
  q=M2C_FIELD(arg0,s32 *,0x64)==3 ? M2C_FIELD(arg0,void **,0xCC):M2C_FIELD(arg0,void **,0xB8);
@@ -1871,7 +1872,7 @@ extern "C" void fn_80186FD8(void *arg0) {
  delta=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0ED00000 ? lbl_8057330C:M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
  fn_8001A7F8(q,delta);
  }
- ctx=(void *)lbl_805709A0; fn_80362BB0((s32)ctx);
+ ctx=lbl_805709A0; fn_80362BB0((s32)ctx);
  M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=old&65535;
  }
 }
@@ -3593,6 +3594,7 @@ Actor_v18(M2C_FIELD(arg0,void**,0x4C),14);
 fn_8018FBA4(arg0);
 }
 
+#pragma cplusplus off
 void fn_801907C8(void *arg0) {
  extern void *lbl_8056FFC8;
  extern const f32 lbl_805733D8,lbl_805733E8;
@@ -3621,8 +3623,6 @@ void fn_801907C8(void *arg0) {
  M2C_FIELD(arg0,f32*,0x64)+=elapsed;
  }
 }
-
-#pragma cplusplus off
 void fn_80190C30(void *arg0, s32 arg1) {
     void fn_801A0DC8(s32, s32);
     void fn_80190DE8(void *);
