@@ -30,8 +30,9 @@ typedef struct decimal {
     } sig;
 } decimal;
 static inline int __must_round(const decimal *d, int digits) {
+    u8 const *i;
     u8 const *b = d->sig.text;
-    u8 const *i = b + digits;
+    i = b + digits;
     if (*i > 5) return 1;
     if (*i < 5) return -1;
     {
@@ -751,10 +752,12 @@ s32 fn_80218168(MslFile *file) {
     return fn_802180C0(file);
 }
 
+#pragma push
+#pragma dont_inline on
 s32 _fseek(MslFile *file,u32 offset,s32 whence) {
  extern s32 lbl_80570068;
  if(file->file_kind!=1 || file->error){lbl_80570068=40;return -1;}
- if(file->io_state==1 && __flush_buffer(file,0)!=0){file->buffer_len=0;file->error=1;lbl_80570068=40;return -1;}
+ if(file->io_state==1 && __flush_buffer(file,0)!=0){file->error=1;file->buffer_len=0;lbl_80570068=40;return -1;}
  if(whence==1){whence=0;offset+=fn_802180C0(file);}
  if(whence!=2 && file->io_mode!=3 && (u32)(file->io_state-2)<=1){
  if(offset>=(u32)file->position || offset<(u32)file->buffer_pos)file->io_state=0;
@@ -762,12 +765,12 @@ s32 _fseek(MslFile *file,u32 offset,s32 whence) {
  }else file->io_state=0;
  if(file->io_state==0){
  s32 (*seek)(u32,u32*,s32,void*)=M2C_FIELD(file,s32 (**)(u32,u32*,s32,void*),0x38);
- if(seek && seek(file->handle,&offset,whence,file->ref_con)!=0){file->buffer_len=0;file->error=1;lbl_80570068=40;return -1;}
+ if(seek && seek(file->handle,&offset,whence,file->ref_con)!=0){file->error=1;file->buffer_len=0;lbl_80570068=40;return -1;}
  file->eof=0;file->position=offset;file->buffer_len=0;
  }
  return 0;
 }
-
+#pragma pop
 s32 fn_80218330(u16 *arg0, u8 *arg1, s32 arg2) {
     extern u8 lbl_8040B970[72];
 
