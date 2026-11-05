@@ -7550,8 +7550,7 @@ void fn_803A1458(f32 *arg0, const f32 *arg1) {
     dot=fn_803A10FC(z,arg1+8);
     a=-(dot*z[0]-arg1[8]);
     b=-(dot*z[1]-arg1[9]);
-    c=z[2];
-    c=-(dot*c-arg1[10]);
+    c=-(dot*z[2]-arg1[10]);
     y[0]=a; y[1]=b; y[2]=c;
     fn_803A1100(y,y);
     fn_803A1018(arg0,y,z);
