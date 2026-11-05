@@ -2607,7 +2607,7 @@ s32 fn_80231A30(void *arg0) {
 void fn_80231A88(void *arg0,s32 arg1) {
     s32 fn_80237FF8(s32);
     extern const u8 lbl_803CB488[];
-    s32 start,position,length,current;
+    s32 start,current,position,length;
     void *obj;
     if(!arg0) {
         fn_80237FF8((s32)(lbl_803CB488+0x594));
