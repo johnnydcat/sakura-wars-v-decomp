@@ -102,6 +102,10 @@ struct Unk4CC {
     virtual void v08(s32 arg);
 };
 
+static inline void CallUnk4CCV08(void *obj, s32 arg) {
+    ((Unk4CC *) obj)->v08(arg);
+}
+
 extern "C" M2C_UNK fn_801A47CC(s32);
 extern "C" M2C_UNK fn_8000ECA8(void *, ...);
 extern "C" M2C_UNK fn_80147574(void *, s32);
