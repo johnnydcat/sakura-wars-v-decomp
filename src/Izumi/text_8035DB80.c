@@ -7,6 +7,7 @@ typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry80363
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
 typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
+static inline void CopyMaterialColor(CameraVec4 *v, f32 x, f32 y, f32 z, f32 w) { v->w=w; v->x=x; v->y=y; v->z=z; }
 typedef struct ColorVertex { f32 x, y, z; s32 color; } ColorVertex;
 typedef struct TextureHeaderOwner {
  u8 pad0[0xDA0]; s32 data;
@@ -4530,15 +4531,18 @@ case 16: div = 2; break;
 if (code >= 0x8140 && code <= 0x839F) {
 c = code - 0x8140;
 size = M2C_FIELD(arg0, u16 *, 0xDE0) * M2C_FIELD(arg0, u16 *, 0xDE2) / div;
-ret = M2C_FIELD(arg0, s32 *, 0xDA0) + c * size + 0x20 - ((c >> 8) << 6) * size;
+ret = M2C_FIELD(arg0, s32 *, 0xDA0) + c * size + 0x20;
+ret -= ((c >> 8) << 6) * size;
 } else if (code >= 0x8890 && code <= 0x8FFF) {
 c = code - 0x8800;
 size = M2C_FIELD(arg0, u16 *, 0xDE0) * M2C_FIELD(arg0, u16 *, 0xDE2) / div;
-ret = (c >> 8) * (size * 0xC0) + ((u8)c * size + (M2C_FIELD(arg0, s32 *, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC0))) - size * 0x90;
+ret = (c >> 8) * (size * 0xC0) + ((u8)c * size + (M2C_FIELD(arg0, s32 *, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC0)));
+ret -= size * 0x90;
 } else if (code >= 0x9040 && code <= 0x987F) {
 c = code - 0x9000;
 size = M2C_FIELD(arg0, u16 *, 0xDE0) * M2C_FIELD(arg0, u16 *, 0xDE2) / div;
-ret = (c >> 8) * (size * 0xC0) + ((u8)c * size + (M2C_FIELD(arg0, s32 *, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC4))) - (size << 6);
+ret = (c >> 8) * (size * 0xC0) + ((u8)c * size + (M2C_FIELD(arg0, s32 *, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC4)));
+ret -= size << 6;
 } else {
 e = M2C_FIELD(arg0, u32 **, 0xDB4);
 for (i = 0; i < M2C_FIELD(arg0, s32 *, 0xDC8); i++, e += 2) {
