@@ -10430,13 +10430,13 @@ void fn_8026E948(u8 *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
 u8 *fn_8026EA04(void *arg0, u8 *arg1, s32 arg2) {
     M2C_UNK fn_80272BE8();
     s32 sp8;
-    u8 *end;
-    u8 *start;
     u8 *limit;
-    s32 found;
-    u8 *best;
-    u8 *bestStart;
+    u8 *start;
     u8 *p;
+    u8 *end;
+    u8 *bestStart;
+    u8 *best;
+    s32 found;
 
     end = arg1 + arg2;
     start = arg1;
