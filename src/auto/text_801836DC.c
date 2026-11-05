@@ -3386,13 +3386,13 @@ void fn_8018C9E8(s32 arg0, s32 arg1) {
 void *fn_8018C9F0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 M2C_UNK fn_801BE204();
 void fn_801A5B18(void *,s32,s32,s32,s32,f32);
-extern u8 lbl_804054A0[96];
+extern u8 lbl_804054A0[];
 extern f32 lbl_805733A8;
 extern s32 lbl_8056FF68,lbl_8056FF6C;
 void *other; void **list; u32 count,i; void *actor; void *p; s32 value; f32 zero; u8 *vtable;
 fn_801BE204(arg0,arg1,arg2);
 vtable=lbl_804054A0;
-zero=lbl_805733A8;
+zero=0.0f;
 M2C_FIELD(arg0,u8 **,0x10)=vtable;
 M2C_FIELD(arg0,u8 **,0x34)=vtable+0x38;
 M2C_FIELD(arg0,u32 *,0)=0x4E4B5441;
