@@ -3345,14 +3345,15 @@ s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 char *messages=lbl_804210D0;
 DVDAsyncRequest *block;
 s32 result;
-s32 index;
-s32 offset;
-u8 *requests=(u8 *)lbl_804E6160;
 DVDAsyncRequest *entry;
+u8 *requests;
+s32 offset;
+s32 index;
+entry=&lbl_804E6160[lbl_80570560];
+requests=(u8 *)lbl_804E6160;
 index=lbl_80570560;
-lbl_80570558=1;
 offset=index<<5;
-entry=(DVDAsyncRequest *)(requests+offset);
+lbl_80570558=1;
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -3433,10 +3434,10 @@ DVDAsyncRequest *entry;
 messages=lbl_804210D0;
 if((u32)arg0&31){OSReport(messages+0xC8C);return 0;}
 index=lbl_80570560;
-lbl_80570558=1;
 offset=index<<5;
 requests=(u8*)lbl_804E6160;
 entry=(DVDAsyncRequest *)(requests+offset);
+lbl_80570558=1;
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -4254,6 +4255,7 @@ void EXTIntrruptHandler(s16 interrupt, void *context) {
     }
 }
 
+volatile u32 __EXIRegs[0x1A10] : 0xCD000000;
 void EXIInit(void) {
     s32 __EXIProbe(s32);
     s32 EXIGetID(s32, s32, u32 *);
@@ -4271,15 +4273,15 @@ void EXIInit(void) {
     u32 id;
     u32 zero;
 
-    if ((*(volatile u32 *)0xCD00680C & 1) != 1 &&
-        (*(volatile u32 *)0xCD006820 & 1) != 1 &&
-        (*(volatile u32 *)0xCD006834 & 1) != 1) {
+    if ((((volatile u32 *)0xCD006800)[3] & 1) != 1 &&
+        (((volatile u32 *)0xCD006800)[8] & 1) != 1 &&
+        (((volatile u32 *)0xCD006800)[13] & 1) != 1) {
         __OSMaskInterrupts(0x7F8000);
         zero = 0;
-        *(volatile u32 *)0xCD006800 = zero;
-        *(volatile u32 *)0xCD006814 = zero;
-        *(volatile u32 *)0xCD006828 = zero;
-        *(volatile u32 *)0xCD006800 = 0x2000;
+        ((volatile u32 *)0xCD006800)[0] = zero;
+        ((volatile u32 *)0xCD006800)[5] = zero;
+        ((volatile u32 *)0xCD006800)[10] = zero;
+        ((volatile u32 *)0xCD006800)[0] = 0x2000;
         __OSSetInterruptHandler(9, EXIIntrruptHandler);
         __OSSetInterruptHandler(0xA, TCIntrruptHandler);
         __OSSetInterruptHandler(0xB, EXTIntrruptHandler);
@@ -4303,7 +4305,6 @@ void EXIInit(void) {
         __OSEnableBarnacle(0, 2);
     }
     OSRegisterVersion(__EXIVersion);
-    #pragma global_optimizer reset
 }
 
 s32 EXILock(s32 arg0, s32 arg1, M2C_UNK arg2) {
