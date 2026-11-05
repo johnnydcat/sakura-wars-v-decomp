@@ -20100,7 +20100,8 @@ extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 s32 rate=lbl_803D1EE0[index];
 s32 fps=((s32*)(lbl_803D1C28+0x3c))[index];
-s32 ticks=(s32)fn_80286634(time,(s64)(rate*2),90000000);
+s32 doubled=rate*2;
+s32 ticks=(s32)fn_80286634(time,doubled,90000000);
 s32 frames=(ticks>>1)-offset;
 s32 hours,minutes,seconds,frame,blocks,remain;
 s32 *table;
@@ -20130,10 +20131,12 @@ else {remain-=table[4]; seconds=remain/table[5]+1; frame=remain%table[5];}
 minutes+=table[6]*blocks;
 } else {
 normal:
-hours=((frames/fps)/60)/60;
-seconds=(frames/fps)%60;
+remain=frames/fps;
+minutes=remain/60;
+seconds=remain%60;
+hours=minutes/60;
+minutes%=60;
 frame=frames%fps;
-minutes=((frames/fps)/60)%60;
 }
 M2C_FIELD(out,s32*,8)=hours;
 M2C_FIELD(out,s32*,12)=minutes;
@@ -23024,7 +23027,7 @@ s32 fn_8027FF24(void *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_8027FF64(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
-M2C_UNK fn_80280070(void *, s32, s32, s32, s32, s32 *);
+void fn_80280070(void *, s32, s32, s32, s32, s32 *);
 s32 fn_80286470(s32, s32, s32, s32);
 extern u8 lbl_80477270[804];
 u8 *g;
@@ -28693,6 +28696,38 @@ else ret=fn_8028FD98(lbl_803D2DD8,0xBF,lbl_803D2DD8+0x1B,0,-203);
 if(ret<=0) return ret;
 return (ret*size)/2048;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80291690(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern s32 lbl_80570120;
+extern const char lbl_803D2DD8[];
+s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
+s32 (*cb)(s32);
+s32 (*seek)(s32,s32,s32);
+s32 temp;
+s32 size, ret, err;
+s32 pos;
+temp=arg0+arg2;
+if (!arg1 || !arg4) return fn_8028FD98(lbl_803D2DD8,0x132,lbl_803D2DD8+0x56,0,-100);
+if(lbl_80570120 && (cb=M2C_FIELD(lbl_80570120,s32 (**)(s32),0x30))!=0) size=cb(arg1);
+else size=fn_8028FD98(lbl_803D2DD8,0xF6,lbl_803D2DD8+0x2F,0,-203);
+if(size<=0) return fn_8028FD98(lbl_803D2DD8,0x137,lbl_803D2DD8+0x2F,0,-202);
+if(temp<0) err=-100;
+else {
+pos=((s64)temp<<11)/size;
+if(lbl_80570120 && (seek=M2C_FIELD(lbl_80570120,s32 (**)(s32,s32,s32),0x18))!=0) ret=seek(arg1,pos,0);
+else ret=fn_8028FD98(lbl_803D2DD8,0xA2,lbl_803D2DD8+0xB,0,-203);
+err=ret!=pos?-205:0;
+}
+if(err) return fn_8028FD98(lbl_803D2DD8,0x13D,lbl_803D2DD8+0x62,0,err);
+ret=(arg3<<11)/size;
+if(lbl_80570120 && (seek=M2C_FIELD(lbl_80570120,s32 (**)(s32,s32,s32),0x20))!=0) ret=seek(arg1,ret,arg4);
+else ret=fn_8028FD98(lbl_803D2DD8,0xBF,lbl_803D2DD8+0x1B,0,-203);
+if(ret<=0) return ret;
+return (ret*size)/2048;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 s32 fn_80291B9C(s32 arg0) {
