@@ -377,7 +377,7 @@ void fn_80007BE4(s32 *arg0, s32 arg1) {
  s32 *p;
  s32 changed;
  s32 i;
- s32 a,b;
+ s32 a,b,c,d;
  s32 *base=arg0;
  void *obj;
  fn_800A6B68(&v,1,0x10);
@@ -393,10 +393,10 @@ void fn_80007BE4(s32 *arg0, s32 arg1) {
  b=fn_800077F8(p[1])?fn_800078F0(p[1]):-1000000;
  if(selected==p[0]) a=1000000;
  if(selected==p[1]) b=1000000;
- a=a*10+(9-p[0]);
- b=b*10+(9-p[1]);
+ c=a*10; d=b*10;
+ a=c+(9-p[0]); b=d+(9-p[1]);
  if(b>a) {
- s32 tmp=p[0]; changed=1; p[0]=p[1]; p[1]=tmp;
+ u32 tmp=((u32 *)p)[0]; changed=1; ((u32 *)p)[0]=((u32 *)p)[1]; ((u32 *)p)[1]=tmp;
  }
  }
  }
@@ -1470,7 +1470,7 @@ void fn_8000A5D0(void) {
 
     base = fn_8000F660(6);
     off = 0;
-    lbl_8043A180[0x11] = 0;
+    lbl_8043A180[0x11] = off;
     lbl_8043A180[1] = 0x5000;
     lbl_8043A180[3] = 0x2000;
     lbl_8043A180[5] = 0xCC00;
