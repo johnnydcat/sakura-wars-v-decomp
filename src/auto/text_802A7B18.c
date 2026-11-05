@@ -127,7 +127,15 @@ struct VObj {
 struct SoundTypeNode { SoundTypeNode *parent; u32 unk4; };
 struct SoundTyped { virtual SoundTypeNode *type(); };
 extern "C" SoundTypeNode lbl_805701F8;
-extern "C" s32 fn_803087A0(void);
+extern "C" bool fn_803087A0(void);
+static inline bool SoundTypeIs(SoundTypeNode *node, const SoundTypeNode *type) {
+while(node) { if(node==type) return true; node=node->parent; }
+return false;
+}
+static inline SoundTyped *SoundTypeCast(SoundTyped *obj, const SoundTypeNode *type) {
+if(obj && SoundTypeIs(obj->type(),type)) return obj;
+return 0;
+}
 extern "C" void fn_802AA3E0(void *, void *);
 extern "C" M2C_UNK fn_802AB080(void *);
 struct VDtorObj {
@@ -1068,8 +1076,8 @@ void fn_802AAA00(void *arg0) {
     s32 fn_802AD590(void *);
     void fn_802ADD10(void *,s32);
     void fn_802ADA60(void *,s32,void *);
-    u16 state[3];
     s32 level;
+    u16 state[3];
     u8 *entry;
     s32 i;
     void *obj;
