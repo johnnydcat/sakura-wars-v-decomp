@@ -403,8 +403,10 @@ if(mode && !M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return 0;
 return M2C_FIELD(lbl_8056FFBC,s32 *,0x10)==0;
 }
 
-void fn_8014A8C8(void *arg0) {
- s32 fn_8019F8C0(void *);
+#pragma global_optimizer off
+#pragma cplusplus on
+extern "C" s32 fn_8019F8C0(void *);
+extern "C" void fn_8014A8C8(void *arg0) {
  extern void *lbl_8056FF68;
  extern s32 lbl_80401940[];
  s32 index;
@@ -414,9 +416,7 @@ void fn_8014A8C8(void *arg0) {
  if(M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return;
  index=lbl_80401940[0];
  obj=M2C_FIELD(arg0,void ***,0x60)[lbl_80401940[0]];
-#pragma cplusplus on
  if(((Actor801499A8 *)M2C_FIELD(arg0,void **,0x194))->test(1)) {
-#pragma cplusplus reset
  if(!(M2C_FIELD(arg0,u32 *,4)&2) || !(M2C_FIELD(obj,u32 *,0xF0)&0x8000)) {
  M2C_FIELD(arg0,s32 *,0x4C)=1;
  M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)|2)&~4;
@@ -429,6 +429,8 @@ void fn_8014A8C8(void *arg0) {
  if(!(M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[lbl_80401940[10]],u32 *,0xF0)&0x8000)) M2C_FIELD(M2C_FIELD(arg0,void ***,0x58)[1],u32 *,0xA4)|=1;
  if(!(M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[lbl_80401940[20]],u32 *,0xF0)&0x8000)) M2C_FIELD(M2C_FIELD(arg0,void ***,0x58)[2],u32 *,0xA4)|=1;
 }
+#pragma cplusplus reset
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" s32 fn_8014AF38(void *, s32);
