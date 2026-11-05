@@ -959,6 +959,8 @@ s32 fn_803194E0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC);
 }
 
+#pragma push
+#pragma inline_depth(4)
 s32 fn_803193D0(void *arg0) {
     if (!fn_803194D0(arg0)) {
         return 0;
@@ -968,7 +970,7 @@ s32 fn_803193D0(void *arg0) {
     }
     return fn_803193D0((void *) fn_803194E0(arg0));
 }
-
+#pragma pop
 s32 fn_803194F0(void *arg0) {
     return fn_803193D0(M2C_FIELD(arg0, void **, 0x2C));
 }
