@@ -9860,9 +9860,9 @@ void fn_8026F5E8(s32 arg0) {
 
 s32 fn_8026F5F4(void *arg0) {
 void fn_8023208C(void *,s32);
-void *handle;
-u8 *data;
 void *state;
+u8 *data;
+void *handle;
 u8 *entry;
 data=M2C_FIELD(arg0,u8**,0x2670);
 state=M2C_FIELD(arg0,void**,0x20AC);
