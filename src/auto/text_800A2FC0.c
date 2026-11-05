@@ -18385,6 +18385,46 @@ extern "C" void fn_800DE5B0(void *arg0) {
     }
 }
 
+extern "C" void fn_800DE9AC(void *arg0) {
+    void *list;
+    void *e;
+    s32 i;
+    s32 id;
+
+    list = M2C_FIELD(arg0, void **, 0x60);
+    if (__rlwnm(1, __cntlzw(M2C_FIELD(list, u32 *, 0x34)), 31, 31)) id = -1;
+    else id = M2C_FIELD(fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C)), s32 *, 0x14);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), id + 1, 0, 7);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x1F, 0, 2);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x20, 0, 2);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x21, 0, 2);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x22, 0, 2);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x23, 0, 2);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x24, 0, 2);
+    for (i = 0; i < 5; i++) {
+        list = M2C_FIELD(arg0, void **, 0x60);
+        if (M2C_FIELD(list, s32 *, 0x34) <= 0) e = NULL;
+        else e = fn_800D861C(list, i);
+        if (M2C_FIELD(e, s32 *, 0x18) != 0) {
+            list = M2C_FIELD(arg0, void **, 0x60);
+            if (__rlwnm(1, __cntlzw(M2C_FIELD(list, u32 *, 0x34)), 31, 31)) id = -1;
+            else id = M2C_FIELD(fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C)), s32 *, 0x14);
+            if (i == id) fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), i + 0xB, 0, 7);
+            else fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), i + 0xB, 0, 9);
+        } else {
+            fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), i + 0xB, 0, 0xB);
+        }
+    }
+    list = M2C_FIELD(arg0, void **, 0x60);
+    if (__rlwnm(1, __cntlzw(M2C_FIELD(list, u32 *, 0x34)), 31, 31)) id = -1;
+    else id = M2C_FIELD(fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C)), s32 *, 0x14);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x15, 0, id + 0x15);
+    M2C_FIELD(arg0, VEntry **, 0x58)->v02(0x15);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x28, 0, 2);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), 0x29, 0, 2);
+    M2C_FIELD(arg0, VEntry **, 0x58)->v02(0x29);
+}
+
 #pragma global_optimizer off
 extern "C" void fn_800DEBEC(void *arg0) {
  s32 i, id;
