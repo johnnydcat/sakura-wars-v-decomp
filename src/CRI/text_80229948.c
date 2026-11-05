@@ -4587,15 +4587,15 @@ void fn_80241DB8(void *arg0) {
  void fn_8024992C(void *,s32,void *);
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
- u8 *message;
+ register u8 *message;
  fn_80244C90();
  if(!arg0) {
- message=(u8 *)((u32)lbl_803CDBF8+0xc);
+ message=lbl_803CDBF8+0xc;
  fn_80249918(sp8,64,lbl_803CDBF8+0x27);
  fn_8024992C(sp8,64,message);
  fn_80244D04(sp8);
  } else if(!M2C_FIELD(arg0,s32 *,4)) {
- message=(u8 *)((u32)lbl_803CDBF8+0x33);
+ message=lbl_803CDBF8+0x33;
  fn_80249918(sp48,64,lbl_803CDBF8+0x53);
  fn_8024992C(sp48,64,message);
  fn_80244D04(sp48);
@@ -4735,6 +4735,7 @@ s32 fn_80242770(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma dont_inline on
+#pragma global_optimizer off
 s32 fn_802429D0(void *arg0) {
     M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
     void fn_80244D04(void *);
