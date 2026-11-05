@@ -14528,6 +14528,49 @@ void fn_8012BA7C(void *arg0, s32 arg1) {
         break;
     }
 }
+
+s32 fn_8012BADC(void *arg0) {
+    s32 fn_801C1BB8();
+    extern M2C_UNK lbl_8056FF88;
+    extern s32 lbl_8056FFBC;
+    void *p;
+    void *q;
+
+    if (M2C_FIELD(arg0, s32 *, 0x4CC) != 0) {
+        return 0;
+    }
+    if ((void *) lbl_8056FF88 != NULL) {
+        q = M2C_FIELD((void *) lbl_8056FF88, void **, 0x80);
+    } else {
+        q = NULL;
+    }
+    if (M2C_FIELD(q, u32 *, 0x4C) & 2) {
+        return 0;
+    }
+    if (M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0x44) != 0) {
+        return 0;
+    }
+    p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x68);
+    if (p != NULL) {
+        switch (M2C_FIELD(p, s32 *, 0x94)) {
+        case 0x1B58:
+            if ((u32) (fn_801C1BB8(p) - 0xA) <= 1U) {
+                return 0;
+            }
+            break;
+        case 0x1B66:
+            if (M2C_FIELD(p, s32 *, 0x3F8) == 0x1A) {
+                return 0;
+            }
+            if (fn_801C1BB8(p) == 0xA) {
+                return 0;
+            }
+            break;
+        }
+    }
+    return 1;
+}
+
 #pragma pop
 
 #pragma dont_inline on
@@ -14926,6 +14969,23 @@ s32 fn_8012C95C(s32 arg0, s32 *arg1) {
         break;
     }
     return 4;
+}
+
+M2C_UNK fn_8012C9E8(s32 arg0) {
+    fn_801B2C3C(arg0, 6, 6);
+    fn_801B2C3C(arg0, 7, 7);
+    fn_801B2C3C(arg0, 8, 8);
+    fn_801B2C3C(arg0, 9, 9);
+    fn_801B2C3C(arg0, 0x10, 0x10);
+    fn_801B2C3C(arg0, 2, 0x43);
+    M2C_FIELD(arg0, s32 *, 0x54) |= 0x10000;
+    if (fn_801BFF68(arg0, 1) != 0) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(s32), 0xC8)(arg0);
+    }
+    M2C_FIELD(arg0, s32 *, 0x48) = 1;
+    M2C_FIELD(arg0, s32 *, 0x54) |= 0x2000 | 0x80000;
+    M2C_FIELD(arg0, s32 *, 0x4CC) = 1;
+    M2C_FIELD(arg0, s32 *, 0x4D0) = 1;
 }
 
 M2C_UNK fn_8012CAC0(s32 arg0) {
@@ -17034,9 +17094,9 @@ void fn_80135324(s32 arg0, s32 arg1) {
     fn_80135234((void *)(arg0 - 0x34), arg1);
 }
 
-void fn_8013532C(s32 arg0) {
-    M2C_UNK fn_80134BDC(s32);
-    fn_80134BDC(arg0 - 0x34);
+void fn_8013532C(s32 arg0, s32 arg1) {
+    void fn_80134BDC(void *, s32);
+    fn_80134BDC((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_80135334(s32 arg0, s32 arg1) {
