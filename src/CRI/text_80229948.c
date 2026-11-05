@@ -12489,7 +12489,6 @@ void fn_8026E270(s32 *arg0) {
 #pragma push
 #pragma dont_inline on
 s32 fn_8026E2C4(void) {
-    M2C_UNK fn_8022CDB0();
     void fn_80286564(void *, s32, u32);
     extern s32 lbl_80476180[];
 
