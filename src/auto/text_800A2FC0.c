@@ -1552,7 +1552,6 @@ s32 fn_800A84D0(s32 *arg0, s32 arg1, s32 arg2) {
 
 #pragma global_optimizer off
 s32 fn_800A8570(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
- #pragma global_optimizer off
 M2C_UNK fn_8021C474(void *,s32,s32);
 extern void *lbl_8056FE40;
 void *p;
@@ -1581,7 +1580,6 @@ M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)&0x7fffffff)|0x40000000;
 }
 } else fn_800A809C(lbl_8056FE40,arg0);
 return 1;
-#pragma global_optimizer reset
 }
 #pragma global_optimizer reset
 
@@ -13297,7 +13295,6 @@ extern "C" void *fn_800E2F84(void *arg0, s32 arg1) {
     DelObj10 *p;
     VTask *q;
     s32 i;
-    s32 offset;
 
     if (arg0) {
         p = M2C_FIELD(arg0, DelObj10 **, 0x98);
@@ -13311,11 +13308,11 @@ extern "C" void *fn_800E2F84(void *arg0, s32 arg1) {
             q->v11();
             M2C_FIELD(arg0, void **, 0x94) = 0;
         }
-        for (i = 0, offset = 0; i < 3; i++, offset += 4) {
-            q = M2C_FIELD((u8 *) arg0 + offset, VTask **, 0xAC);
+        for (i = 0; i < 3; i++) {
+            q = M2C_FIELD(arg0, VTask **, 0xAC + i * 4);
             if (q) {
                 q->v11();
-                M2C_FIELD((u8 *) arg0 + offset, void **, 0xAC) = 0;
+                M2C_FIELD(arg0, void **, 0xAC + i * 4) = 0;
             }
         }
         if (M2C_FIELD(arg0, s32 *, 0xa4)) {
