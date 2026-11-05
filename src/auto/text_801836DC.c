@@ -10924,7 +10924,7 @@ s32 fn_801C128C(void *arg0) {
 void fn_801C12AC(void *arg0) {
     extern s32 lbl_8056FF68;
     M2C_UNK fn_801A23DC();
-    M2C_UNK fn_801A24E0();
+
     s32 fn_801CC084(s32);
     s32 fn_801CC724(s32);
     s32 id = M2C_FIELD(arg0, s32 *, 0x94);
