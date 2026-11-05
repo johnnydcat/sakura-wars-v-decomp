@@ -419,7 +419,7 @@ void fn_80089590(void *arg0) {
         buf[0] = 0x011A1000;
         buf[1] = M2C_FIELD(arg0, s32 *, 0x10);
         for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x10); i++) {
-            buf[i + 2] = VariantInt(&((Variant *)((u8 *)arg0 + 0x14))[i]);
+            buf[i + 2] = VariantInt((Variant *)((u8 *)arg0 + i * 0x14 + 0x14));
         }
         fn_800942B4(param, buf);
         fn_80093BC4(buf, -1);
