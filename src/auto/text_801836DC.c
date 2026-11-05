@@ -83,6 +83,7 @@ static inline void SetReqBounds(void *dest, ReqA a, f32 radius) {
     fn_8006063C((u8 *)dest + 0x4C, dest);
 }
 
+#pragma pop
 static inline s32 postReq(ReqA a, ReqB b) {
     s32 fn_800629C8(void *, void *, s32);
     Req req;
@@ -12290,6 +12291,18 @@ void fn_801C2F74(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0xCDC) = 0;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0xB4C) = 0;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0xCE4) = 0;
+    }
+}
+
+M2C_UNK fn_801C3858(void *arg0) {
+    s32 count;
+    s32 i;
+    void *p;
+
+    count = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x1C0);
+    for (i = 0; i < count; i++) {
+        p = M2C_FIELD((u8 *) M2C_FIELD(arg0, void **, 0x48) + i * 4, void **, 0x34);
+        M2C_FIELD(p, u32 *, 0xB0) &= 0xFFFFFFFE;
     }
 }
 
