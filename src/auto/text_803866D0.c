@@ -3622,19 +3622,21 @@ void fn_80398738(s32 arg0, u8 *arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, 
 #pragma use_lmw_stmw on
 void fn_803987C8(s32 arg0, u8 *arg1, s32 arg2, u32 arg3, void (*arg4)(s32, s32, u8)) {
     extern const u16 lbl_803DB6B0[];
+    s32 odd;
+    u32 limit;
+    s32 row;
     u32 y;
     u32 x;
-    s32 row;
     s32 base;
     u32 hi;
     u32 lo;
     s32 off;
-    s32 odd;
 
+    limit = arg2 * 2;
     for (y = 0, odd = 0; y < arg3; odd++, y += 2) {
         base = arg2 * ((y & ~3) + (odd & 1));
         row = y & 4;
-        for (x = 0; x < (u32)(arg2 * 2); x++, arg1++) {
+        for (x = 0; x < limit; x++, arg1++) {
             hi = x >> 5;
             lo = x & 0x1F;
             if (row == 0) {
