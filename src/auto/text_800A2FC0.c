@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_80571FDC, lbl_80571FE4, lbl_80571FF0, lbl_80571FF4;
 void *fn_800DF8F8(void *, s32);
 static inline void releaseRef(void **slot) {
     void fn_8037D0E8(void *, s32);
