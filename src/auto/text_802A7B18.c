@@ -22,6 +22,11 @@ static inline void SoundRampInit(SoundRamp *r, f32 initial, f32 target) {
  r->start=SoundRampValue(r); r->end=target; r->duration=1; r->elapsed=0;
 }
 
+static inline void SoundRampPairInit(SoundRamp *r, f32 initial, f32 target) {
+ s32 j;
+ for(j=0;j<2;j++) SoundRampInit(&r[j],initial,target);
+}
+
 static inline s32 GetPriority(void *obj) {
     s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
