@@ -48,6 +48,7 @@ struct VNode : VNodeBase {
     virtual void slot2();
     virtual void destroy();
 };
+static inline void NotifyNode(void *node) { ((VNode *)node)->slot2(); }
 extern "C" {
 void *fn_802939F0(void);
 void fn_80294060(void *, void *, void *);
@@ -135,6 +136,52 @@ void *fn_802A7BE0(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK OSInitThreadQueue(void *);
+    M2C_UNK __register_global_object(void *, void *, void *);
+    M2C_UNK fn_80350F10(void *, void *, s32);
+    M2C_UNK fn_80351990(void *);
+    void *fn_802A7BE0(void *, s32);
+    extern u8 lbl_804A2160[];
+    extern u8 lbl_804A2170[];
+    extern s8 lbl_805701B8;
+    s32 fn_802A7E90(void *);
+    s32 fn_80353A10(void *, void *, void *, s32, s32, s32, s32);
+    void fn_803540A0(void *);
+    s32 result;
+    u8 *self;
+    void *list2;
+    void *list1;
+
+    if (M2C_FIELD(arg0, u8 *, 0x394)) return 1;
+    M2C_FIELD(arg0, u8 *, 0x394) = 1;
+    M2C_FIELD(arg0, s32 *, 0x350) = arg2;
+    if (lbl_805701B8 == 0) {
+        self = lbl_804A2170;
+        M2C_FIELD(self, s32 *, 0x350) = 0;
+        M2C_FIELD(self, s32 *, 0x36C) = 0;
+        M2C_FIELD(self, s32 *, 0x370) = 0;
+        M2C_FIELD(self, s32 *, 0x378) = 0;
+        list1 = self + 0x37C;
+        M2C_FIELD(self, void **, 0x37C) = list1;
+        M2C_FIELD(self, void **, 0x380) = list1;
+        M2C_FIELD(self, s32 *, 0x384) = 0;
+        list2 = self + 0x388;
+        M2C_FIELD(self, void **, 0x388) = list2;
+        M2C_FIELD(self, void **, 0x38C) = list2;
+        M2C_FIELD(self, s8 *, 0x394) = 0;
+        M2C_FIELD(self, s8 *, 0x395) = 0;
+        fn_80350F10(self + 0x320, self + 0x340, 4);
+        OSInitThreadQueue(self + 0x318);
+        fn_80351990(self + 0x354);
+        __register_global_object(self, fn_802A7BE0, lbl_804A2160);
+        lbl_805701B8 = 1;
+    }
+    result = fn_80353A10(arg0, fn_802A7E90, lbl_804A2170, arg2 + arg3, arg3, arg1, 0);
+    if (result) fn_803540A0(arg0);
+    return result != 0;
 }
 
 #pragma cplusplus on
@@ -592,17 +639,21 @@ void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
     void fn_802ADB00(s32, s32, s32, s32);
     void fn_802ADB80(s32, s32, s32, s32);
     void fn_802ADC00(s32, s32);
-    s32 state = OSDisableInterrupts();
-    char *base = (char *)arg0;
-    char *entry = base + 0xB58;
+    s32 state;
+    s32 *slot;
+    char *entry;
+    char *base;
     s32 i;
-    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x80C); i++, entry += 0x38, base += 0x38) {
-        if (*entry) {
-            s32 voice = M2C_FIELD(entry, s32 *, 4);
+    s32 voice;
+    s32 ch;
+    state = OSDisableInterrupts();
+    base = (char *)arg0;
+    entry = base + 0xB58;
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x80C); entry += 0x38, base += 0x38, i++) {
+        if (*(u8 *)entry) {
+            voice = M2C_FIELD(entry, s32 *, 4);
             if (voice) {
-                s32 ch;
                 for (ch = 0; ch < M2C_FIELD(entry, s32 *, 0xC); ch++) {
-                    s32 *slot;
                     if (ch >= 2) slot = NULL;
                     else slot = GetBankSlot(arg0, *(u8 *)(base + ch + 0xB68));
                     fn_802ADB00(voice, ch, *slot, arg1);
