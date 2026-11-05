@@ -6310,7 +6310,7 @@ arg1[j-i]=arg2[j];
 arg1[j-i]=0;
 n=strlen(arg0)+1;
 p=(u8*)arg0;
-while(n--) {
+for(j=0;(u32)j<n;j++) {
 if((u8)(*p-'a')<=25) *p-=32;
 p++;
 }
@@ -13943,8 +13943,9 @@ s32 fn_80256B2C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  } else {extra=word>>remain;bits+=width;word<<=width;}
  {s32 adjusted; s32 delta; value<<=width;delta=(arg1[3]-1)-extra;adjusted=value+delta;if(value>0) adjusted=value-delta;value=adjusted;}
  }
- value=(s32)((value+*arg3)<<shift)>>shift;
- *arg2=value;*arg3=value;
+ value+=*arg3;
+ shift=(s32)(value<<shift)>>shift;
+ *arg2=shift;*arg3=shift;
  }
  if(arg1[0]) *arg2*=2;
  }
