@@ -1301,26 +1301,31 @@ void fn_8029C140(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, f32 *, 0xC) = var_f0;
 }
 
+#pragma cplusplus off
+#pragma opt_common_subs off
 s32 fn_8029C1E0(void *arg0,void *arg1) {
- M2C_UNK fn_802B1930(s32,s32*,void*);
- void fn_80299BE0(void*,void*);
- s32 pos,priority,best,p;
- u8 *node,*obj,*candidate;
+ s32 pos;
+ s32 sum;
+ u8 *node;
+ s32 priority,best,p;
+ u8 *obj,*candidate;
  fn_803519D0(fn_802A7B20()+0x354);
- priority=GetPriority(arg1);
+ sum=M2C_FIELD(arg1,u8*,0x98)+M2C_FIELD(arg1,s32*,0x50);
+ priority=sum>127?127:(sum<0?0:sum);
  if(M2C_FIELD(arg0,s32*,0xC)==0) {
   fn_80351AB0(fn_802A7B20()+0x354);return 0;
  }
  while(M2C_FIELD(arg0,s32*,0)>=M2C_FIELD(arg0,s32*,0xC)) {
-  best=0x80;obj=NULL;
+  best=0x80;obj=0;
   for(node=M2C_FIELD(arg0,u8**,4);node!=(u8*)arg0+4;node=*(u8**)node) {
    candidate=node-0x108;
-   p=GetPriority(candidate);
+   sum=M2C_FIELD(node,u8*,-0x70)+M2C_FIELD(node,s32*,-0xB8);
+   p=sum>127?127:(sum<0?0:sum);
    if(best>p) {obj=candidate;best=p;}
   }
   if(!obj) {fn_80351AB0(fn_802A7B20()+0x354);return 0;}
   if(priority<GetPriority(obj)) {fn_80351AB0(fn_802A7B20()+0x354);return 0;}
-  ((void (*)(void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x10))(obj);
+  UpdatePriorityObj(obj);
  }
  pos=(s32)arg0+4;
  fn_802B1930((s32)arg0,&pos,(u8*)arg1+0x108);
@@ -1328,7 +1333,8 @@ s32 fn_8029C1E0(void *arg0,void *arg1) {
  fn_80351AB0(fn_802A7B20()+0x354);
  return 1;
 }
-
+#pragma cplusplus reset
+#pragma opt_common_subs reset
 void fn_8029C390(s32 arg0, s32 arg1) {
     M2C_UNK fn_802B1960(s32, s32);
     M2C_UNK fn_80299BF0(s32, s32);
@@ -2564,6 +2570,7 @@ void fn_8029FE20(void *arg0, s32 arg1, void *arg2) {
 
 #pragma dont_inline off
 
+#pragma cplusplus off
 s32 fn_802A0080(s32 arg0, s32 arg1) {
     if (arg1 > 0xF) {
         return 0;
