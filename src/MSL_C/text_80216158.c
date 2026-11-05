@@ -30,7 +30,8 @@ typedef struct decimal {
     } sig;
 } decimal;
 static inline int __must_round(const decimal *d, int digits) {
-    u8 const *i = d->sig.text + digits;
+    u8 const *b = d->sig.text;
+    u8 const *i = b + digits;
     if (*i > 5) return 1;
     if (*i < 5) return -1;
     {
