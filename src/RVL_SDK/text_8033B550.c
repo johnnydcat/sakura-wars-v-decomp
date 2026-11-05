@@ -42,7 +42,7 @@ u32 SCCheckStatus(void) {
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
 static inline u64 PlayTimeTicks(u64 seconds, u64 grace, u64 frequency) {
-    return (seconds + grace) * frequency;
+    return frequency * (seconds + grace);
 }
 typedef struct OSPanicMessages {
  char location[0x18];
@@ -1694,9 +1694,11 @@ M2C_UNK fn_80341990(u32 *arg0) {
  M2C_UNK fn_803519D0(void *); M2C_UNK fn_80351AB0(void *);
  void fn_803428A0(void *,s32);
  extern u8 lbl_804E9860[],lbl_804E9850[];
- void *list;
+ void *a;
  void *found;
- void *a,*b,*c;
+ void *c;
+ void *list;
+ void *b;
  s32 fn_80342910(void *,s32);
  fn_803519D0(lbl_804E9860);
  a=NULL;
