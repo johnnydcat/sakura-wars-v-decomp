@@ -9555,6 +9555,8 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 #pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma opt_common_subs off
 M2C_UNK fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const u8 lbl_803CE0E0[440];
     struct HookSlot *slot;
@@ -9566,7 +9568,7 @@ M2C_UNK fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     } else if ((u32)arg0 > 7) {
         HookReportSlot(state, lbl_803CE0E0 + 0x10B);
     } else {
-        slot = state->slots[arg0] + arg1;
+        slot = &state->slots[arg0][arg1];
         if (slot->fn != 0) HookReportSlot(state, lbl_803CE0E0 + 0x131);
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
@@ -9574,6 +9576,8 @@ M2C_UNK fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         else slot->unk8 = (s32)(lbl_803CE0E0 + 0x6D);
     }
 }
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
 #pragma push
@@ -12531,7 +12535,7 @@ M2C_UNK fn_802515B4(void *arg0) {
     void fn_802546A4(s32);
     M2C_UNK fn_802529CC(void *);
     s32 fn_8027C940(s32);
-    M2C_UNK fn_80254F70(s32);
+    void fn_80254F70(s32);
     void fn_80255404(void *);
     s32 fn_80255560(void *);
     void *p;
@@ -13978,7 +13982,7 @@ M2C_FIELD(*obj,void (**)(void *),0x14)(obj);
 }
 }
 
-M2C_UNK fn_80254F70(s32 arg0) {
+void fn_80254F70(s32 arg0) {
  extern void *lbl_80471D98[];
  void **entry; void *handle; void *resource; void *table; s32 valid;
  entry=&lbl_80471D98[M2C_FIELD(arg0,s32*,4)*2];
@@ -14029,7 +14033,7 @@ void fn_80255130(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void fn_802551AC(s32 arg0) {
     void fn_80252AF8();
-    M2C_UNK fn_80254F70(s32);
+    void fn_80254F70(s32);
     fn_80252AF8();
     fn_80254F70(arg0 + 0x600);
 }
@@ -18149,8 +18153,8 @@ s32 fn_80273D0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80274310(void *, s32, s32, s32, s64);
     void *obj;
+    BOOL var;
     s32 ev;
-    s32 var;
 
     if (fn_8027E748((s32) arg0, 6) == 0) {
         return 1;
@@ -18169,7 +18173,7 @@ s32 fn_80273D0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
         } else {
             var = arg1 == M2C_FIELD(obj, s32 *, 0x30);
         }
-        if (var != 0) {
+        if (var) {
             M2C_FIELD(obj, s32 *, 0x38) = ev;
         }
     }
