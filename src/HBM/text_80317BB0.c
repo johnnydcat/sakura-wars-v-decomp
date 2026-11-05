@@ -1,5 +1,6 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern const f32 lbl_803D80A8[];
 static inline void *GetHBMController(s32 channel) {
  extern void *lbl_804E7338[];
  return lbl_804E7338[channel];
@@ -1804,10 +1805,12 @@ ptr=arg0->unk3C;
 if(ptr) mode=0;
 else {mode=2; if(arg0->unk10) mode=1;}
 switch(mode) {
-case 0:
+case 0: {
+void *current=arg0->unk3C;
 lbl_804E73B8[0]=(s32)ptr;
-*(void**)lbl_80422F5C=arg0->unk3C;
+*(void**)lbl_80422F5C=current;
 break;
+}
 case 1:
 lbl_804E73B8[0]=*(s32*)lbl_80422F5C;
 break;
