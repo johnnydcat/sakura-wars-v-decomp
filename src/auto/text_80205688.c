@@ -1,6 +1,12 @@
 /* Functions from 0x80205688 to 0x80209288, found by decomp-toolkit. */
 #include "common.h"
 
+typedef union {
+    u64 v;
+    struct { s32 hi; s32 lo; } i;
+} Word;
+typedef struct { s32 hi; s32 lo; } Pair;
+
 void *fn_80205688(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_802057B0();
