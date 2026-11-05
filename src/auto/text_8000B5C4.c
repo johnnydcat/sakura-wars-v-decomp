@@ -16606,7 +16606,7 @@ fn_8005BD54(arg0);
 raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32 *,0x1c);
 if((((raw >> 24) | ((raw >> 8) & 0xff00)) | ((raw << 24) | ((raw << 8) & 0xff0000)))!=0) {
 t=fn_80022DB8(arg0,(((raw >> 24) | ((raw >> 8) & 0xff00)) | ((raw << 24) | ((raw << 8) & 0xff0000))));
-fn_803A12B0(&sp8,(char *)arg0+0x50,(t*t)*lbl_80571618);
+fn_803A12B0(&sp8,(char *)arg0+0x50,lbl_80571618*t*t);
 sp18=sp8;
 M2C_FIELD(arg0,f32 *,0x30)=sp18.x;
 M2C_FIELD(arg0,f32 *,0x34)=sp18.y;
@@ -20363,6 +20363,32 @@ void *fn_8006B620(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
+#pragma push
+#pragma dont_inline on
+void fn_8006B8CC(void *arg0) {
+ void fn_80063F18(void *,void *,...);
+ s32 fn_80095D1C(s32);
+ void *fn_8007F8AC(s32,s32);
+ extern u8 lbl_803E773C[];
+ extern u8 lbl_8056EDA4[6];
+ extern u8 lbl_8056EDAC[4];
+ s32 id;
+ void *obj;
+ void *p;
+ id=fn_80095D1C(0x105);
+ if(id && fn_80064378(arg0)) {
+ fn_80063F04(arg0);
+ obj=fn_8007F8AC(id,M2C_FIELD(arg0,s32*,0xF4));
+ if(obj) {
+ if(M2C_FIELD(obj,u32*,0x9C)==1) fn_80063F18(arg0,lbl_803E773C,M2C_FIELD(obj,s32*,0x94),M2C_FIELD(obj,s32*,0x98));
+ else fn_80063F18(arg0,lbl_8056EDA4,M2C_FIELD(obj,s32*,0x94));
+ } else fn_80063F18(arg0,lbl_8056EDAC);
+ p=M2C_FIELD(arg0,void**,0x38);
+ M2C_FIELD(p,s32*,0x1C)+=M2C_FIELD(p,s32*,0xC);
+ }
+}
+#pragma pop
+
 void *fn_8006B9A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80063CA8(void *, s32, s32, s32, char *);
     extern u8 lbl_803E79F8[];
@@ -20378,7 +20404,7 @@ void *fn_8006B9A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma opt_strength_reduction off
 void fn_8006BC0C(void *arg0) {
  void fn_800643FC(void *,s32);
  s32 temp_r0;
@@ -20397,7 +20423,7 @@ void fn_8006BC0C(void *arg0) {
  }
  if(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x38),void **,0x28),s32 *,0x54)&0x100010) fn_800643FC(arg0,1);
 }
-#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void *fn_8006BDC4(void *arg0,s32 arg1) {
