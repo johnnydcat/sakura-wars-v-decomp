@@ -9758,7 +9758,7 @@ s32 fn_8010A2C8(void *arg0, s32 arg1) {
 
 s32 fn_8010A2FC(void *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
-    s32 fn_80108C0C(s32, void *, s32);
+    s32 fn_80108C0C();
     s32 temp_r3;
     void *var_r4;
 
