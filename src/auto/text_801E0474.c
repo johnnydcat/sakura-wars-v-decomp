@@ -579,13 +579,13 @@ extern const f32 lbl_80573F0C;
 void fn_801E2B7C(void *);
 void *p;
 if(M2C_FIELD(arg0,s32*,0x78)==1){M2C_FIELD(arg0,s32*,0x9C)=-1;fn_801E2B7C(arg0);}
-fn_800B15F8(M2C_FIELD(arg0,void**,0x38),(u8*)arg0+0x50);
+fn_800B15F8(M2C_FIELD(arg0,void**,0x38),(void*)((s32)arg0+0x50));
 p=M2C_FIELD(arg0,void**,0x38);
 M2C_FIELD(p,f32*,48)=M2C_FIELD(arg0,f32*,80);
 M2C_FIELD(p,f32*,52)=M2C_FIELD(arg0,f32*,84);
 M2C_FIELD(p,f32*,56)=M2C_FIELD(arg0,f32*,88);
 M2C_FIELD(p,f32*,60)=M2C_FIELD(arg0,f32*,92);
-fn_800B167C(M2C_FIELD(arg0,void**,0x38),(u8*)arg0+0x60);
+fn_800B167C(M2C_FIELD(arg0,void**,0x38),(void*)((s32)arg0+0x60));
 p=M2C_FIELD(arg0,void**,0x38);
 M2C_FIELD(p,f32*,112)=M2C_FIELD(arg0,f32*,96);
 M2C_FIELD(p,f32*,116)=M2C_FIELD(arg0,f32*,100);
