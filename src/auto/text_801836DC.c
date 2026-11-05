@@ -3734,6 +3734,8 @@ void fn_801989B0(void *arg0) {
     extern void *lbl_8056FFBC;
     s32 state;
     s32 x;
+    s32 sign;
+    void *flags;
     void *obj;
     fn_803ABC60();
     if (!(M2C_FIELD(arg0,u32*,4)&0x40000000) && !(M2C_FIELD(arg0,u32*,0x48)&3)) {
@@ -3742,14 +3744,16 @@ void fn_801989B0(void *arg0) {
             obj=M2C_FIELD(arg0,void**,0x4C);
             x=M2C_FIELD(obj,s32*,0xEC);
             if (x!=0 || M2C_FIELD(obj,s32*,0xF4)!=0) {
-                if ((((x >> 31) ^ x) - (x >> 31))<0) M2C_FIELD(obj,s32*,0xEC)=0;
+                sign=x>>31;
+                if (((sign ^ x) - sign)<0) M2C_FIELD(obj,s32*,0xEC)=0;
                 else M2C_FIELD(obj,s32*,0xEC)/=2;
                 x=M2C_FIELD(obj,s32*,0xF4);
-                if ((((x >> 31) ^ x) - (x >> 31))<0) M2C_FIELD(obj,s32*,0xF4)=0;
+                sign=x>>31;
+                if (((sign ^ x) - sign)<0) M2C_FIELD(obj,s32*,0xF4)=0;
                 else M2C_FIELD(obj,s32*,0xF4)=x/2;
-                obj=M2C_FIELD(arg0,void**,0x4C);
-                M2C_FIELD(obj,u32*,0xA4)|=0x02000000;
-                M2C_FIELD(obj,u32*,0xB0)|=0x40;
+                flags=M2C_FIELD(arg0,void**,0x4C);
+                M2C_FIELD(flags,u32*,0xA4)|=0x02000000;
+                M2C_FIELD(flags,u32*,0xB0)|=0x40;
             }
         }
         if (M2C_FIELD(lbl_8056FFBC,s32*,0x90)==0) fn_801BFC14(M2C_FIELD(arg0,s32*,0x4C));
@@ -9063,9 +9067,9 @@ void fn_801AF714(s32 arg0, s32 arg1) {
     fn_801AF680((char *) arg0 - 0x34, arg1);
 }
 
-void fn_801AF71C(s32 arg0) {
-    M2C_UNK fn_801AF258(s32);
-    fn_801AF258(arg0 - 0x34);
+void fn_801AF71C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801AF258(s32, s32);
+    fn_801AF258(arg0 - 0x34, arg1);
 }
 
 void *fn_801AF86C(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
@@ -12458,6 +12462,43 @@ M2C_FIELD(entry,u32 *,0xC)=arg2;
 M2C_FIELD(arg0,u32 *,0x280)++;
 return 1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_801C7B98(void *arg0,s16 arg1,s16 arg2,s32 arg3) {
+M2C_UNK fn_8037EDD0(s32,s32,s32);
+u32 count;
+u8 *dest;
+u8 *entry;
+u32 i;
+u8 *scan;
+count=M2C_FIELD(arg0,u32*,0x280);
+if(count>=30) return 0;
+scan=(u8*)arg0+0xA0;
+for(i=0;i<count;i++,scan+=16) {
+if(M2C_FIELD(scan,s32*,12)==3 && M2C_FIELD(scan,s16*,8)==arg1 && M2C_FIELD(scan,s16*,10)==arg2) return 1;
+}
+entry=(u8*)arg0+0xA0;
+for(i=0;i<count;i++,entry+=16) {
+if(M2C_FIELD(entry,s32*,12)==3 && arg3>M2C_FIELD(entry,s32*,4)) {
+dest=(u8*)arg0+count*16+0xA0;
+while(count>i) {
+fn_8037EDD0((s32)dest,(s32)arg0+(count-1)*16+0xA0,16);
+dest-=16;
+count--;
+}
+break;
+}
+}
+M2C_FIELD(entry,s32*,0)=0;
+M2C_FIELD(entry,s16*,8)=arg1;
+M2C_FIELD(entry,s16*,10)=arg2;
+M2C_FIELD(entry,s32*,4)=arg3;
+M2C_FIELD(entry,s32*,12)=3;
+M2C_FIELD(arg0,u32*,0x280)++;
+return 1;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
