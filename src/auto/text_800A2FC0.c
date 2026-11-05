@@ -11896,8 +11896,6 @@ lbl_8044AE10[6]=lbl_803F30E0;
 return arg0;
 }
 
-#pragma cplusplus reset
-
 void fn_800E1CC0(void *arg0) {
     extern const f32 lbl_805721C0;
     extern const f32 lbl_805721C4;
