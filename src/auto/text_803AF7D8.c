@@ -286,6 +286,44 @@ s32 fn_803AFB88(void *arg0) {
     return 1;
 }
 
+s32 fn_803AFC18(void *arg0) {
+void *fn_8000D760(s32); void *fn_803750B8(void *,s32,s32,s32); void *fn_80375144(void *,s32,s32);
+M2C_UNK fn_80379EB8(const char *,...); s32 fn_8037BDA4(void *,s32,s32,s32); void fn_803AFD60(void *);
+extern const u8 lbl_803DBE38[];
+u32 flags; s32 mode; void *p;
+flags=M2C_FIELD(arg0,u32 *,4);
+if(flags&0x40000000) return 0;
+if(!(flags&0x20000000)) return 0;
+if(flags&0x80000000) return 1;
+if(flags&0x08000000) return 1;
+mode=M2C_FIELD(arg0,s32 *,0x14);
+switch(mode) {
+case 0:
+p=fn_8000D760(0x9C);
+if(p) p=fn_803750B8(p,M2C_FIELD(arg0,s32 *,0x18),M2C_FIELD(arg0,s32 *,0x1C),0);
+M2C_FIELD(arg0,void **,0x28)=p;
+if(!p) goto fail;
+break;
+case 1:
+p=fn_8000D760(0x9C);
+if(p) p=fn_80375144(p,M2C_FIELD(arg0,s32 *,0x20),M2C_FIELD(arg0,s32 *,0x24));
+M2C_FIELD(arg0,void **,0x28)=p;
+if(!p) goto fail;
+break;
+case 2:
+fn_803AFD60(arg0); return 1;
+default:
+fn_80379EB8((const char *)lbl_803DBE38+1,mode); goto fail;
+}
+if(fn_8037BDA4(p,M2C_FIELD(arg0,s32 *,0x2C),0,M2C_FIELD(arg0,s32 *,0x30))) {
+M2C_FIELD(arg0,u32 *,4)|=0x80000000;
+return 1;
+}
+fail:
+M2C_FIELD(arg0,u32 *,4)|=0x40000000;
+return 0;
+}
+
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80251818(s32, s32, void *);
 #pragma cplusplus on
