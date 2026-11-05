@@ -23713,10 +23713,10 @@ void *fn_8012EAAC(void *arg0, void *arg1, s32 arg2) {
         }
     }
     fn_8000ECA8((void *) (lbl_803BF1D8 + 0x4A));
-    #pragma dont_inline off
-    #pragma global_optimizer reset
     return arg0;
 }
+#pragma dont_inline off
+#pragma global_optimizer reset
 
 #pragma push
 #pragma auto_inline off
