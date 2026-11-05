@@ -110,3 +110,84 @@ void fn_801DF114(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+void fn_801DF164(void *arg0) {
+    extern u8 lbl_803C5820[];
+    s32 fn_80092B6C(s32, s32);
+    void fn_8009429C(void *, s32 *);
+    M2C_UNK fn_800943B0(s32, s32, s32 *);
+    s32 fn_80095D1C(s32);
+    M2C_UNK fn_800B9C4C(s32);
+    M2C_UNK fn_800BB240(void *, void *, f32, f32, f32);
+    DrawRotation tab;
+    s32 state;
+    s32 sp10;
+    s32 spC;
+    s32 sp8;
+    s32 *p;
+    s32 i;
+    s32 v;
+    s32 t;
+    s32 m;
+
+    state = M2C_FIELD(arg0, s32 *, 0x58);
+    if (state == -1) goto L_neg1;
+    if (state == 0) goto L_zero;
+    if (state == 1) goto L_one;
+    if (state == 10) goto L_ten;
+    goto L_end;
+L_neg1:
+    M2C_FIELD(arg0, s32 *, 0x58) = -1;
+    fn_800B9C4C((s32)arg0 + 0x98);
+    M2C_FIELD(arg0, s32 *, 0x4) &= 0xFFFF7FFF;
+    sp10 = 1;
+    fn_8009429C(arg0, &sp10);
+    return;
+L_zero:
+    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4) |= 0x8000;
+    M2C_FIELD(arg0, s32 *, 0x58) = state + 1;
+L_one:
+    m = 0x01000000;
+    if (fn_80092B6C(0, m) != 0) goto L_ten;
+    m = 0x10000000;
+    if (fn_80092B6C(0, m) != 0) {
+        v = M2C_FIELD(arg0, s32 *, 0x94) - 1;
+        M2C_FIELD(arg0, s32 *, 0x94) = v;
+        if (v < 0) M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    }
+    m = 0x20000000;
+    if (fn_80092B6C(0, m) != 0) {
+        v = M2C_FIELD(arg0, s32 *, 0x94) + 1;
+        M2C_FIELD(arg0, s32 *, 0x94) = v;
+        if (v >= 3) M2C_FIELD(arg0, s32 *, 0x94) = 3;
+    }
+    t = fn_80095D1C(0x1002);
+    spC = M2C_FIELD(arg0, s32 *, 0x94) + 1;
+    fn_800943B0(t, 0x10021004, &spC);
+    fn_800B9C4C((s32)arg0 + 0x98);
+    M2C_FIELD(arg0, s32 *, 0xD8) = 0xFFC0C0C0;
+    ((void (*)(void *, void *))fn_800BB240)((u8 *)arg0 + 0x98, lbl_803C5830 + 0x26);
+    p = (s32 *)&tab;
+    for (i = 0; i < 4; i++) {
+        tab = *(DrawRotation *)lbl_803C5820;
+        if (i == M2C_FIELD(arg0, s32 *, 0x94)) M2C_FIELD(arg0, s32 *, 0xD8) = 0xFF206000;
+        else M2C_FIELD(arg0, s32 *, 0xD8) = 0xFFC0C0C0;
+        ((void (*)(void *, void *))fn_800BB240)((u8 *)arg0 + 0x98, (void *)*p);
+        p++;
+    }
+    return;
+L_ten:
+    M2C_FIELD(arg0, s32 *, 0x58) = 10;
+    fn_800B9C4C((s32)arg0 + 0x98);
+    M2C_FIELD(arg0, s32 *, 0x4) &= 0xFFFF7FFF;
+    sp8 = M2C_FIELD(arg0, s32 *, 0x94) + 1;
+    fn_8009429C(arg0, &sp8);
+    return;
+L_end:
+    ;
+}
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+
