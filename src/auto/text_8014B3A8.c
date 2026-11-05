@@ -43,6 +43,19 @@ static inline BOOL isMgrBusy(void *mgr) {
     return busy;
 }
 
+static inline BOOL isObjStateValid(void *obj) {
+    BOOL valid = 0;
+
+    if ((u32) (M2C_FIELD(obj, u32 *, 0x4C) - 1) <= 0xE) {
+        valid = 1;
+    }
+    return valid;
+}
+
+static inline BOOL isObjBitSet(void *obj, u32 bit) {
+    return (M2C_FIELD(obj, u32 *, 4) & bit) != 0;
+}
+
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
@@ -807,6 +820,20 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
         }
         break;
     case 0xF:
+        goto doF;
+    case 0x41:
+        if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) == 2) {
+            break;
+        }
+        goto doF;
+    case 0x3:
+        if (M2C_FIELD(arg0, u32 *, 4) & 2) {
+            fn_8000ECA8(lbl_803BFDF0 + 0x44);
+            M2C_FIELD(arg0, s32 *, 0x1E8) = 2;
+            M2C_FIELD(arg0, s32 *, 0x4C) = 2;
+            M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F3C;
+        }
+        break;
     doF:
         if (fn_8014E750(arg0) != 0) {
             if (isMgrBusy(lbl_8056FFBC)) {
@@ -818,19 +845,6 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
                 M2C_FIELD(arg0, s32 *, 0x4C) = 2;
                 M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F40;
             }
-        }
-        break;
-    case 0x41:
-        if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 2) {
-            goto doF;
-        }
-        break;
-    case 0x3:
-        if (M2C_FIELD(arg0, u32 *, 4) & 2) {
-            fn_8000ECA8(lbl_803BFDF0 + 0x44);
-            M2C_FIELD(arg0, s32 *, 0x1E8) = 2;
-            M2C_FIELD(arg0, s32 *, 0x4C) = 2;
-            M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F3C;
         }
         break;
     }
