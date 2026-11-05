@@ -151,6 +151,7 @@ typedef struct CriCallbacks60 { s32 (**entries[15])(s32,s32,s32,s32); } CriCallb
 typedef struct CriInfo8023 { s32 unk0, unk4, unk8, unkC, unk10, unk14; s32 unk18[9]; } CriInfo8023;
 extern u8 lbl_803D27E8[];
 void fn_80289840(s32, s32, void *, void *);
+typedef struct CriPair { s32 a, b; } CriPair;
 typedef struct CriHeaderState {
  u8 pad[0x349];
  u8 ready;
@@ -6201,7 +6202,7 @@ s32 fn_8023B5D0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 s32 fn_8023B5D8(void *arg0) {
 M2C_UNK fn_8023B294();
 s32 skip, n, bits, value, end, align;
@@ -6235,7 +6236,6 @@ if(end) return -1;
 
 }
 }
-#pragma global_optimizer reset
 s32 fn_8023B7A4(arg0)
 s32 arg0;
 {
@@ -16343,10 +16343,10 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
  for(block=0;block<6;block++,flags<<=1) {
  dst=(u8*)arg1[0];stride=arg1[1];arg1+=2;
  if(flags>=0) {
- u64 *d=(u64*)dst;
- u64 *p=(u64*)src;
- u64 a,b,c,e;
- u32 step=stride>>3;
+ s64 *d=(s64*)dst;
+ s64 *p=(s64*)src;
+ s64 a,b,c,e;
+ s32 step=stride>>3;
  delta+=64;
  for(i=0;i<2;i++) {
  b=p[1];c=p[2];e=p[3];a=p[0];p+=4;
