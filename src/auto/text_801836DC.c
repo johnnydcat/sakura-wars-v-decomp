@@ -252,6 +252,10 @@ struct Quat {
 struct V4 {
     f32 x, y, z, w;
 };
+struct V4 fn_803A11D0(const struct V4 *, s32);
+M2C_UNK fn_803A1240(struct Quat *, s32, s32);
+static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { return fn_803A11D0(a, (s32)b); }
+static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))fn_803A1240)(a, b); }
 s32 fn_8019F8C0(void *);
 void fn_801A3434(u8 *);
 M2C_UNK fn_80175CB0(s32, u8 *, s32);
@@ -3573,16 +3577,15 @@ f32 fn_80381588(u32);
 extern void *lbl_8056FF88;
 extern f32 lbl_805733A8;
 void **list; u32 count; void *manager; void *resource; u32 i;
-void *world; void *context;
 void *owner; void *actor; void *q; void *p; void *table; u32 index;
 s32 mode,enabled,check; f32 scale,amount;
-if(M2C_FIELD(arg0,u32*,0x48)&0x21) return;
-context=lbl_8056FF88;
-world=lbl_8056FFBC;
-count=M2C_FIELD(world,u32*,0xbb0);
-list=(void**)((u8*)world+0xbb4);
-manager=context ? M2C_FIELD(context,void**,0x88):0;
-if(!manager) return;
+if(!(M2C_FIELD(arg0,u32*,0x48)&0x21)) {
+q=lbl_8056FFBC;
+p=lbl_8056FF88;
+count=M2C_FIELD(q,u32*,0xbb0);
+list=(void**)((u8*)q+0xbb4);
+manager=p ? M2C_FIELD(p,void**,0x88):0;
+if(manager) {
 owner=M2C_FIELD(arg0,void**,0x4c);
 index=M2C_FIELD(arg0,s32*,0x60)+0x1b;
 if(!M2C_FIELD(owner,void**,0x21c)) resource=0;
@@ -3616,6 +3619,8 @@ if(id) fn_801B444C(M2C_FIELD(arg0,void**,0x4c),id+0x2773,scale);
 if(!(M2C_FIELD(arg0,u32*,0x48)&9) && resource) {
 p=fn_801B38B0(M2C_FIELD(arg0,void**,0x4c),resource,M2C_FIELD(arg0,s32*,0x60)+0x2774,actor);
 if(p) M2C_FIELD(p,f32*,0xfc)=scale;
+}
+}
 }
 }
 }
@@ -10856,7 +10861,6 @@ extern "C" s32 fn_801A62EC(void *arg0, void *arg1) {
 #pragma use_lmw_stmw on
 extern "C" s32 fn_801CC084(s32);
 #pragma use_lmw_stmw on
-#pragma scheduling on
 extern "C" s32 fn_801A64EC(void *arg0, s32 arg1) {
 s32 fn_80169A2C(s32,s32,s32);
 u32 id;
@@ -10870,7 +10874,8 @@ u32 value;
 s32 j, col;
 void *p;
 s32 category;
-if (isUnset(M2C_FIELD(arg0,s32*,0x94)) && M2C_FIELD(arg0,s32*,0x94)!=7) {
+s32 type=M2C_FIELD(arg0,s32*,0x94);
+if (isUnset(type) && M2C_FIELD(arg0,s32*,0x94)!=7) {
 category=0;
 switch(arg1) {
 case 0: case 1: category=2;break;
@@ -10908,7 +10913,6 @@ return (s32)&((Pair8 (*)[9])((u8*)M2C_FIELD(lbl_8056FFBC,void**,0x50)+0x7B8))[ar
 if(!lbl_8056FFD8) { lbl_8056FFE0[0]=0;lbl_8056FFE0[1]=1;lbl_8056FFD8=1; }
 return (s32)lbl_8056FFE0;
 }
-#pragma scheduling reset
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
@@ -12763,15 +12767,12 @@ s32 state,flags,kind;
 u32 active;
 BOOL busy;
 void *world;
-s16 val,size;
+s16 size,val;
 if(M2C_FIELD(arg0,u32*,4)&0x08000000) return;
 if(M2C_FIELD(arg0,u32*,4)&0x20000000) {
-world=lbl_8056FFBC;
-busy=0;
-if(M2C_FIELD(world,s32*,4)!=0 || M2C_FIELD(world,s32*,8)!=0) busy=1;
-if(busy) return;
-if(M2C_FIELD(world,s32*,0x10)!=0) return;
-if(!fn_8019F284((u8*)world+0x64,M2C_FIELD(arg0,s32*,0xD8))) return;
+if(Game_IsBusy()) return;
+if(M2C_FIELD(lbl_8056FFBC,s32*,0x10)!=0) return;
+if(!fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0xD8))) return;
 actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
 list=(u8*)lbl_8056FFBC+0x64;
 if(!actor) return;
@@ -12803,7 +12804,7 @@ break;
 }
 M2C_FIELD(arg0,u32*,0xD4)|=3;
 if((M2C_FIELD(M2C_FIELD(arg0,void**,0xBC),u32*,0x1C)&8) &&
-(M2C_FIELD(actor,s32*,0x94)==6 || M2C_FIELD(actor,u32*,0x94)==0xC356)) {
+(M2C_FIELD(actor,s32*,0x94)==6 || M2C_FIELD(actor,s32*,0x94)==0xC356)) {
 if(M2C_FIELD(actor,u32*,0xAC)&0x400) M2C_FIELD(arg0,u32*,0xD4)&=~2;
 if(state==7) M2C_FIELD(arg0,u32*,0xD4)&=~2;
 }
