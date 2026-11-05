@@ -2059,6 +2059,23 @@ s32 fn_8000FD38(void) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8001003C(s32 arg0) {
+DelObj10 *p;
+VTask *q;
+if(arg0) {
+p=M2C_FIELD(arg0,DelObj10 **,0);
+if(p) {delete p; M2C_FIELD(arg0,void **,0)=0;}
+q=M2C_FIELD(arg0,VTask **,4);
+if(q) {q->v03(); M2C_FIELD(arg0,void **,4)=0;}
+q=M2C_FIELD(arg0,VTask **,8);
+if(q) {q->v03(); M2C_FIELD(arg0,void **,8)=0;}
+q=M2C_FIELD(arg0,VTask **,12);
+if(q) {q->v03(); M2C_FIELD(arg0,void **,12)=0;}
+}
+}
+#pragma cplusplus reset
+
 M2C_UNK fn_80010204(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_8000ECA8(const void *, ...);
