@@ -6965,6 +6965,36 @@ void fn_8001B53C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x84) = arg1;
 }
 
+s32 fn_8001B544(void *arg0) {
+s32 fn_8001DA3C(void *);
+s32 fn_8001EA6C(void *, u32);
+s32 fn_8001ED50(void *, u32);
+extern const f32 lbl_80570F90;
+u32 i,j;
+void *p;
+void *q;
+fn_8001EA6C(M2C_FIELD(arg0,void**,0x70),M2C_FIELD(arg0,s32*,8));
+if (!(M2C_FIELD(arg0,u32*,0)&0x40000000) && M2C_FIELD(arg0,void***,0xAC)) {
+for(i=0;i<M2C_FIELD(arg0,u32*,0xB0);i++) {
+p=M2C_FIELD(arg0,void***,0xAC)[i];
+if(p) {
+if(M2C_FIELD(p,u32*,0)&0x08000000) {
+fn_8001ED50(M2C_FIELD(arg0,void**,0x70),i);
+if(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x70),void**,0x10),s32*,0x30)) return 0;
+} else {
+if(fn_8001DA3C(p)) { M2C_FIELD(arg0,s32*,0xCC)=1; return 0; }
+q=M2C_FIELD(arg0,void***,0xAC)[i];
+if(M2C_FIELD(M2C_FIELD(q,void**,0x90),f32*,0x14)>lbl_80570F90) return 0;
+for(j=0;j<M2C_FIELD(q,u32*,0xAC);j++) {
+if(M2C_FIELD(q,void***,0xA8) && !M2C_FIELD(q,void***,0xA8)[j]) return 0;
+}
+}
+}
+}
+}
+return M2C_FIELD(arg0,s32*,0xCC)!=0;
+}
+
 #pragma use_lmw_stmw on
 void fn_8001B6A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_8001EA6C(void *, u32);
