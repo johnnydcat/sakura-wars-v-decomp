@@ -1405,7 +1405,6 @@ M2C_UNK fn_8015E774(void *arg0) {
     void *obj;
     f32 y;
     f32 x;
-    void (**vt)(void *);
 
     fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0), 9, 0, -1, lbl_805730D8, lbl_805730D8);
     y = M2C_FIELD(arg0, f32 *, 0x1CC);
@@ -1432,7 +1431,7 @@ M2C_UNK fn_8015E774(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x4C) = 6;
     M2C_FIELD(arg0, f32 *, 0x54) = lbl_805730DC;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void (**)(void *), 0x54)(arg0);
+    Actor_Slot19(arg0);
 }
 
 void fn_8015E898(void) {
