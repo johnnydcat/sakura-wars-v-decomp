@@ -76,7 +76,7 @@ struct Obj : ObjBase {
     virtual void slot9();
     virtual void slot10();
     virtual void destroy();
-    virtual void slot12();
+    virtual void slot12(void *, s32);
     virtual void bind(s32);
     virtual void configure(void *, s32);
 };
@@ -262,10 +262,12 @@ extern "C" void fn_8009598C(void *arg0, s32 arg1, s8 *arg2) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void fn_80095AB4(void *arg0) {
+#pragma global_optimizer off
+#pragma cplusplus on
+extern "C" void fn_80095AB4(void *arg0) {
  ScriptPair src;
  ScriptWord t1, t2;
- ScriptPair copy;
+ ScriptWord copy;
  s32 zero;
  void *ptr;
  ScriptPair *p;
@@ -275,19 +277,19 @@ void fn_80095AB4(void *arg0) {
  p=M2C_FIELD(arg0,ScriptPair**,0x38);
  src.hi=p->hi; src.lo=p->lo;
  t1.v=fn_803AD5E0(&src,0);
- M2C_FIELD(arg0,ScriptPair*,0x9c)=t1.p;
+ ((ScriptOwner*)arg0)->value=t1.p;
  M2C_FIELD(arg0,s32*,0x58)++;
  case 1:
- if(fn_803AD36C((u8*)arg0+0x9c)!=0xc0) {
- obj=(void*)fn_800958D0(arg0,fn_803AD450((u8*)arg0+0x9c));
+ if(fn_803AD36C(&((ScriptOwner*)arg0)->value)!=0xc0) {
+ obj=(void*)fn_800958D0(arg0,fn_803AD450(&((ScriptOwner*)arg0)->value));
  if(obj) {
- copy=M2C_FIELD(arg0,ScriptPair*,0x9c);
- M2C_FIELD(obj,ScriptPair*,0x88)=copy;
- ptr=(u8*)obj+0x88;
+ copy.p=((ScriptOwner*)arg0)->value;
+ ((ScriptChild*)obj)->value=copy.p;
+ ptr=&((ScriptChild*)obj)->value;
  fn_8009497C(arg0,obj,3,&ptr);
  }
- t2.v=fn_803AD7F8((u8*)arg0+0x9c);
- M2C_FIELD(arg0,ScriptPair*,0x9c)=t2.p;
+ t2.v=fn_803AD7F8(&((ScriptOwner*)arg0)->value);
+ ((ScriptOwner*)arg0)->value=t2.p;
  break;
  }
  M2C_FIELD(arg0,s32*,0x58)++;
@@ -295,8 +297,8 @@ void fn_80095AB4(void *arg0) {
  zero=0; fn_8009429C(arg0,&zero);
  }
 }
-
-#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+#pragma global_optimizer reset
 
 void fn_80095BD4(void *arg0, u16 *arg1, s32 arg2) {
     s32 fn_80095848(void *, u32);
