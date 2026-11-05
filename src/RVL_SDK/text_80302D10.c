@@ -711,6 +711,13 @@ void fn_80304B20(void) {
     lbl_805704B4 = 0;
 }
 
+void fn_80304C60(void) {
+    void fn_80305500();
+    M2C_UNK fn_8030B5C0(s32, s32, void *);
+    fn_803044A0(0x10, 0, 0);
+    fn_8030B5C0(0, 0, fn_80305500);
+}
+
 void fn_80307220(void) {
     M2C_UNK fn_8030C400(void (*)(void));
     void fn_80307090(void);
