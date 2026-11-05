@@ -5777,6 +5777,7 @@ M2C_UNK fn_8019FD04(s32 arg0) {
     return (M2C_UNK) lbl_8056FFC8;
 }
 
+#pragma global_optimizer off
 void *fn_8019FD64(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
     void *fn_8001787C(s32);
@@ -5814,21 +5815,21 @@ void *fn_8019FD64(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x74) = 0;
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
     p = fn_8001787C(0x80);
-    if (p != NULL) {
+    if (p) {
         base = arg0;
-        if (arg0 != NULL) base = (u8 *)arg0 + 0x34;
+        if (arg0) base = (u8 *)arg0 + 0x34;
         p = fn_8019A444(p, arg0, base);
     }
     M2C_FIELD(arg0, void **, 0x6C) = p;
     p = fn_8001787C(0x98);
-    if (p != NULL) {
+    if (p) {
         base = arg0;
-        if (arg0 != NULL) base = (u8 *)arg0 + 0x34;
+        if (arg0) base = (u8 *)arg0 + 0x34;
         p = fn_80187CF0(p, arg0, base);
     }
     M2C_FIELD(arg0, void **, 0x70) = p;
     p = fn_8001787C(0x54);
-    if (p != NULL) {
+    if (p) {
         p = fn_800E15CC(p, arg1, 1);
     }
     M2C_FIELD(arg0, void **, 0x78) = p;
@@ -5838,7 +5839,7 @@ void *fn_8019FD64(void *arg0, s32 arg1) {
     fn_8019D96C();
     return arg0;
 }
-
+#pragma global_optimizer reset
 void fn_8019FE9C(void *arg0) {
     M2C_UNK fn_8019FEE4();
     M2C_UNK fn_80372EEC(const char *);
@@ -11064,6 +11065,7 @@ s32 fn_801BD37C(void *arg0) {
 }
 
 void fn_801BD6F0(void *arg0) {
+#pragma global_optimizer off
     extern s32 lbl_8056FF68;
     extern void *lbl_8056FF88;
     extern void *lbl_8056FFBC;
@@ -11091,7 +11093,10 @@ void fn_801BD6F0(void *arg0) {
         p = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL;
         fn_801A0C20(M2C_FIELD(p, s32 *, 0x48), 0x1C, 0, 1, -1, lbl_805737A0);
         if (fn_801C0458(arg0, M2C_FIELD(lbl_8056FFBC, void **, 0x68)) != 0) {
-            mode = fn_801C113C(arg0) == 0 ? 0x17 : 0x18;
+            mode = 0x18;
+            if (fn_801C113C(arg0) == 0) {
+                mode = 0x17;
+            }
             obj = fn_801B3780(arg0, M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x64), s32 *, 0x70), mode, 0x2AF8, 0);
             if (obj != NULL) {
                 fn_801B3040(obj, M2C_FIELD(arg0, s32 *, 0x90), -1);
@@ -11099,6 +11104,7 @@ void fn_801BD6F0(void *arg0) {
             }
         }
     }
+#pragma global_optimizer on
 }
 
 s32 fn_801BD820(void *arg0) {
