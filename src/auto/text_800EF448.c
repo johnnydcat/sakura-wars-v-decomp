@@ -2440,7 +2440,8 @@ s32 fn_800F3558(void *arg0, u32 arg1) {
     return 0;
 }
 
-void fn_800F35AC(void *arg0, s32 arg1) {
+#pragma cplusplus on
+extern "C" void fn_800F35AC(void *arg0, s32 arg1) {
     s32 fn_8019F8C0(s32);
     void *fn_8001BB14(s32);
     void *fn_8001A024(void *, f32);
@@ -11609,6 +11610,7 @@ void fn_8010BD14(void *arg0) {
     s32 mode;
     f32 lo, hi, range, t;
     f32 a, b;
+    f32 one;
 
     count = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0xBB0);
     list = (void **) (lbl_8056FFBC + 0xBB4);
@@ -11619,6 +11621,7 @@ void fn_8010BD14(void *arg0) {
     }
     if (mgr != NULL) {
         fn_801AF97C(mgr, 0);
+        one = lbl_80572770;
         for (i = 0; i < count; i++) {
             mode = M2C_FIELD(arg0, s32 *, 0x60);
             item = *list;
@@ -11644,7 +11647,7 @@ void fn_8010BD14(void *arg0) {
                 break;
             case 2:
                 fn_801AF724(mgr, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(item, s32 *, 0x90), 0, 1,
-                            lbl_80572770, fn_801AFD10(mgr, M2C_FIELD(arg0, void **, 0x4C), item, 0, mode, 1), lbl_80572758);
+                            one, fn_801AFD10(mgr, M2C_FIELD(arg0, void **, 0x4C), item, 0, mode, 1), lbl_80572758);
                 break;
             }
             list++;
@@ -13915,8 +13918,7 @@ s32 fn_80111234(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return 0;
     }
     switch (M2C_FIELD(arg0, s32 *, 0x94)) {
-    case 0x1B5F:
-    case 0x1B60:
+    case 0x1B5F ... 0x1B60:
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) == arg0 && M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 2) {
             if ((u32)(arg1 - 5) <= 1 || arg1 == 3 || arg1 == 9) {
                 if (fn_801B4334((s32)arg0, 0x186A0) == 0) {
@@ -16757,6 +16759,68 @@ void fn_8011988C(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x88) = -1;
             break;
         }
+    }
+}
+
+void fn_80119944(void *arg0, s32 arg1) {
+    typedef struct Vec4f {
+        f32 x, y, z, w;
+    } Vec4f;
+    typedef struct F5 {
+        f32 v[5];
+    } F5;
+    typedef struct V5 {
+        Vec4f v[5];
+    } V5;
+    extern const F5 lbl_803BD028;
+    extern const V5 lbl_803BD040;
+    extern M2C_UNK lbl_8056FF88;
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_805728C0;
+    M2C_UNK fn_801AF97C(void *, s32);
+    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+    M2C_UNK fn_8039EBFC(void *, void *, s32);
+    M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
+    Vec4f out;
+    Vec4f q;
+    F5 a;
+    V5 b;
+    void *owner;
+    u32 i;
+    s32 j;
+    void **objs;
+    Vec4f *bp;
+    f32 *ap;
+
+    a = lbl_803BD028;
+    b = lbl_803BD040;
+    fn_801AF97C(lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL, 0);
+    if (arg1 == 0x2C) {
+        owner = lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+        fn_8039EBFC(&q, (u8 *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C) + 0xBC, 0x10);
+        bp = b.v;
+        objs = (void **)(lbl_8056FFBC + 0xBB4);
+        for (i = 0; i < M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0); i++) {
+            fn_803A11D0(&out.x, &q.x, (s32)bp);
+            M2C_FIELD(*objs, f32 *, 0xBC) = out.x;
+            M2C_FIELD(*objs, f32 *, 0xC0) = out.y;
+            M2C_FIELD(*objs, f32 *, 0xC4) = out.z;
+            M2C_FIELD(*objs, f32 *, 0xC8) = out.w;
+            M2C_FIELD(*objs, u32 *, 0xA4) |= 0x02000000;
+            M2C_FIELD(*objs, u32 *, 0xB0) |= 0x40;
+            M2C_FIELD(*objs, s32 *, 0xEC) = 0;
+            M2C_FIELD(*objs, u32 *, 0xA4) |= 0x02000000;
+            M2C_FIELD(*objs, u32 *, 0xB0) |= 0x40;
+            ap = a.v;
+            for (j = 0; j < 5; j++) {
+                fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90),
+                            M2C_FIELD(*objs, s32 *, 0x90), 0, 1, *ap, lbl_805728C0, lbl_805728C0);
+                ap++;
+            }
+            bp++;
+            objs++;
+        }
+        M2C_FIELD(arg0, s32 *, 0x88) = 0;
     }
 }
 
