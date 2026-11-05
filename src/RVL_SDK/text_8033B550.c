@@ -1367,12 +1367,14 @@ if(align<32)align=32;
 size=(size+31)&~31;
 if((u32)heapIndex>7 || !(heap=lbl_804E8080+heapIndex*16, M2C_FIELD(heap,u32*,0)))result=0;
 else {
-IOSHeapBlock *best,*block;
-u32 available,mask,pad;
+IOSHeapBlock *best;
+u32 mask,available;
+IOSHeapBlock *block;
 block=M2C_FIELD(heap,IOSHeapBlock**,12);
 mask=align-1;
 best=0;
 while(block) {
+u32 pad;
 available=block->size;
 pad=(align-((u32)(block+1)&mask))&mask;
 if(available==size && !pad){best=block;break;}
@@ -1380,16 +1382,18 @@ if(available>=size+pad && (!best || available<best->size))best=block;
 block=block->next;
 }
 if(best) {
-u32 used;
+u32 used,pad;
 pad=(align-((u32)(best+1)&(align-1)))&(align-1);
 used=size+pad;
 if(best->size>used+16) {
+IOSHeapBlock *next;
 IOSHeapBlock *split=(IOSHeapBlock*)((u8*)best+size+pad+16);
 split->tag=0xBABE0000;
 split->size=best->size-size-pad-16;
-split->next=best->next;
+next=best->next;
+split->next=next;
 
-if(best->next)best->next->prev=split;
+if(next)next->prev=split;
 best->next=split;
 best->size=used;
 }
