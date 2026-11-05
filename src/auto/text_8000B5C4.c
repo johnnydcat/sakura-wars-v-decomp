@@ -2074,7 +2074,7 @@ M2C_UNK fn_80010204(void *arg0, s32 arg1) {
 }
 
 void fn_8001026C(void *arg0) {
-    M2C_UNK fn_8001003C(s32);
+    void fn_8001003C(s32);
     void fn_80010E90(s32, s32);
     s32 ofs;
     u32 i;
@@ -15286,19 +15286,20 @@ M2C_UNK fn_80058134(void *arg0) {
 
 M2C_UNK fn_800581C8(void *arg0) {
     void *fn_8001FE80(void *, s32);
-    u32 raw;
     void *data;
 
     data = M2C_FIELD(arg0, void **, 0x28);
     switch (M2C_FIELD(data, s32 *, 0x2C)) {
-    case 8:
-        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 4)[M2C_FIELD(arg0, s32 *, 0x38)];
+    case 8: {
+        u32 raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 4)[M2C_FIELD(arg0, s32 *, 0x38)];
         M2C_FIELD(arg0, void **, 0x34) = fn_8001FE80(M2C_FIELD(arg0, void **, 8), (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
         break;
-    case 0:
-        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 0x1C)[M2C_FIELD(arg0, s32 *, 0x38)];
+    }
+    case 0: {
+        u32 raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 0x1C)[M2C_FIELD(arg0, s32 *, 0x38)];
         M2C_FIELD(arg0, void **, 0x34) = fn_8001FE80(M2C_FIELD(arg0, void **, 8), (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
         break;
+    }
     }
     M2C_FIELD(arg0, s32 *, 0x3C) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), s32 *, 0x3C);
 }
