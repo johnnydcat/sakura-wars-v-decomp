@@ -5844,6 +5844,34 @@ fn_8021AC84(buf,fmt,ap);
 fn_80379BA0((s32)buf);
 fn_80379BA0((s32)lbl_803D9FB8);
 }
+
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+void fn_803765CC(u32 *arg0,s32 arg1,void *fmt,...){
+void fn_80379BA0(s32);
+void fn_80379BCC(char *,s32);
+M2C_UNK sprintf(char *,const char *,...);
+s32 strlen(s32);
+M2C_UNK fn_8021AC84(char *,void *,va_list);
+extern const char lbl_803D9FB8[];
+va_list ap;
+char buf[0x200];
+u32 v;
+sprintf(buf,lbl_803D9FB8+2,0);
+fn_80379BA0((s32)(buf+strlen((s32)buf)-9));
+v=*arg0;
+fn_80376478(buf,((v>>8)&0xff00)|(v>>24)|((v<<8)&0xff0000)|(v<<24));
+fn_80379BA0((s32)buf);
+fn_80379BCC(buf,arg1);
+fn_80379BA0((s32)buf);
+__builtin_va_info(&ap);
+fn_8021AC84(buf,fmt,ap);
+fn_80379BA0((s32)buf);
+fn_80379BA0((s32)lbl_803D9FB8);
+}
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+
 M2C_UNK fn_803766E8(void *arg0, void *arg1, s32 arg2) {
     u32 v;
     u8 c;
@@ -8174,9 +8202,10 @@ void fn_8037ED84(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 far
 
 M2C_UNK fn_8037EDD0(void *arg0, void *arg1, s32 n) {
  u8 *dst = arg0; u8 *src = arg1;
- if(dst == src) return;
+ if(dst == src) return (M2C_UNK)dst;
  if(dst < src) { while(n != 0) { *dst++ = *src++; --n; } }
  else { dst += n; src += n; while(n != 0) { *--dst = *--src; --n; } }
+ return (M2C_UNK)dst;
 }
 
 M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2) {
@@ -9369,6 +9398,63 @@ void fn_8038256C(s32 arg0, void *arg1) {
         fn_80382048(&sp8, -1);
     }
 }
+
+void fn_803825F4(s32 arg0, void *arg1) {
+    extern s32 lbl_80570AA8;
+    extern s32 lbl_80570AAC;
+    struct StreamRef sp8;
+    void *temp_r31;
+    void *node;
+    void *prev;
+
+    if (lbl_80570AA8 != 0) {
+        void *base = (void *)lbl_80570AAC;
+
+        prev = NULL;
+        node = M2C_FIELD(base, void **, 0x84);
+        if (arg1 != NULL) {
+            while (node != NULL) {
+                if (node == arg1) {
+                    break;
+                }
+                prev = node;
+                node = M2C_FIELD(node, void **, 0xB0);
+            }
+            if (node != NULL) {
+                if (prev != NULL) {
+                    M2C_FIELD(prev, void **, 0xB0) = M2C_FIELD(arg1, void **, 0xB0);
+                } else {
+                    M2C_FIELD(base, void **, 0x84) = M2C_FIELD(arg1, void **, 0xB0);
+                }
+                M2C_FIELD(arg1, void **, 0xB0) = NULL;
+            }
+        }
+    } else {
+        temp_r31 = (void *)lbl_80570AAC;
+        fn_80381FAC(&sp8, (struct Stream *)temp_r31);
+        prev = NULL;
+        node = M2C_FIELD(temp_r31, void **, 0x84);
+        if (arg1 != NULL) {
+            while (node != NULL) {
+                if (node == arg1) {
+                    break;
+                }
+                prev = node;
+                node = M2C_FIELD(node, void **, 0xB0);
+            }
+            if (node != NULL) {
+                if (prev != NULL) {
+                    M2C_FIELD(prev, void **, 0xB0) = M2C_FIELD(arg1, void **, 0xB0);
+                } else {
+                    M2C_FIELD(temp_r31, void **, 0x84) = M2C_FIELD(arg1, void **, 0xB0);
+                }
+                M2C_FIELD(arg1, void **, 0xB0) = NULL;
+            }
+        }
+        fn_80382048(&sp8, -1);
+    }
+}
+
 #pragma dont_inline reset
 
 #pragma cplusplus on
