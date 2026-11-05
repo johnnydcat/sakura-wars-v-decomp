@@ -4,6 +4,7 @@
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
 typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
+typedef struct ColorVertex { f32 x, y, z; s32 color; } ColorVertex;
 static inline void CameraSetVectors(void *obj, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h) {
  M2C_FIELD(obj,f32*,0xC0)=a;
  M2C_FIELD(obj,f32*,0xC4)=b;
@@ -3993,6 +3994,30 @@ M2C_FIELD(arg0,u16*,0xDE8)=result;
 M2C_FIELD(arg0,u16*,0xDE6)=result*16;
 return 1;
 }
+
+s32 fn_80365220(s32 arg0, s32 arg1) {
+ s32 fn_80365758(void*);
+ void *fn_8037CF7C(s32,s32);
+ void fn_8037D0E8(void*,s32);
+ void fn_8037EDD0(s32,s32,s32);
+ M2C_UNK fn_8037EEDC(void*,s32,s32);
+ u32 fn_8037EF34(u32);
+ s32 size;
+ u32 v;
+ if(arg1==0 || M2C_FIELD(arg1,u32*,0)!=fn_8037EF34(0x48465052)) {
+ if(M2C_FIELD(arg0,void**,0xE4C)) {fn_8037D0E8(M2C_FIELD(arg0,void**,0xE4C),0);M2C_FIELD(arg0,void**,0xE4C)=NULL;}
+ if(M2C_FIELD(arg0,void**,0xE50)) {fn_8037D0E8(M2C_FIELD(arg0,void**,0xE50),0);M2C_FIELD(arg0,void**,0xE50)=NULL;}
+ return 0;
+ }
+ size=0x60; if(fn_80365758((void*)arg0)) size=0xE0;
+ if(!M2C_FIELD(arg0,void**,0xE4C)) M2C_FIELD(arg0,void**,0xE4C)=fn_8037CF7C(size,0);
+ if(!M2C_FIELD(arg0,void**,0xE50)) M2C_FIELD(arg0,void**,0xE50)=fn_8037CF7C(size*16,0);
+ v=M2C_FIELD(arg1,u32*,8);
+ fn_8037EDD0(M2C_FIELD(arg0,s32*,0xE4C),(s32)arg1+(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000))),size);
+ fn_8037EEDC(M2C_FIELD(arg0,void**,0xE50),0,size*16);
+ return 1;
+}
+
 #pragma dont_inline reset
 u8 *fn_80365348(u8 *arg0, u32 arg1) {
     u8 *base = M2C_FIELD(arg0, u8 **, 0xDAC);
