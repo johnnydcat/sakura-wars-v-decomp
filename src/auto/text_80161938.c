@@ -1,6 +1,13 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct { s32 zero, owner, id; f32 value; s32 enabled, tail; } Event6678C;
+extern u8 lbl_804034D0[];
+extern char lbl_803C0B38[];
+extern void *lbl_8056FFBC;
+extern void *lbl_8056FFB0;
+extern const f32 lbl_80573190;
+
 typedef struct InitPair { s32 a, b; } InitPair;
 typedef struct InitOwner { u8 pad[0x7C0]; InitPair pairs[53]; } InitOwner;
 #pragma function_align 4
@@ -993,18 +1000,32 @@ extern void *lbl_8056FF68;
 extern const f32 lbl_80573178,lbl_80573184;
 void *data,*entry,*sub;
 s32 flag;
-f32 y,x;
+f32 z,y,x;
 if(Mgr_getSub2()!=NULL) {
 data=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 entry=data ? (u8*)M2C_FIELD(data,void**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C : NULL;
 flag=entry ? M2C_FIELD(entry,s32*,0) : 0;
 if(flag==0) { sub=Mgr_getSub2();
 y=M2C_FIELD(data,f32*,2412); x=M2C_FIELD(data,f32*,2408);
-Ramp_set((u8*)sub+0x78,x,M2C_FIELD(sub,f32*,0xB0),lbl_80573178,lbl_80573184);
+z=M2C_FIELD(sub,f32*,0xB0);
+M2C_FIELD(sub,s32*,0x78)=0;
+M2C_FIELD(sub,f32*,0x7C)=lbl_80573178;
+M2C_FIELD(sub,s32*,0x78)=1;
+M2C_FIELD(sub,f32*,0x88)=z;
+M2C_FIELD(sub,f32*,0x8C)=x;
+M2C_FIELD(sub,f32*,0x80)=lbl_80573184;
+M2C_FIELD(sub,f32*,0x84)=lbl_80573178;
 Ramp_set((u8*)sub+0x90,y,M2C_FIELD(sub,f32*,0xB4),lbl_80573178,lbl_80573184); return; }
 sub=Mgr_getSub2();
 y=M2C_FIELD(data,f32*,2420); x=M2C_FIELD(data,f32*,2416);
-Ramp_set((u8*)sub+0x78,x,M2C_FIELD(sub,f32*,0xB0),lbl_80573178,lbl_80573184);
+z=M2C_FIELD(sub,f32*,0xB0);
+M2C_FIELD(sub,s32*,0x78)=0;
+M2C_FIELD(sub,f32*,0x7C)=lbl_80573178;
+M2C_FIELD(sub,s32*,0x78)=1;
+M2C_FIELD(sub,f32*,0x88)=z;
+M2C_FIELD(sub,f32*,0x8C)=x;
+M2C_FIELD(sub,f32*,0x80)=lbl_80573184;
+M2C_FIELD(sub,f32*,0x84)=lbl_80573178;
 Ramp_set((u8*)sub+0x90,y,M2C_FIELD(sub,f32*,0xB4),lbl_80573178,lbl_80573184);
 }
 }
