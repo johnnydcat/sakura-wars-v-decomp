@@ -2797,10 +2797,12 @@ M2C_FIELD(arg0,u8*,0x97)=1;
 void fn_8031F2F0(void *arg0,s32 arg1) {
 extern void *lbl_80423A50[];
 extern const s32 lbl_803D8110[];
-u8 *channel=(u8 *)arg0+arg1*24;
-void **names=lbl_80423A50+arg1*4;
+void **names;
+u8 *channel;
 s32 i;
 void *p;
+names=lbl_80423A50+arg1*4;
+channel=(u8 *)arg0+arg1*24;
 for(i=0;i<4;i++,names++) {
 if(i<M2C_FIELD(channel,u8 *,0x1C0)) {
 #pragma cplusplus on
@@ -3158,7 +3160,6 @@ extern "C" void fn_80323E10(void *arg0) {
 #pragma cplusplus reset
 
 M2C_UNK fn_80324000(void *arg0) {
-    M2C_UNK fn_80319E90(s32);
     s32 i;
 
     fn_8031B3E0();
