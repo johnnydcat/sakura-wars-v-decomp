@@ -9602,6 +9602,7 @@ void *fn_803A8CD8(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, s16 *, 0) = __lhbrx(&spA, 0);
     sp8 = b;
     M2C_FIELD(arg0, s16 *, 2) = __lhbrx(&sp8, 0);
+    return arg0;
 }
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
