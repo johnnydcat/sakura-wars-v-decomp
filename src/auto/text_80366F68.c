@@ -5826,6 +5826,7 @@ s32 fn_80374378(void *arg0) {
     s32 fn_803983C0(void *);
     s32 temp_r30;
     s32 temp_r29;
+    s32 lod;
     void *p;
     DisplayObj *obj;
 
@@ -5841,7 +5842,8 @@ s32 fn_80374378(void *arg0) {
     obj = (DisplayObj *) arg0;
     temp_r29 = (M2C_FIELD(arg0, s16 *, 0xDC) * M2C_FIELD(arg0, s16 *, 0xE0)) / 8;
     temp_r30 = M2C_FIELD(arg0, s16 *, 0xDE) * fn_803983B8((u8 *) arg0 + 0x68);
-    if (((u32) (temp_r30 * fn_803983C0(obj->unk68)) >> 3) == 0) {
+    lod = fn_803983C0(obj->unk68);
+    if (((u32) (lod * temp_r30) >> 3) == 0) {
         goto err;
     }
     if ((M2C_FIELD(arg0, u32 *, 0x40) & 0xF0000) != 0x10000) {
