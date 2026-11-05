@@ -1,7 +1,27 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
-extern s32 lbl_80408A38[22];
+extern u8 lbl_803C6C70[];
+extern u8 lbl_803C6C84[];
+extern u8 lbl_803C6C98[];
+extern u8 lbl_803C6CAC[];
+extern u8 lbl_803C6CC0[];
+extern u8 lbl_803C6CD4[];
+extern u8 lbl_803C6CE8[];
+extern u8 lbl_803C6CFC[];
+extern u8 lbl_803C6D10[];
+extern u8 lbl_803C6D24[];
+extern u8 lbl_803C6D38[];
+extern u8 lbl_803C6D4C[];
+extern u8 lbl_803C6D60[];
+extern u8 lbl_803C6D74[];
+extern u8 lbl_803C6D88[];
+extern u8 lbl_803C6D9C[];
+extern u8 lbl_803C6DB0[];
+extern u8 lbl_803C6DC4[];
+extern u8 lbl_803C6DD8[];
+extern u8 lbl_803C6DEC[];
+s32 lbl_80408A38[22] = {(s32)lbl_803C6C70,(s32)lbl_803C6C84,(s32)lbl_803C6C98,(s32)lbl_803C6CAC,(s32)lbl_803C6CC0,(s32)lbl_803C6CD4,(s32)lbl_803C6CE8,(s32)lbl_803C6CFC,(s32)lbl_803C6D10,(s32)lbl_803C6D24,(s32)lbl_803C6D38,(s32)lbl_803C6D4C,(s32)lbl_803C6D60,(s32)lbl_803C6D74,(s32)lbl_803C6D88,(s32)lbl_803C6D9C,(s32)lbl_803C6DB0,(s32)lbl_803C6DC4,(s32)lbl_803C6D4C,(s32)lbl_803C6DD8,(s32)lbl_803C6DEC,0};
 
 static inline s32 StringEquals(s32 a, s32 b) {
     s32 fn_8021C530(s32, s32);
@@ -1221,6 +1241,7 @@ M2C_UNK fn_8039E9C0(f32*,f32*,s32);
 void fn_8039EA04(void*,void*,s32);
 extern f32 lbl_80574478,lbl_80574480,lbl_8057447C,lbl_80574484,lbl_805743DC,lbl_805743D8,lbl_80574450;
 f32 v[4];
+f32 x;
 u8 *p=arg0,*m=(u8*)arg0+0x204,*pos=(u8*)arg0+0x1E4;
 s32 i=0,t;
 f32 f,e,d,b,c,a;
@@ -1239,16 +1260,18 @@ if(t<0){M2C_FIELD(p,s32*,0x248)=360;M2C_FIELD(p,f32*,0x1F4)=f+fn_8039E128(lbl_80
 fn_8039E28C((f32*)m);
 fn_8039E338(m,m,pos);
 fn_8039E9C0((f32*)m,(f32*)m,(M2C_FIELD(p,s32*,0x248)<<16)/360);
+x=-M2C_FIELD(p,f32*,0x23C);
 ((s32*)v)[0]=0;((s32*)v)[1]=0;((s32*)v)[2]=0;((s32*)v)[3]=0;
-v[0]=-M2C_FIELD(p,f32*,0x23C);
+v[0]=x;
 fn_8039E338(m,m,v);
 fn_8039EA04(m,m,M2C_FIELD(p,s32*,0x234));
-i++;m+=0x6C;pos+=0x6C;p+=0x6C;
+i++;pos+=0x6C;p+=0x6C;m+=0x6C;
 }while(i<3);
 }
 #pragma global_optimizer reset
 void *fn_801F3EF4(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
 #pragma dont_inline on
+#pragma global_optimizer off
 M2C_UNK fn_800177E8(void *);
 s32 fn_8001787C(s32);
 s32 fn_801F0F54(s32);
@@ -1328,6 +1351,7 @@ p=(void *)fn_8001787C(0x94);
 if(p) p=fn_801F72B8(p,(s32)arg0);
 M2C_FIELD(arg0,void**,0x60)=p;
 return arg0;
+#pragma global_optimizer reset
 }
 
 #pragma cplusplus on
