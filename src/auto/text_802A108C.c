@@ -807,14 +807,15 @@ extern "C" s32 fn_802A2700(s32 self,s32 arg1,s32 arg2,s32 arg3) {
  u32 entry[6];
  s32 direct[4];
  u32 index[2];
+ s32 len1;
  VFileSys *arg0=(VFileSys*)self;
- s32 len1,b,c;
+ s32 b,c;
  char *path;
  s32 len2;
  if(!fn_802A3700(arg0->unk4,arg1,direct)) return 0;
  path=(char*)direct[2];
  if(path) {
- c=direct[0];
+ b=direct[0];
  if(isAbsolutePath(path)) {} else {
  len1=strlen(path); len2=strlen(arg0->root);
  if((u32)(len1+len2)>=256) return 0;
@@ -822,7 +823,7 @@ extern "C" s32 fn_802A2700(s32 self,s32 arg1,s32 arg2,s32 arg3) {
  fn_8021C4E4(buf1,path,len1+1);
  path=buf1;
  }
- return arg0->openPath(arg2,arg3,path,0,c);
+ return arg0->openPath(arg2,arg3,path,0,b);
  }
  if(!fn_802A3800(arg0->unk4,arg1,0,index)) return 0;
  if(!fn_802A3350(arg0->unk4,index[0],&info)) return 0;
@@ -1780,7 +1781,7 @@ M2C_UNK fn_80299D30(s32,s32); M2C_UNK fn_80299D70(s32,s32); M2C_UNK fn_80299DB0(
 M2C_UNK fn_80298C10(s32,s32);
 s32 fn_802AB9B0(s32,void *,u16,u16);
 s32 fn_802ABA30(s32,s32,s32,s32);
-s32 fn_802A2700(s32,s32,s32,s32);
+
 extern f32 lbl_80575130;
 s32 mode,other=arg5; s32 result; s32 loaded; s32 current; s32 v;
 result=fn_802AB9B0(arg1,(u8 *)arg0+0xC8,M2C_FIELD(arg3,u16 *,4),M2C_FIELD(arg3,u16 *,6));
