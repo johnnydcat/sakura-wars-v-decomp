@@ -976,6 +976,7 @@ void *fn_8009A790(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline reset
 #pragma fp_contract off
 void fn_8009A870(void *arg0) {
 M2C_UNK fn_8009AAB0(void*);
@@ -1010,12 +1011,8 @@ q=(u8*)arg0;
 dest=(Variant*)((u8*)arg0+0xF0);
 for(i=0;i<10 && i<M2C_FIELD(arg0,s32*,0x1E0);p+=4,q+=0x14,dest++,i++) {
 fn_8009AB0C(&v,arg0,M2C_FIELD(p,s32*,0xA0),M2C_FIELD(p,s32*,0xC8));
-if(M2C_FIELD(q,s32*,0x100)==0) a=M2C_FIELD(q,s32*,0xF0);
-else if(M2C_FIELD(q,s32*,0x100)==1) a=(s32)M2C_FIELD(q,f32*,0xF0);
-else a=0;
-if(v.type==0) b=v.value.i;
-else if(v.type==1) b=(s32)v.value.f;
-else b=0;
+a=VariantInt((Variant*)(q+0xF0));
+b=VariantInt(&v);
 if(b!=a) {
 fn_8009AE54((s32)dest,&v);
 M2C_FIELD(p,f32*,0x1B8)=changed;
@@ -1280,6 +1277,7 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
 #pragma inline_depth(1)
 #pragma dont_inline off
 #pragma auto_inline off
+#pragma global_optimizer off
 M2C_UNK fn_8009AFF8(void **arg0,s32 value) {
 
 Variant *arg1=(Variant *)value;
@@ -1634,7 +1632,7 @@ extern "C" s32 fn_8000ED4C(const char *,...);
 extern "C" s32 fn_8009D604(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern const char lbl_803B8AD8[];
  s32 count=M2C_FIELD(arg0,s32*,4);
- s32 hash=(arg1+(arg1>>8))%17;
+ 
  s32 offset=0;
  for(s32 i=count;i>0;--i,offset+=0x54){
  u8 *entry=M2C_FIELD(arg0,u8**,0)+offset;
@@ -1644,6 +1642,7 @@ extern "C" s32 fn_8009D604(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  if(M2C_FIELD(entry,u16*,0)<=(u32)arg1 && M2C_FIELD(entry,u16*,2)>=(u32)arg1) range=1;
  if(range && !M2C_FIELD(entry,s32*,4))continue;
  if(!range && M2C_FIELD(entry,s32*,4))continue;
+ s32 hash=(arg1+(arg1>>8))%17;
  for(u8 *node=M2C_FIELD(entry+hash*4,u8**,12);node;node=M2C_FIELD(node,u8**,24)){
  if(M2C_FIELD(node,u16*,0)==(u32)arg1){
  ScriptDispatch *obj=0;
