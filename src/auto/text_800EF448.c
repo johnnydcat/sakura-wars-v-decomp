@@ -10173,6 +10173,7 @@ M2C_UNK fn_8010E414(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801B28A4(s32);
 extern "C" M2C_UNK fn_801A2FA0(s32, s32);
+#pragma global_optimizer off
 extern "C" M2C_UNK fn_8010E7F8(void *arg0, s32 arg1) {
     extern u8 lbl_803FBAC4[];
     extern u8 lbl_803BCBA0[];
@@ -10188,8 +10189,7 @@ extern "C" M2C_UNK fn_8010E7F8(void *arg0, s32 arg1) {
         fn_801B4214(M2C_FIELD(arg0, s32 *, 0x2C), 0x186A0);
         M2C_FIELD(arg0, ActorVt **, 0x2C)->v45(0x1A);
         if (GetFieldA8() != 0) {
-            fn_801A2FA0(lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, s32 *, 0xA8) : 0,
-                        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x238), s32 *, 0x5E4));
+            fn_801A2FA0(GetFieldA8(), M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x238), s32 *, 0x5E4));
         }
         fn_8000ECA8(lbl_803BCBA0 + 0x60);
         fn_80147574(arg0, 0);
@@ -10199,6 +10199,7 @@ extern "C" M2C_UNK fn_8010E7F8(void *arg0, s32 arg1) {
     }
     return (M2C_UNK) arg0;
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 void fn_8010EA5C(void *arg0) {
