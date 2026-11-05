@@ -591,8 +591,8 @@ extern const char lbl_803C1FE0[];
 extern s32 lbl_8056FF38;
 DelObj *obj;
 s32 handle;
-void *manager;
 u8 *p;
+void *manager;
 s32 i;
 obj=M2C_FIELD(arg0,DelObj**,0x58);
 if(obj) {delete obj;M2C_FIELD(arg0,s32*,0x58)=0;}
@@ -2943,6 +2943,58 @@ s32 fn_8018C2FC(void *arg0, s32 arg1) {
     fn_801CCE20(M2C_FIELD(arg0, void **, 0x64), fn_800116AC(), 0);
     return 1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8018C398(void *arg0, s32 arg1) {
+s32 fn_801CCFB4(void *,u32);
+void *fn_8037CF7C(s32,s32);
+M2C_UNK fn_8037EDD0(s32,s32,s32);
+void *fn_8000D760(s32);
+void *fn_800AF588(void *,void *,void *);
+s32 fn_8001BB14(s32);
+void *fn_8001E1F0(void *,void *);
+M2C_UNK fn_8001FB40(s32,s32,s32);
+void fn_800B43DC(void *,s32,void *);
+void fn_800B4614(void *,s32,void *);
+s32 size;
+void *p;
+s32 offset;
+void *obj;
+void *handle;
+s32 ready;
+void *slot;
+offset=arg1*4;
+obj=M2C_FIELD((u8 *)arg0+offset,void **,0x88);
+ready=0;
+handle=M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0x3C);
+if(M2C_FIELD(obj,s32 *,0x228)) {
+if(!fn_800B065C(M2C_FIELD(obj,s32 *,0x228))) return 0;
+ready=1;
+}
+if(M2C_FIELD(obj,s32 *,0x234)) {
+if(!fn_80020690(M2C_FIELD(obj,s32 *,0x234),(s32)fn_800BE474(handle,3),0)) return 0;
+ready=1;
+}
+if(ready) return 1;
+size=fn_801CCFB4(handle,1);
+slot=(u8 *)arg0+offset;
+M2C_FIELD(slot,void **,0x7C)=fn_8037CF7C(size,0);
+if(!M2C_FIELD(slot,void **,0x7C)) return 0;
+fn_8037EDD0(M2C_FIELD(slot,s32 *,0x7C),(s32)handle,size);
+p=fn_8000D760(0x7C);
+if(p) p=fn_800AF588(p,fn_800BE474(M2C_FIELD(slot,void **,0x7C),0),fn_800BE474(handle,2));
+M2C_FIELD(obj,void **,0x228)=p;
+if(!p) return 0;
+p=(void *)fn_8001BB14(0x3C);
+if(p) p=fn_8001E1F0(p,fn_800BE474(M2C_FIELD(slot,void **,0x7C),1));
+M2C_FIELD(obj,void **,0x234)=p;
+if(!p) return 0;
+fn_8001FB40(M2C_FIELD(obj,s32 *,0x234),(s32)fn_800BE474(handle,3),0);
+fn_800B43DC(M2C_FIELD(obj,void **,0x21C),3,M2C_FIELD(obj,void **,0x228));
+fn_800B4614(M2C_FIELD(obj,void **,0x21C),3,M2C_FIELD(obj,void **,0x234));
+return 0;
+}
+#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 extern "C" s32 fn_8018C560(void *arg0,s32 arg1) {
