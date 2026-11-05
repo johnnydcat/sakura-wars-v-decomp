@@ -1434,10 +1434,9 @@ s32 iosFree(u32 id, void *ptr) {
 
     enabled = OSDisableInterrupts();
     if (ptr != NULL) {
-        if (id > 7 || ((IOSHeap *)lbl_804E8080)[id].base == NULL) {
+        if (id > 7 || (heap = &((IOSHeap *)lbl_804E8080)[id], heap->base == NULL)) {
             ret = -4;
         } else {
-            heap = &((IOSHeap *)lbl_804E8080)[id];
             if ((u8 *)ptr >= heap->base + 0x10 && (u8 *)ptr <= heap->base + heap->size) {
                 c = (IOSChunk *)((u8 *)ptr - 0x10);
                 if (c->magic == 0xBABE0002) {
@@ -1466,7 +1465,7 @@ s32 iosFree(u32 id, void *ptr) {
                         if (n == (IOSChunk *)((u8 *)c + c->size + 0x10)) {
                             c->next = n->next;
                             if (c->next != NULL) c->next->prev = c;
-                            c->size = n->size + c->size + 0x10;
+                            c->size += n->size + 0x10;
                         }
                     }
                     p = c->prev;
@@ -1475,7 +1474,7 @@ s32 iosFree(u32 id, void *ptr) {
                         if (n == (IOSChunk *)((u8 *)p + p->size + 0x10)) {
                             p->next = n->next;
                             if (p->next != NULL) p->next->prev = p;
-                            p->size = n->size + p->size + 0x10;
+                            p->size += n->size + 0x10;
                         }
                     }
                     ret = 0;
@@ -4783,35 +4782,35 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  s32 *entry;
  s32 *paths;
  s32 n;
- u8 *base;
+ u32 base;
  u8 *top;
  s32 *dst;
  u32 j;
- base=(u8*)arg0;
+ base=(u32)arg0;
  paths=arg2;
  memset(arg0,0,0x2000);
  if(arg1==0) M2C_FIELD(base,s32*,8)=0;
  else {
  n=arg1;
- top=base+0x2000;
+ top=(u8*)(base+0x2000);
  entry=paths+arg1;
  while(--arg1, --entry, arg1>=0) {
  if(arg1<2 || arg1%2) {
  s=(u8*)*entry;
  top-=strlen((char*)s)+1;
  strcpy((char*)top,(char*)s);
- *entry=(s32)(top-base);
+ *entry=(s32)((u32)top-base);
  } else {
  s=(u8*)*entry;
  top-=fn_80220720(s)*4+1;
  fn_8034D3B0((s8*)top,(s8*)s);
- *entry=(s32)(top-base);
+ *entry=(s32)((u32)top-base);
  }
  }
- dst=(s32*)(base+((u32)(top-base)&~3)-(n+1)*4);
+ dst=(s32*)(base+((u32)((u32)top-base)&~3)-(n+1)*4);
  for(j=0;j<(u32)(n+1);j++) dst[j]=paths[j];
  dst[-1]=n;
- M2C_FIELD(base,s32*,8)=(s32)((u8*)dst-4-base);
+ M2C_FIELD(base,s32*,8)=(s32)((u32)dst-4-base);
  }
  return 1;
 }
