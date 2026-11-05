@@ -10132,6 +10132,36 @@ extern "C" void fn_8010A8F8(void *arg0) {
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x186A0);
     fn_8018CC3C(arg0);
 }
+
+extern "C" s32 fn_8010ADE0(void *arg0) {
+    u32 n;
+    u32 c;
+    s32 i;
+    s32 result;
+    u8 *p;
+
+    if (M2C_FIELD(arg0, u32 *, 0x60) == 4) {
+        return M2C_FIELD(arg0, s32 *, 0x8C) + 5;
+    }
+    c = 4 - M2C_FIELD(arg0, u32 *, 0x60);
+    n = (u32) fn_8039E1C8(c + 1);
+    if (n > 4U) {
+        if ((s32) n > 4) {
+            n = 4;
+        }
+        if ((s32) n < 0) {
+            n = 0;
+        }
+    }
+    p = (u8 *) arg0 + n * 4;
+    result = M2C_FIELD(p, s32 *, 0x8C);
+    for (i = n + 1; i < 5; i++) {
+        p = (u8 *) arg0 + i * 4;
+        M2C_FIELD(p, s32 *, 0x88) = M2C_FIELD(p, s32 *, 0x8C);
+    }
+    return result;
+}
+
 #pragma cplusplus reset
 
 #pragma dont_inline on
