@@ -8326,23 +8326,20 @@ M2C_UNK fn_800D1D80(void *arg0, f32 arg1) {
     Obj800D1D80 *p = arg0;
 
     for (i = 0; i < 8; i++) {
-        s32 x = p->a[i];
-        if (x) {
-            fn_8001A7F8(x, arg1);
+        if ((void *)p->a[i] != NULL) {
+            fn_8001A7F8(p->a[i], arg1);
         }
     }
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 8; j++) {
-            s32 x = p->b[i][j];
-            if (x) {
-                fn_8001A7F8(x, arg1);
+            if ((void *)p->b[i][j] != NULL) {
+                fn_8001A7F8(p->b[i][j], arg1);
             }
         }
     }
     for (i = 0; i < 2; i++) {
-        s32 x = p->c[i];
-        if (x) {
-            fn_8001A7F8(x, arg1);
+        if ((void *)p->c[i] != NULL) {
+            fn_8001A7F8(p->c[i], arg1);
         }
     }
 }
@@ -11250,7 +11247,7 @@ void fn_800E6C2C(void) {
     fn_800C11D4();
 }
 
-s32 fn_800E6C50(void *arg0, s8 *arg1) {
+s32 fn_800E6C50(void *arg0, const s8 *arg1) {
     void fn_8037D0E8(void *, s32);
     s32 v[5];
     void *obj;
