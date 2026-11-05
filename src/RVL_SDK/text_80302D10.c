@@ -3015,6 +3015,7 @@ void lowCallback(s32 arg0) {
     lowDone_8056F778 = 1;
 }
 
+#pragma global_optimizer off
 s32 __DVDCheckDevice(void) {
  void OSFatal(Color,Color,const char*);
  u32 OSGetPhysicalMem2Size(void);void __OSGetIOSRev(void*);
@@ -3026,51 +3027,54 @@ s32 __DVDCheckDevice(void) {
  extern u8 CheckBuffer_804E6140[];
  extern volatile s32 lowDone_8056F778,lowIntType_80570550;
  extern const char *__DVDDeviceErrorMessage[];
- u8 rev[8];u32 offset=0x460A0000;
+ u8 rev[8];u32 version;u32 offset=0x460A0000;
  if(OSGetPhysicalMem2Size()==0x8000000)return 1;
  __OSGetIOSRev(rev);
- if(rev[1]<30 || rev[1]>=254)return 1;
+ version=rev[1];
+ if(version<30 || version>=254)return 1;
  if(*(u8*)0x8000319C==0x81)offset=0x7ED40000;
  lowDone_8056F778=0;
  DVDLowUnencryptedRead(CheckBuffer_804E6140,32,offset,(void(*)(u32))lowCallback);
  while(!lowDone_8056F778){}
  switch(lowIntType_80570550){
- case 1:goto device;
  case 2:
  lowDone_8056F778=0;DVDLowRequestError((void(*)(void))lowCallback);
  while(!lowDone_8056F778){}
  DVDLowGetImmBufferReg();
- if(lowIntType_80570550!=1)goto fatal;
+ switch(lowIntType_80570550){case 1:break;default:goto fatal;}
  if((u32)DVDLowGetImmBufferReg()&0xFF000000)goto unavailable;
- if(((u32)DVDLowGetImmBufferReg()&0xFFFFFF)!=0x52100)goto device;
+ switch((s32)((u32)DVDLowGetImmBufferReg()&0xFFFFFF)){case 0x52100:break;default:goto device;}
  lowDone_8056F778=0;
  DVDLowReportKey((s32)CheckBuffer_804E6140,0x40000,0,(s32)lowCallback);
  while(!lowDone_8056F778){}
  switch(lowIntType_80570550) {
- case 1:goto device;
  case 2:
  lowDone_8056F778=0;DVDLowRequestError((void(*)(void))lowCallback);
  while(!lowDone_8056F778){}
  DVDLowGetImmBufferReg();
- if(lowIntType_80570550!=1)goto fatal;
+ switch(lowIntType_80570550){case 1:break;default:goto fatal;}
  if((u32)DVDLowGetImmBufferReg()&0xFF000000)goto unavailable;
  switch((s32)((u32)DVDLowGetImmBufferReg()&0xFFFFFF)){
  case 0x53100:case 0x52000:return 1;
  default:goto device;
  }
+ case 1:goto device;
  default:goto fatal;
  }
+ case 1:goto device;
  default:goto fatal;
  }
  device: {
- Color fg={255,255,255,0};Color bg={0,0,0,0};const char *msg;
+ Color bg={0,0,0,0};Color fg={255,255,255,0};const char *msg;const char **msgs;
  if(SCGetLanguage()==0)OSSetFontEncode(1);else OSSetFontEncode(0);
- if(SCGetLanguage()>6)msg=__DVDDeviceErrorMessage[1];else msg=__DVDDeviceErrorMessage[SCGetLanguage()];
+ msgs=__DVDDeviceErrorMessage;
+ if(SCGetLanguage()>6)msg=msgs[1];else msg=msgs[SCGetLanguage()];
  OSFatal(fg,bg,msg);return 0;
  }
  unavailable:return 0;
  fatal:__DVDShowFatalMessage();return 0;
 }
+#pragma global_optimizer reset
 
 s32 fn_8030A350(s32 arg0, void *arg1) {
     M2C_UNK OSReport(const void *, ...);
@@ -4638,17 +4642,17 @@ s32 EXIImm(s32 chan,s32 *buf,s32 len,s32 type,s32 callback){
  if((M2C_FIELD(exi,volatile u32*,12)&3)||!(M2C_FIELD(exi,volatile u32*,12)&4)){OSRestoreInterrupts(level);return 0;}
  M2C_FIELD(exi,s32*,4)=callback;
  if(callback){
- ((volatile u32*)0xCD006800)[chan*5]=(((volatile u32*)0xCD006800)[chan*5]&0x7F5)|8;
+ M2C_FIELD((u32)(chan*20)+0xCD000000,volatile u32*,0x6800)=(M2C_FIELD((u32)(chan*20)+0xCD000000,volatile u32*,0x6800)&0x7F5)|8;
  __OSUnmaskInterrupts(0x200000U>>(chan*3));
  }
  M2C_FIELD(exi,volatile u32*,12)|=2;
  if(type!=0){
  data=0;for(i=0;i<len;i++)data|=((u8*)buf)[i]<<((3-i)*8);
- ((volatile u32*)0xCD006800)[chan*5+4]=data;
+ M2C_FIELD((u32)(chan*20)+0xCD000000,volatile u32*,0x6810)=data;
  }
  M2C_FIELD(exi,s32**,20)=buf;
- M2C_FIELD(exi,s32*,16)=type==1?0:len;
- ((volatile u32*)0xCD006800)[chan*5+3]=(type<<2)|1|((len-1)<<4);
+ M2C_FIELD(exi,s32*,16)=type!=1?len:0;
+ M2C_FIELD((u32)(chan*20)+0xCD000000,volatile u32*,0x680C)=(type<<2)|1|((len-1)<<4);
  OSRestoreInterrupts(level);return 1;
 }
 
@@ -6891,6 +6895,67 @@ void __GXPEInit(void) {
     __OSUnmaskInterrupts(0x2000);
     __OSUnmaskInterrupts(0x1000);
     __peReg[5] |= 0xF;
+}
+
+void fn_80313770(void) {
+ void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
+ u8 *gx=__GXData;
+ u32 dirty=M2C_FIELD(gx,u32*,0x5FC);
+ if(dirty&1) fn_80315670();
+ if(dirty&2) fn_80315F20();
+ if(dirty&4) {
+ *(volatile u8*)0xCC008000=0x61;
+ *(volatile u32*)0xCC008000=M2C_FIELD(__GXData,u32*,0x254);
+ M2C_FIELD(__GXData,u16*,2)=0;
+ }
+ if(dirty&8) fn_803125F0();
+ if(dirty&16) fn_80312B80();
+ if(dirty&24) fn_803126A0();
+ dirty &= 0xFFFFFF00;
+ if(dirty) {
+ u32 mask=dirty&0xF00;
+ if(mask) {if(mask&256) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4106; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,168);}
+if(mask&512) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4107; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,172);}
+if(mask&1024) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4108; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,176);}
+if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,180);}
+}
+ {u32 mask=dirty&0x100F000;
+ if(mask) {
+ u32 reg=0x100E;
+ u8 *p;
+ if(mask&0x1000000) {
+ u32 value=M2C_FIELD(gx,u32*,0x254);
+ *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x1009; *(volatile u32*)0xCC008000=(value>>4)&7;
+ }
+ p=gx;
+ mask=(mask>>12)&15;
+ while(mask) {
+ if(mask&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xB8);}
+ mask>>=1; p+=4;reg++;
+ }
+ }}
+ {u32 mask=dirty&0x2FF0000;
+ if(mask) {
+ u32 reg=0x1040;
+ u8 *p;
+ if(mask&0x2000000) {
+ u32 value=M2C_FIELD(gx,u32*,0x254);
+ *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x103F; *(volatile u32*)0xCC008000=value&15;
+ }
+ p=gx;mask=(mask>>16)&255;
+ while(mask) {
+ u32 reg2=reg+16;
+ if(mask&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xC8);
+ *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg2; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xE8);}
+ mask>>=1;reg++;p+=4;
+ }
+ }}
+ if(dirty&0x4000000) {fn_803172F0(0);fn_803172F0(5);}
+ if(dirty&0x10000000) fn_80317130();
+ if(dirty&0x8000000) fn_80316E90();
+ M2C_FIELD(gx,u16*,2)=1;
+ }
+ M2C_FIELD(gx,u32*,0x5FC)=0;
 }
 
 #pragma dont_inline off
