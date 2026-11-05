@@ -40,7 +40,7 @@ static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
     M2C_UNK __OSGetPlayTime(void *, s32 *, s32 *);
     s32 ret = ESP_DiGetTicketView(0, ticket);
     if (ret != -1017) {
-        if (ret == 0) ret = __OSGetPlayTime(ticket, type, remain);
+        switch (ret) { case 0: ret = __OSGetPlayTime(ticket, type, remain); break; }
     }
     return ret;
 }
@@ -4111,6 +4111,7 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     u8 *s;
     s32 i;
     s32 n;
+    u32 j;
     s32 *dst;
 
     base = (u8 *)arg0;
@@ -4121,15 +4122,15 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
         n = arg1;
         top = base + 0x2000;
         i = n;
-        while (i-- > 0) {
+        while (--i >= 0) {
             s = (u8 *)arg2[i];
             top -= strlen((char *)s) + 1;
             strcpy((char *)top, (char *)s);
             arg2[i] = (s32)(top - base);
         }
         dst = (s32 *)(base + (((u32)(top - base)) & ~3)) - (n + 1);
-        for (i = 0; i <= n; i++) {
-            dst[i] = arg2[i];
+        for (j = 0; j < (u32)n + 1; j++) {
+            dst[j] = arg2[j];
         }
         dst[-1] = n;
         M2C_FIELD(arg0, s32 *, 8) = (s32)((u8 *)dst - 4 - base);
