@@ -6,7 +6,7 @@ static s16 lbl_804FA8C0[4][180];
 static u8 lbl_804FAE60[0x300];
 static u8 lbl_804FB160[0x480];
 extern u8 __OSEVStart[], __OSEVEnd[], __OSDBINTSTART[], __OSDBINTEND[], __OSDBJUMPSTART[], __OSDBJUMPEND[];
-extern __declspec(section ".text") u32 __OSEVSetNumber;
+extern u32 __OSEVSetNumber[];
 extern u32 __DBVECTOR[];
 extern char OSMessages_804279A0[];
 extern u32 *BI2DebugFlag_805706EC;
@@ -5274,7 +5274,7 @@ void OSClearContext(void *arg0) {
 void OSDumpContext(void *arg0) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); extern char lbl_80428110[440];
- u8 context[712]; u32 i; u8 *p; void *frame; const char *messages=lbl_80428110; void *old; s32 enabled;
+ u8 context[712]; u32 i; u8 *p; void *frame; s32 enabled; void *old; const char *messages=lbl_80428110;
  OSReport(messages,arg0);
  for(p=arg0,i=0;i<16;i++,p+=4) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)(p+0x40),*(u32 *)(p+0x40));
  OSReport(messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
@@ -9117,8 +9117,8 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     u32 count;
     u16 *ids;
     u16 *p;
-    u32 offset;
     u8 *entry;
+    u32 offset;
     u32 i;
     u32 j;
     char *name;
