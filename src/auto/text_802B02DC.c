@@ -91,7 +91,7 @@ void fn_802B0320(void *arg0, void *arg1) {
     }
 }
 
-s32 fn_802B03B0(WsdReader *arg0, u8 *arg1, s32 arg2) {
+s32 fn_802B03B0(const WsdReader *arg0, u8 *arg1, s32 arg2) {
     void *fn_802AFB70(u8, s32, void *);
     extern const f32 lbl_805751E8;
     u8 *ref;
@@ -128,31 +128,32 @@ s32 fn_802B03B0(WsdReader *arg0, u8 *arg1, s32 arg2) {
     return 1;
 }
 
-s32 fn_802B04D0(WsdReader *arg0,void *arg1,s32 arg2,s32 arg3) {
+s32 fn_802B04D0(WsdReader *arg0,WsdNoteInfo *arg1,s32 arg2,s32 arg3) {
 void *fn_802AFB70(u8,s32,void *);
 extern const f32 lbl_805751E8;
+s32 index=arg3;
 void *a; void *b; void *c; void *d;
 a=arg0->unk4;
 b=(u8 *)a+arg2*8;
 c=fn_802AFB70(M2C_FIELD(b,u8 *,0xC),M2C_FIELD(b,s32 *,0x10),(u8 *)a+8);
-d=(u8 *)fn_802AFB70(M2C_FIELD(c,u8 *,0x10),M2C_FIELD(c,s32 *,0x14),(u8 *)arg0->unk4+8)+arg3*8;
+d=(u8 *)fn_802AFB70(M2C_FIELD(c,u8 *,0x10),M2C_FIELD(c,s32 *,0x14),(u8 *)arg0->unk4+8)+index*8;
 c=fn_802AFB70(M2C_FIELD(d,u8 *,4),M2C_FIELD(d,s32 *,8),(u8 *)arg0->unk4+8);
-M2C_FIELD(arg1,s32 *,0)=M2C_FIELD(c,s32 *,0);
-M2C_FIELD(arg1,u8 *,4)=M2C_FIELD(c,u8 *,4);
-M2C_FIELD(arg1,u8 *,5)=M2C_FIELD(c,u8 *,8);
-M2C_FIELD(arg1,u8 *,6)=M2C_FIELD(c,u8 *,5);
-M2C_FIELD(arg1,u8 *,7)=M2C_FIELD(c,u8 *,6);
-M2C_FIELD(arg1,u8 *,8)=M2C_FIELD(c,u8 *,7);
-M2C_FIELD(arg1,u8 *,9)=M2C_FIELD(c,u8 *,12);
-M2C_FIELD(arg1,u8 *,12)=M2C_FIELD(c,u8 *,13);
+arg1->unk0=M2C_FIELD(c,s32 *,0);
+arg1->unk4=M2C_FIELD(c,u8 *,4);
+arg1->unk5=M2C_FIELD(c,u8 *,8);
+arg1->unk6=M2C_FIELD(c,u8 *,5);
+arg1->unk7=M2C_FIELD(c,u8 *,6);
+arg1->unk8=M2C_FIELD(c,u8 *,7);
+arg1->unk9=M2C_FIELD(c,u8 *,12);
+arg1->unkC=M2C_FIELD(c,u8 *,13);
 if(arg0->unk0->version>=0x101) {
-M2C_FIELD(arg1,u8 *,10)=M2C_FIELD(c,u8 *,14);
-M2C_FIELD(arg1,u8 *,11)=M2C_FIELD(c,u8 *,15);
-M2C_FIELD(arg1,f32 *,16)=M2C_FIELD(c,f32 *,16);
+arg1->unkA=M2C_FIELD(c,u8 *,14);
+arg1->unkB=M2C_FIELD(c,u8 *,15);
+arg1->unk10=M2C_FIELD(c,f32 *,16);
 } else {
-M2C_FIELD(arg1,u8 *,10)=0x40;
-M2C_FIELD(arg1,u8 *,11)=0;
-M2C_FIELD(arg1,f32 *,16)=lbl_805751E8;
+arg1->unkA=0x40;
+arg1->unkB=0;
+arg1->unk10=lbl_805751E8;
 }
 return 1;
 }
