@@ -12458,7 +12458,7 @@ M2C_FIELD(arg0,s32 *,0x44)=i;
 offset=i*0x14;
 j=0;
 pos=0;
-while(entry=offset+(char *)M2C_FIELD(arg0,void **,0x48),j<M2C_FIELD(entry,s32 *,0xC)) {
+while(entry=(void *)(offset+M2C_FIELD(arg0,s32 *,0x48)),j<M2C_FIELD(entry,s32 *,0xC)) {
 item=(char *)M2C_FIELD(entry,void **,0x10)+pos;
 fn_8038DC5C((char *)M2C_FIELD(M2C_FIELD(arg0,void **,0x38),void **,0x40)+0x40,M2C_FIELD(item,s32 *,0),-M2C_FIELD(item,f32 *,4));
 pos+=8; j++;
