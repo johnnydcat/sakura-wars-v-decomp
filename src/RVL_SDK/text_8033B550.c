@@ -1526,7 +1526,7 @@ void fn_8033DB60(void *arg0) {
     extern f32 lbl_805754A8, lbl_805754C0, lbl_805754B4, lbl_8056F834, lbl_8056F83C;
     extern u16 lbl_8056F840;
     f64 fn_802247DC(f32);
-    f32 len, nx, nz, c, s, x, y;
+    f32 len, nx, nz, x, y, c, s;
 
     len = fn_802247DC(M2C_FIELD(arg0, f32 *, 0x4d8) * M2C_FIELD(arg0, f32 *, 0x4d8) +
                       M2C_FIELD(arg0, f32 *, 0x4dc) * M2C_FIELD(arg0, f32 *, 0x4dc));
@@ -1548,8 +1548,8 @@ void fn_8033DB60(void *arg0) {
         return;
     }
     c = c / len;
-    s = s / len;
     M2C_FIELD(arg0, f32 *, 0x4ec) = c;
+    s = s / len;
     M2C_FIELD(arg0, f32 *, 0x4f0) = s;
     x = M2C_FIELD(arg0, f32 *, 0x4f4) + lbl_8056F83C * (c - M2C_FIELD(arg0, f32 *, 0x4f4));
     M2C_FIELD(arg0, f32 *, 0x4f4) = x;
@@ -1598,10 +1598,10 @@ void fn_8033DD00(void *arg0) {
 s32 fn_8033E6B0(void *arg0) {
  f32 minus[2], plus[2];
  Point8033E870 *p=(Point8033E870*)((u8*)arg0+0xF0);
- f32 x=M2C_FIELD(arg0,f32*,0xDC), y=M2C_FIELD(arg0,f32*,0xE0);
- f32 c=M2C_FIELD(arg0,f32*,0x4EC), s=M2C_FIELD(arg0,f32*,0x4F0), scale=M2C_FIELD(arg0,f32*,0x4D4);
- f32 dx=x*c+y*s, dy=y*c-x*s;
- dx*=scale;dy*=scale;
+ f32 scale, c, s, dy, dx, y, x;
+ x=M2C_FIELD(arg0,f32*,0xDC);y=M2C_FIELD(arg0,f32*,0xE0);
+ c=M2C_FIELD(arg0,f32*,0x4EC);s=M2C_FIELD(arg0,f32*,0x4F0);scale=M2C_FIELD(arg0,f32*,0x4D4);
+ dx=x*c+y*s;dy=y*c-x*s;dx*=scale;dy*=scale;
  do {
  if(p->state==0) {
  minus[0]=p->x-dx;minus[1]=p->y-dy;plus[0]=p->x+dx;plus[1]=p->y+dy;
@@ -4541,25 +4541,27 @@ s32 fn_8034F440(u32 arg0, u16 arg1) {
 #pragma optimization_level 4
 #pragma global_optimizer on
 void fn_8034F580(u8 *src, u8 *dst) {
-u32 *mask=(u32*)(src+16);
-u8 *data=src+M2C_FIELD(src,u32*,12);
-s32 size=M2C_FIELD(src,s32*,4);
-s32 link=M2C_FIELD(src,s32*,8);
-s32 out=0;
-s32 bits=0;
+s32 i, from, out, link, count, bits;
 u32 flags;
+u32 *mask;
+u8 *data;
+s32 size, pair;
+mask=(u32*)(src+16);
+data=src+M2C_FIELD(src,u32*,12);
+size=M2C_FIELD(src,s32*,4);
+link=M2C_FIELD(src,s32*,8);
+out=0; bits=0;
 do {
 if(bits==0) { flags=*mask++; bits=32; }
 if(flags & 0x80000000) dst[out++]=*data++;
 else {
-s32 pair=(src[link]<<8)|src[link+1];
-s32 count=pair>>12;
-s32 from=out-(pair&0xfff);
-s32 i;
+pair=(src[link]<<8)|src[link+1];
+count=pair>>12;
+from=out-(pair&0xfff);
 link+=2;
 if(count==0) count=*data++ +18;
 else count+=2;
-for(i=0;i<count;i++) dst[out++]=dst[from++ -1];
+for(i=0;i<count;i++) { dst[out]=dst[from-1]; out++; from++; }
 }
 flags<<=1;
 bits--;
@@ -4653,7 +4655,7 @@ M2C_UNK fn_8034FC30(s32 encode, const u8 *string, void **pfont, s32 *pglyph) {
     return (s32) string;
 }
 
-M2C_UNK fn_8034FD30(s32 arg0, void *arg1, s32 *arg2, s32 *arg3) {
+M2C_UNK fn_8034FD30(s32 encoding, u8 *p, s32 *arg2, s32 *arg3) {
 extern s32 lbl_80570734;
 extern void *lbl_80570738,*lbl_8057073C;
 s32 fn_8034F440(u32,u16);
@@ -4661,33 +4663,27 @@ u8 *fn_80354DE0(u8*,u32*);
 u16 *fn_80354F00(u16*,u32*);
 u8 fn_80354F70(u32);
 u16 fn_80354FF0(u32);
-u32 code=0;
+u32 code;
 void *font;
-u32 ch=0;
-s32 encoding=arg0;
-u8 *p=arg1;
-switch(arg0) {
+u16 ch;
+ch=0;code=0;
+switch(encoding) {
 case 0:
-ch=*(u8*)arg1;font=lbl_8057073C;
-if(ch) p=(u8*)arg1+1;
+ch=*p;font=lbl_8057073C;
+if(ch) p++;
 break;
 case 1:
-ch=*(u8*)arg1;font=lbl_80570738;
+ch=*p;font=lbl_80570738;
 if(ch) {
-s32 lead=0;
-p=(u8*)arg1+1;
-if((ch>=0x81 && ch<=0x9F)||(ch>=0xE0 && ch<=0xFC))lead=1;
-if(lead) {
-u32 next=*p;
-s32 trail=0;
-if(next>=0x40 && next<=0xFC && next!=0x7F)trail=1;
-if(trail) { ch=(u16)(*p | (ch<<8));p++; }
+p++;
+if(IsSjisLeadByte(ch) && IsSjisTrailByte(*p)) {
+ch=(ch<<8)|*p++;
 }
 }
 break;
 case 3:p=fn_80354DE0(p,&code);break;
 case 4:p=(u8*)fn_80354F00((u16*)p,&code);break;
-case 5:code=*(u32*)arg1;if(code)p=(u8*)arg1+4;break;
+case 5:code=*(u32*)p;if(code)p+=4;break;
 }
 if(code) {
 font=lbl_8057073C;encoding=0;
@@ -5770,12 +5766,14 @@ s32 fn_80353580(void *arg0) {
     return priority;
 }
 
+#pragma push
+#pragma dont_inline on
 void *fn_803535C0(void *arg0,s32 arg1){
 #pragma dont_inline on
 extern volatile s32 RunQueueBits_80570780;
 extern volatile s32 RunQueueHint_8057077C;
 extern u8 lbl_804EE670[256];
-void *q,*next,*prev,*p;
+void *q,*prev,*next,*p;
 switch(M2C_FIELD(arg0,u16*,0x2C8)){
 case 1:
 fn_80353510(arg0);
@@ -5813,9 +5811,9 @@ break;
 case 2:RunQueueHint_8057077C=1;M2C_FIELD(arg0,s32*,0x2D0)=arg1;break;
 }
 return 0;
-#pragma dont_inline reset
-}
 
+}
+#pragma pop
 void fn_80353770(void *arg0, s32 arg1) {
     void *fn_803535C0(void *, s32);
 
@@ -5916,35 +5914,41 @@ OSRestoreInterrupts(level);return 0;
 }
 
 s32 fn_80354340(s32 arg0) {
-    void *thread=(void*)arg0;
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void *fn_803535C0(void *, s32);
     void *SelectThread(s32);
     extern volatile s32 RunQueueHint_8057077C;
     s32 enabled, previous, effective;
+    s32 state;
+    void *thread=(void*)arg0;
     void *next, *prev, *queue, *owner, *mutex, *head;
     enabled=OSDisableInterrupts();
     previous=M2C_FIELD(thread,s32*,0x2CC);
     M2C_FIELD(thread,s32*,0x2CC)=previous+1;
     if(previous==0) {
-        switch(M2C_FIELD(thread,u16*,0x2C8)) {
-        case 2: RunQueueHint_8057077C=1; M2C_FIELD(thread,u16*,0x2C8)=1; break;
-        case 1: fn_80353510(thread); break;
-        case 4:
+        state=M2C_FIELD(thread,u16*,0x2C8);
+        if(state==2) goto running;
+        if(state==1) goto ready;
+        if(state==4) goto waiting;
+        goto reschedule;
+        running: {
+        RunQueueHint_8057077C=1; M2C_FIELD(thread,u16*,0x2C8)=1; goto reschedule; }
+        ready: { fn_80353510(thread); goto reschedule; }
+        waiting: {
             next=M2C_FIELD(thread,void**,0x2E0);
             prev=M2C_FIELD(thread,void**,0x2E4);
-            if(next==NULL) M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,4)=prev;
+            if(!next) M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,4)=prev;
             else M2C_FIELD(next,void**,0x2E4)=prev;
-            if(prev==NULL) M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,0)=next;
+            if(!prev) M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,0)=next;
             else M2C_FIELD(prev,void**,0x2E0)=next;
             M2C_FIELD(thread,s32*,0x2D0)=32;
             queue=M2C_FIELD(thread,void**,0x2DC);
             prev=M2C_FIELD(queue,void**,4);
-            if(prev==NULL) M2C_FIELD(queue,void**,0)=thread;
+            if(!prev) M2C_FIELD(queue,void**,0)=thread;
             else M2C_FIELD(prev,void**,0x2E0)=thread;
             M2C_FIELD(thread,void**,0x2E4)=prev;
-            M2C_FIELD(thread,void**,0x2E0)=NULL;
+            M2C_FIELD(thread,void**,0x2E0)=0;
             M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,4)=thread;
             mutex=M2C_FIELD(thread,void**,0x2F0);
             if(mutex) {
@@ -5960,8 +5964,8 @@ s32 fn_80354340(s32 arg0) {
                     owner=fn_803535C0(owner,effective);
                 } while(owner);
             }
-            break;
         }
+        reschedule:
         if(RunQueueHint_8057077C) SelectThread(0);
     }
     OSRestoreInterrupts(enabled);
