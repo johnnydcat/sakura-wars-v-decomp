@@ -382,7 +382,7 @@ s32 fn_80079C30(void *arg0, f32 *arg1, f32 *arg2) {
     return 1;
 }
 
-void fn_80079CEC(void) {
+void fn_80079CEC(void *arg0) {
 
 }
 
