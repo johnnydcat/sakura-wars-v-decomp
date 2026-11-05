@@ -3437,17 +3437,17 @@ void *fn_800FA468(void *arg0) {
     return arg0;
 }
 
-s32 fn_800FA5E0(void *arg0, s32 arg1) {
-    s32 fn_800F92E0();
-    s32 fn_800F95D4();
-    s32 fn_801C8110(void *, s32);
-
+#pragma cplusplus on
+extern "C" s32 fn_800F92E0();
+extern "C" s32 fn_800F95D4();
+extern "C" s32 fn_801C8110(void *, s32);
+extern "C" s32 fn_800FA5E0(void *arg0, s32 arg1) {
     switch (arg1) {
     case 7:
         if (M2C_FIELD(arg0, s32 *, 0x78) != 0) {
             return 0;
         }
-        if ((*(s32 (**)(void *, s32))(M2C_FIELD(arg0, u8 **, 0x10) + 0x50))(arg0, 6) != 0) {
+        if (((ActorVt *) arg0)->v18(6) != 0) {
             return 0;
         }
         if (fn_800F95D4() == 0) {
@@ -3465,7 +3465,7 @@ s32 fn_800FA5E0(void *arg0, s32 arg1) {
     }
     return fn_801C8110(arg0, arg1);
 }
-
+#pragma cplusplus reset
 s32 fn_800FA6A8(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_800F92E0();
     s32 fn_801C7CC8();
