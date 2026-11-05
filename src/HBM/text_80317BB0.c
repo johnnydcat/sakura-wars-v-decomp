@@ -16,7 +16,6 @@ extern "C" { static inline void SetHBMPaneColor(void *pane,u32 index,u8 value) {
     ((HBMAnimatedPane*)pane)->SetColorElement(index,value);
 } }
 #pragma cplusplus reset
-static inline void StoreHBMColorByte(u8 *p, f32 v) { *p = (u8)v; }
 typedef struct HBMVoice { u8 pad[0x2E1C]; u8 active; u8 pad2[3]; struct HBMVoice *next,*prev; s32 type; } HBMVoice;
 typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
 static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 y, f32 x) { p->x=x; p->y=y; }
@@ -3208,7 +3207,7 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
     f32 frame, bias;
-    HBMColor color;
+    u8 color;
     u8 *resource;
     u8 *track;
     u8 *animation;
@@ -3247,8 +3246,8 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
             if(group[4]>0) {
                 for(;j<group[4];tracks++,j++) {
                     track=group+*tracks;
-                    color.c.r=(u8)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame)+bias);
-                    SetHBMPaneColor(arg2,track[1],color.c.r);
+                    StoreHBMColorByte(&color,fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame)+bias);
+                    SetHBMPaneColor(arg2,track[1],color);
                 }
             }
             break;
