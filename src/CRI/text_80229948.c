@@ -10804,6 +10804,26 @@ s32 fn_8027B170(s32 arg0) {
     return 0;
 }
 
+s32 fn_8027B92C(s32 arg0) {
+    s32 fn_8027E748(s32, s32);
+    s32 fn_80280CC4(s32, s32);
+    s32 fn_80280CE4(s32, s32);
+    s32 a;
+    s32 b;
+
+    if (fn_8027E748(arg0, 5) == 0) {
+        a = 1;
+    } else {
+        a = fn_80280CC4(arg0, 6) | fn_80280CE4(arg0, 6);
+    }
+    if (fn_8027E748(arg0, 6) == 0) {
+        b = 1;
+    } else {
+        b = fn_80280CC4(arg0, 7) | fn_80280CE4(arg0, 7);
+    }
+    return (a != 0) && (b != 0);
+}
+
 s32 fn_8027C098(void *arg0) {
     s32 fn_80280CE4(s32, s32);
     s32 fn_80280CF4(s32, s32);
