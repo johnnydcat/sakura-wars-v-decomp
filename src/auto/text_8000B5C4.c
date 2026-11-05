@@ -7151,6 +7151,40 @@ M2C_UNK fn_8001A7B0(void *arg0) {
     }
 }
 
+void fn_8001A974(void *arg0) {
+s32 fn_8001EA6C(void *,u32);
+s32 fn_8001ED50(void *,u32);
+void fn_8001D424(void *);
+s32 fn_80021FC4(UnkStack80021FC4 *);
+s32 fn_80022054(UnkStack80021FC4 *);
+s32 fn_80362980(void *);
+M2C_UNK fn_80363004(void *);
+M2C_UNK fn_80363074(void *);
+M2C_UNK fn_8039E270();
+extern s32 lbl_805709A0;
+u32 i;
+void *ctx;
+u32 flags=M2C_FIELD(arg0,u32*,0);
+if((flags&0x10000000)&&(flags&0x80000000)&&!(flags&0x08000000)&&!(flags&0x40000000)) {
+fn_8001EA6C(M2C_FIELD(arg0,void**,0x70),M2C_FIELD(arg0,u32*,8));
+ctx=(void*)lbl_805709A0;
+flags=M2C_FIELD(M2C_FIELD(arg0,void**,0xC),u32*,4);
+if((flags&2)&&M2C_FIELD(arg0,s32*,0xB8)) return;
+if((flags&0x10)&&M2C_FIELD(arg0,s32*,0xBC)) return;
+if(M2C_FIELD(arg0,s32*,0xA4)) fn_8039E270((u8*)arg0+0x40,fn_80362980(ctx));
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0xC),u32*,4)&0x40) fn_80363004(ctx);
+if((M2C_FIELD(M2C_FIELD(arg0,void**,0xC),u32*,4)&0x200)&&M2C_FIELD(arg0,void**,0x74)) fn_80021FC4(M2C_FIELD(arg0,UnkStack80021FC4**,0x74));
+for(i=0;i<M2C_FIELD(arg0,u32*,0xB0);i++) {
+if(M2C_FIELD(arg0,void***,0xAC)[i]) {
+fn_8001ED50(M2C_FIELD(arg0,void**,0x70),i);
+fn_8001D424(M2C_FIELD(arg0,void***,0xAC)[i]);
+}
+}
+if((M2C_FIELD(M2C_FIELD(arg0,void**,0xC),u32*,4)&0x200)&&M2C_FIELD(arg0,void**,0x74)) fn_80022054(M2C_FIELD(arg0,UnkStack80021FC4**,0x74));
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0xC),u32*,4)&0x40) fn_80363074(ctx);
+}
+}
+
 s32 fn_8001AE30(void *arg0) {
     void fn_8001A298(void *);
     M2C_UNK fn_8001AC78(void *, s32, s32, s32, s32, s32);
@@ -27916,6 +27950,7 @@ char buffer[512];
 va_list list;
 u32 raw;
 s32 len;
+u32 length;
 char *end;
 s8 c1,c4;
 u8 c2,c3;
@@ -27931,9 +27966,9 @@ buffer[5]=')';buffer[6]='/';buffer[7]=0;
 len=strlen(buffer);
 __builtin_va_info(&list);
 vsnprintf(buffer+len,510-len,(const char*)fmt,list);
-len=strlen(buffer);
-buffer[len]='\n';
-end=(char*)len+(u32)buffer;
+length=strlen(buffer);
+buffer[length]='\n';
+end=(char*)(length+(u32)buffer);
 end[1]=0;
 fn_8000EC04(1,(s32)buffer);
 }
