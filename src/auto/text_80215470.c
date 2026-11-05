@@ -31,3 +31,27 @@ public:
     }
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma exceptions on
+#pragma use_lmw_stmw on
+extern "C" void *fn_80215470(u8 *base, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
+u8 *result=base;
+if(base) {
+*(u32 *)base=size;
+*((u32 *)base+1)=count;
+result=base+0x10;
+if(ctor) {
+PartialArray pa(result,size,count,dtor);
+u8 *p;
+for(pa.done=0,p=result;pa.done<count;pa.done++) {
+ctor(p,1);
+p+=size;
+}
+}
+}
+return result;
+}
+#pragma use_lmw_stmw reset
+#pragma exceptions reset
+#pragma cplusplus reset
