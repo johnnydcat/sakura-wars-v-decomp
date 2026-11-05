@@ -6426,6 +6426,38 @@ void fn_800BB2C4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r0 & 0xFFFFF7FF);
 }
 
+f32 fn_800BB2F8(void *arg0, u8 arg1, f32 farg0) {
+void *fn_80363EEC(void *);
+u8 fn_803653D4(void *, u8);
+extern const f32 lbl_80571E40;
+f32 var_f0, var_f1;
+s32 var_r0, var_r4, var_r4_2, var_r4_3, var_r5;
+void *temp_r3;
+temp_r3 = fn_80363EEC(arg0);
+if (!temp_r3) return lbl_80571E40;
+var_r4=0;
+if(arg1>=0x20U && arg1<=0x7EU) var_r4=1;
+if(var_r4) var_r0=0;
+else {
+var_r5=1; var_r4_2=0;
+if(arg1>=0x81U && arg1<=0x9FU) var_r4_2=1;
+if(!var_r4_2) {
+var_r4_3=0;
+if(arg1>=0xE0U) var_r4_3=1;
+if(!var_r4_3) var_r5=0;
+}
+var_r0=3; if(var_r5) var_r0=1;
+}
+if(!var_r0) {
+var_f1=(f32)fn_803653D4(temp_r3,arg1);
+var_f0=(f32)M2C_FIELD(temp_r3,u16*,0xDE2);
+} else {
+var_f1=(f32)M2C_FIELD(temp_r3,u16*,0xDE0);
+var_f0=(f32)M2C_FIELD(temp_r3,u16*,0xDE2);
+}
+return var_f1*(farg0/var_f0);
+}
+
 f32 fn_800BB714(void *arg0,u8 *arg1,BB714Arg arg2,s32 arg3,s32 arg4){
 extern s32 lbl_8056FE78;
 extern const f32 lbl_80571E40;
@@ -17226,6 +17258,31 @@ void *fn_800EE378(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA4) = 0;
     M2C_FIELD(arg0, s32 *, 0xA0) = 0;
     return arg0;
+}
+
+#pragma cplusplus on
+extern "C" void *fn_800EE3F4(void *arg0, s32 arg1) {
+extern u8 lbl_803F7948[];
+DelObj10 *p;
+VTask *q;
+if(arg0) {
+p=M2C_FIELD(arg0,DelObj10 **,0x98);
+M2C_FIELD(arg0,void **,0x10)=lbl_803F7948;
+if(p) {delete p; M2C_FIELD(arg0,void **,0x98)=0;}
+q=M2C_FIELD(arg0,VTask **,0x94);
+if(q) {q->v11(); M2C_FIELD(arg0,void **,0x94)=0;}
+q=M2C_FIELD(arg0,VTask **,0xa0);
+if(q) {q->v11(); M2C_FIELD(arg0,void **,0xa0)=0;}
+q=M2C_FIELD(arg0,VTask **,0x9c);
+if(q) {q->v11(); M2C_FIELD(arg0,void **,0x9c)=0;}
+if(M2C_FIELD(arg0,s32 *,0xa4)) {fn_80010E90(M2C_FIELD(arg0,s32 *,0xa4),0); M2C_FIELD(arg0,s32 *,0xa4)=0;}
+fn_800BBE84((u8 *)arg0+0x5a8,-1);
+fn_80215728((u8 *)arg0+0xa8,fn_800B9988,0xa0,8);
+if(arg0) fn_80093D04(arg0,0);
+if(arg1>0) fn_80017884(arg0);
+}
+return arg0;
+#pragma cplusplus reset
 }
 
 void fn_800EE540(void) {
