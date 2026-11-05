@@ -895,7 +895,7 @@ void fn_8022CC38(void) {
 M2C_UNK fn_8022CC3C(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
-    M2C_UNK fn_8022CC64();
+    void fn_8022CC64(void);
 
     fn_802371E4();
     fn_8022CC64();
@@ -8643,6 +8643,7 @@ s32 fn_8025A244(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_80257BE8(void *,s32);
 void fn_80260990();
 extern s32 lbl_80471F20[];
+s32 offset;
 s32 count;
 u8 *p;
 u8 *dest;
@@ -8651,7 +8652,8 @@ s32 *table;
 if(arg0==0) {
 p=(u8 *)lbl_80471F20[0x16];
 count=lbl_80471F20[0x15];
-dest=(u8 *)(arg1*4+(s32)p);
+offset=arg1*4;
+dest=p+offset;
 for(i=0;i<count;i++) {
 if(M2C_FIELD(p,s32 *,0xB08)==2) M2C_FIELD(dest,s32 *,0xB10)=arg2;
 dest+=0xDC0;
@@ -15291,8 +15293,11 @@ s32 fn_8028E5E0(s32 arg0, s32 arg1) {
             val = 0x7FFFFFFFFFFFFFFFLL;
         }
     }
-    if (val >= 0 && val > 0x7FFFFFFF) {
-        val = 0x7FFFFFFF;
+    if (val < 0) {
+        return val;
+    }
+    if (val > 0x7FFFFFFF) {
+        return 0x7FFFFFFF;
     }
     return val;
 }
