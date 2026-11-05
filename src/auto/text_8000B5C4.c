@@ -25804,7 +25804,6 @@ void fn_800619A4(void *arg0) {
  f32 epsilon;
  f32 one;
  f32 height,height2;
- f32 epsilon2;
  one=lbl_805716E4;
  epsilon=lbl_805716E8;
  cur=arg0;
@@ -25822,12 +25821,12 @@ void fn_800619A4(void *arg0) {
  }
  cur=M2C_FIELD(cur,void**,0x80);
  }
- epsilon2=lbl_805716E8; cur=arg0;
+ epsilon=lbl_805716E8; cur=arg0;
  while(cur && (candidate2=M2C_FIELD(cur,void**,0x80))!=0) {
  height2=M2C_FIELD(cur,f32*,0x70); previous2=cur;
  while(candidate2) {
  next2=M2C_FIELD(candidate2,void**,0x80);
- if(fn_8039DF18(height2-M2C_FIELD(candidate2,f32*,0x70))<epsilon2) {
+ if(fn_8039DF18(height2-M2C_FIELD(candidate2,f32*,0x70))<epsilon) {
  if(M2C_FIELD(cur,f32*,0x74)<M2C_FIELD(candidate2,f32*,0x74)) fn_80061C28(arg0,cur,candidate2);
  fn_800617C8(candidate2,1);
  M2C_FIELD(previous2,void**,0x80)=next2;
