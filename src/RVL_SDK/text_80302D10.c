@@ -1934,6 +1934,43 @@ s32 fn_8030D120(void) {
     return 0;
 }
 
+#pragma push
+#pragma scheduling off
+void SetExiInterruptMask(s32 arg0, void *arg1) {
+    void __OSMaskInterrupts(u32);
+    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
+    s32 fn_803507B0(M2C_UNK);
+    extern u8 Ecb_804E6320[];
+    u8 *ecb;
+
+    ecb = Ecb_804E6320;
+    switch (arg0) {
+    case 0:
+        if ((M2C_FIELD(arg1, s32 *, 0) == 0 && M2C_FIELD(ecb, s32 *, 0x80) == 0) ||
+            (M2C_FIELD(arg1, s32 *, 0xC) & 0x10)) {
+            __OSMaskInterrupts(0x410000);
+            return;
+        }
+        __OSUnmaskInterrupts(0x410000);
+        return;
+    case 1:
+        if (M2C_FIELD(arg1, s32 *, 0) == 0 || (M2C_FIELD(arg1, s32 *, 0xC) & 0x10)) {
+            __OSMaskInterrupts(0x80000);
+            return;
+        }
+        __OSUnmaskInterrupts(0x80000);
+        return;
+    case 2:
+        if (fn_803507B0(0x19) == 0 || (M2C_FIELD(arg1, s32 *, 0xC) & 0x10)) {
+            __OSMaskInterrupts(0x40);
+            return;
+        }
+        __OSUnmaskInterrupts(0x40);
+        return;
+    }
+}
+#pragma pop
+
 s32 fn_8030D710(s32 chan, s32 *buf, s32 len, s32 type)
 {
     s32 EXIImm(s32, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -2369,24 +2406,23 @@ u8 *fn_80310660(s32 arg0, s32 arg1) {
     s32 fn_803151D0(void *);
     s32 stage;
     s32 ret;
-    s32 idx;
 
     stage = fn_803151A0((void *)arg0);
     ret = fn_803151D0((void *)arg0);
-    idx = arg1 % 8;
+    arg1 = arg1 % 8;
     if ((u32)(stage - 8) > 2U) {
         if (stage == 6) {
             if ((u8)ret != 0) {
-                return (u8 *)__GXData + idx * 0x10 + 0x358;
+                return (u8 *)__GXData + arg1 * 0x10 + 0x358;
             }
-            return (u8 *)__GXData + idx * 0x10 + 0x2D8;
+            return (u8 *)__GXData + arg1 * 0x10 + 0x2D8;
         }
         if ((u8)ret != 0) {
-            return (u8 *)__GXData + idx * 0x10 + 0x2D8;
+            return (u8 *)__GXData + arg1 * 0x10 + 0x2D8;
         }
-        return (u8 *)__GXData + idx * 0x10 + 0x258;
+        return (u8 *)__GXData + arg1 * 0x10 + 0x258;
     }
-    return (u8 *)__GXData + idx * 0x10 + 0x258;
+    return (u8 *)__GXData + arg1 * 0x10 + 0x258;
 }
 
 void *fn_80310750(u32 arg0) {
