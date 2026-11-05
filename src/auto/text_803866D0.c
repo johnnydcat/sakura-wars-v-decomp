@@ -5415,6 +5415,35 @@ void fn_8039E5AC(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x2C) = M2C_FIELD(arg1, f32 *, 0x2C);
 }
 
+M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2) {
+    f32 *arg1 = (f32 *)mtx;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 x2;
+    f32 y2;
+    f32 z2;
+
+    if (arg2 == NULL) {
+        return;
+    }
+    if (arg2 == arg0) {
+        x = arg1[3] + (arg2[0] * arg1[0] + arg2[1] * arg1[1] + arg2[2] * arg1[2]);
+        y = arg1[7] + (arg2[0] * arg1[4] + arg2[1] * arg1[5] + arg2[2] * arg1[6]);
+        z = arg1[11] + (arg2[0] * arg1[8] + arg2[1] * arg1[9] + arg2[2] * arg1[10]);
+        arg0[0] = x;
+        arg0[1] = y;
+        arg0[2] = z;
+    } else {
+        x2 = arg1[3] + (arg2[0] * arg1[0] + arg2[1] * arg1[1] + arg2[2] * arg1[2]);
+        y2 = arg1[7] + (arg2[0] * arg1[4] + arg2[1] * arg1[5] + arg2[2] * arg1[6]);
+        z2 = arg1[11] + (arg2[0] * arg1[8] + arg2[1] * arg1[9] + arg2[2] * arg1[10]);
+        arg0[0] = x2;
+        arg0[1] = y2;
+        arg0[2] = z2;
+    }
+}
+
 void fn_8039E6D0(f32 (*arg0)[4], s32 arg1, f32 (*arg2)[4], s32 arg3) {
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
 
@@ -8033,13 +8062,13 @@ s32 fn_803A4F18(void*,s32,s32,s32);
 s32 oldCount=M2C_FIELD(arg0,s32*,0x10);
 s32 oldVertex=M2C_FIELD(arg0,s32*,8);
 if(oldCount&1) {
-M2C_FIELD(arg0,u16**,12)[oldCount]=M2C_FIELD(arg0,u16**,12)[oldCount-1];
-M2C_FIELD(arg0,u16**,12)[M2C_FIELD(arg0,s32*,16)+1]=M2C_FIELD(arg0,u16**,12)[M2C_FIELD(arg0,s32*,16)-1];
-M2C_FIELD(arg0,u16**,12)[M2C_FIELD(arg0,s32*,16)+2]=M2C_FIELD(arg0,s32*,8);
+M2C_FIELD(arg0,u16**,12)[oldCount]=M2C_FIELD(arg0,u16**,12)[(u32)(oldCount-1)];
+M2C_FIELD(arg0,u16**,12)[(u32)(M2C_FIELD(arg0,s32*,16)+1)]=M2C_FIELD(arg0,u16**,12)[(u32)(M2C_FIELD(arg0,s32*,16)-1)];
+M2C_FIELD(arg0,u16**,12)[(u32)(M2C_FIELD(arg0,s32*,16)+2)]=M2C_FIELD(arg0,s32*,8);
 M2C_FIELD(arg0,s32*,16)+=3;
 } else {
-M2C_FIELD(arg0,u16**,12)[oldCount]=M2C_FIELD(arg0,u16**,12)[oldCount-1];
-M2C_FIELD(arg0,u16**,12)[M2C_FIELD(arg0,s32*,16)+1]=M2C_FIELD(arg0,s32*,8);
+M2C_FIELD(arg0,u16**,12)[oldCount]=M2C_FIELD(arg0,u16**,12)[(u32)(oldCount-1)];
+M2C_FIELD(arg0,u16**,12)[(u32)(M2C_FIELD(arg0,s32*,16)+1)]=M2C_FIELD(arg0,s32*,8);
 M2C_FIELD(arg0,s32*,16)+=2;
 }
 if(!fn_803A4F18(arg0,arg1,arg2,arg3)) {
