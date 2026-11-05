@@ -11708,8 +11708,10 @@ s32 fn_800DB77C(void) {
     return lbl_8056FEE0;
 }
 
+typedef struct UnkDC004 { s32 a, b, c; } UnkDC004;
+extern const UnkDC004 lbl_803ED7FC;
+
 void fn_800DC004(void *arg0) {
-    extern M2C_UNK lbl_803ED7FC;
     extern const f32 lbl_805720E0;
     s32 state;
     s32 temp_r5_2;
