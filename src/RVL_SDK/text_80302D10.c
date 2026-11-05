@@ -1321,6 +1321,39 @@ void fn_80309470(void) {
     }
 }
 
+void fn_803094D0(u32 arg0) {
+    M2C_UNK DCFlushRange(void *, s32);
+    s32 fn_80347320(void *, void *, s32, void *, void *);
+    s32 fn_80348000(void *, void *, void *);
+    extern void (*lbl_80570540[2])(s32, s32);
+    extern u8 lbl_804E5EE0[];
+    extern s32 lbl_8057053C;
+    void (*cb)(s32, s32);
+    NandState *work = (NandState *) lbl_804E5EE0;
+    u32 count;
+
+    count = lbl_8057053C + 1;
+    if (arg0 == count * 0x80) {
+        if (lbl_8057053C == 0) {
+            work->bufs[0].index = count % 7;
+        }
+        DCFlushRange(&work->bufs[0], 0x80);
+        if (fn_80347320(work->file, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
+            if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
+                cb = lbl_80570540[0];
+                if (cb != NULL) {
+                    cb(2, 0);
+                }
+            }
+        }
+    } else {
+        cb = lbl_80570540[0];
+        if (cb != NULL) {
+            cb(2, 0);
+        }
+    }
+}
+
 void fn_80309730(u32 arg0) {
     s32 fn_80347320(void *, void *, s32, void *, void *);
     void fn_803095D0();
@@ -2020,6 +2053,7 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     OSRestoreInterrupts(level);
     return 1;
 }
+#pragma pop
 
 #pragma push
 #pragma scheduling off
@@ -2541,14 +2575,14 @@ u8 *fn_80310660(s32 arg0, s32 arg1) {
                 return (u8 *)__GXData + arg1 * 0x10 + 0x358;
             }
             return (u8 *)__GXData + arg1 * 0x10 + 0x2D8;
-        } else {
-            if ((u8)ret != 0) {
-                return (u8 *)__GXData + arg1 * 0x10 + 0x2D8;
-            }
-            return (u8 *)__GXData + arg1 * 0x10 + 0x258;
         }
+        if ((u8)ret != 0) {
+            return (u8 *)__GXData + arg1 * 0x10 + 0x2D8;
+        }
+        return (u8 *)__GXData + arg1 * 0x10 + 0x258;
+    } else {
+        return (u8 *)__GXData + arg1 * 0x10 + 0x258;
     }
-    return (u8 *)__GXData + arg1 * 0x10 + 0x258;
 }
 
 void *fn_80310750(u32 arg0) {
@@ -2583,6 +2617,54 @@ void GXInitFifoBase(void *fifo, void *base, u32 size)
     }
     OSRestoreInterrupts(enabled);
 }
+
+s32 fn_803119E0(void) {
+    M2C_UNK OSReport(const void *, ...);
+    extern u8 lbl_804E6A84[];
+    extern u8 lbl_804E6A60[];
+    extern u8 lbl_805705E8;
+    extern u8 lbl_805705E9;
+    extern u8 lbl_804222A0[];
+    extern u8 lbl_804222B8[];
+    u32 same;
+    u32 aStart;
+    u32 bStart;
+    u32 aEnd;
+    u32 bEnd;
+    s32 d1;
+    s32 d2;
+    s32 overlap;
+
+    same = 0;
+    if (lbl_805705E8 == 0 || lbl_805705E9 == 0) {
+        return 0;
+    }
+    aStart = M2C_FIELD(lbl_804E6A60, u32 *, 0);
+    bStart = M2C_FIELD(lbl_804E6A84, u32 *, 0);
+    if (bStart == aStart) {
+        same = 1;
+    }
+    aEnd = M2C_FIELD(lbl_804E6A60, u32 *, 4);
+    bEnd = M2C_FIELD(lbl_804E6A84, u32 *, 4);
+    if (bEnd == aEnd) {
+        same++;
+    }
+    if (same == 2) {
+        return 1;
+    }
+    d1 = bEnd - aStart;
+    d2 = aEnd - bStart;
+    overlap = 0;
+    if ((d1 > 0 && d2 > 0) || (d1 < 0 && d2 < 0)) {
+        overlap = 1;
+    }
+    if (overlap) {
+        OSReport(lbl_804222A0);
+        OSReport(lbl_804222B8, M2C_FIELD(lbl_804E6A60, u32 *, 0), M2C_FIELD(lbl_804E6A60, u32 *, 4));
+    }
+    return 0;
+}
+
 #pragma global_optimizer reset
 u8 fn_80312050(void) {
     extern u8 lbl_805705E9;
@@ -3167,10 +3249,10 @@ u32 fn_803140F0(f32 farg0) {
 
     scale = (u32) (lbl_80575418 / farg0) & 0x1FF;
     *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
-    M2C_FIELD(gx, u16 *, 2) = 0;
     reg = 0;
     reg = __rlwimi(reg, scale, 0, 23, 31);
+    gx = __GXData;
+    M2C_FIELD(gx, u16 *, 2) = 0;
     reg = __rlwimi(reg, 0x4E, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u32 *, 0x23C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x23C),
