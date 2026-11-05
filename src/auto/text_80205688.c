@@ -2,6 +2,9 @@
 #include "common.h"
 typedef struct StringNode { s32 unk0, unk4; void *str; s32 unkC, unk10; } StringNode;
 #pragma cplusplus on
+struct OwnedObject { u8 pad[0x10]; virtual ~OwnedObject(); };
+extern "C" M2C_UNK fn_80010E90(void *, s32);
+extern "C" M2C_UNK fn_80011CA0(s32);
 struct ScriptObject {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -43,7 +46,7 @@ void *fn_80205688(void *arg0, M2C_UNK arg1) {
 }
 
 void *fn_802056EC(u8 *arg0, s32 arg1) {
-    M2C_UNK fn_8020596C(void *);
+    void fn_8020596C(void *);
     M2C_UNK fn_8037D0E8(void *, s32);
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -201,9 +204,9 @@ f32 old, next;
 if (M2C_FIELD(arg0,u32 *,4)&8) {
 mgr=fn_80095D1C(0x105);
 old=M2C_FIELD(arg0,f32 *,0xA0);
-next=M2C_FIELD(arg0,f32 *,0xA0)+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
+next=old+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
 M2C_FIELD(arg0,f32 *,0xA0)=next;
-delta=(s32)M2C_FIELD(arg0,f32 *,0xA0)-(s32)old;
+delta=(s32)next-(s32)old;
 if(delta>0) fn_8006F7E4((u8*)arg0+0xCC,delta);
 value=fn_8006F794((u8*)arg0+0xCC);
 if(value==6) value=-1;
@@ -323,7 +326,7 @@ s32 fn_802065C0(void *arg0) {
 }
 
 void fn_80206C74(void *arg0) {
-    M2C_UNK fn_8020596C(void *);
+    void fn_8020596C(void *);
     M2C_UNK fn_8009429C(void *, s32 *);
     s32 sp8;
 
