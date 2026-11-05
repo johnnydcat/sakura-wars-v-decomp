@@ -2924,6 +2924,10 @@ s32 fn_80237B70(u16 *arg0, s32 arg1, u8 *arg2, u8 *arg3) {
     return 0;
 }
 
+s32 fn_80237BC0(u16 *arg0, s32 arg1, s16 *arg2, s16 *arg3) {
+    return 0;
+}
+
 s32 fn_80237F30(u16 *arg0, s32 arg1, s16 *arg2) {
     if (arg1 < 0x10) {
         return -1;
