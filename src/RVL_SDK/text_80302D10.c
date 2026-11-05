@@ -1861,7 +1861,8 @@ void fn_80306BF0(u32 arg0) {
  void *def;
  void *block=(void *)lbl_80570530;
  void (*cb)(s32,void *);
- lbl_805704B4=lbl_805704B0=0;
+ lbl_805704B4=0;
+ lbl_805704B0=0;
  def=&lbl_804E5D20[0];
  lbl_80570530=(s32)def;
  M2C_FIELD(block,s32*,0xC)=10;
@@ -6212,7 +6213,7 @@ void fn_80312C40(void) {
     *(s8 *)0xCC008000 = 0x48;
 }
 
-void fn_80312C50(u32 coord,s32 type,u32 source,u32 matrix,u32 normalize,s32 post) {
+void fn_80312C50(s32 coord,s32 type,s32 source,u32 matrix,u32 normalize,s32 post) {
  u32 reg,row,form,dual;
  u8 *gx,*slot;
  reg=0;form=0;row=5;
@@ -6237,7 +6238,7 @@ case 11:row=12;break;
  reg=0;reg=__rlwimi(reg,form,2,29,29);reg=__rlwimi(reg,row,7,20,24);
  break;
  case 0:
- reg=0;reg|=2;reg=__rlwimi(reg,form,2,29,29);reg=__rlwimi(reg,row,7,20,24);
+ reg=0;reg=__rlwinm(reg,0,31,29)|2;reg=__rlwimi(reg,form,2,29,29);reg=__rlwimi(reg,row,7,20,24);
  break;
  case 2:case 3:case 4:case 5:case 6:case 7:case 8:case 9:
  reg=0;reg=__rlwimi(reg,form,2,29,29);reg=__rlwimi(reg,1,4,25,27);
@@ -6253,14 +6254,16 @@ case 11:row=12;break;
  M2C_FIELD(gx,u32*,0x5FC)|=0x10000<<coord;
  dual=0;dual=__rlwimi(dual,post-64,0,26,31);dual=__rlwimi(dual,normalize,8,23,23);
  M2C_FIELD(slot,u32*,0xE8)=dual;
- if(coord==0) { M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,6,20,25); }
-else if(coord==1) { M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,12,14,19); }
-else if(coord==2) { M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,18,8,13); }
-else if(coord==3) { M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,24,2,7); }
-else if(coord==4) { M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,0,26,31); }
-else if(coord==5) { M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,6,20,25); }
-else if(coord==6) { M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,12,14,19); }
-else { M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,18,8,13); }
+ switch(coord) {
+ case 0: M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,6,20,25); break;
+case 1: M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,12,14,19); break;
+case 2: M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,18,8,13); break;
+case 3: M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,24,2,7); break;
+case 4: M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,0,26,31); break;
+case 5: M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,6,20,25); break;
+case 6: M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,12,14,19); break;
+default: M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,18,8,13); break;
+ }
  M2C_FIELD(gx,u32*,0x5FC)|=0x4000000;
 }
 
