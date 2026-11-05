@@ -6211,13 +6211,13 @@ if(align) {
 skip=8-align;
 if(M2C_FIELD(arg0,s32*,0xC)<skip) fn_8023B294(arg0);
 n=M2C_FIELD(arg0,s32*,0xC);
-if(skip>n) { M2C_FIELD(arg0,s32*,0xC)=0; M2C_FIELD(arg0,s32*,0x10)+=n; }
+if(skip>n) { M2C_FIELD(arg0,s32*,0x10)+=n; M2C_FIELD(arg0,s32*,0xC)=0; }
 else { M2C_FIELD(arg0,s32*,0xC)=n-skip; M2C_FIELD(arg0,s32*,0x10)+=skip; }
 }
 if(M2C_FIELD(arg0,s32*,0xC)<12) fn_8023B294(arg0);
 n=M2C_FIELD(arg0,s32*,0xC);
-if(n<12) { M2C_FIELD(arg0,s32*,0xC)=0; M2C_FIELD(arg0,s32*,0x10)+=n; bits=0; }
-else { n-=12; M2C_FIELD(arg0,s32*,0xC)=n; M2C_FIELD(arg0,s32*,0x10)+=12; bits=(M2C_FIELD(arg0,s32*,8)>>n)&0xFFF; }
+if(n<12) { M2C_FIELD(arg0,s32*,0x10)+=n; M2C_FIELD(arg0,s32*,0xC)=0; bits=0; }
+else { n-=12; M2C_FIELD(arg0,s32*,0xC)=n; value=M2C_FIELD(arg0,s32*,8)>>n; M2C_FIELD(arg0,s32*,0x10)+=12; bits=value&0xFFF; }
 goto check;
 for(;;) {
 if((u32)(bits&0xFFF)==0xFFF) return 1;
@@ -6226,11 +6226,11 @@ bits <<=4;
 if(M2C_FIELD(arg0,s32*,12)<4) fn_8023B294(arg0);
 n=M2C_FIELD(arg0,s32*,12);
 if(n<4) { M2C_FIELD(arg0,s32*,12)=0; M2C_FIELD(arg0,s32*,16)+=n; value=0; }
-else { n-=4; M2C_FIELD(arg0,s32*,12)=n; M2C_FIELD(arg0,s32*,16)+=4; value=(M2C_FIELD(arg0,s32*,8)>>n)&15; }
+else { n-=4; M2C_FIELD(arg0,s32*,12)=n; value=M2C_FIELD(arg0,s32*,8)>>n; M2C_FIELD(arg0,s32*,16)+=4; value &=15; }
 bits |= value;
 check:
 stream=M2C_FIELD(arg0,void**,4); vt=M2C_FIELD(stream,void**,0);
-end=(M2C_FIELD(vt,s32(**)(void*,s32,void*),0x24)(stream,1,vt)==0 && M2C_FIELD(arg0,s32*,12)==0 && M2C_FIELD(arg0,s32*,0x24)==0);
+if (M2C_FIELD(vt,s32(**)(void*,s32,void*),0x24)(stream,1,vt)==0 && M2C_FIELD(arg0,s32*,12)==0 && M2C_FIELD(arg0,s32*,0x24)==0) end=1; else end=0;
 if(end) return -1;
 
 }
@@ -17428,7 +17428,10 @@ static inline s32 SelectSlot_80270088(s32 arg0) {
     if (fn_80280CF4(arg0, 2) != 0) {
         return 1;
     }
-    return fn_80280CF4(arg0, 3) != 0 ? 2 : 0;
+    if (fn_80280CF4(arg0, 3) != 0) {
+        return 2;
+    }
+    return 0;
 }
 
 s32 fn_8026F470(void *arg0) {
@@ -19657,8 +19660,6 @@ if(last) { *arg2=fn_802573D0(last); return last; }
 return 0;
 }
 
-#pragma push
-#pragma opt_propagation off
 #pragma global_optimizer off
 s32 fn_80276340(void *arg0) {
 void fn_802778A8(void *,void *);
@@ -19671,7 +19672,7 @@ s32 tmp[8]; s32 count; s32 n,t; s32 rate,amount;
 void *state,*base,*sub,*obj; s32 delta;
 state=M2C_FIELD(arg0,void**,0x2068);
 if(fn_8027E748((s32)arg0,6)==0) {
-sub=(u8*)arg0+0xE00; base=(u8*)arg0+0xDD4;
+sub=(void*)((s32)arg0+0xE00); base=(void*)((s32)arg0+0xDD4);
 if(M2C_FIELD(sub,s32*,0)==0) delta=0;
 else {
 fn_802778A8((u8*)sub+4,tmp);tmp[6]=0;fn_8027F824(tmp,&t,&n);
@@ -19708,7 +19709,6 @@ fn_8027ECB0((u8*)arg0+0xE00,-1);
 M2C_FIELD(state,s32*,8)=0xC0;return 0;
 }
 #pragma global_optimizer reset
-#pragma pop
 
 #pragma push
 #pragma global_optimizer on
