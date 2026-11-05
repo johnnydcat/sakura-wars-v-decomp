@@ -10228,7 +10228,6 @@ M2C_UNK fn_803A5CBC(s32 arg0, s32 arg1, s32 arg2) {
     u32 t[20];
     u32 *p;
     s32 i;
-    f32 scale;
     if (arg0 && arg1 && arg2) {
         fn_8039EBFC(t,arg1,0x50);
         p=t;
@@ -10236,10 +10235,9 @@ M2C_UNK fn_803A5CBC(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0,f32 *,0)=*(f32 *)&t[4];
         M2C_FIELD(arg0,f32 *,4)=*(f32 *)&t[5];
         M2C_FIELD(arg0,f32 *,8)=*(f32 *)&t[6];
-        scale=lbl_80575C2C;
-        M2C_FIELD(arg0,f32 *,0x10)=(f32)(s32)t[0]/scale;
-        M2C_FIELD(arg0,f32 *,0x14)=(f32)(s32)t[1]/scale;
-        M2C_FIELD(arg0,f32 *,0x18)=(f32)(s32)t[2]/scale;
+        M2C_FIELD(arg0,f32 *,0x10)=(f32)(s32)t[0]/32768.0f;
+        M2C_FIELD(arg0,f32 *,0x14)=(f32)(s32)t[1]/32768.0f;
+        M2C_FIELD(arg0,f32 *,0x18)=(f32)(s32)t[2]/32768.0f;
         fn_803A5454(arg0,&t[8],fn_803A5324(t[8]),fn_803A5770);
         M2C_FIELD(arg0,u32 *,0x38)=((t[12]&255) | (t[13]&255)<<8) | (t[15]<<24 | (t[14]&255)<<16);
         fn_803A580C(arg0);
