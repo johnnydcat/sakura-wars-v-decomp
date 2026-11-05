@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+M2C_UNK fn_801751E8(void *);
 #pragma cplusplus on
 extern "C" void fn_8019AA40(void *, s32);
 extern "C" s32 fn_8019A894(void *);
@@ -6868,7 +6869,7 @@ void fn_80362410(void *,s32,s32);
 M2C_UNK fn_80362950(s32); M2C_UNK fn_80362980(s32); M2C_UNK fn_80362968(s32); M2C_UNK fn_8039E28C();
 extern s32 lbl_805709A0;
 extern const f32 lbl_80573528;
-u8 *p=arg0;
+s32 p=(s32)arg0;
 DrawQuad v;
 f32 rect[4];
 f32 z;
@@ -11713,7 +11714,7 @@ f32 limit, old;
 s32 done;
 flags=M2C_FIELD(arg0,u32 *,0x14);
 if (!(flags&0x40000000)) {
-if ((flags&0x20000000)==0) goto end;
+switch(flags&0x20000000) { case 0: goto end; }
 limit=M2C_FIELD(arg0,f32 *,0x100);
 done=0;
 if (limit>lbl_80573694 && M2C_FIELD(arg0,f32 *,0xF8)>=limit) done=1;
@@ -12398,6 +12399,47 @@ return arg0;
 M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return arg0;
 }
+
+void fn_801B5FE4(void *arg0) {
+extern void *lbl_8056FFC8;
+extern f32 lbl_805736C0,lbl_805736CC,lbl_805736D0,lbl_805736D4;
+f32 fn_8039DF18(f32);
+f32 zero, threshold, rate, limit, dt, value, start;
+u8 *p;
+s32 i;
+if (!(M2C_FIELD(arg0,u32*,4)&0x40000000) && M2C_FIELD(arg0,s32*,0xAC)!=0) {
+zero=lbl_805736C0;
+if(M2C_FIELD(arg0,f32*,0x94)>zero) {
+if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)!=0x0ED00000) zero=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
+M2C_FIELD(arg0,f32*,0x94)-=zero;
+return;
+}
+rate=lbl_805736D0;
+p=(u8*)arg0+0x4C;
+limit=lbl_805736D4;
+i=0;
+threshold=lbl_805736CC;
+do {
+if(!(fn_8039DF18(M2C_FIELD(p,f32*,0)-M2C_FIELD(p,f32*,8))<threshold)) {
+if(M2C_FIELD(p,f32*,0x10)>zero) {
+dt=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000 ? zero : M2C_FIELD(lbl_8056FFC8,f32*,0x50));
+M2C_FIELD(p,f32*,0x10)-=dt;
+} else {
+dt=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000 ? zero : M2C_FIELD(lbl_8056FFC8,f32*,0x50));
+value=rate*dt+M2C_FIELD(p,f32*,0xC);
+M2C_FIELD(p,f32*,0xC)=value;
+if(value>limit) M2C_FIELD(p,f32*,0)=M2C_FIELD(p,f32*,8);
+else {
+start=M2C_FIELD(p,f32*,4);
+M2C_FIELD(p,f32*,0)=M2C_FIELD(p,f32*,0xC)*(M2C_FIELD(p,f32*,8)-start)+start;
+}
+}
+}
+i++;p+=0x18;
+}while(i<2);
+}
+}
+
 s32 fn_801B69D8(void *arg0) {
     s32 fn_801B6EE0();
     f32 fn_8039DF18(f32);
@@ -15083,6 +15125,55 @@ s32 fn_801C548C(void *arg0) {
  }
  }
  }
+}
+
+s32 fn_801C55D4(void *arg0) {
+    void *q;
+    void **list;
+    void *item;
+    s32 i;
+    s32 n;
+
+    if (fn_80020690(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), s32 *, 0x74), 0, 1) == 0) {
+        return 0;
+    }
+    if (fn_80020690(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), s32 *, 0x70), 0, 1) == 0) {
+        return 0;
+    }
+    q = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0);
+    for (i = 0; i < M2C_FIELD(M2C_FIELD(q, void **, 0x6C), s32 *, 0x14); i++) {
+        list = M2C_FIELD(M2C_FIELD(q, void **, 0x6C), void ***, 0x18);
+        if (list == NULL || (u32)i >= M2C_FIELD(M2C_FIELD(q, void **, 0x6C), u32 *, 0x14)) {
+            item = NULL;
+        } else {
+            item = list[i];
+        }
+        if (M2C_FIELD(item, s32 *, 0x90) == 0) {
+            return 0;
+        }
+    }
+    n = M2C_FIELD(q, s32 *, 0x34);
+    for (i = 0; i < n; i++) {
+        list = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), void ***, 0x2C);
+        if (list == NULL || (u32)i >= M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), u32 *, 0x34)) {
+            item = NULL;
+        } else {
+            item = list[i];
+        }
+        if (fn_80020690((s32)item, 0, 1) == 0) {
+            return 0;
+        }
+        list = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), void ***, 0x24);
+        if (list == NULL || (u32)i >= M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0), u32 *, 0x34)) {
+            item = NULL;
+        } else {
+            item = list[i];
+        }
+        if (fn_800B065C((s32)item) == 0) {
+            return 0;
+        }
+    }
+    return 1;
 }
 
 #pragma cplusplus on
