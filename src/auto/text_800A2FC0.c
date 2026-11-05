@@ -386,7 +386,8 @@ typedef struct Vec12 {
 extern Vec12 lbl_803ED664;
 typedef struct { u8 pad0[0x44]; f32 timer; u32 unk48; u32 state; u8 pad50[0x6C]; f32 duration, elapsed; } StateDAAB4;
 extern void *lbl_8056FEDC;
-extern f32 lbl_805720B0, lbl_805720B4, lbl_805720B8, lbl_805720BC, lbl_805720C0, lbl_805720C4;
+extern f32 lbl_805720B0, lbl_805720B4, lbl_805720C0, lbl_805720C4;
+extern const f32 lbl_805720B8, lbl_805720BC;
 
 typedef struct Pair {
     s32 unk0;
@@ -9564,29 +9565,28 @@ s32 offset;
 s32 i;
 s32 j;
 s32 k;
-s32 value0,value1;
 u32 a,b;
 void *p;
+void *e;
 fn_8036E2B0();
 fn_8036E4CC(3,1);
 fn_8036E564(M2C_FIELD(arg0,s32*,0x34));
 for(i=0,offset=0;i<M2C_FIELD(arg0,s32*,0x88);offset+=0x5B0,i++){
 p=(u8*)M2C_FIELD(arg0,void**,0x8C)+offset;
-value0=M2C_FIELD(p,s32*,0x5A8);
-a=fn_800BF5A0(arg0,value0,M2C_FIELD(p,s32*,0x5A0),255);
+a=fn_800BF5A0(arg0,M2C_FIELD(p,s32*,0x5A8),M2C_FIELD(p,s32*,0x5A0),255);
 p=(u8*)M2C_FIELD(arg0,void**,0x8C)+offset;
-value1=M2C_FIELD(p,s32*,0x5AC);
-b=fn_800BF5A0(arg0,value1,M2C_FIELD(p,s32*,0x5A4),255);
+b=fn_800BF5A0(arg0,M2C_FIELD(p,s32*,0x5AC),M2C_FIELD(p,s32*,0x5A4),255);
 p=(u8*)M2C_FIELD(arg0,void**,0x8C)+offset;
 M2C_FIELD(p,s32*,0x5A8)=M2C_FIELD(p,s32*,0x5A0);
 p=(u8*)M2C_FIELD(arg0,void**,0x8C)+offset;
 M2C_FIELD(p,s32*,0x5AC)=M2C_FIELD(p,s32*,0x5A4);
 if(a || b){
+p=(u8*)M2C_FIELD(arg0,void**,0x8C)+offset;
 for(j=0;j<5;j++){
 for(k=0;k<6;k++){
-p=(u8*)M2C_FIELD(arg0,void**,0x8C)+offset+((j*6+k)*0x30);
-M2C_FIELD(p,u32*,0x14)=(M2C_FIELD(p,u32*,0x14)&0xFFFFFF)|(a<<24);
-M2C_FIELD(p,u32*,0x2C)=(M2C_FIELD(p,u32*,0x2C)&0xFFFFFF)|(b<<24);
+e=(u8*)p+(j*6+k)*0x30;
+M2C_FIELD(e,u32*,0x14)=(M2C_FIELD(e,u32*,0x14)&0xFFFFFF)|(a<<24);
+M2C_FIELD(e,u32*,0x2C)=(M2C_FIELD(e,u32*,0x2C)&0xFFFFFF)|(b<<24);
 }
 }
 fn_8036E6F8((s32)M2C_FIELD(arg0,void**,0x8C)+offset,0x3C,0x3C);
