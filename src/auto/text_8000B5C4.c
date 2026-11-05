@@ -2386,8 +2386,8 @@ s32 fn_80010D1C(s32 arg0) {
     s32 fn_8037D1B4(s32, s32, s32, s32);
     extern u8 lbl_8043B320[];
     extern s32 lbl_8056FCA8;
-    void *obj;
     s32 temp;
+    void *obj;
     u8 *bytes;
     if (lbl_8056FCA8 == 0) {
         fn_80017BB0();
@@ -14387,6 +14387,30 @@ void fn_8004F7E8(void *arg0) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
+void *fn_8004F900(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+ void fn_80022978();
+ void fn_8037E2BC(void *);
+ extern u8 lbl_803E67B8[];
+ extern const f32 lbl_805714C0;
+ u32 **p;
+ u32 x;
+ fn_80022978(arg0);
+ M2C_FIELD(arg0,void**,4)=lbl_803E67B8;
+ fn_8037E2BC((u8*)arg0+0x38);
+ fn_80022E60(arg0);
+ p=M2C_FIELD(arg0,u32***,0x2C);
+ x=*p[0];
+ if(ABDA_SWAP32(x)<1U) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return arg0; }
+ x=*p[1];
+ if(ABDA_SWAP32(x)<2U) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return arg0; }
+ M2C_FIELD(arg0,s32*,0x30)=0;
+ M2C_FIELD(arg0,f32*,0x34)=lbl_805714C0;
+ return arg0;
+}
+#pragma pop
+
 void *fn_8004F9D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8037E394(void *, s32);
     M2C_UNK fn_80022A28(void *, s32);
@@ -16691,6 +16715,34 @@ f32 fn_8005CDC0(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     case 2:
     case 3:
         return farg0 + fn_8039E128(diff);
+    }
+}
+
+void fn_8005CF6C(void *arg0, f32 *arg1, void *arg2, f32 *arg3) {
+    M2C_UNK fn_8039E414(void *, void *);
+    M2C_UNK fn_8039E5C8(f32 *, void *, f32 *);
+    f32 mtx[12];
+    s32 cond;
+    u32 raw;
+
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), u32 *, 0x30);
+    if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
+        cond = M2C_FIELD(arg0, s32 *, 0x60) == 0;
+    } else {
+        cond = M2C_FIELD(arg0, s32 *, 0x60);
+    }
+    if (cond) {
+        if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
+            fn_8039E5C8(arg1, arg2, arg3);
+        } else {
+            fn_8039E414(mtx, arg2);
+            fn_8039E5C8(arg1, mtx, arg3);
+        }
+    } else {
+        arg1[0] = arg3[0];
+        arg1[1] = arg3[1];
+        arg1[2] = arg3[2];
+        arg1[3] = arg3[3];
     }
 }
 
