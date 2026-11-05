@@ -5878,15 +5878,15 @@ void fn_800B95D0(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-u8 fn_800B95F0(void *arg0, UnkBB714 *arg1, u8 arg2) {
+s8 fn_800B95F0(void *arg0, UnkBB714 *arg1, u8 arg2) {
 u16 fn_800B97C4(void*,u16*);
 s32 fn_8021864C(void*,s32,s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 M2C_UNK fn_800179FC(s32,void*,...);
 extern const char lbl_803B9640[];
+void *entry;
 u16 hash;
 void *p;
-void *entry;
 hash=fn_800B97C4(arg0,(u16*)arg1);
 for(p=M2C_FIELD(arg0,void**,0x1608);p;p=M2C_FIELD(p,void**,0x24)) {
 if(M2C_FIELD(p,u16*,0x1C)==hash && fn_8021864C(p,(s32)arg1,0x1C)==0) {
