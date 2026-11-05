@@ -3415,9 +3415,9 @@ s32 fn_801B2D10(void*,s32); void *fn_801B3700(void*,void*,s32,s32); void fn_801B
 extern void *lbl_8056FF88; extern const f32 lbl_805733CC,lbl_805733B8;
 s32 mode; f32 amount,scale; void **list; u32 count; s32 manager; void *resource; u32 i,index; void *owner,*actor,*p,*table,*source,*world,*mgr;
 if(!(M2C_FIELD(arg0,u32*,0x48)&0x21)){
-mgr=lbl_8056FF88;world=lbl_8056FFBC;
+world=lbl_8056FFBC;mgr=lbl_8056FF88;
 count=M2C_FIELD(world,u32*,0xBB0);list=(void**)((u8*)world+0xBB4);
-if(mgr)manager=M2C_FIELD(mgr,s32*,0x88);else manager=0;
+manager=mgr?M2C_FIELD(mgr,s32*,0x88):0;
 if(manager){
 owner=M2C_FIELD(arg0,void**,0x4C);
 if(!M2C_FIELD(owner,void**,0x21C))resource=0;
@@ -4412,12 +4412,12 @@ extern "C" void *fn_80193FC0(void *arg0) {
 #pragma cplusplus reset
 
 void fn_80194068(void *arg0) {
-    M2C_UNK fn_801940B4(void);
+    void fn_801940B4(void *);
     void *fn_800A6B60(void);
     M2C_UNK fn_801BE2D0(void *);
     void *obj;
 
-    fn_801940B4();
+    fn_801940B4(arg0);
     obj = fn_800A6B60();
     M2C_FIELD(obj, s32 *, 0x18) = (s32) (M2C_FIELD(obj, s32 *, 0x18) & 0xF10F7FFF);
     fn_801BE2D0(arg0);
