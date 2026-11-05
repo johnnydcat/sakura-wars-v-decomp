@@ -5988,6 +5988,36 @@ void fn_8039F0EC(void) {
 
 }
 
+void fn_8039F0F0(f32 farg0, f32 farg1, const char *fmt, ...) {
+    typedef struct {
+        char gpr;
+        char fpr;
+        char reserved[2];
+        char *input_arg_area;
+        char *reg_save_area;
+    } va_list_t[1];
+    s32 fn_8039F23C(void);
+    s32 fn_8039F22C(void);
+    M2C_UNK fn_8039F59C(s32, s32, s32, s32, s32, s32, s32, s32, u8 *);
+    void fn_803A1938(void);
+    extern s32 lbl_80570BE0;
+    s32 vsnprintf(s32, s32, const char *, va_list);
+    u8 buf[0x80];
+    va_list_t list;
+    s32 v;
+    s32 w;
+
+    if (lbl_80570BE0 != 0) {
+        buf[0x7F] = 0;
+        __builtin_va_info(&list);
+        vsnprintf((s32) buf, 0x7F, fmt, (void *) list);
+        fn_803A1938();
+        v = fn_8039F23C();
+        w = fn_8039F22C();
+        fn_8039F59C((s32) farg0, (s32) farg1, v, v, w & 0xFF, (w >> 8) & 0xFF, (w >> 16) & 0xFF, w >> 24, buf);
+    }
+}
+
 void fn_8039F200(void) {
 
 }
@@ -11232,7 +11262,7 @@ end:
 }
 
 #pragma use_lmw_stmw on
-s32 fn_803AE6B4(s32 arg0,s32 arg1,u8 *arg2) {
+s32 fn_803AE6B4(s32 arg0,s32 buffer,u8 *arg2) {
 s32 fn_803AE4B4(void *,void *);
 s32 fn_803AEB8C(void *,s32);
 void fn_803AEBE8(void *,u8 *,u32,s32);
@@ -11240,10 +11270,12 @@ s32 fn_803AECAC(void *);
 f32 fn_803AED40(void *);
 M2C_UNK fn_803AEDE8(void *);
 extern u8 *lbl_8056FC10;
+u8 *arg1=(u8 *)buffer;
 f32 f;
 s32 type;
 s32 len;
-s32 out;
+u32 header;
+u8 *out;
 u8 *p;
 switch((s32)(M2C_FIELD(arg2,u32 *,8)&0x7FFFFFFF)) {
 case 0:
@@ -11264,9 +11296,10 @@ arg2=(u8 *)fn_803AE4B4((void *)arg0,p?p+12:lbl_8056FC10);
 break;
 }
 len=fn_803AEB8C((void *)arg0,(s32)arg2);
+header=((len-1)<<2)|(type|0x80);
+*arg1=header;
 out=arg1+1;
-*(u8 *)arg1=((len-1)<<2)|(type|0x80);
-fn_803AEBE8((void *)arg0,(u8 *)out,(u32)arg2,len);
+fn_803AEBE8((void *)arg0,out,(u32)arg2,len);
 out+=len;
 return out-arg1;
 }
