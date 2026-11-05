@@ -1,5 +1,14 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriUpdateState {
+    void (*begin)(s32); s32 begin_arg;
+    void (*end)(s32); s32 end_arg;
+    void (*before_update)(s32); s32 before_arg;
+    void (*after_update)(s32); s32 after_arg;
+    s32 unk20, state;
+} CriUpdateState;
+extern CriUpdateState lbl_80453638;
+extern u8 lbl_80450E30[];
 static inline void CriOffsets8025E2F8(s32 *offsets, s32 x, s32 y, s16 *size) {
  s32 y16, y8, x16, x8;
  x8=x*8; x16=x*16; y8=y*8; y16=y*16;
