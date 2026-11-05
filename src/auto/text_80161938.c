@@ -285,6 +285,7 @@ void fn_80161C18(void *arg0) {
 #pragma global_optimizer reset
 #pragma global_optimizer on
 void fn_801621D8(void *arg0) {
+#pragma global_optimizer reset
     M2C_UNK fn_80162FC8(void *);
     M2C_UNK fn_803ABC68(void *);
     s32 temp_r4;
