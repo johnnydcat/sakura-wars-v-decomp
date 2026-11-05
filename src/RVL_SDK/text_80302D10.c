@@ -841,6 +841,8 @@ void fn_80306B20(void) {
     fn_8030BF10(0x20000, fn_80306BF0);
 }
 
+#pragma push
+#pragma auto_inline off
 void fn_80306FB0(u32 intType) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -872,7 +874,7 @@ void fn_80306FB0(u32 intType) {
         DVDLowRequestError((void (*)(void))fn_80304D30);
     }
 }
-
+#pragma pop
 void fn_80307220(void) {
     M2C_UNK fn_8030C400(void (*)(void));
     void fn_80307090(void);
@@ -882,6 +884,38 @@ void fn_80307220(void) {
         lbl_805704D8 = 1;
         fn_8030C400(fn_80307090);
     }
+}
+
+s32 DVDInquiryAsync(void *arg0, void *arg1, void *arg2) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK DCInvalidateRange(void *, u32);
+    M2C_UNK fn_80307250(void);
+    s32 fn_80309200(s32, DVDQueue *);
+    extern s32 lbl_8056F75C;
+    extern s32 lbl_80570530;
+    extern volatile s32 lbl_805704A4;
+    s32 result;
+    s32 enabled;
+    u32 cmd;
+
+    M2C_FIELD(arg0, u32 *, 0x8) = 0xE;
+    M2C_FIELD(arg0, void **, 0x18) = arg1;
+    M2C_FIELD(arg0, u32 *, 0x14) = 0x20;
+    M2C_FIELD(arg0, u32 *, 0x20) = 0;
+    M2C_FIELD(arg0, void **, 0x28) = arg2;
+    cmd = M2C_FIELD(arg0, u32 *, 0x8);
+    if (lbl_8056F75C != 0 && (cmd == 1 || cmd == 4 || cmd == 5 || cmd == 0x21 || cmd == 0xE)) {
+        DCInvalidateRange(M2C_FIELD(arg0, void **, 0x18), M2C_FIELD(arg0, u32 *, 0x14));
+    }
+    enabled = OSDisableInterrupts();
+    M2C_FIELD(arg0, u32 *, 0xC) = 2;
+    result = fn_80309200(2, (DVDQueue *)arg0);
+    if (lbl_80570530 == 0 && lbl_805704A4 == 0) {
+        fn_80307250();
+    }
+    OSRestoreInterrupts(enabled);
+    return result;
 }
 
 s32 fn_803086D0(s32 arg0) {
@@ -2968,23 +3002,28 @@ void fn_803148E0(s32 arg0, u32 *arg1)
     extern void *__GXData;
     u32 val;
     s32 idx;
+    void *gx;
 
     switch (arg0) {
     case 0:
         idx = 0;
-        val = (M2C_FIELD(__GXData, u32 *, 0xA8) & 0xFF) | (*arg1 & 0xFFFFFF00);
+        val = M2C_FIELD(__GXData, u32 *, 0xA8);
+        val = (*arg1 & 0xFFFFFF00) | (val & ~0xFFFFFF00);
         break;
     case 1:
         idx = 1;
-        val = (M2C_FIELD(__GXData, u32 *, 0xAC) & 0xFF) | (*arg1 & 0xFFFFFF00);
+        val = M2C_FIELD(__GXData, u32 *, 0xAC);
+        val = (*arg1 & 0xFFFFFF00) | (val & ~0xFFFFFF00);
         break;
     case 2:
         idx = 0;
-        val = (M2C_FIELD(__GXData, u32 *, 0xA8) & ~0xFF) | ((u8 *)arg1)[3];
+        val = M2C_FIELD(__GXData, u32 *, 0xA8);
+        val = ((u8 *)arg1)[3] | (val & ~0xFF);
         break;
     case 3:
         idx = 1;
-        val = (M2C_FIELD(__GXData, u32 *, 0xAC) & ~0xFF) | ((u8 *)arg1)[3];
+        val = M2C_FIELD(__GXData, u32 *, 0xAC);
+        val = ((u8 *)arg1)[3] | (val & ~0xFF);
         break;
     case 4:
         val = *arg1;
@@ -2997,8 +3036,9 @@ void fn_803148E0(s32 arg0, u32 *arg1)
     default:
         return;
     }
-    M2C_FIELD(__GXData, u32 *, 0x5FC) |= 0x100 << idx;
-    M2C_FIELD((u8 *)__GXData + idx * 4, u32 *, 0xA8) = val;
+    gx = __GXData;
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 0x100 << idx;
+    M2C_FIELD((u8 *)gx + idx * 4, u32 *, 0xA8) = val;
 }
 
 M2C_UNK fn_80314AA0(M2C_UNK arg0) {
