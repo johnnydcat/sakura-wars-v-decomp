@@ -5258,6 +5258,49 @@ void fn_80017C44(void) {
     lbl_8056FD6C += 1;
 }
 
+void *fn_80017C60(s32 arg0) {
+ void OSPanic(void*,s32,void*,...);
+ u32 VIGetTvFormat(void);
+ extern u8 lbl_803B7618[];
+ extern const f32 lbl_80570F08;
+ u32 format;
+ M2C_FIELD(arg0,s32*,12132)=0;
+M2C_FIELD(arg0,s32*,12144)=0;
+M2C_FIELD(arg0,s32*,12136)=0;
+M2C_FIELD(arg0,s32*,12148)=0;
+M2C_FIELD(arg0,s32*,12172)=0;
+M2C_FIELD(arg0,s32*,12128)=0;
+M2C_FIELD(arg0,s32*,12140)=0;
+M2C_FIELD(arg0,s32*,12152)=0;
+ M2C_FIELD(arg0,f32*,0x2F7C)=lbl_80570F08;
+ M2C_FIELD(arg0,u8*,0x2F80)=0;
+ M2C_FIELD(arg0,s32*,12180)=0;
+M2C_FIELD(arg0,s32*,12184)=0;
+M2C_FIELD(arg0,s32*,12188)=0;
+M2C_FIELD(arg0,s32*,12192)=0;
+M2C_FIELD(arg0,s32*,12196)=0;
+M2C_FIELD(arg0,s32*,12204)=0;
+M2C_FIELD(arg0,s32*,12164)=0;
+M2C_FIELD(arg0,s32*,12176)=0;
+ format=VIGetTvFormat();
+ switch(format){
+ case 0:M2C_FIELD(arg0,s32*,0x2F88)=0;break;
+ case 1:M2C_FIELD(arg0,s32*,0x2F88)=1;break;
+ case 5:M2C_FIELD(arg0,s32*,0x2F88)=0;break;
+ default:OSPanic(lbl_803B7618,0x8F,lbl_803B7618+0xF);break;
+ }
+ M2C_FIELD(arg0,f32*,12212)=lbl_80570F08;
+M2C_FIELD(arg0,f32*,12216)=lbl_80570F08;
+M2C_FIELD(arg0,f32*,12220)=lbl_80570F08;
+M2C_FIELD(arg0,f32*,12224)=lbl_80570F08;
+ M2C_FIELD(arg0,s16*,12228)=0;
+M2C_FIELD(arg0,s16*,12230)=0;
+M2C_FIELD(arg0,s16*,12232)=0;
+ M2C_FIELD(arg0,s32*,0x2FCC)=0;
+ M2C_FIELD(arg0,s32*,0x2FD0)=0;
+ return (void*)arg0;
+}
+
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_80017D64(void *arg0) {
