@@ -2,6 +2,8 @@
 #include "common.h"
 extern u8 lbl_803E5720[64];
 extern const f32 lbl_80571100, lbl_80571104;
+extern u8 lbl_803E57A0[64];
+extern const f32 lbl_80571108, lbl_8057110C;
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 static inline void SetInt3_80044D10(s32 *p,s32 x,s32 y,s32 z) { p[0]=x; p[1]=y; p[2]=z; }
 extern const f32 lbl_805714B4, lbl_805714B8;
@@ -25654,8 +25656,9 @@ if(M2C_FIELD(arg0,s32 *,0x124)) fn_8035E8BC(M2C_FIELD(arg0,s32 *,0x124),0);
 }
 
 f32 fn_80066D3C(void *arg0, void *arg1, s32 arg2) {
-extern const f32 lbl_8057173C;
+extern f32 lbl_8057173C;
 u64 mask2;
+s32 mode2;
 u8 *first=(u8 *)arg0+arg2*0x18;
 u64 mask=M2C_FIELD(first,u64 *,0x158);
 u8 *second=(u8 *)arg0+(arg2+7)*0x18;
@@ -25665,7 +25668,7 @@ if(M2C_FIELD(first,s32 *,0x168)) value=-fn_80015350(arg1,M2C_FIELD(first,s32 *,0
 else value=fn_80015350(arg1,M2C_FIELD(first,s32 *,0x164));
 }
 mask2=M2C_FIELD(second,u64 *,0x158);
-if(mask2==0 || (M2C_FIELD(second,s32 *,0x160)!=0 && (mask2 & M2C_FIELD(arg1,u64 *,0x48))!=0) || (M2C_FIELD(second,s32 *,0x160)==0 && (mask2 & M2C_FIELD(arg1,u64 *,0x48))==0)) {
+if(mask2==0 || ((mode2=M2C_FIELD(second,s32 *,0x160))!=0 && (mask2 & M2C_FIELD(arg1,u64 *,0x48))!=0) || (mode2==0 && (mask2 & M2C_FIELD(arg1,u64 *,0x48))==0)) {
 f32 next;
 if(M2C_FIELD(second,s32 *,0x168)) next=-fn_80015350(arg1,M2C_FIELD(second,s32 *,0x164));
 else next=fn_80015350(arg1,M2C_FIELD(second,s32 *,0x164));
