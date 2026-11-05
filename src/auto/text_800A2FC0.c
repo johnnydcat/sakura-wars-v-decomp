@@ -4136,16 +4136,16 @@ void fn_800B3ACC(f32 *m, s32 arg1) {
     M2C_UNK fn_8036ECB0(s32, f32 *, f32 *);
     M2C_UNK fn_8036ECD0(s32, f32 *, f32 *);
     M2C_UNK fn_8036ECF0(s32, f32 *, f32 *);
-    f32 sx, sy, s;
     f32 x0, y0, x1, y1, w, h;
+    f32 sx, sy, s;
     fn_8036ECB0(arg1, &x0, &y0);
     fn_8036ECD0(arg1, &x1, &y1);
     fn_8036ECF0(arg1, &w, &h);
     s = fn_8036EC88(arg1);
     sx = w * s;
     sy = -h * s;
-    x0 -= x1;
-    y0 -= y1;
+    x0 = x0 - x1;
+    y0 = y0 - y1;
     m[0] = lbl_80571DBC / sx;
     m[1] = lbl_80571DB8;
     m[2] = lbl_80571DB8;
@@ -9161,6 +9161,31 @@ fn_80363074(p); fn_80362968(p); fn_8000FC40();
 }
 }
 
+void fn_800C9E0C(void *arg0) {
+ M2C_UNK fn_8001788C(s32,void *,...);
+ s32 __ptmf_test(s32);
+ extern const char lbl_803B9B58[];
+ Vec12 state = M2C_FIELD(arg0,Vec12 *,0x34);
+ if (__ptmf_test((s32)&state)==0) {
+ if (M2C_FIELD(arg0,s32 *,0xB0)) {
+ M2C_FIELD(arg0,s32 *,0xB0)=0;
+ M2C_FIELD(arg0,s32 *,0x78)=0;
+ if (M2C_FIELD(arg0,s32 *,0xA8) && M2C_FIELD(arg0,s32 *,0x54)==M2C_FIELD(arg0,s32 *,0xB8)) {
+ fn_8001788C((s32)arg0,(void *)(lbl_803B9B58+0x107),M2C_FIELD(arg0,s32 *,0xB8)); return;
+ }
+ if (M2C_FIELD(arg0,s32 *,0xB4)!=-1) {
+ M2C_FIELD(arg0,s32 *,0x50)=M2C_FIELD(arg0,s32 *,0xB4);
+ M2C_FIELD(arg0,s32 *,0x54)=M2C_FIELD(arg0,s32 *,0xB8);
+ M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)lbl_803ECB3C;
+ M2C_FIELD(arg0,s32 *,0x4C)=0;
+ } else {
+ M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)lbl_803ECB48;
+ M2C_FIELD(arg0,s32 *,0x4C)=0;
+ }
+ } else M2C_FIELD(arg0,u32 *,4)&=0x7FFFFFFF;
+ }
+}
+
 void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
@@ -9951,12 +9976,13 @@ void *node=M2C_FIELD(arg0,void **,0x50);
 void *obj;
 s32 value;
 s32 index;
-if(ListIsEmpty(node)) value=-1;
+bool empty=ListIsEmpty(node);
+if(empty == true) value=-1;
 else value=M2C_FIELD(fn_800D85C8(node,M2C_FIELD(node,s32 *,0x1c)),s32 *,0x14);
 switch(arg1) {
 case 0:
 obj=M2C_FIELD(arg0,void **,0x68);
-((void (*)(void *,s32,s32))M2C_FIELD(M2C_FIELD(obj,void **,4),void **,0x14))(obj,4,1);
+((VEntry *)obj)->v03(4,1);
 fn_8001B480(M2C_FIELD(arg0,s32 *,0x68),4,1,0);
 break;
 case 1:
