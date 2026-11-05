@@ -1,9 +1,7 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-static inline void *GetSoundEntry34CB0(void *actor, s32 index) {
-return (u8*)M2C_FIELD(actor,void**,0x238)+index*12;
-}
+
 extern u8 lbl_803FC1E0[];
 
 extern const f32 lbl_805728D0;
