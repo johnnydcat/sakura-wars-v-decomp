@@ -6,6 +6,24 @@ static inline s32 GetPriority(void *obj) {
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
 }
 
+typedef struct Info802A2A50 {
+    s32 unk0;
+    char *path;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+} Info802A2A50;
+
+typedef struct Vtbl802A2A50 {
+    void *s0;
+    void *s1;
+    void *s2;
+    void *s3;
+    s32 (*s4)(void *, s32, s32, void *, s32, s32);
+    s32 (*s5)(void *, s32, s32, s32, s32);
+} Vtbl802A2A50;
+
 #pragma cplusplus on
 struct VOpen {
     virtual void slot0();
