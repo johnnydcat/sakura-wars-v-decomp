@@ -141,6 +141,41 @@ s32 fn_8008D4A8(void *arg0, void *arg1) {
     return 1;
 }
 
+#pragma cplusplus on
+extern "C" Event8D58C *fn_803AF448(void *);
+extern "C" void fn_8037D0E8(void *, s32);
+extern "C" void *fn_803ACD98(void *, s8 *, s32, s32);
+extern "C" s32 strlen(s8 *);
+extern "C" void fn_8008D58C(void *arg0, void *arg1, s8 *arg2) {
+ Event8D58C *q;
+ Event8D58C *p;
+ void *str;
+ s32 len, v;
+ p=fn_803AF448(arg1);
+ p->unk4=1; p->unk10=2;
+ str=p->str;
+ if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
+ if(arg2 && *arg2) {
+ len=strlen(arg2);
+ if(!arg2 || len<=0) str=NULL;
+ else str=fn_803ACD98(&p->str,arg2,len,0);
+ p->str=str;
+ } else p->str=NULL;
+ v=M2C_FIELD(arg0,s32 *,0x94);
+ q=fn_803AF448(p);
+ q->unk4=0; q->unk10=0; q->unkC=v;
+ str=q->str;
+ if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
+ q->str=NULL;
+ v=M2C_FIELD(arg0,s32 *,0x98);
+ q=fn_803AF448(p);
+ q->unk4=0; q->unk10=0; q->unkC=v;
+ str=q->str;
+ if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
+ q->str=NULL;
+}
+#pragma cplusplus reset
+
 #pragma dont_inline off
 
 void fn_8008D760(void *arg0) {
