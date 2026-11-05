@@ -1,5 +1,6 @@
 /* Functions from 0x8007513C to 0x800763E4, found by decomp-toolkit. */
 #include "common.h"
+#pragma function_align 4
 
 #pragma cplusplus on
 struct ObjBase {
