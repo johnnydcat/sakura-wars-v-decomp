@@ -1340,9 +1340,10 @@ extern char lbl_803B39C0[];
 extern u8 lbl_803DF4A0[];
 M2C_UNK fn_8000ED4C(void *,...);
 void *p;
+void *old = M2C_FIELD(arg0,void **,0x18);
 M2C_FIELD(arg0,s32 *,0x1C)=arg1;
 M2C_FIELD(arg0,s32 *,0x20)=arg2;
-if(M2C_FIELD(arg0,void **,0x18)) {
+if(old) {
 fn_8000ED4C(lbl_803B39C0);
 M2C_FIELD(arg0,u32 *,4)|=0x40000000;
 return;
@@ -7835,19 +7836,18 @@ void fn_80025660(void) {
 
 #pragma push
 #pragma fp_contract off
-void fn_800264C8(void *arg0) {
+void fn_800264C8(register void *arg0) {
     s32 fn_80381544(f32);
     extern const f32 lbl_8057102C;
-    s32 i;
+    register s32 i;
     void *self = arg0;
     u32 u;
     f32 v;
     s32 val;
     f32 f;
-    s32 offset;
     void *entry;
     for (i = 0; i < M2C_FIELD(self, s32 *, 0x34) / 2; i++) {
-        offset = i * 0x30;
+        s32 offset = i * 0x30;
         v = M2C_FIELD(M2C_FIELD(self, void **, 0x2C), f32 *, 8);
         u = __lwbrx(&v, 0);
         f = *(f32 *)&u;
