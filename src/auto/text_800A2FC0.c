@@ -5146,7 +5146,7 @@ if(left<arg2) fn_800B676C(arg0,left,arg2);
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_800B676C(void *, s32, s32);
+
 extern "C" M2C_UNK fn_80362980(void *);
 extern "C" M2C_UNK fn_8039E28C();
 extern "C" void fn_800B673C(void *);
