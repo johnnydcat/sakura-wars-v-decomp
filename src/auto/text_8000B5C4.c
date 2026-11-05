@@ -12892,7 +12892,7 @@ extern const f32 lbl_80571398;
 extern const f32 lbl_8057139C;
 s32 y; s32 z; u32 raw;
 raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x18);
-if((((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))==3 && lbl_80571398!=farg0 && (M2C_FIELD(arg0,u32 *,0)&1)) fn_80046998(arg0);
+if((s32)(((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))==3 && lbl_80571398!=farg0 && (M2C_FIELD(arg0,u32 *,0)&1)) fn_80046998(arg0);
 z=fn_80381544(lbl_8057139C*(M2C_FIELD(arg0,f32 *,0x48)*farg0));
 y=fn_80381544(lbl_8057139C*(M2C_FIELD(arg0,f32 *,0x44)*farg0));
 M2C_FIELD(arg0,s32 *,0x30)=fn_80381544(lbl_8057139C*(M2C_FIELD(arg0,f32 *,0x40)*farg0));
