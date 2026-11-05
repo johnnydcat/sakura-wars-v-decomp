@@ -1336,7 +1336,8 @@ extern "C" void fn_801869F4(void *arg0) {
     }
 }
 
-extern "C" s32 fn_80186AA4(s32 arg0) {
+extern "C" void fn_80186AA4(s32 arg0) {
+#pragma dont_inline on
     void fn_801869F4(void *);
     s32 fn_8001ED08(s32, u32);
     s32 fn_8001BB14(s32);
@@ -4608,7 +4609,10 @@ extern "C" void fn_8019A814(void *arg0) {
     fn_8001BA88(0, 0, 0);
 }
 
+#pragma push
+#pragma auto_inline off
 extern "C" s32 fn_8019A894(void *arg0) {
+#pragma dont_inline on
 void *fn_8000D760(s32);
 void *fn_80370B34(void *,s32,s32,u32,s32,s32,s32);
 s32 enabled,width,height;
@@ -4638,7 +4642,7 @@ fail:
 fn_8019A814(arg0);
 return 0;
 }
-
+#pragma pop
 #pragma push
 #pragma auto_inline off
 extern "C" void fn_8019A9DC(void *arg0, s32 arg1) {
