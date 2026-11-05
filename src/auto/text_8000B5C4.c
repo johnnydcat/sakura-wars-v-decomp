@@ -1,5 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_803B80B8[2][4];
+extern const f32 lbl_803B80D8[2][4];
 
 void *memset(void *, int, unsigned long);
 s32 fn_800160C8(void);
@@ -4246,6 +4248,29 @@ s32 fn_80016F4C(void) {
         return 1;
     }
     return 0;
+}
+
+s32 fn_80016F70(void *arg0) {
+    void fn_80017C04(void);
+    void fn_80017370(void);
+    s32 fn_8000F2F4(s32);
+    s32 fn_800171F8(s32);
+    void fn_80017BB8(void);
+    s32 fn_8001067C(void);
+    extern s32 lbl_8043B210[24];
+    extern void *lbl_8043B948[4];
+
+    fn_80017C04();
+    fn_80017370();
+    fn_8000F2F4(M2C_FIELD(arg0, s32 *, 4));
+    fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
+    fn_80017BB8();
+    fn_8001067C();
+    M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    return 1;
 }
 
 #pragma dont_inline on
@@ -15912,7 +15937,6 @@ void fn_8005B748(void *arg0) {
     }
 }
 
-#pragma global_optimizer off
 #pragma dont_inline off
 #pragma inline_depth(8)
 void fn_8005B788(void *arg0, void *arg1, f32 scale) {
@@ -15921,15 +15945,15 @@ void fn_8005B788(void *arg0, void *arg1, f32 scale) {
     f32 vec[4];
     f32 *p;
     if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
-        if (M2C_FIELD(arg0, u32 *, 0) & 1) return;
+        if (!(M2C_FIELD(arg0, u32 *, 0) & 1)) {
         p = M2C_FIELD(arg0, f32 **, 0x2C);
         ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]));
         fn_80022F6C(arg0, arg1, ABDA_SWAP32(((u32 *)p)[3]), vec, 0);
+        }
     }
 }
 #pragma inline_depth reset
 #pragma dont_inline reset
-#pragma global_optimizer reset
 M2C_UNK fn_8005B918(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
     extern u8 lbl_803E6D78[];
