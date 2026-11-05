@@ -13875,6 +13875,43 @@ void fn_800E58E4(void) {
 
 }
 
+void fn_800E5B48(void *arg0) {
+void fn_8009429C(void *,s32 *);
+M2C_UNK fn_8009497C(void *,s32,s32,f32 *);
+void fn_800E58E8(void *);
+s32 a,b,c;
+switch(M2C_FIELD(arg0,s32 *,0x58)) {
+case 0: M2C_FIELD(arg0,s32 *,0x5A4)=0;
+case 10:
+again:
+M2C_FIELD(arg0,s32 *,0x58)=10;
+a=M2C_FIELD(arg0,s32 *,0x5A4);
+fn_8009497C(arg0,M2C_FIELD(arg0,s32 *,0x59C),0x20001001,(f32 *)&a);
+M2C_FIELD(arg0,s32 *,0x58)++;
+break;
+case 11:
+M2C_FIELD(arg0,s32 *,0x5A4)=M2C_FIELD(M2C_FIELD(arg0,void **,0x59C),s32 *,0x80);
+if(M2C_FIELD(arg0,s32 *,0x5A4)<0) goto done;
+fn_800E58E8(arg0);
+case 20:
+M2C_FIELD(arg0,s32 *,0x58)=20;
+b=M2C_FIELD(arg0,s32 *,0x5A4);
+fn_8009497C(arg0,M2C_FIELD(arg0,s32 *,0x598),0x20001001,(f32 *)&b);
+M2C_FIELD(arg0,s32 *,0x58)++;
+break;
+case 21:
+M2C_FIELD(arg0,s32 *,0x5A4)=M2C_FIELD(M2C_FIELD(arg0,void **,0x598),s32 *,0x80);
+fn_800E58E8(arg0);
+goto again;
+case 30:
+done:
+M2C_FIELD(arg0,s32 *,0x58)=30;
+c=0;
+fn_8009429C(arg0,&c);
+break;
+}
+}
+
 void *fn_800E5DE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_800EF33C();
     s32 fn_8000D7B8(s32);
