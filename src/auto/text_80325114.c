@@ -582,15 +582,16 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
     void *current;
     void *sp8;
     DtorObj8032 *child;
+    DtorObj8032 *first;
     if ((s32)arg0 != 0) {
         M2C_FIELD(arg0,void **,0) = lbl_80423E90;
         if (M2C_FIELD(arg0,s32 *,0x14) != 0) {
             fn_80326230(M2C_FIELD(arg0,void **,0x14), -1);
             fn_803427E0(lbl_804E73B8[0], M2C_FIELD(arg0,s32 *,0x14));
         }
-        child = M2C_FIELD(arg0,DtorObj8032 **,0x10);
-        if ((s32)child != 0 && M2C_FIELD(child,u8 *,0xD0) == 0) {
-            child->~DtorObj8032();
+        first = M2C_FIELD(arg0,DtorObj8032 **,0x10);
+        if ((s32)first != 0 && M2C_FIELD(first,u8 *,0xD0) == 0) {
+            first->~DtorObj8032();
             fn_803427E0(lbl_804E73B8[0], M2C_FIELD(arg0,s32 *,0x10));
         }
         it.p = M2C_FIELD(arg0,void **,8);
@@ -1031,19 +1032,21 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     extern u8 lbl_80423F68[];
-    ListIter8032 it(NULL), end(NULL);
-    void *current;
+    void *it;
+    void *end;
     void *sp8;
+    void *current;
     DtorObj8032 *child;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
-        it.node = M2C_FIELD(arg0, void **, 0x14);
-        end.node = (char *) arg0 + 0x14;
-        while (it.node != end.node) {
-            current = (it++).node;
+        it = M2C_FIELD(arg0, void **, 0x14);
+        end = (char *) arg0 + 0x14;
+        while (it != end) {
+            current = it;
+            it = M2C_FIELD(it, void **, 0);
             sp8 = current;
-            fn_80331160((void *) ((s32) arg0 + 0x10), &sp8);
+            fn_80331160((char *) arg0 + 0x10, &sp8);
             if (M2C_FIELD(current, u8 *, 0xCC) == 0) {
                 child = (DtorObj8032 *) ((char *) current - 4);
                 child->~DtorObj8032();
