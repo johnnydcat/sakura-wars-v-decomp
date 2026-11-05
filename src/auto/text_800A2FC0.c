@@ -4836,6 +4836,8 @@ s32 fn_800B065C(void *arg0) {
 }
 
 #pragma global_optimizer off
+#pragma push
+#pragma dont_inline off
 M2C_UNK fn_800B071C(void *arg0, void *arg1) {
 void *fn_800B09F4(void*,u32);
 u32 count,x,n;
@@ -4874,6 +4876,7 @@ M2C_FIELD(arg1,u16*,0xC)=1;
 }
 return (s32)arg0;
 }
+#pragma pop
 #pragma global_optimizer reset
 
 #pragma push
