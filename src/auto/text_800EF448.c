@@ -15663,7 +15663,7 @@ void fn_8010FE50(void *arg0) {
                 flag = 0;
             } else {
                 u32 mask = 0x200020U;
-                flag = (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) != 0;
+                flag = (mask & M2C_FIELD(lbl_8056FF40, u32 *, 0x84)) != 0;
             }
             if (flag) {
                 while ((u32) M2C_FIELD(arg0, s32 *, 0x6C) < (u32) M2C_FIELD(arg0, s32 *, 0x70)) {
@@ -29066,6 +29066,7 @@ s32 fn_80381544(f32);
 
 s32 rot[4]; Vec4f_ED64 v,t;
 s32 flag;
+f32 dx,dz;
     s32 temp_r3_2;
     s32 temp_r4;
     s32 var_r3;
@@ -29099,7 +29100,8 @@ s32 flag;
         if (temp_r4 != 0) {
             fn_803A1240(&t.v[0], (void*)(temp_r4 + 0xBC), (u8*)temp_r3 + 0xBC);
             v=t;
-            rot[1] = fn_80381544(lbl_80572CEC * (f32) ((f64 (*)(f64,f64))fn_8022457C)(v.v[0], v.v[2]));
+            dx=v.v[0]; dz=v.v[2];
+            rot[1] = fn_80381544(lbl_80572CEC * (f32) ((f64 (*)(f64,f64))fn_8022457C)(dx, dz));
             M2C_FIELD(temp_r3, s32 *, 0xEC) = rot[0];
             M2C_FIELD(temp_r3, s32 *, 0xF0) = rot[1];
             M2C_FIELD(temp_r3, s32 *, 0xF4) = rot[2];
@@ -33884,6 +33886,7 @@ void fn_801443A8(void *arg0) {
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
+#pragma global_optimizer off
 void fn_801443AC(void *arg0) {
  s32 fn_8000D760(s32); void *fn_8037D1B4(void *,void *,s32,s32);
  s32 fn_801BFF68(s32,s32); void fn_80144038(void *);
@@ -33929,6 +33932,7 @@ void fn_801443AC(void *arg0) {
  #pragma cplusplus reset
  }
 }
+#pragma global_optimizer reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
