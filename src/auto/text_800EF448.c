@@ -18496,7 +18496,7 @@ void fn_801301E0(void *arg0) {
     f32 var_f2;
     s32 temp_r3;
     s32 temp_r5;
-    if ((u32) ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), s32 *, 0x18) & 0x0ED00000) + 0xF1300000) == 0U) {
+    if ((u32) ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) + 0xF1300000) == 0U) {
         var_f2 = lbl_80572C10;
     } else {
         var_f2 = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
@@ -18509,7 +18509,7 @@ void fn_801301E0(void *arg0) {
         fn_8036B10C(M2C_FIELD(arg0, s32 *, 0x1A8), 3, sp8);
         return;
     }
-    if ((u32) ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), s32 *, 0x18) & 0x0ED00000) + 0xF1300000) == 0U) {
+    if ((u32) ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) + 0xF1300000) == 0U) {
         var_f1 = lbl_80572C10;
     } else {
         var_f1 = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
@@ -19634,6 +19634,43 @@ void *fn_80133D40(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         return obj;
     }
     return NULL;
+}
+
+void fn_80133DC0(void *arg0,s32 arg1) {
+ M2C_UNK fn_801BC2B8();
+ M2C_UNK fn_801B3A84(s32,s32);
+ s32 fn_801B4334(s32,s32);
+ u32 fn_801B2D10(void *,s32);
+ void *fn_801B3700(void *,s32,s32,s32);
+ extern s32 lbl_8056FFBC;
+ void *temp,*entry;
+ u32 index;
+ s32 value;
+ fn_801BC2B8(arg0,arg1);
+ if(!(M2C_FIELD(arg0,s32 *,0xAC)&1)) {
+ switch(arg1) {
+ case 12:
+ temp=M2C_FIELD((void *)lbl_8056FFBC,void **,0x68);
+ if(temp && M2C_FIELD(temp,s32 *,0x3B8)==3) fn_801B3A84((s32)arg0,0x186A0);
+ break;
+ case 13:
+ if(!fn_801B4334((s32)arg0,0x186A0)) {
+ if(!M2C_FIELD(arg0,void **,0x21C)) value=0;
+ else {
+ index=fn_801B2D10(arg0,0x43);
+ temp=M2C_FIELD(arg0,void **,0x21C);
+ if(index>=M2C_FIELD(M2C_FIELD(temp,void **,0x18),u32 *,8)) entry=NULL;
+ else entry=(u8 *)M2C_FIELD(temp,void **,0x1C)+index*12;
+ if(entry) {
+ if(!M2C_FIELD(entry,u8 *,9)) value=0;
+ else value=M2C_FIELD(entry,s32 *,4);
+ } else value=0;
+ }
+ fn_801B3700(arg0,value,0x186A0,0);
+ }
+ break;
+ }
+ }
 }
 
 void *fn_80133EE4(void *arg0) {
