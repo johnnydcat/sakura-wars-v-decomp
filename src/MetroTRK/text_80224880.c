@@ -1295,41 +1295,14 @@ s32 fn_80226E84(void *arg0, u8 *arg1, s32 arg2) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_80226F1C(TRKBufferBody *buffer, u8 *data, s32 count) {
-    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
-    extern s32 lbl_805700B8;
-    u8 swapped[4];
+s32 fn_80226F1C(TRKBufferBody *buffer, u32 *data, s32 count) {
+    u32 *p = data;
     s32 err;
     s32 i;
-    u8 *p;
-    u32 size;
-    u32 left;
 
-    i = 0;
-    err = 0;
-    while (err == 0 && i < count) {
-        if (lbl_805700B8 != 0) {
-            p = data;
-        } else {
-            p = swapped;
-        }
-        size = 4;
-        err = 0;
-        left = buffer->length - buffer->position;
-        if (left < 4) {
-            err = 0x302;
-            size = left;
-        }
-        fn_80224EF0(p, buffer->data + buffer->position, size);
-        buffer->position += size;
-        if (lbl_805700B8 == 0 && err == 0) {
-            data[0] = p[3];
-            data[1] = p[2];
-            data[2] = p[1];
-            data[3] = p[0];
-        }
-        data += 4;
-        i++;
+    for (i = 0, err = 0; err == 0 && i < count; i++) {
+        err = TRKReadBuffer1_ui32Inline(buffer, p);
+        p++;
     }
     return err;
 }
