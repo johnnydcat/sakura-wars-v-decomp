@@ -1217,22 +1217,23 @@ M2C_UNK fn_80245CF0(void);
 M2C_UNK fn_80245390(M2C_UNK,s32,s32,s32,s32);
 s32 fn_80244F60(s32,s32,s32,s32,s32);
 M2C_UNK fn_8022CDB0(void) {
- M2C_FIELD(lbl_80450E10, void **, 0x18) = lbl_803CAFA0;
+ Unk8022CEE0 *state = lbl_80450E10;
+ M2C_FIELD(state, void **, 0x18) = lbl_803CAFA0;
  fn_80249904();
- if (lbl_80450E10->count == 0) {
+ if (state->count == 0) {
  fn_80237184(); fn_802371DC(); fn_80243A18(); fn_802426C4();
  fn_802418A4(); fn_80237F68(); fn_8022E780(); fn_8022D278();
  fn_80229948(); fn_8024985C(); fn_8023FCAC(); fn_80245CF0();
  ((void (*)(s32,s32))fn_80249864)((s32)fn_8022CD34,0);
  fn_8023FBB4((s32)fn_8022CD3C,0);
- memset(lbl_80450E10->records,0,0xC40);
+ memset(state->records,0,0xC40);
  fn_80245390(2,1,(s32)fn_8022CD68,0,(s32)lbl_803CAFF8);
- lbl_80450E10->unk10 = ((s32 (*)(s32,s32,s32,void *))fn_80244F60)(4,(s32)fn_8022CD8C,0,lbl_803CAFF8+0xF);
- lbl_80450E10->unk8 = ((s32 (*)(s32,s32,s32,void *))fn_80244F60)(5,(s32)fn_8022CD44,0,lbl_803CAFF8+0x1F);
- M2C_FIELD(lbl_80450E10,s32 *,0x14)=0; lbl_80450E10->unkC=0;
+ state->unk10 = ((s32 (*)(s32,s32,s32,void *))fn_80244F60)(4,(s32)fn_8022CD8C,0,lbl_803CAFF8+0xF);
+ state->unk8 = ((s32 (*)(s32,s32,s32,void *))fn_80244F60)(5,(s32)fn_8022CD44,0,lbl_803CAFF8+0x1F);
+ M2C_FIELD(state,s32 *,0x14)=0; state->unkC=0;
  fn_80231690(0x3C); fn_802371E0();
  }
- lbl_80450E10->count++;
+ state->count++;
 }
 
 #pragma push
@@ -10127,16 +10128,18 @@ s32 fn_80253F7C(s32 arg0) {
     found = 0;
     if (M2C_FIELD(fn_802519D4(), s32 *, 0x34F0) != 1) {
         p += 0x70;
-        for (i = 0; i < 8; i++, p += 0x690) {
+        for (i = 0; i < 8; i++) {
             if (p != NULL && fn_802540AC(p) == 1) found = 1;
+            p += 0x690;
         }
     }
-    M2C_FIELD(fn_802519D4(), s32 *, 0x58) = FALSE;
+    w = fn_802519D4();
+    M2C_FIELD(w, s32 *, 0x58) = 0;
     w = fn_802519D4();
     cb = M2C_FIELD(w, void (**)(s32), 0x48);
     cbarg = M2C_FIELD(w, s32 *, 0x4C);
     if (cb != NULL) cb(cbarg);
-    if (found != TRUE && M2C_FIELD(fn_802519D4(), s32 *, 0x24) != 1) {
+    if (found != 1 && M2C_FIELD(fn_802519D4(), s32 *, 0x24) != 1) {
         w = fn_802519D4();
         cb = M2C_FIELD(w, void (**)(s32), 0x50);
         cbarg = M2C_FIELD(w, s32 *, 0x54);
