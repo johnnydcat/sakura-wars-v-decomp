@@ -844,8 +844,9 @@ extern "C" M2C_UNK fn_802A8E50(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_802A9880(void *);
 #pragma dont_inline on
+#pragma global_optimizer off
 extern "C" s32 fn_802A8F50(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
- s32 level; s32 zero; s32 j; u8 *base; s32 i,voice,success; u8 *p,*q; s32 n;
+ s32 bank=arg1; s32 level; s32 zero; s32 j; u8 *base; s32 i,voice,success; u8 *p,*q; s32 n;
  fn_803519D0(fn_802A7B20()+0x354);
  if(M2C_FIELD(arg0,u8*,0x100)){
  ((VObj*)arg0)->slot2();
@@ -867,7 +868,7 @@ extern "C" s32 fn_802A8F50(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
  }
  n=n>8?8:n;M2C_FIELD(arg0,s32*,0x80C)=n;
  if(n==0){fn_80351AB0(fn_802A7B20()+0x354);return 2;}
- M2C_FIELD(arg0,s32*,0x814)=arg4;M2C_FIELD(arg0,s32*,0x804)=arg1;
+ M2C_FIELD(arg0,s32*,0x814)=arg4;M2C_FIELD(arg0,s32*,0x804)=bank;
  level=OSDisableInterrupts();
  if(M2C_FIELD(arg0,s32*,0x810)>0){
  base=(u8*)arg0;i=0;
@@ -891,6 +892,7 @@ extern "C" s32 fn_802A8F50(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
  OSRestoreInterrupts(level);M2C_FIELD(arg0,u8*,0x100)=1;
  fn_80351AB0(fn_802A7B20()+0x354);return 0;
 }
+#pragma global_optimizer reset
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -1973,6 +1975,8 @@ M2C_UNK *fn_802ABE40(void) {
 #pragma cplusplus on
 #pragma dont_inline off
 extern "C" void *memcpy(void *, const void *, u32);
+#pragma cplusplus on
+#pragma dont_inline off
 extern "C" s32 fn_802A9CC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6) {
  u16 samples[16];
  s32 lock;
@@ -2004,5 +2008,3 @@ extern "C" s32 fn_802A9CC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
  if(&lock) fn_80351AB0(lock);
  return 1;
 }
-#pragma dont_inline reset
-#pragma cplusplus reset
