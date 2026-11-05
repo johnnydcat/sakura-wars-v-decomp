@@ -1,5 +1,11 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct {
+    u16 coefficients[16];
+    u16 gain, predScale, yn1, yn2;
+} VoiceAdpcm;
+
 typedef struct SoundRamp {
     f32 start, end;
     s32 duration, elapsed;
