@@ -578,7 +578,8 @@ fn_8009AE54((u8*)arg0+0x29C,&a);
 if (&a.obj != NULL) { obj=a.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } }
 }
 
-#pragma global_optimizer on
+#pragma push
+#pragma global_optimizer off
 void fn_80180CB0(void *arg0) {
 M2C_UNK fn_8009AE54(void *, void *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -589,12 +590,12 @@ extern f32 lbl_805732E0;
 extern f32 lbl_805732E4;
 Variant b; Variant a; void *obj; s32 count; void *value; f32 r; f32 d; s16 n; s32 flag;
 value=fn_8019F284((u8 *)lbl_8056FFBC+0x64,GetIntValue(arg0));
-if(value == NULL) { b.obj = NULL; b.value.i = -1; b.type = 0;
-if (b.obj != NULL) { if (--M2C_FIELD(b.obj, s32 *, 8) == 0) fn_8037D0E8(0, 0); }
-b.obj = NULL;
+if(value == 0) { b.obj = 0; b.value.i = -1; b.type = 0;
+if (b.obj != 0) { if (--M2C_FIELD(b.obj, s32 *, 8) == 0) fn_8037D0E8(0, 0); }
+b.obj = 0;
 M2C_FIELD(arg0,u16 *,0x2BC) |= 0x80;
 fn_8009AE54((u8*)arg0+0x29C,&b);
-if (&b.obj != NULL) { obj=b.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } } else { a.obj = NULL; a.value.i = 0; a.type = 0;
+if (&b.obj != 0) { obj=b.obj; if (obj != 0) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } } else { a.obj = 0; a.value.i = 0; a.type = 0;
 if(M2C_FIELD(value,s16*,0x6C)<=0) flag=0;
 else {
 r=ActorRatio80180CB0(value);
@@ -602,12 +603,13 @@ flag=r<=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),f32*,0xA8);
 }
 a.value.i = flag!=0; a.type = 0;
 obj = a.obj;
-if (obj != NULL) { if (--M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
-a.obj = NULL;
+if (obj != 0) { if (--M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
+a.obj = 0;
 M2C_FIELD(arg0,u16 *,0x2BC) |= 0x80;
 fn_8009AE54((u8*)arg0+0x29C,&a);
-if (&a.obj != NULL) { obj=a.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } }
+if (&a.obj != 0) { obj=a.obj; if (obj != 0) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } }
 }
+#pragma pop
 
 void fn_80180EC4(void *arg0) {
 M2C_UNK fn_8009AE54(void *, void *);
