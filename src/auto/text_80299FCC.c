@@ -620,14 +620,13 @@ void fn_8029AEE0(void *arg0) {
     }
 }
 
-void fn_8029AF60(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_8029AF60(void *arg0) {
     M2C_UNK fn_802AD4A0(s32);
     M2C_UNK fn_802AD1B0(s32);
     M2C_UNK fn_802B1960(void *, void *);
-    struct CbVt { void *f0, *f4, *f8; void (*fC)(void *, s32); };
-    struct CbObj { struct CbVt *vt; };
     void (*cb)(void *, s32, s32);
-    struct CbObj *obj;
+    LiveObj *obj;
     char *pool;
 
     if (M2C_FIELD(arg0, s32 *, 0xD0) != 0) {
@@ -640,13 +639,13 @@ void fn_8029AF60(void *arg0) {
         if (cb != NULL) {
             cb(arg0, 0, M2C_FIELD(arg0, s32 *, 0xC4));
         }
-        obj = M2C_FIELD(arg0, struct CbObj **, 0xC8);
+        obj = M2C_FIELD(arg0, LiveObj **, 0xC8);
         if (obj != NULL) {
-            obj->vt->fC(obj, M2C_FIELD(arg0, s32 *, 0xCC));
+            obj->release(M2C_FIELD(arg0, s32 *, 0xCC));
         }
         if (M2C_FIELD(arg0, u8 *, 0x37) != 0) {
             M2C_FIELD(arg0, u8 *, 0x37) = 0;
-            pool = fn_8029A410();
+            pool = (char *)fn_8029A410();
             fn_802B1960(pool + 4, (char *)arg0 + 0xD8);
             if (arg0 != NULL) {
                 fn_8029CEC0((s32)pool, arg0);
@@ -654,7 +653,7 @@ void fn_8029AF60(void *arg0) {
         }
     }
 }
-
+#pragma cplusplus off
 void fn_8029B090(void *arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r5;
