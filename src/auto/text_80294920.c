@@ -2,12 +2,12 @@
 #include "common.h"
 #pragma cplusplus on
 struct SoundState {
- virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+ virtual void s2(); virtual void s3();
  virtual void stop(); virtual void s5(); virtual s32 active(); virtual void finish(); virtual void s8();
  virtual SoundState *state();
 };
 struct SoundCallback {
- virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+ virtual void s2(); virtual void s3();
  virtual void notify(s32, void *);
 };
 #pragma cplusplus reset
@@ -1364,6 +1364,33 @@ void fn_80299610(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (temp_r4_2 + 1);
     }
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_802A6B00(s32);
+extern "C" void fn_802A7740(s32,void*);
+extern "C" void fn_802A7410(s32,void*);
+extern "C" void fn_8029C390(s32,void*);
+extern "C" void fn_80299A20(SoundState *arg0) {
+ extern const f32 lbl_80575024;
+ SoundState *p=arg0->state();
+ if(p->active()) {
+ if(M2C_FIELD(arg0,u8*,0x87)) M2C_FIELD(p,f32*,4)=lbl_80575024;
+ p->stop();
+ }
+ M2C_FIELD(arg0,s32*,0x9C)=-1;
+ M2C_FIELD(arg0->state(),s32*,0xB0)=-1;
+ if(M2C_FIELD(arg0,s32*,8)) fn_802A6B00(M2C_FIELD(arg0,s32*,8));
+ if(M2C_FIELD(arg0,s32*,12)) fn_802A6B00(M2C_FIELD(arg0,s32*,12));
+ if(arg0->active()) arg0->finish();
+ if(M2C_FIELD(arg0,s32*,4)) fn_802A7740(M2C_FIELD(arg0,s32*,16),arg0);
+ if(M2C_FIELD(arg0,s32*,16)) fn_802A7410(M2C_FIELD(arg0,s32*,16),arg0);
+ if(M2C_FIELD(arg0,s32*,24)) fn_8029C390(M2C_FIELD(arg0,s32*,24),arg0);
+ SoundCallback *cb=M2C_FIELD(arg0,SoundCallback**,36);
+ if(cb) { cb->notify(M2C_FIELD(arg0,s32*,40),arg0); M2C_FIELD(arg0,s32*,40)=0; }
+ M2C_FIELD(arg0,u8*,0x85)=0;
+ M2C_FIELD(arg0,u8*,0x87)=0;
+}
+#pragma cplusplus reset
 
 void fn_80299B90(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
