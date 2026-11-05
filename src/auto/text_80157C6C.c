@@ -1,5 +1,21 @@
 /* Functions from 0x80157C6C to 0x8015EF98, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Motion8015 {
+ s32 type;
+ f32 a,b,c,x,y;
+} Motion8015;
+#pragma cplusplus on
+extern "C" {
+s32 fn_8019F284(s32,s32);
+f32 fn_80381560(s32);
+M2C_UNK fn_8037EDD0(void*,void*,u32);
+void fn_80158A6C(void*,s32);
+void fn_8015A98C(void*,s32);
+M2C_UNK fn_8015AAB8(void*,s32);
+s32 fn_801A18C8(s32);
+M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
+}
+#pragma cplusplus reset
 extern s32 lbl_8056FFBC;
 extern const s32 lbl_803C0250[][4];
 
@@ -335,7 +351,6 @@ M2C_FIELD(model,u16*,0x128)&=0xBFFF;
 
 void fn_80158A6C(void *arg0, s32 arg1) {
     s32 fn_8019F284(s32, s32);
-    s32 fn_801C0B18(s32);
     f32 fn_80381560(s32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
     M2C_UNK fn_8015927C(void *, f32);
@@ -345,18 +360,13 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057305C, lbl_80573048;
     Entry *e;
-    void *data;
     s16 level;
     f32 t;
     void *obj;
 
     e = &lbl_804027B8[arg1];
     if (lbl_804027B8[arg1].enabled == 0) return;
-    data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
-    if (data == NULL) level = 0;
-    else if (arg1 == 0) level = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + fn_801C0B18((s32)data) * 16, s16 *, 0x220) / M2C_FIELD(data, s16 *, 0x7E);
-    else if (arg1 == 1) level = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + fn_801C0B18((s32)data) * 16, s16 *, 0x222) / M2C_FIELD(data, s16 *, 0x7E);
-    else level = 0;
+    level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), arg1);
     if (level < 1) return;
     if (level > 10) return;
     t = fn_80381560(level) - lbl_8057305C;
