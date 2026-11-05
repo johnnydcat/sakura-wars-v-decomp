@@ -1,5 +1,17 @@
 /* Functions from 0x8017EEB0 to 0x80183204, found by decomp-toolkit. */
 #include "common.h"
+static inline f32 ActorRatio80180CB0(void *value) {
+f32 fn_80381560(s32);
+extern f32 lbl_805732E0,lbl_805732E4;
+f32 d,r; s16 n;
+if(M2C_FIELD(value,s16*,0x6C)<=0) return lbl_805732E0;
+n=M2C_FIELD(value,s16*,0x6E);
+d=fn_80381560(M2C_FIELD(value,s16*,0x6C));
+r=fn_80381560(n)/d;
+if(r>lbl_805732E4) r=lbl_805732E4;
+if(r<lbl_805732E0) r=lbl_805732E0;
+return r;
+}
 #pragma cplusplus on
 struct VActor8018119C {
  u8 pad[0x10];
