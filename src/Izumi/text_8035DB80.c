@@ -1,6 +1,8 @@
 /* Functions from 0x8035DB80 to 0x80365A94, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #include "stdarg.h"
+extern s32 lbl_8056FAB0;
+extern u8 lbl_8056FAB4;
 typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
 volatile u32 __IPCRegs[8] : 0xCD000000;
 extern u8 Scb_804EE300[84];
