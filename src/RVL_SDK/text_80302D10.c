@@ -1427,8 +1427,7 @@ void __DVDPrepareReset(void) {
     extern s32 lbl_80570530;
     extern void (*lbl_80570520)(s32, void *);
     extern volatile s32 lbl_805704A4, lbl_805704A8;
-    s32 inner, outer, level;
-    void *block;
+    s32 outer;
 
     OSDisableInterrupts();
     lbl_805704E8 = 0;
@@ -1436,12 +1435,16 @@ void __DVDPrepareReset(void) {
     __DVDClearWaitingQueue();
     if (lbl_805704B0 != 0) lbl_80570520 = (void (*)(s32, void *))fn_80309030;
     else {
+        s32 inner, level;
+        void *block;
         if (lbl_80570530 != 0) M2C_FIELD(lbl_80570530, s32 *, 0x28) = 0;
         inner = OSDisableInterrupts();
-        level = OSDisableInterrupts();
-        lbl_805704A4 = 1;
-        if (lbl_80570530 == 0) lbl_805704A8 = 1;
-        OSRestoreInterrupts(level);
+        {
+            s32 l = OSDisableInterrupts();
+            lbl_805704A4 = 1;
+            if (lbl_80570530 == 0) lbl_805704A8 = 1;
+            OSRestoreInterrupts(l);
+        }
         while ((block = (void *)fn_80309270()) != 0) fn_803088A0(block, 0);
         if (lbl_80570530 != 0) fn_803088A0((void *)lbl_80570530, fn_80309030);
         else if (fn_80309030) lbl_805704E8 = 1;
@@ -2896,6 +2899,36 @@ vec[4]=(u32)names; vec[5]=*num*13; vec[6]=(u32)p2; vec[7]=4;
 return fn_8033CA70(__fsFd_8056F7A8,4,in,out,vec,_isfsFuncCb,buf);
 }
 
+s32 fn_8030F7D0(const char *src, s32 *a, u16 *b, s32 *c, s32 *d, s32 *e, s32 *f) {
+extern s32 hId_805705BC, __fsFd_8056F7A8;
+u32 strnlen(const char *,u32);
+void *iosAllocAligned(s32,s32,s32);
+s32 fn_8033C800(s32,s32,void*,s32,void*,s32);
+void *memcpy(void*,const void*,u32);
+M2C_UNK iosFree(s32,void*);
+u32 len;
+s32 result;
+u8 *out;
+u8 *buf=0;
+if(!src || __fsFd_8056F7A8<0 || (len=strnlen(src,0x40))==0x40 || !a || !b || !c || !d || !e || !f) result=-101;
+else {
+buf=iosAllocAligned(hId_805705BC,0x140,0x20);
+if(!buf) result=-22;
+else {
+memcpy(buf,src,len+1);
+out=(u8*)(((u32)buf+0x5F)&~31U);
+result=fn_8033C800(__fsFd_8056F7A8,6,buf,0x40,out,0x4C);
+if(result==0) {
+*a=M2C_FIELD(out,s32*,0);
+*b=M2C_FIELD(out,u16*,4);
+*c=out[0x49]; *d=out[0x46]; *e=out[0x47]; *f=out[0x48];
+}
+}
+}
+if(buf) {if(buf) iosFree(hId_805705BC,buf);}
+return result;
+}
+
 s32 fn_8030F930(const char *src,s32 a,s32 b,s32 c,s32 d,s32 e,s32 f,s32 cb,s32 arg){
 extern s32 hId_805705BC;
 extern s32 __fsFd_8056F7A8;
@@ -3939,13 +3972,7 @@ void fn_80313770(void);
 void *gx=__GXData;
 if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
-u32 n,i;
-void *data=__GXData;
-n=M2C_FIELD(data,u16*,4)*M2C_FIELD(data,u16*,6);
-*(volatile u8*)0xCC008000=0x98;
-*(volatile u16*)0xCC008000=M2C_FIELD(data,u16*,4);
-for(i=0;i<n;i+=4) *(volatile s32*)0xCC008000=0;
-M2C_FIELD(gx,u16*,2)=1;
+GXFlushPrimitive(gx);
 }
 *(volatile u8*)0xCC008000=arg1|arg0;
 *(volatile u16*)0xCC008000=arg2;
