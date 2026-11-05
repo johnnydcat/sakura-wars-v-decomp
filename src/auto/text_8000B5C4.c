@@ -4971,6 +4971,7 @@ M2C_UNK fn_80014458(s32 arg0) {
     }
 }
 #pragma dont_inline off
+#pragma global_optimizer reset
 
 u32 fn_800145BC(char *arg0) {
     u32 strlen(const char *);
