@@ -51,7 +51,7 @@ static inline u64 PlayTimeTicks(u64 frequency, u64 seconds, u64 grace) {
     u64 rate;
     rate = frequency;
     duration = seconds + grace;
-    return rate * duration;
+    return duration * rate;
 }
 typedef struct OSPanicMessages {
  char location[0x18];
