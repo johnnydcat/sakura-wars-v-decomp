@@ -417,6 +417,8 @@ s32 fn_802161FC(void) {
 
 u64 __div2u(u64, u64);
 u64 __mod2u(u64, u64);
+#pragma push
+#pragma dont_inline on
 void fn_80216268(u8 *d, u64 x) {
     u8 *p;
     u8 *q;
@@ -437,6 +439,7 @@ void fn_80216268(u8 *d, u64 x) {
     }
     *(s16 *)(d + 2) = d[4] - 1;
 }
+#pragma pop
 
 void fn_802165CC(decimal *d, const char *s, s16 exp) {
     int i;
