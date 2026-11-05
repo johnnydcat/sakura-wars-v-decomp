@@ -1713,6 +1713,8 @@ void fn_8031A160(void *arg0) {
 }
 #pragma pop
 
+#pragma push
+#pragma auto_inline off
 s32 fn_8031A190(void *arg0, s32 arg1) {
     s32 fn_802C3130(s32, s32, void *);
     s32 fn_8031AB50(s32, s32);
