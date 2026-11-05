@@ -1,5 +1,6 @@
 /* Functions from 0x80337BC4 to 0x8033B550 (Home Button Menu), found by decomp-toolkit. */
 #include "common.h"
+typedef struct ControllerInitState { s8 channels[16]; s8 voices[96]; s32 mode; u8 *entries; u8 storage[0x640]; s32 initialized; } ControllerInitState;
 
 static inline void SendControllerB3E0(void *arg0, s32 channel) {
 s32 OSDisableInterrupts(void);
