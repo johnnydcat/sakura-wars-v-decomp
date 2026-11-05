@@ -2397,6 +2397,47 @@ void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 far
     M2C_FIELD(arg0, f32 *, 0x24) = farg5;
 }
 
+void fn_80314750(void *lt_obj, s32 dist_func, f32 ref_dist, f32 ref_br) {
+    extern f32 lbl_80575420;
+    extern f32 lbl_80575424;
+    extern f32 lbl_80575428;
+    f32 k0;
+    f32 k1;
+    f32 k2;
+
+    if (ref_dist < lbl_80575420) {
+        dist_func = 0;
+    }
+    if (ref_br <= lbl_80575420 || ref_br >= lbl_80575424) {
+        dist_func = 0;
+    }
+    switch (dist_func) {
+    case 1:
+        k0 = lbl_80575424;
+        k1 = (lbl_80575424 - ref_br) / (ref_br * ref_dist);
+        k2 = lbl_80575420;
+        break;
+    case 2:
+        k0 = lbl_80575424;
+        k1 = lbl_80575428 * (lbl_80575424 - ref_br) / (ref_br * ref_dist);
+        k2 = lbl_80575428 * (lbl_80575424 - ref_br) / (ref_br * ref_dist * ref_dist);
+        break;
+    case 3:
+        k0 = lbl_80575424;
+        k1 = lbl_80575420;
+        k2 = (lbl_80575424 - ref_br) / (ref_br * ref_dist * ref_dist);
+        break;
+    default:
+        k0 = lbl_80575424;
+        k1 = lbl_80575420;
+        k2 = lbl_80575420;
+        break;
+    }
+    M2C_FIELD(lt_obj, f32 *, 0x1C) = k0;
+    M2C_FIELD(lt_obj, f32 *, 0x20) = k1;
+    M2C_FIELD(lt_obj, f32 *, 0x24) = k2;
+}
+
 void fn_80314820(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
     M2C_FIELD(arg0, f32 *, 0x28) = farg0;
     M2C_FIELD(arg0, f32 *, 0x2C) = farg1;
