@@ -3545,14 +3545,15 @@ f32 fn_80381588(u32);
 extern void *lbl_8056FF88;
 extern f32 lbl_805733A8;
 void **list; u32 count; void *manager; void *resource; u32 i;
+void *context; void *world;
 void *owner; void *actor; void *q; void *p; void *table; u32 index;
 s32 mode,enabled,check; f32 scale,amount;
 if(M2C_FIELD(arg0,u32*,0x48)&0x21) return;
-p=lbl_8056FF88;
-q=lbl_8056FFBC;
-list=(void**)((u8*)q+0xbb4);
-count=M2C_FIELD(q,u32*,0xbb0);
-manager=p ? M2C_FIELD(p,void**,0x88):0;
+world=lbl_8056FFBC;
+context=lbl_8056FF88;
+count=M2C_FIELD(world,u32*,0xbb0);
+list=(void**)((u8*)world+0xbb4);
+manager=context ? M2C_FIELD(context,void**,0x88):0;
 if(!manager) return;
 owner=M2C_FIELD(arg0,void**,0x4c);
 index=M2C_FIELD(arg0,s32*,0x60)+0x1b;
@@ -13712,13 +13713,16 @@ if(second==actor){
 p=fn_8019F2E8((u8*)lbl_8056FFBC+0x64,M2C_FIELD(lbl_8056FF68,s32*,0x284),0);
 if(p)fn_801B4074(p,M2C_FIELD(p,s32*,0x1B4),999,1);
 }
-if(actor!=first&&actor!=second){
+if(actor==first)goto remove;
+if(actor==second)goto remove;
+{
 if(M2C_FIELD(actor,void**,0x46C))actor=M2C_FIELD(actor,void**,0x46C);
 fn_801A5B18(actor,0x14,0,0,2,0.0f);
 }
 }
 }
 }
+remove:
 if(node==M2C_FIELD(arg0,void**,0x88))M2C_FIELD(arg0,void**,0x88)=next;
 if(prev)M2C_FIELD(prev,void**,0x1C)=next;
 if(node)fn_8000D810(node);
@@ -17802,10 +17806,9 @@ extern void *lbl_8056FF88;
 extern f32 lbl_80573868,lbl_8057386C,lbl_80573870;
 s32 params[5];
 struct V4 direction,position,temp;
-u32 j;
-u32 count;
 u32 i;
 s32 gfx;
+u32 count,j;
 void *camera,*p,*entry,*owner;
 s32 id;
 if(M2C_FIELD(arg0,u32*,4)&0x20000000) {
@@ -19142,9 +19145,9 @@ extern "C" s16 fn_801C8284(void *arg0, s32 arg1) {
     }
 }
 
-extern "C" s32 fn_80142D30(void *, s16, s16);
+extern "C" s32 fn_80142D30(void *, s32, s32);
 extern "C" void *fn_80145C34(void *, void *);
-extern "C" s32 fn_80145D54(void *, s16, s16);
+extern "C" s32 fn_80145D54(void *, s32, s32);
 #pragma use_lmw_stmw on
 extern "C" s32 fn_801C8958(void *arg0, s16 arg1, s16 arg2) {
     extern const s16 lbl_805738A8[4];
