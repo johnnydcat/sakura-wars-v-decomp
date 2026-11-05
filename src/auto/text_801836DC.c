@@ -1874,12 +1874,13 @@ extern "C" void fn_80186FD8(void *arg0) {
  if(q) {
  f32 w2,z2,y2,x2;
  void *base;
- u64 index;
+ u32 index;
+ void *coords;
  base=lbl_8056FFBC;
  index=M2C_FIELD(arg0,u32 *,0x64);
- p=(u8 *)M2C_FIELD(base,void **,0x50)+index*16;
+ coords=(u8 *)M2C_FIELD(base,void **,0x50)+index*16;
  M2C_FIELD(q,s32 *,0x90)=1;
- z2=M2C_FIELD(p,f32 *,0x9AC); y2=M2C_FIELD(p,f32 *,0x9A8); x2=M2C_FIELD(p,f32 *,0x9A4); w2=M2C_FIELD(p,f32 *,0x9B0);
+ z2=M2C_FIELD(coords,f32 *,0x9AC); y2=M2C_FIELD(coords,f32 *,0x9A8); x2=M2C_FIELD(coords,f32 *,0x9A4); w2=M2C_FIELD(coords,f32 *,0x9B0);
  M2C_FIELD(q,f32 *,0xA0)=w2; M2C_FIELD(q,f32 *,0x94)=x2; M2C_FIELD(q,f32 *,0x98)=y2; M2C_FIELD(q,f32 *,0x9C)=z2;
  delta=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0ED00000 ? lbl_8057330C:M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
  fn_8001A7F8(q,delta);
@@ -12033,7 +12034,7 @@ run:
 }
 
 void *fn_801AE838(void *arg0, void *arg1) {
-    M2C_UNK fn_801AB1EC(void *);
+    M2C_UNK fn_801AB1EC();
     M2C_UNK fn_801AEB78(void *);
     M2C_UNK fn_801AF384(s32, s32);
     extern u8 lbl_80406990[];
