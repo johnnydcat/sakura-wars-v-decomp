@@ -3412,18 +3412,17 @@ s32 fn_800B12AC(void *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta)
  s32 fn_80381544(f32);
  f32 fn_80381560(s32);
  extern const f32 lbl_80571DA4;
- s32 done;
+ s32 done=0;
  u16 a,b;
  *t=delta*M2C_FIELD(arg0,f32 *,0x1c)+*t;
- done=0;
  if(*t>lbl_80571DA4){*t=lbl_80571DA4;done=1;}
  switch(mode){
  default:*out=end;done=1;*t=lbl_80571DA4;break;
  case 1:{
  f32 f;
- a=start;b=end;
+ start=(u16)start;b=end;
  f=*t;
- *out=(s16)((s16)a+(s16)fn_80381544(f*fn_80381560((s16)b-(s16)a)));
+ *out=(s16)((s16)start+(s16)fn_80381544(f*fn_80381560((s16)b-(s16)start)));
  break;
  }
  case 2:{
