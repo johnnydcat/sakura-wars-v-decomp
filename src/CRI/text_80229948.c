@@ -1,14 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static inline void Report_80243D20(void *prefix, void *message) {
-void fn_80249918(void *,s32,void *);
-void fn_8024992C(void *,s32,void *);
-void fn_80244D04(void *);
-u8 buffer[64];
-fn_80249918(buffer,64,prefix);
-fn_8024992C(buffer,64,message);
-fn_80244D04(buffer);
-}
+
 
 #include "stdarg.h"
 #pragma push
@@ -4896,7 +4888,7 @@ fn_80249918(sp48,64,lbl_803CDD58+0x1E7);
 fn_8024992C(sp48,64,message);
 fn_80244D04(sp48);
 result=0;
-} else result=M2C_FIELD(arg0,s32*,0x24);
+} else { result=M2C_FIELD(arg0,s32*,0x24); }
 fn_80244CD8();
 return result;
 }
