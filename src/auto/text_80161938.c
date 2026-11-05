@@ -2965,8 +2965,9 @@ void fn_801711A0(void *arg0) {
     fn_800B167C(M2C_FIELD(arg0, s32 *, 0x50), a);
     fn_800B15F8(M2C_FIELD(arg0, s32 *, 0x50), b);
     {
-        f32 dx = b[0] - a[0];
-        f32 dz = b[2] - a[2];
+        f32 dz, dx;
+        dz = b[2] - a[2];
+        dx = b[0] - a[0];
         M2C_FIELD(arg0, s32 *, 0x70) = fn_80381544(lbl_80573208 * (f32)fn_8022457C(dx, dz));
     }
 }
