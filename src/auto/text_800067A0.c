@@ -53,6 +53,8 @@ typedef struct {
     s32 unk4;
 } IdPair;
 
+typedef struct { s32 entries[5]; } ChoiceList083A4;
+
 extern const IdPair lbl_803B3238[];
 extern const IdPair lbl_803B3258[];
 extern const s8 lbl_80570C40[8];
