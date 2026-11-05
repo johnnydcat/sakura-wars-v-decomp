@@ -196,10 +196,31 @@ s32 fn_802B8B90(void *arg0, u32 arg1) {
     return M2C_FIELD(arg0, s32 *, 8) + ((arg1 % M2C_FIELD(arg0, u32 *, 4)) * 8);
 }
 
+void fn_802B8BB0(void *arg0, void *arg1, u32 arg2) {
+    M2C_UNK fn_80314D70(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
+    M2C_UNK fn_80314FD0(void *, s32, s32, s32, u8, s32, f32, f32, f32);
+    u32 count;
+    s32 offset;
+    u8 *array;
+    void *node;
+
+    count = M2C_FIELD(arg0, u32 *, 4);
+    array = (u8 *) M2C_FIELD(arg0, s32 *, 8);
+    offset = (arg2 % count) * 8;
+    node = M2C_FIELD(array + offset, void **, 0);
+    fn_80314D70(arg1, M2C_FIELD(node, s32 *, 8), M2C_FIELD(node, u16 *, 2), M2C_FIELD(node, u16 *, 0),
+                M2C_FIELD(node, s32 *, 4), M2C_FIELD(node, s32 *, 0xC), M2C_FIELD(node, s32 *, 0x10),
+                M2C_FIELD(node, u8 *, 0x21) != M2C_FIELD(node, u8 *, 0x22));
+    node = M2C_FIELD(array + offset, void **, 0);
+    fn_80314FD0(arg1, M2C_FIELD(node, s32 *, 0x14), M2C_FIELD(node, s32 *, 0x18), 0,
+                M2C_FIELD(node, u8 *, 0x20), 0, M2C_FIELD(node, u8 *, 0x21),
+                M2C_FIELD(node, u8 *, 0x22), M2C_FIELD(node, f32 *, 0x1C));
+}
+
 void fn_802B8C90(const char *fmt, ...) {
-    M2C_UNK OSReport();
+    void OSReport(const char *, ...);
     M2C_UNK vprintf();
-    extern char lbl_8056F5F0[];
+    extern char lbl_8056F5F0[6];
     extern u8 lbl_80570238;
     va_list ap;
 
@@ -211,7 +232,7 @@ void fn_802B8C90(const char *fmt, ...) {
 }
 
 void fn_802B8D40(const char *fmt, ...) {
-    M2C_UNK OSReport();
+    void OSReport(const char *, ...);
     M2C_UNK vprintf();
     extern char lbl_804160B8[];
     extern u8 lbl_8056F5EC;
