@@ -3385,6 +3385,7 @@ M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
     u32 p;
     s32 off;
     u32 t;
+    u32 size;
 
     M2C_FIELD(arg0, u32 *, 4) &= 0xBFFFFFFF;
     fn_80362898(arg0);
@@ -3399,7 +3400,8 @@ M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
         fn_80362898(arg0);
         return 0;
     }
-    p = (u32) fn_80372F00(0x80 * (arg1 + 1));
+    size = 0x80;
+    p = (u32) fn_80372F00(size * (arg1 + 1));
     arg0->unk19C = (void *) p;
     if (p == 0) {
         fn_8036A57C(3, 0x57);
@@ -3410,8 +3412,9 @@ M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
     off = arg1 * 0x10;
     arg0->unk1A0 = arg1;
     arg0->unk1A4 = p;
-    arg0->unk1A8 = p + off + 0x10;
-    arg0->unk1AC = p + off + 0x10 + off + 0x10;
+    t = p + off + 0x10;
+    arg0->unk1A8 = t;
+    arg0->unk1AC = t + off + 0x10;
     if ((p & 0xF) != 0) {
         arg0->unk1A4 = p + (0x10 - (p & 0xF));
     }
@@ -3426,6 +3429,7 @@ M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
     fn_80362684(arg0);
     return 1;
 }
+#pragma opt_strength_reduction reset
 
 #pragma cplusplus on
 extern "C" s32 fn_80362898(Obj80362 *arg0) {
@@ -3920,11 +3924,10 @@ void fn_803634E4(s32 arg0) {
 
 #pragma use_lmw_stmw on
 void fn_803634F0(s32 arg0,s32 low,s32 high) {
-SortEntry803634 tmp;
 SortEntry803634 *a=(SortEntry803634*)arg0;
 u64 pivot=a[low+(high-low)/2].key;
 s32 i=low,j=high;
-
+SortEntry803634 tmp;
 while(i<j) {
 if(a[i].key<pivot) {i++; continue;}
 if(a[j].key>pivot) {j--; continue;}
