@@ -8551,8 +8551,9 @@ fn_800C3D5C(arg0,entry,value,arg3);
 return 1;
 }
 
-s32 fn_800C3D5C(s32 arg0,void *arg1,s32 arg2,s32 arg3) {
-void fn_800C3E94(s32,void*,s32,s32);
+#pragma cplusplus on
+extern "C" void fn_800C3E94(s32,void*,s32,s32);
+extern "C" s32 fn_800C3D5C(s32 arg0,void *arg1,s32 arg2,s32 arg3) {
 u32 index; s32 v;
 index=M2C_FIELD(M2C_FIELD(arg1,void**,0x14),u32**,0x3C)[arg2];
 if(M2C_FIELD(arg1,s32*,0x28)==0) fn_800C3E94(arg0,arg1,(arg3+1)*3,0);
@@ -8570,8 +8571,7 @@ if(v==0) fn_800C3E94(arg0,arg1,(arg3+1)*3+2,index);
 }
 return 1;
 }
-
-#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
 
@@ -10175,10 +10175,13 @@ switch(M2C_FIELD(arg0,s32*,0x4C)) {
 case 0: fn_800CED80(arg0); M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 1:
 p=M2C_FIELD(arg0,void**,0x84);
-if(p!=0 && !(M2C_FIELD(p,u32*,4)&0x80000000)){
+if(p==0) break;
+if(M2C_FIELD(p,u32*,4)&0x80000000) break;
+{
 M2C_FIELD(p,u32*,4)|=0x10000000;
+next=M2C_FIELD(arg0,s32*,0x4C)+1;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572008;
-M2C_FIELD(arg0,s32*,0x4C)++;
+M2C_FIELD(arg0,s32*,0x4C)=next;
 } break;
 case 2: fn_800CEFAC(arg0); M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 3:
