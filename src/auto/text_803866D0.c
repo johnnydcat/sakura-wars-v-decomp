@@ -750,9 +750,9 @@ n = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
 buf = (u8*)fn_80388CAC(n*0x60);
 idx = fn_80388CAC(M2C_FIELD(p,s16*,4)*2);
 fn_8038E668((u16*)idx,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
+scale = ((f32*)lbl_8056E500)[16];
+((f32*)lbl_8056E500)[16]=lbl_8056FB08;
 end = buf+n*0x30;
-scale = M2C_FIELD(lbl_8056E500,f32*,0x40);
-M2C_FIELD(lbl_8056E500,f32*,0x40)=lbl_8056FB08;
 ((void (*)(void*))fn_8038D0F4)(lbl_8056EA30);
 while(arg2>0) {
 fn_8039E2A8((s32)mtx,(s32)lbl_8056EA30,arg1);
@@ -926,7 +926,8 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
 
 #pragma push
 #pragma scheduling on
-void fn_8038B770(s32 arg0, s32 arg1) {
+#pragma cplusplus on
+extern "C" void fn_8038B770(s32 arg0, s32 arg1) {
 M2C_UNK fn_80345F70(s32,s32,s32);
 f64 fn_80223C80(f64);
 void fn_80346480(f32 *,f32,f32,f32,f32,f32,f32,f32,f32);
@@ -954,6 +955,7 @@ void fn_80346380(f32 *,f32,f32,f32,f32,f32,f32);
     }
     fn_80345F70((s32)matrix,arg1,arg0);
 }
+#pragma cplusplus reset
 #pragma pop
 
 #pragma pop
@@ -6631,14 +6633,12 @@ void fn_8039FB14(s32 *out, void *q) {
     out[3] = 0;
 }
 
+#pragma scheduling on
 #pragma use_lmw_stmw off
-void fn_8039FD14(f32 *arg0,s32 *arg1) {
+void fn_8039FD14(f32 *dst,s32 *angles) {
 M2C_UNK fn_8039E040(f32*,f32*,s32);
 f32 cx,cy,cz,sx,sy,sz;
-s32 x=arg1[0]>>1;
-s32 *angles=arg1;
-f32 *dst=arg0;
-fn_8039E040(&sx,&cx,x);
+fn_8039E040(&sx,&cx,angles[0]>>1);
 fn_8039E040(&sy,&cy,angles[1]>>1);
 fn_8039E040(&sz,&cz,angles[2]>>1);
 dst[3]=cz*(cx*cy)+sz*(sx*sy);
@@ -6647,6 +6647,7 @@ dst[1]=sx*(cy*sz)+cx*(sy*cz);
 dst[2]=sy*(-cz*sx)+cy*(sz*cx);
 }
 #pragma use_lmw_stmw reset
+#pragma scheduling reset
 
 #pragma dont_inline reset
 s32 fn_8039FE3C(void) {
