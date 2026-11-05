@@ -165,6 +165,12 @@ static inline void Actor_ResetMove(void *arg0) {
     M2C_FIELD(actor, s32 *, 0xB0) |= 0x40;
 }
 
+static inline void SetGroupValue(s32 index, s32 value) {
+    extern s32 lbl_8056FF68;
+    extern s32 lbl_8056FF6C;
+    if (!lbl_8056FF6C) ((s32 *)lbl_8056FF68)[index] = value;
+}
+
 static inline u32 GroupEntry(s32 id) {
     extern s32 lbl_8056FF68;
     return ((u32 *) lbl_8056FF68)[id + 0xB0];
