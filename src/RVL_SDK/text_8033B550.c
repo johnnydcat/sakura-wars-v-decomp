@@ -9110,6 +9110,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     u8 *entry;
     u16 *p;
     u32 i;
+    u32 j;
     char *name;
     u32 len;
     u32 pad;
@@ -9167,11 +9168,11 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     while (entry < endEntry && (name = M2C_FIELD(entry, char **, 0)) != NULL) {
         len = strlen(name);
         p = ids;
-        for (i = 0; i < count; i++) {
+        for (j = 0; j < count; j++) {
             v = *p;
             q = arg0 + v;
             if ((len == (u32)((*q & 0x1F) + 1)) && (fn_8021864C(name, q + 1, len) == 0)) {
-                *(u16 *)((u8 *)tbl + (M2C_FIELD(entry, s32 *, 4) * -2)) = (u16)((u8 *)&ids[i] - (u8 *)arg0);
+                *(u16 *)((u8 *)tbl + (M2C_FIELD(entry, s32 *, 4) * -2)) = (u16)((u8 *)&ids[j] - (u8 *)arg0);
                 break;
             }
             p++;
@@ -10665,6 +10666,7 @@ s32 fn_8035BED0(void) {
 #pragma global_optimizer reset
 #pragma dont_inline reset
 void fn_8035C130(void) {
+#pragma global_optimizer reset
     extern s32 lbl_805708DC;
     extern u32 lbl_805708E8;
     extern u32 lbl_805708C8;
