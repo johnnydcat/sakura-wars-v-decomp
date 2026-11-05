@@ -2294,16 +2294,17 @@ extern "C" s32 fn_8016E3B4(void *arg0, void *arg1) {
 s32 *fn_800BE5A4(s32 *);
 extern const u8 lbl_803C0D70[];
 s32 offset;
-u8 *end, *p;
+u32 end;
+u8 *p;
 u32 a,b,i,swap;
 if(M2C_FIELD(arg1,u32*,0)==0x55475233){
 b=M2C_FIELD(arg1,u32*,8);
 a=M2C_FIELD(arg1,u32*,4);
 p=(u8*)arg1+((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
-end=(((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U)))+p;
+end=(((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U)))+(u32)p;
 if(M2C_FIELD(arg0,void**,0x24)){
 offset=0;
-while(p && p<end){
+while(p && (u32)p<end){
 void *obj=*(void**)((u8*)M2C_FIELD(arg0,void**,0x24)+offset);
 if(!obj) goto fail;
 fn_800AF6DC(obj,p,0);
@@ -2328,6 +2329,8 @@ return 0;
 
 #pragma cplusplus on
 extern "C" s32 *fn_800BE5A4(s32 *);
+#pragma push
+#pragma global_optimizer off
 extern "C" s32 fn_8016E764(void *arg0,void *arg1) {
 extern const u8 lbl_803C0D70[];
 s32 raw,size; u8 *p,*end; u32 i; DelObj4 *obj;
@@ -2356,6 +2359,7 @@ if(M2C_FIELD(arg0,void**,0x2C)!=0){fn_8000D82C(M2C_FIELD(arg0,s32*,0x2C));M2C_FI
 }
 return 0;
 }
+#pragma pop
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -3076,7 +3080,7 @@ s32 index;
 f32 *data;
 void *actor;
 index=M2C_FIELD(lbl_8056FF68,s32*,8);
-data=M2C_FIELD((char*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+(index & ~(index>>31))*0x17C+M2C_FIELD(arg0,s32*,0x64)*4,f32**,0x140);
+data=M2C_FIELD((char*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+((index & ~(index>>31))*0x17C+M2C_FIELD(arg0,s32*,0x64)*4),f32**,0x140);
 M2C_FIELD(arg0,f32**,0x54)=data;
 if(data) {
 M2C_FIELD(M2C_FIELD(arg0,void**,0x50),f32*,0x20)=*data;
@@ -4199,11 +4203,7 @@ void fn_80176628(void *arg0) {
     Ref77540 *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        obj = (Ref77540 *) M2C_FIELD(lbl_8056FF88, void **, 0x98);
-    } else {
-        obj = NULL;
-    }
+    obj = lbl_8056FF88 != NULL ? (Ref77540 *) M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL;
     if (M2C_FIELD(obj, s32 *, 0x58) == 0) {
         tmpB.ptr = NULL;
         tmpB.f0 = 0;
