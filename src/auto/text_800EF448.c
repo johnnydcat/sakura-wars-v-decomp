@@ -1186,6 +1186,48 @@ void *fn_800F1068(void *arg0) {
     return arg0;
 }
 
+void fn_800F10B8(void *arg0) {
+    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+    f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
+    M2C_UNK fn_801AF97C(void *, s32);
+    f32 fn_80377728(void *, void *);
+    f32 fn_8039E128(f32);
+    extern M2C_UNK lbl_8056FF88;
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_803BC2A0[];
+    extern const f32 lbl_805723C4, lbl_805723C8, lbl_805723CC;
+    void *obj;
+    void *actor;
+    void **list;
+    u32 count, i;
+    s32 kind;
+    f32 scale, height, distance, base;
+
+    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    list = (void **) (lbl_8056FFBC + 0xBB4);
+    obj = (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL;
+    if (obj != NULL) {
+        fn_801AF97C(obj, 0);
+        scale = lbl_805723C4;
+        base = lbl_803BC2A0[4];
+        for (i = 0; i < count; list++, i++) {
+            actor = *list;
+            distance = fn_801AFD10(obj, M2C_FIELD(arg0, void **, 0x4C), actor, 0, M2C_FIELD(arg0, s32 *, 0x60), 1);
+            kind = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94);
+            if ((kind == 0x67 && (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 1) ||
+                (kind == 0x6F && (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 3)) {
+                height = M2C_FIELD(actor, f32 *, 0x264);
+                fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                    lbl_803BC2A0[M2C_FIELD(arg0, s32 *, 0x60)] + scale * (fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height),
+                    distance, lbl_805723C8);
+            } else {
+                fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                    base + fn_8039E128(lbl_805723CC), distance, lbl_805723C8);
+            }
+        }
+    }
+}
+
 #pragma dont_inline on
 M2C_UNK fn_800F1260(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
@@ -24546,6 +24588,8 @@ extern "C" void fn_80138DA8(void *arg0) {
     else dt = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     M2C_FIELD(arg0, f32 *, 0x38) += dt;
 }
+#pragma peephole reset
+#pragma global_optimizer reset
 
 #pragma cplusplus reset
 #pragma pop
