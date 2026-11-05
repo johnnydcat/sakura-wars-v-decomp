@@ -16,8 +16,11 @@ list->count=0; list->next=&list->next; list->prev=&list->next;
 __register_global_object(list,fn_8029B4C0,lbl_8048BF18);
 lbl_80570188=1;
 }
+{
+NotifyList *result=(NotifyList*)lbl_8048BF24;
 OSRestoreInterrupts(irq);
-return (NotifyList*)lbl_8048BF24;
+return result;
+}
 }
 #pragma cplusplus on
 struct RangeNodeLinks { void *next; void *prev; };
@@ -837,29 +840,28 @@ void fn_8029B550(void) {
     fn_802B1960();
 }
 
-M2C_UNK fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
 s32 end=start+size;
-void *node;
+NotifyNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-node=GetNotifyList()->next;
-while(node!=&GetNotifyList()->next) {
-void *cur=node;
-void (*call)(void*,s32,s32)=M2C_FIELD(M2C_FIELD(node,void**,8),void(**)(void*,s32,s32),12);
-node=M2C_FIELD(node,void**,0);
-call(cur,start,end);
+node=(NotifyNode*)GetNotifyList()->next;
+while(node!=(NotifyNode*)&GetNotifyList()->next) {
+NotifyNode *cur=node;
+node=node->next;
+cur->notify(start,end);
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
-
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 end=start+size;
 RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-node=(RangeNode*)GetRangeList()[1];
+node=(RangeNode*)GetNotifyList()->next;
 while(node!=(RangeNode*)&GetRangeList()[1]) {
 RangeNode *cur=node;
 node=(RangeNode*)node->next;
@@ -867,7 +869,7 @@ cur->notify(start,end);
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
-#pragma cplusplus reset
+#pragma cplusplus off
 
 void *fn_8029B7C0(void *arg0) {
     M2C_UNK fn_802A2540(void *);
@@ -1573,7 +1575,7 @@ f32 fn_8029D000(void *arg0) {
  phase=(s32)(lbl_805750B0*(lbl_805750B4*M2C_FIELD(arg0,f32 *,0x14)));
  if(phase<0x20) value=lbl_803D5610[phase];
  else if(phase<0x40) value=lbl_803D5610[0x40-phase];
- else if(phase<0x60) value=-(phase+lbl_803D5610)[-0x40];
+ else if(phase<0x60) value=-*(const u8 *)(phase+(u32)lbl_803D5610-0x40);
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/lbl_805750B8;
  result*=M2C_FIELD(arg0,f32 *,0);
@@ -1639,6 +1641,53 @@ void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_802A2120(s32, s32, s32, s32, s32);
 
     fn_802A2120(arg1, arg2, arg3, arg4, arg5);
+}
+
+s16 fn_8029E1F0(s16 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
+    u16 *fn_802A01D0(void *, s32);
+    s32 fn_802A2100(void *, s32);
+    u16 fn_802AFB40(void);
+    s16 lo;
+    s16 hi;
+    s16 val;
+    u8 c;
+    s16 *p;
+
+    switch (arg4) {
+    case 1:
+        return *(*arg1)++;
+    case 2:
+        val = *(*arg1)++ << 8;
+        val |= *(*arg1)++;
+        return val;
+    case 3:
+        val = 0;
+        do {
+            c = *(*arg1)++;
+            val = (val << 7) | (c & 0x7F);
+        } while (c & 0x80);
+        return val;
+    case 5:
+        c = *(*arg1)++;
+        if (c < 0x20) {
+            p = (s16 *)fn_802A01D0(arg2, c);
+        } else if (c < 0x30) {
+            p = (s16 *)fn_802A2100(arg3, c - 0x20);
+        } else {
+            p = NULL;
+        }
+        if (p != NULL) {
+            return *p;
+        }
+        return (s16)(s32)p;
+    case 4:
+        lo = *(*arg1)++ << 8;
+        lo |= *(*arg1)++;
+        hi = *(*arg1)++ << 8;
+        hi |= *(*arg1)++;
+        return ((fn_802AFB40() * (hi - lo + 1)) >> 16) + lo;
+    }
+    return arg0;
 }
 
 s32 fn_8029E360(s32 arg0, s32 arg1, s32 *arg2) {
@@ -2167,8 +2216,8 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     extern u8 lbl_80415C70[];
     extern f32 lbl_805750E8;
     extern f32 lbl_805750EC;
-    f32 value1;
     f32 value2;
+    f32 value1;
     s32 i;
     fn_80298840(arg0);
     value1 = lbl_805750E8;
@@ -2290,6 +2339,48 @@ s32 fn_8029FAE0(void *arg0) {
     return 1;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8029FB50(void *arg0) {
+ s32 fn_802A7B20(void);
+ M2C_UNK fn_803519D0(s32);
+ M2C_UNK fn_80351AB0(s32);
+ M2C_UNK fn_802A7FC0(s32,void *);
+ void *fn_8029B430(void);
+ 
+ M2C_UNK fn_802A1450(void *);
+ void *part;
+ s32 i;
+ void *p;
+ void *walk;
+ fn_803519D0(fn_802A7B20()+0x354);
+ fn_803519D0(fn_802A7B20()+0x354);
+ if(M2C_FIELD(arg0,u8*,0xCD)!=0) {
+ part=arg0; if(arg0) part=(u8*)arg0+0xC0;
+ fn_802A7FC0(fn_802A7B20(),part);
+ M2C_FIELD(arg0,u8*,0xCD)=0;
+ }
+ if(M2C_FIELD(arg0,u8*,0xCC)!=0) {
+ part=arg0; if(arg0) part=(u8*)arg0+0xB4;
+ ((void (*)(void *,void *))fn_8029B550)(fn_8029B430(),part);
+ M2C_FIELD(arg0,u8*,0xCC)=0;
+ }
+ walk=arg0; i=0;
+ do {
+ fn_803519D0(fn_802A7B20()+0x354);
+ if(i>15) p=NULL; else p=M2C_FIELD(walk,void**,0x100);
+ if(!p) {fn_80351AB0(fn_802A7B20()+0x354);}
+ else {
+ fn_802A1450(p);
+ M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(walk,void**,0x100));
+ M2C_FIELD(walk,void**,0x100)=NULL;
+ fn_80351AB0(fn_802A7B20()+0x354);
+ }
+ ++i; walk=(u8*)walk+4;
+ }while(i<16);
+ fn_80351AB0(fn_802A7B20()+0x354);
+ fn_80351AB0(fn_802A7B20()+0x354);
+}
+#pragma cplusplus reset
 void fn_8029FCA0(void *arg0, u8 arg1) {
     M2C_UNK fn_802A1810(s32, u8);
     s32 fn_802A7B20();
@@ -2386,7 +2477,7 @@ s32 fn_802A00A0(void *arg0, s32 arg1) {
  i=0;
  offset=0;
  do {
- slot=(void *)((u32)arg0+i*4);
+ slot=(void *)((u32)arg0+offset);
  channel=M2C_FIELD(slot,void**,0x100);
  if(channel) {
  fn_802A1520(channel);
