@@ -9544,7 +9544,7 @@ s32 fn_803A8CBC(void *arg0) {
     return var_r0;
 }
 
-void fn_803A8CD8(void *arg0, const void *arg1) {
+void *fn_803A8CD8(void *arg0, const void *arg1) {
     u16 spA;
     u16 sp8;
     u16 b;
