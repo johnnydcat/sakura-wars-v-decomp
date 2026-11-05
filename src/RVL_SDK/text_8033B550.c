@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct ContextDumpMessages { char heading[0x48]; char rest[0x170]; } ContextDumpMessages;
 static u8 lbl_804FA880[64];
 static s16 lbl_804FA8C0[4][180];
 static u8 lbl_804FAE60[0x300];
@@ -2480,13 +2481,11 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  void *prev; void *next; u8 *base;
  u32 bytes;
  prev=M2C_FIELD(arg1,void**,8);
- end=(u8*)(arg3+arg2);
+ end=arg3+(u8*)arg2;
  header=(u8*)(arg2-16);
  next=M2C_FIELD(arg1,void**,12);
  start=header;
  base=(u8*)arg1-((M2C_FIELD(arg1,u16*,2)>>8)&127);
- arg3=M2C_FIELD(arg1,u16*,2);
- base=(u8*)arg1-((arg3>>8)&127);
  arg3=(u32)arg1+M2C_FIELD(arg1,u32*,4)+16;
  if(prev) M2C_FIELD(prev,void**,12)=next; else M2C_FIELD(arg0,void**,0)=next;
  if(next) M2C_FIELD(next,void**,8)=prev; else M2C_FIELD(arg0,void**,4)=prev;
@@ -2518,8 +2517,8 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  u32 padding=header-start;
  ExpBlockFlags flags;
  flags.value=0;
- flags.bits.direction=arg4;
  flags.bits.padding=padding;
+ flags.bits.direction=arg4;
  M2C_FIELD(header,u16*,0)=0x5544;
 
  M2C_FIELD(header,u32*,4)=size;
@@ -4507,7 +4506,8 @@ char *messages=OSMessages_804279A0;
 u32 *numbers;
 u32 size=__OSEVEnd-vector;
 u32 jump;
-u32 i,j;
+u32 i;
+s32 j;
 u32 *p;
 void *dest;
 if(*(u32 *)0x80000060==0) {
@@ -4530,7 +4530,7 @@ DBPrintf(messages+0x458,(u8)i);
 memcpy(__DBVECTOR,__OSDBJUMPSTART,jump);
 } else {
 p=__DBVECTOR;
-for(; (u8 *)p < (u8 *)__DBVECTOR+jump; p++) *p=0x60000000;
+for(j=0;j<jump;j+=4) *p++=0x60000000;
 }
 dest=(void *)(numbers[(u8)i]+0x80000000);
 memcpy(dest,vector,size);
@@ -7275,7 +7275,7 @@ s32 fn_80353A10(void *arg0, void *arg1, void *arg2, void *arg3, u32 arg4, s32 ar
     s32 i;
 
     if (arg5 < 0) return 0;
-    else if (arg5 > 0x1F) return 0;
+    if (arg5 > 0x1F) return 0;
     M2C_FIELD(arg0, u16 *, 0x2C8) = 1;
     M2C_FIELD(arg0, u16 *, 0x2CA) = arg6 & 1;
     M2C_FIELD(arg0, s32 *, 0x2D4) = arg5;
