@@ -4002,6 +4002,7 @@ void fn_8023FBB4(s32 arg0, s32 arg1) {
     lbl_8045637C[0] = arg1;
 }
 
+#pragma global_optimizer off
 void fn_8023FBE8(const char *fmt, ...) {
 extern s32 lbl_80456378[];
 void fn_802499D0(s32,M2C_UNK,s32,s32);
@@ -4013,8 +4014,7 @@ fn_802499D0((s32)(base+2),0x100,(s32)fmt,(s32)ap);
 callback=(void (*)(s32,char *))base[0];
 if (callback) callback(base[1],(char *)(base+2));
 }
-
-#pragma pop
+#pragma global_optimizer reset
 
 void fn_8023FCAC(void) {
     typedef struct { s32 a; } Lock;
