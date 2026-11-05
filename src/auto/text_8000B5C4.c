@@ -22040,7 +22040,7 @@ void *fn_8006A9A4(s32 arg0) {
  M2C_UNK fn_800179FC(void *,...);
  extern M2C_UNK lbl_803E75B0[14];
  extern u8 lbl_803E9F68[],lbl_803E7598[];
- void *result,*manager,*obj,*p;
+ void *obj,*manager,*result,*p;
  result=fn_8001787C(0x3C);
  if(result) result=fn_8006A734(result,arg0);
  obj=fn_8001787C(0x38);
