@@ -10449,11 +10449,11 @@ void fn_8027A7BC(s32 *arg0) {
 #pragma use_lmw_stmw on
 void *fn_8027A7E8(void *arg0) {
     s32 lock[4];
-    s32 count;
-    s32 *result;
-    s32 *entry;
-    s32 found;
     s32 i;
+    s32 found;
+    s32 *entry;
+    s32 *result;
+    s32 count;
     s32 fn_8027AA7C(void *, void *);
 
     fn_80272DCC(lock);
