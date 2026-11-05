@@ -388,7 +388,7 @@ config.libs = [
             Object(NonMatching, "auto/text_8032B814.c", mw_version="Wii/1.0a"),
             Object(NonMatching, "auto/text_8032CCC4.c", mw_version="Wii/1.0a"),
             Object(NonMatching, "auto/text_8032F1C4.c", mw_version="Wii/1.0a"),
-            Object(NonMatching, "auto/text_80337BC4.c", mw_version="Wii/1.0a"),
+            Object(NonMatching, "Izumi/text_8035DB80.c"),
             Object(NonMatching, "auto/text_80366F68.c"),
             Object(NonMatching, "auto/text_803866D0.c"),
             Object(NonMatching, "auto/text_803AF7D8.c"),
@@ -536,6 +536,7 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(NonMatching, "HBM/text_80317BB0.c", mw_version="Wii/1.0a"),
+            Object(NonMatching, "HBM/text_80337BC4.c", mw_version="Wii/1.0a"),
         ],
     },
     {
@@ -549,6 +550,7 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/text_802B8A64.c"),
             Object(NonMatching, "RVL_SDK/bte/text_802D8E14.c", mw_version="Wii/1.0", cflags=cflags_base),
             Object(NonMatching, "RVL_SDK/text_80302D10.c"),
+            Object(NonMatching, "RVL_SDK/text_8033B550.c"),
         ],
     },
 ]

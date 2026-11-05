@@ -692,8 +692,14 @@ auto/text_80337B20.c:
 	.text       start:0x80337B20 end:0x80337BC4
 	.ctors      start:0x803B31E4 end:0x803B31E8
 
-auto/text_80337BC4.c:
-	.text       start:0x80337BC4 end:0x80365A94
+HBM/text_80337BC4.c:
+	.text       start:0x80337BC4 end:0x8033B550
+
+RVL_SDK/text_8033B550.c:
+	.text       start:0x8033B550 end:0x8035DB80
+
+Izumi/text_8035DB80.c:
+	.text       start:0x8035DB80 end:0x80365A94
 
 auto/text_80365A94.c:
 	.text       start:0x80365A94 end:0x80366F68
