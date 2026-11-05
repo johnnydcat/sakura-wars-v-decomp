@@ -2724,7 +2724,7 @@ s32 fn_8037D194(s32,s32);
 s32 fn_8037D1A4(s32,s32);
 s32 fn_8037D4B4(s32,s32);
 s32 fn_8037D2CC(s32,s32,s32);
-s32 item, e, tail, node;
+s32 node, tail, e, item;
 if (M2C_FIELD(arg0,s32 *,4)) {
 for(node=M2C_FIELD(arg0,s32 *,0);node;node=M2C_FIELD(node,s32 *,12)) {
 fn_80010F94(arg0,M2C_FIELD(node,s32 *,8));
@@ -6487,6 +6487,31 @@ void fn_8001DC68(void *arg0, s32 arg1, s32 arg2) {
         }
     }
 }
+
+void fn_80020A60(void *, s8, s8);
+void fn_8001DE18(void *arg0, u32 arg1, s8 arg2) {
+    void *node;
+    u32 offset;
+    if (!(M2C_FIELD(arg0,u32 *,0) & 0x40000000) && arg1 < M2C_FIELD(arg0,u32 *,0xAC) && M2C_FIELD(arg0,void **,0xB0)) {
+        offset = arg1 * 12;
+        M2C_FIELD(M2C_FIELD(arg0,u8 **,0xB0)+offset,s8 *,9) = arg2;
+        if (M2C_FIELD(arg0,void **,0x98)) {
+            fn_8001F110(M2C_FIELD(arg0,void **,0x8C),arg1);
+            if (M2C_FIELD(arg0,void **,0xB0)) {
+                if (M2C_FIELD(M2C_FIELD(arg0,void **,0x90),u32 *,0) & 0x100) {
+                    node = *M2C_FIELD(arg0,void ***,0x98);
+                    while (M2C_FIELD(node,u32 *,0xB4) != arg1) node = M2C_FIELD(node,void **,0xA4);
+                } else node = M2C_FIELD(arg0,void ***,0x98)[arg1];
+                while (node) {
+                    u8 *entry = offset + M2C_FIELD(arg0,u8 **,0xB0);
+                    fn_80020A60(node,(s8)entry[8],(s8)entry[9]);
+                    node = M2C_FIELD(node,void **,0x9C);
+                }
+            }
+        }
+    }
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_8001E0A4(s32 arg0, u32 arg1) {
