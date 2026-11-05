@@ -363,6 +363,35 @@ s32 fn_80007BA4(void) {
     return var_r3;
 }
 
+void fn_80007BE4(s32 *arg0, s32 arg1) {
+ M2C_UNK fn_800A6B68(void *, s32, s32);
+ M2C_UNK fn_8037D0E8(void *, s32);
+ s32 fn_800077F8(s32);
+ s32 fn_800078F0(s32);
+ Variant v;
+ s32 selected, changed, i, a, b;
+ s32 *p;
+ fn_800A6B68(&v,1,0x10);
+ if(v.type==0) selected=v.value.i;
+ else if(v.type==1) selected=(s32)v.value.f;
+ else selected=0;
+ if((void *)((char *)(unsigned)&v+4)!=NULL && v.obj!=NULL)
+   if(--M2C_FIELD(v.obj,s32 *,8)==0) fn_8037D0E8(v.obj,0);
+ changed=1;
+ while(changed) {
+ p=arg0; changed=0;
+ for(i=0;i<arg1-1;i++,p++){
+ a=fn_800077F8(p[0])?fn_800078F0(p[0]):-1000000;
+ b=fn_800077F8(p[1])?fn_800078F0(p[1]):-1000000;
+ if(selected==p[0]) a=1000000;
+ if(selected==p[1]) b=1000000;
+ if(b*10+(9-p[1])>a*10+(9-p[0])) {
+ s32 tmp=p[0]; changed=1; p[0]=p[1]; p[1]=tmp;
+ }
+ }
+ }
+}
+
 s32 fn_80007D5C(void) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -1429,7 +1458,8 @@ void fn_8000A5D0(void) {
     u32 i;
 
     base = fn_8000F660(6);
-    lbl_8043A180[0x11] = 0;
+    off = 0;
+    lbl_8043A180[0x11] = off;
     lbl_8043A180[1] = 0x5000;
     lbl_8043A180[3] = 0x2000;
     lbl_8043A180[5] = 0xCC00;
@@ -1438,7 +1468,6 @@ void fn_8000A5D0(void) {
     lbl_8043A180[0xB] = 0x12300;
     lbl_8043A180[0xD] = 0x3000;
     lbl_8043A180[0xF] = 0x600;
-    off = 0;
     for (i = 0; i < 9; i++) {
         lbl_8043A180[i * 2] = off + base;
         off += lbl_8043A180[i * 2 + 1];
@@ -1660,6 +1689,21 @@ void fn_8000B440(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
+#pragma always_inline on
+static inline void InitMainRanges(s32 *p) {
+s32 fn_8000F660(s32); s32 fn_8000F60C(s32);
+s32 fn_8000A770(u32); s32 fn_8000A718(u32);
+p[0]=fn_8000F660(5);p[1]=fn_8000F60C(5);
+p[2]=fn_8000A770(3);p[3]=fn_8000A718(3);
+p[4]=fn_8000A770(4);p[5]=fn_8000A718(4);
+p[6]=fn_8000F660(7);p[7]=fn_8000F60C(7);
+p[8]=fn_8000A770(1);p[9]=fn_8000A718(1);
+p[10]=fn_8000A770(5);p[11]=fn_8000A718(5);
+p[12]=fn_8000A770(6);p[13]=fn_8000A718(6);
+p[14]=fn_8000A770(7);p[15]=fn_8000A718(7);
+p[16]=0;p[17]=0;
+}
+#pragma always_inline reset
 void main(s32 arg0,s32 arg1){
 M2C_UNK fn_80017BA8(void *); M2C_UNK fn_803A0088(); M2C_UNK fn_8000F800(); M2C_UNK fn_8000F8D8();
 s32 fn_8000F660(s32);s32 fn_8000F60C(s32);
