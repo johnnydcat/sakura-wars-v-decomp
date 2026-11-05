@@ -9446,9 +9446,9 @@ void fn_8026C17C(s32 arg0, s32 arg1) {
     lbl_80476164[0] = arg1;
 }
 
-void fn_8026C190() {
+void fn_8026C190(void *dst, const void *src, u32 size) {
     M2C_UNK memcpy();
-    memcpy();
+    memcpy(dst, src, size);
 }
 
 void fn_8026C194(void) {
@@ -10900,29 +10900,32 @@ void fn_8027488C(void *arg0) {
     temp_r5 = M2C_FIELD(arg0, u8 **, 0x2670);
     if (temp_r5 == NULL) {
         var_r5 = NULL;
-    } else if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2024), s32 *, 0x20) <= 0) {
-        var_r5 = temp_r5 + 0x8A0;
-    } else {
+    } else if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2024), s32 *, 0x20) > 0) {
         var_r5 = NULL;
+    } else {
+        var_r5 = temp_r5 + 0x8A0;
     }
-    if (var_r5 != NULL) {
-        temp_r8 = M2C_FIELD(arg0, u8 **, 0x2024);
-        temp_r6 = M2C_FIELD(temp_r8, s32 *, 0x18);
-        temp_r7 = M2C_FIELD(temp_r8, s32 *, 0x1C);
-        if (temp_r6 != 0x7FFFFFFF || temp_r7 != -1) {
-            M2C_FIELD(arg0, s64 *, 0xEF0) = M2C_FIELD(temp_r8, s64 *, 0x18) - M2C_FIELD(var_r5, s64 *, 0x20);
-            if (M2C_FIELD(var_r5, s32 *, 0) == 0) {
-                M2C_FIELD(var_r5, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 0x934) * 0x32;
-                M2C_FIELD(var_r5, s32 *, 0x8) = M2C_FIELD(arg0, s32 *, 0x938);
-                M2C_FIELD(var_r5, s32 *, 0xC) = M2C_FIELD(temp_r8, s32 *, 0x4);
-                M2C_FIELD(var_r5, s32 *, 0x10) = M2C_FIELD(temp_r8, s32 *, 0x8);
-                M2C_FIELD(var_r5, s64 *, 0x18) = M2C_FIELD(arg0, s64 *, 0xEE8);
-                M2C_FIELD(var_r5, s64 *, 0x20) = M2C_FIELD(temp_r8, s64 *, 0x10);
-                M2C_FIELD(var_r5, s32 *, 0x28) = M2C_FIELD(temp_r8, s32 *, 0x2C);
-                M2C_FIELD(var_r5, s32 *, 0x2C) = M2C_FIELD(temp_r8, s32 *, 0x30);
-            }
-        }
+    if (var_r5 == NULL) {
+        return;
     }
+    temp_r8 = M2C_FIELD(arg0, u8 **, 0x2024);
+    temp_r6 = M2C_FIELD(temp_r8, s32 *, 0x18);
+    temp_r7 = M2C_FIELD(temp_r8, s32 *, 0x1C);
+    if (temp_r6 == 0x7FFFFFFF && temp_r7 == -1) {
+        return;
+    }
+    M2C_FIELD(arg0, s64 *, 0xEF0) = M2C_FIELD(temp_r8, s64 *, 0x18) - M2C_FIELD(var_r5, s64 *, 0x20);
+    if (M2C_FIELD(var_r5, s32 *, 0) != 0) {
+        return;
+    }
+    M2C_FIELD(var_r5, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 0x934) * 0x32;
+    M2C_FIELD(var_r5, s32 *, 0x8) = M2C_FIELD(arg0, s32 *, 0x938);
+    M2C_FIELD(var_r5, s32 *, 0xC) = M2C_FIELD(temp_r8, s32 *, 0x4);
+    M2C_FIELD(var_r5, s32 *, 0x10) = M2C_FIELD(temp_r8, s32 *, 0x8);
+    M2C_FIELD(var_r5, s64 *, 0x18) = M2C_FIELD(arg0, s64 *, 0xEE8);
+    M2C_FIELD(var_r5, s64 *, 0x20) = M2C_FIELD(temp_r8, s64 *, 0x10);
+    M2C_FIELD(var_r5, s32 *, 0x28) = M2C_FIELD(temp_r8, s32 *, 0x2C);
+    M2C_FIELD(var_r5, s32 *, 0x2C) = M2C_FIELD(temp_r8, s32 *, 0x30);
 }
 
 #pragma push
