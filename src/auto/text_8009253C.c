@@ -40,10 +40,6 @@ static inline void CopyElem8009(Elem8009 *d, s16 a, s16 b, s16 c, s16 e, s32 y, 
 d->v[0]=a; d->v[1]=b; d->v[2]=c; d->v[3]=e;
 d->a.y=y; d->a.x=x; d->b.y=w; d->b.x=z;
 }
-static inline void InitElem8009(s32 z, s32 w, s32 x, s32 y, s16 e, s16 c, s16 b, s16 a, Elem8009 *d) {
-d->v[0]=a; d->v[1]=b; d->v[2]=c; d->v[3]=e;
-d->a.y=y; d->a.x=x; d->b.y=w; d->b.x=z;
-}
 static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
     if (v > max) {
         v = max;
