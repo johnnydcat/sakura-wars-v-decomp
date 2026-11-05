@@ -2415,6 +2415,33 @@ if(lbl_80570560>=4) lbl_80570560=0;
 return index;
 }
 
+static inline s32 DVDAllocRequestAt(s32 arg0, s32 index, char *messages) {
+extern DVDAsyncRequest lbl_804E6160[4];
+extern s32 lbl_80570560;
+M2C_UNK OSReport(const void *, ...);
+s32 offset;
+u8 *base, *entry;
+base=(u8*)lbl_804E6160;
+offset=index<<5;
+entry=base+offset;
+if((u32)(entry[8]!=0)==1) {
+OSReport(messages+0x240);
+OSReport(messages+0x278);
+while(1) {}
+}
+if(M2C_FIELD(entry,u32*,0xC)!=0xFEEBDAED) {
+OSReport(messages+0x2A8);
+while(1) {}
+}
+((s32*)base)[index*8]=arg0;
+M2C_FIELD(entry,s32*,4)=1;
+entry[8]=1;
+lbl_80570560=index+1;
+if(lbl_80570560>=4) lbl_80570560=0;
+
+return index;
+}
+
 s32 fn_8030B2B0(s32 arg0) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
