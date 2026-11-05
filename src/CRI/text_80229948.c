@@ -4485,6 +4485,24 @@ void fn_8023C5B0(void *arg0, const void *arg1) {
     memcpy((u8 *) arg0 + 0xBC4, arg1, 8);
 }
 
+s32 fn_8023C5BC(void *arg0, void *arg1) {
+ s32 *out=arg1;
+ out[0]=fn_8023B534(arg0,1);
+ out[1]=4-fn_8023B534(arg0,2);
+ out[2]=fn_8023B534(arg0,1)==0;
+ out[3]=fn_8023B534(arg0,4);
+ out[4]=fn_8023B534(arg0,2);
+ out[5]=fn_8023B534(arg0,1);
+ out[6]=fn_8023B534(arg0,1);
+ out[7]=fn_8023B534(arg0,2);
+ out[8]=fn_8023B534(arg0,2);
+ out[9]=fn_8023B534(arg0,1);
+ out[10]=fn_8023B534(arg0,1);
+ out[11]=fn_8023B534(arg0,2);
+ if(out[7]!=3 || out[8]!=0)return -1;
+ return 0;
+}
+
 void fn_8023C6DC(void *arg0,void *arg1) {
 s32 result;
 extern s32 lbl_80411E70[][4];
