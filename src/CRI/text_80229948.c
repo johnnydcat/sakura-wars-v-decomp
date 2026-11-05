@@ -4421,11 +4421,11 @@ s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2) {
     ctx = (void *) arg0;
     if (arg0 == 0 || arg1 == 0) {
         fn_80237FF8((s32) lbl_803CC630);
-        return 0;
+        return;
     }
     if (arg2 < 0x2000) {
         fn_80237FF8((s32) (lbl_803CC630 + 0x26));
-        return 0;
+        return;
     }
     fn_80230C80();
     cb = lbl_80453668[0];
@@ -4438,7 +4438,7 @@ s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2) {
     result = fn_8023A62C(M2C_FIELD(ctx, s32 *, 0x10), 1, arg0 + 0x18, arg1, arg2);
     if (result == 0) {
         fn_80237FF8((s32) (lbl_803CC630 + 0x51));
-        return 0;
+        return;
     }
     fn_80248F80();
     M2C_FIELD(temp_r30, s32 *, 0xB8) = result;
@@ -8359,12 +8359,12 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
-s32 i;
 struct HookSlot *slot;
+s32 i;
 if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
-slot+=arg0*6;
-for(i=0;i<6;slot++,i++) {
+slot=&slot[arg0*6];
+for(i=0;i!=6;slot++,i++) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
 if(arg3) slot->unk8=(s32)arg3;
