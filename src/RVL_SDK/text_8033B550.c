@@ -1,6 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef struct ContextDumpMessages { char heading[0x48]; char rest[0x170]; } ContextDumpMessages;
+typedef struct ContextDumpMessages { char heading[0x48], gpr[0x30], lr[0x30], srr[0x30], gqrTitle[0x14], gqr[0x24], fprTitle[0x14], fpr[0x1C], psTitle[0x14], ps[0x20], stackTitle[0x28], stack[0x1C]; } ContextDumpMessages;
 static u8 lbl_804FA880[64];
 static s16 lbl_804FA8C0[4][180];
 static u8 lbl_804FAE60[0x300];
@@ -4509,7 +4509,7 @@ void ICInvalidateRange(void *,u32);
 void OSDefaultExceptionHandler(void);
 extern void **OSExceptionTable_805706C8;
 u8 *vector=__OSEVStart;
-u32 *number=(u32 *)&__OSEVSetNumber;
+u32 *number=__OSEVSetNumber;
 u32 saved=*(u32 *)(void *)number;
 char *messages=OSMessages_804279A0;
 u32 *numbers;
@@ -5271,10 +5271,10 @@ void OSClearContext(void *arg0) {
 }
 
 #pragma dont_inline off
-void OSDumpContext(void *arg0) {
+void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); extern char lbl_80428110[440];
- u8 context[712]; u32 i; u8 *p; void *frame; s32 enabled; void *old; const char *messages=lbl_80428110;
+ u8 context[712]; u32 i; u8 *p; void *frame; s32 enabled; void *arg0=input; const char *messages=lbl_80428110; void *old;
  OSReport(messages,arg0);
  for(p=arg0,i=0;i<16;i++,p+=4) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)(p+0x40),*(u32 *)(p+0x40));
  OSReport(messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
@@ -10654,11 +10654,11 @@ s32 fn_8035BED0(void) {
  M2C_FIELD(lbl_804FA880,s64 *,24)=OSGetTime();
  if(lbl_805708E4) ((void (*)(void))lbl_805708E4)();
  M2C_FIELD(lbl_804FA880,s64 *,32)=OSGetTime();
- next=lbl_805708C0+18;
- buffers[0]=(u8*)lbl_804FA8C0+lbl_805708C0*2;
+  buffers[0]=(u8*)lbl_804FA8C0+lbl_805708C0*2;
  buffers[1]=(u8*)buffers[0]+0x168;
  buffers[2]=(u8*)buffers[0]+0x2D0;
  buffers[3]=(u8*)buffers[0]+0x438;
+ next=lbl_805708C0+18;
  if(next>=lbl_805708C4) next=0;
  if(lbl_805708BC>=lbl_805708C0 && lbl_805708BC<lbl_805708C0+18) lbl_805708BC=next;
  lbl_805708C0=next;
