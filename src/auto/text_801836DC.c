@@ -1,6 +1,11 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+s32 fn_80020690(s32,s32,s32);
+s32 fn_800B065C(s32);
+void *fn_800BE474(void *,u32);
+void fn_80354900(s64);
+s32 fn_801BA994(void *,s32);
 void *fn_8001787C(s32);
 void *fn_8014796C(void *,void *);
 void *fn_80166244(s32);
@@ -4173,7 +4178,7 @@ void fn_801958C4(void *arg0) {
 extern "C" void fn_80195970(void *arg0, u32 arg1) {
  void *obj;
  void *manager;
- u8 *slot;
+ void *slot;
  s32 kind;
  s32 value;
  switch(arg1) {
@@ -10039,7 +10044,7 @@ if(fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0xD8))==0)return;
 table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(table)entry=(s32*)(M2C_FIELD(table,s32*,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C);else entry=0;
 if(entry)type=*entry;else type=0;
-if(type==0)return;
+switch(type) {case 0: return; default: break;}
 fn_8039E528((f32*)&pos,arg1);
 cam=M2C_FIELD(fn_8000FBB0(1),s32*,0x24);
 fn_8035EAF4(cam,mat);
