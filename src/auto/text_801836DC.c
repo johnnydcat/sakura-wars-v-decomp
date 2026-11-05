@@ -12098,6 +12098,39 @@ s32 fn_801CC868(s32 arg0, s32 arg1) {
     }
 }
 
+void *fn_801CC8E8(void *arg0, void *arg1, const char *arg2, s32 arg3) {
+void *fn_8000D760(s32);
+M2C_UNK fn_8000ECA8(const char *, ...);
+M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK fn_800177E8(void *, s32);
+void *fn_8037A0D0(void *, const char *, s32, s32);
+s32 fn_8037A394(void *);
+extern char lbl_803C4978[];
+extern u8 lbl_80407188[];
+extern s32 lbl_80570018;
+s32 temp; void *obj;
+fn_800177E8(arg0,(s32)arg1);
+M2C_FIELD(arg0, void **, 0x10)=lbl_80407188;
+M2C_FIELD(arg0,s32 *,52)=0;
+M2C_FIELD(arg0,s32 *,68)=0;
+M2C_FIELD(arg0,s32 *,56)=0;
+M2C_FIELD(arg0,s32 *,60)=0;
+M2C_FIELD(arg0,s32 *,64)=0;
+M2C_FIELD(arg0,s32 *,72)=0;
+M2C_FIELD(arg0,s32 *,84)=0;
+M2C_FIELD(arg0,s32 *,80)=0;
+obj=fn_8000D760(0x10);
+if(obj) obj=fn_8037A0D0(obj,arg2,arg3,0);
+M2C_FIELD(arg0,void **,0x38)=obj;
+if(obj && fn_8037A394(obj)==0) {
+temp=lbl_80570018+1; lbl_80570018=temp;
+M2C_FIELD(arg0,s32 *,0x34)=temp;
+fn_8000ECA8(lbl_803C4978,arg2,arg3,temp); return arg0;
+}
+M2C_FIELD(arg0,u32 *,4)|=0x40000000;
+fn_8000ED4C(lbl_803C4978+0x30,arg2,arg3); return arg0;
+}
+
 #pragma cplusplus on
 extern "C" void fn_801CC9F0(void *arg0) {
     M2C_UNK fn_8000D810(void *);
