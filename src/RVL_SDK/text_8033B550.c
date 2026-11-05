@@ -2654,14 +2654,12 @@ void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     }
 }
 
-s32 fn_80347870(void *arg0, void *arg1v, s32 arg2v, s32 arg3, s32 arg4) {
+s32 fn_80347870(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void nandGenerateAbsPath(char *, const char *);
     s32 fn_803484D0(const char *);
     s32 fn_8030F930(const char *, void *, void *, void *, void *, void *, void *, void *, void *);
     s32 fn_8030F7D0(const char *, void *, void *, u32 *, u32 *, u32 *, u32 *);
     void fn_803479D0(s32, void *);
-    u8 *arg1 = arg1v;
-    u8 *arg2 = (u8 *) arg2v;
     char path[64] = "";
 
     nandGenerateAbsPath(path, arg0);
@@ -2669,15 +2667,15 @@ s32 fn_80347870(void *arg0, void *arg1v, s32 arg2v, s32 arg3, s32 arg4) {
         return -0x66;
     }
     if (arg3 != 0) {
-        return fn_8030F930(path, arg1, arg1 + 4, arg2 + 0x20, arg2 + 0x24, arg2 + 0x28, arg2 + 0x2C, (void *) fn_803479D0, arg2);
+        return fn_8030F930(path, arg1, (u8 *) arg1 + 4, (u8 *) arg2 + 0x20, (u8 *) arg2 + 0x24, (u8 *) arg2 + 0x28, (u8 *) arg2 + 0x2C, (void *) fn_803479D0, (void *) arg2);
     } else {
         u32 a = 0, b = 0, c = 0, d = 0;
         s32 ret;
 
-        ret = fn_8030F7D0(path, arg1, arg1 + 4, &a, &b, &c, &d);
+        ret = fn_8030F7D0(path, arg1, (u8 *) arg1 + 4, &a, &b, &c, &d);
         if (ret == 0) {
-            fn_80347780(arg1 + 7, b, c, d);
-            arg1[6] = a;
+            fn_80347780((u8 *) arg1 + 7, b, c, d);
+            ((u8 *) arg1)[6] = a;
         }
         return ret;
     }
