@@ -407,7 +407,4 @@ s32 fn_8020923C(void) {
     }
     return 0;
 }
-static inline Word CopyWord(Word *dst, const Word *src) {
-    *dst = *src;
-    return *dst;
-}
+
