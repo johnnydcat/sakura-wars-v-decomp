@@ -632,7 +632,7 @@ void fn_80229AB8(void) {
     fn_8023D5C8((s32) &lbl_803CA7C0);
 }
 
-typedef M2C_UNK CriCleanupResult;
+typedef void CriCleanupResult;
 void fn_80229B9C(s32 arg0) {
     CriCleanupResult fn_8023DE84(s32);
     M2C_UNK fn_8023EA24(u8 *, s32);
