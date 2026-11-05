@@ -7291,13 +7291,13 @@ s32 fn_802533D8(void *arg0) {
         return 4;
     }
     mode = M2C_FIELD(arg0, s32 *, 4);
-    if (mode != 2) {
-        return mode;
+    if (mode == 2) {
+        if (temp == 4 || temp == 6) {
+            return 2;
+        }
+        return 1;
     }
-    if (temp == 4 || temp == 6) {
-        return 2;
-    }
-    return 1;
+    return mode;
 }
 
 void fn_802534A4(void *arg0) {
@@ -9343,6 +9343,35 @@ void fn_8026FA8C(void) {
 
 void fn_8026FB2C(void *arg0) {
 
+}
+
+void fn_8026FE60(void *arg0) {
+u8 *p;
+void *obj;
+p=(u8 *)arg0+0x13C8;
+if(M2C_FIELD(arg0,s32 *,0x13B8)==5) {
+obj=M2C_FIELD(p,void **,4);
+if(obj) {
+M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+M2C_FIELD(p,void **,4)=0;
+}
+}
+p=(u8 *)arg0+0x143C;
+if(M2C_FIELD(arg0,s32 *,0x142C)==5) {
+obj=M2C_FIELD(p,void **,4);
+if(obj) {
+M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+M2C_FIELD(p,void **,4)=0;
+}
+}
+p=(u8 *)arg0+0x14B0;
+if(M2C_FIELD(arg0,s32 *,0x14A0)==5) {
+obj=M2C_FIELD(p,void **,4);
+if(obj) {
+M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+M2C_FIELD(p,void **,4)=0;
+}
+}
 }
 
 void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
