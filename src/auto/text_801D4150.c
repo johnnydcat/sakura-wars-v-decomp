@@ -1,5 +1,24 @@
 /* Functions from 0x801D4150 to 0x801D6D70, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct CleanupBase { u8 pad[0x10]; };
+struct CleanupObj : CleanupBase {
+virtual void slot0();
+virtual void slot1();
+virtual void slot2();
+virtual void slot3();
+virtual void slot4();
+virtual void slot5();
+virtual void slot6();
+virtual void slot7();
+virtual void slot8();
+virtual void slot9();
+virtual void slot10();
+virtual void destroy();
+};
+extern "C" M2C_UNK fn_80011F78(s32);
+extern "C" M2C_UNK fn_800121FC(s32);
+#pragma cplusplus reset
 
 typedef struct Obj801D4150 {
     u8 pad0[0xBC];
@@ -188,6 +207,47 @@ void fn_801D49CC(Obj801D4150 *arg0) {
         fn_80360EA0();
     }
 }
+
+void fn_801D4A54(void *arg0, f32 t) {
+    typedef struct {
+        s32 id;
+        f32 x0, x1;
+        f32 y0, y1;
+        f32 s0, s1;
+    } Entry;
+    M2C_UNK fn_80095D1C(s32);
+    void *fn_8007F8AC(M2C_UNK, s32);
+    u8 *p;
+    M2C_UNK mgr;
+    s32 i;
+    void *obj;
+    void *o;
+    f32 x;
+    f32 y;
+    f32 s;
+
+    if (M2C_FIELD(arg0, s32 *, 0x1D4) != 0) {
+        mgr = fn_80095D1C(0x105);
+        t = (t - M2C_FIELD(arg0, f32 *, 0xBC)) / (M2C_FIELD(arg0, f32 *, 0xC0) - M2C_FIELD(arg0, f32 *, 0xBC));
+        p = arg0;
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x1D4); p += 0x1C, i++) {
+            Entry *e = (Entry *)(p + 0xF4);
+            obj = fn_8007F8AC(mgr, e->id);
+            if (obj != NULL) {
+                x = t * (e->x1 - e->x0) + e->x0;
+                y = t * (e->y1 - e->y0) + e->y0;
+                s = t * (e->s1 - e->s0) + e->s0;
+                o = M2C_FIELD(obj, void **, 0xB8);
+                M2C_FIELD(o, f32 *, 0x9C) = x;
+                M2C_FIELD(o, f32 *, 0xA0) = y;
+                M2C_FIELD(o, f32 *, 0xBC) = s;
+                M2C_FIELD(o, f32 *, 0xC0) = s;
+                M2C_FIELD(o, u32 *, 0xF0) |= 0x80000000;
+            }
+        }
+    }
+}
+
 #pragma dont_inline off
 
 s32 fn_801D5200(Obj801D4150 *arg0, f32 *arg1) {
