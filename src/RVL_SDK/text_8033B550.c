@@ -5368,10 +5368,11 @@ u8 *base;
 s32 level;
 s32 result;
 s32 found;
+u32 table;
 u16 offset;
 level=OSDisableInterrupts();
 base=ConfBuf_804EF2E0;
-if(arg1<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (offset=*(u16*)((-(s32)arg1 << 1) + &base[ItemIDOffsetTblOffset_80570818]))!=0)
+if(arg1<lbl_80570814 && (table=ItemIDOffsetTblOffset_80570818)>0 && (offset=*(u16*)(&base[table] + (-(s32)arg1 << 1)))!=0)
 result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
 else result=0;
 if(result) {
@@ -6707,3 +6708,4 @@ void *fn_8035DB40(void) {
     }
     return NULL;
 }
+extern char lbl_80435558[17];
