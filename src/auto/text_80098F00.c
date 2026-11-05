@@ -1280,6 +1280,7 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
 #pragma inline_depth(8)
 #pragma dont_inline off
 #pragma auto_inline off
+#pragma global_optimizer off
 M2C_UNK fn_8009AFF8(void **arg0,s32 value) {
 
 Variant *arg1=(Variant *)value;
@@ -2477,8 +2478,7 @@ if(&b.obj!=0 && b.obj!=0){void *obj=b.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIE
 }
 }
 
-#pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_8009FC2C(void *arg0) {
  Variant a,b; Variant *p;
  s32 t=M2C_FIELD(arg0,s32 *,0x38);
@@ -2488,18 +2488,16 @@ void fn_8009FC2C(void *arg0) {
  a.obj=0; a.value.i=x>y; a.type=0;
  M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
  p=&a; fn_8009AE54((s32)arg0+0x29C,p);
- if(&p->obj!=0 && p->obj!=0){void *obj=p->obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
+ if((s32)p+4!=0 && a.obj!=0){void *obj=a.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
  } else {
  s32 x=VariantInt((Variant *)((u8*)arg0+0x14));
  s32 y=VariantInt((Variant *)((u8*)arg0+0x28));
  b.obj=0;b.value.i=x>y;b.type=0;
  M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
  p=&b; fn_8009AE54((s32)arg0+0x29C,p);
- if(&p->obj!=0 && p->obj!=0){void *obj=p->obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
+ if((s32)p+4!=0 && b.obj!=0){void *obj=b.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
  }
-#pragma pop
 }
-#pragma global_optimizer reset
 void fn_8009FE24(void *arg0) {
  Variant a,b;
  Variant *p;
