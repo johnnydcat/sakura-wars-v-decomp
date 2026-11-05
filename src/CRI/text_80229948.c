@@ -5494,6 +5494,7 @@ M2C_UNK fn_80245CF0(void) {
 M2C_UNK fn_80245DA8(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 HookState *state = &lbl_80460E38;
+s32 *counts;
 state->unk0--;
 if(state->unk0==0) {
 memset(state->running,0,0x20);
@@ -5501,7 +5502,8 @@ memset(&state->callbacks[0],0,8);
 memset(&state->callbacks[1],0,8);
 memset(&state->extra[0],0,8);
 memset(&state->extra[1],0,8);
-HookCounts_Clear(state->counts);
+counts=state->counts;
+counts[0]=0; counts[1]=0; counts[2]=0; counts[3]=0; counts[4]=0; counts[5]=0;
 state->unk3F8=0;
 memset(&state->report,0,8);
 }
@@ -8966,11 +8968,7 @@ void fn_8026DBE0(void) {
     p = (s32 *) ((u8 *) lbl_80476174[0] + 0x10);
     for (i = 0; i < n; p = (s32 *) ((u8 *) p + 0x130), i++) {
         if (*p != 1) {
-            if (inline_8026DDDC(p) != 0) {
-                inline_8026DCA4_global(0xFF020103);
-            } else {
-                *p = 1;
-            }
+            inline_8026DFA8(p);
         }
     }
     fn_8026C198();
@@ -9385,6 +9383,7 @@ void fn_8026FB2C(void *arg0) {
 
 }
 
+#pragma global_optimizer off
 void fn_8026FE60(void *arg0) {
 u8 *p;
 void *obj;
@@ -9413,7 +9412,7 @@ M2C_FIELD(p,void **,4)=0;
 }
 }
 }
-
+#pragma global_optimizer reset
 void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     void *temp_r8;
 
@@ -10403,6 +10402,32 @@ void fn_802783C8(void *arg0, void *arg1, s32 arg2) {
     }
     M2C_FIELD(state, s32 *, 4) = mode;
 }
+
+s32 fn_80278488(void *arg0, s32 arg1, s32 *arg2) {
+    s32 fn_8027E748(s32, s32);
+    s32 fn_802574C8(s32, s32, s32);
+    s32 fn_802577A4(s32, s32, s32);
+    s32 ret;
+
+    if (fn_8027E748((s32)arg0, 7) != 0) {
+        return 0;
+    }
+    if (arg1 == 3) {
+        ret = fn_802574C8(arg2[0], arg2[1], M2C_FIELD(arg0, s32 *, 0x924) * M2C_FIELD(arg0, s32 *, 0x928));
+        if (ret != 0) {
+            M2C_FIELD(arg0, s32 *, 0x970)++;
+        }
+    } else if (arg1 == 2) {
+        ret = fn_802577A4(arg2[0], arg2[1], M2C_FIELD(arg0, s32 *, 0x924) * M2C_FIELD(arg0, s32 *, 0x928));
+        if (ret != 0) {
+            M2C_FIELD(arg0, s32 *, 0x974)++;
+        }
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
+
 #pragma pop
 #pragma use_lmw_stmw reset
 
