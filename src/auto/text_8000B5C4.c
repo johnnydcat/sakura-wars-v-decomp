@@ -138,6 +138,8 @@ struct VTask {
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16();
 };
+struct RangeValue646FC { s32 value; s32 type; };
+struct Range646FC { u8 pad[0xBC]; RangeValue646FC current, lower, upper; s32 unkD4, unkD8, wrap; };
 struct VValue {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -5836,6 +5838,27 @@ s32 fn_8001B7A4(s32 *arg0) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_8001B8D0(void *arg0,s32 arg1,s32 arg2,s8 arg3) {
+s32 fn_8001ED50(void *,u32);
+void fn_8001DE18(void *,u32,s8);
+u32 j,i;
+void *obj=M2C_FIELD(arg0,void **,0x70);
+if(obj) {
+for(i=0;i<M2C_FIELD(M2C_FIELD(obj,void **,0xC),u32 *,0x24);i++) {
+if(M2C_FIELD(arg0,void ***,0xAC)[i]) {
+fn_8001ED50(obj,i);
+if(M2C_FIELD(M2C_FIELD(obj,void **,0x10),s32 *,4)==arg1) {
+for(j=0;j<M2C_FIELD(M2C_FIELD(obj,void **,0x10),u32 *,0x40);j++) {
+fn_8001F110(obj,j);
+if(M2C_FIELD(M2C_FIELD(obj,void **,0x14),s32 *,4)==arg2)
+fn_8001DE18(M2C_FIELD(arg0,void ***,0xAC)[i],j,arg3);
+}}}}
+return 1;
+}return 0;
+}
+#pragma use_lmw_stmw reset
+
 void fn_8001B9B8(s32 arg0) {
     extern s32 lbl_8056FD90;
     extern s32 lbl_8056FD94;
@@ -10521,26 +10544,23 @@ void fn_800373F4(void *arg0) {
  M2C_UNK fn_8039E28C(void *);
  f32 matrix[12];
  s32 slot;
- s8 old;
  void *ctx;
+ s32 old;
  if (!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
  ctx=(void *)lbl_805709A0;
  fn_8039E28C(matrix);
  slot=M2C_FIELD(arg0,s32 *,0x5C);
  old=M2C_FIELD(M2C_FIELD(lbl_805709A0,void **,0x120),s8 *,0x4C);
- fn_80362BB0(ctx);
- M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s8 *,0x4C)=slot;
+ SetSlot_800373F4(ctx,slot);
  fn_80362950(ctx);
  fn_8036298C(ctx,matrix);
  slot=M2C_FIELD(arg0,s32 *,0x5C);
- fn_80362BB0(ctx);
- M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s8 *,0x4C)=slot;
+ SetSlot_800373F4(ctx,slot);
  fn_803629A8(ctx,M2C_FIELD(arg0,s32 *,0x30),0);
  fn_803623F8(M2C_FIELD(arg0,s32 *,0x34),M2C_FIELD(arg0,s32 *,0x50)*2,1);
  fn_80362968(ctx);
  ctx=(void *)lbl_805709A0;
- fn_80362BB0(ctx);
- M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s8 *,0x4C)=old;
+ SetSlot_800373F4(ctx,old);
  }
 }
 
