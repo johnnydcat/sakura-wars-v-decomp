@@ -560,16 +560,17 @@ void fn_801D8350(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-#pragma optimization_level 4
-#pragma opt_propagation off
 void fn_801D95DC(void *arg0, s32 arg1) {
     s32 fn_80096D40(s32,s32,void *);
     s32 fn_80095D1C(s32);
     void fn_800943B0(s32,s32,void *);
     extern s32 lbl_803C51C8[][3];
     extern s32 lbl_8056FC10;
-    s32 a,b,c,d,e,f;
-    s32 index,value,handle;
+    s32 a,b,c;
+    char *d;
+    s32 e,f;
+    s32 index,handle;
+    char *value;
     u8 *p;
     s32 offset;
     s32 i;
@@ -583,8 +584,8 @@ void fn_801D95DC(void *arg0, s32 arg1) {
         offset=index*4;
         c=index==arg1;
         fn_80096D40(M2C_FIELD((u8 *)M2C_FIELD(M2C_FIELD(arg0,void **,0x94),void **,0x38)+offset,s32 *,0x14),0x105,&c);
-        value=M2C_FIELD((u8 *)arg0+index*8,s32 *,0xBC);
-        if(value) value+=12; else value=lbl_8056FC10;
+        value=M2C_FIELD((u8 *)arg0+index*8,char **,0xBC);
+        if(value) value+=12; else value=(char *)lbl_8056FC10;
         d=value;
         fn_80096D40(M2C_FIELD((u8 *)M2C_FIELD(M2C_FIELD(arg0,void **,0x94),void **,0x38)+offset,s32 *,0x14),0x101,&d);
         e=0;
@@ -594,7 +595,6 @@ void fn_801D95DC(void *arg0, s32 arg1) {
     f=M2C_FIELD((u8 *)arg0+M2C_FIELD(arg0,s32 *,0xD4)*8,s32 *,0xC0)+1;
     fn_800943B0(handle,0x10021004,&f);
 }
-#pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
 void fn_801D974C(void *arg0, s32 arg1) {
