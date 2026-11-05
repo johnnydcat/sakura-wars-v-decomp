@@ -83,6 +83,24 @@ static inline char *VFileSys_fullPath2(VFileSys *fs, char *buf, char *path) {
     fn_8021C4E4(buf, path, len1 + 1);
     return buf;
 }
+static inline s32 VFileSys_resolvePath(VFileSys *fs, char *buf, char *path, char **out) {
+    s32 len1;
+    s32 len2;
+
+    if (*path == '/') {
+        *out = path;
+        return 1;
+    }
+    len1 = strlen(path);
+    len2 = strlen(fs->root);
+    if ((u32) (len1 + len2) >= 0x100) {
+        return 0;
+    }
+    fn_8021C474(buf, fs->root, len2 + 1);
+    fn_8021C4E4(buf, path, len1 + 1);
+    *out = buf;
+    return 1;
+}
 #pragma cplusplus off
 
 typedef struct FileHeader {
@@ -1076,7 +1094,8 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     node = (void *) (arg1 + index * 0x14 + 8);
     len = strlen(arg2);
     while (!(M2C_FIELD(node, u16 *, 0) & 1)) {
-        if ((s32) (M2C_FIELD(node, u16 *, 2) >> 3) < len && ((1 << (7 - (M2C_FIELD(node, u16 *, 2) & 7))) & ((s8 *) arg2)[M2C_FIELD(node, u16 *, 2) >> 3])) {
+        u16 bit = M2C_FIELD(node, u16 *, 2);
+        if ((s32) (bit >> 3) < len && ((1 << (7 - (bit & 7))) & ((s8 *) arg2)[bit >> 3])) {
             index = M2C_FIELD(node, s32 *, 8);
         } else {
             index = M2C_FIELD(node, s32 *, 4);
@@ -1095,7 +1114,7 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
             if (table[key + 1] == 0) {
                 path = NULL;
             } else {
-                path = path + table[key + 1];
+                path = table[key + 1] + path;
             }
         }
     }
