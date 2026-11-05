@@ -41,6 +41,13 @@ struct HBMScale2 {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
+struct ResNameList {
+    u8 pad0[0xC];
+    u16 num;
+    u16 num2;
+    u32 pad10;
+    s32 nameOffs[1];
+};
 struct ResAccessor {
     virtual void s0();
     virtual void *GetResource(u32 type, const char *name, u32 *size);
@@ -1042,10 +1049,10 @@ M2C_UNK fn_803427E0(s32,s32);
 M2C_UNK fn_8000D810(void *);
 extern s32 lbl_804E71A8[];
 u8 *end=(u8*)&arg1->next;
-u8 *it;
+u8 *it=arg1->next;
 u8 *key;
 void *p;
-for(it=arg1->next;it!=end;it=M2C_FIELD(it,u8**,0)) {
+while(it!=end) {
 p=fn_803312E0(&arg0->list18,NULL);
 key=it-4;
 while(p!=NULL) {
@@ -1064,6 +1071,7 @@ if(child)child->v05(1);
 fn_8000D810(p);
 }
 arg0->v22(it+12);
+it=M2C_FIELD(it,u8**,0);
 }
 }
 #pragma cplusplus reset
@@ -2162,42 +2170,40 @@ void fn_8031C9B0(void *arg0) {
  M2C_UNK fn_8021C474(void*,void*,s32);
  s32 len;
  u32 end;
- char *start;
- char *scan;
+ u8 *start;
+ u8 *scan;
  void *info;
  void *out;
  s32 i,count;
- char c;
- char *pos;
+ u8 c;
+ u8 *pos;
  len=0;
  info=M2C_FIELD(arg0,void**,4);
- start=M2C_FIELD(info,char**,12);
+ start=M2C_FIELD(info,u8**,12);
  end=(u32)start+M2C_FIELD(info,s32*,0x28);
  scan=start;
- while((c=*scan),(s8)c!=0) {
+ for(len=0; (c=start[len]),(s8)c!=0;len++) {
  if((s8)c==',')break;
- len++;scan++;
  }
  M2C_FIELD(arg0,void**,0xB0)=fn_8031B6F0(len+1);
  fn_8021C474(M2C_FIELD(arg0,void**,0xB0),start,len);
- start=(char*)(len+(u32)start+1);
- M2C_FIELD(arg0,char**,0xB0)[len]=0;
+ start=(u8*)(len+(u32)start+1);
+ M2C_FIELD(arg0,u8**,0xB0)[len]=0;
  scan=start;len=0;
- while((c=*scan),(s8)c!=0) {
+ for(len=0; (c=start[len]),(s8)c!=0;len++) {
  if((s8)c==',')break;
- len++;scan++;
  }
  M2C_FIELD(arg0,void**,0xB4)=fn_8031B6F0(len+1);
  fn_8021C474(M2C_FIELD(arg0,void**,0xB4),start,len);
  out=arg0;start+=len;
- M2C_FIELD(arg0,char**,0xB4)[len]=0;
+ M2C_FIELD(arg0,u8**,0xB4)[len]=0;
  i=0;count=0;
  goto test;
  loop: {
  if((s8)c==',') {
- if((s32)(u8)pos[1]=='1') M2C_FIELD(out,s32*,0xA0)=1;
+ if((s32)pos[1]=='1') M2C_FIELD(out,s32*,0xA0)=1;
  else M2C_FIELD(out,s32*,0xA0)=0;
- out=(char*)out+4;count++;
+ out=(u8*)out+4;count++;
  }
  i++;
  }
@@ -2577,8 +2583,8 @@ extern "C" void *memset(void *, int, unsigned long);
 extern "C" void fn_803243F0(void *arg0, void *arg1, ResAccessor *arg2) {
     extern s32 lbl_804E73B8[];
     u16 n;
-    u8 *base;
     s32 *offsets;
+    u8 *base;
     s32 i;
     u16 j;
     u8 *p;
