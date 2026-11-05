@@ -701,6 +701,7 @@ M2C_FIELD(arg1,s32 *,0x24)=1;
 }
 }
 
+#pragma global_optimizer off
 void fn_80203208(void *arg0,void *arg1) {
 void *fn_8000D760(s32);
 s32 fn_80096C94(s32);
@@ -736,7 +737,7 @@ M2C_FIELD(arg1,f32 *,0x20)=lbl_80574864;
 M2C_FIELD(arg1,s32 *,0x24)=0;
 }
 }
-
+#pragma global_optimizer reset
 f32 fn_80203544(void *arg0, void *arg1, void *arg2);
 f32 fn_80203464(void *arg0, s32 arg1, s32 arg2) {
     s32 i;
@@ -826,6 +827,67 @@ void fn_80203600(void *arg0, s32 arg1) {
         fn_80203324((s32) arg0);
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_8020396C(void *arg0, void *arg1, u8 *arg2) {
+    typedef struct Event0396C { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event0396C;
+    Event0396C *fn_803AF448(void *);
+    void *fn_803ACD98(void *, u8 *, s32, s32);
+    s32 strlen(u8 *);
+    M2C_UNK fn_8037D0E8(void *, s32);
+    Event0396C *p;
+    Event0396C *q;
+    void *str;
+    s32 len;
+    u16 v;
+    u8 *cursor;
+    s32 i;
+
+    if (M2C_FIELD(arg0, s32 *, 0x1170) > 0) {
+        p = fn_803AF448(arg1);
+        p->unk4 = 1;
+        p->unk10 = 2;
+        str = p->str;
+        if (str != NULL && --M2C_FIELD(str, s32 *, 8) == 0) {
+            fn_8037D0E8(str, 0);
+        }
+        if (arg2 != NULL && *arg2 != 0) {
+            len = strlen(arg2);
+            if (arg2 == NULL || len <= 0) {
+                str = NULL;
+            } else {
+                str = fn_803ACD98(&p->str, arg2, len, 0);
+            }
+            p->str = str;
+        } else {
+            p->str = NULL;
+        }
+        cursor = arg0;
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x1170); cursor += 4, i++) {
+            v = M2C_FIELD(cursor, u16 *, 0x1158);
+            q = fn_803AF448(p);
+            q->unk4 = 0;
+            q->unk10 = 0;
+            q->unkC = v;
+            str = q->str;
+            if (str != NULL && --M2C_FIELD(str, s32 *, 8) == 0) {
+                fn_8037D0E8(str, 0);
+            }
+            q->str = NULL;
+            v = M2C_FIELD(cursor, u16 *, 0x115A);
+            q = fn_803AF448(p);
+            q->unk4 = 0;
+            q->unk10 = 0;
+            q->unkC = v;
+            str = q->str;
+            if (str != NULL && --M2C_FIELD(str, s32 *, 8) == 0) {
+                fn_8037D0E8(str, 0);
+            }
+            q->str = NULL;
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 void fn_80203EC4(void *arg0) {
     M2C_UNK fn_8009429C();
