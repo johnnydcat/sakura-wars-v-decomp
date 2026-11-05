@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct UnkC6094 { u8 pad0[4]; u32 flags; u8 pad8[0x44]; s32 index; u8 pad50[4]; s32 state; u8 pad58[8]; f32 timer; } UnkC6094;
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32 v, u32 color) {
  p->x=x; p->y=y; p->z=z; p->u=u; p->v=v; p->color=color;
@@ -4704,6 +4705,28 @@ void fn_800BBADC(void *arg0, f32 farg0) {
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x18)), f32 *, 8) = farg0;
 }
 
+f32 fn_800BBAF8(void *arg0,u8 **arg1) {
+extern const f32 lbl_80571E40,lbl_80571E68,lbl_80571E78,lbl_80571E7C;
+s32 decimal=0;
+f32 value=lbl_80571E40;
+s32 negative=0;
+u8 *p=*arg1;
+f32 scale=lbl_80571E68;
+s32 ch,digit;
+if(*p=='-') {negative=1;p++;}
+for(;;p++) {
+ch=*p;digit=ch-'0';
+if((u32)digit<=9) {
+if(!decimal) value=lbl_80571E78*value+(f32)digit;
+else {value+=scale*(f32)digit;scale*=lbl_80571E7C;}
+} else if(ch=='.' && !decimal) {decimal=1;scale=lbl_80571E7C;}
+else break;
+}
+*arg1=p;
+if(negative) value=-value;
+return value;
+}
+
 s32 fn_800BBBC0(void *arg0, u8 **arg1) {
     u8 c;
     u8 *p;
@@ -6709,10 +6732,10 @@ M2C_UNK fn_800C6094(void *arg0) {
     M2C_UNK fn_800C3A38();
     extern const char lbl_803B9A80[];
     extern f32 lbl_80571F78;
-    s32 idx = M2C_FIELD(arg0, s32 *, 0x4C);
     void *entry;
     void *table;
     s32 id;
+    s32 idx = M2C_FIELD(arg0, s32 *, 0x4C);
     if (idx < 0) entry = NULL;
     else {
         table = M2C_FIELD(arg0, void **, 0x14);
@@ -6722,11 +6745,12 @@ M2C_UNK fn_800C6094(void *arg0) {
     if (entry) id = M2C_FIELD(M2C_FIELD(entry, void **, 0x14), s32 *, 0x10);
     else id = -1;
     fn_80379D08((const char *)lbl_803B9A80 + 0xA0, id);
+    idx = M2C_FIELD(arg0, s32 *, 0x4C);
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0, f32 *, 0x60) = lbl_80571F78;
     M2C_FIELD(arg0, s32 *, 4) |= 4;
-    if (M2C_FIELD(arg0, s32 *, 0x4C) >= 0)
-        fn_800C3A38(M2C_FIELD(arg0, s32 *, 0x7C), M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(arg0, s32 *, 0x4C));
+    if (idx >= 0)
+        fn_800C3A38(M2C_FIELD(arg0, s32 *, 0x7C), M2C_FIELD(arg0, void **, 0x14), idx);
 }
 
 s32 fn_800C7494(void *arg0, void *arg1) {
@@ -7888,6 +7912,55 @@ void fn_800D1F78(void *arg0) {
     }
 }
 
+extern s32 lbl_803ED0F0[3];
+void fn_800D6630(s32 arg0);
+void fn_800D28EC(void *arg0) {
+    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
+    case 0:
+        fn_800D6630(M2C_FIELD(arg0, s32 *, 0x54) + M2C_FIELD(arg0, s32 *, 0x58) * 8);
+        M2C_FIELD(arg0, s32 *, 0x4C)++;
+        break;
+    case 1:
+        fn_800C9F70(M2C_FIELD(arg0, s32 *, 0x468));
+        M2C_FIELD(arg0, s32 *, 0x4C)++;
+        break;
+    case 2:
+        if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x468), u32 *, 4) & 0x80000000)) {
+            M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
+            M2C_FIELD(arg0, s32 *, 0x38) = lbl_803ED0F0[1];
+            M2C_FIELD(arg0, s32 *, 0x34) = lbl_803ED0F0[0];
+            M2C_FIELD(arg0, s32 *, 0x3C) = lbl_803ED0F0[2];
+            M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        }
+        break;
+    }
+}
+
+void fn_800D2C44(void *arg0) {
+    M2C_UNK fn_8000B2C0(s32, s32);
+    M2C_UNK fn_800D2D08(void *);
+    extern Triple lbl_803ED114;
+    extern f32 lbl_8057206C;
+    u32 i;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
+    case 0:
+        M2C_FIELD(arg0, u32 *, 0x4) &= 0xEFFFFFFE;
+        for (i = 0; i < 8; i++) {
+            fn_8000B2C0(M2C_FIELD(arg0, s32 *, 0x64), i + 1);
+        }
+        fn_800D2D08(arg0);
+        M2C_FIELD(arg0, f32 *, 0x44) = lbl_8057206C;
+        M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(arg0, s32 *, 0x4C) + 1;
+        break;
+    case 1:
+        fn_8000B2C0(M2C_FIELD(arg0, s32 *, 0x64), -1);
+        M2C_FIELD(arg0, Triple *, 0x34) = lbl_803ED114;
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        break;
+    }
+}
+
 #pragma use_lmw_stmw on
 void fn_800D2E1C(void *arg0) {
     struct Src { u8 pad[4]; u8 active; s8 b; u8 c; u8 d; s32 e; };
@@ -8309,6 +8382,26 @@ extern "C" void fn_800D591C(void *arg0) {
         fn_800D80E4(arg0, 0);
     }
 }
+
+void fn_800D5FA4(s32 arg0, s32 arg1, s32 arg2) {
+M2C_UNK __ptmf_test(s32);
+M2C_UNK fn_800179FC(s32, void *, ...);
+M2C_UNK fn_8001788C(s32, void *, ...);
+M2C_UNK fn_800D8064(s32, void *, s32);
+extern const u8 lbl_803BA020[];
+extern Triple lbl_803ED21C;
+Triple tmp;
+if (__ptmf_test(arg0+0x50)!=0 || M2C_FIELD(arg0,s32 *,0x84)!=0) {
+fn_800179FC(arg0,(void *)(lbl_803BA020+0x80));
+return;
+}
+M2C_FIELD(arg0,s32 *,0x84)=arg1;
+M2C_FIELD(arg0,s32 *,0x90)=arg2;
+tmp=lbl_803ED21C;
+fn_800D8064(arg0,&tmp,0);
+fn_8001788C(arg0,(void *)(lbl_803BA020+0x94));
+}
+
 #pragma cplusplus reset
 #pragma pop
 
