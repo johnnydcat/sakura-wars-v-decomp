@@ -259,6 +259,11 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
+typedef struct Sub20 {
+    s32 unk0;
+    void *unk4;
+} Sub20;
+
 static inline void DebugNop(void) {
 }
 
