@@ -6564,6 +6564,41 @@ void *fn_800C3420(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void *fn_800C3480(void *arg0, s32 arg1) {
+    M2C_UNK fn_8000D810(void *);
+    M2C_UNK fn_800C3548(void *);
+    extern s32 lbl_803ECAB0[3];
+    extern u8 lbl_803DF4E0[];
+    u8 *p;
+
+    if (arg0 != 0) {
+        M2C_FIELD(arg0, s32 **, 0x10) = lbl_803ECAB0;
+        fn_800C3548(arg0);
+        p = (u8 *)arg0 + 0x54;
+        if (p != 0) {
+            if (p != 0) {
+                M2C_FIELD(p, u8 **, 0x10) = lbl_803DF4E0;
+                M2C_FIELD(p, s32 *, 0) = 0x44414544;
+            }
+        }
+        p = (u8 *)arg0 + 0x28;
+        if (p != 0) {
+            if (p != 0) {
+                M2C_FIELD(p, u8 **, 0x10) = lbl_803DF4E0;
+                M2C_FIELD(p, s32 *, 0) = 0x44414544;
+            }
+        }
+        if (arg0 != 0) {
+            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800C4360(void *, s32);
 extern "C" M2C_UNK fn_800C3548(void *arg0) {
