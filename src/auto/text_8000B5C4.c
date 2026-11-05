@@ -4430,6 +4430,7 @@ s32 fn_80016F70(void *arg0) {
     M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     return 1;
 }
+#pragma pop
 
 #pragma dont_inline on
 s32 fn_80017184(void) {
