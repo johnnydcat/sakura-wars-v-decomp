@@ -1077,7 +1077,7 @@ void *fn_800A5FB4(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EBFBC;
         if (temp_r0 != NULL) {
             if (temp_r0 != NULL) {
-                (*(void (**)(void *, s32)) (M2C_FIELD(temp_r0, u8 **, 0x10) + 8))(temp_r0, 1);
+                M2C_FIELD(temp_r0, void (***)(void *, s32), 0x10)[2](temp_r0, 1);
             }
             M2C_FIELD(arg0, void **, 0x18) = NULL;
         }
@@ -2057,7 +2057,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry[1]; i++) {
-        sum += *(s32 *) (entry[3] + i * 8);
+        sum += *(s32 *) (i * 8 + entry[3]);
     }
     return sum;
 }
@@ -3408,11 +3408,10 @@ s32 fn_800B12AC(void *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta)
  s32 fn_80381544(f32);
  f32 fn_80381560(s32);
  extern const f32 lbl_80571DA4;
- s32 done=0;
  s32 base=start;
- f32 one=lbl_80571DA4;
+ s32 done=0;
  *t=delta*M2C_FIELD(arg0,f32 *,0x1c)+*t;
- if(*t>one){*t=one;done=1;}
+ if(*t>lbl_80571DA4){*t=lbl_80571DA4;done=1;}
  switch(mode){
  default:*out=end;done=1;*t=lbl_80571DA4;break;
  case 1:{
@@ -10258,7 +10257,7 @@ extern s32 lbl_8056FEB0;
 s32 i;
 if(arg0) {
 M2C_FIELD(lbl_8056FEB0,s32 *,0x70)=1;
-for(i=0;i<16;i++) M2C_FIELD(lbl_8056FEB0+i,u8 *,0x74)=((u8 *)M2C_FIELD(lbl_8056FEB0,s32 *,0x88))[i+0x14];
+for(i=0;i<16;i++) { u8 *src=M2C_FIELD(lbl_8056FEB0,u8 **,0x88); u8 *dst=(u8 *)lbl_8056FEB0; dst[i+0x74]=src[i+0x14]; }
 } else M2C_FIELD(lbl_8056FEB0,s32 *,0x70)=0;
 }
 
