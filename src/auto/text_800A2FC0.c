@@ -7801,7 +7801,7 @@ u32 fn_800BF5A0(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 void *fn_800BF600(void *arg0) {
-    M2C_UNK fn_800BF080(void *);
+    M2C_UNK fn_800BF080();
     f32 fn_8039DF20(f32);
     extern u8 lbl_803EC8D0[];
     extern const f32 lbl_80571EE0;
