@@ -399,6 +399,29 @@ s32 fn_802161FC(void) {
     return result;
 }
 
+u64 __div2u(u64, u64);
+u64 __mod2u(u64, u64);
+void fn_80216268(u8 *d, u64 x) {
+    u8 *p;
+    u8 *q;
+    u8 t;
+
+    d[0] = 0;
+    d[4] = 0;
+    while (x != 0) {
+        d[5 + d[4]++] = __mod2u(x, 10);
+        x = __div2u(x, 10);
+    }
+    p = d + 5;
+    q = d + 5 + d[4];
+    while (p < --q) {
+        t = *p;
+        *p++ = *q;
+        *q = t;
+    }
+    *(s16 *)(d + 2) = d[4] - 1;
+}
+
 void __prep_buffer(MslFile *file) {
     file->buffer_ptr = file->buffer;
     file->buffer_len = file->buffer_size;
@@ -1579,6 +1602,8 @@ f64 fn_80224240(f64 x, s32 *eptr) {
     return x;
 }
 
+#pragma push
+#pragma dont_inline on
 f64 fn_80224434(f64 x) {
     extern const f64 lbl_80574F58;
     f64 fn_802221A8(f64, f64);
@@ -1607,7 +1632,7 @@ f64 fn_80224434(f64 x) {
         }
     }
 }
-
+#pragma pop
 f64 fn_80224500(f64 x) {
     extern const f64 lbl_80574F60;
     f64 fn_80223A30(f64, f64, s32);
