@@ -255,6 +255,7 @@ extern "C" { static inline void Actor_v45(void *p, s32 arg) { ((ActorVt *) p)->v
 static inline s32 Actor_v20(void *p) { return ((ActorVt *)p)->v20(); } }
 extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v18(arg); } }
 extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(); } }
+extern "C" { static inline void Actor_v50(void *p) { ((ActorVt *) p)->v50(); } }
 
 struct FrameActor : ActorVt {
     u8 pad14[0x7A - 0x14];
@@ -11409,12 +11410,12 @@ extern "C" void fn_801B3BDC(void *arg0) {
 extern "C" void fn_801B3080(void *,f32);
 extern "C" s32 fn_8001B544(void *);
 #pragma cplusplus on
-extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
+extern "C" void fn_801B3C70(s32 arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805736A0;
-register u32 state; register u32 level; void *next; void *e; void *prev; void *owner; s32 id; s32 mgr; f32 zero;
-owner=arg0; id=arg1;
+u32 state; u32 level; void *next; void *e; void *prev; void *owner; s32 id; s32 mgr; f32 zero;
+owner=(void*)arg0; id=arg1;
 e=M2C_FIELD(owner,void**,0x3E0); prev=NULL;
 level=fn_8000FCE0();
 zero=lbl_805736A0;
