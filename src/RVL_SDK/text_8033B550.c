@@ -7,7 +7,7 @@ u32 SCCheckStatus(void) {
  M2C_UNK memcpy(void *,void *,s32); M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  extern u8 BgJobStatus_80570808, lbl_8057081D;
  extern M2C_UNK Control_804EF140[100]; extern u8 ConfBuf_804EF2E0[];
- u32 status; s32 enabled; u8 *buf; u32 size;
+ u8 *buf; u32 size; u32 status; s32 enabled;
  enabled=OSDisableInterrupts(); status=BgJobStatus_80570808;
  if(status==3) {
  BgJobStatus_80570808=1; OSRestoreInterrupts(enabled);
@@ -18,7 +18,7 @@ u32 SCCheckStatus(void) {
  } else {
  enabled=OSDisableInterrupts(); buf=M2C_FIELD(Control_804EF140,u8 **,0x16C); size=0x4000;
  memset(buf,0,size);
- if(size>12) { memcpy(buf,"SCv0",4); memcpy(buf+size-4,"SCed",4); M2C_FIELD(buf,u16 *,6)=8; }
+ if(size>12) { memcpy(buf,"SCv0",4); memcpy(buf+0x3FFC,"SCed",4); M2C_FIELD(buf,u16 *,6)=8; }
  lbl_8057081D=0; OSRestoreInterrupts(enabled);
  }
  status=0; BgJobStatus_80570808=0;
@@ -1567,12 +1567,12 @@ s32 fn_80342420(s32 arg0) {
     return arg0;
 }
 
-u32 fn_80342450(void *arg0, s32 arg1, s32 arg2) {
+u32 fn_80342450(void *arg0, u32 arg1, s32 arg2) {
 M2C_UNK fn_803519D0(void *);
 M2C_UNK fn_80351AB0(void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-s32 size = arg1;
+u32 size = arg1;
 s32 align = arg2;
 if(size==0) size=1;
 size=(size+3)&~3;
@@ -1581,7 +1581,7 @@ if(align>=0) {
 u32 start=M2C_FIELD(arg0,u32 *,0x3C);
 align=(align+start-1)&~(align-1);
 size+=align;
-if((u32)size>M2C_FIELD(arg0,u32 *,0x40)) align=0;
+if(size>M2C_FIELD(arg0,u32 *,0x40)) align=0;
 else {
 u32 count=size-start;
 if(M2C_FIELD(arg0,u32 *,0x38)&1) memset((void *)start,0,count);
@@ -3884,6 +3884,47 @@ void MEMIntrruptHandler(s16 exception, void *context) {
     __OSUnhandledException(15, context, cause, addr);
 }
 
+void BATConfig(u32 arg0) {
+    void fn_80351730(void *);
+    void fn_803512B0();
+    void fn_80351330();
+    void fn_80351410();
+    void fn_803514F0();
+    void fn_803515A0();
+    void fn_80351680();
+    u32 simulatedMem1;
+    u32 simulatedMem2;
+    u32 physicalMem2;
+
+    simulatedMem1 = *(u32 *)0x80003104;
+    if (simulatedMem1 < *(u32 *)0x80003100 && simulatedMem1 == 0x01800000) {
+        DCInvalidateRange((void *)0x81800000, 0x01800000);
+        *(s16 *)0xCC004028 = 2;
+    }
+    if (simulatedMem1 <= 0x01800000) {
+        fn_80351730(fn_803512B0);
+    }
+    simulatedMem2 = *(u32 *)0x8000311C;
+    physicalMem2 = *(u32 *)0x80003120;
+    if (simulatedMem2 <= 0x04000000) {
+        if (physicalMem2 <= 0x93400000) {
+            fn_80351730(fn_80351330);
+        } else if (physicalMem2 <= 0x93800000) {
+            fn_80351730(fn_80351410);
+        } else {
+            fn_80351730(fn_803514F0);
+        }
+    } else if (simulatedMem2 <= 0x08000000) {
+        if (physicalMem2 <= 0x97000000) {
+            fn_80351730(fn_803515A0);
+        } else {
+            fn_80351730(fn_80351680);
+        }
+    }
+    do {
+    } while (arg0 != 0xBA2CF);
+}
+
 void fn_80351870(u32 arg0) {
     void fn_80351730(void *);
     void fn_803512B0();
@@ -5829,6 +5870,48 @@ M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return found;
 }
 
+s32 fn_803582C0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 fn_80357C40(void*,u8*);
+M2C_UNK memcpy(void*,void*,s32);
+s32 fn_8021864C(void*,void*,s32);
+void fn_80357DC0(u32);
+s32 fn_80357F60(u32,s32,void*,s32);
+extern u8 ConfBuf_804EF2E0[];
+extern u32 ItemIDOffsetTblOffset_80570818,lbl_80570814;
+extern u8 lbl_8057081D;
+u8 buf[0x20];
+u8 *base;
+s32 level;
+s32 found;
+s32 result;
+u16 offset;
+found=0;
+level=OSDisableInterrupts();
+if((void*)arg0 != NULL) {
+base=ConfBuf_804EF2E0;
+if((u32)arg2<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (offset=((u16*)(base+ItemIDOffsetTblOffset_80570818))[-arg2])!=0)
+result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
+else result=0;
+if(result) {
+if(buf[9] && M2C_FIELD(buf,u32*,0x10)==(u32)arg1) {
+if(fn_8021864C(M2C_FIELD(buf,void**,0x18),(void*)arg0,arg1)) {
+memcpy(M2C_FIELD(buf,void**,0x18),(void*)arg0,arg1);
+lbl_8057081D=1;
+}
+found=1;
+goto done;
+}
+fn_80357DC0(arg2);
+}
+found=fn_80357F60(arg2,0x40,(void*)arg0,arg1);
+}
+done:
+OSRestoreInterrupts(level);
+return found;
+}
+
 #pragma dont_inline on
 s32 fn_803583F0(u8 *arg0, M2C_UNK arg1) {
     M2C_UNK OSDisableInterrupts(void);
@@ -6443,9 +6526,9 @@ void fn_8035AB20(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  s32 i;
  s32 *a; s32 *b; s32 *c;
- lbl_80570880=0; lbl_8057087C=0; lbl_80570878=0;
+ lbl_80570878=lbl_8057087C=lbl_80570880=0;
  a=(s32 *)lbl_804F7600; b=(s32 *)lbl_804F8800; c=(s32 *)lbl_804F9A00;
- lbl_80570874=0; lbl_80570870=0; lbl_8057086C=0;
+ lbl_8057086C=lbl_80570870=lbl_80570874=0;
  lbl_80570850=0; lbl_8057084C=1; lbl_80570848=2;
  for(i=0;i<288;i++) {*a++=0; *b++=0; *c++=0;}
  memset(&lbl_8057088C,0,3);
