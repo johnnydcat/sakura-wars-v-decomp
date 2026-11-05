@@ -1,5 +1,10 @@
 /* Functions from 0x80082D1C to 0x80083BC4, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct DrawVertex_800834D4 {
+    f32 x, y, z, u, v;
+    u32 color;
+} DrawVertex_800834D4;
 s32 fn_80083A9C(s32, s32, void **);
 
 #pragma cplusplus on
@@ -243,6 +248,68 @@ s32 fn_800838CC(s32 arg0, s32 arg1) {
         return (1 << (arg1 % 32)) & M2C_FIELD(arg0 + (arg1 / 32) * 4, s32 *, 0x58);
     }
     return 0;
+}
+
+s32 fn_80083914(s32 arg0, s32 arg1, void *arg2) {
+    u32 v;
+    u32 off;
+    u8 *p;
+    u8 *tab;
+    s32 n;
+    s32 m;
+    s32 q;
+    s32 r;
+    u8 *entry;
+    u8 *found;
+    s32 total;
+    u8 c;
+    u8 cnt;
+
+    if (arg2 == NULL || M2C_FIELD(arg2, u32 *, 0) != 0x4D434349U) {
+        return 0xFF;
+    }
+    v = M2C_FIELD(arg2, u32 *, 8);
+    off = ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000));
+    p = (u8 *) arg2 + off;
+    n = M2C_FIELD(p, u16 *, 0);
+    m = M2C_FIELD(p, u16 *, 2);
+    tab = p + 4;
+    if (arg0 < 0 || arg1 < 0 || arg0 >= n || arg1 >= m) {
+        return 0x3F;
+    }
+    q = arg0 / 4;
+    r = arg0 % 4;
+    entry = p + M2C_FIELD(tab, s32 *, arg1 * 4);
+    found = NULL;
+    total = 0;
+    while (found == NULL) {
+        c = M2C_FIELD(entry, u8 *, 0);
+        if (c == 0) {
+            cnt = M2C_FIELD(entry, u8 *, 1);
+            if (total + cnt <= q) {
+                total += cnt;
+                entry = entry + cnt * 3 + 2;
+            } else {
+                found = entry + (q - total) * 3 + 2;
+            }
+        } else if (total + c <= q) {
+            total += c;
+            entry += 4;
+        } else {
+            found = entry + 1;
+        }
+    }
+    switch (r) {
+    case 0:
+        return M2C_FIELD(found, u8 *, 0) & 0x3F;
+    case 1:
+        return ((M2C_FIELD(found, u8 *, 0) >> 6) & 3) + ((M2C_FIELD(found, u8 *, 1) << 2) & 0x3C);
+    case 2:
+        return ((M2C_FIELD(found, u8 *, 1) >> 4) & 0xF) + ((M2C_FIELD(found, u8 *, 2) << 4) & 0x30);
+    case 3:
+        return (M2C_FIELD(found, u8 *, 2) >> 2) & 0x3F;
+    }
+    return 0xFF;
 }
 
 #pragma cplusplus off
