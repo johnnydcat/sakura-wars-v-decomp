@@ -13114,8 +13114,10 @@ void fn_80044E5C(void *arg0,s32 arg1,s32 arg2) {
  void fn_80044D10(void *);
  u32 raw;
  u32 count;
- switch(arg1) {
- case 0:
+ if(arg1==0) goto first;
+ if(arg1==1) goto second;
+ return;
+ first:
  raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x64),u32*,0x20);
  if((s32)ABDA_SWAP32(raw)<0)return;
  count=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0),u32*,0);
@@ -13127,7 +13129,7 @@ void fn_80044E5C(void *arg0,s32 arg1,s32 arg2) {
  M2C_FIELD(arg0,s32 *,0x5C)=M2C_FIELD(arg0,s32 *,0x3C);
  fn_80044D10(arg0);
  return;
- case 1:
+ second:
  if(arg2<0)return;
  count=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0),u32*,0);
  if((u32)arg2>=ABDA_SWAP32(count))return;
@@ -13138,7 +13140,6 @@ void fn_80044E5C(void *arg0,s32 arg1,s32 arg2) {
  M2C_FIELD(arg0,s32 *,0x5C)=M2C_FIELD(arg0,s32 *,0x3C);
  fn_80044D10(arg0);
  return;
- }
 }
 #pragma pop
 
