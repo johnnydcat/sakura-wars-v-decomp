@@ -36,6 +36,7 @@ struct VTask {
 extern "C" M2C_UNK fn_800B6A00(void *, s32);
 extern "C" void fn_800AECB8(void *, u32);
 extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" M2C_UNK fn_8000D82C(s32);
 extern "C" void *fn_8001787C(s32);
 extern "C" void *fn_8000D224(void *, void *, void *, void *);
 extern "C" M2C_UNK fn_80379D08(const char *, ...);
@@ -4020,21 +4021,21 @@ M2C_UNK fn_800B6C20(s32 arg0) {
     fn_80362968(lbl_805709A0);
 }
 
-void fn_800B7230(void *arg0) {
+void fn_800B7230(Transform7230 *arg0) {
 M2C_UNK fn_8039E28C();
 M2C_UNK fn_8039E338(void *,void *,void *);
 M2C_UNK fn_8039E3D0(void *,void *,void *);
 M2C_UNK fn_8039EA48(void *,void *,s32,s32,s32);
 f32 v[4]; f32 x,y,z;
-fn_8039E28C((u8 *)arg0+0x44);
-fn_8039E338((u8 *)arg0+0x44,(u8 *)arg0+0x44,(u8 *)arg0+0x9C);
-fn_8039E338((u8 *)arg0+0x44,(u8 *)arg0+0x44,(u8 *)arg0+0xAC);
-if(M2C_FIELD(arg0,s32 *,0xD4)) fn_8039EA48((u8 *)arg0+0x44,(u8 *)arg0+0x44,M2C_FIELD(arg0,s32 *,0xCC),M2C_FIELD(arg0,s32 *,0xD0),M2C_FIELD(arg0,s32 *,0xD4));
-fn_8039E3D0((u8 *)arg0+0x44,(u8 *)arg0+0x44,(u8 *)arg0+0xBC);
+fn_8039E28C(&arg0->matrix);
+fn_8039E338(&arg0->matrix,&arg0->matrix,&arg0->position);
+fn_8039E338(&arg0->matrix,&arg0->matrix,&arg0->pivot);
+if(M2C_FIELD(arg0,s32 *,0xD4)) fn_8039EA48(&arg0->matrix,&arg0->matrix,M2C_FIELD(arg0,s32 *,0xCC),M2C_FIELD(arg0,s32 *,0xD0),M2C_FIELD(arg0,s32 *,0xD4));
+fn_8039E3D0(&arg0->matrix,&arg0->matrix,&arg0->scale);
 z=-M2C_FIELD(arg0,f32 *,0xB4); y=-M2C_FIELD(arg0,f32 *,0xB0); x=-M2C_FIELD(arg0,f32 *,0xAC);
-memset(v,0,sizeof(v));
+((u32 *)v)[1]=0; ((u32 *)v)[0]=0; ((u32 *)v)[2]=0; ((u32 *)v)[3]=0;
 v[0]=x; v[1]=y; v[2]=z;
-fn_8039E338((u8 *)arg0+0x44,(u8 *)arg0+0x44,v);
+fn_8039E338(&arg0->matrix,&arg0->matrix,v);
 }
 
 M2C_UNK fn_800B72FC(void *arg0) {
