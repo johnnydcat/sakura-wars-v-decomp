@@ -2,7 +2,7 @@
 #include "common.h"
 extern u8 *lbl_8056FE00;
 static inline u32 Swap32_8007823C(u32 x) {
-return ((x >> 8) & 0xFF00 | (x >> 24)) | ((x << 8) & 0xFF0000 | (x << 24));
+return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
 }
 
 #pragma cplusplus on
