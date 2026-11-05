@@ -13660,7 +13660,7 @@ void fn_800429C0(void *arg0, void *arg1, f32 *axis, s32 angle) {
  extern const f32 lbl_805712E0, lbl_805712E4;
  f32 m[3][4];
  u8 tmp[0x30];
- f32 c, z, y, x, s, t;
+ f32 s, t, c, x, y, z;
  x = axis[0];
  y = axis[1];
  z = axis[2];
