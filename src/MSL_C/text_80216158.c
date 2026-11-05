@@ -35,7 +35,7 @@ static inline int __must_round(const decimal *d, int digits) {
     if (*i > 5) return 1;
     if (*i < 5) return -1;
     {
-        u8 const *e = d->sig.text + d->sig.length;
+        u8 const *e = b + d->sig.length;
         for (i++; i < e; i++) {
             if (*i != 0) return 1;
         }
