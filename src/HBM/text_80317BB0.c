@@ -1324,6 +1324,27 @@ void *fn_8031A600(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_8031A6B0(u8 *arg0) {
+    M2C_UNK OSCreateAlarm(void *);
+    u64 OSGetTime();
+    M2C_UNK fn_8034B030(void *, u64, u64, void *);
+    void fn_8031A2A0();
+    s32 i;
+
+    if (arg0[0x1EC] != 0) {
+        OSCreateAlarm(arg0 + 0x1A0);
+        fn_8034B030(arg0 + 0x1A0, OSGetTime(), (*(u32 *) 0x800000F8 / 4 / 125000 * 6666667) / 8000, fn_8031A2A0);
+        for (i = 0; i < 4; i++) {
+            OSCreateAlarm(arg0);
+            M2C_FIELD(arg0, s32 *, 0x50) = 0;
+            M2C_FIELD(arg0, s32 *, 0x58) = -1;
+            arg0[0x5C] = 1;
+            arg0[0x62] = 1;
+            arg0 += 0x68;
+        }
+    }
+}
+
 void fn_8031A790(void *arg0) {
     M2C_UNK fn_8034B0C0(void *);
     s32 i;
