@@ -564,8 +564,9 @@ void fn_8020D324(void *arg0) {
     Variant v;
     s32 p;
     s32 q;
-    f32 f;
     s32 n;
+    f32 f;
+    f32 x;
     void *obj;
     s32 count;
     p = fn_80095D1C(0x100A);
@@ -573,9 +574,10 @@ void fn_8020D324(void *arg0) {
     switch (M2C_FIELD(arg0, s32 *, 0x2C0)) {
     case 0:
         t = fn_800A6B68(2, 1);
-        if (t.type == 0) f = (f32)t.value.i;
-        else if (t.type == 1) f = t.value.f;
-        else f = lbl_80574948;
+        if (t.type == 0) x = (f32)t.value.i;
+        else if (t.type == 1) x = t.value.f;
+        else x = lbl_80574948;
+        f = x;
         n = 0;
         fn_8009442C(q, 0x10001001, &n, (s32 *)&f);
         if (&t.obj != NULL) {
