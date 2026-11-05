@@ -985,9 +985,9 @@ void fn_8018506C(s32 arg0, s32 arg1) {
     fn_80185004(arg0 - 0x34, arg1);
 }
 
-void fn_80185074(s32 arg0) {
-    M2C_UNK fn_80184408(s32);
-    fn_80184408(arg0 - 0x34);
+void fn_80185074(s32 arg0, u32 arg1) {
+    void fn_80184408(void *, u32);
+    fn_80184408((void *)(arg0 - 0x34), arg1);
 }
 
 void *fn_8018507C(void *arg0, s32 arg1, s32 arg2) {
@@ -6558,7 +6558,7 @@ void fn_8019F990(void *arg0) {
     }
 }
 
-void fn_8019F9F4(void *arg0) {
+void fn_8019F9F4(u8 *p) {
 M2C_UNK fn_8000FC28(); M2C_UNK fn_8000FC40(); M2C_UNK fn_8000FB90(s32);
 M2C_UNK fn_800B3E2C(void *,s32);
 void fn_80362410(void *,s32,s32);
@@ -6568,12 +6568,12 @@ extern const f32 lbl_80573528;
 DrawQuad v;
 f32 rect[4];
 f32 z;
-u8 *p=arg0;
-u16 old;
+f32 left,top,bottom,right;
+s32 i;
+u32 old;
 u32 color;
 s32 mode;
-s32 ctx;
-s32 i;
+void *ctx;
 fn_8000FC28();
 z=lbl_80573528;
 i=0;
@@ -6581,20 +6581,21 @@ do {
 color=M2C_FIELD(p,u32*,0x44);
 if(color>>24) {
 fn_8000FB90(i);
-ctx=lbl_805709A0;
+ctx=(void*)lbl_805709A0;
 fn_800B3E2C(rect,M2C_FIELD(ctx,s32*,0x28));
-M2C_FIELD(&v,f32*,0)=rect[0]; M2C_FIELD(&v,f32*,4)=rect[1]; M2C_FIELD(&v,f32*,8)=z; v.words[3]=color;
-M2C_FIELD(&v,f32*,16)=rect[0]; M2C_FIELD(&v,f32*,20)=rect[3]; M2C_FIELD(&v,f32*,24)=z; v.words[7]=color;
-M2C_FIELD(&v,f32*,32)=rect[2]; M2C_FIELD(&v,f32*,36)=rect[1]; M2C_FIELD(&v,f32*,40)=z; v.words[11]=color;
-M2C_FIELD(&v,f32*,48)=rect[2]; M2C_FIELD(&v,f32*,52)=rect[3]; M2C_FIELD(&v,f32*,56)=z; v.words[15]=color;
+top=rect[1]; left=rect[0]; bottom=rect[3]; right=rect[2];
+M2C_FIELD(&v,f32*,0)=left; M2C_FIELD(&v,f32*,4)=top; M2C_FIELD(&v,f32*,8)=z; v.words[3]=color;
+M2C_FIELD(&v,f32*,16)=left; M2C_FIELD(&v,f32*,20)=bottom; M2C_FIELD(&v,f32*,24)=z; v.words[7]=color;
+M2C_FIELD(&v,f32*,32)=right; M2C_FIELD(&v,f32*,36)=top; M2C_FIELD(&v,f32*,40)=z; v.words[11]=color;
+M2C_FIELD(&v,f32*,48)=right; M2C_FIELD(&v,f32*,52)=bottom; M2C_FIELD(&v,f32*,56)=z; v.words[15]=color;
 old=M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42);
-if(old!=65535) { fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=65535; }
+if(old!=65535) { fn_80362BB0((s32)ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=65535; }
 mode=M2C_FIELD(M2C_FIELD(ctx,void**,0x120),s8*,0x4c);
-if(mode!=3) { fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u8*,0x4c)=3; }
+if(mode!=3) { fn_80362BB0((s32)ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u8*,0x4c)=3; }
 fn_80362950(lbl_805709A0); fn_80362980(lbl_805709A0); fn_8039E28C();
 fn_80362410(&v,4,1); fn_80362968(lbl_805709A0);
-if(mode!=3) { fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u8*,0x4c)=mode; }
-if(old!=65535) { fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=old&65535; }
+if(mode!=3) { fn_80362BB0((s32)ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u8*,0x4c)=mode; }
+if(old!=65535) { fn_80362BB0((s32)ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=old&65535; }
 }
 i++; p+=0x14;
 }while(i<4);
@@ -10155,6 +10156,36 @@ void fn_801ACEB4(void *arg0, void *arg1) {
     M2C_FIELD(arg1, f32 *, 4) = sp18.y;
     M2C_FIELD(arg1, f32 *, 8) = sp18.z;
     M2C_FIELD(arg1, f32 *, 0xC) = sp18.w;
+}
+
+s32 fn_801ACF80(void *arg0) {
+ s32 fn_801C113C(void *);
+ f32 fn_800B4758(s32);
+ f32 fn_801C3C78(void *, s32, void *, void *, void *, void *, s32, s32);
+ extern void *lbl_8056FF88;
+ f32 a[4], b[4];
+ f32 limit, best, value;
+ void *manager;
+ s32 offset;
+ u32 i;
+ void *item;
+ void *list;
+ limit=fn_800B4758(M2C_FIELD(arg0,s32 *,0x238)+0x7B4);
+ M2C_FIELD(arg0,void **,0x4D4)=0;
+ i=0; best=lbl_8057360C; offset=0;
+ for (; i<M2C_FIELD((list=M2C_FIELD(arg0,void **,0x8C)),u32 *,0xCE4); offset+=4,i++) {
+ item=**(void ***)((u8 *)list+offset+0xCE8);
+ manager=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void **,0x88):0;
+ value=fn_801C3C78(manager,fn_801C113C(arg0),arg0,item,a,b,0,0);
+ if (Actor_IsZero(arg0)) value-=M2C_FIELD(item,f32 *,0x298);
+ if (limit<value) continue;
+ if (Actor_IsOne(arg0)) {
+ manager=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void **,0x88):0;
+ value=fn_801C3C78(manager,0,arg0,item,a,b,0,0);
+ }
+ if (!(best<=value)) { best=value; M2C_FIELD(arg0,void **,0x4D4)=item; }
+ }
+ return M2C_FIELD(arg0,void **,0x4D4)!=0;
 }
 
 #pragma cplusplus on
