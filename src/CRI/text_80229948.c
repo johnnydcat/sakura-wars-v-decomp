@@ -3640,9 +3640,9 @@ M2C_UNK fn_8023C0FC(s32 arg0) {
     memset(p + 0x5C4, 0, 0x300);
     memset(M2C_FIELD(p, void **, 0), 0, 0x300);
     memset(p + 0x8C4, 0, 0x300);
+    cur = M2C_FIELD(p, s32 *, 0x354);
     M2C_FIELD(p, u8 *, 0x349) = 0;
     M2C_FIELD(p, s32 *, 0x34C) = 0;
-    cur = M2C_FIELD(p, s32 *, 0x354);
     if (cur != 0) {
         M2C_FIELD(p, s32 *, 0x354) = 0;
         fn_8023A534(cur);
@@ -7043,9 +7043,9 @@ void fn_8024E84C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #pragma use_lmw_stmw reset
 
-void fn_8024E8B8(void) {
+s32 fn_8024E8B8(s32 arg0) {
     M2C_UNK fn_8022F154();
-    fn_8022F154();
+    return fn_8022F154(arg0);
 }
 
 void fn_8024E8BC(s32 arg0) {
