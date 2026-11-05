@@ -13,6 +13,15 @@ struct SoundCallback {
 };
 #pragma cplusplus reset
 typedef struct { s32 enabled; } InterruptLock;
+#pragma cplusplus on
+extern "C" s32 OSDisableInterrupts(void);
+extern "C" M2C_UNK OSRestoreInterrupts(s32);
+struct ScopedInterruptLock {
+    InterruptLock state;
+    ScopedInterruptLock() { state.enabled = OSDisableInterrupts(); }
+    ~ScopedInterruptLock() { OSRestoreInterrupts(state.enabled); }
+};
+#pragma cplusplus reset
 
 typedef struct {
     u16 coefficients[16];
@@ -424,6 +433,31 @@ void fn_80294DC0(void *arg0, s16 arg1) {
     }
     SetField96(arg0, arg1);
     OSRestoreInterrupts(level);
+}
+
+void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
+ s32 OSDisableInterrupts(void);
+ M2C_UNK OSRestoreInterrupts(s32);
+ void *fn_802939F0(void);
+ void *fn_80294050(void*);
+ u32 base,end,address;
+ s32 level,format;
+ level=OSDisableInterrupts();
+ if(!M2C_FIELD(arg0,void**,0)) { OSRestoreInterrupts(level);return; }
+ address=(u32)fn_80294050(fn_802939F0());
+ format=M2C_FIELD(arg0,s32*,0x14);
+ if(address) address+=0x80000000;
+ base=0;
+ switch(format) {
+ case 3: base=address*2+2;break;
+ case 2: base=address;break;
+ case 1: base=address>>1;break;
+ }
+ end=CalcField9E(format,arg1,arg2);
+ SetVoiceAddress(arg0,base);
+ SetField9E(arg0,end);
+ SetField96(arg0,0);
+ OSRestoreInterrupts(level);
 }
 
 s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
