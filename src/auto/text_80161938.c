@@ -177,7 +177,6 @@ void *fn_80161BC0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
 s32 fn_80162DF4(void*);
 void fn_80161C18(void *arg0) {
  void fn_80186400(void*,f32,f32); void fn_801C3994(void*,f32,f32); void fn_8019CE94(void*,f32,f32);
@@ -2398,6 +2397,8 @@ s32 fn_8016A01C(void) {
     return M2C_FIELD(fn_801692F4(), s32 *, 0x28);
 }
 
+#pragma auto_inline on
+#pragma inline_depth(8)
 #pragma dont_inline off
 #pragma global_optimizer off
 void fn_8016A040(void *arg0, s32 *arg1, s32 arg2) {
@@ -2427,6 +2428,8 @@ void fn_8016A040(void *arg0, s32 *arg1, s32 arg2) {
 }
 #pragma global_optimizer reset
 #pragma dont_inline reset
+#pragma auto_inline reset
+#pragma inline_depth reset
 void *fn_8016C240(void *arg0) {
     extern M2C_UNK lbl_80403590[14];
     void fn_801CD6E4(void *);
