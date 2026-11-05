@@ -8190,7 +8190,7 @@ void fn_8039F828(f32 *m, const f32 *q) {
     m[8] = a - b;
 }
 
-void fn_8039F8DC(f32 *out, f32 *m, s32 *order) {
+void fn_8039F8DC(f32 * __restrict out, f32 * __restrict m, s32 *order) {
     f32 fn_8039DF20(f32);
     s32 fn_8039E0C4();
     extern f32 lbl_80575BCC, lbl_80575BD4, lbl_80575BD8;
