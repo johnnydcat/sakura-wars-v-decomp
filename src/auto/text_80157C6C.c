@@ -159,6 +159,7 @@ struct Model : ModelBase {
     virtual s32 check(s32);
 };
 static inline s32 ModelCheck(void *obj, s32 flag) { return ((Model *)obj)->check(flag); }
+static inline s32 ModelSlot38(void *obj) { return ((Model *)obj)->slot38(1, 0, 0); }
 
 struct Mtx34 {
     u8 m[0x30];
@@ -218,6 +219,52 @@ void fn_80157FBC(void *arg0) {
         }
         fn_8015AF6C(arg0);
     }
+}
+
+void fn_80158064(void *arg0) {
+    f32 fn_8015A540(void *, f32);
+    void fn_8015AEB4(void *);
+    void fn_801595B4(void *);
+    s32 fn_8019F284(s32, s32);
+    f32 fn_80381560(s32);
+    M2C_UNK fn_80159B94(void *, s32, f32);
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_80573058;
+    s32 cur;
+    s32 total;
+    s32 q;
+    f32 scale;
+    void *obj;
+
+    fn_8015A540(arg0, lbl_80573054);
+    fn_8015AEB4(arg0);
+    lbl_80402718[1].flag = 1;
+    fn_801595B4(arg0);
+    total = (s16) M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s16 *, 0x7E);
+    cur = (s16) M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s16 *, 0x7A);
+    q = total;
+    if ((s16) (cur % total) != 0) {
+        q = (cur + (total - (s16) (cur % total))) / total;
+    }
+    q = (s16) q;
+    scale = fn_80381560(q) / lbl_80573058;
+    M2C_FIELD(lbl_80402718, s32 *, 0x34) = q;
+    M2C_FIELD(lbl_80402718, s32 *, 0x38) = q;
+    obj = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 8), void **, 0x50), void **, 4);
+    M2C_FIELD(obj, f32 *, 0x18) = lbl_80573054;
+    M2C_FIELD(obj, f32 *, 0x1C) = scale;
+    M2C_FIELD(lbl_80402718, s32 *, 0x54) = q;
+    M2C_FIELD(lbl_80402718, s32 *, 0x58) = q;
+    obj = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 8), void **, 0x50), void **, 8);
+    M2C_FIELD(obj, f32 *, 0x18) = lbl_80573054;
+    M2C_FIELD(obj, f32 *, 0x1C) = scale;
+    M2C_FIELD(lbl_80402718, s32 *, 0x74) = q;
+    M2C_FIELD(lbl_80402718, s32 *, 0x78) = q;
+    obj = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 8), void **, 0x50), void **, 0xC);
+    M2C_FIELD(obj, f32 *, 0x18) = lbl_80573054;
+    M2C_FIELD(obj, f32 *, 0x1C) = scale;
+    fn_80159B94(arg0, 2, lbl_80573054);
+    fn_80159B94(arg0, 3, lbl_80573054);
 }
 
 s32 fn_801581B0(void *arg0) {
