@@ -81,6 +81,36 @@ void *fn_802056EC(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8020596C(void *arg0) {
+    ScriptObject *p;
+    OwnedObject *owned;
+    p=M2C_FIELD(arg0,ScriptObject **,0xA4);
+    if(p) { p->v11(); M2C_FIELD(arg0,void **,0xA4)=NULL; }
+    p=M2C_FIELD(arg0,ScriptObject **,0xA8);
+    if(p) { p->v11(); M2C_FIELD(arg0,void **,0xA8)=NULL; }
+    p=M2C_FIELD(arg0,ScriptObject **,0xB4);
+    if(p) { p->v11(); M2C_FIELD(arg0,void **,0xB4)=NULL; }
+    p=M2C_FIELD(arg0,ScriptObject **,0x100);
+    if(p) { p->v11(); M2C_FIELD(arg0,void **,0x100)=NULL; }
+    p=M2C_FIELD(arg0,ScriptObject **,0x104);
+    if(p) { p->v11(); M2C_FIELD(arg0,void **,0x104)=NULL; }
+    p=M2C_FIELD(arg0,ScriptObject **,0x108);
+    if(p) { p->v11(); M2C_FIELD(arg0,void **,0x108)=NULL; }
+    owned=M2C_FIELD(arg0,OwnedObject **,0xC0);
+    if(owned) { delete owned; M2C_FIELD(arg0,void **,0xC0)=NULL; }
+    if(M2C_FIELD(arg0,void **,0xAC)) {
+        fn_80010E90(M2C_FIELD(arg0,void **,0xAC),0);
+        M2C_FIELD(arg0,void **,0xAC)=NULL;
+    }
+    if(M2C_FIELD(arg0,s32 *,0xC8)!=-1) {
+        fn_80011CA0(M2C_FIELD(arg0,s32 *,0xC8));
+        M2C_FIELD(arg0,s32 *,0xC8)=-1;
+    }
+    M2C_FIELD(arg0,u32 *,4)&=0xFFFF0000;
+}
+#pragma cplusplus reset
+
 void fn_80205F0C(void *arg0) {
 M2C_UNK fn_80096C94(s32);
 s32 fn_802158B4(f32);
