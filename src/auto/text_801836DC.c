@@ -12181,6 +12181,9 @@ if(!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32 *,0x288)=0;
 M2C_FIELD(M2C_FIELD(arg0,void **,0x54),u32 *,0x18)|=0x0EF08000;
 }
 void fn_801C5FF8(void) {
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
+#pragma peephole reset
     extern void *lbl_80570010;
     if ((void *) lbl_80570010 != NULL) {
         M2C_FIELD(lbl_80570010, s32 *, 0x58) = (s32) (M2C_FIELD(lbl_80570010, s32 *, 0x58) & 0xFFFFFFFD);
