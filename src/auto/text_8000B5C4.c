@@ -7137,20 +7137,21 @@ M2C_UNK fn_80022E7C(void *arg0, void *arg1, s32 arg2, void *arg3, void *arg4) {
     if (arg4 == NULL) {
         arg4 = arg1;
     }
-    switch (arg2) {
-    case 0:
+    if (arg2 == 0) {
         M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(arg4, f32 *, 0) * M2C_FIELD(arg3, f32 *, 0);
         M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(arg4, f32 *, 4) * M2C_FIELD(arg3, f32 *, 4);
         M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(arg4, f32 *, 8) * M2C_FIELD(arg3, f32 *, 8);
         M2C_FIELD(arg1, f32 *, 0xC) = M2C_FIELD(arg4, f32 *, 0xC) * M2C_FIELD(arg3, f32 *, 0xC);
         return;
-    case 1:
+    }
+    if (arg2 == 1) {
         M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(arg4, f32 *, 0) + M2C_FIELD(arg3, f32 *, 0);
         M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(arg4, f32 *, 4) + M2C_FIELD(arg3, f32 *, 4);
         M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(arg4, f32 *, 8) + M2C_FIELD(arg3, f32 *, 8);
         M2C_FIELD(arg1, f32 *, 0xC) = M2C_FIELD(arg4, f32 *, 0xC) + M2C_FIELD(arg3, f32 *, 0xC);
         return;
-    case 2:
+    }
+    if (arg2 == 2) {
         M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(arg4, f32 *, 0) - M2C_FIELD(arg3, f32 *, 0);
         M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(arg4, f32 *, 4) - M2C_FIELD(arg3, f32 *, 4);
         M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(arg4, f32 *, 8) - M2C_FIELD(arg3, f32 *, 8);
@@ -19901,7 +19902,7 @@ void fn_80061B38(void *arg0) {
  f32 fn_8039DF18(f32);
  extern const f32 lbl_805716E8;
  f32 threshold;
- void *next,*cur,*end;
+ void *end,*cur,*next;
  end=arg0;
  while(M2C_FIELD(end,void**,0x80)) end=M2C_FIELD(end,void**,0x80);
  threshold=lbl_805716E8;
