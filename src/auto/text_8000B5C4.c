@@ -15255,6 +15255,8 @@ f32 fn_8004A0F8(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     }
 }
 
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
 M2C_UNK fn_8004A2A4(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
     extern M2C_UNK lbl_803E63B8[16];
@@ -18346,18 +18348,16 @@ M2C_UNK fn_80058C48(void *arg0) {
 
 void fn_80059B48(void *arg0, f32 *out, f32 *base, f32 *spread) {
 f32 fn_8039E128(f32);
-extern f32 lbl_805715C4, lbl_805715C8;
+extern f32 lbl_805715C4;
+extern const f32 lbl_805715C8;
 Vec4_80048EF0 offset;
-f32 w,z,y,x;
+f32 x,y,z,w;
 w=spread[3]*(fn_8039E128(lbl_805715C8)-lbl_805715C4);
 z=spread[2]*(fn_8039E128(lbl_805715C8)-lbl_805715C4);
 y=spread[1]*(fn_8039E128(lbl_805715C8)-lbl_805715C4);
 x=spread[0]*(fn_8039E128(lbl_805715C8)-lbl_805715C4);
 offset.x=x; offset.y=y; offset.z=z; offset.w=w;
-out[3]=base[3]+offset.w;
-out[1]=base[1]+offset.y;
-out[0]=base[0]+offset.x;
-out[2]=base[2]+offset.z;
+SetVec4_80046DF0(out,base[0]+offset.x,base[1]+offset.y,base[2]+offset.z,base[3]+offset.w);
 }
 
 void fn_80059C58(void *arg0, f32 *a, f32 *b) {
@@ -21172,9 +21172,12 @@ s32 fn_8006234C(s32 arg0, s32 arg1) {
     return fn_80376CE4(arg1, arg0) != 0;
 }
 
-s32 fn_80062384(void *arg0, s32 arg1, s32 arg2, void *arg3) {
+s32 fn_80062384(void *a, s32 b, s32 arg2, void *c) {
 void fn_803A1100(s32,s32);
 Vec4_80048EF0 sp28, sp18, sp8;
+s32 arg1=b;
+void *arg3=c;
+void *arg0=a;
 f32 dist = fn_803787CC(&sp28,arg0,arg1);
 if (dist > M2C_FIELD(arg0,f32 *,0x10)) return 0;
 if (arg3 != NULL) {
