@@ -4509,7 +4509,7 @@ void ICInvalidateRange(void *,u32);
 void OSDefaultExceptionHandler(void);
 extern void **OSExceptionTable_805706C8;
 u8 *vector=__OSEVStart;
-u32 *number=&__OSEVSetNumber;
+u32 *number=(u32 *)&__OSEVSetNumber;
 u32 saved=*(u32 *)(void *)number;
 char *messages=OSMessages_804279A0;
 u32 *numbers;
