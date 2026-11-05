@@ -514,11 +514,12 @@ s32 fn_803882DC(void *arg0, void *arg1) {
     u8 *fn_8039B1D8(u8 *);
     void fn_8039AFEC(u8 *, s32);
     void fn_80382D68(s32, s32);
-    u8 *var_r28;
     u8 *var_r29;
+    u8 *var_r28;
     u32 *data;
     u32 x;
     f32 y;
+    SwPair tmp;
     SwPair *pair;
 
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -536,7 +537,8 @@ s32 fn_803882DC(void *arg0, void *arg1) {
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
             pair = (SwPair *) M2C_FIELD(data, void **, 8);
             if (pair != NULL) {
-                *pair = SwPair_Swap(*pair);
+                tmp = *pair;
+                *pair = SwPair_Swap(tmp);
             }
             M2C_FIELD(arg0, void **, 0) = var_r29;
             M2C_FIELD(arg0, void **, 4) = arg1;
@@ -5562,12 +5564,13 @@ extern s32 lbl_8056FC00,lbl_8056FC04;
 extern f32 lbl_8056FC08,lbl_80570BC4;
 u32 packed;
 u8 *base=(u8*)lbl_8056E020;
+u8 *state;
 s32 enabled=lbl_8056FC00;
-s32 *state=(s32*)lbl_8056E4A0;
-if(enabled) {
+state=lbl_8056E4A0;
+if(enabled != 0) {
 Color4b color;
 s32 *view=lbl_8056E500;
-if(state[2]) {
+if(M2C_FIELD(state,s32*,8)) {
 packed=M2C_FIELD(base,u32*,0xA4);
 color.r=packed;
 color.g=packed>>8;
@@ -5694,7 +5697,7 @@ void fn_8039D3AC(s32 arg0) {
     fn_8039B2D0(1);
 }
 
-void fn_8039DEFC(f32 farg0, f32 farg1) {
+void fn_8039DEFC(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     extern s32 lbl_8056E020[];
     s32 *p = lbl_8056E020;
 
@@ -6636,19 +6639,21 @@ void fn_8039FB14(s32 *out, void *q) {
     out[3] = 0;
 }
 
+#pragma global_optimizer off
 #pragma use_lmw_stmw off
 void fn_8039FD14(f32 *dst,s32 *angles) {
 M2C_UNK fn_8039E040(f32*,f32*,s32);
-f32 c[3],s[3];
-fn_8039E040(&s[2],&c[2],angles[0]>>1);
-fn_8039E040(&s[1],&c[1],angles[1]>>1);
-fn_8039E040(&s[0],&c[0],angles[2]>>1);
-dst[3]=c[0]*(c[2]*c[1])+s[0]*(s[2]*s[1]);
-dst[0]=s[0]*(-c[2]*s[1])+c[0]*(s[2]*c[1]);
-dst[1]=s[2]*(c[1]*s[0])+c[2]*(s[1]*c[0]);
-dst[2]=s[1]*(-c[0]*s[2])+c[1]*(s[0]*c[2]);
+f32 cx,cy,cz,sx,sy,sz;
+fn_8039E040(&sx,&cx,angles[0]>>1);
+fn_8039E040(&sy,&cy,angles[1]>>1);
+fn_8039E040(&sz,&cz,angles[2]>>1);
+dst[3]=cz*(cx*cy)+sz*(sx*sy);
+dst[0]=sz*(-cx*sy)+cz*(sx*cy);
+dst[1]=sx*(cy*sz)+cx*(sy*cz);
+dst[2]=sy*(-cz*sx)+cy*(sz*cx);
 }
 #pragma use_lmw_stmw reset
+#pragma global_optimizer reset
 
 #pragma dont_inline reset
 s32 fn_8039FE3C(void) {
