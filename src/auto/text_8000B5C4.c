@@ -134,6 +134,7 @@ struct Obj : ObjBase {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void destroy();
 };
 struct DelObj0 { virtual ~DelObj0(); };
+struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
 extern "C" M2C_UNK fn_80063E80(void *, s32);
 extern "C" u8 lbl_803E7960[];
 struct DelObjE0 {
@@ -2199,6 +2200,7 @@ s32 fn_8000F2F4(s32 arg0) {
 void fn_8000F39C(s32 arg0) {
 extern s32 lbl_8043B210[24];
 extern const f32 lbl_80570CA0, lbl_80570CA4, lbl_80570CA8;
+f32 zero, scale, ratio;
 u32 unk5C;
 u32 unk58;
 u32 unk54;
@@ -2220,11 +2222,12 @@ f32 unk8;
 u16 unk6;
 Unk8000F39C *dest;
 u16 unk4;
-s32 *base;
 u32 unk0;
-base=lbl_8043B210;
-dest=(Unk8000F39C*)base;
+dest=(Unk8000F39C*)lbl_8043B210;
 unk0=M2C_FIELD(arg0,u32*,0);
+ratio=lbl_80570CA0/(f32)unk0;
+scale=lbl_80570CA4;
+zero=lbl_80570CA8;
 unk4=M2C_FIELD(arg0,u16*,4);
 unk6=M2C_FIELD(arg0,u16*,6);
 unk8=M2C_FIELD(arg0,f32*,8);
@@ -2245,7 +2248,7 @@ unk50=M2C_FIELD(arg0,u32*,80);
 unk54=M2C_FIELD(arg0,u32*,84);
 unk58=M2C_FIELD(arg0,u32*,88);
 unk5C=M2C_FIELD(arg0,u32*,92);
-*base=unk0;
+M2C_FIELD(lbl_8043B210,u32*,0)=unk0;
 dest->unk4=unk4;
 dest->unk6=unk6;
 dest->unk8=unk8;
@@ -2266,10 +2269,10 @@ dest->unk50=unk50;
 dest->unk54=unk54;
 dest->unk58=unk58;
 dest->unk5C=unk5C;
-dest->unk40=lbl_80570CA0/(f32)unk0;
-dest->unk44=lbl_80570CA4;
-dest->unk48=lbl_80570CA8;
-dest->unk4C=lbl_80570CA8;
+dest->unk40=ratio;
+dest->unk44=scale;
+dest->unk48=zero;
+dest->unk4C=zero;
 }
 
 void fn_8000F4B0(s32 arg0) {
@@ -9091,6 +9094,8 @@ void fn_800293D0(void *arg0) {
  fn_8039E9C0(&((Obj800293D0*)arg0)->unk40,&((Obj800293D0*)arg0)->unk40,0x8000);
 }
 
+#pragma dont_inline off
+#pragma global_optimizer reset
 void fn_800295E8(void *arg0) {
     M2C_UNK fn_8035E844(s32, f32 *);
     M2C_UNK fn_803A11D0();
@@ -9120,8 +9125,6 @@ void fn_800295E8(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x34) = v14;
     }
 }
-
-#pragma global_optimizer reset
 s32 fn_80029930(void *arg0,void *arg1,void *arg2,void *arg3) {
 M2C_UNK fn_803A1018(); f32 fn_803A10FC(void *,void *);
 f32 fn_8039DF20(f32); M2C_UNK fn_8039E28C(); M2C_UNK fn_8039F828();
@@ -18011,24 +18014,30 @@ void fn_80054214(void *arg0, s32 arg1, f32 farg0) {
     f32 *end = (f32 *)((u8 *)arg0 + 0x14);
     f32 *cur = (f32 *)((u8 *)arg0 + 0x24);
     f32 *vel = (f32 *)((u8 *)arg0 + 0x34);
-    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
-        if (arg1 > M2C_FIELD(arg0, s32 *, 0x48)) {
-            cur[0] = end[0];
-            cur[1] = end[1];
-            cur[2] = end[2];
-            cur[3] = end[3];
-            M2C_FIELD(arg0, s32 *, 0) = 0;
-        } else if (M2C_FIELD(arg0, s32 *, 0x44) < arg1) {
-            if (arg1 <= M2C_FIELD(arg0, s32 *, 0x48)) {
-                M2C_FIELD(arg0, f32 *, 0x54) -= M2C_FIELD(arg0, f32 *, 0x58);
-                M2C_FIELD(arg0, f32 *, 0x58) = farg0;
-                t = ((f32)M2C_FIELD(arg0, s32 *, 0x50) - M2C_FIELD(arg0, f32 *, 0x54)) / (f32)M2C_FIELD(arg0, s32 *, 0x50);
-                for (i = 0; i < 4; i++) {
-                    vel[i] = (end[i] - start[i]) * t;
-                    cur[i] = start[i] + vel[i];
-                }
-            }
-        }
+    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
+        return;
+    }
+    if (arg1 > M2C_FIELD(arg0, s32 *, 0x48)) {
+        cur[0] = end[0];
+        cur[1] = end[1];
+        cur[2] = end[2];
+        cur[3] = end[3];
+        M2C_FIELD(arg0, s32 *, 0) = 0;
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x44) >= arg1) {
+        return;
+    }
+    if (arg1 > M2C_FIELD(arg0, s32 *, 0x48)) {
+        return;
+    }
+    M2C_FIELD(arg0, f32 *, 0x54) -= M2C_FIELD(arg0, f32 *, 0x58);
+    M2C_FIELD(arg0, f32 *, 0x58) = farg0;
+    t = (f32)M2C_FIELD(arg0, s32 *, 0x50) - M2C_FIELD(arg0, f32 *, 0x54);
+    t /= (f32)M2C_FIELD(arg0, s32 *, 0x50);
+    for (i = 0; i < 4; i++) {
+        vel[i] = (end[i] - start[i]) * t;
+        cur[i] = start[i] + vel[i];
     }
 }
 
