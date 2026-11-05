@@ -12535,7 +12535,7 @@ void fn_800459EC(void *arg0, f32 farg0) {
     flags = M2C_FIELD(arg0, u32 *, 0);
     if (flags & 1) {
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x18);
-        if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && lbl_80571384 != farg0) {
+        if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && lbl_80571384 != farg0) {
             fn_80045B3C(arg0);
         }
         M2C_FIELD(arg0, s32 *, 0x30) = M2C_FIELD(arg0, s32 *, 0x30) + fn_80381544(lbl_80571380 * (M2C_FIELD(arg0, f32 *, 0x40) * farg0));
