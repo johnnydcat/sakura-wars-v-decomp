@@ -1070,6 +1070,7 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
     void fn_8039EBFC();
     extern f32 lbl_805758F0;
+    s32 offset;
     f32 *out;
     u32 i, j;
     f32 *result;
@@ -1078,8 +1079,8 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
     result = (f32*)fn_80388CAC(arg0->count24 * 0x30);
     zero = lbl_805758F0;
     out = result;
-    for(i=0;i<arg0->count24;out+=12,i++) {
-        entry=(u8*)arg0->items+i*0x18;
+    for(i=0,offset=0;i<arg0->count24;offset+=0x18,out+=12,i++) {
+        entry=(u8*)arg0->items+offset;
         if(M2C_FIELD(entry,s32*,0x14)) {
             fn_8039EBF0((s32)out,0x30);
             for(j=0;j<M2C_FIELD(entry,u32*,0x14);j++) {
@@ -11618,12 +11619,13 @@ void fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
 void fn_803A7E60(void *arg0, u32 *arg1) {
  u32 v3, v2, v1;
- u32 *swap2=&v2;
+ u32 *swap2;
  s32 again;
  u32 index=0;
  s32 done=0;
  u32 size1=M2C_FIELD(arg0,u32*,0x1D0);
  u32 size2=M2C_FIELD(arg0,u32*,0x1D4);
+ swap2=&v2;
  do {
   u32 *p=arg1+index;
   u32 cmd=0x9000;
