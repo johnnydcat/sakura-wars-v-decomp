@@ -14136,8 +14136,11 @@ M2C_UNK fn_801BC0DC(void *arg0) {
     if (leader == NULL) return;
     kind = M2C_FIELD(leader, s32 *, 0x3F8);
     if (leader == arg0 && M2C_FIELD(arg0, s32 *, 0x3F8) == 3) {
-        if (M2C_FIELD(arg0, void **, 0x464) != NULL && fn_801B6A84(M2C_FIELD(arg0, void **, 0x464)) == 0) {
-            fn_801C123C(arg0);
+        p = M2C_FIELD(arg0, void **, 0x464);
+        if (p != NULL) {
+            if (fn_801B6A84(p) == 0) {
+                fn_801C123C(arg0);
+            }
         }
     } else if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 2 &&
                (M2C_FIELD(arg0, s32 *, 0x48) == 0 || M2C_FIELD(arg0, s32 *, 0x94) == 0x4E26 ||
@@ -14146,11 +14149,13 @@ M2C_UNK fn_801BC0DC(void *arg0) {
             return;
         }
         if (M2C_FIELD(M2C_FIELD(lbl_8056FF88, void **, 0x98), s32 *, 0x64) == 0 &&
-            M2C_FIELD(leader, s32 *, 0x48) == 0 && fn_801C113C(leader) != fn_801C113C(arg0)) {
+            M2C_FIELD(leader, s32 *, 0x48) == 0 && fn_801C113C(arg0) != fn_801C113C(leader)) {
             fn_801C123C(arg0);
             return;
         }
-        if (kind == 5 || kind == 24) {
+        switch (kind) {
+        case 5:
+        case 24:
             fn_801C123C(arg0);
             return;
         }
@@ -16128,6 +16133,7 @@ if(first){first=0;fn_801C319C(arg0);}else break;
 }
 fn_8000ED4C((char*)lbl_803C4670+0x19E);
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
@@ -16813,9 +16819,10 @@ extern void *lbl_8056FFBC;
 extern s32 lbl_8056FF68;
 extern const f32 lbl_80573888,lbl_80573890;
 s32 total=0;
-void *weights,*actor,*p;
+void *weights,*p;
 s32 bonus;
 s16 stat;
+void *actor;
 f32 ratio,range,distance,term;
 if(!arg2) return 0;
 if(M2C_FIELD(arg1,s32*,0x48)==3) return 0;
@@ -16827,7 +16834,7 @@ total+=fn_80381544(M2C_FIELD(weights,f32*,0)*ratio);
 total+=fn_80381544(M2C_FIELD(weights,f32*,0)*(lbl_80573888-ratio));
 bonus=M2C_FIELD(arg1,s16*,0x88)+fn_8016951C(M2C_FIELD(lbl_8056FFBC,s32*,0x50),M2C_FIELD(arg1,s32*,0x94));
 stat=M2C_FIELD(arg1,s16*,0x82);
-total+=fn_80381544(M2C_FIELD(weights,f32*,0xC)*fn_80381560(fn_801C0BD0(arg1)+(stat+bonus)));
+total+=fn_80381544(M2C_FIELD(weights,f32*,0xC)*fn_80381560((stat+bonus)+fn_801C0BD0(arg1)));
 actor=M2C_FIELD(arg0,void**,0x4C);
 term=M2C_FIELD(actor,f32*,0x3D0)*fn_80381560(M2C_FIELD(actor,s16*,0x7A));
 range=term+M2C_FIELD(actor,f32*,0x3A4);
