@@ -5402,7 +5402,7 @@ void fn_80241F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80242124(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
-    M2C_UNK fn_8024217C(void *, s32, s32);
+    void fn_8024217C(void *, s32, s32);
 
     fn_80244C90();
     fn_8024217C(arg0, arg1, arg2);
@@ -6236,7 +6236,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     state = &lbl_80460E38;
     if (state->callbacks[0].fn != NULL) {
-        state->callbacks[0].fn(M2C_FIELD(&state->callbacks[0], s32 *, 4));
+        HookCallback_Invoke(&state->callbacks[0]);
         if (state->depth == 0) {
             state->state = 1;
         }
@@ -6251,7 +6251,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(M2C_FIELD(&state->callbacks[1], s32 *, 4));
+        HookCallback_Invoke(&state->callbacks[1]);
     }
 }
 #pragma use_lmw_stmw reset
