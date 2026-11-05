@@ -29,6 +29,10 @@ struct HBMScale2 {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
+struct ResAccessor {
+    virtual void s0();
+    virtual void *GetResource(u32 type, const char *name, u32 *size);
+};
 struct VNode80325 {
     virtual void s0();
     virtual void s1();
@@ -954,7 +958,7 @@ extern "C" void fn_80318E70(VNode *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80318E90(VNode *arg0, void *arg1) {
+extern "C" void fn_80318E90(VNodeList *arg0, void *arg1) {
 void *fn_803312E0(void *,void *);
 void fn_80331270(void *,void *);
 M2C_UNK fn_803427E0(s32,s32);
@@ -964,13 +968,13 @@ u8 *it=M2C_FIELD(arg1,u8**,4);
 u8 *end=(u8*)arg1+4;
 void *p;
 while(it!=end) {
-p=fn_803312E0((u8*)arg0+0x18,NULL);
+p=fn_803312E0(&arg0->list18,NULL);
 while(p!=NULL) {
 if(M2C_FIELD(p,void**,0)==it-4)break;
-p=fn_803312E0((u8*)arg0+0x18,p);
+p=fn_803312E0(&arg0->list18,p);
 }
 arg0->v07(M2C_FIELD(p,void**,4));
-fn_80331270((u8*)arg0+0x18,p);
+fn_80331270(&arg0->list18,p);
 lbl_804E71A8[0]--;
 if(M2C_FIELD(arg0,s32*,0x14)!=0) {
 fn_803427E0(M2C_FIELD(arg0,s32*,0x14),M2C_FIELD(p,s32*,4));
@@ -2087,6 +2091,38 @@ void fn_8031CB20(void *arg0) {
             }
         }
     }
+}
+
+void fn_8031D250(void *arg0) {
+s16 fn_8035BE50(void); s16 fn_8035BE60(void); s16 fn_8035BE70(void);
+void fn_8035B380(void*,void*);
+void fn_802D43E0(void*);
+void fn_8035B230(s32,void*);
+void fn_8035BEA0(u16); void fn_8035BEB0(s32); void fn_8035BEC0(s32);
+u8 fn_80358E70(void);
+void (*cb)(s32,s32);
+cb=M2C_FIELD(M2C_FIELD(arg0,void**,4),void(**)(s32,s32),0x14);
+if(cb) cb(0,0);
+M2C_FIELD(arg0,s16*,0x624)=fn_8035BE50();
+M2C_FIELD(arg0,s16*,0x626)=fn_8035BE60();
+M2C_FIELD(arg0,s16*,0x628)=fn_8035BE70();
+fn_802D52F0((s32*)((u8*)arg0+0x62c),(s32*)((u8*)arg0+0x630));
+fn_8035B380((u8*)arg0+0x794,(u8*)arg0+0x798);
+fn_802D52E0((s32)fn_8031B6F0,(s32)fn_8031B700);
+M2C_FIELD(arg0,f32*,0x78c)=lbl_803D80A8[0x2e0/4];
+M2C_FIELD(arg0,f32*,0x784)=lbl_803D80A8[0x318/4];
+M2C_FIELD(arg0,f32*,0x77c)=lbl_803D80A8[0x31c/4];
+M2C_FIELD(arg0,f32*,0x788)=lbl_803D80A8[0x2e0/4];
+M2C_FIELD(arg0,f32*,0x790)=lbl_803D80A8[0x2e0/4];
+M2C_FIELD(arg0,f32*,0x780)=lbl_803D80A8[0x2e4/4];
+fn_802D43E0((u8*)arg0+0x634);
+fn_8035B230((s32)fn_802D4480,(u8*)arg0+0x634);
+fn_8035BEA0(0x8000);
+fn_8035BEB0(0); fn_8035BEC0(0);
+cb=M2C_FIELD(M2C_FIELD(arg0,void**,4),void(**)(s32,s32),0x14);
+if(cb) cb(1,0);
+((void(*)(u8))fn_8031B6E0)(fn_80358E70());
+M2C_FIELD(arg0,u8*,0x97)=1;
 }
 
 #pragma push
