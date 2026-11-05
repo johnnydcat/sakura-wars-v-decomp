@@ -1,6 +1,27 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 
+static inline s32 EXIAttachInternal(s32 chan, s32 callback) {
+    extern u8 Ecb_804E6320[];
+    s32 __EXIProbe(s32);
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK __OSUnmaskInterrupts(s32);
+    u8 *exi = Ecb_804E6320 + (chan << 6);
+    s32 enabled = OSDisableInterrupts();
+    if ((M2C_FIELD(exi, u32 *, 0xC) & 8) || !__EXIProbe(chan)) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    ((volatile u32 (*)[5])0xCD006800)[chan][0] =
+        (((volatile u32 (*)[5])0xCD006800)[chan][0] & 0x7F5) | 2;
+    M2C_FIELD(exi, s32 *, 8) = callback;
+    __OSUnmaskInterrupts(0x100000U >> (chan * 3));
+    M2C_FIELD(exi, u32 *, 0xC) |= 8;
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 extern volatile s32 lbl_805704B8;
 
 #pragma cplusplus on
@@ -4805,13 +4826,13 @@ void fn_80316630(s32 arg0) {
     M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
 }
 
-void fn_80316890(s32 arg0,s32 arg1,u16 *arg2){
+void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
 extern void *__GXData;
 u32 reg;
 if(arg0){
 u32 i;
 for(i=0;i<5;i++){
-u32 reg=0;
+reg=0;
 reg=__rlwimi(reg,arg2[i*2],0,20,31);
 reg=__rlwimi(reg,arg2[i*2+1],12,8,19);
 reg=__rlwimi(reg,0xe9+i,24,0,7);
