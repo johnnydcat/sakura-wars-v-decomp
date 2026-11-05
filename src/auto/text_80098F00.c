@@ -1007,7 +1007,7 @@ void fn_8009AB04(void *arg0) {
 
 }
 
-void fn_8009AB08(void) {
+void fn_8009AB08(void *arg0) {
 
 }
 
