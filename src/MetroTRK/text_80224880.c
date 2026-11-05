@@ -740,14 +740,18 @@ s32 fn_8022502C(s32 *arg0, s32 arg1, s32 arg2) {
     u8 value;
     u32 count;
 
-    addr = (u32) arg0;
     value = arg1;
+    addr = (u32) arg0;
     count = arg2;
     while (count != 0) {
-        u32 base = addr & ~3;
-        u32 offset = addr - base;
-        u32 mask = 0xFF << ((3 - offset) * 8);
-        u32 val = (u32) value << ((3 - offset) * 8);
+        u32 mask;
+        u32 base;
+        u32 offset;
+        u32 val;
+        base = addr & ~3;
+        offset = addr - base;
+        mask = 0xFF << ((3 - offset) * 8);
+        val = (u32) value << ((3 - offset) * 8);
         *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
         addr++;
         count--;
@@ -1234,6 +1238,68 @@ s32 fn_80225DF8(u8 *arg0) {
     } while (*++p != 0);
     return len;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80225E14(s32 arg0,u8 *arg1,u32 *arg2,s32 *arg3,s32 arg4,s32 arg5) {
+s32 fn_8022502C(s32*,s32,s32);
+s32 fn_80226818(s32*,s32*);
+s32 fn_80226C50(s32,s32*,s32);
+s32 fn_80226008(s32,s32*);
+s32 fn_80226928(void*,u32);
+s32 fn_80226E84(void*,u8*,s32);
+s32 fn_80226794(void*);
+void fn_802268D8(s32);
+s32 header[16];
+s32 reply,id,buffer;
+s32 error;
+TRKMessageBuffer *msg;
+u32 chunk;
+u8 status;
+u32 actual;
+u8 command;
+u32 offset;
+s32 done;
+if(arg1==NULL || *arg2==0) return 2;
+done=0;
+*arg3=0;
+offset=0;
+error=0;
+while(!done && offset<*arg2 && error==0 && *arg3==0) {
+fn_8022502C(header,0,0x40);
+chunk=0x800;
+if(*arg2-offset<=0x800) chunk=*arg2-offset;
+command=0xD0;
+if(arg5) command=0xD1;
+M2C_FIELD(header,u8*,4)=command;
+header[0]=arg5?0x40:chunk+0x40;
+header[2]=arg0;
+M2C_FIELD(header,u16*,0xC)=chunk;
+fn_80226818(&id,&buffer);
+error=fn_80226C50(buffer,header,0x40);
+if(!arg5 && !error) error=fn_80226C50(buffer,(s32*)(arg1+offset),chunk);
+if(!error) {
+if(arg4) {
+error=fn_80226008(buffer,&reply);
+if(!error) msg=TRKGetBuffer(reply);
+actual=M2C_FIELD(msg,u16*,0x20);
+status=(u8)M2C_FIELD(msg,u32*,0x1C);
+if(arg5 && !error && actual<=chunk) {
+fn_80226928(msg,0x40);
+error=fn_80226E84(msg,arg1+offset,actual);
+if(error==0x302) error=0;
+}
+if(actual!=chunk) { chunk=actual; done=1; }
+*arg3=status;
+fn_802268D8(reply);
+} else error=fn_80226794((void*)buffer);
+}
+fn_802268D8(id);
+offset+=chunk;
+}
+*arg2=offset;
+return error;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 s32 fn_80226008(s32 arg0,s32 *arg1) {
@@ -2437,6 +2503,49 @@ void fn_8022963C(f64 *arg0) {
 
     __mtfsf(255, f);
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
+    s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
+    extern const u32 lbl_803CA740[10];
+    extern const u32 lbl_803CA6F0[10];
+    struct Instrs {
+        u32 data[10];
+    };
+    s32 result = 0;
+    struct Instrs instr = *(const struct Instrs *) lbl_803CA740;
+    struct Instrs instr2;
+
+    if (fpr < 32) {
+        instr.data[0] = isRead ? (fpr << 21) | 0xD8030000 : (fpr << 21) | 0xC8030000;
+        result = ((s32 (*)(u64 *, u32 *, s32)) fn_80229828)(data, instr.data, isRead);
+    } else if (fpr == 32) {
+        if (isRead) {
+            fn_80229618((f64 *) data);
+        } else {
+            fn_8022963C((f64 *) data);
+        }
+        *data &= 0xFFFFFFFF;
+    } else if (fpr == 33) {
+        if (!isRead) {
+            ((u32 *) data)[0] = ((u32 *) data)[1];
+        }
+        instr2 = *(const struct Instrs *) lbl_803CA6F0;
+        if (isRead) {
+            instr2.data[0] = 0x7C9EFAA6;
+            instr2.data[1] = 0x90830000;
+        } else {
+            instr2.data[0] = 0x80830000;
+            instr2.data[1] = 0x7C9EFBA6;
+        }
+        result = ((s32 (*)(u64 *, u32 *, s32)) fn_80229828)(data, instr2.data, isRead);
+        if (isRead) {
+            *data = (*data >> 32) & 0xFFFFFFFF;
+        }
+    }
+    return result;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
     M2C_UNK fn_80224D90(void *, M2C_UNK);
