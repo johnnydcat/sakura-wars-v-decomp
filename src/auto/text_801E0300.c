@@ -6,12 +6,14 @@ typedef struct InitRecord { u32 id, ptr; InitTriple callback; } InitRecord;
 typedef struct InitData { u8 tags[0x200]; InitRecord records[4]; u8 pad[0xA0]; InitTriple callbacks[3]; } InitData;
 extern u8 lbl_804084A8[];
 extern InitTriple lbl_803C9750;
+static inline u32 SwapInitTag(u32 tag) { return __lwbrx(&tag,0); }
 
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
 void fn_801E0300(void) {
 u8 *base=lbl_804084A8;
 u8 *table;
+InitTriple *src0,*src1,*src2;
 u32 a,b,c,d,e,f,g,h,i,j,k;
 u32 value;
 a=0x574c4741;
@@ -48,9 +50,12 @@ k=0x574c4b41;
 value=__lwbrx(&k,0);
 M2C_FIELD(base,u32 *,352)=value;
 table=base+0x200;
-M2C_FIELD(table,InitTriple *,8)=M2C_FIELD(base,InitTriple *,752);
-M2C_FIELD(table,InitTriple *,28)=M2C_FIELD(base,InitTriple *,764);
-M2C_FIELD(table,InitTriple *,48)=M2C_FIELD(base,InitTriple *,776);
+src0=(InitTriple *)(base+0x2F0);
+src1=(InitTriple *)(base+0x2FC);
+src2=(InitTriple *)(base+0x308);
+M2C_FIELD(table,InitTriple *,8)=*src0;
+M2C_FIELD(table,InitTriple *,28)=*src1;
+M2C_FIELD(table,InitTriple *,48)=*src2;
 M2C_FIELD(table,InitTriple *,0x44)=lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
