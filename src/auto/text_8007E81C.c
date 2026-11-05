@@ -111,6 +111,39 @@ loop_9:
     M2C_FIELD(arg0, f32 *, 0x98) = farg1;
 }
 
+s32 fn_8007EA30(void *arg0) {
+    s32 fn_8000FD50(void *, s32, s32, s32);
+    void *fn_8000D760(u32);
+    void *fn_80370B34(void *, s32, s32, u32, s32, s32, s32);
+    void fn_80370ED0(void *, s32);
+    void fn_8007EB34(void *);
+    void *p;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x80) {
+        return 1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xA8) != 0) {
+        return 0;
+    }
+    if (fn_8000FD50((u8 *)arg0 + 0xAC, 1, 1, 0) == 0) {
+        return 0;
+    }
+    fn_8007EB34(arg0);
+    p = fn_8000D760(0x40);
+    if (p != NULL) {
+        p = fn_80370B34(p, M2C_FIELD(arg0, s32 *, 0x9C), M2C_FIELD(arg0, s32 *, 0xA0), 0xF3000002, 0, 0, 1);
+    }
+    M2C_FIELD(arg0, void **, 0xC4) = p;
+    fn_80370ED0(p, 0);
+    p = fn_8000D760(0x40);
+    if (p != NULL) {
+        p = fn_80370B34(p, M2C_FIELD(arg0, s32 *, 0x9C), M2C_FIELD(arg0, s32 *, 0xA0), 0xF3000011, 0, 0, 0);
+    }
+    M2C_FIELD(arg0, void **, 0xC8) = p;
+    M2C_FIELD(arg0, u32 *, 4) |= 0x80;
+    return 1;
+}
+
 void fn_8007EB34(void *arg0) {
     void fn_8036ECA4(s32, f32, f32);
     void fn_8036ECC4(s32, f32, f32);
