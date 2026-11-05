@@ -21,7 +21,7 @@ typedef struct Fade80294480 {
  f32 start, end; s32 max, cur;
  Fade80294480() : start(lbl_80574FB0), end(lbl_80574FB0), max(0), cur(0) {}
 } Fade80294480;
-struct FadePair93760 { Fade80294480 values[2]; };
+struct FadePair93760 { Fade80294480 values[2]; FadePair93760() {} };
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void *operator new[](unsigned long, void *p) { return p; }
 #pragma cplusplus reset
