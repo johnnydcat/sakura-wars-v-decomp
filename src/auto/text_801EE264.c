@@ -1867,6 +1867,7 @@ void fn_801F56C8(void *arg0) {
 }
 
 void fn_801F5FDC(void *arg0) {
+#pragma global_optimizer reset
     extern void *lbl_8043B948[4];
     extern const f32 lbl_80574488;
     extern const f32 lbl_8057448C;
