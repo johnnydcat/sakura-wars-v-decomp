@@ -1,13 +1,6 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 extern s8 lbl_80570188;
-static inline u8 ReadU8(u8 **pp) {
-    return *(*pp)++;
-}
-static inline u16 ReadU16(u8 **pp) {
-    u8 hi = ReadU8(pp);
-    return (hi << 8) | ReadU8(pp);
-}
 typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
 extern s32 lbl_8048BF24[3];
 extern u8 lbl_8048BF18[12];
@@ -873,8 +866,9 @@ fn_80351AB0(fn_802A7B20()+0x354);
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
+RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-RangeNode *node=(RangeNode*)GetRangeList()->next;
+node=(RangeNode*)GetRangeList()->next;
 while(node!=(RangeNode*)&GetRangeList()->next) {
 RangeNode *cur=node;
 node=(RangeNode*)node->next;
