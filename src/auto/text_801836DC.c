@@ -4707,7 +4707,7 @@ if(!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32 *,4)=-1;
 
 void fn_8019DFC4(s32 arg0) {
     M2C_UNK fn_8019DBA8(s32);
-    M2C_UNK fn_8019DEB4();
+    
     fn_8019DEB4();
     fn_8019DBA8(arg0);
 }
