@@ -472,7 +472,7 @@ void fn_802A26B0(void *arg0) {
 }
 
 void fn_802A26C0(void *arg0) {
-    M2C_UNK fn_802A3460(s32);
+    s32 fn_802A3460();
     fn_802A3460(M2C_FIELD(arg0, s32 *, 4));
 }
 
@@ -577,7 +577,7 @@ table=fn_802AFB70(h->unk0,h->unk4,h);
 if(table==NULL) e=NULL;
 else if(arg1>=table->count) e=NULL;
 else if(M2C_FIELD(arg0,u16*,6)>=0x101) e=fn_802AFB70(table->refs[arg1].type,table->refs[arg1].offset,arg0->header);
-else e=(const u8*)arg0->header+table->refs[arg1].offset;
+else e=table->refs[arg1].offset+(const u8*)arg0->header;
 if(e==NULL) return 0;
 arg2[0]=M2C_FIELD(e,s32*,4);
 arg2[1]=M2C_FIELD(e,s32*,8);
