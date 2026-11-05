@@ -352,7 +352,7 @@ void *iosAllocAligned(s32,u32,u32);
 s32 iosFree(s32,void*);
 M2C_UNK memset(void*,s32,s32);
 s32 fn_8033C050(s32,void*,void*);
-void fn_802B8F00(void);
+s32 fn_802B8F00(s32, void *);
 extern char lbl_804160B8[];
 extern s32 lbl_8056F5E8;
 char *base=lbl_804160B8;
@@ -415,6 +415,78 @@ void fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 
     DCFlushRange(arg6, arg5);
     fn_802B9BA0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, 1);
+}
+
+s32 fn_802BA1E0(s32 arg0,s32 arg1) {
+    extern u16 lbl_804A65E8[];
+    extern volatile u32 lbl_80570280;
+    extern volatile u32 lbl_80570270;
+    extern volatile u32 lbl_80570288;
+    extern volatile u32 lbl_80570278;
+    extern volatile u32 lbl_805702E8;
+    extern volatile u32 lbl_805702E4;
+    extern volatile u32 lbl_805702AC;
+    extern u64 fn_80215E54(u64, int);
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    u16* base = lbl_804A65E8;
+    M2C_UNK level;
+    u16* src;
+    u16* dst;
+    u32 mask;
+    u64 x;
+    u32 hi;
+    u32 lo;
+    int n;
+
+
+extern s32 lbl_8056F5FC;
+extern u32 lbl_80570298;
+extern volatile u32 lbl_805702EC;
+void fn_802BE6C0(void);
+void fn_802BE5A0(void);
+if(arg0==0) {
+switch(arg1) {
+case 1: case 2: case 3:
+if(lbl_8056F5FC) {
+fn_802BE6C0();
+    level = OSDisableInterrupts();
+    src = base + 0x3C;
+    dst = base;
+    lbl_80570280 |= lbl_80570270;
+    mask = 0xFFFFFFFF;
+    lbl_80570270 = 0;
+    *(volatile u64*)&lbl_80570288 |= *(volatile u64*)&lbl_80570278;
+    while (*(volatile u64*)&lbl_80570278 != 0) {
+        x = *(volatile u64*)&lbl_80570278;
+        hi = __cntlzw((u32)(x >> 32));
+        lo = (u32)x & mask;
+        if (hi < 32) {
+            n = hi;
+        } else {
+            n = __cntlzw(lo) + 32;
+        }
+        dst[n] = src[n];
+        *(volatile u64*)&lbl_80570278 &= ~fn_80215E54(1, 63 - n);
+    }
+    lbl_805702E8 = 1;
+    lbl_805702E4 = 1;
+    lbl_805702AC = *(u32*)((u8*)(base + 0x78) + 0x30);
+    OSRestoreInterrupts(level);
+
+lbl_80570298=lbl_805702EC;
+lbl_8056F5FC=0;
+return 0;
+}
+if(lbl_80570298==lbl_805702EC) return 0;
+return 1;
+case 0: case 4: case 5: case 6:
+fn_802BE5A0();
+return 1;
+}
+return arg0;
+}
+return 1;
 }
 
 s32 fn_802BAB90(s32 arg0) {
