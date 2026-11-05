@@ -1,5 +1,13 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern const f32 lbl_803D838C;
+#pragma cplusplus on
+struct HBMScale2 {
+    f32 x, y;
+    HBMScale2() {}
+    HBMScale2(f32 a, f32 b) : x(a), y(b) {}
+};
+#pragma cplusplus reset
 #pragma cplusplus on
 struct VNode80325 {
     virtual void s0();
@@ -1040,6 +1048,33 @@ void fn_80319680(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = arg1;
 }
 
+void fn_80319690(s32 arg0,s32 arg1) {
+ M2C_UNK fn_802C2F60(s32,s32);
+ M2C_UNK fn_802C3C90(s32,s32,s32);
+ void fn_803197A0(s32,s32);
+ extern void *lbl_804E7338[];
+ void (*callback)(s32,s32);
+ s32 channel=arg0;
+ s32 status=arg1;
+ switch(status) {
+ case 0:
+ if(M2C_FIELD(lbl_804E7338[channel],s8*,0x40)==0) {
+ fn_802C2F60(channel,(s32)fn_803197A0);
+ M2C_FIELD(lbl_804E7338[channel],s8*,0x40)=1;
+ }
+ fn_802C3C90(channel,0,0);
+ break;
+ case -1:
+ fn_802C2F60(channel,M2C_FIELD(lbl_804E7338[channel],s32*,0x28));
+ M2C_FIELD(lbl_804E7338[channel],s8*,0x40)=0;
+ M2C_FIELD(lbl_804E7338[channel],s8*,0x42)=0;
+ M2C_FIELD(lbl_804E7338[channel],s8*,0x43)=0;
+ break;
+ }
+ callback=M2C_FIELD(lbl_804E7338[channel],void(**)(s32,s32),0x24);
+ if(callback && callback!=fn_80319690) callback(channel,status);
+}
+
 void fn_803197A0(s32 arg0,s32 arg1) {
  extern void *lbl_804E7338[];
  extern u8 lbl_804E7278[];
@@ -1582,6 +1617,42 @@ M2C_UNK fn_8031B350() {
 void fn_8031B3E0(void) {
 
 }
+
+void fn_8031B5C0(f32 vol) {
+    f64 fn_80224588(f64);
+    void fn_8033B540(void *, s32);
+    extern const f32 lbl_803D8070[];
+    extern void *lbl_804E7350[];
+    s32 db;
+    s32 i;
+    s32 off;
+
+    if (lbl_804E7350[0] == NULL) {
+        return;
+    }
+    if (vol <= lbl_803D8070[10]) {
+        db = -904;
+    } else {
+        db = lbl_803D8070[11] * (lbl_803D8070[12] * (f32)fn_80224588(vol));
+    }
+    if (db > 60) {
+        db = 60;
+    }
+    if (db < -904) {
+        db = -904;
+    }
+    for (i = 0, off = 0; i < 4; i++, off += 0x2E2C) {
+        if (*((u8 *)lbl_804E7350[0] + off + 0x2E1C) != 0) {
+            fn_8033B540((u8 *)lbl_804E7350[0] + off, db);
+        }
+    }
+    for (i = 0, off = 0; i < 3; i++, off += 0x2E2C) {
+        if (*((u8 *)lbl_804E7350[0] + 0xB8B0 + off + 0x2E1C) != 0) {
+            fn_8033B540((u8 *)lbl_804E7350[0] + 0xB8B0 + off, db);
+        }
+    }
+}
+
 #pragma pop
 
 void fn_8031B6E0(void) {
@@ -1601,6 +1672,43 @@ void fn_8031B700(s32 arg0) {
     extern u8 lbl_80422F5C[];
 
     fn_803427E0(*(s32 *) lbl_80422F5C, arg0);
+}
+
+void fn_8031B710(void *arg0) {
+void fn_8031C0A0(s32);
+s32 fn_8031C140(void);
+void fn_8031C150(void);
+s32 fn_80342050(s32,s32,s32);
+void fn_803427F0(void*,s32,s32);
+extern u8 lbl_804E7358[];
+extern u8 lbl_80422F5C[];
+extern s32 lbl_804E73B8[];
+s32 mode;
+s32 ptr;
+if(M2C_FIELD(arg0,s32*,0x3c)) mode=0;
+else {mode=2; if(M2C_FIELD(arg0,s32*,0x10)) mode=1;}
+if(mode==1) {
+fn_803427F0(lbl_804E7358,fn_80342050(M2C_FIELD(arg0,s32*,0x10),M2C_FIELD(arg0,s32*,0x2c),0),0x20);
+*(void**)lbl_80422F5C=lbl_804E7358;
+}
+ptr=M2C_FIELD(arg0,s32*,0x3c);
+if(ptr) mode=0;
+else {mode=2; if(M2C_FIELD(arg0,s32*,0x10)) mode=1;}
+switch(mode) {
+case 0:
+lbl_804E73B8[0]=ptr;
+*(s32*)lbl_80422F5C=M2C_FIELD(arg0,s32*,0x3c);
+break;
+case 1:
+lbl_804E73B8[0]=*(s32*)lbl_80422F5C;
+break;
+case 2:
+*(s32*)lbl_80422F5C=lbl_804E73B8[0];
+break;
+}
+fn_8031C0A0((s32)arg0);
+fn_8031C140();
+fn_8031C150();
 }
 
 void fn_8031B830(void) {
@@ -1750,6 +1858,8 @@ void fn_8031BAB0(void) {
     fn_80316340(0, 0, 0);
 }
 
+#pragma push
+#pragma opt_strength_reduction off
 void *fn_8031BC70(void *arg0, s32 arg1) {
     void fn_80325FB0(void *);
     M2C_UNK OSCreateAlarm(void *);
@@ -1785,14 +1895,14 @@ void *fn_8031BC70(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 0x90) = 0;
     M2C_FIELD(arg0, u8 *, 0x97) = 0;
     for (i = 0, offset = 0; i < 4; i++, offset += 0x30) {
-        OSCreateAlarm((void *)((u32)arg0 + offset + 0x468));
-        OSCreateAlarm((void *)((u32)arg0 + offset + 0x528));
+        OSCreateAlarm((u8 *)arg0 + offset + 0x468);
+        OSCreateAlarm((u8 *)arg0 + offset + 0x528);
     }
     OSCreateAlarm((u8 *)arg0 + 0x5E8);
     fn_80351990(lbl_804E7370);
     return arg0;
 }
-
+#pragma pop
 void *fn_8031C030(void *arg0, s32 arg1) {
     M2C_UNK fn_803310D0(void *, s32);
     M2C_UNK fn_8032B820(void *, s32);
