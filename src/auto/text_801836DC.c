@@ -10024,6 +10024,39 @@ void fn_801BC3E8(void) {
 
 }
 
+void fn_801BC3EC(void *arg0) {
+M2C_UNK fn_800A6B68(void *,s32,s32);
+M2C_UNK fn_8037D0E8(void *,M2C_UNK);
+M2C_UNK fn_801BF154(u8 *);
+extern void *lbl_8056FFBC;
+extern f32 lbl_80573798;
+Variant v;
+void *obj;
+s32 result;
+s32 count;
+if(M2C_FIELD(lbl_8056FFBC,void **,0x68)==arg0) {
+fn_800A6B68(&v,1,5);
+if(v.type==0) result=v.value.i;
+else if(v.type==1) result=(s32)v.value.f;
+else result=0;
+if(&v.obj!=NULL) {
+obj=v.obj;
+if(obj) {
+count=M2C_FIELD(obj,s32 *,8)-1;
+M2C_FIELD(obj,s32 *,8)=count;
+if(!count) fn_8037D0E8(obj,0);
+}
+}
+if(result!=1 && !(M2C_FIELD(arg0,u32 *,0xAC)&0x10)) {
+M2C_FIELD(arg0,u32 *,0xA4)&=0xFFFFFF00;
+M2C_FIELD(arg0,s32 *,0x9C)++;
+}
+fn_801BF154((u8 *)arg0);
+return;
+}
+if(M2C_FIELD(arg0,s32 *,0x3F8)!=2) fn_801A5B18(arg0,2,0,0,1,lbl_80573798);
+}
+
 #pragma cplusplus off
 void fn_801BCCA0(void *arg0) {
     s32 fn_801CC084(s32);
