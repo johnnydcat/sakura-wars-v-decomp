@@ -1,5 +1,6 @@
 /* Functions from 0x8008F6C4 to 0x800924D8, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 
 s32 fn_8008F6C4(const void *arg0) {
     typedef struct Entry {
