@@ -2146,10 +2146,7 @@ src=(s32)arg2+index*0x30;
 fn_8039E270(dst,arg4);
 if(mask&0x8000) fn_8039E2BC(dst,src);
 if(mask&0x4000) {
-q[0]=M2C_FIELD(src,f32*,0x10);
-q[1]=M2C_FIELD(src,f32*,0x14);
-q[2]=M2C_FIELD(src,f32*,0x18);
-q[3]=M2C_FIELD(src,f32*,0x1C);
+Quat_Set(q,M2C_FIELD(src,f32*,0x10),M2C_FIELD(src,f32*,0x14),M2C_FIELD(src,f32*,0x18),M2C_FIELD(src,f32*,0x1C));
 fn_8039F7B4(q,q);
 fn_8039F828(m,q);
 fn_8039E2A8(dst,dst,(s32)m);
@@ -4798,6 +4795,36 @@ f32 fn_8039AE58(s32 arg0) {
 
 f32 fn_8039AE80(u32 arg0) {
     return (f32) arg0;
+}
+
+void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
+    u32 *words=(u32 *)arg0;
+    u32 base=(u64)(u32)arg0+offset;
+    s32 index=0;
+    while(size>0 && p) {
+        u32 b=*p++;
+        u32 type=b&0xC0;
+        u32 value=b&0x3F;
+        size--;
+        if(type==0x40) {
+            index+=value;
+            if(swap) { u32 v=words[index]; words[index]=((v>>8)&0xFF00)|(v>>24)|(((v<<8)&0xFF0000)|(v<<24)); }
+            if(words[index]) words[index]+=base;
+        } else if(type==0x80) {
+            value=(value<<8)|*p++;
+            size--;
+            index+=value;
+            if(swap) { u32 v=words[index]; words[index]=((v>>8)&0xFF00)|(v>>24)|(((v<<8)&0xFF0000)|(v<<24)); }
+            if(words[index]) words[index]+=base;
+        } else if(type==0xC0) {
+            value=(value<<24)|(p[0]<<16)|(p[1]<<8)|p[2];
+            p+=3;
+            size-=3;
+            index+=value;
+            if(swap) { u32 v=words[index]; words[index]=((v>>8)&0xFF00)|(v>>24)|(((v<<8)&0xFF0000)|(v<<24)); }
+            if(words[index]) words[index]+=base;
+        }
+    }
 }
 
 void fn_8039AFEC(u8 *arg0, s32 arg1) {
@@ -9331,7 +9358,7 @@ M2C_UNK fn_803A6734(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0,f32 *,8)=*(f32 *)&t[2];
         fn_803A5810(arg0+0x10);
         fn_803A5454(arg0,&t[4],fn_803A5324(t[4]),fn_803A57A4);
-        M2C_FIELD(arg0,u32 *,0x38)=((t[9]&255)<<8 | (t[8]&255)) | ((t[10]&255)<<16 | t[11]<<24);
+        M2C_FIELD(arg0,u32 *,0x38)=((t[8]&255) | (t[9]&255)<<8) | (t[11]<<24 | (t[10]&255)<<16);
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0,f32 *,0x3C)=fn_803A58AC(t[12],0);
