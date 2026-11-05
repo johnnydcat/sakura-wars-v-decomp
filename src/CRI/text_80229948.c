@@ -7,6 +7,7 @@ static inline void CriAdvance41FF0(void *obj, void *out, s32 count) {
  M2C_FIELD(obj,s32*,0xC)=remaining-M2C_FIELD(out,s32*,4);
 }
 extern u8 lbl_803D2230[];
+extern const f32 lbl_803CC6E0[4];
 void fn_80287340(void *, void *, void *);
 static inline void CriInit775AC(void *sub, void *obj, s32 value) {
  if(M2C_FIELD(obj,s32*,0x2670)==0) {
@@ -8640,10 +8641,10 @@ void fn_8024935C(void) {
 
     p = (s32 *)lbl_80462198;
     thread = p + 4;
-    fn_80353A10((u8 *)p + 0x78, fn_80249158, 0, (u8 *)p + 0x9F8 + 0x1000, 0x1000, thread[1], 1);
-    fn_80353A10((u8 *)p + 0x19F8, fn_80249188, 0, (u8 *)p + 0x1D10 + 0x2000, 0x2000, thread[3], 1);
-    fn_80353A10((u8 *)p + 0x3D10, fn_80249230, 0, (u8 *)p + 0x4028 + 0x2000, 0x2000, thread[4], 1);
-    fn_80353A10((u8 *)p + 0x398, fn_80249288, 0, (u8 *)p + 0x6028 + 0x2000, 0x2000, thread[6], 1);
+    fn_80353A10(p + 0x1E, fn_80249158, 0, (u8 *)(p + 0x27E) + 0x1000, 0x1000, thread[1], 1);
+    fn_80353A10(p + 0x67E, fn_80249188, 0, (u8 *)(p + 0x744) + 0x2000, 0x2000, thread[3], 1);
+    fn_80353A10(p + 0xF44, fn_80249230, 0, (u8 *)(p + 0x100A) + 0x2000, 0x2000, thread[4], 1);
+    fn_80353A10(p + 0xE6, fn_80249288, 0, (u8 *)(p + 0x180A) + 0x2000, 0x2000, thread[6], 1);
     lbl_8046A1C0[0] = fn_80353450();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
@@ -11320,6 +11321,7 @@ void fn_802559B8(void *arg0) {
 s32 fn_80255EA0(void *arg0) {
     u8 *p;
     s32 *r;
+    s32 mask2;
     u8 *ctx;
     s32 mask;
     s32 i;
@@ -11342,18 +11344,18 @@ s32 fn_80255EA0(void *arg0) {
         p += 4;
         r++;
     }
-    mask = M2C_FIELD(arg0, s32 *, 0xCEC) << 2;
-    if (mask < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD0C), res[0]);
-    mask <<= 1;
-    if (mask < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD10), res[1]);
-    mask <<= 1;
-    if (mask < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD14), res[2]);
-    mask <<= 1;
-    if (mask < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD18), res[3]);
-    mask <<= 1;
-    if (mask < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD1C), res[4]);
-    mask <<= 1;
-    if (mask < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), res[5]);
+    mask2 = M2C_FIELD(arg0, s32 *, 0xCEC) << 2;
+    if (mask2 < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD0C), res[0]);
+    mask2 <<= 1;
+    if (mask2 < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD10), res[1]);
+    mask2 <<= 1;
+    if (mask2 < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD14), res[2]);
+    mask2 <<= 1;
+    if (mask2 < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD18), res[3]);
+    mask2 <<= 1;
+    if (mask2 < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD1C), res[4]);
+    mask2 <<= 1;
+    if (mask2 < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), res[5]);
     return 0;
 }
 #pragma use_lmw_stmw reset
@@ -12256,6 +12258,74 @@ void fn_8025BE20(void) {
     for (i = 0; i < 16; i++) {
         *p++ = 0xA01;
     }
+}
+
+void fn_8025BEC4(void){
+ extern u16 lbl_80472A40[];
+lbl_80472A40[0]=0x1f00;
+lbl_80472A40[1]=0x1106;
+lbl_80472A40[2]=0x1606;
+lbl_80472A40[3]=0x1a06;
+lbl_80472A40[4]=0x1e05;
+lbl_80472A40[5]=0x1e05;
+lbl_80472A40[6]=0x105;
+lbl_80472A40[7]=0x105;
+lbl_80472A40[8]=0x804;
+lbl_80472A40[9]=0x804;
+lbl_80472A40[10]=0x804;
+lbl_80472A40[11]=0x804;
+lbl_80472A40[12]=0xa04;
+lbl_80472A40[13]=0xa04;
+lbl_80472A40[14]=0xa04;
+lbl_80472A40[15]=0xa04;
+lbl_80472A40[16]=0x403;
+lbl_80472A40[17]=0x403;
+lbl_80472A40[18]=0x403;
+lbl_80472A40[19]=0x403;
+lbl_80472A40[20]=0x403;
+lbl_80472A40[21]=0x403;
+lbl_80472A40[22]=0x403;
+lbl_80472A40[23]=0x403;
+lbl_80472A40[24]=0x603;
+lbl_80472A40[25]=0x603;
+lbl_80472A40[26]=0x603;
+lbl_80472A40[27]=0x603;
+lbl_80472A40[28]=0x603;
+lbl_80472A40[29]=0x603;
+lbl_80472A40[30]=0x603;
+lbl_80472A40[31]=0x603;
+lbl_80472A40[32]=0xc02;
+lbl_80472A40[33]=0xc02;
+lbl_80472A40[34]=0xc02;
+lbl_80472A40[35]=0xc02;
+lbl_80472A40[36]=0xc02;
+lbl_80472A40[37]=0xc02;
+lbl_80472A40[38]=0xc02;
+lbl_80472A40[39]=0xc02;
+lbl_80472A40[40]=0xc02;
+lbl_80472A40[41]=0xc02;
+lbl_80472A40[42]=0xc02;
+lbl_80472A40[43]=0xc02;
+lbl_80472A40[44]=0xc02;
+lbl_80472A40[45]=0xc02;
+lbl_80472A40[46]=0xc02;
+lbl_80472A40[47]=0xc02;
+lbl_80472A40[48]=0xe02;
+lbl_80472A40[49]=0xe02;
+lbl_80472A40[50]=0xe02;
+lbl_80472A40[51]=0xe02;
+lbl_80472A40[52]=0xe02;
+lbl_80472A40[53]=0xe02;
+lbl_80472A40[54]=0xe02;
+lbl_80472A40[55]=0xe02;
+lbl_80472A40[56]=0xe02;
+lbl_80472A40[57]=0xe02;
+lbl_80472A40[58]=0xe02;
+lbl_80472A40[59]=0xe02;
+lbl_80472A40[60]=0xe02;
+lbl_80472A40[61]=0xe02;
+lbl_80472A40[62]=0xe02;
+lbl_80472A40[63]=0xe02;
 }
 
 #pragma use_lmw_stmw on
