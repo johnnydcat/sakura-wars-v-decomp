@@ -951,7 +951,7 @@ void fn_8022FC94(void);
 void fn_8022FC10(void);
 void fn_8022FCBC(void);
 void fn_8022CC64(void) {
-Unk8022CC64 *p = &lbl_80450DF8;
+Unk8022CC64 *p = (Unk8022CC64 *)&lbl_80450DF8;
 fn_802371DC();
 if (p->unk0 != 0) { fn_802371E0(); return; }
 p->unk0=1;
