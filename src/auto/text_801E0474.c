@@ -3169,32 +3169,12 @@ extern "C" void fn_801EC150(void *arg0) {
     }
 }
 
-#pragma cplusplus off
+#pragma cplusplus on
 #pragma dont_inline on
-void fn_801EC22C(void *arg0) {
+extern "C" void fn_801EC22C(void *arg0) {
     extern const f32 lbl_80574228;
     extern const f32 lbl_8057422C;
     extern const f32 lbl_8057423C;
-    s32 fn_8000FD20();
-    s32 fn_8001787C(M2C_UNK);
-    M2C_UNK fn_800BF600(s32, s32, s32, M2C_UNK);
-    M2C_UNK fn_800BF724(s32, M2C_UNK, M2C_UNK, f32, f32, f32);
-    s32 fn_800C136C();
-    s32 fn_800C11D4(void *);
-    s32 fn_800C11BC(void *);
-    s32 fn_800C11A4(void *);
-    s32 fn_800C124C(void *, void *);
-    M2C_UNK fn_800C1188(void *, s32);
-    void fn_801E9400(void *, s32, s32);
-    void fn_801F1C08(void *, s32, s32);
-    M2C_UNK fn_801F1B84(void *, s32, s32, s32, s32);
-    void fn_801F5194(void *, void *);
-    s32 fn_801E9438(void *, s32);
-    s32 fn_801E7ABC(void *);
-    s32 fn_801EDA78(void *);
-    void fn_801E1258(void *, s32);
-    void fn_801EC084(void *);
-    void *fn_801E61BC(void *);
     s32 i;
     void *p;
     void *q;
