@@ -2520,6 +2520,7 @@ M2C_UNK fn_8000ED4C(char *,...);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 extern char lbl_803B8E98[];
 s32 i, offset;
+s32 j, offset2;
 void *entry;
 if(!arg1 || M2C_FIELD(arg1,u32 *,0)!=0x47434152) {
 fn_8000ED4C(lbl_803B8E98+0x6B); return 0;
@@ -2535,8 +2536,8 @@ for(i=0,offset=0;i<M2C_FIELD(entry,s32 *,4);offset+=8,i++)
 fn_800A8F28((void *)(M2C_FIELD(entry,s32 *,0xC)+offset),0);
 M2C_FIELD(entry,s32 *,8)=fn_800A9A78(arg0,M2C_FIELD(entry,s32 *,0)); return 0;
 }
-for(i=0,offset=0;i<M2C_FIELD(arg1,s32 *,0x14);offset+=8,i++)
-fn_800A9220((s32 *)(M2C_FIELD(entry,s32 *,0xC)+offset),M2C_FIELD(arg1,s32 *,0x18));
+for(j=0,offset2=0;j<M2C_FIELD(arg1,s32 *,0x14);offset2+=8,j++)
+fn_800A9220((s32 *)(M2C_FIELD(entry,s32 *,0xC)+offset2),M2C_FIELD(arg1,s32 *,0x18));
 M2C_FIELD(entry,s32 *,8)=fn_800A9A78(arg0,M2C_FIELD(entry,s32 *,0)); return 1;
 }
 #pragma use_lmw_stmw reset
@@ -6874,7 +6875,7 @@ void fn_800BB80C(void *arg0, void *arg1) {
     M2C_FIELD(arg1, u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0x4A);
 }
 
-void fn_800BB828(void *arg0, void *arg1) {
+void fn_800BB828(void *arg0, void *arg1, s32 arg2) {
     typedef struct Entry {
         s8 a;
         s8 b;
@@ -8348,10 +8349,9 @@ M2C_FIELD(arg0,s32*,0x7C)=0;
 M2C_FIELD(arg0,f32*,0x8C)=lbl_80571F28;
 M2C_FIELD(arg0,s32*,0x38)=state+1;
 case 1:
-time=((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44))*M2C_FIELD(arg0,f32*,0x60)+M2C_FIELD(arg0,f32*,0x8C);
+time=M2C_FIELD(arg0,f32*,0x60)*((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44))+M2C_FIELD(arg0,f32*,0x8C);
 M2C_FIELD(arg0,f32*,0x8C)=time;
-fade=M2C_FIELD(arg0,f32*,0x80);
-if(time<fade) {
+if((fade=M2C_FIELD(arg0,f32*,0x80))>time) {
 value=fn_802158B4(lbl_80571F2C*(time/fade));
 old=M2C_FIELD(arg0,u32*,0x74);
 M2C_FIELD(arg0,s32*,0x78)=255;
@@ -14996,9 +14996,7 @@ p=M2C_FIELD(arg0,void **,0x5C);
 if(!(M2C_FIELD(p,u32 *,4)&0x80000000)) {
 fn_8001595C(p);
 M2C_FIELD(arg0,s32 *,0x40)=1;
-#pragma cplusplus on
-((StateObj34 *)arg0)->state=*(void (StateObj34::**)())&lbl_803C9750;
-#pragma cplusplus reset
+M2C_FIELD(arg0,Triple *,0x34)=lbl_803C9750;
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 }
@@ -15182,7 +15180,7 @@ void *p;
 switch(state) {
 case 0: fn_800DE768(arg0); M2C_FIELD(arg0,f32*,0x44)=lbl_80572130; M2C_FIELD(arg0,s32*,0x4c)++; break;
 case 1: p=M2C_FIELD(arg0,void**,0x6c);
-if(p && !(M2C_FIELD(p,u32*,4)&0x80000000)) {
+if(p && !(M2C_FIELD(p,s32*,4)&0x80000000)) {
 M2C_FIELD(p,u32*,4)|=0x10000000;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572128; M2C_FIELD(arg0,s32*,0x4c)++;
 } break;
