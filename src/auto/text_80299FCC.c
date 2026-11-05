@@ -24,8 +24,6 @@ struct RangeNodeLinks { void *next; void *prev; };
 struct RangeNode : RangeNodeLinks {
 virtual void slot0();
 virtual void slot1();
-virtual void slot2();
-virtual void slot3();
 virtual void notify(s32,s32);
 };
 extern "C" {
