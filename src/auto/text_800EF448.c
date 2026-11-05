@@ -179,6 +179,11 @@ typedef struct ActorState {
     u32 unkB0;
 } ActorState;
 
+typedef struct ActorStateStore {
+    u8 pad0[0xB0];
+    u32 unkB0;
+} ActorStateStore;
+
 static inline void Actor_ClearBit2Call(void *arg0, s32 arg1) {
     M2C_UNK fn_801BE438(s32, s32);
     M2C_FIELD(arg0, s32 *, 0xAC) &= ~2;
@@ -2131,7 +2136,7 @@ void fn_800F3C10(void *arg0) {
 
 s32 fn_800F3F4C(void *arg0, void *arg1, s32 arg2, Vec4 *arg3) {
     s32 fn_801866F0(void *, s32);
-    s32 fn_80142D94(void *, Vec4 *, void *, s32, s32, s32, Vec4, f32);
+    s32 fn_80142D94(void *, Vec4 *, void *, s32, s32, s32, s32, s32, s32, s32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern const f32 lbl_8057240C;
     s32 var_r3;
@@ -2147,7 +2152,7 @@ s32 fn_800F3F4C(void *arg0, void *arg1, s32 arg2, Vec4 *arg3) {
     if (obj == 0) {
         return 0;
     }
-    if (fn_80142D94((void *) obj, &res, (u8 *) M2C_FIELD(arg1, void **, 0x238) + 0x294, arg2, 0, M2C_FIELD(arg1, s32 *, 0x45C), *(Vec4 *) ((u8 *) arg1 + 0xBC), lbl_8057240C) == 0) {
+    if (fn_80142D94((void *) obj, &res, (u8 *) M2C_FIELD(arg1, void **, 0x238) + 0x294, arg2, 0, M2C_FIELD(arg1, s32 *, 0x45C), M2C_FIELD(arg1, s32 *, 0xBC), M2C_FIELD(arg1, s32 *, 0xC0), M2C_FIELD(arg1, s32 *, 0xC4), M2C_FIELD(arg1, s32 *, 0xC8), lbl_8057240C) == 0) {
         return 0;
     }
     if (M2C_FIELD(arg1, f32 *, 0xC0) < res.y) {
@@ -22015,7 +22020,7 @@ void fn_80143EE0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s
             if (e != NULL) {
                 if (arg3 != 0) {
                     if (arg2 != 0) {
-                        M2C_FIELD(e, s32 *, 4) |= arg4;
+                        M2C_FIELD(e, s32 *, 4) = arg4 | M2C_FIELD(e, s32 *, 4);
                     } else {
                         M2C_FIELD(e, s32 *, 4) &= ~arg4;
                     }
@@ -22164,48 +22169,37 @@ void fn_801443A8(void *arg0) {
 
 #pragma use_lmw_stmw on
 s32 fn_801453A0(void *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 arg5, s32 arg6) {
-    typedef struct Node {
-        struct Node *next;
-        s32 val;
-        s16 a;
-        s16 b;
-        s16 c;
-        s8 d;
-    } Node;
     void *fn_8037D2CC(s32 a, s32 b, s32 c);
     M2C_UNK fn_8000ED4C(char *a, ...);
     extern const u8 lbl_803BF800[];
-    Node *node;
-    Node *tail;
+    u8 *node;
 
-    node = (Node *)fn_8037D2CC(M2C_FIELD(arg0, s32 *, 0x186A54), 0x10, 0);
+    node = (u8 *)fn_8037D2CC(M2C_FIELD(arg0, s32 *, 0x186A54), 0x10, 0);
     if (node == NULL) {
         fn_8000ED4C((char *)(lbl_803BF800 + 0x38));
         return 0;
     }
-    node->next = NULL;
-    node->a = arg1;
-    node->b = arg2;
-    node->val = arg4;
-    node->d = arg3;
-    node->c = arg5;
+    *(void **)(node + 0) = NULL;
+    *(s16 *)(node + 8) = arg1;
+    *(s16 *)(node + 0xA) = arg2;
+    *(s32 *)(node + 4) = arg4;
+    *(s8 *)(node + 0xE) = arg3;
+    *(s16 *)(node + 0xC) = arg5;
     if (arg6 != 0) {
-        tail = M2C_FIELD(arg0, Node **, 0x186A5C);
-        if (tail != NULL) {
-            tail->next = node;
+        if (M2C_FIELD(arg0, u8 **, 0x186A5C) != NULL) {
+            *(u8 **)M2C_FIELD(arg0, u8 **, 0x186A5C) = node;
         }
-        M2C_FIELD(arg0, Node **, 0x186A5C) = node;
-        if (M2C_FIELD(arg0, Node **, 0x186A58) == NULL) {
-            M2C_FIELD(arg0, Node **, 0x186A58) = node;
+        M2C_FIELD(arg0, u8 **, 0x186A5C) = node;
+        if (M2C_FIELD(arg0, u8 **, 0x186A58) == NULL) {
+            M2C_FIELD(arg0, u8 **, 0x186A58) = node;
         }
     } else {
-        tail = M2C_FIELD(arg0, Node **, 0x186A64);
-        if (tail != NULL) {
-            tail->next = node;
+        if (M2C_FIELD(arg0, u8 **, 0x186A64) != NULL) {
+            *(u8 **)M2C_FIELD(arg0, u8 **, 0x186A64) = node;
         }
-        M2C_FIELD(arg0, Node **, 0x186A64) = node;
-        if (M2C_FIELD(arg0, Node **, 0x186A60) == NULL) {
-            M2C_FIELD(arg0, Node **, 0x186A60) = node;
+        M2C_FIELD(arg0, u8 **, 0x186A64) = node;
+        if (M2C_FIELD(arg0, u8 **, 0x186A60) == NULL) {
+            M2C_FIELD(arg0, u8 **, 0x186A60) = node;
         }
     }
     return 1;
