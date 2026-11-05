@@ -4947,7 +4947,7 @@ void fn_800FAEE0(s32 arg0, s32 arg1) {
 }
 
 void fn_800FAEE8(s32 arg0) {
-    M2C_UNK fn_800FAC98(s32);
+    void fn_800FAC98();
     fn_800FAC98(arg0 - 0x34);
 }
 
@@ -15028,6 +15028,56 @@ void fn_8011D750(void) {
     fn_803ABC78();
 }
 
+s32 fn_8011D754(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_8001787C(s32);
+    void *fn_8011D8B0();
+    void *fn_8011DAAC();
+    void *fn_8011DB48();
+    void *fn_8011DCFC();
+    void *fn_8011EEE8();
+    s32 flag;
+    void *p;
+
+    switch (arg1) {
+    case 7:
+        p = fn_8001787C(0x64);
+        if (p != NULL) {
+            p = fn_8011DAAC(p, arg0, arg1, arg2, arg3);
+        }
+        return (s32) p;
+    case 14:
+        flag = fn_801C113C(arg0) == 0;
+        if (flag) {
+            p = fn_8001787C(0x88);
+            if (p != NULL) {
+                p = fn_8011DB48(p, arg0, arg1, arg2, arg3);
+            }
+        } else {
+            p = fn_8001787C(0x9C);
+            if (p != NULL) {
+                p = fn_8011DCFC(p, arg0, arg1, arg2, arg3);
+            }
+        }
+        return (s32) p;
+    case 15:
+        p = fn_8001787C(0xB4);
+        if (p != NULL) {
+            p = fn_8011EEE8(p, arg0, arg1, arg2, arg3);
+        }
+        return (s32) p;
+    case 20:
+        if (fn_801C113C(arg0) == 0) {
+            p = fn_8001787C(0x64);
+            if (p != NULL) {
+                p = fn_8011D8B0(p, arg0, arg1, arg2, arg3);
+            }
+            return (s32) p;
+        }
+        break;
+    }
+    return 0;
+}
+
 void *fn_8011D8B0(void *arg0) {
     M2C_UNK fn_801929E8();
     extern u8 lbl_803FD834[];
@@ -25058,8 +25108,8 @@ s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
  if(++lbl_8056FF20==0) lbl_8056FF20++;
- map=M2C_FIELD(arg0,void **,0x34);
  xmin=arg1-arg3; xmax=arg1+arg3;
+ map=M2C_FIELD(arg0,void **,0x34);
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
