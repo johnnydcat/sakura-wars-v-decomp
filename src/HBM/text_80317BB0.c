@@ -2104,7 +2104,7 @@ void fn_8031CB20(void *arg0) {
 void fn_8031D250(void *arg0) {
 s16 fn_8035BE50(void); s16 fn_8035BE60(void); s16 fn_8035BE70(void);
 void fn_8035B380(void*,void*);
-void fn_802D43E0(void*);
+void fn_802D43E0(s32);
 void fn_8035B230(s32,void*);
 void fn_8035BEA0(u16); void fn_8035BEB0(s32); void fn_8035BEC0(s32);
 u8 fn_80358E70(void);
@@ -2124,7 +2124,7 @@ M2C_FIELD(arg0,f32*,0x77c)=pool[0x31c/4];
 M2C_FIELD(arg0,f32*,0x788)=pool[0x2e0/4];
 M2C_FIELD(arg0,f32*,0x790)=pool[0x2e0/4];
 M2C_FIELD(arg0,f32*,0x780)=pool[0x2e4/4];
-fn_802D43E0((u8*)arg0+0x634);
+fn_802D43E0((s32)arg0+0x634);
 fn_8035B230((s32)fn_802D4480,(u8*)arg0+0x634);
 fn_8035BEA0(0x8000);
 fn_8035BEB0(0); fn_8035BEC0(0);
