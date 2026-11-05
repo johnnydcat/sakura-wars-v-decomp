@@ -8992,6 +8992,43 @@ void fn_800C9FF8(void *arg0) {
 }
 
 #pragma cplusplus on
+extern "C" void *fn_800CA060(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
+#pragma dont_inline on
+ void *fn_800D7E74(void *,s32);
+ void fn_800CAABC(void *);
+ void *fn_8000D760(s32);
+ void *fn_8001480C(void *,s32);
+ extern u8 lbl_803ECC30[];
+ extern s32 lbl_803ECB90[3];
+ extern const f32 lbl_80571FB8,lbl_80571FBC;
+ void *p;
+ fn_800D7E74(arg0,arg1);
+ M2C_FIELD(arg0,void **,0x10)=lbl_803ECC30;
+ M2C_FIELD(arg0,s32 *,4)=0;
+ M2C_FIELD(arg0,s32 *,0x50)=0;
+ M2C_FIELD(arg0,void **,0x54)=0;
+ M2C_FIELD(arg0,s32 *,0x58)=arg2;
+ M2C_FIELD(arg0,s32 *,0x5C)=arg3;
+ M2C_FIELD(arg0,s32 *,0x60)=0;
+ M2C_FIELD(arg0,s32 *,0x64)=0;
+ M2C_FIELD(arg0,s32 *,0x68)=0;
+ fn_800CAABC(arg0);
+ p=M2C_FIELD(arg0,void **,0x54);
+ if(p) { delete (VDeleteC4224 *)p; M2C_FIELD(arg0,void **,0x54)=0; }
+ p=fn_8000D760(0x218);
+ if(p) p=fn_8001480C(p,0);
+ M2C_FIELD(arg0,void **,0x54)=p;
+ M2C_FIELD(p,f32 *,0x30)=lbl_80571FB8;
+ M2C_FIELD(p,f32 *,0x34)=lbl_80571FBC;
+ M2C_FIELD(arg0,s32 *,0x40)=1;
+ M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)lbl_803ECB90;
+ M2C_FIELD(arg0,s32 *,0x4C)=0;
+ M2C_FIELD(arg0,u32 *,4)|=0x80000000;
+ return arg0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void *fn_800CA170(void *arg0, s32 arg1) {
     extern u8 lbl_803ECC30[];
     DelObj10 *child;
