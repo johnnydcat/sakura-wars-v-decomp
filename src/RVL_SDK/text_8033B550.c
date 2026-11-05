@@ -1588,33 +1588,36 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x4fe)=0;
     g0=*(u32 *)&lbl_80570668; g1=lbl_8057066C;
     M2C_FIELD(arg0,u32 *,0x2c)=g1;
+    M2C_FIELD(arg0, f32 *, 0x4ec)=one;
+    M2C_FIELD(arg0, f32 *, 0x4f0)=zero;
     M2C_FIELD(arg0,u32 *,0x28)=g0;
     M2C_FIELD(arg0,u32 *,0x20)=g0;
     M2C_FIELD(arg0,u32 *,0x24)=g1;
     M2C_FIELD(arg0, f32 *, 0x30)=zero;
+    M2C_FIELD(arg0, f32 *, 0x4e4)=one;
     M2C_FIELD(arg0, f32 *, 0x34)=one;
+    M2C_FIELD(arg0, f32 *, 0x4e8)=zero;
     M2C_FIELD(arg0, f32 *, 0x38)=zero;
     g0=*(u32 *)&lbl_80570668; g1=lbl_8057066C;
     M2C_FIELD(arg0,u32 *,0x40)=g1;
+    M2C_FIELD(arg0, f32 *, 0x14)=zero;
+    M2C_FIELD(arg0, f32 *, 0xc)=zero;
+    M2C_FIELD(arg0, f32 *, 0x10)=minus;
     M2C_FIELD(arg0,u32 *,0x3c)=g0;
     M2C_FIELD(arg0, f32 *, 0x44)=zero;
     M2C_FIELD(arg0, f32 *, 0x54)=one;
     M2C_FIELD(arg0, f32 *, 0x58)=zero;
     M2C_FIELD(arg0, f32 *, 0x48)=scale;
-    M2C_FIELD(arg0, f32 *, 0x50)=M2C_FIELD(arg0, f32 *, 0x4c)=zero;
+    M2C_FIELD(arg0, f32 *, 0x50)=zero;
+    M2C_FIELD(arg0, f32 *, 0x4c)=zero;
     M2C_FIELD(arg0, f32 *, 0x4d0)=scale;
-    M2C_FIELD(arg0, f32 *, 0x4d4)=M2C_FIELD(arg0, f32 *, 0x4c4)=inv;
+    M2C_FIELD(arg0, f32 *, 0x4d4)=inv;
+    M2C_FIELD(arg0, f32 *, 0x4c4)=inv;
     M2C_FIELD(arg0,u32 *,0x4c8)=size0;
     M2C_FIELD(arg0,u32 *,0x4cc)=size1;
-    M2C_FIELD(arg0, f32 *, 0x14)=M2C_FIELD(arg0, f32 *, 0xc)=zero;
-    M2C_FIELD(arg0, f32 *, 0x10)=minus;
     M2C_FIELD(arg0, f32 *, 0x18)=one;
     M2C_FIELD(arg0, f32 *, 0x1c)=zero;
     M2C_FIELD(arg0, Vec3D690 *, 0x4d8)=M2C_FIELD(arg0, Vec3D690 *, 0xc);
-    M2C_FIELD(arg0, f32 *, 0x4e4)=one;
-    M2C_FIELD(arg0, f32 *, 0x4e8)=zero;
-    M2C_FIELD(arg0, f32 *, 0x4ec)=one;
-    M2C_FIELD(arg0, f32 *, 0x4f0)=zero;
     M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *, 0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=0;
@@ -7332,6 +7335,9 @@ void __OSStartPlayRecord(void) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
+#pragma opt_unroll_loops off
 M2C_UNK __OSStopPlayRecord(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -7383,6 +7389,7 @@ M2C_UNK __OSStopPlayRecord(void) {
 done:
     PlayRecordState_8056F960=9;
 }
+#pragma pop
 
 #pragma dont_inline on
 M2C_UNK __OSWriteStateFlags(void *arg0) {
