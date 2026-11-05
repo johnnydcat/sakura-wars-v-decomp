@@ -1141,7 +1141,7 @@ void *fn_802A44F0(void *arg0, s32 arg1) {
 }
 
 s32 fn_802A45B0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5) {
- u8 fn_802A7A40(void);
+ s32 fn_802A7A40(void);
  s32 fn_802A4860(void *,void *,s32,s32);
  void fn_802A8120(void *,s32,u32,s32);
  s32 a[7]; s32 b[7]; s32 ok; s32 count;
@@ -1758,7 +1758,7 @@ void fn_802A7840(s32 arg0, s32 arg1) {
     fn_802A7890(sp8, lbl_8048CB80, 0x155E0);
 }
 
-u8 fn_802A7A40(void) {
+s32 fn_802A7A40(void) {
     extern u8 lbl_805701B0;
     return lbl_805701B0;
 }
