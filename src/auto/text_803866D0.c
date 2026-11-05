@@ -23,6 +23,13 @@ extern const f32 lbl_803DB860[4];
 extern const f32 lbl_80575AA8, lbl_80575AAC, lbl_80575AB0, lbl_80575AB4, lbl_80575AB8, lbl_80575ABC;
 void fn_8039CEF4(f32, f32, f32, f32);
 #pragma function_align 4
+static inline s32 StrAppendBuffer(s32 *out, s32 rep, char *data, s32 length) {
+    s32 fn_803ACD98();
+    s32 fn_803ACF1C();
+    if (data == NULL || length <= 0) return rep;
+    if (rep == 0) return fn_803ACD98(out, data, length, 0);
+    return fn_803ACF1C(out, rep, data, length);
+}
 #include "stdarg.h"
 
 typedef struct State8038C7AC {
@@ -9985,6 +9992,7 @@ Color4f color;
 u32 x;
 u32 *p;
 s32 i;
+s32 a,g,r,b;
 if(arg0 && arg1 && arg2) {
 fn_8039EBFC(t,arg1,0x30);
 p=t;
@@ -9995,7 +10003,11 @@ M2C_FIELD(arg0,f32*,8)=*(f32*)&t[2];
 fn_803A5810(arg0+0x10);
 fn_803A5824((void*)arg0,fn_803A326C((void*)arg2));
 color.a=*(f32*)&t[7]; color.r=*(f32*)&t[4]; color.g=*(f32*)&t[5]; color.b=*(f32*)&t[6];
-M2C_FIELD(arg0,u32*,0x38)=((u8)(s32)(lbl_80575C38*color.r) | (((s32)(lbl_80575C38*color.g)<<8)&0xFF00)) | (((s32)(lbl_80575C38*color.a)<<24) | (((s32)(lbl_80575C38*color.b)&255)<<16));
+a=(s32)(lbl_80575C38*color.a);
+g=(s32)(lbl_80575C38*color.g);
+r=(s32)(lbl_80575C38*color.r);
+b=(s32)(lbl_80575C38*color.b);
+M2C_FIELD(arg0,u32*,0x38)=((r&255)|((g<<8)&0xFF00))|((a<<24)|((b<<16)&0xFF0000));
 fn_803A580C(arg0);
 fn_803A57F4(arg0);
 M2C_FIELD(arg0,f32*,0x3C)=*(f32*)&t[8];
