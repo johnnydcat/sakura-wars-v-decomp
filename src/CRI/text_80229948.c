@@ -6297,6 +6297,8 @@ M2C_UNK fn_80354340(void *);
 M2C_UNK fn_803546C0(s32,s32);
 extern volatile s32 lbl_80462198[];
 volatile s32 *p=lbl_80462198;
+volatile s32 *settings=p+4;
+volatile s32 *callback=p+0x68/4;
 s32 result;
 void (*func)(s32);
 while(p[0x9E8/4]==1) {
@@ -6305,10 +6307,10 @@ result=fn_80245BD0();
 if(result==0 || p[0x44/4]==1) {
 if(p[0x44/4]==1) {
 p[0x44/4]=0;
-fn_803546C0((s32)(p+0x398/4),WorkerPriority80249288(p+4));
+fn_803546C0((s32)(p+0x398/4),settings[6]);
 }
 func=(void (*)(s32))p[0x68/4];
-if(func) func(WorkerArg80249288(p+0x68/4));
+if(func) func(callback[1]);
 if(result==0 && p[8/4]==1) fn_803540A0(p+0x6B8/4);
 fn_80354340((void *)(p+0x398/4));
 }
@@ -13825,10 +13827,10 @@ s32 fn_80285BCC(void *arg0, s32 arg1, s32 *arg2) {
 }
 
 s32 fn_802824F0(u8 *arg0, s32 arg1) {
-    s32 value = 0;
-    s32 i;
-    for (i = 0; i < arg1; i++) value = (value << 8) | arg0[i];
-    return value;
+ s32 value = 0;
+ s32 i;
+ for (i = 0; i < arg1; i++) value = (value << 8) | arg0[i];
+ return value;
 }
 
 s32 fn_80285C40(void *arg0, s32 arg1, s32 *arg2) {
