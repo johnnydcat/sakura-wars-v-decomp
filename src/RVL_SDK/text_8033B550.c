@@ -1657,6 +1657,47 @@ u16 fn_803429F0(s32 arg0) {
     return lbl_80426B88.pad0[arg0];
 }
 
+void fn_80342A30(void) {
+ s32 fn_8035A570(void);
+ s32 fn_8035DB30(void);
+ void fn_80345EA0(s32);
+ s32 offset;
+ u32 i;
+ u8 *p;
+ if (fn_8035A570() && !lbl_80570694) {
+ lbl_80570698 = fn_8035DB30();
+ i = 0; lbl_80570690 = lbl_804E9878;
+ offset = 0; lbl_805706A0 = (Entry44*)lbl_804EC278;
+ for (; i < lbl_80570698; offset += 0x70, i++) {
+ *(s32*)(lbl_80570690 + offset) = 0;
+ p = lbl_80570690 + offset;
+ *(s32*)(p+4) = 0x50000000;
+*(s32*)(p+8) = 0;
+*(s32*)(p+12) = -960;
+*(s32*)(p+16) = -960;
+*(s32*)(p+20) = -960;
+*(s32*)(p+32) = 0;
+*(s32*)(p+24) = 64;
+*(s32*)(p+28) = 127;
+ *(u16*)(p+108) = 0;
+*(u16*)(p+104) = 0;
+*(u16*)(p+100) = 0;
+*(u16*)(p+96) = 0;
+*(u16*)(p+92) = 0;
+*(u16*)(p+88) = 0;
+*(u16*)(p+84) = 0;
+*(u16*)(p+80) = 0;
+*(u16*)(p+76) = 0;
+*(u16*)(p+72) = 0;
+*(u16*)(p+68) = 0;
+*(u16*)(p+64) = 0;
+*(u16*)(p+60) = 0;
+ fn_80342930(p); fn_80345EA0(i);
+ }
+ lbl_8057069C=1; lbl_80570694=1;
+ }
+}
+
 void fn_80344220(void *arg0) {
     extern u8 *lbl_80570690;
 
@@ -5368,11 +5409,11 @@ u8 *base;
 s32 level;
 s32 result;
 s32 found;
-u32 table;
 u16 offset;
+u16 *table;
 level=OSDisableInterrupts();
 base=ConfBuf_804EF2E0;
-if(arg1<lbl_80570814 && (table=ItemIDOffsetTblOffset_80570818)>0 && (offset=*(u16*)(&base[table] + (-(s32)arg1 << 1)))!=0)
+if(arg1<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (table=(u16*)(base+ItemIDOffsetTblOffset_80570818),offset=table[-arg1])!=0)
 result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
 else result=0;
 if(result) {
