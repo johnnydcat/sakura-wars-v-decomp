@@ -3410,7 +3410,12 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
+static inline BOOL Cursor_IsEnabled(void *obj) {
+    return (M2C_FIELD(obj, s32 *, 4) & 0x2000) != 0;
+}
+
 void fn_800AB130(void *arg0) {
+    typedef struct { u32 pad0; u32 :16; u32 active:1; u32 :15; } Flags4;
     void fn_800AB44C(s32);
     void fn_800AB470(s32);
     void fn_800AB390(void *);
@@ -3428,9 +3433,9 @@ void fn_800AB130(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x2000) {
         pad = lbl_8043B948[1];
         if ((M2C_FIELD(pad, u64 *, 0x48) & 0x20800) || M2C_FIELD(arg0, f32 *, 0x54) > lbl_80571D1C) {
-            M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
+            ((Flags4 *)arg0)->active = 1;
         } else {
-            M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
+            ((Flags4 *)arg0)->active = 0;
         }
         if ((M2C_FIELD(arg0, s32 *, 4) & 0x8000) && !(M2C_FIELD(pad, u64 *, 0x48) & 0x10400)) {
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xF0) |= 0x8000;
@@ -18477,6 +18482,7 @@ extern "C" void fn_800DACBC(void *arg0) {
  void *p;
  s32 next;
  s32 type;
+ s32 ok;
  state = M2C_FIELD(self,s32 *,0x4C);
  if (state == 0) goto s0;
  if (state == 1) goto s1;
@@ -18518,9 +18524,9 @@ m4:
    type=7;
    goto done;
 m5:
-   next = fn_800075F8();
+   ok = fn_800075F8();
    type=8;
-   if (next) type=9;
+   if (ok) type=9;
 done:
   p=M2C_FIELD(self,void **,0xC8);
   if(p) { ((VTask *)p)->v11(); M2C_FIELD(self,void **,0xC8)=0; }
