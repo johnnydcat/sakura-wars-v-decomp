@@ -586,6 +586,7 @@ u8 buffer[0x60];
 void *header;
 void *stream;
 u32 size;
+u32 actual;
 void *data;
 stream=M2C_FIELD(arg0,void**,0);
 ((StreamReader*)stream)->seek(0,0);
@@ -598,10 +599,11 @@ size=M2C_FIELD(header,u32*,0x10)+M2C_FIELD(header,u32*,0x14);
 stream=M2C_FIELD(arg0,void**,0);
 ((StreamReader*)stream)->seek(0,0);
 stream=M2C_FIELD(arg0,void**,0);
-if(size!=((StreamReader*)stream)->read(arg1,size)) return 0;
+actual=((StreamReader*)stream)->read(arg1,size);
+if(actual!=size) return 0;
 if(StreamHeaderValid(arg1)){
 M2C_FIELD(arg0,void**,4)=arg1;
-data=M2C_FIELD(arg1,u32*,0x10)+(u8*)arg1;
+data=(void*)(M2C_FIELD(arg1,u32*,0x10)+(u32)arg1);
 M2C_FIELD(arg0,void**,8)=data;
 data=(u8*)data+8;
 fn_802AFB70(*(u8*)data,M2C_FIELD(data,s32*,4),data);
@@ -983,6 +985,44 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
     }
     OSRestoreInterrupts(level);
     return 1;
+}
+
+#pragma cplusplus on
+extern "C" void fn_802AA220(void *arg0) {
+u8 *entry; s32 i; SoundTyped *obj; bool active;
+if(!M2C_FIELD(arg0,u8*,0x101)) return;
+if(M2C_FIELD(arg0,u8*,0x104) && !M2C_FIELD(arg0,u8*,0x105)) {
+((VObj*)arg0)->slot2(); return;
+}
+if(M2C_FIELD(arg0,u8*,0x102)) {
+entry=(u8*)arg0+0xB58;
+for(i=M2C_FIELD(arg0,s32*,0x80C);i>0;i--,entry+=0x38) {
+if(M2C_FIELD(entry,u8*,0) && !M2C_FIELD(entry,s32*,4)) {
+((VObj*)arg0)->slot2(); return;
+}
+}
+}
+if(M2C_FIELD(arg0,u8*,0x109) && !M2C_FIELD(arg0,s32*,0x174)) {
+obj=M2C_FIELD(arg0,SoundTyped**,0x808);
+if(obj) {
+SoundTypeNode *type=obj->type();
+bool found=false;
+while(type) {
+if(type==&lbl_805701F8) { found=true; break; }
+type=type->parent;
+}
+if(!found) obj=0;
+}
+active=obj ? fn_803087A0()==1 : false;
+if(!active) {
+M2C_FIELD(arg0,u8*,0x109)=0;
+fn_802AB080(arg0);
+}
+}
+if(M2C_FIELD(arg0,u8*,0x106)) M2C_FIELD(arg0,u8*,0x106)=0;
+entry=(u8*)arg0+0xB58;
+for(i=0;i<M2C_FIELD(arg0,s32*,0x80C);i++,entry+=0x38) fn_802AA3E0(arg0,entry);
+#pragma cplusplus reset
 }
 
 void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
