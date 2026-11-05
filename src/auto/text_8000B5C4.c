@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct ConfigTable_8006633C { u32 words[84]; } ConfigTable_8006633C;
 extern const f32 lbl_80571590;
 extern const char lbl_803B7D90[256];
 static inline void SetFlags8001AC78(void *p, u32 mask) { M2C_FIELD(p,u32*,0) |= mask; }
@@ -23161,7 +23162,7 @@ s32 fn_80055B7C(void *arg0) {
  void *fn_8001FE80(void*,s32);
  M2C_UNK fn_8036AF20(s32,s32);
  u32 bits; f32 raw;
- u32 idx,count,id;
+ u32 count,idx,id;
  void *p,*parent,*table;
  p=M2C_FIELD(M2C_FIELD(*M2C_FIELD(arg0,void***,0x2C),void***,4)[M2C_FIELD(arg0,s32*,0x34)],void**,4);
  M2C_FIELD(arg0,void**,0x30)=p;
