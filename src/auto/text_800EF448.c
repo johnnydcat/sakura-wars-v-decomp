@@ -11056,7 +11056,6 @@ extern "C" s32 fn_8010A5C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *tbl;
     u8 *entry;
     void *r;
-    V4 *v;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return 0;
@@ -11085,12 +11084,7 @@ extern "C" s32 fn_8010A5C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     }
                 }
                 r = fn_801B3700(arg0, var_r4, 0x186A6, 1);
-                n = 0x14;
-                v = (V4 *)((u8 *)r + 0x14);
-                if (M2C_FIELD(arg0, s32 *, 0x94) == 0x1772) {
-                    n = 10;
-                }
-                v->v03(n, 1);
+                ((V4 *)((u8 *)r + 0x14))->v03(M2C_FIELD(arg0, s32 *, 0x94) == 0x1772 ? 10 : 0x14, 1);
             }
         } else {
             fn_801B3A84((s32)arg0, 0x186A6);
