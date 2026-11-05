@@ -1621,7 +1621,7 @@ s32 i;u16 *flag;u8 *entry;
 fn_8038E668((u16*)idx2,(u16*)idx1,p[2]);
 entry=M2C_FIELD(p,u8**,12);flag=(u16*)idx2;
 for(i=0;i<p[2];i++,entry+=96,flag++) {
-if(((M2C_FIELD(entry,u32*,0x54)&M2C_FIELD(node,u32*,12))|M2C_FIELD(node,u32*,16))==M2C_FIELD(node,u32*,20)) *flag&=0xFFFB;
+if(((M2C_FIELD(entry,s32*,0x54)&M2C_FIELD(node,s32*,12))|M2C_FIELD(node,s32*,16))==(u32)M2C_FIELD(node,s32*,20)) *flag&=0xFFFB;
 else *flag|=4;
 }
 idx=idx2;
@@ -5388,12 +5388,12 @@ s32 fn_80399ADC(void *arg0, s32 arg1, void *arg2) {
     u32 x;
     u16 y,z;
     u32 low;
-    u32 index;
     u32 bit;
     u8 *data;
     u16 width,height;
     s32 flags;
     u32 format, type;
+    u32 index;
     M2C_FIELD(arg0,u32*,0x1c)=0;
     M2C_FIELD(arg1,u32*,8)=0;
     x=M2C_FIELD(arg2,u32*,8);
@@ -7763,8 +7763,9 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
  f32 startTime, duration;
  u32 frame;
  u32 raw0,raw1,raw2;
- u16 half0,half1;
+ u16 half0;
  s32 arg1;
+ u16 half1;
  f32 first,second;
  double result;
  u32 count,table;
@@ -8529,7 +8530,7 @@ void fn_803A0484(void) {
 }
 
 void fn_803A0488(void) {
-    M2C_UNK fn_803A0234();
+    void fn_803A0234();
     M2C_UNK fn_8039B1FC();
     M2C_UNK fn_80382C88();
 
@@ -12238,6 +12239,42 @@ s32 fn_803A9124(void *arg0,s32 arg1) {
  }
  return 1;
 }
+
+s32 fn_803A922C(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+#pragma dont_inline on
+    f32 a,b,c;
+    s32 d,e,f,g,h;
+    u32 i;
+    s32 *out;
+    if (!arg0 || !arg1 || !*arg1 || !arg2 || !*arg2 || !arg3) return 0;
+    M2C_FIELD(arg0,s32*,0) = fn_803A2B38(0,(s32**)arg1);
+    M2C_FIELD(arg0,s32*,4) = fn_803A2B38(0,(s32**)arg1);
+    M2C_FIELD(arg0,s32*,8) = fn_803A2B38(0,(s32**)arg1);
+    M2C_FIELD(arg0,s32*,12) = fn_803A2B38(0,(s32**)arg1);
+    M2C_FIELD(arg0,s32*,16) = fn_803A2B58(0,(u16**)arg2);
+    M2C_FIELD(arg0,s32*,20) = fn_803A2B58(0,(u16**)arg2);
+    M2C_FIELD(arg0,s32*,24) = fn_803A2B58(0,(u16**)arg2);
+    if (!*arg3) {
+        M2C_FIELD(arg0,s32*,32) = 0;
+        M2C_FIELD(arg0,s32*,36) = 0;
+        M2C_FIELD(arg0,s32*,40) = 0;
+        M2C_FIELD(arg0,s32*,44) = 0;
+    } else {
+        for(i=0;i<4;i++) M2C_FIELD(arg0,s32*,32+i*4)=fn_803A2B38(0,(s32**)arg3);
+    }
+    a = M2C_FIELD(arg0,f32*,0); M2C_FIELD(arg0,u32*,0)=__lwbrx(&a,0);
+    b = M2C_FIELD(arg0,f32*,4); M2C_FIELD(arg0,u32*,4)=__lwbrx(&b,0);
+    c = M2C_FIELD(arg0,f32*,8); M2C_FIELD(arg0,u32*,8)=__lwbrx(&c,0);
+    d = M2C_FIELD(arg0,s32*,12); M2C_FIELD(arg0,u32*,12)=__lwbrx(&d,0);
+    e = M2C_FIELD(arg0,s32*,16); M2C_FIELD(arg0,u32*,16)=__lwbrx(&e,0);
+    f = M2C_FIELD(arg0,s32*,20); M2C_FIELD(arg0,u32*,20)=__lwbrx(&f,0);
+    g = M2C_FIELD(arg0,s32*,24); M2C_FIELD(arg0,u32*,24)=__lwbrx(&g,0);
+    out = (s32*)((u8*)arg0+32);
+    for(i=0;i<4;i++) { h=M2C_FIELD(arg0,s32*,32+i*4); out[i]=__lwbrx(&h,0); }
+    return 1;
+#pragma dont_inline reset
+}
+
 #pragma pop
 s32 fn_803A942C(s32 *arg0, s32 arg1) {
     s32 fn_803A94F8(s32 *, s32, s32, s32);
@@ -12456,7 +12493,9 @@ s32 i;
 u8 *entry;
 u32 *context;
 Table803AA400 *table=arg1;
-if(table->count==0) return 0;
+{ s32 count=table->count;
+if(count==0) return 0;
+}
 entry=table->entries;
 context=state;
 state[0]=1; state[1]=1;
