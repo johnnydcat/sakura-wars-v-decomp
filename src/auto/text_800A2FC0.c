@@ -1,5 +1,8 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
+extern struct Unk803ED228 lbl_803ED158;
+extern u8 lbl_803ED188[56];
 typedef struct ResourceA8804 { u8 pad0[4]; u32 flags; u8 pad8[0xC]; s32 resource, count, entries, unk20, data; } ResourceA8804;
 #pragma pack(push, 2)
 typedef struct BDRecordPart { u32 values[7]; u16 tail; } BDRecordPart;
@@ -2710,6 +2713,42 @@ M2C_UNK fn_800AADE0(s32 arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD((u8 *) lbl_8056F498 + arg1 * 0xC, s32 *, 4) != 0) {
         fn_800AB0C4((void *) arg0, arg1);
         M2C_FIELD(arg0, f32 *, 0x54) = lbl_80571D20;
+    }
+}
+
+void fn_800AAE68(s32 arg0, void *arg1, s32 arg2) {
+    void fn_800AAFC8(s32, void *);
+    void fn_800AB050(void *, void *);
+    void fn_800AB0A8(s32, void *, s32, s32, s32);
+    s8 *p;
+
+    if (arg2 != 0) {
+        p = (s8 *) arg2;
+        while (*p != 0) {
+            if (fn_800AA72C(*p) == 0) {
+                if (*p == 0x0A) {
+                    fn_800AAFC8(arg0, arg1);
+                    p++;
+                } else {
+                    if (M2C_FIELD(arg1, s32 *, 0xC) >= M2C_FIELD(arg1, s32 *, 4)) {
+                        fn_800AAFC8(arg0, arg1);
+                    }
+                    fn_800AB0A8(arg0, arg1, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), *p);
+                    p++;
+                    M2C_FIELD(arg1, s32 *, 0xC) = M2C_FIELD(arg1, s32 *, 0xC) + 1;
+                }
+            } else {
+                if (M2C_FIELD(arg1, s32 *, 0xC) + 1 >= M2C_FIELD(arg1, s32 *, 4)) {
+                    fn_800AAFC8(arg0, arg1);
+                }
+                fn_800AB0A8(arg0, arg1, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), p[0]);
+                fn_800AB0A8(arg0, arg1, M2C_FIELD(arg1, s32 *, 0xC) + 1, M2C_FIELD(arg1, s32 *, 0x10), p[1]);
+                p += 2;
+                M2C_FIELD(arg1, s32 *, 0xC) = M2C_FIELD(arg1, s32 *, 0xC) + 2;
+            }
+        }
+        fn_800AB0A8(arg0, arg1, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), 0);
+        fn_800AB050((void *) arg0, arg1);
     }
 }
 
@@ -5794,10 +5833,10 @@ void *fn_800B78EC(void *arg0, s32 arg1) {
 }
 
 void fn_800B7980(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
+    f32 d;
     f32 dx;
     f32 dy;
     f32 y4, x4, y3, x3, y2, x2, y1, x1;
-    f32 d;
 
     if (M2C_FIELD(arg0, s32 *, 0x1C) < M2C_FIELD(arg0, s32 *, 0x18)) {
         dy = M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
@@ -7692,8 +7731,8 @@ void *fn_800BE6E0(void *arg0) {
     return arg0;
 }
 
-void fn_800BE8E4(void *arg0, char *arg1, char *arg2, f32 a, f32 b) {
 #pragma global_optimizer off
+void fn_800BE8E4(void *arg0, char *arg1, char *arg2, f32 a, f32 b) {
     struct Str { u8 pad[8]; s32 ref; };
     void fn_8037D0E8(void *, s32);
     struct Str *fn_803ACD98(void *, char *, s32, s32);
@@ -7735,9 +7774,7 @@ void fn_800BE8E4(void *arg0, char *arg1, char *arg2, f32 a, f32 b) {
     } else {
         M2C_FIELD(arg0, struct Str **, 0x690) = 0;
     }
-#pragma global_optimizer reset
 }
-
 M2C_UNK fn_800BF080(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8000FC28();
@@ -14107,6 +14144,7 @@ s32 fn_800DA240(void) {
     return M2C_FIELD(lbl_8056FED0, s32 *, 0x5C);
 }
 
+#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" void *fn_800DA24C(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 #pragma dont_inline on
@@ -14162,6 +14200,7 @@ M2C_FIELD(arg0,s32 *,0x4C)=0;
 return arg0;
 }
 #pragma cplusplus reset
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -14184,8 +14223,10 @@ extern "C" void *fn_800DA3B0(void *arg0, s32 arg1) {
         fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0xC4));
         M2C_FIELD(arg0, s32 *, 0xC4) = 0;
         for (i = 0; i < 12; i++) {
-            p = M2C_FIELD(arg0, DelObj10 **, 0x70 + i * 4);
-            if (p) { delete p; M2C_FIELD(arg0, DelObj10 **, 0x70 + i * 4) = 0; }
+            if (M2C_FIELD(arg0, DelObj10 **, 0x70 + i * 4)) {
+                delete M2C_FIELD(arg0, DelObj10 **, 0x70 + i * 4);
+                M2C_FIELD(arg0, DelObj10 **, 0x70 + i * 4) = 0;
+            }
         }
         if ((u32)lbl_8056FED8 == (u32)arg0) lbl_8056FED8 = 0;
         if (arg0) fn_80017824(arg0, 0);
