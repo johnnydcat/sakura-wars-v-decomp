@@ -245,6 +245,68 @@ zero=0; fn_8009429C(arg0,&zero); break;
 }
 }
 
+void fn_8008DF74(void *arg0) {
+    typedef struct Pair { s32 a, b; } Pair;
+    typedef union Wide { u64 v; s32 w[2]; } Wide;
+    void fn_800179FC(void *, const char *, ...);
+    void fn_8009429C(void *, s32 *);
+    u64 fn_803ADAB8(Pair *, const char *);
+    void *fn_800A3B68(void *, s32, s32, s32, s32);
+    s32 fn_800A3CB4(s32, s32);
+    void *fn_8009AE4C(void);
+    extern M2C_UNK lbl_803EA230[30];
+    extern char lbl_8056F360[7];
+    const char *msg = (const char *) lbl_803EA230;
+    Wide sp18;
+    s32 sp14, sp10, spC, sp8;
+    void *obj;
+
+    obj = (void *) fn_800A6B60();
+    if (obj == NULL) {
+        fn_800179FC(arg0, msg + 0x19C);
+        sp14 = 0;
+        fn_8009429C(arg0, &sp14);
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x98) == 0) {
+        fn_800179FC(arg0, msg + 0x1B0);
+        sp10 = 0;
+        fn_8009429C(arg0, &sp10);
+        return;
+    }
+    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    case 0:
+        M2C_FIELD(obj, u32 *, 4) = M2C_FIELD(obj, u32 *, 4) & 0xFFFF7FFF;
+        if (M2C_FIELD(arg0, void **, 0x94) == NULL) {
+            sp18.v = fn_803ADAB8((Pair *) ((u8 *) arg0 + 0xA4), lbl_8056F360);
+            M2C_FIELD(arg0, void **, 0x94) = fn_800A3B68(obj, M2C_FIELD(arg0, s32 *, 0x98), sp18.w[1], 1, 0);
+        }
+        {
+            void *obj2 = (void *) fn_800A3CB4((s32) obj, (s32) M2C_FIELD(arg0, void **, 0x94));
+            if (obj2 == NULL) {
+                fn_800179FC(arg0, msg + 0x1C4);
+                spC = 0;
+                fn_8009429C(arg0, &spC);
+                break;
+            }
+            M2C_FIELD(obj2, u32 *, 4) = M2C_FIELD(obj2, u32 *, 4) | 0x1000;
+            M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) | 0x8000;
+            M2C_FIELD(fn_8009AE4C(), void **, 0x1E4) = M2C_FIELD(arg0, void **, 0x94);
+            M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58) + 1;
+        }
+        break;
+    case 1:
+        if (fn_800A3CB4((s32) obj, (s32) M2C_FIELD(arg0, void **, 0x94)) != 0) {
+            break;
+        }
+        M2C_FIELD(arg0, void **, 0x94) = NULL;
+        M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF7FFF;
+        sp8 = 0;
+        fn_8009429C(arg0, &sp8);
+        break;
+    }
+}
+
 s32 fn_8008E124(void) {
     s32 fn_8008D6FC();
     s32 fn_80095D1C(M2C_UNK);
