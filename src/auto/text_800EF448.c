@@ -3,12 +3,6 @@
 #include "common.h"
 void fn_8039E528(void *, const void *);
 extern const f32 lbl_80572EA0, lbl_80572EA8, lbl_80572EAC;
-static inline void SetPosW(void *p, f32 x, f32 y, f32 z, f32 w) {
-    M2C_FIELD(p, f32 *, 0xBC) = x;
-    M2C_FIELD(p, f32 *, 0xC4) = z;
-    M2C_FIELD(p, f32 *, 0xC0) = y;
-    M2C_FIELD(p, f32 *, 0xC8) = w;
-}
 extern void *lbl_8056FF40;
 extern void *lbl_8056FFC8;
 s32 fn_80188764(void);
@@ -10947,16 +10941,17 @@ void *fn_801100C0(void *arg0) {
     UnkVec4_1045 vec;
     s32 rot[3];
     UnkVec4_1045 tmp;
-    void *owner;
-    void *p;
     s32 manager;
+    void *p;
+    void *owner;
     owner = M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C);
-    fn_803A11D0(&tmp.x, (f32 *)((u8 *)owner+0xBC), (s32)((u8 *)lbl_803BCCB0 + M2C_FIELD(arg0,s32 *,0x6C)*0x14+4));
+    fn_803A11D0(&tmp.x, (f32 *)((u8 *)owner+0xBC), (s32)(lbl_803BCCB0 + M2C_FIELD(arg0,s32 *,0x6C)*5+1));
+    manager = lbl_8056FF88;
     vec = tmp;
     rot[2] = 0;
     rot[1] = 0;
     rot[0] = 0;
-    if (lbl_8056FF88 != 0) manager = M2C_FIELD(lbl_8056FF88,s32 *,0x88);
+    if (manager != 0) manager = M2C_FIELD(manager,s32 *,0x88);
     else manager = 0;
     p = fn_801C39F0(manager,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x90),0,1,&vec,rot,-1);
     if (p == NULL) return NULL;
