@@ -325,10 +325,14 @@ else str=fn_803ACD98(&p->str,arg2,len,0);
 p->str=str;
 } else p->str=0;
 {
-Value12E34 temp;
+PlainValue12E34 temp;
 temp.value=M2C_FIELD(arg0,s32 *,0xD8);
 temp.str=0; temp.flags=0;
 fn_803AF53C(p,lbl_8056F580,&temp);
+if((u32)&temp != 0) {
+str=temp.str;
+if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
+}
 }
 cursor=(u8 *)arg0;
 for(i=0;i<M2C_FIELD(arg0,s32 *,0xD4);cursor+=8,i++) {
