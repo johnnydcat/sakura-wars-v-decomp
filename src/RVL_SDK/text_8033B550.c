@@ -1468,6 +1468,36 @@ s32 fn_80342420(s32 arg0) {
     return arg0;
 }
 
+u32 fn_80342450(void *arg0, u32 size, s32 align) {
+M2C_UNK fn_803519D0(void *);
+M2C_UNK fn_80351AB0(void *);
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+u32 result;
+if(size==0) size=1;
+size=(size+3)&~3;
+if(M2C_FIELD(arg0,u32 *,0x38)&4) fn_803519D0((u8 *)arg0+0x20);
+if(align>=0) {
+u32 start=M2C_FIELD(arg0,u32 *,0x3C);
+result=(start+align-1)&~(align-1);
+size+=result;
+if(size>M2C_FIELD(arg0,u32 *,0x40)) result=0;
+else {
+if(M2C_FIELD(arg0,u32 *,0x38)&1) memset((void *)start,0,size-start);
+M2C_FIELD(arg0,u32 *,0x3C)=size;
+}
+} else {
+u32 end=M2C_FIELD(arg0,u32 *,0x40);
+result=(end-size)&~(-align-1);
+if(result<M2C_FIELD(arg0,u32 *,0x3C)) result=0;
+else {
+if(M2C_FIELD(arg0,u32 *,0x38)&1) memset((void *)result,0,end-result);
+M2C_FIELD(arg0,u32 *,0x40)=result;
+}
+}
+if(M2C_FIELD(arg0,u32 *,0x38)&4) fn_80351AB0((u8 *)arg0+0x20);
+return result;
+}
+
 void fn_80342570(void *arg0, s32 arg1) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
@@ -3935,6 +3965,8 @@ s32 fn_80351DD0(s32 final, u32 event) {
     return err == 0;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_80352000(void) {
  M2C_UNK __OSStopPlayRecord(void);
  s32 __OSUnRegisterStateEvent(void);
@@ -3976,7 +4008,7 @@ void fn_80352000(void) {
  lbl_8057076C=1; OSDisableScheduler(); __OSShutdownDevices(5); OSEnableScheduler(); __OSLaunchMenu();
  } else { OSDisableScheduler(); __OSShutdownDevices(2); fn_80355370(); }
 }
-
+#pragma pop
 #pragma push
 #pragma dont_inline on
 void fn_80352120(s32 arg0) {
