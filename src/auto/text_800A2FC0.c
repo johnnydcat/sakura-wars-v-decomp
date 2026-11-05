@@ -18045,8 +18045,9 @@ extern "C" M2C_UNK fn_800DB784(void *arg0, s32 arg1) {
  void *fn_8037D1B4(void *, s32, s32, s32);
  extern s32 lbl_803ED728[3];
  extern const f32 lbl_805720D0, lbl_805720D4, lbl_805720D8, lbl_805720DC;
- void *p;
+ s32 b;
  void *obj;
+ void *p;
  fn_800D7E74(arg0,arg1);
  M2C_FIELD(arg0,s32 *,0x50)=0;
  M2C_FIELD(arg0,void **,0x10)=lbl_803ED858;
@@ -18073,7 +18074,7 @@ extern "C" M2C_UNK fn_800DB784(void *arg0, s32 arg1) {
  p=M2C_FIELD(arg0,void **,0x6C);
  if(p) { delete (VDeleteC4224 *)p; M2C_FIELD(arg0,void **,0x6C)=0; }
  obj=fn_8000D760(0x24);
- if(obj) { s32 b=fn_8000F530(); obj=fn_8037D1B4(obj,fn_8000F660(1),b,0x40); }
+ if(obj) { b=fn_8000F530(); obj=fn_8037D1B4(obj,fn_8000F660(1),b,0x40); }
  M2C_FIELD(arg0,void **,0x6C)=obj;
  M2C_FIELD(obj,s32 *,0x18)=0;
  fn_800D8B90((s32)arg0,1,0x80,0x80);
@@ -22551,9 +22552,9 @@ M2C_UNK fn_8037EDD0(s32,s32,s32);
 M2C_UNK fn_8037EEDC(s32,u8,s32);
 u8 *digits,*bits;
 u32 size;
+s32 count;
 u8 *first,*write;
 u32 end;
-s32 count;
 u32 carry;
 u8 *digit;
 u32 j,start;
@@ -22574,9 +22575,9 @@ digit=digits+j;
 if(*digit&1) { carry=digit[1]; digit[1]=carry+10; }
 *digit=(u32)*digit>>1;
 }
-*write++=digits[j]&1; count++;
+bits[count++]=digits[j]&1;
 digits[j]=(u32)digits[j]>>1;
-if(*first==0) {start++; first++;}
+if(digits[start]==0) start++;
 } while(start!=arg1);
 pos=0;
 n=(count-1)/8+1;
