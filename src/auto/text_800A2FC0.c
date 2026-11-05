@@ -8117,6 +8117,7 @@ extern "C" void *fn_800CA170(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma cplusplus reset
 
 void fn_800CA210(void *arg0) {
 void *fn_8001787C(s32);
