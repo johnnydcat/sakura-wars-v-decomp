@@ -281,6 +281,9 @@ struct StreamOwner : StreamBase {
     virtual s32 open(s32);
     virtual void close();
 };
+extern "C" static inline void StreamOwner_open(s32 p, s32 a) { ((StreamOwner *)p)->open(a); }
+extern "C" static inline void StreamOwner_close(s32 p) { ((StreamOwner *)p)->close(); }
+extern "C" static inline void StreamOwner_destroy(s32 p, s32 a) { ((StreamOwner *)p)->destroy(a); }
 struct StreamRef {
     s32 magic;
     s32 flags;
@@ -6112,7 +6115,8 @@ f32 fn_8037775C(const void *arg0, const void *arg1) {
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_prologue on
+#pragma opt_propagation on
 f32 fn_80377790(void *a,void *b,f32 *arg2) {
  f32 *arg0=(f32*)a,*arg1=(f32*)b;
  M2C_UNK fn_803A1100(f32 *,f32 *);
@@ -6150,6 +6154,9 @@ f32 fn_80377A4C(f32 *arg0, f32 *arg1, f32 *arg2) {
     f32 d1;
     f32 d2;
     f32 t;
+    f32 x;
+    f32 y;
+    f32 z;
 
     fn_803A1100(sp8, arg1 + 4);
     d0 = fn_803A10FC(sp8, arg1);
@@ -6161,9 +6168,12 @@ f32 fn_80377A4C(f32 *arg0, f32 *arg1, f32 *arg2) {
     if (arg2 != NULL) {
         t = (d0 - d1) / d2;
         M2C_FIELD(arg2, f32 *, 0xC) = lbl_805757B4;
-        M2C_FIELD(arg2, f32 *, 0x8) = M2C_FIELD(arg0, f32 *, 0x18) * t + M2C_FIELD(arg0, f32 *, 0x8);
-        M2C_FIELD(arg2, f32 *, 0x0) = M2C_FIELD(arg0, f32 *, 0x10) * t + M2C_FIELD(arg0, f32 *, 0x0);
-        M2C_FIELD(arg2, f32 *, 0x4) = M2C_FIELD(arg0, f32 *, 0x14) * t + M2C_FIELD(arg0, f32 *, 0x4);
+        x = M2C_FIELD(arg0, f32 *, 0x18) * t + M2C_FIELD(arg0, f32 *, 0x8);
+        y = M2C_FIELD(arg0, f32 *, 0x10) * t + M2C_FIELD(arg0, f32 *, 0x0);
+        z = M2C_FIELD(arg0, f32 *, 0x14) * t + M2C_FIELD(arg0, f32 *, 0x4);
+        M2C_FIELD(arg2, f32 *, 0x8) = x;
+        M2C_FIELD(arg2, f32 *, 0x0) = y;
+        M2C_FIELD(arg2, f32 *, 0x4) = z;
     }
     return lbl_805757B0;
 }
