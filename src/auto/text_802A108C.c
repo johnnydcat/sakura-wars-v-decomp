@@ -801,6 +801,44 @@ s32 fn_802A26F0(void *arg0, u32 index, u32 entry, void *out) {
 }
 
 #pragma cplusplus on
+extern "C" s32 fn_802A2700(s32 self,s32 arg1,s32 arg2,s32 arg3) {
+ char buf1[256],buf2[256];
+ Info802A2A50 info;
+ u32 entry[6];
+ s32 direct[4];
+ u32 index[2];
+ VFileSys *arg0=(VFileSys*)self;
+ s32 len1,b,c;
+ char *path;
+ s32 len2;
+ if(!fn_802A3700(arg0->unk4,arg1,direct)) return 0;
+ path=(char*)direct[2];
+ if(path) {
+ c=direct[0];
+ if(isAbsolutePath(path)) {} else {
+ len1=strlen(path); len2=strlen(arg0->root);
+ if((u32)(len1+len2)>=256) return 0;
+ fn_8021C474(buf1,arg0->root,len2+1);
+ fn_8021C4E4(buf1,path,len1+1);
+ path=buf1;
+ }
+ return arg0->openPath(arg2,arg3,path,0,c);
+ }
+ if(!fn_802A3800(arg0->unk4,arg1,0,index)) return 0;
+ if(!fn_802A3350(arg0->unk4,index[0],&info)) return 0;
+ if(!fn_802A3460(arg0->unk4,index[0],index[1],entry)) return 0;
+ path=info.path; b=info.unk8+entry[1]; c=entry[2];
+ if(path) {
+ if(isAbsolutePath(path)) {} else {
+ len1=strlen(path); len2=strlen(arg0->root);
+ if((u32)(len1+len2)>=256) return 0;
+ fn_8021C474(buf2,arg0->root,len2+1);
+ fn_8021C4E4(buf2,path,len1+1); path=buf2;
+ }
+ return arg0->openPath(arg2,arg3,path,b,c);
+ }
+ return arg0->openId(arg2,arg3,b,c);
+}
 extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct { s32 a; char *path; s32 b; s32 c; s32 d; s32 e; } info;
     char buf[256];
