@@ -11837,7 +11837,7 @@ s32 *fn_800E1BD0(void *arg0) {
 u32 VIGetTvFormat(void);
 extern u8 lbl_803EDCE0[],lbl_803EF1E0[],lbl_803F06E0[],lbl_803F1BE0[],lbl_803F30E0[],lbl_803F4600[],lbl_803F5AE0[];
 extern void *lbl_8044AE10[];
-extern f32 lbl_805721C0,lbl_805721C4,lbl_805721C8;
+extern const f32 lbl_805721C0,lbl_805721C4,lbl_805721C8;
 M2C_FIELD(arg0,s32 *,0)=0;
 M2C_FIELD(arg0,f32 *,0xC)=lbl_805721C0;
 M2C_FIELD(arg0,f32 *,0x10)=lbl_805721C0;
@@ -11865,8 +11865,8 @@ return arg0;
 #pragma cplusplus reset
 
 void fn_800E1CC0(void *arg0) {
-    extern f32 lbl_805721C0;
-    extern f32 lbl_805721C4;
+    extern const f32 lbl_805721C0;
+    extern const f32 lbl_805721C4;
     extern f32 lbl_805721CC;
     extern f32 lbl_805721D0;
     f32 timer;
