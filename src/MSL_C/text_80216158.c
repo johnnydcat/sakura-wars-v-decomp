@@ -2125,6 +2125,38 @@ f64 fn_80220964(f64 x, s32 arg0) {
     return fn_802242C8(x, sp8);
 }
 
+f64 fn_80220C70(f64 y, f64 x) {
+f64 fn_80223C80(f64);
+extern const f64 lbl_80574B70,lbl_80574B78,lbl_80574B80,lbl_80574B88,lbl_80574B90,lbl_80574B98,lbl_80574BA0,lbl_80574BA8,lbl_80574BB0,lbl_80574BB8,lbl_80574BC0;
+f64 z;
+s32 hx,hy,ix,iy,k,m;
+u32 lx,ly;
+hx=*(s32 *)&x; lx=((u32 *)&x)[1]; ix=hx&0x7FFFFFFF;
+hy=*(s32 *)&y; ly=((u32 *)&y)[1]; iy=hy&0x7FFFFFFF;
+if((u32)(ix|((lx|-lx)>>31))>0x7FF00000 || (u32)(iy|((ly|-ly)>>31))>0x7FF00000) return x+y;
+if(((hx-0x3FF00000)|lx)==0) return fn_80223C80(y);
+m=((hy>>31)&1)|((hx>>30)&2);
+if((iy|ly)==0) {
+switch(m) { case 0: case 1: return y; case 2: return lbl_80574B70; case 3:return lbl_80574B78; }
+}
+if((ix|lx)==0) return hy<0 ? lbl_80574B80 : lbl_80574B88;
+if(ix==0x7FF00000) {
+if(iy==0x7FF00000) { switch(m) {case 0:return lbl_80574B90;case 1:return lbl_80574B98;case 2:return lbl_80574BA0;case 3:return lbl_80574BA8;} }
+else {switch(m) {case 0:return lbl_80574BB0;case 1:return lbl_80574BB8;case 2:return lbl_80574B70;case 3:return lbl_80574B78;}}
+}
+if(iy==0x7FF00000) return hy<0 ? lbl_80574B80 : lbl_80574B88;
+k=(iy-ix)>>20;
+if(k>60) z=lbl_80574B88;
+else if(hx<0 && k< -60) z=lbl_80574BB0;
+else z=fn_80223C80(__fabs(y/x));
+switch(m) {
+case 0:return z;
+case 1: *(u32 *)&z ^= 0x80000000; return z;
+case 2:return lbl_80574B70-(z-lbl_80574BC0);
+default:return (z-lbl_80574BC0)-lbl_80574B70;
+}
+}
+
 #pragma fp_contract off
 f64 fn_802214FC(f64 x) {
 f64 fn_80221248(f64);
