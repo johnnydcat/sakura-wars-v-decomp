@@ -372,6 +372,7 @@ void fn_80325540(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_80325630(s32,s32,s32,s32,Color32 *);
 void fn_80325630(s32,s32,s32,s32,Color32 *);
+#pragma cplusplus off
 void fn_80325B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Color32 *colors, u32 alpha) {
 Color32 out[4];
 Color32 tmp;
@@ -393,7 +394,6 @@ dst->channel.a=tmp.channel.a;
 }
 fn_80325630(arg0,arg1,arg2,arg3,(Color32 *)(colors ? (u32)out : 0));
 }
-#pragma cplusplus reset
 void *fn_80325FB0(void *arg0) {
     M2C_UNK memset(void *, s32, s32);
     M2C_UNK fn_80345F00(void *);
@@ -747,7 +747,7 @@ extern "C" void fn_80327060(f32 *out, f32 *in) {
 f32 fn_8032F250(f32);
 f32 fn_8032F1D0(f32);
 Pair32 origin;
-f32 c,s,d,e,a,b,x,y,nx,ny;
+f32 c,s;
 f32 angle;
 origin.x=lbl_803D8448[4];
 origin.y=lbl_803D8448[4];
@@ -755,13 +755,17 @@ angle=in[2];
 c=fn_8032F250(lbl_803D8448[5]*angle);
 angle=in[2];
 s=fn_8032F1D0(lbl_803D8448[5]*angle);
+{
+f32 nx,ny,x,y,z,d,e,a,b;
+z=lbl_803D8448[6];
 a=c*in[3]; b=-s*in[4]; d=s*in[3]; e=c*in[4];
 x=in[0]+origin.x; y=in[1]+origin.y;
 nx=-origin.x; ny=-origin.y;
-out[0]=a;out[1]=b;out[2]=lbl_803D8448[6];
-out[4]=d;out[5]=e;out[6]=lbl_803D8448[6];
+out[0]=a;out[1]=b;out[2]=z;
+out[4]=d;out[5]=e;out[6]=z;
 out[3]=b*ny+(x+a*nx);out[7]=e*ny+(y+d*nx);
-out[8]=lbl_803D8448[6];out[9]=lbl_803D8448[6];out[10]=lbl_803D8448[7];out[11]=lbl_803D8448[6];
+out[8]=z;out[9]=z;out[10]=lbl_803D8448[7];out[11]=z;
+}
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -949,11 +953,10 @@ extern "C" void fn_8032A170(VNode8032A *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma sdata_threshold 0
+#pragma sdata2_threshold 0
 #pragma cplusplus on
 extern "C" void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index) {
     extern const f32 lbl_803D8460[];
-    extern const f64 lbl_803D8470[];
     M2C_UNK fn_80315140(void *, s32);
     u16 fn_80315180(void *);
     u16 fn_80315160(void *);
@@ -961,13 +964,12 @@ extern "C" void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index) {
     s32 *p;
     f32 y;
     u16 x;
-    union { f64 d; u32 w[2]; } cy, cx;
     if(index >= obj->unk50_0) { out->x=lbl_803D8460[0]; out->y=lbl_803D8460[0]; return; }
     data = *(Quad32 *)(obj->unk58 + (u8)index*32);
     fn_80315140(&data,0);
-    cy.w[1]=fn_80315180(&data); cy.w[0]=0x43300000; y=cy.d-lbl_803D8470[0];
+    y=fn_80315180(&data);
     x=fn_80315160(&data);
-    cx.w[1]=x; cx.w[0]=0x43300000; out->y=y; out->x=cx.d-lbl_803D8470[0];
+    out->y=y; out->x=x;
 }
 #pragma cplusplus on
 #pragma pop
