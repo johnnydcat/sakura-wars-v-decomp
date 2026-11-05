@@ -1,6 +1,6 @@
 /* Functions from 0x8032B2C0 to 0x8032B800, found by decomp-toolkit. */
 #include "common.h"
-extern const f32 lbl_803D8498;
+extern const f32 lbl_803D8498 __attribute__((section(".rodata")));
 void fn_80328D20(void *, u8);
 void fn_80328FA0(void *, u32, s32);
 void fn_80328DB0(void *, u32);
@@ -132,7 +132,8 @@ extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
     arg0->fn68(sp8);
 }
 
-void fn_8032B510(void *arg0, s32 arg1) {
+#pragma cplusplus on
+extern "C" void fn_8032B510(void *arg0, s32 arg1) {
  f32 zero[2]; f32 size[2]; Color8032B2C0 copy, color;
  u32 n; void *p; u32 flags; u8 *dst; int equal;
  p=M2C_FIELD(arg0,void**,0x28);
@@ -158,7 +159,6 @@ void fn_8032B510(void *arg0, s32 arg1) {
  }
  }
 }
-
 #pragma cplusplus off
 void fn_8032B680(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + (arg2 * 4)), s32 *, 0xD4);
