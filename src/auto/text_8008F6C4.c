@@ -254,8 +254,8 @@ M2C_UNK fn_800179FC(void*,char*,...);
 void fn_8009429C(void*,s32*);
 extern char lbl_803EA988[];
 s32 a,b,c;
-s32 i;
 void *p;
+s32 i;
 switch(M2C_FIELD(arg0,s32*,0x58)) {
 case 0:
 fn_80092018(arg0);
