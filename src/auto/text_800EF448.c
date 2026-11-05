@@ -140,6 +140,10 @@ extern "C" M2C_UNK fn_803ABC68(void *);
 extern "C" M2C_UNK fn_8018DBE0(void *);
 extern "C" M2C_UNK fn_801C19FC(s32);
 extern "C" M2C_UNK fn_801B2D40(void *);
+extern "C" M2C_UNK fn_8036BD48(s32, s32, s32);
+extern "C" s32 fn_8010DA0C(void);
+extern "C" M2C_UNK fn_801B4214(s32, s32);
+extern "C" M2C_UNK fn_801B41DC(s32, s32);
 #pragma cplusplus reset
 
 static inline void Actor_SetF0(void *arg0, s32 x) {
@@ -9332,6 +9336,13 @@ extern "C" void fn_8010CA98(void *arg0) {
     }
     fn_801A47CC((s32) arg0);
 }
+
+void fn_8010CB0C(void *arg0) {
+    M2C_UNK fn_803ABC68(void *);
+
+    fn_803ABC68(arg0);
+}
+
 #pragma cplusplus reset
 
 void *fn_8010CE14(s32 arg0) {
