@@ -1,6 +1,9 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 #pragma cplusplus on
+class HashCache { public: u8 pad[16]; virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 load(u32, u32, u32); };
+#pragma cplusplus reset
+#pragma cplusplus on
 class StreamTarget;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
@@ -5800,7 +5803,7 @@ extern "C" void *fn_80374CF4(void *arg0, s32 arg1) {
     extern u8 lbl_80439390[];
     extern u8 lbl_803DF4E0[];
     Obj *child;
-    s32 offset;
+    u32 offset;
     s32 i;
 
     if (arg0 != NULL) {
@@ -10610,6 +10613,8 @@ void fn_8038296C(void) {
     lbl_80570AA8 = 0;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_8038297C(void *arg0) {
     typedef struct Mgr Mgr;
     typedef struct MgrVt {
@@ -10665,8 +10670,7 @@ s32 fn_8038297C(void *arg0) {
     fn_80382554(0);
     return 1;
 }
-
-#pragma dont_inline on
+#pragma pop
 void *fn_80382AAC(void *arg0, s32 arg1) {
     void *fn_80381E54(void *, s32);
     void *fn_80381CB4(void *, s32);
@@ -11112,8 +11116,8 @@ s32 fn_80384414(void *arg0, TagTable *arg1, s32 arg2) {
 #pragma scheduling on
 void fn_80384504(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 flags) {
  void fn_8039E2A8(s32,s32,u8 *);
- u8 *node;
- s32 count;
+ register u8 *node;
+ register s32 count;
  s32 current;
  s32 result;
  u16 *arg4;
