@@ -37,6 +37,9 @@ s32 fn_80188764(void);
 typedef struct GroupEntry { s32 id; u32 count; u32 *list; s32 unkC; } GroupEntry;
 static inline GroupEntry *group_find(void *mgr, s32 id) {
     u32 i;
+    extern void *lbl_8056FF68;
+    mgr = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    id = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
     for (i = 0; i < M2C_FIELD(mgr, u32 *, 0xB7C); i++) {
         if (id == M2C_FIELD(mgr, GroupEntry **, 0xB80)[i].id) {
             return &M2C_FIELD(mgr, GroupEntry **, 0xB80)[i];
