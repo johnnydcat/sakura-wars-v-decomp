@@ -13976,13 +13976,14 @@ void fn_800D3434(void *arg0) {
 #pragma cplusplus on
 extern "C" VMotion *fn_8000B3AC(s32,s32);
 extern "C" M2C_UNK fn_8039E338(void*,void*,void*);
+#pragma cplusplus on
 extern "C" void fn_800D35D8(void *arg0) {
     extern const f32 lbl_80572074, lbl_80572078, lbl_8057207C;
     f32 matrix[12];
     Vec4B111C position;
     f32 x=lbl_80572074, y=x;
-    s32 i;
     u8 *p;
+    s32 i;
     ((M2C_UNK (*)(void*))fn_8039E28C)(matrix);
     p=(u8*)arg0;
     for(i=0;i<8;i++,p+=4) {
@@ -14000,9 +14001,9 @@ extern "C" void fn_800D35D8(void *arg0) {
         position.x=x; position.y=y; position.z=lbl_80572074;
         fn_8039E338(matrix,matrix,&position);
     }
-    MotionCall03(M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,s32*,0x54)*4,void**,0x70),13,1);
+    M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,s32*,0x54)*4,VMotion**,0x70)->v03(13,1);
     fn_8001B480(M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,s32*,0x54)*4,s32*,0x70),12,1,0);
-    MotionCall03(M2C_FIELD(arg0,void**,0x6C),14,1);
+    M2C_FIELD(arg0,VMotion**,0x6C)->v03(14,1);
     fn_8001B480(M2C_FIELD(arg0,s32*,0x6C),14,1,M2C_FIELD(arg0,s32*,0x54));
 }
 #pragma cplusplus reset
