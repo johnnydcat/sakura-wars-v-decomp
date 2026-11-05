@@ -5105,6 +5105,65 @@ void fn_80371988(void *arg0, void *arg1) {
     fn_8039E2A8((s32)arg0, (s32)&m, (u8 *)arg1);
 }
 
+void fn_80371B44(void *arg0, void *arg1) {
+    typedef struct { f32 x, y, z, w; } Q4;
+    typedef struct { f32 m[3][4]; } M34;
+    void fn_8039E28C(u8 *);
+    void fn_8039E2A8(s32, s32, u8 *);
+    void fn_8039E338(s32, s32, void *);
+    void fn_8039E528(void *, void *);
+    void fn_8039E750(void *, void *, void *);
+    void fn_8039EA04(void *, void *, s32);
+    void fn_8039F828(void *, void *);
+    M2C_UNK fn_803A1018(s32, void *, void *);
+    f32 fn_803A10FC(f32 *, f32 *);
+    M2C_UNK fn_803A1100(f32 *, f32 *);
+    extern u8 lbl_803D9D68[];
+    extern u8 lbl_803D9D78[];
+    extern const f32 lbl_80575770;
+    extern const f32 lbl_80575774;
+    extern const f32 lbl_80575778;
+    extern const f32 lbl_8057577C;
+    extern const f32 lbl_80575780;
+    M34 m;
+    M34 rot;
+    Q4 a;
+    Q4 b;
+    Q4 trans;
+    Q4 neg;
+    Q4 q;
+    Q4 cross;
+    f32 s;
+    f32 inv;
+    fn_8039E28C((u8 *)&m);
+    fn_8039E750(&a, arg1, lbl_803D9D68);
+    fn_803A1100(&a.x, &a.x);
+    fn_8039E528(&b, arg1);
+    b.x = lbl_80575770;
+    fn_803A1100(&b.x, &b.x);
+    fn_8039E750(&b, lbl_803D9D78, &b);
+    s = fn_8039DF20(lbl_80575774 * (lbl_80575778 + fn_803A10FC(&a.x, &b.x)));
+    if (s < lbl_8057577C) {
+        fn_8039EA04(arg0, arg1, 0x8000);
+        return;
+    }
+    inv = lbl_80575778 / s;
+    fn_803A1018((s32)&cross, &a, &b);
+    q.x = cross.x * inv;
+    q.y = cross.y * inv;
+    q.z = cross.z * inv;
+    q.w = lbl_80575780 * s;
+    fn_8039F828(&rot, &q);
+    fn_8039E528(&trans, arg1);
+    neg.x = -trans.x;
+    neg.y = -trans.y;
+    neg.z = -trans.z;
+    fn_8039E338((s32)&m, (s32)&m, &trans);
+    fn_8039E2A8((s32)&m, (s32)&m, (u8 *)&rot);
+    fn_8039E338((s32)&m, (s32)&m, &neg);
+    fn_8039E2A8((s32)arg0, (s32)&m, (u8 *)arg1);
+}
+
 void fn_80371D00(void *arg0, void *arg1) {
     typedef struct { f32 x, y, z, w; } Q4;
     typedef struct { f32 m[3][4]; } M34;
