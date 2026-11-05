@@ -1308,8 +1308,8 @@ void *fn_801691DC(s32 arg0, s32 arg1) {
 void *fn_801692F4(s32 arg0) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    Variant v2;
     Variant v;
+    Variant v2;
     s32 value;
     void *obj;
     s32 count;
