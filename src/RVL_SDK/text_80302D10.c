@@ -3014,7 +3014,7 @@ void lowCallback(s32 arg0) {
     lowDone_8056F778 = 1;
 }
 
-#pragma peephole off
+#pragma opt_dead_code off
 s32 __DVDCheckDevice(void) {
  void OSFatal(Color,Color,const char*);
  u32 OSGetPhysicalMem2Size(void);void __OSGetIOSRev(void*);
@@ -3073,7 +3073,7 @@ s32 __DVDCheckDevice(void) {
  unavailable:return 0;
  fatal:__DVDShowFatalMessage();return 0;
 }
-#pragma peephole reset
+#pragma opt_dead_code reset
 
 s32 fn_8030A350(s32 arg0, void *arg1) {
     M2C_UNK OSReport(const void *, ...);
@@ -6277,20 +6277,24 @@ void fn_80312380(u32 arg0, u32 arg1) {
     }
     case 10:
         if (arg1 != 0) {
-            M2C_FIELD(__GXData, u8 *, 0x524) = 1;
-            M2C_FIELD(__GXData, u8 *, 0x525) = 0;
-            M2C_FIELD(__GXData, u32 *, 0x520) = arg1;
+            void *gx = __GXData;
+            M2C_FIELD(gx, u8 *, 0x524) = 1;
+            M2C_FIELD(gx, u8 *, 0x525) = 0;
+            M2C_FIELD(gx, u32 *, 0x520) = arg1;
         } else {
-            M2C_FIELD(__GXData, u8 *, 0x524) = 0;
+            void *gx = __GXData;
+            M2C_FIELD(gx, u8 *, 0x524) = 0;
         }
         break;
     case 11:
         if (arg1 != 0) {
-            M2C_FIELD(__GXData, u8 *, 0x525) = 1;
-            M2C_FIELD(__GXData, u8 *, 0x524) = 0;
-            M2C_FIELD(__GXData, u32 *, 0x520) = arg1;
+            void *gx = __GXData;
+            M2C_FIELD(gx, u8 *, 0x525) = 1;
+            M2C_FIELD(gx, u8 *, 0x524) = 0;
+            M2C_FIELD(gx, u32 *, 0x520) = arg1;
         } else {
-            M2C_FIELD(__GXData, u8 *, 0x525) = 0;
+            void *gx = __GXData;
+            M2C_FIELD(gx, u8 *, 0x525) = 0;
         }
         break;
     case 12: {
@@ -6347,7 +6351,6 @@ void fn_80312380(u32 arg0, u32 arg1) {
     case 23:
     case 24:
     case 25:
-    default:
         break;
     }
     if (M2C_FIELD(__GXData, u8 *, 0x524) != 0 || M2C_FIELD(__GXData, u8 *, 0x525) != 0) {
