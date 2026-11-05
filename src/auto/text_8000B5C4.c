@@ -1782,9 +1782,9 @@ len=strlen(buffer);
 }
 vsnprintf(buffer+len,510-len,arg2,arg3);
 len=strlen(buffer);
-end=buffer+len;
-*end++='\n';
-*end=0;
+buffer[len]='\n';
+end=len+buffer;
+end[1]=0;
 fn_8000EC04(arg0,(s32)buffer);
 }
 
@@ -9237,7 +9237,7 @@ s32 fn_8002C8F4(void) {
 }
 
 void fn_8002CA14(void *arg0) {
-    M2C_UNK fn_80022370(s32, s32, s32, s32);
+
     s32 n;
 
     if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0x34) == 0) {
@@ -16770,9 +16770,7 @@ void fn_80052014(void *arg0, void *arg1) {
  u32 raw;
  void *p;
  if(!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
- if(M2C_FIELD(arg0,void **,0x38)!=0) goto draw;
- return;
- draw:
+ if(M2C_FIELD(arg0,void **,0x38)!=0) {
  if(arg1) {
  fn_8039E270(matrix,arg1);
  fn_8039E28C(arg1);
@@ -16789,6 +16787,7 @@ void fn_80052014(void *arg0, void *arg1) {
  fn_8036E3A4();
  M2C_FIELD(arg0,f32 *,0x98)=lbl_805714E8;
  if(arg1) fn_8039E270(arg1,matrix);
+ } else return;
  }
 }
 #pragma global_optimizer reset
