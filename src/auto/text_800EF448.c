@@ -68,6 +68,7 @@ typedef struct { u8 pad[0x28]; Pair pairs[10]; } Entry;
 typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 extern const UnkVec4_1045 lbl_803BD4B0, lbl_803BD4C0;
 extern const UnkVec4_1045 lbl_803BCF60;
+typedef struct { u8 pad[0x4D4]; u32 kind; } KindView80114908;
 extern f32 lbl_80572820, lbl_80572824, lbl_80572828, lbl_8057282C;
 extern u8 lbl_803FD9C8[];
 extern u8 lbl_803F84EC[];
