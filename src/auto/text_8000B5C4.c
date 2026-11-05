@@ -18332,18 +18332,11 @@ s32 fn_80062D1C(void) {
     return 0;
 }
 
-f32 fn_80063374(void *arg0, void *arg1, void *arg2) {
-    typedef struct {
-        f32 x;
-        f32 y;
-        f32 z;
-        f32 w;
-    } Vec4;
-    f32 fn_803787CC();
-    M2C_UNK fn_803A1240();
-    Vec4 in;
-    Vec4 tmp;
-    Vec4 out;
+#pragma cplusplus on
+extern "C" f32 fn_80063374(void *arg0, void *arg1, void *arg2) {
+    Vec4_80048EF0 in;
+    Vec4_80048EF0 tmp;
+    Vec4_80048EF0 out;
     f32 *src;
 
     src = (f32 *)arg1;
@@ -18355,6 +18348,7 @@ f32 fn_80063374(void *arg0, void *arg1, void *arg2) {
     tmp = out;
     return fn_803787CC(arg2, arg0, &in, tmp) - src[8];
 }
+#pragma cplusplus reset
 
 #pragma push
 #pragma dont_inline on
