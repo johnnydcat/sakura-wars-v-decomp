@@ -1535,7 +1535,7 @@ M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputC
 }
 #pragma global_optimizer reset
 s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
-    M2C_UNK fn_8039EF84(s32, s32, f32, f32);
+    
     void fn_8039FBA4(f32 *, f32 *);
     extern const f32 lbl_80575958;
     extern const f32 lbl_8057595C;
@@ -2211,6 +2211,7 @@ void fn_8039F828(f32*,const f32*);
 extern s32 lbl_80570AE8;
 f32 m[12];
 f32 q[4];
+f32 w,z,y,x;
 u16 mask;
 s32 dst,src,index;
 while(node) {
@@ -2221,7 +2222,6 @@ src=(s32)arg2+index*0x30;
 fn_8039E270(dst,arg4);
 if(mask&0x8000) fn_8039E2BC(dst,src);
 if(mask&0x4000) {
-f32 w,z,y,x;
 x=M2C_FIELD(src,f32*,0x10);
 y=M2C_FIELD(src,f32*,0x14);
 z=M2C_FIELD(src,f32*,0x18);
@@ -2782,10 +2782,10 @@ s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     typedef struct { f32 x, y, z; u32 c; } V;
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
-    s32 i;
-    s32 j;
     s32 total;
+    s32 i;
     V *src;
+    s32 j;
     f32 v[3];
     V buf[256];
 
