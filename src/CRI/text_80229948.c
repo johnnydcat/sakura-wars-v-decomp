@@ -10304,29 +10304,29 @@ void fn_802580C8(void) {
     extern void fn_8025ED50();
     extern void fn_8025F704();
     extern u8 lbl_80471E28[];
-    Unk802580C8 *p = (Unk802580C8 *)lbl_80471E28;
+    Unk802580C8Entry *p = (Unk802580C8Entry *)lbl_80471E28;
     void *f = fn_8025ED50;
 
-    memset(&p->a, 0, 0x28);
-    memset(&p->b, 0, 0x50);
-    memset(&p->c, 0, 0x28);
-    memset(&p->d, 0, 0x28);
-    memset(&p->e, 0, 0x28);
-    p->a.unk4 = f;
-    p->a.unk8 = f;
-    p->a.unkC = fn_8025F704;
-    p->b.unk4 = fn_8025DFF0;
-    p->b.unk8 = fn_8025DFF0;
-    p->b.unkC = fn_8025DFF0;
-    p->b.unk10 = fn_8025DFF0;
-    p->b.unk2C = fn_8025DFF0;
-    p->b.unk30 = fn_8025DFF0;
-    p->b.unk34 = fn_8025DFF0;
-    p->b.unk38 = fn_8025DFF0;
-    p->c.unk8 = fn_8025E1F4;
-    p->c.unkC = fn_8025E1F4;
-    p->d.unkC = fn_8025E2F8;
-    p->e.unkC = fn_8025E3FC;
+    memset(&p[0], 0, 0x28);
+    memset(&p[1], 0, 0x50);
+    memset(&p[3], 0, 0x28);
+    memset(&p[4], 0, 0x28);
+    memset(&p[5], 0, 0x28);
+    p[0].unk4 = f;
+    p[0].unk8 = f;
+    p[0].unkC = fn_8025F704;
+    p[1].unk4 = fn_8025DFF0;
+    p[1].unk8 = fn_8025DFF0;
+    p[1].unkC = fn_8025DFF0;
+    p[1].unk10 = fn_8025DFF0;
+    p[2].unk4 = fn_8025DFF0;
+    p[2].unk8 = fn_8025DFF0;
+    p[2].unkC = fn_8025DFF0;
+    p[2].unk10 = fn_8025DFF0;
+    p[3].unk8 = fn_8025E1F4;
+    p[3].unkC = fn_8025E1F4;
+    p[4].unkC = fn_8025E2F8;
+    p[5].unkC = fn_8025E3FC;
 }
 
 void fn_802581CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -19768,5 +19768,25 @@ s32 fn_8028462C(void *arg0, s32 arg1, s32 *arg2) {
 #pragma use_lmw_stmw reset
 typedef struct Info8026C31C { u32 words[8]; } Info8026C31C;
 #pragma use_lmw_stmw on
-s32 fn_8026C31C(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) { return 0; }
+s32 fn_8026C31C(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+#pragma dont_inline on
+    s32 flags, used, result, index;
+    while (arg2 >= 4) {
+        result=fn_8026C428(arg0,arg1,arg2,&used,&flags);
+        *arg4 |= flags;
+        arg1 += used;
+        arg2 -= used;
+        *arg3 += used;
+        if (!result) break;
+    }
+    if (*arg4 & 0x20000) {
+        if (M2C_FIELD(arg0,s32 *,0x30)) index=0;
+        else {
+            index=2;
+            if (M2C_FIELD(arg0,s32 *,0x34)) index=1;
+        }
+        ((Info8026C31C *)((u8 *)arg0+0x48))[index]=*(Info8026C31C *)((u8 *)arg0+0x28);
+    }
+    return 0;
+}
 #pragma use_lmw_stmw reset
