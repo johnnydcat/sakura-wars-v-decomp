@@ -3375,6 +3375,7 @@ void fn_80362684(Obj80362 *arg0) {
 }
 
 #pragma opt_strength_reduction off
+#pragma optimization_level 3
 M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
     s32 fn_80362898(Obj80362 *);
@@ -3386,7 +3387,7 @@ M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
     u32 p;
     s32 off;
     u32 t;
-    u32 size;
+    s32 n;
 
     M2C_FIELD(arg0, u32 *, 4) &= 0xBFFFFFFF;
     fn_80362898(arg0);
@@ -3401,8 +3402,8 @@ M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
         fn_80362898(arg0);
         return 0;
     }
-    size = 0x80;
-    p = (u32) fn_80372F00(size * (arg1 + 1));
+    n = arg1 + 1;
+    p = (u32) fn_80372F00(0x80 * n);
     arg0->unk19C = (void *) p;
     if (p == 0) {
         fn_8036A57C(3, 0x57);
