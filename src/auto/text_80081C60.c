@@ -1,5 +1,7 @@
 /* Functions from 0x80081C60 to 0x800822A4, found by decomp-toolkit. */
 #include "common.h"
+typedef union Value82114 { u64 v; struct { s32 hi, lo; } i; } Value82114;
+typedef struct Pair82114 { s32 hi, lo; } Pair82114;
 
 void *fn_80081C60(void *arg0, void *arg1) {
     void fn_80093C3C();
