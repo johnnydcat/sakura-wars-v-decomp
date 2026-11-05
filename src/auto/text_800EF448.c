@@ -14450,6 +14450,7 @@ s32 fn_80111B8C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *eff;
     void *tbl;
     u8 *ent;
+    u8 *pos;
     u32 idx;
     s32 val;
 
@@ -14485,11 +14486,12 @@ s32 fn_80111B8C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     p = M2C_FIELD(arg0, void **, 0x46C);
                     if (p != NULL) {
                         fn_801C8D28(p);
-                        fn_8039E270((u8 *)eff + 0x114, (u8 *)p + 0x150);
+                        pos = (u8 *)p + 0x150;
                     } else {
                         fn_801C8D28(arg0);
-                        fn_8039E270((u8 *)eff + 0x114, (u8 *)arg0 + 0x150);
+                        pos = (u8 *)arg0 + 0x150;
                     }
+                    fn_8039E270((u8 *)eff + 0x114, pos);
                     M2C_FIELD(eff, u32 *, 0xE8) |= 2;
                 }
             }
