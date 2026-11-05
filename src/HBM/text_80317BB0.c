@@ -1109,7 +1109,7 @@ void fn_80319A60(void *arg0) {
     M2C_UNK fn_802C2ED0(s32, s32);
     M2C_UNK fn_802C2F60(s32, s32);
     M2C_UNK fn_802C2DB0(s32, void *);
-    void fn_80319690(void);
+    void fn_80319690(s32,s32);
     void fn_803197A0(s32, s32);
     s32 sp8[4];
 
@@ -1756,8 +1756,8 @@ void *fn_8031BC70(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 0x90) = 0;
     M2C_FIELD(arg0, u8 *, 0x97) = 0;
     for (i = 0, offset = 0; i < 4; i++, offset += 0x30) {
-        OSCreateAlarm((u8 *)arg0 + offset + 0x468);
-        OSCreateAlarm((u8 *)arg0 + offset + 0x528);
+        OSCreateAlarm((void *)((u32)arg0 + offset + 0x468));
+        OSCreateAlarm((void *)((u32)arg0 + offset + 0x528));
     }
     OSCreateAlarm((u8 *)arg0 + 0x5E8);
     fn_80351990(lbl_804E7370);
