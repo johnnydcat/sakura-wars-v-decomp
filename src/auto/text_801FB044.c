@@ -171,6 +171,7 @@ void fn_801FC23C(Holder801F *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     M2C_FIELD(arg0->items[arg3], f32 *, 0x11C) = lbl_805745CC;
 }
 
+#pragma dont_inline on
 s32 fn_801FC2E4(void *arg0, s32 arg1) {
     extern s32 lbl_80409CE8[];
 
