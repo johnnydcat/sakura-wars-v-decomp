@@ -100,6 +100,7 @@ struct ActorVt {
     virtual void v50();
 };
 extern "C" static inline void ActorVt_v44_19(void *obj) { ((ActorVt *) obj)->v44(0x19, 1, -1); }
+extern "C" static inline void ActorVt_v44(void *obj, s32 a, s32 b) { ((ActorVt *) obj)->v44(a, b, -1); }
 extern "C" static inline void ActorVt_v18(void *obj, s32 value) { ((ActorVt *) obj)->v18(value); }
 extern "C" static inline s32 ActorVt_IsActive(void *obj) { return ((ActorVt *) obj)->v25(); }
 
@@ -24284,22 +24285,20 @@ fn_8035E06C(M2C_FIELD(mgr,s32 *,0x120),-17,0);
 }
 
 void fn_8013D62C(void *arg0,s32 arg1) {
-#pragma dont_inline off
+#pragma dont_inline on
  M2C_UNK fn_801BC2B8(s32);
  extern void *lbl_8056FF68;
  extern s32 lbl_8056FF6C,lbl_8056FFBC;
  void **list;
  void *entry;
  s32 flags,i,count;
- void *manager;
  fn_801BC2B8((s32)arg0);
  switch(arg1) {
  case 8:
- manager=lbl_8056FF68;
- flags=M2C_FIELD(manager,s32*,0x248);
+ flags=M2C_FIELD(lbl_8056FF68,s32*,0x248);
  if(flags&0x100) {
  if(lbl_8056FF6C==0) {
- ClearManagerFlag(manager,flags);
+ if(!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32*,0x248)=flags-0x100;
  }
  }
  break;
@@ -26367,7 +26366,7 @@ void fn_80146524(void *arg0) {
  f32 fn_80377728(void*,void*);
  extern f32 lbl_80572EE0,lbl_80572EE4;
  s32 state=M2C_FIELD(arg0,s32*,0x34);
- void *p;
+ void *p; f32 speed;
  switch(state) {
  case 0:
  if(!(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x60)&0x40)){M2C_FIELD(arg0,s32*,0x34)=3;return;}
@@ -26378,11 +26377,12 @@ void fn_80146524(void *arg0) {
  p=M2C_FIELD(arg0,void**,0x2C);
  fn_801CAD48(p,(u8*)p+0x474,0,0,0);
  p=M2C_FIELD(arg0,void**,0x2C);
+ speed=lbl_80572EE0;
  M2C_FIELD(arg0,f32*,56)=M2C_FIELD(p,f32*,188);
 M2C_FIELD(arg0,f32*,60)=M2C_FIELD(p,f32*,192);
 M2C_FIELD(arg0,f32*,64)=M2C_FIELD(p,f32*,196);
 M2C_FIELD(arg0,f32*,68)=M2C_FIELD(p,f32*,200);
- fn_801A5B18(p,7,0,0,1,lbl_80572EE0);
+ fn_801A5B18(p,7,0,0,1,speed);
  M2C_FIELD(arg0,s32*,0x34)++;
  return;
  case 2:
