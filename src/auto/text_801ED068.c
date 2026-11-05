@@ -71,6 +71,7 @@ extern "C" void *fn_801ED4F0(void *arg0, s32 arg1) {
 }
 
 #pragma global_optimizer off
+#pragma peephole off
 extern "C" void fn_801ED598(void *arg0) {
     extern void *lbl_8043B948[];
     extern const f32 lbl_805743A0;
