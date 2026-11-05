@@ -1277,14 +1277,17 @@ s32 fn_802A46C0(void *arg0, void *arg1) {
     size = (count * 0x64 + 3) & ~3;
     for (i = 0; i < count; i++) {
         if (fn_802A2680(arg1, i, block)) {
-            for (j = block[0]; j > 0; j--) {
-                if (block[1]) size = ((size + 0x3F) & ~31) + ((block[1] + 3) & ~3);
+            for (j = 0; j < block[0]; j++) {
+                if (block[1]) { size = (size + 0x3F) & ~31; size += (block[1] + 3) & ~3; }
             }
         }
     }
     size += (fn_802A2610(arg1) * 8 + 7) & ~3;
     if (fn_802A2690(arg1, info)) {
-        size = size + ((info[0] * 0x4B4 + 3) & ~3) + ((info[2] * 0x10B4 + 3) & ~3) + ((info[5] * 0x234 + 3) & ~3) + ((info[1] * 0xD0 + 3) & ~3);
+        size += (info[0] * 0x4B4 + 3) & ~3;
+ size += (info[2] * 0x10B4 + 3) & ~3;
+ size += (info[5] * 0x234 + 3) & ~3;
+ size += (info[1] * 0xD0 + 3) & ~3;
     }
     return size + ((fn_802A26D0(arg1) * 8 + 7) & ~3);
 }
