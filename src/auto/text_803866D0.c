@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+extern f32 lbl_80575C2C;
 typedef struct Mesh803898D0 { u32 count, unk4; void *vertices, *colors, *texcoords, *unk14, *unk18; u32 unk1c, unk20, count24; void *items; u32 unk2c, unk30, unk34; } Mesh803898D0;
 typedef struct Texture05B4 { u32 unk0; u16 width, height; u8 pad8[0x24]; void *data; u8 pad30[0x1A]; u16 format; } Texture05B4;
 void fn_8039EF84(s32, s32, f32, f32);
@@ -2019,6 +2020,7 @@ s32 fn_8039B1D0(s32 *);
 void fn_8039B0F0(void *,s64,s32);
 s64 offset;
 u8 *p;
+void *self=arg0;
 u32 a,b;
 u8 *next;
 p=fn_8039B1D8(arg2);
@@ -2030,14 +2032,14 @@ b=M2C_FIELD(p,u32*,8); a=M2C_FIELD(p,u32*,4);
 p=(u8*)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)p));
 }
 fn_8039B0F0(p,offset,1);
-M2C_FIELD(arg0,u8**,0x30)=fn_8039B1D8(p);
+M2C_FIELD(self,u8**,0x30)=fn_8039B1D8(p);
 b=M2C_FIELD(p,u32*,8); a=M2C_FIELD(p,u32*,4);
 next=(u8*)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)p));
 b=M2C_FIELD(next,u32*,8); a=M2C_FIELD(next,u32*,4);
 p=(u8*)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)next));
 p=fn_8039B1D8(p);
 fn_8039B0F0(p,offset,1);
-M2C_FIELD(arg0,u8**,0x34)=fn_8039B1D8(p);
+M2C_FIELD(self,u8**,0x34)=fn_8039B1D8(p);
 return 1;
 }
 #pragma global_optimizer reset
@@ -3734,6 +3736,36 @@ color=((u32*)arg1)[3]; arg1+=4;
 *(volatile u8*)0xCC008000=color>>16;
 *(volatile u8*)0xCC008000=color>>24;
 }
+}
+
+void fn_80395690(void *arg0, f32 *arg1, f32 *arg2) {
+void fn_8039E414();
+void fn_8039E290(void *);
+void fn_8039EA04(s32,s32,s32);
+void fn_8039E6D0(f32 (*)[4],s32,f32 (*)[4],s32);
+void fn_80395254(void *,void *,s32);
+f32 v[4][6];
+f32 p[4][4];
+f32 m[12], n[12];
+s32 i;
+fn_8039E414(m,arg2);
+fn_8039E290(m);
+p[3][2]=p[2][2]=p[1][2]=p[0][2]=lbl_805759B0;
+p[0][0]=-arg1[3]; p[0][1]=-arg1[4];
+p[1][0]=-arg1[3]; p[1][1]=arg1[4];
+p[2][0]=arg1[3]; p[2][1]=-arg1[4];
+p[3][0]=arg1[3]; p[3][1]=arg1[4];
+fn_8039EA04((s32)n,(s32)m,((s32*)arg1)[10]);
+fn_8039E6D0(p,(s32)n,p,4);
+for(i=0;i<4;i++) {
+v[i][0]=arg1[0]+p[i][0]; v[i][1]=arg1[1]+p[i][1]; v[i][2]=arg1[2]+p[i][2];
+((u32*)v[i])[5]=((u32*)arg1)[9];
+}
+v[0][3]=arg1[5]; v[0][4]=arg1[6];
+v[1][3]=arg1[5]; v[1][4]=arg1[8];
+v[2][3]=arg1[7]; v[2][4]=arg1[6];
+v[3][3]=arg1[7]; v[3][4]=arg1[8];
+fn_80395254(arg0,v,4);
 }
 
 s32 fn_80395830(void *arg0, void *arg1) {
