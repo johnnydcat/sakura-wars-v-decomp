@@ -16,6 +16,7 @@ extern "C" { static inline void SetHBMPaneColor(void *pane,u32 index,u8 value) {
     ((HBMAnimatedPane*)pane)->SetColorElement(index,value);
 } }
 #pragma cplusplus reset
+static inline void StoreHBMColorByte(u8 *p, f32 v) { *p = (u8)v; }
 typedef struct HBMVoice { u8 pad[0x2E1C]; u8 active; u8 pad2[3]; struct HBMVoice *next,*prev; s32 type; } HBMVoice;
 typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
 static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 y, f32 x) { p->x=x; p->y=y; }
@@ -2574,7 +2575,8 @@ void fn_80319D70(void *, f32);
 void fn_8031D050(void *arg0) {
     const f32 *pool = lbl_803D80A8;
     void *p;
-    s32 j, i, k, r;
+    s32 j, k, r;
+    s32 i;
     const s32 *tbl;
     f32 t;
     t = pool[194] * fn_802C5290();
@@ -2587,7 +2589,7 @@ void fn_8031D050(void *arg0) {
     for (j = 0; j < 10; j++) {
         if (j < M2C_FIELD(arg0, s32 *, 0x84)) {
             tbl = (const s32 *)(pool + 26);
-            for (k = 0; k < 74; k++, tbl += 2) {
+            for (k = 0; k < 74; tbl += 2, k++) {
                 if (j + 0x15 == tbl[0] && tbl[1] == 10) { r = k; goto found1; }
             }
             r = -1;
@@ -2597,7 +2599,7 @@ found1:
             M2C_FIELD(p, s32 *, 0x14) = 1;
         } else {
             tbl = (const s32 *)(pool + 26);
-            for (k = 0; k < 74; k++, tbl += 2) {
+            for (k = 0; k < 74; tbl += 2, k++) {
                 if (j + 0x15 == tbl[0] && tbl[1] == 9) { r = k; goto found2; }
             }
             r = -1;
@@ -3205,16 +3207,16 @@ void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
 void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
-    u8 color;
-    f32 bias, frame;
+    f32 frame, bias;
+    HBMColor color;
     u8 *resource;
     u8 *track;
-    s32 j;
-    s32 i;
-    u32 *tracks;
-    u32 *offsets;
-    u8 *group;
     u8 *animation;
+    u8 *group;
+    u32 *offsets;
+    u32 *tracks;
+    s32 i;
+    s32 j;
     u16 visible;
     resource=M2C_FIELD(arg0,u8**,0xC);
     bias=((const f32*)&lbl_803D8424)[0];
@@ -3245,8 +3247,8 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
             if(group[4]>0) {
                 for(;j<group[4];tracks++,j++) {
                     track=group+*tracks;
-                    color=(u8)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame)+bias);
-                    SetHBMPaneColor(arg2,track[1],color);
+                    color.c.r=(u8)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame)+bias);
+                    SetHBMPaneColor(arg2,track[1],color.c.r);
                 }
             }
             break;
