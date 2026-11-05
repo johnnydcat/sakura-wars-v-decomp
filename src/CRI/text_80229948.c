@@ -2738,7 +2738,7 @@ s32 fn_80233D38(s32 arg0) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_80233DA8(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, u8 *arg4, s8 *arg5, u8 *arg6, s32 *arg7, s32 *arg_sp8, s32 *arg_spC) {
+s32 fn_80233DA8(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 *arg6, s32 *arg7, s32 *arg_sp8, s32 *arg_spC) {
     s32 fn_80233AD4(s32, s32 *, s32 *, s32 *, s32 *);
     s32 sp14;
     s32 sp10;
@@ -2760,11 +2760,11 @@ s32 fn_80233DA8(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, u8 *arg4, s8 *arg5, u8 
     *arg2 = temp_r0;
     if (temp_r0 <= 0) return -1;
     *arg7 = sp14;
-    *arg6 = (u8) sp10;
-    *arg4 = (u8) spC;
+    *arg6 = (s8) sp10;
+    *arg4 = (s8) spC;
     *arg_sp8 = sp8;
     *arg3 = -1;
-    *arg5 = (s8) ((s32) ((s8) *arg6 * (s8) *arg4) / 8);
+    *arg5 = (s8) ((s32) (*arg6 * *arg4) / 8);
     *arg_spC = 1;
     return 0;
 }
