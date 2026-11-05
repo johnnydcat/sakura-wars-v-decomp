@@ -231,31 +231,31 @@ extern "C" void *fn_803ACD98(void *, s8 *, s32, s32);
 extern "C" s32 strlen(s8 *);
 #pragma use_lmw_stmw on
 extern "C" void fn_8009598C(void *arg0, s32 arg1, s8 *arg2) {
- s32 ofs4;
  s32 ofs;
+ s32 ofs4;
+ Event9598C *data;
  void *node;
  s32 i;
- void *data;
  void *str;
  void *res;
  s32 len;
  Obj *obj;
- data = fn_803AF448(arg1);
+ data = (Event9598C *)fn_803AF448(arg1);
  M2C_FIELD(data,s32 *,4)=1;
  M2C_FIELD(data,s32 *,0x10)=2;
- str=M2C_FIELD(data,void **,8);
+ str=data->str;
  if(str != NULL) { if(--M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0); }
  if(arg2 != NULL && *arg2 != 0) {
  len=strlen(arg2);
  if(arg2==NULL || len<=0) res=NULL;
- else res=fn_803ACD98((u8 *)data+8,arg2,len,0);
- M2C_FIELD(data,void **,8)=res;
- } else M2C_FIELD(data,void **,8)=NULL;
+ else res=fn_803ACD98(&data->str,arg2,len,0);
+ data->str=res;
+ } else data->str=NULL;
  node=M2C_FIELD(arg0,void **,0x94);
  while(node != NULL) {
  for(i=0,ofs=0,ofs4=0;i<M2C_FIELD(node,s32 *,4);ofs+=12,ofs4+=4,i++) {
  obj=*(Obj **)(M2C_FIELD(node,u8 **,8)+ofs4);
- obj->configure(data,M2C_FIELD(M2C_FIELD(node,u8 **,0)+ofs,s32 *,8));
+ obj->slot12(data,M2C_FIELD(M2C_FIELD(node,u8 **,0)+ofs,s32 *,8));
  }
  node=M2C_FIELD(node,void **,12);
  }
