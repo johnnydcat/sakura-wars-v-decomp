@@ -35,6 +35,7 @@ static inline void releaseRef(void **slot) {
 }
 #pragma pop
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
+typedef struct ItemTable803BB5B8 { s32 unk0; u8 *tbl; s32 count; } ItemTable803BB5B8;
 static inline s32 ValidateLanguage(void *obj,s32 n,const char *text) {
 M2C_UNK fn_800179FC(s32,void*,...);
 if(n<0 || n>8) { fn_800179FC((s32)obj,(void*)(text+0x1b),text+0x33,n); return 0; }
