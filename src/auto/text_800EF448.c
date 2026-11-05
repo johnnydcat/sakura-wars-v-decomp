@@ -10111,6 +10111,7 @@ void *fn_8010A87C(void *arg0) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801B3A84(s32 arg0, s32 arg1);
+extern "C" s32 fn_8039E1C8(s32);
 extern "C" const s32 lbl_803BCA40[];
 extern "C" void fn_8010A8F8(void *arg0) {
     const s32 *var_r31;
