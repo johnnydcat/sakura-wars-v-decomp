@@ -23615,6 +23615,7 @@ log[2]+=strlen((s8*)&header);
 log[3]=log[2];
 }
 }
+#pragma global_optimizer reset
 void fn_8028157C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
