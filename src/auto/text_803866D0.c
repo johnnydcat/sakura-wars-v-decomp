@@ -1,6 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
-const f64 lbl_80575C18 = 6755399441055744.0;
+static inline f32 ToF32_803A75E4(s32 v) { return (f32) v; }
 typedef struct Texture05B4 { u32 unk0; u16 width, height; u8 pad8[0x24]; void *data; u8 pad30[0x1A]; u16 format; } Texture05B4;
 void fn_8039EF84(s32, s32, f32, f32);
 typedef struct { f32 x, y, z, u, v; u32 c; } Vertex8039318C;
@@ -10519,6 +10519,7 @@ M2C_UNK fn_803A75E4(s32 arg0, s32 arg1, s32 arg2) {
     u32 t[24];
     u32 *p;
     s32 i;
+    f32 d;
 
     if (arg0 != 0 && arg1 != 0 && arg2 != 0) {
         fn_8039EBFC(t, arg1, 0x60);
@@ -10531,12 +10532,9 @@ M2C_UNK fn_803A75E4(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 0) = *(f32 *) &t[0];
         M2C_FIELD(arg0, f32 *, 4) = *(f32 *) &t[1];
         M2C_FIELD(arg0, f32 *, 8) = *(f32 *) &t[2];
-        {
-            f32 d = lbl_80575C2C;
-            M2C_FIELD(arg0, f32 *, 0x10) = (f32) (s32) t[4] / d;
-            M2C_FIELD(arg0, f32 *, 0x14) = (f32) (s32) t[5] / d;
-            M2C_FIELD(arg0, f32 *, 0x18) = (f32) (s32) t[6] / d;
-        }
+        M2C_FIELD(arg0, f32 *, 0x10) = (f32) (s32) t[4] / (d = lbl_80575C2C);
+        M2C_FIELD(arg0, f32 *, 0x14) = (f32) (s32) t[5] / d;
+        M2C_FIELD(arg0, f32 *, 0x18) = (f32) (s32) t[6] / d;
         fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
         M2C_FIELD(arg0, u32 *, 0x38) = ((t[8] & 0xFF) | ((t[9] & 0xFF) << 8)) | ((t[11] << 24) | ((t[10] & 0xFF) << 16));
         fn_803A57F4(arg0);
