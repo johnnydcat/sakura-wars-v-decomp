@@ -6231,7 +6231,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 n;
+ s32 remaining, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6257,9 +6257,9 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- n=M2C_FIELD(arg0,s32*,0xC);
+ remaining=M2C_FIELD(arg0,s32*,0xC);
  M2C_FIELD(arg0,s32*,0x10)+=arg2;
- M2C_FIELD(arg0,s32*,0xC)=n-M2C_FIELD(arg3,s32*,4);
+ M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -8772,7 +8772,7 @@ void fn_8024C51C(void *arg0) {
     M2C_UNK fn_8024E658(s32, ...);
     s32 fn_80253358(s32 *);
     s32 fn_80253198(void *);
-    void fn_8027D794(s32, s32);
+    s32 fn_8027D794(s32, s32);
     extern const char lbl_803CEA50[];
     s32 data;
     s32 a;
@@ -13644,7 +13644,7 @@ s32 fn_80271B58(s32 arg0, s32 arg1, void *arg2) {
         M2C_FIELD(arg2, s32 *, 0x20) = lbl_803D1828[type];
         M2C_FIELD(arg2, s32 *, 0x24) = (((b10 & 0x1F) << 5) | ((b11 >> 3) & 0x1F)) << 11;
         M2C_FIELD(arg2, void **, 0x8) = lbl_803D1C28;
-        return 1;
+        break;
     }
     return 1;
 }
@@ -15095,8 +15095,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     t[2] = stride;
     t[3] = base;
     t[4] = 0;
-    addr = base + stride;
-    for (i = 0; i < (count - 1 < 16 ? count - 1 : 16); i++) {
+    for (i = 0, addr = base + stride; i < (count - 1 < 16 ? count - 1 : 16); i++) {
         t[5] = addr;
         addr += stride;
         t[6] = 0;
