@@ -15109,8 +15109,8 @@ void fn_80112010(void *arg0) {
 void *fn_80112058(void *arg0) {
  M2C_UNK fn_8018C9F0(void *);
  extern const f32 lbl_805727E0;
- void **items;
  s32 count;
+ void **items;
  u32 i;
  fn_8018C9F0(arg0);
  M2C_FIELD(arg0, void **, 0x10) = lbl_803FC1E0;
@@ -30016,6 +30016,62 @@ void fn_8013F95C(void) {
             fn_8018645C(p, 2);
         }
     }
+}
+
+void *fn_8013FA10(void *arg0) {
+M2C_UNK fn_801A3E10();
+M2C_UNK fn_801B3040(void *,s32,s32);
+extern u8 lbl_80400ED8[];
+void *table,*entry,*p;
+u32 index;
+s32 value;
+fn_801A3E10(arg0);
+M2C_FIELD(arg0,void**,0x10)=lbl_80400ED8;
+M2C_FIELD(arg0,void**,0x34)=lbl_80400ED8+0x38;
+if(!M2C_FIELD(arg0,void**,0x21C)) value=0;
+else {
+index=fn_801B2D10(arg0,0x43);
+table=M2C_FIELD(arg0,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) entry=NULL;
+else entry=(u8*)M2C_FIELD(table,void**,0x1C)+index*12;
+if(entry) {
+if(!M2C_FIELD(entry,u8*,9)) value=0;
+else value=M2C_FIELD(entry,s32*,4);
+} else value=0;
+}
+
+p=fn_801B3700(arg0,value,0x186A0,0);
+fn_801B3040(p,M2C_FIELD(arg0,s32*,0x90),-1);
+if(!M2C_FIELD(arg0,void**,0x21C)) value=0;
+else {
+index=fn_801B2D10(arg0,0x43);
+table=M2C_FIELD(arg0,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) entry=NULL;
+else entry=(u8*)M2C_FIELD(table,void**,0x1C)+index*12;
+if(entry) {
+if(M2C_FIELD(entry,u8*,9)<=1U) value=0;
+else value=M2C_FIELD(entry,s32*,4)+12;
+} else value=0;
+}
+
+p=fn_801B3700(arg0,value,0x186A0,0);
+fn_801B3040(p,M2C_FIELD(arg0,s32*,0x90),-1);
+if(!M2C_FIELD(arg0,void**,0x21C)) value=0;
+else {
+index=fn_801B2D10(arg0,0x44);
+table=M2C_FIELD(arg0,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) entry=NULL;
+else entry=(u8*)M2C_FIELD(table,void**,0x1C)+index*12;
+if(entry) {
+if(!M2C_FIELD(entry,u8*,9)) value=0;
+else value=M2C_FIELD(entry,s32*,4);
+} else value=0;
+}
+
+p=fn_801B3700(arg0,value,0x186A1,0);
+fn_801B3040(p,M2C_FIELD(arg0,s32*,0x90),-1);
+M2C_FIELD(p,s32*,0x110)=3000;
+return arg0;
 }
 
 void fn_8013FC1C(s32 arg0) {
