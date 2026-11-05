@@ -167,6 +167,8 @@ NotifyNode *prev;
 virtual void slot0();
 virtual void notify(s32 start,s32 end);
 };
+extern "C" M2C_UNK fn_802B1930(s32,s32*,void*);
+extern "C" void fn_80299BE0(void*,void*);
 struct FxObj {
     virtual void destroy(s32 flag);
     virtual void slot1();
@@ -1298,6 +1300,34 @@ void fn_8029C140(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, f32 *, 0xC) = var_f0;
 }
 
+s32 fn_8029C1E0(void *arg0,void *arg1) {
+ M2C_UNK fn_802B1930(s32,s32*,void*);
+ void fn_80299BE0(void*,void*);
+ s32 pos,priority,best,p;
+ u8 *node,*obj,*candidate;
+ fn_803519D0(fn_802A7B20()+0x354);
+ priority=GetPriority(arg1);
+ if(M2C_FIELD(arg0,s32*,0xC)==0) {
+  fn_80351AB0(fn_802A7B20()+0x354);return 0;
+ }
+ while(M2C_FIELD(arg0,s32*,0)>=M2C_FIELD(arg0,s32*,0xC)) {
+  best=0x80;obj=NULL;
+  for(node=M2C_FIELD(arg0,u8**,4);node!=(u8*)arg0+4;node=*(u8**)node) {
+   candidate=node-0x108;
+   p=GetPriority(candidate);
+   if(best>p) {obj=candidate;best=p;}
+  }
+  if(!obj) {fn_80351AB0(fn_802A7B20()+0x354);return 0;}
+  if(priority<GetPriority(obj)) {fn_80351AB0(fn_802A7B20()+0x354);return 0;}
+  ((void (*)(void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x10))(obj);
+ }
+ pos=(s32)arg0+4;
+ fn_802B1930((s32)arg0,&pos,(u8*)arg1+0x108);
+ fn_80299BE0(arg1,arg0);
+ fn_80351AB0(fn_802A7B20()+0x354);
+ return 1;
+}
+
 void fn_8029C390(s32 arg0, s32 arg1) {
     M2C_UNK fn_802B1960(s32, s32);
     M2C_UNK fn_80299BF0(s32, s32);
@@ -1367,6 +1397,22 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  }
  return arg0;
 }
+
+s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
+    s32 fn_80342390(u32,u32,s32);
+    u32 start,end;
+    s32 handle;
+    if(arg0->handle) ClearGroupList(arg0);
+    end=arg1+arg2;
+    start=(arg1+3)&~3;
+    if(start>end) return 0;
+    handle=fn_80342390(start,end-start,0);
+    arg0->handle=handle;
+    if(!handle) return 0;
+    if(!appendListNode(arg0)) return 0;
+    return 1;
+}
+
 #pragma cplusplus reset
 #pragma global_optimizer reset
 
@@ -2284,13 +2330,11 @@ void *fn_8029B430(void);
 M2C_UNK fn_802A1450(void*);
 M2C_UNK fn_8000D810(void*);
 extern u8 lbl_80415C70[];
-s32 i; void *part; void *part2; s32 offset; void *p; void *first; void *second; 
+s32 i; void *part; void *part2; s32 offset; void *p; 
 if(arg0) {
-M2C_FIELD(arg0,void**,0)=lbl_80415C70;
-first=lbl_80415C70+0x24;
-second=lbl_80415C70+0x38;
-M2C_FIELD(arg0,void**,0xBC)=first;
-M2C_FIELD(arg0,void**,0xC8)=second;
+M2C_FIELD(arg0,u32*,0)=(u32)lbl_80415C70;
+M2C_FIELD(arg0,u32*,0xBC)=(u32)lbl_80415C70+0x24;
+M2C_FIELD(arg0,u32*,0xC8)=(u32)lbl_80415C70+0x38;
 fn_803519D0(fn_802A7B20()+0x354);
 fn_803519D0(fn_802A7B20()+0x354);
 if(M2C_FIELD(arg0,u8*,0xCD)) {
