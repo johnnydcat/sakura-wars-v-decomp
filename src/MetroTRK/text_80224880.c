@@ -1913,6 +1913,7 @@ s32 fn_802271DC(void *arg0) {
  u32 length;
  s32 mode;
  s32 id;
+ s32 errorId;
  flags=M2C_FIELD(arg0,u8*,0x14);
  addr=M2C_FIELD(arg0,u32*,0x1C);
  length=M2C_FIELD(arg0,u16*,0x18);
@@ -1943,8 +1944,8 @@ s32 fn_802271DC(void *arg0) {
  case 0x706:result=32;break;
  default:result=3;break;
  }
- fn_8022502C((s32*)err,0,64);id=lbl_805700D0+1;
- err[4]=128;M2C_FIELD(err,s32*,0)=64;err[8]=result;M2C_FIELD(err,s32*,12)=id;lbl_805700D0=id+1;
+ fn_8022502C((s32*)err,0,64);errorId=lbl_805700D0+1;
+ err[4]=128;M2C_FIELD(err,s32*,0)=64;err[8]=result;M2C_FIELD(err,s32*,12)=errorId;lbl_805700D0=errorId+1;
  ((s32(*)(void*,s32))fn_80225864)(err,64);return 0;
  }
  return fn_80226794(arg0);
