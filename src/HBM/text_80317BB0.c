@@ -762,12 +762,12 @@ extern "C" void fn_80317DC0(void *arg0) {
     }
 }
 
-void fn_80317E70(s32 arg0,void *arg1,f32 x1,f32 y1,f32 x2,f32 y2,f32 z) {
- void fn_803462C0(void*,f32,f32,f32);
- M2C_UNK fn_803164D0(s32,s32,s32,s32);
- M2C_UNK fn_80312380(s32,s32);
- M2C_UNK fn_80312810(s32,s32,s32,s32,s32);
- void fn_803139F0(s32,s32,s32);
+extern "C" void fn_803462C0(void*,f32,f32,f32);
+extern "C" M2C_UNK fn_803164D0(s32,s32,s32,s32);
+extern "C" M2C_UNK fn_80312380(s32,s32);
+extern "C" M2C_UNK fn_80312810(s32,s32,s32,s32,s32);
+extern "C" void fn_803139F0(s32,s32,s32);
+extern "C" void fn_80317E70(s32 arg0,void *arg1,f32 x1,f32 y1,f32 x2,f32 y2,f32 z) {
  extern const f32 lbl_803D8050[4];
  f32 matrix[12];
  fn_803127D0();
