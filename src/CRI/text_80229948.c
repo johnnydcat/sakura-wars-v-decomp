@@ -26519,8 +26519,8 @@ static inline void Free_80287920(u8 *arg0) {
     s32 *tmp;
 
     if (arg0 != NULL) {
-        *(s32 *)arg0 = 0;
         tmp = *(s32 **)(arg0 + 0x30);
+        *(s32 *)arg0 = 0;
         fn_80287EEC(*(s32 **)(arg0 + 0x24));
         fn_80287D44(tmp);
         M2C_FIELD(lbl_8048A048, s32 *, 0) -= 1;
