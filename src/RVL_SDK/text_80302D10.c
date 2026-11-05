@@ -736,6 +736,33 @@ void fn_80304C60(void) {
     fn_8030B5C0(0, 0, fn_80305500);
 }
 
+void fn_80305420(u32 intType) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32));
+    M2C_UNK *DVDLowGetImmBufferReg(void);
+    extern volatile u32 lbl_805704A0;
+    extern u8 __ErrorInfo[];
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    if (lbl_805704A0 == 0) {
+        M2C_FIELD(__ErrorInfo, u32 *, 0x78) = intType;
+    } else {
+        M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, u32 *, 0x14) = intType;
+    }
+    OSRestoreInterrupts(level);
+    if (intType == 0x10) {
+        fn_80309DF0(0x01234568, (void (*)(s32, s32))fn_80304B20);
+    } else if (intType == 0x20) {
+        fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
+    } else if (intType & 2) {
+        fn_80309DF0(0x01234567, (void (*)(s32, s32))fn_80304B00);
+    } else {
+        fn_80309DF0((s32)DVDLowGetImmBufferReg(), (void (*)(s32, s32))fn_80304B00);
+    }
+}
+
 void fn_80306710(void) {
     extern u32 lbl_80570524;
     extern s32 MotorState_80570510;
