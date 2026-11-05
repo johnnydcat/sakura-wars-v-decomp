@@ -1191,6 +1191,44 @@ s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) {
 }
 
 #pragma use_lmw_stmw on
+s32 fn_80226DA4(TRKBufferBody *buffer, u8 *data) {
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
+    extern s32 lbl_805700B8;
+    u8 swapped[8];
+    u32 size;
+    s32 err;
+    u32 left;
+    u8 *p;
+
+    if (lbl_805700B8 != 0) {
+        p = data;
+    } else {
+        p = swapped;
+    }
+    size = 8;
+    err = 0;
+    left = buffer->length - buffer->position;
+    if (left < 8) {
+        err = 0x302;
+        size = left;
+    }
+    fn_80224EF0(p, buffer->data + buffer->position, size);
+    buffer->position += size;
+    if (lbl_805700B8 == 0 && err == 0) {
+        data[0] = p[7];
+        data[1] = p[6];
+        data[2] = p[5];
+        data[3] = p[4];
+        data[4] = p[3];
+        data[5] = p[2];
+        data[6] = p[1];
+        data[7] = p[0];
+    }
+    return err;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 s32 fn_80226E84(void *arg0, u8 *arg1, s32 arg2) {
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
     u32 size;
@@ -1473,8 +1511,8 @@ s32 fn_8022811C(void) {
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
-    s32 msr;
     u8 b;
+    s32 msr;
 
     msr = fn_80228114();
     while (n != 0) {
