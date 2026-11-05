@@ -33,6 +33,15 @@ typedef struct {
 
 extern s32 lbl_804E73B8[];
 
+static inline void *InitListNode8032(void *node, void *value) {
+    if ((s32)node != 0) {
+        M2C_FIELD(node, s32 *, 0) = 0;
+        M2C_FIELD(node, s32 *, 4) = 0;
+        M2C_FIELD(node, void **, 8) = value;
+    }
+    return node;
+}
+
 static inline void CopyPair32(Pair32 *dst, const Pair32 *src) {
     f32 x = src->x;
     f32 y = src->y;
@@ -416,9 +425,9 @@ s32 fn_803427D0(s32,s32);
 int fn_803311B0();
 extern u8 lbl_80423E68[];
 void *end;
-s32 i;
 s32 offset;
 u8 *entries;
+s32 i;
 void *value;
 void *node;
 M2C_FIELD(arg0,s32*,4)=0;
@@ -432,10 +441,10 @@ memcpy((u8*)arg0+0x18,(u8*)arg1+8,0x10);
 entries=(u8*)arg1+0x1C;
 for(i=0,offset=0;i<M2C_FIELD(arg1,u16*,0x18);offset+=0x10,i++) {
 value=Lookup80326(arg2,(s32)(entries+offset));
-if(value!=NULL) {
+if((s32)value!=0) {
 node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
-if(node!=NULL) {
-if(node!=NULL) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
+if((s32)node!=0) {
+if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
 end=(u8*)arg0+0x10;
 fn_803311B0((u8*)arg0+0xC,&end,node);
 }
@@ -964,17 +973,19 @@ extern "C" const f32 lbl_803D8478[];
 extern "C" u8 lbl_80423F68[];
 extern "C" void fn_8021C474(void *, void *, s32);
 extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
+    struct Link { void *next; void *prev; };
+    struct Obj { u8 pad[0x14]; Link a; s32 pad1c; Link b; };
     u8 v;
 
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, void **, 0x14) = &M2C_FIELD(arg0, void *, 0x14);
-    M2C_FIELD(arg0, void **, 0x18) = &M2C_FIELD(arg0, void *, 0x14);
+    ((Obj *) arg0)->a.next = &((Obj *) arg0)->a;
+    ((Obj *) arg0)->a.prev = &((Obj *) arg0)->a;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, void **, 0x20) = &M2C_FIELD(arg0, void *, 0x20);
-    M2C_FIELD(arg0, void **, 0x24) = &M2C_FIELD(arg0, void *, 0x20);
+    ((Obj *) arg0)->b.next = &((Obj *) arg0)->b;
+    ((Obj *) arg0)->b.prev = &((Obj *) arg0)->b;
     M2C_FIELD(arg0, f32 *, 0x4C) = lbl_803D8478[0];
     M2C_FIELD(arg0, f32 *, 0x50) = lbl_803D8478[0];
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -1016,7 +1027,7 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
             cur = (u8 *) it;
             it = M2C_FIELD(it, void **, 0);
             pos = cur;
-            fn_80331160(&M2C_FIELD(arg0, u32 *, 0x10), &pos);
+            fn_80331160((void *) ((u32) arg0 + 0x10), &pos);
             if (cur[0xCC] == 0) {
                 obj = (DtorObj8032 *) (cur - 4);
                 obj->~DtorObj8032();
