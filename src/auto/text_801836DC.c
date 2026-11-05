@@ -2721,6 +2721,35 @@ void fn_8018D50C(void *arg0) {
 
 #pragma cplusplus reset
 #pragma global_optimizer off
+static inline s32 *SelectMotionEntry(u8 *data,u32 mode) {
+    s32 *selected=0;
+    s32 *b;
+    s32 *a;
+    s32 first,second;
+    f32 fn_8039E128(s32);
+    extern const f32 lbl_805733AC,lbl_805733B0;
+        if (mode==0) goto zero;
+        if (mode==2) goto two;
+        if (mode==4) goto four;
+        goto chosen;
+        zero: selected=(s32*)(data+0x554); goto chosen;
+        two: first=1; second=2; goto choose;
+        four: first=3; second=4;
+        {
+        choose:
+            a=(s32*)(data+first*8+0x554);
+            b=(s32*)(data+second*8+0x554);
+            if (M2C_FIELD(a,s32*,0)>=0) {
+                if (M2C_FIELD(b,s32*,0)>=0) {
+                    a=((f32 (*)(f32))fn_8039E128)(lbl_805733AC)<lbl_805733B0 ? a:b;
+                    selected=a;
+                } else selected=a;
+            } else if (M2C_FIELD(b,s32*,0)>=0) selected=b;
+        }
+        chosen:
+    return selected;
+}
+
 void fn_8018D7CC(void *arg0) {
     void fn_801A2FA0(void*,s32);
     s32 fn_801A2CF0(void*,s32,s32,f32);
@@ -7303,6 +7332,7 @@ extern "C" s32 fn_801A1DEC(void) {
     extern void *lbl_8056FF88;
     s32 fn_801CC084(s32);
     s32 fn_801C128C(void *);
+    void *game = lbl_8056FFBC;
     BOOL busy;
     BOOL check;
     s32 inRange;
@@ -7310,9 +7340,7 @@ extern "C" s32 fn_801A1DEC(void) {
     void *q;
     void *r;
     void *actor;
-    void *game;
 
-    game = lbl_8056FFBC;
     if (M2C_FIELD(game, s32 *, 0x10) != 0) {
         return 0;
     }
@@ -8933,6 +8961,8 @@ return 1;
 s32 fn_801A7B10(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_801C0B18(const void *);
     extern void *lbl_8056FFBC;
+    s16 rem;
+    s16 pad;
     s16 count;
     s16 step;
 
@@ -8956,7 +8986,12 @@ s32 fn_801A7B10(void *arg0, s32 arg1, s32 arg2) {
         }
         step = M2C_FIELD(arg0, s16 *, 0x7E);
         count = M2C_FIELD(arg0, s16 *, 0x7A);
-        if (RoundUpDiv(count, step) <= 0) {
+        pad = step;
+        rem = count % step;
+        if (rem != 0) {
+            pad = rem;
+        }
+        if ((s16) ((s16) (count + (step - pad)) / step) <= 0) {
             return 0;
         }
         if (M2C_FIELD(arg0, s16 *, 0x74) < M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), s16 *, 0x250)) {
@@ -8964,7 +8999,12 @@ s32 fn_801A7B10(void *arg0, s32 arg1, s32 arg2) {
         }
         if (arg1 != 0) {
             count = M2C_FIELD(arg0, s16 *, 0x7C);
-            if (RoundUpDiv(count, step) <= 0) {
+            pad = step;
+            rem = count % step;
+            if (rem != 0) {
+                pad = rem;
+            }
+            if ((s16) ((s16) (count + (step - pad)) / step) <= 0) {
                 return 0;
             }
         }
