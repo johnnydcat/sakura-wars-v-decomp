@@ -1,6 +1,8 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+extern const f32 lbl_80572EA0, lbl_80572EA8, lbl_80572EAC;
+extern void *lbl_8056FF40;
 extern u8 lbl_803FC3E0[];
 extern u8 lbl_803FCC94[];
 extern const f32 lbl_80572878, lbl_8057287C, lbl_80572880, lbl_80572884;
