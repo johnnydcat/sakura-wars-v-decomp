@@ -1,5 +1,13 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct Anim803269 {
+ virtual void s0();
+ virtual void s1();
+ virtual void s2();
+ virtual void set(void *, s32);
+};
+#pragma cplusplus reset
 
 typedef union Color32 {
     u32 word;
