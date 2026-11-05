@@ -197,6 +197,7 @@ struct VMotion {
 #pragma auto_inline on
 #pragma dont_inline off
 extern "C" { static inline void MotionCall03(void *p, s32 a, s32 b) { ((VMotion *)p)->v03(a,b); } }
+extern "C" { static inline void MotionCall06(void *p, s32 a) { ((VMotion *)p)->v06(a); } }
 #pragma pop
 struct VSwitch {
     u8 pad[4];
