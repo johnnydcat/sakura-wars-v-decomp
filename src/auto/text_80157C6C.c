@@ -36,6 +36,18 @@ typedef struct FlagSlot {
 
 extern FlagSlot lbl_80402718[5];
 
+struct Entry804027B8 {
+    s32 enabled;
+    s32 index;
+    s32 a8;
+    s32 aC;
+    s32 a10;
+    s32 a14;
+    s32 a18;
+    s32 a1C;
+    s32 a20;
+};
+
 typedef struct CycleList {
     u8 pad0[0x1A8];
     void *items[7];
@@ -426,7 +438,14 @@ void fn_80158A6C(void *arg0, s32 arg1) {
 M2C_UNK fn_801590DC(void *arg0,f32 arg1) {
  M2C_UNK fn_80159420(void*,s32,s32,f32);
  void *data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
- s16 level=GetGaugeLevel((void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),0);
+ void *other=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
+ s16 level;
+ if(!other) level=0;
+ else {
+ s32 fn_801C0B18(s32);
+ s32 index=fn_801C0B18((s32)other);
+ level=(s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8**,0x50)+index*16,s16*,0x220)/M2C_FIELD(other,s16*,0x7e));
+ }
  if((M2C_FIELD(data,u32*,0x60)&0x10) && !(M2C_FIELD(data,u32*,0xA4)&2) && M2C_FIELD(data,s16*,0x74)<M2C_FIELD(data,s16*,0x72)) {
  s16 divisor=M2C_FIELD(data,s16*,0x7e);
  s16 value=M2C_FIELD(data,s16*,0x7c);
@@ -452,31 +471,22 @@ M2C_UNK fn_8015927C(void *arg0, f32 farg0) {
     s32 fn_8019F284(s32, s32);
     M2C_UNK fn_80159420(void *, s32, s32, f32);
     extern s32 lbl_8056FFBC;
-    s16 level;
     void *self;
+    s16 level;
     void *data;
-    s16 unit, value, rem, mod;
+    s16 mod;
 
     self = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
-    data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
-    level = GetGaugeLevel(data, 1);
+    level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), 1);
     if ((M2C_FIELD(self, u32 *, 0x60) & 0x20) && !(M2C_FIELD(self, u32 *, 0xA4) & 4)) {
         data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
-        unit = M2C_FIELD(data, s16 *, 0x7E);
-        value = M2C_FIELD(data, s16 *, 0x7C);
-        rem = unit;
-        mod = value % unit;
-        if (mod != 0) rem = mod;
-        if (level <= (s16)((s16)(value + (unit - rem)) / unit)) {
+        mod = M2C_FIELD(data, s16 *, 0x7C) % M2C_FIELD(data, s16 *, 0x7E);
+        if (level <= (s16)((s16)(M2C_FIELD(data, s16 *, 0x7C) + (M2C_FIELD(data, s16 *, 0x7E) - (mod ? mod : M2C_FIELD(data, s16 *, 0x7E)))) / M2C_FIELD(data, s16 *, 0x7E))) {
             fn_80159420(arg0, 1, 1, farg0);
             return;
         }
-        unit = M2C_FIELD(self, s16 *, 0x7E);
-        value = M2C_FIELD(self, s16 *, 0x7A);
-        rem = unit;
-        mod = value % unit;
-        if (mod != 0) rem = mod;
-        if (level <= (s16)((s16)(value + (unit - rem)) / unit)) {
+        mod = M2C_FIELD(self, s16 *, 0x7A) % M2C_FIELD(self, s16 *, 0x7E);
+        if (level <= (s16)((s16)(M2C_FIELD(self, s16 *, 0x7A) + (M2C_FIELD(self, s16 *, 0x7E) - (mod ? mod : M2C_FIELD(self, s16 *, 0x7E)))) / M2C_FIELD(self, s16 *, 0x7E))) {
             fn_80159420(arg0, 1, 3, farg0);
             return;
         }
