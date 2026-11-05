@@ -3289,6 +3289,7 @@ s32 fn_80012500(s32 arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline on
 void *fn_80012554(void *arg0, s32 arg1) {
  M2C_UNK fn_80215728(void *, void *, s32, s32);
  M2C_UNK fn_802A6BA0(void *, s32);
@@ -3314,7 +3315,7 @@ void *fn_80012554(void *arg0, s32 arg1) {
  }
  return arg0;
 }
-
+#pragma dont_inline reset
 #pragma cplusplus on
 extern "C" void fn_80012C40(void *arg0) {
     VBase48 *temp_r4;
