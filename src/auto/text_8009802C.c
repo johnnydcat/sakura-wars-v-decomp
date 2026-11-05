@@ -63,6 +63,68 @@ void *fn_8009807C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" void *fn_8000D760(s32);
+extern "C" void *fn_800B8988(void *, s32);
+extern "C" s32 fn_800B8A9C(void *, s32);
+extern "C" void fn_8000ED4C(const char *, ...);
+extern "C" s32 fn_80098114(void *arg0, void *arg1) {
+    extern const char lbl_803B88D8[];
+    DelObj *child = M2C_FIELD(arg0, DelObj **, 0x1C);
+    s32 res;
+    void *obj;
+    if (child != NULL) {
+        delete child;
+        M2C_FIELD(arg0, void **, 0x1C) = NULL;
+    }
+    res = M2C_FIELD(M2C_FIELD(arg1, void **, 8), s32 *, 0x38);
+    if (res == 0) { fn_8000ED4C(lbl_803B88D8); return 0; }
+    obj = fn_8000D760(0x134);
+    if (obj != NULL) obj = fn_800B8988(obj, res);
+    M2C_FIELD(arg0, void **, 0x1C) = obj;
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000)
+        M2C_FIELD(obj, u16 *, 0x128) |= 0x2000;
+    if (fn_800B8A9C(M2C_FIELD(arg0, void **, 0x1C), M2C_FIELD(arg1, s32 *, 0xC)) == 0) {
+        fn_8000ED4C(lbl_803B88D8 + 0x14); return 0;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), u16 *, 0x128) &= 0x7FFF;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0xF0) &= ~0x8000;
+    return 1;
+}
+#pragma cplusplus reset
+
+s32 fn_80098230(void *arg0, void *arg1) {
+    void fn_8000ED4C(const char *, ...);
+    M2C_UNK fn_80096D40(s32, s32, s32 *);
+    s32 fn_800B8A9C(void *, s32);
+    M2C_UNK fn_800B8B6C(void *, f32);
+    extern const char lbl_803B88D8[];
+    extern const f32 lbl_80571B0C;
+    s32 sp8;
+    void *p;
+
+    p = M2C_FIELD(arg0, void **, 0x1C);
+    if (p == NULL) {
+        fn_8000ED4C(lbl_803B88D8 + 0x2A);
+        return 0;
+    }
+    if (fn_800B8A9C(p, M2C_FIELD(arg1, s32 *, 8)) == 0) {
+        fn_8000ED4C(lbl_803B88D8 + 0x14);
+        return 0;
+    }
+    if (M2C_FIELD(arg1, s32 *, 4) >= 2) {
+        sp8 = M2C_FIELD(arg1, s32 *, 0xC);
+        fn_80096D40(M2C_FIELD(arg0, s32 *, 0x14), 3, &sp8);
+    }
+    if (M2C_FIELD(arg1, s32 *, 4) >= 3 && M2C_FIELD(arg1, f32 *, 0x10) >= lbl_80571B0C) {
+        fn_800B8B6C(M2C_FIELD(arg0, void **, 0x1C), M2C_FIELD(arg1, f32 *, 0x10));
+    }
+    if (M2C_FIELD(arg1, s32 *, 4) >= 4 && M2C_FIELD(arg1, f32 *, 0x14) >= lbl_80571B0C) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), f32 *, 0x124) = M2C_FIELD(arg1, f32 *, 0x14);
+    }
+    return 1;
+}
+
 #pragma cplusplus reset
 
 s32 fn_80098334(void *arg0, void *arg1) {
