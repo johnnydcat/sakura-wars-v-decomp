@@ -1,5 +1,53 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline u8 *GetVoicePool(void) {
+ M2C_UNK __register_global_object(void *, void *, void *);
+ void *fn_80297730(void *, s32);
+ extern u8 lbl_8048BEBC[], lbl_8048BEB0[];
+ extern s8 lbl_80570170;
+ u8 *self;
+ self=lbl_8048BEBC;
+ if(lbl_80570170==0) {
+ M2C_FIELD(self,s32 *,0)=0;
+ M2C_FIELD(self,u32 *,4)=(u32)self+4;
+ M2C_FIELD(self,u32 *,8)=(u32)self+4;
+ M2C_FIELD(self,s32 *,0xC)=0;
+ M2C_FIELD(self,u32 *,0x10)=(u32)self+0x10;
+ M2C_FIELD(self,u32 *,0x14)=(u32)self+0x10;
+ M2C_FIELD(self,s32 *,0x18)=0;
+ M2C_FIELD(self,u32 *,0x1C)=(u32)self+0x1C;
+ M2C_FIELD(self,u32 *,0x20)=(u32)self+0x1C;
+ M2C_FIELD(self,u8 *,0x24)=0;
+ __register_global_object(self,fn_80297730,lbl_8048BEB0);
+ lbl_80570170=1;
+ }
+
+ return self;
+}
+static inline void ReleaseVoiceToPool(u8 *self, u8 *node) {
+ M2C_UNK fn_802B1960(void *, void *);
+ M2C_UNK fn_802B1930(void *, void **, void *);
+ M2C_UNK fn_8035A870(s32);
+ void *fn_80294970(void *, s32);
+ s32 OSDisableInterrupts(void);
+ M2C_UNK OSRestoreInterrupts(s32);
+ void *sp8;
+ s32 level, level2;
+ level=OSDisableInterrupts();
+ if(M2C_FIELD(node,s32 *,0)) fn_8035A870(M2C_FIELD(node,s32 *,0));
+ fn_80294970(node,-1);
+ level2=OSDisableInterrupts();
+ if(node[0x1D]) { node+=0x40; fn_802B1960(self+0x18,node); }
+ else { node+=0x40; fn_802B1960(self,node); }
+ sp8=self+0x10;
+ fn_802B1930(self+0xC,&sp8,node);
+ OSRestoreInterrupts(level2);
+ OSRestoreInterrupts(level);
+}
+#pragma pop
+
 #pragma cplusplus on
 struct SoundState {
  virtual void s2(); virtual void s3();
