@@ -3412,10 +3412,11 @@ void *fn_801AF724(s32,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(s32,void*,void*,s32,s32,s32);
 s32 fn_801B2D10(void*,s32); void *fn_801B3700(void*,void*,s32,s32); void fn_801B3040(void*,s32,s32); f32 fn_80381588(u32);
 extern void *lbl_8056FF88; extern const f32 lbl_805733CC,lbl_805733B8;
-s32 mode; f32 amount,scale; void **list; u32 count; s32 manager; void *resource; u32 i,index; void *owner,*actor,*p,*table;
+s32 mode; f32 amount,scale; void **list; u32 count; s32 manager; void *resource; u32 i,index; void *owner,*actor,*p,*table,*source,*world,*mgr;
 if(!(M2C_FIELD(arg0,u32*,0x48)&0x21)){
-count=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0);list=(void**)((u8*)lbl_8056FFBC+0xBB4);
-if(lbl_8056FF88)manager=M2C_FIELD(lbl_8056FF88,s32*,0x88);else manager=0;
+mgr=lbl_8056FF88;world=lbl_8056FFBC;
+count=M2C_FIELD(world,u32*,0xBB0);list=(void**)((u8*)world+0xBB4);
+if(mgr)manager=M2C_FIELD(mgr,s32*,0x88);else manager=0;
 if(manager){
 owner=M2C_FIELD(arg0,void**,0x4C);
 if(!M2C_FIELD(owner,void**,0x21C))resource=0;
@@ -3423,15 +3424,15 @@ else{index=fn_801B2D10(owner,0x22);table=M2C_FIELD(owner,void**,0x21C);
 if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8))p=0;
 else p=(u8*)M2C_FIELD(table,void**,0x1C)+index*12;
 if(p){if(M2C_FIELD(p,u8*,9)==0)resource=0;else resource=M2C_FIELD(p,void**,4);}else resource=0;}
-for(i=0;i<count;i++,list++){
+for(i=0;i<count;list++,i++){
 actor=*list;p=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x1BC);
 if(M2C_FIELD(p,u8*,8)==0)p=0;else p=M2C_FIELD(p,void**,0);
 if(p)scale=fn_80381588(M2C_FIELD(p,u32*,0x1C)>>16);else scale=lbl_805733CC;
-owner=M2C_FIELD(arg0,void**,0x4C);mode=1;
-if(M2C_FIELD(owner,s32*,0x94)==5){
+source=M2C_FIELD(arg0,void**,0x4C);mode=1;
+if(M2C_FIELD(source,s32*,0x94)==5){
 if(M2C_FIELD(actor,u32*,0x54)&0x10)amount=-fn_80381560(M2C_FIELD(actor,s16*,0x6E));
 else{amount=fn_80381560(M2C_FIELD(actor,s16*,0x6C)-M2C_FIELD(actor,s16*,0x6E));mode=0;}
-}else amount=fn_801AFD10(manager,owner,actor,M2C_FIELD(owner,s32*,0x3B8),0,1);
+}else amount=fn_801AFD10(manager,source,actor,M2C_FIELD(source,s32*,0x3B8),0,1);
 fn_801AF724(manager,M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x90),M2C_FIELD(actor,s32*,0x90),1,mode,scale,amount,lbl_805733B8);
 if(!(M2C_FIELD(arg0,u32*,0x48)&9)&&resource){
 p=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),resource,0x21,0);
@@ -10949,8 +10950,7 @@ extern "C" s32 fn_801A82DC(void *arg0) {
 extern "C" s32 fn_801A8368(void *arg0,s32 arg1,s32 arg2) {
 extern void *lbl_8056FFBC;
 s32 adjust;
-s16 rem,step;
-s32 count;
+s16 rem,count,step;
 s32 *ids;
 s32 found;
 u32 n,i;
@@ -10967,10 +10967,9 @@ group=(u8*)world+0x64;
 if(n<1) return 0;
 if(arg1 && !M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),s32*,0x2F20)) return 0;
 step=M2C_FIELD(arg0,s16*,0x7E);
-count=M2C_FIELD(arg0,s16*,0x7A);
-rem=count%step;
+rem=M2C_FIELD(arg0,s16*,0x7A)%step;
 adjust=rem?rem:step;
-if((s16)((s16)(count+(step-adjust))/step)<=0) return 0;
+if((s16)((s16)(M2C_FIELD(arg0,s16*,0x7A)+(step-adjust))/step)<=0) return 0;
 stats=M2C_FIELD(world,void**,0x50);
 if(M2C_FIELD(arg0,s16*,0x74)<M2C_FIELD(stats,s16*,0xBC)) return 0;
 if(arg1) {
