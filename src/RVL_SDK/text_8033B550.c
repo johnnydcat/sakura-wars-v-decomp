@@ -1,5 +1,11 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct Vec2D690 { f32 x, y; } Vec2D690;
+typedef struct Vec3D690 { f32 x, y, z; } Vec3D690;
+extern Vec2D690 lbl_80570668;
+extern f32 lbl_8056F838, lbl_8056F844, lbl_8056F84C, lbl_80570680, lbl_80570684;
+extern u16 lbl_8056F840;
+extern f32 lbl_805754A8, lbl_805754B0, lbl_805754B4, lbl_805754B8, lbl_805754BC;
 typedef union HeapFlags417D0 { u32 word; struct { u32 reserved:24; u32 options:8; } bits; } HeapFlags417D0;
 typedef struct IPCResponseQueue { u32 sent, queued, head, tail; void *requests[16]; } IPCResponseQueue;
 
@@ -692,10 +698,11 @@ void IPCInterruptHandler(s32 arg0, s32 arg1) {
     extern s32 __mailboxAck_8056F810;
     extern s32 lbl_80570638;
     extern u8 *lbl_8057063C;
-    extern u32 __responses_804E7FC0[];
+    extern IPCResponseQueue __responses_804E7FC0;
     s32 ack;
     s32 empty;
     u8 *req;
+    u32 index;
     if ((IPCReadReg(1)&0x14)==0x14) fn_8033B670(arg0,arg1);
     if ((IPCReadReg(1)&0x22)==0x22) {
         IPCWriteReg(1,(IPCReadReg(1)&0x30)|2);
@@ -709,16 +716,17 @@ void IPCInterruptHandler(s32 arg0, s32 arg1) {
                 fn_803545C0((M2C_UNK*)(lbl_8057063C+0x2C));
                 IPCWriteReg(1,(IPCReadReg(1)&0x30)|8);
             }
-            if(__responses_804E7FC0[1]<__responses_804E7FC0[0])
-                empty=__responses_804E7FC0[1]-__responses_804E7FC0[0];
-            else empty=__responses_804E7FC0[0]==__responses_804E7FC0[1];
+            if(__responses_804E7FC0.queued<__responses_804E7FC0.sent)
+                empty=__responses_804E7FC0.queued-__responses_804E7FC0.sent;
+            else empty=__responses_804E7FC0.sent==__responses_804E7FC0.queued;
             if(!empty) {
-                req=(u8*)__responses_804E7FC0[4+__responses_804E7FC0[2]];
+                req=(u8*)__responses_804E7FC0.requests[__responses_804E7FC0.head];
                 if(req) {
                     if(M2C_FIELD(req,s32*,0x28)) --__mailboxAck_8056F810;
                     IPCWriteReg(0,(u32)req+0x80000000);
-                    ++__responses_804E7FC0[0];
-                    __responses_804E7FC0[2]=(__responses_804E7FC0[2]+1)&15;
+                    ++__responses_804E7FC0.sent;
+                    index=__responses_804E7FC0.head + 1;
+                    __responses_804E7FC0.head=index&15;
                     --__mailboxAck_8056F810;
                     IPCWriteReg(1,(IPCReadReg(1)&0x30)|1);
                 }
