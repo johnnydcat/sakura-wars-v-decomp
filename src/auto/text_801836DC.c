@@ -180,6 +180,14 @@ static inline u32 GroupEntry(s32 id) {
 }
 
 #pragma cplusplus on
+struct ReadyActor {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual s32 IsReady();
+};
 struct ActorVt {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -10762,6 +10770,50 @@ s32 fn_801BD37C(void *arg0) {
         return ((u32) M2C_FIELD(temp_r3, u32 *, 4) >> 0x1FU) ^ 1;
     }
     return 0;
+}
+
+void fn_801BD6F0(void *arg0) {
+    extern s32 lbl_8056FF68;
+    extern void *lbl_8056FFBC;
+    extern const f32 lbl_805737A0;
+    void *fn_8019F2E8(void *, s32, s32);
+    s32 fn_801BD37C(void *);
+    s32 fn_801C0458(void *, void *);
+    s32 fn_801C113C(void *);
+    void *fn_801B3780(void *, s32, s32, s32, s32);
+    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
+    void fn_801B3040(void *, s32, s32);
+    void fn_801B3630(void *, s32);
+    void fn_801BD8C8(void *);
+    s32 temp;
+    s32 check;
+    void *obj;
+
+    temp = M2C_FIELD((void *) lbl_8056FF68, s32 *, 0x284);
+    if (temp != M2C_FIELD(arg0, s32 *, 0x94)) {
+        return;
+    }
+    if (fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, temp, 0) != arg0) {
+        return;
+    }
+    if (fn_801BD37C(arg0) == 0) {
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xA4) & 0x400000) {
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0xA4) |= 0x400000;
+    fn_801A0C20(M2C_FIELD(GetUnk9C(), s32 *, 0x48), 0x1C, 0, 1, -1, lbl_805737A0);
+    if (fn_801C0458(arg0, M2C_FIELD(lbl_8056FFBC, void **, 0x68)) == 0) {
+        return;
+    }
+    check = fn_801C113C(arg0) == 0;
+    obj = fn_801B3780(arg0, M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x64), s32 *, 0x70),
+                      check ? 0x17 : 0x18, 0x2AF8, 0);
+    if (obj != NULL) {
+        fn_801B3040(obj, M2C_FIELD(arg0, s32 *, 0x90), -1);
+        fn_801B3630(obj, (s32) fn_801BD8C8);
+    }
 }
 
 s32 fn_801BD820(void *arg0) {
