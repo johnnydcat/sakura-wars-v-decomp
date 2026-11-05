@@ -5897,33 +5897,33 @@ case 0:case 1:case 2:case 3:case 4:
  *(volatile u16 *)0xCC00401C=reg;
  return mask & 0x07FFFFFF;
 case 5:case 6:case 7:
- reg=*(volatile u16 *)0xCC00500A & ~0x1F8;
+ reg=*(volatile u16 *)0xCC00500A; reg &= ~0x1F8;
  if(!(current & 0x4000000)) reg |= 16;
  if(!(current & 0x2000000)) reg |= 64;
  if(!(current & 0x1000000)) reg |= 256;
  *(volatile u16 *)0xCC00500A=reg;
  return mask & 0xF8FFFFFF;
 case 8:
- reg=*(volatile u32 *)0xCD006C00 & ~0x2C;
+ reg=*(volatile u32 *)0xCD006C00; reg &= ~0x2C;
  if(!(current & 0x800000)) reg |= 4;
  *(volatile u32 *)0xCD006C00=reg;
  return mask & 0xFF7FFFFF;
 case 9:case 10:case 11:
- reg=*(volatile u32 *)0xCD006800 & ~0x2C0F;
+ reg=*(volatile u32 *)0xCD006800; reg &= ~0x2C0F;
  if(!(current & 0x400000)) reg |= 1;
  if(!(current & 0x200000)) reg |= 4;
  if(!(current & 0x100000)) reg |= 1024;
  *(volatile u32 *)0xCD006800=reg;
  return mask & 0xFF8FFFFF;
 case 12:case 13:case 14:
- reg=*(volatile u32 *)0xCD006814 & ~0xC0F;
+ reg=*(volatile u32 *)0xCD006814; reg &= ~0xC0F;
  if(!(current & 0x80000)) reg |= 1;
  if(!(current & 0x40000)) reg |= 4;
  if(!(current & 0x20000)) reg |= 1024;
  *(volatile u32 *)0xCD006814=reg;
  return mask & 0xFFF1FFFF;
 case 15:case 16:
- reg=*(volatile u32 *)0xCD006828 & ~0xF;
+ reg=*(volatile u32 *)0xCD006828; reg &= ~0xF;
  if(!(current & 0x10000)) reg |= 1;
  if(!(current & 0x8000)) reg |= 4;
  *(volatile u32 *)0xCD006828=reg;
