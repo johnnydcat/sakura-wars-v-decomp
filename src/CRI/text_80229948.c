@@ -4490,10 +4490,11 @@ if(sum>lbl_803CC6E0[1]) *arg2++=32767; else if(sum<lbl_803CC6E0[2]) *arg2++=-327
 
 void fn_80239304(f32 *arg0, f32 *arg1, s16 *arg2) {
     extern const f32 lbl_803CC6E0[];
-    s32 i;
+    s32 n;
     f32 sum;
 
-    for (i = 0; i < 32; i++) {
+    n = 0x20;
+    do {
         sum = lbl_803CC6E0[0];
         sum += arg1[0] * arg0[0];
         sum += arg1[1] * M2C_FIELD(arg0, f32 *, 0x180);
@@ -4511,17 +4512,16 @@ void fn_80239304(f32 *arg0, f32 *arg1, s16 *arg2) {
         sum += arg1[13] * M2C_FIELD(arg0, f32 *, -0x280);
         sum += arg1[14] * M2C_FIELD(arg0, f32 *, -0x200);
         sum += arg1[15] * M2C_FIELD(arg0, f32 *, -0x80);
-        if (sum > lbl_803CC6E0[1]) {
-            *arg2 = 0x7FFF;
-        } else if (sum < lbl_803CC6E0[2]) {
-            *arg2 = -0x8000;
-        } else {
-            *arg2 = (s16)((s32)sum >> 16);
-        }
-        arg2++;
         arg0++;
         arg1 += 16;
-    }
+        if (sum > lbl_803CC6E0[1]) {
+            *arg2++ = 0x7FFF;
+        } else if (sum < lbl_803CC6E0[2]) {
+            *arg2++ = -0x8000;
+        } else {
+            *arg2++ = (s16)((s32)sum >> 16);
+        }
+    } while (--n);
 }
 
 void fn_80239450(f32 *arg0, f32 *arg1, s16 *arg2) {
@@ -4605,6 +4605,40 @@ void fn_80239834(f32 *arg0, f32 *arg1, s16 *arg2) {
         s += arg1[4] * arg0[0x100];
         s += arg1[5] * arg0[0x160];
         s += arg1[6] * arg0[0x180];
+        s += arg1[7] * arg0[-0x220];
+        s += arg1[8] * arg0[-0x200];
+        s += arg1[9] * arg0[-0x1A0];
+        s += arg1[10] * arg0[-0x180];
+        s += arg1[11] * arg0[-0x120];
+        s += arg1[12] * arg0[-0x100];
+        s += arg1[13] * arg0[-0xA0];
+        s += arg1[14] * arg0[-0x80];
+        s += arg1[15] * arg0[-0x20];
+        arg1 += 16;
+        arg0++;
+        if (s > c[1]) {
+            *arg2++ = 0x7FFF;
+        } else if (s < c[2]) {
+            *arg2++ = -0x8000;
+        } else {
+            *arg2++ = (s32)s >> 16;
+        }
+    } while (--i);
+}
+
+void fn_80239ACC(f32 *arg0, f32 *arg1, s16 *arg2) {
+    const f32 *c = lbl_803CC6E0;
+    s32 i = 32;
+    f32 s;
+    do {
+        s = c[0];
+        s += arg1[0] * arg0[0];
+        s += arg1[1] * arg0[0x60];
+        s += arg1[2] * arg0[0x80];
+        s += arg1[3] * arg0[0xE0];
+        s += arg1[4] * arg0[0x100];
+        s += arg1[5] * arg0[-0x2A0];
+        s += arg1[6] * arg0[-0x280];
         s += arg1[7] * arg0[-0x220];
         s += arg1[8] * arg0[-0x200];
         s += arg1[9] * arg0[-0x1A0];
@@ -15411,7 +15445,6 @@ M2C_UNK memcpy();
 u8 buf[6];
 u8 *p;
 s32 n,m,total,i;
-u8 *last;
 u8 *found;
 *arg2=0;
 if(M2C_FIELD(arg0,s32 *,12)) {
@@ -15430,8 +15463,8 @@ s32 value=fn_802573D0(p);
 if(value & arg1) { *arg2=value; return M2C_FIELD(arg0,u8 **,0)+M2C_FIELD(arg0,s32 *,4)-n+i; }
 }
 }
-{ last=fn_80257410(M2C_FIELD(arg0,u8 **,0)+M2C_FIELD(arg0,s32 *,4),M2C_FIELD(arg0,s32 *,4),arg1);
-if(last) { *arg2=fn_802573D0(last); return last; }
+{ total=(s32)fn_80257410(M2C_FIELD(arg0,u8 **,0)+M2C_FIELD(arg0,s32 *,4),M2C_FIELD(arg0,s32 *,4),arg1);
+if(total) { *arg2=fn_802573D0((u8 *)total); return (u8 *)total; }
 }
 return 0;
 }
