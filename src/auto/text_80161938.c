@@ -29,9 +29,9 @@ extern void *lbl_8056FFB0;
 extern const f32 lbl_80573190;
 extern void *lbl_8056FF40;
 s32 fn_80188764();
-static inline s32 PadHeld(u32 mask) {
+static inline s32 PadHeld(s32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
-    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) ? 1 : 0;
+    return (M2C_FIELD(lbl_8056FF40, s32 *, 0x84) & mask) != 0;
 }
 static inline s32 PadTrig(u32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
@@ -3455,7 +3455,7 @@ void fn_80173F5C(void *arg0, u32 arg1) {
 extern void *lbl_8056FF68;
 void *mgr, *data, *entry, *obj;
 switch(arg1) {
-case 0: goto clear;
+case 0: break;
 case 1: goto set;
 case 2: fn_80174140(arg0); return;
 case 3: fn_80174190(arg0); return;
@@ -3464,13 +3464,12 @@ case 11: fn_801741E8(arg0); return;
 case 8: fn_80174280(arg0); return;
 case 16: fn_801742D4(); return;
 case 17: fn_801742D8(); return;
-case 4: M2C_FIELD(arg0,u32*,4)|=1;return;
-case 5: M2C_FIELD(arg0,u32*,4)&=~1;return;
 case 12: fn_801742DC(arg0); return;
 case 13: fn_801742EC(arg0); return;
+case 4: M2C_FIELD(arg0,u32*,4)|=1;return;
+case 5: M2C_FIELD(arg0,u32*,4)&=~1;return;
 default: return;
 }
-clear:
 M2C_FIELD(arg0,u32*,4)&=~0x40;
 mgr=lbl_8056FFBC;
 data=M2C_FIELD(mgr,void**,0x50);
