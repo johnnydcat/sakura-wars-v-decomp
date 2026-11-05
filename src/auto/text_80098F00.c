@@ -1316,6 +1316,7 @@ ValB5 t3;
 ValB5 t4;
 ValB5 t5;
 void *s;
+void *o;
 t0.v = fn_803AD5E0(arg1, 0); x = t0;
 t1.v = fn_803AD394(&x); val = t1;
 switch (val.i.hi) {
@@ -1334,8 +1335,9 @@ break;
 case 2:
 StrRef_init(&s, (const char *)val.i.lo);
 StrRef_release(&arg0->obj);
-if (s != NULL) M2C_FIELD(s, s32 *, 8)++;
-arg0->obj = s;
+o = s;
+if (o != NULL) M2C_FIELD(o, s32 *, 8)++;
+arg0->obj = o;
 arg0->unk8 = 0;
 arg0->unkC = 0;
 arg0->type = 2;
@@ -1623,7 +1625,7 @@ void fn_8009CB30(void *arg0) {
     }
 }
 
-void fn_8009D0A4(s32 arg0,s32 key) {
+void fn_8009D0A4(s32 arg0,s32 arg1) {
 u64 fn_803ADAB8(ScrKey*,const char*);
 M2C_UNK fn_800A9274(void*,const void*,s32,s32);
 M2C_UNK fn_800A9750(void*);
@@ -1632,13 +1634,13 @@ s32 fn_800A490C(s32,u32);
 s32 fn_800A6B60(void);
 extern const char lbl_803B8AD8[];
 extern const u8 lbl_80571B88[8];
-s32 arg1=key;
 Variant v;
 s32 context[4];
 u64 a,b,c,d,e;
 const char *str;
 void *obj;
 s32 count,i,len;
+s32 dest;
 a=fn_803ADAB8((ScrKey*)arg1,lbl_803B8AD8+0x19);
 M2C_FIELD(arg0,u32*,0x298)=((u32*)&a)[1];
 b=fn_803ADAB8((ScrKey*)arg1,lbl_803B8AD8+0x1e);
@@ -1659,10 +1661,10 @@ fn_800A9274(context,lbl_80571B88,1,0);
 fn_8009BBE4(context);
 e=fn_803ADAB8((ScrKey*)arg1,lbl_803B8AD8+0x32);
 fn_8009C12C(context,fn_800A490C(fn_800A6B60(),((u32*)&e)[1]));
-arg0+=0x14;
-for(i=0;i<32;i++,arg0+=0x14) {
+dest=arg0+0x14;
+for(i=0;i<32;i++,dest+=0x14) {
 fn_8009B748(&v,context,0,i);
-fn_8009AE54(arg0,&v);
+fn_8009AE54(dest,&v);
 if(&v.obj!=0) {obj=v.obj;if(obj) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(!count) fn_8037D0E8(obj,0);}}
 }
 {s32 *p=context;
