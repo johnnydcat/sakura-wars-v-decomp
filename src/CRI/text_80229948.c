@@ -4101,6 +4101,31 @@ void fn_8023FD20(void) {
     fn_80240C14(lock);
 }
 
+s32 fn_802404C0(s32,s32,s32,s32,s32);
+void fn_80240B80(void);
+#pragma use_lmw_stmw on
+void fn_8023FF6C(void *arg0) {
+s32 a,b,c,d;
+u8 *p;
+a=0;b=0;c=0;d=0;
+if(M2C_FIELD(arg0,s32 *,0x28)) {
+if(M2C_FIELD(arg0,u8 *,3)==1) {
+p=(u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x20)<<5);
+a=M2C_FIELD(p,s32 *,0x3C);
+b=M2C_FIELD(p,s32 *,0x44);
+c=M2C_FIELD(p,s32 *,0x48);
+d=M2C_FIELD(p,s32 *,0x4C);
+}
+M2C_FIELD(arg0,s32 *,0x20)=(M2C_FIELD(arg0,s32 *,0x20)+1)%16;
+if(--M2C_FIELD(arg0,s32 *,0x24)<=0) {
+fn_80240B80();
+M2C_FIELD(arg0,u8 *,1)=1;
+}
+if(M2C_FIELD(arg0,u8 *,3)==1) fn_802404C0((s32)arg0,a,b,c,d);
+}
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_80240154(s32 arg0) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
@@ -4554,6 +4579,37 @@ s32 fn_80241950(s32 arg0, s32 arg1) {
     fn_80244CD8();
     return temp_r31;
 }
+
+#pragma dont_inline on
+#pragma global_optimizer off
+void fn_80241B54(void *arg0) {
+M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
+void fn_80244D04(void *);
+void fn_80249918(void *,s32,void *);
+void fn_8024992C(void *,s32,void *);
+extern u8 lbl_803CDBF8[336];
+u8 sp48[64], sp8[64];
+M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
+u8 *message;
+fn_80244C90();
+if(!arg0) {
+message=lbl_803CDBF8+12;
+fn_80249918(sp8,64,lbl_803CDBF8+0x5F);
+fn_8024992C(sp8,64,message);
+fn_80244D04(sp8);
+
+} else if(!M2C_FIELD(arg0,s32*,4)) {
+message=lbl_803CDBF8+0x33;
+fn_80249918(sp48,64,lbl_803CDBF8+0x6B);
+fn_8024992C(sp48,64,message);
+fn_80244D04(sp48);
+
+} else { memset(arg0,0,0x24); M2C_FIELD(arg0,s32*,4)=0; }
+fn_80244CD8();
+
+}
+#pragma global_optimizer reset
+#pragma dont_inline reset
 
 #pragma global_optimizer off
 #pragma dont_inline off
@@ -8243,13 +8299,14 @@ s32 fn_80257F2C(void *arg0, s32 *arg1) {
 #pragma dont_inline on
 s32 fn_80257F8C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  s32 fn_8025A390();
+ void *self=arg0;
  s32 rate;
  if(fn_8025A390()!=0) return fn_80257BE8(0,0xFF03020F);
- *arg1=M2C_FIELD(arg0,s32 *,0xC4C)<<11;
- *arg2=M2C_FIELD(arg0,s32 *,0xC5C);
- rate=M2C_FIELD(arg0,s32 *,0xC48);
+ *arg1=M2C_FIELD(self,s32 *,0xC4C)<<11;
+ *arg2=M2C_FIELD(self,s32 *,0xC5C);
+ rate=M2C_FIELD(self,s32 *,0xC48);
  if(rate==0x3FFFF) *arg3=-1;
- else *arg3=(M2C_FIELD(arg0,s32 *,0xC5C)*rate)/1800;
+ else *arg3=(M2C_FIELD(self,s32 *,0xC5C)*rate)/1800;
  return 0;
 }
 #pragma dont_inline reset
@@ -8771,9 +8828,6 @@ void fn_8026DBE0(void) {
     s32 *p;
     s32 i;
     s32 n;
-    u8 *base;
-    s32 err;
-    void (*cb)(s32);
 
     n = M2C_FIELD(lbl_80476174[0], s32 *, 0xC);
     p = (s32 *) ((u8 *) lbl_80476174[0] + 0x10);
@@ -8782,13 +8836,7 @@ void fn_8026DBE0(void) {
             continue;
         }
         if (inline_8026DDDC(p) != 0) {
-            err = 0xFF020103;
-            base = lbl_80476174[0];
-            M2C_FIELD(base, u32 *, 8) = err;
-            cb = M2C_FIELD(base, void (**)(s32), 0);
-            if (cb != NULL) {
-                cb(M2C_FIELD(base, s32 *, 4));
-            }
+            inline_8026DCA4_global(0xFF020103);
         } else {
             *p = 1;
         }
