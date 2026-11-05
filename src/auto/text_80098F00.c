@@ -1103,10 +1103,10 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
     arg0->unkC = arg2;
 }
 
-s32 fn_8009BB84(void) {
-    u16 fn_800A9910();
+s32 fn_8009BB84(void *arg0, s32 arg1, s32 arg2) {
+    u16 fn_800A9910(void *, s32, s32);
 
-    switch (fn_800A9910()) {
+    switch (fn_800A9910(arg0, arg1, arg2)) {
     case 0xE6CD:
         return 0;
     case 0xEFE8:
