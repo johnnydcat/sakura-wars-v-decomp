@@ -11470,7 +11470,7 @@ u32 index;
 void *track=M2C_FIELD(arg0,void ***,0x2c)[arg1+3];
 void *state=(u8 *)arg0+arg1*0x24;
 f32 *data=M2C_FIELD(M2C_FIELD(track,void ***,4)[M2C_FIELD(state,u32 *,0x60)],f32 **,4);
-f32 raw;
+f32 d;
 M2C_FIELD(state,f32 **,0x64)=data;
 M2C_FIELD(state,f32 *,0x68)=ReadSwapF32(data);
 M2C_FIELD(state,f32 *,0x54)=ReadSwapF32(M2C_FIELD(state,f32 **,0x64)+1);
@@ -11480,10 +11480,12 @@ if(SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32 *,0x18)))
 M2C_FIELD(state,f32 *,0x58)=ReadSwapF32(M2C_FIELD(M2C_FIELD(track,void ***,4)[0],f32 **,4)+1);
 else M2C_FIELD(state,f32 *,0x58)=M2C_FIELD(state,f32 *,0x54);
 } else M2C_FIELD(state,f32 *,0x58)=ReadSwapF32(M2C_FIELD(M2C_FIELD(track,void ***,4)[index+1],f32 **,4)+1);
-raw=*M2C_FIELD(state,f32 **,0x64);
-if(SwapF32_8004747C(raw)<lbl_8057108C)
+if(ReadSwapF32(M2C_FIELD(state,f32 **,0x64))<lbl_8057108C)
 M2C_FIELD(state,f32 *,0x5c)=lbl_80571078;
-else M2C_FIELD(state,f32 *,0x5c)=(M2C_FIELD(state,f32 *,0x58)-M2C_FIELD(state,f32 *,0x54))/SwapF32_8004747C(raw);
+else {
+d=ReadSwapF32(M2C_FIELD(state,f32 **,0x64));
+M2C_FIELD(state,f32 *,0x5c)=(M2C_FIELD(state,f32 *,0x58)-M2C_FIELD(state,f32 *,0x54))/d;
+}
 M2C_FIELD(state,f32 *,0x50)=M2C_FIELD(state,f32 *,0x54);
 }
 #pragma global_optimizer on
@@ -29137,13 +29139,15 @@ void fn_8036AFA8(void *,u32,void *,u32);
 M2C_UNK fn_8036AF20(s32,s32);
 void *obj;
 void *parent;
+void *slot;
 u32 raw;
 obj=(void *)fn_8000D760(0x40);
 if(obj) obj=fn_80370B34(obj,0,0,0xf2000000,0,0,0);
 M2C_FIELD(arg0,void **,0x34)=obj;
 if(obj) {
+slot=(u8 *)arg0+0x34;
 obj=(void *)fn_8000D760(0x48);
-if(obj) obj=fn_8037139C(obj,(u8 *)arg0+0x34,1);
+if(obj) obj=fn_8037139C(obj,slot,1);
 M2C_FIELD(arg0,void **,0x30)=obj;
 if(obj) {
 while(!fn_803718D8(M2C_FIELD(arg0,void **,0x30)))
@@ -29158,8 +29162,7 @@ if((s32)ABDA_SWAP32(raw)>=0)
 fn_8036AFA8(M2C_FIELD(parent,void **,0x20),ABDA_SWAP32(raw),M2C_FIELD(arg0,void **,0x30),0);
 else fn_8036AF20(M2C_FIELD(parent,s32 *,0x20),M2C_FIELD(arg0,s32 *,0x30));
 }
-parent=M2C_FIELD(arg0,void **,0x28);
-M2C_FIELD(parent,u16 *,0x58)|=8;
+M2C_FIELD(M2C_FIELD(arg0,void **,0x28),u16 *,0x58)|=8;
 return;
 }
 }
