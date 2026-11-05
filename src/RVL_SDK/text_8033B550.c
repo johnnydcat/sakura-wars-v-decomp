@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
+static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
 typedef struct Vec3D690 { f32 x, y, z; } Vec3D690;
 extern Vec2D690 lbl_80570668;
 extern f32 lbl_8056F838, lbl_8056F844, lbl_8056F84C, lbl_80570680, lbl_80570684;
