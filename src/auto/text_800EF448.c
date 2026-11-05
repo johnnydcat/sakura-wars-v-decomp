@@ -333,6 +333,9 @@ typedef struct {
     f32 w;
 } Vec4;
 
+extern const Vec4 lbl_803BF048[25];
+extern const f32 lbl_80572BC8, lbl_80572C00, lbl_80572C04;
+
 typedef struct {
     u8 pad[0x4D0];
     u32 kind;
@@ -9307,6 +9310,7 @@ void fn_8010351C(void *arg0, s32 arg1) {
     void *node;
     s32 idx;
     s32 mask;
+    s32 base;
 
     fn_801BC2B8(arg0, arg1);
     switch (arg1) {
@@ -9324,11 +9328,12 @@ void fn_8010351C(void *arg0, s32 arg1) {
             node = NULL;
             M2C_FIELD(arg0, void **, 0x504) = node;
             node = (void *)lbl_8056FF88;
+            base = (s32)lbl_8056FFBC + 0x64;
             if (node != NULL) {
                 node = M2C_FIELD(node, void **, 0x8C);
                 node = M2C_FIELD(node, void **, 0x68);
             }
-            obj = (void *)fn_8019F284((s32)lbl_8056FFBC + 0x64, (s32)node);
+            obj = (void *)fn_8019F284(base, (s32)node);
             if (obj != NULL && !(M2C_FIELD(obj, s32 *, 0xAC) & 1) && (M2C_FIELD(obj, s32 *, 0xAC) & 0x20)) {
                 M2C_FIELD(arg0, s32 *, 0x500) = 3;
             } else {
