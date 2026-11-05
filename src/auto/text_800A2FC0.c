@@ -7762,6 +7762,46 @@ void *fn_800C19F8(void *arg0, s32 arg1) {
     return NULL;
 }
 
+void *fn_800C1A40(void *arg0, void *arg1) {
+s32 fn_8000D7B8(s32);
+M2C_UNK fn_8037EEDC(s32,u8,s32); extern u8 lbl_803ECA68[];
+s32 p;
+M2C_FIELD(arg0,u32*,4)=0;
+M2C_FIELD(arg0,u32*,8)=0;
+M2C_FIELD(arg0,u32*,0xC)=0;
+M2C_FIELD(arg0,u8**,0x10)=lbl_803ECA68;
+M2C_FIELD(arg0,u32*,0)=0x44414241;
+M2C_FIELD(arg0,void**,0x14)=arg1;
+M2C_FIELD(arg0,s32*,0x18)=0;
+M2C_FIELD(arg0,s32*,0x1C)=0;
+M2C_FIELD(arg0,s32*,0x20)=0;
+M2C_FIELD(arg0,s32*,0x24)=0;
+M2C_FIELD(arg0,s32*,0x28)=0;
+M2C_FIELD(arg0,s32*,0x2C)=0;
+if(M2C_FIELD(arg1,u32*,0x30)!=0) {
+p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*8);
+M2C_FIELD(arg0,s32*,0x1C)=p;
+if(p==0) goto fail;
+fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*8);
+p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*4);
+M2C_FIELD(arg0,s32*,0x20)=p;
+if(p==0) goto fail;
+fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*4);
+p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*4);
+M2C_FIELD(arg0,s32*,0x24)=p;
+if(p==0) goto fail;
+fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*4);
+p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*8);
+M2C_FIELD(arg0,s32*,0x2C)=p;
+if(p==0) goto fail;
+fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*8);
+}
+return arg0;
+fail:
+M2C_FIELD(arg0,u32*,4)|=0x40000000;
+return arg0;
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_800C1B78(void *arg0,s32 arg1){
 extern u8 lbl_803ECA68[],lbl_803DF4E0[];
