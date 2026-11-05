@@ -20579,7 +20579,6 @@ s32 fn_80062D1C(void) {
     return 0;
 }
 
-#pragma opt_common_subs off
 s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     f32 fn_80377D60(void *, void *, void *, s32);
     f32 fn_803A1194(void *);
@@ -20921,6 +20920,7 @@ void *fn_8006418C(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" void fn_800641FC(void *arg0) {
     VTask *child;
     VTask *next;
@@ -20935,7 +20935,7 @@ extern "C" void fn_800641FC(void *arg0) {
             if (p != NULL) {
                 M2C_FIELD(M2C_FIELD(p, void **, 0x38), void **, 4) = p;
             } else {
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), void **, 4) = NULL;
+                M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 4) = NULL;
             }
         }
     }
@@ -20960,6 +20960,7 @@ extern "C" void fn_800641FC(void *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 void fn_800642FC(void *arg0) {
