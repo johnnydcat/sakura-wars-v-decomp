@@ -1183,7 +1183,9 @@ char *long2str(s32 num, char *buff, print_format *format) {
     case 'i':
         base = 10;
         if (num < 0) {
-            if ((num | ((s32) 0x80000000 ^ (num >> 31))) != 0)
+            s32 mask = 0x80000000;
+            s32 sign = num >> 31;
+            if ((num | (sign ^ mask)) != 0)
                 num = -num;
             minus = 1;
         }
