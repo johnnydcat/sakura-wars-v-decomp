@@ -12,6 +12,8 @@ static inline void SetSlot_800373F4(void *ctx, s32 slot) {
 extern const f32 lbl_80570E88, lbl_80570E98;
 typedef struct Unk80014E60Entry { f32 unk0; u32 unk4; u64 unk8; s16 unk10[8]; } Unk80014E60Entry;
 typedef struct Unk80014E60 { u8 pad0[0x1C0]; s32 unk1C0; u8 pad1C4[0x14]; Unk80014E60Entry *unk1D8, *unk1DC; f32 unk1E0, unk1E4; u64 unk1E8; s16 unk1F0[8]; } Unk80014E60;
+typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
+typedef struct Unk8003EB0C { Vec4_8003EB0C pos, vel, acc; f32 unk30, unk34; u8 pad38[0x18]; s32 unk50; } Unk8003EB0C;
 extern u8 lbl_803DFC78[56];
 extern u8 lbl_803E5148[24];
 extern const f32 lbl_803B80B8[2][4];
@@ -1758,6 +1760,29 @@ M2C_UNK fn_8000ED4C(void *arg0, ...) {
 
     __builtin_va_info(&list);
     fn_8000EDF0(0, 0, arg0, list);
+}
+
+M2C_UNK fn_8000EDF0(s32 arg0, s32 arg1, void *arg2, void *arg3) {
+extern const u8 *lbl_8056EC58;
+extern s32 lbl_8056EC5C;
+extern char lbl_803B3AC0[];
+s32 fn_8021AD08(char *, u32, const char *, ...);
+M2C_UNK vsnprintf(char *, M2C_UNK, const char *, void *);
+u32 strlen(const char *);
+char buffer[512];
+u32 len=0;
+s32 prefix=1;
+if(lbl_8056EC58 && arg0>=0 && arg0<lbl_8056EC5C && *(s32*)(lbl_8056EC58+arg0*8+4)==0) prefix=0;
+if(prefix) {
+fn_8021AD08(buffer,511,lbl_803B3AC0+3,arg1);
+buffer[511]=0;
+len=strlen(buffer);
+}
+vsnprintf(buffer+len,510-len,arg2,arg3);
+len=strlen(buffer);
+buffer[len]='\n';
+buffer[len+1]=0;
+fn_8000EC04(arg0,(s32)buffer);
 }
 
 void fn_8000EEEC(s32 arg0) {
@@ -22659,15 +22684,20 @@ extern char lbl_803E7708[];
 s32 y;
 void *p;
 s32 x;
+char *base=lbl_803E7708;
+s32 *a;
+s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
+a=(s32 *)base;
+b=(s32 *)(base+0x10);
 while(p) {
-fn_8039F0F0((f32)x,(f32)y,lbl_803E7708+0x208,
-M2C_FIELD(p,s32 *,0xA0), ((s32 *)lbl_803E7708)[M2C_FIELD(p,s32 *,0x9C)],
+fn_8039F0F0((f32)x,(f32)y,base+0x208,
+M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
 M2C_FIELD(p,s32 *,0x94),M2C_FIELD(p,s32 *,0x98),
-((s32 *)(lbl_803E7708+0x10))[M2C_FIELD(p,s32 *,0xA4)],M2C_FIELD(p,s32 *,0xAC));
+b[M2C_FIELD(p,s32 *,0xA4)],M2C_FIELD(p,s32 *,0xAC));
 y+=12;
 p=fn_8007FA0C(M2C_FIELD(arg0,s32 *,0x34),p,-1);
 }
