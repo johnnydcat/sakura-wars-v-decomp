@@ -2109,7 +2109,8 @@ void fn_8009EC94(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma dont_inline off
+#pragma inline_depth(8)
 void fn_8009F50C(void *arg0) {
 Variant a,b;
 s32 x,y,t=M2C_FIELD(arg0,s32 *,0x38);
