@@ -436,10 +436,13 @@ u32 fn_802A2600(void *arg0) {
 }
 #pragma pop
 
-void fn_802A2610(void *arg0) {
+#pragma push
+#pragma auto_inline off
+s32 fn_802A2610(void *arg0) {
     s32 fn_802A3670(const void *);
-    fn_802A3670(M2C_FIELD(arg0, void **, 4));
+    return fn_802A3670(M2C_FIELD(arg0, void **, 4));
 }
+#pragma pop
 
 void fn_802A2620(arg0, arg1)
 void *arg0;
