@@ -12029,7 +12029,7 @@ void fn_8010C658(s32 arg0, s32 arg1) {
 }
 
 void fn_8010C660(s32 arg0) {
-    M2C_UNK fn_8010B5F4(s32);
+    void fn_8010B5F4();
     fn_8010B5F4(arg0 - 0x34);
 }
 
