@@ -9,6 +9,16 @@ extern u8 lbl_803EDC48[];
 static inline bool ListIsEmpty(void *list) { return M2C_FIELD(list, s32 *, 0x34) == 0; }
 #pragma cplusplus reset
 #pragma cplusplus on
+struct VObj4 {
+    u8 pad[4];
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06(s32);
+};
 struct VSlot10Arg {
     u8 pad[0x10];
     virtual void v00(s32);
