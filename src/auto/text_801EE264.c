@@ -1269,9 +1269,9 @@ i++;pos+=0x6C;p+=0x6C;m+=0x6C;
 }while(i<3);
 }
 #pragma global_optimizer reset
+#pragma global_optimizer off
 void *fn_801F3EF4(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
 #pragma dont_inline on
-#pragma global_optimizer off
 M2C_UNK fn_800177E8(void *);
 s32 fn_8001787C(s32);
 s32 fn_801F0F54(s32);
@@ -1351,8 +1351,8 @@ p=(void *)fn_8001787C(0x94);
 if(p) p=fn_801F72B8(p,(s32)arg0);
 M2C_FIELD(arg0,void**,0x60)=p;
 return arg0;
-#pragma global_optimizer reset
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
