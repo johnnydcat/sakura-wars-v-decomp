@@ -12782,13 +12782,13 @@ void fn_8010DFFC(void *arg0) {
         M2C_FIELD(q, u32 *, 0xA4) |= 0x2000000;
         M2C_FIELD(q, u32 *, 0xB0) |= 0x40;
         fn_801C8D28(M2C_FIELD(arg0, void **, 0x4C));
+        count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+        p = (void **) (lbl_8056FFBC + 0xBB4);
         c0 = M2C_FIELD((void *) lbl_803C4918, f32 *, 0);
         c1 = M2C_FIELD((void *) lbl_803C4918, f32 *, 4);
         c2 = M2C_FIELD((void *) lbl_803C4918, f32 *, 8);
         c3 = M2C_FIELD((void *) lbl_803C4918, f32 *, 0xC);
-        count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
-        p = (void **) (lbl_8056FFBC + 0xBB4);
-        for (i = 0; i < count; i++, p++) {
+        for (i = 0; i < count; p++, i++) {
             t = M2C_FIELD(lbl_8056FFBC, void **, 0xD40);
             if (t != NULL) {
                 cur = M2C_FIELD(t, void **, 0);
@@ -17301,7 +17301,6 @@ extern "C" void fn_8011A698(void *arg0) {
 extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_805728D4;
-    extern f32 lbl_805728D0;
     s32 size;
     void *p;
     void *cfg;
