@@ -3328,8 +3328,8 @@ s32 fn_8019773C(void *arg0) {
 
 void fn_801977C8(void) {
     extern void *lbl_8056FFBC;
-    u32 n;
     void **list;
+    u32 n;
     u32 i;
 
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
@@ -5746,9 +5746,15 @@ void fn_801A1230(s32 arg0, u32 arg1) {
 
 s32 fn_801A1264(u8 *arg0) {
     s32 i;
+    s32 used;
 
     for (i = 0; i < 8; i++) {
-        if (!(M2C_FIELD(arg0 + i * 0x18, u64 *, 0x58) != 0xFFFFFFFF)) {
+        if (M2C_FIELD(arg0 + i * 0x18, s32 *, 0x5C) == -1 && M2C_FIELD(arg0 + i * 0x18, s32 *, 0x58) == 0) {
+            used = 0;
+        } else {
+            used = 1;
+        }
+        if (!used) {
             return i;
         }
     }
