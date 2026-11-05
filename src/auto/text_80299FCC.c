@@ -4,6 +4,21 @@ extern s8 lbl_80570188;
 typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
 extern s32 lbl_8048BF24[3];
 extern u8 lbl_8048BF18[12];
+static inline NotifyList *GetNotifyList(void) {
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+M2C_UNK __register_global_object(void*,void*,void*);
+void *fn_8029B4C0(void*,s32);
+s32 irq=OSDisableInterrupts();
+if(lbl_80570188==0) {
+NotifyList *list=(NotifyList*)lbl_8048BF24;
+list->count=0; list->next=&list->next; list->prev=&list->next;
+__register_global_object(list,fn_8029B4C0,lbl_8048BF18);
+lbl_80570188=1;
+}
+OSRestoreInterrupts(irq);
+return (NotifyList*)lbl_8048BF24;
+}
 #pragma cplusplus on
 struct RangeNodeLinks { void *next; void *prev; };
 struct RangeNode : RangeNodeLinks {
@@ -911,6 +926,7 @@ void *fn_8029B810(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma global_optimizer off
 s32 fn_8029B8A0(void *arg0, const char *arg1) {
  s32 fn_803039D0(s32);
  s32 fn_80303CE0(s32, void *);
@@ -926,14 +942,14 @@ s32 fn_8029B8A0(void *arg0, const char *arg1) {
  s32 entry, ok, i;
  entry=fn_803039D0((s32)arg1);
  if(entry<0) return 0;
- if(!fn_80303CE0(entry,(void *)((u32)arg0+0x14C))) ok=0;
+ if(!fn_80303CE0(entry,(u8 *)arg0+0x14C)) ok=0;
  else {
  aligned=(void *)(((u32)buffer+31)&~31);
  M2C_FIELD(arg0,u8 *,0x188)=1;
- if(fn_80304300((void *)((u32)arg0+0x14C),aligned,0x40,0,2)!=0x40) ok=0;
+ if(fn_80304300((u8 *)arg0+0x14C,aligned,0x40,0,2)!=0x40) ok=0;
  else {
- fn_802A2C20((void *)((u32)arg0+0x108),aligned);
- fn_802A25D0(arg0,(void *)((u32)arg0+0x108));
+ fn_802A2C20((u8 *)arg0+0x108,aligned);
+ fn_802A25D0(arg0,(u8 *)arg0+0x108);
  ok=1;
  }
  }
@@ -949,7 +965,7 @@ s32 fn_8029B8A0(void *arg0, const char *arg1) {
  }
  return 1;
 }
-
+#pragma global_optimizer reset
 void *fn_8029B9F0(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_802B2B00(void *, void *, s32);
     void fn_802B29A0(void *, s32, s32);
@@ -2145,11 +2161,11 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xCD) = 0;
     M2C_FIELD(arg0, s8 *, 0xCE) = 0;
     M2C_FIELD(arg0, s8 *, 0xCF) = 0;
-    M2C_FIELD(arg0, f32 *, 0xD4) = lbl_805750E8;
-    M2C_FIELD(arg0, f32 *, 0xD8) = lbl_805750EC;
+    M2C_FIELD(arg0, f32 *, 0xD4) = *(const f32 *) &lbl_805750E8;
+    M2C_FIELD(arg0, f32 *, 0xD8) = *(const f32 *) &lbl_805750EC;
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, f32 *, 0xE0) = lbl_805750EC;
-    M2C_FIELD(arg0, f32 *, 0xD0) = lbl_805750E8;
+    M2C_FIELD(arg0, f32 *, 0xE0) = *(const f32 *) &lbl_805750EC;
+    M2C_FIELD(arg0, f32 *, 0xD0) = *(const f32 *) &lbl_805750E8;
     M2C_FIELD(arg0, s32 *, 0x160) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = 0;
     M2C_FIELD(arg0, s32 *, 0xF8) = 0;
@@ -2174,7 +2190,6 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    s32 zero;
     s32 i;
 
     fn_80298900();
@@ -2197,9 +2212,8 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    zero = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0U;
     }
 }
 
