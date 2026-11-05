@@ -3022,8 +3022,8 @@ s16 fn_80233EA8(Unk80236408 *arg0,s32 arg1,s32 arg2) {
     arg0->unk8C=0;
     arg0->unk88=0;
     arg0->unk98=3;
-    if(arg0->unkD==8) arg0->unk9C=1;
-    else arg0->unk9C=0;
+    if(arg0->unkD==8) *(s16 *)&arg0->unk9C=1;
+    else *(s16 *)&arg0->unk9C=0;
     return value;
 }
 
