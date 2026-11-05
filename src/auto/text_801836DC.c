@@ -2672,8 +2672,7 @@ void fn_8018D7CC(void *arg0) {
     f32 fn_8039E128(s32);
     extern void *lbl_8056FF88;
     extern const f32 lbl_805733AC,lbl_805733B0;
-    register void *self;
-    register void *selected;
+    register void *selected=0;
     void *b;
     void *a;
     void *obj;
@@ -2681,12 +2680,10 @@ void fn_8018D7CC(void *arg0) {
     s32 first,second;
     u32 mode;
     void *old;
-    selected=0;
-    self=arg0;
-    obj=M2C_FIELD(self,void**,0x4C);
+    obj=M2C_FIELD(arg0,void**,0x4C);
     data=M2C_FIELD(obj,u8**,0x238);
     if (!(M2C_FIELD(obj,u32*,0xAC)&4)) {
-        mode=M2C_FIELD(self,u32*,0x60);
+        mode=M2C_FIELD(arg0,u32*,0x60);
         if (mode==0) goto zero;
         if (mode==2) goto two;
         if (mode==4) goto four;
@@ -2707,10 +2704,10 @@ void fn_8018D7CC(void *arg0) {
         }
         chosen:
         if (selected) {
-            old=M2C_FIELD(self,void**,0x80);
+            old=M2C_FIELD(arg0,void**,0x80);
             if (old) fn_801A2FA0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,M2C_FIELD(old,s32*,0));
             fn_801A2CF0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,M2C_FIELD(selected,s32*,0),0,M2C_FIELD(selected,f32*,4));
-            M2C_FIELD(self,void**,0x80)=selected;
+            M2C_FIELD(arg0,void**,0x80)=selected;
         }
     }
 }
@@ -6424,7 +6421,7 @@ void fn_8019FE9C(void *arg0) {
     M2C_UNK fn_80372EEC(const char *);
     extern const char lbl_803C4968[];
 
-    fn_8019FEE4();
+    fn_8019FEE4(arg0);
     fn_8019AD44();
     fn_80372EEC(lbl_803C4968);
     M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
