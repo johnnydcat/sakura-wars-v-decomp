@@ -662,6 +662,24 @@ if(lbl_804DCBA0[0x4630]>=4) fn_802D87A0((void*)0xa0003,lbl_8041FBD0,M2C_FIELD(p,
 }
 }
 
+void fn_80300AF4(u32 handle,s32 arg1) {
+ConnEntry *fn_80301CC4(u32);
+void fn_80301DC8(ConnEntry *);
+void fn_802F1900(u32);
+extern u8 lbl_804DCBA0[];
+extern u8 lbl_8041FD30[];
+extern u8 lbl_8041FD5C[];
+ConnEntry *conn=fn_80301CC4(handle);
+if(conn==NULL) {
+if(lbl_804DCBA0[0x4630]>=2) fn_802D87A0((void*)0xa0001,lbl_8041FD30,handle);
+} else {
+if(arg1) fn_802F1900(handle);
+if(lbl_804DCBA0[0x4630]>=4) fn_802D87A0((void*)0xa0003,lbl_8041FD5C,handle);
+if(conn->callback) conn->callback(conn->state==3 ? 0 : 0xfff1);
+fn_80301DC8(conn);
+}
+}
+
 void fn_80300BEC(u32 handle, s32 arg1) {
 ConnEntry *fn_80301CC4(u32);
 void fn_802FF420(ConnEntry *,s32);
