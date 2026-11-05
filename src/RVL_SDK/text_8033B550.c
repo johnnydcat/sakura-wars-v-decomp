@@ -7887,6 +7887,7 @@ AxVoice *fn_8035A8F0(u32 priority, void (*callback)(AxVoice*), s32 context) {
  s32 level;
  AxVoice *v;
  u32 i;
+ AxVoice *prev;
  AxVoice **heads, **tails;
  level=OSDisableInterrupts();
  v=lbl_804F7500[0];
@@ -7894,7 +7895,7 @@ AxVoice *fn_8035A8F0(u32 priority, void (*callback)(AxVoice*), s32 context) {
  if(!v) {
  heads=lbl_804F7500+1; tails=lbl_804F7580+1;
  for(i=1;i<priority;i++,heads++,tails++) {
- AxVoice *prev; AxVoice *tail; AxVoice *head=*heads;
+ AxVoice *tail; AxVoice *head=*heads;
  v=NULL;
  if(head) {
  tail=*tails;
