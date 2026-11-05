@@ -32129,28 +32129,22 @@ void *fn_8013B974(void *arg0) {
 
     owner = M2C_FIELD(arg0, void **, 0x220);
     entry = M2C_FIELD(owner, void **, 0x18);
-    if (entry != NULL) {
-        if (M2C_FIELD(owner, u32 *, 0x14) <= 1) {
-            v = 0;
-        } else {
-            v = M2C_FIELD(entry, s32 *, 4);
-        }
-    } else {
+    if (entry == NULL || M2C_FIELD(owner, u32 *, 0x14) <= 1) {
         v = 0;
+    } else {
+        v = M2C_FIELD(entry, s32 *, 4);
     }
     M2C_FIELD(arg0, s32 *, 0x4CC) = v;
+
     owner = M2C_FIELD(arg0, void **, 0x220);
     entry = M2C_FIELD(owner, void **, 0x48);
-    if (entry != NULL) {
-        if (M2C_FIELD(owner, u32 *, 0x44) <= 1) {
-            v = 0;
-        } else {
-            v = M2C_FIELD(entry, s32 *, 4);
-        }
-    } else {
+    if (entry == NULL || M2C_FIELD(owner, u32 *, 0x44) <= 1) {
         v = 0;
+    } else {
+        v = M2C_FIELD(entry, s32 *, 4);
     }
     M2C_FIELD(arg0, s32 *, 0x4D0) = v;
+
     obj = fn_8000D760(0x150);
     if (obj != 0) {
         obj = fn_8036A918(obj, M2C_FIELD(arg0, s32 *, 0x4CC), M2C_FIELD(arg0, s32 *, 0x4D0));
@@ -32159,28 +32153,22 @@ void *fn_8013B974(void *arg0) {
 
     owner = M2C_FIELD(arg0, void **, 0x220);
     entry = M2C_FIELD(owner, void **, 0x18);
-    if (entry != NULL) {
-        if (M2C_FIELD(owner, u32 *, 0x14) <= 2) {
-            v = 0;
-        } else {
-            v = M2C_FIELD(entry, s32 *, 8);
-        }
-    } else {
+    if (entry == NULL || M2C_FIELD(owner, u32 *, 0x14) <= 2) {
         v = 0;
+    } else {
+        v = M2C_FIELD(entry, s32 *, 8);
     }
     M2C_FIELD(arg0, s32 *, 0x4D8) = v;
+
     owner = M2C_FIELD(arg0, void **, 0x220);
     entry = M2C_FIELD(owner, void **, 0x48);
-    if (entry != NULL) {
-        if (M2C_FIELD(owner, u32 *, 0x44) <= 2) {
-            v = 0;
-        } else {
-            v = M2C_FIELD(entry, s32 *, 8);
-        }
-    } else {
+    if (entry == NULL || M2C_FIELD(owner, u32 *, 0x44) <= 2) {
         v = 0;
+    } else {
+        v = M2C_FIELD(entry, s32 *, 8);
     }
     M2C_FIELD(arg0, s32 *, 0x4DC) = v;
+
     obj = fn_8000D760(0x150);
     if (obj != 0) {
         obj = fn_8036A918(obj, M2C_FIELD(arg0, s32 *, 0x4D8), M2C_FIELD(arg0, s32 *, 0x4DC));
@@ -32189,28 +32177,22 @@ void *fn_8013B974(void *arg0) {
 
     owner = M2C_FIELD(arg0, void **, 0x220);
     entry = M2C_FIELD(owner, void **, 0x18);
-    if (entry != NULL) {
-        if (M2C_FIELD(owner, u32 *, 0x14) <= 3) {
-            v = 0;
-        } else {
-            v = M2C_FIELD(entry, s32 *, 0xC);
-        }
-    } else {
+    if (entry == NULL || M2C_FIELD(owner, u32 *, 0x14) <= 3) {
         v = 0;
+    } else {
+        v = M2C_FIELD(entry, s32 *, 0xC);
     }
     M2C_FIELD(arg0, s32 *, 0x4E4) = v;
+
     owner = M2C_FIELD(arg0, void **, 0x220);
     entry = M2C_FIELD(owner, void **, 0x48);
-    if (entry != NULL) {
-        if (M2C_FIELD(owner, u32 *, 0x44) <= 3) {
-            v = 0;
-        } else {
-            v = M2C_FIELD(entry, s32 *, 0xC);
-        }
-    } else {
+    if (entry == NULL || M2C_FIELD(owner, u32 *, 0x44) <= 3) {
         v = 0;
+    } else {
+        v = M2C_FIELD(entry, s32 *, 0xC);
     }
     M2C_FIELD(arg0, s32 *, 0x4E8) = v;
+
     obj = fn_8000D760(0x150);
     if (obj != 0) {
         obj = fn_8036A918(obj, M2C_FIELD(arg0, s32 *, 0x4E4), M2C_FIELD(arg0, s32 *, 0x4E8));
@@ -32219,28 +32201,22 @@ void *fn_8013B974(void *arg0) {
 
     owner = M2C_FIELD(arg0, void **, 0x220);
     entry = M2C_FIELD(owner, void **, 0x18);
-    if (entry != NULL) {
-        if (M2C_FIELD(owner, u32 *, 0x14) <= 4) {
-            v = 0;
-        } else {
-            v = M2C_FIELD(entry, s32 *, 0x10);
-        }
-    } else {
+    if (entry == NULL || M2C_FIELD(owner, u32 *, 0x14) <= 4) {
         v = 0;
+    } else {
+        v = M2C_FIELD(entry, s32 *, 0x10);
     }
     M2C_FIELD(arg0, s32 *, 0x4F0) = v;
+
     owner = M2C_FIELD(arg0, void **, 0x220);
     entry = M2C_FIELD(owner, void **, 0x48);
-    if (entry != NULL) {
-        if (M2C_FIELD(owner, u32 *, 0x44) <= 4) {
-            v = 0;
-        } else {
-            v = M2C_FIELD(entry, s32 *, 0x10);
-        }
-    } else {
+    if (entry == NULL || M2C_FIELD(owner, u32 *, 0x44) <= 4) {
         v = 0;
+    } else {
+        v = M2C_FIELD(entry, s32 *, 0x10);
     }
     M2C_FIELD(arg0, s32 *, 0x4F4) = v;
+
     obj = fn_8000D760(0x150);
     if (obj != 0) {
         obj = fn_8036A918(obj, M2C_FIELD(arg0, s32 *, 0x4F0), M2C_FIELD(arg0, s32 *, 0x4F4));
