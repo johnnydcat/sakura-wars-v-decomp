@@ -4482,6 +4482,49 @@ s32 fn_80013128(void *arg0, u32 *table, s32 base, s32 count, u32 key) {
     return mid;
 }
 
+s32 fn_800131D8(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
+void fn_80013384(void *,s32,s32);
+s32 fn_80230D1C(s32);
+M2C_UNK fn_8022FEF4(s32,s32,s32);
+M2C_UNK fn_8023137C(s32,s32,s32);
+M2C_UNK fn_80013D00(s32,s32,f32);
+s32 fn_803763C0(void *);
+extern const f32 lbl_80570E4C,lbl_80570E5C;
+char *p;
+s32 result=-1;
+u32 i;
+s32 index;
+void *data=M2C_FIELD(arg0,void**,0x44);
+if(!data) return -1;
+if(!M2C_FIELD(arg0,s32*,0x4C)) return -1;
+if(!fn_803763C0(data)) return -1;
+index=fn_8001307C((void*)arg0,arg1);
+if(index<0) return -1;
+p=(char*)arg0;
+i=0;
+do {
+if(fn_80230D1C(M2C_FIELD(p,s32*,0x450))==5 || fn_80230D1C(M2C_FIELD(p,s32*,0x450))==0) {
+result=i*0x118;
+p=(char*)arg0+result;
+fn_8022FEF4(M2C_FIELD(p,s32*,0x450),M2C_FIELD(M2C_FIELD(arg0,void**,0x44),s32*,0x28),index);
+fn_80013384((void*)arg0,i,arg2);
+if(M2C_FIELD(arg0,s32*,0x40)==0) {
+fn_8023137C(M2C_FIELD(p,s32*,0x450),0,0);
+fn_8023137C(M2C_FIELD(p,s32*,0x450),1,0);
+} else {
+fn_8023137C(M2C_FIELD(p,s32*,0x450),0,-128);
+fn_8023137C(M2C_FIELD(p,s32*,0x450),1,-128);
+}
+M2C_FIELD((char*)arg0+result,f32*,0x45C)=lbl_80570E4C;
+M2C_FIELD((char*)arg0+result,f32*,0x464)=lbl_80570E5C;
+fn_80013D00(arg0,i,(f32)(f64)lbl_80570E4C);
+result=i; break;
+}
+i++; p+=0x118;
+} while(i<2);
+return result;
+}
+
 void fn_80013358(s32 arg0, s32 arg1) {
     M2C_UNK fn_80230C80(void *);
     void *temp;
@@ -5086,14 +5129,12 @@ M2C_UNK fn_80014458(s32 arg0) {
     s32 fn_8000F660(u32);
     extern s32 lbl_8056FD04;
     extern char lbl_803B6F6C[];
-    s32 init;
     s32 t1;
     s32 t2;
     s32 s;
     s32 y;
 
-    init = lbl_8056FD04;
-    if (init == 0) {
+    if (lbl_8056FD04 == 0) {
         lbl_8056FD04 = 1;
         if (fn_8029B8A0((u8 *) arg0 + 0x154, lbl_803B6F6C + 0x74) == 0) {
             OSPanic(lbl_803B6F6C + 0x91, 0xE9B, lbl_803B6F6C + 0xA4);
@@ -7162,8 +7203,8 @@ void fn_8001A7F8(void *arg0, f32 farg0) {
     extern const f32 lbl_80570F90;
     f32 step = farg0;
     s32 flags = M2C_FIELD(arg0,s32*,0);
-    u32 i;
     s32 offset;
+    u32 i;
     if ((flags & 0x10000000) && !(flags & 0x08000000) && !(flags & 0x40000000)) {
         if (farg0 < lbl_80570F90) step = lbl_80570F90;
         if (!(flags & 0x80000000)) {
