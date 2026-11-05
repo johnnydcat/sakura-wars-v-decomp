@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 CriBlockCount(s64 size) { return (size + 0x7FF) / 0x800; }
 extern u8 lbl_80450E10[];
 extern u8 lbl_803CAFF8[];
 static inline s32 ThreadState80249608(s32 *p) { return p[5]; }
@@ -13335,6 +13336,38 @@ M2C_FIELD(arg0,s32 *,0x1470)=0;
 M2C_FIELD(arg0,s32 *,0x1474)=0;
 return 0;
 }
+
+#pragma global_optimizer off
+s32 fn_8027DA1C(void *arg0,s32 arg1,s64 *arg2,s32 *arg3) {
+s32 fn_80272BE8(M2C_UNK,M2C_UNK);
+u8 *p;
+s64 *entries;
+s32 index,next,count,result;
+*arg3=0;
+if(arg2[0]<0) return 0;
+p=(u8 *)arg0+arg1*0x74;
+entries=M2C_FIELD(p,s64 **,0x13F0);
+if(!entries) return 0;
+if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
+*arg3=1;
+result=-1;
+} else {
+index=M2C_FIELD(p,s32 *,0x13FC);
+entries[index*2]=arg2[0];
+entries[index*2+1]=arg2[1];
+next=index+1;
+next=next<M2C_FIELD(p,s32 *,0x13F4)?next:next-M2C_FIELD(p,s32 *,0x13F4);
+count=M2C_FIELD(p,s32 *,0x13F8)+1;
+M2C_FIELD(p,s32 *,0x13F8)=count;
+M2C_FIELD(p,s32 *,0x13FC)=next;
+if(count>=M2C_FIELD(p,s32 *,0x13F4)) *arg3=1;
+else *arg3=0;
+result=0;
+}
+if(result==-1) return fn_80272BE8((s32)arg0,0xFF000421);
+return 0;
+}
+#pragma global_optimizer reset
 
 s32 fn_8027DC7C(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     s32 idx;
