@@ -5112,6 +5112,77 @@ extern "C" void *fn_80197A58(void *arg0) {
 }
 #pragma cplusplus reset
 
+void fn_80198684(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 fn_8019F284(void *, s32);
+    s32 fn_801B2D10(void *, s32);
+    void *fn_801B3700(void *, void *, s32, s32);
+    void fn_801B3040(void *, s32, s32);
+    M2C_UNK fn_8036AFF0(void *, void *, s32);
+    M2C_UNK fn_8039E414(void *, void *);
+    extern s32 lbl_8056FF50;
+    f32 sp8[12];
+    void *temp;
+    void *entry;
+    void *table;
+    void *p;
+    void *child;
+    u32 index;
+    s32 var;
+    s32 id;
+    s32 type;
+
+    temp = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xF0));
+    if (temp == NULL) {
+        return;
+    }
+    type = M2C_FIELD(temp, s32 *, 0x94);
+    if (type == 6) {
+        return;
+    }
+    if ((u32) type == 0xC356U) {
+        return;
+    }
+    id = M2C_FIELD(lbl_8056FF50, s32 *, 0x60) != 0 ? 0xD : 0xB;
+    if (M2C_FIELD(temp, void **, 0x21C) == NULL) {
+        var = 0;
+    } else {
+        index = fn_801B2D10(temp, id);
+        table = M2C_FIELD(temp, void **, 0x21C);
+        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
+            entry = NULL;
+        } else {
+            entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 0xC;
+        }
+        if (entry != NULL) {
+            if (M2C_FIELD(entry, u8 *, 9) == 0) {
+                var = 0;
+            } else {
+                var = M2C_FIELD(entry, s32 *, 4);
+            }
+        } else {
+            var = 0;
+        }
+    }
+    child = M2C_FIELD(temp, void **, 0x1A8);
+    if (child != NULL) {
+        fn_8036AFF0(child, sp8, arg3);
+        fn_8039E414(sp8, sp8);
+        fn_8039E2A8((s32) sp8, (s32) sp8, (void *) arg2);
+    } else {
+        fn_8039E28C((s32) sp8);
+    }
+    if (!(M2C_FIELD(lbl_8056FF50, u32 *, 0x48) & 0x11)) {
+        (*(void (**)(void *, s32, s32, s32)) ((u8 *) M2C_FIELD(temp, void **, 0x10) + 0xB8))(temp, 2, 1, -1);
+    }
+    p = fn_801B3700(temp, (void *) var, -1, 0);
+    if (p == NULL) {
+        return;
+    }
+    fn_801B3040(p, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_8039E270((u8 *) p + 0x114, (s32) sp8);
+    M2C_FIELD(p, u32 *, 0xE8) |= 3;
+}
+
 void fn_80198838(s32 arg0) {
     M2C_UNK fn_800F252C(s32);
     fn_800F252C(arg0 - 0x34);
