@@ -3036,6 +3036,54 @@ void *fn_800F5F50(void *arg0) {
     return arg0;
 }
 
+void fn_800F5FB4(void *arg0) {
+    M2C_UNK fn_80192DD4(void *);
+    void *fn_801B3700(void *, s32, s32, s32);
+    M2C_UNK fn_801B3040(void *, s32, s32);
+    M2C_UNK fn_801B3630(void *, void *);
+    M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
+    M2C_UNK fn_800F4ACC();
+    extern M2C_UNK fn_80193834();
+    extern const f32 lbl_80572420;
+    void *temp_r5;
+    void *var_r4;
+    s32 var_r4_2;
+    void *temp_r30;
+
+    fn_80192DD4(arg0);
+    if (M2C_FIELD(arg0, s32 *, 0x74) == 0 && (M2C_FIELD(arg0, s32 *, 4) & 1)) {
+        fn_801B3A84(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C), 0x4E20);
+        temp_r5 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x21C);
+        if (M2C_FIELD(M2C_FIELD(temp_r5, void **, 0x18), u32 *, 8) <= 4U) {
+            var_r4 = NULL;
+        } else {
+            var_r4 = (u8 *) M2C_FIELD(temp_r5, void **, 0x1C) + 0x30;
+        }
+        if (var_r4 != NULL) {
+            if (M2C_FIELD(var_r4, u8 *, 9) == 0) {
+                var_r4_2 = 0;
+            } else {
+                var_r4_2 = M2C_FIELD(var_r4, s32 *, 4);
+            }
+        } else {
+            var_r4_2 = 0;
+        }
+        temp_r30 = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), var_r4_2, 4, 1);
+        fn_801B3040(temp_r30, M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), s32 *, 0x90), -1);
+        fn_801B3630(temp_r30, &fn_80193834);
+        M2C_FIELD(temp_r30, s32 *, 0xE8) |= 1;
+        fn_801A1818(0x20, 0, 1, -1, lbl_80572420);
+        if (M2C_FIELD(arg0, s32 *, 0x78) >= 0) {
+            fn_800F4ACC();
+        }
+        M2C_FIELD(arg0, s32 *, 0x74) = M2C_FIELD(arg0, s32 *, 0x74) + 1;
+    }
+    if ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 4) & 0x08000000)
+        && M2C_FIELD(arg0, s32 *, 0x78) >= 0) {
+        fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 2, 0, -1);
+    }
+}
+
 s32 fn_800F6100(void *arg0, s32 arg1) {
     s32 fn_800F4C0C(void *);
     s32 fn_8019F2E8();
@@ -17528,10 +17576,12 @@ void fn_8012B93C(u8 *arg0) {
     u8 *obj;
     u8 *data;
     u8 *mgr;
+    s32 idx;
 
+    idx = *(s32 *)(arg0 + 0x454);
     mgr = *(u8 **)(lbl_8056FFBC + 0x50);
     if (mgr != NULL) {
-        data = *(u8 **)(mgr + 0x20) + *(s32 *)(arg0 + 0x454) * 0x17C;
+        data = *(u8 **)(mgr + 0x20) + idx * 0x17C;
     } else {
         data = NULL;
     }
@@ -24337,6 +24387,34 @@ void fn_801443A8(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+s32 fn_80145118(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
+ s32 fn_80142D30(void *,s16,s32);
+ s32 fn_80145AF0(void *const *,s32);
+ s16 x,y,ymax,xmax,xmin;
+ void *map; void *cell; s32 n;
+ map=M2C_FIELD(arg0,void **,0x34);
+ xmin=arg1-arg3; xmax=arg1+arg3;
+ if(M2C_FIELD(map,s32 *,0x7C)==0) {
+ s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
+ xmin=xmin<0?0:xmin;
+ xmax=limit<xmax?limit:xmax;
+ }
+ {s32 lo=arg2-arg4; s32 hi=arg2+arg4; s32 limit=M2C_FIELD(map,s16 *,0x7A)-1;
+ y=lo<0?0:lo; ymax=limit<hi?limit:hi;}
+ for(;y<=ymax;y++) {
+ for(x=xmin;x<=xmax;x++) {
+ map=M2C_FIELD(arg0,void **,0x34);
+ n=fn_80142D30(map,x,y);
+ if(n<0 || n>=M2C_FIELD(map,s32 *,0x48)) cell=0;
+ else cell=(u8 *)M2C_FIELD(map,void **,0x4C)+n*16;
+ if((M2C_FIELD(cell,u32 *,4)&0x227)!=1) return 1;
+ if(arg5 && fn_80145AF0(cell,M2C_FIELD(M2C_FIELD(arg0,void **,0x38),s32 *,0x45C))) return 1;
+ }
+ } return 0;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 s32 fn_801453A0(void *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 arg5, s32 arg6) {
     void *fn_8037D2CC(s32 a, s32 b, s32 c);
     M2C_UNK fn_8000ED4C(char *a, ...);
@@ -24410,8 +24488,8 @@ void fn_8014549C(void *arg0, void *arg1, s16 *arg2, s16 *arg3) {
     *arg2 = fn_80381544(f1);
     hand = M2C_FIELD(arg0, void **, 0x34);
     obj = M2C_FIELD(arg0, void **, 0x38);
-    f3 = lbl_80572ED8;
     f0 = M2C_FIELD(obj, f32 *, 0x264) - lbl_80572ED0 * M2C_FIELD(hand, f32 *, 0x74);
+    f3 = lbl_80572ED8;
     f3 = f3 > f0 ? f3 : f0;
     f1 = f3 / M2C_FIELD(hand, f32 *, 0x74);
     if (f1 < lbl_80572ED8) {
