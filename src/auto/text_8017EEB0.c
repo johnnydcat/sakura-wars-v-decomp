@@ -746,6 +746,7 @@ void fn_80181490(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 void fn_8018191C(void *arg0) {
  M2C_UNK fn_8009AE54(void *, void *);
  M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -756,10 +757,7 @@ void fn_8018191C(void *arg0) {
  s32 fn_803767F0(void *, void *);
  extern void *lbl_8056FF88, *lbl_8056FFBC;
  u8 box[0x24]; Variant v;
- u32 n,j,i,total,mask;
- void **list;
- void *actor,*data,*p,*obj;
- s32 id,count=0,ref;
+ u32 total; void **list; s32 count=0; u32 mask,i; void *actor,*data; s32 id; u32 j,n; void *p,*obj; s32 ref;
  mask=0x1000000 << (GetIntValue((u8*)arg0+0x14)-1);
  total=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);
  list=(void**)((u8*)lbl_8056FFBC+0x228);
@@ -770,11 +768,12 @@ void fn_8018191C(void *arg0) {
  p=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x80):NULL;
  data=fn_8018667C(p,id);
  if(data){
+ id *= 0x17C;
  n=M2C_FIELD(data,u32*,0x30);
  for(j=0;j<n;j++){
  if(fn_800A8A70((u8*)data+0x14,i)&mask){
  p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
- p=p ? (u8*)M2C_FIELD(p,void**,0x20)+id*0x17C:NULL;
+ p=p ? (u8*)M2C_FIELD(p,void**,0x20)+id:NULL;
  if(fn_800A8AD0((u8*)data+0x14,box,j,p?(u8*)p+0xD0:NULL)){
  fn_801C8D28(actor);
  if(fn_803767F0((u8*)actor+0x244,box)){count++;break;}
