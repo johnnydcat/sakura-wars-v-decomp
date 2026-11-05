@@ -441,6 +441,78 @@ void fn_8007A570(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+#pragma use_lmw_stmw on
+void fn_8007ACC4(void *arg0) {
+#pragma dont_inline on
+    M2C_UNK fn_80079A30(void *, s32);
+    s32 fn_80079A64(void *, s32, s32);
+    M2C_UNK fn_80094C50(void *, void *, u32, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
+    void fn_80079CEC(void *);
+    void fn_80079CF0(void *);
+    void fn_8009429C(void *, s32 *);
+    s32 sp38, sp34, sp30, sp2C, sp28, sp24, sp20, sp1C;
+    s32 sp18;
+    s32 n, a, b, c, d, e;
+
+    n = M2C_FIELD(arg0, s32 *, 0x34);
+    a = M2C_FIELD(arg0, s32 *, 0x38);
+    b = M2C_FIELD(arg0, s32 *, 0x3C);
+    if (n < 3) {
+        c = 0;
+    } else {
+        c = M2C_FIELD(arg0, s32 *, 0x40);
+    }
+    if (n < 4) {
+        d = 0;
+    } else {
+        d = M2C_FIELD(arg0, s32 *, 0x44);
+    }
+    if (n < 5) {
+        e = 0;
+    } else {
+        e = M2C_FIELD(arg0, s32 *, 0x48);
+    }
+    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    case 0: {
+        void *item = (void *) fn_80079A30(arg0, -1);
+        while (item != NULL) {
+            sp1C = e;
+            sp20 = d;
+            sp24 = 0;
+            sp28 = c;
+            sp2C = b;
+            sp30 = a;
+            sp34 = 0;
+            sp38 = 2;
+            fn_80094C50(arg0, item, 0x10B1000, &sp38, &sp34, &sp30, &sp2C, &sp28, &sp24, &sp20, &sp1C);
+            item = (void *) fn_80079A64(arg0, (s32) item, -1);
+        }
+        M2C_FIELD(arg0, s32 *, 0x58) += 1;
+        break;
+    }
+    case 1: {
+        s32 count = 0;
+        void *p = (void *) fn_80079A30(arg0, -1);
+        while (p != NULL) {
+            if (M2C_FIELD(p, s32 *, 0x80) < 0) {
+                count++;
+            }
+            p = (void *) fn_80079A64(arg0, (s32) p, -1);
+        }
+        if (count > 0 || (M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), s32 *, 4) & 0x4000)) {
+            fn_80079CEC(arg0);
+        } else {
+            fn_80079CF0(arg0);
+        }
+        M2C_FIELD(arg0, s32 *, 0x20C) = 0;
+        sp18 = 0;
+        fn_8009429C(arg0, &sp18);
+        break;
+    }
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_8007AE78(void *arg0) {
  void fn_8009429C(void *,s32 *);
  void fn_800179FC(void *,const char *,...);
