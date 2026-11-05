@@ -10944,10 +10944,10 @@ f32 sum;
 void *dst;
 s32 offset,i;
 void *p,*q;
-void *obj;
+s32 off;
 s32 ok;
 u32 j,raw,count;
-s32 off;
+void *obj;
 dst=(u8*)arg0+0x40; i=0; offset=0;
 do {
 q=M2C_FIELD(arg0,void**,0x2C);
