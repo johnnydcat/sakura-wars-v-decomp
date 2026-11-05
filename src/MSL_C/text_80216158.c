@@ -1,6 +1,13 @@
 /* Functions from 0x80216158 to 0x80224880, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #include "stdarg.h"
+s32 fn_80218968(f64);
+s32 fn_80218980(f64);
+f64 fn_80224240(f64, s32 *);
+f64 fn_802242C8(f64, s32);
+void fn_802166B8(void *, s32);
+void fn_80216344(void *, void *, void *);
+u64 fn_80215FCC(f64);
 #pragma function_align 4
 #pragma push
 #pragma sdata_threshold 0
@@ -1856,8 +1863,8 @@ f64 fn_80224028(f64 x) {
 
 f64 fn_802240F0(f64 x) {
  extern const f64 lbl_80574F18,lbl_80574F20;
- s32 high,exponent,mask;
- u32 low,lowMask,sum;
+ s32 mask,high,low,exponent;
+ u32 lowMask,sum;
  high=((s32 *)&x)[0];
  low=((u32 *)&x)[1];
  exponent=((high>>20)&0x7FF)-0x3FF;
@@ -1884,7 +1891,7 @@ f64 fn_802240F0(f64 x) {
  if(lbl_80574F18+x>lbl_80574F20) {
  if(high<0) {
  if(exponent==20) high++;
- else {sum=low+(1U<<(52-exponent));if(sum<low) high++;low=sum;}
+ else {sum=low+(1U<<(52-exponent));if(sum<(u32)low) high++;low=sum;}
  }
  low&=~lowMask;
  }
@@ -1916,6 +1923,33 @@ f64 fn_80224240(f64 x, s32 *eptr) {
     hx = (hx & 0x800FFFFF) | 0x3FE00000;
     *(s32 *)&x = hx;
     return x;
+}
+
+f64 fn_802242C8(f64 x,s32 n){
+s32 fn_80218980(f64);
+f64 fn_80223FFC(f64,f64);
+extern const f64 lbl_80574F30,lbl_80574F38,lbl_80574F40,lbl_80574F48,lbl_80574F50;
+s32 hi,k;u32 lo;
+if(fn_80218980(x)<=2 || x==lbl_80574F30)return x;
+hi=*(s32*)&x;lo=((u32*)&x)[1];
+k=(hi>>20)&0x7ff;
+if(k==0){
+if((lo|(hi&0x7fffffff))==0)return x;
+x*=lbl_80574F38;
+hi=*(s32*)&x;k=((hi>>20)&0x7ff)-54;
+if(n< -50000)return lbl_80574F40*x;
+}
+if(k==0x7ff)return x+x;
+k+=n;
+if(k>0x7fe)return lbl_80574F48*fn_80223FFC(lbl_80574F48,x);
+if(k>0){*(s32*)&x=(hi&0x800fffff)|(k<<20);return x;}
+if(k<= -54){
+if(n>50000)return lbl_80574F48*fn_80223FFC(lbl_80574F48,x);
+return lbl_80574F40*fn_80223FFC(lbl_80574F40,x);
+}
+k+=54;
+*(s32*)&x=(hi&0x800fffff)|(k<<20);
+return lbl_80574F50*x;
 }
 
 #pragma push
