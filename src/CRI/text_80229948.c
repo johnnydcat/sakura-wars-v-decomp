@@ -15745,7 +15745,7 @@ void fn_8026B0AC();
 s32 fn_80260984();
 void fn_8026C190(void *,const void *,u32);
 s32 i;
-s32 p11=(s32)arg0+0x380,p10=p11+0x180,p9=(s32)arg0+0x100;
+u8 *p11=arg0+0x380,*p9=arg0+0x100;
 u8 *p8=arg0+0x180,*p7=arg0+0x200,*p6=arg0+0x280;
 s32 base=lbl_80471F20[20];
 s32 context;
@@ -15763,9 +15763,9 @@ context=lbl_80472380;
 M2C_FIELD(arg0,s32*,0x9C0)=context;
 M2C_FIELD(arg0,s32*,0xA90)=context;
 M2C_FIELD(arg0,u8**,0xA94)=arg0;
-M2C_FIELD(arg0,u8**,0xA98)=(u8*)p11;
-M2C_FIELD(arg0,u8**,0xA9C)=(u8*)p10;
-M2C_FIELD(arg0,u8**,0xD0C)=(u8*)p9;
+M2C_FIELD(arg0,u8**,0xA98)=p11;
+M2C_FIELD(arg0,u8**,0xA9C)=M2C_FIELD(arg0,u8**,0xA98)+0x180;
+M2C_FIELD(arg0,u8**,0xD0C)=p9;
 M2C_FIELD(arg0,u8**,0xD10)=p8;
 M2C_FIELD(arg0,u8**,0xD14)=p7;
 M2C_FIELD(arg0,u8**,0xD18)=p6;
@@ -16347,7 +16347,7 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
  s32 step=stride>>3;
  delta+=64;
  for(i=0;i<2;i++) {
- a=p[0];b=p[1];c=p[2];e=p[3];p+=4;
+ b=p[1];c=p[2];e=p[3];a=p[0];p+=4;
  *d=a;d+=step;*d=b;d+=step;*d=c;d+=step;*d=e;d+=step;
  }
  src+=16;
