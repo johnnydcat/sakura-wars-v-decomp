@@ -73,11 +73,7 @@ duration=M2C_FIELD(arg0,f32 *,0x38);
 enabled=M2C_FIELD(arg0,s32 *,0x3C);
 handle=M2C_FIELD(arg0,s32 *,0x40);
 M2C_FIELD(arg0,f32 *,0x94)=elapsed;
-if (!(elapsed>=duration)) {
-if (enabled==0) break;
-if (fn_80092B6C(0,0x1000000)==0) break;
-}
-{
+if(elapsed>=duration || (enabled!=0 && fn_80092B6C(0,0x1000000)!=0)) {
 obj=fn_800A3CB4(fn_800A6B60(),handle);
 if(obj!=NULL) M2C_FIELD(obj,s32 *,0x1C)--;
 sp8=0;
