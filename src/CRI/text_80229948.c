@@ -1,5 +1,10 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void CriOffsets8025E2F8(s32 *offsets, s32 x, s32 y, s16 *size) {
+ s32 x8=x*8, x16=x*16, y8=y*8, y16=y*16;
+ offsets[0]=y8+x8*size[0];
+ offsets[1]=y16+x16*size[1];
+}
 
 typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
 static inline s32 CriBlockCount(s64 size) { return (size + 0x7FF) / 0x800; }
@@ -10565,7 +10570,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(base);
+    fn_8025C3FC(&M2C_FIELD(base, s32 *, 0));
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -16360,16 +16365,19 @@ if(found==0) return 0;
 *arg2=fn_80282404(found+0x1B,fn_80282748(0x1B,0x1C));
 return 1;
 }
-#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw on
 s32 fn_80283C64(void *arg0,s32 arg1,s32 *arg2) {
     u32 fn_80282404(void *,s32);
     s32 fn_80282748(s32,s32);
     s32 valid=0;
     s32 allowed;
     s32 kind;
-    s32 found,entry,i;
+    s32 i,entry,found;
+    u32 id;
+    s32 inRange;
     *arg2=0;
-    if(!((u32)(M2C_FIELD(arg0,s32 *,0)+1)>2)) allowed=0;
+    inRange=(u32)(M2C_FIELD(arg0,s32 *,0)+1)>2;
+    if(!inRange) allowed=0;
     else {
         kind=M2C_FIELD(arg0,s32 *,0xC);
         if(kind==0x6B || kind>=0x6E) valid=1;
@@ -16380,7 +16388,8 @@ s32 fn_80283C64(void *arg0,s32 arg1,s32 *arg2) {
         found=0;
         entry=M2C_FIELD(arg0,s32 *,4)+0x180;
         for(i=0;i<26;i++,entry+=0x40) {
-            if(fn_80282404((void *)(entry+0x18),fn_80282748(0x18,0x19))==(u32)arg1) {
+            id=fn_80282404((void *)(entry+0x18),fn_80282748(0x18,0x19));
+            if(id==(u32)arg1) {
                 found=entry;
                 break;
             }
