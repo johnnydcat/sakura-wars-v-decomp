@@ -98,6 +98,10 @@ static inline BOOL isUnset(s32 arg0) {
 }
 
 #pragma cplusplus on
+struct EventSink8015 {
+ virtual void slot0();
+ virtual void send(s32);
+};
 struct DelObj8015 {
     u8 pad[0x10];
     virtual ~DelObj8015();
