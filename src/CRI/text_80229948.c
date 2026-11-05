@@ -15547,7 +15547,7 @@ M2C_FIELD(arg2,s32*,0x24)=(((b10&31)<<5)|((b11>>3)&31))<<11;
 M2C_FIELD(arg2,void**,8)=lbl_803D1C28;
 return 1;
 }
-offset=(p-(u8*)arg0)+size+6; arg0+=offset;arg1-=offset;
+offset=(s32)p-arg0; offset=offset+size+6; arg0+=offset;arg1-=offset;
 } return 0;
 }
 
@@ -21708,6 +21708,47 @@ M2C_FIELD(arg2,s32*,0x10)=-stride;
 }
 callback=*(void (**)(void *,void *,void *))((u8*)arg0+0x68);
 if(callback) callback(info,arg2,params);
+}
+
+void fn_80287340(void *arg0, void *src, void *dst) {
+    s32 fn_80287C20(s32, s32, s32);
+    s32 *arg1 = src;
+    s32 *arg2 = dst;
+    memset(arg2, 0, 0x64);
+    switch (arg1[0]) {
+    case 1:
+        arg2[0] = 1;
+        arg2[1] = arg1[1];
+        arg2[2] = arg1[17];
+        arg2[3] = arg1[3];
+        arg2[4] = arg1[2];
+        break;
+    case 2:
+        arg2[0] = 1;
+        arg2[1] = arg1[1];
+        arg2[2] = arg1[17];
+        arg2[3] = arg1[3];
+        arg2[4] = arg1[2];
+        break;
+    case 3:
+        arg2[0] = 3;
+        arg2[1] = arg1[1];
+        arg2[2] = arg1[17];
+        arg2[3] = arg1[3];
+        arg2[4] = arg1[2];
+        arg2[5] = arg1[5];
+        arg2[6] = arg1[17] / 2;
+        arg2[7] = arg1[7];
+        arg2[8] = arg1[6];
+        arg2[9] = arg1[9];
+        arg2[10] = arg1[17] / 2;
+        arg2[11] = arg1[11];
+        arg2[12] = arg1[10];
+        break;
+    default:
+        fn_80287C20((s32) arg0, (s32) arg1, (s32) (lbl_803D2230 + 0x138));
+        break;
+    }
 }
 
 void fn_80287618(void *arg0, s32 arg1) {
