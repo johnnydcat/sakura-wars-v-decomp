@@ -1,14 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static inline void Report80241C20(void *message, void *prefix) {
- void fn_80249918(void *,s32,void *);
- void fn_8024992C(void *,s32,void *);
- void fn_80244D04(void *);
- u8 buffer[64];
- fn_80249918(buffer,64,prefix);
- fn_8024992C(buffer,64,message);
- fn_80244D04(buffer);
-}
+
 #include "stdarg.h"
 #pragma push
 #pragma sdata_threshold 0
@@ -4927,6 +4919,35 @@ s32 fn_80243AC4(s32 arg0, s32 arg1, s32 arg2) {
     fn_80244CD8();
     return temp_r31;
 }
+
+#pragma dont_inline on
+s32 fn_80243D20(void *arg0) {
+M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
+void fn_80244D04(void *);
+void fn_80249918(void *,s32,void *);
+void fn_8024992C(void *,s32,void *);
+extern u8 lbl_803CDF90[336];
+u8 sp48[64], sp8[64];
+s32 result;
+u8 *message;
+fn_80244C90();
+if(!arg0) {
+message=lbl_803CDF90+12;
+fn_80249918(sp8,64,lbl_803CDF90+0x5F);
+fn_8024992C(sp8,64,message);
+fn_80244D04(sp8);
+result=0;
+} else if(!M2C_FIELD(arg0,s8*,4)) {
+message=lbl_803CDF90+0x33;
+fn_80249918(sp48,64,lbl_803CDF90+0x6B);
+fn_8024992C(sp48,64,message);
+fn_80244D04(sp48);
+result=0;
+} else result=M2C_FIELD(arg0,s32*,8);
+fn_80244CD8();
+return result;
+}
+#pragma dont_inline reset
 
 M2C_UNK fn_80243EB8(s32 arg0) {
     M2C_UNK fn_80244C90();
@@ -11233,6 +11254,14 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     hours = hours * 3600;
     *arg2 = sub * (ms / 2) + (ticks * (hours + (secs + mins)) + a * ms);
     *arg3 = ticks;
+}
+
+void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+    s32 temp_r30;
+
+    temp_r30 = 0x3E8 / arg4;
+    *arg2 = (M2C_FIELD(arg1, s16 *, 0x1E) * ((s32) (((u32) temp_r30 >> 0x1FU) + temp_r30) >> 1)) + (((0x5DC0 / arg4) * ((M2C_FIELD(arg1, s32 *, 8) * 0xE10) + (M2C_FIELD(arg1, s32 *, 0x10) + (M2C_FIELD(arg1, s32 *, 0xC) * 0x3C)))) + ((M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * temp_r30));
+    *arg3 = arg0 / arg4;
 }
 
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
