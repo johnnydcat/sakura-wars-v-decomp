@@ -525,6 +525,14 @@ void fn_802FB2A4(void *arg0, void *arg1) {
     }
 }
 
+void fn_802FB348(M2C_UNK arg0, s16 arg1) {
+    M2C_UNK fn_802F9564(M2C_UNK, M2C_UNK, s16 *);
+    s16 sp8;
+
+    sp8 = arg1;
+    fn_802F9564(arg0, 7, &sp8);
+}
+
 void fn_802FB374(void *arg0, s32 arg1) {
     M2C_UNK fn_802F784C(void *, s32, M2C_UNK, M2C_UNK);
     void *fn_802F88B0();
