@@ -723,7 +723,6 @@ void IPCInterruptHandler(s32 arg0, s32 arg1) {
             }
         }
     }
-#pragma dont_inline reset
 }
 
 #pragma dont_inline reset
@@ -1593,14 +1592,16 @@ void fn_8033DD00(void *arg0) {
     }
 }
 
+#pragma push
+#pragma global_optimizer off
 #pragma fp_contract off
 s32 fn_8033E6B0(void *arg0) {
  f32 minus[2], plus[2];
  Point8033E870 *p=(Point8033E870*)((u8*)arg0+0xF0);
- Point8033E870 *end=(Point8033E870*)((u8*)arg0+0x120);
  f32 x=M2C_FIELD(arg0,f32*,0xDC), y=M2C_FIELD(arg0,f32*,0xE0);
  f32 c=M2C_FIELD(arg0,f32*,0x4EC), s=M2C_FIELD(arg0,f32*,0x4F0), scale=M2C_FIELD(arg0,f32*,0x4D4);
- f32 dx=(x*c+y*s)*scale, dy=(y*c-x*s)*scale;
+ f32 dx=x*c+y*s, dy=y*c-x*s;
+ dx*=scale;dy*=scale;
  do {
  if(p->state==0) {
  minus[0]=p->x-dx;minus[1]=p->y-dy;plus[0]=p->x+dx;plus[1]=p->y+dy;
@@ -1617,9 +1618,9 @@ s32 fn_8033E6B0(void *arg0) {
  }
  }
  p++;
- }while(p<end);return 0;
+ }while(p<(Point8033E870*)((u8*)arg0+0x120));return 0;
 }
-#pragma fp_contract reset
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
@@ -2977,6 +2978,40 @@ s32 fn_80347450(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
         }
         return nandConvertErrorCode(rc);
     }
+}
+
+s32 fn_80347550(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+    void nandGenerateAbsPath(char *, const char *);
+    void fn_803482B0(char *, const char *);
+    s32 fn_8021C530(const char *, const char *);
+    s32 fn_8021C4B8(char *, const char *);
+    int sprintf(char *, const char *, ...);
+    s32 nandIsPrivatePath(const char *);
+    s32 fn_8030FD30(const char *, const char *, void *, void *);
+    s32 fn_8030FC20(const char *, const char *);
+    extern char lbl_8056F8A0[];
+    extern char lbl_8056F8A4[];
+    extern M2C_UNK fn_80348A00();
+    char path[64] = "";
+    char path2[64] = "";
+    char name[13] = "";
+
+    nandGenerateAbsPath(path, (const char *) arg0);
+    fn_803482B0(name, path);
+    nandGenerateAbsPath(path2, (const char *) arg1);
+    if (fn_8021C530(path2, lbl_8056F8A0) == 0) {
+        sprintf(path2, lbl_8056F8A4, name);
+    } else {
+        fn_8021C4B8(path2, lbl_8056F8A0);
+        fn_8021C4B8(path2, name);
+    }
+    if (arg4 == 0 && (nandIsPrivatePath(path) != 0 || nandIsPrivatePath(path2) != 0)) {
+        return -0x66;
+    }
+    if (arg3 != 0) {
+        return fn_8030FD30(path, path2, (void *) fn_80348A00, arg2);
+    }
+    return fn_8030FC20(path, path2);
 }
 
 s32 fn_80347700(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
@@ -4618,6 +4653,55 @@ M2C_UNK fn_8034FC30(s32 encode, const u8 *string, void **pfont, s32 *pglyph) {
     return (s32) string;
 }
 
+M2C_UNK fn_8034FD30(s32 arg0, void *arg1, s32 *arg2, s32 *arg3) {
+extern s32 lbl_80570734;
+extern void *lbl_80570738,*lbl_8057073C;
+s32 fn_8034F440(u32,u16);
+u8 *fn_80354DE0(u8*,u32*);
+u16 *fn_80354F00(u16*,u32*);
+u8 fn_80354F70(u32);
+u16 fn_80354FF0(u32);
+u32 code=0;
+void *font;
+u32 ch=0;
+s32 encoding=arg0;
+u8 *p=arg1;
+switch(arg0) {
+case 0:
+ch=*(u8*)arg1;font=lbl_8057073C;
+if(ch) p=(u8*)arg1+1;
+break;
+case 1:
+ch=*(u8*)arg1;font=lbl_80570738;
+if(ch) {
+s32 lead=0;
+p=(u8*)arg1+1;
+if((ch>=0x81 && ch<=0x9F)||(ch>=0xE0 && ch<=0xFC))lead=1;
+if(lead) {
+u32 next=*p;
+s32 trail=0;
+if(next>=0x40 && next<=0xFC && next!=0x7F)trail=1;
+if(trail) { ch=(u16)(*p | (ch<<8));p++; }
+}
+}
+break;
+case 3:p=fn_80354DE0(p,&code);break;
+case 4:p=(u8*)fn_80354F00((u16*)p,&code);break;
+case 5:code=*(u32*)arg1;if(code)p=(u8*)arg1+4;break;
+}
+if(code) {
+font=lbl_8057073C;encoding=0;
+ch=fn_80354F70(code);
+if(!ch || (lbl_80570734 && code<=0x7F)) {
+ch=fn_80354FF0(code);
+if((u16)ch) {encoding=1;font=lbl_80570738;}
+}
+}
+*arg2=(s32)font;
+*arg3=fn_8034F440(encoding,(u16)ch);
+return (s32)p;
+}
+
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
 void *font; s32 glyph; s32 row, sheet, rem; s32 cols; M2C_UNK result;
@@ -5684,6 +5768,52 @@ s32 fn_80353580(void *arg0) {
         }
     }
     return priority;
+}
+
+void *fn_803535C0(void *arg0,s32 arg1){
+#pragma dont_inline on
+extern volatile s32 RunQueueBits_80570780;
+extern volatile s32 RunQueueHint_8057077C;
+extern u8 lbl_804EE670[256];
+void *q,*next,*prev,*p;
+switch(M2C_FIELD(arg0,u16*,0x2C8)){
+case 1:
+fn_80353510(arg0);
+M2C_FIELD(arg0,s32*,0x2D0)=arg1;
+q=lbl_804EE670+arg1*8;
+M2C_FIELD(arg0,void**,0x2DC)=q;
+prev=M2C_FIELD(q,void**,4);
+if(!prev)M2C_FIELD(q,void**,0)=arg0;else M2C_FIELD(prev,void**,0x2E0)=arg0;
+M2C_FIELD(arg0,void**,0x2E4)=prev;
+M2C_FIELD(arg0,void**,0x2E0)=0;
+M2C_FIELD(M2C_FIELD(arg0,void**,0x2DC),void**,4)=arg0;
+RunQueueBits_80570780|=1<<(31-M2C_FIELD(arg0,s32*,0x2D0));RunQueueHint_8057077C=1;
+break;
+case 4:
+next=M2C_FIELD(arg0,void**,0x2E0);prev=M2C_FIELD(arg0,void**,0x2E4);
+if(!next)M2C_FIELD(M2C_FIELD(arg0,void**,0x2DC),void**,4)=prev;else M2C_FIELD(next,void**,0x2E4)=prev;
+if(!prev)M2C_FIELD(M2C_FIELD(arg0,void**,0x2DC),void**,0)=next;else M2C_FIELD(prev,void**,0x2E0)=next;
+M2C_FIELD(arg0,s32*,0x2D0)=arg1;
+q=M2C_FIELD(arg0,void**,0x2DC);
+for(p=M2C_FIELD(q,void**,0);p && M2C_FIELD(p,s32*,0x2D0)<=M2C_FIELD(arg0,s32*,0x2D0);p=M2C_FIELD(p,void**,0x2E0)){}
+if(!p){
+prev=M2C_FIELD(q,void**,4);
+if(!prev)M2C_FIELD(q,void**,0)=arg0;else M2C_FIELD(prev,void**,0x2E0)=arg0;
+M2C_FIELD(arg0,void**,0x2E4)=prev;M2C_FIELD(arg0,void**,0x2E0)=0;
+M2C_FIELD(M2C_FIELD(arg0,void**,0x2DC),void**,4)=arg0;
+}else{
+M2C_FIELD(arg0,void**,0x2E0)=p;
+prev=M2C_FIELD(p,void**,0x2E4);
+M2C_FIELD(p,void**,0x2E4)=arg0;
+M2C_FIELD(arg0,void**,0x2E4)=prev;
+if(!prev)M2C_FIELD(M2C_FIELD(arg0,void**,0x2DC),void**,0)=arg0;else M2C_FIELD(prev,void**,0x2E0)=arg0;
+}
+p=M2C_FIELD(arg0,void**,0x2F0);if(p)return M2C_FIELD(p,void**,8);
+break;
+case 2:RunQueueHint_8057077C=1;M2C_FIELD(arg0,s32*,0x2D0)=arg1;break;
+}
+return 0;
+#pragma dont_inline reset
 }
 
 void fn_80353770(void *arg0, s32 arg1) {
@@ -7276,12 +7406,12 @@ void fn_80357DC0(u32 arg0) {
  u16 offset;
  u32 size;
  u16 *ids;
- u16 *source;
- u16 *item;
  u16 end;
+ u16 *item;
  u16 *first;
  u16 *last;
  u16 *p;
+ u32 byteOffset;
  u16 v;
  u32 i;
  if(arg0<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0) {
@@ -7293,18 +7423,18 @@ void fn_80357DC0(u32 arg0) {
  last=first+ItemNumTotal_80570810;
  size=item[1]-item[0]+2;
  end=*last;
- source=item;
- source++;
- memmove(item,source,item[0]-(offset+2));
+ p=item;
+ memmove(item,++p,item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
  if(p<item) *p-=2; else *p-=size;
  }
  memmove(base+item[0],item[0]+(base+size),end-(item[0]+size));
  memset(base+(end-size),0,size);
  for(i=0;i<lbl_80570814;i++) {
- v=ids[-i];
+ byteOffset=(-i)<<1;
+ v=*(u16*)((u8*)ids+byteOffset);
  if(v>=offset) {
- if(v>offset) ids[-i]=v-2; else ids[-i]=0;
+ if(v>offset) *(u16*)((u8*)ids+byteOffset)=v-2; else *(u16*)((u8*)ids+byteOffset)=0;
  }
  }
  ItemRestSize_8057080C+=size;
@@ -7811,6 +7941,38 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     OSRestoreInterrupts(enabled);
     return 1;
 }
+
+M2C_UNK SIGetType(s32 chan) {
+    extern u32 Type_80435838[4];
+    extern s64 TypeTime_804F7380[4];
+    void GetTypeCallback();
+    u64 __OSGetSystemTime(void);
+    static u32 cmdTypeAndStatus;
+    s32 OSDisableInterrupts(void);
+    s32 OSRestoreInterrupts(s32);
+    s32 enabled;
+    u32 type;
+    s64 elapsed;
+    enabled=OSDisableInterrupts();
+    type=Type_80435838[chan];
+    elapsed=__OSGetSystemTime()-TypeTime_804F7380[chan];
+    if(Si_80435820[1] & (0x80>>chan)) {
+        if(type!=8) { TypeTime_804F7380[chan]=__OSGetSystemTime(); OSRestoreInterrupts(enabled); return type; }
+        Type_80435838[chan]=0x80; type=0x80;
+    } else {
+        if(elapsed <= (s64)(((*(u32*)0x800000F8 >> 2)/1000)*50) && type!=8) {
+            OSRestoreInterrupts(enabled); return type;
+        }
+        if(elapsed <= (s64)(((*(u32*)0x800000F8 >> 2)/1000)*75)) {
+            Type_80435838[chan]=0x80;
+        } else { Type_80435838[chan]=0x80; type=0x80; }
+    }
+    TypeTime_804F7380[chan]=__OSGetSystemTime();
+    SITransfer(chan,&cmdTypeAndStatus,1,&Type_80435838[chan],3,(void*)GetTypeCallback,(s64)((((*(u32*)0x800000F8>>2)/125000)*65)/8));
+    OSRestoreInterrupts(enabled);
+    return type;
+}
+
 #pragma pop
 M2C_UNK SISetSamplingRate(s32 msec) {
     typedef struct SiXY {
