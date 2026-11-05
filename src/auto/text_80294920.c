@@ -14,6 +14,25 @@ static inline void SoundRampSet(SoundRamp *r, f32 target, s32 duration) {
     r->duration = duration;
     r->elapsed = 0;
 }
+static inline void StopVoiceRamp(void *arg0) {
+ s32 OSDisableInterrupts(void);
+ M2C_UNK OSRestoreInterrupts(s32);
+ s32 inner;
+ void *obj;
+ inner=OSDisableInterrupts();
+ obj=M2C_FIELD(arg0,void **,0);
+ if(obj==NULL) OSRestoreInterrupts(inner);
+ else {
+ M2C_FIELD(arg0,u16 *,8)+=M2C_FIELD(obj,s16 *,0x94)*0x60;
+ M2C_FIELD(M2C_FIELD(arg0,void **,0),u16 *,0x92)=M2C_FIELD(arg0,u16 *,8);
+ M2C_FIELD(M2C_FIELD(arg0,void **,0),u16 *,0x94)=0;
+ obj=M2C_FIELD(arg0,void **,0);
+ M2C_FIELD(obj,u32 *,0x1C)|=0x100;
+ OSRestoreInterrupts(inner);
+ }
+
+}
+
 static inline void SetVoiceAddress(void *arg0, u32 value) {
  s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
@@ -1161,6 +1180,60 @@ void fn_802989B0(void *arg0, s8 arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 *, 0x99) = 1;
     M2C_FIELD(arg0, s8 *, 0x98) = arg1;
     M2C_FIELD(arg0, s32 *, 0x50) = arg2;
+}
+
+void fn_80298A90(void *arg0) {
+ extern const f32 lbl_80575020, lbl_80575024;
+ void *obj;
+ s32 value;
+ M2C_FIELD(arg0,s32 *,0x88)=0;
+ M2C_FIELD(arg0,u8 *,0x8c)=0;
+ M2C_FIELD(arg0,u8 *,0x84)=0;
+ M2C_FIELD(arg0,u8 *,0x85)=0;
+ M2C_FIELD(arg0,u8 *,0x86)=0;
+ M2C_FIELD(arg0,u8 *,0x87)=0;
+ M2C_FIELD(arg0,s32 *,0x90)=0;
+ M2C_FIELD(arg0,s32 *,0x94)=0;
+ M2C_FIELD(arg0,f32 *,0x64)=lbl_80575024;
+ M2C_FIELD(arg0,f32 *,0x68)=lbl_80575024;
+ M2C_FIELD(arg0,s32 *,0x6c)=0;
+ M2C_FIELD(arg0,s32 *,0x70)=0;
+ M2C_FIELD(arg0,f32 *,0x74)=lbl_80575020;
+ M2C_FIELD(arg0,f32 *,0x78)=lbl_80575020;
+ M2C_FIELD(arg0,s32 *,0x7c)=0;
+ M2C_FIELD(arg0,s32 *,0x80)=0;
+ SoundRampSet((SoundRamp *)((u8 *)arg0+0x64),lbl_80575020,1);
+ M2C_FIELD(arg0,f32 *,0xb0)=lbl_80575020;
+ M2C_FIELD(arg0,f32 *,0xbc)=lbl_80575020;
+ M2C_FIELD(arg0,f32 *,0xb4)=lbl_80575024;
+ M2C_FIELD(arg0,f32 *,0xb8)=lbl_80575024;
+ M2C_FIELD(arg0,f32 *,0xa0)=lbl_80575020;
+ M2C_FIELD(arg0,f32 *,0xa4)=lbl_80575020;
+ M2C_FIELD(arg0,s32 *,0xa8)=0;
+ M2C_FIELD(arg0,s32 *,0xac)=0;
+ M2C_FIELD(arg0,f32 *,0xc0)=lbl_80575024;
+ M2C_FIELD(arg0,u8 *,0x9a)=0;
+ M2C_FIELD(arg0,f32 *,0xc4)=lbl_80575024;
+ obj=M2C_FIELD(arg0,void **,0x10); value=1; if(obj) value=M2C_FIELD(obj,s32 *,0x34);
+ M2C_FIELD(arg0,s32 *,0xc8)=value;
+ M2C_FIELD(arg0,f32 *,0xcc)=lbl_80575020;
+ M2C_FIELD(arg0,f32 *,0xd0)=lbl_80575024;
+ M2C_FIELD(arg0,f32 *,0xd4)=lbl_80575024;
+ M2C_FIELD(arg0,f32 *,0xd8)=lbl_80575024;
+ M2C_FIELD(arg0,f32 *,0xdc)=lbl_80575024;
+ M2C_FIELD(arg0,f32 *,0xe0)=lbl_80575020;
+ M2C_FIELD(arg0,f32 *,0xe4)=lbl_80575020;
+ M2C_FIELD(arg0,f32 *,0xe8)=lbl_80575020;
+ M2C_FIELD(arg0,f32 *,0xec)=lbl_80575020;
+ M2C_FIELD(arg0,f32 *,0x30)=lbl_80575020;
+ M2C_FIELD(arg0,f32 *,0x34)=lbl_80575020;
+ M2C_FIELD(arg0,f32 *,0x38)=lbl_80575024;
+ M2C_FIELD(arg0,f32 *,0x3c)=lbl_80575024;
+ M2C_FIELD(arg0,f32 *,0x40)=lbl_80575024;
+ M2C_FIELD(arg0,f32 *,0x44)=lbl_80575024;
+ M2C_FIELD(arg0,f32 *,0x48)=lbl_80575024;
+ M2C_FIELD(arg0,s32 *,0x4c)=0;
+ M2C_FIELD(arg0,s32 *,0x50)=0;
 }
 
 void fn_80298BF0(void *arg0) {
