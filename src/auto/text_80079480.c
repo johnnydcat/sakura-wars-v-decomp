@@ -127,7 +127,7 @@ void fn_80079690(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80079858(void);
+extern "C" void fn_80079858(void *);
 extern "C" void fn_80093D04(void *,s32);
 extern "C" void fn_80017884(void *);
 extern "C" void *fn_800796B8(void *arg0,s32 arg1){
@@ -360,12 +360,12 @@ void fn_8007A544(void *arg0) {
 }
 
 void fn_8007A570(void *arg0) {
-    void fn_80079858(void);
+    void fn_80079858(void *);
     void fn_80079690(void *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
-    fn_80079858();
+    fn_80079858(arg0);
     fn_80079690(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
