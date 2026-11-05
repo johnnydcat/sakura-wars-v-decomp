@@ -1728,13 +1728,14 @@ if(lbl_80570524==0x28) {
 s32 cancelled;
 lbl_805704B8=0;
 if(*(volatile s32*)&lbl_805704B0) {
+s32 state=10;
 void *def;
 void *block=(void*)lbl_80570530;
 void (*cb)(s32,void *);
-lbl_805704B0=0;lbl_805704B4=0;
+lbl_805704B4=0;lbl_805704B0=0;
 def=&lbl_804E5D20[0];
 lbl_80570530=(s32)def;
-M2C_FIELD(block,s32*,0xC)=10;
+M2C_FIELD(block,s32*,0xC)=state;
 cb=M2C_FIELD(block,void (**)(s32,void *),0x28);
 if(cb) cb(-3,block);
 if(lbl_80570520) lbl_80570520(0,block);
@@ -3014,6 +3015,63 @@ void lowCallback(s32 arg0) {
     lowDone_8056F778 = 1;
 }
 
+s32 __DVDCheckDevice(void) {
+ void OSFatal(Color,Color,const char*);
+ u32 OSGetPhysicalMem2Size(void);void __OSGetIOSRev(void*);
+ M2C_UNK OSSetFontEncode(M2C_UNK);u8 SCGetLanguage(void);
+ M2C_UNK *DVDLowGetImmBufferReg(void);
+ M2C_UNK DVDLowRequestError(void(*)(void));
+ s32 DVDLowUnencryptedRead(void*,u32,u32,void(*)(u32));
+ s32 DVDLowReportKey(s32,u32,s32,s32);
+ extern u8 CheckBuffer_804E6140[];
+ extern volatile s32 lowDone_8056F778,lowIntType_80570550;
+ extern const char *__DVDDeviceErrorMessage[];
+ u8 rev[8];u32 offset=0x460A0000;
+ if(OSGetPhysicalMem2Size()==0x8000000)return 1;
+ __OSGetIOSRev(rev);
+ if(rev[1]<30 || rev[1]>=254)return 1;
+ if(*(u8*)0x8000319C==0x81)offset=0x7ED40000;
+ lowDone_8056F778=0;
+ DVDLowUnencryptedRead(CheckBuffer_804E6140,32,offset,(void(*)(u32))lowCallback);
+ while(!lowDone_8056F778){}
+ switch(lowIntType_80570550){
+ case 1:goto device;
+ case 2:
+ lowDone_8056F778=0;DVDLowRequestError((void(*)(void))lowCallback);
+ while(!lowDone_8056F778){}
+ DVDLowGetImmBufferReg();
+ if(lowIntType_80570550!=1)goto fatal;
+ if((u32)DVDLowGetImmBufferReg()&0xFF000000)goto unavailable;
+ if(((u32)DVDLowGetImmBufferReg()&0xFFFFFF)!=0x52100)goto device;
+ lowDone_8056F778=0;
+ DVDLowReportKey((s32)CheckBuffer_804E6140,0x40000,0,(s32)lowCallback);
+ while(!lowDone_8056F778){}
+ switch(lowIntType_80570550) {
+ case 1:goto device;
+ case 2:
+ lowDone_8056F778=0;DVDLowRequestError((void(*)(void))lowCallback);
+ while(!lowDone_8056F778){}
+ DVDLowGetImmBufferReg();
+ if(lowIntType_80570550!=1)goto fatal;
+ if((u32)DVDLowGetImmBufferReg()&0xFF000000)goto unavailable;
+ switch((s32)((u32)DVDLowGetImmBufferReg()&0xFFFFFF)){
+ case 0x53100:case 0x52000:return 1;
+ default:goto device;
+ }
+ default:goto fatal;
+ }
+ default:goto fatal;
+ }
+ device: {
+ Color fg={255,255,255,0};Color bg={0,0,0,0};const char *msg;
+ if(SCGetLanguage()==0)OSSetFontEncode(1);else OSSetFontEncode(0);
+ if(SCGetLanguage()>6)msg=__DVDDeviceErrorMessage[1];else msg=__DVDDeviceErrorMessage[SCGetLanguage()];
+ OSFatal(fg,bg,msg);return 0;
+ }
+ unavailable:return 0;
+ fatal:__DVDShowFatalMessage();return 0;
+}
+
 s32 fn_8030A350(s32 arg0, void *arg1) {
     M2C_UNK OSReport(const void *, ...);
     extern char lbl_804210D0[];
@@ -3243,6 +3301,7 @@ return 1;
 }
 
 #pragma global_optimizer off
+#pragma opt_strength_reduction off
 s32 fn_8030A920(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5){
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -3278,6 +3337,7 @@ result=fn_8033CA70(lbl_8056F780,0x8B,3,2,vec,(M2C_UNK*)fn_8030A350,block);
 if(result){OSReport(messages+0x3D0,result);block->busy=0;return 0;}
 return 1;
 }
+#pragma opt_strength_reduction reset
 #pragma global_optimizer off
 s32 fn_8030AB90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
 extern char lbl_804210D0[];
@@ -3303,7 +3363,7 @@ if(arg1&31) {OSReport(messages+0x51C,messages+0x4C8);return 0;}
 index=lbl_80570560;
 active=1;
 lbl_80570558=active;
-base=pool;
+base=(u8*)&((DVDAsyncRequest*)pool)[0];
 offset=index<<5;
 entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1) {OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
