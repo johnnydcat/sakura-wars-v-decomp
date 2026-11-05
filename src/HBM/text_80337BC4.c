@@ -1,5 +1,16 @@
 /* Functions from 0x80337BC4 to 0x8033B550 (Home Button Menu), found by decomp-toolkit. */
 #include "common.h"
+
+static inline void SendControllerB3E0(void *arg0, s32 channel) {
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+void fn_80339980(void *,u8 *);
+u8 message[3];
+s32 irq=OSDisableInterrupts();
+message[0]=channel|0xB0; message[1]=0x7B; message[2]=0;
+fn_80339980((char *)arg0+0x14,message);
+OSRestoreInterrupts(irq);
+}
 typedef struct { f32 fine[100]; f32 octave[12]; f32 semitone[12]; f32 negative[128]; } PitchTables;
 #include "stdarg.h"
 extern const u8 lbl_803D8570[40];
@@ -829,7 +840,7 @@ void fn_8033AB50(void*); void fn_80339AC0(void*,s32,s32,s32);
 extern s32 lbl_80426328[];
 s32 type; s32 channel; u8 status; u8 key;
 u8 value; void *p;
-status=arg1[0]; key=arg1[1]; type=status>>4; channel=status&15;
+status=arg1[0]; key=arg1[1]; channel=status&15; type=status>>4;
 switch((u8)type) {
 case 8:
 p=(u8*)arg0+((u8)channel<<9);
@@ -1207,6 +1218,34 @@ void fn_8033AB60(s32 arg0) {
         fn_8033A5C0(entry);
     }
 }
+
+void fn_8033AF20(ModNode *arg0, u8 *arg1, u32 arg2) {
+u32 fn_802158B4(f32);
+u8 *track=(u8*)arg0+0x241C;
+u8 *cursor=arg1;
+s32 count=arg2;
+s32 size;
+f32 a=M2C_FIELD(lbl_803D8570,const f32 *,0x20);
+f32 b=M2C_FIELD(lbl_803D8570,const f32 *,8);
+f32 c=M2C_FIELD(lbl_803D8570,const f32 *,4);
+while(count!=0) {
+u32 tag=M2C_FIELD(cursor,u32 *,0);
+size=M2C_FIELD(cursor,s32 *,4);
+cursor+=8;
+if(tag==0x4D54726B) {
+M2C_FIELD(track,void **,0)=arg0;
+M2C_FIELD(track,u8 **,4)=cursor;
+M2C_FIELD(track,u8 **,8)=cursor+size;
+M2C_FIELD(track,u8 **,12)=cursor;
+M2C_FIELD(track,s32 *,0x18)=fn_802158B4(c*(b/(a/(f32)M2C_FIELD(arg0,s16 *,10))));
+cursor+=size;
+M2C_FIELD(track,s32 *,0x24)=0;
+} else {cursor+=size;continue;}
+count--;
+track+=0x28;
+}
+}
+
 #pragma dont_inline reset
 
 #pragma push
