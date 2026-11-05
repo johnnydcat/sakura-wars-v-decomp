@@ -3618,6 +3618,38 @@ void fn_80398738(s32 arg0, u8 *arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, 
         }
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_803987C8(s32 arg0, u8 *arg1, s32 arg2, u32 arg3, void (*arg4)(s32, s32, u8)) {
+    extern const u16 lbl_803DB6B0[];
+    u32 y;
+    u32 x;
+    s32 row;
+    s32 base;
+    u32 hi;
+    u32 lo;
+    s32 off;
+    s32 odd;
+
+    for (y = 0, odd = 0; y < arg3; odd++, y += 2) {
+        base = arg2 * ((y & ~3) + (odd & 1));
+        row = y & 4;
+        for (x = 0; x < (u32)(arg2 * 2); x++, arg1++) {
+            hi = x >> 5;
+            lo = x & 0x1F;
+            if (row == 0) {
+                off = hi * 16 + lbl_803DB6B0[lo];
+            } else if (lo & 1) {
+                off = hi * 16 + lbl_803DB6B0[lo - 1];
+            } else {
+                off = hi * 16 + lbl_803DB6B0[lo + 1];
+            }
+            arg4(arg0, arg2 * ((x & 1) * 2) + (off + base), *arg1);
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw on
 void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, s32)) {
     u8 *p;
@@ -6214,9 +6246,9 @@ void fn_803A1018(f32 *arg0, f32 *arg1, f32 *arg2) {
     }
 }
 
-void fn_803A10FC(void) {
-    M2C_UNK fn_80346B00();
-    fn_80346B00();
+f32 fn_803A10FC(const f32 *arg0, const f32 *arg1) {
+    f32 fn_80346B00(const f32 *, const f32 *);
+    return fn_80346B00(arg0, arg1);
 }
 
 f32 fn_803A1194(const f32 *arg0) {
