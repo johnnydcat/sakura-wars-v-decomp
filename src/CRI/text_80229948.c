@@ -17016,4 +17016,16 @@ void fn_80293250(void) {
         M2C_FIELD(lbl_8057013C, s8 *, 0x22) = 0;
     }
 }
-
+typedef struct CriHeaderState {
+ u8 pad[0x349];
+ u8 ready;
+ u8 pad34A[2];
+ s32 state;
+ void *handle;
+ u8 pad354[4];
+ u8 header[0x30];
+ u8 info[0x3C];
+ u8 table0[0x100];
+ u8 table1[0x100];
+ u8 table2[0x100];
+} CriHeaderState;
