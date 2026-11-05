@@ -11843,7 +11843,6 @@ M2C_FIELD(arg0,s32*,0x284)=0;
 M2C_FIELD(arg0,s32*,0x288)=0;
 M2C_FIELD(arg0,s32*,0x28c)=17;
 M2C_FIELD(arg0,s32*,0x2a0)=0;
-M2C_FIELD(arg0,s32*,0x2a4)=0;
 for(i=0;i<2;i++) {
 M2C_FIELD(arg0,s32*,0x2a4)=0;
 M2C_FIELD(arg0,s32*,0x2a8)=0;
