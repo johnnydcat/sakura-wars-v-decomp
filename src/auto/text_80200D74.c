@@ -1,5 +1,6 @@
 /* Functions from 0x80200D74 to 0x802055AC, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_8057486C, lbl_80574870;
 typedef struct { s32 hi; s32 lo; } Pair;
 typedef union { u64 v; Pair i; } Word;
 
@@ -662,6 +663,42 @@ void fn_802029A8(s32 arg0) {
         var_r31 += 1;
     } while (var_r31 < 0xB);
     fn_80203324(arg0);
+}
+
+void fn_80203208(void *arg0,void *arg1) {
+void *fn_8000D760(s32);
+s32 fn_80096C94(s32);
+void fn_800B6BC4(void *,s32);
+void *fn_800B8988(void *,void *);
+void fn_800B8A9C(void *,s32);
+void fn_800B8B6C(void *,f32);
+extern f32 lbl_80574864,lbl_80574868,lbl_8057485C;
+void *p,*obj;
+p=M2C_FIELD(arg1,void **,0);
+if(p){
+if(M2C_FIELD(p,s16 *,2)!=0)return;
+if(!M2C_FIELD(arg1,void **,12)){
+obj=fn_8000D760(0x134);
+if(obj)obj=fn_800B8988(obj,M2C_FIELD(M2C_FIELD(arg0,void **,0x1140),void **,0x38));
+M2C_FIELD(arg1,void **,12)=obj;
+fn_800B6BC4(M2C_FIELD(arg1,void **,12),fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x98),void **,0x38),s32 *,8)));
+fn_800B8A9C(M2C_FIELD(arg1,void **,12),2);
+fn_800B8B6C(M2C_FIELD(arg1,void **,12),lbl_80574864);
+}
+M2C_FIELD(M2C_FIELD(arg1,void **,12),f32 *,0x11C)=lbl_80574868;
+obj=M2C_FIELD(arg1,void **,12);
+M2C_FIELD(obj,u16 *,0x128)|=0x8000;
+if(M2C_FIELD(arg1,void **,16)){
+fn_800B8A9C(M2C_FIELD(arg1,void **,16),11);
+fn_800B8B6C(M2C_FIELD(arg1,void **,16),lbl_8057485C);
+obj=M2C_FIELD(arg1,void **,16);
+M2C_FIELD(obj,u16 *,0x128)|=0x8000;
+obj=M2C_FIELD(arg1,void **,16);
+M2C_FIELD(obj,u16 *,0x128)|=0x4000;
+}
+M2C_FIELD(arg1,f32 *,0x20)=lbl_80574864;
+M2C_FIELD(arg1,s32 *,0x24)=0;
+}
 }
 
 f32 fn_80203544(void *arg0, void *arg1, void *arg2);
