@@ -1591,6 +1591,36 @@ M2C_UNK fn_8036A57C(s32 arg0, s32 arg1) {
     return (M2C_UNK) p;
 }
 
+void fn_8036A5C0(s32 arg0, void *arg1, u32 *arg2) {
+M2C_UNK fn_8039E270(s32,s32);
+void fn_8039E2A8(s32,s32,u8 *);
+void fn_8039E528(void *,void *);
+void fn_8039E544(void *,void *);
+void fn_8039E560(void *,void *);
+void fn_8039E290(void *);
+void fn_8039E29C(void *);
+extern void *lbl_805709E8;
+extern const f32 lbl_805756F0;
+f32 mat[3][4];
+CollVec4 vec;
+void *data=arg2+1;
+if(arg0==0) fn_8039E270((s32)lbl_805709E8,(s32)arg1);
+if(arg2) switch(*arg2) {
+case 0: fn_8039E2A8((s32)arg1,(s32)arg1,(u8*)data); break;
+case 1: fn_8039E270((s32)arg1,(s32)data); break;
+case 2: fn_8039E528(&vec,data); fn_8039E544(arg1,&vec); break;
+case 3: fn_8039E560(mat,data); fn_8039E560(arg1,mat); break;
+case 4: fn_8039E290(arg1); break;
+case 5: fn_8039E29C(arg1); break;
+case 6: fn_8039E528(&vec,arg1); vec.x=vec.y=lbl_805756F0; fn_8039E544(arg1,&vec); break;
+case 7: fn_8039E528(&vec,arg1); vec.y=vec.z=lbl_805756F0; fn_8039E544(arg1,&vec); break;
+case 8: fn_8039E528(&vec,arg1); vec.z=vec.x=lbl_805756F0; fn_8039E544(arg1,&vec); break;
+case 9: fn_8039E528(&vec,arg1); vec.x=lbl_805756F0; fn_8039E544(arg1,&vec); break;
+case 10: fn_8039E528(&vec,arg1); vec.y=lbl_805756F0; fn_8039E544(arg1,&vec); break;
+case 11: fn_8039E528(&vec,arg1); vec.z=lbl_805756F0; fn_8039E544(arg1,&vec); break;
+}
+}
+
 void *fn_8036A790(void *arg0) {
     M2C_UNK fn_8035F2E4(void *, s32);
     M2C_UNK fn_8036BC70(void *, M2C_UNK *);
