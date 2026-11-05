@@ -4433,6 +4433,90 @@ sum=arg1[15]*arg0[-32]+sum;
  } while(--count);
 }
 
+void fn_802391B8(f32 *arg0,f32 *arg1,s16 *arg2) { s32 count=32; do { f32 sum=lbl_803CC6E0[0];
+sum=arg1[0]*arg0[0]+sum;
+sum=arg1[1]*arg0[96]+sum;
+sum=arg1[2]*arg0[128]+sum;
+sum=arg1[3]*arg0[224]+sum;
+sum=arg1[4]*arg0[256]+sum;
+sum=arg1[5]*arg0[352]+sum;
+sum=arg1[6]*arg0[384]+sum;
+sum=arg1[7]*arg0[480]+sum;
+sum=arg1[8]*arg0[512]+sum;
+sum=arg1[9]*arg0[608]+sum;
+sum=arg1[10]*arg0[640]+sum;
+sum=arg1[11]*arg0[736]+sum;
+sum=arg1[12]*arg0[-256]+sum;
+sum=arg1[13]*arg0[-160]+sum;
+sum=arg1[14]*arg0[-128]+sum;
+sum=arg1[15]*arg0[-32]+sum;
+arg1+=16;arg0++;
+if(sum>lbl_803CC6E0[1]) *arg2++=32767; else if(sum<lbl_803CC6E0[2]) *arg2++=-32768; else *arg2++=(s32)sum>>16;
+} while(--count); }
+
+void fn_80239304(f32 *arg0, f32 *arg1, s16 *arg2) {
+    extern const f32 lbl_803CC6E0[];
+    s32 i;
+    f32 sum;
+
+    for (i = 0; i < 32; i++) {
+        sum = lbl_803CC6E0[0];
+        sum += arg1[0] * arg0[0];
+        sum += arg1[1] * M2C_FIELD(arg0, f32 *, 0x180);
+        sum += arg1[2] * M2C_FIELD(arg0, f32 *, 0x200);
+        sum += arg1[3] * M2C_FIELD(arg0, f32 *, 0x380);
+        sum += arg1[4] * M2C_FIELD(arg0, f32 *, 0x400);
+        sum += arg1[5] * M2C_FIELD(arg0, f32 *, 0x580);
+        sum += arg1[6] * M2C_FIELD(arg0, f32 *, 0x600);
+        sum += arg1[7] * M2C_FIELD(arg0, f32 *, 0x780);
+        sum += arg1[8] * M2C_FIELD(arg0, f32 *, 0x800);
+        sum += arg1[9] * M2C_FIELD(arg0, f32 *, 0x980);
+        sum += arg1[10] * M2C_FIELD(arg0, f32 *, 0xA00);
+        sum += arg1[11] * M2C_FIELD(arg0, f32 *, -0x480);
+        sum += arg1[12] * M2C_FIELD(arg0, f32 *, -0x400);
+        sum += arg1[13] * M2C_FIELD(arg0, f32 *, -0x280);
+        sum += arg1[14] * M2C_FIELD(arg0, f32 *, -0x200);
+        sum += arg1[15] * M2C_FIELD(arg0, f32 *, -0x80);
+        if (sum > lbl_803CC6E0[1]) {
+            *arg2 = 0x7FFF;
+        } else if (sum < lbl_803CC6E0[2]) {
+            *arg2 = -0x8000;
+        } else {
+            *arg2 = (s16)((s32)sum >> 16);
+        }
+        arg2++;
+        arg0++;
+        arg1 += 16;
+    }
+}
+
+void fn_80239450(f32 *arg0, f32 *arg1, s16 *arg2) {
+ s32 count=32;
+ do {
+ f32 sum=lbl_803CC6E0[0];
+ sum=arg1[0]*arg0[0]+sum;
+ sum=arg1[1]*arg0[96]+sum;
+ sum=arg1[2]*arg0[128]+sum;
+ sum=arg1[3]*arg0[224]+sum;
+ sum=arg1[4]*arg0[256]+sum;
+ sum=arg1[5]*arg0[352]+sum;
+ sum=arg1[6]*arg0[384]+sum;
+ sum=arg1[7]*arg0[480]+sum;
+ sum=arg1[8]*arg0[512]+sum;
+ sum=arg1[9]*arg0[608]+sum;
+ sum=arg1[10]*arg0[-384]+sum;
+ sum=arg1[11]*arg0[-288]+sum;
+ sum=arg1[12]*arg0[-256]+sum;
+ sum=arg1[13]*arg0[-160]+sum;
+ sum=arg1[14]*arg0[-128]+sum;
+ sum=arg1[15]*arg0[-32]+sum;
+ arg1+=16;arg0++;
+ if(sum>lbl_803CC6E0[1]) *arg2++=32767;
+ else if(sum<lbl_803CC6E0[2]) *arg2++=-32768;
+ else *arg2++=(s32)sum>>16;
+ } while(--count);
+}
+
 void fn_8023959C(f32 *arg0, f32 *arg1, s16 *arg2) {
     const f32 *c = lbl_803CC6E0;
     s32 i = 32;
