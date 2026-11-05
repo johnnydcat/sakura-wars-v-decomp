@@ -1658,7 +1658,6 @@ fn_8006063C((u8*)dest+0x4C);
 }
 #pragma cplusplus reset
 }
-#pragma global_optimizer reset
 
 #pragma dont_inline off
 
@@ -7800,7 +7799,7 @@ void fn_801AAF1C(void *arg0) {
                 if (!(M2C_FIELD(obj, s32 *, 0xA4) & 0x40000000)) {
                     i = 0;
                     offset = 0;
-                    for (; i < M2C_FIELD(M2C_FIELD(obj, void **, 0x8C), u32 *, 0xB4C); i++, offset += 4) {
+                    for (; i < M2C_FIELD(M2C_FIELD(obj, void **, 0x8C), u32 *, 0xB4C); offset += 4, i++) {
                         entry = (void *) M2C_FIELD((u8 *) M2C_FIELD(obj, void **, 0x8C) + offset, s32 *, 0xB50);
                         if (entry != obj) {
                             fn_801A9A14(arg0, (s32) entry, 4);
