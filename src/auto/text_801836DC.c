@@ -12124,7 +12124,7 @@ active:
 }
 
 void *fn_801AEE0C(void *arg0, void *arg1) {
-    M2C_UNK fn_801AB1EC(void *);
+    M2C_UNK fn_801AB1EC();
     M2C_UNK fn_801AF384(s32, s32);
     extern u8 lbl_804068F0[];
 
