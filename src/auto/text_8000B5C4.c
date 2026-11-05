@@ -14301,7 +14301,7 @@ void fn_80043A54(void *arg0, f32 dt) {
  f32 fn_80022DB8(void*,u32);
  extern const f32 lbl_80571340,lbl_80571344;
  u32 b0; f32 v0; u32 b4; f32 v4; u32 b8; f32 v8;
- s32 r30; s32 r29; u32 raw; f32 next, t;
+ s32 r30; s32 r29; u32 raw; f32 t, next;
  s32 x,y,z;
  x=M2C_FIELD(arg0,s32*,0x30)+M2C_FIELD(arg0,s32*,0x40);
  y=M2C_FIELD(arg0,s32*,0x34)+M2C_FIELD(arg0,s32*,0x44);
@@ -14312,8 +14312,8 @@ void fn_80043A54(void *arg0, f32 dt) {
  raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0xC);
  t=fn_80022DB8(arg0,ABDA_SWAP32(raw));
  next=t+dt;
- t=lbl_80571340*(next*next-t*t);
  v8=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,8);
+ t=lbl_80571340*(next*next-t*t);
  b8=__lwbrx(&v8,0);
  r29=fn_80381544(lbl_80571344*(t* *(f32*)&b8));
  v4=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,4);
