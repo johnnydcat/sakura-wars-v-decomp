@@ -1,5 +1,6 @@
 /* Functions from 0x80082D1C to 0x80083BC4, found by decomp-toolkit. */
 #include "common.h"
+s32 fn_80083A9C(s32, s32, void **);
 
 #pragma cplusplus on
 struct ObjBase {
