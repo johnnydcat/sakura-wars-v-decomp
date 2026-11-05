@@ -20892,7 +20892,7 @@ void fn_8004DE4C(void *arg0) {
 void *fn_8004DFDC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  void fn_80022978();
  void fn_80022E60(void *);
- void fn_8004E604(void *,s32);
+ s32 fn_8004E604(void *,s32);
  extern u8 lbl_803E66B8[];
  extern const f32 lbl_80571490;
  u32 x;
@@ -21015,7 +21015,7 @@ f32 fn_8004E7C4(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 #pragma global_optimizer off
 #pragma dont_inline on
 void fn_8004E860(void *arg0, s32 arg1, s32 arg2) {
-    void fn_8004E604(void *, s32);
+    s32 fn_8004E604(void *, s32);
     u32 count;
     u32 raw;
 
@@ -21554,7 +21554,7 @@ void fn_800502AC(void *arg0) {
     f32 fn_80022DB8(void *, u32);
     void *obj;
     void (*cb)(s32, s32, s32, f32);
-    f32 a, b, c, val;
+    f32 c, b, a, val;
     u32 flags;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
