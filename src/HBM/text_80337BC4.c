@@ -1,6 +1,7 @@
 /* Functions from 0x80337BC4 to 0x8033B550 (Home Button Menu), found by decomp-toolkit. */
 #include "common.h"
 #include "stdarg.h"
+typedef struct EnvelopeState { u8 pad0[8]; u8 *owner; u8 channel, voice; u8 padE[0x22]; u32 state; s32 value, position, step, decay, sustain, release; } EnvelopeState;
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
@@ -834,6 +835,39 @@ void fn_80339E10(void *arg0) {
         o->unk400 -= 1;
     }
     o->unk3FC = o->unkFC;
+}
+
+void fn_8033A150(void *arg0) {
+extern s32 lbl_80426528[];
+s32 state=M2C_FIELD(arg0,s32 *,0x30);
+s32 value, limit;
+switch(state) {
+case 0:
+value=M2C_FIELD(arg0,s32 *,0x38)+M2C_FIELD(arg0,s32 *,0x3C);
+M2C_FIELD(arg0,s32 *,0x38)=value;
+if(value>=0x630000) M2C_FIELD(arg0,s32 *,0x34)=0;
+else M2C_FIELD(arg0,s32 *,0x34)=lbl_80426528[value>>16];
+if(M2C_FIELD(arg0,s32 *,0x34)==0) M2C_FIELD(arg0,s32 *,0x30)=1;
+return;
+case 1:
+limit=M2C_FIELD(arg0,s32 *,0x44);
+value=M2C_FIELD(arg0,s32 *,0x34)+M2C_FIELD(arg0,s32 *,0x40);
+M2C_FIELD(arg0,s32 *,0x34)=value;
+if(value<=limit) {
+M2C_FIELD(arg0,s32 *,0x34)=limit;
+M2C_FIELD(arg0,s32 *,0x30)=2;
+}
+if(M2C_FIELD(arg0,s32 *,0x34)<=(s32)0xFD300000) {
+M2C_FIELD(arg0,s32 *,0x30)=4;
+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+(M2C_FIELD(arg0,u8 *,12)<<9)+(M2C_FIELD(arg0,u8 *,13)*4),s32 *,0x408)=0;
+}
+return;
+case 3:
+value=M2C_FIELD(arg0,s32 *,0x34);
+if(value<=(s32)0xFD300000) {M2C_FIELD(arg0,s32 *,0x30)=4;return;}
+M2C_FIELD(arg0,s32 *,0x34)=value+M2C_FIELD(arg0,s32 *,0x48);
+return;
+}
 }
 
 #pragma sdata2_threshold 0
