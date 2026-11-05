@@ -2,7 +2,7 @@
 #pragma function_align 4
 #include "common.h"
 
-extern f32 lbl_805728D0;
+extern const f32 lbl_805728D0;
 
 s32 fn_801CC084(s32);
 static inline BOOL IsTypeCategory(s32 type, s32 category) {
