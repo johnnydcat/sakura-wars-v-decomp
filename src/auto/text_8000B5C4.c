@@ -1332,6 +1332,38 @@ void *fn_8000DA24(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma dont_inline on
+M2C_UNK fn_8000DAA4(s32 arg0, s32 arg1, s32 arg2) {
+M2C_UNK fn_8038215C(void *,s32,s32,s32);
+M2C_UNK fn_80382880(void *);
+extern char lbl_803B39C0[];
+extern u8 lbl_803DF4A0[];
+M2C_UNK fn_8000ED4C(void *,...);
+void *p;
+M2C_FIELD(arg0,s32 *,0x1C)=arg1;
+M2C_FIELD(arg0,s32 *,0x20)=arg2;
+if(M2C_FIELD(arg0,void **,0x18)) {
+fn_8000ED4C(lbl_803B39C0);
+M2C_FIELD(arg0,u32 *,4)|=0x40000000;
+return;
+}
+p=(void *)fn_8000D760(0xB8);
+if(p) {
+fn_8038215C(p,arg1,arg2,16);
+M2C_FIELD(p,void **,0x10)=lbl_803DF4A0;
+M2C_FIELD(p,u32 *,0)=0x54425547;
+M2C_FIELD(p,s32 *,0xB4)=0;
+}
+M2C_FIELD(arg0,void **,0x18)=p;
+if(!p) {
+fn_8000ED4C(lbl_803B39C0);
+M2C_FIELD(arg0,u32 *,4)|=0x40000000;
+return;
+}
+fn_80382880(p);
+}
+#pragma dont_inline reset
+
 #pragma cplusplus on
 extern "C" void fn_8000DB98(void *arg0) {
     void *node;
@@ -11192,6 +11224,29 @@ void fn_8003BE84(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xD0) = 0;
 }
 
+void fn_8003BF30(void *arg0, void *arg1, f32 dt) {
+ s32 fn_8003C5A4(void *,void *,f32);
+ void fn_803A12B0(void *,void *,f32);
+ M2C_UNK fn_803A11D0();
+ f32 a[4], b[4];
+ f32 time;
+ u32 raw;
+ fn_8003C5A4(arg0,arg1,dt);
+ if(M2C_FIELD(arg1,s32 *,0x6C)==0) {
+ M2C_FIELD(arg1,f32 *,0x54)+=dt;
+ time=M2C_FIELD(arg1,f32 *,0x50)+dt;
+ M2C_FIELD(arg1,f32 *,0x50)=time;
+ raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x60);
+ if(ABDA_SWAP32(raw)==1 && time>=M2C_FIELD(arg0,f32 *,0xA8))
+ M2C_FIELD(arg1,f32 *,0x50)=time-M2C_FIELD(arg0,f32 *,0xA8);
+ else M2C_FIELD(arg1,f32 *,0x50)=M2C_FIELD(arg0,f32 *,0xA8);
+ fn_803A12B0(a,(u8 *)arg1+0x20,dt);
+ fn_803A11D0((u8 *)arg1+0x30,(u8 *)arg1+0x30,a);
+ fn_803A12B0(b,(u8 *)arg1+0x30,dt);
+ fn_803A11D0((u8 *)arg1+0x40,(u8 *)arg1+0x40,b);
+ }
+}
+
 s32 fn_8003C5A4(void *arg0, void *arg1, f32 farg0) {
     f32 fn_803A1194();
     extern const f32 lbl_805711C0;
@@ -13892,23 +13947,22 @@ s32 fn_80048934(void *arg0, f32 farg0) {
 
     data = M2C_FIELD(arg0, void **, 0x2C);
     header = M2C_FIELD(data, void **, 0);
-    M2C_FIELD(arg0, f32 *, 0x40) = M2C_FIELD(arg0, f32 *, 0x50);
-    M2C_FIELD(arg0, f32 *, 0x44) = M2C_FIELD(arg0, f32 *, 0x54);
-    M2C_FIELD(arg0, f32 *, 0x48) = M2C_FIELD(arg0, f32 *, 0x58);
-    M2C_FIELD(arg0, f32 *, 0x4C) = M2C_FIELD(arg0, f32 *, 0x5C);
+    SetVec4_80031B38((char *) arg0 + 0x40,
+                     M2C_FIELD(arg0, f32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54),
+                     M2C_FIELD(arg0, f32 *, 0x58), M2C_FIELD(arg0, f32 *, 0x5C));
     arr = M2C_FIELD(header, void ***, 4);
     entry = M2C_FIELD(arr[M2C_FIELD(arg0, s32 *, 0x60)], void **, 4);
     M2C_FIELD(arg0, void **, 0x64) = entry;
     M2C_FIELD(arg0, f32 *, 0x68) = SwapF32p_8004747C(&M2C_FIELD(entry, f32 *, 0x10));
-    M2C_FIELD(arg0, f32 *, 0x58) = SwapF32p_8004747C(&M2C_FIELD(entry, f32 *, 8));
-    M2C_FIELD(arg0, f32 *, 0x54) = SwapF32p_8004747C(&M2C_FIELD(entry, f32 *, 4));
-    M2C_FIELD(arg0, f32 *, 0x50) = SwapF32p_8004747C(&M2C_FIELD(entry, f32 *, 0));
-    M2C_FIELD(arg0, f32 *, 0x5C) = lbl_805713E8;
+    SetVec4_80031B38((char *) arg0 + 0x50,
+                     SwapF32p_8004747C(&M2C_FIELD(entry, f32 *, 0)),
+                     SwapF32p_8004747C(&M2C_FIELD(entry, f32 *, 4)),
+                     SwapF32p_8004747C(&M2C_FIELD(entry, f32 *, 8)),
+                     lbl_805713E8);
     if (lbl_805713EC == M2C_FIELD(arg0, f32 *, 0x68)) {
-        M2C_FIELD(arg0, f32 *, 0x30) = M2C_FIELD(arg0, f32 *, 0x50);
-        M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x54);
-        M2C_FIELD(arg0, f32 *, 0x38) = M2C_FIELD(arg0, f32 *, 0x58);
-        M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x5C);
+        SetVec4_80031B38((char *) arg0 + 0x30,
+                         M2C_FIELD(arg0, f32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54),
+                         M2C_FIELD(arg0, f32 *, 0x58), M2C_FIELD(arg0, f32 *, 0x5C));
         return 0;
     }
     return 1;
@@ -19476,7 +19530,7 @@ void fn_800609A0(void *arg0, void *arg1) {
 extern const f32 lbl_805716D0;
 extern const f32 lbl_805716D8;
 f32 *p=(f32*)arg1;
-f32 w,d,z,y,x;
+f32 d,w,z,y,x;
 if (p[6]>lbl_805716D8) z=p[2]; else z=p[2]+p[6];
 if (p[5]>lbl_805716D8) y=p[1]; else y=p[1]+p[5];
 if (p[4]>lbl_805716D8) x=p[0]; else x=p[0]+p[4];
