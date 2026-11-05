@@ -2566,7 +2566,7 @@ i=0;
 do {
 obj=M2C_FIELD(p,void**,0x94);
 if(obj) {
-delta=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000 ? lbl_8057334C : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50));
+if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) delta=lbl_8057334C; else delta=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 current=M2C_FIELD(obj,f32*,0x4C);
 if(current+delta < ((f32 (*)(s32))fn_8036AF70)((s32)obj)-base) {
 step=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000 ? lbl_8057334C : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50));
@@ -11360,20 +11360,20 @@ M2C_UNK fn_80362980(s32);
 M2C_UNK fn_8039E28C(s32);
 extern s32 lbl_805709A0;
 extern const f32 lbl_80573690, lbl_80573694;
-void *mgr, *mgr2, *mgr3;
-u32 flags, current, id;
+void *mgr3;
+u32 id;
+void *mgr, *mgr2;
+u32 flags, current;
 f32 limit, old;
 s32 done;
 flags=M2C_FIELD(arg0,u32 *,0x14);
-if (flags&0x40000000) return;
-if (flags&0x20000000) {
+if (!(flags&0x40000000)) {
+if (!(flags&0x20000000)) return;
 limit=M2C_FIELD(arg0,f32 *,0x100);
 done=0;
 if (limit>lbl_80573694 && M2C_FIELD(arg0,f32 *,0xF8)>=limit) done=1;
-if (done) return;
-flags=M2C_FIELD(arg0,u32 *,0xE8);
-if (flags&8) return;
-if (!(flags&0x10)) {
+if (!done && !((flags=M2C_FIELD(arg0,u32 *,0xE8))&8)) {
+if(flags&0x10) return;
 id=M2C_FIELD(arg0,u32 *,0x10C);
 if(id!=fn_8000FCE0()) fn_8000FB90(id);
 mgr=(void *)lbl_805709A0;
@@ -11392,7 +11392,8 @@ mgr3=(void *)lbl_805709A0;
 fn_80362BB0((s32)mgr3);
 M2C_FIELD(M2C_FIELD(mgr3,void **,0x120),f32 *,0x3C)=farg0;
 }
-if(lbl_80573694!=M2C_FIELD(M2C_FIELD(lbl_805709A0,void **,0x120),f32 *,0x3C)) {
+old=M2C_FIELD(M2C_FIELD(lbl_805709A0,void **,0x120),f32 *,0x3C);
+if(lbl_80573694!=old) {
 fn_80362950(lbl_805709A0);
 fn_8039E28C(fn_80362980(lbl_805709A0));
 fn_801B3670(arg0);
