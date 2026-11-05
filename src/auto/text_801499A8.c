@@ -21,7 +21,7 @@ static inline s32 fn_8056FF40_test(u32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
     }
-    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) != 0;
+    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) ? 1 : 0;
 }
 
 static inline s32 fn_8056FF40_test2(void) {
@@ -81,14 +81,14 @@ void fn_80149A94(void *arg0) {
         break;
     case 2:
     case 3:
-        if (fn_8056FF40_test(0x20800)) {
+        if (fn_8056FF40_test2()) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 4;
             M2C_FIELD(arg0, u32 *, 4) &= ~1;
         }
         break;
     case 5:
     case 6:
-        if (fn_8056FF40_test(0x20800) && fn_8014A344(arg0, 0)) {
+        if (fn_8056FF40_test2() && fn_8014A344(arg0, 0)) {
             M2C_FIELD(arg0, u32 *, 4) |= 1;
             fn_8014A30C(arg0);
         }
@@ -225,28 +225,34 @@ s32 fn_801CC084(s32);
 extern void *lbl_8056FF88;
 extern void *lbl_8056FFBC;
 s32 defaults[2];
-s32 *arg1=(s32 *)input;
-void *a,*b,*p;
+void *b,*a,*p;
+s32 *arg1;
 s32 state, busy, mode;
-a=M2C_FIELD(lbl_8056FFBC,void **,0x68);
-if(lbl_8056FF88) b=M2C_FIELD(lbl_8056FF88,void **,0x88); else b=0;
+void *context;
+void *owner;
+arg1=(s32 *)input;
+owner=lbl_8056FF88;
+context=lbl_8056FFBC;
+a=M2C_FIELD(context,void **,0x68);
+if(owner) b=M2C_FIELD(owner,void **,0x88); else b=0;
 if(!a || !b) return 0;
-if(!(fn_801CC084(M2C_FIELD(a,s32 *,0x94))==0)) return 0;
+if(!actor_ready(a)) return 0;
 if(fn_801C128C(a)) return 0;
 defaults[0]=1;defaults[1]=1;
 arg1=arg1?arg1:defaults;
 state=M2C_FIELD(a,s32 *,0x3F8);
 if(arg1[1] && (u32)(state-6)>3 && state!=4) return 0;
+context=lbl_8056FFBC;
 busy=0;
-if(M2C_FIELD(lbl_8056FFBC,s32 *,4) || M2C_FIELD(lbl_8056FFBC,s32 *,8)) busy=1;
+if(M2C_FIELD(context,s32 *,4) || M2C_FIELD(context,s32 *,8)) busy=1;
 if(busy) return 0;
 if(arg1[0]) {
 p=M2C_FIELD(b,void **,0x80);
 if(!p) mode=0;
 else { mode=0; if((u32)(M2C_FIELD(p,s32 *,0x4C)-5)<=10) mode=1; }
-if(mode && !M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return 0;
+if(mode && !M2C_FIELD(context,s32 *,0x90)) return 0;
 }
-return M2C_FIELD(lbl_8056FFBC,s32 *,0x10)==0;
+return M2C_FIELD(context,s32 *,0x10)==0;
 }
 
 #pragma cplusplus on
