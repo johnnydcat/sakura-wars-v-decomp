@@ -139,6 +139,10 @@ return 0;
 }
 extern "C" void fn_802AA3E0(void *, void *);
 extern "C" M2C_UNK fn_802AB080(void *);
+static inline SoundTyped *SoundTypeCast(const SoundTypeNode *type, SoundTyped *obj) {
+if(obj && SoundTypeIs(obj->type(),type)) return obj;
+return 0;
+}
 struct VDtorObj {
     virtual void destroy(s32);
 };
@@ -882,6 +886,7 @@ extern "C" void fn_802A9640(void *arg0) {
     u8 *p;
     s32 i;
     s32 enabled;
+    s32 v;
     void *obj;
 
     fn_803519D0(fn_802A7B20() + 0x354);
@@ -895,14 +900,18 @@ extern "C" void fn_802A9640(void *arg0) {
         p += 0x38;
     } while (i < 8);
     if (M2C_FIELD(arg0, u8 *, 0x101) != 0) {
-        p = arg0 != NULL ? (u8 *) arg0 + 0xB4 : (u8 *) arg0;
+        p = (u8 *) arg0;
+        if (arg0 != NULL) {
+            p = (u8 *) arg0 + 0xB4;
+        }
         fn_802A7FC0(fn_802A7B20(), (s32) p);
     }
     fn_80351AB0(fn_802A7B20() + 0x354);
     fn_802AC3E0(fn_802ABEE0(), (s32) ((u8 *) arg0 + 0x154));
     enabled = OSDisableInterrupts();
-    while (M2C_FIELD(arg0, s32 *, 0x174) != 0) {
-        fn_802AC3E0(fn_802ABEE0(), M2C_FIELD(arg0, s32 *, 0x17C) - 0x2C);
+    while (M2C_FIELD(arg0, s32 *, 0x174)) {
+        v = M2C_FIELD(arg0, s32 *, 0x17C) - 0x2C;
+        fn_802AC3E0(fn_802ABEE0(), v);
     }
     OSRestoreInterrupts(enabled);
     p = (u8 *) arg0;
@@ -1143,7 +1152,7 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_802AA220(void *arg0) {
-s32 i; u8 *entry; SoundTyped *obj; bool active;
+s32 i; u8 *entry; bool active;
 if(!M2C_FIELD(arg0,u8*,0x101)) return;
 if(M2C_FIELD(arg0,u8*,0x104) && !M2C_FIELD(arg0,u8*,0x105)) {
 ((VObj*)arg0)->slot2(); return;
@@ -1157,18 +1166,20 @@ if(M2C_FIELD(entry,u8*,0) && !M2C_FIELD(entry,s32*,4)) {
 }
 }
 if(M2C_FIELD(arg0,u8*,0x109) && !M2C_FIELD(arg0,s32*,0x174)) {
+SoundTyped *obj=M2C_FIELD(arg0,SoundTyped**,0x808);
 const SoundTypeNode *wanted=&lbl_805701F8;
-obj=SoundTypeCast(M2C_FIELD(arg0,SoundTyped**,0x808),wanted);
+obj=SoundTypeCast(obj,wanted);
 if(obj==0) active=false;
-else active=fn_803087A0()==1U;
+else active=fn_803087A0()>1U;
 if(!active) {
 M2C_FIELD(arg0,u8*,0x109)=0;
 fn_802AB080(arg0);
 }
 }
 if(M2C_FIELD(arg0,u8*,0x106)) M2C_FIELD(arg0,u8*,0x106)=0;
-entry=(u8*)arg0+0xB58;
-for(i=0;i<M2C_FIELD(arg0,s32*,0x80C);entry+=0x38,i++) fn_802AA3E0(arg0,entry);
+u8 *current=(u8*)arg0+0xB58;
+s32 index;
+for(index=0;index<M2C_FIELD(arg0,s32*,0x80C);current+=0x38,index++) fn_802AA3E0(arg0,current);
 #pragma cplusplus reset
 }
 void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
@@ -1214,6 +1225,7 @@ void fn_802AAA00(void *arg0) {
     s32 fn_802AD590(void *);
     void fn_802ADD10(void *,s32);
     void fn_802ADA60(void *,s32,void *);
+    LoopAdpcmState state;
     s32 level;
     u8 *entry;
     s32 i;
@@ -1243,12 +1255,11 @@ void fn_802AAA00(void *arg0) {
                     if(obj && fn_802AD590(obj)==3) {
                         level=OSDisableInterrupts();
                         for(j=0;j<M2C_FIELD(entry,s32 *,0xC);j++) {
-                            u16 state[3];
                             if(j>=2) p=0;
                             else { s32 index=entry[0x10+j]; if(index>=16) p=0; else p=(u8 *)arg0+index*0x34+0x818; }
-                            state[0]=M2C_FIELD(p,u16 *,0x32);
-                            state[1]=0; state[2]=0;
-                            fn_802ADA60(obj,j,state);
+                            state.predScale=M2C_FIELD(p,u16 *,0x32);
+                            state.yn1=0; state.yn2=0;
+                            fn_802ADA60(obj,j,&state);
                         }
                         fn_802ADD10(obj,1);
                         OSRestoreInterrupts(level);
