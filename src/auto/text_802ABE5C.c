@@ -941,7 +941,7 @@ void fn_802AD8E0(void *arg0,s32 arg1,volatile void *arg2){
 void fn_802AD930(void *arg0, s32 arg1) {
     M2C_UNK fn_80295380(s32, s32);
     void *fn_802AF000();
-    void fn_802AF530();
+    void fn_802AF530(u8 *, u8 *);
     void *p;
     void *q;
     s32 j;
@@ -1208,7 +1208,7 @@ if(M2C_FIELD(arg2,void(**)(void*,s32,s32),0x94)) M2C_FIELD(arg2,void(**)(void*,s
 void fn_802AEEA0(void *arg0, u32 arg1, u32 arg2) {
     s32 fn_80295060(void *, u32, u32);
     M2C_UNK fn_8035D820(void *, s32);
-    u32 hi;
+    s32 hi;
     s32 i;
     s32 found;
     void *p;
@@ -1219,12 +1219,12 @@ void fn_802AEEA0(void *arg0, u32 arg1, u32 arg2) {
     M2C_UNK (*callback)(void *, s32, s32);
     s32 flag;
 
-    hi = arg2;
+    hi = (s32) arg2;
     found = 0;
     p = arg0;
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x8C); i++) {
         if (M2C_FIELD(p, void **, 0xC) != 0) {
-            if (fn_80295060(M2C_FIELD(p, void **, 0xC), arg1, hi) != 0) {
+            if (fn_80295060(M2C_FIELD(p, void **, 0xC), arg1, (u32) hi) != 0) {
                 found = 1;
                 break;
             }
@@ -1429,7 +1429,7 @@ void fn_802AF4C0(void *arg0) {
 
 #pragma push
 #pragma opt_loop_invariants off
-void fn_802AF530(void *self, void *other) {
+void fn_802AF530(u8 *arg0, u8 *arg1) {
     typedef struct Link {
         struct Link *next;
         struct Link *prev;
@@ -1441,11 +1441,10 @@ void fn_802AF530(void *self, void *other) {
     void *it2;
     Link *p;
     u8 *obj;
-    u8 *arg0 = self;
-    u8 *arg1 = other;
     s32 outer;
     s32 inner;
     u8 *node;
+    u8 *end;
 
     outer = OSDisableInterrupts();
     inner = OSDisableInterrupts();
@@ -1466,7 +1465,8 @@ void fn_802AF530(void *self, void *other) {
     it2 = p;
     fn_802B1930(arg0 + 4, &it2, node);
     OSRestoreInterrupts(inner);
-    while (node != arg0 + 8) {
+    end = arg0 + 8;
+    while (node != end) {
         obj = node - 0xFC;
         if (M2C_FIELD(node, s32 *, -0x54) <= 1) {
             break;
