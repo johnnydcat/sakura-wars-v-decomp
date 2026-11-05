@@ -6881,12 +6881,15 @@ s32 type, first, second;
 *arg3=0;
 *arg4=0;
 if(fn_802829DC(arg0,0xE0,&type)==1) {
-switch(type) { case 1: break; default: return; }
+switch(type) {
+case 1:
 if(fn_80282D1C(arg0,0xE0,&first,&second)==1) {
 *arg1=first;
 *arg2=second;
 if(fn_80282EAC(arg0,0xE0,&first)!=0) *arg3=first;
 if(fn_80282ED0(arg0,0xE0,&second)!=0) *arg4=second;
+break;
+}
 }
 }
 }
@@ -9259,17 +9262,17 @@ void fn_8025DC58(void) {
     *(u8 **) (lbl_80472390 + 0x6A8) = lbl_80472390 + 0x6B0;
     *(u8 **) (lbl_80472390 + 0x510) = lbl_80472390 + 0x518;
     *(u8 **) (lbl_80472390 + 0x618) = lbl_80472390 + 0x620;
-    *(u8 **) (lbl_80472390 + 0x1648) = (u8 *) &lbl_80472390;
+    *(u8 **) (lbl_80472390 + 0x1648) = (u8 *) &((u16 *) lbl_80472390)[0];
     *(u8 **) (lbl_80472390 + 0x400) = lbl_80472390 + 0x408;
     *(u8 **) (lbl_80472390 + 0x488) = lbl_80472390 + 0x490;
     *(u8 **) (lbl_80472390 + 0x164C) = lbl_80472390 + 0xC30;
     *(u8 **) (lbl_80472390 + 0x1650) = lbl_80472390 + 0x1030;
-    *(u8 **) (lbl_80472390 + 0x1654) = (u8 *) &lbl_803D1550;
-    *(u8 **) (lbl_80472390 + 0x1658) = lbl_803D1550 + 0x20;
-    *(u8 **) (lbl_80472390 + 0x165C) = lbl_803D1550 + 0x40;
-    *(u8 **) (lbl_80472390 + 0x1660) = lbl_803D1550 + 0x60;
-    *(u8 **) (lbl_80472390 + 0x1664) = lbl_803D1550 + 0x80;
-    *(u8 **) (lbl_80472390 + 0x1668) = lbl_803D1550 + 0xA0;
+    *(u8 **) (lbl_80472390 + 0x1654) = (u8 *) &((u16 *) lbl_803D1550)[0];
+    *(u8 **) (lbl_80472390 + 0x1658) = (u8 *) &((u16 *) lbl_803D1550)[0x10];
+    *(u8 **) (lbl_80472390 + 0x165C) = (u8 *) &((u16 *) lbl_803D1550)[0x20];
+    *(u8 **) (lbl_80472390 + 0x1660) = (u8 *) &((u16 *) lbl_803D1550)[0x30];
+    *(u8 **) (lbl_80472390 + 0x1664) = (u8 *) &((u16 *) lbl_803D1550)[0x40];
+    *(u8 **) (lbl_80472390 + 0x1668) = (u8 *) &((u16 *) lbl_803D1550)[0x50];
     *(u8 **) (lbl_80472390 + 0x166C) = lbl_80472390 + 0x1430;
 }
 void fn_8025DE08(void) {
@@ -9410,7 +9413,7 @@ void fn_8026C17C(s32 arg0, s32 arg1) {
     lbl_80476164[0] = arg1;
 }
 
-void fn_8026C190(void) {
+void fn_8026C190() {
     M2C_UNK memcpy();
     memcpy();
 }
@@ -9831,6 +9834,28 @@ void fn_8026F5DC(s32 arg0) {
 void fn_8026F5E8(s32 arg0) {
     M2C_UNK fn_80272BE8();
     fn_80272BE8(arg0, 0xFF000C03);
+}
+
+s32 fn_8026F5F4(void *arg0) {
+void fn_8023208C(void *,s32);
+void *handle;
+u8 *data;
+void *state;
+u8 *entry;
+data=M2C_FIELD(arg0,u8**,0x2670);
+state=M2C_FIELD(arg0,void**,0x20AC);
+if(data==NULL) entry=NULL;
+else if(M2C_FIELD(state,s32*,0x40)>0) entry=NULL;
+else entry=data+0xD0C;
+if(entry==NULL) return 0;
+handle=M2C_FIELD(state,void**,0);
+if(M2C_FIELD(state,s32*,0x34)!=0) return 0;
+if(M2C_FIELD(entry,s32*,0)==0) return 0;
+lbl_804761A4(handle,M2C_FIELD(entry,s32*,0xC),M2C_FIELD(entry,s32*,0x10),M2C_FIELD(entry,s32*,0x14));
+fn_8023208C(handle,0);
+M2C_FIELD(state,s32*,0x34)=1;
+M2C_FIELD(state,s32(**)(void*),0x3C)=fn_8026EAF8;
+return 0;
 }
 
 void fn_8026F6D0(s32 arg0, s32 arg1) {
