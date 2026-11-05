@@ -19206,16 +19206,15 @@ break;
 #pragma global_optimizer off
 void fn_800E5C68(s32 arg0) {
     struct Str { u8 pad[8]; s32 ref; };
-    struct Entry { s32 unk0; u8 *tbl; s32 count; };
     void fn_8000ECA8(const void *, ...);
     s32 fn_800785A0(s32);
     void fn_8037D0E8(void *, s32);
     M2C_UNK fn_803AC8AC(void *, ...);
-    extern const struct Entry lbl_803BB5B8[];
+    extern const ItemTable803BB5B8 lbl_803BB5B8[];
     extern const u8 lbl_803BB628[];
     extern char *lbl_803F7308[];
     extern void *lbl_8056FC10;
-    const struct Entry *e;
+    const ItemTable803BB5B8 *e;
     u8 *tbl;
     struct Str *str;
     s32 n;
