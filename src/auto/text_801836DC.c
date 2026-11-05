@@ -4423,6 +4423,50 @@ void fn_80194068(void *arg0) {
     fn_801BE2D0(arg0);
 }
 
+#pragma use_lmw_stmw on
+void fn_801940B4(void *arg0) {
+void *p,*handle;
+if(M2C_FIELD(arg0,s32*,0x60)==3) {
+p=M2C_FIELD(arg0,void**,0x64);
+if(p) {
+handle=M2C_FIELD(p,void**,0x3C);
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x228))
+while(!fn_800B065C(M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x228)))
+fn_80354900(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
+if(handle && M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x234))
+while(!fn_80020690(M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x234),(s32)fn_800BE474(handle,3),0))
+fn_80354900(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
+}
+}
+Actor_fn_801B3A84(M2C_FIELD(arg0,void**,0x4C),0x2A30);
+Actor_fn_801B3A84(M2C_FIELD(arg0,void**,0x4C),0x33);
+Actor_fn_801B3A84(M2C_FIELD(arg0,void**,0x4C),0x32);
+fn_800B4568(M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x21C),4);
+fn_800B469C(M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x21C),4);
+p=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x228);
+if(p) {
+#pragma cplusplus on
+delete (DelObj*)p;
+#pragma cplusplus reset
+M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x228)=0;
+}
+p=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x234);
+if(p) {
+#pragma cplusplus on
+delete (DelObj4*)p;
+#pragma cplusplus reset
+M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x234)=0;
+}
+p=M2C_FIELD(arg0,void**,0x64);
+if(p) {
+#pragma cplusplus on
+((Vt10Obj*)p)->v0B();
+#pragma cplusplus reset
+M2C_FIELD(arg0,void**,0x64)=0;
+}
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus on
 extern "C" void fn_801A5B18(void *, s32, s32, s32, s32, f32);
 extern "C" void fn_8019CE94(void *, f32, f32);
@@ -11357,15 +11401,15 @@ s32 fn_801C113C(void*);
 M2C_UNK fn_801A9A14(void*,s32,s32);
 
 void *world=(u8*)lbl_8056FFBC+0x64;
-void *entry; void *p; void **ref; void *actor;
+void *entry; void *p; void **ref; s32 actor;
 u32 i,j; s32 found,check;
-actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
+actor=M2C_FIELD(lbl_8056FFBC,s32*,0x68);
 if(actor) {
 switch(M2C_FIELD(actor,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
-fn_801A9764(arg0,actor);
-check=fn_801C113C(actor)==0;
+fn_801A9764(arg0,(void*)actor);
+check=fn_801C113C((void*)actor)==0;
 if(!check) {
 for(i=0;i<99;i++) {
 p=M2C_FIELD((u8*)arg0+i*4,void**,0x378);
