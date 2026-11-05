@@ -6,6 +6,21 @@ typedef struct VoiceParamsScalar28 {
     u32 word0, word1, word2, word3, word4, word5, word6, word7;
     u16 value0, value1, value2, value3;
 } VoiceParamsScalar28;
+static inline void CopyVoiceParams(VoiceParamsScalar28 *dst, const VoiceParamsScalar28 *src) {
+dst->word0=src->word0;
+dst->word1=src->word1;
+dst->word2=src->word2;
+dst->word3=src->word3;
+dst->word4=src->word4;
+dst->word5=src->word5;
+dst->word6=src->word6;
+dst->word7=src->word7;
+dst->value0=src->value0;
+dst->value1=src->value1;
+dst->value2=src->value2;
+dst->value3=src->value3;
+}
+
 
 typedef struct VoiceParams28 {
     u32 words[8];
