@@ -127,7 +127,7 @@ struct VObj {
 struct SoundTypeNode { SoundTypeNode *parent; u32 unk4; };
 struct SoundTyped { virtual SoundTypeNode *type(); };
 extern "C" SoundTypeNode lbl_805701F8;
-extern "C" bool fn_803087A0(void);
+extern "C" u32 fn_803087A0(void);
 static inline bool SoundTypeIs(SoundTypeNode *node, const SoundTypeNode *type) {
 while(node) { if(node==type) return true; node=node->parent; }
 return false;
@@ -875,6 +875,63 @@ extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_802AC070(fn_802ABEE0(), (s32)q, 1);
     fn_80351AB0(fn_802A7B20() + 0x354);
     return 1;
+}
+
+extern "C" void fn_802A9640(void *arg0) {
+    u8 *p;
+    s32 i;
+    s32 enabled;
+    void *obj;
+
+    fn_803519D0(fn_802A7B20() + 0x354);
+    p = (u8 *) arg0;
+    i = 0;
+    do {
+        if (M2C_FIELD(p, u8 *, 0xB58) != 0 && M2C_FIELD(p, s32 *, 0xB5C) != 0) {
+            fn_802AD4A0(M2C_FIELD(p, s32 *, 0xB5C));
+        }
+        i++;
+        p += 0x38;
+    } while (i < 8);
+    if (M2C_FIELD(arg0, u8 *, 0x101) != 0) {
+        p = arg0 != NULL ? (u8 *) arg0 + 0xB4 : (u8 *) arg0;
+        fn_802A7FC0(fn_802A7B20(), (s32) p);
+    }
+    fn_80351AB0(fn_802A7B20() + 0x354);
+    fn_802AC3E0(fn_802ABEE0(), (s32) ((u8 *) arg0 + 0x154));
+    enabled = OSDisableInterrupts();
+    while (M2C_FIELD(arg0, s32 *, 0x174) != 0) {
+        fn_802AC3E0(fn_802ABEE0(), M2C_FIELD(arg0, s32 *, 0x17C) - 0x2C);
+    }
+    OSRestoreInterrupts(enabled);
+    p = (u8 *) arg0;
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x810); i++) {
+        if (M2C_FIELD(p, s32 *, 0x818) != 0) {
+            fn_802A8290(M2C_FIELD(arg0, void **, 0x804), M2C_FIELD(p, s32 *, 0x818));
+            M2C_FIELD(p, s32 *, 0x818) = 0;
+        }
+        p += 0x34;
+    }
+    enabled = OSDisableInterrupts();
+    p = (u8 *) arg0 + 0xB58;
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x80C); i++) {
+        if (M2C_FIELD(p, u8 *, 0) != 0 && M2C_FIELD(p, s32 *, 4) != 0) {
+            fn_802AD1B0(M2C_FIELD(p, s32 *, 4));
+            M2C_FIELD(p, s32 *, 4) = 0;
+        }
+        p += 0x38;
+    }
+    OSRestoreInterrupts(enabled);
+    fn_803519D0(fn_802A7B20() + 0x354);
+    obj = M2C_FIELD(arg0, void **, 0x808);
+    if (obj != NULL) {
+        ((VObj *) obj)->slot2();
+        M2C_FIELD(arg0, void **, 0x808) = NULL;
+    }
+    fn_80351AB0(fn_802A7B20() + 0x354);
+    M2C_FIELD(arg0, u8 *, 0x102) = 0;
+    M2C_FIELD(arg0, u8 *, 0x103) = 0;
+    M2C_FIELD(arg0, u8 *, 0x101) = 0;
 }
 
 #pragma dont_inline reset
