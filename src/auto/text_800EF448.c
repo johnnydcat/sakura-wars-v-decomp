@@ -10450,6 +10450,8 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     UnkVec3 v;
     void *p;
     void *obj;
+    u32 a4;
+    u32 b0;
     s32 i;
     s32 x;
 
@@ -10477,12 +10479,14 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(p, f32 *, 0xC0) = q.y;
         M2C_FIELD(p, f32 *, 0xC4) = q.z;
         M2C_FIELD(p, f32 *, 0xC8) = q.w;
+        a4 = M2C_FIELD(p, u32 *, 0xA4) | 0x02000000;
+        b0 = M2C_FIELD(p, u32 *, 0xB0) | 0x40;
         M2C_FIELD(p, s32 *, 0xEC) = 0;
         M2C_FIELD(p, s32 *, 0xF0) = 0x4000;
         M2C_FIELD(p, s32 *, 0xF4) = 0;
         M2C_FIELD(p, s32 *, 0xF8) = x;
-        M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
+        M2C_FIELD(p, u32 *, 0xA4) = a4;
+        M2C_FIELD(p, u32 *, 0xB0) = b0;
         if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D2, 0) != 0) {
             fn_801B4074((s32) M2C_FIELD(arg0, void **, 0x4C), 0x16, 0x14, 1);
         }
@@ -22918,6 +22922,8 @@ M2C_UNK fn_8012C6E0(void *arg0, s32 arg1) {
     u32 i;
     void *other;
     s32 v;
+    f32 range;
+    f32 dist;
 
     switch (arg1) {
     case 0x3D:
@@ -22938,10 +22944,11 @@ M2C_UNK fn_8012C6E0(void *arg0, s32 arg1) {
                 fn_801C8D28(arg0);
                 fn_801C8D28(other);
                 fn_801C8D28(arg0);
-                if (M2C_FIELD(arg0, f32 *, 0x264) <
-                    fn_8039DF9C(M2C_FIELD(arg0, f32 *, 0x268) - M2C_FIELD(other, f32 *, 0x268),
-                                M2C_FIELD(arg0, f32 *, 0x270) - M2C_FIELD(other, f32 *, 0x270)) -
-                        M2C_FIELD(other, f32 *, 0x264)) continue;
+                dist = fn_8039DF9C(M2C_FIELD(arg0, f32 *, 0x268) - M2C_FIELD(other, f32 *, 0x268),
+                                   M2C_FIELD(arg0, f32 *, 0x270) - M2C_FIELD(other, f32 *, 0x270)) -
+                       M2C_FIELD(other, f32 *, 0x264);
+                range = M2C_FIELD(arg0, f32 *, 0x264);
+                if (dist > range) continue;
                 found = other;
                 if (IsTypeCategory(M2C_FIELD(other, s32 *, 0x94), 0)) break;
             }
