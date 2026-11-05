@@ -3541,12 +3541,14 @@ void *fn_80191708(void *arg0) {
 #pragma use_lmw_stmw on
 extern "C" void fn_8019183C(void *arg0) {
  ActorVt *p;
+ void *handle;
  if(M2C_FIELD(arg0,s32 *,0x60)==7) {
  while(!fn_80020690(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x230),(s32)fn_800BE474(M2C_FIELD(arg0,void **,0x68),3),0))
  fn_80354900((s64)5*((*(u32 *)0x800000F8/4)/1000));
  if(fn_800BE474(M2C_FIELD(arg0,void **,0x68),4) && M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x460)) {
- while(!fn_801BA994(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x460),(s32)fn_800BE474(M2C_FIELD(arg0,void **,0x68),4)))
+ while((handle=M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x460), !fn_801BA994(handle,(s32)fn_800BE474(M2C_FIELD(arg0,void **,0x68),4)))) {
  fn_80354900((s64)5*((*(u32 *)0x800000F8/4)/1000));
+ }
  }
  while(!fn_800B065C(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x224)))
  fn_80354900((s64)5*((*(u32 *)0x800000F8/4)/1000));
