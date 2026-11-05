@@ -1,6 +1,7 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 #pragma cplusplus on
+struct HashBucket { void *head, *used, *free; };
 class HashCache { public: u8 pad[16]; virtual void v0(); virtual s32 load(u32, u32, u32); };
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -865,30 +866,28 @@ void fn_803680E0(void *arg0, s32 *arg1) {
     fn_803677D4(arg1[0] - 4, arg1[1] - 4, -1, arg1[2], arg1[3], M2C_FIELD(arg0, s32 *, 0x20C));
 }
 
-void fn_80368424(void *object, s32 x, s32 arg2, s32 *rect) {
+void fn_80368424(void *arg0, s32 x, s32 arg2, s32 *rect) {
 void *fn_80372FA8(void);
 M2C_UNK fn_8039F0F0(void *, ...);
 extern u8 lbl_803D89E0[];
 extern u32 lbl_805709D0;
 s32 y=arg2;
-void *arg0=object;
-u8 *messages=lbl_803D89E0;
-void *info;
-s32 indent;
 s32 size=M2C_FIELD(arg0,s32 *,0x204);
+s32 indent;
+void *info;
 rect[0]=x;rect[1]=y;rect[2]=size*24;rect[3]=size*4;
 info=fn_80372FA8();
 indent=M2C_FIELD(arg0,s32 *,0x204)*4;
-fn_8039F0F0(messages+0xD9,(f32)x,(f32)y);
-indent=x+indent;
-y+=M2C_FIELD(arg0,s32 *,0x204);
-fn_8039F0F0(messages+0xE9,(f32)indent,(f32)y,lbl_805709D0);
+fn_8039F0F0(lbl_803D89E0+0xD9,(f32)x,(f32)y);
+indent=indent+x;
+y=y+M2C_FIELD(arg0,s32 *,0x204);
+fn_8039F0F0(lbl_803D89E0+0xE9,(f32)indent,(f32)y,lbl_805709D0);
 size=M2C_FIELD(arg0,s32 *,0x204);
-y+=size;
-fn_8039F0F0(messages+0xFB,(f32)indent,(f32)y,size,M2C_FIELD(info,u32 *,0),M2C_FIELD(info,u32 *,4));
+y=y+size;
+fn_8039F0F0(lbl_803D89E0+0xFB,(f32)indent,(f32)y,size,M2C_FIELD(info,u32 *,0),M2C_FIELD(info,u32 *,4));
 size=M2C_FIELD(arg0,s32 *,0x204);
-y+=size;
-fn_8039F0F0(messages+0x10D,(f32)indent,(f32)y,size,M2C_FIELD(info,u32 *,0x18),M2C_FIELD(info,u32 *,0x1C));
+y=y+size;
+fn_8039F0F0(lbl_803D89E0+0x10D,(f32)indent,(f32)y,size,M2C_FIELD(info,u32 *,0x18),M2C_FIELD(info,u32 *,0x1C));
 }
 
 #pragma dont_inline reset
@@ -10617,6 +10616,9 @@ void fn_8038239C(void *arg0) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80353A10(s32, void *, s32, void *, s32, s32, s32);
+#pragma push
+#pragma cplusplus on
+#pragma dont_inline on
 extern "C" void fn_803823E0(void *arg0, s32 arg1) {
 extern s32 lbl_80570AA8;
 extern s32 lbl_80570AAC;
@@ -10629,13 +10631,15 @@ M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 M2C_FIELD(arg0,u32*,0x68)|=4;
 if(lbl_80570AA8) {
 void *p=(void*)lbl_80570AAC;
-u64 prev=M2C_FIELD(p,u64*,0x58)++;
+u64 prev=M2C_FIELD(p,u64*,0x58);
+M2C_FIELD(p,u64*,0x58)=prev+1ULL;
 if(!M2C_FIELD(p,u64*,0x58)) M2C_FIELD(p,u64*,0x58)=16;
 M2C_FIELD(arg0,u64*,0xA8)=prev;
 } else {
 mgr=(void*)lbl_80570AAC;
 fn_80381FAC(&guard,(Stream*)mgr);
-id=M2C_FIELD(mgr,u64*,0x58)++;
+id=M2C_FIELD(mgr,u64*,0x58);
+M2C_FIELD(mgr,u64*,0x58)=id+1ULL;
 if(!M2C_FIELD(mgr,u64*,0x58)) M2C_FIELD(mgr,u64*,0x58)=16;
 fn_80382048(&guard,-1);
 M2C_FIELD(arg0,u64*,0xA8)=id;
@@ -10644,7 +10648,9 @@ M2C_FIELD(arg0,u32*,0x68)|=8;
 ((Stream*)((u8*)arg0+0x6C))->open(-1);
 M2C_FIELD(M2C_FIELD(arg0,void**,0x10),void (**)(void*,void*),0x14)(arg0,arg0);
 }
-#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus off
+#pragma dont_inline reset
 
 void fn_80382550(void *arg0) {
 
