@@ -8,6 +8,9 @@ s32 fn_803086D0(void *);
 void fn_8034BE40(void *, u32);
 s32 fn_802554A0(void *, s32);
 extern const char lbl_803CF5AC[];
+s32 fn_80251E60(s32);
+M2C_UNK fn_8024E658(s32, ...);
+M2C_UNK fn_8027E418(s32, M2C_UNK, s32);
 extern const f32 lbl_803CC6E0[4];
 static inline void CriAdvance41FF0(void *obj, void *out, s32 count) {
  s32 offset=M2C_FIELD(obj,s32*,0x10);
@@ -9349,21 +9352,9 @@ void fn_802494A4(s32 arg0) {
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
         if (arg0 == 0) {
-            volatile s32 *settings = base + 4;
-            M2C_FIELD(settings, s32 *, 0x14) = 0x10;
-            base[4] = 1;
-            M2C_FIELD(settings, s32 *, 0x4) = 8;
-            M2C_FIELD(settings, s32 *, 0xC) = 0xC;
-            M2C_FIELD(settings, s32 *, 0x10) = 0xE;
-            M2C_FIELD(settings, s32 *, 0x18) = 0x18;
+            CriSettingsDefaults802494A4((s32 *) (base + 4));
         } else {
-            volatile s32 *settings = base + 4;
-            M2C_FIELD(settings, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x10);
-            base[4] = M2C_FIELD(arg0, s32 *, 0);
-            M2C_FIELD(settings, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 4);
-            M2C_FIELD(settings, s32 *, 0xC) = M2C_FIELD(arg0, s32 *, 8);
-            M2C_FIELD(settings, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0xC);
-            M2C_FIELD(settings, s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x14);
+            CriSettingsCopy802494A4((s32 *) (base + 4), (s32 *) arg0);
         }
         fn_8024935C();
         base[0x9E0 / 4] = 1;
