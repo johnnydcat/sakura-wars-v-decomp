@@ -922,7 +922,6 @@ void fn_80306FB0(u32 intType) {
     void fn_80304D30(void);
     M2C_UNK DVDLowRequestError(void (*)(void));
     extern volatile u32 lbl_805704A0;
-    extern volatile u32 lbl_805704B8;
     extern u8 __ErrorInfo[];
     M2C_UNK level;
 
