@@ -50,6 +50,9 @@ typedef struct UnkA2FC0 { u8 pad[0x34]; struct { s32 a, b, c, d; } member; } Unk
 extern M2C_UNK lbl_8043B210[24];
 
 #pragma cplusplus on
+extern "C" void fn_800A3A90(void *);
+extern "C" void fn_800A3FE8(void *);
+extern "C" void *fn_8009D308(void *, s32);
 struct StateObj34 {
     u8 pad[0x34];
     void (StateObj34::*state)();
@@ -8680,6 +8683,27 @@ extern "C" void fn_800CC594(void *arg0) {
         M2C_FIELD(arg0, VMotion **, 0x54)->v06(i + 0x28);
     }
 }
+
+void fn_800CC62C(void *arg0) {
+ void fn_800CBD38(void *);
+ s32 found=0;
+ s32 i;
+ if(M2C_FIELD(arg0,u32 *,0x64)==1){
+ for(i=0;i<5;i++){
+ if(M2C_FIELD(arg0,s32 *,0x6c+i*4)!=0){found=1;break;}
+ }
+ if(found){
+ if(--M2C_FIELD(arg0,s32 *,0x3c)<=0){
+ do{
+ if(++M2C_FIELD(arg0,s32 *,0x68)>4) M2C_FIELD(arg0,s32 *,0x68)=0;
+ }while(M2C_FIELD(arg0,s32 *,0x6c+M2C_FIELD(arg0,s32 *,0x68)*4)==0);
+ fn_800CBD38(arg0);
+ M2C_FIELD(arg0,s32 *,0x3c)=0x122;
+ }
+ }
+ }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
