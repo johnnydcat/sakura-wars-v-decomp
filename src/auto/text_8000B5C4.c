@@ -12901,7 +12901,7 @@ void fn_8003AAA0(void *arg0, f32 *out, f32 *a, f32 *b) {
  fn_8039E040(&sine,&cosine,angle/2);
  scale=sine/fn_8039DF20(fn_803A10FC(cross,cross));
  out[0]=cross[0]*scale; out[1]=cross[1]*scale; out[2]=cross[2]*scale; out[3]=cosine;
- if(cosine<lbl_805711CC) {
+ if(out[3]<lbl_805711CC) {
  zero[3]=0; zero[0]=0; zero[1]=0; zero[2]=0;
  fn_8039FD14(out,zero);
  }
@@ -22281,6 +22281,33 @@ void fn_800607BC(void *arg0, void *arg1) {
         SetVec4_80046DF0((f32 *) arg0, v[0] - r, v[1] - r, v[2] - r, lbl_805716D0);
         SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x10), v[0] + r, v[1] + r, v[2] + r, lbl_805716D0);
     }
+}
+
+void fn_8006085C(void *arg0, void *arg1) {
+    M2C_UNK fn_803A11D0();
+    f32 fn_803A1194(void *);
+    void fn_803A12B0(void *, void *, f32);
+    extern const f32 lbl_805716D0, lbl_805716D4;
+    Vec4_80048EF0 sp78, sp68, sp58, sp48, sp38, sp28, sp18, sp8;
+    f32 r;
+
+    fn_803A11D0(&sp38, (char *) arg1 + 0x10, (char *) arg1 + 0x20);
+    sp48 = sp38;
+    fn_803A11D0(&sp28, &sp48, (char *) arg1 + 0x30);
+    sp58 = sp28;
+    fn_803A12B0(&sp18, &sp58, lbl_805716D4);
+    sp78 = sp18;
+    fn_803A11D0(&sp8, arg1, &sp78);
+    sp68 = sp8;
+    r = fn_803A1194(&sp78);
+    M2C_FIELD(arg0, f32 *, 8) = sp68.z - r;
+    M2C_FIELD(arg0, f32 *, 0) = sp68.x - r;
+    M2C_FIELD(arg0, f32 *, 4) = sp68.y - r;
+    M2C_FIELD(arg0, f32 *, 0xC) = lbl_805716D0;
+    M2C_FIELD(arg0, f32 *, 0x10) = sp68.x + r;
+    M2C_FIELD(arg0, f32 *, 0x14) = sp68.y + r;
+    M2C_FIELD(arg0, f32 *, 0x18) = sp68.z + r;
+    M2C_FIELD(arg0, f32 *, 0x1C) = lbl_805716D0;
 }
 
 void fn_800609A0(void *arg0, void *arg1) {
