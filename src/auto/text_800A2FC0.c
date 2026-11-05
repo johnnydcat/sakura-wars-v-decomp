@@ -1,5 +1,10 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+static inline s32 ValidateLanguage(void *obj,s32 n,const char *text) {
+M2C_UNK fn_800179FC(s32,void*,...);
+if(n<0 || n>8) { fn_800179FC((s32)obj,(void*)(text+0x1b),text+0x33,n); return 0; }
+return n;
+}
 #pragma cplusplus on
 static inline bool TaskIsReady(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
 #pragma cplusplus reset
@@ -4147,6 +4152,7 @@ s32 *table;
 u32 end;
 s32 *p;
 u32 offset,b,a,size;
+u32 low,high;
 s32 index=0;
 void *obj;
 s32 count;
@@ -4164,7 +4170,9 @@ table=p+4;
 fn_8037EDD0(M2C_FIELD(arg0,s32*,0x3C),(s32)table,M2C_FIELD(arg0,s32*,0x34)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32*,0x40),(s32)table+M2C_FIELD(arg0,s32*,0x34)*4,M2C_FIELD(arg0,s32*,0x34)*4);
 a=p[1]; b=p[2];
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
+low=(a>>24)|((a>>8)&0xff00);
+high=(a<<24)|((a<<8)&0xff0000);
+size=low|high;
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=(offset&0xffff00ff)|((b>>8)&0xff00);
@@ -4194,9 +4202,8 @@ s32 *fn_800BE5A4(s32 *);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 s32 count, ptr, size, offset;
 s32 data;
-u32 b,hi,lo,off,end,a;
+u32 b,hi,lo,end,a;
 s32 *p;
-u32 start;
 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x54)=count;
 if(count==0) return 1;
@@ -4218,12 +4225,11 @@ size=M2C_FIELD(arg0,s32 *,0x54)*4;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x64),data+size,size);
 a=arg1[1]; b=arg1[2];
 hi=(a>>24)|((a>>8)&0xff00); lo=(a<<24)|((a<<8)&0xff0000);
-off=b<<24;
-off=((b<<8)&0xff0000)|(off&0xff00ffff);
-off=(off&0xffff00ff)|((b>>8)&0xff00);
-off=(off&0xffffff00)|(b>>24);
-start=(u32)arg1+off;
-p=(s32*)start;
+count=b<<24;
+count=((b<<8)&0xff0000)|(count&0xff00ffff);
+count=(count&0xffff00ff)|((b>>8)&0xff00);
+count=(count&0xffffff00)|(b>>24);
+p=(s32*)((u8*)arg1+count);
 size=hi|lo;
 end=size+(u32)p;
 offset=0;
@@ -7049,7 +7055,6 @@ M2C_UNK fn_800B9AD4(void *arg0, s32 arg1, s32 arg2) {
     s32 i;
     s32 k;
     s32 n;
-    s8 *e;
     u8 c;
     s32 src;
 
@@ -7086,10 +7091,14 @@ M2C_UNK fn_800B9AD4(void *arg0, s32 arg1, s32 arg2) {
             src + k * (M2C_FIELD(arg0, s32 *, 0x1C) + 1) * 2;
         fn_800BB828(arg0, (void *) ((u8 *) M2C_FIELD(arg0, s32 *, 0x18) + j), src);
         k++;
-        e = (s8 *) *(s32 *) ((u8 *) M2C_FIELD(arg0, s32 *, 0x18) + j);
-        e[M2C_FIELD(arg0, s32 *, 0x1C) * 2] = 0x0A;
-        e = (s8 *) *(s32 *) ((u8 *) M2C_FIELD(arg0, s32 *, 0x18) + j);
-        e[M2C_FIELD(arg0, s32 *, 0x1C) * 2 + 1] = -1;
+        {
+            s8 *ent = (s8 *) *(s32 *) ((u8 *) M2C_FIELD(arg0, s32 *, 0x18) + j);
+            ent[M2C_FIELD(arg0, s32 *, 0x1C) * 2] = 0x0A;
+        }
+        {
+            s8 *ent = (s8 *) *(s32 *) ((u8 *) M2C_FIELD(arg0, s32 *, 0x18) + j);
+            ent[M2C_FIELD(arg0, s32 *, 0x1C) * 2 + 1] = -1;
+        }
         j += 0x18;
     }
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
@@ -17215,9 +17224,50 @@ break;
 }
 }
 
+#pragma global_optimizer off
 void fn_800E5C68(s32 arg0) {
-}
+    struct Str { u8 pad[8]; s32 ref; };
+    struct Entry { s32 unk0; s16 (*tbl)[3][3][7]; s32 count; };
+    void fn_8000ECA8(const void *, ...);
+    s32 fn_800785A0(s32);
+    void fn_8037D0E8(void *, s32);
+    M2C_UNK fn_803AC8AC(void *, ...);
+    extern const struct Entry lbl_803BB5B8[];
+    extern const u8 lbl_803BB628[];
+    extern char *lbl_803F7308[];
+    extern void *lbl_8056FC10;
+    const struct Entry *e;
+    s16 (*tbl)[3][3][7];
+    struct Str *str;
+    s32 n;
+    s32 i;
+    s32 j;
+    s32 k;
 
+    e = &lbl_803BB5B8[arg0];
+    n = (e->count + 8) / 9;
+    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
+    tbl = e->tbl;
+    for (i = 0; i < n; i++) {
+        fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
+        for (j = 0; j < 3; j++) {
+            str = NULL;
+            for (k = 0; k < 3; k++) {
+                if (fn_800785A0(tbl[i][j][k][0]) != 0) {
+                    fn_803AC8AC(&str, lbl_803BB628 + 0x42, tbl[i][j][k][0]);
+                } else {
+                    fn_803AC8AC(&str, lbl_803BB628 + 0x49);
+                }
+            }
+            fn_8000ECA8(lbl_803BB628 + 0x51, str != NULL ? (void *)((u8 *)str + 0xC) : lbl_8056FC10);
+            if (str != NULL && --str->ref == 0) {
+                fn_8037D0E8(str, 0);
+            }
+        }
+    }
+    fn_8000ECA8(lbl_803BB628 + 0x54);
+}
+#pragma global_optimizer reset
 void *fn_800E5DE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_800EF33C();
     s32 fn_8000D7B8(s32);
