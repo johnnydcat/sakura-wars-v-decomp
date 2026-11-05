@@ -39,6 +39,10 @@ struct VOpen {
     virtual s32 open(s32 *, s32, s32, s32);
 };
 extern "C" M2C_UNK fn_80298BF0(s32);
+struct VLookup {
+    virtual s32 get();
+    virtual s32 get1(u32);
+};
 struct VFileSys {
     virtual void s0();
     virtual void s1();
