@@ -1166,9 +1166,9 @@ void fn_8014E9F8(s32 arg0) {
 }
 #pragma dont_inline off
 
-void fn_8014EA00(s32 arg0) {
-    M2C_UNK fn_8014C4BC();
-    fn_8014C4BC(arg0 - 0x34);
+void fn_8014EA00(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8014C4BC(s32, s32);
+    fn_8014C4BC(arg0 - 0x34, arg1);
 }
 
 void *fn_8014EA08(void *arg0) {
