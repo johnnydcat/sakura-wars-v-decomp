@@ -996,6 +996,55 @@ else { memcpy((u8*)p+0xE2,s2,8); M2C_FIELD(arg0,u32*,4)|=0x80000; OSRestoreInter
 OSRestoreInterrupts(lvl);
 }
 
+#pragma cplusplus on
+extern "C" void fn_802968E0(void *arg0,s32 arg1,f32 farg0) {
+ u16 zero[10],data[10],values[5];
+ s32 inner;
+ u16 a,b,c,d,e;
+ InterruptLock lock;
+ void *obj;
+ VoiceFilter *filter;
+ s32 valid,isTwo;
+ lock.enabled=OSDisableInterrupts();
+ obj=M2C_FIELD(arg0,void**,0);
+ if(!obj) {OSRestoreInterrupts(lock.enabled);return;}
+ fn_802939F0();
+ filter=lbl_8048BBA0[(u8)arg1];
+ valid=1;
+ if(!arg1)valid=0;
+ if(!filter)valid=0;
+ if(!valid) {
+ zero[0]=0;zero[1]=0;zero[2]=0;zero[3]=0;zero[4]=0;
+ inner=OSDisableInterrupts();obj=M2C_FIELD(arg0,void**,0);
+ if(!obj) OSRestoreInterrupts(inner);
+ else {memcpy((u8*)obj+0xEA,zero,20);M2C_FIELD(arg0,u32*,4)|=0x200000;OSRestoreInterrupts(inner);}
+ } else {
+ filter->calculate(arg1,values,farg0);
+ obj=M2C_FIELD(arg0,void**,0);isTwo=0;
+ if(obj && M2C_FIELD(obj,u16*,0xEA)==2)isTwo=1;
+ if(isTwo) {
+ e=values[4];d=values[3];c=values[2];b=values[1];a=values[0];
+ inner=OSDisableInterrupts();obj=M2C_FIELD(arg0,void**,0);
+ if(!obj)OSRestoreInterrupts(inner);
+ else {
+ M2C_FIELD(obj,u16*,0xF4)=a;
+ M2C_FIELD(M2C_FIELD(arg0,void**,0),u16*,0xF6)=b;
+ M2C_FIELD(M2C_FIELD(arg0,void**,0),u16*,0xF8)=c;
+ M2C_FIELD(M2C_FIELD(arg0,void**,0),u16*,0xFA)=d;
+ M2C_FIELD(M2C_FIELD(arg0,void**,0),u16*,0xFC)=e;
+ M2C_FIELD(arg0,u32*,4)|=0x400000;OSRestoreInterrupts(inner);
+ }
+ } else {
+ data[0]=2;data[1]=0;data[2]=0;data[3]=0;data[4]=0;
+ data[5]=values[0];data[6]=values[1];data[7]=values[2];data[8]=values[3];data[9]=values[4];
+ inner=OSDisableInterrupts();obj=M2C_FIELD(arg0,void**,0);
+ if(!obj)OSRestoreInterrupts(inner);
+ else {memcpy((u8*)obj+0xEA,data,20);M2C_FIELD(arg0,u32*,4)|=0x200000;OSRestoreInterrupts(inner);}
+ }
+ }
+ OSRestoreInterrupts(lock.enabled);
+#pragma cplusplus reset
+}
 void fn_80296B10(void *arg0,s32 arg1) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 void fn_802AFAE0(s32,u16*,u16*,u16*,u16*,u16*);
@@ -1599,14 +1648,14 @@ break;
 return result;
 }
 
-s32 fn_80298510(void *arg0, void *arg1, s32 *arg2, s32 arg3, void **arg4) {
-    typedef struct { u32 a; u8 b; s32 c; s32 d; s32 e; s32 rest[0x1B]; } Info80;
-    s32 fn_802AFB70(u8, s32, void *);
-    M2C_UNK fn_802AFBA0(void *, s32);
-    s32 fn_802AFC20(void *, u32);
-    M2C_UNK fn_802AFCB0(void *, s32);
-    M2C_UNK fn_802AFCD0(void *, s32);
-    s32 fn_802AFCE0(void *, void *, s32);
+extern "C" M2C_UNK fn_802AFBA0(void *, s32);
+extern "C" s32 fn_802AFC20(void *, u32);
+extern "C" M2C_UNK fn_802AFCB0(void *, s32);
+extern "C" M2C_UNK fn_802AFCD0(void *, s32);
+extern "C" s32 fn_802AFCE0(void *, void *, s32);
+extern "C" s32 fn_80298510(void *arg0, void *arg1, s32 *arg2, s32 arg3, void **arg4) {
+    typedef struct { u32 a; u8 b; s32 c; s32 d; s32 e; s32 f; s32 rest[0x1A]; } Info80;
+    struct InfoSrc { virtual Info80 *get() = 0; };
     u8 sp10[4];
     u8 spC[4];
     u8 sp8[4];
@@ -1615,6 +1664,7 @@ s32 fn_80298510(void *arg0, void *arg1, s32 *arg2, s32 arg3, void **arg4) {
     s32 r;
     Info80 *src;
     u8 *e;
+    s32 kind;
 
     if (arg4 != NULL) {
         *arg4 = NULL;
@@ -1622,8 +1672,8 @@ s32 fn_80298510(void *arg0, void *arg1, s32 *arg2, s32 arg3, void **arg4) {
     if (M2C_FIELD(arg0, s32 *, 0) == 0) {
         return 0;
     }
-    switch (arg2[0]) {
-    case 0:
+    kind = arg2[0];
+    if (kind == 0) {
         tbl = M2C_FIELD(arg0, void **, 8);
         idx = arg2[1];
         if (tbl == NULL) {
@@ -1645,7 +1695,7 @@ s32 fn_80298510(void *arg0, void *arg1, s32 *arg2, s32 arg3, void **arg4) {
         }
         fn_802AFCD0(sp8, r);
         return fn_802AFCE0(sp8, arg1, arg3);
-    case 1:
+    } else if (kind == 1) {
         if (arg2[1] == 0) {
             return 0;
         }
@@ -1654,11 +1704,11 @@ s32 fn_80298510(void *arg0, void *arg1, s32 *arg2, s32 arg3, void **arg4) {
         }
         *(Info80 *)arg1 = *(Info80 *)arg2[1];
         return 1;
-    case 2:
+    } else if (kind == 2) {
         if (arg2[1] == 0) {
             return 0;
         }
-        src = (*(Info80 *(**)(void *))(*(u8 **)arg2[1] + 8))((void *)arg2[1]);
+        src = ((InfoSrc *)arg2[1])->get();
         if (src == NULL) {
             return 0;
         }
