@@ -651,10 +651,23 @@ void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
 
 #pragma inline_depth(3)
 #pragma cplusplus on
-extern "C" void fn_803263C0(void *arg0,s32 arg1) {
- SetTree80326(arg0,arg1);
- for(void *it=M2C_FIELD(arg0,void**,0x14);it!=(u8*)arg0+0x14;it=*(void**)it) {
- fn_803263C0((u8*)it-4,arg1);
+extern "C" void fn_803263C0(void *arg0,s32 value) {
+ Type80326 *wanted=lbl_804E73D0;
+ u8 *obj=(u8*)arg0;
+ 
+ u8 *end1,*end2,*end3;
+ SetTree80326(obj,value,wanted);
+ end1=obj+0x14;
+ for(ListIter8032 a(M2C_FIELD(obj,void**,0x14));a!=ListIter8032(end1);a++) {
+ obj=(u8*)a.node-4;
+ SetTree80326(obj,value);
+ end2=obj+0x14;
+ for(ListIter8032 b(M2C_FIELD(obj,void**,0x14));b!=ListIter8032(end2);b++) {
+ obj=(u8*)b.node-4;
+ SetTree80326(obj,value);
+ end3=obj+0x14;
+ for(ListIter8032 c(M2C_FIELD(obj,void**,0x14));c!=ListIter8032(end3);c++) fn_803263C0((u8*)c.node-4,value);
+ }
  }
 }
 #pragma cplusplus reset
@@ -893,12 +906,19 @@ extern "C" void *fn_8032B880(void *,void *,void *);
 extern "C" void *fn_8032CCD0(void *,void *,void *);
 extern "C" void *fn_80324FA0(void *,void *,void *);
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2) {
-if(tag==0x70616E31) {  void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0;}
-if(tag==0x70696331) { Resource80326 copy=*arg2; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&copy);return p;}return 0;}
-if(tag==0x74787431) { Resource80326 copy=*arg2; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&copy);return p;}return 0;}
-if(tag==0x776E6431) { Resource80326 copy=*arg2; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&copy);return p;}return 0;}
-if(tag==0x626E6431) { Resource80326 copy=*arg2; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&copy);return p;}return 0;}
-return 0;
+
+if(tag==0x70616E31)goto case0;
+if(tag==0x70696331)goto case1;
+if(tag==0x74787431)goto case2;
+if(tag==0x776E6431)goto case3;
+if(tag==0x626E6431)goto case4;
+goto none;
+case0: {  void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0;}
+case1: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.a=a;copy.b=b;copy.c=c;copy.d=d; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&copy);return p;}return 0;}
+case2: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.a=a;copy.b=b;copy.c=c;copy.d=d; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&copy);return p;}return 0;}
+case3: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.a=a;copy.b=b;copy.c=c;copy.d=d; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&copy);return p;}return 0;}
+case4: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.a=a;copy.b=b;copy.c=c;copy.d=d; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&copy);return p;}return 0;}
+none: return 0;
 #pragma cplusplus reset
 }
 
@@ -932,6 +952,62 @@ out[3]=b*ny+(x+a*nx);out[7]=e*ny+(in->y+oy+d*nx);
 out[8]=z;out[9]=z;out[10]=lbl_803D8448[7];out[11]=z;
 }
 }
+
+extern "C" void fn_80315BA0(s32,f32 *,s8);
+extern "C" void fn_80327180(s32 arg0, const f32 *in) {
+ const f32 *constants=lbl_803D8448;
+ f32 out[6];
+ f32 v0,v1,v2,v3,v4,v5;
+ f32 a0,a1,a2,a3,a4,a5;
+ s8 scale=0;
+ v0=in[0];
+v1=in[1];
+v2=in[2];
+v3=in[3];
+v4=in[4];
+v5=in[5];
+ a0=__fabsf(v0);
+a1=__fabsf(v1);
+a2=__fabsf(v2);
+a3=__fabsf(v3);
+a4=__fabsf(v4);
+a5=__fabsf(v5);
+ if(a0>=constants[7] || a1>=constants[7] || a2>=constants[7] || a3>=constants[7] || a4>=constants[7] || a5>=constants[7]) {
+ do {if(scale>=46) break;v0*=constants[4];
+v1*=constants[4];
+v2*=constants[4];
+v3*=constants[4];
+v4*=constants[4];
+v5*=constants[4];
+a0*=constants[4];
+a1*=constants[4];
+a2*=constants[4];
+a3*=constants[4];
+a4*=constants[4];
+a5*=constants[4];scale++;} while(a0>=constants[7] || a1>=constants[7] || a2>=constants[7] || a3>=constants[7] || a4>=constants[7] || a5>=constants[7]);
+ } else if(a0<constants[4] && a1<constants[4] && a2<constants[4] && a3<constants[4] && a4<constants[4] && a5<constants[4]) {
+ do {v0*=constants[8];
+v1*=constants[8];
+v2*=constants[8];
+v3*=constants[8];
+v4*=constants[8];
+v5*=constants[8];
+a0*=constants[8];
+a1*=constants[8];
+a2*=constants[8];
+a3*=constants[8];
+a4*=constants[8];
+a5*=constants[8];scale--;} while((a0<constants[4] && a1<constants[4] && a2<constants[4] && a3<constants[4] && a4<constants[4] && a5<constants[4]) && scale>-17);
+ }
+ out[0]=v0;
+out[1]=v1;
+out[2]=v2;
+out[3]=v3;
+out[4]=v4;
+out[5]=v5;
+ fn_80315BA0(arg0,out,scale);
+}
+
 #pragma fp_contract reset
 #pragma cplusplus reset
 
@@ -1055,13 +1131,15 @@ void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
     u8 *p;
     s32 c;
     u8 b;
+    u32 off;
 
     if (arg1 - 0x10 > 0xF) {
         if (arg1 - 4 > 0xB) {
             if (arg1 <= 3) {
                 if (((M2C_FIELD(arg0, u32 *, 0x50) >> 7) & 1) >= 1) {
                     v = M2C_FIELD(arg0, u32 *, 0x4C);
-                    p = (u8 *)((((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14) + (u32)(M2C_FIELD(arg0, u8 **, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
+                    off = ((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0);
+                    p = (u8 *)((((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14) + (M2C_FIELD(arg0, s32 *, 0x58) + off));
                     c = arg2 < 0 ? 0 : arg2;
                     b = (s16)c > 0xFF ? 0xFF : c;
                     switch (arg1 & 3) {
