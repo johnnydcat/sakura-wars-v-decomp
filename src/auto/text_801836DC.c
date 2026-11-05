@@ -2747,6 +2747,7 @@ void fn_8018CC3C(void *arg0) {
     fn_801BE2D0(arg0);
 }
 
+#pragma global_optimizer off
 void fn_8018CD3C(void *arg0) {
 
 void fn_801A2FA0(void *,s32);
@@ -2755,7 +2756,7 @@ void fn_801AF97C(void *, s32);
 extern void *lbl_8056FF88, *lbl_8056FFBC;
 extern s32 lbl_8056FF68;
 extern f32 lbl_805733A8;
-void *p; s32 *q;
+void *p; void *mgr; s32 *q;
 if (M2C_FIELD(arg0,s32*,0x78)==0) {
 p=M2C_FIELD(arg0,void**,0x4C);
 Actor_v45(p,M2C_FIELD(arg0,s32*,0x60)+10);
@@ -2772,9 +2773,12 @@ Actor_v18(p,14);
 if(M2C_FIELD(lbl_8056FF68,s32*,0x284)) fn_801A5B18(fn_8019F2E8((u8*)lbl_8056FFBC+0x64,M2C_FIELD(lbl_8056FF68,s32*,0x284),0),2,0,0,1,lbl_805733A8);
 }
 q=M2C_FIELD(arg0,s32**,0x80);
-if(q && (lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0)) fn_801A2FA0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,*q);
+if(q) {
+mgr=lbl_8056FF88;
+if((mgr?M2C_FIELD(lbl_8056FF88,void**,0xA8):0)) fn_801A2FA0(mgr?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,*q);
 }
-
+}
+#pragma global_optimizer reset
 void fn_8018D50C(void *arg0) {
     M2C_UNK fn_801BE340();
     extern void *lbl_8056FFC8;
@@ -8308,10 +8312,12 @@ void fn_8036B730(void *);
 M2C_UNK fn_8036B878(s32,void *);
 M2C_UNK fn_8039E28C(s32);
 extern s32 lbl_8056F518,lbl_8056FF78,lbl_805709A0;
-void *head,*tail,*p;
+s32 special;
+void *head,*tail;
 u32 i;
 void *node;
-s32 special;
+s32 ctx;
+void *p;
 fn_8039E28C(fn_80362980(lbl_805709A0));
 special=0;head=0;tail=0;
 for(i=0;i<M2C_FIELD(arg0,u32 *,0x4d0);i++) {
@@ -8334,7 +8340,7 @@ fn_8036B878(M2C_FIELD(arg0,s32 *,0x1a8),head);
 fn_8019B20C();
 }
 if(special) {
-s32 ctx=lbl_805709A0;
+ctx=lbl_805709A0;
 fn_80362BB0(ctx);
 fn_8035E06C(M2C_FIELD(ctx,s32 *,0x120),-1,0x800000);
 for(i=0;i<M2C_FIELD(arg0,u32 *,0x4d0);i++) {
@@ -14584,9 +14590,10 @@ id=(s16)id;
 if(M2C_FIELD(obj,s16*,0x82)<0) M2C_FIELD(obj,s16*,0x82)=id;
 x=arg1[0];y=arg1[1];z=arg1[2];w=arg1[3];
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
+pos[0]=x;pos[1]=y;pos[2]=z;pos[3]=w;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 radius=M2C_FIELD(arg0,f32*,0x264);
-pos[0]=x;pos[1]=y;pos[2]=z;pos[3]=w;
+
 pos[4]=radius;
 *(Vec4Copy*)obj=*(Vec4Copy*)pos;
 M2C_FIELD(obj,f32*,0x10)=pos[4];
