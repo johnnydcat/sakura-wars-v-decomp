@@ -202,6 +202,7 @@ extern "C" { static inline void CallVTask03(void *p) { ((VTask *) p)->v03(); } }
 #pragma cplusplus reset
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
+typedef struct { u8 pad[0x30]; Vec4_80048EF0 unk30; Vec4_80048EF0 unk40; } Obj800293D0;
 
 f32 fn_803787CC(void *, void *, void *, Vec4_80048EF0);
 M2C_UNK fn_803A1240(void *, void *, void *);
@@ -8474,6 +8475,43 @@ f32 fn_8002B0F4(f32 farg0, f32 farg1) {
     f32 d = farg1 - farg0;
 
     return farg0 + fn_8039E128(d);
+}
+
+void fn_8002B340(void *arg0, void *arg1) {
+    M2C_UNK fn_8036B194();
+    M2C_UNK fn_8039E528(f32 *, void *);
+    M2C_UNK fn_8039EBA4();
+    extern f32 lbl_805710A8;
+    extern f32 lbl_805710AC;
+    f32 v[16];
+    f32 mtx[12];
+    void *p;
+    s32 obj;
+
+    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
+        fn_8039EBA4(mtx);
+        p = M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x10);
+        v[14] = lbl_805710A8;
+        obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s32 *, 0x40);
+        v[1] = lbl_805710A8;
+        v[4] = lbl_805710A8;
+        v[11] = lbl_805710AC;
+        switch ((s16) M2C_FIELD(p, s32 *, 0x18)) {
+        case 1:
+            if (obj != 0) {
+                fn_8036B194(obj, mtx, M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(p, s32 *, 0x20));
+                fn_8039E528((f32 *) ((u8 *) arg0 + 0x94), mtx);
+            }
+            break;
+        case 2:
+            if (obj != 0) {
+                fn_8036B194(obj, mtx, arg1, M2C_FIELD(p, s32 *, 0x20));
+                fn_8039E528((f32 *) ((u8 *) arg0 + 0x94), mtx);
+            }
+            break;
+        }
+        fn_8039E528((f32 *) ((u8 *) arg0 + 0x94), arg1);
+    }
 }
 
 #pragma dont_inline on
