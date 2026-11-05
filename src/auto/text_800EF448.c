@@ -2511,6 +2511,28 @@ s32 fn_800F4C0C(void *arg0) {
     }
     return -1;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800F4D88(void) {
+
+s32 fn_801B4334(s32,s32);
+extern s32 lbl_8056FFBC;
+extern void *lbl_8056FF68;
+s32 n;
+s32 found;
+UnkSelectionOwner *obj;
+found=(s32)FindObject(0x1388);
+if(found) {
+n=M2C_FIELD(lbl_8056FF68,s32*,0x240);
+obj=(UnkSelectionOwner*)fn_801B4334(found,0x2AF8);
+if(obj && n>0) {
+if(n<=3) {obj->selection.v06(5);obj->selection.v06(6);obj->selection.v06(7);}
+else if(n<=6) {obj->selection.v06(1);obj->selection.v06(2);obj->selection.v06(3);}
+}
+}
+#pragma cplusplus reset
+}
+
 #pragma pop
 
 s32 fn_800F4E98(void *arg0) {
