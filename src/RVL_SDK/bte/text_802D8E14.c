@@ -872,3 +872,4 @@ void fn_80302CB4(u32 arg0, void *arg1) {
         }
     }
 }
+extern u8 lbl_8041FEB8[];
