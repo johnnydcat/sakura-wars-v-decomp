@@ -1983,9 +1983,8 @@ void fn_8033F570(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 x=out->x;y=out->y;len=x*x+y*y;
  if(len>lbl_805754B4) {
  len=(f32)fn_802247DC(len);
- x=out->x;y=out->y;
- out->x=x/len;
- out->y=y/len;
+ out->x/=len;
+ out->y/=len;
  }
 }
 
@@ -8611,6 +8610,75 @@ void fn_803587A0(void) {
     fn_803545C0(Control_804EF140);
 }
 
+#pragma global_optimizer off
+void fn_803587B0(void (*arg0)(s32)){
+extern M2C_UNK Control_804EF140[100];
+extern u8 BgJobStatus_80570808,lbl_8057081D;
+extern const char ConfFileName_803D86F0[];
+void fn_803589D0(s32,void*);
+s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
+M2C_UNK memcpy(void*,void*,s32);
+M2C_UNK fn_803545C0(M2C_UNK*);
+u8 *base=(u8*)Control_804EF140;
+u8 *ctrl=(u8*)Control_804EF140;
+u8 *end;
+void (*callback)(s32);
+s32 level;
+u8 status;
+s32 dirty;
+level=OSDisableInterrupts();
+status=BgJobStatus_80570808;
+if(status==0){
+BgJobStatus_80570808=1;
+if((u32)arg0==0)arg0=(void (*)(s32))fn_803587A0;
+M2C_FIELD(ctrl,void (**)(s32),0x184)=arg0;
+M2C_FIELD(ctrl,s32*,0x188)=0;
+M2C_FIELD(ctrl,u8*,0x159)=0;
+M2C_FIELD(ctrl,s32*,0x18C)=0x4000;
+if(lbl_8057081D)dirty=1;else dirty=0;
+if(!dirty){
+OSRestoreInterrupts(level);
+end=(u8*)Control_804EF140;
+if(M2C_FIELD(end,s32*,0x188))lbl_8057081D=1;
+callback=M2C_FIELD(end,void (**)(s32),0x184);
+if(callback){
+M2C_FIELD(end,void (**)(s32),0x184)=0;
+callback(M2C_FIELD(end,s32*,0x188));
+if(M2C_FIELD(end,u32*,0))fn_803545C0((M2C_UNK*)end);
+}
+BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
+return;
+}
+lbl_8057081D=0;
+memcpy(base+0x41A0,base+0x1A0,0x4000);
+OSRestoreInterrupts(level);
+M2C_FIELD(ctrl,u8*,0x158)=0;
+if(fn_80348D20((s32)ConfFileName_803D86F0,(s32)(ctrl+0x150),(s32)fn_803589D0,ctrl+0x94)!=0){
+end=(u8*)Control_804EF140;
+M2C_FIELD(end,s32*,0x188)=2;
+if(M2C_FIELD(end,u8*,0x159)){
+M2C_FIELD(end,u8*,0x158)=9;
+if(fn_80348000(end+8,(s32)fn_803589D0,end+0x94)==0)return;
+}
+end=(u8*)Control_804EF140;
+if(M2C_FIELD(end,s32*,0x188))lbl_8057081D=1;
+callback=M2C_FIELD(end,void (**)(s32),0x184);
+if(callback){
+M2C_FIELD(end,void (**)(s32),0x184)=0;
+callback(M2C_FIELD(end,s32*,0x188));
+if(M2C_FIELD(end,u32*,0))fn_803545C0((M2C_UNK*)end);
+}
+BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
+}
+}else{
+if(arg0){
+if(status==1){}else status=2;
+arg0(status);
+}
+OSRestoreInterrupts(level);
+}
+}
+#pragma global_optimizer reset
 s8 fn_80358D10(void) {
     s32 fn_803584D0(s8 *, M2C_UNK);
     s8 sp8;
