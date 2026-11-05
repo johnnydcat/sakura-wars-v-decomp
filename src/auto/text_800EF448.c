@@ -10426,6 +10426,7 @@ extern "C" void fn_8010D6E4(s32 arg0) {
     s32 tbl[6] = { 0x44C, 0x4B0, 0x514, 0x578, 0x5DC, 0x640 };
     s32 count;
     UnkSelectionOwner *obj;
+    s32 idx;
 
     count = 0;
     if (fn_8010D838(arg0, 0x1B5F) != 0) {
@@ -10449,7 +10450,8 @@ extern "C" void fn_8010D6E4(s32 arg0) {
     obj = (UnkSelectionOwner *) fn_801B4334(arg0, 0x186A0);
     if (obj != NULL) {
         if (count != 0) {
-            obj->selection.v03(tbl[count - 1], 1);
+            idx = count - 1;
+            obj->selection.v03(tbl[idx], 1);
         } else {
             fn_801B3A84(arg0, 0x186A0);
         }
