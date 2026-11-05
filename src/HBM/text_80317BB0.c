@@ -731,6 +731,7 @@ void fn_80317BF0(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xC) = var_f0;
 }
 
+#pragma dont_inline reset
 void fn_80317C10(void *arg0) {
  extern const f32 lbl_803D8048[];
  f32 limit, value;
@@ -2797,21 +2798,21 @@ M2C_FIELD(arg0,u8*,0x97)=1;
 void fn_8031F2F0(void *arg0,s32 arg1) {
 extern void *lbl_80423A50[];
 extern const s32 lbl_803D8110[];
-void **names;
-u8 *channel;
+s32 *names;
+void *channel;
 s32 i;
 void *p;
-names=lbl_80423A50+arg1*4;
+names=(s32 *)lbl_80423A50+arg1*4;
 channel=(u8 *)arg0+arg1*24;
 for(i=0;i<4;i++,names++) {
 if(i<M2C_FIELD(channel,u8 *,0x1C0)) {
 #pragma cplusplus on
-p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13(*names,1);
+p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13((void *)*names,1);
 #pragma cplusplus reset
 M2C_FIELD(p,u8 *,0xCF)=(M2C_FIELD(p,u8 *,0xCF)&0xFE)|1;
 } else {
 #pragma cplusplus on
-p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13(*names,1);
+p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13((void *)*names,1);
 #pragma cplusplus reset
 M2C_FIELD(p,u8 *,0xCF)=M2C_FIELD(p,u8 *,0xCF)&0xFE;
 }
