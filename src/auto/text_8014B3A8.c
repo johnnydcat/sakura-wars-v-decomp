@@ -30,6 +30,13 @@ static inline u32 swap32(s32 tag) {
 
 #pragma function_align 4
 
+static inline void *getScene88(void *scene) {
+    if (scene != NULL) {
+        return M2C_FIELD(scene, void **, 0x88);
+    }
+    return NULL;
+}
+
 static inline BOOL isMgrBusy(void *mgr) {
     BOOL busy = 0;
 
