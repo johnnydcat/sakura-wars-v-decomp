@@ -19126,8 +19126,8 @@ extern "C" void fn_8006977C(void *arg0) {
     void *target;
     u32 count;
     u32 i;
-    u64 val1;
     u64 val2;
+    u64 val1;
     f32 a;
 
     count = fn_8000FC10();
