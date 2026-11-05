@@ -1483,7 +1483,7 @@ void fn_8029CF10(void *arg0) {
 }
 
 void fn_8029CF40(void *arg0) {
-    extern f32 lbl_80575098;
+    extern const f32 lbl_80575098;
     M2C_FIELD(arg0, f32 *, 0x14) = (f32) lbl_80575098;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
@@ -1518,7 +1518,7 @@ block_4:
 #pragma optimization_level 4
 #pragma scheduling 750
 f32 fn_8029D000(void *arg0) {
- extern f32 lbl_80575098;
+ extern const f32 lbl_80575098;
  extern const f32 lbl_805750B0, lbl_805750B4, lbl_805750B8;
  extern const u8 lbl_803D5610[];
  s32 phase;
