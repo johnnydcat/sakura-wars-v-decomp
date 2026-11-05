@@ -702,7 +702,7 @@ void fn_803B0D68(void *arg0) {
 }
 
 void fn_803B0D7C(void *arg0) {
-    void fn_803B1B38(void *);
+    void fn_803B1B38();
 
     fn_803B1B38((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x160) - 0x18);
 }
@@ -1599,6 +1599,8 @@ extern "C" void *memset(void *,int,u32);
 extern "C" void fn_8037413C(s32,void *,s32);
 #pragma push
 #pragma optimization_level 2
+#pragma opt_common_subs off
+#pragma opt_propagation off
 #pragma cplusplus on
 extern "C" void fn_803B2ED4(void *arg0) {
  s32 info[18];
