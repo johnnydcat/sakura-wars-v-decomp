@@ -7518,12 +7518,13 @@ M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2) {
     count=0; last=0;
     if((u32)arg0 & 31) { memcpy(buffer,arg0,216); arg0=buffer; }
     result=fn_8030CF50(M2C_FIELD(arg0,u32*,4),M2C_FIELD(arg0,u32*,8),0,&count);
+    if(result>0) goto checked;
     switch(result) {
-    case -1: break;
     case 0:
         if(count) { result=fn_8030CF50(M2C_FIELD(arg0,u32*,4),M2C_FIELD(arg0,u32*,8),usage,&count); switch(result) {case 0: break;} }
         break;
     }
+checked:
     if(result==0) {
         for(i=0;i<8;i++) {
             u32 type=M2C_FIELD((u8*)arg0+i*8,u32*,0x98);
