@@ -4158,13 +4158,14 @@ M2C_UNK fn_80014C50(void *arg0) {
 s32 fn_80014E60(void *ptr) {
 Unk80014E60 *arg0 = ptr;
 Unk80014E60Entry *p;
-f32 next;
 f32 sum = lbl_80570E88;
 for (p=arg0->unk1D8; p<arg0->unk1DC; p++) {
 sum += p->unk0;
 if(sum > arg0->unk1E0) break;
 }
 if(p <= arg0->unk1DC) {
+f32 next;
+f32 end = arg0->unk1E4;
 arg0->unk1E8 |= p->unk8;
 next = arg0->unk1E0 + lbl_80570E98;
 arg0->unk1F0[0]=p->unk10[0];
@@ -4176,7 +4177,7 @@ arg0->unk1F0[5]=p->unk10[5];
 arg0->unk1F0[6]=p->unk10[6];
 arg0->unk1F0[7]=p->unk10[7];
 arg0->unk1E0 = next;
-if(arg0->unk1E4 < next) arg0->unk1C0=0;
+if(next > end) arg0->unk1C0=0;
 return 0;
 }
 arg0->unk1C0=0;
