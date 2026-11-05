@@ -1478,6 +1478,38 @@ void fn_803098E0(s32 arg0) {
     }
 }
 
+void fn_80309980(u32 arg0) {
+    s32 fn_80347230(void *, void *, s32, void *, void *);
+    s32 fn_80347320(void *, void *, s32, void *, void *);
+    s32 fn_803473A0(void *, s32, s32, void *, void *);
+    s32 fn_80348000(void *, void *, void *);
+    extern void (*lbl_80570540[2])(s32, s32);
+    extern u8 lbl_804E5EE0[];
+    void (*cb)(s32, s32);
+    NandState *work = (NandState *) lbl_804E5EE0;
+
+    if (arg0 == 0x80) {
+        if (fn_80347230(work->file, &work->bufs[1], 0x80, fn_803097F0, work->block) != 0) {
+            work->bufs[0].index = 1;
+            if (fn_80347320(work->file, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
+                if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
+                    cb = lbl_80570540[0];
+                    if (cb != NULL) {
+                        cb(2, 0);
+                    }
+                }
+            }
+        }
+    } else {
+        if (fn_803473A0(work->file, 0, 0, fn_803098E0, work->block) != 0) {
+            cb = lbl_80570540[0];
+            if (cb != NULL) {
+                cb(2, 0);
+            }
+        }
+    }
+}
+
 void fn_80309BA0(s32 arg0) {
     s32 NANDPrivateOpenAsync(void *, void *, s32, void *, void *);
     void fn_80309A80();
@@ -2196,8 +2228,8 @@ s32 EXIDeselect(s32 arg0) {
     s32 __EXIProbe(s32);
     u8 *exi;
     u8 *regs;
-    s32 level;
     u32 reg;
+    s32 level;
 
     exi = Ecb_804E6320 + (arg0 << 6);
     level = OSDisableInterrupts();
@@ -2206,14 +2238,18 @@ s32 EXIDeselect(s32 arg0) {
         return 0;
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) &= ~4;
-    regs = (u8 *)(0xCD000000 + arg0 * 0x14);
+    regs = (u8 *)0xCD000000;
+    regs += arg0 * 0x14;
     reg = M2C_FIELD(regs, volatile u32 *, 0x6800);
     M2C_FIELD(regs, volatile u32 *, 0x6800) = reg & 0x405;
     if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
-        if (arg0 == 0) {
+        switch (arg0) {
+        case 0:
             __OSUnmaskInterrupts(0x100000);
-        } else if (arg0 == 1) {
+            break;
+        case 1:
             __OSUnmaskInterrupts(0x20000);
+            break;
         }
     }
     OSRestoreInterrupts(level);
@@ -2277,6 +2313,7 @@ s32 EXILock(s32 arg0, s32 arg1, M2C_UNK arg2) {
     void SetExiInterruptMask(s32, void *);
     u8 *exi;
     u8 *p;
+    s32 count;
     s32 level;
     s32 i;
 
@@ -2285,14 +2322,15 @@ s32 EXILock(s32 arg0, s32 arg1, M2C_UNK arg2) {
     if (M2C_FIELD(exi, volatile u32 *, 0xC) & 0x10) {
         if (arg2 != 0) {
             p = exi;
-            for (i = 0; i < M2C_FIELD(exi, s32 *, 0x24); i++) {
+            count = M2C_FIELD(exi, s32 *, 0x24);
+            for (i = 0; i < count; i++) {
                 if (arg1 == M2C_FIELD(p, u32 *, 0x28)) {
                     OSRestoreInterrupts(level);
                     return 0;
                 }
                 p += 8;
             }
-            M2C_FIELD(exi + M2C_FIELD(exi, s32 *, 0x24) * 8, s32 *, 0x2C) = arg2;
+            M2C_FIELD(exi + count * 8, s32 *, 0x2C) = arg2;
             M2C_FIELD(exi + M2C_FIELD(exi, s32 *, 0x24) * 8, s32 *, 0x28) = arg1;
             M2C_FIELD(exi, s32 *, 0x24) = M2C_FIELD(exi, s32 *, 0x24) + 1;
         }
