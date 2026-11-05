@@ -179,6 +179,36 @@ void fn_8008D78C(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_8008D7D4(void *arg0) {
+typedef struct Pair { s32 a,b; } Pair;
+typedef union Wide { u64 v; Pair p; } Wide;
+M2C_UNK fn_803AD26C(void *, M2C_UNK *);
+u64 fn_803AD5E0(Pair *, s32);
+u64 fn_803AD7F8(Pair *);
+u64 fn_803AD394(Pair *);
+void fn_8009429C(void *, s32 *);
+void fn_80094E5C(void *, s32, s32 *);
+Pair base, value;
+Wide a,b,c,d,e;
+s32 out, zero;
+Pair *src = M2C_FIELD(arg0, Pair **, 0x38);
+base.a=src->a; base.b=src->b;
+fn_803AD26C(&value,(M2C_UNK *)src);
+switch(M2C_FIELD(arg0,s32 *,0x58)) {
+case 0:
+fn_8008D3E8(arg0); fn_8008D310(arg0);
+a.v=fn_803AD5E0(&base,0); value=a.p;
+b.v=fn_803AD7F8(&value); value=b.p;
+c.v=fn_803AD394(&value); out=c.p.b;
+fn_80094E5C(arg0,0x1151000,&out);
+M2C_FIELD(arg0,s32 *,0x58)++; break;
+case 1:
+d.v=fn_803AD5E0(&base,0); value=d.p;
+e.v=fn_803AD394(&value); M2C_FIELD(arg0,s32 *,0x94)=e.p.b;
+zero=0; fn_8009429C(arg0,&zero); break;
+}
+}
+
 s32 fn_8008E124(void) {
     s32 fn_8008D6FC();
     s32 fn_80095D1C(M2C_UNK);
