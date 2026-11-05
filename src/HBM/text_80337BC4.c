@@ -822,6 +822,28 @@ void fn_803399E0(void *arg0) {
     }
 }
 
+void fn_80339CF0(void *arg0,u8 *arg1) {
+void fn_8033AB50(void*); void fn_80339AC0(void*,s32,s32,s32);
+extern s32 lbl_80426328[];
+u8 status=arg1[0]; u8 key=arg1[1];
+s32 type=status>>4; s32 channel=status&15;
+u8 value; void *p;
+if(type==8) {
+p=(u8*)arg0+((u8)channel<<9)+((u8)key*4);
+if(M2C_FIELD(p,s32*,0x408)) { fn_8033AB50(M2C_FIELD(p,void**,0x408)); M2C_FIELD(p,s32*,0x408)=0; }
+} else switch((u8)type) {
+case 9: fn_80339AC0(arg0,channel,key,arg1[2]); break;
+case 11:
+value=arg1[2];
+switch(key) {
+case 7: M2C_FIELD((u8*)arg0+(u8)channel*4,s32*,0x6C)=lbl_80426328[(u8)value]; break;
+case 10: M2C_FIELD((u8*)arg0+channel,u8*,0xEC)=value; break;
+case 91: M2C_FIELD((u8*)arg0+(u8)channel*4,s32*,0xAC)=lbl_80426328[(u8)value]; break;
+} break;
+case 12: M2C_FIELD((u8*)arg0+(u8)channel*4,u32*,0x28)=M2C_FIELD(arg0,u32*,8)+((u8)key<<8); break;
+}
+}
+
 void fn_80339E10(void *arg0) {
     void fn_80339CF0(void *, u8 *);
     u8 *p;
@@ -945,14 +967,15 @@ void fn_8033A5C0(void *arg0) {
 }
 
 void fn_8033A840(void *arg0) {
-s32 base,start; void *info; void *out; void *data;
+s32 base,start,end; void *info; void *out; void *data;
 info=M2C_FIELD(arg0,void **,0x10); out=M2C_FIELD(arg0,void **,4);
 if(M2C_FIELD(info,s32 *,8)+M2C_FIELD(info,s32 *,12)!=0) {
 M2C_FIELD(arg0,s32 *,0x20)=1;
 base=M2C_FIELD(M2C_FIELD(arg0,void **,8),s32 *,0x1C)+M2C_FIELD(M2C_FIELD(arg0,void **,0x18),s32 *,4);
 start=base+M2C_FIELD(info,s32 *,8);
+end=start+M2C_FIELD(info,s32 *,12)-1;
 M2C_FIELD(out,s32 *,0x96)=0x1000A; M2C_FIELD(out,s32 *,0x9A)=start;
-M2C_FIELD(out,s32 *,0x9E)=start+M2C_FIELD(info,s32 *,12)-1;
+M2C_FIELD(out,s32 *,0x9E)=end;
 M2C_FIELD(out,s32 *,0xA2)=base;
 M2C_FIELD(out,s32 *,0xa6)=0;
 M2C_FIELD(out,s32 *,0xaa)=0;
@@ -967,8 +990,9 @@ M2C_FIELD(out,s32 *,0xC6)=0x08000000; M2C_FIELD(out,s32 *,0xCA)=0;
 M2C_FIELD(arg0,s32 *,0x20)=0;
 data=M2C_FIELD(arg0,void **,0x18);
 base=M2C_FIELD(M2C_FIELD(arg0,void **,8),s32 *,0x1C)+M2C_FIELD(data,s32 *,4);
+end=base+M2C_FIELD(data,s32 *,8)-1;
 M2C_FIELD(out,s32 *,0x96)=10; M2C_FIELD(out,s32 *,0x9A)=base;
-M2C_FIELD(out,s32 *,0x9E)=base+M2C_FIELD(data,s32 *,8)-1;
+M2C_FIELD(out,s32 *,0x9E)=end;
 M2C_FIELD(out,s32 *,0xA2)=base;
 M2C_FIELD(out,s32 *,0xa6)=0;
 M2C_FIELD(out,s32 *,0xaa)=0;
