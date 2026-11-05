@@ -5468,7 +5468,6 @@ void fn_80398960(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32
     s32 base28;
     u32 j, i, m;
     u32 n;
-    const u16 *tab;
 
     rowBase = 0;
     for (y = 0; y < height; y += 0x80) {
@@ -5483,20 +5482,16 @@ void fn_80398960(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32
                         base28 = base29;
                         for (m = 0; m < 0x80; m += 0x10, base28 += width * 16) {
                             if (!flip) {
-                                tab = lbl_803DB6F0;
                                 for (n = 0; n < 0x40; n += 2) {
-                                    plot(arg0, base28 + tab[0], *src & 0xF);
-                                    plot(arg0, tab[1] + (base28 + width * 2), (*src >> 4) & 0xF);
+                                    plot(arg0, base28 + lbl_803DB6F0[n], *src & 0xF);
+                                    plot(arg0, lbl_803DB6F0[n + 1] + (base28 + width * 2), (*src >> 4) & 0xF);
                                     src++;
-                                    tab += 2;
                                 }
                             } else {
-                                tab = lbl_803DB6F0;
                                 for (n = 0; n < 0x40; n += 2) {
-                                    plot(arg0, base28 + tab[1], *src & 0xF);
-                                    plot(arg0, tab[0] + (base28 + width * 2), (*src >> 4) & 0xF);
+                                    plot(arg0, base28 + lbl_803DB6F0[n + 1], *src & 0xF);
+                                    plot(arg0, lbl_803DB6F0[n] + (base28 + width * 2), (*src >> 4) & 0xF);
                                     src++;
-                                    tab += 2;
                                 }
                             }
                         }
@@ -5569,6 +5564,40 @@ row+=16;
 }
 base+=width*64;
 }
+}
+
+s32 fn_80398D20(void *arg0,s32 arg1,u8 *arg2) {
+void fn_8039EBFC(); void DCFlushRange(void *,u32);
+u8 first[512],second[512];
+u32 i,index,size;
+const PaletteDesc98D20 *desc=&lbl_803DB600[arg1];
+M2C_FIELD(arg0,void **,0xC)=arg2;
+M2C_FIELD(arg0,u32 *,8)|=0x8000;
+size=desc->size;
+M2C_FIELD(arg0,u8 *,0x14)=desc->bits;
+M2C_FIELD(arg0,u16 *,0x16)=desc->count;
+M2C_FIELD(arg0,void **,0x10)=arg2+(size>>1);
+if((u8)desc->bits==32) {
+for(i=0;i<M2C_FIELD(arg0,u16 *,0x16);i++) {
+u8 *src;
+if(M2C_FIELD(arg0,u16 *,0x16)>16) index=(i&0xE7)|((i<<1)&0x10)|((i>>1)&8); else index=i;
+src=arg2+index*4;
+first[i*2]=src[1]; first[i*2+1]=src[0];
+second[i*2]=(s32)(lbl_80575A20*(f32)src[3]*lbl_80575A24); second[i*2+1]=src[2];
+}
+size=lbl_803DB600[arg1].size>>1;
+fn_8039EBFC(M2C_FIELD(arg0,void **,0xC),first,size);
+fn_8039EBFC(M2C_FIELD(arg0,void **,0x10),second,size);
+} else {
+for(i=0;i<M2C_FIELD(arg0,u16 *,0x16);i++) {
+if(M2C_FIELD(arg0,u16 *,0x16)>16) index=(i&0xE7)|((i<<1)&0x10)|((i>>1)&8); else index=i;
+fn_80398658((u16 *)first,i,(u16 *)arg2,index);
+}
+fn_8039EBFC(M2C_FIELD(arg0,void **,0xC),first,size);
+}
+size=lbl_803DB600[arg1].size;
+DCFlushRange(M2C_FIELD(arg0,void **,0xC),size);
+return size;
 }
 
 #pragma use_lmw_stmw on
@@ -12887,6 +12916,73 @@ s32 fn_803AA668(void *arg0, u32 arg1, s32 arg2) {
         break;
     }
     return 0;
+}
+
+s32 fn_803AA760(s32 arg0, s32 arg1, s32 arg2) {
+    void DCInvalidateRange(void *, u32);
+    M2C_UNK fn_80316CA0(void *, u32);
+    s32 fn_80316D60();
+    s32 fn_803A27C4(s32);
+    void fn_8039EBFC();
+    void DCFlushRange(void *, u32);
+    u32 count;
+    u32 i;
+    s32 rv;
+    u16 v;
+
+    if (M2C_FIELD((void *)arg0, s32 *, 0x30) != 0) {
+        return;
+    }
+    count = M2C_FIELD((void *)arg0, u32 *, 0x1C);
+    fn_803127D0();
+    DCInvalidateRange((void *)arg1, arg2);
+    fn_80316CA0((void *)arg1, arg2);
+    if (M2C_FIELD((void *)arg0, s32 *, 8) != 0) {
+        fn_80312810(0, 9, 1, 4, 0);
+        fn_80312380(9, 3);
+    }
+    if (M2C_FIELD((void *)arg0, s32 *, 0x14) != 0) {
+        fn_80312810(0, 0xA, 0, 4, 0);
+        fn_80312380(0xA, 3);
+    }
+    if (M2C_FIELD((void *)arg0, s32 *, 0xC) != 0) {
+        fn_80312810(0, 0xB, 1, 5, 0);
+        fn_80312380(0xB, 3);
+    }
+    if (M2C_FIELD((void *)arg0, s32 *, 0x10) != 0) {
+        fn_80312810(0, 0xD, 1, 4, 0);
+        fn_80312380(0xD, 3);
+    }
+    if (M2C_FIELD((void *)arg0, s32 *, 0x18) != 0) {
+        fn_80312810(0, 0xE, 1, 4, 0);
+        fn_80312380(0xE, 3);
+    }
+    fn_803139F0(0x98, 0, (u16)count);
+    for (i = 0; i < count; i++) {
+        v = ((u16 *)M2C_FIELD((void *)arg0, void **, 0x20))[i];
+        if (M2C_FIELD((void *)arg0, s32 *, 8) != 0) {
+            *(volatile u16 *)0xCC008000 = v;
+        }
+        if (M2C_FIELD((void *)arg0, s32 *, 0x14) != 0) {
+            *(volatile u16 *)0xCC008000 = v;
+        }
+        if (M2C_FIELD((void *)arg0, s32 *, 0xC) != 0) {
+            *(volatile u16 *)0xCC008000 = v;
+        }
+        if (M2C_FIELD((void *)arg0, s32 *, 0x10) != 0) {
+            *(volatile u16 *)0xCC008000 = v;
+        }
+        if (M2C_FIELD((void *)arg0, s32 *, 0x18) != 0) {
+            *(volatile u16 *)0xCC008000 = v;
+        }
+    }
+    rv = fn_80316D60();
+    M2C_FIELD((void *)arg0, s32 *, 0x2C) = rv;
+    if (rv != 0) {
+        M2C_FIELD((void *)arg0, s32 *, 0x30) = fn_803A27C4(rv);
+        fn_8039EBFC((void *)M2C_FIELD((void *)arg0, s32 *, 0x30), (void *)arg1, M2C_FIELD((void *)arg0, s32 *, 0x2C));
+        DCFlushRange((void *)M2C_FIELD((void *)arg0, s32 *, 0x30), M2C_FIELD((void *)arg0, s32 *, 0x2C));
+    }
 }
 
 #pragma push
