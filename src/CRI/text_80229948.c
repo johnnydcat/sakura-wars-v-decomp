@@ -1,5 +1,15 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void ReleaseSlot_8026FE60(s32 type, void *slot) {
+void *obj;
+if(type==5) {
+obj=M2C_FIELD(slot,void **,4);
+if(obj) {
+M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+M2C_FIELD(slot,void **,4)=0;
+}
+}
+}
 
 
 #include "stdarg.h"
@@ -5491,6 +5501,7 @@ M2C_UNK fn_80245CF0(void) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma peephole off
 M2C_UNK fn_80245DA8(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 HookState *state = &lbl_80460E38;
