@@ -2946,10 +2946,11 @@ void fn_8034B0C0(void *alarm) {
     u64 __OSGetSystemTime(void);
     void PPCMtdec(u32);
     extern OSAlarmQueue AlarmQueue_80570700;
+    register s32 enabled;
     AlarmLink *item=(AlarmLink *)alarm;
-    s32 enabled;
     AlarmLink *next;
     AlarmLink *prev;
+    s64 now;
     enabled=OSDisableInterrupts();
     if(item->handler==0) { OSRestoreInterrupts(enabled); return; }
     next=item->next;
@@ -3934,6 +3935,48 @@ s32 fn_80351DD0(s32 final, u32 event) {
     return err == 0;
 }
 
+void fn_80352000(void) {
+ M2C_UNK __OSStopPlayRecord(void);
+ s32 __OSUnRegisterStateEvent(void);
+ M2C_UNK __DVDPrepareReset(void);
+ M2C_UNK __OSReadStateFlags(void *);
+ M2C_UNK __OSWriteStateFlags(void *);
+ u32 __DVDGetCoverStatus(void);
+ s32 __OSGetRTCFlags(s32 *);
+ s32 __OSClearRTCFlags(void);
+ M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+ s32 OSDisableScheduler(void);
+ s32 OSEnableScheduler(void);
+ M2C_UNK __OSShutdownDevices(s32);
+ void SCInit(void);
+ u32 SCCheckStatus(void);
+ void fn_80358D90(M2C_UNK);
+ void fn_80355370(void);
+ M2C_UNK __OSLaunchMenu(void);
+ extern s32 lbl_8057076C;
+ u8 flags[0x20];
+ u8 rev[8];
+ s32 rtc;
+ u8 conf[2];
+ u8 result;
+ memset(conf,0,2);
+ SCInit();
+ while(SCCheckStatus()==1) {}
+ fn_80358D90((M2C_UNK)conf);
+ __OSStopPlayRecord(); __OSUnRegisterStateEvent(); __DVDPrepareReset();
+ __OSReadStateFlags(flags);
+ result=flags[6];
+ if(__DVDGetCoverStatus()!=2) result=3;
+ else if(result==1 && __OSGetRTCFlags(&rtc)!=0 && rtc==0) result=1;
+ else result=2;
+ flags[6]=result;
+ if(conf[0]==1) flags[5]=5; else flags[5]=1;
+ __OSClearRTCFlags(); __OSWriteStateFlags(flags); __OSGetIOSRev(rev);
+ if(conf[0]==1) {
+ lbl_8057076C=1; OSDisableScheduler(); __OSShutdownDevices(5); OSEnableScheduler(); __OSLaunchMenu();
+ } else { OSDisableScheduler(); __OSShutdownDevices(2); fn_80355370(); }
+}
+
 #pragma push
 #pragma dont_inline on
 void fn_80352120(s32 arg0) {
@@ -4170,6 +4213,38 @@ s32 __OSClearRTCFlags(void) {
     temp_r31_5 = temp_r31_4 | (EXISync(0) == 0);
     temp_r31 = temp_r31_5 | (EXIDeselect(0) == 0);
     EXIUnlock(0);
+    return temp_r31 == 0;
+}
+
+s32 __OSGetRTCFlags(s32 *arg0) {
+    s32 EXIDeselect(M2C_UNK);
+    s32 EXIImm(M2C_UNK, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 EXILock(M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 EXISelect(M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 EXISync(M2C_UNK);
+    M2C_UNK EXIUnlock(M2C_UNK);
+    s32 sp8;
+    s32 temp_r31;
+    s32 temp_r31_2;
+    s32 temp_r31_3;
+    s32 temp_r31_4;
+    s32 temp_r31_5;
+
+    if (EXILock(0, 1, 0) == 0) {
+        return 0;
+    }
+    if (EXISelect(0, 1, 3) == 0) {
+        EXIUnlock(0);
+        return 0;
+    }
+    sp8 = 0x21000800;
+    temp_r31_2 = EXIImm(0, &sp8, 4, 1, 0) == 0;
+    temp_r31_3 = temp_r31_2 | (EXISync(0) == 0);
+    temp_r31_4 = temp_r31_3 | (EXIImm(0, &sp8, 4, 0, 0) == 0);
+    temp_r31_5 = temp_r31_4 | (EXISync(0) == 0);
+    temp_r31 = temp_r31_5 | (EXIDeselect(0) == 0);
+    EXIUnlock(0);
+    *arg0 = sp8;
     return temp_r31 == 0;
 }
 
@@ -4768,9 +4843,8 @@ rc=IOS_Open("/dev/stm/eventhook",0);
 StmEhDesc_8057079C=rc;
 if(rc<0) {StmReady_80570794=0;return 0;}
 level=OSDisableInterrupts();
-if(IOS_IoctlAsync(StmEhDesc_8057079C,0x1000,StmEhInBuf_804EED60,0x20,StmEhOutBuf_804EED80,0x20,(void*)__OSStateEventHandler,0)==0) StmEhRegistered_805707A0=1;
-else StmEhRegistered_805707A0=0;
-OSRestoreInterrupts(level);
+if(IOS_IoctlAsync(StmEhDesc_8057079C,0x1000,StmEhInBuf_804EED60,0x20,StmEhOutBuf_804EED80,0x20,(void*)__OSStateEventHandler,0)==0) { StmEhRegistered_805707A0=1; OSRestoreInterrupts(level); }
+else { StmEhRegistered_805707A0=0; OSRestoreInterrupts(level); }
 StmReady_80570794=1;
 return 1;
 }
@@ -5199,15 +5273,14 @@ BOOL OSPlayTimeIsLimited(void) {
     return __OSExpireTime != 0;
 }
 
-#pragma global_optimizer off
 #pragma dont_inline on
 s32 fn_80356A50(void) {
 extern char lbl_80435558[17];
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 s32 ESP_InitLib(void);
 s32 ESP_GetTitleId(void *);
-unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
+unsigned char title[32] __attribute__((aligned(32)));
 s32 ret;
 s32 opened=0;
 ret=fn_80346BC0(lbl_80435558,63,0);
@@ -5231,7 +5304,6 @@ if(ret==0) return 1;
 return 0;
 }
 #pragma dont_inline reset
-#pragma global_optimizer reset
 s32 __OSWriteExpiredFlagIfSet(void) {
     if (__OSExpireSetExpiredFlag != 0) {
         return fn_80356A50();
@@ -5379,6 +5451,46 @@ void SCInit(void) {
     if (NANDInit() != 0 || SCReloadConfFileAsync(ConfBuf_804EF2E0, 0x4000, 0) != 0) {
         BgJobStatus_80570808 = 2;
     }
+}
+
+s32 SCReloadConfFileAsync(void *buf, u32 size, void *callback) {
+    void OpenCallbackFromReload(s32);
+    M2C_UNK memcpy(void *, void *, s32);
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern u8 BgJobStatus_80570808;
+    extern M2C_UNK Control_804EF140[100];
+    extern const char ConfFileName_803D86F0[];
+    extern const char ProductInfoFileName_803D8708[];
+    extern u32 ItemIDOffsetTblOffset_80570818;
+    extern u32 ItemNumTotal_80570810;
+    extern u32 ItemRestSize_8057080C;
+    SCControl *ctrl;
+
+    if (size < 0x4000) {
+        return -0x80;
+    }
+    ctrl = (SCControl *) Control_804EF140;
+    M2C_FIELD(ctrl, void **, 0x15C) = callback;
+    BgJobStatus_80570808 = 1;
+    ctrl->unk160 = 0;
+    ctrl->unk15A = 0;
+    ctrl->unk17C[0] = 0;
+    ctrl->unk17C[1] = 0;
+    M2C_FIELD(ctrl, const char **, 0x164) = ConfFileName_803D86F0;
+    M2C_FIELD(ctrl, const char **, 0x168) = ProductInfoFileName_803D8708;
+    ctrl->unk16C[0] = (s32) buf;
+    ctrl->unk16C[1] = 0x80003800;
+    ctrl->unk174[0] = 0x4000;
+    ctrl->unk174[1] = 0x100;
+    memset(buf, 0, 0x4000);
+    memcpy(buf, "SCv0", 4);
+    memcpy((u8 *) buf + 0x3FFC, "SCed", 4);
+    *(u16 *) ((u8 *) buf + 6) = 8;
+    ctrl->unk159 = 0;
+    ItemIDOffsetTblOffset_80570818 = 0;
+    ItemNumTotal_80570810 = 0;
+    ItemRestSize_8057080C = 0;
+    return NANDPrivateOpenAsync(M2C_FIELD(ctrl, s32 *, 0x164 + ctrl->unk15A * 4), (s32) ctrl->unk8, 1, (s32) OpenCallbackFromReload, ctrl->unk94);
 }
 
 void OpenCallbackFromReload(s32 arg0) {
@@ -6096,24 +6208,26 @@ void fn_8035AA80(AxVoice *vpb, s32 priority) {
     OSRestoreInterrupts(level);
 }
 
+#pragma global_optimizer off
 void fn_8035AB20(void) {
  extern u8 lbl_804F7600[4608];
  extern s32 lbl_80570880,lbl_8057087C,lbl_80570878,lbl_80570874,lbl_80570870,lbl_8057086C,lbl_80570850,lbl_8057084C,lbl_80570848;
  extern u8 lbl_8057088C,lbl_80570888,lbl_80570884;
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  s32 i;
- s32 *a=(s32 *)lbl_804F7600;
- s32 *b=(s32 *)(lbl_804F7600+0x1200);
- s32 *c=(s32 *)(lbl_804F7600+0x2400);
+ u8 *base=lbl_804F7600;
+ s32 *a=(s32 *)(base+0);
+ s32 *b=(s32 *)(base+0x1200);
+ s32 *c=(s32 *)(base+0x2400);
  lbl_80570880=0; lbl_8057087C=0; lbl_80570878=0;
  lbl_80570874=0; lbl_80570870=0; lbl_8057086C=0;
  lbl_80570850=0; lbl_8057084C=1; lbl_80570848=2;
- for(i=0;i<288;i++) {a[i]=0; b[i]=0; c[i]=0;}
+ for(i=0;i<288;i++) {*a++=0; *b++=0; *c++=0;}
  memset(&lbl_8057088C,0,3);
  memset(&lbl_80570888,0,3);
  memset(&lbl_80570884,0,3);
 }
-
+#pragma global_optimizer reset
 void fn_8035AC40(void) {
     extern s32 lbl_80570878;
     extern s32 lbl_8057087C;
