@@ -5686,6 +5686,7 @@ void fn_80241DB8(void *arg0) {
  fn_80244CD8();
 }
 
+#pragma global_optimizer off
 s32 fn_80241E7C(void *arg0,s32 arg1) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
@@ -5722,7 +5723,7 @@ s32 fn_80241E7C(void *arg0,s32 arg1) {
     fn_80244CD8();
     return result;
 }
-
+#pragma global_optimizer reset
 void fn_80241F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
