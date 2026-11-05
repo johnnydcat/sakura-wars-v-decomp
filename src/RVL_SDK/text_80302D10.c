@@ -1264,6 +1264,59 @@ void fn_80308CD0(void) {
     fn_803545C0(&__DVDThreadQueue);
 }
 
+s32 fn_80308CE0(void) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK OSSleepThread(void *);
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK fn_80307250(void);
+    DVDQueue *fn_80309270(void);
+    s32 fn_803088A0(void *, void (*)());
+    void fn_80308E20();
+    extern s32 lbl_805704BC;
+    extern s32 lbl_80570530;
+    extern volatile s32 lbl_805704A4, lbl_805704A8;
+    extern M2C_UNK __DVDThreadQueue;
+    s32 result, inner, outer, level;
+    void *block;
+
+    outer = OSDisableInterrupts();
+    lbl_805704BC = 0;
+    inner = OSDisableInterrupts();
+    level = OSDisableInterrupts();
+    lbl_805704A4 = 1;
+    if (lbl_80570530 == 0) lbl_805704A8 = 1;
+    OSRestoreInterrupts(level);
+    while ((block = (void *)fn_80309270()) != 0) fn_803088A0(block, 0);
+    if (lbl_80570530 != 0) {
+        result = fn_803088A0((void *)lbl_80570530, fn_80308E20);
+    } else {
+        result = 1;
+        if (fn_80308E20) {
+            lbl_805704BC = 1;
+            fn_803545C0(&__DVDThreadQueue);
+        }
+    }
+    level = OSDisableInterrupts();
+    lbl_805704A4 = 0;
+    if (lbl_805704A8 != 0) {
+        lbl_805704A8 = 0;
+        fn_80307250();
+    }
+    OSRestoreInterrupts(level);
+    OSRestoreInterrupts(inner);
+    if (result == 0) {
+        OSRestoreInterrupts(outer);
+        return -1;
+    }
+    while (1) {
+        if (lbl_805704BC != 0) break;
+        OSSleepThread(&__DVDThreadQueue);
+    }
+    OSRestoreInterrupts(outer);
+    return 0;
+}
+
 void fn_80308E20(void) {
     M2C_UNK fn_803545C0(M2C_UNK *);
     extern M2C_UNK __DVDThreadQueue;
@@ -1344,11 +1397,42 @@ void fn_80309030(void) {
 
 void __DVDPrepareReset(void) {
     s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
     void OSEnableInterrupts(void);
+    void __DVDClearWaitingQueue(void);
+    M2C_UNK fn_80307250(void);
+    DVDQueue *fn_80309270(void);
+    M2C_UNK fn_803088A0(void *, void (*)());
     extern s32 lbl_805704E8;
+    extern s32 lbl_805704B0;
+    extern s32 lbl_80570530;
+    extern void (*lbl_80570520)(s32, void *);
+    extern volatile s32 lbl_805704A4, lbl_805704A8;
+    s32 inner, outer, level;
+    void *block;
+
     OSDisableInterrupts();
     lbl_805704E8 = 0;
-    fn_80308F10((void (*)(s32, void *))fn_80309030);
+    outer = OSDisableInterrupts();
+    __DVDClearWaitingQueue();
+    if (lbl_805704B0 != 0) lbl_80570520 = (void (*)(s32, void *))fn_80309030;
+    else {
+        if (lbl_80570530 != 0) M2C_FIELD(lbl_80570530, s32 *, 0x28) = 0;
+        inner = OSDisableInterrupts();
+        level = OSDisableInterrupts();
+        lbl_805704A4 = 1;
+        if (lbl_80570530 == 0) lbl_805704A8 = 1;
+        OSRestoreInterrupts(level);
+        while ((block = (void *)fn_80309270()) != 0) fn_803088A0(block, 0);
+        if (lbl_80570530 != 0) fn_803088A0((void *)lbl_80570530, fn_80309030);
+        else if (fn_80309030) lbl_805704E8 = 1;
+        level = OSDisableInterrupts();
+        lbl_805704A4 = 0;
+        if (lbl_805704A8 != 0) { lbl_805704A8 = 0; fn_80307250(); }
+        OSRestoreInterrupts(level);
+        OSRestoreInterrupts(inner);
+    }
+    OSRestoreInterrupts(outer);
     OSEnableInterrupts();
     while (*(volatile s32 *)&lbl_805704E8 != 1) {
     }
@@ -3169,8 +3253,8 @@ u32 i;
 u32 reg;
 void *gx=__GXData;
 for(i=0;i<8;i++) {
-M2C_FIELD((char*)gx+i*4,u32*,0x1C) |= 0x40000000;
-M2C_FIELD((char*)gx+i*4,u32*,0x3C) |= 0x80000000;
+M2C_FIELD((char*)gx+i*4,u32*,0x1C) = __rlwimi(M2C_FIELD((char*)gx+i*4,u32*,0x1C),1,30,1,1);
+M2C_FIELD((char*)gx+i*4,u32*,0x3C) = __rlwimi(M2C_FIELD((char*)gx+i*4,u32*,0x3C),1,31,0,0);
 *(volatile u8*)0xCC008000=8;
 *(volatile u8*)0xCC008000=i|0x80;
 *(volatile u32*)0xCC008000=M2C_FIELD((char*)gx+i*4,u32*,0x3C);
@@ -3407,12 +3491,33 @@ void fn_803125F0(void) {
 void fn_803126A0(void) {
 extern void *__GXData;
 extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
-u32 lo,hi; s32 n;
+u32 lo,hi; s32 n; u32 size;
 void *gx=__GXData;
 if(M2C_FIELD(gx,u16*,4)!=0){
 lo=M2C_FIELD(gx,u32*,0x14); hi=M2C_FIELD(gx,u32*,0x18);
-n=1; if(((M2C_FIELD(gx,u32*,0x1C)>>9)&1)==1)n=3;
-M2C_FIELD(gx,u16*,6)=((lo>>0)&1)+((lo>>1)&1)+((lo>>2)&1)+((lo>>3)&1)+((lo>>4)&1)+((lo>>5)&1)+((lo>>6)&1)+((lo>>7)&1)+((lo>>8)&1)+lbl_8056F7C8[(lo>>9)&3]+lbl_8056F7C8[(lo>>11)&3]*n+lbl_8056F7C0[(lo>>13)&3]+lbl_8056F7C0[(lo>>15)&3]+lbl_8056F7C4[(hi>>0)&3]+lbl_8056F7C4[(hi>>2)&3]+lbl_8056F7C4[(hi>>4)&3]+lbl_8056F7C4[(hi>>6)&3]+lbl_8056F7C4[(hi>>8)&3]+lbl_8056F7C4[(hi>>10)&3]+lbl_8056F7C4[(hi>>12)&3]+lbl_8056F7C4[(hi>>14)&3];
+size=0;
+size+=((lo>>0)&1);
+size+=((lo>>1)&1);
+size+=((lo>>2)&1);
+size+=((lo>>3)&1);
+size+=((lo>>4)&1);
+size+=((lo>>5)&1);
+size+=((lo>>6)&1);
+size+=((lo>>7)&1);
+size+=((lo>>8)&1);
+size+=lbl_8056F7C8[(lo>>9)&3];
+size+=lbl_8056F7C8[(lo>>11)&3]*(((s32)((M2C_FIELD(gx,u32*,0x1C)>>9)&1)==1)?3:1);
+size+=lbl_8056F7C0[(lo>>13)&3];
+size+=lbl_8056F7C0[(lo>>15)&3];
+size+=lbl_8056F7C4[(hi>>0)&3];
+size+=lbl_8056F7C4[(hi>>2)&3];
+size+=lbl_8056F7C4[(hi>>4)&3];
+size+=lbl_8056F7C4[(hi>>6)&3];
+size+=lbl_8056F7C4[(hi>>8)&3];
+size+=lbl_8056F7C4[(hi>>10)&3];
+size+=lbl_8056F7C4[(hi>>12)&3];
+size+=lbl_8056F7C4[(hi>>14)&3];
+M2C_FIELD(gx,u16*,6)=size;
 }
 }
 #pragma pop
@@ -3962,6 +4067,38 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
 void fn_80314430(s32 arg0) {
     extern void *__GXData;
     ((struct { u8 pad[0x23C]; u32 a : 23; u32 b : 2; u32 c : 7; } *)__GXData)->b = arg0;
+}
+
+void fn_80314450(u32 dest,s32 clear){
+extern void *__GXData;
+volatile GXWritePipe *pipe=(volatile GXWritePipe*)0xCC008000;
+u32 reg;
+s32 restore=0;
+u32 *pe;
+void *gx;
+if(clear){
+reg=M2C_FIELD(__GXData,u32*,0x228)|15;
+pipe->byte=0x61;pipe->word=reg;
+reg=M2C_FIELD(__GXData,u32*,0x220)&~3U;
+pipe->byte=0x61;pipe->word=reg;
+}
+if(clear || ((pe=(u32*)((u8*)(gx=__GXData)+0x22C)),(*pe&7)==3)){
+pe=(u32*)((u8*)(gx=__GXData)+0x22C);
+reg=*pe;
+if(((reg>>6)&1)==1){pipe->byte=0x61;pipe->word=reg&~0x40U;restore=1;}
+}
+pipe->byte=0x61;pipe->word=M2C_FIELD(__GXData,u32*,0x230);
+pipe->byte=0x61;pipe->word=M2C_FIELD(__GXData,u32*,0x234);
+pipe->byte=0x61;pipe->word=M2C_FIELD(__GXData,u32*,0x238);
+reg=0;reg=__rlwimi(reg,dest,27,8,31);reg=__rlwimi(reg,0x4B,24,0,7);
+pipe->byte=0x61;pipe->word=reg;
+reg=M2C_FIELD(__GXData,u32*,0x23C);
+reg=__rlwimi(reg,clear,11,20,20);reg|=0x4000;reg=__rlwimi(reg,0x52,24,0,7);
+M2C_FIELD(__GXData,u32*,0x23C)=reg;
+pipe->byte=0x61;pipe->word=M2C_FIELD(__GXData,u32*,0x23C);
+if(clear){pipe->byte=0x61;pipe->word=M2C_FIELD(__GXData,u32*,0x228);pipe->byte=0x61;pipe->word=M2C_FIELD(__GXData,u32*,0x220);}
+if(restore){pipe->byte=0x61;pipe->word=*pe;}
+M2C_FIELD(gx,u16*,2)=0;
 }
 
 void fn_803146F0(void) {
