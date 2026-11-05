@@ -7361,14 +7361,14 @@ void fn_80020F64(void *arg0) {
 void fn_80020FC8(void *arg0,s8 arg1) {
     void fn_80354900(u64);
     extern const f32 lbl_80570FB0,lbl_80570FB4;
-    s32 i;
     s32 offset;
+    s32 i;
     u32 raw;
     void *data;
     void *obj;
     data=M2C_FIELD(arg0,void**,0x94);
     raw=M2C_FIELD(data,u32*,0x84);
-    if(ABDA_SWAP32(raw)) {
+    if((s32)ABDA_SWAP32(raw)!=0) {
         raw=*(M2C_FIELD(data,u32***,0x88)[arg1]);
         obj=fn_8001FE80(M2C_FIELD(arg0,void**,0xC0),ABDA_SWAP32(raw));
         M2C_FIELD(arg0,void**,0x6C)=obj;
@@ -7376,10 +7376,9 @@ void fn_80020FC8(void *arg0,s8 arg1) {
             i=0;
             offset=0;
             while(i<M2C_FIELD(obj,s32*,0x3C)) {
-                while(1) {
-                    obj=M2C_FIELD(arg0,void**,0x6C);
-                    if(M2C_FIELD((u8*)M2C_FIELD(obj,void**,0x44)+offset,s32*,0)) break;
-                    fn_80354900(*(u32*)0x800000F8/4000000);
+                while((obj=M2C_FIELD(arg0,void**,0x6C),
+                       M2C_FIELD((u8*)offset+(u32)M2C_FIELD(obj,void**,0x44),s32*,0))==0) {
+                    fn_80354900((*(u32*)0x800000F8/4)/1000000);
                 }
                 offset+=4; i++;
             }
