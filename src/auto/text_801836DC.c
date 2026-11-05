@@ -8876,16 +8876,17 @@ M2C_UNK fn_8036298C(s32, void *);
 void *fn_8036B098(void *, s32);
 void fn_8036B730(void *);
 extern s32 lbl_805709A0;
-u8 *entry; u32 i; s32 offset;
+s32 offset; u32 i; u8 *entry; s32 flag;
 fn_801B2934(arg0,M2C_FIELD(arg0,void **,0x1A8));
 fn_8036298C(lbl_805709A0,(u8*)arg0+0x150);
 fn_8036B730(M2C_FIELD(arg0,void **,0x1A8));
 for(i=0,offset=0;i<M2C_FIELD(arg0,u32 *,0x1B0);offset+=12,i++) {
 entry=M2C_FIELD(arg0,u8 **,0x1AC)+offset;
 fn_801B2934(arg0,M2C_FIELD(entry,void **,0));
-if(M2C_FIELD(entry,s32 *,8)!=0 && M2C_FIELD(arg0,void **,0x3EC)!=0 && M2C_FIELD(entry,s32 *,4)>=0)
+flag=M2C_FIELD(entry,s32 *,8);
+if(flag!=0 && M2C_FIELD(arg0,void **,0x3EC)!=0 && M2C_FIELD(entry,s32 *,4)>=0)
 fn_8036298C(lbl_805709A0,fn_800AA4B4(M2C_FIELD(arg0,void **,0x3EC),M2C_FIELD(entry,s32 *,4),0));
-else if(M2C_FIELD(entry,s32 *,8)==0 && M2C_FIELD(entry,s32 *,4)>=0)
+else if(flag==0 && M2C_FIELD(entry,s32 *,4)>=0)
 fn_8036298C(lbl_805709A0,fn_8036B098(M2C_FIELD(arg0,void **,0x1A8),M2C_FIELD(entry,s32 *,4)));
 else fn_8036298C(lbl_805709A0,(u8*)arg0+0x150);
 fn_8036B730(M2C_FIELD(entry,void **,0));
