@@ -1838,7 +1838,6 @@ extern "C" void fn_80186EC0(void *arg0) {
     }
 }
 
-#pragma global_optimizer off
 extern "C" void fn_80186FD8(void *arg0) {
  M2C_UNK fn_8001A7F8(void *,f32);
  extern s32 lbl_805709A0;
@@ -1879,7 +1878,6 @@ extern "C" void fn_80186FD8(void *arg0) {
  M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=old&65535;
  }
 }
-#pragma global_optimizer reset
 
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -9885,6 +9883,45 @@ extern "C" void fn_801A5B68(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     }
 }
+
+s32 fn_801A60F4(void *arg0) {
+s32 fn_801B8264(void *,s32,void *);
+M2C_UNK fn_801C8D28(void *);
+void fn_8035F194(s32);void fn_8035F18C(s32);
+s32 fn_8035F1AC(s32,void *,void *,void *);
+extern void *lbl_8056FF88;
+extern const f32 lbl_80573590;
+Vec4Copy points[2];
+s32 hit[5];
+u32 count,i,id;
+void *entry;
+s32 world,result;
+count=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0x50),u32*,0x44);
+if(fn_8019F8C0((u8 *)arg0+0x34)==0x12){
+for(i=0;i<count;i++){
+entry=(u8 *)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0x50),void **,0x48)+i*0x9C;
+if(M2C_FIELD(arg0,u32*,0x454)==3 && M2C_FIELD(entry,s32*,0x80)==3 && M2C_FIELD(entry,u32*,0x84)==M2C_FIELD(arg0,u32*,0x458))return (s32)entry;
+}
+}
+world=fn_80186608(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x80):0,M2C_FIELD(arg0,s32*,0x454));
+if(!world)return 0;
+if(Actor_IsZero(arg0)){
+fn_801C8D28(arg0);
+points[0]=*(Vec4Copy *)((u8 *)arg0+0x268);
+points[1]=points[0];points[1].y-=lbl_80573590;
+hit[4]=0;hit[0]=0;hit[1]=0;hit[2]=0;hit[3]=0;
+fn_8035F194(0);fn_8035F18C(1);
+result=fn_8035F1AC(world,(u8 *)fn_801C116C(arg0)+0xD0,points,hit);
+}else result=fn_801B8264(arg0,world,(u8 *)fn_801C116C(arg0)+0xD0);
+if(!result)return 0;
+id=M2C_FIELD(result,u32*,0x2C);
+for(i=0;i<count;i++){
+entry=(u8 *)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0x50),void **,0x48)+i*0x9C;
+if(M2C_FIELD(entry,u32*,0x80)==M2C_FIELD(arg0,u32*,0x454) && M2C_FIELD(entry,u32*,0x84)==id)return (s32)entry;
+}
+return 0;
+}
+
 #pragma cplusplus reset
 
 s32 fn_801A672C(void *arg0) {
