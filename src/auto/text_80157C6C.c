@@ -152,7 +152,7 @@ struct Model : ModelBase {
     virtual void slot35();
     virtual void slot36();
     virtual void slot37();
-    virtual void slot38();
+    virtual s32 slot38(s32, s32, s32);
     virtual void slot39();
     virtual s32 check(s32);
 };
@@ -1428,7 +1428,8 @@ void fn_8015EBE0(void *arg0) {
     }
 }
 
-void fn_8015EC8C(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_8015EC8C(void *arg0) {
  s32 fn_801CC084(s32);
  M2C_UNK fn_8015E5FC(void *);
  M2C_UNK fn_8014BCB0(void *);
@@ -1438,13 +1439,13 @@ void fn_8015EC8C(void *arg0) {
  s32 selected,index;
  u32 i,count;
  void *obj;
- void (*fn)(void *,s32);
+ 
  if(M2C_FIELD(arg0,s32 *,0x19C)==0) {
  selected=M2C_FIELD(lbl_8056FF68,s32 *,0x34);
  if(fn_801CC084(selected)==0) {
  count=M2C_FIELD(arg0,u32 *,0x1C4);
  for(i=0;i<count;i++) {
- obj=((void **)((u8 *)arg0+0x1A8))[i];
+ obj=((CycleList *)arg0)->items[i];
  if(selected==M2C_FIELD(obj,s32 *,0x94)) {
  M2C_FIELD(arg0,s32 *,0x1C8)=i; M2C_FIELD(arg0,s32 *,0x1D4)=i; break;
  }
@@ -1457,10 +1458,8 @@ void fn_8015EC8C(void *arg0) {
  if(index>=M2C_FIELD(arg0,s32 *,0x5C)) { fn_8000ED4C(lbl_80401CF0); obj=NULL;}
  else obj=M2C_FIELD(arg0,void ***,0x58)[index];
  M2C_FIELD(obj,u32 *,0xA4)&=~1;
- fn=M2C_FIELD(M2C_FIELD(arg0,void **,0x34),void (**)(void *,s32),0xC);
- fn((u8 *)arg0+0x34,0x73);
+ ((EventSink8015 *)((u8 *)arg0+0x34))->send(0x73);
 }
-
 #pragma cplusplus on
 extern "C" void fn_8015ED9C(void *arg0) {
     u32 tag;
