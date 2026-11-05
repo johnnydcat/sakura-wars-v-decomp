@@ -12,6 +12,7 @@ struct ListObj802945 {
 inline void ListObj802945_release(void *obj) {
     ((ListObj802945 *) obj)->release();
 }
+inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 #pragma cplusplus reset
 
 static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
