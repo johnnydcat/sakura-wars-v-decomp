@@ -77,27 +77,27 @@ extern "C" void fn_803253F0(void *, void *, u8);
 extern "C" void *fn_803427D0(void *, int);
 extern "C" void *fn_803273A0(void *, void *, void *);
 extern "C" char fn_80327390[];
-extern "C" void *fn_8032B2C0(void *arg0, void *arg1, void *arg2) {
+extern "C" void *fn_8032B2C0(Obj8032B2C0 *arg0, void *arg1, void *arg2) {
 u8 n;
 void *p;
 void *base;
 void *data;
 fn_8032A2D0(arg0,arg1,arg2);
 M2C_FIELD(arg0,void **,0)=lbl_80423FD0;
-fn_80215630((char*)arg0+0xD4,fn_80327390,fn_803250B0,4,4);
-fn_803251F0((char*)arg0+0xE4);
+fn_80215630(&arg0->colors,fn_80327390,fn_803250B0,4,4);
+fn_803251F0(&arg0->sub);
 n=8;
 if(M2C_FIELD(arg1,u8*,0x5E)<=8) n=M2C_FIELD(arg1,u8*,0x5E);
-if(n) fn_80325260((char*)arg0+0xE4,n);
+if(n) fn_80325260(&arg0->sub,n);
 M2C_FIELD(arg0,u32*,0xD4)=M2C_FIELD(arg1,u32*,0x4C);
 M2C_FIELD(arg0,u32*,0xD8)=M2C_FIELD(arg1,u32*,0x50);
 M2C_FIELD(arg0,u32*,0xDC)=M2C_FIELD(arg1,u32*,0x54);
 M2C_FIELD(arg0,u32*,0xE0)=M2C_FIELD(arg1,u32*,0x58);
-if(n && M2C_FIELD(arg0,u8*,0xE4)) fn_803253F0((char*)arg0+0xE4,(char*)arg1+0x60,n);
+if(n && M2C_FIELD(arg0,u8*,0xE4)) fn_803253F0(&arg0->sub,(char*)arg1+0x60,n);
 p=fn_803427D0(lbl_804E73B8[0],0x5C);
 if(p) {
 base=M2C_FIELD(arg2,void**,8);
-data=(char*)base+M2C_FIELD(base,u32*,12+M2C_FIELD(arg1,u16*,0x5C)*4);
+data=(char*)base+M2C_FIELD((char*)base+M2C_FIELD(arg1,u16*,0x5C)*4,u32*,12);
 if(p) p=fn_803273A0(p,data,arg2);
 M2C_FIELD(arg0,void**,0x28)=p;
 }
@@ -131,6 +131,34 @@ extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
     fn_80325E70(sp8, arg1, 0);
     arg0->fn68(sp8);
 }
+
+void fn_8032B510(void *arg0, s32 arg1) {
+ f32 zero[2]; f32 size[2]; Color8032B2C0 copy, color;
+ u32 n; void *p; u32 flags; u8 *dst; int equal;
+ p=M2C_FIELD(arg0,void**,0x28);
+ n=M2C_FIELD(p,u32*,0x50)>>28;
+ flags=M2C_FIELD(p,u32*,0x4C);
+ if(n < (flags>>28)) {
+ if(n>=((flags>>20)&15)) return;
+ fn_80328D20(p,(u8)(n+1));
+ fn_80328FA0(M2C_FIELD(arg0,void**,0x28),n,arg1);
+ p=M2C_FIELD(arg0,void**,0x28);
+ fn_80328DB0(p,M2C_FIELD(p,u32*,0x50)>>28);
+ color.c[0]=1; color.c[1]=4; color.c[2]=60; color.c[3]=0;
+ copy=color;
+ dst=fn_80328CA0(M2C_FIELD(arg0,void**,0x28))+(u8)n*4;
+ dst[0]=copy.c[0]; dst[1]=copy.c[1]; dst[2]=copy.c[2]; dst[3]=copy.c[3];
+ fn_803252F0((u8*)arg0+0xE4,M2C_FIELD(M2C_FIELD(arg0,void**,0x28),u32*,0x50)>>28);
+ zero[0]=lbl_803D8498; zero[1]=lbl_803D8498;
+ equal=0;
+ if(M2C_FIELD(arg0,f32*,0x4C)==zero[0] && M2C_FIELD(arg0,f32*,0x50)==zero[1]) equal=1;
+ if(equal && (M2C_FIELD(M2C_FIELD(arg0,void**,0x28),u32*,0x50)>>28)==1) {
+ fn_8032A1C0(size,M2C_FIELD(arg0,void**,0x28),0);
+ M2C_FIELD(arg0,f32*,0x4C)=size[0]; M2C_FIELD(arg0,f32*,0x50)=size[1];
+ }
+ }
+}
+
 #pragma cplusplus off
 void fn_8032B680(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + (arg2 * 4)), s32 *, 0xD4);
