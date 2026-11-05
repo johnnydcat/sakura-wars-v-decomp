@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_803D2230[];
+void fn_80287340(void *, void *, void *);
 static inline void CriInit775AC(void *sub, void *obj, s32 value) {
  if(M2C_FIELD(obj,s32*,0x2670)==0) {
  M2C_FIELD(sub,s32*,0x1C)=value;
@@ -3032,6 +3034,8 @@ void fn_80233404(void) {
     memset(lbl_804536C8, 0, 0x3C0);
 }
 
+#pragma push
+#pragma opt_unroll_loops off
 void *fn_80233418(void) {
     M2C_UNK fn_802378A4(s32, s32, s32, s32);
     extern u8 lbl_804536C8[];
@@ -3073,7 +3077,7 @@ void *fn_80233418(void) {
     memset(p + 0x28, 0, 8);
     return p;
 }
-
+#pragma pop
 void fn_80233554(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_802378A4(s32, s32, s32, s32);
 
@@ -8247,7 +8251,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ i=0; p=arg0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
@@ -9733,17 +9737,17 @@ void fn_80251D28(void) {
     s32 *entry;
     s32 i, count;
     void *obj;
-    s32 *p;
+    void *p;
 
     g = lbl_8046E730;
     obj = M2C_FIELD(g, void **, 8);
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    p = (s32 *) (g + 0x10);
+    p = (void *) (g + 0x10);
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
-        entry = p + 0x1C;
+        entry = (s32 *) ((u8 *) p + 0x70);
         count = 0;
         i = 0;
         do {
@@ -13693,8 +13697,8 @@ s32 fn_80271B58(s32 arg0, s32 arg1, void *arg2) {
     extern const s32 lbl_803D1828[10];
     extern u8 lbl_803D1C28[];
     u8 *p;
+    u8 b7, b4, b6, b5, b8, b9, b10, b11, type;
     s32 offset;
-    u8 b7, b4, b5, b6, b8, b9, b10, b11, type;
 
     while (arg1 > 0) {
         p = (u8 *) fn_80257470(arg0, arg1, 0x40);
@@ -13702,12 +13706,12 @@ s32 fn_80271B58(s32 arg0, s32 arg1, void *arg2) {
             return 0;
         }
         b7 = p[7];
-        offset = (s32)(p - (u8 *) arg0);
         b4 = p[4];
-        b5 = p[5];
+        offset = (s32)(p - (u8 *) arg0);
         b6 = p[6];
         arg0 += offset + 1;
         arg1 -= offset + 1;
+        b5 = p[5];
         b8 = p[8];
         b9 = p[9];
         b10 = p[10];
@@ -14860,26 +14864,29 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 
 void fn_802790B4(u8 *arg0) {
 typedef struct { s32 v[8]; } Blk20;
+typedef struct { s32 state; Blk20 data; s32 t; s32 n; } Out;
+typedef struct { s32 pad; Blk20 data; } In;
+typedef struct { u8 pad[0x24]; s32 t; } Base;
 void fn_8027F824(s32 *, s32 *, s32 *);
-u8 *src = arg0 + 0xE58;
-u8 *base = arg0 + 0xDD4;
-u8 *dst = arg0 + 0xEB0;
+In *src = (In *)(arg0 + 0xE58);
+Base *base = (Base *)(arg0 + 0xDD4);
+Out *dst = (Out *)(arg0 + 0xEB0);
 Blk20 tmp;
 s32 t, n;
 s32 flag;
-if (M2C_FIELD(dst, s32 *, 0) == 0) {
+if (dst->state == 0) {
 flag = 0;
-tmp = *(Blk20 *)(src + 4);
+tmp = src->data;
 switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
 case 2: flag = 1; break;
 case 3: flag = 1; break;
 }
 if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
 fn_8027F824(tmp.v, &t, &n);
-*(Blk20 *)(dst + 4) = tmp;
-M2C_FIELD(dst, s32 *, 0x24) = t - M2C_FIELD(base, s32 *, 0x24);
-M2C_FIELD(dst, s32 *, 0x28) = n;
-M2C_FIELD(dst, s32 *, 0) = 1;
+dst->data = tmp;
+dst->t = t - base->t;
+dst->n = n;
+dst->state = 1;
 }
 }
 
@@ -15205,9 +15212,10 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     t[4] = 0;
     addr = base + stride;
     for (i = 0; i < (count - 1 < 16 ? count - 1 : 16); i++) {
-        t[5 + i * 2] = addr;
+        t[5] = addr;
         addr += stride;
-        t[6 + i * 2] = 0;
+        t[6] = 0;
+        t += 2;
     }
     return 0;
 }
