@@ -60,8 +60,8 @@ static inline s32 GetGaugeLevel(void *data, s32 kind) {
     s32 fn_801C0B18(s32);
     extern s32 lbl_8056FFBC;
     if (data == NULL) return 0;
-    if (kind == 0) return (s16)(M2C_FIELD(lbl_8056FFBC, s16 (**)[8], 0x50)[fn_801C0B18((s32)data)][0x110] / M2C_FIELD(data, s16 *, 0x7E));
-    if (kind == 1) return (s16)(M2C_FIELD(lbl_8056FFBC, s16 (**)[8], 0x50)[fn_801C0B18((s32)data)][0x111] / M2C_FIELD(data, s16 *, 0x7E));
+    if (kind == 0) return (s16)(((s16 (*)[8])(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + 0x220))[fn_801C0B18((s32)data)][0] / M2C_FIELD(data, s16 *, 0x7E));
+    if (kind == 1) return (s16)(((s16 (*)[8])(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + 0x220))[fn_801C0B18((s32)data)][1] / M2C_FIELD(data, s16 *, 0x7E));
     return 0;
 }
 
@@ -409,11 +409,10 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
     M2C_UNK fn_8015927C(void *, f32);
     M2C_UNK fn_801590DC(void *, f32);
-    typedef struct { s32 enabled; s32 index; u8 pad[0x1C]; } Entry;
-    extern Entry lbl_804027B8[];
+    extern struct Entry804027B8 lbl_804027B8[];
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057305C, lbl_80573048;
-    Entry *e;
+    struct Entry804027B8 *e;
     s32 level;
     f32 t;
     void *obj;
