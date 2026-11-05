@@ -1,5 +1,18 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
+    typedef struct {
+        s32 f0;
+        s32 f4;
+        s32 count;
+    } ScriptRef;
+    typedef struct {
+        s32 f0;
+        ScriptRef *ptr;
+        s32 f8;
+        s32 fC;
+        void *f10;
+    } ScriptTmp;
+
 static inline void *GetIndexedEntry76(void *list,u32 index) {
 if(index>=M2C_FIELD(M2C_FIELD(list,void**,0x14),u32*,0x18)) return NULL;
 return M2C_FIELD(list,void***,0x1C)[index];
