@@ -9676,7 +9676,7 @@ void fn_80108B64(void *arg0) {
     }
 }
 
-s32 fn_80108C0C(s32 arg0, void *arg1, s32 arg2) {
+s32 fn_80108C0C(void *arg0, void *arg1, s32 arg2) {
 M2C_UNK fn_801474CC(void *,s32,s32,s32);
 M2C_UNK fn_8019F2E8();
 void *fn_800A6B60();
@@ -9684,14 +9684,13 @@ extern u8 lbl_803FB560[],lbl_803BC9E8[];
 extern const f32 lbl_805726D0;
 extern s32 lbl_8056FFBC;
 void *obj; BOOL inactive;
-TalkBlockInit *self=(TalkBlockInit*)arg0;
 fn_801474CC((void*)arg0,(s32)arg1,10,arg2);
-self->tag=0x4C544B42;
-self->vtable10=lbl_803FB560;
-self->vtable14=lbl_803FB560+12;
-self->state34=0;
-self->timer38=lbl_805726D0;
-self->state3C=0;
+M2C_FIELD(arg0,void**,0x10)=lbl_803FB560;
+M2C_FIELD(arg0,void**,0x14)=lbl_803FB560+12;
+M2C_FIELD(arg0,u32*,0)=0x4C544B42;
+M2C_FIELD(arg0,s32*,0x34)=0;
+M2C_FIELD(arg0,f32*,0x38)=lbl_805726D0;
+M2C_FIELD(arg0,s32*,0x3C)=0;
 obj=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,1,0);
 if(obj && SelectionStateIs(obj,0)) M2C_FIELD(arg0,s32*,240)=1; else M2C_FIELD(arg0,s32*,240)=0;
 obj=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,3,0);
@@ -9701,7 +9700,7 @@ if(obj && SelectionStateIs(obj,0)) M2C_FIELD(arg0,s32*,248)=1; else M2C_FIELD(ar
 obj=fn_800A6B60();
 M2C_FIELD(obj,u32*,0x18)|=0x0EF08000;
 fn_8000ECA8(lbl_803BC9E8);
-return arg0;
+return (s32)arg0;
 }
 
 #pragma dont_inline on
@@ -15684,8 +15683,9 @@ extern s32 lbl_8056FFBC,lbl_8056FF88;
 extern const f32 lbl_80572940,lbl_80572944,lbl_80572948,lbl_8057294C,lbl_80572950,lbl_80572954;
 void *other; void *owner;
 if(arg1==0x30){
+owner=(void *)lbl_8056FF88;
 other=M2C_FIELD(lbl_8056FFBC,void **,0xBB4);
-if(lbl_8056FF88) owner=M2C_FIELD(lbl_8056FF88,void **,0x88); else owner=0;
+if(owner) owner=M2C_FIELD(owner,void **,0x88); else owner=0;
 fn_801AF724(owner,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x90),M2C_FIELD(other,s32 *,0x90),0,1,lbl_80572944,lbl_80572940,lbl_80572940);
 if(lbl_8056FF88) owner=M2C_FIELD(lbl_8056FF88,void **,0x88); else owner=0;
 fn_801AF724(owner,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x90),M2C_FIELD(other,s32 *,0x90),0,1,lbl_80572948,lbl_80572940,lbl_80572940);
