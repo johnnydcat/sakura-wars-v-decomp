@@ -13041,8 +13041,8 @@ s32 fn_800431C4(void) {
 M2C_UNK fn_80043300(void *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
  void fn_80022978(void *);
  void *fn_8001FE80(void *,s32);
- void *data; void *table; void *found;
- u32 index,count,raw;
+ void *data; u32 count; void *found;
+ u32 index; void *table; u32 raw;
  fn_80022978(arg0);
  data=M2C_FIELD(arg0,void **,0x28);
  M2C_FIELD(arg0,void **,4)=lbl_803E5E38;
