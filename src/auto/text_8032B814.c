@@ -151,7 +151,7 @@ extern "C" u16 fn_8032CA20(void *arg0, const u16 *str, u16 dstIdx, u16 strLen) {
 
 #pragma cplusplus off
 void *fn_8032CAF0(void *arg0, s32 arg1) {
-    void fn_8000D810(void);
+    void fn_8000D810();
 
     if ((arg0 != NULL) && (arg1 > 0)) {
         fn_8000D810();
