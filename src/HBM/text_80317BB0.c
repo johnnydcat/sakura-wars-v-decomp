@@ -1995,7 +1995,9 @@ M2C_FIELD(list,void**,4)=obj;
 }
 }
 
+#pragma global_optimizer off
 M2C_UNK fn_8031B150(s32 arg0,s32 buffer,s32 size) {
+#pragma dont_inline on
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
 void fn_80337C70(void); void fn_803395D0(void); void fn_8033B0D0(void);
 s32 fn_802D3A00(s32,void*); s32 fn_802D3AA0(void*,s32,void*);
@@ -2015,9 +2017,9 @@ M2C_FIELD(arg1,u32*,11812)=0;
 M2C_FIELD(arg1,u8*,23624)=0;
 M2C_FIELD(arg1,u32*,23628)=0;
 M2C_FIELD(arg1,u32*,23632)=0;
-M2C_FIELD(arg1,u8*,35444)=0;
-M2C_FIELD(arg1,u32*,35448)=0;
-M2C_FIELD(arg1,u32*,35452)=0;
+M2C_FIELD(arg1+0x5C58,u8*,11804)=0;
+M2C_FIELD(arg1+0x5C58,u32*,11808)=0;
+M2C_FIELD(arg1+0x5C58,u32*,11812)=0;
 M2C_FIELD(arg1,u8*,47264)=0;
 M2C_FIELD(arg1,u32*,47268)=0;
 M2C_FIELD(arg1,u32*,47272)=0;
@@ -2046,10 +2048,7 @@ irq=OSDisableInterrupts();
 M2C_FIELD(arg1,s32*,0x14348)=fn_8035C5D0((s32)fn_8031AD60);
 OSRestoreInterrupts(irq);
 }
-
 #pragma global_optimizer reset
-#pragma push
-#pragma auto_inline off
 M2C_UNK fn_8031B350() {
     extern void *lbl_804E7350[];
     void fn_8031B3F0(void);
@@ -2549,8 +2548,8 @@ void fn_802C52D0(s32, f32);
 void fn_80317BF0(void *);
 void fn_80319D50(void *);
 void fn_80319D70(void *, f32);
-void fn_8031D050(void *arg0) {
 #pragma dont_inline on
+void fn_8031D050(void *arg0) {
     const f32 *pool = lbl_803D80A8;
     const s32 *tbl;
     void *p;
@@ -2558,7 +2557,7 @@ void fn_8031D050(void *arg0) {
     f32 t;
     t = pool[194] * fn_802C5290();
     M2C_FIELD(arg0, s32 *, 0x84) = (s32)(pool[193] + t);
-    fn_802C52D0(0x7F, 0);
+    fn_802C52D0(0x7F, t);
     for (i = 0; i < 4; i++) {
         fn_80319D70(M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x2AC), M2C_FIELD(arg0, s32 *, 0x84) / pool[195]);
         fn_80319D50(M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x2AC));
@@ -2567,23 +2566,27 @@ void fn_8031D050(void *arg0) {
         if (j < M2C_FIELD(arg0, s32 *, 0x84)) {
             tbl = (const s32 *)((const u8 *)pool + 0x68);
             for (k = 0; k < 74; k++, tbl += 2) {
-                if (tbl[0] == j + 0x15 && tbl[1] == 10) break;
+                if (j + 0x15 == tbl[0] && tbl[1] == 10) goto found1;
             }
-            if (k == 74) k = -1;
+            k = -1;
+found1:
+            p = M2C_FIELD((u8 *)arg0 + k * 4, void **, 0x2F0);
+            fn_80317BF0(p);
+            M2C_FIELD(p, s32 *, 0x14) = 1;
         } else {
             tbl = (const s32 *)((const u8 *)pool + 0x68);
             for (k = 0; k < 74; k++, tbl += 2) {
-                if (tbl[0] == j + 0x15 && tbl[1] == 9) break;
+                if (j + 0x15 == tbl[0] && tbl[1] == 9) goto found2;
             }
-            if (k == 74) k = -1;
+            k = -1;
+found2:
+            p = M2C_FIELD((u8 *)arg0 + k * 4, void **, 0x2F0);
+            fn_80317BF0(p);
+            M2C_FIELD(p, s32 *, 0x14) = 1;
         }
-        p = M2C_FIELD((u8 *)arg0 + k * 4, void **, 0x2F0);
-        fn_80317BF0(p);
-        M2C_FIELD(p, s32 *, 0x14) = 1;
     }
 #pragma dont_inline reset
 }
-
 void fn_8031D250(void *arg0) {
 s16 fn_8035BE50(void); s16 fn_8035BE60(void); s16 fn_8035BE70(void);
 void fn_8035B380(void*,void*);
@@ -2837,8 +2840,7 @@ extern "C" M2C_UNK fn_8034B0C0(void *);
 extern "C" void fn_8034B4F0(void *, s32);
 extern "C" void OSSetAlarm(void *, s64, void (*)(void *, void *));
 #pragma push
-#pragma sdata_threshold 0
-#pragma global_optimizer off
+#pragma sdata2_threshold 0
 extern "C" void fn_80323E10(void *arg0) {
     void (*cb)(s32, s32);
     f32 f;
@@ -2951,7 +2953,7 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
     extern const f32 lbl_803D8408[];
     typedef struct HBMHKey { f32 key; f32 value; f32 slope; } HBMHKey;
     HBMHKey *arg0 = (HBMHKey *)arg0_;
-    s32 hi, lo;
+    s32 lo, hi;
     f32 d;
     BOOL near;
 
@@ -2966,7 +2968,7 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
     while (lo != hi - 1 && lo != hi) {
         BOOL c;
         s32 mid = (lo + hi) / 2;
-        c = f < arg0[mid].key;
+        c = f <= arg0[mid].key;
         if (c) {
             hi = mid;
         }
@@ -2993,6 +2995,7 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
         f32 a;
         f32 q;
         f32 b;
+        f32 q3;
         f32 c;
         f32 h00;
         f32 h01;
@@ -3002,15 +3005,16 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
 
         t = f - arg0[lo].key;
         dur = arg0[hi].key - arg0[lo].key;
-        inv = 1.0f / dur;
+        inv = lbl_803D8408[2] / dur;
         t2 = t * t;
         a = inv * t2;
         q = a * inv;
         b = t * q;
+        q3 = lbl_803D8408[4] * q;
         c = b * inv;
-        h00 = 1.0f + (2.0f * c - 3.0f * q);
-        h01 = -2.0f * c + 3.0f * q;
-        h10 = t + (b - 2.0f * a);
+        h00 = lbl_803D8408[2] + (lbl_803D8408[3] * c - q3);
+        h01 = -lbl_803D8408[3] * c + q3;
+        h10 = t + (b - lbl_803D8408[3] * a);
         h11 = b - a;
         v = arg0[lo].value * h00 + arg0[hi].value * h01;
         v += arg0[lo].slope * h10;
