@@ -865,6 +865,50 @@ s32 fn_8033C3D0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
+s32 fn_8033C4D0(s32 arg0, void *arg1, s32 arg2) {
+    extern s32 hid_8056F814;
+    void *iosAllocAligned(s32, u32, u32);
+    s32 __ios_Ipc2(void *, s32);
+    M2C_UNK DCFlushRange(void *, s32);
+    void *req;
+    void **rp;
+    void *r;
+    s32 ret;
+
+    rp = &req;
+    ret = 0;
+    if (rp == NULL) {
+        ret = -4;
+    } else {
+        r = iosAllocAligned(hid_8056F814, 0x40, 0x20);
+        *rp = r;
+        if (r == NULL) {
+            ret = -0x16;
+        } else {
+            M2C_FIELD(r, s32 *, 0x20) = 0;
+            M2C_FIELD(*rp, s32 *, 0x24) = 0;
+            M2C_FIELD(*rp, s32 *, 0x28) = 0;
+            M2C_FIELD(r, s32 *, 0) = 4;
+            M2C_FIELD(r, s32 *, 8) = arg0;
+        }
+    }
+    if (ret == 0) {
+        r = req;
+        ret = 0;
+        if (r == NULL) {
+            ret = -4;
+        } else {
+            M2C_FIELD(r, void **, 0xC) = arg1 != NULL ? (u8 *) arg1 + 0x80000000 : NULL;
+            M2C_FIELD(r, s32 *, 0x10) = arg2;
+            DCFlushRange(arg1, arg2);
+        }
+        if (ret == 0) {
+            ret = __ios_Ipc2(req, 0);
+        }
+    }
+    return ret;
+}
+
 s32 fn_8033C5E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 hid_8056F814;
     void *iosAllocAligned(s32, u32, u32);
@@ -5279,13 +5323,13 @@ u8 buf[0x20];
 s8 value=arg0;
 u8 *base;
 s32 level;
-u32 id;
 s32 result;
+s32 found;
 u16 offset;
-id=arg1;
+u32 table;
 level=OSDisableInterrupts();
 base=ConfBuf_804EF2E0;
-if(id<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (offset=((u16*)(base+ItemIDOffsetTblOffset_80570818))[-id])!=0)
+if(arg1<lbl_80570814 && (table=ItemIDOffsetTblOffset_80570818)!=0 && (offset=*(u16*)(&base[table] + (-(s32)arg1 << 1)))!=0)
 result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
 else result=0;
 if(result) {
@@ -5294,15 +5338,15 @@ if(fn_8021864C(M2C_FIELD(buf,void**,0x18),&value,M2C_FIELD(buf,s32*,0x10))) {
 memcpy(M2C_FIELD(buf,void**,0x18),&value,M2C_FIELD(buf,s32*,0x10));
 lbl_8057081D=1;
 }
-result=1;
+found=1;
 goto done;
 }
-fn_80357DC0(id);
+fn_80357DC0(arg1);
 }
-result=fn_80357F60(id,0x60,&value,0);
+found=fn_80357F60(arg1,0x60,&value,0);
 done:
 OSRestoreInterrupts(level);
-return result;
+return found;
 }
 
 #pragma dont_inline off
