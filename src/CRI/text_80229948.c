@@ -905,17 +905,15 @@ s32 fn_8022BB2C(void *arg0, s32 arg1, void *arg2) {
     void fn_8022FE18(void *, void *);
     void fn_802371DC(void);
     void fn_802371E0(void);
-    s32 ret;
     s32 n;
-    s32 base;
+    s32 ret;
 
     if (fn_8022F074(M2C_FIELD(arg0, void **, 0x4)) != 1) {
         fn_8022F2E8(M2C_FIELD(arg0, s32 *, 0x4));
     }
     fn_802371DC();
-    base = M2C_FIELD(arg0, s32 *, 0x10);
-    n = M2C_FIELD(arg0, s32 *, 0xC) - base;
-    M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x2C) + base;
+    M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x2C) + M2C_FIELD(arg0, s32 *, 0x10);
+    n = M2C_FIELD(arg0, s32 *, 0xC) - M2C_FIELD(arg0, s32 *, 0x10);
     if (arg1 < n) {
         n = arg1;
     }
@@ -6508,6 +6506,8 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8*,...);
@@ -6528,8 +6528,7 @@ state->state=0;
 HookCallback_Invoke(&state->callbacks[1]);
 }
 }
-
-#pragma use_lmw_stmw reset
+#pragma pop
 
 M2C_UNK fn_80245738(M2C_UNK arg0) {
     if (lbl_804611A0[arg0].fn != NULL) {
@@ -7038,6 +7037,24 @@ s32 fn_80248100(u8 *arg0) {
     }
     obj = M2C_FIELD(arg0 + (((s8)arg0[3] - 1) * 4), u8 **, 0x30);
     return M2C_FIELD(*(void **)obj, u32 (**)(void *, s32), 0x24)(obj, 0) >> 1;
+}
+
+void fn_802489F4(void) {
+void fn_8024750C(void); void fn_80247510(void);
+void fn_8024815C(void *); void fn_802484B8(void *); void fn_802482AC(void *); void fn_80248894(void *);
+extern u8 lbl_80461350[];
+u8 *p;
+u32 i;
+fn_8024750C();
+for(i=0,p=lbl_80461350;i<16;i++,p+=0xE4) {
+if(p[0]==1 && p!=0) {
+if((p==0?-1:((p[1]>>1)&1))==1) fn_8024815C(p);
+if((p==0?-1:(p[1]&1))==1) {
+if(M2C_FIELD(p,s32 *,0xB4)==1) fn_802484B8(p); else fn_802482AC(p);
+} else if((p==0?-1:((p[1]>>1)&1))==1 && M2C_FIELD(p,s32 *,0x74)<M2C_FIELD(p,s32 *,0x18)) fn_80248894(p);
+}
+}
+fn_80247510();
 }
 
 void fn_80248AF8(void *arg0, s32 arg1) {
