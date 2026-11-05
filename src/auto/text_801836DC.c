@@ -1,6 +1,10 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+M2C_UNK fn_801BC0DC(void *);
+M2C_UNK fn_8036AF3C(s32, f32);
+M2C_UNK fn_8036AF68(s32, f32);
+M2C_UNK fn_8036B39C(void *, f32);
 
 M2C_UNK fn_803ABC60();
 M2C_UNK fn_801BFC14(s32);
@@ -5776,12 +5780,12 @@ void *fn_8019FD64(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
     p = fn_8001787C(0x80);
     if (p != NULL) {
-        p = fn_8019A444(p, arg0, arg0 != NULL ? (u8 *)arg0 + 0x34 : NULL);
+        p = fn_8019A444(p, arg0, arg0 != NULL ? (u8 *)arg0 + 0x34 : (u8 *)arg0);
     }
     M2C_FIELD(arg0, void **, 0x6C) = p;
     p = fn_8001787C(0x98);
     if (p != NULL) {
-        p = fn_80187CF0(p, arg0, arg0 != NULL ? (u8 *)arg0 + 0x34 : NULL);
+        p = fn_80187CF0(p, arg0, arg0 != NULL ? (u8 *)arg0 + 0x34 : (u8 *)arg0);
     }
     M2C_FIELD(arg0, void **, 0x70) = p;
     p = fn_8001787C(0x54);
