@@ -29,6 +29,11 @@ typedef struct decimal {
         u8 text[36];
     } sig;
 } decimal;
+typedef struct decform {
+    char style;
+    char unk1;
+    s16 digits;
+} decform;
 static inline int __must_round(const decimal *d, int digits) {
     u8 const *e;
     u8 const *i = d->sig.text + digits;
@@ -625,8 +630,8 @@ void fn_80217094(decimal *dst, f64 x) {
 }
 
 void fn_802171F8(void *f, f64 x, decimal *d) {
+ int digits = M2C_FIELD(f, s16 *, 2);
  int i;
- s16 digits = M2C_FIELD(f, s16 *, 2);
  fn_80217094(d, x);
  if (d->sig.text[0] > 9) return;
  if (digits > 36) digits = 36;
