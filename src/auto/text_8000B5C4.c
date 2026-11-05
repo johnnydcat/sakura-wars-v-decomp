@@ -1166,7 +1166,7 @@ extern "C" void fn_8001169C(s32);
 extern "C" s32 fn_80011F48(s32,s32);
 extern "C" s32 fn_80354860();
 extern "C" void fn_80308CE0();
-extern "C" void fn_803547C0(s32,s32,s32,s32);
+extern "C" s32 fn_803547C0(s32,s32,s32,s32);
 extern "C" void OSReport(const char *,...);
 extern "C" void *fn_8000D2F0(void *arg0,s32 arg1) {
 extern u8 lbl_803DE048[];
