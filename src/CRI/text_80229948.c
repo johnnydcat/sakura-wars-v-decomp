@@ -2827,7 +2827,7 @@ void fn_802474EC(void *);
 void fn_802360C0(void *arg0) {
 s16 type = M2C_FIELD(arg0,s16 *,0x98);
 void (*cb)(s32,s32,s32);
-s32 prev, current, size, delta;
+s32 size, current, prev, delta;
 if(type==0) fn_80235F98(arg0);
 else if(type==10) fn_80233AA4((s32)arg0);
 else if(type==2) fn_80246190(arg0);
