@@ -215,6 +215,12 @@ struct PmfObj {
 };
 typedef void (PmfObj::*PmfFn)(void *);
 typedef void (PmfObj::*PmfFn3)(void *, s32, s32);
+struct VBase4Update {
+    u8 pad[4];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(s32, f32);
+    virtual void v08(); virtual void v09(s32, f32); virtual void v10(s32, f32);
+};
 struct VBase4Args {
     u8 pad[4];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
