@@ -1225,11 +1225,17 @@ void fn_8008ACA8(void *arg0) {
     M2C_UNK fn_8009AE54(s32,Variant*);
     M2C_UNK fn_8037D0E8(void*,M2C_UNK);
     Variant v,v2;
-    s32 manager,count;
+    s32 manager,count,value;
     void *obj;
     manager=fn_80095D1C(0x108);
-    if(fn_8007C7A4(manager,VariantInt((Variant*)((u8*)arg0+0x14)))!=0) {
-        fn_8007C244(manager,VariantInt((Variant*)((u8*)arg0+0x14)));
+if(M2C_FIELD(arg0,s32*,0x24)==0) value=M2C_FIELD(arg0,s32*,0x14);
+    else if(M2C_FIELD(arg0,s32*,0x24)==1) value=(s32)M2C_FIELD(arg0,f32*,0x14);
+    else value=0;
+    if(fn_8007C7A4(manager,value)!=0) {
+if(M2C_FIELD(arg0,s32*,0x24)==0) value=M2C_FIELD(arg0,s32*,0x14);
+    else if(M2C_FIELD(arg0,s32*,0x24)==1) value=(s32)M2C_FIELD(arg0,f32*,0x14);
+    else value=0;
+        fn_8007C244(manager,value);
 
         v.obj=NULL;
         v.value.i=0;
@@ -1245,7 +1251,10 @@ void fn_8008ACA8(void *arg0) {
             }
         }
     } else if(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x294),void**,0x650),s32*,0x1C)<=0) {
-        fn_8007C244(manager,VariantInt((Variant*)((u8*)arg0+0x14)));
+if(M2C_FIELD(arg0,s32*,0x24)==0) value=M2C_FIELD(arg0,s32*,0x14);
+    else if(M2C_FIELD(arg0,s32*,0x24)==1) value=(s32)M2C_FIELD(arg0,f32*,0x14);
+    else value=0;
+        fn_8007C244(manager,value);
 
         v2.obj=NULL;
         v2.value.i=0;
