@@ -1182,6 +1182,7 @@ void fn_801E5F5C(void *arg0, s8 *arg1) {
     }
 }
 
+#pragma dont_inline off
 #pragma cplusplus on
 extern "C" s32 fn_801E6010(void *arg0, s8 *arg1) {
 s32 fn_801E9438(void *, s32);
@@ -1189,31 +1190,32 @@ s32 fn_801EEF90(void *, void **);
 M2C_UNK fn_8037D0E8(void *, s32);
 void *fn_803ACD98(void *, s8 *, s32, s32);
 s32 strlen(s8 *);
-void *str;
+struct { void *ptr; } value;
 void *copy;
-void *obj, *res;
+String6010 *obj;
+void *res;
 s32 len, result, count;
-str=NULL;
-releaseString6010(&str);
+value.ptr=NULL;
+if(&value) { obj=(String6010*)value.ptr; if(obj) { count=obj->refs-1; obj->refs=count; if(count==0) fn_8037D0E8(obj,0); } }
 if(arg1 && *arg1){
 len=strlen(arg1);
 if(!arg1 || len<=0) res=NULL;
-else res=fn_803ACD98(&str,arg1,len,0);
-str=res;
-}else str=NULL;
+else res=fn_803ACD98(&value.ptr,arg1,len,0);
+value.ptr=res;
+}else value.ptr=NULL;
 if(fn_801E9438(arg0,7)){
-obj=str;
-if(obj) ++M2C_FIELD(obj,s32*,8);
+obj=(String6010*)value.ptr;
+if(obj) ++obj->refs;
 copy=obj;
 result=fn_801EEF90(M2C_FIELD(arg0,void**,0xB0),&copy);
-obj=copy;
-if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0);
-obj=str;
-if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0);
+obj=(String6010*)copy;
+if(obj && --obj->refs==0) fn_8037D0E8(obj,0);
+obj=(String6010*)value.ptr;
+if(obj && --obj->refs==0) fn_8037D0E8(obj,0);
 return result;
 }
-obj=str;
-if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0);
+obj=(String6010*)value.ptr;
+if(obj && --obj->refs==0) fn_8037D0E8(obj,0);
 return -1;
 }
 #pragma cplusplus reset
