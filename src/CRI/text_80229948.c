@@ -14821,3 +14821,8 @@ void fn_80293250(void) {
         M2C_FIELD(lbl_8057013C, s8 *, 0x22) = 0;
     }
 }
+static inline void cri_report_425F4(void *buffer, void *prefix, void *message) {
+fn_80249918(buffer,64,prefix);
+fn_8024992C(buffer,64,message);
+fn_80244D04(buffer);
+}
