@@ -193,6 +193,13 @@ static inline s32 TaskObjSlot1(void *obj, s32 arg) {
     return ((TaskObj *) obj)->slot1(arg);
 }
 
+static inline BOOL TaskObjReady(void *obj) {
+    while (M2C_FIELD(obj, s32 *, 0x44) != 0) {
+    }
+    return M2C_FIELD(obj, u8 *, 0x4A) == 0;
+}
+
+
 struct TaskQueue {
     s32 count;
     u8 pad04[0xC];
