@@ -8,6 +8,12 @@ extern u8 lbl_803EDC48[];
 #pragma cplusplus on
 static inline bool ListIsEmpty(void *list) { return M2C_FIELD(list, s32 *, 0x34) == 0; }
 #pragma cplusplus reset
+#pragma cplusplus on
+struct VSlot10Arg {
+    u8 pad[0x10];
+    virtual void v00(s32);
+};
+#pragma cplusplus reset
 struct Unk803ED228 { s32 a, b, c; };
 void *fn_800D85C8(void *, s32);
 typedef struct Transform7230 {
