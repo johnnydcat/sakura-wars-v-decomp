@@ -21390,7 +21390,7 @@ void fn_8004E4EC(void *arg0) {
 s32 fn_8004E604(void *arg0, s32 arg1) {
 extern const f32 lbl_80571490;
 s32 off=0; u32 v; void *obj; void *other; f32 *p; f32 t; s32 result; u16 base;
-f64 fn_8004E7C4(void *,s32,f32,f32);
+f32 fn_8004E7C4(void *,s32,f32,f32);
 s32 fn_8038155C();
 v=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,8);
 switch ((s32)SwapU32_80048E44(v)) {
@@ -21409,7 +21409,7 @@ M2C_FIELD(arg0,f32 *,0x54)=fn_8004E7C4(arg0,off+2,SwapF32p_8004747C(p+5),SwapF32
 if(lbl_80571490==M2C_FIELD(arg0,f32 *,0x4C)){M2C_FIELD(arg0,f32 *,0x34)=M2C_FIELD(arg0,f32 *,0x3C); return 0;} return 1;
 }
 #pragma dont_inline reset
-f64 fn_8004E7C4(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
+f32 fn_8004E7C4(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     f32 fn_800233F0(s32);
     f32 fn_8039E128(f32);
     u32 raw;
@@ -21811,8 +21811,13 @@ u32 i;
 u8 *buffer,*out;
 f32 *entry;
 f32 time;
-f32 v1,v2,v3,v4,v5,v6,v0;
-u32 u1,u2,u3,u4,u5,u6,u0;
+u32 u1;f32 v1;
+u32 u2;f32 v2;
+u32 u3;f32 v3;
+u32 u4;f32 v4;
+u32 u5;f32 v5;
+u32 u6;f32 v6;
+u32 u0;f32 v0;
 f32 a1,a2,a3,a4,a5,a6;
 M2C_FIELD(arg0,void**,0x30)=M2C_FIELD(arg0,void**,0x1C);
 while(M2C_FIELD(arg0,void**,0x30) && fn_80022E70(M2C_FIELD(arg0,void**,0x30)))
