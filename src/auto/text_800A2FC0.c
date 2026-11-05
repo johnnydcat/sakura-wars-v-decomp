@@ -1,5 +1,9 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+void fn_80011CE8(s32, f32);
+void *fn_802939F0(void);
+void fn_80294250(void *, s32, f32);
+extern u8 lbl_803EDC48[];
 #pragma cplusplus on
 static inline bool ListIsEmpty(void *list) { return M2C_FIELD(list, s32 *, 0x34) == 0; }
 #pragma cplusplus reset
