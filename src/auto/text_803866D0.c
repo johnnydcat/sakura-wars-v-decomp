@@ -1201,16 +1201,17 @@ void fn_8038D0F4(void) {
 
 #pragma scheduling on
 #pragma use_lmw_stmw on
-M2C_UNK fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
+M2C_UNK fn_8038D124(void * __restrict arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038CDD8(void*,void*,void*,s32,void*);
 void fn_8038C8B4(void);
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
+u32 type=M2C_FIELD(arg0,u32*,0)>>28;
 s32 mode=0;
-lbl_80570AF0=M2C_FIELD(arg0,u32*,0)>>28;
-switch(lbl_80570AF0) {
+lbl_80570AF0=type;
+switch(type) {
 case 0: case 1:
 if(lbl_8056FB10!=-1) return;
 break;
@@ -1496,7 +1497,7 @@ void fn_8038DE78(void *arg0) {
 #pragma global_optimizer off
 M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputCount, f32 arg4) {
  void fn_8039EBFC();
- M2C_UNK fn_8039EF84(s32,s32,f32,f32);
+ 
  void fn_8039FBA4(f32 *,f32 *);
  extern const f32 lbl_80575958, lbl_8057595C;
  f32 one, zero;
@@ -2364,8 +2365,6 @@ void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, void *arg4, void *arg5,
     f32 *start;
     f32 *end;
     f32 scale;
-    f32 a;
-    f32 b;
 
     f4 = M2C_FIELD(arg5, f32 *, 0xE4);
     if (t < f4) {
@@ -2387,25 +2386,17 @@ void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, void *arg4, void *arg5,
         }
     }
 
-    b = end[0];
-    a = start[0];
     scale = lbl_805759AC * M2C_FIELD(arg5, f32 *, 0x100);
-    *arg0 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, lbl_805759AC);
+    *arg0 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (end[0] - start[0]) + start[0]), scale, lbl_805759AC);
 
-    b = end[1];
-    a = start[1];
     scale = lbl_805759AC * M2C_FIELD(arg5, f32 *, 0x104);
-    *arg1 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, lbl_805759AC);
+    *arg1 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (end[1] - start[1]) + start[1]), scale, lbl_805759AC);
 
-    b = end[2];
-    a = start[2];
     scale = lbl_805759AC * M2C_FIELD(arg5, f32 *, 0x108);
-    *arg2 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, lbl_805759AC);
+    *arg2 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (end[2] - start[2]) + start[2]), scale, lbl_805759AC);
 
-    b = end[3];
-    a = start[3];
     scale = lbl_805759AC * M2C_FIELD(arg5, f32 *, 0x10C);
-    *arg3 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (b - a) + a), scale, lbl_805759AC);
+    *arg3 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (end[3] - start[3]) + start[3]), scale, lbl_805759AC);
 }
 
 f32 fn_8039227C(f32 farg0) {
@@ -4952,9 +4943,11 @@ f32 fn_8039AE80(u32 arg0) {
     return (f32) arg0;
 }
 
-void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
+#pragma cplusplus on
+extern "C" void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
     u32 base=(u64)(u32)arg0+offset;
+    s32 displacement;
     s32 index=0;
     while(size>0 && p) {
         u32 b=*p++;
@@ -4962,13 +4955,11 @@ void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
         u32 value=b&0x3F;
         size--;
         if(type==0x40) {
-            s32 displacement;
             index+=value;
             displacement=index*4;
             if(swap) { u32 v=M2C_FIELD(words,u32*,displacement); M2C_FIELD(words,u32*,displacement)=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
             if(M2C_FIELD(words,u32*,displacement)) M2C_FIELD(words,u32*,displacement)+=base;
         } else if(type==0x80) {
-            s32 displacement;
             value=(value<<8)|*p++;
             index+=value;
             size--;
@@ -4976,7 +4967,6 @@ void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
             if(swap) { u32 v=M2C_FIELD(words,u32*,displacement); M2C_FIELD(words,u32*,displacement)=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
             if(M2C_FIELD(words,u32*,displacement)) M2C_FIELD(words,u32*,displacement)+=base;
         } else if(type==0xC0) {
-            s32 displacement;
             value=(value<<24)|(p[0]<<16)|(p[1]<<8)|p[2];
             p+=3;
             size-=3;
@@ -4987,7 +4977,7 @@ void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
         }
     }
 }
-
+#pragma cplusplus reset
 void fn_8039AFEC(u8 *arg0, s32 arg1) {
     void fn_80382D68(s32, s32);
     void fn_8039AEA4(void *, u8 *, s32, s64, s32);
