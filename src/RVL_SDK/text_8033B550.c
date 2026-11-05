@@ -2284,6 +2284,21 @@ s32 fn_80347B50(void *arg0, void *arg1, s32 arg2, void *arg3) {
     return nandConvertErrorCode(fn_80347870(arg0, arg1, (s32) arg3, 1, 1));
 }
 
+s32 nandOpen(s32 name, s32 mode, void *arg, s32 async, s32 priv) {
+s32 ISFS_Open(const char *, s32);
+s32 ISFS_OpenAsync(const char *, s32, void (*)(s32), void *);
+void nandGenerateAbsPath(char *, const char *);
+s32 nandIsPrivatePath(const char *);
+void nandOpenCallback(s32, void *);
+char path[64] = "";
+s32 flags = 0;
+nandGenerateAbsPath(path, (const char *)name);
+if (!priv && nandIsPrivatePath(path)) return -102;
+switch(mode) { case 3: flags=3; break; case 1: flags=1; break; case 2: flags=2; break; }
+if (async) return ISFS_OpenAsync(path,flags,(void (*)(s32))nandOpenCallback,arg);
+return ISFS_Open(path,flags);
+}
+
 s32 fn_80347CF0(s32 arg0, void *arg1, s32 arg2) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
@@ -5326,10 +5341,9 @@ s32 level;
 s32 result;
 s32 found;
 u16 offset;
-u32 table;
 level=OSDisableInterrupts();
 base=ConfBuf_804EF2E0;
-if(arg1<lbl_80570814 && (table=ItemIDOffsetTblOffset_80570818)!=0 && (offset=*(u16*)(&base[table] + (-(s32)arg1 << 1)))!=0)
+if(arg1<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (offset=*(u16*)((-(s32)arg1 << 1) + &base[ItemIDOffsetTblOffset_80570818]))!=0)
 result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
 else result=0;
 if(result) {
