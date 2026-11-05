@@ -9019,7 +9019,18 @@ void fn_80021AC0(void *arg0) {
         node = M2C_FIELD(arg0, void **, 0xC8);
         while (node != NULL) {
             fn_8001F8E8(M2C_FIELD(arg0, void **, 0xC0), M2C_FIELD(arg0, s16 *, 0xD8), i);
-            ((M2C_UNK (*)(void *)) M2C_FIELD(M2C_FIELD(node, void **, 4), void **, 0x3C))(node);
+            {
+#pragma cplusplus on
+                struct NodeVt {
+                    u8 pad[4];
+                    virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03() = 0;
+                    virtual void v04() = 0; virtual void v05() = 0; virtual void v06() = 0; virtual void v07() = 0;
+                    virtual void v08() = 0; virtual void v09() = 0; virtual void v10() = 0; virtual void v11() = 0;
+                    virtual void v12() = 0; virtual void v13() = 0;
+                };
+                ((NodeVt *) node)->v13();
+#pragma cplusplus reset
+            }
             if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC0), void **, 0x18), u32 *, 0) & 4) {
                 f = M2C_FIELD(M2C_FIELD(arg0, void **, 0xB8), f32 *, 0x78);
             } else if (M2C_FIELD(arg0, u16 *, 0x90) & 0x10) {
