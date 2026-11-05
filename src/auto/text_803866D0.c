@@ -1032,26 +1032,26 @@ M2C_UNK fn_8038D85C(void *arg0, void *arg1) {
 
 void fn_8038D90C(void *arg0) {
 u32 swapped;
-s32 outer, middle, inner, count;
 u8 *a,*b,*c,*d;
 u32 *previous,*current;
+s32 outer, middle, inner, count;
 outer=M2C_FIELD(arg0,s16 *,4);
 a=M2C_FIELD(arg0,u8 **,12);
-for(;outer>0;outer--,a+=0x60) {
+for(;outer>0;a+=0x60,outer--) {
 b=M2C_FIELD(a,u8 **,0x24);
 middle=M2C_FIELD(a,s32 *,0x20);
-for(;middle>0;middle--,b+=0x10) {
+for(;middle>0;b+=0x10,middle--) {
 c=M2C_FIELD(b,u8 **,12);
 previous=0;
 inner=M2C_FIELD(b,s32 *,8);
-for(;inner>0;inner--,c+=12) {
+for(;inner>0;c+=12,inner--) {
 d=M2C_FIELD(c,u8 **,8);
 while((count=M2C_FIELD(d,u16 *,0)&0xFFF)!=0) {
 u8 *data=M2C_FIELD(d,u8 **,4);
 current=(u32 *)(data+12);
 swapped=M2C_FIELD(data,u32 *,12);
 M2C_FIELD(data,u32 *,12)=__lwbrx(&swapped,0);
-for(;count>0;count--,current+=4) {
+for(;count>0;current+=4,count--) {
 if(previous && !(*previous&0x4000) && (*current&0x4000)) *previous|=0xA000;
 previous=current;
 }
