@@ -2749,9 +2749,9 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-DVDAsyncRequest *block;
 char *messages;
-s32 result, next, offset, index;
+DVDAsyncRequest *block;
+s32 result, offset, index;
 u32 requests;
 DVDAsyncRequest *entry;
 messages=lbl_804210D0;
@@ -2776,10 +2776,9 @@ lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 lbl_8057056C=arg1;
 block=&lbl_804E6160[index];
-next=lbl_8057055C+1;
-lbl_8057055C=next;
-if(next>=4) { next=0; lbl_8057055C=0; }
-lbl_80570574[next<<5]=0x8D;
+lbl_8057055C++;
+if(lbl_8057055C>=4) lbl_8057055C=0;
+lbl_80570574[lbl_8057055C<<5]=0x8D;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),u32*,4)=arg1;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),u32*,8)=arg2;
 result=IOS_IoctlAsync(lbl_8056F780,0x8D,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x20,(s32)arg0,arg1,(M2C_UNK*)fn_8030A350,block);
@@ -2789,6 +2788,57 @@ block->busy=0;
 return 0;
 }
 return 1;
+}
+
+s32 fn_8030B5C0(s32 arg0, s32 arg1, void *arg2) {
+    extern char lbl_804210D0[];
+    extern DVDAsyncRequest lbl_804E6160[4];
+    extern s32 lbl_8056F780, lbl_8057055C, lbl_80570560;
+    extern u8 *lbl_80570574;
+    extern u8 lbl_80570558;
+    extern M2C_UNK lbl_804E61E0[24];
+    M2C_UNK OSReport(const void *, ...);
+    s32 IOS_IoctlAsync(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK*, void*);
+    s32 result, next, offset, index;
+    DVDAsyncRequest *entry, *block;
+    char *messages = lbl_804210D0;
+    u8 *requests = (u8 *)lbl_804E6160;
+
+    index = lbl_80570560;
+    lbl_80570558 = 1;
+    offset = index << 5;
+    entry = (DVDAsyncRequest *)(requests + offset);
+    if ((u32)(entry->busy != 0) == 1) {
+        OSReport(messages + 0x240, index);
+        OSReport(messages + 0x278);
+        while (1) {}
+    }
+    if (entry->magic != 0xFEEBDAED) {
+        OSReport(messages + 0x2A8);
+        while (1) {}
+    }
+    *(s32 *)(requests + offset) = (s32)arg2;
+    entry->active = 1;
+    entry->busy = 1;
+    lbl_80570560 = index + 1;
+    if (lbl_80570560 >= 4) lbl_80570560 = 0;
+    block = &lbl_804E6160[index];
+    next = lbl_8057055C + 1;
+    lbl_8057055C = next;
+    if (next >= 4) {
+        next = 0;
+        lbl_8057055C = 0;
+    }
+    lbl_80570574[next << 5] = 0xE3;
+    M2C_FIELD(lbl_80570574 + (lbl_8057055C << 5), u32 *, 4) = arg0;
+    M2C_FIELD(lbl_80570574 + (lbl_8057055C << 5), u32 *, 8) = arg1;
+    result = IOS_IoctlAsync(lbl_8056F780, 0xE3, (s32)(lbl_80570574 + (lbl_8057055C << 5)), 0x20, (M2C_UNK)lbl_804E61E0, 0x20, (M2C_UNK*)fn_8030A350, block);
+    if (result != 0) {
+        OSReport(messages + 0x6E8, result);
+        block->busy = 0;
+        return 0;
+    }
+    return 1;
 }
 
 s32 fn_8030B760(s32 arg0, s32 arg1) {
@@ -3080,11 +3130,10 @@ entry->active=1;
 entry->busy=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
-next=lbl_8057055C+1;
-lbl_8057055C=next;
+lbl_8057055C++;
 block=&lbl_804E6160[index];
-if(next>=4) { next=0; lbl_8057055C=0; }
-lbl_80570574[next<<5]=0xE4;
+if(lbl_8057055C>=4) { lbl_8057055C=0; }
+lbl_80570574[lbl_8057055C<<5]=0xE4;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),u32*,4)=arg0;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),u32*,8)=arg1;
 result=IOS_IoctlAsync(lbl_8056F780,0xE4,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x20,(M2C_UNK)lbl_804E61E0,0x20,(M2C_UNK*)fn_8030A350,block);
@@ -5389,9 +5438,10 @@ void *gx=__GXData;
 void fn_803121E0(void);
 void __GXInitRevisionBits(void);
 void fn_802D5380(void);
+void fn_80313770(void);
 if(M2C_FIELD(gx,u8*,0x5FA) && fn_80312050()){
 {
-u32 lo,hi,prev;
+u32 prev,hi,lo;
 u32 mem;
 mem=(u32)__memReg;
 hi=*(volatile u16*)(mem+0x4E);
@@ -5402,7 +5452,7 @@ do{
 start=OSGetTime();
 while((s64)OSGetTime()-start<=8){}
 {
-u32 hi,prev,lo;
+u32 prev,lo,hi;
 u32 mem;
 mem=(u32)__memReg;
 hi=*(volatile u16*)(mem+0x4E);
@@ -5424,6 +5474,7 @@ if(fn_80312050()) {
 fn_803121E0();
 __GXInitRevisionBits();
 M2C_FIELD(gx,u32*,0x5FC)=0;
+if(M2C_FIELD(gx,u32*,0x5FC)) fn_80313770();
 *(volatile u32*)0xCC008000=0;
 *(volatile u32*)0xCC008000=0;
 *(volatile u32*)0xCC008000=0;
