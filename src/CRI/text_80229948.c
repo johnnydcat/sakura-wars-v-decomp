@@ -6397,19 +6397,16 @@ M2C_UNK fn_80244058(s32 arg0, s32 arg1) {
     extern u8 lbl_803CDF90[336];
     u8 sp48[64], sp8[64];
     s32 result;
-    u8 *message;
     void *node;
 
     if (!arg0) {
-        message = lbl_803CDF90 + 12;
         fn_80249918(sp48, 64, lbl_803CDF90 + 0xA7);
-        fn_8024992C(sp48, 64, message);
+        fn_8024992C(sp48, 64, lbl_803CDF90 + 12);
         fn_80244D04(sp48);
         return 0;
     } else if (!M2C_FIELD(arg0, s8 *, 4)) {
-        message = lbl_803CDF90 + 0x33;
         fn_80249918(sp8, 64, lbl_803CDF90 + 0xB3);
-        fn_8024992C(sp8, 64, message);
+        fn_8024992C(sp8, 64, lbl_803CDF90 + 0x33);
         fn_80244D04(sp8);
         return 0;
     } else if (arg1 > 3U) {
@@ -19729,4 +19726,8 @@ s32 fn_8028462C(void *arg0, s32 arg1, s32 *arg2) {
     *arg2=fn_80282404((u8 *)found+0x24,fn_80282748(0x24,0x25));
     return 1;
 }
+#pragma use_lmw_stmw reset
+typedef struct Info8026C31C { u32 words[8]; } Info8026C31C;
+#pragma use_lmw_stmw on
+s32 fn_8026C31C(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) { return 0; }
 #pragma use_lmw_stmw reset
