@@ -3523,12 +3523,12 @@ s32 fn_8036EF40(void *arg0, f32 farg0) {
  fn_8039E5C8(p);
  z = p[2]-farg0;
  if(z > -M2C_FIELD(arg0,f32*,0x60) || p[2]+farg0 < -M2C_FIELD(arg0,f32*,0x64)) return 0;
- y=p[1];
  scale=M2C_FIELD(arg0,f32*,0x5C);
  inv=lbl_80575740/z;
  yoff=M2C_FIELD(arg0,f32*,0x50);
  xs=inv*(M2C_FIELD(arg0,f32*,0x54)*scale);
  ys=inv*-(M2C_FIELD(arg0,f32*,0x58)*scale);
+ y=p[1];
  if(ys*(y-farg0)+yoff < M2C_FIELD(arg0,f32*,0x40)) return 0;
  if(ys*(y+farg0)+yoff > M2C_FIELD(arg0,f32*,0x48)) return 0;
  x=p[0];
@@ -5073,10 +5073,12 @@ M2C_UNK fn_803171C0(f32,f32,f32,f32,f32,f32);
 M2C_UNK fn_80317210(s32,s32,s32,s32);
 M2C_UNK fn_8039FE44(s32);
 void *p;
+s32 height;
 u8 *state=lbl_8050D7E0;
 if(lbl_80570A44){p=M2C_FIELD(lbl_80570A44,void**,0x3C);
 if(M2C_FIELD(p,s32*,0x94)){
-fn_80313F20(0,(u16)(s32)M2C_FIELD(state,f32*,0xC8),M2C_FIELD(p,u16*,0x6C),M2C_FIELD(p,u16*,0x6E));
+height=M2C_FIELD(state,f32*,0xC8);
+fn_80313F20(0,(u16)height,M2C_FIELD(p,u16*,0x6C),M2C_FIELD(p,u16*,0x6E));
 fn_80313F90(M2C_FIELD(p,u16*,0x6C),M2C_FIELD(p,u16*,0x6E),M2C_FIELD(p,s32*,0x7C),0);
 fn_80314590(M2C_FIELD(p,s32*,0x94),0);fn_803133F0();
 }}
@@ -5593,7 +5595,7 @@ void *fn_80375028(s32 *arg0) {
 }
 
 void *fn_803750B8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_8037A490(void *);
+    void *fn_8037A490();
     extern M2C_UNK lbl_804393A0[14];
 
     fn_8037A490(arg0);
@@ -5612,7 +5614,7 @@ void *fn_803750B8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void *fn_80375144(void *arg0, void *arg1, s32 arg2) {
-    void fn_8037A490();
+    void *fn_8037A490();
     extern M2C_UNK lbl_804393A0[14];
 
     fn_8037A490(arg0, M2C_FIELD(arg1, s32 *, 0x18), M2C_FIELD(arg1, s32 *, 0x1C));
@@ -9234,7 +9236,7 @@ void fn_803815AC(void) {
 }
 
 void *fn_803815B8(void *arg0) {
-    void fn_8037A490(void *);
+    void *fn_8037A490();
     extern M2C_UNK lbl_804396D0[14];
 
     fn_8037A490(arg0);
@@ -10007,10 +10009,9 @@ s32 fn_80382B34(void) {
                 fn_80382880(n);
             }
         }
-        while (((Mgr *)lbl_80570AAC)->head != NULL) {
-            fn_80382800((s32)((Mgr *)lbl_80570AAC)->head, -1);
+        for (m = (Mgr *)lbl_80570AAC; m->head != NULL; m = (Mgr *)lbl_80570AAC) {
+            fn_80382800((s32)m->head, -1);
         }
-        m = (Mgr *)lbl_80570AAC;
         m->vt->v10(m);
         if ((Mgr *)lbl_80570AAC != NULL) {
             ((Mgr *)lbl_80570AAC)->vt->v8((Mgr *)lbl_80570AAC, 1);
