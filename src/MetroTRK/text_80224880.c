@@ -2025,6 +2025,8 @@ s32 fn_80228068(s32 arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4) {
     }
 }
 
+#ifndef TRK_ALIGNED_BYTE_HELPERS
+#define TRK_ALIGNED_BYTE_HELPERS
 static inline u8 TRKReadByteAligned(u32 addr) {
     u32 base = addr & ~3;
     return *(u32 *) base >> ((3 - (addr - base)) * 8);
@@ -2037,6 +2039,7 @@ static inline void TRKWriteByteAligned(u32 addr, u8 b) {
     u32 val = (u32) b << ((3 - offset) * 8);
     *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
 }
+#endif
 
 s32 fn_80228114(void) {
     return M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
