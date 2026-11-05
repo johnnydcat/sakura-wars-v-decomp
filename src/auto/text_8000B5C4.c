@@ -13995,6 +13995,31 @@ void fn_8004C830(void *arg0, f32 farg0) {
     }
 }
 
+M2C_UNK fn_8004C920(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+ void fn_80022978();
+ void fn_80022E60(void *);
+ M2C_UNK fn_8004CF88(void *);
+ extern u8 lbl_803E65B8[];
+ extern const f32 lbl_80571470;
+ u32 x;
+ u32 **p;
+ fn_80022978(arg0);
+ M2C_FIELD(arg0,void**,4)=lbl_803E65B8;
+ fn_80022E60(arg0);
+ p=M2C_FIELD(arg0,u32***,0x2C);
+ x=*p[0];
+ if(ABDA_SWAP32(x)<1U) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return (M2C_UNK) arg0; }
+ x=*p[1];
+ if(ABDA_SWAP32(x)==0) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return (M2C_UNK) arg0; }
+ M2C_FIELD(arg0,s32*,0x30)=0;
+ M2C_FIELD(arg0,f32*,0x3C)=lbl_80571470;
+ M2C_FIELD(arg0,s32*,0x40)=0;
+ M2C_FIELD(arg0,f32*,0x4C)=lbl_80571470;
+ M2C_FIELD(arg0,s32*,0x44)=0;
+ fn_8004CF88(arg0);
+ return (M2C_UNK) arg0;
+}
+
 void *fn_8004C9F8(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
