@@ -1201,7 +1201,7 @@ M2C_UNK fn_8000ED4C(char *,...);
 s32 fn_800A6B18(void);
 void *p;
 s32 count,i;
-Elem14 entry;
+struct {s32 unk0; void *unk4; s32 pad8[2]; s32 unk10;} entry;
 p=fn_8000D760(0x6A8);
 if(p) p=fn_800A4924(p,M2C_FIELD(arg0,s32 *,0x14),arg1,M2C_FIELD(arg0,s32 *,0x650));
 if(!p) {fn_8000ED4C((char *)lbl_803B8C60+0x5D); M2C_FIELD(arg0,u32 *,4)|=0x40000000; return NULL;}
@@ -1210,11 +1210,11 @@ count=fn_800A31C0(fn_800A6B18(),5);
 i=0;
 if(count>0) {
 while(i<count) {
-M2C_FIELD(&entry,void **,4)=NULL;
-M2C_FIELD(&entry,s32 *,0)=0;
-M2C_FIELD(&entry,s32 *,0x10)=0;
-fn_800A55E8(p,5,i,&entry);
-fn_800D8848_release((void **)((u8 *)&entry+4));
+entry.unk4=NULL;
+entry.unk0=0;
+entry.unk10=0;
+fn_800A55E8(p,5,i,(Elem14 *)&entry);
+fn_800A3FE8_release(&entry.unk4);
 i++;
 }}
 M2C_FIELD(arg0,void **,0x654)=p;
