@@ -19,6 +19,11 @@ typedef struct {
     s32 unkC;
     s32 type;
 } Variant;
+static inline s32 VariantInt(const Variant *v) {
+ if(v->type==0) return v->value.i;
+ if(v->type==1) return (s32)v->value.f;
+ return 0;
+}
 
 void fn_800852C8(void *arg0) {
     s32 fn_80095D1C(s32);
