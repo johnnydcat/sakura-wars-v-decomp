@@ -4178,6 +4178,7 @@ void EXTIntrruptHandler(s16 interrupt, void *context) {
     }
 }
 
+#pragma global_optimizer off
 void EXIInit(void) {
     s32 __EXIProbe(s32);
     s32 EXIGetID(s32, s32, u32 *);
@@ -4227,6 +4228,7 @@ void EXIInit(void) {
     }
     OSRegisterVersion(__EXIVersion);
 }
+#pragma global_optimizer reset
 
 s32 EXILock(s32 arg0, s32 arg1, M2C_UNK arg2) {
     extern u8 Ecb_804E6320[];
@@ -5210,6 +5212,64 @@ s32 fn_803119E0(void) {
         OSReport(lbl_804222B8, M2C_FIELD(lbl_804E6A60, u32 *, 0), M2C_FIELD(lbl_804E6A60, u32 *, 4));
     }
     return 0;
+}
+
+void GXSetCPUFifo(void *arg0) {
+    extern u8 lbl_804E6A84[];
+    extern u8 lbl_805705E8,lbl_80570600;
+    extern void *__piReg;
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 fn_803119E0(void);
+    s32 enabled=OSDisableInterrupts();
+    void *gx;
+    u32 reg;
+    if(arg0==NULL) {
+        lbl_805705E8=0;
+        lbl_80570600=0;
+        lbl_804E6A84[0x22]=0;
+        lbl_804E6A84[0x21]=0;
+        OSRestoreInterrupts(enabled);
+        return;
+    }
+    *(GXFifoInfo *)lbl_804E6A84=*(GXFifoInfo *)arg0;
+    lbl_805705E8=1;
+    lbl_804E6A84[0x21]=1;
+    if((u8)fn_803119E0()) {
+        lbl_80570600=1;
+        lbl_804E6A84[0x22]=1;
+        gx=__GXData;
+        M2C_FIELD(__piReg,volatile u32*,0xC)=M2C_FIELD(lbl_804E6A84,u32*,0)&0x3FFFFFFF;
+        M2C_FIELD(__piReg,volatile u32*,0x10)=M2C_FIELD(lbl_804E6A84,u32*,4)&0x3FFFFFFF;
+        M2C_FIELD(__piReg,volatile u32*,0x14)=__rlwimi(0,M2C_FIELD(lbl_804E6A84,u32*,0x18),0,3,26);
+        reg=M2C_FIELD(gx,u32*,0x10)|3;
+        M2C_FIELD(gx,u32*,0x10)=reg;
+        M2C_FIELD(__cpReg,volatile u16*,4)=reg;
+        reg=(M2C_FIELD(gx,u32*,8)|4)&~8;
+        M2C_FIELD(gx,u32*,8)=reg;
+        M2C_FIELD(__cpReg,volatile u16*,2)=reg;
+        reg=M2C_FIELD(gx,u32*,8)|0x10;
+        M2C_FIELD(gx,u32*,8)=reg;
+        M2C_FIELD(__cpReg,volatile u16*,2)=reg;
+    } else {
+        lbl_804E6A84[0x22]=0;
+        if(lbl_80570600) {
+            gx=__GXData;
+            reg=M2C_FIELD(gx,u32*,8)&~0x10;
+            M2C_FIELD(gx,u32*,8)=reg;
+            M2C_FIELD(__cpReg,volatile u16*,2)=reg;
+            lbl_80570600=0;
+        }
+        gx=__GXData;
+        reg=M2C_FIELD(gx,u32*,8)&~12;
+        M2C_FIELD(gx,u32*,8)=reg;
+        M2C_FIELD(__cpReg,volatile u16*,2)=reg;
+        M2C_FIELD(__piReg,volatile u32*,0xC)=M2C_FIELD(lbl_804E6A84,u32*,0)&0x3FFFFFFF;
+        M2C_FIELD(__piReg,volatile u32*,0x10)=M2C_FIELD(lbl_804E6A84,u32*,4)&0x3FFFFFFF;
+        M2C_FIELD(__piReg,volatile u32*,0x14)=__rlwimi(0,M2C_FIELD(lbl_804E6A84,u32*,0x18),0,3,26);
+    }
+    fn_802D5380();
+    OSRestoreInterrupts(enabled);
 }
 
 #pragma global_optimizer off
@@ -6344,6 +6404,7 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
 
 void fn_80314240(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
 u32 reg0,reg1,reg2,reg3,filter0,filter1;
+void *gx;
 volatile GXWritePipe *pipe=(volatile GXWritePipe*)0xCC008000;
 if(arg0) {
 reg0=0;
@@ -6379,10 +6440,10 @@ reg3=__rlwimi(reg3,arg1[22],16,12,15);
 reg3=__rlwimi(reg3,arg1[23],20,8,11);
 reg3=__rlwimi(reg3,4,24,0,7);
 } else { reg0=0x01666666;reg1=0x02666666;reg2=0x03666666;reg3=0x04666666; }
-*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=reg0;
-*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=reg1;
-*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=reg2;
-*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=reg3;
+pipe->byte=0x61;pipe->word=reg0;
+pipe->byte=0x61;pipe->word=reg1;
+pipe->byte=0x61;pipe->word=reg2;
+pipe->byte=0x61;pipe->word=reg3;
 filter0=0;filter1=0;
 filter0=__rlwimi(filter0,0x53,24,0,7);
 filter1=__rlwimi(filter1,0x54,24,0,7);
@@ -6403,9 +6464,11 @@ filter1=__rlwimi(filter1,21,0,26,31);
 filter1=__rlwimi(filter1,0,6,20,25);
 filter1=__rlwimi(filter1,0,12,14,19);
 }
-*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=filter0;
-*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=filter1;
-M2C_FIELD(__GXData,u16*,2)=0;
+pipe->byte=0x61;
+gx=__GXData;
+pipe->word=filter0;
+pipe->byte=0x61;pipe->word=filter1;
+M2C_FIELD(gx,u16*,2)=0;
 }
 
 void fn_80314430(s32 arg0) {
