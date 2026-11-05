@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct FadeE5FB8 { u8 pad0[4]; u32 flags; u8 pad8[0x90]; void *image; u8 pad9C[0x18]; s32 alpha; } FadeE5FB8;
 s32 fn_800AF76C(void *arg0,s32 *arg1) {
 s32 fn_800AFD60(void*,s32*);
 s32 fn_800AFEDC(void*,s32*);
