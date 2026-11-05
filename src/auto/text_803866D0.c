@@ -7476,27 +7476,28 @@ s32 fn_803A05B4(u32 *out, void *input) {
     u32 format=M2C_FIELD(input,u16*,0x4A);
     u32 width=M2C_FIELD(input,u16*,4);
     u32 height=M2C_FIELD(input,u16*,6);
+    u32 a,b,c,d,e,f,g,h,j;
     u32 size;
-    u32 zero;
     u32 *end;
+    u32 zero;
     if((u32)out&15) {
         fn_80382D68(3,4);
         return 0;
     }
     fn_803A05A4(out+8,format,data,width,height,0,4);
-    out[0]=SwapU32(0x46535448);
+    a=0x46535448; out[0]=__lwbrx(&a,0);
     size=width*height*4;
-    out[1]=SwapU32(size+0x10);
-    out[2]=SwapU32(0x10);
+    b=size+0x10; out[1]=__lwbrx(&b,0);
+    c=0x10; out[2]=__lwbrx(&c,0);
     zero=0;
-    out[3]=SwapU32(zero);
-    out[4]=SwapU32(0x54525650);
-    out[5]=SwapU32(size+8);
-    out[6]=SwapU32(0x6010);
-    out[7]=SwapU32(width+(height<<16));
+    d=zero; out[3]=__lwbrx(&d,0);
+    e=0x54525650; out[4]=__lwbrx(&e,0);
+    f=size+8; out[5]=__lwbrx(&f,0);
+    g=0x6010; out[6]=__lwbrx(&g,0);
+    h=width+(height<<16); out[7]=__lwbrx(&h,0);
     end=(u32 *)((u8 *)out+size);
     end[8]=0x43464F45;
-    end[8]=SwapU32(end[8]);
+    j=end[8]; end[8]=__lwbrx(&j,0);
     end[9]=zero; end[10]=zero; end[11]=zero;
     return 1;
 }
@@ -9829,6 +9830,39 @@ M2C_UNK fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+M2C_UNK fn_803A6508(s32 arg0,s32 arg1,s32 arg2) {
+void fn_8039EBFC();
+void fn_803A5810();
+void fn_803A580C();
+void fn_803A57F4();
+void fn_803A5854();
+u32 t[12];
+Color4f color;
+u32 x;
+u32 *p;
+s32 i;
+if(arg0 && arg1 && arg2) {
+fn_8039EBFC(t,arg1,0x30);
+p=t;
+for(i=0;i<12;i++) { x=*p; *p=__lwbrx(&x,0); p++; }
+M2C_FIELD(arg0,f32*,0)=*(f32*)&t[0];
+M2C_FIELD(arg0,f32*,4)=*(f32*)&t[1];
+M2C_FIELD(arg0,f32*,8)=*(f32*)&t[2];
+fn_803A5810(arg0+0x10);
+fn_803A5824((void*)arg0,fn_803A326C((void*)arg2));
+color.r=*(f32*)&t[4]; color.g=*(f32*)&t[5]; color.b=*(f32*)&t[6]; color.a=*(f32*)&t[7];
+M2C_FIELD(arg0,u32*,0x38)=PackColor4f(&color);
+fn_803A580C(arg0);
+fn_803A57F4(arg0);
+M2C_FIELD(arg0,f32*,0x3C)=*(f32*)&t[8];
+M2C_FIELD(arg0,f32*,0x40)=*(f32*)&t[9];
+M2C_FIELD(arg0,f32*,0x44)=*(f32*)&t[10];
+M2C_FIELD(arg0,f32*,0x48)=*(f32*)&t[11];
+M2C_FIELD(arg0,u32*,0x4C)=t[3];
+fn_803A5854(arg0);
+}
+}
+
 s32 fn_803A667C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A6394(s32, s32, s32);
     M2C_UNK fn_803A6508(s32, s32, s32);
@@ -11712,6 +11746,7 @@ s32 fn_803AC888(s32 arg0, s32 buf, s32 size, const char *fmt, va_list args) {
     *(s8 *)(size + buf - 1) = 0;
     return vsnprintf(buf, size - 1, fmt, args);
 }
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 #pragma inline_depth 0
