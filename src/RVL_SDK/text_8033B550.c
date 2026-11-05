@@ -1482,6 +1482,8 @@ void fn_80341680(void) {
     lbl_80570658 = 0;
 }
 
+#pragma inline_depth 2
+#pragma global_optimizer off
 void *fn_80341690(void *arg0, u32 arg1) {
  s32 fn_80342910(void *,s32);
  void *node=NULL;
@@ -1495,7 +1497,8 @@ void *fn_80341690(void *arg0, u32 arg1) {
  }
  return NULL;
 }
-
+#pragma global_optimizer reset
+#pragma inline_depth reset
 s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80341B00(void *, void *, u32, u32, s32);
     struct {
@@ -2960,7 +2963,7 @@ s32 ISFS_OpenLib(void); s32 ESP_InitLib(void); s32 ESP_GetTitleId(void *); s32 E
 void OSRegisterShutdownFunction(void *); void OSRegisterVersion(const char *); void OSReport(const char *,...);
 char *strcpy(char *,const char *); s32 nandConvertErrorCode(s32);
 extern s32 s_libState_805706A8; extern u8 s_homeDir_804EDC00[720]; extern char *__NANDVersion; extern char lbl_80427720[];
-u32 title[2]; s32 ret; s32 enabled; char *base=lbl_80427720;
+u32 title[2]; char *base=lbl_80427720; s32 ret; s32 enabled;
 enabled=OSDisableInterrupts();
 if(s_libState_805706A8==1) { OSRestoreInterrupts(enabled); return -3; }
 if(s_libState_805706A8==2) { OSRestoreInterrupts(enabled); return 0; }
@@ -3643,6 +3646,8 @@ void fn_8034CB60(void) {
     vprintf();
 }
 
+#pragma push
+#pragma dont_inline on
 void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK vprintf();
  M2C_UNK OSDisableInterrupts(void);
@@ -3663,7 +3668,7 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  }
  PPCHalt();
 }
-
+#pragma pop
 void fn_8034D6E0(void (*entry)(void)) {
     ICFlashInvalidate();
     __sync();
@@ -4987,6 +4992,41 @@ void fn_80353C80(s32 val) {
     OSRestoreInterrupts(enabled);
 }
 
+#pragma global_optimizer off
+s32 fn_80353F50(void *arg0,s32 *arg1) {
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+M2C_UNK OSSleepThread(void*);
+s32 level;
+s32 found;
+void *next,*prev,*p;
+level=OSDisableInterrupts();
+if(!(M2C_FIELD(arg0,u16*,0x2CA)&1) && M2C_FIELD(arg0,u16*,0x2C8)!=8 && M2C_FIELD(arg0,s32*,0x2E8)==0) {
+OSSleepThread((u8*)arg0+0x2E8);
+if(M2C_FIELD(arg0,u16*,0x2C8)==0) found=0;
+else {
+for(p=*(void**)0x800000DC;p;p=M2C_FIELD(p,void**,0x2FC)) {
+if(arg0==p) {found=1;goto checked;}
+}
+found=0;
+}
+checked:
+if(!found) {OSRestoreInterrupts(level);return 0;}
+}
+if(M2C_FIELD(arg0,u16*,0x2C8)==8) {
+if(arg1) *arg1=M2C_FIELD(arg0,s32*,0x2D8);
+next=M2C_FIELD(arg0,void**,0x2FC);
+prev=M2C_FIELD(arg0,void**,0x300);
+if(!next) *(void**)0x800000E0=prev;
+else M2C_FIELD(next,void**,0x300)=prev;
+if(!prev) *(void**)0x800000DC=next;
+else M2C_FIELD(prev,void**,0x2FC)=next;
+M2C_FIELD(arg0,u16*,0x2C8)=0;
+OSRestoreInterrupts(level);return 1;
+}
+OSRestoreInterrupts(level);return 0;
+}
+#pragma global_optimizer reset
 M2C_UNK OSSleepThread(void *queue) {
     extern volatile s32 RunQueueHint_8057077C;
     M2C_UNK OSDisableInterrupts(void);
@@ -6254,6 +6294,7 @@ ctrl->unk17C[0]=ctrl->unk174[0];
 status=3;
 }
 *(u8 *)0x800038FF=0;
+ctrl=(SCControl *)Control_804EF140;
 if (M2C_FIELD(ctrl,void **,0x15C)) {
 ((void (*)(s32))M2C_FIELD(ctrl,void **,0x15C))(ctrl->unk160);
 M2C_FIELD(ctrl,void **,0x15C)=0;
