@@ -155,6 +155,40 @@ void fn_801EDADC(s32 arg0) {
     }
 }
 
+void fn_801EDB18(s32 arg0) {
+ void fn_8000FC28(void);void fn_8000FB90(s32);void fn_8000FC40(void);
+ void fn_80362410(void*,s32,s32);void fn_80360E3C(void);void fn_80360E18(s32);void fn_80360EA0(void);
+ void fn_801E68A0(void*,f32*);void *fn_801E69EC(void*);void *fn_801E69F4(void*);
+ void fn_801E2998(void*,f32*);void fn_801E29F0(void*,f32*);void fn_801F7578(void*,f32*);
+ s32 fn_801E7A78(void*);void fn_8039F0F0(const char*,f32,f32,...);
+ extern const char lbl_803C66C8[];
+ DebugVertexED v[4]; f32 pos[4];f32 vec[4];f32 x,y; void *obj;
+ fn_8000FC28();fn_8000FB90(1);
+ v[0].x=M2C_FIELD(arg0,f32*,0x40);
+ v[0].y=M2C_FIELD(arg0,f32*,0x44);
+ v[1].x=v[0].x;v[1].y=lbl_80574398+v[0].y;
+ v[2].x=lbl_805743A8+v[0].x;v[2].y=v[0].y;
+ v[3].x=v[2].x;v[3].y=v[1].y;
+ v[0].z=M2C_FIELD(arg0,f32*,0x48);v[0].color=0xC832281E;
+ v[1].z=v[0].z;v[1].color=0xC832281E;
+ v[2].z=v[0].z;v[2].color=0xC832281E;
+ v[3].z=v[0].z;v[3].color=0xC832281E;
+ fn_80362410(v,4,1);fn_80360E3C();fn_80360E18(12);
+ x=lbl_805743AC+M2C_FIELD(arg0,f32*,0x40);y=lbl_805743AC+M2C_FIELD(arg0,f32*,0x44);
+ fn_801E68A0(M2C_FIELD(arg0,void**,0x38),pos);
+ fn_8039F0F0(lbl_803C66C8+0x116,x,y,pos[0],pos[1],pos[2]);
+ fn_801E69EC(M2C_FIELD(arg0,void**,0x38));
+ obj=fn_801E69EC(M2C_FIELD(arg0,void**,0x38));fn_801E2998(obj,vec);
+ fn_8039F0F0(lbl_803C66C8+0x12E,x,lbl_805743B0+y,vec[0],vec[1],vec[2]);
+ obj=fn_801E69EC(M2C_FIELD(arg0,void**,0x38));fn_801E29F0(obj,vec);
+ fn_8039F0F0(lbl_803C66C8+0x146,x,lbl_805743B4+y,vec[0],vec[1],vec[2]);
+ obj=fn_801E69F4(M2C_FIELD(arg0,void**,0x38));
+ if(obj)fn_801F7578(obj,vec);else {vec[0]=lbl_805743B8;vec[1]=lbl_805743B8;vec[2]=lbl_805743B8;vec[3]=lbl_8057439C;}
+ fn_8039F0F0(lbl_803C66C8+0x15E,x,lbl_805743BC+y,vec[0],vec[1],vec[2]);
+ fn_8039F0F0(lbl_803C66C8+0x176,x,lbl_805743C0+y,fn_801E7A78(M2C_FIELD(arg0,void**,0x38)));
+ fn_80360EA0();fn_8000FC40();
+}
+
 s32 fn_801EDD38(void *arg0) {
     u32 fn_8000EF38();
     s32 fn_8000F1B8();
