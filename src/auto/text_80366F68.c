@@ -2927,16 +2927,17 @@ extern "C" s32 fn_8036D508(void *arg0, void *arg1, s32 arg2, void *arg3) {
     extern s32 lbl_805709A0;
     u32 colors[3];
     s32 results[3];
-    s32 z, y, x;
+    s32 matrix, value, saved, x, y, z;
     u32 *cp;
     s32 *rp;
-    s32 saved, value, matrix, i;
-    void *ctx = (void *)lbl_805709A0;
+    void *ctx;
+    s32 i;
+    ctx = (void *)lbl_805709A0;
     saved = M2C_FIELD(M2C_FIELD(ctx, void **, 0x120), s32 *, 0x20);
     fn_8036D1E4(colors, (u32 *)arg2);
     cp = colors;
     rp = results;
-    for (i = 0; i < 3; i++, rp++, cp++) {
+    for (i = 0; i < 3; i++, cp++, rp++) {
         switch(i) {
         case 0: x=0x4000; y=0; z=0; break;
         case 1: x=0; y=0; z=0; break;
@@ -5651,17 +5652,15 @@ extern "C" void *fn_80374CF4(void *arg0, s32 arg1) {
     extern u8 lbl_80439390[];
     extern u8 lbl_803DF4E0[];
     Obj *child;
+    s32 i;
 
     if (arg0 != NULL) {
-        s32 i;
-        s32 offset;
-
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439390;
-        for (i = 0, offset = 0; i < 2; i++, offset += 4) {
-            if (M2C_FIELD((u8 *)arg0 + offset, s32 *, 0x48) != 0) {
+        for (i = 0; i < 2; i++) {
+            if (M2C_FIELD(arg0, s32 *, 0x48 + i * 4) != 0) {
                 fn_80373B0C(M2C_FIELD(arg0, s32 *, 0x3C),
-                            M2C_FIELD((u8 *)arg0 + offset, s32 *, 0x48)
-                                - M2C_FIELD((u8 *)arg0 + offset, s32 *, 0x58));
+                            M2C_FIELD(arg0, s32 *, 0x48 + i * 4)
+                                - M2C_FIELD(arg0, s32 *, 0x58 + i * 4));
             }
         }
         child = M2C_FIELD(arg0, Obj **, 0x64);
@@ -10765,13 +10764,17 @@ s32 fn_80384414(void *arg0, TagTable *arg1, s32 arg2) {
 #pragma dont_inline on
 void fn_80384504(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 flags) {
  void fn_8039E2A8(s32,s32,u8 *);
- s32 count=M2C_FIELD(arg1,s16*,4);
- u8 *node=M2C_FIELD(arg1,u8**,12);
- u16 *arg4=(u16*)flags;
- s32 current=arg2;
+ u8 *node;
+ s32 count;
+ s32 current;
  s32 result;
+ u16 *arg4;
  s32 n;
  s32 *indices;
+ count=M2C_FIELD(arg1,s16*,4);
+ node=M2C_FIELD(arg1,u8**,12);
+ arg4=(u16*)flags;
+ current=arg2;
  for(; count>0; count--,node+=0x60,current+=0x30,arg4++) {
  if(M2C_FIELD(node,s32*,0x18) && !(*arg4&4)) {
  if(M2C_FIELD(node,u32*,4)&0x40000000) {
