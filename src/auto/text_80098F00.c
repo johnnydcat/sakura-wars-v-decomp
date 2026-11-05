@@ -29,6 +29,17 @@ static inline s32 Variant_GetInt(const Variant *v) {
 }
 
 extern s32 lbl_8056FC10;
+static inline f32 VariantFloat(Variant *v) {
+extern const f32 lbl_80571B90;
+if(v->type==0) return (f32)v->value.i;
+if(v->type==1) return v->value.f;
+return lbl_80571B90;
+}
+static inline s32 VariantInt(Variant *v) {
+if(v->type==0) return v->value.i;
+if(v->type==1) return (s32)v->value.f;
+return 0;
+}
 extern u8 lbl_8056ED60[8];
 
 static inline u32 Swap32(u32 v) {
@@ -2046,6 +2057,35 @@ void fn_800A052C(void *arg0) {
             if(count==0) fn_8037D0E8(obj,0);
         }
     }
+}
+
+void fn_800A064C(void *arg0) {
+    M2C_UNK fn_8009AE54(s32,Variant *);
+    extern const f32 lbl_80571B90;
+    Variant *a = (Variant *)((s32)arg0 + 0x14);
+    Variant *b = (Variant *)((s32)arg0 + 0x28);
+    Variant *r;
+    if (a->type == 1 || b->type == 1) {
+        f32 x, y;
+        if (a->type == 0) x = (f32)a->value.i;
+        else if (a->type == 1) x = a->value.f;
+        else x = lbl_80571B90;
+        if (b->type == 0) y = (f32)b->value.i;
+        else if (b->type == 1) y = b->value.f;
+        else y = lbl_80571B90;
+        r = (x >= y) ? a : b;
+    } else {
+        s32 x, y;
+        if (a->type == 0) x = a->value.i;
+        else if (a->type == 1) x = (s32)a->value.f;
+        else x = 0;
+        if (b->type == 0) y = b->value.i;
+        else if (b->type == 1) y = (s32)b->value.f;
+        else y = 0;
+        r = (x >= y) ? a : b;
+    }
+    M2C_FIELD(arg0,u16 *,0x2BC) |= 0x80;
+    fn_8009AE54((s32)arg0 + 0x29C, r);
 }
 
 void fn_800A0934(void *arg0) {
