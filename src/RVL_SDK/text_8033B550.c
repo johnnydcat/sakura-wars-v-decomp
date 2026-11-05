@@ -4243,7 +4243,7 @@ void *OSAllocFromMEM1ArenaLo(u32 size, u32 align) {
 }
 
 #pragma push
-#pragma auto_inline off
+#pragma dont_inline on
 void __OSInitAudioSystem(void) {
 extern s32 __OSInIPL;
 extern u8 DSPInitCode_80427E58[128];
@@ -4571,22 +4571,18 @@ return 0;
 
 #pragma push
 #pragma global_optimizer on
-s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
+s32 fn_8034D510(u8 *base,s32 arg1,s32 *paths) {
  char *strcpy(char *,const char *);
  u32 strlen(const char *);
  u32 fn_80220720(void *);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
  s32 n;
  u8 *top;
- u8 *base;
- s32 *paths;
  s32 *entry;
  u8 *s;
  u32 j;
  s32 *dst;
- base=(u8*)arg0;
- paths=arg2;
- memset(arg0,0,0x2000);
+ memset(base,0,0x2000);
  if(arg1==0) M2C_FIELD(base,s32*,8)=0;
  else {
  n=arg1;
@@ -4760,6 +4756,84 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
     fn_802BC100(0, 0, 0x280, 0x1E0);
 }
 
+void OSFatal(s32 *fg, s32 *bg, const char *msg) {
+    s32 OSDisableInterrupts(void);
+    s32 OSEnableInterrupts(void);
+    s32 OSDisableScheduler(void);
+    void OSClearContext(void *);
+    void OSSetCurrentContext(void *);
+    void __OSStopAudioSystem(void);
+    void fn_802BAF50(void);
+    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
+    void fn_802BC5F0(s32);
+    void fn_802BC460(void);
+    void fn_802BAB90(s32);
+    void fn_802BABE0(s32);
+    u32 fn_802BC670(void);
+    u64 OSGetTime(void);
+    s32 fn_80351DD0(s32, u32);
+    void fn_8030DB40(s32, void *);
+    s32 EXIDeselect(s32);
+    s32 EXILock(s32, s32, s32);
+    s32 EXISync(s32);
+    s32 EXIUnlock(s32);
+    void *__OSSetExceptionHandler(u8, void *);
+    void OSDefaultExceptionHandler(void);
+    void fn_80313160(void);
+    void OSSetArenaLo(s32);
+    void OSSetArenaHi(s32);
+    s32 OSGetArenaHi(void);
+    void fn_8034C650(void *, s32);
+    void fn_8034EE50(void);
+    extern u8 lbl_804EE020[712];
+    extern s32 lbl_804EE2E8[6];
+    u32 retrace;
+    s64 start;
+
+    OSDisableInterrupts();
+    OSDisableScheduler();
+    OSClearContext(lbl_804EE020);
+    OSSetCurrentContext(lbl_804EE020);
+    __OSStopAudioSystem();
+    fn_802BAF50();
+    __OSUnmaskInterrupts(0x80);
+    fn_802BC5F0(1);
+    fn_802BC460();
+    fn_802BAB90(0);
+    fn_802BABE0(0);
+    OSEnableInterrupts();
+    retrace = fn_802BC670();
+    while ((s32)(fn_802BC670() - retrace) < 1) {
+    }
+    start = OSGetTime();
+    while (fn_80351DD0(0, 0) == 0 && (s64)(OSGetTime() - start) < (*(u32 *)0x800000F8 / 4 / 1000) * 1000) {
+    }
+    OSDisableInterrupts();
+    fn_80351DD0(1, 0);
+    fn_8030DB40(0, 0);
+    fn_8030DB40(2, 0);
+    while (!EXILock(0, 1, 0)) {
+        EXISync(0);
+        EXIDeselect(0);
+        EXIUnlock(0);
+    }
+    EXIUnlock(0);
+    while ((*(volatile u32 *)0xCD00680C & 1) == 1) {
+    }
+    __OSSetExceptionHandler(8, OSDefaultExceptionHandler);
+    fn_80313160();
+    OSSetArenaLo(0x81400000);
+    if (*(s32 *)0x80000038 == 0) {
+        OSSetArenaHi(*(s32 *)0x80003110);
+    } else {
+        OSSetArenaHi(*(s32 *)0x80000038);
+    }
+    lbl_804EE2E8[0] = *fg;
+    lbl_804EE2E8[1] = *bg;
+    lbl_804EE2E8[2] = (s32)msg;
+    fn_8034C650(fn_8034EE50, OSGetArenaHi());
+}
+
 #pragma push
 #pragma global_optimizer off
 s32 fn_8034F440(u32 arg0, u16 arg1) {
@@ -4843,7 +4917,7 @@ from=out-(pair&0xfff);
 link+=2;
 if(count==0) count=*data++ +18;
 else count+=2;
-for(i=0;i<count;i++) { dst[out]=dst[from-1]; out++; from++; }
+for(i=0;i<count;i++,out++,from++) { dst[out]=dst[from-1]; }
 }
 flags<<=1;
 bits--;
@@ -4990,8 +5064,9 @@ s32 fn_803503F0(void *arg0) {
  lbl_8057073C=arg0;
  if(!fn_8034F800((s32)arg0+0x1D120,0,arg0))return 0;
  {
+ u8 *old;
  u32 offset=M2C_FIELD(lbl_8057073C,u32*,0x24);
- u8 *old=(u8*)lbl_8057073C+offset;
+ old=(u8*)lbl_8057073C+offset;
  M2C_FIELD(lbl_8057073C,u32*,0x24)=(offset+31)&~31;
  fn_80350180(lbl_8057073C,old,(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24));
 }
@@ -5000,8 +5075,9 @@ s32 fn_803503F0(void *arg0) {
  lbl_80570738=arg0;
  if(!fn_8034F800((s32)arg0+0xD3F00,1,arg0))return 0;
  {
+ u8 *old;
  u32 offset=M2C_FIELD(lbl_80570738,u32*,0x24);
- u8 *old=(u8*)lbl_80570738+offset;
+ old=(u8*)lbl_80570738+offset;
  M2C_FIELD(lbl_80570738,u32*,0x24)=(offset+31)&~31;
  fn_80350180(lbl_80570738,old,(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24));
 }
@@ -5010,16 +5086,18 @@ s32 fn_803503F0(void *arg0) {
  lbl_8057073C=arg0; buffer=(u8*)arg0+0xF4020;
  if(!fn_8034F800((s32)buffer,0,arg0))return 0;
  {
+ u8 *old;
  u32 offset=M2C_FIELD(lbl_8057073C,u32*,0x24);
- u8 *old=(u8*)lbl_8057073C+offset;
+ old=(u8*)lbl_8057073C+offset;
  M2C_FIELD(lbl_8057073C,u32*,0x24)=(offset+31)&~31;
  fn_80350180(lbl_8057073C,old,(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24));
 }
  lbl_80570738=(u8*)lbl_8057073C+0x20120;
  if(!fn_8034F800((s32)buffer,1,lbl_80570738))return 0;
  {
+ u8 *old;
  u32 offset=M2C_FIELD(lbl_80570738,u32*,0x24);
- u8 *old=(u8*)lbl_80570738+offset;
+ old=(u8*)lbl_80570738+offset;
  M2C_FIELD(lbl_80570738,u32*,0x24)=(offset+31)&~31;
  fn_80350180(lbl_80570738,old,(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24));
 }
