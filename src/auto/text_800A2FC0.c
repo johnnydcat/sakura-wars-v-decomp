@@ -2714,7 +2714,7 @@ s32 fn_800AE780(void *arg0, u32 *arg1, u32 *arg2) {
     extern char lbl_803B9120[];
     void *fn_8001BB14(s32);
     s32 *fn_8001E1F0(void *, u32 *);
-    void fn_8001FB40(s32 *, u32 *, s32);
+    s32 fn_8001FB40(s32 *, u32 *, s32);
     s32 fn_80020690(s32 *, s32, s32);
     s32 *obj;
 
