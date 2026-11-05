@@ -3572,6 +3572,7 @@ void fn_800F8668(void) {
 }
 
 #pragma cplusplus on
+#pragma dont_inline on
 extern "C" void fn_800F866C(void *arg0, s32 arg1) {
     extern const f32 lbl_80572448;
     M2C_UNK fn_801C8D28(void *);
@@ -3588,8 +3589,8 @@ extern "C" void fn_800F866C(void *arg0, s32 arg1) {
     s32 temp_r31;
     void *temp_p;
     void *temp_r4;
-    s32 i;
     s32 offset;
+    s32 i;
 
     if (arg1 == 0x10) {
         ((ActorVt *) arg0)->v50();
@@ -3617,8 +3618,6 @@ extern "C" void fn_800F866C(void *arg0, s32 arg1) {
     ((M2C_UNK (*)(void *, s32)) fn_801BC388)(arg0, arg1);
 #pragma cplusplus reset
 }
-
-#pragma dont_inline on
 void fn_800F8774(void *arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8();
     M2C_UNK fn_800F87CC(void *);
