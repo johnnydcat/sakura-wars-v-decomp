@@ -241,6 +241,20 @@ s32 fn_80149E6C(void *arg0) {
     return 1;
 }
 
+s32 fn_80149EE8(void *arg0,s32 arg1) {
+void fn_8014B810(void *,s32,s32,s32);
+s32 i,id;
+fn_8014B810(arg0,21,arg1,0);
+id=250;
+for(i=0;i<21;i++) {
+M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0x13C)|=4;
+M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xE8)=id++;
+M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xF0)|=0x1000;
+}
+M2C_FIELD(arg0,s32 *,0x4C)=6;
+return 1;
+}
+
 void fn_8014A114(void *arg0, u32 arg1) {
  void fn_8014A22C(void *);
  void fn_8014A244(void *,s32);
