@@ -10751,8 +10751,7 @@ void *fn_801100C0(void *arg0) {
     rot[2] = 0;
     rot[1] = 0;
     rot[0] = 0;
-    if (lbl_8056FF88 != 0) manager = M2C_FIELD(lbl_8056FF88,s32 *,0x88);
-    else manager = 0;
+    manager = (s32)GetField88();
     p = fn_801C39F0(manager,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x90),0,1,&vec,rot,-1);
     if (p == NULL) return NULL;
     M2C_FIELD(p,f32 *,0xBC) = vec.x;
@@ -21902,9 +21901,9 @@ void fn_8013CC60(s32 arg0) {
     fn_8013CB7C(arg0 - 0x34);
 }
 
-void fn_8013CC68(s32 arg0) {
-    M2C_UNK fn_8013C1D4(s32);
-    fn_8013C1D4(arg0 - 0x34);
+void fn_8013CC68(s32 arg0, s32 arg1) {
+    void fn_8013C1D4(void *, s32);
+    fn_8013C1D4((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_8013CC70(s32 arg0) {
