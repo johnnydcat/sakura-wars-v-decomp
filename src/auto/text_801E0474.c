@@ -1749,6 +1749,31 @@ s32 fn_801EBE6C(void *arg0) {
     return 0;
 }
 
+s32 fn_801EBEFC(void *arg0) {
+void *fn_8000D760(s32);
+s32 fn_80370B34(void *,s32,s32,u32,s32,s32,s32);
+void fn_801EC004(void *);
+M2C_UNK fn_8001BA88(s32,s32,s32);
+void *p;
+s32 a,b,c;
+fn_801EC004(arg0);
+p=fn_8000D760(0x40);
+a=(s32)p;
+if(p) a=fn_80370B34(p,0x40,0x40,0xF3000002,0,0,0);
+M2C_FIELD(arg0,s32*,0xD8)=a;
+if(a){
+p=fn_8000D760(0x40);b=(s32)p;
+if(p)b=fn_80370B34(p,0x40,0x40,0xF3000002,0,0,0);
+M2C_FIELD(arg0,s32*,0xDC)=b;
+if(b){
+p=fn_8000D760(0x40);c=(s32)p;
+if(p)c=fn_80370B34(p,0x40,0x40,0xF3000002,0,0,1);
+M2C_FIELD(arg0,s32*,0xE0)=c;
+if(c){fn_8001BA88(M2C_FIELD(arg0,s32*,0xD8),M2C_FIELD(arg0,s32*,0xDC),c);return 1;}
+}}
+fn_801EC004(arg0);return 0;
+}
+
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8001BA88(s32, s32, s32);
 extern "C" void fn_801EC004(void *arg0) {
