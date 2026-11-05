@@ -5496,9 +5496,10 @@ extern "C" void *fn_8037158C(void *arg0,void *arg1){
  extern u8 lbl_80439350[32];extern void *lbl_80570A28;
  void **p; s32 n,i; void **q; s32 *src;void *owner,*obj; s32 zero;u8 *vtable;u32 tag;
  fn_8035F2E4(arg0,0);
- zero=0;vtable=lbl_80439350;tag=0x58455448;M2C_FIELD(arg0,s32*,0x3C)=zero;
+ zero=0;vtable=lbl_80439350;tag=0x58455448;
  M2C_FIELD(arg0,void**,0x10)=vtable;
  M2C_FIELD(arg0,s32*,0)=tag;
+ M2C_FIELD(arg0,s32*,0x3C)=zero;
  M2C_FIELD(arg0,s32*,0x40)=zero;M2C_FIELD(arg0,s32*,0x44)=zero;
  if(M2C_FIELD(arg0,u32*,4)&0x40000000)return arg0;
  n=M2C_FIELD(arg1,s32*,0x3C);
