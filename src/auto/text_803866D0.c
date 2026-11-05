@@ -549,8 +549,8 @@ s32 fn_803882DC(void *arg0, void *arg1) {
     u8 *var_r29;
     u8 *var_r28;
     u32 *data;
+    u32 x;
     f32 y;
-    u64 v;
     u64 *block;
 
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -562,13 +562,13 @@ s32 fn_803882DC(void *arg0, void *arg1) {
                 fn_8039AFEC(var_r28, 1);
             }
             data = (u32 *) var_r29;
-            data[0] = SwapU32(data[0]);
+            x = data[0];
+            data[0] = SwapU32(x);
             y = M2C_FIELD(data, f32 *, 4);
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
             block = (u64 *) M2C_FIELD(data, void **, 8);
             if (block != NULL) {
-                v = *block;
-                *block = SwapU64(v);
+                *block = SwapU64(*block);
             }
             M2C_FIELD(arg0, void **, 0) = var_r29;
             M2C_FIELD(arg0, void **, 4) = arg1;
@@ -2358,10 +2358,10 @@ s32 fn_803920C0(void *arg0, void *arg1, f32 farg0) {
 void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, void *arg4, void *arg5, f32 t) {
     void fn_8039AE54();
     extern const f32 lbl_805759AC;
-    f32 f4;
-    f32 f3;
-    f32 f2;
     f32 f0;
+    f32 f2;
+    f32 f3;
+    f32 f4;
     f32 f31;
     f32 *start;
     f32 *end;
@@ -4945,11 +4945,11 @@ f32 fn_8039AE80(u32 arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
+void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
-    u32 base=(u64)(u32)arg0+offset;
-    s32 displacement;
-    s32 index=0;
+    u32 base=(u32)((u64)(u32)arg0+offset);
+    u32 displacement;
+    u32 index=0;
     while(size>0 && p) {
         u32 b=*p++;
         u32 type=b&0xC0;
@@ -9216,6 +9216,36 @@ return 0;
 }
 return 1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_803A5154(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
+s32 fn_803A31D4();
+s32 fn_803A4BB0(void*);
+s32 fn_803A4F18(void*,s32,s32,s32);
+s32 fn_803A504C(void*,s32,s32,s32);
+if(!fn_803A31D4() || !arg1) return 0;
+if(M2C_FIELD(arg0,s32*,0x20)) {
+M2C_FIELD(arg0,s32*,0x20)=0;
+if(M2C_FIELD(arg0,s32*,8)>0) {
+switch(fn_803A504C(arg0,arg1,arg2,arg3)) {
+case 1:
+if((arg2&0xA000)==0xA000) return fn_803A4FF4(arg0);
+return 1;
+case 2:
+if(M2C_FIELD(arg0,s32*,0x10)>=3) fn_803A4AE8(arg0);
+else {M2C_FIELD(arg0,s32*,8)=0;M2C_FIELD(arg0,s32*,0x10)=0;}
+break;
+default:return 0;
+}
+}
+}
+if(!fn_803A4F18(arg0,arg1,arg2,arg3)) return 0;
+if((arg2&0xA000)==0xA000) return fn_803A4FF4(arg0);
+if(M2C_FIELD(arg0,s32*,0x10)>=0xFFFF && !fn_803A4BB0(arg0)) return 0;
+return 1;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 s32 fn_803A52A4(s32 *arg0, s32 arg1, s32 arg2) {
