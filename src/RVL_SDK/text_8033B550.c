@@ -46,8 +46,9 @@ static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
 }
 typedef struct SCParsedItem { u8 value[8]; u8 type, arrayType; u8 pad[2]; u32 nameLength, dataLength; u8 *name, *data; u32 length; } SCParsedItem;
 static inline u64 PlayTimeTicks(u64 frequency, u64 seconds, u64 grace) {
+    u64 rate = frequency;
     u64 duration = seconds + grace;
-    u64 ticks = duration * frequency;
+    u64 ticks = duration * rate;
     return ticks;
 }
 typedef struct OSPanicMessages {
@@ -6735,10 +6736,12 @@ void __OSInitPlayTime(void) {
  __OSExpireCallback=NULL;
  __OSExpireSetExpiredFlag=1;
  ret=ESP_InitLib();
- if(ret!=0) goto done;
+ switch(ret) { case 0: break; default: goto done; }
  ret=PlayTimeQuery(ticket,&type,&remain);
- switch(ret) {
- case 0:
+ switch(ret) { case 0: goto success; default: break; }
+ switch(ret) { case -1017: goto done; default: goto done; }
+success:
+ {
  if(type==0) {} else if(type==1) {
  if(remain==0) OSPanic("OSPlayTime.c",0x2E1,"Expired");
  OSCreateAlarm(__OSExpireAlarm);
@@ -6746,8 +6749,6 @@ void __OSInitPlayTime(void) {
  __OSExpireTime=M2C_FIELD(__OSExpireAlarm,s64 *,8);
  OSReport("PlayTime: %d seconds left\n",remain);
  }
- break;
- case -1017: break;
  }
 done:
  ESP_CloseLib();
