@@ -13,6 +13,7 @@ OSRestoreInterrupts(irq);
 }
 typedef struct { f32 fine[100]; f32 octave[12]; f32 semitone[12]; f32 negative[128]; } PitchTables;
 #include "stdarg.h"
+static inline f32 PitchLookup(const f32 *table, s32 index) { return table[index]; }
 extern const u8 lbl_803D8570[40];
 typedef struct EnvelopeState { u8 pad0[8]; u8 *owner; u8 channel, voice; u8 padE[0x22]; u32 state; s32 value, position, step, decay, sustain, release; } EnvelopeState;
 
@@ -941,18 +942,23 @@ void fn_8033A300(SeqTrack *arg0) {
 f32 fn_8033A3A0(void *arg0) {
 extern const f32 lbl_803D8558[];
 extern f32 lbl_804266B8[252];
-f32 *fine=lbl_804266B8;
-f32 *octave=lbl_804266B8+100;
-f32 *semitone=lbl_804266B8+112;
-f32 *negative=lbl_804266B8+124;
+f32 *base=lbl_804266B8;
 s32 value;
 s32 whole;
 s32 fraction;
 value=M2C_FIELD(arg0,s32 *,0x28)/65536;
 if(value>0) {
-return fine[value%100]*(octave[value/1200]*semitone[(value%1200)/100]);
+f32 *fine=base;
+f32 *octave=base+100;
+f32 *semitone=base+112;
+s32 oct=value/1200;
+s32 semi=(value%1200)/100;
+f32 scale=octave[oct]*semitone[semi];
+return fine[value%100]*scale;
 }
 if(value<0) {
+f32 *negative=base+124;
+f32 *fine=base;
 whole=value/100;
 fraction=value%100;
 if(fraction!=0) { fraction+=100; whole--; }
@@ -1241,7 +1247,7 @@ M2C_FIELD(track,void **,0)=arg0;
 M2C_FIELD(track,u8 **,4)=cursor;
 M2C_FIELD(track,u8 **,8)=cursor+size;
 M2C_FIELD(track,u8 **,12)=cursor;
-M2C_FIELD(track,s32 *,0x18)=fn_802158B4(M2C_FIELD(lbl_803D8570,const f32 *,4)*(M2C_FIELD(lbl_803D8570,const f32 *,8)/(M2C_FIELD(lbl_803D8570,const f32 *,0x20)/(f32)M2C_FIELD(arg0,s16 *,10))));
+{ f32 tempo = M2C_FIELD(lbl_803D8570,const f32 *,4)*(M2C_FIELD(lbl_803D8570,const f32 *,8)/(M2C_FIELD(lbl_803D8570,const f32 *,0x20)/(f32)M2C_FIELD(arg0,s16 *,10))); M2C_FIELD(track,s32 *,0x18)=fn_802158B4(tempo); }
 cursor+=size;
 M2C_FIELD(track,s32 *,0x24)=0;
 } else {cursor+=size;goto next_chunk;}
