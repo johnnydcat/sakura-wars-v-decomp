@@ -468,7 +468,7 @@ void fn_8007BAD0(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8007BB54(void *arg0, void *arg1) {
-    M2C_UNK fn_800B6BC4(s32, s32, void *);
+    M2C_UNK fn_800B6BC4();
     M2C_FIELD(arg1, void **, 0xB0) = (void *) M2C_FIELD(arg0, void **, 0xC4);
     M2C_FIELD(arg0, void **, 0xC4) = arg1;
     fn_800B6BC4(M2C_FIELD(arg1, s32 *, 0xA8), M2C_FIELD(arg0, s32 *, 0xC0), arg0);
@@ -496,11 +496,13 @@ extern "C" void fn_8007BB70(void *arg0, VNode8007 *arg1) {
     }
 }
 
-void fn_8007BBC8(void *arg0) {
-void fn_8036E2B0(void);
-void fn_8036E3A4(void);
-void fn_8036E4CC(s32,s32);
-void fn_8036E770(void*,s32,s32,u32);
+extern "C" void fn_8036E2B0(void);
+extern "C" void fn_8036E3A4(void);
+extern "C" void fn_8036E4CC(s32,s32);
+extern "C" void fn_8036E770(void*,s32,s32,u32);
+#pragma push
+#pragma auto_inline off
+extern "C" void fn_8007BBC8(void *arg0) {
 extern const f32 lbl_805718EC,lbl_805718F8;
 f32 vertices[20];
 f32 outer[4],inner[4];
@@ -523,6 +525,5 @@ fn_8036E770(vertices,5,5,0xff0000ff);
 fn_8036E3A4();
 }
 }
-
-#pragma cplusplus reset
+#pragma pop
 
