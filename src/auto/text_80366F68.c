@@ -1,5 +1,9 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+class StreamTarget;
+typedef s32 (StreamTarget::*StreamMethod)();
+#pragma cplusplus reset
 extern const f32 lbl_80575740;
 void fn_8039E5C8(f32 *);
 
@@ -9992,29 +9996,29 @@ s32 fn_80382B34(void) {
     Node *n;
     Mgr *m;
 
-    if ((Mgr *)lbl_80570AAC == NULL) {
-        return 0;
-    }
-    ((Mgr *)lbl_80570AAC)->vt->vC((Mgr *)lbl_80570AAC, -1);
-    fn_80382554(1);
-    for (n = ((Mgr *)lbl_80570AAC)->head; n != NULL; n = n->next) {
-        fn_8038255C(n);
-    }
-    for (n = ((Mgr *)lbl_80570AAC)->head; n != NULL; n = n->next) {
-        if (fn_803827B0(n) == 0) {
-            fn_80382880(n);
-        }
-    }
-    while (((Mgr *)lbl_80570AAC)->head != NULL) {
-        fn_80382800((s32)((Mgr *)lbl_80570AAC)->head, -1);
-    }
-    m = (Mgr *)lbl_80570AAC;
-    m->vt->v10(m);
     if ((Mgr *)lbl_80570AAC != NULL) {
-        ((Mgr *)lbl_80570AAC)->vt->v8((Mgr *)lbl_80570AAC, 1);
+        ((Mgr *)lbl_80570AAC)->vt->vC((Mgr *)lbl_80570AAC, -1);
+        fn_80382554(1);
+        for (n = ((Mgr *)lbl_80570AAC)->head; n != NULL; n = n->next) {
+            fn_8038255C(n);
+        }
+        for (n = ((Mgr *)lbl_80570AAC)->head; n != NULL; n = n->next) {
+            if (fn_803827B0(n) == 0) {
+                fn_80382880(n);
+            }
+        }
+        while (((Mgr *)lbl_80570AAC)->head != NULL) {
+            fn_80382800((s32)((Mgr *)lbl_80570AAC)->head, -1);
+        }
+        m = (Mgr *)lbl_80570AAC;
+        m->vt->v10(m);
+        if ((Mgr *)lbl_80570AAC != NULL) {
+            ((Mgr *)lbl_80570AAC)->vt->v8((Mgr *)lbl_80570AAC, 1);
+        }
+        lbl_80570AAC = 0;
+        return 1;
     }
-    lbl_80570AAC = 0;
-    return 1;
+    return 0;
 }
 
 #pragma dont_inline reset
