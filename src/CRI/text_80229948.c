@@ -19757,6 +19757,40 @@ ret0:
     return 0;
 }
 
+s32 fn_80275964(void *arg0, s32 arg1, u8 *arg2) {
+ s32 fn_80275B40(void *, s32, s32 *);
+ M2C_UNK memcpy();
+ u8 header[4]; s32 flags=arg1; s32 extra; u8 *start; u8 *end; s32 result;
+ if(!arg2) return 1;
+ start=M2C_FIELD(arg0,u8 **,0);
+ if(arg2==start) return 1;
+ if(arg2>start && (s32)(arg2-start)<=3) return 1;
+ if(arg2>=start) {
+ end=start+M2C_FIELD(arg0,s32*,4);
+ if(arg2<end) {
+ extra=arg2+4-end;
+ if(extra>0) {
+ if(extra>M2C_FIELD(arg0,s32*,12)) return 1;
+ memcpy(header,arg2,4-extra);
+ memcpy(header+4-extra,M2C_FIELD(arg0,void **,8),extra);
+ } else memcpy(header,arg2,4);
+ goto check;
+ }}
+ start=M2C_FIELD(arg0,u8 **,8);
+ if(arg2>=start && arg2<(end=start+M2C_FIELD(arg0,s32*,12))) {
+ if((s32)(arg2+4-end)>0) return 1;
+ memcpy(header,arg2,4);
+ } else return 1;
+check:
+ switch(fn_802573D0(header)) {
+ case 0x40: case 0x80: break;
+ case 8: if(flags&0x40) { result=fn_80275B40(arg0,8,&flags); if(!result || (u8*)result==arg2) return 1; } break;
+ case 4: if(flags&0x48) { result=fn_80275B40(arg0,4,&flags); if(!result || (u8*)result==arg2) return 1; } break;
+ default: return 1;
+ }
+ return 0;
+}
+
 #pragma use_lmw_stmw on
 s32 fn_80275B40(void *arg0, s32 arg1, s32 *arg2) {
 #pragma dont_inline on
@@ -23327,6 +23361,7 @@ void fn_80281310(void *arg0, s64 arg1) {
     p->count++;
 }
 
+#pragma global_optimizer on
 void fn_802813A4(void *arg0) {
 M2C_UNK memset(void *,s32,s32);
 M2C_UNK strcpy(void *,void *);
@@ -23380,7 +23415,6 @@ lbl_8048A008[2]+=strlen((s8*)&header);
 lbl_8048A008[3]=lbl_8048A008[2];
 }
 }
-
 void fn_8028157C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
@@ -28031,13 +28065,14 @@ s32 fn_80290738(s32 arg0, s32 arg1, s32 *arg2) {
 }
 
 u8 *fn_80290C60(u8 *arg0) {
-s32 address=(s32)arg0;
 s32 *offset=lbl_80415738;
 u8 *dst=lbl_8048AA20;
-s32 begin=offset[0];
-s32 size=offset[1]-begin;
-lbl_80570114=(u8 *)address;
-memcpy(dst,(u8 *)(address+begin),size);
+s32 begin;
+s32 size;
+lbl_80570114=arg0;
+begin=offset[0];
+size=offset[1]-begin;
+memcpy(dst,lbl_80570114+begin,size);
 memcpy(dst+1,lbl_80570114+offset[1],offset[2]-offset[1]);
 memcpy(dst+4,lbl_80570114+offset[2],offset[3]-offset[2]);
 memcpy(dst+8,lbl_80570114+offset[3],offset[4]-offset[3]);
