@@ -1182,42 +1182,25 @@ void fn_80296F90(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_80296FC0(void *arg0, void *arg1, s32 arg2) {
+typedef struct { u16 v[24]; } Mix;
+typedef struct { u8 pad[0x1c]; u32 sync; u8 pad2[0x14]; u32 mixerCtrl; u8 pad3[4]; Mix mix; } VPB;
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
 s32 level;
 u32 mask;
-u16 *dst;
-u16 *src = (u16 *)arg1;
+VPB *pb;
 level = OSDisableInterrupts();
-if (M2C_FIELD(arg0, void **, 0) == NULL) { OSRestoreInterrupts(level); return; }
-dst = (u16 *)((u8 *)M2C_FIELD(arg0, void **, 0) + 0x3c);
+pb = M2C_FIELD(arg0, VPB **, 0);
+if (pb == NULL) { OSRestoreInterrupts(level); return; }
 mask = 0;
-if ((dst[0] = src[0]) != 0) mask |= 0x1;
-if ((dst[1] = src[1]) != 0) mask |= 0x5;
-if ((dst[2] = src[2]) != 0) mask |= 0x2;
-if ((dst[3] = src[3]) != 0) mask |= 0x6;
-if ((dst[4] = src[4]) != 0) mask |= 0x10000;
-if ((dst[5] = src[5]) != 0) mask |= 0x50000;
-if ((dst[6] = src[6]) != 0) mask |= 0x20000;
-if ((dst[7] = src[7]) != 0) mask |= 0x60000;
-if ((dst[8] = src[8]) != 0) mask |= 0x200000;
-if ((dst[9] = src[9]) != 0) mask |= 0xA00000;
-if ((dst[10] = src[10]) != 0) mask |= 0x400000;
-if ((dst[11] = src[11]) != 0) mask |= 0xC00000;
-if ((dst[12] = src[12]) != 0) mask |= 0x4000000;
-if ((dst[13] = src[13]) != 0) mask |= 0x14000000;
-if ((dst[14] = src[14]) != 0) mask |= 0x8000000;
-if ((dst[15] = src[15]) != 0) mask |= 0x18000000;
-if ((dst[16] = src[16]) != 0) mask |= 0x8;
-if ((dst[17] = src[17]) != 0) mask |= 0x18;
-if ((dst[18] = src[18]) != 0) mask |= 0x80000;
-if ((dst[19] = src[19]) != 0) mask |= 0x180000;
-if ((dst[20] = src[20]) != 0) mask |= 0x1000000;
-if ((dst[21] = src[21]) != 0) mask |= 0x3000000;
-if ((dst[22] = src[22]) != 0) mask |= 0x20000000;
-if ((dst[23] = src[23]) != 0) mask |= 0x60000000;
-M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0x34) = mask;
-if (arg2) M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0x1c) |= 0x12;
+#define M(i, b) if ((pb->mix.v[i] = ((Mix *)arg1)->v[i]) != 0) mask |= b;
+M(0, 0x1) M(1, 0x5) M(2, 0x2) M(3, 0x6) M(4, 0x10000) M(5, 0x50000) M(6, 0x20000) M(7, 0x60000)
+M(8, 0x200000) M(9, 0xA00000) M(10, 0x400000) M(11, 0xC00000) M(12, 0x4000000) M(13, 0x14000000)
+M(14, 0x8000000) M(15, 0x18000000) M(16, 0x8) M(17, 0x18) M(18, 0x80000) M(19, 0x180000)
+M(20, 0x1000000) M(21, 0x3000000) M(22, 0x20000000) M(23, 0x60000000)
+#undef M
+M2C_FIELD(arg0, VPB **, 0)->mixerCtrl = mask;
+if (arg2) M2C_FIELD(arg0, VPB **, 0)->sync |= 0x12;
 else M2C_FIELD(arg0, u32 *, 4) |= 0x12;
 OSRestoreInterrupts(level);
 }
@@ -2043,6 +2026,7 @@ void fn_80298E00(void *arg0,s32 arg1,s32 arg2) {
  }
  } else {
  switch(M2C_FIELD(arg0,s32 *,0x88)) {
+ case 0: return;
  case 1:case 2:case 3:
  n=(s32)((f32)arg2*(lbl_80575020-SoundRampValue(r)));
  if(n<=0)n=1;
@@ -2050,8 +2034,7 @@ void fn_80298E00(void *arg0,s32 arg1,s32 arg2) {
  M2C_FIELD(arg0,s32 *,0x88)=3;
  M2C_FIELD(arg0,u8 *,0x8C)=1;
  break;
- case 0:return;
- default:return;
+ default:break;
  }
  }
 }
