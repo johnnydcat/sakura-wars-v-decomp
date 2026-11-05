@@ -6530,8 +6530,9 @@ s32 fn_8001B354(void *arg0, s32 arg1) {
 s32 fn_8001DA3C(void *);
 extern const f32 lbl_80570F90;
 u32 i,j;
-void *p;
 void **list;
+void *p;
+void *q;
 if (!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
 list=M2C_FIELD(arg0,void***,0xAC);
 if(list) {
@@ -6539,10 +6540,10 @@ for(i=0;i<M2C_FIELD(arg0,u32*,0xB0);i++) {
 p=list[i];
 if(p && arg1==M2C_FIELD(M2C_FIELD(p,void**,0x90),s32*,4) && !(M2C_FIELD(p,u32*,0)&0x08000000)) {
 if(fn_8001DA3C(p)) return 1;
-list=M2C_FIELD(arg0,void***,0xAC); p=list[i];
-if(M2C_FIELD(M2C_FIELD(p,void**,0x90),f32*,0x14)>lbl_80570F90) return 1;
-for(j=0;j<M2C_FIELD(p,u32*,0xAC);j++) {
-if(M2C_FIELD(p,void***,0xA8) && !M2C_FIELD(p,void***,0xA8)[j]) return 1;
+list=M2C_FIELD(arg0,void***,0xAC); q=list[i];
+if(M2C_FIELD(M2C_FIELD(q,void**,0x90),f32*,0x14)>lbl_80570F90) return 1;
+for(j=0;j<M2C_FIELD(q,u32*,0xAC);j++) {
+if(M2C_FIELD(q,void***,0xA8) && !M2C_FIELD(q,void***,0xA8)[j]) return 1;
 }
 }
 }
