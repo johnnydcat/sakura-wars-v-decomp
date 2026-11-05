@@ -1,6 +1,8 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct InterruptState802ACF70 { s32 level; } InterruptState802ACF70;
+
 
 typedef struct VoiceParamsScalar28 {
     u32 word0, word1, word2, word3, word4, word5, word6, word7;
@@ -680,6 +682,72 @@ void fn_802AC980(void *arg0) {
             M2C_FIELD(arg0, u8 *, 0x9D) = 0;
         }
     }
+}
+
+s32 fn_802ACF70(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+s32 fn_802976A0(void);
+s32 fn_80297890(s32,u32,void (*)(void *,s32,void *),void *);
+M2C_UNK fn_80297B50(s32,s32);
+void fn_802AE000(void *,s32,void *);
+void *fn_802AF000(void);
+M2C_UNK fn_80295380(s32,s32);
+s32 entries[8];
+s32 rows,cols,total,i,remaining,entry;
+s32 j,k,j1,j2;
+s32 level;
+u32 priority,steal;
+s32 *dst,*src;
+void *list,*link,*row,*slot;
+if(arg1>2) rows=2;else {rows=1;if(arg1>=1) rows=arg1;}
+if(arg2>4) cols=4;else {cols=1;if(arg2>=1) cols=arg2;}
+level=OSDisableInterrupts();
+priority=16;if(arg3==255) priority=31;
+total=rows*cols;
+dst=entries;
+for(i=0;i<total;i++) {
+entry=fn_80297890(fn_802976A0(),priority,fn_802AE000,arg0);
+if(!entry) {
+remaining=total-i;
+link=fn_802AF000();
+list=(u8 *)link+8;
+link=M2C_FIELD(link,void **,8);
+while(link!=list) {
+if(arg3<M2C_FIELD(link,s32 *,-0x54)) break;
+remaining-=M2C_FIELD(link,s32 *,-0x70)*M2C_FIELD(link,s32 *,-0x6C);
+if(remaining<=0) break;
+link=M2C_FIELD(link,void **,0);
+}
+if(remaining>0) {
+src=entries;
+for(j1=0;j1<i;j1++) { fn_80297B50(fn_802976A0(),*src); src++; }
+OSRestoreInterrupts(level);return 0;
+}
+steal=17;if(priority==31) steal=31;
+entry=fn_80297890(fn_802976A0(),steal,fn_802AE000,arg0);
+}
+if(!entry) {
+src=entries;
+for(j2=0;j2<i;j2++) { fn_80297B50(fn_802976A0(),*src); src++; }
+OSRestoreInterrupts(level);return 0;
+}
+*dst++=entry;
+}
+row=arg0;src=entries;
+for(j=0;j<rows;j++) {
+slot=row;
+for(k=0;k<cols;k++) {
+fn_80295380(*src,priority);
+M2C_FIELD(slot,s32 *,12)=*src;
+slot=(u8 *)slot+4;
+src++;
+}
+row=(u8 *)row+16;
+}
+fn_802AC8F0(arg0,rows,cols,arg4,arg5);
+M2C_FIELD(arg0,u8 *,0x9C)=1;
+OSRestoreInterrupts(level);return 1;
 }
 
 void fn_802AD1B0(void *arg0) {
