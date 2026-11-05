@@ -18690,7 +18690,7 @@ extern "C" void fn_80134BDC(void *arg0, s32 arg1) {
     }
 }
 
-void *fn_80134EB4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void *fn_80134EB4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80193AF0(void *);
     s32 fn_80381544(f32);
     f32 fn_80381560(s32);
@@ -18711,9 +18711,7 @@ void *fn_80134EB4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (fn_80381560((s32) fn_8039DF18((f32) (M2C_FIELD(arg0, s32 *, 0x6C) - M2C_FIELD(actor, s32 *, 0x4CC)))) < (f32) n) {
         M2C_FIELD(arg0, s32 *, 0x68) = 1;
     } else {
-        void *p = M2C_FIELD(arg0, void **, 0x4C);
-        void **vtbl = M2C_FIELD(p, void ***, 0x10);
-        M2C_FIELD(vtbl, void (**)(void *, s32, s32, s32), 0xB8)(p, 0x19, 1, -1);
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x19, 1, -1);
     }
     return arg0;
 }
