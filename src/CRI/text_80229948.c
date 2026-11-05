@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 ThreadState80249608(s32 *p) { return p[5]; }
 typedef struct CriCallbacks60 { s32 (**entries[15])(s32,s32,s32,s32); } CriCallbacks60;
 typedef struct CriInfo8023 { s32 unk0, unk4, unk8, unkC, unk10, unk14; s32 unk18[9]; } CriInfo8023;
 extern u8 lbl_803D27E8[];
@@ -2186,6 +2187,33 @@ void fn_80231690(s32 arg0) {
     lbl_80453660[0] = arg0;
     lbl_80453664[0] = arg0;
     fn_802371E8();
+}
+
+void fn_802316D0(void *arg0,s32 arg1) {
+void fn_802371E4(void);
+void fn_802371E8(void);
+M2C_UNK fn_80237FF8(s32);
+extern const u8 lbl_803CB488[];
+extern s32 lbl_80453664[];
+void *stream;
+s32 size;
+s32 block;
+fn_802371E4();
+if(!arg0) fn_80237FF8((s32)(lbl_803CB488+0x3A4));
+else {
+M2C_FIELD(arg0,s32 *,0x38)=arg1;
+lbl_80453664[0]=arg1;
+stream=M2C_FIELD(arg0,void **,4);
+if(fn_8022D5FC((s32)stream)==2) {
+size=fn_8022E63C(stream);
+if(fn_8022E664(stream)>0) M2C_FIELD(arg0,s32 *,0x48)=(size/M2C_FIELD(arg0,s32 *,0x38))*3;
+else M2C_FIELD(arg0,s32 *,0x48)=((size/M2C_FIELD(arg0,s32 *,0x38))*3)/2;
+block=fn_8022E654(stream)*2;
+M2C_FIELD(arg0,s32 *,0x48)=block*((M2C_FIELD(arg0,s32 *,0x48)+block)/block);
+fn_8022D614(stream,M2C_FIELD(arg0,s32 *,0x48));
+}
+}
+fn_802371E8();
 }
 
 s32 fn_802317CC(void *arg0) {
