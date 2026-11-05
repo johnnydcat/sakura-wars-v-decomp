@@ -1204,7 +1204,7 @@ extern "C" void fn_8037D0E8(void *,s32);
 #pragma global_optimizer off
 extern "C" void *fn_800A5030(void *arg0,s32 arg1) {
 extern u8 lbl_803EBFB0[],lbl_803DF4E0[];
-s32 i,offset;
+s32 offset,i;
 DelObj10 *p;
 DelObj0 *q;
 u8 *member;
@@ -11208,7 +11208,7 @@ s32 fn_800C79B4(void *arg0) {
  if(!array) goto fail;
  fn_8037EEDC((s32)array,0,bytes);
  out=array;
- for(i=0,offset=0;i<count;i++,offset+=4,out++) {
+ for(i=0,offset=0;i<count;offset+=4,out++,i++) {
  if(i>=M2C_FIELD(M2C_FIELD(group,void**,0x14),u32*,0x14))item=0;
  else item=M2C_FIELD(M2C_FIELD(group,void**,0x18),void**,offset);
  found=fn_800C7494(self,item);
