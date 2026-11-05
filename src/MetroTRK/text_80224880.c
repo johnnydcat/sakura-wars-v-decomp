@@ -2,6 +2,14 @@
 #include "common.h"
 extern char lbl_8040C1A8[];
 #include "stdarg.h"
+static inline void TRKStoreByte(s32 addr, u8 b) {
+    u32 base = (u32) addr & ~3;
+    u32 offset = (u32) addr - base;
+    u32 mask = 0xFF << ((3 - offset) * 8);
+    u32 val = (u32) b << ((3 - offset) * 8);
+
+    *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
+}
 typedef struct TRKExcStatus { u32 a,b,c,d; } TRKExcStatus;
 s32 fn_80229660(u64 *, u32, s32);
 extern char lbl_8040C2D0[];
