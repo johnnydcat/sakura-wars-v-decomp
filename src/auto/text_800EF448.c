@@ -8,6 +8,8 @@ extern u8 lbl_80400EAC[];
 extern u8 lbl_803BF690[];
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
+extern u8 lbl_803FF848[];
+extern const f32 lbl_80572CCC, lbl_80572CDC;
 
 typedef struct UnkTblEntry {
     s32 id;
