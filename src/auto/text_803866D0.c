@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_80439F30[];
 extern s32 lbl_80570BC0;
 extern const f32 lbl_80575AC0;
 extern s32 lbl_8056E500[];
@@ -278,6 +279,30 @@ void fn_80386A20(const Color4f *arg0) {
     fn_803149C0(4, sp8);
 }
 
+void fn_80386C4C(Color4f *arg0, s32 width, s32 height, f32 x, f32 y) {
+    extern const f32 lbl_805758B4;
+#pragma dont_inline on
+
+    fn_80386A20(arg0);
+    fn_803127D0();
+    fn_80312380(9, 1);
+    fn_80312810(0, 9, 1, 4, 0);
+    fn_803139F0(0x80, 0, 4);
+
+    *(volatile f32 *)0xCC008000 = x;
+    *(volatile f32 *)0xCC008000 = y;
+    *(volatile f32 *)0xCC008000 = lbl_805758B4;
+    *(volatile f32 *)0xCC008000 = (f32)width + x;
+    *(volatile f32 *)0xCC008000 = y;
+    *(volatile f32 *)0xCC008000 = lbl_805758B4;
+    *(volatile f32 *)0xCC008000 = (f32)width + x;
+    *(volatile f32 *)0xCC008000 = (f32)height + y;
+    *(volatile f32 *)0xCC008000 = lbl_805758B4;
+    *(volatile f32 *)0xCC008000 = x;
+    *(volatile f32 *)0xCC008000 = (f32)height + y;
+    *(volatile f32 *)0xCC008000 = lbl_805758B4;
+}
+
 void fn_80387F70(void) {
 
 }
@@ -523,7 +548,6 @@ s32 fn_803882DC(void *arg0, void *arg1) {
     u32 *data;
     u32 x;
     f32 y;
-    SwPair tmp;
     SwPair *pair;
 
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -541,8 +565,8 @@ s32 fn_803882DC(void *arg0, void *arg1) {
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
             pair = (SwPair *) M2C_FIELD(data, void **, 8);
             if (pair != NULL) {
-                tmp = *pair;
-                *pair = SwPair_Swap(tmp);
+                SwPair v = *pair;
+                *pair = SwPair_Swap(v);
             }
             M2C_FIELD(arg0, void **, 0) = var_r29;
             M2C_FIELD(arg0, void **, 4) = arg1;
@@ -8996,6 +9020,23 @@ void fn_803A532C(void *arg0, u32 *arg1, s32 arg2, f32 (*arg3)(u32)) {
     M2C_FIELD(arg0, f32 *, 0x28) = w[2];
     M2C_FIELD(arg0, f32 *, 0x2c) = w[3];
 }
+
+#pragma use_lmw_stmw on
+s32 fn_803A5454(s32 arg0, u32 *arg1, u8 arg2, f32 (*arg3)(s32)) {
+    u32 *p;
+    s32 count, i;
+    if(arg0==0 || arg1==NULL) return 0;
+    count=fn_803A52C8(arg1);
+    M2C_FIELD(arg0,s32*,0x34)=count;
+    p=arg1+1;
+    i=1;
+    M2C_FIELD(arg0,u8*,0x30)=arg2;
+    for(;i<count;i++,p++) M2C_FIELD((u8 *)arg0+i,u8*,0x30)=fn_803A5324(*p);
+    for(;(u32)i<4;i++) M2C_FIELD((u8 *)arg0+i,u8*,0x30)=0;
+    fn_803A532C((void *)arg0,arg1,count,(f32 (*)(u32))arg3);
+    return count;
+}
+#pragma use_lmw_stmw reset
 
 f32 fn_803A5770(s32 arg0) {
     extern f32 lbl_80575C28;
