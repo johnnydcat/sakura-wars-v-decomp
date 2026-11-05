@@ -1,5 +1,6 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
+typedef struct LoopAdpcmState { u16 predScale; s16 yn1; s16 yn2; } LoopAdpcmState;
 #pragma cplusplus on
 struct StreamReader {
 virtual void slot0();
@@ -1156,9 +1157,10 @@ if(M2C_FIELD(entry,u8*,0) && !M2C_FIELD(entry,s32*,4)) {
 }
 }
 if(M2C_FIELD(arg0,u8*,0x109) && !M2C_FIELD(arg0,s32*,0x174)) {
-obj=SoundTypeCast(M2C_FIELD(arg0,SoundTyped**,0x808),&lbl_805701F8);
+const SoundTypeNode *wanted=&lbl_805701F8;
+obj=SoundTypeCast(M2C_FIELD(arg0,SoundTyped**,0x808),wanted);
 if(obj==0) active=false;
-else active=fn_803087A0()==true;
+else active=fn_803087A0()==1U;
 if(!active) {
 M2C_FIELD(arg0,u8*,0x109)=0;
 fn_802AB080(arg0);
@@ -1166,7 +1168,7 @@ fn_802AB080(arg0);
 }
 if(M2C_FIELD(arg0,u8*,0x106)) M2C_FIELD(arg0,u8*,0x106)=0;
 entry=(u8*)arg0+0xB58;
-for(i=0;i<M2C_FIELD(arg0,s32*,0x80C);i++,entry+=0x38) fn_802AA3E0(arg0,entry);
+for(i=0;i<M2C_FIELD(arg0,s32*,0x80C);entry+=0x38,i++) fn_802AA3E0(arg0,entry);
 #pragma cplusplus reset
 }
 void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
