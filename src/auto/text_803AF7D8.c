@@ -575,8 +575,8 @@ s32 fn_803B09DC(void *arg0) {
     void *fn_80370B34(void *,s32,u32,u32,s32,s32,s32);
     s32 fn_803B27B0(s32);
     extern const f32 lbl_80575C68;
-    u32 height;
     s32 width;
+    u32 height;
     void *obj;
     u32 size;
     width=fn_803B028C(arg0);
@@ -899,13 +899,13 @@ extern "C" void fn_803B1190(void *arg0) {
 extern "C" s32 fn_803B126C(s32 arg0, s32 arg1) {
 extern const char lbl_803DBEC0[];
 u32 flags=M2C_FIELD(arg0,u32*,4);
-u32 count,i; char *p;
+char *p,*q; s32 i; u32 count; u32 k;
 if(flags&0x40000000) return 0;
 if(!(flags&0x20000000)) return 0;
 if(!arg1) return 0;
 count=M2C_FIELD(arg0,u32*,0x14);
-for(i=0,p=(char*)arg0;i<count;i++,p+=4) if(M2C_FIELD(p,u32*,0x18)==(u32)arg1) {fn_80379EB8(lbl_803DBEC0+0xA6); return 1;}
-for(i=0,p=(char*)arg0;i<count;i++,p+=4) if(!M2C_FIELD(p,s32*,0x18)) {
+for(k=0,p=(char*)arg0;k<count;p+=4,k++) if(M2C_FIELD(p,u32*,0x18)==(u32)arg1) {fn_80379EB8(lbl_803DBEC0+0xA6); return 1;}
+for(q=(char*)arg0,i=0;(u32)i<count;q+=4,i++) if(!M2C_FIELD(q,s32*,0x18)) {
 M2C_FIELD((char*)arg0+i*4,s32*,0x18)=arg1;
 fn_803B00DC((void*)arg1,M2C_FIELD(arg0,s32*,0x58));
 M2C_FIELD(arg0,s32*,0x58)++; return 1;
