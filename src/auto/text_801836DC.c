@@ -12985,6 +12985,7 @@ void fn_801BE51C(void *arg0) {
     fn_801C8D28(arg0);
 }
 
+#pragma cplusplus reset
 s32 fn_801BE694(void *arg0, void *arg1) {
     if (arg1 == NULL) {
         return 0;
