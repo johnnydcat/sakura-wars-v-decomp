@@ -8911,14 +8911,16 @@ void *fn_801AF86C(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     extern s32 lbl_8056FF6C;
     void *p;
     void *q;
+    f32 z;
 
     p = fn_8000D760(0x20);
     if (p != NULL) {
         M2C_FIELD(p, s32 *, 4) = arg1;
+        z = lbl_80573638;
         M2C_FIELD(p, s32 *, 0) = arg2;
         M2C_FIELD(p, f32 *, 0xC) = farg0;
-        M2C_FIELD(p, f32 *, 0x10) = lbl_80573638;
-        M2C_FIELD(p, f32 *, 0x14) = lbl_80573638;
+        M2C_FIELD(p, f32 *, 0x10) = z;
+        M2C_FIELD(p, f32 *, 0x14) = z;
         M2C_FIELD(p, s32 *, 0x18) = 0;
         M2C_FIELD(p, s32 *, 8) = 0;
         q = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, arg1);
@@ -9820,6 +9822,10 @@ M2C_UNK fn_801B73A0(s32 arg0, s32 arg1) {
 void fn_801B7408(s32 arg0, s32 arg1) {
     M2C_UNK fn_801B73A0(s32, s32);
     fn_801B73A0(arg0 - 0x34, arg1);
+}
+
+s32 fn_801B8144(void *arg0, s32 arg1) {
+    return 0;
 }
 
 void *fn_801B99F0(void *arg0, s32 arg1) {
