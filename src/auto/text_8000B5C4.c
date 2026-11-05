@@ -11223,8 +11223,8 @@ extern s32 lbl_805709A0;
 extern const f32 lbl_805710A0;
 s32 a,b,c,ctx;
 s32 sp8[8];
-u32 raw;
 void *p;
+u32 raw;
 if (!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
 a=fn_8001BAA0(0); b=fn_8001BAA0(1); c=fn_8001BAA0(2);
 if(a==0 || b==0) return;
