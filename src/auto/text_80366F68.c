@@ -285,6 +285,12 @@ struct Stream : StreamBase {
     virtual s32 open(s32);
     virtual void close();
 };
+struct StreamJob : StreamBase {
+ virtual void slot0();
+ virtual void slot1();
+ virtual void slot2();
+ virtual void start(void *);
+};
 struct StreamOwner : StreamBase {
     virtual void destroy(s32);
     virtual s32 open(s32);
@@ -866,6 +872,8 @@ void fn_803680E0(void *arg0, s32 *arg1) {
     fn_803677D4(arg1[0] - 4, arg1[1] - 4, -1, arg1[2], arg1[3], M2C_FIELD(arg0, s32 *, 0x20C));
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_80368424(void *arg0, s32 x, s32 arg2, s32 *rect) {
 void *fn_80372FA8(void);
 M2C_UNK fn_8039F0F0(void *, ...);
@@ -879,18 +887,17 @@ rect[0]=x;rect[1]=y;rect[2]=size*24;rect[3]=size*4;
 info=fn_80372FA8();
 indent=M2C_FIELD(arg0,s32 *,0x204)*4;
 fn_8039F0F0(lbl_803D89E0+0xD9,(f32)x,(f32)y);
-indent=indent+x;
-y=y+M2C_FIELD(arg0,s32 *,0x204);
+indent=x+indent;
+y+=M2C_FIELD(arg0,s32 *,0x204);
 fn_8039F0F0(lbl_803D89E0+0xE9,(f32)indent,(f32)y,lbl_805709D0);
 size=M2C_FIELD(arg0,s32 *,0x204);
-y=y+size;
+y+=size;
 fn_8039F0F0(lbl_803D89E0+0xFB,(f32)indent,(f32)y,size,M2C_FIELD(info,u32 *,0),M2C_FIELD(info,u32 *,4));
 size=M2C_FIELD(arg0,s32 *,0x204);
-y=y+size;
+y+=size;
 fn_8039F0F0(lbl_803D89E0+0x10D,(f32)indent,(f32)y,size,M2C_FIELD(info,u32 *,0x18),M2C_FIELD(info,u32 *,0x1C));
 }
-
-#pragma dont_inline reset
+#pragma pop
 void fn_8036858C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     void *fn_80372FA8(void);
     M2C_UNK fn_8039F0F0(void *, ...);
@@ -4693,12 +4700,11 @@ void *fn_80370CB8(void *arg0, s32 arg1) {
     M2C_UNK fn_8035F2E4(void *, s32);
     M2C_UNK fn_8036A57C(s32, s32);
     void *fn_8000D760(s32);
-    void *fn_80373D78(void *, s32);
+    void *fn_80373D78(void *, void *, s32);
     extern u8 lbl_80439330[32];
     extern void *lbl_80570A28;
     void *owner;
     void *obj;
-    void *child;
 
     fn_8035F2E4(arg0, 0);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439330;
@@ -4715,7 +4721,7 @@ void *fn_80370CB8(void *arg0, s32 arg1) {
     }
     obj = fn_8000D760(0xE8);
     if (obj != NULL) {
-        obj = fn_80373D78(owner, M2C_FIELD((void *) arg1, s32 *, 0x3C));
+        obj = fn_80373D78(obj, owner, M2C_FIELD((void *) arg1, s32 *, 0x3C));
     }
     M2C_FIELD(arg0, void **, 0x3C) = obj;
     if (obj == NULL) {
@@ -4725,9 +4731,8 @@ void *fn_80370CB8(void *arg0, s32 arg1) {
     }
     if (M2C_FIELD(obj, u32 *, 4) & 0x40000000) {
         fn_8036A57C(3, 0x24);
-        child = M2C_FIELD(arg0, void **, 0x3C);
-        if (child != NULL) {
-            (*(void (**)(void *, s32))(M2C_FIELD(child, u8 **, 0x10) + 8))(child, 1);
+        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+            (*(void (**)(void *, s32))(M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), u8 **, 0x10) + 8))(M2C_FIELD(arg0, void **, 0x3C), 1);
         }
         M2C_FIELD(arg0, void **, 0x3C) = NULL;
         M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
@@ -9173,7 +9178,7 @@ f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
 }
 
 void fn_8037E640(void *arg0, void *arg1, void *arg2, void *arg3) {
-f32 temp_f0,temp_f1,temp_f2,temp_f3,e,f,a,b,c,d,g,h,i,j,k,l,m,temp_f12_2,temp_f2_2,dx,dy,one,var_f4,var_f5;
+f32 temp_f12_2,a,b,c,d,e,f,g,h,i,j,k,l,m,one,dx,dy,temp_f0,temp_f1,temp_f2,temp_f2_2,temp_f3,var_f4,var_f5;
 temp_f1=M2C_FIELD(arg1,f32*,0x0);var_f4=M2C_FIELD(arg2,f32*,0x0);var_f5=M2C_FIELD(arg3,f32*,0x0);
 if(temp_f1>var_f4){temp_f0=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);var_f4+=temp_f0;var_f5+=temp_f0;}
 else if(var_f4>var_f5)var_f5+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);
@@ -9191,7 +9196,7 @@ l=one-M2C_FIELD(arg2,f32*,0x44);
 j=one-m;
 k=l*(one-temp_f3);
 temp_f2_2=l*(one+temp_f3);
-temp_f12_2=one+m;
+temp_f12_2=one+M2C_FIELD(arg2,f32*,0x4C);
 dx=M2C_FIELD(arg3,f32*,0x8)-g;
 b=j*temp_f2_2;
 d=j*k;
@@ -10870,34 +10875,32 @@ void fn_8038296C(void) {
 
 #pragma push
 #pragma dont_inline on
-s32 fn_8038297C(void *arg0) {
-    typedef struct Mgr Mgr;
-    typedef struct MgrVt {
-        u8 pad[8];
-        void (*v8)(Mgr *, s32);
-        void (*vC)(Mgr *, s32);
-        void (*v10)(Mgr *);
-    } MgrVt;
-    struct Mgr {
+#pragma cplusplus on
+extern "C" void fn_80381C84(void *, s32);
+extern "C" void *fn_80381E04(void *);
+extern "C" void *fn_8037D1B4(void *, s32, s32, s32);
+extern "C" void fn_80382554(s32);
+extern "C" u8 lbl_80439724[];
+extern "C" u8 lbl_80439778[];
+extern "C" s32 lbl_80570AAC;
+extern "C" s32 fn_8038297C(void *arg0) {
+    struct MgrBase {
         u8 pad[0x10];
-        MgrVt *vt;
     };
-    void *fn_8000D760(s32);
-    void fn_80381C84(void *, s32);
-    void *fn_80381E04(void *);
-    void *fn_8037D1B4(void *, s32, s32, s32);
-    extern u8 lbl_80439724[];
-    extern u8 lbl_80439778[];
-    extern s32 lbl_80570AAC;
+    struct Mgr : MgrBase {
+        virtual void v0() = 0;
+        virtual void v4() = 0;
+        virtual void v8(s32) = 0;
+    };
     Mgr *mgr;
 
     if (lbl_80570AAC == 0) {
         mgr = (Mgr *)fn_8000D760(0xC8);
         if (mgr != NULL) {
             fn_80381C84(mgr, 2);
-            mgr->vt = (MgrVt *)lbl_80439724;
+            M2C_FIELD(mgr, void **, 0x10) = (void *)lbl_80439724;
             fn_80381E04((u8 *)mgr + 0x1C);
-            mgr->vt = (MgrVt *)lbl_80439778;
+            M2C_FIELD(mgr, void **, 0x10) = (void *)lbl_80439778;
             fn_8037D1B4((u8 *)mgr + 0x60, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), 0x10);
             M2C_FIELD(mgr, s32 *, 0x88) = M2C_FIELD(arg0, s32 *, 0);
             fn_80381E04((u8 *)mgr + 0x8C);
@@ -10910,21 +10913,21 @@ s32 fn_8038297C(void *arg0) {
             }
         }
         lbl_80570AAC = (s32)mgr;
-        if (mgr != NULL) {
-            if (M2C_FIELD(mgr, u32 *, 0x4) & 0x40000000) {
-                if (mgr != NULL) {
-                    mgr->vt->v8(mgr, 1);
-                }
-                lbl_80570AAC = 0;
-                return 0;
+        if (mgr == NULL) {
+            return 0;
+        }
+        if (M2C_FIELD(mgr, u32 *, 0x4) & 0x40000000) {
+            if (mgr != NULL) {
+                mgr->v8(1);
             }
-        } else {
+            lbl_80570AAC = 0;
             return 0;
         }
     }
     fn_80382554(0);
     return 1;
 }
+#pragma cplusplus reset
 #pragma pop
 void *fn_80382AAC(void *arg0, s32 arg1) {
     void *fn_80381E54(void *, s32);
