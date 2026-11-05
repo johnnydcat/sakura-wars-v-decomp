@@ -296,7 +296,7 @@ s32 fn_802D41F0(void *arg0);
 s32 fn_802D4210(void *arg0);
 s32 fn_802D4220(void *arg0);
 #pragma pop
-s32 fn_802D43D0(void);
+s32 fn_802D43D0();
 s32 fn_802D4450(void);
 void fn_802D4480(void);
 void fn_802D52C0(s32 arg0);
