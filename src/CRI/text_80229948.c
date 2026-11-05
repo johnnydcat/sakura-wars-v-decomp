@@ -10756,6 +10756,8 @@ s32 fn_8026F228(void *arg0, s32 *arg1, s32 *arg2) {
     U64Pair input;
     s32 spC;
     s32 sp8;
+    s32 value_a;
+    s32 value_b;
 
     p = M2C_FIELD(arg0, void **, 0x20AC);
     handle = M2C_FIELD(p, s32 *, 0);
@@ -10771,9 +10773,11 @@ s32 fn_8026F228(void *arg0, s32 *arg1, s32 *arg2) {
         current.a = fn_80286870();
         current.b = fn_802868E4();
         fn_802816C0(base, &input, (s32) &current, &result);
-        if (M2C_FIELD(p, s32 *, 0x24) < (s32) result.a) {
-            M2C_FIELD(p, s32 *, 0x24) = (s32) result.a;
-            M2C_FIELD(p, s32 *, 0x28) = (s32) result.b;
+        value_a = (s32) result.a;
+        value_b = (s32) result.b;
+        if (M2C_FIELD(p, s32 *, 0x24) < value_a) {
+            M2C_FIELD(p, s32 *, 0x24) = value_a;
+            M2C_FIELD(p, s32 *, 0x28) = value_b;
         }
     }
     *arg1 = M2C_FIELD(p, s32 *, 0x24);
