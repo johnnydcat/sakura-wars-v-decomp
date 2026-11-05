@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriCallbacks60 { s32 (**entries[15])(s32,s32,s32,s32); } CriCallbacks60;
 typedef struct CriInfo8023 { s32 unk0, unk4, unk8, unkC, unk10, unk14; s32 unk18[9]; } CriInfo8023;
 extern u8 lbl_803D27E8[];
 void fn_80289840(s32, s32, void *, void *);
@@ -1245,9 +1246,8 @@ void fn_8022D670(void *arg0) {
     M2C_FIELD(arg0, s8 *, 1) = 0;
 }
 
-#pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
-void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+void fn_8022D9F4(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  s32 fn_802355A8(void *);
  s32 fn_802355C0(s32);
  s32 fn_802436D4(void *);
@@ -1257,7 +1257,7 @@ void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  s32 i;
  s32 count;
  s32 half;
- objects=arg0;
+ objects=(u8 *)arg0;
  info=(s32)arg0+0x1C;
  i=0;
  first=M2C_FIELD(arg0,void **,0xC);
@@ -1276,7 +1276,6 @@ void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  fn_802355A8(M2C_FIELD(arg0,void **,4));
 }
 #pragma use_lmw_stmw reset
-#pragma opt_strength_reduction reset
 
 s32 fn_8022E5D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x30);
@@ -6165,7 +6164,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     state = &lbl_80460E38;
     if (state->callbacks[0].fn != NULL) {
-        HookCallback_Invoke(&state->callbacks[0]);
+        state->callbacks[0].fn(state->callbacks[0].arg);
         if (state->depth == 0) {
             state->state = 1;
         }
@@ -6180,7 +6179,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             }
             state->state = 0;
         }
-        HookCallback_Invoke(&state->callbacks[1]);
+        state->callbacks[1].fn(state->callbacks[1].arg);
     }
 }
 #pragma use_lmw_stmw reset
@@ -7042,10 +7041,10 @@ s32 fn_802495F0(void) {
 
 void fn_80249608(void) {
  extern volatile s32 lbl_80462198[];
- extern s32 lbl_8046A1C0; extern s32 lbl_8046A1C4;
+ extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
  M2C_UNK fn_803546C0(s32,s32); M2C_UNK fn_803540A0(volatile void *); void OSCancelThread(void *); s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
- s32 *p=(s32 *)lbl_80462198;
  s32 enabled;
+ s32 *p=(s32 *)lbl_80462198;
  if(--p[1]==0) {
  p[0x9E8/4]=0; fn_803546C0((s32)p+0x398,1);
  while(p[0x390/4]==0) fn_803540A0((u8 *)p+0x398);
@@ -7055,7 +7054,7 @@ void fn_80249608(void) {
  while(p[0x9D4/4]==0) fn_803540A0((u8 *)p+0x78);
  if(p[0x24/4]!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
- p[0x70/4]=1; fn_803546C0(lbl_8046A1C0,lbl_8046A1C4); p[0x70/4]=0;
+ p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
  }
  fn_80245DA8();
@@ -10140,24 +10139,30 @@ void fn_8026B0B0(void) {
 void fn_8026B490(void) {
     s32 fn_8026C168(void);
     f64 fn_80224028(f64);
-    extern const f64 lbl_803D1620[];
-    extern u8 lbl_80473A50[];
+    typedef struct {
+        s32 handle;
+        s32 pad;
+        f64 fwd[8][8];
+        f64 inv[8][8];
+    } DctTable;
+    extern DctTable lbl_80473A50;
+    DctTable *t = &lbl_80473A50;
     f64 scale;
     f64 v;
     s32 i;
     s32 j;
 
-    *(s32 *) lbl_80473A50 = fn_8026C168();
+    t->handle = fn_8026C168();
     for (i = 0; i < 8; i++) {
         if (i == 0) {
-            scale = lbl_803D1620[0];
+            scale = 0.35355339059327373;
         } else {
-            scale = lbl_803D1620[1];
+            scale = 0.5;
         }
         for (j = 0; j < 8; j++) {
-            v = scale * fn_80224028(lbl_803D1620[2] * i * (lbl_803D1620[1] + j));
-            ((f64 *) (lbl_80473A50 + 8))[i * 8 + j] = v;
-            ((f64 *) (lbl_80473A50 + 0x208))[j * 8 + i] = v;
+            v = scale * fn_80224028(0.39269908169872414 * i * (0.5 + j));
+            t->fwd[i][j] = v;
+            t->inv[j][i] = v;
         }
     }
 }
@@ -10639,6 +10644,46 @@ void fn_8026ED68(void *arg0) {
  }
  }
  }
+}
+
+#pragma use_lmw_stmw on
+s32 fn_8026F228(void *arg0, s32 *arg1, s32 *arg2) {
+    s32 fn_80230D1C(void *);
+    void fn_80230EDC(void *, s32, s32);
+    s32 fn_8027F670(void *, s32 *, s32 *);
+    void fn_802816C0(void *, U64Pair *, s32, U64Pair *);
+    u64 fn_80286870(void);
+    u64 fn_802868E4(void);
+    extern s32 lbl_804761A0;
+    void *p;
+    s32 handle;
+    s32 sp8;
+    s32 spC;
+    U64Pair input;
+    U64Pair current;
+    U64Pair result;
+
+    p = M2C_FIELD(arg0, void **, 0x20AC);
+    handle = M2C_FIELD(p, s32 *, 0);
+    if (fn_8027F670(arg0, arg1, arg2) == 0) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x54) == 4) {
+        lbl_804761A0 = fn_80230D1C((void *) handle);
+        fn_80230EDC((void *) handle, (s32) &sp8, (s32) &spC);
+        input.a = (s64) sp8;
+        input.b = (s64) spC;
+        current.a = fn_80286870();
+        current.b = fn_802868E4();
+        fn_802816C0((u8 *) arg0 + 0x1098, &input, (s32) &current, &result);
+        if (M2C_FIELD(p, s32 *, 0x24) < (s32) result.a) {
+            M2C_FIELD(p, s32 *, 0x24) = (s32) result.a;
+            M2C_FIELD(p, s32 *, 0x28) = (s32) result.b;
+        }
+    }
+    *arg1 = M2C_FIELD(p, s32 *, 0x24);
+    *arg2 = M2C_FIELD(p, s32 *, 0x28);
+    return 0;
 }
 
 s32 fn_8026F320(void *arg0) {
@@ -12639,6 +12684,30 @@ spC=NULL;
 fn_80272DD0(&sp10);
 return spC!=NULL;
 }
+
+#pragma use_lmw_stmw on
+void fn_8027A984(void *arg0, s32 *arg1, void **arg2) {
+s32 fn_8027AA7C(void *,void *);
+s32 state, total, i, count;
+u8 *entry;
+entry=(u8 *)arg0+0x27F8;
+count=0;
+i=0;
+total=M2C_FIELD(arg0,s32 *,0x27EC);
+*arg1=0; *arg2=NULL;
+for(;i<total;i++,entry+=0x110) {
+state=M2C_FIELD(entry,s32 *,0);
+if((state==2 || state==4) && M2C_FIELD(entry,s32 *,0x64)==-1) {
+count++;
+if(fn_8027AA7C((void *)*arg1,entry)!=0) { *arg2=(void *)*arg1; *arg1=(s32)entry; }
+else if(fn_8027AA7C(*arg2,entry)!=0) *arg2=entry;
+}
+}
+if(M2C_FIELD(arg0,s32 *,0x27F0)==0) count--;
+if(count<=0) { *arg1=0; *arg2=NULL; return; }
+if(count==1) *arg2=NULL;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
 
