@@ -4151,9 +4151,9 @@ s32 fn_802404C0(s32,s32,s32,s32,s32);
 void fn_80240B80(void);
 #pragma use_lmw_stmw on
 void fn_8023FF6C(void *arg0) {
-register s32 a,b,c,d;
+s32 a=0,b=0,c=0,d=0;
 u8 *p;
-a=0;b=0;c=0;d=0;
+
 if(M2C_FIELD(arg0,s32 *,0x28)) {
 if((s32)M2C_FIELD(arg0,u8 *,3)==1) {
 p=(u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x20)<<5);
@@ -4162,7 +4162,8 @@ b=M2C_FIELD(p,s32 *,0x44);
 c=M2C_FIELD(p,s32 *,0x48);
 d=M2C_FIELD(p,s32 *,0x4C);
 }
-M2C_FIELD(arg0,s32 *,0x20)=(M2C_FIELD(arg0,s32 *,0x20)+1)%16;
+M2C_FIELD(arg0,s32 *,0x20)++;
+M2C_FIELD(arg0,s32 *,0x20)%=16;
 if(--M2C_FIELD(arg0,s32 *,0x24)<=0) {
 fn_80240B80();
 M2C_FIELD(arg0,u8 *,1)=1;
@@ -11740,7 +11741,7 @@ s32 fn_802865DC(s32,s32,s32);
 s32 value;
 s32 *sub;
 if(fn_80272D98()!=0) return fn_80272BE8(0,0xFF000121);
-sub=(s32 *)((char *)arg0+0xEB0);
+sub=(s32 *)((s32)arg0+0xEB0);
 *arg1=M2C_FIELD(arg0,s32 *,0x1028);
 value=M2C_FIELD(arg0,s32 *,0x102C);
 *arg2=value;
@@ -13495,6 +13496,7 @@ s32 fn_8028597C(void *arg0, u64 *arg1) {
 s32 fn_80285B00(void *arg0, s32 arg1, s32 *arg2) {
     void *result;
     u32 value;
+    s32 out;
     void *fn_8028507C(void *, s32);
     s32 fn_80282748(s32, s32);
     s32 fn_802824F0(s32, s32);
@@ -13506,22 +13508,24 @@ s32 fn_80285B00(void *arg0, s32 arg1, s32 *arg2) {
     }
     value = fn_802824F0((s32) result + 1, fn_80282748(1, 2));
     if (M2C_FIELD(arg0, s32 *, 0x10) == 0xC8) {
-        *arg2 = value & 0xF;
-        return 1;
+        out = value & 0xF;
+    } else {
+        switch (value) {
+        case 0x24:
+            out = 1;
+            break;
+        case 0x25:
+            out = 2;
+            break;
+        case 0x26:
+            out = 3;
+            break;
+        default:
+            return 0;
+        }
     }
-    switch (value) {
-    case 0x24:
-        *arg2 = 1;
-        return 1;
-    case 0x25:
-        *arg2 = 2;
-        return 1;
-    case 0x26:
-        *arg2 = 3;
-        return 1;
-    default:
-        return 0;
-    }
+    *arg2 = out;
+    return 1;
 }
 
 s32 fn_80285BCC(void *arg0, s32 arg1, s32 *arg2) {
