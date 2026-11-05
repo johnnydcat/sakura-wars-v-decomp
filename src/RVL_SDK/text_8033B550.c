@@ -665,9 +665,12 @@ void fn_8033B5A0(void) {
     lbl_80570620 = 1;
 }
 
+#pragma push
+#pragma auto_inline off
 u32 IPCReadReg(u32 reg) {
     return __IPCRegs[reg];
 }
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
@@ -697,6 +700,76 @@ s32 strnlen(const u8 *s, s32 n) {
     for (p = s; *p != 0 && n-- != 0; p++) {
     }
     return p - s;
+}
+
+void fn_8033B670(s32 arg0, s32 context) {
+    u32 IPCReadReg(u32);
+    void IPCWriteReg(u32, u32);
+    void DCInvalidateRange(void *, u32);
+    void OSClearContext(void *);
+    void OSSetCurrentContext(void *);
+    s32 iosFree(u32 id, void *ptr);
+    void fn_8033D5D0(u32 arg0, s32 arg1);
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    extern s32 __mailboxAck_8056F810;
+    extern s32 lbl_80570638;
+    extern u32 lbl_80570640;
+    extern s32 hid_8056F814;
+    typedef struct { u32 base; u32 len; } IOVec;
+    typedef struct {
+        s32 cmd; s32 result; s32 type; u32 a0; u32 a1; u32 a2; u32 a3; u32 a4;
+        s32 (*cb)(s32, void *); void *cbArg; u32 relaunch; u32 queue;
+    } IPCReq;
+    IPCReq *req;
+    u32 addr;
+    u32 i;
+    u8 ctx[0x2C8];
+
+    addr = IPCReadReg(2);
+    if (addr == 0) return;
+    req = (IPCReq *)(addr + 0x80000000);
+    IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 4);
+    *(volatile u32 *)0xCD000030 = 0x40000000;
+    DCInvalidateRange(req, 0x20);
+    switch (req->type) {
+    case 3:
+        req->a0 = req->a0 ? req->a0 + 0x80000000 : 0;
+        if ((s32)req->result > 0) DCInvalidateRange((void *)req->a0, req->result);
+        break;
+    case 6:
+        req->a3 = req->a3 ? req->a3 + 0x80000000 : 0;
+        DCInvalidateRange((void *)req->a1, req->a2);
+        DCInvalidateRange((void *)req->a3, req->a4);
+        break;
+    case 7: {
+        IOVec *v;
+        req->a3 = req->a3 ? req->a3 + 0x80000000 : 0;
+        DCInvalidateRange((void *)req->a3, (req->a1 + req->a2) * 8);
+        for (i = 0; i < req->a1 + req->a2; i++) {
+            v = (IOVec *)req->a3;
+            v[i].base = v[i].base ? v[i].base + 0x80000000 : 0;
+            v = (IOVec *)req->a3;
+            DCInvalidateRange((void *)v[i].base, v[i].len);
+        }
+        if (lbl_80570638 && lbl_80570640 == (u32)req) {
+            lbl_80570638 = 0;
+            if (__mailboxAck_8056F810 < 1) __mailboxAck_8056F810++;
+        }
+        break;
+    }
+    }
+    if (req->cb) {
+        OSClearContext(ctx);
+        OSSetCurrentContext(ctx);
+        req->cb(req->result, req->cbArg);
+        OSClearContext(ctx);
+        OSSetCurrentContext((void *)context);
+        iosFree(hid_8056F814, req);
+    } else {
+        fn_803545C0((M2C_UNK *)&req->queue);
+    }
+    IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 8);
+    fn_8033D5D0((u32)req, req->type);
 }
 
 void IPCInterruptHandler(s32 arg0, s32 arg1) {
@@ -4190,8 +4263,13 @@ M2C_FIELD(arg1,u32 **,0xB4)++;
 arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
-u32 a=M2C_FIELD(arg1, u32 *, 0x90), b=M2C_FIELD(arg1, u32 *, 0x94), e=M2C_FIELD(arg1, u32 *, 0xA4), d=M2C_FIELD(arg1, u32 *, 0xA0), f=M2C_FIELD(arg1, u32 *, 0xA8), c=M2C_FIELD(arg1, u32 *, 0x9C);
-u32 bits=0;
+u32 a,b,e,d,f,c; u32 bits=0;
+a=M2C_FIELD(arg1,u32 *,0x90);
+f=M2C_FIELD(arg1,u32 *,0xA8);
+e=M2C_FIELD(arg1,u32 *,0xA4);
+d=M2C_FIELD(arg1,u32 *,0xA0);
+b=M2C_FIELD(arg1,u32 *,0x94);
+c=M2C_FIELD(arg1,u32 *,0x9C);
 if(c+a>0x400) bits|=1;
 if(d+b>33) bits|=2;
 if(e+a>0x4400) bits|=4;
@@ -4462,10 +4540,10 @@ void InsertAlarm(void *arg, u64 tick, void *handler) {
 u64 __OSGetSystemTime(void);
 void PPCMtdec(u32);
 extern OSAlarmQueue AlarmQueue_80570700;
-AlarmLink *alarm=arg;
-AlarmLink *next;
-s64 now;
 s64 start;
+s64 now;
+AlarmLink *next;
+AlarmLink *alarm=arg;
 
 if(M2C_FIELD(alarm,s64 *,0x18)>0) {
 now=__OSGetSystemTime();
