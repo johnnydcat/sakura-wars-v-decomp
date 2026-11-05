@@ -34,7 +34,7 @@ static inline s32 fn_8056FF40_test(u32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
     }
-    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) ? 1 : 0;
+    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) != 0;
 }
 
 static inline s32 fn_8056FF40_test2(void) {
@@ -241,13 +241,9 @@ s32 defaults[2];
 void *b,*a,*p;
 s32 *arg1;
 s32 state, busy, mode;
-void *context;
-void *owner;
 arg1=(s32 *)input;
-owner=lbl_8056FF88;
-context=lbl_8056FFBC;
-a=M2C_FIELD(context,void **,0x68);
-if(owner) b=M2C_FIELD(owner,void **,0x88); else b=0;
+a=M2C_FIELD(lbl_8056FFBC,void **,0x68);
+b=current_actor();
 if(!a || !b) return 0;
 if(!actor_ready(a)) return 0;
 if(fn_801C128C(a)) return 0;
@@ -255,17 +251,14 @@ defaults[0]=1;defaults[1]=1;
 arg1=arg1?arg1:defaults;
 state=M2C_FIELD(a,s32 *,0x3F8);
 if(arg1[1] && (u32)(state-6)>3 && state!=4) return 0;
-context=lbl_8056FFBC;
 busy=0;
-if(M2C_FIELD(context,s32 *,4) || M2C_FIELD(context,s32 *,8)) busy=1;
+if(M2C_FIELD(lbl_8056FFBC,s32 *,4) || M2C_FIELD(lbl_8056FFBC,s32 *,8)) busy=1;
 if(busy) return 0;
 if(arg1[0]) {
-p=M2C_FIELD(b,void **,0x80);
-if(!p) mode=0;
-else { mode=0; if((u32)(M2C_FIELD(p,s32 *,0x4C)-5)<=10) mode=1; }
-if(mode && !M2C_FIELD(context,s32 *,0x90)) return 0;
+mode=actor_in_mode(b);
+if(mode && !M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return 0;
 }
-return M2C_FIELD(context,s32 *,0x10)==0;
+return M2C_FIELD(lbl_8056FFBC,s32 *,0x10)==0;
 }
 
 #pragma cplusplus on
