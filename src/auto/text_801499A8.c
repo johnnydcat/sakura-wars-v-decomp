@@ -12,6 +12,19 @@ struct VObj801499A8 {
 
 extern void *lbl_8056FF40;
 s32 fn_801CC084(s32);
+extern void *lbl_8056FF88;
+static inline void *current_actor(void) {
+    if (lbl_8056FF88) return M2C_FIELD(lbl_8056FF88, void **, 0x88);
+    return 0;
+}
+static inline s32 actor_in_mode(void *actor) {
+    void *p = M2C_FIELD(actor, void **, 0x80);
+    s32 result;
+    if (!p) return 0;
+    result = 0;
+    if ((u32)(M2C_FIELD(p, s32 *, 0x4C) - 5) <= 10) result = 1;
+    return result;
+}
 static inline s32 actor_ready(void *actor) {
     return fn_801CC084(M2C_FIELD(actor, s32 *, 0x94)) == 0;
 }
