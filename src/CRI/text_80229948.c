@@ -1552,9 +1552,9 @@ void fn_8022E0C8(void *arg0) {
 void fn_8022E1F8(void *arg0) {
  BufRange range;
  void *p;
- s32 j;
  s32 whole;
  void *q;
+ s32 j;
  s32 i,size,half;
  size=M2C_FIELD(arg0,s32*,0xA8)*2;
  for(i=0,p=arg0;i<M2C_FIELD(arg0,s8*,2);p=(u8*)p+4,i++){
