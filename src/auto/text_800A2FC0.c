@@ -2956,7 +2956,8 @@ return arg0;
 void fn_800AD508(void *, void *);
 void *fn_80370FFC(void *, s32, s32);
 void *fn_8000D760(s32);
-void fn_800AC3D8(u8* arg0) {
+#pragma cplusplus on
+extern "C" void fn_800AC3D8(u8* arg0) {
     void* obj;
     u8* p;
     u32 v;
@@ -2984,8 +2985,7 @@ void fn_800AC3D8(u8* arg0) {
     case 2:
         *(s32*)(arg0 + 0x4C) = 2;
         if (fn_803718D8(*(void**)(arg0 + 0x40)) != 0) {
-            u8* o = *(u8**)(arg0 + 0x3C);
-            (*(void (***)(void*))(o + 0x10))[13](o);
+            (*(VTask**)(arg0 + 0x3C))->v11();
             *(void**)(arg0 + 0x3C) = 0;
             (*(s32*)(arg0 + 0x4C))++;
         }
@@ -2995,7 +2995,7 @@ void fn_800AC3D8(u8* arg0) {
         break;
     }
 }
-
+#pragma cplusplus reset
 void *fn_800AC524(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800B694C(void *);
     extern u8 lbl_803EC1D8[];
