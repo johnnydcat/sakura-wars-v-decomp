@@ -1666,7 +1666,7 @@ void fn_80306BF0(u32 arg0) {
  extern volatile u32 lbl_805704A0;
  extern u32 lbl_80570524;
  extern s32 lbl_805704B0, lbl_805704B4, lbl_80570530;
- extern u8 lbl_804E5D20[], lbl_804E5DC0[];
+ extern u8 lbl_804E5D20[48], lbl_804E5DC0[32];
  extern void (*lbl_80570520)(s32, void *);
  M2C_UNK DCInvalidateRange(void *,u32);
  void fn_80306E30(void);
@@ -5993,6 +5993,53 @@ void fn_80312C40(void) {
     *(s8 *)0xCC008000 = 0x48;
 }
 
+void fn_80312C50(u32 coord,s32 type,u32 source,u32 matrix,u32 normalize,s32 post) {
+ u32 reg=0,form=0,row=5,dual;
+ u8 *gx,*slot;
+ switch(source) {
+ case 0:row=0;form=1;break;
+ case 1:row=1;form=1;break;
+ case 2:row=3;form=1;break;
+ case 3:row=4;form=1;break;
+ case 19:row=2;break;
+ case 20:row=2;break;
+ case 4:row=5;break;
+case 5:row=6;break;
+case 6:row=7;break;
+case 7:row=8;break;
+case 8:row=9;break;
+case 9:row=10;break;
+case 10:row=11;break;
+case 11:row=12;break;
+ }
+ if((u32)(type-2)<=7) {
+ reg=0;reg=__rlwimi(reg,form,2,29,29);reg=__rlwimi(reg,1,4,25,27);
+ reg=__rlwimi(reg,row,7,20,24);reg=__rlwimi(reg,source-12,12,17,19);reg=__rlwimi(reg,type-2,15,14,16);
+ }else if(type==1) {
+ reg=0;reg=__rlwimi(reg,form,2,29,29);reg=__rlwimi(reg,row,7,20,24);
+ }else if(type==0) {
+ reg=0;reg|=2;reg=__rlwimi(reg,form,2,29,29);reg=__rlwimi(reg,row,7,20,24);
+ }else if(type==10) {
+ reg=0;reg=__rlwimi(reg,form,2,29,29);
+ if(source==19)reg=__rlwimi(reg,2,4,25,27);else reg=__rlwimi(reg,3,4,25,27);
+ reg=__rlwimi(reg,2,7,20,24);
+ }
+ gx=(u8*)__GXData;slot=gx+coord*4;
+ M2C_FIELD(slot,u32*,0xC8)=reg;
+ M2C_FIELD(gx,u32*,0x5FC)|=0x10000<<coord;
+ dual=0;dual=__rlwimi(dual,post-64,0,26,31);dual=__rlwimi(dual,normalize,8,23,23);
+ M2C_FIELD(slot,u32*,0xE8)=dual;
+ if(coord==0) { M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,6,20,25); }
+else if(coord==1) { M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,12,14,19); }
+else if(coord==2) { M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,18,8,13); }
+else if(coord==3) { M2C_FIELD(gx,u32*,0x80)=__rlwimi(M2C_FIELD(gx,u32*,0x80),matrix,24,2,7); }
+else if(coord==4) { M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,0,26,31); }
+else if(coord==5) { M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,6,20,25); }
+else if(coord==6) { M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,12,14,19); }
+else { M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,18,8,13); }
+ M2C_FIELD(gx,u32*,0x5FC)|=0x4000000;
+}
+
 M2C_UNK fn_80312EA0(M2C_UNK arg0) {
     extern void *__GXData;
     void *gx = __GXData;
@@ -7243,6 +7290,8 @@ void fn_80314D70(void *obj,s32 image,s32 width,s32 height,s32 format,s32 wrapS,s
 }
 
 M2C_UNK fn_80314F80(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+#pragma global_optimizer reset
+#pragma scheduling reset
     void fn_80314D70(void *, s32, s32, s32, s32, s32, s32, s32);
 
     fn_80314D70(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
