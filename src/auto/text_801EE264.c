@@ -65,6 +65,7 @@ struct DelObj4 {
 extern "C" { static inline void CallVChildV3(void *p) { ((VChild *) p)->v3(); } }
 extern "C" { static inline void DeleteObj4(void *p) { delete (DelObj4 *) p; } }
 
+extern "C" void fn_801E417C(void *, s32);
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK lbl_80408AB8[14];
@@ -1029,6 +1030,88 @@ M2C_FIELD(arg0,s32*,476)=0;
 if(arg2==0) { fn_800179FC(arg0,lbl_803C7628+0x17); M2C_FIELD(arg0,s32*,0x1C0)=-1; M2C_FIELD(arg0,u32*,4)|=0x40000000; }
 return arg0;
 }
+
+#pragma use_lmw_stmw on
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+void *fn_801F1338(void *arg0, s32 arg1) {
+    void fn_801E417C(void *, s32);
+    extern s32 lbl_804096C8[];
+    void *p;
+    s32 i;
+    s32 offset;
+
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, void **, 0x10) = lbl_804096C8;
+        p = M2C_FIELD(arg0, void **, 0x1E0);
+        if (p != NULL) {
+            CallVChildV3(p);
+            M2C_FIELD(arg0, void **, 0x1E0) = NULL;
+        }
+        p = M2C_FIELD(arg0, void **, 0x1D0);
+        if (p != NULL) {
+            CallVChildV3(p);
+            M2C_FIELD(arg0, void **, 0x1D0) = NULL;
+        }
+        p = M2C_FIELD(arg0, void **, 0x1D4);
+        if (p != NULL) {
+            CallVChildV3(p);
+            M2C_FIELD(arg0, void **, 0x1D4) = NULL;
+        }
+        offset = 0;
+        i = 0;
+        do {
+            p = M2C_FIELD((u8 *) arg0 + offset, void **, 0x1D8);
+            if (p != NULL) {
+                CallVChildV3(p);
+                M2C_FIELD((u8 *) arg0 + offset, void **, 0x1D8) = NULL;
+            }
+            i++;
+            offset += 4;
+        } while (i < 2);
+        p = M2C_FIELD(arg0, void **, 0x6C);
+        if (p != NULL) {
+            fn_801E417C(p, 1);
+            M2C_FIELD(arg0, void **, 0x6C) = NULL;
+        }
+        offset = 0;
+        i = 0;
+        do {
+            p = M2C_FIELD((u8 *) arg0 + offset, void **, 0x5C);
+            if (p != NULL) {
+                DeleteObj4(p);
+                M2C_FIELD((u8 *) arg0 + offset, void **, 0x5C) = NULL;
+            }
+            p = M2C_FIELD((u8 *) arg0 + offset, void **, 0x3C);
+            if (p != NULL) {
+                DeleteObj4(p);
+                M2C_FIELD((u8 *) arg0 + offset, void **, 0x3C) = NULL;
+            }
+            i++;
+            offset += 4;
+        } while (i < 4);
+        offset = 0;
+        i = 0;
+        do {
+            p = M2C_FIELD((u8 *) arg0 + offset, void **, 0x4C);
+            if (p != NULL) {
+                fn_80010E90((s32) p, 0);
+                M2C_FIELD((u8 *) arg0 + offset, void **, 0x4C) = NULL;
+            }
+            i++;
+            offset += 4;
+        } while (i < 4);
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+#pragma opt_common_subs reset
+#pragma opt_strength_reduction reset
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 void fn_801F1A94(void *arg0) {
