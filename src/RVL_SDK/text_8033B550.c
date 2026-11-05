@@ -1451,6 +1451,45 @@ void fn_8033DD00(void *arg0) {
     }
 }
 
+s32 fn_8033E870(void *arg0) {
+Point8033E870 *p, *q, *bestP, *bestQ;
+f32 best, dx, dy, dist, x, y, c, s, scale, rx, ry;
+best=lbl_8056F860*lbl_8056F860;
+for(p=(Point8033E870*)((u8*)arg0+0x120);p<(Point8033E870*)((u8*)arg0+0x138);p++) {
+if(p->state==0 && p->valid==0) {
+for(q=(Point8033E870*)((u8*)arg0+0xF0);q<(Point8033E870*)((u8*)arg0+0x120);q++) {
+if(q->state==0) {
+dx=p->x-q->x; dy=p->y-q->y;
+dist=dx*dx+dy*dy;
+if(dist<best) {best=dist;bestP=p;bestQ=q;}
+}
+}
+}
+}
+if(best==lbl_8056F860*lbl_8056F860) return 0;
+*bestP=*bestQ;
+x=M2C_FIELD(arg0,f32*,0xDC); y=M2C_FIELD(arg0,f32*,0xE0);
+c=M2C_FIELD(arg0,f32*,0x4EC); s=M2C_FIELD(arg0,f32*,0x4F0);
+scale=M2C_FIELD(arg0,f32*,0x4C4);
+rx=x*c+y*s; ry=y*c-x*s;
+M2C_FIELD(arg0,f32*,0x4C8)=rx;
+M2C_FIELD(arg0,f32*,0x4CC)=ry;
+dx=scale*rx; dy=scale*ry;
+if(bestP==(Point8033E870*)((u8*)arg0+0x120)) {
+M2C_FIELD(arg0,f32*,0x12C)=bestP->x+dx;
+M2C_FIELD(arg0,f32*,0x130)=bestP->y+dy;
+M2C_FIELD(arg0,s8*,0x134)=0;
+M2C_FIELD(arg0,s8*,0x135)=-1;
+} else {
+M2C_FIELD(arg0,f32*,0x120)=bestP->x-dx;
+M2C_FIELD(arg0,f32*,0x124)=bestP->y-dy;
+M2C_FIELD(arg0,s8*,0x128)=0;
+M2C_FIELD(arg0,s8*,0x129)=-1;
+}
+if(M2C_FIELD(arg0,s8*,0x5E)<0) return -1;
+return 1;
+}
+
 #pragma fp_contract off
 void fn_8033F440(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     f64 fn_802247DC(f32);
@@ -1501,9 +1540,11 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     void fn_802C7410(s32);
     u8 *p;
     f64 v;
-    u32 i;
     u32 off;
+    u32 i;
     void (*cb)(s32, s32);
+    f64 *d1;
+    f64 *d2;
 
     p = lbl_804E8200 + arg0 * 0x578;
     if (arg1 == 0) {
@@ -1516,20 +1557,18 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, u8 *, 0x559) = 0;
         if (arg0 == 3) {
             v = lbl_805754E0;
+            d1 = (f64 *) (lbl_804E8200 + 0x1610);
+            d2 = (f64 *) (lbl_804E8200 + 0x1630);
             lbl_8057067E = 0;
             lbl_8057067D = 0;
             lbl_8057067C = 0;
             lbl_8057067A = 0;
             lbl_80570678 = 0;
             lbl_8057067B = 0;
-            M2C_FIELD(lbl_804E8200, f64 *, 0x1610) = v;
-            M2C_FIELD(lbl_804E8200, f64 *, 0x1630) = v;
-            M2C_FIELD(lbl_804E8200, f64 *, 0x1618) = v;
-            M2C_FIELD(lbl_804E8200, f64 *, 0x1638) = v;
-            M2C_FIELD(lbl_804E8200, f64 *, 0x1620) = v;
-            M2C_FIELD(lbl_804E8200, f64 *, 0x1640) = v;
-            M2C_FIELD(lbl_804E8200, f64 *, 0x1628) = v;
-            M2C_FIELD(lbl_804E8200, f64 *, 0x1648) = v;
+            for (i = 0; i < 4; i++) {
+                d1[i] = v;
+                d2[i] = v;
+            }
         }
     } else {
         M2C_FIELD(p, s8 *, 0x165) = -1;
@@ -3924,6 +3963,53 @@ void DMAErrorHandler(u16 error, void *context, ...) {
         OSReport(msg + 0x198);
     }
     PPCMthid2(hid2);
+}
+
+void __OSCacheInit(void) {
+    extern char lbl_80427ED8[];
+    void DBPrintf(const char *, ...);
+    u32 PPCMfhid0(void);
+    u32 PPCMfl2cr(void);
+    u32 PPCMfmsr(void);
+    void PPCMtmsr(u32);
+    void PPCMtl2cr(u32);
+    void ICEnable(void);
+    void DCEnable(void);
+    void OSSetErrorHandler(s32, void (*)(u16, void *, ...));
+    char *msg = lbl_80427ED8;
+    u32 msr;
+
+    if (!(PPCMfhid0() & 0x8000)) {
+        ICEnable();
+        DBPrintf(msg + 0x1B4);
+    }
+    if (!(PPCMfhid0() & 0x4000)) {
+        DCEnable();
+        DBPrintf(msg + 0x1D0);
+    }
+    if (!(PPCMfl2cr() & 0x80000000)) {
+        msr = PPCMfmsr();
+        __sync();
+        PPCMtmsr(0x30);
+        __sync();
+        __sync();
+        PPCMtl2cr(PPCMfl2cr() & 0x7FFFFFFF);
+        __sync();
+        __sync();
+        PPCMtl2cr(PPCMfl2cr() & 0x7FFFFFFF);
+        __sync();
+        PPCMtl2cr(PPCMfl2cr() | 0x00200000);
+        if (PPCMfl2cr() & 1) {
+            DBPrintf(msg);
+            while (PPCMfl2cr() & 1) {
+            }
+            PPCMtmsr(msr);
+        }
+        PPCMtl2cr((PPCMfl2cr() | 0x80000000) & 0xFFDFFFFF);
+        DBPrintf(msg + 0x1EC);
+    }
+    OSSetErrorHandler(1, DMAErrorHandler);
+    DBPrintf(msg + 0x204);
 }
 
 f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
