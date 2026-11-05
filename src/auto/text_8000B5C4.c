@@ -1,33 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
-static inline void Clear_80022370(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-M2C_UNK fn_80362C34(void *);
-M2C_UNK fn_80369EA0(s32,s32,s32);
-M2C_UNK fn_80369E98(s32,s32);
-M2C_UNK fn_80369B04(void *,M2C_UNK);
-extern const f32 lbl_80570FC0,lbl_80570FC4;
-f32 v[4];
-s32 value;
-s32 off;
-if(!arg1) return;
-if(arg2<8) {
-fn_80362C34((void *)arg1);
-fn_80369EA0(M2C_FIELD(arg1,s32 *,0x180),arg2,0);
-{ u8 *entry=M2C_FIELD(arg0,u8 **,8)+arg3*0x6C;
-((s32 *)(entry+0x2C))[arg2]=0; }
-} else {
-off=arg3*0x6C;
-v[3]=lbl_80570FC0;
-v[0]=lbl_80570FC4;
-v[1]=lbl_80570FC4;
-v[2]=lbl_80570FC4;
-fn_80369B04(*(void **)(M2C_FIELD(arg0,u8 **,8)+off),(s32)v);
-value=*M2C_FIELD(arg0,s32 **,0xC);
-fn_80362C34((void *)arg1);
-fn_80369E98(M2C_FIELD(arg1,s32 *,0x180),value);
-M2C_FIELD(M2C_FIELD(arg0,u8 **,8)+off,s32 *,0x28)=0;
-}
-}
+
 typedef struct DebugTableLayout8006 { s32 a[4]; s32 b[4]; char rest[0x208-0x20]; } DebugTableLayout8006;
 extern const f32 lbl_8057116C;
 typedef struct Unk80033D30 { u8 pad[0x98]; f32 mtx[12]; } Unk80033D30;
@@ -7269,7 +7242,7 @@ f32 v[4];
 s32 value;
 s32 off;
 if(M2C_FIELD(arg0,u32 *,0)&0x40000000) return;
-if(!arg1) return;
+if(arg1) {
 if(arg2<8) {
 fn_80362C34((void *)arg1);
 fn_80369EA0(M2C_FIELD(arg1,s32 *,0x180),arg2,0);
@@ -7287,6 +7260,7 @@ fn_80362C34((void *)arg1);
 fn_80369E98(M2C_FIELD(arg1,s32 *,0x180),value);
 M2C_FIELD(M2C_FIELD(arg0,u8 **,8)+off,s32 *,0x28)=0;
 }
+} else { return; }
 }
 
 s32 fn_8002246C(s32 arg0, s32 arg1) {
@@ -20951,10 +20925,8 @@ extern "C" void fn_800641FC(void *arg0) {
     VTask *child;
     VTask *next;
     void *p;
-    void *d;
 
-    d = M2C_FIELD(arg0, void **, 0x38);
-    if (M2C_FIELD(d, void **, 4) == arg0) {
+    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 4) == arg0) {
         p = M2C_FIELD(arg0, void **, 0xEC);
         if (p != NULL) {
             M2C_FIELD(M2C_FIELD(p, void **, 0x38), void **, 4) = p;
@@ -20963,7 +20935,7 @@ extern "C" void fn_800641FC(void *arg0) {
             if (p != NULL) {
                 M2C_FIELD(M2C_FIELD(p, void **, 0x38), void **, 4) = p;
             } else {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 4) = NULL;
+                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), void **, 4) = NULL;
             }
         }
     }
