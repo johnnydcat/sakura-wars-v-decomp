@@ -94,7 +94,7 @@ typedef struct SCControl {
     u8 unk15A;
     u8 pad15B[5];
     s32 unk160;
-    u8 pad164[8];
+    const char *unk164[2];
     s32 unk16C[2];
     s32 unk174[2];
     s32 unk17C[5];
