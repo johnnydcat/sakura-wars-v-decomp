@@ -10192,7 +10192,7 @@ void fn_8024B6EC(void *arg0, void *arg1, s32 *arg2) {
 
 void fn_8024B788(s32 arg0) {
     M2C_UNK fn_8024B7D4();
-    M2C_UNK fn_8024B954(void *, void *, void *);
+    void fn_8024B954(void *, void *, void *);
     extern u8 lbl_8046D908[3][0x400];
 
     *(s32 *) (lbl_8046D908[3] + 0x48) = arg0;
