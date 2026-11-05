@@ -2006,7 +2006,7 @@ M2C_FIELD(list,void**,4)=obj;
 }
 
 #pragma global_optimizer off
-M2C_UNK fn_8031B150(s32 arg0,s32 buffer,s32 size) {
+void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
 #pragma dont_inline on
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
 void fn_80337C70(void); void fn_803395D0(void); void fn_8033B0D0(void);
@@ -2018,13 +2018,14 @@ void fn_8031ADD0(void); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrup
 extern const f32 lbl_803D8070[]; extern char lbl_803D8084[]; extern void *lbl_804E7350[];
 u8 info1[12],info2[12]; s32 irq;
 u8 *arg1=(u8*)buffer; u32 arg2=size;
+u8 *high;
 u8 *third;
 s32 zero;
 u32 stackSize;
 if(arg2<0x18700) return;
 if(!fn_802D3580()) { fn_802D3590(0); fn_8035A4C0(); }
 fn_80337C70();fn_803395D0();fn_8033B0D0();
-third=arg1+0x5C58; zero=0;
+high=arg1+0x10000; third=arg1+0x5C58; zero=0;
 M2C_FIELD(arg1,u8*,11804)=zero;
 M2C_FIELD(arg1,u32*,11808)=zero;
 M2C_FIELD(arg1,u32*,11812)=zero;
@@ -2034,18 +2035,18 @@ M2C_FIELD(arg1,u32*,23632)=zero;
 M2C_FIELD(third,u8*,11804)=zero;
 M2C_FIELD(third,u32*,11808)=zero;
 M2C_FIELD(third,u32*,11812)=zero;
-M2C_FIELD(arg1,u8*,47264)=zero;
-M2C_FIELD(arg1,u32*,47268)=zero;
-M2C_FIELD(arg1,u32*,47272)=zero;
-M2C_FIELD(arg1,u8*,59084)=zero;
-M2C_FIELD(arg1,u32*,59088)=zero;
-M2C_FIELD(arg1,u32*,59092)=zero;
-M2C_FIELD(arg1,u8*,70904)=zero;
-M2C_FIELD(arg1,u32*,70908)=zero;
-M2C_FIELD(arg1,u32*,70912)=zero;
-M2C_FIELD(arg1,u8*,82724)=zero;
-M2C_FIELD(arg1,u32*,82728)=zero;
-M2C_FIELD(arg1,u32*,82732)=zero;
+M2C_FIELD(high,u8*,-18272)=zero;
+M2C_FIELD(high,u32*,-18268)=zero;
+M2C_FIELD(high,u32*,-18264)=zero;
+M2C_FIELD(high,u8*,-6452)=zero;
+M2C_FIELD(high,u32*,-6448)=zero;
+M2C_FIELD(high,u32*,-6444)=zero;
+M2C_FIELD(high,u8*,5368)=zero;
+M2C_FIELD(high,u32*,5372)=zero;
+M2C_FIELD(high,u32*,5376)=zero;
+M2C_FIELD(high,u8*,17188)=zero;
+M2C_FIELD(high,u32*,17192)=zero;
+M2C_FIELD(high,u32*,17196)=zero;
 M2C_FIELD(arg1,u32*,0x146B4)=zero;M2C_FIELD(arg1,u32*,0x146B8)=zero;
 M2C_FIELD(arg1,void**,0x146B0)=arg1+0x14700;
 M2C_FIELD(arg1,u32*,0x14334)=zero;M2C_FIELD(arg1,u32*,0x14338)=zero;M2C_FIELD(arg1,u32*,0x1433C)=zero;M2C_FIELD(arg1,u32*,0x14340)=zero;M2C_FIELD(arg1,u32*,0x14348)=zero;
@@ -2322,7 +2323,7 @@ u8 fn_8031B9E0(void) {
 
 void fn_8031BA10(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8031C140(void);
-    M2C_UNK fn_8031B150(s32, s32, s32);
+    void fn_8031B150(s32, s32, s32);
 
     fn_8031C140();
     fn_8031B150(arg0, arg1, arg2);
@@ -2975,6 +2976,7 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
     extern const f32 lbl_803D8408[];
     typedef struct HBMHKey { f32 key; f32 value; f32 slope; } HBMHKey;
     HBMHKey *arg0 = (HBMHKey *)arg0_;
+    const f32 *cst = lbl_803D8408;
     s32 lo, hi;
     f32 d;
     BOOL near;
@@ -3000,7 +3002,7 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
     }
     d = f - arg0[hi].key;
     near = FALSE;
-    if (lbl_803D8408[0] < d && d < lbl_803D8408[1]) {
+    if (cst[0] < d && d < cst[1]) {
         near = TRUE;
     }
     if (near) {
@@ -3010,26 +3012,27 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
         return arg0[hi].value;
     }
     {
-        f32 t, dur, inv, t2, a, q, b, c, q3, h00, h01, h10, h11, v, u;
+        f32 t, dur, inv, t2, a, q, twoA, b, threeQ, c, twoC, negTwoC;
+        f32 h00, h01, h10, h11, v, u;
 
         t = f - arg0[lo].key;
         dur = arg0[hi].key - arg0[lo].key;
-        inv = lbl_803D8408[2] / dur;
+        inv = cst[2] / dur;
         t2 = t * t;
         a = inv * t2;
         q = a * inv;
+        twoA = cst[3] * a;
         b = t * q;
-        q3 = lbl_803D8408[4] * q;
+        threeQ = cst[4] * q;
         c = b * inv;
-        h00 = lbl_803D8408[3] * c;
-        h00 = h00 - q3;
-        h00 = lbl_803D8408[2] + h00;
-        h01 = lbl_803D8408[5] * c;
-        h01 = h01 + q3;
-        h10 = lbl_803D8408[3] * a;
-        h10 = b - h10;
-        h10 = t + h10;
+        h10 = b - twoA;
         h11 = b - a;
+        twoC = cst[3] * c;
+        negTwoC = cst[5] * c;
+        h10 = t + h10;
+        h00 = twoC - threeQ;
+        h01 = negTwoC + threeQ;
+        h00 = cst[2] + h00;
         v = arg0[lo].value * h00;
         u = arg0[hi].value * h01;
         v = v + u;
