@@ -20,6 +20,13 @@ static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C
 M2C_UNK fn_80362BB0();
 
 typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
+static inline void Vec4Copy_Init(Vec4Copy *v, f32 x, f32 y, f32 z) {
+((u32 *)v)[0]=0; ((u32 *)v)[1]=0; ((u32 *)v)[2]=0; ((u32 *)v)[3]=0;
+v->x=x; v->y=y; v->z=z;
+}
+static inline void Vec4Copy_Set(Vec4Copy *v, f32 x, f32 y, f32 z, f32 w) {
+v->x=x; v->y=y; v->z=z; v->w=w;
+}
 
 typedef struct Pair8 {
     u32 unk0;
@@ -4249,10 +4256,10 @@ void fn_801958C4(void *arg0) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_80195970(void *arg0, u32 arg1) {
- void *obj;
+ u8 *slot;
  void *manager;
- s32 slot;
  s32 kind;
+ void *obj;
  s32 value;
  switch(arg1) {
  case 0: { BOOL check=Actor_IsZero(M2C_FIELD(arg0,void**,0x68)); kind=3; if(check) kind=1; break; }
@@ -4260,7 +4267,7 @@ extern "C" void fn_80195970(void *arg0, u32 arg1) {
  default: return;
  }
  manager=fn_80166244(5);
- slot=(s32)arg0+arg1*4;
+ slot=(u8*)arg0+arg1*4;
  if(M2C_FIELD(slot,ActorVt**,0x6C)) { M2C_FIELD(slot,ActorVt**,0x6C)->v11(); M2C_FIELD(slot,void**,0x6C)=0; }
  obj=fn_8001787C(0x4C);
  if(obj) obj=fn_8014796C(obj,arg0);
