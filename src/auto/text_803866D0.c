@@ -2603,24 +2603,25 @@ void fn_80393184(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     typedef struct { f32 x, y, z; u32 c; } V;
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
-    V buf[256];
-    f32 v[3];
-    s32 total = 0;
-    s32 i, j;
-    V *src;
     V *dst;
-    u8 *p = (u8 *)arg1;
+    V *src;
+    s32 total;
+    s32 i;
+    s32 j;
+    f32 v[3];
+    V buf[256];
 
+    total = 0;
     if (arg4 == 0) {
         for (i = 0; i < arg2; i += arg3) {
-            total += fn_803930D4((void *)arg0, p, arg3, 0x10, 2);
-            p += arg3 * 0x10;
+            total += fn_803930D4((void *)arg0, (void *)arg1, arg3, 0x10, 2);
+            arg1 += arg3 * 0x10;
         }
     } else if (arg3 < 0x100) {
         for (i = 0; i < arg2; i += arg3) {
             dst = buf;
             for (j = 0; j < arg3; j++) {
-                src = &((V *)p)[i + j];
+                src = &((V *)arg1)[i + j];
                 v[0] = src->x;
                 v[1] = src->y;
                 v[2] = src->z;
@@ -7362,7 +7363,7 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  if(!(M2C_FIELD(header,u16 *,12)&0x100)) fn_8039AFEC(header,1);
  x=M2C_FIELD(data,u32 *,0); M2C_FIELD(data,u32 *,0)=__lwbrx(&x,0);
  y=M2C_FIELD(data,f32 *,4); M2C_FIELD(data,u32 *,4)=__lwbrx(&y,0);
- p=M2C_FIELD(data,u64 **,8); if(p) { u64 value = *p; *p=SwapU64(value); }
+ p=M2C_FIELD(data,u64 **,8); if(p) *p=SwapU64(*p);
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
  fn_80382D68(3,11); return 0;
@@ -9031,8 +9032,8 @@ s32 fn_803A5454(s32 arg0, u32 *arg1, u8 arg2, f32 (*arg3)(s32)) {
     p=arg1+1;
     i=1;
     M2C_FIELD(arg0,u8*,0x30)=arg2;
-    for(;i<count;i++,p++) M2C_FIELD((u8 *)arg0+i,u8*,0x30)=fn_803A5324(*p);
-    for(;(u32)i<4;i++) M2C_FIELD((u8 *)arg0+i,u8*,0x30)=0;
+    for(;i<count;p++) { u8 value=fn_803A5324(*p); M2C_FIELD((u8 *)arg0+i++,u8*,0x30)=value; }
+    for(;(u32)i<4;) M2C_FIELD((u8 *)arg0+i++,u8*,0x30)=0;
     fn_803A532C((void *)arg0,arg1,count,(f32 (*)(u32))arg3);
     return count;
 }
