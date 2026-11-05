@@ -11615,7 +11615,7 @@ void fn_80107370(void *p, s32 arg1) {
     }
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 
 void *fn_80107598(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
