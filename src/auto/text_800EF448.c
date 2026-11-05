@@ -75,6 +75,14 @@ struct ActorVt {
     virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
 };
 
+extern "C" s32 fn_801CC084(s32);
+extern "C" s32 fn_801C113C(void *);
+static inline bool SelectionIsInactive(void *obj) {
+    return fn_801CC084(M2C_FIELD(obj,s32 *,0x94)) == 0;
+}
+static inline bool SelectionStateIs(void *obj, s32 state) {
+    return fn_801C113C(obj) == state;
+}
 struct UnkSelection {
     u8 pad[4];
     virtual void v00(); virtual void v01(); virtual void v02();
@@ -4307,6 +4315,43 @@ void fn_800FBEE4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         fn_800FBF54(temp_r3, arg0, arg1, arg2, arg3);
     }
+}
+
+M2C_UNK fn_801A3E10(void *a);
+M2C_UNK fn_8039E338(void *a, void *b, void *c);
+M2C_UNK fn_801C1B48(void *a, u8 *b);
+void fn_8039E9C0(void *a, void *b, s32 c);
+void *fn_800FBF54(void *arg0) {
+    struct { s32 x; f32 y; s32 z; s32 w; } v;
+    void *p;
+
+    fn_801A3E10(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803F9958;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_803F9958 + 0x38;
+    fn_801C1B48(arg0, lbl_803F9958);
+    M2C_FIELD(arg0, s32 *, 0x4CC) = -1;
+    M2C_FIELD(arg0, s32 *, 0x4D0) = 0;
+    p = M2C_FIELD(arg0, void **, 0x184);
+    if (p != 0) {
+        switch (M2C_FIELD(arg0, s32 *, 0x94)) {
+        case 0x3F1:
+            fn_8039E9C0(p, p, 0x4000);
+            break;
+        case 0x3F2:
+            fn_8039E9C0(p, p, -0x4000);
+            break;
+        }
+        p = M2C_FIELD(arg0, void **, 0x184);
+        v.y = 0.0f;
+        v.x = 0;
+        v.z = 0;
+        v.w = 0;
+        v.y = lbl_805724C0;
+        fn_8039E338(p, p, &v);
+    }
+    M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
+    return arg0;
 }
 
 void *fn_800FCED0(void *arg0) {
