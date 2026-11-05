@@ -12,19 +12,23 @@ s32 fn_80242770(s32, s32, s32);
 s32 fn_80272BE8();
 
 static inline s32 CriStreamInfo_Init(CriStreamInfo *info, s32 addr, s32 len, s32 align) {
+    s32 err;
     info->f0 = 0;
     info->f8 = addr;
     info->fC = len;
     if (len <= 0) {
-        return fn_80272BE8(0, 0xFF00040C);
+        err = fn_80272BE8(0, 0xFF00040C);
+    } else {
+        info->f10 = align;
+        info->f14 = 0;
+        info->f4 = fn_80242770(addr, len, align);
+        if (info->f4 == 0) {
+            err = fn_80272BE8(0, 0xFF00040A);
+        } else {
+            err = 0;
+        }
     }
-    info->f10 = align;
-    info->f14 = 0;
-    info->f4 = fn_80242770(addr, len, align);
-    if (info->f4 == 0) {
-        return fn_80272BE8(0, 0xFF00040A);
-    }
-    return 0;
+    return err;
 }
 static inline void CriSetPlaybackError(void *p, s16 error, s8 state) { M2C_FIELD(p,s16*,0x60)=error; M2C_FIELD(p,s8*,1)=state; }
 typedef struct CriPlaybackStatus { s8 unk0, state, mode; u8 pad3[0x5D]; s16 error; } CriPlaybackStatus;
@@ -3278,10 +3282,11 @@ void fn_80232ED0(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern s32 lbl_80450E24[];
     struct { void *data; s32 size; } buf;
-    s32 n, m, lim, size;
+    s32 n, m, lim;
     void *stream;
     void *objp;
     u8 *p;
+    s32 size;
     s32 i;
     void **obj;
 
@@ -3303,10 +3308,9 @@ void fn_80232ED0(void *arg0) {
     }
     if (fn_8022D5FC(M2C_FIELD(arg0, s32 *, 0x4)) == 3) {
         n = fn_80231304(arg0);
-        i = 0;
         p = arg0;
         size = M2C_FIELD(arg0, s32 *, 0x48) * n * 2;
-        for (; i < n; i++) {
+        for (i = 0; i < n; i++) {
             obj = M2C_FIELD(p, void ***, 0x18);
             (*(void (**)(void *, s32, s32, void *))((u8 *)*obj + 0x18))(obj, 0, size, &buf);
             memset(buf.data, 0, buf.size);
@@ -14373,19 +14377,21 @@ void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
  s32 i,j;
- M2C_FIELD(lbl_80473E58,s32*,0)=fn_8026C168();
+ CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
+ const f64 *c=lbl_803D1648;
+ t->handle=fn_8026C168();
  for(i=0;i<8;i++) {
  for(j=0;j<8;j++) {
- f64 product=lbl_803D1648[i]*lbl_803D1648[j];
+ f64 product=c[i]*c[j];
  f64 x;
  s32 v;
- ((f64*)(lbl_80473E58+8))[i*8+j]=product;
- x=lbl_803D1648[11]*product+lbl_803D1648[10];
+ t->products[i][j]=product;
+ x=c[11]*product+c[10];
  if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
- ((s16*)(lbl_80473E58+0x208))[i*8+j]=v;
- x=lbl_803D1648[12]*product+lbl_803D1648[10];
+ t->scaled1[i][j]=v;
+ x=c[12]*product+c[10];
  if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
- ((s16*)(lbl_80473E58+0x288))[i*8+j]=v;
+ t->scaled2[i][j]=v;
  }
  }
  fn_8026B944();
@@ -18503,16 +18509,17 @@ s32 fn_8027CC84(void *arg0) {
         fn_802709C0((s32) arg0, M2C_FIELD(arg0, s32 *, 0x1FEC), 0);
         result = 0;
     } else {
-        if (state == 4) {
+        switch (state) {
+        case 4:
             v = fn_80280C78(arg0, 7, 7, NULL, 0);
             if (v != 0) {
-                goto init_done;
+                break;
             }
+        default:
+            M2C_FIELD(arg0, s32 *, 0x54) = 1;
+            v = 0;
+            M2C_FIELD(arg0, s32 *, 0x58) = 1;
         }
-        M2C_FIELD(arg0, s32 *, 0x54) = 1;
-        v = 0;
-        M2C_FIELD(arg0, s32 *, 0x58) = 1;
-    init_done:
         if (v != 0) {
             result = v;
         } else {
