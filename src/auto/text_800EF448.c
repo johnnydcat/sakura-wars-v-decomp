@@ -19219,7 +19219,6 @@ void fn_80128138(void *arg0) {
     fn_801AF97C(obj, 0);
 }
 
-#pragma peephole off
 void fn_801285CC(void *arg0) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     s32 fn_801CC084(s32);
@@ -19244,9 +19243,9 @@ void fn_801285CC(void *arg0) {
     for (i = 0; i < (u32) M2C_FIELD(arg0, s32 *, 0xA8); i++) {
         if ((M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x94) != 0x1770 ||
              (M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0xAC) & 2)) &&
-            (!fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x94)) ||
-             !(fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x94)) - 7) ||
-             !(fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x94)) - 3))) {
+            ((fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x94)) == 0) ||
+             ((fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x94)) - 7) == 0) ||
+             ((fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x94)) - 3) == 0))) {
             for (x = lbl_80572A6C; x <= lim; x += step) {
                 a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90);
                 b = M2C_FIELD(M2C_FIELD(arg0, void ***, 0xA4)[i], s32 *, 0x90);
@@ -19256,7 +19255,6 @@ void fn_801285CC(void *arg0) {
         }
     }
 }
-#pragma peephole reset
 
 void *fn_80128778(void *arg0) {
     M2C_UNK fn_8018D934(void *);
@@ -24864,7 +24862,7 @@ extern "C" void fn_80138DA8(void *arg0) {
             if (!lbl_8056FF40 || !fn_80188764()) flag = 0;
             else {
                 u32 mask = 0x200020U;
-                flag = (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) ? 1 : 0;
+                flag = (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) > 0;
             }
             if (flag) {
                 t = (void *) fn_801B4334((s32) M2C_FIELD(arg0, void **, 0x2C), 0x2710);
