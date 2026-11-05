@@ -586,31 +586,33 @@ void fn_802A26F0(void *arg0) {
 extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct { s32 a; char *path; s32 b; s32 c; s32 d; s32 e; } info;
     char buf[256];
-    char *path;
-    s32 c;
-    s32 b;
     s32 len1;
+    s32 b;
+    s32 c;
+    char *path;
     s32 len2;
 
-    if (fn_802A3350(M2C_FIELD(arg0, s32 *, 4), arg1, &info) == 0) {
+    if (fn_802A3350(arg0->unk4, arg1, &info) == 0) {
         return 0;
     }
     path = info.path;
     if (path != NULL) {
         c = info.c;
         b = info.b;
-        if (*path == '/') {
-            goto call;
+        switch (*path) {
+        case '/':
+            break;
+        default:
+            len1 = strlen(path);
+            len2 = strlen(arg0->root);
+            if ((u32) (len1 + len2) >= 0x100) {
+                return 0;
+            }
+            fn_8021C474(buf, arg0->root, len2 + 1);
+            fn_8021C4E4(buf, path, len1 + 1);
+            path = buf;
+            break;
         }
-        len1 = strlen((s32) path);
-        len2 = strlen((s32) arg0 + 8);
-        if ((u32) (len1 + len2) >= 0x100) {
-            return 0;
-        }
-        fn_8021C474((s32) buf, (s32) arg0 + 8, len2 + 1);
-        fn_8021C4E4((s32) buf, (s32) path, len1 + 1);
-        path = buf;
-call:
         return arg0->openPath(arg2, arg3, path, b, c);
     }
     return arg0->openId(arg2, arg3, info.b, info.c);
@@ -623,9 +625,10 @@ s32 fn_802A2A50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 strlen(s32);
     Info802A2A50 info;
     char buf[0x100];
-    Vtbl802A2A50 *vtbl;
     char *path;
-    s32 len;
+    s32 b;
+    s32 c;
+    s32 len1;
     s32 len2;
 
     if (fn_802A3350(M2C_FIELD(arg0, s32 *, 4), arg1, &info) == 0) {
@@ -633,21 +636,21 @@ s32 fn_802A2A50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     path = info.path;
     if (path != NULL) {
+        c = info.unk14;
+        b = info.unk10;
         if (*path != '/') {
-            len = strlen((s32) path);
+            len1 = strlen((s32) path);
             len2 = strlen((s32) arg0 + 8);
-            if ((u32) (len + len2) >= 0x100) {
+            if ((u32) (len1 + len2) >= 0x100) {
                 return 0;
             }
             fn_8021C474((s32) buf, (s32) arg0 + 8, len2 + 1);
-            fn_8021C4E4((s32) buf, (s32) path, len + 1);
+            fn_8021C4E4((s32) buf, (s32) path, len1 + 1);
             path = buf;
         }
-        vtbl = M2C_FIELD(arg0, Vtbl802A2A50 **, 0);
-        return vtbl->s4(arg0, arg2, arg3, path, info.unk10, info.unk14);
+        return ((s32 (*)(void *, s32, s32, char *, s32, s32)) M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x1C))(arg0, arg2, arg3, path, b, c);
     }
-    vtbl = M2C_FIELD(arg0, Vtbl802A2A50 **, 0);
-    return vtbl->s5(arg0, arg2, arg3, info.unk10, info.unk14);
+    return ((s32 (*)(void *, s32, s32, s32, s32)) M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x18))(arg0, arg2, arg3, info.unk10, info.unk14);
 }
 
 void fn_802A2B70(s32 arg0, s32 arg1) {
@@ -1032,6 +1035,51 @@ p=fn_802AFB70(table->refs[arg2].type,table->refs[arg2].offset,arg0->header);
 if(p==NULL) return 0;
 arg3[0]=p[0]; arg3[1]=p[1];
 return 1;
+}
+
+s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
+    s32 strlen(s32);
+    s32 fn_8021C530(s32, s32);
+    void *node;
+    void *trie;
+    s32 index;
+    s32 key;
+    s32 offset;
+    s32 len;
+    u32 bit;
+    s32 *table;
+
+    trie = (void *) arg1;
+    if (trie == NULL) {
+        return -1;
+    }
+    index = M2C_FIELD(trie, s32 *, 0);
+    if ((u32) index >= (u32) M2C_FIELD(trie, s32 *, 4)) {
+        return -1;
+    }
+    node = (u8 *) trie + index * 0x14 + 8;
+    len = strlen(arg2);
+    while (!(M2C_FIELD(node, u16 *, 0) & 1)) {
+        bit = M2C_FIELD(node, u16 *, 2);
+        if ((s32) (bit >> 3) < len && ((1 << (7 - (bit & 7))) & ((s8 *) arg2)[bit >> 3])) {
+            index = M2C_FIELD(node, s32 *, 8);
+        } else {
+            index = M2C_FIELD(node, s32 *, 4);
+        }
+        node = (u8 *) trie + index * 0x14 + 8;
+    }
+    key = M2C_FIELD(node, s32 *, 0xC);
+    offset = 0;
+    if (key != -1) {
+        table = M2C_FIELD(arg0, s32 **, 0x30);
+        if (table != NULL && table[key + 1] != 0) {
+            offset = M2C_FIELD(arg0, s32 *, 0x2C) + table[key + 1];
+        }
+    }
+    if (fn_8021C530(arg2, offset) == 0) {
+        return M2C_FIELD(node, s32 *, 0x10);
+    }
+    return -1;
 }
 
 void *fn_802A3B70(void *arg0, s32 arg1) {
@@ -1670,7 +1718,7 @@ void fn_802A6D70(s32 arg0, s32 arg1, s32 arg2) {
     fn_8029B690(fn_8029B430(), arg0, arg1, arg2);
 }
 
-void fn_802A6DE0(struct { s32 unk0; void *unk4; void *unk8; s32 unkC; void *unk10; void *unk14; s32 unk18; void *unk1C; void *unk20; s32 unk24; s32 unk28; f32 unk2C; f32 unk30; s32 unk34; f32 unk38; s32 unk3C; f32 unk40; f32 unk44; f32 unk48; f32 unk4C; f32 unk50; f32 unk54; f32 unk58; f32 unk5C; f32 unk60; } *arg0) {
+void *fn_802A6DE0(struct { s32 unk0; void *unk4; void *unk8; s32 unkC; void *unk10; void *unk14; s32 unk18; void *unk1C; void *unk20; s32 unk24; s32 unk28; f32 unk2C; f32 unk30; s32 unk34; f32 unk38; s32 unk3C; f32 unk40; f32 unk44; f32 unk48; f32 unk4C; f32 unk50; f32 unk54; f32 unk58; f32 unk5C; f32 unk60; } *arg0) {
     extern const f32 lbl_80575140;
     extern const f32 lbl_80575144;
     void *p4;
