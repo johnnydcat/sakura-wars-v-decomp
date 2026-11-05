@@ -38,17 +38,20 @@ s32 fn_802A7B20();
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
 }
-static inline s32 *GetRangeList(void) {
+static inline NotifyList *GetRangeList(void) {
 s32 level=OSDisableInterrupts();
+NotifyList *list;
 if(lbl_80570188==0){
-lbl_8048BF24[0]=0;
-lbl_8048BF24[1]=(s32)&lbl_8048BF24[1];
-lbl_8048BF24[2]=(s32)&lbl_8048BF24[1];
-__register_global_object(lbl_8048BF24,(void*)fn_8029B4C0,lbl_8048BF18);
+list=(NotifyList*)lbl_8048BF24;
+list->count=0;
+list->next=&list->next;
+list->prev=&list->next;
+__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
 lbl_80570188=1;
 }
+list=(NotifyList*)lbl_8048BF24;
 OSRestoreInterrupts(level);
-return lbl_8048BF24;
+return list;
 }
 #pragma cplusplus reset
 
