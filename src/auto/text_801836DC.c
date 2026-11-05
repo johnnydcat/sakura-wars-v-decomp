@@ -10043,7 +10043,6 @@ extern "C" M2C_UNK fn_8016A040(void *, void *, void *);
 extern "C" s32 fn_801CC868(s32, s32);
 extern "C" f32 fn_8039E128(f32);
 extern "C" s32 fn_801A60F4(void *arg0) {
-#pragma dont_inline on
 s32 fn_801B8264(void *,s32,void *);
 M2C_UNK fn_801C8D28(void *);
 void fn_8035F194(s32);void fn_8035F18C(s32);
@@ -10064,7 +10063,7 @@ entry=(u8 *)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0x50),void **,0x48)+i*0x9C;
 if(M2C_FIELD(arg0,u32*,0x454)==3 && M2C_FIELD(entry,s32*,0x80)==3 && M2C_FIELD(entry,u32*,0x84)==M2C_FIELD(arg0,u32*,0x458))return (s32)entry;
 }
 }
-world=fn_80186608(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x80):0,M2C_FIELD(arg0,s32*,0x454));
+world=((s32 (*)(void *,u32))fn_80186608)(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x80):0,M2C_FIELD(arg0,s32*,0x454));
 if(!world)return 0;
 zero=Actor_IsZero(arg0);
 if(zero){
@@ -10082,7 +10081,6 @@ entry=(u8 *)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0x50),void **,0x48)+i*0x9C;
 if(M2C_FIELD(entry,u32*,0x80)==M2C_FIELD(arg0,u32*,0x454) && M2C_FIELD(entry,u32*,0x84)==id)return (s32)entry;
 }
 return 0;
-#pragma dont_inline reset
 }
 
 extern "C" s32 fn_801A62EC(void *arg0, void *arg1) {
