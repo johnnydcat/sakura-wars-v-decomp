@@ -49,6 +49,11 @@ typedef struct Obj803AEEB8 {
     s32 unk2C;
 } Obj803AEEB8;
 
+typedef struct StringBucketTable {
+    s32 unk0, unk4, count;
+    u8 *buckets[64];
+} StringBucketTable;
+
 typedef struct EntryList {
     u32 count;
     u8 *entries;
@@ -2811,7 +2816,7 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     V *src;
     s32 k;
     s32 j;
-    V v;
+    f32 v[3];
     V buf[256];
 
     total = 0;
@@ -2825,18 +2830,19 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             for (j = 0; j < arg3; j++) {
                 src = &((V *)arg1)[k + j];
                 {
+                    f32 *s = &src->x;
                     f32 z, y, x;
-                    x = src->x;
-                    y = src->y;
-                    z = src->z;
-                    v.x = x;
-                    v.y = y;
-                    v.z = z;
+                    x = s[0];
+                    y = s[1];
+                    z = s[2];
+                    v[0] = x;
+                    v[1] = y;
+                    v[2] = z;
                 }
-                fn_8039E5C8(&v.x, arg4, &v.x);
-                buf[j].x = v.x;
-                buf[j].y = v.y;
-                buf[j].z = v.z;
+                fn_8039E5C8(v, arg4, v);
+                buf[j].x = v[0];
+                buf[j].y = v[1];
+                buf[j].z = v[2];
                 buf[j].c = src->c;
             }
             total += fn_803930D4((void *)arg0, buf, arg3, 0x10, 2);
