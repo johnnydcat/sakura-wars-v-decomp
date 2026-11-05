@@ -1,5 +1,26 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct Type80326 { Type80326 *parent; };
+extern Type80326 lbl_804E73D0;
+struct Tree80326 {
+ virtual void s0();
+ virtual Type80326 *type();
+};
+extern "C" void fn_803263C0(void *, s32);
+static inline void SetTree80326(void *obj, s32 value) {
+ Type80326 *type = ((Tree80326 *)obj)->type();
+ int found;
+ while (type) {
+  if (type == &lbl_804E73D0) { found = 1; goto done; }
+  type = type->parent;
+ }
+ found = 0;
+done:
+ void *cast = found ? obj : 0;
+ if (cast) M2C_FIELD(cast, s32 *, 0xF4) = value;
+}
+#pragma cplusplus reset
 int fn_803311B0();
 #pragma cplusplus on
 struct Anim803269 {
@@ -404,6 +425,67 @@ dst->channel.a=tmp.channel.a;
 }
 fn_80325630(arg0,arg1,arg2,arg3,(Color32 *)(colors ? (u32)out : 0));
 }
+
+void fn_80325CD0(u64 *arg0, void *arg1, s32 *arg2) {
+    M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803127D0();
+    M2C_UNK fn_80312810(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80312EA0(M2C_UNK);
+    M2C_UNK fn_803139F0(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80313C20(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803149C0(M2C_UNK, s32 *);
+    M2C_UNK fn_80314AA0(M2C_UNK);
+    M2C_UNK fn_80314AD0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80315EB0(M2C_UNK);
+    M2C_UNK fn_80315ED0(M2C_UNK);
+    M2C_UNK fn_80315F90(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316340(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316380(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316400(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803164D0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316630(M2C_UNK);
+    M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 sp8;
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+
+    fn_803127D0();
+    fn_80312380(9, 1);
+    fn_80312810(0, 9, 0, 4, 0);
+    fn_80314AA0(1);
+    fn_80314AD0(4, 0, 0, 0, 0, 0, 2);
+    sp8 = *arg2;
+    fn_803149C0(4, &sp8);
+    fn_80312EA0(0);
+    fn_80316630(1);
+    fn_80315EB0(0);
+    fn_803164D0(0, 0xFF, 0xFF, 4);
+    fn_80315F90(0, 4);
+    fn_80315ED0(0);
+    fn_80316340(0, 0, 0);
+    fn_80316380(0, 0, 1, 2, 3);
+    fn_80316400(7, 0, 0, 7, 0);
+    fn_803169A0(1, 4, 5, 0xF);
+    fn_80313C20(6, 0);
+    fn_803139F0(0xB0, 0, 5);
+    temp_f1 = M2C_FIELD(arg0, f32 *, 0);
+    *(volatile f32 *)0xCC008000 = temp_f1;
+    temp_f2 = M2C_FIELD(arg0, f32 *, 4);
+    temp_f3 = temp_f1 + M2C_FIELD(arg1, f32 *, 0);
+    *(volatile f32 *)0xCC008000 = temp_f2;
+    *(volatile f32 *)0xCC008000 = temp_f3;
+    temp_f0 = temp_f2 + M2C_FIELD(arg1, f32 *, 4);
+    *(volatile f32 *)0xCC008000 = temp_f2;
+    *(volatile f32 *)0xCC008000 = temp_f3;
+    *(volatile f32 *)0xCC008000 = temp_f0;
+    *(volatile f32 *)0xCC008000 = temp_f1;
+    *(volatile f32 *)0xCC008000 = temp_f0;
+    *(volatile f32 *)0xCC008000 = temp_f1;
+    *(volatile f32 *)0xCC008000 = temp_f2;
+}
+
 void *fn_80325FB0(void *arg0) {
     M2C_UNK memset(void *, s32, s32);
     M2C_UNK fn_80345F00(void *);
@@ -772,7 +854,7 @@ angle=in->angle;
 s=fn_8032F1D0(lbl_803D8448[5]*angle);
 {
 f32 nx,x,oy,ny,z,d,e,a,b;
-f32 sy=in->sy, sx=in->sx;
+f32 sx=in->sx, sy=in->sy;
 z=lbl_803D8448[6];
 d=s*sx; a=c*sx; b=-s*sy; e=c*sy;
 oy=origin.y; x=in->x+origin.x;
