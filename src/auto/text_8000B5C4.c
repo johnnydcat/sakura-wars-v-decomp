@@ -2815,6 +2815,8 @@ s32 fn_8000FBB0(s32 arg0) {
     return 0;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_8000FBD0(void) {
     s32 fn_80010350(void *, s32);
     s32 fn_80010500(void *);
@@ -2825,6 +2827,7 @@ s32 fn_8000FBD0(void) {
     }
     return 0;
 }
+#pragma pop
 
 s32 fn_8000FC10(void) {
     s32 fn_80010380(void *);
