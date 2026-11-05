@@ -987,10 +987,11 @@ void fn_8009AC60(void*);
 extern u8 lbl_8043B210[];
 extern f32 lbl_80571B50,lbl_80571B54;
 Variant v;
-s32 i,a,b,count;
-f32 changed,zero;
+s32 b,a,count;
+f32 zero,changed;
 u8 *p,*q;
 Variant *dest;
+s32 i;
 void *obj;
 if(M2C_FIELD(arg0,u32*,4)&0x8000) {
 fn_8009AAB0(arg0);
@@ -1274,7 +1275,8 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma inline_depth(8)
-#pragma opt_propagation off
+#pragma dont_inline off
+#pragma auto_inline off
 M2C_UNK fn_8009AFF8(void **arg0,s32 value) {
 
 Variant *arg1=(Variant *)value;
@@ -3208,8 +3210,8 @@ M2C_UNK fn_800A19D4(void *arg0) {
     void *str;
     void *p;
     void *q;
-    s32 a;
     s32 b;
+    s32 a;
     s32 handle;
     void *obj;
     void *id;
@@ -3223,7 +3225,7 @@ M2C_UNK fn_800A19D4(void *arg0) {
         name = (s32) lbl_8056ED60;
     } else {
         str = M2C_FIELD(arg0, void **, 0x18);
-        if (str != NULL) {
+        if (str) {
             name = (s32) str + 0xC;
         } else {
             name = lbl_8056FC10;
@@ -3242,7 +3244,7 @@ M2C_UNK fn_800A19D4(void *arg0) {
         fn_8009AE54((s32) arg0 + 0x29C, &v);
         if ((s32) &v.obj != 0) {
             obj = v.obj;
-            if (obj != NULL) {
+            if (obj) {
                 count = M2C_FIELD(obj, s32 *, 8) - 1;
                 M2C_FIELD(obj, s32 *, 8) = count;
                 if (count == 0) {
@@ -3265,7 +3267,7 @@ M2C_UNK fn_800A19D4(void *arg0) {
         fn_8009AE54((s32) arg0 + 0x29C, &v2);
         if ((s32) &v2.obj != 0) {
             obj = v2.obj;
-            if (obj != NULL) {
+            if (obj) {
                 count = M2C_FIELD(obj, s32 *, 8) - 1;
                 M2C_FIELD(obj, s32 *, 8) = count;
                 if (count == 0) {
