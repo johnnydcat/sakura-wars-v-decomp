@@ -479,9 +479,9 @@ s32 fn_802A2690(void *arg0, void *arg1) {
 }
 #pragma pop
 
-void fn_802A26A0(void *arg0) {
+s32 fn_802A26A0(void *arg0, s32 arg1, void *arg2) {
     s32 fn_802A31E0();
-    fn_802A31E0(M2C_FIELD(arg0, s32 *, 4));
+    return fn_802A31E0(M2C_FIELD(arg0, s32 *, 4), arg1, arg2);
 }
 
 void fn_802A26B0(void *arg0) {
