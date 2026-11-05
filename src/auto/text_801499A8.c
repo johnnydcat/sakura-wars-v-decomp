@@ -38,7 +38,7 @@ static inline s32 fn_8056FF40_test(u32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
     }
-    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) != 0;
+    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) > 0;
 }
 
 static inline s32 fn_8056FF40_test2(void) {
