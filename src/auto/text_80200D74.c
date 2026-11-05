@@ -545,6 +545,65 @@ void fn_802023F0(void *arg0) {
     }
 }
 
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8020244C(void *arg0) {
+    M2C_UNK fn_80010E90(void *, s32);
+    void fn_80202790(void *);
+    ObjBase10 *p;
+    u8 *slot;
+    u8 *cur;
+    s32 i;
+    s32 j;
+
+    p = M2C_FIELD(arg0, ObjBase10 **, 0x94);
+    if (p) {
+        p->v34();
+        M2C_FIELD(arg0, void **, 0x94) = NULL;
+    }
+    p = M2C_FIELD(arg0, ObjBase10 **, 0x98);
+    if (p) {
+        p->v34();
+        M2C_FIELD(arg0, void **, 0x98) = NULL;
+    }
+    p = M2C_FIELD(arg0, ObjBase10 **, 0xA0);
+    if (p) {
+        p->v34();
+        M2C_FIELD(arg0, void **, 0xA0) = NULL;
+    }
+    p = M2C_FIELD(arg0, ObjBase10 **, 0x1140);
+    if (p) {
+        p->v34();
+        M2C_FIELD(arg0, void **, 0x1140) = NULL;
+    }
+    p = M2C_FIELD(arg0, ObjBase10 **, 0x1180);
+    if (p) {
+        p->v34();
+        M2C_FIELD(arg0, void **, 0x1180) = NULL;
+    }
+    if (M2C_FIELD(arg0, void **, 0x9C)) {
+        fn_80010E90(M2C_FIELD(arg0, void **, 0x9C), 0);
+        M2C_FIELD(arg0, void **, 0x9C) = NULL;
+    }
+    slot = (u8 *) arg0;
+    for (i = 0; i < 0xB; i++) {
+        cur = slot;
+        for (j = 0; j < 3; j++) {
+            p = M2C_FIELD(cur, ObjBase10 **, 0xB0);
+            if (p) {
+                p->v08(1);
+                M2C_FIELD(cur, void **, 0xB0) = NULL;
+            }
+            cur += 4;
+        }
+        slot += 0x28;
+    }
+    fn_80202790(arg0);
+    M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
+}
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
 void fn_802025B8(void *arg0, u32 arg1, u16 arg2) {
     typedef struct Slot { u16 id; u16 val; } Slot;
     typedef struct SlotOwner { u8 pad[0x1158]; Slot slots[6]; s32 count; } SlotOwner;
