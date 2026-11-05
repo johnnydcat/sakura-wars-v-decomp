@@ -10836,11 +10836,13 @@ void *fn_80038B54(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_FIELD(arg0, s32 *, 0x90) = 0;
     M2C_FIELD(arg0, f32 *, 0xA4) = lbl_805711C0;
     raw = M2C_FIELD(obj, u32 *, 0x58);
-    if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 1) {
-        raw2 = *M2C_FIELD(obj, u32 **, 0x5C);
-        if ((((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000))) >= 2) {
-            return arg0;
-        }
+    if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 1) {
+        goto done;
+    }
+    raw2 = *M2C_FIELD(obj, u32 **, 0x5C);
+    if ((((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000))) >= 2) {
+done:
+        return arg0;
     }
     M2C_FIELD(arg0, s32 *, 0) |= 0x40000000;
     return arg0;
