@@ -15,6 +15,7 @@ typedef struct HBMAlarmStorage {
     u8 alarmsB[4][0x30];
 } HBMAlarmStorage;
 extern const f32 lbl_803D838C;
+typedef struct HBMFlags { u8 high : 2; u8 enabled : 1; u8 low : 5; } HBMFlags;
 #pragma cplusplus on
 struct HBMScale2 {
     f32 x, y;
