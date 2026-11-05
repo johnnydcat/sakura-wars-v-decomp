@@ -7790,15 +7790,15 @@ f32 fn_80377B68(f32 *arg0, f32 *arg1, f32 *arg2) {
         m[2][0] = arg2[4];
         m[2][1] = arg2[5];
         m[2][2] = arg2[6];
-        det = m[2][0] * (m[0][1] * m[1][2]) + m[2][2] * (m[0][0] * m[1][1]) + m[2][1] * (m[0][2] * m[1][0])
+        det = m[2][2] * (m[0][0] * m[1][1]) + m[2][0] * (m[0][1] * m[1][2]) + m[2][1] * (m[0][2] * m[1][0])
             - m[2][0] * (m[0][2] * m[1][1]) - m[2][2] * (m[0][1] * m[1][0]) - m[2][1] * (m[0][0] * m[1][2]);
-        inv[0][1] = -(m[0][1] * m[2][2] - m[2][1] * m[0][2]) / det;
-        inv[1][1] = (m[0][0] * m[2][2] - m[2][0] * m[0][2]) / det;
         inv[0][0] = (m[1][1] * m[2][2] - m[2][1] * m[1][2]) / det;
+        inv[0][1] = -(m[0][1] * m[2][2] - m[2][1] * m[0][2]) / det;
         inv[1][0] = -(m[1][0] * m[2][2] - m[2][0] * m[1][2]) / det;
+        inv[1][1] = (m[0][0] * m[2][2] - m[2][0] * m[0][2]) / det;
         arg2[2] = lbl_805757B0;
-        arg2[1] = d0 * inv[1][0] + d1 * inv[1][1];
         arg2[0] = d0 * inv[0][0] + d1 * inv[0][1];
+        arg2[1] = d0 * inv[1][0] + d1 * inv[1][1];
     }
     return lbl_805757B0;
 }
@@ -12085,25 +12085,38 @@ extern "C" s32 fn_803838E4(void *arg0, void *arg1) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
 u32 count=M2C_FIELD(arg1,u32*,0x10);
-u32 i=0;
 f32 *tri;
+u32 i;
 HitRecord60 *dst;
 lbl_80570AC0=0;
+i=0;
 tri=(f32*)((u8*)arg1+M2C_FIELD(arg1,u32*,0x18)*16);
-for(;i<count;i++,tri+=12) {
+for(;i<count;tri+=12,i++) {
 if(((HitTest*)arg0)->test(tri)) {
-f32 v0=tri[0];
-f32 v1=tri[1];
-f32 v2=tri[2];
-f32 v3=tri[3];
-f32 v4=tri[4];
-f32 v5=tri[5];
-f32 v6=tri[6];
-f32 v7=tri[7];
-f32 v8=tri[8];
-f32 v9=tri[9];
-f32 v10=tri[10];
-f32 v11=tri[11];
+f32 v11;
+f32 v10;
+f32 v9;
+f32 v8;
+f32 v7;
+f32 v6;
+f32 v5;
+f32 v4;
+f32 v3;
+f32 v2;
+f32 v1;
+f32 v0;
+v0=tri[0];
+v1=tri[1];
+v2=tri[2];
+v3=tri[3];
+v4=tri[4];
+v5=tri[5];
+v6=tri[6];
+v7=tri[7];
+v8=tri[8];
+v9=tri[9];
+v10=tri[10];
+v11=tri[11];
 M2C_FIELD(arg0,f32*,56)=v0;
 M2C_FIELD(arg0,f32*,60)=v1;
 M2C_FIELD(arg0,f32*,64)=v2;
@@ -12120,7 +12133,15 @@ M2C_FIELD(arg0,u32*,0x34)=M2C_FIELD(arg0,u32*,0x6C);
 M2C_FIELD(arg0,u32*,0x30)=M2C_FIELD(arg0,u32*,0x70);
 M2C_FIELD(arg0,f32*,0x2C)=fn_8039DF20(M2C_FIELD(arg0,f32*,0x2C));
 dst=(HitRecord60*)&lbl_8056B770[lbl_80570AC0];
-*dst=*(HitRecord60*)((u8*)arg0+8);
+*(CollVec4*)((u8*)dst)=M2C_FIELD(arg0,CollVec4*,8);
+*(CollVec4*)((u8*)dst+16)=M2C_FIELD(arg0,CollVec4*,24);
+dst->words[8]=M2C_FIELD(arg0,u32*,0x28);
+dst->distance=M2C_FIELD(arg0,f32*,0x2C);
+dst->id=M2C_FIELD(arg0,u32*,0x30);
+dst->tag=M2C_FIELD(arg0,u32*,0x34);
+*(CollVec4*)((u8*)dst+48)=M2C_FIELD(arg0,CollVec4*,56);
+*(CollVec4*)((u8*)dst+64)=M2C_FIELD(arg0,CollVec4*,72);
+*(CollVec4*)((u8*)dst+80)=M2C_FIELD(arg0,CollVec4*,88);
 M2C_FIELD(arg0,HitRecord60**,0x68)=dst;
 lbl_80570AC0++;
 break;
