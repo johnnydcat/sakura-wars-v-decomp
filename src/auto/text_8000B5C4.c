@@ -2546,6 +2546,8 @@ s32 fn_800116AC(void) {
     return lbl_8056FCC0;
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_800116B4(s32 arg0) {
     s32 fn_8000D760(s32);
     s32 fn_8037D1B4(s32, s32, s32, s32);
@@ -2560,9 +2562,11 @@ s32 fn_800116B4(s32 arg0) {
         lbl_8056FCC8 = obj;
         if (obj != 0) {
             if (arg0 != 0) {
+                u8 *p;
                 M2C_FIELD(obj, s32 *, 0x18) = 3;
-                M2C_FIELD(lbl_8056FCC8, u8 *, 0x20) = 0xEA;
-                M2C_FIELD(lbl_8056FCC8, u8 *, 0x21) = 0;
+                p = (u8 *) lbl_8056FCC8;
+                p[0x20] = 0xEA;
+                p[0x21] = 0;
             } else {
                 M2C_FIELD(obj, s32 *, 0x18) = 0;
             }
@@ -2571,7 +2575,7 @@ s32 fn_800116B4(s32 arg0) {
     }
     return 0;
 }
-
+#pragma pop
 s32 fn_800117C8(void) {
     extern s32 lbl_8056FCC8;
     return lbl_8056FCC8;
