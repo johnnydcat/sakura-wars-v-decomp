@@ -3,6 +3,7 @@
 #pragma cplusplus on
 static inline bool ListIsEmpty(void *list) { return M2C_FIELD(list, s32 *, 0x34) == 0; }
 #pragma cplusplus reset
+struct Unk803ED228 { s32 a, b, c; };
 void *fn_800D85C8(void *, s32);
 typedef struct Transform7230 {
 u8 pad[0x44];
