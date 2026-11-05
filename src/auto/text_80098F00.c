@@ -603,6 +603,8 @@ M2C_UNK fn_8009A2A0(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     extern const u8 lbl_803B8A28[];
     void *temp;
+    void *obj;
+    s32 count;
     s32 len;
 
     if (arg2 == 0) {
@@ -617,7 +619,14 @@ M2C_UNK fn_8009A2A0(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     }
     M2C_FIELD(temp, s32 *, 0) = arg2;
     M2C_FIELD(temp, s32 *, 4) = arg1;
-    StrRef_release((void **)((u8 *) temp + 8));
+    obj = M2C_FIELD(temp, void **, 8);
+    if (obj != NULL) {
+        count = M2C_FIELD(obj, s32 *, 8) - 1;
+        M2C_FIELD(obj, s32 *, 8) = count;
+        if (count == 0) {
+            fn_8037D0E8(obj, 0);
+        }
+    }
     if ((arg3 != NULL) && ((s8) *arg3 != 0)) {
         len = strlen((const char *) arg3);
         if ((arg3 == NULL) || (len <= 0)) {
@@ -1172,7 +1181,7 @@ void fn_8009C740(void *arg0, void *arg1, s32 arg2, u32 arg3) {
 }
 
 void fn_8009C748(void *arg0) {
-    M2C_UNK fn_800A55E8(s32);
+    M2C_UNK fn_800A55E8();
     fn_800A55E8(M2C_FIELD(arg0, s32 *, 0x294));
 }
 
