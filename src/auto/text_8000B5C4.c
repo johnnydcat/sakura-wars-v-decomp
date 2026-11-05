@@ -21556,7 +21556,7 @@ void fn_8004E4EC(void *arg0) {
 #pragma dont_inline off
 s32 fn_8004E604(void *arg0, s32 arg1) {
 extern const f32 lbl_80571490;
-s32 off=0; u32 v; void *obj; void *other; f32 *p; f64 t; s32 result; u16 base;
+s32 off=0; u32 v; void *obj; void *other; f64 t; s32 result; u16 base; f32 *p;
 f32 fn_8004E7C4(void *,s32,f32,f32);
 s32 fn_8038155C();
 v=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,8);
@@ -21568,9 +21568,9 @@ obj=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),void **,4);
 M2C_FIELD(arg0,f32 *,0x38)=M2C_FIELD(arg0,f32 *,0x3C);
 p=M2C_FIELD(M2C_FIELD(obj,void ***,4)[M2C_FIELD(arg0,s32 *,0x40)],f32 **,4);
 M2C_FIELD(arg0,f32 **,0x44)=p;
-if(arg1) { t=fn_8004E7C4(arg0,off,SwapF32p_8004747C(p+3),SwapF32p_8004747C(p+4)); M2C_FIELD(arg0,f32 *,0x48)=t; M2C_FIELD(arg0,f32 *,0x4C)=(f32)t; }
+if(arg1) { t=M2C_FIELD(arg0,f32 *,0x48)=fn_8004E7C4(arg0,off,SwapF32p_8004747C(p+3),SwapF32p_8004747C(p+4)); M2C_FIELD(arg0,f32 *,0x4C)=(f32)t; }
 p=M2C_FIELD(arg0,f32 **,0x44);
-M2C_FIELD(arg0,f32 *,0x3C)=fn_8004E7C4(arg0,off+1,SwapF32p_8004747C(p),SwapF32p_8004747C(p+1));
+M2C_FIELD(arg0,f32 *,0x3C)=fn_8004E7C4(arg0,off+1,SwapF32p_8004747C(p+0),SwapF32p_8004747C(p+1));
 p=M2C_FIELD(arg0,f32 **,0x44);
 M2C_FIELD(arg0,f32 *,0x54)=fn_8004E7C4(arg0,off+2,SwapF32p_8004747C(p+5),SwapF32p_8004747C(p+6));
 if(lbl_80571490==M2C_FIELD(arg0,f32 *,0x4C)){M2C_FIELD(arg0,f32 *,0x34)=M2C_FIELD(arg0,f32 *,0x3C); return 0;} return 1;
@@ -26930,10 +26930,10 @@ void *fn_80060E50(void *arg0) {
  old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
  old2=fn_8035F190(); fn_8035F18C(M2C_FIELD(self,u32*,0xAC)&16);
  old=M2C_FIELD(self,void**,0xA4); result=fn_80060D60(self);
- {const u32 count=M2C_FIELD(M2C_FIELD(self,void**,8),u32*,0);
- i=M2C_FIELD(self,u32*,0x10);
+ {s32 count;
+ i=M2C_FIELD(self,u32*,0x10); count=M2C_FIELD(M2C_FIELD(self,void**,8),s32*,0);
  offset=i*4;
- for(;i<count;offset+=4,i++) {
+ for(;i<(u32)count;offset+=4,i++) {
  if(M2C_FIELD(self,s32*,0)<0||i==M2C_FIELD(self,u32*,0)) {
  group=*(void**)((u8*)M2C_FIELD(M2C_FIELD(self,void**,8),void**,4)+offset);
  if(i==M2C_FIELD(self,u32*,0x10)) {node=M2C_FIELD(self,void**,0x14);if(node)goto ready;}
@@ -30634,6 +30634,54 @@ void *fn_8006B9A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0xF8) = arg4;
     M2C_FIELD(arg0, s32 *, 0xFC) = 0;
     return arg0;
+}
+
+void fn_8006BA14(void *arg0) {
+ s32 fn_80095D1C(s32);
+ void *fn_8007F8AC(s32,s32);
+ void *fn_80079A30(void*,s32);
+ void *fn_80079A64(void*,void*,s32);
+ void fn_803ABC68(void*);
+ void *group; s32 handle; void *item; void *data;
+ handle=fn_80095D1C(0x105);
+ if(handle) {
+ if(M2C_FIELD(arg0,u32*,0xF8)!=M2C_FIELD(arg0,u32*,0xF4)) {
+ group=fn_8007F8AC(handle,M2C_FIELD(arg0,s32*,0xF8));
+ if(group) {
+ for(item=fn_80079A30(group,-1);item;item=fn_80079A64(group,item,-1)) {
+ M2C_FIELD(item,s32*,0xAC)=0;
+ data=M2C_FIELD(item,void**,0xA8);
+ M2C_FIELD(data,u32*,0x74)=(M2C_FIELD(data,u32*,0x74)&0xFFFFFF00)|0xFF;
+ M2C_FIELD(data,u32*,0x78)=(M2C_FIELD(data,u32*,0x78)&0xFFFFFF00)|0xFF;
+ M2C_FIELD(data,u32*,0x7C)=(M2C_FIELD(data,u32*,0x7C)&0xFFFFFF00)|0xFF;
+ M2C_FIELD(data,u32*,0x80)=(M2C_FIELD(data,u32*,0x80)&0xFFFFFF00)|0xFF;
+ }}
+ M2C_FIELD(arg0,s32*,0xF0)=-2;
+ M2C_FIELD(arg0,u32*,0xF8)=M2C_FIELD(arg0,u32*,0xF4);
+ }
+ group=fn_8007F8AC(handle,M2C_FIELD(arg0,s32*,0xF4));
+ if(group) {
+ M2C_FIELD(arg0,s32*,0x100)=0;
+ for(item=fn_80079A30(group,-1);item;item=fn_80079A64(group,item,-1)) {
+ if(M2C_FIELD(item,s32*,0xA0)==2) ++M2C_FIELD(arg0,s32*,0x100);
+ }
+ fn_803ABC68(arg0);
+ M2C_FIELD(arg0,s32*,0x100)=0;
+ for(item=fn_80079A30(group,-1);item;item=fn_80079A64(group,item,-1)) {
+ if(M2C_FIELD(item,s32*,0xA0)==2) {
+ if(M2C_FIELD(arg0,s32*,0xF0)==M2C_FIELD(arg0,s32*,0x100)) {
+ M2C_FIELD(item,s32*,0xAC)=1;
+ M2C_FIELD(arg0,s32*,0xFC)=M2C_FIELD(item,s32*,0xB4);
+ } else M2C_FIELD(item,s32*,0xAC)=0;
+ ++M2C_FIELD(arg0,s32*,0x100);
+ }
+ if(M2C_FIELD(item,s32*,0xA0)==1) {
+ if(M2C_FIELD(arg0,s32*,0xF0)==-1) M2C_FIELD(item,s32*,0xAC)=1;
+ else M2C_FIELD(item,s32*,0xAC)=0;
+ }
+ }
+ }
+ }
 }
 
 #pragma opt_strength_reduction off
