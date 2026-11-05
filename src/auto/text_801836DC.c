@@ -5134,8 +5134,8 @@ void fn_80198684(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8036AFF0(void *, void *, s32);
     M2C_UNK fn_8039E414(void *, void *);
     extern s32 lbl_8056FF50;
-    f32 sp8[12];
     void *temp;
+    f32 sp8[12];
     void *entry;
     void *table;
     void *p;
@@ -5150,10 +5150,10 @@ void fn_80198684(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return;
     }
     type = M2C_FIELD(temp, s32 *, 0x94);
-    if (type == 6) {
+    switch (type) {
+    case 6:
         return;
-    }
-    if ((u32) type == 0xC356U) {
+    case 0xC356:
         return;
     }
     id = M2C_FIELD(lbl_8056FF50, s32 *, 0x60) != 0 ? 0xD : 0xB;
@@ -10480,6 +10480,7 @@ case 2:return 0;
 return 1;
 }
 
+#pragma global_optimizer reset
 s32 fn_801A8000(void *arg0, s32 arg1, s32 arg2) {
     extern void *lbl_8056FFBC;
     s32 state;
@@ -16775,6 +16776,45 @@ M2C_FIELD(entry,s32*,12)=3;
 M2C_FIELD(arg0,u32*,0x280)++;
 return 1;
 }
+
+s32 fn_801C7CC8(void *arg0,void *arg1,s32 arg2) {
+#pragma dont_inline on
+s32 fn_8016951C(s32,s32);
+f32 fn_8039DF9C(f32,f32);
+s32 fn_8039E1C8(s32);
+extern void *lbl_8056FFBC;
+extern s32 lbl_8056FF68;
+extern const f32 lbl_80573888,lbl_80573890;
+s32 total=0;
+void *weights,*actor,*p;
+s32 bonus;
+s16 stat;
+f32 ratio,range,distance,term;
+if(!arg2) return 0;
+if(M2C_FIELD(arg1,s32*,0x48)==3) return 0;
+if(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x5C),void**,0x20),s32*,0x1C)==M2C_FIELD(arg1,s32*,0x94)) total=5000;
+if(arg2==2) total+=1000;
+weights=M2C_FIELD(M2C_FIELD(arg0,void**,0x5C),void**,0x20);
+ratio=fn_80381560(M2C_FIELD(arg1,s16*,0x6E)*100/M2C_FIELD(arg1,s16*,0x6C));
+total+=fn_80381544(M2C_FIELD(weights,f32*,0)*ratio);
+total+=fn_80381544(M2C_FIELD(weights,f32*,0)*(lbl_80573888-ratio));
+bonus=M2C_FIELD(arg1,s16*,0x88)+fn_8016951C(M2C_FIELD(lbl_8056FFBC,s32*,0x50),M2C_FIELD(arg1,s32*,0x94));
+stat=M2C_FIELD(arg1,s16*,0x82);
+total+=fn_80381544(M2C_FIELD(weights,f32*,0xC)*fn_80381560(fn_801C0BD0(arg1)+(stat+bonus)));
+actor=M2C_FIELD(arg0,void**,0x4C);
+term=M2C_FIELD(actor,f32*,0x3D0)*fn_80381560(M2C_FIELD(actor,s16*,0x7A));
+range=term+M2C_FIELD(actor,f32*,0x3A4);
+fn_801C8D28(arg1);
+p=M2C_FIELD(arg0,void**,0x4C);
+distance=fn_8039DF9C(M2C_FIELD(p,f32*,0xBC)-M2C_FIELD(arg1,f32*,0xBC),M2C_FIELD(p,f32*,0xC4)-M2C_FIELD(arg1,f32*,0xC4))-M2C_FIELD(arg1,f32*,0x298);
+if(range>=distance) total+=fn_80381544((lbl_80573890*(M2C_FIELD(weights,f32*,0)*(range-distance)))/range);
+total+=fn_80381544(M2C_FIELD(weights,f32*,0x10)*fn_80381560(M2C_FIELD(arg1,s32*,0x98)));
+if(M2C_FIELD(arg1,s32*,0x94)==1) total+=fn_8039E1C8(M2C_FIELD(weights,s32*,0x14));
+if(M2C_FIELD(arg1,s32*,0x94)==M2C_FIELD(lbl_8056FF68,s32*,0x30)) total+=fn_8039E1C8(M2C_FIELD(weights,s32*,0x18));
+return total;
+#pragma dont_inline reset
+}
+
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
 
