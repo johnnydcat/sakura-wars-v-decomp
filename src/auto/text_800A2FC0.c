@@ -278,6 +278,12 @@ s32 fn_800A6B60(void);
 
 #pragma function_align 4
 
+static inline void ReleaseChild(void *p) {
+    if (p != NULL) {
+        M2C_FIELD(p, void (***)(void *, s32), 0x10)[2](p, 1);
+    }
+}
+
 static inline void fn_800A3FE8_release(void **ref) {
     void fn_8037D0E8(void *, s32);
     void *ptr;
@@ -3409,22 +3415,23 @@ s32 fn_800B12AC(void *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta)
  s32 fn_80381544(f32);
  f32 fn_80381560(s32);
  extern const f32 lbl_80571DA4;
- s32 base=start;
  s32 done=0;
+ u16 a,b;
  *t=delta*M2C_FIELD(arg0,f32 *,0x1c)+*t;
  if(*t>lbl_80571DA4){*t=lbl_80571DA4;done=1;}
  switch(mode){
  default:*out=end;done=1;*t=lbl_80571DA4;break;
  case 1:{
- u16 a=base,b=end;
- f32 f=*t;
+ f32 f;
+ a=start;b=end;
+ f=*t;
  *out=(s16)((s16)a+(s16)fn_80381544(f*fn_80381560((s16)b-(s16)a)));
  break;
  }
  case 2:{
  f32 f=lbl_80571DA4-*t;
  f=lbl_80571DA4-f*f;
- *out=base+fn_80381544(f*fn_80381560(end-base));
+ *out=start+fn_80381544(f*fn_80381560(end-start));
  break;
  }
  }
