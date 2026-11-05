@@ -1480,10 +1480,10 @@ if(best==lbl_8056F860*lbl_8056F860) return 0;
 x=M2C_FIELD(arg0,f32*,0xDC); y=M2C_FIELD(arg0,f32*,0xE0);
 c=M2C_FIELD(arg0,f32*,0x4EC); s=M2C_FIELD(arg0,f32*,0x4F0);
 scale=M2C_FIELD(arg0,f32*,0x4C4);
-rx=x*c+y*s; ry=y*c-x*s;
+rx=x*M2C_FIELD(arg0,f32*,0x4EC)+y*M2C_FIELD(arg0,f32*,0x4F0); ry=y*M2C_FIELD(arg0,f32*,0x4EC)-x*M2C_FIELD(arg0,f32*,0x4F0);
 M2C_FIELD(arg0,f32*,0x4C8)=rx;
 M2C_FIELD(arg0,f32*,0x4CC)=ry;
-outX=scale*rx; outY=scale*ry;
+outX=M2C_FIELD(arg0,f32*,0x4C4)*rx; outY=M2C_FIELD(arg0,f32*,0x4C4)*ry;
 if(bestP==(Point8033E870*)((u8*)arg0+0x120)) {
 M2C_FIELD(arg0,f32*,0x12C)=bestP->x+outX;
 M2C_FIELD(arg0,f32*,0x130)=bestP->y+outY;
