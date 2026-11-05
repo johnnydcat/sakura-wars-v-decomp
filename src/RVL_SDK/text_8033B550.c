@@ -4111,7 +4111,6 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     u8 *s;
     s32 i;
     s32 n;
-    s32 *ap;
     s32 *dst;
 
     base = (u8 *)arg0;
@@ -4121,17 +4120,17 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     } else {
         n = arg1;
         top = base + 0x2000;
-        ap = arg2 + n;
         i = n;
-        while (--i >= 0) {
-            ap--;
-            s = (u8 *)*ap;
+        while (i-- > 0) {
+            s = (u8 *)arg2[i];
             top -= strlen((char *)s) + 1;
             strcpy((char *)top, (char *)s);
-            *ap = (s32)(top - base);
+            arg2[i] = (s32)(top - base);
         }
         dst = (s32 *)(base + (((u32)(top - base)) & ~3)) - (n + 1);
-        __builtin_memcpy(dst, arg2, (n + 1) * 4);
+        for (i = 0; i <= n; i++) {
+            dst[i] = arg2[i];
+        }
         dst[-1] = n;
         M2C_FIELD(arg0, s32 *, 8) = (s32)((u8 *)dst - 4 - base);
     }
@@ -6999,13 +6998,13 @@ s32 fn_80357C40(void *input, u8 *arg1) {
  u8 header;
  u8 *name;
  memset(arg1,0,0x20);
- name=(u8*)input+1;
  header=*(u8*)input;
  type=header & 0xE0;
  n=(header & 0x1F)+1;
+ name=(u8*)input+1;
  item->name=name;
- p=(u8*)input+n+1;
  item->nameLength=n;
+ p=(u8*)input+item->nameLength+1;
  item->data=p;
  switch((s32)type) {
  case 0x60: case 0xE0: item->dataLength=1; break;
