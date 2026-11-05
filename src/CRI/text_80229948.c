@@ -9483,6 +9483,10 @@ void fn_8024935C(void) {
     }
 }
 
+static inline volatile s32 *CriSettings802494A4(void) {
+    extern volatile s32 lbl_80462198[];
+    return (volatile s32 *) lbl_80462198 + 4;
+}
 static inline void CriSettingsDefaults802494A4(s32 *s) {
     M2C_FIELD(s, s32 *, 0x14) = 0x10;
     M2C_FIELD(s, s32 *, 0x0) = 1;
