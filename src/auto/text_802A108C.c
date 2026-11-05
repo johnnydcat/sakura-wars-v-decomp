@@ -45,6 +45,22 @@ struct VFileSys {
     s32 unk4;
     char root[256];
 };
+static inline char *VFileSys_fullPath(VFileSys *fs, char *buf, char *path) {
+    s32 len1;
+    s32 len2;
+
+    if (*path == '/') {
+        return path;
+    }
+    len1 = strlen(path);
+    len2 = strlen(fs->root);
+    if ((u32) (len1 + len2) >= 0x100) {
+        return 0;
+    }
+    fn_8021C474(buf, fs->root, len2 + 1);
+    fn_8021C4E4(buf, path, len1 + 1);
+    return buf;
+}
 #pragma cplusplus off
 
 typedef struct FileHeader {
