@@ -6554,7 +6554,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < 2;) {
         c = M2C_FIELD(arg1, u32 *, 0x30);
         if (c != 0xFFFFFFFF) {
             a = M2C_FIELD(p, u32 *, 0x84);
@@ -6577,6 +6577,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
         }
         p += 8;
         arg3 += 2;
+        i++;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
@@ -6714,6 +6715,20 @@ void fn_800B7980(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
         M2C_FIELD(arg0, f32 *, 0x20) = M2C_FIELD(arg0, f32 *, 0x20) + M2C_FIELD((u8 *) M2C_FIELD(arg0, void **, 0x14) + M2C_FIELD(arg0, s32 *, 0x1C) * 0x4C, f32 *, 4);
         M2C_FIELD(arg0, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0x1C) + 1;
     }
+}
+
+void fn_800B7AC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
+f32 fn_8039DF18(f32);
+extern f32 lbl_80571E10, lbl_80571E14;
+if(M2C_FIELD(arg0,s32*,0x1c)<M2C_FIELD(arg0,s32*,0x18)) {
+M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),s32*,M2C_FIELD(arg0,s32*,0x1c)*0x4c)=1;
+M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1c)*0x4c+4)=fn_8039DF18(lbl_80571E10*(farg4+farg5)*(f32)(arg3-arg2)/lbl_80571E14);
+fn_800B7588(M2C_FIELD(arg0,u8**,0x14)+M2C_FIELD(arg0,s32*,0x1c)*0x4c+0x28,arg1,farg0,farg1,farg2,farg3,farg4,farg5);
+M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),s32*,M2C_FIELD(arg0,s32*,0x1c)*0x4c+0x44)=arg2;
+M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),s32*,M2C_FIELD(arg0,s32*,0x1c)*0x4c+0x48)=arg3;
+M2C_FIELD(arg0,f32*,0x20)+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1c)*0x4c+4);
+M2C_FIELD(arg0,s32*,0x1c)++;
+}
 }
 
 s32 fn_800B7C78(void *arg0, f32 farg0) {
@@ -10126,7 +10141,7 @@ s32 fn_800C2CF0(void *arg0, s32 arg1) {
     return 0;
 }
 
-void fn_800C2D44(void *arg0, s32 arg1) {
+void *fn_800C2D44(void *arg0, s32 arg1) {
     extern u8 lbl_803ECA50[];
 
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -10135,6 +10150,7 @@ void fn_800C2D44(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ECA50;
     M2C_FIELD(arg0, s32 *, 0) = 0x52544241;
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    return arg0;
 }
 
 void *fn_800C2D74(void *arg0, s32 arg1) {
