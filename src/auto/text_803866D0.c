@@ -942,8 +942,8 @@ void fn_80346480(f32 *,f32,f32,f32,f32,f32,f32,f32,f32);
 void fn_80346380(f32 *,f32,f32,f32,f32,f32,f32);
 
     f32 matrix[12];
-    f32 y,x,aspect;
-    if(lbl_8056FB54==0) {
+    f32 aspect,x,y;
+    if(!lbl_8056FB54) {
         f32 h=lbl_8056FB50, g=lbl_8056FB4C, f=lbl_8056FB48, e=lbl_8056FB44;
         f32 d=lbl_8056FB40, c=lbl_8056FB3C, b=lbl_8056FB38, a=lbl_8056FB34;
         fn_80346480(matrix,a,b,c,d,e,f,g,h);
@@ -5538,6 +5538,41 @@ void fn_8039CEDC(void) {
     fn_8039B2D0(1);
 }
 
+#pragma push
+#pragma opt_strength_reduction off
+void fn_8039CEF4(f32 farg0,f32 farg1,f32 farg2,f32 farg3) {
+s32 fn_800160C8(void);
+void fn_8039D3CC(f32,f32,f32,f32);
+void fn_8039DEFC(f32,f32,f32,f32);
+M2C_UNK fn_8039B2D0(M2C_UNK);
+f32 delta, span, a,b;
+s32 mode;
+u8 *q=lbl_8056E4A0;
+s32 *p=lbl_8056E020;
+if(lbl_80570BC0!=0) {
+farg1=-farg1;farg0=-farg0;
+farg3=lbl_80575AB8-farg3;
+farg2=lbl_80575AB8-farg2;
+span=farg0-farg1;
+a=lbl_80575AC0*farg3;
+M2C_FIELD(p,s32*,0x20)=2;
+b=lbl_80575AC0*farg2;
+M2C_FIELD(q,f32*,0x14)=a;
+delta=b-a;
+M2C_FIELD(q,f32*,0x10)=b;
+M2C_FIELD(p,f32*,0x24)=farg0;
+M2C_FIELD(p,f32*,0x28)=farg1;
+M2C_FIELD(q,f32*,0x18)=b-((farg0*delta)/span);
+M2C_FIELD(q,f32*,0x1C)=-(delta/span);
+} else {
+mode=fn_800160C8();
+farg1=-farg1; farg0=-farg0;
+if(mode>2000 && mode<3000)fn_8039D3CC(farg0,farg1,farg2,farg3);
+else if(mode>1000)fn_8039DEFC(farg0,farg1,farg2,farg3);
+}
+fn_8039B2D0(1);
+}
+#pragma pop
 void fn_8039D024(const f32 *arg0) {
     M2C_UNK fn_802158B4();
     M2C_UNK fn_8039B2D0(M2C_UNK);
@@ -5567,10 +5602,9 @@ void fn_80316660(s32, Color4b, f32,f32,f32,f32);
 extern s32 lbl_8056FC00,lbl_8056FC04;
 extern f32 lbl_8056FC08,lbl_80570BC4;
 u32 packed;
-u8 *base=(u8*)lbl_8056E020;
-u8 *state;
+s32 *base=lbl_8056E020;
 s32 enabled=lbl_8056FC00;
-state=lbl_8056E4A0;
+void *state=lbl_8056E4A0;
 if(enabled != 0) {
 Color4b color;
 s32 *view=lbl_8056E500;
@@ -6295,6 +6329,44 @@ f32 fn_8039ECE0(u8 *arg0, s32 arg1) {
     v <<= 0xF - (s8) arg0[2];
     return lbl_80575B98 * (f32) v;
 }
+
+#pragma dont_inline on
+M2C_UNK fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
+ f32 fn_8039EDB4(s32,s32,f32,f32);
+ f32 *arg0=(f32*)dst;
+ s32 index;
+ f32 temp1;
+ union {u32 i; f32 f;} swap1;
+ f32 temp2;
+ union {u32 i; f32 f;} swap2;
+ u64 bits=M2C_FIELD(arg1,u64*,0);
+ s32 *curves=M2C_FIELD(arg1,s32**,8);
+ f32 *values=M2C_FIELD(arg1,f32**,12);
+ fn_8039ADDC(&index,&time);
+ if(curves==0) {
+ while(bits != 0) {
+ if(bits & 0x8000000000000000ULL) {
+ temp1=*values;
+ swap1.i=__lwbrx(&temp1,0);
+ *arg0=swap1.f;
+ values++;
+ }
+ bits <<= 1; arg0++;
+ }
+ } else {
+ while(bits != 0) {
+ if(bits & 0x8000000000000000ULL) {
+ temp2=*values;
+ swap2.i=__lwbrx(&temp2,0);
+ *arg0=swap2.f;
+ if(*curves) *arg0+=fn_8039EDB4(*curves,index,time,scale);
+ curves++; values++;
+ }
+ bits <<= 1; arg0++;
+ }
+ }
+}
+#pragma dont_inline reset
 
 void fn_8039F0B8(void) {
     void fn_8039F224(s32);
@@ -7263,7 +7335,7 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  if(!(M2C_FIELD(header,u16 *,12)&0x100)) fn_8039AFEC(header,1);
  x=M2C_FIELD(data,u32 *,0); M2C_FIELD(data,u32 *,0)=__lwbrx(&x,0);
  y=M2C_FIELD(data,f32 *,4); M2C_FIELD(data,u32 *,4)=__lwbrx(&y,0);
- p=M2C_FIELD(data,u64 **,8); if(p) *p=SwapU64(*p);
+ p=M2C_FIELD(data,u64 **,8); if(p) { u64 value = *p; *p=SwapU64(value); }
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
  fn_80382D68(3,11); return 0;
@@ -9613,6 +9685,37 @@ void *fn_803A8CD8(void *arg0, const void *arg1) {
     sp8 = b;
     M2C_FIELD(arg0, s16 *, 2) = __lhbrx(&sp8, 0);
     return arg0;
+}
+
+s32 fn_803A8D24(void *arg0, void *arg1) {
+    s32 fn_803A8E50(s32, s32);
+    s32 fn_803A8EA8(M2C_UNK, M2C_UNK);
+    u8 sp8[0x10];
+    u16 *hdr;
+
+    if (arg1 == NULL) {
+        return 0;
+    }
+    hdr = fn_803A8CD8(sp8, arg1);
+    if (!(hdr[0] & 0xFFF) || hdr[1] == 0) {
+        return 0;
+    }
+    if (fn_803A8E50((s32)arg0, (s32)hdr) == 0) {
+        return 0;
+    }
+    arg1 = (u8 *)arg1 + (hdr[1] * 0x10 + 0x10);
+    hdr = fn_803A8CD8(sp8, arg1);
+    while ((hdr[0] & 0xFFF) && hdr[1] != 0) {
+        if (fn_803A8EA8((s32)arg0, (s32)hdr) == 0) {
+            return 0;
+        }
+        arg1 = (u8 *)arg1 + (hdr[1] * 0x10 + 0x10);
+        hdr = fn_803A8CD8(sp8, arg1);
+    }
+    if ((hdr[0] & 0xFFF) || hdr[1] != 0) {
+        return 0;
+    }
+    return 1;
 }
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
