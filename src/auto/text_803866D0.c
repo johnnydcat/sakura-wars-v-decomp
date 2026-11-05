@@ -8831,7 +8831,7 @@ u8 fn_803A5324(u32 arg0) {
     return (arg0 >> 2U) & 0xF;
 }
 
-M2C_UNK fn_803A532C(void *arg0, u32 *arg1, s32 arg2, f32 (*arg3)(u32)) {
+void fn_803A532C(void *arg0, u32 *arg1, s32 arg2, f32 (*arg3)(u32)) {
     extern const f32 lbl_80575C20, lbl_80575C24;
     f32 w[4];
     f32 sum;
