@@ -723,6 +723,24 @@ void fn_80229AB8(void) {
     fn_8023D5C8((s32) &lbl_803CA7C0);
 }
 
+s32 fn_80229AC4(s32 arg0, s32 arg1, s32 arg2) {
+ s32 fn_8021C530(const s8 *, s32);
+ s32 fn_8023D7BC(s32,s32,s32);
+ s32 fn_8023E874(void *,s32,s32,s32);
+ void fn_8023DE84(s32);
+ extern u8 lbl_803CA7C0[];
+ s32 p;
+ if(arg0==0) return -3;
+ if(arg1==0) return -3;
+ if(fn_8021C530((const s8 *)arg0,(s32)lbl_803CA7C0)==0) return -3;
+ p=fn_8023D7BC(arg1,0,0);
+ if(p==0) return -1;
+ if(fn_8023E874(lbl_803CA7C0,arg0,p,arg2)<0) {
+ fn_8023DE84(p); return -1;
+ }
+ return 0;
+}
+
 void fn_80229B9C(s32 arg0) {
     void fn_8023DE84(s32);
     M2C_UNK fn_8023EA24(u8 *, s32);
@@ -5150,6 +5168,7 @@ void fn_80242BA0(s32 arg0) {
     u8 sp48[64], sp8[64];
     u8 *message;
     u8 *arg;
+    s32 z;
     s32 v;
 
     if (!arg0) {
@@ -5165,15 +5184,16 @@ void fn_80242BA0(s32 arg0) {
         fn_8024992C(sp8, 64, message);
         fn_80244D04(sp8);
     } else {
+        z = 0;
         v = M2C_FIELD(arg0, s32 *, 0x20);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        M2C_FIELD(arg0, s32 *, 0xC) = z;
         M2C_FIELD(arg0, s32 *, 0x10) = v;
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
-        M2C_FIELD(arg0, s32 *, 0x18) = 0;
-        M2C_FIELD(arg0, s32 *, 0x28) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        M2C_FIELD(arg0, s32 *, 0x14) = z;
+        M2C_FIELD(arg0, s32 *, 0x18) = z;
+        M2C_FIELD(arg0, s32 *, 0x28) = z;
+        M2C_FIELD(arg0, s32 *, 0x2C) = z;
+        M2C_FIELD(arg0, s32 *, 0x30) = z;
+        M2C_FIELD(arg0, s32 *, 0x34) = z;
     }
 }
 #pragma global_optimizer reset
@@ -6350,6 +6370,7 @@ void fn_80249230(void) {
     p[0x9E4 / 4] = 1;
 }
 
+#pragma global_optimizer off
 #pragma use_lmw_stmw on
 void fn_80249288(void) {
 s32 fn_80245BD0(void);
@@ -6358,8 +6379,8 @@ M2C_UNK fn_80354340(void *);
 M2C_UNK fn_803546C0(s32,s32);
 extern volatile s32 lbl_80462198[];
 volatile s32 *p=lbl_80462198;
-volatile WorkerSettings80249288 *settings=(volatile WorkerSettings80249288 *)(p+4);
-volatile WorkerCallback80249288 *callback=(volatile WorkerCallback80249288 *)(p+0x68/4);
+volatile s32 *settings=p+4;
+volatile s32 *callback=p+0x68/4;
 s32 result;
 void (*func)(s32);
 while(p[0x9E8/4]==1) {
@@ -6368,10 +6389,10 @@ result=fn_80245BD0();
 if(result==0 || p[0x44/4]==1) {
 if(p[0x44/4]==1) {
 p[0x44/4]=0;
-fn_803546C0((s32)(p+0x398/4),settings->priority);
+fn_803546C0((s32)(p+0x398/4),settings[6]);
 }
 func=(void (*)(s32))p[0x68/4];
-if(func) func(callback->argument);
+if(func) func(callback[1]);
 if(result==0 && p[8/4]==1) fn_803540A0(p+0x6B8/4);
 fn_80354340((void *)(p+0x398/4));
 }
@@ -6379,6 +6400,7 @@ fn_80354340((void *)(p+0x398/4));
 p[0x390/4]=1;
 }
 #pragma use_lmw_stmw reset
+#pragma global_optimizer on
 
 void fn_80249358(void) {
     M2C_UNK fn_80245764();
