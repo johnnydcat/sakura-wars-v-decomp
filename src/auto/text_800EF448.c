@@ -1897,6 +1897,37 @@ s32 fn_800F3558(void *arg0, u32 arg1) {
     return 0;
 }
 
+#pragma push
+#pragma dont_inline on
+M2C_UNK fn_800F3858(void *arg0, s32 arg1, s32 arg2) {
+    extern u8 lbl_803BC2D0[];
+    extern void *lbl_8056FF68;
+    extern s32 lbl_8056FF6C;
+    extern s32 lbl_8056FFBC;
+    s32 fn_8019F8C0(s32);
+    void *temp_r31;
+    void *temp_r3;
+    s32 obj;
+
+    if (fn_8019F8C0((s32) ((u8 *) arg0 + 0x34)) == 0xD && (u32) arg1 < 6U) {
+        temp_r31 = lbl_803BC2D0 + arg1 * 0xC;
+        if (arg2 == 0) {
+            if (lbl_8056FF6C == 0) {
+                M2C_FIELD(lbl_8056FF68, u32 *, 0x248) &= ~M2C_FIELD(temp_r31, u32 *, 8);
+            }
+            temp_r3 = M2C_FIELD(arg0, void **, 0x4CC);
+            if (temp_r3 != NULL) {
+                (*(void (**)(void *, s32)) ((u8 *) M2C_FIELD(temp_r3, void **, 4) + 0x20))(temp_r3, M2C_FIELD(temp_r31, s32 *, 4));
+            }
+        }
+        obj = fn_80175CC0(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60), M2C_FIELD(arg0, s32 *, 0x454), 0);
+        if (obj != 0) {
+            fn_801752C8((void *) obj, (s16) M2C_FIELD(temp_r31, s32 *, 0), 1);
+        }
+    }
+}
+#pragma pop
+
 #pragma cplusplus on
 extern "C" void fn_800F3BB0(void *arg0) {
     DelObj *child = M2C_FIELD(arg0, DelObj **, 0x4CC);
@@ -6738,11 +6769,11 @@ M2C_UNK fn_801BC2B8();
 s32 fn_801C113C(void *);
 extern s32 lbl_8056FFBC;
 extern f32 lbl_80572670, lbl_80572674, lbl_80572678, lbl_8057267C;
-void *p; void *q; u8 idle;
+void *p; void *q; u32 idle;
 fn_801BC2B8(arg0,arg1);
 if (arg1 == 0x10) {
 q=M2C_FIELD(lbl_8056FFBC,void **,0x68);
-if ((M2C_FIELD(arg0,u32 *,0xA4)&0x1000000) && q && (idle = fn_801C113C(q) == 0)) {
+if ((M2C_FIELD(arg0,u32 *,0xA4)&0x1000000) && q && ((idle = fn_801C113C(q) == 0) & 1)) {
 p=M2C_FIELD(arg0,void **,0x46C);
 M2C_FIELD(p,f32 *,0xBC)=lbl_80572670;
 M2C_FIELD(p,f32 *,0xC0)=lbl_80572674;
@@ -9371,7 +9402,7 @@ extern "C" s32 fn_8019F2E8(s32,s32,s32);
 extern "C" void fn_801110B4(s32 arg0) {
 s32 fn_801B4334(s32,s32);
 extern s32 lbl_8056FFBC; extern const s32 lbl_803BCD68[];
-u32 i; const s32 *p; UnkSelectionOwner *obj; s32 found;
+const s32 *p; u32 i; UnkSelectionOwner *obj; s32 found;
 found = fn_8019F2E8(lbl_8056FFBC + 0x64,0x1B58,0);
 if (found != 0) {
 obj = (UnkSelectionOwner *)fn_801B4334(found,0x186A0);
