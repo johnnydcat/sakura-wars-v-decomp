@@ -73,6 +73,8 @@ typedef struct Req {
     s32 one;
 } Req;
 
+#pragma push
+#pragma inline on
 static inline void SetReqBounds(void *dest, ReqA a, f32 radius) {
     void fn_8006063C(void *, void *);
     *(ReqA *)dest = a;
@@ -5756,6 +5758,7 @@ void *fn_8019FD64(void *arg0, s32 arg1) {
     extern s32 lbl_8056FF6C;
     extern const f32 lbl_80573538;
     void *p;
+    u8 *base;
 
     fn_800177E8(arg0, arg1);
     fn_8019A248((s32)arg0 + 0x34, 0);
@@ -5778,12 +5781,16 @@ void *fn_8019FD64(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
     p = fn_8001787C(0x80);
     if (p != NULL) {
-        p = fn_8019A444(p, arg0, arg0 != NULL ? (u8 *)arg0 + 0x34 : (u8 *)arg0);
+        base = arg0;
+        if (arg0 != NULL) base = (u8 *)arg0 + 0x34;
+        p = fn_8019A444(p, arg0, base);
     }
     M2C_FIELD(arg0, void **, 0x6C) = p;
     p = fn_8001787C(0x98);
     if (p != NULL) {
-        p = fn_80187CF0(p, arg0, arg0 != NULL ? (u8 *)arg0 + 0x34 : (u8 *)arg0);
+        base = arg0;
+        if (arg0 != NULL) base = (u8 *)arg0 + 0x34;
+        p = fn_80187CF0(p, arg0, base);
     }
     M2C_FIELD(arg0, void **, 0x70) = p;
     p = fn_8001787C(0x54);
@@ -12723,12 +12730,11 @@ void fn_801C6608(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x48) = 6;
 }
 
-#pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-extern "C" s32 fn_801C7A68(void *arg0,u32 arg1,u32 arg2,s32 arg3) {
+s32 fn_801C7A68(register void *arg0,register u32 arg1,register u32 arg2,register s32 arg3) {
 M2C_UNK fn_8037EDD0(s32,s32,s32);
-u32 count;
+register u32 count;
 u8 *dest;
 u8 *entry;
 u32 i;
@@ -12761,15 +12767,15 @@ M2C_FIELD(entry,s32 *,4)=arg3;
 M2C_FIELD(entry,u32 *,0xC)=arg2;
 M2C_FIELD(arg0,u32 *,0x280)++;
 return 1;
-#pragma cplusplus reset
 }
-#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
 s32 fn_801C7B98(void *arg0,s16 arg1,s16 arg2,s32 arg3) {
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 u8 *scan;
-u32 i;
-u8 *entry;
 u8 *dest;
+u8 *entry;
+u32 i;
 u32 count;
 count=M2C_FIELD(arg0,u32*,0x280);
 if(count>=30) return 0;
