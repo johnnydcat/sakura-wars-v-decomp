@@ -1908,7 +1908,7 @@ M2C_FIELD(list,void**,4)=obj;
 #pragma auto_inline off
 M2C_UNK fn_8031B350() {
     extern void *lbl_804E7350[];
-    M2C_UNK fn_8031B3F0(void);
+    void fn_8031B3F0(void);
     M2C_UNK fn_80337E70(void);
     M2C_UNK fn_803396B0(void);
     M2C_UNK fn_8033B100(void);
