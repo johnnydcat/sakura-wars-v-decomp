@@ -2777,6 +2777,48 @@ u32 fn_8030ECA0(s32 arg0, s32 arg1, s32 *arg2) {
     return *arg2 != -1;
 }
 
+s32 ISFS_OpenLib(void) {
+u32 IPCGetBufferLo(void);
+u32 IPCGetBufferHi(void);
+void IPCSetBufferLo(u32);
+s32 IOS_Open(s32 *, s32);
+s32 iosCreateHeap(void *, u32);
+char *strcpy(char *, const char *);
+M2C_UNK OSReport(const void *, ...);
+extern s32 __fsInitialized_805705A8, __fsFd_8056F7A8, hId_805705BC;
+extern u32 lbl_805705B4, lbl_805705B8, __devfs_805705AC;
+s32 result=0;
+u32 base;
+s32 fd;
+if(!__fsInitialized_805705A8) {
+lbl_805705B4=IPCGetBufferLo();
+lbl_805705B8=IPCGetBufferHi();
+}
+__devfs_805705AC=(lbl_805705B4+31)&~31;
+if(!__fsInitialized_805705A8 && __devfs_805705AC+0x40>lbl_805705B8) {
+OSReport("APP ERROR: Not enough IPC arena\n"); result=-22;
+} else {
+strcpy((char*)__devfs_805705AC,"/dev/fs");
+fd=IOS_Open((s32*)__devfs_805705AC,0);
+__fsFd_8056F7A8=fd;
+if(fd<0) result=fd;
+else {
+base=__devfs_805705AC;
+if(!__fsInitialized_805705A8 && base+0x1540>lbl_805705B8) {
+OSReport("APP ERROR: Not enough IPC arena\n"); result=-22;
+} else {
+if(!__fsInitialized_805705A8) {
+IPCSetBufferLo(base+0x1540); __fsInitialized_805705A8=1;
+}
+fd=iosCreateHeap((void*)base,0x1540);
+hId_805705BC=fd;
+if(fd<0) result=-22;
+}
+}
+}
+return result;
+}
+
 s32 fn_8030F420(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 otherPerm, s32 cb, s32 ctx) {
     extern s32 hId_805705BC;
     extern s32 __fsFd_8056F7A8;
@@ -5100,16 +5142,16 @@ reg=0;
 reg=__rlwimi(reg,arg2[i*2],0,20,31);
 reg=__rlwimi(reg,arg2[i*2+1],12,8,19);
 reg=__rlwimi(reg,0xe9+i,24,0,7);
-((volatile GXWritePipe*)0xCC008000)->byte=0x61;
-((volatile GXWritePipe*)0xCC008000)->word=reg;
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=reg;
 }
 }
 reg=0;
 reg=__rlwimi(reg,arg1+0x156,0,22,31);
 reg=__rlwimi(reg,arg0,10,21,21);
 reg=__rlwimi(reg,0xE8,24,0,7);
-((volatile GXWritePipe*)0xCC008000)->byte=0x61;
-((volatile GXWritePipe*)0xCC008000)->word=reg;
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=reg;
 M2C_FIELD(__GXData,u16*,2)=0;
 }
 
