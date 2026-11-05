@@ -4171,7 +4171,6 @@ void fn_80240B80(void);
 #pragma use_lmw_stmw on
 void fn_8023FF6C(void *arg0) {
 s32 a,b,c,d;
-s32 index;
 u8 *p;
 a=0;b=0;c=0;d=0;
 if(M2C_FIELD(arg0,s32 *,0x28)) {
@@ -4182,8 +4181,7 @@ b=M2C_FIELD(p,s32 *,0x44);
 c=M2C_FIELD(p,s32 *,0x48);
 d=M2C_FIELD(p,s32 *,0x4C);
 }
-index=(M2C_FIELD(arg0,s32 *,0x20)+1)%16;
-M2C_FIELD(arg0,s32 *,0x20)=index;
+M2C_FIELD(arg0,s32 *,0x20)=(M2C_FIELD(arg0,s32 *,0x20)+1)%16;
 if(--M2C_FIELD(arg0,s32 *,0x24)<=0) {
 fn_80240B80();
 M2C_FIELD(arg0,u8 *,1)=1;
@@ -4239,6 +4237,40 @@ s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return temp_r31;
 }
 #pragma use_lmw_stmw reset
+
+M2C_UNK fn_80240878(s32 arg0) {
+    void fn_80240C08(void);
+    void fn_80240C0C(void);
+    void fn_8023FBE8(const char *, ...);
+    void fn_8022F2E8(s32);
+    extern const char lbl_803CD608[920];
+
+    fn_80240C08();
+    if (arg0 == 0) {
+        fn_8023FBE8(lbl_803CD608 + 0x5F);
+    } else {
+        if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
+            fn_8022F2E8(M2C_FIELD(arg0, s32 *, 0x28));
+        }
+        M2C_FIELD(arg0, u8 *, 2) = 0;
+        if (M2C_FIELD(arg0, s8 *, 1) != 0) {
+            M2C_FIELD(arg0, u8 *, 1) = 0;
+            M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+            fn_80240C08();
+            if (arg0 == 0) {
+                fn_8023FBE8(lbl_803CD608 + 0x88);
+            } else if (M2C_FIELD(arg0, s8 *, 1) == 0) {
+                M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+                M2C_FIELD(arg0, s32 *, 0x20) = 0;
+                M2C_FIELD(arg0, s32 *, 0x24) = 0;
+            }
+            fn_80240C0C();
+            M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        }
+    }
+    fn_80240C0C();
+}
+
 M2C_UNK fn_80240948(void *arg0, s32 arg1) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
@@ -6084,6 +6116,34 @@ void fn_80249230(void) {
     }
     p[0x9E4 / 4] = 1;
 }
+
+#pragma use_lmw_stmw on
+void fn_80249288(void) {
+s32 fn_80245BD0(void);
+M2C_UNK fn_803540A0(volatile void *);
+M2C_UNK fn_80354340(void *);
+M2C_UNK fn_803546C0(s32,s32);
+extern volatile s32 lbl_80462198[];
+volatile s32 *p=lbl_80462198;
+s32 result;
+void (*func)(s32);
+while(p[0x9E8/4]==1) {
+p[0x54/4]++;
+result=fn_80245BD0();
+if(result==0 || p[0x44/4]==1) {
+if(p[0x44/4]==1) {
+p[0x44/4]=0;
+fn_803546C0((s32)(p+0x398/4),p[0x28/4]);
+}
+func=(void (*)(s32))p[0x68/4];
+if(func) func(p[0x6C/4]);
+if(result==0 && p[8/4]==1) fn_803540A0(p+0x6B8/4);
+fn_80354340((void *)(p+0x398/4));
+}
+}
+p[0x390/4]=1;
+}
+#pragma use_lmw_stmw reset
 
 void fn_80249358(void) {
     M2C_UNK fn_80245764();
