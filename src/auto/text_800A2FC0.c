@@ -5865,14 +5865,14 @@ void *fn_800B78EC(void *arg0, s32 arg1) {
 }
 
 void fn_800B7980(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    f32 dx;
     f32 dy;
+    f32 dx;
     f32 y4, x4, y3, x3, y2, x2, y1, x1;
     f32 d;
 
     if (M2C_FIELD(arg0, s32 *, 0x1C) < M2C_FIELD(arg0, s32 *, 0x18)) {
-        dx = M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
         dy = M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
+        dx = M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
         M2C_FIELD((u8 *) M2C_FIELD(arg0, void **, 0x14) + M2C_FIELD(arg0, s32 *, 0x1C) * 0x4C, s32 *, 0) = 0;
         d = fn_8039DF20(dx * dx + dy * dy);
         x1 = M2C_FIELD(arg1, f32 *, 0);
@@ -6562,6 +6562,19 @@ void fn_800B9C4C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x70) = 0;
         M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     }
+}
+
+f32 fn_800B9EA0(void *arg0) {
+extern const f32 lbl_80571E40;
+s32 i;
+f32 sum=lbl_80571E40;
+for(i=0;i<M2C_FIELD(arg0,s32 *,0x84);i++) {
+u8 *p=M2C_FIELD(arg0,u8 **,0x18)+i*0x18;
+sum+=M2C_FIELD(p,f32 *,8)+M2C_FIELD(p,f32 *,4);
+}
+if(M2C_FIELD(arg0,s32 *,0x88)>0) return sum+M2C_FIELD(M2C_FIELD(arg0,u8 **,0x18)+M2C_FIELD(arg0,s32 *,0x84)*0x18,f32 *,8);
+if(i>0) return sum-M2C_FIELD(M2C_FIELD(arg0,u8 **,0x18)+(i-1)*0x18,f32 *,4);
+return sum;
 }
 
 #pragma use_lmw_stmw on
@@ -8211,7 +8224,8 @@ s32 state;
 u32 value,delta;
 s32 old;
 s32 alpha;
-f32 end,duration,fade,time;
+f32 time,fade,end,duration,step;
+
 state=M2C_FIELD(arg0,s32*,0x38);
 switch(state) {
 case 0:
@@ -8221,7 +8235,8 @@ M2C_FIELD(arg0,s32*,0x7C)=0;
 M2C_FIELD(arg0,f32*,0x8C)=lbl_80571F28;
 M2C_FIELD(arg0,s32*,0x38)=state+1;
 case 1:
-time=M2C_FIELD(arg0,f32*,0x60)*((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44))+M2C_FIELD(arg0,f32*,0x8C);
+step=(f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44);
+time=M2C_FIELD(arg0,f32*,0x8C)+M2C_FIELD(arg0,f32*,0x60)*step;
 M2C_FIELD(arg0,f32*,0x8C)=time;
 fade=M2C_FIELD(arg0,f32*,0x80);
 if(time<fade) {
