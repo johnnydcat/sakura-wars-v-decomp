@@ -1474,7 +1474,7 @@ void fn_8033DD00(void *arg0) {
 #pragma global_optimizer off
 s32 fn_8033E870(void *arg0) {
 Point8033E870 *p, *q, *bestP, *bestQ;
-f32 best, dx, dy, dist, x, y, c, s, scale, rx, ry;
+f32 best, dx, dy, dist, c, s, scale, rx, ry, outX, outY, y, x;
 best=lbl_8056F860*lbl_8056F860;
 p=(Point8033E870*)((u8*)arg0+0x120); do {
 if(p->state==0 && p->valid==0) {
@@ -1495,15 +1495,15 @@ scale=M2C_FIELD(arg0,f32*,0x4C4);
 rx=x*c+y*s; ry=y*c-x*s;
 M2C_FIELD(arg0,f32*,0x4C8)=rx;
 M2C_FIELD(arg0,f32*,0x4CC)=ry;
-dx=scale*rx; dy=scale*ry;
+outX=scale*rx; outY=scale*ry;
 if(bestP==(Point8033E870*)((u8*)arg0+0x120)) {
-M2C_FIELD(arg0,f32*,0x12C)=bestP->x+dx;
-M2C_FIELD(arg0,f32*,0x130)=bestP->y+dy;
+M2C_FIELD(arg0,f32*,0x12C)=bestP->x+outX;
+M2C_FIELD(arg0,f32*,0x130)=bestP->y+outY;
 M2C_FIELD(arg0,s8*,0x134)=0;
 M2C_FIELD(arg0,s8*,0x135)=-1;
 } else {
-M2C_FIELD(arg0,f32*,0x120)=bestP->x-dx;
-M2C_FIELD(arg0,f32*,0x124)=bestP->y-dy;
+M2C_FIELD(arg0,f32*,0x120)=bestP->x-outX;
+M2C_FIELD(arg0,f32*,0x124)=bestP->y-outY;
 M2C_FIELD(arg0,s8*,0x128)=0;
 M2C_FIELD(arg0,s8*,0x129)=-1;
 }
@@ -6729,27 +6729,19 @@ void __OSInitPlayTime(void) {
  __OSExpireCallback=NULL;
  __OSExpireSetExpiredFlag=1;
  ret=ESP_InitLib();
- if(ret!=0) goto done;
+ if(ret==0) {} else goto done;
  ret=ESP_DiGetTicketView(0,ticket);
- switch(ret) {
- case -1017: break;
- case 0: ret=__OSGetPlayTime(ticket,&type,&remain); break;
- }
- switch(ret) {
- case 0:
- switch(type) {
- case 0: break;
- case 1:
+ if(ret==-1017) {} else if(ret==0) ret=__OSGetPlayTime(ticket,&type,&remain);
+ if(ret==0) {
+ if(type==0) {} else if(type==1) {
  if(remain==0) OSPanic("OSPlayTime.c",0x2E1,"Expired");
  OSCreateAlarm(__OSExpireAlarm);
  OSSetAlarm(__OSExpireAlarm,((u64)(u32)remain+20)*(*(u32 *)0x800000F8>>2),__OSPlayTimeAlarmExpired);
  __OSExpireTime=M2C_FIELD(__OSExpireAlarm,s64 *,8);
  OSReport("PlayTime: %d seconds left\n",remain);
- break;
  }
- break;
- case -1017: break;
- }
+ } else if(ret==-1017) {}
+
 done:
  ESP_CloseLib();
 }
@@ -7334,7 +7326,7 @@ s32 fn_803590F0(s32 arg0) {
 }
 
 s32 fn_80359100(char *key, char *out, s32 size) {
-u8 value; s32 found; u32 i; u32 seed; s32 pos; u32 n; u8 ch;
+s32 found; u32 i; u32 seed; s32 pos; u32 n; u8 ch;
 seed=0x73B5DBFA; found=0; pos=0; n=0;
 for(i=0;i<256;i++) {
 ch=*((u8*)0x80000000+i+0x3800);
@@ -7347,11 +7339,11 @@ seed=(seed>>31)|(seed<<1);
 }
 if(found) {
 for(i++;i<256 && n<(u32)size;i++) {
-value=*((u8*)0x80000000+i+0x3800);
 seed=(seed>>31)|(seed<<1);
-if(value) { value^=seed; if(value=='\r'||value=='\n') value=0; }
-*out=value; n++; out++;
-if(value==0) return 1;
+ch=*((u8*)0x80000000+i+0x3800);
+if(ch) { ch^=seed; if(ch=='\r'||ch=='\n') ch=0; }
+*out=ch; n++; out++;
+if(ch==0) return 1;
 }
 }
 return 0;
