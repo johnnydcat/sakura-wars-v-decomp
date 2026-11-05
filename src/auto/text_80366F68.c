@@ -367,12 +367,6 @@ struct Obj : ObjBase {
     virtual void slot5();
     virtual void slot6();
 };
-struct ChildDel {
-    u8 pad[0x10];
-    virtual void release(s32);
-};
-extern "C" M2C_UNK fn_8035F2E4(void *, s32);
-extern "C" void *fn_80373D78(void *, void *, s32);
 extern "C" s32 fn_8037C364(void *arg0);
 extern "C" void fn_8037D0E8(s32, s32);
 extern "C" void *fn_8000D760(s32);
@@ -9138,7 +9132,10 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
+    Key58 *src;
     u32 i;
+    s32 *d;
+    s32 *s;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x14));
@@ -9148,32 +9145,21 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         return 0;
     }
-    for (i = 0; i != (u32)arg2; i++) {
+    src = (Key58 *)arg1;
+    for (i = 0; i != (u32)arg2; i++, src++) {
         Key58 *dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
-        Key58 *src = (Key58 *)arg1;
         dst->f0 = src->f0;
-        dst->i[0] = src->i[0];
-        dst->i[1] = src->i[1];
-        dst->i[2] = src->i[2];
-        dst->i[3] = src->i[3];
-        dst->i[4] = src->i[4];
-        dst->i[5] = src->i[5];
-        dst->i[6] = src->i[6];
-        dst->i[7] = src->i[7];
-        dst->i[8] = src->i[8];
-        dst->i[9] = src->i[9];
-        dst->i[10] = src->i[10];
-        dst->i[11] = src->i[11];
-        dst->i[12] = src->i[12];
-        dst->i[13] = src->i[13];
-        dst->i[14] = src->i[14];
-        dst->i[15] = src->i[15];
-        dst->f[0] = src->f[0];
-        dst->f[1] = src->f[1];
-        dst->f[2] = src->f[2];
-        dst->f[3] = src->f[3];
+        dst->i[0] = src->i[0]; dst->i[1] = src->i[1];
+        dst->i[2] = src->i[2]; dst->i[3] = src->i[3];
+        dst->i[4] = src->i[4]; dst->i[5] = src->i[5];
+        dst->i[6] = src->i[6]; dst->i[7] = src->i[7];
+        dst->i[8] = src->i[8]; dst->i[9] = src->i[9];
+        dst->i[10] = src->i[10]; dst->i[11] = src->i[11];
+        dst->i[12] = src->i[12]; dst->i[13] = src->i[13];
+        dst->i[14] = src->i[14]; dst->i[15] = src->i[15];
+        dst->f[0] = src->f[0]; dst->f[1] = src->f[1];
+        dst->f[2] = src->f[2]; dst->f[3] = src->f[3];
         dst->f[4] = src->f[4];
-        arg1 += sizeof(Key58);
     }
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2 - 1;
