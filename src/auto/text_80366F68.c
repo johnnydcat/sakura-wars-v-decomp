@@ -5073,12 +5073,10 @@ M2C_UNK fn_803171C0(f32,f32,f32,f32,f32,f32);
 M2C_UNK fn_80317210(s32,s32,s32,s32);
 M2C_UNK fn_8039FE44(s32);
 void *p;
-s32 height;
 u8 *state=lbl_8050D7E0;
 if(lbl_80570A44){p=M2C_FIELD(lbl_80570A44,void**,0x3C);
 if(M2C_FIELD(p,s32*,0x94)){
-height=M2C_FIELD(state,f32*,0xC8);
-fn_80313F20(0,(u16)height,M2C_FIELD(p,u16*,0x6C),M2C_FIELD(p,u16*,0x6E));
+fn_80313F20(0,(u16)M2C_FIELD(state,f32*,0xC8),M2C_FIELD(p,u16*,0x6C),M2C_FIELD(p,u16*,0x6E));
 fn_80313F90(M2C_FIELD(p,u16*,0x6C),M2C_FIELD(p,u16*,0x6E),M2C_FIELD(p,s32*,0x7C),0);
 fn_80314590(M2C_FIELD(p,s32*,0x94),0);fn_803133F0();
 }}
