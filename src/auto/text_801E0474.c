@@ -2245,8 +2245,9 @@ extern "C" void fn_801EAC8C(void*);
 extern "C" M2C_UNK fn_80010E90(void*,s32);
 #pragma cplusplus on
 extern "C" void fn_801EBCCC(void *arg0) {
+s32 j;
 u8 *iter;
-s32 i,j;
+s32 i;
 u8 *base=(u8*)arg0;
 VChild *p;
 VDel *owned;
