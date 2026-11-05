@@ -123,6 +123,8 @@ fn_8039EA48(&p->matrix,&p->matrix,p->rotation[0],p->rotation[1],p->rotation[2]);
 }
 typedef struct UnkC6094 { u8 pad0[4]; u32 flags; u8 pad8[0x44]; s32 index; u8 pad50[4]; s32 state; u8 pad58[8]; f32 timer; } UnkC6094;
 typedef struct DrawParams1034 { f32 x,y,z,w; u32 color; s32 a,b; } DrawParams1034;
+typedef struct RenderMaskCCE88 { u8 pad[0x42]; u16 flags:16; } RenderMaskCCE88;
+typedef union QuadColorCCE88 { u32 value; struct { u32 alpha:8, red:8, green:8, blue:8; } c; } QuadColorCCE88;
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32 v, u32 color) {
  p->x=x; p->y=y; p->z=z; p->u=u; p->v=v; p->color=color;
@@ -10136,14 +10138,16 @@ if(*(void**)(M2C_FIELD(arg0,u8**,0x18)+off)==0) goto fail;
 }
 }
 if(M2C_FIELD(arg1,u32*,0x1c)!=0) {
+u32 j;
+s32 offset;
 M2C_FIELD(arg0,void**,0x1c)=(void*)fn_8000D7B8(M2C_FIELD(arg1,u32*,0x1c)*4);
 if(M2C_FIELD(arg0,void**,0x1c)==0) goto fail;
 fn_8037EEDC(M2C_FIELD(arg0,s32*,0x1c),0,M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u32*,0x1c)*4);
-for(i=0,off=0;i<M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u32*,0x1c);off+=4,i++){
+for(j=0,offset=0;j<M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u32*,0x1c);offset+=4,j++){
 obj=fn_8000D760(0x1c);
-if(obj!=0) obj=fn_800C2DD4(obj,*(void**)(M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u8**,0x20)+off));
-*(void**)(M2C_FIELD(arg0,u8**,0x1c)+off)=obj;
-if(*(void**)(M2C_FIELD(arg0,u8**,0x1c)+off)==0) goto fail;
+if(obj!=0) obj=fn_800C2DD4(obj,*(void**)(M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u8**,0x20)+offset));
+*(void**)(M2C_FIELD(arg0,u8**,0x1c)+offset)=obj;
+if(*(void**)(M2C_FIELD(arg0,u8**,0x1c)+offset)==0) goto fail;
 }
 }
 return arg0;
@@ -10639,7 +10643,7 @@ extern "C" s32 fn_800C4034(void *, u32, s32, u32, s32);
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800C3E94(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 v;
-    s32 result = arg0;
+    s32 result;
     void *p;
 
     if (arg2 % 3 == 0) {
@@ -10650,15 +10654,16 @@ extern "C" s32 fn_800C3E94(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     }
     p = M2C_FIELD(arg1, void **, 0x14);
     if (M2C_FIELD(p, s32 *, 0x40) != 0) {
+        s32 idx2 = arg3 * 2;
         if (M2C_FIELD(M2C_FIELD(arg1, void **, 0x1C), s32 *, arg3 * 8) == 0) {
             if (arg3 >= M2C_FIELD(p, u32 *, 0x30)) v = 0;
             else v = M2C_FIELD(M2C_FIELD(arg1, void **, 0x2C), s32 *, arg3 * 8);
             if (v == 0) result = fn_800C4034((void *)arg0, (u32)arg1, arg2, (u32)arg3, 2);
         }
         if (result == 0) return 0;
-        if (M2C_FIELD(M2C_FIELD(arg1, void **, 0x1C), s32 *, (arg3 * 2 + 1) * 4) == 0) {
+        if (M2C_FIELD(M2C_FIELD(arg1, void **, 0x1C), s32 *, (idx2 + 1) * 4) == 0) {
             if (arg3 >= M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u32 *, 0x30)) v = 0;
-            else v = M2C_FIELD(M2C_FIELD(arg1, void **, 0x2C), s32 *, (arg3 * 2 + 1) * 4);
+            else v = M2C_FIELD(M2C_FIELD(arg1, void **, 0x2C), s32 *, (idx2 + 1) * 4);
             if (v == 0) return fn_800C4034((void *)arg0, (u32)arg1, arg2, (u32)arg3, 3);
         }
         return 1;
