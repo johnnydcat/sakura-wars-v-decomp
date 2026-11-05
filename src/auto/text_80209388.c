@@ -302,15 +302,15 @@ M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 M2C_UNK fn_8009AE54(s32,Variant *);
 Variant v;
 void *obj;
-s32 p,b,a,count,type,t;
+s32 p,a,b,c,d,count,type,t;
 p=fn_80095D1C(0x100A);
 type=M2C_FIELD(arg0,s32*,0x38);
 if (type == 0) b = M2C_FIELD(arg0,s32*,0x28); else if (type == 1) b = (s32)M2C_FIELD(arg0,f32*,0x28); else b = 0;
 if(b>0) {
 t=M2C_FIELD(arg0,s32*,0x24);
 if (t == 0) a = M2C_FIELD(arg0,s32*,0x14); else if (t == 1) a = (s32)M2C_FIELD(arg0,f32*,0x14); else a = 0;
-if (type == 0) b = M2C_FIELD(arg0,s32*,0x28); else if (type == 1) b = (s32)M2C_FIELD(arg0,f32*,0x28); else b = 0;
-fn_801FCCDC(p,(s16)a,(s16)b);
+if (type == 0) c = M2C_FIELD(arg0,s32*,0x28); else if (type == 1) c = (s32)M2C_FIELD(arg0,f32*,0x28); else c = 0;
+fn_801FCCDC(p,(s16)a,(s16)c);
 } else {
 t=M2C_FIELD(arg0,s32*,0x24);
 if (t == 0) a = M2C_FIELD(arg0,s32*,0x14); else if (t == 1) a = (s32)M2C_FIELD(arg0,f32*,0x14); else a = 0;
@@ -1308,16 +1308,16 @@ void fn_802112E8(void *arg0) {
  M2C_UNK fn_8009442C(s32,s32,s32*,s32*);
  M2C_UNK fn_8009AE54(s32,Variant*);
  M2C_UNK fn_8037D0E8(void*,M2C_UNK);
- Variant v; s32 one; s32 a; s32 b; s32 x; s32 y; s32 z; s32 p; void *obj; s32 count;
+ Variant v; s32 one; s32 b; s32 a; s32 x; s32 y; s32 p; void *obj; s32 count;
  p=fn_80095D1C(0x1010);
  if(M2C_FIELD(arg0,s32*,0x10)==1) {
  if(M2C_FIELD(arg0,s32*,36)==0) x=M2C_FIELD(arg0,s32*,20); else if(M2C_FIELD(arg0,s32*,36)==1) x=(s32)M2C_FIELD(arg0,f32*,20); else x=0;
  one=x; fn_800943B0(p,0x10101000,&one);
  } else {
- if(M2C_FIELD(arg0,s32*,36)==0) z=M2C_FIELD(arg0,s32*,20); else if(M2C_FIELD(arg0,s32*,36)==1) z=(s32)M2C_FIELD(arg0,f32*,20); else z=0;
+ if(M2C_FIELD(arg0,s32*,36)==0) x=M2C_FIELD(arg0,s32*,20); else if(M2C_FIELD(arg0,s32*,36)==1) x=(s32)M2C_FIELD(arg0,f32*,20); else x=0;
  if(M2C_FIELD(arg0,s32*,56)==0) y=M2C_FIELD(arg0,s32*,40); else if(M2C_FIELD(arg0,s32*,56)==1) y=(s32)M2C_FIELD(arg0,f32*,40); else y=0;
 
- b=y; a=z; fn_8009442C(p,0x10101000,&a,&b);
+ b=y; a=x; fn_8009442C(p,0x10101000,&a,&b);
  }
  v.obj=NULL; v.value.i=0; v.type=0;
  M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
