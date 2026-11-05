@@ -1,5 +1,14 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern volatile u16 *__memReg;
+extern void *__cpReg;
+extern void *__GXData;
+u64 OSGetTime(void);
+s32 fn_80312110(s32);
+s32 fn_80313550(s32);
+s32 fn_80313630(s32);
+void fn_80312FF0(void);
+void fn_802D5380(void);
 extern u32 lbl_805705D0;
 extern s64 lbl_805705D8;
 extern s32 lbl_805705E0;
@@ -2293,7 +2302,7 @@ extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 s32 index, offset, result;
-u8 *entry, *block;
+u8 *base, *entry, *block;
 char *messages=lbl_804210D0;
 index=lbl_8057055C+1;
 lbl_8057055C=index;
@@ -2301,8 +2310,9 @@ if(index>=4) { index=0; lbl_8057055C=0; }
 lbl_80570574[index<<5]=0x8C;
 index=lbl_80570560;
 lbl_80570558=1;
+base=(u8*)lbl_804E6160;
 offset=index<<5;
-entry=(u8*)lbl_804E6160+offset;
+entry=base+offset;
 if((u32)(entry[8]!=0)==1) {
 OSReport(messages+0x240);
 OSReport(messages+0x278);
@@ -2312,7 +2322,7 @@ if(M2C_FIELD(entry,u32*,0xC)!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-((s32*)lbl_804E6160)[index*8]=arg0;
+((s32*)base)[index*8]=arg0;
 M2C_FIELD(entry,s32*,4)=1;
 entry[8]=1;
 lbl_80570560=index+1;
@@ -2335,7 +2345,7 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-s32 index, offset, result, next;
+s32 result, next, offset, index;
 DVDAsyncRequest *entry, *block;
 char *messages=lbl_804210D0;
 index=lbl_80570560;
@@ -2351,7 +2361,7 @@ if(entry->magic!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-M2C_FIELD(lbl_804E6160,s32 *,offset)=arg1;
+*(s32 *)((u32)lbl_804E6160+offset)=arg1;
 entry->active=1;
 entry->busy=1;
 lbl_80570560=index+1;
@@ -2395,15 +2405,16 @@ if(entry->magic!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-*(void (**)(void))((u8 *)lbl_804E6160+offset)=arg0;
+*(s32 *)((u8 *)lbl_804E6160+offset)=(s32)arg0;
 entry->active=1;
 entry->busy=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
-lbl_8057055C++;
-block=&lbl_804E6160[index];
-if(lbl_8057055C>=4) { lbl_8057055C=0; }
-lbl_80570574[lbl_8057055C<<5]=0xE0;
+n=lbl_8057055C+1;
+lbl_8057055C=n;
+block=(DVDAsyncRequest *)((u8 *)lbl_804E6160+(index<<5));
+if(n>=4) { n=0; lbl_8057055C=0; }
+lbl_80570574[n<<5]=0xE0;
 result=IOS_IoctlAsync(lbl_8056F780,0xE0,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x20,(M2C_UNK)lbl_804E61E0,0x20,(M2C_UNK*)fn_8030A350,block);
 if(result!=0) {
 OSReport(messages+0x7A0,result);
@@ -2496,7 +2507,7 @@ extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 s32 index, offset, result;
-DVDAsyncRequest *entry;
+u8 *entry;
 u8 *block;
 char *messages=lbl_804210D0;
 index=lbl_8057055C+1;
@@ -2506,19 +2517,19 @@ lbl_80570574[index<<5]=0x7A;
 index=lbl_80570560;
 lbl_80570558=1;
 offset=index<<5;
-entry=(DVDAsyncRequest *)((u8*)lbl_804E6160+offset);
-if((u32)(entry->busy!=0)==1) {
+entry=(u8*)&lbl_804E6160[index];
+if((u32)(entry[8]!=0)==1) {
 OSReport(messages+0x240);
 OSReport(messages+0x278);
 while(1) {}
 }
-if(entry->magic!=0xFEEBDAED) {
+if(M2C_FIELD(entry,u32*,0xC)!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
 *(s32*)((u8*)lbl_804E6160+offset)=(s32)arg0;
-entry->active=1;
-entry->busy=1;
+M2C_FIELD(entry,s32*,4)=1;
+entry[8]=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=(u8*)&lbl_804E6160[index];
@@ -2561,7 +2572,7 @@ if(entry->magic!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-*(s32*)((u8*)lbl_804E6160+offset)=(s32)arg0;
+*(void **)((u8*)lbl_804E6160+offset)=arg0;
 entry->active=1;
 entry->busy=1;
 lbl_80570560=index+1;
@@ -2619,7 +2630,7 @@ if(entry->magic!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-*(s32 *)((u8 *)lbl_804E6160+offset)=(s32)arg0;
+lbl_804E6160[index].callback=(s32)arg0;
 entry->active=1;
 entry->busy=1;
 lbl_80570560=index+1;
@@ -2644,16 +2655,16 @@ extern s32 lbl_8056F780;
 extern u8 lbl_80570558;
 extern s32 lbl_8057055C, lbl_80570560;
 extern u8 *lbl_80570574;
-s32 index, result;
+s32 index, next, result;
 u8 *entry, *context;
 char *messages=lbl_804210D0;
-index=lbl_8057055C+1;
-lbl_8057055C=index;
-if(index>=4) {index=0;lbl_8057055C=0;}
-lbl_80570574[index<<5]=0x86;
+next=lbl_8057055C+1;
+lbl_8057055C=next;
+if(next>=4) {next=0;lbl_8057055C=0;}
+lbl_80570574[next<<5]=0x86;
 index=lbl_80570560;
 lbl_80570558=1;
-entry=(u8*)lbl_804E6160+(index<<5);
+entry=(u8*)&lbl_804E6160[index];
 if((u32)(M2C_FIELD(entry,u8*,8)!=0)==1) {
 OSReport(messages+0x240);
 OSReport(messages+0x278);
@@ -2663,7 +2674,7 @@ if(M2C_FIELD(entry,u32*,0xC)!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 for(;;) {}
 }
-((s32*)lbl_804E6160)[index*8]=arg0;
+((s32 (*)[8])lbl_804E6160)[index][0]=arg0;
 M2C_FIELD(entry,s32*,4)=1;
 M2C_FIELD(entry,u8*,8)=1;
 lbl_80570560=index+1;
@@ -4847,17 +4858,15 @@ void fn_80313F60(u32 arg0) {
 void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern void *__GXData;
     void fn_80314CB0(s32, s32, s32, s32 *, s32 *, s32 *);
+    u32 *reg;
     s32 sp10;
     s32 spC;
     s32 sp8;
-    s32 type;
-    s32 shift;
-    u32 *reg;
     u32 v;
     void *gx;
+    s32 shift;
 
     gx = __GXData;
-    type = arg3;
     shift = arg2 & 0xF;
     M2C_FIELD(gx, u8 *, 0x250) = 0;
     if (arg2 == 0x13) {
@@ -4879,7 +4888,7 @@ void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     v = __rlwimi(v, sp10 * sp8, 0, 22, 31);
     v = __rlwimi(v, 0x4D, 24, 0, 7);
     M2C_FIELD(gx, u32 *, 0x248) = v;
-    *reg = __rlwimi(*reg, type, 9, 22, 22);
+    *reg = __rlwimi(*reg, arg3, 9, 22, 22);
     *reg = __rlwimi(*reg, shift, 4, 25, 27);
 }
 
@@ -5515,23 +5524,23 @@ M2C_FIELD(arg0,u32*,8)=c;
 M2C_FIELD(arg1,u32*,0)=d;
 M2C_FIELD(arg1,u32*,4)=e;
 M2C_FIELD(arg0,u32*,12)=f;
-((volatile GXWritePipe *)0xCC008000)->byte=0x61;
-((volatile GXWritePipe *)0xCC008000)->word=a;
-((volatile GXWritePipe *)0xCC008000)->byte=0x61;
-((volatile GXWritePipe *)0xCC008000)->word=b;
-((volatile GXWritePipe *)0xCC008000)->byte=0x61;
-((volatile GXWritePipe *)0xCC008000)->word=c;
-((volatile GXWritePipe *)0xCC008000)->byte=0x61;
-((volatile GXWritePipe *)0xCC008000)->word=d;
-((volatile GXWritePipe *)0xCC008000)->byte=0x61;
-((volatile GXWritePipe *)0xCC008000)->word=e;
-((volatile GXWritePipe *)0xCC008000)->byte=0x61;
-((volatile GXWritePipe *)0xCC008000)->word=f;
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=a;
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=b;
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=c;
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=d;
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=e;
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=f;
 if(!(M2C_FIELD(arg0,u8*,0x1F)&2)){
 tlut=M2C_FIELD(__GXData,void *(**)(u32),0x51C)(M2C_FIELD(arg0,u32*,0x18));
 M2C_FIELD(tlut,u32*,4)=__rlwimi(M2C_FIELD(tlut,u32*,4),lbl_8056F800[arg2],24,0,7);
-((volatile GXWritePipe *)0xCC008000)->byte=0x61;
-((volatile GXWritePipe *)0xCC008000)->word=M2C_FIELD(tlut,u32*,4);
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=M2C_FIELD(tlut,u32*,4);
 }
 gx=__GXData;
 M2C_FIELD((u8*)gx+arg2*4,u32*,0x564)=M2C_FIELD(arg0,u32*,8);
@@ -5697,11 +5706,11 @@ void fn_803155E0(u32 arg0, u32 arg1) {
 void fn_80315670(void){
 extern void *__GXData;
 void fn_803155E0(u32,u32);
-u32 coord,map,count,indcount,i,j;
-void *data;
 void *gx;
-u8 *orders;
+void *data;
 u8 *p;
+u8 *orders;
+u32 indcount,i,count,map,coord;
 gx=__GXData;
 if(M2C_FIELD(gx,u32*,0x5E4)!=255){
 u32 gen=M2C_FIELD(gx,u32*,0x254);
@@ -5718,12 +5727,12 @@ if(!(M2C_FIELD(gx,u32*,0x5E4)&(1<<coord)))fn_803155E0(map,coord);
 data=__GXData;
 p=data;
 orders=(u8*)data+0x150;
-for(j=0;j<count;j++,p+=4){
-u32 offset=__rlwinm(j,1,0,29);
+for(i=0;i<count;i++,p+=4){
+u32 offset=__rlwinm(i,1,0,29);
 map=M2C_FIELD(p,u32*,0x5A4)&~0x100;
-if(j&1)coord=(M2C_FIELD(orders,u32*,offset)>>15)&7;
+if(i&1)coord=(M2C_FIELD(orders,u32*,offset)>>15)&7;
 else coord=(M2C_FIELD(orders,u32*,offset)>>3)&7;
-if(map!=255 && !(M2C_FIELD(gx,u32*,0x5E4)&(1<<coord)) && (M2C_FIELD(data,u32*,0x5E8)&(1<<j)))fn_803155E0(map,coord);
+if(map!=255 && !(M2C_FIELD(gx,u32*,0x5E4)&(1<<coord)) && (M2C_FIELD(data,u32*,0x5E8)&(1<<i)))fn_803155E0(map,coord);
 }
 }
 }
