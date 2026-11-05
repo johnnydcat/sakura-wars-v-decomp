@@ -41,7 +41,8 @@ void *fn_80166244(s32);
 void fn_80147AE4(void *,s32,s32,s32);
 M2C_UNK fn_8001AEA4(void *,s32);
 extern void *lbl_8056FFBC;
-extern f32 lbl_805736C0, lbl_805736F8, lbl_805736FC;
+extern f32 lbl_805736C0, lbl_805736F8;
+extern const f32 lbl_805736FC;
 f32 fn_80381560(s32);
 extern f32 lbl_8057360C;
 static inline void *Actor_FindById(void *manager, u32 id) {
