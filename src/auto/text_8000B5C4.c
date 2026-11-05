@@ -8870,18 +8870,19 @@ void fn_80022AC4(void) {
 extern "C" void fn_80022AC8(void *arg0, s32 arg1, f32 farg0) {
 extern f32 lbl_80570FC8;
 VBase4Update *obj=(VBase4Update*)arg0;
-void *data=M2C_FIELD(arg0,void **,0xC);
-f32 time=M2C_FIELD(arg0,f32 *,0x18);
+UpdateState80022AC8 *state=(UpdateState80022AC8*)arg0;
+void *data=state->data;
+f32 time=state->time;
 if(M2C_FIELD(data,f32 *,0xC)<=time && (M2C_FIELD(data,f32 *,0x10)<lbl_80570FC8 || M2C_FIELD(data,f32 *,0x10)>=time)) {
-if(!(M2C_FIELD(arg0,s32 *,0x14)&1)) { obj->v01(arg1,farg0); M2C_FIELD(arg0,s32 *,0x14)|=0x11; }
+if(!(state->flags&1)) { obj->v01(arg1,farg0); state->flags|=0x11; }
 obj->v02(arg1,farg0);
 } else {
-s32 flags=M2C_FIELD(arg0,s32 *,0x14);
+s32 flags=state->flags;
 if(flags&1) {
-if(!(flags&4)) { obj->v03(arg1,farg0); M2C_FIELD(arg0,s32 *,0x14)=(M2C_FIELD(arg0,s32 *,0x14)&~0x10)|4; }
-if(*M2C_FIELD(arg0,s32 **,0xC)&1) obj->v04(arg1,farg0);
+if(!(flags&4)) { obj->v03(arg1,farg0); state->flags=(state->flags&~0x10)|4; }
+if(*(s32*)state->data&1) obj->v04(arg1,farg0);
 }}
-if((M2C_FIELD(arg0,s32 *,0x14)&0x10)||(*M2C_FIELD(arg0,s32 **,0xC)&1)) obj->v05(arg1,farg0);
+if((state->flags&0x10)||(*(s32*)state->data&1)) obj->v05(arg1,farg0);
 }
 #pragma cplusplus reset
 
@@ -10572,18 +10573,18 @@ extern const f32 lbl_80571078;
 s32 offset;
 s32 i;
 u32 raw,count;
-u32 initial;
+s32 initial;
 s32 mem;
 void *p;
 void *q;
 fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,void **,4)=lbl_803E5420;
 M2C_FIELD(arg0,s32 *,0x40)=0;
-initial=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
+initial=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),s32 **,8);
 count=initial<<24;
 count |= (initial<<8)&0xFF0000;
 count = (count&~0xFF00)|((initial>>8)&0xFF00);
-count = (count&~0xFF)|(initial>>24);
+count = (count&~0xFF)|((initial>>24)&0xFF);
 if(count>=1) {
 M2C_FIELD(arg0,u32 *,0x34)=count;
 mem=fn_8037D2CC(lbl_8056FDA0,count*16,0);
@@ -14035,12 +14036,16 @@ void fn_800382F8(void *arg0) {
     s32 fn_8039E2A8(s32,s32,void *);
     extern s32 lbl_805709A0;
     u32 count,raw;
-    void *output,*matrix;
-    u32 offset1,offset2,index,i;
+    void *manager2;
+    void *output,*manager;
     s32 slot;
+    void *matrix;
+    u32 offset2;
+    u32 offset1,index;
+    void *manager3;
+    u32 i;
     s32 saved;
     s32 resource;
-    void *manager,*manager2,*manager3;
     if(M2C_FIELD(arg0,u32 *,0)&0x40000000) return;
     if(!fn_800241D8(M2C_FIELD(arg0,void **,0x28))) return;
     resource=fn_800241D8(M2C_FIELD(arg0,void **,0x28));
