@@ -1470,7 +1470,7 @@ p=M2C_FIELD(arg1,void**,0);
 if(p!=NULL) {
 if(arg2!=0) {
 if(M2C_FIELD(p,u8*,0x5C)==2 && M2C_FIELD(arg1,u32*,0xC)==2U) {
-SetHBMPointerPosition((HBMPointerPosition*)((u8*)arg0+8),M2C_FIELD(arg1,f32*,4),M2C_FIELD(arg1,f32*,8));
+SetHBMPointerPosition((HBMPointerPosition*)((u8*)arg0+8),M2C_FIELD(arg1,f32*,8),M2C_FIELD(arg1,f32*,4));
 } else {
 M2C_FIELD(arg0,f32*,8)=M2C_FIELD(p,f32*,0x20);
 M2C_FIELD(arg0,f32*,12)=M2C_FIELD(M2C_FIELD(arg1,void**,0),f32*,0x24);
@@ -2002,12 +2002,13 @@ void fn_8031B3F0(void){
  void fn_8033B340(void*);
  extern void *lbl_804E7350[];
  if(lbl_804E7350[0]){
- s32 i,offset;
+ void *list;
+ s32 offset,i;
+ HBMVoice *obj;
  for(i=0,offset=0;i<4;++i,offset+=0x2E2C){
- HBMVoice *obj=(HBMVoice*)((u8*)lbl_804E7350[0]+offset);
+ obj=(HBMVoice*)((u8*)lbl_804E7350[0]+offset);
  if(obj->active){
  s32 type=obj->type;
- void *list;
  HBMVoice *p;
  if(type==4||type==23||type==25)list=(u8*)lbl_804E7350[0]+0x1433C;
  else list=(u8*)lbl_804E7350[0]+0x14334;
@@ -2023,10 +2024,9 @@ void fn_8031B3F0(void){
  }
  }
  for(i=0,offset=0;i<3;++i,offset+=0x2E2C){
- HBMVoice *obj=(HBMVoice*)((u8*)lbl_804E7350[0]+0xB8B0+offset);
+ obj=(HBMVoice*)((u8*)lbl_804E7350[0]+0xB8B0+offset);
  if(obj->active){
  s32 type=obj->type;
- void *list;
  HBMVoice *p;
  if(type==4||type==23||type==25)list=(u8*)lbl_804E7350[0]+0x1433C;
  else list=(u8*)lbl_804E7350[0]+0x14334;
