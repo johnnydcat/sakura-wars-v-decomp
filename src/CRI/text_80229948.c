@@ -15390,7 +15390,7 @@ void fn_802869A4(void *arg0, s32 *arg1, s32 *arg2) {
 }
 
 void fn_802869D4(void *arg0, void *arg1) {
-    M2C_UNK fn_80287FF4(s32, s32);
+    M2C_UNK fn_80287FF4();
     fn_80287FF4(M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg1, s32 *, 0x4C));
 }
 
