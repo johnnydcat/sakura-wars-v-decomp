@@ -3235,6 +3235,45 @@ M2C_UNK fn_8036CD14(ListObj *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+s32 fn_8036CDEC(void *arg0,void *arg1){
+M2C_UNK fn_8037EDD0(void*,void*,s32);M2C_UNK fn_8039EBFC(void*,s32,s32);void DCFlushRange(void*,u32);s32 fn_803725FC(void*);
+extern const f32 lbl_805756F8,lbl_805756FC;
+u8 first[512],second[512];u8 *p,*q,*base,*pixel;u16 *dest;u32 i,index; s32 a,r,g,b;u16 color,result;
+u32 flags=M2C_FIELD(arg0,u32*,4);
+if(flags&0x40000000)return 0;
+if(flags&0x80000000){fn_8036A57C(3,0x3A);return 0;}
+if(arg1){
+fn_8037EDD0(M2C_FIELD(arg0,void**,0x48),arg1,(M2C_FIELD(arg0,u8*,0x50)>>3)*M2C_FIELD(arg0,u16*,0x52));
+if(M2C_FIELD(arg0,u8*,0x50)==32){
+base=M2C_FIELD(arg0,u8**,0x48);p=first;q=second;
+for(i=0;i<M2C_FIELD(arg0,u16*,0x52);i++){
+if(M2C_FIELD(arg0,u16*,0x52)>16)index=(i&0xE7)|((i<<1)&0x10)|((i>>1)&8);else index=i;
+pixel=base+index*4;
+p[0]=pixel[1];p[1]=pixel[0];p+=2;
+q[0]=(s8)(lbl_805756F8*(f32)pixel[3]*lbl_805756FC);q[1]=pixel[2];q+=2;
+}
+fn_8039EBFC(M2C_FIELD(arg0,void**,0x48),(s32)first,((M2C_FIELD(arg0,u8*,0x50)>>3)*M2C_FIELD(arg0,u16*,0x52))/2);
+fn_8039EBFC(M2C_FIELD(arg0,void**,0x4C),(s32)second,((M2C_FIELD(arg0,u8*,0x50)>>3)*M2C_FIELD(arg0,u16*,0x52))/2);
+}else{
+dest=M2C_FIELD(arg0,u16**,0x48);
+for(i=0;i<M2C_FIELD(arg0,u16*,0x52);i++){
+color=*dest;a=color&0x8000;
+if((s32)(color>>15)>=0xE0){
+r=(((u32)color>>7)&0xF8)|3;g=(((u32)color>>2)&0xF8)|3;b=((color<<3)&0xF8)|3;
+result=0x8000|((b&0xF8)<<7)|((g&0xF8)<<2)|((r&0xF8)>>3);
+}else{
+r=((color&0x7C00)>>7)|3;g=((color&0x3E0)>>2)|3;b=((color<<3)&0xF8)|3;
+result=(((a?-1:0)<<7)&0x7000)|((b&0xF0)<<4)|(g&0xF0)|((r&0xF0)>>4);
+}
+*dest++=result;
+}
+}
+DCFlushRange(M2C_FIELD(arg0,void**,0x48),(M2C_FIELD(arg0,u8*,0x50)>>3)*M2C_FIELD(arg0,u16*,0x52));
+}
+if(M2C_FIELD(arg0,u32*,4)&0x20000000)fn_803725FC(arg0);
+return 1;
+}
+
 void fn_8036D040(s32 arg0) {
     s32 fn_8036D058(s32, s32, s32);
 
@@ -5425,7 +5464,6 @@ return arg0;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
 extern "C" void *fn_8037158C(void *arg0,void *arg1){
  M2C_UNK fn_8035F2E4(void*,s32);
  M2C_UNK fn_8036A57C(s32,s32);
