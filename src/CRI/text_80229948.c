@@ -12975,6 +12975,76 @@ s32 fn_8026DE10(void) {
     return fn_8026DE60(entry);
 }
 
+s32 fn_8026DE60(void *arg0) {
+ void fn_80286564(void *,s32,u32);
+ s32 fn_8026C31C(void *,u8 *,s32,s32 *,s32 *);
+ fn_80286564(arg0,0,0x4C);
+M2C_FIELD(arg0,s32*,0)=2;
+M2C_FIELD(arg0,s32*,4)=0;
+M2C_FIELD(arg0,s32*,8)=0;
+M2C_FIELD(arg0,s32*,12)=0;
+M2C_FIELD(arg0,s32*,16)=2;
+M2C_FIELD(arg0,s32*,28)=-1;
+M2C_FIELD(arg0,s32*,24)=-1;
+M2C_FIELD(arg0,s32*,32)=-1;
+M2C_FIELD(arg0,s32*,36)=-1;
+M2C_FIELD(arg0,s32*,40)=-1;
+M2C_FIELD(arg0,s32*,44)=-1;
+M2C_FIELD(arg0,s32*,48)=-1;
+M2C_FIELD(arg0,s32*,52)=-1;
+M2C_FIELD(arg0,s32*,56)=-1;
+M2C_FIELD(arg0,s32*,60)=-1;
+M2C_FIELD(arg0,s32*,64)=-1;
+M2C_FIELD(arg0,s32*,68)=-1;
+M2C_FIELD(arg0,s32*,72)=-1;
+M2C_FIELD(arg0,s32*,76)=-1;
+M2C_FIELD(arg0,s32*,80)=-1;
+M2C_FIELD(arg0,s32*,84)=-1;
+M2C_FIELD(arg0,s32*,88)=-1;
+M2C_FIELD(arg0,s32*,92)=-1;
+M2C_FIELD(arg0,s32*,96)=-1;
+M2C_FIELD(arg0,s32*,100)=-1;
+M2C_FIELD(arg0,s32*,104)=-1;
+M2C_FIELD(arg0,s32*,108)=-1;
+M2C_FIELD(arg0,s32*,112)=-1;
+M2C_FIELD(arg0,s32*,116)=-1;
+M2C_FIELD(arg0,s32*,120)=-1;
+M2C_FIELD(arg0,s32*,124)=-1;
+M2C_FIELD(arg0,s32*,128)=-1;
+M2C_FIELD(arg0,s32*,132)=-1;
+M2C_FIELD(arg0,s32*,136)=-1;
+M2C_FIELD(arg0,s32*,140)=-1;
+M2C_FIELD(arg0,s32*,144)=-1;
+M2C_FIELD(arg0,s32*,148)=-1;
+M2C_FIELD(arg0,s32*,152)=-1;
+M2C_FIELD(arg0,s32*,156)=-1;
+M2C_FIELD(arg0,s32*,160)=-1;
+M2C_FIELD(arg0,s32*,164)=-1;
+M2C_FIELD(arg0,s32*,172)=-1;
+M2C_FIELD(arg0,s32*,168)=-1;
+M2C_FIELD(arg0,s32*,180)=-1;
+M2C_FIELD(arg0,s32*,176)=-1;
+M2C_FIELD(arg0,s32*,184)=-1;
+M2C_FIELD(arg0,s32*,188)=-1;
+M2C_FIELD(arg0,s32*,192)=-1;
+M2C_FIELD(arg0,s32*,196)=-1;
+M2C_FIELD(arg0,s32*,200)=-1;
+M2C_FIELD(arg0,s32*,204)=-1;
+M2C_FIELD(arg0,s32*,208)=0;
+M2C_FIELD(arg0,void**,0xD4)=(void*)fn_8026C31C;
+M2C_FIELD(arg0,s32*,216)=0;
+M2C_FIELD(arg0,s32*,220)=0;
+M2C_FIELD(arg0,s32*,224)=0;
+M2C_FIELD(arg0,s32*,228)=0;
+M2C_FIELD(arg0,s32*,232)=0;
+M2C_FIELD(arg0,s32*,236)=0;
+M2C_FIELD(arg0,s32*,240)=0;
+M2C_FIELD(arg0,s32*,244)=0;
+M2C_FIELD(arg0,s32*,248)=0;
+M2C_FIELD(arg0,s32*,252)=0;
+return (s32)arg0;
+}
+
 s32 fn_8026DFA8(s32 *arg0) {
     extern void *lbl_80476174[];
     u8 *base;
