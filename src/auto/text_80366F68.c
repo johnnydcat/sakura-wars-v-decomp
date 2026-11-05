@@ -1,5 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+typedef M2C_UNK Fn_8037D88C_t(s32, s32);
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
 #pragma force_active on
 static u8 lbl_80510450[0x100];
