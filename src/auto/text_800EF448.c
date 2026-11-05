@@ -3821,51 +3821,59 @@ s32 fn_800F6100(void *arg0, s32 arg1) {
 }
 
 #pragma push
+#pragma cplusplus on
 #pragma dont_inline on
-void *fn_800F64F4(void *arg0, s32 arg1) {
-    void fn_800F48E8(void *, void *);
-    void fn_800F6AAC(void *);
-    void fn_800F5154(s32);
-    M2C_UNK fn_800F4ACC();
-    M2C_UNK fn_800F47DC();
-    M2C_UNK fn_801B28A4(s32);
-    M2C_UNK fn_801B3A84(s32, s32);
-    M2C_UNK fn_801A2FA0(s32, s32);
-    M2C_UNK fn_8000D810(void *);
+extern "C" void *fn_800F64F4(void *arg0, s32 arg1) {
     extern u8 lbl_803F89F4[];
     extern u8 lbl_803BC430[];
+    void *obj;
 
-    if (arg0 == NULL) {
-        return arg0;
-    }
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803F89F4;
-    M2C_FIELD(arg0, u8 **, 0x14) = lbl_803F89F4 + 0xC;
-    if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
-        fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), FindObject(0x138C));
-        fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), FindObject(0x138D));
-        fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), FindObject(0x138A));
-        fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), FindObject(0x138B));
-        fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), FindObject(0x138E));
-        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x46C) != 0) {
-            fn_801B28A4(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x46C));
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803F89F4;
+        M2C_FIELD(arg0, u8 **, 0x14) = lbl_803F89F4 + 0xC;
+        if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
+#pragma dont_inline off
+            obj = FindObject(0x138C);
+#pragma dont_inline on
+            fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), obj);
+#pragma dont_inline off
+            obj = FindObject(0x138D);
+#pragma dont_inline on
+            fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), obj);
+#pragma dont_inline off
+            obj = FindObject(0x138A);
+#pragma dont_inline on
+            fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), obj);
+#pragma dont_inline off
+            obj = FindObject(0x138B);
+#pragma dont_inline on
+            fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), obj);
+#pragma dont_inline off
+            obj = FindObject(0x138E);
+#pragma dont_inline on
+            fn_800F48E8(M2C_FIELD(arg0, void **, 0x2C), obj);
+            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x46C) != 0) {
+                fn_801B28A4(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x46C));
+            }
+            fn_801B3A84((s32)M2C_FIELD(arg0, void **, 0x2C), 0x55F0);
+            ((ActorVt *) M2C_FIELD(arg0, void **, 0x2C))->v45(0x19);
+            if (((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, s32 *, 0xA8) : 0) != 0) {
+                fn_801A2FA0(((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, s32 *, 0xA8) : 0),
+                            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x238), s32 *, 0x5E4));
+            }
+        } else {
+            fn_800F6AAC(arg0);
+            fn_800F5154((s32)M2C_FIELD(arg0, void **, 0x2C));
+            fn_800F4ACC();
+            fn_800F47DC();
+            fn_801B3A84(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x46C), 0x4E20);
+            ((ActorVt *) M2C_FIELD(arg0, void **, 0x2C))->v45(0xA);
         }
-        fn_801B3A84((s32)M2C_FIELD(arg0, void **, 0x2C), 0x55F0);
-        ActorVt_v45(M2C_FIELD(arg0, void **, 0x2C), 0x19);
-        if (GetFieldA8() != 0) {
-            fn_801A2FA0(GetFieldA8(), M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x238), s32 *, 0x5E4));
+        fn_8000ECA8(lbl_803BC430 + 0x2C);
+        fn_80147574(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
         }
-    } else {
-        fn_800F6AAC(arg0);
-        fn_800F5154((s32)M2C_FIELD(arg0, void **, 0x2C));
-        fn_800F4ACC();
-        fn_800F47DC();
-        fn_801B3A84(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x46C), 0x4E20);
-        ActorVt_v45(M2C_FIELD(arg0, void **, 0x2C), 0xA);
-    }
-    fn_8000ECA8(lbl_803BC430 + 0x2C);
-    fn_80147574(arg0, 0);
-    if (arg1 > 0) {
-        fn_8000D810(arg0);
     }
     return arg0;
 #pragma pop
@@ -23372,7 +23380,7 @@ M2C_UNK fn_8012D548(void *arg0, s32 arg1) {
 }
 
 void fn_8012D784(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8012C6E0(s32, s32);
+    M2C_UNK fn_8012C6E0();
     fn_8012C6E0(arg0 - 0x34, arg1);
 }
 
