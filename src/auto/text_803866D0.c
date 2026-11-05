@@ -34,7 +34,7 @@ static inline s32 StrAppendBuffer(s32 *out, s32 rep, char *data, s32 length) {
     if (rep == 0) return fn_803ACD98(out, data, length, 0);
     return fn_803ACF1C(out, rep, data, length);
 }
-static inline s32 *StrNode_new(const char *str, s32 index) {
+static inline s32 *StrNode_new(const char *str, void *owner) {
     void *fn_8000D760(s32);
     s32 fn_803ACD98();
     unsigned long strlen(const char *);
@@ -42,7 +42,9 @@ static inline s32 *StrNode_new(const char *str, s32 index) {
     u32 flag;
     s32 len;
     s32 res;
+    s32 index;
     if (node != NULL) {
+        index = M2C_FIELD(owner, s32 *, 8);
         flag = str != NULL;
         if (flag) flag = *str != 0;
         if (flag) {
@@ -1135,17 +1137,15 @@ void fn_8038B270(Mesh803898D0 *arg0, f32 *arg1) {
         f32 *m = arg1 + ((s32 *)src)[3]*12;
         f32 x = src[0], y = src[1], z = src[2];
         f32 nx = normal[0], ny = normal[1], nz = normal[2];
-        f32 dx,dy,dz,ox,oy,oz;
-        f32 m0,m1,m2,m4,m5,m6,m8,m9,m10;
+        f32 oz,oy,ox,dz,dy,dx;
         src += 4;
         dx = m[3] + (m[2]*z + (m[0]*x + m[1]*y));
         dy = m[7] + (m[6]*z + (m[4]*x + m[5]*y));
         dz = m[11] + (m[10]*z + (m[8]*x + m[9]*y));
-        m0=m[0];m1=m[1];m2=m[2];m4=m[4];m5=m[5];m6=m[6];m8=m[8];m9=m[9];m10=m[10];
+        ox = nz*m[2] + (nx*m[0] + ny*m[1]);
+        oy = nz*m[6] + (nx*m[4] + ny*m[5]);
+        oz = nz*m[10] + (nx*m[8] + ny*m[9]);
         dst[0]=dx; dst[1]=dy; dst[2]=dz;
-        ox = nz*m2 + (nx*m0 + ny*m1);
-        oy = nz*m6 + (nx*m4 + ny*m5);
-        oz = nz*m10 + (nx*m8 + ny*m9);
         out[0]=ox; out[1]=oy; out[2]=oz;
         normal += 4;
         dst += 4;
@@ -3838,6 +3838,7 @@ s32 fn_80393C0C(s32 arg0, s32 arg1) {
 
 #pragma dont_inline on
 #pragma global_optimizer off
+#pragma scheduling on
 M2C_UNK fn_80393EFC(void) {
     s32 fn_80393BFC(s32, s32);
     M2C_UNK fn_803164D0(s32, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -3853,7 +3854,6 @@ M2C_UNK fn_80393EFC(void) {
     u8 *base;
     s32 value;
     s32 temp;
-    s32 n;
 
     value = 0;
     if ((u32)lbl_8056FB90 > 1) value = lbl_8056FBA4;
@@ -3871,10 +3871,9 @@ M2C_UNK fn_80393EFC(void) {
     fn_803160B0(temp, 0, 0, value, lbl_8056FBA0, 0);
     fn_80316110(temp, 0, 0, 0, 1, 0);
     base = lbl_8056DE54;
-    n = M2C_FIELD(base, s32 *, 0x94) + 1;
-    M2C_FIELD(base, s32 *, 0x94) = n;
+    M2C_FIELD(base, s32 *, 0x94) += 1;
     if (M2C_FIELD(base, s32 *, 0x98) == 5) {
-        value = fn_80393BFC(0, n);
+        value = fn_80393BFC(0, M2C_FIELD(base, s32 *, 0x94));
         fn_803164D0(value, 0xFF, 0xFF, 0xFF);
         fn_80316340(value, 0, 0);
         fn_80316030(value, 0xF, 0, 1, 0xF);
@@ -3884,6 +3883,7 @@ M2C_UNK fn_80393EFC(void) {
     }
     M2C_FIELD(base, s32 *, 0x94) += 1;
 }
+#pragma scheduling reset
 #pragma global_optimizer reset
 #pragma dont_inline off
 
