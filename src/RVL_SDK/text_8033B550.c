@@ -1,6 +1,29 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-u32 SCCheckStatus(void);
+u32 SCCheckStatus(void) {
+ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+ s32 fn_803579F0(void *,s32);
+ M2C_UNK memcpy(void *,void *,s32); M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
+ extern u8 BgJobStatus_80570808, lbl_8057081D;
+ extern M2C_UNK Control_804EF140[100]; extern u8 ConfBuf_804EF2E0[];
+ u8 status; s32 enabled; u8 *buf; u32 size;
+ enabled=OSDisableInterrupts(); status=BgJobStatus_80570808;
+ if(status==3) {
+ BgJobStatus_80570808=1; OSRestoreInterrupts(enabled);
+ if(fn_803579F0(M2C_FIELD(Control_804EF140,void **,0x16C),M2C_FIELD(Control_804EF140,s32 *,0x17C))==0) {
+ enabled=OSDisableInterrupts();
+ if(ConfBuf_804EF2E0!=M2C_FIELD(Control_804EF140,void **,0x16C)) memcpy(ConfBuf_804EF2E0,M2C_FIELD(Control_804EF140,void **,0x16C),0x4000);
+ lbl_8057081D=0; OSRestoreInterrupts(enabled);
+ } else {
+ enabled=OSDisableInterrupts(); buf=M2C_FIELD(Control_804EF140,u8 **,0x16C); size=0x4000;
+ memset(buf,0,size);
+ if(size>12) { memcpy(buf,"SCv0",4); memcpy(buf+size-4,"SCed",4); M2C_FIELD(buf,u16 *,6)=8; }
+ lbl_8057081D=0; OSRestoreInterrupts(enabled);
+ }
+ status=0; BgJobStatus_80570808=0;
+ } else OSRestoreInterrupts(enabled);
+ return status;
+}
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
 u8 lbl_804F7600[4608];
