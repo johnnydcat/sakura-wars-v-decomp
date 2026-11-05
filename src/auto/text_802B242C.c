@@ -14,6 +14,7 @@ typedef struct {
 } Obj802B2490;
 
 extern u8 lbl_80415FB8[];
+typedef struct { u32 words[15]; } FileInfo802B;
 
 s32 fn_80304210(void *, void *, u32, u32, void *, s32);
 void fn_802B2430();
