@@ -2,6 +2,21 @@
 #include "common.h"
 extern char lbl_8040C1A8[];
 #include "stdarg.h"
+#ifndef TRK_ALIGNED_BYTE_HELPERS
+#define TRK_ALIGNED_BYTE_HELPERS
+static inline u8 TRKReadByteAligned(u32 addr) {
+    u32 base = addr & ~3;
+    return *(u32 *) base >> ((3 - (addr - base)) * 8);
+}
+
+static inline void TRKWriteByteAligned(u32 addr, u8 b) {
+    u32 base = addr & ~3;
+    u32 offset = addr - base;
+    u32 mask = 0xFF << ((3 - offset) * 8);
+    u32 val = (u32) b << ((3 - offset) * 8);
+    *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
+}
+#endif
 static inline void TRKStoreByte(s32 addr, u8 b) {
     u32 base = (u32) addr & ~3;
     u32 offset = (u32) addr - base;
