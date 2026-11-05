@@ -43,8 +43,9 @@ static inline int __must_round(const decimal *d, int digits) {
     return -1;
 }
 static inline void __dorounddecup(decimal *d, int digits) {
+    u8 *i;
     u8 *b = d->sig.text;
-    u8 *i = b + digits - 1;
+    i = b + digits - 1;
     while (1) {
         if (*i < 9) { (*i)++; break; }
         if (i == b) { *i = 1; d->exp++; break; }
@@ -628,29 +629,7 @@ void fn_802171F8(void *f, f64 x, decimal *d) {
  fn_80217094(d, x);
  if (d->sig.text[0] > 9) return;
  if (digits > 36) digits = 36;
- if (digits > 0 && digits < d->sig.length) {
-  int r;
-  u8 *p = d->sig.text + digits;
-  if (*p > 5) r = 1;
-  else if (*p < 5) r = -1;
-  else {
-   u8 *e = d->sig.text + d->sig.length;
-   for (p++; p < e; p++) if (*p != 0) { r = 1; goto done; }
-   r = -1;
-   if (d->sig.text[digits - 1] & 1) r = 1;
-  }
- done:
-  d->sig.length = digits;
-  if (r >= 0) {
-   u8 *b = d->sig.text;
-   u8 *q = b + digits - 1;
-   while (1) {
-    if (*q < 9) { (*q)++; break; }
-    if (q == b) { *q = 1; d->exp++; break; }
-    *q-- = 0;
-   }
-  }
- }
+ __rounddec(d, digits);
  while (d->sig.length < digits) d->sig.text[d->sig.length++] = 0;
  d->exp -= d->sig.length - 1;
  for (i = 0; i < d->sig.length; i++) d->sig.text[i] += '0';
@@ -769,6 +748,23 @@ s32 fn_802180C0(MslFile *file) {
 
 s32 fn_80218168(MslFile *file) {
     return fn_802180C0(file);
+}
+
+s32 _fseek(MslFile *file,u32 offset,s32 whence) {
+ extern s32 lbl_80570068;
+ if(file->file_kind!=1 || file->error){lbl_80570068=40;return -1;}
+ if(file->io_state==1 && __flush_buffer(file,0)!=0){file->buffer_len=0;file->error=1;lbl_80570068=40;return -1;}
+ if(whence==1){whence=0;offset+=fn_802180C0(file);}
+ if(whence!=2 && file->io_mode!=3 && (u32)(file->io_state-2)<=1){
+ if(offset>=(u32)file->position || offset<(u32)file->buffer_pos)file->io_state=0;
+ else {file->buffer_ptr=file->buffer+(offset-file->buffer_pos);file->buffer_len=file->position-offset;file->io_state=2;}
+ }else file->io_state=0;
+ if(file->io_state==0){
+ s32 (*seek)(u32,u32*,s32,void*)=M2C_FIELD(file,s32 (**)(u32,u32*,s32,void*),0x38);
+ if(seek && seek(file->handle,&offset,whence,file->ref_con)!=0){file->buffer_len=0;file->error=1;lbl_80570068=40;return -1;}
+ file->eof=0;file->position=offset;file->buffer_len=0;
+ }
+ return 0;
 }
 
 s32 fn_80218330(u16 *arg0, u8 *arg1, s32 arg2) {
