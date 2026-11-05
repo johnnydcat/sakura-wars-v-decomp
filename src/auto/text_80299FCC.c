@@ -2370,6 +2370,7 @@ return (s32)arg0;
 #pragma cplusplus reset
 }
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
+#pragma scheduling reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
