@@ -2594,7 +2594,7 @@ case 0:case 2:case 3:case 4:case 5:case 6:case 7:case 8:case 9:case 12:case 13:c
 done:
 fn_80388BF0(fn_8000F660(16),lbl_8043B270[33]-0x258000);
 end=fn_8000F60C(16);
-base=fn_8000F660(16); end=(s32)((u8*)base+(end-0x12C000));
+base=fn_8000F660(16); length=end-0x130000; end=length+0x4000; end=base+end;
 fn_803B0DFC(end);
 fn_80398640(end-0x12C000);
 }
@@ -13372,6 +13372,41 @@ index=*M2C_FIELD(arg0,u32 **,0x3C);
 entry=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x54),void ***,0xC)[ABDA_SWAP32(index)],u32 *,4);
 fn_8036F290(obj,M2C_FIELD(arg0,void **,0x70),ABDA_SWAP32(entry));
 }
+
+#pragma cplusplus on
+extern "C" void fn_80035AAC(void *arg0) {
+    s32 fn_80362C34(void *);
+    s32 fn_80369EA0(s32,s32,s32);
+    extern s32 lbl_805709A0;
+    s32 type,index;
+    void *manager;
+    type=M2C_FIELD(M2C_FIELD(arg0,void **,0x28),s32 *,0x2C);
+    if(type==5) {
+        if(M2C_FIELD(lbl_805709A0,void **,0x24)==M2C_FIELD(arg0,void **,0x6C))
+            M2C_FIELD(lbl_805709A0,void **,0x24)=0;
+        if(M2C_FIELD(arg0,u32 *,0)&4) ((Obj *)M2C_FIELD(arg0,void **,0x6C))->destroy();
+        M2C_FIELD(arg0,void **,0x6C)=0;
+    } else if(type==7) {
+        index=M2C_FIELD(arg0,s32 *,0x58);
+        if(index>=0) {
+            manager=(void *)lbl_805709A0;
+            if(M2C_FIELD(M2C_FIELD(manager,u8 **,0x180)+index*4,void **,0xC)==M2C_FIELD(arg0,void **,0x6C)) {
+                fn_80362C34(manager);
+                fn_80369EA0(M2C_FIELD(manager,s32 *,0x180),index,0);
+            }
+        }
+        if(M2C_FIELD(arg0,u32 *,0)&4) ((Obj *)M2C_FIELD(arg0,void **,0x6C))->destroy();
+        M2C_FIELD(arg0,void **,0x6C)=0;
+    } else if(type==6) {
+        if(M2C_FIELD(lbl_805709A0,void **,0x28)==M2C_FIELD(arg0,void **,0x6C))
+            M2C_FIELD(lbl_805709A0,void **,0x28)=0;
+        if(M2C_FIELD(arg0,u32 *,0)&4) ((Obj *)M2C_FIELD(arg0,void **,0x6C))->destroy();
+        M2C_FIELD(arg0,void **,0x6C)=0;
+    }
+    M2C_FIELD(arg0,u32 *,0)&=~4;
+#pragma cplusplus off
+}
+
 #pragma global_optimizer reset
 
 #pragma opt_common_subs reset
