@@ -621,40 +621,39 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0->openId(arg2, arg3, info.b, info.c);
 }
 #pragma cplusplus reset
-s32 fn_802A2A50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_802A3350();
-    M2C_UNK fn_8021C474(s32, s32, s32);
-    M2C_UNK fn_8021C4E4(s32, s32, s32);
-    s32 strlen(s32);
-    Info802A2A50 info;
-    char buf[0x100];
-    char *path;
+#pragma cplusplus on
+extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    struct { s32 a; char *path; s32 b; s32 c; s32 d; s32 e; } info;
+    char buf[256];
     s32 b;
     s32 c;
+    char *path;
     s32 len1;
     s32 len2;
 
-    if (fn_802A3350(M2C_FIELD(arg0, s32 *, 4), arg1, &info) == 0) {
+    if (fn_802A3350(arg0->unk4, arg1, &info) == 0) {
         return 0;
     }
     path = info.path;
     if (path != NULL) {
-        c = info.unk14;
-        b = info.unk10;
-        if (*path != '/') {
-            len1 = strlen((s32) path);
-            len2 = strlen((s32) arg0 + 8);
+        c = info.e;
+        b = info.d;
+        if (isAbsolutePath(path)) {
+        } else {
+            len1 = strlen(path);
+            len2 = strlen(arg0->root);
             if ((u32) (len1 + len2) >= 0x100) {
                 return 0;
             }
-            fn_8021C474((s32) buf, (s32) arg0 + 8, len2 + 1);
-            fn_8021C4E4((s32) buf, (s32) path, len1 + 1);
+            fn_8021C474(buf, arg0->root, len2 + 1);
+            fn_8021C4E4(buf, path, len1 + 1);
             path = buf;
         }
-        return ((s32 (*)(void *, s32, s32, char *, s32, s32)) M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x1C))(arg0, arg2, arg3, path, b, c);
+        return arg0->openPath(arg2, arg3, path, b, c);
     }
-    return ((s32 (*)(void *, s32, s32, s32, s32)) M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x18))(arg0, arg2, arg3, info.unk10, info.unk14);
+    return arg0->openId(arg2, arg3, info.d, info.e);
 }
+#pragma cplusplus reset
 
 void fn_802A2B70(s32 arg0, s32 arg1) {
     s32 temp_r3;
@@ -1046,7 +1045,6 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     s32 key;
     s32 offset;
     s32 len;
-    u16 bit;
     s32 *table;
 
     if (arg1 == 0) {
@@ -1059,8 +1057,7 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     node = (void *) (arg1 + index * 0x14 + 8);
     len = strlen(arg2);
     while (!(M2C_FIELD(node, u16 *, 0) & 1)) {
-        bit = M2C_FIELD(node, u16 *, 2);
-        if ((s32) (bit >> 3) < len && ((1 << (7 - (bit & 7))) & ((s8 *) arg2)[bit >> 3])) {
+        if ((s32) (M2C_FIELD(node, u16 *, 2) >> 3) < len && ((1 << (7 - (M2C_FIELD(node, u16 *, 2) & 7))) & ((s8 *) arg2)[M2C_FIELD(node, u16 *, 2) >> 3])) {
             index = M2C_FIELD(node, s32 *, 8);
         } else {
             index = M2C_FIELD(node, s32 *, 4);
@@ -1068,7 +1065,7 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
         node = (void *) (arg1 + index * 0x14 + 8);
     }
     key = M2C_FIELD(node, s32 *, 0xC);
-    if (key + 0x10000 == 0xFFFF) {
+    if ((u32) (key + 0x10000) == 0xFFFF) {
         offset = 0;
     } else {
         table = M2C_FIELD(arg0, s32 **, 0x30);
@@ -1391,12 +1388,11 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
     void fn_802A74A0(struct TaskQueue *, s32);
     void fn_802A7530();
     void fn_802A7620();
-    s32 spC;
-    s32 sp8;
-    s32 var_r27;
-    s32 var_r28;
-    u32 var_r29;
+    s32 sp8[2];
     s32 var_r30;
+    u32 var_r29;
+    s32 var_r28;
+    s32 var_r27;
     u32 count;
     s32 temp_r4;
     void *temp_r3;
@@ -1416,17 +1412,17 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
         if (var_r30 != 0) {
             var_r28 = (s32) fn_802A6DE0((void *) var_r30);
         }
-        if (fn_802A2680(arg1, var_r29, &sp8) != 0) {
-            fn_802A74A0((void *) var_r28, sp8);
-            if (spC != 0) {
-                for (var_r27 = 0; var_r27 < sp8; var_r27++) {
-                    temp_r3 = fn_802A4B90(arg0, arg2, arg3, spC);
+        if (fn_802A2680(arg1, var_r29, sp8) != 0) {
+            fn_802A74A0((void *) var_r28, sp8[0]);
+            if (sp8[1] != 0) {
+                for (var_r27 = 0; var_r27 < sp8[0]; var_r27++) {
+                    temp_r3 = fn_802A4B90(arg0, arg2, arg3, sp8[1]);
                     if (temp_r3 == NULL) {
                         return 0;
                     }
                     fn_802A7620(var_r28, temp_r3);
                 }
-                fn_802A7530((void *) var_r28, sp8);
+                fn_802A7530((void *) var_r28, sp8[0]);
             }
         }
         var_r30 += 0x64;
