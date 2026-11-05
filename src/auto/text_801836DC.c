@@ -5198,13 +5198,12 @@ void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
         return;
     }
     type = M2C_FIELD(temp, s32 *, 0x94);
-    switch (type) {
-    case 6:
+    if (type == 6) {
         return;
+    }
+    switch (type) {
     case 0xC356:
         return;
-    default:
-        break;
     }
     id = M2C_FIELD(lbl_8056FF50, s32 *, 0x60) != 0 ? 0xD : 0xB;
     if (M2C_FIELD(temp, void **, 0x21C) == NULL) {
@@ -10044,6 +10043,7 @@ extern "C" M2C_UNK fn_8016A040(void *, void *, void *);
 extern "C" s32 fn_801CC868(s32, s32);
 extern "C" f32 fn_8039E128(f32);
 extern "C" s32 fn_801A60F4(void *arg0) {
+#pragma dont_inline on
 s32 fn_801B8264(void *,s32,void *);
 M2C_UNK fn_801C8D28(void *);
 void fn_8035F194(s32);void fn_8035F18C(s32);
@@ -10055,6 +10055,8 @@ s32 hit[5];
 u32 count,i,id;
 void *entry;
 s32 world,result;
+BOOL zero;
+
 count=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0x50),u32*,0x44);
 if(fn_8019F8C0((u8 *)arg0+0x34)==0x12){
 for(i=0;i<count;i++){
@@ -10064,10 +10066,11 @@ if(M2C_FIELD(arg0,u32*,0x454)==3 && M2C_FIELD(entry,s32*,0x80)==3 && M2C_FIELD(e
 }
 world=fn_80186608(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x80):0,M2C_FIELD(arg0,s32*,0x454));
 if(!world)return 0;
-if(Actor_IsZero(arg0)){
+zero=Actor_IsZero(arg0);
+if(zero){
 fn_801C8D28(arg0);
-points[0]=*(Vec4Copy *)((u8 *)arg0+0x268);
-points[1]=points[0];points[1].y-=lbl_80573590;
+points[0].x=M2C_FIELD(arg0,f32*,0x268);points[0].y=M2C_FIELD(arg0,f32*,0x26C);points[0].z=M2C_FIELD(arg0,f32*,0x270);points[0].w=M2C_FIELD(arg0,f32*,0x274);
+points[1].x=points[0].x;points[1].z=points[0].z;points[1].w=points[0].w;points[1].y=points[0].y-lbl_80573590;
 hit[4]=0;hit[0]=0;hit[1]=0;hit[2]=0;hit[3]=0;
 fn_8035F194(0);fn_8035F18C(1);
 result=fn_8035F1AC(world,(u8 *)fn_801C116C(arg0)+0xD0,points,hit);
@@ -10079,6 +10082,7 @@ entry=(u8 *)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0x50),void **,0x48)+i*0x9C;
 if(M2C_FIELD(entry,u32*,0x80)==M2C_FIELD(arg0,u32*,0x454) && M2C_FIELD(entry,u32*,0x84)==id)return (s32)entry;
 }
 return 0;
+#pragma dont_inline reset
 }
 
 extern "C" s32 fn_801A62EC(void *arg0, void *arg1) {
@@ -11877,7 +11881,8 @@ void *fn_801AD110(void *arg0) {
     extern void *lbl_8056FFE8;
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
-    extern f32 lbl_80573600, lbl_80573604;
+    extern f32 lbl_80573600;
+    extern const f32 lbl_80573604;
     void *list;
     void *table;
     void *entry;
@@ -11906,13 +11911,10 @@ void *fn_801AD110(void *arg0) {
         } else {
             entry = ((void **) M2C_FIELD(list, void **, 0x38))[i];
         }
-        switch (M2C_FIELD(entry, s32 *, 0x1C)) {
-        case 0x186A0:
+        if (M2C_FIELD(entry, s32 *, 0x1C) == 0x186A0) {
             M2C_FIELD(arg0, s32 *, 0xF0) = i;
-            break;
-        case 0x186A1:
+        } else if (M2C_FIELD(entry, s32 *, 0x1C) == 0x186A1) {
             M2C_FIELD(arg0, s32 *, 0xF4) = i;
-            break;
         }
     }
     M2C_FIELD(arg0, f32 *, 0x100) = M2C_FIELD(arg0, f32 *, 0x5C);
@@ -11933,7 +11935,7 @@ void *fn_801AD110(void *arg0) {
     n = M2C_FIELD(table, u32 *, 0xB7C);
     entry = NULL;
     for (j = 0; j < n; j++) {
-        if (M2C_FIELD((u8 *) base + j * 0x10, s32 *, 0) == id) {
+        if (M2C_FIELD(base, s32 *, j * 0x10) == id) {
             entry = (u8 *) base + j * 0x10;
             break;
         }
@@ -14990,6 +14992,7 @@ extern "C" void fn_801BCDCC(void *arg0) {
  void *transform2;
  void *transform3;
  void *transform4;
+ void *transform5;
  s32 mode;
  f32 scale;
  f32 factor;
@@ -15024,8 +15027,8 @@ extern "C" void fn_801BCDCC(void *arg0) {
  fn_8039E544(M2C_FIELD(arg0,s32*,0x8C)+0xB1C,(u8*)arg0+0xBC);
  transform4=(u8*)M2C_FIELD(arg0,void**,0x8C)+0xB1C;
  fn_8039EA48((s32)transform4,(s32)transform4,M2C_FIELD(arg0,s32*,0xEC),M2C_FIELD(arg0,s32*,0xF0),M2C_FIELD(arg0,s32*,0xF4));
- p=(u8*)M2C_FIELD(arg0,void**,0x8C)+0xB1C;
- fn_8039E414(p,p);
+ transform5=(u8*)M2C_FIELD(arg0,void**,0x8C)+0xB1C;
+ fn_8039E414(transform5,transform5);
  }
  }
  mode=M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),s32*,0x4E4);
