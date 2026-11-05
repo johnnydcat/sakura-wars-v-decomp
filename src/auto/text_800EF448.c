@@ -7880,7 +7880,6 @@ void fn_801008E8(void *arg0, s32 arg1) {
 }
 
 #pragma opt_lifetimes off
-#pragma global_optimizer off
 M2C_UNK fn_80100944(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8018C9F0();
     f32 fn_800B4758(s32);
@@ -10476,12 +10475,12 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(p, s32 *, 0xF4) = 0;
         M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
+        p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
         q.x = lbl_80572684;
         q.y = lbl_80572688;
         q.z = lbl_80572680;
         q.w = lbl_8057267C;
         fn_803A11D0(&q.x, &q.x, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C) + 0xBC);
-        p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
         M2C_FIELD(p, f32 *, 0xBC) = q.x;
         M2C_FIELD(p, f32 *, 0xC0) = q.y;
         M2C_FIELD(p, f32 *, 0xC4) = q.z;
@@ -24114,9 +24113,9 @@ void *fn_8012EAAC(void *arg0, void *arg1, s32 arg2) {
     extern u8 lbl_803FEF5C[];
     extern const u8 lbl_803BF1D8[];
     extern const f32 lbl_80572BCC, lbl_80572BDC, lbl_80572BE0, lbl_80572BE4, lbl_80572BE8;
-    s32 temp;
-    s32 type;
     s32 i;
+    s32 type;
+    s32 temp;
     f32 f31;
     void *p;
     void *mgr;
