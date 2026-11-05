@@ -2527,9 +2527,9 @@ void fn_802247D8(void) {
 
 }
 
-void fn_802247DC(void) {
-    M2C_UNK fn_80224590();
-    fn_80224590();
+f64 fn_802247DC(f64 x) {
+    f64 fn_80224590(f64);
+    return fn_80224590(x);
 }
 
 s32 fn_802247E0(s8 *arg0, s8 *arg1) {
