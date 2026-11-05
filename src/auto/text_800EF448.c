@@ -15126,6 +15126,46 @@ void fn_8011F7CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+M2C_UNK fn_8011F83C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_801A3E10(void *);
+    s32 fn_8000D760(s32);
+    s32 fn_8036A918(s32,s32,s32);
+    s32 fn_803696A4(s32);
+    M2C_UNK fn_80369938(s32,void *,void *);
+    UnkVec4_1045 a, b;
+    void *table;
+    void *data;
+    s32 value;
+    s32 obj;
+    fn_801A3E10(arg0);
+    M2C_FIELD(arg0,void **,0x10) = lbl_803FD9C8;
+    M2C_FIELD(arg0,void **,0x34) = lbl_803FD9C8+0x38;
+    M2C_FIELD(arg0,s32 *,0x4CC) = 0;
+    M2C_FIELD(arg0,s32 *,0x4D0) = 0;
+    M2C_FIELD(arg0,s32 *,0x4D4) = 0;
+    M2C_FIELD(arg0,s32 *,0x4D8) = 0;
+    table = M2C_FIELD(arg0,void **,0x220);
+    data = M2C_FIELD(table,void **,0x18);
+    if (data == NULL || M2C_FIELD(table,u32 *,0x14) <= 2) value = 0;
+    else value = M2C_FIELD(data,s32 *,8);
+    M2C_FIELD(arg0,s32 *,0x4CC) = value;
+    table = M2C_FIELD(arg0,void **,0x220);
+    data = M2C_FIELD(table,void **,0x48);
+    if (data == NULL || M2C_FIELD(table,u32 *,0x44) <= 1) value = 0;
+    else value = M2C_FIELD(data,s32 *,4);
+    M2C_FIELD(arg0,s32 *,0x4D0) = value;
+    obj = fn_8000D760(0x150);
+    if (obj != 0) obj = fn_8036A918(obj,M2C_FIELD(arg0,s32 *,0x4CC),M2C_FIELD(arg0,s32 *,0x4D0));
+    M2C_FIELD(arg0,s32 *,0x4D4) = obj;
+    obj = fn_8000D760(0x98);
+    if (obj != 0) obj = fn_803696A4(obj);
+    M2C_FIELD(arg0,s32 *,0x4D8) = obj;
+    a = lbl_803BD4B0;
+    b = lbl_803BD4C0;
+    fn_80369938(obj,&b,&a);
+    return (M2C_UNK)arg0;
+}
+
 #pragma cplusplus on
 extern "C" void fn_8011F980(void *arg0) {
     ActorVt *obj;
