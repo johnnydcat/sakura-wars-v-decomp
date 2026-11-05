@@ -9,6 +9,7 @@ typedef struct ObjBits {
     u32 flag13 : 1;
     u32 pad2 : 13;
 } ObjBits;
+#pragma global_optimizer off
 static inline void SetObjectFlags(void *obj, u32 mask) {
 M2C_FIELD(obj,u32*,4) |= mask;
 }
@@ -73,6 +74,7 @@ void *fn_80076DB4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     return arg0;
 }
 
+#pragma opt_common_subs off
 #pragma global_optimizer on
 #pragma switch_tables off
 void fn_80076E60(void *arg0) {
@@ -130,6 +132,7 @@ flags=M2C_FIELD(arg0,s32*,4);
 if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,u32*,4)|=0x2000;
 }
 #pragma switch_tables reset
+#pragma opt_common_subs reset
 
 s32 fn_80077060(void *arg0) {
     extern s32 lbl_8056FDF0;
