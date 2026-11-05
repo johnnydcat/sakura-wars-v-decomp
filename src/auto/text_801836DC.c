@@ -7483,11 +7483,13 @@ void fn_801A54E8(void) {
 extern "C" M2C_UNK fn_801BC0DC(void *);
 extern "C" M2C_UNK fn_8036AF3C(s32, f32);
 extern "C" M2C_UNK fn_8036AF68(s32, f32);
+#pragma cplusplus on
 extern "C" void fn_801A54EC(void *arg0) {
     s32 bits;
     s32 ready;
     s32 blocked;
     void *p;
+    f32 current;
     if (((ActorVt*)arg0)->v25()!=0) {
         p=M2C_FIELD(arg0,void**,0x1BC);
         if (M2C_FIELD(p,u8*,8)==0) ready=0;
@@ -7498,7 +7500,7 @@ extern "C" void fn_801A54EC(void *arg0) {
             if ((bits&0x20000000) && !(bits&0x40000000)) blocked=1;
             p=M2C_FIELD(arg0,void**,0x1A8);
             if (M2C_FIELD(p,s32*,0x48)!=0) {
-                if (!(bits&0x04000000) && blocked==0 && M2C_FIELD(arg0,f32*,0x1C8)!=M2C_FIELD(p,f32*,0x4C)) {
+                if (!(bits&0x04000000) && blocked==0 && (current=M2C_FIELD(p,f32*,0x4C), M2C_FIELD(arg0,f32*,0x1C8)!=current)) {
                     fn_8036AF3C((s32)p,M2C_FIELD(arg0,f32*,0x1C8));
                     M2C_FIELD(arg0,s32*,0xB0)|=0x80;
                 }
@@ -7508,7 +7510,7 @@ extern "C" void fn_801A54EC(void *arg0) {
                 }
             }
             p=M2C_FIELD(arg0,void**,0x1A8);
-            if (M2C_FIELD(p,s32*,0x58)!=0 && !(M2C_FIELD(arg0,s32*,0xB0)&0x04000000) && blocked==0 && M2C_FIELD(arg0,f32*,0x1D0)!=M2C_FIELD(p,f32*,0x5C)) {
+            if (M2C_FIELD(p,s32*,0x58)!=0 && !(M2C_FIELD(arg0,s32*,0xB0)&0x04000000) && blocked==0 && (current=M2C_FIELD(p,f32*,0x5C), M2C_FIELD(arg0,f32*,0x1D0)!=current)) {
                 fn_8036AF68((s32)p,M2C_FIELD(arg0,f32*,0x1D0));
                 M2C_FIELD(arg0,s32*,0xB0)|=0x80;
             }
