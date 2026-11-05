@@ -1072,6 +1072,23 @@ f32 fn_802B5220(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x50);
 }
 
+void fn_802B5230(void *arg0, f32 *out, s32 text, s32 count) {
+M2C_UNK fn_802B4C60();
+extern const f32 lbl_80575244;
+f32 box[4]; s32 pos=text; s32 end=text+count; f32 x;
+out[0]=lbl_80575244;out[2]=lbl_80575244;out[1]=lbl_80575244;out[3]=lbl_80575244;
+M2C_FIELD(arg0,f32*,0x2C)=lbl_80575244;M2C_FIELD(arg0,f32*,0x30)=lbl_80575244;
+do {
+box[0]=lbl_80575244;box[1]=lbl_80575244;box[2]=lbl_80575244;box[3]=lbl_80575244;
+fn_802B4C60(arg0,box,&pos,count);
+x=box[0]; count=end-pos;
+out[0]=out[0]>x?x:out[0];
+out[1]=out[1]>box[1]?box[1]:out[1];
+out[2]=out[2]<box[2]?box[2]:out[2];
+out[3]=out[3]<box[3]?box[3]:out[3];
+}while(count>0);
+}
+
 #pragma fp_contract off
 f32 fn_802B5B50(Obj802B42E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
 void fn_802B5230();
