@@ -807,6 +807,41 @@ void fn_80307220(void) {
     }
 }
 
+s32 fn_803086D0(s32 arg0) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 fn_80309370(void);
+    extern u8 lbl_804E5E50[];
+    extern s32 lbl_80570530;
+    s32 level;
+    s32 result;
+    s32 block;
+
+    level = OSDisableInterrupts();
+    if (M2C_FIELD((void *) arg0, s32 *, 0xC) == 3) {
+        result = 1;
+    } else if (M2C_FIELD((void *) arg0, s32 *, 0xC) == 5) {
+        result = 4;
+    } else if ((u8 *) lbl_80570530 == lbl_804E5E50) {
+        block = fn_80309370();
+        if (block != 0) {
+            if ((void *) arg0 == (void *) block) {
+                result = 1;
+            } else {
+                result = M2C_FIELD((void *) arg0, s32 *, 0xC);
+            }
+        } else if ((void *) arg0 == lbl_804E5E50) {
+            result = 0;
+        } else {
+            result = M2C_FIELD((void *) arg0, s32 *, 0xC);
+        }
+    } else {
+        result = M2C_FIELD((void *) arg0, s32 *, 0xC);
+    }
+    OSRestoreInterrupts(level);
+    return result;
+}
+
 s32 fn_803087A0(void) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -2840,6 +2875,37 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     reg = __rlwimi(reg, arg7, 20, 11, 11);
     reg = __rlwimi(reg, id, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
+void fn_80315DE0(s32 stage, s32 coord, s32 map) {
+    extern void *__GXData;
+    void *gx;
+
+    if (map == 0xFF) {
+        map = 0;
+    }
+    if (coord == 0xFF) {
+        coord = 0;
+    }
+    switch (stage) {
+    case 0:
+        M2C_FIELD(__GXData, u32 *, 0x170) = __rlwimi(__rlwimi(M2C_FIELD(__GXData, u32 *, 0x170), map, 0, 29, 31), coord, 3, 26, 28);
+        break;
+    case 1:
+        M2C_FIELD(__GXData, u32 *, 0x170) = __rlwimi(__rlwimi(M2C_FIELD(__GXData, u32 *, 0x170), map, 6, 23, 25), coord, 9, 20, 22);
+        break;
+    case 2:
+        M2C_FIELD(__GXData, u32 *, 0x170) = __rlwimi(__rlwimi(M2C_FIELD(__GXData, u32 *, 0x170), map, 12, 17, 19), coord, 15, 14, 16);
+        break;
+    case 3:
+        M2C_FIELD(__GXData, u32 *, 0x170) = __rlwimi(__rlwimi(M2C_FIELD(__GXData, u32 *, 0x170), map, 18, 11, 13), coord, 21, 8, 10);
+        break;
+    }
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    gx = __GXData;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x170);
+    M2C_FIELD(gx, u32 *, 0x5FC) |= 3;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
