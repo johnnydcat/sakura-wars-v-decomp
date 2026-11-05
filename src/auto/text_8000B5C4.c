@@ -16472,7 +16472,7 @@ void fn_8003CF78(void *arg0,s32 arg1,f32 dt) {
  void fn_803A1100(s32,s32);
  extern s32 lbl_805709A0;
  extern const f32 lbl_80571230;
- extern f32 lbl_80571234;
+ extern const f32 lbl_80571234;
  f32 limit0,limit1;
  f32 vec[4]; u32 u0; f32 v0; u32 u1; f32 v1; u32 u2; f32 v2;
  f32 total,t; f32 one,zero;
@@ -16726,7 +16726,7 @@ void fn_8003F64C(void *arg0) {
 
 void fn_8003F9D0(void *arg0, void *arg1, f32 farg0) {
     extern const f32 lbl_80571230;
-    extern f32 lbl_80571234;
+    extern const f32 lbl_80571234;
     void *p;
     f32 y;
     f32 x;
@@ -30002,19 +30002,20 @@ extern "C" void fn_80068678(void *, s32);
 extern "C" s32 fn_80369D44(void *);
 extern "C" M2C_UNK fn_80067C34(void *arg0, void *arg1) {
 extern s32 lbl_805709A0;
-s32 sp[12];
+s32 sp30[2], sp28[2], sp20[2], sp18[2], sp10[2], sp8[2];
 VSelect65AAC *obj;
+VSelect65AAC *obj2;
 s32 type;
 fn_80067BC4(arg0);
 if (!arg1) {
  obj=M2C_FIELD(arg0,VSelect65AAC **,0xF8);
- sp[10]=-1; sp[4]=-1; sp[5]=1; sp[11]=1;
- sp[6]=obj->v15(&sp[4]); sp[7]=1; obj->v14(&sp[6]);
+ sp30[0]=-1; sp18[0]=-1; sp18[1]=1; sp30[1]=1;
+ sp20[0]=obj->v15(&sp18[0]); sp20[1]=1; obj->v14(&sp20[0]);
 } else {
  type=fn_80369D44((void*)arg1);
- obj=M2C_FIELD(arg0,VSelect65AAC **,0xF8);
- sp[8]=type; sp[0]=type; sp[1]=1; sp[9]=1;
- sp[2]=obj->v15(&sp[0]); sp[3]=1; obj->v14(&sp[2]);
+ obj2=M2C_FIELD(arg0,VSelect65AAC **,0xF8);
+ sp28[0]=type; sp8[0]=type; sp8[1]=1; sp28[1]=1;
+ sp10[0]=obj2->v15(&sp8[0]); sp10[1]=1; obj2->v14(&sp10[0]);
  switch(type) {
 case 0:
  fn_8006814C(arg0,M2C_FIELD(M2C_FIELD(lbl_805709A0,void **,0x120),f32 *,0x3C));
