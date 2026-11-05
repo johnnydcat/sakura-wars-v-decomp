@@ -11,6 +11,8 @@ typedef struct {
     void *unk2B0;
 } Obj;
 
+typedef struct A2A0Node { s32 unk0; s32 unk4; void *unk8; s32 unkC; } A2A0Node;
+
 
 typedef struct {
     union {
@@ -2201,11 +2203,11 @@ void fn_800A0934(void *arg0) {
 }
 
 void fn_800A09F0(void *arg0) {
+#pragma global_optimizer off
 extern const f32 lbl_80571B90;
 Variant v,v2; void *obj; s32 count; f32 value; s32 iv;
 if(M2C_FIELD(arg0,s32*,0x24)==1) {
-if(M2C_FIELD(arg0,s32*,0x24)==0) value=(f32)M2C_FIELD(arg0,s32*,0x14);
-else if(M2C_FIELD(arg0,s32*,0x24)==1) value=M2C_FIELD(arg0,f32*,0x14); else value=lbl_80571B90;
+if(M2C_FIELD(arg0,s32*,0x24)==0) value=(f32)M2C_FIELD(arg0,s32*,0x14); else if(M2C_FIELD(arg0,s32*,0x24)==1) value=M2C_FIELD(arg0,f32*,0x14); else value=lbl_80571B90;
 v.obj=NULL;
 if(value<lbl_80571B90) value=-value;
 v.value.f=value; v.type=1;
@@ -2213,13 +2215,13 @@ M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&v);
 if(&v.obj != NULL) { obj=v.obj; if(obj != NULL) { count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count; if(count==0) fn_8037D0E8(obj,0); } }
 } else {
-if(M2C_FIELD(arg0,s32*,0x24)==0) iv=M2C_FIELD(arg0,s32*,0x14);
-else if(M2C_FIELD(arg0,s32*,0x24)==1) iv=(s32)M2C_FIELD(arg0,f32*,0x14); else iv=0;
+if(M2C_FIELD(arg0,s32*,0x24)==0) iv=M2C_FIELD(arg0,s32*,0x14); else if(M2C_FIELD(arg0,s32*,0x24)==1) iv=(s32)M2C_FIELD(arg0,f32*,0x14); else iv=0;
 v2.obj=NULL; v2.value.i=iv<0?-iv:iv; v2.type=0;
 M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&v2);
 if(&v2.obj != NULL) { obj=v2.obj; if(obj != NULL) { count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count; if(count==0) fn_8037D0E8(obj,0); } }
 }
+#pragma global_optimizer reset
 }
 
 #pragma global_optimizer off
