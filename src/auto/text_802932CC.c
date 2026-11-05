@@ -22,6 +22,7 @@ typedef struct Fade80294480 {
  Fade80294480() : start(lbl_80574FB0), end(lbl_80574FB0), max(0), cur(0) {}
 } Fade80294480;
 struct FadePair93760 { Fade80294480 values[2]; FadePair93760() {} };
+static inline void InitFade93760(Fade80294480 *p) { p->start=lbl_80574FB0; p->end=lbl_80574FB0; p->max=0; p->cur=0; }
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void *operator new[](unsigned long, void *p) { return p; }
 #pragma cplusplus reset
@@ -186,10 +187,14 @@ f32 fn_80293720(void) {
 extern "C" void fn_80293970(void *);
 extern "C" void *fn_80293990(void *,s32);
 extern "C" void fn_80215630(void *,void (*)(void *),void *(*)(void *,s32),s32,s32);
+#pragma global_optimizer on
 extern "C" M2C_UNK fn_80293760(void *arg0) {
-
+void fn_80293970(void *);
+void *fn_80293990(void *,s32);
+void fn_80215630(void *,void (*)(void *),void *(*)(void *,s32),s32,s32);
 extern const f32 lbl_80574FB0,lbl_80574FB4;
 Fade80294480 *p,*end;
+u32 count;
 u8 *self=(u8*)arg0;
 M2C_FIELD(self,s32*,0)=0;
 M2C_FIELD(self,s32*,4)=0;
@@ -216,12 +221,20 @@ M2C_FIELD(self,f32*,84)=lbl_80574FB0;
 M2C_FIELD(self,f32*,88)=lbl_80574FB0;
 M2C_FIELD(self,s32*,92)=0;
 M2C_FIELD(self,s32*,96)=0;
-new(self+0x64) FadePair93760;
+p=(Fade80294480*)(self+0x64); end=(Fade80294480*)(self+0x84);
+if(p<end) {
+count=((u32)end+15-(u32)p)>>4;
+do {p->start=lbl_80574FB0; p->end=lbl_80574FB0; p->max=0; p->cur=0; p++;} while(--count);
+}
 M2C_FIELD(self,f32*,0x84)=lbl_80574FB0;
 M2C_FIELD(self,f32*,0x88)=lbl_80574FB0;
 M2C_FIELD(self,s32*,0x8C)=0;
 M2C_FIELD(self,s32*,0x90)=0;
-new(self+0x94) FadePair93760;
+p=(Fade80294480*)(self+0x94); end=(Fade80294480*)(self+0xB4);
+if(p<end) {
+count=((u32)end+15-(u32)p)>>4;
+do {p->start=lbl_80574FB0; p->end=lbl_80574FB0; p->max=0; p->cur=0; p++;} while(--count);
+}
 fn_80215630(self+0xB4,fn_80293970,fn_80293990,12,3);
 M2C_FIELD(self,s32*,52)=0;
 M2C_FIELD(self,s32*,56)=0;
@@ -270,8 +283,8 @@ M2C_FIELD(self,s32*,236)=0;
 M2C_FIELD(self,s32*,252)=0;
 return (s32)arg0;
 }
-#pragma cplusplus off
 #pragma global_optimizer reset
+#pragma cplusplus off
 void fn_80293970(void *arg0) {
     s32 *p = (s32 *) arg0;
 
