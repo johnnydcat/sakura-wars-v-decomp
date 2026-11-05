@@ -52,6 +52,7 @@ extern u8 lbl_804147E8[];
 typedef struct { u8 unk0, unk1, unk2; u8 pad3[5]; void *unk8; u8 padC[0x1C]; s32 unk28; u8 pad2C[0x1E]; s8 unk4A; u8 unk4B, unk4C; } State8022F2E8;
 typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
 typedef struct { u8 data[0x894]; } Unk802720B4Copy;
+typedef struct { s32 unk0; s32 unk4; } Unk8027E224Sub;
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_804761A0;
@@ -9975,11 +9976,10 @@ s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
  u8 *p;
  s32 ret;
  s32 i;
- u8 *q;
  ret = 0;
  for (i = 0; i < arg2 - 4; i++) {
-  q = arg1 + i;
-  p = q + 4;
+  p = &(arg1 + i)[4];
+  p = (arg1 + i) + 4;
   if (fn_8021C64C(p, lbl_803D1488, 7) == 0) {
    if (fn_8021E40C(p + 0x10) == 0) M2C_FIELD(arg0, s32 *, 0xD38) = 0;
    else M2C_FIELD(arg0, s32 *, 0xD38) = 3;
@@ -12435,6 +12435,7 @@ s32 fn_802754C0(void *arg0) {
     s32 t;
     s32 ret;
 
+    ret = 0;
     p = M2C_FIELD(arg0, s32 **, 0x2068);
     h = M2C_FIELD(p, s32 *, 0);
     if (fn_802709D8((s32) arg0, M2C_FIELD(arg0, s32 *, 0x2070)) == 1) {
@@ -12452,9 +12453,7 @@ s32 fn_802754C0(void *arg0) {
     }
     flag = fn_80280CF4((s32) arg0, 1) == 0;
     t = fn_802707E8((s32) arg0, flag);
-    if (fn_80270808(arg0, flag) < t) {
-        ret = 0;
-    } else {
+    if (fn_80270808(arg0, flag) >= t) {
         ret = 1;
     }
     return ret;
@@ -13575,7 +13574,7 @@ s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
 s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 u8 *p;
 CriQueueEntry *entries;
-s32 index,next,count,result,wrapped;
+s32 result,count,wrapped,next,index;
 *arg3=0;
 if(arg2->time<0) return 0;
 p=(u8 *)arg0+arg1*0x74;
@@ -13585,8 +13584,8 @@ if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
 *arg3=1; result=-1;
 } else {
 index=M2C_FIELD(p,s32 *,0x13FC);
-entries[index]=*arg2;
 next=index+1;
+entries[index]=*arg2;
 wrapped=next-M2C_FIELD(p,s32 *,0x13F4);
 if(next<M2C_FIELD(p,s32 *,0x13F4)) wrapped=next;
 count=M2C_FIELD(p,s32 *,0x13F8)+1;
@@ -13759,8 +13758,8 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
 M2C_UNK fn_8027E224(void *arg0) {
     s32 fn_80270BDC(s32);
     void fn_8027E31C(void *);
-    u8 *temp_r30;
     u8 *temp_r29;
+    u8 *temp_r30;
     u8 *temp_r4;
     s32 temp_r0;
     s32 temp_r3;
@@ -13768,8 +13767,8 @@ M2C_UNK fn_8027E224(void *arg0) {
     s32 var_r5;
     s32 var_r6;
 
-    temp_r30 = M2C_FIELD(arg0, u8 **, 0x2670);
     temp_r29 = (u8 *) arg0 + 0x2674;
+    temp_r30 = M2C_FIELD(arg0, u8 **, 0x2670);
     if (fn_80270BDC((s32) arg0) == 0) {
         var_r5 = 0;
         if (M2C_FIELD(temp_r30, s32 *, 0xDAC) <= 0) {
