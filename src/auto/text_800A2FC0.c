@@ -7328,7 +7328,7 @@ void fn_800B94D8(void *arg0, void *arg1) {
 }
 
 void fn_800B9538(void *arg0) {
-    M2C_UNK fn_800BB8A8(void *);
+    void fn_800BB8A8(void *);
     M2C_UNK fn_800BBCE0(void *);
     M2C_UNK fn_80363EF4();
     void *var_r31;
@@ -9176,7 +9176,7 @@ M2C_UNK fn_80362420(QuadVertex *,s32,s32,s32);
 extern void *lbl_805709A0;
 QuadVertex v[4];
 s32 value;
-u16 saved;
+u32 saved;
 void *mgr;
 fn_8000FC28();
 fn_8000FB90(M2C_FIELD(arg0,s32 *,0x6c));
