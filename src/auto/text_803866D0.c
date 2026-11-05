@@ -7586,11 +7586,15 @@ void fn_803A0C68(void *arg0, const void *arg1) {
 s32 fn_803A0C8C(s32 arg0,s32 arg1,f32 farg0) {
 
 f32 a,b,c,d,e,f,g,h;
-s32 r,gc,bc;
+s32 r,gc,bc,ac;
+u32 low,high;
 a=fn_8039AE80((u8)arg0);b=fn_8039AE80((u8)(arg0>>8));c=fn_8039AE80((u8)(arg0>>16));d=fn_8039AE80((u32)arg0>>24);
 e=fn_8039AE80((u8)arg1);f=fn_8039AE80((u8)(arg1>>8));g=fn_8039AE80((u8)(arg1>>16));h=fn_8039AE80((u32)arg1>>24);
 r=((s32 (*)(f32))fn_8039AE54)(farg0*(e-a)+a);gc=((s32 (*)(f32))fn_8039AE54)(farg0*(f-b)+b);bc=((s32 (*)(f32))fn_8039AE54)(farg0*(g-c)+c);
-return (((gc<<8)&0xFF00&~0xFF)|(r&0xFF))|(((bc<<16)&0xFF0000&~0xFF000000)|(((s32 (*)(f32))fn_8039AE54)(farg0*(h-d)+d)<<24));
+ac=((s32 (*)(f32))fn_8039AE54)(farg0*(h-d)+d);
+low=(r&255)|((gc&255)<<8);
+high=((u32)ac<<24)|((bc&255)<<16);
+return low|high;
 }
 
 s32 fn_803A0DFC(const f32 *arg0) {
@@ -9877,10 +9881,10 @@ M2C_UNK fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 8) = *(f32 *) &t[2];
         fn_803A5810(arg0 + 0x10);
         fn_803A5454(arg0, &t[4], fn_803A5324(t[4]), fn_803A5770);
+        c.a = *(f32 *) &t[11];
         c.r = *(f32 *) &t[8];
         c.g = *(f32 *) &t[9];
         c.b = *(f32 *) &t[10];
-        c.a = *(f32 *) &t[11];
         M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
