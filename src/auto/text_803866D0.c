@@ -1,5 +1,8 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct PaletteDesc98D20 { u32 type,bits,count,size; } PaletteDesc98D20;
+extern const PaletteDesc98D20 lbl_803DB600[];
+extern const f32 lbl_80575A20,lbl_80575A24;
 static inline void ReleaseRefAEFF4(void **slot) {
  M2C_UNK fn_8037D0E8(s32,M2C_UNK);
  if(slot) { void *ref=*slot; if(ref && --M2C_FIELD(ref,s32 *,8)==0) fn_8037D0E8((s32)ref,0); }
@@ -2965,6 +2968,50 @@ M2C_UNK fn_80391A10(void *arg0, s32 *arg1, s32 arg2, f32 farg0) {
     }
 }
 
+void fn_80391A9C(u8 *arg0,void *arg1,s32 *arg2,s32 arg3,f32 time) {
+s32 fn_802158B4();
+f64 fn_80224580(f64,f64);
+void fn_803922EC(void *,void *,u32,s32);
+void fn_80391CBC(f32 *,f32 *,f32 *,void *,void *,f32);
+void fn_80391F84(f32 *,f32 *,f32 *,f32 *,void *,void *,f32);
+void fn_80392070(f32 *,f32 *,void *,void *,f32);
+s32 fn_803920C0(void *,void *,f32);
+void fn_80392130(u8 *,u8 *,u8 *,u8 *,void *,void *,f32);
+extern const f32 lbl_80575984;
+u8 r,g,b,a;
+f32 t,period,limit,x,y,z;
+u32 cycle,flags;
+u8 *out;
+period=M2C_FIELD(arg0,f32*,0x50);
+if(period<=lbl_80575984) return;
+t=time-M2C_FIELD(arg0,f32*,0x4C);
+if(t<lbl_80575984) return;
+cycle=fn_802158B4(t/period);
+limit=M2C_FIELD(arg1,f32*,0x14);
+if(limit>lbl_80575984 && t>=limit && (f32)cycle*M2C_FIELD(arg0,f32*,0x50)>=limit) return;
+t=fn_80224580(t,M2C_FIELD(arg0,f32*,0x50));
+if(t<lbl_80575984) t+=M2C_FIELD(arg0,f32*,0x50);
+out=(u8*)M2C_FIELD(arg1,void**,8)+M2C_FIELD(arg1,s32*,0xC)*0x30;
+flags=M2C_FIELD(arg0,u32*,0x40);
+if((flags&0x7FFFFFFF)!=cycle || !(flags&0x80000000)) {
+fn_803922EC(arg0,arg1,cycle,arg3);
+M2C_FIELD(arg0,u32*,0x40)=cycle|0x80000000;
+} else {
+x=M2C_FIELD(arg0,f32*,0)+M2C_FIELD(arg2,f32*,0);
+y=M2C_FIELD(arg0,f32*,4)+M2C_FIELD(arg2,f32*,4);
+z=M2C_FIELD(arg2,f32*,8)+M2C_FIELD(arg0,f32*,8);
+M2C_FIELD(arg0,f32*,0)=x;M2C_FIELD(arg0,f32*,4)=y;M2C_FIELD(arg0,f32*,8)=z;
+}
+fn_80391CBC((f32*)out,(f32*)(out+4),(f32*)(out+8),arg0,arg1,t);
+fn_80391F84((f32*)(out+0x14),(f32*)(out+0x18),(f32*)(out+0x1C),(f32*)(out+0x20),arg0,arg1,t);
+fn_80392070((f32*)(out+0xC),(f32*)(out+0x10),arg0,arg1,t);
+M2C_FIELD(out,s32*,0x28)=fn_803920C0(arg0,arg1,t);
+fn_80392130(&r,&g,&b,&a,arg0,arg1,t);
+M2C_FIELD(out,u32*,0x24)=(r|(g<<8))|((a<<24)|(b<<16));
+M2C_FIELD(out,s32*,0x2C)=0;
+M2C_FIELD(arg1,s32*,0xC)++;
+}
+
 void fn_80391F84(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, void *arg4, void *arg5, f32 farg0) {
     extern const f32 lbl_80575984;
     f32 temp_f2;
@@ -5412,16 +5459,16 @@ void fn_80398960(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32
     extern const u16 lbl_803DB6F0[];
     s32 rowStride4 = width * 4;
     s32 rowStride128 = width << 7;
-    s32 rowBase;
     s32 colBase;
+    s32 rowBase;
     u32 y, x, k;
+    s32 flip;
+    s32 blkBase;
+    s32 base29;
+    s32 base28;
+    u32 j, i, m;
     u32 n;
     const u16 *tab;
-    u32 m, i, j;
-    s32 base28;
-    s32 base29;
-    s32 blkBase;
-    s32 flip;
 
     rowBase = 0;
     for (y = 0; y < height; y += 0x80) {
