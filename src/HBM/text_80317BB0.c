@@ -257,33 +257,6 @@ typedef struct FKey {
     f32 key;
     u16 value;
 } FKey;
-#pragma cplusplus on
-static inline void RemoveNode80318(VNodeList *arg0, void *key) {
-void *fn_803312E0(void *,void *);
-void fn_80331270(void *,void *);
-M2C_UNK fn_803427E0(s32,s32);
-M2C_UNK fn_8000D810(void *);
-extern s32 lbl_804E71A8[];
-void *p;
-p=fn_803312E0(&arg0->list18,NULL);
-while(p!=NULL) {
-if(M2C_FIELD(p,void**,0)==key)break;
-p=fn_803312E0(&arg0->list18,p);
-}
-arg0->v07(M2C_FIELD(p,void**,4));
-fn_80331270(&arg0->list18,p);
-lbl_804E71A8[0]--;
-if(M2C_FIELD(arg0,s32*,0x14)!=0) {
-fn_803427E0(M2C_FIELD(arg0,s32*,0x14),M2C_FIELD(p,s32*,4));
-fn_803427E0(M2C_FIELD(arg0,s32*,0x14),(s32)p);
-} else {
-VNode *child=M2C_FIELD(p,VNode**,4);
-if(child)child->v05(1);
-fn_8000D810(p);
-}
-
-}
-#pragma cplusplus reset
 
 s32 fn_802B8B90(void *arg0, u32 arg1);
 s32 fn_802B8EF0(void);
