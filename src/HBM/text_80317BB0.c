@@ -2835,6 +2835,9 @@ extern "C" void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
 extern "C" M2C_UNK fn_8034B0C0(void *);
 extern "C" void fn_8034B4F0(void *, s32);
 extern "C" void OSSetAlarm(void *, s64, void (*)(void *, void *));
+#pragma push
+#pragma sdata_threshold 0
+#pragma global_optimizer off
 extern "C" void fn_80323E10(void *arg0) {
     void (*cb)(s32, s32);
     f32 f;
