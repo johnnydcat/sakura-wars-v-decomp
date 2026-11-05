@@ -2171,6 +2171,42 @@ if(gTRKExceptionStatus_8040C3D0[13]) { *size=0; err=0x702; }
 return err;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_802287D0(u32 first, u32 last, TRKBufferBody *buffer, u32 *size, s32 read) {
+extern u8 gTRKExceptionStatus_8040C3D0[16];
+s32 fn_80229494(s32, u32, s32);
+void fn_80229570(s32, s32, s32);
+u32 msr;
+u64 value;
+TRKExcStatus saved;
+s32 err;
+if(last>0x1F) return 0x701;
+saved=*(TRKExcStatus*)gTRKExceptionStatus_8040C3D0;
+gTRKExceptionStatus_8040C3D0[13]=0;
+fn_80229494((s32)&msr, 0x398, 1);
+msr |= 0xA0000000;
+fn_80229494((s32)&msr, 0x398, 0);
+msr = 0;
+fn_80229494((s32)&msr, 0x390, 0);
+*size=0;
+err=0;
+while(first<=last && err==0) {
+if(read) {
+((s32 (*)(u64 *, u32, s32))fn_80229570)(&value,first,read);
+err=fn_80226B5C(buffer,value);
+}else{
+fn_80226DA4(buffer,(u8*)&value);
+err=((s32 (*)(u64 *, u32, s32))fn_80229570)(&value,first,read);
+}
+first++;
+*size+=8;
+}
+if(gTRKExceptionStatus_8040C3D0[13]) { *size=0; err=0x702; }
+*(TRKExcStatus*)gTRKExceptionStatus_8040C3D0=saved;
+return err;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma global_optimizer reset
@@ -2257,11 +2293,23 @@ extern u8 gTRKCPUState[1072];
 M2C_UNK TRKTargetSetStopped(s32);
 s32 stop;
 if(M2C_FIELD(lbl_8044DF58,s32*,0)) {
-TRKDisableTrace803();
-stop=TRKStepFinished803();
+stop=1;
+M2C_FIELD(gTRKCPUState,u32*,0x1f8)=(M2C_FIELD(gTRKCPUState,u32*,0x1f8)&~0x400)|0x8000;
+if(M2C_FIELD(lbl_8044DF58,s32*,0) && (u16)M2C_FIELD(gTRKCPUState,u32*,0x2f8)==0xd00){
+switch(M2C_FIELD(lbl_8044DF58,s32*,4)){
+case 0:
+if(M2C_FIELD(lbl_8044DF58,s32*,8)!=0) stop=0;
+break;
+case 1:
+if(M2C_FIELD(gTRKCPUState,u32*,0x80)>=M2C_FIELD(lbl_8044DF58,u32*,0xc) &&
+M2C_FIELD(gTRKCPUState,u32*,0x80)<=M2C_FIELD(lbl_8044DF58,u32*,0x10)) stop=0;
+break;
+}
+}
 if(stop) M2C_FIELD(lbl_8044DF58,s32*,0)=0;
 else {
-TRKEnableTrace();
+M2C_FIELD(lbl_8044DF58,s32*,0)=1;
+M2C_FIELD(gTRKCPUState,u32*,0x1f8)=(M2C_FIELD(gTRKCPUState,u32*,0x1f8)|0x400)&~0x8000;
 if(M2C_FIELD(lbl_8044DF58,s32*,4)==0 || M2C_FIELD(lbl_8044DF58,s32*,4)==0x10) M2C_FIELD(lbl_8044DF58,s32*,8)--;
 TRKTargetSetStopped(0);
 }
