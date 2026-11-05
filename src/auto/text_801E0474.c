@@ -1681,12 +1681,13 @@ else result=0;
 if(&v.obj!=NULL){obj=v.obj;if(obj!=NULL){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 if(result!=0){fn_8000CD34(3,0,0);return;}
 if(fn_801E7994(arg0)!=0 && fn_801E79A8(arg0)!=1U && fn_801E79CC(arg0)!=1U){
-if(fn_801E79E0(arg0)==1U) { } else {
+if(fn_801E79E0(arg0)==1U)goto done;
 if(fn_801E9438(arg0,2)==0){
-if(fn_801E9438(arg0,3)!=0) { } else {
+if(fn_801E9438(arg0,3)!=0)goto done;
 M2C_FIELD(arg0,s32*,0x504)=M2C_FIELD(arg0,s32*,0x500);
 M2C_FIELD(arg0,s32*,0x500)=0x13;
-}}}}
+}}
+done: return;
 }
 #pragma cplusplus on
 extern "C" void fn_801E916C(void *arg0) {
@@ -1744,19 +1745,14 @@ void fn_801E92A8(void *arg0) {
         fn_8000CD34(3,0,0);
         return;
     }
-    if(fn_801E7994(arg0)!=0 && (u32)fn_801E79A8(arg0)!=1 && (u32)fn_801E79CC(arg0)!=1) {
-        if((u32)fn_801E79E0(arg0)==1) { } else {
-        if(fn_801E9438(arg0,2)==0) {
-            if(fn_801E9438(arg0,3)!=0) { } else {
-            handle=fn_80095D1C(0x100B);
-            if(handle!=0) {
-                fn_80094348(handle,0x100B1000);
-                M2C_FIELD(arg0,s32 *,0x504)=M2C_FIELD(arg0,s32 *,0x500);
-                M2C_FIELD(arg0,s32 *,0x500)=0x1D;
-            }
-            }
-        }
-        }
+    if(fn_801E7994(arg0)==0) return;
+    if((u32)fn_801E79A8(arg0)==1 || (u32)fn_801E79CC(arg0)==1 || (u32)fn_801E79E0(arg0)==1) return;
+    if(fn_801E9438(arg0,2)!=0 || fn_801E9438(arg0,3)!=0) return;
+    handle=fn_80095D1C(0x100B);
+    if(handle!=0) {
+        fn_80094348(handle,0x100B1000);
+        M2C_FIELD(arg0,s32 *,0x504)=M2C_FIELD(arg0,s32 *,0x500);
+        M2C_FIELD(arg0,s32 *,0x500)=0x1D;
     }
 }
 
