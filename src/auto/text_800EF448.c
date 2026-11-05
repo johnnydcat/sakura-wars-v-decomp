@@ -9261,10 +9261,10 @@ M2C_UNK fn_8039E338();
 extern s32 lbl_8056FFBC;
 f32 matrix[12];
 f32 vector[4];
-const void *id;
-void *child;
-void *dest;
 void *actor;
+void *dest;
+void *child;
+const void *id;
 void *src;
 fn_8018CEA4(arg0);
 if (!(M2C_FIELD(arg0,u32 *,4) & 0x40000000)) {
