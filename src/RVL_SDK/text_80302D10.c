@@ -818,9 +818,9 @@ s32 fn_803086D0(s32 arg0) {
     s32 block;
 
     level = OSDisableInterrupts();
-    if (M2C_FIELD((void *) arg0, s32 *, 0xC) == 3) {
+    if (M2C_FIELD((void *) arg0, volatile s32 *, 0xC) == 3) {
         result = 1;
-    } else if (M2C_FIELD((void *) arg0, s32 *, 0xC) == 5) {
+    } else if (M2C_FIELD((void *) arg0, volatile s32 *, 0xC) == 5) {
         result = 4;
     } else if ((u8 *) lbl_80570530 == lbl_804E5E50) {
         block = fn_80309370();
@@ -828,15 +828,15 @@ s32 fn_803086D0(s32 arg0) {
             if ((void *) arg0 == (void *) block) {
                 result = 1;
             } else {
-                result = M2C_FIELD((void *) arg0, s32 *, 0xC);
+                result = M2C_FIELD((void *) arg0, volatile s32 *, 0xC);
             }
         } else if ((void *) arg0 == lbl_804E5E50) {
             result = 0;
         } else {
-            result = M2C_FIELD((void *) arg0, s32 *, 0xC);
+            result = M2C_FIELD((void *) arg0, volatile s32 *, 0xC);
         }
     } else {
-        result = M2C_FIELD((void *) arg0, s32 *, 0xC);
+        result = M2C_FIELD((void *) arg0, volatile s32 *, 0xC);
     }
     OSRestoreInterrupts(level);
     return result;
