@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct UpdateState80022AC8 { u8 pad[0xC]; void *data; u32 unk10; s32 flags; f32 time; } UpdateState80022AC8;
 #include "stdarg.h"
 typedef struct Unk800142F0 { u8 pad[0x3F8]; s32 *slots[8]; u8 pad418[0x24]; s32 index; } Unk800142F0;
 extern u8 lbl_803E5720[64];
@@ -10569,20 +10570,21 @@ s32 fn_8037D2CC(s32,s32,s32);
 extern s32 lbl_8056FDA0;
 extern M2C_UNK lbl_803E5420[16];
 extern const f32 lbl_80571078;
-s32 i;
 s32 offset;
+s32 i;
 u32 raw,count;
+u32 initial;
 s32 mem;
 void *p;
 void *q;
 fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,void **,4)=lbl_803E5420;
 M2C_FIELD(arg0,s32 *,0x40)=0;
-raw=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
-count=raw<<24;
-count=(count&~0xFF0000)|((raw<<8)&0xFF0000);
-count=(count&~0xFF00)|((raw>>8)&0xFF00);
-count=(count&~0xFF)|(raw>>24);
+initial=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
+count=initial<<24;
+count |= (initial<<8)&0xFF0000;
+count = (count&~0xFF00)|((initial>>8)&0xFF00);
+count = (count&~0xFF)|(initial>>24);
 if(count>=1) {
 M2C_FIELD(arg0,u32 *,0x34)=count;
 mem=fn_8037D2CC(lbl_8056FDA0,count*16,0);
@@ -14033,11 +14035,13 @@ void fn_800382F8(void *arg0) {
     s32 fn_8036D040(s32);
     s32 fn_8039E2A8(s32,s32,void *);
     extern s32 lbl_805709A0;
-    u32 i,offset1,offset2,index,count,raw;
+    u32 count,raw;
+    void *output,*matrix;
+    u32 offset1,offset2,index,i;
     s32 slot;
     s32 saved;
     s32 resource;
-    void *manager,*manager2,*manager3,*matrix,*output;
+    void *manager,*manager2,*manager3;
     if(M2C_FIELD(arg0,u32 *,0)&0x40000000) return;
     if(!fn_800241D8(M2C_FIELD(arg0,void **,0x28))) return;
     resource=fn_800241D8(M2C_FIELD(arg0,void **,0x28));
