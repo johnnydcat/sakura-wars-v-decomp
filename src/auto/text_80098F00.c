@@ -1,6 +1,7 @@
 /* Functions from 0x80098F00 to 0x800A253C, found by decomp-toolkit. */
 #include "common.h"
 #pragma function_align 4
+typedef struct Entry8009BC { s32 key0, key4; void *obj; u8 padC[8]; struct Entry8009BC *next; } Entry8009BC;
 typedef struct {
     u8 unk00[0x14];
     u8 unk14[0x288];
@@ -464,23 +465,21 @@ s32 fn_80099F84(s32 *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_8037EDD0(s32, void *, u32);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
     s32 size;
-    u32 len;
-    u32 off;
     s32 *body;
+    u32 off;
 
     size = fn_80099F74(arg0);
     if (size > arg2) {
         return -1;
     }
     fn_8037EEDC((s32) arg1, 0, size);
-    len = size - 0x10;
     M2C_FIELD(arg1, u32 *, 0) = 0x53424152;
-    M2C_FIELD(arg1, u32 *, 4) = ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000));
+    M2C_FIELD(arg1, u32 *, 4) = Swap32(size - 0x10);
     M2C_FIELD(arg1, u32 *, 8) = 0x10000000;
     M2C_FIELD(arg1, u16 *, 0xE) = 0;
     M2C_FIELD(arg1, u16 *, 0xC) = 0;
     off = M2C_FIELD(arg1, u32 *, 8);
-    body = (s32 *) ((u8 *) arg1 + (((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000))));
+    body = (s32 *) ((u8 *) arg1 + Swap32(off));
     body[0] = arg0[1];
     body[1] = arg0[2];
     fn_8037EDD0((s32) (body + 2), (void *) arg0[0], arg0[2]);
@@ -909,7 +908,7 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
     s32 sp8[2];
     const char *str;
     void *obj;
-    s32 res;
+    void *res;
     s32 count;
     s32 len;
 
@@ -927,11 +926,11 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
     if (str != NULL && *str != 0) {
         len = strlen(str);
         if (str == NULL || len <= 0) {
-            res = 0;
+            res = NULL;
         } else {
-            res = fn_803ACD98(&arg0->obj, str, len, 0);
+            res = ((void *(*)(void *, const char *, s32, s32)) fn_803ACD98)(&arg0->obj, str, len, 0);
         }
-        arg0->obj = (void *) res;
+        arg0->obj = res;
     } else {
         arg0->obj = NULL;
     }
