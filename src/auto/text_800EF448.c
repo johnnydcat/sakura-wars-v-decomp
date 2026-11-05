@@ -13878,15 +13878,14 @@ extern "C" void fn_8011A698(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
 
-void fn_8011A8CC(void *arg0) {
-    M2C_UNK fn_801B3A84(s32, s32);
-    void *fn_801B3700(void *, s32, s32, s32);
-    void fn_801B3054(void *, s32, s32);
-    M2C_UNK fn_8036AE90(s32, s32);
-    M2C_UNK fn_8036AEF4(s32, s32);
-    M2C_UNK fn_8036AF20(s32, s32);
-    M2C_UNK fn_8036AF3C(s32, f32);
-    M2C_UNK fn_8011B0BC(void *);
+extern "C" void *fn_801B3700(void *, s32, s32, s32);
+extern "C" void fn_801B3054(void *, s32, s32);
+extern "C" M2C_UNK fn_8036AE90(s32, s32);
+extern "C" M2C_UNK fn_8036AEF4(s32, s32);
+extern "C" M2C_UNK fn_8036AF20(s32, s32);
+extern "C" M2C_UNK fn_8036AF3C(s32, f32);
+extern "C" M2C_UNK fn_8011B0BC(void *);
+extern "C" void fn_8011A8CC(void *arg0) {
     extern const f32 lbl_805728D4;
     u8 *entry;
     void *obj;
