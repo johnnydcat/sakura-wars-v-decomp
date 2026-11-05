@@ -823,6 +823,7 @@ s32 fn_8000C684(void *arg0) {
     return 1;
 }
 
+#pragma global_optimizer off
 s32 fn_8000C6F4(void *arg0,s32 arg1) {
  s32 fn_80008090();
  s32 fn_80008058();
@@ -847,7 +848,7 @@ s32 fn_8000C6F4(void *arg0,s32 arg1) {
  M2C_FIELD(arg0,s8*,0x530F4)=arg1;
  return 1;
 }
-
+#pragma global_optimizer reset
 s32 fn_8000C7EC(void *arg0, s32 arg1) {
     struct Entry { u16 id; u8 pad2[2]; u8 used; u8 pad5[3]; s32 val; u8 body[0x11CC - 0xC]; };
     struct Big { u8 pad[0xD3C4]; struct Entry e[0x31]; };
@@ -11228,6 +11229,7 @@ void fn_8003BE84(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xD0) = 0;
 }
 
+#pragma global_optimizer off
 void fn_8003BF30(void *arg0, void *arg1, f32 dt) {
  s32 fn_8003C5A4(void *,void *,f32);
  void fn_803A12B0(void *,void *,f32);
@@ -11237,9 +11239,9 @@ void fn_8003BF30(void *arg0, void *arg1, f32 dt) {
  u32 raw;
  fn_8003C5A4(arg0,arg1,dt);
  if(M2C_FIELD(arg1,s32 *,0x6C)==0) {
- time=M2C_FIELD(arg1,f32 *,0x50)+dt;
  M2C_FIELD(arg1,f32 *,0x54)+=dt;
- M2C_FIELD(arg1,f32 *,0x50)=time;
+ M2C_FIELD(arg1,f32 *,0x50)+=dt;
+ time=M2C_FIELD(arg1,f32 *,0x50);
  raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x60);
  if((s32)ABDA_SWAP32(raw)==1 && time>=M2C_FIELD(arg0,f32 *,0xA8))
  M2C_FIELD(arg1,f32 *,0x50)=time-M2C_FIELD(arg0,f32 *,0xA8);
@@ -11250,7 +11252,7 @@ void fn_8003BF30(void *arg0, void *arg1, f32 dt) {
  fn_803A11D0((u8 *)arg1+0x40,(u8 *)arg1+0x40,b);
  }
 }
-
+#pragma global_optimizer reset
 s32 fn_8003C5A4(void *arg0, void *arg1, f32 farg0) {
     f32 fn_803A1194();
     extern const f32 lbl_805711C0;
@@ -13951,9 +13953,10 @@ s32 fn_80048934(void *arg0, f32 farg0) {
 
     data = M2C_FIELD(arg0, void **, 0x2C);
     header = M2C_FIELD(data, void **, 0);
-    SetVec4_80031B38((char *) arg0 + 0x40,
-                     M2C_FIELD(arg0, f32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54),
-                     M2C_FIELD(arg0, f32 *, 0x58), M2C_FIELD(arg0, f32 *, 0x5C));
+    M2C_FIELD(arg0, f32 *, 0x40) = M2C_FIELD(arg0, f32 *, 0x50);
+    M2C_FIELD(arg0, f32 *, 0x44) = M2C_FIELD(arg0, f32 *, 0x54);
+    M2C_FIELD(arg0, f32 *, 0x48) = M2C_FIELD(arg0, f32 *, 0x58);
+    M2C_FIELD(arg0, f32 *, 0x4C) = M2C_FIELD(arg0, f32 *, 0x5C);
     arr = M2C_FIELD(header, void ***, 4);
     entry = M2C_FIELD(arr[M2C_FIELD(arg0, s32 *, 0x60)], void **, 4);
     M2C_FIELD(arg0, void **, 0x64) = entry;
