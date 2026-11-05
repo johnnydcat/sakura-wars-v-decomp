@@ -6817,7 +6817,8 @@ void fn_80022864(void *arg0) {
             M2C_FIELD(M2C_FIELD(self, u8 **, 8) + offset, void **, 0) = (void *)zero;
         }
         for (j = 0, inner = 0; j < 8; j++, inner += 4) {
-            obj = M2C_FIELD(M2C_FIELD(self, u8 **, 8) + (inner + offset), void **, 4);
+            s32 index = inner + offset;
+            obj = M2C_FIELD(M2C_FIELD(self, u8 **, 8) + index, void **, 4);
             if (obj != NULL) {
                 CallVTask03(obj);
                 M2C_FIELD(M2C_FIELD(self, u8 **, 8) + inner + offset, void **, 4) = (void *)zero;
@@ -12164,12 +12165,12 @@ void fn_80045070(s32 *arg0) {
 void fn_80045080(void *arg0, f32 farg0) {
     s32 fn_80381544(f32);
     extern const f32 lbl_80571368;
-    f32 v8;
-    u32 b8;
-    f32 v4;
-    u32 b4;
-    f32 v0;
     u32 b0;
+    f32 v0;
+    u32 b4;
+    f32 v4;
+    u32 b8;
+    f32 v8;
     s32 r30;
     s32 r31;
 
