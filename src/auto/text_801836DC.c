@@ -7302,7 +7302,7 @@ s32 fn_801A789C(void *arg0) {
 #pragma global_optimizer off
 s32 fn_801A7A0C(void *arg0) {
 s32 fn_801C0B18(const void*); extern void *lbl_8056FFBC;
-s16 adjust, rem, limit, count, step;
+s32 adjust; s16 rem, limit, count, step;
 s32 index;
 if(!(M2C_FIELD(arg0,u32*,0xA8)&1)) return 0;
 if(M2C_FIELD(lbl_8056FFBC,s32*,0x10)!=0) return 0;
@@ -7310,12 +7310,12 @@ if(!(M2C_FIELD(arg0,u32*,0x60)&0x20)) return 0;
 if(M2C_FIELD(arg0,u32*,0xA4)&4) return 0;
 index=fn_801C0B18(arg0);
 if(M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8**,0x50)+index*16,s16*,0x222)<=0) return 0;
-limit=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8**,0x50)+fn_801C0B18(arg0)*16,s16*,0x222);
+index=fn_801C0B18(arg0);
+limit=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8**,0x50)+index*16,s16*,0x222);
 step=M2C_FIELD(arg0,s16*,0x7E);
-adjust=step;
 count=M2C_FIELD(arg0,s16*,0x7C);
 rem=count%step;
-if(rem!=0) adjust=rem;
+adjust=rem ? rem : step;
 if((s16)(count+(step-adjust))<limit) return 0;
 return 1;
 }
