@@ -3836,14 +3836,13 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
 #pragma dont_inline on
 #pragma global_optimizer off
 s32 fn_8034D3B0(s8 *dst, s8 *src) {
-s32 i, value, odd, mask; u8 shift;
+s32 odd, i, value, mask; u8 shift;
 if(src != 0) {
 while(src[0] != 0 || src[1] != 0) {
 for(i=0;i<4;i++) {
 odd=i&1;
 mask=odd ? 0x0F : 0xF0;
-shift=odd ? 0 : 4;
-value=(*src & mask) >> shift;
+value=(*src & mask) >> (u8)(odd ? 0 : 4);
 if(value>=0 && value<10) *dst=value+0x30;
 else if(value>=10 && value<16) *dst=value+0x57;
 else return 0;
@@ -6595,8 +6594,8 @@ M2C_UNK memcpy(void *, void *, s32);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808;
-SCControl *end;
 u8 *buf;
+SCControl *end;
 SCControl *ctrl=(SCControl *)Control_804EF140;
 u8 status;
 u32 index;
