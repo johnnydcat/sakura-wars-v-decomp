@@ -1,5 +1,16 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern f32 lbl_803D83A0[6];
+extern f32 lbl_803D83D8[12];
+typedef union HBMColor { u32 word; struct { u8 r,g,b,a; } c; } HBMColor;
+#pragma cplusplus on
+struct HBMDrawable {
+virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+virtual void draw(void *);
+};
+extern "C" { static inline void DrawHBM(void *p,void *ctx) { ((HBMDrawable*)p)->draw(ctx); } }
+#pragma cplusplus reset
 extern const f32 lbl_803D80A8[];
 
 extern s32 lbl_80422EA0[28];
@@ -998,14 +1009,7 @@ if(child) child->v05(1);
 fn_8000D810(p);
 }
 }
-if(arg0) {
-M2C_FIELD(arg0,u8**,0)=lbl_80422A68;
-for(p=fn_803312E0(&((VGroup*)arg0)->list,0);p;p=fn_803312E0(&((VGroup*)arg0)->list,0)) {
-fn_80331270(&((VGroup*)arg0)->list,p);
-if(M2C_FIELD(arg0,s32*,0x14)) fn_803427E0(M2C_FIELD(arg0,s32*,0x14),(s32)p);
-else fn_8000D810(p);
-}
-}
+fn_803182F0((VGroup*)arg0,0);
 if(arg1>0) fn_8000D810(arg0);
 }
 return arg0;
@@ -2125,8 +2129,8 @@ void *fn_8031BC70(void *arg0, s32 arg1) {
     i = 0;
     offset = 0;
     do {
-        OSCreateAlarm((void *)((offset + 0x468) + (u32)arg0));
-        OSCreateAlarm((void *)((offset + 0x528) + (u32)arg0));
+        OSCreateAlarm((u8 *)arg0 + (offset + 0x468));
+        OSCreateAlarm((u8 *)arg0 + (offset + 0x528));
         i++;
         offset += 0x30;
     } while (i < 4);
@@ -2181,11 +2185,13 @@ M2C_UNK fn_8031C140(void) {
     return (M2C_UNK) *(M2C_UNK **) lbl_804E7368;
 }
 
+#pragma push
+#pragma inline_depth(0)
 void fn_8031C9B0(void *arg0) {
  M2C_UNK fn_8021C474(void*,void*,s32);
- s32 len;
- u8 *end;
  u8 *start;
+ u8 *end;
+ s32 len;
  u8 *scan;
  void *info;
  void *out;
@@ -2202,8 +2208,8 @@ void fn_8031C9B0(void *arg0) {
  }
  M2C_FIELD(arg0,void**,0xB0)=fn_8031B6F0(len+1);
  fn_8021C474(M2C_FIELD(arg0,void**,0xB0),start,len);
- M2C_FIELD(arg0,u8**,0xB0)[len]=0;
  start=start+len+1;
+ M2C_FIELD(arg0,u8**,0xB0)[len]=0;
  scan=start;len=0;
  while((c=*scan),(s8)c!=0) {
  if((s8)c==',')break;
@@ -2225,7 +2231,7 @@ void fn_8031C9B0(void *arg0) {
  M2C_FIELD(arg0,s32*,12)=count;
  M2C_FIELD(arg0,s32*,16)=count*3;
 }
-
+#pragma pop
 void fn_8031CB20(void *arg0) {
     s32 i = 0;
     s32 col = 0;
@@ -2401,12 +2407,10 @@ M2C_UNK fn_80323C00(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80323C20(void *arg0, s32 arg1) {
     HBMScale2 scale;
-    u32 enabled;
-    u32 bits = -arg1 | arg1;
-    enabled = bits >> 31;
+    bool enabled = !!arg1;
     ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
     M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
-    if (enabled) {
+    if (enabled != false) {
         void *config = M2C_FIELD(arg0, void **, 4);
         scale = HBMScale2(M2C_FIELD(config, f32 *, 0x34), M2C_FIELD(config, f32 *, 0x38));
         void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10);
