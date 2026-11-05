@@ -7004,6 +7004,36 @@ else dt=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
 M2C_FIELD(arg0,f32 *,0x78)+=dt;
 }
 
+M2C_UNK fn_80105974(void *arg0,void *arg1,s32 arg2){
+M2C_UNK fn_801474CC(void *,s32,s32,s32);
+f32 fn_80381560(s32);
+void *fn_800A6B60();
+extern u8 lbl_803FACE4[],lbl_803BC988[];
+extern const f32 lbl_80572660,lbl_8057265C,lbl_80572658;
+f32 base,offset,scale;
+s32 i;
+void *p;
+fn_801474CC(arg0,(s32)arg1,10,arg2);
+M2C_FIELD(arg0,void **,0x10)=lbl_803FACE4;
+M2C_FIELD(arg0,void **,0x14)=lbl_803FACE4+12;
+M2C_FIELD(arg0,u32 *,0)=0x434B4B42;
+M2C_FIELD(arg0,s32 *,0x34)=0;
+scale=lbl_80572660;
+offset=lbl_8057265C;
+base=lbl_80572658;
+for(i=0;i<4;i++){
+f32 x=base+(scale*fn_80381560(i)+offset);
+if(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0xBC)<x){
+M2C_FIELD(arg0,s32 *,0x3C)=i;
+break;
+}
+}
+p=fn_800A6B60();
+M2C_FIELD(p,u32 *,0x18)|=0x0EF08000;
+fn_8000ECA8(lbl_803BC988);
+return (s32)arg0;
+}
+
 #pragma push
 #pragma auto_inline off
 void *fn_80105A74(void *arg0, s32 arg1) {
@@ -12601,9 +12631,9 @@ void fn_8011AFD0(void *arg0, f32 arg1) {
     y = M2C_FIELD(arg0, f32 *, 0xC4) + fn_8039E128(lbl_805728E4 * r) - r;
     x = M2C_FIELD(arg0, f32 *, 0xC0) + fn_8039E128(lbl_805728E4 * r) - r;
     M2C_FIELD(arg0, f32 *, 0xCC) = lbl_805728D0;
-    M2C_FIELD(arg0, f32 *, 0xC0) = x;
     M2C_FIELD(arg0, f32 *, 0xC8) = z;
     M2C_FIELD(arg0, f32 *, 0xC4) = y;
+    M2C_FIELD(arg0, f32 *, 0xC0) = x;
 }
 
 M2C_UNK fn_8011A454(void *arg0, s32 arg1) {
@@ -18252,6 +18282,35 @@ void *fn_80133EE4(void *arg0) {
     return arg0;
 }
 
+void fn_80133F6C(void *arg0) {
+s32 fn_801B4334(s32,s32);
+M2C_UNK fn_801B3A84(s32,s32);
+M2C_UNK fn_80192DD4(void *);
+extern const UnkVec4_1045 lbl_803BF2C0;
+extern const f32 lbl_80572CB0,lbl_80572CB4,lbl_80572CB8,lbl_80572CBC;
+extern void *lbl_8056FFC8;
+UnkVec4_1045 v;
+void *p; f32 t;
+if(M2C_FIELD(arg0,f32 *,0x74)<lbl_80572CB4) {
+p=(void *)fn_801B4334(M2C_FIELD(arg0,s32 *,0x4C),0x186A0);
+if(!p) return;
+M2C_FIELD(p,s32 *,0xA4)=1;
+t=M2C_FIELD(arg0,f32 *,0x74)*lbl_80572CB8+lbl_80572CB4;
+v=lbl_803BF2C0;
+M2C_FIELD(p,f32 *,0xB4)=t;
+v.w=t;
+M2C_FIELD(p,f32 *,0xA8)=v.x;
+M2C_FIELD(p,f32 *,0xAC)=v.y;
+M2C_FIELD(p,f32 *,0xB0)=v.z;
+} else {
+fn_801B3A84(M2C_FIELD(arg0,s32 *,0x4C),0x186A0);
+fn_80192DD4(arg0);
+}
+if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0ED00000) t=lbl_80572CB0;
+else t=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
+M2C_FIELD(arg0,f32 *,0x74)=lbl_80572CBC*t+M2C_FIELD(arg0,f32 *,0x74);
+}
+
 #pragma dont_inline on
 M2C_UNK fn_8013406C(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
@@ -20775,6 +20834,45 @@ void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         fn_8013DA50(temp_r3, arg0, arg1, arg2, arg3);
     }
+}
+
+void *fn_8013DA50(void *arg0) {
+    M2C_UNK fn_801A3E10(void *);
+    extern u8 lbl_8040096C[];
+    extern f32 lbl_80572E20;
+    extern f32 lbl_80572E24;
+    extern f32 lbl_80572E28;
+    u32 type;
+
+    fn_801A3E10(arg0);
+    type = M2C_FIELD(arg0, u32 *, 0x454);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_8040096C;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_8040096C + 0x38;
+    M2C_FIELD(arg0, u32 *, 0xAC) |= 0x2000;
+    M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xBC) + lbl_80572E20;
+    M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC0) + lbl_80572E24;
+    M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC4) + lbl_80572E20;
+    M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80572E28;
+    M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(arg0, u32 *, 0xB0) |= 0x08000040;
+    switch (type) {
+    case 1:
+        M2C_FIELD(arg0, s32 *, 0x4CC) = 0x40;
+        break;
+    case 2:
+        M2C_FIELD(arg0, s32 *, 0x4CC) = 0x20;
+        break;
+    case 3:
+        M2C_FIELD(arg0, s32 *, 0x4CC) = 8;
+        break;
+    case 4:
+        M2C_FIELD(arg0, s32 *, 0x4CC) = 0x10;
+        break;
+    default:
+        M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
+        break;
+    }
+    return arg0;
 }
 
 s32 fn_8013DB50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
