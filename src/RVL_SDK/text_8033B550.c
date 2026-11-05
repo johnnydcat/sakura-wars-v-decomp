@@ -4079,7 +4079,7 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     s32 fn_8030FE40(void *, void *, void *, void *, void *);
-    M2C_UNK fn_80348F90();
+    void fn_80348F90(s32, void *);
     extern u8 lbl_804278F0[];
 
     if (nandIsInitialized() == 0) {
