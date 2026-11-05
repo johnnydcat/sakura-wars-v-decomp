@@ -20225,14 +20225,12 @@ i++; entry+=0x40;
 }
 if(found==0) return 0;
 value=fn_80282404((u8 *)found+0x28,fn_80282748(0x28,0x2A));
-value=(value & 0x7F) | ((value >> 1) & 0x3F80);
+value=((value >> 1) & 0x3F80) | (value & 0x7F);
 if(value==0) return 0;
 *arg2=value;
 return 1;
 #pragma use_lmw_stmw reset
 }
-
-#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
 typedef struct Info8026C31C { u32 words[8]; } Info8026C31C;
