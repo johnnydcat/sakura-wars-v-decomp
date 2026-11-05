@@ -1,5 +1,8 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern void *lbl_8056FC40;
+extern u8 lbl_8043A210[4096];
+extern char lbl_803DE080[];
 extern u8 lbl_803E7338[];
 extern u8 lbl_803E5E38[];
 
