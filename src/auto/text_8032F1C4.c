@@ -338,11 +338,11 @@ c = M2C_FIELD(p,s32*,0x20)!=2 ? p+0x18 : p+0x1C;
 p[16]=c[0]; p[17]=c[1]; p[18]=c[2]; p[19]=c[3];
 c = M2C_FIELD(p,s32*,0x20)==0 ? p+0x18 : p+0x1C;
 p[20]=c[0]; p[21]=c[1]; p[22]=c[2]; p[23]=c[3];
-alpha=p[0x42];
-p[11]=p[11]*alpha/255;
-p[15]=p[15]*alpha/255;
-p[19]=p[19]*alpha/255;
-p[23]=p[23]*alpha/255;
+
+p[11]=p[11]*p[0x42]/255;
+p[15]=p[15]*p[0x42]/255;
+p[19]=p[19]*p[0x42]/255;
+p[23]=p[23]*p[0x42]/255;
 }
 
 void fn_80330500(void *arg0, void *arg1, void *arg2) {
@@ -454,17 +454,19 @@ f32 fn_803308D0(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x44);
 }
 
+#pragma global_optimizer off
 #pragma fp_contract off
 #pragma cplusplus on
 extern "C" f32 fn_803308E0(void *arg0,s32 arg1) {
 void fn_80330A90(void *,void *,f32,f32,f32);
 extern const f32 lbl_803D8508[4];
-u8 glyph[24]; f32 centered; f32 offset; f32 width; VObj80331 *font;
+u8 glyph[24]; s32 advance; f32 centered; f32 offset; f32 width; VObj80331 *font;
 font=M2C_FIELD(arg0,VObj80331 **,0x48);
-font->glyph(glyph,arg1);
+font->slot18(glyph,arg1);
 if(M2C_FIELD(arg0,u8 *,0x43)) {
+advance=(s8)glyph[6];
 width=M2C_FIELD(arg0,f32 *,0x44);
-centered=width-(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
+centered=width-(f32)advance*M2C_FIELD(arg0,f32 *,0x24);
 offset=centered*lbl_803D8508[0]+(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
 } else {
 width=(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
@@ -476,6 +478,7 @@ return width;
 }
 #pragma cplusplus reset
 #pragma fp_contract reset
+#pragma global_optimizer reset
 
 #pragma dont_inline on
 void fn_80330A20(void *arg0, f32 farg0, f32 farg1) {
