@@ -1,5 +1,7 @@
 /* Functions from 0x8007BEA0 to 0x8007CB14, found by decomp-toolkit. */
 #include "common.h"
+typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord7C;
+extern u8 lbl_803E8A94[12], lbl_8056F114[4], lbl_8056F10C[8];
 
 #pragma function_align 4
 
