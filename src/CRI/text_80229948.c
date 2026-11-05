@@ -5062,6 +5062,37 @@ s32 fn_80243AC4(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma dont_inline on
 #pragma global_optimizer off
+void fn_80243C54(void *arg0) {
+M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
+M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
+void fn_80244D04(void *);
+void fn_80249918(void *,s32,void *);
+void fn_8024992C(void *,s32,void *);
+extern u8 lbl_803CDF90[336];
+u8 sp48[64],sp8[64];
+u8 *msg;
+fn_80244C90();
+if(!arg0) {
+msg=lbl_803CDF90+12;
+fn_80249918(sp8,64,lbl_803CDF90+0x27);
+fn_8024992C(sp8,64,msg);
+fn_80244D04(sp8);
+} else if(!M2C_FIELD(arg0,s8 *,4)) {
+msg=lbl_803CDF90+0x33;
+fn_80249918(sp48,64,lbl_803CDF90+0x53);
+fn_8024992C(sp48,64,msg);
+fn_80244D04(sp48);
+} else {
+memset(arg0,0,0x30);
+M2C_FIELD(arg0,u8 *,4)=0;
+}
+fn_80244CD8();
+}
+#pragma global_optimizer reset
+#pragma dont_inline reset
+
+#pragma dont_inline on
+#pragma global_optimizer off
 s32 fn_80243D20(void *arg0) {
 M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
 void fn_80244D04(void *);
