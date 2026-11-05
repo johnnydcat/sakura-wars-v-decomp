@@ -5833,6 +5833,45 @@ u8 *fn_8023ED88(void) {
     return lbl_80411EE8;
 }
 
+void fn_8023EDFC(u8 *arg0) {
+ M2C_UNK DCInvalidateRange();
+ s32 size, excess, count, total, bytes, limit, result;
+ u8 *tail;
+ if(M2C_FIELD(arg0,u8*,2)==2) {
+ result=fn_803086D0((u8*)arg0+0x28);
+ M2C_FIELD(arg0,s32*,0xC)=result;
+ M2C_FIELD(lbl_804552C4,s32*,0)=result;
+ switch(result) {
+ case -1: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
+ case 0:
+ size=M2C_FIELD(arg0,s32*,0x24)*M2C_FIELD(arg0,s32*,0x10);
+ DCInvalidateRange(M2C_FIELD(arg0,void**,8),size);
+ total=M2C_FIELD(arg0,s32*,0x1C)+M2C_FIELD(arg0,s32*,0x24);
+ limit=M2C_FIELD(arg0,s32*,0x14);
+ bytes=total*M2C_FIELD(arg0,s32*,0x10);
+ M2C_FIELD(arg0,s32*,0x20)=size;
+ M2C_FIELD(arg0,s32*,0x1C)=total;
+ if(bytes>limit) {
+ excess=bytes-limit;
+ tail=M2C_FIELD(arg0,u8**,8)+size-excess;
+ memset(tail,0,excess);
+ fn_8034BE40(tail,excess);
+ }
+ M2C_FIELD(arg0,u8*,2)=1; lbl_804552C4[4]=1; return;
+ case 10:
+ size=fn_80304440((u8*)arg0+0x28);
+ DCInvalidateRange(M2C_FIELD(arg0,void**,8),size);
+ bytes=M2C_FIELD(arg0,s32*,0x10);
+ count=size/bytes;
+ M2C_FIELD(arg0,u8*,2)=0;
+ M2C_FIELD(arg0,s32*,0x1C)+=count;
+ M2C_FIELD(arg0,s32*,0x20)=bytes*count;
+ lbl_804552C4[4]=0;
+ break;
+ }
+ }
+}
+
 void fn_8023EF4C(void) {
     void fn_8023EDFC(u8 *);
     extern u8 lbl_804552D0[];
@@ -15925,7 +15964,7 @@ hours=M2C_FIELD(arg0,s32*,8);
 minutes=M2C_FIELD(arg0,s32*,0xC);
 seconds=M2C_FIELD(arg0,s32*,0x10);
 type=M2C_FIELD(arg0,s32*,0);
-half=M2C_FIELD(arg0,s16*,0x1C)+M2C_FIELD(arg0,s16*,0x1E);
+half=M2C_FIELD(arg0,s16*,0x1E)+M2C_FIELD(arg0,s16*,0x1C);
 rate=lbl_803D1C64[type];
 frames=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x18)+1;
 frames+=half/2;
@@ -21231,7 +21270,7 @@ void fn_80287FF4(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
 extern const u8 lbl_803D253C[];
 s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
 s32 fn_8021C284(const void *, const void *, ...);
-s32 out1[1], in1[2], out2[1], in2[2], stride, a, b, c;
+s32 out1[2], in1[2], out2[2], in2[2], stride, a, b, c;
 s32 p, q;
 const u8 *sep = lbl_803D253C + 6;
 const u8 *key = lbl_803D253C + 0x15;
