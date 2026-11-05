@@ -6944,6 +6944,24 @@ s32 fn_802466FC(void *arg0) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_8024676C(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 *arg6, s32 *arg7, s32 *arg_sp8, s32 *arg_spC, s32 *arg_sp10) {
+s32 fn_802464E4(s32, s32, s32 *,s32 *,s32 *,s32 *,s32 *);
+s32 sp14,sp10,spC,sp8;
+s16 temp_r0;
+s32 temp_r3;
+sp14=0; sp10=0; spC=0; sp8=0;
+if(arg1<8) { *arg2=0; return -1; }
+temp_r3=fn_802464E4(arg0,arg1,&sp14,&sp10,&spC,&sp8,arg_sp10);
+if(temp_r3==0) return -1;
+temp_r0=temp_r3-arg0; *arg2=temp_r0;
+if(temp_r0<=0) return -1;
+*arg7=sp14; *arg6=sp10; *arg4=spC; *arg_sp8=sp8;
+*arg3=-1; *arg5=(*arg6 * *arg4)/8; *arg_spC=1;
+return 0;
+}
+#pragma use_lmw_stmw reset
+
 s16 fn_80246874(Unk80236408 *arg0,s32 arg1,s32 arg2) {
 s32 fn_8024676C(s32,s32,s16 *,s8 *,s8 *,s8 *,s8 *,s32 *,s32 *,s32 *,s32 *);
 s32 extra;
