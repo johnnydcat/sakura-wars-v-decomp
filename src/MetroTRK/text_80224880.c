@@ -245,6 +245,27 @@ typedef struct DBCommTable {
 } DBCommTable;
 extern DBCommTable gDBCommTable;
 extern u8 TRK_Use_BBA;
+static inline void TRKDisableTrace803(void) {
+    extern u8 gTRKCPUState[1072];
+    M2C_FIELD(gTRKCPUState,u32*,0x1f8)=(M2C_FIELD(gTRKCPUState,u32*,0x1f8)&~0x400)|0x8000;
+}
+static inline s32 TRKStepFinished803(void) {
+    extern u8 lbl_8044DF58[24];
+    extern u8 gTRKCPUState[1072];
+    s32 stop=1;
+    if(M2C_FIELD(lbl_8044DF58,s32*,0) && (u16)M2C_FIELD(gTRKCPUState,u32*,0x2f8)==0xd00){
+        switch(M2C_FIELD(lbl_8044DF58,s32*,4)){
+        case 0:
+            if(M2C_FIELD(lbl_8044DF58,s32*,8)!=0) stop=0;
+            break;
+        case 1:
+            if(M2C_FIELD(gTRKCPUState,u32*,0x80)>=M2C_FIELD(lbl_8044DF58,u32*,0xc) &&
+               M2C_FIELD(gTRKCPUState,u32*,0x80)<=M2C_FIELD(lbl_8044DF58,u32*,0x10)) stop=0;
+            break;
+        }
+    }
+    return stop;
+}
 static inline s32 TRKEnableTrace(void) {
     extern u8 gTRKCPUState[1072];
     extern u8 lbl_8044DF58[24];
