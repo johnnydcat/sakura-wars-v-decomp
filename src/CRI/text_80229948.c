@@ -13191,6 +13191,8 @@ s32 fn_80281114(void) {
     return 0;
 }
 
+#pragma push
+#pragma sdata_threshold 0
 u64 fn_8028111C(void *arg0) {
     s32 fn_802868B4(void);
     u64 fn_802868E4(void);
@@ -13216,7 +13218,7 @@ u64 fn_8028111C(void *arg0) {
     lbl_8048A000 = (u64)M2C_FIELD(lbl_80477270, s32 *, 0x1A8);
     return (u64)((s32)M2C_FIELD(lbl_80477270, s32 *, 0x19C) * (s32)M2C_FIELD(lbl_80477270, s32 *, 0x1AC));
 }
-
+#pragma pop
 void fn_802812E0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 0) = 0;
