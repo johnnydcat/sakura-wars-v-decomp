@@ -6470,6 +6470,8 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     Vec4i_ED64 b;
     Vec4f_ED64 out;
     void *p;
+    u32 temp_a4;
+    u32 temp_b0;
 
     obj = (u8 *)fn_800FED50((void *)arg0);
     if (obj != NULL) {
@@ -6491,9 +6493,11 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             ((f32 *)(obj + 0xBC))[1] = out.v[1];
             ((f32 *)(obj + 0xBC))[2] = out.v[2];
             ((f32 *)(obj + 0xBC))[3] = out.v[3];
-            *(u32 *)(obj + 0xA4) |= 0x02000000;
-            *(u32 *)(obj + 0xB0) |= 0x40;
+            temp_a4 = *(u32 *)(obj + 0xA4) | 0x02000000;
+            temp_b0 = *(u32 *)(obj + 0xB0) | 0x40;
             *(Vec4i_ED64 *)(obj + 0xEC) = b;
+            *(u32 *)(obj + 0xA4) = temp_a4;
+            *(u32 *)(obj + 0xB0) = temp_b0;
             fn_801C8D28(obj);
             fn_801CBE8C((s32)obj);
             fn_801CAC58(obj);
@@ -24587,8 +24591,6 @@ extern "C" void fn_80138DA8(void *arg0) {
     else dt = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     M2C_FIELD(arg0, f32 *, 0x38) += dt;
 }
-#pragma peephole reset
-#pragma global_optimizer reset
 
 #pragma cplusplus reset
 #pragma pop
